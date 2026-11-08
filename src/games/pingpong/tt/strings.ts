@@ -60,8 +60,8 @@ export type TTStrings = {
 export const ttStrings: Record<Locale, TTStrings> = {
   en: {
     modes: { tour: "Tour", classic: "Classic" },
-    help: "Slide to move your paddle (on phones, use the strip under the table). The middle of the paddle is safe, the edge sends it wide. Swipe up as you hit for topspin, down for backspin. Fill the meter with long rallies, then Smash. First to 11, win by 2.",
-    helpDesk: "Move the mouse (or ←/→) to slide your paddle. The middle of the paddle is safe, the edge sends it wide. Move the mouse up as you hit (or hold ↑) for topspin, down (↓) for backspin. Fill the meter, then press S to Smash. Click or Space to serve.",
+    help: "Slide to move your paddle across and forward or back (on phones, use the strip under the table). The middle of the paddle is safe, the edge sends it wide. Push forward into the ball for topspin, pull back for backspin, and swing hard into a high ball to smash it. Fill the meter with long rallies, then Smash. First to 11, win by 2.",
+    helpDesk: "Move the mouse (or the arrow keys) to move your paddle across and forward or back. The middle of the paddle is safe, the edge sends it wide. Push forward into the ball for topspin, pull back for backspin, and swing hard into a high ball to smash it. Fill the meter, then press S to Smash. Click or Space to serve.",
     you: "You",
     hops: "Hops",
     gameOf: (n, of) => `Game ${n} of ${of}`,
@@ -123,8 +123,8 @@ export const ttStrings: Record<Locale, TTStrings> = {
   },
   es: {
     modes: { tour: "Gira", classic: "Clásico" },
-    help: "Desliza para mover la pala (en el móvil, usa la franja bajo la mesa). El centro de la pala es seguro, el borde la manda abierta. Desliza hacia arriba al golpear para efecto liftado, hacia abajo para cortado. Llena el medidor con peloteos largos y remata. Gana quien llegue a 11 con 2 de ventaja.",
-    helpDesk: "Mueve el ratón (o ←/→) para mover la pala. El centro es seguro, el borde la manda abierta. Sube el ratón al golpear (o mantén ↑) para liftado, bájalo (↓) para cortado. Llena el medidor y pulsa S para rematar. Clic o Espacio para sacar.",
+    help: "Desliza para mover la pala a los lados y hacia delante o atrás (en el móvil, usa la franja bajo la mesa). El centro de la pala es seguro, el borde la manda abierta. Empuja hacia delante contra la bola para liftado, tira hacia atrás para cortado, y golpea fuerte una bola alta para rematar. Llena el medidor con peloteos largos y remata. Gana quien llegue a 11 con 2 de ventaja.",
+    helpDesk: "Mueve el ratón (o las flechas) para mover la pala a los lados y hacia delante o atrás. El centro es seguro, el borde la manda abierta. Empuja hacia delante contra la bola para liftado, tira hacia atrás para cortado, y golpea fuerte una bola alta para rematar. Llena el medidor y pulsa S para rematar. Clic o Espacio para sacar.",
     you: "Tú",
     hops: "Hops",
     gameOf: (n, of) => `Juego ${n} de ${of}`,
@@ -186,8 +186,8 @@ export const ttStrings: Record<Locale, TTStrings> = {
   },
   pt: {
     modes: { tour: "Turnê", classic: "Clássico" },
-    help: "Deslize para mover a raquete (no celular, use a faixa embaixo da mesa). O meio da raquete é seguro, a borda manda a bola aberta. Deslize para cima ao bater para topspin, para baixo para backspin. Encha o medidor com trocas longas e dê uma cortada. Vence quem fizer 11 com 2 de vantagem.",
-    helpDesk: "Mova o mouse (ou ←/→) para mover a raquete. O meio é seguro, a borda manda a bola aberta. Suba o mouse ao bater (ou segure ↑) para topspin, desça (↓) para backspin. Encha o medidor e aperte S para cortar. Clique ou Espaço para sacar.",
+    help: "Deslize para mover a raquete para os lados e para frente ou para trás (no celular, use a faixa embaixo da mesa). O meio da raquete é seguro, a borda manda a bola aberta. Empurre para frente contra a bola para topspin, puxe para trás para backspin, e bata forte numa bola alta para cortar. Encha o medidor com trocas longas e dê uma cortada. Vence quem fizer 11 com 2 de vantagem.",
+    helpDesk: "Mova o mouse (ou as setas) para mover a raquete para os lados e para frente ou para trás. O meio é seguro, a borda manda a bola aberta. Empurre para frente contra a bola para topspin, puxe para trás para backspin, e bata forte numa bola alta para cortar. Encha o medidor e aperte S para cortar. Clique ou Espaço para sacar.",
     you: "Você",
     hops: "Hops",
     gameOf: (n, of) => `Set ${n} de ${of}`,
@@ -249,8 +249,8 @@ export const ttStrings: Record<Locale, TTStrings> = {
   },
   tr: {
     modes: { tour: "Tur", classic: "Klasik" },
-    help: "Raketi oynatmak için kaydır (telefonda masanın altındaki şeridi kullan). Raketin ortası güvenlidir, kenarı topu açığa gönderir. Vururken yukarı kaydırırsan topspin, aşağı kaydırırsan backspin olur. Uzun rallilerle göstergeyi doldur, sonra smaç at. 2 sayı farkla 11'e ilk ulaşan kazanır.",
-    helpDesk: "Raketi oynatmak için fareyi (ya da ←/→) kullan. Orta güvenlidir, kenar topu açığa gönderir. Vururken fareyi yukarı (ya da ↑) götürürsen topspin, aşağı (↓) götürürsen backspin olur. Göstergeyi doldur, smaç için S'ye bas. Servis için tıkla ya da Boşluk.",
+    help: "Raketi sağa sola ve ileri geri oynatmak için kaydır (telefonda masanın altındaki şeridi kullan). Raketin ortası güvenlidir, kenarı topu açığa gönderir. Topa doğru ileri itersen topspin, geri çekersen backspin olur; yüksek bir topa sert vurursan smaç atarsın. Uzun rallilerle göstergeyi doldur, sonra smaç at. 2 sayı farkla 11'e ilk ulaşan kazanır.",
+    helpDesk: "Raketi sağa sola ve ileri geri oynatmak için fareyi (ya da ok tuşlarını) kullan. Orta güvenlidir, kenar topu açığa gönderir. Topa doğru ileri itersen topspin, geri çekersen backspin olur; yüksek bir topa sert vurursan smaç atarsın. Göstergeyi doldur, smaç için S'ye bas. Servis için tıkla ya da Boşluk.",
     you: "Sen",
     hops: "Hops",
     gameOf: (n, of) => `Set ${n} / ${of}`,
@@ -312,8 +312,8 @@ export const ttStrings: Record<Locale, TTStrings> = {
   },
   fr: {
     modes: { tour: "Tournée", classic: "Classique" },
-    help: "Glissez pour bouger votre raquette (sur téléphone, utilisez la bande sous la table). Le centre de la raquette est sûr, le bord envoie la balle large. Glissez vers le haut en frappant pour un lift, vers le bas pour un coupé. Remplissez la jauge avec de longs échanges, puis smashez. Premier à 11, avec 2 points d'écart.",
-    helpDesk: "Bougez la souris (ou ←/→) pour déplacer la raquette. Le centre est sûr, le bord envoie la balle large. Montez la souris en frappant (ou maintenez ↑) pour un lift, descendez (↓) pour un coupé. Remplissez la jauge, puis appuyez sur S pour smasher. Clic ou Espace pour servir.",
+    help: "Glissez pour bouger votre raquette sur les côtés, vers l'avant ou l'arrière (sur téléphone, utilisez la bande sous la table). Le centre de la raquette est sûr, le bord envoie la balle large. Poussez vers l'avant dans la balle pour un lift, tirez en arrière pour un coupé, et frappez fort une balle haute pour smasher. Remplissez la jauge avec de longs échanges, puis smashez. Premier à 11, avec 2 points d'écart.",
+    helpDesk: "Bougez la souris (ou les flèches) pour déplacer la raquette sur les côtés, vers l'avant ou l'arrière. Le centre est sûr, le bord envoie la balle large. Poussez vers l'avant dans la balle pour un lift, tirez en arrière pour un coupé, et frappez fort une balle haute pour smasher. Remplissez la jauge, puis appuyez sur S pour smasher. Clic ou Espace pour servir.",
     you: "Vous",
     hops: "Hops",
     gameOf: (n, of) => `Manche ${n} sur ${of}`,
@@ -375,8 +375,8 @@ export const ttStrings: Record<Locale, TTStrings> = {
   },
   de: {
     modes: { tour: "Tour", classic: "Klassisch" },
-    help: "Schieb, um deinen Schläger zu bewegen (am Handy im Streifen unter dem Tisch). Die Mitte des Schlägers ist sicher, der Rand spielt den Ball weit raus. Wisch beim Schlag nach oben für Topspin, nach unten für Unterschnitt. Füll die Anzeige mit langen Ballwechseln, dann Schmetterball. Wer zuerst 11 hat, mit 2 Punkten Vorsprung, gewinnt.",
-    helpDesk: "Beweg die Maus (oder ←/→), um den Schläger zu schieben. Die Mitte ist sicher, der Rand spielt weit raus. Maus beim Schlag hoch (oder ↑ halten) für Topspin, runter (↓) für Unterschnitt. Füll die Anzeige, dann S für den Schmetterball. Klick oder Leertaste zum Aufschlag.",
+    help: "Schieb, um deinen Schläger seitlich und vor oder zurück zu bewegen (am Handy im Streifen unter dem Tisch). Die Mitte des Schlägers ist sicher, der Rand spielt den Ball weit raus. Schieb nach vorn in den Ball für Topspin, zieh zurück für Unterschnitt, und schlag hart in einen hohen Ball für einen Schmetterball. Füll die Anzeige mit langen Ballwechseln, dann Schmetterball. Wer zuerst 11 hat, mit 2 Punkten Vorsprung, gewinnt.",
+    helpDesk: "Beweg die Maus (oder die Pfeiltasten), um den Schläger seitlich und vor oder zurück zu schieben. Die Mitte ist sicher, der Rand spielt weit raus. Schieb nach vorn in den Ball für Topspin, zieh zurück für Unterschnitt, und schlag hart in einen hohen Ball für einen Schmetterball. Füll die Anzeige, dann S für den Schmetterball. Klick oder Leertaste zum Aufschlag.",
     you: "Du",
     hops: "Hops",
     gameOf: (n, of) => `Satz ${n} von ${of}`,
@@ -438,8 +438,8 @@ export const ttStrings: Record<Locale, TTStrings> = {
   },
   it: {
     modes: { tour: "Tour", classic: "Classico" },
-    help: "Scorri per muovere la racchetta (sul telefono usa la striscia sotto il tavolo). Il centro della racchetta è sicuro, il bordo la manda larga. Scorri verso l'alto mentre colpisci per il topspin, verso il basso per il backspin. Riempi la barra con scambi lunghi, poi schiaccia. Vince chi arriva a 11 con 2 punti di vantaggio.",
-    helpDesk: "Muovi il mouse (o ←/→) per spostare la racchetta. Il centro è sicuro, il bordo la manda larga. Alza il mouse mentre colpisci (o tieni ↑) per il topspin, abbassalo (↓) per il backspin. Riempi la barra, poi premi S per schiacciare. Clic o Spazio per servire.",
+    help: "Scorri per muovere la racchetta ai lati e avanti o indietro (sul telefono usa la striscia sotto il tavolo). Il centro della racchetta è sicuro, il bordo la manda larga. Spingi in avanti contro la pallina per il topspin, tira indietro per il backspin, e colpisci forte una palla alta per schiacciare. Riempi la barra con scambi lunghi, poi schiaccia. Vince chi arriva a 11 con 2 punti di vantaggio.",
+    helpDesk: "Muovi il mouse (o le frecce) per spostare la racchetta ai lati e avanti o indietro. Il centro è sicuro, il bordo la manda larga. Spingi in avanti contro la pallina per il topspin, tira indietro per il backspin, e colpisci forte una palla alta per schiacciare. Riempi la barra, poi premi S per schiacciare. Clic o Spazio per servire.",
     you: "Tu",
     hops: "Hops",
     gameOf: (n, of) => `Set ${n} di ${of}`,
@@ -501,8 +501,8 @@ export const ttStrings: Record<Locale, TTStrings> = {
   },
   pl: {
     modes: { tour: "Turniej", classic: "Klasyczny" },
-    help: "Przesuwaj, żeby ruszać paletką (na telefonie użyj paska pod stołem). Środek paletki jest bezpieczny, krawędź posyła piłkę szeroko. Przesuń w górę przy uderzeniu, żeby zagrać topspin, w dół, żeby podciąć. Napełnij pasek długimi wymianami i zrób smecz. Wygrywa ten, kto pierwszy zdobędzie 11 punktów z przewagą 2.",
-    helpDesk: "Ruszaj myszką (albo ←/→), żeby przesuwać paletkę. Środek jest bezpieczny, krawędź posyła piłkę szeroko. Przesuń myszkę w górę przy uderzeniu (albo trzymaj ↑) dla topspinu, w dół (↓) dla podcięcia. Napełnij pasek i naciśnij S, żeby smeczować. Kliknij albo spacja, żeby zaserwować.",
+    help: "Przesuwaj, żeby ruszać paletką na boki i do przodu lub do tyłu (na telefonie użyj paska pod stołem). Środek paletki jest bezpieczny, krawędź posyła piłkę szeroko. Pchnij do przodu w piłkę, żeby zagrać topspin, cofnij, żeby podciąć, a mocno uderz wysoką piłkę, żeby zrobić smecz. Napełnij pasek długimi wymianami i zrób smecz. Wygrywa ten, kto pierwszy zdobędzie 11 punktów z przewagą 2.",
+    helpDesk: "Ruszaj myszką (albo strzałkami), żeby przesuwać paletkę na boki i do przodu lub do tyłu. Środek jest bezpieczny, krawędź posyła piłkę szeroko. Pchnij do przodu w piłkę dla topspinu, cofnij dla podcięcia, a mocno uderz wysoką piłkę, żeby zrobić smecz. Napełnij pasek i naciśnij S, żeby smeczować. Kliknij albo spacja, żeby zaserwować.",
     you: "Ty",
     hops: "Hops",
     gameOf: (n, of) => `Set ${n} z ${of}`,

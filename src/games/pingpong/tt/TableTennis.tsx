@@ -20,6 +20,8 @@ import { onlineStrings } from "../../shared/onlineStrings";
 import { tablesOnline } from "../../shared/useTable";
 import sh from "../../shared/shell.module.css";
 import {
+  PAD_Z_MAX,
+  PAD_Z_MIN,
   PLAYER_REACH,
   SMASH_FILL,
   STEP,
@@ -51,6 +53,7 @@ import {
   makeTable,
   proj,
   sparkBurst,
+  unproj,
   stepFx,
   type Fx,
 } from "./draw";
@@ -121,7 +124,7 @@ export function TableTennis({ locale, start, onSwitch }: { locale: Locale; start
     levelN: 1,
     rival: HOPS as Rival,
     rand: rng(Date.now() >>> 0),
-    target: 0,
+    target: { x: 0, z: -18 },
     keys: { left: false, right: false, up: false, down: false },
     acc: 0,
     last: 0,
@@ -192,7 +195,7 @@ export function TableTennis({ locale, start, onSwitch }: { locale: Locale; start
       }
       gg.rival = r;
       gg.m.pace = gg.teach ? 0.85 : 1;
-      gg.target = 0;
+      gg.target = { x: 0, z: -18 };
       setRival(r);
       setLevelN(gg.levelN);
       setStat("ready");
@@ -372,11 +375,12 @@ export function TableTennis({ locale, start, onSwitch }: { locale: Locale; start
       if (!cv) return;
       if (m && gg.status === "playing") {
         // keyboard: glide, and hold ↑ / ↓ for spin
+        // keyboard: ←/→ across, ↑/↓ forward and back (a quick ↑ into the ball is a topspin swing)
         const dir = (gg.keys.right ? 1 : 0) - (gg.keys.left ? 1 : 0);
-        if (dir) gg.target = clamp(gg.target + dir * 260 * dt, -110, 110);
-        const keySpin = (gg.keys.up ? 1 : 0) - (gg.keys.down ? 1 : 0);
-        if (keySpin) m.swipe = keySpin;
-        else if (now - gg.swipeT > 220) m.swipe *= 0.85;
+        if (dir) gg.target.x = clamp(gg.target.x + dir * 300 * dt, -110, 110);
+        const fwd = (gg.keys.up ? 1 : 0) - (gg.keys.down ? 1 : 0);
+        if (fwd) gg.target.z = clamp(gg.target.z + fwd * 700 * dt, PAD_Z_MIN, PAD_Z_MAX);
+        else if (!drag.current) gg.target.z += (-18 - gg.target.z) * Math.min(1, dt * 1.5);
         gg.acc += dt;
         let k = 0;
         while (gg.acc >= STEP && k < 10) {
@@ -443,7 +447,7 @@ export function TableTennis({ locale, start, onSwitch }: { locale: Locale; start
         for (const sd of [0, 1]) gg.swing[sd] = Math.max(0, gg.swing[sd] - dt * 5);
         const farReach = m.style.reach;
         const nearReach = PLAYER_REACH[m.diff];
-        if (gg.coach) drawCoach(ctx, gg.coach.x, gg.coach.landX, gg.coach.landZ, nearReach, now);
+        if (gg.coach) drawCoach(ctx, gg.coach.x, gg.coach.z, gg.coach.landX, gg.coach.landZ, nearReach, now);
         drawPaddle(ctx, m.pads[1].x, 1, farReach, gg.rival.color, "#1A0A24", gg.swing[1], -m.pads[1].vx / 600);
         // trail
         if (m.phase === "rally" || m.phase === "point") {
@@ -456,7 +460,7 @@ export function TableTennis({ locale, start, onSwitch }: { locale: Locale; start
         gg.netFlash = Math.max(0, gg.netFlash - dt * 3);
         drawNet(ctx, gg.netFlash);
         if (!behindNet) drawBall(ctx, b.x, b.y, b.z, reduced.current ? [] : gg.trail, m.smashing);
-        drawPaddle(ctx, m.pads[0].x, 0, nearReach, CYAN, "#C21E50", gg.swing[0], m.pads[0].vx / 600);
+        drawPaddle(ctx, m.pads[0].x, 0, nearReach, CYAN, "#C21E50", gg.swing[0], m.pads[0].vx / 600, m.pads[0].z);
       }
       if (!reduced.current) drawDust(ctx, now, false);
       gg.fx = stepFx(ctx, gg.fx, dt);
@@ -517,13 +521,12 @@ export function TableTennis({ locale, start, onSwitch }: { locale: Locale; start
     if (map) mapList.current?.querySelector("[data-current]")?.scrollIntoView({ block: "center" });
   }, [map]);
 
-  /** Screen x (CSS px) → table x at your paddle's depth. */
-  const toTableX = (clientX: number) => {
+  /** Screen point (CSS px) → where on the table your paddle should be. */
+  const toTable = (clientX: number, clientY: number) => {
     const r = canvas.current?.getBoundingClientRect();
-    if (!r) return 0;
-    const sx = ((clientX - r.left) / r.width) * VW;
-    const [, , k] = proj(0, 24, -18);
-    return (sx - VW / 2) / k;
+    if (!r) return { x: 0, z: -18 };
+    const p = unproj(((clientX - r.left) / r.width) * VW, ((clientY - r.top) / r.width) * VW);
+    return { x: clamp(p.x, -110, 110), z: clamp(p.z, PAD_Z_MIN, PAD_Z_MAX) };
   };
   const onDown = (e: RPointerEvent) => {
     const gg = g.current;
@@ -537,38 +540,28 @@ export function TableTennis({ locale, start, onSwitch }: { locale: Locale; start
       /* not capturable */
     }
     if (gg.status !== "playing") startPlay();
-    if (mouse) gg.target = toTableX(e.clientX);
+    if (mouse) gg.target = toTable(e.clientX, e.clientY);
   };
   const onMove = (e: RPointerEvent) => {
     const gg = g.current;
     const m = gg.m;
     if (!m || gg.status !== "playing") return;
     const d = drag.current;
-    const now = performance.now();
-    // vertical movement while hitting = spin (up: topspin, down: backspin)
-    const dyT = (now - gg.swipeT) / 1000;
-    if (dyT > 0) {
-      const vy = (e.clientY - gg.swipeY) / Math.max(0.008, dyT);
-      if (Math.abs(vy) > 250) {
-        m.swipe = clamp(-vy / 1400, -1, 1);
-        gg.swipeT = now;
-      }
-    }
-    gg.swipeY = e.clientY;
-    if (dyT > 0.03) gg.swipeT = Math.max(gg.swipeT, now - 300);
     if (e.pointerType === "mouse") {
-      gg.target = toTableX(e.clientX);
+      gg.target = toTable(e.clientX, e.clientY);
       return;
     }
     if (!d || d.id !== e.pointerId) return;
+    // a finger moves the paddle like a hand: across, and up / down the screen = forward / back
     const r = canvas.current?.getBoundingClientRect();
     const kk = r ? r.width / VW : 1;
-    const [, , pk] = proj(0, 24, -18);
+    const [, , pk] = proj(0, 24, gg.target.z);
     const dx = (e.clientX - d.x) / kk / pk;
+    const dz = -(e.clientY - d.y) / kk / pk;
     d.moved += Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y);
     d.x = e.clientX;
     d.y = e.clientY;
-    gg.target = clamp(gg.target + dx * 1.35, -110, 110);
+    gg.target = { x: clamp(gg.target.x + dx * 1.35, -110, 110), z: clamp(gg.target.z + dz * 1.25, PAD_Z_MIN, PAD_Z_MAX) };
   };
   const onUp = (e: RPointerEvent) => {
     const d = drag.current;
@@ -631,13 +624,13 @@ export function TableTennis({ locale, start, onSwitch }: { locale: Locale; start
 
   // test hook
   useEffect(() => {
-    const w = window as unknown as { __GL_TEST__?: boolean; __tt?: () => unknown; __ttMove?: (x: number) => void; __ttFill?: () => void; __ttWin?: () => void };
+    const w = window as unknown as { __GL_TEST__?: boolean; __tt?: () => unknown; __ttMove?: (x: number, z?: number) => void; __ttFill?: () => void; __ttWin?: () => void };
     if (!w.__GL_TEST__) return;
     w.__tt = () => {
       const m = g.current.m;
       return m && { phase: m.phase, score: m.score, games: m.games, server: m.server, last: m.last, rally: m.rally, ball: m.ball, pads: m.pads, meter: m.meter, status: g.current.status, mode: g.current.mode, levelN: g.current.levelN };
     };
-    w.__ttMove = (x) => (g.current.target = x);
+    w.__ttMove = (x, z) => (g.current.target = { x, z: z ?? g.current.target.z });
     w.__ttFill = () => {
       if (g.current.m) g.current.m.meter = SMASH_FILL;
     };

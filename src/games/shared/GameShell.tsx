@@ -311,6 +311,7 @@ export function GameShell(p: Props) {
 
   return (
     <div
+      data-gl-game
       className={`${ms.root} ${s.root}`}
       style={
         accent

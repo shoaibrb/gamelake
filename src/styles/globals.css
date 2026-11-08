@@ -256,3 +256,17 @@ html[data-embed] body::before {
 html[data-app] [data-app-hide] {
   display: none !important;
 }
+
+/* games: a swipe, drag or long press never selects text or opens the phone's copy / look-up menu */
+[data-gl-game] {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+[data-gl-game] input,
+[data-gl-game] textarea,
+[data-gl-game] [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}

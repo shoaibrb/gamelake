@@ -25,6 +25,12 @@ export function proj(x: number, y: number, z: number): [number, number, number] 
   return [VW / 2 + x * k, HY + (CAM_H - y) * k, k];
 }
 
+/** Screen point → table point (x, z) at height y (where your paddle is held). */
+export function unproj(sx: number, sy: number, y = 24): { x: number; z: number } {
+  const d = (F * (CAM_H - y)) / Math.max(1, sy - HY);
+  return { x: ((sx - VW / 2) * d) / F, z: d + CAM_Z };
+}
+
 function poly(c: CanvasRenderingContext2D, pts: [number, number, number][]) {
   c.beginPath();
   pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
@@ -276,10 +282,18 @@ export function drawNet(c: CanvasRenderingContext2D, flash: number) {
 }
 
 /** A paddle at table x, held at height y over the hitting line of `side`. */
-export function drawPaddle(c: CanvasRenderingContext2D, x: number, side: 0 | 1, reach: number, rim: string, rubber: string, swing: number, tilt: number) {
-  const z = side === 0 ? -HIT_BACK : TL + HIT_BACK;
+export function drawPaddle(c: CanvasRenderingContext2D, x: number, side: 0 | 1, reach: number, rim: string, rubber: string, swing: number, tilt: number, zAt?: number) {
+  const z = zAt ?? (side === 0 ? -HIT_BACK : TL + HIT_BACK);
   const [px, py, k] = proj(x, 24, z);
   const r = reach * k;
+  // its shadow on the table (when over it): shows how far forward it is
+  if (Math.abs(x) <= TW / 2 && z >= 0 && z <= TL) {
+    const sp = proj(x, 0, z);
+    c.fillStyle = "rgba(62,230,255,0.18)";
+    c.beginPath();
+    c.ellipse(sp[0], sp[1], r * 0.9, r * 0.28, 0, 0, 7);
+    c.fill();
+  }
   c.save();
   c.translate(px, py);
   c.rotate(tilt * 0.35 + (side === 0 ? -0.15 : 0.15));
@@ -426,9 +440,9 @@ export function stepFx(c: CanvasRenderingContext2D, fx: Fx[], dt: number): Fx[] 
 }
 
 /** "Teach me": a glowing ring where your paddle should be, and where the ball will bounce. */
-export function drawCoach(c: CanvasRenderingContext2D, x: number, landX: number, landZ: number, reach: number, now: number) {
+export function drawCoach(c: CanvasRenderingContext2D, x: number, z: number, landX: number, landZ: number, reach: number, now: number) {
   const pulse = 0.6 + 0.4 * Math.sin(now / 160);
-  const [px, py, k] = proj(x, 24, -HIT_BACK);
+  const [px, py, k] = proj(x, 24, z);
   c.save();
   c.strokeStyle = LIME;
   c.globalAlpha = pulse;

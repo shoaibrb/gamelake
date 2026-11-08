@@ -5,9 +5,10 @@
  * table), the far player side 1. Units are centimetres and seconds; time runs a little slow (gravity is
  * lower than real) so it plays well on a phone.
  *
- * Shots aim for a landing spot: the paddle's contact point picks the line (the middle is safe, the edges
- * aim wide and can miss the table), a swipe up or down adds topspin or backspin, the paddle's sideways
- * speed adds a curve, and a Smash is a fast, deep shot that's hard to return.
+ * Your paddle moves across AND forward / back (z), and it hits the ball wherever it meets it after the
+ * bounce on your side. The contact point picks the line (the middle is safe, the edges aim wide and can
+ * miss the table); swinging forward into the ball gives topspin and pace, pulling back gives backspin,
+ * a sideways swing curves it, and swinging hard into a high ball smashes it (as does the Smash meter).
  * Pure (no browser APIs); the AI takes a random source so tests can seed it.
  */
 
@@ -22,6 +23,14 @@ export const STEP = 1 / 120;
 export const HIT_BACK = 18;
 /** How far a paddle can go sideways (centre). */
 export const PAD_X = TW / 2 + 40;
+/** How far back and forward (over your half) your paddle can go, and how close in depth it must meet the ball. */
+export const PAD_Z_MIN = -80;
+export const PAD_Z_MAX = 75;
+export const HIT_DEPTH = 15;
+/** Forward paddle speed (cm/s) that counts as a full swing: topspin 1, and a smash on a high ball. */
+export const SWING = 620;
+/** A ball this high (cm over the table) can be smashed by swinging hard into it. */
+export const SMASH_HEIGHT = 34;
 /** Restitution of a table bounce. */
 const BOUNCE = 0.86;
 
@@ -84,7 +93,7 @@ export const SMASH_FILL = 8;
 export const TARGET = 11;
 
 export type Phase = "serve" | "rally" | "point" | "over";
-export type Pad = { x: number; vx: number };
+export type Pad = { x: number; z: number; vx: number; vz: number };
 export type Match = {
   diff: Diff;
   style: Style;
@@ -118,7 +127,7 @@ export type Match = {
   ai: { aim: number; wait: number; plan: number };
   /** Speed factor ("Teach me" slows the game a little). */
   pace: number;
-  /** Your swipe at the moment of the hit: topspin (+) / backspin (−) −1 … 1. */
+  /** Your swipe at the moment of the hit (keyboard / old input): topspin (+) / backspin (−) −1 … 1. */
   swipe: number;
 };
 
@@ -143,8 +152,8 @@ export function newMatch(diff: Diff, style: Style, bestOf = 1, first: Side = 0):
     style,
     ball: { x: 0, y: 30, z: -HIT_BACK, vx: 0, vy: 0, vz: 0, top: 0, curve: 0 },
     pads: [
-      { x: 0, vx: 0 },
-      { x: 0, vx: 0 },
+      { x: 0, z: -HIT_BACK, vx: 0, vz: 0 },
+      { x: 0, z: TL + HIT_BACK, vx: 0, vz: 0 },
     ],
     score: [0, 0],
     games: [0, 0],
@@ -174,7 +183,7 @@ export function newMatch(diff: Diff, style: Style, bestOf = 1, first: Side = 0):
 function placeServe(m: Match) {
   const s = m.server;
   const p = m.pads[s];
-  m.ball = { x: p.x * 0.9, y: 26, z: s === 0 ? -HIT_BACK + 4 : TL + HIT_BACK - 4, vx: 0, vy: 0, vz: 0, top: 0, curve: 0 };
+  m.ball = { x: p.x * 0.9, y: 26, z: s === 0 ? Math.min(-6, p.z + 4) : TL + HIT_BACK - 4, vx: 0, vy: 0, vz: 0, top: 0, curve: 0 };
   m.bounces = [0, 0];
   m.rally = 0;
   m.smashing = false;
@@ -269,15 +278,15 @@ export function stepBall(b: Ball, dt: number): "bounce" | "net" | "floor" | null
 }
 
 /** Where (x) and when the ball will cross `side`'s hitting line, following bounces (null if it won't). */
-export function predict(b0: Ball, side: Side): { x: number; y: number; n: number; bounces: number } | null {
+export function predict(b0: Ball, side: Side, at?: number): { x: number; y: number; n: number; bounces: number } | null {
   const b = { ...b0 };
-  const line = side === 0 ? -HIT_BACK : TL + HIT_BACK;
+  const line = at ?? (side === 0 ? -HIT_BACK : TL + HIT_BACK);
   let bounces = 0;
   for (let n = 0; n < 600; n++) {
     const r = stepBall(b, STEP);
     if (r === "bounce" && (side === 0 ? b.z < TL / 2 : b.z > TL / 2)) bounces++;
     if (r === "net" || r === "floor") return null;
-    if (side === 0 ? b.z <= line : b.z >= line) return { x: b.x, y: b.y, n, bounces };
+    if ((side === 0 ? b.z <= line : b.z >= line) && (at === undefined || bounces > 0)) return { x: b.x, y: b.y, n, bounces };
   }
   return null;
 }
@@ -321,21 +330,20 @@ export function serve(m: Match, side: Side, u: number, top = 0) {
   return true;
 }
 
-/**
- * One physics step. `you` is your paddle target x (side 0), and the AI moves side 1. In a 2-player game
- * pass both targets and no AI.
- */
-export function tick(m: Match, you: number, rand: () => number, dt = STEP) {
+/** One physics step. `you` is where your paddle is heading (x across, z forward / back); the AI moves side 1. */
+export function tick(m: Match, you: { x: number; z: number }, rand: () => number, dt = STEP) {
   dt *= m.pace;
   m.t += dt;
   m.time += dt;
   // your paddle: follows your finger (fast, but not teleporting)
   const p0 = m.pads[0];
-  const nx = clamp(you, -PAD_X, PAD_X);
-  const max = 900 * dt;
-  const dx = clamp(nx - p0.x, -max, max);
-  p0.vx = p0.vx * 0.6 + (dx / dt) * 0.4;
+  const max = 1100 * dt;
+  const dx = clamp(clamp(you.x, -PAD_X, PAD_X) - p0.x, -max, max);
+  const dz = clamp(clamp(you.z, PAD_Z_MIN, PAD_Z_MAX) - p0.z, -max, max);
+  p0.vx = p0.vx * 0.55 + (dx / dt) * 0.45;
+  p0.vz = p0.vz * 0.55 + (dz / dt) * 0.45;
   p0.x += dx;
+  p0.z += dz;
   moveAi(m, rand, dt);
 
   if (m.phase === "point") {
@@ -369,7 +377,7 @@ export function tick(m: Match, you: number, rand: () => number, dt = STEP) {
     if (m.bounces[side] >= 2) {
       // a short ball bouncing twice: the receiver steps in and plays it if their paddle is close enough
       const reach = side === 0 ? PLAYER_REACH[m.diff] : m.style.reach;
-      if (Math.abs(b.x - m.pads[side].x) <= reach + R) return hitNow(m, side, rand);
+      if (side === 1 && Math.abs(b.x - m.pads[side].x) <= reach + R) return hitNow(m, side, rand);
       return award(m, (1 - side) as Side, "double");
     }
   } else if (r === "net") {
@@ -381,18 +389,25 @@ export function tick(m: Match, you: number, rand: () => number, dt = STEP) {
     return award(m, m.bounces[recv] > 0 ? m.last : recv, m.bounces[recv] > 0 ? "miss" : "out");
   }
 
-  // reaching a hitting line
-  for (const side of [0, 1] as Side[]) {
-    const line = side === 0 ? -HIT_BACK : TL + HIT_BACK;
-    const crossed = side === 0 ? pz > line && b.z <= line : pz < line && b.z >= line;
-    if (!crossed || m.last === side) continue;
-    if (m.bounces[side] === 0) {
-      // it never touched your side: out, the hitter loses (you let it go)
-      return award(m, side, "out");
+  if (m.last === 1) {
+    // your side: the ball must bounce first; then your paddle plays it wherever it meets it
+    if (m.bounces[0] === 0) {
+      if (pz > -HIT_BACK && b.z <= -HIT_BACK) return award(m, 0, "out"); // long: it never touched your side
+      return;
     }
-    const reach = side === 0 ? PLAYER_REACH[m.diff] : m.style.reach * (m.smashing ? 0.55 : 1);
-    if (Math.abs(b.x - m.pads[side].x) > reach + R || b.y > 90) return award(m, (1 - side) as Side, "miss");
-    return hitNow(m, side, rand);
+    const p = m.pads[0];
+    const reach = PLAYER_REACH[m.diff];
+    if (Math.abs(b.x - p.x) <= reach + R && Math.abs(b.z - p.z) <= HIT_DEPTH && b.y <= 85) return hitNow(m, 0, rand);
+    if (b.z < PAD_Z_MIN - 25) return award(m, 1, "miss");
+    return;
+  }
+  // the far side's hitting line
+  const line = TL + HIT_BACK;
+  if (pz < line && b.z >= line) {
+    if (m.bounces[1] === 0) return award(m, 1, "out");
+    const reach = m.style.reach * (m.smashing ? 0.55 : 1);
+    if (Math.abs(b.x - m.pads[1].x) > reach + R || b.y > 90) return award(m, 0, "miss");
+    return hitNow(m, 1, rand);
   }
 }
 
@@ -404,13 +419,19 @@ function hitNow(m: Match, side: Side, rand: () => number) {
   const off = b.x - pad.x;
   const u = clamp((side === 0 ? off : -off) / (reach + R), -1.2, 1.2);
   if (side === 0) {
-    const smash = m.armed && m.meter >= SMASH_FILL;
-    if (smash) {
+    // the swing: forward into the ball = topspin and pace, pulling back = backspin; a hard swing into a high ball smashes
+    const swing = clamp(pad.vz / SWING, -1, 1.4);
+    const top = clamp(swing + m.swipe, -1, 1);
+    const power = m.armed && m.meter >= SMASH_FILL;
+    const skill = b.y >= SMASH_HEIGHT && swing >= 0.9;
+    const smash = power || skill;
+    if (power) {
       m.armed = false;
       m.meter = 0;
     }
-    strike(m, 0, u, m.swipe, clamp(pad.vx * 0.55, -260, 260), PLAYER_PACE[m.diff], smash);
-    if (!smash) m.meter = Math.min(SMASH_FILL, m.meter + 1);
+    const pace = PLAYER_PACE[m.diff] * (1 - clamp(swing, -0.3, 1) * 0.12);
+    strike(m, 0, u, top, clamp(pad.vx * 0.55, -260, 260), pace, smash);
+    if (!power) m.meter = Math.min(SMASH_FILL, m.meter + 1);
   } else aiShot(m, u, rand);
 }
 
@@ -455,9 +476,11 @@ function moveAi(m: Match, rand: () => number, dt: number) {
 }
 
 /** The ball's hitting spot on your side for "Teach me": where to put the paddle (null when it isn't coming to you). */
-export function coach(m: Match): { x: number; landX: number; landZ: number } | null {
+export function coach(m: Match): { x: number; z: number; landX: number; landZ: number } | null {
   if (m.phase !== "rally" || m.last !== 1) return null;
-  const f = predict(m.ball, 0);
+  // where the ball will be when it reaches your paddle's depth (or the usual spot behind the table)
+  const z = Math.min(m.pads[0].z, 10);
+  const f = predict(m.ball, 0, z) ?? predict(m.ball, 0);
   if (!f) return null;
   // where it bounces on your side
   const b = { ...m.ball };
@@ -465,7 +488,7 @@ export function coach(m: Match): { x: number; landX: number; landZ: number } | n
   for (let n = 0; n < 600 && !land; n++) {
     if (stepBall(b, STEP) === "bounce" && b.z < TL / 2) land = { x: b.x, z: b.z };
   }
-  return { x: f.x, landX: land?.x ?? f.x, landZ: land?.z ?? 20 };
+  return { x: f.x, z, landX: land?.x ?? f.x, landZ: land?.z ?? 20 };
 }
 
 /** A seeded random source. */
