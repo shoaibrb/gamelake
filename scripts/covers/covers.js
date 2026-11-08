@@ -1641,7 +1641,7 @@ function spadesOld() {
 }
 
 /* ---------- Batak: hearts are trumps (the badge), a small heart cuts the Ace and King of clubs, your trumps fanned, the winning bid on a lily pad ---------- */
-function batak() {
+function batakOld() {
   let o = sh(200, 352, 168, 15, 0.3);
   o += `<ellipse cx="200" cy="222" rx="178" ry="116" fill="#0E5A47"/><ellipse cx="200" cy="212" rx="178" ry="116" fill="#1D7A55"/>`;
   o += `<ellipse cx="200" cy="212" rx="158" ry="98" fill="none" stroke="#2E9468" stroke-width="3" opacity=".7"/>`;
@@ -2009,6 +2009,35 @@ function batakD() {
   ["Ah", "Kh", "Jh", "10h", "7h"].forEach((c, i) => {
     o += `<g transform="rotate(${(i - 2) * 12} 200 470)">${card(166, 296, 68, 95, c, true)}</g>`;
   });
+  return o;
+}
+
+/* Batak option E: no lake. A Turkish tile pattern behind the must-raise staircase, a small heart trump cutting the Ace of clubs in a burst, the winning bid on a plaque */
+function batak() {
+  const pt = U("tp"), vg = U("tv");
+  let o = fullBg([[0, "#123F66"], [1, "#0A1D3A"]]);
+  // an eight-pointed star tile, repeated
+  o += `<defs><pattern id="${pt}" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">` +
+    `<rect x="14" y="14" width="36" height="36" fill="none" stroke="#3E86B5" stroke-width="2" opacity=".5"/><rect x="14" y="14" width="36" height="36" fill="none" stroke="#3E86B5" stroke-width="2" opacity=".5" transform="rotate(45 32 32)"/>` +
+    `<circle cx="32" cy="32" r="5" fill="#E26A5A" opacity=".55"/><circle cx="0" cy="0" r="3" fill="#3E86B5" opacity=".5"/><circle cx="64" cy="0" r="3" fill="#3E86B5" opacity=".5"/><circle cx="0" cy="64" r="3" fill="#3E86B5" opacity=".5"/><circle cx="64" cy="64" r="3" fill="#3E86B5" opacity=".5"/></pattern>` +
+    `<radialGradient id="${vg}" cx="70%" cy="30%" r="80%"><stop offset="0" stop-color="#0A1D3A" stop-opacity="0"/><stop offset="1" stop-color="#0A1D3A" stop-opacity=".75"/></radialGradient></defs>`;
+  o += `<rect width="400" height="400" fill="url(#${pt})"/><rect width="400" height="400" fill="url(#${vg})"/>`;
+  // the burst where the trump lands
+  let rays = "";
+  for (let i = 0; i < 14; i++) {
+    const a = (i * 360) / 14, w = 5;
+    rays += `<path d="M0 0 L${f(150 * Math.cos(((a - w) * Math.PI) / 180))} ${f(150 * Math.sin(((a - w) * Math.PI) / 180))} L${f(150 * Math.cos(((a + w) * Math.PI) / 180))} ${f(150 * Math.sin(((a + w) * Math.PI) / 180))}Z"/>`;
+  }
+  o += `<g transform="translate(326 122)" fill="#FFE9B0" opacity=".22">${rays}</g>` + glowAt(326, 122, 80, "#FFD27A", 0.5, 22);
+  // the staircase of clubs, each one higher than the last
+  const steps = [["7c", 62, 300, 52, -12], ["10c", 110, 264, 58, -8], ["Jc", 158, 228, 64, -4], ["Qc", 208, 192, 70, 0], ["Kc", 262, 154, 78, 5], ["Ac", 326, 112, 90, 9]];
+  steps.forEach(([c, cx, cy, w, r]) => { o += ssh(cx + 4, cy + w * 0.74, w * 0.42, 5, 0.4, 4) + at(c, cx, cy, w, r); });
+  // the small trump cutting the Ace
+  o += `<g transform="rotate(-16 340 176)">${card(314, 134, 52, 73, "2h", true)}<rect x="310" y="130" width="60" height="81" rx="9" fill="none" stroke="#FFE9B0" stroke-width="3"/></g>`;
+  o += `<path d="M296 190 L270 206 M304 206 L284 232 M360 214 L378 236" stroke="#FFF6D6" stroke-width="3.5" stroke-linecap="round"/>`;
+  o += sparkle(380, 96, 10) + sparkle(292, 128, 7, "#FFF6C8", 0.9) + sparkle(150, 160, 6, "#FFF6C8", 0.7);
+  // the winning bid and its trump on a plaque
+  o += `<g transform="rotate(-6 78 78)">` + slab(32, 38, 92, 66, 16, "#FFF8EA", "#D9C9A3", 7) + T(66, 70, "9", 52, INK) + `<circle cx="104" cy="58" r="14" fill="#FFF8EA" stroke="#E2C56D" stroke-width="1.5"/>` + suitAt("h", 95, 49, 18) + `</g>`;
   return o;
 }
 
@@ -3959,7 +3988,7 @@ const COVERS = {
 void wordsearch, void crossword, void tictactoe, void connect4, void chess, void solitaire, void spider, void freecell, void mahjong, void g2048, void wordguess, void bubbleshooter, void jigsaw, void reversi, void watersort, void dominoes, void memory, void snake, void snakeN, void nonograms, void wordladder;
 void checkers;
 void airhockeyLake;
-void heartsOld, void spadesOld, void beloteOld, void pinochleOld, void batakB, void batakC, void batakD, void burracoA, void burracoB, void burracoC, void burracoD, void burracoE, void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
+void heartsOld, void spadesOld, void beloteOld, void pinochleOld, void batakOld, void batakB, void batakC, void batakD, void burracoA, void burracoB, void burracoC, void burracoD, void burracoE, void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
 
 const q = new URLSearchParams(location.search);
 if (q.has("render")) document.body.classList.add("render");
