@@ -138,7 +138,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Le scale diventano più facili man mano che impari quali parole hanno molte vicine. Parti da Facile (parole di 3 lettere, par 3 o 4), passa a Medio e Difficile, e gioca la scala **Ogni giorno** da 4 lettere in [Scala di parole](/it/giochi/scala-di-parole/), una nuova ogni giorno. Per allenarti con carta e penna, prova i nostri [esempi di scala di parole con soluzioni](/guides/word-ladder-examples/), e se sei alle prime armi leggi prima [come si gioca a scala di parole](/it/guide/come-si-gioca-a-scala-di-parole/).",
+          text: "Le scale diventano più facili man mano che impari quali parole hanno molte vicine. Parti da Facile (parole di 3 lettere, par 3 o 4), passa a Medio e Difficile, e gioca la scala **Ogni giorno** da 4 lettere in [Scala di parole](/it/giochi/scala-di-parole/), una nuova ogni giorno. Per allenarti con carta e penna, prova i nostri [esempi di scala di parole con soluzioni](/it/guide/esempi-scala-di-parole/), e se sei alle prime armi leggi prima [come si gioca a scala di parole](/it/guide/come-si-gioca-a-scala-di-parole/).",
         },
         {
           type: "p",

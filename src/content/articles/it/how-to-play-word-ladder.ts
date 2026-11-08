@@ -112,7 +112,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "L'elenco di parole accetta le forme comuni, come i plurali e i verbi coniugati, ma non i nomi propri né le sigle. Se prima vuoi scaldarti su carta, prova i nostri [esempi di Scala di parole con le soluzioni](/guides/word-ladder-examples/), divisi negli stessi tre livelli.",
+          text: "L'elenco di parole accetta le forme comuni, come i plurali e i verbi coniugati, ma non i nomi propri né le sigle. Se prima vuoi scaldarti su carta, prova i nostri [esempi di Scala di parole con le soluzioni](/it/guide/esempi-scala-di-parole/), divisi negli stessi tre livelli.",
         },
       ],
     },

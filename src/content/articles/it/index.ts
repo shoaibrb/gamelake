@@ -19,6 +19,7 @@ import t_castling_en_passant_stalemate from "./castling-en-passant-stalemate";
 import t_checkers_rules_jumps_kings from "./checkers-rules-jumps-kings";
 import t_chinese_checkers_strategy from "./chinese-checkers-strategy";
 import t_cribbage_scoring from "./cribbage-scoring";
+import t_crossword_tips from "./crossword-tips";
 import t_date_night_questions from "./date-night-questions";
 import t_deep_questions_for_couples from "./deep-questions-for-couples";
 import t_dinosaur_game_high_score_tips from "./dinosaur-game-high-score-tips";
@@ -36,6 +37,7 @@ import t_hearts_strategy from "./hearts-strategy";
 import t_hot_takes_questions_for_couples from "./hot-takes-questions-for-couples";
 import t_how_chess_pieces_move from "./how-chess-pieces-move";
 import t_how_to_beat_the_snake_game from "./how-to-beat-the-snake-game";
+import t_how_to_do_a_crossword_puzzle from "./how-to-do-a-crossword-puzzle";
 import t_how_to_do_a_jigsaw_puzzle from "./how-to-do-a-jigsaw-puzzle";
 import t_how_to_do_a_jigsaw_puzzle_faster from "./how-to-do-a-jigsaw-puzzle-faster";
 import t_how_to_find_words_in_a_word_search from "./how-to-find-words-in-a-word-search";
@@ -151,6 +153,7 @@ import t_water_sort_puzzle_tips from "./water-sort-puzzle-tips";
 import t_whack_a_mole_tips from "./whack-a-mole-tips";
 import t_what_is_whack_a_mole from "./what-is-whack-a-mole";
 import t_word_groups_strategy from "./word-groups-strategy";
+import t_word_ladder_examples from "./word-ladder-examples";
 import t_word_ladder_tips from "./word-ladder-tips";
 import t_word_search_for_kids from "./word-search-for-kids";
 import t_would_you_rather_questions_for_couples from "./would-you-rather-questions-for-couples";
@@ -178,6 +181,7 @@ export const translations: TranslatedArticle[] = [
   t_checkers_rules_jumps_kings,
   t_chinese_checkers_strategy,
   t_cribbage_scoring,
+  t_crossword_tips,
   t_date_night_questions,
   t_deep_questions_for_couples,
   t_dinosaur_game_high_score_tips,
@@ -195,6 +199,7 @@ export const translations: TranslatedArticle[] = [
   t_hot_takes_questions_for_couples,
   t_how_chess_pieces_move,
   t_how_to_beat_the_snake_game,
+  t_how_to_do_a_crossword_puzzle,
   t_how_to_do_a_jigsaw_puzzle,
   t_how_to_do_a_jigsaw_puzzle_faster,
   t_how_to_find_words_in_a_word_search,
@@ -310,6 +315,7 @@ export const translations: TranslatedArticle[] = [
   t_whack_a_mole_tips,
   t_what_is_whack_a_mole,
   t_word_groups_strategy,
+  t_word_ladder_examples,
   t_word_ladder_tips,
   t_word_search_for_kids,
   t_would_you_rather_questions_for_couples,
