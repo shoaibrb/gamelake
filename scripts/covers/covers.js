@@ -1873,6 +1873,55 @@ function scala40() {
   return o;
 }
 
+function arrow(x1, y1, cx, cy, x2, y2, col, w = 6) {
+  const a = Math.atan2(y2 - cy, x2 - cx), h = 16;
+  const p1 = [x2 - h * Math.cos(a - 0.5), y2 - h * Math.sin(a - 0.5)], p2 = [x2 - h * Math.cos(a + 0.5), y2 - h * Math.sin(a + 0.5)];
+  return `<path d="M${x1} ${y1} Q${cx} ${cy} ${x2 - 4 * Math.cos(a)} ${y2 - 4 * Math.sin(a)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2} ${y2} L${p1[0]} ${p1[1]} M${x2} ${y2} L${p2[0]} ${p2[1]}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
+}
+
+// Option A: three melds on green felt, one card lifted out of the middle run and carried to the set
+function machiavelliA() {
+  let o = fullBg([[0, "#1D6B52"], [0.6, "#114537"], [1, "#0A2C25"]]);
+  o += spot(200, 220, 200, 150, 0.12);
+  o += ssh(200, 392, 170, 8, 0.45, 5);
+  ["3h", "4h", "5h", "6h", "7h"].forEach((c, i) => { o += card(40 + i * 62, 268, 66, 92, c, true); });
+  ["9s", "9h", "9d"].forEach((c, i) => { o += card(40 + i * 40, 60, 62, 88, c, true); });
+  ["Qc", "Kc", "Ac"].forEach((c, i) => { o += card(236 + i * 40, 60, 62, 88, c, true); });
+  o += glowAt(200, 240, 50, LIME, 0.5, 16);
+  o += `<g transform="rotate(-8 200 196)">${card(166, 146, 68, 96, "9c", true)}<rect x="162" y="142" width="76" height="104" rx="12" fill="none" stroke="${LIME}" stroke-width="3"/></g>`;
+  o += arrow(180, 250, 120, 190, 130, 160, "#fff", 5);
+  o += `<rect x="${40 + 3 * 62 - 2}" y="270" width="60" height="88" rx="9" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 5" opacity=".35"/>`;
+  o += sparkle(296, 190, 9) + sparkle(100, 230, 6, "#FFF6C8", 0.8);
+  return o;
+}
+// Option B: one long run split in two by a card that hops over
+function machiavelliB() {
+  let o = fullBg([[0, "#2B3A8C"], [0.6, "#1A2260"], [1, "#0E1340"]]);
+  o += spot(200, 200, 200, 150, 0.16);
+  [[40, 44, 1.8], [96, 90, 1.3], [150, 36, 1.5], [350, 60, 1.4], [372, 200, 1.6], [24, 196, 1.2]].forEach(([x, y, r]) => { o += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".7"/>`; });
+  o += ssh(200, 372, 170, 8, 0.45, 5);
+  ["4s", "5s", "6s"].forEach((c, i) => { o += card(24 + i * 56, 262, 62, 88, c, true); });
+  ["8s", "9s", "10s"].forEach((c, i) => { o += card(214 + i * 56, 262, 62, 88, c, true); });
+  o += glowAt(200, 150, 70, "#F5B83B", 0.55, 18);
+  o += `<g transform="rotate(-6 200 160)">${card(160, 100, 80, 112, "7s", true)}<rect x="156" y="96" width="88" height="120" rx="12" fill="none" stroke="#F5B83B" stroke-width="3.5"/></g>`;
+  o += arrow(110, 250, 150, 220, 168, 232, "#fff", 5) + arrow(290, 250, 250, 220, 232, 232, "#fff", 5);
+  o += coin(334, 76, "∞", 30) + sparkle(120, 120, 8) + sparkle(300, 150, 6, "#FFF6C8", 0.8);
+  return o;
+}
+// Option C: three rows, two cards swapping places with a double arrow
+function machiavelliC() {
+  let o = fullBg([[0, "#8A2A3B"], [0.6, "#511726"], [1, "#2E0C16"]]);
+  o += spot(200, 200, 200, 150, 0.14);
+  o += ssh(200, 388, 170, 8, 0.45, 5);
+  const rows = [["2d", "3d", "4d", "5d"], ["Jh", "Jc", "Js"], ["7c", "8c", "9c", "10c"]];
+  rows.forEach((r, ri) => { r.forEach((c, i) => { o += card(34 + i * 58 + (ri === 1 ? 58 : 0), 40 + ri * 112, 62, 88, c, true); }); });
+  o += glowAt(210, 150, 44, LIME, 0.5, 14) + glowAt(210, 262, 44, "#F26B3A", 0.5, 14);
+  o += `<rect x="${34 + 3 * 58 - 2}" y="${38}" width="66" height="92" rx="10" fill="none" stroke="${LIME}" stroke-width="3"/><rect x="${34 + 3 * 58 - 2}" y="${262}" width="66" height="92" rx="10" fill="none" stroke="#F26B3A" stroke-width="3" stroke-dasharray="7 6"/>`;
+  o += arrow(330, 140, 366, 200, 330, 258, "#fff", 5) + arrow(330, 258, 304, 200, 330, 142, "#fff", 5);
+  o += sparkle(366, 90, 9) + sparkle(60, 372, 6, "#FFF6C8", 0.8);
+  return o;
+}
+
 function burraco() {
   let o = ssh(220, 388, 170, 15, 0.5, 9);
   o += `<g transform="rotate(8 200 200)">`;
@@ -4150,6 +4199,9 @@ const COVERS = {
   batak,
   pinochle,
   burraco,
+  machiavelliA,
+  machiavelliB,
+  machiavelliC,
   scala40,
   farkle,
   okey,
