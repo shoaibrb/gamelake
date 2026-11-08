@@ -125,11 +125,11 @@ const article: Article = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
-            you: 150,
-            hop: 110,
-            shot: { u: 0.5, swipe: -200 },
-            maxWidth: 300,
+            kind: "tabletennis",
+            you: { x: 0, z: 30 },
+            rival: 20,
+            incoming: { x: 20, u: -0.35, meet: true },
+            maxWidth: 340,
           },
           alt: "The lake-style table from above with a lime paddle at the bottom and an orange paddle at the top; a dotted line leaves the lime paddle towards the right and curves back left as it crosses the net.",
           caption:

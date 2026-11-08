@@ -126,11 +126,11 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
-            you: 150,
-            hop: 110,
-            shot: { u: 0.5, swipe: -200 },
-            maxWidth: 300,
+            kind: "tabletennis",
+            you: { x: 0, z: 30 },
+            rival: 20,
+            incoming: { x: 20, u: -0.35, meet: true },
+            maxWidth: 340,
           },
           alt: "Stół w stylu jeziora widziany z góry, z limonkową rakietką na dole i pomarańczową u góry; przerywana linia wychodzi od limonkowej rakietki w prawo i zakręca z powrotem w lewo, gdy mija siatkę.",
           caption:

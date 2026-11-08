@@ -126,11 +126,11 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
-            you: 150,
-            hop: 110,
-            shot: { u: 0.5, swipe: -200 },
-            maxWidth: 300,
+            kind: "tabletennis",
+            you: { x: 0, z: 30 },
+            rival: 20,
+            incoming: { x: 20, u: -0.35, meet: true },
+            maxWidth: 340,
           },
           alt: "La mesa del lago vista desde arriba, con una paleta verde lima abajo y una paleta naranja arriba; una línea de puntos sale de la paleta lima hacia la derecha y se curva de vuelta a la izquierda al cruzar la red.",
           caption:

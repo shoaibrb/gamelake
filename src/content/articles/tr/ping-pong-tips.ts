@@ -23,11 +23,11 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
-            you: 150,
-            hop: 150,
-            shot: { u: 0.9 },
-            maxWidth: 320,
+            kind: "tabletennis",
+            you: { x: 10 },
+            rival: -45,
+            shots: [{ u: 0.75, color: "lime" }],
+            maxWidth: 360,
           },
           alt: "Yukarıdan bir masa tenisi masası. Noktalı bir çizgi alttaki açık yeşil raketin sağ kenarından çıkıyor, fileyi dik bir açıyla geçiyor, sağ kenardan sekiyor (açık yeşil nokta) ve karşı tarafa, turuncu raketin epey soluna varıyor.",
           caption:
@@ -75,11 +75,14 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
-            you: 120,
-            hop: 150,
-            shot: { u: 0, swipe: 320 },
-            maxWidth: 320,
+            kind: "tabletennis",
+            view: "side",
+            shots: [
+              { u: 0, top: 1, color: "pink", label: "Topspin" },
+              { u: 0, top: 0, color: "cyan", label: "Düz" },
+              { u: 0, top: -1, color: "lime", label: "Backspin" },
+            ],
+            maxWidth: 440,
           },
           alt: "Noktalı bir çizgi açık yeşil raketin ortasından çıkıyor ve masayı geçerken giderek sağa kıvrılıyor; turuncu raketin sağına varıyor.",
           caption:

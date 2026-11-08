@@ -127,12 +127,10 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
+            kind: "tabletennis",
             zones: true,
-            hop: null,
-            from: 230,
-            to: 410,
-            maxWidth: 380,
+            rival: null,
+            maxWidth: 360,
           },
           alt: "A sua raquete verde-limão embaixo da mesa, com cinco setas saindo dela: uma reta para cima a partir do meio e as outras cada vez mais inclinadas a partir de cada borda.",
           caption:

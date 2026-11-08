@@ -127,12 +127,10 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
+            kind: "tabletennis",
             zones: true,
-            hop: null,
-            from: 230,
-            to: 410,
-            maxWidth: 380,
+            rival: null,
+            maxWidth: 360,
           },
           alt: "Dein limettengrüner Schläger unten am Tisch mit fünf Pfeilen, die von ihm aufsteigen: gerade nach oben aus der Mitte und zu jedem Rand hin immer schräger.",
           caption:

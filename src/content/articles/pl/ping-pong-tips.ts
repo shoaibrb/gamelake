@@ -23,11 +23,11 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
-            you: 150,
-            hop: 150,
-            shot: { u: 0.9 },
-            maxWidth: 320,
+            kind: "tabletennis",
+            you: { x: 10 },
+            rival: -45,
+            shots: [{ u: 0.75, color: "lime" }],
+            maxWidth: 360,
           },
           alt: "Stół do ping ponga widziany z góry. Kropkowana linia wychodzi z prawej krawędzi limonkowej paletki na dole, stromo przecina siatkę, odbija się od prawej bandy (limonkowa kropka) i trafia na drugą stronę, daleko na lewo od pomarańczowej paletki.",
           caption:
@@ -75,11 +75,14 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
-            you: 120,
-            hop: 150,
-            shot: { u: 0, swipe: 320 },
-            maxWidth: 320,
+            kind: "tabletennis",
+            view: "side",
+            shots: [
+              { u: 0, top: 1, color: "pink", label: "Topspin" },
+              { u: 0, top: 0, color: "cyan", label: "Płasko" },
+              { u: 0, top: -1, color: "lime", label: "Podcięcie" },
+            ],
+            maxWidth: 440,
           },
           alt: "Kropkowana linia wychodzi ze środka limonkowej paletki i równo skręca w prawo, przecinając stół, a kończy na prawo od pomarańczowej paletki.",
           caption:

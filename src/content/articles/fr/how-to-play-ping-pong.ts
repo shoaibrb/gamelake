@@ -127,12 +127,10 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
+            kind: "tabletennis",
             zones: true,
-            hop: null,
-            from: 230,
-            to: 410,
-            maxWidth: 380,
+            rival: null,
+            maxWidth: 360,
           },
           alt: "Votre raquette vert citron en bas de la table, avec cinq flèches qui en partent : tout droit depuis le milieu, de plus en plus penchées vers chaque bord.",
           caption:

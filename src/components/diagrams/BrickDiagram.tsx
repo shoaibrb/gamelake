@@ -100,7 +100,16 @@ function Brick({ x, y, ch, faded }: { x: number; y: number; ch: string; faded?: 
         <circle cx={x + BW / 2} cy={y + BH / 2 - 0.3} r={2.7} fill="#FFF8DD" stroke="#B87400" strokeWidth={0.7} />
       </g>
     );
-  const d = ch >= "1" && ch <= "6" ? ch.charCodeAt(0) - 49 : ch.charCodeAt(0) - 97;
+  const mover = ch >= "1" && ch <= "6";
+  const d = mover ? ch.charCodeAt(0) - 49 : ch.charCodeAt(0) - 97;
+  if (mover)
+    // a moving brick: arrows each side show it slides
+    return (
+      <g opacity={o}>
+        <Chrome x={x} y={y} col={COLS[d % 6] ?? COLS[0]} o={1} />
+        <path d={`M${x - 2} ${y + BH / 2} l3.5 -3 v6Z M${x + BW + 2} ${y + BH / 2} l-3.5 -3 v6Z`} fill="#fff" opacity={0.85} />
+      </g>
+    );
   return <Chrome x={x} y={y} col={COLS[d % 6] ?? COLS[0]} o={o} />;
 }
 

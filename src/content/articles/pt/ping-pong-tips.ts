@@ -23,11 +23,11 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
-            you: 150,
-            hop: 150,
-            shot: { u: 0.9 },
-            maxWidth: 320,
+            kind: "tabletennis",
+            you: { x: 10 },
+            rival: -45,
+            shots: [{ u: 0.75, color: "lime" }],
+            maxWidth: 360,
           },
           alt: "Uma mesa de ping pong vista de cima. Uma linha pontilhada sai da borda direita da raquete verde-limão, embaixo, cruza a rede bem inclinada, rebate na lateral direita (ponto verde-limão) e chega do outro lado, bem à esquerda da raquete laranja.",
           caption:
@@ -75,11 +75,14 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
-            you: 120,
-            hop: 150,
-            shot: { u: 0, swipe: 320 },
-            maxWidth: 320,
+            kind: "tabletennis",
+            view: "side",
+            shots: [
+              { u: 0, top: 1, color: "pink", label: "Topspin" },
+              { u: 0, top: 0, color: "cyan", label: "Reto" },
+              { u: 0, top: -1, color: "lime", label: "Backspin" },
+            ],
+            maxWidth: 440,
           },
           alt: "Uma linha pontilhada sai do meio da raquete verde-limão e vai se curvando para a direita enquanto atravessa a mesa, chegando à direita da raquete laranja.",
           caption:

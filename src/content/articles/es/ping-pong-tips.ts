@@ -23,11 +23,11 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
-            you: 150,
-            hop: 150,
-            shot: { u: 0.9 },
-            maxWidth: 320,
+            kind: "tabletennis",
+            you: { x: 10 },
+            rival: -45,
+            shots: [{ u: 0.75, color: "lime" }],
+            maxWidth: 360,
           },
           alt: "Una mesa de ping pong vista desde arriba. Una línea de puntos sale del borde derecho de la paleta verde lima de abajo, cruza la red muy inclinada, rebota en la banda derecha (punto lima) y llega al otro lado, muy a la izquierda de la paleta naranja.",
           caption:
@@ -75,11 +75,14 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
-            you: 120,
-            hop: 150,
-            shot: { u: 0, swipe: 320 },
-            maxWidth: 320,
+            kind: "tabletennis",
+            view: "side",
+            shots: [
+              { u: 0, top: 1, color: "pink", label: "Liftado" },
+              { u: 0, top: 0, color: "cyan", label: "Plano" },
+              { u: 0, top: -1, color: "lime", label: "Cortado" },
+            ],
+            maxWidth: 440,
           },
           alt: "Una línea de puntos sale del centro de la paleta verde lima y se va curvando hacia la derecha al cruzar la mesa, hasta llegar a la derecha de la paleta naranja.",
           caption:

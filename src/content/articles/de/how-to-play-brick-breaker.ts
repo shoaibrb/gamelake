@@ -1,14 +1,15 @@
 import type { TranslatedArticle } from "../types";
 
-/** Ein Beispielfeld: Stahlreihen, Farbreihen und zwei Münzsteine. */
+/** An example level from later on: colour bricks, steel, crystal, coin bricks, TNT, two cages and a moving brick. */
 const level = [
   "............",
-  "SSSSSSSSSSSS",
-  "aaaaaGaaaaaa",
-  "bbbbbbbbbbbb",
-  "SSSSSSSSSSSS",
-  "ccccccGccccc",
-  "dddddddddddd",
+  "SSIaaaaaaISS",
+  "abbGbbbbGbba",
+  "accCccccCcca",
+  "dddddTTddddd",
+  "#eeeeeeeeee#",
+  "............",
+  "...3.....3..",
 ];
 
 const article: TranslatedArticle = {
@@ -137,13 +138,18 @@ const article: TranslatedArticle = {
             kind: "brickbreaker",
             rows: [],
             from: 0,
-            to: 44,
+            to: 80,
             drops: [
               { kind: "wide", x: 36, y: 22 },
               { kind: "multi", x: 78, y: 22 },
               { kind: "slow", x: 120, y: 22 },
               { kind: "sticky", x: 162, y: 22 },
               { kind: "laser", x: 204, y: 22 },
+              { kind: "fire", x: 36, y: 58 },
+              { kind: "shield", x: 78, y: 58 },
+              { kind: "magnet", x: 120, y: 58 },
+              { kind: "shrink", x: 162, y: 58 },
+              { kind: "fast", x: 204, y: 58 },
             ],
             dropScale: 2.2,
             maxWidth: 360,

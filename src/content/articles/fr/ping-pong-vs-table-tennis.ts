@@ -126,11 +126,11 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
-            you: 150,
-            hop: 110,
-            shot: { u: 0.5, swipe: -200 },
-            maxWidth: 300,
+            kind: "tabletennis",
+            you: { x: 0, z: 30 },
+            rival: 20,
+            incoming: { x: 20, u: -0.35, meet: true },
+            maxWidth: 340,
           },
           alt: "La table du lac vue du dessus, avec une raquette vert citron en bas et une raquette orange en haut ; des pointillés partent de la raquette vert citron vers la droite et reviennent vers la gauche en passant le filet.",
           caption:

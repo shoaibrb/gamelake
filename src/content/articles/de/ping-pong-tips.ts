@@ -23,11 +23,11 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
-            you: 150,
-            hop: 150,
-            shot: { u: 0.9 },
-            maxWidth: 320,
+            kind: "tabletennis",
+            you: { x: 10 },
+            rival: -45,
+            shots: [{ u: 0.75, color: "lime" }],
+            maxWidth: 360,
           },
           alt: "Ein Tischtennistisch von oben. Eine gepunktete Linie verlässt die rechte Kante des limettengrünen Schlägers unten, fliegt steil übers Netz, prallt von der rechten Bande ab (limettengrüner Punkt) und kommt auf der anderen Seite weit links vom orangefarbenen Schläger an.",
           caption:
@@ -75,11 +75,14 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
-            you: 120,
-            hop: 150,
-            shot: { u: 0, swipe: 320 },
-            maxWidth: 320,
+            kind: "tabletennis",
+            view: "side",
+            shots: [
+              { u: 0, top: 1, color: "pink", label: "Topspin" },
+              { u: 0, top: 0, color: "cyan", label: "Flach" },
+              { u: 0, top: -1, color: "lime", label: "Unterschnitt" },
+            ],
+            maxWidth: 440,
           },
           alt: "Eine gepunktete Linie verlässt die Mitte des limettengrünen Schlägers und biegt sich beim Überqueren des Tischs gleichmäßig nach rechts, sodass sie rechts vom orangefarbenen Schläger ankommt.",
           caption:

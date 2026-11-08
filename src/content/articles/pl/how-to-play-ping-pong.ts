@@ -127,12 +127,10 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
+            kind: "tabletennis",
             zones: true,
-            hop: null,
-            from: 230,
-            to: 410,
-            maxWidth: 380,
+            rival: null,
+            maxWidth: 360,
           },
           alt: "Twoja limonkowa paletka na dole stołu i pięć strzałek wychodzących z niej do góry: prosto ze środka i coraz bardziej skośnie od brzegów.",
           caption:

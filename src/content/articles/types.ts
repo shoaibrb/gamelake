@@ -488,7 +488,7 @@ export type BrickBreakerDiagram = {
   /** Arrows showing the angle each part of the log gives the pearl. */
   zones?: boolean;
   /** Power-up bubbles. */
-  drops?: { kind: "wide" | "multi" | "slow" | "sticky" | "laser"; x: number; y: number }[];
+  drops?: { kind: "wide" | "multi" | "slow" | "sticky" | "laser" | "fire" | "shield" | "magnet" | "shrink" | "fast"; x: number; y: number }[];
   /** Draw the bubbles bigger than in the game (for a row of them on their own). */
   dropScale?: number;
   /** A pearl at [x, y]. */
@@ -598,6 +598,7 @@ export type DiagramSpec =
   | AirHockeyDiagram
   | DinoRunDiagram
   | PingPongDiagram
+  | TableTennisDiagram
   | MancalaDiagram
   | HeartsDiagram
   | PyramidDiagram
@@ -695,6 +696,28 @@ export type AirHockeyDiagram = {
   arrows?: { from: [number, number]; to: [number, number]; color?: "lime" | "orange" | "cream" }[];
   /** Show only this slice of the table, [y from, y to]. */
   window?: [number, number];
+  maxWidth?: number;
+};
+
+/**
+ * Ping Pong's realistic table tennis (Neon Club). "3d" (default) is the game's own view from behind your paddle;
+ * "side" shows the table from the side to compare spins. Shots are traced with the game's engine.
+ */
+export type TableTennisDiagram = {
+  kind: "tabletennis";
+  view?: "3d" | "side";
+  /** Your paddle: x across (cm, 0 = middle), z forward / back (default just behind your end). */
+  you?: { x: number; z?: number };
+  /** The rival's paddle x; null hides it. */
+  rival?: number | null;
+  /** Shots from your paddle: u = where it meets the paddle (−1 … 1, + = right), top = topspin (+) / backspin (−), curve = sidespin. Labels show in the side view. */
+  shots?: { u: number; top?: number; curve?: number; color?: "lime" | "pink" | "cyan" | "orange"; label?: string }[];
+  /** Five shots from the left edge to the right edge of your paddle, coloured safe (lime) to risky (orange). */
+  zones?: boolean;
+  /** A shot coming in from the rival (their u and spin), to show the bounce on your side. */
+  incoming?: { x: number; u: number; top?: number; meet?: boolean };
+  /** A dashed ring where your paddle should meet the ball. */
+  ghost?: { x: number; z: number };
   maxWidth?: number;
 };
 

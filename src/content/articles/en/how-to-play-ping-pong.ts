@@ -126,12 +126,10 @@ const article: Article = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
+            kind: "tabletennis",
             zones: true,
-            hop: null,
-            from: 230,
-            to: 410,
-            maxWidth: 380,
+            rival: null,
+            maxWidth: 360,
           },
           alt: "Your lime paddle at the bottom of the table with five arrows rising from it: straight up from the middle and leaning further out from each edge.",
           caption:

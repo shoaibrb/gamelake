@@ -127,12 +127,10 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
+            kind: "tabletennis",
             zones: true,
-            hop: null,
-            from: 230,
-            to: 410,
-            maxWidth: 380,
+            rival: null,
+            maxWidth: 360,
           },
           alt: "La tua racchetta lime in fondo al tavolo con cinque frecce che salgono: dritta verso l'alto dal centro e sempre più inclinata verso l'esterno partendo dai bordi.",
           caption:

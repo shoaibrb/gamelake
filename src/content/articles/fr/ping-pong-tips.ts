@@ -23,11 +23,11 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
-            you: 150,
-            hop: 150,
-            shot: { u: 0.9 },
-            maxWidth: 320,
+            kind: "tabletennis",
+            you: { x: 10 },
+            rival: -45,
+            shots: [{ u: 0.75, color: "lime" }],
+            maxWidth: 360,
           },
           alt: "Une table de ping-pong vue du dessus. Des pointillés partent du bord droit de la raquette vert citron en bas, passent le filet en biais, rebondissent sur la bande de droite (point vert citron) et arrivent de l'autre côté, bien à gauche de la raquette orange.",
           caption:
@@ -75,11 +75,14 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
-            you: 120,
-            hop: 150,
-            shot: { u: 0, swipe: 320 },
-            maxWidth: 320,
+            kind: "tabletennis",
+            view: "side",
+            shots: [
+              { u: 0, top: 1, color: "pink", label: "Lift" },
+              { u: 0, top: 0, color: "cyan", label: "À plat" },
+              { u: 0, top: -1, color: "lime", label: "Coupé" },
+            ],
+            maxWidth: 440,
           },
           alt: "Des pointillés partent du milieu de la raquette vert citron et s'incurvent régulièrement vers la droite en traversant la table, pour arriver à droite de la raquette orange.",
           caption:

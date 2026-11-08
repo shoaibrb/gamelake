@@ -23,11 +23,11 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
-            you: 150,
-            hop: 150,
-            shot: { u: 0.9 },
-            maxWidth: 320,
+            kind: "tabletennis",
+            you: { x: 10 },
+            rival: -45,
+            shots: [{ u: 0.75, color: "lime" }],
+            maxWidth: 360,
           },
           alt: "Un tavolo da ping pong visto dall'alto. Una linea tratteggiata parte dal bordo destro della racchetta lime in basso, supera la rete in diagonale, rimbalza sulla sponda destra (punto lime) e arriva dall'altra parte, ben a sinistra della racchetta arancione.",
           caption:
@@ -75,11 +75,14 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
-            you: 120,
-            hop: 150,
-            shot: { u: 0, swipe: 320 },
-            maxWidth: 320,
+            kind: "tabletennis",
+            view: "side",
+            shots: [
+              { u: 0, top: 1, color: "pink", label: "Topspin" },
+              { u: 0, top: 0, color: "cyan", label: "Piatto" },
+              { u: 0, top: -1, color: "lime", label: "Backspin" },
+            ],
+            maxWidth: 440,
           },
           alt: "Una linea tratteggiata parte dal centro della racchetta lime e si piega con regolarità verso destra mentre attraversa il tavolo, arrivando a destra della racchetta arancione.",
           caption:

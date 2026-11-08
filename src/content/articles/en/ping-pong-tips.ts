@@ -22,11 +22,11 @@ const article: Article = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
-            you: 150,
-            hop: 150,
-            shot: { u: 0.9 },
-            maxWidth: 320,
+            kind: "tabletennis",
+            you: { x: 10 },
+            rival: -45,
+            shots: [{ u: 0.75, color: "lime" }],
+            maxWidth: 360,
           },
           alt: "A ping pong table from above. A dotted line leaves the right edge of the lime paddle at the bottom, crosses the net steeply, bounces off the right rail (lime dot) and arrives on the far side, well left of the orange paddle.",
           caption:
@@ -74,11 +74,14 @@ const article: Article = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
-            you: 120,
-            hop: 150,
-            shot: { u: 0, swipe: 320 },
-            maxWidth: 320,
+            kind: "tabletennis",
+            view: "side",
+            shots: [
+              { u: 0, top: 1, color: "pink", label: "Topspin" },
+              { u: 0, top: 0, color: "cyan", label: "Flat" },
+              { u: 0, top: -1, color: "lime", label: "Backspin" },
+            ],
+            maxWidth: 440,
           },
           alt: "A dotted line leaves the middle of the lime paddle and bends steadily to the right as it crosses the table, arriving to the right of the orange paddle.",
           caption:

@@ -126,11 +126,11 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
-            you: 150,
-            hop: 110,
-            shot: { u: 0.5, swipe: -200 },
-            maxWidth: 300,
+            kind: "tabletennis",
+            you: { x: 0, z: 30 },
+            rival: 20,
+            incoming: { x: 20, u: -0.35, meet: true },
+            maxWidth: 340,
           },
           alt: "Der See-Tisch von oben mit einem limettengrünen Schläger unten und einem orangefarbenen oben; eine gepunktete Linie verlässt den limettengrünen Schläger nach rechts und biegt beim Überqueren des Netzes zurück nach links.",
           caption:

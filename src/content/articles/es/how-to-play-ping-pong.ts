@@ -127,12 +127,10 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: {
-            kind: "pingpong",
+            kind: "tabletennis",
             zones: true,
-            hop: null,
-            from: 230,
-            to: 410,
-            maxWidth: 380,
+            rival: null,
+            maxWidth: 360,
           },
           alt: "Tu paleta verde lima abajo en la mesa, con cinco flechas que salen de ella: recta hacia arriba desde el centro y cada vez más inclinadas hacia fuera desde cada borde.",
           caption:
