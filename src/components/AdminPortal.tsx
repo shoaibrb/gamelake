@@ -1851,6 +1851,7 @@ const LOGO_SPOTS: Record<string, string> = {
   dotsandboxes: "faintly in the middle of the grid, under the lines and boxes",
   morris: "faintly in the middle square of the board, under the pieces",
   truco: "faintly in the middle of the felt table",
+  burraco: "faintly in the middle of the felt table, under the melds",
   cribbage: "faintly in the middle of the cribbage board, under the holes and pegs",
 };
 const SPONSOR_ERRORS: Record<string, string> = {

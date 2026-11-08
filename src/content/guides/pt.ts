@@ -1514,6 +1514,33 @@ const pt: GuideSet = {
         ["O cribbage é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
       ],
     },
+    burraco: {
+      intro:
+        "Jogue Buraco grátis contra o Hops: o jogo de cartas italiano estilo rummy para dois, com dois baralhos e quatro coringas. Baixe sequências e trincas, forme um buraco de sete cartas, pegue o pozzetto e bata primeiro. Escolha uma partida rápida até 1005 ou completa até 2005, e toque em Me ensina para o Hops mostrar a melhor jogada.",
+      howTo: [
+        "Cada jogador recebe 13 cartas. Dois montes extras de 11, os pozzetti, esperam na mesa. Uma carta começa o descarte e o resto é o monte.",
+        "Na sua vez compre uma carta do monte, ou pegue todo o descarte se a carta de cima encaixar em um jogo (ela deve ser usada na hora).",
+        "Baixe jogos: 3 ou mais cartas do mesmo número, ou do mesmo naipe em sequência (o Ás pode ser baixo ou alto). Coringas e 2 são curingas, mas só um por jogo.",
+        "Um jogo de 7 ou mais cartas é um buraco: +200 pontos se não tiver curinga (limpo), +100 se tiver (sujo). Você pode juntar cartas aos seus jogos a qualquer momento.",
+        "Termine a vez descartando. Se esvaziar a mão pela primeira vez, pega o pozzetto. Para bater de vez você precisa de um buraco na mesa: ganha +100 e a mão é pontuada. Vence quem chegar primeiro à meta.",
+      ],
+      tips: [
+        "Pegue o descarte quando for grande ou quando a carta de cima aumentar um jogo: todas aquelas cartas são material e pontos extras.",
+        "Procure um buraco limpo cedo: vale o dobro do sujo, então guarde coringas e 2 para buracos que não consiga preencher de outro jeito.",
+        "Não descarte cartas que podem ser juntadas a um jogo da mesa, e só jogue um curinga fora se for obrigado: o Hops leva o monte.",
+        "Observe o que o Hops pega e descarta. Se ele vive pegando o descarte, enterre as cartas que combinam com os jogos dele.",
+        "Pegue o pozzetto logo. Se a mão acabar sem ele, você perde 100 pontos.",
+        "As cartas que sobram na mão contam contra você, então baixe as altas (Ases, coringas) antes de a mão acabar.",
+        "Aprendendo? Toque em Me ensina: o Hops mostra se compra ou pega o descarte, o que baixar e o que descartar, com o motivo em uma linha. Partidas com ajuda são treino e não contam como vitória.",
+      ],
+      faq: [
+        ["Como se joga Buraco?", "Dois jogadores recebem 13 cartas de dois baralhos mais quatro coringas. A cada vez você compra (ou pega o descarte), baixa sequências e trincas e descarta. Jogos de 7 cartas são buracos e dão grandes bônus. Pegue o pozzetto ao esvaziar a mão e bata com um buraco na mesa. Cada mão é pontuada e vence quem chegar primeiro à meta."],
+        ["O que é um buraco?", "Um jogo de sete ou mais cartas. O buraco limpo não tem curinga e vale +200; o sujo usa um coringa ou um 2 como substituto e vale +100. As cartas pontuam à parte."],
+        ["O que é o pozzetto?", "Um monte separado de 11 cartas para cada lado. Quando você esvazia a mão (baixando ou descartando), pega o pozzetto e continua. Se terminar a mão sem pegá-lo, perde 100 pontos."],
+        ["Posso pegar o descarte quando quiser?", "Na hora de comprar, se a carta de cima puder ser baixada na hora, juntada a um jogo seu ou combinada com duas cartas da mão. Você leva todo o monte e deve usar essa carta antes de acabar a vez."],
+        ["Como se pontua o Buraco?", "Cada carta baixada vale: Ás 15, 2 20, coringa 30, de 8 a Rei 10, de 3 a 7 cinco. Some os bônus de buraco (+200 limpo, +100 sujo), +100 por bater, e subtraia as cartas que sobraram e 100 se nunca pegou o pozzetto."],
+      ],
+    },
     pinochle: {
       intro:
         "Jogue Pinochle grátis online, o clássico jogo de cartas em duplas dos Estados Unidos, com um baralho de 48 cartas. Você e sua parceira Shelly contra Hops e Pip. Dê lances com o que sua dupla vai marcar, escolha o trunfo, mostre suas combinações e ganhe as vazas com ases, dez e reis. Escolha Fácil, Médio ou Difícil, aprenda com o Me ensina ou jogue Pinochle online com até três amigos.",

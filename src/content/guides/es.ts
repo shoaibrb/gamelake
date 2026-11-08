@@ -1515,6 +1515,33 @@ const es: GuideSet = {
         ["¿El cribbage es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
       ],
     },
+    burraco: {
+      intro:
+        "Juega al Burraco gratis contra Hops: el juego de cartas italiano de estilo rummy para dos, con dos barajas y cuatro jokers. Baja escaleras y tríos, forma un burraco de siete cartas, coge tu pozzetto y cierra el primero. Elige una partida rápida a 1005 o una completa a 2005, y pulsa Enséñame si quieres que Hops te marque la mejor jugada.",
+      howTo: [
+        "Cada jugador recibe 13 cartas. Otros dos montones de 11 cartas, los pozzetti, esperan en la mesa. Una carta empieza el descarte y el resto es el mazo.",
+        "En tu turno roba una carta del mazo, o coge toda la pila de descartes si su carta de arriba encaja en una combinación (hay que usarla enseguida).",
+        "Baja combinaciones: 3 o más cartas del mismo número, o del mismo palo en escalera (el As puede ir bajo o alto). Los jokers y los 2 son comodines, pero solo uno por combinación.",
+        "Una combinación de 7 o más cartas es un burraco: +200 puntos si no lleva comodín (limpio), +100 si lo lleva (sucio). Puedes añadir cartas a tus combinaciones cuando quieras.",
+        "Acaba el turno descartando. Si vacías la mano por primera vez, coges tu pozzetto. Para cerrar de verdad necesitas un burraco en la mesa: ganas +100 y se cuenta la mano. Gana quien llegue antes a la meta.",
+      ],
+      tips: [
+        "Coge la pila cuando sea grande o su carta de arriba alargue una combinación: todas esas cartas son material y puntos extra.",
+        "Busca pronto un burraco limpio: vale el doble que uno sucio, así que guarda jokers y 2 para huecos que no puedas llenar de otro modo.",
+        "No tires cartas que puedas añadir a una combinación de la mesa, y no tires un comodín salvo que no haya remedio: Hops se llevará la pila.",
+        "Fíjate en lo que coge y descarta Hops. Si no deja de coger la pila, entierra las cartas que encajan con sus combinaciones.",
+        "Coge tu pozzetto pronto. Si la mano termina sin él, pierdes 100 puntos.",
+        "Las cartas que te queden en la mano restan, así que baja las altas (Ases, jokers) antes de que acabe la mano.",
+        "¿Aprendiendo? Pulsa Enséñame: Hops te dice si robar o coger la pila, qué cartas bajar y cuál tirar, con el motivo en una línea. Las partidas con ayuda son práctica y no cuentan como victorias.",
+      ],
+      faq: [
+        ["¿Cómo se juega al Burraco?", "Dos jugadores reciben 13 cartas de dos barajas más cuatro jokers. En cada turno robas (o coges la pila de descartes), bajas escaleras y tríos y descartas. Las combinaciones de 7 cartas son burracos y dan grandes bonos. Coge tu pozzetto cuando te quedes sin cartas y cierra con un burraco en la mesa. Se puntúa cada mano y gana quien llegue primero a la meta."],
+        ["¿Qué es un burraco?", "Una combinación de siete o más cartas. El burraco limpio no lleva comodín y suma +200; el sucio usa un joker o un 2 como sustituto y suma +100. Las cartas se puntúan aparte."],
+        ["¿Qué es el pozzetto?", "Un montón aparte de 11 cartas para cada bando. Cuando vacías la mano (bajando o descartando) coges tu pozzetto y sigues jugando. Si terminas la mano sin haberlo cogido, pierdes 100 puntos."],
+        ["¿Puedo coger la pila de descartes cuando quiera?", "En tu robo, si la carta de arriba se puede bajar al instante, ya sea añadida a una combinación que tengas o junto a dos cartas de tu mano. Coges toda la pila y debes usar esa carta antes de acabar el turno."],
+        ["¿Cómo se puntúa el Burraco?", "Cada carta bajada suma su valor: As 15, 2 20, joker 30, de 8 a Rey 10, de 3 a 7 cinco. Sumas los bonos de burraco (+200 limpio, +100 sucio), +100 por cerrar, y restas las cartas que te quedan y 100 si nunca cogiste el pozzetto."],
+      ],
+    },
     pinochle: {
       intro:
         "Juega al Pinochle gratis online, el clásico juego de cartas por parejas de Estados Unidos con una baraja de 48 cartas. Tú y tu pareja Shelly contra Hops y Pip. Puja lo que hará tu pareja, elige el triunfo, canta tus combinaciones y gana las bazas con ases, dieces y reyes. Elige Fácil, Medio o Difícil, aprende con «Enséñame» o juega al Pinochle online con hasta tres amigos.",

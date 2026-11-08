@@ -165,7 +165,7 @@ const PUSH_SCHEMA = `CREATE TABLE IF NOT EXISTS push_subs (
   )`;
 
 const EVENT_KINDS = new Set(["view", "start", "finish"]);
-const PAGES = new Set(["home", "me", "cat-board", "cat-cards", "cat-puzzle", "cat-word", "cat-arcade", "battleship", "solitaire", "spider", "freecell", "mahjong", "2048", "minesweeper", "sudoku", "wordsearch", "crossword", "snake", "tictactoe", "connect4", "chess", "bubbleshooter", "blockpuzzle", "checkers", "jigsaw", "wordguess", "reversi", "ludo", "watersort", "nonograms", "dominoes", "spacerocks", "minigolf", "brickbreaker", "pinball", "whackamole", "airhockey", "dinorun", "pingpong", "mancala", "scramble", "groups", "hearts", "spades", "pyramid", "belote", "chinesecheckers", "batak", "farkle", "okey", "wordladder", "rivercrossing", "golf", "tripeaks", "backgammon", "hangman", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "thisorthat", "datenight", "deepquestions", "fallinlove", "firstdate", "flirty", "hottakes", "knowme", "longdistance", "memories", "mostlikely", "neverhaveiever", "redgreen", "truthordare", "wouldyourather", "lovelanguage"]);
+const PAGES = new Set(["home", "me", "cat-board", "cat-cards", "cat-puzzle", "cat-word", "cat-arcade", "battleship", "solitaire", "spider", "freecell", "mahjong", "2048", "minesweeper", "sudoku", "wordsearch", "crossword", "snake", "tictactoe", "connect4", "chess", "bubbleshooter", "blockpuzzle", "checkers", "jigsaw", "wordguess", "reversi", "ludo", "watersort", "nonograms", "dominoes", "spacerocks", "minigolf", "brickbreaker", "pinball", "whackamole", "airhockey", "dinorun", "pingpong", "mancala", "scramble", "groups", "hearts", "spades", "pyramid", "belote", "chinesecheckers", "batak", "farkle", "okey", "wordladder", "rivercrossing", "golf", "tripeaks", "backgammon", "hangman", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "burraco", "thisorthat", "datenight", "deepquestions", "fallinlove", "firstdate", "flirty", "hottakes", "knowme", "longdistance", "memories", "mostlikely", "neverhaveiever", "redgreen", "truthordare", "wouldyourather", "lovelanguage"]);
 const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it"]);
 
 /** Columns added after launch; each is applied once and ignored if present. */
@@ -209,7 +209,7 @@ const SCORE_GAMES = new Set([
   "tripeaks",
   "hangman",
 ]);
-const VS_GAMES = new Set(["tictactoe", "connect4", "chess", "battleship", "checkers", "reversi", "ludo", "dominoes", "airhockey", "pingpong", "mancala", "hearts", "spades", "belote", "chinesecheckers", "batak", "farkle", "okey", "backgammon", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco"]);
+const VS_GAMES = new Set(["tictactoe", "connect4", "chess", "battleship", "checkers", "reversi", "ludo", "dominoes", "airhockey", "pingpong", "mancala", "hearts", "spades", "belote", "chinesecheckers", "batak", "farkle", "okey", "backgammon", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "burraco"]);
 const MODES = new Set(["easy", "medium", "hard", "daily"]);
 const MAX_SCORE = 1_000_000;
 const GUEST_WORDS = [

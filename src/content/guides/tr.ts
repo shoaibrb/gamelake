@@ -1514,6 +1514,33 @@ const tr: GuideSet = {
         ["Cribbage ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez."],
       ],
     },
+    burraco: {
+      intro:
+        "Hops'a karşı ücretsiz Burraco oyna: iki deste ve dört jokerle iki kişilik, remi tarzı İtalyan kart oyunu. Seri ve takımlar aç, yedi kartlık bir burraco yap, pozzettonu al ve ilk sen bitir. 1005'e hızlı oyun ya da 2005'e tam oyun seç; en iyi hamleyi Hops göstersin istersen Öğret'e bas.",
+      howTo: [
+        "Herkese 13 kart dağıtılır. Masada 11'er kartlık iki ek yığın, pozzettolar, bekler. Bir kart atılanlar yığınını başlatır; kalanı destedir.",
+        "Sıran gelince desteden bir kart çek ya da üstteki kart bir seriye uyuyorsa tüm atılanlar yığınını al (kartı hemen kullanmalısın).",
+        "Seri aç: aynı sayıdan 3+ kart ya da aynı renkten ardışık kartlar (As alçak ya da yüksek olabilir). Jokerler ve 2'ler jokerdir ama seri başına yalnızca bir tane.",
+        "7 veya daha fazla kartlık seri burracodur: joker yoksa (temiz) +200, varsa (kirli) +100 puan. Serilerine istediğin zaman kart ekleyebilirsin.",
+        "Turu bir kart atarak bitir. Elini ilk kez boşaltırsan pozzettonu alırsın. Gerçekten bitirmek için masada bir burraco gerekir: +100 kazanırsın ve el hesaplanır. Hedefe ilk ulaşan kazanır.",
+      ],
+      tips: [
+        "Yığın büyükse ya da üstteki kart bir seriyi uzatıyorsa yığını al: o kartların hepsi ek malzeme ve ek puandır.",
+        "Erken temiz burraco hedefle: kirlinin iki katı değerindedir, bu yüzden jokerleri ve 2'leri başka türlü dolduramayacağın boşluklara sakla.",
+        "Masadaki bir seriye eklenebilecek kartı atma, joker de zorunda kalmadıkça atma: Hops yığını kapar.",
+        "Hops'un neyi aldığına ve neyi attığına bak. Sürekli yığını alıyorsa serilerine uyan kartları gömüp atma.",
+        "Pozzettonu erken al. El onsuz biterse 100 puan kaybedersin.",
+        "Elde kalan kartlar aleyhine sayılır; el bitmeden yüksek kartları (As, joker) aç.",
+        "Öğreniyor musun? Öğret'e bas: Hops çekmeni mi yığını almanı mı, hangi kartları açıp hangisini atacağını tek satırda nedeniyle gösterir. Destekli oyunlar alıştırmadır, galibiyet sayılmaz.",
+      ],
+      faq: [
+        ["Burraco nasıl oynanır?", "İki oyuncu, iki deste ve dört jokerden 13'er kart alır. Her turda kart çekersin (ya da atılanlar yığınını alırsın), seri ve takımlar açar, kart atarsın. 7 kartlık seriler burracodur ve büyük bonus verir. Elin bitince pozzettonu al, masada burraco varken bitir. Her el puanlanır, hedefe ilk ulaşan kazanır."],
+        ["Burraco nedir?", "Yedi veya daha fazla kartlık seri. Temiz burraco joker içermez ve +200 verir; kirli olan joker ya da 2'yi yedek olarak kullanır ve +100 verir. İçindeki kartların puanı ayrıca sayılır."],
+        ["Pozzetto nedir?", "Her taraf için ayrı 11 kartlık yığın. Elini boşalttığında (açarak ya da atarak) pozzettonu alır ve oynamaya devam edersin. Eli onu hiç almadan bitirirsen 100 puan kaybedersin."],
+        ["Atılanlar yığınını istediğim zaman alabilir miyim?", "Çekme sırasında, üstteki kart hemen kullanılabiliyorsa: elindeki bir seriye eklenerek ya da elindeki iki kartla birleşerek. Yığının hepsini alırsın ve turu bitirmeden o kartı kullanmalısın."],
+        ["Burraco nasıl puanlanır?", "Açılan her kart değeri kadar sayılır: As 15, 2 20, joker 30, 8'den Papaz'a 10, 3'ten 7'ye beş. Burraco bonuslarını (+200 temiz, +100 kirli), bitirme için +100'ü ekler, elde kalan kartları ve pozzettoyu hiç almadıysan 100'ü çıkarırsın."],
+      ],
+    },
     pinochle: {
       intro:
         "Pinochle'ı ücretsiz online oyna: 48 kartlık desteyle oynanan klasik Amerikan eşli kart oyunu. Bezik'i biliyorsan çok tanıdık gelecek: maça kızı ile karo vale burada da birlikte puan getirir. Sen ve eşin Shelly, Hops ve Pip'e karşı. Takımının yapacağı puana ihale ver, kozu seç, perlerini aç ve içinde as, on ve papaz olan elleri al. Kolay, Orta veya Zor seç, Öğret ile oynarken öğren ya da arkadaşlarınla online Pinochle oyna.",

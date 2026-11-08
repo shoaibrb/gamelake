@@ -623,6 +623,16 @@ const QUICK: Record<string, Quick> = {
     it: ["Traccia una linea tra due punti vicini.", "Chiudi un quadrato per prenderlo e tracciare ancora.", "Alla fine vince chi ha più quadrati."],
     pl: ["Narysuj kreskę między dwiema sąsiednimi kropkami.", "Zamknij kratkę, by ją zdobyć i rysuj dalej.", "Wygrywa ten, kto na końcu ma więcej kratek."],
   },
+  burraco: {
+    en: ["Draw a card, or take the discard pile if its top card fits a meld.", "Lay down 3+ cards of one rank or one suit in a row. Jokers and 2s are wild.", "Make a burraco of 7 cards for a big bonus, then go out."],
+    es: ["Roba una carta, o coge los descartes si la de arriba encaja en una combinación.", "Baja 3 o más cartas del mismo número o palo en escalera. Jokers y 2 son comodines.", "Forma un burraco de 7 cartas para un gran bono y cierra."],
+    pt: ["Compre uma carta, ou pegue o descarte se a de cima encaixar em um jogo.", "Baixe 3+ cartas do mesmo número ou naipe em sequência. Coringas e 2 são curingas.", "Faça um buraco de 7 cartas para um bônus grande e bata."],
+    tr: ["Bir kart çek ya da üstteki kart bir seriye uyuyorsa atılanları al.", "Aynı sayıdan ya da aynı renkten ardışık 3+ kart aç. Jokerler ve 2'ler jokerdir.", "7 kartlık burraco yap, büyük bonus kazan, sonra bitir."],
+    fr: ["Pioche une carte, ou prends la défausse si sa carte du dessus va dans une combinaison.", "Pose 3 cartes ou plus de même valeur ou de même couleur à la suite. Jokers et 2 sont des jokers.", "Fais un burraco de 7 cartes pour un gros bonus, puis ferme."],
+    de: ["Zieh eine Karte oder nimm die Ablage, wenn ihre oberste Karte in eine Reihe passt.", "Leg 3+ Karten gleichen Werts oder gleicher Farbe in Folge aus. Joker und 2er sind wild.", "Bau einen Burraco aus 7 Karten für einen dicken Bonus und geh raus."],
+    it: ["Pesca una carta, oppure prendi gli scarti se la carta in cima entra in una combinazione.", "Cala 3 o più carte dello stesso valore o seme in scala. Jolly e 2 sono matte.", "Fai un burraco di 7 carte per un bel bonus, poi chiudi."],
+    pl: ["Dobierz kartę albo weź stos, jeśli jego wierzchnia karta pasuje do układu.", "Wyłóż 3+ karty tej samej figury lub koloru po kolei. Jokery i dwójki są dzikie.", "Zrób burraco z 7 kart dla dużej premii, potem skończ."],
+  },
   pinochle: {
     en: ["Bid what your team will score, or pass.", "The top bidder names trumps, then everyone shows meld.", "Follow suit and beat the winning card if you can."],
     es: ["Puja lo que sumará tu equipo, o pasa.", "Quien puja más elige el triunfo y todos cantan.", "Sigue el palo y supera la carta que gana si puedes."],

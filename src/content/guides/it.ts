@@ -1452,6 +1452,33 @@ const it: GuideSet = {
         ["Il cribbage online è gratis?", "Sì. Gioca gratis nel browser da telefono, tablet o computer, senza scaricare nulla e senza account. Puoi sfidare Hops con tre livelli di difficoltà o giocare online contro un amico."],
       ],
     },
+    burraco: {
+      intro:
+        "Gioca gratis a Burraco contro Hops: il gioco di carte italiano in stile ramino per due, con due mazzi e quattro jolly. Cala scale e tris, forma un burraco di sette carte, prendi il pozzetto e chiudi per primo. Scegli una partita veloce a 1005 o completa a 2005 e tocca Insegnami se vuoi che Hops ti mostri la mossa migliore.",
+      howTo: [
+        "Ogni giocatore riceve 13 carte. Due mazzetti da 11 carte, i pozzetti, aspettano sul tavolo. Una carta apre gli scarti e il resto è il mazzo.",
+        "Al tuo turno pesca una carta dal mazzo, oppure prendi tutti gli scarti se la carta in cima entra in una combinazione (va usata subito).",
+        "Cala combinazioni: 3 o più carte dello stesso valore, oppure dello stesso seme in scala (l'asso può essere basso o alto). Jolly e 2 sono matte, ma una sola per combinazione.",
+        "Una combinazione di 7 o più carte è un burraco: +200 punti senza matta (pulito), +100 con la matta (sporco). Puoi attaccare carte alle tue combinazioni quando vuoi.",
+        "Chiudi il turno con uno scarto. Se svuoti la mano la prima volta, prendi il pozzetto. Per chiudere davvero serve un burraco sul tavolo: prendi +100 e la mano viene contata. Vince chi arriva per primo all'obiettivo.",
+      ],
+      tips: [
+        "Prendi gli scarti quando sono tanti o quando la carta in cima allunga una combinazione: tutte quelle carte sono materiale e punti in più.",
+        "Punta presto a un burraco pulito: vale il doppio di uno sporco, quindi tieni jolly e 2 per i buchi che non puoi riempire in altro modo.",
+        "Non scartare carte che si attaccano a una combinazione sul tavolo, e non buttare una matta se non sei costretto: Hops si prende il mazzetto.",
+        "Guarda cosa prende e cosa scarta Hops. Se continua a prendere gli scarti, seppellisci le carte che si legano alle sue combinazioni.",
+        "Prendi presto il pozzetto. Se la mano finisce senza, perdi 100 punti.",
+        "Le carte rimaste in mano contano contro di te: cala quelle alte (assi, jolly) prima che la mano finisca.",
+        "Stai imparando? Tocca Insegnami: Hops ti dice se pescare o prendere gli scarti, cosa calare e cosa scartare, con il motivo in una riga. Le partite con aiuto sono allenamento e non contano come vittorie.",
+      ],
+      faq: [
+        ["Come si gioca a Burraco?", "Due giocatori ricevono 13 carte da due mazzi più quattro jolly. A ogni turno peschi (o prendi gli scarti), cali scale e tris e scarti. Le combinazioni di 7 carte sono burraco e danno grossi bonus. Prendi il pozzetto quando finisci le carte e chiudi con un burraco sul tavolo. Ogni mano viene contata e vince chi arriva per primo all'obiettivo."],
+        ["Che cos'è un burraco?", "Una combinazione di sette o più carte. Il burraco pulito non ha matte e vale +200; quello sporco usa un jolly o un 2 come sostituto e vale +100. Le carte si contano a parte."],
+        ["Che cos'è il pozzetto?", "Un mazzetto separato di 11 carte per ogni parte. Quando svuoti la mano (calando o scartando) prendi il pozzetto e continui. Se finisci la mano senza averlo preso, perdi 100 punti."],
+        ["Posso prendere gli scarti quando voglio?", "Al momento di pescare, se la carta in cima si può calare subito: attaccata a una tua combinazione o insieme a due carte della tua mano. Prendi tutto il mazzetto e devi usare quella carta prima di finire il turno."],
+        ["Come si contano i punti a Burraco?", "Ogni carta calata vale il suo valore: asso 15, 2 20, jolly 30, dall'8 al re 10, dal 3 al 7 cinque. Si sommano i bonus burraco (+200 pulito, +100 sporco), +100 per la chiusura, e si tolgono le carte rimaste in mano e 100 se non hai mai preso il pozzetto."],
+      ],
+    },
     pinochle: {
       intro:
         "Gioca a Pinochle online gratis: il classico gioco di carte americano a coppie con un mazzo da 48 carte. Tu e la tua compagna Shelly sfidate Hops e Pip: dichiara quanto pensate di fare, scegli la briscola, cala le combinazioni e vinci le prese. Scegli Facile, Medio o Difficile, impara giocando con Insegnami, oppure gioca online con altri amici.",

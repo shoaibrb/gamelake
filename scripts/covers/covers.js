@@ -1623,6 +1623,32 @@ function pinochle() {
   return o;
 }
 
+/* ---------- Burraco: a seven-card run of hearts laid out as a burraco (+200) under three kings, the two pozzetti beside the deck ---------- */
+function burraco() {
+  let o = sh(200, 352, 168, 15, 0.3);
+  o += `<ellipse cx="200" cy="222" rx="180" ry="118" fill="#0E5A47"/><ellipse cx="200" cy="212" rx="180" ry="118" fill="#1D7A55"/>`;
+  o += `<ellipse cx="200" cy="212" rx="160" ry="100" fill="none" stroke="#2E9468" stroke-width="3" opacity=".7"/>`;
+  o += `<ellipse cx="200" cy="200" rx="120" ry="70" fill="${LIME}" opacity=".12"/>`;
+  // a set of three kings, fanned at the top
+  o += sh(200, 156, 70, 8, 0.28);
+  ["Ks", "Kd", "Kc"].forEach((c, i) => {
+    o += `<g transform="rotate(${(i - 1) * 12} 200 210)">${card(172, 78, 56, 78, c, true)}</g>`;
+  });
+  // the burraco: seven hearts in a row, 4 to 10, each shown by its corner
+  o += sh(200, 268, 142, 7, 0.3);
+  ["4h", "5h", "6h", "7h", "8h", "9h", "10h"].forEach((c, i) => {
+    o += card(66 + i * 38, 186, 56, 78, c);
+  });
+  // the bonus badge
+  const bx = 330, by = 142;
+  o += `<circle cx="${bx}" cy="${by + 5}" r="28" fill="#7A9A12"/><circle cx="${bx}" cy="${by}" r="28" fill="${LIME}"/>` + T(bx, by + 2, "+200", 20, INK);
+  // the deck and the two pozzetti on the left
+  o += sh(62, 166, 30, 5, 0.28);
+  o += card(36, 100, 48, 68, null);
+  o += `<g transform="rotate(-8 60 150)">${card(44, 96, 48, 68, null)}</g>`;
+  return o;
+}
+
 /* ---------- Pyramid Solitaire: a pyramid of cards on the lake, an 8 and a 5 lifting off together as a 13 ---------- */
 function pyramid() {
   const w = 50, h = 70, gx = 6, step = 34;
@@ -3540,6 +3566,7 @@ const COVERS = {
   chinesecheckers,
   batak,
   pinochle,
+  burraco,
   farkle,
   okey,
   golf,

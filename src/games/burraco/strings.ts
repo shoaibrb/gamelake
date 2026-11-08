@@ -1,0 +1,327 @@
+import type { Locale } from "@/lib/i18n";
+
+export type BurracoStrings = {
+  us: string;
+  them: string;
+  goal: string;
+  stock: string;
+  discards: string;
+  pozzetto: string;
+  taken: string;
+  sort: string;
+  meldBtn: string;
+  addBtn: string;
+  discardBtn: string;
+  takeBtn: string;
+  drawBtn: string;
+  quick: string;
+  full: string;
+  setupTitle: string;
+  setupBody: string;
+  resume: string;
+  yourDraw: string;
+  yourPlay: string;
+  hopsTurn: string;
+  wild: string;
+  clean: string;
+  dirty: string;
+  cleanFlag: string;
+  dirtyFlag: string;
+  yourMelds: string;
+  hopsMelds: string;
+  none: string;
+  bad: string;
+  mustUse: (c: string) => string;
+  needBurraco: string;
+  noTake: string;
+  pickCards: string;
+  previewNew: (n: number, pts: number) => string;
+  previewAdd: (n: number, pts: number) => string;
+  previewBurraco: (clean: boolean, bonus: number) => string;
+  hopsDraws: string;
+  hopsTakes: (n: number) => string;
+  hopsMelds2: (n: number) => string;
+  hopsBurraco: string;
+  hopsPozzetto: string;
+  hopsCloses: string;
+  youPozzetto: string;
+  handOver: (n: number) => string;
+  closedBy: (who: string) => string;
+  stockOut: string;
+  rowMelds: string;
+  rowBurraco: string;
+  rowClose: string;
+  rowHand: string;
+  rowPozzetto: string;
+  rowTotal: string;
+  nextHand: string;
+  hand: string;
+  wins: string;
+  lessonTake: string;
+  lessonDraw: string;
+  lessonAttach: (c: string) => string;
+  lessonMeld: string;
+  lessonDiscard: (c: string) => string;
+  help: string;
+  cardAlt: (c: string) => string;
+  joker: string;
+};
+
+export const burracoStrings: Record<Locale, BurracoStrings> = {
+  en: {
+    us: "You", them: "Hops", goal: "Goal", stock: "Deck", discards: "Discards", pozzetto: "Pozzetto", taken: "taken",
+    sort: "Sort", meldBtn: "Lay down", addBtn: "Add to meld", discardBtn: "Discard", takeBtn: "Take pile", drawBtn: "Draw",
+    quick: "Quick game (1005)", full: "Full game (2005)",
+    setupTitle: "Burraco against Hops", setupBody: "Pick a length and deal in!",
+    resume: "Welcome back. Your game is where you left it.",
+    yourDraw: "Your turn: draw or take the pile", yourPlay: "Meld, then discard", hopsTurn: "Hops is playing…",
+    wild: "Wild", clean: "clean", dirty: "dirty", cleanFlag: "Clean burraco +200", dirtyFlag: "Dirty burraco +100",
+    yourMelds: "Your melds", hopsMelds: "Hops' melds", none: "No melds yet",
+    bad: "That isn't a meld. Use 3+ cards: the same rank, or the same suit in a row (one wild at most).",
+    mustUse: (c) => `Use the ${c} you picked up in a meld first.`,
+    needBurraco: "You can only go out with a burraco on the table.",
+    noTake: "You can't use the top discard, so you can't take the pile.",
+    pickCards: "Tap cards in your hand to build a meld.",
+    previewNew: (n, p) => `New meld of ${n} cards (+${p})`,
+    previewAdd: (n, p) => `Adds ${n} to your meld (+${p})`,
+    previewBurraco: (clean, b) => `${clean ? "Clean" : "Dirty"} burraco! +${b}`,
+    hopsDraws: "Hops draws.", hopsTakes: (n) => `Hops takes the pile (${n} cards)!`, hopsMelds2: (n) => `Hops lays down ${n} card${n === 1 ? "" : "s"}.`,
+    hopsBurraco: "Hops made a burraco!", hopsPozzetto: "Hops takes his pozzetto.", hopsCloses: "Hops goes out!",
+    youPozzetto: "You take your pozzetto: 11 new cards.",
+    handOver: (n) => `Hand ${n} is over`, closedBy: (w) => `${w} went out`, stockOut: "The deck ran out",
+    rowMelds: "Cards in melds", rowBurraco: "Burracos", rowClose: "Going out", rowHand: "Cards left", rowPozzetto: "No pozzetto", rowTotal: "Hand total",
+    nextHand: "Next hand", hand: "Hand",
+    wins: "Hops wins!",
+    lessonTake: "Take the pile: the top card fits a meld, and you get all those cards.",
+    lessonDraw: "Draw from the deck: the pile doesn't help you yet.",
+    lessonAttach: (c) => `Add the ${c} to the meld it extends: free points, no cards wasted.`,
+    lessonMeld: "These cards make a meld. Lay them down!",
+    lessonDiscard: (c) => `Throw the ${c}: it fits nothing in your hand and helps Hops the least.`,
+    help: "Make melds (3+ cards of one rank, or one suit in a row), build a burraco of 7+ cards, take your pozzetto, then go out. First to the goal wins.",
+    cardAlt: (c) => c, joker: "Joker",
+  },
+  es: {
+    us: "Tú", them: "Hops", goal: "Meta", stock: "Mazo", discards: "Descartes", pozzetto: "Pozzetto", taken: "cogido",
+    sort: "Ordenar", meldBtn: "Bajar", addBtn: "Añadir", discardBtn: "Descartar", takeBtn: "Coger pila", drawBtn: "Robar",
+    quick: "Partida rápida (1005)", full: "Partida completa (2005)",
+    setupTitle: "Burraco contra Hops", setupBody: "¡Elige la duración y a repartir!",
+    resume: "Bienvenido de nuevo. Tu partida sigue donde la dejaste.",
+    yourDraw: "Tu turno: roba o coge la pila", yourPlay: "Baja combinaciones y descarta", hopsTurn: "Hops está jugando…",
+    wild: "Comodín", clean: "limpio", dirty: "sucio", cleanFlag: "Burraco limpio +200", dirtyFlag: "Burraco sucio +100",
+    yourMelds: "Tus combinaciones", hopsMelds: "Combinaciones de Hops", none: "Aún no hay combinaciones",
+    bad: "Eso no es una combinación. Usa 3 o más cartas: mismo número, o mismo palo en escalera (un comodín como máximo).",
+    mustUse: (c) => `Primero usa en una combinación el ${c} que cogiste.`,
+    needBurraco: "Solo puedes cerrar con un burraco en la mesa.",
+    noTake: "No puedes usar la carta de arriba, así que no puedes coger la pila.",
+    pickCards: "Toca cartas de tu mano para formar una combinación.",
+    previewNew: (n, p) => `Nueva combinación de ${n} cartas (+${p})`,
+    previewAdd: (n, p) => `Añade ${n} a tu combinación (+${p})`,
+    previewBurraco: (clean, b) => `¡Burraco ${clean ? "limpio" : "sucio"}! +${b}`,
+    hopsDraws: "Hops roba.", hopsTakes: (n) => `¡Hops coge la pila (${n} cartas)!`, hopsMelds2: (n) => `Hops baja ${n} carta${n === 1 ? "" : "s"}.`,
+    hopsBurraco: "¡Hops hizo un burraco!", hopsPozzetto: "Hops coge su pozzetto.", hopsCloses: "¡Hops cierra!",
+    youPozzetto: "Coges tu pozzetto: 11 cartas nuevas.",
+    handOver: (n) => `Termina la mano ${n}`, closedBy: (w) => `${w} cerró`, stockOut: "Se acabó el mazo",
+    rowMelds: "Cartas bajadas", rowBurraco: "Burracos", rowClose: "Cierre", rowHand: "Cartas en mano", rowPozzetto: "Sin pozzetto", rowTotal: "Total de la mano",
+    nextHand: "Siguiente mano", hand: "Mano",
+    wins: "¡Gana Hops!",
+    lessonTake: "Coge la pila: la carta de arriba encaja en una combinación y te llevas todas esas cartas.",
+    lessonDraw: "Roba del mazo: la pila aún no te sirve.",
+    lessonAttach: (c) => `Añade el ${c} a la combinación que alarga: puntos gratis sin gastar cartas.`,
+    lessonMeld: "Estas cartas forman una combinación. ¡Bájalas!",
+    lessonDiscard: (c) => `Tira el ${c}: no encaja con nada de tu mano y ayuda lo menos posible a Hops.`,
+    help: "Forma combinaciones (3 o más cartas del mismo número, o del mismo palo en escalera), haz un burraco de 7 o más cartas, coge tu pozzetto y cierra. Gana quien llegue primero a la meta.",
+    cardAlt: (c) => c, joker: "Joker",
+  },
+  pt: {
+    us: "Você", them: "Hops", goal: "Meta", stock: "Monte", discards: "Descartes", pozzetto: "Pozzetto", taken: "pego",
+    sort: "Ordenar", meldBtn: "Baixar", addBtn: "Juntar", discardBtn: "Descartar", takeBtn: "Pegar pilha", drawBtn: "Comprar",
+    quick: "Partida rápida (1005)", full: "Partida completa (2005)",
+    setupTitle: "Burraco contra o Hops", setupBody: "Escolha a duração e vamos dar as cartas!",
+    resume: "Bem-vindo de volta. Seu jogo está onde você parou.",
+    yourDraw: "Sua vez: compre ou pegue a pilha", yourPlay: "Baixe jogos e descarte", hopsTurn: "Hops está jogando…",
+    wild: "Coringa", clean: "limpo", dirty: "sujo", cleanFlag: "Buraco limpo +200", dirtyFlag: "Buraco sujo +100",
+    yourMelds: "Seus jogos", hopsMelds: "Jogos do Hops", none: "Nenhum jogo ainda",
+    bad: "Isso não é um jogo. Use 3 ou mais cartas: mesmo número, ou mesmo naipe em sequência (no máximo um coringa).",
+    mustUse: (c) => `Primeiro use o ${c} que você pegou em um jogo.`,
+    needBurraco: "Você só pode bater com um buraco na mesa.",
+    noTake: "Você não consegue usar a carta de cima, então não pode pegar a pilha.",
+    pickCards: "Toque nas cartas da mão para montar um jogo.",
+    previewNew: (n, p) => `Novo jogo de ${n} cartas (+${p})`,
+    previewAdd: (n, p) => `Junta ${n} ao seu jogo (+${p})`,
+    previewBurraco: (clean, b) => `Buraco ${clean ? "limpo" : "sujo"}! +${b}`,
+    hopsDraws: "Hops compra.", hopsTakes: (n) => `Hops pega a pilha (${n} cartas)!`, hopsMelds2: (n) => `Hops baixa ${n} carta${n === 1 ? "" : "s"}.`,
+    hopsBurraco: "Hops fez um buraco!", hopsPozzetto: "Hops pega o pozzetto.", hopsCloses: "Hops bateu!",
+    youPozzetto: "Você pega seu pozzetto: 11 cartas novas.",
+    handOver: (n) => `A mão ${n} acabou`, closedBy: (w) => `${w} bateu`, stockOut: "O monte acabou",
+    rowMelds: "Cartas baixadas", rowBurraco: "Buracos", rowClose: "Batida", rowHand: "Cartas na mão", rowPozzetto: "Sem pozzetto", rowTotal: "Total da mão",
+    nextHand: "Próxima mão", hand: "Mão",
+    wins: "O Hops venceu!",
+    lessonTake: "Pegue a pilha: a carta de cima encaixa em um jogo e você leva todas aquelas cartas.",
+    lessonDraw: "Compre do monte: a pilha ainda não ajuda.",
+    lessonAttach: (c) => `Junte o ${c} ao jogo que ele aumenta: pontos de graça sem gastar cartas.`,
+    lessonMeld: "Estas cartas formam um jogo. Baixe!",
+    lessonDiscard: (c) => `Descarte o ${c}: não combina com nada da sua mão e ajuda o mínimo ao Hops.`,
+    help: "Monte jogos (3+ cartas do mesmo número, ou do mesmo naipe em sequência), faça um buraco de 7+ cartas, pegue o pozzetto e bata. Vence quem chegar primeiro à meta.",
+    cardAlt: (c) => c, joker: "Coringa",
+  },
+  tr: {
+    us: "Sen", them: "Hops", goal: "Hedef", stock: "Deste", discards: "Atılanlar", pozzetto: "Pozzetto", taken: "alındı",
+    sort: "Sırala", meldBtn: "Aç", addBtn: "Ekle", discardBtn: "At", takeBtn: "Yığını al", drawBtn: "Çek",
+    quick: "Hızlı oyun (1005)", full: "Tam oyun (2005)",
+    setupTitle: "Hops'a karşı Burraco", setupBody: "Süreyi seç, kartlar dağıtılsın!",
+    resume: "Tekrar hoş geldin. Oyunun kaldığın yerde.",
+    yourDraw: "Sıra sende: çek ya da yığını al", yourPlay: "Seri aç, sonra at", hopsTurn: "Hops oynuyor…",
+    wild: "Joker", clean: "temiz", dirty: "kirli", cleanFlag: "Temiz burraco +200", dirtyFlag: "Kirli burraco +100",
+    yourMelds: "Senin serilerin", hopsMelds: "Hops'un serileri", none: "Henüz seri yok",
+    bad: "Bu bir seri değil. 3 veya daha çok kart kullan: aynı sayı ya da aynı renkten ardışık kartlar (en fazla bir joker).",
+    mustUse: (c) => `Önce aldığın ${c} kartını bir seride kullan.`,
+    needBurraco: "Sadece masada bir burraco varsa bitirebilirsin.",
+    noTake: "Üstteki kartı kullanamıyorsun, bu yüzden yığını alamazsın.",
+    pickCards: "Seri yapmak için elindeki kartlara dokun.",
+    previewNew: (n, p) => `${n} kartlık yeni seri (+${p})`,
+    previewAdd: (n, p) => `Serine ${n} kart ekler (+${p})`,
+    previewBurraco: (clean, b) => `${clean ? "Temiz" : "Kirli"} burraco! +${b}`,
+    hopsDraws: "Hops çekiyor.", hopsTakes: (n) => `Hops yığını aldı (${n} kart)!`, hopsMelds2: (n) => `Hops ${n} kart açtı.`,
+    hopsBurraco: "Hops burraco yaptı!", hopsPozzetto: "Hops pozzettosunu alıyor.", hopsCloses: "Hops bitirdi!",
+    youPozzetto: "Pozzettonu aldın: 11 yeni kart.",
+    handOver: (n) => `${n}. el bitti`, closedBy: (w) => `${w} bitirdi`, stockOut: "Deste bitti",
+    rowMelds: "Serilerdeki kartlar", rowBurraco: "Burracolar", rowClose: "Bitirme", rowHand: "Elde kalan", rowPozzetto: "Pozzetto yok", rowTotal: "El toplamı",
+    nextHand: "Sonraki el", hand: "El",
+    wins: "Hops kazandı!",
+    lessonTake: "Yığını al: üstteki kart bir seriye uyuyor ve o kartların hepsini alıyorsun.",
+    lessonDraw: "Desteden çek: yığın şimdilik işine yaramıyor.",
+    lessonAttach: (c) => `${c} kartını uzattığı seriye ekle: kart harcamadan bedava puan.`,
+    lessonMeld: "Bu kartlar bir seri oluşturuyor. Aç!",
+    lessonDiscard: (c) => `${c} kartını at: elindeki hiçbir şeye uymuyor ve Hops'a en az yardım ediyor.`,
+    help: "Seri aç (aynı sayıdan 3+ kart ya da aynı renkten ardışık kartlar), 7+ kartlık burraco yap, pozzettonu al ve bitir. Hedefe ilk ulaşan kazanır.",
+    cardAlt: (c) => c, joker: "Joker",
+  },
+  fr: {
+    us: "Toi", them: "Hops", goal: "Objectif", stock: "Pioche", discards: "Défausse", pozzetto: "Pozzetto", taken: "pris",
+    sort: "Trier", meldBtn: "Poser", addBtn: "Ajouter", discardBtn: "Défausser", takeBtn: "Prendre la pile", drawBtn: "Piocher",
+    quick: "Partie rapide (1005)", full: "Partie complète (2005)",
+    setupTitle: "Burraco contre Hops", setupBody: "Choisis la durée et on distribue !",
+    resume: "Content de te revoir. Ta partie est là où tu l'as laissée.",
+    yourDraw: "À toi : pioche ou prends la pile", yourPlay: "Pose des combinaisons puis défausse", hopsTurn: "Hops joue…",
+    wild: "Joker", clean: "propre", dirty: "sale", cleanFlag: "Burraco propre +200", dirtyFlag: "Burraco sale +100",
+    yourMelds: "Tes combinaisons", hopsMelds: "Combinaisons de Hops", none: "Pas encore de combinaison",
+    bad: "Ce n'est pas une combinaison. Utilise 3 cartes ou plus : même valeur, ou même couleur à la suite (un joker au maximum).",
+    mustUse: (c) => `Utilise d'abord le ${c} que tu as pris dans une combinaison.`,
+    needBurraco: "Tu ne peux fermer qu'avec un burraco sur la table.",
+    noTake: "Tu ne peux pas utiliser la carte du dessus, donc tu ne peux pas prendre la pile.",
+    pickCards: "Touche des cartes de ta main pour former une combinaison.",
+    previewNew: (n, p) => `Nouvelle combinaison de ${n} cartes (+${p})`,
+    previewAdd: (n, p) => `Ajoute ${n} à ta combinaison (+${p})`,
+    previewBurraco: (clean, b) => `Burraco ${clean ? "propre" : "sale"} ! +${b}`,
+    hopsDraws: "Hops pioche.", hopsTakes: (n) => `Hops prend la pile (${n} cartes) !`, hopsMelds2: (n) => `Hops pose ${n} carte${n === 1 ? "" : "s"}.`,
+    hopsBurraco: "Hops a fait un burraco !", hopsPozzetto: "Hops prend son pozzetto.", hopsCloses: "Hops ferme !",
+    youPozzetto: "Tu prends ton pozzetto : 11 nouvelles cartes.",
+    handOver: (n) => `La manche ${n} est finie`, closedBy: (w) => `${w} a fermé`, stockOut: "La pioche est vide",
+    rowMelds: "Cartes posées", rowBurraco: "Burracos", rowClose: "Fermeture", rowHand: "Cartes restantes", rowPozzetto: "Pas de pozzetto", rowTotal: "Total de la manche",
+    nextHand: "Manche suivante", hand: "Manche",
+    wins: "Hops gagne !",
+    lessonTake: "Prends la pile : la carte du dessus va dans une combinaison et tu gagnes toutes ces cartes.",
+    lessonDraw: "Pioche : la pile ne t'aide pas encore.",
+    lessonAttach: (c) => `Ajoute le ${c} à la combinaison qu'il prolonge : des points gratuits sans gaspiller de carte.`,
+    lessonMeld: "Ces cartes forment une combinaison. Pose-les !",
+    lessonDiscard: (c) => `Défausse le ${c} : il ne va avec rien dans ta main et aide le moins Hops.`,
+    help: "Forme des combinaisons (3 cartes ou plus de même valeur, ou de même couleur à la suite), fais un burraco de 7 cartes ou plus, prends ton pozzetto puis ferme. Le premier à l'objectif gagne.",
+    cardAlt: (c) => c, joker: "Joker",
+  },
+  de: {
+    us: "Du", them: "Hops", goal: "Ziel", stock: "Stapel", discards: "Ablage", pozzetto: "Pozzetto", taken: "genommen",
+    sort: "Sortieren", meldBtn: "Auslegen", addBtn: "Anlegen", discardBtn: "Abwerfen", takeBtn: "Stapel nehmen", drawBtn: "Ziehen",
+    quick: "Kurzes Spiel (1005)", full: "Volles Spiel (2005)",
+    setupTitle: "Burraco gegen Hops", setupBody: "Wähle die Länge und los geht's!",
+    resume: "Willkommen zurück. Dein Spiel steht, wo du es verlassen hast.",
+    yourDraw: "Du bist dran: ziehen oder Stapel nehmen", yourPlay: "Auslegen, dann abwerfen", hopsTurn: "Hops spielt…",
+    wild: "Joker", clean: "sauber", dirty: "unsauber", cleanFlag: "Sauberer Burraco +200", dirtyFlag: "Unsauberer Burraco +100",
+    yourMelds: "Deine Reihen", hopsMelds: "Hops' Reihen", none: "Noch keine Reihen",
+    bad: "Das ist keine Reihe. Nimm 3 oder mehr Karten: gleicher Wert oder gleiche Farbe in Folge (höchstens ein Joker).",
+    mustUse: (c) => `Lege zuerst die aufgenommene ${c} in einer Reihe aus.`,
+    needBurraco: "Du kannst nur mit einem Burraco auf dem Tisch beenden.",
+    noTake: "Die oberste Karte passt nirgends, du kannst den Stapel nicht nehmen.",
+    pickCards: "Tippe Karten deiner Hand an, um eine Reihe zu bilden.",
+    previewNew: (n, p) => `Neue Reihe mit ${n} Karten (+${p})`,
+    previewAdd: (n, p) => `Legt ${n} an deine Reihe an (+${p})`,
+    previewBurraco: (clean, b) => `${clean ? "Sauberer" : "Unsauberer"} Burraco! +${b}`,
+    hopsDraws: "Hops zieht.", hopsTakes: (n) => `Hops nimmt den Stapel (${n} Karten)!`, hopsMelds2: (n) => `Hops legt ${n} Karte${n === 1 ? "" : "n"} aus.`,
+    hopsBurraco: "Hops hat einen Burraco!", hopsPozzetto: "Hops nimmt sein Pozzetto.", hopsCloses: "Hops geht raus!",
+    youPozzetto: "Du nimmst dein Pozzetto: 11 neue Karten.",
+    handOver: (n) => `Runde ${n} ist vorbei`, closedBy: (w) => `${w} ist raus`, stockOut: "Der Stapel ist leer",
+    rowMelds: "Karten in Reihen", rowBurraco: "Burracos", rowClose: "Rausgehen", rowHand: "Restkarten", rowPozzetto: "Kein Pozzetto", rowTotal: "Rundensumme",
+    nextHand: "Nächste Runde", hand: "Runde",
+    wins: "Hops gewinnt!",
+    lessonTake: "Nimm den Stapel: die oberste Karte passt in eine Reihe und du bekommst alle Karten.",
+    lessonDraw: "Zieh vom Stapel: die Ablage hilft dir noch nicht.",
+    lessonAttach: (c) => `Leg die ${c} an die Reihe an, die sie verlängert: freie Punkte ohne Kartenverlust.`,
+    lessonMeld: "Diese Karten bilden eine Reihe. Leg sie aus!",
+    lessonDiscard: (c) => `Wirf die ${c} ab: sie passt zu nichts in deiner Hand und hilft Hops am wenigsten.`,
+    help: "Bilde Reihen (3+ Karten gleichen Werts oder gleicher Farbe in Folge), baue einen Burraco aus 7+ Karten, nimm dein Pozzetto und geh raus. Wer zuerst das Ziel erreicht, gewinnt.",
+    cardAlt: (c) => c, joker: "Joker",
+  },
+  pl: {
+    us: "Ty", them: "Hops", goal: "Cel", stock: "Talia", discards: "Odrzucone", pozzetto: "Pozzetto", taken: "wzięte",
+    sort: "Sortuj", meldBtn: "Wyłóż", addBtn: "Dołóż", discardBtn: "Odrzuć", takeBtn: "Weź stos", drawBtn: "Dobierz",
+    quick: "Szybka gra (1005)", full: "Pełna gra (2005)",
+    setupTitle: "Burraco z Hopsem", setupBody: "Wybierz długość i rozdajemy!",
+    resume: "Witaj z powrotem. Twoja gra czeka tam, gdzie ją zostawiłeś.",
+    yourDraw: "Twój ruch: dobierz albo weź stos", yourPlay: "Wyłóż układy, potem odrzuć", hopsTurn: "Hops gra…",
+    wild: "Dzika", clean: "czysty", dirty: "brudny", cleanFlag: "Czysty burraco +200", dirtyFlag: "Brudny burraco +100",
+    yourMelds: "Twoje układy", hopsMelds: "Układy Hopsa", none: "Brak układów",
+    bad: "To nie jest układ. Użyj 3 lub więcej kart: ta sama figura albo ten sam kolor po kolei (najwyżej jedna dzika).",
+    mustUse: (c) => `Najpierw użyj w układzie wziętej karty ${c}.`,
+    needBurraco: "Możesz skończyć tylko z burraco na stole.",
+    noTake: "Nie możesz użyć wierzchniej karty, więc nie weźmiesz stosu.",
+    pickCards: "Dotknij kart w ręce, aby ułożyć układ.",
+    previewNew: (n, p) => `Nowy układ z ${n} kart (+${p})`,
+    previewAdd: (n, p) => `Dokłada ${n} do układu (+${p})`,
+    previewBurraco: (clean, b) => `${clean ? "Czysty" : "Brudny"} burraco! +${b}`,
+    hopsDraws: "Hops dobiera.", hopsTakes: (n) => `Hops bierze stos (${n} kart)!`, hopsMelds2: (n) => `Hops wykłada kart: ${n}.`,
+    hopsBurraco: "Hops zrobił burraco!", hopsPozzetto: "Hops bierze pozzetto.", hopsCloses: "Hops kończy!",
+    youPozzetto: "Bierzesz pozzetto: 11 nowych kart.",
+    handOver: (n) => `Rozdanie ${n} skończone`, closedBy: (w) => `${w} skończył`, stockOut: "Talia się skończyła",
+    rowMelds: "Karty w układach", rowBurraco: "Burraco", rowClose: "Zamknięcie", rowHand: "Karty w ręce", rowPozzetto: "Brak pozzetto", rowTotal: "Suma rozdania",
+    nextHand: "Następne rozdanie", hand: "Rozdanie",
+    wins: "Hops wygrywa!",
+    lessonTake: "Weź stos: wierzchnia karta pasuje do układu, a dostajesz wszystkie te karty.",
+    lessonDraw: "Dobierz z talii: stos jeszcze ci nie pomoże.",
+    lessonAttach: (c) => `Dołóż ${c} do układu, który wydłuża: darmowe punkty bez tracenia kart.`,
+    lessonMeld: "Te karty tworzą układ. Wyłóż je!",
+    lessonDiscard: (c) => `Odrzuć ${c}: nie pasuje do niczego w ręce i najmniej pomaga Hopsowi.`,
+    help: "Układaj układy (3+ karty tej samej figury albo jednego koloru po kolei), zrób burraco z 7+ kart, weź pozzetto i skończ. Wygrywa pierwszy, kto osiągnie cel.",
+    cardAlt: (c) => c, joker: "Joker",
+  },
+  it: {
+    us: "Tu", them: "Hops", goal: "Obiettivo", stock: "Mazzo", discards: "Scarti", pozzetto: "Pozzetto", taken: "preso",
+    sort: "Ordina", meldBtn: "Cala", addBtn: "Attacca", discardBtn: "Scarta", takeBtn: "Prendi gli scarti", drawBtn: "Pesca",
+    quick: "Partita veloce (1005)", full: "Partita completa (2005)",
+    setupTitle: "Burraco contro Hops", setupBody: "Scegli la durata e si distribuisce!",
+    resume: "Bentornato. La tua partita è dove l'avevi lasciata.",
+    yourDraw: "Tocca a te: pesca o prendi gli scarti", yourPlay: "Cala le combinazioni, poi scarta", hopsTurn: "Hops sta giocando…",
+    wild: "Jolly", clean: "pulito", dirty: "sporco", cleanFlag: "Burraco pulito +200", dirtyFlag: "Burraco sporco +100",
+    yourMelds: "Le tue combinazioni", hopsMelds: "Combinazioni di Hops", none: "Ancora nessuna combinazione",
+    bad: "Questa non è una combinazione. Usa 3 o più carte: stesso valore, oppure stesso seme in scala (al massimo una matta).",
+    mustUse: (c) => `Prima usa in una combinazione il ${c} che hai preso.`,
+    needBurraco: "Puoi chiudere solo con un burraco sul tavolo.",
+    noTake: "Non puoi usare la carta in cima, quindi non puoi prendere gli scarti.",
+    pickCards: "Tocca le carte della tua mano per formare una combinazione.",
+    previewNew: (n, p) => `Nuova combinazione di ${n} carte (+${p})`,
+    previewAdd: (n, p) => `Attacca ${n} alla tua combinazione (+${p})`,
+    previewBurraco: (clean, b) => `Burraco ${clean ? "pulito" : "sporco"}! +${b}`,
+    hopsDraws: "Hops pesca.", hopsTakes: (n) => `Hops prende gli scarti (${n} carte)!`, hopsMelds2: (n) => `Hops cala ${n} cart${n === 1 ? "a" : "e"}.`,
+    hopsBurraco: "Hops ha fatto un burraco!", hopsPozzetto: "Hops prende il pozzetto.", hopsCloses: "Hops chiude!",
+    youPozzetto: "Prendi il tuo pozzetto: 11 carte nuove.",
+    handOver: (n) => `La mano ${n} è finita`, closedBy: (w) => `${w} ha chiuso`, stockOut: "Il mazzo è finito",
+    rowMelds: "Carte calate", rowBurraco: "Burraco", rowClose: "Chiusura", rowHand: "Carte rimaste", rowPozzetto: "Senza pozzetto", rowTotal: "Totale della mano",
+    nextHand: "Mano successiva", hand: "Mano",
+    wins: "Vince Hops!",
+    lessonTake: "Prendi gli scarti: la carta in cima entra in una combinazione e ti porti via tutte quelle carte.",
+    lessonDraw: "Pesca dal mazzo: gli scarti per ora non ti servono.",
+    lessonAttach: (c) => `Attacca il ${c} alla combinazione che allunga: punti gratis senza sprecare carte.`,
+    lessonMeld: "Queste carte formano una combinazione. Calale!",
+    lessonDiscard: (c) => `Scarta il ${c}: non si lega a niente nella tua mano e aiuta il meno possibile Hops.`,
+    help: "Forma combinazioni (3 o più carte dello stesso valore, oppure dello stesso seme in scala), fai un burraco di 7 o più carte, prendi il pozzetto e chiudi. Vince chi arriva per primo all'obiettivo.",
+    cardAlt: (c) => c, joker: "Jolly",
+  },
+};

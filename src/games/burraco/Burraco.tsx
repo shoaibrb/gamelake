@@ -1,0 +1,750 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import type { Locale } from "@/lib/i18n";
+import { RANKS } from "../cards/cards";
+import { celebrate } from "../cards/Cascade";
+import { Face } from "../cards/Face";
+import cs from "../cards/cards.module.css";
+import { useTableSize } from "../cards/useTableSize";
+import { useSponsorBack } from "../shared/SponsorContext";
+import { SponsorBoardMark } from "../shared/SponsorMark";
+import { GameShell, Stat, type EndCard } from "../shared/GameShell";
+import { chrome, vsStrings } from "../shared/gameStrings";
+import type { Mood } from "../shared/Mascot";
+import { Particles, type ParticlesHandle } from "../shared/Particles";
+import { loadProfile, type Profile } from "../shared/profile";
+import { haptic, noise, sfx, tone, unlock } from "../shared/sfx";
+import { finishVs, readTally, type Tally } from "../shared/vs";
+import {
+  arrange,
+  attach,
+  botTurn,
+  burracoBonus,
+  canClose,
+  cardCount,
+  clone,
+  discardCard,
+  discardUses,
+  drawStock,
+  endStuck,
+  isBurraco,
+  isClean,
+  isJoker,
+  isWildCard,
+  meldAttach,
+  meldNew,
+  meldPoints,
+  newMatch,
+  nextHand,
+  rankOf,
+  sortHand,
+  stuck,
+  suitOf,
+  takeDiscard,
+  teach,
+  type Card,
+  type Level,
+  type Match,
+  type Meld,
+} from "./engine";
+import { burracoStrings } from "./strings";
+import sh from "../shared/shell.module.css";
+import s from "./burraco.module.css";
+
+type Mode = "easy" | "medium" | "hard";
+type Save = { mode: Mode; m: Match; coached: boolean };
+type Hint = { cards?: Card[]; meld?: number; pile?: boolean; stock?: boolean } | null;
+
+const SAVE = "gl-burraco-save";
+const FAST = "gl-burraco-fast";
+const SUITS = ["♠", "♥", "♦", "♣"];
+
+function store<V>(k: string, v?: V | null): V | null {
+  try {
+    if (v === undefined) {
+      const raw = localStorage.getItem(k);
+      return raw ? (JSON.parse(raw) as V) : null;
+    }
+    if (v === null) localStorage.removeItem(k);
+    else localStorage.setItem(k, JSON.stringify(v));
+  } catch {
+    /* storage unavailable */
+  }
+  return null;
+}
+const pick = <V,>(l: readonly V[]) => l[Math.floor(Math.random() * l.length)];
+const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x));
+
+/** Card text for messages, e.g. "Q♠" (the variation selector keeps iPhones from drawing an emoji). */
+const cardText = (c: Card, joker: string) => (isJoker(c) ? joker : `${RANKS[rankOf(c) - 1]}${SUITS[suitOf(c)]}︎`);
+
+const sound = {
+  flick() {
+    noise(0.06, { from: 4200, to: 1500, vol: 0.18 });
+    tone(320, 0.04, { type: "triangle", vol: 0.05 });
+  },
+  meld() {
+    tone(523, 0.08, { type: "triangle", vol: 0.08 });
+    setTimeout(() => tone(784, 0.12, { type: "triangle", vol: 0.08 }), 90);
+  },
+  pile() {
+    noise(0.18, { from: 2400, to: 600, vol: 0.12 });
+  },
+};
+
+function CardBack({ sponsor }: { sponsor: string | null }) {
+  return sponsor ? (
+    <span className={cs.sponsorBack} style={{ backgroundImage: `url(${sponsor})`, borderRadius: "inherit" }} />
+  ) : (
+    <span className={s.backFace} />
+  );
+}
+
+/** A face-up card (or joker) in a box that is `cw` wide. */
+function Pip({ c, cw, joker, wild, className, compact }: { c: Card; cw: number; joker: string; wild?: boolean; className?: string; compact?: boolean }) {
+  return (
+    <span className={`${s.cw} ${className ?? ""}`} data-wild={wild || undefined} style={{ "--cw": `${cw}px`, "--ch": `${Math.round(cw * 1.4)}px` } as CSSProperties}>
+      {isJoker(c) ? (
+        <span className={s.joker} data-red={c % 2 === 0}>
+          <small>{joker}</small>
+          <b>★</b>
+        </span>
+      ) : (
+        <span className={`${cs.card} ${suitOf(c) === 1 || suitOf(c) === 2 ? cs.red : cs.black}`}>
+          <Face c={c} compact={compact} />
+        </span>
+      )}
+    </span>
+  );
+}
+
+export function Burraco({ locale }: { locale: Locale }) {
+  const c = chrome(locale);
+  const v = vsStrings[locale];
+  const t = burracoStrings[locale];
+
+  const [mode, setModeState] = useState<Mode>("easy");
+  const [m, setMState] = useState<Match | null>(null);
+  const [setup, setSetup] = useState(false);
+  const [sel, setSel] = useState<Card[]>([]);
+  const [hint, setHint] = useState<Hint>(null);
+  const [lesson, setLesson] = useState<string | null>(null);
+  const [byRank, setByRank] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<{ text: string; bad: boolean } | null>(null);
+  const [shake, setShake] = useState<Card | null>(null);
+  const [mood, setMood] = useState<Mood>("idle");
+  const [quip, setQuip] = useState(t.setupBody);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [tally, setTally] = useState<Tally>({ w: 0, l: 0, d: 0 });
+  const [end, setEnd] = useState<EndCard | null>(null);
+
+  const mRef = useRef<Match | null>(null);
+  const modeRef = useRef<Mode>("easy");
+  const coached = useRef(false);
+  const fast = useRef(false);
+  const timers = useRef<number[]>([]);
+  const profileRef = useRef<Profile | null>(null);
+  profileRef.current = profile;
+  const particles = useRef<ParticlesHandle>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
+  const size = useTableSize(wrap, true);
+  const sponsorBack = useSponsorBack();
+
+  const ms = (x: number) => Math.round(fast.current ? x * 0.15 : x);
+  const later = (x: number, fn: () => void) => timers.current.push(window.setTimeout(fn, ms(x)));
+  const clearTimers = () => {
+    timers.current.forEach((id) => clearTimeout(id));
+    timers.current = [];
+  };
+  const say = useCallback((md: Mood, text: string) => {
+    setMood(md);
+    setQuip(text);
+  }, []);
+  const setM = (x: Match | null) => {
+    mRef.current = x;
+    setMState(x);
+  };
+  const setMode = (x: Mode) => {
+    modeRef.current = x;
+    setModeState(x);
+  };
+
+  useEffect(() => {
+    setProfile(loadProfile());
+    fast.current = store<string>(FAST) === "1";
+    const sv = store<Save>(SAVE);
+    if (sv && sv.m?.sides && sv.m.score?.length === 2) {
+      setMode(sv.mode);
+      coached.current = sv.coached;
+      setTally(readTally(`burraco-${sv.mode}`));
+      setM(sv.m);
+      say("happy", t.resume);
+    } else {
+      setTally(readTally("burraco-easy"));
+      setSetup(true);
+    }
+    return clearTimers;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!m) return;
+    if (m.phase === "over") store(SAVE, null);
+    else store<Save>(SAVE, { mode, m, coached: coached.current });
+  }, [m, mode]);
+
+  const begin = (md: Mode, target: number) => {
+    unlock();
+    clearTimers();
+    setEnd(null);
+    setSetup(false);
+    setSel([]);
+    setHint(null);
+    setLesson(null);
+    setNote(null);
+    setBusy(false);
+    coached.current = false;
+    setMode(md);
+    setTally(readTally(`burraco-${md}`));
+    const nm = newMatch((Math.random() * 2 ** 31) >>> 0, target, 1);
+    setM(nm);
+    sfx.flag();
+    say("happy", t.yourDraw);
+  };
+
+  const toSetup = (md: Mode) => {
+    clearTimers();
+    store(SAVE, null);
+    setMode(md);
+    setEnd(null);
+    setM(null);
+    setSel([]);
+    setHint(null);
+    setLesson(null);
+    setNote(null);
+    setBusy(false);
+    setTally(readTally(`burraco-${md}`));
+    setSetup(true);
+    say("idle", t.setupBody);
+  };
+
+  // ---- flow --------------------------------------------------------------------------------------
+  const finishGame = (mm: Match) => {
+    const won = mm.score[0] > mm.score[1];
+    const r = finishVs("burraco", modeRef.current, won ? "won" : "lost", profileRef.current, coached.current);
+    setProfile(r.profile);
+    setTally(r.tally);
+    const card: EndCard = {
+      result: won ? "won" : "lost",
+      title: won ? v.youWin : t.wins,
+      body: won ? v.winBody : v.loseBody,
+      stars: won ? (mm.score[0] - mm.score[1] >= 500 ? 3 : mm.score[0] - mm.score[1] >= 200 ? 2 : 1) : 0,
+      cells: [
+        { label: t.us, value: String(mm.score[0]) },
+        { label: t.them, value: String(mm.score[1]) },
+        { label: t.hand, value: String(mm.handNo + 1) },
+      ],
+      xp: r.xp,
+      hats: r.hats,
+      leveled: r.leveled,
+      primary: { label: c.playAgain, onClick: () => toSetup(modeRef.current) },
+    };
+    if (won) {
+      say("win", pick(v.hop.lost));
+      celebrate({
+        cheer: () => {
+          sfx.win();
+          haptic([20, 40, 20, 40, 60]);
+        },
+        lake: () => particles.current?.fireworks(),
+        show: () => setEnd(card),
+      });
+    } else {
+      sfx.boom();
+      say("win", pick(v.hop.win));
+      later(1400, () => setEnd(card));
+    }
+  };
+
+  /** Look at the match after any change: end of hand, a stuck deck, or Hops to move. */
+  const settle = (mm: Match) => {
+    if (mm.phase === "draw" && stuck(mm)) {
+      endStuck(mm);
+      say("think", t.stockOut);
+    }
+    setM(mm);
+    if (mm.phase === "over") {
+      later(900, () => finishGame(mm));
+      return;
+    }
+    if (mm.phase === "handEnd") {
+      sfx.flag();
+      return;
+    }
+    if (mm.turn === 1) {
+      setBusy(true);
+      later(1000, () => hopsMove());
+    } else setBusy(false);
+  };
+
+  const hopsMove = () => {
+    const cur = mRef.current;
+    if (!cur || cur.turn !== 1 || (cur.phase !== "draw" && cur.phase !== "play")) return;
+    const lvl: Level = modeRef.current;
+    const mm = clone(cur);
+    const pile = mm.discard.length;
+    const meldCards = (x: Match) => x.sides[1].melds.reduce((a, q) => a + q.cards.length, 0);
+    const burr = (x: Match) => x.sides[1].melds.filter(isBurraco).length;
+    const before = { cards: meldCards(mm), burr: burr(mm), poz: mm.sides[1].poz };
+    const { events } = botTurn(mm, lvl);
+    const parts: string[] = [events.includes("takeDiscard") ? t.hopsTakes(pile) : t.hopsDraws];
+    const laid = meldCards(mm) - before.cards;
+    if (laid > 0) parts.push(t.hopsMelds2(laid));
+    if (burr(mm) > before.burr) parts.push(t.hopsBurraco);
+    if (!before.poz && mm.sides[1].poz) parts.push(t.hopsPozzetto);
+    if (mm.phase === "handEnd" || mm.phase === "over") {
+      if (mm.result && mm.result.closer === 1) parts.push(t.hopsCloses);
+    }
+    sound.flick();
+    if (burr(mm) > before.burr) sound.meld();
+    say(burr(mm) > before.burr ? "happy" : "think", parts.join(" "));
+    if (cardCount(mm) !== 108) console.warn("burraco: card count", cardCount(mm));
+    settle(mm);
+    if (mm.phase === "draw" || mm.phase === "play") say("idle", `${parts.join(" ")} ${t.yourDraw}`);
+  };
+
+  // ---- my actions --------------------------------------------------------------------------------
+  const myTurn = !!m && m.turn === 0 && !busy && (m.phase === "draw" || m.phase === "play") && !end;
+  const flash = (text: string, bad = true) => {
+    setNote({ text, bad });
+    if (bad) {
+      sfx.pop(1);
+      haptic(10);
+    }
+  };
+  const after = (mm: Match, played = true) => {
+    setSel([]);
+    setHint(null);
+    setLesson(null);
+    if (played) sound.flick();
+    settle(mm);
+  };
+  const reason = (why: string, mm: Match) => {
+    if (why === "close") flash(t.needBurraco);
+    else if (why === "mustUse") flash(t.mustUse(cardText(mm.mustUse ?? 0, t.joker)));
+    else flash(t.bad);
+  };
+
+  const onDraw = () => {
+    const cur = mRef.current;
+    if (!cur || !myTurn || cur.phase !== "draw") return;
+    const mm = clone(cur);
+    if (!drawStock(mm)) {
+      flash(t.noTake);
+      return;
+    }
+    setNote(null);
+    after(mm);
+    say("idle", t.yourPlay);
+  };
+
+  const onTake = () => {
+    const cur = mRef.current;
+    if (!cur || !myTurn || cur.phase !== "draw") return;
+    const mm = clone(cur);
+    if (!takeDiscard(mm)) {
+      flash(t.noTake);
+      return;
+    }
+    sound.pile();
+    setNote(null);
+    after(mm, false);
+    say("idle", t.mustUse(cardText(mm.mustUse ?? 0, t.joker)));
+  };
+
+  const pozCheck = (before: Match, mm: Match) => {
+    if (!before.sides[0].poz && mm.sides[0].poz) say("happy", t.youPozzetto);
+  };
+
+  const onMeld = () => {
+    const cur = mRef.current;
+    if (!cur || !myTurn || cur.phase !== "play" || sel.length < 3) return;
+    const mm = clone(cur);
+    const r = meldNew(mm, sel);
+    if (!r.ok) return reason(r.why, mm);
+    const made = mm.sides[0].melds[mm.sides[0].melds.length - 1];
+    if (made && isBurraco(made)) {
+      sound.meld();
+      say("happy", t.previewBurraco(isClean(made), burracoBonus(made)));
+    } else sound.meld();
+    setNote(null);
+    pozCheck(cur, mm);
+    after(mm, false);
+  };
+
+  const onAttach = (idx: number) => {
+    const cur = mRef.current;
+    if (!cur || !myTurn || cur.phase !== "play" || !sel.length) return;
+    const mm = clone(cur);
+    const had = isBurraco(mm.sides[0].melds[idx]);
+    const r = meldAttach(mm, idx, sel);
+    if (!r.ok) return reason(r.why, mm);
+    const nx = mm.sides[0].melds[idx];
+    if (nx && !had && isBurraco(nx)) say("happy", t.previewBurraco(isClean(nx), burracoBonus(nx)));
+    sound.meld();
+    setNote(null);
+    pozCheck(cur, mm);
+    after(mm, false);
+  };
+
+  const onDiscard = (card?: Card) => {
+    const cur = mRef.current;
+    const pickCard = card ?? sel[0];
+    if (!cur || !myTurn || cur.phase !== "play" || pickCard === undefined) return;
+    const mm = clone(cur);
+    const r = discardCard(mm, pickCard);
+    if (!r.ok) {
+      setShake(pickCard);
+      later(320, () => setShake(null));
+      return reason(r.why, mm);
+    }
+    setNote(null);
+    pozCheck(cur, mm);
+    after(mm);
+  };
+
+  const onCard = (card: Card) => {
+    if (!myTurn) return;
+    setNote(null);
+    setHint(null);
+    unlock();
+    sfx.pop(2);
+    setSel((p) => (p.includes(card) ? p.filter((x) => x !== card) : [...p, card]));
+  };
+
+  const teachNow = () => {
+    const cur = mRef.current;
+    if (!cur || !myTurn) return;
+    const l = teach(cur, 0);
+    if (!l) return;
+    coached.current = true;
+    setSel([]);
+    let text = "";
+    if (l.kind === "takeDiscard") {
+      setHint({ pile: true });
+      text = t.lessonTake;
+    } else if (l.kind === "draw") {
+      setHint({ stock: true });
+      text = t.lessonDraw;
+    } else if (l.kind === "attach") {
+      setHint({ cards: l.cards, meld: l.meld });
+      text = t.lessonAttach(cardText(l.cards[0], t.joker));
+    } else if (l.kind === "meld") {
+      setHint({ cards: l.cards });
+      text = t.lessonMeld;
+    } else {
+      setHint({ cards: [l.card] });
+      text = t.lessonDiscard(cardText(l.card, t.joker));
+    }
+    setLesson(text);
+    say("happy", text);
+  };
+
+  // ---- derived -----------------------------------------------------------------------------------
+  const me = m?.sides[0];
+  const hops = m?.sides[1];
+  const drawPhase = !!m && myTurn && m.phase === "draw";
+  const canTake = useMemo(() => !!m && drawPhase && !!discardUses(m, 0), [m, drawPhase]);
+  const hand = useMemo(() => {
+    if (!me) return [] as Card[];
+    return byRank ? me.hand.slice().sort((a, b) => (isJoker(a) ? 99 : rankOf(a)) - (isJoker(b) ? 99 : rankOf(b)) || a - b) : sortHand(me.hand);
+  }, [me, byRank]);
+
+  const W = size.w || 360;
+  const cwHand = clamp(Math.floor(W * 0.13), 38, 64);
+  const cwMeld = clamp(Math.floor(W * 0.085), 28, 42);
+  const cwPile = clamp(Math.floor(W * 0.12), 40, 60);
+  const step = cwHand * 0.6;
+  const perRow = Math.max(4, Math.floor((W - 12 - cwHand) / step) + 1);
+  const rows = Math.max(1, Math.ceil(hand.length / perRow));
+  const chunk = Math.ceil(hand.length / rows) || 1;
+  const handRows: Card[][] = [];
+  for (let i = 0; i < hand.length; i += chunk) handRows.push(hand.slice(i, i + chunk));
+
+  // what the selected cards would do
+  const preview = useMemo(() => {
+    if (!m || !me || !myTurn) return null;
+    if (m.phase === "draw") return null;
+    if (!sel.length) return m.mustUse !== null ? { text: t.mustUse(cardText(m.mustUse, t.joker)), bad: false } : { text: t.pickCards, bad: false };
+    if (sel.length >= 3) {
+      const mel = arrange(sel);
+      if (mel) {
+        const pts = meldPoints(mel);
+        return { text: isBurraco(mel) ? t.previewBurraco(isClean(mel), burracoBonus(mel)) : t.previewNew(sel.length, pts), bad: false };
+      }
+    }
+    // would it extend a meld on the table?
+    const idx = me.melds.findIndex((q) => attach(q, sel));
+    if (idx >= 0) {
+      const nx = attach(me.melds[idx], sel)!;
+      const gain = sel.reduce((a, x) => a + (isWildCard(x) ? 20 : 5), 0);
+      void gain;
+      return { text: isBurraco(nx) && !isBurraco(me.melds[idx]) ? t.previewBurraco(isClean(nx), burracoBonus(nx)) : t.previewAdd(sel.length, meldPoints(nx) - meldPoints(me.melds[idx])), bad: false };
+    }
+    return { text: sel.length === 1 ? "" : t.bad, bad: sel.length > 1 };
+  }, [m, me, myTurn, sel, t]);
+
+  const meldTargets = useMemo(() => new Set(me && myTurn && m?.phase === "play" && sel.length ? me.melds.map((q, i) => (attach(q, sel) ? i : -1)).filter((i) => i >= 0) : []), [me, myTurn, m, sel]);
+
+  const turnLabel = !m || m.phase === "handEnd" || m.phase === "over" ? "—" : m.turn === 1 ? t.hopsTurn : m.phase === "draw" ? t.yourDraw : t.yourPlay;
+  const modes = [
+    { id: "easy", label: c.easy },
+    { id: "medium", label: c.medium },
+    { id: "hard", label: c.hard },
+  ];
+
+  const flag = (q: Meld) => (isClean(q) ? t.cleanFlag : t.dirtyFlag);
+  const renderMelds = (list: Meld[], mine: boolean) =>
+    list.length ? (
+      <div className={s.melds}>
+        {list.map((q, i) => {
+          const inner = q.cards.map((cd, k) => (
+            <Pip key={cd} c={cd} cw={cwMeld} joker={t.joker} compact wild={k === q.wild} className={k ? s.over : undefined} />
+          ));
+          const attr = {
+            className: s.meld,
+            "data-burraco": isBurraco(q) || undefined,
+            "data-clean": isClean(q) || undefined,
+            "data-flag": flag(q),
+            "data-hint": (mine && hint?.meld === i) || undefined,
+          };
+          return mine ? (
+            <button key={i} type="button" {...attr} data-target={meldTargets.has(i) || undefined} disabled={!meldTargets.has(i)} onClick={() => onAttach(i)} aria-label={`${t.addBtn} ${i + 1}`}>
+              {inner}
+            </button>
+          ) : (
+            <span key={i} {...attr}>
+              {inner}
+            </span>
+          );
+        })}
+      </div>
+    ) : (
+      <span className={s.none}>{t.none}</span>
+    );
+
+  const top = m && m.discard.length ? m.discard[m.discard.length - 1] : null;
+  const pozLeft = m ? m.pozzetti.length : 0;
+  const hintCards = new Set(hint?.cards ?? []);
+
+  return (
+    <GameShell
+      locale={locale}
+      scene="burraco"
+      modes={modes}
+      mode={mode}
+      onMode={(x) => toSetup(x as Mode)}
+      stats={
+        <>
+          <span className={sh.turn}>{turnLabel}</span>
+          <Stat label={`${v.wins} / ${v.losses}`}>
+            <b>{tally.w}</b>–<b>{tally.l}</b>
+          </Stat>
+        </>
+      }
+      mood={mood}
+      quip={quip}
+      profile={profile}
+      onProfile={setProfile}
+      stageRef={stage}
+      end={end}
+      help={t.help}
+      lesson={lesson}
+      teach={{ onClick: teachNow, disabled: !myTurn }}
+    >
+      <div className={s.wrap} ref={wrap}>
+        {setup || !m ? (
+          <div className={s.panel}>
+            <h3>{t.setupTitle}</h3>
+            <p>{t.setupBody}</p>
+            <button type="button" className={s.btn} onClick={() => begin(mode, 1005)}>
+              {t.quick}
+            </button>
+            <button type="button" className={`${s.btn} ${s.ghost}`} onClick={() => begin(mode, 2005)}>
+              {t.full}
+            </button>
+          </div>
+        ) : (
+          <div className={s.table} role="group" aria-label={t.help} data-phase={m.phase} data-scores={`${m.score[0]}-${m.score[1]}`}>
+            <SponsorBoardMark locale={locale} size={0.28} opacity={0.12} />
+            <div className={s.scores}>
+              <span className={s.scoreBox}>
+                {t.us} <b>{m.score[0]}</b>
+              </span>
+              <span className={s.scoreBox}>
+                {t.them} <b>{m.score[1]}</b>
+              </span>
+              <span className={s.scoreBox}>
+                <small>{t.goal}</small> <b>{m.target}</b>
+              </span>
+            </div>
+
+            <div className={s.area}>
+              <p className={s.areaTitle}>
+                <span>{t.hopsMelds}</span>
+                <span>{hops?.hand.length} ♦</span>
+              </p>
+              {renderMelds(hops?.melds ?? [], false)}
+            </div>
+
+            <div className={s.row}>
+              <div className={s.pileBox}>
+                <button type="button" className={s.pile} style={{ "--cw": `${cwPile}px`, "--ch": `${Math.round(cwPile * 1.4)}px` } as CSSProperties} data-empty={!m.stock.length || undefined} data-can={(drawPhase && m.stock.length > 0) || undefined} data-hint={hint?.stock || undefined} disabled={!drawPhase || !m.stock.length} onClick={onDraw} aria-label={`${t.drawBtn} (${m.stock.length})`}>
+                  {m.stock.length > 0 && <CardBack sponsor={sponsorBack ?? null} />}
+                  <span className={s.count}>{m.stock.length}</span>
+                </button>
+                {t.stock}
+              </div>
+              <div className={s.pileBox}>
+                <button type="button" className={s.pile} style={{ "--cw": `${cwPile}px`, "--ch": `${Math.round(cwPile * 1.4)}px` } as CSSProperties} data-empty={top === null || undefined} data-can={canTake || undefined} data-hint={hint?.pile || undefined} disabled={!drawPhase} onClick={onTake} aria-label={`${t.takeBtn} (${m.discard.length})`}>
+                  {top !== null && <Pip c={top} cw={cwPile} joker={t.joker} />}
+                  {m.discard.length > 0 && <span className={s.count}>{m.discard.length}</span>}
+                </button>
+                {t.discards}
+              </div>
+              <div className={s.pileBox}>
+                <span className={s.poz} style={{ "--cw": `${Math.round(cwPile * 0.62)}px`, "--ch": `${Math.round(cwPile * 0.62 * 1.4)}px`, height: Math.round(cwPile * 1.4) } as CSSProperties}>
+                  {[0, 1].map((p) => {
+                    const taken = (p === 0 ? me?.poz : hops?.poz) ?? false;
+                    return (
+                      <span key={p} className={s.poz} data-taken={taken || undefined} style={{ alignItems: "flex-end" }}>
+                        <span className={s.pozMini}>{!taken && <CardBack sponsor={sponsorBack ?? null} />}</span>
+                      </span>
+                    );
+                  })}
+                </span>
+                {t.pozzetto} {pozLeft < 2 ? `· ${t.taken} ${2 - pozLeft}/2` : ""}
+              </div>
+            </div>
+
+            <div className={s.area}>
+              <p className={s.areaTitle}>
+                <span>{t.yourMelds}</span>
+                <span>{canClose(me!) ? "✓ " + t.pozzetto : ""}</span>
+              </p>
+              {renderMelds(me?.melds ?? [], true)}
+            </div>
+
+            <div className={s.preview} data-bad={(note?.bad || preview?.bad) || undefined} aria-live="polite">
+              {note?.text ?? preview?.text ?? ""}
+            </div>
+
+            <div className={s.hand}>
+              {handRows.map((row, ri) => (
+                <div key={ri} className={s.handRow}>
+                  {row.map((cd) => (
+                    <button
+                      key={cd}
+                      type="button"
+                      className={s.hc}
+                      style={{ "--cw": `${cwHand}px`, "--ch": `${Math.round(cwHand * 1.4)}px`, "--over": -0.4 } as CSSProperties}
+                      data-sel={sel.includes(cd) || undefined}
+                      data-hint={hintCards.has(cd) || undefined}
+                      data-shake={shake === cd || undefined}
+                      aria-pressed={sel.includes(cd)}
+                      aria-label={cardText(cd, t.joker)}
+                      onClick={() => onCard(cd)}
+                    >
+                      <Pip c={cd} cw={cwHand} joker={t.joker} compact={cwHand < 50} />
+                    </button>
+                  ))}
+                </div>
+              ))}
+            </div>
+
+            <div className={s.buttons}>
+              <button type="button" className={`${s.btn} ${s.ghost}`} onClick={() => setByRank((x) => !x)}>
+                {t.sort}
+              </button>
+              <button type="button" className={s.btn} disabled={!myTurn || m.phase !== "play" || sel.length < 3 || !arrange(sel)} onClick={onMeld}>
+                {t.meldBtn}
+              </button>
+              <button type="button" className={s.btn} disabled={!myTurn || m.phase !== "play" || meldTargets.size === 0} onClick={() => onAttach([...meldTargets][0])}>
+                {t.addBtn}
+              </button>
+              <button type="button" className={s.btn} disabled={!myTurn || m.phase !== "play" || sel.length !== 1} onClick={() => onDiscard()}>
+                {t.discardBtn}
+              </button>
+            </div>
+
+            {m.phase === "handEnd" && m.result && (
+              <div className={s.panel} role="dialog" aria-label={t.handOver(m.handNo + 1)}>
+                <h3>{t.handOver(m.handNo + 1)}</h3>
+                <p>{m.result.closer === 0 ? t.closedBy(t.us) : m.result.closer === 1 ? t.closedBy(t.them) : t.stockOut}</p>
+                <table className={s.sum}>
+                  <thead>
+                    <tr>
+                      <th />
+                      <th>{t.us}</th>
+                      <th>{t.them}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(
+                      [
+                        [t.rowMelds, "melds"],
+                        [t.rowBurraco, "burraco"],
+                        [t.rowClose, "close"],
+                        [t.rowHand, "hand"],
+                        [t.rowPozzetto, "poz"],
+                      ] as const
+                    )
+                      .filter(([, k]) => m.result!.rows.some((r) => r[k] !== 0))
+                      .map(([label, k]) => (
+                        <tr key={k}>
+                          <td>{label}</td>
+                          {m.result!.rows.map((r, i) => (
+                            <td key={i} className={r[k] < 0 ? s.neg : undefined}>
+                              {r[k] > 0 && k !== "melds" ? "+" : ""}
+                              {r[k]}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    <tr className="total" style={{ fontWeight: 800 }}>
+                      <td>{t.rowTotal}</td>
+                      {m.result.rows.map((r, i) => (
+                        <td key={i}>{r.total}</td>
+                      ))}
+                    </tr>
+                  </tbody>
+                </table>
+                <button
+                  type="button"
+                  className={s.btn}
+                  onClick={() => {
+                    const nm = nextHand(m);
+                    setSel([]);
+                    setHint(null);
+                    setLesson(null);
+                    setNote(null);
+                    setM(nm);
+                    sfx.flag();
+                    say("happy", t.yourDraw);
+                    settle(nm);
+                  }}
+                >
+                  {t.nextHand}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+      <Particles ref={particles} />
+    </GameShell>
+  );
+}

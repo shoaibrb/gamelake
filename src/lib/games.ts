@@ -56,6 +56,7 @@ export type GameArt =
   | "cribbage"
   | "memory"
   | "pinochle"
+  | "burraco"
   | "shutthebox"
   | "morris"
   | "truco"
@@ -113,6 +114,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "cribbage",
   "memory",
   "pinochle",
+  "burraco",
   "shutthebox",
   "morris",
   "truco",
@@ -1190,6 +1192,23 @@ export const games: Game[] = [
       de: "Reizen, melden und Punkte stechen mit Shelly gegen Hops und Pip.",
       it: "Dichiara, fai le combinazioni e prendi i punti con Shelly contro Hops e Pip.",
       pl: "Licytuj, melduj i zbieraj punkty z Shelly przeciwko Hops i Pip.",
+    },
+  },
+  {
+    id: "burraco",
+    art: "burraco",
+    category: "cards",
+    name: { en: "Burraco", es: "Burraco", pt: "Buraco", tr: "Burraco", fr: "Burraco", de: "Burraco", it: "Burraco", pl: "Burraco" },
+    slug: { en: "burraco", es: "burraco", pt: "buraco", tr: "burraco", fr: "burraco", de: "burraco", it: "burraco", pl: "burraco" },
+    blurb: {
+      en: "Meld runs and sets, build a burraco and go out before Hops.",
+      es: "Baja escaleras y tríos, haz un burraco y cierra antes que Hops.",
+      pt: "Baixe sequências e trincas, faça um buraco e bata antes do Hops.",
+      tr: "Seri ve takımlar aç, burraco yap ve Hops'tan önce bitir.",
+      fr: "Pose suites et brelans, fais un burraco et ferme avant Hops.",
+      de: "Lege Folgen und Sätze aus, bau einen Burraco und geh vor Hops raus.",
+      it: "Cala scale e tris, fai un burraco e chiudi prima di Hops.",
+      pl: "Wykładaj sekwencje i trójki, zrób burraco i skończ przed Hopsem.",
     },
   },
   {

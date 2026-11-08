@@ -1514,6 +1514,33 @@ const de: GuideSet = {
         ["Ist Cribbage kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
       ],
     },
+    burraco: {
+      intro:
+        "Spiel Burraco kostenlos gegen Hops: das italienische Rommé-artige Kartenspiel für zwei mit zwei Decks und vier Jokern. Leg Folgen und Sätze aus, bau einen Burraco aus sieben Karten, nimm dein Pozzetto und geh als Erster raus. Wähle ein kurzes Spiel bis 1005 oder ein volles bis 2005 und tippe auf Zeig's mir, damit Hops den besten Zug zeigt.",
+      howTo: [
+        "Jeder bekommt 13 Karten. Zwei weitere Stapel zu 11 Karten, die Pozzetti, liegen bereit. Eine Karte eröffnet die Ablage, der Rest ist der Stapel.",
+        "Zieh in deinem Zug eine Karte vom Stapel oder nimm die ganze Ablage, wenn ihre oberste Karte in eine Reihe passt (sie muss sofort verwendet werden).",
+        "Leg Reihen aus: 3 oder mehr Karten gleichen Werts oder gleicher Farbe in Folge (das Ass kann niedrig oder hoch sein). Joker und 2er sind wild, aber nur einer pro Reihe.",
+        "Eine Reihe mit 7 oder mehr Karten ist ein Burraco: +200 Punkte ohne wilde Karte (sauber), +100 mit (unsauber). Du kannst jederzeit Karten an deine Reihen anlegen.",
+        "Beende den Zug mit einem Abwurf. Leerst du die Hand zum ersten Mal, nimmst du dein Pozzetto. Zum endgültigen Rausgehen brauchst du einen Burraco auf dem Tisch: +100 und die Runde wird gewertet. Wer zuerst das Ziel erreicht, gewinnt.",
+      ],
+      tips: [
+        "Nimm die Ablage, wenn sie groß ist oder ihre oberste Karte eine Reihe verlängert: all diese Karten sind zusätzliches Material und Punkte.",
+        "Strebe früh einen sauberen Burraco an: er zählt doppelt so viel wie ein unsauberer, spar Joker und 2er also für Lücken, die du anders nicht füllst.",
+        "Wirf keine Karten ab, die an eine Reihe auf dem Tisch passen, und eine wilde Karte nur, wenn es nicht anders geht: Hops schnappt sich die Ablage.",
+        "Beobachte, was Hops aufnimmt und abwirft. Nimmt er ständig die Ablage, vergrab die Karten, die zu seinen Reihen passen.",
+        "Nimm dein Pozzetto früh. Endet die Runde ohne, verlierst du 100 Punkte.",
+        "Karten auf der Hand zählen gegen dich, leg also hohe (Asse, Joker) aus, bevor die Runde endet.",
+        "Du lernst noch? Tipp auf Zeig's mir: Hops zeigt, ob du ziehen oder die Ablage nehmen sollst, was auszulegen und was abzuwerfen ist, mit dem Grund in einer Zeile. Spiele mit Hilfe sind Übung und zählen nicht als Siege.",
+      ],
+      faq: [
+        ["Wie spielt man Burraco?", "Zwei Spieler bekommen 13 Karten aus zwei Decks plus vier Jokern. In jedem Zug ziehst du (oder nimmst die Ablage), legst Folgen und Sätze aus und wirfst ab. Reihen mit 7 Karten sind Burracos und bringen große Boni. Nimm dein Pozzetto, wenn die Hand leer ist, und geh mit einem Burraco auf dem Tisch raus. Jede Runde wird gewertet, wer zuerst das Ziel erreicht, gewinnt."],
+        ["Was ist ein Burraco?", "Eine Reihe aus sieben oder mehr Karten. Ein sauberer Burraco hat keine wilde Karte und bringt +200; ein unsauberer nutzt einen Joker oder eine 2 als Ersatz und bringt +100. Die Karten zählen zusätzlich."],
+        ["Was ist das Pozzetto?", "Ein eigener Stapel aus 11 Karten für jede Seite. Leerst du die Hand (durch Auslegen oder Abwerfen), nimmst du dein Pozzetto und spielst weiter. Beendest du die Runde, ohne es genommen zu haben, verlierst du 100 Punkte."],
+        ["Darf ich die Ablage jederzeit nehmen?", "Beim Ziehen, wenn die oberste Karte sofort ausgelegt werden kann: an eine eigene Reihe angelegt oder mit zwei Handkarten. Du nimmst den ganzen Stapel und musst diese Karte vor Zugende verwenden."],
+        ["Wie wird Burraco gewertet?", "Jede ausgelegte Karte zählt ihren Wert: Ass 15, 2 20, Joker 30, 8 bis König 10, 3 bis 7 fünf. Dazu kommen Burraco-Boni (+200 sauber, +100 unsauber), +100 fürs Rausgehen; abgezogen werden die Restkarten und 100, wenn das Pozzetto nie genommen wurde."],
+      ],
+    },
     pinochle: {
       intro:
         "Spiel Pinochle kostenlos online, den amerikanischen Kartenklassiker für zwei Teams mit 48 Karten. Pinochle stammt vom schwäbischen Binokel ab, auch hier bringen Pik-Dame und Karo-Bube zusammen Punkte. Du und deine Partnerin Shelly spielt gegen Hops und Pip. Reize, was dein Team schafft, bestimme Trumpf, leg deine Meldungen offen und hol die Stiche mit Assen, Zehnen und Königen. Wähle Leicht, Mittel oder Schwer, lern mit Zeig's mir oder spiel Pinochle online mit bis zu drei Freunden.",

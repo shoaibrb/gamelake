@@ -1459,6 +1459,33 @@ const pl: GuideSet = {
         ["Czy cribbage jest darmowy?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
       ],
     },
+    burraco: {
+      intro:
+        "Zagraj w Burraco za darmo z Hopsem: włoska gra karciana w stylu remika dla dwojga, z dwiema taliami i czterema jokerami. Wykładaj sekwencje i trójki, zrób burraco z siedmiu kart, weź pozzetto i skończ pierwszy. Wybierz szybką grę do 1005 albo pełną do 2005 i naciśnij Naucz mnie, by Hops pokazał najlepszy ruch.",
+      howTo: [
+        "Każdy dostaje 13 kart. Dwa dodatkowe stosy po 11 kart, pozzetti, czekają na stole. Jedna karta otwiera stos odrzuconych, reszta to talia.",
+        "W swoim ruchu dobierz kartę z talii albo weź cały stos odrzuconych, jeśli jego wierzchnia karta pasuje do układu (trzeba jej użyć od razu).",
+        "Wykładaj układy: 3+ karty tej samej figury albo jednego koloru po kolei (as może być niski lub wysoki). Jokery i dwójki są dzikie, ale tylko jedna na układ.",
+        "Układ z 7 lub więcej kart to burraco: +200 punktów bez dzikiej karty (czysty), +100 z nią (brudny). Do swoich układów możesz dokładać karty w dowolnej chwili.",
+        "Zakończ ruch odrzuceniem karty. Gdy pierwszy raz opróżnisz rękę, bierzesz pozzetto. Aby skończyć na dobre, potrzebujesz burraco na stole: dostajesz +100 i rozdanie jest liczone. Wygrywa pierwszy, kto osiągnie cel.",
+      ],
+      tips: [
+        "Weź stos, gdy jest duży albo jego wierzchnia karta wydłuża układ: wszystkie te karty to dodatkowy materiał i punkty.",
+        "Celuj wcześnie w czyste burraco: jest warte dwa razy tyle co brudne, więc jokery i dwójki zachowaj na luki, których nie wypełnisz inaczej.",
+        "Nie odrzucaj kart, które pasują do układu na stole, a dzikiej karty tylko w ostateczności: Hops zgarnie stos.",
+        "Obserwuj, co Hops bierze i co odrzuca. Jeśli ciągle bierze stos, zakopuj karty pasujące do jego układów.",
+        "Weź pozzetto szybko. Jeśli rozdanie skończy się bez niego, tracisz 100 punktów.",
+        "Karty zostające w ręce liczą się przeciw tobie, więc wyłóż wysokie (asy, jokery), zanim rozdanie się skończy.",
+        "Uczysz się? Naciśnij Naucz mnie: Hops pokaże, czy dobrać, czy wziąć stos, co wyłożyć i co odrzucić, z powodem w jednej linijce. Gry z podpowiedziami to trening i nie liczą się jako wygrane.",
+      ],
+      faq: [
+        ["Jak się gra w Burraco?", "Dwóch graczy dostaje po 13 kart z dwóch talii i czterech jokerów. W każdym ruchu dobierasz (albo bierzesz stos), wykładasz sekwencje i trójki, po czym odrzucasz. Układy z 7 kart to burraco i dają duże premie. Weź pozzetto, gdy opróżnisz rękę, i skończ z burraco na stole. Każde rozdanie jest liczone, wygrywa pierwszy, kto osiągnie cel."],
+        ["Co to jest burraco?", "Układ z siedmiu lub więcej kart. Czyste burraco nie ma dzikiej karty i daje +200; brudne używa jokera lub dwójki jako zastępstwa i daje +100. Karty liczą się dodatkowo."],
+        ["Co to jest pozzetto?", "Osobny stos 11 kart dla każdej strony. Gdy opróżnisz rękę (wykładając lub odrzucając), bierzesz pozzetto i grasz dalej. Jeśli skończysz rozdanie, nie biorąc go, tracisz 100 punktów."],
+        ["Czy mogę wziąć stos odrzuconych w dowolnej chwili?", "Przy dobieraniu, jeśli wierzchnią kartę da się od razu wyłożyć: dołożyć do własnego układu albo połączyć z dwiema kartami z ręki. Bierzesz cały stos i musisz użyć tej karty przed końcem ruchu."],
+        ["Jak liczy się punkty w Burraco?", "Każda wyłożona karta daje swoją wartość: as 15, dwójka 20, joker 30, od 8 do króla 10, od 3 do 7 pięć. Dodajesz premie za burraco (+200 czyste, +100 brudne), +100 za skończenie, odejmujesz karty z ręki oraz 100, jeśli nie wziąłeś pozzetto."],
+      ],
+    },
     pinochle: {
       intro:
         "Zagraj w Pinochle online za darmo w przeglądarce: to klasyczna amerykańska gra karciana dla czterech osób, rozgrywana talią 48 kart. Ty i Shelly gracie w parze przeciwko Hopsowi i Pipowi na poziomie łatwym, średnim lub trudnym, z trybem Naucz mnie uczysz się w trakcie gry, a możesz też zagrać online z maksymalnie trzema znajomymi.",

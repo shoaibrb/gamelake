@@ -376,6 +376,16 @@ export const SCENES: Record<string, Scene> = {
       ["diamond", 97, 96, 72, 12, 0.055],
     ],
   },
+  burraco: {
+    c: ["#2a4f5a", "#1a3a44", "#112a32"],
+    tex: "weave",
+    rim: ["#2a1d15", 10],
+    marks: [
+      // two melds fanned in opposite corners: a run in hearts and a set of kings
+      ["heart", 4, 5, 70, -14, 0.055],
+      ["spade", 96, 95, 70, 14, 0.055],
+    ],
+  },
   shutthebox: {
     c: ["#2a4a3a", "#1d3529", "#14261d"],
     tex: "grain",
