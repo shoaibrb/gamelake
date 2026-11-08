@@ -472,6 +472,22 @@ export type GolfDiagram = {
 };
 
 /**
+ * A hole of the 3D Mini Golf Lake Course (Lily Lake, holes 1–18) from above, drawn from the game's course
+ * data. Putts are rolled with the game's engine: `angle` in degrees (90 = straight up the page, the way the
+ * hole starts), `power` 0–100, `from` an offset from the tee in course units (y = up the page).
+ */
+export type LakeGolfDiagram = {
+  kind: "lakegolf";
+  hole: number;
+  /** Part of the hole to show, as [from, to] in course units up from the tee (default: all of it). */
+  crop?: [number, number];
+  /** Moment for windmills and sliding logs, in ticks (120 a second). */
+  tick?: number;
+  shots?: { from?: [number, number]; angle: number; power: number; tick?: number; tone?: "good" | "bad" | "plain" }[];
+  maxWidth?: number;
+};
+
+/**
  * Brick Breaker field, in the game's units (240 wide, 320 tall; bricks 20×10 from y = 28).
  * `rows` use the level legend: a–f shells, S stone, I ice, # rock, G golden shell, . empty (12 per row).
  * A `shot` is traced with the game's engine: the dotted path, a lime dot at each bounce, and the
@@ -593,6 +609,7 @@ export type DiagramSpec =
   | JigsawDiagram
   | SpaceRocksDiagram
   | GolfDiagram
+  | LakeGolfDiagram
   | BrickBreakerDiagram
   | WhackAMoleDiagram
   | AirHockeyDiagram

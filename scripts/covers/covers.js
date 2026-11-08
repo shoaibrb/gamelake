@@ -4218,6 +4218,57 @@ function briscolaM() {
 }
 
 /* ---------- Ping Pong (Table Tennis): Neon Club close-up, a glowing paddle smashing the ball over a neon table ---------- */
+/* Mini Golf (Nov 2026): the 3D Lake Course, Toy Island look: a raised green with cream rails snaking over a
+ * bright lake, a windmill, a ? box, the ball with its aim line, and the next island waiting beyond. */
+function minigolfLake() {
+  const w = U("mw"), st = U("ms"), bl = U("mb"), sk = U("mk");
+  let o = `<defs><linearGradient id="${w}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AD3EA"/><stop offset="1" stop-color="#1D93BD"/></linearGradient>` +
+    `<pattern id="${st}" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><rect width="34" height="34" fill="#5FD04F"/><rect width="34" height="17" fill="#6CDB5B"/></pattern>` +
+    `<filter id="${bl}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>` +
+    `<linearGradient id="${sk}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BDEEFA"/><stop offset="1" stop-color="#5AD3EA"/></linearGradient></defs>`;
+  o += `<rect width="400" height="400" fill="url(#${w})"/><rect width="400" height="70" fill="url(#${sk})" opacity=".85"/>`;
+  const r = rng(11);
+  for (let i = 0; i < 26; i++) { const x = r() * 400, y = 60 + r() * 340, l = 10 + r() * 16; o += `<path d="M${f(x)} ${f(y)} q${f(l / 2)} -4 ${f(l)} 0" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/>`; }
+  // the next island far away, and the walkway to it
+  o += `<path d="M300 92 L372 70" stroke="#C98A4F" stroke-width="9" stroke-dasharray="5 4" opacity=".9"/>`;
+  o += `<path d="M330 40 L392 26" stroke="#B88A5A" stroke-width="30" stroke-linecap="round" transform="translate(0 6)"/><path d="M330 40 L392 26" stroke="#FFF1D6" stroke-width="30" stroke-linecap="round"/><path d="M330 40 L392 26" stroke="#69D959" stroke-width="22" stroke-linecap="round"/>`;
+  // lily pads and a palm islet
+  const lily = (x, y, s) => `<path d="M${x} ${y} m${s} 0 a${s} ${s * 0.6} 0 1 1 -${f(s * 0.3)} -${f(s * 0.55)} L${x} ${y}Z" fill="#4CBF55"/>`;
+  o += lily(60, 120, 16) + lily(84, 140, 10) + lily(352, 300, 14) + lily(40, 330, 12);
+  o += `<ellipse cx="350" cy="228" rx="36" ry="13" fill="#03161d" opacity=".18"/><ellipse cx="350" cy="222" rx="34" ry="12" fill="#F6DEA1"/><path d="M352 222 q-4 -40 4 -62" stroke="#8A5A2B" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  for (let i = 0; i < 5; i++) { const a = -2.6 + i * 0.55; o += `<ellipse cx="${f(356 + Math.cos(a) * 18)}" cy="${f(160 + Math.sin(a) * 9)}" rx="21" ry="7" fill="#3FB24A" transform="rotate(${f((a * 180) / Math.PI)} ${f(356 + Math.cos(a) * 18)} ${f(160 + Math.sin(a) * 9)})"/>`; }
+  // the green: shadow, island side, rail, felt
+  const path = "M70 420 L96 300 Q104 262 142 250 L250 214 Q292 200 294 158 L298 96";
+  o += `<path d="${path}" stroke="#03161d" stroke-opacity=".35" stroke-width="112" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#${bl})" transform="translate(12 22)"/>`;
+  o += `<path d="${path}" stroke="#B8834F" stroke-width="104" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 20)"/>`;
+  o += `<path d="${path}" stroke="#D9A46B" stroke-width="104" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 12)"/>`;
+  o += `<path d="${path}" stroke="#E9D3AE" stroke-width="104" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 5)"/>`;
+  o += `<path d="${path}" stroke="#FFF1D6" stroke-width="104" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  o += `<path d="${path}" stroke="#3F9F3A" stroke-width="80" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  o += `<path d="${path}" stroke="url(#${st})" stroke-width="76" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 2)"/>`;
+  // bumpers
+  const post = (x, y) => ssh(x + 3, y + 7, 13, 5, 0.4, 2) + `<rect x="${x - 11}" y="${y - 14}" width="22" height="14" fill="#B52A37"/><ellipse cx="${x}" cy="${y}" rx="11" ry="5" fill="#B52A37"/><rect x="${x - 11}" y="${y - 10}" width="22" height="4" fill="#fff"/><ellipse cx="${x}" cy="${y - 14}" rx="11" ry="5" fill="#E8414F"/>`;
+  o += post(160, 262) + post(214, 236);
+  // the cup and flag at the far end
+  o += `<ellipse cx="294" cy="122" rx="13" ry="7" fill="#0F2A1D"/><line x1="294" y1="122" x2="294" y2="62" stroke="#fff" stroke-width="4"/><path d="M294 62 l34 9 l-34 11z" fill="#FF4F5E"/>`;
+  // the windmill beside the green
+  o += ssh(238, 176, 34, 10, 0.35, 4);
+  o += `<path d="M216 176 L222 118 L254 118 L260 176Z" fill="#FFF1D6"/><path d="M216 176 L222 118 L234 118 L230 176Z" fill="#E9D3AE"/><rect x="230" y="152" width="16" height="24" rx="8" fill="#2F6FAE"/><path d="M214 120 L238 88 L262 120Z" fill="#E8414F"/>`;
+  o += `<g transform="rotate(22 238 112)">`;
+  for (let i = 0; i < 4; i++) o += `<g transform="rotate(${i * 90} 238 112)"><rect x="235" y="76" width="6" height="34" fill="#8F5A2C"/><rect x="229" y="78" width="18" height="27" rx="3" fill="#fff" stroke="#E0C9A0" stroke-width="2"/></g>`;
+  o += `</g><circle cx="238" cy="112" r="6" fill="#E8414F"/>`;
+  // a ? box floating over the green
+  o += ssh(124, 300, 16, 5, 0.3, 3) + glowAt(124, 262, 26, "#FFB020", 0.55, 8);
+  o += `<g transform="rotate(-10 124 262)"><rect x="106" y="246" width="34" height="34" rx="5" fill="#FF7A3D"/><rect x="106" y="242" width="34" height="34" rx="5" fill="#FFB020"/><rect x="106" y="242" width="34" height="34" rx="5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>${T(123, 260, "?", 26, "#fff")}</g>`;
+  // the ball on the tee with its aim line and pull arrow
+  o += `<rect x="70" y="352" width="46" height="28" rx="4" fill="#3FA83A" transform="rotate(-8 93 366)"/>`;
+  for (let i = 1; i <= 7; i++) { const t = i / 8; o += `<circle cx="${f(92 + (136 - 92) * t * 1.1)}" cy="${f(356 - (356 - 268) * t * 1.05)}" r="${f(4.2 - t * 1.6)}" fill="#fff" opacity="${f(1 - t * 0.5)}"/>`; }
+  o += `<path d="M86 372 L74 396" stroke="#FF6B2C" stroke-width="9" stroke-linecap="round"/><path d="M86 372 L74 396" stroke="#FFC93C" stroke-width="3.5" stroke-linecap="round"/>`;
+  o += ssh(96, 368, 15, 6, 0.45, 2) + `<ellipse cx="92" cy="364" rx="19" ry="8" fill="none" stroke="#FF4F7B" stroke-width="4"/><circle cx="92" cy="356" r="13" fill="#FFFFFF"/><circle cx="88" cy="351" r="4.5" fill="#fff"/><circle cx="96" cy="360" r="11" fill="#E6EEF2" opacity=".55"/>`;
+  o += sparkle(310, 150, 9, "#FFFFFF") + sparkle(60, 230, 7, "#FFF6C8", 0.9);
+  return o;
+}
+
 function pingpongNeon() {
   const bg = U("pb"), tb = U("pt"), rb = U("pr");
   let o = `<defs><radialGradient id="${bg}" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#3A1270"/><stop offset=".55" stop-color="#18072F"/><stop offset="1" stop-color="#08021A"/></radialGradient>` +
@@ -4324,7 +4375,7 @@ const COVERS = {
   solitaire: solitaireN, spider: spiderN, freecell: freecellN, mahjong: mahjongN, 2048: g2048N, battleship, wordguess: wordguessN, blockpuzzle, checkers: checkersN,
   bubbleshooter: bubbleshooterMid, jigsaw: jigsawN, ludo, reversi: reversiN, watersort: watersortN, nonograms: nonogramsB, dominoes: dominoesN,
   spacerocks,
-  minigolf,
+  minigolf: minigolfLake,
   brickbreaker: brickbreakerSunA,
   pinball,
   whackamole,

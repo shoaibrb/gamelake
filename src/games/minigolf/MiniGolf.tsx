@@ -17,6 +17,8 @@ import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { takeDailyLink } from "../shared/dailies";
+import { Lake, lakeDailyLive, type LakeMode } from "./lake/Lake";
+import { lakeStrings } from "./lake/strings";
 import {
   EmoteBubble,
   OnlineBar,
@@ -122,7 +124,7 @@ type Rolling = {
   ev: number;
 };
 
-export function MiniGolf({ locale }: { locale: Locale }) {
+function Classic({ locale, start, onSwitch }: { locale: Locale; start: string; onSwitch: (mode: string) => void }) {
   const c = chrome(locale);
   const t = golfStrings[locale];
   const o = onlineStrings[locale];
@@ -494,9 +496,15 @@ export function MiniGolf({ locale }: { locale: Locale }) {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     g.current.reduced = mq.matches;
     const code = new URLSearchParams(window.location.search).get("table");
-    const deep = takeDailyLink();
+    const deep = start === "daily";
     const sv = store<Save>(SAVE);
-    if (code) {
+    if (start === "party") {
+      begin("party", 2);
+      setPartyPick(true);
+    } else if (code || start === "race") {
+      begin("race");
+      if (code) void table.join(code.toUpperCase());
+    } else if (code) {
       begin("race");
       void table.join(code.toUpperCase());
     } else if (
@@ -507,7 +515,7 @@ export function MiniGolf({ locale }: { locale: Locale }) {
       sv.cards?.some((cd) => cd.hole < sv.ids.length)
     ) {
       begin(sv.mode, sv.cards.length, sv);
-    } else begin(deep ? "daily" : "easy");
+    } else begin(deep ? "daily" : start === "classic" ? "easy" : "party");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -1275,6 +1283,7 @@ export function MiniGolf({ locale }: { locale: Locale }) {
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
     { id: "daily", label: c.daily, daily: true, done: dailyDone },
+    { id: "classic", label: lakeStrings[locale].classic },
     { id: "party", label: t.party },
     ...onlineMode(table, embedded, "race", o.race),
   ];
@@ -1293,8 +1302,15 @@ export function MiniGolf({ locale }: { locale: Locale }) {
       locale={locale}
       scene="snake-water"
       modes={modes}
-      mode={mode}
+      mode={mode === "easy" || mode === "medium" || mode === "hard" ? "classic" : mode}
       onMode={(m) => {
+        // the 3D Lake Course has the solo modes (and the Daily once it moves there)
+        if (m === "easy" || m === "medium" || m === "hard" || (m === "daily" && lakeDailyLive())) {
+          if (race) table.leave();
+          onSwitch(m);
+          return;
+        }
+        if (m === "classic") m = "easy";
         if (race && m !== "race") table.leave();
         if (m === "race") table.setProblem(null);
         if (m === "party") {
@@ -1740,5 +1756,21 @@ function GolfRaceStrip({
       })}
       <p className={s.raceNote}>{t.strokes}</p>
     </div>
+  );
+}
+
+/** Mini Golf: the 3D Lake Course, with the old game as "Classic" (2–4 players, online races, and its own solo holes). */
+export function MiniGolf({ locale }: { locale: Locale }) {
+  const [which, setWhich] = useState<{ classic: boolean; mode: string } | null>(null);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("table")) setWhich({ classic: true, mode: "race" });
+    else if (takeDailyLink()) setWhich({ classic: !lakeDailyLive(), mode: "daily" });
+    else setWhich({ classic: false, mode: "easy" });
+  }, []);
+  if (!which) return null;
+  return which.classic ? (
+    <Classic key="classic" locale={locale} start={which.mode} onSwitch={(m) => setWhich({ classic: false, mode: m })} />
+  ) : (
+    <Lake key="lake" locale={locale} start={which.mode as LakeMode} onSwitch={(m) => setWhich({ classic: true, mode: m })} />
   );
 }

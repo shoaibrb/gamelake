@@ -23,6 +23,14 @@ const nextConfig: NextConfig = {
   webpack(config, { isServer }) {
     if (!isServer) {
       const groups = config.optimization.splitChunks.cacheGroups;
+      // Mini Golf's 3D libraries go with Mini Golf (its own download, nothing else loads them)
+      groups.golf3d = {
+        test: /[\\/]node_modules[\\/](three|clipper-lib)[\\/]/,
+        name: "game-minigolf",
+        chunks: "all",
+        enforce: true,
+        priority: 60,
+      };
       groups.perGame = {
         test: /[\\/]src[\\/]games[\\/](?!shared[\\/]|cards[\\/])[^\\/]+[\\/]/,
         name(module: { resource?: string }) {

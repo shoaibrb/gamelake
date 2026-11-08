@@ -1,0 +1,865 @@
+/**
+ * The Lake Course in 3D (three.js), built from the same numbers the physics uses (engine.ts): every rail,
+ * green, bridge, mill and log is where the ball meets it. Game coordinates (x, y = forward, h = height)
+ * map to three.js as (x, h, -y).
+ */
+import * as THREE from "three";
+import ClipperLib from "clipper-lib";
+import {
+  BALL_R,
+  CUP_R,
+  POST_R,
+  RAIL_H,
+  heightAt,
+  millAt,
+  moverAt,
+  nearest,
+  type Hole,
+} from "./engine";
+
+const RAIL_W = 0.38;
+const WATER_Y = -0.9;
+const S = 1000;
+const SKY = "#bdeefa";
+
+export type BallView = { x: number; y: number; color: string; visible: boolean; ring?: boolean; sunk?: number };
+export type AimView = { x: number; y: number; a: number; p: number; guide: Float32Array | null; guideLen: number } | null;
+
+type Poly = { X: number; Y: number }[];
+
+const W3 = (x: number, y: number, h = 0) => new THREE.Vector3(x, h, -y);
+
+function offsetPiece(pts: [number, number, number?][], d: number): Poly[] {
+  const co = new ClipperLib.ClipperOffset(2, 0.008 * S);
+  co.AddPath(
+    pts.map(([x, y]) => ({ X: Math.round(x * S), Y: Math.round(y * S) })),
+    ClipperLib.JoinType.jtRound,
+    ClipperLib.EndType.etOpenRound,
+  );
+  const out = new ClipperLib.Paths();
+  co.Execute(out, d * S);
+  return out;
+}
+function clip(subj: Poly[], cl: Poly[], type: number): { outer: Poly; holes: Poly[] }[] {
+  const c = new ClipperLib.Clipper();
+  c.AddPaths(subj, ClipperLib.PolyType.ptSubject, true);
+  if (cl.length) c.AddPaths(cl, ClipperLib.PolyType.ptClip, true);
+  const tree = new ClipperLib.PolyTree();
+  c.Execute(type, tree, ClipperLib.PolyFillType.pftNonZero, ClipperLib.PolyFillType.pftNonZero);
+  return ClipperLib.JS.PolyTreeToExPolygons(tree);
+}
+/** Points every ≤ step units along a closed outline (so heights can follow slopes along long edges). */
+function dense(p: Poly, step = 0.45): THREE.Vector2[] {
+  const out: THREE.Vector2[] = [];
+  for (let i = 0; i < p.length; i++) {
+    const a = p[i];
+    const b = p[(i + 1) % p.length];
+    const ax = a.X / S,
+      ay = a.Y / S,
+      bx = b.X / S,
+      by = b.Y / S;
+    const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / step));
+    for (let k = 0; k < n; k++) out.push(new THREE.Vector2(ax + ((bx - ax) * k) / n, ay + ((by - ay) * k) / n));
+  }
+  return out;
+}
+/** Extrude shapes (game x/y) to a height, then lift every vertex by the course height under it. */
+function lifted(h: Hole, polys: { outer: Poly; holes: Poly[] }[], depth: number, base: number): THREE.BufferGeometry {
+  const shapes = polys.map((e) => {
+    const sh = new THREE.Shape(dense(e.outer));
+    for (const ho of e.holes) sh.holes.push(new THREE.Path(dense(ho)));
+    return sh;
+  });
+  const g = new THREE.ExtrudeGeometry(shapes, { depth, bevelEnabled: false, curveSegments: 4 });
+  // shape (x, y) extruded along z -> world (x, z, -y)
+  g.rotateX(-Math.PI / 2);
+  const pos = g.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const y = -pos.getZ(i);
+    pos.setY(i, pos.getY(i) + base + heightAt(h, x, y));
+  }
+  g.computeVertexNormals();
+  return g;
+}
+
+function canvasTex(w: number, hgt: number, draw: (g: CanvasRenderingContext2D) => void, repeat = true) {
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = hgt;
+  draw(c.getContext("2d")!);
+  const t = new THREE.CanvasTexture(c);
+  if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
+/** A tiny deterministic random for the scenery. */
+function rnd(seed: number) {
+  let s = seed >>> 0 || 1;
+  return () => ((s = (s * 16807) % 2147483647) / 2147483647);
+}
+
+export class LakeScene {
+  renderer: THREE.WebGLRenderer;
+  scene = new THREE.Scene();
+  camera: THREE.PerspectiveCamera;
+  private sun: THREE.DirectionalLight;
+  private course: Hole[];
+  private mills: { m: Hole["millsC"][number]; sails: THREE.Group }[] = [];
+  private movers: { m: NonNullable<Hole["movers"]>[number]; mesh: THREE.Object3D; h: number }[] = [];
+  private boxes: THREE.Mesh[][] = [];
+  private water: THREE.Mesh;
+  private ballMeshes: { ball: THREE.Mesh; ring: THREE.Mesh }[] = [];
+  private trail: THREE.Line;
+  private trailPts: THREE.Vector3[] = [];
+  private aimDots: THREE.InstancedMesh;
+  private arrow: THREE.Mesh;
+  private lessonLine: THREE.Line;
+  private lessonEnd: THREE.Mesh;
+  private billboard: THREE.Group;
+  private billboardMat: THREE.MeshBasicMaterial;
+  private mats: Record<string, THREE.Material> = {};
+  private disposables: { dispose(): void }[] = [];
+  /** Camera state: where it looks (game x, y), its heading, pitch and distance. */
+  cam = { tx: 0, ty: 0, th: 0, yaw: Math.PI / 2, pitch: 0.72, dist: 10 };
+  private camNow = { tx: 0, ty: 0, th: 0, yaw: Math.PI / 2, pitch: 0.72, dist: 10 };
+  private quality: number;
+
+  constructor(canvas: HTMLCanvasElement, course: Hole[], opts: { low: boolean }) {
+    this.course = course;
+    this.quality = opts.low ? 1 : 2;
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: !opts.low, powerPreference: "high-performance" });
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.camera = new THREE.PerspectiveCamera(52, 1, 0.1, 260);
+    const sc = this.scene;
+    sc.background = new THREE.Color(SKY);
+    sc.fog = new THREE.Fog(SKY, 34, 95);
+    sc.add(new THREE.HemisphereLight("#ffffff", "#2a8fb5", 1.55));
+    this.sun = new THREE.DirectionalLight("#fff4e0", 2.3);
+    this.sun.castShadow = true;
+    const sm = opts.low ? 1024 : 2048;
+    this.sun.shadow.mapSize.set(sm, sm);
+    Object.assign(this.sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 80 });
+    this.sun.shadow.bias = -0.0008;
+    sc.add(this.sun, this.sun.target);
+
+    this.buildMaterials();
+    // water
+    const wtex = this.mats.water as THREE.MeshStandardMaterial;
+    this.water = new THREE.Mesh(new THREE.PlaneGeometry(600, 900), wtex);
+    this.water.rotation.x = -Math.PI / 2;
+    this.water.position.set(0, WATER_Y, -250);
+    this.water.receiveShadow = true;
+    sc.add(this.water);
+
+    course.forEach((h, i) => this.buildHole(h, i));
+    this.buildWalkways();
+    this.buildScenery();
+
+    // balls (up to 8 for later)
+    for (let i = 0; i < 8; i++) {
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(BALL_R, 24, 16), new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.25 }));
+      ball.castShadow = true;
+      ball.visible = false;
+      const ring = new THREE.Mesh(new THREE.RingGeometry(BALL_R + 0.06, BALL_R + 0.17, 32), new THREE.MeshBasicMaterial({ color: "#ff4f7b", transparent: true, opacity: 0.9, depthWrite: false }));
+      ring.rotation.x = -Math.PI / 2;
+      ring.visible = false;
+      sc.add(ball, ring);
+      this.ballMeshes.push({ ball, ring });
+    }
+    this.trail = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.55 }));
+    this.trail.frustumCulled = false;
+    sc.add(this.trail);
+    this.aimDots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.055, 8, 6), new THREE.MeshBasicMaterial({ color: "#ffffff" }), 60);
+    this.aimDots.count = 0;
+    this.aimDots.frustumCulled = false;
+    sc.add(this.aimDots);
+    const arrowShape = new THREE.Shape();
+    arrowShape.moveTo(-0.07, 0);
+    arrowShape.lineTo(0.07, 0);
+    arrowShape.lineTo(0.07, 0.75);
+    arrowShape.lineTo(0.2, 0.75);
+    arrowShape.lineTo(0, 1);
+    arrowShape.lineTo(-0.2, 0.75);
+    arrowShape.lineTo(-0.07, 0.75);
+    arrowShape.closePath();
+    const ag = new THREE.ShapeGeometry(arrowShape);
+    ag.rotateX(-Math.PI / 2);
+    this.arrow = new THREE.Mesh(ag, new THREE.MeshBasicMaterial({ color: "#c8f53b", transparent: true, opacity: 0.95, depthWrite: false }));
+    this.arrow.visible = false;
+    sc.add(this.arrow);
+    this.lessonLine = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineDashedMaterial({ color: "#c8f53b", dashSize: 0.18, gapSize: 0.14 }));
+    this.lessonLine.frustumCulled = false;
+    this.lessonLine.visible = false;
+    sc.add(this.lessonLine);
+    this.lessonEnd = new THREE.Mesh(new THREE.RingGeometry(0.28, 0.36, 32), new THREE.MeshBasicMaterial({ color: "#c8f53b", depthWrite: false, transparent: true }));
+    this.lessonEnd.rotation.x = -Math.PI / 2;
+    this.lessonEnd.visible = false;
+    sc.add(this.lessonEnd);
+    // sponsor billboard (moves to the hole being played)
+    this.billboard = new THREE.Group();
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.2, 8), this.mats.wood);
+    post.position.y = 0.2;
+    this.billboardMat = new THREE.MeshBasicMaterial({ color: "#ffffff" });
+    const board = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.3, 0.08), [this.mats.cream, this.mats.cream, this.mats.cream, this.mats.cream, this.billboardMat, this.mats.cream]);
+    board.position.y = 1.7;
+    board.castShadow = true;
+    const isl = new THREE.Mesh(new THREE.CylinderGeometry(1, 1.25, 0.5, 20), this.mats.sandIsle);
+    isl.position.y = -0.85;
+    this.billboard.add(post, board, isl);
+    this.billboard.visible = false;
+    sc.add(this.billboard);
+  }
+
+  private buildMaterials() {
+    const m = this.mats;
+    const water = canvasTex(256, 256, (g) => {
+      g.fillStyle = "#2bb3d6";
+      g.fillRect(0, 0, 256, 256);
+      g.strokeStyle = "rgba(255,255,255,.32)";
+      g.lineWidth = 3;
+      g.lineCap = "round";
+      for (let i = 0; i < 14; i++) {
+        const x = (i * 71) % 256,
+          y = (i * 113) % 256;
+        g.beginPath();
+        g.moveTo(x, y);
+        g.quadraticCurveTo(x + 10, y - 4, x + 22, y);
+        g.stroke();
+      }
+    });
+    water.repeat.set(70, 105);
+    m.water = new THREE.MeshStandardMaterial({ map: water, roughness: 0.35, metalness: 0.05 });
+    const felt = canvasTex(64, 64, (g) => {
+      g.fillStyle = "#5fd04f";
+      g.fillRect(0, 0, 64, 64);
+      g.fillStyle = "#69d959";
+      g.fillRect(0, 0, 64, 32);
+    });
+    felt.repeat.set(0.45, 0.45);
+    m.felt = new THREE.MeshStandardMaterial({ map: felt, roughness: 0.92 });
+    const plank = canvasTex(64, 64, (g) => {
+      g.fillStyle = "#c98a4f";
+      g.fillRect(0, 0, 64, 64);
+      g.fillStyle = "#a96d38";
+      for (let y = 0; y < 64; y += 16) g.fillRect(0, y + 14, 64, 2);
+      g.fillStyle = "rgba(255,255,255,.08)";
+      g.fillRect(0, 2, 64, 4);
+    });
+    plank.repeat.set(0.6, 1.2);
+    m.bridge = new THREE.MeshStandardMaterial({ map: plank, roughness: 0.8 });
+    const ice = canvasTex(64, 64, (g) => {
+      g.fillStyle = "#8fd3e6";
+      g.fillRect(0, 0, 64, 64);
+      g.fillStyle = "#7cc3d8";
+      for (let y = 0; y < 64; y += 16) g.fillRect(0, y + 14, 64, 2);
+      g.fillStyle = "rgba(255,255,255,.35)";
+      g.fillRect(6, 4, 30, 3);
+      g.fillRect(30, 36, 24, 3);
+    });
+    ice.repeat.set(0.6, 1.2);
+    m.ice = new THREE.MeshStandardMaterial({ map: ice, roughness: 0.15, metalness: 0.1 });
+    m.rail = new THREE.MeshStandardMaterial({ color: "#fff1d6", roughness: 0.6 });
+    m.base = new THREE.MeshStandardMaterial({ color: "#d9a46b", roughness: 0.85 });
+    m.wood = new THREE.MeshStandardMaterial({ color: "#8f5a2c", roughness: 0.85 });
+    m.cream = new THREE.MeshStandardMaterial({ color: "#fff1d6", roughness: 0.6 });
+    m.red = new THREE.MeshStandardMaterial({ color: "#e8414f", roughness: 0.5 });
+    m.white = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.4 });
+    m.sand = new THREE.MeshStandardMaterial({ color: "#f3d899", roughness: 1 });
+    m.sandIsle = new THREE.MeshStandardMaterial({ color: "#f6dea1", roughness: 1 });
+    m.cup = new THREE.MeshStandardMaterial({ color: "#0f2a1d" });
+    m.pond = new THREE.MeshStandardMaterial({ color: "#2fb6da", roughness: 0.2, metalness: 0.1 });
+    m.pondRim = new THREE.MeshStandardMaterial({ color: "#c9b48a", roughness: 0.9 });
+    m.leaf = new THREE.MeshStandardMaterial({ color: "#3fb24a", roughness: 0.8 });
+    m.trunk = new THREE.MeshStandardMaterial({ color: "#8a5a2b", roughness: 0.9 });
+    m.lily = new THREE.MeshStandardMaterial({ color: "#4cbf55", roughness: 0.8, side: THREE.DoubleSide });
+    m.log = new THREE.MeshStandardMaterial({ color: "#9a6232", roughness: 0.9 });
+    m.logEnd = new THREE.MeshStandardMaterial({ color: "#3b2414", roughness: 1 });
+    m.tee = new THREE.MeshStandardMaterial({ color: "#3fa83a", roughness: 0.95 });
+    m.rock = new THREE.MeshStandardMaterial({ color: "#9aa7a8", roughness: 0.9, flatShading: true });
+    const pad = canvasTex(
+      128,
+      128,
+      (g) => {
+        g.fillStyle = "#ffb020";
+        g.beginPath();
+        g.arc(64, 64, 62, 0, 7);
+        g.fill();
+        g.fillStyle = "#fff";
+        for (const o of [-26, 6]) {
+          g.beginPath();
+          g.moveTo(34 + o + 20, 34);
+          g.lineTo(64 + o + 20, 64);
+          g.lineTo(34 + o + 20, 94);
+          g.lineTo(22 + o + 20, 94);
+          g.lineTo(52 + o + 20, 64);
+          g.lineTo(22 + o + 20, 34);
+          g.closePath();
+          g.fill();
+        }
+      },
+      false,
+    );
+    m.pad = new THREE.MeshStandardMaterial({ map: pad, transparent: true, roughness: 0.5, emissive: "#ff9a3d", emissiveIntensity: 0.25, depthWrite: false });
+    const q = canvasTex(
+      128,
+      128,
+      (g) => {
+        const gr = g.createLinearGradient(0, 0, 128, 128);
+        gr.addColorStop(0, "#ffe14d");
+        gr.addColorStop(1, "#ff7a3d");
+        g.fillStyle = gr;
+        g.fillRect(0, 0, 128, 128);
+        g.strokeStyle = "rgba(255,255,255,.7)";
+        g.lineWidth = 8;
+        g.strokeRect(4, 4, 120, 120);
+        g.fillStyle = "#fff";
+        g.font = "900 88px system-ui, sans-serif";
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.fillText("?", 64, 70);
+      },
+      false,
+    );
+    m.box = new THREE.MeshStandardMaterial({ map: q, emissive: "#ff9a3d", emissiveIntensity: 0.35 });
+  }
+
+  private add<T extends THREE.Object3D>(o: T, shadow = true): T {
+    o.traverse((c) => {
+      if ((c as THREE.Mesh).isMesh) {
+        c.castShadow = shadow;
+        c.receiveShadow = true;
+      }
+    });
+    this.scene.add(o);
+    return o;
+  }
+
+  private buildHole(h: Hole, index: number) {
+    const inner: Poly[] = [];
+    const outer: Poly[] = [];
+    const baseP: Poly[] = [];
+    for (const pc of h.pieces) {
+      const hw = (pc.w ?? 3.2) / 2;
+      inner.push(...offsetPiece(pc.pts, hw));
+      const o = offsetPiece(pc.pts, hw + RAIL_W);
+      outer.push(...o);
+      if (pc.kind !== "bridge") baseP.push(...o);
+    }
+    const innerU = clip(inner, [], ClipperLib.ClipType.ctUnion);
+    const ring = clip(outer, inner, ClipperLib.ClipType.ctDifference);
+    const rail = new THREE.Mesh(lifted(h, ring, RAIL_H + 0.3, -0.3), this.mats.rail);
+    this.add(rail);
+    if (baseP.length) {
+      // the island's sides: walls from the water up to just under the green (no top, so nothing pokes through)
+      for (const e of clip(baseP, [], ClipperLib.ClipType.ctUnion)) for (const ring of [e.outer, ...e.holes]) this.add(this.wall(h, dense(ring, 0.3)));
+    }
+    void innerU;
+    // the playing surface: a fine grid following the heights, cut to the inside of the rails
+    const cell = 0.3;
+    const groups: Record<string, number[]> = { felt: [], bridge: [], ice: [] };
+    const nx = Math.ceil((h.maxX - h.minX) / cell) + 1;
+    const ny = Math.ceil((h.maxY - h.minY) / cell) + 1;
+    for (let r = 0; r < ny; r++)
+      for (let c = 0; c < nx; c++) {
+        const x0 = h.minX + c * cell;
+        const y0 = h.minY + r * cell;
+        const cx = x0 + cell / 2;
+        const cy = y0 + cell / 2;
+        const n = nearest(h, cx, cy);
+        if (n.d > cell * 0.75) continue;
+        const kind = h.segs[n.i].kind;
+        const arr = groups[kind];
+        const corners = [
+          [x0, y0],
+          [x0 + cell, y0],
+          [x0 + cell, y0 + cell],
+          [x0, y0 + cell],
+        ].map(([x, y]) => [x, heightAt(h, x, y), -y]);
+        const [a, b, cc, d] = corners;
+        arr.push(...a, ...b, ...cc, ...a, ...cc, ...d);
+      }
+    for (const k of Object.keys(groups)) {
+      if (!groups[k].length) continue;
+      const g = new THREE.BufferGeometry();
+      const pos = new Float32Array(groups[k]);
+      g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      const uv = new Float32Array((pos.length / 3) * 2);
+      for (let i = 0; i < pos.length / 3; i++) {
+        uv[i * 2] = pos[i * 3];
+        uv[i * 2 + 1] = -pos[i * 3 + 2];
+      }
+      g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+      g.computeVertexNormals();
+      const mesh = new THREE.Mesh(g, this.mats[k]);
+      mesh.receiveShadow = true;
+      this.scene.add(mesh);
+      if (k === "bridge") {
+        // stilts under the planks
+        for (const s of h.segs.filter((s) => s.kind === "bridge"))
+          for (let t = 0.6; t < s.len; t += 2.2)
+            for (const side of [-1, 1]) {
+              const px = s.ax + s.ux * t - s.uy * side * (s.hw + 0.1);
+              const py = s.ay + s.uy * t + s.ux * side * (s.hw + 0.1);
+              const st = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 1.2, 6), this.mats.wood);
+              st.position.copy(W3(px, py, -0.5));
+              this.add(st);
+            }
+      }
+    }
+    // tee mat, cup and flag
+    const tee = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.03, 0.8), this.mats.tee);
+    tee.position.copy(W3(h.tee.x, h.tee.y, heightAt(h, h.tee.x, h.tee.y) + 0.005));
+    this.add(tee, false);
+    const ch = heightAt(h, h.cup.x, h.cup.y);
+    const cup = new THREE.Mesh(new THREE.CylinderGeometry(CUP_R, CUP_R, 0.02, 28), this.mats.cup);
+    cup.position.copy(W3(h.cup.x, h.cup.y, ch + 0.006));
+    this.add(cup, false);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 2.2, 8), this.mats.white);
+    pole.position.copy(W3(h.cup.x, h.cup.y, ch + 1.1));
+    this.add(pole);
+    const flagT = canvasTex(
+      128,
+      80,
+      (g) => {
+        g.fillStyle = "#ff4f5e";
+        g.fillRect(0, 0, 128, 80);
+        g.fillStyle = "#fff";
+        g.font = "900 54px system-ui, sans-serif";
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.fillText(String(index + 1), 64, 44);
+      },
+      false,
+    );
+    const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.6), new THREE.MeshStandardMaterial({ map: flagT, side: THREE.DoubleSide }));
+    flag.position.copy(W3(h.cup.x + 0.48, h.cup.y, ch + 1.9));
+    this.add(flag);
+    // posts
+    for (const p of h.posts ?? []) {
+      const g = new THREE.Group();
+      const a = new THREE.Mesh(new THREE.CylinderGeometry(POST_R, POST_R, 0.5, 20), this.mats.red);
+      a.position.y = 0.25;
+      const b = new THREE.Mesh(new THREE.CylinderGeometry(POST_R + 0.01, POST_R + 0.01, 0.12, 20), this.mats.white);
+      b.position.y = 0.3;
+      g.add(a, b);
+      g.position.copy(W3(p.x, p.y, heightAt(h, p.x, p.y)));
+      this.add(g);
+    }
+    for (const c of h.sand ?? []) {
+      const m = new THREE.Mesh(new THREE.CircleGeometry(c.r, 32), this.mats.sand);
+      m.rotation.x = -Math.PI / 2;
+      m.position.copy(W3(c.x, c.y, heightAt(h, c.x, c.y) + 0.012));
+      this.add(m, false);
+    }
+    for (const c of h.ponds ?? []) {
+      const rim = new THREE.Mesh(new THREE.RingGeometry(c.r, c.r + 0.12, 32), this.mats.pondRim);
+      rim.rotation.x = -Math.PI / 2;
+      rim.position.copy(W3(c.x, c.y, heightAt(h, c.x, c.y) + 0.014));
+      const w = new THREE.Mesh(new THREE.CircleGeometry(c.r, 32), this.mats.pond);
+      w.rotation.x = -Math.PI / 2;
+      w.position.copy(W3(c.x, c.y, heightAt(h, c.x, c.y) + 0.01));
+      this.add(rim, false);
+      this.add(w, false);
+    }
+    for (const p of h.padsC) {
+      const m = new THREE.Mesh(new THREE.CircleGeometry(p.r, 32), this.mats.pad);
+      m.rotation.x = -Math.PI / 2;
+      m.rotation.z = Math.atan2(p.uy, p.ux);
+      m.position.copy(W3(p.x, p.y, heightAt(h, p.x, p.y) + 0.016));
+      this.add(m, false);
+    }
+    // windmills: the body either side of the gap (as in the physics), a beam over it, a roof and the sails
+    for (const m of h.millsC) {
+      const g = new THREE.Group();
+      const hh = heightAt(h, m.x, m.y);
+      const yaw = Math.atan2(m.uy, m.ux);
+      const width = m.gap + m.side * 2;
+      for (const sgn of [-1, 1]) {
+        const side = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.5, m.side), this.mats.cream);
+        side.position.set(0, 0.75, sgn * (m.gap / 2 + m.side / 2));
+        g.add(side);
+      }
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.5, m.gap), this.mats.cream);
+      beam.position.set(0, 1.25, 0);
+      const door = new THREE.Mesh(new THREE.BoxGeometry(1.12, 1.0, m.gap - 0.02), new THREE.MeshStandardMaterial({ color: "#1d3b52" }));
+      door.position.set(0, 0.5, 0);
+      door.scale.set(1, 1, 1);
+      door.visible = false;
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(width * 0.62, 1.5, 4), this.mats.red);
+      roof.position.set(0, 2.25, 0);
+      roof.rotation.y = Math.PI / 4;
+      roof.scale.set(0.75, 1, 1);
+      g.add(beam, door, roof);
+      const sails = new THREE.Group();
+      sails.position.set(-0.62, 1.55, 0);
+      for (let i = 0; i < 4; i++) {
+        const arm = new THREE.Group();
+        const bl = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.3, m.gap * 0.9), this.mats.white);
+        bl.position.y = -0.85;
+        const sp = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1.5, 0.08), this.mats.wood);
+        sp.position.y = -0.75;
+        arm.add(bl, sp);
+        arm.rotation.x = (i * Math.PI) / 2;
+        sails.add(arm);
+      }
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.14, 12), this.mats.red);
+      hub.rotation.z = Math.PI / 2;
+      sails.add(hub);
+      g.add(sails);
+      // local x points along the fairway; turn the group so +x matches (ux, uy)
+      g.rotation.y = yaw;
+      // the fairway comes from -x: put the sails on the tee side
+      g.position.copy(W3(m.x, m.y, hh));
+      this.add(g);
+      this.mills.push({ m, sails });
+    }
+    for (const mv of h.movers ?? []) {
+      const hh = heightAt(h, mv.a.x, mv.a.y);
+      const log = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(mv.hy, mv.hy, mv.hx * 2, 16), this.mats.log);
+      body.rotation.z = Math.PI / 2;
+      log.add(body);
+      for (const sgn of [-1, 1]) {
+        const end = new THREE.Mesh(new THREE.CircleGeometry(mv.hy * 0.96, 16), this.mats.logEnd);
+        end.rotation.y = (sgn * Math.PI) / 2;
+        end.position.x = sgn * (mv.hx + 0.002);
+        log.add(end);
+      }
+      this.add(log);
+      this.movers.push({ m: mv, mesh: log, h: hh + mv.hy });
+    }
+    for (const tb of h.tubesC) {
+      // the mouth: a hollow log end; the way out: another log pointing where the ball goes
+      for (const [p, dirx, diry] of [
+        [tb.a, 0, 0],
+        [tb.b, tb.ux, tb.uy],
+      ] as [{ x: number; y: number }, number, number][]) {
+        const hh = heightAt(h, p.x, p.y);
+        const g = new THREE.Group();
+        const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 1.1, 18, 1, true), this.mats.log);
+        tube.material = this.mats.log;
+        (tube.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
+        tube.rotation.z = Math.PI / 2;
+        const hole = new THREE.Mesh(new THREE.CircleGeometry(0.5, 18), this.mats.logEnd);
+        hole.rotation.y = -Math.PI / 2;
+        hole.position.x = 0.3;
+        g.add(tube, hole);
+        g.position.copy(W3(p.x, p.y, hh + 0.42));
+        if (dirx || diry) {
+          // exit log sits just behind the exit point, open towards the way out
+          g.rotation.y = Math.atan2(diry, dirx) + Math.PI;
+          g.position.copy(W3(p.x - dirx * 0.7, p.y - diry * 0.7, hh + 0.42));
+          g.scale.set(1, 0.85, 0.85);
+          hole.visible = false;
+        } else {
+          // mouth log lies beyond the spur's end, its open end facing back along the spur
+          const n = nearest(h, p.x, p.y);
+          const s = h.segs[n.i];
+          const ang = Math.atan2(s.uy, s.ux);
+          g.rotation.y = ang;
+          g.position.copy(W3(p.x + s.ux * 0.55, p.y + s.uy * 0.55, hh + 0.42));
+          hole.position.x = -0.3;
+          hole.rotation.y = Math.PI / 2;
+        }
+        this.add(g);
+      }
+    }
+    const bx: THREE.Mesh[] = [];
+    for (const q of h.boxes ?? []) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 0.5), this.mats.box);
+      m.position.copy(W3(q.x, q.y, heightAt(h, q.x, q.y) + 0.7));
+      m.castShadow = true;
+      this.scene.add(m);
+      bx.push(m);
+    }
+    this.boxes.push(bx);
+  }
+
+  private wall(h: Hole, pts: THREE.Vector2[]): THREE.Mesh {
+    const pos: number[] = [];
+    const n = pts.length;
+    for (let i = 0; i < n; i++) {
+      const a = pts[i];
+      const b = pts[(i + 1) % n];
+      const ha = heightAt(h, a.x, a.y) - 0.28;
+      const hb = heightAt(h, b.x, b.y) - 0.28;
+      const lo = WATER_Y - 0.25;
+      pos.push(a.x, lo, -a.y, b.x, lo, -b.y, b.x, hb, -b.y, a.x, lo, -a.y, b.x, hb, -b.y, a.x, ha, -a.y);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.computeVertexNormals();
+    const m = new THREE.Mesh(g, this.mats.base);
+    (this.mats.base as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
+    return m;
+  }
+
+  private buildWalkways() {
+    for (let i = 0; i + 1 < this.course.length; i++) {
+      const a = this.course[i];
+      const b = this.course[i + 1];
+      // from the end of this hole past its cup to the next tee, planks only over open water
+      const ax = a.cup.x,
+        ay = a.cup.y,
+        bx = b.tee.x,
+        by = b.tee.y;
+      const L = Math.hypot(bx - ax, by - ay);
+      const n = Math.floor(L / 0.48);
+      const yaw = Math.atan2(by - ay, bx - ax);
+      for (let k = 0; k < n; k++) {
+        const x = ax + ((bx - ax) * (k + 0.5)) / n;
+        const y = ay + ((by - ay) * (k + 0.5)) / n;
+        if (nearest(a, x, y).d < 0.55 || nearest(b, x, y).d < 0.55) continue;
+        const pl = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.1, 1.3), this.mats.bridge);
+        pl.position.copy(W3(x, y, -0.48));
+        pl.rotation.y = yaw;
+        this.add(pl);
+      }
+    }
+  }
+
+  private buildScenery() {
+    const r = rnd(7);
+    const free = (x: number, y: number, m: number) => this.course.every((h) => x < h.minX - m || x > h.maxX + m || y < h.minY - m || y > h.maxY + m || nearest(h, x, y).d > m);
+    const top = this.course[this.course.length - 1].maxY + 30;
+    for (let y = -20; y < top; y += 6) {
+      for (let k = 0; k < 3; k++) {
+        const x = (r() - 0.5) * 70;
+        const yy = y + r() * 6;
+        const kind = r();
+        if (!free(x, yy, kind < 0.25 ? 3.4 : 1.4)) continue;
+        if (kind < 0.12) this.palm(x, yy, r);
+        else if (kind < 0.22) this.rocks(x, yy, r);
+        else this.lily(x, yy, 0.4 + r() * 0.6, r);
+      }
+    }
+  }
+  private palm(x: number, y: number, r: () => number) {
+    const g = new THREE.Group();
+    const isl = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 2.2, 0.6, 22), this.mats.sandIsle);
+    isl.position.y = WATER_Y + 0.1;
+    const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.17, 2.8, 8), this.mats.trunk);
+    tr.position.y = 0.6;
+    tr.rotation.z = 0.15;
+    g.add(isl, tr);
+    for (let i = 0; i < 6; i++) {
+      const l = new THREE.Mesh(new THREE.ConeGeometry(0.32, 1.9, 4), this.mats.leaf);
+      l.position.set(Math.cos(i) * 0.75 + 0.2, 2.0, Math.sin(i) * 0.75);
+      l.rotation.set(Math.sin(i) * 1.2, 0, -Math.cos(i) * 1.2);
+      g.add(l);
+    }
+    g.position.copy(W3(x, y));
+    g.rotation.y = r() * 6;
+    this.add(g);
+  }
+  private rocks(x: number, y: number, r: () => number) {
+    for (let i = 0; i < 3; i++) {
+      const m = new THREE.Mesh(new THREE.DodecahedronGeometry(0.35 + r() * 0.4), this.mats.rock);
+      m.position.copy(W3(x + (r() - 0.5) * 1.4, y + (r() - 0.5) * 1.4, WATER_Y + 0.1));
+      this.add(m);
+    }
+  }
+  private lily(x: number, y: number, rad: number, r: () => number) {
+    const m = new THREE.Mesh(new THREE.CircleGeometry(rad, 18, 0.35, Math.PI * 2 - 0.5), this.mats.lily);
+    m.rotation.x = -Math.PI / 2;
+    m.rotation.z = r() * 6;
+    m.position.copy(W3(x, y, WATER_Y + 0.02));
+    this.scene.add(m);
+  }
+
+  /* ---------------- per frame ---------------- */
+
+  setSize(w: number, h: number, dpr: number) {
+    this.renderer.setPixelRatio(Math.min(dpr, this.quality));
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+  }
+
+  setBalls(hole: Hole, balls: BallView[]) {
+    this.ballMeshes.forEach((bm, i) => {
+      const b = balls[i];
+      if (!b || !b.visible) {
+        bm.ball.visible = bm.ring.visible = false;
+        return;
+      }
+      const h = heightAt(hole, b.x, b.y);
+      bm.ball.visible = true;
+      bm.ball.position.copy(W3(b.x, b.y, h + BALL_R - (b.sunk ?? 0) * 0.4));
+      bm.ring.visible = !!b.ring && !b.sunk;
+      (bm.ring.material as THREE.MeshBasicMaterial).color.set(b.color);
+      bm.ring.position.copy(W3(b.x, b.y, h + 0.035));
+    });
+  }
+
+  /** The rolling ball's trail (null clears it). */
+  trailTo(hole: Hole | null, x?: number, y?: number) {
+    if (!hole) {
+      this.trailPts = [];
+    } else {
+      this.trailPts.push(W3(x!, y!, heightAt(hole, x!, y!) + 0.05));
+      if (this.trailPts.length > 70) this.trailPts.shift();
+    }
+    this.trail.geometry.setFromPoints(this.trailPts);
+  }
+
+  setAim(hole: Hole, aim: AimView) {
+    if (!aim) {
+      this.aimDots.count = 0;
+      this.arrow.visible = false;
+      return;
+    }
+    const h = heightAt(hole, aim.x, aim.y);
+    const dx = Math.cos(aim.a);
+    const dy = Math.sin(aim.a);
+    this.arrow.visible = true;
+    const len = 0.5 + aim.p * 1.6;
+    this.arrow.scale.set(1, 1, len);
+    this.arrow.position.copy(W3(aim.x + dx * 0.25, aim.y + dy * 0.25, h + 0.03));
+    this.arrow.rotation.y = Math.atan2(dy, dx) - Math.PI / 2;
+    (this.arrow.material as THREE.MeshBasicMaterial).color.set(aim.p < 0.4 ? "#c8f53b" : aim.p < 0.75 ? "#ffc93c" : "#ff6b2c");
+    const m = new THREE.Matrix4();
+    let n = 0;
+    if (aim.guide) {
+      let dist = 0;
+      let next = 0.4;
+      let lx = aim.guide[0],
+        ly = aim.guide[1];
+      for (let k = 1; k * 2 + 1 < aim.guide.length && n < 60; k++) {
+        const x = aim.guide[k * 2],
+          y = aim.guide[k * 2 + 1];
+        dist += Math.hypot(x - lx, y - ly);
+        lx = x;
+        ly = y;
+        if (dist > aim.guideLen) break;
+        if (dist >= next) {
+          next += 0.36;
+          m.makeTranslation(x, heightAt(hole, x, y) + 0.07, -y);
+          this.aimDots.setMatrixAt(n++, m);
+        }
+      }
+    }
+    this.aimDots.count = n;
+    this.aimDots.instanceMatrix.needsUpdate = true;
+  }
+
+  setLesson(hole: Hole, path: Float32Array | null) {
+    if (!path) {
+      this.lessonLine.visible = this.lessonEnd.visible = false;
+      return;
+    }
+    const pts: THREE.Vector3[] = [];
+    const n = path.length / 2;
+    for (let k = 0; k < n; k += 3) pts.push(W3(path[k * 2], path[k * 2 + 1], heightAt(hole, path[k * 2], path[k * 2 + 1]) + 0.06));
+    const ex = path[(n - 1) * 2],
+      ey = path[(n - 1) * 2 + 1];
+    pts.push(W3(ex, ey, heightAt(hole, ex, ey) + 0.06));
+    this.lessonLine.geometry.setFromPoints(pts);
+    this.lessonLine.computeLineDistances();
+    this.lessonLine.visible = true;
+    this.lessonEnd.position.copy(W3(ex, ey, heightAt(hole, ex, ey) + 0.03));
+    this.lessonEnd.visible = true;
+  }
+
+  setBoxes(hole: number, taken: boolean) {
+    this.boxes.forEach((list, i) => list.forEach((b) => (b.visible = !(i === hole && taken) && i >= hole)));
+  }
+
+  setBillboard(hole: Hole | null, img: HTMLImageElement | HTMLCanvasElement | null) {
+    if (!hole || !img) {
+      this.billboard.visible = false;
+      return;
+    }
+    if ((this.billboardMat.map?.image as unknown) !== img) {
+      this.billboardMat.map?.dispose();
+      const t = new THREE.Texture(img);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.needsUpdate = true;
+      this.billboardMat.map = t;
+      this.billboardMat.needsUpdate = true;
+    }
+    const x = hole.maxX + 3.2;
+    const y = (hole.minY + hole.maxY) / 2;
+    this.billboard.position.copy(W3(x, y, 0));
+    this.billboard.rotation.y = -Math.PI / 2 + 0.35;
+    this.billboard.visible = true;
+  }
+
+  /** Game point under a screen point (CSS px), on the level of height h. */
+  pick(px: number, py: number, w: number, hgt: number, h: number): { x: number; y: number } | null {
+    const ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2((px / w) * 2 - 1, -(py / hgt) * 2 + 1), this.camera);
+    const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -h);
+    const out = new THREE.Vector3();
+    if (!ray.ray.intersectPlane(plane, out)) return null;
+    return { x: out.x, y: -out.z };
+  }
+  /** Screen point (CSS px) of a game point. */
+  project(x: number, y: number, h: number, w: number, hgt: number) {
+    const v = W3(x, y, h).project(this.camera);
+    return { x: ((v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * hgt, behind: v.z > 1 };
+  }
+
+  render(tick: number, now: number, dtMs: number) {
+    for (const { m, sails } of this.mills) sails.rotation.x = millAt(m, tick).a;
+    for (const { m, mesh, h } of this.movers) {
+      const p = moverAt(m, tick);
+      mesh.position.copy(W3(p.x, p.y, h));
+    }
+    for (const list of this.boxes)
+      for (const b of list) {
+        b.rotation.y = now / 700;
+        b.rotation.x = 0.4 + Math.sin(now / 900) * 0.15;
+      }
+    const wm = (this.mats.water as THREE.MeshStandardMaterial).map!;
+    wm.offset.x = (now / 90000) % 1;
+    wm.offset.y = (now / 140000) % 1;
+    // camera: ease towards the wanted view
+    const k = 1 - Math.exp(-dtMs / 170);
+    const c = this.camNow;
+    const w = this.cam;
+    let dy = w.yaw - c.yaw;
+    while (dy > Math.PI) dy -= Math.PI * 2;
+    while (dy < -Math.PI) dy += Math.PI * 2;
+    c.yaw += dy * k;
+    c.tx += (w.tx - c.tx) * k;
+    c.ty += (w.ty - c.ty) * k;
+    c.th += (w.th - c.th) * k;
+    c.pitch += (w.pitch - c.pitch) * k;
+    c.dist += (w.dist - c.dist) * k;
+    const fx = Math.cos(c.yaw),
+      fy = Math.sin(c.yaw);
+    const back = c.dist * Math.cos(c.pitch);
+    this.camera.position.copy(W3(c.tx - fx * back, c.ty - fy * back, c.th + c.dist * Math.sin(c.pitch)));
+    this.camera.lookAt(W3(c.tx, c.ty, c.th));
+    this.sun.position.copy(W3(c.tx + 12, c.ty + 6, 26));
+    this.sun.target.position.copy(W3(c.tx, c.ty, 0));
+    this.renderer.render(this.scene, this.camera);
+  }
+  /** Jump the camera straight to the wanted view (no easing). */
+  snap() {
+    Object.assign(this.camNow, this.cam);
+  }
+
+  dispose() {
+    this.scene.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (m.geometry) m.geometry.dispose();
+      const mat = m.material as THREE.Material | THREE.Material[] | undefined;
+      if (Array.isArray(mat)) mat.forEach((x) => x.dispose());
+      else mat?.dispose();
+    });
+    Object.values(this.mats).forEach((m) => {
+      const map = (m as THREE.MeshStandardMaterial).map;
+      map?.dispose();
+      m.dispose();
+    });
+    this.disposables.forEach((d) => d.dispose());
+    this.renderer.dispose();
+  }
+}

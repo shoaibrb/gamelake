@@ -31,6 +31,7 @@ import { diagramStrings, type DiagramStrings } from "./strings";
 import { Crossword, G2048, SeaBattle, Snake, WordSearch } from "./GridDiagrams";
 import { SpaceRocks } from "./SpaceRocksDiagram";
 import { Golf } from "./GolfDiagram";
+import { LakeGolf } from "./LakeGolfDiagram";
 import { BrickBreaker } from "./BrickDiagram";
 import { Pinball } from "./PinballDiagram";
 import { WhackAMole } from "./WhackDiagram";
@@ -3726,6 +3727,8 @@ export function Diagram({
       return <SpaceRocks d={spec} alt={alt} />;
     case "golf":
       return <Golf d={spec} alt={alt} />;
+    case "lakegolf":
+      return <LakeGolf d={spec} alt={alt} />;
     case "brickbreaker":
       return <BrickBreaker d={spec} alt={alt} />;
     case "whackamole":

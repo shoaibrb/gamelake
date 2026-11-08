@@ -104,6 +104,18 @@ match over best of 3; progress `gl-tt-tour`, stars `gl-tt-stars`), `draw.ts` (pe
 `live.ts` and the tables plugin are unchanged); the `PingPong` wrapper switches between the two by tab, and a `?table=` link
 opens Classic. Tune the AI with a bot (both sides) after engine changes: a human-like player should beat Easy, about tie Medium.
 
+## Mini Golf (Lake Course, 3D)
+Since Nov 2026 the main game is the 3D "Lake Course" (`src/games/minigolf/lake/`, three.js + clipper-lib, loaded only in the
+minigolf chunk): `engine.ts` (deterministic physics: pieces = centre lines with widths and heights, rails are their rounded edge;
+sand, ponds, posts, windmills `millAt`, sliding logs `moverAt`, hollow logs (tubes), speed pads, ? boxes with items
+ghost/magnet/sticky/mulligan), `course.ts` (Lily Lake: 18 holes laid out one after another on one map), `brain.ts` (Teach me,
+par checker, later bots), `scene.ts` (the 3D picture, built from the same numbers: never draw a rail or obstacle that isn't in
+the engine), `Lake.tsx` (modes Easy = front 9, Medium/Hard = 18, Daily = 6 holes in a row from 2026-11-11 via `dailyHoles`;
+before that the Daily stays Classic). The old 2D game is `Classic` in `MiniGolf.tsx` (2–4 players, online races, its own solo
+holes); `MiniGolf` switches between the two. Pars come from the checker (bot with human-sized aim/power errors): re-run it after
+changing a hole. Guide diagrams: `kind: "lakegolf"` (`LakeGolfDiagram.tsx`, rolled with the real engine). Stage 2 (planned):
+8-player party on the same hole, ball-to-ball knocks ON, sabotage items; stage 3: teams, more courses, Endless, Grand Tour.
+
 ## Air Hockey online
 Real-time (`src/games/airhockey/live.ts`, plugin `tables/src/plugins/airhockey.ts`): each player's browser runs the puck while it is
 on their half and reports it; the other screen glides it from the last report (`predict`, spin-aware). The table only accepts a report
