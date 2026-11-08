@@ -153,6 +153,7 @@ import t_how_well_do_you_know_your_partner from "./how-well-do-you-know-your-par
 import t_36QuestionsToFallInLove from "./36-questions-to-fall-in-love";
 import t_anniversaryQuestionsForCouples from "./anniversary-questions-for-couples";
 import t_dateNightQuestions from "./date-night-questions";
+import t_dateNightIdeasAtHome from "./date-night-ideas-at-home";
 import t_deepQuestionsForCouples from "./deep-questions-for-couples";
 import t_firstDateQuestions from "./first-date-questions";
 import t_flirtyQuestionsForCouples from "./flirty-questions-for-couples";
@@ -321,6 +322,7 @@ export const translations: TranslatedArticle[] = [
   t_36QuestionsToFallInLove,
   t_anniversaryQuestionsForCouples,
   t_dateNightQuestions,
+  t_dateNightIdeasAtHome,
   t_deepQuestionsForCouples,
   t_firstDateQuestions,
   t_flirtyQuestionsForCouples,

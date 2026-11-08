@@ -20,6 +20,7 @@ import t_checkers_rules_jumps_kings from "./checkers-rules-jumps-kings";
 import t_chinese_checkers_strategy from "./chinese-checkers-strategy";
 import t_cribbage_scoring from "./cribbage-scoring";
 import t_crossword_tips from "./crossword-tips";
+import t_date_night_ideas_at_home from "./date-night-ideas-at-home";
 import t_date_night_questions from "./date-night-questions";
 import t_deep_questions_for_couples from "./deep-questions-for-couples";
 import t_dinosaur_game_high_score_tips from "./dinosaur-game-high-score-tips";
@@ -191,6 +192,7 @@ export const translations: TranslatedArticle[] = [
   t_chinese_checkers_strategy,
   t_cribbage_scoring,
   t_crossword_tips,
+  t_date_night_ideas_at_home,
   t_date_night_questions,
   t_deep_questions_for_couples,
   t_dinosaur_game_high_score_tips,

@@ -151,6 +151,7 @@ import a_anniversaryQuestionsForCouples from "./en/anniversary-questions-for-cou
 import a_dateNightQuestions from "./en/date-night-questions";
 import a_deepQuestionsForCouples from "./en/deep-questions-for-couples";
 import a_firstDateQuestions from "./en/first-date-questions";
+import a_dateNightIdeasAtHome from "./en/date-night-ideas-at-home";
 import a_flirtyQuestionsForCouples from "./en/flirty-questions-for-couples";
 import a_neverHaveIEverQuestions from "./en/never-have-i-ever-questions";
 import a_wouldYouRatherQuestions from "./en/would-you-rather-questions";
@@ -340,6 +341,7 @@ export const articles: Article[] = [
   a_questionsToAskYourCrush,
   a_questionsToAskYourGirlfriend,
   a_relationshipQuestionsForCouples,
+  a_dateNightIdeasAtHome,
   a_neverHaveIEverQuestions,
   a_wouldYouRatherQuestions,
   a_whosMostLikelyToQuestions,

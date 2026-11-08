@@ -128,7 +128,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Więcej pomysłów: [flirtujące pytania do chłopaka](/pl/poradniki/flirtujace-pytania-do-chlopaka/), [pytania do dziewczyny](/pl/poradniki/pytania-do-dziewczyny/) i [pytania do osoby, która ci się podoba](/guides/questions-to-ask-your-crush/)."
+          text: "Więcej pomysłów: [flirtujące pytania do chłopaka](/pl/poradniki/flirtujace-pytania-do-chlopaka/), [pytania do dziewczyny](/pl/poradniki/pytania-do-dziewczyny/) i [pytania do osoby, która ci się podoba](/pl/poradniki/pytania-do-crusha/)."
         }
       ]
     }

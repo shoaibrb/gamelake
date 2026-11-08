@@ -221,7 +221,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Więcej gier do wspólnej zabawy znajdziesz w [grach dla par](/pl/gry-dla-par/), w naszym poradniku o [grach karcianych dla par](/guides/card-games-for-couples/) oraz w Codziennej piątce w grze [Wolisz?](/pl/gry/wolisz/)."
+          text: "Więcej gier do wspólnej zabawy znajdziesz w [grach dla par](/pl/gry-dla-par/), w naszym poradniku o [grach karcianych dla par](/pl/poradniki/gry-karciane-dla-par/) oraz w Codziennej piątce w grze [Wolisz?](/pl/gry/wolisz/)."
         }
       ]
     },

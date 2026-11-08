@@ -206,7 +206,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Gra jest darmowa i działa w przeglądarce. Więcej pomysłów znajdziesz w [pytaniach „to czy to” dla par](/pl/poradniki/wolisz-pytania-dla-par/), w naszym poradniku o [grach karcianych dla par](/guides/card-games-for-couples/) oraz na pełnej liście [gier dla par](/pl/gry-dla-par/)."
+          "text": "Gra jest darmowa i działa w przeglądarce. Więcej pomysłów znajdziesz w [pytaniach „to czy to” dla par](/pl/poradniki/wolisz-pytania-dla-par/), w naszym poradniku o [grach karcianych dla par](/pl/poradniki/gry-karciane-dla-par/) oraz na pełnej liście [gier dla par](/pl/gry-dla-par/)."
         }
       ]
     },

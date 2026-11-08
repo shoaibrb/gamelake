@@ -150,7 +150,7 @@ const article: TranslatedArticle = {
           "Pomiń każdą kartę, która ci nie odpowiada. Nic nie jest punktowane i nie ma dobrej odpowiedzi.",
           "Gdy karty się skończą, zacznij kolejny zestaw albo zakończ **Zbliżeniem**, żeby skończyć na czymś miłym.",
         ] },
-        { type: "p", text: "Gra jest darmowa i nic nie trzeba pobierać. Jeśli podoba ci się ten styl, zajrzyj do naszego poradnika o [pytaniach na randkę](/pl/poradniki/pytania-na-randke-lista/), zobacz więcej [gier karcianych dla par](/guides/card-games-for-couples/) albo przejrzyj wszystkie [gry dla par](/pl/gry-dla-par/)." },
+        { type: "p", text: "Gra jest darmowa i nic nie trzeba pobierać. Jeśli podoba ci się ten styl, zajrzyj do naszego poradnika o [pytaniach na randkę](/pl/poradniki/pytania-na-randke-lista/), zobacz więcej [gier karcianych dla par](/pl/poradniki/gry-karciane-dla-par/) albo przejrzyj wszystkie [gry dla par](/pl/gry-dla-par/)." },
       ],
     },
   ],

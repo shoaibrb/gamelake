@@ -205,7 +205,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Chcesz więcej gier z pytaniami? Wypróbuj [Wolałbyś?](/pl/poradniki/wolalbys-pytania/), [Kto z nas bardziej](/pl/poradniki/kto-z-nas-bardziej-pytania-dla-znajomych/), [Wolisz?](/guides/this-or-that-questions/) albo zajrzyj do wszystkich [gier dla par](/pl/gry-dla-par/)."
+          text: "Chcesz więcej gier z pytaniami? Wypróbuj [Wolałbyś?](/pl/poradniki/wolalbys-pytania/), [Kto z nas bardziej](/pl/poradniki/kto-z-nas-bardziej-pytania-dla-znajomych/), [Wolisz?](/pl/poradniki/wolisz-pytania/) albo zajrzyj do wszystkich [gier dla par](/pl/gry-dla-par/)."
         }
       ]
     },

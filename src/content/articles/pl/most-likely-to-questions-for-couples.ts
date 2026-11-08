@@ -202,7 +202,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Gra działa na telefonach i komputerach, więc nadaje się też dla związków na odległość: włączcie rozmowę na głośnik i wskazujcie na ekran. Szukasz czegoś jeszcze? Zajrzyj do pytań [Wolisz? dla par](/pl/poradniki/wolisz-pytania-dla-par/), poradnika o [grach karcianych dla par](/guides/card-games-for-couples/) albo do pełnej listy [gier dla par](/pl/gry-dla-par/)."
+          "text": "Gra działa na telefonach i komputerach, więc nadaje się też dla związków na odległość: włączcie rozmowę na głośnik i wskazujcie na ekran. Szukasz czegoś jeszcze? Zajrzyj do pytań [Wolisz? dla par](/pl/poradniki/wolisz-pytania-dla-par/), poradnika o [grach karcianych dla par](/pl/poradniki/gry-karciane-dla-par/) albo do pełnej listy [gier dla par](/pl/gry-dla-par/)."
         }
       ]
     },

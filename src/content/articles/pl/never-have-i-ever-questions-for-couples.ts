@@ -207,7 +207,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Chcecie więcej? Spróbujcie [pytań „Wolisz?” dla par](/pl/poradniki/wolisz-pytania-dla-par/), przejrzyjcie [gry karciane dla par](/guides/card-games-for-couples/) albo zobaczcie wszystkie [gry dla par](/pl/gry-dla-par/)."
+          text: "Chcecie więcej? Spróbujcie [pytań „Wolisz?” dla par](/pl/poradniki/wolisz-pytania-dla-par/), przejrzyjcie [gry karciane dla par](/pl/poradniki/gry-karciane-dla-par/) albo zobaczcie wszystkie [gry dla par](/pl/gry-dla-par/)."
         }
       ]
     },

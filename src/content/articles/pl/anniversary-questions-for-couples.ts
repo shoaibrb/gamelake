@@ -204,7 +204,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Gra jest darmowa, działa na telefonach i komputerach, a para na odległość może świętować nawet w różnych strefach czasowych. Więcej pomysłów znajdziesz w naszym poradniku o [grach karcianych dla par](/guides/card-games-for-couples/) i we wszystkich [grach dla par](/pl/gry-dla-par/)."
+          "text": "Gra jest darmowa, działa na telefonach i komputerach, a para na odległość może świętować nawet w różnych strefach czasowych. Więcej pomysłów znajdziesz w naszym poradniku o [grach karcianych dla par](/pl/poradniki/gry-karciane-dla-par/) i we wszystkich [grach dla par](/pl/gry-dla-par/)."
         }
       ]
     }

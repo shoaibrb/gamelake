@@ -183,7 +183,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Sprawdza się też u par na odległość i podczas randek przez wideo. Jeśli szukasz więcej pomysłów na wspólne wieczory, zajrzyj do naszego poradnika o [grach karcianych dla par](/guides/card-games-for-couples/), do [pytań z gry Wolisz? dla par](/pl/poradniki/wolisz-pytania-dla-par/) i do pełnej listy [gier dla par](/pl/gry-dla-par/)."
+          "text": "Sprawdza się też u par na odległość i podczas randek przez wideo. Jeśli szukasz więcej pomysłów na wspólne wieczory, zajrzyj do naszego poradnika o [grach karcianych dla par](/pl/poradniki/gry-karciane-dla-par/), do [pytań z gry Wolisz? dla par](/pl/poradniki/wolisz-pytania-dla-par/) i do pełnej listy [gier dla par](/pl/gry-dla-par/)."
         }
       ]
     }

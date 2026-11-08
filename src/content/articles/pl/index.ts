@@ -100,6 +100,14 @@ import t_would_you_rather_questions from "./would-you-rather-questions";
 import t_whos_most_likely_to_questions from "./whos-most-likely-to-questions";
 import t_flirty_questions_to_ask_a_girl from "./flirty-questions-to-ask-a-girl";
 import t_flirty_questions_to_ask_a_guy from "./flirty-questions-to-ask-a-guy";
+import t_golf_solitaire_strategy from "./golf-solitaire-strategy";
+import t_ping_pong_tips from "./ping-pong-tips";
+import t_card_games_for_couples from "./card-games-for-couples";
+import t_this_or_that_questions from "./this-or-that-questions";
+import t_yatzy_strategy from "./yatzy-strategy";
+import t_tripeaks_solitaire_strategy from "./tripeaks-solitaire-strategy";
+import t_questions_to_ask_your_crush from "./questions-to-ask-your-crush";
+import t_date_night_ideas_at_home from "./date-night-ideas-at-home";
 
 export const translations: TranslatedArticle[] = [
   t_how_to_play_solitaire,
@@ -203,4 +211,12 @@ export const translations: TranslatedArticle[] = [
   t_whos_most_likely_to_questions,
   t_flirty_questions_to_ask_a_girl,
   t_flirty_questions_to_ask_a_guy,
+  t_golf_solitaire_strategy,
+  t_ping_pong_tips,
+  t_card_games_for_couples,
+  t_this_or_that_questions,
+  t_yatzy_strategy,
+  t_tripeaks_solitaire_strategy,
+  t_questions_to_ask_your_crush,
+  t_date_night_ideas_at_home,
 ];

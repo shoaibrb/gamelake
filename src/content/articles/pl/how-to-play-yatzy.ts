@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "W [grze Yatzy na GameLake](/pl/gry/yatzy/) znajdziesz obie tabele wyników: przed startem wybierz klasyczną albo skandynawską. Otwarte pola zawsze pokazują, ile dałyby twoje kości, więc nigdy nie musisz liczyć sam. Chcesz więcej? Zajrzyj do naszej [strategii w Yatzy](/guides/yatzy-strategy/).",
+          text: "W [grze Yatzy na GameLake](/pl/gry/yatzy/) znajdziesz obie tabele wyników: przed startem wybierz klasyczną albo skandynawską. Otwarte pola zawsze pokazują, ile dałyby twoje kości, więc nigdy nie musisz liczyć sam. Chcesz więcej? Zajrzyj do naszej [strategii w Yatzy](/pl/poradniki/yatzy-strategia/).",
         },
       ],
     },

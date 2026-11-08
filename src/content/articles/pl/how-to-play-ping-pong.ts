@@ -149,7 +149,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Dopiero zaczynasz? Włącz **Naucz mnie**, a Hops pokaże, gdzie wyląduje piłka i gdzie ustawić paletkę, wraz z jednym zdaniem wyjaśnienia. Gry z podpowiedziami to trening i nie liczą się jako wygrane. Jak pokonać Hopsa na poziomie Trudnym, przeczytasz we [wskazówkach do ping ponga](/guides/ping-pong-tips/).",
+          text: "Dopiero zaczynasz? Włącz **Naucz mnie**, a Hops pokaże, gdzie wyląduje piłka i gdzie ustawić paletkę, wraz z jednym zdaniem wyjaśnienia. Gry z podpowiedziami to trening i nie liczą się jako wygrane. Jak pokonać Hopsa na poziomie Trudnym, przeczytasz we [wskazówkach do ping ponga](/pl/poradniki/ping-pong-jak-wygrywac/).",
         },
       ],
     },

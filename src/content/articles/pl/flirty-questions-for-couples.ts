@@ -180,7 +180,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Gra jest darmowa i działa na każdym telefonie, tablecie i komputerze. Więcej pomysłów na wspólny wieczór znajdziesz w naszych [grach dla par](/pl/gry-dla-par/) i w poradniku o [grach karcianych dla par](/guides/card-games-for-couples/)."
+          "text": "Gra jest darmowa i działa na każdym telefonie, tablecie i komputerze. Więcej pomysłów na wspólny wieczór znajdziesz w naszych [grach dla par](/pl/gry-dla-par/) i w poradniku o [grach karcianych dla par](/pl/poradniki/gry-karciane-dla-par/)."
         }
       ]
     },

@@ -72,7 +72,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Gra działa tak samo na jednej kanapie (wybierz **Na jednym telefonie** i podawajcie go sobie) i między strefami czasowymi, a codziennie czeka na was **Codziennie 5**, które możecie robić razem wieczorem. Więcej pomysłów znajdziesz w poradniku o [grach karcianych dla par](/guides/card-games-for-couples/) i na pełnej liście [gier dla par](/pl/gry-dla-par/).",
+          text: "Gra działa tak samo na jednej kanapie (wybierz **Na jednym telefonie** i podawajcie go sobie) i między strefami czasowymi, a codziennie czeka na was **Codziennie 5**, które możecie robić razem wieczorem. Więcej pomysłów znajdziesz w poradniku o [grach karcianych dla par](/pl/poradniki/gry-karciane-dla-par/) i na pełnej liście [gier dla par](/pl/gry-dla-par/).",
         },
       ],
     },

@@ -192,7 +192,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Więcej gier z pytaniami: [Nigdy przenigdy](/pl/poradniki/nigdy-przenigdy-pytania/), [Kto z nas bardziej](/pl/poradniki/kto-z-nas-bardziej-pytania-dla-znajomych/) i [Wolisz?](/guides/this-or-that-questions/)."
+          text: "Więcej gier z pytaniami: [Nigdy przenigdy](/pl/poradniki/nigdy-przenigdy-pytania/), [Kto z nas bardziej](/pl/poradniki/kto-z-nas-bardziej-pytania-dla-znajomych/) i [Wolisz?](/pl/poradniki/wolisz-pytania/)."
         }
       ]
     }

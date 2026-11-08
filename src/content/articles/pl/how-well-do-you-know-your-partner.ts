@@ -61,7 +61,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Kilka z pięciu paczek w grze (codzienne, randka, podróże, jedzenie i marzenia). Cały zestaw znajdziesz na naszej liście [100 pytań Wolisz?](/guides/this-or-that-questions/).",
+          text: "Kilka z pięciu paczek w grze (codzienne, randka, podróże, jedzenie i marzenia). Cały zestaw znajdziesz na naszej liście [100 pytań Wolisz?](/pl/poradniki/wolisz-pytania/).",
         },
         {
           type: "ul",
@@ -87,7 +87,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Na jednej kanapie wybierzcie **Na jednym telefonie** i podawajcie sobie telefon raz na rundę. Gdy dzieli was odległość, wybierzcie **Graj online**, kliknijcie **Zagraj ze znajomym** i **Utwórz stół**, a partnerowi wyślijcie link. W obu wersjach możecie też wypróbować **Daily 5**. Więcej pomysłów znajdziesz w [grach dla par](/pl/gry-dla-par/) i [grach karcianych dla par](/guides/card-games-for-couples/).",
+          text: "Na jednej kanapie wybierzcie **Na jednym telefonie** i podawajcie sobie telefon raz na rundę. Gdy dzieli was odległość, wybierzcie **Graj online**, kliknijcie **Zagraj ze znajomym** i **Utwórz stół**, a partnerowi wyślijcie link. W obu wersjach możecie też wypróbować **Daily 5**. Więcej pomysłów znajdziesz w [grach dla par](/pl/gry-dla-par/) i [grach karcianych dla par](/pl/poradniki/gry-karciane-dla-par/).",
         },
       ],
     },

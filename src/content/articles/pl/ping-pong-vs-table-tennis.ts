@@ -138,7 +138,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Przeczytaj, [jak grać w ping ponga](/pl/poradniki/ping-pong-zasady/), żeby poznać zasady i serwowanie, albo nasze [wskazówki do ping ponga](/guides/ping-pong-tips/), żeby zdobywać więcej punktów.",
+          text: "Przeczytaj, [jak grać w ping ponga](/pl/poradniki/ping-pong-zasady/), żeby poznać zasady i serwowanie, albo nasze [wskazówki do ping ponga](/pl/poradniki/ping-pong-jak-wygrywac/), żeby zdobywać więcej punktów.",
         },
       ],
     },

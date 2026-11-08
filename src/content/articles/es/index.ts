@@ -149,6 +149,7 @@ import playSeaBattleOnlineWithFriends from "./play-sea-battle-online-with-friend
 import t_36QuestionsToFallInLove from "./36-questions-to-fall-in-love";
 import t_anniversaryQuestionsForCouples from "./anniversary-questions-for-couples";
 import t_dateNightQuestions from "./date-night-questions";
+import t_dateNightIdeasAtHome from "./date-night-ideas-at-home";
 import t_deepQuestionsForCouples from "./deep-questions-for-couples";
 import t_firstDateQuestions from "./first-date-questions";
 import t_flirtyQuestionsForCouples from "./flirty-questions-for-couples";
@@ -348,4 +349,5 @@ export const translations: TranslatedArticle[] = [
   t_whosMostLikely,
   t_flirtyGirl,
   t_flirtyGuy,
+  t_dateNightIdeasAtHome,
 ];

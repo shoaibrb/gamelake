@@ -127,7 +127,7 @@ const article: TranslatedArticle = {
           "Włączcie obok rozmowę wideo lub głosową, czytajcie kartę na głos i odpowiadajcie oboje.",
           "Dokończcie rundę, a potem porozmawiajcie o ulubionych odpowiedziach albo przejdźcie do innej paczki.",
         ] },
-        { type: "p", text: "Więcej pomysłów znajdziesz w naszym poradniku o [grach karcianych dla par](/guides/card-games-for-couples/) oraz na pełnej liście [gier dla par](/pl/gry-dla-par/)." },
+        { type: "p", text: "Więcej pomysłów znajdziesz w naszym poradniku o [grach karcianych dla par](/pl/poradniki/gry-karciane-dla-par/) oraz na pełnej liście [gier dla par](/pl/gry-dla-par/)." },
       ],
     },
     {

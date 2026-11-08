@@ -171,7 +171,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Działa tak samo w różnych strefach czasowych. Więcej pomysłów znajdziesz w [pytaniach „wolisz?” dla par](/pl/poradniki/wolisz-pytania-dla-par/), w naszym poradniku o [grach karcianych dla par](/guides/card-games-for-couples/) albo wśród wszystkich [gier dla par](/pl/gry-dla-par/)."
+          "text": "Działa tak samo w różnych strefach czasowych. Więcej pomysłów znajdziesz w [pytaniach „wolisz?” dla par](/pl/poradniki/wolisz-pytania-dla-par/), w naszym poradniku o [grach karcianych dla par](/pl/poradniki/gry-karciane-dla-par/) albo wśród wszystkich [gier dla par](/pl/gry-dla-par/)."
         }
       ]
     }

@@ -105,7 +105,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Gdy żadna dolna karta nie pasuje, stuknij talię: jej wierzchnia karta ląduje odkryta na stosie i staje się kartą, na którą grasz. Talię przechodzisz **tylko raz**, nie ma ponownego rozdania. Kartę z talii możesz też odkryć, gdy coś jeszcze pasuje, co czasem jest sprytnym ruchem (zobacz [poradnik ze strategią](/guides/golf-solitaire-strategy/)).",
+          text: "Gdy żadna dolna karta nie pasuje, stuknij talię: jej wierzchnia karta ląduje odkryta na stosie i staje się kartą, na którą grasz. Talię przechodzisz **tylko raz**, nie ma ponownego rozdania. Kartę z talii możesz też odkryć, gdy coś jeszcze pasuje, co czasem jest sprytnym ruchem (zobacz [poradnik ze strategią](/pl/poradniki/pasjans-golf-strategia/)).",
         },
         {
           type: "p",
@@ -192,7 +192,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Chcesz więcej? [Poradnik ze strategią do pasjansa Golf](/guides/golf-solitaire-strategy/) pokazuje, jak planować długie serie i kiedy odkrywać talię. Jeśli lubisz takie gry, [Pasjans TriPeaks](/pl/poradniki/pasjans-tripeaks-zasady/) opiera się na tej samej zasadzie „oczko w górę, oczko w dół”, tylko na trzech szczytach, a [Pasjans Piramida](/pl/poradniki/pasjans-piramida-zasady/) łączy karty, które razem dają 13. Albo po prostu [zagraj w Pasjansa Golf](/pl/gry/pasjans-golf/) od razu.",
+          text: "Chcesz więcej? [Poradnik ze strategią do pasjansa Golf](/pl/poradniki/pasjans-golf-strategia/) pokazuje, jak planować długie serie i kiedy odkrywać talię. Jeśli lubisz takie gry, [Pasjans TriPeaks](/pl/poradniki/pasjans-tripeaks-zasady/) opiera się na tej samej zasadzie „oczko w górę, oczko w dół”, tylko na trzech szczytach, a [Pasjans Piramida](/pl/poradniki/pasjans-piramida-zasady/) łączy karty, które razem dają 13. Albo po prostu [zagraj w Pasjansa Golf](/pl/gry/pasjans-golf/) od razu.",
         },
       ],
     },

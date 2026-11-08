@@ -164,7 +164,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "O taktyce przeczytasz w [poradniku strategii do pasjansa TriPeaks](/guides/tripeaks-solitaire-strategy/). [Pasjans Golf](/pl/poradniki/pasjans-golf-zasady/) gra się według tej samej zasady o jeden wyżej lub niżej, tyle że w rundzie na dziewięć dołków, a [Pasjans Pająk](/pl/poradniki/jak-grac-w-pasjansa-pajaka/) i [Pasjans Piramida](/pl/poradniki/pasjans-piramida-zasady/) to dobre kolejne kroki. Albo od razu [zagraj w pasjansa TriPeaks](/pl/gry/pasjans-tripeaks/).",
+          text: "O taktyce przeczytasz w [poradniku strategii do pasjansa TriPeaks](/pl/poradniki/pasjans-tripeaks-strategia/). [Pasjans Golf](/pl/poradniki/pasjans-golf-zasady/) gra się według tej samej zasady o jeden wyżej lub niżej, tyle że w rundzie na dziewięć dołków, a [Pasjans Pająk](/pl/poradniki/jak-grac-w-pasjansa-pajaka/) i [Pasjans Piramida](/pl/poradniki/pasjans-piramida-zasady/) to dobre kolejne kroki. Albo od razu [zagraj w pasjansa TriPeaks](/pl/gry/pasjans-tripeaks/).",
         },
       ],
     },
