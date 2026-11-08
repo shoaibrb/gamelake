@@ -455,8 +455,8 @@ export const retentionStrings: Record<Locale, RetentionStrings> = {
   it: {
     hub: {
       title: "Enigmi del giorno",
-      metaTitle: "Enigmi del giorno: cruciverba, sudoku, solitario e altro | GameLake",
-      metaDescription: "Enigmi giornalieri gratis in un unico posto: cruciverba, sudoku, solitario, mahjong, 2048, campo minato e altro. Ogni giorno una nuova serie, con una serie di giorni da mantenere.",
+      metaTitle: "Enigmi del giorno: cruciverba, sudoku | GameLake",
+      metaDescription: "Enigmi giornalieri gratis in un unico posto: cruciverba, sudoku, solitario, mahjong, 2048 e altro. Ogni giorno una nuova serie da mantenere.",
       intro: "Ogni giorno una nuova serie. Completane anche solo uno per mantenere la tua serie.",
       progress: (n, of) => `${n} di ${of} completati`,
       done: "Fatto",

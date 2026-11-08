@@ -54,6 +54,6 @@ else:
     sys.exit(0)
 out = os.path.join(ROOT, "src", "games", "wordguess", "words")
 json.dump(sorted(set(valid)), open(os.path.join(out, "it.valid.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-json.dump(sorted(answers), open(os.path.join(out, "it.answers.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+json.dump(answers, open(os.path.join(out, "it.answers.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print("valid", len(valid), "answers", len(answers))
 print(" ".join(answers))

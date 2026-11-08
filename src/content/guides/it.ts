@@ -261,7 +261,7 @@ const it: GuideSet = {
     },
     wordsearch: {
       intro:
-        "Gioca a cerca parole online gratis, con schemi a tema in sei lingue. Trova tutte le parole nascoste nella griglia di lettere, dalle tranquille 8×8 alle griglie 12×12 più toste, dove le parole corrono in ogni direzione. Puoi anche sfidare un amico online: avete lo stesso schema e vince chi trova per primo tutte le parole.",
+        "Gioca a cerca parole online gratis, con schemi a tema in otto lingue. Trova tutte le parole nascoste nella griglia di lettere, dalle tranquille 8×8 alle griglie 12×12 più toste, dove le parole corrono in ogni direzione. Puoi anche sfidare un amico online: avete lo stesso schema e vince chi trova per primo tutte le parole.",
       howTo: [
         "Guarda l’elenco delle parole e trova ognuna nascosta nella griglia.",
         "Trascina il dito o il mouse sulla parola, oppure tocca la prima lettera e poi l’ultima.",
@@ -418,7 +418,7 @@ const it: GuideSet = {
       ],
       faq: [
         ["Come si gioca a un gioco di connessioni tra parole?", "Trova quattro gruppi da quattro parole che hanno qualcosa in comune. Scegli quattro parole e conferma; puoi fare quattro errori prima che il round finisca."],
-        ["Gruppi di parole è come gli altri giochi di connessioni tra parole?", "Sì. Se ti piace Connections del New York Times, l'idea ti sarà familiare. Gruppi di parole ha le sue griglie, scritte in sei lingue, un pulsante Insegnami e sfide contro un amico."],
+        ["Gruppi di parole è come gli altri giochi di connessioni tra parole?", "Sì. Se ti piace Connections del New York Times, l'idea ti sarà familiare. Gruppi di parole ha le sue griglie, scritte in otto lingue, un pulsante Insegnami e sfide contro un amico."],
         ["C'è un gioco di Gruppi di parole del giorno?", "Sì. La griglia del giorno è la stessa per tutti quel giorno, e puoi condividere il risultato come quadratini colorati senza svelare le risposte."],
         ["È gratis?", "Sì. Gioca gratis nel tuo browser su telefono, tablet o computer, senza download e senza account."],
       ],

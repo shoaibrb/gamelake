@@ -64,7 +64,7 @@ const en: ContributeStrings = {
   heroTranslate: "Review a translation",
   waysTitle: "Ways to help",
   ways: {
-    translate: { title: "Review translations", body: "GameLake speaks six languages. Tell us when a word, rule or sentence sounds wrong in yours.", link: "Start reviewing" },
+    translate: { title: "Review translations", body: "GameLake speaks eight languages. Tell us when a word, rule or sentence sounds wrong in yours.", link: "Start reviewing" },
     suggest: { title: "Suggest a game", body: "Missing a classic? Tell us which game you want and how you play it at home.", link: "Suggest one" },
     bug: { title: "Report a bug", body: "A game froze, a button missed, a card flew in from the wrong side. Tell us which game and what happened.", link: "Report it" },
     fix: { title: "Fix a guide or a rule", body: "Spotted a typo, or a rule we explain differently from how you learned it? Point us to the page.", link: "Send a correction" },
@@ -159,7 +159,7 @@ const es: ContributeStrings = {
   heroTranslate: "Revisar una traducción",
   waysTitle: "Formas de ayudar",
   ways: {
-    translate: { title: "Revisar traducciones", body: "GameLake habla seis idiomas. Dinos cuando una palabra, regla o frase suene mal en el tuyo.", link: "Empezar a revisar" },
+    translate: { title: "Revisar traducciones", body: "GameLake habla ocho idiomas. Dinos cuando una palabra, regla o frase suene mal en el tuyo.", link: "Empezar a revisar" },
     suggest: { title: "Sugerir un juego", body: "¿Falta un clásico? Dinos qué juego quieres y cómo lo juegas en casa.", link: "Sugerir uno" },
     bug: { title: "Avisar de un error", body: "Un juego se colgó, un botón falló, una carta entró por el lado equivocado. Dinos qué juego y qué pasó.", link: "Avisar" },
     fix: { title: "Corregir una guía o regla", body: "¿Viste una errata, o una regla que explicamos distinto a como la aprendiste? Indícanos la página.", link: "Enviar una corrección" },
@@ -254,7 +254,7 @@ const pt: ContributeStrings = {
   heroTranslate: "Revisar uma tradução",
   waysTitle: "Formas de ajudar",
   ways: {
-    translate: { title: "Revisar traduções", body: "O GameLake fala seis idiomas. Avise quando uma palavra, regra ou frase soar errada no seu.", link: "Começar a revisar" },
+    translate: { title: "Revisar traduções", body: "O GameLake fala oito idiomas. Avise quando uma palavra, regra ou frase soar errada no seu.", link: "Começar a revisar" },
     suggest: { title: "Sugerir um jogo", body: "Falta um clássico? Diga qual jogo você quer e como joga em casa.", link: "Sugerir um" },
     bug: { title: "Avisar de um erro", body: "Um jogo travou, um botão falhou, uma carta entrou pelo lado errado. Diga qual jogo e o que aconteceu.", link: "Avisar" },
     fix: { title: "Corrigir um guia ou regra", body: "Viu um erro de digitação, ou uma regra explicada diferente de como você aprendeu? Aponte a página.", link: "Enviar uma correção" },
@@ -349,7 +349,7 @@ const trl: ContributeStrings = {
   heroTranslate: "Bir çeviriyi incele",
   waysTitle: "Yardım etmenin yolları",
   ways: {
-    translate: { title: "Çevirileri incele", body: "GameLake altı dil konuşuyor. Bir kelime, kural ya da cümle kendi dilinde kulağa yanlış geliyorsa söyle.", link: "İncelemeye başla" },
+    translate: { title: "Çevirileri incele", body: "GameLake sekiz dil konuşuyor. Bir kelime, kural ya da cümle kendi dilinde kulağa yanlış geliyorsa söyle.", link: "İncelemeye başla" },
     suggest: { title: "Oyun öner", body: "Bir klasik mi eksik? Hangi oyunu istediğini ve evde nasıl oynadığını anlat.", link: "Bir tane öner" },
     bug: { title: "Hata bildir", body: "Bir oyun dondu, bir düğme çalışmadı, bir kart yanlış taraftan geldi. Hangi oyun ve ne olduğunu yaz.", link: "Bildir" },
     fix: { title: "Rehber ya da kural düzelt", body: "Yazım hatası ya da senin öğrendiğinden farklı anlattığımız bir kural mı gördün? Sayfayı göster.", link: "Düzeltme gönder" },
@@ -444,7 +444,7 @@ const fr: ContributeStrings = {
   heroTranslate: "Relire une traduction",
   waysTitle: "Comment aider",
   ways: {
-    translate: { title: "Relire les traductions", body: "GameLake parle six langues. Dites-nous quand un mot, une règle ou une phrase sonne faux dans la vôtre.", link: "Commencer" },
+    translate: { title: "Relire les traductions", body: "GameLake parle huit langues. Dites-nous quand un mot, une règle ou une phrase sonne faux dans la vôtre.", link: "Commencer" },
     suggest: { title: "Proposer un jeu", body: "Un classique manque ? Dites-nous quel jeu vous voulez et comment vous y jouez chez vous.", link: "En proposer un" },
     bug: { title: "Signaler un bug", body: "Un jeu a planté, un bouton a raté, une carte est arrivée du mauvais côté. Dites-nous quel jeu et ce qui s'est passé.", link: "Signaler" },
     fix: { title: "Corriger un guide ou une règle", body: "Une faute, ou une règle expliquée autrement que vous l'avez apprise ? Indiquez-nous la page.", link: "Envoyer une correction" },
@@ -539,7 +539,7 @@ const de: ContributeStrings = {
   heroTranslate: "Übersetzung prüfen",
   waysTitle: "So kannst du helfen",
   ways: {
-    translate: { title: "Übersetzungen prüfen", body: "GameLake spricht sechs Sprachen. Sag uns, wenn ein Wort, eine Regel oder ein Satz in deiner Sprache falsch klingt.", link: "Los geht's" },
+    translate: { title: "Übersetzungen prüfen", body: "GameLake spricht acht Sprachen. Sag uns, wenn ein Wort, eine Regel oder ein Satz in deiner Sprache falsch klingt.", link: "Los geht's" },
     suggest: { title: "Spiel vorschlagen", body: "Fehlt ein Klassiker? Sag uns, welches Spiel du willst und wie ihr es zu Hause spielt.", link: "Eins vorschlagen" },
     bug: { title: "Fehler melden", body: "Ein Spiel hängt, ein Knopf reagiert nicht, eine Karte kam von der falschen Seite. Sag uns, welches Spiel und was passiert ist.", link: "Melden" },
     fix: { title: "Ratgeber oder Regel korrigieren", body: "Einen Tippfehler gefunden, oder eine Regel, die wir anders erklären, als du sie gelernt hast? Zeig uns die Seite.", link: "Korrektur senden" },
@@ -634,7 +634,7 @@ const pl: ContributeStrings = {
   heroTranslate: "Sprawdź tłumaczenie",
   waysTitle: "Jak możesz pomóc",
   ways: {
-    translate: { title: "Sprawdź tłumaczenia", body: "GameLake mówi w sześciu językach. Daj znać, gdy jakieś słowo, zasada albo zdanie brzmi w twoim języku nienaturalnie.", link: "Zacznij sprawdzać" },
+    translate: { title: "Sprawdź tłumaczenia", body: "GameLake mówi w ośmiu językach. Daj znać, gdy jakieś słowo, zasada albo zdanie brzmi w twoim języku nienaturalnie.", link: "Zacznij sprawdzać" },
     suggest: { title: "Zaproponuj grę", body: "Brakuje ci jakiegoś klasyka? Napisz, jaką grę chcesz zobaczyć i jak grasz w nią w domu.", link: "Zaproponuj grę" },
     bug: { title: "Zgłoś błąd", body: "Gra się zawiesiła, przycisk nie zadziałał, karta wylądowała nie tam, gdzie trzeba. Napisz, w której grze i co się stało.", link: "Zgłoś błąd" },
     fix: { title: "Popraw poradnik lub zasadę", body: "Zauważyłeś literówkę albo zasadę, którą opisujemy inaczej, niż się jej nauczyłeś? Wskaż nam stronę.", link: "Wyślij poprawkę" },
@@ -720,7 +720,7 @@ const pl: ContributeStrings = {
 };
 
 const it: ContributeStrings = {
-  metaTitle: "Aiuta a migliorare GameLake: traduzioni, bug e idee per nuovi giochi | GameLake",
+  metaTitle: "Migliora GameLake: traduzioni, bug e idee | GameLake",
   metaDescription: "Correggi una traduzione, segnala un bug, suggerisci un gioco o condividi un’idea. Ogni piccolo aiuto rende GameLake migliore per tutti quelli che giocano.",
   nav: "Dai una mano",
   h1: "Aiutaci a rendere GameLake ancora migliore.",
@@ -729,7 +729,7 @@ const it: ContributeStrings = {
   heroTranslate: "Controlla una traduzione",
   waysTitle: "Come puoi aiutare",
   ways: {
-    translate: { title: "Controlla le traduzioni", body: "GameLake parla sei lingue. Dicci quando una parola, una regola o una frase suona strana nella tua.", link: "Inizia a controllare" },
+    translate: { title: "Controlla le traduzioni", body: "GameLake parla otto lingue. Dicci quando una parola, una regola o una frase suona strana nella tua.", link: "Inizia a controllare" },
     suggest: { title: "Suggerisci un gioco", body: "Ti manca un classico? Dicci quale gioco vorresti e come lo giochi a casa.", link: "Suggeriscine uno" },
     bug: { title: "Segnala un bug", body: "Un gioco si è bloccato, un pulsante non risponde, una carta è arrivata dal lato sbagliato. Dicci quale gioco e cosa è successo.", link: "Segnalalo" },
     fix: { title: "Correggi una guida o una regola", body: "Hai visto un errore di battitura, o una regola che spieghiamo in modo diverso da come l’hai imparata tu? Mandaci il link alla pagina.", link: "Invia una correzione" },

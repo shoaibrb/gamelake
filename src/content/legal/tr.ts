@@ -4,7 +4,7 @@ const tr: LegalSet = {
   updatedLabel: "Son güncelleme",
   about: {
     title: "GameLake Hakkında",
-    description: "GameLake ücretsiz bir tarayıcı oyunları sitesi: telefonlar için yeniden yapılmış klasik zeka, kelime ve masa oyunları, altı dilde.",
+    description: "GameLake ücretsiz bir tarayıcı oyunları sitesi: telefonlar için yeniden yapılmış klasik zeka, kelime ve masa oyunları, sekiz dilde.",
     sections: [
       {
         heading: "Telefonunda kendini evinde hissettiren ücretsiz oyunlar",
@@ -20,7 +20,7 @@ const tr: LegalSet = {
         ],
       },
       {
-        heading: "Altı dil, sadece çeviri değil",
+        heading: "Sekiz dil, sadece çeviri değil",
         body: [
           "GameLake İngilizce, İspanyolca, Portekizce, Türkçe, Fransızca ve Almanca olarak kullanılabilir. Kelime oyunları her dil için hazırlanmış gerçek kelime listeleri ve ipuçları kullanır; yani İspanyolca bir bulmaca gerçekten İspanyolca bir bulmacadır.",
         ],

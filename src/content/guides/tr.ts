@@ -262,7 +262,7 @@ const tr: GuideSet = {
     },
     wordsearch: {
       intro:
-        "Altı dilde temalı bulmacalarla ücretsiz Kelime Avı. Harf tablosuna gizlenmiş bütün kelimeleri bul; rahat 8×8'lik tahtalardan kelimelerin her yöne uzandığı zorlu 12×12'lik tablolara kadar.",
+        "Sekiz dilde temalı bulmacalarla ücretsiz Kelime Avı. Harf tablosuna gizlenmiş bütün kelimeleri bul; rahat 8×8'lik tahtalardan kelimelerin her yöne uzandığı zorlu 12×12'lik tablolara kadar.",
       howTo: [
         "Kelime listesine bak ve her kelimeyi tablonun içinde bul.",
         "Parmağını ya da fareni kelimenin üzerinden sürükle veya önce ilk, sonra son harfine dokun.",

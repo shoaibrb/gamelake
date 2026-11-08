@@ -4,7 +4,7 @@ const pl: LegalSet = {
   updatedLabel: "Ostatnia aktualizacja",
   about: {
     title: "O GameLake",
-    description: "GameLake to darmowy serwis z grami w przeglądarce: klasyczne gry logiczne, słowne i planszowe stworzone z myślą o telefonach, w siedmiu językach.",
+    description: "GameLake to darmowy serwis z grami w przeglądarce: klasyczne gry logiczne, słowne i planszowe stworzone z myślą o telefonach, w ośmiu językach.",
     sections: [
       {
         heading: "Darmowe gry, które świetnie sprawdzają się na telefonie",
@@ -20,7 +20,7 @@ const pl: LegalSet = {
         ],
       },
       {
-        heading: "Siedem języków, a nie tylko tłumaczenia",
+        heading: "Osiem języków, a nie tylko tłumaczenia",
         body: [
           "GameLake jest dostępny po angielsku, hiszpańsku, portugalsku, turecku, francusku, niemiecku i polsku. Gry słowne korzystają z prawdziwych list słów i haseł napisanych osobno dla każdego języka, więc polska krzyżówka to naprawdę polska krzyżówka.",
         ],

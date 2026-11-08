@@ -4,7 +4,7 @@ const es: LegalSet = {
   updatedLabel: "Última actualización",
   about: {
     title: "Acerca de GameLake",
-    description: "GameLake es un sitio de juegos gratis en el navegador: clásicos de lógica, palabras y mesa rehechos para el teléfono, en seis idiomas.",
+    description: "GameLake es un sitio de juegos gratis en el navegador: clásicos de lógica, palabras y mesa rehechos para el teléfono, en ocho idiomas.",
     sections: [
       {
         heading: "Juegos gratis que se sienten como en casa en tu teléfono",
@@ -20,7 +20,7 @@ const es: LegalSet = {
         ],
       },
       {
-        heading: "Seis idiomas, no solo traducciones",
+        heading: "Ocho idiomas, no solo traducciones",
         body: [
           "GameLake está disponible en inglés, español, portugués, turco, francés y alemán. Los juegos de palabras usan listas de palabras y pistas reales escritas para cada idioma, así que un crucigrama en español es un crucigrama en español de verdad.",
         ],

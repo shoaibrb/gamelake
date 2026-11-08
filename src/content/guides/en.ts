@@ -262,7 +262,7 @@ const en: GuideSet = {
     },
     wordsearch: {
       intro:
-        "A free word search with themed puzzles in six languages. Find every hidden word in the letter grid, from relaxed 8×8 boards to tricky 12×12 grids where words run in every direction. Race a friend online, too: you both get the same puzzle and the first to find every word wins.",
+        "A free word search with themed puzzles in eight languages. Find every hidden word in the letter grid, from relaxed 8×8 boards to tricky 12×12 grids where words run in every direction. Race a friend online, too: you both get the same puzzle and the first to find every word wins.",
       howTo: [
         "Look at the word list and find each word hidden in the grid.",
         "Drag your finger or mouse across the word, or tap its first letter and then its last letter.",
@@ -419,7 +419,7 @@ const en: GuideSet = {
       ],
       faq: [
         ["How do you play a word connections game?", "Find four groups of four words that share something in common. Pick four words and submit; you can make four mistakes before the round ends."],
-        ["Is Word Groups like other word connection games?", "Yes. If you enjoy the New York Times' Connections, the idea will feel familiar. Word Groups has its own boards, written in six languages, a Teach me button, and races against a friend."],
+        ["Is Word Groups like other word connection games?", "Yes. If you enjoy the New York Times' Connections, the idea will feel familiar. Word Groups has its own boards, written in eight languages, a Teach me button, and races against a friend."],
         ["Is there a daily Word Groups puzzle?", "Yes. The Daily board is the same for everyone that day, and you can share your result as coloured squares without giving the answers away."],
         ["Is it free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
       ],

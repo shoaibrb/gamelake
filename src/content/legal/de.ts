@@ -4,7 +4,7 @@ const de: LegalSet = {
   updatedLabel: "Zuletzt aktualisiert",
   about: {
     title: "Über GameLake",
-    description: "GameLake ist eine kostenlose Browserspiele-Seite: klassische Denk-, Wort- und Brettspiele, neu gebaut fürs Handy, in sechs Sprachen.",
+    description: "GameLake ist eine kostenlose Browserspiele-Seite: klassische Denk-, Wort- und Brettspiele, neu gebaut fürs Handy, in acht Sprachen.",
     sections: [
       {
         heading: "Kostenlose Spiele, die sich auf deinem Handy zu Hause fühlen",
@@ -20,7 +20,7 @@ const de: LegalSet = {
         ],
       },
       {
-        heading: "Sechs Sprachen, nicht nur Übersetzungen",
+        heading: "Acht Sprachen, nicht nur Übersetzungen",
         body: [
           "GameLake gibt es auf Englisch, Spanisch, Portugiesisch, Türkisch, Französisch und Deutsch. Wortspiele verwenden echte Wortlisten und Hinweise, die für jede Sprache eigens geschrieben wurden. Ein spanisches Kreuzworträtsel ist also wirklich ein spanisches Kreuzworträtsel.",
         ],

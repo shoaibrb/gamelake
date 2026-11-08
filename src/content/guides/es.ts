@@ -262,7 +262,7 @@ const es: GuideSet = {
     },
     wordsearch: {
       intro:
-        "Sopa de letras gratis con temas distintos en seis idiomas. Encuentra todas las palabras escondidas en la cuadrícula, desde tableros tranquilos de 8×8 hasta sopas de 12×12 con palabras en todas las direcciones.",
+        "Sopa de letras gratis con temas distintos en ocho idiomas. Encuentra todas las palabras escondidas en la cuadrícula, desde tableros tranquilos de 8×8 hasta sopas de 12×12 con palabras en todas las direcciones.",
       howTo: [
         "Mira la lista de palabras y búscalas una a una en la cuadrícula.",
         "Desliza el dedo o el ratón sobre la palabra, o toca su primera letra y luego la última.",

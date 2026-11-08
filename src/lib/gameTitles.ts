@@ -102,7 +102,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Käsekästchen kostenlos spielen: Linien ziehen, Kästchen schließen und Hops auf leicht, mittel oder schwer schlagen, oder online mit 2 bis 4 Freunden.",
     },
     it: {
-      title: "Punti e quadrati online: gioca gratis con gli amici",
+      title: "Punti e quadrati online: gioca gratis",
       description: "Gioca a Punti e quadrati gratis: traccia linee, chiudi i quadrati e batti Hops la tartaruga, oppure gioca online con 2-4 amici. Senza download.",
     },
     pl: {
@@ -238,7 +238,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Schiffe versenken online mit Freunden: Link schicken, Boote verstecken, abwechselnd schießen. Oder gegen Hops. Kostenlos, ohne Anmeldung.",
     },
     it: {
-      title: "Battaglia navale: gioca online con gli amici, gratis",
+      title: "Battaglia navale: gioca online, gratis",
       description: "Gioca a Battaglia navale online con un amico: manda un link, nascondi le barche e spara a turno. Oppure sfida Hops. Gratis, senza account.",
     },
     pl: {
@@ -366,7 +366,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Ludo online mit 2 bis 4 Freunden: Link schicken, würfeln, als Erster ins Ziel. Oder gegen Hops und seine Teichfreunde. Kostenlos, ohne Anmeldung.",
     },
     it: {
-      title: "Non t’arrabbiare online: gioca gratis con gli amici",
+      title: "Non t’arrabbiare online: gioca gratis",
       description: "Gioca a Non t’arrabbiare online con 2-4 amici: manda un link, tira il dado e corri verso casa. Oppure sfida Hops. Gratis, senza account.",
     },
     pl: {
@@ -644,7 +644,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Belote kostenlos online spielen: mit Hops als Partner Trumpf nehmen, Belote und Rebelote ansagen, Capot holen. Leicht bis schwer, online mit Freunden.",
     },
     it: {
-      title: "Belote: gioca gratis online al gioco di carte francese",
+      title: "Belote: gioca gratis al gioco di carte",
       description: "Gioca a Belote gratis online: scegli l’atout con Hops come compagno, dichiara belote e rebelote ed evita il dedans. Da Facile a Difficile.",
     },
     pl: {
@@ -916,7 +916,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Klappenspiel kostenlos online: Würfle mit zwei Würfeln und klappe passende Zahlen zu. Allein, gegen Hops, mit Freunden oder online, plus Tagesspiel.",
     },
     it: {
-      title: "Chiudi la scatola: gioca gratis online al gioco di dadi",
+      title: "Chiudi la scatola: gioca gratis online",
       description: "Gioca a Chiudi la scatola gratis online: tira due dadi e abbassa le tessere che sommano al risultato. Da solo, contro Hops o online.",
     },
     pl: {
@@ -983,7 +983,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Truco kostenlos spielen: spanisches Blatt, Envido- und Truco-Ansagen, bluffe Hops in drei Stufen oder spiel online mit Freunden.",
     },
     it: {
-      title: "Truco: gioca gratis online al gioco di carte argentino",
+      title: "Truco: gioca gratis al gioco di carte",
       description: "Gioca a Truco gratis online: mazzo spagnolo, Envido e Truco, bluffa contro Hops su tre livelli o sfida un amico online. Senza scaricare nulla.",
     },
     pl: {
@@ -1052,7 +1052,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Cribbage kostenlos online: sechs Karten bis 121, Fünfzehner, Paare und Folgen zählt das Spiel für dich. Gegen Hops von leicht bis schwer oder mit Freunden.",
     },
     it: {
-      title: "Cribbage online gratis: gioca contro Hops o un amico",
+      title: "Cribbage online gratis: gioca con Hops",
       description: "Gioca a cribbage gratis online: sei carte fino a 121, con quindici, coppie e scale contati per te. Batti Hops da Facile a Difficile o sfida un amico.",
     },
     pl: {
@@ -1086,7 +1086,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Pinochle kostenlos spielen: reizen, Trumpf bestimmen, Meldungen zeigen und mit deinem Partner Punkte stechen. Leicht bis schwer und Online-Tische.",
     },
     it: {
-      title: "Pinochle online: gioca gratis a Pinochle in coppia",
+      title: "Pinochle online: gioca gratis in coppia",
       description: "Gioca a Pinochle gratis online: dichiara, scegli la briscola, mostra le combinazioni e prendi i punti col compagno. Da Facile a Difficile, online.",
     },
     pl: {

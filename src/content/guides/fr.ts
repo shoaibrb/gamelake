@@ -262,7 +262,7 @@ const fr: GuideSet = {
     },
     wordsearch: {
       intro:
-        "Des mots mêlés gratuits, avec des grilles à thème en six langues. Retrouvez tous les mots cachés dans la grille de lettres, des grilles tranquilles de 8×8 jusqu'aux grilles corsées de 12×12 où les mots partent dans tous les sens.",
+        "Des mots mêlés gratuits, avec des grilles à thème en huit langues. Retrouvez tous les mots cachés dans la grille de lettres, des grilles tranquilles de 8×8 jusqu'aux grilles corsées de 12×12 où les mots partent dans tous les sens.",
       howTo: [
         "Consultez la liste et retrouvez chaque mot caché dans la grille.",
         "Faites glisser le doigt ou la souris sur le mot, ou touchez sa première lettre puis sa dernière.",

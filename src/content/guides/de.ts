@@ -262,7 +262,7 @@ const de: GuideSet = {
     },
     wordsearch: {
       intro:
-        "Wortsuche kostenlos online, mit Rätseln zu verschiedenen Themen in sechs Sprachen. Finde alle versteckten Wörter im Buchstabensalat, von entspannten 8×8-Feldern bis zu kniffligen 12×12-Gittern, in denen die Wörter in alle Richtungen laufen.",
+        "Wortsuche kostenlos online, mit Rätseln zu verschiedenen Themen in acht Sprachen. Finde alle versteckten Wörter im Buchstabensalat, von entspannten 8×8-Feldern bis zu kniffligen 12×12-Gittern, in denen die Wörter in alle Richtungen laufen.",
       howTo: [
         "Schau dir die Wortliste an und such jedes Wort im Buchstabengitter.",
         "Zieh mit dem Finger oder der Maus über das Wort, oder tippe erst auf den ersten und dann auf den letzten Buchstaben.",

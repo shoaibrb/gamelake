@@ -359,7 +359,7 @@ const en: DevelopersStrings = {
   },
   contribute: {
     h2: "Contribute a game",
-    intro: "Made a browser game you're proud of? We'd love to see it. If it's a good fit, we publish it on GameLake in six languages with your name on it.",
+    intro: "Made a browser game you're proud of? We'd love to see it. If it's a good fit, we publish it on GameLake in eight languages with your name on it.",
     acceptH3: "What we accept",
     accept: [
       "HTML5 games that run in the browser, with no plugin or download.",
@@ -372,7 +372,7 @@ const en: DevelopersStrings = {
     getH3: "What you get",
     get: [
       "Credit and a link: your name (or studio) and a link to your site on the game's page and in our credits.",
-      "Players: your game in front of GameLake players in six languages, on phone and desktop.",
+      "Players: your game in front of GameLake players in eight languages, on phone and desktop.",
       "We don't pay for games and we don't charge you anything.",
     ],
     licenceH3: "The licence, in plain words",
@@ -452,7 +452,7 @@ const es: DevelopersStrings = {
   },
   contribute: {
     h2: "Envía un juego",
-    intro: "¿Has hecho un juego para navegador del que estás orgulloso? Nos encantaría verlo. Si encaja, lo publicamos en GameLake en seis idiomas con tu nombre.",
+    intro: "¿Has hecho un juego para navegador del que estás orgulloso? Nos encantaría verlo. Si encaja, lo publicamos en GameLake en ocho idiomas con tu nombre.",
     acceptH3: "Qué aceptamos",
     accept: [
       "Juegos HTML5 que funcionen en el navegador, sin plugins ni descargas.",
@@ -465,7 +465,7 @@ const es: DevelopersStrings = {
     getH3: "Qué consigues",
     get: [
       "Crédito y enlace: tu nombre (o estudio) y un enlace a tu web en la página del juego y en nuestros créditos.",
-      "Jugadores: tu juego ante los jugadores de GameLake en seis idiomas, en móvil y ordenador.",
+      "Jugadores: tu juego ante los jugadores de GameLake en ocho idiomas, en móvil y ordenador.",
       "No pagamos por los juegos y no te cobramos nada.",
     ],
     licenceH3: "La licencia, en palabras sencillas",
@@ -545,7 +545,7 @@ const pt: DevelopersStrings = {
   },
   contribute: {
     h2: "Envie um jogo",
-    intro: "Fez um jogo de navegador do qual se orgulha? Queremos ver. Se combinar com o site, publicamos no GameLake em seis idiomas com o seu nome.",
+    intro: "Fez um jogo de navegador do qual se orgulha? Queremos ver. Se combinar com o site, publicamos no GameLake em oito idiomas com o seu nome.",
     acceptH3: "O que aceitamos",
     accept: [
       "Jogos HTML5 que rodam no navegador, sem plugin nem download.",
@@ -558,7 +558,7 @@ const pt: DevelopersStrings = {
     getH3: "O que você ganha",
     get: [
       "Crédito e link: seu nome (ou estúdio) e um link para o seu site na página do jogo e nos nossos créditos.",
-      "Jogadores: seu jogo para os jogadores do GameLake em seis idiomas, no celular e no computador.",
+      "Jogadores: seu jogo para os jogadores do GameLake em oito idiomas, no celular e no computador.",
       "Não pagamos pelos jogos e não cobramos nada de você.",
     ],
     licenceH3: "A licença, em palavras simples",
@@ -638,7 +638,7 @@ const tr: DevelopersStrings = {
   },
   contribute: {
     h2: "Oyun gönder",
-    intro: "Gurur duyduğun bir tarayıcı oyunu mu yaptın? Görmek isteriz. Uygun olursa adınla birlikte GameLake'te altı dilde yayımlarız.",
+    intro: "Gurur duyduğun bir tarayıcı oyunu mu yaptın? Görmek isteriz. Uygun olursa adınla birlikte GameLake'te sekiz dilde yayımlarız.",
     acceptH3: "Neleri kabul ediyoruz",
     accept: [
       "Eklenti ya da indirme gerektirmeden tarayıcıda çalışan HTML5 oyunlar.",
@@ -651,7 +651,7 @@ const tr: DevelopersStrings = {
     getH3: "Ne kazanırsın",
     get: [
       "Kaynak ve bağlantı: oyun sayfasında ve emeği geçenler bölümümüzde adın (ya da stüdyon) ve sitenin bağlantısı.",
-      "Oyuncular: oyunun altı dilde, telefonda ve bilgisayarda GameLake oyuncularıyla buluşur.",
+      "Oyuncular: oyunun sekiz dilde, telefonda ve bilgisayarda GameLake oyuncularıyla buluşur.",
       "Oyunlar için ödeme yapmıyoruz, senden de hiçbir ücret almıyoruz.",
     ],
     licenceH3: "Lisans, sade bir dille",
@@ -731,7 +731,7 @@ const fr: DevelopersStrings = {
   },
   contribute: {
     h2: "Proposer un jeu",
-    intro: "Vous avez créé un jeu par navigateur dont vous êtes fier ? Nous aimerions le voir. S'il nous convient, nous le publions sur GameLake en six langues, avec votre nom.",
+    intro: "Vous avez créé un jeu par navigateur dont vous êtes fier ? Nous aimerions le voir. S'il nous convient, nous le publions sur GameLake en huit langues, avec votre nom.",
     acceptH3: "Ce que nous acceptons",
     accept: [
       "Des jeux HTML5 qui tournent dans le navigateur, sans plugin ni téléchargement.",
@@ -744,7 +744,7 @@ const fr: DevelopersStrings = {
     getH3: "Ce que vous y gagnez",
     get: [
       "Crédit et lien : votre nom (ou studio) et un lien vers votre site sur la page du jeu et dans nos crédits.",
-      "Des joueurs : votre jeu devant les joueurs de GameLake en six langues, sur mobile et ordinateur.",
+      "Des joueurs : votre jeu devant les joueurs de GameLake en huit langues, sur mobile et ordinateur.",
       "Nous ne payons pas les jeux et nous ne vous facturons rien.",
     ],
     licenceH3: "La licence, en clair",
@@ -824,7 +824,7 @@ const de: DevelopersStrings = {
   },
   contribute: {
     h2: "Spiel einreichen",
-    intro: "Du hast ein Browserspiel gemacht, auf das du stolz bist? Zeig es uns. Wenn es passt, veröffentlichen wir es auf GameLake in sechs Sprachen, mit deinem Namen.",
+    intro: "Du hast ein Browserspiel gemacht, auf das du stolz bist? Zeig es uns. Wenn es passt, veröffentlichen wir es auf GameLake in acht Sprachen, mit deinem Namen.",
     acceptH3: "Was wir annehmen",
     accept: [
       "HTML5-Spiele, die im Browser laufen, ohne Plugin oder Download.",
@@ -837,7 +837,7 @@ const de: DevelopersStrings = {
     getH3: "Was du bekommst",
     get: [
       "Nennung und Link: dein Name (oder Studio) und ein Link zu deiner Website auf der Spielseite und in unseren Credits.",
-      "Spieler: dein Spiel vor GameLake-Spielern in sechs Sprachen, auf Handy und Desktop.",
+      "Spieler: dein Spiel vor GameLake-Spielern in acht Sprachen, auf Handy und Desktop.",
       "Wir bezahlen keine Spiele, und wir verlangen auch nichts von dir.",
     ],
     licenceH3: "Die Lizenz in einfachen Worten",
@@ -917,7 +917,7 @@ const pl: DevelopersStrings = {
   },
   contribute: {
     h2: "Wyślij swoją grę",
-    intro: "Zrobiłeś grę przeglądarkową, z której jesteś dumny? Chętnie ją zobaczymy. Jeśli do nas pasuje, opublikujemy ją na GameLake w sześciu językach, z twoim nazwiskiem.",
+    intro: "Zrobiłeś grę przeglądarkową, z której jesteś dumny? Chętnie ją zobaczymy. Jeśli do nas pasuje, opublikujemy ją na GameLake w ośmiu językach, z twoim nazwiskiem.",
     acceptH3: "Co przyjmujemy",
     accept: [
       "Gry HTML5 działające w przeglądarce, bez wtyczek i pobierania.",
@@ -930,7 +930,7 @@ const pl: DevelopersStrings = {
     getH3: "Co zyskujesz",
     get: [
       "Autorstwo i link: twoje imię (lub nazwa studia) oraz link do twojej strony na stronie gry i w naszych podziękowaniach.",
-      "Graczy: twoja gra trafi do graczy GameLake w sześciu językach, na telefonach i komputerach.",
+      "Graczy: twoja gra trafi do graczy GameLake w ośmiu językach, na telefonach i komputerach.",
       "Nie płacimy za gry, ale też nie pobieramy od ciebie żadnych opłat.",
     ],
     licenceH3: "Licencja prostymi słowami",
@@ -976,8 +976,8 @@ const pl: DevelopersStrings = {
 };
 
 const it: DevelopersStrings = {
-  metaTitle: "Per sviluppatori: incorpora giochi gratis o proponi il tuo | GameLake",
-  metaDescription: "Incorpora gratis qualsiasi gioco di GameLake nel tuo sito con una sola riga di codice, oppure proponi il tuo gioco HTML5 per farlo pubblicare su GameLake con crediti e link.",
+  metaTitle: "Per sviluppatori: incorpora giochi gratis | GameLake",
+  metaDescription: "Incorpora gratis qualsiasi gioco di GameLake nel tuo sito con una riga di codice, o proponi il tuo gioco HTML5 per pubblicarlo con crediti e link.",
   h1: "Per sviluppatori",
   lead: "Metti i nostri giochi sul tuo sito gratis, oppure mandaci un gioco che hai creato tu. In entrambi i casi bastano un paio di minuti.",
   jumpEmbed: "Incorpora i nostri giochi",
@@ -1010,7 +1010,7 @@ const it: DevelopersStrings = {
   },
   contribute: {
     h2: "Proponi un gioco",
-    intro: "Hai creato un gioco per browser di cui vai fiero? Ci piacerebbe vederlo. Se è adatto, lo pubblichiamo su GameLake in sei lingue con il tuo nome.",
+    intro: "Hai creato un gioco per browser di cui vai fiero? Ci piacerebbe vederlo. Se è adatto, lo pubblichiamo su GameLake in otto lingue con il tuo nome.",
     acceptH3: "Cosa accettiamo",
     accept: [
       "Giochi HTML5 che girano nel browser, senza plugin né download.",
@@ -1023,7 +1023,7 @@ const it: DevelopersStrings = {
     getH3: "Cosa ottieni",
     get: [
       "Crediti e link: il tuo nome (o studio) e un link al tuo sito nella pagina del gioco e nei nostri crediti.",
-      "Giocatori: il tuo gioco davanti ai giocatori di GameLake in sei lingue, su telefono e computer.",
+      "Giocatori: il tuo gioco davanti ai giocatori di GameLake in otto lingue, su telefono e computer.",
       "Non paghiamo i giochi e non ti chiediamo nulla.",
     ],
     licenceH3: "La licenza, in parole semplici",

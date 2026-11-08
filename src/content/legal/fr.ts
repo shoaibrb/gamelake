@@ -4,7 +4,7 @@ const fr: LegalSet = {
   updatedLabel: "Dernière mise à jour",
   about: {
     title: "À propos de GameLake",
-    description: "GameLake est un site de jeux gratuits sur navigateur : des classiques de réflexion, de mots et de société repensés pour le mobile, en six langues.",
+    description: "GameLake est un site de jeux gratuits sur navigateur : des classiques de réflexion, de mots et de société repensés pour le mobile, en huit langues.",
     sections: [
       {
         heading: "Des jeux gratuits faits pour votre téléphone",
@@ -20,7 +20,7 @@ const fr: LegalSet = {
         ],
       },
       {
-        heading: "Six langues, pas seulement des traductions",
+        heading: "Huit langues, pas seulement des traductions",
         body: [
           "GameLake est disponible en anglais, espagnol, portugais, turc, français et allemand. Les jeux de mots utilisent de vraies listes de mots et des définitions écrites pour chaque langue : des mots croisés en français sont de vrais mots croisés en français.",
         ],

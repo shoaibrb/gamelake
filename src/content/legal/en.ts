@@ -4,7 +4,7 @@ const en: LegalSet = {
   updatedLabel: "Last updated",
   about: {
     title: "About GameLake",
-    description: "GameLake is a free browser games site: classic puzzle, word and board games rebuilt for phones, in six languages.",
+    description: "GameLake is a free browser games site: classic puzzle, word and board games rebuilt for phones, in eight languages.",
     sections: [
       {
         heading: "Free games that feel at home on your phone",
@@ -20,7 +20,7 @@ const en: LegalSet = {
         ],
       },
       {
-        heading: "Six languages, not just translations",
+        heading: "Eight languages, not just translations",
         body: [
           "GameLake is available in English, Spanish, Portuguese, Turkish, French and German. Word games use real word lists and clues written for each language, so a Spanish crossword is a Spanish crossword.",
         ],

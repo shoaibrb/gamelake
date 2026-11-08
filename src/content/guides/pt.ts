@@ -262,7 +262,7 @@ const pt: GuideSet = {
     },
     wordsearch: {
       intro:
-        "Caça-palavras grátis com temas variados em seis idiomas. Encontre todas as palavras escondidas na grade de letras, desde tabuleiros tranquilos de 8×8 até grades de 12×12 com palavras em todas as direções.",
+        "Caça-palavras grátis com temas variados em oito idiomas. Encontre todas as palavras escondidas na grade de letras, desde tabuleiros tranquilos de 8×8 até grades de 12×12 com palavras em todas as direções.",
       howTo: [
         "Olhe a lista de palavras e encontre cada uma delas escondida na grade.",
         "Arraste o dedo ou o mouse por cima da palavra, ou toque na primeira letra e depois na última.",

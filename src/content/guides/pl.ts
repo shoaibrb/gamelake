@@ -262,7 +262,7 @@ const pl: GuideSet = {
     },
     wordsearch: {
       intro:
-        "Zagraj w wykreślankę online za darmo: tematyczne łamigłówki w sześciu językach. Znajdź wszystkie ukryte słowa w siatce liter, od spokojnych plansz 8×8 po podchwytliwe siatki 12×12, gdzie słowa biegną w każdą stronę. Możesz też ścigać się ze znajomym online: oboje dostajecie tę samą łamigłówkę, a wygrywa ten, kto pierwszy znajdzie wszystkie słowa.",
+        "Zagraj w wykreślankę online za darmo: tematyczne łamigłówki w ośmiu językach. Znajdź wszystkie ukryte słowa w siatce liter, od spokojnych plansz 8×8 po podchwytliwe siatki 12×12, gdzie słowa biegną w każdą stronę. Możesz też ścigać się ze znajomym online: oboje dostajecie tę samą łamigłówkę, a wygrywa ten, kto pierwszy znajdzie wszystkie słowa.",
       howTo: [
         "Spójrz na listę słów i znajdź każde z nich w siatce.",
         "Przeciągnij palcem lub myszką po słowie albo stuknij jego pierwszą, a potem ostatnią literę.",
@@ -419,7 +419,7 @@ const pl: GuideSet = {
       ],
       faq: [
         ["Jak grać w grę w łączenie słów?", "Znajdź cztery grupy po cztery słowa, które mają coś wspólnego. Wybierz cztery słowa i zatwierdź. Możesz pomylić się cztery razy, zanim runda się skończy."],
-        ["Czy Grupy słów są podobne do innych gier w łączenie słów?", "Tak. Jeśli lubisz Connections z New York Timesa, pomysł będzie ci znajomy. Grupy słów mają własne plansze napisane w sześciu językach, przycisk Naucz mnie i wyścigi ze znajomym."],
+        ["Czy Grupy słów są podobne do innych gier w łączenie słów?", "Tak. Jeśli lubisz Connections z New York Timesa, pomysł będzie ci znajomy. Grupy słów mają własne plansze napisane w ośmiu językach, przycisk Naucz mnie i wyścigi ze znajomym."],
         ["Czy jest codzienna łamigłówka w Grupach słów?", "Tak. Codzienna plansza jest taka sama dla wszystkich tego dnia, a swój wynik możesz udostępnić jako kolorowe kwadraty, bez zdradzania odpowiedzi."],
         ["Czy gra jest darmowa?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
       ],
