@@ -1110,6 +1110,176 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Graj w Pinochle online za darmo: licytuj, wybierz atu, pokaż meldunki i zbieraj punkty z partnerem. Klasyczne zasady z jedną talią, poziomy od łatwego do trudnego i stoły online.",
     },
   },
+  briscola: {
+    en: {
+      title: "Briscola Online: Play the Italian Card Game Free",
+      description: "Play Briscola free online: win tricks with trumps, grab the Aces and Threes and reach 61 points. 2 players or 2v2 partners, Easy to Hard, online tables.",
+    },
+    es: {
+      title: "Briscola y Brisca online: juega gratis",
+      description: "Juega gratis a la Briscola italiana, prima de la brisca española: gana bazas con triunfos y consigue 61 puntos. 1 contra 1 o por parejas, mesas online.",
+    },
+    pt: {
+      title: "Briscola (Bisca) online: jogue grátis",
+      description: "Jogue Briscola grátis, a bisca italiana: ganhe vazas com trunfos, leve Ases e Ternos e chegue a 61 pontos. 1 contra 1 ou em duplas, mesas online.",
+    },
+    tr: {
+      title: "Briscola online: ücretsiz İtalyan kart oyunu",
+      description: "Briscola'yı ücretsiz oyna: kozla el kazan, As ve Üçlüleri topla, 61 puana ulaş. Tek kişilik ya da ikili takım, kolaydan zora, online masalar.",
+    },
+    fr: {
+      title: "Briscola en ligne : jouer gratuitement",
+      description: "Jouez gratuitement à la Briscola en ligne : gagnez des plis avec l'atout, ramassez les As et les Trois et atteignez 61 points. À 2 ou en équipes.",
+    },
+    de: {
+      title: "Briscola online: kostenlos spielen",
+      description: "Briscola kostenlos online spielen: Stiche mit Trumpf gewinnen, Asse und Dreier sammeln und 61 Punkte erreichen. Zu zweit oder im Team, Online-Tische.",
+    },
+    it: {
+      title: "Briscola online: gioca gratis a briscola",
+      description: "Gioca gratis a briscola online: vinci le mani con la briscola, prendi Assi e Tre e arriva a 61 punti. In 2 o a coppie, tavoli online.",
+    },
+    pl: {
+      title: "Briscola online: graj za darmo",
+      description: "Graj w Briscolę online za darmo: wygrywaj lewy atutem, zbieraj Asy i Trójki i zdobądź 61 punktów. Solo lub w parach, poziomy od łatwego do trudnego.",
+    },
+  },
+  scopa: {
+    en: {
+      title: "Scopa Online: Play the Italian Card Game Free",
+      description: "Play Scopa free online: capture table cards that match or add up, sweep the table for bonus points and race to 11. 2 players or 2v2, online tables.",
+    },
+    es: {
+      title: "Escoba (Scopa) online: juega gratis",
+      description: "Juega gratis a la Scopa italiana, parecida a la escoba española: captura cartas que suman, haz escoba y llega a 11 puntos. 1 contra 1 o parejas, online.",
+    },
+    pt: {
+      title: "Scopa online: jogue grátis o jogo italiano",
+      description: "Jogue Scopa grátis: capture cartas iguais ou que somem, faça a vassoura e chegue a 11 pontos. 1 contra 1 ou em duplas, do fácil ao difícil e mesas online.",
+    },
+    tr: {
+      title: "Scopa online: ücretsiz İtalyan kart oyunu",
+      description: "Scopa'yı ücretsiz oyna: eşleşen ya da toplamı tutan kartları al, masayı süpür ve 11 puana ulaş. Tek kişilik ya da ikili takım, online masalar.",
+    },
+    fr: {
+      title: "Scopa en ligne : jouer gratuitement",
+      description: "Jouez gratuitement à la Scopa en ligne : capturez les cartes égales ou dont la somme convient, balayez la table et atteignez 11 points. À 2 ou en équipes.",
+    },
+    de: {
+      title: "Scopa online: kostenlos spielen",
+      description: "Scopa kostenlos online spielen: nimm gleiche oder passend addierte Karten, fege den Tisch leer und erreiche 11 Punkte. Zu zweit oder im Team, online.",
+    },
+    it: {
+      title: "Scopa online: gioca gratis a scopa",
+      description: "Gioca gratis a scopa online: prendi le carte uguali o che sommano, fai scopa e arriva a 11 punti. Settebello e primiera, in 2 o a coppie, tavoli online.",
+    },
+    pl: {
+      title: "Scopa online: graj za darmo",
+      description: "Graj w Scopę online za darmo: zbieraj karty o tej samej wartości lub w sumie, zamiataj stół i zdobądź 11 punktów. Solo lub w parach, stoły online.",
+    },
+  },
+  burraco: {
+    en: {
+      title: "Burraco Online: Free Italian Rummy Game",
+      description: "Play Burraco free online: meld sets and runs, build a burraco of seven cards and take the pot. Italian rummy for 2 players or partners, Easy to Hard.",
+    },
+    es: {
+      title: "Burraco online gratis: rummy italiano",
+      description: "Juega gratis al Burraco online: baja tríos y escaleras, forma un burraco de siete cartas y coge el pozo. 2 jugadores o por parejas, de fácil a difícil.",
+    },
+    pt: {
+      title: "Buraco online grátis: jogue com Hops",
+      description: "Jogue Buraco grátis online: baixe trincas e sequências, forme uma canastra de sete cartas e pegue o morto. Em duplas ou 1 contra 1, do fácil ao difícil.",
+    },
+    tr: {
+      title: "Burraco online: ücretsiz İtalyan remi oyunu",
+      description: "Burraco'yu ücretsiz oyna: set ve seri aç, yedi kartlık burraco yap, havuzu al. İki kişilik ya da ortaklı, kolaydan zora, online masalar.",
+    },
+    fr: {
+      title: "Burraco en ligne : jouer gratuitement",
+      description: "Jouez gratuitement au Burraco en ligne : posez des brelans et des suites, formez un burraco de sept cartes et prenez le talon. À 2 ou en équipes.",
+    },
+    de: {
+      title: "Burraco online: kostenlos spielen",
+      description: "Burraco kostenlos online spielen: Sätze und Folgen auslegen, einen Burraco aus sieben Karten bilden und den Pot nehmen. Zu zweit oder im Team.",
+    },
+    it: {
+      title: "Burraco online: gioca gratis a burraco",
+      description: "Gioca gratis a burraco online: cala tris e scale, forma un burraco di sette carte e prendi il pozzetto. In 2 o in coppia, da Facile a Difficile, online.",
+    },
+    pl: {
+      title: "Burraco online: graj za darmo",
+      description: "Graj w Burraco online za darmo: wykładaj zestawy i sekwencje, zbuduj burraco z siedmiu kart i weź stos. Solo lub w parach, stoły online.",
+    },
+  },
+  scala40: {
+    en: {
+      title: "Scala 40 Online: Free Italian Rummy",
+      description: "Play Scala 40 free online: open with 40 points, meld sets and runs, use the jokers and go out first. Italian rummy, Easy to Hard, with online tables.",
+    },
+    es: {
+      title: "Scala 40 online gratis: rummy italiano",
+      description: "Juega gratis a Scala 40 online: abre con 40 puntos, baja tríos y escaleras, usa los comodines y sé el primero en cerrar. De fácil a difícil, mesas online.",
+    },
+    pt: {
+      title: "Scala 40 online grátis: rummy italiano",
+      description: "Jogue Scala 40 grátis online: abra com 40 pontos, baixe trincas e sequências, use os coringas e saia primeiro. Do fácil ao difícil e mesas online.",
+    },
+    tr: {
+      title: "Scala 40 online: ücretsiz İtalyan remi",
+      description: "Scala 40'ı ücretsiz oyna: 40 puanla aç, set ve seri indir, jokerleri kullan ve eli ilk bitiren ol. Kolaydan zora, online masalar.",
+    },
+    fr: {
+      title: "Scala 40 en ligne : rami italien gratuit",
+      description: "Jouez gratuitement à la Scala 40 en ligne : ouvrez avec 40 points, posez brelans et suites, utilisez les jokers et sortez le premier. Tables en ligne.",
+    },
+    de: {
+      title: "Scala 40 online: kostenlos spielen",
+      description: "Scala 40 kostenlos online spielen: mit 40 Punkten auslegen, Sätze und Folgen ablegen, Joker nutzen und als Erster aussteigen. Online-Tische.",
+    },
+    it: {
+      title: "Scala 40 online: gioca gratis a scala 40",
+      description: "Gioca gratis a scala 40 online: apri con 40 punti, cala tris e scale, usa i jolly e chiudi per primo. Da Facile a Difficile, con tavoli online.",
+    },
+    pl: {
+      title: "Scala 40 online: graj za darmo",
+      description: "Graj w Scala 40 online za darmo: wyłóż 40 punktów, układaj zestawy i sekwencje, używaj jokerów i skończ pierwszy. Stoły online.",
+    },
+  },
+  machiavelli: {
+    en: {
+      title: "Machiavelli Online: Free Card Game",
+      description: "Play Machiavelli free online: rearrange every set and run on the table, add your cards and be first to empty your hand. Easy to Hard, with online tables.",
+    },
+    es: {
+      title: "Machiavelli online: juego de cartas gratis",
+      description: "Juega gratis a Machiavelli online: reorganiza todos los tríos y escaleras de la mesa, añade tus cartas y sé el primero en quedarte sin ellas.",
+    },
+    pt: {
+      title: "Machiavelli online: jogo de cartas grátis",
+      description: "Jogue Machiavelli grátis online: reorganize todas as trincas e sequências da mesa, junte suas cartas e seja o primeiro a ficar sem elas.",
+    },
+    tr: {
+      title: "Machiavelli online: ücretsiz kart oyunu",
+      description: "Machiavelli'yi ücretsiz oyna: masadaki tüm set ve serileri yeniden düzenle, kartlarını ekle ve elini ilk bitiren ol. Kolaydan zora.",
+    },
+    fr: {
+      title: "Machiavelli en ligne : jeu de cartes gratuit",
+      description: "Jouez gratuitement au Machiavelli en ligne : réorganisez tous les brelans et suites de la table, ajoutez vos cartes et videz votre main en premier.",
+    },
+    de: {
+      title: "Machiavelli online: kostenlos spielen",
+      description: "Machiavelli kostenlos online spielen: ordne alle Sätze und Folgen auf dem Tisch neu, lege deine Karten an und werde sie als Erster los.",
+    },
+    it: {
+      title: "Machiavelli online: gioca gratis a carte",
+      description: "Gioca gratis a Machiavelli online: riordina tutte le combinazioni sul tavolo, aggiungi le tue carte e liberati per primo della mano. Tavoli online.",
+    },
+    pl: {
+      title: "Machiavelli online: graj za darmo",
+      description: "Graj w Machiavelli online za darmo: przestawiaj wszystkie zestawy i sekwencje na stole, dokładaj karty i pozbądź się ich pierwszy.",
+    },
+  },
 };
 
 export function gameSeoFor(id: string, locale: Locale) {
