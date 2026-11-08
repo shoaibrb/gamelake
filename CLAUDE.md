@@ -77,6 +77,13 @@ pads sit under it (`.pads` in `pinball.module.css`, `onDown(e, side)`), so thumb
 move into the bar as icon buttons (`.fsBtns`), the stats tighten and the score shortens (`shortScore`: 123K, 1.2M) so a long
 score never pushes the buttons. Reuse this pattern for the other action games.
 
+## Bubble Shooter levels
+Endless generated levels per difficulty (`src/games/bubbleshooter/engine.ts`: `newGame(mode, n)` seeds from mode + n, so level n is
+the same for everyone; shapes, goals clear/turtles/drop/score, specials bomb/rainbow/star/ice/chain, boss every 10th). Boosters
+(fire/bomb/rainbow/aim) are earned, never bought (`gl-bubble-boosters`); progress in `gl-bubble-level-<mode>`, stars in
+`gl-bubble-stars-<mode>`. Shot counts are tuned with a bot that plays with Teach me's brain (target: Easy ~all wins, Medium ~95%,
+Hard ~80% for the bot); re-run it after changing the generator. Look "Soft Midnight" in `draw.ts`, own music in `audio.ts`.
+
 ## Air Hockey online
 Real-time (`src/games/airhockey/live.ts`, plugin `tables/src/plugins/airhockey.ts`): each player's browser runs the puck while it is
 on their half and reports it; the other screen glides it from the last report (`predict`, spin-aware). The table only accepts a report

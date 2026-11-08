@@ -7,18 +7,31 @@ const article: TranslatedArticle = {
   title: "Jak grać w kulki (Bubble Shooter): zasady i wskazówki",
   seoTitle: "Jak grać w kulki: zasady Bubble Shooter | GameLake",
   description:
-    "Zasady kulek (Bubble Shooter) dla początkujących: celowanie i odbicia od ścian, trzy takie same kulki, spadające kulki, punkty i poziomy.",
+    "Zasady kulek (Bubble Shooter) dla początkujących: celowanie, trzy w kolorze, spadające kulki i kieszenie, cele, specjalne kulki, wzmocnienia.",
   published: "2026-11-08",
   updated: "2026-11-08",
   answer:
-    "W kulkach celujesz wyrzutnią na dole ekranu i strzelasz kolorowymi kulkami w górę, w pole gry. Kulka przykleja się tam, gdzie się zatrzyma, a gdy połączy się z **co najmniej dwiema kulkami tego samego koloru**, cała grupa pęka. Kulki, które zawisną bez podparcia, spadają i dają dodatkowe punkty. Co kilka strzałów **sufit opada o jeden rząd**: musisz oczyścić całe pole, zanim jakakolwiek kulka przekroczy linię na dole.",
+    "W kulkach celujesz wyrzutnią na dole ekranu i strzelasz kolorowymi kulkami w górę, w pole gry. Kulka przykleja się tam, gdzie się zatrzyma, a gdy połączy się w grupę **co najmniej trzech kulek tego samego koloru**, cała grupa pęka. Kulki, które zostaną bez podparcia, **spadają** do kieszeni z punktami i dają dodatkowe punkty. Każdy poziom daje ci **ograniczoną liczbę strzałów** i **cel**: oczyść planszę, uwolnij uwięzione małe żółwie, zrzuć określoną liczbę kulek albo zdobądź wynik.",
   sections: [
     {
       heading: "Cel gry",
       blocks: [
         {
           type: "p",
-          text: "Z góry ekranu zwisa pole kulek. Twoje zadanie to usunąć je wszystkie. Wygrywasz, gdy pęknie lub spadnie ostatnia kulka, a przegrywasz, gdy jakakolwiek kulka znajdzie się poniżej przerywanej linii przy wyrzutni. Pomysł wywodzi się z automatu Puzzle Bobble z 1994 roku, a od tamtej pory powstały niezliczone wersje. Ten poradnik opisuje zasady [kulek na GameLake](/pl/gry/kulki/), które trzymają się klasycznego schematu.",
+          text: "U góry ekranu wisi pole pełne kulek, a każdy poziom mówi ci, co masz z nim zrobić. Pomysł pochodzi z automatu Puzzle Bobble z 1994 roku i od tamtej pory powstały niezliczone wersje. Ten poradnik wyjaśnia zasady [kulek na GameLake](/pl/gry/kulki/), w które grasz na spokojnej, granatowej nocnej planszy z niekończącymi się poziomami. Cel i liczba pozostałych strzałów są widoczne u góry:",
+        },
+        {
+          type: "ul",
+          items: [
+            "**Oczyść planszę:** rozbij albo zrzuć wszystkie kulki.",
+            "**Uwolnij żółwie:** małe żółwie są uwięzione w kulkach. Strąć każdego, odcinając to, na czym wisi.",
+            "**Zrzuć kulki:** strąć określoną liczbę kulek.",
+            "**Zdobądź wynik:** dojdź do podanej liczby punktów, zanim skończą ci się strzały.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Oczyszczenie całej planszy zawsze daje wygraną, niezależnie od celu. Przegrywasz poziom, jeśli wcześniej skończą ci się strzały albo jeśli kulka znajdzie się poniżej linii przy wyrzutni. Strzały, które zostaną ci po wygranej, dają premię.",
         },
       ],
     },
@@ -28,24 +41,24 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Celuj**, przeciągając palec (lub mysz) w dowolnym miejscu nad wyrzutnią. Kropkowana linia pokazuje tor kulki.",
-            "**Strzelaj**, puszczając palec. Na komputerze możesz też celować strzałkami i strzelać spacją.",
-            "**Odbijaj** kulki od bocznych ścian, żeby trafić w miejsca, do których nie da się dotrzeć prosto. Linia celowania pokazuje pierwsze odbicie.",
-            "Kulka leci, aż dotknie innej kulki lub sufitu, a potem przykleja się w najbliższej wolnej przestrzeni.",
+            "**Celujesz**, przeciągając palcem w dowolnym miejscu nad wyrzutnią. Kropkowana linia pokazuje, którędy poleci kulka.",
+            "**Strzelasz**, puszczając. Na ekranie dotykowym możesz też przesuwać palec w bok po pasku na samym dole i puścić go tam, więc kciuk nigdy nie zasłania linii celowania. Na komputerze celujesz strzałkami, a strzelasz spacją.",
+            "**Odbijaj** strzały od bocznych ścian, żeby trafić kulki, do których nie dosięgniesz na wprost. Linia celowania pokazuje odbicie.",
+            "Kulka leci, aż dotknie innej kulki albo sufitu, a potem przykleja się w najbliższej wolnej luce.",
           ],
         },
         {
           type: "p",
-          text: "Pole jest ułożone jak plaster miodu: rzędy po 9 kulek przeplatają się z rzędami po 8, przesuniętymi o pół kulki w prawo, więc każda kulka może stykać się z maksymalnie sześcioma innymi.",
+          text: "Pole jest ułożone jak plaster miodu: rzędy po 9 kulek przeplatają się z rzędami po 8, przesuniętymi o pół kulki w prawo, więc każda kulka może dotykać nawet sześciu innych.",
         },
       ],
     },
     {
-      heading: "Trzy takie same: jak pękają kulki",
+      heading: "Trzy w kolorze: kiedy kulki pękają",
       blocks: [
         {
           type: "p",
-          text: "Gdy twoja kulka zatrzyma się przy kulkach **tego samego koloru**, policz całą połączoną grupę razem z nową kulką. Jeśli są co najmniej trzy, grupa pęka. Dwie to za mało: kulka po prostu zostaje na miejscu, ale może się przydać jako początek przyszłej trójki.",
+          text: "Gdy twoja kulka zatrzyma się obok innych w **tym samym kolorze**, policz całą połączoną grupę razem z nową kulką. Jeśli są co najmniej trzy, grupa pęka. Dwie to za mało: kulka po prostu zostaje na miejscu, co i tak może się przydać jako początek przyszłej trójki.",
         },
         {
           type: "diagram",
@@ -58,22 +71,22 @@ const article: TranslatedArticle = {
             pop: ["1,3", "2,3", "2,4"],
             depth: 9,
           },
-          alt: "Pole kolorowych kulek. Wyrzutnia trzyma niebieską kulkę-kroplę, wycelowaną w lukę obok dwóch niebieskich kulek. Nowa kulka i dwie niebieskie, z którymi się styka, są obwiedzione limonkową ramką.",
+          alt: "Pole z kolorowymi kulkami. W wyrzutni jest niebieska kulka z kroplą, wycelowana w lukę obok dwóch niebieskich kulek. Nowa kulka i dwie niebieskie, których dotyka, są otoczone limonkową obwódką.",
           caption:
-            "Niebieska kulka ląduje obok dwóch niebieskich. Powstaje grupa trzech, więc wszystkie trzy pękają.",
+            "Niebieska kulka ląduje obok dwóch niebieskich. Tworzą grupę trzech, więc pękają wszystkie trzy.",
         },
         {
           type: "p",
-          text: "Na GameLake każdy kolor ma też własny symbol: różowe serce, żółta gwiazdka, zielony listek, niebieska kropla, fioletowy księżyc i pomarańczowy kwiat, więc możesz dopasowywać kulki po kształcie, a nie tylko po kolorze.",
+          text: "Na GameLake kulki delikatnie świecą na nocnej planszy, a każdy kolor ma swój symbol: różowe serce, miodową gwiazdkę, limonkowy liść, błękitną kroplę, liliowy księżyc i brzoskwiniowy kwiatek. Możesz więc dopasowywać kulki zarówno po kolorze, jak i po kształcie.",
         },
       ],
     },
     {
-      heading: "Spadające kulki",
+      heading: "Spadające kulki i kieszenie z punktami",
       blocks: [
         {
           type: "p",
-          text: "Po pęknięciu grupy wszystkie kulki, które nie są już połączone z sufitem (przez łańcuch innych kulek), odpadają z pola. Ich kolor nie ma znaczenia. Spadające kulki dają podwójne punkty i dzięki nim duże plansze znikają błyskawicznie.",
+          text: "Po rozbiciu grupy wszystkie kulki, które nie są już połączone z sufitem przez łańcuch innych kulek, spadają z pola. Ich kolor nie ma znaczenia. Spadające kulki są warte więcej niż rozbite i to dzięki nim szybko czyścisz duże poziomy.",
         },
         {
           type: "diagram",
@@ -93,131 +106,181 @@ const article: TranslatedArticle = {
             fall: ["1,3", "2,3", "2,4", "3,2", "3,3", "4,2", "4,3"],
             depth: 9,
           },
-          alt: "Pole, w którym siedem kulek zwisa z dwóch niebieskich kulek przy suficie. Strzał dopełnia niebieską grupę trzech, obwiedzioną limonkową ramką, a siedem zwisających kulek ma pomarańczowe przerywane obramowanie.",
+          alt: "Pole, na którym grono siedmiu kulek wisi na dwóch niebieskich kulkach u góry. Strzał domyka niebieską trójkę z limonkową obwódką, a siedem kulek wiszących pod spodem ma przerywaną pomarańczową obwódkę.",
           caption:
-            "Pęknięcie trzech niebieskich (limonkowa ramka) odcina siedem kulek pod nimi (pomarańczowa przerywana ramka). Na GameLake ten strzał daje 240 punktów przed mnożnikiem poziomu trudności.",
+            "Rozbicie trzech niebieskich (limonka) odcina siedem kulek pod nimi (przerywany pomarańcz). Każda z nich daje punkty i wpada do kieszeni, która dokłada kolejne.",
+        },
+        {
+          type: "p",
+          text: "Spadające kulki wpadają do **pięciu kieszeni z punktami** na dole, wartych od lewej do prawej **100, 250, 500, 250 i 100** punktów. Kulka spada mniej więcej pod miejscem, w którym wisiała, czasem po lekkim odbiciu, więc grona zrzucane nad środkiem zwykle dają najwięcej.",
         },
       ],
     },
     {
-      heading: "Sufit i linia",
+      heading: "Strzały, sufit i linia",
       blocks: [
         {
           type: "p",
-          text: "Każdy strzał przybliża do następnego **opadnięcia sufitu**: gdy licznik dojdzie do zera, całe pole obniża się o jeden rząd. Kropki pod wyrzutnią pokazują, ile strzałów zostało, a liczy się **każdy** strzał, także ten, po którym coś pęka.",
+          text: "Każdy poziom ma stałą liczbę **strzałów**, widoczną w prawym górnym rogu. Liczy się każdy, także ten, który coś rozbija, więc graj pod cel, zamiast strzelać w to, co najłatwiejsze.",
         },
         {
           type: "p",
-          text: "Jeśli jakakolwiek kulka znajdzie się poniżej przerywanej linii, gra kończy się porażką. Dlatego patrz na **najniższe** kulki, a nie na średnią wysokość pola: pojedyncza kolumna zwisająca na środku dojdzie do linii pierwsza.",
+          text: "Na dalszych poziomach **sufit opada**: co kilka strzałów całe pole przesuwa się o rząd w dół. Na łatwym zaczyna się to od poziomu 20, na średnim od poziomu 8, a na trudnym od pierwszego poziomu. Jeśli kulka znajdzie się poniżej linii, przegrywasz poziom. Pilnuj więc **najniższych** kulek, a nie średniej wysokości pola: pojedynczy sznur zwisający pośrodku pierwszy dotrze do linii.",
         },
       ],
     },
     {
-      heading: "Zamiana i kolejna kulka",
+      heading: "Zamiana i następna kulka",
       blocks: [
         {
           type: "p",
-          text: "Obok wyrzutni zawsze widzisz **następną** kulkę. Stuknij wyrzutnię (albo naciśnij przycisk zamiany, albo S na klawiaturze), żeby je zamienić. Zamiana jest darmowa i możesz robić ją tyle razy, ile chcesz, zanim strzelisz.",
+          text: "**Następną** kulkę zawsze widzisz obok wyrzutni. Dotknij wyrzutni (albo wciśnij S na klawiaturze), żeby je zamienić. Zamiana nic nie kosztuje i możesz jej używać przed strzałem, ile razy chcesz.",
         },
         {
           type: "p",
-          text: "Wyrzutnia ładuje tylko kolory, które **nadal są na polu**. Gdy usuniesz ostatnią kulkę jakiegoś koloru, ten kolor przestaje się pojawiać, więc końcówka planszy robi się łatwiejsza.",
+          text: "Wyrzutnia ładuje tylko kolory, które **są jeszcze na polu**. Gdy usuniesz ostatnią kulkę danego koloru, ten kolor przestaje się pojawiać, więc końcówka poziomu robi się łatwiejsza, w miarę jak kolory znikają.",
         },
       ],
     },
     {
-      heading: "Poziomy trudności i łamigłówka dnia",
+      heading: "Specjalne kulki",
       blocks: [
+        {
+          type: "p",
+          text: "Specjalne kulki pojawiają się stopniowo, w miarę jak przechodzisz kolejne poziomy, w tej samej kolejności na każdym poziomie trudności:",
+        },
         {
           type: "table",
-          head: [
-            "Poziom",
-            "Kolory",
-            "Rzędy na start",
-            "Sufit opada co",
-            "Linia celowania",
-            "Mnożnik punktów",
-          ],
+          head: ["Kulka", "Co robi", "Pierwszy raz"],
           rows: [
-            ["Łatwy", "4", "6", "10 strzałów", "Pełna, aż do miejsca przyklejenia", "×1"],
-            ["Średni", "5", "7", "7 strzałów", "Średniej długości", "×2"],
-            ["Trudny", "6", "8", "6 strzałów", "Krótka", "×3"],
-            ["Codziennie", "5", "7", "7 strzałów", "Średniej długości", "×2"],
+            ["Bomba", "Wysadza dwa pierścienie kulek wokół siebie, gdy twój strzał jej dotknie albo obok pęknie kulka", "Poziom 2"],
+            ["Tęcza", "Dołącza do dowolnej grupy kolorów, więc domyka trójkę w każdym kolorze", "Poziom 4"],
+            ["Gwiazda", "Rozbija na całym polu wszystkie kulki w kolorze, którym w nią trafisz", "Poziom 6"],
+            ["Lód", "Zamrożona: nie pasuje do niczego, dopóki obok nie pęknie kulka i jej nie rozmrozi", "Poziom 8"],
+            ["Na łańcuchu", "Trzyma się sama nawet po odcięciu, dopóki obok niej nie pęknie kulka", "Poziom 14"],
           ],
-          caption:
-            "Poziom dnia jest taki sam dla wszystkich graczy, zmienia się o północy i ma własny ranking.",
-        },
-        {
-          type: "p",
-          text: "Na łatwym poziomie na start jest też więcej dużych skupisk jednego koloru, więc łatwiej o gotowe trójki. Na trudnym kolory są bardziej wymieszane, a krótsza linia celowania sprawia, że dalekie strzały i odbicia musisz ocenić sam.",
+          caption: "Poziomy z bossem i wyzwanie dnia mają ich zwykle więcej.",
         },
       ],
     },
     {
-      heading: "Punkty i gwiazdki",
+      heading: "Wzmocnienia",
+      blocks: [
+        {
+          type: "p",
+          text: "Wzmocnienia to specjalne strzały, które ładujesz zamiast kulki. Leżą na pasku pod planszą: dotknij jednego, żeby je załadować, albo wciśnij 1–4 na komputerze. Na start dostajesz kilka, a kolejne zdobywasz wyłącznie, grając. Nic tu nie kupisz.",
+        },
+        {
+          type: "table",
+          head: ["Wzmocnienie", "Co robi"],
+          rows: [
+            ["Kula ognia", "Przepala się przez każdą kulkę na swojej drodze, odbijając się od ścian"],
+            ["Bomba", "Wysadza kulki tam, gdzie wyląduje"],
+            ["Tęcza", "Rozbija każdą grupę kolorów, której dotknie"],
+            ["Długi celownik", "Przez 4 strzały pokazuje pełną linię celowania i miejsce, w którym wyląduje kulka"],
+          ],
+        },
+        {
+          type: "p",
+          text: "Wzmocnienia zdobywasz za pierwsze ukończenie poziomu na **3 gwiazdki**, za ukończenie **co 5. poziomu** i za wygranie **wyzwania dnia**.",
+        },
+      ],
+    },
+    {
+      heading: "Niekończące się poziomy, trudność i wyzwanie dnia",
+      blocks: [
+        {
+          type: "p",
+          text: "Nie ma ostatniego poziomu. Łatwy, średni i trudny to osobne wędrówki przez poziomy 1, 2, 3 i dalej, a postęp i gwiazdki zapisują się osobno dla każdego. Każdy poziom powstaje z kształtu (rzędy, serce, romb, łuk, kolumny, zygzak, lejek, pierścienie albo skrzydła) i jest taki sam dla wszystkich graczy, więc możesz porównywać wyniki ze znajomymi. Trudność rośnie krok po kroku: więcej kolorów, więcej rzędów, więcej specjalnych kulek, a później opadający sufit. **Co 10. poziom to poziom z bossem**: jeden kolor więcej, jeden rząd więcej, szybszy sufit i małe żółwie do uwolnienia.",
+        },
+        {
+          type: "table",
+          head: ["Tryb", "Kolory", "Sufit", "Linia celowania"],
+          rows: [
+            ["Łatwy", "3, rośnie do 5", "Stoi do poziomu 20", "Pełna, do miejsca przyklejenia"],
+            ["Średni", "4, rośnie do 6", "Opada od poziomu 8", "Krótsza"],
+            ["Trudny", "5, rośnie do 6", "Opada od poziomu 1", "Krótka"],
+            ["Wyzwanie dnia", "Średni poziom ze środka wędrówki", "Jak na średnim", "Krótsza"],
+          ],
+          caption:
+            "Wyzwanie dnia to jeden specjalny poziom dziennie, taki sam dla wszystkich graczy, z własnym rankingiem.",
+        },
+      ],
+    },
+    {
+      heading: "Punkty, combo i gwiazdki",
       blocks: [
         {
           type: "table",
           head: ["Co się dzieje", "Punkty"],
           rows: [
-            ["Każda kulka, która pęka", "10"],
-            ["Każda kulka, która spada", "20"],
-            ["Sześć lub więcej spada jednym strzałem", "+10 za każdą kolejną"],
-            ["Oczyszczenie pola", "500 premii"],
+            ["Każda kulka, która pęka", "50"],
+            ["Każda kulka, która spada", "80 plus jej kieszeń (od 100 do 500)"],
+            ["Każdy uwolniony żółw", "500"],
+            ["Każdy strzał, który został po wygranej", "150"],
+            ["Oczyszczenie całej planszy", "1000 premii"],
           ],
           caption:
-            "Całość jest potem mnożona przez mnożnik poziomu: ×1 na łatwym, ×2 na średnim i w łamigłówce dnia, ×3 na trudnym.",
+            "Rozmrożenie lodu, zerwanie łańcucha i spalenie kulek Kulą ognia też dają trochę punktów.",
         },
         {
           type: "p",
-          text: "Gdy oczyścisz pole, dostajesz też **od jednej do trzech gwiazdek** w zależności od tego, ile strzałów zużyłeś w stosunku do liczby kulek na starcie. Trzy gwiazdki dostaniesz, jeśli zużyjesz nie więcej strzałów niż 30% kulek początkowych, a dwie przy 50%. Na łatwym poziomie, z 51 kulkami na start, to 15 strzałów lub mniej na trzy gwiazdki.",
+          text: "Strzały pod rząd, które coś rozbijają, budują **combo**: drugi liczy się ×1,25, trzeci ×1,5 i tak dalej, aż do podwójnych punktów. Strzał, który nic nie rozbije, kończy combo.",
+        },
+        {
+          type: "p",
+          text: "Każdy poziom daje **od jednej do trzech gwiazdek**. Wygrana daje pierwszą, a pasek gwiazdek u góry pokazuje, ile punktów trzeba na drugą i trzecią. Na trzy gwiazdki pracują duże zrzuty, środkowa kieszeń, długie combo i strzały zachowane na koniec.",
         },
       ],
     },
     {
-      heading: "Pięć wskazówek dla początkujących",
+      heading: "Pięć wskazówek na początek",
       blocks: [
         {
           type: "ol",
           items: [
-            "**Celuj w to, co podtrzymuje resztę.** Rozbicie trzech kulek blisko sufitu może zrzucić całą kępę kulek, za znacznie więcej punktów niż trzy na dole.",
-            "**Używaj ścian.** Strzał z odbiciem pozwala wcisnąć kulkę za przeszkody i pod nawisy.",
-            "**Sprawdź następną kulkę, zanim strzelisz.** Jeśli obecna nie ma dobrego miejsca, zamień.",
-            "**Odkładaj kłopotliwe kolory** przy kulkach tego samego koloru albo na bokach, nigdy na środku, gdzie blokują kolejne strzały.",
-            "**Pilnuj licznika.** Tuż przed opadnięciem sufitu zajmij się tym, co zwisa najniżej.",
+            "**Najpierw przeczytaj cel.** Na poziomie z żółwiami naprawdę liczą się tylko kulki, na których wiszą żółwie.",
+            "**Celuj w to, co trzyma resztę.** Rozbicie trzech kulek przy suficie może zrzucić całe grono i dać dużo więcej punktów niż rozbicie trzech na dole.",
+            "**Korzystaj ze ścian.** Strzał z odbicia dociera za przeszkody i pod nawisy.",
+            "**Przed strzałem sprawdź następną kulkę.** Jeśli obecna nie ma dobrego miejsca, zamień je.",
+            "**Utknąłeś? Dotknij Naucz mnie.** Hops, żółw siedzący obok wyrzutni, pokaże ci najlepszy strzał i wyjaśni, dlaczego.",
           ],
         },
         {
           type: "p",
-          text: "Więcej o strzałach z odbiciem, planowaniu na dwie kulki do przodu i zdobywaniu trzech gwiazdek znajdziesz w naszym [poradniku ze wskazówkami do kulek](/guides/bubble-shooter-tips/).",
+          text: "Więcej o strzałach z odbicia, specjalnych kulkach, wzmocnieniach i trzech gwiazdkach przeczytasz w naszym [poradniku ze wskazówkami do kulek](/guides/bubble-shooter-tips/).",
         },
       ],
     },
   ],
   faq: [
     [
-      "Jak grać w kulki (Bubble Shooter)?",
-      "Wymierz wyrzutnią i strzelaj kulkami w pole gry. Gdy kulka połączy się z co najmniej dwiema innymi tego samego koloru, grupa pęka, a kulki, które zostaną bez podparcia, spadają. Oczyść całe pole, zanim jakakolwiek kulka przekroczy linię na dole.",
+      "Jak się gra w kulki?",
+      "Celujesz wyrzutnią i strzelasz kulkami w pole. Gdy kulka połączy się z co najmniej dwiema innymi w tym samym kolorze, grupa pęka, a kulki, które zostaną bez podparcia, wpadają do kieszeni z punktami. Osiągnij cel poziomu, zanim skończą ci się strzały i zanim jakaś kulka przekroczy linię na dole.",
     ],
     [
       "Ile kulek trzeba połączyć?",
-      "Co najmniej trzy tego samego koloru, wliczając kulkę, którą właśnie wystrzeliłeś. Dwie kulki tego samego koloru zostają na polu.",
+      "Co najmniej trzy w tym samym kolorze, licząc tę, którą właśnie wystrzeliłeś. Dwie kulki jednego koloru zostają na polu. Tęczowa kulka liczy się jako dowolny kolor.",
     ],
     [
-      "Dlaczego kulki spadają, choć nie pękły?",
-      "Kulki muszą być połączone z sufitem przez inne kulki. Gdy rozbijesz te, które trzymały grupę, wszystko pod nimi odpada, niezależnie od koloru.",
+      "Ile jest poziomów?",
+      "Nigdy się nie kończą. Łatwy, średni i trudny mają własną, nieskończoną serię poziomów, budowanych z kształtów i takich samych dla wszystkich, z poziomem z bossem co 10 poziomów.",
     ],
     [
-      "Kiedy opada sufit?",
-      "Po ustalonej liczbie strzałów: co 10 na łatwym, co 7 na średnim i w łamigłówce dnia, a co 6 na trudnym. Kropki pod wyrzutnią odliczają strzały.",
+      "Jak uwolnić żółwie?",
+      "Strąć ich kulki. Kulki z żółwiami nie pasują do żadnego koloru, więc rozbij albo odetnij kulki, które łączą każdego żółwia z sufitem, a spadnie na wolność.",
+    ],
+    [
+      "Jak zdobyć wzmocnienia?",
+      "Grając: ukończ poziom na 3 gwiazdki po raz pierwszy, ukończ co 5. poziom albo wygraj wyzwanie dnia. Wzmocnień nie da się kupić.",
     ],
     [
       "Jak zdobyć trzy gwiazdki w kulkach?",
-      "Oczyść pole, zużywając nie więcej strzałów niż 30% kulek, od których zaczynałeś. Najlepiej robić to dużymi zrzutami spadających kulek.",
+      "Przekrocz trzeci znacznik na pasku gwiazdek. Zrzucaj duże grona nad środkową kieszeń, podtrzymuj combo i wygrywaj z zapasem strzałów, bo każdy pozostały strzał daje 150 punktów.",
     ],
     [
       "Czy kulki na GameLake są darmowe?",
-      "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta.",
+      "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie albo komputerze, bez pobierania, bez konta i bez żadnych zakupów.",
     ],
   ],
   related: [

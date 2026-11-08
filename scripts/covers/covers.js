@@ -3462,6 +3462,61 @@ function gloss(cx, cy, r, k) {
     `<ellipse cx="${f(cx - r * 0.34)}" cy="${f(cy - r * 0.4)}" rx="${f(r * 0.3)}" ry="${f(r * 0.18)}" fill="#fff" opacity=".85" transform="rotate(-35 ${f(cx - r * 0.34)} ${f(cy - r * 0.4)})"/>` +
     `<circle cx="${f(cx + r * 0.42)}" cy="${f(cy + r * 0.36)}" r="${f(r * 0.1)}" fill="#fff" opacity=".45"/>`;
 }
+const BSM_P = [["#FFC2DC","#F2709F","#7A2650","#FFF0F6"],["#FFEAB0","#F2BE52","#7A5418","#FFF8E6"],["#E9FFB0","#A9D85A","#46621E","#F8FFE6"],["#C4F1FF","#5EC8E8","#1E5870","#ECFBFF"],["#E4D2FF","#A98BF0","#4A3482","#F5EEFF"],["#FFD4BC","#F29468","#7A3A1E","#FFF1E8"]];
+const BSM_SYMS = {
+  heart:(x,y,s,c)=>`<path d="M${x} ${y+s*0.42} C${x-s*0.9} ${y-s*0.15} ${x-s*0.45} ${y-s*0.75} ${x} ${y-s*0.28} C${x+s*0.45} ${y-s*0.75} ${x+s*0.9} ${y-s*0.15} ${x} ${y+s*0.42}Z" fill="${c}"/>`,
+  leaf:(x,y,s,c)=>`<path d="M${x-s*0.5} ${y+s*0.4} C${x-s*0.5} ${y-s*0.3} ${x+s*0.1} ${y-s*0.6} ${x+s*0.55} ${y-s*0.5} C${x+s*0.5} ${y+s*0.1} ${x} ${y+s*0.5} ${x-s*0.5} ${y+s*0.4}Z" fill="${c}"/>`,
+  drop:(x,y,s,c)=>`<path d="M${x} ${y-s*0.6} C${x+s*0.5} ${y-s*0.05} ${x+s*0.45} ${y+s*0.5} ${x} ${y+s*0.5} C${x-s*0.45} ${y+s*0.5} ${x-s*0.5} ${y-s*0.05} ${x} ${y-s*0.6}Z" fill="${c}"/>`,
+  star:(x,y,s,c)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?s*0.24:s*0.56;d+=(i?'L':'M')+f(x+Math.cos(a)*r)+' '+f(y+Math.sin(a)*r)}return `<path d="${d}Z" fill="${c}"/>`},
+  moon:(x,y,s,c)=>`<path d="M${x+s*0.15} ${y-s*0.55} A${s*0.55} ${s*0.55} 0 1 0 ${x+s*0.5} ${y+s*0.3} A${s*0.42} ${s*0.42} 0 1 1 ${x+s*0.15} ${y-s*0.55}Z" fill="${c}"/>`,
+  flower:(x,y,s,c)=>{let d='';for(let i=0;i<5;i++){const a=i*Math.PI*2/5-Math.PI/2;d+=`<circle cx="${f(x+Math.cos(a)*s*0.3)}" cy="${f(y+Math.sin(a)*s*0.3)}" r="${f(s*0.22)}" fill="${c}"/>`}return d},
+};
+const BSM_SN = ["heart","star","leaf","drop","moon","flower"];
+function bsmBub(x, y, r, i) {
+  const c = BSM_P[i]; const [gd, gu] = rg(c[0], c[1], 38, 32, 74);
+  const [dd, du] = rg(c[1], c[2], 50, 40, 70);
+  return gd + dd + glowAt(x, y, r * 1.25, c[1], 0.35, r * 0.35) +
+    `<circle cx="${f(x)}" cy="${f(y + r * 0.08)}" r="${r}" fill="${c[2]}"/>` +
+    `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${gu}"/>` +
+    `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r * 0.94)}" fill="none" stroke="${c[0]}" stroke-width="${f(r * 0.07)}" opacity=".7"/>` +
+    BSM_SYMS[BSM_SN[i]](x, y + r * 0.04, r * 0.95, c[3]) +
+    `<path d="M${f(x - r * 0.6)} ${f(y - r * 0.18)} A${f(r * 0.66)} ${f(r * 0.66)} 0 0 1 ${f(x - r * 0.14)} ${f(y - r * 0.62)}" stroke="#fff" stroke-width="${f(r * 0.13)}" fill="none" stroke-linecap="round" opacity=".6"/>`;
+}
+/* ---------- Bubble Shooter (Soft Midnight, 8 Nov 2026): a tilted close-up of the board: the ceiling glow, three rows of big bubbles off the top and
+   right, the launcher ring in the corner and a sky bubble flying up to join its two twins. */
+function bubbleshooterMid() {
+  let o = bgFill("#26306A", "#0D1330", { light: "#9DD8FF", lo: 0.3, lx: 60, ly: 0, vig: 0.22 });
+  o += `<g transform="rotate(-9 200 200)">`;
+  // the board panel
+  o += `<rect x="-60" y="-80" width="520" height="560" rx="40" fill="#141B3E"/>`;
+  for (let i = 0; i < 26; i++) { const x = -40 + (i * 83) % 480, y = 60 + (i * 131) % 380; o += `<circle cx="${x}" cy="${y}" r="${1 + (i % 3) * 0.6}" fill="#DDE6FF" opacity="${0.12 + (i % 4) * 0.06}"/>`; }
+  // ceiling glow bar
+  o += glowAt(200, -6, 120, "#5EC8E8", 0.35, 18) + `<rect x="-60" y="-14" width="520" height="12" rx="6" fill="#5EC8E8"/><rect x="-60" y="-12" width="520" height="3" fill="#fff" opacity=".5"/>`;
+  const R = 46, X0 = -10, Y0 = 40;
+  const at = (r, c) => [X0 + c * R * 2 + (r % 2 ? R : 0), Y0 + r * R * 1.732];
+  const rows = [
+    [4, 1, 0, 4, 2, 0],
+    [2, 3, 3, 1, 4, 1],
+    [0, 1, -1, -1, 3, 5],
+  ];
+  rows.forEach((row, r) => row.forEach((v, c) => { if (v >= 0) { const [x, y] = at(r, c); o += bsmBub(x, y, R * 0.97, v); } }));
+  // the target gap (row 2, col 2) next to the two sky bubbles: a soft ghost ring
+  const [gx, gy] = at(2, 2);
+  o += `<circle cx="${gx}" cy="${gy}" r="${R * 0.9}" fill="none" stroke="#C4F1FF" stroke-width="4" stroke-dasharray="10 9" opacity=".7"/>`;
+  // the launcher ring in the lower left
+  o += `<ellipse cx="70" cy="420" rx="110" ry="40" fill="#1E2A5A"/>` + glowAt(70, 420, 120, "#5EC8E8", 0.25, 16) + `<ellipse cx="70" cy="420" rx="110" ry="40" fill="none" stroke="#5EC8E8" stroke-width="4" opacity=".8"/>`;
+  // flight: dotted aim + trail + the flying bubble
+  const fx = gx - 40, fy = gy + 128;
+  for (let i = 0; i < 6; i++) { const t = (i + 1) / 7; o += `<circle cx="${f(gx + (fx - gx) * (1 - t * 0.4) - 0)}" cy="${f(gy + (fy - gy) * (0.25 + t * 0.2))}" r="0" fill="none"/>`; }
+  for (let i = 0; i < 6; i++) { const t = i / 6; o += `<circle cx="${f(fx - (1 - t) * 34)}" cy="${f(fy + (1 - t) * 110)}" r="${f(18 + t * 22)}" fill="#5EC8E8" opacity="${f(0.08 + t * 0.14)}"/>`; }
+  for (let i = 1; i < 4; i++) o += `<circle cx="${f(fx + (gx - fx) * i / 4)}" cy="${f(fy + (gy - fy) * i / 4)}" r="5" fill="#fff" opacity=".85"/>`;
+  o += bsmBub(fx, fy, R * 1.02, 3);
+  o += sparkle(gx + 40, gy - 30, 12, "#FFFFFF") + sparkle(330, 330, 9, "#FFF6C8", 0.85) + sparkle(fx - 50, fy - 40, 7, "#C4F1FF", 0.9);
+  o += `</g>`;
+  return o;
+}
+
+/* the earlier lake cover, kept for reference */
 function bubbleshooterN() {
   let o = bgFill("#7ED0FF", "#C7B4FF", { light: "#FFFFFF", lo: 0.5, lx: 60, ly: 70, vig: 0.15 });
   const cloud = (x, y, s, op) => `<g fill="#fff" opacity="${op}"><circle cx="${x}" cy="${y}" r="${s}"/><circle cx="${x + s}" cy="${y - s * 0.4}" r="${s * 1.2}"/><circle cx="${x + s * 2.1}" cy="${y}" r="${s * 0.9}"/><rect x="${x}" y="${y}" width="${s * 2.1}" height="${s * 0.9}"/></g>`;
@@ -3945,7 +4000,7 @@ function thisorthatN() {
 const COVERS = {
   minesweeper, sudoku: sudokuB, wordsearch: wordsearchN, crossword: crosswordN, tictactoe: tictactoeN, connect4: connect4N, snake: snakeB, chess: chessN,
   solitaire: solitaireN, spider: spiderN, freecell: freecellN, mahjong: mahjongN, 2048: g2048N, battleship, wordguess: wordguessN, blockpuzzle, checkers: checkersN,
-  bubbleshooter: bubbleshooterN, jigsaw: jigsawN, ludo, reversi: reversiN, watersort: watersortN, nonograms: nonogramsB, dominoes: dominoesN,
+  bubbleshooter: bubbleshooterMid, jigsaw: jigsawN, ludo, reversi: reversiN, watersort: watersortN, nonograms: nonogramsB, dominoes: dominoesN,
   spacerocks,
   minigolf,
   brickbreaker,
@@ -3988,6 +4043,7 @@ const COVERS = {
 void wordsearch, void crossword, void tictactoe, void connect4, void chess, void solitaire, void spider, void freecell, void mahjong, void g2048, void wordguess, void bubbleshooter, void jigsaw, void reversi, void watersort, void dominoes, void memory, void snake, void snakeN, void nonograms, void wordladder;
 void checkers;
 void airhockeyLake;
+void bubbleshooterN;
 void heartsOld, void spadesOld, void beloteOld, void pinochleOld, void batakOld, void batakB, void batakC, void batakD, void burracoA, void burracoB, void burracoC, void burracoD, void burracoE, void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
 
 const q = new URLSearchParams(location.search);

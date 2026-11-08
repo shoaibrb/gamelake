@@ -7,31 +7,31 @@ const article: TranslatedArticle = {
   title: "Bubble Shooter Tipps: So schaffst du jedes Level",
   seoTitle: "Bubble Shooter Tipps: Jedes Level schaffen | GameLake",
   description:
-    "Bubble Shooter Level mit weniger Schüssen schaffen: hängende Trauben abwerfen, Bandenschüsse, Blasen tauschen und der sinkenden Decke voraus sein.",
+    "Schaff Bubble Shooter Level mit weniger Schüssen: Trauben abwerfen, Bandenschüsse, Schildkröten retten, Spezialblasen und Booster nutzen, 3 Sterne holen.",
   published: "2026-10-31",
-  updated: "2026-10-31",
+  updated: "2026-11-08",
   answer:
-    "Um ein Bubble-Shooter-Level zu schaffen, **zielst du auf die Blasen, an denen große Trauben hängen**: Lass sie platzen, und alles darunter fällt auf einmal herunter, für doppelte Punkte. **Lass Schüsse von den Wänden abprallen**, um Lücken zu erreichen, die du direkt nicht triffst, **tausche** zur nächsten Blase, wenn die aktuelle Farbe nicht passt, und lass die Blasen in der Mitte nicht nach unten wachsen, denn **die Decke sinkt alle paar Schüsse um eine Reihe**.",
+    "Um ein Bubble Shooter Level zu schaffen, **ziel auf die Blasen, die große Trauben halten**: Lass sie platzen, und alles, was darunter hängt, fällt auf einmal, für viel mehr Punkte. **Lass Schüsse von den Wänden abprallen**, um Lücken zu erreichen, die du direkt nicht triffst, **tausche**, wenn die aktuelle Farbe nicht passt, und **spiel aufs Ziel des Levels**, denn jedes Level gibt dir nur eine begrenzte Zahl an Schüssen.",
   sections: [
     {
-      heading: "So funktioniert ein Level",
+      heading: "So läuft ein Level",
       blocks: [
         {
           type: "p",
-          text: "Du zielst mit der Schleuder unten und schießt eine Blase nach der anderen ab. Sie bleibt dort hängen, wo sie eine andere Blase oder die Decke berührt. Kommt sie an eine Gruppe von **drei oder mehr Blasen derselben Farbe**, platzt die ganze Gruppe. Alle Blasen, die danach nicht mehr mit der Decke verbunden sind, fallen ebenfalls herunter. Lass jede Blase platzen, um zu gewinnen; landet eine Blase unterhalb der gestrichelten Linie unten, ist das Spiel vorbei.",
+          text: "Du zielst mit der Schleuder unten und schießt eine Blase nach der anderen. Sie bleibt hängen, wo sie eine andere Blase oder die Decke berührt. Verbindet sie sich mit einer Gruppe aus **drei oder mehr Blasen derselben Farbe**, platzt die ganze Gruppe, und Blasen, die nicht mehr mit der Decke verbunden sind, fallen in die Punktetaschen unten. Jedes Level hat ein Ziel (Feld leeren, gefangene Babyschildkröten retten, eine Anzahl Blasen abwerfen oder eine Punktzahl holen) und eine feste Zahl an Schüssen, oben rechts angezeigt. Gehen dir die Schüsse aus oder rutscht eine Blase über die Linie unten, versuchst du das Level noch mal.",
         },
         {
           type: "p",
-          text: "Auf GameLake hat jede Farbe außerdem ihr eigenes Symbol (Herz, Stern, Blatt, Tropfen, Mond und Blume), du kannst also nach Form und nach Farbe sortieren.",
+          text: "Auf GameLake hat jede Farbe außerdem ihr eigenes Symbol (Herz, Stern, Blatt, Tropfen, Mond und Blume), du kannst also nach Form genauso wie nach Farbe zuordnen.",
         },
       ],
     },
     {
-      heading: "1. Wirf Trauben ab, statt nur Blasen platzen zu lassen",
+      heading: "1. Trauben abwerfen statt nur platzen lassen",
       blocks: [
         {
           type: "p",
-          text: "Drei Blasen platzen zu lassen entfernt drei. Die drei platzen zu lassen, an denen ein ganzer Haufen **hängt**, kann fünfzehn entfernen. Such vor jedem Schuss kleine einfarbige Gruppen weit oben, von denen alles darunter abhängt. Das sind deine besten Ziele, auch wenn weiter unten eine größere Gruppe derselben Farbe leichter zu treffen wäre.",
+          text: "Drei Blasen platzen zu lassen entfernt drei. Die drei platzen zu lassen, an denen eine ganze Traube **hängt**, kann fünfzehn entfernen. Such vor jedem Schuss nach kleinen Gruppen einer Farbe weit oben, an denen alles darunter hängt. Das sind deine besten Ziele, auch wenn eine größere gleichfarbige Gruppe weiter unten leichter zu treffen ist.",
         },
         {
           type: "diagram",
@@ -61,13 +61,13 @@ const article: TranslatedArticle = {
               "4,6",
             ],
           },
-          alt: "Ein Bubble-Shooter-Feld. Eine blaue Blase wird gerade nach oben an die Decke neben zwei blaue Blasen geschossen. An diesen zwei blauen hängt rechts ein Haufen aus zehn Blasen anderer Farben.",
+          alt: "Ein Bubble Shooter Feld. Eine blaue Blase wird gerade nach oben an die Decke geschossen, neben zwei blaue Blasen. Rechts hängt an diesen zwei blauen eine Traube aus zehn Blasen in anderen Farben.",
           caption:
-            "Schieß Blau gerade nach oben neben die zwei blauen an der Decke. Drei platzen (hellgrün), und alle zehn Blasen, die daran hängen (orange), fallen.",
+            "Schieß die blaue gerade nach oben neben die zwei blauen an der Decke. Drei platzen (hellgrün), und alle zehn Blasen, die daran hängen (orange), fallen.",
         },
         {
           type: "p",
-          text: "Es bringt auch mehr Punkte. Auf GameLake zählt jede geplatzte Blase 10 und jede heruntergefallene 20, und fallen sechs oder mehr mit einem Schuss, gibt es für jede 10 Bonuspunkte dazu. Der Schuss oben bringt 330 Punkte vor dem Multiplikator der Stufe; drei lose Blasen woanders platzen zu lassen brächte 30.",
+          text: "Es bringt auch mehr. Auf GameLake bringt jede geplatzte Blase 50 Punkte, jede fallende dagegen 80 **plus** die Tasche, in der sie landet (100 bis 500). Der Schuss oben bringt mindestens 150 fürs Platzen und 1.800 für die zehn fallenden Blasen; drei lose Blasen woanders platzen zu lassen brächte 150.",
         },
       ],
     },
@@ -76,7 +76,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Die Seitenwände sind deine besten Freunde. Eine Blase, die von einer Wand abprallt, kommt schräg herein und erreicht so Lücken hinter anderen Blasen oder unter einem Überhang. Die Ziellinie auf GameLake zeigt den Abprall: Richte sie aus, schau, wo die gepunktete Linie endet, und schieß.",
+          text: "Die Seitenwände sind deine besten Freunde. Eine Blase, die von der Wand abprallt, kommt schräg an und erreicht so Lücken, die hinter anderen Blasen oder unter einem Überhang versteckt sind. Die Ziellinie zeigt den Abpraller: Auf Leicht reicht sie bis zur Stelle, an der die Blase hängen bleibt, auf Mittel und Schwer ist sie kürzer, und den Rest schätzt du selbst.",
         },
         {
           type: "diagram",
@@ -96,98 +96,116 @@ const article: TranslatedArticle = {
             bounce: "left",
             pop: ["2,1", "2,2", "3,1"],
           },
-          alt: "Eine rosa Blase prallt von der linken Wand ab und fliegt nach oben in eine kleine Lücke unter zwei rosa Blasen auf der linken Seite. Ein gerader Schuss auf diese Lücke würde die Blasen treffen, die in der Mitte hängen.",
+          alt: "Eine rosa Blase prallt von der linken Wand ab und fliegt in eine kleine Lücke unter zwei rosa Blasen auf der linken Seite. Ein gerader Schuss in diese Lücke würde die Blasen treffen, die in der Mitte hängen.",
           caption:
-            "Die Lücke unter den zwei rosa Blasen ist hinter den Blasen in der Mitte versteckt. Über die linke Wand rutscht die rosa Blase hinein, und drei platzen.",
+            "Die Lücke unter den zwei rosa Blasen ist hinter den mittleren Blasen versteckt. Über die linke Wand rutscht die rosa hinein, und drei platzen.",
         },
         {
           type: "tip",
-          text: "Je näher dein Ziel an der Wand liegt, desto höher an der Wand muss der Abprall sein. Für ein Ziel weiter innen prallst du weiter unten ab.",
+          text: "Je näher dein Ziel an der Wand ist, desto höher an der Wand muss der Abpraller sein. Für ein Ziel weiter innen prallst du tiefer ab. Auf dem Handy schiebst du den Daumen über den Streifen unten, um den Winkel fein einzustellen, ohne die Ziellinie zu verdecken.",
         },
       ],
     },
     {
-      heading: "3. Nutze Tauschen und plane zwei Blasen voraus",
+      heading: "3. Tauschen und zwei Blasen vorausplanen",
       blocks: [
         {
           type: "p",
-          text: "Die nächste Blase siehst du immer neben der Schleuder. Tippe auf die Schleuder (oder auf Tauschen), um zuerst diese zu schießen. Schau dir vor dem Schuss beide an: Hat die aktuelle Farbe keinen guten Platz, die nächste aber schon, dann tausche. Passen beide, spiel die, die die andere vorbereitet, zum Beispiel jetzt eine blaue Blase setzen, damit die nächste blaue eine Gruppe platzen lässt.",
+          text: "Die nächste Blase siehst du immer neben der Schleuder. Tippe auf die Schleuder (oder drück S), um zuerst sie zu schießen. Schau vor dem Schuss auf beide: Hat die aktuelle Farbe keinen guten Platz, die nächste aber schon, dann tausche. Passen beide, spiel die, die die andere vorbereitet, zum Beispiel jetzt eine blaue setzen, damit die nächste blaue eine Gruppe platzen lässt.",
         },
       ],
     },
     {
-      heading: "4. Park sperrige Blasen dort, wo sie nicht stören",
+      heading: "4. Spiel aufs Ziel",
       blocks: [
         {
-          type: "p",
-          text: "Manchmal passt keine der beiden Blasen. Schieß sie dann nicht mitten ins Feld, wo sie eine verirrte Farbe hinzufügt, die künftige Schüsse blockiert und tiefer hängt. Setz sie neben Blasen derselben Farbe, wo sie ein Paar bildet, das später platzt, oder an die Seiten, weg von den Hauptschussbahnen.",
+          type: "ul",
+          items: [
+            "**Rette die Schildkröten:** Eine Schildkrötenblase passt nie zu einer Farbe, sie ist also erst frei, wenn sie fällt. Such die Blasen, die sie mit der Decke verbinden, und schieß diese weg. Schildkröten sitzen meist weit oben, deshalb ist ein Bandenschuss bis in die oberste Reihe oft der schnellste Weg.",
+            "**Wirf Blasen ab:** Es zählen nur fallende Blasen, keine geplatzten. Lass einfache Treffer liegen und ziel auf die Verbindungen, an denen große Trauben hängen.",
+            "**Hol Punkte:** Lass Trauben über der mittleren Tasche fallen und halt die Combo am Laufen. Jeder Schuss, der übrig ist, wenn du die Punktzahl erreichst, bringt 150 mehr.",
+            "**Leere das Feld:** Räum Farben ganz ab. Ist die letzte Blase einer Farbe weg, kommt sie nicht mehr in die Schleuder.",
+          ],
         },
       ],
     },
     {
-      heading: "5. Bleib der Decke voraus",
+      heading: "5. Lass die Spezialblasen für dich arbeiten",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            "**Bombe:** Sie geht hoch, wenn dein Schuss sie berührt oder daneben eine Blase platzt, und räumt zwei Ringe um sich ab. Zünde sie dort, wo sie auch eine Traube löst, dann bekommst du den Abwurf gleich mit.",
+            "**Regenbogen:** Er passt zu jeder Farbe, ist also ein Gratis-Treffer für alles, was in der Schleuder liegt. Heb ihn für eine Farbe auf, die sonst keinen Platz hat.",
+            "**Stern:** Triff ihn mit der Farbe, von der am meisten auf dem Feld ist, und alle Blasen dieser Farbe platzen auf einmal.",
+            "**Eis:** Eine gefrorene Blase passt zu nichts, bis daneben etwas platzt. Taue sie zuerst auf oder behandle sie vorerst wie eine Wand.",
+            "**Kette:** Sie hält sich fest, auch wenn du sie losschneidest. Lass daneben etwas platzen, um die Kette zu sprengen, bevor du mit einem großen Abwurf darunter rechnest.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "6. Heb Booster für die schweren Level auf",
       blocks: [
         {
           type: "p",
-          text: "Alle paar Schüsse rückt das ganze Feld eine Reihe nach unten. Die Punkte unter der Schleuder zählen die Schüsse bis zum nächsten Absinken herunter. Auf GameLake **zählt jeder Schuss**, auch die, die etwas platzen lassen, die Decke kommt also früher oder später immer:",
+          text: "Booster werden erspielt, nie gekauft: für ein Level, das du zum ersten Mal mit 3 Sternen schaffst, für jedes 5. Level und fürs Tageslevel. Setz sie also dort ein, wo es zählt. Ein **Feuerball** durch die dickste Stelle eines Boss-Levels brennt eine ganze Bahn frei und prallt von den Wänden ab. Eine **Bombe** mitten in der Menge räumt einen Ring aus gemischten Farben ab. Ein **Regenbogen** zwischen mehreren Farbgruppen lässt sie alle platzen. **Langes Zielen** zeigt 4 Schüsse lang die volle Ziellinie und die Landestelle, ideal für eine Serie kniffliger Bandenschüsse auf Mittel oder Schwer.",
+        },
+        {
+          type: "tip",
+          text: "Am Computer laden die Tasten 1 bis 4 die Booster, so musst du den Blick nicht vom Feld nehmen.",
+        },
+      ],
+    },
+    {
+      heading: "7. Bleib der Decke voraus",
+      blocks: [
+        {
+          type: "p",
+          text: "In späteren Leveln rückt das ganze Feld alle paar Schüsse eine Reihe nach unten, und **jeder Schuss zählt**, auch einer, der etwas platzen lässt:",
         },
         {
           type: "table",
-          head: [
-            "Modus",
-            "Farben",
-            "Decke sinkt alle",
-            "Ziellinie",
-            "Punkte",
-          ],
+          head: ["Stufe", "Farben", "Decke sinkt", "Ziellinie"],
           rows: [
-            ["Leicht", "4", "10 Schüsse", "Volle Länge", "×1"],
-            ["Mittel", "5", "7 Schüsse", "Kürzer", "×2"],
-            ["Schwer", "6", "6 Schüsse", "Kurz", "×3"],
-            ["Tageslevel", "5", "7 Schüsse", "Kürzer", "×2"],
+            ["Leicht", "3, bis zu 5", "Ab Level 20, anfangs alle 14 Schüsse", "Volle Länge"],
+            ["Mittel", "4, bis zu 6", "Ab Level 8, anfangs alle 11 Schüsse", "Kürzer"],
+            ["Schwer", "5, bis zu 6", "Ab Level 1, anfangs alle 9 Schüsse", "Kurz"],
           ],
           caption:
-            "So unterscheiden sich die Modi. Weniger Farben heißt größere einfarbige Gruppen.",
+            "Mit jedem Level wird die Decke etwas schneller, in Boss-Leveln noch schneller.",
         },
         {
           type: "p",
-          text: "Achte auf deine **tiefsten** Blasen, nicht auf den Durchschnitt. Eine lange Kette, die in der Mitte herunterhängt, erreicht die Linie lange vor dem Rest des Feldes. Steht der Countdown kurz vor null, opfere einen Schuss, um das wegzuholen, was am tiefsten hängt, auch wenn es nicht dein bester Punkteschuss ist.",
+          text: "Achte auf deine **untersten** Blasen, nicht auf den Durchschnitt. Eine lange Kette, die in der Mitte herunterhängt, erreicht die Linie lange vor dem Rest des Felds. Steht ein Absinken bevor, opfere einen Schuss, um wegzuräumen, was am tiefsten hängt, auch wenn es nicht dein bester Punkteschuss ist.",
         },
       ],
     },
     {
-      heading: "6. Räum Farben ganz ab",
+      heading: "8. Mehr Sterne: Combos, Taschen und übrige Schüsse",
       blocks: [
         {
           type: "p",
-          text: "Die Schleuder lädt nur Farben, die noch auf dem Feld sind. Sobald du die letzte Blase einer Farbe abgeräumt hast, kommt sie nicht mehr, und jeder Schuss passt mit höherer Wahrscheinlichkeit irgendwo. Geh spät im Level auf die Farben los, von denen nur noch wenige Blasen übrig sind: Wenn sie weg sind, wird der Rest des Levels leichter.",
+          text: "Ein Sieg bringt einen Stern; die Sternleiste oben zeigt die Punkte für den zweiten und dritten. Drei Dinge bringen dich nach oben. **Combos:** Jeder Schuss in Folge, der etwas platzen lässt, vervielfacht seine Punkte (×1,25, ×1,5 und bis zum Doppelten), vermeide also Fehlschüsse. **Taschen:** Trauben, die über der Mitte fallen, landen in der 500er-Tasche. **Übrige Schüsse:** Jeder Schuss, der beim Sieg übrig ist, bringt 150, und das ganze Feld zu leeren bringt 1.000 dazu.",
         },
       ],
     },
     {
-      heading: "7. Weniger Schüsse, mehr Sterne",
-      blocks: [
-        {
-          type: "p",
-          text: "Räumst du das Feld leer, bekommst du 500 Bonuspunkte (mal den Multiplikator des Modus) und bis zu drei Sterne. Die Sterne hängen davon ab, wie viele Schüsse du im Verhältnis zur Zahl der Blasen am Anfang gebraucht hast, deshalb bringen große abgeworfene Trauben den dritten Stern. Schüsse, die nur Blasen zum Feld hinzufügen, kosten dich doppelt: einmal bei den Sternen und einmal Zeit bis zur Decke.",
-        },
-      ],
-    },
-    {
-      heading: "Häufige Fehler",
+      heading: "Typische Fehler",
       blocks: [
         {
           type: "ul",
           items: [
             "**Die leichteste Gruppe platzen lassen** statt der, an der eine Traube hängt.",
-            "**Jedes Mal gerade in die Mitte schießen,** wodurch sich Blasen in der Mitte stapeln und am schnellsten die Linie erreichen.",
-            "**Vergessen, die nächste Blase anzuschauen,** bevor man die aktuelle schießt.",
-            "**Den Countdown ignorieren** und eine tiefe Kette beim Absinken der Decke über die Linie rutschen lassen.",
+            "**Das Ziel vergessen,** zum Beispiel in einem Schildkröten-Level Blasen ganz unten platzen lassen.",
+            "**Jedes Mal gerade durch die Mitte schießen,** dann türmen sich die Blasen in der Mitte und erreichen die Linie am schnellsten.",
+            "**Nicht auf die nächste Blase schauen,** bevor du die aktuelle schießt.",
+            "**Mit einer Eis- oder Kettenblase rechnen,** bevor daneben etwas geplatzt ist.",
           ],
         },
         {
           type: "p",
-          text: "Fang auf Leicht an, wo die Ziellinie genau zeigt, wo die Blase hängen bleibt, und übe dort Bandenschüsse. Dann steig auf Mittel und Schwer auf, wo die Linie kürzer wird und du den Abprall selbst einschätzen musst. Wenn dir diese Art Rätsel gefällt, probier als Nächstes unsere [Block Puzzle Tipps](/de/ratgeber/block-puzzle-tipps/).",
+          text: "Fang auf Leicht an, wo die Ziellinie genau zeigt, wo die Blase hängen bleibt, und übe dort Bandenschüsse. Wechsle dann zu Mittel und Schwer, wo die Linie kürzer wird und du den Abpraller selbst einschätzen musst. Kommst du nicht weiter, tippe auf **Zeig's mir**, und Hops zeigt dir den besten Schuss. Wenn dir solche Rätsel gefallen, probier als Nächstes unsere [Block Puzzle Tipps](/de/ratgeber/block-puzzle-tipps/).",
         },
       ],
     },
@@ -195,27 +213,31 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Wie gewinnt man bei Bubble Shooter?",
-      "Lass alle Blasen auf dem Feld platzen, bevor eine davon die Linie unten überquert. Ziel auf die Blasen, an denen große Gruppen hängen, damit ganze Trauben auf einmal fallen.",
+      "Erreiche das Ziel des Levels, bevor dir die Schüsse ausgehen und bevor eine Blase über die Linie unten rutscht. Ziel auf die Blasen, die große Gruppen halten, damit ganze Trauben auf einmal fallen.",
     ],
     [
       "Was ist die beste Bubble Shooter Strategie?",
-      "Wirf Trauben ab, indem du die Blasen platzen lässt, an denen sie hängen, nutze Abpraller an den Wänden für versteckte Lücken, tausche, wenn die aktuelle Farbe nicht passt, und halte die tiefsten Blasen von der Linie fern.",
+      "Wirf Trauben ab, indem du die Blasen platzen lässt, an denen sie hängen, nutze Abpraller für versteckte Lücken, tausche, wenn die aktuelle Farbe nicht passt, und spiel immer aufs Ziel des Levels.",
     ],
     [
       "Wie macht man bei Bubble Shooter Bandenschüsse?",
-      "Ziel auf eine Seitenwand statt auf die Blasen. Die Blase prallt im gleichen Winkel ab und erreicht so Lücken hinter anderen Blasen. Die gepunktete Ziellinie auf GameLake zeigt den Abprall.",
+      "Ziel auf eine Seitenwand statt auf die Blasen. Die Blase prallt im gleichen Winkel ab und erreicht so Lücken hinter anderen Blasen. Die gepunktete Ziellinie auf GameLake zeigt den Abpraller.",
     ],
     [
       "Bringen fallende Blasen mehr Punkte?",
-      "Ja. Auf GameLake zählt eine heruntergefallene Blase 20 Punkte, doppelt so viel wie eine geplatzte, und fallen sechs oder mehr mit einem Schuss, gibt es 10 Bonuspunkte pro Blase.",
+      "Ja. Auf GameLake bringt eine geplatzte Blase 50 Punkte, eine fallende dagegen 80 plus die Tasche, in der sie landet, von 100 am Rand bis 500 in der Mitte.",
     ],
     [
-      "Wann sinkt die Decke?",
-      "Alle 10 Schüsse auf Leicht, alle 7 auf Mittel und beim Tageslevel und alle 6 auf Schwer. Die Punkte unter der Schleuder zeigen, wie viele Schüsse noch bleiben.",
+      "Wie rette ich die Schildkröten?",
+      "Schieß weg, was sie hält. Eine Schildkrötenblase passt nie zu einer Farbe, also lass die Blasen platzen, die sie mit der Decke verbinden, dann fällt sie frei.",
     ],
     [
-      "Kann ich Bubble Shooter ohne Farben spielen?",
-      "Ja. Jede Farbe hat ihr eigenes Symbol, farbenblinde Spieler können Blasen also nach Form verbinden.",
+      "Wann sollte ich einen Booster einsetzen?",
+      "In Leveln, die du ohne nicht schaffst, zum Beispiel Boss-Leveln. Booster gibt es nur durchs Spielen, also heb sie für Stellen auf, an denen ein Feuerball oder eine Bombe viel auf einmal abräumt.",
+    ],
+    [
+      "Kann man Bubble Shooter ohne Farben spielen?",
+      "Ja. Jede Farbe hat ihr eigenes Symbol, so können farbenblinde Spieler die Blasen nach Form zuordnen.",
     ],
   ],
   related: [

@@ -5,6 +5,103 @@
   padding: 4px 0;
   touch-action: none;
 }
+.board {
+  margin: 0 auto;
+  display: grid;
+  gap: 6px;
+}
+/* the bar over the board: level, star progress + goal, shots left */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 16px;
+  background: rgba(12, 18, 40, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  color: #eef2ff;
+}
+.lvl {
+  display: grid;
+  line-height: 1.05;
+  min-width: 44px;
+}
+.lvl small,
+.shots small {
+  font: 700 9.5px var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9aa8d0;
+}
+.lvl b {
+  font: 900 20px var(--font-display);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.boss {
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: #f2709f;
+  color: #fff;
+  font: 800 9px var(--font-display);
+  text-transform: uppercase;
+}
+.prog {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.track {
+  position: relative;
+  height: 9px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #a9d85a, #c8f53b);
+  transition: width 0.4s ease;
+}
+.mark {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -52%);
+  font-size: 15px;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.35);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  transition: color 0.3s, transform 0.3s;
+}
+.markOn {
+  color: #f2be52;
+  transform: translate(-50%, -52%) scale(1.15);
+}
+.goal {
+  font: 700 11px var(--font-display);
+  color: #c9d3f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.goal b {
+  color: #fff;
+}
+.shots {
+  display: grid;
+  justify-items: center;
+  line-height: 1.05;
+  min-width: 46px;
+}
+.shots b {
+  font: 900 22px var(--font-display);
+}
+.shotsLow b {
+  color: #f29468;
+}
 .field {
   position: relative;
   margin: 0 auto;
@@ -15,8 +112,8 @@
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   box-shadow:
-    0 0 0 4px rgba(255, 255, 255, 0.18),
-    0 10px 24px rgba(2, 20, 26, 0.45);
+    0 0 0 3px rgba(94, 200, 232, 0.22),
+    0 10px 24px rgba(2, 8, 26, 0.5);
 }
 .canvas {
   display: block;
@@ -30,9 +127,83 @@
   position: absolute;
   pointer-events: none;
 }
+.slideHint {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(12, 18, 40, 0.88);
+  color: #c9d3f0;
+  font: 700 10.5px var(--font-display);
+  white-space: nowrap;
+  pointer-events: none;
+}
+/* the booster tray */
+.tray {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.boost {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 6px 2px 5px;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(12, 18, 40, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: #c9d3f0;
+  cursor: pointer;
+  transition: box-shadow 0.15s, background 0.15s;
+}
+.boost:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.boostOn {
+  background: rgba(40, 52, 100, 0.9);
+  box-shadow:
+    inset 0 0 0 2px #c8f53b,
+    0 0 14px rgba(200, 245, 59, 0.3);
+}
+.boostIcon {
+  font-size: 20px;
+  line-height: 1.1;
+}
+.boost small {
+  font: 700 10px var(--font-display);
+  white-space: nowrap;
+}
+.count {
+  position: absolute;
+  top: 3px;
+  right: 8px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #c8f53b;
+  color: #0a1f2b;
+  font: 900 10.5px/17px var(--font-display);
+}
+.countZero {
+  background: rgba(255, 255, 255, 0.18);
+  color: #c9d3f0;
+}
 
 /* control labels stay on one line on narrow phones */
 .ctl {
   padding: 0 6px;
   white-space: nowrap;
+}
+/* phones in full screen: the swap / new game row makes way for the bigger board (swap is a tap on the launcher) */
+@media (max-width: 640px) {
+  :global(html.gl-full) .fsHide {
+    display: none;
+  }
 }

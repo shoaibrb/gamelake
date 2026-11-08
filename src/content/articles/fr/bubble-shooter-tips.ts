@@ -7,22 +7,22 @@ const article: TranslatedArticle = {
   title: "Astuces Bubble Shooter : comment réussir chaque niveau",
   seoTitle: "Astuces Bubble Shooter : réussir chaque niveau | GameLake",
   description:
-    "Videz les niveaux de Bubble Shooter en moins de tirs : faites tomber les grappes, rebondissez sur les bords, échangez les bulles et devancez le plafond.",
+    "Réussissez Bubble Shooter en moins de tirs : faites tomber les grappes, rebondissez, libérez les tortues, utilisez bulles spéciales et bonus.",
   published: "2026-10-31",
-  updated: "2026-10-31",
+  updated: "2026-11-08",
   answer:
-    "Pour vider un niveau de Bubble Shooter, **visez les bulles qui retiennent de grosses grappes** : éclatez-les et tout ce qui pend en dessous tombe d'un coup, pour deux fois plus de points. **Faites rebondir vos tirs sur les bords** pour atteindre les trous inaccessibles en ligne droite, **échangez** avec la bulle suivante quand la couleur actuelle ne va nulle part, et empêchez les bulles du milieu de descendre, car **le plafond descend d'une rangée tous les quelques tirs**.",
+    "Pour réussir un niveau de Bubble Shooter, **visez les bulles qui retiennent de grosses grappes** : éclatez-les et tout ce qui pend en dessous tombe d'un coup, pour bien plus de points. **Rebondissez sur les bords** pour atteindre les trous inaccessibles en ligne droite, **échangez** quand la couleur en cours ne va nulle part et **jouez pour l'objectif du niveau**, car chaque niveau vous donne un nombre de tirs limité.",
   sections: [
     {
-      heading: "Comment marche un niveau",
+      heading: "Comment se déroule un niveau",
       blocks: [
         {
           type: "p",
-          text: "Vous orientez le lanceur en bas et tirez une bulle à la fois. Elle se colle là où elle touche une autre bulle ou le plafond. Si elle rejoint un groupe de **trois bulles ou plus de la même couleur**, tout le groupe éclate. Les bulles qui ne sont alors plus reliées au plafond tombent aussi. Éclatez toutes les bulles pour gagner ; si une bulle se retrouve sous la ligne pointillée du bas, la partie est perdue.",
+          text: "Vous visez avec le lanceur en bas et tirez une bulle à la fois. Elle se colle là où elle touche une autre bulle ou le plafond. Si elle rejoint un groupe d'**au moins trois bulles de la même couleur**, tout le groupe éclate, et les bulles qui ne sont plus reliées au plafond tombent dans les poches à points du bas. Chaque niveau a un objectif (vider le plateau, libérer les bébés tortues prisonniers, faire tomber un certain nombre de bulles ou atteindre un score) et un nombre fixe de tirs, affiché en haut à droite. Si vos tirs s'épuisent ou si une bulle franchit la ligne du bas, vous recommencez le niveau.",
         },
         {
           type: "p",
-          text: "Sur GameLake, chaque couleur a aussi son propre symbole (cœur, étoile, feuille, goutte, lune et fleur) : vous pouvez donc assortir les bulles par la forme autant que par la couleur.",
+          text: "Sur GameLake, chaque couleur a aussi son propre symbole (cœur, étoile, feuille, goutte, lune et fleur) : vous pouvez associer par forme autant que par couleur.",
         },
       ],
     },
@@ -31,7 +31,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Éclater trois bulles en retire trois. Éclater les trois auxquelles toute une grappe est **accrochée** peut en retirer quinze. Avant chaque tir, cherchez près du haut de petits groupes d'une couleur dont tout ce qui est en dessous dépend. Ce sont vos meilleures cibles, même si un groupe plus gros de la même couleur est plus facile à toucher plus bas.",
+          text: "Éclater trois bulles en enlève trois. Éclater les trois auxquelles **pend** une grappe entière peut en enlever quinze. Avant chaque tir, cherchez les petits groupes d'une couleur près du haut dont dépend tout ce qui se trouve en dessous. Ce sont vos meilleures cibles, même si un groupe plus gros de la même couleur est plus facile à toucher plus bas.",
         },
         {
           type: "diagram",
@@ -61,22 +61,22 @@ const article: TranslatedArticle = {
               "4,6",
             ],
           },
-          alt: "Un plateau de Bubble Shooter. Une bulle bleue est tirée tout droit vers le plafond, à côté de deux bulles bleues. Une grappe de dix bulles d'autres couleurs pend sous ces deux bleues, à droite.",
+          alt: "Un plateau de Bubble Shooter. Une bulle bleue est tirée tout droit vers le plafond, à côté de deux bulles bleues. Une grappe de dix bulles d'autres couleurs pend à ces deux bleues, sur la droite.",
           caption:
-            "Tirez le bleu tout droit à côté des deux bleues du plafond. Trois éclatent (vert clair) et les dix bulles accrochées en dessous (orange) tombent.",
+            "Tirez la bleue tout droit à côté des deux bleues du plafond. Trois éclatent (vert citron) et les dix bulles qui y pendaient (orange) tombent.",
         },
         {
           type: "p",
-          text: "Ça rapporte aussi plus. Sur GameLake, chaque bulle éclatée vaut 10 points et chaque bulle tombée 20, et en faire tomber six ou plus d'un coup ajoute un bonus de 10 de plus par bulle. Le tir ci-dessus vaut 330 points avant le multiplicateur de difficulté ; éclater trois bulles isolées ailleurs en vaudrait 30.",
+          text: "Et ça rapporte plus. Sur GameLake, chaque bulle éclatée vaut 50 points, alors que chaque bulle qui tombe vaut 80 **plus** la poche où elle atterrit (de 100 à 500). Le tir ci-dessus rapporte au moins 150 pour les éclatements et 1 800 pour les dix bulles qui tombent ; éclater trois bulles isolées ailleurs en rapporterait 150.",
         },
       ],
     },
     {
-      heading: "2. Rebondissez sur les bords",
+      heading: "2. Les tirs en rebond sur les bords",
       blocks: [
         {
           type: "p",
-          text: "Les bords sont vos meilleurs alliés. Une bulle qui rebondit sur un bord arrive en biais : elle peut atteindre des trous cachés derrière d'autres bulles ou sous un surplomb. La ligne de visée de GameLake montre le rebond : alignez-la, vérifiez où s'arrête la ligne pointillée, et tirez.",
+          text: "Les bords sont vos meilleurs alliés. Une bulle qui rebondit arrive en biais : elle peut atteindre des trous cachés derrière d'autres bulles ou sous un surplomb. La ligne de visée montre le rebond : en Facile, elle va jusqu'au point où la bulle se colle, alors qu'en Moyen et en Difficile elle est plus courte et c'est à vous d'estimer le reste.",
         },
         {
           type: "diagram",
@@ -96,98 +96,116 @@ const article: TranslatedArticle = {
             bounce: "left",
             pop: ["2,1", "2,2", "3,1"],
           },
-          alt: "Une bulle rose rebondit sur le bord gauche et remonte dans un petit trou sous deux bulles roses, sur le côté gauche. Un tir droit vers ce trou toucherait les bulles qui pendent au milieu.",
+          alt: "Une bulle rose rebondit sur le bord gauche et monte dans un petit trou sous deux bulles roses, sur la gauche. Un tir direct vers ce trou heurterait les bulles qui pendent au milieu.",
           caption:
-            "Le trou sous les deux roses est caché derrière les bulles du milieu. Par le bord gauche, la rose s'y glisse et trois éclatent.",
+            "Le trou sous les deux roses est caché derrière les bulles du milieu. En rebondissant sur le bord gauche, la rose s'y glisse et trois éclatent.",
         },
         {
           type: "tip",
-          text: "Plus votre cible est proche du bord, plus le rebond doit se faire haut sur le bord. Pour une cible plus centrale, rebondissez plus bas.",
+          text: "Plus votre cible est proche du bord, plus le rebond doit se faire haut sur le bord. Pour une cible plus au centre, rebondissez plus bas. Sur téléphone, faites glisser votre pouce sur la bande du bas pour ajuster l'angle sans cacher la ligne de visée.",
         },
       ],
     },
     {
-      heading: "3. Échangez, et prévoyez deux bulles à l'avance",
+      heading: "3. Échangez et prévoyez deux bulles à l'avance",
       blocks: [
         {
           type: "p",
-          text: "Vous voyez toujours la bulle suivante à côté du lanceur. Touchez le lanceur (ou le bouton Échanger) pour tirer celle-là d'abord. Avant de tirer, regardez les deux : si la couleur actuelle n'a aucune bonne place mais que la suivante en a une, échangez. Si les deux conviennent, jouez celle qui prépare l'autre, par exemple en posant un bleu maintenant pour que le bleu suivant éclate un groupe.",
+          text: "Vous voyez toujours la bulle suivante à côté du lanceur. Touchez le lanceur (ou appuyez sur S) pour tirer celle-là d'abord. Avant de tirer, regardez les deux : si la couleur en cours n'a pas de bonne place mais que la suivante en a une, échangez. Si les deux conviennent, jouez celle qui prépare l'autre, par exemple en posant une bleue maintenant pour que la prochaine bleue fasse éclater un groupe.",
         },
       ],
     },
     {
-      heading: "4. Garez les bulles gênantes là où elles ne nuisent pas",
+      heading: "4. Jouez pour l'objectif",
       blocks: [
         {
-          type: "p",
-          text: "Parfois, aucune des deux bulles ne va. Ne la tirez pas au milieu du plateau, où elle ajoute une couleur isolée qui bloque les tirs suivants et pend plus bas. Posez-la à côté de bulles de la même couleur, pour former une paire qui éclatera plus tard, ou contre les bords, à l'écart des couloirs principaux.",
+          type: "ul",
+          items: [
+            "**Libérez les tortues :** une bulle de tortue ne s'associe jamais à une couleur, elle n'est donc libérée qu'en tombant. Repérez les bulles qui la relient au plafond et coupez-les. Les tortues sont souvent en haut : un rebond jusqu'à la rangée du haut est souvent le chemin le plus rapide.",
+            "**Décrochez des bulles :** seules les bulles qui tombent comptent, pas celles qui éclatent. Laissez de côté les éclatements faciles et visez les liens qui retiennent de grosses grappes.",
+            "**Marquez des points :** faites tomber les grappes au-dessus de la poche du milieu et gardez le combo. Chaque tir restant une fois le score atteint rapporte 150 de plus.",
+            "**Videz le plateau :** finissez les couleurs. Une fois la dernière bulle d'une couleur partie, elle ne sort plus dans le lanceur.",
+          ],
         },
       ],
     },
     {
-      heading: "5. Gardez une longueur d'avance sur le plafond",
+      heading: "5. Mettez les bulles spéciales de votre côté",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            "**Bombe :** elle explose quand votre tir la touche ou qu'une bulle voisine éclate, et nettoie deux anneaux autour d'elle. Faites-la sauter là où elle détache aussi une grappe, et vous empochez la chute en plus.",
+            "**Arc-en-ciel :** elle rejoint n'importe quelle couleur, c'est donc un trio gratuit pour ce que vous avez dans le lanceur. Gardez-la pour une couleur qui n'a pas d'autre place.",
+            "**Étoile :** touchez-la avec la couleur la plus présente sur le plateau, et toutes les bulles de cette couleur éclatent d'un coup.",
+            "**Glace :** une bulle gelée ne s'associe pas tant qu'une bulle voisine n'a pas éclaté. Dégelez-la d'abord, ou considérez-la comme un mur pour l'instant.",
+            "**Enchaînée :** elle tient bon même quand vous la détachez. Faites éclater une voisine pour briser la chaîne avant de compter sur une grosse chute en dessous.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "6. Gardez les bonus pour les niveaux difficiles",
       blocks: [
         {
           type: "p",
-          text: "Tous les quelques tirs, tout le plateau descend d'une rangée. Les points sous le lanceur décomptent les tirs restants avant la prochaine descente. Sur GameLake, **chaque tir compte**, y compris ceux qui éclatent quelque chose : la descente finit donc toujours par arriver.",
+          text: "Les bonus se gagnent, ils ne s'achètent jamais : pour un premier niveau fini avec 3 étoiles, tous les 5 niveaux et avec le défi du jour. Utilisez-les donc là où ils comptent. Une **Boule de feu** tirée à travers la partie la plus dense d'un niveau Boss brûle tout un couloir et rebondit sur les bords. Une **Bombe** posée dans la foule nettoie un anneau de couleurs mélangées. Un **Arc-en-ciel** placé entre plusieurs groupes de couleur les fait tous éclater. La **Visée longue** affiche la ligne de visée complète et le point d'arrivée pendant 4 tirs, idéale pour une série de rebonds délicats en Moyen ou en Difficile.",
+        },
+        {
+          type: "tip",
+          text: "Sur ordinateur, les touches 1 à 4 chargent les bonus : pas besoin de quitter le plateau des yeux.",
+        },
+      ],
+    },
+    {
+      heading: "7. Gardez une longueur d'avance sur le plafond",
+      blocks: [
+        {
+          type: "p",
+          text: "Dans les niveaux plus avancés, tout le plateau descend d'une rangée tous les quelques tirs, et **chaque tir compte**, y compris ceux qui éclatent quelque chose :",
         },
         {
           type: "table",
-          head: [
-            "Mode",
-            "Couleurs",
-            "Le plafond descend tous les",
-            "Ligne de visée",
-            "Points",
-          ],
+          head: ["Mode", "Couleurs", "Le plafond descend", "Ligne de visée"],
           rows: [
-            ["Facile", "4", "10 tirs", "Complète", "×1"],
-            ["Moyen", "5", "7 tirs", "Plus courte", "×2"],
-            ["Difficile", "6", "6 tirs", "Courte", "×3"],
-            ["Niveau du jour", "5", "7 tirs", "Plus courte", "×2"],
+            ["Facile", "3, jusqu'à 5", "Dès le niveau 20, d'abord tous les 14 tirs", "Complète"],
+            ["Moyen", "4, jusqu'à 6", "Dès le niveau 8, d'abord tous les 11 tirs", "Plus courte"],
+            ["Difficile", "5, jusqu'à 6", "Dès le niveau 1, d'abord tous les 9 tirs", "Courte"],
           ],
           caption:
-            "Les différences entre les modes. Moins de couleurs, c'est des groupes de même couleur plus gros.",
+            "Le plafond accélère un peu au fil des niveaux, et encore plus dans les niveaux Boss.",
         },
         {
           type: "p",
-          text: "Surveillez vos bulles **les plus basses**, pas la moyenne. Une longue file qui pend au milieu atteint la ligne bien avant le reste du plateau. Quand le compte à rebours est bas, consacrez un tir à faire tomber ce qui pend le plus bas, même si ce n'est pas votre tir le plus rentable.",
+          text: "Surveillez vos bulles **les plus basses**, pas la moyenne. Un long chapelet qui pend au milieu atteint la ligne bien avant le reste du plateau. Quand une descente approche, consacrez un tir à enlever ce qui pend le plus bas, même si ce n'est pas votre meilleur tir pour le score.",
         },
       ],
     },
     {
-      heading: "6. Finissez les couleurs",
+      heading: "8. Plus d'étoiles : combos, poches et tirs en réserve",
       blocks: [
         {
           type: "p",
-          text: "Le lanceur ne charge que les couleurs encore présentes sur le plateau. Dès que vous éliminez la dernière bulle d'une couleur, elle ne revient plus, et chaque tir a plus de chances d'assortir quelque chose. En fin de niveau, attaquez les couleurs qui n'ont plus que quelques bulles : les faire disparaître rend le reste du niveau plus facile.",
+          text: "Gagner donne une étoile ; la barre d'étoiles en haut indique les scores de la deuxième et de la troisième. Trois choses vous y font monter. **Les combos :** chaque tir d'affilée qui éclate quelque chose multiplie ses points (×1,25, ×1,5 et jusqu'au double), alors évitez les tirs perdus. **Les poches :** les grappes lâchées au milieu tombent dans la poche à 500. **Les tirs en réserve :** chaque tir restant quand vous gagnez rapporte 150, et vider tout le plateau ajoute 1 000.",
         },
       ],
     },
     {
-      heading: "7. Moins de tirs, plus d'étoiles",
-      blocks: [
-        {
-          type: "p",
-          text: "Quand vous videz le plateau, vous gagnez un bonus de 500 points (multiplié par le coefficient du mode) et jusqu'à trois étoiles. Les étoiles dépendent du nombre de tirs utilisés par rapport au nombre de bulles de départ : ce sont les grosses chutes de grappes qui rapportent la troisième étoile. Les tirs qui ne font qu'ajouter des bulles au plateau vous coûtent deux fois : en étoiles et en temps avant la descente du plafond.",
-        },
-      ],
-    },
-    {
-      heading: "Les erreurs fréquentes",
+      heading: "Les erreurs courantes",
       blocks: [
         {
           type: "ul",
           items: [
             "**Éclater le groupe le plus facile** au lieu de celui qui retient une grappe.",
-            "**Tirer tout droit au milieu à chaque fois,** ce qui entasse les bulles au centre et les fait descendre le plus vite vers la ligne.",
+            "**Oublier l'objectif,** par exemple éclater des bulles en bas dans un niveau de tortues.",
+            "**Tirer tout droit au milieu à chaque fois,** ce qui entasse les bulles au centre et les amène le plus vite à la ligne.",
             "**Oublier de regarder la bulle suivante** avant de tirer l'actuelle.",
-            "**Ignorer le compte à rebours** et laisser une descente du plafond pousser une file basse au-delà de la ligne.",
+            "**Compter sur une bulle de glace ou enchaînée** avant d'avoir fait éclater une voisine.",
           ],
         },
         {
           type: "p",
-          text: "Commencez en Facile, où la ligne de visée montre exactement où la bulle va se coller, pour vous entraîner aux rebonds. Passez ensuite en Moyen et en Difficile, où la ligne raccourcit et où vous devez juger le rebond vous-même. Si ce genre de casse-tête vous plaît, essayez ensuite nos [astuces Block Puzzle](/fr/guides/astuces-block-puzzle/).",
+          text: "Commencez en Facile, où la ligne de visée montre exactement où la bulle va se coller, pour vous entraîner aux rebonds. Passez ensuite en Moyen et en Difficile, où la ligne raccourcit et où vous devez estimer le rebond vous-même. Si vous bloquez, touchez **Apprends-moi** et Hops vous montre le meilleur tir. Si ce genre de casse-tête vous plaît, essayez ensuite nos [astuces Block Puzzle](/fr/guides/astuces-block-puzzle/).",
         },
       ],
     },
@@ -195,27 +213,31 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Comment gagner à Bubble Shooter ?",
-      "Éclatez toutes les bulles du plateau avant qu'une seule ne franchisse la ligne du bas. Visez les bulles qui retiennent de gros groupes pour faire tomber des grappes entières d'un coup.",
+      "Atteignez l'objectif du niveau avant d'être à court de tirs et avant qu'une bulle ne franchisse la ligne du bas. Visez les bulles qui retiennent de gros groupes pour faire tomber des grappes entières d'un coup.",
     ],
     [
-      "Quelle est la meilleure stratégie à Bubble Shooter ?",
-      "Faites tomber les grappes en éclatant les bulles auxquelles elles sont accrochées, utilisez les rebonds pour atteindre les trous cachés, échangez quand la couleur actuelle ne va pas, et éloignez les bulles les plus basses de la ligne.",
+      "Quelle est la meilleure stratégie au Bubble Shooter ?",
+      "Faites tomber les grappes en éclatant les bulles auxquelles elles pendent, servez-vous des rebonds pour atteindre les trous cachés, échangez quand la couleur en cours ne va nulle part et jouez toujours pour l'objectif du niveau.",
     ],
     [
-      "Comment faire rebondir ses tirs à Bubble Shooter ?",
-      "Visez un bord plutôt que les bulles. La bulle rebondit avec le même angle, ce qui lui permet d'atteindre des trous derrière d'autres bulles. La ligne de visée en pointillés de GameLake montre le rebond.",
+      "Comment faire rebondir ses tirs au Bubble Shooter ?",
+      "Visez un bord plutôt que les bulles. La bulle rebondit avec le même angle, ce qui lui permet d'atteindre des trous derrière d'autres bulles. La ligne de visée pointillée de GameLake montre le rebond.",
     ],
     [
       "Les bulles qui tombent rapportent-elles plus ?",
-      "Oui. Sur GameLake, une bulle tombée vaut 20 points, deux fois une bulle éclatée, et en faire tomber six ou plus d'un coup ajoute un bonus de 10 par bulle.",
+      "Oui. Sur GameLake, une bulle éclatée vaut 50 points, alors qu'une bulle qui tombe vaut 80 plus la poche où elle atterrit, de 100 sur les côtés à 500 au milieu.",
     ],
     [
-      "Quand le plafond descend-il ?",
-      "Tous les 10 tirs en Facile, tous les 7 en Moyen et au niveau du jour, et tous les 6 en Difficile. Les points sous le lanceur indiquent combien de tirs il reste.",
+      "Comment libérer les tortues ?",
+      "Coupez ce qui les retient. Une bulle de tortue ne s'associe jamais à une couleur : éclatez les bulles qui la relient au plafond et elle tombe libre.",
     ],
     [
-      "Peut-on jouer à Bubble Shooter sans distinguer les couleurs ?",
-      "Oui. Chaque couleur a son propre symbole, les joueurs daltoniens peuvent donc assortir les bulles par la forme.",
+      "Quand utiliser un bonus ?",
+      "Dans les niveaux que vous ne passez pas sans, comme les niveaux Boss. Les bonus ne se gagnent qu'en jouant : gardez-les pour les moments où une Boule de feu ou une Bombe nettoie beaucoup d'un coup.",
+    ],
+    [
+      "Peut-on jouer au Bubble Shooter sans distinguer les couleurs ?",
+      "Oui. Chaque couleur a son propre symbole, les joueurs daltoniens peuvent donc associer les bulles par forme.",
     ],
   ],
   related: [

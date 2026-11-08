@@ -11,6 +11,38 @@ export type BubbleStrings = {
   loseTitle: string;
   loseBody: string;
   shots: string;
+  /** The level journey (Nov 2026). */
+  lv: {
+    level: string;
+    /** "Level 27" (boss levels add the boss tag). */
+    levelN: (n: number) => string;
+    boss: string;
+    shotsLeft: string;
+    /** The goal, short, for the bar over the board. */
+    goal: { clear: string; turtles: (n: number) => string; drop: (n: number) => string; score: (n: string) => string };
+    /** The goal said as an instruction, for Hops at the start of a level. */
+    goalSay: { clear: string; turtles: (n: number) => string; drop: (n: number) => string; score: (n: string) => string };
+    boosters: { fire: string; bomb: string; rainbow: string; aim: string };
+    /** One line on what each booster does (shown as the button's title). */
+    boosterHelp: { fire: string; bomb: string; rainbow: string; aim: string };
+    /** Hops when a booster is loaded / switched on. */
+    boosterReady: { fire: string; bomb: string; rainbow: string; aim: string };
+    noBoosters: string;
+    /** "You earned a Fireball!" (name = a booster name). */
+    earned: (name: string) => string;
+    nextLevel: string;
+    replay: string;
+    tryAgain: string;
+    doneTitle: (n: number) => string;
+    doneBody: string;
+    outTitle: string;
+    outBody: string;
+    combo: (n: number) => string;
+    freed: string;
+    /** On the bottom strip on touch screens: slide there to aim. */
+    slideAim: string;
+    stars: string;
+  };
   /** "Teach me": where Hops aims and why (c = the bubble's colour name, n = bubbles that pop / fall). */
   teach: {
     colours: string[];
@@ -48,6 +80,50 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
     loseTitle: "Too low!",
     loseBody: "The bubbles crossed the line. Have another go?",
     shots: "Shots",
+    lv: {
+      level: "Level",
+      levelN: (n) => `Level ${n}`,
+      boss: "Boss",
+      shotsLeft: "Shots left",
+      goal: {
+        clear: "Clear the board",
+        turtles: (n) => `Free ${n} turtles`,
+        drop: (n) => `Drop ${n} bubbles`,
+        score: (n) => `Score ${n}`,
+      },
+      goalSay: {
+        clear: "Pop every bubble on the board!",
+        turtles: (n) => `Baby turtles are stuck in bubbles! Make all ${n} fall to set them free.`,
+        drop: (n) => `Knock ${n} bubbles loose: cut what holds them up.`,
+        score: (n) => `Reach ${n} points before your shots run out.`,
+      },
+      boosters: { fire: "Fireball", bomb: "Bomb", rainbow: "Rainbow", aim: "Long aim" },
+      boosterHelp: {
+        fire: "Burns straight through every bubble in its path.",
+        bomb: "Blows up the bubbles where it lands.",
+        rainbow: "Matches every colour it touches.",
+        aim: "A full aim line for the next 4 shots.",
+      },
+      boosterReady: {
+        fire: "Fireball loaded! Aim at the thickest part.",
+        bomb: "Bomb loaded! Land it in a crowd.",
+        rainbow: "Rainbow loaded! Put it between colours.",
+        aim: "Long aim on: you'll see exactly where it sticks.",
+      },
+      noBoosters: "None left. Win levels with 3 stars to earn more.",
+      earned: (name) => `You earned a ${name}!`,
+      nextLevel: "Next level",
+      replay: "Replay",
+      tryAgain: "Try again",
+      doneTitle: (n) => `Level ${n} complete!`,
+      doneBody: "On to the next one?",
+      outTitle: "Out of shots!",
+      outBody: "So close. Give this level another go?",
+      combo: (n) => `Combo ×${n}`,
+      freed: "Free!",
+      slideAim: "Slide here to aim, let go to shoot",
+      stars: "Stars",
+    },
     teach: {
       colours: ["pink heart", "yellow star", "green leaf", "blue drop", "purple moon", "orange flower"],
       drop: (c, p, d) => `Aim here: ${p} ${c} bubbles pop, and the ${d} hanging below them lose their grip and fall. Cutting a small link to drop a whole cluster is the best shot there is.`,
@@ -93,6 +169,50 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
     loseTitle: "¡Demasiado abajo!",
     loseBody: "Las burbujas cruzaron la línea. ¿Lo intentas otra vez?",
     shots: "Disparos",
+    lv: {
+      level: "Nivel",
+      levelN: (n) => `Nivel ${n}`,
+      boss: "Jefe",
+      shotsLeft: "Disparos restantes",
+      goal: {
+        clear: "Limpia el tablero",
+        turtles: (n) => (n === 1 ? "Libera 1 tortuga" : `Libera ${n} tortugas`),
+        drop: (n) => (n === 1 ? "Tira 1 burbuja" : `Tira ${n} burbujas`),
+        score: (n) => `Logra ${n} puntos`,
+      },
+      goalSay: {
+        clear: "¡Explota todas las burbujas del tablero!",
+        turtles: (n) => `¡Hay tortuguitas atrapadas en burbujas! Haz caer las ${n} para liberarlas.`,
+        drop: (n) => `Tira ${n} burbujas: corta lo que las sostiene.`,
+        score: (n) => `Consigue ${n} puntos antes de quedarte sin disparos.`,
+      },
+      boosters: { fire: "Bola de fuego", bomb: "Bomba", rainbow: "Arcoíris", aim: "Mira larga" },
+      boosterHelp: {
+        fire: "Atraviesa todas las burbujas de su camino.",
+        bomb: "Hace estallar las burbujas donde cae.",
+        rainbow: "Encaja con cualquier color que toque.",
+        aim: "Línea de mira completa en los próximos 4 disparos.",
+      },
+      boosterReady: {
+        fire: "¡Bola de fuego lista! Apunta a la parte más gruesa.",
+        bomb: "¡Bomba lista! Mándala a un montón.",
+        rainbow: "¡Arcoíris listo! Ponlo entre varios colores.",
+        aim: "Mira larga activada: verás justo dónde se pega.",
+      },
+      noBoosters: "No te quedan. Gana niveles con 3 estrellas para conseguir más.",
+      earned: (name) => `¡Ganaste: ${name}!`,
+      nextLevel: "Siguiente nivel",
+      replay: "Repetir",
+      tryAgain: "Reintentar",
+      doneTitle: (n) => `¡Nivel ${n} superado!`,
+      doneBody: "¿Vamos a por el siguiente?",
+      outTitle: "¡Sin disparos!",
+      outBody: "Casi lo tienes. ¿Otra vez este nivel?",
+      combo: (n) => `Combo ×${n}`,
+      freed: "¡Libre!",
+      slideAim: "Desliza aquí para apuntar y suelta",
+      stars: "Estrellas",
+    },
     teach: {
       colours: ["corazón rosa", "estrella amarilla", "hoja verde", "gota azul", "luna morada", "flor naranja"],
       drop: (c, p, d) => `Apunta aquí: explotan ${p} burbujas de ${c} y las ${d} que cuelgan debajo se sueltan y caen. Cortar un enlace pequeño para tirar un racimo entero es el mejor tiro que hay.`,
@@ -138,6 +258,50 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
     loseTitle: "Baixo demais!",
     loseBody: "As bolinhas passaram da linha. Tenta de novo?",
     shots: "Tiros",
+    lv: {
+      level: "Fase",
+      levelN: (n) => `Fase ${n}`,
+      boss: "Chefão",
+      shotsLeft: "Tiros restantes",
+      goal: {
+        clear: "Limpe o tabuleiro",
+        turtles: (n) => (n === 1 ? "Salve 1 tartaruga" : `Salve ${n} tartarugas`),
+        drop: (n) => (n === 1 ? "Derrube 1 bolinha" : `Derrube ${n} bolinhas`),
+        score: (n) => `Faça ${n} pontos`,
+      },
+      goalSay: {
+        clear: "Estoure todas as bolinhas do tabuleiro!",
+        turtles: (n) => `Tem tartaruguinhas presas nas bolhas! Derrube as ${n} para soltar todas.`,
+        drop: (n) => `Derrube ${n} bolinhas: corte o que segura elas.`,
+        score: (n) => `Chegue a ${n} pontos antes de acabarem os tiros.`,
+      },
+      boosters: { fire: "Bola de fogo", bomb: "Bomba", rainbow: "Arco-íris", aim: "Mira longa" },
+      boosterHelp: {
+        fire: "Atravessa todas as bolinhas no caminho.",
+        bomb: "Explode as bolinhas onde cair.",
+        rainbow: "Combina com qualquer cor que tocar.",
+        aim: "Linha de mira completa nos próximos 4 tiros.",
+      },
+      boosterReady: {
+        fire: "Bola de fogo pronta! Mire na parte mais cheia.",
+        bomb: "Bomba pronta! Jogue no meio da galera.",
+        rainbow: "Arco-íris pronto! Coloque entre as cores.",
+        aim: "Mira longa ligada: você vê onde ela vai grudar.",
+      },
+      noBoosters: "Acabaram. Vença fases com 3 estrelas para ganhar mais.",
+      earned: (name) => `Você ganhou: ${name}!`,
+      nextLevel: "Próxima fase",
+      replay: "Jogar de novo",
+      tryAgain: "Tentar de novo",
+      doneTitle: (n) => `Fase ${n} concluída!`,
+      doneBody: "Bora para a próxima?",
+      outTitle: "Acabaram os tiros!",
+      outBody: "Foi por pouco. Tenta esta fase de novo?",
+      combo: (n) => `Combo ×${n}`,
+      freed: "Livre!",
+      slideAim: "Deslize aqui para mirar e solte",
+      stars: "Estrelas",
+    },
     teach: {
       colours: ["coração rosa", "estrela amarela", "folha verde", "gota azul", "lua roxa", "flor laranja"],
       drop: (c, p, d) => `Mire aqui: estouram ${p} bolhas de ${c} e as ${d} penduradas embaixo se soltam e caem. Cortar um elo pequeno para derrubar um cacho inteiro é o melhor tiro que existe.`,
@@ -183,6 +347,50 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
     loseTitle: "Çok aşağıda!",
     loseBody: "Balonlar çizgiyi geçti. Bir daha dene?",
     shots: "Atış",
+    lv: {
+      level: "Seviye",
+      levelN: (n) => `Seviye ${n}`,
+      boss: "Patron",
+      shotsLeft: "Kalan atış",
+      goal: {
+        clear: "Tahtayı temizle",
+        turtles: (n) => `${n} yavruyu kurtar`,
+        drop: (n) => `${n} balon düşür`,
+        score: (n) => `${n} puan topla`,
+      },
+      goalSay: {
+        clear: "Tahtadaki bütün balonları patlat!",
+        turtles: (n) => `Yavru kaplumbağalar balonlarda mahsur kaldı! ${n} yavrunun hepsini düşür, kurtulsunlar.`,
+        drop: (n) => `${n} balonu düşür: onları tutan bağı kes.`,
+        score: (n) => `Atışların bitmeden ${n} puana ulaş.`,
+      },
+      boosters: { fire: "Ateş topu", bomb: "Bomba", rainbow: "Gökkuşağı", aim: "Uzun nişan" },
+      boosterHelp: {
+        fire: "Yolundaki bütün balonları yakıp geçer.",
+        bomb: "Düştüğü yerdeki balonları patlatır.",
+        rainbow: "Dokunduğu her renkle eşleşir.",
+        aim: "Sonraki 4 atışta tam nişan çizgisi.",
+      },
+      boosterReady: {
+        fire: "Ateş topu hazır! En kalın yere nişan al.",
+        bomb: "Bomba hazır! Kalabalığın ortasına at.",
+        rainbow: "Gökkuşağı hazır! Renklerin arasına koy.",
+        aim: "Uzun nişan açık: nereye yapışacağını göreceksin.",
+      },
+      noBoosters: "Hiç kalmadı. Daha fazlası için seviyeleri 3 yıldızla geç.",
+      earned: (name) => `${name} kazandın!`,
+      nextLevel: "Sonraki seviye",
+      replay: "Tekrar oyna",
+      tryAgain: "Yeniden dene",
+      doneTitle: (n) => `Seviye ${n} tamam!`,
+      doneBody: "Sıradakine geçelim mi?",
+      outTitle: "Atış bitti!",
+      outBody: "Çok yaklaştın. Bu seviyeyi bir daha dene?",
+      combo: (n) => `Kombo ×${n}`,
+      freed: "Kurtuldu!",
+      slideAim: "Nişan için burada kaydır, bırak",
+      stars: "Yıldız",
+    },
     teach: {
       colours: ["pembe kalp", "sarı yıldız", "yeşil yaprak", "mavi damla", "mor ay", "turuncu çiçek"],
       drop: (c, p, d) => `Buraya nişan al: ${p} ${c} balonu patlar, altlarında asılı duran ${d} balon tutunamayıp düşer. Küçük bir bağı kesip bütün bir salkımı düşürmek en iyi atıştır.`,
@@ -228,6 +436,50 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
     loseTitle: "Trop bas !",
     loseBody: "Les bulles ont franchi la ligne. On réessaie ?",
     shots: "Tirs",
+    lv: {
+      level: "Niveau",
+      levelN: (n) => `Niveau ${n}`,
+      boss: "Boss",
+      shotsLeft: "Tirs restants",
+      goal: {
+        clear: "Videz le plateau",
+        turtles: (n) => (n === 1 ? "Libérez 1 tortue" : `Libérez ${n} tortues`),
+        drop: (n) => (n === 1 ? "Décrochez 1 bulle" : `Décrochez ${n} bulles`),
+        score: (n) => `Marquez ${n} pts`,
+      },
+      goalSay: {
+        clear: "Éclatez toutes les bulles du plateau !",
+        turtles: (n) => `Des bébés tortues sont coincés dans des bulles ! Faites tomber les ${n} pour les libérer.`,
+        drop: (n) => `Faites tomber ${n} bulles : coupez ce qui les retient.`,
+        score: (n) => `Atteignez ${n} points avant d'être à court de tirs.`,
+      },
+      boosters: { fire: "Boule de feu", bomb: "Bombe", rainbow: "Arc-en-ciel", aim: "Visée longue" },
+      boosterHelp: {
+        fire: "Traverse toutes les bulles sur son chemin.",
+        bomb: "Fait exploser les bulles là où elle atterrit.",
+        rainbow: "S'associe à toutes les couleurs qu'elle touche.",
+        aim: "Une ligne de visée complète pour les 4 prochains tirs.",
+      },
+      boosterReady: {
+        fire: "Boule de feu prête ! Visez le plus gros paquet.",
+        bomb: "Bombe prête ! Envoyez-la dans la foule.",
+        rainbow: "Arc-en-ciel prêt ! Placez-le entre les couleurs.",
+        aim: "Visée longue activée : vous voyez où elle se colle.",
+      },
+      noBoosters: "Plus rien. Gagnez des niveaux avec 3 étoiles pour en obtenir.",
+      earned: (name) => `Vous gagnez : ${name} !`,
+      nextLevel: "Niveau suivant",
+      replay: "Rejouer",
+      tryAgain: "Réessayer",
+      doneTitle: (n) => `Niveau ${n} réussi !`,
+      doneBody: "On passe au suivant ?",
+      outTitle: "Plus de tirs !",
+      outBody: "Presque ! On retente ce niveau ?",
+      combo: (n) => `Combo ×${n}`,
+      freed: "Libre !",
+      slideAim: "Glissez ici pour viser, relâchez",
+      stars: "Étoiles",
+    },
     teach: {
       colours: ["cœur rose", "étoile jaune", "feuille verte", "goutte bleue", "lune violette", "fleur orange"],
       drop: (c, p, d) => `Visez ici : ${p} bulles ${c} éclatent, et les ${d} suspendues en dessous lâchent prise et tombent. Couper un petit lien pour faire tomber toute une grappe, c'est le meilleur tir qui soit.`,
@@ -273,6 +525,50 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
     loseTitle: "Zu tief!",
     loseBody: "Die Blasen haben die Linie erreicht. Noch mal?",
     shots: "Schüsse",
+    lv: {
+      level: "Level",
+      levelN: (n) => `Level ${n}`,
+      boss: "Boss",
+      shotsLeft: "Schüsse übrig",
+      goal: {
+        clear: "Leere das Feld",
+        turtles: (n) => (n === 1 ? "Rette 1 Schildkröte" : `Rette ${n} Schildkröten`),
+        drop: (n) => (n === 1 ? "Wirf 1 Blase ab" : `Wirf ${n} Blasen ab`),
+        score: (n) => `${n} Punkte holen`,
+      },
+      goalSay: {
+        clear: "Lass alle Blasen auf dem Feld platzen!",
+        turtles: (n) => `Babyschildkröten stecken in Blasen fest! Lass alle ${n} fallen, dann sind sie frei.`,
+        drop: (n) => `Bring ${n} Blasen zum Fallen: Schieß weg, was sie hält.`,
+        score: (n) => `Hol ${n} Punkte, bevor deine Schüsse alle sind.`,
+      },
+      boosters: { fire: "Feuerball", bomb: "Bombe", rainbow: "Regenbogen", aim: "Langes Zielen" },
+      boosterHelp: {
+        fire: "Brennt sich durch jede Blase auf seinem Weg.",
+        bomb: "Sprengt die Blasen, wo sie landet.",
+        rainbow: "Passt zu jeder Farbe, die er berührt.",
+        aim: "Volle Ziellinie für die nächsten 4 Schüsse.",
+      },
+      boosterReady: {
+        fire: "Feuerball geladen! Ziel auf die dickste Stelle.",
+        bomb: "Bombe geladen! Ab in die Menge damit.",
+        rainbow: "Regenbogen geladen! Setz ihn zwischen die Farben.",
+        aim: "Langes Zielen an: Du siehst genau, wo sie hängen bleibt.",
+      },
+      noBoosters: "Keine mehr. Schaff Level mit 3 Sternen, um neue zu bekommen.",
+      earned: (name) => `Du hast bekommen: ${name}!`,
+      nextLevel: "Nächstes Level",
+      replay: "Nochmal",
+      tryAgain: "Neuer Versuch",
+      doneTitle: (n) => `Level ${n} geschafft!`,
+      doneBody: "Weiter zum nächsten?",
+      outTitle: "Keine Schüsse mehr!",
+      outBody: "Knapp! Probierst du das Level noch mal?",
+      combo: (n) => `Combo ×${n}`,
+      freed: "Frei!",
+      slideAim: "Hier wischen zum Zielen, loslassen",
+      stars: "Sterne",
+    },
     teach: {
       colours: ["rosa Herz", "gelber Stern", "grünes Blatt", "blauer Tropfen", "lila Mond", "orange Blume"],
       drop: (c, p, d) => `Ziel hierhin: ${p} Blasen mit ${c} platzen, und die ${d} darunter verlieren ihren Halt und fallen. Ein kleines Verbindungsstück wegschießen und eine ganze Traube fallen lassen, das ist der beste Schuss überhaupt.`,
@@ -318,6 +614,50 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
     loseTitle: "Troppo in basso!",
     loseBody: "Le bolle hanno superato la linea. Vuoi riprovare?",
     shots: "Colpi",
+    lv: {
+      level: "Livello",
+      levelN: (n) => `Livello ${n}`,
+      boss: "Boss",
+      shotsLeft: "Colpi rimasti",
+      goal: {
+        clear: "Svuota il campo",
+        turtles: (n) => (n === 1 ? "Libera 1 tartaruga" : `Libera ${n} tartarughe`),
+        drop: (n) => (n === 1 ? "Fai cadere 1 bolla" : `Fai cadere ${n} bolle`),
+        score: (n) => `Fai ${n} punti`,
+      },
+      goalSay: {
+        clear: "Fai scoppiare tutte le bolle del campo!",
+        turtles: (n) => `Delle tartarughine sono intrappolate nelle bolle! Falle cadere tutte e ${n} per liberarle.`,
+        drop: (n) => `Fai cadere ${n} bolle: taglia quello che le tiene su.`,
+        score: (n) => `Arriva a ${n} punti prima di finire i colpi.`,
+      },
+      boosters: { fire: "Palla di fuoco", bomb: "Bomba", rainbow: "Arcobaleno", aim: "Mira lunga" },
+      boosterHelp: {
+        fire: "Brucia tutte le bolle sulla sua strada.",
+        bomb: "Fa esplodere le bolle dove atterra.",
+        rainbow: "Si abbina a ogni colore che tocca.",
+        aim: "Linea di mira completa per i prossimi 4 colpi.",
+      },
+      boosterReady: {
+        fire: "Palla di fuoco pronta! Mira al punto più fitto.",
+        bomb: "Bomba pronta! Lanciala in mezzo al gruppo.",
+        rainbow: "Arcobaleno pronto! Mettilo tra i colori.",
+        aim: "Mira lunga attiva: vedi esattamente dove si attacca.",
+      },
+      noBoosters: "Finiti. Supera i livelli con 3 stelle per averne altri.",
+      earned: (name) => `Hai vinto: ${name}!`,
+      nextLevel: "Livello successivo",
+      replay: "Rigioca",
+      tryAgain: "Riprova",
+      doneTitle: (n) => `Livello ${n} superato!`,
+      doneBody: "Passiamo al prossimo?",
+      outTitle: "Colpi finiti!",
+      outBody: "C'eri quasi. Riprovi questo livello?",
+      combo: (n) => `Combo ×${n}`,
+      freed: "Libera!",
+      slideAim: "Scorri qui per mirare, poi rilascia",
+      stars: "Stelle",
+    },
     teach: {
       colours: ["cuore rosa", "stella gialla", "foglia verde", "goccia blu", "luna viola", "fiore arancione"],
       drop: (c, p, d) => `Mira qui: scoppiano ${p} bolle ${c}, e le ${d} appese sotto perdono la presa e cadono. Tagliare un piccolo collegamento per far cadere un intero gruppo è il colpo migliore che ci sia.`,
@@ -363,6 +703,52 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
     loseTitle: "Za nisko!",
     loseBody: "Bąbelki przekroczyły linię. Spróbujesz jeszcze raz?",
     shots: "Strzały",
+    lv: {
+      level: "Poziom",
+      levelN: (n) => `Poziom ${n}`,
+      boss: "Boss",
+      shotsLeft: "Zostało strzałów",
+      goal: {
+        clear: "Oczyść planszę",
+        turtles: (n) =>
+          `Uwolnij ${n} ${n === 1 ? "żółwika" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "żółwiki" : "żółwików"}`,
+        drop: (n) =>
+          `Zrzuć ${n} ${n === 1 ? "bąbelek" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "bąbelki" : "bąbelków"}`,
+        score: (n) => `Zdobądź ${n} pkt`,
+      },
+      goalSay: {
+        clear: "Rozbij wszystkie bąbelki na planszy!",
+        turtles: (n) => `Małe żółwiki utknęły w bąbelkach! Zrzuć je wszystkie (${n}), żeby je uwolnić.`,
+        drop: (n) => `Zrzuć bąbelki (${n}): odetnij to, na czym wiszą.`,
+        score: (n) => `Zdobądź ${n} pkt, zanim skończą ci się strzały.`,
+      },
+      boosters: { fire: "Kula ognia", bomb: "Bomba", rainbow: "Tęcza", aim: "Długi celownik" },
+      boosterHelp: {
+        fire: "Przepala się przez każdy bąbelek na swojej drodze.",
+        bomb: "Wysadza bąbelki tam, gdzie wyląduje.",
+        rainbow: "Pasuje do każdego koloru, którego dotknie.",
+        aim: "Pełna linia celowania na następne 4 strzały.",
+      },
+      boosterReady: {
+        fire: "Kula ognia gotowa! Celuj w najgęstsze miejsce.",
+        bomb: "Bomba gotowa! Wyślij ją w sam tłum.",
+        rainbow: "Tęcza gotowa! Wstaw ją między kolory.",
+        aim: "Długi celownik włączony: widzisz, gdzie się przyklei.",
+      },
+      noBoosters: "Brak. Przechodź poziomy na 3 gwiazdki, żeby zdobyć więcej.",
+      earned: (name) => `Zdobywasz: ${name}!`,
+      nextLevel: "Następny poziom",
+      replay: "Zagraj znowu",
+      tryAgain: "Spróbuj znowu",
+      doneTitle: (n) => `Poziom ${n} zaliczony!`,
+      doneBody: "Lecimy dalej?",
+      outTitle: "Koniec strzałów!",
+      outBody: "Było blisko. Spróbujesz jeszcze raz?",
+      combo: (n) => `Combo ×${n}`,
+      freed: "Wolny!",
+      slideAim: "Przesuń tu, by celować, puść",
+      stars: "Gwiazdki",
+    },
     teach: {
       colours: ["różowe serce", "żółta gwiazdka", "zielony liść", "niebieska kropla", "fioletowy księżyc", "pomarańczowy kwiat"],
       drop: (c, p, d) => `Celuj tutaj: pękną bąbelki (${c}), razem ${p}, a wiszące pod nimi (${d}) stracą oparcie i spadną. Przecięcie małego połączenia, żeby zrzucić całe skupisko, to najlepszy strzał.`,

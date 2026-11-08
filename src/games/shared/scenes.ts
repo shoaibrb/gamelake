@@ -741,7 +741,7 @@ export const SCENES: Record<string, Scene> = {
     ],
   },
   bubbleshooter: {
-    c: ["#1a3150", "#122238", "#0d1a2b"],
+    c: ["#1d2550", "#141a3a", "#0d1228"],
     marks: [
       ["bubbles", 3, 98, 140, 0],
       ["bubbles", 97, 2, 120, 180, 0.045],

@@ -15,72 +15,94 @@ import { chrome } from "../shared/gameStrings";
 import { Mascot, type Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../shared/sfx";
 import sh from "../shared/shell.module.css";
 import {
   aimDots,
   angleTo,
+  BOMB_SHOT,
+  BOOSTERS,
   centre,
+  CHAIN,
   clampAngle,
-  CONFIG,
-  count,
   DEAD,
-  DEAD_Y,
+  FIRE,
+  fireball,
+  goalProgress,
   H,
+  ICE,
   LAUNCH,
   lowestRow,
   newGame,
+  POCKET_Y,
+  POCKETS,
+  RAINBOW_SHOT,
   ROWS,
   shoot,
   stars as starsFor,
   swap as swapBubbles,
   trace,
+  turtlesLeft,
+  loadBooster,
   W,
   width,
+  type Booster,
   type Cell,
   type Mode,
   type Pt,
+  type Result,
   type State,
 } from "./engine";
+import {
+  along,
+  blastFx,
+  chainFx,
+  drawCeiling,
+  drawChain,
+  drawDanger,
+  drawIce,
+  drawLauncher,
+  drawPockets,
+  iceFx,
+  makeBackground,
+  makeSprite,
+  popFx,
+  stepAndDrawFx,
+  tint,
+  type Fx,
+} from "./draw";
+import { bsSfx, bubbleMusic } from "./audio";
 import { bubbleStrings } from "./strings";
 import { teach, type BubbleLesson } from "./teach";
 import s from "./bubbleshooter.module.css";
 import { takeDailyLink } from "../shared/dailies";
 import { useSponsorLogoImage } from "../shared/SponsorContext";
 import { drawLogoBadge } from "../shared/sponsorDraw";
-import { sceneCanvas } from "../shared/scenes";
-
-/** Bubble colours, each with its own symbol so the game works without telling colours apart. */
-const COLOURS = [
-  { fill: "#FF7AA8", dark: "#C2275F", ink: "#FFFFFF", sym: "heart" },
-  { fill: "#FFC93C", dark: "#C98A00", ink: "#7A4B00", sym: "star" },
-  { fill: "#86D94A", dark: "#3E8A17", ink: "#1D4D0A", sym: "leaf" },
-  { fill: "#3D8BFF", dark: "#1546A8", ink: "#FFFFFF", sym: "drop" },
-  { fill: "#A673FF", dark: "#5A2DB0", ink: "#FFFFFF", sym: "moon" },
-  { fill: "#FF6B2C", dark: "#B23A06", ink: "#FFFFFF", sym: "flower" },
-] as const;
 
 const NEXT: Pt = { x: LAUNCH.x + 3.9, y: LAUNCH.y + 0.7 };
 const SPEED = 62; // units per second
 const ASPECT = H / W;
+const GRAV = 42;
 
 type Flight = {
   path: Pt[];
   lens: number[];
   total: number;
   d: number;
-  cell: Cell;
+  cell: Cell | null;
   v: number;
+  angle: number;
+  trail: Pt[];
 };
-type Pop = { x: number; y: number; v: number; t: number; delay: number };
 type Fall = {
   x: number;
   y: number;
   vx: number;
   vy: number;
   v: number;
-  rot: number;
+  pocket: number;
 };
+type Boosts = Record<Booster, number>;
 
 function store<T>(k: string, v?: T | null): T | null {
   try {
@@ -96,14 +118,33 @@ function store<T>(k: string, v?: T | null): T | null {
   return null;
 }
 const pick = <T,>(l: readonly T[]) => l[Math.floor(Math.random() * l.length)];
-const bestKey = (m: Mode) =>
-  `gl-bubble-best-${m === "daily" ? `daily-${todayKey()}` : m}`;
+const bestKey = (m: Mode) => `gl-bubble-best-${m === "daily" ? `daily-${todayKey()}` : m}`;
+const levelKey = (m: Mode) => `gl-bubble-level-${m}`;
+const starsKey = (m: Mode) => `gl-bubble-stars-${m}`;
+const BOOST_KEY = "gl-bubble-boosters";
+const START_BOOSTS: Boosts = { fire: 1, bomb: 1, rainbow: 1, aim: 2 };
+const BOOST_ICON: Record<Booster, string> = { fire: "🔥", bomb: "💣", rainbow: "🌈", aim: "🎯" };
+
+type Hud = {
+  score: number;
+  shotsLeft: number;
+  level: number;
+  boss: boolean;
+  goal: State["level"]["goal"];
+  have: number;
+  need: number;
+  marks: [number, number];
+  longAim: number;
+  cur: number;
+};
 
 export function BubbleShooter({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const t = bubbleStrings[locale];
+  const lv = t.lv;
   const [mode, setMode] = useState<Mode>("easy");
-  const [hud, setHud] = useState({ score: 0, left: 0, until: 0 });
+  const [hud, setHud] = useState<Hud | null>(null);
+  const [boosts, setBoosts] = useState<Boosts>(START_BOOSTS);
   // the sponsor's logo on a top-row bubble (gamelake.com only)
   const sponsorLogo = useSponsorLogoImage();
   const logoRef = useRef<HTMLImageElement | null>(null);
@@ -115,7 +156,10 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
   const [end, setEnd] = useState<EndCard | null>(null);
   const [shake, setShake] = useState(false);
   const [dailyDone, setDailyDone] = useState(false);
-  /** "Teach me": Hops' explanation of the shot he's drawing on the pond. */
+  const [touch, setTouch] = useState(false);
+  const [full, setFull] = useState(false);
+  const [fullTop, setFullTop] = useState(0);
+  /** "Teach me": Hops' explanation of the shot he's drawing on the board. */
   const [lesson, setLesson] = useState<string | null>(null);
 
   const wrap = useRef<HTMLDivElement>(null);
@@ -130,8 +174,9 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
     angle: 0,
     showAim: false,
     flight: null as Flight | null,
-    pops: [] as Pop[],
     falls: [] as Fall[],
+    fx: [] as Fx[],
+    glow: [0, 0, 0, 0, 0],
     vdrops: 0,
     land: null as { r: number; c: number; t: number } | null,
     swapT: 0,
@@ -139,6 +184,9 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
     bgCache: null as HTMLCanvasElement | null,
     sprites: new Map<string, HTMLCanvasElement>(),
     finished: false,
+    reduced: false,
+    pocketSfx: 0,
+    pocketLabels: POCKETS.map(String),
     /** "Teach me": the shot Hops suggests, drawn until it's taken. */
     teach: null as BubbleLesson | null,
   });
@@ -148,6 +196,9 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
     y: number;
     swap: boolean;
     moved: boolean;
+    /** Started on the floor strip: sliding sideways turns the aim (the thumb stays off the board). */
+    slide: boolean;
+    a0: number;
   } | null>(null);
 
   const say = useCallback((m: Mood, q: string) => {
@@ -158,21 +209,44 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
   const sync = useCallback(() => {
     const st = g.current.s;
     if (!st) return;
-    setHud({ score: st.score, left: count(st.grid), until: st.untilDrop });
+    const p = goalProgress(st);
+    setHud({
+      score: st.score,
+      shotsLeft: st.shotsLeft,
+      level: st.level.n,
+      boss: st.level.boss,
+      goal: st.level.goal,
+      have: p.have,
+      need: p.need,
+      marks: st.level.stars,
+      longAim: st.longAim,
+      cur: st.cur,
+    });
   }, []);
 
+  const goalText = useCallback(
+    (st: State) => {
+      const gl = st.level.goal;
+      return gl.kind === "turtles"
+        ? lv.goalSay.turtles(gl.need)
+        : gl.kind === "drop"
+          ? lv.goalSay.drop(gl.need)
+          : gl.kind === "score"
+            ? lv.goalSay.score(gl.need.toLocaleString(locale))
+            : lv.goalSay.clear;
+    },
+    [lv, locale],
+  );
+
   const begin = useCallback(
-    (m: Mode) => {
-      const seed =
-        m === "daily"
-          ? hashSeed(`bubble-${todayKey()}`)
-          : Math.floor(Math.random() * 2 ** 31);
-      const st = newGame(m, seed);
+    (m: Mode, n?: number) => {
+      const lvl = m === "daily" ? 1 : (n ?? store<number>(levelKey(m)) ?? 1);
+      const st = m === "daily" ? newGame("daily", 1, hashSeed(`bubble-${todayKey()}`)) : newGame(m, lvl);
       const gg = g.current;
       gg.s = st;
       gg.flight = null;
-      gg.pops = [];
       gg.falls = [];
+      gg.fx = [];
       gg.vdrops = 0;
       gg.angle = 0;
       gg.showAim = false;
@@ -182,21 +256,47 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
       setMode(m);
       setEnd(null);
       setBest(store<number>(bestKey(m)) ?? 0);
+      setMusicIntensity(0);
       sync();
-      say(
-        "idle",
-        m === "daily" ? c.dailyTitle(dailyNumber()) : pick(t.hop.start),
-      );
+      say("idle", m === "daily" ? `${c.dailyTitle(dailyNumber())} ${goalText(st)}` : goalText(st));
     },
-    [c, t, say, sync],
+    [c, say, sync, goalText],
   );
 
   useEffect(() => {
     setProfile(loadProfile());
     setDailyDone(!!store(`gl-bubble-daily-${todayKey()}`));
+    setBoosts({ ...START_BOOSTS, ...(store<Boosts>(BOOST_KEY) ?? {}) });
+    setTouch(window.matchMedia("(pointer: coarse)").matches);
+    g.current.reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     begin(takeDailyLink() ? "daily" : "easy");
+    setMusicTrack(bubbleMusic);
+    return () => setMusicTrack(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // full screen: the board grows to the room under the bar
+  useEffect(() => {
+    const html = document.documentElement;
+    const check = () => {
+      const on = html.classList.contains("gl-full");
+      setFull(on);
+      if (on) requestAnimationFrame(() => setFullTop(Math.round(wrap.current?.getBoundingClientRect().top ?? 0)));
+    };
+    check();
+    const mo = new MutationObserver(check);
+    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("gl-relayout", check);
+    return () => {
+      mo.disconnect();
+      window.removeEventListener("gl-relayout", check);
+    };
+  }, []);
+
+  const saveBoosts = (b: Boosts) => {
+    setBoosts(b);
+    store(BOOST_KEY, b);
+  };
 
   /* ---------- coordinates ---------- */
   const toUnits = (clientX: number, clientY: number): Pt => {
@@ -228,9 +328,27 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
         daily,
       });
       setProfile({ ...p });
+      const nStars = starsFor(st);
+      // progress and rewards: boosters for a first 3-star finish, every fifth level, and the daily
+      const earned: Booster[] = [];
       if (daily) {
+        if (won && !store(`gl-bubble-daily-${daily}`)) earned.push(pick(BOOSTERS), pick(BOOSTERS));
         store(`gl-bubble-daily-${daily}`, 1);
         setDailyDone(true);
+      } else if (won) {
+        const map = store<Record<string, number>>(starsKey(st.mode)) ?? {};
+        const before = map[st.level.n] ?? 0;
+        if (nStars > before) map[st.level.n] = nStars;
+        store(starsKey(st.mode), map);
+        if (nStars === 3 && before < 3) earned.push(pick(BOOSTERS));
+        if (!before && st.level.n % 5 === 0) earned.push(pick(BOOSTERS));
+        const at = store<number>(levelKey(st.mode)) ?? 1;
+        if (st.level.n + 1 > at) store(levelKey(st.mode), st.level.n + 1);
+      }
+      if (earned.length) {
+        const b = { ...boostsRef.current };
+        for (const e of earned) b[e]++;
+        saveBoosts(b);
       }
       const prevBest = store<number>(bestKey(st.mode)) ?? 0;
       const newBest = won && st.score > prevBest;
@@ -238,48 +356,150 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
         store(bestKey(st.mode), st.score);
         setBest(st.score);
       }
+      setMusicIntensity(0);
       if (won) {
-        sfx.win();
+        bsSfx.win();
         haptic([20, 40, 20, 40, 60]);
         particles.current?.fireworks();
-        say("win", t.hop.win);
+        // "You cleared the pond!" only when it is really empty; other goals just finish the level
+        say("win", st.grid.every((row) => row.every((v) => v < 0)) ? t.hop.win : lv.doneBody);
       } else {
-        sfx.boom();
+        bsSfx.lose();
         haptic([60, 40, 120]);
-        setShake(true);
-        setTimeout(() => setShake(false), 500);
+        if (!gg.reduced) {
+          setShake(true);
+          setTimeout(() => setShake(false), 500);
+        }
         say("lost", t.hop.lost);
       }
+      const n = st.level.n;
+      const out = st.shotsLeft <= 0 && lowestRow(st.grid) + st.drops < DEAD;
+      const earnedText = earned.length ? [...new Set(earned)].map((e) => lv.earned(lv.boosters[e])).join(" ") : "";
       setTimeout(
         () =>
           setEnd({
             result: won ? "won" : "lost",
-            title: won ? t.winTitle : t.loseTitle,
-            body: won ? t.winBody : t.loseBody,
-            stars: starsFor(st),
+            title: won ? (st.mode === "daily" ? t.winTitle : lv.doneTitle(n)) : out ? lv.outTitle : t.loseTitle,
+            body: won ? `${earnedText || lv.doneBody}` : out ? lv.outBody : t.loseBody,
+            stars: nStars,
             cells: [
               { label: c.score, value: st.score.toLocaleString(locale) },
               { label: t.shots, value: String(st.shots) },
-              {
-                label: c.best,
-                value: Math.max(prevBest, won ? st.score : 0).toLocaleString(
-                  locale,
-                ),
-              },
+              { label: c.best, value: Math.max(prevBest, won ? st.score : 0).toLocaleString(locale) },
             ],
             xp: r.xpGained,
             hats: r.newHats,
             leveled: r.leveledUp,
             newBest,
-            primary: {
-              label: c.playAgain,
-              onClick: () => begin(st.mode === "daily" ? "medium" : st.mode),
-            },
+            primary:
+              st.mode === "daily"
+                ? { label: c.playAgain, onClick: () => begin("medium") }
+                : won
+                  ? { label: lv.nextLevel, onClick: () => begin(st.mode, n + 1) }
+                  : { label: lv.tryAgain, onClick: () => begin(st.mode, n) },
+            secondary: st.mode !== "daily" && won ? { label: lv.replay, onClick: () => begin(st.mode, n) } : undefined,
           }),
-        won ? 1100 : 900,
+        won ? 1300 : 900,
       );
     },
-    [profile, say, t, c, locale, begin],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [profile, say, t, c, locale, begin, lv],
+  );
+  const boostsRef = useRef(boosts);
+  boostsRef.current = boosts;
+
+  /** Everything a shot does on screen: sparks, beams, shards, falls, sounds, Hops. */
+  const show = useCallback(
+    (st: State, res: Result, before: number) => {
+      const gg = g.current;
+      const now = performance.now();
+      const rd = gg.reduced;
+      const at = (q: Cell) => centre(q.r, q.c, before);
+      // a star: beams to every bubble of its colour first
+      for (const sr of res.stars) {
+        const from = at(sr);
+        gg.fx.push({ k: "glow", x: from.x, y: from.y, col: "#FFE9B0", t0: now, life: 500, r: 2.4 });
+        for (const p of res.popped)
+          if (p.v === sr.colour) {
+            const to = at(p);
+            gg.fx.push({ k: "beam", x0: from.x, y0: from.y, x1: to.x, y1: to.y, col: "#FFE9B0", t0: now, life: 520 });
+          }
+        bsSfx.star();
+      }
+      const delayBase = res.stars.length ? 160 : 0;
+      res.popped.forEach((p, i) => {
+        const q = at(p);
+        gg.fx.push(...popFx(q.x, q.y, tint(p.v), now, rd, delayBase + i * 22));
+      });
+      res.burned.forEach((p, i) => {
+        const q = at(p);
+        gg.fx.push({ k: "flame", x: q.x, y: q.y, t0: now + i * 18, life: 520, r: 1.6 });
+        gg.fx.push(...popFx(q.x, q.y, "#FFD08A", now, rd, i * 18));
+      });
+      for (const b of res.blasts) {
+        const q = at(b);
+        gg.fx.push(...blastFx(q.x, q.y, now, rd));
+      }
+      for (const p of res.thawed) {
+        const q = at(p);
+        gg.fx.push(...iceFx(q.x, q.y, now, rd));
+      }
+      for (const p of res.unchained) {
+        const q = at(p);
+        gg.fx.push(...chainFx(q.x, q.y, now));
+      }
+      for (const p of res.freed) {
+        const q = at(p);
+        gg.fx.push({ k: "turtle", x: q.x, y: q.y, t0: now, life: 1400 });
+        gg.fx.push({ k: "text", x: q.x, y: q.y - 1, text: "+500", col: "#9DF2E0", t0: now, life: 1100, size: 0.9 });
+      }
+      for (const p of res.dropped) {
+        const q = at(p);
+        const vy = -2 - Math.random() * 4;
+        const tt = (-vy + Math.sqrt(vy * vy + 2 * GRAV * Math.max(0.5, POCKET_Y + 0.4 - q.y))) / GRAV;
+        const tx = ((p.pocket + 0.5) * W) / POCKETS.length + (Math.random() - 0.5) * 1.6;
+        gg.falls.push({ x: q.x, y: q.y, vx: (tx - q.x) / tt, vy, v: p.v, pocket: p.pocket });
+      }
+      // the score for the shot, where it landed
+      const spot = res.cell ? at(res.cell) : res.burned.length ? at(res.burned[Math.floor(res.burned.length / 2)]) : null;
+      if (spot && res.gained > 0)
+        gg.fx.push({ k: "text", x: spot.x, y: spot.y, text: `+${res.gained.toLocaleString(locale)}`, col: "#FFF6D6", t0: now + 120, life: 900, size: 0.95 });
+      if (res.combo >= 2 && res.gained > 0) {
+        gg.fx.push({ k: "text", x: W / 2, y: 11, text: lv.combo(res.combo), col: "#F2BE52", t0: now + 80, life: 1100, size: 1.6 });
+        bsSfx.combo(res.combo);
+      }
+      if (res.bonus > 0)
+        gg.fx.push({ k: "text", x: W / 2, y: 14, text: `+${res.bonus.toLocaleString(locale)}`, col: "#C8F53B", t0: now + 400, life: 1400, size: 1.3 });
+      // sounds and feel
+      if (res.blasts.length) {
+        bsSfx.bomb();
+        haptic([20, 30, 40]);
+        if (!rd) {
+          setShake(true);
+          setTimeout(() => setShake(false), 380);
+        }
+      }
+      if (res.shot === RAINBOW_SHOT) bsSfx.rainbow();
+      if (res.popped.length) bsSfx.pop(res.popped.length, res.combo);
+      else if (!res.burned.length && !res.blasts.length) bsSfx.stick();
+      if (res.burned.length) bsSfx.burn();
+      if (res.dropped.length) setTimeout(() => bsSfx.fall(res.dropped.length), 160);
+      if (res.thawed.length) bsSfx.ice();
+      if (res.unchained.length) setTimeout(() => bsSfx.chain(), 60);
+      if (res.freed.length) setTimeout(() => bsSfx.freed(), 120);
+      haptic(res.dropped.length ? [10, 30, 16] : res.popped.length ? 10 : 4);
+      if (res.ceiling) {
+        if (!rd) {
+          setShake(true);
+          setTimeout(() => setShake(false), 350);
+        }
+        bsSfx.ceiling();
+      }
+      // the music lifts with a combo or when it's getting tight
+      const low = lowestRow(st.grid) + st.drops;
+      setMusicIntensity(st.over ? 0 : res.combo >= 3 || low >= DEAD - 2 || st.shotsLeft <= 3 ? 0.8 : res.combo >= 2 ? 0.4 : 0);
+    },
+    [locale, lv],
   );
 
   const land = useCallback(() => {
@@ -289,80 +509,46 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
     if (!st || !f) return;
     gg.flight = null;
     const before = st.drops;
-    const res = shoot(st, f.cell);
-    gg.land = { r: f.cell.r, c: f.cell.c, t: performance.now() };
-    const now = performance.now();
-    res.popped.forEach((p, i) => {
-      const q = centre(p.r, p.c, before);
-      gg.pops.push({ x: q.x, y: q.y, v: p.v, t: now, delay: i * 28 });
-      setTimeout(() => {
-        const sp = toStage(q);
-        particles.current?.splash(sp.x, sp.y, 0.45);
-      }, i * 28);
-    });
-    for (const p of res.dropped) {
-      const q = centre(p.r, p.c, before);
-      gg.falls.push({
-        x: q.x,
-        y: q.y,
-        vx: (Math.random() - 0.5) * 6,
-        vy: -2 - Math.random() * 5,
-        v: p.v,
-        rot: 0,
-      });
-    }
-    if (res.popped.length) {
-      sfx.pop(Math.min(8, res.popped.length));
-      if (res.dropped.length)
-        setTimeout(() => sfx.cascade(res.dropped.length * 3), 180);
-      haptic(res.dropped.length ? [10, 30, 16] : 10);
-    } else {
-      sfx.tap();
-      haptic(4);
-    }
-    if (res.ceiling) {
-      setShake(true);
-      setTimeout(() => setShake(false), 350);
-      sfx.unflag();
-    }
+    const res = f.v === FIRE ? fireball(st, f.angle) : f.cell ? shoot(st, f.cell) : null;
+    if (!res) return;
+    if (res.cell) gg.land = { r: res.cell.r, c: res.cell.c, t: performance.now() };
+    show(st, res, before);
     sync();
     if (st.over) return finish(st);
 
-    const left = count(st.grid);
+    const left = turtlesLeft(st.grid);
     const low = lowestRow(st.grid) + st.drops;
-    if (res.dropped.length >= 4) say("happy", t.hop.drop(res.dropped.length));
-    else if (res.ceiling)
-      say(low >= DEAD - 2 ? "nervous" : "think", t.hop.ceiling);
+    if (res.freed.length) say("happy", st.level.goal.kind === "turtles" && left ? `${lv.freed} ${lv.goal.turtles(left)}` : lv.freed);
+    else if (res.dropped.length >= 4) say("happy", t.hop.drop(res.dropped.length));
+    else if (res.ceiling) say(low >= DEAD - 2 ? "nervous" : "think", t.hop.ceiling);
     else if (low >= DEAD - 2 && st.untilDrop <= 2) say("nervous", t.hop.close);
-    else if (st.untilDrop <= 2) say("nervous", t.hop.warn(st.untilDrop));
-    else if (left <= 6) say("happy", t.hop.few(left));
+    else if (st.untilDrop <= 2 && st.level.drop !== Infinity) say("nervous", t.hop.warn(st.untilDrop));
     else if (res.popped.length) {
-      if (Math.random() < 0.5) say("happy", pick(t.hop.pop));
-    } else if (Math.random() < 0.3) say("think", pick(t.hop.tip));
-  }, [finish, say, sync, t]);
+      if (Math.random() < 0.4) say("happy", pick(t.hop.pop));
+    } else if (Math.random() < 0.25) say("think", pick(t.hop.tip));
+  }, [finish, say, sync, t, lv, show]);
 
   const fire = useCallback(() => {
     const gg = g.current;
     const st = gg.s;
     if (!st || st.over || gg.flight || end) return;
     unlock();
-    const tr = trace(st.grid, st.drops, gg.angle);
-    if (!tr.cell) return;
+    const isFire = st.cur === FIRE;
+    const tr = trace(st.grid, st.drops, gg.angle, isFire);
+    if (!isFire && !tr.cell) return;
     const lens: number[] = [];
     let total = 0;
     for (let i = 1; i < tr.path.length; i++) {
-      const l = Math.hypot(
-        tr.path[i].x - tr.path[i - 1].x,
-        tr.path[i].y - tr.path[i - 1].y,
-      );
+      const l = Math.hypot(tr.path[i].x - tr.path[i - 1].x, tr.path[i].y - tr.path[i - 1].y);
       lens.push(l);
       total += l;
     }
-    gg.flight = { path: tr.path, lens, total, d: 0, cell: tr.cell, v: st.cur };
+    gg.flight = { path: tr.path, lens, total, d: 0, cell: tr.cell, v: st.cur, angle: gg.angle, trail: [] };
     gg.showAim = false;
     gg.teach = null;
     setLesson(null);
-    sfx.flag();
+    if (isFire) bsSfx.fire();
+    else bsSfx.shoot();
   }, [end]);
 
   const landRef = useRef(land);
@@ -373,20 +559,44 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
   const doSwap = useCallback(() => {
     const gg = g.current;
     const st = gg.s;
-    if (!st || st.over || gg.flight || end) return;
+    if (!st || st.over || gg.flight || end || st.cur >= FIRE) return;
     unlock();
     swapBubbles(st);
     gg.swapT = performance.now();
-    sfx.unflag();
+    bsSfx.swap();
     haptic(6);
+    sync();
     // a lesson that said "swap first" is now ready to shoot; any other one no longer fits
     if (gg.teach?.swap) gg.teach = { ...gg.teach, swap: false };
     else if (gg.teach) {
       gg.teach = null;
       setLesson(null);
     }
-    if (!gg.teach && Math.random() < 0.35) say("idle", t.hop.swap);
-  }, [end, say, t]);
+    if (!gg.teach && Math.random() < 0.3) say("idle", t.hop.swap);
+  }, [end, say, t, sync]);
+
+  const boost = (b: Booster) => {
+    const gg = g.current;
+    const st = gg.s;
+    if (!st || st.over || gg.flight || end) return;
+    unlock();
+    if (boosts[b] <= 0) {
+      say("think", lv.noBoosters);
+      return;
+    }
+    const loaded = b === "fire" ? FIRE : b === "bomb" ? BOMB_SHOT : b === "rainbow" ? RAINBOW_SHOT : -1;
+    if (loaded >= 0 && st.cur === loaded) return;
+    if (b === "aim" && st.longAim > 0) return;
+    loadBooster(st, b);
+    saveBoosts({ ...boosts, [b]: boosts[b] - 1 });
+    gg.teach = null;
+    setLesson(null);
+    gg.swapT = performance.now();
+    bsSfx.load();
+    haptic(8);
+    sync();
+    say("happy", lv.boosterReady[b]);
+  };
 
   /* ---------- Teach me ---------- */
   const useTeach = () => {
@@ -411,30 +621,25 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
                 ? tt.pair(col)
                 : tt.park(col);
     gg.teach = l;
-    // the launcher turns to Hops' aim: Space (or a tap on the dotted line's end) takes the shot
     gg.angle = l.angle;
     gg.showAim = false;
     setLesson(text);
     say("think", text);
-    sfx.flag();
+    bsSfx.load();
   };
 
   /* ---------- input ---------- */
+  // the floor strip (score pockets down to the bottom): on touch screens a slide there turns the aim
+  const inFloor = (p: Pt) => p.y > POCKET_Y - 0.2;
   const onDown = (e: RPointerEvent<HTMLCanvasElement>) => {
     if (e.button > 0) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     const p = toUnits(e.clientX, e.clientY);
-    const nearLauncher =
-      Math.hypot(p.x - LAUNCH.x, p.y - LAUNCH.y) < 1.7 ||
-      Math.hypot(p.x - NEXT.x, p.y - NEXT.y) < 1.4;
-    ptr.current = {
-      id: e.pointerId,
-      x: p.x,
-      y: p.y,
-      swap: nearLauncher,
-      moved: false,
-    };
-    if (!nearLauncher) {
+    const nearLauncher = Math.hypot(p.x - LAUNCH.x, p.y - LAUNCH.y) < 1.7 || Math.hypot(p.x - NEXT.x, p.y - NEXT.y) < 1.4;
+    const slide = !nearLauncher && inFloor(p) && e.pointerType !== "mouse";
+    ptr.current = { id: e.pointerId, x: p.x, y: p.y, swap: nearLauncher, moved: false, slide, a0: g.current.angle };
+    if (slide) g.current.showAim = true;
+    else if (!nearLauncher) {
       g.current.angle = angleTo(p);
       g.current.showAim = true;
     }
@@ -443,7 +648,7 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
     const p = toUnits(e.clientX, e.clientY);
     const pp = ptr.current;
     if (!pp) {
-      // a mouse hovering over the pond aims too
+      // a mouse hovering over the board aims too
       if (e.pointerType === "mouse" && p.y < LAUNCH.y - 1) {
         g.current.angle = angleTo(p);
         g.current.showAim = true;
@@ -453,6 +658,11 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
     if (pp.id !== e.pointerId) return;
     if (Math.hypot(p.x - pp.x, p.y - pp.y) > 0.9) pp.moved = true;
     if (pp.swap && !pp.moved) return;
+    if (pp.slide) {
+      g.current.angle = clampAngle(pp.a0 + (p.x - pp.x) * 0.11);
+      g.current.showAim = true;
+      return;
+    }
     if (p.y < LAUNCH.y - 0.4) {
       g.current.angle = angleTo(p);
       g.current.showAim = true;
@@ -464,6 +674,12 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
     if (!pp || pp.id !== e.pointerId) return;
     const p = toUnits(e.clientX, e.clientY);
     if (pp.swap && !pp.moved) return doSwap();
+    if (pp.slide) {
+      // a slide fires when you let go; a tap on the strip just shows the aim
+      if (pp.moved) fire();
+      else g.current.showAim = true;
+      return;
+    }
     // letting go below the launcher cancels the shot
     if (p.y >= LAUNCH.y - 0.4) {
       g.current.showAim = false;
@@ -478,29 +694,18 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
     g.current.showAim = false;
   };
 
-  // keyboard: arrows aim, space / up shoots, S or X swaps
+  // keyboard: arrows aim, space / up shoots, S or X swaps, 1–4 boosters
+  const boostRef = useRef(boost);
+  boostRef.current = boost;
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
-      if (
-        tag === "INPUT" ||
-        tag === "TEXTAREA" ||
-        tag === "BUTTON" ||
-        tag === "A"
-      )
-        return;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "BUTTON" || tag === "A") return;
       const gg = g.current;
-      if (
-        e.key === "ArrowLeft" ||
-        e.key === "ArrowRight" ||
-        e.key === "a" ||
-        e.key === "d"
-      ) {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === "a" || e.key === "d") {
         e.preventDefault();
         const dir = e.key === "ArrowLeft" || e.key === "a" ? -1 : 1;
-        gg.angle = clampAngle(
-          gg.angle + dir * (e.shiftKey ? 0.5 : 2) * (Math.PI / 180),
-        );
+        gg.angle = clampAngle(gg.angle + dir * (e.shiftKey ? 0.5 : 2) * (Math.PI / 180));
         gg.showAim = true;
       } else if (e.key === " " || e.key === "ArrowUp" || e.key === "Enter") {
         e.preventDefault();
@@ -508,13 +713,15 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
       } else if (e.key === "s" || e.key === "x" || e.key === "ArrowDown") {
         e.preventDefault();
         doSwap();
+      } else if (e.key >= "1" && e.key <= "4") {
+        boostRef.current(BOOSTERS[+e.key - 1]);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [fire, doSwap]);
 
-  // iOS: never let a drag on the pond scroll the page
+  // iOS: never let a drag on the board scroll the page
   useEffect(() => {
     const el = field.current;
     if (!el) return;
@@ -525,7 +732,7 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
       el.removeEventListener("touchmove", stop);
       el.removeEventListener("touchstart", stop);
     };
-  }, []);
+  }, [size.w]);
 
   // test hook: only when a test sets window.__GL_TEST__ before the page loads
   useEffect(() => {
@@ -535,6 +742,7 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
       __bubbleTrace?: (a: number) => Cell | null;
       __bubbleTeach?: () => BubbleLesson | null;
       __bubbleLoad?: (st: State) => void;
+      __bubbleState?: () => State | null;
     };
     if (!w.__GL_TEST__) return;
     w.__bubble = () => {
@@ -548,23 +756,22 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
             next: st.next,
             over: st.over,
             shots: st.shots,
+            shotsLeft: st.shotsLeft,
+            level: st.level.n,
+            goal: st.level.goal,
             busy: !!g.current.flight,
-            rect: {
-              left: r.left,
-              top: r.top,
-              width: r.width,
-              height: r.height,
-            },
+            rect: { left: r.left, top: r.top, width: r.width, height: r.height },
             W,
             H,
             launch: LAUNCH,
           }
         : null;
     };
+    w.__bubbleState = () => g.current.s;
     w.__bubbleTeach = () => g.current.teach;
     w.__bubbleLoad = (st: State) => {
       const gg = g.current;
-      gg.s = { ...st, grid: st.grid.map((r) => [...r]) };
+      gg.s = { ...st, grid: st.grid.map((r) => [...r]), mods: st.mods.map((r) => [...r]) };
       gg.teach = null;
       gg.vdrops = st.drops;
       setLesson(null);
@@ -606,36 +813,28 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
 
       // flight
       if (gg.flight) {
-        gg.flight.d += SPEED * dt;
-        if (gg.flight.d >= gg.flight.total) landRef.current();
+        const f = gg.flight;
+        f.d += SPEED * (f.v === FIRE ? 0.8 : 1) * dt;
+        const pos = along(f.path, f.lens, Math.min(f.d, f.total));
+        f.trail.push(pos);
+        if (f.trail.length > 10) f.trail.shift();
+        if (f.v === FIRE && !gg.reduced) gg.fx.push({ k: "flame", x: pos.x, y: pos.y, t0: now, life: 420, r: 1.3 });
+        if (f.d >= f.total) landRef.current();
       }
       // ceiling glides down
       gg.vdrops += (st.drops - gg.vdrops) * Math.min(1, dt * 10);
 
-      // background
-      if (!gg.bgCache) gg.bgCache = sceneCanvas("bubbleshooter-field", pw, ph, 1, { marks: false });
+      if (!gg.bgCache) gg.bgCache = makeBackground(pw, ph, k);
       ctx.drawImage(gg.bgCache, 0, 0);
 
       ctx.setTransform(k, 0, 0, k, 0, 0);
       const top = gg.vdrops * Math.sqrt(3);
       drawCeiling(ctx, top);
-
-      // danger line
       const low = lowestRow(st.grid) + st.drops;
-      const danger = low >= DEAD - 2;
-      ctx.save();
-      ctx.setLineDash([0.5, 0.45]);
-      ctx.lineWidth = 0.16;
-      ctx.strokeStyle = danger
-        ? `rgba(255, 107, 44, ${0.65 + 0.35 * Math.sin(now / 140)})`
-        : "rgba(238, 246, 238, 0.35)";
-      ctx.beginPath();
-      ctx.moveTo(0.3, DEAD_Y + 0.2);
-      ctx.lineTo(W - 0.3, DEAD_Y + 0.2);
-      ctx.stroke();
-      ctx.restore();
+      drawDanger(ctx, low >= DEAD - 2, now);
+      for (let i = 0; i < gg.glow.length; i++) gg.glow[i] = Math.max(0, gg.glow[i] - dt * 2.2);
+      drawPockets(ctx, gg.glow, gg.pocketLabels);
 
-      // bubbles
       const sprite = (v: number) => {
         const key = `${v}`;
         let spr = gg.sprites.get(key);
@@ -662,83 +861,64 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
           let sc = 1;
           if (ld) {
             const e = (now - ld.t) / 260;
-            if (ld.r === r && ld.c === cc)
-              sc = 1 + 0.12 * Math.sin(e * Math.PI);
-            else if (Math.abs(ld.r - r) <= 1 && Math.abs(ld.c - cc) <= 1)
-              y -= 0.12 * Math.sin(e * Math.PI);
+            if (ld.r === r && ld.c === cc) sc = 1 + 0.12 * Math.sin(e * Math.PI);
+            else if (Math.abs(ld.r - r) <= 1 && Math.abs(ld.c - cc) <= 1) y -= 0.12 * Math.sin(e * Math.PI);
           }
           drawB(p.x, y, v, sc);
+          const m = st.mods[r][cc];
+          if (m === ICE) drawIce(ctx, p.x, y);
+          else if (m === CHAIN) drawChain(ctx, p.x, y);
         }
       }
-      // the sponsor's logo rides on the top-row bubble nearest the middle; when that one pops it moves to the
-      // next, so it stays up until the top row is cleared (gamelake.com only)
+      // the sponsor's logo rides on the top-row bubble nearest the middle (gamelake.com only)
       const logo = logoRef.current;
       if (logo) {
         const mid = (width(0) - 1) / 2;
-        let best = -1;
+        let bestC = -1;
         for (let cc = 0; cc < width(0); cc++)
-          if (st.grid[0][cc] >= 0 && (best < 0 || Math.abs(cc - mid) < Math.abs(best - mid))) best = cc;
-        if (best >= 0) {
-          const p = centre(0, best, 0);
+          if (st.grid[0][cc] >= 0 && (bestC < 0 || Math.abs(cc - mid) < Math.abs(bestC - mid))) bestC = cc;
+        if (bestC >= 0) {
+          const p = centre(0, bestC, 0);
           drawLogoBadge(ctx, logo, p.x, p.y + top, 0.66, { ring: "rgba(255,255,255,0.85)" });
         }
       }
 
-      // pops: swell and fade
-      gg.pops = gg.pops.filter((p) => now - p.t - p.delay < 240);
-      for (const p of gg.pops) {
-        const e = Math.max(0, (now - p.t - p.delay) / 240);
-        drawB(
-          p.x,
-          p.y - st.drops * Math.sqrt(3) + top,
-          p.v,
-          1 + e * 0.5,
-          1 - e,
-        );
-        if (e > 0) {
-          ctx.strokeStyle = `rgba(255,255,255,${0.7 * (1 - e)})`;
-          ctx.lineWidth = 0.12;
-          ctx.beginPath();
-          ctx.arc(
-            p.x,
-            p.y - st.drops * Math.sqrt(3) + top,
-            1 + e * 1.2,
-            0,
-            Math.PI * 2,
-          );
-          ctx.stroke();
-        }
-      }
-
-      // falling bubbles splash into the water at the bottom
+      // falling bubbles drop into the score pockets
       for (const f of gg.falls) {
-        f.vy += 42 * dt;
+        f.vy += GRAV * dt;
         f.x += f.vx * dt;
         f.y += f.vy * dt;
-        f.rot += f.vx * dt;
-        if (f.x < 1 || f.x > W - 1) f.vx = -f.vx;
       }
       gg.falls = gg.falls.filter((f) => {
-        if (f.y > H - 0.6) {
-          const sp = toStage({ x: f.x, y: H - 0.6 });
-          particles.current?.splash(sp.x, sp.y, 0.7);
-          if (Math.random() < 0.4) particles.current?.ripple(sp.x, sp.y, 26);
+        if (f.y >= POCKET_Y + 0.4) {
+          gg.glow[f.pocket] = 1;
+          const val = POCKETS[f.pocket];
+          gg.fx.push({ k: "text", x: ((f.pocket + 0.5) * W) / POCKETS.length, y: POCKET_Y - 0.5, text: `+${val}`, col: tint(f.v), t0: now, life: 700, size: 0.7 });
+          if (now - gg.pocketSfx > 70) {
+            gg.pocketSfx = now;
+            bsSfx.pocket(val);
+          }
           return false;
         }
         return true;
       });
       for (const f of gg.falls) drawB(f.x, f.y, f.v);
 
-      // aim line
+      // effects
+      ctx.save();
+      ctx.translate(0, top - st.drops * Math.sqrt(3));
+      gg.fx = stepAndDrawFx(ctx, gg.fx, now, dt);
+      ctx.restore();
+
+      // aim line: long aim (a booster, or Easy) shows the whole path and where it sticks
+      const isFire = st.cur === FIRE;
       if (gg.showAim && !gg.flight && !st.over) {
-        const tr = trace(st.grid, st.drops, gg.angle);
-        const dots = aimDots(tr, CONFIG[st.mode].aim);
-        const col = COLOURS[st.cur].fill;
+        const long = st.longAim > 0 || st.level.aim === Infinity || isFire;
+        const tr = trace(st.grid, st.drops, gg.angle, isFire);
+        const dots = aimDots(tr, long ? Infinity : st.level.aim, 1.15, long ? 2 : 1);
+        const col = tint(st.cur);
         dots.forEach((d, i) => {
-          const fade =
-            CONFIG[st.mode].aim === Infinity
-              ? 1
-              : Math.max(0.15, 1 - i / dots.length);
+          const fade = long ? 1 : Math.max(0.15, 1 - i / dots.length);
           ctx.globalAlpha = 0.9 * fade;
           ctx.fillStyle = i % 2 ? "#ffffff" : col;
           ctx.beginPath();
@@ -746,8 +926,7 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
           ctx.fill();
         });
         ctx.globalAlpha = 1;
-        if (CONFIG[st.mode].aim === Infinity && tr.cell) {
-          // ghost of where it will stick
+        if (long && tr.cell && !isFire) {
           const q = centre(tr.cell.r, tr.cell.c, 0);
           ctx.strokeStyle = "rgba(255,255,255,0.55)";
           ctx.lineWidth = 0.1;
@@ -767,7 +946,7 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
         ctx.save();
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
-        ctx.strokeStyle = "rgba(6, 21, 30, 0.45)";
+        ctx.strokeStyle = "rgba(6, 12, 30, 0.45)";
         ctx.lineWidth = 0.42;
         ctx.setLineDash([0.05, 0.75]);
         ctx.beginPath();
@@ -789,7 +968,6 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
         drawB(q.x, q.y + top, l.swap ? st.next : st.cur, 0.92);
         ctx.globalAlpha = 1;
         if (l.swap) {
-          // point at the waiting bubble: swap it in first
           ctx.strokeStyle = "#C8F53B";
           ctx.lineWidth = 0.18;
           ctx.globalAlpha = 0.6 + 0.4 * pulse;
@@ -801,54 +979,60 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
         ctx.restore();
       }
 
-      // launcher: lily pad, pointer, current + next bubble, ceiling pips
-      drawLauncher(ctx, gg.angle, now);
+      // launcher, the flying bubble with its trail, current + next
+      drawLauncher(ctx, gg.angle, now, tint(st.cur));
       if (gg.flight) {
         const f = gg.flight;
-        let d = f.d;
-        let i = 0;
-        while (i < f.lens.length - 1 && d > f.lens[i]) d -= f.lens[i++];
-        const a = f.path[i];
-        const b = f.path[i + 1];
-        const kk = Math.min(1, d / f.lens[i]);
-        drawB(a.x + (b.x - a.x) * kk, a.y + (b.y - a.y) * kk, f.v);
+        const col = tint(f.v);
+        f.trail.forEach((p, i) => {
+          const a = (i + 1) / f.trail.length;
+          ctx.globalAlpha = a * (f.v === RAINBOW_SHOT ? 0.5 : 0.28);
+          ctx.fillStyle = f.v === RAINBOW_SHOT ? `hsl(${(now / 3 + i * 36) % 360}, 80%, 72%)` : col;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 0.45 + a * 0.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        const pos = along(f.path, f.lens, Math.min(f.d, f.total));
+        drawB(pos.x, pos.y, f.v);
       } else if (!st.over || st.over === "lost") {
         const sw = Math.min(1, (now - gg.swapT) / 180);
+        if (st.cur >= FIRE) {
+          // a booster in the launcher glows
+          ctx.save();
+          ctx.globalAlpha = 0.35 + 0.2 * Math.sin(now / 200);
+          ctx.fillStyle = tint(st.cur);
+          ctx.beginPath();
+          ctx.arc(LAUNCH.x, LAUNCH.y, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
         drawB(LAUNCH.x, LAUNCH.y, st.cur, 0.75 + 0.25 * sw);
       }
       if (!st.over) drawB(NEXT.x, NEXT.y, st.next, 0.7);
       // swap arrows between the two
-      ctx.strokeStyle = "rgba(238,246,238,0.85)";
+      ctx.strokeStyle = "rgba(238,242,255,0.75)";
       ctx.lineWidth = 0.14;
       ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.arc(
-        LAUNCH.x + 1.95,
-        LAUNCH.y + 0.4,
-        0.55,
-        Math.PI * 1.1,
-        Math.PI * 1.9,
-      );
+      ctx.arc(LAUNCH.x + 1.95, LAUNCH.y + 0.4, 0.55, Math.PI * 1.1, Math.PI * 1.9);
       ctx.stroke();
       ctx.beginPath();
       ctx.moveTo(LAUNCH.x + 2.45, LAUNCH.y + 0.05);
       ctx.lineTo(LAUNCH.x + 2.5, LAUNCH.y + 0.45);
       ctx.lineTo(LAUNCH.x + 2.12, LAUNCH.y + 0.33);
       ctx.stroke();
-      // pips: shots left before the ceiling drops
-      const total = CONFIG[st.mode].drop;
-      const pw2 = 0.62;
-      const x0 = LAUNCH.x - ((total - 1) * pw2) / 2;
-      for (let i = 0; i < total; i++) {
-        ctx.fillStyle =
-          i < st.untilDrop
-            ? st.untilDrop <= 2
-              ? "#FF6B2C"
-              : "#C8F53B"
-            : "rgba(238,246,238,0.25)";
-        ctx.beginPath();
-        ctx.arc(x0 + i * pw2, H - 0.45, 0.17, 0, Math.PI * 2);
-        ctx.fill();
+      // pips: shots left before the ceiling drops (levels where it moves)
+      if (st.level.drop !== Infinity) {
+        const total = Math.round(st.level.drop);
+        const pw2 = 0.62;
+        const x0 = LAUNCH.x - ((total - 1) * pw2) / 2;
+        for (let i = 0; i < total; i++) {
+          ctx.fillStyle = i < st.untilDrop ? (st.untilDrop <= 2 ? "#F29468" : "#C8F53B") : "rgba(238,242,255,0.22)";
+          ctx.beginPath();
+          ctx.arc(x0 + i * pw2, H - 0.42, 0.16, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
     };
     raf = requestAnimationFrame(frame);
@@ -857,11 +1041,10 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
 
   /* ---------- layout ---------- */
   const phone = size.w > 0 && size.w < 560;
-  const avail = size.avail - (phone ? 490 : 400);
-  const fieldW = Math.max(
-    240,
-    Math.floor(Math.min(size.w - (phone ? 0 : 8), 500, avail / ASPECT)),
-  );
+  // the bar over the board and the booster tray under it
+  const extra = 112;
+  const avail = full ? size.avail - fullTop - extra - 18 : size.avail - (phone ? 490 : 250) - extra + (phone ? 60 : 0);
+  const fieldW = Math.max(phone ? 240 : 340, Math.floor(Math.min(size.w - (phone ? 0 : 8), full ? 620 : 500, avail / ASPECT)));
   const k = fieldW / W;
 
   const modes = [
@@ -871,34 +1054,30 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
     { id: "daily", label: c.daily, daily: true, done: dailyDone },
   ];
 
+  const top = hud ? Math.max(1, hud.marks[1] * 1.12) : 1;
+  const pct = hud ? Math.min(1, hud.score / top) : 0;
+  const goalShort = hud
+    ? hud.goal.kind === "turtles"
+      ? lv.goal.turtles(hud.goal.need)
+      : hud.goal.kind === "drop"
+        ? lv.goal.drop(hud.goal.need)
+        : hud.goal.kind === "score"
+          ? lv.goal.score(hud.goal.need.toLocaleString(locale))
+          : lv.goal.clear
+    : "";
+
   return (
     <GameShell
       locale={locale}
-      scene="connect4"
+      scene="bubbleshooter"
       modes={modes}
       mode={mode}
       onMode={(m) => begin(m as Mode)}
       stats={
         <>
-          <Stat label={t.bubbles}>
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              aria-hidden="true"
-            >
-              <circle cx="8" cy="9" r="4.5" />
-              <circle cx="16" cy="9" r="4.5" />
-              <circle cx="12" cy="16.5" r="4.5" />
-            </svg>
-            <b>{hud.left}</b>
-          </Stat>
-          <Stat label={c.score} hot={hud.score > 0}>
+          <Stat label={c.score} hot={(hud?.score ?? 0) > 0}>
             <StarIcon />
-            <b>{hud.score.toLocaleString(locale)}</b>
+            <b>{(hud?.score ?? 0).toLocaleString(locale)}</b>
           </Stat>
           <Stat label={c.best}>
             <span aria-hidden="true">🏆</span>
@@ -917,57 +1096,102 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
       lesson={lesson}
       teach={{ onClick: useTeach, disabled: !!end }}
       below={
-        <div className={sh.controls}>
-                    <button
-            type="button"
-            className={`${sh.btn} ${s.ctl}`}
-            onClick={doSwap}
-            disabled={!!end}
-          >
+        <div className={`${sh.controls} ${s.fsHide}`}>
+          <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={doSwap} disabled={!!end}>
             ⇄ {t.swap}
           </button>
-          <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={() => begin(mode)}>
+          <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={() => begin(mode, hud?.level)}>
             {c.newGame}
           </button>
         </div>
       }
     >
       <div ref={wrap} className={s.wrap}>
-        {size.w > 0 && (
-          <div
-            ref={field}
-            className={s.field}
-            style={{ width: fieldW, height: Math.round(fieldW * ASPECT) }}
-            data-until={hud.until}
-          >
-            <canvas
-              ref={canvas}
-              className={s.canvas}
-              aria-label={`Bubble Shooter. ${t.help}`}
-              role="img"
-              onPointerDown={onDown}
-              onPointerMove={onMove}
-              onPointerUp={onUp}
-              onPointerCancel={onCancel}
-              onPointerLeave={(e) => {
-                if (e.pointerType === "mouse" && !ptr.current)
-                  g.current.showAim = false;
-              }}
-            />
-            <div
-              className={s.hop}
-              style={{
-                left: (LAUNCH.x - 7.6) * k,
-                top: (LAUNCH.y - 2.4) * k,
-                width: 4.4 * k,
-                height: 4.4 * k,
-              }}
-            >
-              <Mascot
-                mood={mood}
-                size={Math.round(4.4 * k)}
-                hat={profile?.hat ?? "none"}
+        {size.w > 0 && hud && (
+          <div className={s.board} style={{ width: fieldW }}>
+            <div className={s.bar}>
+              <div className={s.lvl}>
+                <small>{mode === "daily" ? c.daily : lv.level}</small>
+                <b>
+                  {mode === "daily" ? dailyNumber() : hud.level}
+                  {hud.boss && <span className={s.boss}>{lv.boss}</span>}
+                </b>
+              </div>
+              <div className={s.prog}>
+                <div className={s.track} aria-hidden="true">
+                  <span className={s.fill} style={{ width: `${pct * 100}%` }} />
+                  {[hud.marks[0] / top, hud.marks[1] / top].map((m, i) => (
+                    <span key={i} className={`${s.mark} ${hud.score >= hud.marks[i] ? s.markOn : ""}`} style={{ left: `${m * 100}%` }}>
+                      ★
+                    </span>
+                  ))}
+                </div>
+                <div className={s.goal}>
+                  {goalShort}
+                  {hud.goal.kind !== "score" && (
+                    <b>
+                      {" "}
+                      {hud.have}/{hud.need}
+                    </b>
+                  )}
+                </div>
+              </div>
+              <div className={`${s.shots} ${hud.shotsLeft <= 3 ? s.shotsLow : ""}`} title={lv.shotsLeft}>
+                <b>{hud.shotsLeft}</b>
+                <small>{lv.shotsLeft}</small>
+              </div>
+            </div>
+            <div ref={field} className={s.field} style={{ width: fieldW, height: Math.round(fieldW * ASPECT) }}>
+              <canvas
+                ref={canvas}
+                className={s.canvas}
+                aria-label={`Bubble Shooter. ${t.help}`}
+                role="img"
+                onPointerDown={onDown}
+                onPointerMove={onMove}
+                onPointerUp={onUp}
+                onPointerCancel={onCancel}
+                onPointerLeave={(e) => {
+                  if (e.pointerType === "mouse" && !ptr.current) g.current.showAim = false;
+                }}
               />
+              <div
+                className={s.hop}
+                style={{ left: (LAUNCH.x - 7.8) * k, top: (LAUNCH.y - 2.0) * k, width: 3.8 * k, height: 3.8 * k }}
+              >
+                <Mascot mood={mood} size={Math.round(3.8 * k)} hat={profile?.hat ?? "none"} />
+              </div>
+              {touch && hud.level <= 3 && mode !== "daily" && !end && (
+                <span className={s.slideHint} style={{ top: (POCKET_Y + 0.08) * k, height: 0.95 * k }}>
+                  ⟷ {lv.slideAim}
+                </span>
+              )}
+            </div>
+            <div className={s.tray}>
+              {BOOSTERS.map((b, i) => {
+                const on =
+                  (b === "fire" && hud.cur === FIRE) ||
+                  (b === "bomb" && hud.cur === BOMB_SHOT) ||
+                  (b === "rainbow" && hud.cur === RAINBOW_SHOT) ||
+                  (b === "aim" && hud.longAim > 0);
+                return (
+                  <button
+                    key={b}
+                    type="button"
+                    className={`${s.boost} ${on ? s.boostOn : ""}`}
+                    onClick={() => boost(b)}
+                    disabled={!!end}
+                    title={`${lv.boosters[b]}: ${lv.boosterHelp[b]} (${i + 1})`}
+                    aria-label={`${lv.boosters[b]} (${boosts[b]})`}
+                  >
+                    <span className={s.boostIcon} aria-hidden="true">
+                      {BOOST_ICON[b]}
+                    </span>
+                    <span className={`${s.count} ${boosts[b] ? "" : s.countZero}`}>{b === "aim" && hud.longAim > 0 ? hud.longAim : boosts[b]}</span>
+                    <small>{lv.boosters[b]}</small>
+                  </button>
+                );
+              })}
             </div>
           </div>
         )}
@@ -975,178 +1199,4 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
       <Particles ref={particles} />
     </GameShell>
   );
-}
-
-/* ---------------- drawing ---------------- */
-
-function drawCeiling(ctx: CanvasRenderingContext2D, top: number) {
-  // a reed mat that slides down as the ceiling drops
-  if (top > 0.01) {
-    ctx.fillStyle = "#6b4a22";
-    ctx.fillRect(0, 0, W, top);
-    ctx.strokeStyle = "rgba(255, 220, 150, 0.25)";
-    ctx.lineWidth = 0.08;
-    for (let x = 0.5; x < W; x += 0.9) {
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, top);
-      ctx.stroke();
-    }
-  }
-  const g = ctx.createLinearGradient(0, top - 0.1, 0, top + 0.5);
-  g.addColorStop(0, "#c9924a");
-  g.addColorStop(1, "#7a5226");
-  ctx.fillStyle = g;
-  ctx.fillRect(0, top - 0.05, W, 0.45);
-  ctx.fillStyle = "rgba(4, 30, 40, 0.35)";
-  ctx.fillRect(0, top + 0.4, W, 0.15);
-}
-
-function drawLauncher(
-  ctx: CanvasRenderingContext2D,
-  angle: number,
-  now: number,
-) {
-  // lily pad under the launcher
-  ctx.save();
-  ctx.translate(LAUNCH.x, LAUNCH.y + 0.7);
-  ctx.fillStyle = "rgba(4, 30, 40, 0.35)";
-  ctx.beginPath();
-  ctx.ellipse(0.15, 0.18, 2.0, 0.8, 0, 0, Math.PI * 2);
-  ctx.fill();
-  const pad = ctx.createRadialGradient(-0.5, -0.3, 0.1, 0, 0, 2.1);
-  pad.addColorStop(0, "#9be36b");
-  pad.addColorStop(1, "#3f8c1e");
-  ctx.fillStyle = pad;
-  ctx.beginPath();
-  ctx.moveTo(0, 0);
-  ctx.ellipse(0, 0, 1.9, 0.72, 0, -Math.PI / 2 + 0.25, Math.PI * 1.5 - 0.05);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-  // pointer
-  ctx.save();
-  ctx.translate(LAUNCH.x, LAUNCH.y);
-  ctx.rotate(angle);
-  const bob = Math.sin(now / 300) * 0.05;
-  ctx.fillStyle = "rgba(238, 246, 238, 0.9)";
-  ctx.beginPath();
-  ctx.moveTo(0, -1.85 - bob);
-  ctx.lineTo(0.36, -1.3 - bob);
-  ctx.lineTo(-0.36, -1.3 - bob);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-}
-
-/** A glossy water-droplet bubble with its colour's symbol, pre-rendered once per size. */
-function makeSprite(v: number, k: number): HTMLCanvasElement {
-  const col = COLOURS[v] ?? COLOURS[0];
-  const R = k; // one unit = one radius, in device px
-  const size = Math.ceil(R * 2 + 4);
-  const cv = document.createElement("canvas");
-  cv.width = size;
-  cv.height = size;
-  const ctx = cv.getContext("2d")!;
-  ctx.translate(size / 2, size / 2);
-  const r = R * 0.96;
-  // soft shadow
-  ctx.fillStyle = "rgba(4, 30, 40, 0.28)";
-  ctx.beginPath();
-  ctx.arc(r * 0.06, r * 0.1, r, 0, Math.PI * 2);
-  ctx.fill();
-  // body
-  const grd = ctx.createRadialGradient(
-    -r * 0.35,
-    -r * 0.4,
-    r * 0.1,
-    0,
-    0,
-    r * 1.05,
-  );
-  grd.addColorStop(0, "#ffffff");
-  grd.addColorStop(0.18, lighten(col.fill));
-  grd.addColorStop(0.62, col.fill);
-  grd.addColorStop(1, col.dark);
-  ctx.fillStyle = grd;
-  ctx.beginPath();
-  ctx.arc(0, 0, r, 0, Math.PI * 2);
-  ctx.fill();
-  // rim light
-  ctx.strokeStyle = "rgba(255,255,255,0.45)";
-  ctx.lineWidth = Math.max(1, r * 0.06);
-  ctx.beginPath();
-  ctx.arc(0, 0, r * 0.94, Math.PI * 0.15, Math.PI * 0.85);
-  ctx.stroke();
-  // symbol
-  ctx.fillStyle = col.ink;
-  ctx.globalAlpha = 0.85;
-  drawSymbol(ctx, col.sym, r * 0.46);
-  ctx.globalAlpha = 1;
-  // glossy highlight
-  ctx.fillStyle = "rgba(255,255,255,0.75)";
-  ctx.beginPath();
-  ctx.ellipse(-r * 0.38, -r * 0.48, r * 0.3, r * 0.16, -0.6, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = "rgba(255,255,255,0.5)";
-  ctx.beginPath();
-  ctx.arc(r * 0.5, r * 0.45, r * 0.08, 0, Math.PI * 2);
-  ctx.fill();
-  return cv;
-}
-
-function lighten(hex: string): string {
-  const n = parseInt(hex.slice(1), 16);
-  const f = (x: number) => Math.round(x + (255 - x) * 0.45);
-  return `rgb(${f((n >> 16) & 255)}, ${f((n >> 8) & 255)}, ${f(n & 255)})`;
-}
-
-function drawSymbol(ctx: CanvasRenderingContext2D, sym: string, s: number) {
-  ctx.beginPath();
-  if (sym === "heart") {
-    ctx.moveTo(0, s * 0.85);
-    ctx.bezierCurveTo(-s * 1.3, -s * 0.05, -s * 0.65, -s * 1.05, 0, -s * 0.4);
-    ctx.bezierCurveTo(s * 0.65, -s * 1.05, s * 1.3, -s * 0.05, 0, s * 0.85);
-  } else if (sym === "star") {
-    for (let i = 0; i < 10; i++) {
-      const a = -Math.PI / 2 + (i * Math.PI) / 5;
-      const rr = i % 2 ? s * 0.45 : s;
-      ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
-    }
-    ctx.closePath();
-  } else if (sym === "leaf") {
-    ctx.moveTo(-s * 0.8, s * 0.8);
-    ctx.quadraticCurveTo(-s * 0.9, -s * 0.9, s * 0.85, -s * 0.85);
-    ctx.quadraticCurveTo(s * 0.9, s * 0.9, -s * 0.8, s * 0.8);
-  } else if (sym === "drop") {
-    ctx.moveTo(0, -s);
-    ctx.bezierCurveTo(s * 0.35, -s * 0.45, s * 0.75, 0, s * 0.75, s * 0.3);
-    ctx.arc(0, s * 0.3, s * 0.75, 0, Math.PI);
-    ctx.bezierCurveTo(-s * 0.75, 0, -s * 0.35, -s * 0.45, 0, -s);
-  } else if (sym === "moon") {
-    ctx.arc(0, 0, s * 0.9, Math.PI * 0.3, Math.PI * 1.7);
-    ctx.arc(s * 0.45, 0, s * 0.72, Math.PI * 1.45, Math.PI * 0.55, true);
-    ctx.closePath();
-  } else {
-    // flower: five round petals
-    for (let i = 0; i < 5; i++) {
-      const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
-      ctx.moveTo(Math.cos(a) * s * 0.55 + s * 0.38, Math.sin(a) * s * 0.55);
-      ctx.arc(
-        Math.cos(a) * s * 0.55,
-        Math.sin(a) * s * 0.55,
-        s * 0.38,
-        0,
-        Math.PI * 2,
-      );
-    }
-  }
-  ctx.fill();
-  if (sym === "flower") {
-    ctx.globalCompositeOperation = "destination-out";
-    ctx.beginPath();
-    ctx.arc(0, 0, s * 0.22, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.globalCompositeOperation = "source-over";
-  }
 }

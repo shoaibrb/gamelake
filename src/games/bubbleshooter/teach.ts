@@ -59,7 +59,7 @@ function aims(s: State): { angle: number; cell: Cell; bounce: boolean }[] {
 }
 
 function play(s: State, colour: number, a: { angle: number; cell: Cell; bounce: boolean }): Shot {
-  const sim: State = { ...s, grid: s.grid.map((r) => [...r]), cur: colour };
+  const sim: State = { ...s, grid: s.grid.map((r) => [...r]), mods: s.mods.map((r) => [...r]), level: { ...s.level, goal: { ...s.level.goal } }, cur: colour, saved: null };
   const res = shoot(sim, a.cell);
   const touch = touching(s, a.cell, colour);
   let score = res.popped.length * 10 + res.dropped.length * 22;
@@ -88,7 +88,7 @@ function bestFor(s: State, colour: number): Shot | null {
 
 /** The shot Hops suggests and why. Null when there's nothing to shoot at. */
 export function teach(s: State): BubbleLesson | null {
-  if (s.over || !count(s.grid)) return null;
+  if (s.over || !count(s.grid) || s.cur >= 20) return null;
   const now = bestFor(s, s.cur);
   if (!now) return null;
   const alt = s.next !== s.cur ? bestFor(s, s.next) : null;

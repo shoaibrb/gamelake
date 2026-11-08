@@ -6,22 +6,22 @@ const article: Article = {
   title: "Bubble Shooter Tips: How to Clear Every Level",
   seoTitle: "Bubble Shooter Tips: How to Clear Every Level | GameLake",
   description:
-    "Clear Bubble Shooter levels with fewer shots: knock down hanging clusters, bank shots off the walls, swap bubbles and stay ahead of the falling ceiling.",
+    "Beat Bubble Shooter levels with fewer shots: drop hanging clusters, bank off the walls, free the turtles, use special bubbles and boosters, get 3 stars.",
   published: "2026-10-31",
-  updated: "2026-10-31",
+  updated: "2026-11-08",
   answer:
-    "To clear a Bubble Shooter level, **aim for the bubbles that hold up big clusters**: pop them and everything hanging underneath falls off at once, for double points. **Bounce shots off the walls** to reach gaps you can't hit straight on, **swap** to the next bubble when the current colour doesn't fit, and keep the bubbles in the middle from creeping down, because **the ceiling drops a row every few shots**.",
+    "To beat a Bubble Shooter level, **aim for the bubbles that hold up big clusters**: pop them and everything hanging underneath falls at once, for far more points. **Bounce shots off the walls** to reach gaps you can't hit straight on, **swap** when the current colour doesn't fit, and **play for the level's goal**, because every level gives you a limited number of shots.",
   sections: [
     {
       heading: "How a level works",
       blocks: [
         {
           type: "p",
-          text: "You aim the launcher at the bottom and fire one bubble at a time. It sticks where it touches another bubble or the ceiling. If it joins a group of **three or more of the same colour**, the whole group pops. Any bubbles that are then no longer connected to the ceiling fall off too. Pop every bubble to win; if a bubble ends up below the dashed line at the bottom, the game is over.",
+          text: "You aim the launcher at the bottom and fire one bubble at a time. It sticks where it touches another bubble or the ceiling. If it joins a group of **three or more of the same colour**, the whole group pops, and any bubbles no longer connected to the ceiling fall into the score pockets below. Each level has a goal (clear the board, free the trapped turtles, drop a number of bubbles or reach a score) and a set number of shots shown top right. Run out of shots, or let a bubble cross the line at the bottom, and you try the level again.",
         },
         {
           type: "p",
-          text: "On GameLake every colour also has its own symbol (heart, star, leaf, droplet, moon and flower), so you can match by shape as well as colour.",
+          text: "On GameLake every colour also has its own symbol (heart, star, leaf, drop, moon and flower), so you can match by shape as well as colour.",
         },
       ],
     },
@@ -66,7 +66,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "It's worth more, too. On GameLake each popped bubble scores 10 and each dropped bubble 20, and dropping six or more in one shot adds a bonus of 10 more for each. The shot above is worth 330 points before the difficulty multiplier; popping three loose bubbles somewhere else would be worth 30.",
+          text: "It's worth more, too. On GameLake each popped bubble scores 50, while each falling bubble scores 80 **plus** the pocket it lands in (100 to 500). The shot above scores at least 150 for the pops and 1,800 for the ten falling bubbles; popping three loose bubbles somewhere else would be worth 150.",
         },
       ],
     },
@@ -75,7 +75,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "The side walls are your best friend. A bubble that bounces off a wall comes in at an angle, so it can reach gaps tucked behind other bubbles or under an overhang. GameLake's aim line shows the bounce, so line it up, check where the dotted line ends, and fire.",
+          text: "The side walls are your best friend. A bubble that bounces off a wall comes in at an angle, so it can reach gaps tucked behind other bubbles or under an overhang. The aim line shows the bounce: on Easy it runs all the way to where the bubble sticks, while on Medium and Hard it's shorter and you judge the rest yourself.",
         },
         {
           type: "diagram",
@@ -101,7 +101,7 @@ const article: Article = {
         },
         {
           type: "tip",
-          text: "The closer your target is to the wall, the higher up the wall the bounce has to be. For a target further in, bounce lower down.",
+          text: "The closer your target is to the wall, the higher up the wall the bounce has to be. For a target further in, bounce lower down. On a phone, slide your thumb along the strip at the bottom to fine-tune the angle without covering the aim line.",
         },
       ],
     },
@@ -110,65 +110,82 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "You can always see the next bubble beside the launcher. Tap the launcher (or press Swap) to fire that one first. Before you shoot, look at both: if the current colour has nowhere good to go but the next one does, swap. If both fit, play the one that sets up the other, for example placing a blue now so the next blue pops a group.",
+          text: "You can always see the next bubble beside the launcher. Tap the launcher (or press S) to fire that one first. Before you shoot, look at both: if the current colour has nowhere good to go but the next one does, swap. If both fit, play the one that sets up the other, for example placing a blue now so the next blue pops a group.",
         },
       ],
     },
     {
-      heading: "4. Park awkward bubbles where they won't hurt",
+      heading: "4. Play for the goal",
       blocks: [
         {
-          type: "p",
-          text: "Sometimes neither bubble fits. Don't fire it into the middle of the field, where it adds a stray colour that blocks future shots and hangs lower. Put it next to bubbles of the same colour, where it makes a pair that will pop later, or up against the sides, out of the main lanes.",
+          type: "ul",
+          items: [
+            "**Free the turtles:** a turtle bubble never matches a colour, so it only goes free when it falls. Find the bubbles that connect it to the ceiling and cut those. Turtles usually sit high up, so a bank shot to the top row is often the fastest way.",
+            "**Drop bubbles:** only falling bubbles count, not popped ones. Pass up easy pops and go for the links that hold up big bunches.",
+            "**Reach a score:** drop bunches over the middle pocket and keep your combo going. Every shot left over when you reach the score pays 150 more.",
+            "**Clear the board:** finish off colours. Once the last bubble of a colour is gone, it stops coming in the launcher.",
+          ],
         },
       ],
     },
     {
-      heading: "5. Stay ahead of the ceiling",
+      heading: "5. Make the special bubbles work for you",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            "**Bomb:** it goes off when your shot touches it or when a bubble next to it pops, clearing two rings around it. Set it off where it also cuts a bunch loose and you get the drop as well.",
+            "**Rainbow:** it joins any colour, so it's a free match for whatever you have in the launcher. Save it for a colour that has nowhere else to go.",
+            "**Star:** hit it with the colour there's most of on the board, and every bubble of that colour pops at once.",
+            "**Ice:** a frozen bubble won't match until something next to it pops. Thaw it first, or treat it as a wall for now.",
+            "**Chained:** it hangs on even when you cut it loose. Pop something next to it to break the chain before you count on a big drop below it.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "6. Save boosters for the hard levels",
       blocks: [
         {
           type: "p",
-          text: "Every few shots the whole field moves down one row. The dots under the launcher count down the shots that are left before the next drop. On GameLake, **every shot counts**, including the ones that pop something, so the drop always comes eventually:",
+          text: "Boosters are earned, never bought: for a first 3-star finish, for every 5th level and for the Daily. So spend them where they count. A **Fireball** fired up through the thickest part of a Boss level burns a whole lane and bounces off the walls. A **Bomb shot** landed in a crowd clears a ring of mixed colours. A **Rainbow shot** placed between several colour groups pops all of them. **Long aim** shows the full aim line and landing spot for 4 shots, which is ideal for a run of tricky bank shots on Medium or Hard.",
+        },
+        {
+          type: "tip",
+          text: "On a computer, keys 1 to 4 load the boosters, so you don't have to take your eyes off the board.",
+        },
+      ],
+    },
+    {
+      heading: "7. Stay ahead of the ceiling",
+      blocks: [
+        {
+          type: "p",
+          text: "On later levels the whole field moves down one row every few shots, and **every shot counts**, including the ones that pop something:",
         },
         {
           type: "table",
-          head: [
-            "Mode",
-            "Colours",
-            "Ceiling drops every",
-            "Aim line",
-            "Points",
-          ],
+          head: ["Mode", "Colours", "Ceiling drops", "Aim line"],
           rows: [
-            ["Easy", "4", "10 shots", "Full length", "×1"],
-            ["Medium", "5", "7 shots", "Shorter", "×2"],
-            ["Hard", "6", "6 shots", "Short", "×3"],
-            ["Daily", "5", "7 shots", "Shorter", "×2"],
+            ["Easy", "3, rising to 5", "From level 20, every 14 shots at first", "Full length"],
+            ["Medium", "4, rising to 6", "From level 8, every 11 shots at first", "Shorter"],
+            ["Hard", "5, rising to 6", "From level 1, every 9 shots at first", "Short"],
           ],
           caption:
-            "How the modes differ. Fewer colours means bigger same-colour groups.",
+            "The ceiling gets a little faster as the levels go on, and faster still on Boss levels.",
         },
         {
           type: "p",
-          text: "Watch your **lowest** bubbles, not the average. One long string hanging down the middle reaches the line long before the rest of the field does. When the countdown is low, spend a shot knocking out whatever hangs lowest, even if it isn't your best scoring shot.",
-        },
-      ],
-    },
-    {
-      heading: "6. Finish off colours",
-      blocks: [
-        {
-          type: "p",
-          text: "The launcher only loads colours that are still on the board. Once you clear the last bubble of a colour, it stops coming, so each shot is more likely to match something. Late in a level, go after the colours with only a few bubbles left: clearing them out makes the rest of the level easier.",
+          text: "Watch your **lowest** bubbles, not the average. One long string hanging down the middle reaches the line long before the rest of the field does. When a drop is coming, spend a shot knocking out whatever hangs lowest, even if it isn't your best scoring shot.",
         },
       ],
     },
     {
-      heading: "7. Fewer shots, more stars",
+      heading: "8. More stars: combos, pockets and spare shots",
       blocks: [
         {
           type: "p",
-          text: "When you clear the board you get a 500-point bonus (times the mode's multiplier) and up to three stars. Stars depend on how many shots you used compared with how many bubbles you started with, so big cluster drops are what earn the third star. Shots that only add bubbles to the field cost you twice: once in stars and once in ceiling time.",
+          text: "Winning gives one star; the star bar at the top shows the scores for the second and third. Three things push you up it. **Combos:** every shot in a row that pops something multiplies its points (×1.25, ×1.5 and up to double), so avoid wasted shots. **Pockets:** bunches dropped over the middle land in the 500 pocket. **Spare shots:** each shot left when you win pays 150, and clearing the whole board adds 1,000.",
         },
       ],
     },
@@ -179,14 +196,15 @@ const article: Article = {
           type: "ul",
           items: [
             "**Popping the easiest group** instead of the one holding up a cluster.",
+            "**Ignoring the goal,** for example popping bubbles at the bottom on a turtle level.",
             "**Firing straight up the middle every time,** which piles bubbles in the centre and brings them down to the line fastest.",
             "**Forgetting to check the next bubble** before shooting the current one.",
-            "**Ignoring the countdown** and letting a ceiling drop push a low string over the line.",
+            "**Counting on an Ice or Chained bubble** before you've popped something next to it.",
           ],
         },
         {
           type: "p",
-          text: "Start on Easy, where the aim line shows exactly where the bubble will stick, to practise bank shots. Then move up to Medium and Hard, where the line gets shorter and you have to judge the bounce yourself. If you like this kind of puzzle, try our [Block Puzzle tips](/guides/block-puzzle-tips/) next.",
+          text: "Start on Easy, where the aim line shows exactly where the bubble will stick, to practise bank shots. Then move up to Medium and Hard, where the line gets shorter and you have to judge the bounce yourself. If you're stuck, tap **Teach me** and Hops shows you the best shot. If you like this kind of puzzle, try our [Block Puzzle tips](/guides/block-puzzle-tips/) next.",
         },
       ],
     },
@@ -194,11 +212,11 @@ const article: Article = {
   faq: [
     [
       "How do you win at Bubble Shooter?",
-      "Pop every bubble on the board before any bubble crosses the line at the bottom. Aim for the bubbles holding up big groups so whole clusters fall at once.",
+      "Reach the level's goal before your shots run out and before any bubble crosses the line at the bottom. Aim for the bubbles holding up big groups so whole clusters fall at once.",
     ],
     [
       "What is the best Bubble Shooter strategy?",
-      "Knock down clusters by popping the bubbles they hang from, use wall bounces to reach hidden gaps, swap when the current colour doesn't fit, and keep the lowest bubbles away from the line.",
+      "Knock down clusters by popping the bubbles they hang from, use wall bounces to reach hidden gaps, swap when the current colour doesn't fit, and always play for the level's goal.",
     ],
     [
       "How do you bounce shots in Bubble Shooter?",
@@ -206,11 +224,15 @@ const article: Article = {
     ],
     [
       "Do falling bubbles score more?",
-      "Yes. On GameLake a dropped bubble scores 20 points, twice a popped one, and dropping six or more in one shot adds a bonus of 10 per bubble.",
+      "Yes. On GameLake a popped bubble scores 50, while a falling bubble scores 80 plus the pocket it lands in, from 100 at the edges to 500 in the middle.",
     ],
     [
-      "When does the ceiling come down?",
-      "Every 10 shots on Easy, 7 on Medium and the Daily, and 6 on Hard. The dots under the launcher show how many shots are left.",
+      "How do I free the turtles?",
+      "Cut what holds them up. A turtle bubble never matches a colour, so pop the bubbles that connect it to the ceiling and it falls free.",
+    ],
+    [
+      "When should I use a booster?",
+      "On levels you can't beat without one, such as Boss levels. Boosters are only earned by playing, so save them for where a Fireball or Bomb shot clears a lot at once.",
     ],
     [
       "Can I play Bubble Shooter without colours?",
