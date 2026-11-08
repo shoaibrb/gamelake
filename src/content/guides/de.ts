@@ -1552,6 +1552,47 @@ const de: GuideSet = {
         ["Kann ich Burraco im Team oder online spielen?", "Ja. Wähle Team (2 gegen 2) für die Vierer-Partie: du und Hops gegen Pip und Shelly, jeder bekommt 11 Karten, das Team teilt seine Reihen und hat ein Pozzetto. Tippe auf Online, um mit einem Freund oder einer anderen Person an einem Tisch für zwei oder vier zu spielen; Hops besetzt leere Plätze."],
       ],
     },
+    briscola: {
+      "intro": "Spiele Briscola kostenlos online gegen Hops: das italienische Stichspiel für zwei Spieler oder zu viert mit Partner (2 gegen 2). Pro Zug spielst du eine Karte aus dem italienischen 40-Karten-Blatt, gewinnst Stiche mit der höchsten Karte der ausgespielten Farbe oder mit Trumpf und sammelst die Asse und Dreier. Mit 61 von 120 Punkten hast du gewonnen. Wähle Leicht, Mittel oder Schwer, drück auf „Zeig mir den Zug“ für einen Tipp oder eröffne einen Online-Tisch mit einem Freund.",
+      "howTo": [
+        "Das italienische Blatt hat 40 Karten in vier Farben (Münzen, Kelche, Schwerter, Stäbe): Ass, 2 bis 7, Bube, Reiter und König. Jeder bekommt 3 Karten, und eine Karte wird unter den Stapel aufgedeckt: Ihre Farbe ist Trumpf.",
+        "Der Spieler links vom Geber spielt aus (gegen Hops beginnst du). Alle spielen pro Stich eine Karte, und du musst keine Farbe bedienen.",
+        "Die höchste Karte der ausgespielten Farbe gewinnt den Stich, es sei denn, es wurde Trumpf gespielt: Dann gewinnt der höchste Trumpf. Die Reihenfolge ist Ass, 3, König, Reiter, Bube, 7, 6, 5, 4, 2.",
+        "Der Gewinner nimmt die Karten, zieht zuerst nach und spielt den nächsten Stich aus. Am Ende nimmt, wer zuletzt zieht, die aufgedeckte Trumpfkarte.",
+        "Punkte: Ass 11, Drei 10, König 4, Reiter 3, Bube 2, der Rest 0 (insgesamt 120). Mit 61 oder mehr gewinnst du; bei 60 zu 60 gibt es ein Unentschieden."
+      ],
+      "tips": [
+        "Spiel klein aus: Wirf eine Karte ohne Punkte und heb dir Trümpfe, Asse und Dreier für später auf.",
+        "Nimm einen Stich mit einem kleinen Trumpf, wenn darin ein Ass oder eine Drei liegt, nicht für ein paar Pünktchen.",
+        "Verschwende keinen Trumpf auf einen Stich ohne Punkte: Lass lieber eine billige Karte laufen.",
+        "Zähle die Asse und Dreier mit: Sind sie alle weg, sind deine Könige die besten Karten.",
+        "Gib deinem Partner eine Karte mit Punkten, wenn er den Stich schon gewinnt.",
+        "Ist der Stapel leer, liegt alles offen: Zähl durch, was noch fehlt, und spiel die letzten drei Stiche mit Bedacht.",
+        "Du lernst noch? Drück auf „Zeig mir den Zug“: Hops zeigt dir, welche Karte du spielen sollst und warum. Mit Hilfe gespielte Partien sind Übung und zählen nicht als Siege."
+      ],
+      "faq": [
+        [
+          "Wie spielt man Briscola?",
+          "Jeder bekommt 3 Karten, und eine Trumpffarbe wird aufgedeckt. Ihr spielt abwechselnd eine Karte; die höchste Karte der ausgespielten Farbe sticht, außer jemand spielt Trumpf. Der Gewinner nimmt die Karten, zieht nach und spielt aus. Am Ende gewinnt, wer 61 oder mehr der 120 Punkte hat."
+        ],
+        [
+          "Wie viele Karten bekommt man bei Briscola?",
+          "Jeder bekommt 3 Karten aus einem italienischen 40-Karten-Blatt. Nach jedem Stich ziehst du wieder auf 3 nach, bis der Stapel leer ist."
+        ],
+        [
+          "Wie viele Punkte ist jede Karte bei Briscola wert?",
+          "Ass 11, Drei 10, König 4, Reiter 3, Bube 2. Die übrigen Karten (2, 4, 5, 6, 7) sind wertlos. Insgesamt gibt es 120 Punkte."
+        ],
+        [
+          "Kann man Briscola zu viert spielen?",
+          "Ja: 2 gegen 2 mit Partner, der Partner sitzt dir gegenüber. Du und dein Partner zählt eure Punkte zusammen."
+        ],
+        [
+          "Was ist die Briscola?",
+          "Die Trumpffarbe: Die unter den Stapel aufgedeckte Karte bestimmt sie. Jeder Trumpf sticht eine Karte einer anderen Farbe."
+        ]
+      ]
+    },
     machiavelli: {
         "intro": "Spiele Machiavelli kostenlos online gegen Hops: das italienische Rommé für zwei bis vier Spieler, bei dem der Tisch gemeinsam genutzt wird und du ihn auseinandernehmen und neu aufbauen darfst. Spiele in jedem Zug mindestens eine Karte aus deiner Hand aus, teile Reihen, leihe dir Karten aus Sätzen und tausche Joker aus, solange am Ende jede Kombination gültig ist. Kannst du nicht ausspielen? Zieh eine Karte. Sei der Erste, der seine Hand leer hat.",
         "howTo": [

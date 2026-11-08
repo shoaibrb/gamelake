@@ -59,6 +59,7 @@ export type GameArt =
   | "burraco"
   | "scala40"
   | "machiavelli"
+  | "briscola"
   | "shutthebox"
   | "morris"
   | "truco"
@@ -119,6 +120,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "burraco",
   "scala40",
   "machiavelli",
+  "briscola",
   "shutthebox",
   "morris",
   "truco",
@@ -1247,6 +1249,23 @@ export const games: Game[] = [
       de: "Bau den gemeinsamen Tisch um und leere deine Hand vor Hops.",
       it: "Smonta il tavolo condiviso, ricostruiscilo e svuota la mano prima di Hops.",
       pl: "Przebuduj wspólny stół i opróżnij rękę przed Hopsem.",
+    },
+  },
+  {
+    id: "briscola",
+    art: "briscola",
+    category: "cards",
+    name: { en: "Briscola", es: "Briscola", pt: "Briscola", tr: "Briscola", fr: "Briscola", de: "Briscola", it: "Briscola", pl: "Briscola" },
+    slug: { en: "briscola", es: "briscola", pt: "briscola", tr: "briscola", fr: "briscola", de: "briscola", it: "briscola", pl: "briscola" },
+    blurb: {
+      en: "The Italian trick-taking classic: win tricks, grab the Aces and Threes, and let a tiny trump beat a giant Ace.",
+      es: "El clásico italiano de bazas: gana bazas, quédate los Ases y los Treses y deja que un triunfo pequeño venza a un As.",
+      pt: "O clássico italiano de vazas: ganhe vazas, leve os Ases e os Ternos e deixe um trunfo pequeno vencer um Ás.",
+      tr: "İtalyan el kazanma klasiği: el kazan, As ve Üçlüleri topla, küçük bir koz büyük bir Ası yensin.",
+      fr: "Le classique italien des plis : gagne des plis, ramasse les As et les Trois, et laisse un petit atout battre un As.",
+      de: "Der italienische Stichspiel-Klassiker: Stiche gewinnen, Asse und Dreier sammeln und einen kleinen Trumpf ein Ass schlagen lassen.",
+      it: "Il classico italiano a prese: vinci le mani, raccogli Assi e Tre e fai battere un Asso da una piccola briscola.",
+      pl: "Włoski klasyk lew: wygrywaj lewy, zbieraj Asy i Trójki i pozwól małemu atutowi pokonać Asa.",
     },
   },
   {

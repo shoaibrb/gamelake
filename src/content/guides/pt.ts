@@ -1552,6 +1552,47 @@ const pt: GuideSet = {
         ["Dá para jogar Burraco em duplas ou online?", "Sim. Escolha Duplas (2 contra 2) para a partida de quatro: você e Hops contra Pip e Shelly, 11 cartas cada, com jogos compartilhados e um pozzetto por dupla. Toque em Online para jogar com um amigo ou outra pessoa em uma mesa de dois ou de quatro; o Hops ocupa os lugares vazios."],
       ],
     },
+    briscola: {
+      "intro": "Jogue Briscola grátis online contra o Hops: o jogo de vazas italiano para dois jogadores, ou quatro em duplas (2 contra 2). Você joga uma carta por rodada com o baralho italiano de 40 cartas, ganha vazas com a carta mais alta do naipe puxado ou com um trunfo e junta os Ases e os Ternos. Chegue a 61 dos 120 pontos para vencer. Escolha Fácil, Médio ou Difícil, aperte Me ensina para ganhar uma dica ou abra uma mesa online com um amigo.",
+      "howTo": [
+        "O baralho italiano tem 40 cartas em quatro naipes (ouros, copas, espadas, paus): Ás, 2 a 7, Valete, Cavalo e Rei. Cada jogador recebe 3 cartas e uma carta é virada embaixo do monte: o naipe dela é o trunfo.",
+        "Quem está à esquerda de quem deu as cartas começa (contra o Hops, você começa). Cada um joga uma carta por vaza, e você não é obrigado a seguir o naipe.",
+        "A carta mais alta do naipe puxado ganha a vaza, a não ser que tenha saído um trunfo: aí o trunfo mais alto vence. A ordem é Ás, 3, Rei, Cavalo, Valete, 7, 6, 5, 4, 2.",
+        "Quem ganha recolhe as cartas, compra primeiro e abre a próxima vaza. No fim, quem comprar por último pega a carta de trunfo virada.",
+        "Pontos: Ás 11, Três 10, Rei 4, Cavalo 3, Valete 2, as outras 0 (120 no total). Com 61 ou mais você vence; 60 a 60 é empate."
+      ],
+      "tips": [
+        "Abra com carta baixa: jogue uma carta sem pontos e guarde trunfos, Ases e Ternos para depois.",
+        "Leve uma vaza com um trunfo pequeno quando ela tiver um Ás ou um Três, não por poucos pontos.",
+        "Não gaste trunfo numa vaza que vale 0: deixe passar com uma carta barata.",
+        "Conte os Ases e os Ternos: quando todos já saíram, seus Reis são as melhores cartas que restam.",
+        "Em duplas, dê uma carta com pontos ao seu parceiro quando ele já estiver ganhando a vaza.",
+        "Com o monte vazio tudo fica à mostra: conte o que sobrou e jogue as três últimas vazas com cuidado.",
+        "Está aprendendo? Aperte Me ensina: o Hops mostra qual carta jogar e por quê. Partidas com ajuda são treino e não contam como vitória."
+      ],
+      "faq": [
+        [
+          "Como se joga Briscola?",
+          "Cada jogador recebe 3 cartas e um naipe de trunfo é virado. Vocês jogam uma carta por vez; a carta mais alta do naipe puxado ganha, a não ser que alguém jogue um trunfo. Quem ganha leva as cartas, compra e abre a próxima vaza. No fim, vence quem tiver 61 ou mais dos 120 pontos."
+        ],
+        [
+          "Quantas cartas cada jogador recebe na Briscola?",
+          "3 cartas cada um, de um baralho italiano de 40 cartas. Depois de cada vaza você compra de novo até ficar com 3, até o monte acabar."
+        ],
+        [
+          "Quantos pontos vale cada carta na Briscola?",
+          "Ás 11, Três 10, Rei 4, Cavalo 3, Valete 2. As outras cartas (2, 4, 5, 6, 7) não valem nada. São 120 pontos no total."
+        ],
+        [
+          "Dá para jogar Briscola com 4 jogadores?",
+          "Dá: 2 contra 2 em duplas, com seu parceiro sentado à sua frente. Você e seu parceiro somam os pontos juntos."
+        ],
+        [
+          "O que é a briscola?",
+          "É o naipe de trunfo: a carta virada embaixo do monte indica qual é. Qualquer trunfo vence uma carta de outro naipe."
+        ]
+      ]
+    },
     machiavelli: {
         "intro": "Jogue Machiavelli grátis online contra o Hops: o rummy italiano para dois a quatro jogadores, em que a mesa é compartilhada e você pode desmontar tudo e remontar. Jogue pelo menos uma carta da sua mão a cada turno, divida sequências, pegue cartas emprestadas de trincas e troque coringas, desde que toda combinação esteja válida quando você terminar. Não pode jogar? Compre uma carta. Seja o primeiro a ficar sem cartas na mão.",
         "howTo": [

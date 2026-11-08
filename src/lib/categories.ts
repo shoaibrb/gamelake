@@ -278,7 +278,7 @@ export const GENRES: Genre[] = [
     name: { en: "Tile games", es: "Juegos de fichas", pt: "Jogos de peças", tr: "Taş oyunları", fr: "Jeux de tuiles", de: "Steinspiele", it: "Giochi con le tessere", pl: "Gry z kafelkami" } },
   { id: "solitaire", category: "cards", games: ["solitaire", "spider", "freecell", "pyramid", "golf", "tripeaks"],
     name: { en: "Solitaire", es: "Solitarios", pt: "Paciências", tr: "Solitaire oyunları", fr: "Réussites", de: "Patiencen", it: "Solitario", pl: "Pasjans" } },
-  { id: "tricks", category: "cards", games: ["hearts", "spades", "belote", "batak", "pinochle"],
+  { id: "tricks", category: "cards", games: ["hearts", "spades", "belote", "batak", "pinochle", "briscola"],
     name: { en: "Trick-taking games", es: "Juegos de bazas", pt: "Jogos de vazas", tr: "El almalı oyunlar", fr: "Jeux de levées", de: "Stichspiele", it: "Giochi a prese", pl: "Gry w lewy" } },
   { id: "rummy", category: "cards", games: ["burraco", "scala40", "machiavelli"],
     name: { en: "Rummy games", es: "Juegos de rummy", pt: "Jogos de rummy", tr: "Remi oyunları", fr: "Jeux de rami", de: "Rommé-Spiele", it: "Giochi di ramino", pl: "Gry w remika" } },

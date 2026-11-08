@@ -9,6 +9,9 @@ import t_scala_40_strategy from "./scala-40-strategy";
 import t_how_to_play_machiavelli from "./how-to-play-machiavelli";
 import t_machiavelli_rules from "./machiavelli-rules";
 import t_machiavelli_strategy from "./machiavelli-strategy";
+import t_briscola_rules from "./briscola-rules";
+import t_how_to_play_briscola from "./how-to-play-briscola";
+import t_briscola_strategy from "./briscola-strategy";
 import t_card_games_for_couples from "./card-games-for-couples";
 import t_how_to_play_shut_the_box from "./how-to-play-shut-the-box";
 import t_backgammon_strategy from "./backgammon-strategy";
@@ -357,6 +360,9 @@ export const translations: TranslatedArticle[] = [
   t_how_to_play_machiavelli,
   t_machiavelli_rules,
   t_machiavelli_strategy,
+  t_briscola_rules,
+  t_how_to_play_briscola,
+  t_briscola_strategy,
   t_neverHaveIEverQuestions,
   t_wouldYouRatherQuestions,
   t_whosMostLikelyToQuestions,

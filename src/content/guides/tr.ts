@@ -1552,6 +1552,47 @@ const tr: GuideSet = {
         ["Burraco'yu takım halinde ya da çevrimiçi oynayabilir miyim?", "Evet. Dört kişilik oyun için Takım (2'ye 2) seç: sen ve Hops, Pip ve Shelly'ye karşı; herkese 11 kart, takımın ortak perleri ve takım başına bir pozzetto. Bir arkadaşınla ya da başka biriyle iki veya dört kişilik masada oynamak için Çevrimiçi'ye bas; boş koltukları Hops doldurur."],
       ],
     },
+    briscola: {
+      "intro": "Briscola'yı Hops'a karşı ücretsiz çevrimiçi oyna: iki kişilik (ya da dört kişilik, 2'ye 2 eşli) İtalyan el kazanma oyunu. 40 kartlık İtalyan destesiyle her elde bir kart oynar, elleri açılan takımın en yüksek kartıyla ya da kozla alırsın; As'ları ve Üçlüleri toplarsın. 120 puanın 61'ine ulaşan kazanır. Kolay, Orta ya da Zor seviyesini seç, ipucu için Bana öğret'e bas ya da bir arkadaşınla çevrimiçi masa aç.",
+      "howTo": [
+        "İtalyan destesi dört takımdan (altın, kupa, kılıç, sopa) oluşan 40 karttır: As, 2'den 7'ye kadar sayılar, Vale, Atlı ve Papaz. Herkese 3 kart dağıtılır ve destenin altına bir kart açık konur: bu kartın takımı kozdur.",
+        "Dağıtıcının solundaki oyuncu eli açar (Hops'a karşı ilk sen başlarsın). Herkes her elde bir kart oynar ve takım atmak zorunda değilsin.",
+        "Açılan takımın en yüksek kartı eli alır; ancak koz oynanmışsa en yüksek koz kazanır. Kart sıralaması şöyledir: As, 3, Papaz, Atlı, Vale, 7, 6, 5, 4, 2.",
+        "Eli alan kartları toplar, ilk o çeker ve sonraki eli o açar. Oyun sonunda en son çeken oyuncu açık duran koz kartını alır.",
+        "Puanlar: As 11, Üçlü 10, Papaz 4, Atlı 3, Vale 2, diğerleri 0 (toplam 120). 61 ve üstü alan kazanır; 60–60 beraberliktir."
+      ],
+      "tips": [
+        "Küçük kartla aç: puanı olmayan bir kart oyna, kozları, As'ları ve Üçlüleri sonraya sakla.",
+        "Elde As ya da Üçlü varsa küçük bir kozla al; birkaç puan için koz harcama.",
+        "0 puanlık bir el için koz harcama: ucuz bir kartı gönder gitsin.",
+        "As'ları ve Üçlüleri say: hepsi çıktığında elindeki Papazlar kalan en iyi kartlar olur.",
+        "Eşli oyunda, eşin eli zaten alıyorsa ona puanlı bir kart ver.",
+        "Deste bitince her şey açıktır: kalanları say ve son üç eli dikkatle oyna.",
+        "Öğreniyor musun? Bana öğret'e bas: Hops hangi kartı oynayacağını ve nedenini gösterir. Destekli oyunlar alıştırmadır ve galibiyet sayılmaz."
+      ],
+      "faq": [
+        [
+          "Briscola nasıl oynanır?",
+          "Her oyuncuya 3 kart dağıtılır ve bir koz takımı açılır. Sırayla birer kart oynarsınız; açılan takımın en yüksek kartı eli alır, biri koz oynarsa o kazanır. Eli alan kartları toplar, çeker ve yeni eli açar. Sonunda 120 puanın 61 ya da fazlasını toplayan kazanır."
+        ],
+        [
+          "Briscola'da kaç kart dağıtılır?",
+          "40 kartlık İtalyan destesinden herkese 3 kart. Her elden sonra deste bitene kadar yeniden 3 karta tamamlarsın."
+        ],
+        [
+          "Briscola'da kartların kaç puanı var?",
+          "As 11, Üçlü 10, Papaz 4, Atlı 3, Vale 2. Diğer kartlar (2, 4, 5, 6, 7) puan getirmez. Toplam 120 puan vardır."
+        ],
+        [
+          "Briscola 4 kişiyle oynanır mı?",
+          "Evet: 2'ye 2 eşli oynanır ve eşin karşında oturur. Sen ve eşin puanlarınızı birlikte toplarsınız."
+        ],
+        [
+          "Briscola (koz) nedir?",
+          "Koz takımıdır: destenin altında açık duran kart onu belirler. Her koz, başka takımın kartını yener."
+        ]
+      ]
+    },
     machiavelli: {
         "intro": "Machiavelli'yi Hops'a karşı ücretsiz çevrimiçi oyna: masanın ortak olduğu, masayı bozup yeniden kurabildiğin, iki ila dört oyuncu için İtalyan remi oyunu. Her turda elinden en az bir kart oyna, serileri böl, setlerden kart ödünç al ve jokerleri değiştir; yeter ki turunu bitirdiğinde her per geçerli olsun. Oynayamıyor musun? Bir kart çek. Elini ilk bitiren sen ol.",
         "howTo": [

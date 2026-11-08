@@ -4164,73 +4164,8 @@ function suitIcon(s, cx, cy, z) {
   if (s === "b") o += `<g transform="rotate(-35)"><path d="M-9 -56 Q0 -64 9 -56 L14 30 Q0 40 -14 30Z" fill="#8A5A2B" stroke="#4E3016" stroke-width="3" stroke-linejoin="round"/><path d="M-9 -30 L-20 -38 M9 -10 L22 -18 M-9 8 L-22 2" stroke="#3F8F3A" stroke-width="7" stroke-linecap="round"/><circle cx="-4" cy="-8" r="4" fill="#B98A52"/><circle cx="3" cy="14" r="3.5" fill="#B98A52"/></g>`;
   return o + `</g>`;
 }
-function itCard(x, y, w, s, n, rot = 0, glow = null) {
-  const h = w * 1.7, r = w * 0.12; let o = `<g transform="rotate(${rot} ${f(x + w / 2)} ${f(y + h / 2)})">`;
-  if (glow) o += `<rect x="${x - 4}" y="${y - 4}" width="${w + 8}" height="${h + 8}" rx="${r + 3}" fill="none" stroke="${glow}" stroke-width="4"/>`;
-  o += `<rect x="${x}" y="${y + 4}" width="${w}" height="${h}" rx="${r}" fill="#B9A06A"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#FFF6DE"/><rect x="${x + w * 0.07}" y="${y + w * 0.07}" width="${w * 0.86}" height="${h - w * 0.14}" rx="${r * 0.7}" fill="none" stroke="${ITAL[s]}" stroke-width="1.6" opacity=".55"/>`;
-  o += suitIcon(s, x + w / 2, y + h / 2, w * 0.78) + T(x + w * 0.22, y + w * 0.26, n, w * 0.27, ITAL[s]) + `<g transform="rotate(180 ${f(x + w / 2)} ${f(y + h / 2)})">${T(x + w * 0.22, y + w * 0.26, n, w * 0.27, ITAL[s])}</g>`;
-  return o + `</g>`;
-}
 const itBack = (x, y, w, rot = 0) => { const h = w * 1.7; return `<g transform="rotate(${rot} ${f(x + w / 2)} ${f(y + h / 2)})"><rect x="${x}" y="${y + 4}" width="${w}" height="${h}" rx="${w * 0.12}" fill="#5A1620"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w * 0.12}" fill="#A8283A"/><rect x="${x + w * 0.1}" y="${y + w * 0.1}" width="${w * 0.8}" height="${h - w * 0.2}" rx="${w * 0.08}" fill="none" stroke="#F5C842" stroke-width="2" opacity=".8"/><circle cx="${x + w / 2}" cy="${y + h / 2}" r="${w * 0.22}" fill="none" stroke="#F5C842" stroke-width="2" opacity=".8"/><circle cx="${x + w / 2}" cy="${y + h / 2}" r="${w * 0.08}" fill="#F5C842" opacity=".8"/></g>`; };
 
-// A: the two heavy cards, Ace and Three of coins, on a sunset table
-function briscolaA() {
-  const g = U("bg"), t = U("bt");
-  let o = `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F29B6B"/><stop offset=".55" stop-color="#F7C98A"/><stop offset="1" stop-color="#FFE9B8"/></linearGradient><linearGradient id="${t}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C8A6A"/><stop offset="1" stop-color="#0E4F40"/></linearGradient></defs><rect width="400" height="400" fill="url(#${g})"/>`;
-  o += glowAt(300, 110, 100, "#FFF3C4", 0.8, 26) + `<circle cx="300" cy="112" r="34" fill="#FFF6D6"/>`;
-  o += `<path d="M0 190 H400 V400 H0Z" fill="url(#${t})"/><rect y="190" width="400" height="4" fill="#8CF5C2" opacity=".5"/>`;
-  for (let i = -4; i <= 4; i++) o += `<path d="M${200 + i * 26} 194 L${200 + i * 130} 400" stroke="#fff" stroke-width="1.5" opacity=".1"/>`;
-  o += ssh(200, 372, 170, 10, 0.4, 7);
-  o += itBack(66, 214, 54, -6) + itBack(72, 210, 54, -3);
-  o += itCard(300, 210, 60, "d", "3", 9, "#FFD23B");
-  o += glowAt(200, 262, 90, "#FFE066", 0.6, 24);
-  o += itCard(150, 150, 104, "d", "1", -7, "#FFD23B");
-  o += coin(340, 150, "10", 30) + coin(58, 138, "11", 30);
-  o += sparkle(120, 130, 10, "#fff", 0.95) + sparkle(280, 170, 8, "#FFF6C8", 0.9);
-  return o;
-}
-// B: a trick: a card crashes onto another, burst of light
-function briscolaB() {
-  let o = fullBg([[0, "#142B6B"], [0.6, "#2C5AA8"], [1, "#6FA8DC"]]);
-  [[40, 50, 1.6], [110, 90, 1.2], [320, 44, 1.5], [360, 140, 1.2], [210, 40, 1.2]].forEach(([x, y, r]) => { o += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".7"/>`; });
-  o += `<path d="M0 270 H400 V400 H0Z" fill="#0F6B52"/><rect y="270" width="400" height="3" fill="#8CF5C2" opacity=".5"/>`;
-  o += ssh(200, 350, 150, 12, 0.4, 7);
-  o += itCard(104, 150, 104, "c", "7", -14);
-  o += glowAt(212, 180, 110, "#FFD23B", 0.65, 26);
-  for (let a = 0; a < 360; a += 30) { const t = (a * Math.PI) / 180; o += `<path d="M${f(212 + Math.cos(t) * 70)} ${f(180 + Math.sin(t) * 70)} L${f(212 + Math.cos(t) * 104)} ${f(180 + Math.sin(t) * 104)}" stroke="#FFF6D6" stroke-width="5" stroke-linecap="round" opacity=".85"/>`; }
-  o += itCard(160, 100, 104, "c", "1", 11, "#FFD23B");
-  o += sparkle(70, 120, 10) + sparkle(340, 240, 9, "#FFF6C8", 0.9);
-  o += coin(334, 300, "11", 32);
-  return o;
-}
-// C: the deck with the trump card turned sideways beneath it, hand fanned below
-function briscolaC() {
-  let o = fullBg([[0, "#B8431F"], [0.6, "#8A2A18"], [1, "#4A1410"]]);
-  o += spot(200, 150, 200, 120, 0.18);
-  for (let y = 40; y < 400; y += 52) for (let x = ((y / 52) % 2) * 26; x < 400; x += 52) o += `<path d="M${x + 26} ${y} l22 22 l-22 22 l-22 -22Z" fill="none" stroke="#FFD9A0" stroke-width="1.4" opacity=".12"/>`;
-  o += ssh(200, 215, 120, 12, 0.5, 8);
-  o += glowAt(200, 150, 90, "#FFD23B", 0.5, 24);
-  o += `<g transform="rotate(90 200 150)">${itCard(150, 105, 56, "s", "1", 0, "#FFD23B")}</g>`;
-  for (let k = 3; k >= 0; k--) o += itBack(228 - k * 1.6, 70 - k * 2, 66, 0);
-  o += `<path d="M150 218 L150 244" stroke="#fff" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" opacity=".6"/>`;
-  [["d", "3", -16, 72, 260], ["s", "1", 0, 148, 250], ["c", "7", 16, 224, 260]].forEach(([s, n, r, x, y]) => { o += itCard(x, y, 84, s, n, r, s === "s" ? "#FFD23B" : null); });
-  o += sparkle(60, 80, 10) + sparkle(350, 300, 8, "#FFF6C8", 0.9);
-  return o;
-}
-// D: trattoria evening: string lights, checked cloth, a hand of three held up
-function briscolaD() {
-  let o = fullBg([[0, "#1E2A5E"], [0.5, "#3D4A8C"], [1, "#F29B6B"]]);
-  o += `<path d="M-10 40 Q200 90 410 40" stroke="#14202E" stroke-width="3" fill="none"/>`;
-  [[30, 52], [80, 66], [132, 76], [186, 80], [240, 78], [294, 70], [346, 58]].forEach(([x, y], i) => { o += glowAt(x, y + 12, 16, "#FFE08A", 0.7, 8) + `<circle cx="${x}" cy="${y + 10}" r="7" fill="${["#FFE08A", "#FFB86B", "#FFF3C4"][i % 3]}"/>`; });
-  o += `<path d="M0 232 H400 V400 H0Z" fill="#fff"/>`;
-  for (let i = 0; i < 12; i++) o += `<rect x="${i * 34}" y="232" width="17" height="168" fill="#D7263D" opacity=".85"/>`;
-  for (let j = 0; j < 6; j++) o += `<rect x="0" y="${232 + j * 30}" width="400" height="15" fill="#D7263D" opacity=".35"/>`;
-  o += `<rect y="232" width="400" height="6" fill="#000" opacity=".15"/>`;
-  o += glowAt(200, 190, 110, "#FFD23B", 0.55, 28);
-  [["c", "5", -22, 60, 138], ["d", "1", 0, 148, 108], ["b", "3", 22, 236, 138]].forEach(([s, n, r, x, y]) => { o += itCard(x, y, 96, s, n, r, s === "d" ? "#FFD23B" : null); });
-  o += coin(60, 330, "11", 30) + coin(346, 330, "10", 30) + sparkle(110, 120, 9) + sparkle(318, 140, 9, "#FFF6C8", 0.9);
-  return o;
-}
 
 const crown = (cx, cy, s, col = "#FFD23B") => `<g transform="translate(${f(cx)} ${f(cy)}) scale(${f(s / 40)})"><path d="M-20 10 L-24 -12 L-10 -2 L0 -18 L10 -2 L24 -12 L20 10Z" fill="${col}" stroke="#8A5A0A" stroke-width="2.5" stroke-linejoin="round"/><rect x="-20" y="8" width="40" height="7" rx="3" fill="${col}" stroke="#8A5A0A" stroke-width="2.5"/><circle cx="0" cy="-18" r="3.5" fill="#D7263D"/><circle cx="-24" cy="-12" r="3" fill="#2B6CB0"/><circle cx="24" cy="-12" r="3" fill="#3F8F3A"/></g>`;
 // chunky card: thick edge
@@ -4252,75 +4187,6 @@ const sunsetTable = (sky, felt) => {
 };
 const floor = (y, felt) => { const t = U("ft"); let o = `<defs><linearGradient id="${t}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${felt[0]}"/><stop offset="1" stop-color="${felt[1]}"/></linearGradient></defs><path d="M0 ${y} H400 V400 H0Z" fill="url(#${t})"/><rect y="${y}" width="400" height="3" fill="#fff" opacity=".35"/>`; for (let i = -5; i <= 5; i++) o += `<path d="M${200 + i * 24} ${y} L${200 + i * 120} 400" stroke="#fff" stroke-width="1.4" opacity=".09"/>`; return o; };
 
-// E: the upset: a tiny crowned trump 2 knocks the mighty Ace of cups flat on its back
-function briscolaE() {
-  let o = sunsetTable([[0, "#7B5CD6"], [0.55, "#F09A9A"], [1, "#FFD9A8"]], []);
-  o += glowAt(320, 90, 90, "#FFF3C4", 0.7, 26) + sparkle(60, 60, 8, "#fff", 0.9) + sparkle(250, 40, 6, "#fff", 0.8);
-  o += floor(250, ["#2C9A72", "#0D5442"]);
-  // the Ace toppling backwards, wine (well, gold) spilling out of its cup
-  o += ssh(250, 336, 110, 12, 0.45, 8);
-  o += itCard3(196, 76, 126, "c", "1", 28, null, 10);
-  [[176, 196, 7], [160, 214, 5], [190, 222, 6], [150, 190, 4]].forEach(([x, y, r]) => { o += `<circle cx="${x}" cy="${y}" r="${r}" fill="#F5C842" stroke="#8A5A0A" stroke-width="2"/>`; });
-  // impact burst where the little one hits
-  o += glowAt(196, 214, 50, "#FFF6D6", 0.8, 12);
-  for (let a = 120; a <= 300; a += 30) { const t = (a * Math.PI) / 180; o += `<path d="M${f(196 + Math.cos(t) * 26)} ${f(214 + Math.sin(t) * 26)} L${f(196 + Math.cos(t) * 46)} ${f(214 + Math.sin(t) * 46)}" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".95"/>`; }
-  // the tiny trump: 2 of coins, crowned, lunging in with speed lines
-  o += `<path d="M24 240 L92 236 M14 268 L86 262 M30 292 L96 284" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/>`;
-  o += ssh(140, 330, 40, 7, 0.45, 5);
-  o += itCard3(104, 206, 62, "d", "2", -18, "#FFD23B", 7);
-  o += `<g transform="rotate(-18 135 200)">${crown(135, 190, 34)}</g>`;
-  o += coin(346, 330, "+11", 30) + sparkle(90, 150, 9, "#FFF6C8", 0.95);
-  return o;
-}
-// G: the scale: two cards outweigh a whole tower of low cards
-function briscolaG() {
-  let o = sunsetTable([[0, "#163C6E"], [0.6, "#2F7FA8"], [1, "#7CD3C6"]], []);
-  [[40, 40, 1.6], [120, 70, 1.2], [330, 50, 1.5], [370, 120, 1.2], [220, 30, 1.2]].forEach(([x, y, r]) => { o += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".7"/>`; });
-  o += floor(318, ["#2C9A72", "#0D5442"]);
-  // post
-  o += ssh(200, 360, 70, 9, 0.5, 6) + `<path d="M170 356 H230 L218 340 H182Z" fill="#B87A0C"/><rect x="194" y="120" width="12" height="224" rx="5" fill="#E9A81C" stroke="#8A5A0A" stroke-width="2.5"/><circle cx="200" cy="116" r="12" fill="#F5C842" stroke="#8A5A0A" stroke-width="2.5"/>`;
-  // beam tilted: left side down
-  const a = 14 * Math.PI / 180, L = 116, lx = 200 - Math.cos(a) * L, ly = 116 + Math.sin(a) * L, rx = 200 + Math.cos(a) * L, ry = 116 - Math.sin(a) * L;
-  o += `<path d="M${f(lx)} ${f(ly)} L${f(rx)} ${f(ry)}" stroke="#8A5A0A" stroke-width="11" stroke-linecap="round"/><path d="M${f(lx)} ${f(ly)} L${f(rx)} ${f(ry)}" stroke="#F5C842" stroke-width="6" stroke-linecap="round"/>`;
-  const pan = (x, y) => `<path d="M${f(x)} ${f(y)} L${f(x - 52)} ${f(y + 96)} M${f(x)} ${f(y)} L${f(x + 52)} ${f(y + 96)}" stroke="#8A5A0A" stroke-width="2.5"/><path d="M${f(x - 62)} ${f(y + 96)} Q${f(x)} ${f(y + 130)} ${f(x + 62)} ${f(y + 96)}Z" fill="#E9A81C" stroke="#8A5A0A" stroke-width="3"/><ellipse cx="${f(x)}" cy="${f(y + 96)}" rx="62" ry="9" fill="#F5C842" stroke="#8A5A0A" stroke-width="3"/>`;
-  // right pan (light) high with a tall wobbly tower of low cards
-  let tower = "";
-  [["b", "4"], ["c", "6"], ["s", "5"], ["d", "2"], ["b", "7"], ["c", "4"], ["s", "6"]].forEach(([s, n], i) => { tower += itCard3(f(rx - 30 + (i % 2 ? 4 : -4)), f(ry + 30 - i * 24), 60, s, n, (i % 2 ? 6 : -5) + i, null, 4); });
-  // only the edges show in a pile: draw them as a stack of slabs instead
-  let pile = "";
-  for (let i = 0; i < 9; i++) { const c = ["#FFF6DE", "#F4E7C4"][i % 2]; pile += `<g transform="rotate(${(i % 3 - 1) * 4} ${f(rx)} ${f(ry + 90 - i * 11)})"><rect x="${f(rx - 46)}" y="${f(ry + 82 - i * 11)}" width="92" height="12" rx="4" fill="#8F7646"/><rect x="${f(rx - 46)}" y="${f(ry + 80 - i * 11)}" width="92" height="10" rx="4" fill="${c}"/></g>`; }
-  o += pan(rx, ry) + pile + itCard3(f(rx - 26), f(ry - 72), 52, "b", "4", 10, null, 4);
-  // left pan (heavy) low with the two heavy cards, glowing
-  o += pan(lx, ly) + glowAt(lx, ly + 60, 70, "#FFD23B", 0.6, 20);
-  o += itCard3(f(lx - 58), f(ly - 22), 62, "d", "1", -10, "#FFD23B", 7) + itCard3(f(lx - 2), f(ly - 14), 58, "d", "3", 12, "#FFD23B", 7);
-  o += coin(f(lx), f(ly + 150), "21", 26) + coin(f(rx), f(ry + 148), "0", 26);
-  o += sparkle(70, 100, 9) + sparkle(250, 70, 7, "#FFF6C8", 0.9);
-  return o;
-}
-// H: the trump's sword leaps out of its card and slices the Ace of cups in two
-function briscolaH() {
-  let o = sunsetTable([[0, "#24145A"], [0.55, "#7A2C8C"], [1, "#F07A6A"]], []);
-  [[40, 50, 1.6], [110, 30, 1.2], [300, 40, 1.5], [370, 110, 1.2], [200, 70, 1.2], [60, 150, 1.3]].forEach(([x, y, r]) => { o += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".75"/>`; });
-  o += floor(300, ["#2C9A72", "#0D5442"]);
-  // the Ace of cups, cut in two halves drifting apart
-  const cx = 248, cy = 170, w = 112, h = w * 1.7, x = cx - w / 2, y = cy - h / 2;
-  const c1 = U("cp"), c2 = U("cp");
-  o += `<defs><clipPath id="${c1}"><path d="M${x - 20} ${y - 20} L${x + w + 20} ${y - 20} L${x + w + 20} ${y + h * 0.3} L${x - 20} ${y + h * 0.62}Z"/></clipPath><clipPath id="${c2}"><path d="M${x - 20} ${y + h * 0.62} L${x + w + 20} ${y + h * 0.3} L${x + w + 20} ${y + h + 20} L${x - 20} ${y + h + 20}Z"/></clipPath></defs>`;
-  o += ssh(cx + 10, 360, 100, 10, 0.45, 8);
-  const ace = itCard3(x, y, w, "c", "1", 0, null, 9);
-  o += `<g transform="translate(26 -30) rotate(-10 ${cx} ${cy})"><g clip-path="url(#${c1})">${ace}</g></g>`;
-  o += `<g transform="translate(-16 28) rotate(9 ${cx} ${cy})"><g clip-path="url(#${c2})">${ace}</g></g>`;
-  // the slash arc
-  o += glowAt(250, 190, 60, "#FFFFFF", 0.5, 16);
-  o += `<path d="M200 214 Q290 170 390 96" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none" opacity=".9"/><path d="M200 214 Q290 170 390 96" stroke="#BFE9FF" stroke-width="22" stroke-linecap="round" fill="none" opacity=".25"/>`;
-  // the trump 2 of swords bottom-left, crowned, its sword sticking out of the card
-  o += ssh(92, 380, 60, 8, 0.5, 6);
-  o += itCard3(40, 246, 84, "s", "2", -10, "#FFD23B", 8);
-  o += `<g transform="rotate(-10 82 317)">${crown(82, 236, 42)}</g>`;
-  o += `<g transform="translate(112 262) rotate(52)"><path d="M0 -150 L12 -130 V0 H-12 V-130Z" fill="#E6F1FB" stroke="#4A6C8F" stroke-width="3" stroke-linejoin="round"/><path d="M0 -140 V-6" stroke="#fff" stroke-width="3.5"/><rect x="-30" y="0" width="60" height="11" rx="5.5" fill="#F5C842" stroke="#8A5A0A" stroke-width="3"/><rect x="-6" y="11" width="12" height="26" rx="5" fill="#8A3B1C"/><circle cy="42" r="8" fill="#F5C842" stroke="#8A5A0A" stroke-width="3"/></g>`;
-  o += sparkle(330, 96, 12) + sparkle(160, 120, 8, "#FFF6C8", 0.9) + coin(352, 330, "+11", 30);
-  return o;
-}
 
 // M: the upset, finished: a tiny crowned trump 2 of coins bowls over the mighty Ace of cups; the deck with the coins trump card lies in the back
 function briscolaM() {
@@ -4352,7 +4218,7 @@ function briscolaM() {
 }
 
 const COVERS = {
-  briscolaA, briscolaB, briscolaC, briscolaD, briscolaE, briscolaG, briscolaH, briscolaM,
+  briscola: briscolaM,
   minesweeper, sudoku: sudokuB, wordsearch: wordsearchN, crossword: crosswordN, tictactoe: tictactoeN, connect4: connect4N, snake: snakeB, chess: chessN,
   solitaire: solitaireN, spider: spiderN, freecell: freecellN, mahjong: mahjongN, 2048: g2048N, battleship, wordguess: wordguessN, blockpuzzle, checkers: checkersN,
   bubbleshooter: bubbleshooterMid, jigsaw: jigsawN, ludo, reversi: reversiN, watersort: watersortN, nonograms: nonogramsB, dominoes: dominoesN,

@@ -360,6 +360,15 @@ export const SCENES: Record<string, Scene> = {
       ["club", 97, 96, 66, 168, 0.05],
     ],
   },
+  briscola: {
+    c: ["#4a2a22", "#341c18", "#241210"],
+    tex: "weave",
+    rim: ["#1d100c", 10],
+    marks: [
+      ["diamond", 4, 5, 70, -14, 0.05],
+      ["diamond", 96, 95, 70, 14, 0.05],
+    ],
+  },
   batak: {
     c: ["#1b4d3f", "#123629", "#0d271e"],
     tex: "weave",

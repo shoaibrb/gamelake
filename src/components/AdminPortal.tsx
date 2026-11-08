@@ -1861,6 +1861,7 @@ const LOGO_SPOTS: Record<string, string> = {
   burraco: "faintly in the middle of the felt table, under the melds",
   scala40: "faintly in the middle of the felt table, under the melds",
   machiavelli: "faintly in the middle of the felt table, under the melds",
+  briscola: "faintly in the middle of the felt, under the trick",
   cribbage: "faintly in the middle of the cribbage board, under the holes and pegs",
 };
 const SPONSOR_ERRORS: Record<string, string> = {

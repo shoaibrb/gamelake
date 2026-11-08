@@ -606,7 +606,19 @@ export type DiagramSpec =
   | DiceDiagram
   | OkeyDiagram
   | StarDiagram
-  | BackgammonDiagram;
+  | BackgammonDiagram
+  | BriscolaDiagram;
+
+/**
+ * A row of Italian-deck cards (Briscola): a trick, a hand, the Aces and Threes. Cards are "1d" (Ace of coins), "3c", "10s", "7b":
+ * rank 1–10 and the suit letter d coins, c cups, s swords, b clubs. `trump` is the turned-up card, drawn sideways under a deck.
+ */
+export type BriscolaDiagram = {
+  kind: "briscola";
+  cards: { code: string; ring?: "lime" | "orange"; /** Show the card's points under it. */ pts?: boolean; /** A short word under the card. */ tag?: string }[];
+  trump?: string;
+  note?: string;
+};
 
 /**
  * A Hearts table from above: you at the bottom, Hops left, Pip top, Shelly right (seats 0–3).
