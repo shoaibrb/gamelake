@@ -7,18 +7,18 @@ const article: TranslatedArticle = {
   title: "Trucchi per l'air hockey: come vincere più partite",
   seoTitle: "Trucchi e strategia per l'air hockey | GameLake",
   description:
-    "Trucchi per vincere a air hockey: difendi dal punto giusto, controlla il disco prima di tirare, mira al lato libero e usa le sponde per battere il portiere.",
+    "Trucchi per vincere a air hockey: difendi dal punto giusto, controlla il disco, mira al lato libero, usa le sponde, i tiri a effetto e i tiri potenti.",
   published: "2026-11-08",
   updated: "2026-11-08",
   answer:
-    "Per vincere a air hockey, **pensa prima a difendere**: tieni il paddle sulla linea tra il disco e il centro della tua porta, un po' davanti. Poi **controlla il disco prima di tirare** e mira al lato della porta che l'avversario non copre, oppure **fai rimbalzare il disco su una sponda** quando blocca il centro. Tira e torna subito nella tua posizione di difesa.",
+    "Per vincere a air hockey, **pensa prima a difendere**: tieni lo spingidisco sulla linea tra il disco e il centro della tua porta, un po' davanti. Poi **controlla il disco prima di tirare** e mira al lato della porta che l'avversario non copre, oppure **fai rimbalzare il disco su una sponda** quando blocca il centro. Tira e torna subito nella tua posizione di difesa.",
   sections: [
     {
       heading: "1. Difendi dal punto giusto",
       blocks: [
         {
           type: "p",
-          text: "Nell'air hockey tra amici la maggior parte dei gol arriva da un paddle fuori posizione, non da un tiro imparabile. I bravi giocatori passano quasi tutta la partita in un solo punto: **sulla linea che va dal centro della loro porta al disco**, a una o due lunghezze di paddle dalla porta. Da lì un tiro dritto colpisce il tuo paddle e ti basta scivolare un po' per intercettare un tiro di sponda.",
+          text: "Nell'air hockey tra amici la maggior parte dei gol arriva da uno spingidisco fuori posizione, non da un tiro imparabile. I bravi giocatori passano quasi tutta la partita in un solo punto: **sulla linea che va dal centro della loro porta al disco**, a una o due lunghezze di spingidisco dalla porta. Da lì un tiro dritto colpisce il tuo spingidisco e ti basta scivolare un po' per intercettare un tiro di sponda.",
         },
         {
           type: "diagram",
@@ -32,7 +32,7 @@ const article: TranslatedArticle = {
             window: [160, 800],
             maxWidth: 320,
           },
-          alt: "Hops sta per tirare da destra. Una linea tratteggiata va dal centro della tua porta alla perla, e la tua ninfea aspetta su quella linea, un po' davanti alla porta.",
+          alt: "Hops sta per tirare da destra. Una linea tratteggiata va dal centro della tua porta alla perla, e il tuo spingidisco lime aspetta su quella linea, un po' davanti alla porta.",
           caption:
             "Mentre il disco si muove, scivola in modo da restare sulla linea tra il disco e il centro della tua porta.",
         },
@@ -41,7 +41,7 @@ const article: TranslatedArticle = {
           items: [
             "**Muoviti insieme al disco.** Se va verso sinistra, scivola a sinistra: la linea si sposta con lui.",
             "**Non startene sulla linea di porta.** Troppo indietro non hai tempo di reagire; troppo avanti e un tiro di sponda ti passa alle spalle.",
-            "**Para, non menare, quando arriva un tiro veloce.** Un paddle fermo nel punto giusto ferma più tiri di una manata alla cieca.",
+            "**Para, non menare, quando arriva un tiro veloce.** Uno spingidisco fermo nel punto giusto ferma più tiri di una manata alla cieca.",
           ],
         },
       ],
@@ -51,11 +51,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Colpire ogni disco nel momento in cui ti arriva dà l'impressione di fare tanto, ma raramente segna. Un disco che torna veloce dal tuo paddle va dove lo porta il rimbalzo. Meglio **lasciarlo rallentare nella tua metà campo**, poi allinearti dietro di lui e tirare con uno scopo. Nelle regole ufficiali hai sette secondi per rimandarlo di là, che sono più che sufficienti.",
+          text: "Colpire ogni disco nel momento in cui ti arriva dà l'impressione di fare tanto, ma raramente segna. Un disco che torna veloce dal tuo spingidisco va dove lo porta il rimbalzo. Meglio **lasciarlo rallentare nella tua metà campo**, poi allinearti dietro di lui e tirare con uno scopo. Nelle regole ufficiali hai sette secondi per rimandarlo di là, che sono più che sufficienti.",
         },
         {
           type: "p",
-          text: "Per allinearti, porta il paddle dalla parte opposta del disco rispetto a dove vuoi mandarlo, poi spingi attraverso il disco verso il bersaglio. Il disco prende la velocità e la direzione del tuo paddle: un movimento dritto e rapido dà un tiro dritto e rapido.",
+          text: "Per allinearti, porta lo spingidisco dalla parte opposta del disco rispetto a dove vuoi mandarlo, poi spingi attraverso il disco verso il bersaglio. Il disco prende la velocità e la direzione del tuo spingidisco: un movimento dritto e rapido dà un tiro dritto e rapido.",
         },
       ],
     },
@@ -64,7 +64,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "L'avversario non può coprire tutta la porta. Guarda dov'è il suo paddle e tira **dal lato in cui non c'è**. Il tiro dritto è la strada più veloce verso la porta, quindi è la scelta migliore ogni volta che la traiettoria è libera.",
+          text: "L'avversario non può coprire tutta la porta. Guarda dov'è il suo spingidisco e tira **dal lato in cui non c'è**. Il tiro dritto è la strada più veloce verso la porta, quindi è la scelta migliore ogni volta che la traiettoria è libera.",
         },
         {
           type: "diagram",
@@ -106,7 +106,7 @@ const article: TranslatedArticle = {
             window: [-30, 700],
             maxWidth: 420,
           },
-          alt: "Hops blocca il centro della sua porta. Una linea tratteggiata color crema va dalla perla a una copia della porta disegnata oltre la sponda destra. Il percorso punteggiato verde lime della perla colpisce la sponda destra a metà tavolo e rimbalza nella vera porta di Hops, oltre la sua ninfea.",
+          alt: "Hops blocca il centro della sua porta. Una linea tratteggiata color crema va dalla perla a una copia della porta disegnata oltre la sponda destra. Il percorso punteggiato verde lime della perla colpisce la sponda destra a metà tavolo e rimbalza nella vera porta di Hops, oltre il suo spingidisco rosa.",
           caption:
             "Mira all'immagine speculare della porta oltre la sponda: il rimbalzo porta il disco nella porta vera (tracciato con la fisica del gioco).",
         },
@@ -117,7 +117,46 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "5. Non esagerare con l'attacco",
+      heading: "5. Fai curvare il disco con l'effetto",
+      blocks: [
+        {
+          type: "p",
+          text: "Su un tavolo vero un disco che gira curva appena, ma nell'[Air hockey di GameLake](/it/giochi/air-hockey/) l'effetto è un'arma. **Muoviti di lato mentre colpisci** e il movimento fa girare la perla, che curva lungo il tragitto. Un tiro che parte verso lo spingidisco dell'avversario può aggirarlo ed entrare in porta.",
+        },
+        {
+          type: "ul",
+          items: [
+            "**Tira da più vicino.** L'effetto si spegne mentre la perla corre, quindi la curva è più forte subito dopo il colpo.",
+            "**Le sponde tolgono l'effetto.** Un tiro di sponda rimbalza dritto: dopo la sponda non curva più.",
+            "**Colpisci di traverso, non solo in avanti.** Più lo spingidisco si muove di lato nel momento del colpo, più effetto ottieni.",
+            "**Alternalo agli altri tiri.** Un portiere che ha visto due tiri dritti si sbilancia dalla parte sbagliata quando il terzo curva.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "6. Tieni i tiri potenti per un angolo libero",
+      blocks: [
+        {
+          type: "p",
+          text: "Se colpisci la perla fortissimo diventa un **tiro potente**: si illumina d'ambra, lascia una scia e la sua velocità compare in km/h, mentre l'indicatore sulla sponda destra mostra quanto forte hai colpito. I tiri potenti sono difficilissimi da fermare, ma c'è un rovescio: se uno colpisce lo spingidisco dell'avversario, ti torna addosso altrettanto veloce.",
+        },
+        {
+          type: "ul",
+          items: [
+            "**Tira forte quando la traiettoria è libera**, verso il lato della porta che l'avversario non copre.",
+            "**Tira con controllo quando è in mezzo.** Meglio un tiro di sponda o a effetto più morbido che un razzo contro il suo spingidisco.",
+            "**Torna indietro dopo un colpo forte.** Più veloce è il tiro, più in fretta un rimbalzo arriva alla tua porta.",
+          ],
+        },
+        {
+          type: "tip",
+          text: "Per capire quanto forte devi colpire, guarda l'indicatore di velocità sulla sponda destra mentre tiri: quando è quasi pieno, la perla si accende come tiro potente.",
+        },
+      ],
+    },
+    {
+      heading: "7. Non esagerare con l'attacco",
       blocks: [
         {
           type: "p",
@@ -125,12 +164,12 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Non spingere mai il disco verso la tua porta stando davanti a lui. Se è finito dietro il tuo paddle, giraci prima intorno. Molti autogol nascono quando si cerca di raccogliere un disco che sta tra te e la tua porta.",
+          text: "Non spingere mai il disco verso la tua porta stando davanti a lui. Se è finito dietro il tuo spingidisco, giraci prima intorno. Molti autogol nascono quando si cerca di raccogliere un disco che sta tra te e la tua porta.",
         },
       ],
     },
     {
-      heading: "6. Allenati contro Hops",
+      heading: "8. Allenati contro Hops",
       blocks: [
         {
           type: "p",
@@ -163,29 +202,41 @@ const article: TranslatedArticle = {
           type: "p",
           text: "Attiva **Insegnami** e mentre giochi Hops ti mostra dove metterti e quale tiro scegliere, dritto o di sponda, con una linea punteggiata per la perla e una frase che spiega il perché. Il gioco rallenta un po' mentre lui ti insegna, e le partite con il coach sono allenamento, quindi non contano per il tuo record.",
         },
+        {
+          type: "p",
+          text: "Quando vuoi una prova diversa, passa alla modalità **Festa**, dove i gettoni bonus sul tavolo ti danno una seconda perla, una porta più larga a cui mirare o uno scudo per la tua, oppure scegli **Online** per sfidare un'altra persona in tempo reale.",
+        },
       ],
     },
   ],
   faq: [
     [
       "Qual è la migliore strategia a air hockey?",
-      "Difendi per primo e tira con controllo. Tieni il paddle sulla linea tra il disco e il centro della tua porta, lascia che il disco rallenti nella tua metà campo, poi tira verso il lato della porta che l'avversario non copre oppure di sponda.",
+      "Difendi per primo e tira con controllo. Tieni lo spingidisco sulla linea tra il disco e il centro della tua porta, lascia che il disco rallenti nella tua metà campo, poi tira verso il lato della porta che l'avversario non copre oppure di sponda.",
     ],
     [
       "Come si fa un tiro di sponda a air hockey?",
       "Colpisci il disco contro una sponda laterale in modo che rimbalzi in porta. Per mirare, immagina la porta riflessa dall'altra parte della sponda e mira a quel riflesso: il rimbalzo porta il disco nella porta vera.",
     ],
     [
-      "Dove devo tenere il paddle quando difendo?",
+      "Dove devo tenere lo spingidisco quando difendo?",
       "Sulla linea che va dal centro della tua porta al disco, un po' davanti alla porta. Muoviti insieme al disco per restare su quella linea.",
     ],
     [
       "Come si colpisce il disco più forte?",
-      "Spingi attraverso il disco. Il disco prende la velocità del tuo paddle, quindi un movimento rapido e dritto nel mezzo del disco dà un tiro veloce, mentre un tocco leggero lo sposta appena.",
+      "Spingi attraverso il disco. Il disco prende la velocità del tuo spingidisco, quindi un movimento rapido e dritto nel mezzo del disco dà un tiro veloce, mentre un tocco leggero lo sposta appena.",
     ],
     [
       "Perché faccio sempre autogol?",
-      "Di solito perché il disco è finito dietro il paddle e lo hai spinto da davanti. Quando il disco sta tra te e la tua porta, giraci intorno prima di colpirlo.",
+      "Di solito perché il disco è finito dietro lo spingidisco e lo hai spinto da davanti. Quando il disco sta tra te e la tua porta, giraci intorno prima di colpirlo.",
+    ],
+    [
+      "Come si fa curvare il disco a air hockey?",
+      "Muovi lo spingidisco di lato mentre colpisci. Nel gioco di GameLake questo dà effetto alla perla, che curva lungo il tragitto. L'effetto si spegne con la distanza e una sponda gliene toglie quasi tutto, quindi i tiri a effetto funzionano meglio da vicino.",
+    ],
+    [
+      "Cos'è un tiro potente?",
+      "Un colpo vicino alla velocità massima. La perla si illumina d'ambra, lascia una scia e mostra la sua velocità in km/h. È difficilissimo da fermare, ma se colpisce uno spingidisco rimbalza altrettanto veloce, quindi tienilo per un angolo libero.",
     ],
   ],
   related: [

@@ -24,6 +24,7 @@ import {
   HAND_SPEED,
   HZ,
   KEY_SPEED,
+  KMH,
   newGame,
   step,
   stepMallets,
@@ -428,6 +429,11 @@ export function AirHockey({ locale }: { locale: Locale }) {
                 : v.loseBody,
           cells: [
             { label: t.score, value: `${st.score[0]}–${st.score[1]}` },
+            // the hardest shot of the match (yours; either player's in 2 players)
+            {
+              label: t.bestShot,
+              value: `${Math.round((twoP ? Math.max(st.fastest[0], st.fastest[1]) : st.fastest[0]) * KMH)} km/h`,
+            },
             ...(twoP || gg.coached
               ? []
               : [

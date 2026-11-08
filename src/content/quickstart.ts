@@ -440,7 +440,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Raketini masanın kendi yarında sürükle.", "İnciyi karşı uçtaki Hops'un kalesine at.", "7 golü ilk atan kazanır."],
     fr: ["Faites glisser votre maillet sur votre moitié de table.", "Envoyez la perle dans le but de Hops, en face.", "Le premier à 7 buts gagne."],
     de: ["Zieh deinen Schläger auf deiner Tischhälfte.", "Schieß die Perle in Hops' Tor am anderen Ende.", "Wer zuerst 7 Tore hat, gewinnt."],
-    it: ["Trascina la tua ninfea sulla tua metà del tavolo.", "Colpisci la perla verso la porta di Hops, in fondo.", "Vince chi arriva per primo a 7 gol."],
+    it: ["Trascina il tuo spingidisco sulla tua metà del tavolo.", "Colpisci la perla verso la porta di Hops, in fondo.", "Vince chi arriva per primo a 7 gol."],
     pl: ["Przeciągaj odbijak po swojej połowie stołu.", "Wbij perłę do bramki Hopsa na drugim końcu.", "Pierwszy do 7 goli wygrywa."],
   },
   dinorun: {

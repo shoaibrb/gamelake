@@ -32,7 +32,7 @@ const article: TranslatedArticle = {
             shot: { aim: [478, 440], speed: 1600 },
             maxWidth: 300,
           },
-          alt: "Un tavolo da air hockey di GameLake vuoto. Una linea lime tratteggiata va dalla perla in basso a sinistra fino alla sponda destra, poi verso l'angolo in alto a sinistra, rimbalza sulle sponde sinistra e superiore e torna giù lungo tutto il tavolo.",
+          alt: "Un tavolo da air hockey vuoto nell'arena al neon scura di GameLake. Una linea lime tratteggiata va dalla perla in basso a sinistra fino alla sponda destra, poi verso l'angolo in alto a sinistra, rimbalza sulle sponde sinistra e superiore e torna giù lungo tutto il tavolo.",
           caption:
             "Un colpo deciso, tracciato con la fisica di GameLake: su un cuscino d'aria il disco mantiene la sua velocità da una sponda all'altra.",
         },
@@ -43,7 +43,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Nel 1969 tre ingegneri della Brunswick (l'azienda di biliardi e bowling), **Phil Crossman, Bob Kenrick e Brad Baldwin**, iniziarono a lavorare a un gioco basato su una superficie a basso attrito. Il progetto rimase fermo per un po', finché **Bob Lemieux** lo riprese in mano e lo indirizzò verso una versione astratta dell'hockey su ghiaccio: due giocatori, due porte, un disco e un battitore a testa.",
+          text: "Nel 1969 tre ingegneri della Brunswick (l'azienda di biliardi e bowling), **Phil Crossman, Bob Kenrick e Brad Baldwin**, iniziarono a lavorare a un gioco basato su una superficie a basso attrito. Il progetto rimase fermo per un po', finché **Bob Lemieux** lo riprese in mano e lo indirizzò verso una versione astratta dell'hockey su ghiaccio: due giocatori, due porte, un disco e uno spingidisco a testa.",
         },
         {
           type: "p",
@@ -92,15 +92,15 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Gli attrezzi: dischi e battitori",
+      heading: "Gli attrezzi: dischi e spingidischi",
       blocks: [
         {
           type: "p",
-          text: "I dischi da torneo sono fatti di Lexan, una resistente plastica in policarbonato, e i colori standard approvati sono giallo, rosso e verde. I battitori hanno vari nomi (striker, paddle, goalie) e due forme principali: gli **high-top**, con un manico alto da afferrare come una manopola, che sono i più comuni, e i **flat-top**, più bassi.",
+          text: "I dischi da torneo sono fatti di Lexan, una resistente plastica in policarbonato, e i colori standard approvati sono giallo, rosso e verde. Gli spingidischi hanno vari nomi (battitori, striker, paddle, goalie) e due forme principali: gli **high-top**, con un manico alto da afferrare come una manopola, che sono i più comuni, e i **flat-top**, più bassi.",
         },
         {
           type: "p",
-          text: "L'attrezzatura è semplice, la fisica no. Il battitore trasmette la sua velocità al disco, ogni rimbalzo sulla sponda specchia l'angolo del disco, e chi gioca bene sfrutta entrambe le cose per costruire tiri di sponda che arrivano in porta di lato.",
+          text: "L'attrezzatura è semplice, la fisica no. Lo spingidisco trasmette la sua velocità al disco, ogni rimbalzo sulla sponda specchia l'angolo del disco, e chi gioca bene sfrutta entrambe le cose per costruire tiri di sponda che arrivano in porta di lato.",
         },
       ],
     },
@@ -109,11 +109,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Con regole così semplici, l'air hockey è passato facilmente sugli schermi. I touchscreen gli si adattano particolarmente bene: il dito diventa il battitore e in due si può condividere un solo telefono o tablet, ciascuno a difesa di una metà.",
+          text: "Con regole così semplici, l'air hockey è passato facilmente sugli schermi. I touchscreen gli si adattano particolarmente bene: il dito diventa lo spingidisco e in due si può condividere un solo telefono o tablet, ciascuno a difesa di una metà.",
         },
         {
           type: "p",
-          text: "L'[Air hockey di GameLake](/it/giochi/air-hockey/) mantiene le regole classiche (primo a 7, ognuno nella propria metà, battuta a chi ha subito il gol) su un tavolo da lago, con una ninfea come battitore e una perla al posto del disco. Puoi sfidare Hops la tartaruga su tre livelli o un amico sullo stesso dispositivo, oppure attivare **Insegnami** per far vedere a Hops dove posizionarti e quale tiro fare.",
+          text: "L'[Air hockey di GameLake](/it/giochi/air-hockey/) mantiene le regole classiche (primo a 7, ognuno nella propria metà, battuta a chi ha subito il gol) su un tavolo al neon luminoso, con spingidischi lucidi e una perla bianca al posto del disco. E aggiunge cose che un tavolo vero non può fare: un colpo di lato dà effetto al disco e lo fa curvare, i colpi più forti diventano tiri potenti luminosi e la modalità Festa mette dei bonus sul tavolo. Puoi sfidare Hops la tartaruga su tre livelli, un amico sullo stesso dispositivo o qualcuno online in tempo reale, oppure attivare **Insegnami** per far vedere a Hops dove posizionarti e quale tiro fare.",
         },
       ],
     },

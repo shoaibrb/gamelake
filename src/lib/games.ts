@@ -867,7 +867,7 @@ export const games: Game[] = [
       tr: "Raketini kaydır, inciye vur, Hops'u 7'de yen.",
       fr: "Glissez votre maillet, frappez la perle, battez Hops en 7.",
       de: "Schläger schieben, Perle schießen, Hops bis 7 schlagen.",
-      it: "Muovi la tua ninfea, colpisci la perla, batti Hops a 7.",
+      it: "Muovi il tuo spingidisco, colpisci la perla, batti Hops a 7.",
       pl: "Przesuwaj odbijak, odbij perłę, pokonaj Hopsa do 7.",
     },
   },

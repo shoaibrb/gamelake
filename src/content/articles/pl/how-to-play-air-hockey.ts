@@ -7,14 +7,14 @@ const article: TranslatedArticle = {
   title: "Jak grać w cymbergaj: zasady, punkty i faule",
   seoTitle: "Cymbergaj: zasady gry, punktacja i faule | GameLake",
   description:
-    "Zasady cymbergaja bez zawiłości: stół, uderzaki i krążek, jak liczą się bramki, kto serwuje, zasada 7 sekund, faule i wygrana do 7 punktów.",
+    "Zasady cymbergaja bez zawiłości: stół, odbijaki i krążek, jak liczą się bramki, kto serwuje, zasada 7 sekund, faule i wygrana do 7 punktów.",
   published: "2026-11-08",
   updated: "2026-11-08",
   answer:
-    "W cymbergaja gra dwóch graczy, którzy stoją na przeciwnych końcach stołu i uderzakami wbijają krążek do bramki rywala. **Każda bramka to jeden punkt, a wygrywa ten, kto pierwszy zdobędzie 7 punktów.** Krążek wolno uderzać tylko na swojej połowie, po straconej bramce serwuje ten, kto ją stracił, a dotknięcie krążka ręką to faul.",
+    "W cymbergaja gra dwóch graczy, którzy stoją na przeciwnych końcach stołu i odbijakami wbijają krążek do bramki rywala. **Każda bramka to jeden punkt, a wygrywa ten, kto pierwszy zdobędzie 7 punktów.** Krążek wolno uderzać tylko na swojej połowie, po straconej bramce serwuje ten, kto ją stracił, a dotknięcie krążka ręką to faul.",
   sections: [
     {
-      heading: "Stół, uderzaki i krążek",
+      heading: "Stół, odbijaki i krążek",
       blocks: [
         {
           type: "p",
@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Każdy gracz trzyma **uderzak** (mówi się też: odbijak, pałka, paletka albo bramkarz), a płaski okrągły krążek, w który się uderza, to po prostu **krążek**. W GameLake stół to świecąca neonowa arena, twój uderzak to błyszczący limonkowy, Hops gra różowym, a krążek jest perłowobiały i nazywa się perła, ale gra się dokładnie tak samo.",
+          text: "Każdy gracz trzyma **odbijak** (mówi się też: uderzak, pałka, paletka albo bramkarz), a płaski okrągły krążek, w który się uderza, to po prostu **krążek**. W GameLake stół to świecąca neonowa arena, twój odbijak to błyszczący limonkowy, Hops gra różowym, a krążek jest perłowobiały i nazywa się perła, ale gra się dokładnie tak samo.",
         },
         {
           type: "diagram",
@@ -34,7 +34,7 @@ const article: TranslatedArticle = {
             zones: [[6, 404, 488, 390]],
             maxWidth: 300,
           },
-          alt: "Stół do cymbergaja w pionie. Dolna połowa jest zaznaczona na limonkowo: to twoja strona, z twoim limonkowym uderzakiem przed bramką. Różowy uderzak Hopsa broni bramki u góry, a perła leży po twojej stronie linii środkowej.",
+          alt: "Stół do cymbergaja w pionie. Dolna połowa jest zaznaczona na limonkowo: to twoja strona, z twoim limonkowym odbijakiem przed bramką. Różowy odbijak Hopsa broni bramki u góry, a perła leży po twojej stronie linii środkowej.",
           caption:
             "Twoja połowa jest zaznaczona kolorem: tylko tam możesz grać krążkiem. Hops broni bramki u góry.",
         },
@@ -47,8 +47,8 @@ const article: TranslatedArticle = {
           type: "ol",
           items: [
             "**Start.** O pierwszym serwisie decyduje wznowienie albo rzut monetą. W GameLake zawsze zaczynasz z perłą po swojej stronie.",
-            "**Wbij krążek do bramki rywala.** Uderz go uderzakiem prosto albo od bandy. Bramka liczy się, gdy krążek wpadnie do środka.",
-            "**Broń własnej bramki.** Między uderzeniami trzymaj uderzak między krążkiem a swoją bramką.",
+            "**Wbij krążek do bramki rywala.** Uderz go odbijakiem prosto albo od bandy. Bramka liczy się, gdy krążek wpadnie do środka.",
+            "**Broń własnej bramki.** Między uderzeniami trzymaj odbijak między krążkiem a swoją bramką.",
             "**Po bramce serwuje ten, kto ją stracił.** Dostaje krążek na swojej połowie i wprowadza go z powrotem do gry.",
             "**Wygrywa pierwszy do 7.** Siedem punktów to standardowa gra według oficjalnych przepisów i tyle trwa każdy mecz w GameLake.",
           ],
@@ -76,7 +76,7 @@ const article: TranslatedArticle = {
             ],
             [
               "Zostań na swojej połowie",
-              "Uderzak może lekko sięgnąć za linię środkową, ale nigdy nie wolno przejść przez nią całkiem.",
+              "Odbijak może lekko sięgnąć za linię środkową, ale nigdy nie wolno przejść przez nią całkiem.",
             ],
             [
               "Zasada siedmiu sekund",
@@ -96,7 +96,7 @@ const article: TranslatedArticle = {
             ],
             [
               "Zakaz przykrywania",
-              "Położenie uderzaka na krążku, żeby go unieruchomić, to faul.",
+              "Położenie odbijaka na krążku, żeby go unieruchomić, to faul.",
             ],
             [
               "Kara",
@@ -116,7 +116,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Pierwszy nawyk, który wygrywa mecze, to miejsce, w którym czekasz. Wyobraź sobie linię od **środka swojej bramki** do **krążka** i stój na niej, kawałek przed bramką. Każdy prosty strzał musi wtedy przejść przez twój uderzak, a żeby zablokować strzał od bandy, wystarczy się lekko przesunąć.",
+          text: "Pierwszy nawyk, który wygrywa mecze, to miejsce, w którym czekasz. Wyobraź sobie linię od **środka swojej bramki** do **krążka** i stój na niej, kawałek przed bramką. Każdy prosty strzał musi wtedy przejść przez twój odbijak, a żeby zablokować strzał od bandy, wystarczy się lekko przesunąć.",
         },
         {
           type: "diagram",
@@ -129,13 +129,13 @@ const article: TranslatedArticle = {
             spots: [[226, 686]],
             maxWidth: 300,
           },
-          alt: "Hops zaraz uderzy perłę z lewego górnego rogu. Przerywana linia biegnie od środka twojej bramki do perły, a twój limonkowy uderzak stoi na tej linii, kawałek przed bramką, w limonkowym kółku.",
+          alt: "Hops zaraz uderzy perłę z lewego górnego rogu. Przerywana linia biegnie od środka twojej bramki do perły, a twój limonkowy odbijak stoi na tej linii, kawałek przed bramką, w limonkowym kółku.",
           caption:
             "Stój na linii od środka bramki do krążka, trochę przed bramką.",
         },
         {
           type: "p",
-          text: "Gdy stoisz za daleko do przodu, strzał od bandy może przejść za twoimi plecami; gdy stoisz tuż na linii bramki, nie masz czasu zareagować. Dobry początek to odległość jednego–dwóch uderzaków od bramki.",
+          text: "Gdy stoisz za daleko do przodu, strzał od bandy może przejść za twoimi plecami; gdy stoisz tuż na linii bramki, nie masz czasu zareagować. Dobry początek to odległość jednego–dwóch odbijaków od bramki.",
         },
       ],
     },
@@ -144,21 +144,21 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Uderzenie uderzakiem działa jak zderzenie: krążek przejmuje prędkość uderzaka. Lekkie dotknięcie tylko go trąca, a **uderzenie z rozmachem** posyła go z impetem. Tak jest przy prawdziwym stole i w fizyce GameLake, gdzie ruch uderzaka przechodzi na perłę. Uderz wystarczająco mocno, a będzie to **mocny strzał**: perła świeci na bursztynowo, zostawia smugę, a jej prędkość pojawia się w km/h.",
+          text: "Uderzenie odbijakiem działa jak zderzenie: krążek przejmuje prędkość odbijaka. Lekkie dotknięcie tylko go trąca, a **uderzenie z rozmachem** posyła go z impetem. Tak jest przy prawdziwym stole i w fizyce GameLake, gdzie ruch odbijaka przechodzi na perłę. Uderz wystarczająco mocno, a będzie to **mocny strzał**: perła świeci na bursztynowo, zostawia smugę, a jej prędkość pojawia się w km/h.",
         },
         {
           type: "ul",
           items: [
             "**Ustaw się za krążkiem**, po stronie przeciwnej do kierunku, w którym chcesz go posłać, i przejdź przez niego w stronę celu.",
-            "**Uderz środkiem uderzaka**, żeby strzał był prosty. Uderzenia po skosie wysyłają krążek pod kątem.",
+            "**Uderz środkiem odbijaka**, żeby strzał był prosty. Uderzenia po skosie wysyłają krążek pod kątem.",
             "**Uderz ruchem w bok, żeby krążek poleciał łukiem.** W grze GameLake ten ruch podkręca perłę i leci ona po łuku; podkręcenie słabnie, a odbicie od bandy zabiera prawie całe.",
             "**Nie gon krążka za linię środkową.** I tak nie możesz tam za nim pójść; uderz i wróć na swoją linię obrony.",
-            "**Nigdy nie spychaj krążka w stronę własnej bramki.** Jeśli jest za twoim uderzakiem, najpierw go obejdź.",
+            "**Nigdy nie spychaj krążka w stronę własnej bramki.** Jeśli jest za twoim odbijakiem, najpierw go obejdź.",
           ],
         },
         {
           type: "tip",
-          text: "Nie wiesz, gdzie stanąć ani gdzie uderzyć? Włącz w grze **Naucz mnie**: Hops zaznaczy miejsce dla twojego uderzaka i narysuje drogę perły przy dobrym strzale, z jednym zdaniem wyjaśnienia. Mecze z podpowiedziami to trening i nie wliczają się do twojego rekordu.",
+          text: "Nie wiesz, gdzie stanąć ani gdzie uderzyć? Włącz w grze **Naucz mnie**: Hops zaznaczy miejsce dla twojego odbijaka i narysuje drogę perły przy dobrym strzale, z jednym zdaniem wyjaśnienia. Mecze z podpowiedziami to trening i nie wliczają się do twojego rekordu.",
         },
       ],
     },
@@ -167,7 +167,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "W GameLake możesz też zagrać ze znajomym na jednym ekranie. Wybierz **2 graczy**: na telefonie jedno z was przeciąga dolny uderzak, a drugie górny; na komputerze gracz 1 steruje myszką albo klawiszami W A S D, a gracz 2 strzałkami. Obowiązują te same zasady, wygrywa pierwszy do 7.",
+          text: "W GameLake możesz też zagrać ze znajomym na jednym ekranie. Wybierz **2 graczy**: na telefonie jedno z was przeciąga dolny odbijak, a drugie górny; na komputerze gracz 1 steruje myszką albo klawiszami W A S D, a gracz 2 strzałkami. Obowiązują te same zasady, wygrywa pierwszy do 7.",
         },
         {
           type: "p",
@@ -199,11 +199,11 @@ const article: TranslatedArticle = {
     ],
     [
       "Czy w cymbergaju można przekroczyć linię środkową?",
-      "Uderzak może lekko sięgnąć za nią, ale nigdy nie może jej całkiem przekroczyć. W grze GameLake twój uderzak zostaje na twojej połowie.",
+      "Odbijak może lekko sięgnąć za nią, ale nigdy nie może jej całkiem przekroczyć. W grze GameLake twój odbijak zostaje na twojej połowie.",
     ],
     [
       "Czy dotknięcie krążka ręką to faul?",
-      "Tak. Zasłanianie krążka dłonią i dotknięcie go jakąkolwiek częścią ciała to faul. Położenie uderzaka na krążku (przykrywanie) to też faul.",
+      "Tak. Zasłanianie krążka dłonią i dotknięcie go jakąkolwiek częścią ciała to faul. Położenie odbijaka na krążku (przykrywanie) to też faul.",
     ],
     [
       "Czy można grać w cymbergaja online ze znajomym?",

@@ -7,14 +7,14 @@ const article: TranslatedArticle = {
   title: "Regole dell'air hockey: come si gioca, punti e falli",
   seoTitle: "Regole Air Hockey: come si gioca e come si segna | GameLake",
   description:
-    "Le regole dell'air hockey spiegate semplici: tavolo, paddle e disco, come si segna, chi batte, la regola dei 7 secondi, i falli e come si vince a 7 punti.",
+    "Le regole dell'air hockey spiegate semplici: tavolo, spingidischi e disco, come si segna, chi batte, la regola dei 7 secondi, i falli e come si vince a 7.",
   published: "2026-11-08",
   updated: "2026-11-08",
   answer:
-    "Nell'air hockey due giocatori stanno ai lati opposti di un tavolo e usano i paddle per mandare il disco nella porta dell'avversario. **Ogni gol vale un punto e vince chi arriva per primo a 7 punti.** Puoi colpire il disco solo nella tua metà campo, batte chi ha appena subito il gol e toccare il disco con la mano è fallo.",
+    "Nell'air hockey due giocatori stanno ai lati opposti di un tavolo e usano gli spingidischi per mandare il disco nella porta dell'avversario. **Ogni gol vale un punto e vince chi arriva per primo a 7 punti.** Puoi colpire il disco solo nella tua metà campo, batte chi ha appena subito il gol e toccare il disco con la mano è fallo.",
   sections: [
     {
-      heading: "Il tavolo, i paddle e il disco",
+      heading: "Il tavolo, gli spingidischi e il disco",
       blocks: [
         {
           type: "p",
@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Ogni giocatore impugna un **paddle** (chiamato anche battitore o mazzuolo), mentre il disco piatto e rotondo da colpire si chiama **disco**. Nella versione di GameLake il tavolo è un lago luccicante, il tuo paddle è una ninfea e il disco è una perla, ma si gioca allo stesso modo.",
+          text: "Ogni giocatore impugna uno **spingidisco** (chiamato anche paddle, battitore o mazzuolo), mentre il disco piatto e rotondo da colpire si chiama **disco**. Nella versione di GameLake il tavolo è un'arena al neon luminosa, il tuo spingidisco è quello lucido verde lime, Hops gioca con quello rosa e il disco è una perla bianca, ma si gioca allo stesso modo.",
         },
         {
           type: "diagram",
@@ -34,7 +34,7 @@ const article: TranslatedArticle = {
             zones: [[6, 404, 488, 390]],
             maxWidth: 300,
           },
-          alt: "Un tavolo da air hockey in verticale. La metà in basso è colorata di verde lime: è la tua metà campo, con la tua ninfea davanti alla tua porta. La ninfea di Hops difende la porta in alto e la perla si trova nella tua metà, prima della linea centrale.",
+          alt: "Un tavolo da air hockey in verticale. La metà in basso è colorata di verde lime: è la tua metà campo, con il tuo spingidisco lime davanti alla tua porta. Lo spingidisco rosa di Hops difende la porta in alto e la perla si trova nella tua metà, prima della linea centrale.",
           caption:
             "La tua metà è quella colorata: puoi giocare il disco solo lì. Hops difende la porta in alto.",
         },
@@ -47,8 +47,8 @@ const article: TranslatedArticle = {
           type: "ol",
           items: [
             "**Inizio.** La prima battuta si decide con un contatto a centro tavolo o con un lancio della moneta. Su GameLake parti sempre tu, con la perla nella tua metà.",
-            "**Manda il disco nella porta avversaria.** Colpiscilo con il paddle, in linea retta o di sponda. Il gol vale quando il disco cade nella porta.",
-            "**Difendi la tua porta.** Tra un tiro e l'altro, tieni il paddle tra il disco e la tua porta.",
+            "**Manda il disco nella porta avversaria.** Colpiscilo con lo spingidisco, in linea retta o di sponda. Il gol vale quando il disco cade nella porta.",
+            "**Difendi la tua porta.** Tra un tiro e l'altro, tieni lo spingidisco tra il disco e la tua porta.",
             "**Dopo un gol batte chi l'ha subito.** Prende il disco nella propria metà e lo rimette in gioco.",
             "**Vince chi arriva a 7.** Sette punti sono la partita standard nelle regole ufficiali ed è anche la lunghezza di ogni partita su GameLake.",
           ],
@@ -76,7 +76,7 @@ const article: TranslatedArticle = {
             ],
             [
               "Resta nella tua metà",
-              "Il paddle può sporgere un po' oltre la linea centrale, ma non deve mai superarla del tutto.",
+              "Lo spingidisco può sporgere un po' oltre la linea centrale, ma non deve mai superarla del tutto.",
             ],
             [
               "Regola dei sette secondi",
@@ -96,7 +96,7 @@ const article: TranslatedArticle = {
             ],
             [
               "Niente blocco dall'alto",
-              "Appoggiare il paddle sopra il disco per bloccarlo è fallo.",
+              "Appoggiare lo spingidisco sopra il disco per bloccarlo è fallo.",
             ],
             [
               "Penalità",
@@ -116,7 +116,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "La prima abitudine che fa vincere le partite è dove aspetti. Immagina una linea dal **centro della tua porta** al **disco** e mettiti su quella linea, un po' staccato dalla porta. Ogni tiro diretto dovrà passare dal tuo paddle e ti basterà spostarti di poco per parare un tiro di sponda.",
+          text: "La prima abitudine che fa vincere le partite è dove aspetti. Immagina una linea dal **centro della tua porta** al **disco** e mettiti su quella linea, un po' staccato dalla porta. Ogni tiro diretto dovrà passare dal tuo spingidisco e ti basterà spostarti di poco per parare un tiro di sponda.",
         },
         {
           type: "diagram",
@@ -129,13 +129,13 @@ const article: TranslatedArticle = {
             spots: [[226, 686]],
             maxWidth: 300,
           },
-          alt: "Hops sta per colpire la perla da in alto a sinistra. Una linea tratteggiata va dal centro della tua porta alla perla e la tua ninfea è su quella linea, un po' davanti alla porta, dentro un anello lime.",
+          alt: "Hops sta per colpire la perla da in alto a sinistra. Una linea tratteggiata va dal centro della tua porta alla perla e il tuo spingidisco lime è su quella linea, un po' davanti alla porta, dentro un anello lime.",
           caption:
             "Mettiti sulla linea tra il centro della tua porta e il disco, un po' staccato dalla porta.",
         },
         {
           type: "p",
-          text: "Se stai troppo avanti, un tiro di sponda può infilarsi alle tue spalle; se stai proprio sulla linea di porta, non hai tempo di reagire. Un paddle o due di distanza dalla porta è un buon punto di partenza.",
+          text: "Se stai troppo avanti, un tiro di sponda può infilarsi alle tue spalle; se stai proprio sulla linea di porta, non hai tempo di reagire. Uno o due spingidischi di distanza dalla porta sono un buon punto di partenza.",
         },
       ],
     },
@@ -144,29 +144,42 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Il colpo di paddle funziona come un urto: il disco prende la velocità del paddle. Se lo tocchi piano, lo sposti appena; se **lo colpisci con uno swing deciso**, parte come un razzo. Vale sul tavolo vero e nella fisica di GameLake, dove il movimento della ninfea diventa quello della perla.",
+          text: "Il colpo di spingidisco funziona come un urto: il disco prende la velocità dello spingidisco. Se lo tocchi piano, lo sposti appena; se **lo colpisci con un movimento deciso**, parte come un razzo. Vale sul tavolo vero e nella fisica di GameLake, dove il movimento dello spingidisco diventa quello della perla. Se colpisci abbastanza forte è un **tiro potente**: la perla si illumina d'ambra, lascia una scia e la sua velocità compare in km/h.",
         },
         {
           type: "ul",
           items: [
             "**Mettiti dietro il disco**, dalla parte opposta rispetto a dove vuoi mandarlo, poi spingi attraverso il disco verso il bersaglio.",
-            "**Colpiscilo con il centro del paddle** per un tiro dritto. I colpi di striscio lo mandano via in diagonale.",
+            "**Colpiscilo con il centro dello spingidisco** per un tiro dritto. I colpi di striscio lo mandano via in diagonale.",
+            "**Muoviti di lato mentre colpisci per farlo curvare.** Nel gioco di GameLake il movimento dà effetto alla perla, che si piega lungo il tragitto; l'effetto si spegne piano piano e una sponda gliene toglie quasi tutto.",
             "**Non inseguirlo oltre la linea centrale.** Tanto non puoi seguirlo là: colpisci e torna subito sulla tua linea di difesa.",
-            "**Non spingere mai il disco verso la tua porta.** Se è dietro il tuo paddle, aggiralo prima.",
+            "**Non spingere mai il disco verso la tua porta.** Se è dietro il tuo spingidisco, aggiralo prima.",
           ],
         },
         {
           type: "tip",
-          text: "Non sai dove stare o cosa tirare? Attiva **Insegnami** nel gioco: Hops segna il punto giusto per la tua ninfea e disegna il percorso della perla per un buon tiro, con una riga che spiega il perché. Le partite con l'aiuto sono allenamento e non contano per il tuo record.",
+          text: "Non sai dove stare o cosa tirare? Attiva **Insegnami** nel gioco: Hops segna il punto giusto per il tuo spingidisco e disegna il percorso della perla per un buon tiro, con una riga che spiega il perché. Le partite con l'aiuto sono allenamento e non contano per il tuo record.",
         },
       ],
     },
     {
-      heading: "Giocare in due sullo stesso dispositivo",
+      heading: "In due, online e in modalità Festa",
       blocks: [
         {
           type: "p",
-          text: "Su GameLake puoi anche sfidare un amico sullo stesso schermo. Scegli **2 giocatori**: su telefono uno di voi trascina la ninfea in basso e l'altro quella in alto; su computer il giocatore 1 usa il mouse o W A S D e il giocatore 2 le frecce. Valgono le stesse regole e vince chi arriva a 7.",
+          text: "Su GameLake puoi anche sfidare un amico sullo stesso schermo. Scegli **2 giocatori**: su telefono uno di voi trascina lo spingidisco in basso e l'altro quello in alto; su computer il giocatore 1 usa il mouse o W A S D e il giocatore 2 le frecce. Valgono le stesse regole e vince chi arriva a 7.",
+        },
+        {
+          type: "p",
+          text: "Per giocare con qualcuno che non è accanto a te, scegli **Online**. Con Partita veloce giochi con il prossimo che cerca un avversario, oppure puoi invitare un amico con il link o il codice di un tavolo privato. Si gioca in tempo reale, uno contro uno, con le stesse regole e sempre a 7.",
+        },
+        {
+          type: "p",
+          text: "Per qualcosa di più pazzo, prova la modalità **Festa** contro Hops. Sul tavolo compaiono dei gettoni luminosi e, se ci fai passare la perla, ottieni un bonus: **Due perle** (una seconda perla per 12 secondi), **Porta gigante** (la porta dell'avversario si allarga per 10 secondi) o **Scudo** (una barriera davanti alla tua porta per 10 secondi che blocca un tiro). Le partite normali non hanno bonus.",
+        },
+        {
+          type: "tip",
+          text: "Giochi dal telefono? Passa a schermo intero per avere un tavolo più grande. E quando una partita è vinta, il gol della vittoria si rivede al rallentatore; tocca per saltarlo.",
         },
       ],
     },
@@ -186,11 +199,15 @@ const article: TranslatedArticle = {
     ],
     [
       "Si può superare la linea centrale nell'air hockey?",
-      "Il paddle può sporgere un po', ma non deve mai superare del tutto la linea centrale. Nel gioco di GameLake la tua ninfea resta nella tua metà.",
+      "Lo spingidisco può sporgere un po', ma non deve mai superare del tutto la linea centrale. Nel gioco di GameLake il tuo spingidisco resta nella tua metà.",
     ],
     [
       "Toccare il disco con la mano è fallo?",
-      "Sì. Si chiama palming e toccare il disco con qualsiasi parte del corpo è fallo. Anche appoggiare il paddle sopra il disco per bloccarlo (topping) è fallo.",
+      "Sì. Si chiama palming e toccare il disco con qualsiasi parte del corpo è fallo. Anche appoggiare lo spingidisco sopra il disco per bloccarlo (topping) è fallo.",
+    ],
+    [
+      "Si può giocare ad air hockey online con un amico?",
+      "Sì. Nell'[Air hockey di GameLake](/it/giochi/air-hockey/) scegli Online, poi Partita veloce per giocare con il prossimo che cerca un avversario, oppure invita un amico con il link di un tavolo privato. Le partite sono in tempo reale e arrivano a 7.",
     ],
   ],
   related: [

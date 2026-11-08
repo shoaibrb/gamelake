@@ -11,14 +11,14 @@ const article: TranslatedArticle = {
   published: "2026-11-08",
   updated: "2026-11-08",
   answer:
-    "Żeby wygrywać w cymbergaja, **najpierw broń**: trzymaj pałkę na linii między krążkiem a środkiem swojej bramki, trochę przed nią. Potem **opanuj krążek, zanim uderzysz**, i mierz w tę stronę bramki, której przeciwnik nie zasłania, albo **odbij krążek od bandy**, gdy blokuje środek. Po strzale od razu wracaj na swoje miejsce w obronie.",
+    "Żeby wygrywać w cymbergaja, **najpierw broń**: trzymaj odbijak na linii między krążkiem a środkiem swojej bramki, trochę przed nią. Potem **opanuj krążek, zanim uderzysz**, i mierz w tę stronę bramki, której przeciwnik nie zasłania, albo **odbij krążek od bandy**, gdy blokuje środek. Po strzale od razu wracaj na swoje miejsce w obronie.",
   sections: [
     {
       heading: "1. Broń z dobrego miejsca",
       blocks: [
         {
           type: "p",
-          text: "Większość goli w luźnym cymbergaju pada dlatego, że pałka stoi w złym miejscu, a nie dlatego, że strzał był nie do obrony. Dobrzy gracze większość meczu spędzają w jednym punkcie: **na linii od środka swojej bramki do krążka**, mniej więcej jedną czy dwie szerokości pałki przed bramką. Stamtąd prosty strzał trafia w twoją pałkę, a do odbicia od bandy wystarczy lekko się przesunąć.",
+          text: "Większość goli w luźnym cymbergaju pada dlatego, że odbijak stoi w złym miejscu, a nie dlatego, że strzał był nie do obrony. Dobrzy gracze większość meczu spędzają w jednym punkcie: **na linii od środka swojej bramki do krążka**, mniej więcej jedną czy dwie szerokości odbijaka przed bramką. Stamtąd prosty strzał trafia w twój odbijak, a do odbicia od bandy wystarczy lekko się przesunąć.",
         },
         {
           type: "diagram",
@@ -32,7 +32,7 @@ const article: TranslatedArticle = {
             window: [160, 800],
             maxWidth: 320,
           },
-          alt: "Hops zaraz uderzy z prawej strony. Przerywana linia biegnie od środka twojej bramki do perły, a twoja limonkowa pałka czeka na tej linii, trochę przed bramką.",
+          alt: "Hops zaraz uderzy z prawej strony. Przerywana linia biegnie od środka twojej bramki do perły, a twój limonkowy odbijak czeka na tej linii, trochę przed bramką.",
           caption:
             "Gdy krążek się przesuwa, przesuwaj się razem z nim, żeby zostać na linii między krążkiem a środkiem swojej bramki.",
         },
@@ -41,7 +41,7 @@ const article: TranslatedArticle = {
           items: [
             "**Rusz się razem z krążkiem.** Gdy ucieka w lewo, przesuń się w lewo: linia przesuwa się razem z nim.",
             "**Nie stój na linii bramkowej.** Zbyt głęboko i nie zdążysz zareagować; zbyt daleko do przodu i odbicie od bandy prześlizgnie się za tobą.",
-            "**Blokuj, nie wymachuj, gdy leci szybki strzał.** Nieruchoma pałka w dobrym miejscu zatrzymuje więcej strzałów niż dzikie machnięcie.",
+            "**Blokuj, nie wymachuj, gdy leci szybki strzał.** Nieruchomy odbijak w dobrym miejscu zatrzymuje więcej strzałów niż dzikie machnięcie.",
           ],
         },
       ],
@@ -51,11 +51,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Uderzanie w każdy krążek w chwili, gdy do ciebie dotrze, sprawia wrażenie ruchu, ale rzadko daje gole. Krążek, który szybko wraca od pałki, leci tam, gdzie poniesie go odbicie. Zamiast tego **pozwól mu zwolnić po swojej stronie**, ustaw się za nim i strzel z zamiarem. W oficjalnych zasadach masz siedem sekund na odesłanie krążka na drugą połowę, więc czasu jest dużo.",
+          text: "Uderzanie w każdy krążek w chwili, gdy do ciebie dotrze, sprawia wrażenie ruchu, ale rzadko daje gole. Krążek, który szybko wraca od odbijaka, leci tam, gdzie poniesie go odbicie. Zamiast tego **pozwól mu zwolnić po swojej stronie**, ustaw się za nim i strzel z zamiarem. W oficjalnych zasadach masz siedem sekund na odesłanie krążka na drugą połowę, więc czasu jest dużo.",
         },
         {
           type: "p",
-          text: "Żeby się ustawić, przesuń pałkę na przeciwną stronę krążka niż ta, w którą chcesz go posłać, a potem przeprowadź uderzenie przez krążek w stronę celu. Krążek przejmuje prędkość i kierunek twojej pałki, więc prosty, szybki zamach daje prosty, szybki strzał.",
+          text: "Żeby się ustawić, przesuń odbijak na przeciwną stronę krążka niż ta, w którą chcesz go posłać, a potem przeprowadź uderzenie przez krążek w stronę celu. Krążek przejmuje prędkość i kierunek twojego odbijaka, więc prosty, szybki zamach daje prosty, szybki strzał.",
         },
       ],
     },
@@ -64,7 +64,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Przeciwnik nie zasłoni całej bramki. Zobacz, gdzie stoi jego pałka, i strzelaj **obok strony, na której jej nie ma**. Prosty strzał to najszybsza droga do bramki, więc to najlepszy wybór, gdy droga jest wolna.",
+          text: "Przeciwnik nie zasłoni całej bramki. Zobacz, gdzie stoi jego odbijak, i strzelaj **obok strony, na której go nie ma**. Prosty strzał to najszybsza droga do bramki, więc to najlepszy wybór, gdy droga jest wolna.",
         },
         {
           type: "diagram",
@@ -106,7 +106,7 @@ const article: TranslatedArticle = {
             window: [-30, 700],
             maxWidth: 420,
           },
-          alt: "Hops blokuje środek swojej bramki. Przerywana kremowa linia biegnie od perły do kopii bramki narysowanej za prawą bandą. Kropkowany limonkowy tor perły uderza w prawą bandę w połowie stołu i odbija się do prawdziwej bramki Hopsa, mijając jego różową pałkę.",
+          alt: "Hops blokuje środek swojej bramki. Przerywana kremowa linia biegnie od perły do kopii bramki narysowanej za prawą bandą. Kropkowany limonkowy tor perły uderza w prawą bandę w połowie stołu i odbija się do prawdziwej bramki Hopsa, mijając jego różowy odbijak.",
           caption:
             "Mierz w lustrzane odbicie bramki za bandą: odbicie wprowadza krążek do prawdziwej bramki (tor policzony według fizyki gry).",
         },
@@ -121,14 +121,14 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Na prawdziwym stole podkręcony krążek prawie nie skręca, ale w [cymbergaju na GameLake](/pl/gry/cymbergaj/) podkręcenie to broń. **Uderz ruchem w bok**, a ten ruch wprawi perłę w obrót i poleci ona łukiem. Strzał, który leci prosto na pałkę rywala, może ją ominąć i wpaść do bramki.",
+          text: "Na prawdziwym stole podkręcony krążek prawie nie skręca, ale w [cymbergaju na GameLake](/pl/gry/cymbergaj/) podkręcenie to broń. **Uderz ruchem w bok**, a ten ruch wprawi perłę w obrót i poleci ona łukiem. Strzał, który leci prosto na odbijak rywala, może go ominąć i wpaść do bramki.",
         },
         {
           type: "ul",
           items: [
             "**Strzelaj z bliższa.** Podkręcenie słabnie w trakcie lotu perły, więc łuk jest najmocniejszy tuż po uderzeniu.",
             "**Bandy zabierają podkręcenie.** Odbicie od bandy jest proste; po bandzie perła nie leci już łukiem.",
-            "**Uderzaj w poprzek, nie tylko do przodu.** Im bardziej w bok porusza się pałka w chwili uderzenia, tym mocniejsze podkręcenie.",
+            "**Uderzaj w poprzek, nie tylko do przodu.** Im bardziej w bok porusza się odbijak w chwili uderzenia, tym mocniejsze podkręcenie.",
             "**Mieszaj strzały.** Bramkarz, który widział dwa proste strzały, przechyla się w złą stronę, gdy trzeci poleci łukiem.",
           ],
         },
@@ -139,13 +139,13 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Uderz perłę naprawdę mocno, a zmieni się w **mocny strzał**: świeci na bursztynowo, zostawia smugę, a jej prędkość pojawia się w km/h, podczas gdy wskaźnik na prawej bandzie pokazuje siłę uderzenia. Mocne strzały bardzo trudno zatrzymać, ale jest haczyk: jeśli taki strzał trafi w pałkę rywala, wraca do ciebie równie szybko.",
+          text: "Uderz perłę naprawdę mocno, a zmieni się w **mocny strzał**: świeci na bursztynowo, zostawia smugę, a jej prędkość pojawia się w km/h, podczas gdy wskaźnik na prawej bandzie pokazuje siłę uderzenia. Mocne strzały bardzo trudno zatrzymać, ale jest haczyk: jeśli taki strzał trafi w odbijak rywala, wraca do ciebie równie szybko.",
         },
         {
           type: "ul",
           items: [
             "**Strzelaj mocno, gdy droga jest wolna**, w tę stronę bramki, której rywal nie zasłania.",
-            "**Strzelaj z kontrolą, gdy rywal stoi na drodze.** Spokojniejsze odbicie od bandy albo łuk są lepsze niż rakieta prosto w jego pałkę.",
+            "**Strzelaj z kontrolą, gdy rywal stoi na drodze.** Spokojniejsze odbicie od bandy albo łuk są lepsze niż rakieta prosto w jego odbijak.",
             "**Wracaj po mocnym uderzeniu.** Im szybszy strzał, tym szybciej odbita perła dotrze do twojej bramki.",
           ],
         },
@@ -164,7 +164,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Nigdy też nie popychaj krążka z przodu w stronę własnej bramki. Jeśli znalazł się za twoją pałką, najpierw go obejdź. Wiele goli samobójczych pada, gdy ktoś próbuje zagarnąć krążek, który leży między nim a jego bramką.",
+          text: "Nigdy też nie popychaj krążka z przodu w stronę własnej bramki. Jeśli znalazł się za twoim odbijakiem, najpierw go obejdź. Wiele goli samobójczych pada, gdy ktoś próbuje zagarnąć krążek, który leży między nim a jego bramką.",
         },
       ],
     },
@@ -212,31 +212,31 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Jaka jest najlepsza strategia w cymbergaju?",
-      "Najpierw broń, potem strzelaj z kontrolą. Trzymaj pałkę na linii między krążkiem a środkiem swojej bramki, pozwól krążkowi zwolnić po swojej stronie, a potem uderz w tę stronę bramki, której przeciwnik nie zasłania, albo odbij krążek od bandy.",
+      "Najpierw broń, potem strzelaj z kontrolą. Trzymaj odbijak na linii między krążkiem a środkiem swojej bramki, pozwól krążkowi zwolnić po swojej stronie, a potem uderz w tę stronę bramki, której przeciwnik nie zasłania, albo odbij krążek od bandy.",
     ],
     [
       "Jak wykonać odbicie od bandy w cymbergaju?",
       "Uderz krążek w boczną bandę, żeby odbił się do bramki. Żeby wycelować, wyobraź sobie bramkę odbitą po drugiej stronie bandy i mierz w to odbicie: po odbiciu krążek wpadnie do prawdziwej bramki.",
     ],
     [
-      "Gdzie trzymać pałkę podczas obrony?",
+      "Gdzie trzymać odbijak podczas obrony?",
       "Na linii od środka swojej bramki do krążka, trochę przed bramką. Przesuwaj się razem z krążkiem, żeby cały czas stać na tej linii.",
     ],
     [
       "Jak uderzyć krążek mocniej?",
-      "Przeprowadź zamach przez krążek. Krążek przejmuje prędkość pałki, więc szybki, prosty ruch przez środek krążka daje szybki strzał, a delikatne dotknięcie tylko go trąca.",
+      "Przeprowadź zamach przez krążek. Krążek przejmuje prędkość odbijaka, więc szybki, prosty ruch przez środek krążka daje szybki strzał, a delikatne dotknięcie tylko go trąca.",
     ],
     [
       "Dlaczego ciągle strzelam samobóje?",
-      "Zwykle dlatego, że krążek znalazł się za twoją pałką, a ty pchnąłeś go z przodu. Gdy krążek leży między tobą a twoją bramką, najpierw go obejdź, a dopiero potem uderz.",
+      "Zwykle dlatego, że krążek znalazł się za twoim odbijakiem, a ty pchnąłeś go z przodu. Gdy krążek leży między tobą a twoją bramką, najpierw go obejdź, a dopiero potem uderz.",
     ],
     [
       "Jak podkręcić krążek w cymbergaju?",
-      "Przesuń pałkę w bok w chwili uderzenia. W grze GameLake to podkręca perłę i leci ona łukiem. Podkręcenie słabnie z odległością, a banda zabiera prawie całe, więc strzały po łuku najlepiej działają z bliska.",
+      "Przesuń odbijak w bok w chwili uderzenia. W grze GameLake to podkręca perłę i leci ona łukiem. Podkręcenie słabnie z odległością, a banda zabiera prawie całe, więc strzały po łuku najlepiej działają z bliska.",
     ],
     [
       "Co to jest mocny strzał?",
-      "Uderzenie bliskie maksymalnej prędkości. Perła świeci na bursztynowo, zostawia smugę i pokazuje prędkość w km/h. Bardzo trudno go zatrzymać, ale odbija się równie szybko, gdy trafi w pałkę, więc zostaw go na wolny róg.",
+      "Uderzenie bliskie maksymalnej prędkości. Perła świeci na bursztynowo, zostawia smugę i pokazuje prędkość w km/h. Bardzo trudno go zatrzymać, ale odbija się równie szybko, gdy trafi w odbijak, więc zostaw go na wolny róg.",
     ],
   ],
   related: [
