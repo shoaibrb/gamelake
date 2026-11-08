@@ -1922,6 +1922,63 @@ function machiavelliC() {
   return o;
 }
 
+// 3D options: rows recede in perspective, a hero card floats over its own shadow
+function rowAt(codes, cx, y, w, gap, rot = 0) {
+  const h = w * 1.4, tot = codes.length * w + (codes.length - 1) * gap; let o = "";
+  codes.forEach((c, i) => { o += card(cx - tot / 2 + i * (w + gap), y, w, h, c, true); });
+  return o;
+}
+function machiavelliD() {
+  let o = fullBg([[0, "#3B2BA6"], [0.55, "#1F1670"], [1, "#0B0A3A"]]);
+  o += spot(200, 150, 220, 120, 0.2);
+  [[40, 44, 1.8], [96, 90, 1.3], [350, 60, 1.4], [372, 150, 1.6], [24, 150, 1.2], [300, 30, 1.2]].forEach(([x, y, r]) => { o += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".75"/>`; });
+  // table plane lit from above
+  o += `<path d="M-10 400 L40 190 L360 190 L410 400 Z" fill="#17795A" opacity=".45"/><path d="M40 190 L360 190" stroke="#8CF5C2" stroke-width="2" opacity=".5"/>`;
+  // far row small, middle row, near row large
+  o += rowAt(["9h", "9s", "9d"], 200, 200, 34, 4);
+  o += rowAt(["3d", "4d", "5d", "6d"], 200, 246, 52, 5);
+  o += ssh(200, 396, 190, 10, 0.55, 6);
+  o += rowAt(["8s", "9s", "10s", "Js"], 200, 296, 76, 6);
+  // floating hero card: glow, cast shadow on the table, light streaks
+  o += `<ellipse cx="206" cy="372" rx="62" ry="12" fill="#000" opacity=".4"/>`;
+  o += glowAt(200, 150, 90, "#FFC845", 0.65, 24);
+  o += `<path d="M150 20 L170 90 M200 10 L204 78 M250 22 L236 88" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".25"/>`;
+  o += `<g transform="rotate(-10 200 150) translate(0 0)">${card(150, 70, 100, 140, "7s", true)}<rect x="146" y="66" width="108" height="148" rx="14" fill="none" stroke="#FFC845" stroke-width="4"/></g>`;
+  o += sparkle(280, 90, 12) + sparkle(110, 120, 8, "#FFF6C8", 0.9) + sparkle(300, 210, 7, "#FFF6C8", 0.8);
+  return o;
+}
+function machiavelliE() {
+  let o = fullBg([[0, "#0F7B6E"], [0.6, "#0A4A58"], [1, "#071F3A"]]);
+  o += spot(200, 230, 200, 160, 0.16);
+  // a run bent into an arc, each card tilted, brighter at the centre
+  const codes = ["3c", "4c", "5c", "6c", "7c", "8c", "9c"];
+  codes.forEach((c, i) => {
+    const t = (i - 3) / 3, ang = t * 38, cx = 200 + t * 150, cy = 250 - (1 - t * t) * 70 + 20;
+    o += `<g transform="rotate(${ang} ${cx} ${cy + 80})"><ellipse cx="${cx + 6}" cy="${cy + 100}" rx="30" ry="6" fill="#000" opacity=".3"/>${card(cx - 34, cy - 46, 68, 95, c, true)}</g>`;
+  });
+  o += glowAt(200, 170, 80, LIME, 0.5, 22);
+  // two jokers/royals flying in over the arc
+  o += `<g transform="rotate(14 310 80)">${card(268, 24, 74, 104, "Kh", true)}</g><g transform="rotate(-14 90 84)">${card(54, 28, 74, 104, "Qh", true)}</g>`;
+  o += `<path d="M300 130 L260 176 M96 130 L136 176" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".3"/>`;
+  o += coin(200, 70, "∞", 30) + sparkle(210, 150, 10) + sparkle(60, 230, 6, "#FFF6C8", 0.8) + sparkle(350, 250, 6, "#FFF6C8", 0.8);
+  return o;
+}
+function machiavelliF() {
+  let o = fullBg([[0, "#C2410C"], [0.55, "#7C1D12"], [1, "#2D0A12"]]);
+  o += spot(200, 200, 220, 160, 0.2);
+  o += ssh(200, 392, 180, 10, 0.5, 6);
+  // three melds as stacked, fanned sets with strong depth shadows
+  const set = (cx, cy, rot, codes, sc) => { let g = `<g transform="rotate(${rot} ${cx} ${cy})">`; codes.forEach((c, i) => { const x = cx + (i - 1) * 34 * sc - 34 * sc; g += `<g transform="rotate(${(i - 1) * 9} ${x + 34 * sc} ${cy + 80 * sc})"><rect x="${x + 4}" y="${cy + 6}" width="${68 * sc}" height="${96 * sc}" rx="10" fill="#000" opacity=".28"/>${card(x, cy, 68 * sc, 96 * sc, c, true)}</g>`; }); return g + `</g>`; };
+  o += set(110, 240, -6, ["5d", "5h", "5s"], 1.1);
+  o += set(290, 240, 6, ["Jc", "Jd", "Jh"], 1.1);
+  // the card in the middle jumping from one set to the other with a glowing trail
+  o += `<path d="M120 200 Q200 90 280 190" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" opacity=".6"/>`;
+  o += glowAt(200, 104, 70, "#FFD23B", 0.7, 20);
+  o += `<g transform="rotate(12 200 110)">${card(158, 40, 84, 118, "5c", true)}<rect x="154" y="36" width="92" height="126" rx="12" fill="none" stroke="#FFD23B" stroke-width="3.5"/></g>`;
+  o += sparkle(270, 70, 12) + sparkle(120, 90, 8, "#FFF6C8", 0.9) + sparkle(340, 130, 7, "#FFF6C8", 0.8);
+  return o;
+}
+
 function burraco() {
   let o = ssh(220, 388, 170, 15, 0.5, 9);
   o += `<g transform="rotate(8 200 200)">`;
@@ -4202,6 +4259,9 @@ const COVERS = {
   machiavelliA,
   machiavelliB,
   machiavelliC,
+  machiavelliD,
+  machiavelliE,
+  machiavelliF,
   scala40,
   farkle,
   okey,
