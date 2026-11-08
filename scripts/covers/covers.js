@@ -4286,8 +4286,39 @@ function scopa() {
   return o;
 }
 
+// Tressette: the game screen. The trick on the felt holds an Ace, a King and a Knave of swords; the 3 of swords arrives crowned and takes it (3 beats 2 beats Ace),
+// while your other swords stay lit in the hand (you must follow suit) and the rest of the hand is dimmed
+function tressette() {
+  const id = U("tr");
+  let o = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173B66"/><stop offset="1" stop-color="#0A1C36"/></linearGradient><radialGradient id="${id}f" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#2E9C86"/><stop offset="1" stop-color="#0C4A52"/></radialGradient></defs><rect width="400" height="400" fill="url(#${id})"/>`;
+  o += glowAt(200, 150, 190, "#4FC3F7", 0.16, 40);
+  // partner and rivals: backs peeking in at the top
+  [[118, -48, -8], [172, -54, 0], [226, -48, 8]].forEach(([x, y, r]) => (o += itBack(x, y, 56, r)));
+  o += `<rect x="20" y="62" width="360" height="184" rx="28" fill="url(#${id}f)"/><rect x="20" y="62" width="360" height="184" rx="28" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="3"/>`;
+  // the trick so far, all swords
+  o += ssh(150, 224, 130, 9, 0.45, 7);
+  o += itCard3(48, 96, 62, "s", "1", -10, null, 7);
+  o += itCard3(104, 88, 62, "s", "10", -2, null, 7);
+  o += itCard3(160, 94, 62, "s", "8", 6, null, 7);
+  // the 3 comes in crowned, lime-lit, with speed lines
+  o += `<path d="M250 80 L312 86 M244 112 L306 116 M252 146 L316 142" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/>`;
+  o += ssh(300, 232, 90, 9, 0.5, 7);
+  o += itCard3(262, 84, 82, "s", "3", 9, "#C8F53B", 9);
+  o += `<g transform="rotate(9 303 160)">${crown(303, 72, 40)}</g>`;
+  o += T(200, 238, "3 > 2 > A", 22, "#FFFFFF", `stroke="#0A3A40" stroke-width="5" paint-order="stroke"`);
+  // your hand: swords lifted and lit (follow suit), other suits dimmed
+  o += `<g opacity=".5">${itCard3(40, 290, 76, "d", "7", -9, null, 9)}</g>`;
+  o += itCard3(116, 276, 76, "s", "2", -3, "#C8F53B", 9);
+  o += itCard3(192, 272, 76, "s", "5", 3, "#C8F53B", 9);
+  o += `<g opacity=".5">${itCard3(268, 286, 76, "c", "6", 9, null, 9)}</g>`;
+  o += sparkle(120, 66, 9, "#E8FFB0", 0.95) + sparkle(356, 96, 8, "#fff", 0.9) + sparkle(370, 140, 6, "#E8FFB0", 0.9);
+  return o;
+}
+
+
 const COVERS = {
   scopa,
+  tressette,
   briscola: briscolaM,
   minesweeper, sudoku: sudokuB, wordsearch: wordsearchN, crossword: crosswordN, tictactoe: tictactoeN, connect4: connect4N, snake: snakeB, chess: chessN,
   solitaire: solitaireN, spider: spiderN, freecell: freecellN, mahjong: mahjongN, 2048: g2048N, battleship, wordguess: wordguessN, blockpuzzle, checkers: checkersN,
