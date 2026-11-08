@@ -7,7 +7,7 @@ const article: TranslatedArticle = {
   title: "Regras do Buraco: jogos, curingas, descarte e como bater",
   seoTitle: "Regras do Buraco: jogos, curingas e bater | GameLake",
   description:
-    "As regras completas do Buraco (canastra) para dois jogadores: distribuição, sequências e trincas, coringas e 2, pegar o descarte, o pozzetto e como termina a mão.",
+    "As regras do Buraco (canastra) para dois: distribuição, sequências e trincas, coringas e 2, pegar o descarte, o pozzetto e como termina a mão.",
   published: "2026-11-08",
   updated: "2026-11-08",
   answer:
