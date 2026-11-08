@@ -135,6 +135,7 @@ export const TABLE_GAMES = {
   machiavelli: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 90 },
   // 2 people, or 4 in partners (0 + 2 against 1 + 3); one card per turn
   briscola: { kind: "turn", seats: { min: 2, max: 4 }, sizes: [2, 4], turnS: 30, partners: true },
+  scopa: { kind: "turn", seats: { min: 2, max: 4 }, sizes: [2, 4], turnS: 30, partners: true },
   // two people, invited by link; both answer at the same time, so the clock is relaxed
   thisorthat: {
     kind: "turn",

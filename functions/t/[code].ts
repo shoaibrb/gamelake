@@ -129,6 +129,7 @@ const WITH_ARTICLE: Partial<Record<Locale, Record<string, string>>> = {
     scala40: "à la scala 40",
     machiavelli: "à Machiavelli",
     briscola: "à la briscola",
+    scopa: "à la scopa",
   },
   es: {
     chess: "al ajedrez",
@@ -179,6 +180,7 @@ const WITH_ARTICLE: Partial<Record<Locale, Record<string, string>>> = {
     scala40: "a la Scala 40",
     machiavelli: "a Machiavelli",
     briscola: "a la briscola",
+    scopa: "a la scopa",
   },
 };
 const ARTICLE_TITLE: Partial<Record<Locale, { play: (who: string, g: string) => string; race: (who: string, g: string) => string }>> = {

@@ -4258,7 +4258,36 @@ function pingpongNeon() {
   return o;
 }
 
+// Scopa: the game screen itself. A 7 is lifted out of the hand (lime outline) onto a table holding only a 3 and a 4: 3 + 4 = 7, clear the table = a sweep (the little broom on the side)
+function scopa() {
+  const id = U("fe");
+  let o = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14495A"/><stop offset="1" stop-color="#0A2733"/></linearGradient><radialGradient id="${id}f" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#34A57C"/><stop offset="1" stop-color="#0E5646"/></radialGradient></defs><rect width="400" height="400" fill="url(#${id})"/>`;
+  o += glowAt(200, 150, 190, "#3FD0A0", 0.18, 40);
+  // the opponent's hand peeking in from the top
+  [[112, -46, -9], [168, -52, 0], [224, -46, 9]].forEach(([x, y, r]) => (o += itBack(x, y, 58, r)));
+  // the felt with the deck on the left
+  o += `<rect x="20" y="64" width="360" height="182" rx="28" fill="url(#${id}f)"/><rect x="20" y="64" width="360" height="182" rx="28" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="3"/>`;
+  for (let k = 3; k >= 0; k--) o += itBack(40 + k * 2, 100 - k * 3, 54, 0);
+  // the two table cards the 7 will take, outlined in lime like the game's hint
+  o += ssh(214, 218, 96, 9, 0.45, 7);
+  o += itCard3(146, 92, 66, "b", "3", -7, "#C8F53B", 7);
+  o += itCard3(222, 100, 66, "c", "4", 6, "#C8F53B", 7);
+  o += T(214, 226, "3 + 4 = 7", 24, "#FFFFFF", `stroke="#0A3A30" stroke-width="5" paint-order="stroke"`);
+  // the little broom leaning on the felt: this is what a sweep is called
+  o += `<g transform="translate(352 204) rotate(20) scale(.5)"><rect x="-6" y="-215" width="12" height="222" rx="6" fill="#B5793C"/><rect x="-6" y="-215" width="5" height="222" rx="2.5" fill="#E0A664" opacity=".8"/><path d="M-20 0 L20 0 L50 94 L-50 94Z" fill="#E4B93E" stroke="#8A5A0A" stroke-width="4" stroke-linejoin="round"/>`;
+  for (let i = -4; i <= 4; i++) o += `<path d="M${i * 4.5} 6 L${i * 11} 92" stroke="${i % 2 ? "#B8861A" : "#F7D878"}" stroke-width="3" stroke-linecap="round"/>`;
+  o += `<rect x="-22" y="-4" width="44" height="13" rx="4" fill="#C8392B" stroke="#7A1A14" stroke-width="3"/><rect x="-26" y="22" width="52" height="9" rx="4" fill="#C8392B" stroke="#7A1A14" stroke-width="3"/></g>`;
+  // your hand: the 7 of coins lifted, on its way up between the 3 and the 4
+  o += `<path d="M200 268 Q200 252 200 246" stroke="#C8F53B" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M188 252 L200 236 L212 252" stroke="#C8F53B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  o += itCard3(54, 272, 84, "s", "5", -9, null, 9);
+  o += itCard3(276, 272, 84, "b", "10", 9, null, 9);
+  o += itCard3(158, 262, 84, "d", "7", 0, "#C8F53B", 9);
+  o += sparkle(122, 98, 10, "#E8FFB0", 0.95) + sparkle(300, 90, 8, "#fff", 0.9) + sparkle(334, 130, 6, "#E8FFB0", 0.9);
+  return o;
+}
+
 const COVERS = {
+  scopa,
   briscola: briscolaM,
   minesweeper, sudoku: sudokuB, wordsearch: wordsearchN, crossword: crosswordN, tictactoe: tictactoeN, connect4: connect4N, snake: snakeB, chess: chessN,
   solitaire: solitaireN, spider: spiderN, freecell: freecellN, mahjong: mahjongN, 2048: g2048N, battleship, wordguess: wordguessN, blockpuzzle, checkers: checkersN,

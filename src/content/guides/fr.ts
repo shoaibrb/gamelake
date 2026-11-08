@@ -1554,6 +1554,46 @@ const fr: GuideSet = {
         ["Peut-on jouer au burraco en équipes ou en ligne ?", "Oui. Choisis Équipes (2 contre 2) pour la partie à quatre : toi et Hops contre Pip et Shelly, 11 cartes chacun, avec des combinaisons communes et un pozzetto par équipe. Appuie sur En ligne pour jouer avec un ami ou un autre joueur, à une table de deux ou de quatre ; Hops prend les places vides."],
       ],
     },
+    scopa: {
+      "intro": "Joue gratuitement à la Scopa en ligne contre Hops : le jeu de prise italien pour deux joueurs, ou quatre en équipes (2 contre 2). Joue une carte par tour avec le jeu italien de 40 cartes, prends les cartes de la table de même valeur ou dont la somme égale ta carte, et balaie la table pour faire une scopa. Marque des points avec le plus de cartes, le plus de deniers, le 7 de deniers et la meilleure primiera, et atteins 11 points pour gagner. Choisis Facile, Moyen ou Difficile, appuie sur Montre-moi pour un conseil, ou ouvre une table en ligne avec un ami.",
+      "howTo": [
+        "Le jeu italien compte 40 cartes en quatre couleurs (deniers, coupes, épées, bâtons) : As, 2 à 7, Valet (8), Cavalier (9) et Roi (10). Chaque joueur reçoit 3 cartes et 4 sont posées face visible sur la table.",
+        "À ton tour, tu joues une carte. Si une carte de la table a la même valeur, tu dois la prendre (une seule, s’il y en a plusieurs).",
+        "Sinon, tu prends un ensemble de cartes de la table dont la somme égale ta carte (tu choisis lesquelles), par exemple un 3 et un 4 avec un 7. Si tu ne peux rien prendre, ta carte reste sur la table.",
+        "Ramasser toutes les cartes de la table, c’est une scopa (un balai) et ça rapporte un point (sauf avec la dernière carte d’une donne). Quand les deux mains sont vides, on redonne 3 cartes à chacun jusqu’à épuisement de la pioche ; celui qui a pris en dernier ramasse aussi les cartes restantes sur la table.",
+        "Chaque donne rapporte un point pour le plus de cartes, un pour le plus de deniers, un pour le 7 de deniers (le settebello, « le sept de deniers ») et un pour la meilleure primiera, plus un point par scopa. Le premier à 11 gagne."
+      ],
+      "tips": [
+        "Prends le 7 de deniers dès que tu peux : c’est un point à lui seul, et la plupart des sept comptent aussi pour la primiera.",
+        "Ne laisse pas 10 ou moins au total sur la table : une seule carte de la bonne valeur peut la balayer pour une scopa.",
+        "Pose des cartes de faible valeur qui ne sont pas des deniers, et garde les sept, les six et les deniers pour prendre.",
+        "Quand tu peux prendre de deux façons, choisis l’ensemble qui contient le plus de deniers et de sept, pas forcément le plus de cartes.",
+        "Compte les sept et les deniers déjà joués : ils décident de la primiera et du point des deniers.",
+        "Tu apprends ? Appuie sur Montre-moi : Hops te montre la meilleure prise et l’explique. Les parties avec conseil servent à s’entraîner et ne comptent pas comme victoires."
+      ],
+      "faq": [
+        [
+          "Comment joue-t-on à la Scopa ?",
+          "Chaque joueur tient 3 cartes et 4 sont sur la table. Tu joues une carte et tu prends une carte de la table de même valeur, ou des cartes de la table dont la somme égale la tienne ; si tu ne peux pas, elle reste sur la table. Vider la table, c’est une scopa. Les points vont au plus de cartes, au plus de deniers, au 7 de deniers, à la primiera et aux scope ; le premier à 11 gagne."
+        ],
+        [
+          "Combien de cartes reçoit-on à la Scopa ?",
+          "3 cartes chacun, avec un jeu italien de 40 cartes, et 4 cartes face visible sur la table. Quand les mains sont vides, on redonne 3 cartes à chacun jusqu’à ce que la pioche soit épuisée."
+        ],
+        [
+          "Qu’est-ce qu’une scopa ?",
+          "Ramasser toutes les cartes de la table en un seul coup. Ça rapporte un point, sauf avec la toute dernière carte de la donne."
+        ],
+        [
+          "Qu’est-ce que la primiera ?",
+          "Un point pour le meilleur ensemble de quatre cartes, une par couleur : 7 = 21, 6 = 18, As = 16, 5 = 15, 4 = 14, 3 = 13, 2 = 12 et figures = 10. Il faut une carte de chaque couleur pour concourir."
+        ],
+        [
+          "Peut-on jouer à la Scopa à 4 joueurs ?",
+          "Oui : 2 contre 2 en équipes, avec ton partenaire assis en face de toi. Les partenaires mettent leurs cartes et leurs points en commun."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Joue gratuitement à la Briscola en ligne contre Hops : le jeu de plis italien pour deux joueurs, ou quatre en équipes (2 contre 2). Joue une carte par tour avec le jeu italien de 40 cartes, remporte des plis avec la plus forte carte de la couleur demandée ou avec un atout, et ramasse les As et les Trois. Atteins 61 points sur 120 pour gagner. Choisis Facile, Moyen ou Difficile, appuie sur Montre-moi pour un conseil, ou ouvre une table en ligne avec un ami.",
       "howTo": [

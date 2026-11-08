@@ -104,6 +104,9 @@ import t_machiavelli_strategy from "./machiavelli-strategy";
 import t_briscola_rules from "./briscola-rules";
 import t_how_to_play_briscola from "./how-to-play-briscola";
 import t_briscola_strategy from "./briscola-strategy";
+import t_scopa_rules from "./scopa-rules";
+import t_how_to_play_scopa from "./how-to-play-scopa";
+import t_scopa_strategy from "./scopa-strategy";
 import t_never_have_i_ever_questions from "./never-have-i-ever-questions";
 import t_would_you_rather_questions from "./would-you-rather-questions";
 import t_whos_most_likely_to_questions from "./whos-most-likely-to-questions";
@@ -221,6 +224,9 @@ export const translations: TranslatedArticle[] = [
   t_how_to_play_machiavelli,
   t_machiavelli_rules,
   t_machiavelli_strategy,
+  t_scopa_rules,
+  t_how_to_play_scopa,
+  t_scopa_strategy,
   t_briscola_rules,
   t_how_to_play_briscola,
   t_briscola_strategy,

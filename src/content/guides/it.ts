@@ -1497,6 +1497,46 @@ const it: GuideSet = {
         ["Si può giocare a burraco in coppia o online?", "Sì. Scegli Coppie (2 contro 2) per la partita a quattro: tu e Hops contro Pip e Shelly, 11 carte a testa, combinazioni comuni e un pozzetto per coppia. Premi Online per giocare con un amico o con un altro giocatore, a un tavolo da due o da quattro; Hops occupa i posti vuoti."],
       ],
     },
+    scopa: {
+      "intro": "Gioca a Scopa gratis online contro Hops: il classico gioco di carte italiano per due giocatori, oppure in quattro a coppie (2 contro 2). Se cerchi come si gioca a scopa o le regole della scopa, qui trovi tutto: si gioca con il mazzo italiano da 40 carte, una carta per turno, prendendo le carte del tavolo dello stesso valore o che sommate fanno il valore della tua, e si spazza il tavolo per fare scopa. Si segnano punti per le carte, i denari, il settebello e la primiera, e vince chi arriva a 11. Scegli Facile, Medio o Difficile, premi Insegnami per un suggerimento o apri un tavolo online con un amico.",
+      "howTo": [
+        "Il mazzo italiano ha 40 carte in quattro semi (denari, coppe, spade, bastoni): Asso, dal 2 al 7, Fante (8), Cavallo (9) e Re (10). Ogni giocatore riceve 3 carte e 4 vengono scoperte sul tavolo.",
+        "A ogni turno giochi una carta. Se sul tavolo c'è una carta dello stesso valore, devi prenderla (una sola, se ce ne sono più di una).",
+        "Altrimenti prendi un gruppo di carte del tavolo che sommate fanno il valore della tua (scegli tu quali), per esempio un 3 e un 4 con un 7. Se non puoi prendere nulla, la tua carta resta sul tavolo.",
+        "Se prendi tutte le carte del tavolo, fai scopa e segni un punto (non con l'ultima carta della smazzata). Quando le mani sono finite, si danno altre 3 carte a testa fino a esaurire il mazzo; chi ha preso per ultimo prende anche le carte rimaste sul tavolo.",
+        "A ogni smazzata si segna un punto per le carte, uno per i denari, uno per il settebello e uno per la primiera, più uno per ogni scopa. Vince chi arriva per primo a 11."
+      ],
+      "tips": [
+        "Prendi il sette di denari ogni volta che puoi: è un punto da solo, e i sette contano molto anche per la primiera.",
+        "Non lasciare sul tavolo un totale di 10 o meno: una sola carta del valore giusto può spazzarlo e fare scopa.",
+        "Posa carte di poco valore che non siano denari e tieni sette, sei e denari per prendere.",
+        "Se puoi prendere in due modi, scegli il gruppo con più denari e più sette, non quello con più carte.",
+        "Conta i sette e i denari usciti: decidono la primiera e il punto dei denari.",
+        "Stai imparando? Premi Insegnami: Hops ti mostra la presa migliore e te la spiega. Le partite con aiuto sono allenamento e non contano come vittorie."
+      ],
+      "faq": [
+        [
+          "Come si gioca a Scopa?",
+          "Ogni giocatore ha 3 carte e 4 sono scoperte sul tavolo. Giochi una carta e prendi una carta del tavolo dello stesso valore, oppure carte che sommate fanno il suo valore; se non puoi, la carta resta sul tavolo. Liberare il tavolo è una scopa. I punti vanno a chi ha più carte, più denari, il settebello, la primiera e le scope; vince chi arriva a 11."
+        ],
+        [
+          "Quante carte si danno a Scopa?",
+          "3 a testa, dal mazzo italiano da 40 carte, con 4 carte scoperte sul tavolo. Quando le mani sono finite se ne danno altre 3 a testa, finché il mazzo non finisce."
+        ],
+        [
+          "Che cos'è una scopa?",
+          "Prendere tutte le carte del tavolo in una sola mossa. Vale un punto, tranne con l'ultima carta della smazzata."
+        ],
+        [
+          "Che cos'è la primiera?",
+          "Un punto per il miglior insieme di quattro carte, una per seme: 7 = 21, 6 = 18, Asso = 16, 5 = 15, 4 = 14, 3 = 13, 2 = 12 e figure = 10. Per giocarti la primiera ti serve una carta di ogni seme."
+        ],
+        [
+          "Si può giocare a Scopa in 4?",
+          "Sì: a coppie, 2 contro 2, con il compagno seduto di fronte a te. I compagni mettono insieme carte e punti."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Gioca a Briscola gratis online contro Hops: il classico gioco di carte italiano per due giocatori, oppure in quattro a coppie (2 contro 2). Se cerchi le regole della briscola o come si gioca a briscola, qui trovi tutto: si gioca con il mazzo da 40 carte italiane, una carta per turno, si vincono le mani con la carta più alta del seme di mano o con una briscola e si cercano i carichi, Asso e Tre. Vince chi arriva a 61 punti su 120. Scegli Facile, Medio o Difficile, premi Insegnami per un suggerimento o apri un tavolo online con un amico.",
       "howTo": [

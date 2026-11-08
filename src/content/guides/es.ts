@@ -1554,6 +1554,46 @@ const es: GuideSet = {
         ["¿Se puede jugar al Burraco en parejas o en línea?", "Sí. Elige Parejas (2 contra 2) para la partida de cuatro: tú y Hops contra Pip y Shelly, 11 cartas cada uno, con combinaciones compartidas y un pozzetto por equipo. Pulsa En línea para jugar con un amigo u otra persona en una mesa de dos o de cuatro; Hops ocupa los asientos vacíos."],
       ],
     },
+    scopa: {
+      "intro": "Juega gratis a la Scopa online contra Hops: el juego de captura italiano para dos jugadores, o para cuatro por parejas (2 contra 2). Juegas una carta por turno con la baraja italiana de 40 cartas, te llevas cartas de la mesa del mismo valor o que sumen el de tu carta y barres la mesa para hacer una scopa. Consigue más cartas, más oros, el siete de oros y la mejor primiera, y llega a 11 puntos para ganar. Elige Fácil, Medio o Difícil, pulsa Enséñame para recibir una pista o abre una mesa online con un amigo.",
+      "howTo": [
+        "La baraja italiana tiene 40 cartas en cuatro palos (oros, copas, espadas y bastos): As, del 2 al 7, Sota (8), Caballo (9) y Rey (10). Cada jugador recibe 3 cartas y se ponen 4 boca arriba en la mesa.",
+        "En tu turno juegas una carta. Si en la mesa hay una carta del mismo valor, tienes que llevártela (una de ellas, si hay varias).",
+        "Si no, te llevas un conjunto de cartas de la mesa cuyos valores sumen el de tu carta (tú eliges cuáles), por ejemplo un 3 y un 4 con un 7. Si no puedes llevarte nada, tu carta se queda en la mesa.",
+        "Llevarte todas las cartas de la mesa es una scopa (escoba, barrido) y vale un punto (no con la última carta de una mano). Cuando las dos manos se vacían, se reparten 3 cartas más a cada uno hasta que se acaba el mazo; quien se llevó cartas el último se queda también con las que sobran en la mesa.",
+        "Cada mano da un punto por tener más cartas, más oros, el siete de oros (el settebello) y la mejor primiera, y otro más por cada scopa. Gana el primero que llega a 11."
+      ],
+      "tips": [
+        "Llévate el siete de oros siempre que puedas: es un punto por sí solo, y casi todos los sietes cuentan para la primiera.",
+        "No dejes en la mesa 10 o menos en total: una sola carta del valor justo puede barrerla y hacer una scopa.",
+        "Suelta cartas de poco valor que no sean oros, y guarda los sietes, los seises y los oros para llevarte cartas.",
+        "Si puedes capturar de dos maneras, elige el conjunto con más oros y sietes, no el que tenga más cartas.",
+        "Cuenta los sietes y los oros que ya han salido: deciden la primiera y el punto de los oros.",
+        "¿Estás aprendiendo? Pulsa Enséñame: Hops te muestra la mejor captura y la explica. Las partidas con ayuda son de práctica y no cuentan como victorias."
+      ],
+      "faq": [
+        [
+          "¿Cómo se juega a la Scopa?",
+          "Cada jugador tiene 3 cartas y hay 4 en la mesa. Juegas una carta y te llevas una carta de la mesa del mismo valor, o cartas de la mesa que sumen ese valor; si no puedes, se queda en la mesa. Dejar la mesa limpia es una scopa. Los puntos son para quien tenga más cartas, más oros, el siete de oros, la primiera y las scope; gana quien llegue primero a 11."
+        ],
+        [
+          "¿Cuántas cartas se reciben en la Scopa?",
+          "3 cada uno, de una baraja italiana de 40 cartas, y 4 cartas boca arriba en la mesa. Cuando se acaban las manos se reparten 3 más a cada uno hasta que se acaba el mazo."
+        ],
+        [
+          "¿Qué es una scopa?",
+          "Llevarte todas las cartas de la mesa en una sola jugada (una escoba o barrido). Vale un punto, salvo con la última carta de la mano."
+        ],
+        [
+          "¿Qué es la primiera?",
+          "Un punto para el mejor conjunto de cuatro cartas, una de cada palo: 7 = 21, 6 = 18, As = 16, 5 = 15, 4 = 14, 3 = 13, 2 = 12 y figuras = 10. Necesitas una carta de cada palo para competir."
+        ],
+        [
+          "¿Se puede jugar a la Scopa con 4 jugadores?",
+          "Sí: 2 contra 2 por parejas, con tu compañero sentado enfrente. Los compañeros juntan sus cartas y sus puntos."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Juega gratis a la Briscola online contra Hops: la Briscola italiana, muy parecida a la brisca española, un juego de bazas para dos jugadores o para cuatro por parejas (2 contra 2). Juegas una carta por turno con la baraja italiana de 40 cartas, ganas bazas con la carta más alta del palo de salida o con un triunfo y te quedas con los Ases y los Tres. Con 61 de los 120 puntos ganas. Elige Fácil, Medio o Difícil, pulsa Enséñame para recibir una pista o abre una mesa online con un amigo.",
       "howTo": [

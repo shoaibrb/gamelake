@@ -51,6 +51,7 @@ import { pinochle } from "./pinochle";
 import { burraco } from "./burraco";
 import { scala40 } from "./scala40";
 import { briscola } from "./briscola";
+import { scopa } from "./scopa";
 import { machiavelli } from "./machiavelli";
 import { shutthebox } from "./shutthebox";
 
@@ -106,5 +107,6 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   scala40,
   machiavelli,
   briscola,
+  scopa,
   shutthebox,
 };

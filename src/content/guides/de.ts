@@ -1553,6 +1553,46 @@ const de: GuideSet = {
         ["Kann ich Burraco im Team oder online spielen?", "Ja. Wähle Team (2 gegen 2) für die Vierer-Partie: du und Hops gegen Pip und Shelly, jeder bekommt 11 Karten, das Team teilt seine Reihen und hat ein Pozzetto. Tippe auf Online, um mit einem Freund oder einer anderen Person an einem Tisch für zwei oder vier zu spielen; Hops besetzt leere Plätze."],
       ],
     },
+    scopa: {
+      "intro": "Spiele Scopa kostenlos online gegen Hops: das italienische Fangspiel für zwei Spieler oder zu viert mit Partner (2 gegen 2). Pro Zug spielst du eine Karte aus dem italienischen 40-Karten-Blatt, nimmst Tischkarten mit demselben Wert oder mit der passenden Summe und fegst den Tisch leer für eine Scopa (Besen). Hol die meisten Karten, die meisten Münzen, die 7 der Münzen (den Settebello) und die beste Primiera und erreiche 11 Punkte, um zu gewinnen. Wähle Leicht, Mittel oder Schwer, drück auf „Zeig mir den Zug“ für einen Tipp oder eröffne einen Online-Tisch mit einem Freund.",
+      "howTo": [
+        "Das italienische Blatt hat 40 Karten in vier Farben (Münzen, Kelche, Schwerter, Stäbe): Ass, 2 bis 7, Bube (8), Reiter (9) und König (10). Jeder bekommt 3 Karten, und 4 Karten werden offen auf den Tisch gelegt.",
+        "Du spielst pro Zug eine Karte. Liegt auf dem Tisch eine Karte mit demselben Wert, musst du sie nehmen (eine davon, wenn es mehrere gibt).",
+        "Sonst nimmst du Tischkarten, deren Werte zusammen deine Karte ergeben (du wählst, welche), zum Beispiel eine 3 und eine 4 mit einer 7. Kannst du nichts nehmen, bleibt deine Karte auf dem Tisch liegen.",
+        "Wer alle Karten vom Tisch nimmt, macht eine Scopa und bekommt einen Punkt (nicht mit der letzten Karte einer Runde). Sind beide Hände leer, gibt es wieder je 3 Karten, bis der Stapel aufgebraucht ist; wer zuletzt genommen hat, bekommt auch die Karten, die noch auf dem Tisch liegen.",
+        "Jede Runde bringt je einen Punkt für die meisten Karten, die meisten Münzen, die 7 der Münzen (Settebello) und die beste Primiera, dazu einen Punkt für jede Scopa. Wer zuerst 11 erreicht, gewinnt."
+      ],
+      "tips": [
+        "Nimm die 7 der Münzen, wann immer du kannst: Sie ist allein schon einen Punkt wert, und die meisten Siebener sind es auch für die Primiera.",
+        "Lass nie 10 oder weniger insgesamt auf dem Tisch liegen: Eine Karte mit dem passenden Wert fegt sie für eine Scopa ab.",
+        "Leg Karten mit niedrigem Wert ab, die keine Münzen sind, und heb Siebener, Sechser und Münzen zum Nehmen auf.",
+        "Kannst du auf zwei Arten nehmen, wähl die Kartengruppe mit den meisten Münzen und Siebenern, nicht die mit den meisten Karten.",
+        "Zähl mit, welche Siebener und Münzen schon gespielt wurden: Sie entscheiden über die Primiera und den Münzpunkt.",
+        "Du lernst noch? Drück auf „Zeig mir den Zug“: Hops zeigt dir den besten Zug und erklärt ihn. Mit Hilfe gespielte Partien sind Übung und zählen nicht als Siege."
+      ],
+      "faq": [
+        [
+          "Wie spielt man Scopa?",
+          "Jeder hält 3 Karten, und 4 liegen auf dem Tisch. Du spielst eine Karte und nimmst eine Tischkarte mit demselben Wert oder Tischkarten, die zusammen ihren Wert ergeben; geht das nicht, bleibt sie auf dem Tisch. Den Tisch leer zu räumen ist eine Scopa. Punkte gibt es für die meisten Karten, die meisten Münzen, die 7 der Münzen, die Primiera und die Scope; wer zuerst 11 hat, gewinnt."
+        ],
+        [
+          "Wie viele Karten bekommt man bei Scopa?",
+          "Je 3 aus einem italienischen 40-Karten-Blatt, dazu 4 offene Karten auf dem Tisch. Sind die Hände leer, gibt es wieder je 3 Karten, bis der Stapel aufgebraucht ist."
+        ],
+        [
+          "Was ist eine Scopa?",
+          "Alle Karten vom Tisch in einem Zug zu nehmen. Das bringt einen Punkt, außer mit der allerletzten Karte der Runde."
+        ],
+        [
+          "Was ist die Primiera?",
+          "Ein Punkt für die beste Gruppe aus vier Karten, je eine pro Farbe: 7 = 21, 6 = 18, Ass = 16, 5 = 15, 4 = 14, 3 = 13, 2 = 12 und Bildkarten = 10. Du brauchst eine Karte jeder Farbe, um mitzuhalten."
+        ],
+        [
+          "Kann man Scopa zu viert spielen?",
+          "Ja: 2 gegen 2 mit Partner, der Partner sitzt dir gegenüber. Partner legen ihre Karten und Punkte zusammen."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Spiele Briscola kostenlos online gegen Hops: das italienische Stichspiel für zwei Spieler oder zu viert mit Partner (2 gegen 2). Pro Zug spielst du eine Karte aus dem italienischen 40-Karten-Blatt, gewinnst Stiche mit der höchsten Karte der ausgespielten Farbe oder mit Trumpf und sammelst die Asse und Dreier. Mit 61 von 120 Punkten hast du gewonnen. Wähle Leicht, Mittel oder Schwer, drück auf „Zeig mir den Zug“ für einen Tipp oder eröffne einen Online-Tisch mit einem Freund.",
       "howTo": [

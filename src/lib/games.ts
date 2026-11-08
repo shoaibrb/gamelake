@@ -60,6 +60,7 @@ export type GameArt =
   | "scala40"
   | "machiavelli"
   | "briscola"
+  | "scopa"
   | "shutthebox"
   | "morris"
   | "truco"
@@ -121,6 +122,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "scala40",
   "machiavelli",
   "briscola",
+  "scopa",
   "shutthebox",
   "morris",
   "truco",
@@ -1266,6 +1268,23 @@ export const games: Game[] = [
       de: "Der italienische Stichspiel-Klassiker: Stiche gewinnen, Asse und Dreier sammeln und einen kleinen Trumpf ein Ass schlagen lassen.",
       it: "Il classico italiano a prese: vinci le mani, raccogli Assi e Tre e fai battere un Asso da una piccola briscola.",
       pl: "Włoski klasyk lew: wygrywaj lewy, zbieraj Asy i Trójki i pozwól małemu atutowi pokonać Asa.",
+    },
+  },
+  {
+    id: "scopa",
+    art: "scopa",
+    category: "cards",
+    name: { en: "Scopa", es: "Scopa", pt: "Scopa", tr: "Scopa", fr: "Scopa", de: "Scopa", it: "Scopa", pl: "Scopa" },
+    slug: { en: "scopa", es: "scopa", pt: "scopa", tr: "scopa", fr: "scopa", de: "scopa", it: "scopa", pl: "scopa" },
+    blurb: {
+      en: "The Italian capture classic: match or add up the cards on the table, sweep it clean for a scopa and grab the 7 of coins.",
+      es: "El clásico italiano de capturas: empareja o suma las cartas de la mesa, barre la mesa para una scopa y llévate el siete de oros.",
+      pt: "O clássico italiano de capturas: combine ou some as cartas da mesa, limpe a mesa para fazer uma scopa e leve o sete de ouros.",
+      tr: "İtalyan toplama klasiği: masadaki kartları eşleştir ya da topla, masayı süpürüp scopa yap ve para yedilisini kap.",
+      fr: "Le classique italien de la prise : associe ou additionne les cartes de la table, balaie-la pour faire une scopa et ramasse le sept de deniers.",
+      de: "Der italienische Fangspiel-Klassiker: Karten auf dem Tisch gleich oder per Summe nehmen, den Tisch für eine Scopa leerfegen und die Sieben der Münzen schnappen.",
+      it: "Il classico italiano della presa: abbina o somma le carte sul tavolo, spazza via tutto per fare scopa e prendi il sette bello.",
+      pl: "Włoski klasyk zbierania: dobieraj lub sumuj karty ze stołu, wyczyść stół, by zrobić scopę, i zgarnij siódemkę monet.",
     },
   },
   {

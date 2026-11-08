@@ -1553,6 +1553,46 @@ const tr: GuideSet = {
         ["Burraco'yu takım halinde ya da çevrimiçi oynayabilir miyim?", "Evet. Dört kişilik oyun için Takım (2'ye 2) seç: sen ve Hops, Pip ve Shelly'ye karşı; herkese 11 kart, takımın ortak perleri ve takım başına bir pozzetto. Bir arkadaşınla ya da başka biriyle iki veya dört kişilik masada oynamak için Çevrimiçi'ye bas; boş koltukları Hops doldurur."],
       ],
     },
+    scopa: {
+      "intro": "Scopa'yı Hops'a karşı ücretsiz çevrimiçi oyna: iki kişilik (ya da dört kişilik, 2'ye 2 eşli) İtalyan kart toplama oyunu. 40 kartlık İtalyan destesiyle her turda bir kart oynar, masadan aynı değerdeki kartı ya da toplamı kartına eşit olanları alırsın; masayı süpürürsen scopa yaparsın. En çok kart, en çok altın, altın 7'li ve en iyi primiera puan getirir; 11 puana ulaşan kazanır. Kolay, Orta ya da Zor seviyesini seç, ipucu için Bana öğret'e bas ya da bir arkadaşınla çevrimiçi masa aç.",
+      "howTo": [
+        "İtalyan destesi dört takımdan (altın, kupa, kılıç, sopa) oluşan 40 karttır: As, 2'den 7'ye kadar sayılar, Vale (8), Atlı (9) ve Papaz (10). Herkese 3 kart dağıtılır ve masaya 4 kart açık konur.",
+        "Sıran gelince bir kart oynarsın. Masada aynı değerde bir kart varsa onu almak zorundasın (birden fazlaysa birini seçersin).",
+        "Yoksa, değerlerinin toplamı kartına eşit olan masa kartlarını alırsın (hangilerini alacağını sen seçersin); örneğin 7 ile bir 3 ve bir 4 alınır. Hiçbir şey alamazsan kartın masada kalır.",
+        "Masadaki bütün kartları almak scopa'dır (süpürge: masayı süpürmek) ve 1 puan getirir; bir dağıtımın son kartıyla yapılan scopa sayılmaz. İki el de bitince deste bitene kadar herkese yeniden 3'er kart dağıtılır; en son kart alan oyuncu masada kalan kartları da toplar.",
+        "Her dağıtımda en çok kart, en çok altın, altın 7'li (settebello), en iyi primiera için birer puan, ayrıca yaptığın her scopa için birer puan verilir. 11'e ilk ulaşan kazanır."
+      ],
+      "tips": [
+        "Altın 7'liyi (settebello) alabildiğin her zaman al: tek başına bir puandır, çoğu yedili de primiera için değerlidir.",
+        "Masada toplam 10 ya da daha azını bırakma: doğru değerdeki tek bir kart hepsini süpürüp scopa yapar.",
+        "Elinden altın olmayan düşük kartları masaya at; yedilileri, altılıları ve altınları alış yapmak için sakla.",
+        "İki şekilde alabiliyorsan, yalnızca en çok kartı değil, en çok altın ve yedili içeren seti al.",
+        "Oynanan yedilileri ve altınları say: primiera ile altın puanını onlar belirler.",
+        "Öğreniyor musun? Bana öğret'e bas: Hops en iyi alışı gösterir ve nedenini açıklar. Destekli oyunlar alıştırmadır ve galibiyet sayılmaz."
+      ],
+      "faq": [
+        [
+          "Scopa nasıl oynanır?",
+          "Her oyuncunun elinde 3 kart olur, masada 4 kart durur. Bir kart oynayıp masadan aynı değerde bir kartı ya da toplamı ona eşit kartları alırsın; alamazsan kart masada kalır. Masayı boşaltmak scopa'dır. Puanlar en çok kart, en çok altın, altın 7'li, primiera ve scopalar için verilir; 11'e ilk ulaşan kazanır."
+        ],
+        [
+          "Scopa'da kaç kart dağıtılır?",
+          "40 kartlık İtalyan destesinden herkese 3 kart, masaya da 4 kart açık konur. Eller bitince deste bitene kadar herkese yeniden 3'er kart dağıtılır."
+        ],
+        [
+          "Scopa nedir?",
+          "Masadaki bütün kartları tek hamlede almaktır (İtalyanca süpürge). 1 puan getirir; ama bir dağıtımın en son kartıyla yapılan scopa sayılmaz."
+        ],
+        [
+          "Primiera nedir?",
+          "Her takımdan bir kart olmak üzere dört kartlık en iyi setin puanıdır: 7 = 21, 6 = 18, As = 16, 5 = 15, 4 = 14, 3 = 13, 2 = 12 ve resimli kartlar = 10. Yarışabilmek için her takımdan bir kartın olması gerekir."
+        ],
+        [
+          "Scopa 4 kişiyle oynanır mı?",
+          "Evet: 2'ye 2 eşli oynanır ve eşin karşında oturur. Eşler kartlarını ve puanlarını birleştirir."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Briscola'yı Hops'a karşı ücretsiz çevrimiçi oyna: iki kişilik (ya da dört kişilik, 2'ye 2 eşli) İtalyan el kazanma oyunu. 40 kartlık İtalyan destesiyle her elde bir kart oynar, elleri açılan takımın en yüksek kartıyla ya da kozla alırsın; As'ları ve Üçlüleri toplarsın. 120 puanın 61'ine ulaşan kazanır. Kolay, Orta ya da Zor seviyesini seç, ipucu için Bana öğret'e bas ya da bir arkadaşınla çevrimiçi masa aç.",
       "howTo": [
