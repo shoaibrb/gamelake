@@ -143,7 +143,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Fare il Cruciverba del giorno di GameLake",
+      heading: "Fare il Cruciverba online di GameLake",
       blocks: [
         {
           type: "p",

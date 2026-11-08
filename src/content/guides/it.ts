@@ -425,7 +425,7 @@ const it: GuideSet = {
     },
     crossword: {
       intro:
-        "Gioca ogni giorno a un cruciverba mini gratis, con tanti schemi nuovi in Facile, Medio e Difficile. Definizioni brevi e simpatiche nella tua lingua, da risolvere in pochi minuti su telefono o computer.",
+        "Gioca a cruciverba online gratis: ogni giorno un nuovo schema mini, con tanti altri schemi in Facile, Medio e Difficile. Definizioni brevi e simpatiche nella tua lingua, da risolvere in pochi minuti su telefono o computer.",
       howTo: [
         "Tocca una casella per selezionarla, poi scrivi le lettere con la tastiera a schermo o con quella fisica.",
         "Tocca di nuovo la stessa casella per passare da orizzontale a verticale. La definizione attuale compare sopra la tastiera.",
@@ -440,8 +440,8 @@ const it: GuideSet = {
       ],
       faq: [
         ["C'è un nuovo cruciverba ogni giorno?", "Sì. Il cruciverba del giorno cambia a mezzanotte ed è uguale per tutti i giocatori, con una classifica tutta sua."],
-        ["Le parole crociate sono gratis?", "Sì, sono completamente gratis nel browser, senza scaricare nulla e senza bisogno di un account."],
-        ["In quali lingue sono le definizioni?", "In inglese, spagnolo, portoghese, turco, francese e tedesco. Ogni versione ha le sue parole e le sue definizioni, non sono traduzioni."],
+        ["Il cruciverba online è gratis?", "Sì, è completamente gratis nel browser, senza scaricare nulla e senza bisogno di un account."],
+        ["In quali lingue sono le definizioni?", "In otto lingue, tra cui l'italiano. Ogni versione ha le sue parole e le sue definizioni, non sono traduzioni."],
       ],
     },
     bubbleshooter: {

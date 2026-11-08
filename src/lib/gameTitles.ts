@@ -8,6 +8,12 @@ import type { Locale } from "./i18n";
  * Trademarks never appear here (CLAUDE.md rule 7).
  */
 export const gameSeo: Record<string, Partial<Record<Locale, { title: string; description: string }>>> = {
+  crossword: {
+    it: {
+      title: "Cruciverba online gratis: schema del giorno",
+      description: "Cruciverba online gratis: uno schema nuovo ogni giorno in Facile, Medio e Difficile, con definizioni in italiano. Gioca da telefono o computer, senza app.",
+    },
+  },
   memory: {
     en: {
       title: "Memory Match Game: Play Free Online",

@@ -25,7 +25,7 @@
     "Sign in": "Accedi", "Privacy policy": "Informativa sulla privacy", "Terms of use": "Termini di utilizzo"
   },
   "games": {
-    "crossword": {"name": "Cruciverba del giorno", "slug": "parole-crociate", "alias": "parole crociate"},
+    "crossword": {"name": "Cruciverba online", "slug": "cruciverba-online", "alias": "cruciverba, parole crociate"},
     "solitaire": {"name": "Solitario", "slug": "solitario"},
     "spider": {"name": "Solitario Spider", "slug": "solitario-spider"},
     "freecell": {"name": "FreeCell", "slug": "freecell"},

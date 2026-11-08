@@ -85,7 +85,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Il [Cruciverba del giorno di GameLake](/it/giochi/parole-crociate/) è un nuovo puzzle ogni giorno, uguale per tutti. Controlla segna le lettere sbagliate, Rivela ne scopre una (tre per puzzle), e meno rivelazioni e un tempo più rapido fanno guadagnare più stelle.",
+          text: "Il [Cruciverba online di GameLake](/it/giochi/cruciverba-online/) è un nuovo puzzle ogni giorno, uguale per tutti. Controlla segna le lettere sbagliate, Rivela ne scopre una (tre per puzzle), e meno rivelazioni e un tempo più rapido fanno guadagnare più stelle.",
         },
       ],
     },
