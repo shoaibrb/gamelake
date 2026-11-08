@@ -282,7 +282,7 @@ export const GENRES: Genre[] = [
     name: { en: "Trick-taking games", es: "Juegos de bazas", pt: "Jogos de vazas", tr: "El almalı oyunlar", fr: "Jeux de levées", de: "Stichspiele", it: "Giochi a prese", pl: "Gry w lewy" } },
   { id: "rummy", category: "cards", games: ["burraco", "scala40", "machiavelli"],
     name: { en: "Rummy games", es: "Juegos de rummy", pt: "Jogos de rummy", tr: "Remi oyunları", fr: "Jeux de rami", de: "Rommé-Spiele", it: "Giochi di ramino", pl: "Gry w remika" } },
-  { id: "cardclassics", category: "cards", games: ["cribbage", "truco", "scopa"],
+  { id: "cardclassics", category: "cards", games: ["cribbage", "truco", "scopa", "tressette"],
     name: { en: "More card classics", es: "Más clásicos de cartas", pt: "Mais clássicos de cartas", tr: "Diğer klasik kart oyunları", fr: "Autres classiques de cartes", de: "Weitere Kartenklassiker", it: "Altri classici di carte", pl: "Więcej klasyków karcianych" } },
   { id: "together", category: "couples", games: ["thisorthat", ...coupleIds],
     name: { en: "Questions for two", es: "Preguntas para dos", pt: "Perguntas para dois", tr: "İki kişilik sorular", fr: "Questions à deux", de: "Fragen für zwei", it: "Domande per due", pl: "Pytania dla dwojga" } },

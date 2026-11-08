@@ -1537,6 +1537,45 @@ const it: GuideSet = {
         ]
       ]
     },
+    tressette: {
+      "intro": "Gioca gratis a Tressette online contro Hops: il classico italiano di prese senza briscola, per due giocatori o in quattro a coppie (2 contro 2). Ognuno ha 10 carte del mazzo italiano da 40, vince la presa la carta più alta del seme di mano e il Tre batte perfino l'Asso. In due peschi dal mazzo dopo ogni presa; quando è finito, e sempre in quattro, devi rispondere al seme. Fai prese piene di Assi, Tre e Due, tieni una carta sicura per l'ultima presa e arriva a 21 punti (o a 11 nella partita breve). Scegli Facile, Medio o Difficile, premi Insegnami per un suggerimento oppure apri un tavolo online con un amico.",
+      "howTo": [
+        "Il mazzo italiano ha 40 carte in quattro semi (denari, coppe, spade, bastoni): Asso, dal 2 al 7, Fante, Cavallo e Re. Ogni giocatore riceve 10 carte; in due le altre 20 formano il mazzo.",
+        "Giochi una carta a turno e vince la presa la carta più alta del seme di mano. L'ordine è 3, 2, Asso, Re, Cavallo, Fante, 7, 6, 5, 4. Non ci sono briscole: una carta di un altro seme non vince mai.",
+        "Chi vince la presa prende le carte, pesca per primo dal mazzo (in due) e apre la presa successiva. Finché c'è il mazzo puoi giocare qualsiasi carta; quando è finito, e sempre in quattro, se puoi devi rispondere al seme.",
+        "I punti si contano in terzi: Asso = 1 punto; 3, 2, Re, Cavallo e Fante = ⅓ ciascuno; l'ultima presa = 1 punto. A fine smazzata ogni squadra butta la frazione, quindi una smazzata vale 11 punti in tutto.",
+        "Si gioca smazzata dopo smazzata finché una squadra arriva a 21 punti (11 nella partita breve). In quattro si gioca 2 contro 2: i compagni siedono uno di fronte all'altro e sommano i punti."
+      ],
+      "tips": [
+        "Non aprire con un Asso finché il 3 e il 2 di quel seme sono ancora in gioco: lo batterebbero. Giocalo quando è la carta più alta rimasta.",
+        "Tieni una carta sicura per l'ultima presa: vale un punto intero.",
+        "Il tuo compagno sta vincendo la presa? Aggiungi una carta di punti (un Asso, un 3, un 2 o una figura) e non sprecare una carta forte su una presa che è già vostra.",
+        "Quando non puoi vincere una presa, scarta la carta più debole e conserva 3, 2 e Assi per dopo.",
+        "Stai imparando? Premi Insegnami: Hops ti mostra la carta migliore e te la spiega. Le partite con aiuto sono allenamento e non contano come vittorie."
+      ],
+      "faq": [
+        [
+          "Come si gioca a Tressette?",
+          "Ogni giocatore ha 10 carte del mazzo italiano da 40. Giochi una carta a turno e vince la presa la carta più alta del seme di mano (3, 2, Asso, Re, Cavallo, Fante, 7, 6, 5, 4). L'Asso vale 1 punto, i 3, i 2 e le figure ⅓ ciascuno, l'ultima presa 1 punto. Vince chi arriva per primo a 21."
+        ],
+        [
+          "A Tressette il Tre batte davvero l'Asso?",
+          "Sì. L'ordine è 3, 2, Asso, Re, Cavallo, Fante, 7, 6, 5, 4: il Tre è la carta più forte e l'Asso è solo terzo, anche se è quello che vale un punto intero."
+        ],
+        [
+          "A Tressette bisogna rispondere al seme?",
+          "Sì, ma solo quando il mazzo è finito. In due puoi giocare qualsiasi carta finché ci sono carte nel mazzo; in quattro il mazzo non c'è, quindi devi rispondere al seme fin dalla prima presa."
+        ],
+        [
+          "Quanti punti vale una smazzata di Tressette?",
+          "11: i quattro Assi (4), venti carte da ⅓ (6⅔) e l'ultima presa (1) fanno 11⅔, e ogni squadra butta la sua frazione. La partita si gioca a 21, oppure a 11 nella partita breve."
+        ],
+        [
+          "Si può giocare a Tressette in 4?",
+          "Sì: 2 contro 2 a coppie, con il compagno seduto di fronte a te. Ognuno ha 10 carte e non c'è il mazzo, quindi devi rispondere al seme ogni volta."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Gioca a Briscola gratis online contro Hops: il classico gioco di carte italiano per due giocatori, oppure in quattro a coppie (2 contro 2). Se cerchi le regole della briscola o come si gioca a briscola, qui trovi tutto: si gioca con il mazzo da 40 carte italiane, una carta per turno, si vincono le mani con la carta più alta del seme di mano o con una briscola e si cercano i carichi, Asso e Tre. Vince chi arriva a 61 punti su 120. Scegli Facile, Medio o Difficile, premi Insegnami per un suggerimento o apri un tavolo online con un amico.",
       "howTo": [

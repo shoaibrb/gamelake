@@ -1593,6 +1593,45 @@ const de: GuideSet = {
         ]
       ]
     },
+    tressette: {
+      "intro": "Spiel Tressette kostenlos online gegen Hops: der italienische Stichspiel-Klassiker ohne Trumpf, zu zweit oder zu viert mit Partner (2 gegen 2). Jeder hält 10 Karten aus dem italienischen 40-Karten-Blatt, die höchste Karte der ausgespielten Farbe sticht, und die Drei schlägt sogar das Ass. Zu zweit ziehst du nach jedem Stich vom Stapel nach; ist er leer, und zu viert immer, musst du Farbe bedienen. Hol Stiche voller Asse, Dreier und Zweier, spar dir einen sicheren Gewinner für den letzten Stich auf und erreiche 21 Punkte (oder 11 im kurzen Spiel). Wähl Leicht, Mittel oder Schwer, tipp auf „Zeig mir den Zug“ für einen Tipp oder eröffne einen Online-Tisch mit einem Freund.",
+      "howTo": [
+        "Das italienische Blatt hat 40 Karten in vier Farben (Münzen, Kelche, Schwerter, Stäbe): Ass, 2 bis 7, Bube, Reiter und König. Jeder bekommt 10 Karten; zu zweit bilden die übrigen 20 den Stapel.",
+        "Du spielst pro Zug eine Karte, und die höchste Karte der ausgespielten Farbe sticht. Die Rangfolge ist 3, 2, Ass, König, Reiter, Bube, 7, 6, 5, 4. Es gibt keinen Trumpf: Eine Karte einer anderen Farbe sticht nie.",
+        "Der Gewinner des Stichs nimmt die Karten, zieht (zu zweit) zuerst nach und spielt den nächsten Stich aus. Solange der Stapel reicht, darfst du jede Karte spielen; ist er leer, und zu viert immer, musst du Farbe bedienen, wenn du kannst.",
+        "Die Punkte werden in Dritteln gezählt: Ass = 1 Punkt; 3, 2, König, Reiter und Bube = je ⅓; der letzte Stich = 1 Punkt. Am Ende der Runde lässt jedes Team den Bruch weg, sodass eine Runde insgesamt 11 Punkte wert ist.",
+        "Es wird Runde um Runde gespielt, bis eine Seite 21 Punkte erreicht (11 im kurzen Spiel). Zu viert spielt ihr 2 gegen 2: Partner sitzen sich gegenüber und zählen ihre Punkte zusammen."
+      ],
+      "tips": [
+        "Spiel kein Ass aus, solange die 3 und die 2 dieser Farbe noch draußen sind: Sie stechen es. Spiel es aus, wenn es die beste Karte ist, die noch übrig ist.",
+        "Spar dir einen sicheren Gewinner für den letzten Stich auf: Er ist einen ganzen Punkt wert.",
+        "Dein Partner gewinnt den Stich? Gib eine Karte mit Punkten dazu (ein Ass, eine 3, eine 2 oder ein Bild) und verschwende keine gute Karte auf einen Stich, der schon euch gehört.",
+        "Wenn du einen Stich nicht gewinnen kannst, wirf deine schwächste Karte ab und heb dir die Dreier, Zweier und Asse für später auf.",
+        "Du lernst noch? Tipp auf „Zeig mir den Zug“: Hops zeigt dir die beste Karte und erklärt sie. Partien mit Hilfe sind Übung und zählen nicht als Siege."
+      ],
+      "faq": [
+        [
+          "Wie spielt man Tressette?",
+          "Jeder hält 10 Karten aus dem italienischen 40-Karten-Blatt. Du spielst pro Zug eine Karte, und die höchste Karte der ausgespielten Farbe sticht (3, 2, Ass, König, Reiter, Bube, 7, 6, 5, 4). Asse sind 1 Punkt wert, Dreier, Zweier und Bilder je ⅓, der letzte Stich 1 Punkt. Wer zuerst 21 hat, gewinnt."
+        ],
+        [
+          "Ist die Drei bei Tressette wirklich höher als das Ass?",
+          "Ja. Die Rangfolge ist 3, 2, Ass, König, Reiter, Bube, 7, 6, 5, 4, also ist die Drei die stärkste Karte und das Ass nur die dritte, obwohl es den vollen Punkt bringt."
+        ],
+        [
+          "Muss man bei Tressette Farbe bedienen?",
+          "Ja, sobald der Stapel leer ist. Zu zweit darfst du jede Karte spielen, solange noch Karten im Stapel liegen; zu viert gibt es keinen Stapel, also musst du ab dem ersten Stich Farbe bedienen."
+        ],
+        [
+          "Wie viele Punkte ist eine Runde Tressette wert?",
+          "11: Die vier Asse (4), zwanzig ⅓-Karten (6⅔) und der letzte Stich (1) ergeben 11⅔, und jede Seite lässt ihren Bruch weg. Das Spiel geht bis 21, im kurzen Spiel bis 11."
+        ],
+        [
+          "Kann man Tressette zu viert spielen?",
+          "Ja: 2 gegen 2 mit Partner, der Partner sitzt dir gegenüber. Jeder hat 10 Karten und es gibt keinen Stapel, also musst du jedes Mal Farbe bedienen."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Spiele Briscola kostenlos online gegen Hops: das italienische Stichspiel für zwei Spieler oder zu viert mit Partner (2 gegen 2). Pro Zug spielst du eine Karte aus dem italienischen 40-Karten-Blatt, gewinnst Stiche mit der höchsten Karte der ausgespielten Farbe oder mit Trumpf und sammelst die Asse und Dreier. Mit 61 von 120 Punkten hast du gewonnen. Wähle Leicht, Mittel oder Schwer, drück auf „Zeig mir den Zug“ für einen Tipp oder eröffne einen Online-Tisch mit einem Freund.",
       "howTo": [

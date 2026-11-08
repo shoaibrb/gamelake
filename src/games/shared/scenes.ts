@@ -378,6 +378,15 @@ export const SCENES: Record<string, Scene> = {
       ["diamond", 96, 95, 70, 14, 0.05],
     ],
   },
+  tressette: {
+    c: ["#16314f", "#0f233a", "#0a1828"],
+    tex: "weave",
+    rim: ["#0a1320", 10],
+    marks: [
+      ["diamond", 4, 5, 70, -14, 0.05],
+      ["diamond", 96, 95, 70, 14, 0.05],
+    ],
+  },
   batak: {
     c: ["#1b4d3f", "#123629", "#0d271e"],
     tex: "weave",

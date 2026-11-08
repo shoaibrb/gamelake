@@ -4342,27 +4342,34 @@ function scopa() {
 function tressette() {
   const id = U("tr");
   let o = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173B66"/><stop offset="1" stop-color="#0A1C36"/></linearGradient><radialGradient id="${id}f" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#2E9C86"/><stop offset="1" stop-color="#0C4A52"/></radialGradient></defs><rect width="400" height="400" fill="url(#${id})"/>`;
-  o += glowAt(200, 150, 190, "#4FC3F7", 0.16, 40);
-  // partner and rivals: backs peeking in at the top
-  [[118, -48, -8], [172, -54, 0], [226, -48, 8]].forEach(([x, y, r]) => (o += itBack(x, y, 56, r)));
-  o += `<rect x="20" y="62" width="360" height="184" rx="28" fill="url(#${id}f)"/><rect x="20" y="62" width="360" height="184" rx="28" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="3"/>`;
+  o += glowAt(220, 150, 190, "#4FC3F7", 0.16, 40);
+  // Hops' ten cards fanned at the top, like the game
+  for (let k = 0; k < 8; k++) o += itBack(100 + k * 24, -52, 40, 0);
+  // the deck on the left, the felt beside it
+  for (let k = 3; k >= 0; k--) o += itBack(26 + k * 2, 112 - k * 3, 44, 0);
+  o += `<rect x="92" y="58" width="288" height="188" rx="26" fill="url(#${id}f)"/><rect x="92" y="58" width="288" height="188" rx="26" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="3"/>`;
   // the trick so far, all swords
-  o += ssh(150, 224, 130, 9, 0.45, 7);
-  o += itCard3(48, 96, 62, "s", "1", -10, null, 7);
-  o += itCard3(104, 88, 62, "s", "10", -2, null, 7);
-  o += itCard3(160, 94, 62, "s", "8", 6, null, 7);
-  // the 3 comes in crowned, lime-lit, with speed lines
-  o += `<path d="M250 80 L312 86 M244 112 L306 116 M252 146 L316 142" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/>`;
-  o += ssh(300, 232, 90, 9, 0.5, 7);
-  o += itCard3(262, 84, 82, "s", "3", 9, "#C8F53B", 9);
-  o += `<g transform="rotate(9 303 160)">${crown(303, 72, 40)}</g>`;
-  o += T(200, 238, "3 > 2 > A", 22, "#FFFFFF", `stroke="#0A3A40" stroke-width="5" paint-order="stroke"`);
-  // your hand: swords lifted and lit (follow suit), other suits dimmed
-  o += `<g opacity=".5">${itCard3(40, 290, 76, "d", "7", -9, null, 9)}</g>`;
-  o += itCard3(116, 276, 76, "s", "2", -3, "#C8F53B", 9);
-  o += itCard3(192, 272, 76, "s", "5", 3, "#C8F53B", 9);
-  o += `<g opacity=".5">${itCard3(268, 286, 76, "c", "6", 9, null, 9)}</g>`;
-  o += sparkle(120, 66, 9, "#E8FFB0", 0.95) + sparkle(356, 96, 8, "#fff", 0.9) + sparkle(370, 140, 6, "#E8FFB0", 0.9);
+  o += ssh(170, 226, 110, 9, 0.45, 7);
+  o += itCard3(104, 96, 56, "s", "1", -10, null, 6);
+  o += itCard3(148, 90, 56, "s", "10", -2, null, 6);
+  o += itCard3(192, 96, 56, "s", "8", 6, null, 6);
+  // the 3 comes in crowned and lime-lit, with speed lines
+  o += `<path d="M262 86 L304 90 M258 114 L300 118 M264 146 L306 142" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/>`;
+  o += ssh(322, 232, 80, 9, 0.5, 7);
+  o += itCard3(282, 82, 76, "s", "3", 9, "#C8F53B", 9);
+  o += `<g transform="rotate(9 320 160)">${crown(320, 74, 38)}</g>`;
+  o += T(236, 240, "3 > 2 > A", 20, "#FFFFFF", `stroke="#0A3A40" stroke-width="5" paint-order="stroke"`);
+  // your ten cards overlapped: only the swords can follow, so they are lit and the rest dimmed
+  const hand = [["d", "5", 0], ["c", "10", 0], ["c", "7", 0], ["s", "2", 1], ["s", "5", 1], ["s", "8", 1], ["b", "1", 0], ["b", "6", 0]];
+  const hx = (k) => 10 + k * 44;
+  hand.forEach(([su, n, on], k) => {
+    if (on) return;
+    o += itCard3(hx(k), 286, 68, su, n, 0, null, 8) + `<rect x="${hx(k)}" y="286" width="68" height="115.6" rx="8" fill="#0A1C36" opacity=".5"/>`;
+  });
+  hand.forEach(([su, n, on], k) => {
+    if (on) o += itCard3(hx(k), 270, 68, su, n, 0, "#C8F53B", 8);
+  });
+  o += sparkle(110, 70, 9, "#E8FFB0", 0.95) + sparkle(366, 90, 8, "#fff", 0.9) + sparkle(372, 134, 6, "#E8FFB0", 0.9);
   return o;
 }
 

@@ -54,6 +54,7 @@ const Scala40 = dynamic(() => import("@/games/scala40/Scala40").then((m) => m.Sc
 const Machiavelli = dynamic(() => import("@/games/machiavelli/Machiavelli").then((m) => m.Machiavelli));
 const Briscola = dynamic(() => import("@/games/briscola/Briscola").then((m) => m.Briscola));
 const Scopa = dynamic(() => import("@/games/scopa/Scopa").then((m) => m.Scopa));
+const Tressette = dynamic(() => import("@/games/tressette/Tressette").then((m) => m.Tressette));
 const Pinochle = dynamic(() => import("@/games/pinochle/Pinochle").then((m) => m.Pinochle));
 const Farkle = dynamic(() => import("@/games/farkle/Farkle").then((m) => m.Farkle));
 const Yatzy = dynamic(() => import("@/games/yatzy/Yatzy").then((m) => m.Yatzy));
@@ -186,6 +187,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <Briscola locale={locale} />
       ) : id === "scopa" ? (
         <Scopa locale={locale} />
+      ) : id === "tressette" ? (
+        <Tressette locale={locale} />
       ) : id === "farkle" ? (
         <Farkle locale={locale} />
       ) : id === "okey" ? (

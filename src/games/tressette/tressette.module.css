@@ -1,0 +1,330 @@
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.table {
+  position: relative;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 4px 12px;
+  max-width: 560px;
+}
+
+/* ---- cards: --cw drives everything, height is 1.7 times the width ---- */
+.face,
+.back {
+  position: relative;
+  display: inline-block;
+  width: var(--cw);
+  height: calc(var(--cw) * 1.7);
+  flex: none;
+  border-radius: calc(var(--cw) * 0.1);
+  box-shadow: 0 2px 0 #b9a06a, 0 4px 8px rgba(0, 0, 0, 0.35);
+}
+.face {
+  background: #fff6de;
+}
+.face svg,
+.back svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.back {
+  background: linear-gradient(160deg, #b02e42, #7c1a2c);
+  box-shadow: 0 2px 0 #4c0f1a, 0 4px 8px rgba(0, 0, 0, 0.35);
+}
+.face[data-hint="true"] {
+  outline: 3px solid #c8f53b;
+  outline-offset: 2px;
+}
+
+/* ---- opponents ---- */
+.opps {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+}
+.opp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px 6px;
+  border-radius: 14px;
+  background: rgba(4, 30, 40, 0.42);
+  border: 2px solid transparent;
+  font: 700 12px var(--font-sans);
+  color: #e9f6f2;
+  min-width: 0;
+}
+.opp[data-turn="true"] {
+  border-color: var(--lime, #c8f53b);
+}
+.opp small {
+  font-weight: 600;
+  opacity: 0.8;
+}
+.fan {
+  display: flex;
+  height: calc(var(--cw) * 1.7 * 0.62);
+  overflow: hidden;
+}
+.fan > * + * {
+  margin-left: calc(var(--cw) * -0.45);
+}
+
+/* ---- middle: deck on the left, the trick in the felt ---- */
+.mid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: center;
+}
+.deck {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #e9f6f2;
+  font: 700 11px var(--font-sans);
+  padding-top: 8px;
+}
+.deckBox {
+  position: relative;
+  width: calc(var(--cw) * 1.1);
+  height: calc(var(--cw) * 1.7);
+}
+.deckBack {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.deckBack > span + span {
+  position: absolute;
+  left: 2px;
+  top: -3px;
+}
+.deckCount {
+  position: absolute;
+  right: -4px;
+  top: -10px;
+  min-width: 22px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(4, 30, 40, 0.85);
+  color: #fff;
+  text-align: center;
+  font: 800 12px var(--font-sans);
+  z-index: 2;
+}
+.trumpTag {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(4, 30, 40, 0.8);
+  white-space: nowrap;
+}
+.felt {
+  position: relative;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 50% 40%, rgba(46, 150, 110, 0.55), rgba(10, 70, 56, 0.55));
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+  height: calc(var(--cw) * 1.7 * 1.55);
+  min-width: 0;
+}
+.slot {
+  position: absolute;
+  animation: drop 0.28s ease-out both;
+}
+.slot[data-win="true"] {
+  filter: drop-shadow(0 0 8px #ffe066);
+  z-index: 2;
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(var(--from, -24px)) scale(1.18);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(233, 246, 242, 0.55);
+  font: 600 12px var(--font-sans);
+  text-align: center;
+  padding: 0 10px;
+}
+
+/* ---- my hand ---- */
+.hand {
+  display: flex;
+  justify-content: center;
+  padding-top: 14px;
+  padding-bottom: 4px;
+}
+.hc {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: calc(var(--cw) * 0.1);
+  transition: transform 0.12s;
+}
+.hc:not(:disabled):hover,
+.hc:not(:disabled):active {
+  transform: translateY(-6px);
+}
+.hc:disabled {
+  cursor: default;
+}
+.hc {
+  position: relative;
+}
+.hc[data-off="true"] {
+  opacity: 0.45;
+  filter: saturate(0.5);
+}
+.goal {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(4, 30, 40, 0.8);
+  white-space: nowrap;
+}
+.hc:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.status {
+  min-height: 20px;
+  text-align: center;
+  font: 600 13px var(--font-sans);
+  color: #e9f6f2;
+}
+
+/* ---- setup panel ---- */
+.panel {
+  margin: 6px auto;
+  width: min(100%, 420px);
+  padding: 18px 16px;
+  border-radius: 18px;
+  background: rgba(4, 30, 40, 0.72);
+  color: #eaf7f4;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+.panel h3 {
+  margin: 0;
+  font: 800 20px var(--font-display);
+}
+.panel p {
+  margin: 0;
+  font: 500 14px var(--font-sans);
+}
+.buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  font: 800 14px var(--font-sans);
+  background: #c8f53b;
+  color: #12310f;
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.btn.ghost {
+  background: rgba(4, 30, 40, 0.55);
+  color: #e9f6f2;
+}
+.btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ---- deal summary ---- */
+.sum {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+}
+.sumBox {
+  width: min(100%, 360px);
+  padding: 14px 14px 12px;
+  border-radius: 18px;
+  background: rgba(4, 30, 40, 0.94);
+  color: #eaf7f4;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+.sumBox h3 {
+  margin: 0;
+  text-align: center;
+  font: 800 18px var(--font-display);
+}
+.sumRow {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 6px;
+  align-items: center;
+  font: 600 13px var(--font-sans);
+  padding: 3px 4px;
+  border-radius: 8px;
+}
+.sumRow:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.05);
+}
+.sumRow > span:not(:first-child) {
+  text-align: center;
+}
+.sumHead {
+  font-weight: 800;
+  font-size: 12px;
+  opacity: 0.85;
+}
+.sumRow b {
+  color: #c8f53b;
+  font-weight: 800;
+  margin-left: 4px;
+}
+.sumRow small {
+  opacity: 0.65;
+}
+

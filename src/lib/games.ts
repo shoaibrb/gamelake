@@ -61,6 +61,7 @@ export type GameArt =
   | "machiavelli"
   | "briscola"
   | "scopa"
+  | "tressette"
   | "shutthebox"
   | "morris"
   | "truco"
@@ -123,6 +124,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "machiavelli",
   "briscola",
   "scopa",
+  "tressette",
   "shutthebox",
   "morris",
   "truco",
@@ -1285,6 +1287,23 @@ export const games: Game[] = [
       de: "Der italienische Fangspiel-Klassiker: Karten auf dem Tisch gleich oder per Summe nehmen, den Tisch für eine Scopa leerfegen und die Sieben der Münzen schnappen.",
       it: "Il classico italiano della presa: abbina o somma le carte sul tavolo, spazza via tutto per fare scopa e prendi il sette bello.",
       pl: "Włoski klasyk zbierania: dobieraj lub sumuj karty ze stołu, wyczyść stół, by zrobić scopę, i zgarnij siódemkę monet.",
+    },
+  },
+  {
+    id: "tressette",
+    art: "tressette",
+    category: "cards",
+    name: { en: "Tressette", es: "Tressette", pt: "Tressette", tr: "Tressette", fr: "Tressette", de: "Tressette", it: "Tressette", pl: "Tressette" },
+    slug: { en: "tressette", es: "tressette", pt: "tressette", tr: "tressette", fr: "tressette", de: "tressette", it: "tressette", pl: "tressette" },
+    blurb: {
+      en: "The Italian trick-taking classic with no trumps: the Three beats the Ace, you must follow suit, and every point counts.",
+      es: "El clásico italiano de bazas sin triunfos: el Tres vence al As, hay que servir al palo y cada punto cuenta.",
+      pt: "O clássico italiano de vazas sem trunfos: o Três vence o Ás, é preciso seguir o naipe e cada ponto conta.",
+      tr: "Kozsuz İtalyan el kazanma klasiği: Üçlü Ası yener, renge uymak zorundasın ve her puan önemli.",
+      fr: "Le classique italien des plis sans atout : le Trois bat l'As, il faut fournir la couleur et chaque point compte.",
+      de: "Der italienische Stichspiel-Klassiker ohne Trumpf: Die Drei schlägt das Ass, Bedienen ist Pflicht und jeder Punkt zählt.",
+      it: "Il classico italiano a prese senza briscola: il Tre batte l'Asso, si deve rispondere al seme e ogni punto conta.",
+      pl: "Włoski klasyk lew bez atutu: Trójka bije Asa, trzeba dokładać do koloru i liczy się każdy punkt.",
     },
   },
   {

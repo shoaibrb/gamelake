@@ -1594,6 +1594,45 @@ const fr: GuideSet = {
         ]
       ]
     },
+    tressette: {
+      "intro": "Joue gratuitement au Tressette en ligne contre Hops : le grand classique italien de plis, sans atout, à deux ou à quatre en équipes (2 contre 2). Chacun tient 10 cartes du jeu italien de 40 cartes, la plus forte carte de la couleur demandée gagne le pli et le Trois bat même l’As. À deux, tu pioches dans la pioche après chaque pli ; quand elle est épuisée, et toujours à quatre, il faut fournir. Gagne des plis pleins d’As, de Trois et de Deux, garde un pli sûr pour la fin et atteins 21 points (ou 11 en partie courte). Choisis Facile, Moyen ou Difficile, touche Apprends-moi pour un conseil, ou ouvre une table en ligne avec un ami.",
+      "howTo": [
+        "Le jeu italien compte 40 cartes en quatre couleurs (deniers, coupes, épées, bâtons) : As, 2 à 7, Valet, Cavalier et Roi. Chaque joueur reçoit 10 cartes ; à deux, les 20 autres forment la pioche.",
+        "Tu joues une carte par tour et la plus forte carte de la couleur demandée remporte le pli. L’ordre est 3, 2, As, Roi, Cavalier, Valet, 7, 6, 5, 4. Il n’y a pas d’atout : une carte d’une autre couleur ne gagne jamais.",
+        "Le gagnant du pli ramasse les cartes, pioche en premier (à deux) et entame le pli suivant. Tant qu’il reste de la pioche, tu peux jouer n’importe quelle carte ; quand elle est épuisée, et toujours à quatre joueurs, tu dois fournir si tu le peux.",
+        "Les points se comptent en tiers : As = 1 point ; 3, 2, Roi, Cavalier et Valet = ⅓ chacun ; le dernier pli = 1 point. Chaque camp perd sa fraction à la fin de la donne, si bien qu’une donne vaut 11 points au total.",
+        "Les donnes s’enchaînent jusqu’à ce qu’un camp atteigne 21 points (11 en partie courte). À quatre, on joue 2 contre 2 : les partenaires sont assis face à face et additionnent leurs points."
+      ],
+      "tips": [
+        "N’entame pas un As tant que le 3 et le 2 de sa couleur sont encore dehors : ils le battront. Entame-le quand c’est la meilleure carte restante.",
+        "Garde un pli sûr pour le dernier pli : il vaut un point entier.",
+        "Ton partenaire gagne le pli ? Ajoute-y une carte qui rapporte des points (un As, un 3, un 2 ou une figure) et ne gaspille pas une bonne carte sur un pli déjà à vous.",
+        "Quand tu ne peux pas gagner un pli, défausse ta plus petite carte et garde les 3, les 2 et les As pour plus tard.",
+        "Tu débutes ? Touche Apprends-moi : Hops montre la meilleure carte et l’explique. Les parties avec aide sont de l’entraînement et ne comptent pas comme victoires."
+      ],
+      "faq": [
+        [
+          "Comment joue-t-on au Tressette ?",
+          "Chaque joueur tient 10 cartes du jeu italien de 40 cartes. Tu joues une carte par tour et la plus forte carte de la couleur demandée gagne le pli (3, 2, As, Roi, Cavalier, Valet, 7, 6, 5, 4). Les As valent 1 point, les 3, les 2 et les figures ⅓ chacun, le dernier pli 1 point. Le premier à 21 gagne."
+        ],
+        [
+          "Le Trois est-il vraiment plus fort que l’As au Tressette ?",
+          "Oui. L’ordre est 3, 2, As, Roi, Cavalier, Valet, 7, 6, 5, 4 : le Trois est la carte la plus forte et l’As n’est que troisième, même si c’est lui qui vaut un point entier."
+        ],
+        [
+          "Faut-il fournir au Tressette ?",
+          "Oui, une fois la pioche épuisée. À deux, tu peux jouer n’importe quelle carte tant qu’il reste de la pioche ; à quatre, il n’y a pas de pioche, donc tu dois fournir dès le premier pli."
+        ],
+        [
+          "Combien de points vaut une donne de Tressette ?",
+          "11 : les quatre As (4), vingt cartes à ⅓ (6⅔) et le dernier pli (1) font 11⅔, et chaque camp perd sa fraction. La partie se joue en 21 points, ou en 11 en partie courte."
+        ],
+        [
+          "Peut-on jouer au Tressette à 4 joueurs ?",
+          "Oui : 2 contre 2 en équipes, avec ton partenaire assis en face de toi. Chaque joueur a 10 cartes et il n’y a pas de pioche, donc tu dois toujours fournir."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Joue gratuitement à la Briscola en ligne contre Hops : le jeu de plis italien pour deux joueurs, ou quatre en équipes (2 contre 2). Joue une carte par tour avec le jeu italien de 40 cartes, remporte des plis avec la plus forte carte de la couleur demandée ou avec un atout, et ramasse les As et les Trois. Atteins 61 points sur 120 pour gagner. Choisis Facile, Moyen ou Difficile, appuie sur Montre-moi pour un conseil, ou ouvre une table en ligne avec un ami.",
       "howTo": [

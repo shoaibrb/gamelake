@@ -1593,6 +1593,45 @@ const tr: GuideSet = {
         ]
       ]
     },
+    tressette: {
+      "intro": "Hops'a karşı ücretsiz Tressette oyna: koz olmayan, iki kişiyle ya da dört kişiyle eşli (2'ye 2) oynanan klasik İtalyan el kazanma oyunu. Her oyuncunun elinde 40 kartlık İtalyan destesinden 10 kart olur, açılan takımın en yüksek kartı eli alır ve Üçlü As'ı bile yener. İki kişiyle her elden sonra desteden çekersin; deste bitince ve dört kişide her zaman açılan takıma uymak zorundasın. As, Üçlü ve İkili dolu elleri kazan, son el için sağlam bir kart sakla ve 21 puana (kısa oyunda 11'e) ulaş. Kolay, Orta ya da Zor'u seç, ipucu için Bana öğret'e bas ya da bir arkadaşınla çevrimiçi masa aç.",
+      "howTo": [
+        "İtalyan destesi dört takımdan (altın, kupa, kılıç, sopa) oluşan 40 karttır: As, 2'den 7'ye sayılar, Vale, Atlı ve Papaz. Her oyuncuya 10 kart verilir; iki kişiyle kalan 20 kart deste olur.",
+        "Her turda bir kart oynarsın ve açılan takımın en yüksek kartı eli alır. Sıra şöyledir: 3, 2, As, Papaz, Atlı, Vale, 7, 6, 5, 4. Koz yoktur: başka takımdan bir kart asla eli almaz.",
+        "Eli alan kartları toplar, (iki kişiyle) desteden ilk o çeker ve bir sonraki eli açar. Deste durduğu sürece istediğin kartı oynayabilirsin; deste bitince ve dört kişide her zaman, elinde varsa açılan takıma uymak zorundasın.",
+        "Puanlar üçte birlerle sayılır: As = 1 puan; Üçlü, İkili, Papaz, Atlı ve Vale = ⅓ puan; son el = 1 puan. Her taraf dağıtım sonunda kesri atar, yani bir dağıtımda toplam 11 puan dağılır.",
+        "Dağıtımlar, bir taraf 21 puana (kısa oyunda 11'e) ulaşana kadar sürer. Dört kişi 2'ye 2 oynar: eşler karşılıklı oturur ve puanlarını birlikte toplar."
+      ],
+      "tips": [
+        "O takımın Üçlü'sü ve İkili'si hâlâ dışarıdayken As açma: ikisi de onu yener. As'ı, kalan en iyi kart olduğunda aç.",
+        "Son el için sağlam bir kart sakla: bütün bir puan eder.",
+        "Eşin eli alıyor mu? Ona puanlı bir kart (As, Üçlü, İkili ya da resimli) ekle, zaten senin olan bir ele de iyi kart harcama.",
+        "Eli alamayacaksan en zayıf kartını ver; Üçlü'leri, İkili'leri ve As'ları sonraya sakla.",
+        "Öğreniyor musun? Bana öğret'e bas: Hops en iyi kartı gösterir ve nedenini anlatır. Koçluk alarak oynanan oyunlar alıştırmadır, galibiyet sayılmaz."
+      ],
+      "faq": [
+        [
+          "Tressette nasıl oynanır?",
+          "Her oyuncunun elinde 40 kartlık İtalyan destesinden 10 kart olur. Her turda bir kart oynarsın ve açılan takımın en yüksek kartı eli alır (3, 2, As, Papaz, Atlı, Vale, 7, 6, 5, 4). As 1 puan, Üçlü, İkili ve resimliler ⅓ puan, son el 1 puan eder. 21 puana ilk ulaşan kazanır."
+        ],
+        [
+          "Tressette'te Üçlü gerçekten As'tan yüksek mi?",
+          "Evet. Sıra 3, 2, As, Papaz, Atlı, Vale, 7, 6, 5, 4'tür; yani en güçlü kart Üçlü'dür, As ise tam bir puan etmesine rağmen yalnızca üçüncüdür."
+        ],
+        [
+          "Tressette'te açılan takıma uymak zorunda mısın?",
+          "Evet, ama deste bittikten sonra. İki kişiyle destede kart olduğu sürece istediğin kartı oynayabilirsin; dört kişide deste yoktur, o yüzden ilk elden itibaren açılan takıma uymak zorundasın."
+        ],
+        [
+          "Tressette'te bir dağıtım kaç puan eder?",
+          "11: dört As (4), yirmi adet ⅓'lük kart (6⅔) ve son el (1) toplam 11⅔ eder ve her taraf kesrini atar. Oyun 21'e kadar oynanır, kısa oyun 11'e."
+        ],
+        [
+          "Tressette 4 kişiyle oynanır mı?",
+          "Evet: eşli, 2'ye 2 ve eşin karşında oturur. Her oyuncunun 10 kartı vardır, deste yoktur; bu yüzden her seferinde açılan takıma uymak zorundasın."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Briscola'yı Hops'a karşı ücretsiz çevrimiçi oyna: iki kişilik (ya da dört kişilik, 2'ye 2 eşli) İtalyan el kazanma oyunu. 40 kartlık İtalyan destesiyle her elde bir kart oynar, elleri açılan takımın en yüksek kartıyla ya da kozla alırsın; As'ları ve Üçlüleri toplarsın. 120 puanın 61'ine ulaşan kazanır. Kolay, Orta ya da Zor seviyesini seç, ipucu için Bana öğret'e bas ya da bir arkadaşınla çevrimiçi masa aç.",
       "howTo": [

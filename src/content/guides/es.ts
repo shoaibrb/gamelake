@@ -1594,6 +1594,45 @@ const es: GuideSet = {
         ]
       ]
     },
+    tressette: {
+      "intro": "Juega al Tressette gratis online contra Hops: el clásico italiano de bazas sin triunfos, para dos jugadores o cuatro por parejas (2 contra 2). Cada uno tiene 10 cartas de la baraja italiana de 40, gana la baza la carta más alta del palo de salida y el Tres vence incluso al As. Con dos jugadores robas del mazo después de cada baza; cuando se acaba, y siempre con cuatro, tienes que asistir al palo. Gana bazas llenas de Ases, Tres y Dos, guarda una carta ganadora segura para la última baza y llega a 21 puntos (u 11 en la partida corta). Elige Fácil, Medio o Difícil, pulsa Enséñame para una pista o abre una mesa online con un amigo.",
+      "howTo": [
+        "La baraja italiana tiene 40 cartas en cuatro palos (oros, copas, espadas y bastos): As, del 2 al 7, Sota, Caballo y Rey. Cada jugador recibe 10 cartas; con dos jugadores, las otras 20 forman el mazo.",
+        "Juegas una carta por turno y gana la baza la carta más alta del palo de salida. El orden es 3, 2, As, Rey, Caballo, Sota, 7, 6, 5, 4. No hay triunfos: una carta de otro palo nunca gana.",
+        "Quien gana la baza se lleva las cartas, roba primero del mazo (con dos jugadores) y sale en la siguiente baza. Mientras quede mazo puedes jugar cualquier carta; cuando se acaba, y siempre con cuatro jugadores, tienes que asistir al palo si puedes.",
+        "Los puntos se cuentan en tercios: As = 1 punto; 3, 2, Rey, Caballo y Sota = ⅓ cada uno; la última baza = 1 punto. Cada equipo descarta la fracción al terminar la mano, así que una mano reparte 11 puntos en total.",
+        "Se juegan manos hasta que un equipo llega a 21 puntos (11 en la partida corta). Con cuatro jugadores se juega 2 contra 2: las parejas se sientan enfrente y suman sus puntos."
+      ],
+      "tips": [
+        "No salgas con un As mientras el 3 y el 2 de ese palo sigan en juego: te lo ganarán. Sal con él cuando sea la mejor carta que queda.",
+        "Guarda una carta ganadora segura para la última baza: vale un punto entero.",
+        "¿Tu pareja va ganando la baza? Échale una carta con puntos (un As, un 3, un 2 o una figura) y no gastes una buena carta en una baza que ya es tuya.",
+        "Cuando no puedas ganar una baza, suelta tu carta más floja y guarda los Tres, los Dos y los Ases para más tarde.",
+        "¿Estás aprendiendo? Pulsa Enséñame: Hops te muestra la mejor carta y te explica por qué. Las partidas con ayuda son práctica y no cuentan como victorias."
+      ],
+      "faq": [
+        [
+          "¿Cómo se juega al Tressette?",
+          "Cada jugador tiene 10 cartas de la baraja italiana de 40. Juegas una carta por turno y gana la baza la carta más alta del palo de salida (3, 2, As, Rey, Caballo, Sota, 7, 6, 5, 4). Los Ases valen 1 punto, los Tres, los Dos y las figuras ⅓ cada uno, y la última baza 1 punto. Gana quien llegue primero a 21."
+        ],
+        [
+          "¿El Tres es de verdad más alto que el As en el Tressette?",
+          "Sí. El orden es 3, 2, As, Rey, Caballo, Sota, 7, 6, 5, 4, así que el Tres es la carta más fuerte y el As solo es la tercera, aunque sea la que vale un punto entero."
+        ],
+        [
+          "¿Hay que asistir al palo en el Tressette?",
+          "Sí, cuando se acaba el mazo. Con dos jugadores puedes jugar cualquier carta mientras queden cartas en el mazo; con cuatro jugadores no hay mazo, así que tienes que asistir al palo desde la primera baza."
+        ],
+        [
+          "¿Cuántos puntos vale una mano de Tressette?",
+          "11: los cuatro Ases (4), veinte cartas de ⅓ (6⅔) y la última baza (1) suman 11⅔, y cada bando descarta su fracción. La partida llega a 21, o a 11 en la partida corta."
+        ],
+        [
+          "¿Se puede jugar al Tressette entre 4 jugadores?",
+          "Sí: 2 contra 2 por parejas, con tu pareja sentada enfrente. Cada jugador tiene 10 cartas y no hay mazo, así que tienes que asistir al palo siempre."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Juega gratis a la Briscola online contra Hops: la Briscola italiana, muy parecida a la brisca española, un juego de bazas para dos jugadores o para cuatro por parejas (2 contra 2). Juegas una carta por turno con la baraja italiana de 40 cartas, ganas bazas con la carta más alta del palo de salida o con un triunfo y te quedas con los Ases y los Tres. Con 61 de los 120 puntos ganas. Elige Fácil, Medio o Difícil, pulsa Enséñame para recibir una pista o abre una mesa online con un amigo.",
       "howTo": [

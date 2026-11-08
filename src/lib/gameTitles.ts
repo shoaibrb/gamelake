@@ -1280,6 +1280,40 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Graj w Machiavelli online za darmo: przestawiaj wszystkie zestawy i sekwencje na stole, dokładaj karty i pozbądź się ich pierwszy.",
     },
   },
+  tressette: {
+    en: {
+      title: "Tressette Online: Free Italian Card Game",
+      description: "Play Tressette free online: no trumps, the Three beats the Ace, follow suit and win the last trick. 2 players or 2v2 partners, Easy to Hard, online tables.",
+    },
+    es: {
+      title: "Tressette online gratis: cartas italiano",
+      description: "Juega gratis al Tressette online: sin triunfos, el Tres vence al As, hay que servir al palo y la última baza vale un punto. 1 contra 1 o parejas.",
+    },
+    pt: {
+      title: "Tressette online grátis: jogo de cartas",
+      description: "Jogue Tressette grátis online: sem trunfos, o Três vence o Ás, é preciso seguir o naipe e a última vaza vale um ponto. 1 contra 1 ou em duplas.",
+    },
+    tr: {
+      title: "Tressette online: ücretsiz İtalyan kart oyunu",
+      description: "Tressette'i ücretsiz oyna: kozsuz, Üçlü Ası yener, renge uymak zorundasın, son el bir puan. Tek kişilik ya da ikili takım, kolaydan zora, online masalar.",
+    },
+    fr: {
+      title: "Tressette en ligne : jouer gratuitement",
+      description: "Jouez gratuitement au Tressette en ligne : sans atout, le Trois bat l'As, il faut fournir la couleur et le dernier pli vaut un point. À 2 ou en équipes.",
+    },
+    de: {
+      title: "Tressette online: kostenlos spielen",
+      description: "Tressette kostenlos online spielen: ohne Trumpf, die Drei schlägt das Ass, Farbe bedienen und der letzte Stich zählt einen Punkt. Zu zweit oder im Team.",
+    },
+    it: {
+      title: "Tressette online: gioca gratis a tressette",
+      description: "Gioca gratis a tressette online: senza briscola, il Tre batte l'Asso, rispondi al seme e l'ultima presa vale un punto. In 2 o a coppie, tavoli online.",
+    },
+    pl: {
+      title: "Tressette online: graj za darmo",
+      description: "Graj w Tressette online za darmo: bez atutu, Trójka bije Asa, trzeba dokładać do koloru, ostatnia lewa to punkt. Solo lub w parach, stoły online.",
+    },
+  },
 };
 
 export function gameSeoFor(id: string, locale: Locale) {

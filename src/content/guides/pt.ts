@@ -1593,6 +1593,45 @@ const pt: GuideSet = {
         ]
       ]
     },
+    tressette: {
+      "intro": "Jogue Tressette grátis online contra o Hops: o clássico italiano de vazas sem trunfo, para dois jogadores ou quatro em duplas (2 contra 2). Cada um segura 10 cartas do baralho italiano de 40 cartas, a carta mais alta do naipe puxado ganha a vaza e o Três vence até o Ás. Com dois jogadores você compra do monte depois de cada vaza; quando ele acaba, e sempre com quatro, é obrigatório seguir o naipe. Ganhe vazas cheias de Ases, Três e Dois, guarde uma vaza garantida para a última e chegue a 21 pontos (ou 11 na partida curta). Escolha Fácil, Médio ou Difícil, aperte Me ensina para ganhar uma dica ou abra uma mesa online com um amigo.",
+      "howTo": [
+        "O baralho italiano tem 40 cartas em quatro naipes (ouros, copas, espadas, paus): Ás, 2 a 7, Valete, Cavalo e Rei. Cada jogador recebe 10 cartas; com dois jogadores, as outras 20 formam o monte.",
+        "Você joga uma carta por rodada e a carta mais alta do naipe puxado ganha a vaza. A ordem é Três, Dois, Ás, Rei, Cavalo, Valete, 7, 6, 5, 4. Não há trunfo: uma carta de outro naipe nunca ganha.",
+        "Quem ganha a vaza leva as cartas, compra primeiro do monte (com dois jogadores) e abre a próxima vaza. Enquanto houver monte você pode jogar qualquer carta; depois que ele acaba, e sempre com quatro jogadores, é obrigatório seguir o naipe se puder.",
+        "Os pontos são contados em terços: Ás = 1 ponto; Três, Dois, Rei, Cavalo e Valete = ⅓ cada; a última vaza = 1 ponto. Cada lado descarta a fração no fim da distribuição, então cada distribuição vale 11 pontos no total.",
+        "As distribuições continuam até um lado chegar a 21 pontos (11 na partida curta). Com quatro jogadores, joga-se 2 contra 2: os parceiros sentam frente a frente e somam seus pontos."
+      ],
+      "tips": [
+        "Não abra com um Ás enquanto o Três e o Dois do naipe ainda estiverem em jogo: eles vão vencê-lo. Abra com ele quando for a melhor carta que sobrou.",
+        "Guarde uma vaza certa para a última: ela vale um ponto inteiro.",
+        "Seu parceiro está ganhando a vaza? Some a ela uma carta com pontos (um Ás, Três, Dois ou uma figura) e não gaste uma carta boa numa vaza que já é sua.",
+        "Quando não der para ganhar a vaza, entregue sua carta mais fraca e guarde os Três, os Dois e os Ases para depois.",
+        "Está aprendendo? Aperte Me ensina: o Hops mostra a melhor carta e explica por quê. Partidas com ajuda são treino e não contam como vitória."
+      ],
+      "faq": [
+        [
+          "Como se joga Tressette?",
+          "Cada jogador segura 10 cartas do baralho italiano de 40 cartas. Você joga uma carta por rodada e a mais alta do naipe puxado ganha a vaza (Três, Dois, Ás, Rei, Cavalo, Valete, 7, 6, 5, 4). Os Ases valem 1 ponto, os Três, Dois e figuras ⅓ cada, a última vaza 1 ponto. Quem chegar primeiro a 21 vence."
+        ],
+        [
+          "O Três é mesmo mais alto que o Ás na Tressette?",
+          "Sim. A ordem é Três, Dois, Ás, Rei, Cavalo, Valete, 7, 6, 5, 4, então o Três é a carta mais forte e o Ás é só o terceiro, embora seja ele que vale um ponto inteiro."
+        ],
+        [
+          "É obrigatório seguir o naipe na Tressette?",
+          "Sim, depois que o monte acaba. Com dois jogadores você pode jogar qualquer carta enquanto houver cartas no monte; com quatro jogadores não há monte, então é obrigatório seguir o naipe desde a primeira vaza."
+        ],
+        [
+          "Quantos pontos vale uma distribuição de Tressette?",
+          "11: os quatro Ases (4), vinte cartas de ⅓ (6⅔) e a última vaza (1) somam 11⅔, e cada lado descarta a sua fração. A partida vai até 21, ou 11 na partida curta."
+        ],
+        [
+          "Dá para jogar Tressette com 4 jogadores?",
+          "Dá: 2 contra 2 em duplas, com você sentado de frente para o seu parceiro. Cada jogador tem 10 cartas e não há monte, então é preciso seguir o naipe sempre."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Jogue Briscola grátis online contra o Hops: o jogo de vazas italiano para dois jogadores, ou quatro em duplas (2 contra 2). Você joga uma carta por rodada com o baralho italiano de 40 cartas, ganha vazas com a carta mais alta do naipe puxado ou com um trunfo e junta os Ases e os Ternos. Chegue a 61 dos 120 pontos para vencer. Escolha Fácil, Médio ou Difícil, aperte Me ensina para ganhar uma dica ou abra uma mesa online com um amigo.",
       "howTo": [
