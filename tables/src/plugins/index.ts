@@ -48,6 +48,7 @@ import { cribbage } from "./cribbage";
 import { thisorthat } from "./thisorthat";
 import { memory } from "./memory";
 import { pinochle } from "./pinochle";
+import { burraco } from "./burraco";
 import { shutthebox } from "./shutthebox";
 
 export const PLUGINS: Record<TableGame, Plugin> = {
@@ -98,5 +99,6 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   ...couplePlugins,
   memory,
   pinochle,
+  burraco,
   shutthebox,
 };

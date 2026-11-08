@@ -17,6 +17,17 @@ export type BurracoStrings = {
   quick: string;
   full: string;
   setupTitle: string;
+  players2: string;
+  players4: string;
+  partnersBody: string;
+  /** Seats 0–3: you, Pip (right), Hops (your partner), Shelly (left). */
+  names: [string, string, string, string];
+  ourMelds: string;
+  theirMelds: string;
+  teamPoz: (name: string) => string;
+  waitingFor: (n: number) => string;
+  we: string;
+  they: string;
   setupBody: string;
   resume: string;
   yourDraw: string;
@@ -73,6 +84,8 @@ export const burracoStrings: Record<Locale, BurracoStrings> = {
     sort: "Sort", meldBtn: "Lay down", addBtn: "Add to meld", discardBtn: "Discard", takeBtn: "Take pile", drawBtn: "Draw",
     quick: "Quick game (1005)", full: "Full game (2005)",
     setupTitle: "Burraco against Hops", setupBody: "Pick a length and deal in!",
+    players2: "You vs Hops", players4: "Partners (2 vs 2)", partnersBody: "You and Hops play together against Shelly and Pip. Your team shares its melds and its pozzetto.",
+    names: ["You", "Pip", "Hops", "Shelly"], ourMelds: "Your team's melds", theirMelds: "Their melds", teamPoz: (n) => `${n} takes the team's pozzetto.`, we: "We", they: "They", waitingFor: (n) => `Waiting for ${n} more…`,
     resume: "Welcome back. Your game is where you left it.",
     yourDraw: "Your turn: draw or take the pile", yourPlay: "Meld, then discard", hopsTurn: "Hops is playing…",
     wild: "Wild", clean: "clean", dirty: "dirty", cleanFlag: "Clean burraco +200", dirtyFlag: "Dirty burraco +100",
@@ -105,6 +118,8 @@ export const burracoStrings: Record<Locale, BurracoStrings> = {
     sort: "Ordenar", meldBtn: "Bajar", addBtn: "Añadir", discardBtn: "Descartar", takeBtn: "Coger pila", drawBtn: "Robar",
     quick: "Partida rápida (1005)", full: "Partida completa (2005)",
     setupTitle: "Burraco contra Hops", setupBody: "¡Elige la duración y a repartir!",
+    players2: "Tú contra Hops", players4: "Parejas (2 contra 2)", partnersBody: "Tú y Hops jugáis juntos contra Shelly y Pip. Vuestro equipo comparte combinaciones y pozzetto.",
+    names: ["Tú", "Pip", "Hops", "Shelly"], ourMelds: "Combinaciones de tu equipo", theirMelds: "Sus combinaciones", teamPoz: (n) => `${n} coge el pozzetto del equipo.`, we: "Nosotros", they: "Ellos", waitingFor: (n) => `Esperando a ${n} más…`,
     resume: "Bienvenido de nuevo. Tu partida sigue donde la dejaste.",
     yourDraw: "Tu turno: roba o coge la pila", yourPlay: "Baja combinaciones y descarta", hopsTurn: "Hops está jugando…",
     wild: "Comodín", clean: "limpio", dirty: "sucio", cleanFlag: "Burraco limpio +200", dirtyFlag: "Burraco sucio +100",
@@ -137,6 +152,8 @@ export const burracoStrings: Record<Locale, BurracoStrings> = {
     sort: "Ordenar", meldBtn: "Baixar", addBtn: "Juntar", discardBtn: "Descartar", takeBtn: "Pegar pilha", drawBtn: "Comprar",
     quick: "Partida rápida (1005)", full: "Partida completa (2005)",
     setupTitle: "Burraco contra o Hops", setupBody: "Escolha a duração e vamos dar as cartas!",
+    players2: "Você contra o Hops", players4: "Duplas (2 contra 2)", partnersBody: "Você e o Hops jogam juntos contra a Shelly e o Pip. A dupla divide os jogos e o pozzetto.",
+    names: ["Você", "Pip", "Hops", "Shelly"], ourMelds: "Jogos da sua dupla", theirMelds: "Jogos deles", teamPoz: (n) => `${n} pega o pozzetto da dupla.`, we: "Nós", they: "Eles", waitingFor: (n) => `Esperando mais ${n}…`,
     resume: "Bem-vindo de volta. Seu jogo está onde você parou.",
     yourDraw: "Sua vez: compre ou pegue a pilha", yourPlay: "Baixe jogos e descarte", hopsTurn: "Hops está jogando…",
     wild: "Coringa", clean: "limpo", dirty: "sujo", cleanFlag: "Buraco limpo +200", dirtyFlag: "Buraco sujo +100",
@@ -169,6 +186,8 @@ export const burracoStrings: Record<Locale, BurracoStrings> = {
     sort: "Sırala", meldBtn: "Aç", addBtn: "Ekle", discardBtn: "At", takeBtn: "Yığını al", drawBtn: "Çek",
     quick: "Hızlı oyun (1005)", full: "Tam oyun (2005)",
     setupTitle: "Hops'a karşı Burraco", setupBody: "Süreyi seç, kartlar dağıtılsın!",
+    players2: "Hops'a karşı", players4: "Eşli (2'ye 2)", partnersBody: "Sen ve Hops birlikte Shelly ve Pip'e karşı oynarsınız. Takımınız açılan perleri ve pozzetto'yu paylaşır.",
+    names: ["Sen", "Pip", "Hops", "Shelly"], ourMelds: "Takımının perleri", theirMelds: "Onların perleri", teamPoz: (n) => `${n} takımın pozzetto'sunu alıyor.`, we: "Biz", they: "Onlar", waitingFor: (n) => `${n} kişi daha bekleniyor…`,
     resume: "Tekrar hoş geldin. Oyunun kaldığın yerde.",
     yourDraw: "Sıra sende: çek ya da yığını al", yourPlay: "Seri aç, sonra at", hopsTurn: "Hops oynuyor…",
     wild: "Joker", clean: "temiz", dirty: "kirli", cleanFlag: "Temiz burraco +200", dirtyFlag: "Kirli burraco +100",
@@ -201,6 +220,8 @@ export const burracoStrings: Record<Locale, BurracoStrings> = {
     sort: "Trier", meldBtn: "Poser", addBtn: "Ajouter", discardBtn: "Défausser", takeBtn: "Prendre la pile", drawBtn: "Piocher",
     quick: "Partie rapide (1005)", full: "Partie complète (2005)",
     setupTitle: "Burraco contre Hops", setupBody: "Choisis la durée et on distribue !",
+    players2: "Toi contre Hops", players4: "Par équipes (2 contre 2)", partnersBody: "Toi et Hops jouez ensemble contre Shelly et Pip. Votre équipe partage ses combinaisons et son pozzetto.",
+    names: ["Toi", "Pip", "Hops", "Shelly"], ourMelds: "Combinaisons de ton équipe", theirMelds: "Leurs combinaisons", teamPoz: (n) => `${n} prend le pozzetto de l'équipe.`, we: "Nous", they: "Eux", waitingFor: (n) => `Encore ${n} à attendre…`,
     resume: "Content de te revoir. Ta partie est là où tu l'as laissée.",
     yourDraw: "À toi : pioche ou prends la pile", yourPlay: "Pose des combinaisons puis défausse", hopsTurn: "Hops joue…",
     wild: "Joker", clean: "propre", dirty: "sale", cleanFlag: "Burraco propre +200", dirtyFlag: "Burraco sale +100",
@@ -233,6 +254,8 @@ export const burracoStrings: Record<Locale, BurracoStrings> = {
     sort: "Sortieren", meldBtn: "Auslegen", addBtn: "Anlegen", discardBtn: "Abwerfen", takeBtn: "Stapel nehmen", drawBtn: "Ziehen",
     quick: "Kurzes Spiel (1005)", full: "Volles Spiel (2005)",
     setupTitle: "Burraco gegen Hops", setupBody: "Wähle die Länge und los geht's!",
+    players2: "Du gegen Hops", players4: "Als Paar (2 gegen 2)", partnersBody: "Du und Hops spielt zusammen gegen Shelly und Pip. Euer Team teilt Reihen und Pozzetto.",
+    names: ["Du", "Pip", "Hops", "Shelly"], ourMelds: "Reihen deines Teams", theirMelds: "Ihre Reihen", teamPoz: (n) => `${n} nimmt das Pozzetto des Teams.`, we: "Wir", they: "Sie", waitingFor: (n) => `Warte auf ${n} weitere…`,
     resume: "Willkommen zurück. Dein Spiel steht, wo du es verlassen hast.",
     yourDraw: "Du bist dran: ziehen oder Stapel nehmen", yourPlay: "Auslegen, dann abwerfen", hopsTurn: "Hops spielt…",
     wild: "Joker", clean: "sauber", dirty: "unsauber", cleanFlag: "Sauberer Burraco +200", dirtyFlag: "Unsauberer Burraco +100",
@@ -265,6 +288,8 @@ export const burracoStrings: Record<Locale, BurracoStrings> = {
     sort: "Sortuj", meldBtn: "Wyłóż", addBtn: "Dołóż", discardBtn: "Odrzuć", takeBtn: "Weź stos", drawBtn: "Dobierz",
     quick: "Szybka gra (1005)", full: "Pełna gra (2005)",
     setupTitle: "Burraco z Hopsem", setupBody: "Wybierz długość i rozdajemy!",
+    players2: "Ty przeciw Hopsowi", players4: "W parach (2 na 2)", partnersBody: "Ty i Hops gracie razem przeciwko Shelly i Pipowi. Wasza drużyna dzieli układy i pozzetto.",
+    names: ["Ty", "Pip", "Hops", "Shelly"], ourMelds: "Układy twojej drużyny", theirMelds: "Ich układy", teamPoz: (n) => `${n} bierze pozzetto drużyny.`, we: "My", they: "Oni", waitingFor: (n) => `Czekamy jeszcze na: ${n}…`,
     resume: "Witaj z powrotem. Twoja gra czeka tam, gdzie ją zostawiłeś.",
     yourDraw: "Twój ruch: dobierz albo weź stos", yourPlay: "Wyłóż układy, potem odrzuć", hopsTurn: "Hops gra…",
     wild: "Dzika", clean: "czysty", dirty: "brudny", cleanFlag: "Czysty burraco +200", dirtyFlag: "Brudny burraco +100",
@@ -297,6 +322,8 @@ export const burracoStrings: Record<Locale, BurracoStrings> = {
     sort: "Ordina", meldBtn: "Cala", addBtn: "Attacca", discardBtn: "Scarta", takeBtn: "Prendi gli scarti", drawBtn: "Pesca",
     quick: "Partita veloce (1005)", full: "Partita completa (2005)",
     setupTitle: "Burraco contro Hops", setupBody: "Scegli la durata e si distribuisce!",
+    players2: "Tu contro Hops", players4: "A coppie (2 contro 2)", partnersBody: "Tu e Hops giocate insieme contro Shelly e Pip. La vostra coppia condivide le combinazioni e il pozzetto.",
+    names: ["Tu", "Pip", "Hops", "Shelly"], ourMelds: "Le combinazioni della coppia", theirMelds: "Le loro combinazioni", teamPoz: (n) => `${n} prende il pozzetto della coppia.`, we: "Noi", they: "Loro", waitingFor: (n) => `In attesa di altri ${n}…`,
     resume: "Bentornato. La tua partita è dove l'avevi lasciata.",
     yourDraw: "Tocca a te: pesca o prendi gli scarti", yourPlay: "Cala le combinazioni, poi scarta", hopsTurn: "Hops sta giocando…",
     wild: "Jolly", clean: "pulito", dirty: "sporco", cleanFlag: "Burraco pulito +200", dirtyFlag: "Burraco sporco +100",
