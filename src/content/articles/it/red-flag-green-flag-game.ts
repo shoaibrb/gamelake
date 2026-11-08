@@ -155,7 +155,7 @@ const article: TranslatedArticle = {
             "Alla fine guardate quanto eravate in sintonia e parlate della carta che merita una chiacchierata. Tocca **Gioca ancora** (o **Continua a scoprire**) per un nuovo set.",
           ],
         },
-        { type: "p", text: "Funziona allo stesso modo anche con fusi orari diversi, quindi possono giocare anche le coppie a distanza. Per altre idee, guarda [meglio questo o quello per coppie](/guides/this-or-that-questions-for-couples/), la nostra guida ai [giochi di carte in coppia](/it/guide/giochi-di-carte-in-coppia/) e l'elenco completo dei [giochi per coppie](/it/giochi-per-coppie/)." },
+        { type: "p", text: "Funziona allo stesso modo anche con fusi orari diversi, quindi possono giocare anche le coppie a distanza. Per altre idee, guarda [meglio questo o quello per coppie](/it/guide/meglio-questo-o-quello-coppie/), la nostra guida ai [giochi di carte in coppia](/it/guide/giochi-di-carte-in-coppia/) e l'elenco completo dei [giochi per coppie](/it/giochi-per-coppie/)." },
       ],
     },
   ],

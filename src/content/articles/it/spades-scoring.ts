@@ -143,7 +143,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Vuoi mettere in pratica il punteggio? La nostra [guida a dichiarazioni e strategia di Spades](/guides/spades-strategy/) spiega come contare le prese, evitare le bag e mandare sotto gli avversari.",
+          text: "Vuoi mettere in pratica il punteggio? La nostra [guida a dichiarazioni e strategia di Spades](/it/guide/strategia-picche/) spiega come contare le prese, evitare le bag e mandare sotto gli avversari.",
         },
       ],
     },

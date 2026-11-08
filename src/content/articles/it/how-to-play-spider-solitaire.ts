@@ -202,7 +202,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Su GameLake, tocca una carta per mandarla nel posto migliore (prima una carta dello stesso seme), oppure trascinala. Con **Insegnami**, Hops ti evidenzia una buona mossa e ti spiega perché, per esempio perché gira una carta nascosta o svuota una colonna. Quando conosci le regole, leggi la [strategia del Solitario Spider](/guides/spider-solitaire-strategy/) per vincere più partite.",
+          text: "Su GameLake, tocca una carta per mandarla nel posto migliore (prima una carta dello stesso seme), oppure trascinala. Con **Insegnami**, Hops ti evidenzia una buona mossa e ti spiega perché, per esempio perché gira una carta nascosta o svuota una colonna. Quando conosci le regole, leggi la [strategia del Solitario Spider](/it/guide/strategia-solitario-spider/) per vincere più partite.",
         },
       ],
     },

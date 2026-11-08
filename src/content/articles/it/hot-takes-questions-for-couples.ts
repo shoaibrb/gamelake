@@ -173,7 +173,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Funziona sullo stesso divano e anche tra fusi orari diversi. Per altre idee, dai un'occhiata alla guida sulle [domande Meglio questo o quello per coppie](/guides/this-or-that-questions-for-couples/), alla lista dei [giochi di carte per coppie](/it/guide/giochi-di-carte-in-coppia/) o a tutti i [giochi per coppie](/it/giochi-per-coppie/)."
+          "text": "Funziona sullo stesso divano e anche tra fusi orari diversi. Per altre idee, dai un'occhiata alla guida sulle [domande Meglio questo o quello per coppie](/it/guide/meglio-questo-o-quello-coppie/), alla lista dei [giochi di carte per coppie](/it/guide/giochi-di-carte-in-coppia/) o a tutti i [giochi per coppie](/it/giochi-per-coppie/)."
         }
       ]
     },

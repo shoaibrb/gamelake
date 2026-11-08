@@ -207,7 +207,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Vuoi altro? Prova le nostre [domande Meglio questo o quello per coppie](/guides/this-or-that-questions-for-couples/), scopri i [giochi di carte per coppie](/it/guide/giochi-di-carte-in-coppia/) o guarda tutti i [giochi per coppie](/it/giochi-per-coppie/)."
+          text: "Vuoi altro? Prova le nostre [domande Meglio questo o quello per coppie](/it/guide/meglio-questo-o-quello-coppie/), scopri i [giochi di carte per coppie](/it/guide/giochi-di-carte-in-coppia/) o guarda tutti i [giochi per coppie](/it/giochi-per-coppie/)."
         }
       ]
     },

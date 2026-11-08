@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Il [gioco Yatzy di GameLake](/it/giochi/yatzy/) ha entrambe le schede: scegli Classico o Scandinavo prima di iniziare. Le caselle libere mostrano sempre quanto varrebbero i tuoi dadi, così non devi fare i conti. Vuoi migliorare? Leggi la nostra [strategia per lo Yatzy](/guides/yatzy-strategy/).",
+          text: "Il [gioco Yatzy di GameLake](/it/giochi/yatzy/) ha entrambe le schede: scegli Classico o Scandinavo prima di iniziare. Le caselle libere mostrano sempre quanto varrebbero i tuoi dadi, così non devi fare i conti. Vuoi migliorare? Leggi la nostra [strategia per lo Yatzy](/it/guide/strategia-yatzy/).",
         },
       ],
     },

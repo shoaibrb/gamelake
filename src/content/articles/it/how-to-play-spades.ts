@@ -75,7 +75,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Trovi un approfondimento su come contare una mano, e su quando dichiarare Nil, nella nostra [guida alla strategia e alle dichiarazioni di Spades](/guides/spades-strategy/).",
+          text: "Trovi un approfondimento su come contare una mano, e su quando dichiarare Nil, nella nostra [guida alla strategia e alle dichiarazioni di Spades](/it/guide/strategia-picche/).",
         },
       ],
     },

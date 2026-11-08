@@ -164,7 +164,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Per le tattiche, leggi la [guida alla strategia del Solitario TriPeaks](/guides/tripeaks-solitaire-strategy/). Il [Solitario Golf](/it/guide/regole-solitario-golf/) usa la stessa regola di una carta su o giù in un giro da nove buche, e il [Solitario Spider](/it/guide/regole-solitario-spider/) e il [Solitario Piramide](/it/guide/regole-solitario-piramide/) sono ottimi passi successivi. Oppure [gioca subito a Solitario TriPeaks](/it/giochi/solitario-tripeaks/).",
+          text: "Per le tattiche, leggi la [guida alla strategia del Solitario TriPeaks](/it/guide/strategia-solitario-tripeaks/). Il [Solitario Golf](/it/guide/regole-solitario-golf/) usa la stessa regola di una carta su o giù in un giro da nove buche, e il [Solitario Spider](/it/guide/regole-solitario-spider/) e il [Solitario Piramide](/it/guide/regole-solitario-piramide/) sono ottimi passi successivi. Oppure [gioca subito a Solitario TriPeaks](/it/giochi/solitario-tripeaks/).",
         },
       ],
     },

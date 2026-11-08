@@ -137,7 +137,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Tieni alta la sfida.** Un puzzle che finisci col pilota automatico non ti mette alla prova. Quando il livello Facile ti sembra veloce, passa al successivo.",
-            "**Impara tecniche nuove** invece di ripetere sempre la stessa. Su GameLake, il livello Facile richiede i singoli, il Medio le coppie e il Difficile le tecniche riquadro-riga; [Bloccato in un Sudoku?](/guides/sudoku-when-stuck/) le spiega.",
+            "**Impara tecniche nuove** invece di ripetere sempre la stessa. Su GameLake, il livello Facile richiede i singoli, il Medio le coppie e il Difficile le tecniche riquadro-riga; [Bloccato in un Sudoku?](/it/guide/trucchi-sudoku/) le spiega.",
             "**Usa i suggerimenti per imparare, non per finire.** **Insegnami** di GameLake cerchia i numeri da guardare e spiega il passaggio con parole semplici, così impari il ragionamento.",
             "**Cambia ogni tanto.** La varietà porta nuovi modi di pensare: prova i [Nonogrammi](/it/guide/come-risolvere-i-nonogrammi/), Campo minato o un cruciverba insieme al Sudoku.",
             "**Fanne un'abitudine piacevole.** Un breve puzzle al giorno è facile da mantenere. Il Sudoku giornaliero è uguale per tutti i giocatori e ti fa costruire una serie.",

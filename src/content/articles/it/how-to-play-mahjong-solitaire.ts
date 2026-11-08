@@ -187,7 +187,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Vuoi svuotare i tavoli più in fretta e senza rimescolare? Leggi la [strategia per il Mahjong Solitario](/it/guide/strategia-mahjong-solitario/). Ti piacciono i rompicapo di abbinamento? I [trucchi per Water Sort](/guides/water-sort-puzzle-tips/) e [come vincere a Campo minato](/it/guide/come-vincere-a-campo-minato/) sono le tappe giuste per continuare.",
+          text: "Vuoi svuotare i tavoli più in fretta e senza rimescolare? Leggi la [strategia per il Mahjong Solitario](/it/guide/strategia-mahjong-solitario/). Ti piacciono i rompicapo di abbinamento? I [trucchi per Water Sort](/it/guide/trucchi-water-sort-puzzle/) e [come vincere a Campo minato](/it/guide/come-vincere-a-campo-minato/) sono le tappe giuste per continuare.",
         },
       ],
     },

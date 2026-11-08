@@ -165,7 +165,7 @@ const article: TranslatedArticle = {
             "**Controlla le linee quasi piene.** Per ogni riga, colonna o riquadro con due o tre vuoti, elenca cosa manca (tecnica 3).",
             "**Controlla le singole caselle** nelle zone affollate (tecnica 2).",
             "**Ripeti.** Ogni numero che inserisci dà nuove informazioni, quindi fai un altro giro.",
-            "**Quando non resta più niente,** segna i candidati a matita e cerca le coppie. Da lì riparte la guida su [cosa fare quando sei bloccato](/guides/sudoku-when-stuck/).",
+            "**Quando non resta più niente,** segna i candidati a matita e cerca le coppie. Da lì riparte la guida su [cosa fare quando sei bloccato](/it/guide/trucchi-sudoku/).",
           ],
         },
       ],

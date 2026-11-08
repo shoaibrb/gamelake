@@ -202,7 +202,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Funziona su telefono e computer, quindi va benissimo anche per le coppie a distanza: mettete la chiamata in vivavoce e puntate il dito verso lo schermo. Vuoi altre idee? Prova le nostre [domande «meglio questo o quello?» per coppie](/guides/this-or-that-questions-for-couples/), la guida ai [giochi di carte per coppie](/it/guide/giochi-di-carte-in-coppia/) o l'elenco completo dei [giochi per coppie](/it/giochi-per-coppie/)."
+          "text": "Funziona su telefono e computer, quindi va benissimo anche per le coppie a distanza: mettete la chiamata in vivavoce e puntate il dito verso lo schermo. Vuoi altre idee? Prova le nostre [domande «meglio questo o quello?» per coppie](/it/guide/meglio-questo-o-quello-coppie/), la guida ai [giochi di carte per coppie](/it/guide/giochi-di-carte-in-coppia/) o l'elenco completo dei [giochi per coppie](/it/giochi-per-coppie/)."
         }
       ]
     },

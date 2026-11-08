@@ -183,7 +183,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Va bene anche per le coppie a distanza e per gli appuntamenti in videochiamata. Se vuoi altre idee per passare delle serate insieme, dai un'occhiata alla nostra guida ai [giochi di carte in coppia](/it/guide/giochi-di-carte-in-coppia/), alle [domande Meglio questo o quello per coppie](/guides/this-or-that-questions-for-couples/) e alla lista completa dei [giochi per coppie](/it/giochi-per-coppie/)."
+          "text": "Va bene anche per le coppie a distanza e per gli appuntamenti in videochiamata. Se vuoi altre idee per passare delle serate insieme, dai un'occhiata alla nostra guida ai [giochi di carte in coppia](/it/guide/giochi-di-carte-in-coppia/), alle [domande Meglio questo o quello per coppie](/it/guide/meglio-questo-o-quello-coppie/) e alla lista completa dei [giochi per coppie](/it/giochi-per-coppie/)."
         }
       ]
     }

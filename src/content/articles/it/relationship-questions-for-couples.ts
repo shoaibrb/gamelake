@@ -329,7 +329,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "[Domande profonde per coppie](/it/giochi/domande-profonde-per-coppie/) ha 100 domande in quattro mazzi e nessun punteggio: ti accompagna solo da una carta all'altra. Se ti piacciono anche i giochi a indovinare, prova le nostre [domande Meglio questo o quello? per coppie](/guides/this-or-that-questions-for-couples/), [quanto conosci il tuo partner](/it/guide/quanto-conosci-il-tuo-partner/) o l'elenco completo dei [giochi per coppie](/it/giochi-per-coppie/)."
+          "text": "[Domande profonde per coppie](/it/giochi/domande-profonde-per-coppie/) ha 100 domande in quattro mazzi e nessun punteggio: ti accompagna solo da una carta all'altra. Se ti piacciono anche i giochi a indovinare, prova le nostre [domande Meglio questo o quello? per coppie](/it/guide/meglio-questo-o-quello-coppie/), [quanto conosci il tuo partner](/it/guide/quanto-conosci-il-tuo-partner/) o l'elenco completo dei [giochi per coppie](/it/giochi-per-coppie/)."
         }
       ]
     },

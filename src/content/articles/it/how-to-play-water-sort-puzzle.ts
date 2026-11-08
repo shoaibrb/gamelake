@@ -198,7 +198,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Vuoi andare oltre? [Trucchi per Water Sort](/guides/water-sort-puzzle-tips/) spiega come proteggere le provette vuote, pianificare qualche travaso in anticipo e uscire dai momenti difficili.",
+          text: "Vuoi andare oltre? [Trucchi per Water Sort](/it/guide/trucchi-water-sort-puzzle/) spiega come proteggere le provette vuote, pianificare qualche travaso in anticipo e uscire dai momenti difficili.",
         },
       ],
     },

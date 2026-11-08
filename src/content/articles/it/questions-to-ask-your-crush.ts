@@ -278,7 +278,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Proponilo con leggerezza e solo se sembra averne voglia: una frase come \"Ti va di provare un gioco di domande veloce?\" funziona bene. Se ti piace il formato a indovinare, [Cosa preferisci per coppie](/it/giochi/preferiresti-per-coppie/) e [Opinioni per coppie](/it/giochi/opinioni-scomode-per-coppie/) vi fanno scegliere e indovinare la risposta dell'altro, mentre [Domande maliziose per coppie](/it/giochi/domande-maliziose-per-coppie/) ha le carte con un po' di malizia. Altre idee: le nostre [domande per il primo appuntamento](/it/guide/domande-per-primo-appuntamento/), le [domande meglio questo o quello](/guides/this-or-that-questions-for-couples/) o l'elenco completo dei [giochi per coppie](/it/giochi-per-coppie/)."
+          "text": "Proponilo con leggerezza e solo se sembra averne voglia: una frase come \"Ti va di provare un gioco di domande veloce?\" funziona bene. Se ti piace il formato a indovinare, [Cosa preferisci per coppie](/it/giochi/preferiresti-per-coppie/) e [Opinioni per coppie](/it/giochi/opinioni-scomode-per-coppie/) vi fanno scegliere e indovinare la risposta dell'altro, mentre [Domande maliziose per coppie](/it/giochi/domande-maliziose-per-coppie/) ha le carte con un po' di malizia. Altre idee: le nostre [domande per il primo appuntamento](/it/guide/domande-per-primo-appuntamento/), le [domande meglio questo o quello](/it/guide/meglio-questo-o-quello-coppie/) o l'elenco completo dei [giochi per coppie](/it/giochi-per-coppie/)."
         }
       ]
     }

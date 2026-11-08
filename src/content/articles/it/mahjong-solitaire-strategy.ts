@@ -152,7 +152,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "È anche così che sceglie **Insegnami** su GameLake: Hops illumina la coppia che libera più tessere e ti spiega perché, ti avvisa se una gemella è intrappolata sotto e fa una ricerca veloce, così la sua scelta non lascia mai il tavolo bloccato. Per altri rompicapi che premiano chi pensa un passo avanti, guarda i [trucchi per Water Sort](/guides/water-sort-puzzle-tips/) e [come vincere a Campo minato](/it/guide/come-vincere-a-campo-minato/).",
+          text: "È anche così che sceglie **Insegnami** su GameLake: Hops illumina la coppia che libera più tessere e ti spiega perché, ti avvisa se una gemella è intrappolata sotto e fa una ricerca veloce, così la sua scelta non lascia mai il tavolo bloccato. Per altri rompicapi che premiano chi pensa un passo avanti, guarda i [trucchi per Water Sort](/it/guide/trucchi-water-sort-puzzle/) e [come vincere a Campo minato](/it/guide/come-vincere-a-campo-minato/).",
         },
       ],
     },

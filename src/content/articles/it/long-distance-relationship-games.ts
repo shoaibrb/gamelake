@@ -201,7 +201,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Oppure giocateli qui con un solo link: [Cosa preferisci? per coppie](/it/giochi/preferiresti-per-coppie/), [Meglio questo o quello?](/it/giochi/questo-o-quello/) e [Io non ho mai per coppie](/it/giochi/non-ho-mai/) tengono le risposte segrete finché non avete scelto entrambi, ed è metà del divertimento. Per altre idee, guarda le nostre [domande per relazione a distanza](/it/guide/domande-per-relazione-a-distanza/), i [giochi di carte per coppie](/it/guide/giochi-di-carte-in-coppia/), le [domande Meglio questo o quello? per coppie](/guides/this-or-that-questions-for-couples/) e l'elenco completo dei [giochi per coppie](/it/giochi-per-coppie/)."
+          text: "Oppure giocateli qui con un solo link: [Cosa preferisci? per coppie](/it/giochi/preferiresti-per-coppie/), [Meglio questo o quello?](/it/giochi/questo-o-quello/) e [Io non ho mai per coppie](/it/giochi/non-ho-mai/) tengono le risposte segrete finché non avete scelto entrambi, ed è metà del divertimento. Per altre idee, guarda le nostre [domande per relazione a distanza](/it/guide/domande-per-relazione-a-distanza/), i [giochi di carte per coppie](/it/guide/giochi-di-carte-in-coppia/), le [domande Meglio questo o quello? per coppie](/it/guide/meglio-questo-o-quello-coppie/) e l'elenco completo dei [giochi per coppie](/it/giochi-per-coppie/)."
         }
       ]
     }

@@ -230,7 +230,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Il gioco ha 60 carte in quattro pacchetti da 15. Se ti piace indovinare le risposte dell'altro, prova [quanto conosci il tuo partner](/it/guide/quanto-conosci-il-tuo-partner/) e le nostre [domande Meglio questo o quello? per coppie](/guides/this-or-that-questions-for-couples/); per conversazioni più lunghe, guarda le [domande profonde per coppie](/it/guide/domande-profonde-per-coppie/) oppure sfoglia tutti i [giochi per coppie](/it/giochi-per-coppie/).",
+          text: "Il gioco ha 60 carte in quattro pacchetti da 15. Se ti piace indovinare le risposte dell'altro, prova [quanto conosci il tuo partner](/it/guide/quanto-conosci-il-tuo-partner/) e le nostre [domande Meglio questo o quello? per coppie](/it/guide/meglio-questo-o-quello-coppie/); per conversazioni più lunghe, guarda le [domande profonde per coppie](/it/guide/domande-profonde-per-coppie/) oppure sfoglia tutti i [giochi per coppie](/it/giochi-per-coppie/).",
         },
       ],
     },

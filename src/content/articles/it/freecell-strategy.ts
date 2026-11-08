@@ -168,7 +168,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Comincia dal livello Facile per esercitarti nella pianificazione, poi sali a Medio, Difficile e alla sfida Ogni giorno. Per i parenti di FreeCell con le carte coperte, vedi [come vincere a Solitario](/it/guide/come-vincere-a-solitario/) e la [strategia per il Solitario Spider](/guides/spider-solitaire-strategy/).",
+          text: "Comincia dal livello Facile per esercitarti nella pianificazione, poi sali a Medio, Difficile e alla sfida Ogni giorno. Per i parenti di FreeCell con le carte coperte, vedi [come vincere a Solitario](/it/guide/come-vincere-a-solitario/) e la [strategia per il Solitario Spider](/it/guide/strategia-solitario-spider/).",
         },
       ],
     },

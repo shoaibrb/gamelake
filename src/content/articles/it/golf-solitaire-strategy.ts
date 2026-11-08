@@ -138,7 +138,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Sei nuovo del gioco? Parti da [come si gioca a Solitario Golf](/it/guide/regole-solitario-golf/). Per altro gioco di carte una più alta e una più bassa, prova la [guida alla strategia di Solitario TriPeaks](/guides/tripeaks-solitaire-strategy/), oppure pianifica in un altro modo con la [strategia di Solitario Piramide](/it/guide/strategia-solitario-piramide/) e la [strategia di Solitario Spider](/guides/spider-solitaire-strategy/). Poi [gioca a Solitario Golf](/it/giochi/solitario-golf/) e scopri quanto riesci a scendere sotto il par.",
+          text: "Sei nuovo del gioco? Parti da [come si gioca a Solitario Golf](/it/guide/regole-solitario-golf/). Per altro gioco di carte una più alta e una più bassa, prova la [guida alla strategia di Solitario TriPeaks](/it/guide/strategia-solitario-tripeaks/), oppure pianifica in un altro modo con la [strategia di Solitario Piramide](/it/guide/strategia-solitario-piramide/) e la [strategia di Solitario Spider](/it/guide/strategia-solitario-spider/). Poi [gioca a Solitario Golf](/it/giochi/solitario-golf/) e scopri quanto riesci a scendere sotto il par.",
         },
       ],
     },

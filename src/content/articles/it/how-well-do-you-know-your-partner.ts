@@ -61,7 +61,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Alcune tratte dai cinque pacchetti del gioco (quotidiano, serata romantica, viaggi, cibo e sogni). L'elenco completo è nella nostra lista di [100 domande Meglio questo o quello?](/guides/this-or-that-questions/).",
+          text: "Alcune tratte dai cinque pacchetti del gioco (quotidiano, serata romantica, viaggi, cibo e sogni). L'elenco completo è nella nostra lista di [100 domande Meglio questo o quello?](/it/guide/domande-meglio-questo-o-quello/).",
         },
         {
           type: "ul",

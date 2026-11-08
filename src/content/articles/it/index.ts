@@ -130,6 +130,20 @@ import t_shooting_the_moon_hearts from "./shooting-the-moon-hearts";
 import t_shut_the_box_strategy from "./shut-the-box-strategy";
 import t_snake_game_history from "./snake-game-history";
 import t_spades_scoring from "./spades-scoring";
+import t_spades_strategy from "./spades-strategy";
+import t_spider_solitaire_strategy from "./spider-solitaire-strategy";
+import t_sudoku_when_stuck from "./sudoku-when-stuck";
+import t_this_or_that_questions from "./this-or-that-questions";
+import t_this_or_that_questions_for_couples from "./this-or-that-questions-for-couples";
+import t_tic_tac_toe_strategy from "./tic-tac-toe-strategy";
+import t_tripeaks_solitaire_strategy from "./tripeaks-solitaire-strategy";
+import t_truco_strategy from "./truco-strategy";
+import t_truth_or_dare_questions_for_couples from "./truth-or-dare-questions-for-couples";
+import t_water_sort_puzzle_tips from "./water-sort-puzzle-tips";
+import t_whack_a_mole_tips from "./whack-a-mole-tips";
+import t_what_is_whack_a_mole from "./what-is-whack-a-mole";
+import t_would_you_rather_questions_for_couples from "./would-you-rather-questions-for-couples";
+import t_yatzy_strategy from "./yatzy-strategy";
 
 /** Italian guides, written for the Italian market (slugs from the Italian searches). */
 export const translations: TranslatedArticle[] = [
@@ -264,4 +278,18 @@ export const translations: TranslatedArticle[] = [
   t_shut_the_box_strategy,
   t_snake_game_history,
   t_spades_scoring,
+  t_spades_strategy,
+  t_spider_solitaire_strategy,
+  t_sudoku_when_stuck,
+  t_this_or_that_questions,
+  t_this_or_that_questions_for_couples,
+  t_tic_tac_toe_strategy,
+  t_tripeaks_solitaire_strategy,
+  t_truco_strategy,
+  t_truth_or_dare_questions_for_couples,
+  t_water_sort_puzzle_tips,
+  t_whack_a_mole_tips,
+  t_what_is_whack_a_mole,
+  t_would_you_rather_questions_for_couples,
+  t_yatzy_strategy,
 ];
