@@ -7,18 +7,18 @@ const article: TranslatedArticle = {
   title: "Astuces de ping-pong : comment gagner plus de points",
   seoTitle: "Astuces ping-pong : angles, effet et Hops | GameLake",
   description:
-    "Des astuces de ping-pong qui font gagner des points : frappez avec le bord de la raquette, jouez les bandes, donnez de l'effet et revenez au centre.",
+    "Astuces de ping-pong pour gagner des points : centre sûr de la raquette, bord pour conclure, lift et coupé, smash et adversaires de la Tournée.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-09",
   answer:
-    "Le moyen le plus rapide de gagner plus de points au ping-pong, c'est d'**arrêter de renvoyer la balle au milieu**. Prenez-la avec le bord de la raquette pour l'envoyer en angle, visez le côté que l'adversaire ne couvre pas et revenez au centre après chaque coup. Donnez de l'**effet** en bougeant la raquette au moment de frapper, et bougez dès que l'adversaire frappe.",
+    "Le moyen le plus rapide de gagner plus de points au ping-pong, c'est de **garder d'abord la balle sur la table et de chercher le point gagnant ensuite**. Utilisez le centre de la raquette pour les renvois sûrs et le bord seulement quand vous voulez envoyer la balle large, visez le côté que l'adversaire ne couvre pas et revenez au centre après chaque coup. Variez **lift et coupé**, et gardez le smash pour une balle sur laquelle vous êtes bien placé.",
   sections: [
     {
-      heading: "1. Frappez avec les bords, pas le milieu",
+      heading: "1. Jouez le centre, utilisez le bord exprès",
       blocks: [
         {
           type: "p",
-          text: "Dans le [jeu de ping-pong de GameLake](/fr/jeux/jeu-de-ping-pong/), la balle quitte votre raquette avec un angle qui dépend de l'endroit où elle la touche. Le milieu la renvoie tout droit : c'est la balle la plus facile du monde à renvoyer. Plus on va vers un bord, plus l'angle est fort, jusqu'à environ 54 degrés tout au bout.",
+          text: "Dans le [jeu de ping-pong de GameLake](/fr/jeux/jeu-de-ping-pong/), l'endroit où la balle touche la raquette compte. Le centre donne un renvoi sûr qui retombe tranquillement sur la table. Le bord envoie la balle large : c'est comme ça qu'on gagne des points, mais aussi comme ça qu'elle sort de la table. Jouez le centre quand vous êtes débordé ou sous pression, et le bord quand vous êtes bien placé.",
         },
         {
           type: "diagram",
@@ -31,46 +31,46 @@ const article: TranslatedArticle = {
           },
           alt: "Une table de ping-pong vue du dessus. Des pointillés partent du bord droit de la raquette vert citron en bas, passent le filet en biais, rebondissent sur la bande de droite (point vert citron) et arrivent de l'autre côté, bien à gauche de la raquette orange.",
           caption:
-            "Tracé avec la physique du jeu : une balle frappée avec le bord droit de la raquette rebondit sur la bande et arrive loin du milieu.",
+            "En Classique, tracé avec la physique du jeu : une balle partie du bord droit de votre raquette part large, rebondit sur la bande et arrive loin du centre.",
         },
         {
           type: "p",
-          text: "Pour vous en servir, arrivez tôt sur la balle et placez-vous un peu sur le côté, pour qu'elle touche la partie de la raquette que vous choisissez. Courir après la balle au dernier moment donne presque toujours un coup au milieu.",
-        },
-      ],
-    },
-    {
-      heading: "2. Visez loin de l'adversaire",
-      blocks: [
-        {
-          type: "p",
-          text: "Regardez l'autre raquette avant de frapper. Si elle est à gauche, envoyez la balle à droite, et inversement. L'adversaire doit alors traverser toute la largeur de la table, et plus l'échange va vite, moins il a le temps de le faire.",
-        },
-        {
-          type: "p",
-          text: "C'est exactement ce que fait Hops en Difficile : il prend la balle exprès en dehors du centre pour qu'elle parte loin de votre raquette. Regardez de quel côté il se penche et vous la verrez venir.",
+          text: "Pour utiliser le bord exprès, arrivez tôt sur la balle et placez-vous un peu à côté, pour qu'elle touche la partie de la raquette que vous choisissez. Si vous courez après la balle au dernier moment, vous frappez avec la partie de la raquette qui se trouve là.",
         },
       ],
     },
     {
-      heading: "3. Lisez les bandes",
+      heading: "2. Visez loin de votre adversaire",
       blocks: [
         {
           type: "p",
-          text: "Une balle en angle rebondit sur la bande latérale avec le même angle qu'à l'arrivée, comme la lumière sur un miroir. Les débutants courent là où va la balle et arrivent à la bande au moment où elle en repart. Imaginez plutôt le rebond et allez là où la balle va **revenir**.",
+          text: "Regardez l'autre raquette avant de frapper. Si elle est à gauche, envoyez la balle à droite, et inversement. L'adversaire doit alors traverser toute la largeur de la table, et plus l'échange va vite, moins il a de temps pour le faire.",
+        },
+        {
+          type: "p",
+          text: "Dans la Tournée, c'est Hoot la chouette qui vous met le plus à l'épreuve : elle renvoie tout, alors soyez patient et déplacez la balle d'un côté à l'autre jusqu'à ce qu'une ouverture apparaisse.",
+        },
+      ],
+    },
+    {
+      heading: "3. Lisez le rebond",
+      blocks: [
+        {
+          type: "p",
+          text: "La balle a de la hauteur et rebondit de votre côté avant que vous la frappiez : ne courez donc pas là où elle est maintenant, regardez où elle va rebondir et par où elle remontera vers votre raquette. Deux rebonds de votre côté font perdre le point, alors bougez tôt au lieu d'attendre. Le lift arrive vite et long, le coupé s'arrête court.",
         },
         {
           type: "tip",
-          text: "Activez **Apprends-moi** et Hops dessine tout le trajet pour vous, un point lumineux là où la balle va arriver et une raquette fantôme là où doit être la vôtre. Après quelques échanges, vous verrez les rebonds tout seul. Les parties guidées sont de l'entraînement : elles ne comptent pas comme victoires.",
+          text: "Activez **Apprends-moi** : Hops montre où la balle va rebondir et un anneau lumineux où placer la raquette. Après quelques échanges, vous lirez le rebond tout seul. Dans l'onglet Classique, la balle ne rebondit pas sur la table ; là, surveillez plutôt les bandes.",
         },
       ],
     },
     {
-      heading: "4. Donnez de l'effet pour faire tourner la balle",
+      heading: "4. Jouez avec l'effet : lift, coupé et latéral",
       blocks: [
         {
           type: "p",
-          text: "Au vrai tennis de table, brosser la balle en la frappant la fait tourner, et l'effet la fait dévier et partir en flèche après le rebond. Dans le jeu, bouger la raquette sur le côté au moment de la frappe donne un effet latéral à la balle : elle tourne en chemin, et plus le geste est rapide, plus elle tourne.",
+          text: "Au vrai tennis de table, brosser la balle la fait tourner, et la rotation change sa trajectoire et son rebond. Dans le jeu, glissez vers le haut en frappant (ou maintenez ↑, ou montez la souris) pour un **lift** : la balle va plus vite et plus loin. Glissez vers le bas (↓) pour un **coupé** : plus lent, il retombe plus court. Bouger la raquette sur le côté en frappant ajoute de l'**effet latéral**, qui courbe la balle.",
         },
         {
           type: "diagram",
@@ -83,14 +83,14 @@ const article: TranslatedArticle = {
           },
           alt: "Des pointillés partent du milieu de la raquette vert citron et s'incurvent régulièrement vers la droite en traversant la table, pour arriver à droite de la raquette orange.",
           caption:
-            "Un coup au milieu avec un geste rapide vers la droite : la balle part droit, puis s'écarte en chemin.",
+            "L'effet latéral vu de dessus (Classique) : une frappe au centre avec un glissement rapide vers la droite part droit puis s'écarte.",
         },
         {
           type: "ul",
           items: [
-            "L'effet marche mieux avec un coup qui a l'air droit : l'adversaire va là où se dirige la balle, et elle s'écarte.",
-            "Une balle qui touche une bande perd presque tout son effet et revient un peu en arrière.",
-            "Quand la balle qui arrive sur vous tourne, ne restez pas sur sa ligne droite : allez la chercher là où la courbe l'emmène.",
+            "Variez : un lift long suivi d'un coupé court oblige l'adversaire à avancer et reculer, en plus d'aller de gauche à droite.",
+            "L'effet latéral marche le mieux sur une balle qui a l'air droite : l'adversaire va là où elle se dirige, et elle s'écarte.",
+            "Contre Pinch le crabe, qui courbe toutes ses balles, ne restez pas sur la ligne droite de la balle : regardez où elle tourne et prenez-la là.",
           ],
         },
       ],
@@ -100,44 +100,41 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Après chaque coup, ramenez votre raquette vers le centre de votre bout de table. Du milieu, vous atteignez une balle envoyée d'un côté comme de l'autre ; depuis un coin, un seul bon angle vous bat. Hops le fait à tous les niveaux, et c'est pour ça qu'il est si dur à piéger avec un simple coup droit.",
+          text: "Après chaque frappe, ramenez la raquette au centre de votre côté. Depuis le centre, vous atteignez une balle envoyée de n'importe quel côté ; depuis un coin, une seule balle large vous bat. Sur téléphone, faites glisser le pouce dans la bande sous la table : il ne cache jamais la balle.",
         },
       ],
     },
     {
-      heading: "6. Bougez tôt quand l'échange accélère",
+      heading: "6. Apprenez à connaître votre adversaire",
       blocks: [
         {
           type: "p",
-          text: "Chaque coup d'un échange rend la balle un peu plus rapide : c'est donc dans les longs échanges que se gagnent et se perdent la plupart des points. Commencez à bouger dès que l'adversaire touche la balle, au lieu d'attendre de voir où elle va. Sur téléphone, de petits glissements suffisent : la raquette va un peu plus vite que votre doigt, ce qui permet de couvrir la table sans balayer tout l'écran.",
+          text: "Chaque adversaire de la Tournée a son style, et les adversaires progressent à mesure que vous montez. Repérez le style et vous savez quoi faire :",
         },
         {
           type: "table",
-          head: ["Niveau", "Comment joue Hops"],
+          head: ["Adversaire", "Style", "Que faire"],
           rows: [
-            [
-              "Facile",
-              "Lent à réagir et juge souvent mal la balle : idéal pour apprendre les angles.",
-            ],
-            [
-              "Moyen",
-              "Un match équilibré : il vise un peu et met parfois de l'effet.",
-            ],
-            ["Difficile", "Réagit vite, vise loin de vous et donne de l'effet."],
+            ["Pip le manchot", "Un peu de tout", "Échauffez-vous : travaillez les renvois sûrs et l'effet."],
+            ["Pinch le crabe", "Courbe toutes ses balles", "Regardez où la balle tourne, pas sa ligne droite."],
+            ["Hoot la chouette", "Renvoie tout", "Soyez patient et jouez large."],
+            ["Zap la grenouille", "Smashe les balles hautes", "Gardez vos balles basses."],
+            ["Dash le renard (plus tard)", "Amorties courtes", "Restez prêt pour les balles qui tombent près du filet."],
+            ["DJ Octo (tous les 5 matchs)", "Le boss, en deux manches gagnantes", "Gérez l'effort : une manche perdue n'est pas un match perdu."],
           ],
         },
       ],
     },
     {
-      heading: "7. Servez avec une intention",
+      heading: "7. Remplissez la jauge, puis smashez",
       blocks: [
         {
           type: "p",
-          text: "À votre service, placez-vous loin de la raquette adverse et bougez en servant : le service prend un peu du mouvement de votre raquette sous forme d'effet. Dans une vraie partie, un service court et bas qui rebondit près du filet est plus dur à attaquer qu'un service fort et haut. Dans tous les cas, voyez le service comme le premier coup de l'échange, pas juste une façon de le lancer.",
+          text: "Chaque renvoi dans un échange remplit votre jauge de puissance. Quand elle est pleine, touchez **SMASH** (ou appuyez sur S) et votre prochaine frappe est un smash rapide et long, très difficile à renvoyer. Ne le gâchez pas : faites durer l'échange, choisissez une balle sur laquelle vous êtes bien placé et envoyez-la loin de l'adversaire.",
         },
         {
           type: "p",
-          text: "Quand vous êtes prêt, emmenez vos angles en ligne et affrontez un ami en temps réel. Pour les règles et le compte des points, voyez les [règles du ping-pong](/fr/guides/regles-du-ping-pong/).",
+          text: "Chaque victoire dans la Tournée rapporte de 1 à 3 étoiles : 3 si l'adversaire marque en moyenne 3 points ou moins par manche, 2 pour 6 ou moins. La carte de la Tournée permet de rejouer tout match déjà atteint pour les récupérer. Pour les règles et le décompte, voyez [comment jouer au ping-pong](/fr/guides/regles-du-ping-pong/).",
         },
       ],
     },
@@ -145,23 +142,23 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Comment progresser vite au ping-pong ?",
-      "Frappez avec les bords de la raquette pour créer des angles, visez loin de l'adversaire et revenez au centre après chaque coup. S'entraîner contre un adversaire régulier, comme Hops en Facile ou en Moyen, installe vite ces habitudes.",
+      "Gardez la balle sur la table avec le centre de la raquette, visez loin de l'adversaire, revenez au centre après chaque coup et commencez à varier lift et coupé. S'entraîner contre Hops en Facile ou Moyen installe vite ces habitudes.",
     ],
     [
       "Comment donner de l'effet à une balle de ping-pong ?",
-      "Au vrai tennis de table, on brosse la balle avec la raquette au lieu de la frapper à plat. Dans le jeu de GameLake, on bouge la raquette sur le côté au moment de la frappe ; plus le geste est rapide, plus la balle tourne.",
+      "Au vrai tennis de table, on brosse la balle avec la raquette au lieu de la frapper à plat. Dans le jeu de GameLake, vous glissez vers le haut en frappant pour un lift, vers le bas pour un coupé, et vous bougez la raquette sur le côté pour l'effet latéral, qui courbe la balle.",
     ],
     [
-      "Comment battre Hops en Difficile ?",
-      "Arrivez tôt sur la balle, envoyez-la du côté opposé à sa raquette avec le bord de la vôtre, et servez-vous des rebonds sur les bandes et de l'effet pour qu'il se trompe d'abord. Les longs échanges vont vite : bougez dès qu'il frappe.",
+      "Comment obtenir 3 étoiles dans la Tournée ?",
+      "Gagnez en laissant l'adversaire à 3 points ou moins par manche en moyenne. Le tenir à 6 ou moins rapporte 2 étoiles, et toute victoire en vaut au moins 1. Vous pouvez rejouer tout match déjà atteint depuis la carte de la Tournée.",
     ],
     [
-      "Pourquoi la balle va-t-elle de plus en plus vite ?",
-      "Chaque coup d'un échange ajoute un peu de vitesse, jusqu'à une vitesse maximale : les longs échanges deviennent donc plus durs. La vitesse revient à zéro à chaque nouveau service.",
+      "À quoi sert la jauge de smash ?",
+      "C'est une jauge de puissance qui se remplit avec vos renvois dans un échange. Quand elle est pleine, touchez SMASH (ou appuyez sur S) et votre prochaine frappe est un smash rapide et long, très difficile à renvoyer.",
     ],
     [
       "Les parties guidées comptent-elles ?",
-      "Non. Avec Apprends-moi, Hops vous montre où aller et le jeu ralentit un peu : ces parties sont de l'entraînement et ne comptent ni dans vos victoires ni au classement.",
+      "Non. Avec Apprends-moi activé, Hops montre où la balle va rebondir et où placer la raquette : ces parties sont de l'entraînement et ne vont pas au classement.",
     ],
   ],
   related: [

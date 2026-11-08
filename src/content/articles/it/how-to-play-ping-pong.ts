@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Scopri come si gioca a ping pong: regole base, come funziona il punteggio a 11, chi serve e quando, come battere un servizio valido e come si gioca online.",
   published: "2026-11-08",
-  updated: "2026-11-08",
+  updated: "2026-11-09",
   answer:
     "Per giocare a ping pong, due giocatori si rimandano una pallina leggera sopra una rete usando le racchette. Fai punto quando l'avversario sbaglia, colpisce la rete o manda la pallina fuori dal tavolo. Una partita arriva a **11 punti, con almeno 2 di scarto**; il servizio passa all'altro giocatore **ogni due punti**, e a ogni punto una volta arrivati al 10–10.",
   sections: [
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Nel gioco online le regole sono semplificate alla versione classica dei giochi a racchette: la pallina arriva dritta verso di te senza rimbalzare e fai punto ogni volta che supera la racchetta dell'avversario. Il punteggio e il servizio qui sotto sono invece quelli veri.",
+          text: "Anche il gioco di GameLake segue queste regole: la pallina deve rimbalzare dall'altra parte, un colpo in rete o fuori dal tavolo ti fa perdere il punto, e lo stesso vale per due rimbalzi nella tua metà. Solo la scheda Classico mantiene la versione arcade più semplice, in cui la pallina arriva dritta verso di te e fai punto quando supera l'altra racchetta.",
         },
       ],
     },
@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Chi ha ricevuto per primo in una partita serve per primo in quella successiva. Su GameLake servi tu la prima partita contro Hops, lui serve per primo nella rivincita e la stessa regola dei due servizi a testa, con servizi singoli dal 10–10, è già inclusa.",
+          text: "Chi ha risposto per primo in un set serve per primo nel successivo. Su GameLake la stessa regola dei due servizi a testa, con un servizio a testa dal 10–10, è già inclusa.",
         },
       ],
     },
@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Il gioco online mantiene le parti del ping pong che lo rendono divertente su uno schermo. Tu e Hops, la tartaruga, vi sfidate su un tavolo che galleggia sul lago. Fai scorrere la racchetta lungo il tuo lato; la pallina arriva da te senza rimbalzo sul tavolo e, se supera una racchetta, l'altro giocatore vince il punto. Si arriva a 11 con due di scarto, con il servizio che cambia ogni due punti.",
+          text: "Su GameLake il ping pong si gioca sul serio, in un club al neon visto in 3D da dietro la tua racchetta. Muovi la racchetta a destra e a sinistra (sul telefono, nella striscia sotto il tavolo); la pallina ha altezza, rimbalza sul tavolo, può toccare la rete o uscire, e due rimbalzi nella tua metà ti fanno perdere il punto. Si gioca a 11, con 2 punti di vantaggio, e il servizio cambia ogni due punti.",
         },
         {
           type: "diagram",
@@ -136,20 +136,20 @@ const article: TranslatedArticle = {
           },
           alt: "La tua racchetta lime in fondo al tavolo con cinque frecce che salgono: dritta verso l'alto dal centro e sempre più inclinata verso l'esterno partendo dai bordi.",
           caption:
-            "Il punto in cui la pallina incontra la racchetta decide l'angolo: il centro la manda dritta, i bordi la mandano di lato.",
+            "Conta dove la pallina tocca la racchetta: il centro è una risposta sicura, i bordi la mandano larga.",
         },
         {
           type: "ul",
           items: [
-            "**Angolo**: il punto in cui la pallina colpisce la racchetta decide la direzione, fino a circa 54 gradi rispetto alla verticale sul bordo estremo.",
-            "**Effetto**: muovi la racchetta di lato mentre colpisci e la pallina curva durante il tragitto.",
-            "**Velocità**: ogni colpo dello scambio rende la pallina un po' più veloce, finché uno scambio lungo diventa davvero rapido.",
-            "**Modalità**: Facile, Medio o Difficile contro Hops, 2 giocatori sullo stesso telefono (metà alta e metà bassa) o con la tastiera (W/S e i tasti freccia), oppure Online contro un amico in tempo reale.",
+            "**Racchetta**: il centro della racchetta è una risposta sicura; il bordo manda la pallina larga e può farle mancare il tavolo.",
+            "**Effetto**: scorri verso l'alto mentre colpisci (o tieni ↑) per il topspin, più veloce e profondo; verso il basso (↓) per il backspin, più lento e corto. Se muovi la racchetta di lato mentre colpisci, la pallina curva.",
+            "**Schiacciata**: le tue risposte in uno scambio riempiono una barra della potenza. Quando è piena, tocca SCHIACCIATA (o premi S) e il colpo successivo è una schiacciata veloce e profonda.",
+            "**Modalità**: il Tour, una scala di avversari con il loro stile e un boss ogni 5 partite; Facile, Medio o Difficile contro Hops; e Classico, il gioco arcade sul lago, con 2 giocatori sullo stesso dispositivo e Online.",
           ],
         },
         {
           type: "p",
-          text: "Sei alle prime armi? Attiva **Insegnami** e Hops disegna dove arriverà la pallina e dove mettere la racchetta, con una riga che spiega il perché. Le partite con il coach sono allenamento e non contano come vittorie. Per battere Hops in modalità Difficile, leggi i nostri [consigli per il ping pong](/it/guide/consigli-ping-pong/).",
+          text: "Sei alle prime armi? Attiva **Insegnami** e Hops ti mostra dove rimbalzerà la pallina e un anello luminoso dove mettere la racchetta, e ti spiega il centro sicuro, il bordo e gli effetti. Per vincere più punti, leggi i nostri [consigli per il ping pong](/it/guide/consigli-ping-pong/).",
         },
       ],
     },
@@ -173,7 +173,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Si può giocare a ping pong online con un amico?",
-      "Sì. Su GameLake scegli Online, poi Sfida un amico, e manda il link. Giocate insieme nello stesso momento, ognuno sul proprio schermo, e il tavolo fa da arbitro a ogni colpo.",
+      "Sì. Su GameLake scegli Online, poi Sfida un amico, e manda il link. Le partite online usano la versione arcade del gioco: giocate insieme, ognuno sul proprio schermo, e il tavolo arbitra ogni colpo.",
     ],
   ],
   related: [

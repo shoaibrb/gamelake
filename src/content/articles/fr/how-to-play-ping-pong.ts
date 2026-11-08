@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Les règles du ping-pong : les bases, le compte des points en 11, qui sert et quand, comment servir dans les règles, et comment se joue le jeu en ligne.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-09",
   answer:
     "Au ping-pong, deux joueurs se renvoient une balle légère par-dessus un filet avec des raquettes. Vous gagnez le point quand l'adversaire rate la balle, l'envoie dans le filet ou hors de la table. Une manche se joue en **11 points, avec deux points d'écart** ; le service passe à l'autre joueur **tous les deux points**, puis à chaque point dès que le score atteint 10–10.",
   sections: [
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Dans le jeu en ligne, les règles sont simplifiées comme dans le jeu de raquettes classique : la balle vient droit sur vous sans rebondir, et vous marquez dès qu'elle passe l'autre raquette. Le compte des points et le service ci-dessous sont les vrais.",
+          text: "Le jeu de GameLake suit lui aussi ces règles : la balle doit rebondir de l'autre côté, une frappe dans le filet ou hors de la table fait perdre le point, tout comme deux rebonds de votre côté. Seul l'onglet Classique garde la version arcade plus simple, où la balle arrive directement sur vous et où l'on marque quand elle passe l'autre raquette.",
         },
       ],
     },
@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Le joueur qui a reçu en premier dans une manche sert en premier dans la suivante. Sur GameLake, vous servez la première manche contre Hops, il sert en premier lors de la revanche, et la même règle des deux services, avec un seul service chacun à partir de 10–10, est intégrée au jeu.",
+          text: "Le joueur qui a reçu en premier dans une manche sert en premier dans la suivante. Sur GameLake, la même règle des deux services chacun, avec un service chacun à partir de 10–10, est intégrée.",
         },
       ],
     },
@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Le jeu en ligne garde ce qui rend le ping-pong amusant sur écran. Vous et Hops la tortue vous faites face sur une table qui flotte sur le lac. Vous faites glisser votre raquette le long de votre bout de table ; la balle vient vers vous sans rebond sur la table, et si elle passe une raquette, l'autre joueur marque le point. Le premier à 11, avec deux points d'écart, et le service change tous les deux points.",
+          text: "Sur GameLake, le ping-pong se joue pour de vrai, dans un club néon vu en 3D depuis derrière votre raquette. Vous faites glisser la raquette à gauche et à droite (sur téléphone, dans la bande sous la table) ; la balle a de la hauteur, rebondit sur la table, peut toucher le filet ou sortir, et deux rebonds de votre côté font perdre le point. En 11 points, avec 2 points d'écart, le service changeant tous les deux points.",
         },
         {
           type: "diagram",
@@ -136,20 +136,20 @@ const article: TranslatedArticle = {
           },
           alt: "Votre raquette vert citron en bas de la table, avec cinq flèches qui en partent : tout droit depuis le milieu, de plus en plus penchées vers chaque bord.",
           caption:
-            "L'endroit où la balle touche votre raquette fixe son angle : le milieu l'envoie tout droit, les bords l'envoient sur le côté.",
+            "L'endroit où la balle touche la raquette compte : le centre donne un renvoi sûr, les bords l'envoient large.",
         },
         {
           type: "ul",
           items: [
-            "**Angle** : l'endroit où la balle touche votre raquette décide de sa direction, jusqu'à environ 54 degrés tout au bord.",
-            "**Effet** : bougez la raquette sur le côté en frappant et la balle tourne en chemin.",
-            "**Vitesse** : chaque coup d'un échange accélère un peu la balle, si bien qu'un long échange devient vraiment rapide.",
-            "**Modes** : Facile, Moyen ou Difficile contre Hops, 2 joueurs sur un téléphone (moitiés du haut et du bas) ou au clavier (W/S et les flèches), ou En ligne contre un ami en temps réel.",
+            "**Raquette** : le centre de la raquette donne un renvoi sûr ; le bord envoie la balle large et peut lui faire rater la table.",
+            "**Effet** : glissez vers le haut en frappant (ou maintenez ↑) pour un lift, plus rapide et plus long ; vers le bas (↓) pour un coupé, plus lent et plus court. Bouger la raquette sur le côté en frappant fait tourner la balle.",
+            "**Smash** : vos renvois dans un échange remplissent une jauge de puissance. Quand elle est pleine, touchez SMASH (ou appuyez sur S) et votre prochaine frappe est un smash rapide et long.",
+            "**Modes** : la Tournée, une échelle d'adversaires au style bien à eux avec un boss tous les 5 matchs ; Facile, Moyen ou Difficile contre Hops ; et Classique, le jeu d'arcade sur le lac, avec 2 joueurs sur le même appareil et En ligne.",
           ],
         },
         {
           type: "p",
-          text: "Vous débutez ? Activez **Apprends-moi** : Hops dessine où la balle va arriver et où placer votre raquette, avec une phrase pour expliquer. Les parties guidées sont de l'entraînement et ne comptent pas comme victoires. Pour battre Hops en Difficile, lisez nos [astuces de ping-pong](/fr/guides/astuces-ping-pong/).",
+          text: "Vous débutez ? Activez **Apprends-moi** : Hops montre où la balle va rebondir et un anneau lumineux où placer la raquette, et explique le centre sûr, le bord et les effets. Pour gagner plus de points, lisez nos [astuces de ping-pong](/fr/guides/astuces-ping-pong/).",
         },
       ],
     },
@@ -173,7 +173,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Peut-on jouer au ping-pong en ligne avec un ami ?",
-      "Oui. Sur GameLake, choisissez En ligne, puis Jouer avec un ami, et envoyez le lien. Vous jouez en même temps, chacun sur votre écran, et la table arbitre chaque frappe.",
+      "Oui. Sur GameLake, choisissez En ligne, puis Jouer avec un ami, et envoyez le lien. Les parties en ligne utilisent la version arcade du jeu : vous jouez en même temps, chacun sur votre écran, et la table arbitre chaque frappe.",
     ],
   ],
   related: [

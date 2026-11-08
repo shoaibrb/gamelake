@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Aprende a jugar al ping pong: reglas básicas, cómo se cuenta hasta 11, a quién le toca sacar, cómo hacer un saque válido y cómo funciona el juego online.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-09",
   answer:
     "Para jugar al ping pong, dos jugadores se pasan una pelota ligera por encima de una red con paletas. Ganas un punto cuando tu rival falla, mete la pelota en la red o la manda fuera de la mesa. Un juego se gana a **11 puntos y con 2 de ventaja**; el saque pasa al otro jugador **cada dos puntos**, y en cada punto cuando el marcador llega a 10–10.",
   sections: [
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "En el juego online las reglas se simplifican a la versión clásica de los juegos de paletas: la pelota llega directa sin botar y puntúas cada vez que pasa la otra paleta. La forma de contar los puntos y de sacar que se explica abajo es la de verdad.",
+          text: "El juego de GameLake también sigue estas reglas: la bola tiene que botar al otro lado, un golpe a la red o fuera de la mesa pierde el punto, y dos botes en tu lado también. Solo la pestaña Clásico mantiene la versión arcade más sencilla, en la que la bola te llega directa y marcas cuando pasa la otra pala.",
         },
       ],
     },
@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "El jugador que recibió primero en un juego saca primero en el siguiente. En GameLake sacas tú en el primer juego contra Hops, él saca primero en la revancha, y la misma regla de dos y dos, con un saque cada uno desde el 10–10, viene incluida.",
+          text: "Quien restó primero en un juego saca primero en el siguiente. En GameLake ya viene incluida la misma regla de dos y dos, con un saque cada uno desde el 10–10.",
         },
       ],
     },
@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "El juego online se queda con lo que hace divertido el ping pong en una pantalla. Te enfrentas a Hops la tortuga en una mesa que flota en el lago. Deslizas tu paleta por tu fondo; la pelota te llega sin botar en la mesa, y si pasa una paleta, el otro jugador gana el punto. Gana quien llega a 11 con 2 de ventaja, y el saque cambia cada dos puntos.",
+          text: "En GameLake el ping pong se juega como de verdad, en un club de neón visto en 3D desde detrás de tu pala. Mueves la pala a izquierda y derecha (en el móvil, en la franja bajo la mesa); la bola tiene altura, bota en la mesa, puede tocar la red o irse fuera, y dos botes en tu lado pierden el punto. A 11 puntos, ganando por 2, con el saque cambiando cada dos puntos.",
         },
         {
           type: "diagram",
@@ -136,20 +136,20 @@ const article: TranslatedArticle = {
           },
           alt: "Tu paleta verde lima abajo en la mesa, con cinco flechas que salen de ella: recta hacia arriba desde el centro y cada vez más inclinadas hacia fuera desde cada borde.",
           caption:
-            "El punto donde la pelota toca tu paleta marca su ángulo: el centro la manda recta y los bordes, hacia los lados.",
+            "Importa dónde toca la bola en tu pala: el centro es una devolución segura, los bordes la mandan abierta.",
         },
         {
           type: "ul",
           items: [
-            "**Ángulo**: el punto donde la pelota toca tu paleta decide su dirección, hasta unos 54 grados respecto a la recta en el mismo borde.",
-            "**Efecto**: mueve la paleta de lado al golpear y la pelota se curva al cruzar.",
-            "**Velocidad**: cada golpe de un peloteo hace la pelota un poco más rápida, hasta que un peloteo largo va a toda velocidad.",
-            "**Modos**: Fácil, Medio o Difícil contra Hops, 2 jugadores en un móvil (mitad de arriba y mitad de abajo) o con teclado (W/S y las flechas), o En línea contra un amigo en tiempo real.",
+            "**Pala**: el centro de la pala es una devolución segura; el borde manda la bola abierta y puede sacarla de la mesa.",
+            "**Efecto**: desliza hacia arriba al golpear (o mantén ↑) para liftado, más rápido y profundo; hacia abajo (↓) para cortado, más lento y corto. Si mueves la pala de lado al golpear, la bola se curva.",
+            "**Remate**: tus devoluciones en un peloteo llenan un medidor de potencia. Cuando está lleno, toca REMATE (o pulsa S) y tu siguiente golpe es un remate rápido y profundo.",
+            "**Modos**: la Gira, una escalera de rivales con su propio estilo y un jefe cada 5 partidos; Fácil, Medio o Difícil contra Hops; y Clásico, el juego arcade del lago, con 2 jugadores en el mismo dispositivo y En línea.",
           ],
         },
         {
           type: "p",
-          text: "¿Eres nuevo? Activa **Enséñame** y Hops te dibuja adónde llegará la pelota y dónde poner tu paleta, con una frase que explica por qué. Las partidas con ayuda son práctica y no cuentan como victorias. Para ganar a Hops en Difícil, lee nuestros [trucos de ping pong](/es/guias/trucos-ping-pong/).",
+          text: "¿Eres nuevo? Activa **Enséñame** y Hops te muestra dónde botará la bola y un anillo brillante donde poner la pala, y te explica el centro seguro, el borde y los efectos. Para ganar más puntos, lee nuestros [trucos de ping pong](/es/guias/trucos-ping-pong/).",
         },
       ],
     },
@@ -173,7 +173,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Se puede jugar al ping pong online con un amigo?",
-      "Sí. En GameLake, elige En línea, luego Jugar con un amigo, y envía el enlace. Los dos juegan a la vez, cada uno en su pantalla, y la mesa arbitra cada golpe.",
+      "Sí. En GameLake, elige En línea, luego Jugar con un amigo, y envía el enlace. Las partidas en línea usan la versión arcade del juego: los dos juegan a la vez, cada uno en su pantalla, y la mesa arbitra cada golpe.",
     ],
   ],
   related: [

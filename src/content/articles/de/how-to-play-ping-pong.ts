@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "So spielst du Ping Pong: die Grundregeln, die Zählweise bis 11, wer wann aufschlägt, wie ein gültiger Aufschlag geht und wie das Onlinespiel läuft.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-09",
   answer:
     "Beim Ping Pong schlagen zwei Spieler einen leichten Ball mit Schlägern über ein Netz hin und her. Du bekommst einen Punkt, wenn dein Gegner den Ball verfehlt, ihn ins Netz oder neben den Tisch schlägt. Ein Satz geht bis **11 Punkte, und du musst mit 2 Punkten Vorsprung gewinnen**; der Aufschlag wechselt **alle zwei Punkte** zum anderen Spieler und ab 10:10 nach jedem Punkt.",
   sections: [
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Im Onlinespiel sind die Regeln auf die klassische Schlägerspiel-Version vereinfacht: Der Ball kommt direkt zu dir, ohne aufzuspringen, und du punktest, sobald er am anderen Schläger vorbeikommt. Zählweise und Aufschlag unten sind die echten.",
+          text: "Das Spiel auf GameLake hält sich auch an diese Regeln: Der Ball muss auf der anderen Seite aufspringen, ein Schlag ins Netz oder neben den Tisch kostet den Punkt, und zweimal Aufspringen auf deiner Seite ebenso. Nur der Tab Klassisch behält die einfachere Arcade-Version, in der der Ball direkt zu dir kommt und du punktest, wenn er am anderen Schläger vorbeigeht.",
         },
       ],
     },
@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Wer in einem Satz zuerst Rückschläger war, schlägt im nächsten zuerst auf. Auf GameLake schlägst du im ersten Spiel gegen Hops zuerst auf, in der Revanche schlägt er zuerst auf, und dieselbe Zwei-und-zwei-Regel mit einzelnen Aufschlägen ab 10:10 ist eingebaut.",
+          text: "Wer in einem Satz zuerst Rückschläger war, schlägt im nächsten zuerst auf. Auf GameLake ist dieselbe Zwei-und-zwei-Regel eingebaut, ab 10:10 mit je einem Aufschlag.",
         },
       ],
     },
@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Das Onlinespiel behält die Teile von Ping Pong, die auf dem Bildschirm Spaß machen. Du und Hops, die Schildkröte, steht euch an einem Tisch gegenüber, der auf dem See schwimmt. Du schiebst deinen Schläger an deinem Ende entlang; der Ball kommt ohne Aufspringen auf dem Tisch zu dir, und wenn er an einem Schläger vorbeikommt, bekommt der andere Spieler den Punkt. Bis 11, mit 2 Punkten Vorsprung, und der Aufschlag wechselt alle zwei Punkte.",
+          text: "Auf GameLake wird Ping Pong richtig gespielt, in einem Neon-Club, in 3D von hinter deinem Schläger gesehen. Du schiebst den Schläger nach links und rechts (am Handy im Streifen unter dem Tisch); der Ball hat Höhe, springt auf dem Tisch auf, kann das Netz streifen oder ins Aus gehen, und zweimal Aufspringen auf deiner Seite kostet den Punkt. Bis 11, mit 2 Punkten Vorsprung, der Aufschlag wechselt alle zwei Punkte.",
         },
         {
           type: "diagram",
@@ -136,20 +136,20 @@ const article: TranslatedArticle = {
           },
           alt: "Dein limettengrüner Schläger unten am Tisch mit fünf Pfeilen, die von ihm aufsteigen: gerade nach oben aus der Mitte und zu jedem Rand hin immer schräger.",
           caption:
-            "Wo der Ball deinen Schläger trifft, bestimmt seinen Winkel: Die Mitte schickt ihn gerade, die Ränder schicken ihn zur Seite.",
+            "Wo der Ball deinen Schläger trifft, zählt: Die Mitte ist ein sicherer Rückschlag, die Ränder spielen ihn weit raus.",
         },
         {
           type: "ul",
           items: [
-            "**Winkel**: Die Stelle, an der der Ball deinen Schläger trifft, bestimmt seine Richtung, ganz am Rand bis zu etwa 54 Grad von der Geraden.",
-            "**Effet**: Beweg deinen Schläger beim Schlag seitlich, und der Ball fliegt eine Kurve.",
-            "**Tempo**: Jeder Schlag in einem Ballwechsel macht den Ball etwas schneller, bis ein langer Ballwechsel richtig flott ist.",
-            "**Modi**: Leicht, Mittel oder Schwer gegen Hops, 2 Spieler an einem Handy (untere und obere Hälfte) oder an der Tastatur (W/S und die Pfeiltasten) oder Online in Echtzeit gegen einen Freund.",
+            "**Schläger**: Die Mitte des Schlägers ist ein sicherer Rückschlag; der Rand spielt den Ball weit raus und kann den Tisch verfehlen.",
+            "**Spin**: Wisch beim Schlag nach oben (oder halt ↑) für Topspin, schneller und länger; nach unten (↓) für Unterschnitt, langsamer und kürzer. Bewegst du den Schläger beim Schlag seitlich, fliegt der Ball eine Kurve.",
+            "**Schmetterball**: Deine Rückschläge in einem Ballwechsel füllen eine Power-Anzeige. Ist sie voll, tipp auf SCHMETTERN (oder drück S), und dein nächster Schlag wird ein schneller, langer Schmetterball.",
+            "**Modi**: die Tour, eine Leiter von Gegnern mit eigenem Stil und einem Boss in jedem 5. Match; Leicht, Mittel oder Schwer gegen Hops; und Klassisch, das Arcade-Spiel auf dem See, mit 2 Spielern an einem Gerät und Online.",
           ],
         },
         {
           type: "p",
-          text: "Neu dabei? Schalte **Zeig's mir** ein, und Hops zeichnet ein, wo der Ball ankommt und wo dein Schläger hinmuss, mit einem Satz, der erklärt, warum. Spiele mit Hilfe sind Training und zählen nicht als Sieg. Wie du Hops auf Schwer schlägst, steht in unseren [Tischtennis-Tipps](/de/ratgeber/tischtennis-tipps/).",
+          text: "Neu dabei? Schalte **Zeig's mir** ein, und Hops zeigt, wo der Ball aufspringt, und einen leuchtenden Ring, wohin dein Schläger muss, und erklärt die sichere Mitte, den Rand und den Spin. Wie du mehr Punkte machst, steht in unseren [Tischtennis-Tipps](/de/ratgeber/tischtennis-tipps/).",
         },
       ],
     },
@@ -173,7 +173,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Kann man Ping Pong online mit einem Freund spielen?",
-      "Ja. Wähl auf GameLake Online, dann Mit Freund spielen, und schick den Link. Ihr spielt gleichzeitig, jeder auf seinem eigenen Bildschirm, und der Tisch prüft jeden Schlag.",
+      "Ja. Wähl auf GameLake Online, dann „Mit Freund spielen“, und schick den Link. Online-Spiele laufen mit der Arcade-Version: Ihr spielt gleichzeitig, jeder auf seinem Bildschirm, und der Tisch entscheidet jeden Schlag.",
     ],
   ],
   related: [

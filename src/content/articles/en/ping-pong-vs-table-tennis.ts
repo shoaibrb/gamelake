@@ -8,7 +8,7 @@ const article: Article = {
   description:
     "Is ping pong the same as table tennis? The short answer, where the name ping-pong came from, who invented the game and how it became an Olympic sport.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-09",
   answer:
     "Ping pong and table tennis are **the same game**. Table tennis is the official name of the sport, used by the international federation and at the Olympics; ping pong is the everyday name, and it usually means a relaxed game at home, school or work. The name **ping-pong** started as a brand name for table tennis sets in England in 1901.",
   sections: [
@@ -120,7 +120,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Whatever you call it, you can play right now in your browser: the [GameLake ping pong game](/games/ping-pong-game/) puts you against Hops the turtle on a table floating on the lake, with Easy, Medium and Hard levels, 2 players on one device, and real-time games against a friend online. It keeps the real scoring (first to 11, win by 2, two serves each) and adds angles off the paddle, spin and a rally that speeds up.",
+          text: "Whatever you call it, you can play right now in your browser: the [GameLake ping pong game](/games/ping-pong-game/) is real table tennis in a neon club, seen in 3D from behind your paddle. The ball bounces on the table, can clip the net or go out, and you add topspin, backspin and sidespin, then fill a meter for a smash. Climb the Tour against rivals with their own styles, play Hops on Easy, Medium or Hard, or switch to Classic, the arcade game on the lake, with 2 players on one device and Online. It keeps the real scoring: first to 11, win by 2, two serves each.",
         },
         {
           type: "diagram",
@@ -133,7 +133,7 @@ const article: Article = {
           },
           alt: "The lake-style table from above with a lime paddle at the bottom and an orange paddle at the top; a dotted line leaves the lime paddle towards the right and curves back left as it crosses the net.",
           caption:
-            "The lake table: hit with the paddle's edge for angle, swipe for spin.",
+            "The Classic tab from above: hit with the paddle's edge for angle, swipe for spin.",
         },
         {
           type: "p",

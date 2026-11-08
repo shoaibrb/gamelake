@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Le ping-pong est-il du tennis de table ? La réponse courte, l'origine du nom ping-pong, qui a inventé le jeu et comment il est devenu un sport olympique.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-09",
   answer:
     "Le ping-pong et le tennis de table sont **le même jeu**. Tennis de table est le nom officiel du sport, utilisé par la fédération internationale et aux Jeux olympiques ; ping-pong est le nom de tous les jours, qui désigne en général une partie détendue à la maison, à l'école ou au travail. Le nom **ping-pong** est né comme marque de jeux de tennis de table en Angleterre, en 1901.",
   sections: [
@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Quel que soit le nom que vous lui donnez, vous pouvez jouer tout de suite dans votre navigateur : le [jeu de ping-pong de GameLake](/fr/jeux/jeu-de-ping-pong/) vous oppose à Hops la tortue sur une table qui flotte sur le lac, avec les niveaux Facile, Moyen et Difficile, 2 joueurs sur un appareil et des parties en temps réel contre un ami en ligne. Il garde le vrai compte des points (le premier à 11, deux points d'écart, deux services chacun) et ajoute les angles de la raquette, l'effet et des échanges qui accélèrent.",
+          text: "Quel que soit le nom que vous lui donnez, vous pouvez jouer tout de suite dans votre navigateur : le [jeu de ping-pong de GameLake](/fr/jeux/jeu-de-ping-pong/) est du vrai tennis de table dans un club néon, vu en 3D depuis derrière votre raquette. La balle rebondit sur la table, peut toucher le filet ou sortir, et vous donnez du lift, du coupé et de l'effet latéral, puis remplissez une jauge pour smasher. Grimpez dans la Tournée face à des adversaires au style bien à eux, affrontez Hops en Facile, Moyen ou Difficile, ou passez à Classique, le jeu d'arcade sur le lac, avec 2 joueurs sur le même appareil et En ligne. Le décompte est le vrai : en 11 points, 2 points d'écart, deux services chacun.",
         },
         {
           type: "diagram",
@@ -134,7 +134,7 @@ const article: TranslatedArticle = {
           },
           alt: "La table du lac vue du dessus, avec une raquette vert citron en bas et une raquette orange en haut ; des pointillés partent de la raquette vert citron vers la droite et reviennent vers la gauche en passant le filet.",
           caption:
-            "La table du lac : frappez avec le bord de la raquette pour l'angle, glissez pour l'effet.",
+            "L'onglet Classique vu de dessus : frappez avec le bord de la raquette pour l'angle, glissez pour l'effet.",
         },
         {
           type: "p",

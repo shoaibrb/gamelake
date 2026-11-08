@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Czy ping pong to to samo co tenis stołowy? Krótka odpowiedź, skąd wzięła się nazwa ping-pong, kto wymyślił tę grę i jak została sportem olimpijskim.",
   published: "2026-11-08",
-  updated: "2026-11-08",
+  updated: "2026-11-09",
   answer:
     "Ping pong i tenis stołowy to **ta sama gra**. Tenis stołowy to oficjalna nazwa dyscypliny, której używają międzynarodowa federacja i igrzyska olimpijskie; ping pong to nazwa potoczna, najczęściej oznaczająca luźną grę w domu, w szkole albo w pracy. Nazwa **ping-pong** zaczęła się od marki zestawów do tenisa stołowego, sprzedawanych w Anglii w 1901 roku.",
   sections: [
@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Jakkolwiek to nazwiesz, możesz zagrać od razu w przeglądarce: w [grze Ping Pong na GameLake](/pl/gry/ping-pong/) zmierzysz się z żółwiem Hopsem przy stole unoszącym się na jeziorze, na poziomach Łatwy, Średni i Trudny, we dwoje na jednym urządzeniu albo w czasie rzeczywistym ze znajomym online. Gra zachowuje prawdziwe liczenie punktów (do 11, przewaga dwóch punktów, po dwa serwy) i dodaje kąty odbicia od rakietki, rotację oraz wymianę, która z czasem przyspiesza.",
+          text: "Jakkolwiek to nazwiesz, możesz zagrać od razu w przeglądarce: [gra w ping ponga na GameLake](/pl/gry/ping-pong/) to prawdziwy tenis stołowy w neonowym klubie, widziany w 3D zza twojej paletki. Piłka odbija się od stołu, może zahaczyć o siatkę albo wyjść na aut, a ty grasz topspinem, podcięciem i rotacją boczną i napełniasz pasek, żeby zrobić smecz. Wspinaj się w Turnieju przeciw rywalom z własnym stylem, zagraj z Hopsem na poziomie Łatwym, Średnim lub Trudnym albo przejdź do trybu Klasyczny, zręcznościowej gry na jeziorze, z trybem 2 graczy na jednym urządzeniu i Online. Punkty liczy się jak w prawdziwej grze: do 11, z przewagą 2, po dwa serwisy.",
         },
         {
           type: "diagram",
@@ -134,7 +134,7 @@ const article: TranslatedArticle = {
           },
           alt: "Stół w stylu jeziora widziany z góry, z limonkową rakietką na dole i pomarańczową u góry; przerywana linia wychodzi od limonkowej rakietki w prawo i zakręca z powrotem w lewo, gdy mija siatkę.",
           caption:
-            "Stół na jeziorze: uderzaj krawędzią rakietki, żeby zmienić kąt, a przesunięciem palca nadasz rotację.",
+            "Zakładka Klasyczny z góry: odbijaj krawędzią paletki, żeby nadać kąt, i przeciągaj, żeby nadać rotację.",
         },
         {
           type: "p",

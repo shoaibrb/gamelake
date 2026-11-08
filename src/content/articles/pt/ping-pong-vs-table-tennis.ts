@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Ping pong e tênis de mesa são a mesma coisa? A resposta curta, de onde veio o nome ping-pong, quem inventou o jogo e como ele virou esporte olímpico.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-09",
   answer:
     "Ping pong e tênis de mesa são **o mesmo jogo**. Tênis de mesa é o nome oficial do esporte, usado pela federação internacional e nas Olimpíadas; ping pong é o nome do dia a dia e costuma indicar uma partida descontraída em casa, na escola ou no trabalho. O nome **ping-pong** começou como marca de kits de tênis de mesa na Inglaterra, em 1901.",
   sections: [
@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Chame como quiser, você pode jogar agora mesmo no navegador: o [jogo de ping pong do GameLake](/pt/jogos/jogo-de-ping-pong/) coloca você contra o Hops numa mesa que flutua no lago, com os níveis Fácil, Médio e Difícil, 2 jogadores no mesmo aparelho e partidas em tempo real contra um amigo online. Ele mantém a contagem de verdade (quem fizer 11 vence, com 2 de vantagem, dois saques para cada um) e acrescenta ângulos com a raquete, efeito e um rali que vai acelerando.",
+          text: "Seja qual for o nome, dá para jogar agora mesmo no navegador: o [jogo de ping pong do GameLake](/pt/jogos/jogo-de-ping-pong/) é tênis de mesa de verdade num clube neon, visto em 3D de trás da sua raquete. A bola quica na mesa, pode bater na rede ou sair, e você usa topspin, backspin e efeito lateral, e enche um medidor para dar a cortada. Suba na Turnê contra rivais com estilos próprios, jogue contra o Hops no Fácil, Médio ou Difícil, ou passe para o Clássico, o jogo arcade da lagoa, com 2 jogadores no mesmo aparelho e Online. A pontuação é a de verdade: até 11, vencendo por 2, com dois saques para cada um.",
         },
         {
           type: "diagram",
@@ -134,7 +134,7 @@ const article: TranslatedArticle = {
           },
           alt: "A mesa do lago vista de cima, com uma raquete verde-limão embaixo e uma laranja em cima; uma linha pontilhada sai da raquete verde-limão para a direita e se curva de volta para a esquerda ao cruzar a rede.",
           caption:
-            "A mesa do lago: bata com a borda da raquete para dar ângulo e deslize para dar efeito.",
+            "A aba Clássico vista de cima: bata com a borda da raquete para dar ângulo e deslize para dar efeito.",
         },
         {
           type: "p",

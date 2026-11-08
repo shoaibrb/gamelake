@@ -8,7 +8,7 @@ const article: Article = {
   description:
     "Learn how to play ping pong: the basic rules, how scoring to 11 works, who serves when, how to serve legally and how the online game plays.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-09",
   answer:
     "To play ping pong, two players hit a light ball back and forth over a net with paddles. You win a point when your opponent misses, hits the ball into the net or off the table. A game goes to **11 points, and you must win by 2**; the serve passes to the other player **every two points**, and every point once the score reaches 10–10.",
   sections: [
@@ -41,7 +41,7 @@ const article: Article = {
         },
         {
           type: "tip",
-          text: "In the online game the rules are simplified to the classic paddle-game version: the ball comes straight to you without bouncing, and you score whenever it gets past the other paddle. The scoring and serving below are the real ones.",
+          text: "The GameLake game plays by these rules too: the ball has to bounce on the other side, a shot into the net or off the table loses the point, and so do two bounces on your side. Only the Classic tab keeps the simpler arcade version, where the ball comes straight to you and you score when it gets past the other paddle.",
         },
       ],
     },
@@ -90,7 +90,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "The player who received first in one game serves first in the next. On GameLake you serve the first game against Hops, he serves first in the rematch, and the same two-and-two rule, with single serves from 10–10, is built in.",
+          text: "The player who received first in one game serves first in the next. On GameLake the same two-and-two rule, with single serves from 10–10, is built in.",
         },
       ],
     },
@@ -121,7 +121,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "The online game keeps the parts of ping pong that make it fun on a screen. You and Hops the turtle face each other on a table floating on the lake. You slide your paddle along your end; the ball comes to you without a table bounce, and if it gets past a paddle, the other player wins the point. First to 11, win by 2, with serves swapping every two points.",
+          text: "On GameLake, ping pong is played the real way, in a neon club seen in 3D from behind your paddle. You slide your paddle left and right (on a phone, in the strip under the table); the ball has height, bounces on the table, can clip the net or go out, and two bounces on your side lose the point. First to 11, win by 2, with serves switching every two points.",
         },
         {
           type: "diagram",
@@ -135,20 +135,20 @@ const article: Article = {
           },
           alt: "Your lime paddle at the bottom of the table with five arrows rising from it: straight up from the middle and leaning further out from each edge.",
           caption:
-            "Where the ball meets your paddle sets its angle: the middle sends it straight, the edges send it off to the side.",
+            "Where the ball meets your paddle matters: the middle is a safe return, the edges send it wide.",
         },
         {
           type: "ul",
           items: [
-            "**Angle**: the spot where the ball meets your paddle decides its direction, up to about 54 degrees from straight at the very edge.",
-            "**Spin**: move your paddle sideways as you hit and the ball curves on its way across.",
-            "**Speed**: every hit in a rally makes the ball a little faster, until a long rally is properly quick.",
-            "**Modes**: Easy, Medium or Hard against Hops, 2 players on one phone (top and bottom halves) or keyboard (W/S and the arrow keys), or Online against a friend in real time.",
+            "**Paddle**: the middle of the paddle is a safe return; the edge sends the ball wide, and can miss the table.",
+            "**Spin**: swipe up as you hit (or hold ↑) for topspin, faster and deeper; swipe down (↓) for backspin, slower and shorter. Moving the paddle sideways as you hit curves the ball.",
+            "**Smash**: your returns in a rally fill a power meter. When it's full, tap SMASH (or press S) and your next hit is a fast, deep smash.",
+            "**Modes**: the Tour, a ladder of rivals with their own styles and a boss every 5th match; Easy, Medium or Hard against Hops; and Classic, the arcade game on the lake, with 2 players on one device and Online.",
           ],
         },
         {
           type: "p",
-          text: "New to it? Turn on **Teach me** and Hops draws where the ball will arrive and where to put your paddle, with one line on why. Coached games are practice and don't count as wins. For ways to beat Hops on Hard, read our [ping pong tips](/guides/ping-pong-tips/).",
+          text: "New to it? Turn on **Teach me** and Hops shows where the ball will bounce and a glowing ring where to put your paddle, and explains the safe middle, the edge and spin. For ways to win more points, read our [ping pong tips](/guides/ping-pong-tips/).",
         },
       ],
     },
@@ -172,7 +172,7 @@ const article: Article = {
     ],
     [
       "Can you play ping pong online with a friend?",
-      "Yes. On GameLake, choose Online, then Play a friend, and send the link. You both play at the same time on your own screens, and the table referees every hit.",
+      "Yes. On GameLake, choose Online, then Play a friend, and send the link. Online matches use the arcade version of the game: you both play at the same time on your own screens, and the table referees every hit.",
     ],
   ],
   related: [

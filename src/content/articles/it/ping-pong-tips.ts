@@ -7,18 +7,18 @@ const article: TranslatedArticle = {
   title: "Consigli per il Ping Pong: come vincere più punti",
   seoTitle: "Consigli Ping Pong: angoli, effetto e come battere Hops | GameLake",
   description:
-    "Consigli per vincere a ping pong: colpisci con il bordo della racchetta, sfrutta le sponde, dai effetto, mira lontano dall'avversario e torna al centro.",
+    "Consigli per vincere a ping pong: il centro sicuro della racchetta, il bordo per chiudere, topspin e backspin, la schiacciata e gli avversari del Tour.",
   published: "2026-11-08",
-  updated: "2026-11-08",
+  updated: "2026-11-09",
   answer:
-    "Il modo più rapido per vincere più punti a ping pong è **smettere di rimandare la pallina dritta al centro**. Colpiscila con il bordo della racchetta per mandarla in diagonale, mira verso il lato che l'avversario non copre e torna al centro dopo ogni colpo. Dai **effetto** muovendo la racchetta mentre colpisci e parti appena il tuo avversario tocca la pallina.",
+    "Il modo più rapido per vincere più punti a ping pong è **tenere prima la pallina sul tavolo e cercare il colpo vincente solo dopo**. Usa il centro della racchetta per le risposte sicure e il bordo solo quando vuoi mandare la pallina larga, mira al lato che l'avversario non copre e torna al centro dopo ogni colpo. Alterna **topspin e backspin**, e tieni la schiacciata per una pallina su cui sei ben piazzato.",
   sections: [
     {
-      heading: "1. Colpisci con i bordi, non con il centro",
+      heading: "1. Gioca col centro, usa il bordo apposta",
       blocks: [
         {
           type: "p",
-          text: "Nel [gioco Ping Pong di GameLake](/it/giochi/ping-pong/) la pallina lascia la racchetta con un angolo che dipende dal punto in cui la colpisci. Il centro la rimanda dritta, ed è la palla più facile da restituire del mondo. Più ti sposti verso un bordo, più l'angolo è stretto, fino a circa 54 gradi rispetto alla linea dritta proprio sull'estremità.",
+          text: "Nel [gioco di ping pong di GameLake](/it/giochi/ping-pong/) conta dove la pallina tocca la racchetta. Il centro è una risposta sicura che ricade tranquilla sul tavolo. Il bordo manda la pallina larga: così si vincono i punti, ma è anche così che finisce fuori dal tavolo. Usa il centro quando sei in difficoltà o sotto pressione, e il bordo quando sei ben piazzato.",
         },
         {
           type: "diagram",
@@ -31,46 +31,46 @@ const article: TranslatedArticle = {
           },
           alt: "Un tavolo da ping pong visto dall'alto. Una linea tratteggiata parte dal bordo destro della racchetta lime in basso, supera la rete in diagonale, rimbalza sulla sponda destra (punto lime) e arriva dall'altra parte, ben a sinistra della racchetta arancione.",
           caption:
-            "Tracciata con la fisica del gioco: una palla colpita con il bordo destro della tua racchetta rimbalza sulla sponda e arriva lontano dal centro.",
+            "In Classico, tracciato con la fisica del gioco: una pallina che parte dal bordo destro della tua racchetta va larga, rimbalza sulla sponda e arriva lontanissima dal centro.",
         },
         {
           type: "p",
-          text: "Per sfruttarlo, arriva presto sulla pallina e mettiti un po' di lato, così cade sulla parte della racchetta che scegli tu. Rincorrere la pallina all'ultimo momento dà quasi sempre un colpo centrale.",
-        },
-      ],
-    },
-    {
-      heading: "2. Mira lontano dal tuo avversario",
-      blocks: [
-        {
-          type: "p",
-          text: "Guarda l'altra racchetta prima di colpire. Se è a sinistra, manda la pallina a destra, e viceversa. Così l'avversario deve attraversare tutta la larghezza del tavolo e, più lo scambio si fa veloce, meno tempo ha per farlo.",
-        },
-        {
-          type: "p",
-          text: "È esattamente quello che fa Hops in Difficile: colpisce la pallina fuori centro apposta, perché voli lontano dalla tua racchetta. Guarda da che parte si inclina e vedrai il colpo in arrivo.",
+          text: "Per usare il bordo apposta, arriva presto sulla pallina e mettiti un po' di lato, così tocca la parte della racchetta che scegli tu. Se la rincorri all'ultimo momento, la colpisci con la parte della racchetta che capita.",
         },
       ],
     },
     {
-      heading: "3. Leggi le sponde",
+      heading: "2. Mira lontano dall'avversario",
       blocks: [
         {
           type: "p",
-          text: "Una pallina ripida rimbalza sulla sponda laterale con lo stesso angolo con cui è arrivata, come la luce su uno specchio. I principianti corrono dove la pallina sta andando e arrivano alla sponda proprio mentre rimbalza via. Meglio immaginare il rimbalzo e andare dove la pallina **tornerà**.",
+          text: "Prima di colpire, guarda l'altra racchetta. Se è a sinistra, manda la pallina a destra, e viceversa. Così l'avversario deve attraversare tutto il tavolo, e più lo scambio è veloce, meno tempo ha per farlo.",
+        },
+        {
+          type: "p",
+          text: "Nel Tour chi ti mette più alla prova è Hoot il gufo: ribatte tutto, quindi abbi pazienza e sposta la pallina da un lato all'altro finché non si apre un varco.",
+        },
+      ],
+    },
+    {
+      heading: "3. Leggi il rimbalzo",
+      blocks: [
+        {
+          type: "p",
+          text: "La pallina ha altezza e rimbalza nella tua metà prima che tu la colpisca, quindi non inseguirla dov'è adesso: guarda dove rimbalzerà e da dove salirà verso la tua racchetta. Due rimbalzi nella tua metà ti fanno perdere il punto, quindi muoviti presto invece di aspettare. Il topspin arriva veloce e profondo, il backspin si ferma corto.",
         },
         {
           type: "tip",
-          text: "Attiva **Insegnami** e Hops disegna tutto il percorso per te: un punto luminoso dove arriverà la pallina e una racchetta fantasma dove dovrebbe stare la tua. Dopo qualche scambio inizierai a vedere i rimbalzi da solo. Le partite con aiuto sono allenamento, quindi non contano come vittorie.",
+          text: "Attiva **Insegnami** e Hops ti mostra dove rimbalzerà la pallina e un anello luminoso dove mettere la racchetta. Dopo qualche scambio leggerai il rimbalzo da solo. Nella scheda Classico la pallina non rimbalza sul tavolo; lì guarda invece le sponde laterali.",
         },
       ],
     },
     {
-      heading: "4. Dai effetto per curvare la pallina",
+      heading: "4. Usa l'effetto: topspin, backspin e laterale",
       blocks: [
         {
           type: "p",
-          text: "Nel tennistavolo vero, sfiorare la pallina mentre la colpisci le dà rotazione, e la rotazione la fa curvare e schizzare sul tavolo. Nel gioco, muovere la racchetta di lato nel momento del colpo dà alla pallina un effetto laterale: curva lungo il tragitto e più veloce è il tuo movimento, più ampia è la curva.",
+          text: "Nel vero tennis da tavolo, spazzolare la pallina la fa girare, e la rotazione cambia come vola e come rimbalza. Nel gioco, scorri verso l'alto mentre colpisci (o tieni ↑, o alza il mouse) per il **topspin**: la pallina va più veloce e profonda. Scorri verso il basso (↓) per il **backspin**: più lenta, cade più corta. Se muovi la racchetta di lato mentre colpisci, dai **effetto laterale** e la pallina curva.",
         },
         {
           type: "diagram",
@@ -83,14 +83,14 @@ const article: TranslatedArticle = {
           },
           alt: "Una linea tratteggiata parte dal centro della racchetta lime e si piega con regolarità verso destra mentre attraversa il tavolo, arrivando a destra della racchetta arancione.",
           caption:
-            "Un colpo centrale con un rapido movimento verso destra: la pallina parte dritta e poi si piega mentre avanza.",
+            "L'effetto laterale visto dall'alto (Classico): un colpo col centro e una strisciata veloce a destra parte dritto e poi si piega.",
         },
         {
           type: "ul",
           items: [
-            "L'effetto funziona meglio con un tiro che sembra dritto: l'avversario si sposta dove la pallina sembra andare, e lei si piega altrove.",
-            "Una pallina che colpisce una sponda perde quasi tutto l'effetto e curva un po' all'indietro.",
-            "Quando la pallina che ti arriva ha effetto, non metterti sulla sua linea dritta: incontrala dove la porta la curva.",
+            "Alternali: un topspin profondo seguito da un backspin corto costringe l'avversario ad andare avanti e indietro, oltre che di lato.",
+            "L'effetto laterale funziona meglio su un colpo che sembra dritto: l'avversario va dove punta la pallina, e lei si allontana.",
+            "Contro Pinch il granchio, che dà effetto a ogni colpo, non restare sulla linea dritta della pallina: guarda dove curva e prendila lì.",
           ],
         },
       ],
@@ -100,71 +100,65 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Dopo ogni colpo, riporta la racchetta verso il centro della tua metà campo. Dal centro raggiungi una pallina mandata da entrambe le parti; da un angolo, un buon colpo in diagonale ti batte. Hops lo fa a ogni livello, ed è per questo che è così difficile fregarlo con un semplice tiro dritto.",
+          text: "Dopo ogni colpo, riporta la racchetta al centro della tua metà. Dal centro arrivi su una pallina mandata da qualsiasi lato; da un angolo, basta una pallina larga per batterti. Sul telefono fai scorrere il pollice nella striscia sotto il tavolo, così non copre mai la pallina.",
         },
       ],
     },
     {
-      heading: "6. Muoviti presto quando lo scambio accelera",
+      heading: "6. Conosci il tuo avversario",
       blocks: [
         {
           type: "p",
-          text: "Ogni colpo di uno scambio rende la pallina un po' più veloce, quindi gli scambi lunghi sono dove si vincono e si perdono più punti. Parti nel momento in cui l'avversario tocca la pallina, senza aspettare di vedere dove va. Sul telefono bastano brevi trascinamenti: la racchetta si muove un po' più veloce del tuo dito, così copri il tavolo senza dover spazzare tutto lo schermo.",
+          text: "Ogni avversario del Tour ha il suo stile, e gli avversari migliorano man mano che sali. Se riconosci lo stile, sai cosa fare:",
         },
         {
           type: "table",
-          head: ["Livello", "Come gioca Hops"],
+          head: ["Avversario", "Stile", "Cosa fare"],
           rows: [
-            [
-              "Facile",
-              "Lento a reagire e spesso valuta male la pallina: un buon posto per imparare gli angoli.",
-            ],
-            [
-              "Medio",
-              "Una sfida equilibrata: mira un po' e ogni tanto aggiunge un po' di effetto.",
-            ],
-            [
-              "Difficile",
-              "Reagisce veloce, mira lontano da te e dà effetto con il movimento della racchetta.",
-            ],
+            ["Pip il pinguino", "Un po' di tutto", "Riscaldati: allena le risposte sicure e l'effetto."],
+            ["Pinch il granchio", "Dà effetto a ogni colpo", "Guarda dove curva la pallina, non la sua linea dritta."],
+            ["Hoot il gufo", "Ribatte tutto", "Abbi pazienza e gioca largo."],
+            ["Zap la rana", "Schiaccia le palle alte", "Tieni bassi i tuoi colpi."],
+            ["Dash la volpe (più avanti)", "Smorzate corte", "Stai pronto per le palline che cadono vicino alla rete."],
+            ["DJ Octo (ogni 5 partite)", "Il boss, al meglio dei 3 set", "Dosa le forze: un set perso non è una partita persa."],
           ],
         },
       ],
     },
     {
-      heading: "7. Servi con uno scopo",
+      heading: "7. Riempi la barra, poi schiaccia",
       blocks: [
         {
           type: "p",
-          text: "Quando servi, mettiti in linea lontano dalla racchetta dell'avversario e muoviti mentre servi: il servizio prende un po' del movimento della tua racchetta sotto forma di effetto. In una partita vera, un servizio corto e basso che rimbalza vicino alla rete è più difficile da attaccare di uno forte e alto. In ogni caso, pensa al servizio come al primo colpo dello scambio, non solo come al modo di iniziarlo.",
+          text: "Ogni risposta in uno scambio riempie la tua barra della potenza. Quando è piena, tocca **SCHIACCIATA** (o premi S) e il colpo successivo è una schiacciata veloce e profonda, difficilissima da ribattere. Non sprecarla: tieni vivo lo scambio, scegli una pallina su cui sei ben piazzato e mandala lontano dall'avversario.",
         },
         {
           type: "p",
-          text: "Quando sei pronto, porta i tuoi angoli online e **Sfida un amico** in tempo reale. Per regole e punteggio, guarda [come si gioca a ping pong](/it/guide/regole-ping-pong/).",
+          text: "Ogni vittoria nel Tour vale da 1 a 3 stelle: 3 se l'avversario fa in media 3 punti o meno a set, 2 se ne fa 6 o meno. Con la mappa del Tour puoi rigiocare qualsiasi partita che hai già raggiunto per conquistarle. Per regole e punteggio, leggi [come si gioca a ping pong](/it/guide/regole-ping-pong/).",
         },
       ],
     },
   ],
   faq: [
     [
-      "Come si migliora in fretta a ping pong?",
-      "Colpisci con i bordi della racchetta per creare angoli, mira lontano dall'avversario e torna al centro dopo ogni colpo. Allenarti contro un avversario costante, come Hops in Facile o Medio, costruisce queste abitudini in poco tempo.",
+      "Come migliorare in fretta a ping pong?",
+      "Tieni la pallina sul tavolo con il centro della racchetta, mira lontano dall'avversario, torna al centro dopo ogni colpo e comincia ad alternare topspin e backspin. Allenarti contro Hops a Facile o Medio ti fa prendere queste abitudini in fretta.",
     ],
     [
       "Come si dà effetto alla pallina da ping pong?",
-      "Nel tennistavolo vero si sfiora la pallina con la racchetta invece di colpirla piatta. Nel gioco di GameLake muovi la racchetta di lato nel momento del colpo: più veloce è il movimento, più la pallina curva.",
+      "Nel vero tennis da tavolo spazzoli la pallina con la racchetta invece di colpirla piatta. Nel gioco di GameLake scorri verso l'alto mentre colpisci per il topspin, verso il basso per il backspin, e muovi la racchetta di lato per l'effetto laterale, che fa curvare la pallina.",
     ],
     [
-      "Come si batte Hops in Difficile?",
-      "Arriva presto sulla pallina, mandala dal lato opposto alla sua racchetta usando il bordo della tua, e sfrutta rimbalzi sulle sponde ed effetto così che la sua prima previsione sia sbagliata. Gli scambi lunghi diventano veloci, quindi muoviti appena lui colpisce.",
+      "Come si prendono 3 stelle nel Tour?",
+      "Vinci tenendo l'avversario in media a 3 punti o meno a set. Se lo tieni a 6 o meno prendi 2 stelle, e qualsiasi vittoria ne vale almeno 1. Puoi rigiocare qualsiasi partita che hai già raggiunto dalla mappa del Tour.",
     ],
     [
-      "Perché la pallina diventa sempre più veloce?",
-      "Ogni colpo di uno scambio aggiunge un po' di velocità, fino a un massimo, quindi gli scambi lunghi diventano più difficili. La velocità si azzera a ogni nuovo servizio.",
+      "Cos'è la barra della schiacciata?",
+      "Una barra della potenza che si riempie con le tue risposte in uno scambio. Quando è piena, tocca SCHIACCIATA (o premi S) e il colpo successivo è una schiacciata veloce e profonda, difficilissima da ribattere.",
     ],
     [
       "Le partite con aiuto contano?",
-      "No. Con Insegnami attivo, Hops ti mostra dove andare e il gioco rallenta un po', quindi quelle partite sono allenamento e restano fuori dalle tue vittorie e dalla Classifica.",
+      "No. Con Insegnami attivo, Hops ti mostra dove rimbalzerà la pallina e dove mettere la racchetta, quindi quelle partite sono allenamento e non finiscono in classifica.",
     ],
   ],
   related: [

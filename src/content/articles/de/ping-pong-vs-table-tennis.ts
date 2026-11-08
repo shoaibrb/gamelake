@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Ist Ping Pong dasselbe wie Tischtennis? Die kurze Antwort, woher der Name Ping-Pong kommt, wer das Spiel erfand und wie es olympisch wurde.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-09",
   answer:
     "Ping Pong und Tischtennis sind **dasselbe Spiel**. Tischtennis ist der offizielle Name des Sports, den der internationale Verband und die Olympischen Spiele verwenden; Ping Pong ist der Alltagsname und meint meist ein lockeres Spiel zu Hause, in der Schule oder bei der Arbeit. Der Name **Ping-Pong** begann 1901 in England als Markenname für Tischtennis-Sets.",
   sections: [
@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Egal wie du es nennst, du kannst gleich im Browser spielen: Das [Ping-Pong-Spiel von GameLake](/de/spiele/ping-pong-spiel/) stellt dich an einem Tisch, der auf dem See schwimmt, gegen Hops, die Schildkröte, mit den Levels Leicht, Mittel und Schwer, 2 Spielern an einem Gerät und Echtzeit-Spielen online gegen einen Freund. Es behält die echte Zählweise (bis 11, mit 2 Punkten Vorsprung, je zwei Aufschläge) und bringt Winkel über die Schlägerkante, Effet und einen Ballwechsel, der immer schneller wird.",
+          text: "Egal, wie du es nennst, du kannst sofort im Browser spielen: Das [Ping-Pong-Spiel von GameLake](/de/spiele/ping-pong-spiel/) ist echtes Tischtennis in einem Neon-Club, in 3D von hinter deinem Schläger gesehen. Der Ball springt auf dem Tisch auf, kann das Netz streifen oder ins Aus gehen, und du spielst Topspin, Unterschnitt und Seitenschnitt und füllst eine Anzeige für den Schmetterball. Kletter in der Tour gegen Gegner mit eigenem Stil nach oben, spiel gegen Hops auf Leicht, Mittel oder Schwer, oder wechsel zu Klassisch, dem Arcade-Spiel auf dem See, mit 2 Spielern an einem Gerät und Online. Gezählt wird wie im echten Spiel: bis 11, mit 2 Punkten Vorsprung, je zwei Aufschläge.",
         },
         {
           type: "diagram",
@@ -134,7 +134,7 @@ const article: TranslatedArticle = {
           },
           alt: "Der See-Tisch von oben mit einem limettengrünen Schläger unten und einem orangefarbenen oben; eine gepunktete Linie verlässt den limettengrünen Schläger nach rechts und biegt beim Überqueren des Netzes zurück nach links.",
           caption:
-            "Der See-Tisch: mit der Schlägerkante für Winkel spielen, wischen für Effet.",
+            "Der Tab Klassisch von oben: mit der Schlägerkante für den Winkel, wischen für Effet.",
         },
         {
           type: "p",

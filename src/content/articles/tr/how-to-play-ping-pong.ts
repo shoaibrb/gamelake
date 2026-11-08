@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Masa tenisi nasıl oynanır: temel kurallar, 11 sayıya kadar puanlama, servisi kimin ne zaman attığı, kurallara uygun servis ve online oyunun işleyişi.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-09",
   answer:
     "Masa tenisinde (pinpon) iki oyuncu raketlerle hafif bir topu filenin üstünden karşılıklı vurur. Rakibin topu kaçırınca, fileye vurunca ya da masanın dışına atınca sayı senindir. Bir oyun **11 sayıya kadar oynanır ve 2 sayı farkla kazanılır**; servis **her iki sayıda bir** diğer oyuncuya geçer, skor 10–10 olunca da her sayıda değişir.",
   sections: [
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Online oyunda kurallar klasik raket oyunu sürümüne göre sadeleştirildi: top masada sekmeden doğrudan sana gelir ve öbür raketin arkasına geçtiği her seferde sayı alırsın. Aşağıdaki puanlama ve servis kuralları ise gerçekleriyle aynı.",
+          text: "GameLake'teki oyun da bu kurallara uyar: top öbür tarafta sekmeli, fileye ya da masanın dışına giden vuruş sayıyı kaybettirir, senin tarafında iki sekme de öyle. Yalnızca Klasik sekmesi daha basit arcade sürümünü korur; orada top doğrudan sana gelir ve öbür raketi geçince sayı alırsın.",
         },
       ],
     },
@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Bir oyunda önce karşılayan oyuncu, sonraki oyunda önce servis atar. GameLake'te Hops'a karşı ilk oyunda servisi sen atarsın, rövanşta o başlar; ikişer servis kuralı ve 10–10'dan sonra tek servis de oyunun içinde.",
+          text: "Bir sette ilk servisi karşılayan, sonraki sette ilk servisi atar. GameLake'te aynı ikişer servis kuralı, 10–10'dan sonra da birer servisle birlikte hazır gelir.",
         },
       ],
     },
@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Online oyun, masa tenisini ekranda eğlenceli kılan kısımları korur. Sen ve kaplumbağa Hops gölde yüzen bir masada karşı karşıyasınız. Raketini kendi ucunda kaydırırsın; top sana masada sekmeden gelir ve bir raketin arkasına geçerse sayıyı diğer oyuncu alır. 11'e ilk ulaşan kazanır, 2 sayı fark gerekir ve servis her iki sayıda bir değişir.",
+          text: "GameLake'te masa tenisi gerçek haliyle, raketinin arkasından 3D görülen neon bir kulüpte oynanır. Raketini sağa sola kaydırırsın (telefonda masanın altındaki şeritte); topun yüksekliği vardır, masada seker, fileye takılabilir ya da dışarı çıkabilir ve senin tarafında iki sekme sayıyı kaybettirir. 2 farkla 11'e kadar oynanır, servis her iki sayıda bir değişir.",
         },
         {
           type: "diagram",
@@ -136,20 +136,20 @@ const article: TranslatedArticle = {
           },
           alt: "Masanın altında açık yeşil raketin ve ondan yükselen beş ok: ortadan dümdüz yukarı, kenarlara doğru gittikçe daha fazla yana yatan oklar.",
           caption:
-            "Topun raketine değdiği yer açısını belirler: orta düz gönderir, kenarlar yana gönderir.",
+            "Topun raketine nerede değdiği önemlidir: ortası güvenli bir dönüştür, kenarlar topu açığa gönderir.",
         },
         {
           type: "ul",
           items: [
-            "**Açı**: topun rakete değdiği nokta yönünü belirler; en uçta düz çizgiden yaklaşık 54 dereceye kadar.",
-            "**Falso**: vururken raketini yana oynatırsan top karşıya giderken kavis çizer.",
-            "**Hız**: bir rallideki her vuruş topu biraz daha hızlandırır, ta ki uzun bir ralli gerçekten hızlanana kadar.",
-            "**Modlar**: Hops'a karşı Kolay, Orta ya da Zor, tek telefonda (üst ve alt yarı) ya da klavyede (W/S ve ok tuşları) 2 oyuncu ya da gerçek zamanlı Çevrimiçi bir arkadaşa karşı.",
+            "**Raket**: raketin ortası güvenli bir dönüştür; kenarı topu açığa gönderir ve masayı ıskalatabilir.",
+            "**Falso**: vururken yukarı kaydır (ya da ↑'yi basılı tut), topspin daha hızlı ve derin gider; aşağı kaydır (↓), backspin daha yavaş ve kısa gider. Vururken raketi yana oynatırsan top kavis çizer.",
+            "**Smaç**: bir rallideki dönüşlerin güç göstergesini doldurur. Dolunca SMAÇ'a dokun (ya da S'ye bas), sıradaki vuruşun hızlı ve derin bir smaç olur.",
+            "**Modlar**: kendi tarzı olan rakiplerden oluşan ve her 5. maçta bir patronun çıktığı Tur; Hops'a karşı Kolay, Orta ya da Zor; ve göldeki arcade oyunu Klasik, aynı cihazda 2 oyuncu ve Çevrimiçi ile.",
           ],
         },
         {
           type: "p",
-          text: "Yeni misin? **Öğret**'i aç; Hops topun nereye geleceğini ve raketini nereye koyman gerektiğini çizer, nedenini de tek satırda söyler. Yardımlı oyunlar antrenmandır ve galibiyet sayılmaz. Zor'da Hops'u yenmenin yolları için [masa tenisi taktiklerimizi](/tr/rehberler/masa-tenisi-taktikleri/) oku.",
+          text: "Yeni misin? **Öğret**'i aç; Hops topun nerede sekeceğini ve raketini koyman gereken parlayan halkayı gösterir, güvenli ortayı, kenarı ve falsoyu anlatır. Daha çok sayı kazanmak için [masa tenisi taktiklerimizi](/tr/rehberler/masa-tenisi-taktikleri/) oku.",
         },
       ],
     },
@@ -173,7 +173,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Arkadaşımla online masa tenisi oynayabilir miyim?",
-      "Evet. GameLake'te Çevrimiçi'ni, sonra Arkadaşınla oyna'yı seç ve bağlantıyı gönder. İkiniz aynı anda kendi ekranınızda oynarsınız ve her vuruşu masa yönetir.",
+      "Evet. GameLake'te Çevrimiçi'ni, sonra Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Çevrimiçi maçlar oyunun arcade sürümüyle oynanır: ikiniz aynı anda kendi ekranınızda oynarsınız, her vuruşa masa hakemlik eder.",
     ],
   ],
   related: [

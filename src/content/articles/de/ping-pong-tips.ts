@@ -7,18 +7,18 @@ const article: TranslatedArticle = {
   title: "Tischtennis Tipps: So machst du mehr Punkte beim Ping Pong",
   seoTitle: "Tischtennis Tipps: Winkel, Effet und Taktik | GameLake",
   description:
-    "Tischtennis-Tipps, die Punkte bringen: mit der Schlägerkante spielen, Banden nutzen, Effet geben, weg vom Gegner zielen und zurück zur Mitte.",
+    "Tischtennis-Tipps, die Punkte bringen: sichere Schlägermitte, der Rand für Gewinnschläge, Topspin und Unterschnitt, der Schmetterball und die Tour-Gegner.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-09",
   answer:
-    "Am schnellsten machst du beim Ping Pong mehr Punkte, wenn du **aufhörst, den Ball durch die Mitte zurückzuspielen**. Nimm ihn mit der Kante deines Schlägers, damit er schräg wegfliegt, ziel auf die Seite, die dein Gegner nicht deckt, und rutsch nach jedem Schlag zurück in die Mitte. Gib **Effet**, indem du den Schläger beim Schlag bewegst, und beweg dich, sobald dein Gegner schlägt.",
+    "Am schnellsten machst du beim Ping Pong mehr Punkte, wenn du **den Ball zuerst auf dem Tisch hältst und erst dann den Gewinnschlag suchst**. Nimm die Schlägermitte für sichere Rückschläge und den Rand nur, wenn du den Ball weit rausspielen willst, ziel auf die Seite, die dein Gegner nicht deckt, und schieb dich nach jedem Schlag zurück in die Mitte. Misch **Topspin und Unterschnitt**, und heb dir den Schmetterball für einen Ball auf, zu dem du gut stehst.",
   sections: [
     {
-      heading: "1. Spiel mit den Kanten, nicht mit der Mitte",
+      heading: "1. Spiel mit der Mitte, nutz den Rand gezielt",
       blocks: [
         {
           type: "p",
-          text: "Im [Ping-Pong-Spiel von GameLake](/de/spiele/ping-pong-spiel/) verlässt der Ball deinen Schläger in einem Winkel, der davon abhängt, wo er auf ihm landet. Die Mitte schickt ihn gerade zurück, und das ist der leichteste Ball der Welt. Je weiter außen zu einer Kante hin, desto schräger fliegt er, ganz am Ende bis zu etwa 54 Grad von der Geraden.",
+          text: "Im [Ping-Pong-Spiel von GameLake](/de/spiele/ping-pong-spiel/) zählt, wo der Ball deinen Schläger trifft. Die Mitte ist ein sicherer Rückschlag, der ruhig auf dem Tisch landet. Der Rand spielt den Ball weit raus: So machst du Punkte, aber so landen Bälle auch neben dem Tisch. Nimm die Mitte, wenn du unter Druck bist oder dich strecken musst, und den Rand, wenn du gut stehst.",
         },
         {
           type: "diagram",
@@ -31,11 +31,11 @@ const article: TranslatedArticle = {
           },
           alt: "Ein Tischtennistisch von oben. Eine gepunktete Linie verlässt die rechte Kante des limettengrünen Schlägers unten, fliegt steil übers Netz, prallt von der rechten Bande ab (limettengrüner Punkt) und kommt auf der anderen Seite weit links vom orangefarbenen Schläger an.",
           caption:
-            "Mit der Physik des Spiels nachgezeichnet: Ein Ball von der rechten Kante deines Schlägers prallt von der Bande ab und kommt weit weg von der Mitte an.",
+            "In Klassisch, mit der Physik des Spiels nachgezeichnet: Ein Ball von der rechten Kante deines Schlägers fliegt weit raus, prallt von der Bande ab und kommt weit weg von der Mitte an.",
         },
         {
           type: "p",
-          text: "Dafür musst du früh am Ball sein und dich etwas seitlich davon hinstellen, damit er auf dem Teil des Schlägers landet, den du willst. Wer dem Ball im letzten Moment hinterherjagt, trifft fast immer mit der Mitte.",
+          text: "Um den Rand gezielt zu nutzen, sei früh am Ball und stell dich etwas seitlich davon hin, damit er den Teil des Schlägers trifft, den du willst. Wer dem Ball im letzten Moment hinterherjagt, trifft mit dem Teil, der gerade da ist.",
         },
       ],
     },
@@ -48,29 +48,29 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Genau das macht Hops auf Schwer: Er nimmt den Ball absichtlich außermittig, damit er von deinem Schläger wegfliegt. Achte darauf, wohin er sich lehnt, dann siehst du es kommen.",
+          text: "In der Tour prüft dich Hoot, die Eule, darin am meisten: Sie kriegt alles zurück, also bleib geduldig und spiel den Ball von einer Seite zur anderen, bis sich eine Lücke öffnet.",
         },
       ],
     },
     {
-      heading: "3. Lies die Banden",
+      heading: "3. Lies den Absprung",
       blocks: [
         {
           type: "p",
-          text: "Ein steiler Ball prallt im selben Winkel von der Seitenbande ab, in dem er ankommt, wie Licht von einem Spiegel. Anfänger laufen dorthin, wohin der Ball gerade fliegt, und kommen an der Bande an, wenn er gerade wegprallt. Stell dir stattdessen den Abpraller vor und geh dorthin, wo der Ball **zurückkommt**.",
+          text: "Der Ball hat Höhe und springt auf deiner Seite auf, bevor du ihn triffst. Lauf also nicht dorthin, wo er gerade ist, sondern schau, wo er aufspringt und wo er zu deinem Schläger hochkommt. Zweimal Aufspringen auf deiner Seite kostet den Punkt, beweg dich also früh, statt zu warten. Topspin kommt schnell und lang, Unterschnitt bleibt kurz.",
         },
         {
           type: "tip",
-          text: "Schalte **Zeig's mir** ein, und Hops zeichnet dir den ganzen Weg ein, einen leuchtenden Punkt, wo der Ball ankommt, und einen Geisterschläger, wo deiner hinmuss. Nach ein paar Ballwechseln siehst du die Abpraller selbst. Spiele mit Hilfe sind Training und zählen nicht als Sieg.",
+          text: "Schalte **Zeig's mir** ein, und Hops zeigt, wo der Ball aufspringt, und einen leuchtenden Ring, wohin dein Schläger muss. Nach ein paar Ballwechseln liest du den Absprung selbst. Im Tab Klassisch springt der Ball nicht auf dem Tisch auf; dort achtest du stattdessen auf die Seitenbanden.",
         },
       ],
     },
     {
-      heading: "4. Gib Effet, damit der Ball eine Kurve fliegt",
+      heading: "4. Spiel mit Spin: Topspin, Unterschnitt und Seitenschnitt",
       blocks: [
         {
           type: "p",
-          text: "Im echten Tischtennis bekommt der Ball Drall, wenn du ihn beim Schlag streifst, und der Drall lässt ihn ausbrechen und vom Tisch wegspringen. Im Spiel gibst du dem Ball seitlichen Effet, indem du den Schläger im Moment des Treffers seitwärts bewegst: Er fliegt dann eine Kurve, und je schneller du wischst, desto stärker die Kurve.",
+          text: "Im echten Tischtennis bringt Streifen den Ball in Rotation, und die Rotation ändert, wie er fliegt und aufspringt. Im Spiel wischst du beim Schlag nach oben (oder hältst ↑ oder ziehst die Maus hoch) für **Topspin**: Der Ball wird schneller und länger. Nach unten (↓) gibt es **Unterschnitt**: langsamer und kürzer. Bewegst du den Schläger beim Schlag seitlich, gibst du **Seitenschnitt**, und der Ball fliegt eine Kurve.",
         },
         {
           type: "diagram",
@@ -83,14 +83,14 @@ const article: TranslatedArticle = {
           },
           alt: "Eine gepunktete Linie verlässt die Mitte des limettengrünen Schlägers und biegt sich beim Überqueren des Tischs gleichmäßig nach rechts, sodass sie rechts vom orangefarbenen Schläger ankommt.",
           caption:
-            "Ein Treffer mit der Mitte und schnellem Wisch nach rechts: Der Ball startet gerade und biegt unterwegs ab.",
+            "Seitenschnitt von oben (Klassisch): Ein Schlag mit der Mitte und ein schnelles Wischen nach rechts startet gerade und biegt dann ab.",
         },
         {
           type: "ul",
           items: [
-            "Effet wirkt am besten bei einem Schlag, der gerade aussieht: Dein Gegner geht dorthin, wohin der Ball fliegt, und er biegt ab.",
-            "Ein Ball, der eine Bande trifft, verliert den Großteil seines Effets und biegt ein wenig zurück.",
-            "Kommt ein Ball mit Effet auf dich zu, stell dich nicht auf seine gerade Linie: Nimm ihn dort, wohin die Kurve ihn trägt.",
+            "Misch die Schläge: Ein langer Topspin und danach ein kurzer Unterschnitt zwingen deinen Gegner nach vorn und hinten, nicht nur zur Seite.",
+            "Seitenschnitt wirkt am besten bei einem Ball, der gerade aussieht: Dein Gegner läuft dorthin, wohin der Ball zeigt, und er biegt weg.",
+            "Gegen Pinch, die Krabbe, die jeden Ball anschneidet, bleib nicht auf der geraden Linie des Balls: Schau, wohin er dreht, und nimm ihn dort.",
           ],
         },
       ],
@@ -100,68 +100,65 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Schieb deinen Schläger nach jedem Schlag zurück zur Mitte deines Tischendes. Aus der Mitte erreichst du einen Ball auf beiden Seiten; aus einer Ecke schlägt dich ein einziger guter Winkel. Hops macht das auf jedem Level, deshalb ist er mit einem einfachen geraden Schlag so schwer zu überlisten.",
+          text: "Schieb den Schläger nach jedem Schlag zurück in die Mitte deiner Seite. Von der Mitte aus erreichst du Bälle auf beide Seiten; aus einer Ecke schlägt dich ein einziger weiter Ball. Am Handy schiebst du den Daumen im Streifen unter dem Tisch, so verdeckt er nie den Ball.",
         },
       ],
     },
     {
-      heading: "6. Beweg dich früh, wenn der Ballwechsel schneller wird",
+      heading: "6. Lern deinen Gegner kennen",
       blocks: [
         {
           type: "p",
-          text: "Jeder Schlag in einem Ballwechsel macht den Ball etwas schneller, deshalb werden die meisten Punkte in langen Ballwechseln gewonnen und verloren. Beweg dich in dem Moment, in dem dein Gegner den Ball berührt, statt abzuwarten, wohin er fliegt. Auf dem Handy reichen kurze Wischer: Der Schläger bewegt sich etwas schneller als dein Finger, du deckst also den ganzen Tisch ab, ohne über den ganzen Bildschirm zu streichen.",
+          text: "Jeder Tour-Gegner hat einen eigenen Stil, und die Gegner werden besser, je höher du kommst. Erkennst du den Stil, weißt du, was zu tun ist:",
         },
         {
           type: "table",
-          head: ["Level", "Wie Hops spielt"],
+          head: ["Gegner", "Stil", "Was tun"],
           rows: [
-            [
-              "Leicht",
-              "Reagiert langsam und schätzt den Ball oft falsch ein: ein guter Ort, um Winkel zu lernen.",
-            ],
-            [
-              "Mittel",
-              "Ein faires Match: zielt ein bisschen und gibt ab und zu etwas Effet.",
-            ],
-            ["Schwer", "Reagiert schnell, zielt weg von dir und wischt für Effet."],
+            ["Pip, der Pinguin", "Von allem ein bisschen", "Aufwärmen: sichere Rückschläge und Spin üben."],
+            ["Pinch, die Krabbe", "Schneidet jeden Ball an", "Schau, wohin der Ball dreht, nicht auf seine gerade Linie."],
+            ["Hoot, die Eule", "Kriegt alles zurück", "Bleib geduldig und spiel weit."],
+            ["Zap, der Frosch", "Schmettert hohe Bälle", "Halt deine Schläge flach."],
+            ["Dash, der Fuchs (später)", "Kurze Stoppbälle", "Sei bereit für Bälle, die kurz hinter dem Netz landen."],
+            ["DJ Octo (jedes 5. Match)", "Der Boss, zwei Gewinnsätze", "Teil dir die Kräfte ein: Ein verlorener Satz ist kein verlorenes Match."],
           ],
         },
       ],
     },
     {
-      heading: "7. Schlag mit Plan auf",
+      heading: "7. Füll die Anzeige, dann schmetter",
       blocks: [
         {
           type: "p",
-          text: "Richte dich bei deinem Aufschlag weg vom Schläger deines Gegners aus und beweg dich beim Aufschlagen: Der Aufschlag übernimmt etwas von der Bewegung deines Schlägers als Effet. Im echten Spiel ist ein kurzer, flacher Aufschlag, der nah am Netz aufspringt, schwerer anzugreifen als ein harter, hoher. So oder so: Sieh den Aufschlag als ersten Schlag des Ballwechsels, nicht nur als Startsignal.",
+          text: "Jeder Rückschlag in einem Ballwechsel füllt deine Power-Anzeige. Ist sie voll, tipp auf **SCHMETTERN** (oder drück S), und dein nächster Schlag wird ein schneller, langer Schmetterball, der kaum zurückzuspielen ist. Verschwende ihn nicht: Halt den Ballwechsel am Laufen, such dir einen Ball, zu dem du gut stehst, und spiel ihn weg von deinem Gegner.",
         },
         {
           type: "p",
-          text: "Wenn du so weit bist, nimm deine Winkel mit online und spiel in Echtzeit gegen einen Freund. Regeln und Zählweise findest du bei den [Ping-Pong-Regeln](/de/ratgeber/ping-pong-regeln/).",
+          text: "Jeder Sieg in der Tour bringt 1 bis 3 Sterne: 3, wenn dein Gegner im Schnitt 3 Punkte oder weniger pro Satz macht, 2 bei 6 oder weniger. Auf der Tour-Karte kannst du jedes erreichte Match nochmal spielen, um sie zu holen. Regeln und Zählweise findest du unter [Ping Pong Regeln](/de/ratgeber/ping-pong-regeln/).",
         },
       ],
     },
   ],
   faq: [
     [
-      "Wie wird man schnell besser im Ping Pong?",
-      "Spiel mit den Kanten des Schlägers, um Winkel zu erzeugen, ziel weg von deinem Gegner und geh nach jedem Schlag zurück in die Mitte. Wer gegen einen gleichmäßigen Gegner übt, etwa Hops auf Leicht oder Mittel, gewöhnt sich das schnell an.",
+      "Wie wird man schnell besser im Tischtennis?",
+      "Halt den Ball mit der Schlägermitte auf dem Tisch, ziel weg von deinem Gegner, geh nach jedem Schlag zurück in die Mitte und fang an, Topspin und Unterschnitt zu mischen. Training gegen Hops auf Leicht oder Mittel bringt dir diese Gewohnheiten schnell bei.",
     ],
     [
-      "Wie gibt man einem Tischtennisball Effet?",
-      "Im echten Tischtennis streifst du den Ball mit dem Schläger, statt ihn flach zu treffen. Im Spiel von GameLake bewegst du den Schläger im Moment des Treffers seitwärts; je schneller der Wisch, desto stärker die Kurve.",
+      "Wie gibt man einem Tischtennisball Spin?",
+      "Im echten Tischtennis streifst du den Ball mit dem Schläger, statt ihn flach zu treffen. Im Spiel von GameLake wischst du beim Schlag nach oben für Topspin, nach unten für Unterschnitt, und bewegst den Schläger seitlich für Seitenschnitt, der den Ball kurven lässt.",
     ],
     [
-      "Wie schlägt man Hops auf Schwer?",
-      "Sei früh am Ball, schick ihn mit der Schlägerkante auf die Seite weg von seinem Schläger und nutze Abpraller an der Bande und Effet, damit sein erster Tipp falsch ist. Lange Ballwechsel werden schnell, also beweg dich, sobald er schlägt.",
+      "Wie bekommt man 3 Sterne in der Tour?",
+      "Gewinn, während dein Gegner im Schnitt 3 Punkte oder weniger pro Satz macht. Hältst du ihn bei 6 oder weniger, gibt es 2 Sterne, und jeder Sieg bringt mindestens 1. Jedes erreichte Match kannst du über die Tour-Karte nochmal spielen.",
     ],
     [
-      "Warum wird der Ball immer schneller?",
-      "Jeder Schlag in einem Ballwechsel bringt etwas mehr Tempo, bis zu einem Höchsttempo, deshalb werden lange Ballwechsel schwerer. Mit jedem neuen Aufschlag fängt das Tempo von vorn an.",
+      "Was ist die Schmetterball-Anzeige?",
+      "Eine Power-Anzeige, die sich mit deinen Rückschlägen in einem Ballwechsel füllt. Ist sie voll, tipp auf SCHMETTERN (oder drück S), und dein nächster Schlag wird ein schneller, langer Schmetterball, der kaum zurückzuspielen ist.",
     ],
     [
-      "Zählen Spiele mit Hilfe?",
-      "Nein. Mit Zeig's mir zeigt dir Hops, wohin du musst, und das Spiel wird etwas langsamer, deshalb sind diese Spiele Training und tauchen weder bei deinen Siegen noch in der Bestenliste auf.",
+      "Zählen gecoachte Spiele?",
+      "Nein. Mit „Zeig's mir“ zeigt Hops, wo der Ball aufspringt und wohin dein Schläger muss, also sind diese Spiele Training und kommen nicht in die Bestenliste.",
     ],
   ],
   related: [

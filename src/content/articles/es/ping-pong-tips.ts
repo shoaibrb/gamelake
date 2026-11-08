@@ -7,18 +7,18 @@ const article: TranslatedArticle = {
   title: "Trucos de ping pong: cómo ganar más puntos",
   seoTitle: "Trucos de ping pong: ángulos, efecto y estrategia | GameLake",
   description:
-    "Trucos de ping pong para ganar puntos: golpea con el borde de la paleta, usa las bandas, dale efecto, apunta lejos de tu rival y vuelve al centro.",
+    "Trucos de ping pong para ganar puntos: el centro seguro de la pala, el borde para ganar, liftado y cortado, el remate y cómo ganar a cada rival de la Gira.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-09",
   answer:
-    "La forma más rápida de ganar más puntos al ping pong es **dejar de devolver la pelota por el centro**. Recíbela con el borde de la paleta para mandarla en ángulo, apunta al lado que tu rival no cubre y vuelve al centro después de cada golpe. Dale **efecto** moviendo la paleta al golpear, y empieza a moverte en cuanto tu rival golpee.",
+    "La forma más rápida de ganar más puntos al ping pong es **mantener primero la bola en la mesa y buscar el golpe ganador después**. Usa el centro de la pala para devoluciones seguras y el borde solo cuando quieras mandar la bola abierta, apunta al lado que tu rival no cubre y vuelve al centro después de cada golpe. Mezcla **liftado y cortado**, y guarda el remate para una bola en la que estés bien colocado.",
   sections: [
     {
-      heading: "1. Golpea con los bordes, no con el centro",
+      heading: "1. Juega con el centro y usa el borde a propósito",
       blocks: [
         {
           type: "p",
-          text: "En el [juego de ping pong de GameLake](/es/juegos/ping-pong-online/) la pelota sale de tu paleta con un ángulo que depende del punto donde la toca. El centro la devuelve recta, que es la pelota más fácil de devolver del mundo. Cuanto más cerca del borde, más inclinada sale, hasta unos 54 grados respecto a la recta en el mismo extremo.",
+          text: "En el [juego de ping pong de GameLake](/es/juegos/ping-pong-online/) importa dónde toca la bola en tu pala. El centro es una devolución segura que cae tranquila en la mesa. El borde manda la bola abierta, que es como se ganan puntos, pero también como acaba fuera de la mesa. Usa el centro cuando vayas forzado o bajo presión, y el borde cuando estés bien colocado.",
         },
         {
           type: "diagram",
@@ -31,11 +31,11 @@ const article: TranslatedArticle = {
           },
           alt: "Una mesa de ping pong vista desde arriba. Una línea de puntos sale del borde derecho de la paleta verde lima de abajo, cruza la red muy inclinada, rebota en la banda derecha (punto lima) y llega al otro lado, muy a la izquierda de la paleta naranja.",
           caption:
-            "Trazado con la física del juego: una pelota que sale del borde derecho de tu paleta rebota en la banda y llega lejos del centro.",
+            "En Clásico, trazado con la física del juego: una bola que sale del borde derecho de tu pala va abierta, rebota en la banda y llega muy lejos del centro.",
         },
         {
           type: "p",
-          text: "Para usarlo, llega pronto a la pelota y colócate un poco a un lado, para que toque la parte de la paleta que tú elijas. Perseguir la pelota en el último momento casi siempre acaba en un golpe con el centro.",
+          text: "Para usar el borde a propósito, llega pronto a la bola y colócate un poco a un lado, para que toque la parte de la pala que tú elijas. Si persigues la bola en el último momento, le das con la parte de la pala que pille.",
         },
       ],
     },
@@ -44,33 +44,33 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Mira la otra paleta antes de golpear. Si está a la izquierda, manda la pelota a la derecha, y al revés. Así tu rival tiene que recorrer todo el ancho de la mesa, y cuanto más rápido va el peloteo, menos tiempo tiene para hacerlo.",
+          text: "Mira la otra pala antes de golpear. Si está a la izquierda, manda la bola a la derecha, y al revés. Así tu rival tiene que recorrer todo el ancho de la mesa, y cuanto más rápido va el peloteo, menos tiempo tiene para hacerlo.",
         },
         {
           type: "p",
-          text: "Eso es justo lo que hace Hops en Difícil: recibe la pelota fuera del centro a propósito para que salga lejos de tu paleta. Fíjate hacia dónde se inclina y lo verás venir.",
+          text: "En la Gira, quien más lo pone a prueba es Hoot el búho: lo devuelve todo, así que ten paciencia y mueve la bola de un lado a otro hasta que se abra un hueco.",
         },
       ],
     },
     {
-      heading: "3. Lee las bandas",
+      heading: "3. Lee el bote",
       blocks: [
         {
           type: "p",
-          text: "Una pelota inclinada rebota en la banda lateral con el mismo ángulo con el que llegó, como la luz en un espejo. Los principiantes corren hacia donde va la pelota y llegan a la banda justo cuando rebota y se aleja. En lugar de eso, imagina el rebote y ve adonde la pelota va a **volver**.",
+          text: "La bola tiene altura y bota en tu lado antes de que la golpees, así que no persigas dónde está ahora: mira dónde va a botar y por dónde subirá hasta tu pala. Dos botes en tu lado pierden el punto, así que muévete pronto en vez de esperar. El liftado llega rápido y profundo; el cortado se queda corto.",
         },
         {
           type: "tip",
-          text: "Activa **Enséñame** y Hops te dibuja todo el camino, un punto que brilla donde llegará la pelota y una paleta fantasma donde debería estar la tuya. Después de unos cuantos peloteos empezarás a ver los rebotes tú solo. Las partidas con ayuda son práctica, así que no cuentan como victorias.",
+          text: "Activa **Enséñame** y Hops te muestra dónde botará la bola y un anillo brillante donde poner la pala. Tras unos cuantos peloteos empezarás a leer el bote tú solo. En la pestaña Clásico la bola no bota en la mesa; allí, fíjate en las bandas laterales.",
         },
       ],
     },
     {
-      heading: "4. Dale efecto para curvar la pelota",
+      heading: "4. Usa el efecto: liftado, cortado y lateral",
       blocks: [
         {
           type: "p",
-          text: "En el tenis de mesa de verdad, rozar la pelota al golpearla la hace girar, y ese giro hace que se desvíe y salga disparada al botar en la mesa. En el juego, mover la paleta de lado en el momento del golpe le da efecto lateral a la pelota: se curva al cruzar la mesa, y cuanto más rápido deslizas, más se curva.",
+          text: "En el tenis de mesa de verdad, rozar la bola la hace girar, y el giro cambia cómo vuela y cómo bota. En el juego, desliza hacia arriba al golpear (o mantén ↑, o sube el ratón) para **liftado**: la bola va más rápida y profunda. Desliza hacia abajo (↓) para **cortado**: más lenta y cae más corta. Si mueves la pala de lado al golpear, le das **efecto lateral** y la bola se curva.",
         },
         {
           type: "diagram",
@@ -83,14 +83,14 @@ const article: TranslatedArticle = {
           },
           alt: "Una línea de puntos sale del centro de la paleta verde lima y se va curvando hacia la derecha al cruzar la mesa, hasta llegar a la derecha de la paleta naranja.",
           caption:
-            "Un golpe con el centro y un deslizamiento rápido a la derecha: la pelota sale recta y se va abriendo por el camino.",
+            "El efecto lateral visto desde arriba (Clásico): un golpe con el centro y un deslizamiento rápido a la derecha sale recto y se va torciendo.",
         },
         {
           type: "ul",
           items: [
-            "El efecto funciona mejor con un tiro que parece recto: tu rival se mueve hacia donde va la pelota, y la pelota se le escapa.",
-            "Una pelota que choca con una banda pierde casi todo el efecto y se curva un poco hacia atrás.",
-            "Cuando la pelota que te llega lleva efecto, no te pongas en su línea recta: recíbela donde la lleve la curva.",
+            "Mézclalos: un liftado profundo seguido de un cortado corto obliga a tu rival a moverse adelante y atrás, además de a los lados.",
+            "El efecto lateral funciona mejor con un golpe que parece recto: tu rival va hacia donde apunta la bola, y la bola se le escapa.",
+            "Contra Pinch el cangrejo, que curva todos sus golpes, no te quedes en la línea recta de la bola: mira hacia dónde se tuerce y recíbela allí.",
           ],
         },
       ],
@@ -100,68 +100,65 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Después de cada golpe, desliza la paleta de vuelta hacia el centro de tu fondo. Desde el centro llegas a una pelota mandada a cualquiera de los dos lados; desde una esquina, un buen ángulo te gana el punto. Hops lo hace en todos los niveles, y por eso es tan difícil pillarlo con un simple tiro recto.",
+          text: "Después de cada golpe, lleva la pala de vuelta al centro de tu lado. Desde el centro llegas a una bola mandada a cualquier lado; desde una esquina, una sola bola abierta te gana. En el móvil, desliza el pulgar por la franja bajo la mesa, así nunca tapas la bola.",
         },
       ],
     },
     {
-      heading: "6. Muévete antes cuando el peloteo se acelera",
+      heading: "6. Conoce a tu rival",
       blocks: [
         {
           type: "p",
-          text: "Cada golpe de un peloteo hace la pelota un poco más rápida, así que los peloteos largos son donde se ganan y se pierden la mayoría de los puntos. Empieza a moverte en cuanto tu rival toca la pelota, en lugar de esperar a ver adónde va. En el móvil bastan arrastres cortos: la paleta se mueve un poco más rápido que tu dedo, así que puedes cubrir la mesa sin barrer toda la pantalla.",
+          text: "Cada rival de la Gira tiene su estilo, y los rivales mejoran a medida que subes. Si reconoces el estilo, sabes qué hacer:",
         },
         {
           type: "table",
-          head: ["Nivel", "Cómo juega Hops"],
+          head: ["Rival", "Estilo", "Qué hacer"],
           rows: [
-            [
-              "Fácil",
-              "Reacciona tarde y a menudo calcula mal la pelota: un buen sitio para aprender los ángulos.",
-            ],
-            [
-              "Medio",
-              "Un partido igualado: apunta un poco y de vez en cuando le da algo de efecto.",
-            ],
-            ["Difícil", "Reacciona rápido, apunta lejos de ti y desliza para dar efecto."],
+            ["Pip el pingüino", "Un poco de todo", "Calienta: practica devoluciones seguras y efectos."],
+            ["Pinch el cangrejo", "Curva todos sus golpes", "Mira hacia dónde se tuerce la bola, no su línea recta."],
+            ["Hoot el búho", "Lo devuelve todo", "Ten paciencia y juega abierto."],
+            ["Zap la rana", "Remata las bolas altas", "Mantén tus golpes bajos."],
+            ["Dash el zorro (más adelante)", "Dejadas cortas", "Estate atento a las bolas que caen cerca de la red."],
+            ["DJ Octo (cada 5 partidos)", "El jefe, al mejor de 3 juegos", "Dosifícate: perder un juego no es perder el partido."],
           ],
         },
       ],
     },
     {
-      heading: "7. Saca con intención",
+      heading: "7. Llena el medidor y remata",
       blocks: [
         {
           type: "p",
-          text: "En tu saque, colócate lejos de la paleta de tu rival y muévete al sacar: el saque recoge un poco del movimiento de tu paleta como efecto. En un partido de verdad, un saque corto y bajo que bota cerca de la red es más difícil de atacar que uno fuerte y alto. En cualquier caso, piensa en el saque como el primer golpe del peloteo, no solo como la forma de empezarlo.",
+          text: "Cada devolución que haces en un peloteo llena tu medidor de potencia. Cuando esté lleno, toca **REMATE** (o pulsa S) y tu siguiente golpe será un remate rápido y profundo, muy difícil de devolver. No lo malgastes: mantén vivo el peloteo, elige una bola en la que estés bien colocado y mándala lejos de tu rival.",
         },
         {
           type: "p",
-          text: "Cuando estés listo, lleva tus ángulos a la red y juega con un amigo en tiempo real. Para las reglas y la puntuación, consulta [las reglas del ping pong](/es/guias/reglas-del-ping-pong/).",
+          text: "Cada victoria en la Gira da de 1 a 3 estrellas: 3 si tu rival hace de media 3 puntos o menos por juego, 2 si hace 6 o menos. Con el mapa de la Gira puedes repetir cualquier partido al que hayas llegado para conseguirlas. Para las reglas y la puntuación, mira [cómo jugar al ping pong](/es/guias/reglas-del-ping-pong/).",
         },
       ],
     },
   ],
   faq: [
     [
-      "¿Cómo se mejora rápido al ping pong?",
-      "Golpea con los bordes de la paleta para sacar ángulos, apunta lejos de tu rival y vuelve al centro después de cada golpe. Practicar contra un rival constante, como Hops en Fácil o Medio, crea estos hábitos enseguida.",
+      "¿Cómo mejorar rápido al ping pong?",
+      "Mantén la bola en la mesa con el centro de la pala, apunta lejos de tu rival, vuelve al centro después de cada golpe y empieza a mezclar liftado y cortado. Practicar contra Hops en Fácil o Medio crea estos hábitos muy rápido.",
     ],
     [
       "¿Cómo se le da efecto a una pelota de ping pong?",
-      "En el tenis de mesa de verdad, rozas la pelota con la paleta en lugar de golpearla de lleno. En el juego de GameLake mueves la paleta de lado en el momento del golpe; cuanto más rápido deslizas, más se curva la pelota.",
+      "En el tenis de mesa de verdad se roza la bola con la pala en vez de golpearla de plano. En el juego de GameLake deslizas hacia arriba al golpear para liftado, hacia abajo para cortado, y mueves la pala de lado para el efecto lateral, que curva la bola.",
     ],
     [
-      "¿Cómo se le gana a Hops en Difícil?",
-      "Llega pronto a la pelota, mándala al lado contrario a su paleta con el borde de la tuya y usa los rebotes en las bandas y el efecto para que su primera intuición falle. Los peloteos largos se aceleran, así que muévete en cuanto él golpee.",
+      "¿Cómo se consiguen 3 estrellas en la Gira?",
+      "Gana mientras tu rival hace de media 3 puntos o menos por juego. Si lo dejas en 6 o menos, consigues 2 estrellas, y cualquier victoria da al menos 1. Puedes repetir cualquier partido al que hayas llegado desde el mapa de la Gira.",
     ],
     [
-      "¿Por qué la pelota va cada vez más rápido?",
-      "Cada golpe de un peloteo le suma un poco de velocidad, hasta una velocidad máxima, así que los peloteos largos se complican. La velocidad vuelve a empezar con cada saque.",
+      "¿Qué es el medidor de remate?",
+      "Un medidor de potencia que se llena con tus devoluciones en un peloteo. Cuando está lleno, toca REMATE (o pulsa S) y tu siguiente golpe es un remate rápido y profundo, muy difícil de devolver.",
     ],
     [
       "¿Cuentan las partidas con ayuda?",
-      "No. Con Enséñame activado, Hops te muestra adónde ir y el juego va un poco más lento, así que esas partidas son práctica y no cuentan para tus victorias ni para la clasificación.",
+      "No. Con Enséñame activado, Hops te muestra dónde botará la bola y dónde poner la pala, así que esas partidas son de práctica y no cuentan para la clasificación.",
     ],
   ],
   related: [

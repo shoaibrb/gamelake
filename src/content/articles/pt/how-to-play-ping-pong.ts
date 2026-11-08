@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Aprenda a jogar ping pong: as regras básicas, como funciona a contagem até 11, quem saca e quando, como sacar do jeito certo e como é o jogo online.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-09",
   answer:
     "Para jogar ping pong, dois jogadores rebatem uma bolinha leve de um lado para o outro por cima de uma rede, usando raquetes. Você ganha o ponto quando o adversário erra, manda a bola na rede ou para fora da mesa. Uma partida vai até **11 pontos, e é preciso vencer com 2 de vantagem**; o saque passa para o outro jogador **a cada dois pontos**, e a cada ponto quando o placar chega a 10–10.",
   sections: [
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "No jogo online as regras são simplificadas como nos jogos clássicos de raquete na tela: a bola vem direto até você sem quicar, e você marca sempre que ela passa pela outra raquete. A contagem e o saque abaixo são os de verdade.",
+          text: "O jogo do GameLake também segue essas regras: a bola tem que quicar do outro lado, uma batida na rede ou fora da mesa perde o ponto, e dois quiques do seu lado também. Só a aba Clássico mantém a versão arcade mais simples, em que a bola vem direto para você e você marca quando ela passa da outra raquete.",
         },
       ],
     },
@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Quem recebeu primeiro numa partida saca primeiro na seguinte. No GameLake você saca na primeira partida contra o Hops, ele saca primeiro na revanche, e a mesma regra de dois em dois, com saques únicos a partir de 10–10, já vem embutida.",
+          text: "Quem recebeu primeiro num set saca primeiro no seguinte. No GameLake a mesma regra de dois e dois, com um saque cada a partir do 10–10, já vem embutida.",
         },
       ],
     },
@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "O jogo online mantém as partes do ping pong que fazem ele divertido numa tela. Você e o Hops ficam frente a frente numa mesa que flutua no lago. Você desliza a raquete pela sua ponta; a bola vem até você sem quicar na mesa, e se ela passa por uma raquete, o outro jogador ganha o ponto. Quem fizer 11 vence, com 2 de vantagem, e o saque troca a cada dois pontos.",
+          text: "No GameLake o ping pong é jogado de verdade, num clube neon visto em 3D de trás da sua raquete. Você desliza a raquete para a esquerda e a direita (no celular, na faixa embaixo da mesa); a bola tem altura, quica na mesa, pode bater na rede ou sair, e dois quiques do seu lado perdem o ponto. Até 11, vencendo por 2, com o saque trocando a cada dois pontos.",
         },
         {
           type: "diagram",
@@ -136,20 +136,20 @@ const article: TranslatedArticle = {
           },
           alt: "A sua raquete verde-limão embaixo da mesa, com cinco setas saindo dela: uma reta para cima a partir do meio e as outras cada vez mais inclinadas a partir de cada borda.",
           caption:
-            "O ponto onde a bola bate na raquete define o ângulo: o meio manda reto, as bordas mandam para os lados.",
+            "Faz diferença onde a bola pega na raquete: o meio é uma devolução segura, as bordas mandam a bola aberta.",
         },
         {
           type: "ul",
           items: [
-            "**Ângulo**: o ponto onde a bola bate na raquete decide a direção, até cerca de 54 graus em relação à reta bem na borda.",
-            "**Efeito**: mexa a raquete para o lado ao bater e a bola faz curva no caminho.",
-            "**Velocidade**: cada batida do rali deixa a bola um pouco mais rápida, até um rali longo ficar rápido de verdade.",
-            "**Modos**: Fácil, Médio ou Difícil contra o Hops, 2 jogadores num celular (metades de cima e de baixo) ou no teclado (W/S e as setas), ou Online contra um amigo em tempo real.",
+            "**Raquete**: o meio da raquete é uma devolução segura; a borda manda a bola aberta e pode tirá-la da mesa.",
+            "**Efeito**: deslize para cima ao bater (ou segure ↑) para topspin, mais rápido e fundo; para baixo (↓) para backspin, mais lento e curto. Mexer a raquete de lado ao bater faz a bola fazer curva.",
+            "**Cortada**: suas devoluções num rali enchem um medidor de força. Quando está cheio, toque em CORTADA (ou aperte S) e a próxima batida é uma cortada rápida e funda.",
+            "**Modos**: a Turnê, uma escada de rivais com estilos próprios e um chefe a cada 5 partidas; Fácil, Médio ou Difícil contra o Hops; e Clássico, o jogo arcade da lagoa, com 2 jogadores no mesmo aparelho e Online.",
           ],
         },
         {
           type: "p",
-          text: "Está começando? Ligue o **Me ensina** e o Hops desenha onde a bola vai chegar e onde pôr a raquete, com uma frase explicando por quê. Partidas com ajuda são treino e não contam como vitória. Para vencer o Hops no Difícil, leia as nossas [dicas de ping pong](/pt/guias/dicas-de-ping-pong/).",
+          text: "Está começando? Ligue o **Me ensina** e o Hops mostra onde a bola vai quicar e um anel brilhante onde pôr a raquete, e explica o meio seguro, a borda e os efeitos. Para ganhar mais pontos, leia nossas [dicas de ping pong](/pt/guias/dicas-de-ping-pong/).",
         },
       ],
     },
@@ -173,7 +173,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Dá para jogar ping pong online com um amigo?",
-      "Sim. No GameLake, escolha Online, depois Jogar com um amigo, e envie o link. Vocês jogam ao mesmo tempo, cada um na sua tela, e a mesa julga cada batida.",
+      "Sim. No GameLake, escolha Online, depois Jogar com um amigo, e envie o link. As partidas online usam a versão arcade do jogo: vocês jogam ao mesmo tempo, cada um na sua tela, e a mesa arbitra cada batida.",
     ],
   ],
   related: [

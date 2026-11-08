@@ -906,7 +906,7 @@ export const games: Game[] = [
       es: "Tenis de mesa de verdad en un club de neón: efectos, remates y la Gira.",
       pt: "Tênis de mesa de verdade num clube neon: efeito, cortadas e a Turnê.",
       tr: "Neon bir kulüpte gerçek masa tenisi: falso, smaç ve Tur.",
-      fr: "Du vrai tennis de table dans un club néon : effets, smashs et Tournée.",
+      fr: "Du vrai tennis de table en club néon : effets, smashs et Tournée.",
       de: "Echtes Tischtennis im Neon-Club: Spin, Schmetterbälle und die Tour.",
       it: "Vero tennis da tavolo in un club al neon: effetti, schiacciate e il Tour.",
       pl: "Prawdziwy tenis stołowy w neonowym klubie: rotacja, smecze i Turniej.",

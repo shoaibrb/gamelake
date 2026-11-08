@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Ping pong e tennistavolo sono la stessa cosa? La risposta breve, l'origine del nome, chi ha inventato il gioco e come è diventato sport olimpico.",
   published: "2026-11-08",
-  updated: "2026-11-08",
+  updated: "2026-11-09",
   answer:
     "Ping pong e tennistavolo sono **lo stesso gioco**. Tennistavolo è il nome ufficiale dello sport, usato dalla federazione internazionale e alle Olimpiadi; ping pong è il nome di tutti i giorni e di solito indica una partita rilassata a casa, a scuola o in ufficio. Il nome **ping-pong** nacque come marchio per i set da tennistavolo in Inghilterra nel 1901.",
   sections: [
@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Comunque tu lo chiami, puoi giocare subito nel browser: il [Ping Pong di GameLake](/it/giochi/ping-pong/) ti mette di fronte a Hops la tartaruga, su un tavolo che galleggia sul lago, con i livelli Facile, Medio e Difficile, 2 giocatori sullo stesso dispositivo e partite in tempo reale contro un amico online. Mantiene il punteggio vero (primo a 11, vince chi ha due punti di scarto, due servizi a testa) e aggiunge gli angoli con la racchetta, l'effetto e uno scambio che accelera.",
+          text: "Comunque tu lo chiami, puoi giocare subito nel browser: il [gioco di ping pong di GameLake](/it/giochi/ping-pong/) è vero tennis da tavolo in un club al neon, visto in 3D da dietro la tua racchetta. La pallina rimbalza sul tavolo, può toccare la rete o uscire, e tu dai topspin, backspin ed effetto laterale e riempi una barra per la schiacciata. Scala il Tour contro avversari con il loro stile, sfida Hops a Facile, Medio o Difficile, oppure passa a Classico, il gioco arcade sul lago, con 2 giocatori sullo stesso dispositivo e Online. Il punteggio è quello vero: a 11, con 2 punti di vantaggio, due servizi a testa.",
         },
         {
           type: "diagram",
@@ -134,7 +134,7 @@ const article: TranslatedArticle = {
           },
           alt: "Il tavolo del lago visto dall'alto, con una racchetta lime in basso e una arancione in alto; una linea tratteggiata parte dalla racchetta lime verso destra e curva di nuovo a sinistra mentre supera la rete.",
           caption:
-            "Il tavolo del lago: colpisci col bordo della racchetta per dare angolo, scorri il dito per dare effetto.",
+            "La scheda Classico vista dall'alto: colpisci con il bordo della racchetta per l'angolo, striscia per l'effetto.",
         },
         {
           type: "p",

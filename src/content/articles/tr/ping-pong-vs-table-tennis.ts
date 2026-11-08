@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Pinpon ile masa tenisi aynı şey mi? Kısa cevap, ping-pong adının nereden geldiği, oyunu kimin icat ettiği ve nasıl olimpik spor olduğu.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-09",
   answer:
     "Pinpon (ping pong) ile masa tenisi **aynı oyundur**. Masa tenisi, uluslararası federasyonun ve olimpiyatların kullandığı resmî spor adıdır; pinpon ise gündelik addır ve genellikle evde, okulda ya da işte oynanan rahat bir oyunu anlatır. **Ping-pong** adı 1901'de İngiltere'de masa tenisi takımları için bir marka adı olarak başladı.",
   sections: [
@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Adına ne dersen de, şimdi tarayıcında oynayabilirsin: [GameLake'in masa tenisi oyunu](/tr/oyunlar/masa-tenisi-oyunu/) seni gölde yüzen bir masada kaplumbağa Hops'un karşısına koyar; Kolay, Orta ve Zor seviyeleri, tek cihazda 2 oyuncu ve bir arkadaşa karşı gerçek zamanlı online oyunlar var. Gerçek puanlamayı korur (11'e ilk ulaşan kazanır, 2 sayı fark, ikişer servis) ve raketten açılar, falso ve hızlanan bir ralli ekler.",
+          text: "Adına ne dersen de, şimdi tarayıcında oynayabilirsin: [GameLake'in masa tenisi oyunu](/tr/oyunlar/masa-tenisi-oyunu/), raketinin arkasından 3D görülen neon bir kulüpte gerçek masa tenisidir. Top masada seker, fileye takılabilir ya da dışarı çıkabilir; sen de topspin, backspin ve yan falso verir, smaç için bir göstergeyi doldurursun. Kendi tarzı olan rakiplere karşı Tur'da yüksel, Kolay, Orta ya da Zor seviyede Hops'la oyna veya göldeki arcade oyunu Klasik'e geç; orada aynı cihazda 2 oyuncu ve Çevrimiçi var. Gerçek puanlama korunur: 2 farkla 11'e kadar, ikişer servis.",
         },
         {
           type: "diagram",
@@ -134,7 +134,7 @@ const article: TranslatedArticle = {
           },
           alt: "Yukarıdan göl tarzı masa: altta açık yeşil, üstte turuncu bir raket; noktalı bir çizgi açık yeşil raketten sağa doğru çıkıyor ve fileyi geçerken sola geri kıvrılıyor.",
           caption:
-            "Göl masası: açı için raketin kenarıyla vur, falso için kaydır.",
+            "Yukarıdan Klasik sekmesi: açı için raketin kenarıyla vur, falso için kaydır.",
         },
         {
           type: "p",

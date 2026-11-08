@@ -7,18 +7,18 @@ const article: TranslatedArticle = {
   title: "Dicas de ping pong: como ganhar mais pontos",
   seoTitle: "Dicas de ping pong: ângulo, efeito e como vencer | GameLake",
   description:
-    "Dicas de ping pong que ganham pontos: bata com a borda da raquete, use as laterais, dê efeito, mire longe do adversário e volte para o meio.",
+    "Dicas de ping pong que ganham pontos: o meio seguro da raquete, a borda para fechar, topspin e backspin, a cortada e como vencer cada rival da Turnê.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-09",
   answer:
-    "O jeito mais rápido de ganhar mais pontos no ping pong é **parar de devolver a bola pelo meio**. Pegue a bola com a borda da raquete para mandá-la em ângulo, mire no lado que o adversário não está cobrindo e volte para o centro depois de cada golpe. Dê **efeito** mexendo a raquete ao bater, e comece a se mexer assim que o adversário bater.",
+    "O jeito mais rápido de ganhar mais pontos no ping pong é **manter a bola na mesa primeiro e buscar o ponto depois**. Use o meio da raquete para devoluções seguras e a borda só quando quiser mandar a bola aberta, mire no lado que o adversário não está cobrindo e volte para o centro depois de cada batida. Misture **topspin e backspin**, e guarde a cortada para uma bola em que você esteja bem posicionado.",
   sections: [
     {
-      heading: "1. Bata com as bordas, não com o meio",
+      heading: "1. Jogue com o meio e use a borda de propósito",
       blocks: [
         {
           type: "p",
-          text: "No [jogo de ping pong do GameLake](/pt/jogos/jogo-de-ping-pong/), a bola sai da raquete num ângulo que depende de onde ela bate. O meio manda de volta reto, a bola mais fácil do mundo de devolver. Quanto mais perto da borda, mais inclinada ela sai, até cerca de 54 graus em relação à reta bem na ponta.",
+          text: "No [jogo de ping pong do GameLake](/pt/jogos/jogo-de-ping-pong/) faz diferença onde a bola pega na raquete. O meio é uma devolução segura que cai tranquila na mesa. A borda manda a bola aberta, que é como se ganham pontos, mas também é assim que ela sai da mesa. Use o meio quando estiver esticado ou sob pressão, e a borda quando estiver bem posicionado.",
         },
         {
           type: "diagram",
@@ -31,11 +31,11 @@ const article: TranslatedArticle = {
           },
           alt: "Uma mesa de ping pong vista de cima. Uma linha pontilhada sai da borda direita da raquete verde-limão, embaixo, cruza a rede bem inclinada, rebate na lateral direita (ponto verde-limão) e chega do outro lado, bem à esquerda da raquete laranja.",
           caption:
-            "Traçado com a física do jogo: uma bola que sai da borda direita da sua raquete rebate na lateral e chega longe do meio.",
+            "No Clássico, traçado com a física do jogo: uma bola que sai da borda direita da raquete vai aberta, bate na lateral e chega bem longe do meio.",
         },
         {
           type: "p",
-          text: "Para usar isso, chegue cedo na bola e fique um pouco ao lado dela, para que ela bata na parte da raquete que você escolher. Correr atrás da bola no último instante quase sempre dá uma batida no meio.",
+          text: "Para usar a borda de propósito, chegue cedo na bola e fique um pouco de lado, para que ela pegue na parte da raquete que você escolher. Correr atrás da bola no último instante faz você bater com a parte da raquete que estiver ali.",
         },
       ],
     },
@@ -44,33 +44,33 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Olhe a outra raquete antes de bater. Se ela está à esquerda, mande a bola para a direita, e vice-versa. Assim o adversário tem que atravessar a largura inteira da mesa, e quanto mais rápido fica o rali, menos tempo ele tem para isso.",
+          text: "Olhe para a outra raquete antes de bater. Se ela estiver à esquerda, mande a bola para a direita, e vice-versa. Assim o adversário precisa atravessar a mesa inteira, e quanto mais rápido o rali, menos tempo ele tem para isso.",
         },
         {
           type: "p",
-          text: "É exatamente o que o Hops faz no Difícil: ele pega a bola fora do centro de propósito para que ela voe para longe da sua raquete. Repare para que lado ele se inclina e você vai ver o golpe chegando.",
+          text: "Na Turnê, quem mais testa isso é Hoot, a coruja: ela devolve tudo, então tenha paciência e mude a bola de lado até abrir um espaço.",
         },
       ],
     },
     {
-      heading: "3. Leia as laterais",
+      heading: "3. Leia o quique",
       blocks: [
         {
           type: "p",
-          text: "Uma bola inclinada rebate na lateral com o mesmo ângulo com que chegou, como a luz num espelho. Iniciantes correm para onde a bola está indo e chegam à lateral bem quando ela já rebateu. Em vez disso, imagine o rebote e vá para onde a bola vai **voltar**.",
+          text: "A bola tem altura e quica do seu lado antes de você bater, então não corra atrás de onde ela está agora: veja onde ela vai quicar e por onde vai subir até a sua raquete. Dois quiques do seu lado perdem o ponto, então se mexa cedo em vez de esperar. O topspin chega rápido e fundo; o backspin para curto.",
         },
         {
           type: "tip",
-          text: "Ligue o **Me ensina** e o Hops desenha o caminho inteiro para você, com um ponto brilhando onde a bola vai chegar e uma raquete fantasma onde a sua deve ficar. Depois de alguns ralis você começa a ver os rebotes sozinho. Partidas com ajuda são treino, então não contam como vitória.",
+          text: "Ligue o **Me ensina** e o Hops mostra onde a bola vai quicar e um anel brilhante onde pôr a raquete. Depois de alguns ralis você começa a ler o quique sozinho. Na aba Clássico a bola não quica na mesa; lá, preste atenção nas laterais.",
         },
       ],
     },
     {
-      heading: "4. Dê efeito para a bola fazer curva",
+      heading: "4. Use efeito: topspin, backspin e lateral",
       blocks: [
         {
           type: "p",
-          text: "No tênis de mesa de verdade, raspar a bola ao bater faz ela girar, e o giro faz ela desviar e escapar ao quicar na mesa. No jogo, mexer a raquete para o lado no momento da batida dá efeito lateral na bola: ela faz curva no caminho, e quanto mais rápido o movimento, maior a curva.",
+          text: "No tênis de mesa de verdade, raspar a bola faz ela girar, e o giro muda como ela voa e quica. No jogo, deslize para cima ao bater (ou segure ↑, ou suba o mouse) para **topspin**: a bola vai mais rápida e funda. Deslize para baixo (↓) para **backspin**: mais lenta e cai mais curta. Mexer a raquete de lado ao bater dá **efeito lateral**, que faz a bola fazer curva.",
         },
         {
           type: "diagram",
@@ -83,14 +83,14 @@ const article: TranslatedArticle = {
           },
           alt: "Uma linha pontilhada sai do meio da raquete verde-limão e vai se curvando para a direita enquanto atravessa a mesa, chegando à direita da raquete laranja.",
           caption:
-            "Uma batida no meio com um movimento rápido para a direita: a bola sai reta e vai se curvando.",
+            "Efeito lateral visto de cima (Clássico): uma batida com o meio e uma deslizada rápida para a direita sai reta e vai entortando.",
         },
         {
           type: "ul",
           items: [
-            "O efeito funciona melhor num golpe que parece reto: o adversário vai para onde a bola aponta, e ela se curva para longe.",
-            "Uma bola que bate na lateral perde quase todo o efeito e volta a curvar um pouco.",
-            "Quando a bola que vem até você está com efeito, não fique na linha reta dela: pegue onde a curva a levar.",
+            "Misture: um topspin fundo seguido de um backspin curto faz o adversário ir para a frente e para trás, além dos lados.",
+            "O efeito lateral funciona melhor numa bola que parece reta: o adversário vai para onde ela aponta, e ela foge.",
+            "Contra Pinch, o caranguejo, que curva todas as bolas, não fique na linha reta da bola: veja para onde ela entorta e pegue-a lá.",
           ],
         },
       ],
@@ -100,44 +100,41 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Depois de cada batida, deslize a raquete de volta para o centro da sua ponta. Do meio você alcança uma bola mandada para qualquer lado; de um canto, um bom ângulo já vence você. O Hops faz isso em todos os níveis, e é por isso que é tão difícil pegá-lo desprevenido com um golpe reto simples.",
+          text: "Depois de cada batida, leve a raquete de volta ao centro do seu lado. Do meio você alcança uma bola mandada para qualquer lado; de um canto, uma única bola aberta já ganha de você. No celular, deslize o polegar na faixa embaixo da mesa, assim ele nunca tapa a bola.",
         },
       ],
     },
     {
-      heading: "6. Mexa-se cedo quando o rali acelerar",
+      heading: "6. Conheça o seu rival",
       blocks: [
         {
           type: "p",
-          text: "Cada batida do rali deixa a bola um pouco mais rápida, então é nos ralis longos que a maioria dos pontos se ganha e se perde. Comece a se mexer no instante em que o adversário toca na bola, em vez de esperar para ver para onde ela vai. No celular, arrastar um pouco já basta: a raquete se move um pouco mais rápido que o seu dedo, então dá para cobrir a mesa sem varrer a tela inteira.",
+          text: "Cada rival da Turnê tem um estilo, e os rivais melhoram conforme você sobe. Reconheça o estilo e você sabe o que fazer:",
         },
         {
           type: "table",
-          head: ["Nível", "Como o Hops joga"],
+          head: ["Rival", "Estilo", "O que fazer"],
           rows: [
-            [
-              "Fácil",
-              "Reage devagar e muitas vezes calcula mal a bola: um bom lugar para aprender os ângulos.",
-            ],
-            [
-              "Médio",
-              "Um jogo equilibrado: mira um pouco e às vezes dá um efeito.",
-            ],
-            ["Difícil", "Reage rápido, mira longe de você e usa efeito."],
+            ["Pip, o pinguim", "Um pouco de tudo", "Aqueça: treine devoluções seguras e efeito."],
+            ["Pinch, o caranguejo", "Curva todas as bolas", "Veja para onde a bola entorta, não a linha reta."],
+            ["Hoot, a coruja", "Devolve tudo", "Tenha paciência e jogue aberto."],
+            ["Zap, o sapo", "Corta as bolas altas", "Mantenha suas bolas baixas."],
+            ["Dash, a raposa (mais adiante)", "Deixadas curtas", "Fique esperto com bolas que caem perto da rede."],
+            ["DJ Octo (a cada 5 partidas)", "O chefe, melhor de 3 sets", "Dose o ritmo: perder um set não é perder a partida."],
           ],
         },
       ],
     },
     {
-      heading: "7. Saque com um objetivo",
+      heading: "7. Encha o medidor e dê a cortada",
       blocks: [
         {
           type: "p",
-          text: "No seu saque, posicione-se longe da raquete do adversário e mexa a raquete ao sacar: o saque leva um pouco do movimento da raquete como efeito. Num jogo de verdade, um saque curto e baixo que quica perto da rede é mais difícil de atacar do que um forte e alto. De qualquer forma, pense no saque como o primeiro golpe do rali, não só como um jeito de começá-lo.",
+          text: "Cada devolução que você faz num rali enche o seu medidor de força. Quando estiver cheio, toque em **CORTADA** (ou aperte S) e a próxima batida será uma cortada rápida e funda, muito difícil de devolver. Não desperdice: mantenha o rali, escolha uma bola em que esteja bem posicionado e mande longe do adversário.",
         },
         {
           type: "p",
-          text: "Quando estiver pronto, leve os seus ângulos para o Online e jogue com um amigo em tempo real. Para as regras e a contagem, veja [as regras do ping pong](/pt/guias/regras-do-ping-pong/).",
+          text: "Cada vitória na Turnê vale de 1 a 3 estrelas: 3 se o rival fizer em média 3 pontos ou menos por set, 2 se fizer 6 ou menos. O mapa da Turnê deixa você jogar de novo qualquer partida que já alcançou para conquistá-las. Para as regras e a pontuação, veja [como jogar ping pong](/pt/guias/regras-do-ping-pong/).",
         },
       ],
     },
@@ -145,23 +142,23 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Como melhorar rápido no ping pong?",
-      "Bata com as bordas da raquete para criar ângulos, mire longe do adversário e volte para o meio depois de cada golpe. Treinar contra um adversário constante, como o Hops no Fácil ou no Médio, cria esses hábitos rápido.",
+      "Mantenha a bola na mesa com o meio da raquete, mire longe do adversário, volte para o meio depois de cada batida e comece a misturar topspin e backspin. Treinar contra o Hops no Fácil ou no Médio cria esses hábitos rapidinho.",
     ],
     [
       "Como dar efeito na bola de ping pong?",
-      "No tênis de mesa de verdade, você raspa a bola com a raquete em vez de bater reto. No jogo do GameLake, você mexe a raquete para o lado no momento da batida; quanto mais rápido o movimento, mais a bola faz curva.",
+      "No tênis de mesa de verdade você raspa a bola com a raquete em vez de bater chapado. No jogo do GameLake você desliza para cima ao bater para topspin, para baixo para backspin, e mexe a raquete de lado para o efeito lateral, que faz a bola fazer curva.",
     ],
     [
-      "Como vencer o Hops no Difícil?",
-      "Chegue cedo na bola, mande-a com a borda da raquete para o lado longe da raquete dele e use rebotes na lateral e efeito para que o primeiro palpite dele esteja errado. Os ralis longos ficam rápidos, então comece a se mexer assim que ele bater.",
+      "Como ganhar 3 estrelas na Turnê?",
+      "Vença com o rival fazendo em média 3 pontos ou menos por set. Segurá-lo em 6 ou menos vale 2 estrelas, e qualquer vitória vale pelo menos 1. Você pode jogar de novo qualquer partida que já alcançou pelo mapa da Turnê.",
     ],
     [
-      "Por que a bola fica cada vez mais rápida?",
-      "Cada batida do rali soma um pouco de velocidade, até uma velocidade máxima, então os ralis longos ficam mais difíceis. A velocidade volta ao normal a cada novo saque.",
+      "O que é o medidor de cortada?",
+      "Um medidor de força que enche com suas devoluções num rali. Quando está cheio, toque em CORTADA (ou aperte S) e a próxima batida é uma cortada rápida e funda, muito difícil de devolver.",
     ],
     [
       "Partidas com ajuda contam?",
-      "Não. Com o Me ensina ligado, o Hops mostra para onde ir e o jogo fica um pouco mais lento, então essas partidas são treino e ficam fora das suas vitórias e do ranking.",
+      "Não. Com o Me ensina ligado, o Hops mostra onde a bola vai quicar e onde pôr a raquete, então essas partidas são treino e não entram no ranking.",
     ],
   ],
   related: [

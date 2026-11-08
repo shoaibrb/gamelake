@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "¿Ping pong y tenis de mesa son lo mismo? Respuesta corta, de dónde viene el nombre ping-pong, quién inventó el juego y cómo llegó a los Juegos Olímpicos.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-09",
   answer:
     "El ping pong y el tenis de mesa son **el mismo juego**. Tenis de mesa es el nombre oficial del deporte, el que usan la federación internacional y los Juegos Olímpicos; ping pong es el nombre de todos los días, y normalmente se refiere a una partida tranquila en casa, en el colegio o en el trabajo. El nombre **ping-pong** nació como marca comercial de unos juegos de tenis de mesa en Inglaterra en 1901.",
   sections: [
@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Lo llames como lo llames, puedes jugar ahora mismo en el navegador: el [juego de ping pong de GameLake](/es/juegos/ping-pong-online/) te enfrenta a Hops la tortuga en una mesa que flota en el lago, con niveles Fácil, Medio y Difícil, 2 jugadores en un mismo dispositivo y partidas en tiempo real contra un amigo en línea. Mantiene la puntuación de verdad (gana quien llega a 11 con 2 de ventaja, dos saques cada uno) y añade ángulos con la paleta, efecto y un peloteo que se acelera.",
+          text: "Lo llames como lo llames, puedes jugar ahora mismo en el navegador: el [juego de ping pong de GameLake](/es/juegos/ping-pong-online/) es tenis de mesa de verdad en un club de neón, visto en 3D desde detrás de tu pala. La bola bota en la mesa, puede tocar la red o irse fuera, y tú le das liftado, cortado y efecto lateral, y llenas un medidor para rematar. Sube por la Gira contra rivales con su propio estilo, juega contra Hops en Fácil, Medio o Difícil, o pasa a Clásico, el juego arcade del lago, con 2 jugadores en el mismo dispositivo y En línea. Mantiene la puntuación real: a 11, ganando por 2, con dos saques cada uno.",
         },
         {
           type: "diagram",
@@ -134,7 +134,7 @@ const article: TranslatedArticle = {
           },
           alt: "La mesa del lago vista desde arriba, con una paleta verde lima abajo y una paleta naranja arriba; una línea de puntos sale de la paleta lima hacia la derecha y se curva de vuelta a la izquierda al cruzar la red.",
           caption:
-            "La mesa del lago: golpea con el borde de la paleta para dar ángulo y desliza para dar efecto.",
+            "La pestaña Clásico vista desde arriba: golpea con el borde de la pala para dar ángulo y desliza para dar efecto.",
         },
         {
           type: "p",

@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Jak grać w ping ponga? Podstawowe zasady, liczenie punktów do 11, zmiana serwisu, prawidłowy serwis i zasady gry online.",
   published: "2026-11-08",
-  updated: "2026-11-08",
+  updated: "2026-11-09",
   answer:
     "W ping ponga gra dwóch graczy, którzy za pomocą rakietek odbijają lekką piłeczkę nad siatką. Punkt zdobywasz, gdy rywal nie odbije piłki, trafi w siatkę albo poza stół. Set trwa **do 11 punktów, a trzeba wygrać różnicą dwóch**; serwis zmienia się **co dwa punkty**, a od stanu 10:10 po każdym punkcie.",
   sections: [
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "W wersji online zasady są uproszczone do klasycznej gry z paletką: piłka leci prosto do ciebie, bez odbicia od stołu, a punkt dostajesz, gdy minie paletkę rywala. Punktacja i serwis są takie jak w prawdziwej grze.",
+          text: "Gra na GameLake też trzyma się tych zasad: piłka musi odbić się po drugiej stronie, uderzenie w siatkę albo poza stół to strata punktu, tak samo jak dwa odbicia po twojej stronie. Tylko zakładka Klasyczny zachowuje prostszą wersję zręcznościową, w której piłka leci prosto do ciebie, a punkt zdobywasz, gdy minie paletkę rywala.",
         },
       ],
     },
@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Kto w jednym secie odbierał pierwszy, ten w następnym serwuje pierwszy. Na GameLake pierwszy set serwujesz ty, a w rewanżu zaczyna Hops; zasada „po dwa serwisy”, a od 10:10 po jednym, jest wbudowana w grę.",
+          text: "Kto w jednym secie odbierał pierwszy, ten w następnym serwuje pierwszy. Na GameLake ta sama zasada dwóch serwisów, a od 10:10 jednego, jest wbudowana w grę.",
         },
       ],
     },
@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Gra online zachowuje to, co w ping pongu najfajniejsze na ekranie. Ty i żółw Hops stajecie naprzeciw siebie przy stole pływającym po jeziorze. Przesuwasz paletkę wzdłuż swojego końca stołu; piłka leci do ciebie bez odbicia od blatu, a jeśli minie paletkę, punkt dostaje drugi gracz. Gra do 11, z przewagą dwóch punktów, a serwis zmienia się co dwa punkty.",
+          text: "Na GameLake w ping ponga grasz naprawdę, w neonowym klubie widzianym w 3D zza twojej paletki. Przesuwasz paletkę w lewo i w prawo (na telefonie po pasku pod stołem); piłka leci w górę, odbija się od stołu, może zahaczyć o siatkę albo wyjść na aut, a dwa odbicia po twojej stronie to strata punktu. Do 11, z przewagą 2, serwis zmienia się co dwa punkty.",
         },
         {
           type: "diagram",
@@ -136,20 +136,20 @@ const article: TranslatedArticle = {
           },
           alt: "Twoja limonkowa paletka na dole stołu i pięć strzałek wychodzących z niej do góry: prosto ze środka i coraz bardziej skośnie od brzegów.",
           caption:
-            "Miejsce, w którym piłka trafia w paletkę, ustala jej kąt: środek posyła ją prosto, brzegi na boki.",
+            "Liczy się, gdzie piłka trafi w paletkę: środek to bezpieczne odbicie, krawędzie posyłają ją szeroko.",
         },
         {
           type: "ul",
           items: [
-            "**Kąt**: miejsce, w którym piłka trafia w paletkę, decyduje o kierunku, do około 54 stopni od linii prostej na samym brzegu.",
-            "**Rotacja**: poruszaj paletką w bok w chwili uderzenia, a piłka poleci po łuku.",
-            "**Prędkość**: każde odbicie w wymianie nieco przyspiesza piłkę, aż długa wymiana robi się naprawdę szybka.",
-            "**Tryby**: Łatwy, Średni lub Trudny przeciwko Hopsowi, 2 graczy na jednym telefonie (górna i dolna połowa ekranu) albo na klawiaturze (W/S i strzałki), a także online ze znajomym w czasie rzeczywistym.",
+            "**Paletka**: środek paletki to bezpieczne odbicie; krawędź posyła piłkę szeroko i może sprawić, że minie stół.",
+            "**Rotacja**: przy uderzeniu przesuń w górę (albo trzymaj ↑), żeby zagrać topspin, szybszy i dłuższy; w dół (↓), żeby podciąć, wolniej i krócej. Gdy przy uderzeniu przesuniesz paletkę w bok, piłka skręci.",
+            "**Smecz**: twoje odbicia w wymianie napełniają pasek mocy. Gdy jest pełny, dotknij SMECZ (albo naciśnij S), a następne uderzenie będzie szybkim, długim smeczem.",
+            "**Tryby**: Turniej, drabinka rywali z własnym stylem i bossem co 5. mecz; Łatwy, Średni lub Trudny przeciw Hopsowi; oraz Klasyczny, zręcznościowa gra na jeziorze, z trybem 2 graczy na jednym urządzeniu i Online.",
           ],
         },
         {
           type: "p",
-          text: "Dopiero zaczynasz? Włącz **Naucz mnie**, a Hops pokaże, gdzie wyląduje piłka i gdzie ustawić paletkę, wraz z jednym zdaniem wyjaśnienia. Gry z podpowiedziami to trening i nie liczą się jako wygrane. Jak pokonać Hopsa na poziomie Trudnym, przeczytasz we [wskazówkach do ping ponga](/pl/poradniki/ping-pong-jak-wygrywac/).",
+          text: "Dopiero zaczynasz? Włącz **Naucz mnie**, a Hops pokaże, gdzie piłka się odbije, i świecący pierścień, w który masz wstawić paletkę, a do tego wyjaśni bezpieczny środek, krawędź i rotację. Jak zdobywać więcej punktów, przeczytasz w poradniku [ping pong: jak wygrywać](/pl/poradniki/ping-pong-jak-wygrywac/).",
         },
       ],
     },
@@ -173,7 +173,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Czy można grać w ping ponga online ze znajomym?",
-      "Tak. Na GameLake wybierz Online, potem Zagraj ze znajomym i wyślij link. Obaj gracie jednocześnie, każdy na swoim ekranie, a stół sędziuje każde odbicie.",
+      "Tak. Na GameLake wybierz Online, potem Zagraj ze znajomym, i wyślij link. Mecze online toczą się w wersji zręcznościowej: gracie jednocześnie, każdy na swoim ekranie, a stół sędziuje każde odbicie.",
     ],
   ],
   related: [

@@ -8,6 +8,16 @@ import type { Locale } from "./i18n";
  * Trademarks never appear here (CLAUDE.md rule 7).
  */
 export const gameSeo: Record<string, Partial<Record<Locale, { title: string; description: string }>>> = {
+  pingpong: {
+    en: {
+      title: "Ping Pong Game: Play Table Tennis Online Free",
+      description: "Play ping pong free online: 3D table tennis with real bounces, topspin, backspin and smashes. Climb the Tour, play Hops, or try Classic and online.",
+    },
+    fr: {
+      title: "Ping-pong : tennis de table en ligne gratuit",
+      description: "Jouez au ping-pong gratuitement : tennis de table en 3D avec vrais rebonds, lift, coupé et smashs. La Tournée, Hops, le mode Classique, à 2 et en ligne.",
+    },
+  },
   crossword: {
     it: {
       title: "Cruciverba online gratis: schema del giorno",
