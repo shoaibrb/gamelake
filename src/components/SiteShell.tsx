@@ -18,6 +18,7 @@ import { AchievementToast } from "./AchievementToast";
 import { ConsentBanner, CookieSettingsLink } from "./ConsentBanner";
 import { dailyHubPath } from "@/lib/dailyRoute";
 import { developersPath } from "@/lib/developerStrings";
+import { contributePath, contributeStrings } from "@/lib/contributeStrings";
 import { games, gamesSegment, type Category, type Game } from "@/lib/games";
 import { HeaderMenu } from "./HeaderMenu";
 import { CouplesHeart } from "./CouplesHeart";
@@ -53,6 +54,7 @@ type ShellProps = {
 const APP_BROWSER_PATHS = locales.flatMap((l) => [
   guidesIndexPath(l),
   developersPath(l),
+  contributePath(l),
   localePath(l, "about/"),
   localePath(l, "privacy/"),
   localePath(l, "terms/"),
@@ -201,6 +203,7 @@ export function SiteShell({
             <nav className={s.footerRow} aria-label="Footer">
               <Link href={localePath(locale, "about/")}>{t.footer.about}</Link>
               <Link href={developersPath(locale)}>{t.footer.developers}</Link>
+              <Link href={contributePath(locale)}>{contributeStrings[locale].nav}</Link>
               <a href="mailto:hello@gamelake.com">{t.footer.contact}</a>
               <Link href={localePath(locale, "privacy/")}>{t.footer.privacy}</Link>
               <CookieSettingsLink locale={locale} />

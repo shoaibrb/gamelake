@@ -8,6 +8,7 @@ import {
 } from "@/lib/guides";
 import { dailyAlternates } from "@/components/DailyHubView";
 import { developersAlternates } from "@/components/DevelopersView";
+import { contributeAlternates } from "@/components/ContributeView";
 import { games } from "@/lib/games";
 import { couplesAlternates } from "@/lib/couples";
 import { CATEGORIES, categoryAlternates } from "@/lib/categories";
@@ -77,6 +78,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...entries(dailyAlternates, 0.9),
     ...entries(couplesAlternates, 0.8),
     ...entries(developersAlternates, 0.4),
+    ...entries(contributeAlternates, 0.3),
     ...["about", "privacy", "terms"].flatMap((k) => entries(page(k), 0.3)),
     // Guides: English plus whichever translations exist.
     ...partialEntries(guidesIndexAlternates(), 0.6, "weekly"),

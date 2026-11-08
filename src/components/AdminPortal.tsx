@@ -93,14 +93,14 @@ const SLOT_INFO: Record<string, [string, string]> = {
   between_games: ["Between games", "Shown on the end card after a game, at most once every 3 minutes."],
 };
 
-type Tab = "overview" | "players" | "scores" | "ads" | "developers" | "sponsors" | "team";
+type Tab = "overview" | "players" | "scores" | "contributions" | "ads" | "developers" | "sponsors" | "team";
 /** Which permission opens each tab (server/staff.ts checks the same on every request). */
-const TAB_PERM: Record<Tab, string> = { overview: "overview", players: "players", scores: "scores", ads: "ads", developers: "developers", sponsors: "sponsors", team: "staff" };
-const TAB_ORDER: Tab[] = ["overview", "players", "scores", "sponsors", "ads", "developers", "team"];
+const TAB_PERM: Record<Tab, string> = { overview: "overview", players: "players", scores: "scores", contributions: "contributions", ads: "ads", developers: "developers", sponsors: "sponsors", team: "staff" };
+const TAB_ORDER: Tab[] = ["overview", "players", "scores", "contributions", "sponsors", "ads", "developers", "team"];
 /** The sidebar: sections grouped by what you're there to do. */
 const NAV: { group: string; tabs: Tab[] }[] = [
   { group: "Insights", tabs: ["overview"] },
-  { group: "Community", tabs: ["players", "scores"] },
+  { group: "Community", tabs: ["players", "scores", "contributions"] },
   { group: "Partners", tabs: ["sponsors", "ads", "developers"] },
   { group: "Settings", tabs: ["team"] },
 ];
@@ -108,6 +108,7 @@ const TAB_INFO: Record<Tab, [string, string]> = {
   overview: ["Analytics", "Visitors, players and games played, with countries and devices. Numbers you can show sponsors."],
   players: ["Players", "Find a player, rename, ban or delete."],
   scores: ["Scores", "Recent and top scores; remove ones that look wrong."],
+  contributions: ["Contributions", "Translation fixes, bug reports, game ideas and corrections sent from the Contribute page and game pages."],
   sponsors: ["Sponsors", "Sponsor buttons, logos, chips, table colours, card backs and jigsaw puzzles, per game."],
   ads: ["Ads", "AdSense switch, publisher ID and placements."],
   developers: ["Developers", "Game submissions and the sites that embed our games."],
@@ -118,6 +119,7 @@ const PERM_INFO: Record<string, [string, string]> = {
   overview: ["Overview", "Visitors, plays and per-game numbers"],
   players: ["Players", "Find, rename, ban and delete players"],
   scores: ["Scores", "See and delete scores"],
+  contributions: ["Contributions", "Review translation fixes, bug reports and game ideas"],
   developers: ["Developers", "Game submissions and embed sites"],
   ads: ["Ads", "AdSense settings and placements"],
   sponsors: ["Sponsors", "Sponsor buttons, logos, looks and card backs on games"],
@@ -197,6 +199,7 @@ export function AdminPortal() {
       {tab === "overview" && <Overview onPlayers={() => go("players")} />}
       {tab === "players" && <Players onOpen={setOpenPlayer} />}
       {tab === "scores" && <Scores onOpen={setOpenPlayer} />}
+      {tab === "contributions" && <ContributionsPanel />}
       {tab === "ads" && <AdsPanel />}
       {tab === "developers" && <DevelopersPanel />}
       {tab === "sponsors" && <SponsorsPanel />}
@@ -1083,6 +1086,214 @@ function AdsPanel() {
   );
 }
 
+/* ---------------- Contributions: translation fixes, bugs, ideas ---------------- */
+
+type Contribution = {
+  id: number;
+  kind: string;
+  status: string;
+  approved: number;
+  locale: string;
+  target: string | null;
+  ref: string | null;
+  vote: string | null;
+  text: string;
+  original: string | null;
+  current: string | null;
+  mode: string | null;
+  email: string | null;
+  device: string | null;
+  page: string | null;
+  assignee: string | null;
+  note: string | null;
+  created_at: number;
+  user_id: string | null;
+  user_name: string | null;
+  username: string | null;
+};
+const C_KINDS: [string, string][] = [
+  ["translation", "Translations"],
+  ["bug", "Bugs"],
+  ["game_idea", "Game ideas"],
+  ["correction", "Corrections"],
+  ["idea", "Ideas"],
+];
+const C_STATUS: [string, string][] = [
+  ["new", "New"],
+  ["progress", "In progress"],
+  ["done", "Done"],
+  ["declined", "Won't do"],
+];
+const C_MODES = ["Alone", "Online with a friend", "Online with anyone", "On one phone together"];
+const C_LANGS = ["es", "pt", "tr", "fr", "de", "en"];
+
+function ContributionsPanel() {
+  const [kind, setKind] = useState("translation");
+  const [status, setStatus] = useState("new");
+  const [lang, setLang] = useState("");
+  const [rows, setRows] = useState<Contribution[] | null>(null);
+  const [newBy, setNewBy] = useState<Record<string, number>>({});
+  const [exportText, setExportText] = useState("");
+  const [notes, setNotes] = useState<Record<number, string>>({});
+  const load = useCallback(() => {
+    api<{ rows: Contribution[]; newByKind: Record<string, number> }>(`admin/contributions?${new URLSearchParams({ kind, status, lang })}`)
+      .then((r) => {
+        setRows(r.rows);
+        setNewBy(r.newByKind);
+      })
+      .catch(() => {});
+  }, [kind, status, lang]);
+  useEffect(load, [load]);
+  const patch = (id: number, body: Record<string, unknown>) => void api(`admin/contributions/${id}`, { method: "PATCH", body }).then(load);
+  const showExport = () =>
+    void api<{ fixes: Record<string, Record<string, string>> }>("admin/contributions/export").then((r) => setExportText(JSON.stringify(r.fixes, null, 2)));
+
+  return (
+    <section className={s.card}>
+      <h2>Inbox</h2>
+      <p className={s.muted}>
+        Sent from the Contribute page and the flag button on game pages. Approving a translation fix only adds it to the export list below; nothing on the live site changes until it is applied to the locale files and deployed.
+      </p>
+      <div className={s.toolbar}>
+        <div className={s.pills}>
+          {C_KINDS.map(([k, label]) => (
+            <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>
+              {label}
+              {newBy[k] ? ` (${newBy[k]})` : ""}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className={s.toolbar}>
+        <div className={s.pills}>
+          {[["", "All"] as [string, string], ...C_STATUS].map(([k, label]) => (
+            <button key={k || "all"} type="button" aria-pressed={status === k} onClick={() => setStatus(k)}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <select value={lang} onChange={(e) => setLang(e.target.value)} aria-label="Language">
+          <option value="">All languages</option>
+          {C_LANGS.map((l) => (
+            <option key={l} value={l}>
+              {l}
+            </option>
+          ))}
+        </select>
+        {kind === "translation" && (
+          <button type="button" onClick={showExport}>
+            Export approved fixes
+          </button>
+        )}
+      </div>
+      {exportText && (
+        <div>
+          <p className={s.muted}>Approved, not yet applied. Put these into the locale files by line id (ui:… is the dictionary, qs:game:n is a How-to-play card line), then mark each Done.</p>
+          <textarea readOnly value={exportText} rows={Math.min(14, exportText.split("\n").length + 1)} style={{ width: "100%", fontFamily: "ui-monospace, monospace" }} aria-label="Approved fixes" />
+          <div className={s.toolbar}>
+            <button type="button" onClick={() => void navigator.clipboard?.writeText(exportText)}>
+              Copy
+            </button>
+            <button type="button" onClick={() => setExportText("")}>
+              Close
+            </button>
+          </div>
+        </div>
+      )}
+      {!rows ? (
+        <p className={s.muted}>Loading…</p>
+      ) : rows.length === 0 ? (
+        <p className={s.muted}>Nothing here.</p>
+      ) : (
+        <div className={s.table}>
+          {rows.map((r) => (
+            <article key={r.id} className={s.card} style={{ margin: "8px 0" }}>
+              <h3>
+                {r.kind === "translation" ? `${r.target} · ${r.ref}` : r.kind === "game_idea" ? r.ref : r.ref ?? C_KINDS.find((k) => k[0] === r.kind)?.[1]}{" "}
+                <small className={s.muted}>
+                  · {r.kind === "translation" ? (r.vote === "ok" ? "looks good" : "fix") : r.kind.replace("_", " ")} · {ago(r.created_at)}
+                </small>
+              </h3>
+              {r.kind === "translation" && (
+                <>
+                  <p className={s.muted} style={{ margin: "4px 0" }}>Original: {r.original}</p>
+                  <p className={s.muted} style={{ margin: "4px 0" }}>Current: {r.current}</p>
+                  {r.vote === "fix" && <p style={{ whiteSpace: "pre-wrap", margin: "6px 0" }}><strong>Suggested:</strong> {r.text}</p>}
+                </>
+              )}
+              {r.kind !== "translation" && <p style={{ whiteSpace: "pre-wrap", margin: "6px 0" }}>{r.text}</p>}
+              {r.kind === "game_idea" && r.mode !== null && <p className={s.muted} style={{ margin: "4px 0" }}>Would play: {C_MODES[Number(r.mode)] ?? r.mode}</p>}
+              <p className={s.muted} style={{ margin: "6px 0" }}>
+                {r.username ? `${r.user_name} (@${r.username})` : "Anonymous"}
+                {r.email && (
+                  <>
+                    {" · "}
+                    <a href={`mailto:${r.email}`}>{r.email}</a>
+                  </>
+                )}
+                {r.device && ` · ${r.device}`}
+                {r.page && ` · ${r.page}`}
+                {r.assignee && ` · assigned to ${r.assignee}`}
+              </p>
+              <div className={s.toolbar}>
+                <select value={r.status} onChange={(e) => patch(r.id, { status: e.target.value })} aria-label="Status">
+                  {C_STATUS.map(([k, label]) => (
+                    <option key={k} value={k}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+                {r.status === "new" && (
+                  <button type="button" onClick={() => patch(r.id, { approve: true })}>
+                    {r.kind === "translation" && r.vote === "fix" ? "Approve and queue for site" : "Start"}
+                  </button>
+                )}
+                {r.status !== "done" && r.status !== "declined" && (
+                  <button type="button" onClick={() => patch(r.id, { status: "done" })}>
+                    Mark done
+                  </button>
+                )}
+                {r.status !== "declined" && (
+                  <button type="button" onClick={() => patch(r.id, { status: "declined" })}>
+                    Won&apos;t do
+                  </button>
+                )}
+                <button type="button" onClick={() => patch(r.id, { assign: true })}>
+                  Assign to me
+                </button>
+                <button
+                  type="button"
+                  className={s.del}
+                  aria-label="Delete contribution"
+                  title="Delete contribution"
+                  onClick={() => {
+                    if (window.confirm("Delete this contribution?")) void api(`admin/contributions/${r.id}`, { method: "DELETE" }).then(load);
+                  }}
+                >
+                  🗑
+                </button>
+              </div>
+              <div className={s.toolbar}>
+                <input
+                  value={notes[r.id] ?? r.note ?? ""}
+                  onChange={(e) => setNotes((n) => ({ ...n, [r.id]: e.target.value }))}
+                  placeholder="Internal note"
+                  aria-label="Internal note"
+                  maxLength={600}
+                  style={{ flex: 1, minWidth: 180 }}
+                />
+                <button type="button" onClick={() => patch(r.id, { note: notes[r.id] ?? r.note ?? "" })}>
+                  Save note
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
 /* ---------------- Developers: game submissions and embeds ---------------- */
 
 type Submission = {
@@ -1409,8 +1620,8 @@ const teamError = (x: unknown) => (x instanceof ApiError && TEAM_ERRORS[x.code])
 
 /** Moderators start with the day-to-day tools; admins with everything except managing the team. */
 const ROLE_PRESET: Record<"admin" | "moderator", string[]> = {
-  moderator: ["players", "scores"],
-  admin: ["overview", "players", "scores", "developers", "ads", "sponsors"],
+  moderator: ["players", "scores", "contributions"],
+  admin: ["overview", "players", "scores", "contributions", "developers", "ads", "sponsors"],
 };
 
 function PermBoxes({ all, value, mine, onChange }: { all: string[]; value: string[]; mine: string[]; onChange: (v: string[]) => void }) {

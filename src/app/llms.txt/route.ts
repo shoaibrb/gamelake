@@ -69,6 +69,7 @@ export function GET() {
     "",
     `- [About GameLake](${siteUrl}/about/)`,
     `- [For developers](${siteUrl}/developers/): embed any GameLake game on another site for free (iframe with a GameLake bar), or submit an HTML5 game for review.`,
+    `- [Contribute](${siteUrl}/contribute/): fix a translation, report a bug, suggest a game or share an idea.`,
     `- [Privacy policy](${siteUrl}/privacy/)`,
     `- [Terms of use](${siteUrl}/terms/)`,
     "",

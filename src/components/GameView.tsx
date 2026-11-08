@@ -6,6 +6,7 @@ import { GameArt } from "./GameArt";
 import { GameBody } from "./GameBody";
 import { PlayerFrame } from "./PlayerFrame";
 import { OfflineDownloadButton } from "./Offline";
+import { ReportProblemButton } from "./ReportProblem";
 import { creditStrings } from "@/lib/developerStrings";
 import { Leaderboard } from "./Leaderboard";
 import { PageTracker } from "./PageTracker";
@@ -157,8 +158,18 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
             </Link>
             <PlayerFrame
               locale={locale}
-              extra={<OfflineDownloadButton locale={locale} game={game} place="cornerAlone" />}
-              appExtra={<OfflineDownloadButton locale={locale} game={game} place="bar" />}
+              extra={
+                <>
+                  <OfflineDownloadButton locale={locale} game={game} place="cornerAlone" />
+                  <ReportProblemButton locale={locale} game={game} place="corner" />
+                </>
+              }
+              appExtra={
+                <>
+                  <OfflineDownloadButton locale={locale} game={game} place="bar" />
+                  <ReportProblemButton locale={locale} game={game} place="bar" />
+                </>
+              }
             >
               <GameBody locale={locale} game={game} variant={variant} />
             </PlayerFrame>

@@ -35,6 +35,7 @@ import { gameHref } from "./GameCard";
 import { OfflineDownloads } from "./Offline";
 import { AppLanguage } from "./AppMode";
 import { DailyReminder } from "./DailyReminder";
+import { WallSwitch } from "./WallSwitch";
 import { AchievementsGrid } from "./AchievementsGrid";
 import { PageTracker } from "./PageTracker";
 import s from "./account.module.css";
@@ -227,6 +228,7 @@ export function MyGames({ locale }: { locale: Locale }) {
             <>
               <p className={s.muted}>{t.signedInAs}</p>
               <p className={s.big}>@{user.username}</p>
+              <WallSwitch locale={locale} />
               <div className={s.actions}>
                 <button
                   type="button"
