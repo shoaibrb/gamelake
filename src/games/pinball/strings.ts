@@ -10,6 +10,8 @@ export type PinballStrings = {
   helpTouch: string;
   launchKeys: string;
   launchTouch: string;
+  /** On the right thumb pad while a ball waits (phones in full screen). */
+  padPull: string;
   pause: string;
   paused: string;
   resume: string;
@@ -83,6 +85,7 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
     helpTouch: "Tap left or right to flip · drag down to launch",
     launchKeys: "Hold Space, let go to launch",
     launchTouch: "Drag down, let go to launch",
+    padPull: "pull to launch",
     pause: "Pause",
     paused: "Paused",
     resume: "Tap to play",
@@ -185,6 +188,7 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
       "Toca izquierda o derecha para los flippers · arrastra abajo para lanzar",
     launchKeys: "Mantén Espacio y suelta para lanzar",
     launchTouch: "Arrastra abajo y suelta para lanzar",
+    padPull: "tira para lanzar",
     pause: "Pausa",
     paused: "En pausa",
     resume: "Toca para jugar",
@@ -288,6 +292,7 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
       "Toque à esquerda ou à direita para bater · arraste para baixo para lançar",
     launchKeys: "Segure Espaço e solte para lançar",
     launchTouch: "Arraste para baixo e solte para lançar",
+    padPull: "puxe para lançar",
     pause: "Pausar",
     paused: "Pausado",
     resume: "Toque para jogar",
@@ -389,6 +394,7 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
       "Palet için sola ya da sağa dokun · fırlatmak için aşağı sürükle",
     launchKeys: "Boşluk'u basılı tut, bırakınca fırlar",
     launchTouch: "Aşağı sürükle, bırakınca fırlar",
+    padPull: "çek ve bırak",
     pause: "Duraklat",
     paused: "Duraklatıldı",
     resume: "Oynamak için dokun",
@@ -490,6 +496,7 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
       "Touchez à gauche ou à droite pour les flips · glissez vers le bas pour lancer",
     launchKeys: "Maintenez Espace, relâchez pour lancer",
     launchTouch: "Glissez vers le bas, lâchez pour lancer",
+    padPull: "tirez pour lancer",
     pause: "Pause",
     paused: "Pause",
     resume: "Touchez pour jouer",
@@ -592,6 +599,7 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
       "Links oder rechts tippen zum Flippen · nach unten ziehen zum Abschießen",
     launchKeys: "Leertaste halten, loslassen zum Abschießen",
     launchTouch: "Nach unten ziehen, loslassen zum Abschießen",
+    padPull: "ziehen zum Abschießen",
     pause: "Pause",
     paused: "Pause",
     resume: "Tippen zum Spielen",
@@ -695,6 +703,7 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
     helpTouch: "Tocca a sinistra o a destra per i flipper · trascina in basso per lanciare",
     launchKeys: "Tieni premuto Spazio, rilascia per lanciare",
     launchTouch: "Trascina in basso, rilascia per lanciare",
+    padPull: "tira per lanciare",
     pause: "Pausa",
     paused: "In pausa",
     resume: "Tocca per giocare",
@@ -796,6 +805,7 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
     helpTouch: "Dotknij lewej lub prawej strony, by odbić · przeciągnij w dół, by wystrzelić",
     launchKeys: "Przytrzymaj spację i puść, by wystrzelić",
     launchTouch: "Przeciągnij w dół i puść, by wystrzelić",
+    padPull: "pociągnij, by wystrzelić",
     pause: "Pauza",
     paused: "Pauza",
     resume: "Dotknij, by grać",

@@ -147,3 +147,159 @@
   color: #ffb46b;
   font-weight: 700;
 }
+
+/* ---- Phones in full screen (Nov 2026): a bigger table, thumb pads under it, Pause / New game in the bar ---- */
+.tableWrap {
+  position: relative;
+}
+.multStat {
+  display: contents;
+}
+.scoreShort,
+.fsBtns,
+.pads {
+  display: none;
+}
+.fsBtn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: #183340;
+  color: #eef6ee;
+  cursor: pointer;
+}
+.fsBtn:disabled {
+  opacity: 0.4;
+}
+.pad {
+  position: relative;
+  flex: 1 1 0;
+  display: grid;
+  place-items: center;
+  height: 84px;
+  border-radius: 22px;
+  background: #132f3d;
+  box-shadow: inset 0 0 0 2px #2b5568;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.12s, box-shadow 0.12s;
+}
+.pad svg {
+  width: 112px;
+  height: 56px;
+  pointer-events: none;
+}
+.padFlipR {
+  transform: scaleX(-1);
+}
+.padRing {
+  fill: none;
+  stroke: #c8f53b;
+  stroke-width: 2;
+  opacity: 0.22;
+  transition: opacity 0.12s;
+}
+.padBat {
+  fill: #c8f53b;
+  opacity: 0.55;
+  transition: opacity 0.12s;
+}
+.padOn {
+  background: #1b4250;
+  box-shadow:
+    inset 0 0 0 2px #c8f53b,
+    0 0 18px rgba(200, 245, 59, 0.25);
+}
+.padOn .padRing {
+  opacity: 0.7;
+}
+.padOn .padBat {
+  opacity: 1;
+}
+.padHint {
+  position: absolute;
+  top: 7px;
+  right: 14px;
+  color: #9fc3cf;
+  font: 700 11px var(--font-display);
+  pointer-events: none;
+}
+/* full screen on a computer: the table takes the height (the shell shrinks it if it's still too tall) */
+:global(html.gl-full) .field {
+  width: min(100%, 600px, calc((100dvh - 180px) * 0.56));
+}
+@media (max-width: 640px) {
+  :global(html.gl-full) .field {
+    /* as big as the screen allows, leaving the bar, Hops' line and the thumb pads */
+    width: min(100%, calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 236px) * 0.56));
+    margin: 0 auto;
+  }
+  :global(html.gl-full) .mission {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    z-index: 3;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 92%;
+    margin: 0;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    background: rgba(6, 16, 13, 0.82);
+    pointer-events: none;
+  }
+  :global(html.gl-full) .pads {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  :global(html.gl-full) .fsHide {
+    display: none;
+  }
+  /* the bar: the stats take the room left and shorten the score; Pause and New game keep their place */
+  :global(html.gl-full) .fsBtns {
+    display: flex;
+    gap: 6px;
+    margin-left: auto;
+    flex-shrink: 0;
+    order: 99;
+  }
+  /* tighter stats so a long score never pushes the buttons under sound / music / exit */
+  :global(html.gl-full) :has(> .fsBtns) {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 4px;
+  }
+  :global(html.gl-full) :has(> .fsBtns) > span:not(.fsBtns):not(.multStat) {
+    padding: 0 5px;
+    gap: 4px;
+    white-space: nowrap;
+    font-size: 15px;
+  }
+  :global(html.gl-full) .fsBtns {
+    margin-right: 6px;
+  }
+  /* the multiplier already lights the score up; in the slim bar it doesn't get its own chip */
+  :global(html.gl-full) .multStat {
+    display: none;
+  }
+  /* the best score (after the buttons in the bar) waits for the end card */
+  :global(html.gl-full) .fsBtns ~ * {
+    display: none;
+  }
+  :global(html.gl-full) .scoreFull {
+    display: none;
+  }
+  :global(html.gl-full) .scoreShort {
+    display: inline;
+  }
+}

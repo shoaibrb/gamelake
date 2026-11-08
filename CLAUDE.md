@@ -72,6 +72,10 @@ are shared in `src/games/shared/synth.ts`. Every other game still uses the lake 
 The shell's full screen adds `gl-full` to `<html>`. A game that sizes its own board should watch that class (MutationObserver +
 the `gl-relayout` event) and grow the board to the space left (Air Hockey: reserve = top offset + 64 px, larger size caps), so
 full screen on a phone actually makes the table bigger.
+Thumb games on phones (Pinball, Nov 2026): in full screen on phones (≤640px) the table grows to the height left and two thumb
+pads sit under it (`.pads` in `pinball.module.css`, `onDown(e, side)`), so thumbs never cover the play area; Pause/New game
+move into the bar as icon buttons (`.fsBtns`), the stats tighten and the score shortens (`shortScore`: 123K, 1.2M) so a long
+score never pushes the buttons. Reuse this pattern for the other action games.
 
 ## Air Hockey online
 Real-time (`src/games/airhockey/live.ts`, plugin `tables/src/plugins/airhockey.ts`): each player's browser runs the puck while it is

@@ -105,6 +105,13 @@ const bestKey = (m: Mode) =>
   `gl-pinball-best-${m === "daily" ? `daily-${todayKey()}` : m}`;
 const pick = <T,>(l: readonly T[]) => l[Math.floor(Math.random() * l.length)];
 
+/** The score for the slim full-screen bar on phones: 123K, 1.2M once it gets long (the bar keeps its buttons). */
+function shortScore(n: number, locale: Locale): string {
+  if (n < 100000) return n.toLocaleString(locale);
+  if (n < 1e6) return `${Math.floor(n / 1000)}K`;
+  return `${(n / 1e6).toFixed(n < 1e7 ? 1 : 0)}M`;
+}
+
 export function Pinball({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const t = pinballStrings[locale];
@@ -181,8 +188,9 @@ export function Pinball({ locale }: { locale: Locale }) {
     tipAt: 0,
   });
   const pointers = useRef(
-    new Map<number, { side: number; x0: number; y0: number }>(),
+    new Map<number, { side: number; pad?: 0 | 1; x0: number; y0: number }>(),
   );
+  const [padsDown, setPadsDown] = useState(0);
   const imgs = useRef<Imgs>({});
   // the sponsor's logo on the bumpers (gamelake.com only)
   const sponsorLogo = useSponsorLogoImage();
@@ -1052,6 +1060,15 @@ export function Pinball({ locale }: { locale: Locale }) {
       h: rect.height,
     };
   };
+  // which thumb pads are held (for lighting them up): the left pad, and the right pad as flipper or plunger
+  const padBitsNow = () => {
+    let b = 0;
+    pointers.current.forEach((p) => {
+      if (p.pad === 0) b |= 1;
+      if (p.pad === 1) b |= 2;
+    });
+    return b;
+  };
   const touchBitsNow = () => {
     let b = 0;
     pointers.current.forEach((p) => {
@@ -1059,7 +1076,7 @@ export function Pinball({ locale }: { locale: Locale }) {
     });
     return b;
   };
-  const onDown = (e: RPointerEvent) => {
+  const onDown = (e: RPointerEvent, pad?: 0 | 1) => {
     const r = run.current;
     if (e.pointerType === "mouse" && e.button !== 0) return;
     unlock();
@@ -1072,14 +1089,17 @@ export function Pinball({ locale }: { locale: Locale }) {
     fitView();
     const p = tableXY(e);
     const lane = canLaunch(g.current) && p.x > LANE.x0 - 14 && p.y > 500;
-    const side = lane ? -1 : p.x < TW / 2 ? 0 : 1;
-    pointers.current.set(e.pointerId, { side, x0: e.clientX, y0: e.clientY });
+    // a thumb pad (phones in full screen) is its own side; the right pad is the plunger while a ball waits
+    const side =
+      pad !== undefined ? (pad === 1 && canLaunch(g.current) ? -1 : pad) : lane ? -1 : p.x < TW / 2 ? 0 : 1;
+    pointers.current.set(e.pointerId, { side, pad, x0: e.clientX, y0: e.clientY });
     if (side < 0) {
       r.pulling = true;
       r.pullFrom = 0;
       fx.current.pull = 0;
     }
     r.touchBits = touchBitsNow();
+    setPadsDown(padBitsNow());
   };
   const onMove = (e: RPointerEvent) => {
     const r = run.current;
@@ -1104,6 +1124,7 @@ export function Pinball({ locale }: { locale: Locale }) {
     if (!p) return;
     pointers.current.delete(e.pointerId);
     r.touchBits = touchBitsNow();
+    setPadsDown(padBitsNow());
     if (p.side < 0) {
       const pull = fx.current.pull;
       // a tap on the shooter lane launches with a good medium pull
@@ -1113,6 +1134,7 @@ export function Pinball({ locale }: { locale: Locale }) {
   const onCancel = (e: RPointerEvent) => {
     pointers.current.delete(e.pointerId);
     run.current.touchBits = touchBitsNow();
+    setPadsDown(padBitsNow());
     if (run.current.pulling && !run.current.pullFrom) {
       run.current.pulling = false;
       fx.current.pull = 0;
@@ -1179,7 +1201,12 @@ export function Pinball({ locale }: { locale: Locale }) {
         <>
           <Stat label={c.score} hot={hud.mult > 1}>
             <StarIcon />
-            <b>{hud.score.toLocaleString(locale)}</b>
+            <b>
+              <span className={s.scoreFull}>{hud.score.toLocaleString(locale)}</span>
+              <span className={s.scoreShort} aria-hidden="true">
+                {shortScore(hud.score, locale)}
+              </span>
+            </b>
           </Stat>
           <Stat label={t.ball}>
             <span className={s.ballIcon} aria-hidden="true" />
@@ -1188,9 +1215,31 @@ export function Pinball({ locale }: { locale: Locale }) {
             </b>
           </Stat>
           {hud.mult > 1 && (
-            <Stat label="×" hot>
-              <b>×{hud.mult}</b>
-            </Stat>
+            <span className={s.multStat}>
+              <Stat label="×" hot>
+                <b>×{hud.mult}</b>
+              </Stat>
+            </span>
+          )}
+          {!race && (
+            <span className={s.fsBtns}>
+              <button
+                type="button"
+                className={s.fsBtn}
+                onClick={() => (status === "play" ? pause() : resume())}
+                disabled={status === "over"}
+                aria-label={status === "paused" ? t.resume : t.pause}
+              >
+                {status === "paused" ? (
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20Z" fill="currentColor" /></svg>
+                ) : (
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor" /><rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor" /></svg>
+                )}
+              </button>
+              <button type="button" className={s.fsBtn} onClick={() => begin(mode)} aria-label={c.newGame}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12 a8 8 0 1 1 -2.4 -5.7" /><path d="M20 4 V9 H15" /></svg>
+              </button>
+            </span>
           )}
           {!race && (
             <Stat label={c.best}>
@@ -1231,7 +1280,7 @@ export function Pinball({ locale }: { locale: Locale }) {
             <OnlineBar table={table} locale={locale} showTurn={false} />
           </div>
         ) : (
-          <div className={sh.controls}>
+          <div className={`${sh.controls} ${s.fsHide}`}>
                         <button
               type="button"
               className={`${sh.btn} ${s.ctl}`}
@@ -1251,6 +1300,7 @@ export function Pinball({ locale }: { locale: Locale }) {
         )
       }
     >
+      <div className={s.tableWrap}>
       <div className={s.mission} aria-live="polite">
         <b>
           {t.missionLabel} {hud.mission + 1}/6
@@ -1286,6 +1336,28 @@ export function Pinball({ locale }: { locale: Locale }) {
             {touch ? t.launchTouch : t.launchKeys}
           </span>
         )}
+      </div>
+      {/* thumb pads under the table (phones in full screen): your thumbs stay off the flippers */}
+      <div className={s.pads} aria-hidden="true">
+        {([0, 1] as const).map((side) => (
+          <div
+            key={side}
+            className={`${s.pad} ${padsDown & (1 << side) ? s.padOn : ""}`}
+            onPointerDown={(e) => onDown(e, side)}
+            onPointerMove={onMove}
+            onPointerUp={onUp}
+            onPointerCancel={onCancel}
+            onContextMenu={(e) => e.preventDefault()}
+          >
+            <svg viewBox="0 0 120 60" className={side ? s.padFlipR : undefined}>
+              <circle cx="60" cy="30" r="27" className={s.padRing} />
+              <path d="M30 22 L94 36 a5 5 0 0 1 -1 9 L30 40 a9 9 0 0 1 0 -18Z" className={s.padBat} />
+              <circle cx="30" cy="31" r="4" fill="#F2F8EC" />
+            </svg>
+            {side === 1 && hud.launch && <span className={s.padHint}>↓ {t.padPull}</span>}
+          </div>
+        ))}
+      </div>
       </div>
       {race && (
         <EmoteBubble
