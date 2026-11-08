@@ -1582,7 +1582,7 @@ function groups() {
 }
 
 /* ---------- 27. Hearts: Hops across a round table, the Queen of spades landing on a trick, your hand fanned below ---------- */
-function hearts() {
+function heartsOld() {
   let o = ssh(200, 350, 176, 18, 0.55, 8);
   // the round table: wood rim, lit felt, a stitched line
   o += wood(`<ellipse cx="200" cy="216" rx="184" ry="120"/>`);
@@ -1621,7 +1621,7 @@ function hearts() {
 
 
 /* ---------- Spades: the Ace of spades trumps the trick on a felt table, bids on the lily-pad chips ---------- */
-function spades() {
+function spadesOld() {
   let o = sh(200, 350, 168, 15, 0.3);
   o += `<ellipse cx="200" cy="214" rx="178" ry="118" fill="#0E5A47"/><ellipse cx="200" cy="204" rx="178" ry="118" fill="#1D7A55"/>`;
   o += `<ellipse cx="200" cy="204" rx="158" ry="100" fill="none" stroke="#2E9468" stroke-width="3" opacity=".7"/>`;
@@ -1670,7 +1670,7 @@ function batak() {
 }
 
 /* ---------- Pinochle: the pinochle itself (Queen of spades and Jack of diamonds) crossed on the felt with its 40, a run in hearts fanned out as meld, the bid on a plaque ---------- */
-function pinochle() {
+function pinochleOld() {
   let o = sh(200, 352, 168, 15, 0.3);
   o += `<ellipse cx="200" cy="222" rx="180" ry="118" fill="#0E5A47"/><ellipse cx="200" cy="212" rx="180" ry="118" fill="#1D7A55"/>`;
   o += `<ellipse cx="200" cy="212" rx="160" ry="100" fill="none" stroke="#2E9468" stroke-width="3" opacity=".7"/>`;
@@ -1878,7 +1878,7 @@ function burraco() {
   return o + `</g>`;
 }
 
-/* ---------- Cover drafts B for hearts, spades, belote, batak, pinochle (full-bleed scenes, one hero each) ---------- */
+/* ---------- Hearts, Spades, Belote and Pinochle covers (full-bleed scenes, one hero each); batakB is an unused draft ---------- */
 const fullBg = (stops, x2 = 0, y2 = 1) => {
   const id = U("fb");
   return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("")}</linearGradient></defs><rect width="400" height="400" fill="url(#${id})"/>`;
@@ -1890,7 +1890,7 @@ const lilyPad = (x, y, rx, ry, txt, size = 26) =>
   `<path d="M${x - 5} ${y - ry} L${x + 5} ${y - ry} L${x} ${y - 2}Z" fill="#2A6A5A" opacity=".55"/>` + (txt ? T(x, y + 2, txt, size, INK) : "");
 
 /* Hearts: shooting the moon, every heart and the Queen of spades streaming up to the moon */
-function heartsB() {
+function hearts() {
   let o = fullBg([[0, "#0A1B45"], [0.58, "#3A2C7A"], [1, "#8A4A96"]]);
   [[44, 50, 1.8], [96, 98, 1.3], [150, 40, 1.5], [346, 40, 1.4], [372, 190, 1.6], [28, 170, 1.2], [210, 90, 1.2], [62, 210, 1.4]].forEach(([x, y, r]) => { o += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".75"/>`; });
   o += sparkle(70, 70, 8) + sparkle(330, 232, 6, "#FFF6C8", 0.8);
@@ -1908,7 +1908,7 @@ function heartsB() {
 }
 
 /* Spades: the Ace of spades slashes through a trick of hearts, a giant spade behind it */
-function spadesB() {
+function spades() {
   let o = fullBg([[0, "#0E4559"], [1, "#061B26"]]);
   o += `<g transform="translate(26 14) scale(17.4)"><path d="${SUIT.s}" fill="#0F5167"/><path d="${SUIT.s}" fill="none" stroke="#1F8AA3" stroke-width=".35" opacity=".7"/></g>`;
   o += spot(200, 200, 190, 150, 0.12);
@@ -1925,7 +1925,7 @@ function spadesB() {
 }
 
 /* Belote: a gingham bistro tablecloth, the Jack and the 9 of trumps with the King and Queen (belote-rebelote) */
-function beloteB() {
+function belote() {
   const gp = U("gp");
   let o = `<defs><pattern id="${gp}" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><rect width="56" height="56" fill="#F6E7CC"/><rect width="28" height="56" fill="#C94A55" opacity=".5"/><rect width="56" height="28" fill="#C94A55" opacity=".5"/></pattern>` +
     `<radialGradient id="${gp}v" cx="50%" cy="45%" r="70%"><stop offset=".5" stop-color="#2A0F10" stop-opacity="0"/><stop offset="1" stop-color="#2A0F10" stop-opacity=".55"/></radialGradient></defs>`;
@@ -1956,7 +1956,7 @@ function batakB() {
 }
 
 /* Pinochle: a double pinochle in the spotlight, two Queens of spades and two Jacks of diamonds, worth 300 */
-function pinochleB() {
+function pinochle() {
   const sp = U("pl");
   let o = fullBg([[0, "#0E4D5F"], [1, "#04202B"]]);
   o += `<defs><linearGradient id="${sp}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6D6" stop-opacity=".3"/><stop offset="1" stop-color="#FFF6D6" stop-opacity=".02"/></linearGradient></defs>`;
@@ -1971,6 +1971,44 @@ function pinochleB() {
   // the 300 ribbon
   o += `<path d="M96 312 L132 312 L132 350 L96 350 L110 331Z" fill="#B58A12"/><path d="M304 312 L268 312 L268 350 L304 350 L290 331Z" fill="#B58A12"/>`;
   o += `<rect x="116" y="322" width="168" height="44" rx="10" fill="#C99A1E"/><rect x="116" y="316" width="168" height="44" rx="10" fill="#F7D25C"/>` + T(200, 339, "300", 34, "#3B2A00");
+  return o;
+}
+
+/* Batak option C: the must-raise staircase, each club higher than the last, a small trump cutting the Ace */
+function batakC() {
+  let o = fullBg([[0, "#10708A"], [1, "#06303F"]]);
+  [60, 104, 150].forEach((r, i) => { o += `<circle cx="318" cy="86" r="${r}" fill="none" stroke="#B6F0F0" stroke-width="${3 - i * 0.7}" opacity="${f(0.45 - i * 0.12)}"/>`; });
+  o += spot(250, 170, 220, 160, 0.12);
+  o += lilyPad(60, 76, 42, 29, "9", 34) + lilyPad(346, 340, 34, 22) + lilyPad(120, 350, 28, 18);
+  o += `<path d="M96 322 C170 300 214 240 262 192" stroke="#B6F0F0" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" fill="none" opacity=".5"/>`;
+  const steps = [["7c", 64, 296, 50, -12], ["10c", 110, 262, 56, -8], ["Jc", 156, 226, 62, -4], ["Qc", 206, 190, 68, 0], ["Kc", 258, 152, 76, 5], ["Ac", 316, 112, 86, 10]];
+  steps.forEach(([c, cx, cy, w, r]) => { o += ssh(cx + 4, cy + w * 0.74, w * 0.42, 5, 0.35, 4) + at(c, cx, cy, w, r); });
+  // the small trump landing on the Ace
+  o += glowAt(330, 150, 54, LIME, 0.55, 16);
+  o += `<g transform="rotate(-14 336 168)">${card(312, 128, 48, 67, "2h", true)}<rect x="308" y="124" width="56" height="75" rx="9" fill="none" stroke="${LIME}" stroke-width="3"/></g>`;
+  o += sparkle(374, 112, 9) + sparkle(290, 150, 6, "#FFF6C8", 0.85) + sparkle(160, 150, 6, "#FFF6C8", 0.7);
+  return o;
+}
+
+/* Batak option D: the auction, one big winning bid on a lit lily pad with the trump it names, the outbid pads fading */
+function batakD() {
+  let o = fullBg([[0, "#10708A"], [1, "#06303F"]]);
+  [70, 116, 164, 212].forEach((r, i) => { o += `<circle cx="200" cy="168" r="${r}" fill="none" stroke="#B6F0F0" stroke-width="${3 - i * 0.5}" opacity="${f(0.45 - i * 0.09)}"/>`; });
+  o += spot(200, 168, 190, 130, 0.14);
+  // the outbid pads, fading back
+  o += `<g opacity=".55">${lilyPad(62, 100, 36, 25, "5", 28)}${lilyPad(338, 112, 34, 24, "6", 28)}${lilyPad(70, 262, 32, 22, "7", 26)}</g>`;
+  // the winning bid
+  o += glowAt(200, 160, 100, LIME, 0.5, 26);
+  o += ssh(200, 244, 96, 10, 0.5, 6) + `<ellipse cx="200" cy="178" rx="92" ry="64" fill="#2E8A2A"/><ellipse cx="200" cy="168" rx="92" ry="64" fill="#9BE36B"/><path d="M193 104 L207 104 L200 166Z" fill="#2A6A5A" opacity=".55"/>`;
+  o += T(188, 170, "9", 92, INK);
+  // the trump it names, planted like a flag
+  o += `<circle cx="262" cy="150" r="27" fill="#FFF8EA"/>` + suitAt("h", 249, 138, 26);
+  o += sparkle(298, 100, 11) + sparkle(110, 140, 8) + sparkle(300, 226, 6, "#FFF6C8", 0.8);
+  // the bidder's hand: trumps fanned at the foot of the pond
+  o += ssh(200, 396, 120, 10, 0.5, 6);
+  ["Ah", "Kh", "Jh", "10h", "7h"].forEach((c, i) => {
+    o += `<g transform="rotate(${(i - 2) * 12} 200 470)">${card(166, 296, 68, 95, c, true)}</g>`;
+  });
   return o;
 }
 
@@ -1998,7 +2036,7 @@ function pyramid() {
 }
 
 /* ---------- Belote: belote-rebelote, the King and Queen of trumps, with the Jack on top; the talon and Hops behind ---------- */
-function belote() {
+function beloteOld() {
   let o = ssh(200, 350, 176, 18, 0.55, 8);
   // the round table: wood rim, lit felt, a stitched line
   o += wood(`<ellipse cx="200" cy="218" rx="186" ry="122"/>`, { grain: 11 });
@@ -3921,7 +3959,7 @@ const COVERS = {
 void wordsearch, void crossword, void tictactoe, void connect4, void chess, void solitaire, void spider, void freecell, void mahjong, void g2048, void wordguess, void bubbleshooter, void jigsaw, void reversi, void watersort, void dominoes, void memory, void snake, void snakeN, void nonograms, void wordladder;
 void checkers;
 void airhockeyLake;
-void heartsB, void spadesB, void beloteB, void batakB, void pinochleB, void burracoA, void burracoB, void burracoC, void burracoD, void burracoE, void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
+void heartsOld, void spadesOld, void beloteOld, void pinochleOld, void batakB, void batakC, void batakD, void burracoA, void burracoB, void burracoC, void burracoD, void burracoE, void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
 
 const q = new URLSearchParams(location.search);
 if (q.has("render")) document.body.classList.add("render");
