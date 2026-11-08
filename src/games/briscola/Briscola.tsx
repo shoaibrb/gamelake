@@ -45,6 +45,7 @@ import {
   type Result,
 } from "./engine";
 import { ItalianBack, ItalianCard, SuitIcon } from "./ItalianCard";
+import { useFullScreen } from "./useFullScreen";
 import { briscolaStrings } from "./strings";
 import sh from "../shared/shell.module.css";
 import s from "./briscola.module.css";
@@ -131,6 +132,7 @@ export function Briscola({ locale }: { locale: Locale }) {
   const stage = useRef<HTMLDivElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const size = useTableSize(wrap, true);
+  const full = useFullScreen(wrap);
   const sponsorBack = useSponsorBack() ?? null;
 
   const ms = (x: number) => Math.round(fast.current ? x * 0.15 : x);
@@ -516,10 +518,15 @@ export function Briscola({ locale }: { locale: Locale }) {
   // ---- derived -----------------------------------------------------------------------------------
   const W = size.w || 360;
   const N = m?.players ?? players;
-  const cwH = clamp(Math.floor(W * 0.2), 54, 92);
-  const cwT = clamp(Math.floor(W * (N === 4 ? 0.13 : 0.15)), 40, 70);
+  const cwH = clamp(Math.floor(W * 0.2), 54, full.on ? 120 : 92);
+  const baseT = clamp(Math.floor(W * (N === 4 ? 0.13 : 0.15)), 40, 70);
   const cwD = clamp(Math.floor(W * 0.085), 28, 42);
-  const cwO = clamp(Math.floor(W * 0.085), 26, 36);
+  const cwO = clamp(Math.floor(W * (N === 4 ? 0.075 : 0.1)), 24, 44);
+  const feltF = N === 4 ? 1.95 : 1.9;
+  // in full screen the felt takes the height left after the opponents and the hand
+  const feltRoom = full.on ? size.avail - full.top - (cwO * 1.7 + 40) - (cwH * 1.7 + 30) - 30 : 0;
+  const cwT = full.on ? clamp(Math.floor(feltRoom / (1.7 * feltF)), baseT, Math.min(110, Math.floor(W * (N === 4 ? 0.18 : 0.22)))) : baseT;
+  const feltH = full.on ? Math.max(feltRoom, cwT * 1.7 * feltF) : cwT * 1.7 * feltF;
   const hand = m ? sortHand(m.hands[0], m.trumpSuit) : [];
   const plays = linger ? linger.plays : (m?.trick ?? []);
   const winSeat = linger
@@ -529,12 +536,14 @@ export function Briscola({ locale }: { locale: Locale }) {
       : -1;
   const sc = m ? teamPoints(m) : [0, 0];
   const turnLabel =
-    !m || m.phase === "over"
+    !m
+      ? ""
+      : m.phase === "over"
       ? "—"
       : m.turn > 0
         ? t.hopsTurn(seatName(m.turn))
         : m.turn === 0 && !linger
-          ? t.yourTurn
+          ? v.yourTurn
           : "";
   const modes = [
     { id: "easy", label: c.easy },
@@ -596,12 +605,12 @@ export function Briscola({ locale }: { locale: Locale }) {
       }}
       stats={
         <>
-          <span className={sh.turn}>{turnLabel}</span>
+          <span className={sh.turn}>
+            <span className={sh.turnDot} style={{ background: m && m.turn === 0 && turnLabel ? "#c8f53b" : m && m.turn > 0 ? "#f2b84b" : "var(--surface-raised)" }} />
+            {turnLabel}
+          </span>
           <Stat label={t.pointsLabel}>
             <b>{sc[0]}</b>–<b>{sc[1]}</b>
-          </Stat>
-          <Stat label={`${v.wins} / ${v.losses}`}>
-            <b>{tally.w}</b>–<b>{tally.l}</b>
           </Stat>
         </>
       }
@@ -671,9 +680,14 @@ export function Briscola({ locale }: { locale: Locale }) {
                     style={{ "--cw": `${cwO}px` } as CSSProperties}
                     aria-hidden
                   >
-                    {m.hands[j].map((_, k) => (
-                      <ItalianBack key={k} cw={cwO} sponsor={sponsorBack} />
-                    ))}
+                    {m.hands[j].map((_, k, all) => {
+                      const d = k - (all.length - 1) / 2;
+                      return (
+                        <span key={k} style={{ "--r": `${d * 4}deg`, "--y": `${d * d * 0.5}px` } as CSSProperties}>
+                          <ItalianBack cw={cwO} sponsor={sponsorBack} />
+                        </span>
+                      );
+                    })}
                   </span>
                   {N === 4 && j === 2 && <small>{t.partner}</small>}
                 </span>
@@ -716,7 +730,7 @@ export function Briscola({ locale }: { locale: Locale }) {
                 style={
                   {
                     "--ct": `${cwT}px`,
-                    height: `calc(${cwT}px * 1.7 * ${N === 4 ? 1.95 : 1.9})`,
+                    height: `${Math.round(feltH)}px`,
                   } as CSSProperties
                 }
                 aria-live="polite"

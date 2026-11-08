@@ -19,6 +19,7 @@ import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { useTable } from "../shared/useTable";
 import { finishVs, readTally, type Tally } from "../shared/vs";
 import { ItalianBack, ItalianCard } from "../briscola/ItalianCard";
+import { useFullScreen } from "../briscola/useFullScreen";
 import {
   botMove,
   clone,
@@ -134,6 +135,7 @@ export function Scopa({ locale }: { locale: Locale }) {
   const stage = useRef<HTMLDivElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const size = useTableSize(wrap, true);
+  const full = useFullScreen(wrap);
   const sponsorBack = useSponsorBack() ?? null;
 
   const ms = (x: number) => Math.round(fast.current ? x * 0.15 : x);
@@ -533,14 +535,17 @@ export function Scopa({ locale }: { locale: Locale }) {
   // ---- derived -----------------------------------------------------------------------------------
   const W = size.w || 360;
   const N = m?.players ?? players;
-  const cwH = clamp(Math.floor(W * 0.2), 54, 92);
-  const cwT = clamp(Math.floor(W * (N === 4 ? 0.125 : 0.135)), 38, 64);
+  const cwH = clamp(Math.floor(W * 0.2), 54, full.on ? 120 : 92);
   const cwD = clamp(Math.floor(W * 0.09), 30, 44);
-  const cwO = clamp(Math.floor(W * 0.085), 26, 36);
+  const cwO = clamp(Math.floor(W * (N === 4 ? 0.075 : 0.1)), 24, 44);
+  const baseT = clamp(Math.floor(W * (N === 4 ? 0.125 : 0.135)), 38, 64);
+  // in full screen the felt takes the height left after the opponents and the hand, and its cards grow with it
+  const feltRoom = full.on ? size.avail - full.top - (cwO * 1.7 + 56) - (cwH * 1.7 + 30) - 40 : 0;
+  const cwT = full.on ? clamp(Math.floor(feltRoom / (1.7 * 2.4)), baseT, Math.min(100, Math.floor(W * 0.19))) : baseT;
   const hand = m ? sortHand(m.hands[0]) : [];
   const shown = linger && linger.view.length ? linger.view : (m?.table ?? []);
   const tot = m?.totals ?? [0, 0];
-  const turnLabel = !m || m.phase !== "play" ? "—" : m.turn > 0 ? t.hopsTurn(seatName(m.turn)) : m.turn === 0 && !linger ? t.yourTurn : "";
+  const turnLabel = !m ? "" : m.phase !== "play" ? "—" : m.turn > 0 ? t.hopsTurn(seatName(m.turn)) : m.turn === 0 && !linger ? v.yourTurn : "";
   const modes = [
     { id: "easy", label: c.easy },
     { id: "medium", label: c.medium },
@@ -575,12 +580,12 @@ export function Scopa({ locale }: { locale: Locale }) {
       }}
       stats={
         <>
-          <span className={sh.turn}>{turnLabel}</span>
+          <span className={sh.turn}>
+            <span className={sh.turnDot} style={{ background: m && m.turn === 0 && turnLabel ? "#c8f53b" : m && m.turn > 0 ? "#f2b84b" : "var(--surface-raised)" }} />
+            {turnLabel}
+          </span>
           <Stat label={`${t.pointsLabel} (${TARGET})`}>
             <b>{tot[0]}</b>–<b>{tot[1]}</b>
-          </Stat>
-          <Stat label={`${v.wins} / ${v.losses}`}>
-            <b>{tally.w}</b>–<b>{tally.l}</b>
           </Stat>
         </>
       }
@@ -622,9 +627,14 @@ export function Scopa({ locale }: { locale: Locale }) {
                 <span key={j} className={s.opp} data-turn={(m.turn === j && m.phase === "play") || undefined}>
                   <span>{seatName(j)}</span>
                   <span className={s.fan} style={{ "--cw": `${cwO}px` } as CSSProperties} aria-hidden>
-                    {m.hands[j].map((_, k) => (
-                      <ItalianBack key={k} cw={cwO} sponsor={sponsorBack} />
-                    ))}
+                    {m.hands[j].map((_, k, all) => {
+                      const d = k - (all.length - 1) / 2;
+                      return (
+                        <span key={k} style={{ "--r": `${d * 4}deg`, "--y": `${d * d * 0.5}px` } as CSSProperties}>
+                          <ItalianBack cw={cwO} sponsor={sponsorBack} />
+                        </span>
+                      );
+                    })}
                   </span>
                   <small>{pileOf(j)}</small>
                   {N === 4 && j === 2 && <small>{t.partner}</small>}
@@ -644,7 +654,7 @@ export function Scopa({ locale }: { locale: Locale }) {
                   {m.stock.length}
                 </span>
               </div>
-              <div className={s.felt} style={{ "--ct": `${cwT}px` } as CSSProperties} aria-live="polite">
+              <div className={s.felt} style={{ "--ct": `${cwT}px`, ...(full.on && feltRoom > 0 ? { minHeight: `${Math.round(feltRoom)}px`, alignContent: "center" } : null) } as CSSProperties} aria-live="polite">
                 {shown.length === 0 && <span className={s.hint}>{myTurn && !sel ? t.pickCard : t.emptyTable}</span>}
                 {shown.map((cd) => {
                   const takeIt = !!linger && linger.take.includes(cd);

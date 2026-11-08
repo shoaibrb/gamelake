@@ -552,7 +552,7 @@ export function Machiavelli({ locale }: { locale: Locale }) {
   const status = !myTurn
     ? ""
     : note?.text ?? (played.length ? (valid ? t.tableOk : t.tableBad) : sel.length ? "" : t.pickCards);
-  const turnLabel = !m || m.phase === "over" ? "—" : m.turn !== 0 ? t.hopsTurn(seatName(m.turn)) : t.yourTurn;
+  const turnLabel = !m || m.phase === "over" ? "—" : m.turn !== 0 ? t.hopsTurn(seatName(m.turn)) : v.yourTurn;
   const modes = [
     { id: "easy", label: c.easy },
     { id: "medium", label: c.medium },
@@ -574,7 +574,10 @@ export function Machiavelli({ locale }: { locale: Locale }) {
       }}
       stats={
         <>
-          <span className={sh.turn}>{turnLabel}</span>
+          <span className={sh.turn}>
+            <span className={sh.turnDot} style={{ background: m && m.turn === 0 && turnLabel ? "#c8f53b" : m && m.turn > 0 ? "#f2b84b" : "var(--surface-raised)" }} />
+            {turnLabel}
+          </span>
           <Stat label={`${v.wins} / ${v.losses}`}>
             <b>{tally.w}</b>–<b>{tally.l}</b>
           </Stat>

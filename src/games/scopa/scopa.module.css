@@ -46,11 +46,16 @@
 }
 .fan {
   display: flex;
-  height: calc(var(--cw) * 1.7 * 0.62);
-  overflow: hidden;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 2px calc(var(--cw) * 0.15) 0;
+}
+.fan > * {
+  transform: rotate(var(--r, 0deg)) translateY(var(--y, 0px));
+  transform-origin: 50% 120%;
 }
 .fan > * + * {
-  margin-left: calc(var(--cw) * -0.45);
+  margin-left: calc(var(--cw) * -0.55);
 }
 
 /* ---- middle: deck on the left, the table cards in the felt ---- */

@@ -40,6 +40,7 @@ import {
   type Result,
 } from "./engine";
 import { ItalianBack, ItalianCard } from "../briscola/ItalianCard";
+import { useFullScreen } from "../briscola/useFullScreen";
 import { tressetteStrings } from "./strings";
 import sh from "../shared/shell.module.css";
 import s from "./tressette.module.css";
@@ -139,23 +140,7 @@ export function Tressette({ locale }: { locale: Locale }) {
   const wrap = useRef<HTMLDivElement>(null);
   const size = useTableSize(wrap, true);
   // full screen: grow the table into the height that is left
-  const [full, setFull] = useState<{ on: boolean; top: number }>({ on: false, top: 0 });
-  useEffect(() => {
-    const html = document.documentElement;
-    const check = () => {
-      const on = html.classList.contains("gl-full");
-      const top = wrap.current ? Math.max(0, wrap.current.getBoundingClientRect().top) : 0;
-      setFull((f) => (f.on === on && Math.abs(f.top - top) < 4 ? f : { on, top }));
-    };
-    check();
-    const mo = new MutationObserver(() => requestAnimationFrame(check));
-    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
-    window.addEventListener("gl-relayout", check);
-    return () => {
-      mo.disconnect();
-      window.removeEventListener("gl-relayout", check);
-    };
-  }, []);
+  const full = useFullScreen(wrap);
   const sponsorBack = useSponsorBack() ?? null;
 
   const ms = (x: number) => Math.round(fast.current ? x * 0.15 : x);
@@ -590,12 +575,12 @@ export function Tressette({ locale }: { locale: Locale }) {
       }}
       stats={
         <>
-          <span className={sh.turn}>{turnLabel}</span>
+          <span className={sh.turn}>
+            <span className={sh.turnDot} style={{ background: m && m.turn === 0 && turnLabel ? "#c8f53b" : m && m.turn > 0 ? "#f2b84b" : "var(--surface-raised)" }} />
+            {turnLabel}
+          </span>
           <Stat label={t.pointsLabel}>
             <b>{sc[0]}</b>–<b>{sc[1]}</b>
-          </Stat>
-          <Stat label={`${v.wins} / ${v.losses}`}>
-            <b>{tally.w}</b>–<b>{tally.l}</b>
           </Stat>
         </>
       }

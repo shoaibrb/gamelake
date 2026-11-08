@@ -377,7 +377,7 @@ export function Burraco({ locale }: { locale: Locale }) {
     setTally(r.tally);
     const card: EndCard = {
       result: won ? "won" : "lost",
-      title: won ? v.youWin : mm.players === 4 ? `${t.names[1]} & ${t.names[3]}` : t.wins,
+      title: won ? v.youWin : mm.players === 4 ? t.theyWin : t.wins,
       body: won ? v.winBody : v.loseBody,
       stars: won ? (mm.score[0] - mm.score[1] >= 500 ? 3 : mm.score[0] - mm.score[1] >= 200 ? 2 : 1) : 0,
       cells: [
@@ -662,9 +662,7 @@ export function Burraco({ locale }: { locale: Locale }) {
         ? four || online
           ? t.hopsTurn.replaceAll("Hops", seatName(m.turn))
           : t.hopsTurn
-        : m.phase === "draw"
-          ? t.yourDraw
-          : t.yourPlay;
+        : v.yourTurn;
   const modes = [
     { id: "easy", label: c.easy },
     { id: "medium", label: c.medium },
@@ -719,7 +717,10 @@ export function Burraco({ locale }: { locale: Locale }) {
       }}
       stats={
         <>
-          <span className={sh.turn}>{turnLabel}</span>
+          <span className={sh.turn}>
+            <span className={sh.turnDot} style={{ background: m && m.turn === 0 && turnLabel ? "#c8f53b" : m && m.turn > 0 ? "#f2b84b" : "var(--surface-raised)" }} />
+            {turnLabel}
+          </span>
           <Stat label={`${v.wins} / ${v.losses}`}>
             <b>{tally.w}</b>–<b>{tally.l}</b>
           </Stat>
