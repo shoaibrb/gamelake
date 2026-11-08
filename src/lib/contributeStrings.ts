@@ -343,7 +343,7 @@ const pt: ContributeStrings = {
 };
 
 const trl: ContributeStrings = {
-  metaTitle: "GameLake'i geliştirmeye yardım et: çeviriler, hatalar, oyun fikirleri | GameLake",
+  metaTitle: "GameLake'e katkı yap: çeviri, hata ve oyun fikri | GameLake",
   metaDescription: "Bir çeviriyi düzelt, hata bildir, oyun öner ya da fikrini paylaş. Her yardım GameLake'i herkes için daha iyi yapar.",
   nav: "Katkı yap",
   h1: "GameLake'i daha iyi yapmamıza yardım et.",
@@ -535,7 +535,7 @@ const fr: ContributeStrings = {
 };
 
 const de: ContributeStrings = {
-  metaTitle: "Hilf mit, GameLake zu verbessern: Übersetzungen, Fehler, Ideen | GameLake",
+  metaTitle: "Hilf mit: Übersetzungen, Fehler und Ideen | GameLake",
   metaDescription: "Korrigiere eine Übersetzung, melde einen Fehler, schlag ein Spiel vor oder teile eine Idee. Jede Hilfe macht GameLake für alle besser.",
   nav: "Mitmachen",
   h1: "Hilf uns, GameLake besser zu machen.",

@@ -8,8 +8,8 @@ const article: TranslatedArticle = {
   seoTitle: "Misyonerler ve Yamyamlar Çözümü (11 Adım) | GameLake",
   description:
     "Misyonerler ve Yamyamlar bulmacasının 11 geçişlik çözümü, resimlerle adım adım. Ayrıca tilki, tavuk ve mısır bulmacası ile büyük tekne versiyonları.",
-  published: "2026-11-09",
-  updated: "2026-11-09",
+  published: "2026-11-08",
+  updated: "2026-11-08",
   answer:
     "Klasik bulmacada **üç misyoner ve üç yamyam**, **iki kişilik bir tekneyle** nehrin karşısına geçmek zorundadır. Bir kıyıda en az bir misyoner varsa yamyamlar **misyonerlerden fazla olmamalıdır**. En kısa çözüm **11 geçiştir**: önce iki yamyamı karşıya geçir, birini geri getir, yine iki yamyamı geçir, birini geri getir; sonra iki misyoneri geçir, her türden birini geri getir ve böyle devam et. Her geçişin resmiyle birlikte tam liste aşağıda.",
   sections: [

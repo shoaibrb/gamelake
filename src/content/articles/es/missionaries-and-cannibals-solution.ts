@@ -8,8 +8,8 @@ const article: TranslatedArticle = {
   seoTitle: "Misioneros y caníbales: solución en 11 pasos | GameLake",
   description:
     "La solución de misioneros y caníbales en 11 travesías, paso a paso y con dibujos. Incluye el acertijo del zorro, la gallina y el maíz y barcas más grandes.",
-  published: "2026-11-09",
-  updated: "2026-11-09",
+  published: "2026-11-08",
+  updated: "2026-11-08",
   answer:
     "En el acertijo clásico, **tres misioneros y tres caníbales** deben cruzar un río en una **barca con capacidad para dos**. Los caníbales **nunca pueden ser más que los misioneros** en una orilla donde haya al menos un misionero. La solución más corta tiene **11 travesías**: pasa a dos caníbales, devuelve a uno, pasa otra vez a dos caníbales, devuelve a uno, pasa a dos misioneros, devuelve a uno de cada y así hasta el final. Abajo tienes la lista completa, con un dibujo de cada travesía.",
   sections: [

@@ -34,7 +34,7 @@ const FILTER: Record<Locale, { placeholder: string; all: string; empty: string; 
 /** <title> and meta description of the guides index in a language. */
 export function guidesIndexMeta(locale: Locale) {
   const t = guideStrings[locale];
-  const names = gamesWithLocalizedGuides(locale).map((x) => x.name[locale]);
+  const names = gamesWithLocalizedGuides(locale).slice(0, 6).map((x) => x.name[locale]); // a handful: the description is not the whole list
   return {
     title: `${t.indexTitle} | GameLake`,
     description: t.indexDescription(listFormat(locale, names)),

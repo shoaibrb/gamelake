@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   slug: "kizma-birader-online",
   game: "ludo",
   title: "Kızma Birader online: arkadaşlarınla nasıl oynanır? (2-4 kişi)",
-  seoTitle: "Kızma Birader online: arkadaşlarınla oyna | GameLake",
+  seoTitle: "Kızma Birader nasıl oynanır: online rehber | GameLake",
   description:
     "Kızma Birader'i 2-4 arkadaşınla online oyna: tek bir bağlantı gönder, hazır olunca başlayın, boş yerlere Hops otursun. Ücretsiz, uygulama ve hesap yok.",
   published: "2026-11-04",

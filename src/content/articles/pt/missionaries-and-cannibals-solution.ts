@@ -8,8 +8,8 @@ const article: TranslatedArticle = {
   seoTitle: "Missionários e canibais: solução em 11 passos | GameLake",
   description:
     "A solução de missionários e canibais em 11 travessias, passo a passo e com imagens. Veja também o enigma da raposa, da galinha e do milho e versões com barcos maiores.",
-  published: "2026-11-09",
-  updated: "2026-11-09",
+  published: "2026-11-08",
+  updated: "2026-11-08",
   answer:
     "No enigma clássico, **três missionários e três canibais** precisam atravessar um rio em um **barco que leva duas pessoas**. Os canibais **nunca podem ser mais que os missionários** em uma margem onde haja pelo menos um missionário. A solução mais curta tem **11 travessias**: mande dois canibais, traga um de volta, mande dois canibais de novo, traga um de volta, depois mande dois missionários, traga de volta um de cada, e assim por diante. A lista completa, com uma imagem de cada travessia, está logo abaixo.",
   sections: [

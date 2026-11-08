@@ -8,8 +8,8 @@ const article: TranslatedArticle = {
   seoTitle: "Missionare und Kannibalen Lösung (11 Schritte) | GameLake",
   description:
     "Die Lösung für Missionare und Kannibalen in 11 Überfahrten, Schritt für Schritt mit Bildern. Dazu Fuchs, Huhn und Mais sowie Varianten mit größeren Booten.",
-  published: "2026-11-09",
-  updated: "2026-11-09",
+  published: "2026-11-08",
+  updated: "2026-11-08",
   answer:
     "Beim klassischen Rätsel müssen **drei Missionare und drei Kannibalen** in einem **Boot für zwei Personen** einen Fluss überqueren. Die Kannibalen dürfen an einem Ufer, an dem mindestens ein Missionar steht, **nie in der Überzahl** sein. Die kürzeste Lösung braucht **11 Überfahrten**: Schick zwei Kannibalen hinüber, hol einen zurück, schick wieder zwei Kannibalen hinüber, hol einen zurück, dann fahren zwei Missionare, von drüben kommen je einer von beiden zurück, und so weiter. Die ganze Abfolge mit einem Bild zu jeder Überfahrt steht weiter unten.",
   sections: [

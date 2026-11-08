@@ -8,8 +8,8 @@ const article: TranslatedArticle = {
   seoTitle: "Solution missionnaires et cannibales (11 étapes) | GameLake",
   description:
     "Missionnaires et cannibales : la solution en 11 traversées, pas à pas et en images. Avec le renard, la poule et le maïs, et des barques plus grandes.",
-  published: "2026-11-09",
-  updated: "2026-11-09",
+  published: "2026-11-08",
+  updated: "2026-11-08",
   answer:
     "Dans le casse-tête classique, **trois missionnaires et trois cannibales** doivent traverser une rivière dans une **barque de deux places**. Les cannibales ne doivent **jamais être plus nombreux que les missionnaires** sur une rive où se trouve au moins un missionnaire. La solution la plus courte compte **11 traversées** : envoyez deux cannibales, faites revenir l'un d'eux, renvoyez deux cannibales, faites revenir l'un d'eux, puis envoyez deux missionnaires, ramenez un missionnaire et un cannibale, et ainsi de suite. La liste complète, avec une image de chaque traversée, se trouve ci-dessous.",
   sections: [

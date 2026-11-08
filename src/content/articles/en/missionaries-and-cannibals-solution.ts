@@ -7,8 +7,8 @@ const article: Article = {
   seoTitle: "Missionaries and Cannibals Solution (11 Steps) | GameLake",
   description:
     "The Missionaries and Cannibals solution in 11 crossings, step by step with pictures. Plus the fox, chicken and grain puzzle and bigger-boat versions.",
-  published: "2026-11-09",
-  updated: "2026-11-09",
+  published: "2026-11-08",
+  updated: "2026-11-08",
   answer:
     "In the classic puzzle, **three missionaries and three cannibals** must cross a river in a **boat that holds two**. The cannibals must **never outnumber the missionaries** on a bank where there is at least one missionary. The shortest solution takes **11 crossings**: send two cannibals over, bring one back, send two cannibals over again, bring one back, then send two missionaries, bring one of each back, and so on. The full list, with a picture of every crossing, is below.",
   sections: [
