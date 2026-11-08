@@ -16,7 +16,9 @@ import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import sh from "../shared/shell.module.css";
 import { analyse, assess, botMove, colorOf, explain, fromFEN, inCheck, key, kingSq, legal, make, name, outcome, START, teach, type Color, type Lesson, type Move, type State } from "./engine";
-import { chessOnline, chessTeach, chessUi } from "./strings";
+import { chessOnline, chessTeach, chessUi, chessWhy } from "./strings";
+import { stockfishReview, type SfEval } from "./stockfish";
+import { reasonFor } from "./why";
 import { inBook, openingName } from "./openings";
 import { chessSfx } from "./sounds";
 import s from "./chess.module.css";
@@ -154,7 +156,7 @@ export function Chess({ locale }: { locale: Locale }) {
   const drawTriedAt = useRef(-99);
   const onlineOffered = useRef(false);
   /** Game review: Hops' look at every position (best move and score), filled in as he goes. */
-  const [review, setReview] = useState<{ pct: number; evals: { move: Move | null; score: number }[] | null } | null>(null);
+  const [review, setReview] = useState<{ pct: number; evals: SfEval[] | null } | null>(null);
   const reviewId = useRef(0);
   /** When the table last reported the clocks (online), to count down between reports. */
   const clockSeen = useRef(0);
@@ -886,29 +888,49 @@ export function Chess({ locale }: { locale: Locale }) {
     setAnim(null);
     say("think", ui.reviewing(0));
     const states = l.map((p) => p.s);
-    const w = worker.current;
-    if (!w) {
-      setReview({ pct: 100, evals: states.map((st) => analyse(st, 2)) });
-      return;
-    }
-    const tag = -1_000_000 - id;
-    const onMsg = (e: MessageEvent<{ id: number; k?: number; of?: number; review?: { move: Move | null; score: number }[] }>) => {
-      if (e.data.id !== tag) return;
-      if (id !== reviewId.current) {
-        w.removeEventListener("message", onMsg);
+    // the built-in search: used when Stockfish can't be loaded (no connection, an old browser)
+    const fallback = () => {
+      const w = worker.current;
+      if (!w) {
+        setReview({ pct: 100, evals: states.map((st) => analyse(st, 2)) });
         return;
       }
-      if (e.data.review) {
-        w.removeEventListener("message", onMsg);
-        setReview({ pct: 100, evals: e.data.review });
-        return;
-      }
-      const pct = Math.round((((e.data.k ?? 0) + 1) / (e.data.of ?? 1)) * 100);
-      setReview((r) => (r && !r.evals ? { ...r, pct } : r));
-      say("think", ui.reviewing(pct));
+      const tag = -1_000_000 - id;
+      const onMsg = (e: MessageEvent<{ id: number; k?: number; of?: number; review?: SfEval[] }>) => {
+        if (e.data.id !== tag) return;
+        if (id !== reviewId.current) {
+          w.removeEventListener("message", onMsg);
+          return;
+        }
+        if (e.data.review) {
+          w.removeEventListener("message", onMsg);
+          setReview({ pct: 100, evals: e.data.review });
+          return;
+        }
+        const pct = Math.round((((e.data.k ?? 0) + 1) / (e.data.of ?? 1)) * 100);
+        setReview((r) => (r && !r.evals ? { ...r, pct } : r));
+        say("think", ui.reviewing(pct));
+      };
+      w.addEventListener("message", onMsg);
+      w.postMessage({ id: tag, kind: "review", state: states[0], states });
     };
-    w.addEventListener("message", onMsg);
-    w.postMessage({ id: tag, kind: "review", state: states[0], states });
+    // Stockfish looks at every position (loaded only now, in its own worker)
+    stockfishReview(
+      states,
+      (done, total) => {
+        if (id !== reviewId.current) return;
+        const pct = Math.round((done / total) * 100);
+        setReview((r) => (r && !r.evals ? { ...r, pct } : r));
+        say("think", ui.reviewing(pct));
+      },
+      () => id !== reviewId.current,
+    )
+      .then((evals) => {
+        if (id === reviewId.current) setReview({ pct: 100, evals });
+      })
+      .catch(() => {
+        if (id === reviewId.current) fallback();
+      });
   };
   const endReview = () => {
     reviewId.current++;
@@ -958,12 +980,16 @@ export function Chess({ locale }: { locale: Locale }) {
     const g = grades[atPly - 1];
     const num = `${Math.floor((lineBase + atPly - 1) / 2) + 1}.${line[atPly - 1].s.turn === "b" ? ".." : ""} ${line[atPly].san}`;
     let text = ui.said[g.grade](num);
+    const ev = review.evals;
+    const why = ev ? reasonFor(line[atPly - 1].s, line[atPly].s, ev[atPly - 1], ev[atPly], g.mover, !g.best) : null;
+    const reasonText = why ? chessWhy[locale][why.kind === "mate" ? "mate" : why.kind === "allowed" ? "allowed" : why.kind === "wins" ? "wins" : "loses"](why.kind === "mate" || why.kind === "allowed" ? why.n : why.p) : "";
     if (g.best && bad(g.grade)) {
       const before = line[atPly - 1].s;
       text += ` ${ui.better(san(before, g.best))}`;
-      // explain the better move in plain words, for the player's own moves
-      if (mode === "2p" || g.mover === meColor) text += ` ${chessTeach[locale](explain(before, g.best))}`;
-    }
+      // say why, in plain words: a forced mate, a lost piece, or what the better move does
+      if (reasonText) text += ` ${reasonText}`;
+      else if (mode === "2p" || g.mover === meColor) text += ` ${chessTeach[locale](explain(before, g.best))}`;
+    } else if (reasonText && why?.kind === "mate") text += ` ${reasonText}`;
     say(g.grade === "blunder" || g.grade === "mistake" ? "nervous" : g.grade === "best" ? "happy" : "idle", text);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [review?.evals, atPly]);

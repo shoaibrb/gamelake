@@ -37,7 +37,8 @@ const de: LegalSet = {
       },
       {
         heading: "Danksagung",
-        body: ["Die Wortlisten von Wörter raten basieren auf Worthäufigkeitsdaten von wordfreq von Robyn Speer und Mitwirkenden, lizenziert unter CC BY-SA 4.0."],
+        body: ["Die Wortlisten von Wörter raten basieren auf Worthäufigkeitsdaten von wordfreq von Robyn Speer und Mitwirkenden, lizenziert unter CC BY-SA 4.0.",
+          "Die Partieanalyse im Schach nutzt [Stockfish](https://stockfishchess.org), eine freie Schach-Engine, die in deinem Browser läuft. Stockfish steht unter der GNU General Public License v3; die [Lizenz und die Quellcode-Links](https://gamelake.com/stockfish/README.txt) findest du auf unserer Website."],
       },
     ],
   },

@@ -37,7 +37,8 @@ const it: LegalSet = {
       },
       {
         heading: "Crediti",
-        body: ["Le liste di parole di Indovina la parola si basano sui dati di frequenza delle parole di wordfreq, di Robyn Speer e collaboratori, con licenza CC BY-SA 4.0."],
+        body: ["Le liste di parole di Indovina la parola si basano sui dati di frequenza delle parole di wordfreq, di Robyn Speer e collaboratori, con licenza CC BY-SA 4.0.",
+          "L'analisi delle partite a Scacchi usa [Stockfish](https://stockfishchess.org), un motore scacchistico libero che gira nel tuo browser. Stockfish è distribuito con licenza GNU General Public License v3; la [licenza e i link al codice sorgente](https://gamelake.com/stockfish/README.txt) sono sul nostro sito."],
       },
     ],
   },

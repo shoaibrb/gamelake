@@ -37,7 +37,8 @@ const es: LegalSet = {
       },
       {
         heading: "Créditos",
-        body: ["Las listas de palabras de Adivina la palabra se basan en datos de frecuencia de wordfreq, de Robyn Speer y colaboradores, con licencia CC BY-SA 4.0."],
+        body: ["Las listas de palabras de Adivina la palabra se basan en datos de frecuencia de wordfreq, de Robyn Speer y colaboradores, con licencia CC BY-SA 4.0.",
+          "El análisis de partidas de Ajedrez usa [Stockfish](https://stockfishchess.org), un motor de ajedrez libre que funciona en tu navegador. Stockfish tiene licencia GNU General Public License v3; la [licencia y los enlaces al código fuente](https://gamelake.com/stockfish/README.txt) están en nuestro sitio."],
       },
     ],
   },

@@ -244,6 +244,64 @@ export const chessUi: Record<Locale, ChessUi> = {
 };
 
 /** "Teach me": the explanation for a suggested move. Pieces come as lowercase letters (p n b r q k). */
+/** Why a move was better or worse (Stockfish's reasons), in plain words. */
+export type ChessWhy = {
+  mate: (n: number) => string;
+  allowed: (n: number) => string;
+  wins: (p: number) => string;
+  loses: (p: number) => string;
+};
+export const chessWhy: Record<Locale, ChessWhy> = {
+  en: {
+    mate: (n) => (n === 1 ? "It is checkmate." : `It forces checkmate in ${n} moves.`),
+    allowed: (n) => (n === 1 ? "That allows checkmate next move." : `That lets your opponent force checkmate in ${n} moves.`),
+    wins: (p) => `It wins ${p} points of material.`,
+    loses: (p) => `It loses ${p} points of material.`,
+  },
+  es: {
+    mate: (n) => (n === 1 ? "Es jaque mate." : `Fuerza jaque mate en ${n} jugadas.`),
+    allowed: (n) => (n === 1 ? "Eso permite jaque mate en la siguiente jugada." : `Eso deja que tu rival fuerce jaque mate en ${n} jugadas.`),
+    wins: (p) => `Gana ${p} puntos de material.`,
+    loses: (p) => `Pierde ${p} puntos de material.`,
+  },
+  pt: {
+    mate: (n) => (n === 1 ? "É xeque-mate." : `Força xeque-mate em ${n} lances.`),
+    allowed: (n) => (n === 1 ? "Isso permite xeque-mate no próximo lance." : `Isso deixa o adversário forçar xeque-mate em ${n} lances.`),
+    wins: (p) => `Ganha ${p} pontos de material.`,
+    loses: (p) => `Perde ${p} pontos de material.`,
+  },
+  tr: {
+    mate: (n) => (n === 1 ? "Bu bir şah mat." : `${n} hamlede şah mat zorlar.`),
+    allowed: (n) => (n === 1 ? "Bu, bir sonraki hamlede şah mata izin verir." : `Bu, rakibinin ${n} hamlede şah mat zorlamasına izin verir.`),
+    wins: (p) => `${p} puanlık materyal kazandırır.`,
+    loses: (p) => `${p} puanlık materyal kaybettirir.`,
+  },
+  fr: {
+    mate: (n) => (n === 1 ? "C'est échec et mat." : `Il force l'échec et mat en ${n} coups.`),
+    allowed: (n) => (n === 1 ? "Cela permet l'échec et mat au coup suivant." : `Cela permet à l'adversaire de forcer l'échec et mat en ${n} coups.`),
+    wins: (p) => `Il gagne ${p} points de matériel.`,
+    loses: (p) => `Il fait perdre ${p} points de matériel.`,
+  },
+  de: {
+    mate: (n) => (n === 1 ? "Das ist Schachmatt." : `Es erzwingt Schachmatt in ${n} Zügen.`),
+    allowed: (n) => (n === 1 ? "Das erlaubt im nächsten Zug Schachmatt." : `Das erlaubt deinem Gegner, in ${n} Zügen Schachmatt zu erzwingen.`),
+    wins: (p) => `Es gewinnt Material im Wert von ${p} Punkten.`,
+    loses: (p) => `Es verliert Material im Wert von ${p} Punkten.`,
+  },
+  pl: {
+    mate: (n) => (n === 1 ? "To jest mat." : `Wymusza mata w ${n} ruchach.`),
+    allowed: (n) => (n === 1 ? "To pozwala na mata w następnym ruchu." : `To pozwala przeciwnikowi wymusić mata w ${n} ruchach.`),
+    wins: (p) => `Wygrywa materiał wartości ${p} punktów.`,
+    loses: (p) => `Traci materiał wartości ${p} punktów.`,
+  },
+  it: {
+    mate: (n) => (n === 1 ? "È scacco matto." : `Forza lo scacco matto in ${n} mosse.`),
+    allowed: (n) => (n === 1 ? "Questo permette lo scacco matto alla mossa dopo." : `Questo permette all'avversario di forzare lo scacco matto in ${n} mosse.`),
+    wins: (p) => `Guadagna ${p} punti di materiale.`,
+    loses: (p) => `Fa perdere ${p} punti di materiale.`,
+  },
+};
+
 export const chessTeach: Record<Locale, (l: Lesson) => string> = {
   en: (l) => {
     const N: Record<string, string> = { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen", k: "king" };

@@ -37,7 +37,8 @@ const pl: LegalSet = {
       },
       {
         heading: "Podziękowania",
-        body: ["Listy słów do gry Zgadnij słowo powstały na podstawie danych o częstotliwości występowania słów z projektu wordfreq autorstwa Robyn Speer i współtwórców, udostępnionych na licencji CC BY-SA 4.0."],
+        body: ["Listy słów do gry Zgadnij słowo powstały na podstawie danych o częstotliwości występowania słów z projektu wordfreq autorstwa Robyn Speer i współtwórców, udostępnionych na licencji CC BY-SA 4.0.",
+          "Analiza partii w Szachach korzysta ze [Stockfisha](https://stockfishchess.org), wolnego silnika szachowego działającego w Twojej przeglądarce. Stockfish jest udostępniany na licencji GNU General Public License v3; [licencja i linki do kodu źródłowego](https://gamelake.com/stockfish/README.txt) są na naszej stronie."],
       },
     ],
   },

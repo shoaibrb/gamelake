@@ -37,7 +37,8 @@ const tr: LegalSet = {
       },
       {
         heading: "Teşekkürler",
-        body: ["Kelime Tahmin kelime listeleri, Robyn Speer ve katkıda bulunanların wordfreq kelime sıklığı verilerine dayanır (CC BY-SA 4.0 lisansı)."],
+        body: ["Kelime Tahmin kelime listeleri, Robyn Speer ve katkıda bulunanların wordfreq kelime sıklığı verilerine dayanır (CC BY-SA 4.0 lisansı).",
+          "Satranç oyun analizi, tarayıcında çalışan özgür bir satranç motoru olan [Stockfish](https://stockfishchess.org) kullanır. Stockfish, GNU General Public License v3 ile lisanslıdır; [lisans ve kaynak kodu bağlantıları](https://gamelake.com/stockfish/README.txt) sitemizde."],
       },
     ],
   },

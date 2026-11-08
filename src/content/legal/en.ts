@@ -37,7 +37,8 @@ const en: LegalSet = {
       },
       {
         heading: "Credits",
-        body: ["Word Guess word lists are based on word-frequency data from wordfreq by Robyn Speer and contributors, licensed under CC BY-SA 4.0."],
+        body: ["Word Guess word lists are based on word-frequency data from wordfreq by Robyn Speer and contributors, licensed under CC BY-SA 4.0.",
+          "The Chess game review uses [Stockfish](https://stockfishchess.org), a free chess engine that runs in your browser. Stockfish is licensed under the GNU General Public License v3; the [licence and source links](https://gamelake.com/stockfish/README.txt) are on our site."],
       },
     ],
   },

@@ -37,7 +37,8 @@ const fr: LegalSet = {
       },
       {
         heading: "Crédits",
-        body: ["Les listes de mots de Mot mystère s'appuient sur les données de fréquence de wordfreq, de Robyn Speer et ses contributeurs, sous licence CC BY-SA 4.0."],
+        body: ["Les listes de mots de Mot mystère s'appuient sur les données de fréquence de wordfreq, de Robyn Speer et ses contributeurs, sous licence CC BY-SA 4.0.",
+          "L'analyse des parties d'Échecs utilise [Stockfish](https://stockfishchess.org), un moteur d'échecs libre qui tourne dans votre navigateur. Stockfish est sous licence GNU General Public License v3 ; la [licence et les liens vers le code source](https://gamelake.com/stockfish/README.txt) sont sur notre site."],
       },
     ],
   },
