@@ -32,7 +32,7 @@ const article: TranslatedArticle = {
             window: [160, 800],
             maxWidth: 320,
           },
-          alt: "Hops zaraz uderzy z prawej strony. Przerywana linia biegnie od środka twojej bramki do perły, a twój liść czeka na tej linii, trochę przed bramką.",
+          alt: "Hops zaraz uderzy z prawej strony. Przerywana linia biegnie od środka twojej bramki do perły, a twoja limonkowa pałka czeka na tej linii, trochę przed bramką.",
           caption:
             "Gdy krążek się przesuwa, przesuwaj się razem z nim, żeby zostać na linii między krążkiem a środkiem swojej bramki.",
         },
@@ -106,7 +106,7 @@ const article: TranslatedArticle = {
             window: [-30, 700],
             maxWidth: 420,
           },
-          alt: "Hops blokuje środek swojej bramki. Przerywana kremowa linia biegnie od perły do kopii bramki narysowanej za prawą bandą. Kropkowany limonkowy tor perły uderza w prawą bandę w połowie stołu i odbija się do prawdziwej bramki Hopsa, mijając jego liść.",
+          alt: "Hops blokuje środek swojej bramki. Przerywana kremowa linia biegnie od perły do kopii bramki narysowanej za prawą bandą. Kropkowany limonkowy tor perły uderza w prawą bandę w połowie stołu i odbija się do prawdziwej bramki Hopsa, mijając jego różową pałkę.",
           caption:
             "Mierz w lustrzane odbicie bramki za bandą: odbicie wprowadza krążek do prawdziwej bramki (tor policzony według fizyki gry).",
         },
@@ -117,7 +117,46 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "5. Nie rzucaj się za bardzo do przodu",
+      heading: "5. Podkręcaj krążek, żeby leciał łukiem",
+      blocks: [
+        {
+          type: "p",
+          text: "Na prawdziwym stole podkręcony krążek prawie nie skręca, ale w [cymbergaju na GameLake](/pl/gry/cymbergaj/) podkręcenie to broń. **Uderz ruchem w bok**, a ten ruch wprawi perłę w obrót i poleci ona łukiem. Strzał, który leci prosto na pałkę rywala, może ją ominąć i wpaść do bramki.",
+        },
+        {
+          type: "ul",
+          items: [
+            "**Strzelaj z bliższa.** Podkręcenie słabnie w trakcie lotu perły, więc łuk jest najmocniejszy tuż po uderzeniu.",
+            "**Bandy zabierają podkręcenie.** Odbicie od bandy jest proste; po bandzie perła nie leci już łukiem.",
+            "**Uderzaj w poprzek, nie tylko do przodu.** Im bardziej w bok porusza się pałka w chwili uderzenia, tym mocniejsze podkręcenie.",
+            "**Mieszaj strzały.** Bramkarz, który widział dwa proste strzały, przechyla się w złą stronę, gdy trzeci poleci łukiem.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "6. Mocne strzały zostaw na wolny róg",
+      blocks: [
+        {
+          type: "p",
+          text: "Uderz perłę naprawdę mocno, a zmieni się w **mocny strzał**: świeci na bursztynowo, zostawia smugę, a jej prędkość pojawia się w km/h, podczas gdy wskaźnik na prawej bandzie pokazuje siłę uderzenia. Mocne strzały bardzo trudno zatrzymać, ale jest haczyk: jeśli taki strzał trafi w pałkę rywala, wraca do ciebie równie szybko.",
+        },
+        {
+          type: "ul",
+          items: [
+            "**Strzelaj mocno, gdy droga jest wolna**, w tę stronę bramki, której rywal nie zasłania.",
+            "**Strzelaj z kontrolą, gdy rywal stoi na drodze.** Spokojniejsze odbicie od bandy albo łuk są lepsze niż rakieta prosto w jego pałkę.",
+            "**Wracaj po mocnym uderzeniu.** Im szybszy strzał, tym szybciej odbita perła dotrze do twojej bramki.",
+          ],
+        },
+        {
+          type: "tip",
+          text: "Żeby wyczuć, jak mocno trzeba uderzyć, patrz przy uderzeniu na wskaźnik prędkości na prawej bandzie: gdy jest prawie pełny, perła rozbłyska jako mocny strzał.",
+        },
+      ],
+    },
+    {
+      heading: "7. Nie rzucaj się za bardzo do przodu",
       blocks: [
         {
           type: "p",
@@ -130,7 +169,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "6. Ćwicz z Hopsem",
+      heading: "8. Ćwicz z Hopsem",
       blocks: [
         {
           type: "p",
@@ -163,6 +202,10 @@ const article: TranslatedArticle = {
           type: "p",
           text: "Włącz **Naucz mnie**, a Hops podczas gry pokaże ci, gdzie stanąć i jaki strzał wybrać, prosty czy z bandy, z kropkowaną linią dla perły i zdaniem wyjaśniającym dlaczego. Gra trochę zwalnia, gdy Hops uczy, a mecze z podpowiedziami to trening, więc nie liczą się do twojego rekordu.",
         },
+        {
+          type: "p",
+          text: "Gdy zechcesz innego wyzwania, spróbuj trybu **Impreza**, w którym żetony z bonusami na stole dają ci drugą perłę, szerszą bramkę do strzelania albo tarczę dla twojej, albo wybierz **Online**, żeby zagrać z inną osobą w czasie rzeczywistym.",
+        },
       ],
     },
   ],
@@ -186,6 +229,14 @@ const article: TranslatedArticle = {
     [
       "Dlaczego ciągle strzelam samobóje?",
       "Zwykle dlatego, że krążek znalazł się za twoją pałką, a ty pchnąłeś go z przodu. Gdy krążek leży między tobą a twoją bramką, najpierw go obejdź, a dopiero potem uderz.",
+    ],
+    [
+      "Jak podkręcić krążek w cymbergaju?",
+      "Przesuń pałkę w bok w chwili uderzenia. W grze GameLake to podkręca perłę i leci ona łukiem. Podkręcenie słabnie z odległością, a banda zabiera prawie całe, więc strzały po łuku najlepiej działają z bliska.",
+    ],
+    [
+      "Co to jest mocny strzał?",
+      "Uderzenie bliskie maksymalnej prędkości. Perła świeci na bursztynowo, zostawia smugę i pokazuje prędkość w km/h. Bardzo trudno go zatrzymać, ale odbija się równie szybko, gdy trafi w pałkę, więc zostaw go na wolny róg.",
     ],
   ],
   related: [

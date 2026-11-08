@@ -1,8 +1,8 @@
 /**
- * Air Hockey engine: a lake table, two lily-pad mallets and a pearl puck.
+ * Air Hockey engine: the Midnight Arena table, two glossy mallets and a pearl puck.
  *
  * Pure TypeScript with no browser APIs, so the same rules run in the page, in the tuning scripts and
- * (if online play is switched on) on the table server.
+ * on the table server (online play: see live.ts).
  *
  * World units: the table is W × H (portrait). Seat 0 defends the bottom goal (y = H), seat 1 the top
  * goal (y = 0). The page rotates the picture for landscape screens; the engine never changes.
@@ -12,6 +12,14 @@
  * moving mallet drives the puck. The puck is capped at the mode's top speed. With the caps below the
  * puck and a mallet can close at most about 10 units per sub-step, while they touch at 60 units apart,
  * so a hit can never be skipped (no tunnelling); walls are clamped every sub-step.
+ *
+ * Spin: a mallet sweeping across the puck as it hits (an off-centre hit) sets it spinning, and a
+ * spinning puck curves (its velocity turns at `spin` radians a second, fading away). Rails and posts
+ * take most of the spin off.
+ *
+ * Party mode (optional): power-up tokens appear on the middle of the table; the player who last hit
+ * the puck that runs over one gets it: a second puck, a wider goal for the opponent, or a shield
+ * across their own goal that stops one shot.
  */
 
 export const W = 500;
@@ -29,17 +37,33 @@ export const HAND_SPEED = 3000;
 export const KEY_SPEED = 1150;
 /** Ticks the table rests after a goal before the puck is served. */
 export const GOAL_PAUSE = Math.round(HZ * 1.1);
+/** Shown shot speed: table units per second → km/h (a full-power hard shot reads about 60). */
+export const KMH = 0.036;
 
 const E_MALLET = 0.88;
 const E_WALL = 0.9;
 /** Gentle air drag: the puck keeps gliding but slowly settles. Per second. */
 const DRAG = 0.22;
-const POSTS = [
-  { x: W / 2 - GOAL_W / 2, y: 0 },
-  { x: W / 2 + GOAL_W / 2, y: 0 },
-  { x: W / 2 - GOAL_W / 2, y: H },
-  { x: W / 2 + GOAL_W / 2, y: H },
-];
+/** Spin from a mallet's sweep across the puck (rad/s per unit/s), its cap and how fast it fades. */
+const SPIN_K = 0.0011;
+const SPIN_MAX = 2.4;
+const SPIN_FADE = 1.6;
+/** A hit this close to the top speed is a power shot (it glows for POWER_T ticks). */
+const POWER_AT = 0.86;
+const POWER_T = Math.round(HZ * 0.7);
+
+/* party mode */
+export const TOKEN_R = 24;
+export type PowerKind = "multi" | "wide" | "shield";
+export const POWER_KINDS: PowerKind[] = ["multi", "wide", "shield"];
+/** How long a wider goal / a shield / the second puck last, ticks. */
+export const WIDE_T = HZ * 10;
+export const SHIELD_T = HZ * 10;
+export const MULTI_T = HZ * 12;
+/** Goal width while widened. */
+export const WIDE_W = Math.round(GOAL_W * 1.45);
+const TOKEN_EVERY = HZ * 7;
+const TOKEN_LIFE = HZ * 9;
 
 export type Level = "easy" | "medium" | "hard";
 /** Puck speed cap per level (units per second). Easy is calm enough for a young player. */
@@ -49,7 +73,16 @@ export const PUCK_CAP: Record<Level, number> = {
   hard: 1650,
 };
 
-export type Puck = { x: number; y: number; vx: number; vy: number };
+export type Puck = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  /** Turning rate of the velocity, rad/s (positive turns clockwise on screen). */
+  spin: number;
+  /** Ticks left of a power shot's glow. */
+  power: number;
+};
 export type Mallet = {
   x: number;
   y: number;
@@ -61,19 +94,26 @@ export type Mallet = {
   /** Top speed for this mallet. */
   speed: number;
 };
+export type Token = { x: number; y: number; kind: PowerKind; life: number };
 
 export type Ev =
-  | { k: "hit"; seat: 0 | 1; x: number; y: number; power: number }
+  | { k: "hit"; seat: 0 | 1; x: number; y: number; power: number; spin: number; big: boolean }
   | { k: "wall"; x: number; y: number; power: number }
   | { k: "post"; x: number; y: number }
-  | { k: "goal"; seat: 0 | 1; x: number }
+  | { k: "goal"; seat: 0 | 1; x: number; extra: boolean }
   | { k: "serve"; seat: 0 | 1 }
+  | { k: "token"; x: number; y: number; kind: PowerKind }
+  | { k: "power"; seat: 0 | 1; kind: PowerKind; x: number; y: number }
+  | { k: "block"; seat: 0 | 1; x: number }
+  | { k: "fade"; what: "multi" | "wide" | "shield"; seat: 0 | 1 }
   | { k: "over"; winner: 0 | 1 };
 
 export type State = {
   tick: number;
   cap: number;
   puck: Puck;
+  /** Party mode's second puck (null when there isn't one). */
+  extra: Puck | null;
   m: [Mallet, Mallet];
   score: [number, number];
   /** Ticks left of the rest after a goal (0 while playing). */
@@ -90,6 +130,19 @@ export type State = {
   /** Fastest shot of the match per seat, units per second (for the end card). */
   fastest: [number, number];
   hits: [number, number];
+  /* party mode */
+  party: boolean;
+  tokens: Token[];
+  nextToken: number;
+  /** Width of the goal each seat defends (seat 0: the bottom goal). */
+  goalW: [number, number];
+  /** Ticks left of a widened goal, of a shield, of the second puck. */
+  wide: [number, number];
+  shield: [number, number];
+  multi: number;
+  /** Who touched the second puck last. */
+  lastExtra: 0 | 1 | null;
+  seed: number;
 };
 
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
@@ -116,12 +169,15 @@ function mallet(seat: 0 | 1): Mallet {
   return { x: h.x, y: h.y, vx: 0, vy: 0, tx: h.x, ty: h.y, speed: HAND_SPEED };
 }
 
-export function newGame(level: Level, serveTo: 0 | 1 = 0): State {
+const newPuck = (x: number, y: number): Puck => ({ x, y, vx: 0, vy: 0, spin: 0, power: 0 });
+
+export function newGame(level: Level, serveTo: 0 | 1 = 0, opts: { party?: boolean; seed?: number } = {}): State {
   const sp = servePoint(serveTo);
   return {
     tick: 0,
     cap: PUCK_CAP[level],
-    puck: { x: sp.x, y: sp.y, vx: 0, vy: 0 },
+    puck: newPuck(sp.x, sp.y),
+    extra: null,
     m: [mallet(0), mallet(1)],
     score: [0, 0],
     rest: 0,
@@ -132,7 +188,22 @@ export function newGame(level: Level, serveTo: 0 | 1 = 0): State {
     ev: [],
     fastest: [0, 0],
     hits: [0, 0],
+    party: !!opts.party,
+    tokens: [],
+    nextToken: Math.round(HZ * 4),
+    goalW: [GOAL_W, GOAL_W],
+    wide: [0, 0],
+    shield: [0, 0],
+    multi: 0,
+    lastExtra: null,
+    seed: (opts.seed ?? 12345) >>> 0 || 1,
   };
+}
+
+/** A small deterministic random number generator kept in the state (party mode's tokens). */
+function rnd(st: State) {
+  st.seed = (st.seed * 16807) % 2147483647;
+  return st.seed / 2147483647;
 }
 
 /** Ask seat's mallet to head for (x, y); it's kept on its own half. */
@@ -143,8 +214,23 @@ export function aim(st: State, seat: 0 | 1, x: number, y: number) {
   m.ty = clamp(y, b.y0, b.y1);
 }
 
-export const speedOf = (p: { vx: number; vy: number }) =>
-  Math.hypot(p.vx, p.vy);
+export const speedOf = (p: { vx: number; vy: number }) => Math.hypot(p.vx, p.vy);
+
+/** Is x inside the mouth of the goal on side `goalSeat` (0: bottom)? */
+export const inMouth = (st: { goalW: [number, number] } | null, x: number, goalSeat: 0 | 1) =>
+  Math.abs(x - W / 2) < (st ? st.goalW[goalSeat] : GOAL_W) / 2;
+
+/** The four goal posts (the corners of each mouth), for this state's goal widths. */
+export function postsOf(st: { goalW: [number, number] } | null) {
+  const b = st ? st.goalW[0] : GOAL_W;
+  const t = st ? st.goalW[1] : GOAL_W;
+  return [
+    { x: W / 2 - t / 2, y: 0 },
+    { x: W / 2 + t / 2, y: 0 },
+    { x: W / 2 - b / 2, y: H },
+    { x: W / 2 + b / 2, y: H },
+  ];
+}
 
 /** One 120 Hz tick. */
 export function step(st: State) {
@@ -152,7 +238,6 @@ export function step(st: State) {
   if (st.winner !== null) return;
   st.tick++;
   const dt = 1 / HZ;
-  const sdt = dt / SUB;
 
   if (st.rest > 0) {
     st.rest--;
@@ -164,11 +249,60 @@ export function step(st: State) {
   const starts = st.m.map((m) => ({ x: m.x, y: m.y }));
   for (const seat of [0, 1] as const) moveMallet(st, seat, dt);
   const ends = st.m.map((m) => ({ x: m.x, y: m.y }));
-  const p = st.puck;
-  let wallHit: { x: number; y: number; power: number } | null = null;
 
+  // the second puck first: it can score without stopping play
+  if (st.extra) {
+    const r = movePuck(st, st.extra, starts, ends, true);
+    if (r !== null) {
+      st.extra = null;
+      st.multi = 0;
+      scored(st, r, true);
+      if (st.winner !== null) return;
+    }
+  }
+  const r = movePuck(st, st.puck, starts, ends, false);
+  if (r !== null) {
+    st.extra = null;
+    st.multi = 0;
+    scored(st, r, false);
+    return;
+  }
+
+  if (st.party) party(st);
+
+  st.idle++;
+  // a puck that has come to rest exactly on the centre line, out of both reaches, is nudged to the
+  // side that touched it least recently
+  const p = st.puck;
+  if (st.idle > HZ * 4 && speedOf(p) < 8 && Math.abs(p.y - H / 2) < PUCK_R + 4) {
+    p.vy = st.last === 0 ? -60 : 60;
+    st.idle = 0;
+  }
+}
+
+/** Move one puck through a tick: mallets, rails, posts, shields. Returns the seat that scored, if any. */
+function movePuck(
+  st: State,
+  p: Puck,
+  starts: { x: number; y: number }[],
+  ends: { x: number; y: number }[],
+  extra: boolean,
+): 0 | 1 | null {
+  const dt = 1 / HZ;
+  const sdt = dt / SUB;
+  let wallHit: { x: number; y: number; power: number } | null = null;
+  const posts = postsOf(st);
   for (let k = 1; k <= SUB; k++) {
     const f = k / SUB;
+    // spin turns the velocity a little each sub-step
+    if (p.spin !== 0) {
+      const a = p.spin * sdt;
+      const c = 1 - (a * a) / 2;
+      const vx = p.vx * c - p.vy * a;
+      const vy = p.vx * a + p.vy * c;
+      p.vx = vx;
+      p.vy = vy;
+    }
     p.x += p.vx * sdt;
     p.y += p.vy * sdt;
     // mallets, at their position part-way through the tick
@@ -193,17 +327,19 @@ export function step(st: State) {
       if (vn < 0) {
         p.vx -= (1 + E_MALLET) * vn * nx;
         p.vy -= (1 + E_MALLET) * vn * ny;
-        capPuck(st);
+        // the mallet sweeping across the puck sets it spinning
+        const vt = m.vx * -ny + m.vy * nx;
+        p.spin = clamp(p.spin * 0.3 - vt * SPIN_K, -SPIN_MAX, SPIN_MAX);
+        capPuck(st, p);
         const power = speedOf(p);
-        st.ev.push({
-          k: "hit",
-          seat,
-          x: mx + nx * MALLET_R,
-          y: my + ny * MALLET_R,
-          power,
-        });
-        st.last = seat;
-        st.idle = 0;
+        const big = power > st.cap * POWER_AT;
+        if (big) p.power = POWER_T;
+        st.ev.push({ k: "hit", seat, x: mx + nx * MALLET_R, y: my + ny * MALLET_R, power, spin: p.spin, big });
+        if (extra) st.lastExtra = seat;
+        else {
+          st.last = seat;
+          st.idle = 0;
+        }
         st.hits[seat]++;
         if (power > st.fastest[seat]) st.fastest[seat] = power;
       }
@@ -214,15 +350,12 @@ export function step(st: State) {
         m.x = clamp(p.x - nx * R, malletBounds(seat).x0, malletBounds(seat).x1);
         ends[seat].x = m.x;
       }
-      if (!inMouth(p.x)) {
+      const goalSide: 0 | 1 = p.y > H / 2 ? 0 : 1;
+      if (!inMouth(st, p.x, goalSide)) {
         const cy = clamp(p.y, PUCK_R, H - PUCK_R);
         if (cy !== p.y) {
           p.y = cy;
-          m.y = clamp(
-            p.y - ny * R,
-            malletBounds(seat).y0,
-            malletBounds(seat).y1,
-          );
+          m.y = clamp(p.y - ny * R, malletBounds(seat).y0, malletBounds(seat).y1);
           ends[seat].y = m.y;
         }
       }
@@ -233,32 +366,34 @@ export function step(st: State) {
       if (p.vx < 0) {
         wallHit = { x: 0, y: p.y, power: -p.vx };
         p.vx = -p.vx * E_WALL;
+        p.spin *= 0.35;
       }
     } else if (p.x > W - PUCK_R) {
       p.x = W - PUCK_R;
       if (p.vx > 0) {
         wallHit = { x: W, y: p.y, power: p.vx };
         p.vx = -p.vx * E_WALL;
+        p.spin *= 0.35;
       }
     }
     // end rails, except across the goal mouths
-    if (!inMouth(p.x)) {
-      if (p.y < PUCK_R) {
-        p.y = PUCK_R;
-        if (p.vy < 0) {
-          wallHit = { x: p.x, y: 0, power: -p.vy };
-          p.vy = -p.vy * E_WALL;
-        }
-      } else if (p.y > H - PUCK_R) {
-        p.y = H - PUCK_R;
-        if (p.vy > 0) {
-          wallHit = { x: p.x, y: H, power: p.vy };
-          p.vy = -p.vy * E_WALL;
-        }
+    if (p.y < PUCK_R && !inMouth(st, p.x, 1)) {
+      p.y = PUCK_R;
+      if (p.vy < 0) {
+        wallHit = { x: p.x, y: 0, power: -p.vy };
+        p.vy = -p.vy * E_WALL;
+        p.spin *= 0.35;
+      }
+    } else if (p.y > H - PUCK_R && !inMouth(st, p.x, 0)) {
+      p.y = H - PUCK_R;
+      if (p.vy > 0) {
+        wallHit = { x: p.x, y: H, power: p.vy };
+        p.vy = -p.vy * E_WALL;
+        p.spin *= 0.35;
       }
     }
     // goal posts (the corners of each mouth)
-    for (const q of POSTS) {
+    for (const q of posts) {
       const dx = p.x - q.x;
       const dy = p.y - q.y;
       const d2 = dx * dx + dy * dy;
@@ -272,37 +407,94 @@ export function step(st: State) {
       if (vn < 0) {
         p.vx -= (1 + E_WALL) * vn * nx;
         p.vy -= (1 + E_WALL) * vn * ny;
+        p.spin *= 0.35;
         st.ev.push({ k: "post", x: q.x, y: q.y });
       }
     }
-    // goal: the puck's centre is over the line inside a mouth
-    if (p.y < 0 || p.y > H) {
-      scored(st, p.y < 0 ? 0 : 1);
-      return;
+    // a shield across a goal stops one shot
+    for (const seat of [0, 1] as const) {
+      if (st.shield[seat] <= 0) continue;
+      const lineY = seat === 0 ? H - 6 : 6;
+      const past = seat === 0 ? p.y > lineY : p.y < lineY;
+      const coming = seat === 0 ? p.vy > 0 : p.vy < 0;
+      if (past && coming && inMouth(st, p.x, seat)) {
+        p.y = seat === 0 ? lineY - 1 : lineY + 1;
+        p.vy = -p.vy * E_WALL;
+        p.spin = 0;
+        st.shield[seat] = 0;
+        st.ev.push({ k: "block", seat, x: p.x });
+      }
     }
+    // goal: the puck's centre is over the line inside a mouth
+    if (p.y < 0 || p.y > H) return p.y < 0 ? 0 : 1;
   }
   if (wallHit && wallHit.power > 60) st.ev.push({ k: "wall", ...wallHit });
 
   const drag = Math.exp(-DRAG * dt);
   p.vx *= drag;
   p.vy *= drag;
-  st.idle++;
-  // a puck that has come to rest exactly on the centre line, out of both reaches, is nudged to the
-  // side that touched it least recently
-  if (
-    st.idle > HZ * 4 &&
-    speedOf(p) < 8 &&
-    Math.abs(p.y - H / 2) < PUCK_R + 4
-  ) {
-    p.vy = st.last === 0 ? -60 : 60;
-    st.idle = 0;
+  p.spin *= Math.exp(-SPIN_FADE * dt);
+  if (Math.abs(p.spin) < 0.02) p.spin = 0;
+  if (p.power > 0) p.power--;
+  return null;
+}
+
+/** Party mode: tokens appear, get picked up, and the power-ups run out. */
+function party(st: State) {
+  // timers
+  for (const seat of [0, 1] as const) {
+    if (st.wide[seat] > 0 && --st.wide[seat] === 0) {
+      st.goalW[seat] = GOAL_W;
+      st.ev.push({ k: "fade", what: "wide", seat });
+    }
+    if (st.shield[seat] > 0 && --st.shield[seat] === 0) st.ev.push({ k: "fade", what: "shield", seat });
+  }
+  if (st.extra && --st.multi <= 0) {
+    st.ev.push({ k: "fade", what: "multi", seat: st.lastExtra ?? 0 });
+    st.extra = null;
+  }
+  // a new token on the middle of the table
+  if (--st.nextToken <= 0) {
+    st.nextToken = TOKEN_EVERY + Math.round(rnd(st) * HZ * 3);
+    if (st.tokens.length < 2) {
+      const kind = POWER_KINDS[Math.floor(rnd(st) * POWER_KINDS.length)];
+      const x = 80 + rnd(st) * (W - 160);
+      const y = H * 0.4 + rnd(st) * H * 0.2;
+      st.tokens.push({ x, y, kind, life: TOKEN_LIFE });
+      st.ev.push({ k: "token", x, y, kind });
+    }
+  }
+  // pick-ups: the seat that last hit the puck that runs over a token
+  st.tokens = st.tokens.filter((t) => {
+    for (const p of st.extra ? [st.puck, st.extra] : [st.puck]) {
+      const who = p === st.puck ? st.last : st.lastExtra;
+      if (who === null) continue;
+      if (Math.hypot(p.x - t.x, p.y - t.y) > PUCK_R + TOKEN_R) continue;
+      grant(st, who, t, p);
+      return false;
+    }
+    return --t.life > 0;
+  });
+}
+
+function grant(st: State, seat: 0 | 1, t: Token, p: Puck) {
+  const opp: 0 | 1 = seat === 0 ? 1 : 0;
+  st.ev.push({ k: "power", seat, kind: t.kind, x: t.x, y: t.y });
+  if (t.kind === "wide") {
+    st.goalW[opp] = WIDE_W;
+    st.wide[opp] = WIDE_T;
+  } else if (t.kind === "shield") st.shield[seat] = SHIELD_T;
+  else {
+    // a second puck splits off, heading away from the first
+    const a = Math.atan2(p.vy, p.vx) + (p.vx >= 0 ? -0.7 : 0.7);
+    const v = Math.max(420, speedOf(p) * 0.8);
+    st.extra = { x: t.x, y: t.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, spin: 0, power: 0 };
+    st.lastExtra = seat;
+    st.multi = MULTI_T;
   }
 }
 
-const inMouth = (x: number) => Math.abs(x - W / 2) < GOAL_W / 2;
-
-function capPuck(st: State) {
-  const p = st.puck;
+function capPuck(st: State, p: Puck) {
   const v = speedOf(p);
   if (v > st.cap) {
     p.vx *= st.cap / v;
@@ -328,22 +520,31 @@ function moveMallet(st: State, seat: 0 | 1, dt: number) {
   m.y = ny;
 }
 
-function scored(st: State, seat: 0 | 1) {
+function scored(st: State, seat: 0 | 1, extra: boolean) {
   const p = st.puck;
   st.score[seat]++;
-  st.ev.push({ k: "goal", seat, x: p.x });
-  p.vx = 0;
-  p.vy = 0;
-  // park the puck out of play in the goal until the serve
-  p.y = seat === 0 ? -PUCK_R * 2 : H + PUCK_R * 2;
-  st.serveTo = seat === 0 ? 1 : 0;
-  st.last = null;
+  st.ev.push({ k: "goal", seat, x: extra ? W / 2 : p.x, extra });
   if (st.score[seat] >= WIN_SCORE) {
+    if (!extra) parkPuck(st, seat);
     st.winner = seat;
     st.ev.push({ k: "over", winner: seat });
     return;
   }
+  if (extra) return; // the main puck plays on
+  parkPuck(st, seat);
+  st.serveTo = seat === 0 ? 1 : 0;
+  st.last = null;
   st.rest = GOAL_PAUSE;
+}
+
+/** Park the puck out of play in the goal until the serve. */
+function parkPuck(st: State, seat: 0 | 1) {
+  const p = st.puck;
+  p.vx = 0;
+  p.vy = 0;
+  p.spin = 0;
+  p.power = 0;
+  p.y = seat === 0 ? -PUCK_R * 2 : H + PUCK_R * 2;
 }
 
 function serve(st: State) {
@@ -351,45 +552,71 @@ function serve(st: State) {
   // never drop the puck onto a mallet
   const m = st.m[st.serveTo];
   let x = sp.x;
-  if (Math.hypot(m.x - x, m.y - sp.y) < PUCK_R + MALLET_R + 6)
-    x = m.x < W / 2 ? sp.x + 90 : sp.x - 90;
-  st.puck = { x, y: sp.y, vx: 0, vy: 0 };
+  if (Math.hypot(m.x - x, m.y - sp.y) < PUCK_R + MALLET_R + 6) x = m.x < W / 2 ? sp.x + 90 : sp.x - 90;
+  st.puck = newPuck(x, sp.y);
   st.idle = 0;
   st.ev.push({ k: "serve", seat: st.serveTo });
 }
 
-/** Where the puck will be after `secs`, bouncing off the rails but ignoring the mallets. */
+/** Move only the mallets one tick (online: while the other player's browser runs the puck). */
+export function stepMallets(st: State) {
+  st.ev.length = 0;
+  st.tick++;
+  for (const seat of [0, 1] as const) moveMallet(st, seat, 1 / HZ);
+}
+
+/** The puck that matters most to `seat` right now: the one coming at its goal soonest (party mode can have two). */
+export function focusPuck(st: State, seat: 0 | 1): Puck {
+  const e = st.extra;
+  if (!e) return st.puck;
+  const toward = (p: Puck) => (seat === 1 ? -p.vy : p.vy);
+  const dist = (p: Puck) => (seat === 1 ? p.y : H - p.y);
+  const threat = (p: Puck) => (toward(p) > 60 ? dist(p) / toward(p) : 99 + dist(p) / 100);
+  return threat(e) < threat(st.puck) ? e : st.puck;
+}
+
+/** Where the puck will be after `secs`, bouncing off the rails and curving with its spin, ignoring the mallets. */
 export function predict(
-  p: Puck,
+  p: { x: number; y: number; vx: number; vy: number; spin?: number },
   secs: number,
   stepS = 1 / 60,
   /** Stop bouncing after this many rails: the path just carries on straight (a guess that can't read banks). */
   bounces = 99,
+  st: { goalW: [number, number] } | null = null,
 ): { x: number; y: number; vx: number; vy: number; t: number }[] {
   const out: { x: number; y: number; vx: number; vy: number; t: number }[] = [];
   let { x, y, vx, vy } = p;
+  let spin = p.spin ?? 0;
   let left = bounces;
   const drag = Math.exp(-DRAG * stepS);
+  const fade = Math.exp(-SPIN_FADE * stepS);
   for (let t = stepS; t <= secs + 1e-9; t += stepS) {
+    if (spin) {
+      const a = spin * stepS;
+      const nvx = vx * Math.cos(a) - vy * Math.sin(a);
+      vy = vx * Math.sin(a) + vy * Math.cos(a);
+      vx = nvx;
+      spin *= fade;
+    }
     x += vx * stepS;
     y += vy * stepS;
     if (left > 0 && x < PUCK_R) {
       x = 2 * PUCK_R - x;
       vx = -vx * E_WALL;
+      spin *= 0.35;
       left--;
     } else if (left > 0 && x > W - PUCK_R) {
       x = 2 * (W - PUCK_R) - x;
       vx = -vx * E_WALL;
+      spin *= 0.35;
       left--;
     }
-    if (!inMouth(x)) {
-      if (y < PUCK_R) {
-        y = 2 * PUCK_R - y;
-        vy = -vy * E_WALL;
-      } else if (y > H - PUCK_R) {
-        y = 2 * (H - PUCK_R) - y;
-        vy = -vy * E_WALL;
-      }
+    if (y < PUCK_R && !inMouth(st, x, 1)) {
+      y = 2 * PUCK_R - y;
+      vy = -vy * E_WALL;
+    } else if (y > H - PUCK_R && !inMouth(st, x, 0)) {
+      y = 2 * (H - PUCK_R) - y;
+      vy = -vy * E_WALL;
     }
     vx *= drag;
     vy *= drag;
@@ -399,15 +626,20 @@ export function predict(
   return out;
 }
 
-/** A copy of the game state, for previews and the online client's prediction. */
+/** A copy of the game state, for previews, replays and the online client's prediction. */
 export function clone(st: State): State {
   return {
     ...st,
     puck: { ...st.puck },
+    extra: st.extra ? { ...st.extra } : null,
     m: [{ ...st.m[0] }, { ...st.m[1] }],
     score: [st.score[0], st.score[1]],
     ev: [],
     fastest: [st.fastest[0], st.fastest[1]],
     hits: [st.hits[0], st.hits[1]],
+    tokens: st.tokens.map((t) => ({ ...t })),
+    goalW: [st.goalW[0], st.goalW[1]],
+    wide: [st.wide[0], st.wide[1]],
+    shield: [st.shield[0], st.shield[1]],
   };
 }

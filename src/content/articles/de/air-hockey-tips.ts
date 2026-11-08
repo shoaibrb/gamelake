@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Airhockey-Tipps zum Gewinnen: richtig verteidigen, den Puck vor dem Schuss kontrollieren, auf die offene Seite zielen, über Bande den Torwart schlagen.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-08",
   answer:
     "Um beim Airhockey zu gewinnen, **verteidigst du zuerst**: Halte deinen Schläger auf der Linie zwischen Puck und Mitte deines Tors, ein kleines Stück davor. Dann **kontrollierst du den Puck, bevor du schießt**, und zielst auf die Seite des Tors, die dein Gegner nicht deckt, oder **spielst über eine Seitenbande**, wenn er die Mitte blockiert. Schießen, dann sofort zurück auf deinen Verteidigungsplatz.",
   sections: [
@@ -32,7 +32,7 @@ const article: TranslatedArticle = {
             window: [160, 800],
             maxWidth: 320,
           },
-          alt: "Hops will gleich von rechts schießen. Eine gestrichelte Linie führt von der Mitte deines Tors zur Perle, und dein Seerosenblatt wartet auf dieser Linie, etwas vor deinem Tor.",
+          alt: "Hops will gleich von rechts schießen. Eine gestrichelte Linie führt von der Mitte deines Tors zur Perle, und dein limettengrüner Schläger wartet auf dieser Linie, etwas vor deinem Tor.",
           caption:
             "Bewegt sich der Puck, rutschst du mit, damit du auf der Linie zwischen ihm und der Mitte deines Tors bleibst.",
         },
@@ -106,7 +106,7 @@ const article: TranslatedArticle = {
             window: [-30, 700],
             maxWidth: 420,
           },
-          alt: "Hops blockiert die Mitte seines Tors. Eine gestrichelte cremefarbene Linie führt von der Perle zu einer Kopie des Tors hinter der rechten Bande. Der gepunktete limettengrüne Weg der Perle trifft die rechte Bande auf halber Höhe des Tischs und prallt an Hops' Seerosenblatt vorbei in sein echtes Tor.",
+          alt: "Hops blockiert die Mitte seines Tors. Eine gestrichelte cremefarbene Linie führt von der Perle zu einer Kopie des Tors hinter der rechten Bande. Der gepunktete limettengrüne Weg der Perle trifft die rechte Bande auf halber Höhe des Tischs und prallt an Hops' pinkem Schläger vorbei in sein echtes Tor.",
           caption:
             "Ziel auf das Spiegelbild des Tors hinter der Bande: Der Abpraller bringt den Puck ins echte Tor (mit der Physik des Spiels nachgezeichnet).",
         },
@@ -117,7 +117,46 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "5. Geh nicht zu weit nach vorn",
+      heading: "5. Spiel den Puck mit Effet um die Kurve",
+      blocks: [
+        {
+          type: "p",
+          text: "Am echten Tisch biegt ein drehender Puck kaum ab, aber beim [Airhockey auf GameLake](/de/spiele/airhockey/) ist Effet eine Waffe. **Wisch beim Schlag zur Seite**, dann bringt diese Bewegung die Perle zum Drehen, und sie fliegt eine Kurve. Ein Schuss, der auf den Schläger des Gegners zufliegt, kann so um ihn herum ins Tor ziehen.",
+        },
+        {
+          type: "ul",
+          items: [
+            "**Schieß von näher dran.** Der Effet lässt nach, während die Perle unterwegs ist, also ist die Kurve direkt nach dem Schlag am stärksten.",
+            "**Banden nehmen den Effet weg.** Ein Bandenschuss prallt gerade ab; nach der Bande behält er seine Kurve nicht.",
+            "**Wisch quer, nicht nur nach vorn.** Je seitlicher sich dein Schläger im Moment des Schlags bewegt, desto mehr Effet bekommst du.",
+            "**Misch es unter.** Ein Torwart, der zwei gerade Schüsse gesehen hat, lehnt sich in die falsche Richtung, wenn der dritte eine Kurve fliegt.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "6. Heb dir Powerschüsse für eine freie Ecke auf",
+      blocks: [
+        {
+          type: "p",
+          text: "Triffst du die Perle richtig hart, wird sie zum **Powerschuss**: Sie leuchtet bernsteinfarben, zieht eine Spur hinter sich her, und ihr Tempo erscheint in km/h, während die Anzeige an der rechten Bande zeigt, wie hart du getroffen hast. Powerschüsse sind sehr schwer zu halten, haben aber einen Haken: Trifft einer den Schläger des Gegners, kommt er genauso schnell zu dir zurück.",
+        },
+        {
+          type: "ul",
+          items: [
+            "**Schieß hart, wenn der Weg frei ist**, auf die Torseite, die der Gegner nicht deckt.",
+            "**Schieß kontrolliert, wenn er im Weg steht.** Eine weichere Bande oder Kurve ist besser als eine Rakete in seinen Schläger.",
+            "**Geh nach einem harten Schlag zurück.** Je schneller der Schuss, desto schneller ist ein Abpraller an deinem Tor.",
+          ],
+        },
+        {
+          type: "tip",
+          text: "Um zu lernen, wie hart ein Schwung sein muss, schau beim Schlagen auf die Tempoanzeige an der rechten Bande: Ist sie fast voll, leuchtet die Perle als Powerschuss auf.",
+        },
+      ],
+    },
+    {
+      heading: "7. Geh nicht zu weit nach vorn",
       blocks: [
         {
           type: "p",
@@ -130,7 +169,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "6. Übe gegen Hops",
+      heading: "8. Übe gegen Hops",
       blocks: [
         {
           type: "p",
@@ -163,6 +202,10 @@ const article: TranslatedArticle = {
           type: "p",
           text: "Schalte **Zeig's mir** ein, und Hops zeigt dir beim Spielen, wo du stehen sollst und welchen Schuss du nehmen solltest, gerade oder über Bande, mit einer gepunkteten Linie für die Perle und einem Satz, der erklärt, warum. Solange er erklärt, wird das Spiel etwas langsamer, und Matches mit Hilfe sind Training und zählen nicht für deine Bilanz.",
         },
+        {
+          type: "p",
+          text: "Wenn du eine andere Herausforderung willst, probier den **Party**-Modus, in dem Extra-Marken auf dem Tisch dir eine zweite Perle, ein breiteres Tor zum Zielen oder einen Schild für dein eigenes geben, oder wähl **Online**, um in Echtzeit gegen eine andere Person zu spielen.",
+        },
       ],
     },
   ],
@@ -186,6 +229,14 @@ const article: TranslatedArticle = {
     [
       "Warum schieße ich ständig Eigentore?",
       "Meistens, weil der Puck hinter deinen Schläger gekommen ist und du ihn von vorn geschoben hast. Liegt der Puck zwischen dir und deinem Tor, geh um ihn herum, bevor du schießt.",
+    ],
+    [
+      "Wie spielt man beim Airhockey eine Kurve?",
+      "Beweg den Schläger beim Schlag zur Seite. Im Spiel auf GameLake gibt das der Perle Effet, und sie fliegt eine Kurve. Der Effet lässt mit der Strecke nach, und eine Bande nimmt fast alles davon weg, also klappen Kurvenschüsse aus der Nähe am besten.",
+    ],
+    [
+      "Was ist ein Powerschuss?",
+      "Ein Schlag nahe am Höchsttempo. Die Perle leuchtet bernsteinfarben, zieht eine Spur hinter sich her und zeigt ihr Tempo in km/h. Er ist sehr schwer zu halten, prallt aber genauso schnell zurück, wenn er einen Schläger trifft, also heb ihn dir für eine freie Ecke auf.",
     ],
   ],
   related: [

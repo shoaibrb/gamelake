@@ -6,9 +6,9 @@ const article: Article = {
   title: "Air Hockey Tips: How to Win More Games",
   seoTitle: "Air Hockey Tips and Strategy: How to Win | GameLake",
   description:
-    "Air hockey tips that win games: defend from the right spot, control the puck before you shoot, aim for the open side and use bank shots to beat a goalie.",
+    "Air hockey tips that win games: defend from the right spot, control the puck before you shoot, aim for the open side, use bank shots, curve shots and power shots.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-08",
   answer:
     "To win at air hockey, **defend first**: keep your mallet on the line between the puck and the middle of your goal, a little way out. Then **control the puck before you shoot**, and aim for the side of the goal your opponent isn't covering, or **bank it off a side rail** when they block the middle. Shoot, then get straight back to your defending spot.",
   sections: [
@@ -31,7 +31,7 @@ const article: Article = {
             window: [160, 800],
             maxWidth: 320,
           },
-          alt: "Hops is about to shoot from the right. A dashed line runs from the middle of your goal to the pearl, and your lily pad waits on that line, a little in front of your goal.",
+          alt: "Hops is about to shoot from the right. A dashed line runs from the middle of your goal to the pearl, and your lime mallet waits on that line, a little in front of your goal.",
           caption:
             "As the puck moves, slide so you stay on the line between it and the middle of your goal.",
         },
@@ -105,7 +105,7 @@ const article: Article = {
             window: [-30, 700],
             maxWidth: 420,
           },
-          alt: "Hops blocks the middle of his goal. A dashed cream line runs from the pearl to a copy of the goal drawn beyond the right rail. The dotted lime path of the pearl hits the right rail halfway up the table and bounces into Hops' real goal, past his lily pad.",
+          alt: "Hops blocks the middle of his goal. A dashed cream line runs from the pearl to a copy of the goal drawn beyond the right rail. The dotted lime path of the pearl hits the right rail halfway up the table and bounces into Hops' real goal, past his pink mallet.",
           caption:
             "Aim at the goal's mirror image beyond the rail: the bounce takes the puck into the real goal (traced with the game's physics).",
         },
@@ -116,7 +116,46 @@ const article: Article = {
       ],
     },
     {
-      heading: "5. Don't over-commit",
+      heading: "5. Curve the puck with spin",
+      blocks: [
+        {
+          type: "p",
+          text: "On a real table a spinning puck barely bends, but in [GameLake's Air Hockey](/games/air-hockey/) spin is a weapon. **Swipe sideways as you hit** and the sweep sets the pearl spinning, so it curves on its way. A shot that starts towards your opponent's mallet can swing around it and into the goal.",
+        },
+        {
+          type: "ul",
+          items: [
+            "**Shoot from closer in.** The spin fades as the pearl travels, so the bend is strongest just after the hit.",
+            "**Rails take the spin off.** A bank shot bounces straight; it doesn't keep its curve after the rail.",
+            "**Swipe across, not just forwards.** The more sideways your mallet moves at the moment of the hit, the more spin you get.",
+            "**Mix it in.** A goalie who has seen two straight shots leans the wrong way when the third one curves.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "6. Save power shots for an open corner",
+      blocks: [
+        {
+          type: "p",
+          text: "Hit the pearl really hard and it becomes a **power shot**: it glows amber, leaves a trail and its speed flashes up in km/h, while the meter on the right rail shows how hard you hit. Power shots are very hard to stop, but they have a catch: if one hits your opponent's mallet, it comes back at you just as fast.",
+        },
+        {
+          type: "ul",
+          items: [
+            "**Shoot hard when the path is clear**, at the side of the goal your opponent isn't covering.",
+            "**Shoot with control when they're in the way.** A softer bank or curve is better than a rocket into their mallet.",
+            "**Get back after a big hit.** The faster the shot, the faster any rebound reaches your goal.",
+          ],
+        },
+        {
+          type: "tip",
+          text: "To learn how hard a swing has to be, watch the speed meter on the right rail as you hit: once it nearly fills up, the pearl lights up as a power shot.",
+        },
+      ],
+    },
+    {
+      heading: "7. Don't over-commit",
       blocks: [
         {
           type: "p",
@@ -129,7 +168,7 @@ const article: Article = {
       ],
     },
     {
-      heading: "6. Practise against Hops",
+      heading: "8. Practise against Hops",
       blocks: [
         {
           type: "p",
@@ -162,6 +201,10 @@ const article: Article = {
           type: "p",
           text: "Switch on **Teach me** and Hops shows you, as you play, where to stand and which shot to take, straight or off a rail, with a dotted line for the pearl and a sentence saying why. The game slows down a little while he teaches, and coached matches are practice, so they don't count for your record.",
         },
+        {
+          type: "p",
+          text: "When you're ready for a different test, try **Party** mode, where power-up tokens on the table give you a second pearl, a wider goal to aim at or a shield for your own, or choose **Online** to play another person in real time.",
+        },
       ],
     },
   ],
@@ -185,6 +228,14 @@ const article: Article = {
     [
       "Why do I keep scoring own goals?",
       "Usually because the puck got behind your mallet and you pushed it from the front. When the puck is between you and your goal, go around it before you hit it.",
+    ],
+    [
+      "How do you curve the puck in air hockey?",
+      "Move your mallet sideways as you hit. In GameLake's game that puts spin on the pearl and it curves on its way. The spin fades with distance and a rail takes most of it off, so curve shots work best from close in.",
+    ],
+    [
+      "What is a power shot?",
+      "A hit close to the top speed. The pearl glows amber, leaves a trail and shows its speed in km/h. It's very hard to stop, but it rebounds just as fast if it hits a mallet, so save it for an open corner.",
     ],
   ],
   related: [

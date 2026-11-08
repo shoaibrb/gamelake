@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Dicas de air hockey que ganham partidas: defenda no lugar certo, controle o disco antes de chutar, mire no lado aberto e use tabelas para vencer o goleiro.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-08",
   answer:
     "Para ganhar no air hockey, **defenda primeiro**: mantenha o rebatedor na linha entre o disco e o meio do seu gol, um pouco à frente. Depois **controle o disco antes de chutar** e mire no lado do gol que o adversário não está cobrindo, ou **faça uma tabela na borda lateral** quando ele fechar o meio. Chute e volte direto para a sua posição de defesa.",
   sections: [
@@ -32,7 +32,7 @@ const article: TranslatedArticle = {
             window: [160, 800],
             maxWidth: 320,
           },
-          alt: "O Hops vai chutar pela direita. Uma linha tracejada vai do meio do seu gol até a pérola, e a sua vitória-régia espera nessa linha, um pouco à frente do gol.",
+          alt: "O Hops vai chutar pela direita. Uma linha tracejada vai do meio do seu gol até a pérola, e o seu rebatedor verde-limão espera nessa linha, um pouco à frente do gol.",
           caption:
             "Conforme o disco se move, deslize para continuar na linha entre ele e o meio do seu gol.",
         },
@@ -106,7 +106,7 @@ const article: TranslatedArticle = {
             window: [-30, 700],
             maxWidth: 420,
           },
-          alt: "O Hops fecha o meio do gol dele. Uma linha tracejada creme vai da pérola até uma cópia do gol desenhada além da borda direita. O caminho pontilhado verde-limão da pérola bate na borda direita no meio da mesa e entra no gol de verdade do Hops, passando pela vitória-régia dele.",
+          alt: "O Hops fecha o meio do gol dele. Uma linha tracejada creme vai da pérola até uma cópia do gol desenhada além da borda direita. O caminho pontilhado verde-limão da pérola bate na borda direita no meio da mesa e entra no gol de verdade do Hops, passando pelo rebatedor rosa dele.",
           caption:
             "Mire na imagem refletida do gol além da borda: o rebote leva o disco ao gol de verdade (traçado com a física do jogo).",
         },
@@ -117,7 +117,46 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "5. Não se exponha demais",
+      heading: "5. Faça o disco fazer curva com efeito",
+      blocks: [
+        {
+          type: "p",
+          text: "Numa mesa de verdade, um disco com efeito quase não faz curva, mas no [Air Hockey do GameLake](/pt/jogos/air-hockey/) o efeito é uma arma. **Faça um movimento de lado ao bater** e esse movimento faz a pérola girar, e ela faz uma curva no caminho. Um chute que sai na direção do rebatedor do adversário pode contorná-lo e entrar no gol.",
+        },
+        {
+          type: "ul",
+          items: [
+            "**Chute de mais perto.** O efeito vai sumindo enquanto a pérola anda, então a curva é mais forte logo depois da batida.",
+            "**As bordas tiram o efeito.** Uma tabela rebate reta; depois da borda, a pérola não mantém a curva.",
+            "**Varra de lado, não só para a frente.** Quanto mais lateral for o movimento do rebatedor na hora da batida, mais efeito você consegue.",
+            "**Misture.** Um goleiro que viu dois chutes retos se inclina para o lado errado quando o terceiro faz curva.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "6. Guarde os chutes potentes para um canto livre",
+      blocks: [
+        {
+          type: "p",
+          text: "Bata na pérola com muita força e ela vira um **chute potente**: brilha em âmbar, deixa um rastro e a velocidade aparece em km/h, enquanto o medidor na borda direita mostra a força da batida. Chutes potentes são muito difíceis de defender, mas têm um porém: se um bater no rebatedor do adversário, volta para você na mesma velocidade.",
+        },
+        {
+          type: "ul",
+          items: [
+            "**Chute forte quando o caminho estiver livre**, no lado do gol que o adversário não cobre.",
+            "**Chute com controle quando ele estiver na frente.** Uma tabela ou uma curva mais suave é melhor que um foguete no rebatedor dele.",
+            "**Volte depois de uma batida forte.** Quanto mais rápido o chute, mais rápido qualquer rebote chega ao seu gol.",
+          ],
+        },
+        {
+          type: "tip",
+          text: "Para aprender quanta força é preciso, olhe o medidor de velocidade na borda direita quando bater: quando ele quase enche, a pérola acende como chute potente.",
+        },
+      ],
+    },
+    {
+      heading: "7. Não se exponha demais",
       blocks: [
         {
           type: "p",
@@ -130,7 +169,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "6. Treine contra o Hops",
+      heading: "8. Treine contra o Hops",
       blocks: [
         {
           type: "p",
@@ -163,6 +202,10 @@ const article: TranslatedArticle = {
           type: "p",
           text: "Ligue o **Me ensina** e o Hops mostra, enquanto você joga, onde ficar e qual chute dar, reto ou tabelando, com uma linha pontilhada para a pérola e uma frase explicando por quê. O jogo fica um pouco mais lento enquanto ele ensina, e as partidas com ajuda são treino, então não contam no seu histórico.",
         },
+        {
+          type: "p",
+          text: "Quando quiser outro desafio, experimente o modo **Festa**, em que as fichas de poderes na mesa dão uma segunda pérola, um gol maior para mirar ou um escudo para o seu, ou escolha **Online** para jogar contra outra pessoa em tempo real.",
+        },
       ],
     },
   ],
@@ -186,6 +229,14 @@ const article: TranslatedArticle = {
     [
       "Por que eu vivo fazendo gol contra?",
       "Geralmente porque o disco passou para trás do rebatedor e você o empurrou pela frente. Quando o disco estiver entre você e o seu gol, dê a volta nele antes de bater.",
+    ],
+    [
+      "Como fazer o disco fazer curva no air hockey?",
+      "Mova o rebatedor de lado enquanto bate. No jogo do GameLake isso dá efeito à pérola e ela faz uma curva no caminho. O efeito some com a distância e uma borda tira quase todo ele, então as curvas funcionam melhor de perto.",
+    ],
+    [
+      "O que é um chute potente?",
+      "Uma batida perto da velocidade máxima. A pérola brilha em âmbar, deixa um rastro e mostra a velocidade em km/h. É muito difícil de defender, mas rebate na mesma velocidade se bater num rebatedor, então guarde para um canto livre.",
     ],
   ],
   related: [

@@ -16,6 +16,14 @@ export type AirHockeyStrings = {
   hop: string;
   p1: string;
   p2: string;
+  /** Party mode: its tab, the help line, and what each power-up is called when picked up. */
+  party: string;
+  helpParty: string;
+  powers: { multi: string; wide: string; shield: string };
+  blocked: string;
+  /** The slow-motion replay of the winning goal. */
+  replay: string;
+  skip: string;
   firstTo: (n: number) => string;
   score: string;
   bestShot: string;
@@ -47,13 +55,13 @@ export type AirHockeyStrings = {
 
 export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
   en: {
-    help: "Move the mouse to slide your lily pad. Hit the pearl into Hops' goal. First to 7 wins.",
+    help: "Move the mouse to slide your mallet. Hit the pearl into Hops' goal. First to 7 wins.",
     helpTouch:
-      "Drag your lily pad on your half of the table. Hit the pearl into Hops' goal. First to 7 wins.",
+      "Drag your mallet on your half of the table. Hit the pearl into Hops' goal. First to 7 wins.",
     help2p:
       "Player 1: mouse or W A S D. Player 2: arrow keys. First to 7 wins.",
     help2pTouch:
-      "Each player drags a lily pad on their own half. First to 7 wins.",
+      "Each player drags a mallet on their own half. First to 7 wins.",
     start: "Click to start",
     startTouch: "Tap to start",
     start2p: "Tap to face off",
@@ -65,6 +73,12 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     hop: "Hops",
     p1: "P1",
     p2: "P2",
+    party: "Party",
+    helpParty: "Party: send the pearl through the glowing tokens for power-ups: a second pearl, a bigger goal for your opponent, or a shield for yours. First to 7 wins.",
+    powers: { multi: "Two pearls!", wide: "Big goal!", shield: "Shield!" },
+    blocked: "Blocked!",
+    replay: "REPLAY",
+    skip: "Tap to skip",
     firstTo: (n) => `First to ${n}`,
     score: "Score",
     bestShot: "Hardest shot",
@@ -74,7 +88,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
       start: [
         "Ready? Puck's on your side!",
         "Let's play some air hockey!",
-        "Watch my lily pad go!",
+        "Watch my mallet go!",
       ],
       youScore: [
         "Splash! Nice shot!",
@@ -93,28 +107,28 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
       hello:
         "I'll show you where to stand and where to shoot. The pearl moves a little slower while I teach.",
       defend:
-        "Stand on the line between the pearl and your goal: then a straight shot hits your lily pad.",
+        "Stand on the line between the pearl and your goal: then a straight shot hits your mallet.",
       block:
         "It's coming at you! Slide to the glowing spot in front of your goal to block it.",
       straight:
-        "There's a gap past my lily pad: hit the pearl straight through the dotted line.",
+        "There's a gap past my mallet: hit the pearl straight through the dotted line.",
       bank: "I'm blocking the middle, so bank it: bounce the pearl off the rail along the dotted line.",
       around:
         "The pearl is behind you: go around it, so you don't knock it into your own goal.",
       reach:
-        "Swing through the pearl, don't just touch it: your lily pad's speed becomes its speed.",
+        "Swing through the pearl, don't just touch it: your mallet's speed becomes its speed.",
       practice:
         "Coached match: it's practice, so it doesn't count for your record.",
     },
   },
   es: {
-    help: "Mueve el ratón para deslizar tu nenúfar. Mete la perla en la portería de Hops. Gana quien llegue a 7.",
+    help: "Mueve el ratón para deslizar tu mazo. Mete la perla en la portería de Hops. Gana quien llegue a 7.",
     helpTouch:
-      "Arrastra tu nenúfar por tu mitad de la mesa. Mete la perla en la portería de Hops. Gana quien llegue a 7.",
+      "Arrastra tu mazo por tu mitad de la mesa. Mete la perla en la portería de Hops. Gana quien llegue a 7.",
     help2p:
       "Jugador 1: ratón o W A S D. Jugador 2: flechas. Gana quien llegue a 7.",
     help2pTouch:
-      "Cada jugador arrastra un nenúfar en su mitad. Gana quien llegue a 7.",
+      "Cada jugador arrastra un mazo en su mitad. Gana quien llegue a 7.",
     start: "Haz clic para empezar",
     startTouch: "Toca para empezar",
     start2p: "Toca para empezar el duelo",
@@ -126,6 +140,12 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     hop: "Hops",
     p1: "J1",
     p2: "J2",
+    party: "Fiesta",
+    helpParty: "Fiesta: haz pasar la perla por las fichas brillantes para ganar poderes: una segunda perla, una portería más grande para tu rival o un escudo para la tuya. Gana quien llegue a 7.",
+    powers: { multi: "¡Dos perlas!", wide: "¡Portería grande!", shield: "¡Escudo!" },
+    blocked: "¡Bloqueado!",
+    replay: "REPETICIÓN",
+    skip: "Toca para saltar",
     firstTo: (n) => `Gana quien llegue a ${n}`,
     score: "Marcador",
     bestShot: "Tiro más fuerte",
@@ -135,7 +155,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
       start: [
         "¿Listo? ¡La perla está en tu lado!",
         "¡A jugar al air hockey!",
-        "¡Mira cómo se mueve mi nenúfar!",
+        "¡Mira cómo se mueve mi mazo!",
       ],
       youScore: [
         "¡Splash! ¡Buen tiro!",
@@ -158,28 +178,28 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
       hello:
         "Te enseño dónde ponerte y dónde tirar. Mientras te enseño, la perla va un poco más lenta.",
       defend:
-        "Ponte en la línea entre la perla y tu portería: así un tiro recto choca con tu nenúfar.",
+        "Ponte en la línea entre la perla y tu portería: así un tiro recto choca con tu mazo.",
       block:
-        "¡Viene hacia ti! Desliza el nenúfar al punto brillante delante de tu portería para pararla.",
+        "¡Viene hacia ti! Desliza el mazo al punto brillante delante de tu portería para pararla.",
       straight:
-        "Hay un hueco junto a mi nenúfar: golpea la perla recta por la línea de puntos.",
+        "Hay un hueco junto a mi mazo: golpea la perla recta por la línea de puntos.",
       bank: "Estoy tapando el centro: haz una carambola y que la perla rebote en la banda por la línea de puntos.",
       around:
         "La perla está detrás de ti: rodéala para no meterla en tu propia portería.",
       reach:
-        "Golpea a través de la perla, no solo la toques: la velocidad de tu nenúfar pasa a la perla.",
+        "Golpea a través de la perla, no solo la toques: la velocidad de tu mazo pasa a la perla.",
       practice:
         "Partido con ayuda: es práctica, así que no cuenta en tu historial.",
     },
   },
   pt: {
-    help: "Mova o mouse para deslizar sua vitória-régia. Acerte a pérola no gol do Hops. Quem fizer 7 primeiro vence.",
+    help: "Mova o mouse para deslizar seu rebatedor. Acerte a pérola no gol do Hops. Quem fizer 7 primeiro vence.",
     helpTouch:
-      "Arraste sua vitória-régia na sua metade da mesa. Acerte a pérola no gol do Hops. Quem fizer 7 primeiro vence.",
+      "Arraste seu rebatedor na sua metade da mesa. Acerte a pérola no gol do Hops. Quem fizer 7 primeiro vence.",
     help2p:
       "Jogador 1: mouse ou W A S D. Jogador 2: setas. Quem fizer 7 primeiro vence.",
     help2pTouch:
-      "Cada jogador arrasta uma vitória-régia na sua metade. Quem fizer 7 primeiro vence.",
+      "Cada jogador arrasta um rebatedor na sua metade. Quem fizer 7 primeiro vence.",
     start: "Clique para começar",
     startTouch: "Toque para começar",
     start2p: "Toque para o duelo",
@@ -191,6 +211,12 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     hop: "Hops",
     p1: "J1",
     p2: "J2",
+    party: "Festa",
+    helpParty: "Festa: passe a pérola pelas fichas brilhantes para ganhar poderes: uma segunda pérola, um gol maior para o adversário ou um escudo no seu. Quem fizer 7 primeiro vence.",
+    powers: { multi: "Duas pérolas!", wide: "Gol gigante!", shield: "Escudo!" },
+    blocked: "Bloqueado!",
+    replay: "REPLAY",
+    skip: "Toque para pular",
     firstTo: (n) => `Quem fizer ${n} vence`,
     score: "Placar",
     bestShot: "Chute mais forte",
@@ -200,7 +226,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
       start: [
         "Pronto? A pérola está do seu lado!",
         "Bora jogar air hockey!",
-        "Olha minha vitória-régia!",
+        "Olha meu rebatedor voando!",
       ],
       youScore: [
         "Splash! Belo chute!",
@@ -219,28 +245,28 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
       hello:
         "Vou mostrar onde ficar e onde chutar. Enquanto ensino, a pérola anda um pouco mais devagar.",
       defend:
-        "Fique na linha entre a pérola e o seu gol: assim um chute reto bate na sua vitória-régia.",
+        "Fique na linha entre a pérola e o seu gol: assim um chute reto bate no seu rebatedor.",
       block:
         "Está vindo! Deslize até o ponto brilhante na frente do seu gol para defender.",
       straight:
-        "Tem um espaço do lado da minha vitória-régia: chute a pérola reto pela linha pontilhada.",
+        "Tem um espaço do lado do meu rebatedor: chute a pérola reto pela linha pontilhada.",
       bank: "Estou tapando o meio: faça uma tabela, a pérola bate na borda e segue a linha pontilhada.",
       around:
         "A pérola está atrás de você: dê a volta nela para não fazer gol contra.",
       reach:
-        "Bata atravessando a pérola, não só encoste: a velocidade da sua vitória-régia vira a dela.",
+        "Bata atravessando a pérola, não só encoste: a velocidade do seu rebatedor vira a dela.",
       practice:
         "Partida com ajuda: é treino, então não conta no seu histórico.",
     },
   },
   tr: {
-    help: "Nilüferini kaydırmak için fareyi oynat. İnciyi Hops'un kalesine at. 7'ye ilk ulaşan kazanır.",
+    help: "Raketini kaydırmak için fareyi oynat. İnciyi Hops'un kalesine at. 7'ye ilk ulaşan kazanır.",
     helpTouch:
-      "Nilüferini masanın kendi yarında sürükle. İnciyi Hops'un kalesine at. 7'ye ilk ulaşan kazanır.",
+      "Raketini masanın kendi yarında sürükle. İnciyi Hops'un kalesine at. 7'ye ilk ulaşan kazanır.",
     help2p:
       "1. oyuncu: fare ya da W A S D. 2. oyuncu: ok tuşları. 7'ye ilk ulaşan kazanır.",
     help2pTouch:
-      "Her oyuncu kendi yarısında bir nilüfer sürükler. 7'ye ilk ulaşan kazanır.",
+      "Her oyuncu kendi yarısında bir raket sürükler. 7'ye ilk ulaşan kazanır.",
     start: "Başlamak için tıkla",
     startTouch: "Başlamak için dokun",
     start2p: "Maç için dokun",
@@ -252,6 +278,12 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     hop: "Hops",
     p1: "O1",
     p2: "O2",
+    party: "Parti",
+    helpParty: "Parti: güç kazanmak için inciyi parlayan jetonlardan geçir: ikinci bir inci, rakibin için daha büyük bir kale ya da kendi kalen için bir kalkan. 7'ye ilk ulaşan kazanır.",
+    powers: { multi: "İki inci!", wide: "Dev kale!", shield: "Kalkan!" },
+    blocked: "Engellendi!",
+    replay: "TEKRAR",
+    skip: "Geçmek için dokun",
     firstTo: (n) => `${n}'ye ilk ulaşan kazanır`,
     score: "Skor",
     bestShot: "En sert vuruş",
@@ -261,7 +293,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
       start: [
         "Hazır mısın? İnci sende!",
         "Hadi hava hokeyi oynayalım!",
-        "Nilüferimi izle!",
+        "Raketimi izle!",
       ],
       youScore: [
         "Şap! Güzel vuruş!",
@@ -284,26 +316,26 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
       hello:
         "Nerede durman ve nereye vurman gerektiğini göstereceğim. Ben öğretirken inci biraz daha yavaş gider.",
       defend:
-        "İnciyle kalen arasındaki çizgide dur: düz bir şut o zaman nilüferine çarpar.",
+        "İnciyle kalen arasındaki çizgide dur: düz bir şut o zaman raketine çarpar.",
       block:
         "Sana geliyor! Durdurmak için kalenin önündeki parlayan noktaya kay.",
       straight:
-        "Nilüferimin yanında boşluk var: inciyi noktalı çizgi boyunca düz vur.",
+        "Raketimin yanında boşluk var: inciyi noktalı çizgi boyunca düz vur.",
       bank: "Ortayı kapatıyorum: bant vuruşu yap, inci noktalı çizgi boyunca kenardan seksin.",
       around: "İnci arkanda: kendi kalene atmamak için etrafından dolaş.",
       reach:
-        "İnciye sadece dokunma, içinden geçerek vur: nilüferinin hızı incinin hızı olur.",
+        "İnciye sadece dokunma, içinden geçerek vur: raketinin hızı incinin hızı olur.",
       practice: "Yardımlı maç: bu bir antrenman, kayıtlarına sayılmaz.",
     },
   },
   fr: {
-    help: "Bougez la souris pour faire glisser votre nénuphar. Envoyez la perle dans le but de Hops. Le premier à 7 gagne.",
+    help: "Bougez la souris pour faire glisser votre maillet. Envoyez la perle dans le but de Hops. Le premier à 7 gagne.",
     helpTouch:
-      "Faites glisser votre nénuphar sur votre moitié de table. Envoyez la perle dans le but de Hops. Le premier à 7 gagne.",
+      "Faites glisser votre maillet sur votre moitié de table. Envoyez la perle dans le but de Hops. Le premier à 7 gagne.",
     help2p:
       "Joueur 1 : souris ou Z Q S D / W A S D. Joueur 2 : flèches. Le premier à 7 gagne.",
     help2pTouch:
-      "Chaque joueur fait glisser un nénuphar sur sa moitié. Le premier à 7 gagne.",
+      "Chaque joueur fait glisser un maillet sur sa moitié. Le premier à 7 gagne.",
     start: "Cliquez pour commencer",
     startTouch: "Touchez pour commencer",
     start2p: "Touchez pour le duel",
@@ -315,6 +347,12 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     hop: "Hops",
     p1: "J1",
     p2: "J2",
+    party: "Fête",
+    helpParty: "Fête : faites passer la perle sur les jetons lumineux pour gagner des bonus : une deuxième perle, un but plus grand pour l'adversaire ou un bouclier devant le vôtre. Le premier à 7 gagne.",
+    powers: { multi: "Deux perles !", wide: "But géant !", shield: "Bouclier !" },
+    blocked: "Bloqué !",
+    replay: "RALENTI",
+    skip: "Touchez pour passer",
     firstTo: (n) => `Le premier à ${n}`,
     score: "Score",
     bestShot: "Tir le plus fort",
@@ -324,7 +362,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
       start: [
         "Prêt ? La perle est de votre côté !",
         "On joue au air hockey !",
-        "Regardez mon nénuphar !",
+        "Regardez filer mon maillet !",
       ],
       youScore: [
         "Plouf ! Joli tir !",
@@ -347,28 +385,28 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
       hello:
         "Je vous montre où vous placer et où tirer. Pendant la leçon, la perle va un peu moins vite.",
       defend:
-        "Placez-vous sur la ligne entre la perle et votre but : un tir droit tapera votre nénuphar.",
+        "Placez-vous sur la ligne entre la perle et votre but : un tir droit tapera votre maillet.",
       block:
         "Elle arrive ! Glissez jusqu'au point lumineux devant votre but pour l'arrêter.",
       straight:
-        "Il y a un trou à côté de mon nénuphar : tirez la perle tout droit le long des pointillés.",
+        "Il y a un trou à côté de mon maillet : tirez la perle tout droit le long des pointillés.",
       bank: "Je bloque le milieu : jouez la bande, la perle rebondit sur le bord le long des pointillés.",
       around:
         "La perle est derrière vous : contournez-la pour ne pas marquer contre votre camp.",
       reach:
-        "Frappez à travers la perle, ne la touchez pas juste : la vitesse du nénuphar devient la sienne.",
+        "Frappez à travers la perle, ne la touchez pas juste : la vitesse du maillet devient la sienne.",
       practice:
         "Match coaché : c'est de l'entraînement, il ne compte pas dans votre bilan.",
     },
   },
   de: {
-    help: "Beweg die Maus, um dein Seerosenblatt zu schieben. Schieß die Perle in Hops' Tor. Wer zuerst 7 hat, gewinnt.",
+    help: "Beweg die Maus, um deinen Schläger zu schieben. Schieß die Perle in Hops' Tor. Wer zuerst 7 hat, gewinnt.",
     helpTouch:
-      "Zieh dein Seerosenblatt auf deiner Tischhälfte. Schieß die Perle in Hops' Tor. Wer zuerst 7 hat, gewinnt.",
+      "Zieh deinen Schläger auf deiner Tischhälfte. Schieß die Perle in Hops' Tor. Wer zuerst 7 hat, gewinnt.",
     help2p:
       "Spieler 1: Maus oder W A S D. Spieler 2: Pfeiltasten. Wer zuerst 7 hat, gewinnt.",
     help2pTouch:
-      "Jeder zieht ein Seerosenblatt auf seiner Hälfte. Wer zuerst 7 hat, gewinnt.",
+      "Jeder zieht einen Schläger auf seiner Hälfte. Wer zuerst 7 hat, gewinnt.",
     start: "Klicken zum Starten",
     startTouch: "Tippen zum Starten",
     start2p: "Tippen zum Anpfiff",
@@ -380,6 +418,12 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     hop: "Hops",
     p1: "S1",
     p2: "S2",
+    party: "Party",
+    helpParty: "Party: Schieß die Perle über die leuchtenden Marken, um Extras zu bekommen: eine zweite Perle, ein größeres Tor für den Gegner oder einen Schild vor deinem. Wer zuerst 7 hat, gewinnt.",
+    powers: { multi: "Zwei Perlen!", wide: "Riesentor!", shield: "Schild!" },
+    blocked: "Geblockt!",
+    replay: "WIEDERHOLUNG",
+    skip: "Tippen zum Überspringen",
     firstTo: (n) => `Wer zuerst ${n} hat`,
     score: "Stand",
     bestShot: "Härtester Schuss",
@@ -389,7 +433,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
       start: [
         "Bereit? Die Perle liegt bei dir!",
         "Auf geht's zum Airhockey!",
-        "Schau, wie mein Blatt flitzt!",
+        "Schau, wie mein Schläger flitzt!",
       ],
       youScore: [
         "Platsch! Schöner Schuss!",
@@ -412,28 +456,28 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
       hello:
         "Ich zeige dir, wo du stehen und wohin du schießen sollst. Solange ich erkläre, ist die Perle etwas langsamer.",
       defend:
-        "Stell dich auf die Linie zwischen Perle und deinem Tor: Dann trifft ein gerader Schuss dein Blatt.",
+        "Stell dich auf die Linie zwischen Perle und deinem Tor: Dann trifft ein gerader Schuss deinen Schläger.",
       block:
         "Sie kommt auf dich zu! Rutsch zum leuchtenden Punkt vor deinem Tor, um sie abzuwehren.",
       straight:
-        "Neben meinem Blatt ist eine Lücke: Schieß die Perle gerade die gepunktete Linie entlang.",
+        "Neben meinem Schläger ist eine Lücke: Schieß die Perle gerade die gepunktete Linie entlang.",
       bank: "Ich decke die Mitte: Spiel über Bande, die Perle prallt entlang der gepunkteten Linie ab.",
       around:
         "Die Perle ist hinter dir: Geh um sie herum, damit du kein Eigentor schießt.",
       reach:
-        "Schlag durch die Perle hindurch, nicht nur antippen: Das Tempo deines Blatts wird ihr Tempo.",
+        "Schlag durch die Perle hindurch, nicht nur antippen: Das Tempo deines Schlägers wird ihr Tempo.",
       practice:
         "Spiel mit Hilfe: Das ist Training und zählt nicht für deine Bilanz.",
     },
   },
   it: {
-    help: "Muovi il mouse per spostare la tua ninfea. Colpisci la perla verso la porta di Hops. Vince chi arriva per primo a 7.",
+    help: "Muovi il mouse per spostare il tuo spingidisco. Colpisci la perla verso la porta di Hops. Vince chi arriva per primo a 7.",
     helpTouch:
-      "Trascina la tua ninfea sulla tua metà del tavolo. Colpisci la perla verso la porta di Hops. Vince chi arriva per primo a 7.",
+      "Trascina il tuo spingidisco sulla tua metà del tavolo. Colpisci la perla verso la porta di Hops. Vince chi arriva per primo a 7.",
     help2p:
       "Giocatore 1: mouse o W A S D. Giocatore 2: frecce. Vince chi arriva per primo a 7.",
     help2pTouch:
-      "Ognuno trascina una ninfea sulla propria metà. Vince chi arriva per primo a 7.",
+      "Ognuno trascina uno spingidisco sulla propria metà. Vince chi arriva per primo a 7.",
     start: "Clicca per iniziare",
     startTouch: "Tocca per iniziare",
     start2p: "Tocca per sfidarvi",
@@ -445,6 +489,12 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     hop: "Hops",
     p1: "G1",
     p2: "G2",
+    party: "Festa",
+    helpParty: "Festa: fai passare la perla sui gettoni luminosi per ottenere i bonus: una seconda perla, una porta più grande per l'avversario o uno scudo per la tua. Vince chi arriva per primo a 7.",
+    powers: { multi: "Due perle!", wide: "Porta gigante!", shield: "Scudo!" },
+    blocked: "Bloccato!",
+    replay: "REPLAY",
+    skip: "Tocca per saltare",
     firstTo: (n) => `Primo a ${n}`,
     score: "Punteggio",
     bestShot: "Tiro più forte",
@@ -454,7 +504,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
       start: [
         "Pronto? Il disco è dalla tua parte!",
         "Facciamo una partita a air hockey!",
-        "Guarda come vola la mia ninfea!",
+        "Guarda come vola il mio spingidisco!",
       ],
       youScore: [
         "Splash! Bel tiro!",
@@ -473,28 +523,28 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
       hello:
         "Ti mostro dove stare e dove tirare. Mentre insegno, la perla va un po’ più piano.",
       defend:
-        "Mettiti sulla linea tra la perla e la tua porta: così un tiro dritto colpisce la tua ninfea.",
+        "Mettiti sulla linea tra la perla e la tua porta: così un tiro dritto colpisce il tuo spingidisco.",
       block:
         "Sta arrivando verso di te! Scorri fino al punto illuminato davanti alla tua porta per pararla.",
       straight:
-        "C’è un varco oltre la mia ninfea: colpisci la perla dritta attraverso la linea tratteggiata.",
+        "C’è un varco oltre il mio spingidisco: colpisci la perla dritta attraverso la linea tratteggiata.",
       bank: "Sto bloccando il centro, quindi usa la sponda: fai rimbalzare la perla sul bordo lungo la linea tratteggiata.",
       around:
         "La perla è dietro di te: aggirala, così non la spingi nella tua stessa porta.",
       reach:
-        "Colpisci la perla con un movimento ampio, non solo sfiorarla: la velocità della tua ninfea diventa la sua.",
+        "Colpisci la perla con un movimento ampio, non solo sfiorarla: la velocità del tuo spingidisco diventa la sua.",
       practice:
         "Partita guidata: è un allenamento, quindi non conta per il tuo record.",
     },
   },
   pl: {
-    help: "Rusz myszką, by przesuwać nenufar. Wbij perłę do bramki Hopsa. Pierwszy do 7 wygrywa.",
+    help: "Rusz myszką, by przesuwać odbijak. Wbij perłę do bramki Hopsa. Pierwszy do 7 wygrywa.",
     helpTouch:
-      "Przeciągaj nenufar po swojej połowie stołu. Wbij perłę do bramki Hopsa. Pierwszy do 7 wygrywa.",
+      "Przeciągaj odbijak po swojej połowie stołu. Wbij perłę do bramki Hopsa. Pierwszy do 7 wygrywa.",
     help2p:
       "Gracz 1: mysz lub W A S D. Gracz 2: strzałki. Pierwszy do 7 wygrywa.",
     help2pTouch:
-      "Każdy gracz przeciąga nenufar po swojej połowie. Pierwszy do 7 wygrywa.",
+      "Każdy gracz przeciąga odbijak po swojej połowie. Pierwszy do 7 wygrywa.",
     start: "Kliknij, by zacząć",
     startTouch: "Dotknij, by zacząć",
     start2p: "Dotknij, by zagrać",
@@ -506,6 +556,12 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     hop: "Hops",
     p1: "G1",
     p2: "G2",
+    party: "Impreza",
+    helpParty: "Impreza: przeprowadź perłę przez świecące żetony, by zdobyć bonusy: drugą perłę, większą bramkę dla rywala albo tarczę dla swojej. Pierwszy do 7 wygrywa.",
+    powers: { multi: "Dwie perły!", wide: "Wielka bramka!", shield: "Tarcza!" },
+    blocked: "Zablokowane!",
+    replay: "POWTÓRKA",
+    skip: "Dotknij, by pominąć",
     firstTo: (n) => `Pierwszy do ${n}`,
     score: "Wynik",
     bestShot: "Najmocniejszy strzał",
@@ -515,7 +571,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
       start: [
         "Start! Perła jest po twojej stronie!",
         "Jedziemy z cymbergajem!",
-        "Patrz, jak mknie mój nenufar!",
+        "Patrz, jak mknie mój odbijak!",
       ],
       youScore: [
         "Plusk! Piękny strzał!",
@@ -534,16 +590,16 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
       hello:
         "Pokażę ci, gdzie stać i gdzie strzelać. Perła porusza się trochę wolniej, gdy uczę.",
       defend:
-        "Stań na linii między perłą a swoją bramką: wtedy prosty strzał uderzy w twój nenufar.",
+        "Stań na linii między perłą a swoją bramką: wtedy prosty strzał uderzy w twój odbijak.",
       block:
         "Leci na ciebie! Przesuń się na świecące miejsce przed bramką, by ją zablokować.",
       straight:
-        "Za moim nenufarem jest luka: uderz perłę prosto wzdłuż kropkowanej linii.",
+        "Za moim odbijakiem jest luka: uderz perłę prosto wzdłuż kropkowanej linii.",
       bank: "Blokuję środek, więc odbij: puść perłę od bandy wzdłuż kropkowanej linii.",
       around:
         "Perła jest za tobą: obejdź ją, żeby nie wbić jej do własnej bramki.",
       reach:
-        "Przeciągnij nenufar przez perłę, nie tylko jej dotykaj: prędkość nenufara staje się jej prędkością.",
+        "Przeciągnij odbijak przez perłę, nie tylko jej dotykaj: prędkość odbijaka staje się jej prędkością.",
       practice:
         "Mecz z trenerem: to trening, więc nie liczy się do twojego rekordu.",
     },

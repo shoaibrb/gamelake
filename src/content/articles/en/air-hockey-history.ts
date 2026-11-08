@@ -8,7 +8,7 @@ const article: Article = {
   description:
     "Air hockey was invented by Brunswick Billiards employees between 1969 and 1972. How an air table became an arcade classic with world titles.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-08",
   answer:
     "Air hockey was invented by a group of **Brunswick Billiards employees between 1969 and 1972**. Engineers Phil Crossman, Bob Kenrick and Brad Baldwin started work on a game played on a low-friction air table in 1969, and Bob Lemieux later turned it into the hockey-style game we know. Brunswick sold it to the public, it was an immediate success, and organised tournaments followed within a few years.",
   sections: [
@@ -31,7 +31,7 @@ const article: Article = {
             shot: { aim: [478, 440], speed: 1600 },
             maxWidth: 300,
           },
-          alt: "An empty lake air hockey table. A dotted lime line runs from the pearl near the bottom left up to the right rail, across to the top-left corner, off the left and top rails, then all the way back down the table.",
+          alt: "An empty air hockey table in GameLake's dark neon arena. A dotted lime line runs from the pearl near the bottom left up to the right rail, across to the top-left corner, off the left and top rails, then all the way back down the table.",
           caption:
             "One firm hit, traced with GameLake's physics: on a cushion of air the puck keeps its speed from rail to rail.",
         },
@@ -112,7 +112,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "[GameLake's Air Hockey](/games/air-hockey/) keeps the classic rules (first to 7, your own half, a serve to whoever was scored on) on a lake table, with a lily-pad mallet and a pearl for a puck. You can play Hops the turtle on three levels or a friend on the same device, or turn on **Teach me** to have Hops show you where to stand and which shot to take.",
+          text: "[GameLake's Air Hockey](/games/air-hockey/) keeps the classic rules (first to 7, your own half, a serve to whoever was scored on) on a glowing neon table, with glossy mallets and a pearl-white puck. It adds things a real table can't: a sideways swipe puts spin on the puck so it curves, the hardest hits become glowing power shots, and Party mode drops power-ups on the table. You can play Hops the turtle on three levels, a friend on the same device or someone online in real time, or turn on **Teach me** to have Hops show you where to stand and which shot to take.",
         },
       ],
     },

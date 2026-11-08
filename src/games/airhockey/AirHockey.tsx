@@ -13,7 +13,8 @@ import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, noise, sfx, tone, unlock } from "../shared/sfx";
+import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../shared/sfx";
+import { ahSfx, airMusic } from "./audio";
 import { finishVs, readTally, type VsMode } from "../shared/vs";
 import { useTableSize } from "../cards/useTableSize";
 import { BOT, botTarget, newBot, type Bot } from "./ai";
@@ -25,6 +26,7 @@ import {
   KEY_SPEED,
   newGame,
   step,
+  stepMallets,
   W,
   WIN_SCORE,
   type State,
@@ -35,6 +37,7 @@ import {
   goalFx,
   hitFx,
   M,
+  powerFx,
   stepFx,
   toWorld,
   type Fx,
@@ -43,18 +46,31 @@ import { airHockeyStrings } from "./strings";
 import { coach, type Tip } from "./teach";
 import s from "./airhockey.module.css";
 import { useSponsorLogoImage } from "../shared/SponsorContext";
+import { useEmbed } from "../shared/EmbedContext";
+import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
+import { AhLiveClient, LIVE_CAP, type LiveOut } from "./live";
 
-type Status = "ready" | "playing" | "paused" | "over";
+type Status = "ready" | "playing" | "paused" | "replay" | "over";
+/** The modes: the usual three levels and 2 players, plus Party (power-ups, against Hops on Medium). */
+type Mode = VsMode | "party" | "online";
+/** One recorded tick for the replay of the winning goal. */
+type Frame = { puck: State["puck"]; extra: State["extra"]; m: { x: number; y: number }[] };
+/** How much of the match the replay shows (ticks) and how slowly it plays. */
+const REPLAY_TICKS = Math.round(HZ * 2.4);
+const REPLAY_SPEED = 0.33;
 
 const STEP_MS = 1000 / HZ;
 /** "Teach me" slows the table down so there's time to read Hops' tip. */
 const TEACH_SPEED = 0.72;
 /** A new coaching line waits at least this long, so each one can be read. */
 const TIP_MS = 2400;
-/** A finger sits on the lily pad a little behind it, so the pad stays visible above the fingertip. */
-const TOUCH_LIFT = 26;
+/** A finger steers the mallet from just behind it, so the mallet sits above the fingertip, never under it. */
+const TOUCH_LIFT = 48;
 
-const levelOf = (m: VsMode) =>
+const levelOf = (m: Mode) =>
   m === "easy" ? "easy" : m === "hard" ? "hard" : "medium";
 const pick = <T,>(l: readonly T[]) => l[Math.floor(Math.random() * l.length)];
 
@@ -76,7 +92,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const v = vsStrings[locale];
   const t = airHockeyStrings[locale];
-  const [mode, setMode] = useState<VsMode>("easy");
+  const [mode, setMode] = useState<Mode>("easy");
   const [status, setStatus] = useState<Status>("ready");
   const [score, setScore] = useState<[number, number]>([0, 0]);
   const [mood, setMood] = useState<Mood>("idle");
@@ -93,19 +109,53 @@ export function AirHockey({ locale }: { locale: Locale }) {
     key: number;
   } | null>(null);
   const logo = useSponsorLogoImage();
+  const o = onlineStrings[locale];
+  const embedded = !!useEmbed();
+  const [onlineEnd, setOnlineEnd] = useState<EndCard | null>(null);
+  const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
+  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
   const size = useTableSize(wrap, true);
+  // full screen (the player's full-screen button): how far down the page the table starts
+  const [full, setFull] = useState(false);
+  const [fullTop, setFullTop] = useState(0);
+  useEffect(() => {
+    const check = () => {
+      const on = document.documentElement.classList.contains("gl-full");
+      setFull(on);
+      if (on && wrap.current) setFullTop(Math.max(0, Math.round(wrap.current.getBoundingClientRect().top)));
+    };
+    check();
+    const mo = new MutationObserver(check);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("gl-relayout", check);
+    window.addEventListener("resize", check);
+    return () => {
+      mo.disconnect();
+      window.removeEventListener("gl-relayout", check);
+      window.removeEventListener("resize", check);
+    };
+  }, []);
   const phone = size.w > 0 && size.w < 560;
   const landscape = size.w >= 560;
 
   // the game lives in refs so the animation loop never waits on React
   const g = useRef({
     st: newGame("easy") as State,
-    mode: "easy" as VsMode,
+    mode: "easy" as Mode,
+    /** The last ticks of play, for the replay; and the replay being shown. */
+    rec: [] as Frame[],
+    replay: null as { frames: Frame[]; i: number } | null,
+    flash: null as { seat: 0 | 1; t: number } | null,
+    trail2: [] as { x: number; y: number }[],
+    /** Online: the live match as this browser sees it, and the round it belongs to. */
+    live: null as AhLiveClient | null,
+    liveRound: 0,
+    liveSc: "0|0",
     status: "ready" as Status,
     bot: null as Bot | null,
     acc: 0,
@@ -140,12 +190,24 @@ export function AirHockey({ locale }: { locale: Locale }) {
   }, []);
 
   const begin = useCallback(
-    (m: VsMode) => {
+    (m: Mode) => {
       const gg = g.current;
-      gg.st = newGame(levelOf(m), 0);
+      setOnlineEnd(null);
+      gg.live = null;
+      gg.liveRound = 0;
+      gg.st = newGame(levelOf(m), 0, { party: m === "party", seed: Math.floor(Math.random() * 2e9) + 1 });
+      gg.rec = [];
+      gg.replay = null;
+      gg.flash = null;
+      gg.trail2 = [];
       gg.mode = m;
       gg.status = "ready";
-      gg.bot = m === "2p" ? null : newBot(1, BOT[levelOf(m)]);
+      gg.bot = m === "2p" || m === "online" ? null : newBot(1, BOT[levelOf(m)]);
+      if (m === "online") {
+        gg.st.cap = LIVE_CAP;
+        gg.teach = false;
+        setTeachOn(false);
+      }
       gg.acc = 0;
       gg.fx = [];
       gg.trail = [];
@@ -161,7 +223,13 @@ export function AirHockey({ locale }: { locale: Locale }) {
       setScore([0, 0]);
       setEnd(null);
       setBanner(null);
-      setLesson(gg.teach && m !== "2p" ? t.teach.hello : null);
+      setLesson(gg.teach && m !== "2p" && m !== "online" ? t.teach.hello : null);
+      if (m === "online") {
+        gg.status = "over";
+        setStatus("over");
+        say("idle", o.pickTitle);
+        return;
+      }
       say("idle", m === "2p" ? t.firstTo(WIN_SCORE) : pick(t.quips.start));
     },
     [t, say],
@@ -169,19 +237,95 @@ export function AirHockey({ locale }: { locale: Locale }) {
   const beginRef = useRef(begin);
   beginRef.current = begin;
 
+  /* ---------- online: a live table ---------- */
+  const table = useTable({
+    game: "airhockey",
+    locale,
+    onNoOpponent: () => {
+      beginRef.current("medium");
+      setTimeout(() => say("happy", o.hopSits), 80);
+    },
+    onEmote: (seat, id) => {
+      const mine = seat === table.view?.you;
+      setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
+      if (!mine) ahSfx.token();
+      if (emoteTimer.current) clearTimeout(emoteTimer.current);
+      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+    },
+    onLive: (d) => g.current.live?.onMsg(d as LiveOut, performance.now()),
+  });
+  const sendRef = useRef(table.send);
+  sendRef.current = table.send;
+  const online = mode === "online";
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "airhockey",
+    active: online,
+    profile,
+    setProfile,
+    setEnd: setOnlineEnd,
+    say,
+    fireworks: () => particles.current?.fireworks(),
+    narrate: false,
+  });
+  const view = round.view;
+  // a round starts at the table: a fresh live match, seen from my seat (always at the bottom)
+  useEffect(() => {
+    if (!online || !view || view.status !== "playing" || view.round === g.current.liveRound) return;
+    const gg = g.current;
+    gg.liveRound = view.round;
+    gg.live = new AhLiveClient(view.you === 1 ? 1 : 0);
+    gg.st = newGame("medium", 0);
+    gg.st.cap = LIVE_CAP;
+    gg.liveSc = "0|0";
+    gg.fx = [];
+    gg.trail = [];
+    gg.status = "playing";
+    gg.last = performance.now();
+    gg.acc = 0;
+    setStatus("playing");
+    setScore([0, 0]);
+    unlock();
+    say("happy", o.go);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, view?.round, view?.status]);
+  useEffect(() => {
+    if (online && view?.status === "over") {
+      // the last goal may have ended the match before a frame showed it: take the table's final score
+      const lc = g.current.live;
+      if (lc?.snap) {
+        const fin = lc.myScore();
+        g.current.st.score = fin;
+        setScore(fin);
+      }
+      g.current.status = "over";
+      setStatus("over");
+    }
+  }, [online, view?.status]);
+
   useEffect(() => {
     setProfile(loadProfile());
     setTouch(window.matchMedia("(pointer: coarse)").matches);
     g.current.reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    begin("easy");
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      begin("online");
+      void table.join(code.toUpperCase());
+    } else begin("easy");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     g.current.logo = logo;
   }, [logo]);
+  // Air Hockey's own music while this screen is open; the shared lake music comes back after
+  useEffect(() => {
+    setMusicTrack(airMusic);
+    return () => setMusicTrack(null);
+  }, []);
   useEffect(() => {
     g.current.landscape = landscape;
   }, [landscape]);
@@ -197,11 +341,12 @@ export function AirHockey({ locale }: { locale: Locale }) {
     gg.last = performance.now();
     gg.acc = 0;
     setStatus("playing");
-    sfx.flag();
+    ahSfx.serve();
   }, []);
 
   const pause = useCallback(() => {
     const gg = g.current;
+    if (gg.mode === "online") return;
     if (gg.status === "playing") {
       gg.status = "paused";
       gg.keys.clear();
@@ -225,7 +370,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
     let xp = 0;
     let hats: EndCard["hats"] = [];
     let leveled = false;
-    let tl = readTally(`airhockey-${m}`);
+    let tl = readTally(`airhockey-${m === "party" ? "medium" : m}`);
     if (gg.coached) {
       // a coached match is practice: XP, but no win, no tally, no leaderboard
       const p = profile ?? loadProfile();
@@ -240,7 +385,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
       hats = r.newHats;
       leveled = r.leveledUp;
     } else {
-      const r = finishVs("airhockey", m, twoP ? "won" : result, profile);
+      const r = finishVs("airhockey", m === "party" ? "medium" : m, twoP ? "won" : result, profile);
       setProfile(r.profile);
       xp = r.xp;
       hats = r.hats;
@@ -249,12 +394,12 @@ export function AirHockey({ locale }: { locale: Locale }) {
     }
     if (won || twoP) {
       setTimeout(() => {
-        sfx.win();
+        ahSfx.end(true);
         haptic([20, 40, 20, 40, 60]);
         particles.current?.fireworks();
       }, 300);
     } else {
-      sfx.boom();
+      ahSfx.end(false);
       haptic([60, 40, 120]);
     }
     if (twoP) say("happy", st.winner === 0 ? v.p1Wins : v.p2Wins);
@@ -309,7 +454,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
       switch (ev.k) {
         case "hit": {
           const pw = ev.power;
-          gg.fx.push(...hitFx(ev.x, ev.y, pw, gg.reduced));
+          gg.fx.push(...hitFx(ev.x, ev.y, pw, gg.reduced, ev.big, ev.seat));
           gg.squash.m[ev.seat] = 1;
           const d = Math.hypot(st.puck.x - ev.x, st.puck.y - ev.y) || 1;
           gg.squash.puck = {
@@ -317,20 +462,13 @@ export function AirHockey({ locale }: { locale: Locale }) {
             nx: (st.puck.x - ev.x) / d,
             ny: (st.puck.y - ev.y) / d,
           };
-          tone(180 + Math.min(pw, 1700) * 0.32, 0.07, {
-            type: "triangle",
-            vol: 0.05 + Math.min(pw, 1600) / 16000,
-          });
-          noise(0.05, {
-            from: 3000,
-            to: 600,
-            vol: 0.05 + Math.min(pw, 1600) / 20000,
-          });
+          ahSfx.hit(pw / st.cap, ev.big);
           if (ev.seat === 0 || twoP) haptic(pw > 900 ? 14 : 6);
           if (
             pw > st.cap * 0.98 &&
             ev.seat === 0 &&
             !twoP &&
+            gg.mode !== "online" &&
             !gg.teach &&
             performance.now() - gg.lastQuip > 9000 &&
             Math.random() < 0.5
@@ -341,6 +479,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
           if (
             ev.seat === 1 &&
             !twoP &&
+            gg.mode !== "online" &&
             st.last === 1 &&
             st.puck.vy > 0 &&
             !gg.teach &&
@@ -351,10 +490,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
           break;
         }
         case "wall":
-          tone(120 + Math.min(ev.power, 1600) * 0.12, 0.05, {
-            type: "square",
-            vol: 0.025,
-          });
+          ahSfx.wall(ev.power / st.cap);
           gg.squash.puck = {
             t: 0.7,
             nx: ev.x === 0 || ev.x === W ? 1 : 0,
@@ -364,32 +500,21 @@ export function AirHockey({ locale }: { locale: Locale }) {
             gg.fx.push(...hitFx(ev.x, ev.y, ev.power * 0.4, true));
           break;
         case "post":
-          tone(1400, 0.06, { type: "sine", vol: 0.05 });
+          ahSfx.post();
           break;
         case "goal": {
           const scorer = ev.seat;
-          gg.fx.push(...goalFx(ev.x, scorer === 0, gg.reduced));
+          gg.fx.push(...goalFx(ev.x, scorer === 0, gg.reduced, scorer));
+          gg.flash = { seat: scorer, t: 1 };
           setBanner({ text: t.goal, seat: scorer, key: performance.now() });
           if (!gg.reduced) {
             setShake(true);
             setTimeout(() => setShake(false), 420);
           }
           haptic(scorer === 0 || twoP ? [30, 30, 60] : [80]);
-          if (scorer === 0 || twoP) {
-            [523, 659, 784, 1047].forEach((f, k) =>
-              tone(f, 0.14, { type: "triangle", vol: 0.07, delay: k * 0.07 }),
-            );
-          } else {
-            tone(330, 0.22, { type: "sine", vol: 0.08, slide: 0.5 });
-            tone(220, 0.3, {
-              type: "sine",
-              vol: 0.07,
-              slide: 0.6,
-              delay: 0.12,
-            });
-          }
+          ahSfx.goal(scorer === 0 || twoP);
           setScore([st.score[0], st.score[1]]);
-          if (st.winner !== null) break;
+          if (st.winner !== null || gg.mode === "online") break;
           const [a, b] = st.score;
           if (twoP)
             say(
@@ -420,11 +545,33 @@ export function AirHockey({ locale }: { locale: Locale }) {
           break;
         }
         case "serve":
-          tone(660, 0.08, { type: "sine", vol: 0.04 });
+          ahSfx.serve();
+          break;
+        case "token":
+          ahSfx.token();
+          break;
+        case "fade":
+          ahSfx.fade();
+          break;
+        case "power": {
+          ahSfx.power(ev.kind);
+          gg.fx.push(...powerFx(ev.x, ev.y, ev.kind, t.powers[ev.kind], gg.reduced));
+          haptic(ev.seat === 0 || twoP ? [10, 30, 10] : 6);
+          break;
+        }
+        case "block":
+          ahSfx.block();
+          gg.fx.push(...powerFx(ev.x, ev.seat === 0 ? H - 40 : 40, "shield", t.blocked, gg.reduced));
+          haptic(20);
           break;
         case "over":
           setScore([st.score[0], st.score[1]]);
-          finishRef.current();
+          // the winning goal again, in slow motion, before the end card
+          if (gg.rec.length > 20 && !gg.reduced) {
+            gg.replay = { frames: gg.rec.slice(), i: 0 };
+            gg.status = "replay";
+            setStatus("replay");
+          } else finishRef.current();
           break;
       }
     }
@@ -525,9 +672,101 @@ export function AirHockey({ locale }: { locale: Locale }) {
       const b = botTarget(gg.bot, st);
       aim(st, 1, b.x, b.y);
     }
+    if (gg.mode === "online" && gg.live) {
+      const opp = gg.live.oppMallet();
+      if (opp) {
+        st.m[1].speed = 6000;
+        aim(st, 1, opp.x, opp.y);
+      }
+    }
   };
   const steerRef = useRef(steer);
   steerRef.current = steer;
+
+  /** One frame of a live online match: my half runs here, the other half glides from the last report. */
+  const onlineFrame = (now: number) => {
+    const gg = g.current;
+    const lc = gg.live;
+    const st = gg.st;
+    if (!lc) return;
+    lc.tick(now);
+    const snap = lc.snap;
+    const dt = Math.min(100, now - gg.last);
+    gg.last = now;
+    // the puck's own clock: a touch slower while it comes at me, a touch faster to catch up (see live.ts)
+    const coming = !lc.own && (lc.base?.vy ?? 0) > 0;
+    const rate = lc.pace(dt, coming);
+    gg.acc += dt * (lc.own ? rate : 1);
+    let n = 0;
+    while (gg.acc >= STEP_MS && n < 12) {
+      gg.acc -= STEP_MS;
+      n++;
+      steerRef.current(st);
+      if (lc.load) {
+        const b = lc.load;
+        st.puck = { x: b.x, y: b.y, vx: b.vx, vy: b.vy, spin: b.spin, power: 0 };
+        lc.load = null;
+      }
+      if (lc.own && snap?.ph === "play") {
+        const before: [number, number] = [st.score[0], st.score[1]];
+        step(st);
+        let goal = false;
+        for (const ev of st.ev) {
+          if (ev.k === "hit" && ev.seat === 0) lc.report(now, st.puck, true);
+          if (ev.k === "goal") goal = true;
+        }
+        // goals are the table's to count: show nothing here, just tell it
+        st.ev = st.ev.filter((e) => e.k !== "goal" && e.k !== "over" && e.k !== "serve");
+        if (st.ev.length) reactRef.current(st);
+        if (goal) {
+          lc.conceded();
+          st.score = before;
+          st.winner = null;
+          st.rest = 0;
+        } else if (st.puck.y < H / 2) lc.handover(now, st.puck);
+        else lc.report(now, st.puck, false);
+      } else {
+        stepMallets(st);
+        const f = lc.follow(now);
+        if (f) {
+          st.puck = { x: f.x, y: f.y, vx: f.vx, vy: f.vy, spin: f.spin, power: 0 };
+          if (f.takeover && snap?.ph === "play") lc.own = true;
+        }
+      }
+    }
+    if (n >= 12) gg.acc = 0;
+    // the other player's hits: their sound and sparks here too
+    for (const h of lc.oppHits) {
+      gg.fx.push(...hitFx(h.x, h.y, h.power, gg.reduced, h.power > LIVE_CAP * 0.86, 1));
+      ahSfx.hit(h.power / LIVE_CAP, h.power > LIVE_CAP * 0.86);
+      gg.squash.m[1] = 1;
+    }
+    lc.oppHits.length = 0;
+    lc.mallet(now, st.m[0].x, st.m[0].y);
+    for (const d of lc.out) sendRef.current({ t: "live", d });
+    lc.out.length = 0;
+    // a goal at the table: the moment, from my side
+    if (snap) {
+      const key = `${snap.sc[0]}|${snap.sc[1]}`;
+      if (key !== gg.liveSc) {
+        gg.liveSc = key;
+        const [mine, theirs] = lc.myScore();
+        const scorer: 0 | 1 = snap.last === lc.seat ? 0 : 1;
+        st.score = [mine, theirs];
+        setScore([mine, theirs]);
+        st.ev = [{ k: "goal", seat: scorer, x: st.puck.x, extra: false }];
+        reactRef.current(st);
+        st.ev = [];
+      }
+    }
+    const sp = Math.hypot(st.puck.vx, st.puck.vy);
+    if (sp > 450) {
+      gg.trail.push({ x: st.puck.x, y: st.puck.y });
+      if (gg.trail.length > 9) gg.trail.shift();
+    } else gg.trail.shift();
+  };
+  const onlineRef = useRef(onlineFrame);
+  onlineRef.current = onlineFrame;
 
   /* ---------- the loop ---------- */
   useEffect(() => {
@@ -553,7 +792,9 @@ export function AirHockey({ locale }: { locale: Locale }) {
       const fdt = Math.min(100, now - lastFrame);
       lastFrame = now;
 
-      if (gg.status === "playing") {
+      if (gg.status === "playing" && gg.mode === "online") {
+        onlineRef.current(now);
+      } else if (gg.status === "playing") {
         gg.acc +=
           Math.min(100, now - gg.last) *
           (gg.teach && gg.mode !== "2p" ? TEACH_SPEED : 1);
@@ -564,6 +805,15 @@ export function AirHockey({ locale }: { locale: Locale }) {
           n++;
           steerRef.current(st);
           step(st);
+          gg.rec.push({
+            puck: { ...st.puck },
+            extra: st.extra ? { ...st.extra } : null,
+            m: [
+              { x: st.m[0].x, y: st.m[0].y },
+              { x: st.m[1].x, y: st.m[1].y },
+            ],
+          });
+          if (gg.rec.length > REPLAY_TICKS) gg.rec.shift();
           if (st.ev.length) reactRef.current(st);
           if (gg.teach && st.tick % 6 === 0) tipRef.current();
           if (st.winner !== null) break;
@@ -572,9 +822,35 @@ export function AirHockey({ locale }: { locale: Locale }) {
         const sp = Math.hypot(st.puck.vx, st.puck.vy);
         if (sp > 450) {
           gg.trail.push({ x: st.puck.x, y: st.puck.y });
-          if (gg.trail.length > 7) gg.trail.shift();
+          if (gg.trail.length > 9) gg.trail.shift();
         } else gg.trail.shift();
+        if (st.extra && Math.hypot(st.extra.vx, st.extra.vy) > 450) {
+          gg.trail2.push({ x: st.extra.x, y: st.extra.y });
+          if (gg.trail2.length > 9) gg.trail2.shift();
+        } else gg.trail2.shift();
       } else gg.last = now;
+      // the replay: the recorded ticks, played slowly
+      let view = st;
+      if (gg.status === "replay" && gg.replay) {
+        const rp = gg.replay;
+        rp.i += (fdt / STEP_MS) * REPLAY_SPEED;
+        const f = rp.frames[Math.min(rp.frames.length - 1, Math.floor(rp.i))];
+        view = { ...st, puck: f.puck, extra: f.extra, m: [{ ...st.m[0], ...f.m[0] }, { ...st.m[1], ...f.m[1] }] };
+        gg.trail.push({ x: f.puck.x, y: f.puck.y });
+        if (gg.trail.length > 9) gg.trail.shift();
+        if (rp.i >= rp.frames.length + 30) {
+          gg.replay = null;
+          finishRef.current();
+        }
+      }
+      // busier music in party mode and on match point
+      setMusicIntensity(
+        st.score[0] === WIN_SCORE - 1 || st.score[1] === WIN_SCORE - 1 ? 1 : st.party ? 0.6 : 0,
+      );
+      if (gg.flash) {
+        gg.flash.t -= fdt / 900;
+        if (gg.flash.t <= 0) gg.flash = null;
+      }
 
       const k60 = fdt / (1000 / 60);
       gg.fx = stepFx(gg.fx, k60);
@@ -588,7 +864,10 @@ export function AirHockey({ locale }: { locale: Locale }) {
       const k =
         (gg.landscape ? cv.width / (H + 2 * M) : cv.width / (W + 2 * M)) || 1;
       drawFrame(ctx, {
-        st,
+        st: view,
+        flash: gg.flash,
+        replay: gg.status === "replay" ? t.replay : null,
+        trail2: gg.trail2,
         logo: gg.logo,
         landscape: gg.landscape,
         k,
@@ -597,7 +876,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
         trail: gg.trail,
         squash: gg.squash,
         tip: gg.teach && gg.status !== "over" ? gg.tip : null,
-        twoP: gg.mode === "2p",
+        twoP: gg.mode === "2p" || gg.mode === "online",
         reduced: gg.reduced,
       });
     };
@@ -713,6 +992,11 @@ export function AirHockey({ locale }: { locale: Locale }) {
   const onDown = (e: RPointerEvent<HTMLDivElement>) => {
     const gg = g.current;
     if (gg.status === "over") return;
+    if (gg.status === "replay") {
+      gg.replay = null;
+      finish();
+      return;
+    }
     if (gg.status === "ready" || gg.status === "paused") start();
     e.currentTarget.setPointerCapture?.(e.pointerId);
     const pt = worldOf(e);
@@ -746,19 +1030,18 @@ export function AirHockey({ locale }: { locale: Locale }) {
   // phones: a portrait table filling what's left above the tab bar; wider screens: the table turned
   // on its side (you on the left, Hops on the right)
   const avail = size.avail;
+  // full screen: the table takes all the height left below the score bar (measured), and may grow
+  // past the normal size caps; otherwise leave room for the page around it
+  const reserve = full ? fullTop + 64 : 440;
+  const capW = full ? 900 : 460;
+  const capH = full ? 2000 : 520;
   let fieldW: number;
   let fieldH: number;
   if (!landscape) {
-    fieldW = Math.max(
-      240,
-      Math.floor(Math.min(size.w || 320, 460, (avail - 440) / ASPECT)),
-    );
+    fieldW = Math.max(240, Math.floor(Math.min(size.w || 320, capW, (avail - reserve) / ASPECT)));
     fieldH = Math.round(fieldW * ASPECT);
   } else {
-    fieldH = Math.max(
-      260,
-      Math.floor(Math.min((size.w - 8) / ASPECT, 520, avail - 440)),
-    );
+    fieldH = Math.max(260, Math.floor(Math.min((size.w - 8) / ASPECT, capH, avail - reserve)));
     fieldW = Math.round(fieldH * ASPECT);
   }
 
@@ -767,10 +1050,18 @@ export function AirHockey({ locale }: { locale: Locale }) {
     { id: "easy", label: c.easy },
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
+    { id: "party", label: t.party },
     { id: "2p", label: v.twoPlayer },
+    ...onlineMode(table, embedded, "online", o.online),
   ];
+  const you = online ? (view?.you === 1 ? 1 : 0) : 0;
+  const hideField = online && table.phase !== "live";
   const showStart = (status === "ready" || status === "paused") && !end;
-  const names: [string, string] = twoP ? [t.p1, t.p2] : [t.you, t.hop];
+  const names: [string, string] = online
+    ? [t.you, round.nameOf(you === 0 ? 1 : 0) || "—"]
+    : twoP
+      ? [t.p1, t.p2]
+      : [t.you, t.hop];
 
   return (
     <GameShell
@@ -778,7 +1069,11 @@ export function AirHockey({ locale }: { locale: Locale }) {
       scene="snake-water"
       modes={modes}
       mode={mode}
-      onMode={(m) => begin(m as VsMode)}
+      onMode={(m) => {
+        if (online && m !== "online") table.leave();
+        if (m === "online") table.setProblem(null);
+        begin(m as Mode);
+      }}
       stats={
         <>
           <Stat label={t.score}>
@@ -801,13 +1096,27 @@ export function AirHockey({ locale }: { locale: Locale }) {
       onProfile={setProfile}
       stageRef={stage}
       shake={shake}
-      end={end}
-      help={
-        twoP ? (touch ? t.help2pTouch : t.help2p) : touch ? t.helpTouch : t.help
+      end={online ? onlineEnd : end}
+      overlay={
+        online && !onlineEnd ? <OnlineOverlay table={table} locale={locale} game="airhockey" /> : undefined
       }
-      lesson={teachOn && !twoP ? lesson : null}
-      teach={!twoP ? { onClick: toggleTeach, on: teachOn } : null}
+      help={
+        mode === "party"
+          ? t.helpParty
+          : twoP
+            ? touch
+              ? t.help2pTouch
+              : t.help2p
+            : touch
+              ? t.helpTouch
+              : t.help
+      }
+      lesson={teachOn && !twoP && !online ? lesson : null}
+      teach={!twoP && !online ? { onClick: toggleTeach, on: teachOn } : null}
       below={
+        online ? (
+          <OnlineBar table={table} locale={locale} colors={["#c8f03c", "#ff7aa8"]} showTurn={false} />
+        ) : (
         <div className={s.bar}>
           {!touch && <span className={s.keys}>{twoP ? t.keys2p : t.keys}</span>}
           <span className={s.firstTo}>{t.firstTo(WIN_SCORE)}</span>
@@ -821,12 +1130,14 @@ export function AirHockey({ locale }: { locale: Locale }) {
             {status === "playing" ? "❚❚" : "▶"}
           </button>
         </div>
+        )
       }
     >
       <div ref={wrap} className={s.wrap}>
         <div
           className={s.field}
-          style={{ width: fieldW, height: fieldH }}
+          style={{ width: fieldW, height: fieldH, ...(hideField ? { filter: "blur(8px)" } : {}) }}
+          aria-hidden={hideField || undefined}
           onPointerDown={onDown}
           onPointerMove={onMove}
           onPointerUp={onUp}
@@ -850,6 +1161,19 @@ export function AirHockey({ locale }: { locale: Locale }) {
               {banner.text}
             </span>
           )}
+          {status === "replay" && (
+            <button
+              type="button"
+              className={s.skipHint}
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={() => {
+                g.current.replay = null;
+                finish();
+              }}
+            >
+              {t.skip}
+            </button>
+          )}
           {showStart && (
             <button
               type="button"
@@ -871,6 +1195,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
           <span className="sr-only">{`${names[0]} ${score[0]} – ${score[1]} ${names[1]}`}</span>
         )}
       </div>
+      {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
   );

@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "El air hockey lo inventaron empleados de Brunswick Billiards entre 1969 y 1972. Cómo una mesa de aire se convirtió en un clásico recreativo con mundiales.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-08",
   answer:
     "El air hockey lo inventó un grupo de **empleados de Brunswick Billiards entre 1969 y 1972**. Los ingenieros Phil Crossman, Bob Kenrick y Brad Baldwin empezaron a trabajar en 1969 en un juego sobre una mesa de aire con muy poco rozamiento, y más tarde Bob Lemieux lo convirtió en el juego al estilo del hockey que conocemos. Brunswick lo puso a la venta para el público, fue un éxito inmediato y en pocos años llegaron los torneos organizados.",
   sections: [
@@ -32,7 +32,7 @@ const article: TranslatedArticle = {
             shot: { aim: [478, 440], speed: 1600 },
             maxWidth: 300,
           },
-          alt: "Una mesa de air hockey del lago, vacía. Una línea de puntos verde lima va desde la perla, abajo a la izquierda, hasta la banda derecha, cruza hacia la esquina de arriba a la izquierda, rebota en las bandas izquierda y de arriba y vuelve a bajar por toda la mesa.",
+          alt: "Una mesa de air hockey vacía en el estadio de neón oscuro de GameLake. Una línea de puntos verde lima va desde la perla, abajo a la izquierda, hasta la banda derecha, cruza hacia la esquina de arriba a la izquierda, rebota en las bandas izquierda y de arriba y vuelve a bajar por toda la mesa.",
           caption:
             "Un solo golpe firme, trazado con la física de GameLake: sobre un colchón de aire, el disco mantiene su velocidad de banda a banda.",
         },
@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "El [Air Hockey de GameLake](/es/juegos/air-hockey/) mantiene las reglas clásicas (gana quien llega a 7, cada uno en su mitad, saca quien recibe el gol) en una mesa de lago, con un nenúfar como mazo y una perla como disco. Puedes jugar contra Hops la tortuga en tres niveles o contra un amigo en el mismo dispositivo, o activar **Enséñame** para que Hops te muestre dónde ponerte y qué tiro hacer.",
+          text: "El [Air Hockey de GameLake](/es/juegos/air-hockey/) mantiene las reglas clásicas (gana quien llega a 7, cada uno en su mitad, saca quien recibe el gol) en una mesa de neón brillante, con mazos relucientes y un disco blanco perla. Y añade cosas que una mesa real no puede: un golpe lateral da efecto al disco para que haga una curva, los golpes más fuertes se convierten en tiros potentes que brillan, y el modo Fiesta llena la mesa de poderes. Puedes jugar contra Hops la tortuga en tres niveles, contra un amigo en el mismo dispositivo o contra alguien online en tiempo real, o activar **Enséñame** para que Hops te muestre dónde ponerte y qué tiro hacer.",
         },
       ],
     },

@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Reglas del air hockey fáciles: la mesa, los mazos y el disco, cómo cuentan los goles, quién saca, la regla de los 7 segundos, las faltas y el partido a 7.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-08",
   answer:
     "En el air hockey (o hockey de aire), dos jugadores se colocan en los extremos opuestos de una mesa y usan un mazo para meter un disco en la portería del otro. **Cada gol vale un punto y gana la partida el primero que llega a 7.** Solo puedes golpear el disco en tu mitad, saca el jugador que acaba de recibir el gol, y tocar el disco con la mano es falta.",
   sections: [
@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Cada jugador lleva un **mazo** (también llamado empujador, pala o paleta), y el disco redondo y plano que se golpea es el **disco** o puck. En la versión de GameLake la mesa es un lago cristalino, tu mazo es un nenúfar y el disco es una perla, pero se juega igual.",
+          text: "Cada jugador lleva un **mazo** (también llamado empujador, pala o paleta), y el disco redondo y plano que se golpea es el **disco** o puck. En la versión de GameLake la mesa es un estadio de neón brillante, tu mazo es el verde lima reluciente, Hops juega con el rosa y el disco es una pieza blanca perla llamada la perla, pero se juega igual.",
         },
         {
           type: "diagram",
@@ -34,7 +34,7 @@ const article: TranslatedArticle = {
             zones: [[6, 404, 488, 390]],
             maxWidth: 300,
           },
-          alt: "Una mesa de air hockey en vertical. La mitad de abajo está sombreada en verde lima: es tu mitad, con tu nenúfar delante de tu portería. El nenúfar de Hops protege la portería de arriba, y la perla está en tu lado de la línea central.",
+          alt: "Una mesa de air hockey en vertical. La mitad de abajo está sombreada en verde lima: es tu mitad, con tu mazo verde lima delante de tu portería. El mazo rosa de Hops protege la portería de arriba, y la perla está en tu lado de la línea central.",
           caption:
             "Tu mitad es la sombreada: solo puedes jugar el disco ahí. Hops defiende la portería de arriba.",
         },
@@ -129,7 +129,7 @@ const article: TranslatedArticle = {
             spots: [[226, 686]],
             maxWidth: 300,
           },
-          alt: "Hops está a punto de golpear la perla desde arriba a la izquierda. Una línea discontinua va del centro de tu portería a la perla, y tu nenúfar está sobre esa línea, un poco por delante de tu portería, dentro de un círculo verde lima.",
+          alt: "Hops está a punto de golpear la perla desde arriba a la izquierda. Una línea discontinua va del centro de tu portería a la perla, y tu mazo verde lima está sobre esa línea, un poco por delante de tu portería, dentro de un círculo verde lima.",
           caption:
             "Colócate en la línea que va del centro de tu portería al disco, un poco adelantado.",
         },
@@ -144,29 +144,42 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Un golpe de mazo funciona como un choque: el disco se lleva la velocidad del mazo. Si tocas el disco con suavidad, solo lo empujas un poco; si **lo atraviesas con el golpe**, sale volando. Pasa en una mesa de verdad y en la física de GameLake, donde el movimiento del nenúfar pasa a la perla.",
+          text: "Un golpe de mazo funciona como un choque: el disco se lleva la velocidad del mazo. Si tocas el disco con suavidad, solo lo empujas un poco; si **lo atraviesas con el golpe**, sale volando. Pasa en una mesa de verdad y en la física de GameLake, donde el movimiento del mazo pasa a la perla. Si golpeas lo bastante fuerte, es un **tiro potente**: la perla brilla en ámbar, deja una estela y su velocidad aparece en km/h.",
         },
         {
           type: "ul",
           items: [
             "**Colócate detrás del disco**, en el lado contrario a donde quieres mandarlo, y muévete a través de él hacia tu objetivo.",
             "**Golpéalo con el centro del mazo** para un tiro recto. Los golpes de refilón lo mandan en diagonal.",
+            "**Golpea con un movimiento lateral para hacer una curva.** En el juego de GameLake, ese barrido le da efecto a la perla y se curva por el camino; el efecto se va perdiendo, y una banda lo quita casi del todo.",
             "**No lo persigas al otro lado de la línea central.** Allí no puedes seguirlo de todas formas: golpea y vuelve a tu línea de defensa.",
             "**Nunca empujes el disco hacia tu propia portería.** Si está detrás de tu mazo, rodéalo primero.",
           ],
         },
         {
           type: "tip",
-          text: "¿No sabes dónde ponerte o qué tirar? Activa **Enséñame** en el juego: Hops marca el sitio para tu nenúfar y dibuja el camino de la perla para un buen tiro, con una frase que explica por qué. Los partidos con ayuda son práctica y no cuentan en tu historial.",
+          text: "¿No sabes dónde ponerte o qué tirar? Activa **Enséñame** en el juego: Hops marca el sitio para tu mazo y dibuja el camino de la perla para un buen tiro, con una frase que explica por qué. Los partidos con ayuda son práctica y no cuentan en tu historial.",
         },
       ],
     },
     {
-      heading: "Jugar dos personas en un mismo dispositivo",
+      heading: "Dos jugadores, partidas online y modo Fiesta",
       blocks: [
         {
           type: "p",
-          text: "En GameLake también puedes jugar contra un amigo en la misma pantalla. Elige **2 jugadores**: en el móvil, uno arrastra el nenúfar de abajo y el otro el de arriba; en el ordenador, el jugador 1 usa el ratón o W A S D y el jugador 2 las flechas. Las reglas son las mismas y gana el primero que llega a 7.",
+          text: "En GameLake también puedes jugar contra un amigo en la misma pantalla. Elige **2 jugadores**: en el móvil, uno arrastra el mazo de abajo y el otro el de arriba; en el ordenador, el jugador 1 usa el ratón o W A S D y el jugador 2 las flechas. Las reglas son las mismas y gana el primero que llega a 7.",
+        },
+        {
+          type: "p",
+          text: "Para jugar con alguien que no está a tu lado, elige **En línea**. Partida rápida te empareja con la próxima persona que busque, o puedes invitar a un amigo con el enlace o el código de una mesa privada. Es en tiempo real, uno contra uno, con las mismas reglas y también a 7.",
+        },
+        {
+          type: "p",
+          text: "Si te apetece algo más loco, prueba el modo **Fiesta** contra Hops. En la mesa aparecen fichas brillantes, y al pasar la perla por una consigues un poder: **Dos perlas** (una segunda perla durante 12 segundos), **Portería grande** (la portería rival se ensancha durante 10 segundos) o **Escudo** (una barrera delante de tu portería durante 10 segundos que para un tiro). Los partidos normales no tienen poderes.",
+        },
+        {
+          type: "tip",
+          text: "¿Juegas en el móvil? Pon la pantalla completa para que la mesa sea más grande. Y cuando se gana un partido, el gol de la victoria se repite a cámara lenta; toca para saltarlo.",
         },
       ],
     },
@@ -186,11 +199,15 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Se puede cruzar la línea central en el air hockey?",
-      "Tu mazo puede pasar un poco por encima, pero nunca puede cruzar la línea central del todo. En el juego de GameLake, tu nenúfar se queda en tu mitad.",
+      "Tu mazo puede pasar un poco por encima, pero nunca puede cruzar la línea central del todo. En el juego de GameLake, tu mazo se queda en tu mitad.",
     ],
     [
       "¿Es falta tocar el disco con la mano?",
       "Sí. Tocar el disco con cualquier parte del cuerpo es falta. Poner el mazo encima del disco para atraparlo también es falta.",
+    ],
+    [
+      "¿Se puede jugar al air hockey online con un amigo?",
+      "Sí. En el [Air Hockey de GameLake](/es/juegos/air-hockey/), elige En línea y luego Partida rápida para jugar con la próxima persona que busque, o invita a un amigo con el enlace de una mesa privada. Los partidos son en tiempo real y a 7 goles.",
     ],
   ],
   related: [

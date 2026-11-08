@@ -1,7 +1,7 @@
 /**
  * "Teach me": Hops looks at the table from seat 0's side and suggests one thing to do now: where to
  * stand to defend, or which shot to take (straight past him, or a bank off a rail when he's blocking
- * the middle). The page draws the spot (a faint lily pad) and the puck's path; `kind` picks the
+ * the middle). The page draws the spot (a faint mallet) and the puck's path; `kind` picks the
  * one-line reason.
  */
 import { distToSegment } from "./ai";
@@ -20,7 +20,7 @@ export type TipKind =
   "defend" | "block" | "straight" | "bank" | "around" | "reach";
 export type Tip = {
   kind: TipKind;
-  /** Where to put your lily pad (a ring on the table). */
+  /** Where to put your mallet (a ring on the table). */
   spot: { x: number; y: number };
   /** The pearl's path for a shot: from the pearl, via a rail for a bank, into the goal. */
   path: { x: number; y: number }[] | null;

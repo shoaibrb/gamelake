@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Airhockey wurde zwischen 1969 und 1972 von Mitarbeitern von Brunswick Billiards erfunden. Wie ein Lufttisch zum Arcade-Klassiker mit Weltmeistern wurde.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-08",
   answer:
     "Airhockey wurde von einer Gruppe von **Mitarbeitern von Brunswick Billiards zwischen 1969 und 1972** erfunden. Die Ingenieure Phil Crossman, Bob Kenrick und Brad Baldwin begannen 1969 mit einem Spiel auf einem reibungsarmen Lufttisch, und Bob Lemieux machte daraus später das hockeyartige Spiel, das wir kennen. Brunswick verkaufte es an die Öffentlichkeit, es wurde sofort ein Erfolg, und innerhalb weniger Jahre folgten organisierte Turniere.",
   sections: [
@@ -32,7 +32,7 @@ const article: TranslatedArticle = {
             shot: { aim: [478, 440], speed: 1600 },
             maxWidth: 300,
           },
-          alt: "Ein leerer See-Airhockeytisch. Eine limettengrüne gepunktete Linie führt von der Perle unten links hinauf zur rechten Bande, quer zur oberen linken Ecke, von der linken und oberen Bande ab und dann den ganzen Tisch wieder hinunter.",
+          alt: "Ein leerer Airhockeytisch in GameLakes dunkler Neon-Arena. Eine limettengrüne gepunktete Linie führt von der Perle unten links hinauf zur rechten Bande, quer zur oberen linken Ecke, von der linken und oberen Bande ab und dann den ganzen Tisch wieder hinunter.",
           caption:
             "Ein kräftiger Schuss, nachgezeichnet mit der Physik von GameLake: Auf einem Luftkissen behält der Puck sein Tempo von Bande zu Bande.",
         },
@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "[Airhockey auf GameLake](/de/spiele/airhockey/) behält die klassischen Regeln (wer zuerst 7 hat, gewinnt, jeder auf seiner Hälfte, Anstoß für den, der das Tor kassiert hat) auf einem See-Tisch, mit einem Seerosenblatt als Schläger und einer Perle als Puck. Du kannst auf drei Levels gegen Hops, die Schildkröte, spielen oder gegen einen Freund am selben Gerät oder mit **Zeig's mir** Hops zeigen lassen, wo du stehen und welchen Schuss du nehmen solltest.",
+          text: "[Airhockey auf GameLake](/de/spiele/airhockey/) behält die klassischen Regeln (wer zuerst 7 hat, gewinnt, jeder auf seiner Hälfte, Anstoß für den, der das Tor kassiert hat) auf einem leuchtenden Neontisch, mit glänzenden Schlägern und einem perlweißen Puck. Dazu kommt, was ein echter Tisch nicht kann: Ein seitlicher Schlag gibt dem Puck Effet, sodass er eine Kurve fliegt, die härtesten Schläge werden zu leuchtenden Powerschüssen, und der Party-Modus verteilt Extras auf dem Tisch. Du kannst auf drei Levels gegen Hops, die Schildkröte, spielen, gegen einen Freund am selben Gerät oder in Echtzeit online gegen andere, oder mit **Zeig's mir** Hops zeigen lassen, wo du stehen und welchen Schuss du nehmen solltest.",
         },
       ],
     },

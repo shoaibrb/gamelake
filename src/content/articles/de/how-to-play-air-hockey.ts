@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Airhockey-Regeln einfach erklärt: Tisch, Schläger und Puck, wann ein Tor zählt, wer anstößt, die 7-Sekunden-Regel, Fouls und der Sieg im Spiel bis 7.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-08",
   answer:
     "Beim Airhockey stehen sich zwei Spieler an den Enden eines Tischs gegenüber und schießen mit Schlägern einen Puck ins gegnerische Tor. **Jedes Tor bringt einen Punkt, und wer zuerst 7 Punkte hat, gewinnt das Spiel.** Du darfst den Puck nur auf deiner eigenen Hälfte spielen, wer gerade ein Tor kassiert hat, stößt als Nächstes an, und den Puck mit der Hand zu berühren ist ein Foul.",
   sections: [
@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Jeder Spieler hält einen **Schläger** (auch Pusher oder Mallet genannt), und die flache runde Scheibe, die du schießt, ist der **Puck**. In der Version von GameLake ist der Tisch ein spiegelglatter See, dein Schläger ein Seerosenblatt und der Puck eine Perle, aber gespielt wird genauso.",
+          text: "Jeder Spieler hält einen **Schläger** (auch Pusher oder Mallet genannt), und die flache runde Scheibe, die du schießt, ist der **Puck**. In der Version von GameLake ist der Tisch eine leuchtende Neon-Arena, dein Schläger der glänzende limettengrüne, Hops spielt den pinken, und der Puck ist eine perlweiße Scheibe namens Perle, aber gespielt wird genauso.",
         },
         {
           type: "diagram",
@@ -34,7 +34,7 @@ const article: TranslatedArticle = {
             zones: [[6, 404, 488, 390]],
             maxWidth: 300,
           },
-          alt: "Ein Airhockeytisch im Hochformat. Die untere Hälfte ist limettengrün hinterlegt: Das ist deine Hälfte, mit deinem Seerosenblatt vor deinem Tor. Hops' Seerosenblatt bewacht das Tor oben, und die Perle liegt auf deiner Seite der Mittellinie.",
+          alt: "Ein Airhockeytisch im Hochformat. Die untere Hälfte ist limettengrün hinterlegt: Das ist deine Hälfte, mit deinem limettengrünen Schläger vor deinem Tor. Hops' pinker Schläger bewacht das Tor oben, und die Perle liegt auf deiner Seite der Mittellinie.",
           caption:
             "Deine Hälfte ist die hinterlegte: Nur dort darfst du den Puck spielen. Hops verteidigt das Tor oben.",
         },
@@ -129,7 +129,7 @@ const article: TranslatedArticle = {
             spots: [[226, 686]],
             maxWidth: 300,
           },
-          alt: "Hops will die Perle gleich von oben links schießen. Eine gestrichelte Linie führt von der Mitte deines Tors zur Perle, und dein Seerosenblatt steht auf dieser Linie etwas vor deinem Tor, in einem limettengrünen Ring.",
+          alt: "Hops will die Perle gleich von oben links schießen. Eine gestrichelte Linie führt von der Mitte deines Tors zur Perle, und dein limettengrüner Schläger steht auf dieser Linie etwas vor deinem Tor, in einem limettengrünen Ring.",
           caption:
             "Stell dich auf die Linie von der Mitte deines Tors zum Puck, ein kleines Stück davor.",
         },
@@ -144,29 +144,42 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Ein Schlag mit dem Schläger wirkt wie ein Zusammenstoß: Der Puck übernimmt das Tempo des Schlägers. Berührst du den Puck nur sanft, schubst du ihn bloß an; **schlägst du durch ihn hindurch**, fliegt er davon. Das gilt am echten Tisch genauso wie in der Physik von GameLake, wo die Bewegung des Seerosenblatts zur Bewegung der Perle wird.",
+          text: "Ein Schlag mit dem Schläger wirkt wie ein Zusammenstoß: Der Puck übernimmt das Tempo des Schlägers. Berührst du den Puck nur sanft, schubst du ihn bloß an; **schlägst du durch ihn hindurch**, fliegt er davon. Das gilt am echten Tisch genauso wie in der Physik von GameLake, wo die Bewegung des Schlägers zur Bewegung der Perle wird. Triffst du hart genug, ist es ein **Powerschuss**: Die Perle leuchtet bernsteinfarben, zieht eine Spur hinter sich her, und ihr Tempo erscheint in km/h.",
         },
         {
           type: "ul",
           items: [
             "**Stell dich hinter den Puck**, auf die Seite, die von deinem Ziel wegzeigt, und beweg dich dann durch ihn hindurch auf dein Ziel zu.",
             "**Triff ihn mit der Mitte deines Schlägers** für einen geraden Schuss. Streifschläge schicken ihn schräg weg.",
+            "**Wisch beim Schlag zur Seite, um eine Kurve zu spielen.** Im Spiel auf GameLake gibt diese Bewegung der Perle Effet, und sie fliegt einen Bogen; der Effet lässt nach, und eine Bande nimmt fast alles davon weg.",
             "**Jag ihm nicht über die Mittellinie hinterher.** Dorthin kannst du ihm ohnehin nicht folgen; schießen, dann zurück auf deine Verteidigungslinie.",
             "**Schieb den Puck nie Richtung eigenes Tor.** Liegt er hinter deinem Schläger, geh erst um ihn herum.",
           ],
         },
         {
           type: "tip",
-          text: "Unsicher, wo du stehen oder wohin du schießen sollst? Schalte im Spiel **Zeig's mir** ein: Hops markiert die Stelle für dein Seerosenblatt und zeichnet den Weg der Perle für einen guten Schuss ein, mit einem Satz, der erklärt, warum. Matches mit Hilfe sind Training und zählen nicht für deine Bilanz.",
+          text: "Unsicher, wo du stehen oder wohin du schießen sollst? Schalte im Spiel **Zeig's mir** ein: Hops markiert die Stelle für deinen Schläger und zeichnet den Weg der Perle für einen guten Schuss ein, mit einem Satz, der erklärt, warum. Matches mit Hilfe sind Training und zählen nicht für deine Bilanz.",
         },
       ],
     },
     {
-      heading: "Zu zweit an einem Gerät spielen",
+      heading: "Zu zweit, online und im Party-Modus",
       blocks: [
         {
           type: "p",
-          text: "Auf GameLake kannst du auch gegen einen Freund am selben Bildschirm spielen. Wähl **2 Spieler**: Auf dem Handy zieht einer das untere Seerosenblatt und der andere das obere; am Computer nimmt Spieler 1 die Maus oder W A S D und Spieler 2 die Pfeiltasten. Es gelten dieselben Regeln, und wer zuerst 7 hat, gewinnt.",
+          text: "Auf GameLake kannst du auch gegen einen Freund am selben Bildschirm spielen. Wähl **2 Spieler**: Auf dem Handy zieht einer den unteren Schläger und der andere den oberen; am Computer nimmt Spieler 1 die Maus oder W A S D und Spieler 2 die Pfeiltasten. Es gelten dieselben Regeln, und wer zuerst 7 hat, gewinnt.",
+        },
+        {
+          type: "p",
+          text: "Um gegen jemanden zu spielen, der nicht neben dir sitzt, wähl **Online**. Schnelles Spiel bringt dich mit der nächsten Person zusammen, die sucht, oder du lädst einen Freund mit dem Link oder Code eines privaten Tisches ein. Gespielt wird in Echtzeit, eins gegen eins, mit denselben Regeln und ebenfalls bis 7.",
+        },
+        {
+          type: "p",
+          text: "Für etwas Verrückteres probier den **Party**-Modus gegen Hops. Auf dem Tisch tauchen leuchtende Marken auf, und schießt du die Perle über eine, bekommst du ein Extra: **Zwei Perlen** (12 Sekunden lang eine zweite Perle), **Riesentor** (das gegnerische Tor wird 10 Sekunden breiter) oder **Schild** (10 Sekunden lang eine Sperre vor deinem Tor, die einen Schuss abhält). Normale Spiele haben keine Extras.",
+        },
+        {
+          type: "tip",
+          text: "Spielst du auf dem Handy? Schalt auf Vollbild, dann wird der Tisch größer. Und wenn ein Spiel gewonnen ist, läuft das Siegtor noch einmal in Zeitlupe; tippen zum Überspringen.",
         },
       ],
     },
@@ -186,11 +199,15 @@ const article: TranslatedArticle = {
     ],
     [
       "Darf man beim Airhockey über die Mittellinie?",
-      "Dein Schläger darf ein wenig darüber ragen, die Mittellinie aber nie ganz überqueren. Im Spiel auf GameLake bleibt dein Seerosenblatt auf deiner Hälfte.",
+      "Dein Schläger darf ein wenig darüber ragen, die Mittellinie aber nie ganz überqueren. Im Spiel auf GameLake bleibt dein Schläger auf deiner Hälfte.",
     ],
     [
       "Ist es ein Foul, den Puck mit der Hand zu berühren?",
       "Ja. Das heißt palming, und den Puck mit irgendeinem Körperteil zu berühren ist ein Foul. Den Schläger oben auf den Puck zu setzen (topping) ist ebenfalls ein Foul.",
+    ],
+    [
+      "Kann man online mit einem Freund Airhockey spielen?",
+      "Ja. Wähl beim [Airhockey auf GameLake](/de/spiele/airhockey/) Online und dann Schnelles Spiel, um gegen die nächste Person zu spielen, die sucht, oder lad einen Freund mit dem Link eines privaten Tisches ein. Gespielt wird in Echtzeit und bis 7.",
     ],
   ],
   related: [

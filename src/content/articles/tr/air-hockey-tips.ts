@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Maç kazandıran air hockey taktikleri: doğru yerden savun, şut atmadan önce diski kontrol et, boş tarafa nişan al ve kaleciyi bant vuruşuyla geç.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-08",
   answer:
     "Air hockey'de kazanmak için **önce savun**: raketini diskle kalenin ortası arasındaki çizgide, kaleden biraz önde tut. Sonra **şut atmadan önce diski kontrol et** ve rakibinin kapatmadığı tarafa nişan al; ortayı kapatıyorsa **diski yan banttan sektir**. Şutunu at, sonra hemen savunma noktana dön.",
   sections: [
@@ -32,7 +32,7 @@ const article: TranslatedArticle = {
             window: [160, 800],
             maxWidth: 320,
           },
-          alt: "Hops sağdan şut atmak üzere. Kalenin ortasından inciye kesikli bir çizgi uzanıyor ve nilüferin bu çizginin üstünde, kalenin biraz önünde bekliyor.",
+          alt: "Hops sağdan şut atmak üzere. Kalenin ortasından inciye kesikli bir çizgi uzanıyor ve açık yeşil raketin bu çizginin üstünde, kalenin biraz önünde bekliyor.",
           caption:
             "Disk hareket ettikçe kay, böylece onunla kalenin ortası arasındaki çizgide kal.",
         },
@@ -106,7 +106,7 @@ const article: TranslatedArticle = {
             window: [-30, 700],
             maxWidth: 420,
           },
-          alt: "Hops kalesinin ortasını kapatıyor. Krem rengi kesikli bir çizgi inciden sağ bandın ötesine çizilmiş bir kale kopyasına uzanıyor. İncinin açık yeşil noktalı yolu masanın yarısında sağ banda çarpıyor ve nilüferinin yanından geçerek Hops'un gerçek kalesine giriyor.",
+          alt: "Hops kalesinin ortasını kapatıyor. Krem rengi kesikli bir çizgi inciden sağ bandın ötesine çizilmiş bir kale kopyasına uzanıyor. İncinin açık yeşil noktalı yolu masanın yarısında sağ banda çarpıyor ve pembe raketinin yanından geçerek Hops'un gerçek kalesine giriyor.",
           caption:
             "Bandın ötesindeki ayna kaleye nişan al: sekiş diski gerçek kaleye götürür (oyunun fiziğiyle çizildi).",
         },
@@ -117,7 +117,46 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "5. Fazla öne çıkma",
+      heading: "5. Falsoyla diske kavis ver",
+      blocks: [
+        {
+          type: "p",
+          text: "Gerçek bir masada falsolu bir disk pek kavis çizmez, ama [GameLake'in Air Hockey oyununda](/tr/oyunlar/air-hockey/) falso bir silahtır. **Vururken raketi yana doğru kaydır**; bu süpürme hareketi inciyi döndürür ve inci yolda kavis çizer. Rakibin raketine doğru çıkan bir şut onun etrafından dolaşıp kaleye girebilir.",
+        },
+        {
+          type: "ul",
+          items: [
+            "**Daha yakından vur.** Falso inci ilerledikçe azalır, bu yüzden kavis vuruştan hemen sonra en güçlüdür.",
+            "**Bantlar falsoyu alır.** Bant vuruşu düz seker; banttan sonra kavisini korumaz.",
+            "**Sadece ileri değil, yana süpür.** Vuruş anında raketin ne kadar yana giderse o kadar çok falso verirsin.",
+            "**Karıştır.** İki düz şut görmüş bir kaleci, üçüncüsü kavis çizdiğinde yanlış tarafa yatar.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "6. Güçlü şutları boş bir köşe için sakla",
+      blocks: [
+        {
+          type: "p",
+          text: "İnciye çok sert vurursan **güçlü şut** olur: kehribar rengi parlar, arkasında iz bırakır ve hızı km/sa olarak görünür; sağ banttaki gösterge de vuruşunun gücünü gösterir. Güçlü şutları durdurmak çok zordur ama bir tuzağı var: biri rakibin raketine çarparsa sana aynı hızla geri gelir.",
+        },
+        {
+          type: "ul",
+          items: [
+            "**Yol açıkken sert vur**, rakibin kapatmadığı köşeye.",
+            "**Rakip önündeyse kontrollü vur.** Daha yumuşak bir bant vuruşu ya da kavis, raketine çarpan bir füzeden iyidir.",
+            "**Sert bir vuruştan sonra geri dön.** Şut ne kadar hızlıysa, sekip gelen inci de kalene o kadar çabuk ulaşır.",
+          ],
+        },
+        {
+          type: "tip",
+          text: "Ne kadar sert vurman gerektiğini öğrenmek için vururken sağ banttaki hız göstergesine bak: neredeyse dolduğunda inci güçlü şut olarak parlar.",
+        },
+      ],
+    },
+    {
+      heading: "7. Fazla öne çıkma",
       blocks: [
         {
           type: "p",
@@ -130,7 +169,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "6. Hops'a karşı çalış",
+      heading: "8. Hops'a karşı çalış",
       blocks: [
         {
           type: "p",
@@ -163,6 +202,10 @@ const article: TranslatedArticle = {
           type: "p",
           text: "**Öğret**'i aç; oynarken Hops nerede duracağını ve hangi şutu atacağını, düz mü banttan mı, inci için noktalı bir çizgi ve nedenini anlatan bir cümleyle gösterir. O öğretirken oyun biraz yavaşlar; yardımlı maçlar antrenmandır, bu yüzden kayıtlarına sayılmaz.",
         },
+        {
+          type: "p",
+          text: "Farklı bir sınav istediğinde, masadaki güç jetonlarının sana ikinci bir inci, nişan alacağın daha geniş bir kale ya da kendi kalen için bir kalkan verdiği **Parti** modunu dene ya da başka biriyle gerçek zamanlı oynamak için **Çevrimiçi**'yi seç.",
+        },
       ],
     },
   ],
@@ -186,6 +229,14 @@ const article: TranslatedArticle = {
     [
       "Neden hep kendi kaleme gol atıyorum?",
       "Genellikle disk raketinin arkasına geçtiği ve sen onu önden ittiğin için. Disk seninle kalen arasındayken vurmadan önce etrafından dolaş.",
+    ],
+    [
+      "Air hockey'de diske nasıl kavis verilir?",
+      "Vururken raketini yana doğru hareket ettir. GameLake'in oyununda bu, inciye falso verir ve inci yolda kavis çizer. Falso mesafeyle azalır, banda çarpınca da neredeyse tamamen gider; bu yüzden kavisli şutlar yakından en iyi sonucu verir.",
+    ],
+    [
+      "Güçlü şut nedir?",
+      "En yüksek hıza yakın bir vuruş. İnci kehribar rengi parlar, arkasında iz bırakır ve hızını km/sa olarak gösterir. Durdurması çok zordur ama bir rakete çarparsa aynı hızla geri seker, o yüzden boş bir köşe için sakla.",
     ],
   ],
   related: [

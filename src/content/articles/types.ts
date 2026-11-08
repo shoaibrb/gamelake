@@ -663,11 +663,11 @@ export type MancalaDiagram = {
 /**
  * Air Hockey table in the game's own units (500 wide, 800 long; your goal at the bottom, Hops' at the
  * top). A `shot` is traced with the game's engine from `puck` towards `aim`, bouncing off the rails
- * (and off Hops' lily pad if `hop` is drawn), with a lime dot at each bounce.
+ * (and off Hops' mallet if `hop` is drawn), with a lime dot at each bounce.
  */
 export type AirHockeyDiagram = {
   kind: "airhockey";
-  /** Your lily pad, Hops' lily pad and the pearl. */
+  /** Your mallet (lime), Hops' mallet (pink) and the pearl. */
   you?: [number, number];
   hop?: [number, number];
   puck?: [number, number];

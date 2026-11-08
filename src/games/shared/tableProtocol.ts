@@ -101,6 +101,7 @@ export const TABLE_GAMES = {
   whackamole: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 61 },
   dinorun: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
   pingpong: { kind: "live", seats: { min: 2, max: 2 } },
+  airhockey: { kind: "live", seats: { min: 2, max: 2 } },
   mancala: { kind: "turn", seats: { min: 2, max: 2 } },
   // 2–4 people; bots play the hands nobody sits at
   hearts: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },

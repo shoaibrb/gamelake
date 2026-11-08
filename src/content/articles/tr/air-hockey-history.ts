@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Air hockey 1969-1972 arasında Brunswick Billiards çalışanları tarafından icat edildi. Bir hava masası, dünya şampiyonaları olan bir klasiğe nasıl dönüştü?",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-08",
   answer:
     "Air hockey (hava hokeyi), **1969-1972 yılları arasında bir grup Brunswick Billiards çalışanı** tarafından icat edildi. Mühendisler Phil Crossman, Bob Kenrick ve Brad Baldwin 1969'da sürtünmesi çok düşük bir hava masasında oynanan bir oyun üzerinde çalışmaya başladı; Bob Lemieux da sonradan onu bugün bildiğimiz hokey tarzı oyuna dönüştürdü. Brunswick oyunu halka sattı, oyun anında tuttu ve birkaç yıl içinde düzenli turnuvalar başladı.",
   sections: [
@@ -32,7 +32,7 @@ const article: TranslatedArticle = {
             shot: { aim: [478, 440], speed: 1600 },
             maxWidth: 300,
           },
-          alt: "Boş bir göl air hockey masası. Açık yeşil noktalı bir çizgi sol alttaki inciden sağ banda çıkıyor, sol üst köşeye geçiyor, sol ve üst bantlardan sekiyor, sonra masanın sonuna kadar geri iniyor.",
+          alt: "GameLake'in karanlık neon arenasında boş bir air hockey masası. Açık yeşil noktalı bir çizgi sol alttaki inciden sağ banda çıkıyor, sol üst köşeye geçiyor, sol ve üst bantlardan sekiyor, sonra masanın sonuna kadar geri iniyor.",
           caption:
             "GameLake'in fiziğiyle çizilen tek bir sert vuruş: hava yastığında disk banttan banda hızını korur.",
         },
@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "[GameLake'in Air Hockey oyunu](/tr/oyunlar/air-hockey/) klasik kuralları (7'ye ilk ulaşan kazanır, kendi yarın, golü yiyene servis) nilüfer yaprağı raketli ve inci diskli bir göl masasında korur. Kaplumbağa Hops'a karşı üç seviyede ya da aynı cihazda bir arkadaşına karşı oynayabilir ya da Hops'un sana nerede duracağını ve hangi şutu atacağını göstermesi için **Öğret**'i açabilirsin.",
+          text: "[GameLake'in Air Hockey oyunu](/tr/oyunlar/air-hockey/) klasik kuralları (7'ye ilk ulaşan kazanır, kendi yarın, golü yiyene servis) parlak raketler ve inci beyazı bir diskle ışıl ışıl neon bir masada korur. Gerçek bir masanın yapamadıklarını da ekler: yana doğru bir vuruş diske falso verip kavis çizdirir, en sert vuruşlar parlayan güçlü şutlara dönüşür, Parti modu da masaya güçler serper. Kaplumbağa Hops'a karşı üç seviyede, aynı cihazda bir arkadaşına karşı ya da gerçek zamanlı online biriyle oynayabilir ya da Hops'un sana nerede duracağını ve hangi şutu atacağını göstermesi için **Öğret**'i açabilirsin.",
         },
       ],
     },

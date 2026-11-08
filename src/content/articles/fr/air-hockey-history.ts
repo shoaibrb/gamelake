@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Le air hockey a été inventé par des employés de Brunswick Billiards entre 1969 et 1972. Comment une table à air est devenue un classique d'arcade.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-08",
   answer:
     "Le air hockey a été inventé par un groupe d'**employés de Brunswick Billiards entre 1969 et 1972**. Les ingénieurs Phil Crossman, Bob Kenrick et Brad Baldwin commencent en 1969 à travailler sur un jeu joué sur une table à air presque sans frottement, puis Bob Lemieux en fait le jeu de hockey que l'on connaît. Brunswick le vend au grand public, le succès est immédiat, et des tournois organisés suivent en quelques années.",
   sections: [
@@ -32,7 +32,7 @@ const article: TranslatedArticle = {
             shot: { aim: [478, 440], speed: 1600 },
             maxWidth: 300,
           },
-          alt: "Une table de air hockey du lac, vide. Une ligne vert citron en pointillés part de la perle en bas à gauche, monte jusqu'à la bande de droite, traverse vers le coin en haut à gauche, rebondit sur les bandes de gauche et du haut, puis redescend toute la table.",
+          alt: "Une table de air hockey vide dans l'arène néon sombre de GameLake. Une ligne vert citron en pointillés part de la perle en bas à gauche, monte jusqu'à la bande de droite, traverse vers le coin en haut à gauche, rebondit sur les bandes de gauche et du haut, puis redescend toute la table.",
           caption:
             "Un seul coup ferme, tracé avec la physique de GameLake : sur un coussin d'air, le palet garde sa vitesse de bande en bande.",
         },
@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Le [Air Hockey de GameLake](/fr/jeux/air-hockey/) garde les règles classiques (le premier à 7, chacun sa moitié, le service pour celui qui a encaissé) sur une table de lac, avec un nénuphar pour maillet et une perle pour palet. Vous pouvez affronter Hops la tortue sur trois niveaux ou un ami sur le même appareil, ou activer **Apprends-moi** pour que Hops vous montre où vous placer et quel tir jouer.",
+          text: "Le [Air Hockey de GameLake](/fr/jeux/air-hockey/) garde les règles classiques (le premier à 7, chacun sa moitié, le service pour celui qui a encaissé) sur une table néon lumineuse, avec des maillets brillants et un palet blanc nacré. Il ajoute ce qu'une vraie table ne peut pas faire : une frappe de côté donne de l'effet au palet pour qu'il fasse une courbe, les frappes les plus fortes deviennent des tirs puissants qui brillent, et le mode Fête parsème la table de bonus. Vous pouvez affronter Hops la tortue sur trois niveaux, un ami sur le même appareil ou quelqu'un en ligne en temps réel, ou activer **Apprends-moi** pour que Hops vous montre où vous placer et quel tir jouer.",
         },
       ],
     },

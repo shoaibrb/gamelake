@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Trucos de air hockey para ganar: defiende desde el buen sitio, controla el disco antes de tirar, apunta al lado libre y usa carambolas contra el portero.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-08",
   answer:
     "Para ganar al air hockey, **primero defiende**: mantén el mazo en la línea entre el disco y el centro de tu portería, un poco adelantado. Después **controla el disco antes de tirar** y apunta al lado de la portería que tu rival no cubre, o **haz una carambola en una banda** cuando te tape el centro. Tira y vuelve enseguida a tu sitio de defensa.",
   sections: [
@@ -32,7 +32,7 @@ const article: TranslatedArticle = {
             window: [160, 800],
             maxWidth: 320,
           },
-          alt: "Hops está a punto de tirar desde la derecha. Una línea discontinua va del centro de tu portería a la perla, y tu nenúfar espera sobre esa línea, un poco por delante de tu portería.",
+          alt: "Hops está a punto de tirar desde la derecha. Una línea discontinua va del centro de tu portería a la perla, y tu mazo verde lima espera sobre esa línea, un poco por delante de tu portería.",
           caption:
             "Cuando el disco se mueve, deslízate para seguir en la línea entre él y el centro de tu portería.",
         },
@@ -106,7 +106,7 @@ const article: TranslatedArticle = {
             window: [-30, 700],
             maxWidth: 420,
           },
-          alt: "Hops tapa el centro de su portería. Una línea discontinua de color crema va de la perla a una copia de la portería dibujada más allá de la banda derecha. El camino de puntos verde lima de la perla choca con la banda derecha a media mesa y rebota hacia la portería real de Hops, pasando junto a su nenúfar.",
+          alt: "Hops tapa el centro de su portería. Una línea discontinua de color crema va de la perla a una copia de la portería dibujada más allá de la banda derecha. El camino de puntos verde lima de la perla choca con la banda derecha a media mesa y rebota hacia la portería real de Hops, pasando junto a su mazo rosa.",
           caption:
             "Apunta a la imagen reflejada de la portería al otro lado de la banda: el rebote lleva el disco a la portería real (trazado con la física del juego).",
         },
@@ -117,7 +117,46 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "5. No te lances demasiado",
+      heading: "5. Curva el disco con efecto",
+      blocks: [
+        {
+          type: "p",
+          text: "En una mesa real, un disco con efecto apenas se curva, pero en el [Air Hockey de GameLake](/es/juegos/air-hockey/) el efecto es un arma. **Golpea con un movimiento lateral** y ese barrido hace girar la perla, que se curva por el camino. Un tiro que sale hacia el mazo del rival puede rodearlo y entrar en la portería.",
+        },
+        {
+          type: "ul",
+          items: [
+            "**Tira desde más cerca.** El efecto se va perdiendo mientras la perla avanza, así que la curva es más fuerte justo después del golpe.",
+            "**Las bandas quitan el efecto.** Una carambola rebota recta; después de la banda ya no conserva la curva.",
+            "**Barre de lado, no solo hacia delante.** Cuanto más lateral es el movimiento del mazo en el momento del golpe, más efecto consigues.",
+            "**Mézclalo.** Un portero que ha visto dos tiros rectos se inclina hacia el lado equivocado cuando el tercero hace una curva.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "6. Guarda los tiros potentes para una esquina libre",
+      blocks: [
+        {
+          type: "p",
+          text: "Si golpeas la perla muy fuerte, se convierte en un **tiro potente**: brilla en ámbar, deja una estela y su velocidad aparece en km/h, mientras el medidor de la banda derecha muestra la fuerza del golpe. Los tiros potentes son muy difíciles de parar, pero tienen trampa: si uno choca con el mazo del rival, vuelve hacia ti igual de rápido.",
+        },
+        {
+          type: "ul",
+          items: [
+            "**Tira fuerte cuando el camino esté libre**, al lado de la portería que tu rival no cubre.",
+            "**Tira con control cuando esté en medio.** Una carambola o una curva más suave es mejor que un cañonazo contra su mazo.",
+            "**Vuelve atrás después de un golpe fuerte.** Cuanto más rápido es el tiro, antes llega cualquier rebote a tu portería.",
+          ],
+        },
+        {
+          type: "tip",
+          text: "Para aprender cuánta fuerza hace falta, mira el medidor de velocidad de la banda derecha al golpear: cuando casi se llena, la perla se ilumina como tiro potente.",
+        },
+      ],
+    },
+    {
+      heading: "7. No te lances demasiado",
       blocks: [
         {
           type: "p",
@@ -130,7 +169,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "6. Practica contra Hops",
+      heading: "8. Practica contra Hops",
       blocks: [
         {
           type: "p",
@@ -163,6 +202,10 @@ const article: TranslatedArticle = {
           type: "p",
           text: "Activa **Enséñame** y Hops te muestra, mientras juegas, dónde ponerte y qué tiro hacer, recto o por banda, con una línea de puntos para la perla y una frase que explica por qué. El juego va un poco más lento mientras te enseña, y los partidos con ayuda son práctica, así que no cuentan en tu historial.",
         },
+        {
+          type: "p",
+          text: "Cuando quieras otro reto, prueba el modo **Fiesta**, donde las fichas de poderes de la mesa te dan una segunda perla, una portería más grande a la que apuntar o un escudo para la tuya, o elige **En línea** para jugar contra otra persona en tiempo real.",
+        },
       ],
     },
   ],
@@ -186,6 +229,14 @@ const article: TranslatedArticle = {
     [
       "¿Por qué me meto tantos goles en propia puerta?",
       "Normalmente porque el disco se te quedó detrás del mazo y lo empujaste desde delante. Cuando el disco esté entre tú y tu portería, rodéalo antes de golpearlo.",
+    ],
+    [
+      "¿Cómo se hace una curva con el disco en el air hockey?",
+      "Mueve el mazo hacia un lado mientras golpeas. En el juego de GameLake eso le da efecto a la perla y se curva por el camino. El efecto se pierde con la distancia y una banda lo quita casi del todo, así que las curvas funcionan mejor desde cerca.",
+    ],
+    [
+      "¿Qué es un tiro potente?",
+      "Un golpe cerca de la velocidad máxima. La perla brilla en ámbar, deja una estela y muestra su velocidad en km/h. Es muy difícil de parar, pero rebota igual de rápido si choca con un mazo, así que guárdalo para una esquina libre.",
     ],
   ],
   related: [

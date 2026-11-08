@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Des astuces de air hockey qui font gagner : défendez au bon endroit, contrôlez le palet avant de tirer, visez le côté ouvert et jouez les bandes.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-08",
   answer:
     "Pour gagner au air hockey, **défendez d'abord** : gardez votre maillet sur la ligne entre le palet et le milieu de votre but, un peu en avant. Ensuite, **contrôlez le palet avant de tirer**, et visez le côté du but que l'adversaire ne couvre pas, ou **jouez la bande** quand il bloque le milieu. Tirez, puis revenez tout de suite à votre place de défense.",
   sections: [
@@ -32,7 +32,7 @@ const article: TranslatedArticle = {
             window: [160, 800],
             maxWidth: 320,
           },
-          alt: "Hops va tirer depuis la droite. Des pointillés vont du milieu de votre but jusqu'à la perle, et votre nénuphar attend sur cette ligne, un peu devant votre but.",
+          alt: "Hops va tirer depuis la droite. Des pointillés vont du milieu de votre but jusqu'à la perle, et votre maillet vert citron attend sur cette ligne, un peu devant votre but.",
           caption:
             "Quand le palet bouge, glissez pour rester sur la ligne entre lui et le milieu de votre but.",
         },
@@ -106,7 +106,7 @@ const article: TranslatedArticle = {
             window: [-30, 700],
             maxWidth: 420,
           },
-          alt: "Hops bloque le milieu de son but. Une ligne crème en pointillés va de la perle jusqu'à une copie du but dessinée au-delà de la bande de droite. Le trajet vert citron de la perle touche la bande de droite à mi-table et rebondit dans le vrai but de Hops, à côté de son nénuphar.",
+          alt: "Hops bloque le milieu de son but. Une ligne crème en pointillés va de la perle jusqu'à une copie du but dessinée au-delà de la bande de droite. Le trajet vert citron de la perle touche la bande de droite à mi-table et rebondit dans le vrai but de Hops, à côté de son maillet rose.",
           caption:
             "Visez le reflet du but derrière la bande : le rebond envoie le palet dans le vrai but (tracé avec la physique du jeu).",
         },
@@ -117,7 +117,46 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "5. Ne vous découvrez pas",
+      heading: "5. Courbez le palet avec de l'effet",
+      blocks: [
+        {
+          type: "p",
+          text: "Sur une vraie table, un palet qui tourne dévie à peine, mais dans le [Air Hockey de GameLake](/fr/jeux/air-hockey/), l'effet est une arme. **Frappez avec un geste de côté** : ce balayage fait tourner la perle, qui se courbe en chemin. Un tir qui part vers le maillet adverse peut le contourner et entrer dans le but.",
+        },
+        {
+          type: "ul",
+          items: [
+            "**Tirez de plus près.** L'effet s'atténue pendant que la perle avance, donc la courbe est la plus forte juste après la frappe.",
+            "**Les bandes enlèvent l'effet.** Un tir en bande rebondit droit ; après la bande, il ne garde pas sa courbe.",
+            "**Balayez de côté, pas seulement vers l'avant.** Plus votre maillet va de côté au moment de la frappe, plus vous donnez d'effet.",
+            "**Variez.** Un gardien qui a vu deux tirs droits penche du mauvais côté quand le troisième se courbe.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "6. Gardez les tirs puissants pour un coin libre",
+      blocks: [
+        {
+          type: "p",
+          text: "Frappez la perle très fort et elle devient un **tir puissant** : elle brille d'une lueur ambrée, laisse une traînée et sa vitesse s'affiche en km/h, tandis que la jauge de la bande de droite montre la force de la frappe. Les tirs puissants sont très difficiles à arrêter, mais il y a un piège : si l'un d'eux touche le maillet adverse, il revient vers vous tout aussi vite.",
+        },
+        {
+          type: "ul",
+          items: [
+            "**Tirez fort quand le chemin est libre**, du côté du but que l'adversaire ne couvre pas.",
+            "**Tirez avec contrôle quand il est sur le chemin.** Une bande ou une courbe plus douce vaut mieux qu'une fusée dans son maillet.",
+            "**Revenez après une grosse frappe.** Plus le tir est rapide, plus un rebond arrive vite dans votre but.",
+          ],
+        },
+        {
+          type: "tip",
+          text: "Pour savoir quelle force il faut, regardez la jauge de vitesse sur la bande de droite quand vous frappez : quand elle est presque pleine, la perle s'allume en tir puissant.",
+        },
+      ],
+    },
+    {
+      heading: "7. Ne vous découvrez pas",
       blocks: [
         {
           type: "p",
@@ -130,7 +169,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "6. Entraînez-vous contre Hops",
+      heading: "8. Entraînez-vous contre Hops",
       blocks: [
         {
           type: "p",
@@ -163,6 +202,10 @@ const article: TranslatedArticle = {
           type: "p",
           text: "Activez **Apprends-moi** et Hops vous montre, pendant que vous jouez, où vous placer et quel tir jouer, droit ou en bande, avec des pointillés pour la perle et une phrase pour expliquer pourquoi. Le jeu ralentit un peu pendant qu'il vous guide, et les matchs guidés sont de l'entraînement : ils ne comptent pas dans votre bilan.",
         },
+        {
+          type: "p",
+          text: "Pour changer de défi, essayez le mode **Fête**, où les jetons bonus sur la table vous donnent une deuxième perle, un but plus large à viser ou un bouclier pour le vôtre, ou choisissez **En ligne** pour affronter une autre personne en temps réel.",
+        },
       ],
     },
   ],
@@ -186,6 +229,14 @@ const article: TranslatedArticle = {
     [
       "Pourquoi est-ce que je marque contre mon camp ?",
       "En général parce que le palet est passé derrière votre maillet et que vous l'avez poussé par devant. Quand le palet est entre vous et votre but, contournez-le avant de frapper.",
+    ],
+    [
+      "Comment faire une courbe avec le palet au air hockey ?",
+      "Déplacez votre maillet sur le côté au moment de frapper. Dans le jeu de GameLake, cela donne de l'effet à la perle, qui se courbe en chemin. L'effet diminue avec la distance et une bande en enlève presque tout : les tirs courbés marchent mieux de près.",
+    ],
+    [
+      "Qu'est-ce qu'un tir puissant ?",
+      "Une frappe proche de la vitesse maximale. La perle brille d'une lueur ambrée, laisse une traînée et affiche sa vitesse en km/h. Elle est très dure à arrêter, mais rebondit tout aussi vite si elle touche un maillet : gardez-la pour un coin libre.",
     ],
   ],
   related: [

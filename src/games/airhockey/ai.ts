@@ -1,5 +1,5 @@
 /**
- * Hops' air hockey: where his lily pad goes each tick.
+ * Hops' air hockey: where his mallet goes each tick.
  *
  * He reads the puck a little late (his reaction time), predicts its path off the rails, and either
  * guards the line between the puck and his goal, meets a puck that's coming at him, or lines up
@@ -15,6 +15,7 @@ import {
   PUCK_R,
   W,
   predict,
+  focusPuck,
   speedOf,
   type Level,
   type Puck,
@@ -131,14 +132,14 @@ export function botTarget(bot: Bot, st: State): { x: number; y: number } {
   const seat = bot.seat;
   const me = st.m[seat];
   me.speed = bot.p.speed;
-  bot.seen.push({ ...st.puck });
+  bot.seen.push({ ...focusPuck(st, seat) });
   const lag = Math.max(1, Math.round(bot.p.react * 120));
   if (bot.seen.length > lag + 1) bot.seen.splice(0, bot.seen.length - lag - 1);
   const raw = bot.seen[0];
   // what he sees is old: carry it forward by the lag he knows he has (better players read ahead better)
   const ahead = lag / 120;
   const seenP = predict(raw, Math.min(ahead, 0.3)).at(-1) ?? raw;
-  const p: Puck = { ...seenP };
+  const p: Puck = { spin: raw.spin, power: 0, ...seenP };
 
   // y measured from Hops' own goal line, so the logic is the same for either seat
   const fromGoal = (y: number) => (seat === 1 ? y : H - y);

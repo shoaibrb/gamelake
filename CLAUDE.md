@@ -6,7 +6,7 @@ Italian: informal "tu", ASCII slugs, glossary in `scripts/italian/glossary.json`
 Site operator (legal pages): Escenders (escenders.com). Contact: hello@gamelake.com.
 
 ## Online tables
-Online play (25 games: turn games, races, score races, real-time Ping Pong) runs on the `gamelake-tables` Worker in
+Online play (26 games: turn games, races, score races, real-time Ping Pong and Air Hockey) runs on the `gamelake-tables` Worker in
 `tables/` (Durable Objects, bound to Pages as TABLE and LOBBY; site side in `functions/rt/`). The same Worker's cron
 (every 15 min, `tables/wrangler.toml`) sends the daily-puzzle push reminders (`server/push.ts` → `sendDueReminders`; there is no GitHub job any more; the last run is in D1 `settings` key `push_last`). A failed send never uses up the day (`fails` column), the page re-registers its subscription on every visit (`syncPush`) and the service worker handles `pushsubscriptionchange`. Shared messages: `src/games/shared/tableProtocol.ts`;
 client hook `useTable`, UI `Online.tsx`, strings `onlineStrings.ts`. See `tables/README.md` to add a game.
@@ -65,7 +65,20 @@ rates with real incoming balls before and after any table change (target: each l
 Shared effects and the ambient lake music live in `src/games/shared/sfx.ts` (synthesized, no files). A game can
 have its own music: `setMusicTrack(track)` on mount and `setMusicTrack(null)` on unmount, `setMusicIntensity(0–1)`
 for busier moments, and `sfxOut()` for its own effects (respects mute). Pinball does this in `src/games/pinball/audio.ts`;
-every other game still uses the lake music and the shared effects. Only give a game its own sound when asked.
+Air Hockey does the same in `src/games/airhockey/audio.ts` (arena loop + its own effects); the synth helpers `osc`/`hiss`/`noiseBuffer`
+are shared in `src/games/shared/synth.ts`. Every other game still uses the lake music and the shared effects. Only give a game its own sound when asked.
+
+## Full screen
+The shell's full screen adds `gl-full` to `<html>`. A game that sizes its own board should watch that class (MutationObserver +
+the `gl-relayout` event) and grow the board to the space left (Air Hockey: reserve = top offset + 64 px, larger size caps), so
+full screen on a phone actually makes the table bigger.
+
+## Air Hockey online
+Real-time (`src/games/airhockey/live.ts`, plugin `tables/src/plugins/airhockey.ts`): each player's browser runs the puck while it is
+on their half and reports it; the other screen glides it from the last report (`predict`, spin-aware). The table only accepts a report
+from the half the puck is on, hits near that player's mallet history and glides that match the physics; a goal counts on the
+defender's `goal` message or after `GRACE_MS` of the table's own glide going in. Test protocol changes with a two-client latency
+simulation (bots, 1–200 ms) before shipping.
 
 ## Page weight
 Keep pages light: client code must never import `SiteShell`/guides/articles just for a small piece (`LogoMark` lives in its own
