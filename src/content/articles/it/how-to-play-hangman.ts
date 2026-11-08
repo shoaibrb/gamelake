@@ -88,8 +88,8 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Frasi:** indovina un modo di dire invece di una parola, mostrando gli spazi. Guarda [parole e frasi per Impiccato](/guides/good-hangman-words/).",
-            "**Modalità difficile:** parole corte con lettere rare. Prova le [parole difficili per Impiccato](/guides/hard-hangman-words/).",
+            "**Frasi:** indovina un modo di dire invece di una parola, mostrando gli spazi. Guarda [parole e frasi per Impiccato](/it/guide/parole-per-impiccato/).",
+            "**Modalità difficile:** parole corte con lettere rare. Prova le [parole difficili per Impiccato](/it/guide/parole-difficili-impiccato/).",
             "**A squadre:** due squadre si alternano a indovinare; ognuna ha i suoi errori.",
             "**Parola del giorno:** su GameLake c'è una parola uguale per tutti, ogni giorno.",
           ],

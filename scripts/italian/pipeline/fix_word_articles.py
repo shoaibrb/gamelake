@@ -52,8 +52,22 @@ def trace(rows, a, b):
     return "".join(rows[r1 + dr * i][c1 + dc * i] for i in range(n))
 
 
+BAD = re.compile(r"\.\.\. ?no\b|\? No,|meglio sotto|in realtà la|ricontroll|controlla il conteggio|aspetta,|= [A-Z]+\? |\.\.\. meglio|\.\.\. in realtà|-style", re.I)
+
+
+def strings(o, out):
+    if isinstance(o, str): out.append(o)
+    elif isinstance(o, dict):
+        for v in o.values(): strings(v, out)
+    elif isinstance(o, list):
+        for v in o: strings(v, out)
+    return out
+
+
 def check(art, W):
     errs = []
+    for t in strings(art, []):
+        if BAD.search(t): errs.append("stray self-correction / unfinished reasoning in text, rewrite cleanly: " + t[:160])
     for d in diagrams(art, []):
         k = d["kind"]
         if k == "wordguess":

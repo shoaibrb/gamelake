@@ -1,5 +1,6 @@
 import type { TranslatedArticle } from "../types";
 import t_36_questions_to_fall_in_love from "./36-questions-to-fall-in-love";
+import t_5_letter_word_game_strategy from "./5-letter-word-game-strategy";
 import t_air_hockey_history from "./air-hockey-history";
 import t_air_hockey_tips from "./air-hockey-tips";
 import t_anniversary_questions_for_couples from "./anniversary-questions-for-couples";
@@ -8,6 +9,7 @@ import t_backgammon_strategy from "./backgammon-strategy";
 import t_batak_strategy from "./batak-strategy";
 import t_belote_scoring from "./belote-scoring";
 import t_best_cribbage_hand_and_strategy from "./best-cribbage-hand-and-strategy";
+import t_best_starting_words from "./best-starting-words";
 import t_block_puzzle_tips from "./block-puzzle-tips";
 import t_brick_breaker_history from "./brick-breaker-history";
 import t_brick_breaker_tips from "./brick-breaker-tips";
@@ -28,12 +30,15 @@ import t_first_date_questions from "./first-date-questions";
 import t_flirty_questions_for_couples from "./flirty-questions-for-couples";
 import t_freecell_strategy from "./freecell-strategy";
 import t_golf_solitaire_strategy from "./golf-solitaire-strategy";
+import t_good_hangman_words from "./good-hangman-words";
+import t_hard_hangman_words from "./hard-hangman-words";
 import t_hearts_strategy from "./hearts-strategy";
 import t_hot_takes_questions_for_couples from "./hot-takes-questions-for-couples";
 import t_how_chess_pieces_move from "./how-chess-pieces-move";
 import t_how_to_beat_the_snake_game from "./how-to-beat-the-snake-game";
 import t_how_to_do_a_jigsaw_puzzle from "./how-to-do-a-jigsaw-puzzle";
 import t_how_to_do_a_jigsaw_puzzle_faster from "./how-to-do-a-jigsaw-puzzle-faster";
+import t_how_to_find_words_in_a_word_search from "./how-to-find-words-in-a-word-search";
 import t_how_to_keep_score_in_dominoes from "./how-to-keep-score-in-dominoes";
 import t_how_to_play_2048 from "./how-to-play-2048";
 import t_how_to_play_air_hockey from "./how-to-play-air-hockey";
@@ -77,11 +82,14 @@ import t_how_to_play_sudoku from "./how-to-play-sudoku";
 import t_how_to_play_tripeaks_solitaire from "./how-to-play-tripeaks-solitaire";
 import t_how_to_play_truco from "./how-to-play-truco";
 import t_how_to_play_water_sort_puzzle from "./how-to-play-water-sort-puzzle";
+import t_how_to_play_word_groups from "./how-to-play-word-groups";
+import t_how_to_play_word_ladder from "./how-to-play-word-ladder";
 import t_how_to_play_yatzy from "./how-to-play-yatzy";
 import t_how_to_set_up_a_chess_board from "./how-to-set-up-a-chess-board";
 import t_how_to_set_up_backgammon from "./how-to-set-up-backgammon";
 import t_how_to_set_up_solitaire from "./how-to-set-up-solitaire";
 import t_how_to_solve_nonograms from "./how-to-solve-nonograms";
+import t_how_to_unscramble_words from "./how-to-unscramble-words";
 import t_how_to_win_2048 from "./how-to-win-2048";
 import t_how_to_win_at_reversi from "./how-to-win-at-reversi";
 import t_how_to_win_checkers from "./how-to-win-checkers";
@@ -142,12 +150,16 @@ import t_truth_or_dare_questions_for_couples from "./truth-or-dare-questions-for
 import t_water_sort_puzzle_tips from "./water-sort-puzzle-tips";
 import t_whack_a_mole_tips from "./whack-a-mole-tips";
 import t_what_is_whack_a_mole from "./what-is-whack-a-mole";
+import t_word_groups_strategy from "./word-groups-strategy";
+import t_word_ladder_tips from "./word-ladder-tips";
+import t_word_search_for_kids from "./word-search-for-kids";
 import t_would_you_rather_questions_for_couples from "./would-you-rather-questions-for-couples";
 import t_yatzy_strategy from "./yatzy-strategy";
 
 /** Italian guides, written for the Italian market (slugs from the Italian searches). */
 export const translations: TranslatedArticle[] = [
   t_36_questions_to_fall_in_love,
+  t_5_letter_word_game_strategy,
   t_air_hockey_history,
   t_air_hockey_tips,
   t_anniversary_questions_for_couples,
@@ -156,6 +168,7 @@ export const translations: TranslatedArticle[] = [
   t_batak_strategy,
   t_belote_scoring,
   t_best_cribbage_hand_and_strategy,
+  t_best_starting_words,
   t_block_puzzle_tips,
   t_brick_breaker_history,
   t_brick_breaker_tips,
@@ -176,12 +189,15 @@ export const translations: TranslatedArticle[] = [
   t_flirty_questions_for_couples,
   t_freecell_strategy,
   t_golf_solitaire_strategy,
+  t_good_hangman_words,
+  t_hard_hangman_words,
   t_hearts_strategy,
   t_hot_takes_questions_for_couples,
   t_how_chess_pieces_move,
   t_how_to_beat_the_snake_game,
   t_how_to_do_a_jigsaw_puzzle,
   t_how_to_do_a_jigsaw_puzzle_faster,
+  t_how_to_find_words_in_a_word_search,
   t_how_to_keep_score_in_dominoes,
   t_how_to_play_2048,
   t_how_to_play_air_hockey,
@@ -225,11 +241,14 @@ export const translations: TranslatedArticle[] = [
   t_how_to_play_tripeaks_solitaire,
   t_how_to_play_truco,
   t_how_to_play_water_sort_puzzle,
+  t_how_to_play_word_groups,
+  t_how_to_play_word_ladder,
   t_how_to_play_yatzy,
   t_how_to_set_up_a_chess_board,
   t_how_to_set_up_backgammon,
   t_how_to_set_up_solitaire,
   t_how_to_solve_nonograms,
+  t_how_to_unscramble_words,
   t_how_to_win_2048,
   t_how_to_win_at_reversi,
   t_how_to_win_checkers,
@@ -290,6 +309,9 @@ export const translations: TranslatedArticle[] = [
   t_water_sort_puzzle_tips,
   t_whack_a_mole_tips,
   t_what_is_whack_a_mole,
+  t_word_groups_strategy,
+  t_word_ladder_tips,
+  t_word_search_for_kids,
   t_would_you_rather_questions_for_couples,
   t_yatzy_strategy,
 ];
