@@ -305,12 +305,31 @@ export function GameShell(p: Props) {
     return () => window.removeEventListener("gl-online-close", back);
   }, [modes, onMode]);
 
+  // Phones: a long press or a drag on the game must never start a text selection or open the copy /
+  // look-up menu (CSS alone doesn't stop it in every browser, e.g. Chrome on iPhone)
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const typing = (t: EventTarget | null) => t instanceof HTMLElement && !!t.closest("input, textarea, [contenteditable='true']");
+    const stop = (e: Event) => {
+      if (!typing(e.target)) e.preventDefault();
+    };
+    el.addEventListener("selectstart", stop);
+    el.addEventListener("contextmenu", stop);
+    return () => {
+      el.removeEventListener("selectstart", stop);
+      el.removeEventListener("contextmenu", stop);
+    };
+  }, []);
+
   const lvl = levelFromXp(p.profile?.xp ?? 0);
   const hat = p.profile?.hat ?? "none";
   const goal = p.profile ? nextHatGoal(p.profile, p.locale, p.together) : null;
 
   return (
     <div
+      ref={rootRef}
       data-gl-game
       className={`${ms.root} ${s.root}`}
       style={

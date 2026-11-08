@@ -6,6 +6,7 @@
 import * as THREE from "three";
 import ClipperLib from "clipper-lib";
 import {
+  SAIL_OFF,
   BALL_R,
   CUP_R,
   POST_R,
@@ -129,7 +130,7 @@ export class LakeScene {
 
   constructor(canvas: HTMLCanvasElement, course: Hole[], opts: { low: boolean }) {
     this.course = course;
-    this.quality = opts.low ? 1 : 2;
+    this.quality = 2;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: !opts.low, powerPreference: "high-performance" });
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -350,7 +351,6 @@ export class LakeScene {
       outer.push(...o);
       if (pc.kind !== "bridge") baseP.push(...o);
     }
-    const innerU = clip(inner, [], ClipperLib.ClipType.ctUnion);
     const ring = clip(outer, inner, ClipperLib.ClipType.ctDifference);
     const rail = new THREE.Mesh(lifted(h, ring, RAIL_H + 0.3, -0.3), this.mats.rail);
     this.add(rail);
@@ -358,7 +358,6 @@ export class LakeScene {
       // the island's sides: walls from the water up to just under the green (no top, so nothing pokes through)
       for (const e of clip(baseP, [], ClipperLib.ClipType.ctUnion)) for (const ring of [e.outer, ...e.holes]) this.add(this.wall(h, dense(ring, 0.3)));
     }
-    void innerU;
     // the playing surface: a fine grid following the heights, cut to the inside of the rails
     const cell = 0.3;
     const groups: Record<string, number[]> = { felt: [], bridge: [], ice: [] };
@@ -372,8 +371,7 @@ export class LakeScene {
         const cy = y0 + cell / 2;
         const n = nearest(h, cx, cy);
         if (n.d > cell * 0.75) continue;
-        const kind = h.segs[n.i].kind;
-        const arr = groups[kind];
+        const arr = groups.felt;
         const corners = [
           [x0, y0],
           [x0 + cell, y0],
@@ -398,15 +396,25 @@ export class LakeScene {
       const mesh = new THREE.Mesh(g, this.mats[k]);
       mesh.receiveShadow = true;
       this.scene.add(mesh);
-      if (k === "bridge") {
-        // stilts under the planks
-        for (const s of h.segs.filter((s) => s.kind === "bridge"))
-          for (let t = 0.6; t < s.len; t += 2.2)
+    }
+    // planks (bridges) and wet planks (the slick dock): exact shapes on top of the grid, so their edge with the
+    // green is a clean line, not grid steps. Where a green's rounded end overlaps them, the green shows.
+    const feltP = h.pieces.filter((pc) => (pc.kind ?? "felt") === "felt").flatMap((pc) => offsetPiece(pc.pts, (pc.w ?? 3.2) / 2));
+    for (const kind of ["bridge", "ice"] as const) {
+      const ps = h.pieces.filter((pc) => pc.kind === kind).flatMap((pc) => offsetPiece(pc.pts, (pc.w ?? 3.2) / 2));
+      if (!ps.length) continue;
+      const m = new THREE.Mesh(lifted(h, clip(ps, feltP, ClipperLib.ClipType.ctDifference), 0.004, 0.004), this.mats[kind]);
+      m.receiveShadow = true;
+      this.scene.add(m);
+      if (kind === "bridge") {
+        // stilts under the planks, below the deck and the greens
+        for (const sg of h.segs.filter((q) => q.kind === "bridge"))
+          for (let t = 0.6; t < sg.len; t += 2.2)
             for (const side of [-1, 1]) {
-              const px = s.ax + s.ux * t - s.uy * side * (s.hw + 0.1);
-              const py = s.ay + s.uy * t + s.ux * side * (s.hw + 0.1);
+              const px = sg.ax + sg.ux * t - sg.uy * side * (sg.hw + 0.1);
+              const py = sg.ay + sg.uy * t + sg.ux * side * (sg.hw + 0.1);
               const st = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 1.2, 6), this.mats.wood);
-              st.position.copy(W3(px, py, -0.5));
+              st.position.copy(W3(px, py, -0.92));
               this.add(st);
             }
       }
@@ -450,21 +458,23 @@ export class LakeScene {
       g.position.copy(W3(p.x, p.y, heightAt(h, p.x, p.y)));
       this.add(g);
     }
+    // sand and ponds: only the part inside the rails (a trap on a corner never spills over the rail)
+    const disc = (x: number, y: number, r: number): Poly => {
+      const out: Poly = [];
+      for (let k = 0; k < 64; k++) out.push({ X: Math.round((x + Math.cos((k / 64) * Math.PI * 2) * r) * S), Y: Math.round((y + Math.sin((k / 64) * Math.PI * 2) * r) * S) });
+      return out;
+    };
+    const inside = (x: number, y: number, r: number) => clip([disc(x, y, r)], inner, ClipperLib.ClipType.ctIntersection);
     for (const c of h.sand ?? []) {
-      const m = new THREE.Mesh(new THREE.CircleGeometry(c.r, 32), this.mats.sand);
-      m.rotation.x = -Math.PI / 2;
-      m.position.copy(W3(c.x, c.y, heightAt(h, c.x, c.y) + 0.012));
-      this.add(m, false);
+      const m = new THREE.Mesh(lifted(h, inside(c.x, c.y, c.r), 0.004, 0.01), this.mats.sand);
+      m.receiveShadow = true;
+      this.scene.add(m);
     }
     for (const c of h.ponds ?? []) {
-      const rim = new THREE.Mesh(new THREE.RingGeometry(c.r, c.r + 0.12, 32), this.mats.pondRim);
-      rim.rotation.x = -Math.PI / 2;
-      rim.position.copy(W3(c.x, c.y, heightAt(h, c.x, c.y) + 0.014));
-      const w = new THREE.Mesh(new THREE.CircleGeometry(c.r, 32), this.mats.pond);
-      w.rotation.x = -Math.PI / 2;
-      w.position.copy(W3(c.x, c.y, heightAt(h, c.x, c.y) + 0.01));
-      this.add(rim, false);
-      this.add(w, false);
+      const rim = new THREE.Mesh(lifted(h, inside(c.x, c.y, c.r + 0.12), 0.004, 0.011), this.mats.pondRim);
+      const w = new THREE.Mesh(lifted(h, inside(c.x, c.y, c.r), 0.004, 0.014), this.mats.pond);
+      rim.receiveShadow = w.receiveShadow = true;
+      this.scene.add(rim, w);
     }
     for (const p of h.padsC) {
       const m = new THREE.Mesh(new THREE.CircleGeometry(p.r, 32), this.mats.pad);
@@ -473,47 +483,65 @@ export class LakeScene {
       m.position.copy(W3(p.x, p.y, heightAt(h, p.x, p.y) + 0.016));
       this.add(m, false);
     }
-    // windmills: the body either side of the gap (as in the physics), a beam over it, a roof and the sails
+    // windmills: a mill house over the lane. Its walls either side of the tunnel are the physics' two blocks;
+    // a beam over the tunnel, a gabled roof, and four sails on the tee side that sweep down across the tunnel
+    // mouth (a sail is down exactly when the physics closes the gap).
     for (const m of h.millsC) {
       const g = new THREE.Group();
       const hh = heightAt(h, m.x, m.y);
-      const yaw = Math.atan2(m.uy, m.ux);
       const width = m.gap + m.side * 2;
+      const D = 1.1;
+      const wallH = 1.45;
       for (const sgn of [-1, 1]) {
-        const side = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.5, m.side), this.mats.cream);
-        side.position.set(0, 0.75, sgn * (m.gap / 2 + m.side / 2));
+        const side = new THREE.Mesh(new THREE.BoxGeometry(D, wallH, m.side), this.mats.cream);
+        side.position.set(0, wallH / 2, sgn * (m.gap / 2 + m.side / 2));
         g.add(side);
+        // dark wood corner posts
+        const post = new THREE.Mesh(new THREE.BoxGeometry(D + 0.04, wallH, 0.1), this.mats.wood);
+        post.position.set(0, wallH / 2, sgn * (width / 2 - 0.05));
+        g.add(post);
       }
-      const beam = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.5, m.gap), this.mats.cream);
-      beam.position.set(0, 1.25, 0);
-      const door = new THREE.Mesh(new THREE.BoxGeometry(1.12, 1.0, m.gap - 0.02), new THREE.MeshStandardMaterial({ color: "#1d3b52" }));
-      door.position.set(0, 0.5, 0);
-      door.scale.set(1, 1, 1);
-      door.visible = false;
-      const roof = new THREE.Mesh(new THREE.ConeGeometry(width * 0.62, 1.5, 4), this.mats.red);
-      roof.position.set(0, 2.25, 0);
-      roof.rotation.y = Math.PI / 4;
-      roof.scale.set(0.75, 1, 1);
-      g.add(beam, door, roof);
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(D, wallH - 0.75, m.gap), this.mats.cream);
+      beam.position.set(0, 0.75 + (wallH - 0.75) / 2, 0);
+      const lintel = new THREE.Mesh(new THREE.BoxGeometry(D + 0.04, 0.1, m.gap + 0.1), this.mats.wood);
+      lintel.position.set(0, 0.78, 0);
+      g.add(beam, lintel);
+      // gabled roof: a triangle extruded across the lane
+      const tri = new THREE.Shape();
+      tri.moveTo(-D / 2 - 0.15, 0);
+      tri.lineTo(D / 2 + 0.15, 0);
+      tri.lineTo(0, 0.85);
+      tri.closePath();
+      const rg = new THREE.ExtrudeGeometry(tri, { depth: width + 0.24, bevelEnabled: false });
+      rg.translate(0, 0, -(width + 0.24) / 2);
+      const roof = new THREE.Mesh(rg, this.mats.red);
+      roof.position.y = wallH;
+      g.add(roof);
+      // a little round window in the gable
+      const win = new THREE.Mesh(new THREE.CircleGeometry(0.14, 16), new THREE.MeshStandardMaterial({ color: "#2f6fae" }));
+      win.rotation.y = -Math.PI / 2;
+      win.position.set(-D / 2 - 0.16, wallH + 0.3, 0);
+      g.add(win);
+      // the sails on the tee-side face
       const sails = new THREE.Group();
-      sails.position.set(-0.62, 1.55, 0);
+      sails.position.set(-SAIL_OFF, 1.62, 0);
+      const sailLen = 1.45;
       for (let i = 0; i < 4; i++) {
         const arm = new THREE.Group();
-        const bl = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.3, m.gap * 0.9), this.mats.white);
-        bl.position.y = -0.85;
-        const sp = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1.5, 0.08), this.mats.wood);
-        sp.position.y = -0.75;
-        arm.add(bl, sp);
+        const spar = new THREE.Mesh(new THREE.BoxGeometry(0.06, sailLen + 0.1, 0.07), this.mats.wood);
+        spar.position.y = -(sailLen + 0.1) / 2;
+        const cloth = new THREE.Mesh(new THREE.BoxGeometry(0.03, sailLen * 0.85, m.gap * 0.85), this.mats.white);
+        cloth.position.set(-0.02, -sailLen * 0.62, 0);
+        arm.add(spar, cloth);
         arm.rotation.x = (i * Math.PI) / 2;
         sails.add(arm);
       }
-      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.14, 12), this.mats.red);
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.16, 14), this.mats.red);
       hub.rotation.z = Math.PI / 2;
       sails.add(hub);
       g.add(sails);
-      // local x points along the fairway; turn the group so +x matches (ux, uy)
-      g.rotation.y = yaw;
-      // the fairway comes from -x: put the sails on the tee side
+      // local x runs along the fairway (towards the cup): turn the group so it matches (ux, uy)
+      g.rotation.y = Math.atan2(m.uy, m.ux);
       g.position.copy(W3(m.x, m.y, hh));
       this.add(g);
       this.mills.push({ m, sails });
@@ -832,11 +860,7 @@ export class LakeScene {
     c.th += (w.th - c.th) * k;
     c.pitch += (w.pitch - c.pitch) * k;
     c.dist += (w.dist - c.dist) * k;
-    const fx = Math.cos(c.yaw),
-      fy = Math.sin(c.yaw);
-    const back = c.dist * Math.cos(c.pitch);
-    this.camera.position.copy(W3(c.tx - fx * back, c.ty - fy * back, c.th + c.dist * Math.sin(c.pitch)));
-    this.camera.lookAt(W3(c.tx, c.ty, c.th));
+    this.place();
     this.sun.position.copy(W3(c.tx + 12, c.ty + 6, 26));
     this.sun.target.position.copy(W3(c.tx, c.ty, 0));
     this.renderer.render(this.scene, this.camera);
@@ -844,6 +868,25 @@ export class LakeScene {
   /** Jump the camera straight to the wanted view (no easing). */
   snap() {
     Object.assign(this.camNow, this.cam);
+    this.place();
+  }
+  /** Turn / tilt / zoom straight away (a finger on the course): no easing, so the view sticks to the finger. */
+  turn(dYaw: number, dPitch: number, dist?: number) {
+    this.cam.yaw += dYaw;
+    this.camNow.yaw += dYaw;
+    this.cam.pitch = Math.max(0.22, Math.min(1.4, this.cam.pitch + dPitch));
+    this.camNow.pitch = this.cam.pitch;
+    if (dist !== undefined) this.cam.dist = this.camNow.dist = Math.max(4, Math.min(32, dist));
+    this.place();
+  }
+  private place() {
+    const c = this.camNow;
+    const fx = Math.cos(c.yaw),
+      fy = Math.sin(c.yaw);
+    const back = c.dist * Math.cos(c.pitch);
+    this.camera.position.copy(W3(c.tx - fx * back, c.ty - fy * back, c.th + c.dist * Math.sin(c.pitch)));
+    this.camera.lookAt(W3(c.tx, c.ty, c.th));
+    this.camera.updateMatrixWorld();
   }
 
   dispose() {

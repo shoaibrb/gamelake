@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as RPointerEvent,
+} from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../../cards/useTableSize";
 import { dailyNumber, todayKey } from "../../minesweeper/engine";
@@ -9,7 +15,8 @@ import { chrome } from "../../shared/gameStrings";
 import type { Mood } from "../../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../../shared/profile";
-import { haptic, sfx, unlock } from "../../shared/sfx";
+import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../../shared/sfx";
+import { golfMusic, golfSfx } from "./audio";
 import { takeDailyLink } from "../../shared/dailies";
 import { useSponsorLogoImage } from "../../shared/SponsorContext";
 import { onlineStrings } from "../../shared/onlineStrings";
@@ -37,7 +44,13 @@ import {
   type Roll,
   type Shot,
 } from "./engine";
-import { bestShot, distField, walkAt, type Candidate, type Field } from "./brain";
+import {
+  bestShot,
+  distField,
+  walkAt,
+  type Candidate,
+  type Field,
+} from "./brain";
 import { LakeScene } from "./scene";
 import { lakeStrings } from "./strings";
 import s from "./lake.module.css";
@@ -47,16 +60,42 @@ const SAVE = "gl-golf-lake-save";
 /** The Lake Course Daily starts on this day (before it, the Daily is still the Classic one). */
 export const LAKE_DAILY_FROM = "2026-11-11";
 export const lakeDailyLive = () => todayKey() >= LAKE_DAILY_FROM;
-const MAX_STROKES: Record<LakeMode, number> = { easy: 8, medium: 8, hard: 6, daily: 8 };
+const MAX_STROKES: Record<LakeMode, number> = {
+  easy: 8,
+  medium: 8,
+  hard: 6,
+  daily: 8,
+};
 /** How far the dotted guide shows the roll (units). */
-const GUIDE: Record<LakeMode, number> = { easy: 7, medium: 2.6, hard: 0, daily: 2.6 };
-const ITEM_ICON: Record<Item, string> = { ghost: "👻", magnet: "🧲", sticky: "🍯", mulligan: "↩️" };
+const GUIDE: Record<LakeMode, number> = {
+  easy: 7,
+  medium: 2.6,
+  hard: 0,
+  daily: 2.6,
+};
+const ITEM_ICON: Record<Item, string> = {
+  ghost: "👻",
+  magnet: "🧲",
+  sticky: "🍯",
+  mulligan: "↩️",
+};
 /** Hops plans his putt this many ticks ahead (thinking time + a tap). */
 const TEACH_AHEAD = 180;
 const COURSE = LILY_LAKE;
 
-type Save = { mode: LakeMode; card: Card; day: string | null; coached?: boolean };
-type Rolling = { r: Roll; k: number; shot: Shot; after: ReturnType<typeof playShot>; ev: number };
+type Save = {
+  mode: LakeMode;
+  card: Card;
+  day: string | null;
+  coached?: boolean;
+};
+type Rolling = {
+  r: Roll;
+  k: number;
+  shot: Shot;
+  after: ReturnType<typeof playShot>;
+  ev: number;
+};
 type Lesson = { c: Candidate; text: string };
 
 function store<T>(k: string, v?: T | null): T | null {
@@ -73,7 +112,8 @@ function store<T>(k: string, v?: T | null): T | null {
   return null;
 }
 const pick = <T,>(l: readonly T[]) => l[Math.floor(Math.random() * l.length)];
-const bestKey = (m: LakeMode) => `gl-golf-lake-best-${m === "daily" ? `daily-${todayKey()}` : m}`;
+const bestKey = (m: LakeMode) =>
+  `gl-golf-lake-best-${m === "daily" ? `daily-${todayKey()}` : m}`;
 
 /** The day's six holes: a stretch of the course, walking a shuffled order so starts don't repeat soon. */
 export function dailyHoles(day = todayKey()): number[] {
@@ -93,10 +133,17 @@ function holesFor(m: LakeMode): number[] {
   if (m === "daily") return dailyHoles();
   return Array.from({ length: m === "easy" ? 9 : COURSE.length }, (_, i) => i);
 }
-const parOfHoles = (holes: number[]) => holes.reduce((a, i) => a + COURSE[i].par, 0);
+const parOfHoles = (holes: number[]) =>
+  holes.reduce((a, i) => a + COURSE[i].par, 0);
 
 /** Where the camera should look from a resting ball: along the walk to the cup, a few units ahead. */
-function lookPoint(h: Hole, f: Field, x: number, y: number, ahead = 6): { x: number; y: number } {
+function lookPoint(
+  h: Hole,
+  f: Field,
+  x: number,
+  y: number,
+  ahead = 6,
+): { x: number; y: number } {
   let px = x,
     py = y;
   for (let i = 0; i < 40; i++) {
@@ -123,7 +170,15 @@ function lookPoint(h: Hole, f: Field, x: number, y: number, ahead = 6): { x: num
   return { x: px, y: py };
 }
 
-export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeMode; onSwitch: (mode: string) => void }) {
+export function Lake({
+  locale,
+  start,
+  onSwitch,
+}: {
+  locale: Locale;
+  start: LakeMode;
+  onSwitch: (mode: string) => void;
+}) {
   const c = chrome(locale);
   const t = golfStrings[locale];
   const lt = lakeStrings[locale];
@@ -134,8 +189,16 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
   const [quip, setQuip] = useState(t.hop.start[0]);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [end, setEnd] = useState<EndCard | null>(null);
-  const [hud, setHud] = useState<{ card: Card | null; rolling: boolean; armed: Item | null }>({ card: null, rolling: false, armed: null });
-  const [banner, setBanner] = useState<{ big: string; small?: string; key: number } | null>(null);
+  const [hud, setHud] = useState<{
+    card: Card | null;
+    rolling: boolean;
+    armed: Item | null;
+  }>({ card: null, rolling: false, armed: null });
+  const [banner, setBanner] = useState<{
+    big: string;
+    small?: string;
+    key: number;
+  } | null>(null);
   const [ready, setReady] = useState(false);
   const [no3d, setNo3d] = useState(false);
   const [desk, setDesk] = useState(false);
@@ -189,7 +252,15 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
     h: 0,
   });
   const ptrs = useRef(new Map<number, { x: number; y: number }>());
-  const drag = useRef<{ kind: "aim" | "cam"; id: number; x: number; y: number; moved: number; bx: number; by: number } | null>(null);
+  const drag = useRef<{
+    kind: "aim" | "cam";
+    id: number;
+    x: number;
+    y: number;
+    moved: number;
+    bx: number;
+    by: number;
+  } | null>(null);
   const pinch = useRef<{ d: number; dist: number } | null>(null);
 
   const say = useCallback((md: Mood, text: string) => {
@@ -199,9 +270,16 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
   }, []);
   const syncHud = useCallback(() => {
     const gg = g.current;
-    setHud({ card: gg.card ? { ...gg.card } : null, rolling: !!gg.rolling, armed: gg.armed });
+    setHud({
+      card: gg.card ? { ...gg.card } : null,
+      rolling: !!gg.rolling,
+      armed: gg.armed,
+    });
   }, []);
-  const showBanner = useCallback((big: string, small?: string) => setBanner({ big, small, key: Date.now() }), []);
+  const showBanner = useCallback(
+    (big: string, small?: string) => setBanner({ big, small, key: Date.now() }),
+    [],
+  );
 
   /** Point the camera at the ball and along the hole (unless the player turned it or is looking ahead). */
   const followCam = useCallback((snap = false) => {
@@ -252,24 +330,36 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
         sc.cam.th = 0;
         sc.cam.yaw = Math.PI / 2;
         sc.cam.pitch = 1.08;
-        sc.cam.dist = Math.max(16, Math.max(h.maxY - h.minY, (h.maxX - h.minX) * 1.4) * 1.05);
+        sc.cam.dist = Math.max(
+          16,
+          Math.max(h.maxY - h.minY, (h.maxX - h.minX) * 1.4) * 1.05,
+        );
         if (snap) sc.snap();
         gg.intro = performance.now() + (snap ? 1500 : 3000);
       }
-      showBanner(`${t.hole} ${cd.holes[cd.i] + 1} · ${lt.holes[cd.holes[cd.i]]}`, `${t.par} ${h.par} · ${lt.holeOf(cd.i + 1, cd.holes.length)}`);
+      showBanner(
+        `${t.hole} ${cd.holes[cd.i] + 1} · ${lt.holes[cd.holes[cd.i]]}`,
+        `${t.par} ${h.par} · ${lt.holeOf(cd.i + 1, cd.holes.length)}`,
+      );
     },
     [showBanner, t, lt],
   );
   const sponsorImgRef = useRef<HTMLImageElement | null>(null);
   sponsorImgRef.current = sponsorImg;
   useEffect(() => {
-    if (scn.current && g.current.hole) scn.current.setBillboard(g.current.hole, sponsorImg);
+    if (scn.current && g.current.hole)
+      scn.current.setBillboard(g.current.hole, sponsorImg);
   }, [sponsorImg, ready]);
 
   const save = useCallback(() => {
     const gg = g.current;
     if (!gg.card || gg.finished) return;
-    store<Save>(SAVE, { mode: gg.mode, card: gg.card, day: gg.mode === "daily" ? todayKey() : null, coached: gg.coached });
+    store<Save>(SAVE, {
+      mode: gg.mode,
+      card: gg.card,
+      day: gg.mode === "daily" ? todayKey() : null,
+      coached: gg.coached,
+    });
   }, []);
 
   const begin = useCallback(
@@ -284,7 +374,13 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
       gg.pending = null;
       gg.coached = sv?.coached ?? gg.teach;
       const holes = holesFor(md);
-      gg.card = sv ? sv.card : newCard(COURSE, holes, md === "daily" ? dailyNumber() : (Date.now() >>> 7) & 0xffff);
+      gg.card = sv
+        ? sv.card
+        : newCard(
+            COURSE,
+            holes,
+            md === "daily" ? dailyNumber() : (Date.now() >>> 7) & 0xffff,
+          );
       setMode(md);
       setEnd(null);
       setBest(store<number>(bestKey(md)));
@@ -296,6 +392,12 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
     },
     [loadHole, say, syncHud, t],
   );
+
+  // its own island music while the course is open
+  useEffect(() => {
+    setMusicTrack(golfMusic);
+    return () => setMusicTrack(null);
+  }, []);
 
   /* ---------------- start up: the 3D scene ---------------- */
   useEffect(() => {
@@ -311,7 +413,10 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
         ? sv && sv.mode === "daily" && sv.day === todayKey()
           ? { md: "daily", sv }
           : { md: "daily" }
-        : sv && sv.card && sv.card.i < sv.card.holes.length && (sv.mode !== "daily" || sv.day === todayKey())
+        : sv &&
+            sv.card &&
+            sv.card.i < sv.card.holes.length &&
+            (sv.mode !== "daily" || sv.day === todayKey())
           ? { md: sv.mode, sv }
           : { md: start };
     begin(first.md, first.sv);
@@ -320,10 +425,12 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
     const id = window.setTimeout(() => {
       if (cancelled || !canvas.current) return;
       try {
-        const low = window.matchMedia("(max-width: 640px)").matches || (navigator.hardwareConcurrency ?? 8) <= 4;
+        // only weak devices lose smoothing (phones keep it: without it the rails look stair-stepped)
+        const low = (navigator.hardwareConcurrency ?? 8) <= 3;
         const t0 = performance.now();
         scn.current = new LakeScene(canvas.current, COURSE, { low });
-        (window as unknown as { __lakeBuildMs?: number }).__lakeBuildMs = Math.round(performance.now() - t0);
+        (window as unknown as { __lakeBuildMs?: number }).__lakeBuildMs =
+          Math.round(performance.now() - t0);
         loadHole(true);
         setReady(true);
         setHint(!store("gl-golf-lake-turned"));
@@ -345,7 +452,12 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
     const check = () => {
       const on = html.classList.contains("gl-full");
       setFull(on);
-      if (on) requestAnimationFrame(() => setFullTop(Math.round(field.current?.getBoundingClientRect().top ?? 0)));
+      if (on)
+        requestAnimationFrame(() =>
+          setFullTop(
+            Math.round(field.current?.getBoundingClientRect().top ?? 0),
+          ),
+        );
     };
     check();
     const mo = new MutationObserver(check);
@@ -366,10 +478,19 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
     store(SAVE, null);
     const par = parOfHoles(cd.holes);
     const strokes = total(cd.strokes);
-    const points = cd.strokes.reduce((a, st, i) => a + holePoints(st, COURSE[cd.holes[i]].par), 0);
+    const points = cd.strokes.reduce(
+      (a, st, i) => a + holePoints(st, COURSE[cd.holes[i]].par),
+      0,
+    );
     const p = profile ?? loadProfile();
     const daily = gg.mode === "daily" ? todayKey() : null;
-    const res = recordGame(p, { won: true, score: points, difficulty: `minigolf-${gg.mode === "daily" ? "medium" : gg.mode}`, daily, practice: gg.coached });
+    const res = recordGame(p, {
+      won: true,
+      score: points,
+      difficulty: `minigolf-${gg.mode === "daily" ? "medium" : gg.mode}`,
+      daily,
+      practice: gg.coached,
+    });
     setProfile({ ...p });
     if (daily) {
       store(`gl-minigolf-daily-${daily}`, 1);
@@ -382,7 +503,7 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
       setBest(strokes);
     }
     const stars = starsFor(strokes, par, cd.holes.length);
-    sfx.win();
+    golfSfx.win();
     haptic([20, 40, 20, 40, 60]);
     particles.current?.fireworks();
     if (gg.coached) say("happy", t.practice);
@@ -393,19 +514,31 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
         setEnd({
           result: "won",
           title: t.doneTitle,
-          body: gg.coached ? `${t.doneBody(strokes, par)} ${t.practice}` : t.doneBody(strokes, par),
+          body: gg.coached
+            ? `${t.doneBody(strokes, par)} ${t.practice}`
+            : t.doneBody(strokes, par),
           stars,
           cells: [
             { label: t.strokes, value: String(strokes) },
             { label: t.vsPar, value: vsParText(t, strokes - par) },
-            { label: c.best, value: newBest ? String(strokes) : prev !== null ? String(prev) : "–" },
+            {
+              label: c.best,
+              value: newBest
+                ? String(strokes)
+                : prev !== null
+                  ? String(prev)
+                  : "–",
+            },
           ],
           xp: res.xpGained,
           hats: res.newHats,
           leveled: res.leveledUp,
           newBest: newBest && prev !== null,
           share: `⛳ ${lt.course}\n${cd.strokes.map((st, i) => (st === 1 ? "🎯" : st < COURSE[cd.holes[i]].par ? "🟢" : st === COURSE[cd.holes[i]].par ? "⚪" : "🟠")).join("")}\n${t.strokes} ${strokes} (${vsParText(t, strokes - par)})`,
-          primary: { label: c.playAgain, onClick: () => begin(m === "daily" ? "medium" : m) },
+          primary: {
+            label: c.playAgain,
+            onClick: () => begin(m === "daily" ? "medium" : m),
+          },
         }),
       1100,
     );
@@ -419,7 +552,12 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
       const h = gg.hole;
       if (!cd || !h || gg.rolling || gg.busy || gg.finished) return;
       unlock();
-      const shot: Shot = { a: ((a % ANG) + ANG) % ANG, p: Math.max(1, Math.min(POW, Math.round(p))), t: Math.floor(at ?? gg.tick), item: gg.armed };
+      const shot: Shot = {
+        a: ((a % ANG) + ANG) % ANG,
+        p: Math.max(1, Math.min(POW, Math.round(p))),
+        t: Math.floor(at ?? gg.tick),
+        item: gg.armed,
+      };
       const after = playShot(COURSE, cd, shot, MAX_STROKES[gg.mode], true);
       gg.rolling = { r: after.roll, k: 0, shot, after, ev: 0 };
       gg.aim = null;
@@ -431,7 +569,7 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
       scn.current?.setLesson(h, null);
       scn.current?.setAim(h, null);
       scn.current?.trailTo(null);
-      sfx.tap();
+      golfSfx.putt(shot.p / POW);
       haptic(8);
       setHint(false);
       syncHud();
@@ -449,11 +587,14 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
     const h = gg.hole!;
     gg.card = after.card;
     if (after.got) {
-      sfx.flag();
-      showBanner(`${ITEM_ICON[after.got]} ${lt.got(lt.items[after.got].name)}`, lt.items[after.got].info);
+      golfSfx.box();
+      showBanner(
+        `${ITEM_ICON[after.got]} ${lt.got(lt.items[after.got].name)}`,
+        lt.items[after.got].info,
+      );
     } else if (rl.r.box >= 0 && !before.took) showBanner(lt.bagFull);
     if (rl.r.result === "water") {
-      sfx.unflag();
+      golfSfx.splash();
       haptic([30, 30, 30]);
       say("lost", t.hop.water);
     }
@@ -463,17 +604,43 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
       gg.sunk = after.holed ? 1 : 0;
       if (after.holed) {
         const nm = scoreName(st, h.par);
-        sfx.cascade(16);
+        golfSfx.cup(Math.max(0, h.par - st), st === 1);
         haptic(st <= h.par ? [10, 30, 10] : 12);
-        if (st <= h.par) particles.current?.burst(window.innerWidth / 2, window.innerHeight / 2);
+        if (st <= h.par)
+          particles.current?.burst(
+            window.innerWidth / 2,
+            window.innerHeight / 2,
+          );
         showBanner(t.names[nm], `${t.strokes}: ${st}`);
-        say(st === 1 ? "win" : st < h.par ? "win" : st === h.par ? "happy" : "idle", st === 1 ? t.hop.ace : st < h.par ? t.hop.under : st === h.par ? t.hop.par : t.hop.over);
-      } else say("idle", lt.picked(MAX_STROKES[gg.mode]));
+        say(
+          st === 1
+            ? "win"
+            : st < h.par
+              ? "win"
+              : st === h.par
+                ? "happy"
+                : "idle",
+          st === 1
+            ? t.hop.ace
+            : st < h.par
+              ? t.hop.under
+              : st === h.par
+                ? t.hop.par
+                : t.hop.over,
+        );
+      } else {
+        golfSfx.picked();
+        say("idle", lt.picked(MAX_STROKES[gg.mode]));
+        showBanner(
+          `${MAX_STROKES[gg.mode]} ${t.strokes.toLowerCase()}`,
+          lt.picked(MAX_STROKES[gg.mode]),
+        );
+      }
       save();
       setTimeout(() => {
         const g2 = g.current;
-        if (g2.card !== after.card) return;
         g2.busy = false;
+        if (g2.card !== after.card) return;
         scn.current?.trailTo(null);
         if (after.card.i >= after.card.holes.length) finishRound();
         else loadHole(false);
@@ -484,21 +651,32 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
       if (rl.r.result !== "water" && performance.now() - gg.quipAt > 2500) {
         const d = Math.hypot(after.card.x - h.cup.x, after.card.y - h.cup.y);
         if (ev.some((e) => e.e === "lip")) say("idle", t.hop.lip);
-        else if (ev.some((e) => e.e === "sand") && rl.r.x === after.card.x) say("idle", t.hop.sand);
+        else if (ev.some((e) => e.e === "sand") && rl.r.x === after.card.x)
+          say("idle", t.hop.sand);
         else if (d < 1.2) say("happy", pick(t.hop.close));
         else if (d < 3) say("happy", pick(t.hop.good));
       }
       save();
       followCam();
     }
-    scn.current?.setBoxes(after.card.holes[Math.min(after.card.i, after.card.holes.length - 1)], after.card.took);
+    scn.current?.setBoxes(
+      after.card.holes[Math.min(after.card.i, after.card.holes.length - 1)],
+      after.card.took,
+    );
     syncHud();
   }, [finishRound, followCam, loadHole, save, say, showBanner, syncHud, t, lt]);
 
   /* ---------------- Teach me ---------------- */
   const lessonText = useCallback(
     (cnd: Candidate, h: Hole, x: number, y: number): string => {
-      const pw = cnd.p < POW * 0.3 ? "soft" : cnd.p < POW * 0.55 ? "medium" : cnd.p < POW * 0.8 ? "firm" : "full";
+      const pw =
+        cnd.p < POW * 0.3
+          ? "soft"
+          : cnd.p < POW * 0.55
+            ? "medium"
+            : cnd.p < POW * 0.8
+              ? "firm"
+              : "full";
       const pwT = t.teach.power[pw];
       const ev = cnd.roll.events;
       const parts: string[] = [];
@@ -506,17 +684,26 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
       else if (ev.some((e) => e.e === "pad")) parts.push(lt.teach.pad);
       const firstRail = ev.find((e) => e.e === "rail");
       const firstPost = ev.find((e) => e.e === "post");
-      if (cnd.roll.result !== "cup" && cnd.cupRate === 0 && !parts.length) parts.unshift(t.teach.layup(pwT));
-      else if (firstPost && (!firstRail || firstPost.k < firstRail.k)) parts.unshift(t.teach.post(pwT));
+      if (cnd.roll.result !== "cup" && cnd.cupRate === 0 && !parts.length)
+        parts.unshift(t.teach.layup(pwT));
+      else if (firstPost && (!firstRail || firstPost.k < firstRail.k))
+        parts.unshift(t.teach.post(pwT));
       else if (firstRail) {
         const a = (cnd.a / ANG) * Math.PI * 2;
-        const cross = Math.cos(a) * (firstRail.y - y) - Math.sin(a) * (firstRail.x - x);
-        parts.unshift(t.teach.bank(cross > 0 ? t.teach.side.left : t.teach.side.right, pwT));
+        const cross =
+          Math.cos(a) * (firstRail.y - y) - Math.sin(a) * (firstRail.x - x);
+        parts.unshift(
+          t.teach.bank(cross > 0 ? t.teach.side.left : t.teach.side.right, pwT),
+        );
       } else parts.unshift(t.teach.direct(pwT));
       if (h.millsC.length) parts.push(lt.teach.mill);
       else if (h.movers?.length) parts.push(lt.teach.log);
       else if (h.segs.some((sg) => sg.kind === "ice")) parts.push(lt.teach.ice);
-      else if (h.segs.some((sg) => sg.ha !== sg.hb) && !ev.some((e) => e.e === "pad")) parts.push(lt.teach.hill);
+      else if (
+        h.segs.some((sg) => sg.ha !== sg.hb) &&
+        !ev.some((e) => e.e === "pad")
+      )
+        parts.push(lt.teach.hill);
       return parts.join(" ");
     },
     [t, lt],
@@ -526,20 +713,40 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
     const gg = g.current;
     const cd = gg.card;
     const h = gg.hole;
-    if (!gg.teach || !cd || !h || !gg.field || gg.rolling || gg.busy || gg.finished) return;
+    if (
+      !gg.teach ||
+      !cd ||
+      !h ||
+      !gg.field ||
+      gg.rolling ||
+      gg.busy ||
+      gg.finished
+    )
+      return;
     const key = `${cd.i}:${cd.x.toFixed(3)}:${cd.y.toFixed(3)}`;
     if (gg.lessonFor === key) return;
     gg.lessonFor = key;
     setThinking(true);
     window.setTimeout(() => {
       const g2 = g.current;
-      if (!g2.teach || g2.lessonFor !== key || !g2.hole || !g2.field || !g2.card) {
+      if (
+        !g2.teach ||
+        g2.lessonFor !== key ||
+        !g2.hole ||
+        !g2.field ||
+        !g2.card
+      ) {
         setThinking(false);
         return;
       }
       const moving = !!(h.millsC.length || h.movers?.length);
       const at = Math.floor(g2.tick) + (moving ? TEACH_AHEAD : 0);
-      const cnd = bestShot(h, g2.field, cd.x, cd.y, at, { angles: 96, powers: 12, jitter: 7, tries: 3 });
+      const cnd = bestShot(h, g2.field, cd.x, cd.y, at, {
+        angles: 96,
+        powers: 12,
+        jitter: 7,
+        tries: 3,
+      });
       const ls = { c: cnd, text: lessonText(cnd, h, cd.x, cd.y) };
       g2.lesson = ls;
       g2.coached = true;
@@ -588,7 +795,7 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
         const back = mulligan(cd);
         if (!back) return;
         gg.card = back;
-        sfx.snap();
+        golfSfx.mulligan();
         showBanner(`${ITEM_ICON.mulligan} ${lt.items.mulligan.name}`, lt.undo);
         gg.lessonFor = "";
         followCam();
@@ -598,8 +805,12 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
       }
       gg.armed = gg.armed === it ? null : it;
       gg.guideKey = "";
-      if (gg.armed) showBanner(`${ITEM_ICON[it]} ${lt.armed(lt.items[it].name)}`, lt.items[it].info);
-      sfx.pop();
+      if (gg.armed)
+        showBanner(
+          `${ITEM_ICON[it]} ${lt.armed(lt.items[it].name)}`,
+          lt.items[it].info,
+        );
+      golfSfx.arm();
       syncHud();
     },
     [followCam, save, showBanner, syncHud, lt],
@@ -630,13 +841,15 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
         gg.tick = rl.shot.t + k;
         while (rl.ev < rl.r.events.length && rl.r.events[rl.ev].k <= k) {
           const e = rl.r.events[rl.ev++];
-          if (e.e === "rail" || e.e === "block") sfx.pop();
+          if (e.e === "rail") golfSfx.rail(e.s);
+          else if (e.e === "block") golfSfx.block();
           else if (e.e === "post") {
-            sfx.pop();
+            golfSfx.post();
             haptic(6);
-          } else if (e.e === "tube" || e.e === "pad") sfx.snap();
-          else if (e.e === "box") sfx.flag();
-          else if (e.e === "lip") sfx.tap();
+          } else if (e.e === "tube") golfSfx.tube();
+          else if (e.e === "pad") golfSfx.pad();
+          else if (e.e === "sand") golfSfx.sand();
+          else if (e.e === "lip") golfSfx.lip();
         }
         sc.trailTo(h, bx, by);
         sc.cam.tx += (bx - sc.cam.tx) * 0.08;
@@ -672,13 +885,37 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
         const guideLen = GUIDE[gg.mode];
         if (guideLen > 0 && key !== gg.guideKey) {
           gg.guideKey = key;
-          gg.guide = roll(h, gg.card.x, gg.card.y, { a, p, t: Math.floor(gg.tick), item: gg.armed }, true, true).path;
+          gg.guide = roll(
+            h,
+            gg.card.x,
+            gg.card.y,
+            { a, p, t: Math.floor(gg.tick), item: gg.armed },
+            true,
+            true,
+          ).path;
         }
         const r = (a / ANG) * Math.PI * 2;
-        sc.setAim(h, { x: gg.card.x, y: gg.card.y, a: r, p: aim.p, guide: guideLen > 0 ? gg.guide : null, guideLen });
+        sc.setAim(h, {
+          x: gg.card.x,
+          y: gg.card.y,
+          a: r,
+          p: aim.p,
+          guide: guideLen > 0 ? gg.guide : null,
+          guideLen,
+        });
       } else sc.setAim(h, null);
+      setMusicIntensity(rl ? 0.6 : gg.busy ? 0.8 : 0.15);
       gg.sunk = gg.sunk > 0 ? Math.min(1, gg.sunk + dt / 300) : 0;
-      sc.setBalls(h, [{ x: bx, y: by, color: "#ff4f7b", visible: !(gg.busy && gg.sunk >= 1 && !rl), ring: true, sunk: gg.sunk }]);
+      sc.setBalls(h, [
+        {
+          x: bx,
+          y: by,
+          color: "#ff4f7b",
+          visible: !(gg.busy && gg.sunk >= 1 && !rl),
+          ring: true,
+          sunk: gg.sunk,
+        },
+      ]);
       sc.render(gg.tick, now, now < gg.glide ? dt * 0.3 : dt);
       if (gg.teach && !rl && !gg.busy && !gg.lessonFor) plan();
     };
@@ -688,12 +925,17 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
 
   /* ---------------- size ---------------- */
   const phone = size.w > 0 && size.w < 560;
+  /** Full screen on a phone: the sound, music and exit buttons share the bar, so the stats get shorter. */
+  const compact = full && phone;
   const fieldW = Math.max(260, size.w);
   const fieldH = full
-    ? Math.max(320, size.avail - fullTop - 8)
+    ? Math.max(320, size.avail - fullTop - 60)
     : phone
       ? Math.max(380, Math.min(Math.round(fieldW * 1.32), size.avail - 230))
-      : Math.max(380, Math.min(Math.round(fieldW * 0.66), size.avail - 250, 680));
+      : Math.max(
+          380,
+          Math.min(Math.round(fieldW * 0.66), size.avail - 250, 680),
+        );
   useEffect(() => {
     const sc = scn.current;
     if (!sc || !ready) return;
@@ -711,16 +953,36 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
     const gg = g.current;
     const sc = scn.current;
     if (!sc || !gg.card || !gg.hole) return null;
-    return sc.project(gg.card.x, gg.card.y, heightAt(gg.hole, gg.card.x, gg.card.y) + 0.17, gg.w, gg.h);
+    return sc.project(
+      gg.card.x,
+      gg.card.y,
+      heightAt(gg.hole, gg.card.x, gg.card.y) + 0.17,
+      gg.w,
+      gg.h,
+    );
   };
   const onDown = (e: RPointerEvent<HTMLDivElement>) => {
     if (!scn.current || end) return;
     const p = local(e);
+    // a new first finger starts a new gesture: forget any pointer the browser never told us was lifted
+    // (otherwise every later touch counts as a second finger and pinches instead of aiming)
+    if (e.isPrimary) {
+      ptrs.current.clear();
+      pinch.current = null;
+      drag.current = null;
+    }
     ptrs.current.set(e.pointerId, p);
-    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    try {
+      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    } catch {
+      /* not every pointer can be captured */
+    }
     if (ptrs.current.size === 2) {
       const [a, b] = [...ptrs.current.values()];
-      pinch.current = { d: Math.hypot(a.x - b.x, a.y - b.y), dist: scn.current.cam.dist };
+      pinch.current = {
+        d: Math.hypot(a.x - b.x, a.y - b.y),
+        dist: scn.current.cam.dist,
+      };
       if (drag.current?.kind === "aim") g.current.aim = null;
       drag.current = null;
       return;
@@ -730,17 +992,35 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
       setHint(false);
       store("gl-golf-lake-turned", 1);
     }
-    const bs = ballScreen();
-    const near = e.pointerType === "mouse" ? 46 : 70;
-    const canAim = !gg.rolling && !gg.busy && !gg.finished && !gg.ahead;
+    // a touch during the hole's opening view: go straight to the ball, so the touch is tested where the ball is
     if (gg.intro) {
       gg.intro = 0;
-      followCam();
+      followCam(true);
     }
+    const bs = ballScreen();
+    const near = e.pointerType === "mouse" ? 50 : 90;
+    const canAim = !gg.rolling && !gg.busy && !gg.finished && !gg.ahead;
     if (bs && canAim && Math.hypot(p.x - bs.x, p.y - bs.y) < near) {
-      drag.current = { kind: "aim", id: e.pointerId, x: p.x, y: p.y, moved: 0, bx: bs.x, by: bs.y };
+      drag.current = {
+        kind: "aim",
+        id: e.pointerId,
+        x: p.x,
+        y: p.y,
+        moved: 0,
+        bx: bs.x,
+        by: bs.y,
+      };
       unlock();
-    } else drag.current = { kind: "cam", id: e.pointerId, x: p.x, y: p.y, moved: 0, bx: 0, by: 0 };
+    } else
+      drag.current = {
+        kind: "cam",
+        id: e.pointerId,
+        x: p.x,
+        y: p.y,
+        moved: 0,
+        bx: 0,
+        by: 0,
+      };
   };
   const onMove = (e: RPointerEvent<HTMLDivElement>) => {
     const sc = scn.current;
@@ -751,7 +1031,7 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
     if (pinch.current && ptrs.current.size >= 2) {
       const [a, b] = [...ptrs.current.values()];
       const d = Math.hypot(a.x - b.x, a.y - b.y);
-      sc.cam.dist = Math.max(4, Math.min(32, (pinch.current.dist * pinch.current.d) / Math.max(20, d)));
+      sc.turn(0, 0, (pinch.current.dist * pinch.current.d) / Math.max(20, d));
       gg.manual = true;
       return;
     }
@@ -761,8 +1041,7 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
     const dy = p.y - dr.y;
     dr.moved += Math.abs(dx) + Math.abs(dy);
     if (dr.kind === "cam") {
-      sc.cam.yaw -= dx * 0.008;
-      sc.cam.pitch = Math.max(0.22, Math.min(1.4, sc.cam.pitch + dy * 0.005));
+      sc.turn(-dx * 0.008, dy * 0.005);
       gg.manual = true;
       if (hint) {
         setHint(false);
@@ -795,28 +1074,48 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
     const gg = g.current;
     if (dr.kind === "aim") {
       const aim = gg.aim;
-      if (aim && aim.p >= 0.05) shoot(aim.a, aim.p * POW);
+      // a putt needs a real pull back (a tap or a wobble on the ball is not a stroke)
+      if (aim && dr.moved > 24 && aim.p >= 0.06) shoot(aim.a, aim.p * POW);
       else if (!gg.lesson) gg.aim = null;
+    }
+  };
+  /** The browser took the touch away (a system gesture, a menu): forget it, never putt. */
+  const onCancel = (e: RPointerEvent<HTMLDivElement>) => {
+    ptrs.current.delete(e.pointerId);
+    if (ptrs.current.size < 2) pinch.current = null;
+    if (drag.current?.id === e.pointerId) {
+      if (drag.current.kind === "aim" && !g.current.lesson)
+        g.current.aim = null;
+      drag.current = null;
     }
   };
   const onWheel = (e: React.WheelEvent) => {
     const sc = scn.current;
     if (!sc) return;
-    sc.cam.dist = Math.max(4, Math.min(32, sc.cam.dist * Math.exp(e.deltaY * 0.001)));
+    sc.turn(0, 0, sc.cam.dist * Math.exp(e.deltaY * 0.001));
     g.current.manual = true;
   };
   // keyboard: arrows aim, up/down power, space putts
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
       const tg = e.target as HTMLElement | null;
-      if (tg && (tg.tagName === "INPUT" || tg.tagName === "TEXTAREA" || tg.isContentEditable)) return;
+      if (
+        tg &&
+        (tg.tagName === "INPUT" ||
+          tg.tagName === "TEXTAREA" ||
+          tg.isContentEditable)
+      )
+        return;
       const gg = g.current;
       if (!gg.card || !gg.hole || gg.rolling || gg.busy || gg.finished) return;
       const k = e.key;
-      if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].includes(k)) return;
+      if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].includes(k))
+        return;
       e.preventDefault();
       if (!gg.aim) {
-        const look = gg.field ? lookPoint(gg.hole, gg.field, gg.card.x, gg.card.y) : gg.hole.cup;
+        const look = gg.field
+          ? lookPoint(gg.hole, gg.field, gg.card.x, gg.card.y)
+          : gg.hole.cup;
         gg.aim = { a: angOf(look.x - gg.card.x, look.y - gg.card.y), p: 0.45 };
       }
       const step = e.shiftKey ? 2 : 8;
@@ -829,6 +1128,17 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
     window.addEventListener("keydown", down);
     return () => window.removeEventListener("keydown", down);
   }, [shoot]);
+  // the course itself takes every touch (no long-press menu, no page scroll); its buttons still click
+  useEffect(() => {
+    const el = field.current;
+    if (!el) return;
+    const t0 = (e: TouchEvent) => {
+      if (!(e.target instanceof HTMLElement && e.target.closest("button")))
+        e.preventDefault();
+    };
+    el.addEventListener("touchstart", t0, { passive: false });
+    return () => el.removeEventListener("touchstart", t0);
+  }, []);
   // a hidden tab doesn't move the mills on
   useEffect(() => {
     const onVis = () => {
@@ -866,13 +1176,28 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
     w.__lake = {
       state: () => {
         const gg = g.current;
-        return { mode: gg.mode, card: gg.card, rolling: !!gg.rolling, busy: gg.busy, finished: gg.finished, tick: gg.tick, hole: gg.hole?.id };
+        return {
+          mode: gg.mode,
+          card: gg.card,
+          rolling: !!gg.rolling,
+          busy: gg.busy,
+          finished: gg.finished,
+          tick: gg.tick,
+          hole: gg.hole?.id,
+        };
       },
       shoot: (a: number, p: number) => shoot(a, p),
       best: () => {
         const gg = g.current;
         if (!gg.hole || !gg.field || !gg.card) return null;
-        const cnd = bestShot(gg.hole, gg.field, gg.card.x, gg.card.y, Math.floor(gg.tick) + 30, { angles: 72, powers: 10, jitter: 7, tries: 1 });
+        const cnd = bestShot(
+          gg.hole,
+          gg.field,
+          gg.card.x,
+          gg.card.y,
+          Math.floor(gg.tick) + 30,
+          { angles: 72, powers: 10, jitter: 7, tries: 1 },
+        );
         return { a: cnd.a, p: cnd.p, t: cnd.t };
       },
       view: (i: number) => {
@@ -890,7 +1215,11 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
         sc.snap();
       },
       ball: () => ballScreen(),
-      info: () => ({ build: (window as unknown as { __lakeBuildMs?: number }).__lakeBuildMs, render: scn.current?.renderer.info.render, mem: scn.current?.renderer.info.memory }),
+      info: () => ({
+        build: (window as unknown as { __lakeBuildMs?: number }).__lakeBuildMs,
+        render: scn.current?.renderer.info.render,
+        mem: scn.current?.renderer.info.memory,
+      }),
       cam: (yaw: number, pitch: number, dist: number, dy: number) => {
         const sc = scn.current;
         if (!sc) return;
@@ -933,7 +1262,12 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
         else if (m === "daily") {
           if (lakeDailyLive()) {
             const sv = store<Save>(SAVE);
-            begin("daily", sv && sv.mode === "daily" && sv.day === todayKey() ? sv : undefined);
+            begin(
+              "daily",
+              sv && sv.mode === "daily" && sv.day === todayKey()
+                ? sv
+                : undefined,
+            );
           } else onSwitch("daily");
         } else onSwitch(m);
       }}
@@ -942,7 +1276,8 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
           <Stat label={t.hole}>
             <span aria-hidden="true">⛳</span>
             <b>
-              {cd ? Math.min(cd.i + 1, cd.holes.length) : 1}/{cd?.holes.length ?? 9}
+              {cd ? Math.min(cd.i + 1, cd.holes.length) : 1}/
+              {cd?.holes.length ?? 9}
             </b>
           </Stat>
           <Stat label={t.par}>
@@ -950,13 +1285,15 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
             <b>{par || "–"}</b>
           </Stat>
           <Stat label={t.strokes}>
-            <span className={s.statLabel}>{t.strokes}</span>
+            <span className={s.statLabel}>{compact ? "🏌" : t.strokes}</span>
             <b>{cd?.cur ?? 0}</b>
           </Stat>
-          <Stat label={t.total} hot={done > 0 && done < parDone}>
-            <span className={s.statLabel}>{t.total}</span>
-            <b>{cd?.strokes.length ? vsParText(t, done - parDone) : "–"}</b>
-          </Stat>
+          {!compact && (
+            <Stat label={t.total} hot={done > 0 && done < parDone}>
+              <span className={s.statLabel}>{t.total}</span>
+              <b>{cd?.strokes.length ? vsParText(t, done - parDone) : "–"}</b>
+            </Stat>
+          )}
         </>
       }
       mood={mood}
@@ -969,26 +1306,58 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
       lesson={teachOn ? (lesson?.text ?? null) : null}
       teach={{ onClick: toggleTeach, on: teachOn, disabled: !ready || !!end }}
       below={
-        <div className={s.below}>
-          <span className={s.course}>
-            ⛳ {lt.course} · {mode === "easy" ? lt.front : mode === "daily" ? lt.daily : lt.full}
-          </span>
-          {best !== null && (
-            <span className={s.best}>
-              🏆 {c.best}: <b>{best}</b>
+        full ? undefined : (
+          <div className={s.below}>
+            <span className={s.course}>
+              ⛳ {lt.course} ·{" "}
+              {mode === "easy"
+                ? lt.front
+                : mode === "daily"
+                  ? lt.daily
+                  : lt.full}
             </span>
-          )}
-        </div>
+            {best !== null && (
+              <span className={s.best}>
+                🏆 {c.best}: <b>{best}</b>
+              </span>
+            )}
+          </div>
+        )
       }
     >
       <div ref={wrap} className={s.wrap}>
-        <div ref={field} className={s.field} style={{ height: fieldH }} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onWheel={onWheel}>
-          <canvas ref={canvas} className={s.canvas} style={{ width: fieldW, height: fieldH }} role="img" aria-label={holeIdx !== null ? `${lt.course}: ${t.hole} ${holeIdx + 1}, ${lt.holes[holeIdx]}, ${t.par} ${par}` : lt.course} />
+        <div
+          ref={field}
+          className={s.field}
+          style={{ height: fieldH }}
+          onPointerDown={onDown}
+          onPointerMove={onMove}
+          onPointerUp={onUp}
+          onPointerCancel={onCancel}
+          onLostPointerCapture={onCancel}
+          onWheel={onWheel}
+          onContextMenu={(e) => e.preventDefault()}
+        >
+          <canvas
+            ref={canvas}
+            className={s.canvas}
+            style={{ width: fieldW, height: fieldH }}
+            role="img"
+            aria-label={
+              holeIdx !== null
+                ? `${lt.course}: ${t.hole} ${holeIdx + 1}, ${lt.holes[holeIdx]}, ${t.par} ${par}`
+                : lt.course
+            }
+          />
           {!ready && !no3d && <div className={s.loading}>{lt.loading}</div>}
           {no3d && (
             <div className={s.loading}>
               <p>{lt.no3d}</p>
-              <button type="button" className={s.classicBig} onClick={() => onSwitch("classic")}>
+              <button
+                type="button"
+                className={s.classicBig}
+                onClick={() => onSwitch("classic")}
+              >
                 {lt.classic}
               </button>
             </div>
@@ -999,11 +1368,27 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
             </div>
           )}
           {ready && (
-            <div className={s.camBtns} onPointerDown={(e) => e.stopPropagation()}>
-              <button type="button" className={`${s.camBtn} ${ahead ? s.on : ""}`} onClick={lookAhead} aria-label={lt.lookAhead} title={lt.lookAhead} aria-pressed={ahead}>
+            <div
+              className={s.camBtns}
+              onPointerDown={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                className={`${s.camBtn} ${ahead ? s.on : ""}`}
+                onClick={lookAhead}
+                aria-label={lt.lookAhead}
+                title={lt.lookAhead}
+                aria-pressed={ahead}
+              >
                 🔭
               </button>
-              <button type="button" className={s.camBtn} onClick={backToBall} aria-label={lt.back} title={lt.back}>
+              <button
+                type="button"
+                className={s.camBtn}
+                onClick={backToBall}
+                aria-label={lt.back}
+                title={lt.back}
+              >
                 ⟲
               </button>
             </div>
@@ -1025,18 +1410,29 @@ export function Lake({ locale, start, onSwitch }: { locale: Locale; start: LakeM
                     {ITEM_ICON[it]}
                   </button>
                 ) : (
-                  <span key={i} className={`${s.slot} ${s.empty}`} aria-hidden="true" />
+                  <span
+                    key={i}
+                    className={`${s.slot} ${s.empty}`}
+                    aria-hidden="true"
+                  />
                 );
               })}
             </div>
           )}
           {teachOn && lesson && !hud.rolling && (
-            <button type="button" className={s.take} onPointerDown={(e) => e.stopPropagation()} onClick={takeLesson}>
+            <button
+              type="button"
+              className={s.take}
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={takeLesson}
+            >
               {t.teach.take}
             </button>
           )}
           {thinking && <div className={s.thinking}>🐢 …</div>}
-          {hint && ready && !hud.rolling && <div className={s.hint}>{lt.turnHint}</div>}
+          {hint && ready && !hud.rolling && (
+            <div className={s.hint}>{lt.turnHint}</div>
+          )}
           {banner && (
             <div key={banner.key} className={s.banner} aria-live="polite">
               <b>{banner.big}</b>

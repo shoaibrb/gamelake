@@ -23,6 +23,8 @@ export const ANG = 2880;
 export const POW = 1000;
 export const MAX_TICKS = HZ * 30;
 export const RAIL_H = 0.38;
+/** A windmill's sails turn this far in front of its middle (on the tee side): that's where a sail blocks the ball. */
+export const SAIL_OFF = 0.67;
 
 const MU = 1.75;
 const MU_SAND = 9;
@@ -224,143 +226,166 @@ export type Roll = {
 
 type B = { x: number; y: number; vx: number; vy: number };
 
-export function roll(h: Hole, sx: number, sy: number, shot: Shot, record = false, taken = false): Roll {
+/** A ball on its way: position, speed and what the roll has met so far. One `stepBall` call is one tick. */
+export type BallState = B & {
+  item: Item | null;
+  /** A ? box was already taken on this hole (rolling through another gives nothing). */
+  taken: boolean;
+  /** Ticks since the putt. */
+  k: number;
+  still: number;
+  wasSand: boolean;
+  tubeCool: number;
+  lastLip: number;
+  /** Index of the first ? box rolled through, or -1. */
+  box: number;
+  events: Ev[];
+};
+
+export function launch(sx: number, sy: number, shot: Shot, taken = false): BallState {
   const [dx, dy] = dirOf(shot.a);
   const sp0 = (VMAX * shot.p) / POW;
-  const b: B = { x: sx, y: sy, vx: dx * sp0, vy: dy * sp0 };
-  const ghost = shot.item === "ghost";
-  const sticky = shot.item === "sticky";
-  const magnet = shot.item === "magnet";
+  return { x: sx, y: sy, vx: dx * sp0, vy: dy * sp0, item: shot.item ?? null, taken, k: 0, still: 0, wasSand: false, tubeCool: 0, lastLip: -99, box: -1, events: [] };
+}
+
+/** One tick of a rolling ball at the hole's tick `tick`: "cup", "water" or "stop" when the roll ends there. */
+export function stepBall(h: Hole, b: BallState, tick: number): "cup" | "water" | "stop" | null {
+  const ghost = b.item === "ghost";
+  const sticky = b.item === "sticky";
+  const magnet = b.item === "magnet";
   const capR = magnet ? CUP_R * 1.9 : CUP_R;
   const capV = magnet ? CAPTURE * 1.5 : CAPTURE;
-  const events: Ev[] = [];
-  const path = record ? new Float32Array(MAX_TICKS * 2 + 2) : null;
-  let still = 0;
-  let wasSand = false;
-  let box = -1;
-  let k = 0;
-  let tubeCool = 0;
-  let lastLip = -99;
+  const events = b.events;
+  const k = b.k;
   const note = (e: EvKind, s: number, i?: number) => {
     if (events.length < 500) events.push({ k, e, x: b.x, y: b.y, s, i });
   };
+  const n = nearest(h, b.x, b.y);
+  const seg = h.segs[n.i];
+  // speed pads
+  for (const p of h.padsC)
+    if ((b.x - p.x) ** 2 + (b.y - p.y) ** 2 < p.r * p.r) {
+      if (!events.length || events[events.length - 1].e !== "pad") note("pad", 0);
+      b.vx += p.ux * PAD_ACC * DT;
+      b.vy += p.uy * PAD_ACC * DT;
+    }
+  // rolling friction
+  let sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
+  const sand = inSand(h, b.x, b.y);
+  if (sand && !b.wasSand) note("sand", sp);
+  b.wasSand = sand;
+  if (sp > 0) {
+    // on a slope the rolling friction is lighter than the pull, so a ball there always rolls back down
+    const sloped = seg.ha !== seg.hb && !sticky;
+    const mu = sand ? MU_SAND : seg.kind === "ice" ? MU_ICE : sloped ? MU * 0.4 : MU;
+    const ns = sp - (mu * (sticky ? 1.6 : 1) + DRAG * sp) * DT;
+    const f = ns > 0 ? ns / sp : 0;
+    b.vx *= f;
+    b.vy *= f;
+    sp = ns > 0 ? ns : 0;
+  }
+  // slopes pull downhill after friction, so a ball never rests on a slope (a sticky ball ignores them)
+  if (!sticky && seg.ha !== seg.hb) {
+    const grade = (seg.hb - seg.ha) / seg.len;
+    b.vx -= seg.ux * grade * G * DT;
+    b.vy -= seg.uy * grade * G * DT;
+    sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
+  }
+  // the cup's lip pulls a slow ball in
+  const cx = h.cup.x - b.x;
+  const cy = h.cup.y - b.y;
+  const cd2 = cx * cx + cy * cy;
+  const lip = capR + BALL_R * 0.6;
+  if (cd2 < lip * lip && sp < capV && cd2 > 1e-12) {
+    const cd = Math.sqrt(cd2);
+    b.vx += (cx / cd) * PULL * (magnet ? 2 : 1) * DT;
+    b.vy += (cy / cd) * PULL * (magnet ? 2 : 1) * DT;
+  }
+  b.x += b.vx * DT;
+  b.y += b.vy * DT;
+
+  collide(h, b, tick + 1, ghost, note);
+
+  // into a hollow log, out of the other end
+  if (b.tubeCool > 0) b.tubeCool--;
+  else
+    for (let i = 0; i < h.tubesC.length; i++) {
+      const tb = h.tubesC[i];
+      if ((b.x - tb.a.x) ** 2 + (b.y - tb.a.y) ** 2 < TUBE_R * TUBE_R) {
+        note("tube", sp, i);
+        const v = Math.max(2.2, Math.sqrt(b.vx * b.vx + b.vy * b.vy) * 0.85);
+        b.x = tb.b.x;
+        b.y = tb.b.y;
+        b.vx = tb.ux * v;
+        b.vy = tb.uy * v;
+        b.tubeCool = 30;
+        break;
+      }
+    }
+  // ? boxes
+  if (b.box < 0 && !b.taken)
+    for (let i = 0; i < (h.boxes?.length ?? 0); i++) {
+      const q = h.boxes![i];
+      if ((b.x - q.x) ** 2 + (b.y - q.y) ** 2 < BOX_R * BOX_R) {
+        b.box = i;
+        note("box", 0, i);
+        break;
+      }
+    }
+  // water: a pond on the green, or (never meant to happen) off the course
+  for (const c of h.ponds ?? []) if ((b.x - c.x) ** 2 + (b.y - c.y) ** 2 < c.r * c.r) return "water";
+  if (nearest(h, b.x, b.y).d > 0.25) return "water";
+  // the cup
+  sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
+  const ex = b.x - h.cup.x;
+  const ey = b.y - h.cup.y;
+  const e2 = ex * ex + ey * ey;
+  if (e2 < capR * capR) {
+    if (sp < capV * (1 - (0.6 * e2) / (capR * capR))) {
+      b.x = h.cup.x;
+      b.y = h.cup.y;
+      return "cup";
+    }
+    if (k - b.lastLip > 20) note("lip", sp);
+    b.lastLip = k;
+    b.vx *= 0.985;
+    b.vy *= 0.985;
+  }
+  // slow for a while: it has stopped (on a slope the pull keeps it moving, so this only happens on the
+  // flat or rocking at the bottom of a dip)
+  if (sp < STOP) {
+    const s2 = h.segs[nearest(h, b.x, b.y).i];
+    const onSlope = !sticky && s2.ha !== s2.hb;
+    if (++b.still >= (onSlope ? 90 : 30)) {
+      b.vx = 0;
+      b.vy = 0;
+      return "stop";
+    }
+  } else b.still = 0;
+  return null;
+}
+
+export function roll(h: Hole, sx: number, sy: number, shot: Shot, record = false, taken = false): Roll {
+  const b = launch(sx, sy, shot, taken);
+  const path = record ? new Float32Array(MAX_TICKS * 2 + 2) : null;
+  let k = 0;
   const done = (result: Roll["result"]): Roll => ({
     result,
     x: b.x,
     y: b.y,
     ticks: k,
     path: path ? path.slice(0, (k + 1) * 2) : null,
-    events,
-    box,
+    events: b.events,
+    box: b.box,
   });
-
   for (k = 0; k < MAX_TICKS; k++) {
-    const tick = shot.t + k;
     if (path) {
       path[k * 2] = b.x;
       path[k * 2 + 1] = b.y;
     }
-    const n = nearest(h, b.x, b.y);
-    const seg = h.segs[n.i];
-    // speed pads
-    for (const p of h.padsC)
-      if ((b.x - p.x) ** 2 + (b.y - p.y) ** 2 < p.r * p.r) {
-        if (!events.length || events[events.length - 1].e !== "pad") note("pad", 0);
-        b.vx += p.ux * PAD_ACC * DT;
-        b.vy += p.uy * PAD_ACC * DT;
-      }
-    // rolling friction
-    let sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
-    const sand = inSand(h, b.x, b.y);
-    if (sand && !wasSand) note("sand", sp);
-    wasSand = sand;
-    if (sp > 0) {
-      // on a slope the rolling friction is lighter than the pull, so a ball there always rolls back down
-      const sloped = seg.ha !== seg.hb && !sticky;
-      const mu = sand ? MU_SAND : seg.kind === "ice" ? MU_ICE : sloped ? MU * 0.4 : MU;
-      const ns = sp - (mu * (sticky ? 1.6 : 1) + DRAG * sp) * DT;
-      const f = ns > 0 ? ns / sp : 0;
-      b.vx *= f;
-      b.vy *= f;
-      sp = ns > 0 ? ns : 0;
-    }
-    // slopes pull downhill after friction, so a ball never rests on a slope (a sticky ball ignores them)
-    if (!sticky && seg.ha !== seg.hb) {
-      const grade = (seg.hb - seg.ha) / seg.len;
-      b.vx -= seg.ux * grade * G * DT;
-      b.vy -= seg.uy * grade * G * DT;
-      sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
-    }
-    // the cup's lip pulls a slow ball in
-    const cx = h.cup.x - b.x;
-    const cy = h.cup.y - b.y;
-    const cd2 = cx * cx + cy * cy;
-    const lip = capR + BALL_R * 0.6;
-    if (cd2 < lip * lip && sp < capV && cd2 > 1e-12) {
-      const cd = Math.sqrt(cd2);
-      b.vx += (cx / cd) * PULL * (magnet ? 2 : 1) * DT;
-      b.vy += (cy / cd) * PULL * (magnet ? 2 : 1) * DT;
-    }
-    b.x += b.vx * DT;
-    b.y += b.vy * DT;
-
-    collide(h, b, tick + 1, ghost, note);
-
-    // into a hollow log, out of the other end
-    if (tubeCool > 0) tubeCool--;
-    else
-      for (let i = 0; i < h.tubesC.length; i++) {
-        const tb = h.tubesC[i];
-        if ((b.x - tb.a.x) ** 2 + (b.y - tb.a.y) ** 2 < TUBE_R * TUBE_R) {
-          note("tube", sp, i);
-          const v = Math.max(2.2, Math.sqrt(b.vx * b.vx + b.vy * b.vy) * 0.85);
-          b.x = tb.b.x;
-          b.y = tb.b.y;
-          b.vx = tb.ux * v;
-          b.vy = tb.uy * v;
-          tubeCool = 30;
-          break;
-        }
-      }
-    // ? boxes
-    if (box < 0 && !taken)
-      for (let i = 0; i < (h.boxes?.length ?? 0); i++) {
-        const q = h.boxes![i];
-        if ((b.x - q.x) ** 2 + (b.y - q.y) ** 2 < BOX_R * BOX_R) {
-          box = i;
-          note("box", 0, i);
-          break;
-        }
-      }
-    // water: a pond on the green, or (never meant to happen) off the course
-    for (const c of h.ponds ?? []) if ((b.x - c.x) ** 2 + (b.y - c.y) ** 2 < c.r * c.r) return done("water");
-    if (nearest(h, b.x, b.y).d > 0.25) return done("water");
-    // the cup
-    sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
-    const ex = b.x - h.cup.x;
-    const ey = b.y - h.cup.y;
-    const e2 = ex * ex + ey * ey;
-    if (e2 < capR * capR) {
-      if (sp < capV * (1 - (0.6 * e2) / (capR * capR))) {
-        b.x = h.cup.x;
-        b.y = h.cup.y;
-        return done("cup");
-      }
-      if (k - lastLip > 20) note("lip", sp);
-      lastLip = k;
-      b.vx *= 0.985;
-      b.vy *= 0.985;
-    }
-    // slow for a while: it has stopped (on a slope the pull keeps it moving, so this only happens on the
-    // flat or rocking at the bottom of a dip)
-    if (sp < STOP) {
-      const onSlope = !sticky && h.segs[nearest(h, b.x, b.y).i].ha !== h.segs[nearest(h, b.x, b.y).i].hb;
-      if (++still >= (onSlope ? 90 : 30)) {
-        b.vx = 0;
-        b.vy = 0;
-        return done("stop");
-      }
-    } else still = 0;
+    b.k = k;
+    const r = stepBall(h, b, shot.t + k);
+    if (r) return done(r);
   }
   return done("stop");
 }
@@ -418,7 +443,7 @@ function collide(h: Hole, b: B, tick: number, ghost: boolean, note: Note) {
     const off = m.gap / 2 + m.side / 2;
     rect(b, m.x + nx * off, m.y + ny * off, m.ux, m.uy, 0.55, m.side / 2, 0, 0, note);
     rect(b, m.x - nx * off, m.y - ny * off, m.ux, m.uy, 0.55, m.side / 2, 0, 0, note);
-    if (millAt(m, tick).block) rect(b, m.x, m.y, m.ux, m.uy, 0.09, m.gap / 2, 0, 0, note);
+    if (millAt(m, tick).block) rect(b, m.x - m.ux * SAIL_OFF, m.y - m.uy * SAIL_OFF, m.ux, m.uy, 0.09, m.gap / 2, 0, 0, note);
   }
   // sliding logs
   for (const mv of h.movers ?? []) {
