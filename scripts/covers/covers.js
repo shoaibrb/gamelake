@@ -1878,6 +1878,102 @@ function burraco() {
   return o + `</g>`;
 }
 
+/* ---------- Cover drafts B for hearts, spades, belote, batak, pinochle (full-bleed scenes, one hero each) ---------- */
+const fullBg = (stops, x2 = 0, y2 = 1) => {
+  const id = U("fb");
+  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("")}</linearGradient></defs><rect width="400" height="400" fill="url(#${id})"/>`;
+};
+const at = (c, cx, cy, w, rot, big = true) =>
+  `<g transform="rotate(${rot} ${f(cx)} ${f(cy)})">${card(cx - w / 2, cy - (w * 1.4) / 2, w, w * 1.4, c, big)}</g>`;
+const lilyPad = (x, y, rx, ry, txt, size = 26) =>
+  ssh(x, y + ry + 4, rx, 5, 0.4, 3) + `<ellipse cx="${x}" cy="${y + 5}" rx="${rx}" ry="${ry}" fill="#2E8A2A"/><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#9BE36B"/>` +
+  `<path d="M${x - 5} ${y - ry} L${x + 5} ${y - ry} L${x} ${y - 2}Z" fill="#2A6A5A" opacity=".55"/>` + (txt ? T(x, y + 2, txt, size, INK) : "");
+
+/* Hearts: shooting the moon, every heart and the Queen of spades streaming up to the moon */
+function heartsB() {
+  let o = fullBg([[0, "#0A1B45"], [0.58, "#3A2C7A"], [1, "#8A4A96"]]);
+  [[44, 50, 1.8], [96, 98, 1.3], [150, 40, 1.5], [346, 40, 1.4], [372, 190, 1.6], [28, 170, 1.2], [210, 90, 1.2], [62, 210, 1.4]].forEach(([x, y, r]) => { o += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".75"/>`; });
+  o += sparkle(70, 70, 8) + sparkle(330, 232, 6, "#FFF6C8", 0.8);
+  o += glowAt(292, 122, 100, "#FFE9B0", 0.5, 28);
+  o += `<circle cx="292" cy="122" r="66" fill="#FFF1C2"/><circle cx="270" cy="104" r="11" fill="#F0DDA0" opacity=".7"/><circle cx="312" cy="140" r="14" fill="#F0DDA0" opacity=".6"/><circle cx="300" cy="94" r="6" fill="#F0DDA0" opacity=".6"/>`;
+  // the lake below with the moon's long reflection
+  o += `<rect y="336" width="400" height="64" fill="#1B2563"/>`;
+  [[292, 346, 54], [292, 358, 38], [292, 370, 24], [292, 382, 12]].forEach(([x, y, w]) => { o += `<rect x="${x - w}" y="${y}" width="${w * 2}" height="4" rx="2" fill="#FFE9B0" opacity=".35"/>`; });
+  // the cards streaming away toward the moon, smaller as they go
+  o += sparkle(244, 164, 5, "#FFF6C8", 0.8) + sparkle(214, 196, 6, "#FFF6C8", 0.7) + sparkle(178, 232, 5, "#FFF6C8", 0.7);
+  o += glowAt(104, 262, 64, "#A27BFF", 0.55, 18) + ssh(108, 336, 60, 8, 0.5, 5);
+  o += at("5h", 266, 146, 40, 30) + at("10h", 238, 176, 48, 24) + at("Kh", 202, 210, 58, 16, true) + at("Ah", 164, 246, 68, 6, true);
+  o += at("Qs", 104, 262, 98, -10, true);
+  return o;
+}
+
+/* Spades: the Ace of spades slashes through a trick of hearts, a giant spade behind it */
+function spadesB() {
+  let o = fullBg([[0, "#0E4559"], [1, "#061B26"]]);
+  o += `<g transform="translate(26 14) scale(17.4)"><path d="${SUIT.s}" fill="#0F5167"/><path d="${SUIT.s}" fill="none" stroke="#1F8AA3" stroke-width=".35" opacity=".7"/></g>`;
+  o += spot(200, 200, 190, 150, 0.12);
+  o += `<path d="M30 104 L112 70 M24 138 L96 108 M40 72 L118 44" stroke="${LIME}" stroke-width="6" stroke-linecap="round" opacity=".8"/>`;
+  // three hearts knocked aside
+  o += ssh(92, 330, 56, 8, 0.45, 5) + at("Kh", 90, 282, 66, -26, true);
+  o += ssh(316, 332, 56, 8, 0.45, 5) + at("Qh", 312, 286, 66, 22, true);
+  o += glowAt(210, 190, 90, "#7FE8F5", 0.45, 22) + ssh(216, 350, 70, 9, 0.5, 6);
+  o += at("9h", 214, 292, 62, -4);
+  o += at("As", 210, 188, 114, -9, true);
+  o += sparkle(298, 112, 10) + sparkle(120, 224, 6, "#FFF6C8", 0.8);
+  o += coin(338, 78, "4", 24);
+  return o;
+}
+
+/* Belote: a gingham bistro tablecloth, the Jack and the 9 of trumps with the King and Queen (belote-rebelote) */
+function beloteB() {
+  const gp = U("gp");
+  let o = `<defs><pattern id="${gp}" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><rect width="56" height="56" fill="#F6E7CC"/><rect width="28" height="56" fill="#C94A55" opacity=".5"/><rect width="56" height="28" fill="#C94A55" opacity=".5"/></pattern>` +
+    `<radialGradient id="${gp}v" cx="50%" cy="45%" r="70%"><stop offset=".5" stop-color="#2A0F10" stop-opacity="0"/><stop offset="1" stop-color="#2A0F10" stop-opacity=".55"/></radialGradient></defs>`;
+  o += `<rect width="400" height="400" fill="url(#${gp})"/><rect width="400" height="400" fill="url(#${gp}v)"/>`;
+  o += glowAt(300, 190, 90, "#FFD27A", 0.5, 24);
+  o += ssh(100, 326, 50, 7, 0.4, 5) + at("9h", 92, 246, 84, -15);
+  o += ssh(330, 340, 70, 8, 0.4, 5) + at("Kh", 296, 214, 88, 11, true) + at("Qh", 346, 240, 88, 21, true);
+  o += glowAt(200, 190, 76, "#FFD27A", 0.4, 18) + ssh(204, 276, 58, 8, 0.4, 5);
+  o += at("Jh", 198, 190, 108, -3, true);
+  o += sparkle(262, 98, 12) + sparkle(130, 108, 8) + sparkle(350, 130, 7, "#FFF6C8", 0.85);
+  return o;
+}
+
+/* Batak: a trick landing on the lake, ripples spreading, a small heart trump cutting the clubs */
+function batakB() {
+  let o = fullBg([[0, "#10708A"], [1, "#06303F"]]);
+  o += `<circle cx="206" cy="206" r="200" fill="#0B5A70" opacity=".5"/>`;
+  [46, 84, 124, 166, 210].forEach((r, i) => { o += `<circle cx="206" cy="206" r="${r}" fill="none" stroke="#B6F0F0" stroke-width="${3.2 - i * 0.45}" opacity="${f(0.5 - i * 0.08)}"/>`; });
+  o += spot(206, 206, 180, 160, 0.12);
+  o += lilyPad(62, 78, 44, 30, "7", 34) + lilyPad(346, 326, 36, 24) + lilyPad(54, 336, 26, 18) + lilyPad(352, 62, 24, 17);
+  o += sparkle(330, 130, 7) + sparkle(78, 196, 6, "#FFF6C8", 0.85);
+  o += at("Ac", 150, 176, 76, -14, true);
+  o += at("Kc", 258, 164, 76, 10, true);
+  o += at("9c", 170, 272, 72, 8);
+  o += glowAt(262, 262, 60, LIME, 0.55, 16) + at("4h", 262, 258, 84, -7);
+  o += `<g transform="rotate(-7 262 258)"><rect x="216" y="196" width="92" height="124" rx="12" fill="none" stroke="${LIME}" stroke-width="3" opacity=".9"/></g>`;
+  return o;
+}
+
+/* Pinochle: a double pinochle in the spotlight, two Queens of spades and two Jacks of diamonds, worth 300 */
+function pinochleB() {
+  const sp = U("pl");
+  let o = fullBg([[0, "#0E4D5F"], [1, "#04202B"]]);
+  o += `<defs><linearGradient id="${sp}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6D6" stop-opacity=".3"/><stop offset="1" stop-color="#FFF6D6" stop-opacity=".02"/></linearGradient></defs>`;
+  o += `<path d="M150 0 H250 L400 400 H0Z" fill="url(#${sp})"/>`;
+  o += `<ellipse cx="200" cy="330" rx="190" ry="34" fill="#FFF6D6" opacity=".14"/>`;
+  [[104, 160], [296, 160]].forEach(([cx]) => {
+    o += ssh(cx, 292, 74, 8, 0.5, 5);
+    o += at("Qs", cx - 32, 190, 84, -8, true) + at("Jd", cx + 30, 198, 84, 7, true);
+  });
+  o += glowAt(200, 190, 110, "#F7D25C", 0.2, 24);
+  o += sparkle(200, 96, 12) + sparkle(62, 88, 7) + sparkle(340, 96, 8) + sparkle(200, 268, 6, "#FFF6C8", 0.8);
+  // the 300 ribbon
+  o += `<path d="M96 312 L132 312 L132 350 L96 350 L110 331Z" fill="#B58A12"/><path d="M304 312 L268 312 L268 350 L304 350 L290 331Z" fill="#B58A12"/>`;
+  o += `<rect x="116" y="322" width="168" height="44" rx="10" fill="#C99A1E"/><rect x="116" y="316" width="168" height="44" rx="10" fill="#F7D25C"/>` + T(200, 339, "300", 34, "#3B2A00");
+  return o;
+}
+
 /* ---------- Pyramid Solitaire: a pyramid of cards on the lake, an 8 and a 5 lifting off together as a 13 ---------- */
 function pyramid() {
   const w = 50, h = 70, gx = 6, step = 34;
@@ -3825,7 +3921,7 @@ const COVERS = {
 void wordsearch, void crossword, void tictactoe, void connect4, void chess, void solitaire, void spider, void freecell, void mahjong, void g2048, void wordguess, void bubbleshooter, void jigsaw, void reversi, void watersort, void dominoes, void memory, void snake, void snakeN, void nonograms, void wordladder;
 void checkers;
 void airhockeyLake;
-void burracoA, void burracoB, void burracoC, void burracoD, void burracoE, void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
+void heartsB, void spadesB, void beloteB, void batakB, void pinochleB, void burracoA, void burracoB, void burracoC, void burracoD, void burracoE, void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
 
 const q = new URLSearchParams(location.search);
 if (q.has("render")) document.body.classList.add("render");
