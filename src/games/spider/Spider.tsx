@@ -461,6 +461,7 @@ export function Spider({ locale, suits }: { locale: Locale; suits?: 1 | 4 }) {
       <div ref={wrap} className={s.wrap}>
         {size.w > 0 && (
           <CardBoard
+              locale={locale}
             width={geo.width}
             height={geo.height}
             cw={geo.cw}

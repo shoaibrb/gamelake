@@ -655,6 +655,7 @@ export function Golf({ locale }: { locale: Locale }) {
               <SponsorBoardMark locale={locale} size={0.5} opacity={0.2} />
             </div>
             <CardBoard
+              locale={locale}
               width={geo.width}
               height={geo.height}
               cw={geo.cw}

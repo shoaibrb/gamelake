@@ -627,7 +627,7 @@ const QUICK: Record<string, Quick> = {
   burraco: {
     en: ["Draw a card, or take the discard pile if its top card fits a meld.", "Lay down 3+ cards of one rank or one suit in a row. Jokers and 2s are wild.", "Make a burraco of 7 cards for a big bonus, then go out."],
     es: ["Roba una carta, o coge los descartes si la de arriba encaja en una combinación.", "Baja 3 o más cartas del mismo número o palo en escalera. Jokers y 2 son comodines.", "Forma un burraco de 7 cartas para un gran bono y cierra."],
-    pt: ["Compre uma carta, ou pegue o descarte se a de cima encaixar em um jogo.", "Baixe 3+ cartas do mesmo número ou naipe em sequência. Coringas e 2 são curingas.", "Faça um buraco de 7 cartas para um bônus grande e bata."],
+    pt: ["Compre uma carta, ou pegue o descarte se a de cima encaixar em um jogo.", "Baixe 3+ cartas do mesmo número ou naipe em sequência. Coringas e 2 são curingas.", "Faça uma canastra de 7 cartas para um bônus grande e bata."],
     tr: ["Bir kart çek ya da üstteki kart bir seriye uyuyorsa atılanları al.", "Aynı sayıdan ya da aynı renkten ardışık 3+ kart aç. Jokerler ve 2'ler jokerdir.", "7 kartlık burraco yap, büyük bonus kazan, sonra bitir."],
     fr: ["Pioche une carte, ou prends la défausse si sa carte du dessus va dans une combinaison.", "Pose 3 cartes ou plus de même valeur ou de même couleur à la suite. Jokers et 2 sont des jokers.", "Fais un burraco de 7 cartes pour un gros bonus, puis ferme."],
     de: ["Zieh eine Karte oder nimm die Ablage, wenn ihre oberste Karte in eine Reihe passt.", "Leg 3+ Karten gleichen Werts oder gleicher Farbe in Folge aus. Joker und 2er sind wild.", "Bau einen Burraco aus 7 Karten für einen dicken Bonus und geh raus."],

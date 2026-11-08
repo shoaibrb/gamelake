@@ -7,18 +7,18 @@ const article: TranslatedArticle = {
   title: "Como ganhar no Buraco: dicas de estratégia",
   seoTitle: "Como ganhar no Buraco: 7 dicas de estratégia | GameLake",
   description:
-    "Como ganhar no Buraco: quando pegar o descarte, como fazer um buraco limpo, quando pegar o pozzetto, o que descartar e como bater primeiro.",
+    "Como ganhar no Buraco: quando pegar o descarte, como fazer uma canastra limpa, quando pegar o morto, o que descartar e como bater primeiro.",
   published: "2026-11-08",
   updated: "2026-11-08",
   answer:
-    "**Para ganhar no Buraco, faça um buraco limpo cedo, pegue o descarte quando ele aumentar um jogo e pegue o pozzetto antes de a mão acabar.** Um buraco limpo vale 200, o dobro de um sujo. Guarde coringas e 2 para lacunas que não dá para preencher de outro jeito, descarte cartas que não ajudem o Hops e baixe as cartas altas antes de bater.",
+    "**Para ganhar no Buraco, faça uma canastra limpa cedo, pegue o descarte quando ele aumentar um jogo e pegue o morto antes de a mão acabar.** Uma canastra limpa vale 200, o dobro de uma suja. Guarde coringas e 2 para lacunas que não dá para preencher de outro jeito, descarte cartas que não ajudem o Hops e baixe as cartas altas antes de bater.",
   sections: [
     {
-      heading: "1. Busque um buraco limpo",
+      heading: "1. Busque uma canastra limpa",
       blocks: [
         {
           type: "p",
-          text: "Um buraco limpo (sem curinga) marca **+200**; um sujo marca +100. Comece uma sequência de um naipe e vá juntando cartas naturais. Use um curinga só para preencher uma lacuna que você não pode esperar, e pense duas vezes antes de pôr um curinga em uma sequência que já tem 6 cartas.",
+          text: "Uma canastra limpa (sem curinga) marca **+200**; uma suja marca +100. Comece uma sequência de um naipe e vá juntando cartas naturais. Use um curinga só para preencher uma lacuna que você não pode esperar, e pense duas vezes antes de pôr um curinga em uma sequência que já tem 6 cartas.",
         },
         {
           type: "diagram",
@@ -31,7 +31,7 @@ const article: TranslatedArticle = {
             ],
           },
           alt: "Uma sequência de sete espadas, do cinco ao valete.",
-          caption: "Sete espadas naturais: um buraco limpo.",
+          caption: "Sete espadas naturais: uma canastra limpa.",
         },
       ],
     },
@@ -58,11 +58,11 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "4. Pegue o pozzetto cedo",
+      heading: "4. Pegue o morto cedo",
       blocks: [
         {
           type: "p",
-          text: "Esvaziar a mão uma vez dá a você 11 cartas novas. Faça isso **antes** de a mão estar perto do fim, porque você perde **100 pontos** se a mão acabar sem você tê-lo pego. Ele também dá mais material para um buraco.",
+          text: "Esvaziar a mão uma vez dá a você 11 cartas novas. Faça isso **antes** de a mão estar perto do fim, porque você perde **100 pontos** se a mão acabar sem você tê-lo pego. Ele também dá mais material para uma canastra.",
         },
       ],
     },
@@ -71,7 +71,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Você precisa de um buraco na mesa e do pozzetto já pego. Conte as cartas da mão: com um buraco baixado, você pode baixar todas menos uma e descartar a última para bater e ganhar **+100**. Sem um buraco, mantenha pelo menos duas cartas na mão.",
+          text: "Você precisa de uma canastra na mesa e do morto já pego. Conte as cartas da mão: com uma canastra baixada, você pode baixar todas menos uma e descartar a última para bater e ganhar **+100**. Sem uma canastra, mantenha pelo menos duas cartas na mão.",
         },
       ],
     },
@@ -97,7 +97,7 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Como se ganha no Buraco?",
-      "Faça um buraco limpo, pegue o pozzetto cedo, pegue o descarte quando ele aumentar um jogo e bata antes do adversário.",
+      "Faça uma canastra limpa, pegue o morto cedo, pegue o descarte quando ele aumentar um jogo e bata antes do adversário.",
     ],
     [
       "Quando devo pegar o descarte?",
@@ -105,7 +105,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Devo usar coringas e 2 cedo?",
-      "Em geral não. Guarde-os para lacunas que não dá para preencher com cartas naturais, assim seu buraco pode ficar limpo.",
+      "Em geral não. Guarde-os para lacunas que não dá para preencher com cartas naturais, assim sua canastra pode ficar limpa.",
     ],
     [
       "Que cartas devo descartar?",
@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Vale a pena bater rápido?",
-      "Sim, se você tem um buraco: bater marca +100 e deixa o adversário com cartas na mão que contam contra ele.",
+      "Sim, se você tem uma canastra: bater marca +100 e deixa o adversário com cartas na mão que contam contra ele.",
     ],
   ],
   related: ["how-to-play-burraco", "burraco-rules", "burraco-scoring"],

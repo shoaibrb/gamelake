@@ -7,18 +7,18 @@ const article: TranslatedArticle = {
   title: "Como jogar Buraco: guia simples para dois jogadores",
   seoTitle: "Como jogar Buraco: guia simples para 2 | GameLake",
   description:
-    "Como jogar Buraco (canastra) a dois: distribuição, compra, jogos e sequências, buraco de 7 cartas, pozzetto e como bater. Passo a passo, com imagens.",
+    "Como jogar Buraco a dois: distribuição, compra, trincas e sequências, canastra de 7 cartas, o morto e como bater. Passo a passo, com imagens.",
   published: "2026-11-08",
   updated: "2026-11-08",
   answer:
-    "**O Buraco, também conhecido como canastra, é um jogo de cartas estilo rummy: na sua vez você compra uma carta (ou pega o descarte), baixa jogos e descarta uma carta.** Um jogo tem 3 ou mais cartas do mesmo número, ou do mesmo naipe em sequência. Um jogo de **7 cartas é um buraco**, com um bônus grande. Esvazie a mão, pegue sua segunda mão de 11 cartas (o pozzetto) e bata com um buraco na mesa para encerrar a mão. Vence quem chegar primeiro a 2005 pontos.",
+    "**O Buraco é um jogo de cartas estilo rummy: na sua vez você compra uma carta (ou pega o descarte), baixa jogos e descarta uma carta.** Um jogo tem 3 ou mais cartas do mesmo número, ou do mesmo naipe em sequência. Um jogo de **7 cartas é uma canastra**, com um bônus grande. Esvazie a mão, pegue sua segunda mão de 11 cartas (o morto) e bata com uma canastra na mesa para encerrar a mão. Vence quem chegar primeiro a 2005 pontos.",
   sections: [
     {
       heading: "O que você precisa",
       blocks: [
         {
           type: "p",
-          text: "O Buraco usa **dois baralhos e quatro coringas: 108 cartas**. O jogo é o *Burraco* italiano, e no Brasil se chama Buraco. Com dois jogadores, cada um recebe **13 cartas**. Dois montes extras de **11 cartas** (os *pozzetti*, no singular *pozzetto*) ficam separados, um para cada jogador. Uma carta é virada para começar o descarte e o resto é o monte.",
+          text: "O Buraco usa **dois baralhos e quatro coringas: 108 cartas**. O jogo é o *Burraco* italiano, e no Brasil se chama Buraco. Com dois jogadores, cada um recebe **13 cartas**. Dois montes extras de **11 cartas** (os *mortos*; na Itália se chamam *pozzetti*) ficam separados, um para cada jogador. Uma carta é virada para começar o descarte e o resto é o monte.",
         },
         {
           type: "p",
@@ -111,28 +111,28 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Buraco: o jogo de 7 cartas",
+      heading: "Canastra: o jogo de 7 cartas",
       blocks: [
         {
           type: "p",
-          text: "Quando um jogo chega a **7 cartas**, ele é um **buraco**. Você ganha um bônus: **+200 se não tiver curinga (limpo)** e **+100 se tiver (sujo)**. Você pode continuar juntando cartas a uma sequência até 14 cartas.",
+          text: "Quando um jogo chega a **7 cartas**, ele vira uma **canastra**. Você ganha um bônus: **+200 se não tiver curinga (limpa)** e **+100 se tiver (suja)**. Você pode continuar juntando cartas a uma sequência até 14 cartas.",
         },
         {
           type: "p",
-          text: "Mantenha os buracos limpos sempre que puder. Um buraco limpo vale o dobro de um sujo.",
+          text: "Mantenha as canastras limpas sempre que puder. Uma canastra limpa vale o dobro de uma suja.",
         },
       ],
     },
     {
-      heading: "O pozzetto e bater",
+      heading: "O morto e bater",
       blocks: [
         {
           type: "p",
-          text: "Na primeira vez que a sua mão ficar vazia (ao baixar ou descartar a última carta), você pega o seu **pozzetto** (11 cartas) e continua jogando. Se a mão terminar e você nunca o tiver pegado, **perde 100 pontos**.",
+          text: "Na primeira vez que a sua mão ficar vazia (ao baixar ou descartar a última carta), você pega o seu **morto** (11 cartas) e continua jogando. Se a mão terminar e você nunca o tiver pegado, **perde 100 pontos**.",
         },
         {
           type: "p",
-          text: "Para **bater** de vez você precisa de um **pozzetto já pego e de pelo menos um buraco** na mesa. Depois baixe ou descarte a última carta: você ganha **+100** e a mão é pontuada. As cartas que sobram na mão do adversário contam contra ele.",
+          text: "Para **bater** de vez você precisa **já ter pego o morto e ter pelo menos uma canastra** na mesa. Depois baixe ou descarte a última carta: você ganha **+100** e a mão é pontuada. As cartas que sobram na mão do adversário contam contra ele.",
         },
         {
           type: "tip",
@@ -144,7 +144,7 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Quantas cartas cada um recebe no Buraco para dois?",
-      "13 cartas cada um, mais um pozzetto separado de 11 cartas para cada jogador.",
+      "13 cartas cada um, mais um morto separado de 11 cartas para cada jogador.",
     ],
     [
       "Posso pegar o descarte quando eu quiser?",
@@ -156,11 +156,11 @@ const article: TranslatedArticle = {
     ],
     [
       "O que preciso para bater?",
-      "Você precisa ter pego o pozzetto e ter pelo menos um buraco (um jogo de 7 ou mais cartas) na mesa.",
+      "Você precisa ter pego o morto e ter pelo menos uma canastra (um jogo de 7 ou mais cartas) na mesa.",
     ],
     [
-      "Qual é a diferença entre limpo e sujo?",
-      "Um buraco limpo não tem curinga e vale +200; um sujo tem um curinga e vale +100.",
+      "Qual é a diferença entre canastra limpa e suja?",
+      "Uma canastra limpa não tem curinga e vale +200; uma suja tem um curinga e vale +100.",
     ],
   ],
   related: ["burraco-rules", "burraco-scoring", "burraco-strategy"],

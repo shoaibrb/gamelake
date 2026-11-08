@@ -500,6 +500,7 @@ export function FreeCell({ locale }: { locale: Locale }) {
       <div ref={wrap} className={s.wrap}>
         {size.w > 0 && (
           <CardBoard
+              locale={locale}
             width={geo.width}
             height={geo.height}
             cw={geo.cw}

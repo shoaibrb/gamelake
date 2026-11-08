@@ -6,6 +6,7 @@ import { Face } from "./Face";
 import s from "./cards.module.css";
 import { SUIT_PATHS } from "./suits";
 import { useSponsorBack } from "../shared/SponsorContext";
+import type { Locale } from "@/lib/i18n";
 
 export function SuitIcon({ suit, className }: { suit: number; className?: string }) {
   return (
@@ -15,8 +16,23 @@ export function SuitIcon({ suit, className }: { suit: number; className?: string
   );
 }
 
-const SUIT_NAMES = ["spades", "hearts", "diamonds", "clubs"];
-export const cardName = (c: Card) => `${RANKS[rankOf(c) - 1]} of ${SUIT_NAMES[suitOf(c)]}`;
+/** Spoken card names (aria labels) per language: Ace, Jack, Queen, King, the four suits, and the word order. */
+const NAMES: Record<Locale, { r: [string, string, string, string]; s: [string, string, string, string]; f: (r: string, s: string) => string }> = {
+  en: { r: ["Ace", "Jack", "Queen", "King"], s: ["spades", "hearts", "diamonds", "clubs"], f: (r, s) => `${r} of ${s}` },
+  es: { r: ["As", "Jota", "Reina", "Rey"], s: ["picas", "corazones", "diamantes", "tréboles"], f: (r, s) => `${r} de ${s}` },
+  pt: { r: ["Ás", "Valete", "Dama", "Rei"], s: ["espadas", "copas", "ouros", "paus"], f: (r, s) => `${r} de ${s}` },
+  fr: { r: ["As", "Valet", "Dame", "Roi"], s: ["pique", "cœur", "carreau", "trèfle"], f: (r, s) => `${r} de ${s}` },
+  it: { r: ["Asso", "Fante", "Donna", "Re"], s: ["picche", "cuori", "quadri", "fiori"], f: (r, s) => `${r} di ${s}` },
+  de: { r: ["Ass", "Bube", "Dame", "König"], s: ["Pik", "Herz", "Karo", "Kreuz"], f: (r, s) => `${s} ${r}` },
+  pl: { r: ["As", "Walet", "Dama", "Król"], s: ["pik", "kier", "karo", "trefl"], f: (r, s) => `${r} ${s}` },
+  tr: { r: ["As", "Vale", "Kız", "Papaz"], s: ["maça", "kupa", "karo", "sinek"], f: (r, s) => `${s} ${r}` },
+};
+export const cardName = (c: Card, locale: Locale = "en") => {
+  const n = NAMES[locale] ?? NAMES.en;
+  const k = rankOf(c);
+  const r = k === 1 ? n.r[0] : k === 11 ? n.r[1] : k === 12 ? n.r[2] : k === 13 ? n.r[3] : RANKS[k - 1];
+  return n.f(r, n.s[suitOf(c)]);
+};
 
 /* ------------------------------------------------------------------ */
 /* Board                                                               */
@@ -44,6 +60,8 @@ export type BoardPile = {
 };
 
 type Props = {
+  /** Language of the spoken card names (aria labels). */
+  locale?: Locale;
   width: number;
   height: number;
   cw: number;
@@ -98,7 +116,7 @@ function layout(piles: BoardPile[], ch: number) {
   return { pos, bottoms };
 }
 
-export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop, hint, className, ariaLabel, marks, canDrop }: Props) {
+export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop, hint, className, ariaLabel, marks, canDrop, locale = "en" }: Props) {
   const { pos, bottoms } = useMemo(() => layout(piles, ch), [piles, ch]);
   // a sponsor's picture on the card backs (set per game in the admin portal)
   const sponsorBack = useSponsorBack();
@@ -261,7 +279,7 @@ export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop
           style={{ transform: `translate3d(${p.x}px, ${p.y}px, 0)`, zIndex: p.z, "--x": `${p.x}px`, "--y": `${p.y}px` } as CSSProperties}
           onPointerDown={(e) => down(e, p.pile, p.index)}
           role={p.up ? "button" : undefined}
-          aria-label={p.up ? cardName(id) : undefined}
+          aria-label={p.up ? cardName(id, locale) : undefined}
           tabIndex={p.up && canPick(p.pile, p.index) ? 0 : -1}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {

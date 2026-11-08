@@ -7,18 +7,18 @@ const article: TranslatedArticle = {
   title: "Regras do Buraco: jogos, curingas, descarte e como bater",
   seoTitle: "Regras do Buraco: jogos, curingas e bater | GameLake",
   description:
-    "As regras do Buraco (canastra) para dois: distribuição, sequências e trincas, coringas e 2, pegar o descarte, o pozzetto e como termina a mão.",
+    "As regras do Buraco para dois: distribuição, sequências e trincas, coringas e 2, pegar o descarte, a canastra, o morto e como termina a mão.",
   published: "2026-11-08",
   updated: "2026-11-08",
   answer:
-    "**O Buraco se joga com 108 cartas (dois baralhos e quatro coringas).** Cada jogador recebe 13 cartas e um pozzetto de 11. Na sua vez você compra ou pega o descarte, pode baixar jogos e deve descartar. Os jogos são trincas do mesmo número ou sequências do mesmo naipe, **com pelo menos 3 cartas e no máximo um curinga** (coringas e 2). Você só pode bater depois de pegar o pozzetto e com um buraco (7 ou mais cartas) na mesa.",
+    "**O Buraco se joga com 108 cartas (dois baralhos e quatro coringas).** Cada jogador recebe 13 cartas e um morto de 11. Na sua vez você compra ou pega o descarte, pode baixar jogos e deve descartar. Os jogos são trincas do mesmo número ou sequências do mesmo naipe, **com pelo menos 3 cartas e no máximo um curinga** (coringas e 2). Você só pode bater depois de pegar o morto e com uma canastra (7 ou mais cartas) na mesa.",
   sections: [
     {
       heading: "A distribuição",
       blocks: [
         {
           type: "p",
-          text: "Embaralhe os dois baralhos com os quatro coringas. Dê **13 cartas a cada jogador** e depois dois montes separados de **11 cartas** (os pozzetti). Vire uma carta para começar o descarte. O resto forma o monte. Começa quem não deu as cartas.",
+          text: "Embaralhe os dois baralhos com os quatro coringas. Dê **13 cartas a cada jogador** e depois dois montes separados de **11 cartas** (os mortos). Vire uma carta para começar o descarte. O resto forma o monte. Começa quem não deu as cartas.",
         },
       ],
     },
@@ -85,20 +85,20 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Buracos",
+      heading: "Canastras",
       blocks: [
         {
           type: "p",
-          text: "Um jogo de **7 ou mais cartas é um buraco**. Sem nenhum curinga é um **buraco limpo**, com um é um **buraco sujo**. Veja os bônus em [Pontuação do Buraco](/pt/guias/pontuacao-buraco/).",
+          text: "Um jogo de **7 ou mais cartas é uma canastra**. Sem nenhum curinga é uma **canastra limpa**, com um é uma **canastra suja**. Veja os bônus em [Pontuação do Buraco](/pt/guias/pontuacao-buraco/).",
         },
       ],
     },
     {
-      heading: "O pozzetto",
+      heading: "O morto",
       blocks: [
         {
           type: "p",
-          text: "Cada lado tem um pozzetto. Na primeira vez que a sua mão ficar vazia (ao baixar ou ao descartar a última carta), você o pega e continua. Se uma mão terminar e você nunca tiver pego o pozzetto, perde **100 pontos**.",
+          text: "Cada lado tem um morto. Na primeira vez que a sua mão ficar vazia (ao baixar ou ao descartar a última carta), você o pega e continua. Se uma mão terminar e você nunca tiver pego o morto, perde **100 pontos**.",
         },
       ],
     },
@@ -107,7 +107,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Para encerrar a mão você precisa ter **pego o pozzetto** e ter **pelo menos um buraco** na mesa. Baixe ou descarte a última carta para bater. Enquanto não tiver um buraco, você não pode esvaziar a mão: o jogo não deixa baixar nem descartar de um jeito que o deixe sem carta para jogar fora.",
+          text: "Para encerrar a mão você precisa ter **pego o morto** e ter **pelo menos uma canastra** na mesa. Baixe ou descarte a última carta para bater. Enquanto não tiver uma canastra, você não pode esvaziar a mão: o jogo não deixa baixar nem descartar de um jeito que o deixe sem carta para jogar fora.",
         },
         {
           type: "p",
@@ -135,7 +135,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Quando termina uma mão?",
-      "Quando um jogador bate com um buraco e o pozzetto pego, ou quando o monte acaba e a carta de cima do descarte não pode ser usada.",
+      "Quando um jogador bate com uma canastra e o morto pego, ou quando o monte acaba e a carta de cima do descarte não pode ser usada.",
     ],
   ],
   related: ["how-to-play-burraco", "burraco-scoring", "burraco-strategy"],

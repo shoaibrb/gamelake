@@ -1387,7 +1387,7 @@ export function Hearts({ locale }: { locale: Locale }) {
                 key={`t${x.c}`}
                 className={`${cs.card} ${isRed(x.c) ? cs.red : cs.black} ${s.trickCard} ${s.fromSeat}`}
                 style={style}
-                aria-label={cardName(x.c)}
+                aria-label={cardName(x.c, locale)}
               >
                 <CardFace c={x.c} compact={geo.cw < 46} />
               </div>
@@ -1424,7 +1424,7 @@ export function Hearts({ locale }: { locale: Locale }) {
                 }
                 onClick={() => tapCard(card)}
                 onKeyDown={(e) => onHandKey(e, i)}
-                aria-label={cardName(card)}
+                aria-label={cardName(card, locale)}
                 aria-pressed={passing ? picked : undefined}
                 aria-disabled={myTurn && !legal ? true : undefined}
               >

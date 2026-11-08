@@ -7,11 +7,11 @@ const article: TranslatedArticle = {
   title: "Pontuação do Buraco: valor das cartas, bônus e penalidades",
   seoTitle: "Pontuação do Buraco: valor das cartas e bônus | GameLake",
   description:
-    "Como funciona a pontuação do Buraco: valor das cartas, +200 buraco limpo e +100 sujo, +100 por bater, -100 sem pozzetto e como se soma o total da mão.",
+    "Como funciona a pontuação do Buraco: valor das cartas, +200 canastra limpa e +100 suja, +100 por bater, -100 sem morto e como se soma o total da mão.",
   published: "2026-11-08",
   updated: "2026-11-08",
   answer:
-    "**No Buraco você marca o valor de cada carta dos seus jogos, mais os bônus, menos as cartas que sobram na mão.** As cartas valem **Ás 15, 2 20, coringa 30, de 8 a Rei 10 e de 3 a 7 cinco**. Um buraco limpo soma **200**, um sujo **100**, bater **100**, e você perde **100 se nunca pegou o pozzetto**. Vence quem chegar primeiro a 2005 (1005 na partida rápida).",
+    "**No Buraco você marca o valor de cada carta dos seus jogos, mais os bônus, menos as cartas que sobram na mão.** As cartas valem **Ás 15, 2 20, coringa 30, de 8 a Rei 10 e de 3 a 7 cinco**. Uma canastra limpa soma **200**, uma suja **100**, bater **100**, e você perde **100 se nunca pegou o morto**. Vence quem chegar primeiro a 2005 (1005 na partida rápida).",
   sections: [
     {
       heading: "Valor das cartas",
@@ -38,10 +38,10 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["Evento", "Pontos"],
           rows: [
-            ["Buraco limpo (7+ cartas, sem curinga)", "+200"],
-            ["Buraco sujo (7+ cartas com um curinga)", "+100"],
+            ["Canastra limpa (7+ cartas, sem curinga)", "+200"],
+            ["Canastra suja (7+ cartas com um curinga)", "+100"],
             ["Bater (encerrar a mão)", "+100"],
-            ["Nunca pegou o pozzetto", "−100"],
+            ["Nunca pegou o morto", "−100"],
             ["Cada carta que sobra na mão", "− seu valor"],
           ],
         },
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
           },
           alt: "Uma sequência de sete copas, do quatro ao dez.",
           caption:
-            "Um buraco limpo: 5+5+5+5+10+10+10 = 50 pelas cartas, mais 200 = 250.",
+            "Uma canastra limpa: 5+5+5+5+10+10+10 = 50 pelas cartas, mais 200 = 250.",
         },
       ],
     },
@@ -66,13 +66,13 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Suponha que você bateu com um buraco limpo (250, como acima), uma trinca de três reis (30) e mais um jogo de 8♠ 9♠ 10♠ (30). Você também pegou o pozzetto e não tem mais cartas na mão.",
+          text: "Suponha que você bateu com uma canastra limpa (250, como acima), uma trinca de três reis (30) e mais um jogo de 8♠ 9♠ 10♠ (30). Você também pegou o morto e não tem mais cartas na mão.",
         },
         {
           type: "ul",
           items: [
             "Cartas nos jogos: 50 + 30 + 30 = **110**",
-            "Bônus de buraco limpo: **+200**",
+            "Bônus de canastra limpa: **+200**",
             "Bater: **+100**",
             "Total: **410**",
           ],
@@ -95,15 +95,15 @@ const article: TranslatedArticle = {
   ],
   faq: [
     [
-      "Quanto vale um buraco?",
-      "Um buraco limpo vale +200 e um sujo +100, além do valor das suas cartas.",
+      "Quanto vale uma canastra?",
+      "Uma canastra limpa vale +200 e uma suja +100, além do valor das suas cartas.",
     ],
     [
       "Quanto vale um coringa no Buraco?",
       "30 pontos, a carta mais valiosa. Um 2 vale 20 e um Ás 15.",
     ],
     [
-      "O que acontece se eu nunca pegar o pozzetto?",
+      "O que acontece se eu nunca pegar o morto?",
       "Você perde 100 pontos no fim da mão.",
     ],
     [

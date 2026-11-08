@@ -1094,7 +1094,7 @@ export function Cribbage({ locale }: { locale: Locale }) {
                   zIndex: p.z,
                 } as CSSProperties
               }
-              aria-label={p.c !== null ? cardName(p.c) : undefined}
+              aria-label={p.c !== null ? cardName(p.c, locale) : undefined}
               aria-hidden={p.c === null ? true : undefined}
             >
               {p.c !== null ? <CardFace c={p.c} compact={p.w < 46} /> : renderBack()}
@@ -1150,7 +1150,7 @@ export function Cribbage({ locale }: { locale: Locale }) {
                 }
                 onClick={() => tapCard(card)}
                 onKeyDown={(e) => onHandKey(e, i)}
-                aria-label={cardName(card)}
+                aria-label={cardName(card, locale)}
                 aria-pressed={discarding ? picked : undefined}
                 aria-disabled={myTurn && !ok ? true : undefined}
               >
@@ -1200,7 +1200,7 @@ export function Cribbage({ locale }: { locale: Locale }) {
                     className={`${s.showSlot} ${i === 4 ? s.showStarter : ""}`}
                     style={{ width: geo.tw, height: geo.th, "--cw": `${geo.tw}px`, "--ch": `${geo.th}px`, animationDelay: `${i * 60}ms` } as CSSProperties}
                   >
-                    <span className={`${cs.card} ${isRed(cc) ? cs.red : cs.black} ${lit.has(cc) ? s.lit : ""}`} aria-label={cardName(cc)}>
+                    <span className={`${cs.card} ${isRed(cc) ? cs.red : cs.black} ${lit.has(cc) ? s.lit : ""}`} aria-label={cardName(cc, locale)}>
                       <CardFace c={cc} compact={geo.tw < 46} />
                     </span>
                   </span>
