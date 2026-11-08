@@ -17,13 +17,20 @@ export function dailyMetadata(locale: Locale) {
 export function DailyHubView({ locale }: { locale: Locale }) {
   const items = dailyItems(locale);
   const t = retentionStrings[locale].hub;
+  const url = `${siteUrl}${dailyHubPath(locale)}`;
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "ItemList",
+    "@type": "CollectionPage",
     name: t.title,
+    description: t.metaDescription,
+    url,
     inLanguage: hreflang[locale],
-    url: `${siteUrl}${dailyHubPath(locale)}`,
-    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, url: `${siteUrl}${it.href}` })),
+    isPartOf: { "@type": "WebSite", name: "GameLake", url: siteUrl },
+    mainEntity: {
+      "@type": "ItemList",
+      name: t.title,
+      itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, url: `${siteUrl}${it.href}` })),
+    },
   };
   return (
     <SiteShell locale={locale} alternates={dailyAlternates}>

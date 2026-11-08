@@ -12,7 +12,8 @@ import {
 } from "@/lib/guides";
 import { isLocale, prefixedLocales } from "@/lib/i18n";
 import { defaultGameDescription, defaultGameTitle, gameSeoFor } from "@/lib/gameTitles";
-import { pageMetadata, partialMetadata } from "@/lib/seo";
+import type { Viewport } from "next";
+import { pageMetadata, partialMetadata, textViewport, viewport } from "@/lib/seo";
 import { findVariantBySlug, parentOf, variantAlternates, variants } from "@/lib/variants";
 
 /**
@@ -30,6 +31,12 @@ export function generateStaticParams() {
     ...variants.map((v) => ({ lang, segment: gamesSegment[lang], slug: v.slug[lang] })),
     ...localizedArticles(lang).map((a) => ({ lang, segment: guidesSegment[lang], slug: a.slug })),
   ]);
+}
+
+/** Guides can be pinch-zoomed; game pages keep the lock. */
+export async function generateViewport({ params }: { params: Params }): Promise<Viewport> {
+  const r = await resolve(params);
+  return r?.kind === "guide" ? textViewport : viewport;
 }
 
 async function resolve(params: Params) {

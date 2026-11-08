@@ -4,6 +4,19 @@ import { hreflang, locales, type Locale } from "./i18n";
 export const siteUrl = "https://gamelake.com";
 
 /**
+ * Reading pages (guides, About, Privacy, Terms) let people pinch-zoom the text. Games keep the lock above.
+ */
+export const textViewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  // set explicitly: Next keeps the layout's lock for any field a page leaves out
+  maximumScale: 5,
+  userScalable: true,
+  viewportFit: "cover",
+  themeColor: "#0A1F2B",
+};
+
+/**
  * No pinch/auto zoom: this is a game, and iPhones otherwise zoom into text
  * fields and leave the page scrolled sideways. Inputs are also kept at 16px,
  * which is the other half of the iPhone zoom rule.

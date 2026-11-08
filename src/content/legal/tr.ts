@@ -44,7 +44,7 @@ const tr: LegalSet = {
   },
   privacy: {
     title: "Gizlilik Politikası",
-    description: "GameLake neleri, neden saklar ve bunları nasıl silebilirsiniz.",
+    description: "GameLake cihazınızda ve sunucularında neleri, neden ve ne kadar süre saklar; seçimleriniz, haklarınız ve bunları nasıl silebileceğiniz.",
     updated: "2026-11-07",
     sections: [
       {
@@ -126,7 +126,7 @@ const tr: LegalSet = {
   },
   terms: {
     title: "Kullanım Koşulları",
-    description: "GameLake'i kullanmanın basit kuralları.",
+    description: "GameLake'i kullanmanın basit kuralları: hesaplar ve takma adlar, adil oyun, içeriğimiz, oyunlarımızı gömme, oyun gönderimleri ve değişiklikler.",
     updated: "2026-11-01",
     sections: [
       {

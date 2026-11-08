@@ -44,7 +44,7 @@ const en: LegalSet = {
   },
   privacy: {
     title: "Privacy Policy",
-    description: "What GameLake stores, why, and how to delete it.",
+    description: "What GameLake stores on your device and our servers, why, how long we keep it, your choices and rights, and how to delete it.",
     updated: "2026-11-07",
     sections: [
       {
@@ -126,7 +126,7 @@ const en: LegalSet = {
   },
   terms: {
     title: "Terms of Use",
-    description: "The simple rules for using GameLake.",
+    description: "The simple rules for using GameLake: accounts and nicknames, playing fair, our content, embedding our games, game submissions and changes.",
     updated: "2026-11-01",
     sections: [
       {

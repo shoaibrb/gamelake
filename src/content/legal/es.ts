@@ -44,7 +44,7 @@ const es: LegalSet = {
   },
   privacy: {
     title: "Política de privacidad",
-    description: "Qué guarda GameLake, por qué y cómo eliminarlo.",
+    description: "Qué guarda GameLake en tu dispositivo y en nuestros servidores, por qué, cuánto tiempo, tus opciones y derechos, y cómo eliminarlo.",
     updated: "2026-11-07",
     sections: [
       {
@@ -126,7 +126,7 @@ const es: LegalSet = {
   },
   terms: {
     title: "Condiciones de uso",
-    description: "Las reglas sencillas para usar GameLake.",
+    description: "Las reglas sencillas para usar GameLake: cuentas y apodos, juego limpio, nuestro contenido, incrustar nuestros juegos, envíos de juegos y cambios.",
     updated: "2026-11-01",
     sections: [
       {

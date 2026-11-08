@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { gameOf } from "@/content/articles";
+import { creditsFor, type Person } from "@/content/authors";
 import type { Block } from "@/content/articles/types";
 import { coverUrl, coverAlt } from "@/lib/games";
 import { guideStrings } from "@/lib/guideStrings";
@@ -201,6 +202,37 @@ function PlayButton({ article }: { article: LocalizedArticle }) {
   );
 }
 
+function Names({ people }: { people: Person[] }) {
+  return people.map((p, i) => (
+    <span key={p.name}>
+      {i > 0 && ", "}
+      <a href={p.url} rel="author noopener" target="_blank">
+        {p.name}
+      </a>
+    </span>
+  ));
+}
+
+/** "Written by ..." and/or "Edited by ..."; the team line when nobody is named. */
+function Credits({ credit, t }: { credit: ReturnType<typeof creditsFor>; t: (typeof guideStrings)[Locale] }) {
+  if (!credit.written.length && !credit.edited.length) return <>{t.byTeam}</>;
+  return (
+    <>
+      {credit.written.length > 0 && (
+        <>
+          {t.writtenBy} <Names people={credit.written} />
+        </>
+      )}
+      {credit.written.length > 0 && credit.edited.length > 0 && " · "}
+      {credit.edited.length > 0 && (
+        <>
+          {t.editedBy} <Names people={credit.edited} />
+        </>
+      )}
+    </>
+  );
+}
+
 /** A strategy guide in any language (English or a translation). */
 export function ArticleView({ article }: { article: LocalizedArticle }) {
   const { locale } = article;
@@ -219,6 +251,13 @@ export function ArticleView({ article }: { article: LocalizedArticle }) {
     url: siteUrl,
     logo: { "@type": "ImageObject", url: `${siteUrl}/icon-512.png` },
   };
+  const credit = creditsFor(article.source);
+  const person = (p: Person) => ({
+    "@type": "Person",
+    name: p.name,
+    url: p.url,
+    ...(p.sameAs ? { sameAs: p.sameAs } : {}),
+  });
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -230,7 +269,10 @@ export function ArticleView({ article }: { article: LocalizedArticle }) {
       inLanguage: hreflang[locale],
       datePublished: article.published,
       dateModified: article.updated,
-      author: { "@type": "Organization", name: "GameLake", url: siteUrl },
+      author: credit.written.length
+        ? credit.written.map(person)
+        : { "@type": "Organization", name: "GameLake", url: siteUrl },
+      ...(credit.edited.length ? { editor: credit.edited.map(person) } : {}),
       publisher,
       ...(cover ? { image: `${siteUrl}${cover}` } : {}),
       about: {
@@ -289,7 +331,7 @@ export function ArticleView({ article }: { article: LocalizedArticle }) {
           <div className={g.ctaRow}>
             <PlayButton article={article} />
             <p className={g.byline}>
-              {t.byTeam} · {t.published}{" "}
+              <Credits credit={credit} t={t} /> · {t.published}{" "}
               <time dateTime={article.published}>
                 {formatDate(article.published, locale)}
               </time>

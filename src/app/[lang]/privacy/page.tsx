@@ -1,3 +1,4 @@
+import { textViewport } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { LegalView, legalMetadata } from "@/components/LegalView";
 import { isLocale, prefixedLocales } from "@/lib/i18n";
@@ -20,3 +21,5 @@ export default async function LocalePrivacyPage({ params }: { params: Params }) 
   if (!isLocale(lang)) notFound();
   return <LegalView locale={lang} kind="privacy" />;
 }
+
+export const viewport = textViewport;

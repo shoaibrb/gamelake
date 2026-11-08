@@ -22,6 +22,9 @@ export type GuideStrings = {
   /** Appended to the game's blurb in the play card. */
   freeInBrowser: string;
   byTeam: string;
+  /** Labels before the names in the byline. */
+  editedBy: string;
+  writtenBy: string;
   /** Text before the published / updated dates. */
   published: string;
   updated: string;
@@ -56,6 +59,8 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     tryItNow: "Try it now on GameLake",
     freeInBrowser: "Free in your browser, no download.",
     byTeam: "By the GameLake team",
+    editedBy: "Edited by",
+    writtenBy: "Written by",
     published: "Published",
     updated: "Updated",
     inThisGuide: "In this guide",
@@ -80,6 +85,8 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     tryItNow: "Pruébalo ahora en GameLake",
     freeInBrowser: "Gratis en el navegador, sin descargas.",
     byTeam: "Por el equipo de GameLake",
+    editedBy: "Editado por",
+    writtenBy: "Escrito por",
     published: "Publicado el",
     updated: "Actualizado el",
     inThisGuide: "En esta guía",
@@ -104,6 +111,8 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     tryItNow: "Experimente agora no GameLake",
     freeInBrowser: "Grátis no navegador, sem download.",
     byTeam: "Pela equipe do GameLake",
+    editedBy: "Editado por",
+    writtenBy: "Escrito por",
     published: "Publicado em",
     updated: "Atualizado em",
     inThisGuide: "Neste guia",
@@ -128,6 +137,8 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     tryItNow: "Şimdi GameLake'te dene",
     freeInBrowser: "Tarayıcında ücretsiz, indirme yok.",
     byTeam: "GameLake ekibi",
+    editedBy: "Editör:",
+    writtenBy: "Yazar:",
     published: "Yayın tarihi:",
     updated: "Güncelleme:",
     inThisGuide: "Bu rehberde",
@@ -152,6 +163,8 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     tryItNow: "Essayez maintenant sur GameLake",
     freeInBrowser: "Gratuit dans votre navigateur, sans téléchargement.",
     byTeam: "Par l'équipe GameLake",
+    editedBy: "Édité par",
+    writtenBy: "Écrit par",
     published: "Publié le",
     updated: "Mis à jour le",
     inThisGuide: "Dans ce guide",
@@ -176,6 +189,8 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     tryItNow: "Jetzt auf GameLake ausprobieren",
     freeInBrowser: "Kostenlos im Browser, ohne Download.",
     byTeam: "Vom GameLake-Team",
+    editedBy: "Bearbeitet von",
+    writtenBy: "Geschrieben von",
     published: "Veröffentlicht am",
     updated: "Aktualisiert am",
     inThisGuide: "In diesem Ratgeber",
@@ -200,6 +215,8 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     tryItNow: "Provalo subito su GameLake",
     freeInBrowser: "Gratis nel browser, senza scaricare nulla.",
     byTeam: "Dal team di GameLake",
+    editedBy: "A cura di",
+    writtenBy: "Scritto da",
     published: "Pubblicata",
     updated: "Aggiornata",
     inThisGuide: "In questa guida",
@@ -224,6 +241,8 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     tryItNow: "Wypróbuj od razu na GameLake",
     freeInBrowser: "Za darmo w przeglądarce, bez pobierania.",
     byTeam: "Zespół GameLake",
+    editedBy: "Redakcja:",
+    writtenBy: "Autor:",
     published: "Opublikowano",
     updated: "Zaktualizowano",
     inThisGuide: "W tym poradniku",

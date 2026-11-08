@@ -1,3 +1,4 @@
+import { textViewport } from "@/lib/seo";
 import { GuidesIndexView, guidesIndexMeta } from "@/components/GuidesIndexView";
 import { guidesIndexAlternates } from "@/lib/guides";
 import { partialMetadata } from "@/lib/seo";
@@ -11,3 +12,5 @@ export const metadata = partialMetadata({
 export default function GuidesPage() {
   return <GuidesIndexView />;
 }
+
+export const viewport = textViewport;

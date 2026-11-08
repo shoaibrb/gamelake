@@ -44,7 +44,7 @@ const de: LegalSet = {
   },
   privacy: {
     title: "Datenschutzerklärung",
-    description: "Was GameLake speichert, warum, und wie du es löschen kannst.",
+    description: "Was GameLake auf deinem Gerät und unseren Servern speichert, warum, wie lange, welche Wahl und Rechte du hast und wie du alles löschen kannst.",
     updated: "2026-11-07",
     sections: [
       {
@@ -126,7 +126,7 @@ const de: LegalSet = {
   },
   terms: {
     title: "Nutzungsbedingungen",
-    description: "Die einfachen Regeln für die Nutzung von GameLake.",
+    description: "Die einfachen Regeln für die Nutzung von GameLake: Konten und Spitznamen, fair spielen, unsere Inhalte, Spiele einbetten, Einsendungen und Änderungen.",
     updated: "2026-11-01",
     sections: [
       {

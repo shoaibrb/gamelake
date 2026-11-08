@@ -10,7 +10,8 @@ import { couplesSegment } from "@/lib/couples";
 import { dailySegment } from "@/lib/dailyRoute";
 import { guideLocales, guidesIndexAlternates, guidesSegment } from "@/lib/guides";
 import { isLocale, prefixedLocales, type Locale } from "@/lib/i18n";
-import { partialMetadata } from "@/lib/seo";
+import type { Viewport } from "next";
+import { partialMetadata, textViewport, viewport } from "@/lib/seo";
 import { CategoryView, categoryMetadata } from "@/components/CategoryView";
 import { CATEGORIES, categoryFromSlug, categorySlug } from "@/lib/categories";
 import type { Category } from "@/lib/games";
@@ -26,6 +27,12 @@ import type { Category } from "@/lib/games";
 type Params = Promise<{ lang: string; segment: string }>;
 
 export const dynamicParams = false;
+
+/** The guides index can be pinch-zoomed; the rest keep the lock. */
+export async function generateViewport({ params }: { params: Params }): Promise<Viewport> {
+  const { lang, segment } = await params;
+  return isLocale(lang) && segment === guidesSegment[lang] ? textViewport : viewport;
+}
 
 export function generateStaticParams() {
   const daily = prefixedLocales.map((lang) => ({ lang, segment: dailySegment[lang] }));

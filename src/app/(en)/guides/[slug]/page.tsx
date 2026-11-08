@@ -1,3 +1,4 @@
+import { textViewport } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { ArticleView } from "@/components/ArticleView";
 import { gameOf } from "@/content/articles";
@@ -48,3 +49,5 @@ export default async function GuideArticlePage({
   if (!article) notFound();
   return <ArticleView article={article} />;
 }
+
+export const viewport = textViewport;

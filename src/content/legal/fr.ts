@@ -44,7 +44,7 @@ const fr: LegalSet = {
   },
   privacy: {
     title: "Politique de confidentialité",
-    description: "Ce que GameLake enregistre, pourquoi, et comment le supprimer.",
+    description: "Ce que GameLake enregistre sur votre appareil et nos serveurs, pourquoi, combien de temps, vos choix et vos droits, et comment le supprimer.",
     updated: "2026-11-07",
     sections: [
       {
@@ -126,7 +126,7 @@ const fr: LegalSet = {
   },
   terms: {
     title: "Conditions d'utilisation",
-    description: "Les règles simples pour utiliser GameLake.",
+    description: "Les règles simples pour utiliser GameLake : comptes et pseudos, fair-play, notre contenu, intégration de nos jeux, jeux proposés et modifications.",
     updated: "2026-11-01",
     sections: [
       {
