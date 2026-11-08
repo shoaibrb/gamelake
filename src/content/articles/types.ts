@@ -510,6 +510,7 @@ export type PinballPart =
   | "whirlpool"
   | "bay"
   | "light"
+  | "scoops"
   | "orbits"
   | "slings"
   | "inlanes"

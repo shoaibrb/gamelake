@@ -82,7 +82,7 @@ const article: TranslatedArticle = {
           items: [
             "**Tabandan ortaya kadar:** neredeyse dik yukarı, üç düşen hedefe. Onlar devrikken aynı atış Girdap'a kadar gider.",
             "**Ortanın biraz ötesinde:** yukarı ve sağa, M-O-O-N hedeflerine.",
-            "**Uca yakın:** daha yatık, masanın karşısına; sağ taraftaki fener şeridinden yukarı çıkar ve tepeyi dolanır.",
+            "**Uca yakın:** daha yatık, masanın karşısına; fener şeridinin dibindeki fırlatma deliğine gider, delik de topu şeritten yukarı fırlatıp tepeyi dolandırır.",
           ],
         },
         {
@@ -113,28 +113,86 @@ const article: TranslatedArticle = {
               {
                 pts: [
                   [244, 916],
-                  [366, 741],
-                  [478, 558],
-                  [480, 330],
+                  [343, 773],
+                  [428, 655],
+                  [477, 622],
+                  [477, 330],
                 ],
               },
             ],
-            labels: [
-              "whirlpool",
-              "light",
-            ],
+            labels: ["drops", "whirlpool", "light"],
           },
-          alt: "Duran sol palette üç topla tüm pinball masası: mile yakın, ortada ve uca yakın. Mildeki toptan limon yeşili bir ok neredeyse dik olarak düşen hedeflere, ötesindeki Girdap'a; ortadaki toptan bir ok yukarı ve sağa, M-O-O-N hedeflerine; uçtaki toptan daha yatık bir ok masayı geçip sağ taraftaki fener şeridine çıkıyor.",
+          alt: "Duran sol palette üç topla tüm pinball masası: mile yakın, ortada ve uca yakın. Mildeki toptan limon yeşili bir ok neredeyse dik olarak düşen hedeflere, ötesindeki Girdap'a; ortadaki toptan bir ok yukarı ve sağa, M-O-O-N hedeflerine; uçtaki toptan daha yatık bir ok masayı geçip sağdaki fener şeridinin dibindeki fırlatma deliğine düşüyor, sonra şeritten dümdüz yukarı çıkıyor.",
           caption: "Sol paletten üç atış; oyunun kendi fiziğiyle çizildi.",
         },
         {
           type: "p",
-          text: "Sağ palet bunun aynadaki görüntüsüdür: tabandan ortaya kadar topu yukarı ve sola, ağzı ona bakan **Sazlık Koyu**'na yollar (en temiz atış paletin ortasından gelir); uca yakın vurunca top masayı geçip **sol yörüngeye** çıkar. Paleti indirdiğinde yakalanmış top tabandan uca doğru yuvarlandığı için **erken** vurmak dik atışı, **geç** vurmak çapraz atışı verir. İki yörüngenin zamanlamasını öğrenirsen görevler çok daha hızlı gelir.",
+          text: "Sağ palet bunun aynadaki görüntüsüdür: tabandan ortaya kadar topu yukarı ve sola, ağzı ona bakan **Sazlık Koyu**'na yollar (en temiz atış paletin ortasından gelir); uca yakın vurunca top masayı geçip **sol yörüngenin** dibindeki fırlatma deliğine gider. Paleti indirdiğinde yakalanmış top tabandan uca doğru yuvarlandığı için **erken** vurmak dik atışı, **geç** vurmak çapraz atışı verir. İki yörüngenin zamanlamasını öğrenirsen görevler çok daha hızlı gelir.",
         },
       ],
     },
     {
-      heading: "4. Önce çarpanı yükselt",
+      heading: "4. Zor atışlar: yan şeritler",
+      blocks: [
+        {
+          type: "p",
+          text: "Sol yörünge ve fener şeridi masadaki en zor atışlardır, ama en çok kazandıranlardan da ikisidir (1.000 ve 2.000; çoklu topta 3.000 ve 4.000). İkisi de **çapraz atıştır**: sağdaki fener şeridi **sol** paletten, sol yörünge ise **sağ** paletten yapılır. İkisi de yatık bir atış ister, bu yüzden paletin dış kısmından, uca doğru gelir. Tabana yakın vuruşlar dik çıkar: sağ paletten Sazlık Koyu'na, sol paletten düşen hedeflere, Girdap'a ve M-O-O-N'a.",
+        },
+        {
+          type: "diagram",
+          diagram: {
+            kind: "pinball",
+            view: "full",
+            balls: [
+              { x: 216, y: 932 },
+              { x: 308, y: 932 },
+            ],
+            shots: [
+              {
+                pts: [
+                  [224, 914],
+                  [323, 763],
+                  [440, 580],
+                  [477, 612],
+                  [477, 300],
+                ],
+              },
+              {
+                pts: [
+                  [300, 914],
+                  [201, 763],
+                  [84, 580],
+                  [47, 612],
+                  [47, 300],
+                ],
+              },
+            ],
+            labels: ["scoops", "light", "orbits"],
+          },
+          alt: "İki çapraz atışın olduğu tüm pinball masası. Sol paletin dış kısmındaki bir toptan limon yeşili bir ok masayı geçip sağdaki fener şeridinin dibindeki kesikli plakaya gidiyor, sonra şeritten dümdüz yukarı çıkıyor. Sağ paletin dış kısmındaki bir toptan aynadaki görüntüsü olan bir ok sol yörüngenin dibindeki plakaya gidip o şeritten yukarı çıkıyor. Etiketler iki fırlatma deliğini, fener şeridini ve yörüngeyi gösteriyor.",
+          caption: "İki çapraz atış, oyunun kendi fiziğiyle çizildi: her biri topu şeritten yukarı fırlatan bir delikte biter.",
+        },
+        {
+          type: "p",
+          text: "Şeridin kendisini tutturman gerekmez. Her şeridin dibinde önünde kesikli bir plaka olan bir **fırlatma deliği** var: top plakaya ulaşırsa deliğe düşer, bir an bekler ve şeritten dümdüz yukarı fırlatılıp tepeyi dolanır. Tam bir yörünge kadar puan getirir. (Şeritten aşağı inen top deliğin üstünden geçer.)",
+        },
+        {
+          type: "ol",
+          items: [
+            "Atışı yapacak palette **topu yakala**: fener şeridi için sol palet, sol yörünge için sağ palet. Top iç şeridin yanındaki köşede durana kadar paleti yukarıda tut.",
+            "**Bırak.** Palet iner ve top uca doğru yuvarlanmaya başlar.",
+            "**Top paletin yaklaşık üçte ikisine gelince vur**, uca varmadan hemen önce. Bir an erken vurursan M-O-O-N'a (sol palet) ya da Sazlık Koyu'na (sağ palet) gider; çok geç vurursan ıskalarsın.",
+            "**Kesikli plakaya nişan al**, şeridin tepesine değil: gerisini fırlatma deliği halleder.",
+          ],
+        },
+        {
+          type: "tip",
+          text: "Doğru an çok kısadır ve hareket hâlindeki bir topa yapılan iyi bir vuruş bile yan şeride ancak dört denemeden birinde girer; bu yüzden fırsat buldukça önce topu yakala ve Kolay'da çalış. **Öğret**'e bas, Hops palette vuracağın yere limon yeşili bir nokta koysun.",
+        },
+      ],
+    },
+    {
+      heading: "5. Önce çarpanı yükselt",
       blocks: [
         {
           type: "p",
@@ -151,7 +209,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "5. Ustalık atışını yap, top kurtarmayı kullan",
+      heading: "6. Ustalık atışını yap, top kurtarmayı kullan",
       blocks: [
         {
           type: "p",
@@ -164,7 +222,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "6. Topların nereden düştüğünü bil",
+      heading: "7. Topların nereden düştüğünü bil",
       blocks: [
         {
           type: "p",
@@ -217,7 +275,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "7. Çoklu topu iyi değerlendir",
+      heading: "8. Çoklu topu iyi değerlendir",
       blocks: [
         {
           type: "p",
@@ -230,7 +288,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "8. Görevleri izle, kombo yap",
+      heading: "9. Görevleri izle, kombo yap",
       blocks: [
         {
           type: "p",
@@ -255,6 +313,10 @@ const article: TranslatedArticle = {
     [
       "Pinball'da nasıl nişan alınır?",
       "Vurduğun anda topun paletin neresinde olduğunu seçerek. GameLake masasında tabana yakın vurmak topu neredeyse dik gönderir, uca yakın vurmak masanın karşısına gönderir. Önce topu yakala, sonra paleti indir ve doğru anda yeniden vur.",
+    ],
+    [
+      "Topu yan şeritlerden nasıl yukarı çıkarırım?",
+      "Çapraz atışla: sağdaki fener şeridi için sol palet, sol yörünge için sağ palet. Topu yakala, paletten aşağı yuvarlanmasına izin ver ve uca giden yolun yaklaşık üçte ikisine gelince vur. Topun yalnızca şeridin dibindeki kesikli plakaya ulaşması yeter: oradaki fırlatma deliği topu yakalayıp şeritten yukarı fırlatır ve tepeyi dolandırır.",
     ],
     [
       "Pinball'da cradle (topu yakalamak) nedir?",

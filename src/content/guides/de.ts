@@ -859,6 +859,7 @@ const de: GuideSet = {
         "Neu beim Flippern? Tippe auf Zeig's mir: Hops markiert den nächsten Schuss, setzt einen grünen Punkt auf den Flipper und ruft, wann du flippern sollst. Angeleitete Spiele sind Übung und zählen nicht für den Rekord.",
         "Halte einen Flipper oben, um die Kugel zu fangen und anzuhalten. Dann kannst du in Ruhe zielen.",
         "Wo die Kugel auf dem Flipper liegt, bestimmt den Schuss: nah am Drehpunkt geht sie fast gerade hoch, nah an der Spitze quer über den Tisch.",
+        "Die Seitenbahnen sind Querschüsse: der linke Flipper für die Leuchtturm-Bahn, der rechte für den linken Orbit, getroffen nah an der Spitze. Es reicht, die gestrichelte Platte am Fuß zu erreichen: Das Auswurfloch schießt die Kugel die Bahn hinauf.",
         "Folg der Missionsleiste über dem Tisch: Jede Mission zeigt dir die nächsten lohnenden Schüsse und bringt einen dicken Bonus, wenn sie geschafft ist.",
         "Heb nicht aus Gewohnheit beide Flipper gleichzeitig: das öffnet eine Lücke in der Mitte.",
         "Schieß mit genau der richtigen Kraft durch die blinkende Bahn oben: ein Skill Shot für 5.000 Punkte.",

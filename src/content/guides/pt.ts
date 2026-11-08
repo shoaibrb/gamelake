@@ -859,6 +859,7 @@ const pt: GuideSet = {
         "Novo no pinball? Toque em Me ensina: o Hops marca o próximo alvo, põe um ponto verde no flipper e avisa quando bater. Jogos com ajuda são treino e não contam para o recorde.",
         "Segure um flipper erguido para prender a bola e pará-la. Assim dá para mirar com calma.",
         "O ponto do flipper decide o tiro: perto da base a bola sobe quase reta, perto da ponta ela cruza a mesa.",
+        "As pistas laterais são tiros cruzados: o flipper esquerdo para a pista do farol e o direito para a órbita esquerda, batendo perto da ponta. Basta chegar à placa tracejada no pé: o buraco lançador dispara a bola pista acima.",
         "Siga a barra de missão acima da mesa: cada missão mostra os próximos tiros que valem a pena e paga um bom bônus quando termina.",
         "Não levante os dois flippers juntos por hábito: isso abre um buraco no meio.",
         "Lance com a força certa para passar pela pista que pisca: é um tiro de habilidade de 5.000 pontos.",

@@ -14,7 +14,8 @@ import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { haptic, setMusicIntensity, setMusicTrack, sfx, unlock } from "../shared/sfx";
+import { pinSfx, pinballMusic, rolling, stopRolling } from "./audio";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import {
@@ -154,6 +155,8 @@ export function Pinball({ locale }: { locale: Locale }) {
     touchBits: 0,
     /** Plunger: when the pull started (Space), and a launch waiting for the next tick. */
     pullFrom: 0,
+    /** Ratchet clicks heard so far for this pull. */
+    ratchet: 0,
     pulling: false,
     launch: 0,
     acc: 0,
@@ -429,39 +432,39 @@ export function Pinball({ locale }: { locale: Locale }) {
     for (const e of evs) {
       switch (e.k) {
         case "flip":
-          sfx.tap();
+          pinSfx.flipper();
           haptic(5);
           break;
         case "bump":
           F.bump[e.i ?? 0] = now;
-          sfx.pop(3 + (e.i ?? 0) * 2);
+          pinSfx.bumper(e.i ?? 0);
           haptic(8);
           popup(e.x, e.y - 26, `+${e.v}`);
           if (Math.random() < 0.15) say("happy", pick(h.bumper));
           break;
         case "sling":
           F.sling[e.i ?? 0] = now;
-          sfx.snap();
+          pinSfx.sling();
           break;
         case "bay":
           F.bay[e.i ?? 0] = now;
-          sfx.pop(5 + (e.i ?? 0));
+          pinSfx.bayBumper(e.i ?? 0);
           haptic(6);
           break;
         case "moon":
           F.moon[e.i ?? 0] = now;
-          sfx.flag();
+          pinSfx.target();
           popup(e.x - 30, e.y, `+${e.v}`);
           break;
         case "moonAll":
           popup(e.x - 60, e.y - 20, "M-O-O-N!", true, "#ffb46b");
-          sfx.cascade(16);
+          pinSfx.stinger(4);
           say("win", h.moonAll, true);
           cheer("win");
           break;
         case "drop":
           F.drop[e.i ?? 0] = now;
-          sfx.unflag();
+          pinSfx.drop();
           haptic(6);
           {
             const p = toStage(e.x, e.y);
@@ -470,24 +473,24 @@ export function Pinball({ locale }: { locale: Locale }) {
           break;
         case "drops":
           popup(e.x, e.y - 40, `+${e.v}`, true, "#c8f03c");
-          sfx.cascade(12);
+          pinSfx.stinger(3);
           break;
         case "whirlOpen":
           say("happy", h.whirlOpen, true);
           break;
         case "dropsUp":
-          sfx.flag();
+          pinSfx.dropsUp();
           break;
         case "kickLit":
           break;
         case "lane":
           F.lane[e.i ?? 0] = now;
-          sfx.flag();
+          pinSfx.rollover(e.i ?? 0);
           popup(e.x, e.y + 40, `+${e.v}`);
           say("happy", h.lane);
           break;
         case "lanesAll":
-          sfx.cascade(10);
+          pinSfx.stinger(4);
           break;
         case "mult":
           popup(CX, 220, `×${e.i}`, true, "#ffc93c");
@@ -496,32 +499,39 @@ export function Pinball({ locale }: { locale: Locale }) {
           break;
         case "skill":
           popup(e.x, e.y + 50, `+${e.v}`, true, "#ffc93c");
-          sfx.win();
+          pinSfx.fanfare(false);
           say("win", h.skill, true);
           cheer("win");
           break;
         case "spin":
           F.spin = now;
           F.spinN = e.i ?? 1;
-          sfx.tap();
+          pinSfx.spinner(e.i ?? 1);
           break;
         case "lock":
           F.whirl = now;
-          sfx.pop(1);
+          pinSfx.whirlIn();
           popup(e.x, e.y - 34, `+${e.v}`);
           say("happy", h.lock(e.i ?? 1), true);
           break;
         case "whirl":
           F.whirl = now;
-          sfx.pop(1);
+          pinSfx.whirlIn();
           popup(e.x, e.y - 34, `+${e.v}`);
           break;
         case "kickOut":
-          sfx.snap();
+          pinSfx.kickOut();
+          break;
+        case "scoopIn":
+          pinSfx.drop();
+          haptic(8);
+          break;
+        case "scoopOut":
+          pinSfx.kickOut();
           break;
         case "shot":
           F.shot[e.i ?? 0] = now;
-          sfx.cascade(e.i ? 14 : 10);
+          pinSfx.shot(e.i ?? 0);
           haptic(10);
           popup(e.i ? 400 : 175, e.i ? 360 : 470, `+${e.v}`, true, e.i ? "#ffb46b" : "#c8f03c");
           say("happy", e.i ? h.rampLight : h.rampBay);
@@ -529,7 +539,7 @@ export function Pinball({ locale }: { locale: Locale }) {
         case "mission":
           popup(CX, 440, t.missions[e.i ?? 0], true, "#c8f03c");
           particles.current?.fireworks();
-          sfx.win();
+          pinSfx.fanfare(true);
           haptic([30, 30, 60]);
           say("win", h.mission(t.missions[e.i ?? 0]), true);
           cheer("win");
@@ -547,7 +557,7 @@ export function Pinball({ locale }: { locale: Locale }) {
         case "multiball":
           F.whirl = now;
           popup(CX, 380, t.dmd.multiball, true, "#c8f03c");
-          sfx.win();
+          pinSfx.multiball();
           haptic([30, 30, 60]);
           say("win", h.multiball, true);
           cheer("win");
@@ -557,7 +567,7 @@ export function Pinball({ locale }: { locale: Locale }) {
           F.whirl = now;
           popup(CX, 360, `${t.dmd.jackpot}!`, true, "#ffc93c");
           particles.current?.fireworks();
-          sfx.win();
+          pinSfx.fanfare(true);
           haptic([40, 30, 80]);
           say("win", h.jackpot, true);
           cheer("win");
@@ -568,29 +578,29 @@ export function Pinball({ locale }: { locale: Locale }) {
           break;
         case "orbit":
           F.shot[2] = now;
-          sfx.cascade(8);
+          pinSfx.shot(2);
           popup(e.x + 40, e.y + 20, `+${e.v}`);
           say("happy", h.orbit);
           break;
         case "combo":
           popup(CX, 380, h.combo(e.i ?? 2), true, "#1fd1c1");
-          sfx.cascade(6 + (e.i ?? 2) * 2);
+          pinSfx.stinger(Math.min(5, 1 + (e.i ?? 2)));
           say("happy", h.combo(e.i ?? 2), true);
           cheer("happy");
           break;
         case "kickback":
-          sfx.flag();
+          pinSfx.kickback();
           haptic(20);
           say("happy", h.kickback, true);
           break;
         case "launch":
-          sfx.cascade(4 + Math.round((e.v ?? 0.5) * 8));
+          pinSfx.launch(e.v ?? 0.5);
           haptic(12);
           if (!run.current.raceOn || Math.random() < 0.5)
             say("happy", pick(h.launch));
           break;
         case "saved":
-          sfx.flag();
+          pinSfx.saved();
           say("happy", h.saved, true);
           cheer("happy");
           break;
@@ -598,13 +608,13 @@ export function Pinball({ locale }: { locale: Locale }) {
           haptic(4);
           break;
         case "thud":
-          sfx.tap();
+          pinSfx.flipperDown();
           break;
         case "drain": {
           const p = toStage(Math.min(e.x, LANE.x0 - 10), TH - 6);
           particles.current?.splash(p.x, p.y, 1.2);
           if ((e.i ?? 0) === 0) {
-            sfx.boom();
+            pinSfx.drain();
             haptic([50, 30, 90]);
             say("lost", pick(h.drain), true);
             cheer("lost");
@@ -614,7 +624,7 @@ export function Pinball({ locale }: { locale: Locale }) {
               const tip = h.tips[(st.ballNo - 1) % h.tips.length];
               setTimeout(() => say("think", tip, true), 1800);
             }
-          } else sfx.unflag();
+          } else pinSfx.flipperDown();
           break;
         }
         case "bonus":
@@ -632,6 +642,7 @@ export function Pinball({ locale }: { locale: Locale }) {
           else say("idle", h.newBall(e.i ?? 1, RULES[st.mode].balls), true);
           break;
         case "over":
+          pinSfx.over();
           gameOver();
           break;
       }
@@ -736,7 +747,22 @@ export function Pinball({ locale }: { locale: Locale }) {
       // plunger pull grows while Space is held
       if (r.pulling && r.pullFrom)
         fx.current.pull = Math.min(1, (now - r.pullFrom) / PULL_MS);
+      // the plunger ratchets as it's pulled
+      {
+        const step = Math.floor(fx.current.pull * 12);
+        if (step > r.ratchet) pinSfx.ratchet(fx.current.pull);
+        r.ratchet = step;
+      }
       const live = r.status === "play" && (r.mode !== "race" || r.raceOn);
+      // the ball rolling (the fastest ball on the playfield), and busier music in multiball
+      {
+        let sp = 0;
+        if (live)
+          for (const b of st.balls)
+            if (!b.held && !b.scoop && b.x < LANE.x0) sp = Math.max(sp, Math.sqrt(b.vx * b.vx + b.vy * b.vy));
+        rolling(sp);
+        setMusicIntensity(st.multiball ? 1 : 0);
+      }
       if (live) {
         r.acc +=
           Math.min(0.1, (now - r.last) / 1000) * (r.teach ? TEACH_SPEED : 1);
@@ -831,6 +857,15 @@ export function Pinball({ locale }: { locale: Locale }) {
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
   }, [syncHud, t.teach.flip]);
+
+  /* pinball's own music while this screen is open; the shared lake music comes back after */
+  useEffect(() => {
+    setMusicTrack(pinballMusic);
+    return () => {
+      setMusicTrack(null);
+      stopRolling();
+    };
+  }, []);
 
   /* ---------------- Teach me ---------------- */
   /** Work out Hops' next shot; a new one is said out loud (not too often). */

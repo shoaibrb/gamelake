@@ -82,7 +82,7 @@ const article: TranslatedArticle = {
           items: [
             "**Vom Ansatz bis zur Mitte:** fast gerade nach oben, in die drei Fallziele. Sind sie unten, fliegt derselbe Schuss weiter bis in den Strudel.",
             "**Knapp hinter der Mitte:** nach oben und rechts, in die M-O-O-N-Ziele.",
-            "**Nah an der Spitze:** flacher und quer über den Tisch, die Leuchtturm-Bahn an der rechten Seite hinauf und oben herum.",
+            "**Nah an der Spitze:** flacher und quer über den Tisch bis zum Auswurfloch am Fuß der Leuchtturm-Bahn, das die Kugel die Bahn hinauf und oben herum schießt.",
           ],
         },
         {
@@ -113,28 +113,86 @@ const article: TranslatedArticle = {
               {
                 pts: [
                   [244, 916],
-                  [366, 741],
-                  [478, 558],
-                  [480, 330],
+                  [343, 773],
+                  [428, 655],
+                  [477, 622],
+                  [477, 330],
                 ],
               },
             ],
-            labels: [
-              "whirlpool",
-              "light",
-            ],
+            labels: ["drops", "whirlpool", "light"],
           },
-          alt: "Der ganze Flippertisch mit drei Kugeln auf dem ruhenden linken Flipper: am Drehpunkt, in der Mitte und nah an der Spitze. Von der Kugel am Drehpunkt zeigt ein limettengrüner Pfeil fast gerade nach oben zu den Fallzielen, mit dem Strudel dahinter; von der mittleren Kugel geht ein Pfeil nach oben rechts zu den M-O-O-N-Zielen; von der Kugel an der Spitze quert ein flacherer Pfeil den Tisch und steigt die Leuchtturm-Bahn an der rechten Seite hinauf.",
+          alt: "Der ganze Flippertisch mit drei Kugeln auf dem ruhenden linken Flipper: am Drehpunkt, in der Mitte und nah an der Spitze. Von der Kugel am Drehpunkt zeigt ein limettengrüner Pfeil fast gerade nach oben zu den Fallzielen, mit dem Strudel dahinter; von der mittleren Kugel geht ein Pfeil nach oben rechts zu den M-O-O-N-Zielen; von der Kugel an der Spitze quert ein flacherer Pfeil den Tisch, fällt ins Auswurfloch am Fuß der Leuchtturm-Bahn rechts und steigt dann gerade die Bahn hinauf.",
           caption: "Drei Schüsse vom linken Flipper, berechnet mit der Physik des Spiels.",
         },
         {
           type: "p",
-          text: "Der rechte Flipper ist das Spiegelbild: Vom Ansatz bis zur Mitte schickt er die Kugel nach oben links in die **Schilfbucht**, deren Öffnung zu ihm zeigt (aus der Mitte des Flippers gelingt der sauberste Schuss), und nah an der Spitze fliegt sie quer über den Tisch in den **linken Orbit**. Da eine gefangene Kugel vom Ansatz zur Spitze rollt, sobald du den Flipper senkst, bekommst du mit **früherem** Schlagen den geraden Schuss und mit **späterem** den Querschuss. Lern das Timing für beide Orbits, dann kommen die Missionen viel schneller.",
+          text: "Der rechte Flipper ist das Spiegelbild: Vom Ansatz bis zur Mitte schickt er die Kugel nach oben links in die **Schilfbucht**, deren Öffnung zu ihm zeigt (aus der Mitte des Flippers gelingt der sauberste Schuss), und nah an der Spitze fliegt sie quer über den Tisch bis zum Auswurfloch am Fuß des **linken Orbits**. Da eine gefangene Kugel vom Ansatz zur Spitze rollt, sobald du den Flipper senkst, bekommst du mit **früherem** Schlagen den geraden Schuss und mit **späterem** den Querschuss. Lern das Timing für beide Orbits, dann kommen die Missionen viel schneller.",
         },
       ],
     },
     {
-      heading: "4. Erst den Multiplikator aufbauen",
+      heading: "4. Die schweren Schüsse: die Seitenbahnen",
+      blocks: [
+        {
+          type: "p",
+          text: "Der linke Orbit und die Leuchtturm-Bahn sind die schwersten Schüsse auf dem Tisch und gehören zu den lohnendsten (1.000 und 2.000; im Multiball 3.000 und 4.000). Es sind **Querschüsse**: Die Leuchtturm-Bahn rechts triffst du mit dem **linken** Flipper, den linken Orbit mit dem **rechten**. Beide brauchen einen flachen Schuss, kommen also vom äußeren Teil des Flippers, Richtung Spitze. Treffer nah am Ansatz gehen steil: vom rechten Flipper in die Schilfbucht, vom linken in die Fallziele, den Strudel und M-O-O-N.",
+        },
+        {
+          type: "diagram",
+          diagram: {
+            kind: "pinball",
+            view: "full",
+            balls: [
+              { x: 216, y: 932 },
+              { x: 308, y: 932 },
+            ],
+            shots: [
+              {
+                pts: [
+                  [224, 914],
+                  [323, 763],
+                  [440, 580],
+                  [477, 612],
+                  [477, 300],
+                ],
+              },
+              {
+                pts: [
+                  [300, 914],
+                  [201, 763],
+                  [84, 580],
+                  [47, 612],
+                  [47, 300],
+                ],
+              },
+            ],
+            labels: ["scoops", "light", "orbits"],
+          },
+          alt: "Der ganze Flippertisch mit zwei Querschüssen. Von einer Kugel auf dem äußeren Teil des linken Flippers läuft ein limettengrüner Pfeil quer über den Tisch zur gestrichelten Platte am Fuß der Leuchtturm-Bahn rechts und dann gerade die Bahn hinauf. Von einer Kugel auf dem äußeren Teil des rechten Flippers läuft ein gespiegelter Pfeil zur Platte am Fuß des linken Orbits und diese Bahn hinauf. Beschriftungen zeigen die beiden Auswurflöcher, die Leuchtturm-Bahn und den Orbit.",
+          caption: "Die zwei Querschüsse, berechnet mit der Physik des Spiels: Jeder endet in einem Auswurfloch, das die Kugel die Bahn hinaufschießt.",
+        },
+        {
+          type: "p",
+          text: "Du musst die Bahn selbst gar nicht treffen. Jede Bahn hat an ihrem Fuß ein **Auswurfloch** mit einer gestrichelten Platte davor: Erreicht die Kugel die Platte, fällt sie ins Loch, wartet kurz und wird gerade die Bahn hinauf und oben herum geschossen. Das zählt genau wie ein voller Orbit. (Eine Kugel, die eine Bahn herunterkommt, rollt über das Loch hinweg.)",
+        },
+        {
+          type: "ol",
+          items: [
+            "**Fang die Kugel** auf dem Flipper, der den Schuss macht: links für die Leuchtturm-Bahn, rechts für den linken Orbit. Halt ihn oben, bis die Kugel in der Ecke an der Innenbahn liegt.",
+            "**Lass los.** Der Flipper senkt sich, und die Kugel rollt Richtung Spitze.",
+            "**Schlag zu, wenn die Kugel etwa zwei Drittel des Flippers hinter sich hat**, kurz vor der Spitze. Einen Moment zu früh, und du triffst M-O-O-N (linker Flipper) oder die Schilfbucht (rechter Flipper); zu spät, und der Schuss geht daneben.",
+            "**Ziel auf die gestrichelte Platte**, nicht auf das obere Ende der Bahn: Den Rest erledigt das Auswurfloch.",
+          ],
+        },
+        {
+          type: "tip",
+          text: "Der richtige Moment ist kurz, und selbst ein guter Treffer auf eine rollende Kugel landet nur etwa jedes vierte Mal in einer Seitenbahn. Fang die Kugel also vorher, wann immer es geht, und übe auf Leicht. Tippe auf **Zeig's mir**, dann setzt Hops einen limettengrünen Punkt auf die Stelle des Flippers, von der aus du schlagen solltest.",
+        },
+      ],
+    },
+    {
+      heading: "5. Erst den Multiplikator aufbauen",
       blocks: [
         {
           type: "p",
@@ -151,7 +209,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "5. Skill Shot treffen und den Ball Save nutzen",
+      heading: "6. Skill Shot treffen und den Ball Save nutzen",
       blocks: [
         {
           type: "p",
@@ -164,7 +222,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "6. Wissen, wo Kugeln verloren gehen",
+      heading: "7. Wissen, wo Kugeln verloren gehen",
       blocks: [
         {
           type: "p",
@@ -217,7 +275,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "7. Das Beste aus Multiball holen",
+      heading: "8. Das Beste aus Multiball holen",
       blocks: [
         {
           type: "p",
@@ -230,7 +288,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "8. Den Missionen folgen und Combos aneinanderreihen",
+      heading: "9. Den Missionen folgen und Combos aneinanderreihen",
       blocks: [
         {
           type: "p",
@@ -255,6 +313,10 @@ const article: TranslatedArticle = {
     [
       "Wie zielt man beim Flipper?",
       "Indem du wählst, an welcher Stelle des Flippers die Kugel liegt, wenn du schlägst. Auf dem GameLake-Tisch fliegt sie nah am Ansatz fast gerade hoch und nah an der Spitze quer über den Tisch. Fang die Kugel zuerst, dann senk den Flipper und schlag im richtigen Moment wieder zu.",
+    ],
+    [
+      "Wie bekomme ich die Kugel in die Seitenbahnen?",
+      "Mit dem Querschuss: der linke Flipper für die Leuchtturm-Bahn rechts, der rechte für den linken Orbit. Fang die Kugel, lass sie den Flipper hinunterrollen und schlag zu, wenn sie etwa zwei Drittel des Wegs zur Spitze geschafft hat. Die Kugel muss nur die gestrichelte Platte am Fuß der Bahn erreichen: Das Auswurfloch dort fängt sie und schießt sie die Bahn hinauf und oben herum.",
     ],
     [
       "Was ist ein Cradle beim Flipper?",

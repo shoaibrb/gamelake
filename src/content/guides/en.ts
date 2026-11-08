@@ -858,6 +858,7 @@ const en: GuideSet = {
         "New to pinball? Press Teach me: Hops rings the next shot to go for, puts a lime dot on the flipper and shouts when to flip. Coached games are practice and don't count for best scores.",
         "Hold a flipper up to catch the ball and stop it. Then you can aim a calm shot instead of flailing.",
         "Where the ball sits on the flipper decides the shot: near the base it goes almost straight up, near the tip it goes across the table.",
+        "The side lanes are crossed shots: the left flipper for the Lighthouse lane, the right flipper for the left orbit, hit near the tip. Just reach the dashed plate at the bottom: the scoop fires the ball up the lane.",
         "Follow the mission bar above the table: each mission points you at the next shots worth making and pays a big bonus when it's done.",
         "Don't flip both flippers at once by habit: it leaves a gap in the middle and makes the ball harder to control.",
         "Launch with the right pull to roll through the blinking top lane: that's a skill shot worth 5,000 points.",

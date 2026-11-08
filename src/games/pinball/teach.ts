@@ -11,12 +11,11 @@ import {
   HZ,
   LANES,
   LANE_Y,
-  LOOP_AT,
   MOON_X,
   MOONS,
   PIVOTS,
   R,
-  RORBIT_AT,
+  SCOOPS,
   WHIRL,
   cos,
   missionOf,
@@ -76,6 +75,8 @@ function trace(): Shot[] {
     for (let u = 0.12; u <= 0.95; u += 0.06) {
       const g = newGame("medium", 7);
       const spot = spotOn(f, u);
+      // drop targets down, so shots behind them are traced through to the Whirlpool
+      g.drops = [true, true, true];
       g.balls = [newBall(spot.x, spot.y)];
       const path: [number, number][] = [[spot.x, spot.y]];
       for (let k = 1; k <= HZ * 1.1 && g.balls.length; k++) {
@@ -83,7 +84,7 @@ function trace(): Shot[] {
         g.ev.length = 0;
         const b = g.balls[0];
         if (b && k % 6 === 0) path.push([b.x, b.y]);
-        if (b?.held) break;
+        if (b?.held || b?.scoop) break;
       }
       out.push({ f, u, spot, path });
     }
@@ -91,10 +92,10 @@ function trace(): Shot[] {
   return out;
 }
 
-/** What the shots aim at: Reed Bay's mouth, the Lighthouse lane (right orbit), the left orbit. */
+/** What the shots aim at: Reed Bay's mouth, and the scoops at the foot of the Lighthouse lane and the left orbit. */
 const BAY = BAY_AT;
-const LIGHT = RORBIT_AT;
-const ORBIT = LOOP_AT;
+const LIGHT = { x: SCOOPS[1].zone.x0 + 14, y: SCOOPS[1].y };
+const ORBIT = { x: SCOOPS[0].zone.x1 - 14, y: SCOOPS[0].y };
 type P = { x: number; y: number };
 const some = (l: (P | null)[]) => l.filter((p): p is P => !!p);
 
@@ -160,6 +161,7 @@ export function flipNow(g: Game, aim: Aim): boolean {
   return g.balls.some(
     (b) =>
       !b.held &&
+      !b.scoop &&
       (b.x - aim.spot.x) ** 2 + (b.y - aim.spot.y) ** 2 < 22 * 22 &&
       b.vy > -210,
   );

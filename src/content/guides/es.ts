@@ -860,6 +860,7 @@ const es: GuideSet = {
         "¿Nuevo en el pinball? Pulsa Enséñame: Hops marca el próximo tiro, pone un punto verde en el flipper y te avisa cuándo golpear. Las partidas con ayuda son práctica y no cuentan para el récord.",
         "Mantén un flipper arriba para atrapar la bola y pararla. Así puedes apuntar con calma.",
         "El punto del flipper decide el tiro: cerca de la base la bola sube casi recta, cerca de la punta cruza la mesa.",
+        "Los carriles laterales son tiros cruzados: el flipper izquierdo para el carril del faro y el derecho para la órbita izquierda, golpeando cerca de la punta. Basta con llegar a la placa discontinua del pie: el hoyo lanzador dispara la bola carril arriba.",
         "Sigue la barra de misión encima de la mesa: cada misión te indica los próximos tiros que valen la pena y da un buen bonus al completarla.",
         "No levantes los dos flippers a la vez por costumbre: deja un hueco en el centro.",
         "Lanza con la fuerza justa para pasar por el carril que parpadea: es un tiro de habilidad de 5.000 puntos.",

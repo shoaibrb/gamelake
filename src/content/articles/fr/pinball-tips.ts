@@ -82,7 +82,7 @@ const article: TranslatedArticle = {
           items: [
             "**De la base au milieu :** presque tout droit vers le haut, dans les trois cibles tombantes. Une fois qu'elles sont à terre, le même tir continue jusqu'au Tourbillon.",
             "**Juste après le milieu :** vers le haut et la droite, dans les cibles M-O-O-N.",
-            "**Près du bout :** plus à plat et en travers de la table, elle monte le couloir du phare, sur le côté droit, et fait le tour du haut.",
+            "**Près du bout :** plus à plat et en travers de la table, jusqu'au trou éjecteur au pied du couloir du phare, qui renvoie la bille tout en haut du couloir et lui fait faire le tour du haut.",
           ],
         },
         {
@@ -113,28 +113,86 @@ const article: TranslatedArticle = {
               {
                 pts: [
                   [244, 916],
-                  [366, 741],
-                  [478, 558],
-                  [480, 330],
+                  [343, 773],
+                  [428, 655],
+                  [477, 622],
+                  [477, 330],
                 ],
               },
             ],
-            labels: [
-              "whirlpool",
-              "light",
-            ],
+            labels: ["drops", "whirlpool", "light"],
           },
-          alt: "La table de flipper entière avec trois billes sur le flip gauche au repos : près de l'axe, au milieu et près du bout. De la bille près de l'axe, une flèche vert citron monte presque tout droit vers les cibles tombantes, avec le Tourbillon derrière ; de celle du milieu, une flèche part en haut à droite vers les cibles M-O-O-N ; de celle du bout, une flèche plus à plat traverse la table et monte le couloir du phare, sur le côté droit.",
+          alt: "La table de flipper entière avec trois billes sur le flip gauche au repos : près de l'axe, au milieu et près du bout. De la bille près de l'axe, une flèche vert citron monte presque tout droit vers les cibles tombantes, avec le Tourbillon derrière ; de celle du milieu, une flèche part en haut à droite vers les cibles M-O-O-N ; de celle du bout, une flèche plus à plat traverse la table, tombe dans le trou éjecteur au pied du couloir du phare, à droite, puis monte tout droit dans le couloir.",
           caption: "Trois tirs du flip gauche, tracés avec la physique même du jeu.",
         },
         {
           type: "p",
-          text: "Le flip droit en est le miroir : de la base au milieu, il envoie la bille en haut à gauche dans la **Baie des Roseaux**, dont l'entrée lui fait face (le milieu du flip donne le tir le plus propre), et près du bout elle traverse la table et monte l'**orbite gauche**. Comme une bille attrapée roule de la base vers le bout quand vous abaissez le flip, flipper **plus tôt** donne le tir droit et flipper **plus tard** le tir en travers. Apprenez le timing des deux orbites et les missions viendront bien plus vite.",
+          text: "Le flip droit en est le miroir : de la base au milieu, il envoie la bille en haut à gauche dans la **Baie des Roseaux**, dont l'entrée lui fait face (le milieu du flip donne le tir le plus propre), et près du bout elle traverse la table jusqu'au trou éjecteur au pied de l'**orbite gauche**. Comme une bille attrapée roule de la base vers le bout quand vous abaissez le flip, flipper **plus tôt** donne le tir droit et flipper **plus tard** le tir en travers. Apprenez le timing des deux orbites et les missions viendront bien plus vite.",
         },
       ],
     },
     {
-      heading: "4. Montez d'abord le multiplicateur",
+      heading: "4. Les tirs difficiles : les couloirs latéraux",
+      blocks: [
+        {
+          type: "p",
+          text: "L'orbite gauche et le couloir du phare sont les tirs les plus difficiles de la table, et parmi ceux qui rapportent le plus (1 000 et 2 000 ; 3 000 et 4 000 en multibille). Ce sont des **tirs croisés** : le couloir du phare, à droite, se joue avec le flip **gauche**, et l'orbite gauche avec le flip **droit**. Tous deux demandent un tir à plat, donc ils partent de la partie extérieure du flip, vers le bout. Frappée près de la base, la bille part plus droit : du flip droit vers la Baie des Roseaux, du flip gauche vers les cibles tombantes, le Tourbillon et M-O-O-N.",
+        },
+        {
+          type: "diagram",
+          diagram: {
+            kind: "pinball",
+            view: "full",
+            balls: [
+              { x: 216, y: 932 },
+              { x: 308, y: 932 },
+            ],
+            shots: [
+              {
+                pts: [
+                  [224, 914],
+                  [323, 763],
+                  [440, 580],
+                  [477, 612],
+                  [477, 300],
+                ],
+              },
+              {
+                pts: [
+                  [300, 914],
+                  [201, 763],
+                  [84, 580],
+                  [47, 612],
+                  [47, 300],
+                ],
+              },
+            ],
+            labels: ["scoops", "light", "orbits"],
+          },
+          alt: "La table de flipper entière avec deux tirs croisés. D'une bille sur la partie extérieure du flip gauche, une flèche vert citron traverse la table jusqu'à la plaque en pointillés au pied du couloir du phare, à droite, puis monte tout droit dans le couloir. D'une bille sur la partie extérieure du flip droit, une flèche symétrique va jusqu'à la plaque au pied de l'orbite gauche puis monte dans ce couloir. Des étiquettes montrent les deux trous éjecteurs, le couloir du phare et l'orbite.",
+          caption: "Les deux tirs croisés, tracés avec la physique même du jeu : chacun finit dans un trou éjecteur qui renvoie la bille en haut du couloir.",
+        },
+        {
+          type: "p",
+          text: "Inutile de viser le couloir lui-même. Chaque couloir a à son pied un **trou éjecteur** précédé d'une plaque en pointillés : si la bille atteint la plaque, elle tombe dans le trou, attend un instant et repart tout droit vers le haut du couloir, jusqu'à faire le tour du haut. Ça compte exactement comme une orbite complète. (Une bille qui redescend un couloir passe par-dessus son trou.)",
+        },
+        {
+          type: "ol",
+          items: [
+            "**Attrapez la bille** sur le flip qui fait le tir : le gauche pour le couloir du phare, le droit pour l'orbite gauche. Gardez-le levé jusqu'à ce que la bille repose dans le coin près du couloir intérieur.",
+            "**Lâchez.** Le flip s'abaisse et la bille commence à rouler vers le bout.",
+            "**Flippez quand la bille a parcouru environ les deux tiers du flip**, juste avant le bout. Un instant trop tôt et vous touchez M-O-O-N (flip gauche) ou la Baie des Roseaux (flip droit) ; trop tard et c'est raté.",
+            "**Visez la plaque en pointillés**, pas le haut du couloir : le trou éjecteur fait le reste.",
+          ],
+        },
+        {
+          type: "tip",
+          text: "Le bon moment est très court, et même une bonne frappe sur une bille en mouvement n'entre dans un couloir latéral qu'environ une fois sur quatre : attrapez donc la bille d'abord dès que possible et entraînez-vous en Facile. Touchez **Apprends-moi** et Hops met un point vert citron sur le flip, là d'où frapper.",
+        },
+      ],
+    },
+    {
+      heading: "5. Montez d'abord le multiplicateur",
       blocks: [
         {
           type: "p",
@@ -151,7 +209,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "5. Réussissez le tir d'adresse et profitez de la bille sauvée",
+      heading: "6. Réussissez le tir d'adresse et profitez de la bille sauvée",
       blocks: [
         {
           type: "p",
@@ -164,7 +222,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "6. Sachez où tombent les billes",
+      heading: "7. Sachez où tombent les billes",
       blocks: [
         {
           type: "p",
@@ -217,7 +275,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "7. Rentabilisez le multibille",
+      heading: "8. Rentabilisez le multibille",
       blocks: [
         {
           type: "p",
@@ -230,7 +288,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "8. Suivez les missions et enchaînez les combos",
+      heading: "9. Suivez les missions et enchaînez les combos",
       blocks: [
         {
           type: "p",
@@ -255,6 +313,10 @@ const article: TranslatedArticle = {
     [
       "Comment viser au flipper ?",
       "En choisissant l'endroit du flip où se trouve la bille quand vous frappez. Sur la table de GameLake, près de la base elle part presque tout droit vers le haut, près du bout elle traverse la table. Attrapez d'abord la bille, puis abaissez le flip et frappez au bon moment.",
+    ],
+    [
+      "Comment envoyer la bille dans les couloirs latéraux ?",
+      "Avec le tir croisé : le flip gauche pour le couloir du phare, à droite, et le flip droit pour l'orbite gauche. Attrapez la bille, laissez-la rouler le long du flip et flippez quand elle a fait environ les deux tiers du chemin vers le bout. La bille n'a qu'à atteindre la plaque en pointillés au pied du couloir : le trou éjecteur l'attrape et la renvoie tout en haut du couloir, puis autour du haut de la table.",
     ],
     [
       "Qu'est-ce qu'un cradle au flipper ?",

@@ -315,6 +315,16 @@ export const RETURN = [
   [24, 630],
   [88, 700],
 ];
+/**
+ * Scoops at the foot of each orbit ([left orbit, Lighthouse lane]). A ball that rolls onto the catch
+ * plate (`zone`) from the playfield drops into the hole, waits a moment and is fired straight up the
+ * lane. A ball coming back down the lane (`lane`) rolls past without being caught.
+ */
+export const SCOOP = { hold: 0.45, speed: 2150 };
+export const SCOOPS = [
+  { x: 47, y: 620, lane: { x0: 24, x1: 70, top: 480, bottom: 570 }, zone: { x0: 24, x1: 84, y0: 582, y1: 650 } },
+  { x: 477, y: 622, lane: { x0: 454, x1: 500, top: 460, bottom: 550 }, zone: { x0: 440, x1: 500, y0: 568, y1: 650 } },
+];
 /** Kickback in each outlane. */
 export const KICK = { x: 42, y: 900, r: 15 };
 /** The spinner across the left orbit. */
@@ -400,6 +410,10 @@ export type Ball = {
   still: number;
   /** Which sensors the ball is over (bitmask), for edge detection. */
   over: number;
+  /** Ticks left in a scoop (0 = free), which scoop, and ticks during which a scoop won't take it (it came down the lane). */
+  scoop: number;
+  scoopAt: number;
+  fromLane: number;
 };
 
 export type Ev = { k: string; x: number; y: number; v?: number; i?: number };
@@ -530,6 +544,9 @@ export const newBall = (x: number, y: number, auto = -1): Ball => ({
   auto,
   still: 0,
   over: 0,
+  scoop: 0,
+  scoopAt: 0,
+  fromLane: 0,
 });
 const laneBall = (auto = -1): Ball => newBall(LANE.ball, LANE.rest - R, auto);
 
@@ -1005,7 +1022,7 @@ export function step(g: Game, bits: number, launch = 0) {
     for (let j = i + 1; j < g.balls.length; j++) {
       const p = g.balls[i];
       const q = g.balls[j];
-      if (p.held || q.held) continue;
+      if (p.held || q.held || p.scoop || q.scoop) continue;
       const dx = q.x - p.x;
       const dy = q.y - p.y;
       const d2 = dx * dx + dy * dy;
@@ -1100,6 +1117,23 @@ function moveBall(g: Game, b: Ball, grav: number) {
     return;
   }
   if (b.noCap > 0) b.noCap--;
+  if (b.fromLane > 0) b.fromLane--;
+  if (b.scoop > 0) {
+    const sc = SCOOPS[b.scoopAt];
+    b.scoop--;
+    if (b.scoop > 0) {
+      // the ball rolls down into the hole
+      b.x += (sc.x - b.x) * 0.12;
+      b.y += (sc.y - b.y) * 0.12;
+      return;
+    }
+    b.x = sc.x;
+    b.y = sc.y;
+    b.vx = 0;
+    b.vy = -SCOOP.speed;
+    b.fromLane = Math.round(0.8 * HZ);
+    g.ev.push({ k: "scoopOut", x: b.x, y: b.y, i: b.scoopAt });
+  }
   b.vy += grav * DT;
   const sp2 = b.vx * b.vx + b.vy * b.vy;
   if (sp2 > VMAX * VMAX) {
@@ -1248,6 +1282,25 @@ function moveBall(g: Game, b: Ball, grav: number) {
   const entered = now & ~b.over;
   b.over = now;
   if (entered) sensorHits(g, b, entered);
+
+  // the scoops: a ball coming down a lane passes over its scoop, one rolling in from the playfield drops in
+  for (const sc of SCOOPS) {
+    const ln = sc.lane;
+    if (b.x > ln.x0 && b.x < ln.x1 && b.y > ln.top && b.y < ln.bottom && b.vy > 0)
+      b.fromLane = Math.round(0.6 * HZ);
+  }
+  if (!b.fromLane)
+    for (let i = 0; i < SCOOPS.length; i++) {
+      const z = SCOOPS[i].zone;
+      if (b.x > z.x0 && b.x < z.x1 && b.y > z.y0 && b.y < z.y1) {
+        b.scoop = Math.round(SCOOP.hold * HZ);
+        b.scoopAt = i;
+        b.vx = 0;
+        b.vy = 0;
+        g.ev.push({ k: "scoopIn", x: SCOOPS[i].x, y: SCOOPS[i].y, i });
+        return;
+      }
+    }
 
   // the Whirlpool
   if (!b.noCap) {

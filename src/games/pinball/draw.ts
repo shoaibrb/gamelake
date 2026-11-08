@@ -38,6 +38,7 @@ import {
   RIGHT_ISLAND,
   RIGHT_ORBIT,
   RORBIT_AT,
+  SCOOPS,
   SLING,
   SPINNER,
   T,
@@ -823,8 +824,8 @@ export function drawDynamic(
   const fill = (k: number) => Math.floor(now / 140) % 6 >= k;
   const chain = (pts: number[][], aim: number[], lit: boolean, col: string, s: number) =>
     pts.forEach(([x, y], k) => chevron(ctx, x, y, toward(x, y, aim[0], aim[1]), lit && fill(k), col, s));
-  chain([[205, 742], [170, 702], [135, 662], [100, 622]], [70, 585], leftLit, C.amber, 1.1);
-  chain([[mx(205), 742], [mx(170), 702], [mx(135), 662], [mx(100), 622]], [477, 540], rightLit, C.lime, 1.1);
+  chain([[205, 742], [170, 702], [135, 662], [100, 628]], [SCOOPS[0].x, SCOOPS[0].y], leftLit, C.amber, 1.1);
+  chain([[mx(205), 742], [mx(170), 702], [mx(135), 662], [mx(100), 628]], [SCOOPS[1].x, SCOOPS[1].y], rightLit, C.lime, 1.1);
   chain([[239, 672], [220, 628]], [BAY_AT.x, BAY_AT.y], bayLit, C.lime, 1.05);
   chevron(ctx, 352, 452, toward(352, 452, WHIRL.x, WHIRL.y), whirlLit && blink(), C.pink, 1.1);
   // the arrow column: one lit per drop target down, the top one blinks when the Whirlpool locks
@@ -925,6 +926,51 @@ export function drawDynamic(
     ctx.roundRect(MOON_X - T.target - 2 - t * 2, y - 11, 2 * T.target + 4, 22, 2);
     ctx.fill();
     ctx.restore();
+  });
+
+  /* the scoops at the foot of each orbit: a catch plate and a hole with an up arrow */
+  SCOOPS.forEach(({ x, y, zone }, i) => {
+    const busy = g.balls.some((b) => b.scoop > 0 && b.scoopAt === i);
+    const col = i ? C.lime : C.amber;
+    const lit = (i ? rightLit : leftLit) || busy;
+    ctx.save();
+    const x0 = Math.max(zone.x0, 24 + T.cabinet) + 3;
+    const x1 = Math.min(zone.x1, LANE.x0 - T.cabinet) - 3;
+    ctx.beginPath();
+    ctx.roundRect(x0, zone.y0 - 4, x1 - x0, zone.y1 - zone.y0 + 8, 10);
+    ctx.fillStyle = i ? "rgba(200,240,60,0.10)" : "rgba(255,180,107,0.10)";
+    ctx.fill();
+    ctx.setLineDash([6, 5]);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = lit ? col : "rgba(255,255,255,0.25)";
+    ctx.stroke();
+    ctx.restore();
+    const sg = ctx.createRadialGradient(x, y, 2, x, y, 19);
+    sg.addColorStop(0, "#000000");
+    sg.addColorStop(0.7, "#0a2233");
+    sg.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = sg;
+    ctx.beginPath();
+    ctx.arc(x, y, 19, 0, TAU);
+    ctx.fill();
+    ctx.save();
+    glow(ctx, col, lit ? 22 : 8);
+    ctx.strokeStyle = lit && (busy || blink()) ? (i ? "#efffb0" : "#ffe0b0") : i ? "#8fae3a" : "#c98a4e";
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.arc(x, y, 14, 0, TAU);
+    ctx.stroke();
+    ctx.restore();
+    const mg = ctx.createLinearGradient(x - 16, y - 16, x + 16, y + 16);
+    mg.addColorStop(0, "#ffffff");
+    mg.addColorStop(0.5, "#8fa2ab");
+    mg.addColorStop(1, "#e8f0f3");
+    ctx.strokeStyle = mg;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(x, y, 18, 0, TAU);
+    ctx.stroke();
+    chevron(ctx, x, y - 1, UP, true, lit ? col : "#5a6a4a", 0.75);
   });
 
   /* the Whirlpool */
@@ -1043,7 +1089,7 @@ export function drawDynamic(
     tr.push({ x: b.x, y: b.y });
     if (tr.length > 6) tr.shift();
     const sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
-    if (sp > 1100 && !b.held)
+    if (sp > 1100 && !b.held && !b.scoop)
       tr.forEach((q, k) => {
         ctx.fillStyle = `rgba(200,240,255,${0.045 * k})`;
         ctx.beginPath();

@@ -77,7 +77,7 @@ const article: Article = {
           items: [
             "**From the base to the middle:** almost straight up, into the three drop targets. Once they're down, the same shot carries on into the Whirlpool.",
             "**Just past the middle:** up and to the right, into the M-O-O-N targets.",
-            "**Near the tip:** flatter and right across the table, up the Lighthouse lane on the right side and round the top.",
+            "**Near the tip:** flatter and right across the table, into the scoop at the foot of the Lighthouse lane, which fires the ball up the lane and round the top.",
           ],
         },
         {
@@ -108,26 +108,87 @@ const article: Article = {
               {
                 pts: [
                   [244, 916],
-                  [366, 741],
-                  [478, 558],
-                  [480, 330],
+                  [343, 773],
+                  [428, 655],
+                  [477, 622],
+                  [477, 330],
                 ],
               },
             ],
-            labels: ["whirlpool", "light"],
+            labels: ["drops", "whirlpool", "light"],
           },
-          alt: "The full pinball table with three balls on the resting left flipper: near the pivot, in the middle and near the tip. From the pivot ball a lime arrow points almost straight up at the drop targets, with the Whirlpool beyond them; from the middle ball an arrow points up and right at the M-O-O-N targets; from the tip ball a flatter arrow crosses the table and turns up the Lighthouse lane on the right side.",
+          alt: "The full pinball table with three balls on the resting left flipper: near the pivot, in the middle and near the tip. From the pivot ball a lime arrow points almost straight up at the drop targets, with the Whirlpool beyond them; from the middle ball an arrow points up and right at the M-O-O-N targets; from the tip ball a flatter arrow crosses the table and drops into the scoop at the foot of the Lighthouse lane on the right, then goes straight up the lane.",
           caption:
             "Three shots from the left flipper, traced with the game's own physics.",
         },
         {
           type: "p",
-          text: "The right flipper is the mirror image: from the base to the middle it sends the ball up and left into **Reed Bay**, whose mouth faces it (the middle of the flipper is the cleanest shot), and near the tip it goes across the table and up the **left orbit**. Since a cradled ball rolls from the base towards the tip once you drop the flipper, flipping **sooner** gives you the straight-up shot and flipping **later** gives the cross-table shot. Learn the two orbit timings and the missions come much faster.",
+          text: "The right flipper is the mirror image: from the base to the middle it sends the ball up and left into **Reed Bay**, whose mouth faces it (the middle of the flipper is the cleanest shot), and near the tip it goes across the table into the scoop at the foot of the **left orbit**. Since a cradled ball rolls from the base towards the tip once you drop the flipper, flipping **sooner** gives you the straight-up shot and flipping **later** gives the cross-table shot. Learn the two orbit timings and the missions come much faster.",
         },
       ],
     },
     {
-      heading: "4. Build the multiplier first",
+      heading: "4. The hard shots: the side lanes",
+      blocks: [
+        {
+          type: "p",
+          text: "The left orbit and the Lighthouse lane are the hardest shots on the table, and two of the best paid (1,000 and 2,000; 3,000 and 4,000 in multiball). They are **crossed shots**: the Lighthouse lane, on the right, is made from the **left** flipper, and the left orbit from the **right** flipper. Both need a flat shot, so they come off the outer part of the flipper, towards the tip. Hits near the base go steep instead: from the right flipper into Reed Bay, from the left into the drop targets, the Whirlpool and M-O-O-N.",
+        },
+        {
+          type: "diagram",
+          diagram: {
+            kind: "pinball",
+            view: "full",
+            balls: [
+              { x: 216, y: 932 },
+              { x: 308, y: 932 },
+            ],
+            shots: [
+              {
+                pts: [
+                  [224, 914],
+                  [323, 763],
+                  [440, 580],
+                  [477, 612],
+                  [477, 300],
+                ],
+              },
+              {
+                pts: [
+                  [300, 914],
+                  [201, 763],
+                  [84, 580],
+                  [47, 612],
+                  [47, 300],
+                ],
+              },
+            ],
+            labels: ["scoops", "light", "orbits"],
+          },
+          alt: "The full pinball table with two crossed shots. From a ball on the outer part of the left flipper, a lime arrow runs across the table to the dashed plate at the foot of the Lighthouse lane on the right, then straight up the lane. From a ball on the outer part of the right flipper, a mirror-image arrow runs across to the plate at the foot of the left orbit, then up that lane. Labels mark the two scoops, the Lighthouse lane and the orbit.",
+          caption: "The two crossed shots, traced with the game's own physics: each ends in a scoop that fires the ball up the lane.",
+        },
+        {
+          type: "p",
+          text: "You don't have to hit the lane itself. Each lane has a **scoop** at its foot with a dashed plate in front of it: get the ball onto the plate and it drops into the hole, waits a moment and is fired straight up the lane, all the way round the top. It scores exactly like a full orbit. (A ball coming back down a lane rolls past its scoop.)",
+        },
+        {
+          type: "ol",
+          items: [
+            "**Catch the ball** on the flipper that makes the shot: the left flipper for the Lighthouse lane, the right flipper for the left orbit. Hold it up until the ball rests in the corner by the inlane.",
+            "**Let go.** The flipper drops and the ball starts rolling down it towards the tip.",
+            "**Flip when the ball is about two-thirds of the way along**, just before the tip. A moment too early and you hit M-O-O-N (left flipper) or Reed Bay (right flipper); too late and you miss.",
+            "**Aim for the dashed plate**, not the top of the lane: the scoop does the rest.",
+          ],
+        },
+        {
+          type: "tip",
+          text: "The timing window is short, and even a good hit on a moving ball makes a side lane only about one time in four, so catch the ball first whenever you can and practise on Easy. Press **Teach me** and Hops puts a lime dot on the flipper at the spot to flip from.",
+        },
+      ],
+    },
+    {
+      heading: "5. Build the multiplier first",
       blocks: [
         {
           type: "p",
@@ -144,7 +205,7 @@ const article: Article = {
       ],
     },
     {
-      heading: "5. Make the skill shot and use ball save",
+      heading: "6. Make the skill shot and use ball save",
       blocks: [
         {
           type: "p",
@@ -157,7 +218,7 @@ const article: Article = {
       ],
     },
     {
-      heading: "6. Know where balls drain",
+      heading: "7. Know where balls drain",
       blocks: [
         {
           type: "p",
@@ -207,7 +268,7 @@ const article: Article = {
       ],
     },
     {
-      heading: "7. Make multiball count",
+      heading: "8. Make multiball count",
       blocks: [
         {
           type: "p",
@@ -220,7 +281,7 @@ const article: Article = {
       ],
     },
     {
-      heading: "8. Follow the missions and string combos",
+      heading: "9. Follow the missions and string combos",
       blocks: [
         {
           type: "p",
@@ -245,6 +306,10 @@ const article: Article = {
     [
       "How do you aim in pinball?",
       "By choosing where on the flipper the ball is when you flip. On GameLake's table, near the base sends it almost straight up and near the tip sends it across the table. Catch the ball first, then drop the flipper and flip again at the right moment.",
+    ],
+    [
+      "How do I get the ball up the side lanes?",
+      "Use the crossed shot: the left flipper for the Lighthouse lane on the right, the right flipper for the left orbit. Catch the ball, let it roll down the flipper and flip when it is about two-thirds of the way to the tip. The ball only has to reach the dashed plate at the bottom of the lane: the scoop there catches it and fires it up the lane and round the top.",
     ],
     [
       "What is a cradle in pinball?",

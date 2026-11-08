@@ -859,6 +859,7 @@ const tr: GuideSet = {
         "Pinball'a yeni misin? Öğret'e bas: Hops sıradaki atışı işaretler, palete yeşil bir nokta koyar ve ne zaman vuracağını söyler. Yardımlı oyunlar pratiktir, rekora sayılmaz.",
         "Topu yakalayıp durdurmak için bir paleti yukarıda tut. Sonra sakin bir atışla nişan alabilirsin.",
         "Topun paletteki yeri atışı belirler: tabana yakınsa top neredeyse dik çıkar, uca yakınsa masanın karşısına gider.",
+        "Yan şeritler çapraz atıştır: fener şeridi için sol palet, sol yörünge için sağ palet; uca yakın vur. Dipteki kesikli plakaya ulaşmak yeter: fırlatma deliği topu şeritten yukarı fırlatır.",
         "Masanın üstündeki görev çubuğunu takip et: her görev sıradaki değerli atışları gösterir ve bitince büyük bir bonus verir.",
         "Alışkanlıkla iki paleti birden kaldırma: ortada boşluk bırakır.",
         "Topu yanıp sönen üst şeritten geçirecek güçte fırlat: 5.000 puanlık ustalık atışı.",

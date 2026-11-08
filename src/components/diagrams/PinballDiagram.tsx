@@ -28,6 +28,7 @@ import {
   R,
   RETURN,
   RIGHT_ISLAND,
+  SCOOPS,
   RIGHT_ORBIT,
   SLING,
   T,
@@ -63,6 +64,13 @@ const SPOTS: Record<
   bay: { at: [160, 300], to: [[160, 420]] },
   light: { at: [440, 664], to: [[477, 560]] },
   orbits: { at: [150, 640], to: [[47, 560]] },
+  scoops: {
+    at: [CX, 690],
+    to: [
+      [64, 620],
+      [460, 622],
+    ],
+  },
   slings: {
     at: [CX, 820],
     to: [
@@ -220,6 +228,29 @@ export function Pinball({
           <text x={x} y={LANE_Y + 5} textAnchor="middle" fontSize={14} fontWeight={800} fill={C.ink}>
             {"LAKE"[i]}
           </text>
+        </g>
+      ))}
+      {SCOOPS.map((sc, k) => (
+        <g key={`s${k}`}>
+          <rect
+            x={Math.max(sc.zone.x0, 28) + 3}
+            y={sc.zone.y0 - 4}
+            width={Math.min(sc.zone.x1, LANE.x0 - 4) - Math.max(sc.zone.x0, 28) - 6}
+            height={sc.zone.y1 - sc.zone.y0 + 8}
+            rx={10}
+            fill="none"
+            stroke={k ? C.lime : "#ffb46b"}
+            strokeWidth={2}
+            strokeDasharray="6 5"
+          />
+          <circle cx={sc.x} cy={sc.y} r={16} fill="#020b14" stroke={k ? C.lime : "#ffb46b"} strokeWidth={3.5} />
+          <path
+            d={`M${sc.x - 7} ${sc.y + 3} L${sc.x} ${sc.y - 5} L${sc.x + 7} ${sc.y + 3}`}
+            fill="none"
+            stroke={k ? C.lime : "#ffb46b"}
+            strokeWidth={3}
+            strokeLinecap="round"
+          />
         </g>
       ))}
       <circle cx={WHIRL.x} cy={WHIRL.y} r={WHIRL.r + 12} fill="#020b14" stroke="#ff7aa8" strokeWidth={4} />

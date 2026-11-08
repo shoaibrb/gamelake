@@ -859,6 +859,7 @@ const fr: GuideSet = {
         "Débutant ? Touchez Apprends-moi : Hops entoure le prochain tir à viser, met un point vert sur le flip et vous dit quand flipper. Les parties aidées sont de l'entraînement et ne comptent pas pour le record.",
         "Gardez un flip levé pour attraper la bille et l'arrêter. Vous pourrez ensuite viser tranquillement.",
         "L'endroit du flip décide du tir : près de la base, la bille monte presque tout droit ; près du bout, elle traverse la table.",
+        "Les couloirs latéraux sont des tirs croisés : le flip gauche pour le couloir du phare, le droit pour l'orbite gauche, en frappant près du bout. Il suffit d'atteindre la plaque en pointillés au pied : le trou éjecteur renvoie la bille en haut du couloir.",
         "Suivez la barre de mission au-dessus de la table : chaque mission vous montre les prochains tirs utiles et rapporte un gros bonus une fois réussie.",
         "Ne levez pas les deux flips en même temps par réflexe : cela ouvre un trou au milieu.",
         "Lancez avec la bonne force pour passer dans le couloir qui clignote : c'est un tir d'adresse à 5 000 points.",
