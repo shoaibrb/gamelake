@@ -3212,6 +3212,8 @@ function rivercrossing() {
 <linearGradient id="${P}hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B97A44"/><stop offset="1" stop-color="#8C5530"/></linearGradient>
 <linearGradient id="${P}water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34A0C0"/><stop offset="1" stop-color="#114760"/></linearGradient>
 <linearGradient id="${P}grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63AD5E"/><stop offset="1" stop-color="#3B7A48"/></linearGradient>
+<linearGradient id="${P}day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d93b4"/><stop offset="1" stop-color="#bfe8e2"/></linearGradient>
+<radialGradient id="${P}sun"><stop offset="0" stop-color="#fff4c7" stop-opacity=".9"/><stop offset="1" stop-color="#fff4c7" stop-opacity="0"/></radialGradient>
 </defs>`;
   const foxSym = `<g id="${P}f">
           <ellipse cx="38" cy="49.6" rx="27" ry="2.4" fill="rgba(0,0,0,0.25)" />
@@ -3278,22 +3280,27 @@ function rivercrossing() {
           <circle cx="25" cy="25" r="0.6" fill="#C9D4D9" />
           <circle cx="29" cy="27" r="0.6" fill="#C9D4D9" />
         </g>`;
-  let o = bgFill("#9ED8E0", "#2B7C95", { light: "#FFF4C7", lo: 0.55, lx: 78, ly: 14, vig: 0.22 }) + grads;
-  // sun, hills
-  o += `<circle cx="318" cy="84" r="30" fill="#FFF4C7"/>`;
-  o += `<path d="M0 200 C60 160 120 178 190 190 C260 202 310 160 400 176 V260 H0Z" fill="#3B7A78"/><path d="M0 226 C80 200 160 214 240 220 C310 226 360 204 400 210 V270 H0Z" fill="#2F6A63"/>`;
-  // river and banks
-  o += `<path d="M120 236 H280 V400 H120Z" fill="url(#${P}water)"/>`;
-  o += `<path d="M0 232 H112 Q128 234 132 262 Q134 300 120 340 L108 400 H0Z" fill="url(#${P}grass)"/><path d="M400 232 H288 Q272 234 268 262 Q266 300 280 340 L292 400 H400Z" fill="url(#${P}grass)"/>`;
-  o += `<g stroke="#fff" stroke-opacity=".4" stroke-width="3" fill="none" stroke-linecap="round"><path d="M140 300 q10 -6 20 0 t20 0"/><path d="M210 270 q10 -6 20 0 t20 0"/><path d="M150 360 q10 -6 20 0 t20 0"/><path d="M220 350 q10 -6 20 0 t20 0"/></g>`;
-  // the animals: fox on the start bank, hen on the safe bank looking back, another on the boat
-  o += `<defs>${foxSym}${henSym}</defs>`;
-  o += `<g transform="translate(22 262) scale(1.55)"><use href="#${P}f"/></g>`;
-  o += `<g transform="translate(378 262) scale(-1.4 1.4)"><use href="#${P}h"/></g>`;
-  // boat
-  o += `<g transform="translate(138 262)"><path d="M0 14 H124 C118 52 98 72 74 74 H50 C26 72 6 52 0 14Z" fill="url(#${P}hull)"/><path d="M8 32 H116 M16 48 H108" stroke="#7E4A24" stroke-width="2.5" stroke-linecap="round" opacity=".7"/><rect x="-2" y="8" width="128" height="11" rx="5.5" fill="#CF9258"/><g transform="translate(36 -36) scale(1.15)"><use href="#${P}h"/></g></g>`;
-  o += `<path d="M130 340 q16 -9 32 0 t32 0 t32 0 t32 0" stroke="#fff" stroke-opacity=".6" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
-  o += sparkle(70, 70, 9, "#FFFFFF", 0.8) + sparkle(352, 156, 7, "#FFFFFF", 0.7);
+  let o = grads + `<defs>${foxSym}${henSym}</defs>`;
+  // close-up: fox and hen face each other in a tilted boat; spray, fish, rays and birds for life
+  o += `<rect width="400" height="400" fill="url(#${P}day)"/>
+<g><path d="M358.0 78.0 L548.0 78.0 L547.1 98.7 L357.8 81.6Z" fill="#fff4c7" opacity="0.22"/><path d="M354.0 95.4 L525.2 177.8 L515.4 196.0 L352.3 98.5Z" fill="#fff4c7" opacity="0.22"/><path d="M342.9 109.3 L461.4 257.8 L444.7 270.0 L340.0 111.4Z" fill="#fff4c7" opacity="0.22"/><path d="M326.9 117.0 L369.2 302.2 L348.8 305.9 L323.4 117.6Z" fill="#fff4c7" opacity="0.22"/><path d="M309.1 117.0 L266.8 302.2 L246.9 296.7 L305.6 116.0Z" fill="#fff4c7" opacity="0.22"/><path d="M293.1 109.3 L174.6 257.8 L159.0 244.2 L290.4 106.9Z" fill="#fff4c7" opacity="0.22"/><path d="M282.0 95.4 L110.8 177.8 L102.6 158.8 L280.5 92.0Z" fill="#fff4c7" opacity="0.22"/><path d="M278.0 78.0 L88.0 78.0 L88.9 57.3 L278.2 74.4Z" fill="#fff4c7" opacity="0.22"/><path d="M282.0 60.6 L110.8 -21.8 L120.6 -40.0 L283.7 57.5Z" fill="#fff4c7" opacity="0.22"/><path d="M293.1 46.7 L174.6 -101.8 L191.3 -114.0 L296.0 44.6Z" fill="#fff4c7" opacity="0.22"/><path d="M309.1 39.0 L266.8 -146.2 L287.2 -149.9 L312.6 38.4Z" fill="#fff4c7" opacity="0.22"/><path d="M326.9 39.0 L369.2 -146.2 L389.1 -140.7 L330.4 40.0Z" fill="#fff4c7" opacity="0.22"/><path d="M342.9 46.7 L461.4 -101.8 L477.0 -88.2 L345.6 49.1Z" fill="#fff4c7" opacity="0.22"/><path d="M354.0 60.6 L525.2 -21.8 L533.4 -2.8 L355.5 64.0Z" fill="#fff4c7" opacity="0.22"/></g><circle cx="318" cy="78" r="36" fill="#FFF4C7"/><circle cx="318" cy="78" r="76" fill="url(#${P}sun)"/>
+<g opacity=".55" fill="#fff"><ellipse cx="70" cy="70" rx="38" ry="10"/><ellipse cx="98" cy="62" rx="24" ry="10"/></g>
+<path d="M138 120 q6 -9 12 0 q6 -9 12 0" stroke="#2b5a66" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M190.4 96 q4.800000000000001 -7.2 9.600000000000001 0 q4.800000000000001 -7.2 9.600000000000001 0" stroke="#2b5a66" stroke-width="2.08" fill="none" stroke-linecap="round"/><path d="M104.2 92 q3.9000000000000004 -5.8500000000000005 7.800000000000001 0 q3.9000000000000004 -5.8500000000000005 7.800000000000001 0" stroke="#2b5a66" stroke-width="1.6900000000000002" fill="none" stroke-linecap="round"/>
+<path d="M0 214 C70 184 130 196 200 204 C270 212 330 186 400 198 V250 H0Z" fill="#3B7A78"/><path d="M0 236 C90 214 170 228 250 232 C320 236 370 220 400 224 V260 H0Z" fill="#2F6A63"/>
+<rect y="250" width="400" height="150" fill="url(#${P}water)"/><rect y="250" width="400" height="8" fill="#CDEAF0" opacity=".35"/>
+<path d="M0 250 H64 Q78 252 80 266 Q74 280 56 284 H0Z" fill="url(#${P}grass)"/><path d="M400 250 H340 Q326 252 324 266 Q330 280 348 284 H400Z" fill="url(#${P}grass)"/>
+<path d="M20 336 q14.0 -7 28.0 0 t28.0 0" stroke="#fff" stroke-opacity="0.35" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M300 356 q14.0 -7 28.0 0 t28.0 0" stroke="#fff" stroke-opacity="0.35" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M130 382 q14.0 -7 28.0 0 t28.0 0" stroke="#fff" stroke-opacity="0.28" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M60 292 Q61.2 298.8 68 300 Q61.2 301.2 60 308 Q58.8 301.2 52 300 Q58.8 298.8 60 292Z" fill="#fff" opacity="0.9"/><path d="M350 324 Q350.9 329.1 356 330 Q350.9 330.9 350 336 Q349.1 330.9 344 330 Q349.1 329.1 350 324Z" fill="#fff" opacity="0.9"/><path d="M110 355 Q110.75 359.25 115 360 Q110.75 360.75 110 365 Q109.25 360.75 105 360 Q109.25 359.25 110 355Z" fill="#fff" opacity="0.8"/><path d="M250 371 Q251.05 376.95 257 378 Q251.05 379.05 250 385 Q248.95 379.05 243 378 Q248.95 376.95 250 371Z" fill="#fff" opacity="0.9"/><path d="M30 267 Q30.75 271.25 35 272 Q30.75 272.75 30 277 Q29.25 272.75 25 272 Q29.25 271.25 30 267Z" fill="#fff" opacity="0.7"/><path d="M372 283 Q372.75 287.25 377 288 Q372.75 288.75 372 293 Q371.25 288.75 367 288 Q371.25 287.25 372 283Z" fill="#fff" opacity="0.8"/>
+<g transform="translate(332 300) rotate(-28)"><path d="M0 0 C12 -14 34 -14 46 0 C34 12 12 12 0 0Z" fill="#ff9f6b"/><path d="M44 0 L58 -10 L56 10Z" fill="#ff7d4d"/><circle cx="12" cy="-2" r="2.2" fill="#16303b"/></g><circle cx="318" cy="312" r="3" fill="#e8fbff" opacity=".9"/><circle cx="330" cy="296" r="2.2" fill="#e8fbff" opacity=".9"/><circle cx="344" cy="284" r="2.4" fill="#e8fbff" opacity=".9"/><circle cx="386" cy="308" r="2" fill="#e8fbff" opacity=".9"/><circle cx="312" cy="326" r="2" fill="#e8fbff" opacity=".9"/>
+<g transform="translate(58 252) rotate(-3.5 145 40)">
+<path d="M0 14 H290 C284 52 264 72 174.0 74 H116.0 C26 72 6 52 0 14Z" fill="url(#${P}hull)"/><path d="M8 32 H282 M16 48 H274" stroke="#7E4A24" stroke-width="2.5" stroke-linecap="round" opacity=".7"/><rect x="-3" y="8" width="296" height="11" rx="5.5" fill="#CF9258"/><rect x="4" y="9.6" width="282" height="2.2" rx="1.1" fill="#E6B57F" opacity=".8"/>
+<g transform="translate(20 -64) rotate(0) scale(1.9 1.9)"><use href="#${P}f"/></g>
+<g transform="translate(282 -70) rotate(0) scale(-1.8 1.8)"><use href="#${P}h"/></g>
+<g fill="#7fd6ff"><path d="M236 -66 q5 9 0 13 q-5 -4 0 -13Z"/><path d="M252 -78 q4 7 0 10 q-4 -3 0 -10Z" opacity=".8"/></g>
+</g>
+<ellipse cx="200" cy="334" rx="150" ry="9" fill="#0d3b52" opacity=".35"/>
+<path d="M48 326 q27.5 -7 55.0 0 t55.0 0" stroke="#fff" stroke-opacity="0.8" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M188 334 q25.0 -7 50.0 0 t50.0 0" stroke="#fff" stroke-opacity="0.75" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M262 326 q23.0 -7 46.0 0 t46.0 0" stroke="#fff" stroke-opacity="0.7" stroke-width="4" fill="none" stroke-linecap="round"/>
+<circle cx="46" cy="318" r="3" fill="#e8fbff" opacity=".9"/><circle cx="36" cy="308" r="2.2" fill="#e8fbff" opacity=".9"/><circle cx="30" cy="324" r="2" fill="#e8fbff" opacity=".9"/><circle cx="342" cy="320" r="3" fill="#e8fbff" opacity=".9"/><circle cx="352" cy="310" r="2.2" fill="#e8fbff" opacity=".9"/><circle cx="360" cy="326" r="2" fill="#e8fbff" opacity=".9"/>`;
   return o;
 }
 
