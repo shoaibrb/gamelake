@@ -4154,7 +4154,86 @@ function brickbreakerSunB() {
   return o;
 }
 
+/* ---------- Briscola cover drafts (Italian deck) ---------- */
+const ITAL = { d: "#E9A81C", c: "#C8392B", s: "#2B6CB0", b: "#3F8F3A" };
+function suitIcon(s, cx, cy, z) {
+  const k = z / 100; let o = `<g transform="translate(${f(cx)} ${f(cy)}) scale(${f(k)})">`;
+  if (s === "d") o += `<circle r="44" fill="#B87A0C"/><circle r="41" fill="#F5C842"/><circle r="30" fill="none" stroke="#B87A0C" stroke-width="3"/><path d="M0 -22 L6 -7 L22 -7 L9 3 L14 19 L0 9 L-14 19 L-9 3 L-22 -7 L-6 -7Z" fill="#E9A81C" stroke="#B87A0C" stroke-width="2.5" stroke-linejoin="round"/><circle cx="-16" cy="-24" r="6" fill="#fff" opacity=".5"/>`;
+  if (s === "c") o += `<path d="M-38 -36 H38 C38 6 16 20 6 22 V38 H24 V50 H-24 V38 H-6 V22 C-16 20 -38 6 -38 -36Z" fill="#E7B53A" stroke="#8A5A0A" stroke-width="3" stroke-linejoin="round"/><path d="M-38 -36 H38 V-26 H-38Z" fill="#C8392B"/><path d="M-26 -18 C-26 0 -14 10 -4 14" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/>`;
+  if (s === "s") o += `<g transform="rotate(35)"><path d="M0 -58 L9 -44 V22 H-9 V-44Z" fill="#CFE0F2" stroke="#4A6C8F" stroke-width="3" stroke-linejoin="round"/><path d="M0 -52 V18" stroke="#fff" stroke-width="3" opacity=".7"/><rect x="-26" y="22" width="52" height="9" rx="4.5" fill="#E9A81C" stroke="#8A5A0A" stroke-width="2.5"/><rect x="-5" y="31" width="10" height="22" rx="4" fill="#8A3B1C"/><circle cy="58" r="7" fill="#E9A81C" stroke="#8A5A0A" stroke-width="2.5"/></g>`;
+  if (s === "b") o += `<g transform="rotate(-35)"><path d="M-9 -56 Q0 -64 9 -56 L14 30 Q0 40 -14 30Z" fill="#8A5A2B" stroke="#4E3016" stroke-width="3" stroke-linejoin="round"/><path d="M-9 -30 L-20 -38 M9 -10 L22 -18 M-9 8 L-22 2" stroke="#3F8F3A" stroke-width="7" stroke-linecap="round"/><circle cx="-4" cy="-8" r="4" fill="#B98A52"/><circle cx="3" cy="14" r="3.5" fill="#B98A52"/></g>`;
+  return o + `</g>`;
+}
+function itCard(x, y, w, s, n, rot = 0, glow = null) {
+  const h = w * 1.7, r = w * 0.12; let o = `<g transform="rotate(${rot} ${f(x + w / 2)} ${f(y + h / 2)})">`;
+  if (glow) o += `<rect x="${x - 4}" y="${y - 4}" width="${w + 8}" height="${h + 8}" rx="${r + 3}" fill="none" stroke="${glow}" stroke-width="4"/>`;
+  o += `<rect x="${x}" y="${y + 4}" width="${w}" height="${h}" rx="${r}" fill="#B9A06A"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="#FFF6DE"/><rect x="${x + w * 0.07}" y="${y + w * 0.07}" width="${w * 0.86}" height="${h - w * 0.14}" rx="${r * 0.7}" fill="none" stroke="${ITAL[s]}" stroke-width="1.6" opacity=".55"/>`;
+  o += suitIcon(s, x + w / 2, y + h / 2, w * 0.78) + T(x + w * 0.22, y + w * 0.26, n, w * 0.27, ITAL[s]) + `<g transform="rotate(180 ${f(x + w / 2)} ${f(y + h / 2)})">${T(x + w * 0.22, y + w * 0.26, n, w * 0.27, ITAL[s])}</g>`;
+  return o + `</g>`;
+}
+const itBack = (x, y, w, rot = 0) => { const h = w * 1.7; return `<g transform="rotate(${rot} ${f(x + w / 2)} ${f(y + h / 2)})"><rect x="${x}" y="${y + 4}" width="${w}" height="${h}" rx="${w * 0.12}" fill="#5A1620"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w * 0.12}" fill="#A8283A"/><rect x="${x + w * 0.1}" y="${y + w * 0.1}" width="${w * 0.8}" height="${h - w * 0.2}" rx="${w * 0.08}" fill="none" stroke="#F5C842" stroke-width="2" opacity=".8"/><circle cx="${x + w / 2}" cy="${y + h / 2}" r="${w * 0.22}" fill="none" stroke="#F5C842" stroke-width="2" opacity=".8"/><circle cx="${x + w / 2}" cy="${y + h / 2}" r="${w * 0.08}" fill="#F5C842" opacity=".8"/></g>`; };
+
+// A: the two heavy cards, Ace and Three of coins, on a sunset table
+function briscolaA() {
+  const g = U("bg"), t = U("bt");
+  let o = `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F29B6B"/><stop offset=".55" stop-color="#F7C98A"/><stop offset="1" stop-color="#FFE9B8"/></linearGradient><linearGradient id="${t}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C8A6A"/><stop offset="1" stop-color="#0E4F40"/></linearGradient></defs><rect width="400" height="400" fill="url(#${g})"/>`;
+  o += glowAt(300, 110, 100, "#FFF3C4", 0.8, 26) + `<circle cx="300" cy="112" r="34" fill="#FFF6D6"/>`;
+  o += `<path d="M0 190 H400 V400 H0Z" fill="url(#${t})"/><rect y="190" width="400" height="4" fill="#8CF5C2" opacity=".5"/>`;
+  for (let i = -4; i <= 4; i++) o += `<path d="M${200 + i * 26} 194 L${200 + i * 130} 400" stroke="#fff" stroke-width="1.5" opacity=".1"/>`;
+  o += ssh(200, 372, 170, 10, 0.4, 7);
+  o += itBack(66, 214, 54, -6) + itBack(72, 210, 54, -3);
+  o += itCard(300, 210, 60, "d", "3", 9, "#FFD23B");
+  o += glowAt(200, 262, 90, "#FFE066", 0.6, 24);
+  o += itCard(150, 150, 104, "d", "1", -7, "#FFD23B");
+  o += coin(340, 150, "10", 30) + coin(58, 138, "11", 30);
+  o += sparkle(120, 130, 10, "#fff", 0.95) + sparkle(280, 170, 8, "#FFF6C8", 0.9);
+  return o;
+}
+// B: a trick: a card crashes onto another, burst of light
+function briscolaB() {
+  let o = fullBg([[0, "#142B6B"], [0.6, "#2C5AA8"], [1, "#6FA8DC"]]);
+  [[40, 50, 1.6], [110, 90, 1.2], [320, 44, 1.5], [360, 140, 1.2], [210, 40, 1.2]].forEach(([x, y, r]) => { o += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".7"/>`; });
+  o += `<path d="M0 270 H400 V400 H0Z" fill="#0F6B52"/><rect y="270" width="400" height="3" fill="#8CF5C2" opacity=".5"/>`;
+  o += ssh(200, 350, 150, 12, 0.4, 7);
+  o += itCard(104, 150, 104, "c", "7", -14);
+  o += glowAt(212, 180, 110, "#FFD23B", 0.65, 26);
+  for (let a = 0; a < 360; a += 30) { const t = (a * Math.PI) / 180; o += `<path d="M${f(212 + Math.cos(t) * 70)} ${f(180 + Math.sin(t) * 70)} L${f(212 + Math.cos(t) * 104)} ${f(180 + Math.sin(t) * 104)}" stroke="#FFF6D6" stroke-width="5" stroke-linecap="round" opacity=".85"/>`; }
+  o += itCard(160, 100, 104, "c", "1", 11, "#FFD23B");
+  o += sparkle(70, 120, 10) + sparkle(340, 240, 9, "#FFF6C8", 0.9);
+  o += coin(334, 300, "11", 32);
+  return o;
+}
+// C: the deck with the trump card turned sideways beneath it, hand fanned below
+function briscolaC() {
+  let o = fullBg([[0, "#B8431F"], [0.6, "#8A2A18"], [1, "#4A1410"]]);
+  o += spot(200, 150, 200, 120, 0.18);
+  for (let y = 40; y < 400; y += 52) for (let x = ((y / 52) % 2) * 26; x < 400; x += 52) o += `<path d="M${x + 26} ${y} l22 22 l-22 22 l-22 -22Z" fill="none" stroke="#FFD9A0" stroke-width="1.4" opacity=".12"/>`;
+  o += ssh(200, 215, 120, 12, 0.5, 8);
+  o += glowAt(200, 150, 90, "#FFD23B", 0.5, 24);
+  o += `<g transform="rotate(90 200 150)">${itCard(150, 105, 56, "s", "1", 0, "#FFD23B")}</g>`;
+  for (let k = 3; k >= 0; k--) o += itBack(228 - k * 1.6, 70 - k * 2, 66, 0);
+  o += `<path d="M150 218 L150 244" stroke="#fff" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" opacity=".6"/>`;
+  [["d", "3", -16, 72, 260], ["s", "1", 0, 148, 250], ["c", "7", 16, 224, 260]].forEach(([s, n, r, x, y]) => { o += itCard(x, y, 84, s, n, r, s === "s" ? "#FFD23B" : null); });
+  o += sparkle(60, 80, 10) + sparkle(350, 300, 8, "#FFF6C8", 0.9);
+  return o;
+}
+// D: trattoria evening: string lights, checked cloth, a hand of three held up
+function briscolaD() {
+  let o = fullBg([[0, "#1E2A5E"], [0.5, "#3D4A8C"], [1, "#F29B6B"]]);
+  o += `<path d="M-10 40 Q200 90 410 40" stroke="#14202E" stroke-width="3" fill="none"/>`;
+  [[30, 52], [80, 66], [132, 76], [186, 80], [240, 78], [294, 70], [346, 58]].forEach(([x, y], i) => { o += glowAt(x, y + 12, 16, "#FFE08A", 0.7, 8) + `<circle cx="${x}" cy="${y + 10}" r="7" fill="${["#FFE08A", "#FFB86B", "#FFF3C4"][i % 3]}"/>`; });
+  o += `<path d="M0 232 H400 V400 H0Z" fill="#fff"/>`;
+  for (let i = 0; i < 12; i++) o += `<rect x="${i * 34}" y="232" width="17" height="168" fill="#D7263D" opacity=".85"/>`;
+  for (let j = 0; j < 6; j++) o += `<rect x="0" y="${232 + j * 30}" width="400" height="15" fill="#D7263D" opacity=".35"/>`;
+  o += `<rect y="232" width="400" height="6" fill="#000" opacity=".15"/>`;
+  o += glowAt(200, 190, 110, "#FFD23B", 0.55, 28);
+  [["c", "5", -22, 60, 138], ["d", "1", 0, 148, 108], ["b", "3", 22, 236, 138]].forEach(([s, n, r, x, y]) => { o += itCard(x, y, 96, s, n, r, s === "d" ? "#FFD23B" : null); });
+  o += coin(60, 330, "11", 30) + coin(346, 330, "10", 30) + sparkle(110, 120, 9) + sparkle(318, 140, 9, "#FFF6C8", 0.9);
+  return o;
+}
+
 const COVERS = {
+  briscolaA, briscolaB, briscolaC, briscolaD,
   minesweeper, sudoku: sudokuB, wordsearch: wordsearchN, crossword: crosswordN, tictactoe: tictactoeN, connect4: connect4N, snake: snakeB, chess: chessN,
   solitaire: solitaireN, spider: spiderN, freecell: freecellN, mahjong: mahjongN, 2048: g2048N, battleship, wordguess: wordguessN, blockpuzzle, checkers: checkersN,
   bubbleshooter: bubbleshooterMid, jigsaw: jigsawN, ludo, reversi: reversiN, watersort: watersortN, nonograms: nonogramsB, dominoes: dominoesN,
