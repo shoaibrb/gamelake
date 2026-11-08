@@ -1720,6 +1720,98 @@ function burraco() {
   return o;
 }
 
+/* ---------- Burraco cover options (A: clean burraco fan, B: the pozzetto grab, C: the wild card moment) ---------- */
+const jokerCard = (x, y, w, h, col = "#7A2FD0") => {
+  const cx = x + w / 2, cy = y + h / 2, R = w * 0.3, r = R * 0.45;
+  let p = "";
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + (i * Math.PI) / 5, rad = i % 2 ? r : R;
+    p += `${i ? "L" : "M"}${f(cx + Math.cos(a) * rad)} ${f(cy + Math.sin(a) * rad)}`;
+  }
+  return `<rect x="${f(x)}" y="${f(y)}" width="${w}" height="${h}" rx="${f(w * 0.11)}" fill="#FFFAF0" stroke="#DCCCA4" stroke-width="1.2"/>` +
+    `<rect x="${f(x + w * 0.035)}" y="${f(y + w * 0.035)}" width="${f(w * 0.93)}" height="${f(h - w * 0.07)}" rx="${f(w * 0.075)}" fill="none" stroke="#E2C56D" stroke-opacity=".6" stroke-width="1"/>` +
+    `<path d="${p}Z" fill="${col}"/><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r * 0.5)}" fill="#FFF6C8"/>` +
+    T(x + w * 0.2, y + h * 0.16, "J", w * 0.2, col) +
+    `<g transform="rotate(180 ${f(cx)} ${f(cy)})">${T(x + w * 0.2, y + h * 0.16, "J", w * 0.2, col)}</g>`;
+};
+const burracoTable = () => {
+  let o = ssh(200, 352, 176, 16, 0.55, 8);
+  o += wood(`<ellipse cx="200" cy="218" rx="186" ry="126"/>`, { grain: 5 });
+  o += `<path d="M28 204 C38 122 120 98 200 97 C280 98 362 122 372 204" fill="none" stroke="#E0A867" stroke-width="2.5" opacity=".6"/>`;
+  o += felt(`<ellipse cx="200" cy="212" rx="168" ry="110"/>`, { spotY: 38 });
+  o += `<ellipse cx="200" cy="212" rx="152" ry="96" fill="none" stroke="#7FD9A8" stroke-width="1.6" stroke-dasharray="5 6" opacity=".35"/>`;
+  return o;
+};
+const backStack = (cx, cy, rot, n = 3, w = 40) => {
+  let b = ssh(cx, cy + w * 0.8, w * 0.8, 6, 0.4, 4);
+  for (let k = 0; k < n; k++) b += `<g transform="rotate(${rot + (k - 1) * 3} ${cx} ${cy})">${card(cx - w / 2 - k * 1.5, cy - w * 0.69 - k * 2, w, w * 1.38, null)}</g>`;
+  return b;
+};
+const coin = (x, y, s, r = 26) =>
+  ssh(x, y + r + 3, r, 5, 0.4, 3) + `<circle cx="${x}" cy="${y + 5}" r="${r}" fill="#7A9A12"/><circle cx="${x}" cy="${y}" r="${r}" fill="${LIME}"/>` + T(x, y + 1.5, s, r * 0.72, INK);
+
+function burracoA() {
+  let o = burracoTable() + spot(200, 220, 150, 86, 0.2);
+  o += glowAt(200, 232, 96, LIME, 0.4, 20);
+  // seven hearts fanned in a gentle arc
+  o += ssh(200, 312, 120, 10, 0.5, 6);
+  ["4h", "5h", "6h", "7h", "8h", "9h", "10h"].forEach((c, i) => {
+    const a = (i - 3) * 9;
+    o += `<g transform="rotate(${a} 190 372)">${card(160, 200, 58, 82, c)}</g>`;
+  });
+  o += sparkle(112, 190, 10) + sparkle(268, 158, 7, "#FFF6C8", 0.85) + sparkle(222, 146, 5, "#FFF6C8", 0.7);
+  o += coin(330, 120, "+200");
+  // the deck and the discard pile on the left, the two pozzetti on the right
+  o += backStack(70, 144, -6, 3, 40);
+  o += `<g transform="rotate(10 120 150)">${card(100, 118, 40, 56, "Qs")}</g>`;
+  o += backStack(338, 196, 90, 2, 30) + backStack(340, 236, 90, 2, 30);
+  return o;
+}
+
+function burracoB() {
+  let o = burracoTable() + spot(200, 200, 150, 80, 0.18);
+  // a set of three kings and a short run already on the table
+  o += ssh(112, 178, 60, 6, 0.35, 4);
+  ["Ks", "Kd", "Kc"].forEach((c, i) => { o += `<g transform="rotate(${(i - 1) * 9} 112 196)">${card(88 + (i - 1) * 6, 130, 42, 58, c)}</g>`; });
+  o += ssh(290, 178, 70, 6, 0.35, 4);
+  ["5s", "6s", "7s", "8s"].forEach((c, i) => { o += card(248 + i * 20, 134, 42, 58, c); });
+  // the pozzetto lifting off the table, glowing
+  o += glowAt(200, 190, 54, LIME, 0.5, 16);
+  o += backStack(200, 196, 90, 3, 54);
+  o += `<rect x="150" y="156" width="100" height="70" rx="12" fill="none" stroke="${LIME}" stroke-width="2.5" stroke-dasharray="6 6" opacity=".9"/>`;
+  o += `<path d="M200 244 C200 262 200 270 200 282" stroke="${LIME}" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M190 272 L200 286 L210 272" stroke="${LIME}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  o += sparkle(262, 170, 9);
+  // your hand, fanned at the foot of the table
+  o += ssh(200, 372, 140, 12, 0.5, 6);
+  ["3d", "9c", "Jh", "2s", "Ah"].forEach((c, i) => {
+    const a = (i - 2) * 11;
+    o += `<g transform="rotate(${a} 200 440)">${card(168, 290, 64, 90, c, c === "Ah")}</g>`;
+  });
+  return o;
+}
+
+function burracoC() {
+  let o = burracoTable() + spot(200, 210, 150, 86, 0.2);
+  const x0 = 82, st = 32, w = 44, h = 62;
+  // the clean burraco above, gold-lit
+  o += glowAt(200, 172, 80, "#F7D25C", 0.32, 18);
+  o += ssh(200, 210, 118, 7, 0.4, 5);
+  ["4h", "5h", "6h", "7h", "8h", "9h", "10h"].forEach((c, i) => { o += card(x0 + i * st, 142, w, h, c); });
+  o += coin(348, 138, "+200", 22);
+  // the dirty burraco below: a joker standing in for the 7
+  o += ssh(200, 292, 118, 7, 0.4, 5);
+  const jx = x0 + 3 * st;
+  ["4s", "5s", "6s"].forEach((c, i) => { o += card(x0 + i * st, 224, w, h, c); });
+  o += glowAt(jx + w / 2, 244, 30, "#F26B3A", 0.5, 12);
+  o += `<g transform="rotate(-6 ${jx + w / 2} 250)">${jokerCard(jx, 200, w, h)}<rect x="${jx - 3}" y="197" width="${w + 6}" height="${h + 6}" rx="8" fill="none" stroke="#F26B3A" stroke-width="2.5" stroke-dasharray="6 5"/></g>`;
+  ["8s", "9s", "10s"].forEach((c, i) => { o += card(x0 + (i + 4) * st, 224, w, h, c); });
+  o += sparkle(jx + w + 6, 202, 9) + sparkle(jx - 6, 214, 5, "#FFF6C8", 0.85) + sparkle(92, 130, 6, "#FFF6C8", 0.8);
+  o += coin(348, 256, "+100", 22);
+  // the stock on the left edge
+  o += backStack(44, 150, -8, 3, 28);
+  return o;
+}
+
 /* ---------- Pyramid Solitaire: a pyramid of cards on the lake, an 8 and a 5 lifting off together as a 13 ---------- */
 function pyramid() {
   const w = 50, h = 70, gx = 6, step = 34;
@@ -3667,7 +3759,7 @@ const COVERS = {
 void wordsearch, void crossword, void tictactoe, void connect4, void chess, void solitaire, void spider, void freecell, void mahjong, void g2048, void wordguess, void bubbleshooter, void jigsaw, void reversi, void watersort, void dominoes, void memory, void snake, void snakeN, void nonograms, void wordladder;
 void checkers;
 void airhockeyLake;
-void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
+void burracoA, void burracoB, void burracoC, void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
 
 const q = new URLSearchParams(location.search);
 if (q.has("render")) document.body.classList.add("render");
