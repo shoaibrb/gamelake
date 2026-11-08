@@ -4322,8 +4322,37 @@ function briscolaH() {
   return o;
 }
 
+// M: the upset, finished: a tiny crowned trump 2 of coins bowls over the mighty Ace of cups; the deck with the coins trump card lies in the back
+function briscolaM() {
+  let o = sunsetTable([[0, "#5B3FC4"], [0.45, "#C873B4"], [0.8, "#F7A98C"], [1, "#FFD9A8"]], []);
+  o += glowAt(316, 128, 120, "#FFF0C0", 0.75, 30) + `<circle cx="316" cy="132" r="40" fill="#FFF4D2" opacity=".95"/>`;
+  o += sparkle(54, 54, 9, "#fff", 0.95) + sparkle(200, 36, 6, "#fff", 0.8) + sparkle(372, 52, 7, "#fff", 0.85);
+  o += floor(236, ["#2FA37A", "#0B4A3B"]);
+  // far back: the deck with the trump card (7 of coins) tucked crosswise under it
+  o += `<g transform="translate(22 214) scale(.4)">` + ssh(70, 150, 90, 12, 0.5, 6) + `<g transform="rotate(90 70 80)">${itCard3(30, 12, 80, "d", "7", 0, null, 5)}</g>`;
+  for (let k = 3; k >= 0; k--) o += itBack(36 - k * 2, 0 - k * 3, 70, 0);
+  o += `</g>` + glowAt(52, 256, 30, "#FFD23B", 0.4, 10);
+  // dust puffs on the felt where the Ace lands
+  [[262, 344, 38, 12], [312, 350, 30, 10], [214, 338, 26, 9]].forEach(([x, y, rx, ry]) => { const id = U("dp"); o += `<filter id="${id}"><feGaussianBlur stdDeviation="5"/></filter><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#E8FFF4" opacity=".45" filter="url(#${id})"/>`; });
+  // the mighty Ace of cups, knocked over backwards, one corner still up
+  o += ssh(276, 352, 118, 12, 0.5, 9);
+  o += itCard3(214, 86, 132, "c", "1", 31, null, 11);
+  // gold spilling out of the tipped cup
+  [[352, 120, 6], [366, 100, 5], [342, 96, 4.5], [380, 84, 3.5], [358, 74, 3], [330, 112, 3.5]].forEach(([x, y, r]) => { o += `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFD23B" stroke="#8A5A0A" stroke-width="1.8"/><circle cx="${x - r * 0.3}" cy="${y - r * 0.3}" r="${r * 0.3}" fill="#fff" opacity=".8"/>`; });
+  // impact: flash and spikes where the little one hits
+  o += glowAt(196, 248, 58, "#FFF8DA", 0.9, 14);
+  for (let a = 110; a <= 330; a += 22) { const t = (a * Math.PI) / 180, r1 = 30, r2 = a % 44 ? 50 : 62; o += `<path d="M${f(196 + Math.cos(t) * r1)} ${f(248 + Math.sin(t) * r1)} L${f(196 + Math.cos(t) * r2)} ${f(248 + Math.sin(t) * r2)}" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>`; }
+  // the tiny trump, crowned, charging in with speed lines
+  o += `<path d="M30 262 L86 256 M44 292 L92 284 M60 320 L100 312" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>`;
+  o += ssh(136, 356, 44, 7, 0.5, 5);
+  o += itCard3(100, 222, 66, "d", "2", -18, "#FFD23B", 7);
+  o += `<g transform="rotate(-18 133 220)">${crown(133, 206, 38)}</g>`;
+  o += sparkle(94, 168, 11, "#FFF6C8", 0.95) + sparkle(176, 190, 6, "#fff", 0.9);
+  return o;
+}
+
 const COVERS = {
-  briscolaA, briscolaB, briscolaC, briscolaD, briscolaE, briscolaG, briscolaH,
+  briscolaA, briscolaB, briscolaC, briscolaD, briscolaE, briscolaG, briscolaH, briscolaM,
   minesweeper, sudoku: sudokuB, wordsearch: wordsearchN, crossword: crosswordN, tictactoe: tictactoeN, connect4: connect4N, snake: snakeB, chess: chessN,
   solitaire: solitaireN, spider: spiderN, freecell: freecellN, mahjong: mahjongN, 2048: g2048N, battleship, wordguess: wordguessN, blockpuzzle, checkers: checkersN,
   bubbleshooter: bubbleshooterMid, jigsaw: jigsawN, ludo, reversi: reversiN, watersort: watersortN, nonograms: nonogramsB, dominoes: dominoesN,
