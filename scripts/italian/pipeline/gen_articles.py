@@ -14,7 +14,7 @@ WORK = "/tmp/claude-0/it"
 PLAN = f"{WORK}/art_plan.json"
 USAGE = f"{WORK}/usage.jsonl"
 MODEL = "claude-sonnet-5-5"
-CAP = 22.0
+CAP = 40.0
 SKIP = {"halloween-word-scramble", "thanksgiving-word-scramble", "christmas-word-scramble"}
 lock = threading.Lock()
 
@@ -165,11 +165,16 @@ def link():
     eng = english(); gm = games_map(); plan_ = json.load(open(PLAN))
     have = {os.path.basename(f)[:-3] for f in glob.glob(f"{OUT}/*.ts") if not f.endswith("index.ts")}
     bad = []
+    extra = {}
+    for f in glob.glob(f"{ROOT}/src/games/**/*.ts", recursive=True):
+        for m in re.finditer(r'"?slug"?: \{[^}]*?"?en"?: "([^"]+)"[^}]*?"?it"?: "([^"]+)"', open(f).read()):
+            extra[m.group(1)] = m.group(2)
     for s in sorted(have):
         p = f"{OUT}/{s}.ts"; t = open(p).read()
         def g(m):
             e = m.group(1)
             if e in gm: return f"](/it/giochi/{gm[e][1]}/)"
+            if e in extra: return f"](/it/giochi/{extra[e]}/)"
             bad.append((s, m.group(0))); return m.group(0)
         t = re.sub(r"\]\(/games/([a-z0-9-]+)/\)", g, t)
         def gd(m):
@@ -177,6 +182,8 @@ def link():
             if e in have and e in plan_: return f"](/it/guide/{plan_[e]}/)"
             return m.group(0)
         t = re.sub(r"\]\(/guides/([a-z0-9-]+)/\)", gd, t)
+        inv = {v: k for k, v in plan_.items()}
+        t = re.sub(r"\]\(/it/guide/([a-z0-9-]+)/\)", lambda m: m.group(0) if inv.get(m.group(1)) in have else f"](/guides/{inv[m.group(1)]}/)", t)
         t = t.replace("](/couples-games/)", "](/it/giochi-per-coppie/)")
         open(p, "w").write(t)
     names = sorted(have)

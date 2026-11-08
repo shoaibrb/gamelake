@@ -1,4 +1,267 @@
 import type { TranslatedArticle } from "../types";
+import t_36_questions_to_fall_in_love from "./36-questions-to-fall-in-love";
+import t_air_hockey_history from "./air-hockey-history";
+import t_air_hockey_tips from "./air-hockey-tips";
+import t_anniversary_questions_for_couples from "./anniversary-questions-for-couples";
+import t_asteroid_game_tips from "./asteroid-game-tips";
+import t_backgammon_strategy from "./backgammon-strategy";
+import t_batak_strategy from "./batak-strategy";
+import t_belote_scoring from "./belote-scoring";
+import t_best_cribbage_hand_and_strategy from "./best-cribbage-hand-and-strategy";
+import t_block_puzzle_tips from "./block-puzzle-tips";
+import t_brick_breaker_history from "./brick-breaker-history";
+import t_brick_breaker_tips from "./brick-breaker-tips";
+import t_bubble_shooter_tips from "./bubble-shooter-tips";
+import t_card_games_for_couples from "./card-games-for-couples";
+import t_castling_en_passant_stalemate from "./castling-en-passant-stalemate";
+import t_checkers_rules_jumps_kings from "./checkers-rules-jumps-kings";
+import t_chinese_checkers_strategy from "./chinese-checkers-strategy";
+import t_cribbage_scoring from "./cribbage-scoring";
+import t_date_night_questions from "./date-night-questions";
+import t_deep_questions_for_couples from "./deep-questions-for-couples";
+import t_dinosaur_game_high_score_tips from "./dinosaur-game-high-score-tips";
+import t_dominoes_strategy from "./dominoes-strategy";
+import t_farkle_rules from "./farkle-rules";
+import t_farkle_scoring from "./farkle-scoring";
+import t_farkle_strategy from "./farkle-strategy";
+import t_first_date_questions from "./first-date-questions";
+import t_flirty_questions_for_couples from "./flirty-questions-for-couples";
+import t_freecell_strategy from "./freecell-strategy";
+import t_golf_solitaire_strategy from "./golf-solitaire-strategy";
+import t_hearts_strategy from "./hearts-strategy";
+import t_hot_takes_questions_for_couples from "./hot-takes-questions-for-couples";
+import t_how_chess_pieces_move from "./how-chess-pieces-move";
+import t_how_to_beat_the_snake_game from "./how-to-beat-the-snake-game";
+import t_how_to_do_a_jigsaw_puzzle from "./how-to-do-a-jigsaw-puzzle";
+import t_how_to_do_a_jigsaw_puzzle_faster from "./how-to-do-a-jigsaw-puzzle-faster";
+import t_how_to_keep_score_in_dominoes from "./how-to-keep-score-in-dominoes";
+import t_how_to_play_2048 from "./how-to-play-2048";
+import t_how_to_play_air_hockey from "./how-to-play-air-hockey";
+import t_how_to_play_asteroid_game from "./how-to-play-asteroid-game";
+import t_how_to_play_backgammon from "./how-to-play-backgammon";
+import t_how_to_play_batak from "./how-to-play-batak";
+import t_how_to_play_belote from "./how-to-play-belote";
+import t_how_to_play_block_puzzle from "./how-to-play-block-puzzle";
+import t_how_to_play_brick_breaker from "./how-to-play-brick-breaker";
+import t_how_to_play_bubble_shooter from "./how-to-play-bubble-shooter";
+import t_how_to_play_checkers from "./how-to-play-checkers";
+import t_how_to_play_chinese_checkers from "./how-to-play-chinese-checkers";
+import t_how_to_play_cribbage from "./how-to-play-cribbage";
+import t_how_to_play_dinosaur_game from "./how-to-play-dinosaur-game";
+import t_how_to_play_dominoes from "./how-to-play-dominoes";
+import t_how_to_play_dots_and_boxes from "./how-to-play-dots-and-boxes";
+import t_how_to_play_four_in_a_row from "./how-to-play-four-in-a-row";
+import t_how_to_play_freecell from "./how-to-play-freecell";
+import t_how_to_play_golf_solitaire from "./how-to-play-golf-solitaire";
+import t_how_to_play_hangman from "./how-to-play-hangman";
+import t_how_to_play_hearts from "./how-to-play-hearts";
+import t_how_to_play_ludo from "./how-to-play-ludo";
+import t_how_to_play_mahjong_solitaire from "./how-to-play-mahjong-solitaire";
+import t_how_to_play_mancala from "./how-to-play-mancala";
+import t_how_to_play_memory_card_game from "./how-to-play-memory-card-game";
+import t_how_to_play_mexican_train_dominoes from "./how-to-play-mexican-train-dominoes";
+import t_how_to_play_mini_golf from "./how-to-play-mini-golf";
+import t_how_to_play_nine_mens_morris from "./how-to-play-nine-mens-morris";
+import t_how_to_play_okey from "./how-to-play-okey";
+import t_how_to_play_pinball from "./how-to-play-pinball";
+import t_how_to_play_ping_pong from "./how-to-play-ping-pong";
+import t_how_to_play_pinochle from "./how-to-play-pinochle";
+import t_how_to_play_pyramid_solitaire from "./how-to-play-pyramid-solitaire";
+import t_how_to_play_reversi from "./how-to-play-reversi";
+import t_how_to_play_sea_battle from "./how-to-play-sea-battle";
+import t_how_to_play_shut_the_box from "./how-to-play-shut-the-box";
+import t_how_to_play_solitaire from "./how-to-play-solitaire";
+import t_how_to_play_spades from "./how-to-play-spades";
+import t_how_to_play_spider_solitaire from "./how-to-play-spider-solitaire";
+import t_how_to_play_sudoku from "./how-to-play-sudoku";
+import t_how_to_play_tripeaks_solitaire from "./how-to-play-tripeaks-solitaire";
+import t_how_to_play_truco from "./how-to-play-truco";
+import t_how_to_play_water_sort_puzzle from "./how-to-play-water-sort-puzzle";
+import t_how_to_play_yatzy from "./how-to-play-yatzy";
+import t_how_to_set_up_a_chess_board from "./how-to-set-up-a-chess-board";
+import t_how_to_set_up_backgammon from "./how-to-set-up-backgammon";
+import t_how_to_set_up_solitaire from "./how-to-set-up-solitaire";
+import t_how_to_solve_nonograms from "./how-to-solve-nonograms";
+import t_how_to_win_2048 from "./how-to-win-2048";
+import t_how_to_win_at_reversi from "./how-to-win-at-reversi";
+import t_how_to_win_checkers from "./how-to-win-checkers";
+import t_how_to_win_chess_in_4_moves from "./how-to-win-chess-in-4-moves";
+import t_how_to_win_connect_4 from "./how-to-win-connect-4";
+import t_how_to_win_dots_and_boxes from "./how-to-win-dots-and-boxes";
+import t_how_to_win_minesweeper from "./how-to-win-minesweeper";
+import t_how_to_win_solitaire from "./how-to-win-solitaire";
+import t_how_to_win_tic_tac_toe from "./how-to-win-tic-tac-toe";
+import t_how_well_do_you_know_me_questions from "./how-well-do-you-know-me-questions";
+import t_how_well_do_you_know_your_partner from "./how-well-do-you-know-your-partner";
+import t_is_sudoku_good_for_your_brain from "./is-sudoku-good-for-your-brain";
+import t_long_distance_relationship_games from "./long-distance-relationship-games";
+import t_long_distance_relationship_questions from "./long-distance-relationship-questions";
+import t_love_language_quiz_for_couples from "./love-language-quiz-for-couples";
+import t_ludo_strategy from "./ludo-strategy";
+import t_mahjong_solitaire_strategy from "./mahjong-solitaire-strategy";
+import t_mancala_strategy from "./mancala-strategy";
+import t_memory_game_tips from "./memory-game-tips";
+import t_minesweeper_patterns from "./minesweeper-patterns";
+import t_minesweeper_rules_and_history from "./minesweeper-rules-and-history";
+import t_mini_golf_tips from "./mini-golf-tips";
+import t_missionaries_and_cannibals_solution from "./missionaries-and-cannibals-solution";
+import t_most_likely_to_questions_for_couples from "./most-likely-to-questions-for-couples";
+import t_never_have_i_ever_questions_for_couples from "./never-have-i-ever-questions-for-couples";
+import t_nine_mens_morris_strategy from "./nine-mens-morris-strategy";
+import t_nonogram_techniques from "./nonogram-techniques";
+import t_okey_strategy from "./okey-strategy";
+import t_pinball_tips from "./pinball-tips";
+import t_ping_pong_tips from "./ping-pong-tips";
+import t_ping_pong_vs_table_tennis from "./ping-pong-vs-table-tennis";
+import t_pinochle_bidding_strategy from "./pinochle-bidding-strategy";
+import t_pinochle_scoring_and_meld from "./pinochle-scoring-and-meld";
+import t_play_4_in_a_row_online_with_friends from "./play-4-in-a-row-online-with-friends";
+import t_play_chess_online_with_friends from "./play-chess-online-with-friends";
+import t_play_ludo_online_with_friends from "./play-ludo-online-with-friends";
+import t_play_sea_battle_online_with_friends from "./play-sea-battle-online-with-friends";
+import t_pyramid_solitaire_strategy from "./pyramid-solitaire-strategy";
+import t_questions_to_ask_your_boyfriend from "./questions-to-ask-your-boyfriend";
+import t_questions_to_ask_your_crush from "./questions-to-ask-your-crush";
+import t_questions_to_ask_your_girlfriend from "./questions-to-ask-your-girlfriend";
+import t_red_flag_green_flag_game from "./red-flag-green-flag-game";
+import t_relationship_questions_for_couples from "./relationship-questions-for-couples";
+import t_sea_battle_strategy from "./sea-battle-strategy";
+import t_shooting_the_moon_hearts from "./shooting-the-moon-hearts";
+import t_shut_the_box_strategy from "./shut-the-box-strategy";
+import t_snake_game_history from "./snake-game-history";
+import t_spades_scoring from "./spades-scoring";
 
-/** Italian guides (phase 2). */
-export const translations: TranslatedArticle[] = [];
+/** Italian guides, written for the Italian market (slugs from the Italian searches). */
+export const translations: TranslatedArticle[] = [
+  t_36_questions_to_fall_in_love,
+  t_air_hockey_history,
+  t_air_hockey_tips,
+  t_anniversary_questions_for_couples,
+  t_asteroid_game_tips,
+  t_backgammon_strategy,
+  t_batak_strategy,
+  t_belote_scoring,
+  t_best_cribbage_hand_and_strategy,
+  t_block_puzzle_tips,
+  t_brick_breaker_history,
+  t_brick_breaker_tips,
+  t_bubble_shooter_tips,
+  t_card_games_for_couples,
+  t_castling_en_passant_stalemate,
+  t_checkers_rules_jumps_kings,
+  t_chinese_checkers_strategy,
+  t_cribbage_scoring,
+  t_date_night_questions,
+  t_deep_questions_for_couples,
+  t_dinosaur_game_high_score_tips,
+  t_dominoes_strategy,
+  t_farkle_rules,
+  t_farkle_scoring,
+  t_farkle_strategy,
+  t_first_date_questions,
+  t_flirty_questions_for_couples,
+  t_freecell_strategy,
+  t_golf_solitaire_strategy,
+  t_hearts_strategy,
+  t_hot_takes_questions_for_couples,
+  t_how_chess_pieces_move,
+  t_how_to_beat_the_snake_game,
+  t_how_to_do_a_jigsaw_puzzle,
+  t_how_to_do_a_jigsaw_puzzle_faster,
+  t_how_to_keep_score_in_dominoes,
+  t_how_to_play_2048,
+  t_how_to_play_air_hockey,
+  t_how_to_play_asteroid_game,
+  t_how_to_play_backgammon,
+  t_how_to_play_batak,
+  t_how_to_play_belote,
+  t_how_to_play_block_puzzle,
+  t_how_to_play_brick_breaker,
+  t_how_to_play_bubble_shooter,
+  t_how_to_play_checkers,
+  t_how_to_play_chinese_checkers,
+  t_how_to_play_cribbage,
+  t_how_to_play_dinosaur_game,
+  t_how_to_play_dominoes,
+  t_how_to_play_dots_and_boxes,
+  t_how_to_play_four_in_a_row,
+  t_how_to_play_freecell,
+  t_how_to_play_golf_solitaire,
+  t_how_to_play_hangman,
+  t_how_to_play_hearts,
+  t_how_to_play_ludo,
+  t_how_to_play_mahjong_solitaire,
+  t_how_to_play_mancala,
+  t_how_to_play_memory_card_game,
+  t_how_to_play_mexican_train_dominoes,
+  t_how_to_play_mini_golf,
+  t_how_to_play_nine_mens_morris,
+  t_how_to_play_okey,
+  t_how_to_play_pinball,
+  t_how_to_play_ping_pong,
+  t_how_to_play_pinochle,
+  t_how_to_play_pyramid_solitaire,
+  t_how_to_play_reversi,
+  t_how_to_play_sea_battle,
+  t_how_to_play_shut_the_box,
+  t_how_to_play_solitaire,
+  t_how_to_play_spades,
+  t_how_to_play_spider_solitaire,
+  t_how_to_play_sudoku,
+  t_how_to_play_tripeaks_solitaire,
+  t_how_to_play_truco,
+  t_how_to_play_water_sort_puzzle,
+  t_how_to_play_yatzy,
+  t_how_to_set_up_a_chess_board,
+  t_how_to_set_up_backgammon,
+  t_how_to_set_up_solitaire,
+  t_how_to_solve_nonograms,
+  t_how_to_win_2048,
+  t_how_to_win_at_reversi,
+  t_how_to_win_checkers,
+  t_how_to_win_chess_in_4_moves,
+  t_how_to_win_connect_4,
+  t_how_to_win_dots_and_boxes,
+  t_how_to_win_minesweeper,
+  t_how_to_win_solitaire,
+  t_how_to_win_tic_tac_toe,
+  t_how_well_do_you_know_me_questions,
+  t_how_well_do_you_know_your_partner,
+  t_is_sudoku_good_for_your_brain,
+  t_long_distance_relationship_games,
+  t_long_distance_relationship_questions,
+  t_love_language_quiz_for_couples,
+  t_ludo_strategy,
+  t_mahjong_solitaire_strategy,
+  t_mancala_strategy,
+  t_memory_game_tips,
+  t_minesweeper_patterns,
+  t_minesweeper_rules_and_history,
+  t_mini_golf_tips,
+  t_missionaries_and_cannibals_solution,
+  t_most_likely_to_questions_for_couples,
+  t_never_have_i_ever_questions_for_couples,
+  t_nine_mens_morris_strategy,
+  t_nonogram_techniques,
+  t_okey_strategy,
+  t_pinball_tips,
+  t_ping_pong_tips,
+  t_ping_pong_vs_table_tennis,
+  t_pinochle_bidding_strategy,
+  t_pinochle_scoring_and_meld,
+  t_play_4_in_a_row_online_with_friends,
+  t_play_chess_online_with_friends,
+  t_play_ludo_online_with_friends,
+  t_play_sea_battle_online_with_friends,
+  t_pyramid_solitaire_strategy,
+  t_questions_to_ask_your_boyfriend,
+  t_questions_to_ask_your_crush,
+  t_questions_to_ask_your_girlfriend,
+  t_red_flag_green_flag_game,
+  t_relationship_questions_for_couples,
+  t_sea_battle_strategy,
+  t_shooting_the_moon_hearts,
+  t_shut_the_box_strategy,
+  t_snake_game_history,
+  t_spades_scoring,
+];
