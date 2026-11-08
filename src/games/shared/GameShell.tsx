@@ -113,26 +113,6 @@ export function GameShell(p: Props) {
   const [muted, setMutedState] = useState(false);
   const [music, setMusicState] = useState(false);
   const [phone, setPhone] = useState(false);
-  const inEmbed = !!useEmbed();
-
-  // iPhone Safari ignores the viewport lock, so while a game is open the page itself refuses pinch zoom (double-tap is
-  // handled by touch-action: manipulation) (not in embeds: those are other sites' pages)
-  useEffect(() => {
-    if (inEmbed) return;
-    const stop = (e: Event) => e.preventDefault();
-    const pinch = (e: TouchEvent) => {
-      if (e.touches.length > 1) e.preventDefault();
-    };
-    document.addEventListener("gesturestart", stop);
-    document.addEventListener("gesturechange", stop);
-    document.addEventListener("touchmove", pinch, { passive: false });
-    return () => {
-      document.removeEventListener("gesturestart", stop);
-      document.removeEventListener("gesturechange", stop);
-      document.removeEventListener("touchmove", pinch);
-    };
-  }, [inEmbed]);
-
   useEffect(() => {
     setMutedState(isMuted());
     setMusicState(isMusicOn());

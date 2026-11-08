@@ -86,6 +86,25 @@ export function PlayerFrame({
     requestAnimationFrame(() => window.dispatchEvent(new Event("gl-relayout")));
   }, [app]);
 
+  // iPhone Safari ignores the viewport lock, so while a game is open the page itself refuses pinch zoom
+  // (touch-action on the root is the rule iOS follows; the listeners cover the rest). Game pages only, never embeds.
+  useEffect(() => {
+    const stop = (e: Event) => e.preventDefault();
+    const pinch = (e: TouchEvent) => {
+      if (e.touches.length > 1) e.preventDefault();
+    };
+    document.documentElement.classList.add("gl-nozoom");
+    document.addEventListener("gesturestart", stop);
+    document.addEventListener("gesturechange", stop);
+    document.addEventListener("touchmove", pinch, { passive: false });
+    return () => {
+      document.documentElement.classList.remove("gl-nozoom");
+      document.removeEventListener("gesturestart", stop);
+      document.removeEventListener("gesturechange", stop);
+      document.removeEventListener("touchmove", pinch);
+    };
+  }, []);
+
   const toLibrary = () => {
     if (document.referrer.startsWith(location.origin) && history.length > 1) history.back();
     else location.href = localePath(locale);

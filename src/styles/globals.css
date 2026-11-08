@@ -64,6 +64,11 @@
 
 /* Sideways overflow is clipped, not hidden: "hidden" on <body> turns it into a scroll
    container, which silently stops the header from sticking (and lets the page be panned). */
+/* while a game is open (set by GameShell): scroll yes, pinch zoom no */
+html.gl-nozoom,
+html.gl-nozoom body {
+  touch-action: pan-x pan-y;
+}
 html {
   -webkit-text-size-adjust: 100%;
   /* stops double-tap zoom everywhere; pinch still works on reading pages, boards that need `none` set it themselves */
