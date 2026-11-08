@@ -138,6 +138,24 @@ export function Tressette({ locale }: { locale: Locale }) {
   const stage = useRef<HTMLDivElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const size = useTableSize(wrap, true);
+  // full screen: grow the table into the height that is left
+  const [full, setFull] = useState<{ on: boolean; top: number }>({ on: false, top: 0 });
+  useEffect(() => {
+    const html = document.documentElement;
+    const check = () => {
+      const on = html.classList.contains("gl-full");
+      const top = wrap.current ? Math.max(0, wrap.current.getBoundingClientRect().top) : 0;
+      setFull((f) => (f.on === on && Math.abs(f.top - top) < 4 ? f : { on, top }));
+    };
+    check();
+    const mo = new MutationObserver(() => requestAnimationFrame(check));
+    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("gl-relayout", check);
+    return () => {
+      mo.disconnect();
+      window.removeEventListener("gl-relayout", check);
+    };
+  }, []);
   const sponsorBack = useSponsorBack() ?? null;
 
   const ms = (x: number) => Math.round(fast.current ? x * 0.15 : x);
@@ -441,7 +459,7 @@ export function Tressette({ locale }: { locale: Locale }) {
       const w = winnerOf(m2.trick);
       resolve(m2);
       sound.take();
-      say(teamOf(m2.players, w) === 0 ? "happy" : "think", t.takesTxt(t.names[w]));
+      say(teamOf(m2.players, w) === 0 ? "happy" : "think", w === 0 ? t.youTake : t.takesTxt(t.names[w]));
       settle(m2);
     });
   };
@@ -515,16 +533,22 @@ export function Tressette({ locale }: { locale: Locale }) {
   const W = size.w || 360;
   const N = m?.players ?? players;
   const hand = m ? sortHand(m.hands[0]) : [];
-  const cwH = clamp(Math.floor(W * 0.17), 44, 76);
+  const cwH = clamp(Math.floor(W * 0.17), 44, full.on ? 96 : 76);
   const step = hand.length > 1 ? Math.min(cwH + 6, (W - 16 - cwH) / (hand.length - 1)) : 0;
-  const cwT = clamp(Math.floor(W * (N === 4 ? 0.13 : 0.15)), 40, 70);
+  const baseT = clamp(Math.floor(W * (N === 4 ? 0.13 : 0.15)), 40, 70);
+  const cwO0 = clamp(Math.floor(W * (N === 4 ? 0.065 : 0.09)), 20, 40);
+  // in full screen the felt takes the height left after the opponents, the status line and the hand
+  const feltRoom = full.on ? size.avail - full.top - (cwO0 * 1.7 + 40) - 28 - (cwH * 1.7 + 30) - 36 : 0;
+  const feltF = N === 4 ? 1.95 : 1.9;
+  const cwT = full.on ? clamp(Math.floor(feltRoom / (1.7 * feltF)), baseT, Math.min(110, Math.floor(W * (N === 4 ? 0.18 : 0.22)))) : baseT;
+  const feltH = full.on ? Math.max(feltRoom, cwT * 1.7 * feltF) : cwT * 1.7 * feltF;
   const cwD = clamp(Math.floor(W * 0.085), 28, 42);
-  const cwO = clamp(Math.floor(W * (N === 4 ? 0.06 : 0.075)), 18, 32);
+  const cwO = cwO0;
   const plays = linger ? linger.plays : (m?.trick ?? []);
   const winSeat = linger ? linger.winner : m && m.phase === "resolve" ? winnerOf(m.trick) : -1;
   const sc = m ? m.totals : [0, 0];
   const turnLabel =
-    !m || m.phase === "over" ? "—" : m.turn > 0 ? t.hopsTurn(seatName(m.turn)) : m.turn === 0 && !linger && !summary ? t.yourTurn : "";
+    !m ? "" : m.phase === "over" ? "—" : m.turn > 0 ? t.hopsTurn(seatName(m.turn)) : m.turn === 0 && !linger && !summary ? v.yourTurn : "";
   const modes = [
     { id: "easy", label: c.easy },
     { id: "medium", label: c.medium },
@@ -620,11 +644,16 @@ export function Tressette({ locale }: { locale: Locale }) {
                 <span key={j} className={s.opp} data-turn={(m.turn === j && m.phase === "play") || undefined}>
                   <span>{seatName(j)}</span>
                   <span className={s.fan} style={{ "--cw": `${cwO}px` } as CSSProperties} aria-hidden>
-                    {m.hands[j].map((_, k) => (
-                      <ItalianBack key={k} cw={cwO} sponsor={sponsorBack} />
-                    ))}
+                    {m.hands[j].map((_, k, all) => {
+                      const d = k - (all.length - 1) / 2;
+                      return (
+                        <span key={k} style={{ "--r": `${d * 3}deg`, "--y": `${Math.abs(d) * Math.abs(d) * 0.35}px` } as CSSProperties}>
+                          <ItalianBack cw={cwO} sponsor={sponsorBack} />
+                        </span>
+                      );
+                    })}
                   </span>
-                  {N === 4 && j === 2 && <small>{t.partner}</small>}
+                  <small className={s.count}>{m.hands[j].length}{N === 4 && j === 2 ? ` · ${t.partner}` : ""}</small>
                 </span>
               ))}
             </div>
@@ -647,7 +676,7 @@ export function Tressette({ locale }: { locale: Locale }) {
               </div>
               <div
                 className={s.felt}
-                style={{ "--ct": `${cwT}px`, height: `calc(${cwT}px * 1.7 * ${N === 4 ? 1.95 : 1.9})` } as CSSProperties}
+                style={{ "--ct": `${cwT}px`, height: `${Math.round(feltH)}px` } as CSSProperties}
                 aria-live="polite"
               >
                 {plays.length === 0 && <span className={s.hint}>{myTurn ? t.pickCard : ""}</span>}

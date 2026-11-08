@@ -77,11 +77,20 @@
 }
 .fan {
   display: flex;
-  height: calc(var(--cw) * 1.7 * 0.62);
-  overflow: hidden;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 2px calc(var(--cw) * 0.15) 0;
+}
+.fan > * {
+  transform: rotate(var(--r, 0deg)) translateY(var(--y, 0px));
+  transform-origin: 50% 120%;
 }
 .fan > * + * {
-  margin-left: calc(var(--cw) * -0.45);
+  margin-left: calc(var(--cw) * -0.62);
+}
+.count {
+  font-weight: 800;
+  opacity: 0.75;
 }
 
 /* ---- middle: deck on the left, the trick in the felt ---- */
@@ -265,8 +274,9 @@
   cursor: default;
 }
 .btn.ghost {
-  background: rgba(4, 30, 40, 0.55);
+  background: rgba(255, 255, 255, 0.06);
   color: #e9f6f2;
+  box-shadow: inset 0 0 0 2px rgba(233, 246, 242, 0.28);
 }
 .btn:focus-visible {
   outline: 3px solid #fff;

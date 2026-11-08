@@ -20,6 +20,7 @@ export type TressetteStrings = {
   mustFollow: (suit: string) => string;
   playsTxt: (n: string, card: string) => string;
   takesTxt: (n: string) => string;
+  youTake: string;
   dealTitle: (k: number) => string;
   nextDeal: string;
   rowCards: string;
@@ -66,6 +67,7 @@ export const tressetteStrings: Record<Locale, TressetteStrings> = {
     mustFollow: (s) => `You must follow suit: ${s}.`,
     playsTxt: (n, c) => `${n} plays the ${c}.`,
     takesTxt: (n) => `${n} takes the trick.`,
+    youTake: "You take the trick.",
     dealTitle: (k) => `Deal ${k}`,
     nextDeal: "Next deal",
     rowCards: "Card points",
@@ -110,6 +112,7 @@ export const tressetteStrings: Record<Locale, TressetteStrings> = {
     mustFollow: (s) => `Tienes que seguir el palo: ${s}.`,
     playsTxt: (n, c) => `${n} juega el ${c}.`,
     takesTxt: (n) => `${n} se lleva la baza.`,
+    youTake: "Te llevas la baza.",
     dealTitle: (k) => `Mano ${k}`,
     nextDeal: "Siguiente mano",
     rowCards: "Puntos de cartas",
@@ -154,6 +157,7 @@ export const tressetteStrings: Record<Locale, TressetteStrings> = {
     mustFollow: (s) => `Você deve seguir o naipe: ${s}.`,
     playsTxt: (n, c) => `${n} joga o ${c}.`,
     takesTxt: (n) => `${n} leva a vaza.`,
+    youTake: "Você leva a vaza.",
     dealTitle: (k) => `Mão ${k}`,
     nextDeal: "Próxima mão",
     rowCards: "Pontos das cartas",
@@ -198,6 +202,7 @@ export const tressetteStrings: Record<Locale, TressetteStrings> = {
     mustFollow: (s) => `Açılan takımı oynamak zorundasın: ${s}.`,
     playsTxt: (n, c) => `${n}, ${c} oynuyor.`,
     takesTxt: (n) => `${n} eli alıyor.`,
+    youTake: "Eli sen aldın.",
     dealTitle: (k) => `${k}. dağıtım`,
     nextDeal: "Sonraki dağıtım",
     rowCards: "Kart puanı",
@@ -242,6 +247,7 @@ export const tressetteStrings: Record<Locale, TressetteStrings> = {
     mustFollow: (s) => `Tu dois fournir la couleur : ${s}.`,
     playsTxt: (n, c) => `${n} joue : ${c}.`,
     takesTxt: (n) => `${n} prend le pli.`,
+    youTake: "Tu remportes le pli.",
     dealTitle: (k) => `Donne ${k}`,
     nextDeal: "Donne suivante",
     rowCards: "Points des cartes",
@@ -286,6 +292,7 @@ export const tressetteStrings: Record<Locale, TressetteStrings> = {
     mustFollow: (s) => `Du musst bedienen: ${s}.`,
     playsTxt: (n, c) => `${n} spielt ${c}.`,
     takesTxt: (n) => `${n} nimmt den Stich.`,
+    youTake: "Du gewinnst den Stich.",
     dealTitle: (k) => `Runde ${k}`,
     nextDeal: "Nächste Runde",
     rowCards: "Kartenpunkte",
@@ -330,6 +337,7 @@ export const tressetteStrings: Record<Locale, TressetteStrings> = {
     mustFollow: (s) => `Devi rispondere al seme: ${s}.`,
     playsTxt: (n, c) => `${n} gioca: ${c}.`,
     takesTxt: (n) => `${n} prende la mano.`,
+    youTake: "Prendi tu la mano.",
     dealTitle: (k) => `Smazzata ${k}`,
     nextDeal: "Prossima smazzata",
     rowCards: "Punti delle carte",
@@ -374,6 +382,7 @@ export const tressetteStrings: Record<Locale, TressetteStrings> = {
     mustFollow: (s) => `Musisz dołożyć do koloru: ${s}.`,
     playsTxt: (n, c) => `${n} gra: ${c}.`,
     takesTxt: (n) => `${n} bierze lewę.`,
+    youTake: "Bierzesz lewę.",
     dealTitle: (k) => `Rozdanie ${k}`,
     nextDeal: "Następne rozdanie",
     rowCards: "Punkty za karty",
