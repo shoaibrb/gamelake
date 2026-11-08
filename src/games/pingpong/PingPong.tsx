@@ -49,6 +49,8 @@ import {
 } from "./engine";
 import { LiveClient, type LiveOut } from "./live";
 import { pingStrings } from "./strings";
+import { TableTennis, type TTMode } from "./tt/TableTennis";
+import { ttStrings } from "./tt/strings";
 import s from "./pingpong.module.css";
 import { useSponsorLogoImage } from "../shared/SponsorContext";
 import { drawLogoContain } from "../shared/sponsorDraw";
@@ -98,7 +100,8 @@ function toWorld(v: View, px: number, py: number) {
 
 type Pop = { x: number; y: number; text: string; life: number; color: string };
 
-export function PingPong({ locale }: { locale: Locale }) {
+function Classic({ locale, start, onSwitch }: { locale: Locale; start: Mode; onSwitch: (mode: string) => void }) {
+  const tt = ttStrings[locale];
   const c = chrome(locale);
   const v = vsStrings[locale];
   const t = pingStrings[locale];
@@ -327,7 +330,7 @@ export function PingPong({ locale }: { locale: Locale }) {
     if (code) {
       begin("online");
       void table.join(code.toUpperCase());
-    } else begin("medium");
+    } else begin(start === "online" ? "medium" : start);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -1084,9 +1087,11 @@ export function PingPong({ locale }: { locale: Locale }) {
   const fieldH = Math.round(land ? (fieldW * WW) / WH : (fieldW * WH) / WW);
 
   const modes = [
-    { id: "easy", label: c.easy },
-    { id: "medium", label: c.medium },
-    { id: "hard", label: c.hard },
+    { id: "tour", label: tt.modes.tour },
+    { id: "tt-easy", label: c.easy },
+    { id: "tt-medium", label: c.medium },
+    { id: "tt-hard", label: c.hard },
+    { id: "medium", label: tt.modes.classic },
     { id: "2p", label: v.twoPlayer },
     ...onlineMode(table, embedded, "online", o.online),
   ];
@@ -1119,6 +1124,8 @@ export function PingPong({ locale }: { locale: Locale }) {
       mode={mode}
       onMode={(m) => {
         if (online && m !== "online") table.leave();
+        // the realistic modes live in TableTennis
+        if (m === "tour" || m.startsWith("tt-")) return onSwitch(m);
         if (m === "online") table.setProblem(null);
         begin(m as Mode, 0);
       }}
@@ -1494,3 +1501,20 @@ function drawLesson(
   }
 }
 
+
+/**
+ * Ping Pong (Nov 2026): the realistic table tennis game (Tour and quick games, ./tt) is the main mode;
+ * the arcade game above stays as Classic, with 2 players and online play. The tabs switch between them.
+ */
+export function PingPong({ locale }: { locale: Locale }) {
+  const [which, setWhich] = useState<{ classic: boolean; mode: string }>({ classic: false, mode: "tt-medium" });
+  // a link to an online table opens the arcade game straight away
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("table")) setWhich({ classic: true, mode: "online" });
+  }, []);
+  return which.classic ? (
+    <Classic key="classic" locale={locale} start={which.mode as Mode} onSwitch={(m) => setWhich({ classic: false, mode: m })} />
+  ) : (
+    <TableTennis key="tt" locale={locale} start={which.mode as TTMode} onSwitch={(m) => setWhich({ classic: true, mode: m })} />
+  );
+}

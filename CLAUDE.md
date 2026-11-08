@@ -6,7 +6,7 @@ Italian: informal "tu", ASCII slugs, glossary in `scripts/italian/glossary.json`
 Site operator (legal pages): Escenders (escenders.com). Contact: hello@gamelake.com.
 
 ## Online tables
-Online play (26 games: turn games, races, score races, real-time Ping Pong and Air Hockey) runs on the `gamelake-tables` Worker in
+Online play (26 games: turn games, races, score races, real-time Ping Pong Classic and Air Hockey) runs on the `gamelake-tables` Worker in
 `tables/` (Durable Objects, bound to Pages as TABLE and LOBBY; site side in `functions/rt/`). The same Worker's cron
 (every 15 min, `tables/wrangler.toml`) sends the daily-puzzle push reminders (`server/push.ts` → `sendDueReminders`; there is no GitHub job any more; the last run is in D1 `settings` key `push_last`). A failed send never uses up the day (`fails` column), the page re-registers its subscription on every visit (`syncPush`) and the service worker handles `pushsubscriptionchange`. Shared messages: `src/games/shared/tableProtocol.ts`;
 client hook `useTable`, UI `Online.tsx`, strings `onlineStrings.ts`. See `tables/README.md` to add a game.
@@ -92,6 +92,15 @@ everyone; boss every 10th). New bricks: T TNT (chain blasts), C cages (free a tu
 from balls lost (0 → 3★, 1 → 2★). Progress in `gl-brick-level-<mode>`, stars in `gl-brick-stars-<mode>`. The online race and
 its table plugin only use the hand-made levels (`raceCourse`), so keep `parseLevel`, `pointsFor` and those levels stable.
 The Daily uses `makeDaily` from 2026-11-10 (the old `dailyLevel` before). Check generated levels with a bot after changing `gen.ts`.
+
+## Ping Pong (Table Tennis)
+Since Nov 2026 the main game is realistic table tennis in a "Neon Club" look (`src/games/pingpong/tt/`: `engine.ts` ball with
+height, table bounces, net, out, topspin/backspin (swipe up/down) and sidespin (paddle speed), serves switch every 2 points,
+games to 11; Smash meter `SMASH_FILL`; AI `Style`s), `tour.ts` (endless Tour of rivals with styles, DJ Octo boss every 5th
+match over best of 3; progress `gl-tt-tour`, stars `gl-tt-stars`), `draw.ts` (perspective `proj`, lasers, crowd), `audio.ts`
+(club music). The old arcade game is the Classic tab and keeps 2 players and online play (`PingPong.tsx` `Classic`, its
+`live.ts` and the tables plugin are unchanged); the `PingPong` wrapper switches between the two by tab, and a `?table=` link
+opens Classic. Tune the AI with a bot (both sides) after engine changes: a human-like player should beat Easy, about tie Medium.
 
 ## Air Hockey online
 Real-time (`src/games/airhockey/live.ts`, plugin `tables/src/plugins/airhockey.ts`): each player's browser runs the puck while it is

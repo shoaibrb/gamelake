@@ -834,7 +834,7 @@ export const SCENES: Record<string, Scene> = {
     ],
   },
   pingpong: {
-    c: ["#1d3a5c", "#132840", "#0e1d2f"],
+    c: ["#2a0e5a", "#16062f", "#0a0320"],
     blobs: [
       [20, -4, 220, "rgba(200, 225, 255, 0.08)"],
       [80, -4, 220, "rgba(200, 225, 255, 0.08)"],

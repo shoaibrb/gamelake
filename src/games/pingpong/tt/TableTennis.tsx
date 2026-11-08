@@ -1,0 +1,834 @@
+"use client";
+
+/**
+ * Ping Pong's realistic mode (Neon Club, Nov 2026): table tennis seen from behind your paddle, with real
+ * bounces, the net, topspin / backspin / sidespin and a Smash meter. Modes: Tour (an endless ladder of
+ * rivals with stars and a map, a boss every 5th match) and quick games against Hops on Easy / Medium / Hard.
+ * The arcade game (Classic, 2 players, online) lives in ../PingPong.tsx; the tabs switch between the two.
+ */
+import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
+import type { Locale } from "@/lib/i18n";
+import { useTableSize } from "../../cards/useTableSize";
+import { GameShell, Stat, StarIcon, type EndCard } from "../../shared/GameShell";
+import { chrome, vsStrings } from "../../shared/gameStrings";
+import type { Mood } from "../../shared/Mascot";
+import { Particles, type ParticlesHandle } from "../../shared/Particles";
+import { loadProfile, recordGame, type Profile } from "../../shared/profile";
+import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../../shared/sfx";
+import { useEmbed } from "../../shared/EmbedContext";
+import { onlineStrings } from "../../shared/onlineStrings";
+import { tablesOnline } from "../../shared/useTable";
+import sh from "../../shared/shell.module.css";
+import {
+  PLAYER_REACH,
+  SMASH_FILL,
+  STEP,
+  STYLES,
+  TL,
+  clamp,
+  coach,
+  newMatch,
+  rng,
+  serve,
+  tick,
+  type Diff,
+  type Match,
+  type Side,
+} from "./engine";
+import { isBossLevel, rivalAt, stageOf, tourStars, type Rival } from "./tour";
+import {
+  CYAN,
+  VH,
+  VW,
+  drawBall,
+  drawCoach,
+  drawCrowd,
+  drawDust,
+  drawLasers,
+  drawNet,
+  drawPaddle,
+  makeRoom,
+  makeTable,
+  proj,
+  sparkBurst,
+  stepFx,
+  type Fx,
+} from "./draw";
+import { clubMusic, ttSfx } from "./audio";
+import { ttStrings } from "./strings";
+import s from "./tt.module.css";
+
+export type TTMode = "tour" | "tt-easy" | "tt-medium" | "tt-hard";
+type Status = "ready" | "playing" | "paused" | "over";
+type Hud = { you: number; them: number; games: [number, number]; bestOf: number; serving: Side; rally: number; meter: number; armed: boolean; phase: string };
+const ASPECT = VH / VW;
+const HOPS: Rival = { id: "penguin", name: "Hops", face: "🐢", color: "#FF8A57" };
+const pick = <T,>(l: readonly T[]) => l[Math.floor(Math.random() * l.length)];
+const TOUR_KEY = "gl-tt-tour";
+const STARS_KEY = "gl-tt-stars";
+
+function store<T>(k: string, v?: T | null): T | null {
+  try {
+    if (v === undefined) {
+      const raw = localStorage.getItem(k);
+      return raw ? (JSON.parse(raw) as T) : null;
+    }
+    if (v === null) localStorage.removeItem(k);
+    else localStorage.setItem(k, JSON.stringify(v));
+  } catch {
+    /* storage unavailable */
+  }
+  return null;
+}
+const diffOf = (m: TTMode, n: number): Diff => (m === "tt-easy" ? "easy" : m === "tt-hard" ? "hard" : m === "tour" ? (n <= 5 ? "easy" : "medium") : "medium");
+
+export function TableTennis({ locale, start, onSwitch }: { locale: Locale; start: TTMode; onSwitch: (mode: string) => void }) {
+  const c = chrome(locale);
+  const v = vsStrings[locale];
+  const o = onlineStrings[locale];
+  const t = ttStrings[locale];
+  const embedded = !!useEmbed();
+  const [mode, setMode] = useState<TTMode>(start);
+  const [status, setStatusState] = useState<Status>("ready");
+  const [hud, setHud] = useState<Hud | null>(null);
+  const [rival, setRival] = useState<Rival>(HOPS);
+  const [levelN, setLevelN] = useState(1);
+  const [mood, setMood] = useState<Mood>("idle");
+  const [quip, setQuip] = useState(t.quips.start[0]);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [end, setEnd] = useState<EndCard | null>(null);
+  const [map, setMap] = useState<{ furthest: number; stars: Record<string, number> } | null>(null);
+  const [teachOn, setTeachOn] = useState(false);
+  const [lesson, setLesson] = useState<string | null>(null);
+  const [desk, setDesk] = useState(false);
+  const [touch, setTouch] = useState(false);
+  const [full, setFull] = useState(false);
+  const [fullTop, setFullTop] = useState(0);
+  const [onlineOk, setOnlineOk] = useState(false);
+  const mapList = useRef<HTMLDivElement>(null);
+
+  const wrap = useRef<HTMLDivElement>(null);
+  const size = useTableSize(wrap, true);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const particles = useRef<ParticlesHandle>(null);
+  const reduced = useRef(false);
+
+  const g = useRef({
+    m: null as Match | null,
+    mode: start as TTMode,
+    status: "ready" as Status,
+    levelN: 1,
+    rival: HOPS as Rival,
+    rand: rng(Date.now() >>> 0),
+    target: 0,
+    keys: { left: false, right: false, up: false, down: false },
+    acc: 0,
+    last: 0,
+    fx: [] as Fx[],
+    trail: [] as [number, number][],
+    swing: [0, 0],
+    netFlash: 0,
+    cheer: 0,
+    shake: 0,
+    music: 0,
+    theirPoints: 0,
+    finished: false,
+    teach: false,
+    coached: false,
+    coach: null as ReturnType<typeof coach>,
+    coachAt: 0,
+    lessonStep: 0,
+    quipAt: 0,
+    swipeY: 0,
+    swipeT: 0,
+  });
+  const drag = useRef<{ id: number; x: number; y: number; moved: number; mouse: boolean } | null>(null);
+
+  const say = useCallback((md: Mood, text: string) => {
+    setMood(md);
+    setQuip(text);
+    g.current.quipAt = performance.now();
+  }, []);
+  const setStat = (st: Status) => {
+    g.current.status = st;
+    setStatusState(st);
+  };
+
+  const syncHud = () => {
+    const m = g.current.m;
+    if (!m) return;
+    setHud({ you: m.score[0], them: m.score[1], games: [m.games[0], m.games[1]], bestOf: m.bestOf, serving: m.server, rally: m.rally, meter: m.meter, armed: m.armed, phase: m.phase });
+  };
+
+  const begin = useCallback(
+    (md: TTMode, n?: number) => {
+      const gg = g.current;
+      gg.mode = md;
+      gg.finished = false;
+      gg.coached = gg.teach;
+      gg.fx = [];
+      gg.trail = [];
+      gg.theirPoints = 0;
+      gg.cheer = 0;
+      gg.lessonStep = 0;
+      setMode(md);
+      setEnd(null);
+      setMap(null);
+      let r = HOPS;
+      if (md === "tour") {
+        const furthest = store<number>(TOUR_KEY) ?? 1;
+        const lv = Math.max(1, Math.min(furthest, n ?? furthest));
+        gg.levelN = lv;
+        const at = rivalAt(lv);
+        r = at.rival;
+        gg.m = newMatch(diffOf(md, lv), at.style, at.bestOf, 0);
+        say("idle", t.tour.blurb[r.id](r.name));
+      } else {
+        const d = diffOf(md, 1);
+        gg.levelN = 1;
+        gg.m = newMatch(d, STYLES[d], 1, 0);
+        say("idle", pick(t.quips.start));
+      }
+      gg.rival = r;
+      gg.m.pace = gg.teach ? 0.85 : 1;
+      gg.target = 0;
+      setRival(r);
+      setLevelN(gg.levelN);
+      setStat("ready");
+      syncHud();
+    },
+     
+    [say, t],
+  );
+
+  useEffect(() => {
+    reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setDesk(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+    setTouch(window.matchMedia("(pointer: coarse)").matches);
+    setProfile(loadProfile());
+    let off = false;
+    void tablesOnline().then((ok) => !off && setOnlineOk(ok));
+    begin(start);
+    setMusicTrack(clubMusic);
+    return () => {
+      off = true;
+      setMusicTrack(null);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    const html = document.documentElement;
+    const check = () => {
+      const on = html.classList.contains("gl-full");
+      setFull(on);
+      if (on) requestAnimationFrame(() => setFullTop(Math.round(wrap.current?.getBoundingClientRect().top ?? 0)));
+    };
+    check();
+    const mo = new MutationObserver(check);
+    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("gl-relayout", check);
+    return () => {
+      mo.disconnect();
+      window.removeEventListener("gl-relayout", check);
+    };
+  }, []);
+
+  // ---- the end of a match ----
+  const finish = (winner: Side) => {
+    const gg = g.current;
+    const m = gg.m;
+    if (!m || gg.finished) return;
+    gg.finished = true;
+    setStat("over");
+    const won = winner === 0;
+    const md = gg.mode;
+    const games = m.games[0] + m.games[1];
+    const stars = md === "tour" ? tourStars(won, gg.theirPoints, games) : won ? (m.score[1] <= 3 ? 3 : m.score[1] <= 6 ? 2 : 1) : 0;
+    const p = profile ?? loadProfile();
+    const r = recordGame(p, {
+      won,
+      score: m.games[0] * 100 + m.score[0],
+      difficulty: `pingpong-${diffOf(md, gg.levelN)}`,
+      daily: null,
+      practice: gg.coached,
+      secs: Math.round(m.time),
+    });
+    setProfile({ ...p });
+    const n = gg.levelN;
+    if (md === "tour" && won) {
+      store(TOUR_KEY, Math.max(store<number>(TOUR_KEY) ?? 1, n + 1));
+      const all = store<Record<string, number>>(STARS_KEY) ?? {};
+      if (!gg.coached && stars > (all[n] ?? 0)) store(STARS_KEY, { ...all, [n]: stars });
+    }
+    if (won) {
+      ttSfx.win();
+      haptic([20, 40, 20, 40, 60]);
+      particles.current?.fireworks();
+      say("win", pick(t.quips.yourPoint));
+    } else {
+      ttSfx.lose();
+      say("lost", pick(t.quips.theirPoint));
+    }
+    const name = gg.rival.name;
+    const scoreText = m.bestOf > 1 ? `${m.games[0]}–${m.games[1]}` : `${m.score[0]}–${m.score[1]}`;
+    setTimeout(
+      () =>
+        setEnd({
+          result: won ? "won" : "lost",
+          title: md === "tour" ? (won ? t.tour.winTitle(name) : t.tour.loseTitle(name)) : won ? t.quickWin : t.quickLose,
+          body: `${won ? `${t.winBody} ${md === "tour" ? t.tour.starsHelp : ""}` : t.loseBody}${gg.coached ? ` ${t.teach.practice}` : ""}`,
+          stars,
+          cells: [
+            { label: c.score, value: scoreText },
+            { label: t.bestRally, value: String(m.best) },
+            md === "tour" ? { label: t.tour.stage(stageOf(n)), value: t.tour.levelN(n) } : { label: name, value: md === "tt-easy" ? c.easy : md === "tt-hard" ? c.hard : c.medium },
+          ],
+          xp: r.xpGained,
+          hats: r.newHats,
+          leveled: r.leveledUp,
+          newBest: false,
+          primary:
+            md === "tour"
+              ? won
+                ? { label: t.next, onClick: () => begin("tour", n + 1) }
+                : { label: t.tryAgain, onClick: () => begin("tour", n) }
+              : { label: c.playAgain, onClick: () => begin(md) },
+          secondary: md === "tour" && won ? { label: t.replay, onClick: () => begin("tour", n) } : undefined,
+        }),
+      won ? 900 : 700,
+    );
+  };
+  const finishRef = useRef(finish);
+  finishRef.current = finish;
+
+  // ---- events: sound, effects, Hops ----
+  const onEvents = (m: Match) => {
+    const gg = g.current;
+    const few = reduced.current;
+    const quiet = performance.now() - gg.quipAt < 2000;
+    for (const e of m.events) {
+      if (e.t === "hit") {
+        const [x, y] = proj(e.x, e.y, e.z);
+        ttSfx.hit(Math.min(1, e.power / 900), e.smash);
+        gg.swing[e.side] = 1;
+        sparkBurst(gg.fx, x, y, e.smash ? "#FF7A3E" : e.side === 0 ? CYAN : gg.rival.color, few ? 3 : e.smash ? 16 : 8);
+        if (e.side === 0) haptic(e.smash ? [20, 10, 30] : 8);
+        if (e.smash) {
+          gg.fx.push({ k: "text", x: VW / 2, y: VH * 0.42, life: 0, max: 1, text: pick(t.quips.smash), color: "#FF7A3E", size: 24 });
+          gg.fx.push({ k: "flash", x, y, life: 0, max: 0.3, r: 60, color: "#fff" });
+          if (!few) gg.shake = 0.3;
+        }
+        if (m.rally >= 10 && m.rally % 5 === 0) {
+          ttSfx.crowd(Math.min(1, m.rally / 20));
+          if (!quiet) say("happy", pick(t.quips.longRally));
+        }
+      } else if (e.t === "bounce") {
+        ttSfx.bounce();
+        gg.fx.push({ k: "ring", x: e.x, z: e.z, life: 0, max: 0.45, color: e.side === 0 ? CYAN : "#FF3EC8" });
+      } else if (e.t === "net") {
+        ttSfx.net();
+        gg.netFlash = 1;
+      } else if (e.t === "point") {
+        const mine = e.to === 0;
+        if (!mine) gg.theirPoints++;
+        const label = e.why === "net" ? t.why.net : e.why === "out" ? t.why.out : e.why === "double" ? t.why.double : t.why.miss;
+        gg.fx.push({ k: "text", x: VW / 2, y: VH * 0.5, life: 0, max: 1, text: mine ? `${t.point} · ${label}` : label, color: mine ? "#C8F53B" : "#FF8A9A", size: 16 });
+        if (mine) ttSfx.pointWon();
+        else ttSfx.pointLost();
+        if (m.rally >= 8) ttSfx.crowd(Math.min(1, m.rally / 16));
+        say(mine ? "happy" : "nervous", pick(mine ? t.quips.yourPoint : t.quips.theirPoint));
+        gg.trail = [];
+      } else if (e.t === "game") {
+        ttSfx.game();
+        if (m.phase !== "over") gg.fx.push({ k: "text", x: VW / 2, y: VH * 0.36, life: 0, max: 1.4, text: t.game, color: "#FFE03E", size: 26 });
+      } else if (e.t === "match") {
+        const w = e.to;
+        setTimeout(() => finishRef.current(w), 600);
+      } else if (e.t === "serve") {
+        gg.lessonStep = Math.min(gg.lessonStep, 1);
+      }
+    }
+    m.events.length = 0;
+  };
+  const onEventsRef = useRef(onEvents);
+  onEventsRef.current = onEvents;
+  const syncRef = useRef(syncHud);
+  syncRef.current = syncHud;
+
+  // ---- frame loop ----
+  const layers = useRef<{ scale: number; room: HTMLCanvasElement | null; table: HTMLCanvasElement | null }>({ scale: 0, room: null, table: null });
+  useEffect(() => {
+    let raf = 0;
+    let hudAt = 0;
+    const frame = (now: number) => {
+      raf = requestAnimationFrame(frame);
+      const gg = g.current;
+      const cv = canvas.current;
+      const m = gg.m;
+      const dt = Math.min(0.05, Math.max(0, (now - (gg.last || now)) / 1000));
+      gg.last = now;
+      if (!cv) return;
+      if (m && gg.status === "playing") {
+        // keyboard: glide, and hold ↑ / ↓ for spin
+        const dir = (gg.keys.right ? 1 : 0) - (gg.keys.left ? 1 : 0);
+        if (dir) gg.target = clamp(gg.target + dir * 260 * dt, -110, 110);
+        const keySpin = (gg.keys.up ? 1 : 0) - (gg.keys.down ? 1 : 0);
+        if (keySpin) m.swipe = keySpin;
+        else if (now - gg.swipeT > 220) m.swipe *= 0.85;
+        gg.acc += dt;
+        let k = 0;
+        while (gg.acc >= STEP && k < 10) {
+          gg.acc -= STEP;
+          k++;
+          tick(m, gg.target, gg.rand);
+        }
+        if (m.events.length) {
+          onEventsRef.current(m);
+          syncRef.current();
+        } else if (now - hudAt > 200) {
+          hudAt = now;
+          syncRef.current();
+        }
+        // the crowd and the music build with the rally
+        gg.cheer = Math.max(gg.cheer * 0.995, Math.min(1, m.rally / 12));
+        const want = Math.min(1, m.rally / 10 + (m.armed ? 0.3 : 0));
+        if (Math.abs(want - gg.music) > 0.15) {
+          gg.music = want;
+          setMusicIntensity(want);
+        }
+        if (gg.teach && now - gg.coachAt > 100) {
+          gg.coachAt = now;
+          gg.coach = coach(m);
+          if (gg.coach && gg.lessonStep < 2 && now - gg.quipAt > 2500) {
+            const text = gg.lessonStep === 0 ? t.teach.move : t.teach.spin;
+            gg.lessonStep++;
+            setLesson(text);
+            say("think", text);
+          }
+        } else if (!gg.teach) gg.coach = null;
+      }
+
+      // ---- draw ----
+      const dpr = Math.min(2.5, window.devicePixelRatio || 1);
+      const cw = cv.clientWidth;
+      if (!cw) return;
+      const k = cw / VW;
+      const pw = Math.round(cw * dpr);
+      const ph = Math.round(cw * ASPECT * dpr);
+      if (cv.width !== pw || cv.height !== ph) {
+        cv.width = pw;
+        cv.height = ph;
+      }
+      const ctx = cv.getContext("2d")!;
+      const L = layers.current;
+      if (L.scale !== k * dpr) {
+        L.scale = k * dpr;
+        L.room = makeRoom(pw, ph, k * dpr);
+        L.table = makeTable(pw, ph, k * dpr);
+      }
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.drawImage(L.room!, 0, 0);
+      gg.shake = Math.max(0, gg.shake - dt);
+      const amp = gg.shake > 0 && !reduced.current ? gg.shake * 10 * k * dpr : 0;
+      ctx.setTransform(k * dpr, 0, 0, k * dpr, amp ? (Math.random() - 0.5) * amp : 0, amp ? (Math.random() - 0.5) * amp : 0);
+      drawLasers(ctx, now, reduced.current, gg.music);
+      drawCrowd(ctx, now, reduced.current, gg.cheer);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.drawImage(L.table!, 0, 0);
+      ctx.setTransform(k * dpr, 0, 0, k * dpr, 0, 0);
+      if (m) {
+        const b = m.ball;
+        for (const sd of [0, 1]) gg.swing[sd] = Math.max(0, gg.swing[sd] - dt * 5);
+        const farReach = m.style.reach;
+        const nearReach = PLAYER_REACH[m.diff];
+        if (gg.coach) drawCoach(ctx, gg.coach.x, gg.coach.landX, gg.coach.landZ, nearReach, now);
+        drawPaddle(ctx, m.pads[1].x, 1, farReach, gg.rival.color, "#1A0A24", gg.swing[1], -m.pads[1].vx / 600);
+        // trail
+        if (m.phase === "rally" || m.phase === "point") {
+          const [bx, by] = proj(b.x, b.y, b.z);
+          gg.trail.push([bx, by]);
+          if (gg.trail.length > 10) gg.trail.shift();
+        } else gg.trail = [];
+        const behindNet = b.z > TL / 2;
+        if (behindNet) drawBall(ctx, b.x, b.y, b.z, reduced.current ? [] : gg.trail, m.smashing);
+        gg.netFlash = Math.max(0, gg.netFlash - dt * 3);
+        drawNet(ctx, gg.netFlash);
+        if (!behindNet) drawBall(ctx, b.x, b.y, b.z, reduced.current ? [] : gg.trail, m.smashing);
+        drawPaddle(ctx, m.pads[0].x, 0, nearReach, CYAN, "#C21E50", gg.swing[0], m.pads[0].vx / 600);
+      }
+      if (!reduced.current) drawDust(ctx, now, false);
+      gg.fx = stepFx(ctx, gg.fx, dt);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // ---- input ----
+  const startPlay = () => {
+    unlock();
+    const gg = g.current;
+    if (gg.status === "ready" || gg.status === "paused") {
+      setStat("playing");
+      gg.last = performance.now();
+      gg.acc = 0;
+    }
+  };
+  const doServe = () => {
+    const m = g.current.m;
+    if (!m || g.current.status !== "playing") return;
+    if (m.phase === "serve" && m.server === 0 && serve(m, 0, m.pads[0].x / 76, m.swipe)) ttSfx.serve();
+  };
+  const doSmash = () => {
+    unlock();
+    const m = g.current.m;
+    if (!m || m.meter < SMASH_FILL || m.armed) return;
+    m.armed = true;
+    ttSfx.armed();
+    haptic([10, 20, 10]);
+    syncHud();
+  };
+  const togglePause = () => {
+    const gg = g.current;
+    if (gg.status === "playing") setStat("paused");
+    else if (gg.status !== "over") startPlay();
+  };
+  const toggleTeach = () => {
+    unlock();
+    const gg = g.current;
+    gg.teach = !gg.teach;
+    setTeachOn(gg.teach);
+    if (gg.m) gg.m.pace = gg.teach ? 0.85 : 1;
+    if (gg.teach) {
+      gg.coached = true;
+      gg.lessonStep = 0;
+      setLesson(t.teach.hello);
+      say("think", t.teach.hello);
+    } else setLesson(null);
+  };
+  const openMap = () => {
+    if (mode !== "tour") return;
+    if (g.current.status === "playing") setStat("paused");
+    setMap({ furthest: store<number>(TOUR_KEY) ?? 1, stars: store<Record<string, number>>(STARS_KEY) ?? {} });
+  };
+  useEffect(() => {
+    if (map) mapList.current?.querySelector("[data-current]")?.scrollIntoView({ block: "center" });
+  }, [map]);
+
+  /** Screen x (CSS px) → table x at your paddle's depth. */
+  const toTableX = (clientX: number) => {
+    const r = canvas.current?.getBoundingClientRect();
+    if (!r) return 0;
+    const sx = ((clientX - r.left) / r.width) * VW;
+    const [, , k] = proj(0, 24, -18);
+    return (sx - VW / 2) / k;
+  };
+  const onDown = (e: RPointerEvent) => {
+    const gg = g.current;
+    if (gg.status === "over" || !gg.m || map) return;
+    if ((e.target as HTMLElement).closest("button")) return;
+    const mouse = e.pointerType === "mouse";
+    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0, mouse };
+    try {
+      (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    } catch {
+      /* not capturable */
+    }
+    if (gg.status !== "playing") startPlay();
+    if (mouse) gg.target = toTableX(e.clientX);
+  };
+  const onMove = (e: RPointerEvent) => {
+    const gg = g.current;
+    const m = gg.m;
+    if (!m || gg.status !== "playing") return;
+    const d = drag.current;
+    const now = performance.now();
+    // vertical movement while hitting = spin (up: topspin, down: backspin)
+    const dyT = (now - gg.swipeT) / 1000;
+    if (dyT > 0) {
+      const vy = (e.clientY - gg.swipeY) / Math.max(0.008, dyT);
+      if (Math.abs(vy) > 250) {
+        m.swipe = clamp(-vy / 1400, -1, 1);
+        gg.swipeT = now;
+      }
+    }
+    gg.swipeY = e.clientY;
+    if (dyT > 0.03) gg.swipeT = Math.max(gg.swipeT, now - 300);
+    if (e.pointerType === "mouse") {
+      gg.target = toTableX(e.clientX);
+      return;
+    }
+    if (!d || d.id !== e.pointerId) return;
+    const r = canvas.current?.getBoundingClientRect();
+    const kk = r ? r.width / VW : 1;
+    const [, , pk] = proj(0, 24, -18);
+    const dx = (e.clientX - d.x) / kk / pk;
+    d.moved += Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y);
+    d.x = e.clientX;
+    d.y = e.clientY;
+    gg.target = clamp(gg.target + dx * 1.35, -110, 110);
+  };
+  const onUp = (e: RPointerEvent) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    drag.current = null;
+    if (d.moved < 10 || d.mouse) doServe();
+  };
+
+  useEffect(() => {
+    const down = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      const gg = g.current;
+      const k = e.key;
+      if (k === "ArrowLeft" || k === "a" || k === "A") gg.keys.left = true;
+      else if (k === "ArrowRight" || k === "d" || k === "D") gg.keys.right = true;
+      else if (k === "ArrowUp" || k === "w" || k === "W") gg.keys.up = true;
+      else if (k === "ArrowDown") gg.keys.down = true;
+      else if (k === "s" || k === "S") doSmash();
+      else if (k === " " || k === "Enter") {
+        if (tag === "BUTTON" && k !== " ") return;
+        if (gg.status === "over") return;
+        e.preventDefault();
+        if (gg.status !== "playing") startPlay();
+        doServe();
+        return;
+      } else if (k === "p" || k === "P" || k === "Escape") {
+        togglePause();
+        return;
+      } else return;
+      if (gg.status === "ready" || gg.status === "paused") startPlay();
+      e.preventDefault();
+    };
+    const up = (e: KeyboardEvent) => {
+      const gg = g.current;
+      const k = e.key;
+      if (k === "ArrowLeft" || k === "a" || k === "A") gg.keys.left = false;
+      if (k === "ArrowRight" || k === "d" || k === "D") gg.keys.right = false;
+      if (k === "ArrowUp" || k === "w" || k === "W") gg.keys.up = false;
+      if (k === "ArrowDown") gg.keys.down = false;
+    };
+    const blur = () => (g.current.keys = { left: false, right: false, up: false, down: false });
+    window.addEventListener("keydown", down);
+    window.addEventListener("keyup", up);
+    window.addEventListener("blur", blur);
+    return () => {
+      window.removeEventListener("keydown", down);
+      window.removeEventListener("keyup", up);
+      window.removeEventListener("blur", blur);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    const onVis = () => {
+      if (document.hidden && g.current.status === "playing") setStat("paused");
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
+
+  // test hook
+  useEffect(() => {
+    const w = window as unknown as { __GL_TEST__?: boolean; __tt?: () => unknown; __ttMove?: (x: number) => void; __ttFill?: () => void; __ttWin?: () => void };
+    if (!w.__GL_TEST__) return;
+    w.__tt = () => {
+      const m = g.current.m;
+      return m && { phase: m.phase, score: m.score, games: m.games, server: m.server, last: m.last, rally: m.rally, ball: m.ball, pads: m.pads, meter: m.meter, status: g.current.status, mode: g.current.mode, levelN: g.current.levelN };
+    };
+    w.__ttMove = (x) => (g.current.target = x);
+    w.__ttFill = () => {
+      if (g.current.m) g.current.m.meter = SMASH_FILL;
+    };
+    w.__ttWin = () => {
+      const m = g.current.m;
+      if (m) m.score = [10, 0];
+    };
+  }, []);
+
+  /* ---------- layout ---------- */
+  const phone = size.w > 0 && size.w < 560;
+  const extra = 62 + 74;
+  const avail = full ? size.avail - fullTop - extra - 12 : size.avail - (phone ? 400 : 220) - extra + (phone ? 50 : 0);
+  const fieldW = Math.max(phone ? 240 : 300, Math.floor(Math.min(size.w - (phone ? 0 : 8), full ? 520 : 440, avail / ASPECT)));
+  const padH = full && touch ? Math.max(74, Math.min(170, 74 + avail - Math.round(fieldW * ASPECT))) : 74;
+  const modes = [
+    { id: "tour", label: t.modes.tour },
+    { id: "tt-easy", label: c.easy },
+    { id: "tt-medium", label: c.medium },
+    { id: "tt-hard", label: c.hard },
+    { id: "medium", label: t.modes.classic },
+    { id: "2p", label: v.twoPlayer },
+    ...(onlineOk && !embedded ? [{ id: "online", label: o.online }] : []),
+  ];
+  const meter = hud?.meter ?? 0;
+  const ready = meter >= SMASH_FILL;
+  const myServe = hud?.serving === 0 && hud.phase === "serve";
+  const boss = mode === "tour" && isBossLevel(levelN);
+
+  return (
+    <GameShell
+      locale={locale}
+      scene="pingpong"
+      modes={modes}
+      mode={mode}
+      onMode={(md) => {
+        if (md === "tour" || md.startsWith("tt-")) begin(md as TTMode);
+        else onSwitch(md);
+      }}
+      stats={
+        <>
+          {(hud?.bestOf ?? 1) > 1 && (
+            <Stat label={t.gameOf((hud?.games[0] ?? 0) + (hud?.games[1] ?? 0) + 1, hud?.bestOf ?? 3)}>
+              <StarIcon />
+              <b>
+                {hud?.games[0] ?? 0}–{hud?.games[1] ?? 0}
+              </b>
+            </Stat>
+          )}
+          {phone && (
+            <button type="button" className={`${sh.btn} ${s.pauseBtn}`} onClick={togglePause} disabled={status === "over"} aria-label={status === "playing" ? t.pause : t.resume}>
+              {status === "playing" ? "❚❚" : "▶"}
+            </button>
+          )}
+        </>
+      }
+      mood={mood}
+      quip={quip}
+      profile={profile}
+      onProfile={setProfile}
+      stageRef={stage}
+      end={end}
+      help={desk ? t.helpDesk : t.help}
+      lesson={teachOn ? lesson : null}
+      teach={{ onClick: toggleTeach, on: teachOn }}
+      below={
+        phone ? undefined : (
+          <div className={sh.controls}>
+            <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={togglePause} disabled={status === "over"}>
+              {status === "playing" ? `❚❚ ${t.pause}` : `▶ ${t.resume}`}
+            </button>
+            <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={() => begin(mode, levelN)}>
+              {c.newGame}
+            </button>
+          </div>
+        )
+      }
+    >
+      <div ref={wrap} className={s.wrap} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => (drag.current = null)}>
+        <div className={s.board} style={{ width: fieldW }}>
+          <div className={s.bar}>
+            <div className={s.side}>
+              <span className={`${s.face} ${s.faceYou}`}>{t.you}</span>
+              <b className={s.pts}>{hud?.you ?? 0}</b>
+            </div>
+            <button type="button" className={s.mid} onClick={openMap} disabled={mode !== "tour" || !!end} aria-label={mode === "tour" ? t.tour.map : undefined}>
+              <small>
+                {mode === "tour" ? (
+                  <>
+                    {t.tour.levelN(levelN)}
+                    {boss && <span className={s.boss}>{t.tour.boss}</span>}
+                    <span className={s.mapIcon} aria-hidden="true">
+                      ▾
+                    </span>
+                  </>
+                ) : mode === "tt-easy" ? (
+                  c.easy
+                ) : mode === "tt-hard" ? (
+                  c.hard
+                ) : (
+                  c.medium
+                )}
+              </small>
+              {(hud?.bestOf ?? 1) > 1 && (
+                <span className={s.dots} aria-label={t.gameOf((hud?.games[0] ?? 0) + (hud?.games[1] ?? 0) + 1, hud?.bestOf ?? 3)}>
+                  {Array.from({ length: hud?.bestOf ?? 3 }, (_, i) => (
+                    <i key={i} className={i < (hud?.games[0] ?? 0) ? s.dotYou : i < (hud?.games[0] ?? 0) + (hud?.games[1] ?? 0) ? s.dotThem : undefined} />
+                  ))}
+                </span>
+              )}
+              <span className={s.state}>{hud && hud.rally >= 3 ? `${t.rally(hud.rally)} 🔥` : myServe ? (desk ? t.serveYouDesk : t.serveYou) : hud?.phase === "serve" ? t.serveThem : t.tour.vs(rival.name)}</span>
+            </button>
+            <div className={`${s.side} ${s.sideThem}`}>
+              <b className={s.pts}>{hud?.them ?? 0}</b>
+              <span className={s.face} style={{ borderColor: rival.color }} title={rival.name} aria-label={rival.name}>
+                {rival.face}
+              </span>
+            </div>
+          </div>
+          <div className={s.field}>
+            <canvas ref={canvas} className={s.canvas} style={{ height: Math.round(fieldW * ASPECT) }} role="img" aria-label={`${t.you} ${hud?.you ?? 0} – ${hud?.them ?? 0} ${rival.name}`} />
+            {(status === "ready" || status === "paused") && !map && (
+              <button
+                type="button"
+                className={s.startHint}
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={() => startPlay()}
+              >
+                {status === "paused" ? t.paused : desk ? t.serveYouDesk : t.serveYou}
+              </button>
+            )}
+          </div>
+          <div className={s.pad} style={{ height: padH }}>
+            <div className={s.meter}>
+              <small>{ready ? t.smashReady : t.power}</small>
+              <span className={s.segs} aria-hidden="true">
+                {Array.from({ length: SMASH_FILL }, (_, i) => (
+                  <i key={i} className={i < meter ? (ready ? s.segHot : s.segOn) : undefined} />
+                ))}
+              </span>
+              <em>{touch ? `⟷ ${t.slide} · ${t.swipeHint}` : t.swipeHint}</em>
+            </div>
+            <button type="button" className={`${s.smash} ${ready ? s.smashReady : ""} ${hud?.armed ? s.smashArmed : ""}`} onClick={doSmash} disabled={!ready || !!end}>
+              ⚡ {t.smash}
+            </button>
+          </div>
+          {map && (
+            <div className={s.map} role="dialog" aria-label={t.tour.map} onPointerDown={(e) => e.stopPropagation()}>
+              <div className={s.mapHead}>
+                <b>{t.tour.map}</b>
+                <button type="button" className={s.mapClose} onClick={() => setMap(null)} aria-label={t.tour.close}>
+                  ✕
+                </button>
+              </div>
+              <div ref={mapList} className={s.mapGrid}>
+                {Array.from({ length: map.furthest + 5 }, (_, i) => i + 1).map((n) => {
+                  const open = n <= map.furthest;
+                  const st = map.stars[n] ?? 0;
+                  const rv = rivalAt(n).rival;
+                  return (
+                    <button
+                      key={n}
+                      type="button"
+                      className={`${s.node} ${isBossLevel(n) ? s.nodeBoss : ""} ${n === levelN ? s.nodeNow : ""}`}
+                      disabled={!open}
+                      data-current={n === levelN ? "" : undefined}
+                      onClick={() => {
+                        setMap(null);
+                        begin("tour", n);
+                      }}
+                      aria-label={`${t.tour.levelN(n)} ${t.tour.vs(rv.name)}${st ? `, ${st}★` : ""}`}
+                    >
+                      <span className={s.nodeFace}>{open ? rv.face : "🔒"}</span>
+                      <b>{n}</b>
+                      <span className={s.nodeStars} aria-hidden="true">
+                        {[0, 1, 2].map((k) => (
+                          <i key={k} className={k < st ? s.on : undefined}>
+                            ★
+                          </i>
+                        ))}
+                      </span>
+                      {isBossLevel(n) && <span className={s.nodeTag}>{t.tour.boss}</span>}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+      <Particles ref={particles} />
+    </GameShell>
+  );
+}
