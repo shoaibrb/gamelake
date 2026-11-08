@@ -1979,6 +1979,30 @@ function machiavelliF() {
   return o;
 }
 
+// G: like the Chess cover: warm sky, a felt table in real perspective with melds receding, a chunky hero card in front
+function machiavelliG() {
+  const g = U("mg"), f = U("mf");
+  let o = `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9A8F0"/><stop offset=".55" stop-color="#F6C9B0"/><stop offset="1" stop-color="#FFE7B8"/></linearGradient><linearGradient id="${f}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FA37A"/><stop offset="1" stop-color="#0E5A47"/></linearGradient></defs>`;
+  o += `<rect width="400" height="400" fill="url(#${g})"/>`;
+  o += glowAt(300, 120, 110, "#FFF3C4", 0.7, 30) + sparkle(70, 60, 8, "#fff", 0.9) + sparkle(330, 90, 12, "#fff", 0.95);
+  // table plane with converging edges and stitched lines
+  o += `<path d="M0 400 L0 205 L400 205 L400 400 Z" fill="url(#${f})"/>`;
+  for (let i = -4; i <= 4; i++) o += `<path d="M${200 + i * 28} 205 L${200 + i * 140} 400" stroke="#fff" stroke-width="1.5" opacity=".1"/>`;
+  o += `<rect y="205" width="400" height="3" fill="#8CF5C2" opacity=".5"/>`;
+  // receding rows: the farther, the smaller and higher
+  const row = (codes, y, w, gapAt) => { const h = w * 1.4, gap = w * 0.12, tot = codes.length * w + (codes.length - 1) * gap; let r = `<ellipse cx="200" cy="${y + h}" rx="${tot / 2 + 6}" ry="${w * 0.12}" fill="#000" opacity=".25"/>`; codes.forEach((c, i) => { const x = 200 - tot / 2 + i * (w + gap); if (c) r += card(x, y, w, h, c, true); else r += `<rect x="${x + 1}" y="${y + 2}" width="${w - 2}" height="${h - 4}" rx="${w * 0.14}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 5" opacity=".6"/>`; }); return r; };
+  o += row(["Qs", "Qh", "Qd"], 196, 22);
+  o += row(["2c", "3c", "4c", "5c", "6c"], 214, 34);
+  o += row(["4h", "5h", "6h", null, "8h", "9h"], 252, 52);
+  // the hero: a chunky 7h with visible thickness, tilted, glowing, about to drop into the gap
+  o += `<ellipse cx="208" cy="318" rx="34" ry="7" fill="#000" opacity=".3"/>`;
+  o += glowAt(206, 120, 90, "#FFE066", 0.7, 26);
+  o += `<path d="M204 196 L204 250" stroke="#fff" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" opacity=".85" fill="none"/>`;
+  o += `<g transform="translate(36 -118) scale(.82) rotate(-9 206 230)"><rect x="150" y="210" width="112" height="152" rx="16" fill="#C9B078"/>${card(146, 200, 112, 156, "7h", true)}<rect x="146" y="200" width="112" height="156" rx="16" fill="none" stroke="#FFD23B" stroke-width="4"/><path d="M158 212 Q176 206 196 208" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7" fill="none"/></g>`;
+  o += sparkle(120, 190, 10, "#fff", 0.95) + sparkle(290, 220, 8, "#FFF6C8", 0.9);
+  return o;
+}
+
 function burraco() {
   let o = ssh(220, 388, 170, 15, 0.5, 9);
   o += `<g transform="rotate(8 200 200)">`;
@@ -4262,6 +4286,7 @@ const COVERS = {
   machiavelliD,
   machiavelliE,
   machiavelliF,
+  machiavelliG,
   scala40,
   farkle,
   okey,
