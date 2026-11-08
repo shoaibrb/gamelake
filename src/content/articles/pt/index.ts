@@ -8,6 +8,9 @@ import t_how_to_play_burraco from "./how-to-play-burraco";
 import t_burraco_rules from "./burraco-rules";
 import t_burraco_scoring from "./burraco-scoring";
 import t_burraco_strategy from "./burraco-strategy";
+import t_how_to_play_scala_40 from "./how-to-play-scala-40";
+import t_scala_40_rules from "./scala-40-rules";
+import t_scala_40_strategy from "./scala-40-strategy";
 import t_card_games_for_couples from "./card-games-for-couples";
 import t_truco_strategy from "./truco-strategy";
 import t_how_to_play_truco from "./how-to-play-truco";
@@ -344,6 +347,9 @@ export const translations: TranslatedArticle[] = [
   t_burraco_rules,
   t_burraco_scoring,
   t_burraco_strategy,
+  t_how_to_play_scala_40,
+  t_scala_40_rules,
+  t_scala_40_strategy,
   neverHaveIEverQuestions,
   wouldYouRatherQuestions,
   whosMostLikelyToQuestions,
