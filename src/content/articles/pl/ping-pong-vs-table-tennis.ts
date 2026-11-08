@@ -132,9 +132,9 @@ const article: TranslatedArticle = {
             incoming: { x: 20, u: -0.35, meet: true },
             maxWidth: 340,
           },
-          alt: "Stół w stylu jeziora widziany z góry, z limonkową rakietką na dole i pomarańczową u góry; przerywana linia wychodzi od limonkowej rakietki w prawo i zakręca z powrotem w lewo, gdy mija siatkę.",
+          alt: "Widok 3D z gry: różowy kropkowany strzał wychodzi z paletki rywala na drugim końcu i odbija się po twojej stronie; twoja paletka wysunęła się do przodu nad twoją połowę stołu i tam spotyka piłkę, w przerywanym limonkowym pierścieniu.",
           caption:
-            "Zakładka Klasyczny z góry: odbijaj krawędzią paletki, żeby nadać kąt, i przeciągaj, żeby nadać rotację.",
+            "Wyliczone fizyką gry: twoja paletka rusza się do przodu i do tyłu, nie tylko na boki, więc możesz podejść i wziąć piłkę wcześnie, tuż po odbiciu.",
         },
         {
           type: "p",

@@ -29,9 +29,9 @@ const article: TranslatedArticle = {
             shots: [{ u: 0.75, color: "lime" }],
             maxWidth: 360,
           },
-          alt: "Ein Tischtennistisch von oben. Eine gepunktete Linie verlässt die rechte Kante des limettengrünen Schlägers unten, fliegt steil übers Netz, prallt von der rechten Bande ab (limettengrüner Punkt) und kommt auf der anderen Seite weit links vom orangefarbenen Schläger an.",
+          alt: "Die 3D-Ansicht des Spiels: dein Schläger etwas rechts der Mitte, der Schläger des Gegners ganz links. Ein limettengrüner gepunkteter Schlag verlässt den rechten Teil deines Schlägers und landet lang ganz rechts in der gegnerischen Hälfte, weit weg vom Gegner, mit einem Ring dort, wo er aufspringt.",
           caption:
-            "In Klassisch, mit der Physik des Spiels nachgezeichnet: Ein Ball von der rechten Kante deines Schlägers fliegt weit raus, prallt von der Bande ab und kommt weit weg von der Mitte an.",
+            "Mit der Physik des Spiels nachgezeichnet: Ein Ball vom rechten Teil deines Schlägers geht weit und lang, fern von einem Gegner, der links steht.",
         },
         {
           type: "p",
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Der Ball hat Höhe und springt auf deiner Seite auf, bevor du ihn triffst. Lauf also nicht dorthin, wo er gerade ist, sondern schau, wo er aufspringt und wo er zu deinem Schläger hochkommt. Zweimal Aufspringen auf deiner Seite kostet den Punkt, beweg dich also früh, statt zu warten. Topspin kommt schnell und lang, Unterschnitt bleibt kurz.",
+          text: "Der Ball hat Höhe und springt auf deiner Seite auf, bevor du ihn triffst. Lauf also nicht dorthin, wo er gerade ist, sondern schau, wo er aufspringt und wo er zu deinem Schläger hochkommt. Zweimal Aufspringen auf deiner Seite kostet den Punkt, beweg dich also früh, statt zu warten. Du musst auch nicht hinten auf ihn warten: Geh vor und nimm den Ball früh, gleich nach dem Aufspringen, dann bleibt deinem Gegner weniger Zeit. Topspin kommt schnell und lang, Unterschnitt bleibt kurz.",
         },
         {
           type: "tip",
@@ -70,7 +70,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Im echten Tischtennis bringt Streifen den Ball in Rotation, und die Rotation ändert, wie er fliegt und aufspringt. Im Spiel wischst du beim Schlag nach oben (oder hältst ↑ oder ziehst die Maus hoch) für **Topspin**: Der Ball wird schneller und länger. Nach unten (↓) gibt es **Unterschnitt**: langsamer und kürzer. Bewegst du den Schläger beim Schlag seitlich, gibst du **Seitenschnitt**, und der Ball fliegt eine Kurve.",
+          text: "Im echten Tischtennis bringt Streifen den Ball in Rotation, und die Rotation ändert, wie er fliegt und aufspringt. Im Spiel kommt der Spin aus deiner Bewegung: Schieb den Schläger beim Schlag nach vorn in den Ball (nach oben wischen, ↑ halten oder die Maus hochziehen) für **Topspin**: Der Ball wird schneller, flacher und länger. Ziehst du beim Schlag zurück (↓), gibt es **Unterschnitt**: langsamer, mit höherem Bogen und kürzer. Bewegst du den Schläger beim Schlag seitlich, gibst du **Seitenschnitt**, und der Ball fliegt eine Kurve.",
         },
         {
           type: "diagram",
@@ -84,9 +84,9 @@ const article: TranslatedArticle = {
             ],
             maxWidth: 440,
           },
-          alt: "Eine gepunktete Linie verlässt die Mitte des limettengrünen Schlägers und biegt sich beim Überqueren des Tischs gleichmäßig nach rechts, sodass sie rechts vom orangefarbenen Schläger ankommt.",
+          alt: "Der Tisch von der Seite, das Netz in der Mitte. Drei Schläge verlassen deinen Schläger links: Topspin (pink) fliegt am flachsten und landet am längsten, flach (cyan) liegt dazwischen, und Unterschnitt (limettengrün) hat den höchsten Bogen und landet am kürzesten, knapp hinter dem Netz.",
           caption:
-            "Seitenschnitt von oben (Klassisch): Ein Schlag mit der Mitte und ein schnelles Wischen nach rechts startet gerade und biegt dann ab.",
+            "Mit der Physik des Spiels nachgezeichnet: Topspin geht flach und lang, Unterschnitt steigt höher und bleibt kurz.",
         },
         {
           type: "ul",
@@ -149,7 +149,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Wie gibt man einem Tischtennisball Spin?",
-      "Im echten Tischtennis streifst du den Ball mit dem Schläger, statt ihn flach zu treffen. Im Spiel von GameLake wischst du beim Schlag nach oben für Topspin, nach unten für Unterschnitt, und bewegst den Schläger seitlich für Seitenschnitt, der den Ball kurven lässt.",
+      "Im echten Tischtennis streifst du den Ball mit dem Schläger, statt ihn flach zu treffen. Im Spiel von GameLake kommt der Spin aus deiner Bewegung: Du schiebst den Schläger nach vorn in den Ball für Topspin, ziehst ihn zurück für Unterschnitt und bewegst den Schläger seitlich für Seitenschnitt, der den Ball kurven lässt.",
     ],
     [
       "Wie bekommt man 3 Sterne in der Tour?",

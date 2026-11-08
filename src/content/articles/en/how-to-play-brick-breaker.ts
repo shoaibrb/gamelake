@@ -43,9 +43,9 @@ const article: Article = {
             ball: [128, 250],
             maxWidth: 320,
           },
-          alt: "A Brick Breaker field: a row of steel bricks at the top, rows of colour bricks below with two gold coin bricks, another row of steel, the ball in the middle and the paddle at the bottom.",
+          alt: "A Brick Breaker field: steel bricks in the top corners with two crystal bricks, rows of colour bricks with two gold coin bricks, two cages with a turtle inside, two red TNT bricks in the middle, two dark unbreakable walls at the ends of a row, and lower down two moving bricks with arrows on each side, plus the ball and the paddle.",
           caption:
-            "An example level: steel on top, rows of colour bricks, two coin bricks and the paddle waiting at the bottom.",
+            "An example level from later on: steel, crystal, coin bricks, cages, TNT, walls and two moving bricks.",
         },
       ],
     },
@@ -153,9 +153,9 @@ const article: Article = {
             dropScale: 2.2,
             maxWidth: 360,
           },
-          alt: "Five power-up capsules in a row, each with its own colour and symbol.",
+          alt: "All ten power-up capsules in two rows, each with its own colour and symbol; the last two on the bottom row are dark red.",
           caption:
-            "From left to right: Wide paddle, Three balls, Slow ball, Sticky paddle and Laser.",
+            "From left to right, top row: Wide paddle, Three balls, Slow ball, Sticky paddle and Laser; bottom row: Fireball, Shield, Magnet, and the two to dodge, Shrink and Fast ball.",
         },
         {
           type: "table",

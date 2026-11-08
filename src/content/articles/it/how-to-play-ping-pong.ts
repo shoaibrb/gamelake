@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Su GameLake il ping pong si gioca sul serio, in un club al neon visto in 3D da dietro la tua racchetta. Muovi la racchetta a destra e a sinistra (sul telefono, nella striscia sotto il tavolo); la pallina ha altezza, rimbalza sul tavolo, può toccare la rete o uscire, e due rimbalzi nella tua metà ti fanno perdere il punto. Si gioca a 11, con 2 punti di vantaggio, e il servizio cambia ogni due punti.",
+          text: "Su GameLake il ping pong si gioca sul serio, in un club al neon visto in 3D da dietro la tua racchetta. Muovi la racchetta di lato e anche avanti e indietro (sul telefono scorri verso l'alto per avanzare e verso il basso per arretrare; sul computer usa il mouse o le frecce), e lei colpisce la pallina dove la incontra dopo il rimbalzo, quindi puoi avanzare e prenderla presto. La pallina ha altezza, rimbalza sul tavolo, può toccare la rete o uscire, e due rimbalzi nella tua metà ti fanno perdere il punto. Si gioca a 11, con 2 punti di vantaggio, e il servizio cambia ogni due punti.",
         },
         {
           type: "diagram",
@@ -132,16 +132,16 @@ const article: TranslatedArticle = {
             rival: null,
             maxWidth: 360,
           },
-          alt: "La tua racchetta lime in fondo al tavolo con cinque frecce che salgono: dritta verso l'alto dal centro e sempre più inclinata verso l'esterno partendo dai bordi.",
+          alt: "La vista 3D del gioco da dietro la tua racchetta rossa: ne partono cinque tiri tratteggiati. Quello centrale (lime) cade a metà del campo avversario, due (ciano) cadono più larghi e i due più esterni (arancioni) cadono oltre le linee laterali, segnati con ✕. Degli anelli segnano dove cade ciascuno.",
           caption:
-            "Conta dove la pallina tocca la racchetta: il centro è una risposta sicura, i bordi la mandano larga.",
+            "Tracciato con la fisica del gioco: il centro della racchetta è una risposta sicura; più la pallina la tocca lontano dal centro, più va larga, e il bordo estremo le fa mancare il tavolo.",
         },
         {
           type: "ul",
           items: [
             "**Racchetta**: il centro della racchetta è una risposta sicura; il bordo manda la pallina larga e può farle mancare il tavolo.",
-            "**Effetto**: scorri verso l'alto mentre colpisci (o tieni ↑) per il topspin, più veloce e profondo; verso il basso (↓) per il backspin, più lento e corto. Se muovi la racchetta di lato mentre colpisci, la pallina curva.",
-            "**Schiacciata**: le tue risposte in uno scambio riempiono una barra della potenza. Quando è piena, tocca SCHIACCIATA (o premi S) e il colpo successivo è una schiacciata veloce e profonda.",
+            "**Effetto**: spingi la racchetta in avanti contro la pallina mentre colpisci per il topspin, più veloce, basso e profondo; tirala indietro per il backspin, più lento, con un arco più alto e corto. Se muovi la racchetta di lato mentre colpisci, la pallina curva.",
+            "**Schiacciata**: colpisci forte una pallina alta e la schiacci. Le tue risposte in uno scambio riempiono anche una barra della potenza: quando è piena, tocca SCHIACCIATA (o premi S) e il colpo successivo è una schiacciata veloce e profonda.",
             "**Modalità**: il Tour, una scala di avversari con il loro stile e un boss ogni 5 partite; Facile, Medio o Difficile contro Hops; e Classico, il gioco arcade sul lago, con 2 giocatori sullo stesso dispositivo e Online.",
           ],
         },

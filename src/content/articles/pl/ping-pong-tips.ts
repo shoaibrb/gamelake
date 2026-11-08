@@ -29,9 +29,9 @@ const article: TranslatedArticle = {
             shots: [{ u: 0.75, color: "lime" }],
             maxWidth: 360,
           },
-          alt: "Stół do ping ponga widziany z góry. Kropkowana linia wychodzi z prawej krawędzi limonkowej paletki na dole, stromo przecina siatkę, odbija się od prawej bandy (limonkowa kropka) i trafia na drugą stronę, daleko na lewo od pomarańczowej paletki.",
+          alt: "Widok 3D z gry: twoja paletka trochę na prawo od środka, paletka rywala na samym lewym skraju. Limonkowy kropkowany strzał wychodzi z prawej części twojej paletki i ląduje głęboko po prawej stronie połowy rywala, z dala od niego; pierścień pokazuje, gdzie się odbija.",
           caption:
-            "W trybie Klasycznym, wyliczone fizyką gry: piłka odbita prawą krawędzią paletki leci szeroko, odbija się od bandy i ląduje daleko od środka.",
+            "Wyliczone fizyką gry: piłka odbita prawą częścią paletki leci szeroko i głęboko, daleko od rywala stojącego po lewej.",
         },
         {
           type: "p",
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Piłka leci w górę i odbija się po twojej stronie, zanim ją uderzysz, więc nie goń jej tam, gdzie jest teraz: patrz, gdzie się odbije i którędy wzniesie się do twojej paletki. Dwa odbicia po twojej stronie to strata punktu, więc ruszaj wcześnie, zamiast czekać. Topspin przylatuje szybko i długo, podcięcie zatrzymuje się krótko.",
+          text: "Piłka leci w górę i odbija się po twojej stronie, zanim ją uderzysz, więc nie goń jej tam, gdzie jest teraz: patrz, gdzie się odbije i którędy wzniesie się do twojej paletki. Dwa odbicia po twojej stronie to strata punktu, więc ruszaj wcześnie, zamiast czekać. Nie musisz też czekać na nią z tyłu: podejdź i weź piłkę wcześnie, tuż po odbiciu, a rywal będzie miał mniej czasu. Topspin przylatuje szybko i długo, podcięcie zatrzymuje się krótko.",
         },
         {
           type: "tip",
@@ -70,7 +70,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "W prawdziwym tenisie stołowym muśnięcie piłki wprawia ją w obrót, a obrót zmienia, jak leci i jak się odbija. W grze przesuń w górę przy uderzeniu (albo trzymaj ↑ lub unieś myszkę), żeby zagrać **topspin**: piłka leci szybciej i dłużej. Przesuń w dół (↓), żeby **podciąć**: wolniej i krócej. Gdy przy uderzeniu przesuniesz paletkę w bok, nadasz **rotację boczną** i piłka skręci.",
+          text: "W prawdziwym tenisie stołowym muśnięcie piłki wprawia ją w obrót, a obrót zmienia, jak leci i jak się odbija. W grze rotacja bierze się z ruchu: przy uderzeniu pchnij paletkę do przodu w piłkę (przesuń w górę, trzymaj ↑ lub unieś myszkę), żeby zagrać **topspin**: piłka leci szybciej, niżej i dłużej. Cofnij paletkę przy uderzeniu (↓), żeby **podciąć**: wolniej, wyższym łukiem i krócej. Gdy przy uderzeniu przesuniesz paletkę w bok, nadasz **rotację boczną** i piłka skręci.",
         },
         {
           type: "diagram",
@@ -84,9 +84,9 @@ const article: TranslatedArticle = {
             ],
             maxWidth: 440,
           },
-          alt: "Kropkowana linia wychodzi ze środka limonkowej paletki i równo skręca w prawo, przecinając stół, a kończy na prawo od pomarańczowej paletki.",
+          alt: "Stół widziany z boku, siatka pośrodku. Z twojej paletki po lewej wychodzą trzy strzały: topspin (różowy) leci najniżej i ląduje najgłębiej, płaski (cyjanowy) pośrodku, a podcięcie (limonkowe) ma najwyższy łuk i ląduje najkrócej, tuż za siatką.",
           caption:
-            "Rotacja boczna z góry (Klasyczny): odbicie środkiem z szybkim przeciągnięciem w prawo zaczyna się prosto, a potem skręca.",
+            "Wyliczone fizyką gry: topspin leci nisko i ląduje głęboko, podcięcie wznosi się wyżej i zatrzymuje krótko.",
         },
         {
           type: "ul",
@@ -149,7 +149,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Jak nadać rotację piłeczce do ping ponga?",
-      "W prawdziwym tenisie stołowym muskasz piłkę paletką, zamiast uderzać ją płasko. W grze na GameLake przesuwasz w górę przy uderzeniu, żeby zagrać topspin, w dół, żeby podciąć, a przesunięcie paletki w bok daje rotację boczną, przez którą piłka skręca.",
+      "W prawdziwym tenisie stołowym muskasz piłkę paletką, zamiast uderzać ją płasko. W grze na GameLake rotacja bierze się z ruchu: pchasz paletkę do przodu w piłkę, żeby zagrać topspin, cofasz ją, żeby podciąć, a przesunięcie paletki w bok daje rotację boczną, przez którą piłka skręca.",
     ],
     [
       "Jak zdobyć 3 gwiazdki w Turnieju?",

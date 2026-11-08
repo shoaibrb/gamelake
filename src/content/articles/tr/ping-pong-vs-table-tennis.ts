@@ -132,9 +132,9 @@ const article: TranslatedArticle = {
             incoming: { x: 20, u: -0.35, meet: true },
             maxWidth: 340,
           },
-          alt: "Yukarıdan göl tarzı masa: altta açık yeşil, üstte turuncu bir raket; noktalı bir çizgi açık yeşil raketten sağa doğru çıkıyor ve fileyi geçerken sola geri kıvrılıyor.",
+          alt: "Oyunun 3D görünümü: pembe noktalı bir atış uzaktaki rakibin raketinden gelip senin tarafında sekiyor; raketin masanın senin tarafının üstüne doğru öne çıkmış ve topu orada, kesikli açık yeşil bir halkanın içinde karşılıyor.",
           caption:
-            "Yukarıdan Klasik sekmesi: açı için raketin kenarıyla vur, falso için kaydır.",
+            "Oyunun fiziğiyle çizildi: raketin sağa sola olduğu kadar ileri geri de hareket eder; böylece öne çıkıp topu sekmeden hemen sonra erken karşılayabilirsin.",
         },
         {
           type: "p",

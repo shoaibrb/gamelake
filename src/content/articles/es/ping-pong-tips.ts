@@ -29,9 +29,9 @@ const article: TranslatedArticle = {
             shots: [{ u: 0.75, color: "lime" }],
             maxWidth: 360,
           },
-          alt: "Una mesa de ping pong vista desde arriba. Una línea de puntos sale del borde derecho de la paleta verde lima de abajo, cruza la red muy inclinada, rebota en la banda derecha (punto lima) y llega al otro lado, muy a la izquierda de la paleta naranja.",
+          alt: "La vista 3D del juego: tu pala un poco a la derecha del centro y la del rival a la izquierda del todo. Un tiro punteado verde lima sale de la parte derecha de tu pala y cae profundo en el extremo derecho del campo rival, lejos de él, con un anillo donde bota.",
           caption:
-            "En Clásico, trazado con la física del juego: una bola que sale del borde derecho de tu pala va abierta, rebota en la banda y llega muy lejos del centro.",
+            "Trazado con la física del juego: una bola que sale de la parte derecha de tu pala va abierta y profunda, lejos de un rival que está a la izquierda.",
         },
         {
           type: "p",
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "La bola tiene altura y bota en tu lado antes de que la golpees, así que no persigas dónde está ahora: mira dónde va a botar y por dónde subirá hasta tu pala. Dos botes en tu lado pierden el punto, así que muévete pronto en vez de esperar. El liftado llega rápido y profundo; el cortado se queda corto.",
+          text: "La bola tiene altura y bota en tu lado antes de que la golpees, así que no persigas dónde está ahora: mira dónde va a botar y por dónde subirá hasta tu pala. Dos botes en tu lado pierden el punto, así que muévete pronto en vez de esperar. Tampoco tienes que esperarla al fondo: adelántate y tómala pronto, justo después del bote, para dejarle menos tiempo a tu rival. El liftado llega rápido y profundo; el cortado se queda corto.",
         },
         {
           type: "tip",
@@ -70,7 +70,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "En el tenis de mesa de verdad, rozar la bola la hace girar, y el giro cambia cómo vuela y cómo bota. En el juego, desliza hacia arriba al golpear (o mantén ↑, o sube el ratón) para **liftado**: la bola va más rápida y profunda. Desliza hacia abajo (↓) para **cortado**: más lenta y cae más corta. Si mueves la pala de lado al golpear, le das **efecto lateral** y la bola se curva.",
+          text: "En el tenis de mesa de verdad, rozar la bola la hace girar, y el giro cambia cómo vuela y cómo bota. En el juego, el efecto sale de tu movimiento: empuja la pala hacia delante contra la bola al golpear (desliza hacia arriba, mantén ↑ o sube el ratón) para **liftado**: la bola va más rápida, baja y profunda. Tira hacia atrás al golpear (↓) para **cortado**: más lenta, con más parábola, y cae más corta. Si mueves la pala de lado al golpear, le das **efecto lateral** y la bola se curva.",
         },
         {
           type: "diagram",
@@ -84,9 +84,9 @@ const article: TranslatedArticle = {
             ],
             maxWidth: 440,
           },
-          alt: "Una línea de puntos sale del centro de la paleta verde lima y se va curvando hacia la derecha al cruzar la mesa, hasta llegar a la derecha de la paleta naranja.",
+          alt: "La mesa vista de lado, con la red en medio. Salen tres tiros de tu pala, a la izquierda: el liftado (rosa) vuela más bajo y cae más profundo, el plano (cian) queda en medio y el cortado (verde lima) hace la parábola más alta y cae más corto, justo pasada la red.",
           caption:
-            "El efecto lateral visto desde arriba (Clásico): un golpe con el centro y un deslizamiento rápido a la derecha sale recto y se va torciendo.",
+            "Trazado con la física del juego: el liftado pasa bajo y cae profundo; el cortado sube más y se queda corto.",
         },
         {
           type: "ul",
@@ -149,7 +149,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Cómo se le da efecto a una pelota de ping pong?",
-      "En el tenis de mesa de verdad se roza la bola con la pala en vez de golpearla de plano. En el juego de GameLake deslizas hacia arriba al golpear para liftado, hacia abajo para cortado, y mueves la pala de lado para el efecto lateral, que curva la bola.",
+      "En el tenis de mesa de verdad se roza la bola con la pala en vez de golpearla de plano. En el juego de GameLake el efecto sale de tu movimiento: empujas la pala hacia delante contra la bola para liftado, tiras hacia atrás para cortado y mueves la pala de lado para el efecto lateral, que curva la bola.",
     ],
     [
       "¿Cómo se consiguen 3 estrellas en la Gira?",

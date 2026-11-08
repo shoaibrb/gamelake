@@ -29,9 +29,9 @@ const article: TranslatedArticle = {
             shots: [{ u: 0.75, color: "lime" }],
             maxWidth: 360,
           },
-          alt: "Une table de ping-pong vue du dessus. Des pointillés partent du bord droit de la raquette vert citron en bas, passent le filet en biais, rebondissent sur la bande de droite (point vert citron) et arrivent de l'autre côté, bien à gauche de la raquette orange.",
+          alt: "La vue 3D du jeu : votre raquette un peu à droite du centre, celle de l'adversaire tout à gauche. Un tir en pointillés vert citron part de la partie droite de votre raquette et tombe loin dans le coin droit du camp adverse, à l'écart de l'adversaire, avec un anneau là où il rebondit.",
           caption:
-            "En Classique, tracé avec la physique du jeu : une balle partie du bord droit de votre raquette part large, rebondit sur la bande et arrive loin du centre.",
+            "Tracé avec la physique du jeu : une balle partie de la partie droite de votre raquette part large et longue, loin d'un adversaire placé à gauche.",
         },
         {
           type: "p",
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "La balle a de la hauteur et rebondit de votre côté avant que vous la frappiez : ne courez donc pas là où elle est maintenant, regardez où elle va rebondir et par où elle remontera vers votre raquette. Deux rebonds de votre côté font perdre le point, alors bougez tôt au lieu d'attendre. Le lift arrive vite et long, le coupé s'arrête court.",
+          text: "La balle a de la hauteur et rebondit de votre côté avant que vous la frappiez : ne courez donc pas là où elle est maintenant, regardez où elle va rebondir et par où elle remontera vers votre raquette. Deux rebonds de votre côté font perdre le point, alors bougez tôt au lieu d'attendre. Inutile non plus de l'attendre au fond : avancez et prenez la balle tôt, juste après le rebond, pour laisser moins de temps à l'adversaire. Le lift arrive vite et long, le coupé s'arrête court.",
         },
         {
           type: "tip",
@@ -70,7 +70,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Au vrai tennis de table, brosser la balle la fait tourner, et la rotation change sa trajectoire et son rebond. Dans le jeu, glissez vers le haut en frappant (ou maintenez ↑, ou montez la souris) pour un **lift** : la balle va plus vite et plus loin. Glissez vers le bas (↓) pour un **coupé** : plus lent, il retombe plus court. Bouger la raquette sur le côté en frappant ajoute de l'**effet latéral**, qui courbe la balle.",
+          text: "Au vrai tennis de table, brosser la balle la fait tourner, et la rotation change sa trajectoire et son rebond. Dans le jeu, l'effet vient de votre geste : poussez la raquette vers l'avant dans la balle en frappant (glissez vers le haut, maintenez ↑ ou montez la souris) pour un **lift** : la balle va plus vite, plus bas et plus loin. Tirez vers l'arrière en frappant (↓) pour un **coupé** : plus lent, avec une courbe plus haute, il retombe plus court. Bouger la raquette sur le côté en frappant ajoute de l'**effet latéral**, qui courbe la balle.",
         },
         {
           type: "diagram",
@@ -84,9 +84,9 @@ const article: TranslatedArticle = {
             ],
             maxWidth: 440,
           },
-          alt: "Des pointillés partent du milieu de la raquette vert citron et s'incurvent régulièrement vers la droite en traversant la table, pour arriver à droite de la raquette orange.",
+          alt: "La table vue de côté, le filet au milieu. Trois tirs partent de votre raquette à gauche : le lift (rose) vole le plus bas et tombe le plus loin, la balle à plat (cyan) entre les deux, et le coupé (vert citron) fait la courbe la plus haute et tombe le plus court, juste après le filet.",
           caption:
-            "L'effet latéral vu de dessus (Classique) : une frappe au centre avec un glissement rapide vers la droite part droit puis s'écarte.",
+            "Tracé avec la physique du jeu : le lift passe bas et tombe long ; le coupé monte plus haut et s'arrête court.",
         },
         {
           type: "ul",
@@ -149,7 +149,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Comment donner de l'effet à une balle de ping-pong ?",
-      "Au vrai tennis de table, on brosse la balle avec la raquette au lieu de la frapper à plat. Dans le jeu de GameLake, vous glissez vers le haut en frappant pour un lift, vers le bas pour un coupé, et vous bougez la raquette sur le côté pour l'effet latéral, qui courbe la balle.",
+      "Au vrai tennis de table, on brosse la balle avec la raquette au lieu de la frapper à plat. Dans le jeu de GameLake, l'effet vient du geste : vous poussez la raquette vers l'avant dans la balle pour un lift, vous la tirez vers l'arrière pour un coupé, et vous bougez la raquette sur le côté pour l'effet latéral, qui courbe la balle.",
     ],
     [
       "Comment obtenir 3 étoiles dans la Tournée ?",

@@ -454,14 +454,14 @@ const QUICK: Record<string, Quick> = {
     pl: ["Dotknij (lub naciśnij spację), by skoczyć. Przytrzymaj, by skoczyć wyżej.", "Przesuń w dół (lub naciśnij ↓), by się schylić.", "Omijaj przeszkody i zbieraj jagody za punkty."],
   },
   pingpong: {
-    en: ["Slide to move your paddle. Tap or press Space to serve.", "The middle of the paddle is safe; swipe up for topspin, down for backspin.", "Fill the power meter, then Smash. First to 11, win by 2."],
-    es: ["Desliza para mover la pala. Toca o pulsa Espacio para sacar.", "El centro de la pala es seguro; arriba para liftado, abajo para cortado.", "Llena el medidor y remata. Gana quien llega a 11 con 2 de ventaja."],
-    pt: ["Deslize para mover a raquete. Toque ou aperte Espaço para sacar.", "O meio da raquete é seguro; para cima é topspin, para baixo backspin.", "Encha o medidor e dê a cortada. Até 11, com 2 de vantagem."],
-    tr: ["Raketini kaydırarak oynat. Servis için dokun ya da Boşluk'a bas.", "Raketin ortası güvenlidir; yukarı topspin, aşağı backspin.", "Güç göstergesini doldur, smaç at. 2 farkla 11'e ulaşan kazanır."],
-    fr: ["Glissez pour bouger la raquette. Touchez ou Espace pour servir.", "Le centre de la raquette est sûr ; vers le haut pour un lift, le bas pour un coupé.", "Remplissez la jauge, puis smashez. Premier à 11, avec 2 points d'écart."],
-    de: ["Schieb deinen Schläger. Tippen oder Leertaste zum Aufschlag.", "Die Schlägermitte ist sicher; nach oben für Topspin, nach unten für Unterschnitt.", "Füll die Anzeige, dann schmettern. Bis 11, mit 2 Punkten Vorsprung."],
-    it: ["Scorri per muovere la racchetta. Tocca o premi Spazio per servire.", "Il centro della racchetta è sicuro; su per il topspin, giù per il backspin.", "Riempi la barra, poi schiaccia. Vince chi arriva a 11 con 2 punti di vantaggio."],
-    pl: ["Przesuwaj, by ruszać paletką. Dotknij lub naciśnij spację, by serwować.", "Środek paletki jest bezpieczny; w górę topspin, w dół podcięcie.", "Napełnij pasek mocy i zrób smecz. Do 11, z przewagą 2 punktów."],
+    en: ["Slide to move your paddle. Tap or press Space to serve.", "The middle of the paddle is safe; push forward for topspin, pull back for backspin.", "Fill the power meter, then Smash. First to 11, win by 2."],
+    es: ["Desliza para mover la pala. Toca o pulsa Espacio para sacar.", "El centro de la pala es seguro; empuja hacia delante para liftado, tira hacia atrás para cortado.", "Llena el medidor y remata. Gana quien llega a 11 con 2 de ventaja."],
+    pt: ["Deslize para mover a raquete. Toque ou aperte Espaço para sacar.", "O meio da raquete é seguro; empurre para a frente para topspin, puxe para trás para backspin.", "Encha o medidor e dê a cortada. Até 11, com 2 de vantagem."],
+    tr: ["Raketini kaydırarak oynat. Servis için dokun ya da Boşluk'a bas.", "Raketin ortası güvenlidir; ileri it topspin, geri çek backspin.", "Güç göstergesini doldur, smaç at. 2 farkla 11'e ulaşan kazanır."],
+    fr: ["Glissez pour bouger la raquette. Touchez ou Espace pour servir.", "Le centre de la raquette est sûr ; poussez vers l'avant pour un lift, tirez en arrière pour un coupé.", "Remplissez la jauge, puis smashez. Premier à 11, avec 2 points d'écart."],
+    de: ["Schieb deinen Schläger. Tippen oder Leertaste zum Aufschlag.", "Die Schlägermitte ist sicher; nach vorn schieben für Topspin, zurückziehen für Unterschnitt.", "Füll die Anzeige, dann schmettern. Bis 11, mit 2 Punkten Vorsprung."],
+    it: ["Scorri per muovere la racchetta. Tocca o premi Spazio per servire.", "Il centro della racchetta è sicuro; spingi avanti per il topspin, tira indietro per il backspin.", "Riempi la barra, poi schiaccia. Vince chi arriva a 11 con 2 punti di vantaggio."],
+    pl: ["Przesuwaj, by ruszać paletką. Dotknij lub naciśnij spację, by serwować.", "Środek paletki jest bezpieczny; pchnij do przodu: topspin, cofnij: podcięcie.", "Napełnij pasek mocy i zrób smecz. Do 11, z przewagą 2 punktów."],
   },
 
   mancala: {

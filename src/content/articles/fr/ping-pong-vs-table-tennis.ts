@@ -132,9 +132,9 @@ const article: TranslatedArticle = {
             incoming: { x: 20, u: -0.35, meet: true },
             maxWidth: 340,
           },
-          alt: "La table du lac vue du dessus, avec une raquette vert citron en bas et une raquette orange en haut ; des pointillés partent de la raquette vert citron vers la droite et reviennent vers la gauche en passant le filet.",
+          alt: "La vue 3D du jeu : un tir en pointillés rose part de la raquette adverse, au fond, et rebondit de votre côté ; votre raquette s'est avancée au-dessus de votre moitié de table et y rencontre la balle, dans un anneau vert citron en tirets.",
           caption:
-            "L'onglet Classique vu de dessus : frappez avec le bord de la raquette pour l'angle, glissez pour l'effet.",
+            "Tracé avec la physique du jeu : votre raquette se déplace vers l'avant et l'arrière, pas seulement en largeur, donc vous pouvez avancer et prendre la balle tôt, juste après le rebond.",
         },
         {
           type: "p",

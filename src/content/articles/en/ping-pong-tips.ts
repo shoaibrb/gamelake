@@ -28,9 +28,9 @@ const article: Article = {
             shots: [{ u: 0.75, color: "lime" }],
             maxWidth: 360,
           },
-          alt: "A ping pong table from above. A dotted line leaves the right edge of the lime paddle at the bottom, crosses the net steeply, bounces off the right rail (lime dot) and arrives on the far side, well left of the orange paddle.",
+          alt: "The game's 3D view: your paddle a little right of centre, the rival's paddle on the far left. A lime dotted shot leaves the right part of your paddle and lands deep on the far right of the rival's half, away from the rival, with a ring where it bounces.",
           caption:
-            "In Classic, traced with the game's physics: a ball off the right edge of your paddle flies wide, bounces off the rail and arrives far from the middle.",
+            "Traced with the game's physics: a ball off the right part of your paddle goes wide and deep, far from a rival standing on the left.",
         },
         {
           type: "p",
@@ -56,7 +56,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "The ball has height and bounces on your side before you hit it, so don't chase where it is now: look at where it will land and come up to your paddle. Two bounces on your side lose the point, so move early rather than waiting. Topspin comes through fast and deep, backspin stops short.",
+          text: "The ball has height and bounces on your side before you hit it, so don't chase where it is now: look at where it will land and come up to your paddle. Two bounces on your side lose the point, so move early rather than waiting. You don't have to wait for it at the back either: step in and take the ball early, just after the bounce, to give your opponent less time. Topspin comes through fast and deep, backspin stops short.",
         },
         {
           type: "tip",
@@ -69,7 +69,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "In real table tennis, brushing the ball makes it spin, and spin changes how it flies and bounces. In the game, swipe up as you hit (or hold ↑, or move the mouse up) for **topspin**: the ball goes faster and deeper. Swipe down (↓) for **backspin**: it's slower and lands shorter. Moving your paddle sideways as you hit adds **sidespin**, which curves the ball.",
+          text: "In real table tennis, brushing the ball makes it spin, and spin changes how it flies and bounces. In the game, spin comes from your swing: push your paddle forward into the ball as you hit (slide up, hold ↑ or move the mouse up) for **topspin**: the ball goes faster, lower and deeper. Pull back as you hit (↓) for **backspin**: it's slower, with a higher arc, and lands shorter. Moving your paddle sideways as you hit adds **sidespin**, which curves the ball.",
         },
         {
           type: "diagram",
@@ -83,9 +83,9 @@ const article: Article = {
             ],
             maxWidth: 440,
           },
-          alt: "A dotted line leaves the middle of the lime paddle and bends steadily to the right as it crosses the table, arriving to the right of the orange paddle.",
+          alt: "The table seen from the side, with the net in the middle. Three shots leave your paddle on the left: topspin (pink) flies lowest and lands deepest, flat (cyan) lands in between, and backspin (lime) has the highest arc and lands shortest, just past the net.",
           caption:
-            "Sidespin seen from above (Classic): a middle hit with a quick swipe to the right starts straight and bends away as it goes.",
+            "Traced with the game's physics: topspin flies low and lands deep; backspin climbs higher and stops short.",
         },
         {
           type: "ul",
@@ -148,7 +148,7 @@ const article: Article = {
     ],
     [
       "How do you put spin on a ping pong ball?",
-      "In real table tennis you brush the ball with the paddle instead of hitting it flat. In the GameLake game you swipe up as you hit for topspin, down for backspin, and move your paddle sideways for sidespin, which curves the ball.",
+      "In real table tennis you brush the ball with the paddle instead of hitting it flat. In the GameLake game spin comes from your swing: push forward into the ball for topspin, pull back for backspin, and move your paddle sideways for sidespin, which curves the ball.",
     ],
     [
       "How do you get 3 stars on the Tour?",

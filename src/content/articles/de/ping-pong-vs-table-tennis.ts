@@ -132,9 +132,9 @@ const article: TranslatedArticle = {
             incoming: { x: 20, u: -0.35, meet: true },
             maxWidth: 340,
           },
-          alt: "Der See-Tisch von oben mit einem limettengrünen Schläger unten und einem orangefarbenen oben; eine gepunktete Linie verlässt den limettengrünen Schläger nach rechts und biegt beim Überqueren des Netzes zurück nach links.",
+          alt: "Die 3D-Ansicht des Spiels: Ein pinker gepunkteter Schlag kommt vom Schläger des Gegners am anderen Ende und springt auf deiner Seite auf; dein Schläger ist über deine Tischhälfte nach vorn gegangen und trifft den Ball dort, in einem gestrichelten limettengrünen Ring.",
           caption:
-            "Der Tab Klassisch von oben: mit der Schlägerkante für den Winkel, wischen für Effet.",
+            "Mit der Physik des Spiels nachgezeichnet: Dein Schläger bewegt sich vor und zurück, nicht nur quer, also kannst du vorgehen und den Ball früh nehmen, gleich nach dem Aufspringen.",
         },
         {
           type: "p",

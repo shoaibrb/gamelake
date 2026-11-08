@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Na GameLake w ping ponga grasz naprawdę, w neonowym klubie widzianym w 3D zza twojej paletki. Przesuwasz paletkę w lewo i w prawo (na telefonie po pasku pod stołem); piłka leci w górę, odbija się od stołu, może zahaczyć o siatkę albo wyjść na aut, a dwa odbicia po twojej stronie to strata punktu. Do 11, z przewagą 2, serwis zmienia się co dwa punkty.",
+          text: "Na GameLake w ping ponga grasz naprawdę, w neonowym klubie widzianym w 3D zza twojej paletki. Ruszasz paletką na boki, a także do przodu i do tyłu (na telefonie przesuń w górę, by podejść, i w dół, by się cofnąć; na komputerze myszką albo strzałkami), a ona odbija piłkę tam, gdzie ją spotka po odbiciu od stołu, więc możesz podejść i wziąć piłkę wcześnie. Piłka leci w górę, odbija się od stołu, może zahaczyć o siatkę albo wyjść na aut, a dwa odbicia po twojej stronie to strata punktu. Do 11, z przewagą 2, serwis zmienia się co dwa punkty.",
         },
         {
           type: "diagram",
@@ -132,16 +132,16 @@ const article: TranslatedArticle = {
             rival: null,
             maxWidth: 360,
           },
-          alt: "Twoja limonkowa paletka na dole stołu i pięć strzałek wychodzących z niej do góry: prosto ze środka i coraz bardziej skośnie od brzegów.",
+          alt: "Widok 3D z gry zza twojej czerwonej paletki: wychodzi z niej pięć kropkowanych strzałów. Środkowy (limonkowy) ląduje na środku połowy rywala, dwa (cyjanowe) dalej na boki, a dwa skrajne (pomarańczowe) za liniami bocznymi, oznaczone ✕. Pierścienie pokazują, gdzie ląduje każdy z nich.",
           caption:
-            "Liczy się, gdzie piłka trafi w paletkę: środek to bezpieczne odbicie, krawędzie posyłają ją szeroko.",
+            "Wyliczone fizyką gry: środek paletki to bezpieczne odbicie; im dalej od środka piłka trafi, tym szerzej leci, a sam brzeg sprawia, że mija stół.",
         },
         {
           type: "ul",
           items: [
             "**Paletka**: środek paletki to bezpieczne odbicie; krawędź posyła piłkę szeroko i może sprawić, że minie stół.",
-            "**Rotacja**: przy uderzeniu przesuń w górę (albo trzymaj ↑), żeby zagrać topspin, szybszy i dłuższy; w dół (↓), żeby podciąć, wolniej i krócej. Gdy przy uderzeniu przesuniesz paletkę w bok, piłka skręci.",
-            "**Smecz**: twoje odbicia w wymianie napełniają pasek mocy. Gdy jest pełny, dotknij SMECZ (albo naciśnij S), a następne uderzenie będzie szybkim, długim smeczem.",
+            "**Rotacja**: przy uderzeniu pchnij paletkę do przodu w piłkę, żeby zagrać topspin, szybszy, niższy i dłuższy; cofnij ją, żeby podciąć, wolniej, wyższym łukiem i krócej. Gdy przy uderzeniu przesuniesz paletkę w bok, piłka skręci.",
+            "**Smecz**: uderz mocno w wysoką piłkę, a zrobisz smecz. Twoje odbicia w wymianie napełniają też pasek mocy: gdy jest pełny, dotknij SMECZ (albo naciśnij S), a następne uderzenie będzie szybkim, długim smeczem.",
             "**Tryby**: Turniej, drabinka rywali z własnym stylem i bossem co 5. mecz; Łatwy, Średni lub Trudny przeciw Hopsowi; oraz Klasyczny, zręcznościowa gra na jeziorze, z trybem 2 graczy na jednym urządzeniu i Online.",
           ],
         },

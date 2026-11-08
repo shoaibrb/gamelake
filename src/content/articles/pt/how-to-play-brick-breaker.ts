@@ -44,9 +44,9 @@ const article: TranslatedArticle = {
             ball: [128, 250],
             maxWidth: 320,
           },
-          alt: "Um tabuleiro de quebra-blocos: uma fileira de blocos de aço no alto, fileiras de blocos coloridos embaixo com dois blocos dourados de moeda, outra fileira de aço, a bola no meio e a raquete embaixo.",
+          alt: "Um tabuleiro de quebra-blocos: blocos de aço nos cantos de cima com dois blocos de cristal, fileiras de blocos coloridos com dois blocos dourados de moeda, duas jaulas com uma tartaruga dentro, dois blocos vermelhos de TNT no meio, duas paredes escuras e inquebráveis nas pontas de uma fileira e, mais abaixo, dois blocos que se movem com setas de cada lado, além da bola e da raquete.",
           caption:
-            "Uma fase de exemplo: aço no alto, fileiras de blocos coloridos, dois blocos de moeda e a raquete esperando embaixo.",
+            "Uma fase de exemplo mais adiante: aço, cristal, blocos de moeda, jaulas, TNT, paredes e dois blocos que se movem.",
         },
       ],
     },
@@ -154,9 +154,9 @@ const article: TranslatedArticle = {
             dropScale: 2.2,
             maxWidth: 360,
           },
-          alt: "Cinco cápsulas de poder em fila, cada uma com sua cor e seu símbolo.",
+          alt: "As dez cápsulas de poder em duas fileiras, cada uma com sua cor e seu símbolo; as duas últimas da fileira de baixo são vermelho-escuras.",
           caption:
-            "Da esquerda para a direita: Raquete larga, Três bolas, Bola lenta, Raquete grudenta e Laser.",
+            "Da esquerda para a direita, fileira de cima: Raquete larga, Três bolas, Bola lenta, Raquete grudenta e Laser; fileira de baixo: Bola de fogo, Escudo, Ímã, e as duas para desviar, Encolher e Bola rápida.",
         },
         {
           type: "table",

@@ -29,9 +29,9 @@ const article: TranslatedArticle = {
             shots: [{ u: 0.75, color: "lime" }],
             maxWidth: 360,
           },
-          alt: "Yukarıdan bir masa tenisi masası. Noktalı bir çizgi alttaki açık yeşil raketin sağ kenarından çıkıyor, fileyi dik bir açıyla geçiyor, sağ kenardan sekiyor (açık yeşil nokta) ve karşı tarafa, turuncu raketin epey soluna varıyor.",
+          alt: "Oyunun 3D görünümü: raketin ortanın biraz sağında, rakibin raketi en solda. Açık yeşil noktalı bir atış raketinin sağ tarafından çıkıyor ve rakipten uzakta, karşı yarının sağ ucunda derine düşüyor; sektiği yerde bir halka var.",
           caption:
-            "Klasik'te, oyunun fiziğiyle çizildi: raketinin sağ kenarından çıkan top açığa gider, yan kenardan seker ve ortadan çok uzağa varır.",
+            "Oyunun fiziğiyle çizildi: raketinin sağ tarafından çıkan top açığa ve derine gider, solda duran rakipten uzağa.",
         },
         {
           type: "p",
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Topun yüksekliği vardır ve vurmadan önce senin tarafında seker; o yüzden topun şu anki yerini kovalama, nereye sekeceğine ve raketine nereden yükseleceğine bak. Senin tarafında iki sekme sayıyı kaybettirir, beklemek yerine erken hareket et. Topspin hızlı ve derin gelir, backspin kısa kalır.",
+          text: "Topun yüksekliği vardır ve vurmadan önce senin tarafında seker; o yüzden topun şu anki yerini kovalama, nereye sekeceğine ve raketine nereden yükseleceğine bak. Senin tarafında iki sekme sayıyı kaybettirir, beklemek yerine erken hareket et. Topu arkada beklemek zorunda da değilsin: öne çık ve topu sekmeden hemen sonra erken karşıla, rakibine daha az zaman kalsın. Topspin hızlı ve derin gelir, backspin kısa kalır.",
         },
         {
           type: "tip",
@@ -70,7 +70,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Gerçek masa tenisinde topu sıyırmak onu döndürür ve dönüş topun uçuşunu ve sekmesini değiştirir. Oyunda vururken yukarı kaydır (ya da ↑'yi basılı tut veya fareyi yukarı götür), **topspin** olur: top daha hızlı ve derin gider. Aşağı kaydır (↓), **backspin** olur: daha yavaş gider ve daha kısa düşer. Vururken raketi yana oynatmak **yan falso** verir ve top kavis çizer.",
+          text: "Gerçek masa tenisinde topu sıyırmak onu döndürür ve dönüş topun uçuşunu ve sekmesini değiştirir. Oyunda falso vuruş hareketinden gelir: vururken raketi topa doğru ileri it (yukarı kaydır, ↑'yi basılı tut ya da fareyi yukarı götür), **topspin** olur: top daha hızlı, alçak ve derin gider. Vururken geri çek (↓), **backspin** olur: daha yavaş, daha yüksek bir kavisle gider ve daha kısa düşer. Vururken raketi yana oynatmak **yan falso** verir ve top kavis çizer.",
         },
         {
           type: "diagram",
@@ -84,9 +84,9 @@ const article: TranslatedArticle = {
             ],
             maxWidth: 440,
           },
-          alt: "Noktalı bir çizgi açık yeşil raketin ortasından çıkıyor ve masayı geçerken giderek sağa kıvrılıyor; turuncu raketin sağına varıyor.",
+          alt: "Yandan görülen masa, ortada file. Soldaki raketinden üç atış çıkıyor: topspin (pembe) en alçaktan uçup en derine düşüyor, düz vuruş (camgöbeği) ortada kalıyor, backspin (açık yeşil) en yüksek kavisi çizip en kısaya, filenin hemen gerisine düşüyor.",
           caption:
-            "Yukarıdan yan falso (Klasik): ortayla yapılan ve hızla sağa kaydırılan bir vuruş düz çıkar, sonra giderek kıvrılır.",
+            "Oyunun fiziğiyle çizildi: topspin alçak geçip derine düşer; backspin daha yükseğe çıkar ve kısa kalır.",
         },
         {
           type: "ul",
@@ -149,7 +149,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Masa tenisi topuna nasıl falso verilir?",
-      "Gerçek masa tenisinde topa düz vurmak yerine raketle sıyırırsın. GameLake'teki oyunda topspin için vururken yukarı, backspin için aşağı kaydırırsın; yan falso için raketi yana oynatırsın, top kavis çizer.",
+      "Gerçek masa tenisinde topa düz vurmak yerine raketle sıyırırsın. GameLake'teki oyunda falso vuruş hareketinden gelir: topspin için raketi topa doğru ileri itersin, backspin için geri çekersin; yan falso için raketi yana oynatırsın, top kavis çizer.",
     ],
     [
       "Tur'da nasıl 3 yıldız alınır?",

@@ -44,9 +44,9 @@ const article: TranslatedArticle = {
             ball: [128, 250],
             maxWidth: 320,
           },
-          alt: "Bir Blok Kırma tahtası: üstte bir sıra çelik blok, altında iki altın blokla birlikte renkli blok sıraları, bir sıra daha çelik, ortada top ve en altta raket.",
+          alt: "Bir Blok Kırma tahtası: üst köşelerde çelik bloklar ve iki kristal blok, iki altın blokla birlikte renkli blok sıraları, içinde birer kaplumbağa olan iki kafes, ortada iki kırmızı TNT bloğu, bir sıranın iki ucunda kırılmayan iki koyu duvar ve daha aşağıda iki yanında oklar olan iki hareketli blok; bir de top ve raket.",
           caption:
-            "Örnek bir bölüm: üstte çelik, renkli blok sıraları, iki altın blok ve aşağıda bekleyen raket.",
+            "İleriki bölümlerden bir örnek: çelik, kristal, altın bloklar, kafesler, TNT, duvarlar ve iki hareketli blok.",
         },
       ],
     },
@@ -154,9 +154,9 @@ const article: TranslatedArticle = {
             dropScale: 2.2,
             maxWidth: 360,
           },
-          alt: "Yan yana beş güçlendirme kapsülü, her birinin kendi rengi ve sembolü var.",
+          alt: "İki sıra halinde on güçlendirme kapsülünün hepsi, her birinin kendi rengi ve sembolü var; alt sıradaki son ikisi koyu kırmızı.",
           caption:
-            "Soldan sağa: Geniş raket, Üç top, Yavaş top, Yapışkan raket ve Lazer.",
+            "Soldan sağa, üst sıra: Geniş raket, Üç top, Yavaş top, Yapışkan raket ve Lazer; alt sıra: Ateş topu, Kalkan, Mıknatıs ve kaçman gereken iki kapsül, Küçültme ve Hızlı top.",
         },
         {
           type: "table",

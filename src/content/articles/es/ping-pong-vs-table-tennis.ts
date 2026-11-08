@@ -132,9 +132,9 @@ const article: TranslatedArticle = {
             incoming: { x: 20, u: -0.35, meet: true },
             maxWidth: 340,
           },
-          alt: "La mesa del lago vista desde arriba, con una paleta verde lima abajo y una paleta naranja arriba; una línea de puntos sale de la paleta lima hacia la derecha y se curva de vuelta a la izquierda al cruzar la red.",
+          alt: "La vista 3D del juego: un tiro punteado rosa sale de la pala del rival, al fondo, y bota en tu lado; tu pala se ha adelantado sobre tu lado de la mesa y encuentra allí la bola, dentro de un anillo verde lima discontinuo.",
           caption:
-            "La pestaña Clásico vista desde arriba: golpea con el borde de la pala para dar ángulo y desliza para dar efecto.",
+            "Trazado con la física del juego: tu pala se mueve hacia delante y hacia atrás además de a lo ancho, así que puedes adelantarte y tomar la bola pronto, justo después del bote.",
         },
         {
           type: "p",

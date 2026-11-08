@@ -132,9 +132,9 @@ const article: TranslatedArticle = {
             incoming: { x: 20, u: -0.35, meet: true },
             maxWidth: 340,
           },
-          alt: "Il tavolo del lago visto dall'alto, con una racchetta lime in basso e una arancione in alto; una linea tratteggiata parte dalla racchetta lime verso destra e curva di nuovo a sinistra mentre supera la rete.",
+          alt: "La vista 3D del gioco: un tiro tratteggiato rosa parte dalla racchetta dell'avversario in fondo e rimbalza nella tua metà; la tua racchetta è avanzata sopra la tua metà del tavolo e incontra lì la pallina, dentro un anello lime tratteggiato.",
           caption:
-            "La scheda Classico vista dall'alto: colpisci con il bordo della racchetta per l'angolo, striscia per l'effetto.",
+            "Tracciato con la fisica del gioco: la tua racchetta si muove avanti e indietro, non solo di lato, quindi puoi avanzare e prendere la pallina presto, subito dopo il rimbalzo.",
         },
         {
           type: "p",

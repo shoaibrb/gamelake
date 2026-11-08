@@ -131,9 +131,9 @@ const article: Article = {
             incoming: { x: 20, u: -0.35, meet: true },
             maxWidth: 340,
           },
-          alt: "The lake-style table from above with a lime paddle at the bottom and an orange paddle at the top; a dotted line leaves the lime paddle towards the right and curves back left as it crosses the net.",
+          alt: "The game's 3D view: a pink dotted shot comes from the rival's paddle at the far end and bounces on your side; your paddle has stepped forward over your end of the table and meets the ball there, inside a dashed lime ring.",
           caption:
-            "The Classic tab from above: hit with the paddle's edge for angle, swipe for spin.",
+            "Traced with the game's physics: your paddle moves forward and back as well as across, so you can step in and take the ball early, just after the bounce.",
         },
         {
           type: "p",

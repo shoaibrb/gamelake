@@ -44,9 +44,9 @@ const article: TranslatedArticle = {
             ball: [128, 250],
             maxWidth: 320,
           },
-          alt: "Un plateau de casse-briques : une rangée de briques d'acier en haut, des rangées de briques de couleur en dessous avec deux briques pièce dorées, une autre rangée d'acier, la balle au milieu et la raquette en bas.",
+          alt: "Un plateau de casse-briques : des briques d'acier dans les coins du haut avec deux briques de cristal, des rangées de briques de couleur avec deux briques pièce dorées, deux cages avec une tortue dedans, deux briques TNT rouges au milieu, deux murs sombres incassables aux bouts d'une rangée et, plus bas, deux briques mobiles avec des flèches de chaque côté, plus la balle et la raquette.",
           caption:
-            "Un niveau d'exemple : de l'acier en haut, des rangées de briques de couleur, deux briques pièce et la raquette qui attend en bas.",
+            "Un niveau d'exemple plus avancé : acier, cristal, briques pièce, cages, TNT, murs et deux briques mobiles.",
         },
       ],
     },
@@ -154,9 +154,9 @@ const article: TranslatedArticle = {
             dropScale: 2.2,
             maxWidth: 360,
           },
-          alt: "Cinq capsules bonus en rang, chacune avec sa couleur et son symbole.",
+          alt: "Les dix capsules bonus sur deux rangées, chacune avec sa couleur et son symbole ; les deux dernières de la rangée du bas sont rouge foncé.",
           caption:
-            "De gauche à droite : Raquette large, Trois balles, Balle lente, Raquette collante et Laser.",
+            "De gauche à droite, rangée du haut : Raquette large, Trois balles, Balle lente, Raquette collante et Laser ; rangée du bas : Boule de feu, Bouclier, Aimant, et les deux à éviter, Rétrécir et Balle rapide.",
         },
         {
           type: "table",

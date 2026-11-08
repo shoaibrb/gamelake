@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "GameLake'te masa tenisi gerçek haliyle, raketinin arkasından 3D görülen neon bir kulüpte oynanır. Raketini sağa sola kaydırırsın (telefonda masanın altındaki şeritte); topun yüksekliği vardır, masada seker, fileye takılabilir ya da dışarı çıkabilir ve senin tarafında iki sekme sayıyı kaybettirir. 2 farkla 11'e kadar oynanır, servis her iki sayıda bir değişir.",
+          text: "GameLake'te masa tenisi gerçek haliyle, raketinin arkasından 3D görülen neon bir kulüpte oynanır. Raketini hem sağa sola hem de ileri geri hareket ettirirsin (telefonda öne çıkmak için yukarı, geri çekilmek için aşağı kaydır; bilgisayarda fare ya da ok tuşları) ve raket, sekmeden sonra topla nerede buluşursa orada vurur; yani öne çıkıp topu erken karşılayabilirsin. Topun yüksekliği vardır, masada seker, fileye takılabilir ya da dışarı çıkabilir ve senin tarafında iki sekme sayıyı kaybettirir. 2 farkla 11'e kadar oynanır, servis her iki sayıda bir değişir.",
         },
         {
           type: "diagram",
@@ -132,16 +132,16 @@ const article: TranslatedArticle = {
             rival: null,
             maxWidth: 360,
           },
-          alt: "Masanın altında açık yeşil raketin ve ondan yükselen beş ok: ortadan dümdüz yukarı, kenarlara doğru gittikçe daha fazla yana yatan oklar.",
+          alt: "Kırmızı raketinin arkasından oyunun 3D görünümü: raketten beş noktalı atış çıkıyor. Ortadaki (açık yeşil) karşı yarının ortasına düşüyor, ikisi (camgöbeği) daha açığa, en dıştaki ikisi (turuncu) ise yan çizgilerin dışına düşüyor ve ✕ ile işaretli. Halkalar her birinin düştüğü yeri gösteriyor.",
           caption:
-            "Topun raketine nerede değdiği önemlidir: ortası güvenli bir dönüştür, kenarlar topu açığa gönderir.",
+            "Oyunun fiziğiyle çizildi: raketin ortasıyla vurmak güvenli bir dönüştür; top rakete ne kadar dışarıda değerse o kadar açığa gider, en uç kenar ise masayı ıskalatır.",
         },
         {
           type: "ul",
           items: [
             "**Raket**: raketin ortası güvenli bir dönüştür; kenarı topu açığa gönderir ve masayı ıskalatabilir.",
-            "**Falso**: vururken yukarı kaydır (ya da ↑'yi basılı tut), topspin daha hızlı ve derin gider; aşağı kaydır (↓), backspin daha yavaş ve kısa gider. Vururken raketi yana oynatırsan top kavis çizer.",
-            "**Smaç**: bir rallideki dönüşlerin güç göstergesini doldurur. Dolunca SMAÇ'a dokun (ya da S'ye bas), sıradaki vuruşun hızlı ve derin bir smaç olur.",
+            "**Falso**: vururken raketi topa doğru ileri it, topspin olur: daha hızlı, alçak ve derin gider; geri çek, backspin olur: daha yavaş, daha yüksek bir kavisle ve kısa gider. Vururken raketi yana oynatırsan top kavis çizer.",
+            "**Smaç**: yüksek bir topa sert vurursan smaç olur. Bir rallideki dönüşlerin ayrıca güç göstergesini doldurur; dolunca SMAÇ'a dokun (ya da S'ye bas), sıradaki vuruşun hızlı ve derin bir smaç olur.",
             "**Modlar**: kendi tarzı olan rakiplerden oluşan ve her 5. maçta bir patronun çıktığı Tur; Hops'a karşı Kolay, Orta ya da Zor; ve göldeki arcade oyunu Klasik, aynı cihazda 2 oyuncu ve Çevrimiçi ile.",
           ],
         },

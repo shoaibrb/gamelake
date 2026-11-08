@@ -29,9 +29,9 @@ const article: TranslatedArticle = {
             shots: [{ u: 0.75, color: "lime" }],
             maxWidth: 360,
           },
-          alt: "Uma mesa de ping pong vista de cima. Uma linha pontilhada sai da borda direita da raquete verde-limão, embaixo, cruza a rede bem inclinada, rebate na lateral direita (ponto verde-limão) e chega do outro lado, bem à esquerda da raquete laranja.",
+          alt: "A visão 3D do jogo: sua raquete um pouco à direita do centro e a do adversário bem à esquerda. Um tiro pontilhado verde-limão sai da parte direita da sua raquete e cai fundo no canto direito do lado adversário, longe dele, com um anel onde quica.",
           caption:
-            "No Clássico, traçado com a física do jogo: uma bola que sai da borda direita da raquete vai aberta, bate na lateral e chega bem longe do meio.",
+            "Traçado com a física do jogo: uma bola que sai da parte direita da raquete vai aberta e funda, longe de um adversário que está à esquerda.",
         },
         {
           type: "p",
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "A bola tem altura e quica do seu lado antes de você bater, então não corra atrás de onde ela está agora: veja onde ela vai quicar e por onde vai subir até a sua raquete. Dois quiques do seu lado perdem o ponto, então se mexa cedo em vez de esperar. O topspin chega rápido e fundo; o backspin para curto.",
+          text: "A bola tem altura e quica do seu lado antes de você bater, então não corra atrás de onde ela está agora: veja onde ela vai quicar e por onde vai subir até a sua raquete. Dois quiques do seu lado perdem o ponto, então se mexa cedo em vez de esperar. Você também não precisa esperar lá no fundo: avance e pegue a bola cedo, logo depois do quique, para dar menos tempo ao adversário. O topspin chega rápido e fundo; o backspin para curto.",
         },
         {
           type: "tip",
@@ -70,7 +70,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "No tênis de mesa de verdade, raspar a bola faz ela girar, e o giro muda como ela voa e quica. No jogo, deslize para cima ao bater (ou segure ↑, ou suba o mouse) para **topspin**: a bola vai mais rápida e funda. Deslize para baixo (↓) para **backspin**: mais lenta e cai mais curta. Mexer a raquete de lado ao bater dá **efeito lateral**, que faz a bola fazer curva.",
+          text: "No tênis de mesa de verdade, raspar a bola faz ela girar, e o giro muda como ela voa e quica. No jogo, o efeito vem do movimento: empurre a raquete para a frente contra a bola ao bater (deslize para cima, segure ↑ ou suba o mouse) para **topspin**: a bola vai mais rápida, baixa e funda. Puxe para trás ao bater (↓) para **backspin**: mais lenta, com arco mais alto, e cai mais curta. Mexer a raquete de lado ao bater dá **efeito lateral**, que faz a bola fazer curva.",
         },
         {
           type: "diagram",
@@ -84,9 +84,9 @@ const article: TranslatedArticle = {
             ],
             maxWidth: 440,
           },
-          alt: "Uma linha pontilhada sai do meio da raquete verde-limão e vai se curvando para a direita enquanto atravessa a mesa, chegando à direita da raquete laranja.",
+          alt: "A mesa vista de lado, com a rede no meio. Três tiros saem da sua raquete, à esquerda: o topspin (rosa) voa mais baixo e cai mais fundo, o chapado (ciano) fica no meio e o backspin (verde-limão) faz o arco mais alto e cai mais curto, logo depois da rede.",
           caption:
-            "Efeito lateral visto de cima (Clássico): uma batida com o meio e uma deslizada rápida para a direita sai reta e vai entortando.",
+            "Traçado com a física do jogo: o topspin passa baixo e cai fundo; o backspin sobe mais e para curto.",
         },
         {
           type: "ul",
@@ -149,7 +149,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Como dar efeito na bola de ping pong?",
-      "No tênis de mesa de verdade você raspa a bola com a raquete em vez de bater chapado. No jogo do GameLake você desliza para cima ao bater para topspin, para baixo para backspin, e mexe a raquete de lado para o efeito lateral, que faz a bola fazer curva.",
+      "No tênis de mesa de verdade você raspa a bola com a raquete em vez de bater chapado. No jogo do GameLake o efeito vem do movimento: você empurra a raquete para a frente contra a bola para topspin, puxa para trás para backspin e mexe a raquete de lado para o efeito lateral, que faz a bola fazer curva.",
     ],
     [
       "Como ganhar 3 estrelas na Turnê?",

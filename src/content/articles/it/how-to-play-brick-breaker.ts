@@ -44,9 +44,9 @@ const article: TranslatedArticle = {
             ball: [128, 250],
             maxWidth: 320,
           },
-          alt: "Un campo di Rompi mattoni: una fila di mattoni d’acciaio in alto, file di mattoni colorati sotto con due mattoni moneta dorati, un’altra fila d’acciaio, la palla al centro e la racchetta in basso.",
+          alt: "Un campo di Rompi mattoni: mattoni d’acciaio negli angoli in alto con due mattoni di cristallo, file di mattoni colorati con due mattoni moneta dorati, due gabbie con dentro una tartaruga, due mattoni rossi di TNT al centro, due muri scuri e indistruttibili alle estremità di una fila e, più in basso, due mattoni mobili con frecce ai lati, più la palla e la racchetta.",
           caption:
-            "Un livello di esempio: acciaio in alto, file di mattoni colorati, due mattoni moneta e la racchetta che aspetta in basso.",
+            "Un livello di esempio più avanti: acciaio, cristallo, mattoni moneta, gabbie, TNT, muri e due mattoni mobili.",
         },
       ],
     },
@@ -154,9 +154,9 @@ const article: TranslatedArticle = {
             dropScale: 2.2,
             maxWidth: 360,
           },
-          alt: "Cinque capsule potenziamento in fila, ognuna con il suo colore e il suo simbolo.",
+          alt: "Tutte e dieci le capsule potenziamento su due file, ognuna con il suo colore e il suo simbolo; le ultime due della fila in basso sono rosso scuro.",
           caption:
-            "Da sinistra a destra: Racchetta larga, Tre palle, Palla lenta, Racchetta appiccicosa e Laser.",
+            "Da sinistra a destra, fila in alto: Racchetta larga, Tre palle, Palla lenta, Racchetta appiccicosa e Laser; fila in basso: Palla di fuoco, Scudo, Calamita, e le due da schivare, Rimpicciolisci e Palla veloce.",
         },
         {
           type: "table",

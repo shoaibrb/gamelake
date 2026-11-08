@@ -121,7 +121,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "On GameLake, ping pong is played the real way, in a neon club seen in 3D from behind your paddle. You slide your paddle left and right (on a phone, in the strip under the table); the ball has height, bounces on the table, can clip the net or go out, and two bounces on your side lose the point. First to 11, win by 2, with serves switching every two points.",
+          text: "On GameLake, ping pong is played the real way, in a neon club seen in 3D from behind your paddle. You move your paddle across and forward or back (on a phone, slide up the screen to step forward and down to step back; on a computer, use the mouse or arrow keys), and it hits the ball wherever it meets it after the bounce, so you can step in to take the ball early. The ball has height, bounces on the table, can clip the net or go out, and two bounces on your side lose the point. First to 11, win by 2, with serves switching every two points.",
         },
         {
           type: "diagram",
@@ -131,16 +131,16 @@ const article: Article = {
             rival: null,
             maxWidth: 360,
           },
-          alt: "Your lime paddle at the bottom of the table with five arrows rising from it: straight up from the middle and leaning further out from each edge.",
+          alt: "The game's 3D view from behind your red paddle: five dotted shots leave it. The middle one (lime) lands in the middle of the far half, two (cyan) land further out, and the two outermost (orange) land beyond the sidelines, marked with ✕. Rings mark where each lands.",
           caption:
-            "Where the ball meets your paddle matters: the middle is a safe return, the edges send it wide.",
+            "Traced with the game's physics: the middle of your paddle is a safe return; the further out the ball meets it, the wider it goes, and the very edge misses the table.",
         },
         {
           type: "ul",
           items: [
             "**Paddle**: the middle of the paddle is a safe return; the edge sends the ball wide, and can miss the table.",
-            "**Spin**: swipe up as you hit (or hold ↑) for topspin, faster and deeper; swipe down (↓) for backspin, slower and shorter. Moving the paddle sideways as you hit curves the ball.",
-            "**Smash**: your returns in a rally fill a power meter. When it's full, tap SMASH (or press S) and your next hit is a fast, deep smash.",
+            "**Spin**: push your paddle forward into the ball as you hit for topspin, faster, lower and deeper; pull back for backspin, slower, with a higher arc, and shorter. Moving the paddle sideways as you hit curves the ball.",
+            "**Smash**: swing hard into a high ball and you smash it. Your returns in a rally also fill a power meter: when it's full, tap SMASH (or press S) and your next hit is a fast, deep smash.",
             "**Modes**: the Tour, a ladder of rivals with their own styles and a boss every 5th match; Easy, Medium or Hard against Hops; and Classic, the arcade game on the lake, with 2 players on one device and Online.",
           ],
         },

@@ -132,9 +132,9 @@ const article: TranslatedArticle = {
             incoming: { x: 20, u: -0.35, meet: true },
             maxWidth: 340,
           },
-          alt: "A mesa do lago vista de cima, com uma raquete verde-limão embaixo e uma laranja em cima; uma linha pontilhada sai da raquete verde-limão para a direita e se curva de volta para a esquerda ao cruzar a rede.",
+          alt: "A visão 3D do jogo: um tiro pontilhado rosa sai da raquete do adversário, no fundo, e quica do seu lado; sua raquete avançou sobre o seu lado da mesa e encontra a bola ali, dentro de um anel tracejado verde-limão.",
           caption:
-            "A aba Clássico vista de cima: bata com a borda da raquete para dar ângulo e deslize para dar efeito.",
+            "Traçado com a física do jogo: sua raquete vai para a frente e para trás, além dos lados, então você pode avançar e pegar a bola cedo, logo depois do quique.",
         },
         {
           type: "p",

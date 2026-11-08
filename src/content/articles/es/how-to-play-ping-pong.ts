@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "En GameLake el ping pong se juega como de verdad, en un club de neón visto en 3D desde detrás de tu pala. Mueves la pala a izquierda y derecha (en el móvil, en la franja bajo la mesa); la bola tiene altura, bota en la mesa, puede tocar la red o irse fuera, y dos botes en tu lado pierden el punto. A 11 puntos, ganando por 2, con el saque cambiando cada dos puntos.",
+          text: "En GameLake el ping pong se juega como de verdad, en un club de neón visto en 3D desde detrás de tu pala. Mueves la pala a lo ancho y también hacia delante o hacia atrás (en el móvil, desliza hacia arriba para avanzar y hacia abajo para retroceder; en el ordenador, el ratón o las flechas), y golpea la bola allí donde la encuentra tras el bote, así que puedes adelantarte y tomarla pronto. La bola tiene altura, bota en la mesa, puede tocar la red o irse fuera, y dos botes en tu lado pierden el punto. A 11 puntos, ganando por 2, con el saque cambiando cada dos puntos.",
         },
         {
           type: "diagram",
@@ -132,16 +132,16 @@ const article: TranslatedArticle = {
             rival: null,
             maxWidth: 360,
           },
-          alt: "Tu paleta verde lima abajo en la mesa, con cinco flechas que salen de ella: recta hacia arriba desde el centro y cada vez más inclinadas hacia fuera desde cada borde.",
+          alt: "La vista 3D del juego desde detrás de tu pala roja: de ella salen cinco tiros punteados. El del centro (verde lima) cae en mitad del campo rival, dos (cian) caen más abiertos y los dos de los extremos (naranja) caen fuera de las bandas, marcados con ✕. Unos anillos marcan dónde cae cada uno.",
           caption:
-            "Importa dónde toca la bola en tu pala: el centro es una devolución segura, los bordes la mandan abierta.",
+            "Trazado con la física del juego: con el centro de la pala la devolución es segura; cuanto más hacia fuera toca la bola, más abierta sale, y el borde extremo la saca de la mesa.",
         },
         {
           type: "ul",
           items: [
             "**Pala**: el centro de la pala es una devolución segura; el borde manda la bola abierta y puede sacarla de la mesa.",
-            "**Efecto**: desliza hacia arriba al golpear (o mantén ↑) para liftado, más rápido y profundo; hacia abajo (↓) para cortado, más lento y corto. Si mueves la pala de lado al golpear, la bola se curva.",
-            "**Remate**: tus devoluciones en un peloteo llenan un medidor de potencia. Cuando está lleno, toca REMATE (o pulsa S) y tu siguiente golpe es un remate rápido y profundo.",
+            "**Efecto**: empuja la pala hacia delante contra la bola al golpear para liftado, más rápido, bajo y profundo; tira hacia atrás para cortado, más lento, con más parábola y corto. Si mueves la pala de lado al golpear, la bola se curva.",
+            "**Remate**: golpea fuerte una bola alta y la rematas. Además, tus devoluciones en un peloteo llenan un medidor de potencia: cuando está lleno, toca REMATE (o pulsa S) y tu siguiente golpe es un remate rápido y profundo.",
             "**Modos**: la Gira, una escalera de rivales con su propio estilo y un jefe cada 5 partidos; Fácil, Medio o Difícil contra Hops; y Clásico, el juego arcade del lago, con 2 jugadores en el mismo dispositivo y En línea.",
           ],
         },

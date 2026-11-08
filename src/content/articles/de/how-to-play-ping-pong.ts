@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Auf GameLake wird Ping Pong richtig gespielt, in einem Neon-Club, in 3D von hinter deinem Schläger gesehen. Du schiebst den Schläger nach links und rechts (am Handy im Streifen unter dem Tisch); der Ball hat Höhe, springt auf dem Tisch auf, kann das Netz streifen oder ins Aus gehen, und zweimal Aufspringen auf deiner Seite kostet den Punkt. Bis 11, mit 2 Punkten Vorsprung, der Aufschlag wechselt alle zwei Punkte.",
+          text: "Auf GameLake wird Ping Pong richtig gespielt, in einem Neon-Club, in 3D von hinter deinem Schläger gesehen. Du bewegst den Schläger quer und auch vor und zurück (am Handy nach oben wischen, um vorzugehen, nach unten, um zurückzugehen; am Computer mit der Maus oder den Pfeiltasten), und er trifft den Ball dort, wo er ihn nach dem Aufspringen erwischt. So kannst du vorgehen und den Ball früh nehmen. Der Ball hat Höhe, springt auf dem Tisch auf, kann das Netz streifen oder ins Aus gehen, und zweimal Aufspringen auf deiner Seite kostet den Punkt. Bis 11, mit 2 Punkten Vorsprung, der Aufschlag wechselt alle zwei Punkte.",
         },
         {
           type: "diagram",
@@ -132,16 +132,16 @@ const article: TranslatedArticle = {
             rival: null,
             maxWidth: 360,
           },
-          alt: "Dein limettengrüner Schläger unten am Tisch mit fünf Pfeilen, die von ihm aufsteigen: gerade nach oben aus der Mitte und zu jedem Rand hin immer schräger.",
+          alt: "Die 3D-Ansicht des Spiels von hinter deinem roten Schläger: Fünf gepunktete Schläge verlassen ihn. Der mittlere (limettengrün) landet in der Mitte der gegnerischen Hälfte, zwei (cyan) landen weiter außen, und die zwei äußersten (orange) landen hinter den Seitenlinien, mit ✕ markiert. Ringe zeigen, wo jeder landet.",
           caption:
-            "Wo der Ball deinen Schläger trifft, zählt: Die Mitte ist ein sicherer Rückschlag, die Ränder spielen ihn weit raus.",
+            "Mit der Physik des Spiels nachgezeichnet: Die Schlägermitte ist ein sicherer Rückschlag; je weiter außen der Ball trifft, desto weiter geht er raus, und der äußerste Rand verfehlt den Tisch.",
         },
         {
           type: "ul",
           items: [
             "**Schläger**: Die Mitte des Schlägers ist ein sicherer Rückschlag; der Rand spielt den Ball weit raus und kann den Tisch verfehlen.",
-            "**Spin**: Wisch beim Schlag nach oben (oder halt ↑) für Topspin, schneller und länger; nach unten (↓) für Unterschnitt, langsamer und kürzer. Bewegst du den Schläger beim Schlag seitlich, fliegt der Ball eine Kurve.",
-            "**Schmetterball**: Deine Rückschläge in einem Ballwechsel füllen eine Power-Anzeige. Ist sie voll, tipp auf SCHMETTERN (oder drück S), und dein nächster Schlag wird ein schneller, langer Schmetterball.",
+            "**Spin**: Schieb den Schläger beim Schlag nach vorn in den Ball für Topspin, schneller, flacher und länger; zieh ihn zurück für Unterschnitt, langsamer, mit höherem Bogen und kürzer. Bewegst du den Schläger beim Schlag seitlich, fliegt der Ball eine Kurve.",
+            "**Schmetterball**: Schlag kräftig in einen hohen Ball, und du schmetterst ihn. Deine Rückschläge in einem Ballwechsel füllen außerdem eine Power-Anzeige: Ist sie voll, tipp auf SCHMETTERN (oder drück S), und dein nächster Schlag wird ein schneller, langer Schmetterball.",
             "**Modi**: die Tour, eine Leiter von Gegnern mit eigenem Stil und einem Boss in jedem 5. Match; Leicht, Mittel oder Schwer gegen Hops; und Klassisch, das Arcade-Spiel auf dem See, mit 2 Spielern an einem Gerät und Online.",
           ],
         },

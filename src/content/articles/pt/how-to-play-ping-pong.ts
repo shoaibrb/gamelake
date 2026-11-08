@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "No GameLake o ping pong é jogado de verdade, num clube neon visto em 3D de trás da sua raquete. Você desliza a raquete para a esquerda e a direita (no celular, na faixa embaixo da mesa); a bola tem altura, quica na mesa, pode bater na rede ou sair, e dois quiques do seu lado perdem o ponto. Até 11, vencendo por 2, com o saque trocando a cada dois pontos.",
+          text: "No GameLake o ping pong é jogado de verdade, num clube neon visto em 3D de trás da sua raquete. Você move a raquete para os lados e também para a frente e para trás (no celular, deslize para cima para avançar e para baixo para recuar; no computador, o mouse ou as setas), e ela bate na bola onde a encontrar depois do quique, então dá para avançar e pegar a bola cedo. A bola tem altura, quica na mesa, pode bater na rede ou sair, e dois quiques do seu lado perdem o ponto. Até 11, vencendo por 2, com o saque trocando a cada dois pontos.",
         },
         {
           type: "diagram",
@@ -132,16 +132,16 @@ const article: TranslatedArticle = {
             rival: null,
             maxWidth: 360,
           },
-          alt: "A sua raquete verde-limão embaixo da mesa, com cinco setas saindo dela: uma reta para cima a partir do meio e as outras cada vez mais inclinadas a partir de cada borda.",
+          alt: "A visão 3D do jogo, de trás da sua raquete vermelha: cinco tiros pontilhados saem dela. O do meio (verde-limão) cai no meio do lado adversário, dois (ciano) caem mais abertos e os dois das pontas (laranja) caem fora das laterais, marcados com ✕. Anéis marcam onde cada um cai.",
           caption:
-            "Faz diferença onde a bola pega na raquete: o meio é uma devolução segura, as bordas mandam a bola aberta.",
+            "Traçado com a física do jogo: com o meio da raquete a devolução é segura; quanto mais para fora a bola pega, mais aberta ela sai, e a pontinha da borda tira a bola da mesa.",
         },
         {
           type: "ul",
           items: [
             "**Raquete**: o meio da raquete é uma devolução segura; a borda manda a bola aberta e pode tirá-la da mesa.",
-            "**Efeito**: deslize para cima ao bater (ou segure ↑) para topspin, mais rápido e fundo; para baixo (↓) para backspin, mais lento e curto. Mexer a raquete de lado ao bater faz a bola fazer curva.",
-            "**Cortada**: suas devoluções num rali enchem um medidor de força. Quando está cheio, toque em CORTADA (ou aperte S) e a próxima batida é uma cortada rápida e funda.",
+            "**Efeito**: empurre a raquete para a frente contra a bola ao bater para topspin, mais rápido, baixo e fundo; puxe para trás para backspin, mais lento, com arco mais alto e curto. Mexer a raquete de lado ao bater faz a bola fazer curva.",
+            "**Cortada**: bata forte numa bola alta e você dá a cortada. Suas devoluções num rali também enchem um medidor de força: quando está cheio, toque em CORTADA (ou aperte S) e a próxima batida é uma cortada rápida e funda.",
             "**Modos**: a Turnê, uma escada de rivais com estilos próprios e um chefe a cada 5 partidas; Fácil, Médio ou Difícil contra o Hops; e Clássico, o jogo arcade da lagoa, com 2 jogadores no mesmo aparelho e Online.",
           ],
         },

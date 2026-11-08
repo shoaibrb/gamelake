@@ -44,9 +44,9 @@ const article: TranslatedArticle = {
             ball: [128, 250],
             maxWidth: 320,
           },
-          alt: "Un tablero de Brick Breaker: una fila de ladrillos de acero arriba, filas de ladrillos de color debajo con dos ladrillos dorados de moneda, otra fila de acero, la bola en medio y la pala abajo.",
+          alt: "Un tablero de Brick Breaker: ladrillos de acero en las esquinas de arriba con dos ladrillos de cristal, filas de ladrillos de color con dos ladrillos dorados de moneda, dos jaulas con una tortuga dentro, dos ladrillos rojos de TNT en el centro, dos muros oscuros irrompibles en los extremos de una fila y, más abajo, dos ladrillos móviles con flechas a cada lado, además de la bola y la pala.",
           caption:
-            "Un nivel de ejemplo: acero arriba, filas de ladrillos de color, dos ladrillos de moneda y la pala esperando abajo.",
+            "Un nivel de ejemplo más avanzado: acero, cristal, ladrillos de moneda, jaulas, TNT, muros y dos ladrillos móviles.",
         },
       ],
     },
@@ -154,9 +154,9 @@ const article: TranslatedArticle = {
             dropScale: 2.2,
             maxWidth: 360,
           },
-          alt: "Cinco cápsulas de potenciador en fila, cada una con su color y su símbolo.",
+          alt: "Las diez cápsulas de potenciador en dos filas, cada una con su color y su símbolo; las dos últimas de la fila de abajo son de color rojo oscuro.",
           caption:
-            "De izquierda a derecha: Pala ancha, Tres bolas, Bola lenta, Pala pegajosa y Láser.",
+            "De izquierda a derecha, fila de arriba: Pala ancha, Tres bolas, Bola lenta, Pala pegajosa y Láser; fila de abajo: Bola de fuego, Escudo, Imán, y las dos que hay que esquivar, Encoger y Bola rápida.",
         },
         {
           type: "table",

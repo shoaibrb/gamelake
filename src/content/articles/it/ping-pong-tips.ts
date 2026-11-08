@@ -29,9 +29,9 @@ const article: TranslatedArticle = {
             shots: [{ u: 0.75, color: "lime" }],
             maxWidth: 360,
           },
-          alt: "Un tavolo da ping pong visto dall'alto. Una linea tratteggiata parte dal bordo destro della racchetta lime in basso, supera la rete in diagonale, rimbalza sulla sponda destra (punto lime) e arriva dall'altra parte, ben a sinistra della racchetta arancione.",
+          alt: "La vista 3D del gioco: la tua racchetta un po' a destra del centro, quella dell'avversario tutta a sinistra. Un tiro tratteggiato lime parte dalla parte destra della tua racchetta e cade profondo all'estrema destra del campo avversario, lontano dall'avversario, con un anello dove rimbalza.",
           caption:
-            "In Classico, tracciato con la fisica del gioco: una pallina che parte dal bordo destro della tua racchetta va larga, rimbalza sulla sponda e arriva lontanissima dal centro.",
+            "Tracciato con la fisica del gioco: una pallina che parte dalla parte destra della tua racchetta va larga e profonda, lontano da un avversario che sta a sinistra.",
         },
         {
           type: "p",
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "La pallina ha altezza e rimbalza nella tua metà prima che tu la colpisca, quindi non inseguirla dov'è adesso: guarda dove rimbalzerà e da dove salirà verso la tua racchetta. Due rimbalzi nella tua metà ti fanno perdere il punto, quindi muoviti presto invece di aspettare. Il topspin arriva veloce e profondo, il backspin si ferma corto.",
+          text: "La pallina ha altezza e rimbalza nella tua metà prima che tu la colpisca, quindi non inseguirla dov'è adesso: guarda dove rimbalzerà e da dove salirà verso la tua racchetta. Due rimbalzi nella tua metà ti fanno perdere il punto, quindi muoviti presto invece di aspettare. Non devi nemmeno aspettarla in fondo: avanza e prendi la pallina presto, subito dopo il rimbalzo, così l'avversario ha meno tempo. Il topspin arriva veloce e profondo, il backspin si ferma corto.",
         },
         {
           type: "tip",
@@ -70,7 +70,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Nel vero tennis da tavolo, spazzolare la pallina la fa girare, e la rotazione cambia come vola e come rimbalza. Nel gioco, scorri verso l'alto mentre colpisci (o tieni ↑, o alza il mouse) per il **topspin**: la pallina va più veloce e profonda. Scorri verso il basso (↓) per il **backspin**: più lenta, cade più corta. Se muovi la racchetta di lato mentre colpisci, dai **effetto laterale** e la pallina curva.",
+          text: "Nel vero tennis da tavolo, spazzolare la pallina la fa girare, e la rotazione cambia come vola e come rimbalza. Nel gioco l'effetto nasce dal movimento: spingi la racchetta in avanti contro la pallina mentre colpisci (scorri verso l'alto, tieni ↑ o alza il mouse) per il **topspin**: la pallina va più veloce, bassa e profonda. Tira indietro mentre colpisci (↓) per il **backspin**: più lenta, con un arco più alto, cade più corta. Se muovi la racchetta di lato mentre colpisci, dai **effetto laterale** e la pallina curva.",
         },
         {
           type: "diagram",
@@ -84,9 +84,9 @@ const article: TranslatedArticle = {
             ],
             maxWidth: 440,
           },
-          alt: "Una linea tratteggiata parte dal centro della racchetta lime e si piega con regolarità verso destra mentre attraversa il tavolo, arrivando a destra della racchetta arancione.",
+          alt: "Il tavolo visto di lato, con la rete al centro. Tre tiri partono dalla tua racchetta a sinistra: il topspin (rosa) vola più basso e cade più profondo, il piatto (ciano) sta in mezzo e il backspin (lime) fa l'arco più alto e cade più corto, appena oltre la rete.",
           caption:
-            "L'effetto laterale visto dall'alto (Classico): un colpo col centro e una strisciata veloce a destra parte dritto e poi si piega.",
+            "Tracciato con la fisica del gioco: il topspin passa basso e cade profondo; il backspin sale di più e si ferma corto.",
         },
         {
           type: "ul",
@@ -149,7 +149,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Come si dà effetto alla pallina da ping pong?",
-      "Nel vero tennis da tavolo spazzoli la pallina con la racchetta invece di colpirla piatta. Nel gioco di GameLake scorri verso l'alto mentre colpisci per il topspin, verso il basso per il backspin, e muovi la racchetta di lato per l'effetto laterale, che fa curvare la pallina.",
+      "Nel vero tennis da tavolo spazzoli la pallina con la racchetta invece di colpirla piatta. Nel gioco di GameLake l'effetto nasce dal movimento: spingi in avanti contro la pallina per il topspin, tira indietro per il backspin e muovi la racchetta di lato per l'effetto laterale, che fa curvare la pallina.",
     ],
     [
       "Come si prendono 3 stelle nel Tour?",

@@ -44,9 +44,9 @@ const article: TranslatedArticle = {
             ball: [128, 250],
             maxWidth: 320,
           },
-          alt: "Ein Brick-Breaker-Feld: oben eine Reihe Stahlsteine, darunter Reihen mit Farbsteinen und zwei goldenen Münzsteinen, noch eine Reihe Stahl, der Ball in der Mitte und der Schläger unten.",
+          alt: "Ein Brick-Breaker-Feld: Stahlsteine in den oberen Ecken mit zwei Kristallsteinen, Reihen mit Farbsteinen und zwei goldenen Münzsteinen, zwei Käfige mit je einer Schildkröte, zwei rote TNT-Steine in der Mitte, zwei dunkle, unzerstörbare Mauern an den Enden einer Reihe und weiter unten zwei wandernde Steine mit Pfeilen auf beiden Seiten, dazu Ball und Schläger.",
           caption:
-            "Ein Beispiellevel: oben Stahl, Reihen mit Farbsteinen, zwei Münzsteine und unten der wartende Schläger.",
+            "Ein Beispiellevel von später: Stahl, Kristall, Münzsteine, Käfige, TNT, Mauern und zwei wandernde Steine.",
         },
       ],
     },
@@ -154,9 +154,9 @@ const article: TranslatedArticle = {
             dropScale: 2.2,
             maxWidth: 360,
           },
-          alt: "Fünf Extra-Kapseln in einer Reihe, jede mit eigener Farbe und eigenem Symbol.",
+          alt: "Alle zehn Extra-Kapseln in zwei Reihen, jede mit eigener Farbe und eigenem Symbol; die letzten beiden in der unteren Reihe sind dunkelrot.",
           caption:
-            "Von links nach rechts: Breiter Schläger, Drei Bälle, Langsamer Ball, Klebeschläger und Laser.",
+            "Von links nach rechts, obere Reihe: Breiter Schläger, Drei Bälle, Langsamer Ball, Klebeschläger und Laser; untere Reihe: Feuerball, Schild, Magnet und die zwei, denen du ausweichen solltest, Schrumpfen und Schneller Ball.",
         },
         {
           type: "table",

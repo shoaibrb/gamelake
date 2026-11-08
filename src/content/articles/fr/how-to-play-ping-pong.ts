@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Sur GameLake, le ping-pong se joue pour de vrai, dans un club néon vu en 3D depuis derrière votre raquette. Vous faites glisser la raquette à gauche et à droite (sur téléphone, dans la bande sous la table) ; la balle a de la hauteur, rebondit sur la table, peut toucher le filet ou sortir, et deux rebonds de votre côté font perdre le point. En 11 points, avec 2 points d'écart, le service changeant tous les deux points.",
+          text: "Sur GameLake, le ping-pong se joue pour de vrai, dans un club néon vu en 3D depuis derrière votre raquette. Vous déplacez la raquette en largeur, mais aussi vers l'avant et vers l'arrière (sur téléphone, glissez vers le haut pour avancer et vers le bas pour reculer ; sur ordinateur, la souris ou les flèches), et elle frappe la balle là où elle la rencontre après le rebond : vous pouvez donc avancer pour la prendre tôt. La balle a de la hauteur, rebondit sur la table, peut toucher le filet ou sortir, et deux rebonds de votre côté font perdre le point. En 11 points, avec 2 points d'écart, le service changeant tous les deux points.",
         },
         {
           type: "diagram",
@@ -132,16 +132,16 @@ const article: TranslatedArticle = {
             rival: null,
             maxWidth: 360,
           },
-          alt: "Votre raquette vert citron en bas de la table, avec cinq flèches qui en partent : tout droit depuis le milieu, de plus en plus penchées vers chaque bord.",
+          alt: "La vue 3D du jeu depuis derrière votre raquette rouge : cinq tirs en pointillés en partent. Celui du milieu (vert citron) tombe au milieu du camp adverse, deux (cyan) tombent plus près des côtés et les deux plus extérieurs (orange) tombent au-delà des lignes de côté, marqués d'un ✕. Des anneaux marquent l'endroit où chacun tombe.",
           caption:
-            "L'endroit où la balle touche la raquette compte : le centre donne un renvoi sûr, les bords l'envoient large.",
+            "Tracé avec la physique du jeu : le centre de la raquette donne un renvoi sûr ; plus la balle la touche loin du centre, plus elle part large, et l'extrême bord lui fait rater la table.",
         },
         {
           type: "ul",
           items: [
             "**Raquette** : le centre de la raquette donne un renvoi sûr ; le bord envoie la balle large et peut lui faire rater la table.",
-            "**Effet** : glissez vers le haut en frappant (ou maintenez ↑) pour un lift, plus rapide et plus long ; vers le bas (↓) pour un coupé, plus lent et plus court. Bouger la raquette sur le côté en frappant fait tourner la balle.",
-            "**Smash** : vos renvois dans un échange remplissent une jauge de puissance. Quand elle est pleine, touchez SMASH (ou appuyez sur S) et votre prochaine frappe est un smash rapide et long.",
+            "**Effet** : poussez la raquette vers l'avant dans la balle en frappant pour un lift, plus rapide, plus bas et plus long ; tirez-la vers l'arrière pour un coupé, plus lent, plus haut et plus court. Bouger la raquette sur le côté en frappant fait tourner la balle.",
+            "**Smash** : frappez fort dans une balle haute et vous la smashez. Vos renvois dans un échange remplissent aussi une jauge de puissance : quand elle est pleine, touchez SMASH (ou appuyez sur S) et votre prochaine frappe est un smash rapide et long.",
             "**Modes** : la Tournée, une échelle d'adversaires au style bien à eux avec un boss tous les 5 matchs ; Facile, Moyen ou Difficile contre Hops ; et Classique, le jeu d'arcade sur le lac, avec 2 joueurs sur le même appareil et En ligne.",
           ],
         },
