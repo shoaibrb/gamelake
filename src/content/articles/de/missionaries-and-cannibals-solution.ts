@@ -26,7 +26,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Die Bilder unten zeigen dasselbe Rätsel in seiner freundlicheren Form, so wie du es bei der [Flussüberquerung](/de/spiele/flussueberquerung/) spielst: **Hühner sind die Missionare und Füchse die Kannibalen**. Die Füchse dürfen an einem Ufer mit Hühnern nie in der Überzahl sein.",
+          text: "Die Bilder unten zeigen dasselbe Rätsel in seiner freundlicheren Form, so wie du es in [Fluss überqueren](/de/spiele/fluss-ueberqueren/) spielst: **Hühner sind die Missionare und Füchse die Kannibalen**. Die Füchse dürfen an einem Ufer mit Hühnern nie in der Überzahl sein.",
         },
       ],
     },
@@ -99,7 +99,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "11 ist die **kleinstmögliche** Zahl an Überfahrten. Es gibt vier verschiedene Lösungen mit 11 Überfahrten (zwei davon beginnen damit, dass ein Missionar und ein Kannibale gemeinsam fahren), aber keine ist kürzer. Bei der Flussüberquerung zählen deine Sterne die Überfahrten im Vergleich zu diesem Par.",
+          text: "11 ist die **kleinstmögliche** Zahl an Überfahrten. Es gibt vier verschiedene Lösungen mit 11 Überfahrten (zwei davon beginnen damit, dass ein Missionar und ein Kannibale gemeinsam fahren), aber keine ist kürzer. Bei Fluss überqueren zählen deine Sterne die Überfahrten im Vergleich zu diesem Par.",
         },
       ],
     },
@@ -180,7 +180,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Die [Flussüberquerung](/de/spiele/flussueberquerung/) hat sieben Level, vom Bauern mit dem Fuchs bis zu sechs Paaren, einen Tagesfluss, der für alle gleich ist, und einen **Zeig's-mir**-Knopf, der dir die nächste Überfahrt zeigt, wenn du nicht weiterkommst. Drei Sterne gibt es, wenn du die oben genannte kleinste Zahl an Überfahrten erreichst.",
+          text: "[Fluss überqueren](/de/spiele/fluss-ueberqueren/) hat sieben Level, vom Bauern mit dem Fuchs bis zu sechs Paaren, einen Tagesfluss, der für alle gleich ist, und einen **Zeig's-mir**-Knopf, der dir die nächste Überfahrt zeigt, wenn du nicht weiterkommst. Drei Sterne gibt es, wenn du die oben genannte kleinste Zahl an Überfahrten erreichst.",
         },
       ],
     },
@@ -212,7 +212,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Kann ich es kostenlos online spielen?",
-      "Ja. Die Flussüberquerung auf GameLake ist kostenlos im Browser spielbar, mit sieben Leveln, einem Tagesfluss und einem Zeig's-mir-Knopf. Ohne Download und ohne Konto.",
+      "Ja. Fluss überqueren auf GameLake ist kostenlos im Browser spielbar, mit sieben Leveln, einem Tagesfluss und einem Zeig's-mir-Knopf. Ohne Download und ohne Konto.",
     ],
   ],
   related: ["how-to-play-water-sort-puzzle", "how-to-solve-nonograms", "how-to-win-minesweeper"],

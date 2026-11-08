@@ -497,7 +497,7 @@ const de: GuideSet = {
     },
     rivercrossing: {
       intro:
-        "Spiel Flussüberquerung kostenlos online: Rudere Füchse und Hühner in einem kleinen Boot über den Fluss, ohne dass jemand gefressen wird. Ein ruhiges Logikrätsel mit sieben Leveln, vom Bauern mit dem Fuchs bis zu sechs Paaren, mit Sternen für möglichst wenige Überfahrten, einem Tagesfluss und einem Zeig's-mir-Knopf, der die nächste Überfahrt zeigt. Ohne Download, fürs Handy gemacht.",
+        "Spiel Fluss überqueren kostenlos online: Rudere Füchse und Hühner in einem kleinen Boot über den Fluss, ohne dass jemand gefressen wird. Ein ruhiges Logikrätsel mit sieben Leveln, vom Bauern mit dem Fuchs bis zu sechs Paaren, mit Sternen für möglichst wenige Überfahrten, einem Tagesfluss und einem Zeig's-mir-Knopf, der die nächste Überfahrt zeigt. Ohne Download, fürs Handy gemacht.",
       howTo: [
         "Alle starten am Startufer links. Tipp ein Tier an, um es ins Boot zu setzen, oder tipp es im Boot noch einmal an, um es wieder auszuladen.",
         "Drück auf Fluss überqueren. Das Boot fährt ans andere Ufer, und die Tiere steigen aus.",
@@ -513,11 +513,11 @@ const de: GuideSet = {
         "Level 4, Drei und drei, ist das klassische Rätsel. Die bestmögliche Zahl sind 11 Überfahrten, und unser Ratgeber zeigt dir jede einzelne.",
       ],
       faq: [
-        ["Wie spielt man Flussüberquerung?", "Tipp Tiere an, um das Boot zu beladen, drück auf Fluss überqueren und bring alle ans andere Ufer. Sind an einem Ufer jemals mehr Füchse als Hühner, werden die Hühner gefressen. Überleg dir also gut, wer mitfährt."],
-        ["Ist Flussüberquerung das Rätsel Missionare und Kannibalen?", "Ja. Level 4 ist genau dieses klassische Rätsel, mit Hühnern statt der Missionare und Füchsen statt der Kannibalen. Die anderen Level sind das Rätsel mit Fuchs, Huhn und Mais sowie größere Versionen mit größeren Booten."],
+        ["Wie spielt man Fluss überqueren?", "Tipp Tiere an, um das Boot zu beladen, drück auf Fluss überqueren und bring alle ans andere Ufer. Sind an einem Ufer jemals mehr Füchse als Hühner, werden die Hühner gefressen. Überleg dir also gut, wer mitfährt."],
+        ["Ist Fluss überqueren das Rätsel Missionare und Kannibalen?", "Ja. Level 4 ist genau dieses klassische Rätsel, mit Hühnern statt der Missionare und Füchsen statt der Kannibalen. Die anderen Level sind das Rätsel mit Fuchs, Huhn und Mais sowie größere Versionen mit größeren Booten."],
         ["Ist jedes Level lösbar?", "Ja. Jedes Level wird vor dem Spielen von einem Löser geprüft, und Par ist die Zahl der Überfahrten seiner kürzesten Lösung. Zeig's mir zeigt immer eine Überfahrt, die noch zum Sieg führt, oder sagt dir, wenn du festsitzt."],
         ["Wie funktioniert der Tagesfluss?", "Jeden Tag gibt es einen neuen Fluss, für alle Spieler derselbe, mit eigener Bestenliste. Er wechselt um Mitternacht und wiederholt sich wochenlang nicht."],
-        ["Ist Flussüberquerung kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Anmeldung."],
+        ["Ist Fluss überqueren kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Anmeldung."],
       ],
     },
     snake: {

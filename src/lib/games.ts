@@ -499,8 +499,8 @@ export const games: Game[] = [
     art: "rivercrossing",
     category: "puzzle",
     daily: true,
-    name: { en: "River Crossing", es: "Cruzar el río", pt: "Travessia do Rio", tr: "Nehri Geç", fr: "Traversée du fleuve", de: "Flussüberquerung", it: "Attraversa il fiume", pl: "Przeprawa przez rzekę" },
-    slug: { en: "river-crossing", es: "cruzar-el-rio", pt: "travessia-do-rio", tr: "nehri-gec", fr: "traversee-du-fleuve", de: "flussueberquerung", it: "attraversa-il-fiume", pl: "przeprawa-przez-rzeke" },
+    name: { en: "River Crossing", es: "Cruzar el río", pt: "Travessia do Rio", tr: "Nehri Geç", fr: "Traversée du fleuve", de: "Fluss überqueren", it: "Attraversa il fiume", pl: "Przeprawa przez rzekę" },
+    slug: { en: "river-crossing", es: "cruzar-el-rio", pt: "travessia-do-rio", tr: "nehri-gec", fr: "traversee-du-fleuve", de: "fluss-ueberqueren", it: "attraversa-il-fiume", pl: "przeprawa-przez-rzeke" },
     blurb: {
       en: "Row foxes and chickens across the river without anyone being eaten.",
       es: "Cruza zorros y gallinas el río sin que nadie se coma a nadie.",
