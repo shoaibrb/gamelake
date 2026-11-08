@@ -27,7 +27,6 @@ function entries(
   );
   return locales.map((l) => ({
     url: `${siteUrl}${paths[l]}`,
-    changeFrequency: "daily" as const,
     priority,
     alternates: { languages },
   }));
@@ -40,7 +39,6 @@ function entries(
 function partialEntries(
   paths: Partial<Record<Locale, string>>,
   priority: number,
-  changeFrequency: "weekly" | "monthly",
   lastModified?: (l: Locale) => string | undefined,
 ): MetadataRoute.Sitemap {
   const existing = locales.filter((l) => paths[l]);
@@ -56,7 +54,6 @@ function partialEntries(
   return existing.map((l) => ({
     url: `${siteUrl}${paths[l]}`,
     ...(lastModified?.(l) ? { lastModified: lastModified(l) } : {}),
-    changeFrequency,
     priority,
     ...(languages ? { alternates: { languages } } : {}),
   }));
@@ -81,12 +78,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...entries(contributeAlternates, 0.3),
     ...["about", "privacy", "terms"].flatMap((k) => entries(page(k), 0.3)),
     // Guides: English plus whichever translations exist.
-    ...partialEntries(guidesIndexAlternates(), 0.6, "weekly"),
+    // the index changes when its newest guide does
+    ...partialEntries(guidesIndexAlternates(), 0.6, (l) =>
+      localizedArticles(l)
+        .map((a) => a.updated)
+        .sort()
+        .at(-1),
+    ),
     ...localizedArticles("en").flatMap((a) =>
       partialEntries(
         articleAlternates(a.source),
         0.6,
-        "monthly",
         (l) => translationOf(a.source, l)?.updated,
       ),
     ),
