@@ -38,7 +38,8 @@ Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Auth
    print it anywhere else. See Minesweeper's `teach()` for explaining the move in plain words.
    Card games: use `src/games/cards/CardBoard` and the `cards` category; sponsor card backs then work automatically.
 6. Keyword research (Ahrefs, US + the other locales): question / "how to win" / rules / history searches,
-   low difficulty first. Write 2–4 strategy guides for the game under /guides, each with a direct answer in the
+   low difficulty first. Use Ahrefs through the browser first (Claude in Chrome, signed-in Keywords Explorer:
+   paste comma-separated keywords, pick the country, read volume/KD from the list); the API runs out of units and is only a fallback. Write 2–4 strategy guides for the game under /guides, each with a direct answer in the
    first paragraph, lake-style diagrams, an FAQ with structured data, a "Play now" button and links to the game
    and related guides. Link the guides from the game page.
 7. Avoid trademarked names in game names and URLs (e.g. "Sea Battle", not Battleship; "4 in a Row", not Connect 4).

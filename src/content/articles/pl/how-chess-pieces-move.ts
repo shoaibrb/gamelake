@@ -34,10 +34,10 @@ const bishop = [
 
 const article: TranslatedArticle = {
   source: "how-chess-pieces-move",
-  slug: "jak-poruszaja-sie-figury-szachowe",
+  slug: "jak-grac-w-szachy",
   game: "chess",
-  title: "Jak poruszają się figury szachowe: poradnik dla początkujących",
-  seoTitle: "Jak poruszają się figury szachowe: ruchy | GameLake",
+  title: "Jak grać w szachy: jak poruszają się wszystkie figury",
+  seoTitle: "Jak grać w szachy: ruchy wszystkich figur | GameLake",
   description:
     "Jak chodzą i biją król, hetman, wieża, goniec, skoczek i pionek: diagram dla każdej figury, a do tego liczba figur i ich wartość.",
   published: "2026-11-08",

@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Uważaj na czteroruchową pułapkę na f7 w [macie szewskim](/pl/poradniki/mat-w-4-ruchach/), a jeśli ktoś przy stole potrzebuje przypomnienia, zajrzyj do artykułu [jak chodzą bierki szachowe](/pl/poradniki/jak-poruszaja-sie-figury-szachowe/).",
+          text: "Uważaj na czteroruchową pułapkę na f7 w [macie szewskim](/pl/poradniki/mat-w-4-ruchach/), a jeśli ktoś przy stole potrzebuje przypomnienia, zajrzyj do artykułu [jak chodzą bierki szachowe](/pl/poradniki/jak-grac-w-szachy/).",
         },
       ],
     },

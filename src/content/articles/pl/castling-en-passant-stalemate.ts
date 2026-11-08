@@ -191,7 +191,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Szachy w GameLake obsługują wszystkie te zasady, w tym roszadę, bicie w przelocie i promocję pionka, więc możesz poćwiczyć z Hopsem albo ze znajomym. Dopiero zaczynasz i nie znasz jeszcze figur? Zacznij od tekstu [jak poruszają się figury szachowe](/pl/poradniki/jak-poruszaja-sie-figury-szachowe/).",
+          text: "Szachy w GameLake obsługują wszystkie te zasady, w tym roszadę, bicie w przelocie i promocję pionka, więc możesz poćwiczyć z Hopsem albo ze znajomym. Dopiero zaczynasz i nie znasz jeszcze figur? Zacznij od tekstu [jak poruszają się figury szachowe](/pl/poradniki/jak-grac-w-szachy/).",
         },
       ],
     },

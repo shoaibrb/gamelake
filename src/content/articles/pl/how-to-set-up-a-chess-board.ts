@@ -161,7 +161,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Kiedy figury już stoją na miejscu, czas nauczyć się, [jak poruszają się figury szachowe](/pl/poradniki/jak-poruszaja-sie-figury-szachowe/). Jeśli chcesz po prostu zagrać, GameLake ustawia planszę za ciebie: możesz zacząć partię z żółwiem Hopsem na poziomie łatwym, średnim lub trudnym albo zagrać ze znajomym na jednym ekranie.",
+          text: "Kiedy figury już stoją na miejscu, czas nauczyć się, [jak poruszają się figury szachowe](/pl/poradniki/jak-grac-w-szachy/). Jeśli chcesz po prostu zagrać, GameLake ustawia planszę za ciebie: możesz zacząć partię z żółwiem Hopsem na poziomie łatwym, średnim lub trudnym albo zagrać ze znajomym na jednym ekranie.",
         },
       ],
     },
