@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-/** Medium level 1 of the game, as the diagram's example field. */
+/** Örnek bir tahta: çelik sıralar, renkli sıralar ve iki altın blok. */
 const level = [
   "............",
   "SSSSSSSSSSSS",
@@ -18,22 +18,22 @@ const article: TranslatedArticle = {
   title: "Blok Kırma Oyunu Nasıl Oynanır? Kurallar ve Güçler",
   seoTitle: "Blok Kırma Oyunu Nasıl Oynanır? Kurallar | GameLake",
   description:
-    "Blok Kırma nasıl oynanır: raketi kaydır, topu sektir, bütün blokları kır. Kurallar, blok türleri, güçlendirmeler, puanlar, canlar ve Günlük bölüm.",
+    "Blok Kırma nasıl oynanır: raketi kaydır, topu sektir, blokları kır. Kurallar, blok türleri, güçlendirmeler, kombolar, bölüm hedefleri, yıldızlar ve Günlük bölüm.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-08",
   answer:
-    "Blok kırma oyununda ekranın altında bir raketi sağa sola kaydırır ve bir topu yukarıdaki blok duvarına sektirirsin. Topun çarptığı her blok çatlar ya da kırılır; bölümü kazanmak için hepsini temizle. Top raketinin yanından geçip düşerse bir can kaybedersin. Yani bütün oyun, **topu oyunda tutarken** onu **kalan bloklara yöneltmekten** ibarettir.",
+    "Blok Kırma'da ekranın altında bir raketi kaydırır ve bir topu yukarıdaki blok duvarına sektirirsin. Topun çarptığı her blok çatlar ya da kırılır; bölümü geçmek için bölümün hedefine ulaş (çoğu zaman: tahtayı temizle). Top aşağıdan düşerse bir can gider, yani bütün oyun **topu oyunda tutmak** ve **kalan bloklara nişan almaktır**.",
   sections: [
     {
       heading: "Blok Kırma oyununun amacı",
       blocks: [
         {
           type: "p",
-          text: "Bir blok kırma bölümünde ekranın üstünde bir blok duvarı, altta bir raket ve aralarında bir top vardır. Top kendi kendine hareket eder; duvarlardan, tavandan, bloklardan ve raketinden seker. Senin tek işin, top asla yanından düşmesin diye raketi oynatmaktır.",
+          text: "Bir blok kırma bölümünde ekranın üstünde bir blok duvarı, altta bir raket ve ikisinin arasında bir top vardır. Top kendi kendine hareket eder; duvarlardan, tavandan, bloklardan ve raketinden seker. Senin asıl işin, top hiç aşağı düşmesin diye raketi oynatmaktır.",
         },
         {
           type: "p",
-          text: "GameLake'te raket yüzen bir **kütük**, top bir **inci**, bloklar da göldeki **kabuklar, taşlar ve buz bloklarıdır**. Kırılabilen her blok kırıldığında bölüm biter. Oyunu kazanmak için Kolay, Orta ya da Zor'un beş bölümünün hepsini temizle.",
+          text: "GameLake'te oyunun retro bir **gün batımı atari salonu** görünümü var: neon bir güneş, parlayan ızgara bir zemin, **parlayan bir top**, **krom bir raket** ve **parlak krom bloklar**. Her bölümün bir hedefi vardır: **tahtayı temizle**, **kaplumbağaları kurtar**, **altınları topla**, **boss'u yen** ya da **bir puana ulaş**. Hedefe ulaşınca 1–3 yıldız kazanır ve sonraki bölümü açarsın.",
         },
         {
           type: "diagram",
@@ -43,9 +43,9 @@ const article: TranslatedArticle = {
             ball: [128, 250],
             maxWidth: 320,
           },
-          alt: "Bir Blok Kırma sahası: en üstte bir sıra gri taş, altında iki altın kabukla birlikte pembe, sarı, gri, yeşil ve mavi kabuk sıraları, suyun ortasında bir inci ve en altta kütükten bir raket.",
+          alt: "Bir Blok Kırma tahtası: üstte bir sıra çelik blok, altında iki altın blokla birlikte renkli blok sıraları, bir sıra daha çelik, ortada top ve en altta raket.",
           caption:
-            "Orta'nın 1. bölümü: üstte taşlar, kabuk sıraları, iki altın kabuk ve altta bekleyen kütük.",
+            "Örnek bir bölüm: üstte çelik, renkli blok sıraları, iki altın blok ve aşağıda bekleyen raket.",
         },
       ],
     },
@@ -55,11 +55,11 @@ const article: TranslatedArticle = {
         {
           type: "ol",
           items: [
-            "**Raketi oynat.** Telefonda gölün herhangi bir yerinde sürükle: kütük parmağının hareketini izler, böylece başparmağın asla inciyi kapatmaz. Bilgisayarda fareyi oynat ya da ok tuşlarını basılı tut.",
-            "**Topu at.** İnci başta kütüğün üstünde durur. Yukarı göndermek için parmağını kaldır, tıkla ya da Boşluk'a bas. Beklersen birkaç saniye sonra kendiliğinden gider.",
-            "**Sektirmeye devam et.** İnci her aşağı indiğinde kütüğü altına getir. Kütüğün neresine düştüğü, sonra nereye gideceğini belirler (aşağıya bak).",
-            "**Bütün blokları kır.** Kırılabilen son blok da gidince bölüm temizlenir ve inci kütüğe dönmüş olarak sıradaki bölüm başlar.",
-            "**Canların bitmesin.** Kütüğün yanından düşen inci göle batar ve bir cana mal olur. Kolay'da 5, Orta ve Zor'da 3 canla başlarsın.",
+            "**Raketi oynat.** Kaydırmak için herhangi bir yerde sürükle. Telefonda tahtanın altında başparmağını kaydırman için bir şerit de var; böylece parmağın topu hiç kapatmaz. Bilgisayarda fareyi oynat (raket onu doğrudan izler) ya da ok tuşlarını veya A ile D'yi kullan.",
+            "**Topu at.** Top raketin üstünde durarak başlar. Yukarı göndermek için dokun, tıkla ya da Boşluk'a bas.",
+            "**Sektirmeye devam et.** Top her indiğinde raketi altına getir. Topun rakete düştüğü yer nereye gideceğini belirler (aşağıya bak).",
+            "**Hedefe ulaş.** Tahtayı temizle, kaplumbağaları kurtar, altınları topla, boss'u yen ya da puana ulaş: bölüm ne istiyorsa. Sonra sıradaki bölüm açılır.",
+            "**Canların bitmesin.** Aşağıdan düşen her top bir cana mal olur. Her bölümde Kolay'da 5, Orta ve Zor'da 3 canın var. Durdurmak için P ya da Esc'ye bas; tam ekran tahtayı büyütür.",
           ],
         },
       ],
@@ -69,7 +69,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Top raketten ayna gibi sekmez. Düştüğü nokta yeni yönünü belirler: **orta** onu neredeyse dik yukarı gönderir, bir **uca** doğru gittikçe o tarafa daha çok yatar; dikeyden yaklaşık 62 dereceye kadar. Oyunun en önemli kuralı budur, çünkü nişanı böyle alırsın.",
+          text: "Top raketten ayna gibi sekmez. Düştüğü nokta yeni yönünü belirler: **orta** onu neredeyse dik yukarı gönderir, bir **uca** yaklaştıkça da o yana daha çok eğilir. Bu oyunun en önemli kuralıdır, çünkü nişanı böyle alırsın.",
         },
         {
           type: "diagram",
@@ -81,13 +81,13 @@ const article: TranslatedArticle = {
             to: 300,
             maxWidth: 360,
           },
-          alt: "Kütükten bir raket ve ondan yükselen beş ok: ortadan dik yukarı, yarı yoldan biraz dışa yatık ve her iki uçtan dışa doğru çok yatık.",
+          alt: "Üzerinden beş ok çıkan raket: ortadan dik yukarı, yarı yoldan biraz eğik ve iki uçtan çok eğik.",
           caption:
-            "İncinin kütüğe düştüğü yer açısını belirler: ortadan dik yukarı, uçlara doğru yana daha yatık.",
+            "Topun rakete düştüğü yer açısını belirler: ortadan dik yukarı, uçlara doğru yana daha eğik.",
         },
         {
           type: "tip",
-          text: "Top asla yatay uçamaz. Nasıl sekerse seksin her zaman belli bir açıyla yükselir ya da alçalır; hiçbir şey kırmayan bir döngüye takılırsa oyun onu hafifçe yeni bir yola iter.",
+          text: "Acele etmeden nişan almak mı istiyorsun? Bir **Yapışkan raket** kapsülü yakala: top düşünce rakete yapışır, istediğin yere kayar ve atmak için dokunursun.",
         },
       ],
     },
@@ -96,24 +96,31 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "table",
-          head: ["Blok", "Kaç vuruşta kırılır", "Puan"],
+          head: ["Blok", "Kaç vuruşta kırılır", "Bilmen gereken"],
           rows: [
-            ["Kabuk (pembe, sarı, yeşil, mavi, mor, turuncu)", "1", "10"],
-            ["Taş (gri)", "2", "25"],
-            ["Buz bloğu", "3", "40"],
+            ["Renkli blok", "1", "Sıradan blok."],
+            ["Çelik blok", "2", "İlk vuruştan sonra çatlar."],
+            ["Kristal blok", "3", "Kırılabilen blokların en serti."],
+            ["Altın blok", "1", "Her zaman bir kapsül düşürür."],
             [
-              "Altın kabuk (içinde inci olan)",
-              "1, ve her zaman bir güçlendirme düşürür",
-              "50",
+              "TNT",
+              "1",
+              "Çevresindeki blokları patlatır. Patlamaya yakalanan başka TNT de patlar, zincirleme.",
             ],
-            ["Yosunlu kaya", "Hiç kırılmaz", "0"],
+            [
+              "Kafes",
+              "2",
+              "Kırınca küçük bir kaplumbağa kurtulur. Bazı bölümler hepsini kurtarmanı ister.",
+            ],
+            ["Hareketli blok", "Değişir", "Sağa sola kayar, atışının zamanını iyi ayarla."],
+            ["Duvar", "Hiç kırılmaz", "Etrafından nişan al."],
           ],
           caption:
-            "Taşlar ilk vuruşta çatlar, buzda da her vuruşta çatlaklar derinleşir; böylece kırılmaya ne kadar yakın olduklarını görürsün.",
+            "Sert bloklar her vuruşta çatlak gösterir, böylece kırılmaya ne kadar kaldığını görürsün.",
         },
         {
           type: "p",
-          text: "Bölümü temizlemek için yosunlu kayaları kırman gerekmez. Yolu kesmek için oradadırlar: top onlardan seker, yani boşlukları korurlar ve kullanman gereken açıları değiştirirler.",
+          text: "Duvarları kırman gerekmez. Yolunu kesmek için oradalar: top onlardan seker, bu yüzden boşlukları korur ve kullanman gereken açıları değiştirirler. Her 10. bölümde bir **boss** çıkar: çok vuruş isteyen, üstte kayan ve sana kötü kapsüller atan kocaman bir blok yaratık.",
         },
       ],
     },
@@ -122,7 +129,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Bazı bloklar kırılınca bir baloncuk düşürür; altın kabukların hepsi düşürür. Gücünü almak için baloncuğu kütükle yakala; kaçırırsan göle batar.",
+          text: "Bazı bloklar kırılınca bir kapsül düşürür, altın blokların hepsi de düşürür. Gücünü almak için kapsülü raketle yakala; kaçırırsan aşağıdan düşer. Çoğu işine yarar ama ikisi kötüdür, onlardan kaç.",
         },
         {
           type: "diagram",
@@ -141,44 +148,28 @@ const article: TranslatedArticle = {
             dropScale: 2.2,
             maxWidth: 360,
           },
-          alt: "Yan yana beş güçlendirme baloncuğu: çift oklu sarı, üç noktalı pembe, sarmallı mavi, fincan şekilli açık yeşil ve küçük kaplumbağa yüzlü yeşil.",
+          alt: "Yan yana beş güçlendirme kapsülü, her birinin kendi rengi ve sembolü var.",
           caption:
-            "Soldan sağa: Uzun kütük, Üç inci, Yavaş inci, Yapışkan kütük ve Lazer kaplumbağa.",
+            "Soldan sağa: Geniş raket, Üç top, Yavaş top, Yapışkan raket ve Lazer.",
         },
         {
           type: "table",
-          head: ["Güçlendirme", "Ne yapar", "Ne kadar sürer"],
+          head: ["Kapsül", "Ne yapar"],
           rows: [
+            ["Geniş raket", "Raketi genişletir."],
+            ["Üç top", "Aynı anda üç top verir."],
+            ["Yavaş top", "Topu yavaşlatır."],
             [
-              "Uzun kütük",
-              "Kütük yaklaşık yarısı kadar uzar",
-              "14 saniye",
+              "Yapışkan raket",
+              "Top düşünce rakete yapışır; atmadan önce kayıp nişan alabilirsin.",
             ],
-            [
-              "Üç inci",
-              "Oyundaki her inci üçe bölünür (aynı anda en fazla 6)",
-              "Düşene kadar",
-            ],
-            [
-              "Yavaş inci",
-              "İnci hızının yaklaşık %60'ıyla hareket eder",
-              "10 saniye",
-            ],
-            [
-              "Yapışkan kütük",
-              "İnci düşünce kütüğe yapışır, böylece bırakmadan önce hareket edip nişan alabilirsin",
-              "12 saniye",
-            ],
-            [
-              "Lazer kaplumbağa",
-              "Kütüğe küçük bir kaplumbağa oturur ve saniyede iki kez üstündeki bloklara ateş eder",
-              "8 saniye",
-            ],
+            ["Lazer", "Raket üstündeki bloklara lazer atar."],
+            ["Ateş topu", "Top sekmek yerine blokların içinden geçer."],
+            ["Kalkan", "Raketin altında bir topu kurtaran bir çizgi."],
+            ["Mıknatıs", "Düşen kapsülleri rakete çeker."],
+            ["Küçültme (kötü)", "Raketi küçültür. Ondan kaç."],
+            ["Hızlı top (kötü)", "Topu hızlandırır. Ondan kaç."],
           ],
-        },
-        {
-          type: "p",
-          text: "Gölün üst köşesindeki küçük baloncuklar hangi güçlendirmelerin açık olduğunu ve her birinin ne kadar süresi kaldığını gösterir. Can kaybetmek hepsini bitirir.",
         },
       ],
     },
@@ -187,11 +178,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Her blok kırıldığında puanını verir. Top kütüğe değmeden art arda birkaç blok kırarsan bir **kombo** kurarsın: 4. ile 6. bloklar iki kat, 7. ile 9. üç kat puan verir ve bu böyle **×5**'e kadar gider. Bir bölümü temizlemek 200 puan ekler, bütün oyunu bitirmek de kalan her can için 100 puan ekler.",
+          text: "Her blok kırılınca puan getirir. Top rakete değmeden art arda birkaç blok kırarsan bir **kombo** kurarsın: 4. bloktan itibaren **×2**, 7.'den itibaren **×3**, ve **×5**'e kadar artmaya devam eder. Top rakete değdiği anda kombo baştan başlar.",
         },
         {
           type: "p",
-          text: "Top kırdığın her blokla biraz da hızlanır, yani bölümün sonu başından daha hızlıdır. Kolay ve Orta'da bölüm temizlemek bir can geri verir (bir sınıra kadar); bu da beş bölümlük bir oyunu yeni başlayanlar için adil kılar.",
+          text: "Puanın, 1'den 3'e kadar **yıldızlarını** belirler. Uzun kombolar ve sonda kalan canlar puanı yükseltir; yani üç yıldızın yolu büyük kombolarla temiz bir bölümden geçer.",
         },
       ],
     },
@@ -201,16 +192,16 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Kolay**: geniş bir kütük, yavaş bir inci, 5 can ve kolay kabuk bölümleri. Küçük oyuncular için ideal.",
-            "**Orta**: normal bir kütük, 3 can, daha çok taş ve buz, bir de ilk yosunlu kayalar.",
-            "**Zor**: kısa bir kütük, hızlı bir inci, fazladan can yok ve kayaların blokları dar boşlukların arkasına sakladığı bölümler.",
-            "**Günlük**: her gün herkes için aynı olan yeni bir bölüm; Orta kurallarıyla oynanır ve kendi sıralaması vardır.",
-            "**Yarış**: bir arkadaşınla (ya da Hızlı eşleşme ile bir yabancıyla) aynı güçlendirmelerle aynı bölümlerde oyna. İki buçuk dakika sonunda en yüksek puan kazanır.",
+            "**Kolay, Orta ve Zor**: her birinde bitmeyen bölümler var. İlk 5 bölüm el yapımı; sonrasında yeni bölümler üretilir ve 25. bölüm herkes için aynıdır. İlerledikçe bölümler zorlaşır: daha çok sıra, daha sert bloklar ve biraz daha hızlı bir top.",
+            "**Canlar**: Kolay'da her bölümde 5, Orta ve Zor'da 3.",
+            "**Bölüm haritası**: daha çok yıldız için ulaştığın her bölümü yeniden oyna.",
+            "**Günlük**: her gün herkes için aynı olan yeni bir bölüm.",
+            "**Yarış**: bir arkadaşınla (ya da Hızlı eşleşme ile bir yabancıyla) aynı bölümlerde, aynı güçlendirmelerle oyna. Süre bitince en yüksek puan kazanır.",
           ],
         },
         {
           type: "tip",
-          text: "Oyunda yeni misin? **Öğret**'e bas. İnci her düştüğünde Hops nereye ineceğini, onu yakalaman gereken yeri gösteren soluk bir kütüğü ve incinin sonra seçtiği bir bloğa gideceği çizgiyi çizer, bunu tek cümleyle de söyler. İnci biraz yavaşlar; yardımlı oyunlar alıştırma sayılır, sıralamaya girmez.",
+          text: "Oyunda yeni misin? **Öğret**'e bas. Hops topun nereye ineceğini, onu yakalamak için raketi nereye koyman gerektiğini ve topun sonra hangi bloğa çarpacağını gösterir.",
         },
       ],
     },
@@ -218,23 +209,27 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Blok Kırma oyununun amacı nedir?",
-      "Topu raketinden sektirerek ekrandaki bütün blokları kırmak, topu raketin yanından düşürmeden. Kaybettiğin her top bir cana mal olur; canların bitmeden bölümü temizle.",
+      "Topu raketinden sektirerek blokları kırmak ve topun aşağıdan düşmesine izin vermemek. Her bölümün bir hedefi vardır: tahtayı temizlemek, kaplumbağaları kurtarmak, altınları toplamak, boss'u yenmek ya da bir puana ulaşmak.",
     ],
     [
       "Telefonda raket nasıl kontrol edilir?",
-      "Oyunun herhangi bir yerinde sürükle. Raket parmağının altında durmaz, parmağının hareketini izler; böylece başparmağın ekranın altındayken yön verebilir ve topu görmeye devam edersin.",
+      "Oyunun herhangi bir yerinde sürükle ya da başparmağını tahtanın altındaki şeritte kaydır. Böylece parmağın topu hiç kapatmaz. Atmak için dokun.",
     ],
     [
-      "Gri kayaları kırmam gerekiyor mu?",
-      "Hayır. Yosunlu kayalar kırılamaz ve sayılmaz. Bütün kabuklar, taşlar, buz blokları ve altın kabuklar gidince bölüm temizlenir.",
+      "Duvarları kırmam gerekiyor mu?",
+      "Hayır. Duvarlar kırılmaz ve sayılmaz. Etraflarından nişan al ya da aralarındaki boşluklardan topu diğer blokların üstüne çıkar.",
     ],
     [
       "Bir güçlendirmeyi kaçırırsam ne olur?",
-      "Göle batar ve kaybolur. Güçlendirmeler bir bonustur; peşinden koşarken topu kaybetmektense birini bırakmak genelde daha iyidir.",
+      "Aşağıdan düşer ve kaybolur. Güçlendirmeler bir bonustur; peşinden koşup topu kaybetmektense birini kaçırmak genelde daha iyidir. Küçültme ile Hızlı top'u ise bilerek kaçırmak en iyisi.",
     ],
     [
       "Kaç bölüm var?",
-      "Kolay, Orta ve Zor'da beşer el yapımı bölüm, artı her gün yeni bir Günlük bölüm. Çevrim içi yarışlar Orta ve Zor bölümlerini karışık sırayla kullanır.",
+      "Sonu yok. Kolay, Orta ve Zor el yapımı 5 bölümle başlar, sonra giderek zorlaşan yeni bölümler gelmeye devam eder. Her 10. bölüm bir boss bölümüdür ve her gün yeni bir Günlük bölüm vardır.",
+    ],
+    [
+      "3 yıldızı nasıl alırım?",
+      "Daha çok puan yaparak. Uzun kombolar ve sonda kalan canlar puanını yükseltir; topu blokların üstüne çıkar, iyi kapsülleri yakala ve topu düşürme. Bölüm haritasından istediğin bölümü yeniden oynayabilirsin.",
     ],
   ],
   related: [

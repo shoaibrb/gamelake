@@ -7,10 +7,20 @@
  *   I  a block of ice, three hits
  *   #  a mossy rock: the ball bounces off, it never breaks (not needed to clear the level)
  *   G  a golden shell: one hit, always drops a power-up bubble
+ *   (generated levels also use T TNT, C cages, 1–6 moving bricks and B a boss: see engine.parseLevel)
  *
  * Imported by the game and by the table server (online race), so keep it free of browser APIs.
  */
-export type LevelDef = { rows: string[] };
+export type LevelDef = {
+  rows: string[];
+  /** The level's goal (clear the board when missing); "score" uses `score` as the target. */
+  goal?: "clear" | "turtles" | "coins" | "boss" | "score";
+  score?: number;
+  /** The boss's hits (boss levels). */
+  bossHp?: number;
+  /** Ball and movers speed factor for later levels (1 = base). */
+  speedK?: number;
+};
 
 export const LEVELS: Record<"easy" | "medium" | "hard", LevelDef[]> = {
   easy: [

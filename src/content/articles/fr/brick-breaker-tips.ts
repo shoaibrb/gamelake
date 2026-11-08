@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-/** A wall with one open column: the classic chance to get the pearl above the bricks. */
+/** Un mur avec une colonne ouverte : la chance classique d'envoyer la balle au-dessus des briques. */
 const gap = [
   "............",
   "aaaaaaaaa.aa",
@@ -17,18 +17,18 @@ const article: TranslatedArticle = {
   title: "Astuces casse-briques : bien viser et finir les niveaux vite",
   seoTitle: "Astuces casse-briques : viser et finir vite | GameLake",
   description:
-    "Des astuces de casse-briques qui marchent : visez avec les bouts de la raquette, passez au-dessus des briques, faites des combos et finissez vite.",
+    "Des astuces de casse-briques qui marchent : visez avec les bouts de la raquette, passez au-dessus des briques, faites des combos, utilisez la TNT et battez les boss.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-08",
   answer:
-    "Pour devenir bon au casse-briques, **visez avec la raquette** : le milieu envoie la balle tout droit et les bouts l'envoient en biais. Servez-vous-en pour **ouvrir un passage et envoyer la balle au-dessus des briques**, où elle en casse beaucoup toute seule. Gardez les yeux sur la balle plutôt que sur les bonus, et gardez les tirs très en biais pour les dernières briques.",
+    "Pour bien jouer au casse-briques, **visez avec la raquette** : le milieu envoie la balle tout droit, les bouts l'envoient très en biais. Servez-vous-en pour **ouvrir un passage et envoyer la balle au-dessus des briques**, où elle en casse beaucoup toute seule et fait un gros combo. Gardez les yeux sur la balle plutôt que sur les capsules, évitez les mauvaises et gardez les tirs en biais pour les dernières briques.",
   sections: [
     {
       heading: "1. Visez avec la raquette, pas avec la chance",
       blocks: [
         {
           type: "p",
-          text: "Dans tout casse-briques, c'est la raquette qui dirige la balle. Sur GameLake, l'endroit où la perle tombe sur la bûche décide de sa nouvelle direction : le milieu l'envoie presque tout droit, la mi-longueur la fait pencher un peu et le tout bout donne l'angle le plus fort, environ 62 degrés de la verticale.",
+          text: "Dans tous les casse-briques, c'est la raquette qui dirige la balle. Sur GameLake, l'endroit où la balle tombe sur la raquette chromée décide de sa nouvelle direction : le milieu l'envoie presque tout droit, à mi-chemin elle penche un peu, et tout au bout elle part avec l'angle le plus fort.",
         },
         {
           type: "diagram",
@@ -40,17 +40,17 @@ const article: TranslatedArticle = {
             to: 300,
             maxWidth: 360,
           },
-          alt: "La bûche avec cinq flèches qui en partent : tout droit depuis le milieu, un peu penchées depuis la mi-longueur et très penchées depuis chaque bout.",
+          alt: "La raquette avec cinq flèches qui en partent : tout droit depuis le milieu, un peu penchées à mi-chemin et très penchées depuis chaque bout.",
           caption:
-            "Le milieu de la bûche envoie la perle tout droit ; les bouts l'envoient sur les côtés.",
+            "Le milieu de la raquette envoie la balle tout droit ; les bouts l'envoient sur les côtés.",
         },
         {
           type: "p",
-          text: "Pour envoyer la balle à gauche, rattrapez-la avec la partie **gauche** de la raquette ; pour l'envoyer à droite, avec la partie **droite**. Placez-vous un peu en avance et laissez la balle tomber où vous voulez, au lieu de lui courir après à la dernière seconde, ce qui finit presque toujours par un coup au milieu.",
+          text: "Pour envoyer la balle à gauche, rattrapez-la avec la partie **gauche** de la raquette ; pour l'envoyer à droite, avec la partie **droite**. Bougez un peu en avance et laissez la balle tomber où vous voulez, au lieu de lui courir après à la dernière seconde, ce qui finit presque toujours par un coup au milieu. Sur téléphone, glissez le pouce dans la bande sous le plateau pour voir tout le terrain.",
         },
         {
           type: "tip",
-          text: "Difficile à imaginer ? Activez **Apprends-moi** et Hops dessine tout pour vous : où la perle va tomber, une bûche transparente là où la rattraper et la ligne qu'elle prendra vers la brique qu'il a choisie. Les parties guidées sont de l'entraînement et ne comptent pas au classement.",
+          text: "Difficile à visualiser ? Activez **Apprends-moi** et Hops vous le montre : où la balle va tomber, où placer la raquette et quelle brique elle va toucher.",
         },
       ],
     },
@@ -59,11 +59,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Le meilleur moment d'un niveau de casse-briques, c'est quand la balle passe **derrière** le mur. Là-haut, elle rebondit entre le plafond et l'arrière des briques et les casse l'une après l'autre sans revenir vers vous. C'est aussi comme ça qu'on fait les plus gros combos.",
+          text: "Le meilleur qui puisse arriver dans un niveau, c'est que la balle passe **derrière** le mur. Là-haut, elle rebondit entre le plafond et l'arrière des briques et les casse l'une après l'autre sans revenir vers vous. C'est aussi comme ça qu'on fait les plus gros combos.",
         },
         {
           type: "p",
-          text: "Pour y arriver, choisissez une colonne (souvent près d'un mur de côté, où il est facile de viser) et frappez-la jusqu'à l'ouvrir entièrement. Envoyez ensuite la balle dans ce passage avec un tir très en biais depuis le bout de la raquette.",
+          text: "Pour y arriver, choisissez une colonne (plutôt près d'un bord, où il est facile de viser) et tapez dedans jusqu'à l'ouvrir entièrement. Puis envoyez la balle dans ce passage avec un tir en biais depuis le bout de la raquette. Si le niveau a des murs, cherchez les trous entre eux : ce sont des passages tout prêts.",
         },
         {
           type: "diagram",
@@ -74,9 +74,9 @@ const article: TranslatedArticle = {
             shot: { u: 0.4, seconds: 4 },
             maxWidth: 340,
           },
-          alt: "Cinq rangées de coquillages avec une colonne ouverte près du côté droit. Des pointillés montent depuis la bûche, rebondissent sur le mur de droite, passent par la colonne ouverte puis zigzaguent tout en haut ; beaucoup de coquillages de la rangée du haut sont estompés là où ils ont été cassés.",
+          alt: "Cinq rangées de briques avec une colonne ouverte près du bord droit. Une ligne pointillée part de la raquette, rebondit sur le bord droit, passe par la colonne ouverte puis zigzague en haut, avec beaucoup de briques de la rangée du haut estompées là où elle les a cassées.",
           caption:
-            "Tracé avec la vraie physique du jeu : un seul tir dans la colonne ouverte, et la perle casse tout le long de l'arrière du mur (les coquillages estompés sont cassés).",
+            "Un seul tir dans la colonne ouverte, et la balle casse l'arrière du mur (les briques estompées sont cassées).",
         },
       ],
     },
@@ -85,14 +85,14 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Les points se multiplient tant que la balle casse des briques sans toucher votre raquette. Sur GameLake, chaque brique ajoute un au combo : de la 4e à la 6e brique, les points sont ×2, de la 7e à la 9e ×3, et à partir de la 13e chaque brique compte ×5. Un tir dans un passage comme celui du dessus rapporte bien plus que les mêmes briques cassées une par une.",
+          text: "Les points se multiplient tant que la balle casse des briques sans toucher la raquette : dès la 4e brique elles valent ×2, dès la 7e ×3, et le multiplicateur grimpe jusqu'à ×5. Un tir dans un passage comme celui du dessus rapporte bien plus que les mêmes briques cassées une à une, et plus de points, c'est plus d'étoiles.",
         },
         {
           type: "ul",
           items: [
-            "Cassez les **briques solides** (pierres et glace) pendant un combo si vous pouvez : un bloc de glace vaut 40 points, donc 200 à ×5.",
-            "**Trois perles** est une machine à combos. Plusieurs perles cassent des briques pendant que le combo monte, et il ne repart à zéro que quand l'une d'elles touche la bûche.",
-            "Les tirs de la **Tortue laser** comptent aussi : chaque brique qu'elle casse s'ajoute au combo.",
+            "La **TNT** est un cadeau pour le combo : une explosion casse les briques autour et, s'il y a d'autres TNT à portée, toute la chaîne saute. Visez-la quand elle est à côté de briques d'acier ou de cristal.",
+            "**Trois balles** est une machine à combos. Plusieurs balles cassent des briques pendant que le combo monte, et il ne repart à zéro que quand une balle touche la raquette.",
+            "La **Boule de feu** traverse les briques : un tir de feu dans un mur épais peut casser toute une ligne d'un coup.",
           ],
         },
       ],
@@ -102,37 +102,49 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Perdre une vie coûte plus que ce que n'importe quel bonus rapporte, et perdre une vie éteint aussi tous vos bonus. La règle est donc simple : **la balle d'abord**. N'allez chercher une bulle que si la balle est haut et s'éloigne de vous.",
+          text: "Perdre une vie coûte plus que ce que rapporte n'importe quel bonus. La règle est donc simple : **la balle d'abord**. N'allez chercher une capsule que quand la balle est haut et s'éloigne de vous. Et apprenez à reconnaître les deux mauvaises, **Rétrécir** et **Balle rapide** : laissez-les tomber.",
         },
         {
           type: "table",
           head: ["Bonus", "Meilleur usage"],
           rows: [
             [
-              "Longue bûche",
-              "Détendez-vous et tentez les tirs en biais depuis les bouts ; une bûche plus large pardonne les rattrapages tardifs.",
+              "Raquette large",
+              "Détendez-vous et tentez des tirs en biais avec les bouts ; une raquette plus large pardonne les rattrapages tardifs.",
             ],
             [
-              "Trois perles",
-              "Envoyez les perles en plus vers un passage ou les briques solides ; n'essayez pas de sauver les trois.",
+              "Trois balles",
+              "Envoyez les balles en plus dans un passage ou sur les briques solides ; n'essayez pas de sauver les trois.",
             ],
             [
-              "Perle lente",
-              "Parfaite pour les dernières briques, quand il faut des rattrapages précis.",
+              "Balle lente",
+              "Parfaite pour les dernières briques, quand il faut des rattrapages calmes et précis.",
             ],
             [
-              "Bûche collante",
-              "Attrapez, glissez où vous voulez, puis levez le doigt pour envoyer la perle exactement où vous visez.",
+              "Raquette collante",
+              "Attrapez, glissez où vous voulez, puis touchez l'écran pour envoyer la balle exactement là où vous visez.",
             ],
             [
-              "Tortue laser",
-              "Placez la bûche sous une colonne de pierres ou de glace et laissez les tirs la grignoter.",
+              "Laser",
+              "Garez la raquette sous une colonne d'acier ou de cristal et laissez les lasers la grignoter.",
+            ],
+            [
+              "Boule de feu",
+              "Envoyez-la dans la partie la plus épaisse du mur ou droit sur un boss.",
+            ],
+            [
+              "Bouclier",
+              "Un filet de sécurité pour une balle : le bon moment pour tenter un tir risqué.",
+            ],
+            [
+              "Aimant",
+              "Les capsules viennent à vous et vous gardez l'œil sur la balle. Attention : il attire aussi les mauvaises.",
             ],
           ],
         },
         {
           type: "p",
-          text: "Les coquillages dorés lâchent toujours un bonus : cassez-les tôt. Plus le bonus arrive vite, plus il sert longtemps dans le niveau.",
+          text: "Les briques pièce lâchent toujours un bonus : cassez-les tôt, car plus le pouvoir arrive vite, plus il sert pendant le niveau. Dans les niveaux « ramasser les pièces », ce sont même elles l'objectif.",
         },
       ],
     },
@@ -141,14 +153,18 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "C'est sur les deux ou trois dernières briques qu'on perd le plus de temps dans un niveau. Deux habitudes aident :",
+          text: "Ce sont les deux ou trois dernières briques qui prennent le plus de temps dans un niveau. Deux habitudes aident :",
         },
         {
           type: "ol",
           items: [
-            "**Regardez où est la brique, puis visez-la.** Une brique près d'un mur de côté se touche le plus facilement avec un tir en biais depuis le bout opposé de la raquette, en rebondissant sur le mur au passage.",
-            "**Changez d'angle si vous ratez sans cesse.** Si la balle fait toujours le même aller-retour, rattrapez-la sur une autre partie de la raquette. (Si une balle tourne un moment dans la même boucle sans rien casser, le jeu la penche aussi un peu pour qu'elle ne boucle pas à l'infini.)",
+            "**Regardez où est la brique, puis visez-la.** Une brique près d'un bord se touche le plus facilement avec un tir en biais depuis l'autre bout de la raquette, en rebondissant sur le bord au passage. Les briques mobiles glissent de gauche à droite : visez où elles vont, pas où elles sont.",
+            "**Changez d'angle si vous ratez sans cesse.** Si la balle monte et descend toujours par le même chemin, rattrapez-la avec une autre partie de la raquette.",
           ],
+        },
+        {
+          type: "p",
+          text: "Regardez aussi l'objectif du niveau. Dans un niveau « libérer les tortues », il suffit de casser les cages (2 coups chacune), et dans un niveau « atteindre un score », oubliez la dernière brique dès que le score est atteint.",
         },
       ],
     },
@@ -157,7 +173,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "La balle va un peu plus vite à chaque brique cassée : chaque niveau finit donc plus vite qu'il n'a commencé, et Difficile démarre plus vite avec une bûche plus courte. Gardez la raquette près du milieu quand la balle est haut, pour n'être jamais à plus d'un demi-écran de l'endroit où elle redescend. Sur mobile, glissez avec le pouce bas sur l'écran : la bûche suit le mouvement de votre doigt, donc votre main reste hors du chemin.",
+          text: "Les niveaux avancés ont plus de rangées, des briques plus solides et une balle un peu plus rapide, et la capsule Balle rapide l'accélère encore. Gardez la raquette près du milieu quand la balle est haut, pour ne jamais être à plus d'un demi-écran de l'endroit où elle redescend. Le plein écran agrandit le plateau, ce qui aide beaucoup sur téléphone.",
+        },
+        {
+          type: "p",
+          text: "Tous les 10 niveaux arrive un **boss** : une grosse créature en briques qui encaisse beaucoup de coups, glisse en haut et lâche de mauvaises capsules. Évitez ce qu'il lâche, gardez la balle en jeu et usez-le petit à petit ; une Boule de feu ou un Laser raccourcit beaucoup le combat.",
         },
       ],
     },
@@ -165,23 +185,23 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Comment viser au casse-briques ?",
-      "Avec la raquette. L'endroit où la balle la touche fixe l'angle : le milieu l'envoie presque tout droit et les bouts l'envoient jusqu'à environ 62 degrés. Rattrapez-la avec la partie gauche pour l'envoyer à gauche, avec la partie droite pour l'envoyer à droite.",
+      "Avec la raquette. L'endroit où la balle tombe fixe l'angle : le milieu l'envoie presque tout droit et les bouts très en biais. Rattrapez-la avec la partie gauche pour l'envoyer à gauche, avec la partie droite pour l'envoyer à droite.",
     ],
     [
       "Quelle est la meilleure stratégie au casse-briques ?",
-      "Ouvrez une colonne près d'un mur de côté et envoyez la balle dedans. Une fois au-dessus des briques, elle en casse beaucoup toute seule et fait un gros combo, pendant que vous attendez qu'elle revienne.",
+      "Ouvrir une colonne près d'un bord et y envoyer la balle. Une fois au-dessus des briques, elle en casse beaucoup toute seule et fait un gros combo, pendant que vous attendez qu'elle revienne.",
     ],
     [
       "Comment faire un gros score ?",
-      "Avec de longs combos. Les points se multiplient tant que la balle casse des briques sans toucher la raquette, jusqu'à ×5 sur GameLake : les tirs dans un passage et les perles multiples rapportent bien plus que les coups isolés. Finir une partie avec des vies restantes ajoute aussi un bonus.",
+      "Avec de longs combos. Les points se multiplient tant que la balle casse des briques sans toucher la raquette, jusqu'à ×5 : les passages, les chaînes de TNT et les trois balles rapportent bien plus que les coups isolés. Les vies restantes à la fin font aussi monter le score.",
     ],
     [
-      "Comment empêcher la balle de faire toujours le même aller-retour ?",
-      "Rattrapez-la sur une autre partie de la raquette pour changer son angle. GameLake ne laisse jamais la balle voler à plat, et la penche un peu si elle boucle un moment sans rien casser.",
+      "Comment battre un boss ?",
+      "D'abord, gardez la balle en jeu et touchez le boss chaque fois qu'il passe sur sa route. Évitez les mauvaises capsules qu'il lâche, et attrapez une Boule de feu ou un Laser s'il en tombe : ils en viennent à bout bien plus vite.",
     ],
     [
       "Faut-il toujours attraper les bonus ?",
-      "Non. Seulement quand la balle est haut, en sécurité. Rater un bonus ne coûte rien, mais perdre la balle coûte une vie et éteint tous vos bonus.",
+      "Non. Seulement quand la balle est bien haut, et jamais Rétrécir ni Balle rapide. Rater un bon bonus ne coûte rien, mais perdre la balle coûte une vie.",
     ],
   ],
   related: [

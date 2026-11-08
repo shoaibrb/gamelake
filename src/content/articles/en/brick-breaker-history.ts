@@ -1,6 +1,6 @@
 import type { Article } from "../types";
 
-/** The original layout: eight rows, two each of four colours (drawn here as GameLake shells). */
+/** The original layout: eight rows, two each of four colours (drawn here as GameLake bricks). */
 const classic = [
   "............",
   "............",
@@ -46,9 +46,9 @@ const article: Article = {
             paddle: 150,
             maxWidth: 320,
           },
-          alt: "A field of eight full rows of bricks: two pink rows at the top, then two orange, two green and two yellow at the bottom, with a pearl and a log below them.",
+          alt: "A field of eight full rows of bricks: two pink rows at the top, then two orange, two green and two yellow at the bottom, with the ball and the paddle below them.",
           caption:
-            "The original eight-row layout (two rows each of four colours), drawn with GameLake's shells.",
+            "The original eight-row layout (two rows each of four colours), drawn with GameLake's chrome bricks.",
         },
         {
           type: "p",
@@ -109,30 +109,30 @@ const article: Article = {
             [
               "Paddle that aims the ball",
               "1976",
-              "The spot on the log sets the angle, up to about 62°",
+              "The spot on the paddle sets the angle",
             ],
-            ["Ball that speeds up", "1976", "A little faster with every brick"],
+            ["Ball that speeds up", "1976", "A slightly faster ball on later levels; a Fast ball capsule to dodge"],
             [
               "Rows of coloured bricks",
               "1976",
-              "Shells in six colours",
+              "Glossy chrome bricks in neon colours",
             ],
-            ["More than one ball", "1978", "Three pearls power-up"],
+            ["More than one ball", "1978", "Three balls power-up"],
             [
               "Falling power-ups",
               "1986",
-              "Long log, Three pearls, Slow pearl, Sticky log, Laser turtle",
+              "Wide paddle, Three balls, Slow ball, Sticky paddle, Laser, Fireball, Shield, Magnet",
             ],
             [
               "Tough and unbreakable bricks",
               "1980s",
-              "Stones (2 hits), ice (3 hits), mossy rocks",
+              "Steel (2 hits), crystal (3 hits), walls that never break",
             ],
           ],
         },
         {
           type: "p",
-          text: "On top of that GameLake adds things the arcades couldn't: a new Daily level every day, combos up to ×5, a Teach me mode where Hops shows where to catch the ball, and online races against a friend on the same levels.",
+          text: "On top of that GameLake adds things the arcades couldn't: endless levels with goals and stars, a boss every 10th level, TNT chains, a new Daily level every day, combos up to ×5, a Teach me mode where Hops shows where to catch the ball, and online races against a friend on the same levels.",
         },
       ],
     },

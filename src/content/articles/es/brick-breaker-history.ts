@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-/** The original layout: eight rows, two each of four colours (drawn here as GameLake shells). */
+/** The original layout: eight rows, two each of four colours (drawn here as GameLake bricks). */
 const classic = [
   "............",
   "............",
@@ -47,9 +47,9 @@ const article: TranslatedArticle = {
             paddle: 150,
             maxWidth: 320,
           },
-          alt: "Un tablero con ocho filas completas de ladrillos: dos filas rosas arriba, luego dos naranjas, dos verdes y dos amarillas abajo, con una perla y un tronco debajo.",
+          alt: "Un tablero con ocho filas completas de ladrillos: dos filas rosas arriba, luego dos naranjas, dos verdes y dos amarillas abajo, con la bola y la pala debajo.",
           caption:
-            "La disposición original de ocho filas (dos filas de cada uno de cuatro colores), dibujada con las conchas de GameLake.",
+            "La disposición original de ocho filas (dos filas de cada uno de cuatro colores), dibujada con los ladrillos de cromo de GameLake.",
         },
         {
           type: "p",
@@ -110,34 +110,34 @@ const article: TranslatedArticle = {
             [
               "Pala que dirige la bola",
               "1976",
-              "El punto del tronco fija el ángulo, hasta unos 62°",
+              "El punto de la pala fija el ángulo",
             ],
             [
               "Bola que se acelera",
               "1976",
-              "Un poco más rápida con cada ladrillo",
+              "Un poco más rápida en los niveles avanzados; una cápsula de Bola rápida que esquivar",
             ],
             [
               "Filas de ladrillos de colores",
               "1976",
-              "Conchas de seis colores",
+              "Ladrillos de cromo relucientes en colores neón",
             ],
-            ["Más de una bola", "1978", "Potenciador Tres perlas"],
+            ["Más de una bola", "1978", "Potenciador Tres bolas"],
             [
               "Potenciadores que caen",
               "1986",
-              "Tronco largo, Tres perlas, Perla lenta, Tronco pegajoso, Tortuga láser",
+              "Pala ancha, Tres bolas, Bola lenta, Pala pegajosa, Láser, Bola de fuego, Escudo, Imán",
             ],
             [
               "Ladrillos duros e irrompibles",
               "Años 80",
-              "Piedras (2 golpes), hielo (3 golpes), rocas con musgo",
+              "Acero (2 golpes), cristal (3 golpes), muros que no se rompen",
             ],
           ],
         },
         {
           type: "p",
-          text: "Además, GameLake añade cosas que las recreativas no podían tener: un nivel Diario nuevo cada día, combos de hasta ×5, un modo Enséñame en el que Hops muestra dónde atrapar la bola y carreras online contra un amigo en los mismos niveles.",
+          text: "Además, GameLake añade cosas que las recreativas no podían tener: niveles sin fin con objetivos y estrellas, un jefe cada 10 niveles, cadenas de TNT, un nivel Diario nuevo cada día, combos de hasta ×5, un modo Enséñame en el que Hops muestra dónde atrapar la bola y carreras online contra un amigo en los mismos niveles.",
         },
       ],
     },

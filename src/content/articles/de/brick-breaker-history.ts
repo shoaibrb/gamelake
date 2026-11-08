@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-/** The original layout: eight rows, two each of four colours (drawn here as GameLake shells). */
+/** The original layout: eight rows, two each of four colours (drawn here as GameLake bricks). */
 const classic = [
   "............",
   "............",
@@ -47,9 +47,9 @@ const article: TranslatedArticle = {
             paddle: 150,
             maxWidth: 320,
           },
-          alt: "Ein Spielfeld mit acht vollen Reihen Steinen: oben zwei rosa Reihen, dann zwei orange, zwei grüne und unten zwei gelbe, darunter eine Perle und ein Baumstamm.",
+          alt: "Ein Spielfeld mit acht vollen Reihen Steinen: oben zwei rosa Reihen, dann zwei orange, zwei grüne und unten zwei gelbe, darunter der Ball und der Schläger.",
           caption:
-            "Die ursprüngliche Anordnung mit acht Reihen (je zwei Reihen in vier Farben), gezeichnet mit den Muscheln von GameLake.",
+            "Die ursprüngliche Anordnung mit acht Reihen (je zwei Reihen in vier Farben), gezeichnet mit den Chrom-Steinen von GameLake.",
         },
         {
           type: "p",
@@ -110,30 +110,30 @@ const article: TranslatedArticle = {
             [
               "Schläger, der den Ball lenkt",
               "1976",
-              "Die Stelle auf dem Stamm bestimmt den Winkel, bis etwa 62°",
+              "Die Stelle auf dem Schläger bestimmt den Winkel",
             ],
-            ["Ball, der schneller wird", "1976", "Mit jedem Stein etwas schneller"],
+            ["Ball, der schneller wird", "1976", "In späteren Leveln etwas schneller; eine Kapsel Schneller Ball zum Ausweichen"],
             [
               "Reihen bunter Steine",
               "1976",
-              "Muscheln in sechs Farben",
+              "Glänzende Chrom-Steine in Neonfarben",
             ],
-            ["Mehr als ein Ball", "1978", "Extra Drei Perlen"],
+            ["Mehr als ein Ball", "1978", "Extra Drei Bälle"],
             [
               "Fallende Extras",
               "1986",
-              "Langer Stamm, Drei Perlen, Langsame Perle, Klebestamm, Laserschildkröte",
+              "Breiter Schläger, Drei Bälle, Langsamer Ball, Klebeschläger, Laser, Feuerball, Schild, Magnet",
             ],
             [
               "Harte und unzerbrechliche Steine",
               "1980er",
-              "Steine (2 Treffer), Eis (3 Treffer), bemooste Felsen",
+              "Stahl (2 Treffer), Kristall (3 Treffer), Mauern, die nie brechen",
             ],
           ],
         },
         {
           type: "p",
-          text: "Dazu bietet GameLake, was die Spielhallen nicht konnten: jeden Tag ein neues Level im Modus Täglich, Combos bis ×5, den Modus Zeig's mir, in dem Hops zeigt, wo du den Ball fangen solltest, und Online-Wettläufe gegen einen Freund auf denselben Levels.",
+          text: "Dazu bietet GameLake, was die Spielhallen nicht konnten: endlose Level mit Zielen und Sternen, einen Boss in jedem 10. Level, TNT-Ketten, jeden Tag ein neues Level im Modus Täglich, Combos bis ×5, den Modus Zeig's mir, in dem Hops zeigt, wo du den Ball fangen solltest, und Online-Wettläufe gegen einen Freund auf denselben Levels.",
         },
       ],
     },

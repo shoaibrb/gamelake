@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-/** The original layout: eight rows, two each of four colours (drawn here as GameLake shells). */
+/** The original layout: eight rows, two each of four colours (drawn here as GameLake bricks). */
 const classic = [
   "............",
   "............",
@@ -47,9 +47,9 @@ const article: TranslatedArticle = {
             paddle: 150,
             maxWidth: 320,
           },
-          alt: "Un terrain de huit rangées pleines de briques : deux rangées roses en haut, puis deux orange, deux vertes et deux jaunes en bas, avec une perle et une bûche en dessous.",
+          alt: "Un terrain de huit rangées pleines de briques : deux rangées roses en haut, puis deux orange, deux vertes et deux jaunes en bas, avec la balle et la raquette en dessous.",
           caption:
-            "La disposition d'origine en huit rangées (deux rangées de chacune des quatre couleurs), dessinée avec les coquillages de GameLake.",
+            "La disposition d'origine en huit rangées (deux rangées de chacune des quatre couleurs), dessinée avec les briques chromées de GameLake.",
         },
         {
           type: "p",
@@ -110,30 +110,30 @@ const article: TranslatedArticle = {
             [
               "Raquette qui dirige la balle",
               "1976",
-              "L'endroit touché sur la bûche fixe l'angle, jusqu'à environ 62°",
+              "L'endroit touché sur la raquette fixe l'angle",
             ],
-            ["Balle qui accélère", "1976", "Un peu plus rapide à chaque brique"],
+            ["Balle qui accélère", "1976", "Un peu plus rapide dans les niveaux avancés ; une capsule Balle rapide à éviter"],
             [
               "Rangées de briques colorées",
               "1976",
-              "Des coquillages de six couleurs",
+              "Des briques chromées brillantes aux couleurs néon",
             ],
-            ["Plusieurs balles", "1978", "Le bonus Trois perles"],
+            ["Plusieurs balles", "1978", "Le bonus Trois balles"],
             [
               "Bonus qui tombent",
               "1986",
-              "Longue bûche, Trois perles, Perle lente, Bûche collante, Tortue laser",
+              "Raquette large, Trois balles, Balle lente, Raquette collante, Laser, Boule de feu, Bouclier, Aimant",
             ],
             [
               "Briques solides et incassables",
               "Années 1980",
-              "Pierres (2 coups), glace (3 coups), rochers moussus",
+              "Acier (2 coups), cristal (3 coups), murs qui ne cassent jamais",
             ],
           ],
         },
         {
           type: "p",
-          text: "En plus, GameLake ajoute ce que les bornes d'arcade ne pouvaient pas offrir : un nouveau niveau Quotidien chaque jour, des combos jusqu'à ×5, un mode Apprends-moi où Hops montre où rattraper la balle, et des courses en ligne contre un ami sur les mêmes niveaux.",
+          text: "En plus, GameLake ajoute ce que les bornes d'arcade ne pouvaient pas offrir : des niveaux sans fin avec objectifs et étoiles, un boss tous les 10 niveaux, des chaînes de TNT, un nouveau niveau Quotidien chaque jour, des combos jusqu'à ×5, un mode Apprends-moi où Hops montre où rattraper la balle, et des courses en ligne contre un ami sur les mêmes niveaux.",
         },
       ],
     },

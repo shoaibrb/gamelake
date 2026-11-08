@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-/** The original layout: eight rows, two each of four colours (drawn here as GameLake shells). */
+/** The original layout: eight rows, two each of four colours (drawn here as GameLake bricks). */
 const classic = [
   "............",
   "............",
@@ -47,9 +47,9 @@ const article: TranslatedArticle = {
             paddle: 150,
             maxWidth: 320,
           },
-          alt: "Sekiz dolu tuğla sırasından oluşan bir saha: en üstte iki pembe sıra, sonra iki turuncu, iki yeşil ve en altta iki sarı sıra; altlarında bir inci ve bir kütük.",
+          alt: "Sekiz dolu tuğla sırasından oluşan bir saha: en üstte iki pembe sıra, sonra iki turuncu, iki yeşil ve en altta iki sarı sıra; altlarında top ve raket.",
           caption:
-            "Sekiz sıralı orijinal düzen (dört rengin her birinden iki sıra), GameLake'in kabuklarıyla çizildi.",
+            "Sekiz sıralı orijinal düzen (dört rengin her birinden iki sıra), GameLake'in krom bloklarıyla çizildi.",
         },
         {
           type: "p",
@@ -110,30 +110,30 @@ const article: TranslatedArticle = {
             [
               "Topu yönlendiren raket",
               "1976",
-              "Kütükteki nokta açıyı belirler, yaklaşık 62°'ye kadar",
+              "Raketteki nokta açıyı belirler",
             ],
-            ["Hızlanan top", "1976", "Her blokla biraz daha hızlı"],
+            ["Hızlanan top", "1976", "İleri bölümlerde biraz daha hızlı; kaçılacak bir Hızlı top kapsülü"],
             [
               "Renkli tuğla sıraları",
               "1976",
-              "Altı renkte kabuklar",
+              "Neon renklerde parlak krom bloklar",
             ],
-            ["Birden fazla top", "1978", "Üç inci güçlendirmesi"],
+            ["Birden fazla top", "1978", "Üç top güçlendirmesi"],
             [
               "Düşen güçlendirmeler",
               "1986",
-              "Uzun kütük, Üç inci, Yavaş inci, Yapışkan kütük, Lazer kaplumbağa",
+              "Geniş raket, Üç top, Yavaş top, Yapışkan raket, Lazer, Ateş topu, Kalkan, Mıknatıs",
             ],
             [
               "Sağlam ve kırılmaz tuğlalar",
               "1980'ler",
-              "Taşlar (2 vuruş), buz (3 vuruş), yosunlu kayalar",
+              "Çelik (2 vuruş), kristal (3 vuruş), hiç kırılmayan duvarlar",
             ],
           ],
         },
         {
           type: "p",
-          text: "Bunların üstüne GameLake, atari salonlarının yapamadığı şeyler ekler: her gün yeni bir Günlük bölüm, ×5'e kadar kombolar, Hops'un topu nerede yakalayacağını gösterdiği bir Öğret modu ve aynı bölümlerde bir arkadaşa karşı çevrim içi yarışlar.",
+          text: "Bunların üstüne GameLake, atari salonlarının yapamadığı şeyler ekler: hedefli ve yıldızlı bitmeyen bölümler, her 10 bölümde bir boss, TNT zincirleri, her gün yeni bir Günlük bölüm, ×5'e kadar kombolar, Hops'un topu nerede yakalayacağını gösterdiği bir Öğret modu ve aynı bölümlerde bir arkadaşa karşı çevrim içi yarışlar.",
         },
       ],
     },

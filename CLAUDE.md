@@ -84,6 +84,15 @@ the same for everyone; shapes, goals clear/turtles/drop/score, specials bomb/rai
 `gl-bubble-stars-<mode>`. Shot counts are tuned with a bot that plays with Teach me's brain (target: Easy ~all wins, Medium ~95%,
 Hard ~80% for the bot); re-run it after changing the generator. Look "Soft Midnight" in `draw.ts`, own music in `audio.ts`.
 
+## Brick Breaker levels
+Sunset Arcade look (Nov 2026: `draw.ts`, own music and effects in `audio.ts`). Endless levels per difficulty (`gen.ts`:
+levels 1–5 are the hand-made ones in `levels.ts`, then `makeLevel(diff, n)` generates level n from diff + n, the same for
+everyone; boss every 10th). New bricks: T TNT (chain blasts), C cages (free a turtle), 1–6 moving bricks, B the boss
+(4×3 cells); goals clear/turtles/coins/boss/score; capsules add fire, shield, magnet and the bad shrink/fast. Stars come
+from balls lost (0 → 3★, 1 → 2★). Progress in `gl-brick-level-<mode>`, stars in `gl-brick-stars-<mode>`. The online race and
+its table plugin only use the hand-made levels (`raceCourse`), so keep `parseLevel`, `pointsFor` and those levels stable.
+The Daily uses `makeDaily` from 2026-11-10 (the old `dailyLevel` before). Check generated levels with a bot after changing `gen.ts`.
+
 ## Air Hockey online
 Real-time (`src/games/airhockey/live.ts`, plugin `tables/src/plugins/airhockey.ts`): each player's browser runs the puck while it is
 on their half and reports it; the other screen glides it from the last report (`predict`, spin-aware). The table only accepts a report
@@ -124,7 +133,7 @@ card backs for card games (CardBoard/`useSponsorBack`; Dominoes uses the same ba
 or `useSponsorLogoImage` for canvas games with `src/games/shared/sponsorDraw.ts`). The logo shows on every end card
 (`SponsorEndBrand`, already in GameShell; own-frame games put it next to `EmbedEndBrand`) and in a spot in the game:
 `SponsorBoardMark` in the middle of DOM boards, the table centre (Air Hockey, Ping Pong), Pinball bumpers, a Mini Golf
-billboard on open water, the bonus item (Snake, Brick Breaker, Bubble Shooter). A new game with a natural spot for a
+billboard on open water, the bonus item (Snake, Brick Breaker's coin bricks, Bubble Shooter). A new game with a natural spot for a
 logo should get one, and its admin hint goes in `LOGO_SPOTS` (AdminPortal). Sponsor jigsaw pictures can also be the
 Daily Jigsaw on chosen dates. Pictures live in D1 `sponsor_art`, served from `/api/sponsor-art/<key>?v=`. Embeds (`/embed/<id>/` and their options) are for other sites: don't change them
 without asking.

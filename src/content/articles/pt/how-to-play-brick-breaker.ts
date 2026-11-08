@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-/** Medium level 1 of the game, as the diagram's example field (same as the English file). */
+/** Um tabuleiro de exemplo: fileiras de aço, fileiras coloridas e dois blocos de moeda. */
 const level = [
   "............",
   "SSSSSSSSSSSS",
@@ -18,22 +18,22 @@ const article: TranslatedArticle = {
   title: "Como jogar Quebra-Blocos: regras, blocos e poderes",
   seoTitle: "Como jogar Quebra-Blocos: regras e poderes | GameLake",
   description:
-    "Como jogar quebra-blocos: mova a raquete, rebata a bola e quebre todos os blocos. Regras, tipos de bloco, poderes, pontos, vidas e a fase diária.",
+    "Como jogar quebra-blocos: mova a raquete, rebata a bola e quebre os blocos. Regras, tipos de bloco, poderes, combos, objetivos, estrelas e a fase diária.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-08",
   answer:
-    "No quebra-blocos você desliza uma raquete pela parte de baixo da tela e rebate uma bola para cima, contra uma parede de blocos. Cada bloco que a bola acerta racha ou quebra; quebre todos para passar de fase. Se a bola passar da raquete, você perde uma vida, então o jogo todo é **manter a bola em jogo** enquanto **mira nos blocos que sobraram**.",
+    "No Quebra-Blocos você move uma raquete na parte de baixo da tela e rebate uma bola contra uma parede de blocos. Cada bloco que a bola acerta racha ou quebra; cumpra o objetivo da fase (quase sempre, limpar o tabuleiro) para passar. Se a bola cair lá embaixo você perde uma vida, então o jogo todo é **manter a bola em jogo** enquanto você **mira nos blocos que sobraram**.",
   sections: [
     {
       heading: "O objetivo do Quebra-Blocos",
       blocks: [
         {
           type: "p",
-          text: "Uma fase de quebra-blocos é uma parede de blocos no alto da tela, uma raquete embaixo e uma bola entre as duas. A bola se move sozinha e quica nas paredes, no teto, nos blocos e na sua raquete. A sua única tarefa é mover a raquete para a bola nunca cair depois dela.",
+          text: "Uma fase de quebra-blocos é uma parede de blocos no alto da tela, uma raquete embaixo e uma bola no meio. A bola anda sozinha e quica nas paredes, no teto, nos blocos e na sua raquete. Seu trabalho principal é mover a raquete para a bola nunca passar dela.",
         },
         {
           type: "p",
-          text: "No GameLake a raquete é um **tronco** flutuante, a bola é uma **pérola** e os blocos são **conchas, pedras e blocos de gelo** num lago. Uma fase termina quando todos os blocos que podem quebrar estão quebrados. Conclua as cinco fases do Fácil, do Médio ou do Difícil para vencer a partida.",
+          text: "No GameLake o jogo tem um visual retrô de **fliperama ao pôr do sol**: um sol neon, um chão quadriculado que brilha, uma **bola brilhante**, uma **raquete cromada** e **blocos cromados reluzentes**. Cada fase tem um objetivo: **limpar o tabuleiro**, **libertar as tartarugas**, **pegar as moedas**, **vencer o chefão** ou **chegar a uma pontuação**. Cumpra e ganhe de 1 a 3 estrelas e a próxima fase.",
         },
         {
           type: "diagram",
@@ -43,9 +43,9 @@ const article: TranslatedArticle = {
             ball: [128, 250],
             maxWidth: 320,
           },
-          alt: "Um campo de Quebra-Blocos: uma fileira de pedras cinza no alto, fileiras de conchas rosa, amarelas, cinza, verdes e azuis embaixo com duas conchas douradas, uma pérola no meio da água e um tronco embaixo.",
+          alt: "Um tabuleiro de quebra-blocos: uma fileira de blocos de aço no alto, fileiras de blocos coloridos embaixo com dois blocos dourados de moeda, outra fileira de aço, a bola no meio e a raquete embaixo.",
           caption:
-            "Fase 1 do Médio: pedras em cima, fileiras de conchas, duas conchas douradas e o tronco esperando embaixo.",
+            "Uma fase de exemplo: aço no alto, fileiras de blocos coloridos, dois blocos de moeda e a raquete esperando embaixo.",
         },
       ],
     },
@@ -55,11 +55,11 @@ const article: TranslatedArticle = {
         {
           type: "ol",
           items: [
-            "**Mova a raquete.** No celular, arraste em qualquer lugar do lago: o tronco acompanha o movimento do seu dedo, então o polegar nunca esconde a pérola. No computador, mova o mouse ou segure as setas.",
-            "**Lance a bola.** A pérola começa parada sobre o tronco. Solte o dedo, clique ou aperte Espaço para mandá-la para cima. Se você esperar, ela sai sozinha depois de alguns segundos.",
-            "**Mantenha a bola quicando.** Coloque o tronco embaixo da pérola toda vez que ela descer. O ponto onde ela cai no tronco decide para onde vai em seguida (veja abaixo).",
-            "**Quebre todos os blocos.** Quando o último bloco quebrável some, a fase está concluída e a próxima começa com a pérola de volta no tronco.",
-            "**Não fique sem vidas.** Uma pérola que passa do tronco afunda no lago e custa uma vida. Você começa com 5 vidas no Fácil e 3 no Médio e no Difícil.",
+            "**Mova a raquete.** Arraste em qualquer lugar para deslizá-la. No celular também tem uma faixa embaixo do tabuleiro para deslizar o polegar, assim ele nunca cobre a bola. No computador, mova o mouse (a raquete acompanha direto) ou use as setas ou A e D.",
+            "**Lance a bola.** A bola começa parada na raquete. Toque, clique ou aperte Espaço para lançá-la.",
+            "**Mantenha a bola quicando.** Coloque a raquete embaixo da bola toda vez que ela descer. O ponto da raquete onde ela cai decide para onde ela vai (veja abaixo).",
+            "**Cumpra o objetivo.** Limpe o tabuleiro, liberte as tartarugas, pegue as moedas, vença o chefão ou chegue à pontuação, o que a fase pedir. Aí a próxima fase abre.",
+            "**Não fique sem vidas.** Cada bola que cai lá embaixo custa uma vida. Cada fase te dá 5 vidas no Fácil e 3 no Médio e no Difícil. Aperte P ou Esc para pausar e use a tela cheia para um tabuleiro maior.",
           ],
         },
       ],
@@ -69,7 +69,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "A bola não volta da raquete como num espelho. O ponto onde ela cai define a nova direção: o **meio** manda quase reto para cima, e quanto mais perto de uma **ponta**, mais ela se inclina para aquele lado, até uns 62 graus da vertical. Essa é a regra mais importante do jogo, porque é assim que você mira.",
+          text: "A bola não rebate na raquete como num espelho. O ponto onde ela cai define a nova direção: o **meio** manda quase reto para cima e, quanto mais perto de uma **ponta**, mais ela inclina para aquele lado. Essa é a regra mais importante do jogo, porque é assim que você mira.",
         },
         {
           type: "diagram",
@@ -81,13 +81,13 @@ const article: TranslatedArticle = {
             to: 300,
             maxWidth: 360,
           },
-          alt: "A raquete de tronco com cinco setas saindo dela: reto para cima no meio, um pouco inclinadas a meio caminho e bem inclinadas em cada ponta.",
+          alt: "A raquete com cinco setas saindo dela: reta para cima no meio, um pouco inclinadas a meio caminho e bem inclinadas em cada ponta.",
           caption:
-            "O ponto onde a pérola cai no tronco define o ângulo: reto para cima no meio, mais inclinada para o lado perto de cada ponta.",
+            "O ponto da raquete onde a bola cai define o ângulo: reto para cima no meio, mais inclinado perto de cada ponta.",
         },
         {
           type: "tip",
-          text: "A bola nunca anda na horizontal. Não importa como quique, ela sempre continua subindo ou descendo num ângulo firme, e se ficar presa num circuito que não quebra nada, o jogo dá um empurrãozinho para ela mudar de caminho.",
+          text: "Quer mirar sem pressa? Pegue uma cápsula de **Raquete grudenta**: a bola gruda quando cai, você desliza até o ponto que quiser e toca para lançar.",
         },
       ],
     },
@@ -96,24 +96,31 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "table",
-          head: ["Bloco", "Golpes para quebrar", "Pontos"],
+          head: ["Bloco", "Golpes para quebrar", "O que saber"],
           rows: [
-            ["Concha (rosa, amarela, verde, azul, roxa, laranja)", "1", "10"],
-            ["Pedra (cinza)", "2", "25"],
-            ["Bloco de gelo", "3", "40"],
+            ["Bloco colorido", "1", "O bloco comum."],
+            ["Bloco de aço", "2", "Racha depois do primeiro golpe."],
+            ["Bloco de cristal", "3", "O mais duro entre os que quebram."],
+            ["Bloco de moeda (dourado)", "1", "Sempre solta uma cápsula."],
             [
-              "Concha dourada (com uma pérola)",
-              "1, e sempre solta um poder",
-              "50",
+              "TNT",
+              "1",
+              "Explode os blocos em volta. Outro TNT na explosão também explode, em cadeia.",
             ],
-            ["Rocha com musgo", "Nunca quebra", "0"],
+            [
+              "Jaula",
+              "2",
+              "Quebrar uma liberta uma tartaruguinha. Algumas fases pedem para libertar todas.",
+            ],
+            ["Bloco que se move", "Varia", "Desliza de um lado para o outro, então escolha a hora do tiro."],
+            ["Parede", "Nunca quebra", "Mire em volta dela."],
           ],
           caption:
-            "As pedras racham no primeiro golpe e o gelo mostra rachaduras mais fundas a cada golpe, então dá para ver quanto falta para quebrarem.",
+            "Os blocos duros mostram rachaduras a cada golpe, então dá para ver quanto falta para quebrarem.",
         },
         {
           type: "p",
-          text: "As rochas com musgo não precisam ser quebradas para concluir a fase. Elas estão lá para atrapalhar: a bola quica nelas, então elas protegem passagens e mudam os ângulos que você precisa usar.",
+          text: "As paredes não precisam ser quebradas. Elas estão lá para atrapalhar: a bola quica nelas, então elas protegem buracos e mudam os ângulos que você precisa usar. A cada 10 fases vem um **chefão**: uma criatura grande de blocos que aguenta muitos golpes, desliza lá em cima e solta cápsulas ruins em você.",
         },
       ],
     },
@@ -122,7 +129,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Alguns blocos soltam uma bolha quando quebram, e toda concha dourada solta. Pegue a bolha com o tronco para ganhar o poder; se perder, ela afunda no lago.",
+          text: "Alguns blocos soltam uma cápsula quando quebram, e todo bloco de moeda solta. Pegue a cápsula com a raquete para ganhar o poder; se perder, ela cai lá embaixo. Quase todas ajudam, mas duas são ruins: desvie delas.",
         },
         {
           type: "diagram",
@@ -141,44 +148,28 @@ const article: TranslatedArticle = {
             dropScale: 2.2,
             maxWidth: 360,
           },
-          alt: "Cinco bolhas de poder em fila: amarela com uma seta dupla, rosa com três pontos, azul com uma espiral, verde-limão com um formato de copo e verde com uma carinha de tartaruga.",
+          alt: "Cinco cápsulas de poder em fila, cada uma com sua cor e seu símbolo.",
           caption:
-            "Da esquerda para a direita: Tronco longo, Três pérolas, Pérola lenta, Tronco grudento e Tartaruga laser.",
+            "Da esquerda para a direita: Raquete larga, Três bolas, Bola lenta, Raquete grudenta e Laser.",
         },
         {
           type: "table",
-          head: ["Poder", "O que faz", "Duração"],
+          head: ["Cápsula", "O que faz"],
           rows: [
+            ["Raquete larga", "Deixa a raquete mais larga."],
+            ["Três bolas", "Te dá três bolas de uma vez."],
+            ["Bola lenta", "Deixa a bola mais devagar."],
             [
-              "Tronco longo",
-              "O tronco fica cerca de metade maior",
-              "14 segundos",
+              "Raquete grudenta",
+              "A bola gruda na raquete quando cai, então você pode se mover e mirar antes de lançar.",
             ],
-            [
-              "Três pérolas",
-              "Cada pérola em jogo se divide em três (até 6 de uma vez)",
-              "Até elas caírem",
-            ],
-            [
-              "Pérola lenta",
-              "A pérola anda a cerca de 60% da velocidade",
-              "10 segundos",
-            ],
-            [
-              "Tronco grudento",
-              "A pérola gruda no tronco quando cai, então você pode se mover e mirar antes de soltá-la",
-              "12 segundos",
-            ],
-            [
-              "Tartaruga laser",
-              "Uma tartaruguinha senta no tronco e dispara nos blocos acima dele duas vezes por segundo",
-              "8 segundos",
-            ],
+            ["Laser", "A raquete dispara lasers nos blocos de cima."],
+            ["Bola de fogo", "A bola atravessa os blocos em vez de quicar."],
+            ["Escudo", "Uma linha embaixo da raquete que salva uma bola."],
+            ["Ímã", "Puxa as cápsulas que caem até a raquete."],
+            ["Encolher (ruim)", "Deixa a raquete menor. Desvie."],
+            ["Bola rápida (ruim)", "Acelera a bola. Desvie."],
           ],
-        },
-        {
-          type: "p",
-          text: "Bolhinhas no canto de cima do lago mostram quais poderes estão ativos e quanto tempo resta para cada um. Perder uma vida desliga todos eles.",
         },
       ],
     },
@@ -187,11 +178,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Cada bloco dá os seus pontos quando quebra. Quebre vários seguidos sem a bola tocar no tronco e você monta um **combo**: do 4º ao 6º bloco os pontos dobram, do 7º ao 9º triplicam, e assim por diante até **×5**. Concluir uma fase soma 200 pontos, e terminar a partida inteira soma 100 para cada vida que sobrou.",
+          text: "Cada bloco dá pontos quando quebra. Quebre vários seguidos sem a bola tocar na raquete e você faz um **combo**: a partir do 4º bloco eles valem **×2**, a partir do 7º **×3**, e continua subindo até **×5**. Assim que a bola toca na raquete, o combo recomeça.",
         },
         {
           type: "p",
-          text: "A bola também acelera um pouco a cada bloco quebrado, então o fim de uma fase é mais rápido do que o começo. No Fácil e no Médio, concluir uma fase devolve uma vida (até um limite), o que deixa uma partida de cinco fases justa para iniciantes.",
+          text: "Sua pontuação decide suas **estrelas**, de 1 a 3. Combos longos e vidas sobrando no final aumentam a pontuação, então uma fase limpa com combos grandes é o caminho para as três estrelas.",
         },
       ],
     },
@@ -201,16 +192,16 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Fácil**: um tronco largo, uma pérola lenta, 5 vidas e fases tranquilas de conchas. Bom para crianças.",
-            "**Médio**: um tronco normal, 3 vidas, mais pedras e gelo e as primeiras rochas com musgo.",
-            "**Difícil**: um tronco curto, uma pérola rápida, nenhuma vida extra e fases em que as rochas escondem os blocos atrás de passagens estreitas.",
-            "**Diário**: uma fase nova todo dia, igual para todo mundo, jogada com as regras do Médio e com ranking próprio.",
-            "**Corrida**: jogue contra um amigo (ou um desconhecido com a Partida rápida) na mesma sequência de fases e com os mesmos poderes. Vence a maior pontuação depois de dois minutos e meio.",
+            "**Fácil, Médio e Difícil**: cada um tem fases sem fim. As 5 primeiras são feitas à mão; depois disso novas fases são criadas, e a fase 25 é a mesma para todo mundo. As fases ficam mais difíceis conforme você avança: mais fileiras, blocos mais duros e uma bola um pouco mais rápida.",
+            "**Vidas**: 5 por fase no Fácil, 3 no Médio e no Difícil.",
+            "**Mapa de fases**: jogue de novo qualquer fase que você já alcançou para ganhar mais estrelas.",
+            "**Diário**: uma fase nova todo dia, igual para todo mundo.",
+            "**Corrida**: jogue contra um amigo (ou um desconhecido com Partida rápida) nas mesmas fases com os mesmos poderes. Vence a maior pontuação quando o tempo acaba.",
           ],
         },
         {
           type: "tip",
-          text: "É novo no jogo? Toque em **Me ensina**. Toda vez que a pérola desce, o Hops desenha onde ela vai cair, um tronco transparente mostrando onde pegá-la e a linha que ela vai seguir até um bloco que ele escolheu, e explica tudo numa frase. A pérola fica um pouco mais lenta, e uma partida com ajuda conta como treino, então fica fora do ranking.",
+          text: "Começando agora? Toque em **Me ensina**. O Hops mostra onde a bola vai cair, onde colocar a raquete para pegá-la e qual bloco ela vai acertar em seguida.",
         },
       ],
     },
@@ -218,23 +209,27 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Qual é o objetivo do Quebra-Blocos?",
-      "Quebrar todos os blocos da tela rebatendo uma bola com a raquete, sem deixar a bola passar da raquete. Cada bola perdida custa uma vida; conclua a fase antes que elas acabem.",
+      "Rebater a bola com a raquete para quebrar blocos sem deixar a bola cair lá embaixo. Cada fase tem um objetivo: limpar o tabuleiro, libertar as tartarugas, pegar as moedas, vencer o chefão ou chegar a uma pontuação.",
     ],
     [
       "Como controlar a raquete no celular?",
-      "Arraste em qualquer lugar do jogo. A raquete acompanha o movimento do seu dedo em vez de ficar embaixo dele, então você pode guiar com o polegar na parte de baixo da tela e continuar vendo a bola.",
+      "Arraste em qualquer lugar do jogo ou deslize o polegar na faixa embaixo do tabuleiro. Assim o polegar nunca cobre a bola. Toque para lançar.",
     ],
     [
-      "Preciso quebrar as rochas cinza?",
-      "Não. As rochas com musgo não quebram e não contam. A fase termina quando todas as conchas, pedras, blocos de gelo e conchas douradas somem.",
+      "Preciso quebrar as paredes?",
+      "Não. As paredes não quebram e não contam. Mire em volta delas ou use os buracos entre elas para colocar a bola acima dos outros blocos.",
     ],
     [
       "O que acontece se eu perder um poder?",
-      "Ele afunda no lago e some. Os poderes são um bônus, então normalmente é melhor deixar um passar do que perder a bola correndo atrás dele.",
+      "Ele cai lá embaixo e some. Os poderes são um bônus, então normalmente é melhor deixar um passar do que perder a bola correndo atrás dele. E Encolher e Bola rápida é melhor deixar passar de propósito.",
     ],
     [
       "Quantas fases existem?",
-      "Cinco fases feitas à mão em cada nível, Fácil, Médio e Difícil, mais uma fase diária nova todo dia. As corridas online usam as fases do Médio e do Difícil em ordem embaralhada.",
+      "Elas não acabam. Fácil, Médio e Difícil começam com 5 fases feitas à mão e depois continuam chegando fases novas, cada vez mais difíceis. A cada 10 fases tem um chefão, e todo dia tem uma fase diária nova.",
+    ],
+    [
+      "Como ganhar 3 estrelas?",
+      "Fazendo mais pontos. Combos longos e vidas sobrando no final aumentam a pontuação, então coloque a bola acima dos blocos, pegue as cápsulas boas e não deixe a bola cair. Dá para jogar de novo qualquer fase pelo mapa de fases.",
     ],
   ],
   related: [

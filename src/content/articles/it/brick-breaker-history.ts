@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-/** The original layout: eight rows, two each of four colours (drawn here as GameLake shells). */
+/** The original layout: eight rows, two each of four colours (drawn here as GameLake bricks). */
 const classic = [
   "............",
   "............",
@@ -47,9 +47,9 @@ const article: TranslatedArticle = {
             paddle: 150,
             maxWidth: 320,
           },
-          alt: "Un campo con otto file piene di mattoni: due file rosa in alto, poi due arancioni, due verdi e due gialle in basso, con una perla e un tronco sotto di loro.",
+          alt: "Un campo con otto file piene di mattoni: due file rosa in alto, poi due arancioni, due verdi e due gialle in basso, con la pallina e la racchetta sotto di loro.",
           caption:
-            "Lo schema originale a otto file (due file per ciascuno dei quattro colori), disegnato con le conchiglie di GameLake.",
+            "Lo schema originale a otto file (due file per ciascuno dei quattro colori), disegnato con i mattoni cromati di GameLake.",
         },
         {
           type: "p",
@@ -110,30 +110,30 @@ const article: TranslatedArticle = {
             [
               "Racchetta che dirige la pallina",
               "1976",
-              "Il punto del tronco dove colpisci decide l'angolo, fino a circa 62°",
+              "Il punto della racchetta dove colpisci decide l'angolo",
             ],
-            ["Pallina che accelera", "1976", "Un po' più veloce a ogni mattone"],
+            ["Pallina che accelera", "1976", "Un po' più veloce nei livelli avanzati; una capsula Palla veloce da schivare"],
             [
               "File di mattoni colorati",
               "1976",
-              "Conchiglie in sei colori",
+              "Mattoni cromati lucidi in colori neon",
             ],
-            ["Più di una pallina", "1978", "Bonus Tre perle"],
+            ["Più di una pallina", "1978", "Bonus Tre palle"],
             [
               "Bonus che cadono",
               "1986",
-              "Tronco lungo, Tre perle, Perla lenta, Tronco appiccicoso, Tartaruga laser",
+              "Racchetta larga, Tre palle, Palla lenta, Racchetta appiccicosa, Laser, Palla di fuoco, Scudo, Calamita",
             ],
             [
               "Mattoni resistenti e indistruttibili",
               "Anni '80",
-              "Pietre (2 colpi), ghiaccio (3 colpi), rocce muschiose",
+              "Acciaio (2 colpi), cristallo (3 colpi), muri che non si rompono mai",
             ],
           ],
         },
         {
           type: "p",
-          text: "In più GameLake aggiunge cose che le sale giochi non potevano offrire: un nuovo livello Ogni giorno, combo fino a ×5, una modalità Insegnami in cui Hops ti mostra dove prendere la pallina e sfide online contro un amico sugli stessi livelli.",
+          text: "In più GameLake aggiunge cose che le sale giochi non potevano offrire: livelli infiniti con obiettivi e stelle, un boss ogni 10 livelli, catene di TNT, un nuovo livello Ogni giorno, combo fino a ×5, una modalità Insegnami in cui Hops ti mostra dove prendere la pallina e sfide online contro un amico sugli stessi livelli.",
         },
       ],
     },

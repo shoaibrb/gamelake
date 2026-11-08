@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-/** A wall with one open column: the classic chance to get the pearl above the bricks. */
+/** Un muro con una columna abierta: la ocasión clásica de meter la bola por encima de los ladrillos. */
 const gap = [
   "............",
   "aaaaaaaaa.aa",
@@ -17,18 +17,18 @@ const article: TranslatedArticle = {
   title: "Trucos de Brick Breaker: cómo apuntar y superar niveles rápido",
   seoTitle: "Trucos de Brick Breaker: apunta y supera niveles | GameLake",
   description:
-    "Trucos de Brick Breaker: apunta con los extremos de la pala, abre un túnel sobre los ladrillos, haz combos, usa bien los potenciadores y acaba rápido.",
+    "Trucos de Brick Breaker: apunta con los extremos de la pala, abre un túnel sobre los ladrillos, haz combos, usa bien la TNT y los potenciadores y vence a los jefes.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-08",
   answer:
-    "Para jugar bien a Brick Breaker, **apunta con la pala**: el centro manda la bola recta hacia arriba y los extremos la sacan muy inclinada. Úsalo para **abrir un hueco y meter la bola por encima de los ladrillos**, donde rompe muchos ella sola. No apartes la vista de la bola por mirar los potenciadores, y guarda los tiros inclinados desde los extremos para los últimos ladrillos.",
+    "Para jugar bien a Brick Breaker, **apunta con la pala**: el centro manda la bola recta hacia arriba y los extremos la sacan muy inclinada. Úsalo para **abrir un hueco y meter la bola por encima de los ladrillos**, donde rompe muchos ella sola y suma un gran combo. No apartes la vista de la bola por mirar las cápsulas, esquiva las malas y guarda los tiros inclinados desde los extremos para los últimos ladrillos.",
   sections: [
     {
       heading: "1. Apunta con la pala, no con la suerte",
       blocks: [
         {
           type: "p",
-          text: "En todos los juegos de romper ladrillos puedes dirigir la bola con la pala. En GameLake, el punto donde cae la perla en el tronco decide su nueva dirección: el centro la manda casi recta hacia arriba, a mitad de camino sale un poco inclinada y en el mismo extremo sale con el ángulo más inclinado, unos 62 grados respecto a la vertical.",
+          text: "Todos los juegos de romper ladrillos te dejan dirigir la bola con la pala. En GameLake, el punto donde la bola cae en la pala cromada decide su nueva dirección: el centro la manda casi recta hacia arriba, a mitad de camino sale un poco inclinada y en el mismo extremo sale con el ángulo más cerrado.",
         },
         {
           type: "diagram",
@@ -40,17 +40,17 @@ const article: TranslatedArticle = {
             to: 300,
             maxWidth: 360,
           },
-          alt: "La pala de tronco con cinco flechas que salen de ella: recta hacia arriba desde el centro, un poco inclinadas desde la mitad de cada lado y muy inclinadas desde cada extremo.",
+          alt: "La pala con cinco flechas que salen de ella: recta hacia arriba desde el centro, un poco inclinadas desde la mitad y muy inclinadas desde cada extremo.",
           caption:
-            "El centro del tronco manda la perla recta hacia arriba; los extremos la mandan hacia los lados.",
+            "El centro de la pala manda la bola recta hacia arriba; los extremos la mandan hacia los lados.",
         },
         {
           type: "p",
-          text: "Así que, si quieres que la bola vaya a la izquierda, atrápala con la parte **izquierda** de la pala; para que vaya a la derecha, con la parte **derecha**. Muévete un momento antes y deja que la bola caiga donde quieres, en lugar de perseguirla en el último segundo, que casi siempre acaba en un golpe con el centro.",
+          text: "Así que, si quieres que la bola vaya a la izquierda, atrápala con la parte **izquierda** de la pala; para mandarla a la derecha, con la parte **derecha**. Muévete un momento antes y deja que la bola caiga donde quieres, en lugar de perseguirla en el último segundo, que casi siempre acaba en un golpe con el centro. En el móvil, desliza el pulgar por la franja bajo el tablero para ver todo el campo.",
         },
         {
           type: "tip",
-          text: "¿Cuesta imaginarlo? Activa **Enséñame** y Hops te lo dibuja todo: dónde caerá la perla, un tronco transparente que muestra dónde atraparla y la línea que seguirá hasta el ladrillo que él ha elegido. Las partidas con ayuda son de práctica y no cuentan para la clasificación.",
+          text: "¿Te cuesta imaginarlo? Activa **Enséñame** y Hops te lo enseña: dónde caerá la bola, dónde poner la pala y qué ladrillo va a golpear.",
         },
       ],
     },
@@ -59,11 +59,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Lo mejor que puede pasar en un nivel de romper ladrillos es que la bola se cuele **detrás** del muro. Ahí arriba rebota entre el techo y la parte trasera de los ladrillos, rompiendo uno tras otro sin volver hacia ti. También es la forma de hacer los combos más grandes.",
+          text: "Lo mejor que te puede pasar en un nivel es que la bola se meta **detrás** del muro. Allí arriba rebota entre el techo y la parte trasera de los ladrillos, rompiendo uno tras otro sin volver hacia ti. Así es también como se hacen los combos más grandes.",
         },
         {
           type: "p",
-          text: "Para conseguirlo, elige una columna (normalmente cerca de una pared lateral, donde es fácil apuntar) y sigue golpeándola hasta abrirla de arriba abajo. Después manda la bola por ese túnel con un tiro inclinado desde el extremo de la pala.",
+          text: "Para llegar ahí, elige una columna (mejor cerca de una pared lateral, donde es fácil apuntar) y golpéala hasta abrirla del todo. Luego manda la bola por ese túnel con un tiro inclinado desde el extremo de la pala. Si el nivel tiene muros, busca los huecos entre ellos: son túneles ya hechos.",
         },
         {
           type: "diagram",
@@ -74,9 +74,9 @@ const article: TranslatedArticle = {
             shot: { u: 0.4, seconds: 4 },
             maxWidth: 340,
           },
-          alt: "Cinco filas de conchas con una columna abierta cerca del lado derecho. Una línea de puntos sube desde el tronco, rebota en la pared derecha, pasa por la columna abierta y luego zigzaguea por arriba, con muchas conchas de la fila superior difuminadas donde las rompió.",
+          alt: "Cinco filas de ladrillos con una columna abierta cerca del lado derecho. Una línea de puntos sube desde la pala, rebota en la pared derecha, pasa por la columna abierta y zigzaguea por arriba, con muchos ladrillos de la fila de arriba difuminados donde los rompió.",
           caption:
-            "Trazado con la física del propio juego: un tiro por la columna abierta y la perla va rompiendo la parte trasera del muro (las conchas difuminadas están rotas).",
+            "Un tiro por la columna abierta y la bola va rompiendo la parte trasera del muro (los ladrillos difuminados están rotos).",
         },
       ],
     },
@@ -85,14 +85,14 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Los puntos se multiplican mientras la bola sigue rompiendo ladrillos sin tocar tu pala. En GameLake cada ladrillo suma uno al combo: del 4.º al 6.º ladrillo puntúan ×2, del 7.º al 9.º ×3, y a partir del 13.º cada ladrillo puntúa ×5. Un tiro por un túnel como el de arriba vale muchísimo más que los mismos ladrillos rotos de uno en uno.",
+          text: "Los puntos se multiplican mientras la bola sigue rompiendo ladrillos sin tocar la pala: desde el 4.º ladrillo valen ×2, desde el 7.º ×3, y el multiplicador sigue subiendo hasta ×5. Un tiro por un túnel como el de arriba vale mucho más que los mismos ladrillos rotos uno a uno, y más puntos son más estrellas.",
         },
         {
           type: "ul",
           items: [
-            "Rompe los **ladrillos duros** (piedras y hielo) durante un combo cuando puedas: un bloque de hielo vale 40 puntos, así que con ×5 son 200.",
-            "**Tres perlas** es una máquina de combos. Varias perlas rompen ladrillos mientras el combo sube, y el combo solo vuelve a cero cuando una de ellas toca el tronco.",
-            "Los disparos de la **Tortuga láser** también cuentan: cada ladrillo que rompe suma al combo.",
+            "La **TNT** es un regalo para el combo: una explosión rompe los ladrillos de alrededor y, si hay más TNT cerca, estalla toda la cadena. Dale cuando esté junto a ladrillos duros de acero o de cristal.",
+            "**Tres bolas** es una máquina de combos. Varias bolas rompen ladrillos mientras el combo sube, y solo se reinicia cuando una bola toca la pala.",
+            "La **Bola de fuego** atraviesa los ladrillos, así que un tiro de fuego contra un muro grueso puede romper toda una línea de una vez.",
           ],
         },
       ],
@@ -102,37 +102,49 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Perder una vida cuesta más de lo que te da cualquier potenciador, y además al perder una vida se apagan todos los potenciadores que tengas. Así que la regla es sencilla: **la bola es lo primero**. Ve a por una burbuja que cae solo cuando la bola esté arriba y alejándose de ti.",
+          text: "Perder una vida cuesta más de lo que te da cualquier potenciador. Así que la regla es sencilla: **la bola es lo primero**. Ve a por una cápsula solo cuando la bola esté arriba y alejándose de ti. Y apréndete las dos malas, **Encoger** y **Bola rápida**: deja que caigan.",
         },
         {
           type: "table",
-          head: ["Potenciador", "Mejor uso"],
+          head: ["Potenciador", "Cómo sacarle partido"],
           rows: [
             [
-              "Tronco largo",
-              "Relájate y prueba tiros inclinados desde los extremos; un tronco más ancho perdona las atrapadas tardías.",
+              "Pala ancha",
+              "Relájate y prueba tiros inclinados desde los extremos; una pala más ancha perdona las paradas tardías.",
             ],
             [
-              "Tres perlas",
-              "Apunta las perlas extra a un túnel o a los ladrillos duros; no intentes salvar las tres.",
+              "Tres bolas",
+              "Manda las bolas extra a un túnel o a los ladrillos duros; no intentes salvar las tres.",
             ],
             [
-              "Perla lenta",
-              "Perfecta para los últimos ladrillos, cuando necesitas atrapadas cuidadosas y precisas.",
+              "Bola lenta",
+              "Perfecta para los últimos ladrillos, cuando necesitas paradas tranquilas y precisas.",
             ],
             [
-              "Tronco pegajoso",
-              "Atrapa la perla, desliza el tronco adonde quieras y levanta el dedo para mandarla justo adonde apuntas.",
+              "Pala pegajosa",
+              "Atrapa, deslízate adonde quieras y toca para lanzar la bola justo donde apuntas.",
             ],
             [
-              "Tortuga láser",
-              "Pon el tronco debajo de una columna de piedras o de hielo y deja que los disparos la vayan deshaciendo.",
+              "Láser",
+              "Coloca la pala bajo una columna de acero o cristal y deja que los láseres la vayan rompiendo.",
+            ],
+            [
+              "Bola de fuego",
+              "Mándala a la parte más gruesa del muro o directa al jefe.",
+            ],
+            [
+              "Escudo",
+              "Una red de seguridad para una bola: buen momento para probar un tiro arriesgado.",
+            ],
+            [
+              "Imán",
+              "Las cápsulas vienen a ti y puedes seguir mirando la bola. Ojo: también atrae las malas.",
             ],
           ],
         },
         {
           type: "p",
-          text: "Las conchas doradas siempre sueltan un potenciador, así que rómpelas pronto: cuanto antes llegue el poder, más parte del nivel te ayudará.",
+          text: "Los ladrillos de moneda siempre sueltan un potenciador, así que rómpelos pronto: cuanto antes llegue el poder, más parte del nivel te ayuda. En los niveles de «recoger las monedas», además, son el objetivo.",
         },
       ],
     },
@@ -141,14 +153,18 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Los dos o tres últimos ladrillos son los que más tiempo se llevan en un nivel. Dos costumbres ayudan:",
+          text: "Los dos o tres últimos ladrillos son los que más tiempo se llevan de un nivel. Dos costumbres ayudan:",
         },
         {
           type: "ol",
           items: [
-            "**Mira dónde está el ladrillo y luego apunta.** A un ladrillo junto a una pared lateral se le da mejor con un tiro inclinado desde el extremo contrario de la pala, rebotando en la pared por el camino.",
-            "**Cambia el ángulo si sigues fallando.** Si la bola sube y baja siempre por el mismo camino, atrápala con otra parte de la pala. (Si una bola da vueltas por el mismo bucle durante un rato sin romper nada, el juego también la inclina un poco para que no pueda repetirlo para siempre.)",
+            "**Mira dónde está el ladrillo y apunta a él.** A un ladrillo junto a una pared lateral se le da mejor con un tiro inclinado desde el extremo contrario de la pala, rebotando en la pared por el camino. Los ladrillos móviles se deslizan de lado a lado: tira adonde van, no adonde están.",
+            "**Cambia el ángulo si fallas una y otra vez.** Si la bola sube y baja siempre por el mismo camino, atrápala con otra parte de la pala.",
           ],
+        },
+        {
+          type: "p",
+          text: "Mira también el objetivo del nivel. En uno de «liberar a las tortugas» solo tienes que romper las jaulas (2 golpes cada una), y en uno de «llegar a una puntuación» puedes olvidarte del último ladrillo en cuanto tengas los puntos.",
         },
       ],
     },
@@ -157,7 +173,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "La bola va un poco más rápido con cada ladrillo que rompes, así que cada nivel termina más rápido de lo que empezó, y Difícil empieza más rápido y con un tronco más corto. Deja la pala cerca del centro mientras la bola está arriba, para no estar nunca a más de media pantalla de donde va a caer. En el móvil, arrastra con el pulgar en la parte baja de la pantalla: el tronco sigue el movimiento de tu dedo, así que puedes mantener toda la mano fuera del camino.",
+          text: "Los niveles avanzados tienen más filas, ladrillos más duros y una bola un poco más rápida, y la cápsula de Bola rápida la acelera aún más. Mantén la pala cerca del centro mientras la bola está arriba, así nunca estarás a más de media pantalla de donde baje. La pantalla completa agranda el tablero, y en el móvil eso ayuda mucho.",
+        },
+        {
+          type: "p",
+          text: "Cada 10 niveles toca un **jefe**: un gran bicho de ladrillos que aguanta muchos golpes, se desliza por arriba y suelta cápsulas malas. Esquiva lo que suelta, mantén la bola viva y ve desgastándolo; con Bola de fuego o Láser el combate dura mucho menos.",
         },
       ],
     },
@@ -165,23 +185,23 @@ const article: TranslatedArticle = {
   faq: [
     [
       "¿Cómo se apunta en Brick Breaker?",
-      "Con la pala. El punto donde cae la bola fija el ángulo: el centro la manda casi recta hacia arriba y los extremos la sacan inclinada hasta unos 62 grados. Atrápala con la parte izquierda para mandarla a la izquierda y con la derecha para mandarla a la derecha.",
+      "Con la pala. El punto donde cae la bola fija el ángulo: el centro la manda casi recta hacia arriba y los extremos la sacan muy inclinada. Atrápala con la parte izquierda para mandarla a la izquierda y con la derecha para mandarla a la derecha.",
     ],
     [
       "¿Cuál es la mejor estrategia en Brick Breaker?",
-      "Abre una columna cerca de una pared lateral y manda la bola por ella. Cuando la bola está por encima de los ladrillos, rompe muchos ella sola y hace un gran combo, mientras tú solo esperas a que vuelva.",
+      "Abrir una columna cerca de una pared lateral y mandar la bola por ella. Cuando la bola está por encima de los ladrillos, rompe muchos ella sola y suma un gran combo mientras tú esperas a que vuelva.",
     ],
     [
       "¿Cómo se consigue una puntuación alta?",
-      "Con combos largos. Los puntos se multiplican mientras la bola sigue rompiendo ladrillos sin tocar la pala, hasta ×5 en GameLake, así que los tiros por un túnel y las varias perlas a la vez suman mucho más que los golpes sueltos. Terminar una partida con vidas de sobra también da un bonus.",
+      "Con combos largos. Los puntos se multiplican mientras la bola rompe ladrillos sin tocar la pala, hasta ×5, así que los túneles, las cadenas de TNT y las tres bolas puntúan mucho más que los golpes sueltos. Las vidas que te quedan al final también suben la puntuación.",
     ],
     [
-      "¿Cómo evito que la bola vaya y venga siempre por el mismo camino?",
-      "Atrápala con otra parte de la pala para cambiar su ángulo. Además, GameLake nunca deja que la bola vaya en horizontal, y la inclina un poco si da vueltas un rato sin romper nada.",
+      "¿Cómo se vence a un jefe?",
+      "Primero mantén la bola viva y golpea al jefe cada vez que se cruce en su camino. Esquiva las cápsulas malas que suelta y atrapa una Bola de fuego o un Láser si caen: acaban con él mucho más rápido.",
     ],
     [
       "¿Hay que atrapar siempre los potenciadores?",
-      "No. Solo cuando la bola esté arriba y a salvo. Perder un potenciador no cuesta nada, pero perder la bola te cuesta una vida y apaga todos los potenciadores que tengas.",
+      "No. Solo cuando la bola está bien arriba, y nunca Encoger ni Bola rápida. Dejar escapar un potenciador bueno no cuesta nada, pero perder la bola te cuesta una vida.",
     ],
   ],
   related: [

@@ -1,6 +1,6 @@
 import type { Article } from "../types";
 
-/** Medium level 1 of the game, as the diagram's example field. */
+/** An example field: steel rows, colour rows and two coin bricks. */
 const level = [
   "............",
   "SSSSSSSSSSSS",
@@ -17,22 +17,22 @@ const article: Article = {
   title: "How to Play Brick Breaker: Rules, Bricks and Power-Ups",
   seoTitle: "How to Play Brick Breaker: Rules & Power-Ups | GameLake",
   description:
-    "How to play Brick Breaker: move the paddle, bounce the ball, break every brick. Rules, brick types, power-ups, scoring, lives and the Daily level.",
+    "How to play Brick Breaker: move the paddle, bounce the ball, break the bricks. Rules, brick types, power-ups, combos, level goals, stars and the Daily level.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-08",
   answer:
-    "In Brick Breaker you slide a paddle along the bottom of the screen and bounce a ball up into a wall of bricks. Every brick the ball hits cracks or breaks; clear them all to win the level. If the ball gets past your paddle you lose a life, so the whole game is about **keeping the ball in play** while you **aim it at the bricks that are left**.",
+    "In Brick Breaker you slide a paddle along the bottom of the screen and bounce a ball up into a wall of bricks. Every brick the ball hits cracks or breaks; reach the level's goal (usually: clear the board) to win. If the ball drops off the bottom you lose a life, so the whole game is about **keeping the ball in play** while you **aim it at the bricks that are left**.",
   sections: [
     {
       heading: "The goal of Brick Breaker",
       blocks: [
         {
           type: "p",
-          text: "A brick breaker level is a wall of bricks at the top of the screen, a paddle at the bottom and a ball between them. The ball moves on its own and bounces off the walls, the ceiling, the bricks and your paddle. Your only job is to move the paddle so the ball never falls past it.",
+          text: "A brick breaker level is a wall of bricks at the top of the screen, a paddle at the bottom and a ball between them. The ball moves on its own and bounces off the walls, the ceiling, the bricks and your paddle. Your main job is to move the paddle so the ball never drops past it.",
         },
         {
           type: "p",
-          text: "On GameLake the paddle is a floating **log**, the ball is a **pearl** and the bricks are **shells, stones and blocks of ice** on a lake. A level is cleared when every brick that can break has broken. Clear all five levels of Easy, Medium or Hard to win the run.",
+          text: "On GameLake the game has a retro **Sunset Arcade** look: a neon sunset, a glowing grid floor, a **glowing ball**, a **chrome paddle** and **glossy chrome bricks**. Each level has a goal: **clear the board**, **free the turtles**, **collect the coins**, **beat the boss** or **reach a score**. Reach it and you earn 1 to 3 stars and unlock the next level.",
         },
         {
           type: "diagram",
@@ -42,9 +42,9 @@ const article: Article = {
             ball: [128, 250],
             maxWidth: 320,
           },
-          alt: "A Brick Breaker field: a row of grey stones at the top, rows of pink, yellow, grey, green and blue shells below with two golden shells, a pearl in the middle of the water and a log paddle at the bottom.",
+          alt: "A Brick Breaker field: a row of steel bricks at the top, rows of colour bricks below with two gold coin bricks, another row of steel, the ball in the middle and the paddle at the bottom.",
           caption:
-            "Medium level 1: stones on top, rows of shells, two golden shells and the log waiting at the bottom.",
+            "An example level: steel on top, rows of colour bricks, two coin bricks and the paddle waiting at the bottom.",
         },
       ],
     },
@@ -54,11 +54,11 @@ const article: Article = {
         {
           type: "ol",
           items: [
-            "**Move the paddle.** On a phone, drag anywhere on the lake: the log follows your finger's movement, so your thumb never hides the ball. On a computer, move the mouse or hold the arrow keys.",
-            "**Launch the ball.** The pearl starts resting on the log. Lift your finger, click or press Space to send it up. If you wait, it goes by itself after a few seconds.",
-            "**Keep it bouncing.** Get the log under the pearl every time it comes down. Where it lands on the log decides where it goes next (see below).",
-            "**Break every brick.** When the last breakable brick goes, the level is cleared and the next one starts with the pearl back on the log.",
-            "**Don't run out of lives.** A pearl that falls past the log sinks into the lake and costs one life. You start with 5 lives on Easy and 3 on Medium and Hard.",
+            "**Move the paddle.** Drag anywhere to slide it. On a phone there's also a strip under the board to slide your thumb in, so your thumb never covers the ball. On a computer, move the mouse (the paddle follows it directly) or use the arrow keys or A and D.",
+            "**Launch the ball.** The ball starts resting on the paddle. Tap, click or press Space to send it up.",
+            "**Keep it bouncing.** Get the paddle under the ball every time it comes down. Where it lands on the paddle decides where it goes next (see below).",
+            "**Reach the goal.** Clear the board, free the turtles, collect the coins, beat the boss or reach the target score, whatever the level asks for. Then the next level opens.",
+            "**Don't run out of lives.** A ball that drops off the bottom costs one life. Each level gives you 5 lives on Easy and 3 on Medium and Hard. Press P or Esc to pause, and use full screen for a bigger board.",
           ],
         },
       ],
@@ -68,7 +68,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "The ball doesn't just mirror off the paddle. The spot it lands on sets its new direction: the **middle** sends it almost straight up, and the further out towards an **end**, the more it leans to that side, up to about 62 degrees from straight up. This is the most important rule in the game, because it's how you aim.",
+          text: "The ball doesn't just mirror off the paddle. The spot it lands on sets its new direction: the **middle** sends it almost straight up, and the further out towards an **end**, the more it leans to that side. This is the most important rule in the game, because it's how you aim.",
         },
         {
           type: "diagram",
@@ -80,13 +80,13 @@ const article: Article = {
             to: 300,
             maxWidth: 360,
           },
-          alt: "The log paddle with five arrows rising from it: straight up from the middle, leaning out a little from halfway along, and leaning out steeply from each end.",
+          alt: "The paddle with five arrows rising from it: straight up from the middle, leaning out a little from halfway along, and leaning out steeply from each end.",
           caption:
-            "Where the pearl lands on the log sets its angle: straight up from the middle, steeper to the side towards each end.",
+            "Where the ball lands on the paddle sets its angle: straight up from the middle, steeper to the side towards each end.",
         },
         {
           type: "tip",
-          text: "The ball can never fly flat. However it bounces, it always keeps climbing or falling at a steady angle, and if it ever gets stuck in a loop that breaks nothing, the game nudges it onto a new path.",
+          text: "Want to aim with no hurry? Catch a **Sticky paddle** capsule: the ball sticks when it lands, you slide to the spot you want, then tap to launch it.",
         },
       ],
     },
@@ -95,24 +95,31 @@ const article: Article = {
       blocks: [
         {
           type: "table",
-          head: ["Brick", "Hits to break", "Points"],
+          head: ["Brick", "Hits to break", "What to know"],
           rows: [
-            ["Shell (pink, yellow, green, blue, purple, orange)", "1", "10"],
-            ["Stone (grey)", "2", "25"],
-            ["Ice block", "3", "40"],
+            ["Colour brick", "1", "The everyday brick."],
+            ["Steel brick", "2", "Cracks after the first hit."],
+            ["Crystal brick", "3", "The toughest brick you can break."],
+            ["Coin brick (gold)", "1", "Always drops a power-up capsule."],
             [
-              "Golden shell (with a pearl)",
-              "1, and it always drops a power-up",
-              "50",
+              "TNT",
+              "1",
+              "Blows up the bricks around it. Other TNT in the blast goes off too, in a chain.",
             ],
-            ["Mossy rock", "Never breaks", "0"],
+            [
+              "Cage",
+              "2",
+              "Breaking it frees a little turtle. Some levels ask you to free them all.",
+            ],
+            ["Moving brick", "Varies", "Slides side to side, so time your shot."],
+            ["Wall", "Never breaks", "Aim around it."],
           ],
           caption:
-            "Stones crack after the first hit and ice shows deeper cracks with each hit, so you can see how close they are to breaking.",
+            "Tough bricks show cracks as you hit them, so you can see how close they are to breaking.",
         },
         {
           type: "p",
-          text: "Mossy rocks don't need to be broken to clear a level. They're there to get in the way: the ball bounces off them, so they guard gaps and change the angles you have to use.",
+          text: "Walls don't need to be broken. They're there to get in the way: the ball bounces off them, so they guard gaps and change the angles you have to use. Every 10th level is a **boss**: a big brick creature that takes many hits, slides across the top and drops nasty capsules at you.",
         },
       ],
     },
@@ -121,7 +128,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Some bricks drop a bubble when they break, and every golden shell does. Catch the bubble with the log to get its power; miss it and it sinks into the lake.",
+          text: "Some bricks drop a capsule when they break, and every coin brick does. Catch the capsule with the paddle to get its power; miss it and it falls off the bottom. Most capsules help you, but two are bad, so dodge them.",
         },
         {
           type: "diagram",
@@ -140,44 +147,28 @@ const article: Article = {
             dropScale: 2.2,
             maxWidth: 360,
           },
-          alt: "Five power-up bubbles in a row: yellow with a double arrow, pink with three dots, blue with a spiral, lime with a cup shape and green with a little turtle face.",
+          alt: "Five power-up capsules in a row, each with its own colour and symbol.",
           caption:
-            "From left to right: Long log, Three pearls, Slow pearl, Sticky log and Laser turtle.",
+            "From left to right: Wide paddle, Three balls, Slow ball, Sticky paddle and Laser.",
         },
         {
           type: "table",
-          head: ["Power-up", "What it does", "How long"],
+          head: ["Capsule", "What it does"],
           rows: [
+            ["Wide paddle", "Makes the paddle wider."],
+            ["Three balls", "Gives you three balls at once."],
+            ["Slow ball", "Slows the ball down."],
             [
-              "Long log",
-              "The log grows about half as long again",
-              "14 seconds",
+              "Sticky paddle",
+              "The ball sticks to the paddle when it lands, so you can move and aim before you launch it.",
             ],
-            [
-              "Three pearls",
-              "Every pearl in play splits into three (up to 6 at once)",
-              "Until they fall",
-            ],
-            [
-              "Slow pearl",
-              "The pearl moves at about 60% of its speed",
-              "10 seconds",
-            ],
-            [
-              "Sticky log",
-              "The pearl sticks to the log when it lands, so you can move and aim before letting go",
-              "12 seconds",
-            ],
-            [
-              "Laser turtle",
-              "A little turtle sits on the log and zaps the bricks above it twice a second",
-              "8 seconds",
-            ],
+            ["Laser", "The paddle fires lasers at the bricks above it."],
+            ["Fireball", "The ball goes straight through bricks instead of bouncing."],
+            ["Shield", "A line under the paddle that saves one ball."],
+            ["Magnet", "Pulls falling capsules to the paddle."],
+            ["Shrink (bad)", "Makes the paddle smaller. Dodge it."],
+            ["Fast ball (bad)", "Speeds the ball up. Dodge it."],
           ],
-        },
-        {
-          type: "p",
-          text: "Small bubbles in the top corner of the lake show which power-ups are on and how much time each has left. Losing a life ends them all.",
         },
       ],
     },
@@ -186,11 +177,11 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Each brick scores its points when it breaks. Break several in a row without the ball touching the log and you build a **combo**: the 4th to 6th bricks score double, the 7th to 9th triple, and so on up to **×5**. Clearing a level adds 200 points, and finishing a whole run adds 100 for every life you have left.",
+          text: "Each brick scores points when it breaks. Break several in a row without the ball touching the paddle and you build a **combo**: from the 4th brick they score **×2**, from the 7th **×3**, and it keeps climbing up to **×5**. As soon as the ball touches the paddle, the combo starts again.",
         },
         {
           type: "p",
-          text: "The ball also speeds up a little with every brick you break, so the end of a level is faster than the start. On Easy and Medium, clearing a level gives back one life (up to a limit), which makes a full five-level run fair for beginners.",
+          text: "Your score decides your **stars**, from 1 to 3. Long combos and lives left at the end raise it, so a clean level with big combos is how you get three stars.",
         },
       ],
     },
@@ -200,16 +191,16 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "**Easy**: a wide log, a slow pearl, 5 lives and friendly shell levels. Good for young players.",
-            "**Medium**: a normal log, 3 lives, more stones and ice, and the first mossy rocks.",
-            "**Hard**: a short log, a fast pearl, no extra lives, and levels where rocks hide the bricks behind narrow gaps.",
-            "**Daily**: one new level every day, the same for everyone, played on Medium rules with its own leaderboard.",
-            "**Race**: play a friend (or a stranger with Quick match) on the same course of levels with the same power-ups. The best score after two and a half minutes wins.",
+            "**Easy, Medium and Hard**: each has endless levels. The first 5 are hand-made; after that new levels are made for you, and level 25 is the same level for everyone. Levels get harder as you go, with more rows, tougher bricks and a slightly faster ball.",
+            "**Lives**: 5 per level on Easy, 3 on Medium and Hard.",
+            "**Level map**: replay any level you've reached to get more stars.",
+            "**Daily**: one new level every day, the same for everyone.",
+            "**Race**: play a friend (or a stranger with Quick match) on the same levels with the same power-ups. The best score when the clock stops wins.",
           ],
         },
         {
           type: "tip",
-          text: "New to the game? Press **Teach me**. Each time the pearl falls, Hops draws where it will come down, a faint log showing where to catch it, and the line it will then take to a brick he picked, and says it in one sentence. The pearl moves a little slower, and a coached run counts as practice, so it stays off the leaderboard.",
+          text: "New to the game? Press **Teach me**. Hops shows where the ball will come down, where to put the paddle to catch it and which brick it will hit next.",
         },
       ],
     },
@@ -217,23 +208,27 @@ const article: Article = {
   faq: [
     [
       "What is the goal of Brick Breaker?",
-      "Break every brick on the screen by bouncing a ball off your paddle, without letting the ball fall past the paddle. Each ball you lose costs a life; clear the level before you run out.",
+      "Bounce the ball off your paddle to break bricks, without letting the ball drop off the bottom. Each level has a goal: clear the board, free the turtles, collect the coins, beat the boss or reach a score.",
     ],
     [
       "How do you control the paddle on a phone?",
-      "Drag anywhere on the game. The paddle follows the movement of your finger rather than sitting under it, so you can steer with your thumb low on the screen and still see the ball.",
+      "Drag anywhere on the game, or slide your thumb in the strip under the board. That way your thumb never covers the ball. Tap to launch.",
     ],
     [
-      "Do I have to break the grey rocks?",
-      "No. Mossy rocks can't be broken and don't count. A level is cleared when every shell, stone, ice block and golden shell is gone.",
+      "Do I have to break the walls?",
+      "No. Walls can't be broken and don't count. Aim around them, or use the gaps between them to get the ball above the other bricks.",
     ],
     [
       "What happens when I miss a power-up?",
-      "It sinks into the lake and is gone. Power-ups are a bonus, so it's usually better to let one go than to lose the ball chasing it.",
+      "It falls off the bottom and is gone. Power-ups are a bonus, so it's usually better to let one go than to lose the ball chasing it. And Shrink and Fast ball are best missed on purpose.",
     ],
     [
       "How many levels are there?",
-      "Five hand-made levels each on Easy, Medium and Hard, plus a new Daily level every day. Online races use the Medium and Hard levels in a shuffled order.",
+      "There's no end. Easy, Medium and Hard each start with 5 hand-made levels, then new levels keep coming and get harder as you go. Every 10th level is a boss, and there's a new Daily level every day.",
+    ],
+    [
+      "How do I get 3 stars?",
+      "Score higher. Long combos and lives left at the end both raise your score, so keep the ball above the bricks, catch the good capsules and don't drop the ball. You can replay any level from the level map.",
     ],
   ],
   related: [

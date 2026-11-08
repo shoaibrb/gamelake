@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-/** A wall with one open column: the classic chance to get the pearl above the bricks. */
+/** Eine Wand mit einer offenen Spalte: die klassische Chance, den Ball über die Steine zu bringen. */
 const gap = [
   "............",
   "aaaaaaaaa.aa",
@@ -17,18 +17,18 @@ const article: TranslatedArticle = {
   title: "Brick Breaker Tipps: Richtig zielen und Level schnell schaffen",
   seoTitle: "Brick Breaker Tipps: Richtig zielen | GameLake",
   description:
-    "Brick-Breaker-Tipps, die wirken: mit den Schlägerenden zielen, hinter die Steine tunneln, Combos bauen, Extras gut nutzen und die letzten Steine knacken.",
+    "Brick-Breaker-Tipps, die wirken: mit den Schlägerenden zielen, hinter die Steine tunneln, Combos bauen, TNT und Extras gut nutzen und Bosse besiegen.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-08",
   answer:
-    "Um bei Brick Breaker gut zu werden, **zielst du mit dem Schläger**: Die Mitte schickt den Ball senkrecht nach oben, die Enden schicken ihn steil zur Seite. Nutze das, um **eine Lücke zu öffnen und den Ball hinter die Steine zu bringen**, wo er viele von ihnen ganz von selbst zerbricht. Behalt den Ball im Blick statt der Extras, und heb dir steile Schläge von den Enden für die letzten Steine auf.",
+    "Um bei Brick Breaker gut zu werden, **ziel mit dem Schläger**: Die Mitte schickt den Ball gerade hoch, die Enden steil zur Seite. Nutz das, um **eine Lücke zu öffnen und den Ball über die Steine zu bringen**, wo er viele von allein knackt und eine große Combo aufbaut. Behalte den Ball im Blick statt der Kapseln, weich den schlechten aus und heb dir die steilen Schüsse von den Enden für die letzten Steine auf.",
   sections: [
     {
       heading: "1. Ziel mit dem Schläger, nicht mit Glück",
       blocks: [
         {
           type: "p",
-          text: "In jedem Brick-Breaker-Spiel lenkst du den Ball über den Schläger. Auf GameLake bestimmt die Stelle, an der die Perle auf dem Baumstamm landet, ihre neue Richtung: Die Mitte schickt sie fast senkrecht nach oben, die halbe Strecke nach außen gibt eine leichte Schräge, und ganz am Ende entsteht der steilste Winkel, etwa 62 Grad von der Senkrechten.",
+          text: "In jedem Brick-Breaker-Spiel lenkst du den Ball mit dem Schläger. Auf GameLake bestimmt die Stelle, an der der Ball auf dem Chrom-Schläger landet, seine neue Richtung: Die Mitte schickt ihn fast gerade hoch, auf halbem Weg fliegt er leicht schräg, und ganz am Ende bekommt er den steilsten Winkel.",
         },
         {
           type: "diagram",
@@ -40,17 +40,17 @@ const article: TranslatedArticle = {
             to: 300,
             maxWidth: 360,
           },
-          alt: "Der Baumstamm-Schläger mit fünf Pfeilen, die von ihm aufsteigen: senkrecht nach oben aus der Mitte, leicht schräg von der halben Strecke und stark schräg von jedem Ende.",
+          alt: "Der Schläger mit fünf Pfeilen: gerade nach oben aus der Mitte, leicht schräg auf halbem Weg und steil schräg an beiden Enden.",
           caption:
-            "Die Mitte des Stamms schickt die Perle senkrecht nach oben, die Enden schicken sie zur Seite.",
+            "Die Mitte des Schlägers schickt den Ball gerade hoch; die Enden schicken ihn zur Seite.",
         },
         {
           type: "p",
-          text: "Soll der Ball nach links, fängst du ihn also mit dem **linken** Teil des Schlägers; soll er nach rechts, mit dem **rechten**. Beweg dich einen Moment früher und lass den Ball dort landen, wo du willst, statt ihm in letzter Sekunde hinterherzujagen, denn das endet fast immer mit einem Treffer in der Mitte.",
+          text: "Willst du den Ball nach links schicken, fang ihn mit dem **linken** Teil des Schlägers; nach rechts mit dem **rechten**. Beweg dich einen Moment früher und lass den Ball dort landen, wo du willst, statt ihm in letzter Sekunde hinterherzujagen, das endet fast immer mit einem Treffer in der Mitte. Am Handy schiebst du den Daumen im Streifen unter dem Spielfeld, dann siehst du das ganze Feld.",
         },
         {
           type: "tip",
-          text: "Schwer vorzustellen? Schalte **Zeig's mir** ein, und Hops zeichnet dir alles ein: wo die Perle landet, einen blassen Stamm, der zeigt, wo du sie fangen solltest, und die Linie, die sie zum ausgesuchten Stein nimmt. Runden mit Hilfe sind Training und zählen nicht für die Bestenliste.",
+          text: "Schwer vorzustellen? Schalte **Zeig's mir** ein, und Hops zeigt es dir: wo der Ball landet, wo du den Schläger hinstellst und welchen Stein er trifft.",
         },
       ],
     },
@@ -59,11 +59,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Das Beste, was in einem Brick-Breaker-Level passieren kann, ist, dass der Ball **hinter** die Wand kommt. Dort oben prallt er zwischen Decke und Rückseite der Steine hin und her und zerbricht einen nach dem anderen, ohne zu dir zurückzukommen. So entstehen auch die größten Combos.",
+          text: "Das Beste, was in einem Level passieren kann: Der Ball kommt **hinter** die Wand. Dort oben springt er zwischen Decke und Rückseite der Steine hin und her und knackt einen nach dem anderen, ohne zu dir zurückzukommen. So entstehen auch die größten Combos.",
         },
         {
           type: "p",
-          text: "Dafür suchst du dir eine Spalte aus (meist nahe einer Seitenwand, wo das Zielen leicht ist) und triffst sie so lange, bis sie ganz nach oben offen ist. Dann schickst du den Ball mit einem steilen Schlag vom Ende des Schlägers durch diesen Tunnel.",
+          text: "Such dir dafür eine Spalte aus (am besten nah an einer Seitenwand, wo das Zielen leicht ist) und triff sie, bis sie ganz offen ist. Dann schick den Ball mit einem steilen Schuss vom Schlägerende durch diesen Tunnel. Hat das Level Mauern, such die Lücken dazwischen: Das sind fertige Tunnel.",
         },
         {
           type: "diagram",
@@ -74,9 +74,9 @@ const article: TranslatedArticle = {
             shot: { u: 0.4, seconds: 4 },
             maxWidth: 340,
           },
-          alt: "Fünf Reihen Muscheln mit einer offenen Spalte nahe der rechten Seite. Eine gepunktete Linie führt vom Baumstamm hinauf, prallt von der rechten Wand ab, geht durch die offene Spalte und zickzackt dann oben entlang, wobei viele Muscheln der obersten Reihe verblasst sind, weil sie zerbrochen wurden.",
+          alt: "Fünf Reihen Steine mit einer offenen Spalte nahe der rechten Seite. Eine gepunktete Linie geht vom Schläger hoch, prallt an der rechten Wand ab, fliegt durch die offene Spalte und dann im Zickzack oben entlang; viele Steine der oberen Reihe sind blass, wo sie geknackt wurden.",
           caption:
-            "Mit der Physik des Spiels nachgezeichnet: ein Schlag durch die offene Spalte, und die Perle arbeitet sich an der Rückseite der Wand entlang (verblasste Muscheln sind zerbrochen).",
+            "Ein Schuss durch die offene Spalte, und der Ball knackt sich an der Rückseite der Wand entlang (blasse Steine sind geknackt).",
         },
       ],
     },
@@ -85,14 +85,14 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Die Punkte vervielfachen sich, solange der Ball Steine zerbricht, ohne deinen Schläger zu berühren. Auf GameLake erhöht jeder Stein die Combo um eins: Der 4. bis 6. Stein zählt ×2, der 7. bis 9. ×3, und ab dem 13. zählt jeder Stein ×5. Ein Tunnelschlag wie oben bringt viel mehr als dieselben Steine einzeln zerbrochen.",
+          text: "Die Punkte vervielfachen sich, solange der Ball Steine knackt, ohne deinen Schläger zu berühren: ab dem 4. Stein ×2, ab dem 7. ×3, und der Multiplikator steigt weiter bis ×5. Ein Tunnelschuss wie oben bringt viel mehr als dieselben Steine einzeln geknackt, und mehr Punkte heißt mehr Sterne.",
         },
         {
           type: "ul",
           items: [
-            "Zerbrich die **harten Steine** (Steine und Eis) möglichst während einer Combo: Ein Eisblock bringt 40 Punkte, mit ×5 werden daraus 200.",
-            "**Drei Perlen** ist eine Combo-Maschine. Mehrere Perlen zerbrechen Steine, während die Combo steigt, und sie wird erst zurückgesetzt, wenn eine davon den Stamm berührt.",
-            "Auch die Schüsse der **Laserschildkröte** zählen: Jeder Stein, den er zerbricht, erhöht die Combo.",
+            "**TNT** ist ein Geschenk für die Combo: Eine Explosion knackt die Steine drumherum, und liegt weiteres TNT in Reichweite, geht die ganze Kette hoch. Triff TNT, wenn es neben harten Stahl- oder Kristallsteinen liegt.",
+            "**Drei Bälle** ist eine Combo-Maschine. Mehrere Bälle knacken Steine, während die Combo steigt; sie fängt erst neu an, wenn ein Ball den Schläger berührt.",
+            "Der **Feuerball** fliegt durch Steine hindurch, ein Feuerschuss in eine dicke Wand kann also eine ganze Linie auf einmal knacken.",
           ],
         },
       ],
@@ -102,37 +102,49 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Ein verlorenes Leben kostet mehr, als dir irgendein Extra bringt, und wenn du ein Leben verlierst, gehen auch alle Extras aus. Die Regel ist also einfach: **Der Ball geht vor.** Hol dir eine fallende Blase nur, wenn der Ball weit oben ist und sich von dir wegbewegt.",
+          text: "Ein verlorenes Leben kostet mehr, als dir irgendein Extra bringt. Die Regel ist also einfach: **Der Ball geht vor**. Hol dir eine fallende Kapsel nur, wenn der Ball weit oben ist und sich von dir wegbewegt. Und lern die zwei schlechten Kapseln, **Schrumpfen** und **Schneller Ball**: Die lässt du fallen.",
         },
         {
           type: "table",
-          head: ["Extra", "Am besten nutzen"],
+          head: ["Extra", "Am besten so nutzen"],
           rows: [
             [
-              "Langer Stamm",
-              "Entspann dich und spiel steile Schläge von den Enden; ein breiterer Stamm verzeiht späte Fänge.",
+              "Breiter Schläger",
+              "Entspann dich und probier steile Schüsse von den Enden; ein breiterer Schläger verzeiht späte Fänge.",
             ],
             [
-              "Drei Perlen",
-              "Lenk die zusätzlichen Perlen in einen Tunnel oder auf die harten Steine; versuch nicht, alle drei zu retten.",
+              "Drei Bälle",
+              "Schick die zusätzlichen Bälle in einen Tunnel oder auf die harten Steine; versuch nicht, alle drei zu retten.",
             ],
             [
-              "Langsame Perle",
-              "Perfekt für die letzten Steine, wenn du sorgfältig und genau fangen musst.",
+              "Langsamer Ball",
+              "Perfekt für die letzten Steine, wenn du ruhig und genau fangen musst.",
             ],
             [
-              "Klebestamm",
-              "Fangen, dorthin schieben, wo du willst, dann den Finger heben und die Perle genau dorthin schicken, wohin du zielst.",
+              "Klebeschläger",
+              "Fangen, hinschieben, wo du willst, dann tippen und den Ball genau dorthin schicken, wo du zielst.",
             ],
             [
-              "Laserschildkröte",
-              "Stell den Stamm unter eine Spalte aus Steinen oder Eis und lass die Schüsse sich durcharbeiten.",
+              "Laser",
+              "Park den Schläger unter einer Spalte aus Stahl oder Kristall und lass die Laser sich durchfressen.",
+            ],
+            [
+              "Feuerball",
+              "Schick ihn in den dicksten Teil der Wand oder direkt auf einen Boss.",
+            ],
+            [
+              "Schild",
+              "Ein Sicherheitsnetz für einen Ball: der richtige Moment für einen riskanten, steilen Schuss.",
+            ],
+            [
+              "Magnet",
+              "Die Kapseln kommen zu dir, und du behältst den Ball im Blick. Achtung: Er zieht auch schlechte an.",
             ],
           ],
         },
         {
           type: "p",
-          text: "Goldene Muscheln lassen immer ein Extra fallen, also knack sie früh: Je eher das Extra kommt, desto mehr vom Level profitiert davon.",
+          text: "Münzsteine lassen immer ein Extra fallen, also knack sie früh: Je eher die Kraft kommt, desto mehr vom Level hilft sie dir. In Leveln mit dem Ziel „Münzen sammeln“ sind sie sogar das Ziel selbst.",
         },
       ],
     },
@@ -141,14 +153,18 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Mit den letzten zwei, drei Steinen verbringst du die meiste Zeit eines Levels. Zwei Gewohnheiten helfen:",
+          text: "Die letzten zwei, drei Steine fressen die meiste Zeit eines Levels. Zwei Gewohnheiten helfen:",
         },
         {
           type: "ol",
           items: [
-            "**Schau, wo der Stein ist, und ziel dann darauf.** Einen Stein nahe einer Seitenwand triffst du am leichtesten mit einem steilen Schlag vom gegenüberliegenden Ende des Schlägers, der unterwegs von der Wand abprallt.",
-            "**Ändere den Winkel, wenn du ständig danebenliegst.** Fliegt der Ball immer wieder dieselbe Bahn hoch und runter, fang ihn mit einem anderen Teil des Schlägers. (Kreist ein Ball eine Weile in derselben Schleife, ohne etwas zu zerbrechen, kippt ihn das Spiel außerdem ein wenig, damit er nicht ewig kreist.)",
+            "**Schau, wo der Stein ist, und ziel dann darauf.** Einen Stein an der Seitenwand triffst du am leichtesten mit einem steilen Schuss vom anderen Schlägerende, über die Wand. Wandernde Steine gleiten hin und her: Ziel dorthin, wo sie hinwollen, nicht wo sie gerade sind.",
+            "**Ändere den Winkel, wenn du immer danebenschießt.** Fliegt der Ball immer denselben Weg hoch und runter, fang ihn mit einem anderen Teil des Schlägers.",
           ],
+        },
+        {
+          type: "p",
+          text: "Schau dir auch das Ziel des Levels an. Bei „Schildkröten befreien“ musst du nur die Käfige knacken (je 2 Treffer), und bei „Punktzahl erreichen“ ist der letzte Stein egal, sobald die Punkte da sind.",
         },
       ],
     },
@@ -157,7 +173,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Der Ball wird mit jedem zerbrochenen Stein etwas schneller, jedes Level endet also flotter, als es begann, und Schwer startet schneller und mit einem kürzeren Stamm. Halte deinen Schläger nahe der Mitte, solange der Ball hoch ist, dann bist du nie mehr als einen halben Bildschirm von der Stelle entfernt, an der er herunterkommt. Auf dem Handy ziehst du mit dem Daumen weit unten auf dem Bildschirm: Der Stamm folgt der Bewegung deines Fingers, so bleibt deine ganze Hand aus dem Weg.",
+          text: "Spätere Level haben mehr Reihen, härtere Steine und einen etwas schnelleren Ball, und die Kapsel Schneller Ball legt noch eins drauf. Halt den Schläger nah an der Mitte, solange der Ball oben ist, dann bist du nie mehr als einen halben Bildschirm von der Stelle entfernt, wo er herunterkommt. Im Vollbild wird das Spielfeld größer, was am Handy viel bringt.",
+        },
+        {
+          type: "p",
+          text: "Jedes 10. Level ist ein **Boss**: ein großes Steinwesen, das viele Treffer aushält, oben hin und her gleitet und fiese Kapseln fallen lässt. Weich aus, was er wirft, halt den Ball im Spiel und zermürb ihn Stück für Stück; mit Feuerball oder Laser ist der Kampf viel kürzer.",
         },
       ],
     },
@@ -165,23 +185,23 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Wie zielt man bei Brick Breaker?",
-      "Mit dem Schläger. Wo der Ball auf ihm landet, bestimmt den Winkel: Die Mitte schickt ihn fast senkrecht nach oben, die Enden schicken ihn mit bis zu etwa 62 Grad zur Seite. Fang ihn mit dem linken Teil, damit er nach links fliegt, mit dem rechten, damit er nach rechts fliegt.",
+      "Mit dem Schläger. Wo der Ball landet, bestimmt den Winkel: Die Mitte schickt ihn fast gerade hoch, die Enden steil zur Seite. Fang ihn links, um ihn nach links zu schicken, und rechts, um ihn nach rechts zu schicken.",
     ],
     [
       "Was ist die beste Strategie bei Brick Breaker?",
-      "Öffne eine Spalte nahe einer Seitenwand und schick den Ball hindurch. Ist der Ball erst über den Steinen, zerbricht er viele von selbst und baut eine große Combo auf, während du nur wartest, bis er zurückkommt.",
+      "Eine Spalte nah an einer Seitenwand öffnen und den Ball hindurchschicken. Ist der Ball erst über den Steinen, knackt er viele von allein und baut eine große Combo auf, während du nur wartest, bis er zurückkommt.",
     ],
     [
-      "Wie bekommt man eine hohe Punktzahl?",
-      "Mit langen Combos. Die Punkte vervielfachen sich, solange der Ball Steine zerbricht, ohne den Schläger zu berühren, auf GameLake bis ×5. Tunnelschläge und mehrere Bälle bringen deshalb viel mehr als einzelne Treffer. Wer eine Runde mit übrigen Leben beendet, bekommt außerdem einen Bonus.",
+      "Wie bekomme ich eine hohe Punktzahl?",
+      "Mit langen Combos. Die Punkte vervielfachen sich bis ×5, solange der Ball Steine knackt, ohne den Schläger zu berühren; Tunnelschüsse, TNT-Ketten und drei Bälle bringen also viel mehr als einzelne Treffer. Übrige Leben am Ende heben die Punktzahl auch.",
     ],
     [
-      "Wie verhindere ich, dass der Ball immer gleich hin und her fliegt?",
-      "Fang ihn mit einem anderen Teil des Schlägers, um seinen Winkel zu ändern. GameLake lässt den Ball außerdem nie flach fliegen und kippt ihn leicht, wenn er eine Weile kreist, ohne etwas zu zerbrechen.",
+      "Wie besiege ich einen Boss?",
+      "Halt zuerst den Ball im Spiel und triff den Boss, wann immer er dem Ball in den Weg gleitet. Weich den fiesen Kapseln aus, die er fallen lässt, und fang einen Feuerball oder Laser, wenn einer kommt: Damit geht es viel schneller.",
     ],
     [
-      "Sollte ich immer alle Extras fangen?",
-      "Nein. Nur wenn der Ball sicher weit oben ist. Ein verpasstes Extra kostet nichts, aber ein verlorener Ball kostet ein Leben und schaltet alle Extras aus.",
+      "Sollte ich jedes Extra fangen?",
+      "Nein. Nur wenn der Ball sicher weit oben ist, und nie Schrumpfen oder Schneller Ball. Ein gutes Extra zu verpassen kostet nichts, aber den Ball zu verlieren kostet ein Leben.",
     ],
   ],
   related: [

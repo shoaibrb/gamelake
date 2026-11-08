@@ -1074,7 +1074,8 @@ function minigolf() {
   return o + `</g>`;
 }
 /* ---------- 25. Brick Breaker: shell bricks over the water, a pearl bouncing off a log ---------- */
-function brickbreaker() {
+/* the earlier lake cover, kept for reference */
+function brickbreakerLake() {
   const x0 = 58, y0 = 46, W = 284, Hh = 290, cols = 7, bw = (W - 20) / cols, bh = 25;
   let o = sh(200, 346, 160, 16) + slab(x0, y0, W, Hh, 24, "#3FC4CF", "#1A8C99", 8);
   o += `<rect x="${x0}" y="${y0}" width="${W}" height="${Hh}" rx="24" fill="#9AEAEC" opacity=".35"/>`;
@@ -4262,7 +4263,7 @@ const COVERS = {
   bubbleshooter: bubbleshooterMid, jigsaw: jigsawN, ludo, reversi: reversiN, watersort: watersortN, nonograms: nonogramsB, dominoes: dominoesN,
   spacerocks,
   minigolf,
-  brickbreaker,
+  brickbreaker: brickbreakerSunA,
   pinball,
   whackamole,
   airhockey,
@@ -4311,7 +4312,7 @@ void wordsearch, void crossword, void tictactoe, void connect4, void chess, void
 void checkers;
 void airhockeyLake;
 void bubbleshooterN;
-void brickbreakerSunA, void brickbreakerSunB, void heartsOld, void spadesOld, void beloteOld, void pinochleOld, void batakOld, void batakB, void batakC, void batakD, void burracoA, void burracoB, void burracoC, void burracoD, void burracoE, void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
+void brickbreakerLake, void brickbreakerSunB, void heartsOld, void spadesOld, void beloteOld, void pinochleOld, void batakOld, void batakB, void batakC, void batakD, void burracoA, void burracoB, void burracoC, void burracoD, void burracoE, void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
 
 const q = new URLSearchParams(location.search);
 if (q.has("render")) document.body.classList.add("render");

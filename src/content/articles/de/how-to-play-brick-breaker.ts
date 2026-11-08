@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-/** Medium level 1 of the game, as the diagram's example field. */
+/** Ein Beispielfeld: Stahlreihen, Farbreihen und zwei Münzsteine. */
 const level = [
   "............",
   "SSSSSSSSSSSS",
@@ -18,22 +18,22 @@ const article: TranslatedArticle = {
   title: "Brick Breaker spielen: Regeln, Steine und Extras",
   seoTitle: "Brick Breaker spielen: Regeln und Extras | GameLake",
   description:
-    "So spielst du Brick Breaker: Schläger bewegen, Ball abprallen lassen, alle Steine knacken. Regeln, Steinarten, Extras, Punkte, Leben und das Tageslevel.",
+    "So spielst du Brick Breaker: Schläger bewegen, Ball abprallen lassen, Steine knacken. Regeln, Steinarten, Extras, Combos, Levelziele, Sterne und das Tageslevel.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-08",
   answer:
-    "Bei Brick Breaker schiebst du einen Schläger am unteren Bildschirmrand hin und her und lässt einen Ball nach oben in eine Wand aus Steinen prallen. Jeder Stein, den der Ball trifft, bekommt einen Riss oder zerbricht; räumst du alle ab, hast du das Level geschafft. Fliegt der Ball an deinem Schläger vorbei, verlierst du ein Leben. Im ganzen Spiel geht es also darum, **den Ball im Spiel zu halten** und ihn dabei **auf die übrigen Steine zu lenken**.",
+    "Bei Brick Breaker schiebst du einen Schläger am unteren Bildschirmrand hin und her und lässt einen Ball nach oben in eine Wand aus Steinen prallen. Jeder Stein, den der Ball trifft, bekommt einen Riss oder zerbricht; erfüllst du das Ziel des Levels (meist: Feld leer räumen), hast du es geschafft. Fällt der Ball unten raus, verlierst du ein Leben. Es geht also darum, **den Ball im Spiel zu halten** und dabei **auf die restlichen Steine zu zielen**.",
   sections: [
     {
       heading: "Das Ziel bei Brick Breaker",
       blocks: [
         {
           type: "p",
-          text: "Ein Brick-Breaker-Level besteht aus einer Wand von Steinen oben auf dem Bildschirm, einem Schläger unten und einem Ball dazwischen. Der Ball bewegt sich von selbst und prallt von den Wänden, der Decke, den Steinen und deinem Schläger ab. Deine einzige Aufgabe ist, den Schläger so zu bewegen, dass der Ball nie an ihm vorbeifällt.",
+          text: "Ein Brick-Breaker-Level ist eine Wand aus Steinen oben, ein Schläger unten und ein Ball dazwischen. Der Ball fliegt von selbst und prallt von den Wänden, der Decke, den Steinen und deinem Schläger ab. Deine Hauptaufgabe: den Schläger so bewegen, dass der Ball nie an ihm vorbeifällt.",
         },
         {
           type: "p",
-          text: "Auf GameLake ist der Schläger ein schwimmender **Baumstamm**, der Ball eine **Perle**, und die Steine sind **Muscheln, Steine und Eisblöcke** auf einem See. Ein Level ist geschafft, wenn jeder zerbrechliche Stein zerbrochen ist. Schaffst du alle fünf Level auf Leicht, Mittel oder Schwer, hast du die Runde gewonnen.",
+          text: "Auf GameLake hat das Spiel einen Retro-Look wie eine **Spielhalle im Sonnenuntergang**: eine Neon-Sonne, ein leuchtender Gitterboden, ein **leuchtender Ball**, ein **Chrom-Schläger** und **glänzende Chrom-Steine**. Jedes Level hat ein Ziel: **Feld leer räumen**, **Schildkröten befreien**, **Münzen sammeln**, **den Boss besiegen** oder **eine Punktzahl erreichen**. Schaffst du es, gibt es 1 bis 3 Sterne und das nächste Level geht auf.",
         },
         {
           type: "diagram",
@@ -43,9 +43,9 @@ const article: TranslatedArticle = {
             ball: [128, 250],
             maxWidth: 320,
           },
-          alt: "Ein Brick-Breaker-Spielfeld: oben eine Reihe grauer Steine, darunter Reihen rosa, gelber, grauer, grüner und blauer Muscheln mit zwei goldenen Muscheln, eine Perle mitten im Wasser und unten ein Baumstamm als Schläger.",
+          alt: "Ein Brick-Breaker-Feld: oben eine Reihe Stahlsteine, darunter Reihen mit Farbsteinen und zwei goldenen Münzsteinen, noch eine Reihe Stahl, der Ball in der Mitte und der Schläger unten.",
           caption:
-            "Level 1 auf Mittel: oben Steine, Reihen von Muscheln, zwei goldene Muscheln und unten der wartende Baumstamm.",
+            "Ein Beispiellevel: oben Stahl, Reihen mit Farbsteinen, zwei Münzsteine und unten der wartende Schläger.",
         },
       ],
     },
@@ -55,11 +55,11 @@ const article: TranslatedArticle = {
         {
           type: "ol",
           items: [
-            "**Beweg den Schläger.** Auf dem Handy ziehst du irgendwo auf dem See: Der Baumstamm folgt der Bewegung deines Fingers, so verdeckt dein Daumen nie die Perle. Am Computer bewegst du die Maus oder hältst die Pfeiltasten gedrückt.",
-            "**Schick den Ball los.** Die Perle liegt anfangs auf dem Baumstamm. Heb den Finger, klick oder drück die Leertaste, um sie nach oben zu schicken. Wartest du, startet sie nach ein paar Sekunden von selbst.",
-            "**Halt sie in Bewegung.** Bring den Baumstamm jedes Mal unter die Perle, wenn sie herunterkommt. Wo sie auf dem Stamm landet, bestimmt, wohin sie als Nächstes fliegt (siehe unten).",
-            "**Knack jeden Stein.** Wenn der letzte zerbrechliche Stein weg ist, ist das Level geschafft, und das nächste beginnt mit der Perle wieder auf dem Stamm.",
-            "**Verlier nicht alle Leben.** Eine Perle, die am Baumstamm vorbeifällt, versinkt im See und kostet ein Leben. Du startest mit 5 Leben auf Leicht und 3 auf Mittel und Schwer.",
+            "**Schläger bewegen.** Zieh irgendwo, um ihn zu verschieben. Am Handy gibt es außerdem einen Streifen unter dem Spielfeld für den Daumen, so verdeckt er nie den Ball. Am Computer bewegst du die Maus (der Schläger folgt ihr direkt) oder nimmst die Pfeiltasten oder A und D.",
+            "**Ball starten.** Der Ball liegt am Anfang auf dem Schläger. Tippe, klick oder drück die Leertaste, um ihn loszuschicken.",
+            "**Im Spiel halten.** Bring den Schläger jedes Mal unter den Ball, wenn er herunterkommt. Wo er auf dem Schläger landet, bestimmt, wohin er als Nächstes fliegt (siehe unten).",
+            "**Ziel erfüllen.** Feld leer räumen, Schildkröten befreien, Münzen sammeln, den Boss besiegen oder die Punktzahl erreichen, je nachdem, was das Level verlangt. Dann geht das nächste auf.",
+            "**Leben nicht verspielen.** Jeder Ball, der unten rausfällt, kostet ein Leben. Pro Level hast du 5 Leben auf Leicht und 3 auf Mittel und Schwer. P oder Esc pausiert, und im Vollbild wird das Spielfeld größer.",
           ],
         },
       ],
@@ -69,7 +69,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Der Ball prallt nicht einfach spiegelverkehrt vom Schläger ab. Die Stelle, auf der er landet, bestimmt seine neue Richtung: Die **Mitte** schickt ihn fast senkrecht nach oben, und je weiter außen zu einem **Ende** hin, desto schräger fliegt er zu dieser Seite, bis zu etwa 62 Grad von der Senkrechten. Das ist die wichtigste Regel im Spiel, denn so zielst du.",
+          text: "Der Ball prallt nicht einfach wie von einem Spiegel ab. Die Stelle, auf der er landet, bestimmt seine neue Richtung: Die **Mitte** schickt ihn fast gerade nach oben, und je weiter zu einem **Ende** hin, desto schräger fliegt er zu dieser Seite. Das ist die wichtigste Regel im Spiel, denn so zielst du.",
         },
         {
           type: "diagram",
@@ -81,13 +81,13 @@ const article: TranslatedArticle = {
             to: 300,
             maxWidth: 360,
           },
-          alt: "Der Baumstamm-Schläger mit fünf Pfeilen, die von ihm aufsteigen: senkrecht nach oben aus der Mitte, leicht schräg von der halben Strecke und stark schräg von jedem Ende.",
+          alt: "Der Schläger mit fünf Pfeilen: gerade nach oben aus der Mitte, leicht schräg auf halbem Weg und steil schräg an beiden Enden.",
           caption:
-            "Wo die Perle auf dem Stamm landet, bestimmt ihren Winkel: senkrecht aus der Mitte, immer schräger zu den Enden hin.",
+            "Wo der Ball auf dem Schläger landet, bestimmt den Winkel: gerade hoch aus der Mitte, zu den Enden hin immer schräger.",
         },
         {
           type: "tip",
-          text: "Der Ball kann nie flach fliegen. Egal wie er abprallt, er steigt oder fällt immer in einem gleichmäßigen Winkel, und wenn er einmal in einer Schleife festhängt, die nichts zerbricht, schubst ihn das Spiel auf eine neue Bahn.",
+          text: "Lieber ganz in Ruhe zielen? Fang eine **Klebeschläger**-Kapsel: Der Ball bleibt beim Landen kleben, du schiebst zur gewünschten Stelle und tippst zum Starten.",
         },
       ],
     },
@@ -96,24 +96,31 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "table",
-          head: ["Stein", "Treffer bis zum Zerbrechen", "Punkte"],
+          head: ["Stein", "Treffer zum Knacken", "Gut zu wissen"],
           rows: [
-            ["Muschel (rosa, gelb, grün, blau, lila, orange)", "1", "10"],
-            ["Stein (grau)", "2", "25"],
-            ["Eisblock", "3", "40"],
+            ["Farbstein", "1", "Der normale Stein."],
+            ["Stahlstein", "2", "Bekommt nach dem ersten Treffer einen Riss."],
+            ["Kristallstein", "3", "Der härteste Stein, den man knacken kann."],
+            ["Münzstein (golden)", "1", "Lässt immer eine Kapsel fallen."],
             [
-              "Goldene Muschel (mit Perle)",
-              "1, und sie lässt immer ein Extra fallen",
-              "50",
+              "TNT",
+              "1",
+              "Sprengt die Steine drumherum. Anderes TNT in der Explosion geht auch hoch, als Kettenreaktion.",
             ],
-            ["Bemooster Felsen", "Zerbricht nie", "0"],
+            [
+              "Käfig",
+              "2",
+              "Knackst du ihn, kommt eine kleine Schildkröte frei. Manche Level wollen, dass du alle befreist.",
+            ],
+            ["Wandernder Stein", "Unterschiedlich", "Gleitet hin und her, also pass den Moment ab."],
+            ["Mauer", "Bricht nie", "Ziel um sie herum."],
           ],
           caption:
-            "Steine bekommen nach dem ersten Treffer einen Riss, und Eis zeigt mit jedem Treffer tiefere Risse, so siehst du, wie kurz sie vor dem Zerbrechen sind.",
+            "Harte Steine zeigen bei jedem Treffer Risse, so siehst du, wie wenig noch fehlt.",
         },
         {
           type: "p",
-          text: "Bemooste Felsen musst du nicht zerbrechen, um ein Level zu schaffen. Sie stehen nur im Weg: Der Ball prallt von ihnen ab, sie bewachen also Lücken und verändern die Winkel, die du nutzen musst.",
+          text: "Mauern musst du nicht knacken. Sie sind im Weg: Der Ball prallt von ihnen ab, sie schützen Lücken und ändern die Winkel, die du brauchst. Jedes 10. Level ist ein **Boss**: ein großes Steinwesen, das viele Treffer aushält, oben hin und her gleitet und dir fiese Kapseln entgegenwirft.",
         },
       ],
     },
@@ -122,7 +129,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Manche Steine lassen beim Zerbrechen eine Blase fallen, und jede goldene Muschel tut das. Fang die Blase mit dem Baumstamm, um ihr Extra zu bekommen; verpasst du sie, versinkt sie im See.",
+          text: "Manche Steine lassen beim Zerbrechen eine Kapsel fallen, jeder Münzstein tut es. Fang die Kapsel mit dem Schläger, um ihre Kraft zu bekommen; verpasst du sie, fällt sie unten raus. Die meisten helfen dir, aber zwei sind schlecht: Weich ihnen aus.",
         },
         {
           type: "diagram",
@@ -141,44 +148,28 @@ const article: TranslatedArticle = {
             dropScale: 2.2,
             maxWidth: 360,
           },
-          alt: "Fünf Extra-Blasen in einer Reihe: gelb mit Doppelpfeil, rosa mit drei Punkten, blau mit einer Spirale, limettengrün mit einer Becherform und grün mit einem kleinen Schildkrötengesicht.",
+          alt: "Fünf Extra-Kapseln in einer Reihe, jede mit eigener Farbe und eigenem Symbol.",
           caption:
-            "Von links nach rechts: Langer Stamm, Drei Perlen, Langsame Perle, Klebestamm und Laserschildkröte.",
+            "Von links nach rechts: Breiter Schläger, Drei Bälle, Langsamer Ball, Klebeschläger und Laser.",
         },
         {
           type: "table",
-          head: ["Extra", "Was es bewirkt", "Wie lange"],
+          head: ["Kapsel", "Was sie macht"],
           rows: [
+            ["Breiter Schläger", "Macht den Schläger breiter."],
+            ["Drei Bälle", "Gibt dir drei Bälle auf einmal."],
+            ["Langsamer Ball", "Bremst den Ball."],
             [
-              "Langer Stamm",
-              "Der Baumstamm wird etwa um die Hälfte länger",
-              "14 Sekunden",
+              "Klebeschläger",
+              "Der Ball bleibt beim Landen am Schläger kleben, so kannst du dich bewegen und zielen, bevor du ihn startest.",
             ],
-            [
-              "Drei Perlen",
-              "Jede Perle im Spiel teilt sich in drei (bis zu 6 gleichzeitig)",
-              "Bis sie herunterfallen",
-            ],
-            [
-              "Langsame Perle",
-              "Die Perle fliegt mit etwa 60 % ihres Tempos",
-              "10 Sekunden",
-            ],
-            [
-              "Klebestamm",
-              "Die Perle bleibt beim Landen am Stamm kleben, sodass du sie verschieben und zielen kannst, bevor du loslässt",
-              "12 Sekunden",
-            ],
-            [
-              "Laserschildkröte",
-              "Eine kleine Schildkröte sitzt auf dem Stamm und schießt zweimal pro Sekunde auf die Steine über ihm",
-              "8 Sekunden",
-            ],
+            ["Laser", "Der Schläger schießt Laser auf die Steine darüber."],
+            ["Feuerball", "Der Ball fliegt durch Steine hindurch, statt abzuprallen."],
+            ["Schild", "Eine Linie unter dem Schläger, die einen Ball rettet."],
+            ["Magnet", "Zieht fallende Kapseln zum Schläger."],
+            ["Schrumpfen (schlecht)", "Macht den Schläger kleiner. Ausweichen!"],
+            ["Schneller Ball (schlecht)", "Macht den Ball schneller. Ausweichen!"],
           ],
-        },
-        {
-          type: "p",
-          text: "Kleine Blasen in der oberen Ecke des Sees zeigen, welche Extras aktiv sind und wie viel Zeit jedes noch hat. Verlierst du ein Leben, enden alle.",
         },
       ],
     },
@@ -187,11 +178,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Jeder Stein bringt seine Punkte, wenn er zerbricht. Zerbrichst du mehrere hintereinander, ohne dass der Ball den Stamm berührt, baust du eine **Combo** auf: Der 4. bis 6. Stein zählt doppelt, der 7. bis 9. dreifach und so weiter bis **×5**. Ein geschafftes Level bringt 200 Punkte extra, und am Ende einer ganzen Runde gibt es 100 für jedes Leben, das dir noch bleibt.",
+          text: "Jeder Stein bringt Punkte, wenn er zerbricht. Knackst du mehrere hintereinander, ohne dass der Ball den Schläger berührt, baust du eine **Combo** auf: ab dem 4. Stein zählen sie **×2**, ab dem 7. **×3**, und es geht weiter bis **×5**. Sobald der Ball den Schläger berührt, fängt die Combo von vorn an.",
         },
         {
           type: "p",
-          text: "Außerdem wird der Ball mit jedem zerbrochenen Stein etwas schneller, das Ende eines Levels ist also flotter als der Anfang. Auf Leicht und Mittel bekommst du für jedes geschaffte Level ein Leben zurück (bis zu einer Grenze), damit eine komplette Runde über fünf Level auch für Anfänger fair ist.",
+          text: "Deine Punkte entscheiden über deine **Sterne**, von 1 bis 3. Lange Combos und übrige Leben am Ende heben sie an, also führt ein sauberes Level mit großen Combos zu drei Sternen.",
         },
       ],
     },
@@ -201,16 +192,16 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Leicht**: ein breiter Stamm, eine langsame Perle, 5 Leben und freundliche Muschel-Level. Gut für junge Spieler.",
-            "**Mittel**: ein normaler Stamm, 3 Leben, mehr Steine und Eis und die ersten bemoosten Felsen.",
-            "**Schwer**: ein kurzer Stamm, eine schnelle Perle, keine Extraleben und Level, in denen Felsen die Steine hinter schmalen Lücken verstecken.",
-            "**Täglich**: jeden Tag ein neues Level, für alle gleich, mit den Regeln von Mittel und einer eigenen Bestenliste.",
-            "**Wettlauf**: Spiel gegen einen Freund (oder mit Schnelles Spiel gegen jemand Fremdes) auf derselben Abfolge von Levels mit denselben Extras. Die beste Punktzahl nach zweieinhalb Minuten gewinnt.",
+            "**Leicht, Mittel und Schwer**: Jede Stufe hat endlos viele Level. Die ersten 5 sind handgebaut, danach entstehen neue Level, und Level 25 ist für alle dasselbe. Je weiter du kommst, desto schwerer wird es: mehr Reihen, härtere Steine und ein etwas schnellerer Ball.",
+            "**Leben**: 5 pro Level auf Leicht, 3 auf Mittel und Schwer.",
+            "**Levelkarte**: Spiel jedes erreichte Level noch mal, um mehr Sterne zu holen.",
+            "**Täglich**: jeden Tag ein neues Level, für alle gleich.",
+            "**Wettlauf**: Spiel gegen einen Freund (oder mit Schnelles Spiel gegen jemand Fremdes) auf denselben Leveln mit denselben Extras. Wer beim Zeitende die meisten Punkte hat, gewinnt.",
           ],
         },
         {
           type: "tip",
-          text: "Neu im Spiel? Drück auf **Zeig's mir**. Jedes Mal, wenn die Perle fällt, zeichnet Hops ein, wo sie herunterkommt, einen blassen Stamm, der zeigt, wo du sie fangen solltest, und die Linie, die sie dann zu einem Stein nimmt, den er ausgesucht hat, und sagt es in einem Satz. Die Perle fliegt etwas langsamer, und eine Runde mit Hilfe zählt als Training und taucht deshalb nicht in der Bestenliste auf.",
+          text: "Neu im Spiel? Drück **Zeig's mir**. Hops zeigt dir, wo der Ball landet, wo du den Schläger zum Fangen hinstellst und welchen Stein er als Nächstes trifft.",
         },
       ],
     },
@@ -218,23 +209,27 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Was ist das Ziel bei Brick Breaker?",
-      "Zerbrich jeden Stein auf dem Bildschirm, indem du einen Ball von deinem Schläger abprallen lässt, ohne dass er am Schläger vorbeifällt. Jeder verlorene Ball kostet ein Leben; schaff das Level, bevor sie aufgebraucht sind.",
+      "Den Ball mit dem Schläger abprallen lassen und Steine knacken, ohne dass der Ball unten rausfällt. Jedes Level hat ein Ziel: Feld leer räumen, Schildkröten befreien, Münzen sammeln, den Boss besiegen oder eine Punktzahl erreichen.",
     ],
     [
-      "Wie steuert man den Schläger auf dem Handy?",
-      "Zieh irgendwo im Spiel. Der Schläger folgt der Bewegung deines Fingers, statt unter ihm zu sitzen, so kannst du mit dem Daumen weit unten auf dem Bildschirm steuern und siehst trotzdem den Ball.",
+      "Wie steuere ich den Schläger am Handy?",
+      "Zieh irgendwo im Spiel oder schieb den Daumen im Streifen unter dem Spielfeld. So verdeckt dein Daumen nie den Ball. Zum Starten tippst du.",
     ],
     [
-      "Muss ich die grauen Felsen zerbrechen?",
-      "Nein. Bemooste Felsen lassen sich nicht zerbrechen und zählen nicht. Ein Level ist geschafft, wenn alle Muscheln, Steine, Eisblöcke und goldenen Muscheln weg sind.",
+      "Muss ich die Mauern knacken?",
+      "Nein. Mauern brechen nicht und zählen nicht. Ziel um sie herum oder nutz die Lücken dazwischen, um den Ball über die anderen Steine zu bringen.",
     ],
     [
       "Was passiert, wenn ich ein Extra verpasse?",
-      "Es versinkt im See und ist weg. Extras sind ein Bonus, deshalb ist es meistens besser, eins fallen zu lassen, als beim Hinterherjagen den Ball zu verlieren.",
+      "Es fällt unten raus und ist weg. Extras sind ein Bonus, also lässt du lieber eins fallen, als für die Jagd den Ball zu verlieren. Schrumpfen und Schneller Ball lässt du am besten absichtlich fallen.",
     ],
     [
       "Wie viele Level gibt es?",
-      "Je fünf von Hand gebaute Level auf Leicht, Mittel und Schwer, dazu jeden Tag ein neues Level im Modus Täglich. Online-Wettläufe nutzen die Level von Mittel und Schwer in gemischter Reihenfolge.",
+      "Sie hören nie auf. Leicht, Mittel und Schwer beginnen mit 5 handgebauten Leveln, danach kommen immer neue, die nach und nach schwerer werden. Jedes 10. Level ist ein Boss, und jeden Tag gibt es ein neues Tageslevel.",
+    ],
+    [
+      "Wie bekomme ich 3 Sterne?",
+      "Mit mehr Punkten. Lange Combos und übrige Leben am Ende heben deine Punktzahl, also bring den Ball über die Steine, fang die guten Kapseln und lass den Ball nicht fallen. Über die Levelkarte kannst du jedes Level wiederholen.",
     ],
   ],
   related: [

@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-/** Medium level 1 of the game, as the diagram's example field. */
+/** Un plateau d'exemple : rangées d'acier, rangées de couleur et deux briques pièce. */
 const level = [
   "............",
   "SSSSSSSSSSSS",
@@ -18,22 +18,22 @@ const article: TranslatedArticle = {
   title: "Comment jouer au casse-briques : règles, briques et bonus",
   seoTitle: "Comment jouer au casse-briques : règles | GameLake",
   description:
-    "Comment jouer au casse-briques : bougez la raquette, renvoyez la balle, cassez toutes les briques. Règles, briques, bonus, score, vies et niveau du jour.",
+    "Comment jouer au casse-briques : bougez la raquette, renvoyez la balle, cassez les briques. Règles, briques, bonus, combos, objectifs, étoiles et niveau du jour.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-08",
   answer:
-    "Au casse-briques, vous déplacez une raquette en bas de l'écran et renvoyez une balle vers un mur de briques. Chaque brique touchée se fissure ou se casse ; cassez-les toutes pour finir le niveau. Si la balle passe sous la raquette, vous perdez une vie : tout le jeu consiste donc à **garder la balle en jeu** tout en **la dirigeant vers les briques qui restent**.",
+    "Au casse-briques, vous déplacez une raquette en bas de l'écran et renvoyez une balle vers un mur de briques. Chaque brique touchée se fissure ou se casse ; atteignez l'objectif du niveau (le plus souvent : vider le plateau) pour le réussir. Si la balle tombe en bas, vous perdez une vie : tout le jeu consiste donc à **garder la balle en jeu** tout en **visant les briques qui restent**.",
   sections: [
     {
       heading: "Le but du casse-briques",
       blocks: [
         {
           type: "p",
-          text: "Un niveau de casse-briques, c'est un mur de briques en haut de l'écran, une raquette en bas et une balle entre les deux. La balle avance toute seule et rebondit sur les murs, le plafond, les briques et votre raquette. Votre seul travail : déplacer la raquette pour que la balle ne passe jamais dessous.",
+          text: "Un niveau de casse-briques, c'est un mur de briques en haut de l'écran, une raquette en bas et une balle entre les deux. La balle avance toute seule et rebondit sur les bords, le plafond, les briques et votre raquette. Votre travail principal : bouger la raquette pour que la balle ne passe jamais dessous.",
         },
         {
           type: "p",
-          text: "Sur GameLake, la raquette est une **bûche** qui flotte, la balle une **perle** et les briques sont des **coquillages, des pierres et des blocs de glace** sur un lac. Un niveau est terminé quand toutes les briques cassables sont cassées. Terminez les cinq niveaux de Facile, Moyen ou Difficile pour gagner la partie.",
+          text: "Sur GameLake, le jeu a un look rétro de **salle d'arcade au coucher du soleil** : un soleil néon, un sol quadrillé lumineux, une **balle lumineuse**, une **raquette chromée** et des **briques chromées brillantes**. Chaque niveau a un objectif : **vider le plateau**, **libérer les tortues**, **ramasser les pièces**, **battre le boss** ou **atteindre un score**. Réussissez-le pour gagner de 1 à 3 étoiles et ouvrir le niveau suivant.",
         },
         {
           type: "diagram",
@@ -43,9 +43,9 @@ const article: TranslatedArticle = {
             ball: [128, 250],
             maxWidth: 320,
           },
-          alt: "Un niveau de casse-briques : une rangée de pierres grises en haut, des rangées de coquillages roses, jaunes, gris, verts et bleus en dessous avec deux coquillages dorés, une perle au milieu de l'eau et une bûche en guise de raquette en bas.",
+          alt: "Un plateau de casse-briques : une rangée de briques d'acier en haut, des rangées de briques de couleur en dessous avec deux briques pièce dorées, une autre rangée d'acier, la balle au milieu et la raquette en bas.",
           caption:
-            "Le niveau 1 en Moyen : des pierres en haut, des rangées de coquillages, deux coquillages dorés et la bûche qui attend en bas.",
+            "Un niveau d'exemple : de l'acier en haut, des rangées de briques de couleur, deux briques pièce et la raquette qui attend en bas.",
         },
       ],
     },
@@ -55,11 +55,11 @@ const article: TranslatedArticle = {
         {
           type: "ol",
           items: [
-            "**Déplacez la raquette.** Sur mobile, glissez n'importe où sur le lac : la bûche suit le mouvement de votre doigt, donc votre pouce ne cache jamais la perle. Sur ordinateur, bougez la souris ou maintenez les flèches.",
-            "**Lancez la balle.** La perle commence posée sur la bûche. Levez le doigt, cliquez ou appuyez sur Espace pour l'envoyer vers le haut. Si vous attendez, elle part toute seule au bout de quelques secondes.",
-            "**Gardez-la en jeu.** Placez la bûche sous la perle chaque fois qu'elle redescend. L'endroit où elle tombe sur la bûche décide de sa direction (voir plus bas).",
-            "**Cassez toutes les briques.** Quand la dernière brique cassable disparaît, le niveau est terminé et le suivant commence avec la perle sur la bûche.",
-            "**Gardez des vies.** Une perle qui passe sous la bûche coule dans le lac et coûte une vie. Vous commencez avec 5 vies en Facile et 3 en Moyen et Difficile.",
+            "**Bougez la raquette.** Glissez n'importe où pour la déplacer. Sur téléphone, une bande sous le plateau permet aussi d'y glisser le pouce, pour ne jamais cacher la balle. Sur ordinateur, bougez la souris (la raquette la suit directement) ou utilisez les flèches ou A et D.",
+            "**Lancez la balle.** La balle démarre posée sur la raquette. Touchez l'écran, cliquez ou appuyez sur Espace pour l'envoyer.",
+            "**Gardez-la en jeu.** Placez la raquette sous la balle chaque fois qu'elle redescend. L'endroit où elle tombe sur la raquette décide où elle repart (voir plus bas).",
+            "**Atteignez l'objectif.** Videz le plateau, libérez les tortues, ramassez les pièces, battez le boss ou atteignez le score, selon ce que demande le niveau. Le suivant s'ouvre alors.",
+            "**Ne tombez pas à court de vies.** Chaque balle qui tombe en bas coûte une vie. Chaque niveau vous donne 5 vies en Facile et 3 en Moyen et Difficile. P ou Échap met en pause, et le plein écran agrandit le plateau.",
           ],
         },
       ],
@@ -69,7 +69,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "La balle ne rebondit pas simplement comme sur un miroir. L'endroit où elle touche la raquette fixe sa nouvelle direction : le **milieu** l'envoie presque tout droit, et plus on va vers un **bout**, plus elle penche de ce côté, jusqu'à environ 62 degrés de la verticale. C'est la règle la plus importante du jeu, car c'est comme ça qu'on vise.",
+          text: "La balle ne rebondit pas sur la raquette comme sur un miroir. L'endroit où elle tombe fixe sa nouvelle direction : le **milieu** l'envoie presque tout droit vers le haut, et plus on va vers un **bout**, plus elle penche de ce côté. C'est la règle la plus importante du jeu, car c'est comme ça qu'on vise.",
         },
         {
           type: "diagram",
@@ -81,13 +81,13 @@ const article: TranslatedArticle = {
             to: 300,
             maxWidth: 360,
           },
-          alt: "La bûche avec cinq flèches qui en partent : tout droit depuis le milieu, un peu penchées depuis la mi-longueur et très penchées depuis chaque bout.",
+          alt: "La raquette avec cinq flèches qui en partent : tout droit depuis le milieu, un peu penchées à mi-chemin et très penchées depuis chaque bout.",
           caption:
-            "L'endroit où la perle tombe sur la bûche fixe son angle : tout droit au milieu, de plus en plus penché vers chaque bout.",
+            "L'endroit où la balle tombe sur la raquette fixe son angle : tout droit au milieu, de plus en plus penché vers chaque bout.",
         },
         {
           type: "tip",
-          text: "La balle ne peut jamais voler à plat. Quel que soit le rebond, elle monte ou descend toujours avec un angle franc, et si elle se coince dans une boucle qui ne casse rien, le jeu la pousse sur une nouvelle trajectoire.",
+          text: "Envie de viser sans vous presser ? Attrapez une capsule **Raquette collante** : la balle colle quand elle tombe, vous glissez où vous voulez, puis vous touchez l'écran pour la lancer.",
         },
       ],
     },
@@ -96,24 +96,31 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "table",
-          head: ["Brique", "Coups pour la casser", "Points"],
+          head: ["Brique", "Coups pour la casser", "À savoir"],
           rows: [
-            ["Coquillage (rose, jaune, vert, bleu, violet, orange)", "1", "10"],
-            ["Pierre (grise)", "2", "25"],
-            ["Bloc de glace", "3", "40"],
+            ["Brique de couleur", "1", "La brique de base."],
+            ["Brique d'acier", "2", "Se fissure après le premier coup."],
+            ["Brique de cristal", "3", "La plus solide des briques cassables."],
+            ["Brique pièce (dorée)", "1", "Lâche toujours une capsule."],
             [
-              "Coquillage doré (avec une perle)",
-              "1, et il lâche toujours un bonus",
-              "50",
+              "TNT",
+              "1",
+              "Fait exploser les briques autour. Une autre TNT prise dans l'explosion saute aussi, en chaîne.",
             ],
-            ["Rocher moussu", "Ne casse jamais", "0"],
+            [
+              "Cage",
+              "2",
+              "La casser libère une petite tortue. Certains niveaux demandent de toutes les libérer.",
+            ],
+            ["Brique mobile", "Variable", "Glisse de gauche à droite : choisissez bien le moment."],
+            ["Mur", "Ne casse jamais", "Visez autour."],
           ],
           caption:
-            "Les pierres se fissurent dès le premier coup et la glace se fend un peu plus à chaque coup : vous voyez ainsi combien il reste avant qu'elles cassent.",
+            "Les briques solides se fissurent à chaque coup, vous voyez donc combien il leur reste avant de céder.",
         },
         {
           type: "p",
-          text: "Pas besoin de casser les rochers moussus pour finir un niveau. Ils sont là pour gêner : la balle rebondit dessus, ils protègent des passages et changent les angles à utiliser.",
+          text: "Inutile de casser les murs. Ils sont là pour gêner : la balle rebondit dessus, ils protègent des trous et changent les angles à utiliser. Tous les 10 niveaux arrive un **boss** : une grosse créature en briques qui encaisse beaucoup de coups, glisse en haut de l'écran et vous lâche de mauvaises capsules.",
         },
       ],
     },
@@ -122,7 +129,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Certaines briques lâchent une bulle en cassant, et chaque coquillage doré en lâche une. Attrapez la bulle avec la bûche pour obtenir son bonus ; si vous la ratez, elle coule dans le lac.",
+          text: "Certaines briques lâchent une capsule en cassant, et toutes les briques pièce le font. Attrapez la capsule avec la raquette pour obtenir son pouvoir ; ratée, elle tombe en bas. La plupart vous aident, mais deux sont mauvaises : évitez-les.",
         },
         {
           type: "diagram",
@@ -141,44 +148,28 @@ const article: TranslatedArticle = {
             dropScale: 2.2,
             maxWidth: 360,
           },
-          alt: "Cinq bulles de bonus alignées : jaune avec une double flèche, rose avec trois points, bleue avec une spirale, vert citron avec une forme de coupe et verte avec une petite tête de tortue.",
+          alt: "Cinq capsules bonus en rang, chacune avec sa couleur et son symbole.",
           caption:
-            "De gauche à droite : Longue bûche, Trois perles, Perle lente, Bûche collante et Tortue laser.",
+            "De gauche à droite : Raquette large, Trois balles, Balle lente, Raquette collante et Laser.",
         },
         {
           type: "table",
-          head: ["Bonus", "Effet", "Durée"],
+          head: ["Capsule", "Ce qu'elle fait"],
           rows: [
+            ["Raquette large", "Élargit la raquette."],
+            ["Trois balles", "Vous donne trois balles d'un coup."],
+            ["Balle lente", "Ralentit la balle."],
             [
-              "Longue bûche",
-              "La bûche s'allonge d'environ moitié",
-              "14 secondes",
+              "Raquette collante",
+              "La balle colle à la raquette quand elle tombe : vous pouvez bouger et viser avant de la lancer.",
             ],
-            [
-              "Trois perles",
-              "Chaque perle en jeu se divise en trois (jusqu'à 6 à la fois)",
-              "Jusqu'à ce qu'elles tombent",
-            ],
-            [
-              "Perle lente",
-              "La perle avance à environ 60 % de sa vitesse",
-              "10 secondes",
-            ],
-            [
-              "Bûche collante",
-              "La perle colle à la bûche quand elle tombe dessus : vous pouvez bouger et viser avant de la lâcher",
-              "12 secondes",
-            ],
-            [
-              "Tortue laser",
-              "Une petite tortue s'assoit sur la bûche et tire sur les briques au-dessus deux fois par seconde",
-              "8 secondes",
-            ],
+            ["Laser", "La raquette tire des lasers sur les briques au-dessus."],
+            ["Boule de feu", "La balle traverse les briques au lieu de rebondir."],
+            ["Bouclier", "Une ligne sous la raquette qui sauve une balle."],
+            ["Aimant", "Attire les capsules qui tombent vers la raquette."],
+            ["Rétrécir (mauvaise)", "Rapetisse la raquette. À éviter."],
+            ["Balle rapide (mauvaise)", "Accélère la balle. À éviter."],
           ],
-        },
-        {
-          type: "p",
-          text: "De petites bulles dans le coin en haut du lac montrent les bonus actifs et le temps qu'il reste à chacun. Perdre une vie les arrête tous.",
         },
       ],
     },
@@ -187,11 +178,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Chaque brique rapporte ses points en cassant. Cassez-en plusieurs à la suite sans que la balle touche la bûche et vous faites un **combo** : de la 4e à la 6e brique, les points sont doublés, de la 7e à la 9e triplés, et ainsi de suite jusqu'à **×5**. Finir un niveau rapporte 200 points, et terminer toute la partie rapporte 100 points par vie restante.",
+          text: "Chaque brique rapporte des points en cassant. Cassez-en plusieurs d'affilée sans que la balle touche la raquette et vous faites un **combo** : dès la 4e brique elles valent **×2**, dès la 7e **×3**, et ça continue jusqu'à **×5**. Dès que la balle touche la raquette, le combo repart de zéro.",
         },
         {
           type: "p",
-          text: "La balle accélère aussi un peu à chaque brique cassée : la fin d'un niveau va donc plus vite que le début. En Facile et en Moyen, finir un niveau rend une vie (jusqu'à une limite), ce qui rend une partie complète de cinq niveaux jouable pour les débutants.",
+          text: "Votre score décide de vos **étoiles**, de 1 à 3. Les longs combos et les vies qui restent à la fin le font monter : un niveau propre avec de gros combos, c'est la voie des trois étoiles.",
         },
       ],
     },
@@ -201,16 +192,16 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Facile** : une bûche large, une perle lente, 5 vies et des niveaux de coquillages faciles. Idéal pour les plus jeunes.",
-            "**Moyen** : une bûche normale, 3 vies, plus de pierres et de glace, et les premiers rochers moussus.",
-            "**Difficile** : une bûche courte, une perle rapide, pas de vie en plus, et des niveaux où les rochers cachent les briques derrière des passages étroits.",
-            "**Quotidien** : un nouveau niveau chaque jour, le même pour tous, joué avec les règles du Moyen et avec son propre classement.",
-            "**Course** : affrontez un ami (ou un inconnu avec Partie rapide) sur la même suite de niveaux avec les mêmes bonus. Le meilleur score après deux minutes et demie gagne.",
+            "**Facile, Moyen et Difficile** : chacun a des niveaux sans fin. Les 5 premiers sont faits main ; ensuite, de nouveaux niveaux sont créés, et le niveau 25 est le même pour tout le monde. Ils deviennent plus durs au fil du jeu : plus de rangées, des briques plus solides et une balle un peu plus rapide.",
+            "**Vies** : 5 par niveau en Facile, 3 en Moyen et Difficile.",
+            "**Carte des niveaux** : rejouez n'importe quel niveau atteint pour gagner plus d'étoiles.",
+            "**Quotidien** : un nouveau niveau chaque jour, le même pour tous.",
+            "**Course** : affrontez un ami (ou un inconnu avec Partie rapide) sur les mêmes niveaux avec les mêmes bonus. Le meilleur score quand le temps s'arrête gagne.",
           ],
         },
         {
           type: "tip",
-          text: "Vous découvrez le jeu ? Appuyez sur **Apprends-moi**. Chaque fois que la perle redescend, Hops dessine où elle va tomber, une bûche transparente là où la rattraper et la ligne qu'elle prendra ensuite vers une brique qu'il a choisie, et il l'explique en une phrase. La perle va un peu moins vite, et une partie guidée compte comme entraînement : elle reste hors classement.",
+          text: "Vous débutez ? Appuyez sur **Apprends-moi**. Hops montre où la balle va tomber, où placer la raquette pour la rattraper et quelle brique elle va toucher ensuite.",
         },
       ],
     },
@@ -218,23 +209,27 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Quel est le but du casse-briques ?",
-      "Casser toutes les briques de l'écran en faisant rebondir une balle sur votre raquette, sans la laisser passer dessous. Chaque balle perdue coûte une vie ; terminez le niveau avant d'en manquer.",
+      "Renvoyer la balle avec la raquette pour casser des briques, sans la laisser tomber en bas. Chaque niveau a un objectif : vider le plateau, libérer les tortues, ramasser les pièces, battre le boss ou atteindre un score.",
     ],
     [
-      "Comment contrôler la raquette sur mobile ?",
-      "Glissez n'importe où sur le jeu. La raquette suit le mouvement de votre doigt au lieu de rester dessous : vous pouvez donc la diriger avec le pouce en bas de l'écran et toujours voir la balle.",
+      "Comment bouger la raquette sur téléphone ?",
+      "Glissez n'importe où sur le jeu, ou glissez le pouce dans la bande sous le plateau. Ainsi, votre pouce ne cache jamais la balle. Touchez l'écran pour lancer.",
     ],
     [
-      "Faut-il casser les rochers gris ?",
-      "Non. Les rochers moussus sont incassables et ne comptent pas. Un niveau est terminé quand tous les coquillages, pierres, blocs de glace et coquillages dorés ont disparu.",
+      "Faut-il casser les murs ?",
+      "Non. Les murs ne cassent pas et ne comptent pas. Visez autour, ou servez-vous des trous entre eux pour envoyer la balle au-dessus des autres briques.",
     ],
     [
       "Que se passe-t-il si je rate un bonus ?",
-      "Il coule dans le lac et il est perdu. Les bonus sont un plus : il vaut généralement mieux en laisser filer un que perdre la balle en lui courant après.",
+      "Il tombe en bas et disparaît. Les bonus sont un plus : mieux vaut en laisser filer un que perdre la balle en lui courant après. Et Rétrécir et Balle rapide, mieux vaut les rater exprès.",
     ],
     [
       "Combien y a-t-il de niveaux ?",
-      "Cinq niveaux faits main en Facile, en Moyen et en Difficile, plus un nouveau niveau Quotidien chaque jour. Les courses en ligne utilisent les niveaux Moyen et Difficile dans un ordre mélangé.",
+      "Il n'y a pas de fin. Facile, Moyen et Difficile commencent par 5 niveaux faits main, puis de nouveaux niveaux arrivent sans cesse, de plus en plus durs. Tous les 10 niveaux, il y a un boss, et chaque jour un nouveau niveau du jour.",
+    ],
+    [
+      "Comment avoir 3 étoiles ?",
+      "En marquant plus de points. Les longs combos et les vies restantes à la fin font monter le score : envoyez la balle au-dessus des briques, attrapez les bonnes capsules et ne la laissez pas tomber. La carte des niveaux permet de rejouer n'importe quel niveau.",
     ],
   ],
   related: [

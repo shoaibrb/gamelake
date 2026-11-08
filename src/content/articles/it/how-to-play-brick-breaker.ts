@@ -1,6 +1,6 @@
 import type { TranslatedArticle } from "../types";
 
-/** Medium level 1 of the game, as the diagram's example field. */
+/** Un campo di esempio: file d'acciaio, file colorate e due mattoni moneta. */
 const level = [
   "............",
   "SSSSSSSSSSSS",
@@ -18,22 +18,22 @@ const article: TranslatedArticle = {
   title: "Come giocare a Rompi mattoni: regole, mattoni e potenziamenti",
   seoTitle: "Come giocare a Rompi mattoni: regole e bonus | GameLake",
   description:
-    "Come si gioca a Rompi mattoni: muovi la racchetta, fai rimbalzare la palla, rompi tutti i mattoni. Regole, tipi di mattoni, bonus, punti, vite e livello Ogni giorno.",
+    "Come si gioca a Rompi mattoni: muovi la racchetta, fai rimbalzare la palla, rompi i mattoni. Regole, tipi di mattoni, bonus, combo, obiettivi, stelle e livello Ogni giorno.",
   published: "2026-11-08",
   updated: "2026-11-08",
   answer:
-    "In Rompi mattoni fai scorrere una racchetta lungo il bordo inferiore dello schermo e fai rimbalzare una palla contro un muro di mattoni. Ogni mattone colpito si crepa o si rompe: se li rompi tutti, vinci il livello. Se la palla supera la racchetta perdi una vita, quindi tutto il gioco sta nel **tenere la palla in campo** e nel **mirare ai mattoni rimasti**.",
+    "In Rompi mattoni fai scorrere una racchetta lungo il bordo inferiore dello schermo e fai rimbalzare una palla contro un muro di mattoni. Ogni mattone colpito si crepa o si rompe: raggiungi l’obiettivo del livello (quasi sempre: ripulire il campo) per superarlo. Se la palla cade in fondo perdi una vita, quindi tutto il gioco sta nel **tenere la palla in gioco** mentre **la mandi sui mattoni rimasti**.",
   sections: [
     {
       heading: "Lo scopo di Rompi mattoni",
       blocks: [
         {
           type: "p",
-          text: "Un livello di Rompi mattoni è un muro di mattoni in alto, una racchetta in basso e una palla in mezzo. La palla si muove da sola e rimbalza sulle pareti, sul soffitto, sui mattoni e sulla tua racchetta. Il tuo unico compito è muovere la racchetta in modo che la palla non cada mai oltre di lei.",
+          text: "Un livello di Rompi mattoni è un muro di mattoni in cima allo schermo, una racchetta in basso e una palla in mezzo. La palla si muove da sola e rimbalza sui bordi, sul soffitto, sui mattoni e sulla tua racchetta. Il tuo compito principale è muovere la racchetta in modo che la palla non le passi mai sotto.",
         },
         {
           type: "p",
-          text: "Su GameLake la racchetta è un **tronco** che galleggia, la palla è una **perla** e i mattoni sono **conchiglie, pietre e blocchi di ghiaccio** su un lago. Un livello è completato quando si sono rotti tutti i mattoni che si possono rompere. Completa tutti e cinque i livelli di Facile, Medio o Difficile per vincere la partita.",
+          text: "Su GameLake il gioco ha un look retrò da **sala giochi al tramonto**: un sole al neon, un pavimento a griglia luminoso, una **palla luminosa**, una **racchetta cromata** e **mattoni cromati lucidi**. Ogni livello ha un obiettivo: **ripulire il campo**, **liberare le tartarughe**, **raccogliere le monete**, **battere il boss** o **arrivare a un punteggio**. Se ci riesci guadagni da 1 a 3 stelle e apri il livello successivo.",
         },
         {
           type: "diagram",
@@ -43,9 +43,9 @@ const article: TranslatedArticle = {
             ball: [128, 250],
             maxWidth: 320,
           },
-          alt: "Un campo di Rompi mattoni: una fila di pietre grigie in alto, file di conchiglie rosa, gialle, grigie, verdi e blu sotto, con due conchiglie dorate, una perla in mezzo all'acqua e una racchetta a forma di tronco in basso.",
+          alt: "Un campo di Rompi mattoni: una fila di mattoni d’acciaio in alto, file di mattoni colorati sotto con due mattoni moneta dorati, un’altra fila d’acciaio, la palla al centro e la racchetta in basso.",
           caption:
-            "Livello 1 di Medio: pietre in alto, file di conchiglie, due conchiglie dorate e il tronco che aspetta in basso.",
+            "Un livello di esempio: acciaio in alto, file di mattoni colorati, due mattoni moneta e la racchetta che aspetta in basso.",
         },
       ],
     },
@@ -55,11 +55,11 @@ const article: TranslatedArticle = {
         {
           type: "ol",
           items: [
-            "**Muovi la racchetta.** Sul telefono, trascina il dito dove vuoi sul lago: il tronco segue il movimento del dito, così il pollice non copre mai la palla. Sul computer, muovi il mouse o tieni premuti i tasti freccia.",
-            "**Lancia la palla.** La perla parte appoggiata sul tronco. Alza il dito, clicca o premi Spazio per mandarla in alto. Se aspetti, parte da sola dopo qualche secondo.",
-            "**Tienila in gioco.** Porta il tronco sotto la perla ogni volta che scende. Il punto in cui cade sul tronco decide dove andrà dopo (vedi sotto).",
-            "**Rompi tutti i mattoni.** Quando salta l'ultimo mattone rompibile, il livello è completato e quello dopo comincia con la perla di nuovo sul tronco.",
-            "**Non finire le vite.** Una perla che cade oltre il tronco affonda nel lago e ti costa una vita. Parti con 5 vite in Facile e 3 in Medio e Difficile.",
+            "**Muovi la racchetta.** Trascina ovunque per farla scorrere. Sul telefono c’è anche una striscia sotto il campo dove far scorrere il pollice, così non copri mai la palla. Sul computer muovi il mouse (la racchetta lo segue direttamente) o usa le frecce o A e D.",
+            "**Lancia la palla.** La palla parte appoggiata sulla racchetta. Tocca, clicca o premi Spazio per lanciarla.",
+            "**Tienila in gioco.** Porta la racchetta sotto la palla ogni volta che scende. Il punto in cui cade sulla racchetta decide dove andrà dopo (vedi sotto).",
+            "**Raggiungi l’obiettivo.** Ripulisci il campo, libera le tartarughe, raccogli le monete, batti il boss o arriva al punteggio: quello che chiede il livello. Poi si apre il successivo.",
+            "**Non restare senza vite.** Ogni palla che cade in fondo costa una vita. Ogni livello ti dà 5 vite in Facile e 3 in Medio e Difficile. Premi P o Esc per la pausa e usa lo schermo intero per un campo più grande.",
           ],
         },
       ],
@@ -69,7 +69,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "La palla non rimbalza come uno specchio. Il punto in cui tocca la racchetta decide la sua nuova direzione: il **centro** la manda quasi dritta verso l'alto e, più ti sposti verso una **estremità**, più si inclina da quel lato, fino a circa 62 gradi rispetto alla verticale. È la regola più importante del gioco, perché è così che si mira.",
+          text: "La palla non rimbalza sulla racchetta come su uno specchio. Il punto in cui cade decide la nuova direzione: il **centro** la manda quasi dritta verso l’alto e, più ti avvicini a un’**estremità**, più si inclina da quel lato. È la regola più importante del gioco, perché è così che si mira.",
         },
         {
           type: "diagram",
@@ -81,13 +81,13 @@ const article: TranslatedArticle = {
             to: 300,
             maxWidth: 360,
           },
-          alt: "Il tronco con cinque frecce che salgono: dritta in su dal centro, leggermente inclinata a metà strada e molto inclinata da ciascuna estremità.",
+          alt: "La racchetta con cinque frecce: dritta verso l’alto dal centro, un po’ inclinate a metà e molto inclinate da ciascuna estremità.",
           caption:
-            "Il punto in cui la perla cade sul tronco ne decide l'angolo: dritta dal centro, sempre più inclinata verso le estremità.",
+            "Il punto in cui la palla cade sulla racchetta decide l’angolo: dritta dal centro, sempre più inclinata verso le estremità.",
         },
         {
           type: "tip",
-          text: "La palla non può mai volare in orizzontale. Comunque rimbalzi, continua sempre a salire o scendere con un angolo costante e, se resta bloccata in un giro che non rompe nulla, il gioco la spinge su una nuova traiettoria.",
+          text: "Vuoi mirare con calma? Prendi una capsula **Racchetta appiccicosa**: la palla resta attaccata quando cade, scorri dove vuoi e tocchi per lanciarla.",
         },
       ],
     },
@@ -96,28 +96,31 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "table",
-          head: ["Mattone", "Colpi per romperlo", "Punti"],
+          head: ["Mattone", "Colpi per romperlo", "Da sapere"],
           rows: [
+            ["Mattone colorato", "1", "Il mattone di base."],
+            ["Mattone d’acciaio", "2", "Si crepa dopo il primo colpo."],
+            ["Mattone di cristallo", "3", "Il più duro tra quelli che si rompono."],
+            ["Mattone moneta (dorato)", "1", "Lascia sempre cadere una capsula."],
             [
-              "Conchiglia (rosa, gialla, verde, blu, viola, arancione)",
+              "TNT",
               "1",
-              "10",
+              "Fa esplodere i mattoni intorno. Altra TNT presa nell’esplosione salta anche lei, a catena.",
             ],
-            ["Pietra (grigia)", "2", "25"],
-            ["Blocco di ghiaccio", "3", "40"],
             [
-              "Conchiglia dorata (con una perla)",
-              "1, e lascia sempre un bonus",
-              "50",
+              "Gabbia",
+              "2",
+              "Rompendola liberi una tartarughina. Alcuni livelli ti chiedono di liberarle tutte.",
             ],
-            ["Roccia muschiosa", "Non si rompe mai", "0"],
+            ["Mattone mobile", "Dipende", "Scivola da un lato all’altro: scegli bene il momento."],
+            ["Muro", "Non si rompe mai", "Mira intorno a lui."],
           ],
           caption:
-            "Le pietre si crepano al primo colpo e il ghiaccio mostra crepe più profonde a ogni colpo, così vedi quanto manca alla rottura.",
+            "I mattoni duri mostrano crepe a ogni colpo, così vedi quanto manca prima che si rompano.",
         },
         {
           type: "p",
-          text: "Le rocce muschiose non vanno rotte per completare un livello. Servono a intralciarti: la palla ci rimbalza contro, quindi proteggono i varchi e cambiano gli angoli che devi usare.",
+          text: "Non serve rompere i muri. Sono lì per darti fastidio: la palla ci rimbalza sopra, quindi proteggono i varchi e cambiano gli angoli che devi usare. Ogni 10 livelli arriva un **boss**: una grossa creatura di mattoni che incassa tanti colpi, scivola in alto e ti lancia capsule cattive.",
         },
       ],
     },
@@ -126,7 +129,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Alcuni mattoni, quando si rompono, lasciano cadere una bolla, e ogni conchiglia dorata lo fa sempre. Prendi la bolla con il tronco per ottenere il suo potere; se la manchi affonda nel lago.",
+          text: "Alcuni mattoni lasciano cadere una capsula quando si rompono, e tutti i mattoni moneta lo fanno. Prendi la capsula con la racchetta per ottenere il suo potere; se la manchi, cade in fondo. Quasi tutte ti aiutano, ma due sono cattive: schivale.",
         },
         {
           type: "diagram",
@@ -145,44 +148,28 @@ const article: TranslatedArticle = {
             dropScale: 2.2,
             maxWidth: 360,
           },
-          alt: "Cinque bolle bonus in fila: gialla con una doppia freccia, rosa con tre puntini, blu con una spirale, verde lime a forma di coppa e verde con una piccola faccia di tartaruga.",
+          alt: "Cinque capsule potenziamento in fila, ognuna con il suo colore e il suo simbolo.",
           caption:
-            "Da sinistra a destra: Tronco lungo, Tre perle, Perla lenta, Tronco appiccicoso e Tartaruga laser.",
+            "Da sinistra a destra: Racchetta larga, Tre palle, Palla lenta, Racchetta appiccicosa e Laser.",
         },
         {
           type: "table",
-          head: ["Potenziamento", "Cosa fa", "Quanto dura"],
+          head: ["Capsula", "Cosa fa"],
           rows: [
+            ["Racchetta larga", "Allarga la racchetta."],
+            ["Tre palle", "Ti dà tre palle insieme."],
+            ["Palla lenta", "Rallenta la palla."],
             [
-              "Tronco lungo",
-              "Il tronco diventa lungo circa una volta e mezza",
-              "14 secondi",
+              "Racchetta appiccicosa",
+              "La palla resta attaccata alla racchetta quando cade, così puoi muoverti e mirare prima di lanciarla.",
             ],
-            [
-              "Tre perle",
-              "Ogni perla in gioco si divide in tre (fino a 6 insieme)",
-              "Finché non cadono",
-            ],
-            [
-              "Perla lenta",
-              "La perla va a circa il 60% della sua velocità",
-              "10 secondi",
-            ],
-            [
-              "Tronco appiccicoso",
-              "La perla resta attaccata al tronco quando ci cade sopra, così puoi muoverti e mirare prima di lasciarla andare",
-              "12 secondi",
-            ],
-            [
-              "Tartaruga laser",
-              "Una tartarughina si posa sul tronco e spara ai mattoni sopra di lei due volte al secondo",
-              "8 secondi",
-            ],
+            ["Laser", "La racchetta spara laser ai mattoni sopra di lei."],
+            ["Palla di fuoco", "La palla passa attraverso i mattoni invece di rimbalzare."],
+            ["Scudo", "Una linea sotto la racchetta che salva una palla."],
+            ["Calamita", "Attira verso la racchetta le capsule che cadono."],
+            ["Rimpicciolisci (cattiva)", "Rimpicciolisce la racchetta. Schivala."],
+            ["Palla veloce (cattiva)", "Accelera la palla. Schivala."],
           ],
-        },
-        {
-          type: "p",
-          text: "Piccole bolle nell'angolo in alto del lago mostrano quali potenziamenti sono attivi e quanto tempo resta a ciascuno. Se perdi una vita, finiscono tutti.",
         },
       ],
     },
@@ -191,11 +178,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Ogni mattone dà i suoi punti quando si rompe. Se ne rompi parecchi di fila senza che la palla tocchi il tronco, costruisci una **combo**: dal 4º al 6º mattone i punti raddoppiano, dal 7º al 9º triplicano, e così via fino a **×5**. Completare un livello aggiunge 200 punti e finire un'intera partita aggiunge 100 punti per ogni vita che ti resta.",
+          text: "Ogni mattone dà punti quando si rompe. Se ne rompi diversi di fila senza che la palla tocchi la racchetta fai una **combo**: dal 4° mattone valgono **×2**, dal 7° **×3**, e si continua a salire fino a **×5**. Appena la palla tocca la racchetta, la combo riparte da zero.",
         },
         {
           type: "p",
-          text: "La palla accelera anche un pochino a ogni mattone che rompi, quindi la fine di un livello è più veloce dell'inizio. In Facile e Medio, completare un livello ti restituisce una vita (fino a un limite), così una partita completa di cinque livelli resta alla portata dei principianti.",
+          text: "Il punteggio decide le tue **stelle**, da 1 a 3. Combo lunghe e vite rimaste alla fine lo fanno salire: un livello pulito con grandi combo è la strada per le tre stelle.",
         },
       ],
     },
@@ -205,16 +192,16 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Facile**: tronco largo, perla lenta, 5 vite e livelli di sole conchiglie, semplici da affrontare. Ottimo per i più piccoli.",
-            "**Medio**: tronco normale, 3 vite, più pietre e ghiaccio, e le prime rocce muschiose.",
-            "**Difficile**: tronco corto, perla veloce, nessuna vita extra e livelli in cui le rocce nascondono i mattoni dietro varchi stretti.",
-            "**Ogni giorno**: un nuovo livello al giorno, uguale per tutti, con le regole di Medio e una sua Classifica.",
-            "**Sfida**: gioca contro un amico (o contro uno sconosciuto con la partita veloce) sullo stesso percorso di livelli e con gli stessi potenziamenti. Vince il punteggio migliore dopo due minuti e mezzo.",
+            "**Facile, Medio e Difficile**: ognuno ha livelli infiniti. I primi 5 sono fatti a mano; dopo vengono creati livelli nuovi, e il livello 25 è uguale per tutti. Più vai avanti, più si fanno difficili: più file, mattoni più duri e una palla un po’ più veloce.",
+            "**Vite**: 5 per livello in Facile, 3 in Medio e Difficile.",
+            "**Mappa dei livelli**: rigioca qualsiasi livello che hai raggiunto per prendere più stelle.",
+            "**Ogni giorno**: un nuovo livello al giorno, uguale per tutti.",
+            "**Sfida**: gioca contro un amico (o contro uno sconosciuto con la partita veloce) sugli stessi livelli e con gli stessi potenziamenti. Quando scade il tempo vince il punteggio migliore.",
           ],
         },
         {
           type: "tip",
-          text: "Sei alle prime armi? Premi **Insegnami**. Ogni volta che la perla cade, Hops disegna dove scenderà, un tronco sbiadito che mostra dove prenderla e la traiettoria che farà poi verso un mattone da lui scelto, e te lo spiega in una frase. La perla va un po' più piano e una partita con il coach conta come allenamento, quindi non entra in Classifica.",
+          text: "Sei alle prime armi? Premi **Insegnami**. Hops ti mostra dove scenderà la palla, dove mettere la racchetta per prenderla e quale mattone colpirà subito dopo.",
         },
       ],
     },
@@ -222,23 +209,27 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Qual è lo scopo di Rompi mattoni?",
-      "Rompere tutti i mattoni sullo schermo facendo rimbalzare una palla sulla racchetta, senza lasciarla cadere oltre. Ogni palla persa ti costa una vita: completa il livello prima di finirle.",
+      "Far rimbalzare la palla sulla racchetta per rompere i mattoni, senza lasciarla cadere in fondo. Ogni livello ha un obiettivo: ripulire il campo, liberare le tartarughe, raccogliere le monete, battere il boss o arrivare a un punteggio.",
     ],
     [
-      "Come si controlla la racchetta sul telefono?",
-      "Trascina il dito dove vuoi sul gioco. La racchetta segue il movimento del dito invece di stare sotto di esso, così puoi guidarla con il pollice in basso sullo schermo e vedere comunque la palla.",
+      "Come si muove la racchetta sul telefono?",
+      "Trascina ovunque sul gioco, oppure fai scorrere il pollice nella striscia sotto il campo. Così il pollice non copre mai la palla. Tocca per lanciare.",
     ],
     [
-      "Devo rompere le rocce grigie?",
-      "No. Le rocce muschiose non si possono rompere e non contano. Un livello è completato quando sono spariti tutte le conchiglie, le pietre, i blocchi di ghiaccio e le conchiglie dorate.",
+      "Devo rompere i muri?",
+      "No. I muri non si rompono e non contano. Mira intorno a loro, oppure usa i varchi tra un muro e l’altro per portare la palla sopra gli altri mattoni.",
     ],
     [
-      "Cosa succede se manco un potenziamento?",
-      "Affonda nel lago e sparisce. I potenziamenti sono un extra, quindi di solito conviene lasciarlo andare piuttosto che perdere la palla per inseguirlo.",
+      "Cosa succede se perdo un potenziamento?",
+      "Cade in fondo e sparisce. I potenziamenti sono un extra, quindi di solito conviene lasciarne andare uno piuttosto che perdere la palla per rincorrerlo. E Rimpicciolisci e Palla veloce conviene mancarle apposta.",
     ],
     [
       "Quanti livelli ci sono?",
-      "Cinque livelli fatti a mano per ciascuna difficoltà (Facile, Medio e Difficile), più un nuovo livello Ogni giorno. Le sfide online usano i livelli di Medio e Difficile in ordine mescolato.",
+      "Non finiscono mai. Facile, Medio e Difficile partono con 5 livelli fatti a mano, poi continuano ad arrivare livelli nuovi, sempre più difficili. Ogni 10 livelli c’è un boss, e ogni giorno arriva un nuovo livello del giorno.",
+    ],
+    [
+      "Come si prendono 3 stelle?",
+      "Facendo più punti. Combo lunghe e vite rimaste alla fine alzano il punteggio, quindi porta la palla sopra i mattoni, prendi le capsule buone e non farla cadere. Dalla mappa dei livelli puoi rigiocare qualsiasi livello.",
     ],
   ],
   related: [

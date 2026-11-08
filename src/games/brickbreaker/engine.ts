@@ -1,5 +1,10 @@
 /**
- * Brick Breaker engine: a pearl bounces off a log paddle and breaks shells, stones and ice.
+ * Brick Breaker engine (Sunset Arcade, Nov 2026): a ball bounces off a paddle and breaks bricks:
+ * colour bricks, steel (2 hits), crystal (3), walls (never break), coin bricks (always drop a capsule),
+ * TNT (blows up its neighbours, in a chain), cages (free a turtle), moving bricks and, every 10th level,
+ * a boss. Levels have goals (clear / turtles / coins / boss / score); see ./gen for the endless levels.
+ * (Internally the old names stay: "shell" = colour brick, "stone" = steel, "ice" = crystal, "rock" = wall,
+ * "gold" = coin brick; the online race and its table server only ever see the hand-made levels.)
  *
  * Pure and deterministic (no browser APIs, no Math.random): the game, the playtest script and the
  * online race's table server all run this same code. The world is W × H units; the browser scales it.
@@ -34,9 +39,30 @@ const STUCK_S = 6;
 const DRY_S = 8;
 
 export type Diff = "easy" | "medium" | "hard";
-export type Kind = "shell" | "stone" | "ice" | "rock" | "gold";
-export type Power = "wide" | "multi" | "slow" | "sticky" | "laser";
-export const POWERS: Power[] = ["wide", "multi", "slow", "sticky", "laser"];
+export type Kind = "shell" | "stone" | "ice" | "rock" | "gold" | "tnt" | "cage" | "boss";
+export type Power =
+  | "wide"
+  | "multi"
+  | "slow"
+  | "sticky"
+  | "laser"
+  | "fire"
+  | "shield"
+  | "magnet"
+  | "shrink"
+  | "fast";
+export const POWERS: Power[] = ["wide", "multi", "slow", "sticky", "laser", "fire", "shield", "magnet", "shrink", "fast"];
+/** Capsules to dodge. */
+export const BAD: Power[] = ["shrink", "fast"];
+export type GoalKind = "clear" | "turtles" | "coins" | "boss" | "score";
+export type Goal = { kind: GoalKind; need: number };
+/** The shield line under the paddle (one save). */
+export const SHIELD_Y = 299;
+/** Points for each hit on the boss (it gives BASE.boss when it breaks). */
+export const BOSS_HIT = 20;
+/** A boss: 4 cells wide, 3 rows tall. */
+export const BOSS_W = 4;
+export const BOSS_H = 3;
 
 export type Brick = {
   i: number;
@@ -44,6 +70,11 @@ export type Brick = {
   row: number;
   x: number;
   y: number;
+  /** Size (a cell, or the boss's 4 × 3 cells). */
+  w: number;
+  h: number;
+  /** Moving bricks (and the boss) slide between lo and hi (x) at v units/s. */
+  move: { lo: number; hi: number; v: number } | null;
   kind: Kind;
   /** Shell colour 0–5. */
   color: number;
@@ -89,7 +120,21 @@ export type Ev =
   | { t: "life"; lives: number }
   | { t: "launch" }
   | { t: "clear" }
-  | { t: "nudge" };
+  | { t: "nudge" }
+  /** TNT went off. */
+  | { t: "boom"; x: number; y: number }
+  /** A cage broke and its turtle is free. */
+  | { t: "freed"; x: number; y: number }
+  /** A coin brick broke. */
+  | { t: "coin"; x: number; y: number }
+  /** The shield saved a ball. */
+  | { t: "shield"; x: number }
+  /** The boss was hit (hp left). */
+  | { t: "boss"; x: number; y: number; hp: number; max: number }
+  /** The boss dropped a nasty capsule. */
+  | { t: "attack"; kind: Power; x: number; y: number }
+  /** A fireball burnt through a brick. */
+  | { t: "burn"; x: number; y: number };
 
 /** bonusLife: clearing a level gives a life back, up to this many (0 = never). */
 export type Tune = {
@@ -137,13 +182,21 @@ export const POWER_S: Record<Power, number> = {
   slow: 10,
   sticky: 12,
   laser: 8,
+  fire: 7,
+  shield: 25,
+  magnet: 12,
+  shrink: 9,
+  fast: 8,
 };
-const BASE: Record<Kind, number> = {
+export const BASE: Record<Kind, number> = {
   shell: 10,
   stone: 25,
   ice: 40,
   gold: 50,
   rock: 0,
+  tnt: 20,
+  cage: 30,
+  boss: 400,
 };
 const HP: Record<Kind, number> = {
   shell: 1,
@@ -151,6 +204,9 @@ const HP: Record<Kind, number> = {
   ice: 3,
   gold: 1,
   rock: 1,
+  tnt: 1,
+  cage: 2,
+  boss: 16,
 };
 /** Bonus for clearing a level. */
 export const CLEAR_BONUS = 200;
@@ -197,20 +253,39 @@ export function dropFor(
   kind: Kind,
   chance: number,
 ): Power | null {
+  if (kind === "boss" || kind === "rock") return null;
   if (kind !== "gold" && mix(seed, i, 1) >= chance) return null;
   const r = mix(seed, i, 2);
-  // wide 24%, multi 20%, slow 20%, sticky 16%, laser 20%
-  return r < 0.24
-    ? "wide"
-    : r < 0.44
-      ? "multi"
-      : r < 0.64
-        ? "slow"
-        : r < 0.8
-          ? "sticky"
-          : "laser";
+  // the good ones most of the time; coin bricks never drop a bad one
+  const table: [Power, number][] = [
+    ["wide", 0.16],
+    ["multi", 0.15],
+    ["slow", 0.1],
+    ["sticky", 0.09],
+    ["laser", 0.12],
+    ["fire", 0.1],
+    ["shield", 0.1],
+    ["magnet", 0.06],
+    ["shrink", 0.06],
+    ["fast", 0.06],
+  ];
+  const list = kind === "gold" ? table.filter(([p]) => !BAD.includes(p)) : table;
+  const sum = list.reduce((a, [, w]) => a + w, 0);
+  let acc = 0;
+  for (const [p, w] of list) {
+    acc += w / sum;
+    if (r < acc) return p;
+  }
+  return list[list.length - 1][0];
 }
 
+const isMover = (ch: string | undefined) => !!ch && ch >= "1" && ch <= "6";
+
+/**
+ * Bricks from a level's rows. Letters: a–f colour bricks, S steel, I crystal, # wall, G coin brick,
+ * T TNT, C cage, 1–6 a moving colour brick (slides through the empty cells beside it), B the boss's
+ * top-left cell (it takes 4 × 3 cells; leave the rest of its rows empty so it can slide).
+ */
 export function parseLevel(def: LevelDef): Brick[] {
   const out: Brick[] = [];
   def.rows.forEach((line, row) => {
@@ -226,18 +301,44 @@ export function parseLevel(def: LevelDef): Brick[] {
               ? "rock"
               : ch === "G"
                 ? "gold"
-                : "shell";
-      const color = ch >= "a" && ch <= "f" ? ch.charCodeAt(0) - 97 : row % 6;
+                : ch === "T"
+                  ? "tnt"
+                  : ch === "C"
+                    ? "cage"
+                    : ch === "B"
+                      ? "boss"
+                      : "shell";
+      const color =
+        ch >= "a" && ch <= "f" ? ch.charCodeAt(0) - 97 : isMover(ch) ? ch.charCodeAt(0) - 49 : row % 6;
+      const boss = kind === "boss";
+      const hp = boss ? (def.bossHp ?? HP.boss) : HP[kind];
+      let move: Brick["move"] = null;
+      if (boss) move = { lo: 0, hi: W - BOSS_W * BW, v: 20 * (def.speedK ?? 1) };
+      else if (isMover(ch)) {
+        // the empty cells on each side; shared halfway with a neighbouring mover so they never overlap
+        let l = 0;
+        let k = col - 1;
+        for (; k >= 0 && (line[k] ?? ".") === "."; k--) l++;
+        if (isMover(line[k])) l = Math.floor(l / 2);
+        let r = 0;
+        k = col + 1;
+        for (; k < COLS && (line[k] ?? ".") === "."; k++) r++;
+        if (isMover(line[k])) r = Math.floor(r / 2);
+        if (l + r > 0) move = { lo: (col - l) * BW, hi: (col + r) * BW, v: (out.length % 2 ? 1 : -1) * 18 * (def.speedK ?? 1) };
+      }
       out.push({
         i: out.length,
         col,
         row,
         x: col * BW,
         y: TOP + row * BH,
+        w: boss ? BOSS_W * BW : BW,
+        h: boss ? BOSS_H * BH : BH,
+        move,
         kind,
         color,
-        hp: HP[kind],
-        max: HP[kind],
+        hp,
+        max: hp,
         alive: true,
         hit: 9,
       });
@@ -246,6 +347,15 @@ export function parseLevel(def: LevelDef): Brick[] {
   return out;
 }
 
+/** The level's goal with its target number (from the bricks, or the level's score target). */
+export function goalOf(def: LevelDef, bricks: Brick[]): Goal {
+  const kind = def.goal ?? "clear";
+  if (kind === "turtles") return { kind, need: bricks.filter((b) => b.kind === "cage").length };
+  if (kind === "coins") return { kind, need: bricks.filter((b) => b.kind === "gold").length };
+  if (kind === "boss") return { kind, need: 1 };
+  if (kind === "score") return { kind, need: def.score ?? 1000 };
+  return { kind: "clear", need: bricks.filter((b) => b.kind !== "rock").length };
+}
 /**
  * The Daily level: a mirrored pattern of shells, stones and ice from the day's seed,
  * with a couple of golden shells and the odd rock. Always clearable (rocks never seal a gap).
@@ -337,6 +447,15 @@ export type State = {
   t: number;
   /** Speed factor ("Teach me" plays a little slower so there's time to follow Hops' line). */
   pace: number;
+  /** Generated levels get a little faster (1 = the base speed). */
+  speedK: number;
+  goal: Goal;
+  /** Turtles freed and coin bricks broken so far. */
+  freed: number;
+  coins: number;
+  /** The boss: seconds until its next capsule, and how many it has dropped. */
+  bossCd: number;
+  bossDrops: number;
   events: Ev[];
 };
 
@@ -349,6 +468,7 @@ export function newState(
 ): State {
   const tune = TUNE[diff];
   const bricks = parseLevel(def);
+  const speedK = def.speedK ?? 1;
   const st: State = {
     diff,
     tune,
@@ -358,12 +478,18 @@ export function newState(
     drops: [],
     shots: [],
     paddle: { x: W / 2, w: tune.paddle, vx: 0 },
-    fx: { wide: 0, multi: 0, slow: 0, sticky: 0, laser: 0 },
+    fx: { wide: 0, multi: 0, slow: 0, sticky: 0, laser: 0, fire: 0, shield: 0, magnet: 0, shrink: 0, fast: 0 },
     lives: lives ?? tune.lives,
     score,
     combo: 0,
     bestCombo: 0,
-    speed: tune.speed0,
+    speed: tune.speed0 * speedK,
+    speedK,
+    goal: goalOf(def, bricks),
+    freed: 0,
+    coins: 0,
+    bossCd: 5,
+    bossDrops: 0,
     broken: 0,
     need: bricks.filter((b) => b.kind !== "rock").length,
     idle: 0,
@@ -462,17 +588,32 @@ function circleRect(
   return ddx * ddx + ddy * ddy < r * r;
 }
 
-/** Damage a brick. Returns true if it broke. */
-function hitBrick(st: State, br: Brick): boolean {
+/** The paddle's width with Wide / Shrink. */
+export const paddleWidth = (st: State) =>
+  st.tune.paddle * (st.fx.wide > 0 ? 1.55 : 1) * (st.fx.shrink > 0 ? 0.62 : 1);
+function resize(st: State) {
+  st.paddle.w = paddleWidth(st);
+  st.paddle.x = clampPaddle(st, st.paddle.x);
+}
+
+/** Damage a brick (dmg hits). Returns true if it broke. */
+function hitBrick(st: State, br: Brick, dmg = 1): boolean {
   br.hit = 0;
+  const cx = br.x + br.w / 2;
+  const cy = br.y + br.h / 2;
   if (br.kind === "rock") {
-    st.events.push({ t: "rock", x: br.x + BW / 2, y: br.y + BH / 2 });
+    st.events.push({ t: "rock", x: cx, y: cy });
     return false;
   }
-  br.hp--;
+  br.hp -= dmg;
   st.idle = 0;
   const broke = br.hp <= 0;
   let points = 0;
+  if (br.kind === "boss") {
+    st.score += BOSS_HIT * dmg;
+    st.dry = 0;
+    st.events.push({ t: "boss", x: cx, y: cy, hp: Math.max(0, br.hp), max: br.max });
+  }
   if (broke) {
     br.alive = false;
     st.dry = 0;
@@ -482,40 +623,74 @@ function hitBrick(st: State, br: Brick): boolean {
     points = pointsFor(br.kind, st.combo);
     st.score += points;
     // the ball speeds up a little with every brick
-    st.speed = Math.min(
-      st.tune.speedMax,
-      st.tune.speed0 +
-        st.broken *
-          ((st.tune.speedMax - st.tune.speed0) / Math.max(20, st.need)),
-    );
+    st.speed =
+      Math.min(
+        st.tune.speedMax,
+        st.tune.speed0 + st.broken * ((st.tune.speedMax - st.tune.speed0) / Math.max(20, st.need)),
+      ) * st.speedK;
+    if (br.kind === "cage") {
+      st.freed++;
+      st.events.push({ t: "freed", x: cx, y: cy });
+    } else if (br.kind === "gold") {
+      st.coins++;
+      st.events.push({ t: "coin", x: cx, y: cy });
+    }
     const p = dropFor(st.seed, br.i, br.kind, st.tune.drop);
     if (p) {
-      st.drops.push({
-        id: st.nextId++,
-        kind: p,
-        x: br.x + BW / 2,
-        y: br.y + BH / 2,
-      });
-      st.events.push({
-        t: "drop",
-        kind: p,
-        x: br.x + BW / 2,
-        y: br.y + BH / 2,
-      });
+      st.drops.push({ id: st.nextId++, kind: p, x: cx, y: cy });
+      st.events.push({ t: "drop", kind: p, x: cx, y: cy });
     }
   }
   st.events.push({
     t: "brick",
     i: br.i,
-    x: br.x + BW / 2,
-    y: br.y + BH / 2,
+    x: cx,
+    y: cy,
     kind: br.kind,
     color: br.color,
     broke,
     points,
     combo: broke ? st.combo : 0,
   });
+  if (broke && br.kind === "tnt") explode(st, br);
   return broke;
+}
+
+/** TNT: everything touching it breaks (the boss takes 3 hits), and other TNT goes off too. */
+function explode(st: State, tnt: Brick) {
+  st.events.push({ t: "boom", x: tnt.x + BW / 2, y: tnt.y + BH / 2 });
+  const x0 = tnt.x - BW + 1;
+  const y0 = tnt.y - BH + 1;
+  const x1 = tnt.x + 2 * BW - 1;
+  const y1 = tnt.y + 2 * BH - 1;
+  for (const b of st.bricks) {
+    if (!b.alive || b === tnt || b.kind === "rock") continue;
+    if (b.x + b.w <= x0 || b.x >= x1 || b.y + b.h <= y0 || b.y >= y1) continue;
+    hitBrick(st, b, b.kind === "boss" ? 3 : b.hp);
+  }
+}
+
+/** The level's goal is reached (or the board is clear, which always counts). */
+export function goalMet(st: State): boolean {
+  if (st.broken >= st.need) return true;
+  const g = st.goal;
+  if (g.kind === "turtles") return st.freed >= g.need;
+  if (g.kind === "coins") return st.coins >= g.need;
+  if (g.kind === "boss") return !st.bricks.some((b) => b.kind === "boss" && b.alive);
+  if (g.kind === "score") return st.score >= g.need;
+  return false;
+}
+/** How far along the goal is: [have, need]. */
+export function goalProgress(st: State): [number, number] {
+  const g = st.goal;
+  if (g.kind === "turtles") return [st.freed, g.need];
+  if (g.kind === "coins") return [st.coins, g.need];
+  if (g.kind === "boss") {
+    const b = st.bricks.find((x) => x.kind === "boss");
+    return b ? [b.max - Math.max(0, b.hp), b.max] : [1, 1];
+  }
+  if (g.kind === "score") return [Math.min(st.score, g.need), g.need];
+  return [st.broken, st.need];
 }
 
 function catchPower(st: State, kind: Power) {
@@ -535,10 +710,12 @@ function catchPower(st: State, kind: Power) {
     st.balls.push(...add);
   } else {
     st.fx[kind] = POWER_S[kind];
-    if (kind === "wide") {
-      st.paddle.w = st.tune.paddle * 1.55;
-      st.paddle.x = clampPaddle(st, st.paddle.x);
-    }
+    // opposites cancel: Wide and Shrink, Slow and Fast
+    if (kind === "wide") st.fx.shrink = 0;
+    if (kind === "shrink") st.fx.wide = 0;
+    if (kind === "slow") st.fx.fast = 0;
+    if (kind === "fast") st.fx.slow = 0;
+    resize(st);
   }
 }
 
@@ -603,29 +780,46 @@ function moveBall(st: State, b: Ball, dist: number) {
       }
       continue;
     }
+    // the shield line saves one ball, then it's gone
+    if (st.fx.shield > 0 && b.dy > 0 && b.y + BALL_R >= SHIELD_Y && py + BALL_R < SHIELD_Y + 2) {
+      b.y = SHIELD_Y - BALL_R;
+      b.dy = -Math.abs(b.dy);
+      fixDir(b);
+      st.fx.shield = 0;
+      st.combo = 0;
+      st.events.push({ t: "shield", x: b.x });
+      continue;
+    }
     // bricks: everything the ball overlaps now is hit; it bounces once
     if (b.y - BALL_R < TOP + 14 * BH) {
       let flipX = false;
       let flipY = false;
       let hits = 0;
+      const fire = st.fx.fire > 0;
       for (const br of st.bricks) {
-        if (!br.alive || !circleRect(b.x, b.y, BALL_R, br.x, br.y, BW, BH))
+        if (!br.alive || !circleRect(b.x, b.y, BALL_R, br.x, br.y, br.w, br.h))
           continue;
+        // a fireball burns straight through anything that can break (walls and the boss still bounce it)
+        if (fire && br.kind !== "rock" && br.kind !== "boss") {
+          st.events.push({ t: "burn", x: br.x + br.w / 2, y: br.y + br.h / 2 });
+          hitBrick(st, br, br.hp);
+          continue;
+        }
         hits++;
-        const inX = px >= br.x && px <= br.x + BW;
-        const inY = py >= br.y && py <= br.y + BH;
+        const inX = px >= br.x && px <= br.x + br.w;
+        const inY = py >= br.y && py <= br.y + br.h;
         if (inX && !inY) flipY = true;
         else if (inY && !inX) flipX = true;
         else {
           // a corner: bounce away from it
-          const cx = px < br.x ? br.x : br.x + BW;
-          const cy = py < br.y ? br.y : br.y + BH;
+          const cx = px < br.x ? br.x : br.x + br.w;
+          const cy = py < br.y ? br.y : br.y + br.h;
           const vx = b.x - cx;
           const vy = b.y - cy;
           if (Math.abs(vx) > Math.abs(vy)) flipX = true;
           else flipY = true;
         }
-        hitBrick(st, br);
+        hitBrick(st, br, fire && br.kind === "boss" ? 2 : 1);
         if (hits >= 2) break;
       }
       if (hits) {
@@ -650,16 +844,41 @@ export function tick(st: State, dt = TICK) {
     if (st.fx[k] <= 0) continue;
     st.fx[k] = Math.max(0, st.fx[k] - dt);
     if (st.fx[k] === 0) {
-      if (k === "wide") {
-        st.paddle.w = st.tune.paddle;
-        st.paddle.x = clampPaddle(st, st.paddle.x);
-      }
+      if (k === "wide" || k === "shrink") resize(st);
       if (k === "sticky") launch(st);
     }
   }
-  for (const br of st.bricks) br.hit += dt;
+  for (const br of st.bricks) {
+    br.hit += dt;
+    // moving bricks and the boss slide back and forth (the boss speeds up as it weakens)
+    if (br.alive && br.move) {
+      const m = br.move;
+      const k = br.kind === "boss" ? 1 + (1 - br.hp / br.max) * 0.9 : 1;
+      br.x += m.v * k * dt * st.pace;
+      if (br.x <= m.lo) {
+        br.x = m.lo;
+        m.v = Math.abs(m.v);
+      } else if (br.x >= m.hi) {
+        br.x = m.hi;
+        m.v = -Math.abs(m.v);
+      }
+    }
+  }
+  // the boss drops a nasty capsule now and then
+  const boss = st.bricks.find((b) => b.kind === "boss" && b.alive);
+  if (boss && st.balls.some((b) => b.stuck === null)) {
+    st.bossCd -= dt * st.pace;
+    if (st.bossCd <= 0) {
+      st.bossCd = st.diff === "hard" ? 4.2 : st.diff === "medium" ? 5.2 : 6.5;
+      const kind: Power = mix(st.seed, ++st.bossDrops, 3) < 0.5 ? "shrink" : "fast";
+      const x = boss.x + boss.w / 2;
+      const y = boss.y + boss.h;
+      st.drops.push({ id: st.nextId++, kind, x, y });
+      st.events.push({ t: "attack", kind, x, y });
+    }
+  }
 
-  const slow = (st.fx.slow > 0 ? 0.62 : 1) * st.pace;
+  const slow = (st.fx.slow > 0 ? 0.62 : st.fx.fast > 0 ? 1.3 : 1) * st.pace;
   const dist = st.speed * slow * dt;
   for (const b of st.balls) {
     if (b.stuck !== null) {
@@ -698,8 +917,7 @@ export function tick(st: State, dt = TICK) {
     st.lives--;
     st.combo = 0;
     for (const k of POWERS) st.fx[k] = 0;
-    st.paddle.w = st.tune.paddle;
-    st.paddle.x = clampPaddle(st, st.paddle.x);
+    resize(st);
     st.drops = [];
     st.shots = [];
     st.events.push({ t: "life", lives: st.lives });
@@ -714,6 +932,11 @@ export function tick(st: State, dt = TICK) {
   const p = st.paddle;
   st.drops = st.drops.filter((d) => {
     d.y += st.tune.fall * dt;
+    // the magnet pulls good capsules over to the paddle (it leaves the bad ones alone)
+    if (st.fx.magnet > 0 && !BAD.includes(d.kind) && d.y > TOP + 40) {
+      const dx = p.x - d.x;
+      d.x += Math.sign(dx) * Math.min(Math.abs(dx), 90 * dt);
+    }
     if (
       d.y + 6 >= PADDLE_Y &&
       d.y - 6 <= PADDLE_Y + PADDLE_H &&
@@ -748,9 +971,9 @@ export function tick(st: State, dt = TICK) {
       if (
         br.alive &&
         s.x >= br.x &&
-        s.x <= br.x + BW &&
+        s.x <= br.x + br.w &&
         s.y >= br.y &&
-        s.y <= br.y + BH
+        s.y <= br.y + br.h
       ) {
         hitBrick(st, br);
         return false;
@@ -759,7 +982,7 @@ export function tick(st: State, dt = TICK) {
     return true;
   });
 
-  if (st.broken >= st.need) {
+  if (goalMet(st)) {
     st.cleared = true;
     st.score += CLEAR_BONUS;
     if (st.lives < st.tune.bonusLife) st.lives++;
@@ -848,7 +1071,7 @@ function ray(
     if (dy > 0 && y >= stopY) break;
     if (y - BALL_R < TOP + 14 * BH) {
       const br = st.bricks.find(
-        (b) => b.alive && circleRect(x, y, BALL_R, b.x, b.y, BW, BH),
+        (b) => b.alive && circleRect(x, y, BALL_R, b.x, b.y, b.w, b.h),
       );
       if (br) {
         hit = br.i;
@@ -863,7 +1086,14 @@ function ray(
 /** What a brick is worth aiming at: golden shells first, then bricks that break in one hit, then the rest. */
 function worth(b: Brick) {
   if (b.kind === "rock") return -1;
-  const base = b.kind === "gold" ? 6 : b.hp === 1 ? 4 : 4 - b.hp * 0.8;
+  const base =
+    b.kind === "gold" || b.kind === "tnt"
+      ? 6
+      : b.kind === "boss" || b.kind === "cage"
+        ? 5
+        : b.hp === 1
+          ? 4
+          : 4 - b.hp * 0.8;
   // lower bricks are easier to reach again; the top ones open the way above the wall
   return base + (b.row / 14) * 0.5;
 }
