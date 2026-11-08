@@ -1550,6 +1550,33 @@ const tr: GuideSet = {
         ["Burraco'yu takım halinde ya da çevrimiçi oynayabilir miyim?", "Evet. Dört kişilik oyun için Takım (2'ye 2) seç: sen ve Hops, Pip ve Shelly'ye karşı; herkese 11 kart, takımın ortak perleri ve takım başına bir pozzetto. Bir arkadaşınla ya da başka biriyle iki veya dört kişilik masada oynamak için Çevrimiçi'ye bas; boş koltukları Hops doldurur."],
       ],
     },
+    scala40: {
+      intro:
+        "Scala 40'ı Hops'a karşı ücretsiz çevrimiçi oyna: iki deste ve dört jokerle iki ila dört kişilik İtalyan remisi. 40 puanla aç, masadaki her pere ekle, jokerleri gerçek kartla değiştir ve ilk sen bitir. 101'de elenirsin, o yüzden her el önemli. Öğret'e bas, Hops en iyi hamleyi göstersin ya da arkadaşlarınla çevrimiçi oyna.",
+      howTo: [
+        "Her oyuncu iki desteden ve dört jokerden 13 kart alır. Bir kart atılanlar destesini başlatır.",
+        "Sırada desteden çek ya da hemen kullanabiliyorsan üstteki atılan kartı al (açmak için ya da açtıysan bir perde).",
+        "İlk indirişin tek seferde 40 puan ya da daha fazla etmeli: farklı renklerden aynı sayının 3–4 kartı ya da aynı renkten 3+ ardışık kart. As alçak ya da yüksektir, ikisi birden olmaz (Q-K-A olur, K-A-2 olmaz). As 11 (A-2-3'te 1), resimliler 10, joker yerine geçtiği kart kadar sayılır.",
+        "Açtıktan sonra masadaki her pere, rakiplerinkine bile kart ekleyebilir, yeni per açabilir ve jokeri gerçek kartla değiştirebilirsin (joker sende kalır).",
+        "Sırayı bir kart atarak bitir. Elini boşaltan eli bitirir. Diğerleri elinde kalan kartları toplar (As 11, resimliler 10, joker 25, hiç açmadıysa 100). 101'de elenirsin; sonda kalan kazanır.",
+      ],
+      tips: [
+        "Açmadan önce puanını say: yüksek kartlardan bir takım (üç papaz 30) ve bir seriyle 40 daha kolay.",
+        "Tam 40 ile çok erken açma: daha çok kartla bir seferde daha çok kart indirir, daha çabuk bitirirsin.",
+        "Jokerleri tamamlayamadığın seri ve takımlar için sakla: elinde kalırsa aleyhine 25 puan.",
+        "Atılanı seni açtırıyorsa ya da bir peri tamamlıyorsa al; sırf bakmak için almak yok.",
+        "Masadaki bir jokeri gerçek kartı elde eder etmez değiştir: sana bir joker verir.",
+        "Kullanamadığın yüksek kartları erken at: elde kalan As ve papazlar pahalı.",
+        "Öğreniyor musun? Öğret'e bas: Hops çekmeli mi atılanı almalı mı, neyle açmalı, neyi atmalı gösterir. Yardımlı oyunlar pratiktir, galibiyet sayılmaz.",
+      ],
+      faq: [
+        ["Scala 40 nasıl oynanır?", "İki ila dört oyuncu iki desteden ve dört jokerden 13'er kart alır. Çeker ya da üstteki atılanı alır, per açar (farklı renklerden aynı sayı ya da aynı renkten seri) ve bir kart atarsın. İlk indirişin 40 puana ulaşmalı. Elini ilk boşaltan eli kazanır; diğerleri elde kalan kartları sayar, 101'e ulaşan elenir."],
+        ["Neden Scala 40?", "Scala merdiven ya da seri demek, 40 de açmak için gereken puan. İtalya'nın klasik remisi."],
+        ["Rakiplerin perlerine ekleyebilir miyim?", "Evet, açtıktan sonra masadaki her pere kimin açtığına bakmadan kart ekleyebilirsin."],
+        ["Joker ne yapar?", "Her kartın yerine geçer, per başına bir tane. Yerine geçtiği gerçek kart sende varsa onu koyup jokeri alabilirsin."],
+        ["El nasıl puanlanır?", "Bitiren 0 alır. Diğerleri elde kalan kartları toplar: As 11, 10 ve resimliler 10, diğerleri yüz değeri, joker 25. Hiç açmayan 100 alır. 101'de elenirsin."],
+      ],
+    },
     pinochle: {
       intro:
         "Pinochle'ı ücretsiz online oyna: 48 kartlık desteyle oynanan klasik Amerikan eşli kart oyunu. Bezik'i biliyorsan çok tanıdık gelecek: maça kızı ile karo vale burada da birlikte puan getirir. Sen ve eşin Shelly, Hops ve Pip'e karşı. Takımının yapacağı puana ihale ver, kozu seç, perlerini aç ve içinde as, on ve papaz olan elleri al. Kolay, Orta veya Zor seç, Öğret ile oynarken öğren ya da arkadaşlarınla online Pinochle oyna.",

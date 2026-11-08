@@ -49,6 +49,7 @@ import { thisorthat } from "./thisorthat";
 import { memory } from "./memory";
 import { pinochle } from "./pinochle";
 import { burraco } from "./burraco";
+import { scala40 } from "./scala40";
 import { shutthebox } from "./shutthebox";
 
 export const PLUGINS: Record<TableGame, Plugin> = {
@@ -100,5 +101,6 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   memory,
   pinochle,
   burraco,
+  scala40,
   shutthebox,
 };

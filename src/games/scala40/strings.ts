@@ -1,0 +1,344 @@
+import type { Locale } from "@/lib/i18n";
+
+export type Scala40Strings = {
+  /** Seat 0 is you; 1–3 are Hops, Shelly and Pip. */
+  names: [string, string, string, string];
+  goal: string;
+  stock: string;
+  discards: string;
+  sort: string;
+  layBtn: string;
+  stageBtn: string;
+  openBtn: (pts: number) => string;
+  undoBtn: string;
+  addBtn: string;
+  discardBtn: string;
+  takeBtn: string;
+  drawBtn: string;
+  setupTitle: string;
+  setupBody: string;
+  players2: string;
+  players3: string;
+  players4: string;
+  deal: string;
+  resume: string;
+  yourDraw: string;
+  yourPlay: string;
+  hopsTurn: (name: string) => string;
+  onTable: string;
+  none: string;
+  bad: string;
+  mustUse: (c: string) => string;
+  needOpen: string;
+  openShort: (pts: number) => string;
+  noTake: string;
+  pickCards: string;
+  previewNew: (n: number, pts: number) => string;
+  previewAdd: (n: number) => string;
+  previewSwap: string;
+  stagedLine: (pts: number) => string;
+  draws: (name: string) => string;
+  takes: (name: string) => string;
+  opens: (name: string) => string;
+  lays: (name: string) => string;
+  swaps: (name: string) => string;
+  goesOut: (name: string) => string;
+  /** What the player's own opening says (no name: "You open!"). */
+  youOpen: string;
+  stockOut: string;
+  handOver: (n: number) => string;
+  wentOut: (who: string) => string;
+  thisHand: string;
+  total: string;
+  neverOpened: string;
+  outLabel: string;
+  nextHand: string;
+  hand: string;
+  waitingFor: (n: number) => string;
+  youOut: string;
+  winsTitle: (name: string) => string;
+  lessonTake: string;
+  lessonDraw: string;
+  lessonOpen: (pts: number) => string;
+  lessonAttach: (c: string) => string;
+  lessonMeld: string;
+  lessonSwap: (c: string) => string;
+  lessonDiscard: (c: string) => string;
+  help: string;
+  joker: string;
+};
+
+export const scala40Strings: Record<Locale, Scala40Strings> = {
+  en: {
+    names: ["You", "Hops", "Shelly", "Pip"], goal: "Out at 101", stock: "Deck", discards: "Discards", sort: "Sort",
+    layBtn: "Lay down", stageBtn: "Add to opening", openBtn: (n) => `Open with ${n}`, undoBtn: "Undo", addBtn: "Add to meld", discardBtn: "Discard", takeBtn: "Take discard", drawBtn: "Draw",
+    setupTitle: "Scala 40", setupBody: "Pick how many play and deal in. Open with 40 points, go out first, stay under 101.",
+    players2: "You vs Hops", players3: "3 players", players4: "4 players", deal: "Deal",
+    resume: "Welcome back. Your game is where you left it.",
+    yourDraw: "Your turn: draw or take the discard", yourPlay: "Meld, then discard", hopsTurn: (n) => `${n} is playing…`,
+    onTable: "Melds on the table", none: "No melds yet",
+    bad: "That isn't a meld. Use 3+ cards: the same rank in different suits (max 4), or one suit in a row. One joker at most.",
+    mustUse: (c) => `Use the ${c} you picked up first.`,
+    needOpen: "Open first: your first lay-down must reach 40 points.",
+    openShort: (n) => `${n} points so far. You need 40 to open.`,
+    noTake: "You can't use the top discard, so you can't take it.",
+    pickCards: "Tap cards in your hand to build a meld.",
+    previewNew: (n, p) => `New meld of ${n} cards (${p} points)`,
+    previewAdd: (n) => `Adds ${n} card${n === 1 ? "" : "s"} to that meld`,
+    previewSwap: "Swap in the real card and take the joker",
+    stagedLine: (p) => `Opening: ${p} points laid out`,
+    draws: (n) => `${n} draws.`, takes: (n) => `${n} takes the discard!`, opens: (n) => `${n} opens!`, lays: (n) => `${n} adds to the table.`, swaps: (n) => `${n} swaps a joker!`, goesOut: (n) => `${n} goes out!`, youOpen: "You open!",
+    stockOut: "Nobody could finish: the deck ran out.",
+    handOver: (n) => `Hand ${n} is over`, wentOut: (w) => `${w} went out`,
+    thisHand: "This hand", total: "Total", neverOpened: "never opened: 100", outLabel: "Out",
+    nextHand: "Next hand", hand: "Hand", waitingFor: (n) => `Waiting for ${n} more…`,
+    youOut: "You reached 101: you're out.", winsTitle: (n) => `${n} wins!`,
+    lessonTake: "Take the discard: you can use it right away.",
+    lessonDraw: "Draw from the deck: the discard doesn't help you yet.",
+    lessonOpen: (p) => `Open now: these melds add up to ${p} points.`,
+    lessonAttach: (c) => `Add the ${c} to a meld on the table: one card less in hand.`,
+    lessonMeld: "These cards make a meld. Lay them down!",
+    lessonSwap: (c) => `Swap in the ${c} and take the joker: a wild card for you.`,
+    lessonDiscard: (c) => `Throw the ${c}: it fits nothing in your hand and helps the others least.`,
+    help: "Open with 40 points in one lay-down, then add to any meld. Swap a joker for the real card. Go out first; at 101 you're out.",
+    joker: "Joker",
+  },
+  es: {
+    names: ["Tú", "Hops", "Shelly", "Pip"], goal: "Fuera a 101", stock: "Mazo", discards: "Descartes", sort: "Ordenar",
+    layBtn: "Bajar", stageBtn: "Añadir a la apertura", openBtn: (n) => `Abrir con ${n}`, undoBtn: "Deshacer", addBtn: "Añadir", discardBtn: "Descartar", takeBtn: "Coger descarte", drawBtn: "Robar",
+    setupTitle: "Scala 40", setupBody: "Elige cuántos juegan y a repartir. Abre con 40 puntos, cierra primero y no llegues a 101.",
+    players2: "Tú contra Hops", players3: "3 jugadores", players4: "4 jugadores", deal: "Repartir",
+    resume: "Bienvenido de nuevo. Tu partida sigue donde la dejaste.",
+    yourDraw: "Tu turno: roba o coge el descarte", yourPlay: "Baja y descarta", hopsTurn: (n) => `${n} está jugando…`,
+    onTable: "Combinaciones en la mesa", none: "Aún no hay combinaciones",
+    bad: "Eso no es una combinación. Usa 3+ cartas: el mismo número de palos distintos (máx. 4), o un palo en escalera. Un comodín como máximo.",
+    mustUse: (c) => `Usa primero el ${c} que cogiste.`,
+    needOpen: "Abre primero: tu primera bajada debe sumar 40 puntos.",
+    openShort: (n) => `${n} puntos por ahora. Necesitas 40 para abrir.`,
+    noTake: "No puedes usar el descarte de arriba, así que no puedes cogerlo.",
+    pickCards: "Toca cartas de tu mano para formar una combinación.",
+    previewNew: (n, p) => `Nueva combinación de ${n} cartas (${p} puntos)`,
+    previewAdd: (n) => `Añade ${n} carta${n === 1 ? "" : "s"} a esa combinación`,
+    previewSwap: "Cambia por la carta real y coge el comodín",
+    stagedLine: (p) => `Apertura: ${p} puntos preparados`,
+    draws: (n) => `${n} roba.`, takes: (n) => `¡${n} coge el descarte!`, opens: (n) => `¡${n} abre!`, lays: (n) => `${n} añade a la mesa.`, swaps: (n) => `¡${n} cambia un comodín!`, goesOut: (n) => `¡${n} cierra!`, youOpen: "¡Abres!",
+    stockOut: "Nadie pudo cerrar: se acabó el mazo.",
+    handOver: (n) => `Fin de la mano ${n}`, wentOut: (w) => `${w} cerró`,
+    thisHand: "Esta mano", total: "Total", neverOpened: "sin abrir: 100", outLabel: "Fuera",
+    nextHand: "Siguiente mano", hand: "Mano", waitingFor: (n) => `Esperando a ${n} más…`,
+    youOut: "Llegaste a 101: estás fuera.", winsTitle: (n) => `¡Gana ${n}!`,
+    lessonTake: "Coge el descarte: puedes usarlo ya.",
+    lessonDraw: "Roba del mazo: el descarte aún no te sirve.",
+    lessonOpen: (p) => `Abre ya: estas combinaciones suman ${p} puntos.`,
+    lessonAttach: (c) => `Añade el ${c} a una combinación de la mesa: una carta menos en la mano.`,
+    lessonMeld: "Estas cartas forman una combinación. ¡Bájalas!",
+    lessonSwap: (c) => `Cambia por el ${c} y coge el comodín: un comodín para ti.`,
+    lessonDiscard: (c) => `Tira el ${c}: no encaja en tu mano y ayuda lo menos posible a los demás.`,
+    help: "Abre con 40 puntos de una vez, luego añade a cualquier combinación. Cambia un comodín por la carta real. Cierra primero; a 101 estás fuera.",
+    joker: "Comodín",
+  },
+  pt: {
+    names: ["Você", "Hops", "Shelly", "Pip"], goal: "Fora com 101", stock: "Monte", discards: "Descarte", sort: "Ordenar",
+    layBtn: "Baixar", stageBtn: "Juntar à abertura", openBtn: (n) => `Abrir com ${n}`, undoBtn: "Desfazer", addBtn: "Juntar", discardBtn: "Descartar", takeBtn: "Pegar descarte", drawBtn: "Comprar",
+    setupTitle: "Scala 40", setupBody: "Escolha quantos jogam e distribua. Abra com 40 pontos, bata primeiro e fique abaixo de 101.",
+    players2: "Você contra Hops", players3: "3 jogadores", players4: "4 jogadores", deal: "Distribuir",
+    resume: "Bem-vindo de volta. Seu jogo está onde você parou.",
+    yourDraw: "Sua vez: compre ou pegue o descarte", yourPlay: "Baixe jogos e descarte", hopsTurn: (n) => `${n} está jogando…`,
+    onTable: "Jogos na mesa", none: "Ainda sem jogos",
+    bad: "Isso não é um jogo. Use 3+ cartas: o mesmo número de naipes diferentes (máx. 4), ou um naipe em sequência. No máximo um curinga.",
+    mustUse: (c) => `Use primeiro o ${c} que você pegou.`,
+    needOpen: "Abra primeiro: sua primeira baixada deve somar 40 pontos.",
+    openShort: (n) => `${n} pontos até agora. Você precisa de 40 para abrir.`,
+    noTake: "Você não pode usar o descarte do topo, então não pode pegá-lo.",
+    pickCards: "Toque nas cartas da mão para montar um jogo.",
+    previewNew: (n, p) => `Novo jogo de ${n} cartas (${p} pontos)`,
+    previewAdd: (n) => `Junta ${n} carta${n === 1 ? "" : "s"} a esse jogo`,
+    previewSwap: "Troque pela carta real e pegue o curinga",
+    stagedLine: (p) => `Abertura: ${p} pontos preparados`,
+    draws: (n) => `${n} compra.`, takes: (n) => `${n} pega o descarte!`, opens: (n) => `${n} abre!`, lays: (n) => `${n} junta à mesa.`, swaps: (n) => `${n} troca um curinga!`, goesOut: (n) => `${n} bate!`, youOpen: "Você abriu!",
+    stockOut: "Ninguém conseguiu bater: o monte acabou.",
+    handOver: (n) => `Fim da mão ${n}`, wentOut: (w) => `${w} bateu`,
+    thisHand: "Esta mão", total: "Total", neverOpened: "sem abrir: 100", outLabel: "Fora",
+    nextHand: "Próxima mão", hand: "Mão", waitingFor: (n) => `Esperando mais ${n}…`,
+    youOut: "Você chegou a 101: está fora.", winsTitle: (n) => `${n} vence!`,
+    lessonTake: "Pegue o descarte: você já pode usá-lo.",
+    lessonDraw: "Compre do monte: o descarte ainda não ajuda.",
+    lessonOpen: (p) => `Abra agora: estes jogos somam ${p} pontos.`,
+    lessonAttach: (c) => `Junte o ${c} a um jogo da mesa: uma carta a menos na mão.`,
+    lessonMeld: "Estas cartas formam um jogo. Baixe!",
+    lessonSwap: (c) => `Troque pelo ${c} e pegue o curinga: um curinga para você.`,
+    lessonDiscard: (c) => `Descarte o ${c}: não encaixa na sua mão e ajuda o mínimo os outros.`,
+    help: "Abra com 40 pontos de uma vez, depois junte a qualquer jogo. Troque um curinga pela carta real. Bata primeiro; com 101 você está fora.",
+    joker: "Curinga",
+  },
+  tr: {
+    names: ["Sen", "Hops", "Shelly", "Pip"], goal: "101'de elenirsin", stock: "Deste", discards: "Atılanlar", sort: "Sırala",
+    layBtn: "Aç", stageBtn: "Açılışa ekle", openBtn: (n) => `${n} ile aç`, undoBtn: "Geri al", addBtn: "Ekle", discardBtn: "At", takeBtn: "Atılanı al", drawBtn: "Çek",
+    setupTitle: "Scala 40", setupBody: "Kaç kişi oynayacağını seç ve dağıt. 40 puanla aç, ilk sen bitir, 101'in altında kal.",
+    players2: "Sen ve Hops", players3: "3 oyuncu", players4: "4 oyuncu", deal: "Dağıt",
+    resume: "Tekrar hoş geldin. Oyunun kaldığın yerde.",
+    yourDraw: "Sıra sende: kart çek ya da atılanı al", yourPlay: "Per aç, sonra at", hopsTurn: (n) => `${n} oynuyor…`,
+    onTable: "Masadaki perler", none: "Henüz per yok",
+    bad: "Bu bir per değil. 3+ kart kullan: farklı renklerden aynı sayı (en fazla 4) ya da aynı renkten ardışık. En fazla bir joker.",
+    mustUse: (c) => `Önce aldığın ${c} kartını kullan.`,
+    needOpen: "Önce aç: ilk indirişin 40 puana ulaşmalı.",
+    openShort: (n) => `Şimdilik ${n} puan. Açmak için 40 gerek.`,
+    noTake: "Üstteki atılan kartı kullanamazsın, bu yüzden alamazsın.",
+    pickCards: "Per yapmak için elindeki kartlara dokun.",
+    previewNew: (n, p) => `${n} kartlık yeni per (${p} puan)`,
+    previewAdd: (n) => `Bu pere ${n} kart ekler`,
+    previewSwap: "Gerçek kartı koy ve jokeri al",
+    stagedLine: (p) => `Açılış: ${p} puan hazır`,
+    draws: (n) => `${n} kart çekti.`, takes: (n) => `${n} atılanı aldı!`, opens: (n) => `${n} açtı!`, lays: (n) => `${n} masaya ekledi.`, swaps: (n) => `${n} bir joker değiştirdi!`, goesOut: (n) => `${n} bitirdi!`, youOpen: "Açtın!",
+    stockOut: "Kimse bitiremedi: deste bitti.",
+    handOver: (n) => `${n}. el bitti`, wentOut: (w) => `${w} bitirdi`,
+    thisHand: "Bu el", total: "Toplam", neverOpened: "açmadı: 100", outLabel: "Elendi",
+    nextHand: "Sonraki el", hand: "El", waitingFor: (n) => `${n} kişi daha bekleniyor…`,
+    youOut: "101'e ulaştın: elendin.", winsTitle: (n) => `${n} kazandı!`,
+    lessonTake: "Atılanı al: hemen kullanabilirsin.",
+    lessonDraw: "Desteden çek: atılan kart henüz işine yaramıyor.",
+    lessonOpen: (p) => `Şimdi aç: bu perler ${p} puan ediyor.`,
+    lessonAttach: (c) => `${c} kartını masadaki bir pere ekle: elinde bir kart eksilir.`,
+    lessonMeld: "Bu kartlar bir per yapıyor. İndir!",
+    lessonSwap: (c) => `${c} ile değiştir ve jokeri al: sana bir joker.`,
+    lessonDiscard: (c) => `${c} kartını at: elinle uyuşmuyor ve diğerlerine en az yardım ediyor.`,
+    help: "40 puanı tek seferde indirerek aç, sonra istediğin pere ekle. Jokeri gerçek kartla değiştir. İlk sen bitir; 101'de elenirsin.",
+    joker: "Joker",
+  },
+  fr: {
+    names: ["Toi", "Hops", "Shelly", "Pip"], goal: "Éliminé à 101", stock: "Pioche", discards: "Défausse", sort: "Trier",
+    layBtn: "Poser", stageBtn: "Ajouter à l'ouverture", openBtn: (n) => `Ouvrir avec ${n}`, undoBtn: "Annuler", addBtn: "Ajouter", discardBtn: "Défausser", takeBtn: "Prendre la défausse", drawBtn: "Piocher",
+    setupTitle: "Scala 40", setupBody: "Choisis le nombre de joueurs et distribue. Ouvre avec 40 points, ferme le premier, reste sous 101.",
+    players2: "Toi contre Hops", players3: "3 joueurs", players4: "4 joueurs", deal: "Distribuer",
+    resume: "Bon retour. Ta partie est là où tu l'as laissée.",
+    yourDraw: "À toi : pioche ou prends la défausse", yourPlay: "Pose, puis défausse", hopsTurn: (n) => `${n} joue…`,
+    onTable: "Combinaisons sur la table", none: "Pas encore de combinaison",
+    bad: "Ce n'est pas une combinaison. Utilise 3+ cartes : même valeur de couleurs différentes (4 max), ou une couleur à la suite. Un joker au plus.",
+    mustUse: (c) => `Utilise d'abord le ${c} que tu as pris.`,
+    needOpen: "Ouvre d'abord : ta première pose doit faire 40 points.",
+    openShort: (n) => `${n} points pour l'instant. Il en faut 40 pour ouvrir.`,
+    noTake: "Tu ne peux pas utiliser la carte du dessus, donc tu ne peux pas la prendre.",
+    pickCards: "Touche des cartes de ta main pour former une combinaison.",
+    previewNew: (n, p) => `Nouvelle combinaison de ${n} cartes (${p} points)`,
+    previewAdd: (n) => `Ajoute ${n} carte${n === 1 ? "" : "s"} à cette combinaison`,
+    previewSwap: "Mets la vraie carte et prends le joker",
+    stagedLine: (p) => `Ouverture : ${p} points prêts`,
+    draws: (n) => `${n} pioche.`, takes: (n) => `${n} prend la défausse !`, opens: (n) => `${n} ouvre !`, lays: (n) => `${n} ajoute à la table.`, swaps: (n) => `${n} échange un joker !`, goesOut: (n) => `${n} ferme !`, youOpen: "Tu ouvres !",
+    stockOut: "Personne n'a pu fermer : la pioche est vide.",
+    handOver: (n) => `Fin de la manche ${n}`, wentOut: (w) => `${w} a fermé`,
+    thisHand: "Cette manche", total: "Total", neverOpened: "jamais ouvert : 100", outLabel: "Éliminé",
+    nextHand: "Manche suivante", hand: "Manche", waitingFor: (n) => `Encore ${n} à attendre…`,
+    youOut: "Tu as atteint 101 : tu es éliminé.", winsTitle: (n) => `${n} gagne !`,
+    lessonTake: "Prends la défausse : tu peux l'utiliser tout de suite.",
+    lessonDraw: "Pioche : la défausse ne t'aide pas encore.",
+    lessonOpen: (p) => `Ouvre maintenant : ces combinaisons font ${p} points.`,
+    lessonAttach: (c) => `Ajoute le ${c} à une combinaison de la table : une carte de moins en main.`,
+    lessonMeld: "Ces cartes forment une combinaison. Pose-les !",
+    lessonSwap: (c) => `Échange avec le ${c} et prends le joker : un joker pour toi.`,
+    lessonDiscard: (c) => `Défausse le ${c} : il ne va avec rien dans ta main et aide le moins les autres.`,
+    help: "Ouvre avec 40 points en une pose, puis ajoute à n'importe quelle combinaison. Échange un joker contre la vraie carte. Ferme le premier ; à 101 tu es éliminé.",
+    joker: "Joker",
+  },
+  de: {
+    names: ["Du", "Hops", "Shelly", "Pip"], goal: "Raus ab 101", stock: "Stapel", discards: "Ablage", sort: "Sortieren",
+    layBtn: "Auslegen", stageBtn: "Zur Eröffnung", openBtn: (n) => `Mit ${n} eröffnen`, undoBtn: "Zurück", addBtn: "Anlegen", discardBtn: "Abwerfen", takeBtn: "Ablage nehmen", drawBtn: "Ziehen",
+    setupTitle: "Scala 40", setupBody: "Wähle die Spielerzahl und gib aus. Eröffne mit 40 Punkten, geh zuerst raus, bleib unter 101.",
+    players2: "Du gegen Hops", players3: "3 Spieler", players4: "4 Spieler", deal: "Geben",
+    resume: "Willkommen zurück. Dein Spiel steht, wo du es verlassen hast.",
+    yourDraw: "Du bist dran: ziehen oder Ablage nehmen", yourPlay: "Auslegen, dann abwerfen", hopsTurn: (n) => `${n} spielt…`,
+    onTable: "Reihen auf dem Tisch", none: "Noch keine Reihen",
+    bad: "Das ist keine Reihe. Nimm 3+ Karten: gleicher Wert in verschiedenen Farben (max. 4) oder eine Farbe in Folge. Höchstens ein Joker.",
+    mustUse: (c) => `Benutze zuerst die ${c}, die du genommen hast.`,
+    needOpen: "Eröffne zuerst: dein erstes Auslegen muss 40 Punkte erreichen.",
+    openShort: (n) => `Bisher ${n} Punkte. Zum Eröffnen brauchst du 40.`,
+    noTake: "Du kannst die oberste Karte nicht verwenden, also nicht nehmen.",
+    pickCards: "Tippe Karten in deiner Hand an, um eine Reihe zu bilden.",
+    previewNew: (n, p) => `Neue Reihe aus ${n} Karten (${p} Punkte)`,
+    previewAdd: (n) => `Legt ${n} Karte${n === 1 ? "" : "n"} an diese Reihe an`,
+    previewSwap: "Echte Karte einsetzen und den Joker nehmen",
+    stagedLine: (p) => `Eröffnung: ${p} Punkte bereit`,
+    draws: (n) => `${n} zieht.`, takes: (n) => `${n} nimmt die Ablage!`, opens: (n) => `${n} eröffnet!`, lays: (n) => `${n} legt an.`, swaps: (n) => `${n} tauscht einen Joker!`, goesOut: (n) => `${n} geht raus!`, youOpen: "Du eröffnest!",
+    stockOut: "Niemand konnte beenden: der Stapel ist leer.",
+    handOver: (n) => `Runde ${n} ist vorbei`, wentOut: (w) => `${w} ging raus`,
+    thisHand: "Diese Runde", total: "Gesamt", neverOpened: "nie eröffnet: 100", outLabel: "Raus",
+    nextHand: "Nächste Runde", hand: "Runde", waitingFor: (n) => `Warte auf ${n} weitere…`,
+    youOut: "Du hast 101 erreicht: du bist raus.", winsTitle: (n) => `${n} gewinnt!`,
+    lessonTake: "Nimm die Ablage: du kannst sie sofort verwenden.",
+    lessonDraw: "Zieh vom Stapel: die Ablage hilft dir noch nicht.",
+    lessonOpen: (p) => `Eröffne jetzt: diese Reihen ergeben ${p} Punkte.`,
+    lessonAttach: (c) => `Leg die ${c} an eine Reihe auf dem Tisch an: eine Karte weniger auf der Hand.`,
+    lessonMeld: "Diese Karten bilden eine Reihe. Leg sie aus!",
+    lessonSwap: (c) => `Tausche gegen die ${c} und nimm den Joker: ein Joker für dich.`,
+    lessonDiscard: (c) => `Wirf die ${c} ab: sie passt zu nichts in deiner Hand und hilft den anderen am wenigsten.`,
+    help: "Eröffne mit 40 Punkten auf einmal, dann leg an jede Reihe an. Tausche einen Joker gegen die echte Karte. Geh zuerst raus; ab 101 bist du raus.",
+    joker: "Joker",
+  },
+  pl: {
+    names: ["Ty", "Hops", "Shelly", "Pip"], goal: "Odpadasz od 101", stock: "Talia", discards: "Odrzucone", sort: "Sortuj",
+    layBtn: "Wyłóż", stageBtn: "Dodaj do otwarcia", openBtn: (n) => `Otwórz z ${n}`, undoBtn: "Cofnij", addBtn: "Dołóż", discardBtn: "Odrzuć", takeBtn: "Weź odrzuconą", drawBtn: "Dobierz",
+    setupTitle: "Scala 40", setupBody: "Wybierz liczbę graczy i rozdaj. Otwórz za 40 punktów, skończ pierwszy, zostań poniżej 101.",
+    players2: "Ty kontra Hops", players3: "3 graczy", players4: "4 graczy", deal: "Rozdaj",
+    resume: "Witaj z powrotem. Twoja gra czeka tam, gdzie ją zostawiłeś.",
+    yourDraw: "Twój ruch: dobierz lub weź odrzuconą", yourPlay: "Wyłóż, potem odrzuć", hopsTurn: (n) => `${n} gra…`,
+    onTable: "Układy na stole", none: "Jeszcze nie ma układów",
+    bad: "To nie jest układ. Użyj 3+ kart: ta sama figura w różnych kolorach (maks. 4) albo jeden kolor po kolei. Najwyżej jeden joker.",
+    mustUse: (c) => `Najpierw użyj ${c}, który wziąłeś.`,
+    needOpen: "Najpierw otwórz: pierwsze wyłożenie musi mieć 40 punktów.",
+    openShort: (n) => `Na razie ${n} punktów. Do otwarcia potrzeba 40.`,
+    noTake: "Nie możesz użyć wierzchniej karty, więc jej nie weźmiesz.",
+    pickCards: "Dotykaj kart w ręce, żeby zrobić układ.",
+    previewNew: (n, p) => `Nowy układ z ${n} kart (${p} punktów)`,
+    previewAdd: (n) => `Dokłada ${n} kart do tego układu`,
+    previewSwap: "Wstaw prawdziwą kartę i weź jokera",
+    stagedLine: (p) => `Otwarcie: gotowe ${p} punktów`,
+    draws: (n) => `${n} dobiera.`, takes: (n) => `${n} bierze odrzuconą!`, opens: (n) => `${n} otwiera!`, lays: (n) => `${n} dokłada do stołu.`, swaps: (n) => `${n} podmienia jokera!`, goesOut: (n) => `${n} kończy!`, youOpen: "Otwierasz!",
+    stockOut: "Nikt nie skończył: talia się skończyła.",
+    handOver: (n) => `Rozdanie ${n} skończone`, wentOut: (w) => `${w} skończył`,
+    thisHand: "To rozdanie", total: "Razem", neverOpened: "bez otwarcia: 100", outLabel: "Odpadł",
+    nextHand: "Następne rozdanie", hand: "Rozdanie", waitingFor: (n) => `Czekamy jeszcze na: ${n}…`,
+    youOut: "Masz 101: odpadasz.", winsTitle: (n) => `${n} wygrywa!`,
+    lessonTake: "Weź odrzuconą: możesz jej od razu użyć.",
+    lessonDraw: "Dobierz z talii: odrzucona jeszcze ci nie pomaga.",
+    lessonOpen: (p) => `Otwórz teraz: te układy dają ${p} punktów.`,
+    lessonAttach: (c) => `Dołóż ${c} do układu na stole: jedna karta mniej w ręce.`,
+    lessonMeld: "Te karty tworzą układ. Wyłóż je!",
+    lessonSwap: (c) => `Podmień na ${c} i weź jokera: joker dla ciebie.`,
+    lessonDiscard: (c) => `Odrzuć ${c}: nic ci z nią nie pasuje, a innym pomaga najmniej.`,
+    help: "Otwórz za 40 punktów za jednym razem, potem dokładaj do każdego układu. Podmień jokera na prawdziwą kartę. Skończ pierwszy; od 101 odpadasz.",
+    joker: "Joker",
+  },
+  it: {
+    names: ["Tu", "Hops", "Shelly", "Pip"], goal: "Fuori a 101", stock: "Mazzo", discards: "Scarti", sort: "Ordina",
+    layBtn: "Cala", stageBtn: "Aggiungi all'apertura", openBtn: (n) => `Apri con ${n}`, undoBtn: "Annulla", addBtn: "Attacca", discardBtn: "Scarta", takeBtn: "Prendi lo scarto", drawBtn: "Pesca",
+    setupTitle: "Scala 40", setupBody: "Scegli quanti giocano e dai le carte. Apri con 40 punti, chiudi per primo, resta sotto 101.",
+    players2: "Tu contro Hops", players3: "3 giocatori", players4: "4 giocatori", deal: "Dai le carte",
+    resume: "Bentornato. La tua partita è dove l'avevi lasciata.",
+    yourDraw: "Tocca a te: pesca o prendi lo scarto", yourPlay: "Cala, poi scarta", hopsTurn: (n) => `${n} sta giocando…`,
+    onTable: "Combinazioni sul tavolo", none: "Ancora nessuna combinazione",
+    bad: "Non è una combinazione. Usa 3+ carte: lo stesso valore in semi diversi (max 4), oppure un seme in scala. Al massimo un jolly.",
+    mustUse: (c) => `Usa prima il ${c} che hai preso.`,
+    needOpen: "Apri prima: la tua prima calata deve valere 40 punti.",
+    openShort: (n) => `Finora ${n} punti. Per aprire ne servono 40.`,
+    noTake: "Non puoi usare lo scarto in cima, quindi non puoi prenderlo.",
+    pickCards: "Tocca le carte della mano per formare una combinazione.",
+    previewNew: (n, p) => `Nuova combinazione di ${n} carte (${p} punti)`,
+    previewAdd: (n) => `Attacca ${n} carta${n === 1 ? "" : "e"} a quella combinazione`,
+    previewSwap: "Metti la carta vera e prendi il jolly",
+    stagedLine: (p) => `Apertura: ${p} punti pronti`,
+    draws: (n) => `${n} pesca.`, takes: (n) => `${n} prende lo scarto!`, opens: (n) => `${n} apre!`, lays: (n) => `${n} attacca sul tavolo.`, swaps: (n) => `${n} cambia un jolly!`, goesOut: (n) => `${n} chiude!`, youOpen: "Apri!",
+    stockOut: "Nessuno è riuscito a chiudere: il mazzo è finito.",
+    handOver: (n) => `Mano ${n} finita`, wentOut: (w) => `${w} ha chiuso`,
+    thisHand: "Questa mano", total: "Totale", neverOpened: "mai aperto: 100", outLabel: "Fuori",
+    nextHand: "Mano successiva", hand: "Mano", waitingFor: (n) => `In attesa di altri ${n}…`,
+    youOut: "Hai raggiunto 101: sei fuori.", winsTitle: (n) => `Vince ${n}!`,
+    lessonTake: "Prendi lo scarto: puoi usarlo subito.",
+    lessonDraw: "Pesca dal mazzo: lo scarto non ti serve ancora.",
+    lessonOpen: (p) => `Apri adesso: queste combinazioni valgono ${p} punti.`,
+    lessonAttach: (c) => `Attacca il ${c} a una combinazione sul tavolo: una carta in meno in mano.`,
+    lessonMeld: "Queste carte formano una combinazione. Calale!",
+    lessonSwap: (c) => `Scambia con il ${c} e prendi il jolly: un jolly per te.`,
+    lessonDiscard: (c) => `Scarta il ${c}: non si abbina a nulla nella tua mano e aiuta meno gli altri.`,
+    help: "Apri con 40 punti in una sola calata, poi attacca a qualsiasi combinazione. Cambia un jolly con la carta vera. Chiudi per primo; a 101 sei fuori.",
+    joker: "Jolly",
+  },
+};

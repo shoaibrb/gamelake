@@ -386,6 +386,16 @@ export const SCENES: Record<string, Scene> = {
       ["spade", 96, 95, 70, 14, 0.055],
     ],
   },
+  scala40: {
+    c: ["#4a2b3b", "#33202c", "#231620"],
+    tex: "weave",
+    rim: ["#26160f", 10],
+    marks: [
+      // a run of four in one corner and a joker's star in the other
+      ["diamond", 4, 5, 70, -14, 0.055],
+      ["club", 96, 95, 70, 14, 0.055],
+    ],
+  },
   shutthebox: {
     c: ["#2a4a3a", "#1d3529", "#14261d"],
     tex: "grain",

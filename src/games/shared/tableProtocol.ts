@@ -130,6 +130,8 @@ export const TABLE_GAMES = {
   pinochle: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30, partners: true },
   // 2 people, or 4 in partners (0 + 2 against 1 + 3); a turn is several moves, so the clock is longer
   burraco: { kind: "turn", seats: { min: 2, max: 4 }, sizes: [2, 4], turnS: 45, partners: true },
+  // 2–4 people, one at a time; a turn is several moves, so the clock is longer
+  scala40: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 45 },
   // two people, invited by link; both answer at the same time, so the clock is relaxed
   thisorthat: {
     kind: "turn",

@@ -50,6 +50,7 @@ const Spades = dynamic(() => import("@/games/spades/Spades").then((m) => m.Spade
 const Belote = dynamic(() => import("@/games/belote/Belote").then((m) => m.Belote));
 const Batak = dynamic(() => import("@/games/batak/Batak").then((m) => m.Batak));
 const Burraco = dynamic(() => import("@/games/burraco/Burraco").then((m) => m.Burraco));
+const Scala40 = dynamic(() => import("@/games/scala40/Scala40").then((m) => m.Scala40));
 const Pinochle = dynamic(() => import("@/games/pinochle/Pinochle").then((m) => m.Pinochle));
 const Farkle = dynamic(() => import("@/games/farkle/Farkle").then((m) => m.Farkle));
 const Yatzy = dynamic(() => import("@/games/yatzy/Yatzy").then((m) => m.Yatzy));
@@ -174,6 +175,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <Pinochle locale={locale} />
       ) : id === "burraco" ? (
         <Burraco locale={locale} />
+      ) : id === "scala40" ? (
+        <Scala40 locale={locale} />
       ) : id === "farkle" ? (
         <Farkle locale={locale} />
       ) : id === "okey" ? (

@@ -57,6 +57,7 @@ export type GameArt =
   | "memory"
   | "pinochle"
   | "burraco"
+  | "scala40"
   | "shutthebox"
   | "morris"
   | "truco"
@@ -115,6 +116,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "memory",
   "pinochle",
   "burraco",
+  "scala40",
   "shutthebox",
   "morris",
   "truco",
@@ -1209,6 +1211,23 @@ export const games: Game[] = [
       de: "Lege Folgen und Sätze aus, bau einen Burraco und geh vor Hops raus.",
       it: "Cala scale e tris, fai un burraco e chiudi prima di Hops.",
       pl: "Wykładaj sekwencje i trójki, zrób burraco i skończ przed Hopsem.",
+    },
+  },
+  {
+    id: "scala40",
+    art: "scala40",
+    category: "cards",
+    name: { en: "Scala 40", es: "Scala 40", pt: "Scala 40", tr: "Scala 40", fr: "Scala 40", de: "Scala 40", it: "Scala 40", pl: "Scala 40" },
+    slug: { en: "scala-40", es: "scala-40", pt: "scala-40", tr: "scala-40", fr: "scala-40", de: "scala-40", it: "scala-40", pl: "scala-40" },
+    blurb: {
+      en: "Open with 40 points, add to any meld and go out before Hops.",
+      es: "Abre con 40 puntos, añade a cualquier combinación y cierra antes que Hops.",
+      pt: "Abra com 40 pontos, junte a qualquer jogo e bata antes do Hops.",
+      tr: "40 puanla aç, her pere ekle ve Hops'tan önce bitir.",
+      fr: "Ouvre avec 40 points, ajoute à toute combinaison et ferme avant Hops.",
+      de: "Eröffne mit 40 Punkten, leg überall an und geh vor Hops raus.",
+      it: "Apri con 40 punti, attacca a ogni combinazione e chiudi prima di Hops.",
+      pl: "Otwórz za 40 punktów, dokładaj do układów i skończ przed Hopsem.",
     },
   },
   {

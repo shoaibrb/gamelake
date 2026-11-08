@@ -1851,6 +1851,28 @@ function burracoE() {
   return o;
 }
 
+/* Scala 40: the joker swap. A real 7 of diamonds drops into the run's gap and the joker that held the place flies out; the 40 to open */
+function scala40() {
+  let o = fullBg([[0, "#6A2342"], [0.6, "#3A1230"], [1, "#220A1E"]]);
+  o += spot(200, 230, 200, 150, 0.14);
+  [[40, 44, 1.8], [96, 90, 1.3], [150, 36, 1.5], [350, 60, 1.4], [372, 200, 1.6], [24, 196, 1.2], [226, 70, 1.2]].forEach(([x, y, r]) => { o += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".7"/>`; });
+  // the run on the table with a gap
+  o += ssh(200, 372, 170, 8, 0.45, 5);
+  ["5d", "6d", null, "8d", "9d"].forEach((c, i) => { if (c) o += card(26 + i * 70, 264, 66, 92, c, true); });
+  o += `<rect x="${26 + 2 * 70 + 1}" y="266" width="64" height="88" rx="10" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 6" opacity=".45"/>`;
+  // the real 7 dropping in
+  o += glowAt(202, 220, 60, LIME, 0.55, 18);
+  o += `<path d="M184 150 L184 206 M206 140 L206 200 M164 160 L166 212" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".22"/>`;
+  o += at("7d", 202, 226, 84, -8, true) + `<g transform="rotate(-8 202 226)"><rect x="158" y="164" width="88" height="124" rx="12" fill="none" stroke="${LIME}" stroke-width="3" opacity=".9"/></g>`;
+  // the joker flying out, orange glow and a trail
+  o += `<path d="M268 168 L322 108 M290 186 L346 132 M254 150 L304 94" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".22"/>`;
+  o += glowAt(316, 104, 70, "#F26B3A", 0.55, 20);
+  o += `<g transform="rotate(16 316 108)">${jokerCard(280, 40, 78, 108)}<rect x="276" y="36" width="86" height="116" rx="12" fill="none" stroke="#F26B3A" stroke-width="3" stroke-dasharray="7 6"/></g>`;
+  o += sparkle(262, 52, 10) + sparkle(372, 168, 7, "#FFF6C8", 0.85) + sparkle(112, 140, 6, "#FFF6C8", 0.8);
+  o += coin(60, 70, "40", 34);
+  return o;
+}
+
 function burraco() {
   let o = ssh(220, 388, 170, 15, 0.5, 9);
   o += `<g transform="rotate(8 200 200)">`;
@@ -4021,6 +4043,7 @@ const COVERS = {
   batak,
   pinochle,
   burraco,
+  scala40,
   farkle,
   okey,
   golf,
