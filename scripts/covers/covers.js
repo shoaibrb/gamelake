@@ -1240,7 +1240,78 @@ function whackamole() {
 }
 
 /* ---------- Air Hockey: a lake table mid-rally, Hops' pad up top, yours below, the pearl banking ---------- */
+/* ---------- Air Hockey (Midnight Arena, 8 Nov 2026): tilted close-up of the far goal, a power shot from your lime mallet
+ * dropping into the lit slot, with the game's effects: amber trail, goal splash, rail lights, maxed speed meter. ---------- */
+const AH_PINK = ["#FF6FB4", "#E23C8C", "#9C1F5C"], AH_LIME = ["#E2FF7A", "#B4E02A", "#6F9612"];
+/** A mallet seen from 3/4: a short cylinder with a knob. k = how flat the ellipses look (0..1). */
+function ahMallet(x, y, r, c, k = 0.5) {
+  const h = r * 0.34, kr = r * 0.42, kh = r * 0.62;
+  const [tg, tu] = rg(c[0], c[1], 40, 30, 75), [sg, su] = lg(c[1], c[2], 1, 0);
+  let o = tg + sg + ssh(x + r * 0.08, y + h + r * k * 0.25, r * 1.05, r * k * 0.9, 0.45, 8);
+  // base: side then top
+  o += `<path d="M${f(x - r)} ${f(y)} V${f(y + h)} A${f(r)} ${f(r * k)} 0 0 0 ${f(x + r)} ${f(y + h)} V${f(y)}Z" fill="${c[2]}"/>`;
+  o += `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${f(r * k)}" fill="${tu}"/>`;
+  o += `<ellipse cx="${x}" cy="${y}" rx="${f(r * 0.74)}" ry="${f(r * k * 0.74)}" fill="none" stroke="${c[2]}" stroke-width="${f(r * 0.05)}" opacity=".35"/>`;
+  // knob
+  const ky = y - kh;
+  o += `<path d="M${f(x - kr)} ${f(ky)} V${f(y)} A${f(kr)} ${f(kr * k)} 0 0 0 ${f(x + kr)} ${f(y)} V${f(ky)}Z" fill="${su}"/>`;
+  o += `<ellipse cx="${x}" cy="${f(ky)}" rx="${f(kr)}" ry="${f(kr * k)}" fill="${tu}"/>`;
+  // shine
+  o += `<rect x="${f(x - kr * 0.62)}" y="${f(ky + kr * k * 0.2)}" width="${f(kr * 0.26)}" height="${f(kh * 0.72)}" rx="${f(kr * 0.13)}" fill="#fff" opacity=".4"/>`;
+  o += `<ellipse cx="${f(x - r * 0.48)}" cy="${f(y - r * k * 0.28)}" rx="${f(r * 0.22)}" ry="${f(r * k * 0.12)}" fill="#fff" opacity=".5"/>`;
+  return o;
+}
+/** The pearl puck from 3/4. */
+function ahPuck(x, y, r, k = 0.5) {
+  const [tg, tu] = rg("#FFFFFF", "#DCE3EC", 38, 30, 75);
+  return tg + ssh(x + r * 0.1, y + r * 0.42, r * 1.0, r * k * 0.7, 0.4, 5) +
+    `<path d="M${f(x - r)} ${y} V${f(y + r * 0.3)} A${r} ${f(r * k)} 0 0 0 ${f(x + r)} ${f(y + r * 0.3)} V${y}Z" fill="#9AA6B6"/>` +
+    `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${f(r * k)}" fill="${tu}"/>` +
+    `<ellipse cx="${f(x - r * 0.35)}" cy="${f(y - r * k * 0.3)}" rx="${f(r * 0.28)}" ry="${f(r * k * 0.16)}" fill="#fff"/>`;
+}
 function airhockey() {
+  const AMB = "#FFB020";
+  let o = ssh(220, 386, 190, 18, 0.5, 10);
+  o += `<g transform="rotate(-8 200 200)">`;
+  o += slab(10, 40, 384, 420, 40, "#1FB8AE", "#0E6F6A", 12);
+  // rail lights: the scorer's (lime) glow running along the rail
+  o += `<rect x="18" y="46" width="368" height="408" rx="36" fill="none" stroke="${LIME}" stroke-width="10" opacity=".35" filter="url(#ahblur)"/>`;
+  for (let x = 64; x <= 330; x += 26) o += `<circle cx="${x}" cy="52" r="3.4" fill="${LIME}"/><circle cx="${x}" cy="52" r="7" fill="${LIME}" opacity=".25"/>`;
+  for (let y = 120; y <= 420; y += 26) o += `<circle cx="24" cy="${y}" r="3.4" fill="${LIME}"/><circle cx="24" cy="${y}" r="7" fill="${LIME}" opacity=".25"/>`;
+  const [sg, su] = lg("#1A4C7E", "#0B2747");
+  o += sg + `<rect x="40" y="96" width="314" height="360" rx="26" fill="${su}"/>`;
+  for (let y = 112; y < 440; y += 22) for (let x = 56; x < 346; x += 22) o += `<circle cx="${x}" cy="${y}" r="2" fill="#7FD3FF" opacity=".16"/>`;
+  o += `<path d="M120 96 A90 90 0 0 0 300 96" fill="none" stroke="#FF6FB4" stroke-width="5" opacity=".8"/>`;
+  // speed meter on the right rail: maxed out
+  const bars = ["#3EE6E0", "#3EE6E0", "#3EE6E0", LIME, LIME, LIME, AMB, AMB, "#FF7A3D", "#FF4F4F"];
+  bars.forEach((c, i) => (o += `<rect x="362" y="${400 - i * 24}" width="16" height="16" rx="4" fill="${c}"/><rect x="359" y="${397 - i * 24}" width="22" height="22" rx="6" fill="${c}" opacity=".25"/>`));
+  // the goal slot, lit
+  o += glowAt(210, 74, 80, "#FF6FB4", 0.85, 18);
+  o += `<rect x="140" y="58" width="140" height="34" rx="17" fill="#2A0718"/><rect x="146" y="64" width="128" height="22" rx="11" fill="#5C1238"/>`;
+  // the power-shot trail: amber, from the lime mallet up to the slot
+  const tr = "M282 290 Q300 190 216 92";
+  o += `<path d="${tr}" fill="none" stroke="${AMB}" stroke-width="44" stroke-linecap="round" opacity=".22" filter="url(#ahblur)"/>`;
+  o += `<path d="${tr}" fill="none" stroke="url(#ahtrail)" stroke-width="26" stroke-linecap="round"/>`;
+  o += `<path d="${tr}" fill="none" stroke="#FFF1C2" stroke-width="7" stroke-linecap="round" opacity=".9"/>`;
+  // goal splash: rings and drops thrown up around the slot
+  o += `<ellipse cx="214" cy="84" rx="62" ry="26" fill="none" stroke="#FFD3EA" stroke-width="4" opacity=".7"/>`;
+  o += `<ellipse cx="214" cy="84" rx="92" ry="40" fill="none" stroke="#FFD3EA" stroke-width="3" opacity=".35"/>`;
+  [[150, 40, 7], [128, 70, 5], [176, 18, 5], [262, 22, 6], [292, 54, 7], [306, 88, 4.5], [118, 104, 4], [240, 8, 4]].forEach(([x, y, r]) => (o += `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFE1F0"/>`));
+  // the pearl, white hot, half in the slot
+  o += glowAt(214, 82, 46, AMB, 0.75, 12);
+  o += ahPuck(214, 80, 30, 0.55);
+  o += `<ellipse cx="214" cy="80" rx="30" ry="16.5" fill="none" stroke="#FFE7A0" stroke-width="3"/>`;
+  o += sparkle(166, 54, 12) + sparkle(270, 118, 8, "#FFF6C8", 0.9) + sparkle(104, 156, 6, "#FFD3EA", 0.85) + sparkle(312, 170, 6, "#FFE7A0", 0.9);
+  // impact sparks where it was struck
+  [[-0.9, -0.5], [-0.3, -1], [0.5, -0.9], [-1, 0.1]].forEach(([dx, dy]) => (o += `<path d="M${f(276 + dx * 34)} ${f(296 + dy * 34)} L${f(276 + dx * 54)} ${f(296 + dy * 54)}" stroke="#FFF6D6" stroke-width="5" stroke-linecap="round" opacity=".85"/>`));
+  o += ahMallet(118, 222, 50, AH_PINK, 0.55);
+  o += ahMallet(290, 330, 82, AH_LIME, 0.55);
+  return `<defs><filter id="ahblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>` +
+    `<linearGradient id="ahtrail" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${AMB}" stop-opacity="0"/><stop offset=".5" stop-color="${AMB}" stop-opacity=".7"/><stop offset="1" stop-color="#FFD46B"/></linearGradient></defs>` + o + `</g>`;
+}
+
+/* the earlier lake-table cover, kept for reference */
+function airhockeyLake() {
   const x0 = 96, y0 = 30, W = 208, Hh = 318, rim = 14, gw = 76;
   let o = ssh(200, 352, 160, 16, 0.55, 8);
   o += `<rect x="${x0 - rim}" y="${y0 - rim + 8}" width="${W + 2 * rim}" height="${Hh + 2 * rim}" rx="30" fill="#4A2A12"/>` + wood(`<rect x="${x0 - rim}" y="${y0 - rim}" width="${W + 2 * rim}" height="${Hh + 2 * rim}" rx="30"/>`, { top: "#C68748", bot: "#7A4520", grain: 17 });
@@ -3588,6 +3659,7 @@ const COVERS = {
 // earlier designs kept for reference, and drafts not yet chosen
 void wordsearch, void crossword, void tictactoe, void connect4, void chess, void solitaire, void spider, void freecell, void mahjong, void g2048, void wordguess, void bubbleshooter, void jigsaw, void reversi, void watersort, void dominoes, void memory, void snake, void snakeN, void nonograms, void wordladder;
 void checkers;
+void airhockeyLake;
 void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
 
 const q = new URLSearchParams(location.search);
