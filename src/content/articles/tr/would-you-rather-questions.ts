@@ -2,14 +2,14 @@ import type { TranslatedArticle } from "../types";
 
 const article: TranslatedArticle = {
   source: "would-you-rather-questions",
-  slug: "hangisini-secerdin-sorulari",
+  slug: "hangisini-tercih-edersin-sorulari",
   game: "wouldyourather",
-  title: "Hangisini Seçerdin Soruları: 66 Komik, Zor ve Yetişkin Sorusu",
-  seoTitle: "66 Hangisini Seçerdin Sorusu (Komik ve Zor) | GameLake",
-  description: "Arkadaşlar ve yetişkinler için 66 komik ve zor Hangisini Seçerdin sorusu, nasıl oynanır ve partnerinle ücretsiz online oyun.",
+  title: "Hangisini Tercih Edersin Soruları (Hangisini Seçerdin): 66 Komik ve Zor Soru",
+  seoTitle: "66 Hangisini Tercih Edersin Sorusu (Komik, Zor) | GameLake",
+  description: "Arkadaşlar ve yetişkinler için 66 komik ve zor Hangisini Tercih Edersin sorusu, nasıl oynanır ve partnerinle ücretsiz online oyun.",
   published: "2026-11-08",
   updated: "2026-11-08",
-  answer: "**Hangisini Seçerdin soruları** sana iki seçenek verir; birini seçer, sonra nedenini anlatırsın. Aşağıda altı konuda (komik, zor, yetişkin hayatı, yemek, süper güçler ve arkadaşlar) 66 soru, kolay kurallar ve ücretsiz bir online sürüm var. Partnerinin seçimini tahmin etmek ister misin? [Hangisini Seçerdin? Çiftler İçin'i ücretsiz online oyna](/tr/oyunlar/hangisini-secerdin-ciftler-icin/).",
+  answer: "**Hangisini tercih edersin soruları** (\"hangisini seçerdin\" diye de bilinir) sana iki seçenek verir; birini seçer, sonra nedenini anlatırsın. Aşağıda altı konuda (komik, zor, yetişkin hayatı, yemek, süper güçler ve arkadaşlar) 66 soru, kolay kurallar ve ücretsiz bir online sürüm var. Partnerinin seçimini tahmin etmek ister misin? [Hangisini Seçerdin? Çiftler İçin'i ücretsiz online oyna](/tr/oyunlar/hangisini-secerdin-ciftler-icin/).",
   sections: [
     {
       heading: "66 Hangisini Seçerdin sorusu",

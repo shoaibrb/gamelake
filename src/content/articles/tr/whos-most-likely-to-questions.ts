@@ -166,7 +166,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Daha fazlası: [Ben Hiç](/tr/rehberler/ben-hic-sorulari/), [Hangisini Seçerdin](/tr/rehberler/hangisini-secerdin-sorulari/) ve [çiftler için Hangimiz Daha Olası](/tr/rehberler/ciftler-icin-hangimiz-daha-olasi-sorulari/)."
+          text: "Daha fazlası: [Ben Hiç](/tr/rehberler/ben-hic-sorulari/), [Hangisini Seçerdin](/tr/rehberler/hangisini-tercih-edersin-sorulari/) ve [çiftler için Hangimiz Daha Olası](/tr/rehberler/ciftler-icin-hangimiz-daha-olasi-sorulari/)."
         }
       ]
     }

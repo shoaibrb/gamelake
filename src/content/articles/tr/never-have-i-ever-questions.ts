@@ -205,7 +205,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Daha fazla soru oyunu mu istiyorsun? [Hangisini Seçerdin](/tr/rehberler/hangisini-secerdin-sorulari/), [Hangimiz Daha Olası](/tr/rehberler/hangimiz-daha-olasi-sorulari/), [Bu mu Şu mu](/tr/rehberler/bu-mu-su-mu-sorulari/) rehberlerine göz at ya da tüm [çiftler için oyunları](/tr/ciftler-icin-oyunlar/) gör."
+          text: "Daha fazla soru oyunu mu istiyorsun? [Hangisini Seçerdin](/tr/rehberler/hangisini-tercih-edersin-sorulari/), [Hangimiz Daha Olası](/tr/rehberler/hangimiz-daha-olasi-sorulari/), [Bu mu Şu mu](/tr/rehberler/bu-mu-su-mu-sorulari/) rehberlerine göz at ya da tüm [çiftler için oyunları](/tr/ciftler-icin-oyunlar/) gör."
         }
       ]
     },
