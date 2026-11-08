@@ -151,6 +151,8 @@
 /* ---- Phones in full screen (Nov 2026): a bigger table, thumb pads under it, Pause / New game in the bar ---- */
 .tableWrap {
   position: relative;
+  /* fill the column, so the table's own width rule (not this box's content) sets its size */
+  width: 100%;
 }
 .multStat {
   display: contents;
