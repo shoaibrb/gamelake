@@ -166,6 +166,10 @@ import t_questionsToAskYourBoyfriend from "./questions-to-ask-your-boyfriend";
 import t_questionsToAskYourCrush from "./questions-to-ask-your-crush";
 import t_questionsToAskYourGirlfriend from "./questions-to-ask-your-girlfriend";
 import t_relationshipQuestionsForCouples from "./relationship-questions-for-couples";
+import t_how_to_play_burraco from "./how-to-play-burraco";
+import t_burraco_rules from "./burraco-rules";
+import t_burraco_scoring from "./burraco-scoring";
+import t_burraco_strategy from "./burraco-strategy";
 
 export const translations: TranslatedArticle[] = [
   t_how_to_play_shut_the_box,
@@ -330,4 +334,8 @@ export const translations: TranslatedArticle[] = [
   t_questionsToAskYourGirlfriend,
   t_relationshipQuestionsForCouples,
   t_missionaries_and_cannibals_solution,
+  t_how_to_play_burraco,
+  t_burraco_rules,
+  t_burraco_scoring,
+  t_burraco_strategy,
 ];

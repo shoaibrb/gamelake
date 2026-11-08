@@ -91,6 +91,10 @@ import t_how_well_do_you_know_your_partner from "./how-well-do-you-know-your-par
 import t_how_well_do_you_know_me_questions from "./how-well-do-you-know-me-questions";
 import t_love_language_quiz_for_couples from "./love-language-quiz-for-couples";
 import t_anniversary_questions_for_couples from "./anniversary-questions-for-couples";
+import t_how_to_play_burraco from "./how-to-play-burraco";
+import t_burraco_rules from "./burraco-rules";
+import t_burraco_scoring from "./burraco-scoring";
+import t_burraco_strategy from "./burraco-strategy";
 
 export const translations: TranslatedArticle[] = [
   t_how_to_play_solitaire,
@@ -185,4 +189,8 @@ export const translations: TranslatedArticle[] = [
   t_how_well_do_you_know_me_questions,
   t_love_language_quiz_for_couples,
   t_anniversary_questions_for_couples,
+  t_how_to_play_burraco,
+  t_burraco_rules,
+  t_burraco_scoring,
+  t_burraco_strategy,
 ];

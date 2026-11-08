@@ -104,6 +104,10 @@ import morrisStrategy from "./en/nine-mens-morris-strategy";
 import pinochleHowToPlay from "./en/how-to-play-pinochle";
 import pinochleScoring from "./en/pinochle-scoring-and-meld";
 import pinochleBidding from "./en/pinochle-bidding-strategy";
+import burracoHowToPlay from "./en/how-to-play-burraco";
+import burracoRules from "./en/burraco-rules";
+import burracoScoring from "./en/burraco-scoring";
+import burracoStrategy from "./en/burraco-strategy";
 import trucoHowToPlay from "./en/how-to-play-truco";
 import trucoStrategy from "./en/truco-strategy";
 import farkleRules from "./en/farkle-rules";
@@ -288,6 +292,10 @@ export const articles: Article[] = [
   pinochleHowToPlay,
   pinochleScoring,
   pinochleBidding,
+  burracoHowToPlay,
+  burracoRules,
+  burracoScoring,
+  burracoStrategy,
   trucoHowToPlay,
   trucoStrategy,
   cribHowToPlay,

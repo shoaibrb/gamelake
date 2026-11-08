@@ -1,4 +1,8 @@
 import type { TranslatedArticle } from "../types";
+import t_how_to_play_burraco from "./how-to-play-burraco";
+import t_burraco_rules from "./burraco-rules";
+import t_burraco_scoring from "./burraco-scoring";
+import t_burraco_strategy from "./burraco-strategy";
 import t_card_games_for_couples from "./card-games-for-couples";
 import t_truco_strategy from "./truco-strategy";
 import t_how_to_play_truco from "./how-to-play-truco";
@@ -329,4 +333,8 @@ export const translations: TranslatedArticle[] = [
   t_questionsToAskYourCrush,
   t_questionsToAskYourGirlfriend,
   t_relationshipQuestionsForCouples,
+  t_how_to_play_burraco,
+  t_burraco_rules,
+  t_burraco_scoring,
+  t_burraco_strategy,
 ];

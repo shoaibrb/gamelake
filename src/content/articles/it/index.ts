@@ -148,6 +148,10 @@ import t_this_or_that_questions_for_couples from "./this-or-that-questions-for-c
 import t_tic_tac_toe_strategy from "./tic-tac-toe-strategy";
 import t_tripeaks_solitaire_strategy from "./tripeaks-solitaire-strategy";
 import t_truco_strategy from "./truco-strategy";
+import t_how_to_play_burraco from "./how-to-play-burraco";
+import t_burraco_rules from "./burraco-rules";
+import t_burraco_scoring from "./burraco-scoring";
+import t_burraco_strategy from "./burraco-strategy";
 import t_truth_or_dare_questions_for_couples from "./truth-or-dare-questions-for-couples";
 import t_water_sort_puzzle_tips from "./water-sort-puzzle-tips";
 import t_whack_a_mole_tips from "./whack-a-mole-tips";
@@ -310,6 +314,10 @@ export const translations: TranslatedArticle[] = [
   t_tic_tac_toe_strategy,
   t_tripeaks_solitaire_strategy,
   t_truco_strategy,
+  t_how_to_play_burraco,
+  t_burraco_rules,
+  t_burraco_scoring,
+  t_burraco_strategy,
   t_truth_or_dare_questions_for_couples,
   t_water_sort_puzzle_tips,
   t_whack_a_mole_tips,
