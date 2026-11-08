@@ -1812,6 +1812,97 @@ function burracoC() {
   return o;
 }
 
+/* ---------- Burraco cover options 2 (D: tilted felt board with the next card landing, E: dusk table in perspective, F: tilted game screen, wild card flying in) ---------- */
+function burracoD() {
+  let o = ssh(210, 388, 190, 16, 0.5, 10);
+  o += `<g transform="rotate(-8 200 200)">`;
+  o += slab(10, 22, 380, 350, 36, "#0E4B3B", "#06271f", 10);
+  o += felt(`<rect x="10" y="22" width="380" height="350" rx="36"/>`, { spotX: 40, spotY: 30 });
+  o += `<rect x="10" y="22" width="380" height="350" rx="36" fill="none" stroke="#7FE0B0" stroke-width="2.5" opacity=".5"/>`;
+  o += `<path d="M44 23.5 H356" stroke="#C8F5DC" stroke-width="2" stroke-linecap="round" opacity=".4"/>`;
+  o += `<rect x="30" y="42" width="340" height="310" rx="26" fill="none" stroke="#7FD9A8" stroke-width="1.6" stroke-dasharray="5 6" opacity=".3"/>`;
+  o += spot(190, 230, 230, 130, 0.16);
+  // the three kings, a set, top left; the pozzetto top right
+  o += ssh(92, 134, 54, 6, 0.4, 4);
+  ["Ks", "Kd", "Kc"].forEach((c, i) => { o += `<g transform="rotate(${(i - 1) * 10} 92 140)">${card(66 + (i - 1) * 8, 66, 52, 72, c, true)}</g>`; });
+  o += glowAt(316, 100, 40, LIME, 0.4, 14) + backStack(316, 104, 90, 3, 46);
+  o += `<rect x="276" y="68" width="82" height="68" rx="12" fill="none" stroke="${LIME}" stroke-width="2.5" stroke-dasharray="6 6" opacity=".85"/>`;
+  // the burraco: seven hearts, large, with a gold lit edge
+  o += glowAt(190, 250, 120, "#F7D25C", 0.28, 20);
+  o += ssh(190, 322, 150, 9, 0.5, 6);
+  ["4h", "5h", "6h", "7h", "8h", "9h", "10h"].forEach((c, i) => { o += card(34 + i * 40, 226, 70, 98, c); });
+  // the next card landing on the run
+  o += glowAt(330, 178, 46, "#FFD27A", 0.4, 14);
+  o += `<path d="M298 126 L346 168 M312 112 L362 150 M286 142 L328 184" stroke="#FFF6D6" stroke-width="3" stroke-linecap="round" opacity=".35"/>`;
+  o += ssh(338, 236, 40, 7, 0.4, 5);
+  o += `<g transform="rotate(14 338 190)">${card(304, 138, 68, 96, "Jh", true)}</g>`;
+  o += sparkle(374, 150, 9) + sparkle(290, 200, 6, "#FFF6C8", 0.85) + sparkle(160, 214, 7, "#FFF6C8", 0.8);
+  // the bonus
+  o += `<g transform="rotate(-4 120 350)"><rect x="70" y="334" width="100" height="32" rx="16" fill="#C99A1E"/><rect x="70" y="330" width="100" height="32" rx="16" fill="#F7D25C"/>${T(120, 347, "+200", 22, "#3B2A00")}</g>`;
+  return o + `</g>`;
+}
+
+function burracoE() {
+  // dusk sky and a long felt table running to the horizon
+  const sk = U("sk");
+  let o = `<defs><linearGradient id="${sk}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D5F7E"/><stop offset=".55" stop-color="#6FA8A8"/><stop offset="1" stop-color="#F5C98A"/></linearGradient></defs>`;
+  o += `<rect width="400" height="400" fill="url(#${sk})"/>`;
+  o += glowAt(286, 118, 70, "#FFE9B0", 0.8, 24) + sparkle(70, 52, 7) + sparkle(332, 60, 9) + sparkle(210, 36, 5, "#FFF6C8", 0.7);
+  // the table in perspective
+  o += felt(`<path d="M120 126 H300 L470 400 H-70Z"/>`, { spotX: 60, spotY: 20, light: "#3FB583", mid: "#1D7C57", dark: "#0B4A37" });
+  o += `<path d="M120 126 H300 L470 400 H-70Z" fill="none" stroke="#E0A867" stroke-width="3" opacity=".7"/>`;
+  o += `<path d="M150 126 L40 400 M180 126 L130 400 M210 126 L210 400 M240 126 L290 400 M270 126 L380 400" stroke="#9FE8C4" stroke-width="1.4" opacity=".16"/>`;
+  // far away: the kings, the deck and the pozzetto
+  o += ssh(168, 146, 30, 3, 0.4, 2);
+  ["Ks", "Kd", "Kc"].forEach((c, i) => { o += `<g transform="rotate(${(i - 1) * 10} 168 150)">${card(156 + (i - 1) * 4, 124, 24, 33, c)}</g>`; });
+  o += ssh(262, 148, 24, 3, 0.4, 2) + backStack(254, 140, 0, 3, 18) + `<g transform="rotate(8 276 140)">${card(268, 126, 18, 25, "Qs")}</g>`;
+  o += glowAt(300, 150, 20, LIME, 0.4, 8);
+  // mid: the dirty run with the joker, small
+  o += ssh(200, 214, 74, 4, 0.4, 3);
+  ["4s", "5s", "6s", "J", "8s", "9s", "10s"].forEach((c, i) => {
+    if (c === "J") o += jokerCard(124 + i * 24, 176, 32, 44);
+    else o += card(124 + i * 24, 176, 32, 44, c);
+  });
+  o += `<rect x="${124 + 3 * 24 - 2}" y="174" width="36" height="48" rx="6" fill="none" stroke="#F26B3A" stroke-width="2" stroke-dasharray="4 3"/>`;
+  // the hero: a big fan of seven hearts in the foreground, cropped by the frame
+  o += glowAt(200, 330, 130, "#F7D25C", 0.35, 24);
+  o += ssh(200, 396, 190, 14, 0.5, 8);
+  ["4h", "5h", "6h", "7h", "8h", "9h", "10h"].forEach((c, i) => {
+    const a = (i - 3) * 11;
+    o += `<g transform="rotate(${a} 200 560)">${card(150, 236, 100, 140, c)}</g>`;
+  });
+  o += sparkle(86, 266, 10) + sparkle(318, 252, 8) + sparkle(50, 330, 6, "#FFF6C8", 0.8);
+  o += coin(338, 224, "+200", 24);
+  return o;
+}
+
+function burracoF() {
+  let o = ssh(220, 388, 170, 15, 0.5, 9);
+  o += `<g transform="rotate(8 200 200)">`;
+  // a game screen in a cream frame, like the pinball cover
+  o += slab(30, 36, 340, 326, 38, "#FFF3D6", "#D9C08A", 9);
+  const sc = U("sc");
+  o += `<defs><linearGradient id="${sc}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E3A52"/><stop offset="1" stop-color="#17795A"/></linearGradient></defs>`;
+  o += `<rect x="44" y="50" width="312" height="298" rx="28" fill="url(#${sc})"/>`;
+  o += spot(180, 200, 190, 130, 0.14);
+  [[70, 74, 1.6], [120, 66, 1.2], [226, 80, 1.4], [276, 70, 1.1], [90, 120, 1.2]].forEach(([x, y, r]) => { o += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".7"/>`; });
+  // the pozzetto glowing at the top left, the three kings at the top right
+  o += glowAt(94, 106, 40, LIME, 0.45, 14) + backStack(94, 110, 90, 3, 44);
+  o += `<rect x="56" y="74" width="80" height="66" rx="12" fill="none" stroke="${LIME}" stroke-width="2.5" stroke-dasharray="6 6" opacity=".85"/>`;
+  ["Ks", "Kd", "Kc"].forEach((c, i) => { o += `<g transform="rotate(${(i - 1) * 9} 300 140)">${card(276 + (i - 1) * 6, 78, 44, 62, c)}</g>`; });
+  // the run with a gap for the 7
+  o += ssh(200, 296, 140, 7, 0.4, 5);
+  ["4h", "5h", "6h", null, "8h", "9h", "10h"].forEach((c, i) => { if (c) o += card(58 + i * 40, 222, 56, 78, c); });
+  o += `<rect x="${58 + 3 * 40 + 2}" y="226" width="52" height="70" rx="9" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 5" opacity=".4"/>`;
+  // a wild 2 flying in, orange dashed, with a trail
+  o += `<path d="M150 104 L196 168 M168 90 L216 158 M138 124 L178 180" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".22"/>`;
+  o += glowAt(208, 178, 52, "#F26B3A", 0.5, 16);
+  o += `<g transform="rotate(16 214 176)">${card(180, 126, 68, 96, "2s", true)}<rect x="176" y="122" width="76" height="104" rx="12" fill="none" stroke="#F26B3A" stroke-width="3" stroke-dasharray="7 6"/></g>`;
+  o += sparkle(262, 130, 10) + sparkle(160, 150, 6, "#FFF6C8", 0.85) + sparkle(286, 214, 6, "#FFF6C8", 0.7);
+  o += `<g transform="rotate(-6 288 328)">${T(288, 328, "+100", 34, LIME)}</g>`;
+  return o + `</g>`;
+}
+
 /* ---------- Pyramid Solitaire: a pyramid of cards on the lake, an 8 and a 5 lifting off together as a 13 ---------- */
 function pyramid() {
   const w = 50, h = 70, gx = 6, step = 34;
@@ -3759,7 +3850,7 @@ const COVERS = {
 void wordsearch, void crossword, void tictactoe, void connect4, void chess, void solitaire, void spider, void freecell, void mahjong, void g2048, void wordguess, void bubbleshooter, void jigsaw, void reversi, void watersort, void dominoes, void memory, void snake, void snakeN, void nonograms, void wordladder;
 void checkers;
 void airhockeyLake;
-void burracoA, void burracoB, void burracoC, void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
+void burracoA, void burracoB, void burracoC, void burracoD, void burracoE, void burracoF, void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
 
 const q = new URLSearchParams(location.search);
 if (q.has("render")) document.body.classList.add("render");
