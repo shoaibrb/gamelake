@@ -1694,31 +1694,6 @@ function pinochle() {
   return o;
 }
 
-/* ---------- Burraco: a seven-card run of hearts laid out as a burraco (+200) under three kings, the two pozzetti beside the deck ---------- */
-function burraco() {
-  let o = sh(200, 352, 168, 15, 0.3);
-  o += `<ellipse cx="200" cy="222" rx="180" ry="118" fill="#0E5A47"/><ellipse cx="200" cy="212" rx="180" ry="118" fill="#1D7A55"/>`;
-  o += `<ellipse cx="200" cy="212" rx="160" ry="100" fill="none" stroke="#2E9468" stroke-width="3" opacity=".7"/>`;
-  o += `<ellipse cx="200" cy="200" rx="120" ry="70" fill="${LIME}" opacity=".12"/>`;
-  // a set of three kings, fanned at the top
-  o += sh(200, 156, 70, 8, 0.28);
-  ["Ks", "Kd", "Kc"].forEach((c, i) => {
-    o += `<g transform="rotate(${(i - 1) * 12} 200 210)">${card(172, 78, 56, 78, c, true)}</g>`;
-  });
-  // the burraco: seven hearts in a row, 4 to 10, each shown by its corner
-  o += sh(200, 268, 142, 7, 0.3);
-  ["4h", "5h", "6h", "7h", "8h", "9h", "10h"].forEach((c, i) => {
-    o += card(66 + i * 38, 186, 56, 78, c);
-  });
-  // the bonus badge
-  const bx = 330, by = 142;
-  o += `<circle cx="${bx}" cy="${by + 5}" r="28" fill="#7A9A12"/><circle cx="${bx}" cy="${by}" r="28" fill="${LIME}"/>` + T(bx, by + 2, "+200", 20, INK);
-  // the deck and the two pozzetti on the left
-  o += sh(62, 166, 30, 5, 0.28);
-  o += card(36, 100, 48, 68, null);
-  o += `<g transform="rotate(-8 60 150)">${card(44, 96, 48, 68, null)}</g>`;
-  return o;
-}
 
 /* ---------- Burraco cover options (A: clean burraco fan, B: the pozzetto grab, C: the wild card moment) ---------- */
 const jokerCard = (x, y, w, h, col = "#7A2FD0") => {
@@ -1812,7 +1787,7 @@ function burracoC() {
   return o;
 }
 
-/* ---------- Burraco cover options 2 (D: tilted felt board with the next card landing, E: dusk table in perspective, F: tilted game screen, wild card flying in) ---------- */
+/* ---------- Burraco: a tilted game screen, a wild 2 flying into the gap of a hearts run (+100), the pozzetto glowing, three kings. Options A-E kept as drafts. ---------- */
 function burracoD() {
   let o = ssh(210, 388, 190, 16, 0.5, 10);
   o += `<g transform="rotate(-8 200 200)">`;
@@ -1876,7 +1851,7 @@ function burracoE() {
   return o;
 }
 
-function burracoF() {
+function burraco() {
   let o = ssh(220, 388, 170, 15, 0.5, 9);
   o += `<g transform="rotate(8 200 200)">`;
   // a game screen in a cream frame, like the pinball cover
@@ -3850,7 +3825,7 @@ const COVERS = {
 void wordsearch, void crossword, void tictactoe, void connect4, void chess, void solitaire, void spider, void freecell, void mahjong, void g2048, void wordguess, void bubbleshooter, void jigsaw, void reversi, void watersort, void dominoes, void memory, void snake, void snakeN, void nonograms, void wordladder;
 void checkers;
 void airhockeyLake;
-void burracoA, void burracoB, void burracoC, void burracoD, void burracoE, void burracoF, void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
+void burracoA, void burracoB, void burracoC, void burracoD, void burracoE, void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
 
 const q = new URLSearchParams(location.search);
 if (q.has("render")) document.body.classList.add("render");
