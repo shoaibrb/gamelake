@@ -715,4 +715,122 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
       ],
     },
   },
+  pl: {
+    "solitaire-turn-3": {
+      intro:
+        "Pasjans Klondike z dobieraniem po trzy karty to klasyczny pasjans, w którym talia odkrywa trzy karty naraz, a zagrać można tylko wierzchnią. To tradycyjny sposób gry i spory skok trudności po wersji z jedną kartą. Każde rozdanie sprawdził solver, więc każdą grę da się wygrać.",
+      howTo: [
+        "Przenieś wszystkie 52 karty na cztery stosy końcowe u góry, układając każdy kolor od asa do króla.",
+        "W siedmiu kolumnach układaj karty malejąco, na przemian czerwona i czarna (czerwona 9 na czarnej 10). Całą sekwencję odkrytych kart możesz przenosić razem, a puste miejsce zajmie tylko król.",
+        "Stuknij talię, żeby odkryć trzy karty. Wolna jest tylko wierzchnia z tych trzech. Zagraj ją, a ta pod spodem się uwolni.",
+        "Gdy talia się skończy, stuknij puste miejsce, żeby odwrócić odrzucone karty i przejść je jeszcze raz, ile razy chcesz.",
+        "Średnie rozdania to łatwiejsze gry z dobieraniem po 3, a nasz solver najdłużej łamał te Trudne. Cofnij jest zawsze pod ręką, a w trybie Naucz mnie Hops pokaże dobry ruch i wyjaśni dlaczego.",
+      ],
+      tips: [
+        "Naucz się talii: przy dobieraniu po trzy widzisz co trzecią kartę, więc w każdym przejściu wracają te same karty, dopóki nie zagrasz jednej z odrzuconych. Zagranie jednej karty zmienia cały układ i daje dostęp do nowych.",
+        "Zanim dobierzesz karty, wykonaj wszystkie użyteczne ruchy na stole. Karta uwolniona w kolumnie może otworzyć drogę do tej, której potrzebujesz.",
+        "Puste miejsce w kolumnie zostawiaj tylko wtedy, gdy masz króla gotowego, żeby tam trafił.",
+        "Nie odsyłaj niskich kart na stos za szybko. Trójka lub czwórka na stole bywa jedynym miejscem dla karty z talii w drugim kolorze.",
+      ],
+      faq: [
+        ["Czym jest Klondike z dobieraniem po 3?", "To Pasjans Klondike z dobieraniem po trzy karty: każde stuknięcie talii odkrywa trzy karty, a zagrać można tylko wierzchnią. Nazywa się go też pasjansem z trzema kartami."],
+        ["Czy wersja z trzema kartami jest trudniejsza?", "Tak. W każdym przejściu dosięgniesz tylko co trzeciej karty, więc planowanie ma dużo większe znaczenie. Na GameLake każde rozdanie najpierw rozwiązuje komputer, więc zawsze da się wygrać."],
+        ["Ile razy mogę przejść talię?", "Tyle, ile chcesz. Gdy talia jest pusta, stuknij jej miejsce, żeby odwrócić odrzucone karty."],
+        ["Gdzie zagram w wersję z jedną kartą?", "Na głównej stronie Pasjansa: poziom Łatwy i tryb Codziennie dobierają po jednej karcie."],
+      ],
+    },
+    "spider-4-suits": {
+      intro:
+        "Pasjans Pająk z 4 kolorami to wersja dla ekspertów: wszystkie cztery kolory, dwie talie i dziesięć kolumn, a razem przenosić można tylko sekwencje jednego koloru. Potrzeba cierpliwości i sporo Cofnij, a nie każde rozdanie z 4 kolorami da się wygrać. Właśnie dlatego wygrana smakuje tak dobrze.",
+      howTo: [
+        "Rozdaje się 104 karty: 54 do dziesięciu kolumn, z odkrytą tylko dolną kartą w każdej, a 50 zostaje w talii na pięć kolejnych rozdań.",
+        "Połóż dowolną kartę na karcie o jedną wartość wyższej, niezależnie od koloru. Siódemka kier może trafić na ósemkę trefl.",
+        "Jako grupa przenosi się tylko sekwencja jednego koloru, po kolei. Mieszane sekwencje trzeba rozbierać po jednej karcie.",
+        "Ułóż sekwencję od króla do asa w jednym kolorze, a zniknie ze stołu. Usuń wszystkie osiem sekwencji, żeby wygrać.",
+        "Stuknij talię, żeby rozdać po jednej karcie na każdą kolumnę (nie przy pustej kolumnie). Przyciski poziomów w każdej chwili przełączają między 1, 2 i 4 kolorami.",
+      ],
+      tips: [
+        "Gdy możesz wybierać, układaj w jednym kolorze. Sekwencję jednego koloru da się przenieść, a mieszana stoi w miejscu, dopóki jej nie rozplączesz.",
+        "Puste kolumny to twoje najlepsze narzędzie. Wykorzystaj jedną, żeby poprzestawiać sekwencje i odkryć zakryte karty, zanim ją ostatecznie zapełnisz.",
+        "Zacznij od kolumn z największą liczbą zakrytych kart. Chowają te, których będziesz potrzebować później.",
+        "Zanim rozdasz nowy rząd, posprzątaj: każde rozdanie kładzie kartę na każdą kolumnę i może przykryć sekwencję, którą zaraz miałeś skończyć.",
+        "Przy 4 kolorach próbuj różnych wariantów i cofaj, jeśli nic z nich nie wynika. Cofnij nie ma tu limitu.",
+      ],
+      faq: [
+        ["Jak trudny jest Pasjans Pająk z 4 kolorami?", "To najtrudniejszy poziom Pająka. Przy czterech kolorach większość sekwencji wychodzi mieszana, więc masz dużo mniej ruchów. Dobrzy gracze wygrywają sporo partii, ale nie wszystkie."],
+        ["Czy każdą grę w Pająka z 4 kolorami da się wygrać?", "Nie. Niektóre rozdania z 4 kolorami w ogóle nie mają rozwiązania. Jeśli po kilku próbach z Cofnij nadal utknąłeś, zacznij nową grę."],
+        ["Czym różnią się 1, 2 i 4 kolory?", "Liczbą kolorów w dwóch taliach. Przy 1 kolorze wszystkie karty to piki, więc każdą sekwencję da się przenosić. Przy 2 kolorach mniej więcej połowę, a przy 4 trzeba uważnie budować w jednym kolorze, żeby ruszyć cokolwiek."],
+        ["Czy to jest za darmo?", "Tak. Pasjans Pająk 4 kolory za darmo zagrasz w przeglądarce na telefonie, tablecie i komputerze, bez pobierania i bez konta."],
+      ],
+    },
+    "spider-1-suit": {
+      intro:
+        "Pasjans Pająk z 1 kolorem to spokojna wersja Pająka: dwie talie samych pików, więc każdą ułożoną sekwencję można przenosić. To najlepszy sposób, żeby poznać zasady Pająka, a większość gier da się wygrać.",
+      howTo: [
+        "Rozdaje się 104 piki: 54 do dziesięciu kolumn (odkryta tylko dolna karta) i 50 zostaje w talii na pięć kolejnych rozdań.",
+        "Połóż dowolną kartę na karcie o jedną wartość wyższej. Przy jednym kolorze każda uporządkowana sekwencja przenosi się razem.",
+        "Ułóż pełną sekwencję od króla do asa, a zniknie ze stołu. Usuń wszystkie osiem sekwencji, żeby wygrać.",
+        "Stuknij talię, żeby rozdać po jednej nowej karcie na każdą kolumnę. Nie da się rozdawać przy pustej kolumnie.",
+        "Gdy będziesz gotowy na więcej, przełącz się na 2 lub 4 kolory przyciskami poziomów.",
+      ],
+      tips: [
+        "Najpierw odsłaniaj zakryte karty. Każda odkryta daje ci więcej możliwości.",
+        "Pusta kolumna pozwala rozdzielić długą sekwencję i ułożyć ją w lepszym miejscu.",
+        "Kładź karty na najwyższą możliwą kartę: szóstka na siódemce jest lepsza niż luzem.",
+        "Wykorzystaj dostępne ruchy, zanim rozdasz nowy rząd. Każde rozdanie ląduje na wierzchu wszystkich kolumn.",
+      ],
+      faq: [
+        ["Czy Pająk z 1 kolorem jest łatwy?", "To najłatwiejszy poziom Pająka i dobry początek. Nadal trzeba planować, ale prawie każdą grę da się wygrać."],
+        ["Co znaczy 1 kolor w Pasjansie Pająk?", "Obie talie to same piki, więc nie musisz się martwić o dopasowanie kolorów: każdą uporządkowaną sekwencję da się przenieść."],
+        ["Jak wygrać w Pasjansa Pająka?", "Ułóż osiem sekwencji od króla do asa. Każda skończona znika ze stołu, a gra jest wygrana, gdy stół jest pusty."],
+        ["Czy mogę zagrać w trudniejsze wersje?", "Tak. Wybierz 2 lub 4 kolory przyciskami nad stołem albo otwórz stronę Pasjansa Pająka z 4 kolorami."],
+      ],
+    },
+    "wordsearch-hard": {
+      intro:
+        "Trudne wykreślanki na wypadek, gdy zwykłe siatki są za łatwe. Poziom Trudny to siatki 12×12 ze słowami we wszystkich ośmiu kierunkach, także od tyłu. Ekspert to 14×14, dłuższe słowa, litery losowane z ukrytych słów i pułapki, które zaczynają słowo, a potem się urywają.",
+      howTo: [
+        "Znajdź w siatce wszystkie słowa z listy. Mogą biec w poziomie, w pionie, po przekątnej i od tyłu.",
+        "Przeciągnij palcem po słowie, żeby je zakreślić, albo stuknij jego pierwszą, a potem ostatnią literę.",
+        "Trudny: siatka 12×12, 11 słów. Ekspert: siatka 14×14, 12 słów od czterech liter.",
+        "Na poziomie Ekspert uważaj na pułapki: początek prawdziwego słowa, ułożony w innym kierunku i urwany. Sprawdź całe słowo, zanim przeciągniesz.",
+        "Masz trzy podpowiedzi na grę, a w trybie Naucz mnie Hops wyjaśni, które słowo najłatwiej wypatrzyć jako następne i dlaczego.",
+      ],
+      tips: [
+        "Szukaj najrzadszej litery w słowie, nie pierwszej. Na poziomie Ekspert siatka jest zbudowana z liter ukrytych słów, więc popularne pierwsze litery są wszędzie.",
+        "Sprawdzaj też od tyłu: przeczytaj ostatnie dwie litery słowa jako parę, bo wiele słów ukrywa się od prawej do lewej albo od dołu do góry.",
+        "Przeszukuj siatkę według schematu, wiersz po wierszu albo kolumna po kolumnie, zamiast skakać po całej planszy.",
+        "Podwójne litery (jak LL, SS czy EE) łatwiej wypatrzyć niż pojedyncze. Zacznij od nich.",
+      ],
+      faq: [
+        ["Co sprawia, że wykreślanka jest trudna?", "Większa siatka, więcej słów, słowa we wszystkich ośmiu kierunkach, także od tyłu, i litery układające się w pozornie prawdziwe słowa. Ekspert ma to wszystko."],
+        ["W ilu kierunkach mogą biec słowa?", "W ośmiu: od lewej do prawej, od prawej do lewej, w górę, w dół i po czterech przekątnych."],
+        ["Czym są pułapki?", "Na poziomie Ekspert w siatce ukryto kilka fałszywych tropów: początek prawdziwego słowa, który się urywa. Bardzo utrudniają szukanie po pierwszych literach."],
+        ["Czy to jest za darmo?", "Tak. Trudna wykreślanka jest za darmo w przeglądarce na telefonie i komputerze, bez pobierania i bez konta."],
+      ],
+    },
+    "wordsearch-kids": {
+      intro:
+        "Darmowa wykreślanka dla dzieci: duże litery, krótkie, codzienne słowa i obrazek przy każdym słowie, więc nawet początkujący czytelnicy wiedzą, czego szukać. Tematy to zwierzęta domowe, zwierzęta z wiejskiego podwórka, owoce, zabawki, kolory i pojazdy.",
+      howTo: [
+        "Spójrz na słowa na dole. Każde ma obrazek, który pomaga.",
+        "Znajdź słowo wśród liter, a potem przesuń palcem po nim albo stuknij jego pierwszą, a potem ostatnią literę.",
+        "Gdy znajdziesz słowo, rozbłyśnie i zostanie skreślone z listy. Znajdź wszystkie, żeby wygrać!",
+        "Siatka 6 × 6 ukrywa 4 słowa, które biegną tylko poziomo, od lewej do prawej. Siatka 8 × 8 ukrywa 6 słów w poziomie i w pionie.",
+        "Utknąłeś? Stuknij Naucz mnie, a żółw Hops pokaże, gdzie zaczyna się słowo.",
+      ],
+      tips: [
+        "Zacznij od siatki 6 × 6, a gdy zrobi się łatwo, spróbuj 8 × 8.",
+        "Wypatruj pierwszej litery słowa, a potem sprawdź litery obok niej.",
+        "Powiedz każde słowo na głos i pokaż jego obrazek, zanim zaczniesz go szukać.",
+        "Dorośli: pozwólcie dziecku przeciągać palcem, a sami pomóżcie, czytając słowa razem.",
+      ],
+      faq: [
+        ["Dla jakiego wieku jest ta wykreślanka?", "Dla dzieci, które uczą się czytać, mniej więcej w wieku 5–9 lat. Siatka 6 × 6 pasuje początkującym, a 8 × 8 to kolejny krok."],
+        ["Czy dzieci potrzebują konta?", "Nie. Gra działa od razu w przeglądarce, bez pobierania i bez rejestracji."],
+        ["Czy dzieci mogą grać na tablecie lub telefonie?", "Tak. Siatka jest stworzona do dotyku, z dużymi literami, po których łatwo przeciągać palcem."],
+        ["Jakie są tematy?", "Zwierzęta domowe, zwierzęta z wiejskiego podwórka, zoo, morze, owoce, jedzenie, zabawki, kolory, owady, niebo i pojazdy, w sześciu językach."],
+      ],
+    },
+  },
 };

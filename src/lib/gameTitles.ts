@@ -33,6 +33,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Paare finden: Gedächtnisspiel kostenlos",
       description: "Paare finden kostenlos online: Dreh zwei Karten um und finde die Paare. 6 bis 18 Paare, Tagesrätsel, gegen Hops in drei Stufen, mit Freunden und online.",
     },
+    pl: {
+      title: "Memory: gra online za darmo",
+      description: "Zagraj w Memory za darmo online: odkrywaj dwie karty i szukaj par. Plansze od 6 do 18 par, plansza dnia, Hops na trzech poziomach, gra ze znajomymi online.",
+    },
   },
   hangman: {
     en: {
@@ -58,6 +62,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     de: {
       title: "Galgenmännchen: kostenlos online spielen",
       description: "Spiel Galgenmännchen kostenlos: Errate das Wort Buchstabe für Buchstabe, mit Kategorie als Tipp. Drei Stufen, Wort des Tages, zu zweit und online.",
+    },
+    pl: {
+      title: "Wisielec online: graj za darmo",
+      description: "Wisielec za darmo: zgaduj słowo litera po literze z podpowiedzią kategorii. Od łatwego do trudnego, słowo dnia, 2 graczy na jednym urządzeniu i wyścigi online.",
     },
   },
   dotsandboxes: {
@@ -85,6 +93,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Käsekästchen online spielen: kostenlos",
       description: "Käsekästchen kostenlos spielen: Linien ziehen, Kästchen schließen und Hops auf leicht, mittel oder schwer schlagen, oder online mit 2 bis 4 Freunden.",
     },
+    pl: {
+      title: "Kropki i kreski online: graj za darmo ze znajomymi",
+      description: "Kropki i kreski za darmo: rysuj linie, zamykaj kwadraty i zmierz się z żółwiem Hops (łatwy, średni, trudny) albo graj online z 2–4 znajomymi. Bez pobierania.",
+    },
   },
   wordladder: {
     en: {
@@ -110,6 +122,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     de: {
       title: "Wortleiter: kostenloses Wortspiel online",
       description: "Ändere immer nur einen Buchstaben und mach aus einem Wort ein anderes. Wörter mit 3 bis 5 Buchstaben, eine Tagesleiter und Wettläufe mit Freunden.",
+    },
+    pl: {
+      title: "Drabina słów: zmieniaj po jednej literze",
+      description: "Zagraj w Drabinę słów za darmo: zmieniaj po jednej literze, by zamienić słowo startowe w docelowe. Słowa z 3–5 liter, drabina dnia i wyścigi ze znajomymi.",
     },
   },
   groups: {
@@ -137,6 +153,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Wortgruppen: kostenloses Wortspiel online",
       description: "Ordne 16 Wörter in 4 versteckte Gruppen. Von leicht bis schwer, ein Tagesrätsel zum Teilen und Wettläufe mit Freunden. Kostenlos, ohne Download.",
     },
+    pl: {
+      title: "Grupy słów: darmowa gra w łączenie słów",
+      description: "Podziel 16 słów na 4 ukryte grupy w darmowej grze słownej. Od łatwego do trudnego, plansza dnia do udostępnienia i wyścigi ze znajomymi. Bez pobierania.",
+    },
   },
   scramble: {
     en: {
@@ -163,6 +183,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Buchstabensalat: kostenlos online spielen",
       description: "Buchstabensalat kostenlos online: Bring die Buchstaben in die richtige Reihenfolge und finde Wörter zum Thema. Tagesrätsel und Wettläufe mit Freunden.",
     },
+    pl: {
+      title: "Anagramy online: układaj słowa za darmo",
+      description: "Zagraj w Anagramy za darmo: ułóż litery w słowa z danego tematu. Od łatwego do trudnego, nowa łamigłówka codziennie i wyścigi ze znajomymi. Bez pobierania.",
+    },
   },
   battleship: {
     en: {
@@ -188,6 +212,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     de: {
       title: "Schiffe versenken online mit Freunden",
       description: "Schiffe versenken online mit Freunden: Link schicken, Boote verstecken, abwechselnd schießen. Oder gegen Hops. Kostenlos, ohne Anmeldung.",
+    },
+    pl: {
+      title: "Statki online: graj ze znajomymi za darmo",
+      description: "Zagraj w Statki online ze znajomym: wyślij link, ukryj statki i strzelajcie na zmianę. Możesz też zagrać z żółwiem Hops. Za darmo na telefonie i komputerze, bez konta.",
     },
   },
   connect4: {
@@ -309,6 +337,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Ludo online mit Freunden spielen",
       description: "Ludo online mit 2 bis 4 Freunden: Link schicken, würfeln, als Erster ins Ziel. Oder gegen Hops und seine Teichfreunde. Kostenlos, ohne Anmeldung.",
     },
+    pl: {
+      title: "Chińczyk online: graj za darmo ze znajomymi",
+      description: "Chińczyk online z 2–4 znajomymi: wyślij link, rzucaj kostką i ścigaj się do domku. Możesz też zagrać z Hops i jego przyjaciółmi znad stawu. Za darmo, bez konta.",
+    },
   },
   wordsearch: {
     en: {
@@ -341,6 +373,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Raumschiff-Spiel kostenlos: Weltraumfelsen",
       description: "Flieg ein Raumschiff, zerschieß Weltraumfelsen, die in zwei Teile zerbrechen, und weich Untertassen aus. Kostenlos am Handy und PC, ohne Download.",
     },
+    pl: {
+      title: "Asteroidy: darmowa gra online",
+      description: "Steruj statkiem w kształcie liścia lilii wodnej, niszcz skały, które rozpadają się na pół, i unikaj spodków. Darmowe Asteroidy na telefon i komputer, z wyzwaniem dnia i wyścigami.",
+    },
   },
   minigolf: {
     en: {
@@ -366,6 +402,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     de: {
       title: "Minigolf spielen: kostenlos online",
       description: "Minigolf kostenlos online spielen: neun Bahnen mit Windmühlen, Baumstämmen, Schrägen und Wasser. Tagesplatz, 2–4 Spieler und Online-Rennen. Ohne Download.",
+    },
+    pl: {
+      title: "Minigolf: graj online za darmo",
+      description: "Darmowy minigolf online: puszczaj piłkę po liściach lilii i pomostach, mijaj wiatraki, kłody i wodę. Tory 9-dołkowe, tor dnia i 2–4 graczy. Bez pobierania.",
     },
   },
   whackamole: {
@@ -393,6 +433,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Hau den Maulwurf: Maulwurf-Spiel kostenlos",
       description: "Hau den Maulwurf kostenlos online: Maulwürfe hauen, goldene schnappen, die schlafende Schildkröte schonen. 60-Sekunden-Runden, Tagesrunde und Wettläufe.",
     },
+    pl: {
+      title: "Uderz kreta: graj online za darmo",
+      description: "Zagraj w Uderz kreta za darmo: stukaj krety nad brzegiem jeziora, łap złote i omijaj śpiącego żółwia. Rundy po 60 sekund, wyzwanie dnia i wyścigi online. Bez pobierania.",
+    },
   },
   dinorun: {
     en: {
@@ -418,6 +462,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     de: {
       title: "Dino-Spiel kostenlos online: Dino Run",
       description: "Über Schilf springen, unter Libellen ducken und so weit laufen wie möglich. Kostenloses Dino-Spiel für Handy und PC, ohne Download.",
+    },
+    pl: {
+      title: "Gra dinozaur: darmowy bieg online",
+      description: "Przeskakuj trzciny, uchylaj się przed ważkami i biegnij jak najdalej. Darmowa gra dinozaur na telefon i komputer, z codziennymi biegami i wyścigami.",
     },
   },
   mancala: {
@@ -445,6 +493,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Kalaha Spiel: kostenlos online spielen",
       description: "Kalaha kostenlos online: Steine verteilen, im eigenen Speicher landen und nochmal ziehen, erbeuten. Gegen Hops, mit Freunden online oder im Tagesrätsel.",
     },
+    pl: {
+      title: "Mancala online za darmo: zagraj z Hops lub znajomym",
+      description: "Mancala online za darmo: rozsiewaj kamienie, wpadaj do magazynu po dodatkowy ruch i zbijaj. Pokonaj Hops, zagraj ze znajomym lub spróbuj łamigłówki dnia.",
+    },
   },
   spades: {
     en: {
@@ -470,6 +522,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     de: {
       title: "Spades online spielen: Kartenspiel gratis",
       description: "Spades kostenlos spielen: Im Team mit Hops Stiche ansagen, Nil wagen und mit Pik stechen. Leicht bis schwer, Tagesblatt und Online-Tische mit Freunden.",
+    },
+    pl: {
+      title: "Spades: gra karciana online za darmo",
+      description: "Zagraj w Spades za darmo online: twórz parę z Hops, licytuj lewy, zagraj Nil i przebijaj pikami. Od łatwego do trudnego, rozdanie dnia i stoły online ze znajomymi.",
     },
   },
   pyramid: {
@@ -497,6 +553,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Solitär Pyramide kostenlos online spielen",
       description: "Solitär Pyramide kostenlos: Paare mit der Summe 13 ablegen und die Pyramide abräumen. Jedes Spiel lösbar. Leicht bis schwer, Tagesblatt, ohne Download.",
     },
+    pl: {
+      title: "Pasjans Piramida: graj online za darmo",
+      description: "Zagraj w Pasjansa Piramidę za darmo: łącz karty dające razem 13 i oczyść piramidę. Każde rozdanie da się wygrać. Od łatwego do trudnego, rozdanie dnia, Naucz mnie.",
+    },
   },
   belote: {
     en: {
@@ -522,6 +582,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     de: {
       title: "Belote online spielen: kostenlos, ohne Anmeldung",
       description: "Belote kostenlos online spielen: mit Hops als Partner Trumpf nehmen, Belote und Rebelote ansagen, Capot holen. Leicht bis schwer, online mit Freunden.",
+    },
+    pl: {
+      title: "Belote: francuska gra karciana online za darmo",
+      description: "Zagraj w Belote za darmo online: wybieraj atu z Hops jako partnerem, zgłaszaj belote i rebelote, unikaj dedans. Od łatwego do trudnego i stoły online ze znajomymi.",
     },
   },
   chinesecheckers: {
@@ -549,6 +613,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Sternhalma online kostenlos mit Freunden",
       description: "Sternhalma kostenlos spielen: Spring mit deinen Murmeln über den Stern, gegen Hops und seine Teichfreunde oder online mit 2 bis 6 Freunden. Ohne Anmeldung.",
     },
+    pl: {
+      title: "Chińskie warcaby online: graj za darmo ze znajomymi",
+      description: "Zagraj w Chińskie warcaby za darmo: przeskakuj pionkami przez gwiazdę z Hops i jego przyjaciółmi znad stawu albo online z 2–6 znajomymi. Bez pobierania i konta.",
+    },
   },
   batak: {
     en: {
@@ -574,6 +642,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     de: {
       title: "Batak online spielen: türkisches Kartenspiel",
       description: "Batak kostenlos spielen, das türkische Stichspiel: reizen, Trumpf bestimmen und dein Gebot schaffen. Auch zu zweit, leicht bis schwer und Online-Tische.",
+    },
+    pl: {
+      title: "Batak: gra karciana online za darmo",
+      description: "Zagraj w Batak za darmo, turecką grę w lewy: licytuj, wybierz atu i bierz swoje lewy. Jest też Batak w parach, poziomy od łatwego do trudnego i stoły online.",
     },
   },
   farkle: {
@@ -601,6 +673,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Farkle online spielen: Würfelspiel Zehntausend",
       description: "Farkle (Zehntausend) kostenlos spielen: sechs Würfel, Risiko oder sichern, als Erster auf 10.000. Gegen Hops, mit Freunden am Handy oder online.",
     },
+    pl: {
+      title: "Farkle: gra w kości online za darmo",
+      description: "Zagraj w Farkle online za darmo: rzucaj sześcioma kośćmi, ryzykuj i ścigaj się z Hops do 10 000. Graj ze znajomymi na jednym telefonie lub online, z wyzwaniem dnia i Naucz mnie.",
+    },
   },
   okey: {
     en: {
@@ -626,6 +702,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     de: {
       title: "Okey online spielen: das türkische Steinspiel",
       description: "Okey kostenlos spielen: Bilde Reihen und Gruppen aus deinen 14 Steinen, setz den Okey klug ein und beende als Erster. Gegen Hops oder online mit Freunden.",
+    },
+    pl: {
+      title: "Okey online: graj za darmo",
+      description: "Zagraj w Okey, turecką grę w kafelki: układaj serie i grupy z 14 kafelków, wykorzystaj okey i skończ pierwszy. Przeciwko botom Hops lub online.",
     },
   },
   golf: {
@@ -653,6 +733,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Golf-Solitär kostenlos online spielen",
       description: "Golf-Solitär kostenlos: Karten einen Rang höher oder tiefer ablegen und in neun Löchern sieben Spalten abräumen. Jedes Spiel lösbar. Loch des Tages.",
     },
+    pl: {
+      title: "Pasjans Golf: graj online za darmo",
+      description: "Zagraj w Pasjansa Golf za darmo: przekładaj karty o jeden wyżej lub niżej i oczyść wszystkie siedem kolumn w dziewięciu dołkach. Każde rozdanie da się wygrać. Dołek dnia.",
+    },
   },
   tripeaks: {
     en: {
@@ -678,6 +762,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     de: {
       title: "TriPeaks-Solitär kostenlos online spielen",
       description: "TriPeaks-Solitär kostenlos: Karten einen Rang höher oder tiefer in langen Serien ablegen und alle drei Gipfel abräumen. Jedes Spiel lösbar. Tagesblatt.",
+    },
+    pl: {
+      title: "Pasjans TriPeaks: graj online za darmo",
+      description: "Zagraj w Pasjansa TriPeaks za darmo: dokładaj karty o jeden wyższe lub niższe w długich seriach i oczyść trzy szczyty. Każde rozdanie da się wygrać. Rozdanie dnia.",
     },
   },
   backgammon: {
@@ -705,6 +793,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Backgammon online kostenlos spielen",
       description: "Backgammon kostenlos online spielen: Matches auf 1, 3 oder 5 Punkte mit Dopplerwürfel. Gegen Hops von leicht bis schwer, mit Freunden online oder zu zweit.",
     },
+    pl: {
+      title: "Tryktrak online za darmo: zagraj z Hops lub znajomym",
+      description: "Zagraj w tryktraka za darmo online: mecze do 1, 3 lub 5 punktów z kostką podwajającą. Pokonaj Hops od łatwego do trudnego albo zagraj ze znajomym online lub na jednym ekranie.",
+    },
   },
   shutthebox: {
     en: {
@@ -730,6 +822,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     de: {
       title: "Klappenspiel online: Shut the Box kostenlos",
       description: "Klappenspiel kostenlos online: Würfle mit zwei Würfeln und klappe passende Zahlen zu. Allein, gegen Hops, mit Freunden oder online, plus Tagesspiel.",
+    },
+    pl: {
+      title: "Zamknij pudełko: gra w kości online za darmo",
+      description: "Zagraj w Zamknij pudełko online za darmo: rzucaj dwiema kośćmi i zamykaj klapki o pasującej sumie. Solo, przeciwko Hops, na jednym telefonie, online, plus wyzwanie dnia.",
     },
   },
   morris: {
@@ -757,6 +853,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Mühle online spielen: kostenlos",
       description: "Mühle kostenlos online spielen: Mühlen bauen, Steine nehmen und Hops in drei Stufen einsperren, oder mit Freunden am Handy oder online. Ohne Download.",
     },
+    pl: {
+      title: "Młynek online: graj za darmo",
+      description: "Zagraj w Młynek za darmo online: twórz młynki, zbijaj pionki i blokuj Hops na trzech poziomach, zagraj ze znajomym na jednym urządzeniu lub online. Bez pobierania.",
+    },
   },  truco: {
     en: {
       title: "Truco: Play the Argentine Card Game Free Online",
@@ -781,6 +881,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     de: {
       title: "Truco online spielen: kostenlos",
       description: "Truco kostenlos spielen: spanisches Blatt, Envido- und Truco-Ansagen, bluffe Hops in drei Stufen oder spiel online mit Freunden.",
+    },
+    pl: {
+      title: "Truco online za darmo: argentyńska gra karciana",
+      description: "Graj w Truco online za darmo: hiszpańska talia, Envido i Truco, blef z Hops na trzech poziomach lub gra ze znajomym online. Uczysz się w trakcie. Bez pobierania.",
     },
   },
 
@@ -809,6 +913,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Yatzy online spielen: Würfelspiel kostenlos",
       description: "Yatzy kostenlos online spielen: fünf Würfel, drei Würfe, 13 Felder. Gegen Hops in drei Stufen, mit Freunden am Handy oder online, dazu ein Tagesspiel.",
     },
+    pl: {
+      title: "Yatzy online za darmo: gra w kości",
+      description: "Graj w Yatzy online za darmo: pięć kości, trzy rzuty, 13 pól. Pokonaj Hops na trzech poziomach, zagraj z 2–4 osobami na jednym telefonie lub online. Jest też wyzwanie dnia.",
+    },
   },
   cribbage: {
     en: {
@@ -834,6 +942,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     de: {
       title: "Cribbage online spielen: kostenlos, ohne Download",
       description: "Cribbage kostenlos online: sechs Karten bis 121, Fünfzehner, Paare und Folgen zählt das Spiel für dich. Gegen Hops von leicht bis schwer oder mit Freunden.",
+    },
+    pl: {
+      title: "Cribbage online za darmo: graj z Hops lub znajomym",
+      description: "Graj w cribbage online za darmo: sześć kart, gra do 121, piętnastki, pary i sekwencje liczone za ciebie. Pokonaj Hops od poziomu łatwego do trudnego lub zagraj ze znajomym online.",
     },
   },
   pinochle: {
@@ -861,6 +973,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Pinochle online spielen: Kartenspiel im Team",
       description: "Pinochle kostenlos spielen: reizen, Trumpf bestimmen, Meldungen zeigen und mit deinem Partner Punkte stechen. Leicht bis schwer und Online-Tische.",
     },
+    pl: {
+      title: "Pinochle online: darmowy Pinochle w parach",
+      description: "Graj w Pinochle online za darmo: licytuj, wybierz atu, pokaż meldunki i zbieraj punkty z partnerem. Klasyczne zasady z jedną talią, poziomy od łatwego do trudnego i stoły online.",
+    },
   },
 };
 
@@ -876,6 +992,7 @@ const PLAY_FREE: Record<Exclude<Locale, "en">, (name: string) => string> = {
   tr: (n) => `${n}: ücretsiz online oyna`,
   fr: (n) => `${n} : jouer gratuitement en ligne`,
   de: (n) => `${n}: kostenlos online spielen`,
+  pl: (n) => `${n}: graj online za darmo`,
 };
 const PLAY_ANYWHERE: Record<Exclude<Locale, "en">, string> = {
   es: "Juega gratis en el navegador, en el móvil o el ordenador, sin descargas.",
@@ -883,6 +1000,7 @@ const PLAY_ANYWHERE: Record<Exclude<Locale, "en">, string> = {
   tr: "Tarayıcında ücretsiz oyna; telefonda ya da bilgisayarda, indirme yok.",
   fr: "Jouez gratuitement dans votre navigateur, sur mobile ou ordinateur, sans téléchargement.",
   de: "Kostenlos im Browser spielen, auf Handy oder Computer, ohne Download.",
+  pl: "Graj za darmo w przeglądarce, na telefonie lub komputerze, bez pobierania.",
 };
 export function defaultGameTitle(name: string, locale: Exclude<Locale, "en">) {
   const t = PLAY_FREE[locale](name);

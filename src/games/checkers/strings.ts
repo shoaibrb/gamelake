@@ -363,4 +363,60 @@ export const checkersStrings: Record<Locale, CheckersStrings> = {
         "Dieser Zug ist sicher: Nichts kann ihn schlagen, und er rückt näher an die Damenreihe.",
     },
   },
+  pl: {
+    board: "Plansza do warcabów",
+    help: "Dotknij turkusowego pionka albo przeciągnij go na podświetlone pole. Gramy w klasyczne warcaby 8×8: pionki idą po skosie do przodu, bicie jest obowiązkowe, a damki chodzą w obie strony.",
+    green: "Turkusowe",
+    wood: "Kremowe",
+    greenTurn: "Ruch turkusowych",
+    woodTurn: "Ruch kremowych",
+    greenWins: "Turkusowe wygrywają!",
+    woodWins: "Kremowe wygrywają!",
+    mustJump:
+      "Musisz bić! W warcabach bicie jest obowiązkowe, więc któryś z podświetlonych pionków musi zbić.",
+    ouch: (n) => (n >= 3 ? "Potrójne bicie?! Auć!" : "Podwójne bicie! Auć!"),
+    combo: (n) => (n >= 3 ? "Potrójne bicie!" : "Podwójne bicie! Hehe!"),
+    crownYou: "Oho, masz damkę! Teraz może chodzić do tyłu.",
+    crownHop: "Koronuj mnie! Teraz mogę skakać w obie strony.",
+    crowned: "Damka! Chodzi w obie strony.",
+    onlineGreen: "Grasz turkusowymi, więc zaczynasz.",
+    onlineWood: "Grasz kremowymi. Zaczynają turkusowe, potem ty.",
+    reason: {
+      captured: "Wszystkie pionki zostały zbite",
+      blocked: "Brak możliwych ruchów",
+      quiet: "40 ruchów każdy bez bicia",
+      repeat: "Ta sama pozycja pojawiła się trzy razy",
+    },
+    opp: { hop: "Hops", friend: "twój przeciwnik" },
+    teach: {
+      multi: (_, n) =>
+        `Bij tym pionkiem: i tak musisz bić, a tym ruchem zbijesz pionki jeden po drugim (${n})!`,
+      onlyJump: () =>
+        "Musisz bić, gdy możesz, a to twoje jedyne bicie. Weź je!",
+      jumpSetup: () =>
+        "Bicie jest obowiązkowe. Ten pionek ląduje bezpiecznie i szykuje kolejne bicie w następnym ruchu.",
+      jumpSafe: (o) =>
+        `Bicie jest obowiązkowe. Zbij tym: pionek ląduje tam, gdzie ${o} nie zbije go z powrotem.`,
+      jump: () =>
+        "Bicie jest obowiązkowe. Ze wszystkich twoich bić to wychodzi najlepiej.",
+      crown: () =>
+        "Idź tutaj, a dostaniesz damkę! Damka chodzi do tyłu, nie tylko do przodu.",
+      trade: (o) =>
+        `Zaproponuj wymianę: ${o} musi zbić ten pionek, a ty od razu bijesz z powrotem.`,
+      escape: () =>
+        "Ten pionek był zagrożony. Na tym polu będzie poza zasięgiem.",
+      block: (o) =>
+        `${cap(o)} zaraz zbije jeden z twoich pionków. Ten ruch zamyka lukę.`,
+      threat: () =>
+        "Ten ruch jest bezpieczny, a w następnej turze grozi zbiciem pionka przeciwnika.",
+      backRow: (o) =>
+        `Zostaw pionki na linii bazowej, żeby ${o} nie zdobył damki. Rusz zamiast tego ten pionek: jest bezpieczny.`,
+      edge: () =>
+        "Idź w stronę krawędzi: pionka przy brzegu planszy nie da się zbić.",
+      king: () =>
+        "Ruszaj damką na pionki przeciwnika. Damki to najlepsi łowcy, bo chodzą w obie strony.",
+      safe: () =>
+        "Ten ruch jest bezpieczny: nikt nie zbije tego pionka, a on zbliża się do drugiej strony planszy po damkę.",
+    },
+  },
 };

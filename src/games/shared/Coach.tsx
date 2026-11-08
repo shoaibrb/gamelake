@@ -34,6 +34,7 @@ const PLAY: Record<Locale, string> = {
   tr: "Oyna",
   fr: "Jouer",
   de: "Spielen",
+  pl: "Graj",
 };
 
 const FULL_RULES: Record<Locale, string> = {
@@ -43,6 +44,7 @@ const FULL_RULES: Record<Locale, string> = {
   tr: "Tüm kurallar",
   fr: "Règles complètes",
   de: "Alle Regeln",
+  pl: "Pełne zasady",
 };
 
 /** The id of the game page's "How to play" guide section (set in GameView), where "Full rules" scrolls to. */

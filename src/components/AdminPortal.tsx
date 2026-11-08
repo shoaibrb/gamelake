@@ -12,7 +12,7 @@ import { HopsBadge } from "@/components/HopsBadge";
 
 
 
-const LOCALE_NAMES: Record<string, string> = { en: "English", es: "Español", pt: "Português", tr: "Türkçe", fr: "Français", de: "Deutsch" };
+const LOCALE_NAMES: Record<string, string> = { en: "English", es: "Español", pt: "Português", tr: "Türkçe", fr: "Français", de: "Deutsch", pl: "Angielski" };
 const PAGE_NAMES: Record<string, string> = {
   home: "Home page",
   me: "My games page",

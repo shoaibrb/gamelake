@@ -3,12 +3,13 @@ import de from "./bank/de";
 import en from "./bank/en";
 import es from "./bank/es";
 import fr from "./bank/fr";
+import pl from "./bank/pl";
 import pt from "./bank/pt";
 import tr from "./bank/tr";
 
 /**
  * Word → clue, written the way the grid shows them (uppercase, accents dropped
- * where word-game convention drops them; TR/DE/ES/PT keep their own letters).
+ * where word-game convention drops them; TR/DE/ES/PT/PL keep their own letters).
  */
 /** The original word list: used as-is for daily puzzles before the rotating list started (same puzzles as before). */
 export const core: Record<Locale, [string, string][]> = {
@@ -264,6 +265,48 @@ export const core: Record<Locale, [string, string][]> = {
     ["BOOT", "Schwimmt auf dem Wasser"],
     ["BLUME", "Blüht im Garten"],
   ],
+  pl: [
+    ["ŻABA", "Zielony skoczek znad stawu"],
+    ["LILIA", "Kwiat pływający po stawie"],
+    ["KACZKA", "Ptak, który kwacze"],
+    ["ŁABĘDŹ", "Zgrabny biały ptak wodny"],
+    ["TRZCINA", "Wysoka trawa nad brzegiem wody"],
+    ["WYDRA", "Wesoła pływaczka z rzeki"],
+    ["CZAPLA", "Długonogi ptak łowiący ryby"],
+    ["ŻÓŁW", "Gad ze skorupą"],
+    ["BÓBR", "Gryzoń budujący tamy"],
+    ["WYSPA", "Ląd otoczony wodą"],
+    ["TYGRYS", "Duży pasiasty kot"],
+    ["ZEBRA", "Pasiasty koń z Afryki"],
+    ["PANDA", "Niedźwiedź jedzący bambus"],
+    ["KOALA", "Australijski miłośnik drzew"],
+    ["WIELBŁĄD", "Pustynne zwierzę z garbem"],
+    ["JABŁKO", "Owoc, który podobno odpędza lekarza"],
+    ["MANGO", "Słodki tropikalny owoc z pestką"],
+    ["CYTRYNA", "Kwaśny żółty cytrus"],
+    ["BRZOSKWINIA", "Aksamitny letni owoc"],
+    ["MELON", "Duży soczysty owoc ze skórką"],
+    ["WINOGRONO", "Owoc rosnący w kiściach"],
+    ["DESZCZ", "Woda spadająca z chmur"],
+    ["ŚNIEG", "Zamarznięte płatki"],
+    ["BURZA", "Grzmoty i błyskawice"],
+    ["CHMURA", "Biały kłębek na niebie"],
+    ["TĘCZA", "Siedem kolorów po deszczu"],
+    ["TENIS", "Gra z rakietami i siatką"],
+    ["SZACHY", "Gra królów i królowych"],
+    ["STÓŁ", "Mebel, przy którym jesz"],
+    ["KRZESŁO", "Coś, na czym się siedzi"],
+    ["ZEGAR", "Pokazuje, która godzina"],
+    ["LUSTRO", "Pokazuje twoje odbicie"],
+    ["OKNO", "Szyba w ścianie"],
+    ["PIEC", "Tu pieczesz chleb"],
+    ["PIANINO", "Instrument z czarnymi i białymi klawiszami"],
+    ["RZEKA", "Woda płynąca do morza"],
+    ["OCEAN", "Ogromny zbiornik słonej wody"],
+    ["KSIĘŻYC", "Oświetla nocne niebo"],
+    ["GWIAZDA", "Świeć, świeć, mała ___"],
+    ["ŁÓDKA", "Pływa po wodzie"],
+  ],
 };
 
 /** On-screen keyboard rows per language. */
@@ -274,6 +317,7 @@ export const keyboards: Record<Locale, string[]> = {
   tr: ["QWERTYUIOPĞÜ", "ASDFGHJKLŞİ", "ZXCVBNMÖÇ"],
   fr: ["AZERTYUIOP", "QSDFGHJKLM", "WXCVBN"],
   de: ["QWERTZUIOPÜ", "ASDFGHJKLÖÄ", "YXCVBNM"],
+  pl: ["WERTYUIOPĄĘ", "ASDFGHJKLŁÓ", "ZCBNMĆŃŚŹŻ"],
 };
 
 /** Normalise a typed character to the grid's alphabet for this language. */
@@ -283,11 +327,12 @@ export function normalizeKey(ch: string, locale: Locale): string {
   if (locale === "de" && "ÄÖÜ".includes(u)) return u;
   if (locale === "es" && u === "Ñ") return u;
   if (locale === "pt" && u === "Ç") return u;
+  if (locale === "pl" && "ĄĆĘŁŃÓŚŹŻ".includes(u)) return u;
   u = u.normalize("NFD").replace(/[̀-ͯ]/g, "");
   return u.length === 1 ? u : "";
 }
 
-const banks: Record<Locale, string> = { en, es, pt, tr, fr, de };
+const banks: Record<Locale, string> = { en, es, pt, tr, fr, de, pl };
 
 /**
  * Every word with its clue: the core list plus the language's bank (bank/<locale>.ts), keeping only

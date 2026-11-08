@@ -73,6 +73,17 @@ export const crosswordTeach: Record<Locale, (l: Lesson) => string> = {
       case "short": return `Noch keine Buchstaben als Hilfe, also fang klein an: ${w} hat nur ${l.len} Buchstaben${l.crosses > 1 ? ` und kreuzt ${l.crosses} andere Wörter` : ""}. Ist es gelöst, helfen dir seine Buchstaben bei den Wörtern, die es kreuzen.`;
     }
   },
+  pl: (l) => {
+    const w = `${l.entry.num} ${l.entry.dir === "across" ? "poziomo" : "pionowo"}`;
+    const pat = spaced(l.pattern);
+    switch (l.kind) {
+      case "recheck": return `Hasło ${w} jest pełne, ale jedna litera jest w nim zła. Przeczytaj podpowiedź jeszcze raz i sprawdź każde pole z hasłem, które je przecina: to, które nie pasuje do obu, jest błędne.`;
+      case "oneLeft": return `W haśle ${w} zostało tylko jedno pole: ${pat}. Przejdź w myślach przez alfabet i wybierz literę, która da prawdziwe słowo pasujące do podpowiedzi.`;
+      case "pattern": return `W haśle ${w} masz już ${l.have} z ${l.len} liter dzięki przecinającym się hasłom. Pomyśl o słowie o długości ${l.len}, które pasuje do wzoru ${pat} i do podpowiedzi.`;
+      case "blank": return `Zacznij od hasła ${w}: podpowiedzi z luką to najłatwiejszy start. Powiedz całe zdanie na głos, a brakujące słowo często samo się nasunie.`;
+      case "short": return `Nie masz jeszcze żadnych liter, więc zacznij od czegoś małego: hasło ${w} jest krótkie (liter: ${l.len})${l.crosses > 1 ? `, a przecina się z innymi hasłami (${l.crosses})` : ""}. Rozwiąż je, a jego litery pomogą ci w hasłach, które je przecinają.`;
+    }
+  },
 };
 
 /** "_A_E_" → "_ A _ E _", easier to count. */

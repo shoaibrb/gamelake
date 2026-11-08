@@ -140,4 +140,27 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Müssen wir jede Frage beantworten?", "Nein. Überspringt, was sich nicht gut anfühlt. Die Karten zu Kindern und Familie sind freiwillig und offen formuliert, ohne Erwartungen."],
     ],
   },
+  pl: {
+    intro:
+      "Zagraj online za darmo w Pytania na pierwszą randkę: talia łatwych, zabawnych i ważnych pytań, dzięki którym poznasz kogoś nowego. Graj razem na jednym telefonie albo online przez link, bez pobierania i bez konta, na telefonie lub komputerze. Sprawdzi się na pierwszej randce, gdy znajomość zmienia się w coś więcej, i u długich par, które chcą znów się do siebie zbliżyć. 100 kart w czterech zestawach: Łatwe na przełamanie lodów, Zabawa i „co by było, gdyby”, Co się liczy oraz Coraz bliżej.",
+    howTo: [
+      "Wybierz zestaw (albo Mix) i liczbę kart, 10 lub 20, a potem naciśnij Start. Na jednym telefonie podajecie go sobie nawzajem, a online każde z was widzi tę samą kartę na swoim ekranie.",
+      "Czytajcie karty na głos, na zmianę. Oboje odpowiadacie, krótko albo szerzej, jak chcecie.",
+      "Zanim przejdziecie dalej, dopytaj o coś. Pytanie to dopiero początek rozmowy.",
+      "Pomiń każdą kartę, na którą nie masz ochoty. Nic nie jest punktowane i nie ma złych odpowiedzi.",
+      "Gdy karty się skończą, zacznij kolejny zestaw albo zagraj w Coraz bliżej, żeby zakończyć wieczór czymś miłym.",
+    ],
+    tips: [
+      "Zacznij od Łatwych na przełamanie lodów i przechodź wyżej. Co się liczy i Coraz bliżej zostaw na moment, gdy oboje będziecie rozluźnieni.",
+      "Pytaj dlaczego. Najlepsze chwile biorą się z dopytywania, a nie z samej karty.",
+      "Odpowiadaj szczerze, ale we własnym tempie. Pominięcie karty zawsze jest w porządku.",
+      "To nie pierwsza randka? Użyjcie talii na spacerze, w długiej podróży albo podczas spokojnego wieczoru, żeby usłyszeć rzeczy, o które nigdy nie pytaliście.",
+    ],
+    faq: [
+      ["O co warto zapytać na pierwszej randce?", "Zacznij lekko: praca, weekendy, jedzenie i miejsca, które lubisz. Potem spróbuj zabawnych pytań w stylu „co by było, gdyby” i kilku o to, co jest dla ciebie ważne. W tej talii znajdziesz 100 kart podzielonych na takie właśnie etapy."],
+      ["Czy możemy grać, jeśli już się znamy?", "Tak. Świetnie sprawdzają się, gdy znajomość zamienia się w coś więcej, i u długich par, które chcą na nowo się do siebie zbliżyć. Nawet bliska osoba ma odpowiedzi, których jeszcze nie słyszałeś."],
+      ["Jak zagrać w Pytania na pierwszą randkę online?", "Wybierz Online, potem Zagraj ze znajomym i wyślij partnerowi link. Każde gra na swoim telefonie i widzi te same karty w tym samym czasie. Możecie też korzystać z jednego telefonu."],
+      ["Czy musimy odpowiadać na każde pytanie?", "Nie. Pomiń wszystko, co wydaje się nie na miejscu. Karty o dzieciach i rodzinie są sformułowane delikatnie i niczego nie zakładają."],
+    ],
+  },
 };

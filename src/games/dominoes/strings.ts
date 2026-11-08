@@ -535,4 +535,82 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     pipsVs: (who, y, t) => `Augen übrig: du ${y}, ${who} ${t}.`,
     waitNext: (who) => `Warte auf ${who}…`,
   },
+  pl: {
+    help: "Dotknij podniesionej kostki, żeby ją zagrać (albo przeciągnij ją na koniec). Dopasuj liczbę na otwartym końcu. Kto pierwszy pozbędzie się kostek, wygrywa rundę i zdobywa oczka z ręki rywala.",
+    table: "Stół do domina",
+    hand: "Twoje kostki",
+    hopHand: (n) => `Hops – kostki: ${n}`,
+    boneyard: "Stos",
+    boneLeft: (n) => `Na stosie zostało: ${n}`,
+    rules: "Zasady",
+    drawRules: "Z dobieraniem",
+    blockRules: "Blokada",
+    target: (n) => `Gra do ${n}`,
+    you: "Ty",
+    hop: "Hops",
+    round: (n) => `Runda ${n}`,
+    mustDraw: "Żadna kostka nie pasuje. Dotknij stosu, żeby dobrać.",
+    youPass: "Nic nie pasuje, więc pasujesz.",
+    chooseEnd: "Pasuje do obu końców. Dotknij tego, który chcesz.",
+    noFit: "Ta kostka nie pasuje do żadnego otwartego końca.",
+    left: "Lewy koniec",
+    right: "Prawy koniec",
+    youStart: (t) => `Masz ${t}, więc zaczynasz! Dotknij tej kostki.`,
+    hopStart: (t) => `Ja mam ${t}, więc zaczynam!`,
+    hopDrew: (n) =>
+      n === 1
+        ? "Hmm, muszę dobrać kostkę."
+        : `Dobieram kostki: ${n}!`,
+    hopPass: "Nie mam ruchu. Pas!",
+    hopLast: "Została jedna kostka… uważaj!",
+    youDouble: "Dublet! Ładnie.",
+    roundWon: "Wygrywasz rundę!",
+    roundLost: "Hops wygrywa rundę",
+    roundTie: "Remis w rundzie",
+    domino: "Domino! Wszystkie kostki zagrane.",
+    blocked: "Blokada! Nikt nie może zagrać, więc wygrywa lżejsza ręka.",
+    leftWith: (h, n) =>
+      h
+        ? `Hops zostaje z oczkami: ${n}.`
+        : `Zostajesz z oczkami: ${n}.`,
+    pipsCompare: (y, h) => `Oczka: ty ${y}, Hops ${h}.`,
+    gain: (who, n) => `${who} +${n}`,
+    nextRound: "Następna runda",
+    matchWon: "Wygrywasz mecz!",
+    matchLost: "Hops wygrywa mecz",
+    rounds: "Rundy",
+    points: "Punkty",
+    teach: {
+      only: (t) => `Pasuje tylko ${t}, więc ją zagraj.`,
+      out: (t) => `Zagraj ostatnią kostkę, ${t}, i wygraj rundę!`,
+      block: (t, n, a, b) =>
+        a !== undefined
+          ? `Przy końcach ${a} i ${b} Hops dobierał kostki, więc pewnie nie ma żadnej z ${n}. Zagraj ${t}, żeby jeden koniec miał ${n}.`
+          : `Wszystkie pozostałe kostki z ${n} są już zagrane, więc Hops żadnej nie ma. Zagraj ${t}, żeby jeden koniec miał ${n}.`,
+      double: (t, n) =>
+        `Pozbądź się teraz dubletu ${n}: pasuje tylko do jednej liczby, więc łatwo utknie w ręce.`,
+      heavy: (t, p) =>
+        `Zagraj ciężką kostkę ${t} wcześnie (oczek: ${p}), żeby nie zostać z mnóstwem punktów.`,
+      keep: (t, n, c) =>
+        `Zagraj ${t} i zostaw koniec ${n}: masz kostki z ${n} (${c}), więc zawsze odpowiesz.`,
+      safe: (t) =>
+        `${t} to dobry wybór: zostawia ci kostki, które pasują w następnej turze.`,
+      start: (t) =>
+        `Masz ${t}, najwyższą kostkę, więc musisz od niej zacząć.`,
+      draw: (a, b) =>
+        `Żadna twoja kostka nie ma ${a} ani ${b}. Dotknij stosu i dobieraj, aż coś pasuje.`,
+      pass: (a, b) =>
+        `Żadna twoja kostka nie ma ${a} ani ${b}, a na stosie nic nie zostało, więc pasujesz.`,
+    },
+    theirHand: (who, n) => `${who} – kostki: ${n}`,
+    youLead: (t) => `Zaczynasz! Zagraj ${t}.`,
+    theyLead: (who) => `${who} zaczyna rundę…`,
+    theyDrew: (who, n) => (n === 1 ? `${who} musi dobrać kostkę.` : `${who} dobiera kostki: ${n}!`),
+    theyPass: (who) => `${who} nie ma ruchu i pasuje. Twoja kolej!`,
+    theyLast: (who) => `${who} ma już tylko jedną kostkę… uważaj!`,
+    theyWinRound: (who) => `${who} wygrywa rundę`,
+    theyLeftWith: (who, n) => `${who} zostaje z oczkami: ${n}.`,
+    pipsVs: (who, y, t) => `Oczka: ty ${y}, ${who} ${t}.`,
+    waitNext: (who) => `Czekam na: ${who}…`,
+  },
 };

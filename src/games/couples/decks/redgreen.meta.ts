@@ -3,8 +3,8 @@ import type { DeckMeta } from "../types";
 export const redgreen: DeckMeta = {
   id: "redgreen",
   kind: "guess",
-  name: { en: "Red Flag or Green Flag", es: "Bandera roja o verde", pt: "Bandeira vermelha ou verde", tr: "Kırmızı mı Yeşil mi Bayrak", fr: "Drapeau rouge ou vert", de: "Rote oder grüne Flagge" },
-  slug: { en: "red-flag-green-flag", es: "bandera-roja-o-verde", pt: "bandeira-vermelha-ou-verde", tr: "kirmizi-mi-yesil-mi-bayrak", fr: "drapeau-rouge-ou-vert", de: "rote-oder-gruene-flagge" },
+  name: { en: "Red Flag or Green Flag", es: "Bandera roja o verde", pt: "Bandeira vermelha ou verde", tr: "Kırmızı mı Yeşil mi Bayrak", fr: "Drapeau rouge ou vert", de: "Rote oder grüne Flagge", pl: "Red flag czy green flag" },
+  slug: { en: "red-flag-green-flag", es: "bandera-roja-o-verde", pt: "bandeira-vermelha-ou-verde", tr: "kirmizi-mi-yesil-mi-bayrak", fr: "drapeau-rouge-ou-vert", de: "rote-oder-gruene-flagge", pl: "red-flag-green-flag" },
   blurb: {
     en: "Is it a red flag or a green flag? Decide, guess your partner's call and talk about why.",
     es: "¿Bandera roja o verde? Decide, adivina qué ha dicho tu pareja y hablen de por qué.",
@@ -12,6 +12,7 @@ export const redgreen: DeckMeta = {
     tr: "Kırmızı bayrak mı, yeşil bayrak mı? Karar ver, partnerinin kararını tahmin et ve nedenini konuşun.",
     fr: "Drapeau rouge ou vert ? Décidez, devinez le choix de l'autre et parlez-en.",
     de: "Rote oder grüne Flagge? Entscheide, rate die Wahl deines Schatzes und sprecht darüber.",
+    pl: "Red flag czy green flag? Zdecyduj, zgadnij wybór drugiej osoby i pogadajcie o tym, dlaczego.",
   },
   quickstart: {
     en: ["Read the habit and call it: green flag or red flag.", "Then guess how your partner called it.", "Talk about the ones you saw differently."],
@@ -20,6 +21,7 @@ export const redgreen: DeckMeta = {
     tr: ["Alışkanlığı oku ve karar ver: yeşil bayrak mı, kırmızı bayrak mı?", "Sonra partnerinin ne dediğini tahmin et.", "Farklı gördüklerinizi konuşun."],
     fr: ["Lisez l'habitude et tranchez : drapeau vert ou rouge.", "Devinez ensuite le choix de l'autre.", "Parlez de ce que vous voyez différemment."],
     de: ["Lies die Karte und entscheide: grüne oder rote Flagge?", "Rate dann, wie dein Schatz entschieden hat.", "Sprecht über das, was ihr anders seht."],
+    pl: ["Przeczytaj nawyk i oceń go: green flag czy red flag.", "Potem zgadnij, jak ocenia go druga osoba.", "Pogadajcie o tych, które widzicie inaczej."],
   },
   intro: {
     en: "Each round shows a habit or situation. Call it a green flag or a red flag, then guess how your partner called it. Different answers are the interesting part.",
@@ -28,6 +30,7 @@ export const redgreen: DeckMeta = {
     tr: "Her turda bir alışkanlık ya da durum çıkar. Yeşil bayrak mı, kırmızı bayrak mı, karar ver, sonra partnerinin kararını tahmin et. Farklı cevaplar işin ilginç kısmı.",
     fr: "Chaque manche montre une habitude ou une situation. Dites si c'est un drapeau vert ou rouge, puis devinez le choix de l'autre. Le plus intéressant, ce sont les réponses différentes.",
     de: "Jede Runde zeigt eine Gewohnheit oder Situation. Entscheide, ob sie für dich eine grüne oder rote Flagge ist, und rate dann die Wahl deines Schatzes. Unterschiedliche Antworten sind der spannende Teil.",
+    pl: "W każdej rundzie pojawia się jakiś nawyk albo sytuacja. Oceń ją jako green flag lub red flag, a potem zgadnij, co wybierze druga osoba. Najciekawsze są różne odpowiedzi.",
   },
   hint: {
     en: "Is this a green flag or a red flag for you?",
@@ -36,6 +39,7 @@ export const redgreen: DeckMeta = {
     tr: "Bu senin için yeşil bayrak mı, kırmızı bayrak mı?",
     fr: "Pour toi, drapeau vert ou rouge ?",
     de: "Ist das für dich eine grüne oder rote Flagge?",
+    pl: "Dla ciebie to green flag czy red flag?",
   },
   opts: {
     en: ["Green flag", "Red flag"],
@@ -44,28 +48,29 @@ export const redgreen: DeckMeta = {
     tr: ["Yeşil bayrak", "Kırmızı bayrak"],
     fr: ["Drapeau vert", "Drapeau rouge"],
     de: ["Grüne Flagge", "Rote Flagge"],
+    pl: ["Green flag", "Red flag"],
   },
   optPics: ["/couples/flag-green.svg", "/couples/flag-red.svg"],
   packs: [
     {
       id: "rg_habits",
-      name: { en: "Habits", es: "Hábitos", pt: "Hábitos", tr: "Alışkanlıklar", fr: "Habitudes", de: "Gewohnheiten" },
-      eg: { en: "Everyday quirks", es: "Manías del día a día", pt: "Manias do dia a dia", tr: "Günlük tuhaflıklar", fr: "Petites manies", de: "Alltägliche Macken" },
+      name: { en: "Habits", es: "Hábitos", pt: "Hábitos", tr: "Alışkanlıklar", fr: "Habitudes", de: "Gewohnheiten", pl: "Nawyki" },
+      eg: { en: "Everyday quirks", es: "Manías del día a día", pt: "Manias do dia a dia", tr: "Günlük tuhaflıklar", fr: "Petites manies", de: "Alltägliche Macken", pl: "Codzienne dziwactwa" },
     },
     {
       id: "rg_tech",
-      name: { en: "Phones and texts", es: "Móviles y mensajes", pt: "Celular e mensagens", tr: "Telefon ve mesaj", fr: "Téléphone et messages", de: "Handy und Nachrichten" },
-      eg: { en: "Replies and screens", es: "Respuestas y pantallas", pt: "Respostas e telas", tr: "Cevaplar ve ekranlar", fr: "Réponses et écrans", de: "Antworten und Bildschirme" },
+      name: { en: "Phones and texts", es: "Móviles y mensajes", pt: "Celular e mensagens", tr: "Telefon ve mesaj", fr: "Téléphone et messages", de: "Handy und Nachrichten", pl: "Telefony i wiadomości" },
+      eg: { en: "Replies and screens", es: "Respuestas y pantallas", pt: "Respostas e telas", tr: "Cevaplar ve ekranlar", fr: "Réponses et écrans", de: "Antworten und Bildschirme", pl: "Odpowiedzi i ekrany" },
     },
     {
       id: "rg_love",
-      name: { en: "Dates and love", es: "Citas y amor", pt: "Encontros e amor", tr: "Randevu ve aşk", fr: "Sorties et amour", de: "Dates und Liebe" },
-      eg: { en: "Romance moments", es: "Momentos románticos", pt: "Momentos românticos", tr: "Romantik anlar", fr: "Moments romantiques", de: "Romantische Momente" },
+      name: { en: "Dates and love", es: "Citas y amor", pt: "Encontros e amor", tr: "Randevu ve aşk", fr: "Sorties et amour", de: "Dates und Liebe", pl: "Randki i miłość" },
+      eg: { en: "Romance moments", es: "Momentos románticos", pt: "Momentos românticos", tr: "Romantik anlar", fr: "Moments romantiques", de: "Romantische Momente", pl: "Romantyczne chwile" },
     },
     {
       id: "rg_life",
-      name: { en: "Life together", es: "Vida juntos", pt: "Vida a dois", tr: "Birlikte hayat", fr: "Vie à deux", de: "Leben zu zweit" },
-      eg: { en: "Money, home, family", es: "Dinero, casa, familia", pt: "Dinheiro, casa, família", tr: "Para, ev, aile", fr: "Argent, maison, famille", de: "Geld, Zuhause, Familie" },
+      name: { en: "Life together", es: "Vida juntos", pt: "Vida a dois", tr: "Birlikte hayat", fr: "Vie à deux", de: "Leben zu zweit", pl: "Wspólne życie" },
+      eg: { en: "Money, home, family", es: "Dinero, casa, familia", pt: "Dinheiro, casa, família", tr: "Para, ev, aile", fr: "Argent, maison, famille", de: "Geld, Zuhause, Familie", pl: "Pieniądze, dom, rodzina" },
     },
   ],
   rounds: [10, 16],

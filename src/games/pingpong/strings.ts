@@ -488,4 +488,81 @@ export const pingStrings: Record<Locale, PingStrings> = {
         "Der Ball fliegt zu mir. Geh zurück in die Mitte, dann bist du für meinen Schlag bereit.",
     },
   },
+  pl: {
+    help: "Przeciągnij palcem, by ruszać rakietką. Uderz piłkę krawędzią rakietki, żeby zmienić kąt, a przesuń palec w trakcie uderzenia, by nadać jej rotację. Gra do 11, wygrywa różnica 2 punktów.",
+    helpDesk:
+      "Ruszaj myszką (albo W/S, ↑/↓), by przesuwać rakietkę. Krawędź rakietki posyła piłkę pod kątem, a ruch w trakcie uderzenia nadaje jej rotację. Gra do 11, wygrywa różnica 2 punktów.",
+    help2p:
+      "Gracz 1 przeciąga palec w dolnej połowie, gracz 2 w górnej. Gra do 11, wygrywa różnica 2 punktów.",
+    help2pDesk:
+      "Gracz 1 (lewy): W i S. Gracz 2 (prawy): ↑ i ↓. Gra do 11, wygrywa różnica 2 punktów.",
+    helpOnline:
+      "Przeciągnij palcem, by ruszać rakietką. Serwis jest automatyczny. Gra do 11, wygrywa różnica 2 punktów.",
+    start: "Dotknij, by zacząć",
+    startDesk: "Kliknij lub naciśnij spację",
+    start2p: "Dotknij: G1 dół, G2 góra",
+    start2pDesk: "Spacja: G1 W/S · G2 ↑/↓",
+    paused: "Pauza: dotknij, by grać dalej",
+    pause: "Pauza",
+    resume: "Graj",
+    you: "Ty",
+    hop: "Hops",
+    p1: "G1",
+    p2: "G2",
+    serveYou: "Twój serwis: dotknij",
+    serveYouDesk: "Twój serwis: kliknij lub spacja",
+    serveHop: "Hops serwuje",
+    serveP: (n) => `Serwuje gracz ${n}`,
+    serveThem: (name) => `${name} serwuje`,
+    deuce: "Równowaga!",
+    gamePoint: "Piłka setowa",
+    rally: (n) => `Wymiana: ${n}`,
+    longest: "Najdłuższa wymiana",
+    score: "Wynik",
+    quips: {
+      start: [
+        "Gotowy? Trenuję cały tydzień!",
+        "Pograjmy!",
+        "Najlepsza rakietka na jeziorze? To ja.",
+      ],
+      yourPoint: [
+        "Hej! Ładne uderzenie!",
+        "Ta piłka przeleciała mi koło nosa!",
+        "Ooo, ta krawędź była podstępna.",
+      ],
+      hopPoint: [
+        "Hehe, mój punkt!",
+        "Za szybko dla ciebie?",
+        "Plusk! Wpada do jeziora.",
+      ],
+      longRally: [
+        "Co za wymiana!",
+        "Grajmy dalej!",
+        "Łapki mi się męczą!",
+      ],
+      fast: ["Ojej, ale leci!", "Coraz szybciej!"],
+      spin: ["Ooo, kręci!", "Patrz, jak skręca!"],
+      deuce: "Równowaga! Teraz wygrywa ten, kto zdobędzie dwa punkty z rzędu.",
+      yourGamePoint: "Piłka setowa dla ciebie… uważaj!",
+      hopGamePoint: "Piłka setowa dla mnie! Hehe.",
+      p1Point: "Punkt dla gracza 1!",
+      p2Point: "Punkt dla gracza 2!",
+    },
+    teach: {
+      hello:
+        "Pokażę ci, gdzie spadnie piłka i gdzie ustawić rakietkę. Patrz na świecące miejsce!",
+      practice:
+        "Tryb „Naucz mnie” był włączony, więc to był trening: nie liczy się do wygranych.",
+      serve:
+        "Twój serwis! Dotknij, by serwować. Ruch rakietką podczas serwisu nadaje piłce lekką rotację.",
+      wall: "Najpierw odbije się od bandy. Czekaj w świecącym miejscu, nie tam, gdzie piłka leci teraz.",
+      curve:
+        "Piłka się kręci, więc skręca. Przywitaj ją w świecącym miejscu, nie na jej prostej linii.",
+      edge: "Podjedź do rakietki-ducha: piłka trafi w krawędź twojej rakietki i odleci ode mnie.",
+      middle:
+        "Ustaw się pod piłką i odbij ją środkiem rakietki.",
+      ready:
+        "Piłka leci do mnie. Wróć na środek i przygotuj się na moje uderzenie.",
+    },
+  },
 };

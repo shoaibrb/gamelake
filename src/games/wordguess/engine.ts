@@ -4,7 +4,7 @@ import { hashSeed, mulberry32 } from "../minesweeper/engine";
 /**
  * Word Guess: find the hidden 5-letter word in 6 tries.
  * Words are stored in upper case in each language's own alphabet:
- * - es keeps Ñ, de keeps Ä Ö Ü (they are their own letters, ß words are left out),
+ * - pl keeps Ą Ć Ę Ł Ń Ó Ś Ź Ż, es keeps Ñ, de keeps Ä Ö Ü (they are their own letters, ß words are left out),
  *   tr uses all 29 Turkish letters with Turkish casing (i ↔ İ, ı ↔ I);
  * - accents are dropped everywhere else (é → E, ç → C), so French and Portuguese
  *   answers are written without accents.
@@ -22,6 +22,7 @@ export const alphabet: Record<Locale, string> = {
   pt: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
   fr: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
   de: "ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ",
+  pl: "AĄBCĆDEĘFGHIJKLŁMNŃOÓPRSŚTUWYZŹŻ",
   tr: "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ",
 };
 
@@ -32,6 +33,7 @@ export const keyboards: Record<Locale, string[]> = {
   pt: ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"],
   fr: ["AZERTYUIOP", "QSDFGHJKLM", "WXCVBN"],
   de: ["QWERTZUIOPÜ", "ASDFGHJKLÖÄ", "YXCVBNM"],
+  pl: ["WERTYUIOPÓĘ", "ASDFGHJKLŁĄ", "ZCBNMŃŚĆŹŻ"],
   // Turkish Q layout without Q, W and X, which Turkish words never use
   tr: ["ERTYUIOPĞÜ", "ASDFGHJKLŞİ", "ZCVBNMÖÇ"],
 };
@@ -50,7 +52,8 @@ export function normalizeWord(w: string, locale: Locale): string | null {
   else if (locale === "de") {
     if (/ß/.test(w)) return null;
     u = w.toUpperCase();
-  } else if (locale === "es")
+  } else if (locale === "pl") u = w.toLocaleUpperCase("pl");
+  else if (locale === "es")
     u = w
       .toUpperCase()
       .replace(/Ñ/g, "\u0001")
@@ -72,7 +75,8 @@ export function normalizeKey(ch: string, locale: Locale): string {
   if (locale === "tr") {
     u = ch.toLocaleUpperCase("tr");
     u = u === "Â" ? "A" : u === "Î" ? "İ" : u === "Û" ? "U" : u;
-  } else if (locale === "de" && /[äöüÄÖÜ]/.test(ch)) u = ch.toUpperCase();
+  } else if (locale === "pl") u = ch.toLocaleUpperCase("pl");
+  else if (locale === "de" && /[äöüÄÖÜ]/.test(ch)) u = ch.toUpperCase();
   else if (locale === "es" && /[ñÑ]/.test(ch)) u = "Ñ";
   else
     u = ch.toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g, "").normalize("NFC");

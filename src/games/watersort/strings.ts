@@ -550,4 +550,85 @@ const de: WsStrings = {
   },
 };
 
-export const wsStrings: Record<Locale, WsStrings> = { en, es, pt, tr, fr, de };
+const pl: WsStrings = {
+  help: "Stuknij słoik, potem drugi, żeby przelać. Woda wchodzi tylko na ten sam kolor albo do pustego słoika. Wypełnij każdy słoik jednym kolorem, żeby wygrać.",
+  undo: "Cofnij",
+  undoLeft: "Cofnięcia",
+  extra: "+ Słoik",
+  extraHint: "Dodaj pusty słoik (raz na poziom)",
+  level: (n) => `Poziom ${n}`,
+  moves: "Ruchy",
+  par: "Par",
+  solved: "Ukończone poziomy",
+  best: "Rekord",
+  nextLevel: "Następny poziom",
+  replay: "Jeszcze raz",
+  restart: "Od nowa",
+  winTitle: "Posortowane!",
+  winDaily: "Łamigłówka dnia rozwiązana!",
+  winBody: (m, p) =>
+    m <= p
+      ? `Przelania: ${m}. Tyle co w najlepszym rozwiązaniu Hopsa!`
+      : `Przelania: ${m}. Najlepsze rozwiązanie Hopsa: ${p}.`,
+  stuckTitle: "Koniec ruchów",
+  stuckBody:
+    "Wszystkie słoiki są zablokowane. Cofnij przelanie, dodaj słoik albo zacznij poziom od nowa.",
+  board: "Słoiki z kolorową wodą",
+  jar: (n, c) => `Słoik ${n}: ${c}`,
+  empty: "pusty",
+  full: "pełny",
+  colours: [
+    "czerwony",
+    "żółty",
+    "niebieski",
+    "zielony",
+    "fioletowy",
+    "pomarańczowy",
+    "różowy",
+    "turkusowy",
+    "limonkowy",
+    "brązowy",
+    "błękitny",
+    "szary",
+  ],
+  teach: {
+    finish: (c) =>
+      `Najpierw dokończ ten słoik: dolej kolor ${pl.colours[c]} i będzie pełny, z głowy.`,
+    stack: (c) =>
+      `Przelej kolor ${pl.colours[c]} na ten sam kolor: takie same kolory się łączą.`,
+    reveal: (u) =>
+      `Odsłonisz kolor ${pl.colours[u]}, który możesz potem przelać na drugi taki sam.`,
+    free: (c, u) =>
+      `Użyj pustego słoika, żeby uwolnić kolor ${pl.colours[u]} pod spodem: przelej tam kolor ${pl.colours[c]}.`,
+    park: (c) =>
+      `Przelej kolor ${pl.colours[c]} do pustego słoika, żeby zrobić miejsce na resztę.`,
+    stuck:
+      "Stąd nie da się już wygrać. Cofnij kilka przelań albo zacznij poziom od nowa.",
+  },
+  race: {
+    intro: "Takie same słoiki dla was obojga. Wygrywa ten, kto pierwszy posortuje wszystkie kolory!",
+    help: "Oboje dostajecie te same słoiki. Stuknij słoik, potem drugi, żeby przelać; masz 3 cofnięcia i jeden dodatkowy słoik. Wygrywa ten, kto pierwszy posortuje wszystkie słoiki.",
+  },
+  hop: {
+    start: [
+      "Wybierz słoik i przelewaj!",
+      "Posortujmy staw!",
+      "Jeden kolor na słoik. Dasz radę!",
+    ],
+    daily: "Dziś wszyscy dostają te same słoiki. Pobijesz par?",
+    pour: ["Chlup chlup!", "Plum!", "Ładne przelanie!", "Ekstra!"],
+    done: ["Słoik gotowy!", "Korek z lilii na miejscu!", "Jeden słoik z głowy!"],
+    almost: "Został jeszcze tylko jeden słoik!",
+    undo: "Przelane z powrotem. Spróbuj inaczej!",
+    extra: "Proszę, dodatkowy słoik!",
+    stuck: "Ojej, nic się nie da przelać. Cofnąć albo dodać słoik?",
+    noPour: "Tu się nie przeleje: kolor na wierzchu musi pasować.",
+    win: [
+      "Cały staw posortowany!",
+      "Fantastyczne sortowanie!",
+      "Każdy słoik jest idealny!",
+    ],
+  },
+};
+
+export const wsStrings: Record<Locale, WsStrings> = { en, es, pt, tr, fr, de, pl };

@@ -140,4 +140,27 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Wie viele Hot Takes gibt es?", "80 in vier Paketen: Essen und Trinken, Liebe und Dating, Zuhause und Gewohnheiten sowie Spaß und Kultur. Eine Runde nutzt 10 oder 16."],
     ],
   },
+  pl: {
+    intro:
+      "Zagraj online za darmo w Gorące opinie dla par: przeczytaj żartobliwą, lekko pikantną opinię, zgódź się z nią albo nie, a potem zgadnij, co wybrał twój partner. To lekki sposób, żeby sprawdzić, co myślicie o pizzy z ananasem, romantyzmie i niedzielnych obowiązkach. Zagrajcie na jednym telefonie albo razem online przez link, bez pobierania i konta, na telefonie lub komputerze. 80 gorących opinii w czterech pakietach: Jedzenie i picie, Miłość i randki, Dom i nawyki, Rozrywka i kultura.",
+    howTo: [
+      "Wybierz pakiet (lub Mix) i liczbę rund, potem kliknij Start. Na jednym telefonie gracie na zmianę i podajecie go sobie; online każde z was gra na swoim telefonie.",
+      "W każdej rundzie pojawia się gorąca opinia. Kliknij „Zgadzam się” albo „Nie zgadzam się”. Twoja odpowiedź jest tajna aż do odsłonięcia.",
+      "Potem zgadnij, jak odpowiedział partner. Każda trafna odpowiedź to punkt.",
+      "Na koniec rundy zobaczycie obie odpowiedzi. Zgodne odpowiedzi to miła chwila, a różne to świetny powód do przyjacielskiej dyskusji.",
+      "Na końcu zobaczysz, jak dobrze się czytacie. Zagrajcie jeszcze raz, żeby dostać nowy zestaw opinii.",
+    ],
+    tips: [
+      "Broń swojej opinii jak adwokat, a potem na minutę zamieńcie się rolami. To zabawniejsze, niż brzmi.",
+      "Pytaj „dlaczego”. Najlepsza jest historia, która stoi za opinią.",
+      "Nie masz ochoty na jedzenie? Spróbuj pakietu Miłość i randki na coś słodkiego albo Rozrywka i kultura na rozgrzewkę przed filmowym wieczorem.",
+      "Związek na odległość? Utwórzcie stół online i wyślij link: oboje odpowiadacie w tym samym czasie.",
+    ],
+    faq: [
+      ["Jak grać w Gorące opinie z partnerem?", "W każdej rundzie pojawia się opinia. Oboje po cichu wybieracie „Zgadzam się” albo „Nie zgadzam się”, a potem zgadujecie, co wybrała druga osoba. Po odsłonięciu zobaczycie zgodne odpowiedzi, niespodzianki i to, kto trafił."],
+      ["Czy możemy zagrać w Gorące opinie online jako para?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij partnerowi link. Każde z was gra na swoim telefonie, a obie odpowiedzi odsłaniają się jednocześnie."],
+      ["Czy pytania są poważne albo polityczne?", "Nie. Są lekkie i zabawne: jedzenie, nawyki, randki i popkultura. Omijamy politykę, religię i wszystko, co zbyt osobiste."],
+      ["Ile jest gorących opinii?", "Jest ich 80 w czterech pakietach: Jedzenie i picie, Miłość i randki, Dom i nawyki oraz Rozrywka i kultura. W jednej grze pojawia się 10 albo 16 z nich."],
+    ],
+  },
 };

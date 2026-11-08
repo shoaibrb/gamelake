@@ -56,6 +56,14 @@ const TEXT: Record<Locale, { title: string; body: string; accept: string; declin
     more: "Datenschutzerklärung",
     settings: "Cookie-Einstellungen",
   },
+  pl: {
+    title: "Ciasteczka",
+    body: "Używamy ciasteczek analitycznych, żeby wiedzieć, które gry lubicie najbardziej. Wybór należy do ciebie.",
+    accept: "Akceptuję",
+    decline: "Odrzucam",
+    more: "Polityka prywatności",
+    settings: "Ustawienia cookies",
+  },
 };
 
 /** The footer link that reopens the choice. */

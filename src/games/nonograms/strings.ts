@@ -831,6 +831,134 @@ export const ngStrings: Record<Locale, NgStrings> = {
       lost: "Oh, fast! Nochmal?",
     },
   },
+  pl: {
+    help: "Liczby pokazują kolejne bloki zamalowanych pól w każdej linii. Zamaluj je i odkryj obrazek.",
+    helpHard:
+      "Trudny: nic nie jest sprawdzane, dopóki obrazek nie będzie dobry. Użyj ✕, żeby oznaczać puste pola.",
+    fill: "Zamaluj",
+    cross: "Przekreśl",
+    tapMode: "Co robi dotyk",
+    autoX: "Auto ✕",
+    autoXHint: "Przekreśl resztę linii, gdy jej bloki są gotowe",
+    mistakes: "Błędy",
+    lives: "Życia",
+    pictures: "Rozwiązane obrazki",
+    board: "Siatka nonogramu",
+    line: (l) => (l.kind === "row" ? `wiersz ${l.i + 1}` : `kolumna ${l.i + 1}`),
+    cell: (r, c) => `Wiersz ${r}, kolumna ${c}`,
+    filled: "zamalowane",
+    crossed: "przekreślone",
+    rowClue: (r, clue) => `Wiersz ${r}: ${clue}`,
+    colClue: (c, clue) => `Kolumna ${c}: ${clue}`,
+    solvedBody: "Obrazek rozwiązany!",
+    lostTitle: "Koniec żyć",
+    lostBody:
+      "Tym razem trzy błędne pola. Obrazek wciąż na ciebie czeka!",
+    retry: "Spróbuj jeszcze raz",
+    next: "Następny obrazek",
+    names: {
+      heart: "Serce!",
+      house: "Domek!",
+      star: "Gwiazda!",
+      fish: "Ryba!",
+      leaf: "Liść!",
+      moon: "Księżyc!",
+      mushroom: "Grzyb!",
+      sun: "Słońce!",
+      tree: "Drzewo!",
+      flower: "Kwiatek!",
+      cherries: "Wiśnie!",
+      butterfly: "Motyl!",
+      boat: "Żaglówka!",
+      duck: "Kaczka!",
+      snail: "Ślimak!",
+      frog: "Żaba!",
+      lotus: "Liść lilii wodnej!",
+      turtle: "Żółw!",
+      sailboat: "Żaglówka!",
+      bee: "Pszczoła!",
+      apple: "Jabłko!",
+      owl: "Sowa!",
+      crab: "Krab!",
+      whale: "Wieloryb!",
+      cat: "Kot!",
+      bird: "Niebieski ptaszek!",
+      dragonfly: "Ważka!",
+      mushroomhouse: "Grzybowy domek!",
+      lighthouse: "Latarnia morska!",
+      rocket: "Rakieta!",
+      umbrella: "Parasol!",
+      key: "Klucz!",
+      cup: "Filiżanka herbaty!",
+      bell: "Dzwonek!",
+      cactus: "Kaktus!",
+      icecream: "Lody!",
+      crown: "Korona!",
+      anchor: "Kotwica!",
+      car: "Samochód!",
+      pine: "Sosna!",
+      kite: "Latawiec!",
+      penguin: "Pingwin!",
+      rabbit: "Królik!",
+      balloon: "Balon!",
+      strawberry: "Truskawka!",
+    },
+    teach: {
+      wrong: (l) =>
+        `Tego pola nie ma w obrazku. Wyczyść je i spójrz jeszcze raz: ${l}.`,
+      zero: (l) =>
+        `${cap(l)} ma 0, więc żadne pole nie jest zamalowane. Przekreśl je wszystkie.`,
+      done: (l, c) =>
+        `${cap(l)}: wszystkie bloki (${c}) są już narysowane. Przekreśl pozostałe pola.`,
+      full: (l, c, n) =>
+        `${cap(l)} ma bloki: ${c}. Z przerwami po jednym polu zajmują dokładnie ${n} pól, więc znasz całą linię.`,
+      fullOne: (l, n) =>
+        `${cap(l)} wymaga zamalowania wszystkich ${n} pól. Zamaluj całą linię.`,
+      overlapOne: (l, len, n, k) =>
+        `${cap(l)}: blok długości ${len} w linii o długości ${n}. Gdziekolwiek się zaczyna, zawsze zakrywa środkowe pola (${k}).`,
+      overlapMany: (l, c) =>
+        `${cap(l)} ma bloki: ${c}. Przesuń każdy blok maksymalnie na jeden koniec, potem na drugi: pola zakryte za każdym razem muszą być zamalowane.`,
+      cap: (l, len) =>
+        `${cap(l)}: blok ${len} jest już kompletny, więc pole obok niego musi być puste.`,
+      fixed: (l, len) =>
+        `${cap(l)}: blok ${len} może być tylko tutaj, bo nigdzie indziej się nie mieści.`,
+      overlap: (l, len) =>
+        `${cap(l)}: gdziekolwiek jeszcze zmieści się blok ${len}, zawsze zakryje te pola.`,
+      reach: (l, c) =>
+        `${cap(l)} (${c}): żaden blok nie sięga do tych pól, więc przekreśl je.`,
+      allFill: (l, c) =>
+        `${cap(l)}: sprawdź wszystkie sposoby ułożenia bloków ${c}. Te pola są zamalowane w każdym z nich.`,
+      allEmpty: (l, c) =>
+        `${cap(l)}: sprawdź wszystkie sposoby ułożenia bloków ${c}. Te pola są puste w każdym z nich.`,
+    },
+    race: {
+      intro: "Te same wskazówki dla was obojga. Kto pierwszy narysuje obrazek, wygrywa!",
+      help: "Te same wskazówki, nic nie jest sprawdzane do końca. Gdy każda linia pasuje do liczb, gra sprawdzi twój obrazek.",
+      notYet: "Prawie! Niektóre linie nie pasują jeszcze do liczb.",
+    },
+    hop: {
+      start: [
+        "Przeczytaj liczby, znajdź obrazek!",
+        "Zacznij od największych liczb.",
+        "Co dziś kryje się w stawie?",
+      ],
+      hard: "Tryb trudny: nie sprawdzam twoich pól. Zaufaj liczbom!",
+      daily: "Dziś ten sam obrazek dla wszystkich. Znajdziesz go?",
+      lineDone: [
+        "Ta linia gotowa!",
+        "Ładna linia!",
+        "Kolejna skończona!",
+        "Elegancko!",
+      ],
+      mistake: [
+        "Ups, nie to!",
+        "Plusk! To pole jest puste.",
+        "Hmm, sprawdź jeszcze raz liczby.",
+      ],
+      lastLife: "Uważaj, zostało jedno życie!",
+      lost: "Ojej, tak blisko! Jeszcze raz?",
+    },
+  },
 };
 
 function cap(s: string) {

@@ -19,6 +19,7 @@ import { alphabet } from "../wordguess/engine";
 export function normalize(w: string, locale: Locale): string | null {
   let u: string;
   if (locale === "tr") u = w.toLocaleUpperCase("tr").replace(/Â/g, "A").replace(/Î/g, "İ").replace(/Û/g, "U");
+  else if (locale === "pl") u = w.toLocaleUpperCase("pl");
   else if (locale === "de") {
     if (/ß/.test(w)) return null;
     u = w.toUpperCase();

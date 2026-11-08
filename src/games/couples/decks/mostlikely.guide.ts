@@ -140,4 +140,27 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Ist es kostenlos?", "Ja. Es ist kostenlos, ihr müsst nichts herunterladen und kein Konto anlegen, und es läuft auf Handy und Computer."],
     ],
   },
+  pl: {
+    intro:
+      "Zagraj w „Kto z nas bardziej?” online za darmo ze swoją drugą połówką: czytasz kartę, odliczacie do trzech i oboje wskazujecie osobę, o której myślicie: siebie albo drugą osobę. To lekki i zabawny sposób, żeby zobaczyć, jak widzicie siebie nawzajem. Grajcie na jednym telefonie albo razem online przez link. Za darmo, bez pobierania i bez konta, działa na telefonie i komputerze. 100 kart w czterech paczkach: Codzienne życie, Dla zabawy, Miłość i romantyzm oraz Wielkie życiowe sprawy.",
+    howTo: [
+      "Wybierz paczkę (albo Mix) i liczbę kart, potem naciśnij Start. Na jednym telefonie siedzicie obok siebie, a online każde z was gra na swoim telefonie.",
+      "Przeczytaj kartę na głos. Każda to pytanie, na przykład „Kto z nas prędzej zapomni kluczy?”",
+      "Odliczcie razem do trzech i oboje wskażcie osobę, o której myślicie: siebie albo drugą osobę.",
+      "Zobaczcie, kogo wskazaliście. Zgadzacie się czy nie, opowiedzcie historię, która się z tym wiąże, i pośmiejcie się.",
+      "Stuknij Następna karta, żeby przejść do kolejnej. Paczkę możesz zmienić w każdej chwili, jeśli chcecie inny nastrój.",
+    ],
+    tips: [
+      "Wskazujcie na trzy, nie wcześniej. Cała frajda w tym, że oba palce lądują w tej samej chwili.",
+      "Wskazanie siebie jest dozwolone i często daje najzabawniejszą odpowiedź.",
+      "Poproś o historię: „A kiedy to było ostatnio?” zamienia szybkie wskazanie w fajną rozmowę.",
+      "Wybierzcie Miłość i romantyzm na spokojny wieczór, a Dla zabawy, gdy wpadną znajomi na wieczór gier.",
+    ],
+    faq: [
+      ["Jak grać w „Kto z nas bardziej?” we dwoje?", "Jedno z was czyta kartę na głos, odliczacie do trzech i oboje wskazujecie osobę, która waszym zdaniem pasuje bardziej: siebie albo drugą osobę. Potem o tym porozmawiajcie. Nie ma punktów ani zwycięzców."],
+      ["Czy możemy grać w „Kto z nas bardziej?” online jako para?", "Tak. Wybierzcie Graj online, potem Zagraj ze znajomym i wyślijcie drugiej osobie link. Każde z was gra na swoim telefonie i widzi te same karty w tym samym czasie."],
+      ["Ile jest pytań?", "To 100 kart w czterech paczkach: Codzienne życie, Dla zabawy, Miłość i romantyzm oraz Wielkie życiowe sprawy. W jednej grze pojawia się 12 lub 20 z nich."],
+      ["Czy to jest za darmo?", "Tak. Gra jest darmowa, nie musisz niczego pobierać ani zakładać konta, a działa na telefonach i komputerach."],
+    ],
+  },
 };

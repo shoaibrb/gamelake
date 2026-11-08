@@ -186,4 +186,28 @@ export const guideStrings: Record<Locale, GuideStrings> = {
     breadcrumb: "Brotkrümelnavigation",
     dateLocale: "de-DE",
   },
+  pl: {
+    guides: "Poradniki",
+    indexH1: "Poradniki do gier",
+    indexTitle: "Poradniki do gier: zasady, przygotowanie i jak wygrać",
+    indexDescription: () =>
+      "Proste poradniki do gier: Szachy, Warcaby, Pasjans, Sudoku, Chińczyk, Domino, Reversi, Nonogramy, Zgadnij słowo i nie tylko. Zasady, przygotowanie i jak wygrać.",
+    indexIntro:
+      "Krótkie, jasne poradniki do klasycznych gier na GameLake: jak je ustawić, co naprawdę mówią zasady i jakie strategie dają zwycięstwo. Każdy poradnik ma diagramy i przycisk, żeby od razu spróbować.",
+    playFree: "Graj za darmo",
+    playGame: (g) => `${g}: graj za darmo`,
+    playAria: (g) => `Graj: ${g}`,
+    tryItNow: "Wypróbuj od razu na GameLake",
+    freeInBrowser: "Za darmo w przeglądarce, bez pobierania.",
+    byTeam: "Zespół GameLake",
+    published: "Opublikowano",
+    updated: "Zaktualizowano",
+    inThisGuide: "W tym poradniku",
+    faq: "Najczęstsze pytania",
+    relatedGuides: "Powiązane poradniki",
+    allGuides: "Wszystkie poradniki →",
+    inEnglish: "(po angielsku)",
+    breadcrumb: "Ścieżka nawigacji",
+    dateLocale: "pl-PL",
+  },
 };

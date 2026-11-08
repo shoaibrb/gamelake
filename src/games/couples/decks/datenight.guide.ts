@@ -140,4 +140,27 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Wie viele Fragen gibt es?", "100 Karten in vier Paketen zu je 25: Verspielt, Gemütlich zu Hause, Unterwegs und Kleine Liebesbeweise. Eine Runde nutzt 10 oder 20 davon in zufälliger Reihenfolge."],
     ],
   },
+  pl: {
+    intro:
+      "Zagraj w Pytania na randkę online za darmo ze swoją drugą połówką: przeczytaj kartę na głos, odpowiedzcie razem i pozwólcie, żeby rozmowa popłynęła. Działa na jednym telefonie przy kuchennym stole albo online przez link, gdy jesteście daleko od siebie. Bez pobierania i bez konta, na telefonie i komputerze. Niektóre karty to małe zadania na dwie minuty, na przykład szczery komplement dla drugiej osoby. 100 kart w czterech taliach: Zabawa i luz, Domowy wieczór, Na mieście i Czułe słówka.",
+    howTo: [
+      "Wybierz talię (albo Mix) i liczbę kart, 10 lub 20, a potem kliknij Start. Na jednym telefonie podajecie go sobie nawzajem, a online każde z was gra na swoim.",
+      "Jedno z was czyta kartę na głos. Oboje odpowiadacie własnymi słowami, nie ma złych odpowiedzi.",
+      "Niektóre karty to mini zadania, na przykład zaplanowanie weekendu w 60 sekund. Ustaw minutnik w telefonie i spróbujcie.",
+      "Kliknij Następna karta, gdy skończycie rozmawiać. Nie ma punktów ani zwycięzcy, liczy się tylko rozmowa.",
+      "Na koniec wybierzcie ulubioną kartę i zamieńcie ją w plan na następną randkę.",
+    ],
+    tips: [
+      "Zanim przejdziecie dalej, dopytaj: dlaczego, kiedy, jak to było?",
+      "Zacznij od talii Zabawa i luz, jeśli dopiero się poznajecie albo trochę się krępujecie, a Czułe słówka zostaw na później.",
+      "Włączcie tryb Nie przeszkadzać, zapalcie świeczkę i zróbcie z tego prawdziwą randkę.",
+      "Pomiń kartę, na którą nie masz ochoty odpowiadać. Następna czeka pod jednym kliknięciem.",
+    ],
+    faq: [
+      ["Jakie pytania warto zadać na randce?", "Najlepsze są te, które zachęcają do opowieści, a nie do odpowiedzi „tak” lub „nie”: ulubione wspomnienia, drobne radości, wymarzone podróże, ulubiony sposób na leniwą niedzielę. W tej talii znajdziesz 100 takich pytań, od zwariowanych po romantyczne."],
+      ["Czy możemy zagrać w Pytania na randkę online jako para?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij drugiej osobie link. Każde z was gra na swoim telefonie, więc to dobre rozwiązanie dla związków na odległość i randek przez wideorozmowę."],
+      ["Czy to pasuje na pierwszą randkę, czy raczej dla długich związków?", "Pasuje do obu. Żadna karta nie zakłada, od jak dawna jesteście razem. Na początku znajomości wybierzcie lżejsze talie, a w długim związku sięgnijcie po Czułe słówka."],
+      ["Ile jest pytań?", "Jest 100 kart w czterech taliach po 25: Zabawa i luz, Domowy wieczór, Na mieście i Czułe słówka. W jednej grze trafi się 10 lub 20 z nich, za każdym razem w innej kolejności."],
+    ],
+  },
 };

@@ -146,4 +146,28 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Wie viele Karten gibt es?", "80 Karten in vier Paketen zu je 20: Gewohnheiten, Handy und Nachrichten, Dates und Liebe, Leben zu zweit. Eine Runde nutzt 10 oder 16."],
     ],
   },
+  pl: {
+    intro:
+      "Zagraj w Red flag czy green flag online za darmo z drugą połówką: czytasz nawyk, oceniasz go jako green flag albo red flag, a potem zgadujesz, jak ocenia go druga osoba. To lekki, zabawny sposób, żeby sprawdzić, co każde z was uważa za słodkie, dziwne albo nie do przyjęcia. Bez pobierania i konta, działa na telefonie i komputerze. Graj na jednym telefonie albo razem online przez link. 80 kart w czterech paczkach: Nawyki, Telefony i wiadomości, Randki i miłość, Życie razem.",
+    howTo: [
+      "Wybierz paczkę (albo Mix) i liczbę rund, potem naciśnij Start. Na jednym telefonie gracie na zmianę i podajecie go sobie; online każde z was gra na swoim telefonie.",
+      "W każdej rundzie pojawia się nawyk albo sytuacja. Kliknij Green flag lub Red flag. Twoja ocena zostaje tajna aż do odkrycia kart.",
+      "Potem zgadnij, co wybierze druga osoba. Każdy trafny typ to punkt dla ciebie.",
+      "Po odkryciu zobaczycie obie oceny. Takie same to słodka chwila, różne to najlepsza zabawa, więc dopytaj, dlaczego.",
+      "Na koniec zobaczysz, jak bardzo jesteście zgrani, i jedną kartę wartą rozmowy. Kliknij Zagraj jeszcze raz albo Odkrywajcie dalej, żeby dostać nowy zestaw.",
+    ],
+    tips: [
+      "To gra, a nie wyrok. Większość kart jest dyskusyjna celowo, więc inna ocena to początek historii, a nie sygnał ostrzegawczy.",
+      "Po każdym odkryciu pytaj „dlaczego”. „Dla ciebie to green flag? Opowiedz mi więcej” – o to w tej grze chodzi.",
+      "Zacznij od Nawyków dla śmiechu, a Życie razem zostaw na moment, gdy oboje jesteście wyluzowani.",
+      "Gracie na pierwszej randce? Paczki Telefony i wiadomości oraz Randki i miłość to świetny początek rozmowy.",
+    ],
+    faq: [
+      ["Jak się gra w Red flag czy green flag?", "W każdej rundzie pojawia się nawyk, na przykład „Odpisuje na wiadomości w ciągu godziny”. Oboje po cichu oceniacie go jako green flag albo red flag, a potem zgadujecie, co wybrała druga osoba. Po odkryciu rozmawiacie o tych kartach, które widzicie inaczej."],
+      ["Czy to quiz o red flagach w związku?", "Nie, to lekka gra. Karty to codzienne dziwactwa, co do których pary naprawdę się różnią, a nie lista sygnałów ostrzegawczych. Jeśli coś w związku naprawdę cię niepokoi, porozmawiaj z kimś, komu ufasz."],
+      ["Czy możemy zagrać online we dwoje?", "Tak. Wybierz Graj online, potem Zagraj ze znajomym i wyślij drugiej osobie link. Każde z was gra na swoim telefonie, a obie oceny odkrywają się jednocześnie. Za darmo i bez konta."],
+      ["Jakie są przykłady green flagów w związku?", "W grze to na przykład pamiętanie drobnych szczegółów, planowanie niespodzianki albo przynoszenie przekąski. Dla większości osób to green flagi. Najlepsze jest to, że sporo kart to green flag dla jednej osoby i red flag dla drugiej."],
+      ["Ile jest kart?", "Jest 80 kart w czterech paczkach po 20: Nawyki, Telefony i wiadomości, Randki i miłość oraz Życie razem. W jednej grze pojawia się 10 albo 16 z nich."],
+    ],
+  },
 };

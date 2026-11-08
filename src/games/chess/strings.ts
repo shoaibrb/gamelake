@@ -33,6 +33,10 @@ export const chessOnline: Record<Locale, ChessOnlineStrings> = {
     youWhite: "Diese Runde hast du Weiß und eröffnest.",
     youBlack: "Diese Runde hast du Schwarz. Weiß zieht zuerst, dann bist du dran.",
   },
+  pl: {
+    youWhite: "Grasz białymi, więc zaczynasz.",
+    youBlack: "Grasz czarnymi. Białe zaczynają, potem ty.",
+  },
 };
 
 /** Board controls and labels. */
@@ -192,6 +196,26 @@ export const chessUi: Record<Locale, ChessUi> = {
     },
     better: (m) => `Besser war ${m}.`,
     first: "Erster Zug", prev: "Vorheriger Zug", next: "Nächster Zug", last: "Letzter Zug", done: "Fertig",
+  },
+  pl: {
+    you: "Ty", flip: "Obróć planszę", moves: "Ruchy", evalBar: (v) => `Pozycja: ${v} (plus to przewaga białych)`,
+    offerDraw: "Zaproponuj remis", drawOffered: "Remis zaproponowany", resign: "Poddaj się", sure: "Na pewno? Dotknij jeszcze raz", accept: "Przyjmij", decline: "Odrzuć",
+    drawOfferFrom: (n) => `${n} proponuje remis`,
+    hopAccepts: "Remis? Jasne, przybijamy piątkę!", hopDeclines: "Nie, dzięki, nadal myślę, że mogę wygrać!", hopTooEarly: "Remis już teraz? Ledwo zaczęliśmy. Grajmy dalej!",
+    youResigned: "Poddajesz się", resigned: (n) => `${n} poddaje się`, drawAgreed: "Remis za zgodą",
+    youOutOfTime: "Skończył ci się czas", outOfTime: (n) => `${n}: koniec czasu`, wins: (n) => `${n} wygrywa!`,
+    noClock: "Bez zegara", clock: (m, i) => (i ? `${m} + ${i}` : `${m} min`),
+    review: "Analiza partii", reviewing: (p) => `Hops analizuje twoją partię… ${p}%`, accuracy: "Celność",
+    kinds: { best: "Najlepszy", good: "Dobry", inaccuracy: "Niedokładność", mistake: "Błąd", blunder: "Wielki błąd" },
+    said: {
+      best: (m) => `${m} to najlepszy ruch!`,
+      good: (m) => `${m} to dobry ruch.`,
+      inaccuracy: (m) => `Ruch ${m} był trochę niedokładny.`,
+      mistake: (m) => `Ruch ${m} był błędem.`,
+      blunder: (m) => `Ruch ${m} był wielkim błędem!`,
+    },
+    better: (m) => `Lepszy był ruch ${m}.`,
+    first: "Pierwszy ruch", prev: "Poprzedni ruch", next: "Następny ruch", last: "Ostatni ruch", done: "Gotowe",
   },
 };
 
@@ -405,6 +429,39 @@ export const chessTeach: Record<Locale, (l: Lesson) => string> = {
       case "passed": return "Kein gegnerischer Bauer kann ihn aufhalten. Schieb ihn vor: Jeder Schritt bringt ihn näher an die Umwandlung zur Dame.";
       case "check": return `Schach mit ${pDat}! Hops muss reagieren, und auf diesem Feld kann ${ihn} nichts schlagen.`;
       case "safe": return `Gerade gibt es keinen Trick, also spiel solide: ${P} steht hier besser und sicher.`;
+    }
+  },
+  pl: (l) => {
+    const N: Record<string, string> = { p: "pionek", n: "skoczek", b: "goniec", r: "wieża", q: "hetman", k: "król" };
+    const A: Record<string, string> = { p: "pionka", n: "skoczka", b: "gońca", r: "wieżę", q: "hetmana", k: "króla" };
+    const G: Record<string, string> = { p: "pionka", n: "skoczka", b: "gońca", r: "wieży", q: "hetmana", k: "króla" };
+    const p = N[l.piece];
+    const pG = G[l.piece];
+    const pA = A[l.piece];
+    const t = N[l.target ?? "p"];
+    const tA = A[l.target ?? "p"];
+    const tG = G[l.target ?? "p"];
+    const [aA, bA] = (l.targets ?? ["p", "p"]).map((x) => A[x]);
+    switch (l.kind) {
+      case "mate": return `Szach mat! Po tym ruchu ${p} szachuje króla Hopsa, a ten nie ma dokąd uciec.`;
+      case "escapeKing": return "Masz szacha! Przesuń króla na to pole, gdzie nic go nie zaatakuje.";
+      case "escapeTake": return `Masz szacha! Najlepiej zbić ${tA}: zrobi to ${p}.`;
+      case "escapeBlock": return `Masz szacha! Zasłoń króla: ${p} stanie na drodze ataku.`;
+      case "promote": return "Doprowadź tego pionka do ostatniego rzędu, a zamieni się w hetmana, najsilniejszą figurę!";
+      case "free": return `Bicie za darmo! Ta bierka nie jest chroniona, więc ${p} zbije ${tA} bez ryzyka.`;
+      case "trade": return `Dobra wymiana: ${p} zbija ${tA} Hopsa. Nawet jeśli Hops odbije, wartość ${tG} jest wyższa niż ${pG}.`;
+      case "swap": return `Równa wymiana: ${p} zbija ${tA} Hopsa. Wymiana jeden za jeden jest w porządku, gdy nie ma nic lepszego.`;
+      case "fork": return l.targets?.[0] === "k"
+        ? `Widełki! ${p} szachuje króla i atakuje też ${bA}. Gdy król ucieknie, zbijesz ${bA}.`
+        : `Widełki! Stąd ${p} atakuje jednocześnie ${aA} i ${bA}. Hops uratuje tylko jedną z tych bierek.`;
+      case "attack": return `${p} staje na bezpiecznym polu i atakuje ${tA} Hopsa, więc Hops musi coś z tym zrobić.`;
+      case "rescue": return `Zagrożona bierka: ${p}. Przesuń ją tutaj, na bezpieczne pole.`;
+      case "castle": return "Zrób roszadę! Król chowa się bezpiecznie za pionkami, a wieża włącza się do gry.";
+      case "develop": return `Wyprowadź ${pA}. W otwarciu jak najszybciej wyprowadzaj skoczki i gońce z pierwszego rzędu.`;
+      case "centre": return "Zajmij centrum tym pionkiem. Pionki na środku dają figurom miejsce do ruchu.";
+      case "passed": return "Żaden pionek rywala go nie zatrzyma. Pchaj go do przodu: każdy krok przybliża go do hetmana.";
+      case "check": return `Szach! Hops musi odpowiedzieć, a na tym polu nic nie może zbić ${pG}.`;
+      case "safe": return `Teraz bez sztuczek, więc zagraj solidnie: ${p} stoi tu lepiej, a pole jest bezpieczne.`;
     }
   },
 };

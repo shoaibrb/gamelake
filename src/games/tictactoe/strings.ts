@@ -113,4 +113,22 @@ export const tttStrings: Record<Locale, TttStrings> = {
       safe: "Gerade gibt es weder Sieg noch Gefahr. Dieses Feld hält das Spiel sicher: Egal was ich als Nächstes tue, ich kann dich nicht schlagen.",
     },
   },
+  pl: {
+    youPlay: "Grasz",
+    teach: {
+      win: "Wygrywaj teraz! Masz już dwa w tej linii, więc podświetlone pole da trzy w rzędzie.",
+      block: "Zablokuj tutaj! Mam dwa kółka w rzędzie i w następnym ruchu wygram na tym polu.",
+      blockOne:
+        "Ojej, mam dwa sposoby na wygraną, a ty zablokujesz tylko jeden. Zablokuj ten i licz, że pudłuję drugim! Następnym razem wypatruj podwójnych zagrożeń wcześniej.",
+      fork: "Zrób widły! To pole daje ci naraz dwie linie po dwa. Zablokuję tylko jedną, więc wygrasz drugą.",
+      blockFork:
+        "Zatrzymaj moje widły! Gdybym zajął to pole, miałbym naraz dwie linie po dwa i nie zablokowałbyś obu. Zajmij je pierwszy.",
+      forceAway:
+        "Zmuś mnie do obrony! Postaw tu dwa w rzędzie, a będę musiał blokować zamiast budować widły.",
+      centre: "Zajmij środek. Leży na czterech liniach (rząd, kolumna i obie przekątne), więcej niż jakiekolwiek inne pole.",
+      corner: "Zajmij róg. Róg leży na trzech liniach, a to z rogów później biorą się widły.",
+      threat: "Postaw tu dwa w rzędzie. Zmusza mnie to do blokowania, więc to ty decydujesz, jak potoczy się gra.",
+      safe: "Teraz nie ma ani wygranej, ani zagrożenia. To pole trzyma grę w bezpiecznych rękach: nic, co zrobię dalej, cię nie pokona.",
+    },
+  },
 };

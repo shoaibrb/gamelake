@@ -251,7 +251,42 @@ const de: typeof en = {
   },
 };
 
-const extra: Record<Locale, typeof en> = { en, es, pt, tr, fr, de };
+const pl: typeof en = {
+  answerTitle: (n) => `${n}, twoja odpowiedź`,
+  answerHint: "Wybierz odpowiedź. Widzisz ją tylko ty.",
+  mixName: "Mix",
+  allName: "Wszystko",
+  talk: {
+    help: "Przeczytajcie kartę na głos i odpowiedzcie każde po swojemu. Nie ma złych odpowiedzi. Pomiń kartę, na którą nie chcesz odpowiadać.",
+    reads: (n) => `${n} czyta tę kartę`,
+    readsYou: "Ty czytasz tę kartę",
+    next: "Następna karta",
+    back: "Wstecz",
+    finish: "Zakończ",
+    start: "Start",
+    startAgain: "Zagraj jeszcze raz",
+    card: (i, n) => `${i} / ${n}`,
+    both: "Odpowiedzcie na głos, oboje.",
+    hops: ["Bez pośpiechu. Mamy mnóstwo czasu.", "Wysłuchajcie odpowiedzi do samego końca.", "Zadajcie jeszcze jedno pytanie. Wtedy robi się najciekawiej.", "Uwielbiam słuchać, jak ze sobą rozmawiacie.", "Patrzcie na siebie, odpowiadając na to pytanie."],
+    startHint: "Czytajcie karty na głos po kolei.",
+    waitMe: "Do następnej karty może przejść każde z was.",
+    cardsLabel: "Omówione karty",
+    doneLabel: "Rozmowy",
+    end: [
+      ["Dzięki za szczerość", "Każda odpowiedź była małym prezentem. Od serca do serca, zrobione ❤️"],
+      ["To była dobra rozmowa", "Pełna uwaga dla drugiej osoby. To cały sekret."],
+      ["Bliżej niż wcześniej", "Kilka szczerych odpowiedzi tak potrafi. Hops widzi różnicę."],
+      ["Piękna rozmowa", "Wróćcie kiedy indziej po nowy zestaw albo wybierzcie jedną odpowiedź i dopytajcie o więcej."],
+      ["Czas dla siebie", "To jedna z najpiękniejszych rzeczy, jakie mogą zrobić dla siebie dwie osoby."],
+      ["Dobre pytania, dobre odpowiedzi", "Wybierzcie kartę, która zaskoczyła was najbardziej, i zadajcie o nią jeszcze jedno pytanie."],
+    ],
+    newDeck: "Nowe karty",
+    sizeTitle: "Ile kart",
+    size: (n) => `Karty: ${n}`,
+  },
+};
+
+const extra: Record<Locale, typeof en> = { en, es, pt, tr, fr, de, pl };
 
 export function coupleStrings(locale: Locale): CoupleStrings {
   return { ...totStrings[locale], ...extra[locale] };

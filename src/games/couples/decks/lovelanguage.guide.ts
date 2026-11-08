@@ -140,4 +140,27 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Wie viele Karten gibt es?", "60 Karten in vier Paketen zu je 15: Ganz normale Tage, Schwere Zeiten, Feiern und Wenn wir uns vermissen. Eine Runde nutzt 8 oder 12."],
     ],
   },
+  pl: {
+    intro:
+      "Zagraj w Języki miłości za darmo online ze swoją drugą połówką: bez pobierania, bez konta, na telefonie lub komputerze. Każda karta opisuje jakąś chwilę. Każde z was wybiera odpowiedź, która najmocniej daje poczuć miłość, a potem zgaduje wybór drugiej osoby. Gra opiera się na popularnej koncepcji języków miłości, rozpowszechnionej przez książkę z lat 90.: słowa, czas, prezenty, pomoc i dotyk. Graj na jednym telefonie albo razem online przez link. 60 kart w czterech paczkach: Zwykłe dni, Trudne chwile, Świętowanie i Tęsknota.",
+    howTo: [
+      "Wybierz paczkę (albo Mix) i 8 lub 12 rund, potem naciśnij Start. Na jednym telefonie podajecie go sobie; online każde gra na swoim.",
+      "Przeczytaj sytuację i dotknij odpowiedzi, która znaczyłaby dla ciebie najwięcej. Twój wybór zostaje tajny aż do odkrycia.",
+      "Potem zgadnij, którą odpowiedź wskazuje partner. Każde trafienie to punkt.",
+      "Odkrycie pokazuje oba wybory. Takie same wybory są urocze, a różne to okazja, żeby dowiedzieć się czegoś nowego.",
+      "Na koniec zobaczysz, jak dobrze się czytacie. Dotknij Zagraj jeszcze raz albo Odkrywajcie dalej, żeby dostać nowe karty.",
+    ],
+    tips: [
+      "Nie ma dobrych ani złych odpowiedzi. Większość ludzi lubi każdą z nich po trochu; wybierasz po prostu to, co dziś trafi najlepiej.",
+      "Po każdym odkryciu zapytaj: „Dlaczego akurat to?”. Tu zaczynają się najlepsze rozmowy.",
+      "Wybierz Trudne chwile, gdy któreś z was ma za sobą ciężki tydzień, a Tęsknotę, jeśli mieszkacie osobno.",
+      "Wykorzystaj to, czego się dowiesz: drobiazg w ulubiony sposób partnera znaczy więcej niż wielki gest w twoim.",
+    ],
+    faq: [
+      ["Czym jest język miłości?", "To popularny sposób opisywania, jak ludzie lubią dostawać miłość: miłe słowa, wspólny czas, przemyślane prezenty, pomocne czyny albo dotyk. Pomysł wziął się z książki z lat 90. To fajny początek rozmowy, a nie naukowy test."],
+      ["Jak grać w Języki miłości z partnerem?", "W każdej rundzie oboje po cichu wybieracie odpowiedź, która znaczyłaby dla was najwięcej, a potem zgadujecie wybór drugiej osoby. Po odkryciu widzicie zgodności, niespodzianki i to, kto dobrze zgadł."],
+      ["Czy możemy zagrać online jako para?", "Tak. Wybierz Graj online, potem Zagraj ze znajomym i wyślij partnerowi link. Każde gra na swoim telefonie, a odpowiedzi odkrywają się w tej samej chwili."],
+      ["Ile jest kart?", "Jest 60 kart w czterech paczkach po 15: Zwykłe dni, Trudne chwile, Świętowanie i Tęsknota. W jednej grze użyjesz 8 lub 12 z nich."],
+    ],
+  },
 };

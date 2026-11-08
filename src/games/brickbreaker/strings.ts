@@ -382,6 +382,61 @@ export const brickStrings: Record<Locale, BrickStrings> = {
       nudge: "Die Perle drehte sich im Kreis!",
     },
   },
+  pl: {
+    help: "Przeciągnij w dowolnym miejscu (albo użyj myszki lub strzałek), żeby przesunąć kłodę. Puść palec, kliknij albo naciśnij spację, żeby wystrzelić perłę.",
+    start: "Przeciągnij, by wycelować, puść, by wystrzelić",
+    startDesk: "Kliknij lub naciśnij spację, by wystrzelić",
+    paused: "Pauza: dotknij, by grać dalej",
+    resume: "Wznów",
+    pause: "Pauza",
+    lives: "Życia",
+    level: "Poziom",
+    levelOf: (n, of) => `Poziom ${n} z ${of}`,
+    cleared: (n) => `Poziom ${n} ukończony!`,
+    winTitle: "Wszystkie muszle rozbite!",
+    winBody: "Całe jezioro oczyszczone. Spróbujesz trudniejszego?",
+    loseTitle: "Plusk!",
+    loseBody: "Ostatnia perła poszła na dno jeziora.",
+    dailyWin: "Poziom dnia ukończony!",
+    dailyLose: "Dzisiejszy poziom tym razem wygrywa.",
+    continueFrom: (n) => `Kontynuuj od poziomu ${n}`,
+    bestCombo: "Najlepsze combo",
+    power: {
+      wide: "Długa kłoda",
+      multi: "Trzy perły",
+      slow: "Wolna perła",
+      sticky: "Lepka kłoda",
+      laser: "Żółw z laserem",
+    },
+    combo: (n) => `Combo ×${n}`,
+    race: {
+      intro:
+        "Ścigaj się ze znajomym na tych samych poziomach. Wygrywa lepszy wynik, gdy czas się skończy.",
+      help: "Te same poziomy i te same bonusy dla was obu. Ukończ poziom, by przejść dalej. Wygrywa lepszy wynik, gdy czas się skończy.",
+      out: "Koniec pereł! Twój wynik zostaje. Zobaczymy, czy się utrzyma…",
+    },
+    hop: {
+      start: [
+        "Gotowi? Rozbijmy trochę muszli!",
+        "Celuj w luki!",
+        "Łap bąbelki, które spadają!",
+      ],
+      combo: ["Ale seria!", "Tak trzymaj!", "Burza muszli!", "Jupi!"],
+      catch: (p) => `${p}!`,
+      splash: ["Plum! Ta poszła na dno.", "Ups, bąbelek przepadł."],
+      lost: [
+        "Plusk! Masz kolejną perłę.",
+        "Spokojnie, spróbuj jeszcze raz!",
+        "Było blisko!",
+      ],
+      lastLife: "Ostatnia perła! Uważaj…",
+      few: (n) => (n === 1 ? "Została tylko jedna!" : `Zostało tylko: ${n}!`),
+      clear: ["Poziom ukończony!", "Czyściutko!", "Czas na następny!"],
+      win: "Udało ci się! Wszystkie muszle!",
+      lose: "Niezła próba! Jeszcze raz?",
+      nudge: "Ta perła kręciła się w kółko!",
+    },
+  },
 };
 
 /** "Teach me": Hops shows where to catch the pearl on the log to hit a chosen brick. */
@@ -511,5 +566,19 @@ export const brickTeach: Record<Locale, BrickTeach> = {
       `Fang sie mit ${spot} des Stamms, dann fliegt sie direkt zu ${brick}.`,
     practice:
       "Gecoachte Runden sind Training: Sie kommen nicht in die Bestenliste.",
+  },
+  pl: {
+    hello:
+      "Pokażę ci, gdzie złapać perłę. Przesuń kłodę na jasny zarys kłody i patrz na linię przerywaną!",
+    spots: ["lewym brzegiem", "lewą stroną", "środkiem", "prawą stroną", "prawym brzegiem"],
+    bricks: {
+      shell: "tę muszlę",
+      stone: "ten kamień",
+      ice: "ten blok lodu",
+      gold: "złotą muszlę",
+    },
+    aim: (spot, brick) =>
+      `Złap ją ${spot} kłody, a poleci prosto w ${brick}.`,
+    practice: "Gra z podpowiedziami to trening: wynik nie trafia do rankingu.",
   },
 };

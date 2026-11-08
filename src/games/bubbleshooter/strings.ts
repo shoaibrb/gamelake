@@ -307,4 +307,49 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
       lost: "Oh nein, sie haben die Linie erreicht!",
     },
   },
+  pl: {
+    help: "Przeciągnij, by wycelować, puść, by wystrzelić. Połącz 3 bąbelki w tym samym kolorze, żeby je rozbić. Dotknij wyrzutni, by zamienić bąbelki.",
+    bubbles: "Bąbelki",
+    dropIn: "Strzały do opadnięcia sufitu",
+    swap: "Zamień",
+    next: "Następny",
+    winTitle: "Staw oczyszczony!",
+    winBody: "Wszystkie bąbelki pękły. Czas na nowy staw?",
+    loseTitle: "Za nisko!",
+    loseBody: "Bąbelki przekroczyły linię. Spróbujesz jeszcze raz?",
+    shots: "Strzały",
+    teach: {
+      colours: ["różowe serce", "żółta gwiazdka", "zielony liść", "niebieska kropla", "fioletowy księżyc", "pomarańczowy kwiat"],
+      drop: (c, p, d) => `Celuj tutaj: pękną bąbelki (${c}), razem ${p}, a wiszące pod nimi (${d}) stracą oparcie i spadną. Przecięcie małego połączenia, żeby zrzucić całe skupisko, to najlepszy strzał.`,
+      group: (c, n) => `Celuj tutaj: twój bąbelek (${c}) dołącza do swoich i razem pękają: ${n}. Szukaj miejsca, które dotyka dwóch lub więcej bąbelków w twoim kolorze.`,
+      bounce: (c, n) => `Odbij od ściany: prosta droga jest zablokowana, ale z boku bąbelek (${c}) trafi w swój kolor i pęknie: ${n}.`,
+      swap: (c, n) => `Najpierw zamień! Następny bąbelek (${c}) pasuje lepiej: strzel nim tutaj, a pęknie: ${n}. Zamieniony bąbelek nie przepada, po prostu czeka na swoją kolej.`,
+      pair: (c) => `Tym razem nic nie pęknie, więc ustaw bąbelek (${c}) obok jego koloru. Gdy pojawi się następny taki bąbelek, ta para zmieni się w grupę 3.`,
+      park: (c) => `Nie ma jeszcze do czego dopasować bąbelka (${c}). Odłóż go wysoko i na bok, żeby nie zasłaniał kolorów, w które zechcesz trafić.`,
+    },
+    hop: {
+      start: [
+        "Celuj, puść, plusk!",
+        "Połącz trzy, żeby pękły!",
+        "Rozbij bąbelki, zanim do mnie dotrą!",
+      ],
+      pop: ["Puff!", "Plum!", "Ładny strzał!", "Bąbelkowo!"],
+      drop: (n) => `Bum! Spadło bąbelków: ${n}!`,
+      warn: (n) =>
+        n === 1
+          ? "Uwaga: po tym strzale opada sufit!"
+          : `Strzały do opadnięcia sufitu: ${n}.`,
+      ceiling: "Ojej, sufit opadł o rząd!",
+      close: "Ojej, są coraz bliżej linii!",
+      swap: "Zamienione! Użyj tego, który pasuje.",
+      tip: [
+        "Spróbuj odbić od ściany!",
+        "Trafiaj w bąbelki, na których wisi duża grupa.",
+        "Brak pary? Dotknij wyrzutni, by zamienić.",
+      ],
+      few: (n) => `Zostało tylko: ${n}. Dobij je!`,
+      win: "Staw oczyszczony!",
+      lost: "O nie, dotarły do linii!",
+    },
+  },
 };

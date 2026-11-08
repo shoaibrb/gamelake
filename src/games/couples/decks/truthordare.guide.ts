@@ -140,4 +140,27 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Wie viele Fragen und Aufgaben gibt es?", "100 Karten in drei Paketen: 40 Wahrheit, 40 Pflicht und 20 Albern. Eine Runde nutzt 12 oder 20, also ist die Mischung jedes Mal neu."],
     ],
   },
+  pl: {
+    intro:
+      "Zagraj w Prawdę czy wyzwanie dla par za darmo online: bez pobierania i bez konta, na telefonie albo komputerze. Czytajcie karty na głos, a potem szczerze odpowiadajcie na pytania albo wykonujcie wyzwania razem. Możecie grać na jednym telefonie na zmianę albo online, wysyłając drugiej osobie link. Każde wyzwanie jest niewinne i zajmuje mniej niż dwie minuty na kanapie. 100 kart w trzech zestawach: Prawda, Wyzwanie i Śmieszne.",
+    howTo: [
+      "Wybierz zestaw (albo Mix) i liczbę kart, potem kliknij Start. Na jednym telefonie podajecie go sobie nawzajem, online każde gra na swoim.",
+      "Przeczytaj kartę na głos. Karty Prawdy to pytania, na które odpowiadasz szczerze. Karty Wyzwań to drobne rzeczy do zrobienia tam, gdzie siedzicie.",
+      "Gracie oboje: odpowiadacie, wykonujecie wyzwanie albo robicie je razem. Kartę, na którą nie masz ochoty, pomiń przyciskiem Następna karta.",
+      "Niech rozmowa płynie. Zadaj dodatkowe pytanie albo opowiedz historię stojącą za odpowiedzią, zanim przejdziecie dalej.",
+      "Gdy skończy się ostatnia karta, kliknij Zagraj ponownie, żeby dostać nowy zestaw z tych samych talii.",
+    ],
+    tips: [
+      "Słodko i zabawnie wygrywa z poważnie. Śmiej się z własnych wyzwań, a cała gra pójdzie łatwiej.",
+      "Pomijanie kart to zawsze w porządku. Karta działa tylko wtedy, gdy oboje chcecie w nią zagrać.",
+      "Zacznij od Prawdy na spokojny wieczór albo od Wyzwania, gdy chcecie się poruszać i pośmiać.",
+      "Związek na odległość? Stwórzcie stół online i wyślijcie link: czytacie te same karty w tym samym czasie, a wyzwania możecie robić na rozmowie wideo.",
+    ],
+    faq: [
+      ["Jak grać w prawdę czy wyzwanie we dwoje?", "Na zmianę czytajcie karty na głos. Karta Prawdy to pytanie, na które odpowiadasz szczerze, a karta Wyzwania to zabawne zadanie, które robicie razem albo na oczach drugiej osoby. Nic tu nie jest rywalizacją, więc nie ma wygranych ani przegranych."],
+      ["Czy wyzwania są bezpieczne i przyzwoite?", "Tak. Każde wyzwanie jest niewinne: taniec, naśladowanie kogoś, masaż ramion albo krótki wierszyk. Nie potrzeba do nich żadnych rekwizytów, innych osób, alkoholu ani niczego ryzykownego, a słodko-zabawny ton jest odpowiedni dla każdego."],
+      ["Czy możemy grać w prawdę czy wyzwanie online?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij drugiej osobie link. Każde gra na swoim telefonie i widzi tę samą kartę w tej samej chwili. Możecie też po prostu grać na jednym telefonie."],
+      ["Ile jest pytań i wyzwań?", "Jest 100 kart w trzech zestawach: 40 Prawdy, 40 Wyzwań i 20 Śmiesznych. Jedna gra to 12 albo 20 kart, więc za każdym razem trafia ci się inny miks."],
+    ],
+  },
 };

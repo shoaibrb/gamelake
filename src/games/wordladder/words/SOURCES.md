@@ -13,6 +13,7 @@ a ladder, and the puzzles (start, target, par).
   - tr: Turkish dictionary by Harun Reşit Zafer, MIT
   - fr: French dictionary by Grammalecte (Dicollecte), MPL-2.0
   - de: igerman98 by Björn Jacke, GPL-2.0 / GPL-3.0
+  - pl: Polish dictionary by the Polish Native Lang Project (pl.openoffice.org, 2008), GPL / LGPL / MPL / CC BY-SA 1.0
 - **Words left out**: List of Dirty, Naughty, Obscene, and Otherwise Bad Words (LDNOOBW), CC BY 4.0,
   https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words, plus short lists in the script.
 - **5-letter words** also include the Word Guess lists (`src/games/wordguess/words`, see its SOURCES.md).

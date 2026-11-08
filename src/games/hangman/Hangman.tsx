@@ -83,6 +83,7 @@ const loadEveryday: Record<Locale, () => Promise<{ default: string[] }>> = {
   tr: () => import("../wordguess/words/tr.answers.json"),
   fr: () => import("../wordguess/words/fr.answers.json"),
   de: () => import("../wordguess/words/de.answers.json"),
+  pl: () => import("../wordguess/words/pl.answers.json"),
 };
 
 function store<T>(k: string, v?: T | null): T | null {

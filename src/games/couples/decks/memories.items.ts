@@ -1,6 +1,6 @@
 import type { Item } from "../types";
 
-type Six = { en: string[]; es: string[]; pt: string[]; tr: string[]; fr: string[]; de: string[] };
+type Six = { en: string[]; es: string[]; pt: string[]; tr: string[]; fr: string[]; de: string[]; pl: string[] };
 
 const begin: Six = {
   en: [
@@ -134,6 +134,28 @@ const begin: Six = {
     "Erinnerst du dich, wann einer von uns zum ersten Mal „Ich liebe dich“ gesagt hat? Wie hat sich das angefühlt?",
     "Hast du das „Ich liebe dich“ schon gespürt, bevor du es ausgesprochen hast? Seit wann?",
     "Welchen Moment aus der Anfangszeit würdest du sofort noch einmal erleben?",
+  ],
+  pl: [
+    "Co pamiętasz z naszego pierwszego spotkania?",
+    "Opowiedz, jak się poznaliśmy, tak jak opowiadasz o tym znajomym.",
+    "Jakie było twoje pierwsze wrażenie na mój temat i jak bardzo było trafne?",
+    "Co pierwsze zwróciło twoją uwagę we mnie, zanim jeszcze naprawdę porozmawialiśmy?",
+    "Co pamiętasz z naszej pierwszej randki: gdzie byliśmy, co jedliśmy, o czym rozmawialiśmy?",
+    "Co by się zmieniło, gdybyśmy mogli powtórzyć pierwszą randkę, a co zostałoby tak samo?",
+    "Z czego pierwszy raz śmialiśmy się razem?",
+    "Jaki mały szczegół z początków utkwił ci w pamięci?",
+    "Jaka piosenka, miejsce albo zapach od razu przenosi cię do czasów, gdy wszystko między nami było nowe?",
+    "Co usłyszeli o mnie twoi znajomi albo rodzina na samym początku?",
+    "Co budziło w tobie najwięcej nerwów na początku naszego związku?",
+    "Jaka pierwsza wiadomość albo telefon ode mnie sprawiły, że na twojej twarzy pojawił się uśmiech?",
+    "Kiedy przy mnie po raz pierwszy zrobiło ci się całkiem swobodnie, bez udawania?",
+    "Gdzie byliśmy, gdy pierwszy raz przyszło ci do głowy: naprawdę lubię tę osobę?",
+    "Co chciało ci się powiedzieć na początku, ale zostało w głowie?",
+    "Kiedy po raz pierwszy przyszło ci do głowy, że to może być coś prawdziwego?",
+    "Który moment pokazał ci, że się we mnie zakochujesz?",
+    "Pamiętasz, jak któreś z nas pierwszy raz powiedziało „kocham cię”? Jakie to było uczucie?",
+    "Czy „kocham cię” było w tobie, zanim padło na głos? Kiedy pojawiło się po raz pierwszy?",
+    "Który moment z początków chcesz przeżyć jeszcze raz?",
   ],
 };
 
@@ -270,6 +292,28 @@ const moments: Six = {
     "Wann waren wir völlig im Einklang, ohne ein Wort zu sagen?",
     "An welchem Tag hast du dich mir am nächsten gefühlt? Was ist da passiert?",
   ],
+  pl: [
+    "Jaka jest twoja ulubiona wspólna podróż i dlaczego tak się wyróżnia?",
+    "Jaki wspólny posiłek był najlepszy? Gdzie to było i kto go zrobił?",
+    "Jaki był nasz najśmieszniejszy wspólny dzień? Co się wtedy działo?",
+    "Które wspólne zdjęcie lubisz najbardziej i jaka jest jego historia?",
+    "Jaki był nasz najgłupszy wspólny wygłup?",
+    "Jaki jest nasz prywatny żart i skąd się wziął?",
+    "Jakie miejsce jest już „nasze” i co sprawia, że takie jest?",
+    "Który zwykły dzień ze mną chcesz przeżyć jeszcze raz?",
+    "Jaki spontaniczny plan wyszedł nam lepiej niż ten zaplanowany?",
+    "Opowiedz o chwili, gdy w podróży albo na wyjściu coś poszło nie tak, a potem stało się to naszą ulubioną historią.",
+    "Jaka była najlepsza niespodzianka, którą jedno z nas sprawiło drugiemu, odkąd jesteśmy razem?",
+    "Który koncert, film, spektakl czy wydarzenie ze mną pamiętasz najlepiej?",
+    "Opisz nasz idealny wieczór, który prawie nic nie kosztował.",
+    "Jaki mój żart albo wygłup rozśmieszył cię tak, że nie dało się przestać?",
+    "Jaka sytuacja pokazała ci, że się o ciebie troszczę?",
+    "Jaką cichą chwilę razem chcesz schować w słoiku na zawsze?",
+    "Jakie najsłodsze słowa lub gest ode mnie wciąż do ciebie wracają?",
+    "Którą naszą chwilę chcesz obejrzeć jeszcze raz jak film?",
+    "Kiedy byliśmy zgrani bez jednego słowa?",
+    "Który dzień był dla ciebie momentem największej bliskości ze mną? Co się wtedy działo?",
+  ],
 };
 
 const growth: Six = {
@@ -404,6 +448,28 @@ const growth: Six = {
     "Wofür aus unserer gemeinsamen Zeit möchtest du mir danken?",
     "Was an uns würdest du gegen nichts auf der Welt eintauschen?",
     "Wenn du uns beiden ganz am Anfang eine Sache sagen könntest, was wäre es?",
+  ],
+  pl: [
+    "Co robimy teraz, czego na początku nigdy nie robiliśmy?",
+    "Jaki mój mały nawyk z czasem zaczął ci się podobać?",
+    "W czym jesteśmy lepsi jako para niż na początku?",
+    "Co zaskoczyło cię we mnie, odkąd jesteśmy razem?",
+    "Co się od mnie do ciebie przykleiło i dobrze, że tak się stało?",
+    "Jaka tradycja, duża czy mała, po cichu stała się nasza?",
+    "Co w nas sprawia, że czujesz prawdziwą dumę?",
+    "Co najbardziej pomogło w trudnym czasie, który przeżywaliśmy razem?",
+    "Jaka trudność, którą razem pokonaliśmy, wzmocniła nas?",
+    "Opowiedz o momencie, który napełnił cię dumą ze mnie, nawet jeśli nie padło o tym ani słowo.",
+    "Z perspektywy czasu: która różnica zdań nauczyła nas o sobie najwięcej?",
+    "Kiedy dotarło do ciebie, że naprawdę możesz na mnie liczyć?",
+    "Co w nas kiedyś budziło twoje wątpliwości, a dziś jest solidne jak skała?",
+    "Jak zmieniliśmy się nawzajem na lepsze, odkąd jesteśmy razem?",
+    "Jakie moje wsparcie zapamiętasz na zawsze?",
+    "Jaka jest największa lekcja o miłości, jaką dała ci nasza historia?",
+    "Co z tego, co razem zbudowaliśmy, czego się nauczyliśmy albo przetrwaliśmy, napawa cię największą dumą?",
+    "Za co chcesz mi podziękować? Może być cokolwiek od początku naszego związku.",
+    "Co jest w nas takiego, czego nie oddasz za nic na świecie?",
+    "Co chcesz powiedzieć nam z początków naszego związku? Jedno zdanie.",
   ],
 };
 
@@ -540,6 +606,28 @@ const ahead: Six = {
     "Wenn wir uns einen Brief schreiben würden, den wir in zehn Jahren öffnen: Was wäre dein erster Satz?",
     "Sprich einen kurzen Brief an uns in 10 Jahren laut aus: Was möchtest du uns sagen?",
   ],
+  pl: [
+    "Co małego chcesz, żebyśmy zrobili razem w przyszłym miesiącu?",
+    "Co chcesz, żebyśmy robili częściej, nawet jeśli to drobiazg?",
+    "Dokąd chcesz, żebyśmy pojechali następnym razem i co byśmy tam robili?",
+    "W jakim miejscu, w którym jeszcze nas nie było, możesz nas sobie wyobrazić?",
+    "Jaką nową tradycję chcesz zacząć we dwoje?",
+    "Jakiej umiejętności albo hobby chcesz uczyć się razem ze mną?",
+    "Opisz nasz idealny weekend za rok.",
+    "Jakie marzenie na przyszły rok chcesz razem realizować?",
+    "Które wspomnienie chcesz razem odtworzyć i jak?",
+    "Na jaką przygodę chcesz w tym roku powiedzieć „tak”?",
+    "Wymień trzy rzeczy z naszej listy marzeń, które warto zacząć odhaczać.",
+    "Jakie wyzwanie, duże lub małe, chcesz podjąć razem?",
+    "Co w nas ma się nigdy nie zmienić, choćby wszystko inne się zmieniło?",
+    "Jak wyglądałby idealny dzień dla nas dwojga za pięć lat?",
+    "Z czego, jak masz nadzieję, wciąż będziemy się śmiać za dziesięć lat?",
+    "Na co w naszej wspólnej przyszłości cieszysz się najbardziej?",
+    "Co chcesz, żebyśmy za wiele lat wiedzieli o tym, co czujemy teraz?",
+    "Co chcesz uczcić, gdy następnym razem będziemy obchodzić rocznicę albo wyjątkowy dzień?",
+    "Gdybyśmy napisali do siebie list do otwarcia za dziesięć lat, jakie byłoby jego pierwsze zdanie?",
+    "Powiedz na głos krótki list do nas za dziesięć lat. Jak się zaczyna?",
+  ],
 };
 
 const PACKS: [string, Six][] = [
@@ -552,6 +640,6 @@ const PACKS: [string, Six][] = [
 export const ITEMS: Item[] = PACKS.flatMap(([p, s]) =>
   s.en.map((_, i) => ({
     p,
-    t: { en: [s.en[i]], es: [s.es[i]], pt: [s.pt[i]], tr: [s.tr[i]], fr: [s.fr[i]], de: [s.de[i]] },
+    t: { en: [s.en[i]], es: [s.es[i]], pt: [s.pt[i]], tr: [s.tr[i]], fr: [s.fr[i]], de: [s.de[i]], pl: [s.en[i]] },
   })),
 );

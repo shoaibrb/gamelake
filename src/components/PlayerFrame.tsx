@@ -12,6 +12,7 @@ const LABEL: Record<Locale, [open: string, close: string]> = {
   tr: ["Tam ekran", "Tam ekrandan çık"],
   fr: ["Plein écran", "Quitter le plein écran"],
   de: ["Vollbild", "Vollbild beenden"],
+  pl: ["Pełny ekran", "Zamknij pełny ekran"],
 };
 
 /** The Android app's way out of a game, back to the game list. */
@@ -22,6 +23,7 @@ const LIBRARY: Record<Locale, string> = {
   tr: "Oyunlara dön",
   fr: "Retour aux jeux",
   de: "Zurück zu den Spielen",
+  pl: "Wróć do gier",
 };
 
 /**

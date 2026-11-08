@@ -574,4 +574,93 @@ export const heartsStrings: Record<Locale, HeartsStrings> = {
       moon: "Du willst den Mond schießen: gewinn jeden Stich mit deinen stärksten Karten!",
     },
   },
+  pl: {
+    help: "Podaj 3 karty, potem dokładaj do koloru. Każda kier to 1 punkt, dama pik to 13. Weź wszystkie 26, żeby zdobyć księżyc. Gra trwa do 100 punktów, wygrywa najmniejszy wynik.",
+    names: ["Ty", "Hops", "Pip", "Shelly"],
+    passPick: (d) =>
+      d === "across"
+        ? "Wybierz 3 karty do podania naprzeciw."
+        : d === "left"
+          ? "Wybierz 3 karty do podania w lewo."
+          : "Wybierz 3 karty do podania w prawo.",
+    passBtn: "Podaj",
+    dir: { left: "W lewo", right: "W prawo", across: "Naprzeciw", hold: "Zatrzymaj" },
+    hold: "W tym rozdaniu bez podawania. Zaczyna 2♣!",
+    got: (n) => `Od ${n} dostajesz te 3 karty.`,
+    waitPass: "Czekamy, aż inni podadzą karty…",
+    lead2c: "Masz 2♣: zagraj ją na start!",
+    yourTurn: "Twój ruch: dotknij karty, żeby ją zagrać.",
+    thinking: (n) => `${n} myśli…`,
+    follow: "Dokładaj do koloru: zagraj kartę w kolorze, w który wyszedł pierwszy gracz.",
+    notBroken: "Kiery jeszcze nie padły: wyjdź w innym kolorze.",
+    firstClean: "W pierwszej lewie nie wolno dawać punktów: zagraj coś innego.",
+    broken: "Kiery padły!",
+    tookQueen: (n) => `${n} bierze damę pik: 13 punktów!`,
+    youQueen: "Ała! Bierzesz damę pik.",
+    youTook: (p) => `Punkty dla ciebie: ${p}.`,
+    moonYou: "Zdobywasz księżyc! Wszyscy inni dostają po 26.",
+    moonOther: (n) => `${n} zdobywa księżyc! Wszyscy inni dostają po 26.`,
+    handOver: (n) => `Rozdanie ${n} zakończone`,
+    thisHand: "To rozdanie",
+    total: "Razem",
+    nextHand: "Następne rozdanie",
+    results: "Wyniki końcowe",
+    points: "Punkty",
+    par: "Par",
+    dailyIntro: (p) => `Dzisiejsze rozdanie: weź najwyżej ${p} pkt, żeby pobić par.`,
+    dailyWin: (pts, par) => `${pts} pkt, par ${par}: udało się!`,
+    dailyLose: (pts, par) => `${pts} pkt, par ${par}. Prawie!`,
+    dailyAgain: "Zagraj pełną grę",
+    wins: (n) => `Wygrywa: ${n}!`,
+    fast: "Szybka",
+    moons: "Księżyce",
+    hands: "Rozdania",
+    score: "Wynik",
+    resume: "Witaj ponownie! Twoja gra wygląda tak samo jak przed wyjściem.",
+    hopTakes: (n) => `${n} opuszcza grę, więc Hops przejmuje karty.`,
+    ready: "Czekamy na pozostałych…",
+    newHand: (n, d) =>
+      d === "hold"
+        ? `Rozdanie ${n}: bez podawania!`
+        : `Rozdanie ${n}: podajesz ${d === "across" ? "naprzeciw" : d === "left" ? "w lewo" : "w prawo"}.`,
+    teachPass: {
+      queen:
+        "Podaj damę pik: to 13 punktów, a masz za mało małych pików, żeby ją ukryć.",
+      bigSpade:
+        "Podaj wysokiego pika: as albo król pik może w końcu złapać damę.",
+      void: "Podaj krótki kolor: gdy go nie masz, możesz zrzucić złe karty, kiedy ktoś w niego wyjdzie.",
+      bigHeart:
+        "Podaj wysokie kiery: biorą lewy, a lewy z kierami kosztują punkty.",
+      high: "Podaj wysokie karty: biorą lewy, a w lewach mogą być punkty.",
+      moon: "Wow, co za rozdanie! Zatrzymaj kiery i podaj najmniejsze karty: możesz zdobyć księżyc.",
+    },
+    teachPlay: {
+      twoClubs: "Kto ma dwójkę trefl, zawsze zaczyna rozdanie.",
+      only: "Tylko tę kartę możesz zagrać.",
+      duck: "Zagraj najwyższą kartę, która wciąż jest niższa od zwycięskiej: przegrywasz lewę, ale pozbywasz się dużej karty.",
+      firstTrick:
+        "W pierwszej lewie nikt nie może rzucać punktów, więc to bezpieczny moment na pozbycie się wysokiej karty.",
+      lastClean:
+        "Grasz ostatni, a w tej lewie nie ma punktów: weź ją swoją najwyższą kartą, za darmo.",
+      mustWin:
+        "Wszystkie twoje karty są wyższe, więc zagraj najniższą: ktoś po tobie może ją jeszcze przebić.",
+      dumpQueen:
+        "Nie masz koloru: zrzuć damę pik i oddaj komuś 13 punktów!",
+      dumpBigSpade:
+        "Nie masz koloru: zrzuć wysokiego pika, żeby nie złapał damy później.",
+      dumpHeart:
+        "Nie masz koloru: zrzuć wysokiego kiera, póki możesz.",
+      dumpHigh:
+        "Nie masz koloru: zrzuć najgroźniejszą wysoką kartę.",
+      leadLow:
+        "Wyjdź niską kartą: tę lewę najpewniej będzie musiał wziąć ktoś inny.",
+      leadSpades:
+        "Wyjdź małym pikiem: to pomaga wypchnąć damę pik, póki nic ci nie grozi.",
+      leadVoid:
+        "Wyjdź ostatnią kartą tego koloru: gdy ktoś w niego wyjdzie, zrzucisz złą kartę.",
+      stopMoon:
+        "Ktoś zbiera wszystkie punkty! Weź teraz punkt, żeby zatrzymać jego księżyc.",
+      moon: "Idziesz po księżyc: bierz każdą lewę swoimi najmocniejszymi kartami!",
+    },
+  },
 };

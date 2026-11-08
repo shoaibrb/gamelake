@@ -125,4 +125,23 @@ export const c4Strings: Record<Locale, C4Strings> = {
         `Knifflig! Jede Spalte lässt mich obendrauf gewinnen. Spalte ${c} hält am längsten; such nächstes Spiel früher nach sicheren Zügen.`,
     },
   },
+  pl: {
+    teach: {
+      win: (c) => `Wrzuć do kolumny ${c} i wygraj: krążek ląduje obok twoich trzech i robi cztery w rzędzie.`,
+      block: (c) => `Zablokuj kolumnę ${c}! Mam trzy w linii, a to wolne pole to mój czwarty. Zapełnij je, zanim ja to zrobię.`,
+      blockOne: (c) =>
+        `Oj, mam dwa wygrywające pola, a ty zapełnisz tylko jedno. Zablokuj kolumnę ${c} i miej nadzieję, że drugiego nie zauważę!`,
+      double: (c) =>
+        `Wrzuć do kolumny ${c}, a powstaną naraz dwa wygrywające pola (przerywane kółka). Zablokuję tylko jedno, więc drugim wygrasz!`,
+      notUnder: (c, a) =>
+        `Nie wrzucaj do kolumny ${a}! Przerywane pole nad nią dałoby mi wygraną, a po twoim krążku mój wpadnie dokładnie tam. Zagraj lepiej w kolumnę ${c}.`,
+      build: (c) =>
+        `Kolumna ${c} da ci trzy z luką: przerywane pole zrobiłoby czwórkę. Nie można tam jeszcze zagrać, więc nie mogę go po prostu zapełnić. Zachowaj je na później!`,
+      centre: (c) =>
+        `Weź kolumnę ${c}, środkową. Środkowy krążek może wejść w więcej czwórek niż każdy inny: poziomo, pionowo i na obu skosach.`,
+      solid: (c) => `Nic pilnego. Kolumna ${c} trzyma twoje krążki razem i nie daje mi szansy na wygraną.`,
+      tough: (c) =>
+        `Ciężko! W każdej kolumnie mogę wygrać zaraz nad twoim krążkiem. Kolumna ${c} wytrzyma najdłużej, więc w następnej grze wcześniej szukaj bezpieczniejszych ruchów.`,
+    },
+  },
 };

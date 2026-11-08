@@ -353,4 +353,52 @@ export const whackStrings: Record<Locale, WhackStrings> = {
       ok: ["Gut gehauen!", "Schöne Runde!", "Das haben die Maulwürfe gespürt!"],
     },
   },
+  pl: {
+    help: "Klikaj krety (albo naciskaj Q W E / A S D / Z X C), zanim się schowają. Złote krety dają 5× więcej, a śpiącego żółwia nie ruszaj! P to pauza.",
+    helpTouch: "Stukaj w krety. Złote dają 5×. Pozwól żółwiowi spać!",
+    time: "Czas",
+    combo: "Combo",
+    start: "Kliknij lub naciśnij klawisz, aby zacząć",
+    startTouch: "Stuknij, aby zacząć",
+    paused: "Pauza. Stuknij, aby wrócić",
+    pause: "Pauza",
+    resume: "Dalej",
+    overTitle: "Koniec czasu!",
+    overBody: "Ale szybkie te krety! Jeszcze jedna runda?",
+    hits: "Krety",
+    bestCombo: "Najlepsze combo",
+    race: {
+      intro: "Te same krety dla was obojga. Wygrywa, kto zdobędzie więcej punktów w 60 sekund!",
+      help: "Oboje gracie tę samą rundę na poziomie Średnim: te same krety wyskakują z tych samych dziur w tych samych momentach. Wygrywa ten, kto po 60 sekundach ma więcej punktów.",
+    },
+    teach: {
+      hello:
+        "Wskażę następnego kreta, zanim wyskoczy. Rundy z trenerem to trening: bez rekordu.",
+      practice:
+        "Rundy z trenerem to trening, więc ten wynik nie zapisze się jako rekord.",
+      on: {
+        next: "Ta dziura będzie następna! Przygotuj młotek, zanim kret wyskoczy.",
+        gold: "Złoty kret! Uderz go najpierw: jest wart 5 razy więcej i szybko się chowa.",
+        turtle:
+          "Zostaw żółwia w spokoju! On tylko drzemie, a uderzenie go kosztuje punkty.",
+        two: "Dwa krety na wierzchu! Uderz ten, który wyszedł pierwszy: schowa się pierwszy.",
+        streak:
+          "Pięć pod rząd: podwójne punkty! Nie daj uciec żadnemu kretowi, bo combo zacznie się od nowa.",
+      },
+    },
+    hop: {
+      start: ["Młotki w gotowości!", "Nadchodzą krety!", "Czas na łup!"],
+      combo: (m) => `Combo ×${m}!`,
+      gold: ["Złoty kret! Błyszczy!", "Ding-ding!", "Złote trafienie!"],
+      turtle: [
+        "Ups! Tylko nie żółw!",
+        "Ciii, on spał!",
+        "Biedny żółw!",
+      ],
+      lost: "Jeden uciekł! Combo od nowa.",
+      hurry: "Zostało 10 sekund!",
+      great: ["Co za runda!", "Mistrz kretów!", "Mega łupnięcie!"],
+      ok: ["Ładnie bijesz!", "Dobra runda!", "Krety to poczuły!"],
+    },
+  },
 };

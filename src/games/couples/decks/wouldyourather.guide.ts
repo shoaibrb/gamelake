@@ -140,4 +140,27 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Wie viele Fragen gibt es?", "80 Dilemmas in vier Paketen: Albern und lustig, Liebe und Dates, Leben zu zweit und Mutig und wild. Eine Runde nutzt 10 oder 16 davon."],
     ],
   },
+  pl: {
+    intro:
+      "Zagraj w Wolałbyś? Dla par online za darmo: wybierz opcję, która bardziej ci pasuje, a potem zgadnij, co wybrała druga osoba. To lekki i zabawny sposób, żeby lepiej poznać swój sposób myślenia. Graj na jednym telefonie albo razem online przez link. Gra jest darmowa, bez pobierania i bez konta, działa na telefonie i komputerze. 80 dylematów w czterech paczkach: Śmieszne i zabawne, Miłość i randki, Wspólne życie oraz Odważne i szalone.",
+    howTo: [
+      "Wybierz paczkę (albo Mix) i liczbę rund, potem naciśnij Start. Na jednym telefonie gracie na zmianę, online każde z was używa własnego telefonu.",
+      "W każdej rundzie przeczytaj pytanie i kliknij opcję, którą wolisz. Twój wybór zostaje tajemnicą aż do odkrycia odpowiedzi.",
+      "Potem zgadnij, którą opcję wybrała druga osoba. Za każdą trafną odpowiedź dostajesz punkt.",
+      "Na końcu rundy zobaczycie oba wybory. Takie same wybory to słodka chwila, a różne to historia, której jeszcze nie znacie.",
+      "Na koniec zobaczysz, jak bardzo jesteście zgrani. Nowy zestaw możesz zacząć, kiedy tylko chcesz.",
+    ],
+    tips: [
+      "Nie ma złych odpowiedzi. Inny wybór to nie pudło, tylko coś nowego, czego jeszcze o sobie nie wiecie.",
+      "Pytaj, dlaczego. Najzabawniejsza i najmilsza jest rozmowa po każdym odkryciu odpowiedzi.",
+      "Na rozgrzewkę zacznij od paczki Śmieszne i zabawne, a na przytulny wieczór wybierz Miłość i randki.",
+      "Związek na odległość? Stwórz stół online i wyślij drugiej osobie link.",
+    ],
+    faq: [
+      ["Jak grać w Wolałbyś? we dwoje?", "W każdej rundzie widzicie dwie opcje. Oboje po cichu wybieracie tę, którą wolicie, a potem zgadujecie wybór drugiej osoby. Po odkryciu odpowiedzi zobaczycie zgodności, niespodzianki i to, kto trafił."],
+      ["Czy możemy zagrać w Wolałbyś? online jako para?", "Tak. Wybierz „Graj online”, potem „Zagraj ze znajomym” i wyślij drugiej osobie link. Każde z was gra na własnym telefonie, a obie odpowiedzi odkrywają się jednocześnie."],
+      ["Czy gra jest darmowa?", "Tak. Jest darmowa, bez pobierania i bez konta, a działa w przeglądarce na telefonie i komputerze."],
+      ["Ile jest pytań?", "To 80 dylematów w czterech paczkach: Śmieszne i zabawne, Miłość i randki, Wspólne życie oraz Odważne i szalone. W jednej grze jest ich 10 lub 16."],
+    ],
+  },
 };

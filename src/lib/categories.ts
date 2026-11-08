@@ -11,23 +11,23 @@ export const LISTED_CATEGORIES: Category[] = [...CATEGORIES, "couples"];
 
 /** URL segment of each category page, per language (the term people search for). */
 export const categorySlug: Record<Category, Record<Locale, string>> = {
-  board: { en: "board-games", es: "juegos-de-mesa", pt: "jogos-de-tabuleiro", tr: "masa-oyunlari", fr: "jeux-de-societe", de: "brettspiele" },
-  cards: { en: "card-games", es: "juegos-de-cartas", pt: "jogos-de-cartas", tr: "kart-oyunlari", fr: "jeux-de-cartes", de: "kartenspiele" },
-  puzzle: { en: "puzzle-games", es: "juegos-de-logica", pt: "jogos-de-quebra-cabeca", tr: "zeka-oyunlari", fr: "jeux-de-reflexion", de: "denkspiele" },
-  word: { en: "word-games", es: "juegos-de-palabras", pt: "jogos-de-palavras", tr: "kelime-oyunlari", fr: "jeux-de-mots", de: "wortspiele" },
-  arcade: { en: "arcade-games", es: "juegos-arcade", pt: "jogos-de-arcade", tr: "arcade-oyunlari", fr: "jeux-d-arcade", de: "arcade-spiele" },
+  board: { en: "board-games", es: "juegos-de-mesa", pt: "jogos-de-tabuleiro", tr: "masa-oyunlari", fr: "jeux-de-societe", de: "brettspiele", pl: "gry-planszowe" },
+  cards: { en: "card-games", es: "juegos-de-cartas", pt: "jogos-de-cartas", tr: "kart-oyunlari", fr: "jeux-de-cartes", de: "kartenspiele", pl: "gry-karciane" },
+  puzzle: { en: "puzzle-games", es: "juegos-de-logica", pt: "jogos-de-quebra-cabeca", tr: "zeka-oyunlari", fr: "jeux-de-reflexion", de: "denkspiele", pl: "gry-logiczne" },
+  word: { en: "word-games", es: "juegos-de-palabras", pt: "jogos-de-palavras", tr: "kelime-oyunlari", fr: "jeux-de-mots", de: "wortspiele", pl: "gry-slowne" },
+  arcade: { en: "arcade-games", es: "juegos-arcade", pt: "jogos-de-arcade", tr: "arcade-oyunlari", fr: "jeux-d-arcade", de: "arcade-spiele", pl: "gry-zrecznosciowe" },
   // not a category page: its link is the couples hub (src/lib/couples.ts couplesSegment)
-  couples: { en: "couples-games", es: "juegos-para-parejas", pt: "jogos-para-casais", tr: "ciftler-icin-oyunlar", fr: "jeux-pour-couples", de: "spiele-fuer-paare" },
+  couples: { en: "couples-games", es: "juegos-para-parejas", pt: "jogos-para-casais", tr: "ciftler-icin-oyunlar", fr: "jeux-pour-couples", de: "spiele-fuer-paare", pl: "gry-dla-par" },
 };
 
 /** The category as people say it: "board games", "juegos de mesa", "Brettspiele". */
 export const categoryPhrase: Record<Category, Record<Locale, string>> = {
-  board: { en: "board games", es: "juegos de mesa", pt: "jogos de tabuleiro", tr: "masa oyunları", fr: "jeux de société", de: "Brettspiele" },
-  cards: { en: "card games", es: "juegos de cartas", pt: "jogos de cartas", tr: "kart oyunları", fr: "jeux de cartes", de: "Kartenspiele" },
-  puzzle: { en: "puzzle games", es: "juegos de lógica", pt: "jogos de quebra-cabeça", tr: "zeka oyunları", fr: "jeux de réflexion", de: "Denkspiele" },
-  word: { en: "word games", es: "juegos de palabras", pt: "jogos de palavras", tr: "kelime oyunları", fr: "jeux de mots", de: "Wortspiele" },
-  arcade: { en: "arcade games", es: "juegos arcade", pt: "jogos de arcade", tr: "arcade oyunları", fr: "jeux d'arcade", de: "Arcade-Spiele" },
-  couples: { en: "couples games", es: "juegos para parejas", pt: "jogos para casais", tr: "çiftler için oyunlar", fr: "jeux pour couples", de: "Spiele für Paare" },
+  board: { en: "board games", es: "juegos de mesa", pt: "jogos de tabuleiro", tr: "masa oyunları", fr: "jeux de société", de: "Brettspiele", pl: "gry planszowe" },
+  cards: { en: "card games", es: "juegos de cartas", pt: "jogos de cartas", tr: "kart oyunları", fr: "jeux de cartes", de: "Kartenspiele", pl: "gry karciane" },
+  puzzle: { en: "puzzle games", es: "juegos de lógica", pt: "jogos de quebra-cabeça", tr: "zeka oyunları", fr: "jeux de réflexion", de: "Denkspiele", pl: "gry logiczne" },
+  word: { en: "word games", es: "juegos de palabras", pt: "jogos de palavras", tr: "kelime oyunları", fr: "jeux de mots", de: "Wortspiele", pl: "gry słowne" },
+  arcade: { en: "arcade games", es: "juegos arcade", pt: "jogos de arcade", tr: "arcade oyunları", fr: "jeux d'arcade", de: "Arcade-Spiele", pl: "gry zręcznościowe" },
+  couples: { en: "couples games", es: "juegos para parejas", pt: "jogos para casais", tr: "çiftler için oyunlar", fr: "jeux pour couples", de: "Spiele für Paare", pl: "gry dla par" },
 };
 
 export const categoryPath = (locale: Locale, cat: Category) => localePath(locale, `${categorySlug[cat][locale]}/`);
@@ -182,9 +182,29 @@ export const categoryWords: Record<Locale, Words> = {
     },
     count: (n) => `${n} Spiele`,
   },
+  pl: {
+    h1: (p) => `${titleCase(p)} online za darmo`,
+    title: (p) => `${titleCase(p)} online za darmo, bez pobierania`,
+    description: (n, p, top) => `Graj w ${p} za darmo na GameLake. Gier: ${n}, m.in. ${top}. Bez pobierania i rejestracji, na telefonie i komputerze.`,
+    intro: (n, p, list) => `Na GameLake zagrasz w ${p} za darmo od ręki (gier: ${n}): ${list}. Działają w przeglądarce na telefonie, tablecie i komputerze, bez pobierania i rejestracji.`,
+    online: (list) => ` Ze znajomym online: ${list}.`,
+    daily: (list) => ` Codziennie nowa łamigłówka dnia: ${list}.`,
+    breadcrumb: "Ścieżka nawigacji",
+    allGames: "Wszystkie gry",
+    guidesH2: "Poradniki",
+    moreH2: "Więcej kategorii",
+    faqH2: "Najczęstsze pytania",
+    faq: {
+      which: (p) => [`Jakie darmowe ${p} są na GameLake?`, (list) => `${list}. Co tydzień dodajemy nowe gry.`],
+      phone: (p) => [`Czy mogę grać w ${p} na telefonie?`, "Tak. Każda gra na GameLake jest dostosowana do ekranów dotykowych, a działa też z myszką i klawiaturą. Grasz w przeglądarce, więc nie musisz niczego instalować."],
+      friends: (p) => [`Czy mogę grać w ${p} online ze znajomymi?`, (list) => `Tak: ${list} mają tryb online. Wybierz Online, wyślij link albo 6-literowy kod, a znajomy od razu dołączy.`],
+      account: ["Czy potrzebuję konta?", "Nie. W każdą grę zagrasz jako gość; konto tylko chroni twoje wyniki i postępy na różnych urządzeniach."],
+    },
+    count: (n) => `Gry: ${n}`,
+  },
 };
 
-const MORE: Record<Locale, string> = { en: "more", es: "más", pt: "mais", tr: "daha fazlası", fr: "d'autres", de: "weitere" };
+const MORE: Record<Locale, string> = { en: "more", es: "más", pt: "mais", tr: "daha fazlası", fr: "d'autres", de: "weitere", pl: "wiecej" };
 
 /** Everything a category page says, worked out from the games it holds (so it never goes stale). */
 export function categoryCopy(locale: Locale, cat: Category) {
@@ -229,39 +249,39 @@ export type Genre = { id: string; category: Category; name: L; games: string[] }
  */
 export const GENRES: Genre[] = [
   { id: "strategy", category: "board", games: ["chess", "checkers", "reversi", "morris", "connect4", "tictactoe", "dotsandboxes", "battleship", "mancala"],
-    name: { en: "Strategy classics", es: "Clásicos de estrategia", pt: "Clássicos de estratégia", tr: "Klasik strateji oyunları", fr: "Classiques de stratégie", de: "Strategie-Klassiker" } },
+    name: { en: "Strategy classics", es: "Clásicos de estrategia", pt: "Clássicos de estratégia", tr: "Klasik strateji oyunları", fr: "Classiques de stratégie", de: "Strategie-Klassiker", pl: "Klasyki strategiczne" } },
   { id: "race", category: "board", games: ["ludo", "backgammon", "chinesecheckers"],
-    name: { en: "Race games", es: "Juegos de recorrido", pt: "Jogos de percurso", tr: "Yarış oyunları", fr: "Jeux de parcours", de: "Laufspiele" } },
+    name: { en: "Race games", es: "Juegos de recorrido", pt: "Jogos de percurso", tr: "Yarış oyunları", fr: "Jeux de parcours", de: "Laufspiele", pl: "Gry wyścigowe" } },
   { id: "dice", category: "board", games: ["shutthebox", "farkle", "yatzy"],
-    name: { en: "Dice games", es: "Juegos de dados", pt: "Jogos de dados", tr: "Zar oyunları", fr: "Jeux de dés", de: "Würfelspiele" } },
+    name: { en: "Dice games", es: "Juegos de dados", pt: "Jogos de dados", tr: "Zar oyunları", fr: "Jeux de dés", de: "Würfelspiele", pl: "Gry w kości" } },
   { id: "tiles", category: "board", games: ["dominoes", "okey"],
-    name: { en: "Tile games", es: "Juegos de fichas", pt: "Jogos de peças", tr: "Taş oyunları", fr: "Jeux de tuiles", de: "Steinspiele" } },
+    name: { en: "Tile games", es: "Juegos de fichas", pt: "Jogos de peças", tr: "Taş oyunları", fr: "Jeux de tuiles", de: "Steinspiele", pl: "Gry z kafelkami" } },
   { id: "solitaire", category: "cards", games: ["solitaire", "spider", "freecell", "pyramid", "golf", "tripeaks"],
-    name: { en: "Solitaire", es: "Solitarios", pt: "Paciências", tr: "Solitaire oyunları", fr: "Réussites", de: "Patiencen" } },
+    name: { en: "Solitaire", es: "Solitarios", pt: "Paciências", tr: "Solitaire oyunları", fr: "Réussites", de: "Patiencen", pl: "Pasjans" } },
   { id: "tricks", category: "cards", games: ["hearts", "spades", "belote", "batak", "pinochle"],
-    name: { en: "Trick-taking games", es: "Juegos de bazas", pt: "Jogos de vazas", tr: "El almalı oyunlar", fr: "Jeux de levées", de: "Stichspiele" } },
+    name: { en: "Trick-taking games", es: "Juegos de bazas", pt: "Jogos de vazas", tr: "El almalı oyunlar", fr: "Jeux de levées", de: "Stichspiele", pl: "Gry w lewy" } },
   { id: "cardclassics", category: "cards", games: ["cribbage", "truco"],
-    name: { en: "More card classics", es: "Más clásicos de cartas", pt: "Mais clássicos de cartas", tr: "Diğer klasik kart oyunları", fr: "Autres classiques de cartes", de: "Weitere Kartenklassiker" } },
+    name: { en: "More card classics", es: "Más clásicos de cartas", pt: "Mais clássicos de cartas", tr: "Diğer klasik kart oyunları", fr: "Autres classiques de cartes", de: "Weitere Kartenklassiker", pl: "Więcej klasyków karcianych" } },
   { id: "together", category: "couples", games: ["thisorthat", ...coupleIds],
-    name: { en: "Questions for two", es: "Preguntas para dos", pt: "Perguntas para dois", tr: "İki kişilik sorular", fr: "Questions à deux", de: "Fragen für zwei" } },
+    name: { en: "Questions for two", es: "Preguntas para dos", pt: "Perguntas para dois", tr: "İki kişilik sorular", fr: "Questions à deux", de: "Fragen für zwei", pl: "Pytania dla dwojga" } },
   { id: "logic", category: "puzzle", games: ["sudoku", "nonograms", "minesweeper", "rivercrossing"],
-    name: { en: "Logic puzzles", es: "Puzles de lógica", pt: "Quebra-cabeças de lógica", tr: "Mantık bulmacaları", fr: "Casse-tête logiques", de: "Logikrätsel" } },
+    name: { en: "Logic puzzles", es: "Puzles de lógica", pt: "Quebra-cabeças de lógica", tr: "Mantık bulmacaları", fr: "Casse-tête logiques", de: "Logikrätsel", pl: "Łamigłówki logiczne" } },
   { id: "match", category: "puzzle", games: ["mahjong", "memory", "watersort"],
-    name: { en: "Match and sort", es: "Emparejar y ordenar", pt: "Combinar e ordenar", tr: "Eşleştir ve sırala", fr: "Associer et trier", de: "Zuordnen und sortieren" } },
+    name: { en: "Match and sort", es: "Emparejar y ordenar", pt: "Combinar e ordenar", tr: "Eşleştir ve sırala", fr: "Associer et trier", de: "Zuordnen und sortieren", pl: "Dopasuj i sortuj" } },
   { id: "pieces", category: "puzzle", games: ["2048", "blockpuzzle", "jigsaw"],
-    name: { en: "Pieces and numbers", es: "Piezas y números", pt: "Peças e números", tr: "Parçalar ve sayılar", fr: "Pièces et nombres", de: "Teile und Zahlen" } },
+    name: { en: "Pieces and numbers", es: "Piezas y números", pt: "Peças e números", tr: "Parçalar ve sayılar", fr: "Pièces et nombres", de: "Teile und Zahlen", pl: "Układanki i liczby" } },
   { id: "grids", category: "word", games: ["crossword", "wordsearch"],
-    name: { en: "Crosswords and word search", es: "Crucigramas y sopas de letras", pt: "Palavras cruzadas e caça-palavras", tr: "Bulmaca ve kelime avı", fr: "Mots croisés et mots mêlés", de: "Kreuzworträtsel und Suchsel" } },
+    name: { en: "Crosswords and word search", es: "Crucigramas y sopas de letras", pt: "Palavras cruzadas e caça-palavras", tr: "Bulmaca ve kelime avı", fr: "Mots croisés et mots mêlés", de: "Kreuzworträtsel und Suchsel", pl: "Krzyżówki i wykreślanki" } },
   { id: "guess", category: "word", games: ["wordguess", "hangman", "groups"],
-    name: { en: "Guess the word", es: "Adivina la palabra", pt: "Adivinhe a palavra", tr: "Kelimeyi tahmin et", fr: "Devinez le mot", de: "Wörter raten" } },
+    name: { en: "Guess the word", es: "Adivina la palabra", pt: "Adivinhe a palavra", tr: "Kelimeyi tahmin et", fr: "Devinez le mot", de: "Wörter raten", pl: "Zgadnij słowo" } },
   { id: "wordplay", category: "word", games: ["scramble", "wordladder"],
-    name: { en: "Letter games", es: "Juegos de letras", pt: "Jogos de letras", tr: "Harf oyunları", fr: "Jeux de lettres", de: "Buchstabenspiele" } },
+    name: { en: "Letter games", es: "Juegos de letras", pt: "Jogos de letras", tr: "Harf oyunları", fr: "Jeux de lettres", de: "Buchstabenspiele", pl: "Gry z literami" } },
   { id: "arcadeclassics", category: "arcade", games: ["snake", "spacerocks", "brickbreaker", "bubbleshooter", "pinball"],
-    name: { en: "Arcade classics", es: "Clásicos arcade", pt: "Clássicos de arcade", tr: "Klasik arcade oyunları", fr: "Classiques d'arcade", de: "Arcade-Klassiker" } },
+    name: { en: "Arcade classics", es: "Clásicos arcade", pt: "Clássicos de arcade", tr: "Klasik arcade oyunları", fr: "Classiques d'arcade", de: "Arcade-Klassiker", pl: "Klasyki zręcznościowe" } },
   { id: "sports", category: "arcade", games: ["minigolf", "airhockey", "pingpong"],
-    name: { en: "Sports games", es: "Juegos de deportes", pt: "Jogos de esporte", tr: "Spor oyunları", fr: "Jeux de sport", de: "Sportspiele" } },
+    name: { en: "Sports games", es: "Juegos de deportes", pt: "Jogos de esporte", tr: "Spor oyunları", fr: "Jeux de sport", de: "Sportspiele", pl: "Gry sportowe" } },
   { id: "reflex", category: "arcade", games: ["whackamole", "dinorun"],
-    name: { en: "Quick reflexes", es: "Reflejos rápidos", pt: "Reflexos rápidos", tr: "Hızlı refleksler", fr: "Réflexes", de: "Reaktionsspiele" } },
+    name: { en: "Quick reflexes", es: "Reflejos rápidos", pt: "Reflexos rápidos", tr: "Hızlı refleksler", fr: "Réflexes", de: "Reaktionsspiele", pl: "Szybki refleks" } },
 ];
 
 const genreById = new Map<string, Genre>();

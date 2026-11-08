@@ -91,6 +91,19 @@ const raw: Record<Locale, KidsTheme[]> = {
     { id: "sky", name: "Am Himmel", words: [["SONNE", "☀️"], ["MOND", "🌙"], ["STERN", "⭐"], ["WOLKE", "☁️"], ["REGEN", "🌧️"], ["SCHNEE", "❄️"], ["WIND", "🌬️"], ["BLITZ", "⚡"], ["PLANET", "🪐"], ["GEWITTER", "⛈️"]] },
     { id: "go", name: "Fahrzeuge", words: [["AUTO", "🚗"], ["BUS", "🚌"], ["FAHRRAD", "🚲"], ["ZUG", "🚆"], ["FLUGZEUG", "✈️"], ["SCHIFF", "🚢"], ["LASTER", "🚚"], ["RAKETE", "🚀"], ["TAXI", "🚕"], ["BOOT", "⛵"]] },
   ],
+  pl: [
+    { id: "pets", name: "Zwierzaki", words: [["KOT", "🐱"], ["PIES", "🐶"], ["RYBKA", "🐟"], ["PTAK", "🐦"], ["KRÓLIK", "🐰"], ["MYSZ", "🐭"], ["ŻÓŁW", "🐢"], ["KUCYK", "🐴"], ["PAPUGA", "🦜"], ["CHOMIK", "🐹"]] },
+    { id: "farm", name: "Na wsi", words: [["KROWA", "🐮"], ["ŚWINIA", "🐷"], ["KURA", "🐔"], ["OWCA", "🐑"], ["KOZA", "🐐"], ["KACZKA", "🦆"], ["KOŃ", "🐴"], ["JAJKO", "🥚"], ["KUKURYDZA", "🌽"], ["TRAKTOR", "🚜"]] },
+    { id: "zoo", name: "W zoo", words: [["LEW", "🦁"], ["TYGRYS", "🐯"], ["MIŚ", "🐻"], ["MAŁPA", "🐵"], ["ZEBRA", "🦓"], ["PANDA", "🐼"], ["LIS", "🦊"], ["WILK", "🐺"], ["SOWA", "🦉"], ["WĄŻ", "🐍"]] },
+    { id: "sea", name: "W morzu", words: [["WIELORYB", "🐳"], ["KRAB", "🦀"], ["REKIN", "🦈"], ["FOKA", "🦭"], ["OŚMIORNICA", "🐙"], ["MUSZLA", "🐚"], ["ŁÓDKA", "⛵"], ["FALA", "🌊"], ["DELFIN", "🐬"], ["RYBA", "🐟"]] },
+    { id: "fruit", name: "Owoce", words: [["JABŁKO", "🍎"], ["GRUSZKA", "🍐"], ["WINOGRONO", "🍇"], ["CYTRYNA", "🍋"], ["MELON", "🍈"], ["KIWI", "🥝"], ["BANAN", "🍌"], ["WIŚNIA", "🍒"], ["BRZOSKWINIA", "🍑"], ["MANGO", "🥭"]] },
+    { id: "food", name: "Pyszne jedzenie", words: [["TORT", "🎂"], ["PIZZA", "🍕"], ["CHLEB", "🍞"], ["MLEKO", "🥛"], ["JAJKO", "🥚"], ["RYŻ", "🍚"], ["ZUPA", "🍲"], ["SER", "🧀"], ["CIASTKO", "🍪"], ["MIÓD", "🍯"]] },
+    { id: "toys", name: "Zabawki", words: [["PIŁKA", "⚽"], ["LATAWIEC", "🪁"], ["BĘBEN", "🥁"], ["MIŚ", "🧸"], ["ROBOT", "🤖"], ["POCIĄG", "🚂"], ["PUZZLE", "🧩"], ["KOSTKA", "🎲"], ["ROLKI", "🛼"], ["KLOCKI", "🧱"]] },
+    { id: "colors", name: "Kolory", words: [["CZERWIEŃ", "🔴"], ["BŁĘKIT", "🔵"], ["ZIELEŃ", "🟢"], ["ŻÓŁĆ", "🟡"], ["RÓŻ", "💗"], ["FIOLET", "🟣"], ["POMARAŃCZ", "🟠"], ["BRĄZ", "🟤"], ["CZERŃ", "⚫"], ["BIEL", "⚪"]] },
+    { id: "bugs", name: "Owady", words: [["MRÓWKA", "🐜"], ["PSZCZOŁA", "🐝"], ["ŚLIMAK", "🐌"], ["PAJĄK", "🕷️"], ["ROBAK", "🪱"], ["MUCHA", "🪰"], ["ŚWIERSZCZ", "🦗"], ["BIEDRONKA", "🐞"], ["KOMAR", "🦟"]] },
+    { id: "sky", name: "Na niebie", words: [["SŁOŃCE", "☀️"], ["KSIĘŻYC", "🌙"], ["GWIAZDA", "⭐"], ["CHMURA", "☁️"], ["KOMETA", "☄️"], ["ŚNIEG", "❄️"], ["WIATR", "🌬️"], ["TĘCZA", "🌈"], ["BURZA", "⛈️"], ["PLANETA", "🪐"]] },
+    { id: "go", name: "Pojazdy", words: [["AUTO", "🚗"], ["AUTOBUS", "🚌"], ["ROWER", "🚲"], ["POCIĄG", "🚆"], ["SAMOLOT", "✈️"], ["ŁÓDKA", "⛵"], ["CIĘŻARÓWKA", "🚚"], ["RAKIETA", "🚀"], ["TAKSÓWKA", "🚕"], ["STATEK", "🚢"]] },
+  ],
 };
 
 /** The kids' themes in the shape the generator takes. */

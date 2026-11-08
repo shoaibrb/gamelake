@@ -13,6 +13,7 @@ export const couplesSegment: Record<Locale, string> = {
   tr: "ciftler-icin-oyunlar",
   fr: "jeux-pour-couples",
   de: "spiele-fuer-paare",
+  pl: "gry-dla-par",
 };
 
 export const couplesPath = (l: Locale) => localePath(l, `${couplesSegment[l]}/`);
@@ -386,6 +387,41 @@ export const couplesWords: Record<Locale, CouplesWords> = {
       ["Welches Spiel passt zum ersten gemeinsamen Spieleabend?", "Startet mit etwas Leichtem wie Vier in einer Reihe oder Käsekästchen und wechselt zu Minigolf oder Ping Pong, wenn ihr warm geworden seid. Bei kurzen Partien könnt ihr jederzeit das Spiel wechseln."],
     ],
   },
+  pl: {
+    h1: "Darmowe gry online dla par",
+    title: "Gry dla par online za darmo, grajcie razem",
+    description:
+      "Gry dla par online za darmo: Wolałbyś?, Jak dobrze mnie znasz?, 36 pytań do zakochania i klasyki dla dwojga, także na odległość. Bez rejestracji.",
+    intro:
+      "Najlepsze gry online dla par łączą rozmowę z zabawą: pytania, takie jak **Wolałbyś?, Głębokie pytania, Prawda czy wyzwanie i Nigdy przenigdy**, zbliżają, a klasyki dla dwojga, jak **Cztery w rzędzie, Minigolf i Ping Pong**, dają okazję do przyjacielskiego pojedynku. Na GameLake wszystkie są darmowe, działają w przeglądarce na każdym telefonie i komputerze oraz mają tryb online, więc zagracie razem na jednej kanapie albo z różnych krajów.",
+    breadcrumb: "Ścieżka nawigacji",
+    nav: "Gry dla par",
+    groups: {
+      talk: { title: "Pytania dla par", text: "Wolałbyś?, Jak dobrze mnie znasz?, 36 pytań i inne. Czytajcie, odpowiadajcie, zgadujcie się nawzajem i rozmawiajcie." },
+      quick: { title: "Szybkie gry dla dwojga", text: "Pięć do dziesięciu minut, łatwe do nauki. Dobre na przerwę albo do rozmowy." },
+      evening: { title: "Gry na długi wieczór", text: "Trochę więcej myślenia. Rozsiądźcie się i zagrajcie kilka rund." },
+      active: { title: "Dynamiczne i z rywalizacją", text: "Gry zręcznościowe i w czasie rzeczywistym, gdy macie ochotę na odrobinę energii." },
+    },
+    online: "Online",
+    howTitle: "Jak grać razem online",
+    how: [
+      "Otwórz dowolną grę poniżej i wybierz Online.",
+      "Utwórz grę i wyślij drugiej osobie link albo 6-znakowy kod.",
+      "Druga osoba otwiera go na telefonie lub komputerze i od razu dołącza. Konto nie jest potrzebne.",
+    ],
+    playNow: "Graj",
+    guidesH2: "Poradniki i pomysły",
+    faqH2: "Najczęstsze pytania",
+    moreH2: "Przeglądaj według kategorii",
+    moreLead: "Każda gra ma też własną stronę kategorii.",
+    faq: [
+      ["Jakie są najlepsze gry online dla par?", "Najlepiej sprawdzają się proste gry dla dwojga: Cztery w rzędzie, Kropki i kreski, Mancala, Minigolf, Ping Pong i Tryktrak. Zasad uczysz się w minutę, więc zamiast czytać, od razu gracie."],
+      ["Czy możemy grać na odległość?", "Tak. Wybierz Online w dowolnej grze, utwórz grę i wyślij drugiej osobie link albo 6-znakowy kod. Możecie grać z różnych miast czy krajów, na telefonie lub komputerze."],
+      ["Czy oboje potrzebujemy konta?", "Nie. Oboje możecie grać jako goście. Konto tylko chroni wyniki i postępy na różnych urządzeniach."],
+      ["Czy te gry są darmowe?", "Tak. Każda gra na GameLake jest darmowa, bez pobierania i rejestracji."],
+      ["Jaka gra najlepiej sprawdzi się na pierwszą randkę?", "Zacznijcie od czegoś lekkiego, jak Cztery w rzędzie albo Kropki i kreski, a gdy się rozkręcicie, przejdźcie do Minigolfa lub Ping Ponga. Krótkie gry ułatwiają zmianę, kiedy tylko macie ochotę."],
+    ],
+  },
 };
 
 export function couplesGames(ids: string[]): Game[] {
@@ -404,6 +440,7 @@ export const moodWords: Record<Locale, { cta: string; how: string; hops: string 
   tr: { cta: "Birlikte oyna", how: "Nasıl çalışır", hops: "Kupid görünümlü kaplumbağa Hops" },
   fr: { cta: "Jouer ensemble", how: "Comment ça marche", hops: "Hops la tortue, déguisée en Cupidon" },
   de: { cta: "Zusammen spielen", how: "So funktioniert's", hops: "Schildkröte Hops im Amor-Look" },
+  pl: { cta: "Grajcie razem", how: "Jak to działa", hops: "Żółw Hops w stroju amora" },
 };
 
 /** The couples section promoted elsewhere on the site: header link, Games menu tile, home strip. */
@@ -414,6 +451,7 @@ export const couplesPromo: Record<Locale, { link: string; count: (n: number) => 
   tr: { link: "Çiftler", count: (n) => `İki kişilik ${n} oyun`, badge: "Yeni · İki kişilik", sub: "Sorular, cesaret görevleri ve iki kişilik klasikler. Aynı telefonda ya da online.", cta: (n) => `${n} oyunun hepsini gör` },
   fr: { link: "Couples", count: (n) => `${n} jeux à deux`, badge: "Nouveau · À deux", sub: "Questions, défis et classiques à deux. Sur le même téléphone ou en ligne.", cta: (n) => `Voir les ${n} jeux` },
   de: { link: "Paare", count: (n) => `${n} Spiele zu zweit`, badge: "Neu · Zu zweit", sub: "Fragen, Mutproben und Klassiker für zwei. Auf einem Handy oder online.", cta: (n) => `Alle ${n} Spiele ansehen` },
+  pl: { link: "Dla par", count: (n) => `Gry dla dwojga: ${n}`, badge: "Nowość · Dla dwojga", sub: "Pytania, wyzwania i klasyki dla dwojga. Na jednym telefonie albo online.", cta: (n) => `Zobacz wszystkie gry (${n})` },
 };
 /** The six question games shown in the home strip. */
 export const couplesShowcase = ["thisorthat", "wouldyourather", "truthordare", "deepquestions", "neverhaveiever", "mostlikely"];

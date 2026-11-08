@@ -140,4 +140,27 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Wie viele Fragen gibt es?", "80 Karten in vier Paketen: Lieblingsdinge, Alltagsgewohnheiten, Träume und Über uns. Eine Runde nutzt 8 oder 12 davon; ihr könnt ein Paket wählen oder alles mischen."],
     ],
   },
+  pl: {
+    intro:
+      "Zagraj online za darmo w Jak dobrze mnie znasz? ze swoim partnerem. Każda karta jest o tobie: wybierz odpowiedź, która pasuje do ciebie najlepiej, a potem zgadnij, którą o sobie wybrał partner. To lekki, zabawny sposób, żeby sprawdzić, co już o sobie wiecie, a co nadal jest niespodzianką. Bez pobierania i konta, działa na telefonie i komputerze: grajcie na jednym telefonie albo razem online przez link. 80 kart w czterech pakietach: Ulubione, Codzienne nawyki, Marzenia i O nas.",
+    howTo: [
+      "Wybierz pakiet (lub Mix) i 8 albo 12 rund, potem kliknij Start. Na jednym telefonie gracie na zmianę i podajecie go sobie; online każde z was gra na swoim telefonie.",
+      "Każda karta jest o tobie. Kliknij odpowiedź, która najbardziej do ciebie pasuje. Zostaje tajna aż do odsłonięcia.",
+      "Potem zgadnij, którą odpowiedź o sobie wybrał partner. Każdy trafny typ to punkt dla ciebie.",
+      "Po odsłonięciu zobaczycie obie odpowiedzi. Zgodność to miła chwila, a pudło to coś nowego do poznania.",
+      "Na końcu zobaczysz, jak dobrze się znacie, i jedną rzecz wartą rozmowy. Zagrajcie jeszcze raz, żeby dostać nowy zestaw kart.",
+    ],
+    tips: [
+      "Odpowiadaj szczerze, a nie tak, jak brzmi najlepiej. Gra jest zabawniejsza, kiedy odpowiedzi naprawdę są o tobie.",
+      "Pudło to nie porażka, tylko coś nowego. Zapytaj, dlaczego padła taka odpowiedź.",
+      "Nowe pary mogą zacząć od Ulubionych i Codziennych nawyków; Marzenia i O nas pasują na przytulny wieczór w domu.",
+      "Związek na odległość? Utwórzcie stół online i wyślij link. Obie odpowiedzi zobaczycie w tej samej chwili.",
+    ],
+    faq: [
+      ["Jak grać w Jak dobrze mnie znasz? z partnerem?", "Każda karta ma pytanie o ciebie i cztery odpowiedzi. Oboje po cichu wybieracie tę, która pasuje do was najlepiej, a potem zgadujecie, co wybrała druga osoba. Po odsłonięciu zobaczycie trafienia i niespodzianki."],
+      ["Czy możemy zagrać online jako para?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij partnerowi link. Każde z was gra na swoim telefonie, a odpowiedzi odsłaniają się jednocześnie."],
+      ["Czy gra jest darmowa i czy potrzebuję konta?", "Jest darmowa, bez pobierania i bez konta. Działa w przeglądarce na telefonie, tablecie i komputerze."],
+      ["Ile jest pytań?", "Jest 80 kart w czterech pakietach: Ulubione, Codzienne nawyki, Marzenia i O nas. W jednej grze pojawia się 8 albo 12 z nich, a możesz wybrać jeden pakiet albo wymieszać wszystkie."],
+    ],
+  },
 };

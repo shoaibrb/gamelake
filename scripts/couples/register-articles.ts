@@ -29,7 +29,7 @@ function add(indexFile: string, dir: string, prefix: string, files: string[], im
 
 const en = fs.readdirSync(path.join(root, "en")).filter((f) => f.endsWith(".ts") && f !== "index.ts").map((f) => f.replace(".ts", ""));
 add(path.join(root, "index.ts"), path.join(root, "en"), "a_", en.filter((s) => !only.length || only.includes(s)), (f) => `./en/${f}`);
-for (const l of ["es", "pt", "tr", "fr", "de"]) {
+for (const l of ["es", "pt", "tr", "fr", "de", "pl"]) {
   const d = path.join(root, l);
   const files = fs
     .readdirSync(d)

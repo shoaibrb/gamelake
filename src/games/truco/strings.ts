@@ -162,6 +162,7 @@ const es: TrucoStrings = {
   help: "Gana dos de tres bazas con tres cartas cada uno. El ancho de espadas gana a todo, luego el de bastos, el 7 de espadas, el 7 de oros, los 3 y los 2. Canta envido en la primera baza por tus dos mejores cartas de un palo, o truco para subir lo que vale la mano. Gana quien llegue primero a los puntos.",
 };
 
+const SUIT_PL: [string, string, string, string] = ["miecze", "maczugi", "monety", "puchary"];
 const SUIT_PT: [string, string, string, string] = ["espadas", "paus", "ouros", "copas"];
 const pt: TrucoStrings = {
   call: { envido: "Envido", real: "Real envido", falta: "Falta envido", truco: "Truco", retruco: "Retruco", vale4: "Vale quatro" },
@@ -394,4 +395,61 @@ const de: TrucoStrings = {
   help: "Hol mit je drei Karten zwei von drei Stichen. Das Schwerter-Ass schlägt alles, dann das Stäbe-Ass, die Schwerter-7, die Münzen-7, die 3er und 2er. Sag im ersten Stich Envido an für die Punkte deiner zwei besten Karten einer Farbe, oder Truco, um den Wert der Hand zu erhöhen. Wer zuerst das Ziel erreicht, gewinnt.",
 };
 
-export const trucoStrings: Record<Locale, TrucoStrings> = { en, es, pt, tr, fr, de };
+const pl: TrucoStrings = {
+  call: { envido: "Envido", real: "Real envido", falta: "Falta envido", truco: "Truco", retruco: "Retruco", vale4: "Vale cuatro" },
+  quiero: "Quiero",
+  noQuiero: "No quiero",
+  fold: "Pas",
+  callHint: { envido: "+2 do envido", real: "+3 do envido", falta: "envido o całą grę", truco: "rozdanie warte 2", retruco: "rozdanie warte 3", vale4: "rozdanie warte 4" },
+  suits: SUIT_PL,
+  cardName: (n, s) => `${n} ${SUIT_PL[s]}`,
+  you: "Ty",
+  them: "Oni",
+  hops: "Hops",
+  to: (n) => `do ${n}`,
+  worth: (n) => (n === 1 ? "Rozdanie warte 1" : `Rozdanie warte ${n}`),
+  handNo: (n) => `Rozdanie ${n}`,
+  trick: (n) => `Lewa ${n}`,
+  parda: "Remis",
+  yourTurn: "Twoja kolej: zagraj kartę albo zawołaj.",
+  yourLead: "Ty zaczynasz: zagraj kartę albo zawołaj.",
+  theyCalled: (w, c) => `${w}: „${c}!”`,
+  waitAnswer: (w) => `Czekasz na odpowiedź: ${w}…`,
+  envidoShown: (a, b) => `Envido: ty ${a}, oni ${b}`,
+  envidoWon: (w, p) => `Envido wygrywa: ${w}, +${p}`,
+  refused: (w, p) => `No quiero. Punkty (+${p}): ${w}`,
+  accepted: (w) => `${w}: „Quiero!”`,
+  folded: (w, p) => `Pas: ${w}. +${p} dla drugiej strony`,
+  handWon: (w, p) => `Rozdanie wygrywa: ${w}, +${p}`,
+  nextHand: "Kolejne rozdanie",
+  handSummary: "Koniec rozdania",
+  yourEnvido: (n) => `Twoje envido: ${n}`,
+  goal: "Punkty",
+  short: "15",
+  long: "30",
+  hopThinking: "Hmm…",
+  hop: {
+    idle: ["Zaczynasz!", "Pokaż karty.", "Zagraj kartę albo zawołaj."],
+    happy: ["Fajne rozdanie!", "Dobrze zagrane!", "Ooo, dobre wołanie."],
+    win: ["Biorę to!", "Tym razem moje.", "Hehe, mam cię."],
+    lost: ["Udało ci się mnie ograć! Rewanż?", "Dobra gra, tym razem ty górą.", "Dobre wołanie, mistrzostwo!"],
+  },
+  winBody: "Czytasz rozdania jak z nut i wygrywasz mecz.",
+  loseBody: "Hops był pierwszy. Następnym razem zawołaj coś innego.",
+  lesson: (k, env, card, call) =>
+    ({
+      envidoCall: `Twoje envido to ${env}: mocne. Zawołaj „${call}” przed pierwszą kartą.`,
+      envidoAccept: `Twoje envido to ${env}, wystarczy na „Quiero”.`,
+      envidoRefuse: `Twoje envido to tylko ${env}. Powiedz „No quiero”: lepiej stracić 1 punkt niż więcej.`,
+      trucoCall: `Masz mocne karty, możesz podbić: zawołaj „${call}”.`,
+      trucoAccept: `Z tymi kartami wygrasz dwie lewy: powiedz „Quiero”.`,
+      trucoRefuse: `Masz słabe karty na to rozdanie. Powiedz „No quiero” i ogranicz straty.`,
+      cheapWin: `Weź lewę: ${card}, najtańsza karta, która bije ich kartę.`,
+      throwLow: `Nie pobijesz ich karty. Wyrzuć najsłabszą: ${card}.`,
+      leadMiddle: `Zacznij od środkowej karty: ${card}. Sprawdzi ich rękę i oszczędzi twoją najlepszą.`,
+      leadTop: `Zacznij od najmocniejszej: ${card}. Ta lewa przesądza o rozdaniu.`,
+    })[k],
+  help: "Wygraj dwie z trzech lew, mając po trzy karty. Jedynka mieczy bije wszystko, potem jedynka maczug, siódemka mieczy, siódemka monet, trójki i dwójki. Zawołaj Envido w pierwszej lewie, żeby punktować dwie najlepsze karty w jednym kolorze, albo Truco, żeby podbić wartość rozdania. Wygrywa ten, kto pierwszy dojdzie do celu.",
+};
+
+export const trucoStrings: Record<Locale, TrucoStrings> = { en, es, pt, tr, fr, de, pl };

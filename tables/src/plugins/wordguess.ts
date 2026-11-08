@@ -15,8 +15,8 @@ import trV from "../../../src/games/wordguess/words/tr.valid.json";
 import type { RacePlugin } from "./types";
 
 /** The game's own lists: answers (most common first) and every word it accepts as a guess. */
-const ANSWERS: Record<Locale, string[]> = { en: enA, es: esA, pt: ptA, tr: trA, fr: frA, de: deA };
-const VALID: Record<Locale, string[]> = { en: enV, es: esV, pt: ptV, tr: trV, fr: frV, de: deV };
+const ANSWERS: Record<Locale, string[]> = { en: enA, es: esA, pt: ptA, tr: trA, fr: frA, de: deA, pl: enA };
+const VALID: Record<Locale, string[]> = { en: enV, es: esV, pt: ptV, tr: trV, fr: frV, de: deV, pl: enV };
 const validSets = new Map<Locale, Set<string>>();
 const validSet = (l: Locale) => {
   let v = validSets.get(l);

@@ -193,4 +193,33 @@ export const spiderStrings: Record<Locale, SpiderStrings> = {
       stuck: "Hmm, gib eine neue Reihe oder geh zurück.",
     },
   },
+  pl: {
+    teach: {
+      complete: "Pełny ciąg od Króla do Asa, więc znika ze stołu!",
+      uncover:
+        "Ten ruch odkryje zakrytą kartę. Odkrywanie kart to sposób, by znaleźć te, których potrzebujesz.",
+      clear:
+        "To opróżni całą kolumnę. Puste kolumny są na wagę złota: możesz tam położyć dowolną kartę lub ciąg.",
+      suit: "Stosy w jednym kolorze da się później przenosić razem, więc układaj w jednym kolorze, kiedy tylko możesz.",
+      build:
+        "Połóż ciąg na karcie o jeden wyższej. Karta, na której leżał, będzie wolna.",
+      empty:
+        "Puste kolumny są na wagę złota: odłóż tam ten ciąg, żeby dostać się do karty pod spodem.",
+      fill: "Nie rozdasz, gdy któraś kolumna jest pusta, więc najpierw połóż tam jakieś karty.",
+      deal: "Nic sensownego już nie ruszysz, więc rozdaj nowy rząd.",
+      stuck: "Brak dobrych ruchów. Użyj Cofnij i wybierz inną drogę.",
+    },
+    help: "Układaj malejąco od Króla do Asa. Ciągi w jednym kolorze przenosisz razem, a pełny ciąg jednego koloru znika ze stołu. Dotknij talii, żeby rozdać nowy rząd.",
+    suits: (n) => (n === 1 ? "1 kolor" : `Kolory: ${n}`),
+    moves: "Ruchy",
+    deal: "Rozdaj",
+    dealBlocked: "Zapełnij wszystkie puste kolumny przed rozdaniem.",
+    solved: "Pająk rozwiązany!",
+    solvedBody: "Wszystkie osiem ciągów gotowe. Jeszcze jedna sieć?",
+    hop: {
+      start: "Ułóż je od Króla do Asa!",
+      run: ["Pełny ciąg! Znika!", "Ciąg gotowy!"],
+      stuck: "Hmm, spróbuj rozdać nowy rząd albo użyj Cofnij.",
+    },
+  },
 };

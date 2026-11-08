@@ -140,4 +140,27 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Wie viele Fragen gibt es?", "100 Fragen in vier Paketen: Die Vergangenheit, Werte, Die Zukunft und Wir zwei. Eine Runde nutzt 10 oder 20 davon in zufälliger Reihenfolge."],
     ],
   },
+  pl: {
+    intro:
+      "Graj w Głębokie pytania dla par za darmo online: jedna karta naraz, czytana na głos, a odpowiedź własnymi słowami. To łagodny sposób, żeby wyjść poza codzienne pogaduszki i dowiedzieć się czegoś nowego o swojej drugiej połówce. Graj na jednym telefonie albo razem online przez link, bez pobierania i bez konta, na telefonie lub komputerze. 100 pytań w czterech paczkach: Przeszłość, Wartości, Przyszłość i My dwoje.",
+    howTo: [
+      "Wybierz paczkę (albo Mix) i liczbę kart, potem naciśnij Start. Na jednym telefonie podajecie go sobie z ręki do ręki, a online każde z was widzi tę samą kartę na swoim urządzeniu.",
+      "Przeczytaj kartę na głos. Na zmianę odpowiadajcie jako pierwsi.",
+      "Odpowiadaj własnymi słowami, krótko albo długo, jak chcesz. Jeśli jakaś karta nie pasuje na dziś wieczór, pomiń ją.",
+      "Zadaj jedno dodatkowe pytanie, zanim ruszycie dalej: „Jak to było?” albo „Opowiedz mi więcej” często prowadzi do najciekawszej części.",
+      "Dotknij Następna karta, żeby iść dalej. Gadajcie, aż poczujecie, że wystarczy, a innego dnia wypróbujcie kolejną paczkę.",
+    ],
+    tips: [
+      "Nie ma dobrych odpowiedzi ani punktów. Chodzi o słuchanie, a nie o występ.",
+      "Wybierz spokojny moment: spacer, leniwa kolacja albo jazda samochodem sprawdzą się lepiej niż koniec stresującego dnia.",
+      "Jeśli jesteście razem od niedawna, zacznij od Przeszłości albo Wartości, a My dwoje zostaw na chwilę, gdy będziecie wyluzowani.",
+      "Zawsze możesz odpuścić. Dziel się tym, co jest dla ciebie komfortowe, i niczym więcej.",
+    ],
+    faq: [
+      ["Jak grać w Głębokie pytania dla par?", "Dobierz kartę, przeczytaj ją na głos i odpowiedzcie własnymi słowami. Nie ma punktów. Gra tylko prowadzi was przez karty, a rozmowa należy do was."],
+      ["Czy możemy grać online w pytania do głębokich rozmów jako para?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij partnerowi lub partnerce link. Oboje widzicie tę samą kartę w tym samym czasie, co świetnie sprawdza się w związku na odległość."],
+      ["Co zrobić, jeśli pytanie wydaje się zbyt osobiste?", "Pomiń je. Karty zachęcają do dzielenia się, ale nikt nie musi odpowiadać na to, na co nie ma ochoty. Możesz wrócić do pytania innego dnia albo wcale."],
+      ["Ile jest pytań?", "Jest 100 pytań w czterech paczkach: Przeszłość, Wartości, Przyszłość i My dwoje. W jednej grze pojawia się 10 lub 20 z nich, w losowej kolejności."],
+    ],
+  },
 };

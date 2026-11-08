@@ -689,4 +689,105 @@ const de: MsStrings = {
   },
 };
 
-export const msStrings: Record<Locale, MsStrings> = { en, es, pt, tr, fr, de };
+const pl: MsStrings = {
+  easy: "Łatwy",
+  medium: "Średni",
+  hard: "Trudny",
+  difficulty: "Poziom trudności",
+  mines: "Rozdymki",
+  time: "Czas",
+  best: "Rekord",
+  dig: "Odkryj",
+  flag: "Flaga",
+  mode: "Tryb dotyku",
+  newGame: "Nowa gra",
+  playAgain: "Zagraj ponownie",
+  seeBoard: "Zobacz planszę",
+  backToResults: "Wróć do wyników",
+  won: "Jezioro oczyszczone!",
+  lost: "Plusk!",
+  wonBody: (t) => `Wszystkie rozdymki znalezione w ${t}.`,
+  lostBody: "Rozdymka się obudziła. Otrząśnij się i nurkuj dalej.",
+  newBest: "Nowy rekord!",
+  sound: "Dźwięk",
+  music: "Muzyka",
+  hint: "Dotknij pola, żeby je odkryć. Przytrzymaj albo przełącz na Flagę, żeby oznaczyć rozdymkę.",
+  daily: "Codziennie",
+  dailyTitle: (n) => `Dzień #${n}`,
+  dailyDone: "Dzisiejsze jezioro oczyszczone. Nowa łamigłówka o północy.",
+  score: "Wynik",
+  combo: "Combo",
+  streak: "Seria",
+  level: "Poziom",
+  hintBtn: "Podpowiedź",
+  hintsLeft: (n) => `Zostało: ${n}`,
+  teachBtn: "Naucz mnie",
+  teach: {
+    start:
+      "Dotknij dowolnego pola, żeby zacząć. Pierwszy ruch jest zawsze bezpieczny i odsłania spory obszar. Środek to dobre miejsce!",
+    wrongFlag:
+      "Psst, ta flaga stoi na bezpiecznym polu, więc liczby wokół niej się nie zgadzają. Przytrzymaj ją, żeby zdjąć.",
+    safe: (n) =>
+      `Wokół cyfry ${n} wszystkie rozdymki są już oznaczone flagami. Każde inne pole obok niej jest bezpieczne: dotknij świecących!`,
+    mines: (n) =>
+      `Cyfra ${n} dotyka dokładnie tylu zamkniętych pól, ile sama wskazuje, więc każde z nich to rozdymka. Przytrzymaj pomarańczowe, żeby je oznaczyć flagą.`,
+    pairSafe:
+      "Porównaj A i B. Każde zamknięte pole obok A dotyka też B, a oba nadal potrzebują tylu samo rozdymek. Zatem pozostałe pola B są puste: dotknij świecących!",
+    pairMines: (k) =>
+      `Porównaj A i B. B potrzebuje więcej rozdymek niż A (różnica: ${k}), a pól, których A nie dotyka, ma dokładnie tyle samo. Wszystkie to rozdymki: oznacz pomarańczowe flagami.`,
+    peek: "To podchwytliwe miejsce: żadna liczba sama nie daje odpowiedzi. Zerknąłem za ciebie, świecące pole jest bezpieczne.",
+  },
+  lifeRing: "Koło ratunkowe",
+  lifeRingUsed: "Koło ratunkowe użyte!",
+  lifeRingBody:
+    "Hops cię wyciągnął. Ta rozdymka jest teraz oznaczona flagą. Jedno na grę!",
+  noGuess: "Bez zgadywania: każde pole da się wyliczyć.",
+  cleared: "oczyszczone",
+  xpGained: (n) => `+${n} XP`,
+  levelUp: (n) => `Poziom ${n}!`,
+  newHat: "Nowy dodatek dla Hopsa!",
+  nextHat: (g) => `Następny: ${g}`,
+  share: "Udostępnij",
+  copied: "Skopiowano!",
+  shareText: (n, diff, time, score, streak) =>
+    `GameLake Saper, dzień #${n} (${diff})\n⏱ ${time} · ⭐ ${score} pkt · 🔥 seria: ${streak}\ngamelake.com/games/minesweeper/`,
+  stars: "Gwiazdki",
+  next: "Następne jezioro",
+  hats: {
+    none: "Bez czapki",
+    party: "Czapka imprezowa",
+    shades: "Okulary",
+    crown: "Korona",
+    snorkel: "Rurka do nurkowania",
+    wizard: "Kapelusz czarodzieja",
+  },
+  cell: (r, c) => `Wiersz ${r}, kolumna ${c}`,
+  race: {
+    intro: "To samo jezioro dla was obojga, a środek jest już odsłonięty. Kto pierwszy oczyści wszystkie bezpieczne pola, wygrywa!",
+    help: "Jedna rozdymka i odpadasz, bez koła ratunkowego. Pola odsłania stół, a flagi stawiasz ty.",
+    youOut: "Plusk! Odpadasz z tego wyścigu. Zobaczymy, czy rywal da radę…",
+    theyOut: (n) => `${n} trafia na rozdymkę! Oczyść jezioro, żeby wygrać.`,
+    bothOut: "Rozdymka dopadła was oboje. Nikt nie wygrywa tego jeziora!",
+  },
+  hop: {
+    idle: [
+      "Wybierz dowolne pole. Pierwsze jest zawsze bezpieczne!",
+      "Gotowy, kiedy ty.",
+    ],
+    think: ["Hmm… policz liczby.", "Jedynka oznacza jedną rozdymkę w pobliżu."],
+    nervous: [
+      "Ostrożnie… czuję kolce w pobliżu.",
+      "Ooo, mało brakowało!",
+      "Mrowią mnie łapki…",
+    ],
+    happy: [
+      "Wow, ale plusk!",
+      "Wielkie odsłonięcie! Brawo!",
+      "Fantastycznie!",
+    ],
+    win: ["Udało się! Impreza nad jeziorem!", "Mistrz stawu!"],
+    lost: ["Pfff… cali mokrzy. Jeszcze raz?", "Ta rozdymka nas dopadła. Rewanż?"],
+  },
+};
+
+export const msStrings: Record<Locale, MsStrings> = { en, es, pt, tr, fr, de, pl };

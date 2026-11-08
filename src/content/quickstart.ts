@@ -20,6 +20,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Bir kareye dokun ve cevabı yaz.", "Yatay ile dikey arasında geçmek için yine dokun.", "Bulmacayı çözmek için bütün tabloyu doğru doldur."],
     fr: ["Touchez une case, puis tapez la réponse.", "Touchez-la encore pour passer d'horizontal à vertical.", "Remplissez toute la grille sans erreur pour la résoudre."],
     de: ["Tippe auf ein Feld und gib die Antwort ein.", "Tippe noch mal, um zwischen waagerecht und senkrecht zu wechseln.", "Füll das ganze Gitter richtig aus, um es zu lösen."],
+    pl: ["Dotknij pola i wpisz odpowiedź.", "Dotknij go ponownie, by przełączać między poziomem a pionem.", "Wypełnij całą siatkę poprawnie, żeby rozwiązać krzyżówkę."],
   },
   solitaire: {
     en: ["Build each suit from Ace to King at the top.", "In the columns, go down in alternating colours.", "Tap the deck for new cards. Tap or drag to move."],
@@ -28,6 +29,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Üstte her türü As'tan Papaz'a kadar diz.", "Sütunlarda renkleri değiştirerek aşağı doğru in.", "Yeni kart için desteye dokun. Taşımak için dokun ya da sürükle."],
     fr: ["Montez chaque couleur de l'As au Roi en haut.", "Dans les colonnes, descendez en alternant rouge et noir.", "Touchez le talon pour piocher. Touchez ou glissez pour jouer."],
     de: ["Leg oben jede Farbe vom Ass bis zum König ab.", "In den Spalten legst du abwärts, Rot und Schwarz im Wechsel.", "Tippe auf den Nachziehstapel. Karten tippen oder ziehen."],
+    pl: ["Na górze buduj każdy kolor od asa do króla.", "W kolumnach układaj malejąco, na przemian czerwone i czarne.", "Dotknij talii po nowe karty. Dotknij lub przeciągnij, by przenieść."],
   },
   "solitaire-turn-3": {
     en: ["Build each suit from Ace to King at the top.", "Tap the deck to turn three. Only the top one plays.", "In the columns, go down in alternating colours."],
@@ -36,6 +38,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Üstte her türü As'tan Papaz'a kadar diz.", "Üç kart açmak için desteye dokun. Yalnızca üstteki oynar.", "Sütunlarda renkleri değiştirerek aşağı doğru in."],
     fr: ["Montez chaque couleur de l'As au Roi en haut.", "Touchez le talon pour en retourner trois. Seule la dernière se joue.", "Dans les colonnes, descendez en alternant rouge et noir."],
     de: ["Leg oben jede Farbe vom Ass bis zum König ab.", "Tippe auf den Nachziehstapel für drei. Nur die oberste ist spielbar.", "In den Spalten legst du abwärts, Rot und Schwarz im Wechsel."],
+    pl: ["Na górze buduj każdy kolor od asa do króla.", "Dotknij talii, by odwrócić trzy karty. Zagrać można tylko wierzchnią.", "W kolumnach układaj malejąco, na przemian czerwone i czarne."],
   },
   spider: {
     en: ["Put any card on a card one rank higher.", "Only runs of one suit move together.", "Finish King-to-Ace runs in one suit to clear them."],
@@ -44,6 +47,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Her kartı bir büyük kartın üstüne koyabilirsin.", "Yalnızca aynı türden diziler birlikte taşınır.", "Aynı türden Papaz'dan As'a dizileri tamamla, masadan kalksın."],
     fr: ["Posez n'importe quelle carte sur une carte d'un rang au-dessus.", "Seules les suites d'une même couleur se déplacent ensemble.", "Complétez des suites du Roi à l'As d'une couleur pour les retirer."],
     de: ["Leg jede Karte auf eine, die einen Rang höher ist.", "Nur Reihen in einer Farbe ziehen zusammen.", "Vollende Reihen vom König bis zum Ass in einer Farbe."],
+    pl: ["Połóż dowolną kartę na karcie o jedną wyższej.", "Razem przenosisz tylko ciągi w jednym kolorze.", "Ułóż ciąg od króla do asa w jednym kolorze, a zniknie ze stołu."],
   },
   "spider-4-suits": {
     en: ["Put any card on a card one rank higher.", "Only runs of one suit move together.", "Finish King-to-Ace runs in one suit to clear them."],
@@ -52,6 +56,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Her kartı bir büyük kartın üstüne koyabilirsin.", "Yalnızca aynı türden diziler birlikte taşınır.", "Aynı türden Papaz'dan As'a dizileri tamamla, masadan kalksın."],
     fr: ["Posez n'importe quelle carte sur une carte d'un rang au-dessus.", "Seules les suites d'une même couleur se déplacent ensemble.", "Complétez des suites du Roi à l'As d'une couleur pour les retirer."],
     de: ["Leg jede Karte auf eine, die einen Rang höher ist.", "Nur Reihen in einer Farbe ziehen zusammen.", "Vollende Reihen vom König bis zum Ass in einer Farbe."],
+    pl: ["Połóż dowolną kartę na karcie o jedną wyższej.", "Razem przenosisz tylko ciągi w jednym kolorze.", "Ułóż ciąg od króla do asa w jednym kolorze, a zniknie ze stołu."],
   },
   "spider-1-suit": {
     en: ["Put any card on the card one rank higher.", "Finish a King-to-Ace run and it leaves the table.", "Tap the deck to deal a card onto every column."],
@@ -60,6 +65,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Her kartı bir büyük kartın üstüne koy.", "Papaz'dan As'a bir diziyi tamamla, masadan kalksın.", "Her sütuna bir kart dağıtmak için desteye dokun."],
     fr: ["Posez n'importe quelle carte sur celle d'un rang au-dessus.", "Une suite complète du Roi à l'As quitte la table.", "Touchez le talon pour donner une carte à chaque colonne."],
     de: ["Leg jede Karte auf die, die einen Rang höher ist.", "Eine fertige Reihe vom König bis zum Ass verlässt den Tisch.", "Tippe auf den Stapel, um auf jede Spalte eine Karte zu geben."],
+    pl: ["Połóż kartę na karcie o jedną wyższej.", "Ułóż ciąg od króla do asa, a zniknie ze stołu.", "Dotknij talii, by rozdać po karcie na każdą kolumnę."],
   },
   freecell: {
     en: ["Build each suit from Ace to King on the foundations.", "In the columns, go down in alternating colours.", "Park single cards in the four free cells."],
@@ -68,6 +74,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Her türü temel destelerde As'tan Papaz'a kadar diz.", "Sütunlarda renkleri değiştirerek aşağı doğru in.", "Tek kartları dört boş hücrede beklet."],
     fr: ["Montez chaque couleur de l'As au Roi sur les fondations.", "Dans les colonnes, descendez en alternant rouge et noir.", "Garez des cartes seules dans les quatre cases libres."],
     de: ["Leg jede Farbe vom Ass bis zum König auf die Ablagen.", "In den Spalten legst du abwärts, Rot und Schwarz im Wechsel.", "Park einzelne Karten in den vier freien Zellen."],
+    pl: ["Na stosach końcowych buduj każdy kolor od asa do króla.", "W kolumnach układaj malejąco, na przemian czerwone i czarne.", "Pojedyncze karty odkładaj na cztery wolne pola."],
   },
   mahjong: {
     en: ["Tap two matching tiles to remove them.", "A tile is free with nothing on top and one side open.", "Clear every tile. Stuck? Shuffle the rest."],
@@ -76,6 +83,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Kaldırmak için aynı iki taşa dokun.", "Üstü boş ve bir yanı açık olan taş serbesttir.", "Bütün taşları temizle. Takılırsan kalanları karıştır."],
     fr: ["Touchez deux tuiles identiques pour les retirer.", "Une tuile est libre si rien n'est dessus et qu'un côté est ouvert.", "Videz le plateau. Bloqué ? Mélangez celles qui restent."],
     de: ["Tippe zwei gleiche Steine an, um sie zu entfernen.", "Frei ist ein Stein ohne Stein darauf und mit einer offenen Seite.", "Räum alle Steine ab. Nichts geht mehr? Misch den Rest."],
+    pl: ["Dotknij dwóch pasujących kamieni, by je usunąć.", "Kamień jest wolny, gdy nic na nim nie leży i ma wolny bok.", "Usuń wszystkie kamienie. Brak ruchów? Przetasuj resztę."],
   },
   jigsaw: {
     en: ["Drag pieces from the tray onto the board.", "Near its spot, a piece clicks into place.", "Stuck? Try Ghost, Edges or Teach me."],
@@ -84,6 +92,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Parçaları tepsiden tahtaya sürükle.", "Yerine yaklaşan parça kendiliğinden oturur.", "Takıldın mı? Silik resim, Kenarlar ya da Öğret'i dene."],
     fr: ["Faites glisser les pièces du bac sur le plateau.", "Près de sa place, la pièce s'emboîte toute seule.", "Bloqué ? Essayez Modèle, Bords ou Apprends-moi."],
     de: ["Zieh Teile aus der Ablage aufs Brett.", "Nah an seinem Platz rastet ein Teil von selbst ein.", "Nicht weiter? Probier Vorlage, Ränder oder Zeig's mir."],
+    pl: ["Przeciągaj elementy z tacki na planszę.", "Blisko swojego miejsca element zaskoczy.", "Nie wiesz, co dalej? Spróbuj: Podgląd, Krawędzie, Naucz mnie."],
   },
   "2048": {
     en: ["Swipe (or use the arrow keys) to slide all tiles.", "Two equal tiles that touch merge: 2+2 = 4.", "Make the 2048 tile to win."],
@@ -92,6 +101,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Bütün taşları kaydırmak için kaydır ya da ok tuşlarına bas.", "Değen iki eşit taş birleşir: 2+2 = 4.", "Kazanmak için 2048 taşını yap."],
     fr: ["Glissez (ou utilisez les flèches) pour pousser les tuiles.", "Deux tuiles égales qui se touchent fusionnent : 2+2 = 4.", "Formez la tuile 2048 pour gagner."],
     de: ["Wische (oder nimm die Pfeiltasten), um alle Steine zu schieben.", "Zwei gleiche Steine, die sich treffen, verschmelzen: 2+2 = 4.", "Bau die 2048, um zu gewinnen."],
+    pl: ["Przesuwaj palcem (lub strzałkami) wszystkie kafelki.", "Dwa takie same kafelki łączą się: 2+2 = 4.", "Zrób kafelek 2048, by wygrać."],
   },
   blockpuzzle: {
     en: ["Drag a piece onto the board. Pieces don't turn.", "Fill a row, column or 3×3 square to clear it.", "The game ends when no piece fits."],
@@ -100,6 +110,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Bir parçayı tahtaya sürükle. Parçalar dönmez.", "Temizlemek için bir satırı, sütunu ya da 3×3 kareyi doldur.", "Hiçbir parça sığmayınca oyun biter."],
     fr: ["Glissez une pièce sur la grille. Les pièces ne tournent pas.", "Remplissez une ligne, une colonne ou un carré 3×3 pour l'effacer.", "La partie s'arrête quand plus aucune pièce ne rentre."],
     de: ["Zieh ein Teil aufs Brett. Teile lassen sich nicht drehen.", "Füll eine Reihe, Spalte oder ein 3×3-Feld, dann verschwindet es.", "Das Spiel endet, wenn kein Teil mehr passt."],
+    pl: ["Przeciągnij klocek na planszę. Klocków nie można obracać.", "Wypełnij rząd, kolumnę lub kwadrat 3×3, by go usunąć.", "Gra kończy się, gdy żaden klocek się nie mieści."],
   },
   nonograms: {
     en: ["The numbers show the blocks to fill in each line.", "Tap or drag to fill. Use ✕ to mark empty squares.", "Match every clue to reveal the picture."],
@@ -108,6 +119,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Sayılar her satırda boyanacak blokları gösterir.", "Boyamak için dokun ya da sürükle. Boşlara ✕ koy.", "Bütün ipuçlarına uyunca resim ortaya çıkar."],
     fr: ["Les nombres donnent les blocs à noircir sur chaque ligne.", "Touchez ou glissez pour noircir. Le ✕ marque les cases vides.", "Respectez tous les indices pour révéler le dessin."],
     de: ["Die Zahlen zeigen die Blöcke, die in jeder Zeile gefüllt werden.", "Tippe oder zieh zum Füllen. Mit ✕ markierst du leere Felder.", "Erfüll alle Zahlen, dann erscheint das Bild."],
+    pl: ["Liczby pokazują bloki do zamalowania w każdej linii.", "Dotykaj lub przeciągaj, by zamalować. ✕ oznacza puste pola.", "Spełnij wszystkie wskazówki, by odsłonić obrazek."],
   },
   sudoku: {
     en: ["Fill each row, column and box with 1 to 9.", "Tap a square, then tap a number.", "Stuck? Teach me shows the next step and why."],
@@ -116,6 +128,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Her satırı, sütunu ve kutuyu 1'den 9'a kadar doldur.", "Bir kareye, sonra bir sayıya dokun.", "Takıldın mı? Öğret sıradaki adımı ve nedenini gösterir."],
     fr: ["Remplissez chaque ligne, colonne et carré avec 1 à 9.", "Touchez une case, puis un chiffre.", "Bloqué ? Apprends-moi montre l'étape suivante et pourquoi."],
     de: ["Füll jede Zeile, Spalte und jedes Kästchen mit 1 bis 9.", "Tippe auf ein Feld und dann auf eine Zahl.", "Nicht weiter? Zeig's mir erklärt den nächsten Schritt."],
+    pl: ["Wpisz w każdy wiersz, kolumnę i kwadrat cyfry od 1 do 9.", "Dotknij pola, potem cyfry.", "Nie wiesz, co dalej? Naucz mnie pokaże kolejny krok i wyjaśni dlaczego."],
   },
   minesweeper: {
     en: ["Tap a square to dig. Your first tap is always safe.", "A number counts the pufferfish touching that square.", "Long-press (or use Flag) to mark a pufferfish."],
@@ -124,6 +137,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Kazmak için bir kareye dokun. İlk dokunuş hep güvenlidir.", "Sayı, o kareye değen balon balıklarını gösterir.", "Balon balığını işaretlemek için basılı tut (ya da Bayrak)."],
     fr: ["Touchez une case pour creuser. Le premier coup est sans danger.", "Un chiffre compte les poissons-globes qui touchent la case.", "Appui long (ou mode Drapeau) pour marquer un poisson-globe."],
     de: ["Tippe auf ein Feld zum Graben. Der erste Tipp ist sicher.", "Eine Zahl zählt die Kugelfische rund um das Feld.", "Drück lange (oder nimm Flagge), um einen Kugelfisch zu markieren."],
+    pl: ["Dotknij pola, by kopać. Pierwsze dotknięcie jest zawsze bezpieczne.", "Liczba pokazuje, ile rozdymek styka się z tym polem.", "Przytrzymaj (lub użyj Flagi), by oznaczyć rozdymkę."],
   },
   chess: {
     en: ["You play white. Tap a piece, then a square, or drag it.", "Checkmate the enemy king to win.", "Stuck? Press Teach me for a hint."],
@@ -132,6 +146,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Beyazlar senin. Bir taşa, sonra bir kareye dokun ya da sürükle.", "Kazanmak için rakip şaha mat de.", "Takıldın mı? İpucu için Öğret'e bas."],
     fr: ["Vous avez les blancs. Touchez une pièce puis une case, ou glissez-la.", "Faites échec et mat au roi adverse pour gagner.", "Un doute ? Appuyez sur Apprends-moi pour un indice."],
     de: ["Du spielst Weiß. Tippe eine Figur und dann ein Feld an, oder zieh sie.", "Setz den gegnerischen König matt, um zu gewinnen.", "Nicht sicher? Tippe auf Zeig's mir für einen Tipp."],
+    pl: ["Grasz białymi. Dotknij bierki, potem pola, albo ją przeciągnij.", "Daj mata królowi przeciwnika, by wygrać.", "Nie wiesz, co dalej? Naciśnij Naucz mnie, by dostać podpowiedź."],
   },
   checkers: {
     en: ["Move one square diagonally forward. Tap or drag.", "Jump over a piece to capture it. You must capture.", "Reach the far row to crown a king."],
@@ -140,6 +155,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Çapraz olarak bir kare ileri git. Dokun ya da sürükle.", "Taş almak için üstünden atla. Almak zorunludur.", "Karşı sıraya ulaşan taş dama olur."],
     fr: ["Avancez d'une case en diagonale. Touchez ou glissez.", "Sautez par-dessus une pièce pour la prendre. La prise est obligatoire.", "Atteignez la dernière rangée pour faire une dame."],
     de: ["Zieh ein Feld schräg nach vorn. Tippen oder ziehen.", "Spring über einen Stein, um ihn zu schlagen. Schlagen ist Pflicht.", "Erreich die letzte Reihe, dann wird dein Stein zur Dame."],
+    pl: ["Ruszaj się o jedno pole po skosie do przodu. Dotknij lub przeciągnij.", "Przeskocz pionek, by go zbić. Bicie jest obowiązkowe.", "Dojdź do ostatniego rzędu, by zrobić damkę."],
   },
   dominoes: {
     en: ["Play a tile that matches an open end of the line.", "No match? Draw from the boneyard, or pass.", "Empty your hand first to win the round."],
@@ -148,6 +164,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Açık uçlardan birine uyan bir taş oyna.", "Uyan taş yok mu? Pazardan çek ya da pas geç.", "Eli kazanmak için taşlarını ilk sen bitir."],
     fr: ["Posez un domino qui correspond à un bout libre.", "Rien ne va ? Piochez, ou passez.", "Videz votre main en premier pour gagner la manche."],
     de: ["Leg einen Stein, der an ein offenes Ende passt.", "Nichts passt? Zieh aus dem Talon oder pass.", "Werde zuerst alle Steine los, um die Runde zu gewinnen."],
+    pl: ["Zagraj kamień pasujący do wolnego końca rzędu.", "Nie pasuje? Dobierz z talii albo pasuj.", "Kto pierwszy pozbędzie się kamieni, wygrywa rundę."],
   },
   snake: {
     en: ["Swipe, use the arrow keys or tap the pad to turn.", "Eat apples and berries to grow longer.", "Don't bite your own tail."],
@@ -156,6 +173,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Dönmek için kaydır, ok tuşlarını kullan ya da tuşlara dokun.", "Uzamak için elma ve meyve ye.", "Kendi kuyruğunu ısırma."],
     fr: ["Glissez, utilisez les flèches ou la croix pour tourner.", "Mangez pommes et baies pour grandir.", "Ne vous mordez pas la queue."],
     de: ["Wisch, nimm die Pfeiltasten oder das Steuerkreuz zum Lenken.", "Friss Äpfel und Beeren, um länger zu werden.", "Beiß dir nicht in den eigenen Schwanz."],
+    pl: ["Zmieniaj kierunek przesunięciem, strzałkami lub padem.", "Zjadaj jabłka i jagody, by rosnąć.", "Nie ugryź własnego ogona."],
   },
   bubbleshooter: {
     en: ["Drag to aim, then let go to shoot.", "Join 3 or more of one colour to pop them.", "Don't let the bubbles cross the bottom line."],
@@ -164,6 +182,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Nişan almak için sürükle, atmak için bırak.", "Patlatmak için aynı renkten 3 ya da daha fazlasını birleştir.", "Baloncuklar alttaki çizgiyi geçmesin."],
     fr: ["Glissez pour viser, relâchez pour tirer.", "Réunissez 3 bulles ou plus d'une couleur pour les éclater.", "Ne laissez pas les bulles franchir la ligne du bas."],
     de: ["Zieh zum Zielen und lass los zum Schießen.", "Bring 3 oder mehr gleiche Farben zusammen, dann platzen sie.", "Lass die Blasen nicht über die untere Linie."],
+    pl: ["Przeciągnij, by wycelować, i puść, by strzelić.", "Połącz 3 lub więcej kulek jednego koloru, by je rozbić.", "Nie pozwól, by kulki przekroczyły dolną linię."],
   },
   thisorthat: {
     en: ["Pick the card you like more. Only you see it.", "Then guess which card your partner picked.", "See your matches, your surprises and what to ask each other."],
@@ -172,6 +191,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["En çok sevdiğin kartı seç. Sadece sen görürsün.", "Sonra partnerinin hangisini seçtiğini tahmin et.", "Eşleşmeleri, sürprizleri ve birbirinize soracaklarınızı gör."],
     fr: ["Choisissez la carte que vous préférez. Vous seul la voyez.", "Devinez ensuite celle de l'autre.", "Voyez vos accords, vos surprises et quoi vous demander."],
     de: ["Wähle die Karte, die dir besser gefällt. Nur du siehst sie.", "Rate dann, welche Karte dein Partner gewählt hat.", "Sieh Übereinstimmungen, Überraschungen und was ihr euch fragen könnt."],
+    pl: ["Wybierz kartę, która bardziej ci się podoba. Widzisz ją tylko ty.", "Potem zgadnij, którą kartę wybrała druga osoba.", "Sprawdź, w czym się zgadzacie, co was zaskoczyło i o co zapytać."],
   },
   watersort: {
     en: ["Tap a jar, then tap another jar to pour.", "Water only goes onto the same colour or an empty jar.", "Sort every colour into its own jar."],
@@ -180,6 +200,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Bir kavanoza, sonra dökmek için başka birine dokun.", "Su yalnızca aynı renge ya da boş kavanoza dökülür.", "Her rengi kendi kavanozunda topla."],
     fr: ["Touchez un bocal, puis un autre pour verser.", "L'eau ne va que sur sa couleur ou dans un bocal vide.", "Rangez chaque couleur dans son propre bocal."],
     de: ["Tippe ein Glas an, dann ein anderes, um zu gießen.", "Wasser passt nur auf dieselbe Farbe oder in ein leeres Glas.", "Sortier jede Farbe in ein eigenes Glas."],
+    pl: ["Dotknij słoika, potem drugiego, by przelać wodę.", "Wodę można przelać tylko na ten sam kolor lub do pustego słoika.", "Posortuj kolory, każdy do osobnego słoika."],
   },
   tictactoe: {
     en: ["Tap an empty square to place your X.", "Get three in a row: across, down or diagonal.", "A full board with no line is a draw."],
@@ -188,6 +209,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["X'ini koymak için boş bir kareye dokun.", "Üçünü yan yana, alt alta ya da çapraz diz.", "Tahta dolar ve sıra olmazsa berabere."],
     fr: ["Touchez une case vide pour poser votre X.", "Alignez-en trois : en ligne, en colonne ou en diagonale.", "Grille pleine sans alignement : match nul."],
     de: ["Tippe auf ein freies Feld, um dein X zu setzen.", "Bring drei in eine Reihe: waagerecht, senkrecht oder diagonal.", "Ist das Brett voll ohne Reihe, ist es unentschieden."],
+    pl: ["Dotknij pustego pola, by postawić swój X.", "Ułóż trzy w linii: poziomo, pionowo lub po skosie.", "Pełna plansza bez linii to remis."],
   },
   wordguess: {
     en: ["Find the hidden 5-letter word in 6 tries.", "Type a word and press Enter.", "Orange: right spot. Teal: in the word, elsewhere."],
@@ -196,6 +218,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Gizli 5 harfli kelimeyi 6 denemede bul.", "Bir kelime yaz ve Gir'e bas.", "Turuncu: doğru yerde. Turkuaz: kelimede var, başka yerde."],
     fr: ["Trouvez le mot caché de 5 lettres en 6 essais.", "Tapez un mot et appuyez sur Valider.", "Orange : bien placée. Turquoise : dans le mot, mais ailleurs."],
     de: ["Finde das geheime Wort mit 5 Buchstaben in 6 Versuchen.", "Tippe ein Wort ein und drück Enter.", "Orange: richtige Stelle. Türkis: im Wort, aber woanders."],
+    pl: ["Znajdź ukryte 5-literowe słowo w 6 próbach.", "Wpisz słowo i naciśnij Enter.", "Pomarańczowy: dobre miejsce. Turkusowy: litera jest w słowie, ale gdzie indziej."],
   },
   wordsearch: {
     en: ["Find each word from the list in the grid.", "Drag across a word, or tap its first and last letter.", "Find them all to finish."],
@@ -204,6 +227,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Listedeki her kelimeyi tabloda bul.", "Kelimenin üstünden sürükle ya da ilk ve son harfine dokun.", "Bitirmek için hepsini bul."],
     fr: ["Trouvez dans la grille chaque mot de la liste.", "Glissez sur le mot, ou touchez sa première et sa dernière lettre.", "Trouvez-les tous pour terminer."],
     de: ["Finde jedes Wort aus der Liste im Gitter.", "Zieh über das Wort oder tippe auf ersten und letzten Buchstaben.", "Finde alle, um fertig zu werden."],
+    pl: ["Znajdź w diagramie każde słowo z listy.", "Przeciągnij po słowie albo dotknij jego pierwszej i ostatniej litery.", "Znajdź wszystkie, by skończyć."],
   },
   "wordsearch-hard": {
     en: ["Words run in all eight directions, even backwards.", "Drag across a word, or tap its first and last letter.", "Check the whole word: some starts are decoys."],
@@ -212,6 +236,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Kelimeler sekiz yönde de gider, tersten bile.", "Kelimenin üstünden sürükle ya da ilk ve son harfine dokun.", "Kelimenin tamamına bak: bazı başlangıçlar tuzaktır."],
     fr: ["Les mots vont dans les huit directions, même à l'envers.", "Glissez sur le mot, ou touchez sa première et sa dernière lettre.", "Vérifiez le mot entier : certains débuts sont des leurres."],
     de: ["Wörter laufen in alle acht Richtungen, auch rückwärts.", "Zieh über das Wort oder tippe auf ersten und letzten Buchstaben.", "Prüf das ganze Wort: Manche Anfänge sind Fallen."],
+    pl: ["Słowa biegną w ośmiu kierunkach, także od tyłu.", "Przeciągnij po słowie albo dotknij jego pierwszej i ostatniej litery.", "Sprawdź całe słowo: niektóre początki to pułapki."],
   },
   "wordsearch-kids": {
     en: ["Look at the words at the bottom. Pictures help.", "Slide across a word, or tap its first and last letter.", "Find them all to win!"],
@@ -220,6 +245,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Alttaki kelimelere bak. Resimler yardım eder.", "Kelimenin üstünden kaydır ya da ilk ve son harfine dokun.", "Kazanmak için hepsini bul!"],
     fr: ["Regardez les mots en bas. Les images aident.", "Glissez sur le mot, ou touchez sa première et sa dernière lettre.", "Trouvez-les tous pour gagner !"],
     de: ["Schau dir die Wörter unten an. Die Bilder helfen.", "Fahr über das Wort oder tippe auf ersten und letzten Buchstaben.", "Finde alle, dann hast du gewonnen!"],
+    pl: ["Spójrz na słowa na dole. Obrazki pomagają.", "Przesuń palcem po słowie albo dotknij pierwszej i ostatniej litery.", "Znajdź wszystkie, by wygrać!"],
   },
   scramble: {
     en: ["Unscramble the letters into a word on the theme.", "Tap the letters in order, or type them.", "Tap a placed letter to send it back."],
@@ -228,6 +254,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Harfleri sıraya koyup temaya uygun kelimeyi bul.", "Harflere sırayla dokun ya da yaz.", "Yerleşen harfi geri göndermek için ona dokun."],
     fr: ["Remettez les lettres en ordre pour trouver un mot du thème.", "Touchez les lettres dans l'ordre, ou tapez-les.", "Touchez une lettre placée pour la renvoyer."],
     de: ["Ordne die Buchstaben zu einem Wort zum Thema.", "Tippe die Buchstaben der Reihe nach an oder gib sie ein.", "Tippe einen gesetzten Buchstaben an, um ihn zurückzuschicken."],
+    pl: ["Ułóż litery w słowo pasujące do tematu.", "Dotykaj liter po kolei albo je wpisz.", "Dotknij położonej litery, by ją cofnąć."],
   },
   groups: {
     en: ["Find four words that share something.", "Tap four words, then Submit.", "A wrong guess costs one of your four tries."],
@@ -236,6 +263,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Ortak bir yanı olan dört kelime bul.", "Dört kelimeye dokun, sonra Kontrol et'e bas.", "Her yanlış tahmin dört hakkından birini götürür."],
     fr: ["Trouvez quatre mots qui ont un point commun.", "Touchez quatre mots, puis Valider.", "Chaque erreur vous coûte un de vos quatre essais."],
     de: ["Finde vier Wörter mit einer Gemeinsamkeit.", "Tippe vier Wörter an und dann Prüfen.", "Jeder Fehler kostet einen deiner vier Versuche."],
+    pl: ["Znajdź cztery słowa, które coś łączy.", "Dotknij czterech słów, potem Sprawdź.", "Pomyłka kosztuje jedną z czterech prób."],
   },
   rivercrossing: {
     en: ["Get every animal across the river without anyone being eaten.", "Tap animals to load the boat, then press Cross the river.", "Never leave a bank with more foxes than chickens."],
@@ -244,6 +272,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Hiçbir hayvan yenmeden hepsini nehrin karşısına geçir.", "Hayvanlara dokunup tekneye bindir, sonra Nehri geç'e bas.", "Bir kıyıda tilkiler tavuklardan fazla olmasın."],
     fr: ["Faites passer tous les animaux sur l'autre rive sans que personne soit mangé.", "Touchez les animaux pour les mettre dans la barque, puis Traverser la rivière.", "Ne laissez jamais plus de renards que de poules sur une rive."],
     de: ["Bring alle Tiere über den Fluss, ohne dass jemand gefressen wird.", "Tippe die Tiere ins Boot und drücke dann Fluss überqueren.", "Lass nie mehr Füchse als Hühner an einem Ufer zurück."],
+    pl: ["Przeprowadź wszystkie zwierzęta przez rzekę tak, by nikt nikogo nie zjadł.", "Dotykaj zwierząt, by załadować łódkę, potem naciśnij Przepłyń rzekę.", "Na żadnym brzegu nie zostawiaj więcej lisów niż kur."],
   },
   wordladder: {
     en: ["Change one letter at a time to reach the top word.", "Tap a letter, then its new letter on the keyboard.", "Every step must be a real word."],
@@ -252,6 +281,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["En üstteki kelimeye ulaşmak için her seferinde bir harf değiştir.", "Bir harfe, sonra klavyede yeni harfe dokun.", "Her basamak gerçek bir kelime olmalı."],
     fr: ["Changez une lettre à la fois pour atteindre le mot du haut.", "Touchez une lettre, puis la nouvelle sur le clavier.", "Chaque échelon doit être un vrai mot."],
     de: ["Ändere immer einen Buchstaben, bis du das Zielwort oben erreichst.", "Tippe einen Buchstaben an, dann den neuen auf der Tastatur.", "Jede Stufe muss ein echtes Wort sein."],
+    pl: ["Zmieniaj po jednej literze, by dojść do słowa na górze.", "Dotknij litery, potem nowej litery na klawiaturze.", "Każdy krok musi być prawdziwym słowem."],
   },
   hangman: {
     en: ["Guess the hidden word one letter at a time.", "Tap a letter or type it. The category is your hint.", "Find the word before the drawing is finished."],
@@ -260,6 +290,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Gizli kelimeyi harf harf tahmin et.", "Bir harfe dokun ya da yaz. Kategori senin ipucun.", "Çizim tamamlanmadan kelimeyi bul."],
     fr: ["Devinez le mot caché lettre par lettre.", "Touchez une lettre ou tapez-la. La catégorie est votre indice.", "Trouvez le mot avant que le dessin soit fini."],
     de: ["Errate das geheime Wort Buchstabe für Buchstabe.", "Tippe einen Buchstaben an oder gib ihn ein. Die Kategorie hilft.", "Finde das Wort, bevor die Zeichnung fertig ist."],
+    pl: ["Zgadnij ukryte słowo, litera po literze.", "Dotknij litery albo ją wpisz. Podpowiedzią jest kategoria.", "Odgadnij słowo, zanim rysunek będzie gotowy."],
   },
   memory: {
     en: ["Tap a card to turn it over, then tap a second one.", "A matching pair is yours, and you go again.", "No match? Both turn back, so remember where they were."],
@@ -268,6 +299,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Bir kartı çevirmek için dokun, sonra ikinciye dokun.", "Eşleşen çift senindir ve yine sen oynarsın.", "Eşleşmezse ikisi de kapanır; yerlerini aklında tut."],
     fr: ["Touchez une carte pour la retourner, puis une deuxième.", "Une paire trouvée est à vous, et vous rejouez.", "Pas de paire ? Elles se retournent : retenez leur place."],
     de: ["Tippe eine Karte an, um sie umzudrehen, dann eine zweite.", "Ein passendes Paar gehört dir, und du bist noch mal dran.", "Kein Paar? Beide drehen sich um, also merk dir die Plätze."],
+    pl: ["Dotknij karty, by ją odwrócić, potem drugiej.", "Pasująca para jest twoja i grasz dalej.", "Nie pasują? Obie wracają, więc zapamiętaj, gdzie były."],
   },
   battleship: {
     en: ["Shuffle your boats, then press Start battle.", "Tap a square on Hops' lake to fire.", "A hit gives you another shot. Sink every boat to win."],
@@ -276,6 +308,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Teknelerini karıştır, sonra Savaşı başlat'a bas.", "Ateş etmek için Hops'un gölünde bir kareye dokun.", "İsabet edersen yine atarsın. Bütün tekneleri batır."],
     fr: ["Placez vos bateaux, puis Lancer la bataille.", "Touchez une case du lac de Hops pour tirer.", "Touché ? Vous rejouez. Coulez tous ses bateaux pour gagner."],
     de: ["Misch deine Boote und drück auf Schlacht starten.", "Tippe auf ein Feld in Hops' See, um zu schießen.", "Ein Treffer gibt dir noch einen Schuss. Versenk alle Boote."],
+    pl: ["Przetasuj swoje łódki, potem naciśnij Start bitwy.", "Dotknij pola na jeziorze Hopsa, by strzelić.", "Trafienie daje kolejny strzał. Zatop wszystkie łódki, by wygrać."],
   },
   ludo: {
     en: ["Tap the die to roll. A 6 brings a token out.", "Tap a glowing token to move it.", "Get all four tokens home first to win."],
@@ -284,6 +317,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Zar atmak için zara dokun. 6 gelirse bir piyon çıkar.", "Oynatmak için parlayan piyona dokun.", "Dört piyonunu da eve ilk getiren kazanır."],
     fr: ["Touchez le dé pour le lancer. Un 6 fait sortir un pion.", "Touchez un pion qui brille pour l'avancer.", "Ramenez vos quatre pions à la maison en premier."],
     de: ["Tippe auf den Würfel. Mit einer 6 kommt eine Figur raus.", "Tippe eine leuchtende Figur an, um sie zu ziehen.", "Bring als Erstes alle vier Figuren nach Hause."],
+    pl: ["Dotknij kostki, by rzucić. Szóstka wyprowadza pionek.", "Dotknij świecącego pionka, by go przesunąć.", "Kto pierwszy doprowadzi cztery pionki do domu, wygrywa."],
   },
   chinesecheckers: {
     en: ["Tap a marble, then a glowing hole, or drag it.", "Step to a hole next to it, or jump over a marble.", "Fill the triangle opposite your start to win."],
@@ -292,6 +326,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Bir bilyeye, sonra parlayan bir deliğe dokun ya da sürükle.", "Yandaki deliğe geç ya da bir bilyenin üstünden atla.", "Kazanmak için başladığın yerin karşısındaki üçgeni doldur."],
     fr: ["Touchez une bille puis un trou lumineux, ou glissez-la.", "Avancez d'un trou ou sautez par-dessus une bille.", "Remplissez le triangle opposé à votre départ pour gagner."],
     de: ["Tippe eine Murmel und dann ein leuchtendes Loch an, oder zieh sie.", "Zieh in ein Nachbarloch oder spring über eine Murmel.", "Füll das Dreieck gegenüber deinem Start, um zu gewinnen."],
+    pl: ["Dotknij kulki, potem świecącego dołka, albo ją przeciągnij.", "Przesuń na sąsiedni dołek lub przeskocz nad kulką.", "Zapełnij trójkąt naprzeciw startu, by wygrać."],
   },
   connect4: {
     en: ["Tap a column to drop your disc.", "Get four in a row: across, down or diagonal.", "Stuck? Press Teach me for a hint."],
@@ -300,6 +335,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Pulunu bırakmak için bir sütuna dokun.", "Dördünü yan yana, alt alta ya da çapraz diz.", "Takıldın mı? İpucu için Öğret'e bas."],
     fr: ["Touchez une colonne pour lâcher votre jeton.", "Alignez-en quatre : en ligne, en colonne ou en diagonale.", "Un doute ? Appuyez sur Apprends-moi pour un indice."],
     de: ["Tippe auf eine Spalte, um deinen Stein fallen zu lassen.", "Bring vier in eine Reihe: waagerecht, senkrecht oder diagonal.", "Nicht sicher? Tippe auf Zeig's mir für einen Tipp."],
+    pl: ["Dotknij kolumny, by wrzucić krążek.", "Ułóż cztery w linii: poziomo, pionowo lub po skosie.", "Nie wiesz, co dalej? Naciśnij Naucz mnie, by dostać podpowiedź."],
   },
   reversi: {
     en: ["Tap a dot to place a disc.", "Trap Hops' discs in a line to flip them to your colour.", "Most discs at the end wins."],
@@ -308,6 +344,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Taş koymak için bir noktaya dokun.", "Hops'un taşlarını iki taşın arasına alıp kendi rengine çevir.", "Sonunda en çok taşı olan kazanır."],
     fr: ["Touchez un point pour poser un pion.", "Encadrez des pions de Hops pour les retourner à votre couleur.", "Le plus de pions à la fin l'emporte."],
     de: ["Tippe auf einen Punkt, um einen Stein zu setzen.", "Schließ Hops' Steine in einer Reihe ein, dann wechseln sie die Farbe.", "Wer am Ende die meisten Steine hat, gewinnt."],
+    pl: ["Dotknij kropki, by położyć krążek.", "Zamknij krążki Hopsa w linii, by zmienić je na swój kolor.", "Wygrywa ten, kto na końcu ma więcej krążków."],
   },
   spacerocks: {
     en: ["Turn with ← →, fly with ↑ and fire with Space.", "On a phone, pick Aim (touch to shoot) or Pad.", "Shoot the rocks and dodge them. Big ones split."],
@@ -316,6 +353,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["← → ile dön, ↑ ile uç, Boşluk ile ateş et.", "Telefonda Nişan (dokun ve ateş et) ya da Kumanda'yı seç.", "Kayaları vur ve onlardan kaç. Büyükler ikiye bölünür."],
     fr: ["Tournez avec ← →, volez avec ↑ et tirez avec Espace.", "Sur mobile, choisissez Viser (touchez pour tirer) ou Manette.", "Tirez sur les rochers et évitez-les. Les gros se cassent."],
     de: ["Dreh dich mit ← →, flieg mit ↑ und schieß mit der Leertaste.", "Am Handy wählst du Zielen (tippen zum Schießen) oder Tasten.", "Schieß auf die Felsen und weich ihnen aus. Große zerfallen."],
+    pl: ["Skręcaj ← →, leć ↑, strzelaj spacją.", "Na telefonie wybierz Celowanie (dotyk strzela) lub Pad.", "Strzelaj do skał i unikaj ich. Duże się dzielą."],
   },
   minigolf: {
     en: ["Drag back like a slingshot, then let go to putt.", "The further you pull, the harder the putt.", "Sink the ball in as few strokes as you can."],
@@ -324,6 +362,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Sapan gibi geri çek, vurmak için bırak.", "Ne kadar çok çekersen vuruş o kadar güçlü olur.", "Topu en az vuruşla deliğe sok."],
     fr: ["Tirez vers l'arrière comme un lance-pierre, puis lâchez.", "Plus vous tirez, plus le coup est fort.", "Mettez la balle dans le trou en un minimum de coups."],
     de: ["Zieh zurück wie bei einer Schleuder und lass los.", "Je weiter du ziehst, desto fester der Schlag.", "Bring den Ball mit so wenigen Schlägen wie möglich ins Loch."],
+    pl: ["Odciągnij jak procę, potem puść, by uderzyć.", "Im dalej odciągniesz, tym mocniejsze uderzenie.", "Wbij piłkę w jak najmniej uderzeń."],
   },
   brickbreaker: {
     en: ["Drag to move the log. Lift your finger to launch.", "Break every brick to clear the level.", "Don't let the pearl fall past the log."],
@@ -332,6 +371,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Kütüğü oynatmak için sürükle. Atmak için parmağını kaldır.", "Bölümü geçmek için bütün tuğlaları kır.", "İnci kütüğün altından kaçmasın."],
     fr: ["Glissez pour bouger la bûche. Relâchez pour lancer.", "Cassez toutes les briques pour finir le niveau.", "Ne laissez pas la perle passer sous la bûche."],
     de: ["Zieh, um den Baumstamm zu bewegen. Loslassen startet.", "Knack alle Steine, um das Level zu schaffen.", "Lass die Perle nicht am Stamm vorbeifallen."],
+    pl: ["Przeciągaj, by ruszać kłodą. Puść palec, by wystrzelić.", "Rozbij wszystkie cegły, by zaliczyć poziom.", "Nie pozwól, by perła przeleciała obok kłody."],
   },
   pinball: {
     en: ["Drag down and let go to launch the ball.", "Tap the left or right half to flip that flipper.", "Keep the ball from draining past the flippers."],
@@ -340,6 +380,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Topu atmak için aşağı sürükle ve bırak.", "O paleti kaldırmak için sol ya da sağ yarıya dokun.", "Top paletlerin arasından kaçmasın."],
     fr: ["Glissez vers le bas et lâchez pour lancer la bille.", "Touchez la moitié gauche ou droite pour lever ce flip.", "Ne laissez pas la bille filer entre les flips."],
     de: ["Zieh nach unten und lass los, um die Kugel zu starten.", "Tippe links oder rechts, um den Flipper dort zu heben.", "Lass die Kugel nicht zwischen den Flippern durch."],
+    pl: ["Pociągnij w dół i puść, by wystrzelić kulę.", "Dotknij lewej lub prawej połowy, by użyć flippera.", "Nie pozwól, by kula wpadła pod flippery."],
   },
   whackamole: {
     en: ["Tap the moles while they're out of their holes.", "Golden moles are worth more, but hide faster.", "Leave the sleepy turtle alone: it costs points."],
@@ -348,6 +389,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Köstebekler deliklerinin dışındayken onlara dokun.", "Altın köstebekler daha değerli ama daha çabuk saklanır.", "Uykucu kaplumbağaya dokunma: puan kaybettirir."],
     fr: ["Touchez les taupes quand elles sortent de leur trou.", "Les taupes dorées valent plus, mais se cachent plus vite.", "Laissez la tortue qui dort tranquille : elle coûte des points."],
     de: ["Tippe die Maulwürfe an, solange sie aus dem Loch schauen.", "Goldene bringen mehr, verstecken sich aber schneller.", "Lass die schlafende Schildkröte in Ruhe: Sie kostet Punkte."],
+    pl: ["Stukaj w krety, gdy wychylają się z nor.", "Złote krety dają więcej punktów, ale szybciej się chowają.", "Nie ruszaj śpiącego żółwia: odbiera punkty."],
   },
   airhockey: {
     en: ["Drag your lily pad on your half of the table.", "Hit the pearl into Hops' goal at the far end.", "First to 7 goals wins."],
@@ -356,6 +398,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Nilüferini masanın kendi yarında sürükle.", "İnciyi karşı uçtaki Hops'un kalesine at.", "7 golü ilk atan kazanır."],
     fr: ["Faites glisser votre nénuphar sur votre moitié de table.", "Envoyez la perle dans le but de Hops, en face.", "Le premier à 7 buts gagne."],
     de: ["Zieh dein Seerosenblatt auf deiner Tischhälfte.", "Schieß die Perle in Hops' Tor am anderen Ende.", "Wer zuerst 7 Tore hat, gewinnt."],
+    pl: ["Przeciągaj nenufar po swojej połowie stołu.", "Wbij perłę do bramki Hopsa na drugim końcu.", "Pierwszy do 7 goli wygrywa."],
   },
   dinorun: {
     en: ["Tap (or press Space) to jump. Hold to jump higher.", "Swipe down (or press ↓) to duck.", "Dodge the obstacles and grab berries for points."],
@@ -364,6 +407,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Zıplamak için dokun (ya da Boşluk). Daha yükseğe basılı tut.", "Eğilmek için aşağı kaydır (ya da ↓ tuşu).", "Engellerden kaç, puan için meyveleri topla."],
     fr: ["Touchez (ou Espace) pour sauter. Maintenez pour sauter plus haut.", "Glissez vers le bas (ou ↓) pour vous baisser.", "Évitez les obstacles et ramassez des baies pour des points."],
     de: ["Tippe (oder drück die Leertaste) zum Springen. Halten springt höher.", "Wisch nach unten (oder drück ↓) zum Ducken.", "Weich den Hindernissen aus und sammle Beeren für Punkte."],
+    pl: ["Dotknij (lub naciśnij spację), by skoczyć. Przytrzymaj, by skoczyć wyżej.", "Przesuń w dół (lub naciśnij ↓), by się schylić.", "Omijaj przeszkody i zbieraj jagody za punkty."],
   },
   pingpong: {
     en: ["Drag to slide your paddle.", "Hit the ball back past Hops' paddle.", "First to 11 wins, with a two-point lead."],
@@ -372,6 +416,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Raketini kaydırmak için sürükle.", "Topu Hops'un raketinin ötesine geri vur.", "İki sayı farkla 11'e ilk ulaşan kazanır."],
     fr: ["Glissez pour déplacer votre raquette.", "Renvoyez la balle au-delà de la raquette de Hops.", "Le premier à 11 gagne, avec deux points d'avance."],
     de: ["Zieh, um deinen Schläger zu bewegen.", "Spiel den Ball an Hops' Schläger vorbei.", "Wer zuerst 11 hat, mit zwei Punkten Vorsprung, gewinnt."],
+    pl: ["Przeciągaj, by przesuwać paletkę.", "Odbij piłkę tak, by minęła paletkę Hopsa.", "Do 11 punktów, z przewagą dwóch."],
   },
   mancala: {
     en: ["Tap one of your pits to sow its stones.", "End in your store and you play again.", "Most stones in your store at the end wins."],
@@ -380,6 +425,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Taşlarını dağıtmak için kendi kuyularından birine dokun.", "Son taş hazinene düşerse yine oynarsın.", "Sonunda hazinesinde en çok taş olan kazanır."],
     fr: ["Touchez un de vos trous pour semer ses graines.", "Finissez dans votre grenier et vous rejouez.", "Le plus de graines dans son grenier à la fin l'emporte."],
     de: ["Tippe eine deiner Mulden an, um ihre Steine zu säen.", "Landet der letzte Stein in deinem Speicher, bist du noch mal dran.", "Wer am Ende die meisten Steine im Speicher hat, gewinnt."],
+    pl: ["Dotknij jednego ze swoich dołków, by rozsiać kamienie.", "Skończ w swoim magazynie, a grasz jeszcze raz.", "Wygrywa ten, kto na końcu ma więcej kamieni w magazynie."],
   },
   hearts: {
     en: ["Pass 3 cards, then follow suit if you can.", "Avoid hearts (1 point) and the Queen of spades (13).", "When someone reaches 100, the lowest score wins."],
@@ -388,6 +434,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["3 kart ver, sonra elinde varsa açılan türden oyna.", "Kupalardan (1 puan) ve maça kızından (13) uzak dur.", "Biri 100'e ulaşınca en düşük puan kazanır."],
     fr: ["Passez 3 cartes, puis fournissez la couleur si possible.", "Évitez les cœurs (1 point) et la dame de pique (13).", "Quand quelqu'un atteint 100, le score le plus bas gagne."],
     de: ["Gib 3 Karten weiter und bediene dann, wenn du kannst.", "Meide Herz (1 Punkt) und die Pik-Dame (13).", "Erreicht jemand 100, gewinnt der niedrigste Punktestand."],
+    pl: ["Podaj 3 karty, potem dokładaj do koloru, jeśli możesz.", "Unikaj kierów (1 punkt) i damy pik (13).", "Gdy ktoś dobije do 100, wygrywa najniższy wynik."],
   },
   spades: {
     en: ["Bid how many tricks you'll win. Hops is your partner.", "Follow suit if you can. Spades are trumps.", "Make your team's bid to score points."],
@@ -396,6 +443,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Kaç el alacağını söyle. Hops senin eşin.", "Elinde varsa açılan türden oyna. Maça kozdur.", "Puan almak için takımının sözünü tut."],
     fr: ["Annoncez combien de plis vous ferez. Hops est votre partenaire.", "Fournissez la couleur si possible. Pique est l'atout.", "Réussissez l'annonce de votre équipe pour marquer."],
     de: ["Sag an, wie viele Stiche du machst. Hops ist dein Partner.", "Bediene, wenn du kannst. Pik ist Trumpf.", "Schafft euer Team die Ansage, gibt es Punkte."],
+    pl: ["Zalicytuj, ile lew weźmiesz. Hops jest twoim partnerem.", "Dokładaj do koloru, jeśli możesz. Piki są atutem.", "Wykonaj zgłoszenie swojej drużyny, by zdobyć punkty."],
   },
   pyramid: {
     en: ["Remove two free cards that add up to 13.", "A King is 13 on its own: tap it to clear it.", "Tap the deck for more cards. Clear the pyramid."],
@@ -404,6 +452,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Toplamı 13 olan iki serbest kartı kaldır.", "Papaz tek başına 13'tür: kaldırmak için dokun.", "Yeni kart için desteye dokun. Piramidi temizle."],
     fr: ["Retirez deux cartes libres qui font 13 ensemble.", "Un Roi vaut 13 à lui seul : touchez-le pour le retirer.", "Touchez le talon pour piocher. Videz la pyramide."],
     de: ["Leg zwei freie Karten ab, die zusammen 13 ergeben.", "Ein König zählt allein 13: Tippe ihn an, dann ist er weg.", "Tippe auf den Stapel für neue Karten. Räum die Pyramide ab."],
+    pl: ["Usuń dwie wolne karty, które razem dają 13.", "Król to 13 sam w sobie: dotknij go, by usunąć.", "Dotknij talii po więcej kart. Rozbierz piramidę."],
   },
   belote: {
     en: ["Take the turned card's suit as trumps, or pass.", "Follow suit. If you can't, trump (unless Hops is winning).", "With Hops, score more than the other team."],
@@ -412,6 +461,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Açılan kartın türünü koz olarak al ya da pas geç.", "Türe uy. Yoksa koz at (Hops eli alıyorsa şart değil).", "Hops'la birlikte öbür takımdan çok puan topla."],
     fr: ["Prenez la couleur de la retourne comme atout, ou passez.", "Fournissez. Sinon, coupez (sauf si Hops est maître).", "Avec Hops, marquez plus de points que l'autre équipe."],
     de: ["Nimm die Farbe der offenen Karte als Trumpf, oder pass.", "Bediene. Wenn nicht, trumpfe (außer Hops sticht gerade).", "Hol mit Hops mehr Punkte als das andere Team."],
+    pl: ["Weź kolor odkrytej karty jako atut albo pasuj.", "Dokładaj do koloru. Jeśli nie możesz, daj atut (chyba że wygrywa Hops).", "Z Hopsem zdobądź więcej punktów niż przeciwna drużyna."],
   },
   batak: {
     en: ["Bid how many tricks you'll take, or pass.", "The top bidder picks trumps and leads.", "Follow suit and play higher if you can."],
@@ -420,6 +470,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Kaç el alacağını söyle ya da pas geç.", "İhaleyi alan kozu seçer ve ilk kartı atar.", "Elinde varsa türe uy, mümkünse büyüğünü at."],
     fr: ["Annoncez combien de plis vous ferez, ou passez.", "Le plus fort enchérisseur choisit l'atout et entame.", "Fournissez la couleur et montez si vous pouvez."],
     de: ["Biete, wie viele Stiche du machst, oder pass.", "Wer am höchsten bietet, wählt Trumpf und spielt aus.", "Bediene und spiel höher, wenn du kannst."],
+    pl: ["Zalicytuj, ile lew weźmiesz, albo pasuj.", "Najwyższy licytujący wybiera atut i zaczyna.", "Dokładaj do koloru i bij wyżej, jeśli możesz."],
   },
   farkle: {
     en: ["Roll, then tap scoring dice: 1s, 5s, three of a kind.", "Roll the rest for more, or Bank your points.", "No scoring dice? That's a Farkle: you lose the turn."],
@@ -428,6 +479,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["At ve puan getiren zarlara dokun: 1'ler, 5'ler, üçlüler.", "Daha fazlası için kalanları at ya da Kasaya koy.", "Hiç puan yoksa Farkle: o turun puanı gider."],
     fr: ["Lancez, puis touchez les dés qui marquent : 1, 5, brelans.", "Relancez le reste pour plus, ou Encaissez vos points.", "Aucun dé ne marque ? Farkle : les points du tour sont perdus."],
     de: ["Würfle und tippe punktende Würfel an: 1er, 5er, Drillinge.", "Würfle den Rest für mehr, oder tippe auf Sichern.", "Kein Würfel punktet? Farkle: Die Punkte des Zugs sind weg."],
+    pl: ["Rzuć, potem dotknij punktujących kości: jedynki, piątki, trzy jednakowe.", "Rzuć resztą po więcej albo Zapisz punkty.", "Brak punktujących kości? To Farkle: tracisz kolejkę."],
   },
   shutthebox: {
     en: ["Roll the dice, then tap open tiles that add up to the roll.", "When nothing adds up, the open tiles are your score.", "Lowest score wins. Shut every tile to win at once."],
@@ -436,6 +488,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Zarları at, toplamı tutan açık kapaklara dokun.", "Hiçbiri tutmazsa açık kalan kapaklar puanın olur.", "En düşük puan kazanır. Hepsini kapatırsan hemen kazanırsın."],
     fr: ["Lancez les dés, puis touchez des tuiles ouvertes qui font le total.", "Quand rien ne colle, les tuiles ouvertes font votre score.", "Le plus petit score gagne. Fermez tout pour gagner d'un coup."],
     de: ["Würfle und tippe offene Zahlen an, die zusammen den Wurf ergeben.", "Passt nichts mehr, zählen die offenen Zahlen als deine Punkte.", "Die wenigsten Punkte gewinnen. Alle zu, und du gewinnst sofort."],
+    pl: ["Rzuć kośćmi, potem dotknij otwartych klapek, które dają sumę rzutu.", "Gdy nic nie pasuje, otwarte klapki to twój wynik.", "Wygrywa najniższy wynik. Zamknij wszystkie klapki, by wygrać od razu."],
   },
   morris: {
     en: ["Place your 9 pieces on the points, then slide them along the lines.", "Three in a row is a mill: tap one of the other side's pieces to take it.", "Win by leaving the other side with two pieces or no move."],
@@ -444,6 +497,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["9 taşını noktalara yerleştir, sonra çizgiler boyunca kaydır.", "Bir çizgide üç taş üçleme yapar: rakibin bir taşına dokunup al.", "Rakibi iki taşla ya da hamlesiz bırakan kazanır."],
     fr: ["Posez vos 9 pions sur les points, puis faites-les glisser le long des lignes.", "Trois alignés font un moulin : touchez un pion adverse pour le prendre.", "Gagnez en laissant l'autre avec deux pions ou sans coup possible."],
     de: ["Setz deine 9 Steine auf die Punkte, dann zieh sie entlang der Linien.", "Drei in einer Reihe sind eine Mühle: Tippe einen gegnerischen Stein an, um ihn zu nehmen.", "Du gewinnst, wenn der andere nur zwei Steine oder keinen Zug mehr hat."],
+    pl: ["Połóż 9 pionków na punktach, potem przesuwaj je po liniach.", "Trzy w linii to młynek: dotknij pionka przeciwnika, by go zabrać.", "Wygrywasz, gdy przeciwnikowi zostają dwa pionki lub nie ma ruchu."],
   },  truco: {
     en: ["Win two of three tricks: the 1 of swords beats every card, then the 1 of clubs and the 7s of swords and coins.", "Call Envido in the first trick for points on your two best cards of a suit.", "Call Truco to make the hand worth more. They say Quiero, No quiero or raise."],
     es: ["Gana dos de tres bazas: el ancho de espadas gana a todo, luego el de bastos y los sietes de espadas y de oros.", "Canta envido en la primera baza por tus dos mejores cartas de un palo.", "Canta truco para que la mano valga más. Responden quiero, no quiero o suben."],
@@ -451,6 +505,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Üç elden ikisini al: kılıç ası her kartı yener, sonra sopa ası, kılıç 7 ve altın 7 gelir.", "İlk elde aynı türden en iyi iki kartın için envido çağır.", "Elin değerini artırmak için truco çağır. Rakip kabul, ret ya da yükseltme der."],
     fr: ["Gagnez deux plis sur trois : l'as d'épées bat tout, puis l'as de bâtons et les 7 d'épées et de deniers.", "Annoncez l'envido au premier pli pour vos deux meilleures cartes d'une couleur.", "Annoncez le truco pour que la main vaille plus. On répond quiero, no quiero ou on relance."],
     de: ["Hol zwei von drei Stichen: das Schwerter-Ass schlägt alles, dann das Stäbe-Ass und die 7er in Schwertern und Münzen.", "Sag im ersten Stich Envido an, für deine zwei besten Karten einer Farbe.", "Sag Truco an, damit die Hand mehr zählt. Antwort: Quiero, No quiero oder erhöhen."],
+    pl: ["Wygraj dwie z trzech lew: 1 mieczy bije każdą kartę, potem 1 pałek oraz 7 mieczy i monet.", "Zawołaj Envido w pierwszej lewie, by dostać punkty za dwie najlepsze karty w kolorze.", "Zawołaj Truco, by rozdanie było warte więcej. Przeciwnik mówi Quiero, No quiero lub podbija."],
   },
 
   yatzy: {
@@ -460,6 +515,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Her turda beş zarı en fazla üç kez at.", "Atışlar arasında tutmak istediğin zarlara dokun.", "Puanı yazmak için kâğıdındaki bir kutuya dokun."],
     fr: ["Lancez cinq dés jusqu'à trois fois par tour.", "Touchez les dés à garder entre deux lancers.", "Touchez une case de votre feuille pour marquer."],
     de: ["Würfle pro Zug bis zu dreimal mit fünf Würfeln.", "Tippe Würfel an, um sie zwischen den Würfen zu behalten.", "Tippe ein Feld auf deinem Block an, um den Wurf einzutragen."],
+    pl: ["Rzucaj pięcioma kośćmi do trzech razy na turę.", "Dotykaj kości, by zachować je między rzutami.", "Dotknij pola w karcie, by zapisać wynik rzutu."],
   },
   okey: {
     en: ["Take a tile, then throw one into your corner.", "Make runs and groups of three or more tiles.", "When 14 tiles make sets, tap Finish."],
@@ -468,6 +524,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Bir taş al, sonra köşene bir taş at.", "Üç ya da daha fazla taşla seri ve per yap.", "14 taşın per olunca Bitir'e bas."],
     fr: ["Prenez une tuile, puis jetez-en une dans votre coin.", "Formez des suites et des séries de trois tuiles ou plus.", "Quand 14 tuiles forment des combinaisons, touchez Terminer."],
     de: ["Nimm einen Stein und wirf dann einen in deine Ecke.", "Bilde Reihen und Gruppen aus drei oder mehr Steinen.", "Bilden 14 Steine Sätze, tippe auf Beenden."],
+    pl: ["Weź kamień, potem odrzuć jeden w swoim rogu.", "Układaj serie i grupy z trzech lub więcej kamieni.", "Gdy 14 kamieni tworzy zestawy, dotknij Zakończ."],
   },
   golf: {
     en: ["Play a free card one higher or lower than the pile.", "Suits don't matter. Tap the stock when stuck.", "Clear the columns: fewer cards left, lower score."],
@@ -476,6 +533,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Açık destedeki karttan bir büyük ya da küçük serbest kart oyna.", "Tür önemli değil. Takılınca kapalı desteye dokun.", "Sütunları temizle: kalan kart azsa puan düşük."],
     fr: ["Jouez une carte libre d'un rang de plus ou de moins que la défausse.", "La couleur ne compte pas. Bloqué ? Touchez la pioche.", "Videz les colonnes : moins de cartes, moins de points."],
     de: ["Spiel eine freie Karte, einen Rang über oder unter der Ablage.", "Die Farbe ist egal. Nichts geht? Tippe auf den Talon.", "Räum die Spalten ab: weniger Karten, weniger Punkte."],
+    pl: ["Zagraj wolną kartę o jeden wyższą lub niższą od stosu.", "Kolor nie ma znaczenia. Gdy utkniesz, dotknij talii.", "Opróżnij kolumny: im mniej kart zostanie, tym niższy wynik."],
   },
   tripeaks: {
     en: ["Play a free card one higher or lower than the pile.", "Long runs score big. Tap the stock when stuck.", "Clear all three peaks to win."],
@@ -484,6 +542,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Açık destedeki karttan bir büyük ya da küçük serbest kart oyna.", "Uzun seriler çok puan getirir. Takılınca kapalı desteye dokun.", "Kazanmak için üç tepeyi de temizle."],
     fr: ["Jouez une carte libre d'un rang de plus ou de moins que la défausse.", "Les longues séries rapportent gros. Bloqué ? Touchez la pioche.", "Videz les trois pics pour gagner."],
     de: ["Spiel eine freie Karte, einen Rang über oder unter der Ablage.", "Lange Serien bringen viel. Nichts geht? Tippe auf den Talon.", "Räum alle drei Gipfel ab, um zu gewinnen."],
+    pl: ["Zagraj wolną kartę o jeden wyższą lub niższą od stosu.", "Długie serie dają dużo punktów. Gdy utkniesz, dotknij talii.", "Rozbierz wszystkie trzy szczyty, by wygrać."],
   },
   backgammon: {
     en: ["Tap a checker, then a glowing point, or drag it.", "Hit a lone checker to send it to the bar.", "Bring all yours home, then bear them off first."],
@@ -492,6 +551,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Bir pula, sonra parlayan bir haneye dokun ya da sürükle.", "Tek duran pulu vurup bara gönder.", "Hepsini evine getir ve Hops'tan önce topla."],
     fr: ["Touchez un pion, puis une flèche lumineuse, ou glissez-le.", "Frappez un pion seul pour l'envoyer sur la barre.", "Ramenez-les tous au jan intérieur, puis sortez-les en premier."],
     de: ["Tippe einen Stein und dann eine leuchtende Zunge an, oder zieh ihn.", "Schlag einen einzelnen Stein, dann muss er auf die Bar.", "Bring alle ins Heimfeld und trag sie als Erster ab."],
+    pl: ["Dotknij pionka, potem świecącego pola, albo go przeciągnij.", "Zbij samotny pionek, by wysłać go na bar.", "Sprowadź wszystkie swoje do domu, potem jako pierwszy je zbierz."],
   },
   dotsandboxes: {
     en: ["Draw a line between two dots next to each other.", "Close a box to claim it and draw again.", "Most boxes at the end wins."],
@@ -500,6 +560,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Yan yana iki nokta arasına bir çizgi çiz.", "Bir kutuyu kapatan onu alır ve yine çizer.", "Sonunda en çok kutusu olan kazanır."],
     fr: ["Tracez un trait entre deux points voisins.", "Fermez une case pour la gagner et rejouez.", "Le plus de cases à la fin l'emporte."],
     de: ["Zieh eine Linie zwischen zwei benachbarten Punkten.", "Schließ ein Kästchen, dann gehört es dir und du ziehst noch mal.", "Wer am Ende die meisten Kästchen hat, gewinnt."],
+    pl: ["Narysuj kreskę między dwiema sąsiednimi kropkami.", "Zamknij kratkę, by ją zdobyć i rysuj dalej.", "Wygrywa ten, kto na końcu ma więcej kratek."],
   },
   pinochle: {
     en: ["Bid what your team will score, or pass.", "The top bidder names trumps, then everyone shows meld.", "Follow suit and beat the winning card if you can."],
@@ -508,6 +569,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Takımının kaç puan alacağını söyle ya da pas geç.", "İhaleyi alan kozu seçer, sonra herkes perlerini açar.", "Elinde varsa türe uy ve kazanan kartı geçmeye çalış."],
     fr: ["Annoncez ce que votre équipe marquera, ou passez.", "Le plus fort enchérisseur choisit l'atout, puis chacun annonce.", "Fournissez et battez la carte maîtresse si vous pouvez."],
     de: ["Biete, wie viel dein Team schafft, oder pass.", "Wer am höchsten bietet, wählt Trumpf, dann melden alle.", "Bediene und stich die beste Karte, wenn du kannst."],
+    pl: ["Zalicytuj, ile punktów zdobędzie twoja drużyna, albo pasuj.", "Najwyższy licytujący wybiera atut, potem wszyscy pokazują meldunki.", "Dokładaj do koloru i bij zwycięską kartę, jeśli możesz."],
   },
   cribbage: {
     en: ["Pick 2 cards for the crib, the dealer's extra hand.", "Lay cards in turn up to 31. Making 15 or 31 scores 2.", "Then count your hand. First to 121 wins."],
@@ -516,6 +578,7 @@ const QUICK: Record<string, Quick> = {
     tr: ["Krib için 2 kart seç: dağıtanın fazladan eli.", "Sırayla 31'e kadar kart aç. 15 ya da 31 yapmak 2 puan.", "Sonra elini say. 121'e ilk ulaşan kazanır."],
     fr: ["Choisissez 2 cartes pour le crib, la main en plus du donneur.", "Posez vos cartes tour à tour jusqu'à 31. Faire 15 ou 31 rapporte 2.", "Comptez ensuite votre main. Le premier à 121 gagne."],
     de: ["Wähl 2 Karten für die Crib, die Extrahand des Gebers.", "Legt abwechselnd Karten bis 31. Wer 15 oder 31 trifft, bekommt 2.", "Dann zählst du deine Hand. Wer zuerst 121 hat, gewinnt."],
+    pl: ["Wybierz 2 karty do crib, dodatkowej ręki rozdającego.", "Wykładaj karty po kolei do 31. 15 lub 31 daje 2 punkty.", "Potem policz swoją rękę. Pierwszy do 121 wygrywa."],
   },
 };
 

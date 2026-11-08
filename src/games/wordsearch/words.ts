@@ -57,4 +57,12 @@ export const themes: Record<Locale, Theme[]> = {
     { id: "sports", name: "Sport", words: ["FUSSBALL", "TENNIS", "HOCKEY", "BOXEN", "GOLF", "RUGBY", "SKI", "SURFEN", "RUDERN", "SCHACH", "KARATE", "JUDO", "SCHWIMMEN", "RADFAHREN"] },
     { id: "home", name: "Zu Hause", words: ["TISCH", "STUHL", "LAMPE", "SOFA", "UHR", "SPIEGEL", "KISSEN", "FENSTER", "TÜR", "OFEN", "REGAL", "TEPPICH", "KESSEL", "DECKE"] },
   ],
+  pl: [
+    { id: "lake", name: "Życie nad jeziorem", words: ["RYBA", "LILIA", "STAW", "KACZKA", "TRZCINA", "WYDRA", "CZAPLA", "WYSPA", "FALA", "JEZIORO", "NENUFAR", "BRZEG", "WODA", "KRAB"] },
+    { id: "animals", name: "Zwierzęta", words: ["TYGRYS", "ZEBRA", "PANDA", "KOALA", "MAŁPA", "PINGWIN", "DELFIN", "LEW", "WILK", "LAMA", "PIES", "LIS", "FOKA", "KANGUR"] },
+    { id: "fruit", name: "Owoce", words: ["MANGO", "CYTRYNA", "GRUSZKA", "ARBUZ", "BANAN", "MELON", "KIWI", "MALINA", "PAPAJA", "KOKOS", "ANANAS", "AWOKADO", "JAGODA", "LIMONKA"] },
+    { id: "weather", name: "Pogoda", words: ["DESZCZ", "WIATR", "CHMURA", "BURZA", "GRAD", "ROSA", "MRÓZ", "GROM", "PIORUN", "WICHURA", "ZAWIEJA", "SUSZA", "POGODA", "UPAŁ"] },
+    { id: "sports", name: "Sport", words: ["SIATKA", "TENIS", "HOKEJ", "BOKS", "GOLF", "RUGBY", "KARATE", "JUDO", "POLO", "SZACHY", "SKOKI", "BIEGI", "KRYKIET", "SURFING"] },
+    { id: "home", name: "W domu", words: ["SOFA", "LAMPA", "ZEGAR", "LUSTRO", "PODUSZKA", "OKNO", "DRZWI", "DYWAN", "CZAJNIK", "KOC", "REGAL", "SZAFA", "FOTEL", "KANAPA"] },
+  ],
 };

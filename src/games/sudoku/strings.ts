@@ -589,6 +589,84 @@ const own: Record<Locale, Own> = {
       ],
     },
   },
+  pl: {
+    won: "Rozwiązane!",
+    lost: "Koniec żyć",
+    lostBody:
+      "Trzy błędy i jezioro wygrywa tę rundę. Weź oddech i spróbuj jeszcze raz.",
+    help: "Wybierz pole, potem cyfrę. Włącz Notatki, żeby zapisywać możliwości. Działają też strzałki i klawisze 1–9.",
+    dailyDone: "Dzisiejsze Sudoku rozwiązane. Nowa łamigłówka o północy.",
+    next: "Następna łamigłówka",
+    notes: "Notatki",
+    erase: "Wymaż",
+    undo: "Cofnij",
+    mistakes: "Błędy",
+    numberPad: "Cyfry",
+    remaining: (d, n) => `${d}, zostało: ${n}`,
+    cell: (r, c, v) => `Wiersz ${r}, kolumna ${c}, ${v}`,
+    empty: "puste",
+    teach: {
+      unit: units(
+        (n) => ({ name: `wiersz ${n}`, at: `w wierszu ${n}` }),
+        (n) => ({ name: `kolumna ${n}`, at: `w kolumnie ${n}` }),
+        (p) => ({ name: `blok (${p})`, at: `w bloku (${p})` }),
+        [
+          "lewy górny",
+          "górny środkowy",
+          "prawy górny",
+          "lewy środkowy",
+          "środek",
+          "prawy środkowy",
+          "lewy dolny",
+          "dolny środkowy",
+          "prawy dolny",
+        ],
+      ),
+      wrong: (d, clash) =>
+        clash
+          ? `Cyfra ${d} koliduje z zakreśloną cyfrą ${d}. Dotknij Wymaż, żeby ją usunąć.`
+          : `Cyfra ${d} tu nie pasuje. Dotknij Wymaż, żeby ją usunąć.`,
+      last: (u, d) =>
+        `${cap(u.name)} ma już wszystkie cyfry oprócz ${d}, więc ${d} trafia na jedyne puste pole.`,
+      naked: (parts, d) =>
+        `${parts.map((p) => `${cap(p.u.name)} ma ${list(p.ds, "i")}.`).join(" ")} Dla tego pola zostaje więc tylko ${d}.`,
+      hidden: (u, d, n) =>
+        `${cap(u.at)} cyfra ${d} może wejść tylko tutaj. ${n === 1 ? `Zakreślona cyfra ${d} blokuje` : `Zakreślone cyfry ${d} blokują`} wszystkie pozostałe puste pola.`,
+      pointing: (from, to, e, unit, d) =>
+        `${cap(from.at)} cyfra ${e} musi trafić na jedno z kropkowanych pól, a wszystkie leżą ${to.at}. Żadne inne pole ${to.at} nie może więc mieć cyfry ${e}${unit ? `, więc dla cyfry ${d} ${unit.at} zostaje tylko to miejsce.` : `, a w tym polu zostaje tylko ${d}.`}`,
+      pair: (inU, a, b, unit, d) =>
+        `Dwa kropkowane pola ${inU.at} mogą mieć tylko ${a} albo ${b}, więc te cyfry są zajęte. ${unit ? `Zostaje więc tylko to miejsce dla cyfry ${d} ${unit.at}.` : `Tu nie może być ${a} ani ${b}, więc musi być ${d}.`}`,
+      reveal: (d) =>
+        `Tu potrzebny jest zaawansowany trik, więc podpowiadam: wpisz cyfrę ${d} w świecące pole.`,
+    },
+    shareText: (n, diff, time, score, m, streak) =>
+      `GameLake Sudoku dnia #${n} (${diff})\n⏱ ${time} · ⭐ ${score} pkt · ❌ ${m} · 🔥 seria: ${streak}\ngamelake.com/games/sudoku/`,
+    race: {
+      intro: "To samo Sudoku dla was obojga. Wygrywa ten, kto pierwszy poprawnie wypełni planszę!",
+      help: "Ta sama łamigłówka, bez podpowiedzi i bez żyć. Wypełnij wszystkie pola, a gra sprawdzi twoją planszę. Notatki działają jak zwykle.",
+      wrong: (n) => (n === 1 ? "1 pole jest błędne. Znajdź je!" : `Błędne pola: ${n}. Znajdź je!`),
+    },
+    hop: {
+      idle: [
+        "Wybierz pole. Ja liczę punkty!",
+        "Cyfry mnie cieszą.",
+      ],
+      think: [
+        "Poszukaj wiersza, który jest prawie pełny.",
+        "Której cyfry brakuje w tym bloku?",
+      ],
+      nervous: [
+        "Ups! Ta cyfra jest już gdzieś obok.",
+        "Uważaj, jeszcze jedna wpadka i jesteśmy mokrzy!",
+      ],
+      happy: ["Wiersz gotowy!", "Ale ci idzie!", "Ten blok gotowy!"],
+      win: ["Rozwiązane! Geniusz ze stawu!", "Każda cyfra na swoim miejscu. Wow!"],
+      lost: [
+        "Trzy wpadki… spróbujmy jeszcze raz.",
+        "Tym razem cyfry nas pokonały. Rewanż?",
+      ],
+    },
+  },
 };
 
 export const suStrings: Record<Locale, SuStrings> = Object.fromEntries(

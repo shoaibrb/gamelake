@@ -32,7 +32,7 @@ from collections import defaultdict, deque
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "src", "games", "wordladder", "words")
 WG = os.path.join(ROOT, "src", "games", "wordguess", "words")
-LOCALES = ["en", "es", "pt", "tr", "fr", "de"]
+LOCALES = ["en", "es", "pt", "tr", "fr", "de", "pl"]
 LENGTHS = [3, 4, 5]
 
 ALPHABET = {
@@ -42,6 +42,7 @@ ALPHABET = {
     "fr": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
     "de": "ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ",
     "tr": "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ",
+    "pl": "AĄBCĆDEĘFGHIJKLŁMNŃOÓPQRSŚTUVWXYZŹŻ",
 }
 VOWELS = {
     "en": "AEIOUY",
@@ -50,6 +51,7 @@ VOWELS = {
     "fr": "AEIOUY",
     "de": "AEIOUÄÖÜY",
     "tr": "AEIİOÖUÜ",
+    "pl": "AĄEĘIOÓUY",
 }
 
 # Steps (par) per length: Easy 3 letters 3–4 steps, Medium 4 letters 4–5, Hard 5 letters 5–7.
@@ -73,6 +75,8 @@ def normalize(w, locale):
     elif locale == "de":
         if "ß" in w:
             return None
+        u = w.upper()
+    elif locale == "pl":
         u = w.upper()
     elif locale == "es":
         u = strip_marks(w.upper().replace("Ñ", "\u0001")).replace("\u0001", "Ñ")
@@ -216,11 +220,11 @@ def read_dic(locale, src):
     low = set()  # forms of lowercase entries
     cap = {}  # German nouns: form -> True if the entry looks like a name or place
     stems = set()
-    lower_re = re.compile(r"^[a-zàâäçéèêëíìîïñóòôöúùûüığşœæ]+$")
+    lower_re = re.compile(r"^[a-zàâäçéèêëíìîïñóòôöúùûüığşœæąćęłńśźż]+$")
     cap_re = re.compile(r"^[A-ZÄÖÜ][a-zäöüß]+$")
     rude = set()  # forms of entries the dictionary marks "never suggest" (mostly crude words)
     names = set()  # capitalized entries: names and places (or, in German, also nouns)
-    name_re = re.compile(r"^[A-ZÀ-ÝÇĞİŞÖÜ][a-zà-ÿçğışöüñœ]+$")
+    name_re = re.compile(r"^[A-ZÀ-ÝÇĞİŞÖÜĄĆĘŁŃŚŹŻ][a-zà-ÿçğışöüñœąćęłńśźż]+$")
     with open(os.path.join(base, "index.dic"), encoding="utf-8", errors="replace") as f:
         first = True
         for line in f:
@@ -311,6 +315,7 @@ EXTRA_BAD = {
            "zob", "zizi", "teub", "pine", "nichon", "gode", "foutre", "baise", "baiser", "pédé", "nègre", "salope"],
     "de": ["arsch", "fick", "ficke", "fickt", "titte", "furz", "kacke", "piss", "pisse", "nazi", "nazis", "sex",
            "porno", "hure", "huren", "möse", "fotze", "neger", "schwul", "kack", "scheiß", "pimmel"],
+    "pl": ["kurwa", "chuj", "pizda", "jebac", "jebać", "dupa", "dupy", "cipa", "cipka", "kutas", "pierd", "sraka", "srac", "srać", "szczac", "szczać", "gówno", "gowno", "szmata", "szmaty", "pedal", "pedał", "cwel", "dziwka", "dziwki", "zabic", "zabić", "zabij", "trup", "trupy", "smierc", "śmierć", "wojna", "bomba", "bomby", "narkotyk", "heroina", "koka", "seks", "sexy", "nazi", "gej", "pijak", "wódka", "wodka", "piwo", "wino", "krew", "nienawiść", "cyc", "cycki", "dupek", "fiut", "pieprz", "kupa", "sikac", "sikać", "rzygac", "rzygać", "pupa", "tyłek", "tylek", "idiota", "głupi", "glupi", "gruby", "brzydki"],
 }
 # Crude or grim words: accepted when typed (if the dictionary has them), but never part of a planned route,
 # never a start or target, and never what Hops suggests.
@@ -346,6 +351,7 @@ CRUDE = {
            "waffe", "bombe", "sex", "sexy", "nazi", "mist", "gott", "papst", "nonne", "rum", "gin", "wein", "bier",
            "krieg", "hass", "doof", "blöd", "dumm", "fett", "schwein", "ratte", "po", "popo", "busen", "tittchen",
            "kuss", "küss", "mord", "morde", "blut", "pisse", "hintern", "rotz"],
+    "pl": ["kupa", "siki", "pierdy", "rzyg", "nagi", "naga", "nagie", "pijany", "zabity", "martwy", "martwa", "broń", "bron", "krwawy", "zwłoki", "zwloki", "cycek", "łono", "lono", "fajka", "sraczka"],
 }
 # Names the dictionaries list as ordinary words.
 NAMES = {
@@ -355,6 +361,7 @@ NAMES = {
     "tr": ["ali", "ayşe", "can", "ece", "nur", "ufuk", "deniz", "emre"],
     "fr": ["york", "paul", "jean", "anne", "marc", "luc", "eric", "rose", "max"],
     "de": ["york", "paul", "hans", "anna", "otto", "uwe", "jan", "eva", "max", "tom"],
+    "pl": ["adam", "ewa", "jan", "ola", "ala", "kuba", "piotr", "marek", "anna", "tomek", "basia", "kasia", "zosia", "jaś", "stas", "olek", "jola", "ela", "ada"],
 }
 NOT_ANSWER = {
     "en": ["ahem", "jeez", "gosh", "dang", "darn", "heck", "oops", "ouch", "hush", "thee", "sire", "mama", "scum", "yen", "doc", "cam", "sub", "rig", "thy", "cos", "aye", "gee", "yup", "woo", "boo", "con", "pro", "per", "nor", "bye", "yea", "aha", "via",
@@ -410,6 +417,7 @@ NOT_ANSWER = {
            "doch", "noch", "auch", "nur", "schon", "dann", "denn", "wenn", "aber", "oder", "also", "hier", "dort",
            "alle", "alles", "nichts", "etwas", "doof", "blöd", "dumm", "fett", "hässlich", "schwein", "ratte", "kot",
            "pipi", "pups", "mist"],
+    "pl": ["the", "ale", "bez", "dla", "nad", "pod", "przy", "oraz", "albo", "czy", "jak", "gdy", "tam", "tu", "tak", "nie", "był", "była", "było", "były", "jest", "są", "być", "jego", "jej", "ich", "nas", "was", "mnie", "nam", "wam", "tobie", "cię", "ciebie", "mój", "twój", "swój", "moja", "twoja", "nasz", "wasz", "ten", "ta", "to", "te", "ci", "tych", "tego", "temu", "tej", "tym", "taki", "taka", "takie", "który", "która", "które", "kto", "kogo", "komu", "czyj", "co", "czego", "czemu", "kiedy", "gdzie", "skąd", "dokąd", "ach", "och", "ech", "eee", "hej", "cześć", "czesc", "dzięki", "dzieki", "halo", "aha", "ojej", "ups", "mama", "tata", "mamo", "tato", "pan", "pani", "boga", "bóg", "bog", "jezus", "ksiądz", "papież", "papiez"],
 }
 
 

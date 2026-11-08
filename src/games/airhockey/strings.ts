@@ -426,4 +426,65 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
         "Spiel mit Hilfe: Das ist Training und zählt nicht für deine Bilanz.",
     },
   },
+  pl: {
+    help: "Rusz myszką, by przesuwać nenufar. Wbij perłę do bramki Hopsa. Pierwszy do 7 wygrywa.",
+    helpTouch:
+      "Przeciągaj nenufar po swojej połowie stołu. Wbij perłę do bramki Hopsa. Pierwszy do 7 wygrywa.",
+    help2p:
+      "Gracz 1: mysz lub W A S D. Gracz 2: strzałki. Pierwszy do 7 wygrywa.",
+    help2pTouch:
+      "Każdy gracz przeciąga nenufar po swojej połowie. Pierwszy do 7 wygrywa.",
+    start: "Kliknij, by zacząć",
+    startTouch: "Dotknij, by zacząć",
+    start2p: "Dotknij, by zagrać",
+    paused: "Pauza: dotknij, by grać",
+    pause: "Pauza",
+    resume: "Wznów",
+    goal: "Gol!",
+    you: "Ty",
+    hop: "Hops",
+    p1: "G1",
+    p2: "G2",
+    firstTo: (n) => `Pierwszy do ${n}`,
+    score: "Wynik",
+    bestShot: "Najmocniejszy strzał",
+    keys: "Mysz · W A S D · P",
+    keys2p: "G1: mysz / W A S D · G2: strzałki",
+    quips: {
+      start: [
+        "Start! Perła jest po twojej stronie!",
+        "Jedziemy z cymbergajem!",
+        "Patrz, jak mknie mój nenufar!",
+      ],
+      youScore: [
+        "Plusk! Piękny strzał!",
+        "Ej, ten był szybki!",
+        "Masz mnie!",
+      ],
+      hopScores: ["Gol dla Hopsa!", "Hehe, tuż obok ciebie!", "Jest jeden!"],
+      bigShot: ["Wow, ale smash!", "Ta perła leci!"],
+      save: ["Obroniłem!", "Nie tym razem!"],
+      matchPoint: "Piłka meczowa dla ciebie!",
+      hopMatchPoint: "Piłka meczowa dla mnie!",
+      p1Scores: ["Gracz 1 zdobywa gola!", "Punkt dla Gracza 1!"],
+      p2Scores: ["Gracz 2 zdobywa gola!", "Punkt dla Gracza 2!"],
+    },
+    teach: {
+      hello:
+        "Pokażę ci, gdzie stać i gdzie strzelać. Perła porusza się trochę wolniej, gdy uczę.",
+      defend:
+        "Stań na linii między perłą a swoją bramką: wtedy prosty strzał uderzy w twój nenufar.",
+      block:
+        "Leci na ciebie! Przesuń się na świecące miejsce przed bramką, by ją zablokować.",
+      straight:
+        "Za moim nenufarem jest luka: uderz perłę prosto wzdłuż kropkowanej linii.",
+      bank: "Blokuję środek, więc odbij: puść perłę od bandy wzdłuż kropkowanej linii.",
+      around:
+        "Perła jest za tobą: obejdź ją, żeby nie wbić jej do własnej bramki.",
+      reach:
+        "Przeciągnij nenufar przez perłę, nie tylko jej dotykaj: prędkość nenufara staje się jej prędkością.",
+      practice:
+        "Mecz z trenerem: to trening, więc nie liczy się do twojego rekordu.",
+    },
+  },
 };

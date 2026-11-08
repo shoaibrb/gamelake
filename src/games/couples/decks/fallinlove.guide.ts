@@ -146,4 +146,28 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Wie lange dauert es?", "Plant für alle 36 Karten 45 Minuten bis eine Stunde ein. Ihr könnt auch ein Set pro Abend spielen, also verteilt auf drei Abende."],
     ],
   },
+  pl: {
+    intro:
+      "Zagraj online za darmo w 36 pytań do zakochania z partnerem, osobą z randki albo przyjacielem. Pytania pochodzą z badania nad bliskością z 1997 roku, które przeprowadził psycholog Arthur Aron ze współpracownikami, a głośno zrobiło się o nich po eseju w New York Timesie z 2015 roku. Graj na jednym telefonie albo razem online przez link. Nic nie musisz pobierać ani zakładać konta. Pytania sformułowaliśmy po swojemu, ale w tej samej, coraz głębszej kolejności. 36 kart w 3 zestawach po 12: lekkie i ciekawe, bliższe, a na końcu głębokie.",
+    howTo: [
+      "Wybierz sposób gry: jeden telefon przekazywany sobie nawzajem albo Online (wybierz Zagraj ze znajomym i wyślij link). Potem naciśnij Start.",
+      "Czytajcie karty na głos, na zmianę. Oboje na nie odpowiadacie, krótko albo obszernie, jak wam pasuje.",
+      "Idźcie po kolei. Karty celowo nie są tasowane: Zestaw I jest lekki, Zestaw II zbliża was do siebie, a Zestaw III sięga głęboko.",
+      "Na niektórych kartach jest małe zadanie dla was obojga, na przykład powiedzenie, co w sobie lubicie. Zróbcie je, zanim pójdziecie dalej.",
+      "Dodatkowo na koniec: usiądźcie naprzeciw siebie i przez cztery minuty patrzcie sobie w oczy, w milczeniu. Jeśli trzeba, śmiejcie się.",
+    ],
+    tips: [
+      "Słuchaj więcej, niż układasz w głowie swoją odpowiedź. Karty działają dlatego, że skupiacie się na sobie nawzajem.",
+      "Pomiń to, co wydaje się zbyt osobiste. Możesz przeskoczyć kartę albo odpowiedzieć krócej. Nikt nie liczy punktów.",
+      "Jeśli jakaś historia potrzebuje miejsca, odłóżcie telefon na minutę. Najlepsze momenty często zdarzają się już po odpowiedzi.",
+      "Sprawdzi się u nowych i długich par, na pierwszej randce i wśród bliskich przyjaciół. Zestaw III zostaw na moment, gdy oboje czujecie się swobodnie.",
+    ],
+    faq: [
+      ["Skąd się wzięło 36 pytań?", "Pochodzą z badania z 1997 roku, które przeprowadził Arthur Aron ze współpracownikami, żeby sprawdzić, jak rośnie bliskość między ludźmi. Obcych sobie ludzi łączono w pary, a oni przez około 45 minut na zmianę odpowiadali na coraz bardziej osobiste pytania. Lista stała się słynna po eseju w New York Timesie z 2015 roku. Karty w grze mają nasze własne sformułowania."],
+      ["Czy 36 pytań sprawi, że się w sobie zakochamy?", "Nie ma gwarancji. W badaniu pary po tych 45 minutach czuły się sobie bliższe niż te, które prowadziły zwykłą pogawędkę, ale bliskość to jeszcze nie miłość. Potraktuj to jako miły sposób na rozmowę o rzeczach, na które na co dzień często brakuje czasu."],
+      ["Czy musimy patrzeć sobie w oczy przez cztery minuty?", "Nie, to tylko zabawny dodatek. Wiele osób odbiera to bardzo intensywnie, więc spróbujcie tylko wtedy, gdy oboje macie na to ochotę. Dwie minuty albo przytulenie sprawdzą się tak samo dobrze."],
+      ["Czy możemy zagrać w 36 pytań online jako para?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij partnerowi link. Każde gra na swoim telefonie i widzi tę samą kartę w tej samej chwili. Możecie też grać na jednym telefonie i czytać na zmianę."],
+      ["Ile to trwa?", "Na wszystkie 36 kart przygotujcie od 45 minut do godziny. Możecie też grać po jednym zestawie, na przykład w trzy wieczory."],
+    ],
+  },
 };

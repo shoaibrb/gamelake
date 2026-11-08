@@ -101,4 +101,19 @@ export const snakeTeach: Record<Locale, SnakeTeachStrings> = {
         stuck: "Eng hier! Nimm die Seite mit dem meisten Platz und lass deinen Schwanz eine Lücke öffnen.",
       })[k],
   },
+  pl: {
+    hello: "Trochę zwolnię grę i pokażę ci bezpieczną drogę do jedzenia. Idź za strzałką!",
+    practice: "Tryb „Naucz mnie” był włączony, więc ten wynik to trening i nie trafi do rankingu.",
+    on: (k) =>
+      ({
+        food: "Droga do jedzenia jest wolna. Idź za kropkami.",
+        tail: "Podążaj za ogonem. Miejsce za nim stale się zwalnia, więc tam nie utkniesz.",
+        corner: "Nie jedź prosto na jedzenie: tam czeka kieszeń mniejsza niż ty. Objedź ją dookoła.",
+        longWay: "Jedzenie jest za twoim ciałem. Wybierz długą drogę dookoła, zamiast przeciskać się obok siebie.",
+        wrap: "Tu nie ma ścian: wyjedź przez krawędź, a pojawisz się po drugiej stronie, bliżej jedzenia.",
+        wall: "Na poziomie Trudny ściany są twarde. Skręć teraz, zanim głowa dotrze do krawędzi.",
+        edges: "Masz już długiego węża. Płyń wzdłuż krawędzi i zostaw środek wolny do skrętów.",
+        stuck: "Ciasno! Wybierz drogę z największą ilością miejsca i poczekaj, aż ogon odsłoni lukę.",
+      })[k],
+  },
 };

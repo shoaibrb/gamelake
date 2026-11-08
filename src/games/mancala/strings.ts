@@ -386,4 +386,61 @@ export const mcStrings: Record<Locale, MancalaStrings> = {
       title: "Kalaha-Tagesrätsel",
     },
   },
+  pl: {
+    help: "Stuknij jeden ze swoich dołków, żeby rozsiać kamienie po jednym w prawo. Jeśli ostatni kamień wpadnie do twojego magazynu, grasz jeszcze raz!",
+    you: "Ty",
+    p1: "Gracz 1",
+    p2: "Gracz 2",
+    foe2p: "przeciwnik",
+    pitLabel: (no, n) => `Dołek ${no}, kamienie: ${n}`,
+    store: (who, n) => `Magazyn (${who}): ${n}`,
+    stones: "kamienie",
+    youAgain: "Ostatni kamień trafił do twojego magazynu. Grasz jeszcze raz!",
+    hopAgain: "Prosto do mojego magazynu: gram jeszcze raz!",
+    playerAgain: (p) => `Magazyn! Gracz ${p} gra jeszcze raz.`,
+    youCapture: (n) => `Zbijasz kamienie: ${n}!`,
+    hopCapture: (n) => `Mam cię! Zbijam kamienie: ${n}.`,
+    playerCapture: (p, n) => `Gracz ${p} zbija kamienie: ${n}!`,
+    sweep:
+      "Rząd jest pusty! Kamienie z planszy trafiają do magazynów ich właścicieli.",
+    theyAgain: (n) => `${n} trafia do swojego magazynu i gra jeszcze raz.`,
+    theyCapture: (n, k) => `${n} zbija kamienie: ${k}.`,
+    quips: {
+      bigSow: [
+        "Ho, ho, ale długa wycieczka dookoła planszy!",
+        "Ale ruch kamieni!",
+      ],
+      hopCapture: ["Mam! Teraz są moje.", "Smakowite bicie!"],
+      yourCapture: ["Hej, to były moje kamienie!", "Au, tu mnie masz!"],
+    },
+    teach: {
+      extra:
+        "Wybierz ten dołek: ostatni kamień trafi do twojego magazynu, więc grasz jeszcze raz.",
+      chain:
+        "Wybierz ten dołek: kończy w twoim magazynie, a potem kolejny dołek może zrobić to samo. Dwa ruchy z rzędu!",
+      capture: (n) =>
+        `Wybierz ten dołek: ostatni kamień ląduje w twoim pustym dołku, więc zbijasz kamienie: ${n}.`,
+      protect: (n, f) =>
+        `W następnej turze ${f} może zbić te kamienie (${n}). Rozegraj je teraz, żeby były bezpieczne.`,
+      block: (n, f) =>
+        `Groziło ci zbicie kamieni: ${n}. Ten ruch wrzuca kamień do pustego dołka potrzebnego do bicia, więc zagrożenie znika.`,
+      finish: (n) =>
+        `Kamieni zostało mało, więc liczę do końca: to wygrywająca droga (teraz +${n} dla ciebie).`,
+      setup:
+        "Teraz nie ma dodatkowego ruchu, ale ten ruch go szykuje: w następnej turze jakiś dołek skończy prosto w twoim magazynie.",
+      safe: (f) => `Spokojny ruch: ${f} nie ma czego zbić.`,
+      keep: (f) =>
+        `Po sprawdzeniu kilku ruchów do przodu: tu zostaje ci najwięcej kamieni, a ${f} ma najmniej okazji.`,
+      practice:
+        "Gra z trenerem: to trening, więc nie liczy się do twojego rekordu.",
+    },
+    daily: {
+      intro:
+        "Łamigłówka dnia: wygraj z tej pozycji! Zagram idealnie, więc wybieraj każdy dołek z namysłem.",
+      won: "Rozwiązane! Pokonujesz moją najlepszą grę.",
+      lost: "Tym razem nie. Łamigłówka jest ta sama przez cały dzień: spróbuj jeszcze raz!",
+      retry: "Spróbuj jeszcze raz",
+      title: "Łamigłówka dnia: Mancala",
+    },
+  },
 };

@@ -1,0 +1,183 @@
+import type { LegalSet } from "./types";
+
+const pl: LegalSet = {
+  updatedLabel: "Ostatnia aktualizacja",
+  about: {
+    title: "O GameLake",
+    description: "GameLake to darmowy serwis z grami w przeglądarce: klasyczne gry logiczne, słowne i planszowe stworzone z myślą o telefonach, w siedmiu językach.",
+    sections: [
+      {
+        heading: "Darmowe gry, które świetnie sprawdzają się na telefonie",
+        body: [
+          "GameLake to mały, niezależny serwis z grami. Każda gra tutaj jest nasza własna: na razie 24 klasyki, od Pasjansa, Pająka, FreeCella, Mahjonga i Sapera po Sudoku, Krzyżówkę, Zgadnij słowo, Szachy, Warcaby, Chińczyka, Domino, Puzzle i Nonogramy, a kolejne w drodze. W grach logicznych znajdziesz przycisk Naucz mnie, który pokazuje następny ruch i wyjaśnia, dlaczego jest dobry. Działają od razu w przeglądarce na telefonie, tablecie i komputerze, bez pobierania i bez rejestracji.",
+          "Każda gra jest projektowana przede wszystkim pod dotyk, więc na telefonie gra się w nią jak w aplikację, a z myszką i klawiaturą działa tak samo dobrze.",
+        ],
+      },
+      {
+        heading: "Poznaj Hopsa",
+        body: [
+          "Hops to żółw, który mieszka nad jeziorem. Kibicuje ci, poci się, gdy w pobliżu pojawia się rozdymka, gra z tobą w gry planszowe i zbiera kapelusze, gdy zdobywasz kolejne poziomy.",
+        ],
+      },
+      {
+        heading: "Siedem języków, a nie tylko tłumaczenia",
+        body: [
+          "GameLake jest dostępny po angielsku, hiszpańsku, portugalsku, turecku, francusku, niemiecku i polsku. Gry słowne korzystają z prawdziwych list słów i haseł napisanych osobno dla każdego języka, więc polska krzyżówka to naprawdę polska krzyżówka.",
+        ],
+      },
+      {
+        heading: "Graj po swojemu",
+        body: [
+          "Możesz grać jako gość, bez wypełniania czegokolwiek. Twoje postępy są zapisywane na twoim urządzeniu, a wyniki pojawiają się w rankingach pod zabawnym pseudonimem. Jeśli chcesz zachować postępy na różnych urządzeniach, możesz założyć konto, podając tylko nazwę użytkownika i hasło.",
+        ],
+      },
+      {
+        heading: "Kontakt",
+        body: ["Masz pomysły, znalazłeś błąd albo masz pytanie? Napisz na hello@gamelake.com. Czytamy wszystko."],
+      },
+      {
+        heading: "Podziękowania",
+        body: ["Listy słów do gry Zgadnij słowo powstały na podstawie danych o częstotliwości występowania słów z projektu wordfreq autorstwa Robyn Speer i współtwórców, udostępnionych na licencji CC BY-SA 4.0."],
+      },
+    ],
+  },
+  privacy: {
+    title: "Polityka prywatności",
+    description: "Jakie dane przechowuje GameLake, po co i jak je usunąć.",
+    updated: "2026-11-07",
+    sections: [
+      {
+        heading: "W skrócie",
+        body: [
+          "GameLake zbiera jak najmniej danych. Żeby grać, nie musisz podawać imienia ani adresu e-mail. Nie sprzedajemy twoich danych, nie używamy reklam ani plików cookie do śledzenia, a konto i wyniki możesz usunąć w każdej chwili.",
+        ],
+      },
+      {
+        heading: "Kto prowadzi GameLake",
+        body: ["GameLake (gamelake.com) jest prowadzony przez [Escenders](https://escenders.com), który odpowiada za dane opisane w tym dokumencie. Kontakt: hello@gamelake.com."],
+      },
+      {
+        heading: "Co jest przechowywane na twoim urządzeniu",
+        body: [
+          "Żeby gry działały, zapisujemy kilka rzeczy w pamięci lokalnej (local storage) twojej przeglądarki: postępy w grach i zapisane partie, ustawienia, takie jak dźwięk, twój poziom, punkty XP i kapelusze Hopsa oraz, gdy skończysz grę, losowy klucz sesji, który łączy to urządzenie z twoim profilem gościa lub kontem.",
+          "Te dane zostają na twoim urządzeniu. Możesz je usunąć w każdej chwili, czyszcząc dane tej strony w przeglądarce.",
+        ],
+      },
+      {
+        heading: "Co jest przechowywane na naszych serwerach",
+        body: [
+          "Profil gracza: losowy identyfikator gracza, twój pseudonim (losowy, np. „Ripple902”, dopóki go nie zmienisz), twój poziom, wybrany kapelusz i postępy w grach, żeby można je było przywrócić na innym urządzeniu. Zapisujemy też przybliżony kraj (dwuliterowy kod od Cloudflare, nigdy adres IP ani miasto), widoczny dla naszego zespołu obok twojego profilu.",
+          "Konto (tylko jeśli je założysz): twoja nazwa użytkownika i bezpiecznie zahaszowane hasło. Nigdy nie przechowujemy samego hasła i nie prosimy o adres e-mail.",
+          "Wyniki: gra, tryb, wynik, informacja, czy wygrałeś, i kiedy grałeś, żeby działały rankingi i twoja historia. Twój pseudonim, kapelusz i poziom są publicznie widoczne w rankingach.",
+          "Anonimowe statystyki użycia: codziennie liczymy, ile razy otwarto strony oraz ile razy rozpoczęto i ukończono gry, z podziałem na język i typ urządzenia (telefon, tablet lub komputer). Te liczby nie są powiązane z tobą, twoim urządzeniem ani adresem IP. Żeby odróżnić odwiedzających od odsłon stron, każda wizyta dostaje też dzienny kod odwiedzającego: jednokierunkowy kod utworzony z twojego adresu IP i typu przeglądarki, zmieszanych z losowym kluczem, który zmienia się codziennie, a potem jest usuwany. Nigdy nie przechowujemy adresu IP; kodu nie da się powiązać z tobą, jest inny każdego dnia i jest usuwany po 35 dniach.",
+          "Zapisy bezpieczeństwa: żeby uniemożliwić zgadywanie haseł lub zalewanie serwisu zapytaniami, krótko zapisujemy adres IP użyty przy próbach logowania, rejestracji i tworzenia konta gościa. Te zapisy są usuwane po 24 godzinach.",
+        ],
+      },
+      {
+        heading: "Jeśli zgłaszasz grę",
+        body: [
+          "Gdy wysyłasz grę przez stronę Dla twórców, zapisujemy twoje imię lub nazwę studia, twój adres e-mail, tytuł, opis, kategorię i języki gry, podane przez ciebie linki, język strony oraz czas wysłania. Używamy tego wyłącznie do oceny gry i odpowiedzi do ciebie, za twoją zgodą. Nie dodajemy cię do żadnej listy mailingowej.",
+          "Zgłoszenia przechowujemy do 12 miesięcy po zakończeniu ich oceny, a w przypadku gier, które publikujemy, dłużej (żeby podać twoje autorstwo). Napisz do nas na hello@gamelake.com, a usuniemy twoje zgłoszenie wcześniej. Żeby ograniczyć spam, adres IP użyty do wysłania formularza jest przechowywany w naszych zapisach bezpieczeństwa do 24 godzin.",
+          "Gry osadzone: gdy gra z GameLake jest osadzona na innej stronie, liczymy, ile razy ładuje się dziennie i na której stronie (tylko nazwa domeny), oraz ile różnych osób ją danego dnia widziało, korzystając z tego samego dziennego kodu odwiedzającego. Osadzone gry nie tworzą profilu gracza ani nie wysyłają wyników; postępy zostają w przeglądarce.",
+        ],
+      },
+      {
+        heading: "Po co tego używamy",
+        body: [
+          "Używamy tych danych wyłącznie do prowadzenia gier, zapisywania twoich postępów, wyświetlania rankingów, dbania o bezpieczeństwo serwisu i sprawdzania, jakie gry lubią gracze. Naszą podstawą prawną jest świadczenie usługi, o którą prosisz, oraz nasz prawnie uzasadniony interes w zapewnieniu jej bezpieczeństwa i ulepszaniu.",
+        ],
+      },
+      {
+        heading: "Pliki cookie",
+        body: [
+          "GameLake nie używa plików cookie do samej gry. Ustawiamy jedno cookie bezpieczeństwa dla administratorów serwisu. Korzystamy też z Google Analytics (Google Ireland Limited i Google LLC), który ustawia pliki cookie _ga i _ga_ z dodatkowym kodem. Są ważne do 2 lat i pomagają nam zobaczyć, z jakich stron i gier korzystają gracze, przy zanonimizowanym adresie IP. Tam, gdzie prawo wymaga twojej zgody (UE/EOG, Wielka Brytania, Szwajcaria, Turcja i Brazylia), pytamy raz, w małym powiadomieniu, i nic od Google nie jest ładowane, dopóki się nie zgodzisz; „Odrzuć” działa tak samo jak „Akceptuj”. W innych miejscach, w tym w Stanach Zjednoczonych, Google Analytics działa, dopóki z niego nie zrezygnujesz. Wszędzie możesz w każdej chwili zmienić swój wybór w „Ustawieniach plików cookie” w stopce (odrzucenie usuwa pliki cookie), a my respektujemy sygnał Global Privacy Control z twojej przeglądarki. Jeśli w przyszłości dodamy reklamy, poprosimy o twoją zgodę tam, gdzie wymaga tego prawo, i wcześniej zaktualizujemy tę politykę.",
+        ],
+      },
+      {
+        heading: "Kto jeszcze przetwarza dane",
+        body: [
+          "Serwis jest hostowany przez Cloudflare, który dostarcza strony i przechowuje bazę danych. Jak każdy dostawca hostingu, Cloudflare przetwarza twój adres IP, żeby dostarczyć serwis i chronić go przed atakami. Jeśli zaakceptujesz pliki cookie analityczne, Google (Google Analytics) otrzymuje też informacje o twoich odsłonach stron i zanonimizowany adres IP oraz działa jako nasz podmiot przetwarzający; dane mogą być przekazywane poza twój kraj z zastosowaniem standardowych zabezpieczeń Google. Poza tym nie udostępniamy twoich danych nikomu innemu.",
+        ],
+      },
+      {
+        heading: "Jak długo je przechowujemy",
+        body: [
+          "Twój profil, konto i wyniki przechowujemy, dopóki ich nie usuniesz. Gracze-goście, którzy bardzo długo nie grali, mogą zostać usunięci. Zapisy bezpieczeństwa są usuwane po 24 godzinach.",
+        ],
+      },
+      {
+        heading: "Twoje wybory i prawa",
+        body: [
+          "Na stronie Moje gry możesz w każdej chwili zmienić pseudonim, wylogować się albo usunąć konto razem ze wszystkimi wynikami. W zależności od miejsca zamieszkania możesz mieć też prawo dostępu do swoich danych, ich sprostowania, przeniesienia lub usunięcia albo sprzeciwu wobec ich przetwarzania; napisz na hello@gamelake.com, a pomożemy. Możesz też złożyć skargę do organu nadzorczego ds. ochrony danych w swoim kraju (w Polsce jest to Prezes Urzędu Ochrony Danych Osobowych).",
+        ],
+      },
+      {
+        heading: "Dzieci",
+        body: [
+          "GameLake to serwis dla ogółu odbiorców i każdy może grać jako gość. Nie zbieramy świadomie danych osobowych od dzieci poniżej 13. roku życia ponad to, co jest potrzebne do prowadzenia gier. Jeśli uważasz, że dziecko założyło konto, skontaktuj się z nami, a je usuniemy.",
+        ],
+      },
+      {
+        heading: "Zmiany",
+        body: ["Jeśli zmienimy sposób postępowania z danymi, zaktualizujemy tę stronę i datę na samej górze."],
+      },
+    ],
+  },
+  terms: {
+    title: "Regulamin",
+    description: "Proste zasady korzystania z GameLake.",
+    updated: "2026-11-01",
+    sections: [
+      {
+        heading: "Korzystanie z GameLake",
+        body: [
+          "Z GameLake można korzystać za darmo do osobistej rozrywki. Grając, akceptujesz ten regulamin. Jeśli się z nim nie zgadzasz, nie korzystaj z serwisu.",
+        ],
+      },
+      {
+        heading: "Konta i pseudonimy",
+        body: [
+          "Nie udostępniaj nikomu swojego hasła; odpowiadasz za to, co dzieje się na twoim koncie. Pseudonimy są publicznie widoczne w rankingach, więc nie używaj nazw obraźliwych, podszywających się pod kogoś ani zawierających dane osobowe. Możemy zmienić dowolny pseudonim lub usunąć dowolne konto, które łamie te zasady.",
+        ],
+      },
+      {
+        heading: "Graj fair",
+        body: [
+          "Nie oszukuj, nie używaj botów ani skryptów, nie wysyłaj fałszywych wyników i nie próbuj zepsuć, przeciążyć ani uzyskać nieautoryzowanego dostępu do serwisu. Możemy usuwać wyniki i zawieszać graczy, którzy to robią.",
+        ],
+      },
+      {
+        heading: "Nasze treści",
+        body: [
+          "Gry, grafiki, postacie (w tym Hops), teksty i kod w GameLake należą do GameLake. Chętnie widzimy udostępniane linki i zrzuty ekranu, ale nie kopiuj ani nie publikuj ponownie gier ani grafik.",
+        ],
+      },
+      {
+        heading: "Osadzanie naszych gier",
+        body: [
+          "Możesz bezpłatnie osadzać własne gry GameLake na swojej stronie, używając kodu z przycisku Osadź lub ze strony Dla twórców. Zostaw ramkę, pasek GameLake i link do źródła bez zmian: nie przycinaj ich, nie zasłaniaj, nie nakładaj niczego na nie ani nie ukrywaj, nie przedstawiaj gier jako własnych i nie osadzaj ich na stronach z treściami nielegalnymi, dla dorosłych, szerzącymi nienawiść lub związanymi z hazardem. Osadzenie nie daje ci żadnych praw do gier poza wyświetlaniem ich w ten sposób. Możemy wyłączyć osadzanie na stronach, które łamią te zasady (gra zostaje wtedy zastąpiona linkiem do zagrania w nią w GameLake), oraz w każdej chwili zmieniać lub wycofywać gry.",
+        ],
+      },
+      {
+        heading: "Zgłaszanie gier",
+        body: [
+          "Jeśli wyślesz nam grę, zachowujesz prawa autorskie. Udzielasz GameLake bezpłatnej, niewyłącznej licencji, ważnej na całym świecie, na hostowanie, adaptowanie, tłumaczenie i wyświetlanie gry z oznaczeniami GameLake, w tym w osadzeniach na innych stronach, i potwierdzasz, że masz prawa do wszystkiego, co w niej jest. W zamian podajemy twoje autorstwo, z imieniem i linkiem, na stronie gry oraz w naszych podziękowaniach. Nie płacimy za zgłoszenia i nie mamy obowiązku publikować żadnej gry. Przyjęte gry oceniamy i odbudowujemy sami; przesłany kod nigdy nie działa w GameLake bez sprawdzenia.",
+        ],
+      },
+      {
+        heading: "Brak gwarancji",
+        body: [
+          "Dokładamy starań, żeby GameLake działał sprawnie, ale serwis jest udostępniany w stanie, w jakim jest, bez gwarancji. Postępy zapisane tylko na twoim urządzeniu mogą przepaść, jeśli dane przeglądarki zostaną wyczyszczone. W zakresie dozwolonym przez prawo GameLake nie ponosi odpowiedzialności za żadne straty wynikające z korzystania z serwisu.",
+        ],
+      },
+      {
+        heading: "Zmiany",
+        body: [
+          "Możemy od czasu do czasu aktualizować gry i ten regulamin. Data na górze pokazuje najnowszą wersję. Pytania? Napisz na hello@gamelake.com.",
+        ],
+      },
+    ],
+  },
+};
+
+export default pl;

@@ -179,7 +179,7 @@ export function legacyDone(game: string, day: string): boolean {
   };
   if (own[game]) return stored(`gl-${own[game]}-daily-${day}`);
   if (game === "wordguess") {
-    for (const l of ["en", "es", "pt", "tr", "fr", "de"]) {
+    for (const l of ["en", "es", "pt", "tr", "fr", "de", "pl"]) {
       try {
         const raw = localStorage.getItem(`gl-wg-daily-${l}-${day}`);
         if (raw && (JSON.parse(raw) as { done?: boolean }).done) return true;

@@ -676,6 +676,98 @@ const de: GolfStrings = {
   },
 };
 
+const pl: GolfStrings = {
+  help: "Odciągnij palec gdziekolwiek, żeby wycelować i ustawić siłę, a potem puść. Wygrywa najmniej uderzeń.",
+  helpRace:
+    "Te same dziewięć dołków dla wszystkich. Wygrywa najmniej uderzeń; skończ, zanim minie czas.",
+  hole: "Dołek",
+  par: "Par",
+  strokes: "Uderzenia",
+  total: "Razem",
+  putt: "Uderz",
+  newCourse: "Nowy tor",
+  party: "2–4 graczy",
+  players: (n) => `Gracze: ${n}`,
+  howMany: "Ilu graczy?",
+  player: (n) => `Gracz ${n}`,
+  passTo: (n) => `${n}, twoje uderzenie!`,
+  even: "0",
+  names: {
+    ace: "Hole in one!",
+    albatross: "Albatros!",
+    eagle: "Eagle!",
+    birdie: "Birdie!",
+    par: "Par",
+    bogey: "Bogey",
+    double: "Podwójny bogey",
+    worse: "W dołku",
+  },
+  doneTitle: "Tor ukończony!",
+  doneBody: (s, p) =>
+    s < p
+      ? `Poniżej pary o ${p - s}. Hops jest pod wrażeniem!`
+      : s === p
+        ? "Równo na parze. Ładnie zagrane!"
+        : `Powyżej pary o ${s - p}. Z każdą rundą idzie ci lepiej!`,
+  winner: (n) => `${n} wygrywa!`,
+  tie: "Remis!",
+  partyBody: "Tor wygrywa ten, kto ma najmniej uderzeń.",
+  vsPar: "do pary",
+  card: "Karta wyników",
+  practice:
+    "W tej rundzie pomogły ci uderzenia Hopsa z trybu Naucz mnie, więc to trening: nie liczy się do rekordu ani rankingu.",
+  race: {
+    intro: "Te same dziewięć dołków dla wszystkich. Wygrywa najmniej uderzeń.",
+    holes: (d, o) => `${d}/${o} dołków`,
+    finished: (s) => `Ukończone. Uderzenia: ${s}. Czekamy na resztę…`,
+    wait: "Czekamy, aż reszta skończy…",
+    youWin: (y, t) => `Wygrywasz! Uderzenia: ${y} do ${t}.`,
+    theyWin: (n, t, y) => `${n} wygrywa. Uderzenia: ${t} do twoich ${y}.`,
+    draw: (n) => `Remis! Uderzenia u każdego: ${n}.`,
+  },
+  teach: {
+    power: { soft: "lekkie", medium: "średnie", firm: "mocne", full: "pełne" },
+    side: { left: "lewej", right: "prawej", top: "górnej", bottom: "dolnej" },
+    direct: (pw) => `Zagraj ${pw} uderzenie prosto w dołek.`,
+    bank: (side, pw) =>
+      `Zagraj ${pw} uderzenie od ${side} bandy, żeby piłka wróciła w stronę dołka.`,
+    post: (pw) =>
+      `Zagraj ${pw} uderzenie w odbijak: odbije piłkę w stronę dołka.`,
+    layup: (pw) =>
+      `Stąd nie ma bezpiecznej drogi. Zagraj ${pw} uderzenie w dobre miejsce, z dala od wody, żeby następne było krótkie.`,
+    via: {
+      log: "Ta linia omija pień.",
+      mill: "Uderz, gdy otworzy się przejście, żeby skrzydła nie odbiły piłki.",
+      slope: "Pochyłość popycha piłkę, a ta linia to wykorzystuje.",
+      sand: "Piłka omija piasek, który zatrzymuje ją w miejscu.",
+      dock: "Trzymaj piłkę na pomoście: zejście z krawędzi to plusk.",
+      corner: "Dzięki temu piłka pokona zakręt.",
+    },
+    timing: "Uważaj na timing: poczekaj, aż droga będzie wolna.",
+    take: "Uderz jak Hops",
+  },
+  hop: {
+    start: [
+      "Odciągnij, puść, plum!",
+      "W minigolfie wygrywa spokój.",
+      "Znajdź linię, potem siłę!",
+    ],
+    good: ["Świetne uderzenie!", "Ooo, blisko!", "Dobra linia!", "Gładko!"],
+    close: ["Tylko dobić!", "Już prawie!"],
+    water: "Plusk! Wracasz na poprzednie miejsce, plus jedno uderzenie.",
+    sand: "Piasek szybko zatrzymuje piłkę. Uderz stamtąd trochę mocniej.",
+    lip: "Za szybko: piłka przeskoczyła dołek!",
+    post: "Boing!",
+    picked: "To już 10. Hops podnosi piłkę: czas na następny dołek!",
+    ace: "HOLE IN ONE!",
+    under: "Poniżej pary! Pięknie!",
+    par: "Par. Solidnie!",
+    over: "W dołku. Następny!",
+    win: "Co za runda!",
+    lost: "Fajna runda! Jeszcze jedna?",
+  },
+};
+
 export const golfStrings: Record<Locale, GolfStrings> = {
   en,
   es,
@@ -683,6 +775,7 @@ export const golfStrings: Record<Locale, GolfStrings> = {
   tr,
   fr,
   de,
+  pl,
 };
 
 /** Hops' whole explanation for a lesson. */

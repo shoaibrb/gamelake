@@ -522,6 +522,61 @@ const de: JigStrings = {
   },
 };
 
+const pl: JigStrings = {
+  pictureNames: {
+    "foxes": "Lisy nad jeziorem",
+    "balloons": "Balony na ogrzane powietrze nad wzgórzami",
+    "reef": "Rafa koralowa",
+    "puffins": "Maskonury na klifach",
+    "pandas": "Pandy w bambusach",
+    "garden": "Ogród kwiatowy",
+    "village": "Wioska nad jeziorem",
+    "savanna": "Zwierzęta na sawannie",
+    "cabin": "Chatka w lesie",
+    "owls": "Sowy nocą",
+    "rainforest": "Las deszczowy",
+    "penguins": "Pingwiny na lodzie",
+    "harbour": "Port z łódkami",
+    "japanese-garden": "Ogród japoński",
+    "farm": "Farma",
+    "meadow": "Kwitnąca łąka",
+  },
+  help: "Przeciągaj elementy z tacki na planszę. Element zaskakuje na miejsce, gdy jest blisko swojego pola. Pasujące do siebie elementy łączą się ze sobą.",
+  pieces: "Elementy",
+  moves: "Ruchy",
+  ghost: "Podgląd",
+  edges: "Brzegi",
+  picture: "Obraz",
+  pickTitle: "Wybierz obraz",
+  pictureN: (n) => `Obraz ${n}`,
+  close: "Zamknij",
+  solved: "Puzzle gotowe!",
+  solvedBody: "Każdy element jest na swoim miejscu. Może kolejny obraz?",
+  race: {
+    intro: "Ten sam obraz dla was obojga. Kto pierwszy ułoży puzzle, wygrywa!",
+    help: "Oboje dostajecie ten sam obraz, pocięty tak samo. Przeciągajcie elementy z tacki na planszę; Podgląd i Brzegi działają jak zawsze. Wygrywa ten, kto pierwszy ułoży wszystko.",
+  },
+  hop: {
+    start: "Zacznij od elementów z prostym brzegiem i zbuduj ramkę!",
+    nice: ["Klik! Idealnie pasuje.", "To właśnie to miejsce!", "Kliknęło! Świetnie."],
+    join: "Te dwa do siebie pasują!",
+    frame: "Ramka gotowa! Teraz uzupełnij środek.",
+    half: "Połowa za tobą. Tak trzymaj!",
+    last: "Został już tylko jeden element!",
+  },
+  teach: {
+    corner:
+      "To element narożny: ma dwa proste boki, więc trafia w róg planszy. Od rogów najłatwiej zacząć.",
+    edge: (s) =>
+      `Zacznij od brzegów: elementy z prostym bokiem idą na obramowanie. Ten ma prosty bok po stronie: ${s}, więc pasuje na ten brzeg.`,
+    sky: "Dopasuj kolory: na tym elemencie jest niebo, więc idzie na samą górę.",
+    colour: (c, w) =>
+      `Dopasuj kolory: ten element ma głównie kolor: ${colourEn[c]}, tak jak obraz w tym miejscu (${w === "middle" ? "środek" : w}), więc pasuje właśnie tam.`,
+    next: (c) =>
+      `Buduj na tym, co już leży: ten element (kolor: ${colourEn[c]}) pasuje tuż obok elementów na planszy. Poszukaj luki, w którą wejdą jego wypustki.`,
+  },
+};
+
 export const jigStrings: Record<Locale, JigStrings> = {
   en,
   es,
@@ -529,4 +584,5 @@ export const jigStrings: Record<Locale, JigStrings> = {
   tr,
   fr,
   de,
+  pl,
 };

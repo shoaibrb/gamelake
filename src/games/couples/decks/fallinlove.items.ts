@@ -245,5 +245,5 @@ const packOf = (i: number) => (i < 12 ? "fl_1" : i < 24 ? "fl_2" : "fl_3");
 
 export const ITEMS: Item[] = EN.map((en, i) => ({
   p: packOf(i),
-  t: { en: [en], es: [ES[i]], pt: [PT[i]], tr: [TR[i]], fr: [FR[i]], de: [DE[i]] },
+  t: { en: [en], es: [ES[i]], pt: [PT[i]], tr: [TR[i]], fr: [FR[i]], de: [DE[i]], pl: [en] },
 }));

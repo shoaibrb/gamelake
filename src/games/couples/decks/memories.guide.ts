@@ -140,4 +140,27 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Wie viele Fragen gibt es?", "80 Karten in vier Paketen zu je 20: Wie alles begann, Lieblingsmomente, Gemeinsam wachsen und Der Blick nach vorn. Eine Runde nutzt 10 oder 20 davon."],
     ],
   },
+  pl: {
+    intro:
+      "Zagraj w Naszą historię za darmo online ze swoją drugą połówką: pytania o wasz związek, które cofną was do dnia, w którym się poznaliście, najlepszych chwil i wspólnych marzeń. Graj na jednym telefonie albo razem online przez link. To świetny sposób na świętowanie rocznicy czy walentynek i sprawdza się zarówno u nowych par, jak i u tych z długim stażem. 80 kart w czterech paczkach: Jak to się zaczęło, Ulubione chwile, Wspólny rozwój i Co przed nami.",
+    howTo: [
+      "Wybierz paczkę (albo Mix) i liczbę kart, potem naciśnij Start. Na jednym telefonie czytacie na zmianę; online każde z was gra na swoim telefonie.",
+      "Przeczytaj kartę na głos. Każde z was opowiada swoją wersję, krótko albo długo, jak chcecie.",
+      "Zwróćcie uwagę na różnice. Wspominanie tego samego dnia na dwa sposoby to połowa zabawy.",
+      "Gdy będziecie gotowi, kliknij Następna karta. Możecie też przerwać, kiedy rozmowa pójdzie w swoją stronę.",
+      "Na koniec zagrajcie dalej z nowym zestawem albo wybierzcie paczkę pasującą do nastroju.",
+    ],
+    tips: [
+      "Nie ma dobrych ani złych odpowiedzi. Jeśli pamiętasz to inaczej, opowiedz po swojemu i wysłuchaj drugiej osoby.",
+      "Oglądanie starych zdjęć podczas gry przywraca szczegóły, o których oboje zapomnieliście.",
+      "Na rocznicę zacznijcie od paczki Jak to się zaczęło, a skończcie na Co przed nami.",
+      "Karty z paczki Co przed nami potraktujcie jako okazję, żeby zaplanować coś małego na przyszły miesiąc.",
+    ],
+    faq: [
+      ["Czym jest Nasza historia?", "To darmowa gra karciana z pytaniami o wspomnienia dla par. Czytacie każdą kartę na głos i opowiadacie swoją wersję: jak się poznaliście, jakie są wasze ulubione chwile, czego się nauczyliście i co przed wami."],
+      ["Czy nadaje się na rocznicę albo walentynki?", "Tak, do tego została stworzona. Karty pasują na każdą rocznicę, od pierwszych miesięcy po wiele lat, a żadna nie zakłada ślubu ani dzieci."],
+      ["Czy możemy zagrać online jako para?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij drugiej osobie link. Każde z was gra na swoim telefonie i widzi tę samą kartę w tym samym czasie. Za darmo, bez pobierania i konta, na telefonie i komputerze."],
+      ["Ile jest pytań?", "80 kart w czterech paczkach po 20: Jak to się zaczęło, Ulubione chwile, Wspólny rozwój i Co przed nami. W jednej grze jest 10 albo 20 z nich."],
+    ],
+  },
 };

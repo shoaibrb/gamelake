@@ -140,4 +140,27 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Wie viele Karten gibt es?", "80 Karten in vier Paketen: Peinliche Momente, Liebe und Dating, Reisen und Essen und Früher mal. Eine Runde nutzt 10 oder 16 davon. Kostenlos, ohne Konto und ohne Download."],
     ],
   },
+  pl: {
+    intro:
+      "Zagraj w Nigdy przenigdy dla par za darmo online: każda karta to zdanie zaczynające się od „Nigdy przenigdy”, każde z was odpowiada w tajemnicy „Zdarzyło się” albo „Nigdy”, a potem zgadujecie, co wybrała druga osoba. To lekki, zabawny sposób, żeby wymienić się historiami, których jeszcze nie znacie. Grajcie na jednym telefonie albo razem online przez link, bez pobierania i konta, na telefonie lub komputerze. 80 kart w czterech paczkach: Zabawne sytuacje, Miłość i randki, Podróże i jedzenie oraz Dawne czasy.",
+    howTo: [
+      "Wybierz paczkę (albo Mix) i liczbę rund, potem naciśnij Start. Na jednym telefonie gracie na zmianę i podajecie go sobie; online każde z was gra na własnym telefonie.",
+      "Przeczytaj kartę i wybierz odpowiedź: „Zdarzyło się” albo „Nigdy”. Zostaje ona tajna aż do odsłonięcia.",
+      "Potem zgadnij, co odpowiedziała druga osoba. Każda trafiona odpowiedź daje ci punkt.",
+      "Odsłonięcie pokazuje obie odpowiedzi. Każda, która cię zaskoczyła, to zaproszenie: poproś o historię.",
+      "Na koniec zobaczysz, jak dobrze się znacie. Kliknij Zagraj jeszcze raz albo Odkrywajcie dalej, żeby dostać nowy zestaw kart.",
+    ],
+    tips: [
+      "Dopytuj o historię. Sama gra to tylko drzwi; najlepsze chwile zaczynają się po odsłonięciu.",
+      "Nikt tu nikogo nie ocenia. „Nigdy” to tak samo dobra odpowiedź jak „Zdarzyło się” i przy obu można się pośmiać.",
+      "Na rozgrzewkę zacznij od Zabawnych sytuacji, a gdy się rozluźnisz, przejdź do Miłości i randek.",
+      "Jesteście daleko od siebie? Załóżcie stół online i wyślij link, żebyście oboje widzieli odsłonięcie w tej samej chwili.",
+    ],
+    faq: [
+      ["Jak grać w Nigdy przenigdy we dwoje?", "W każdej rundzie pojawia się zdanie „Nigdy przenigdy...”. Oboje w tajemnicy odpowiadacie „Zdarzyło się” albo „Nigdy”, a potem każde zgaduje, co wybrała druga osoba. Po odsłonięciu widzicie zgodności i niespodzianki i możecie opowiedzieć swoje historie."],
+      ["Czy to gra do picia?", "Nie. Tu nikt nie pije: punkty dostajesz za trafne zgadywanie, a karty są przyjazne, słodkie i zabawne."],
+      ["Czy możemy grać online, gdy jesteśmy daleko od siebie?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij drugiej osobie link. Każde z was gra na własnym telefonie, a odpowiedzi odsłaniają się w tej samej chwili."],
+      ["Ile jest kart?", "Jest 80 kart w czterech paczkach: Zabawne sytuacje, Miłość i randki, Podróże i jedzenie oraz Dawne czasy. Jedna gra to 10 albo 16 z nich, a całość jest za darmo, bez konta i pobierania."],
+    ],
+  },
 };

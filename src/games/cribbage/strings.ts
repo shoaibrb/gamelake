@@ -618,4 +618,97 @@ export const cribbageStrings: Record<Locale, CribbageStrings> = {
     },
     and: "und",
   },
+  pl: {
+    help: "Odłóż 2 karty do criba, a potem na zmianę wykładajcie karty, nie przekraczając 31: punktuj piętnastki, pary i sekwencje. Potem policz swoją rękę razem z kartą startową. Wygrywa ten, kto pierwszy zdobędzie 121.",
+    you: "Ty",
+    cribOf: (n, y) => (y ? "Twój crib" : `Crib: ${n}`),
+    crib: "Crib",
+    count: "Suma",
+    starter: "Karta startowa",
+    pickTwo: (c) => (c === "Twój crib" ? "Wybierz 2 karty do swojego cribu." : `Wybierz 2 karty. ${c}.`),
+    toCrib: "Do cribu",
+    waitThrow: (n) => `${n} wybiera karty do cribu…`,
+    cutCard: (c) => `Karta startowa: ${c}.`,
+    heels: (n, y) => (y ? "Odkryty walet (His Heels): dostajesz 2!" : `Odkryty walet (His Heels): ${n} dostaje 2!`),
+    yourTurn: (c) => (c ? `Twój ruch: suma to ${c}.` : "Twój ruch: wyłóż kartę."),
+    thinking: (n) => `${n} myśli…`,
+    tooHigh: (c) => `Przekroczysz 31: suma to ${c}.`,
+    notYet: "Poczekaj na swoją kolej.",
+    saysGo: (n, y) => (y ? "Nie możesz zagrać: Go!" : `${n} nie może zagrać: Go!`),
+    call: (k, n, p) =>
+      k === "fifteen"
+        ? `15: ${p}`
+        : k === "thirtyone"
+          ? `31: ${p}`
+          : k === "pair"
+            ? n === 2
+              ? `Para: ${p}`
+              : n === 3
+                ? `Trójka: ${p}`
+                : `Czwórka: ${p}`
+            : `Sekwens ${n}: ${p}`,
+    go: "Go",
+    goPoint: "1 za Go",
+    lastPoint: "1 za ostatnią kartę",
+    heelsCall: "His Heels: 2",
+    showOf: (n, y, c) => (c ? (y ? "Twój crib" : `Crib: ${n}`) : y ? "Twoja ręka" : `Ręka: ${n}`),
+    line: (k, n, t) =>
+      k === "fifteen"
+        ? `Piętnastka: ${t}`
+        : k === "pair"
+          ? n === 2
+            ? `para: ${t}`
+            : n === 3
+              ? `trójka: ${t}`
+              : `czwórka: ${t}`
+          : k === "run"
+            ? `sekwens ${n}: ${t}`
+            : k === "flush"
+              ? `kolor (${n} kart): ${t}`
+              : `his nobs: ${t}`,
+    nineteen: "Dziewiętnaście! (W cribbage to zero.)",
+    showSum: (w, t) => `${w}: ${t}`,
+    nextDeal: "Następne rozdanie",
+    results: "Wyniki",
+    waitNext: (n) => `Czekamy na: ${n}…`,
+    tapSkip: "Dotknij, by liczyć szybciej",
+    wins: (n) => `${n} wygrywa!`,
+    skunk: (n) => `Skunk! ${n}: mniej niż 91 punktów.`,
+    doubleSkunk: (n) => `Podwójny skunk! ${n}: mniej niż 61 punktów.`,
+    skunkLabel: "Skunk",
+    doubleSkunkLabel: "Podwójny skunk",
+    score: "Wynik",
+    deal: "Rozdaje",
+    fast: "Szybko",
+    resume: "Witaj ponownie! Twoja gra czeka dokładnie tak, jak wyglądała.",
+    board: "Plansza do cribbage",
+    pegsAt: (n, x) => `${n}: ${x} pkt`,
+    teachDiscard: (t, k, now, avg) => `Odłóż ${t} i zostaw ${k}: już ${now} pkt, a po odkryciu karty średnio ok. ${avg}.`,
+    cribNote: {
+      mine15: () => "Te dwie karty dają razem 15, i to w twoim cribie.",
+      minePair: () => "A para, którą odkładasz, zostaje w twoim cribie.",
+      mine5: () => "Piątka w twoim cribie to skarb: każda dziesiątka daje z nią 15.",
+      mineRun: () => "Takie bliskie karty mogą dać sekwens w twoim cribie.",
+      mine: () => "Idą do twojego cribu, więc nic nie tracisz.",
+      theirsSafe: (c) => `Są daleko od siebie, więc gracz ${c} dostaje bardzo mało.`,
+      theirs5: (c) => `Piątka pomaga graczowi ${c}, ale karty, które zostawiasz, są warte jeszcze więcej.`,
+      theirs: (c) => `Daje graczowi ${c} trochę, ale tak twoja ręka jest warta więcej.`,
+    },
+    teachPeg: {
+      only: () => "To jedyna karta, którą możesz zagrać bez przekroczenia 31.",
+      thirtyone: () => "Równo 31: 2 punkty!",
+      fifteen: () => "Suma wynosi 15: 2 punkty.",
+      pair: () => "Para do ich karty: 2 punkty.",
+      pairRoyal: () => "Trójka: 6 punktów!",
+      double: () => "Czwórka: 12 punktów!",
+      run: (_c, r) => `Tworzysz sekwens z ${r} kart: ${r} pkt.`,
+      leadLow: () => "Zacznij niską kartą: przy sumie 4 lub mniej nic, co zagrają, nie da 15.",
+      leadPair: () => "Zacznij od karty z pary: jeśli ją sparują, zrobisz trójkę za 6.",
+      lead: () => "Bezpieczne otwarcie: daje im najmniej szans na punkty.",
+      avoid: (c) => `Suma ${c}: omija 5 i 21, gdzie każda dziesiątka dałaby im punkty.`,
+      squeeze: (c) => `Suma ${c}: tak blisko 31, że pewnie nie będą mieć ruchu i powiedzą Go.`,
+      safe: (c) => `Suma ${c}: z twoich kart ta daje im najmniej punktów.`,
+    },
+    and: "i",
+  },
 };

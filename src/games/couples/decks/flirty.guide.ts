@@ -140,4 +140,27 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Ist das Spiel anzüglich?", "Nein. Es ist flirty, aber süß: Komplimente, Geplänkel und romantische Tagträume, durchweg jugendfrei. Jede Karte, auf die ihr keine Lust habt, könnt ihr überspringen."],
     ],
   },
+  pl: {
+    intro:
+      "Flirtujące pytania dla par to darmowa gra karciana online dla dwojga: czytasz kartę na głos, odpowiadasz i cieszysz się iskrami, które z tego wyskakują. Graj na jednym telefonie, podając go sobie nawzajem, albo razem online przez link, z dowolnego telefonu czy komputera, bez pobierania i bez konta. Czekają na ciebie słodkie komplementy, figlarne docinki, teksty na podryw i ciepłe marzenia o randkach, pocałunkach i powolnych tańcach. 80 kart w 3 zestawach: Słodkie, Figlarne i Bliskie.",
+    howTo: [
+      "Wybierz zestaw (albo Mix) i liczbę kart, potem naciśnij Start. Na jednym telefonie podajecie go sobie z ręki do ręki; online każde z was gra na swoim.",
+      "Przeczytaj kartę na głos. Zaczyna ta osoba, która trzyma telefon, potem zamieniacie się.",
+      "Odpowiadajcie oboje, tak krótko lub długo, jak chcecie. Przekomarzajcie się, śmiejcie i mówcie miłe rzeczy na głos.",
+      "Dotknij Następna karta, żeby zobaczyć nową. Jeśli któraś wywoła świetną reakcję, zostańcie przy niej i dopytajcie.",
+      "Skończcie, kiedy chcecie, i zacznijcie od nowa z innym zestawem na inny nastrój.",
+    ],
+    tips: [
+      "Flirt ma być zabawą, nie występem. Uśmiech i szczera odpowiedź biją najlepszy tekst.",
+      "Zacznij od Słodkich na rozgrzewkę, przejdź do Figlarnych, gdy już się chichracie, a Bliskie zostaw na spokojną chwilę.",
+      "Pomiń każdą kartę, która dziś nie pasuje. Żadnej presji i żadnych punktów.",
+      "Sprawdzi się na pierwszej albo drugiej randce, podczas rozmowy na odległość i w przytulny wieczór po latach razem.",
+    ],
+    faq: [
+      ["Jakie flirtujące pytania warto zadać partnerowi?", "Najlepsze są ciepłe i konkretne: co pierwsze w sobie zauważyliście, jaki komplement został w pamięci albo jaki byłby najlepszy tekst na podryw. W tej grze jest 80 takich pytań, od słodkich przez figlarne po romantyczne."],
+      ["Czy możemy grać w flirtujące pytania online jako para?", "Tak. Wybierz Graj online, potem Zagraj ze znajomym i wyślij partnerowi link. Każde z was gra na swoim telefonie, więc działa też na odległość."],
+      ["Czy to jest za darmo i czy trzeba mieć konto?", "Jest całkowicie za darmo, bez pobierania i bez konta. Działa w przeglądarce na każdym telefonie, tablecie i komputerze."],
+      ["Czy ta gra jest nieprzyzwoita?", "Nie. Jest flirtująca, ale słodka: komplementy, przekomarzanie i romantyczne marzenia, wszystko w granicach PG-13. Możesz pominąć każdą kartę, na którą nie masz ochoty odpowiadać."],
+    ],
+  },
 };

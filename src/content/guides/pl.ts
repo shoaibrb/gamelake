@@ -1,0 +1,1477 @@
+import type { GuideSet } from "./types";
+
+const pl: GuideSet = {
+  labels: { howToPlay: "Jak grać", tips: "Wskazówki", faq: "Pytania", controls: "Sterowanie", modes: "Tryby" },
+  games: {
+    wordguess: {
+      intro:
+        "Zagraj w Zgadnij słowo online za darmo: odgadnij ukryte pięcioliterowe słowo w 6 próbach, a po każdym strzale dostaniesz kolorowe wskazówki. Codziennie nowe słowo dnia, a do tego bez limitu gier treningowych od łatwych do trudnych.",
+      howTo: [
+        "Wpisz dowolne prawdziwe pięcioliterowe słowo na klawiaturze ekranowej (albo na klawiaturze komputera) i naciśnij Enter.",
+        "Każde pole zmienia kolor: pomarańczowy oznacza literę na właściwym miejscu, turkusowy (z kropką) literę, która jest w słowie, ale gdzie indziej, a ciemny literę, której w słowie nie ma.",
+        "Wykorzystaj te wskazówki w kolejnej próbie. Masz 6 prób, żeby odgadnąć słowo.",
+        "Powtórzone litery liczą się osobno: jeśli w słowie jest jedno A, a wpiszesz dwa, zaświeci się tylko jedno.",
+        "Słowo dnia jest takie samo dla wszystkich i zmienia się codziennie. Łatwy, Średni i Trudny to gry treningowe, które możesz powtarzać do woli. Na poziomie Trudnym musisz wykorzystać każdą odkrytą wskazówkę.",
+      ],
+      tips: [
+        "Zacznij od słowa z pięcioma różnymi, popularnymi literami, na przykład SERIA, SALON albo TORBA.",
+        "W drugiej próbie sprawdź pięć nowych liter zamiast powtarzać te, które zrobiły się ciemne.",
+        "Pamiętaj, że litery mogą się powtarzać. Jeśli utkniesz, odpowiedzią może być słowo w stylu BABKA albo KOKOS.",
+        "Utknąłeś? Kliknij Naucz mnie (Łatwy i Średni), a Hops wyjaśni, co już wiesz, i podpowie słowo pasujące do wszystkich wskazówek.",
+      ],
+      faq: [
+        ["Czy Zgadnij słowo jest darmowe?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+        ["Kiedy zmienia się słowo dnia?", "O północy, według twojego czasu. Wszyscy grający w tym samym języku dostają to samo słowo dnia, więc przyciskiem Udostępnij możesz porównać wyniki ze znajomymi."],
+        ["Co oznaczają kolory?", "Pomarańczowy: dobra litera na dobrym miejscu. Turkusowy z kropką: litera jest w słowie, ale gdzie indziej. Ciemny: tej litery nie ma w słowie."],
+        ["Jakie jest najlepsze pierwsze słowo?", "Najwięcej powie ci słowo z pięcioma różnymi, popularnymi literami, jak SERIA, SALON albo TORBA. W pierwszej próbie unikaj powtarzania liter."],
+        ["Czy mogę zagrać więcej niż jedno słowo dziennie?", "Tak. Słowo dnia jest raz na dobę, ale na poziomach Łatwy, Średni i Trudny dostajesz nowe słowo treningowe, kiedy tylko chcesz."],
+      ],
+    },
+    battleship: {
+      intro:
+        "Zagraj w statki online za darmo z żółwiem Hops: ukryj swoje drewniane statki na jeziorze, a potem na zmianę strzelajcie, aż jedna flota pójdzie na dno. Klasyczna gra w statki, stworzona na telefon. W statki zagrasz też online ze znajomym: wyślij link, a dołączy z dowolnego telefonu lub komputera.",
+      howTo: [
+        "Ty i Hops ukrywacie po pięć statków na jeziorze 10×10: o długości 5, 4, 3, 3 i 2. Statki nigdy nie stykają się ze sobą.",
+        "Tasuj statki, aż spodoba ci się ustawienie, i naciśnij Zacznij bitwę.",
+        "Stuknij pole na jeziorze Hopsa, żeby strzelić. Pomarańczowy znacznik to trafienie, biały krąg to pudło.",
+        "Trafienie (albo zatopienie statku) daje ci kolejny strzał. Po pudle strzela Hops, w twoje jezioro.",
+        "Zatop wszystkie statki Hopsa, zanim on zatopi twoje, i wygrywasz. Poziomy Łatwy, Średni i Trudny określają, jak sprytnie celuje Hops.",
+      ],
+      tips: [
+        "Zacznij od wzoru szachownicy: każdy statek ma co najmniej dwa pola, więc wystarczy strzelać w co drugie pole, żeby je znaleźć.",
+        "Po trafieniu strzelaj w cztery pola dookoła, a po drugim trafieniu idź wzdłuż linii.",
+        "Statki nigdy się nie stykają, więc pola wokół zatopionego statku są puste. Nie marnuj tam strzałów.",
+        "Pod koniec gry pomyśl, gdzie zmieściłby się największy statek, który jeszcze pływa, i celuj właśnie tam.",
+        "Żeby zagrać ze znajomym online, otwórz kartę Online, wybierz Zagraj ze znajomym i wyślij link. Gra zacznie się, gdy tylko go otworzy: oboje ustawiacie statki w tym samym czasie i naciskacie Gotowy!, a na każdy strzał macie 30 sekund. Szybka gra łączy cię z następną osobą, która szuka przeciwnika, a jeśli nikt nie pojawi się w 20 sekund, jego miejsce zajmie Hops.",
+      ],
+      faq: [
+        ["Czy gra w statki jest darmowa?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+        ["Jak sprytny jest Hops?", "Na poziomie Łatwym Hops strzela na ślepo, ale dobija trafione statki. Na Średnim poluje według wzoru. Na Trudnym sam wylicza, gdzie najpewniej stoją twoje statki."],
+        ["Czy to klasyczne statki?", "Tak, to klasyczna gra w statki, którą wszyscy znają, tylko rozgrywana na przyjaznym jeziorze z zabawkowymi łódkami."],
+        ["Czy mogę zagrać w statki online ze znajomym?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij link w wiadomości lub na czacie. Znajomy go stuknie i gra ruszy na jego telefonie lub komputerze. Szybka gra znajdzie ci losowego przeciwnika, a twoje wygrane z ludźmi trafią do rankingu online."],
+        ["Czy do gry online potrzebuję konta?", "Nie. Jest za darmo i nie trzeba się nigdzie rejestrować: GameLake automatycznie nadaje każdemu graczowi nazwę gościa. Nie ma otwartego czatu, tylko kilka przyjaznych emotek. Konto możesz założyć później, żeby zachować postępy na innym urządzeniu."],
+      ],
+    },
+    "2048": {
+      intro:
+        "Zagraj w 2048 online za darmo: przesuwaj kafelki, łącz takie same liczby i dojdź do złotego kafelka 2048. Zasady poznasz w minutę, a oderwać się trudno. Gra jest idealna do przesuwania palcem na telefonie.",
+      howTo: [
+        "Przesuń palcem w górę, w dół, w lewo lub w prawo (albo użyj strzałek na klawiaturze), a wszystkie kafelki na planszy pojadą tak daleko, jak się da.",
+        "Gdy zetkną się dwa kafelki z tą samą liczbą, łączą się w jeden o podwójnej wartości: 2 i 2 dają 4, 4 i 4 dają 8 i tak dalej.",
+        "Po każdym ruchu na pustym polu pojawia się nowa dwójka (czasem czwórka).",
+        "Zdobądź kafelek 2048, żeby wygrać. Potem możesz grać dalej o wyższy wynik. Gra kończy się, gdy plansza jest pełna i nic już nie da się połączyć.",
+        "Łatwy to większa plansza 5×5, Średni to klasyczna 4×4. W obu możesz cofnąć ostatni ruch. Trudny i tryb Codziennie to plansza 4×4 bez cofania.",
+      ],
+      tips: [
+        "Wybierz róg i trzymaj w nim największy kafelek. W większości dobrych partii wszystko buduje się w stronę jednego rogu.",
+        "Ruszaj się głównie w dwóch kierunkach (np. w dół i w lewo), a trzeciego użyj tylko wtedy, gdy musisz.",
+        "Trzymaj rząd obok dużego kafelka pełny i uporządkowany. Dzięki temu połączenia będą się sypać jedno za drugim w stronę rogu.",
+        "Nie goń za małymi połączeniami na środku planszy. Rozrzucają kafelki i zajmują miejsce.",
+      ],
+      faq: [
+        ["Czy 2048 jest darmowe?", "Tak. Zagraj w 2048 za darmo w przeglądarce na telefonie, tablecie lub komputerze. Bez pobierania i bez rejestracji."],
+        ["Co się dzieje po zdobyciu 2048?", "Wygrywasz! Możesz grać dalej, zbudować 4096 i jeszcze więcej, żeby podbić wynik."],
+        ["Czy jest codzienne 2048?", "Tak. W trybie Codziennie wszyscy dostają te same nowe kafelki w tych samych miejscach, więc wyniki w codziennym rankingu to uczciwy wyścig."],
+        ["Czy mogę cofnąć ruch?", "Na poziomach Łatwy i Średni możesz cofnąć ostatni ruch. Na Trudnym i w trybie Codziennie nie ma cofania."],
+      ],
+    },
+    nonograms: {
+      intro:
+        "Zagraj w nonogramy online za darmo: na podstawie liczb ustal, które pola zamalować, i odkryj ukryty obrazek, od małej żabki po latarnię morską. Każdą łamigłówkę da się rozwiązać samą logiką, bez zgadywania. Do wyboru poziomy Łatwy, Średni, Trudny i codzienny obrazek.",
+      howTo: [
+        "Liczby przy każdym wierszu i nad każdą kolumną pokazują po kolei bloki zamalowanych pól w tej linii. „3 1” oznacza blok trzech pól, potem co najmniej jedną przerwę, a potem jedno pole.",
+        "Stuknij pole, żeby je zamalować, albo przeciągnij palcem po wierszu lub kolumnie, żeby zamalować kilka naraz.",
+        "Przełącz na ✕ (albo przytrzymaj pole), żeby oznaczyć pola, które na pewno są puste. Krzyżyki pomagają zobaczyć, gdzie bloki jeszcze się zmieszczą.",
+        "Gdy każdy wiersz i każda kolumna zgadza się z liczbami, ukryty obrazek pojawi się w kolorze.",
+        "Łatwy (od 5×5 do 8×8) i Średni (10×10) od razu pokazują błędy. Średni i tryb Codziennie dają trzy życia. Trudny (15×15) niczego nie sprawdza, dopóki obrazek nie jest gotowy.",
+      ],
+      tips: [
+        "Zacznij od dużych liczb. W wierszu z 10 pól siódemka zawsze pokryje 4 środkowe pola, niezależnie od tego, gdzie się zaczyna. Policz od obu końców i zamaluj część wspólną.",
+        "Szukaj linii, które są dokładnie pełne. Przy 10 polach „4 5” plus jedna przerwa to właśnie 10, więc cały wiersz jest już znany.",
+        "Gdy wszystkie bloki w linii są narysowane, przekreśl resztę. Może to zrobić za ciebie Auto ✕.",
+        "Przekreślaj pola, do których nie dosięgnie żaden blok, oraz pola po obu stronach skończonego bloku.",
+        "Przeskakuj między wierszami i kolumnami: każde zamalowane lub przekreślone pole daje ci nowe wskazówki dla drugiego kierunku.",
+        "Utknąłeś? Stuknij Naucz mnie, a Hops pokaże następne pole, które da się wyliczyć, i powie, jakiego triku użyć.",
+      ],
+      faq: [
+        ["Co to jest nonogram?", "Nonogram to obrazkowa łamigłówka logiczna. Liczby przy wierszach i kolumnach mówią, ile pól z rzędu jest zamalowanych, a po rozwiązaniu wszystkich linii wyłania się obrazek z pikseli. Znasz je też jako obrazki logiczne, krzyżówki japońskie, malowanie liczbami, hanjie albo picross."],
+        ["Jak rozwiązywać nonogramy?", "Zacznij od największych liczb i zamaluj pola, które muszą być zakryte, gdziekolwiek stanie blok (część wspólna). Przekreśl pola, których nie można zamalować, a potem przełączaj się między wierszami i kolumnami, wykorzystując to, co już ustaliłeś."],
+        ["Czy w nonogramach trzeba zgadywać?", "Tutaj nie. Każdy nonogram w GameLake sprawdził solver: ma jedno jedyne rozwiązanie, do którego dojdziesz linia po linii, więc nigdy nie musisz zgadywać."],
+        ["Co oznacza 0 w nonogramie?", "0 znaczy, że w tej linii nie ma żadnego zamalowanego pola, więc możesz przekreślić wszystkie jej pola."],
+        ["Czy nonogramy są darmowe?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta. Co dzień czeka nowy obrazek."],
+      ],
+    },
+    blockpuzzle: {
+      intro:
+        "Zagraj w Klocki (Block Puzzle) online za darmo, w przeglądarce: przeciągaj drewniane klocki na planszę 9×9 ze stawem pełnym lilii, wypełniaj rzędy, kolumny i kwadraty 3×3, żeby je usunąć, i łącz kombosy dla wysokiego wyniku. Bez pobierania, stworzone z myślą o telefonach, z nową Łamigłówką dnia każdego dnia.",
+      howTo: [
+        "Dostajesz naraz trzy klocki. Przeciągnij jeden na planszę i puść tam, gdzie cień pokazuje, że wyląduje.",
+        "Wypełnij cały rząd, całą kolumnę albo jeden z dziewięciu kwadratów 3×3, a te klocki znikną i zrobi się miejsce.",
+        "Usuń kilka linii jednym klockiem, żeby zdobyć kombo, i czyść plansze ruch po ruchu, żeby dostać bonus za serię.",
+        "Gdy położysz wszystkie trzy klocki, dostajesz trzy nowe. Klocków nie można obracać.",
+        "Gra kończy się, gdy żaden z twoich klocków nigdzie się nie mieści. Łatwy daje mniejsze klocki i jedno cofnięcie, Trudny podrzuca bardziej kłopotliwe kształty. W grze Codziennie wszyscy dostają te same klocki.",
+      ],
+      tips: [
+        "Zostaw wolny środek planszy: duże klocki, jak poprzeczka na 5 pól albo duży narożnik, potrzebują miejsca.",
+        "Zanim coś położysz, spójrz na wszystkie trzy klocki i największy ustaw jako pierwszy, póki jeszcze się mieści.",
+        "Buduj wzdłuż krawędzi i w rogach, a unikaj pojedynczych pustych pól, które zapełni tylko klocek 1×1.",
+        "Przygotuj dwie linie, które znikną razem, i zgarnij kombo zamiast czyścić po jednej linii.",
+        "Nie wiesz, co zrobić? Kliknij Naucz mnie, a Hops pokaże ci dobre miejsce i wyjaśni, dlaczego.",
+      ],
+      faq: [
+        ["Czy Klocki są darmowe?", "Tak. Graj w Klocki za darmo w przeglądarce na telefonie, tablecie albo komputerze, bez pobierania i bez rejestracji."],
+        ["Jak zdobywać punkty w Klockach?", "Każdy położony klocek daje punkt. Usunięcie linii to 20 punktów, dwóch naraz 50, trzech naraz 90, a seria ruchów z usuwaniem mnoży twoje punkty nawet czterokrotnie."],
+        ["Kiedy kończy się gra?", "Gdy żaden z trzech klocków z twojej tacki nie mieści się nigdzie na planszy. Zostawianie miejsca na duże klocki to klucz do długich gier."],
+        ["Czy można obracać klocki?", "Nie. Jak w klasycznych Klockach, elementy zachowują swój kształt, więc musisz planować, gdzie który trafi."],
+        ["Czy jest codzienna wersja Klocków?", "Tak. W grze Codziennie wszyscy dostają te same klocki w tej samej kolejności, więc możecie uczciwie porównać wyniki. Zdobądź docelowy wynik, żeby utrzymać swoją serię."],
+      ],
+    },
+    mahjong: {
+      intro:
+        "Zagraj w Mahjong online za darmo, w przeglądarce: to układanka polegająca na dobieraniu par kafelków, z nutą GameLake: kafelki z lotosem, liściem lilii i karpiem koi na jeziorze w świetle księżyca. Każda plansza jest zbudowana tak, że da się ją rozwiązać.",
+      howTo: [
+        "Czyść planszę, dobierając pary identycznych kafelków.",
+        "Możesz wybrać tylko wolny kafelek: taki, na którym nic nie leży i którego lewa albo prawa strona jest odsłonięta.",
+        "Kliknij jeden wolny kafelek, potem jego bliźniaka, a oba znikną. Każdy kwiat pasuje do każdego innego kwiatu, a każda pora roku do każdej innej pory roku.",
+        "Łatwy ma 72 kafelki i przyciemnia te, których jeszcze nie możesz wybrać. Średni ma 108 kafelków, a Trudny 144, bez przyciemniania.",
+        "Utknąłeś i nie ma już par? Przetasowanie miesza pozostałe kafelki w planszę, którą nadal da się skończyć.",
+      ],
+      tips: [
+        "Zaczynaj od góry i od długich rzędów: kafelki ze środka rzędu są blokowane najdłużej.",
+        "Gdy widzisz wolne trzy albo cztery pasujące kafelki, pomyśl, zanim wybierzesz: weź parę, która uwolni najwięcej nowych kafelków.",
+        "Nie spiesz się z łatwymi parami na brzegach, jeśli niczego nie odsłaniają.",
+        "Szybkie dobieranie par jedna po drugiej buduje kombo i daje dodatkowe punkty.",
+      ],
+      faq: [
+        ["Czy każdą planszę Mahjonga da się rozwiązać?", "Tak. Każda plansza powstaje przez rozegranie całej partii od końca, więc zawsze istnieje sposób, żeby ją wyczyścić. Przetasowanie to nie zmienia."],
+        ["Jakie kafelki mogę ze sobą łączyć?", "Identyczne, na przykład dwie piątki lotosu. Wszystkie cztery kwiaty pasują do siebie nawzajem, tak samo jak cztery pory roku."],
+        ["Czy ten Mahjong jest darmowy?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie albo komputerze, bez pobierania i bez konta."],
+        ["Czy jest codzienny Mahjong?", "Tak. Plansza dnia jest taka sama dla wszystkich graczy tego dnia i ma własny ranking."],
+      ],
+    },
+    solitaire: {
+      intro:
+        "Zagraj w pasjans online za darmo: to klasyczny Klondike, stworzony z myślą o telefonach i komputerach. Każde rozdanie na GameLake sprawdził solver, więc każdą partię da się wygrać.",
+      howTo: [
+        "Przenieś wszystkie 52 karty na cztery stosy docelowe u góry, układając każdy kolor od asa do króla.",
+        "W siedmiu kolumnach układaj karty malejąco, na przemian czerwone i czarne: czerwona 9 pasuje na czarną 10. Możesz przenosić razem cały ciąg odkrytych kart.",
+        "Na puste miejsce w kolumnie możesz położyć tylko króla (albo ciąg zaczynający się od króla).",
+        "Stuknij w talię, żeby odkrywać karty. Poziom Łatwy i Codziennie dobierają po jednej karcie, Średni i Trudny po trzy.",
+        "Stuknij kartę, żeby sama poszła w najlepsze miejsce, albo przeciągnij ją tam, gdzie chcesz. Cofnij masz zawsze pod ręką, a w trybie Naucz mnie Hops pokaże dobry ruch i wyjaśni, dlaczego jest dobry.",
+      ],
+      tips: [
+        "Odkrywaj zakryte karty, kiedy tylko możesz. To zwykle one blokują grę.",
+        "Nie opróżniaj kolumny, jeśli nie masz pod ręką króla, który może na nią trafić.",
+        "Jeśli możesz wybierać, graj kartami z kolumn, zanim sięgniesz po talię.",
+        "Nie śpiesz się z odkładaniem niskich kart na stosy docelowe, jeśli jeszcze potrzebujesz ich do ciągu w drugim kolorze.",
+      ],
+      faq: [
+        ["Czy każdy pasjans da się wygrać?", "Na GameLake tak. Każde rozdanie przed pokazaniem go tobie rozwiązał komputer, więc zawsze istnieje droga do wygranej."],
+        ["Czym różni się dobieranie 1 karty od 3 kart?", "Przy jednej karcie odkrywasz z talii po jednej i jest łatwiej. Przy trzech możesz zagrać tylko wierzchnią, więc trudniej to zaplanować."],
+        ["Czy pasjans jest darmowy?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez zakładania konta."],
+        ["Czy jest codzienny pasjans?", "Tak. Rozdanie dnia jest tego dnia takie samo dla wszystkich i ma własny ranking."],
+      ],
+    },
+    spider: {
+      intro:
+        "Zagraj w Pasjans Pająk online za darmo, z 1, 2 lub 4 kolorami. Dwie talie, dziesięć kolumn i duża satysfakcja za każdym razem, gdy pełny ciąg znika ze stołu.",
+      howTo: [
+        "Uprzątnij stół, układając osiem pełnych ciągów od króla do asa w jednym kolorze.",
+        "Dowolną kartę możesz położyć na karcie o jeden wyższej, bez względu na kolor. Ale razem przenosisz tylko ciągi w tym samym kolorze.",
+        "Gdy ułożysz pełny ciąg jednego koloru od króla do asa, sam zniknie ze stołu.",
+        "Stuknij w talię, żeby rozdać po jednej nowej karcie na każdą kolumnę. Nie rozdasz kart, gdy któraś kolumna jest pusta.",
+        "Poziom Łatwy to 1 kolor, Średni 2 kolory, a Trudny wszystkie 4. Gra Codziennie używa 2 kolorów.",
+      ],
+      tips: [
+        "Jeśli możesz, układaj karty w jednym kolorze. Ciągów z mieszanych kolorów nie przeniesiesz razem.",
+        "Puste kolumny są na wagę złota. Użyj ich do rozplątania ciągów, zamiast od razu je zapełniać.",
+        "Odkrywaj zakryte karty, zanim rozdasz nowy rząd. Każde rozdanie przysypuje kolumny.",
+        "Przy 2 i 4 kolorach Cofnij to twój przyjaciel: wypróbuj pomysł i wróć, jeśli nic z niego nie wyjdzie.",
+      ],
+      faq: [
+        ["W ilu kolorach grać w Pasjansa Pająka?", "Zacznij od 1 koloru (Łatwy), żeby poznać grę, potem przejdź na 2 kolory (Średni), a 4 kolory (Trudny) zostaw na prawdziwe wyzwanie."],
+        ["Dlaczego nie mogę rozdać nowych kart?", "Przed rozdaniem nowego rzędu w każdej kolumnie musi leżeć co najmniej jedna karta. Najpierw przenieś kartę na puste miejsce."],
+        ["Czy Pasjans Pająk jest darmowy?", "Tak, grasz za darmo w przeglądarce na każdym urządzeniu, bez pobierania."],
+      ],
+    },
+    freecell: {
+      intro:
+        "Zagraj w FreeCell online za darmo, w klasycznych ponumerowanych rozdaniach. Wszystkie karty są odkryte od początku, więc liczy się planowanie, a prawie każde rozdanie da się rozwiązać.",
+      howTo: [
+        "Przenieś wszystkie karty na cztery stosy docelowe, układając każdy kolor od asa do króla.",
+        "W ośmiu kolumnach układaj karty malejąco, na przemian czerwone i czarne, np. czarna 7 na czerwonej 8.",
+        "Cztery wolne pola u góry służą do odkładania pojedynczych kart, kiedy robisz porządek.",
+        "Możesz przenieść kilka kart naraz, jeśli masz dość wolnych pól i pustych kolumn, żeby przenieść je po jednej.",
+        "Stuknij kartę, żeby poszła w najlepsze miejsce, albo ją przeciągnij. Karty, które już się nie przydadzą, same trafiają na stosy docelowe.",
+      ],
+      tips: [
+        "Wolne pola szybko się zapełniają. Używaj ich tylko wtedy, gdy ruch wyraźnie przybliża cię do uwolnienia asa lub niskiej karty.",
+        "Pusta kolumna jest warta więcej niż wolne pole: pozwala przenosić dłuższe ciągi.",
+        "Najpierw uwalniaj asy i dwójki. To zakopane niskie karty blokują większość gier.",
+        "Zanim zaczniesz, zaplanuj kilka ruchów do przodu. Widać wszystkie karty, więc nic cię nie zaskoczy.",
+      ],
+      faq: [
+        ["Czy każde rozdanie FreeCell da się wygrać?", "Prawie każde. Wśród klasycznych ponumerowanych rozdań tylko jedno (nr 11982) jest znane jako nierozwiązywalne i nie używamy go tutaj."],
+        ["Co oznaczają numery rozdań?", "To klasyczne numery rozdań FreeCell, więc możesz porównać wyniki z tego samego rozdania ze znajomymi."],
+        ["Czy FreeCell jest darmowy?", "Tak. Grasz za darmo w przeglądarce na telefonie lub komputerze, bez pobierania."],
+      ],
+    },
+    minesweeper: {
+      intro:
+        "Zagraj w Sapera online za darmo, prosto w przeglądarce. To klasyka przebudowana pod telefony: oczyść jezioro, nie budząc rozdymek ukrytych pod polami. Każdą planszę da się rozwiązać samą logiką, więc nigdy nie musisz zgadywać.",
+      howTo: [
+        "Stuknij dowolne pole, żeby je odkopać. Pierwsze stuknięcie jest zawsze bezpieczne i zwykle odsłania spory kawałek wody.",
+        "Liczba pokazuje, ile rozdymek styka się z danym polem, także po przekątnej.",
+        "Gdy masz pewność, że pod polem jest rozdymka, przytrzymaj je (albo przełącz na tryb flagi), żeby je oznaczyć.",
+        "Odkryj wszystkie bezpieczne pola, żeby oczyścić jezioro. Stuknięcie rozdymki kończy grę.",
+        "Wybierz poziom Łatwy (9×9, 10 rozdymek), Średni (14×10, 21) albo Trudny (18×12, 36). Możesz też zagrać w Jezioro dnia, takie samo dla wszystkich.",
+      ],
+      tips: [
+        "Zacznij od brzegów otwartej wody: jedynka stykająca się tylko z jednym zamkniętym polem oznacza, że na tym polu jest rozdymka.",
+        "Jeśli przy liczbie oznaczono już wszystkie rozdymki, każde inne pole wokół niej jest bezpieczne.",
+        "Szukaj układów 1-2-1 i 1-2-2-1 przy ścianach. Zawsze rozwiązują się tak samo.",
+        "Zacięło się? Stuknij Naucz mnie: Hops podświetli liczby do odczytania i pola, o których decydują, i wyjaśni dlaczego. A koło ratunkowe ratuje cię raz na grę.",
+      ],
+      faq: [
+        ["Czy ten Saper jest darmowy?", "Tak. Saper na GameLake jest darmowy w przeglądarce na telefonie, tablecie i komputerze, bez pobierania i rejestracji."],
+        ["Czy muszę zgadywać?", "Nie. Każda plansza jest generowana tak, żeby dało się ją rozwiązać logiką od pierwszego stuknięcia."],
+        ["Jak postawić flagę na telefonie?", "Przytrzymaj pole albo przełącz przycisk trybu na flagę i stukaj."],
+        ["Czym jest Jezioro dnia?", "To jedna plansza dziennie, taka sama dla wszystkich graczy. Twój czas i wynik trafiają do dzisiejszego rankingu, a rozwiązywanie jej codziennie buduje twoją serię."],
+      ],
+    },
+    sudoku: {
+      intro:
+        "Zagraj w sudoku online za darmo: codziennie nowa łamigłówka i trzy poziomy trudności. Każde sudoku ma dokładnie jedno rozwiązanie i jest oceniane według potrzebnych technik, więc Łatwy naprawdę jest łatwy, a Trudny naprawdę trudny.",
+      howTo: [
+        "Wypełnij siatkę 9×9 tak, żeby w każdym wierszu, każdej kolumnie i każdym kwadracie 3×3 każda cyfra od 1 do 9 pojawiła się dokładnie raz.",
+        "Stuknij pole, a potem cyfrę, którą chcesz wpisać. Na komputerze możesz używać strzałek i klawiszy 1–9.",
+        "Włącz notatki, żeby zapisywać kandydatów, kiedy myślisz.",
+        "Zła cyfra kosztuje życie, a masz ich trzy. Zacięło się? Stuknij Naucz mnie: Hops zakreśli cyfry, na które warto spojrzeć, podświetli pole do wypełnienia i wyjaśni dlaczego. Uczysz się sztuczki, a nie dostajesz samej odpowiedzi.",
+      ],
+      tips: [
+        "Najpierw przejrzyj każdą cyfrę od 1 do 9 w kwadratach: te „ukryte jedynki” rozwiązują większość łatwych łamigłówek.",
+        "Na poziomie Średnim i Trudnym używaj notatek. Gdy dwa pola w wierszu mogą być tylko tymi samymi dwiema cyframi, usuń te cyfry z reszty wiersza.",
+        "Zacznij od wiersza, kolumny lub kwadratu z największą liczbą cyfr. Ma najmniej możliwości.",
+        "Jeśli nie masz pewności, zostaw pole puste. Strzał, który kosztuje życie, jest gorszy niż chwila namysłu.",
+      ],
+      faq: [
+        ["Ile jest łamigłówek sudoku?", "Nieskończenie wiele. Nowa łamigłówka generuje się za każdym razem, gdy klikniesz Nowa gra, a do tego jest jedna Łamigłówka dnia dla wszystkich."],
+        ["Czym różnią się poziomy?", "Łatwy da się rozwiązać, szukając pojedynczych cyfr, Średni wymaga par, a Trudny trudniejszych technik opartych na parach i liniach w kwadratach."],
+        ["Czy mogę wrócić do łamigłówki później?", "Tak. Gra zapisuje się na twoim urządzeniu i wracasz do niej dokładnie w tym samym miejscu."],
+      ],
+    },
+    wordsearch: {
+      intro:
+        "Zagraj w wykreślankę online za darmo: tematyczne łamigłówki w sześciu językach. Znajdź wszystkie ukryte słowa w siatce liter, od spokojnych plansz 8×8 po podchwytliwe siatki 12×12, gdzie słowa biegną w każdą stronę. Możesz też ścigać się ze znajomym online: oboje dostajecie tę samą łamigłówkę, a wygrywa ten, kto pierwszy znajdzie wszystkie słowa.",
+      howTo: [
+        "Spójrz na listę słów i znajdź każde z nich w siatce.",
+        "Przeciągnij palcem lub myszką po słowie albo stuknij jego pierwszą, a potem ostatnią literę.",
+        "Znalezione słowa zostają zakreślone i skreślone na liście. Znajdź wszystkie, żeby skończyć.",
+        "Łatwy ukrywa 6 słów w poziomie i w pionie, Średni dodaje przekątne, a Trudny to siatka 12×12 ze słowami w każdym z ośmiu kierunków, także od tyłu.",
+      ],
+      tips: [
+        "Zacznij od rzadkich liter, jak Q, Z, X czy J. Łatwo je wypatrzyć i zawężają miejsce, w którym może być słowo.",
+        "Szukaj od razu dwóch pierwszych liter słowa, a nie samej pierwszej.",
+        "Na Trudnym pamiętaj, że słowa mogą biec od prawej do lewej i od dołu do góry.",
+        "Żeby się ścigać, otwórz zakładkę Wyścig. Zagraj ze znajomym daje link do wysłania, a Szybka gra znajdzie kolejnego gracza w twoim języku. Jeśli nikt nie pojawi się w 20 sekund, zagrasz z Hopsem. Oboje dostajecie tę samą siatkę, a wygrywa ten, kto pierwszy znajdzie wszystkie słowa.",
+      ],
+      faq: [
+        ["Czy wykreślanka jest darmowa?", "Tak, jest darmowa w przeglądarce, bez pobierania. Każda gra to nowa łamigłówka, a do tego jest Łamigłówka dnia."],
+        ["Jakie są tematy?", "Łamigłówki mają swoje tematy, na przykład życie nad jeziorem, zwierzęta, owoce, pogoda i sport, a słowa są w twoim języku."],
+        ["Czy mogę grać na telefonie?", "Tak. Gra jest stworzona pod dotyk: przeciągnij palcem po słowie albo stuknij jego pierwszą i ostatnią literę."],
+        ["Czy jest wykreślanka dla dwóch graczy?", "Tak. Wybierz Wyścig, a potem Zagraj ze znajomym, żeby wysłać link, albo Szybka gra, żeby ścigać się z kimś, kto szuka gry w twoim języku. Oboje dostajecie tę samą łamigłówkę, a wygrywa ten, kto skończy pierwszy. Gra jest darmowa i nie wymaga konta."],
+      ],
+    },
+    scramble: {
+      intro:
+        "Zagraj w anagramy online za darmo: ułóż litery w poprawne słowo, a podpowiedzią będzie temat rundy. W każdej rundzie osiem słów od Łatwego do Trudnego, nowe Anagramy dnia codziennie i wyścigi ze znajomym.",
+      howTo: [
+        "Każda runda ma temat, na przykład Owoce albo Pod wodą, i rząd słów do odgadnięcia.",
+        "Stukaj w pływające litery po kolei, żeby ułożyć słowo, albo wpisuj je na klawiaturze. Stuknij ułożoną literę, żeby ją cofnąć.",
+        "Gdy wszystkie pola są pełne, słowo zostaje sprawdzone. Liczy się też inne prawdziwe słowo z tych samych liter.",
+        "Pomieszaj tasuje litery od nowa, Pomiń przechodzi do innego słowa, a Podpowiedź wstawia następną dobrą literę (trzy na rundę).",
+        "Łatwy ma krótkie słowa z podaną pierwszą literą, Średni 4 do 8 liter, Trudny 6 do 10. Anagramy dnia są takie same dla wszystkich.",
+      ],
+      tips: [
+        "Najpierw znajdź pierwszą literę. Gdy już leży na miejscu, resztę słowa widać dużo łatwiej.",
+        "Szukaj par liter, które często występują razem, jak SZ, CZ, RZ, CH czy PRZ.",
+        "Skorzystaj z tematu: wymyśl w głowie kilka pasujących słów i sprawdź, które ma właśnie te litery.",
+        "Utknąłeś? Pomieszaj litery. Gdy zobaczysz je w innej kolejności, słowo często samo rzuca się w oczy.",
+      ],
+      faq: [
+        ["Jak rozwiązywać anagramy?", "Zacznij od tematu i pierwszej litery, poszukaj częstych par liter, a potem dopasuj pozostałe. Pomieszanie liter pomaga spojrzeć na słowo świeżym okiem."],
+        ["Czy Anagramy są darmowe?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+        ["Czy są codzienne anagramy?", "Tak. Anagramy dnia mają tego dnia ten sam temat i te same słowa dla wszystkich, a do tego liczą się do twojej serii."],
+        ["Czy mogę zagrać w anagramy ze znajomym?", "Tak. Wybierz Wyścig, potem Zagraj ze znajomym i wyślij link. Oboje dostajecie te same litery, a wygrywa ten, kto pierwszy odgadnie wszystkie słowa."],
+      ],
+    },
+    memory: {
+      intro:
+        "Zagraj w memory online za darmo: odkrywaj po dwie karty i znajdź wszystkie pasujące pary. Wybierz planszę od 6 do 18 par z mieszkańcami stawu lub obrazkami znad jeziora, pobij swój rekord w Solo, zmierz się z Hopsem na poziomie Łatwym, Średnim lub Trudnym, zagraj ze znajomymi na jednym urządzeniu albo online i spróbuj planszy dnia, tej samej dla wszystkich.",
+      howTo: [
+        "Wszystkie karty zaczynają zakryte. Stuknij kartę, żeby ją odkryć, a potem drugą.",
+        "Jeśli obrazki pasują, para jest twoja i ruszasz jeszcze raz. Jeśli nie, obie karty znowu się zakrywają, więc zapamiętaj, gdzie leżały!",
+        "W Solo opróżnij planszę w jak najmniejszej liczbie ruchów. Im mniej ruchów, tym więcej gwiazdek, a twój rekord dla każdego rozmiaru planszy zostaje zapisany.",
+        "Przeciwko Hopsowi lub znajomym gracie na zmianę. Wygrywa ten, kto ma najwięcej par po znalezieniu ostatniej.",
+        "Plansza dnia ma tego dnia te same 12 par dla wszystkich, więc możesz porównać liczbę ruchów ze znajomymi.",
+      ],
+      tips: [
+        "Zacznij od rogu i odkrywaj planszę po kolei: miejsca w rzędzie łatwiej zapamiętać niż rozrzucone losowo.",
+        "Nazywaj w myślach obrazki, gdy się pojawiają (czapla, lewy górny róg; kaczka, środek), a zapamiętasz je lepiej.",
+        "Jeśli bliźniak twojej pierwszej karty jeszcze się nie pokazał, odkryj kartę, której nikt nie widział: tak czy inaczej dowiesz się czegoś nowego.",
+        "Obserwuj też ruchy Hopsa: każda karta, którą odkrywa, to darmowa informacja dla ciebie.",
+        "Utknąłeś? Wybierz Naucz mnie, a Hops wskaże parę, którą już widziałeś, albo podpowie, którą kartę wypróbować.",
+      ],
+      faq: [
+        ["Jak grać w memory?", "Rozłóż wszystkie karty zakryte. W swoim ruchu odkryj dwie karty. Pasująca para jest twoja i grasz dalej, a dwa różne obrazki wracają zakryte. Gdy znajdziecie wszystkie pary, wygrywa gracz z największą liczbą par."],
+        ["Ile kart jest w memory?", "Tutaj sam wybierasz: 12 kart (6 par), 16 (8 par), 20 (10 par), 24 (12 par) lub 36 kart (18 par). Małe plansze są dobre dla młodszych dzieci, a 36 kart to prawdziwy trening pamięci."],
+        ["Czy memory jest dobre dla dzieci?", "Tak. Szukanie par ćwiczy pamięć krótkotrwałą, koncentrację i uwagę, a obrazki ze stawu nie wymagają czytania. Zacznij od 6 par i przejdź wyżej, gdy zrobi się łatwo."],
+        ["Jaka jest najlepsza strategia w memory?", "Odkrywaj nowe karty, gdy nie znasz żadnej pary, a pary, które już widziałeś, zbieraj w pierwszej kolejności. Pamiętaj też karty, które odkrywają przeciwnicy."],
+        ["Czy mogę zagrać w memory ze znajomymi?", "Tak. Wybierz Znajomi, żeby grać we 2 do 4 osób na zmianę na jednym urządzeniu, albo Online, żeby zagrać ze znajomymi gdziekolwiek przez link lub kod, albo w szybkim meczu."],
+      ],
+    },
+    thisorthat: {
+      intro:
+        "Zagraj w Wolisz? online za darmo ze swoją drugą połówką: wybierz kartę, która bardziej ci się podoba, a potem zgadnij, co wybrała druga osoba. To łagodny sposób, żeby sprawdzić, jak dobrze się znacie. Gracie na jednym telefonie, razem online przez link albo w Codziennej piątce, czyli tych samych pięciu pytaniach dla wszystkich każdego dnia. W grze jest 100 pytań w pięciu zestawach: Codzienne, Randka, Podróże, Jedzenie i Marzenia.",
+      howTo: [
+        "Wybierz zestaw pytań (albo Mix) i liczbę rund, potem naciśnij Start. Na jednym telefonie gracie na zmianę i podajecie go sobie; online każde z was gra na swoim.",
+        "W każdej rundzie dotknij karty, która bardziej ci się podoba, i zatwierdź wybór. Twój wybór zostaje tajemnicą aż do odsłonięcia.",
+        "Potem zgadnij, którą kartę wybrała druga osoba. Za każdy trafny typ dostajesz punkt.",
+        "Odsłonięcie pokazuje oba wybory. Takie same wybory to miła chwila, różne to pretekst, żeby dopytać o coś nowego.",
+        "Na koniec Hops pokazuje, jak bardzo jesteście zgodni, i podsuwa jeden temat, o którym warto pogadać. Dotknij Odkrywajcie dalej, żeby dostać nowy zestaw pytań.",
+      ],
+      tips: [
+        "Nie ma złych odpowiedzi. Inny wybór to nie pudło, tylko historia, której jeszcze nie znasz.",
+        "Pytaj, dlaczego. Najlepsza w tej grze jest rozmowa po każdym odsłonięciu.",
+        "Sięgnij po zestaw, którego zwykle nie wybierasz: Marzenia wyciągają wielkie odpowiedzi, a Randka świetnie sprawdza się na pierwszym spotkaniu.",
+        "Grajcie razem w Codzienną piątkę co wieczór: pięć pytań to około trzech minut, a pytania zmieniają się każdego dnia.",
+        "Związek na odległość? Utwórzcie stół online i wyślij link. Widzicie swoje odpowiedzi w tej samej chwili.",
+      ],
+      faq: [
+        ["Jak grać w Wolisz? z partnerem?", "W każdej rundzie widzicie dwie karty. Oboje po cichu wybieracie tę, która bardziej wam się podoba, a potem każde z was zgaduje wybór drugiej osoby. Po odsłonięciu widać zgodności, niespodzianki i to, kto trafił."],
+        ["Czy możemy grać w Wolisz? online jako para?", "Tak. Wybierz **Graj online**, utwórz stół i wyślij partnerowi link. Każde z was gra na swoim telefonie, a obie odpowiedzi odsłaniają się w tym samym momencie."],
+        ["Czy jest wersja codzienna?", "Tak. Codzienna piątka to pięć nowych pytań każdego dnia, takich samych dla wszystkich, i liczy się do waszej serii. Zagrajcie w nią razem na jednym telefonie."],
+        ["Ile jest pytań?", "W grze jest 100 pytań w pięciu zestawach: Codzienne, Randka, Podróże, Jedzenie i Marzenia. Jedna gra to 8 lub 12 z nich, a gra unika pytań, które widziałaś lub widziałeś niedawno, więc nie robi się nudno."],
+        ["A jeśli często wybieramy co innego?", "To dobry znak, nie zły. Różne wybory są najciekawsze: każdy z nich to drobiazg, który właśnie odkryliście o sobie nawzajem."],
+      ],
+    },
+    hangman: {
+      intro:
+        "Zagraj w Wisielca online za darmo: odgadnij ukryte słowo litera po literze, zanim kredowa postać będzie gotowa. Do każdego słowa dostajesz kategorię jako podpowiedź, na przykład Owoce albo Ptaki. Na poziomie łatwym masz 8 pomyłek, na średnim 7, a na trudnym 6. Do tego nowe słowo Codziennie, gra dla 2 osób na jednym urządzeniu i stoły online dla 2 do 6 znajomych.",
+      howTo: [
+        "Pod tablicą czeka ukryte słowo, jedno pole na każdą literę. Kategoria nad nim mówi, jakiego rodzaju to słowo.",
+        "Dotknij litery na klawiaturze albo wpisz ją. Jeśli jest w słowie, pojawi się we wszystkich polach, w których występuje.",
+        "Jeśli jej nie ma, do rysunku dochodzi kreska kredą: słup, belka, a potem głowa, tułów, ręce i nogi ludzika.",
+        "Odgadnij całe słowo, zanim skończą ci się pomyłki. Przy ostatniej pomyłce ludzik spada z belki do jeziora, chlup!",
+        "Im mniej pomyłek, tym więcej gwiazdek. Słowo Codziennie jest tego dnia takie samo dla wszystkich; w grze dla 2 osób jedna wpisuje tajne słowo, a druga je zgaduje.",
+      ],
+      tips: [
+        "Zacznij od samogłosek: A, E, I i O są w większości słów i szybko pokazują kształt słowa.",
+        "Potem spróbuj częstych spółgłosek, jak N, S, R, W i Z, zanim sięgniesz po rzadkie, jak Ć, Ź czy Ń.",
+        "Korzystaj z kategorii: gdy widać już kilka liter, pomyśl o słowach z tej grupy, które pasują do luk.",
+        "Utknęłaś lub utknąłeś? Dotknij Naucz mnie, a Hops podpowie literę, która występuje w największej liczbie pasujących jeszcze słów.",
+      ],
+      faq: [
+        ["Jak grać w Wisielca?", "Jedna osoba wymyśla słowo i pokazuje puste pole za każdą literę, a druga zgaduje litery. Trafiona litera wypełnia swoje pola, a pudło dorysowuje kreskę. Odgadnij słowo, zanim rysunek będzie gotowy, żeby wygrać."],
+        ["Od jakiej litery najlepiej zacząć w Wisielcu?", "Najlepiej od samogłoski. W polskich słowach najczęściej pojawiają się A, I, O i E, więc to one najszybciej pokazują kształt słowa."],
+        ["Ile mam pomyłek?", "Tutaj masz 8 pomyłek na poziomie łatwym, 7 na średnim i w słowie Codziennie oraz 6 na trudnym. Trudniejsze poziomy zaczynają się z już narysowanym słupem."],
+        ["Czy mogę zagrać w Wisielca ze znajomym?", "Tak. Wybierz grę dla 2 osób, żeby na zmianę wpisywać tajne słowo na jednym urządzeniu, albo Graj online, a potem Zagraj ze znajomym, żeby grać w 2 do 6 osób: jedna osoba wpisuje tajne słowo, reszta na zmianę zgaduje litery, a wymyślanie słowa przechodzi przy stole w każdej rundzie dalej."],
+      ],
+    },
+    wordladder: {
+      intro:
+        "Zagraj w drabinę słów online za darmo: zamień słowo startowe w docelowe, zmieniając po jednej literze. Każdy krok musi być prawdziwym słowem, np. MAK, MAT, KAT, KOT. Poziom Łatwy to słowa 3-literowe, Średni 4-literowe, a Trudny 5-literowe. Do tego codzienna drabina i wyścigi ze znajomym.",
+      howTo: [
+        "Zaczynasz na dole drabiny ze słowem startowym. Słowo docelowe czeka na samej górze.",
+        "Stuknij literę w swoim słowie, a potem nową literę na klawiaturze. Jeśli nowe słowo istnieje, staje się kolejnym szczeblem. Możesz też wpisać całe słowo i nacisnąć Enter.",
+        "W każdym kroku zmieniasz dokładnie jedną literę, a pozostałe zostają na swoich miejscach. Słowo spoza listy albo zmiana więcej niż jednej litery zostaną odrzucone.",
+        "Par to najmniejsza liczba kroków, w jakiej da się wejść po drabinie. Dojdź do celu w par, a dostaniesz trzy gwiazdki. Cofnij wycofuje krok w każdej chwili.",
+        "Pokaż krok zagra za ciebie następny szczebel, ale kosztuje gwiazdkę. Codzienna drabina ma 4 litery i jest taka sama dla wszystkich tego dnia.",
+      ],
+      tips: [
+        "Najpierw spójrz na słowo docelowe i policz litery, które już się zgadzają. Zmieniaj po kolei te, które się różnią.",
+        "Samogłoski najtrudniej podmienić. Zaplanuj krok ze zmianą samogłoski jak najwcześniej, dopóki masz jeszcze pole manewru.",
+        "Jeśli utkniesz, zmień na chwilę literę, która jest już dobra. Objazd o jeden szczebel często otwiera drogę.",
+        "Obserwuj Hopsa: podpowie ci, czy krok przybliżył cię do celu, nic nie zmienił, czy cię oddalił.",
+      ],
+      faq: [
+        ["Jak działa drabina słów?", "Zmieniasz po jednej literze, żeby dojść od słowa startowego do docelowego, a każde słowo pośrednie musi być prawdziwym słowem. Z MAK na KOT: MAK, MAT, KAT, KOT."],
+        ["Kto wymyślił drabinę słów?", "Lewis Carroll, autor Alicji w Krainie Czarów. W 1879 roku opublikował ją jako „Doublets”. Zamieniał w niej HEAD w TAIL i APE w MAN."],
+        ["Czy Drabina słów jest darmowa?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+        ["Czy mogę zagrać w Drabinę słów ze znajomym?", "Tak. Wybierz Wyścig, a potem Zagraj ze znajomym, żeby wysłać link. Oboje dostajecie tę samą drabinę, a wygrywa ten, kto pierwszy dojdzie do celu."],
+      ],
+    },
+    groups: {
+      intro:
+        "Grupy słów to darmowa gra w łączenie słów: szesnaście słów kryje cztery grupy po cztery, a ty szukasz tego, co je łączy. Niektóre słowa pasują do dwóch grup, więc pomyśl, zanim zatwierdzisz. Po czterech błędach runda się kończy. Graj od Łatwego do Trudnego, codzienna plansza co dzień albo wyścig ze znajomym.",
+      howTo: [
+        "Spójrz na szesnaście słów i znajdź cztery, które coś łączy: rodzaj rzeczy, słowo pasujące do luki albo ukryty wzór.",
+        "Stuknij cztery słowa, a potem Zatwierdź. Dobra odpowiedź zamienia je w kolorowy pasek z nazwą grupy.",
+        "Zły typ kosztuje jeden z czterech liści lilii. Jeśli trzy z czterech słów były dobre, Hops powie ci, że brakuje jednego.",
+        "Grupy mają cztery poziomy, oznaczone kolorami: limonkowy (najłatwiejszy), morski, pomarańczowy i fioletowy (gra słów). Łatwe plansze używają pierwszych dwóch, Średnie po jednym z każdego, a Trudne opierają się na najtrudniejszych.",
+        "Wymieszaj przestawia słowa, co często pokazuje powiązanie, które umknęło. Naucz mnie sprawia, że Hops nazywa najłatwiejszą z pozostałych grup i podaje jedno jej słowo.",
+      ],
+      tips: [
+        "Najpierw znajdź słowo, które pasuje tylko do jednej grupy, i zbuduj ją wokół niego.",
+        "Uważaj na fałszywe tropy: jeśli pięć słów pasuje do jednej grupy, jedno z nich należy gdzie indziej.",
+        "Dopisuj do słów lukę z przodu lub z tyłu, np. ___DOM albo ŚNIEG___. Grupy z luką trudno wypatrzyć na początku.",
+        "Szukaj wewnątrz długich słów ukrytych zwierząt, liczb albo innych słów. Fioletowa grupa to zwykle gra słów.",
+      ],
+      faq: [
+        ["Jak grać w grę w łączenie słów?", "Znajdź cztery grupy po cztery słowa, które mają coś wspólnego. Wybierz cztery słowa i zatwierdź. Możesz pomylić się cztery razy, zanim runda się skończy."],
+        ["Czy Grupy słów są podobne do innych gier w łączenie słów?", "Tak. Jeśli lubisz Connections z New York Timesa, pomysł będzie ci znajomy. Grupy słów mają własne plansze napisane w sześciu językach, przycisk Naucz mnie i wyścigi ze znajomym."],
+        ["Czy jest codzienna łamigłówka w Grupach słów?", "Tak. Codzienna plansza jest taka sama dla wszystkich tego dnia, a swój wynik możesz udostępnić jako kolorowe kwadraty, bez zdradzania odpowiedzi."],
+        ["Czy gra jest darmowa?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+      ],
+    },
+    crossword: {
+      intro:
+        "Krzyżówka dnia za darmo w przeglądarce: codzienna mini krzyżówka i bez limitu nowych łamigłówek na poziomie łatwym, średnim i trudnym. Krótkie, przyjazne hasła w twoim języku, do rozwiązania w kilka minut na telefonie lub komputerze.",
+      howTo: [
+        "Dotknij pola, żeby je zaznaczyć, i wpisuj litery z klawiatury na ekranie albo fizycznej.",
+        "Dotknij tego samego pola jeszcze raz, żeby przełączyć się między poziomem a pionem. Aktualne hasło widzisz nad klawiaturą.",
+        "Strzałkami obok hasła albo klawiszami Tab i Enter przeskoczysz do następnego hasła.",
+        "Sprawdź zaznacza błędne litery na czerwono. Odkryj wstawia jedną literę, masz ich trzy na łamigłówkę.",
+        "Wypełnij całą siatkę poprawnie, żeby rozwiązać krzyżówkę. Im mniej odkryć i krótszy czas, tym więcej gwiazdek.",
+      ],
+      tips: [
+        "Zacznij od haseł, których jesteś pewien. Krzyżujące się litery bardzo ułatwiają resztę.",
+        "Najlepiej zaczynać od krótkich słów z popularnymi literami (samogłoski, S, T, R).",
+        "Najpierw użyj Sprawdź, potem Odkryj: Sprawdź pokaże błędne litery i nie zdradzi odpowiedzi.",
+      ],
+      faq: [
+        ["Czy codziennie jest nowa krzyżówka?", "Tak. Krzyżówka dnia zmienia się o północy, jest taka sama dla wszystkich graczy i ma własny ranking."],
+        ["Czy krzyżówka jest darmowa?", "Tak, w pełni darmowa. Grasz w przeglądarce, bez pobierania i bez zakładania konta."],
+        ["W jakich językach są hasła?", "Po angielsku, hiszpańsku, portugalsku, turecku, francusku i niemiecku. Każda wersja ma własne słowa i hasła, to nie są tłumaczenia."],
+      ],
+    },
+    bubbleshooter: {
+      intro:
+        "Zagraj w Kulki (Bubble Shooter) online za darmo: wyceluj wyrzutnią, odbijaj strzały od ścian i łącz po trzy kulki w tym samym kolorze, żeby je rozbić. Oczyść całą planszę, zanim sufit zepchnie kulki za linię. Bez pobierania, stworzone z myślą o telefonach.",
+      howTo: [
+        "Przeciągnij palcem (albo przytrzymaj) w dowolnym miejscu nad wyrzutnią, żeby wycelować. Kropkowana linia pokazuje, dokąd poleci kulka, łącznie z jednym odbiciem od ściany. Puść, żeby strzelić.",
+        "Kulka przykleja się tam, gdzie dotknie innej kulki albo sufitu. Połącz trzy lub więcej w tym samym kolorze, a pękną.",
+        "Kulki, które nie wiszą już na suficie, spadają i dają dodatkowe punkty. Celuj więc w kulki, na których trzymają się duże grona.",
+        "Dotknij wyrzutni (albo wciśnij Zamień), żeby przełączyć się na następną kulkę. Dostajesz tylko kolory, które zostały na planszy.",
+        "Co kilka strzałów sufit opada o rząd, a kropki pod wyrzutnią odliczają, ile zostało. Jeśli kulka przekroczy linię na dole, gra się kończy. Rozbij wszystkie kulki, żeby wygrać.",
+      ],
+      tips: [
+        "Szukaj strzałów, które zrzucają całe grona: rozbicie trzech kulek na górze wiszącej grupy może strącić kolejne dziesięć.",
+        "Korzystaj ze ścian. Strzał z odbicia pozwala trafić za przeszkody i w luki, do których nie dosięgniesz na wprost.",
+        "Gdy kulka w wyrzutni nigdzie nie pasuje, zamień ją albo zostaw tam, gdzie jej kolor już się rozrasta.",
+        "Trzymaj środek nisko: kulki piętrzące się pośrodku jako pierwsze dochodzą do linii, gdy opada sufit.",
+        "Każdy kolor ma swój symbol (serce, gwiazdka, liść, kropla, księżyc i kwiatek), więc kulki możesz dopasowywać też po kształcie.",
+      ],
+      faq: [
+        ["Jak wygrać w Kulki?", "Rozbij wszystkie kulki na planszy, zanim którakolwiek przekroczy linię na dole. Celuj w kulki, które podtrzymują duże grupy: wszystko pod nimi spada naraz i dostajesz bonusowe punkty."],
+        ["Czy Kulki są darmowe?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie albo komputerze, bez pobierania i bez konta."],
+        ["Czym się różni poziom łatwy, średni i trudny?", "Łatwy ma 4 kolory, pełną linię celowania, która pokazuje, gdzie kulka się przyklei, i wolny sufit. Średni dodaje piąty kolor, a trudny szósty, do tego krótszą linię celowania i szybszy sufit."],
+        ["Czy jest codzienny poziom w Kulkach?", "Tak. Poziom dnia jest taki sam dla wszystkich graczy, zmienia się o północy i ma własny ranking."],
+        ["Czy osoby z zaburzeniami widzenia barw mogą grać?", "Tak. Każdy kolor kulki ma też własny symbol, więc możesz dopasowywać kulki po kształcie."],
+      ],
+    },
+    watersort: {
+      intro:
+        "Zagraj w Water Sort online za darmo: przelewaj kolorową wodę między szklanymi słoikami, aż w każdym zostanie jeden kolor. Spokojna łamigłówka z setkami poziomów, Łamigłówką dnia, dodatkowym słoikiem, gdy go potrzebujesz, i przyciskiem Naucz mnie, który pokazuje kolejne przelanie. Bez pobierania, stworzona z myślą o telefonach.",
+      howTo: [
+        "Dotknij słoika, żeby go podnieść, a potem drugiego, żeby przelać do niego wodę.",
+        "Wodę można przelać tylko na ten sam kolor albo do pustego słoika. Wszystkie warstwy wierzchniego koloru przelewają się razem, o ile się zmieszczą.",
+        "Każdy słoik mieści 4 warstwy. Słoik pełny jednego koloru dostaje korek z liścia lilii i jest gotowy.",
+        "Rozdziel wszystkie kolory do osobnych słoików, żeby wygrać. Im mniej przelań, tym więcej gwiazdek: trzy dostaniesz, jeśli dorównasz najlepszemu wynikowi Hopsa (par).",
+        "Łatwy ma 4–5 kolorów, Średni 7–8, a Trudny 10–12. Możesz cofnąć kilka przelań, a na poziomach Łatwym i Średnim dodać jeden pusty słoik na poziom. Łamigłówka dnia jest taka sama dla wszystkich.",
+      ],
+      tips: [
+        "Staraj się jak najdłużej zachować przynajmniej jeden pusty słoik. To twoje najprzydatniejsze narzędzie, gdy trzeba wydobyć ukryty kolor.",
+        "Kończ słoik, gdy tylko możesz: pełny słoik przestaje przeszkadzać i możesz skupić się na reszcie.",
+        "Zanim przelejesz do pustego słoika, sprawdź, jaki kolor odsłonisz pod spodem, i upewnij się, że ma gdzie trafić.",
+        "Nie rozdzielaj koloru na dwa słoiki, jeśli nie musisz. Zebranie go w jednym miejscu kosztuje później dodatkowe przelania.",
+        "Utknąłeś? Dotknij Naucz mnie: Hops znajdzie drogę do wygranej i prostymi słowami wyjaśni kolejne przelanie.",
+      ],
+      faq: [
+        ["Jak grać w Water Sort?", "Dotknij jednego słoika, potem drugiego, żeby przelać wodę z pierwszego do drugiego. Woda może trafić tylko na ten sam kolor albo do pustego słoika. Wygrywasz, gdy każdy kolor trafi do osobnego słoika."],
+        ["Czy każdy poziom w Water Sort da się rozwiązać?", "Tak. Każdy poziom sprawdza solver, zanim w niego zagrasz, a zbyt łatwe poziomy są odrzucane. Par to liczba przelań w najlepszym rozwiązaniu solvera."],
+        ["Co zrobić, gdy utknę w Water Sort?", "Cofnij kilka przelań, dodaj dodatkowy słoik na poziomach Łatwym i Średnim albo zacznij poziom od nowa. Naucz mnie zawsze pokaże przelanie, po którym nadal można wygrać, albo powie ci, że z tej pozycji nie ma już wygranej."],
+        ["Czy Water Sort jest darmowy?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+        ["Czy osoby z zaburzeniami widzenia barw mogą grać w Water Sort?", "Tak. Każdy kolor ma też własny symbol (serce, gwiazdka, kropla, liść, księżyc i inne) na każdej warstwie, więc możesz sortować według kształtu."],
+      ],
+    },
+    rivercrossing: {
+      intro:
+        "Zagraj w Przeprawę przez rzekę online za darmo: przewoź małą łódką lisy i kury na drugi brzeg tak, żeby nikt nie został zjedzony. Spokojna łamigłówka logiczna z siedmioma poziomami, od gospodarza z lisem po sześć par, z gwiazdkami za jak najmniejszą liczbę przepraw, Rzeką dnia i przyciskiem Naucz mnie, który pokazuje kolejną przeprawę. Bez pobierania, stworzona z myślą o telefonach.",
+      howTo: [
+        "Wszyscy zaczynają na brzegu startowym, po lewej. Dotknij zwierzaka, żeby wsadzić go do łódki, albo dotknij go jeszcze raz w łódce, żeby go wyjąć.",
+        "Naciśnij Przepłyń rzekę. Łódka płynie na drugi brzeg, a zwierzęta wysiadają.",
+        "Nigdy nie zostawiaj na brzegu więcej lisów niż kur, bo kury zostaną zjedzone. Hops cię ostrzeże, a ta przeprawa się nie liczy.",
+        "Do łódki zmieści się tylko kilka zwierząt (poziom podaje ile) i nie popłynie bez nikogo na pokładzie. Na pierwszym poziomie wiosłuje gospodarz, więc łódka może płynąć pusta, a lis nie może zostać sam z kurą, ani kura ze zbożem.",
+        "Przewieź wszystkich na bezpieczny brzeg po prawej. Im mniej przepraw, tym więcej gwiazdek: trzy dostaniesz za najlepszy możliwy wynik (par). Ukończ poziom z gwiazdką, żeby otworzyć następny.",
+      ],
+      tips: [
+        "Po każdej przeprawie sprawdzaj oba brzegi, nie tylko łódkę: niebezpieczeństwo czeka na brzegu, który właśnie opuściłeś, i na tym, do którego dopłynąłeś.",
+        "Przewożenie najpierw lisów często jest bezpieczne, bo na brzegu bez kur może stać dowolnie wiele lisów.",
+        "Zabranie zwierzaka z powrotem to nie błąd. Prawie w każdym rozwiązaniu ktoś przynajmniej raz wraca, żeby oba brzegi były bezpieczne.",
+        "Utknąłeś? Naciśnij Cofnij, żeby wycofać przeprawę, albo Naucz mnie: Hops załaduje do łódki kolejne zwierzęta z najkrótszego rozwiązania i powie, dlaczego.",
+        "Poziom 4, Trzy i trzy, to klasyczna zagadka. Najlepszy możliwy wynik to 11 przepraw, a nasz poradnik pokazuje każdą z nich.",
+      ],
+      faq: [
+        ["Jak grać w Przeprawę przez rzekę?", "Dotykaj zwierząt, żeby załadować łódkę, naciśnij Przepłyń rzekę i przewieź wszystkich na drugi brzeg. Jeśli na którymś brzegu będzie więcej lisów niż kur, kury zostaną zjedzone, więc dobrze wybieraj, kto płynie."],
+        ["Czy Przeprawa przez rzekę to zagadka o misjonarzach i kanibalach?", "Tak. Poziom 4 to ta klasyczna zagadka, z kurami zamiast misjonarzy i lisami zamiast kanibali. Pozostałe poziomy to zagadka z lisem, kurą i zbożem oraz większe wersje z większymi łódkami."],
+        ["Czy każdy poziom da się rozwiązać?", "Tak. Każdy poziom sprawdza solver, zanim w niego zagrasz, a par to liczba przepraw w jego najkrótszym rozwiązaniu. Naucz mnie zawsze pokaże przeprawę, po której nadal można wygrać, albo powie ci, że z tej pozycji nie ma wyjścia."],
+        ["Jak działa Rzeka dnia?", "Codziennie jest jedna nowa rzeka, taka sama dla wszystkich graczy, z własnym rankingiem. Zmienia się o północy i nie powtarza się przez wiele tygodni."],
+        ["Czy Przeprawa przez rzekę jest darmowa?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+      ],
+    },
+    snake: {
+      intro:
+        "Zagraj w grę Wąż online za darmo, prosto w przeglądarce. To klasyczny Wąż na malowanym jeziorze: steruj wężem, zjadaj jabłka, jagody i złote kwiaty lotosu i rośnij jak najdłużej, nie gryząc własnego ogona.",
+      howTo: [
+        "Przesuwaj palcem po planszy, używaj strzałek lub WASD albo dotykaj przycisków na ekranie, żeby skręcać.",
+        "Jabłka i jagody dają 10 punktów i wydłużają węża o jeden segment. Złoty lotos to 50 punktów i aż trzy segmenty więcej.",
+        "Jedz szybko jedno po drugim, żeby nabić mnożnik combo do ×5.",
+        "Na poziomie łatwym i średnim wąż przechodzi przez krawędzie na drugą stronę. Na trudnym krawędzie są ścianami, a wąż jest najszybszy.",
+        "Gra kończy się, gdy wąż ugryzie sam siebie (lub uderzy w ścianę na trudnym). Długość 10 liczy się jako wygrana.",
+      ],
+      tips: [
+        "Gdy jesteś długi, trzymaj się przy brzegach planszy i zostaw wolny środek.",
+        "Planuj skręt przed jedzeniem, a nie dopiero przy nim. Ostry zakręt przy dużej prędkości kończy większość podejść.",
+        "Złote kwiaty lotosu szybko znikają. Sięgaj po nie, gdy droga jest wolna, a nie przez ciasną lukę.",
+      ],
+      faq: [
+        ["Czy mogę grać w Węża na telefonie?", "Tak. Przesuwaj palcem po planszy, żeby skręcać, albo używaj strzałek na ekranie."],
+        ["Czy Wąż jest darmowy?", "Tak. Grasz za darmo w przeglądarce, bez pobierania. Twój rekord zapisuje się osobno dla każdej prędkości."],
+        ["Czym różnią się poziomy prędkości?", "Łatwy jest wolny i ma przechodnie krawędzie, średni jest szybszy, a trudny najszybszy, z pełnymi ścianami i większą liczbą punktów."],
+      ],
+    },
+    tictactoe: {
+      intro:
+        "Zagraj w kółko i krzyżyk online za darmo, prosto w przeglądarce. Na miękkiej glinianej planszy zmierzysz się z żółwiem Hops na trzech poziomach albo podasz telefon i zagrasz ze znajomym na jednym ekranie. Możesz też zagrać online ze znajomym: wyślij link, a on dołączy z dowolnego telefonu lub komputera.",
+      howTo: [
+        "Ty jesteś koralowym krzyżykiem, a Hops gra turkusowym kółkiem. Na zmianę stawiacie po jednym znaku na pustym polu.",
+        "Ustaw trzy swoje znaki w jednej linii (poziomo, pionowo lub po przekątnej), żeby wygrać.",
+        "Jeśli wszystkie dziewięć pól się zapełni i nie powstanie żadna trójka, jest remis.",
+        "Wybierz poziom łatwy, średni lub trudny przeciwko Hopsowi albo tryb dla 2 graczy, żeby zagrać ze znajomym na jednym urządzeniu.",
+      ],
+      tips: [
+        "Jeśli możesz, zajmij środek już pierwszym ruchem. Należy do czterech możliwych linii.",
+        "Jeśli nie możesz zająć środka, weź róg, a nie bok.",
+        "Zanim zaczniesz budować własną linię, zawsze sprawdź, czy Hops nie ma zaraz trzech w rzędzie.",
+        "Zrób widelec: dwie linie, w których brakuje jeszcze jednego znaku. Hops zablokuje tylko jedną.",
+        "Żeby zagrać ze znajomym online, otwórz zakładkę Online, wybierz Zagraj ze znajomym i wyślij link. Gra zaczyna się, gdy tylko znajomy go otworzy, a na każdy ruch macie 30 sekund. Szybka gra łączy cię z następną osobą, która szuka przeciwnika. Jeśli nikt się nie pojawi w 20 sekund, miejsce zajmie Hops.",
+      ],
+      faq: [
+        ["Czy da się pokonać Hopsa na poziomie trudnym?", "Na trudnym Hops gra bezbłędnie, więc najlepszy możliwy wynik to remis. Na łatwym i średnim popełnia błędy, które możesz wykorzystać."],
+        ["Czy mogę zagrać ze znajomym?", "Tak. Wybierz tryb dla 2 graczy i grajcie na zmianę na jednym telefonie lub komputerze."],
+        ["Czy kółko i krzyżyk jest darmowe?", "Tak, grasz za darmo w przeglądarce, bez pobierania."],
+        ["Czy mogę zagrać w kółko i krzyżyk online ze znajomym?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij link wiadomością lub na czacie. Znajomy go dotyka i gra zaczyna się na jego telefonie lub komputerze. Szybka gra znajdzie ci za to losowego przeciwnika, a twoje wygrane z ludźmi trafiają do rankingu online."],
+        ["Czy do gry online potrzebne jest konto?", "Nie. Jest za darmo i nie trzeba się rejestrować: GameLake automatycznie nadaje każdemu graczowi nazwę gościa. Nie ma otwartego czatu, tylko kilka miłych emotek. Konto możesz założyć później, żeby zachować postępy na innym urządzeniu."],
+      ],
+    },
+    connect4: {
+      intro:
+        "Zagraj w Cztery w rzędzie online za darmo przeciwko żółwiowi Hops albo znajomemu. Wrzucaj krążki, blokuj rywala i jako pierwszy ułóż cztery w jednej linii. To klasyczna gra, którą wiele osób zna jako Connect 4. W Cztery w rzędzie możesz też zagrać online ze znajomym: wyślij link, a on dołączy z dowolnego telefonu albo komputera.",
+      howTo: [
+        "Kliknij kolumnę, żeby wrzucić krążek. Spadnie na najniższe wolne pole.",
+        "Grasz zielonymi krążkami, a Hops pomarańczowymi. Ruchy wykonujecie na zmianę, po jednym krążku.",
+        "Ułóż cztery swoje krążki w jednej linii: poziomo, pionowo albo po skosie, a wygrasz.",
+        "Jeśli plansza się zapełni i nikt nie ułoży czterech w rzędzie, jest remis. Wybierz poziom Łatwy, Średni lub Trudny albo grę dla 2 osób na jednym urządzeniu.",
+      ],
+      tips: [
+        "Zagraj wcześnie w środkową kolumnę: należy do największej liczby możliwych linii.",
+        "Przed każdym ruchem sprawdź, czy Hops może wygrać w następnej kolejce, i zablokuj go.",
+        "Szukaj zagrożeń leżących jedno nad drugim: jeśli potrzebujesz tej samej kolumny dwa razy, rywal może być zmuszony oddać ci drugie pole.",
+        "Nie wrzucaj krążka bezpośrednio pod pole, którego potrzebuje rywal.",
+        "Żeby zagrać ze znajomym online, otwórz zakładkę Online, wybierz Zagraj ze znajomym i wyślij link. Gra zaczyna się, gdy tylko znajomy go otworzy, a na każdy ruch macie 45 sekund. Szybki mecz łączy cię z następną osobą, która szuka gry. Jeśli nikt nie pojawi się w 20 sekund, jego miejsce zajmie Hops.",
+      ],
+      faq: [
+        ["Jak silny jest Hops?", "Na poziomie Łatwym patrzy kilka ruchów w przód, na Średnim cztery, a na Trudnym sześć, co jest już prawdziwym wyzwaniem."],
+        ["Czy mogę zagrać w Cztery w rzędzie we dwoje?", "Tak. Wybierz 2 graczy i przekazujcie sobie urządzenie po każdym ruchu."],
+        ["Czy Cztery w rzędzie jest darmowe?", "Tak. Grasz za darmo w przeglądarce na telefonie lub komputerze, bez pobierania."],
+        ["Czy mogę zagrać w Cztery w rzędzie online ze znajomym?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij link wiadomością albo na czacie. Znajomy go kliknie i gra ruszy na jego telefonie lub komputerze. Szybki mecz znajdzie ci za to losowego rywala, a twoje wygrane z ludźmi trafiają do rankingu online."],
+        ["Czy do gry online potrzebuję konta?", "Nie. Jest za darmo i nie trzeba się nigdzie rejestrować: GameLake automatycznie nadaje każdemu graczowi nazwę gościa. Nie ma otwartego czatu, tylko kilka sympatycznych emotek. Konto możesz założyć później, żeby zachować postępy na innym urządzeniu."],
+      ],
+    },
+    reversi: {
+      intro:
+        "Zagraj w Reversi online za darmo z żółwiem Hops albo ze znajomym na jednym ekranie. Układaj czarne pionki tak, by otoczyć białe pionki Hopsa, przerzucaj je na swoją stronę i skończ partię z największą liczbą pionków na planszy. Poziomy Łatwy, Średni i Trudny oraz przycisk Naucz mnie, który pokazuje dobry ruch i tłumaczy, dlaczego jest dobry. W Reversi możesz też zagrać online ze znajomym: wyślij link, a on dołączy z dowolnego telefonu lub komputera.",
+      howTo: [
+        "Plansza to zielone sukno, 8×8 pól. Na początku w środku leżą cztery pionki, po dwa w każdym kolorze. Grasz czarnymi i zaczynasz pierwszy, Hops gra białymi.",
+        "Stuknij jedną z kropek, żeby położyć pionek. Kropki pokazują wszystkie dozwolone ruchy: ruch musi zamknąć co najmniej jedną linię pionków Hopsa między nowym pionkiem a twoim już leżącym na planszy, w poziomie, w pionie lub po skosie.",
+        "Każdy otoczony pionek zmienia się na twój kolor, we wszystkich kierunkach naraz. Jednym ruchem możesz przerzucić kilka linii.",
+        "Jeśli nie masz żadnego dozwolonego ruchu, pasujesz i Hops gra jeszcze raz. Partia kończy się, gdy żadna ze stron nie może się ruszyć, zwykle przy pełnej planszy.",
+        "Wygrywa ten, kto na końcu ma więcej pionków. Wybierz poziom Łatwy, Średni lub Trudny albo grę we dwoje na jednym urządzeniu i naciśnij Naucz mnie, gdy potrzebujesz podpowiedzi.",
+      ],
+      tips: [
+        "Zajmuj rogi. Pionka w rogu nie da się już przerzucić, a do tego pomaga ci utrzymać sąsiednie brzegi.",
+        "Unikaj pól tuż obok pustego rogu, zwłaszcza tego po przekątnej. Zagranie tam zwykle oddaje róg przeciwnikowi.",
+        "Na początku nie przerzucaj jak największej liczby pionków. Mniej pionków często oznacza mniej ruchów dla przeciwnika, a partie przegrywa się, gdy kończą się dobre ruchy.",
+        "Zanim zagrasz, policz odpowiedzi przeciwnika: ruch, który zostawia mu tylko jedną lub dwie opcje, zwykle jest mocny.",
+        "Na brzegach graj ostrożnie. Bezpieczny pionek na brzegu to dobra sprawa, ale pionek, który można otoczyć z obu stron, to prezent dla przeciwnika.",
+        "Żeby zagrać ze znajomym online, otwórz kartę Online, wybierz Zagraj ze znajomym i wyślij link. Gra zaczyna się, gdy tylko go otworzy, a na każdy ruch masz 45 sekund. Szybki mecz łączy cię z następną osobą, która szuka gry. Jeśli nikt nie pojawi się w 20 sekund, miejsce zajmuje Hops.",
+      ],
+      faq: [
+        ["Jakie są zasady Reversi?", "Dwóch graczy na zmianę kładzie pionki na planszy 8×8, na której na początku leżą cztery pionki w środku. Każdy ruch musi zamknąć co najmniej jedną prostą linię pionków przeciwnika między nowym pionkiem a innym twoim, a otoczone pionki zmieniają się na twój kolor. Jeśli nie możesz się ruszyć, pasujesz. Gdy nikt nie może zagrać, wygrywa gracz z największą liczbą pionków."],
+        ["Jak wygrać w Reversi?", "Zdobywaj rogi, omijaj pola obok pustych rogów i staraj się, żeby przeciwnikowi brakowało dobrych ruchów. Duża liczba pionków w środku partii znaczy znacznie mniej niż rogi i ostatnie dobre ruchy."],
+        ["Czy Reversi to to samo co Othello?", "Othello to zastrzeżona marka tej samej gry. Zasady są tu standardowe: ta sama plansza 8×8, ten sam start z czterema pionkami i ta sama zasada przerzucania."],
+        ["Co się dzieje, gdy w Reversi nie możesz się ruszyć?", "Pasujesz, a przeciwnik gra jeszcze raz. Jeśli żaden z graczy nie może się ruszyć, partia się kończy i liczy się pionki."],
+        ["Jak mocny jest Hops?", "Na poziomie Łatwym popełnia mnóstwo błędów i często oddaje rogi, na Średnim patrzy dwa ruchy do przodu, a na Trudnym pięć ruchów do przodu i ostatnie dziesięć pól gra bezbłędnie."],
+        ["Czy Reversi jest darmowe?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+        ["Czy mogę zagrać w Reversi online ze znajomym?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij link w wiadomości lub na czacie. Znajomy go stuka i gra zaczyna się na jego telefonie lub komputerze. Szybki mecz znajdzie ci za to losowego przeciwnika, a twoje wygrane z ludźmi trafiają do rankingu Online."],
+        ["Czy do gry online potrzebne jest konto?", "Nie. Jest za darmo i nie trzeba się nigdzie rejestrować: GameLake automatycznie nadaje każdemu graczowi nazwę gościa. Nie ma otwartego czatu, tylko kilka przyjaznych emotek. Konto możesz założyć później, żeby zachować postępy na innym urządzeniu."],
+      ],
+    },
+    chess: {
+      intro:
+        "Zagraj w szachy online za darmo z Hopsem na trzech poziomach trudności albo ze znajomym na jednym ekranie. Pełne zasady, w tym roszada, bicie w przelocie i promocja piona. W szachy online możesz też zagrać ze znajomym: wyślij link, a on dołączy z dowolnego telefonu lub komputera.",
+      howTo: [
+        "Grasz białymi i zaczynasz pierwszy. Stuknij bierkę, żeby zobaczyć jej legalne ruchy, a potem podświetlone pole. Możesz też po prostu przeciągnąć bierkę.",
+        "Każda bierka porusza się inaczej: pion do przodu, skoczek na literę L, goniec po skosie, wieża po liniach prostych, hetman w dowolnym kierunku, a król o jedno pole.",
+        "Wygrywasz, gdy dasz szach królowi przeciwnika i nie będzie miał jak go uniknąć (szach-mat).",
+        "Partia kończy się remisem przy pacie, trzykrotnym powtórzeniu pozycji, regule 50 ruchów albo gdy brakuje materiału do mata.",
+        "Gdy pion dojdzie na drugi koniec planszy, wybierz bierkę, w którą się zmieni. Cofanie ruchu jest dostępne na poziomach Łatwy i Średni.",
+      ],
+      tips: [
+        "Kontroluj centrum pionami i szybko wyprowadzaj skoczki oraz gońce.",
+        "Zrób roszadę w pierwszych dziesięciu ruchach, żeby ochronić króla.",
+        "Przed każdym ruchem zastanów się, co zagraża ci po ostatnim ruchu przeciwnika.",
+        "W debiucie nie ruszaj dwa razy tą samą bierką bez dobrego powodu.",
+        "Po partii stuknij Analiza partii: Hops oceni każdy ruch od najlepszego do błędu, pokaże skuteczność obu stron i narysuje lepszy ruch jako strzałkę.",
+        "Żeby zagrać ze znajomym online, otwórz kartę Online, wybierz Zagraj ze znajomym i wyślij link. Gra zaczyna się, gdy tylko go otworzy. Przed wysłaniem wybierasz zegar: 1, 3 + 2, 5, 10, 10 + 5 lub 30 minut, a znajomy zobaczy go przed pierwszym ruchem. Kolory zmieniają się co partię, a szybka gra to 10 minut plus 5 sekund na ruch. Możesz zaproponować remis albo się poddać. Szybka gra łączy cię z następną osobą, która szuka przeciwnika. Jeśli nikt nie pojawi się w 20 sekund, miejsce zajmie Hops.",
+      ],
+      faq: [
+        ["Czy mogę zagrać w szachy z komputerem?", "Tak. Hops gra na poziomach Łatwy, Średni i Trudny. Na poziomie Trudny szuka ruchów głębiej i nie pozwala cofać ruchów."],
+        ["Czy dwie osoby mogą grać na jednym urządzeniu?", "Tak. Wybierz 2 graczy, a plansza będzie wspólna na jednym ekranie. Przed pierwszym ruchem stuknij przycisk zegara, żeby dodać zegar (3 + 2, 5 lub 10 minut)."],
+        ["Czy te szachy są darmowe?", "Tak. Grasz za darmo w przeglądarce, bez pobierania i bez konta."],
+        ["Czy mogę zagrać w szachy online ze znajomym?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij link w wiadomości albo na czacie. Znajomy go stuka i gra zaczyna się na jego telefonie lub komputerze. Szybka gra znajdzie ci za to losowego przeciwnika, a twoje wygrane z ludźmi trafią do rankingu Online."],
+        ["Czy do gry online potrzebuję konta?", "Nie. To nic nie kosztuje i nie musisz się nigdzie rejestrować: GameLake automatycznie nadaje każdemu graczowi nazwę gościa. Nie ma otwartego czatu, tylko kilka miłych emotek. Konto możesz założyć później, żeby zachować postępy na innym urządzeniu."],
+      ],
+    },
+    checkers: {
+      intro:
+        "Zagraj w warcaby online za darmo z żółwiem Hopsem na trzech poziomach trudności albo ze znajomym na jednym ekranie. To klasyczne warcaby angielskie 8×8 z przymusowym biciem, biciem wielokrotnym i damkami, stworzone z myślą o telefonach. Możesz też zagrać w warcaby online ze znajomym: wyślij link, a on dołączy z dowolnego telefonu lub komputera.",
+      howTo: [
+        "Grasz turkusowymi pionkami na dole i zaczynasz pierwszy, a Hops gra kremowymi. Pionki stoją tylko na ciemnych, śliwkowych polach.",
+        "Stuknij pionek, a potem jedno z podświetlonych pól albo po prostu go przeciągnij. Zwykły pionek rusza się o jedno pole po skosie do przodu.",
+        "Przeskocz po skosie przez pionek przeciwnika na puste pole za nim, żeby go zbić. Jeśli możesz bić, musisz, i bijesz dalej, dopóki się da. Pionki, które muszą bić, mają pomarańczową przerywaną obwódkę.",
+        "Gdy dojdziesz do ostatniego rzędu, pionek zostaje damką. Damka porusza się i bije po skosie do przodu i do tyłu, ale o jedno pole.",
+        "Wygrywasz, gdy zbijesz wszystkie pionki Hopsa albo zostawisz go bez legalnego ruchu. Remis jest po 40 ruchach każdego gracza bez bicia albo po trzykrotnym powtórzeniu tej samej pozycji.",
+      ],
+      tips: [
+        "Jak najdłużej trzymaj pionki w ostatnim rzędzie: dopóki te pola są strzeżone, Hops nie zrobi damki.",
+        "Pionków przy bocznych krawędziach nie da się zbić, więc to bezpieczne punkty oparcia.",
+        "Zanim ruszysz, sprawdź, czy po ruchu przed twoim pionkiem po skosie nie stanie pionek przeciwnika z wolnym polem za nim.",
+        "Wykorzystaj przymus bicia: poświęć jeden pionek, żeby Hops musiał bić, a potem odpowiedz podwójnym biciem.",
+        "Gdy prowadzisz, wymieniaj pionki jeden za jeden. Im mniej pionków na planszy, tym więcej znaczy twoja przewaga.",
+        "Utknąłeś? Naciśnij „Naucz mnie”, a Hops podświetli dobry ruch i wyjaśni, dlaczego jest dobry.",
+        "Żeby zagrać ze znajomym online, otwórz zakładkę Online, wybierz „Zagraj ze znajomym” i wyślij link. Gra zacznie się, gdy tylko go otworzy, a na każdy ruch macie 45 sekund. „Szybki mecz” łączy cię z następną osobą, która szuka gry. Jeśli nikt nie pojawi się w 20 sekund, jego miejsce zajmie Hops.",
+      ],
+      faq: [
+        ["Jakie są zasady gry w warcaby?", "Każdy gracz zaczyna z 12 pionkami na ciemnych polach planszy 8×8. Pionki ruszają się o jedno pole po skosie do przodu, a biją, przeskakując przez pionek przeciwnika. Bicie jest obowiązkowe, można bić wielokrotnie, a pionek, który dojdzie do ostatniego rzędu, zostaje damką i może ruszać się także do tyłu. Wygrywasz, gdy przeciwnik nie ma już pionków albo nie może wykonać ruchu."],
+        ["Czy w warcabach trzeba bić?", "Tak. W warcabach angielskich, jeśli możesz bić, musisz. Gdy do wyboru jest kilka bić, wybierasz, które wykonasz, ale musisz dokończyć całą serię skoków."],
+        ["Czy zwykły pionek może bić do tyłu?", "Nie. W klasycznych zasadach 8×8, w które tu grasz, pionki ruszają się i biją tylko do przodu. Do tyłu mogą ruszać się i bić wyłącznie damki. To różnica w porównaniu z warcabami polskimi (10×10), w których pionki biją też do tyłu, a damka lata po całej przekątnej."],
+        ["Jak wygrać w warcaby?", "Zbij wszystkie pionki przeciwnika albo zablokuj je tak, żeby nie mógł się ruszyć. Trzymaj pionki w ostatnim rzędzie, nie zostawiaj luk, które pozwalają na podwójne bicie, i jak najwcześniej zdobywaj damki."],
+        ["Czy mogę zagrać w warcaby z komputerem?", "Tak. Hops gra na poziomach: łatwym, średnim i trudnym. Łatwy świetnie nadaje się do nauki, a na trudnym Hops myśli wiele ruchów do przodu."],
+        ["Czy dwie osoby mogą grać na jednym urządzeniu?", "Tak. Wybierz „2 graczy” i grajcie na zmianę na tym samym telefonie, tablecie lub komputerze."],
+        ["Czy ta gra w warcaby jest darmowa?", "Tak. Jest darmowa w przeglądarce, bez pobierania i bez konta."],
+        ["Czy mogę zagrać w warcaby online ze znajomym?", "Tak. Wybierz Online, potem „Zagraj ze znajomym” i wyślij link wiadomością lub na czacie. Znajomy go stuka i gra zaczyna się na jego telefonie lub komputerze. „Szybki mecz” znajdzie ci losowego przeciwnika, a twoje wygrane z ludźmi trafiają do rankingu online."],
+        ["Czy do gry online potrzebuję konta?", "Nie. Jest darmowa i nie trzeba się nigdzie rejestrować: GameLake automatycznie nadaje każdemu graczowi nazwę gościa. Nie ma otwartego czatu, tylko kilka miłych emotek. Konto możesz założyć później, żeby zachować postępy na innym urządzeniu."],
+      ],
+    },
+    jigsaw: {
+      intro:
+        "Zagraj w puzzle online za darmo: prawdziwe elementy z wypustkami i wcięciami, wycięte z 16 szczegółowych ilustracji: lisy, pandy, maskonury, rafa koralowa, portowe miasteczko i nie tylko. Przeciągaj elementy na planszę, słuchaj, jak wskakują na miejsce, i wybierz od 12 do 63 elementów. Bez pobierania, stworzone z myślą o telefonach.",
+      howTo: [
+        "Wybierz tryb: Łatwy ma 12 elementów, Średni 35, a Trudny 63. Łamigłówka dnia to ten sam obrazek i to samo cięcie dla wszystkich.",
+        "Luźne elementy czekają w tacce pod planszą (na dużym ekranie obok niej). Przesuń tackę w bok, żeby zobaczyć więcej.",
+        "Przeciągnij element na planszę. Gdy jest blisko swojego miejsca, wskakuje na nie i już tam zostaje.",
+        "Dwa luźne elementy, które do siebie pasują, łączą się, gdy upuścisz jeden obok drugiego, i dalej poruszają się razem.",
+        "Utknąłeś? Duch pokazuje na planszy blady obraz całości, Brzegi tylko elementy z prostym bokiem, a Naucz mnie podświetla element i jego miejsce.",
+      ],
+      tips: [
+        "Zacznij od czterech rogów, potem ułóż resztę ramki: elementy z prostym bokiem zawsze idą na brzeg.",
+        "Sortuj według kolorów. Niebo ląduje u góry, woda i trawa bliżej dołu.",
+        "Rozbudowuj to, co już leży na planszy: elementy obok gotowego fragmentu najłatwiej wypatrzyć.",
+        "Patrz też na kształt. Element z wypustkami po obu stronach pasuje między dwa elementy z wcięciami.",
+        "Łącz małe grupki luźnych elementów poza planszą, a potem połóż całą grupę na miejscu.",
+      ],
+      faq: [
+        ["Czy puzzle online są darmowe?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+        ["Ile jest elementów?", "Łatwy ma 12 elementów, Średni 35, Trudny 63, a Łamigłówka dnia 30."],
+        ["Czy mogę wybrać obrazek?", "Tak. W trybach Łatwy, Średni i Trudny stuknij Obrazek i wybierz dowolną z 16 scen. W Łamigłówce dnia obrazek wybierany jest za ciebie."],
+        ["Co to jest obrazek-duch?", "Blada kopia gotowego obrazka na planszy, dzięki której widzisz, gdzie pasuje każdy element. W trybie Łatwym jest włączona, w Średnim i w Łamigłówce dnia możesz ją włączyć, a w Trudnym jej nie ma."],
+        ["Czy są codzienne puzzle?", "Tak. Każdego dnia czeka nowa Łamigłówka dnia: ten sam obrazek i to samo cięcie dla wszystkich graczy, z własnym rankingiem."],
+        ["Jak układać puzzle na telefonie?", "Plansza mieści się na ekranie, a elementy czekają w tacce pod nią. Przesuwaj tackę w bok, żeby je przeglądać, i przeciągaj element w górę na planszę."],
+      ],
+    },
+    ludo: {
+      intro:
+        "Zagraj w chińczyka online za darmo z żółwiem Hopsem i jego znajomymi znad stawu albo podaj telefon dalej i grajcie w 2 do 4 osób. Rzucaj kostką, prowadź cztery pionki dookoła jeziora z liśćmi lilii i dotrzyj z nimi do mety jako pierwszy. W chińczyka możesz też zagrać online ze znajomymi, w 2 do 4 osób: wyślij link, a oni dołączą z dowolnego telefonu lub komputera.",
+      howTo: [
+        "Wybierz Łatwy, Średni lub Trudny, żeby grać z 1 do 3 botami, albo Znajomi, żeby grać w 2 do 4 osób na jednym urządzeniu. Ustaw liczbę graczy i naciśnij Start.",
+        "Dotknij kostki, żeby rzucić. Żeby wyprowadzić pionek ze stawu na pole startowe, potrzebujesz szóstki.",
+        "Dotknij świecącego pionka, żeby przesunąć go o tyle pól, ile wyrzucisz. Gdy jest tylko jeden możliwy ruch, pionek rusza sam.",
+        "Szóstka daje ci dodatkowy rzut, ale trzy szóstki z rzędu oznaczają utratę kolejki. Jeśli staniesz na pionku rywala, wraca on do stawu. Pola z gwiazdką i pola startowe są bezpieczne.",
+        "Okrąż jezioro raz, a potem wejdź na swoją kolorową ścieżkę do mety. Do mety musisz dojść dokładnym rzutem. Wygrywa ten, kto pierwszy doprowadzi wszystkie cztery pionki do mety.",
+      ],
+      tips: [
+        "Wyprowadzaj nowy pionek szóstką już na początku: im więcej pionków na planszy, tym więcej możliwości przy każdym rzucie.",
+        "Nie zatrzymuj się od jednego do sześciu pól przed rywalem. Właśnie tam może na ciebie wskoczyć. Gwiazdki i pola startowe są bezpieczne.",
+        "Zbicie pionka, który przeszedł długą drogę, boli rywala najbardziej.",
+        "Pionka na ścieżce do mety nikt nie ruszy, więc spiesz się z tymi zagrożonymi, a bezpieczne zostaw na później.",
+        "Włącz Naucz mnie, a Hops będzie co turę wskazywał dobry ruch i tłumaczył, dlaczego jest dobry.",
+        "Żeby zagrać ze znajomym online, otwórz zakładkę Online, wybierz Zagraj ze znajomym i ustaw 2, 3 lub 4 graczy, a potem wyślij link. Gdy znajomy dołączy, możesz nacisnąć „Zacznij teraz z Hopsem”, a Hops zajmie wolne miejsca. Szybka gra łączy cię z kolejną osobą, która szuka partii, a jeśli nikt się nie pojawi w 20 sekund, miejsce zajmuje Hops. Na każdy ruch masz 20 sekund.",
+      ],
+      faq: [
+        ["Jak wyprowadzić pionek w chińczyka?", "Musisz wyrzucić szóstkę. Pionek wskakuje na twoje pole startowe, a że wypadła szóstka, rzucasz jeszcze raz."],
+        ["Co się stanie, jeśli wyrzucę trzy szóstki z rzędu?", "Twoja kolejka kończy się od razu, a trzecia szóstka nie jest zagrana. Rzuca następny gracz."],
+        ["Czy można zbić pionek stojący na gwiazdce?", "Nie. Gwiazdki i kolorowe pola startowe są bezpieczne: stojące tam pionki nie wracają do stawu, a pionki różnych kolorów mogą na nich stać razem."],
+        ["Czy do wejścia na metę trzeba wyrzucić dokładną liczbę?", "Tak. Pionek wejdzie do trójkąta mety tylko dokładnym rzutem. Jeśli wypadnie za dużo, ruszysz innym pionkiem."],
+        ["Ile osób może grać w chińczyka?", "Od dwóch do czterech. Możesz grać z 1, 2 lub 3 botami (Hops, kaczka Pip i ślimak Shelly) albo wybrać Znajomi i podawać urządzenie dalej w 2 do 4 osób."],
+        ["Jak mądre są boty?", "Łatwy rusza się prawie losowo, Średni gra rozsądnie, choć czasem się potknie, a Trudny zawsze szuka zbić, bezpiecznych pól i najkrótszej drogi do mety."],
+        ["Czy chińczyk jest darmowy?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta. Jeśli wyjdziesz w trakcie, gra się zapisze."],
+        ["Czy mogę zagrać w chińczyka online ze znajomymi?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij link w wiadomości lub na czacie. Znajomy go dotknie i gra ruszy na jego telefonie lub komputerze. Przy jednym stole zmieści się do czterech osób. Szybka gra znajdzie ci losowego przeciwnika, a twoje wygrane z ludźmi trafiają do rankingu Online."],
+        ["Czy do gry online potrzebuję konta?", "Nie. Gra jest darmowa i nie musisz się nigdzie rejestrować: GameLake automatycznie nadaje każdemu graczowi nazwę gościa. Nie ma otwartego czatu, tylko kilka przyjaznych emotek. Konto możesz założyć później, żeby mieć postępy na innym urządzeniu."],
+      ],
+    },
+    dominoes: {
+      intro:
+        "Zagraj w domino online za darmo z żółwiem Hops. Klasyczne domino z dobieraniem, zestaw do dubletu szóstek: dokładaj kamienie do końców rzędu, pozbądź się wszystkich jako pierwszy i zdobądź 100 punktów. Do wyboru poziomy Łatwy, Średni i Trudny. Wolisz bez dobierania? Przełącz się na domino w wersji Block. Gra jest dopasowana do telefonu i nie wymaga pobierania. W domino online możesz też zagrać ze znajomym: wyślij link, a on dołączy z dowolnego telefonu lub komputera.",
+      howTo: [
+        "Ty i Hops dostajecie po 7 kamieni z zestawu 28 kamieni (do dubletu szóstek). Reszta leży zakryta na stosie.",
+        "Zaczyna ten, kto ma najwyższy dublet (6-6, potem 5-5…). Jeśli nikt nie ma dubletu, zaczyna najcięższy kamień.",
+        "W swojej turze połóż kamień, którego liczba pasuje do jednego z dwóch otwartych końców rzędu. Kamienie, które możesz zagrać, podnoszą się: stuknij w taki kamień albo przeciągnij go na koniec rzędu. Jeśli pasuje do obu końców, stuknij ten, który chcesz.",
+        "Nie masz pasującego kamienia? Stuknij stos i dobieraj, aż trafisz na pasujący. Gdy stos jest pusty, pasujesz. W zasadach Block nie ma dobierania: po prostu pasujesz.",
+        "Pozbądź się wszystkich kamieni, żeby wygrać rundę i zdobyć oczka, które zostały w ręce Hopsa. Jeśli nikt nie może zagrać, gra jest zablokowana i wygrywa lżejsza ręka. Mecz wygrywa ten, kto pierwszy zdobędzie 100 punktów (50 na poziomie Łatwy).",
+      ],
+      tips: [
+        "Pozbywaj się ciężkich kamieni, takich jak 6-6 i 6-5, jak najwcześniej. Jeśli Hops skończy pierwszy, wszystkie oczka z twojej ręki liczą się dla niego.",
+        "Dublety też zagrywaj wcześnie: dublet pasuje tylko do jednej liczby, więc najłatwiej się zablokuje.",
+        "Trzymaj w ręce różne liczby, żeby móc odpowiedzieć na każdy koniec, który zostawi Hops.",
+        "Masz kilka kamieni z tą samą liczbą? Zrób z niej otwarty koniec: będziesz mógł ją dokładać raz za razem.",
+        "Zwróć uwagę, kiedy Hops dobiera albo pasuje: w tym momencie nie ma żadnej z liczb na końcach. Zostaw te liczby otwarte, a znów będzie musiał dobierać.",
+        "Utknąłeś? Naciśnij Naucz mnie: Hops podświetli dobry kamień i wyjaśni, dlaczego.",
+        "Żeby zagrać ze znajomym online, otwórz zakładkę Online, wybierz Zagraj ze znajomym i wyślij link. Gra zaczyna się, gdy tylko znajomy go otworzy, a na każdy ruch macie 45 sekund. Szybka gra łączy cię z następną osobą, która szuka rywala. Jeśli nikt nie pojawi się w ciągu 20 sekund, miejsce zajmuje Hops.",
+      ],
+      faq: [
+        ["Jak grać w domino?", "Każdy gracz dobiera 7 kamieni. Zaczyna ten z najwyższym dubletem, a potem gracze na zmianę dokładają kamień, którego liczba pasuje do otwartego końca rzędu. Jeśli nie możesz zagrać, dobierasz ze stosu (albo pasujesz, gdy jest pusty). Kto pierwszy zagra wszystkie kamienie, wygrywa rundę i zdobywa oczka, które zostały w ręce przeciwnika."],
+        ["Jak liczy się punkty w domino?", "W tej klasycznej wersji z dobieraniem zwycięzca rundy dostaje sumę oczek, które zostały w ręce drugiego gracza. Jeśli gra jest zablokowana, wygrywa gracz z mniejszą liczbą oczek i dostaje punkty za oczka z drugiej ręki. Mecz toczy się do 100 punktów, a na poziomie Łatwy do 50."],
+        ["Co się dzieje, gdy nikt nie może zagrać?", "Gra jest zablokowana. Liczy się oczka w obu rękach, a rundę wygrywa gracz z niższą sumą. Jeśli sumy są równe, nikt nie dostaje punktów."],
+        ["Czym różni się domino z dobieraniem od domina Block?", "W domino z dobieraniem, gdy nie możesz zagrać, bierzesz kamienie ze stosu. W domino Block nie ma stosu, więc po prostu pasujesz. Przez to ważniejsze jest blokowanie przeciwnika."],
+        ["Ile kamieni ma zestaw domina do dubletu szóstek?", "28 kamieni: każda para liczb od 0 do 6 występuje dokładnie raz, razem z siedmioma dubletami od 0-0 do 6-6. W całym zestawie jest 168 oczek."],
+        ["Jaka jest najlepsza strategia w domino?", "Pozbywaj się wcześnie ciężkich kamieni i dubletów, trzymaj w ręce mieszankę liczb, graj w stronę liczb, których masz najwięcej, i pamiętaj, na które liczby przeciwnik nie mógł zagrać."],
+        ["Czy to domino jest darmowe?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+        ["Czy mogę zagrać w domino online ze znajomym?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij link wiadomością albo na czacie. Znajomy go stuka i gra zaczyna się na jego telefonie lub komputerze. Szybka gra znajdzie ci losowego rywala, a twoje wygrane z ludźmi trafią do rankingu Online."],
+        ["Czy do gry online potrzebuję konta?", "Nie. Jest za darmo i nie trzeba się nigdzie rejestrować: GameLake automatycznie nadaje każdemu graczowi nazwę gościa. Nie ma otwartego czatu, tylko kilka miłych emotek. Konto możesz założyć później, żeby zachować postępy na innym urządzeniu."],
+      ],
+    },
+    spacerocks: {
+      intro:
+        "Zagraj w Asteroidy online za darmo: poprowadź mały statek Hopsa w kształcie liścia lilii przez rozgwieżdżone nocne niebo nad jeziorem i rozbij kosmiczne skały, zanim w ciebie uderzą. Duże skały rozpadają się na średnie, średnie na małe, a do tego wpadają talerze, które strzelają do ciebie. Graj na telefonie lub komputerze, podejmij Codzienną falę albo zmierz się ze znajomym online.",
+      howTo: [
+        "Skręcaj strzałkami w lewo i w prawo (albo A i D), leć strzałką w górę (albo W), a strzelaj spacją. Na telefonie wybierz Celuj (dotknij nieba tam, gdzie chcesz strzelić, a Hops sam się obróci i wystrzeli) albo Pad (przyciski skrętu i lotu po lewej, Strzał po prawej).",
+        "Statek dryfuje dalej, gdy puścisz Leć, tak jak w kosmosie. Żeby zwolnić, obróć się i leć w przeciwną stronę.",
+        "Plansza się zapętla: wylecisz jedną krawędzią, wrócisz drugą. Skały i pociski robią to samo.",
+        "Duża skała daje 20 punktów i rozpada się na dwie, średnia 50, mała 100. Duży talerz to 200 punktów, a mały 1000.",
+        "Rozbij wszystkie skały, żeby skończyć falę. Kolejna ma ich więcej i są szybsze. Dodatkowy statek dostajesz co 10 000 punktów (na poziomie Łatwy co 5000). Gdy trafią twój ostatni statek, gra się kończy.",
+      ],
+      tips: [
+        "Trzymaj się blisko środka i pozwól skałom do siebie lecieć. Najwięcej statków ginie, gdy ktoś pędzi prosto w tłum.",
+        "Rozbijaj duże skały po jednej. Jeśli zniszczysz wszystko naraz, niebo wypełni się szybkimi odłamkami.",
+        "Strzelaj do talerzy od razu, gdy się pojawią. Odpowiadają ogniem, a mały celuje prosto w ciebie.",
+        "Twoje pociski też przelatują przez krawędzie, więc możesz trafić skałę po drugiej stronie nieba.",
+        "Utknąłeś? Włącz Naucz mnie: Hops zakreśla skałę, na którą warto uważać, i rysuje kropkowaną linię tam, gdzie powinien trafić twój strzał. Gry z podpowiedziami to trening i nie zapisują rekordu.",
+        "Żeby ścigać się ze znajomym online, otwórz zakładkę Wyścig. Oboje dostajecie te same skały na 3 minuty, a wygrywa lepszy wynik.",
+      ],
+      faq: [
+        ["Jak grać w Asteroidy na telefonie?", "Pod niebem wybierz Celuj albo Pad. W trybie Celuj dotknij miejsca, w które chcesz strzelić, a statek sam się obróci i wystrzeli. Żeby lecieć, przytrzymaj Leć. W trybie Pad masz przyciski skrętu i lotu po lewej oraz przycisk Strzał po prawej."],
+        ["Czy Asteroidy są darmowe?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+        ["Czy to oryginalna gra z automatów?", "Nie. Asteroidy to własna gra GameLake w stylu automatowego klasyka z 1979 roku. Zasady są podobne: bezwładność, zapętlona plansza, rozpadające się skały, talerze i dodatkowe statki."],
+        ["Ile punktów daje każda skała?", "Duża 20, średnia 50, mała 100. Talerze dają 200 (duży) lub 1000 (mały)."],
+        ["Czym różnią się poziomy Łatwy, Średni i Trudny?", "Na poziomie Łatwy masz 5 statków, wolniejsze skały, łagodne talerze i mniejszy obszar trafienia. Średni gra się jak automat. Na poziomie Trudny od fali 2 zaczynasz z większą liczbą szybszych skał i celnymi małymi talerzami."],
+        ["Co to jest Codzienna fala?", "Każdego dnia wszyscy dostają tę samą grę na poziomie Średni, z tymi samymi skałami w każdej fali. Zagraj, żeby podtrzymać serię i porównać wyniki."],
+      ],
+    },
+    minigolf: {
+      intro:
+        "Zagraj w minigolfa online za darmo: uderzaj piłkę po liliach wodnych, drewnianych pomostach i kamiennych ścieżkach, odbijaj ją od band i wbijaj do dołka w jak najmniejszej liczbie uderzeń. Każdy tor ma dziewięć dołków z ruchomymi kłodami, wiatrakami, pochyłościami, odbijaczami, piaskiem i wodą. Graj solo, podawaj telefon dalej (do 4 graczy) albo ścigaj się z kimś online. Bez pobierania, stworzone z myślą o telefonach.",
+      howTo: [
+        "Przeciągnij palcem w tył z dowolnego miejsca toru, jak przy naciąganiu procy. Strzałka pokazuje kierunek i siłę: im dalej pociągniesz, tym mocniejsze uderzenie. Puść, żeby uderzyć.",
+        "Wbij piłkę do dołka w jak najmniejszej liczbie uderzeń. Każdy dołek ma par, czyli liczbę uderzeń, jakiej potrzebuje dobry gracz.",
+        "Woda kosztuje uderzenie: piłka wraca na miejsce, z którego została uderzona, i dolicza się jedno uderzenie karne. Piasek szybko zatrzymuje piłkę, pochyłości spychają ją w dół, a odbijacze odrzucają ją na bok.",
+        "Wyczuj moment uderzenia przy ruchomych kłodach i skrzydłach wiatraka. Jeśli piłka w nie trafi, odbiją ją z powrotem.",
+        "Rozegraj wszystkie dziewięć dołków. Karta wyników pokazuje każdy dołek na tle para. Na poziomie Łatwy kropkowana linia pokazuje, w którą stronę potoczy się piłka; na Średnim i Trudnym oceniasz to na oko.",
+      ],
+      tips: [
+        "Korzystaj z band. Piłka odbija się od ściany pod takim samym kątem, pod jakim w nią uderza, więc możesz ją puścić za rogiem albo wokół przeszkód.",
+        "Podprowadź piłkę blisko zamiast walić na całość. Wolno toczona wpada do dołka, a szybka przeskakuje nad nim.",
+        "Gdy w pobliżu jest woda, zagraj bezpiecznie na środek lilii. Dwa uderzenia to lepszy wynik niż plusk i kara.",
+        "Zanim uderzysz, raz przyjrzyj się, jak obraca się kłoda albo wiatrak, i strzel tuż po jego przejściu.",
+        "Pod górę potrzeba więcej siły, niż myślisz, a z góry znacznie mniej.",
+        "Utknąłeś? Naciśnij Naucz mnie: Hops narysuje dobrą linię i siłę uderzenia i wyjaśni, czemu to działa. Stuknij Uderz, żeby ją zagrać: na dołkach z kłodami albo wiatrakami Hops poczeka na właściwy moment. Runda z podpowiedziami to trening i nie trafia do rankingu.",
+      ],
+      faq: [
+        ["Jak grać w minigolfa?", "Uderzaj piłkę z pola startowego do dołka w jak najmniejszej liczbie uderzeń. Każdy dołek ma par, czyli wynik, jakiego oczekuje się od dobrego gracza. Po dziewięciu dołkach wygrywa najniższa suma."],
+        ["Co oznacza par w minigolfie?", "Par to liczba uderzeń, jakiej powinien potrzebować dobry gracz na danym dołku, w minigolfie zwykle 2 albo 3. Jedno uderzenie poniżej para to birdie, dwa poniżej to eagle, jedno powyżej to bogey. Trafienie do dołka za pierwszym uderzeniem to hole in one."],
+        ["Co się stanie, gdy piłka wpadnie do wody?", "Dostajesz jedno uderzenie karne i grasz jeszcze raz z miejsca, z którego padło uderzenie. Plusk kosztuje więc łącznie dwa uderzenia: samo uderzenie i karę."],
+        ["Jak trafić hole in one?", "Wybieraj dołki, gdzie droga do celu jest wolna albo wystarczy jedno odbicie od ściany, i uderzaj na tyle łagodnie, żeby piłka zatrzymała się tuż za dołkiem. Szybkie piłki przeskakują nad otworem."],
+        ["Czy mogę zagrać w minigolfa ze znajomymi?", "Tak. Wybierz 2–4 graczy, którzy podają sobie jeden telefon albo komputer: każdy po kolei kończy dołek, a karta wyników zlicza uderzenia wszystkich. Możesz też wybrać Wyścig i zagrać te same dziewięć dołków jednocześnie z kimś online."],
+        ["Czy jest codzienny tor minigolfa?", "Tak. Codziennie to nowy tor z dziewięcioma dołkami, taki sam dla wszystkich graczy: trzy łatwe, trzy średnie i trzy trudne dołki."],
+        ["Czy ten minigolf jest darmowy?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie albo komputerze, bez pobierania i bez zakładania konta."],
+      ],
+    },
+    brickbreaker: {
+      intro:
+        "Zagraj w Łamacz cegieł online za darmo: przesuwaj kłodę, odbijaj perłę i rozbij wszystkie muszle, kamienie i bryły lodu na jeziorze. Ręcznie zrobione poziomy od łatwych do trudnych, pięć bonusów, kombo, nowy codzienny poziom i wyścigi na punkty ze znajomymi. Bez pobierania, stworzony z myślą o telefonach.",
+      howTo: [
+        "Przeciągaj palcem po jeziorze, żeby przesuwać kłodę w lewo i w prawo. Na komputerze poruszaj myszką albo użyj strzałek.",
+        "Puść palec, kliknij albo naciśnij spację, żeby wystrzelić perłę. Kąt odbicia zależy od miejsca uderzenia w kłodę: środek wysyła perłę prosto w górę, a końce na boki.",
+        "Rozbij wszystkie muszle, kamienie i bryły lodu, żeby przejść poziom. Muszle pękają po jednym uderzeniu, kamienie po dwóch, a lód po trzech. Omszałe skały są nie do zniszczenia, więc odbijaj perłę dookoła nich.",
+        "Łap bąbelki, które spadają ze zniszczonych cegieł: Długa kłoda, Trzy perły, Wolna perła, Lepka kłoda i Laserowy żółw. Jeśli jakiś ominiesz, zatonie w jeziorze.",
+        "Gdy perła spadnie poniżej kłody, tracisz życie. Przejdź wszystkie pięć poziomów wybranej trudności albo dzisiejszy poziom dnia, zanim skończą ci się perły.",
+      ],
+      tips: [
+        "Celuj końcami kłody. Uderzenie perły blisko krawędzi wyśle ją pod ostrym kątem, dzięki czemu dotrzesz do boków i przerw między skałami.",
+        "Wyprowadź perłę nad cegły. Gdy zacznie odbijać się między górną ścianą a tyłem cegieł, rozbije ich mnóstwo za darmo i nabije duże kombo.",
+        "Kombo rośnie, dopóki perła rozbija cegły bez dotykania kłody: co trzy cegły mnożnik rośnie, aż do ×5.",
+        "Nie goń za każdym bąbelkiem. Najpierw patrz na perłę i łap bonus dopiero wtedy, gdy perła jest wysoko.",
+        "Lepka kłoda pozwala złapać perłę i wycelować: przesuń kłodę, a potem puść palec, żeby wysłać perłę tam, gdzie chcesz.",
+        "Dopiero się uczysz? Naciśnij „Naucz mnie”: Hops pokaże, gdzie spadnie perła, blada kłoda wskaże, gdzie ją złapać, a linia pokaże cegłę, w którą uderzy. Perła porusza się trochę wolniej, a gry z podpowiedziami to trening, więc nie trafiają do rankingu.",
+      ],
+      faq: [
+        ["Jak grać w łamacza cegieł?", "Ustaw kłodę pod perłą, żeby odbiła się w górę, i rozbij wszystkie cegły nad sobą. Kąt odbicia zależy od miejsca, w które perła uderzy w kłodę. Jeśli wpadnie do jeziora, tracisz życie."],
+        ["Jak celować w łamaczu cegieł?", "Wykorzystaj część kłody, w którą trafia perła. Środek wysyła ją niemal prosto w górę, a im bliżej końca, tym bardziej skręca w tę stronę, nawet do około 60 stopni."],
+        ["Co robią bonusy?", "Długa kłoda poszerza kłodę, Trzy perły dzielą twoją perłę na trzy, Wolna perła ją spowalnia, Lepka kłoda łapie perłę, żebyś mógł wycelować, a Laserowy żółw siada na kłodzie i strzela w cegły nad nim."],
+        ["Czy Łamacz cegieł jest darmowy?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+        ["Czy jest codzienny poziom w łamaczu cegieł?", "Tak. Nowy codzienny poziom pojawia się każdego dnia o północy. Jest taki sam dla wszystkich, więc możesz porównać wyniki ze znajomymi i w rankingu."],
+        ["Czy mogę zagrać w łamacza cegieł ze znajomym?", "Tak. Wybierz Wyścig, potem „Zagraj ze znajomym” i wyślij link. Oboje dostajecie te same poziomy i te same bonusy na dwie i pół minuty, a wygrywa lepszy wynik po upływie czasu."],
+      ],
+    },
+    pinball: {
+      intro:
+        "Zagraj w flipper online za darmo, na telefonie albo komputerze. Stół stoi nad jeziorem w świetle księżyca. Posyłaj kulkę na tor Latarni i lewą orbitę, do Zatoki Trzcin i Wiru, zablokuj trzy kulki na multiball, wykonaj sześć misji i bij rekordy. Są trzy poziomy trudności, codzienny stół taki sam dla wszystkich i 3-minutowy wyścig na punkty online.",
+      howTo: [
+        "Wystrzel kulkę wyrzutnią: przeciągnij palcem w dół po stole i puść (albo przytrzymaj spację i puść). Im dłuższe pociągnięcie, tym mocniejszy strzał.",
+        "Dotknij lewej lub prawej połowy stołu, żeby podnieść daną łapkę. Przytrzymaj, a łapka zostanie w górze. Na klawiaturze użyj ← i → (albo Z i M).",
+        "Punkty zdobywasz za trafianie w bumpery, cele, orbity i Zatokę Trzcin. Przejedź przez wszystkie cztery tory L-A-K-E na górze, żeby podnieść mnożnik punktów, maksymalnie do ×5.",
+        "Zbij trzy opadające cele, żeby odblokować zamek Wiru, a potem wpuść kulkę do Wiru, żeby ją zablokować. Zablokuj trzy, a ruszy multiball: dołączą dwie kolejne kulki, a Wir wypłaci jackpot.",
+        "Gdy kulka wpadnie między łapki albo w boczny tor po którejś stronie, przepada. Masz 3 kulki (5 na poziomie Łatwy). Gra kończy się, gdy przepadnie ostatnia.",
+      ],
+      tips: [
+        "Dopiero zaczynasz z flipperem? Wciśnij Naucz mnie: Hops zakreśla kolejny strzał, który warto zrobić, stawia limonkową kropkę na łapce i woła, kiedy ją podbić. Gry z podpowiedziami to trening i nie liczą się do rekordów.",
+        "Przytrzymaj łapkę w górze, żeby złapać kulkę i ją zatrzymać. Wtedy możesz spokojnie wycelować zamiast machać na oślep.",
+        "O strzale decyduje miejsce, w którym kulka leży na łapce: blisko podstawy poleci niemal prosto w górę, blisko czubka poleci w poprzek stołu.",
+        "Boczne tory to strzały na krzyż: lewą łapką trafiasz w tor Latarni, prawą w lewą orbitę, uderzając blisko czubka. Wystarczy dotrzeć do przerywanej płytki na dole: wyrzutnia sama posyła kulkę w górę toru.",
+        "Patrz na pasek misji nad stołem: każda misja pokazuje, jakie strzały warto teraz zrobić, a po wykonaniu daje duży bonus.",
+        "Nie podbijaj obu łapek naraz z przyzwyczajenia: robi się dziura na środku i trudniej opanować kulkę.",
+        "Wystrzel z odpowiednią siłą, żeby kulka przejechała przez migający tor na górze: to strzał za 5000 punktów.",
+        "Podbicie łapki przesuwa podświetlone tory na górze w lewo lub w prawo. Wykorzystaj to, żeby podstawić niepodświetlony tor pod kulkę.",
+        "Ułóż M-O-O-N czterema celami po prawej, żeby zapalić oba kickbacki, które ratują kulkę wpadającą w boczny tor.",
+      ],
+      faq: [
+        ["Jak grać w flipper?", "Wystrzel kulkę wyrzutnią, a potem utrzymuj ją w grze dwiema łapkami na dole. Każdy bumper, cel i tor, których dotknie kulka, dają punkty. Jeśli kulka przeleci obok łapek, przepada, a gdy przepadnie ostatnia, gra się kończy. Celem jest jak najwyższy wynik."],
+        ["Jak sterować łapkami na telefonie?", "Dotknij i przytrzymaj lewą połowę stołu, żeby podbić lewą łapkę, a prawą połowę dla prawej łapki. Możesz używać obu kciuków naraz. Żeby wystrzelić kulkę, przeciągnij palcem w dół w dowolnym miejscu stołu i puść albo po prostu dotknij toru wyrzutni po prawej."],
+        ["Co to jest multiball?", "Zbij trzy opadające cele na środku, żeby odblokować zamek Wiru, a potem wpuść kulkę do Wiru, żeby ją zablokować. Zablokuj trzy kulki, a wystartują dwie dodatkowe. Gdy w grze jest więcej niż jedna kulka, Wir wypłaca jackpot 7500 punktów (razy twój mnożnik), a orbita albo strzał do Zatoki Trzcin zapala go na nowo."],
+        ["Co to jest skill shot?", "Gdy kulka leży na wyrzutni, jeden z torów na górze miga. Wystrzel z odpowiednią siłą, żeby kulka wpadła przez ten tor, a dostaniesz bonus 5000 punktów."],
+        ["Czy w tym flipperze jest tilt?", "Nie. Nie da się tu potrząsać stołem ani go popychać, więc nie stracisz kulki przez tilt. Na poziomie Łatwy działa też stały kickback i dłuższa ochrona kulki."],
+        ["Czy ten flipper jest darmowy?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie albo komputerze, bez pobierania i bez konta. Twój rekord zapisuje się osobno dla każdego poziomu."],
+        ["Czy mogę zagrać we flippera online z kimś innym?", "Tak. Wybierz Wyścig, żeby zagrać 3-minutowy wyścig na punkty: oboje dostajecie ten sam stół i to samo szczęście, a wygrywa wyższy wynik, gdy skończy się czas. Wyślij link, żeby zagrać ze znajomym."],
+      ],
+    },
+    whackamole: {
+      intro:
+        "Zagraj w Uderz kreta online za darmo: to klasyczna gra, w której stukasz w krety, tym razem na słonecznym brzegu jeziora. Krety wyskakują z błotnistych norek, a ty walisz je miękkim zabawkowym młotkiem, zanim znowu się schowają. Złote krety dają więcej punktów, śpiący żółw je odbiera, a każda runda trwa 60 sekund. Graj za darmo na telefonie lub komputerze, spróbuj rundy dnia albo ścigaj się ze znajomym online.",
+      howTo: [
+        "Stuknij kreta (albo kliknij go), gdy tylko wychyli się z norki. Na komputerze możesz też używać klawiszy Q W E, A S D i Z X C: jeden klawisz na norkę, ułożone tak jak norki.",
+        "Brązowy kret daje 10 punktów, a złoty w koronie aż 50. Złote krety chowają się szybciej, więc łap je w pierwszej kolejności.",
+        "Nie uderzaj śpiącego żółwia w szlafmycy: to koszt 25 punktów i koniec combo. Po prostu pozwól mu zniknąć.",
+        "Trafiaj krety jeden po drugim, żeby zbudować combo: 5 z rzędu podwaja punkty, 10 potraja, a 20 mnoży je razy cztery. Jeśli kret ci ucieknie, combo zaczyna się od nowa. Stuknięcie w pustą norkę nic nie kosztuje.",
+        "Z każdą sekundą z tych 60 krety wychodzą szybciej i szybciej się chowają. Gdy czas się skończy, dostajesz gwiazdki za wynik. Na poziomie Łatwym jest 6 norek, na Średnim i Trudnym 9.",
+      ],
+      tips: [
+        "Trzymaj palec albo młotek blisko środka planszy: do każdej norki masz wtedy niedaleko.",
+        "Gdy wychodzą dwa krety naraz, uderz ten, który pojawił się pierwszy. On też pierwszy się schowa.",
+        "Zawsze łap najpierw złotego kreta: jeden wart jest tyle co pięć brązowych, a z combo jeszcze więcej.",
+        "Zanim stukniesz, zerknij, gdy wyskoczy coś zielonego. Żółw jest szerszy od kreta i nosi niebieską szlafmycę.",
+        "Combo liczy się bardziej niż pojedynczy kret: przy combo 20 każdy kret daje 40 punktów.",
+        "Utknąłeś? Włącz Naucz mnie: Hops pokaże ci następnego kreta, zanim wyskoczy, ostrzeże przed żółwiem i trochę zwolni rundę. Rundy z podpowiedziami to trening i nie ustanawiają rekordu.",
+      ],
+      faq: [
+        ["Jak grać w Uderz kreta?", "Krety na chwilę wyskakują z norek, a ty uderzasz je, zanim się schowają. Za każdego trafionego kreta dostajesz punkty. W GameLake runda trwa 60 sekund, złote krety dają 50 punktów, brązowe 10, a uderzenie śpiącego żółwia kosztuje 25."],
+        ["Czy gra Uderz kreta jest darmowa?", "Tak. Zagrasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+        ["Jak zdobyć wysoki wynik w Uderz kreta?", "Buduj combo. Pięć trafień z rzędu podwaja punkty, a dwadzieścia mnoży je razy cztery, więc nieprzepuszczenie żadnego kreta jest warte więcej niż samo tempo. Łap każdego złotego kreta i nigdy nie uderzaj żółwia."],
+        ["Czym różnią się poziomy Łatwy, Średni i Trudny?", "Łatwy ma 6 norek i wolne krety, które siedzą na wierzchu prawie dwie sekundy. Średni ma 9 norek i do trzech kretów naraz. Trudny ma 9 norek, pod koniec krety chowają się już po około pół sekundy, a żółwi jest więcej."],
+        ["Czy mogę zagrać w Uderz kreta ze znajomym?", "Tak. Otwórz zakładkę wyścigu i wyślij znajomemu link albo poczekaj na szybki mecz. Oboje dostajecie dokładnie te same krety w tych samych momentach przez 60 sekund, na żywo widzicie swoje wyniki, a wygrywa ten, kto zdobędzie więcej punktów."],
+        ["Czym jest runda dnia?", "Codziennie wszyscy dostają tę samą rundę na poziomie Średnim, z tymi samymi kretami w tych samych norkach. Zagraj, żeby utrzymać dzienną serię i porównać wyniki ze znajomymi."],
+      ],
+    },
+    airhockey: {
+      intro:
+        "Zagraj w cymbergaj online za darmo: przesuwaj liść lilii po szklistym stole na jeziorze i wbij perłę do bramki Hopsa. Wygrywa pierwszy, kto zdobędzie 7 goli. Hops na poziomie łatwym, średnim i trudnym, 2 graczy na jednym telefonie lub komputerze i trener Naucz mnie. Bez pobierania, stworzony z myślą o telefonach.",
+      howTo: [
+        "Przeciągaj liść lilii po swojej połowie stołu (na telefonie to dolna połowa, na komputerze lewa). Myszką po prostu go przesuwaj. Możesz też sterować klawiszami W A S D albo strzałkami.",
+        "Uderz perłę w bramkę Hopsa, czyli przerwę na drugim końcu stołu. Nie możesz przekroczyć linii środkowej, więc poczekaj, aż perła przyjedzie na twoją stronę.",
+        "Uderzaj z zamachem, zamiast tylko dotykać perły: prędkość liścia przechodzi na perłę, więc szybki zamach to szybki strzał.",
+        "Pilnuj własnej bramki między strzałami. Stań na linii między perłą a środkiem bramki, trochę przed nią.",
+        "Każdy gol to punkt, a po straconym golu serwuje ten, kto go stracił. Mecz wygrywa pierwszy, kto zdobędzie 7 goli.",
+      ],
+      tips: [
+        "Odbicia od bandy pokonują bramkarza stojącego na środku: celuj w boczną bandę, a perła wpadnie pod kątem, który trudno zablokować.",
+        "Nie goń perły na połowę Hopsa. Uderz i od razu wracaj przed swoją bramkę.",
+        "Nie pchaj perły w stronę własnej bramki, stojąc przed nią. Jeśli jest za twoim liściem, najpierw ją obejdź.",
+        "Wolna perła na twojej połowie to darmowy strzał: ustaw się za nią, wyceluj w tę stronę bramki, której Hops nie zasłania, i zamachnij się.",
+        "Na poziomie łatwym Hops nie czyta odbić od bandy. Na trudnym już tak, więc mieszaj proste strzały z odbiciami, żeby nie wiedział, czego się spodziewać.",
+        "Dopiero się uczysz? Wciśnij Naucz mnie: Hops zaznacza, gdzie stanąć albo jaki strzał oddać, pokazuje przerywaną linią tor perły i jednym zdaniem tłumaczy dlaczego. Perła porusza się trochę wolniej, a mecze z trenerem to trening, więc nie liczą się do twojego rekordu.",
+      ],
+      faq: [
+        ["Jak grać w cymbergaj?", "Każdy gracz ma pałkę (tutaj liść lilii) na swojej połowie stołu. Uderzaj krążek (tutaj perłę) w bramkę przeciwnika i nie dopuść do gola we własnej. Każdy gol to punkt, a wygrywa pierwszy, kto zdobędzie 7."],
+        ["Jakie są podstawowe zasady cymbergaja?", "Zostajesz na swojej połowie, a punkt zdobywasz, gdy krążek w całości wpadnie do bramki przeciwnika. Po straconym golu serwuje ten, kto go stracił. W tej grze mecz toczy się do 7 goli, tak jak zwykle na prawdziwych stołach."],
+        ["Jak wygrać w cymbergaja?", "Najpierw broń: trzymaj pałkę między krążkiem a środkiem swojej bramki. Potem atakuj odbiciami od band i szybkimi, prostymi strzałami w tę stronę bramki, której przeciwnik nie zasłania."],
+        ["Czy w cymbergaja mogą grać dwie osoby na jednym urządzeniu?", "Tak. Wybierz 2 graczy. Na telefonie jeden gracz ma dolną połowę, a drugi górną. Na komputerze gracz 1 steruje myszką albo klawiszami W A S D, a gracz 2 strzałkami."],
+        ["Czy cymbergaj jest darmowy?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez zakładania konta."],
+        ["Czy jest wersja dla dzieci?", "Tak. Na poziomie łatwym Hops jest wolny i często o krok z tyłu, więc młodzi gracze mogą wygrać, a Naucz mnie pokazuje, gdzie stanąć i gdzie strzelać."],
+      ],
+    },
+    dinorun: {
+      intro:
+        "Zagraj w grę dinozaur online za darmo: Dino Run to niekończący się bieg, w którym mały dinozaur pędzi wzdłuż brzegu jeziora. Przeskakuj trzciny, kamienie i kłody, schylaj się przed ważkami i sprawdź, jak daleko dobiegniesz, gdy tempo rośnie, a dzień zmienia się w noc. Działa na telefonie i komputerze.",
+      howTo: [
+        "Stuknij w brzeg (albo naciśnij spację lub ↑), żeby skoczyć. Przytrzymaj, a skok będzie wyższy i dłuższy. Przyda się przy długich kłodach i dwóch przeszkodach pod rząd.",
+        "Przesuń palcem w dół (albo naciśnij ↓, a na telefonie przycisk schylania), żeby się schylić. Schylaj się przed ważkami lecącymi na wysokości głowy. Niskie przeskakujesz, a wysokie przelatują nad tobą.",
+        "Schylenie w powietrzu sprawia, że dino szybko opada. Ratuje, gdy skoczysz za wcześnie.",
+        "Twój wynik to przebiegnięte metry plus 10 punktów za każdą jagodę. Część jagód wisi wysoko, więc trzeba po nie skoczyć.",
+        "Bieg z czasem przyspiesza, a co 700 m na jakiś czas zapada noc. Na poziomie Łatwy masz 3 serca. Na Średni, Trudny, w trybie Codziennie i w wyścigach online bieg kończy jedno uderzenie.",
+      ],
+      tips: [
+        "Patrz na prawą stronę ekranu, a nie na dinozaura: im wcześniej zobaczysz przeszkodę, tym spokojniej skoczysz.",
+        "Przy trzcinach i kamieniach stuknij, a przy długich kłodach przytrzymaj. Przytrzymany skok trwa dłużej, więc przeskoczysz też parę przeszkód naraz.",
+        "Schylaj się tylko przed ważkami na wysokości głowy. Niską ważkę przeskakujesz jak kamień, a wysoką możesz po prostu zignorować.",
+        "Nie skacz za wcześnie: zbyt wczesny skok kończy się lądowaniem na przeszkodzie, a szybki skok działa aż do ostatniej chwili. Skok wciśnięty tuż przed lądowaniem wykona się, gdy tylko dotkniesz ziemi.",
+        "Włącz Naucz mnie, żeby poćwiczyć: Hops zaznacza następną przeszkodę i w odpowiednim momencie woła „skocz” albo „schyl się”, razem z wyjaśnieniem. Biegi z podpowiedziami nie liczą się do rekordu.",
+      ],
+      faq: [
+        ["Jak grać w grę dinozaur?", "Stuknij albo naciśnij spację, żeby skoczyć, a przesuń palcem w dół albo naciśnij ↓, żeby się schylić. Przeskakuj trzciny, kamienie i kłody, schylaj się przed ważkami i biegnij jak najdłużej. Im dalej dobiegniesz, tym wyższy wynik."],
+        ["Czy gra dinozaur ma koniec?", "Nie, to niekończący się bieg: trasa nigdy się nie kończy. Tempo rośnie aż do prędkości maksymalnej, a bieg kończy się dopiero, gdy w coś uderzysz."],
+        ["Jak wyżej skakać w Dino Run?", "Przytrzymaj skok (nie odrywaj palca albo przytrzymaj spację), zamiast tylko stukać. Im dłużej trzymasz, aż do krótkiego limitu, tym skok jest wyższy i dłuższy."],
+        ["Czy mogę się ścigać ze znajomym?", "Tak. Wybierz Wyścig, żeby biec tą samą trasą co inny gracz w tym samym czasie. Obok siebie widzisz jego ducha dino, a wygrywa ten, kto dobiegnie dalej. Tabela odtwarza każdy skok i unik, żeby sprawdzić dystans, więc wyników nie da się podrobić."],
+        ["Czy Dino Run jest darmowe?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+      ],
+    },
+    pingpong: {
+      intro:
+        "Zagraj w Ping Ponga online za darmo przeciwko żółwiowi Hopsowi, przy stole unoszącym się na jeziorze. Przesuwaj paletkę, odbijaj piłkę krawędzią pod ostrym kątem, przeciągnięciem nadaj jej rotację i wygrywaj wymiany, gdy piłka przyspiesza. Do 11 punktów, z przewagą dwóch. Wybierz poziom Łatwy, Średni lub Trudny, zagraj we dwoje na jednym telefonie albo klawiaturze, albo ze znajomym online w czasie rzeczywistym.",
+      howTo: [
+        "Przeciągnij palcem w dowolnym miejscu stołu, żeby przesunąć paletkę. Na komputerze użyj myszy albo klawiszy W/S lub strzałek.",
+        "Odbij piłkę tak, żeby minęła paletkę Hopsa. Miejsce styku z paletką decyduje o kącie: środek posyła piłkę prosto, krawędzie na bok.",
+        "Poruszaj paletką w chwili odbicia, żeby nadać piłce rotację, a wtedy poleci łukiem. Z każdym odbiciem wymiana robi się szybsza.",
+        "Jeśli piłka minie paletkę, punkt zdobywa przeciwnik. Serwis zmienia się co dwa punkty, a od stanu 10:10 po każdym punkcie.",
+        "Wygrywa ten, kto pierwszy zdobędzie 11 punktów, ale musi prowadzić różnicą dwóch. Wybierz Łatwy, Średni lub Trudny, 2 graczy na jednym urządzeniu albo Online.",
+      ],
+      tips: [
+        "Patrz na bandy z boków: piłka odbija się od nich pod tym samym kątem, więc ustaw się tam, gdzie wróci, a nie tam, gdzie leci teraz.",
+        "Używaj krawędzi paletki. Piłka odbita pod ostrym kątem jest dla Hopsa dużo trudniejsza do dosięgnięcia niż ta posłana środkiem.",
+        "Celuj tam, gdzie Hopsa nie ma. Jeśli jego paletka jest po lewej, zagraj na prawą stronę stołu.",
+        "Po każdym odbiciu wracaj na środek. Stamtąd dosięgniesz piłki w obie strony.",
+        "W długich wymianach piłka stale przyspiesza, więc ruszaj, gdy tylko Hops ją odbije.",
+        "Dopiero się uczysz? Wciśnij Naucz mnie: Hops narysuje tor piłki, podświetli miejsce, w którym wyląduje, i pokaże duszka paletki tam, gdzie ma stanąć twoja, z jednym zdaniem wyjaśnienia. Gra trochę zwalnia, a partie z podpowiedziami to trening, więc nie liczą się jako wygrane.",
+      ],
+      faq: [
+        ["Jak grać w ping ponga online?", "Przesuwaj paletkę tak, żeby odbić piłkę i posłać ją za plecy przeciwnika. Na telefonie przeciągaj palcem, na komputerze używaj myszy, W/S albo strzałek. Punkt dostajesz, gdy piłka minie paletkę rywala. Wygrywa ten, kto pierwszy zdobędzie 11 punktów z przewagą dwóch."],
+        ["Jak nadać piłce rotację?", "Poruszaj paletką na boki w chwili uderzenia piłki. Im szybszy ruch, tym mocniej piłka skręca w drodze na drugą stronę."],
+        ["Czy mogą grać dwie osoby na jednym urządzeniu?", "Tak. Wybierz 2 graczy: na telefonie gracz 1 przeciąga palcem w dolnej połowie ekranu, a gracz 2 w górnej. Na komputerze stół obraca się bokiem, gracz 1 używa W i S, a gracz 2 strzałek."],
+        ["Czy mogę zagrać w ping ponga online ze znajomym?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij link. Gracie jednocześnie, każdy na swoim ekranie. Stół liczy punkty i sam ocenia każde odbicie, więc gra jest uczciwa nawet przy słabszym łączu. Szybki mecz znajdzie ci losowego przeciwnika."],
+        ["Jak trudny jest Hops?", "Na poziomie Łatwym Hops jest powolny i często źle ocenia piłkę, więc to dobry start. Średni to wyrównany pojedynek, a na Trudnym Hops reaguje błyskawicznie, celuje z dala od ciebie i nadaje rotację."],
+        ["Czy ta gra w ping ponga jest darmowa?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+      ],
+    },
+    mancala: {
+      intro:
+        "Zagraj w Mancalę online za darmo na rzeźbionej drewnianej planszy unoszącej się na jeziorze. Weź perły z jednego ze swoich dołków i rozsiej je po planszy, po jednej do każdego dołka. Ostatnia w twoim magazynie daje dodatkowy ruch, a w pustym dołku po twojej stronie pozwala zbić kamienie rywala. Zagraj z żółwiem Hops na poziomie łatwym, średnim lub trudnym, ze znajomym na jednym ekranie albo online, albo rozwiąż łamigłówkę dnia.",
+      howTo: [
+        "Plansza ma dwa rzędy po sześć dołków, w każdym po cztery kamienie, a na obu końcach magazyn. Twoje dołki to dolny rząd, a twój magazyn jest po prawej.",
+        "Stuknij jeden ze swoich dołków, żeby wziąć z niego wszystkie kamienie. Rozsiewasz je po jednym do kolejnych dołków: w prawo wzdłuż twojego rzędu, do twojego magazynu i dalej górnym rzędem. Magazyn przeciwnika jest pomijany.",
+        "Jeśli ostatni kamień trafi do twojego magazynu, masz kolejny ruch.",
+        "Jeśli ostatni kamień wyląduje w pustym dołku po twojej stronie, a dołek naprzeciw ma kamienie, zbijasz je wszystkie i razem ze swoim kamieniem wrzucasz prosto do magazynu.",
+        "Gdy jeden rząd jest pusty, gra się kończy, a każdy gracz dorzuca do magazynu kamienie, które zostały po jego stronie. Wygrywa ten, kto ma w magazynie najwięcej kamieni.",
+      ],
+      tips: [
+        "Najpierw szukaj dodatkowych ruchów. Dołek daje kolejny ruch, gdy liczba kamieni równa się jego odległości od magazynu: 1 kamień w dołku obok magazynu, 2 w tym przed nim i tak dalej.",
+        "Gdy dołek najbliżej magazynu jest gotowy, zagraj nim wcześnie. Jeśli najpierw ruszysz dalsze dołki, mogą dorzucić do niego kamień i zepsuć dodatkowy ruch.",
+        "Pilnuj pustych dołków. Pusty dołek naprzeciw pełnego to bicie, które czeka na ciebie, i dotyczy to też przeciwnika.",
+        "Nie zostawiaj dużej kupki naprzeciw pustego dołka przeciwnika. Przesuń ją albo wrzuć kamień do jego pustego dołka, żeby zablokować bicie.",
+        "Pod koniec gry zostaw trochę kamieni po swojej stronie. Gdy rząd się opróżni, pozostałe kamienie trafiają do właściciela, więc pełny rząd na końcu to punkty.",
+        "Utknąłeś? Wciśnij Naucz mnie: Hops podświetli najlepszy dołek i powie dlaczego, czy to dodatkowy ruch, bicie, czy dołek do obrony. Gry z podpowiedziami liczą się jako trening.",
+      ],
+      faq: [
+        ["Jak grać w Mancalę?", "W swoim ruchu bierzesz wszystkie kamienie z jednego z sześciu twoich dołków i rozsiewasz je po jednym do kolejnych dołków, przeciwnie do ruchu wskazówek zegara, wliczając twój magazyn, ale bez magazynu przeciwnika. Ostatni w magazynie daje kolejny ruch, a w twoim pustym dołku pozwala zbić kamienie naprzeciw. Gra kończy się, gdy jedna strona jest pusta, a wygrywa ten, kto ma najwięcej kamieni."],
+        ["Jak wygrać w Mancalę?", "Łącz dodatkowe ruchy, grając dołkami, które kończą dokładnie w twoim magazynie, przygotowuj bicia swoimi pustymi dołkami i chroń duże kupki przed pustymi dołkami przeciwnika. Naucz mnie pokazuje najlepszy ruch i tłumaczy, dlaczego."],
+        ["Co się dzieje, gdy ostatni kamień trafi do pustego dołka?", "Jeśli to twój dołek, a ten naprzeciw ma kamienie, zbijasz je i razem ze swoim ostatnim kamieniem wrzucasz do magazynu. Jeśli dołek naprzeciw jest pusty albo pusty dołek jest po stronie przeciwnika, nic się nie dzieje, a twoja tura się kończy."],
+        ["Jakie zasady ma ta Mancala?", "Popularne zasady Kalah: 6 dołków po każdej stronie, po 4 kamienie w każdym, dodatkowy ruch za zakończenie w twoim magazynie, bicia z twoich pustych dołków, a na koniec pozostałe kamienie trafiają do magazynu ich właściciela. Pokrewne gry, takie jak Oware czy Congkak, mają własne zasady."],
+        ["Co to jest łamigłówka dnia w Mancali?", "Codziennie wszyscy dostają tę samą końcówkę. Ty zaczynasz, a Hops gra bezbłędnie, ale zawsze jest sposób, żeby wygrać. Rozwiąż ją, żeby podtrzymać dzienną serię. Możesz próbować tyle razy, ile chcesz."],
+        ["Czy mogę zagrać w Mancalę online ze znajomym?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij link. Znajomy go otwiera i gra się zaczyna, a stół sprawdza każdy ruch. Szybka gra znajdzie ci losowego przeciwnika, a jeśli nikt nie pojawi się w 20 sekund, jego miejsce zajmie Hops."],
+        ["Jak silny jest Hops?", "Na poziomie łatwym Hops często wybiera dołek losowo, więc to dobry start dla dzieci. Średni patrzy trzy ruchy naprzód, a trudny około jedenastu."],
+        ["Czy Mancala jest darmowa?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+      ],
+    },
+    hearts: {
+      intro:
+        "Zagraj w kierki online za darmo, w przeglądarce, przeciwko żółwiowi Hops i jego stawowym kumplom Pip i Shelly. Przekaż trzy karty, dokładaj do koloru i unikaj kierów oraz damy pik: każda kier to 1 punkt, a dama to aż 13. Zbierz wszystkie 26, a strzelisz do księżyca. Gra kończy się, gdy ktoś dobije do 100 punktów, a wygrywa ten, kto ma ich najmniej. Wybierz poziom Łatwy, Średni lub Trudny, spróbuj Rozdania dnia albo zagraj w kierki online z 2–4 znajomymi.",
+      howTo: [
+        "W każdym rozdaniu dostajesz 13 kart. Zanim zaczniesz grać, dotknij 3 kart do przekazania i naciśnij Przekaż. Najpierw podajesz w lewo, potem w prawo, potem naprzeciwko, a co czwarte rozdanie nikt nic nie przekazuje.",
+        "Kto ma dwójkę trefl, wykłada ją na początek pierwszej lewy. Potem idziecie w lewo i każdy kładzie jedną kartę.",
+        "Musisz dokładać do koloru: jeśli masz kartę w kolorze, którym wyszedł pierwszy gracz, musisz ją zagrać. Jeśli nie masz, możesz położyć dowolną kartę. To twoja szansa, żeby pozbyć się damy pik albo kiera.",
+        "Lewę bierze najwyższa karta w kolorze wyjścia, a zwycięzca wychodzi do następnej. Kierami nie można wyjść, dopóki jakaś kier nie padła w wcześniejszej lewie.",
+        "Po 13 lewach każda wzięta kier to 1 punkt, a dama pik to 13. Weź wszystkie, a strzelisz do księżyca: ty dostajesz 0, a reszta po 26. Wygrywa ten, kto ma najmniej punktów, gdy ktoś dobije do 100.",
+      ],
+      tips: [
+        "Oddaj damę pik, chyba że masz co najmniej cztery niższe piki, którymi możesz ją osłonić. Oddaj też asa i króla pik: to właśnie one najczęściej ją łapią.",
+        "Pozbywaj się krótkiego koloru, na przykład dwóch trefli, żeby szybko go wyczerpać. Gdy ktoś wyjdzie w ten kolor, możesz zrzucić damę albo wysoką kier.",
+        "Odpuszczaj lewy: gdy musisz dołożyć do koloru, zagraj najwyższą kartę, która jest jeszcze niższa od zwycięskiej. Tracisz lewę, ale pozbywasz się groźnej karty.",
+        "W pierwszej lewie nikt nie może zrzucać punktów, więc to darmowa okazja, żeby wyrzucić swojego najwyższego trefla.",
+        "Jeśli nie masz damy, wychodź niskimi pikami. Kto ją trzyma, może być zmuszony ją zagrać, a ty pod nią jesteś bezpieczny.",
+        "Patrz na punkty, które każdy gracz zebrał w tym rozdaniu (mała liczba przy wyniku). Jeśli jedna osoba ma wszystkie punkty, weź sam jedną kier, żeby nie strzeliła do księżyca.",
+        "Dopiero się uczysz? Naciśnij Naucz mnie: Hops podświetli karty do przekazania albo kartę do zagrania i w jednym zdaniu wyjaśni dlaczego. Gry z nauką to trening, więc nie liczą się jako wygrane.",
+      ],
+      faq: [
+        ["Jak grać w kierki?", "Każdy gracz dostaje 13 kart, przekazuje 3, a potem w każdej lewie kładzie jedną kartę, dokładając do koloru, jeśli może. Każda wzięta kier to 1 punkt, a dama pik to 13. Gdy ktoś dobije do 100 punktów, wygrywa gracz z najmniejszą liczbą punktów."],
+        ["Co to znaczy strzelić do księżyca w kierkach?", "Jeśli w jednym rozdaniu weźmiesz wszystkie 13 kierów i damę pik, strzelasz do księżyca: za to rozdanie dostajesz 0 punktów, a każdy inny gracz po 26."],
+        ["Ile punktów jest warta dama pik?", "13, czyli tyle, co wszystkie kiery razem. Dlatego większość graczy oddaje ją dalej albo zrzuca w lewie, której nie wygrają."],
+        ["Kiedy można wyjść kierem?", "Dopiero gdy kiery zostaną „przełamane”, czyli któraś kier padła we wcześniejszej lewie, bo ktoś nie mógł dołożyć do koloru. Jeśli masz same kiery, możesz wyjść kierem od razu."],
+        ["Czym jest Rozdanie dnia?", "Każdego dnia wszyscy dostają to samo rozdanie i te same przekazane karty. Wynik wzorcowy (par) to liczba punktów, które weźmie Hops, grając z twojego miejsca. Weź tyle samo lub mniej, żeby go pobić."],
+        ["Czy mogę zagrać w kierki online ze znajomymi?", "Tak. Wybierz Online, potem Zagraj ze znajomym, ustaw 2, 3 lub 4 graczy i wyślij link. Wolne miejsca zajmą Hops i jego stawowi kumple, a stół pilnuje każdego przekazania i ruchu. Szybka gra znajdzie ci innego gracza."],
+      ],
+    },
+    spades: {
+      intro:
+        "Zagraj w Spades online za darmo w przeglądarce: razem z żółwiem Hops rywalizujesz z Pip i Shelly, licytujesz liczbę lew, a piki zawsze biją pozostałe kolory. Wybierz poziom Łatwy, Średni lub Trudny, spróbuj rozdania dnia albo zagraj ze znajomymi do 500 punktów.",
+      howTo: [
+        "Każdy dostaje 13 kart. Grasz w parze z Hops, który siedzi naprzeciw ciebie, a Pip i Shelly tworzą drugi zespół. Licytujesz, ile lew weźmiesz (od 1 do 13), albo Nil, czyli zero lew.",
+        "Zaczyna gracz po lewej od rozdającego. Dokładaj do koloru wiodącego, a jeśli go nie masz, zagraj dowolną kartę, także pika. Pikiem możesz wyjść dopiero wtedy, gdy ktoś zagra pika na inny kolor.",
+        "Lewę bierze najwyższy pik, a jeśli nie padł żaden, najwyższa karta koloru wiodącego.",
+        "Wykonany kontrakt daje 10 punktów za każdą zgłoszoną lewę i 1 punkt za każdą nadwyżkę. Przegrany kontrakt kosztuje 10 punktów za zgłoszoną lewę. Nil to +100 lub −100. Wygrywa zespół, który pierwszy zdobędzie 500 punktów (250 w krótkiej grze).",
+      ],
+      tips: [
+        "Policz pewne lewy: asy, chronione króle (z jedną kartą więcej w kolorze) i wysokie piki. Licytuj raczej trochę niżej niż wyżej.",
+        "Dopiero się uczysz? Wciśnij Naucz mnie: Hops podpowie licytację lub podświetli kartę do zagrania i w jednym zdaniu wyjaśni dlaczego. Takie gry to trening, więc nie liczą się jako wygrane.",
+      ],
+      faq: [
+        ["Jak grać w Spades?", "Czterech graczy w dwóch parach licytuje, ile lew weźmie. Potem rozgrywacie 13 lew, dokładając do koloru, jeśli możecie, a piki są zawsze atutem. Jeśli twój zespół wykona zgłoszony kontrakt, dostaje 10 punktów za lewę. Wygrywa zespół, który pierwszy zdobędzie 500 punktów."],
+        ["Czy mogę zagrać w Spades online ze znajomymi?", "Tak. Wybierz Graj online, potem Zagraj ze znajomym i wyślij link. Pustych miejsc nie zostawiamy: zajmą je Hops i jego koledzy. Szybka gra znajdzie ci innego gracza."],
+      ],
+    },
+    pyramid: {
+      intro:
+        "Zagraj w Pasjans Piramida online za darmo: 28 odkrytych kart tworzy piramidę z siedmiu rzędów, a ty czyścisz ją, zdejmując pary wolnych kart, które dają razem 13. Król to 13 sam w sobie. Każde rozdanie sprawdził algorytm, więc zawsze da się je wygrać. Wybierz poziom Łatwy, Średni lub Trudny (od niego zależy, ile razy przejdziesz przez talię) albo zagraj w codzienne rozdanie.",
+      howTo: [
+        "Zdejmij dwie wolne karty, które dają razem 13. As to 1, Walet 11, a Dama 12, więc pary to As+Dama, 2+Walet, 3+10, 4+9, 5+8 i 6+7. Król to 13 sam w sobie: dotknij go, a zniknie.",
+        "Karta w piramidzie jest wolna, gdy nic jej nie przykrywa. Zakryte karty są przyciemnione, więc od razu widać, którymi możesz grać.",
+        "Dotknij karty, a potem jej pary, albo przeciągnij jedną kartę na drugą. Na poziomie Łatwym pasujące karty do wybranej podświetlają się.",
+        "Dotknij talii, żeby odwrócić kartę na stos obok. Wierzchnia karta stosu też bierze udział w grze: zestaw ją z kartą z piramidy albo, jeśli to Król, zdejmij samą.",
+        "Gdy talia się skończy, dotknij pustej talii, żeby odwrócić stos i przejść przez niego jeszcze raz: bez limitu na Łatwym, dwa razy na Średnim i w codziennym rozdaniu, raz na Trudnym. Plakietka na talii pokazuje, ile przejść zostało.",
+        "Zdejmij wszystkie 28 kart z piramidy, żeby wygrać. Karty, które zostaną w talii, nie mają znaczenia.",
+      ],
+      tips: [
+        "Najpierw łącz karty z piramidy. Karty ze stosu wracają przy kolejnym przejściu przez talię, a karty z piramidy znikają tylko wtedy, gdy je sparujesz.",
+        "Pracuj od dolnych rzędów w górę: każda dolna karta przykrywa dwie nad sobą, więc oczyszczenie dołu odsłania najwięcej kart.",
+        "Zanim zdejmiesz parę, zobacz, co odsłoni. Jeśli możliwe są dwie pary, wybierz tę, która uwolni więcej kart albo te, których potrzebujesz.",
+        "Uważaj na karty z tej samej pary, które się nawzajem blokują, np. 4 leżąca na jedynej 9. Zostają ci wtedy tylko pozostałe 4 i 9, więc nie marnuj ich gdzie indziej.",
+        "Na Średnim i Trudnym użyj karty ze stosu, gdy pasuje: gdy skończą ci się przejścia, już nie wróci.",
+        "Utknąłeś? Naciśnij Naucz mnie: Hops pyta algorytm o ruch, po którym rozdanie nadal da się wygrać, podświetla go i wyjaśnia w jednym zdaniu, dlaczego. Jeśli nie ma już drogi do wygranej, radzi cofnąć kilka ruchów.",
+      ],
+      faq: [
+        ["Jak grać w Pasjans Piramida?", "Zdejmuj pary wolnych kart, które dają razem 13 (As to 1, Walet 11, Dama 12). Króle zdejmujesz pojedynczo. Odwracaj karty z talii, gdy potrzebujesz nowych par, i zdejmij wszystkie 28 kart z piramidy, żeby wygrać."],
+        ["Które karty dają 13 w Pasjansie Piramida?", "As i Dama, 2 i Walet, 3 i 10, 4 i 9, 5 i 8, 6 i 7. Król jest wart 13 sam w sobie."],
+        ["Czy każdy Pasjans Piramida da się wygrać?", "Nie, wielu losowych rozdań nie da się rozwiązać. Każde rozdanie w GameLake sprawdził algorytm według zasad danego poziomu, więc każde da się wygrać."],
+        ["Ile razy mogę przejść przez talię?", "Bez limitu na Łatwym, dwa razy na Średnim i w codziennym rozdaniu oraz raz na Trudnym."],
+        ["Co to jest codzienna Piramida?", "Każdy dostaje codziennie to samo rozdanie, grane według zasad poziomu Średniego. Rozwiąż je, żeby podtrzymać codzienną serię, i porównaj swój czas ze znajomymi."],
+        ["Czy Pasjans Piramida jest darmowy?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez rejestracji."],
+      ],
+    },
+    belote: {
+      intro:
+        "Zagraj w Belote online za darmo, w klasyczną francuską grę karcianą, w której Hops jest twoim partnerem przeciwko Pip i Shelly. Wybierz poziom Łatwy, Średni lub Trudny, włącz annonces, jeśli chcesz, albo zagraj w Belote online ze znajomymi.",
+      howTo: [
+        "32 karty, od 7 do asa. Ty i Hops (naprzeciwko) gracie przeciwko Pip i Shelly. Każdy dostaje 5 kart, jedna leży odkryta.",
+        "Weź kolor odkrytej karty jako atut albo spasuj. Jeśli wszyscy spasują, w drugiej rundzie możesz wskazać inny kolor.",
+        "Dokładaj do koloru. Jeśli nie możesz, bij atutem, chyba że lewę bierze Hops. Gra toczy się w prawo.",
+        "Atuty: walet 20, 9 14, as 11, 10 10, król 4, dama 3. Inne kolory: as 11, 10 10, król 4, dama 3, walet 2. W sumie 162 punkty. Kto wziął, musi zdobyć więcej niż obrońcy, inaczej jest dedans. Pierwsza drużyna do 1000 wygrywa.",
+      ],
+      tips: [
+        "Bierz, gdy masz waleta atutowego i co najmniej dwa inne atuty, najlepiej dziewiątkę lub asa.",
+        "Uczysz się? Naciśnij Naucz mnie: Hops podpowie, czy brać, czy pasować, albo podświetli kartę do zagrania. Gry z podpowiedziami to trening, więc nie liczą się jako wygrane.",
+      ],
+      faq: [
+        ["Jak grać w Belote?", "W Belote grają cztery osoby w dwóch drużynach, na 32 kartach. Po licytacji, w której wybiera się atut, rozgrywacie 8 lew: dokładacie do koloru, a gdy nie możecie, bijecie atutem. W jednym rozdaniu jest 162 punkty, a drużyna, która wzięła atut, musi zdobyć ich więcej niż przeciwnicy. Pierwsza drużyna do 1000 punktów wygrywa."],
+        ["Czy mogę zagrać w Belote online ze znajomymi?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij link. Jeśli jest was czworo, gracie dwóch na dwóch, a jeśli dwoje lub troje, puste miejsca zajmują Hops i jego koledzy. Gry online toczą się do 500 punktów."],
+      ],
+    },
+    chinesecheckers: {
+      intro:
+        "Zagraj w chińskie warcaby online za darmo przeciwko żółwiowi Hops i jego przyjaciołom znad stawu albo podawajcie sobie telefon w 2, 3, 4 lub 6 osób. Przeskocz dziesięcioma kulkami przez sześcioramienną gwiazdę i jako pierwszy zapełnij trójkąt po drugiej stronie. W chińskie warcaby zagrasz też online ze znajomymi: wyślij link, a dołączą z dowolnego telefonu lub komputera.",
+      howTo: [
+        "Wybierz Łatwy, Średni lub Trudny, żeby grać przeciwko żółwiowi Hops (a przy większym stole także jego przyjaciołom znad stawu), albo Znajomi, żeby grać na jednym urządzeniu. Wybierz 2, 3, 4 lub 6 graczy i naciśnij Start.",
+        "W swojej kolejce ruszasz jedną kulką: dotknij jej (albo przeciągnij), potem dotknij podświetlonego pola. Mała kropka to krok, kółko to skok.",
+        "Krok przesuwa kulkę na puste pole tuż obok. Skok przenosi ją nad jedną kulką dowolnego koloru na puste pole tuż za nią.",
+        "Po skoku możesz skakać dalej z miejsca, w którym wylądujesz, tyle razy, ile się da, w dowolnym kierunku. Przeskoczone kulki zostają na planszy: nic się nie zbija.",
+        "Wygrywa ten, kto pierwszy zapełni trójkąt naprzeciwko swojego startu. Jeśli w twoim celu nadal siedzą kulki rywala, wygrywasz, gdy wszystkie pola tam są zajęte i co najmniej jedna kulka jest twoja.",
+      ],
+      tips: [
+        "Buduj drabinki: kulki w linii, co jedno pole, pozwalają łączyć długie skoki przez całą gwiazdę.",
+        "Nie zostawiaj maruderów. Kulka utknięta z tyłu kosztuje na końcu mnóstwo wolnych kroków.",
+        "Kulki rywali też są dobrymi stopniami: przeskoczyć można kulkę dowolnego koloru.",
+        "Najpierw zapełnij daleki czubek celu, żeby kulki z tyłu miały jeszcze miejsce.",
+        "Wyprowadź kulki z trójkąta startowego jak najwcześniej: według nowoczesnej zasady kulki zostawione w domu mogą pomóc rywalowi skończyć.",
+        "Nie wiesz, co dalej? Naciśnij Naucz mnie, a Hops pokaże dobry ruch i wyjaśni dlaczego, np. o ile rzędów do przodu zaprowadzi cię seria skoków.",
+        "Żeby zagrać ze znajomymi online, otwórz zakładkę Online, wybierz Zagraj ze znajomym i liczbę graczy: 2, 3, 4 lub 6, a potem wyślij link. Gdy znajomy dołączy, możesz od razu nacisnąć Start, a puste miejsca zajmą przyjaciele Hops znad stawu. Każda tura ma zegar na 30 sekund.",
+      ],
+      faq: [
+        ["Jak grać w chińskie warcaby?", "Każdy gracz ma 10 kulek w jednym ramieniu gwiazdy. Ruszacie się na zmianę jedną kulką: krokiem na sąsiednie pole albo skokami nad pojedynczymi kulkami na puste pola za nimi, tyle razy z rzędu, ile się da. Wygrywa ten, kto pierwszy zapełni przeciwległe ramię."],
+        ["Czy można skakać przez własne kulki?", "Tak. Możesz przeskoczyć dowolną pojedynczą kulkę, swoją lub rywala, o ile pole tuż za nią jest puste. Nic się nie zbija."],
+        ["Czy można zrobić krok, a potem skok w jednej kolejce?", "Nie. Kolejka to albo jeden krok, albo jeden lub kilka skoków z rzędu. Po kroku twoja tura się kończy."],
+        ["Co, jeśli rywal zostawi kulki w moim trójkącie docelowym?", "GameLake stosuje popularną, nowoczesną zasadę przeciw blokowaniu: wygrywasz, gdy tylko wszystkie pola twojego trójkąta docelowego są zajęte i co najmniej jedna z tych kulek jest twoja. Zaparkowanie kulek w czyimś celu nie powstrzyma go przed wygraną."],
+        ["Czy kulka może znowu opuścić trójkąt docelowy?", "Nie. Gdy kulka dotrze do twojego trójkąta docelowego, nadal może się w nim poruszać, ale nie może z niego wyjść."],
+        ["Ile osób może grać?", "Dwie, trzy, cztery lub sześć. Dwoje graczy zaczyna naprzeciwko siebie, trzech zajmuje co drugie ramię, czterech dwie przeciwległe pary, a sześciu wypełnia całą gwiazdę. Wolne miejsca zajmują Hops i jego przyjaciele znad stawu: Pip, Shelly, Finn i Lily."],
+        ["Czy chińskie warcaby pochodzą z Chin?", "Nie. Wymyślono je w Niemczech w 1892 roku jako Stern-Halma, gwiaździstą wersję starszej gry Halma. Nazwę Chinese Checkers nadali im amerykańscy sprzedawcy pod koniec lat 20."],
+        ["Jak mądry jest Hops?", "Na poziomie Łatwy widzi tylko krótkie skoki i często zadowala się małym krokiem. Średni planuje ruch do przodu, żeby budować drabinki, a Trudny w grze dwuosobowej bierze pod uwagę także twoją najlepszą odpowiedź."],
+        ["Czy mogę zagrać w chińskie warcaby online ze znajomymi?", "Tak. Wybierz Online, potem Zagraj ze znajomym, wskaż liczbę graczy i wyślij link. Przy jednym stole może usiąść do sześciu osób, a puste miejsca zajmują przyjaciele Hops. Szybka gra znajdzie ci losowego przeciwnika. Konto nie jest potrzebne."],
+        ["Czy chińskie warcaby są darmowe?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta. Jeśli wyjdziesz w trakcie, gra się zapisze."],
+      ],
+    },
+    batak: {
+      intro:
+        "Zagraj w Batak online za darmo w przeglądarce: to popularna turecka gra karciana w lewy, w której grasz z żółwiem Hopsem i jego przyjaciółmi ze stawu, Shelly i Pip. Wybierz Batak z licytacją (İhaleli Batak) albo w parach (Eşli Batak), ustaw poziom Łatwy, Średni lub Trudny, a jeśli znasz Spades albo Wista, od razu poczujesz się jak w domu.",
+      howTo: [
+        "Każdy dostaje 13 kart. Gra toczy się w prawo (przeciwnie do ruchu wskazówek zegara), a licytację zaczyna gracz po prawej od rozdającego.",
+        "W licytacji podajesz, ile lew weźmiesz, więcej niż poprzednik, albo pasujesz. Stawki zaczynają się od 4 (w parach od 7) i sięgają 13.",
+        "Kto wygra licytację, wybiera atu i wychodzi pierwszy. Dokładasz do koloru, a jeśli możesz, bijesz wyższą kartą. Bez koloru musisz zagrać atu, a bez atu dowolną kartę. Atu możesz wyjść dopiero wtedy, gdy ktoś już je zagrał, chyba że masz same atu.",
+        "Lewę bierze najwyższe atu albo najwyższa karta w kolorze wyjścia, a każda lewa to 1 punkt. Licytujący, który weźmie co najmniej tyle lew, ile zapowiedział, zapisuje wszystkie swoje lewy. Jeśli mu się nie uda, traci stawkę. Pozostali zapisują swoje lewy.",
+      ],
+      tips: [
+        "Licz lewy, przyjmując swój najdłuższy kolor za atu: asy, króle z asem obok, najwyższe atu i po jednej lewie za każde atu ponad pięć. Licytuj tylko tyle, ile naprawdę policzysz.",
+        "Uczysz się? Wciśnij Naucz mnie: Hops podpowie stawkę, atu albo kartę do zagrania i w jednym zdaniu wyjaśni dlaczego. Gry z podpowiedziami to trening, więc nie liczą się jako wygrane.",
+      ],
+      faq: [
+        ["Jak grać w Batak?", "Czterech graczy dostaje po 13 kart i licytuje, ile lew weźmie. Kto da najwięcej, wybiera atu i wychodzi pierwszy. Musisz dokładać do koloru i bić kartę ze stołu, jeśli możesz, a bez koloru grasz atu. Licytujący zapisuje wzięte lewy, jeśli wypełni stawkę, a jeśli nie, traci ją. Pozostali zapisują swoje lewy."],
+        ["Czy mogę zagrać w Batak online ze znajomymi?", "Tak. Wybierz Online, potem Zagraj ze znajomym, ustaw 2, 3 lub 4 graczy i wyślij link. Puste miejsca zajmą przyjaciele Hopsa ze stawu, a stół pilnuje poprawności każdej licytacji i karty."],
+      ],
+    },
+    farkle: {
+      intro:
+        "Zagraj w Farkle online za darmo, klasyczną grę w kości, w której liczy się ryzyko. Znasz ją też jako Zilch albo 10 000. Rzucasz sześcioma kośćmi, odkładasz te, które punktują, i decydujesz: rzucić jeszcze raz po więcej punktów czy zbankować, zanim Farkle zabierze ci całą turę. Ścigaj się z żółwiem Hopsem i jego kumplami ze stawu do 10 000, graj na jednym telefonie we 2 do 4 osób albo zagraj w Farkle online ze znajomymi.",
+      howTo: [
+        "Wybierz Łatwy, Średni lub Trudny, żeby grać z 1 do 3 botami, albo Znajomi, żeby podawać sobie jedno urządzenie we 2 do 4 osób. Ustaw liczbę graczy i naciśnij Start.",
+        "Naciśnij Rzuć, żeby rzucić sześcioma kośćmi, a potem stuknij kości, które punktują, żeby je odłożyć: każda jedynka to 100, każda piątka to 50, a trzy takie same kości to oczka × 100 (trzy jedynki to 1000). Stuknij jedną kość z trójki, a wybierzesz od razu wszystkie trzy.",
+        "Większe układy dają więcej punktów: cztery, pięć lub sześć takich samych kości to 1000, 2000 lub 3000, a strit 1–6, trzy pary albo czwórka plus para to 1500. Dwie trójki dają 2500. Stuknij ? obok sumy tury, żeby zobaczyć pełną listę.",
+        "Potem naciśnij Rzuć, żeby rzucić pozostałymi kośćmi, albo Bank, żeby dodać punkty z tury do wyniku. Rzut bez punktujących kości to Farkle i tracisz całą turę. Jeśli punktuje wszystkie sześć kości, masz gorące kości: rzucasz znowu wszystkimi sześcioma.",
+        "Kto pierwszy dobije do 10 000, ustawia cel, a reszta dostaje jeszcze jedną turę, żeby go pobić. Wygrywa najwyższy wynik. W trybie Codziennie wszyscy dostają te same kości: zdobądź jak najwięcej punktów w 5 turach i pokonaj Hopsa.",
+      ],
+      tips: [
+        "Przy 6 lub 5 kościach rzucaj dalej: Farkle zdarza się tylko w ok. 2% albo 8% rzutów. Przy 2 kościach to już 44%, a przy 1 kości 67%, więc bankuj, chyba że tura jest jeszcze mała.",
+        "Nie musisz zostawiać każdej punktującej kości. Jeśli masz 1 i 5, zostaw samą jedynkę: do rzutu zostaje ci pięć kości zamiast czterech, więc jest bezpieczniej i średnio punktuje się więcej.",
+        "Przegrywasz pod koniec gry? Ryzykuj odważniej. Masz sporą przewagę? Bankuj mniejsze tury i niech to inni cię gonią.",
+        "W ostatniej rundzie musisz pobić lidera, więc rzucaj, aż go przeskoczysz. Zbankowanie za mało to to samo, co przegrana.",
+        "Włącz Naucz mnie, a Hops podpowie ci, które kości zostawić i czy rzucać, czy bankować, razem z szansą na Farkle.",
+        "Wolisz zasadę domową, że pierwszy bank musi mieć co najmniej 500 punktów? Włącz 500, zanim naciśniesz Start.",
+        "Żeby zagrać ze znajomymi online, otwórz Online, wybierz Zagraj ze znajomym, ustaw 2, 3 lub 4 graczy i wyślij link. Hops może zająć puste miejsca. Kośćmi dla wszystkich rzuca stół, więc nikt nie oszuka, a na każdy ruch jest 30 sekund.",
+      ],
+      faq: [
+        ["Jak grać w Farkle?", "Rzucasz sześcioma kośćmi i odkładasz co najmniej jedną punktującą. Potem albo rzucasz resztą, żeby powiększyć turę, albo bankujesz punkty. Jeśli w rzucie nie ma nic punktującego, to Farkle i punkty z tury przepadają. Kto pierwszy osiągnie 10 000, uruchamia ostatnią rundę, a wygrywa najwyższy wynik."],
+        ["Za co są punkty w Farkle?", "Każda jedynka to 100, a każda piątka to 50. Trzy takie same kości to oczka × 100, a trzy jedynki to 1000. Cztery, pięć i sześć takich samych kości to 1000, 2000 i 3000. Strit 1–6, trzy pary albo czwórka plus para to 1500, a dwie trójki to 2500. Punktujące kości muszą pochodzić z tego samego rzutu."],
+        ["Co to jest Farkle?", "To rzut, w którym żadna kość nie punktuje: bez jedynki, bez piątki, bez trzech takich samych i bez układu z sześciu kości. Twoja tura kończy się od razu, a wszystkie punkty odłożone w tej turze przepadają."],
+        ["Co to są gorące kości?", "Kiedy w jednej turze odłożysz wszystkie sześć kości jako punktujące, zbierasz je i rzucasz znowu sześcioma, zachowując zdobyte punkty. Możesz tak grać dalej, dopóki nie trafisz na Farkle."],
+        ["Jaka jest szansa na Farkle?", "Zależy od liczby kości w rzucie: ok. 2,3% przy 6 kościach, 7,7% przy 5, 15,7% przy 4, 27,8% przy 3, 44,4% przy 2 i 66,7% przy 1."],
+        ["Czy Farkle to to samo co Zilch albo 10 000?", "Tak, to nazwy tej samej rodziny gier w kości, a punktacja różni się nieco w zależności od stołu. GameLake używa najpopularniejszej współczesnej punktacji: do 10 000 i z ostatnią rundą."],
+        ["Jak mądry jest Hops?", "Na Łatwym gra na wyczucie i bankuje mniej więcej przy ustalonych progach. Na Średnim zostawia każdą punktującą kość i bankuje, gdy tak wynika ze średniej liczby punktów. Na Trudnym gra o wygraną: czasem zostawia mniej kości, żeby rzucić więcej, a decyzja o banku zależy od liczby kości i wyników wszystkich graczy."],
+        ["Czy mogę zagrać w Farkle online ze znajomymi?", "Tak. Wybierz Online, potem Zagraj ze znajomym, ustaw od 2 do 4 graczy i wyślij link. Znajomi stukają w niego i dołączają z dowolnego telefonu albo komputera, bez aplikacji i bez konta. Szybka gra znajdzie ci za to losowego przeciwnika."],
+        ["Czy Farkle jest darmowe?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie albo komputerze, bez pobierania i bez konta. Jeśli wyjdziesz w środku partii, gra się zapisze."],
+      ],
+    },
+    shutthebox: {
+      intro:
+        "Zagraj w Zamknij pudełko online za darmo: rzucasz dwiema kośćmi i zamykasz klapki, których suma równa się wynikowi rzutu, aż nic już nie pasuje. Otwarte klapki to twój wynik, więc im mniej, tym lepiej, a zamknięcie wszystkich klapek od razu daje wygraną. Graj solo, z Hopsem i znajomymi, na jednym telefonie, online albo w codzienną rundę z kośćmi.",
+      howTo: [
+        "Rzuć kośćmi. Dopóki otwarta jest którakolwiek klapka od 7 w górę, rzucasz dwiema kośćmi. Gdy wszystkie są zamknięte, możesz wybrać jedną kość lub dwie.",
+        "Stuknij otwarte klapki, których suma dokładnie równa się wynikowi rzutu. Możesz użyć ich tyle, ile chcesz (9 to 9, 8+1, 5+4 albo 6+2+1).",
+        "Rzucaj dalej i zamykaj klapki. Gdy żadne otwarte klapki nie dają sumy twojego rzutu, runda się kończy.",
+        "Twój wynik to suma klapek, które zostały otwarte. Każdy gra jedną rundę, a wygrywa najniższy wynik.",
+        "Zamknij wszystkie klapki, a zamkniesz pudełko: wynik 0 i natychmiastowa wygrana. Długie pudełko ma klapki od 1 do 12 i jest trudniejsze.",
+      ],
+      tips: [
+        "Zamykaj najpierw wysokie klapki. 9 albo 8 zamkniesz tylko wysokim rzutem, a niskie klapki da się łączyć na wiele sposobów.",
+        "Gdy rzut daje ci wybór, trzymaj otwarte klapki rozrzucone, żeby jak najwięcej kolejnych rzutów nadal pasowało.",
+        "Gdy 7, 8 i 9 są zamknięte, rzucaj jedną kością, jeśli wszystkie otwarte klapki to 6 lub mniej: małe sumy pasują znacznie częściej.",
+        "Licz, co zostało: runda zakończona na 4 jest lepsza niż na 12, więc nawet jeśli nie zamkniesz pudełka, liczy się każda klapka.",
+        "Utknąłeś? Stuknij Naucz mnie: Hops pokaże najlepsze klapki do twojego rzutu i powie, jak często następny rzut nadal będzie pasował.",
+      ],
+      faq: [
+        ["Jak grać w Zamknij pudełko?", "Rzuć dwiema kośćmi i zamknij otwarte klapki, których suma równa się wynikowi, jedną lub kilka. Rzucaj, aż nic nie będzie pasować. Otwarte klapki to twój wynik, a wygrywa najniższy."],
+        ["Kiedy można rzucać jedną kością?", "W GameLake możesz rzucać jedną kością, gdy 7, 8 i 9 są już zamknięte (oraz klapki powyżej nich w długim pudełku). Wcześniej zawsze rzucasz dwiema."],
+        ["Co znaczy zamknąć pudełko?", "To zamknąć wszystkie klapki. Twój wynik to 0 i od razu wygrywasz, niezależnie od wyników pozostałych graczy."],
+        ["Jaka jest najlepsza strategia?", "Zamykaj najwyższe klapki, jakie możesz, trzymaj otwarte różne liczby i przełącz się na jedną kość, gdy zostaną same małe klapki. Naucz mnie pokaże najlepszy ruch przy każdym rzucie."],
+        ["Czy mogę zagrać w Zamknij pudełko ze znajomymi?", "Tak. Podawajcie sobie telefon (2-4 graczy na jednym ekranie) albo wybierz Online i wyślij link. Możesz też zagrać z Hopsem i jego znajomymi albo solo."],
+      ],
+    },
+    morris: {
+      intro:
+        "Zagraj w Młynek online za darmo, jedną z najstarszych gier planszowych na świecie. Rozstaw dziewięć pionków, przesuwaj je po liniach i ustaw trzy w rzędzie, żeby zrobić młynek i zbić pionek Hopsa. Graj z Hopsem na poziomie łatwym, średnim lub trudnym, ze znajomym na jednym urządzeniu albo z kimś online.",
+      howTo: [
+        "Plansza ma 24 punkty na trzech zagnieżdżonych kwadratach połączonych czterema liniami. Grasz białymi i zaczynasz. Każda strona ma 9 pionków.",
+        "Najpierw na zmianę kładziecie po jednym pionku na dowolny pusty punkt, aż wszystkie 18 znajdą się na planszy.",
+        "Potem na zmianę przesuwacie jeden ze swoich pionków po linii na sąsiedni pusty punkt.",
+        "Trzy twoje pionki w rzędzie na jednej linii tworzą młynek: stuknij pionek przeciwnika, żeby go zdjąć. Pionki w młynku są bezpieczne, chyba że wszystkie są w młynkach.",
+        "Gdy komuś zostają trzy pionki, może latać na dowolny pusty punkt (wyłączysz to opcją Bez latania). Wygrywasz, gdy przeciwnikowi zostają dwa pionki albo nie może się ruszyć.",
+      ],
+      tips: [
+        "Przy stawianiu zajmuj punkty, w których linie się krzyżują (środki boków): mają czterech sąsiadów, a narożniki tylko dwóch.",
+        "Nie spiesz się z młynkiem przy stawianiu. Pionek, który blokuje dwa pionki Hopsa w rzędzie, często jest wart więcej.",
+        "Zbuduj podwójny młynek: pionek, który przesuwa się tam i z powrotem między dwoma młynkami, zbija pionek co ruch.",
+        "Dbaj o to, żeby twoje pionki mogły się ruszać. Gracz bez legalnego ruchu przegrywa, nawet jeśli ma jeszcze dużo pionków.",
+        "Nie wiesz, co dalej? Stuknij Naucz mnie: Hops pokaże dobry ruch i wyjaśni dlaczego, np. zablokowanie młynka albo otwarcie własnego na następną turę.",
+      ],
+      faq: [
+        ["Jak wygrać w Młynek?", "Zostaw przeciwnikowi tylko dwa pionki albo odbierz mu możliwość ruchu. Każdy zamknięty młynek zbija jeden jego pionek."],
+        ["Co to jest młynek?", "Trzy pionki tego samego koloru w rzędzie na jednej linii. Gdy zamkniesz młynek, zbijasz pionek przeciwnika, ale nie ten, który stoi w młynku, chyba że wszystkie w nim stoją."],
+        ["Co to znaczy latać?", "Gdy stronie zostają tylko trzy pionki, może przenieść pionek na dowolny pusty punkt zamiast po linii. Włącz Bez latania pod grą, jeśli chcesz grać bez tego."],
+        ["Czy partia może skończyć się remisem?", "Tak. Remis jest wtedy, gdy ta sama pozycja powtórzy się trzy razy albo gdy minie 50 ruchów z rzędu bez młynka."],
+        ["Czy mogę zagrać w Młynek ze znajomym?", "Tak. Wybierz 2 graczy, żeby grać na jednym telefonie lub komputerze, albo Online, żeby wysłać znajomemu link."],
+      ],
+    },
+    truco: {
+      intro:
+        "Zagraj w Truco online za darmo, pełną blefu grę karcianą z Argentyny i Urugwaju. W każdym rozdaniu dostajesz trzy karty z hiszpańskiej talii, a Envido i Truco podbijają stawkę. Zagrasz z Hops na poziomie Łatwy, Średni lub Trudny albo ze znajomym online.",
+      howTo: [
+        "Gra się hiszpańską talią 40 kart: miecze, buławy, monety i puchary, numerowane od 1 do 7 i od 10 do 12. Każdy dostaje trzy karty.",
+        "Karty mają własną kolejność. Od najwyższej: 1 mieczy, 1 buław, 7 mieczy, 7 monet, wszystkie 3, wszystkie 2, jedynki monet i pucharów, 12, 11, 10, pozostałe 7, potem 6, 5 i 4. W każdej lewie zagrywacie po jednej karcie, a wyższa ją bierze. Wygraj dwie z trzech lew, żeby wziąć rozdanie. Remis (parda) rozstrzyga następna lewa.",
+        "W pierwszej lewie, zanim zagrasz kartę, możesz zawołać Envido: punkty bierze wyższe envido. Twoje envido to 20 plus dwie najlepsze karty jednego koloru (10, 11 i 12 liczą się jako 0) albo twoja najwyższa karta, gdy nie masz pary w kolorze.",
+        "W swojej turze możesz zawołać Truco: rozdanie jest warte 2. Rywal odpowiada Quiero (przyjmuje), No quiero (dostajesz 1 punkt i rozdanie się kończy) albo podbija do Retruco (3), a ty możesz podbić do Vale cuatro (4). Wygrywa pierwszy, kto dobije do 15 lub 30 punktów.",
+      ],
+      tips: [
+        "Policz envido od razu po rozdaniu: od 27 warto wołać, a 30 i więcej to mocna ręka.",
+        "Utknąłeś? Kliknij Naucz mnie: Hops wybierze za ciebie kartę lub wołanie i wyjaśni dlaczego.",
+      ],
+      faq: [
+        ["Jaka jest najwyższa karta w Truco?", "Jedynka mieczy (ancho de espadas), potem jedynka buław, siódemka mieczy i siódemka monet. Za nimi idą wszystkie trójki i wszystkie dwójki."],
+        ["Czy mogę zagrać w Truco ze znajomym?", "Tak. Wybierz Online i wyślij znajomemu link, a gospodarz ustawi grę do 15 lub do 30 punktów."],
+      ],
+    },
+    yatzy: {
+      intro:
+        "Zagraj w Yatzy online za darmo, czyli klasyczną grę w pięć kości, w Polsce znaną też jako Generał albo poker na kościach. W jednej turze rzucasz do trzech razy, zostawiasz kości, które ci pasują, i wypełniasz 13 pól karty wyników, od Jedynek aż po Yatzy: pięć takich samych kości daje 50 punktów. Pokonaj żółwia Hops na poziomie Łatwy, Średni albo Trudny, podawaj telefon dalej w grze dla 2 do 4 osób, graj online ze znajomymi albo spróbuj gry Codziennie, w której wszyscy dostają te same kości.",
+      howTo: [
+        "Wybierz Łatwy, Średni albo Trudny, żeby zagrać z 1 do 3 botami, albo Znajomi, żeby podawać jedno urządzenie między 2 a 4 graczami. Ustaw liczbę graczy i kartę wyników (klasyczna lub skandynawska), a potem naciśnij Start.",
+        "Naciśnij Rzuć, żeby rzucić pięcioma kośćmi. Stuknij kości, które chcesz zachować (podniosą się i pojawi się napis „Zostaw”), a potem rzuć pozostałymi. W jednej turze rzucasz maksymalnie trzy razy, a kropki na przycisku Rzuć pokazują, ile rzutów ci zostało.",
+        "Po każdym rzucie wolne pola na karcie pokazują, ile punktów dałyby w nich obecne kości. Stuknij pole, żeby wpisać wynik. Każde pole wykorzystasz dokładnie raz, więc czasem trzeba wpisać 0: stuknij pole dwa razy, żeby je skreślić.",
+        "Górna część: od Jedynek do Szóstek liczysz kości z danym oczkiem. Jeśli uzbierasz tam 63 punkty lub więcej (po trzy kości z każdego oczka), dostajesz 35 punktów premii. Dolna część: Trójka i Kareta (suma wszystkich pięciu kości), Full 25, Mały strit (cztery po kolei) 30, Duży strit (pięć po kolei) 40, Yatzy 50 i Szansa (dowolny rzut, suma wszystkich kości).",
+        "Każde kolejne Yatzy po wpisanych 50 punktach daje +100 i działa jak joker. Gdy wszystkie 13 pól jest pełnych, wygrywa osoba z najwyższą sumą. Zakładki u góry pokazują wynik każdego gracza, a po stuknięciu którejś zobaczysz jego kartę.",
+      ],
+      tips: [
+        "W górnej części celuj w trzy kości z każdego oczka: to dokładnie 63 punkty i premia. Kareta piątek lub szóstek na górze wynagrodzi słabsze pole gdzie indziej.",
+        "Nie goń za stritem, mając tylko parę. Zostawiaj ciągi 3-4-5 albo 2-3-4-5, ale przy parze i trzech przypadkowych kościach zwykle lepiej zostawić parę.",
+        "Szansy używaj jako zabezpieczenia na wysoki rzut, który nigdzie indziej nie pasuje, a nie na początku gry za niską sumę.",
+        "Gdy tura idzie źle, skreślaj pole, które mało dla ciebie znaczy, na przykład Jedynki albo pod koniec gry Yatzy, zamiast pola, które średnio punktuje dobrze.",
+        "Duży strit daje 40, a Full 25, niezależnie od oczek. Wpisuj je od razu, gdy tylko wypadną.",
+        "Włącz Naucz mnie, a Hops podpowie, które kości zostawić albo które pole wybrać, i uzasadni to jednym zdaniem. Trudny Hops gra według wartości oczekiwanej i jest wymagającym rywalem.",
+        "Wolisz zasady skandynawskie? Wybierz tę kartę przed Startem. Dochodzą na niej Para i Dwie pary, liczą się tylko pasujące kości, strity to 1-2-3-4-5 (15) i 2-3-4-5-6 (20), a premia wynosi 50.",
+      ],
+      faq: [
+        ["Jak grać w Yatzy?", "W swojej turze rzucasz pięcioma kośćmi do trzech razy, zatrzymując wybrane kości między rzutami, a potem wpisujesz wynik w jedno z 13 pól karty. Każde pole wykorzystujesz raz, więc po 13 turach karta jest pełna, a wygrywa najwyższa suma."],
+        ["Jak liczy się punkty w Yatzy?", "Od Jedynek do Szóstek liczysz kości z danym oczkiem, a za 63 punkty lub więcej dostajesz premię 35. Trójka i Kareta dają sumę wszystkich pięciu kości, Full 25, Mały strit 30, Duży strit 40, Yatzy (pięć takich samych) 50, a Szansa sumę wszystkich kości."],
+        ["Na czym polega premia w Yatzy?", "Jeśli suma od Jedynek do Szóstek wynosi 63 lub więcej, dostajesz 35 punktów extra (50 w Yatzy skandynawskim). 63 to po trzy kości z każdego oczka, więc wystarczy wpisać co najmniej trójkę w każdym polu górnej części."],
+        ["Co się dzieje, gdy wypadnie drugie Yatzy?", "Jeśli w polu Yatzy masz już 50 punktów, każde kolejne Yatzy daje +100. Działa też jak joker: musi trafić do własnego pola w górnej części, jeśli jest wolne, a w przeciwnym razie możesz je wpisać w dowolne pole dolnej części, gdzie Full i strity dostają pełną wartość."],
+        ["Czy Yatzy to to samo co Yahtzee albo Generał?", "To ta sama gra w pięć kości pod różnymi nazwami. U nas klasyczna karta ma znane 13 pól, a karta skandynawska działa według zasad nordyckich, z parami i stałymi stritami."],
+        ["Jakie są szanse na Yatzy?", "Przy trzech rzutach i zatrzymywaniu najczęstszego oczka około 4,6% tur kończy się pięcioma takimi samymi kośćmi. W jednym rzucie pięcioma kośćmi to tylko 6 szans na 7776, czyli około 0,08%."],
+        ["Jaki jest najwyższy możliwy wynik?", "Bez dodatkowych Yatzy to 375 punktów na karcie klasycznej i 374 na skandynawskiej. Z +100 za każde kolejne Yatzy wynik na karcie klasycznej może być znacznie wyższy."],
+        ["Jak mądry jest Hops?", "Łatwy zostawia oczko, którego ma najwięcej, i wybiera pole z największą liczbą punktów. Średni patrzy o jeden rzut do przodu. Trudny liczy wartość oczekiwaną każdego sposobu zatrzymania kości przy pozostałych rzutach, wliczając premię z góry, i zdobywa średnio około 250 punktów."],
+        ["Czy mogę grać w Yatzy online ze znajomymi?", "Tak. Wybierz Online, potem Zagraj ze znajomym, ustaw od 2 do 4 graczy i wyślij link. Stół rzuca kośćmi za wszystkich, więc nikt nie oszuka, a wolne miejsca zajmie Hops. Szybka gra znajdzie ci przeciwnika od ręki."],
+      ],
+    },
+    okey: {
+      intro:
+        "Zagraj w Okey online za darmo, turecką grę w kamienie, w którą gra się w każdej kawiarni: 106 kamieni i czterech graczy. Grasz razem z żółwiem Hopsem i jego przyjaciółmi ze stawu, Pip i Shelly. Dobierz kamień, odrzuć kamień i jako pierwszy ułóż wszystkie 14 kamieni w szeregi i grupy albo w siedem par. Okey to dżoker, a wskaźnik podpowiada, który to kamień. Wybierz poziom Łatwy, Średni lub Trudny albo zagraj w Okey online ze znajomymi, nawet w cztery osoby przy jednym stole.",
+      howTo: [
+        "W grze jest 106 kamieni: liczby od 1 do 13 w kolorach czerwonym, żółtym, niebieskim i czarnym, po dwa z każdego, plus dwa fałszywe jokery. Po rozdaniu jeden kamień zostaje odkryty jako wskaźnik.",
+        "Okey to kamień o jeden wyższy niż wskaźnik, w tym samym kolorze (po 13 jest 1). Oba okey to dżokery i mogą zastąpić dowolny kamień, a fałszywe jokery udają numer i kolor okey. Na środku stołu okey ma złotą obwódkę.",
+        "Gracz rozpoczynający dostaje 15 kamieni i od razu jeden odrzuca, pozostali mają po 14. Gra toczy się w prawo. W swojej turze weź wierzchni kamień ze stosu na środku albo kamień, który właśnie odrzucił gracz po twojej lewej, a potem odrzuć jeden kamień do swojego rogu.",
+        "Ułóż swój stojak. Szereg to co najmniej 3 kamienie w jednym kolorze z kolejnymi liczbami (1 może następować po 13, np. 12-13-1), a grupa to 3 lub 4 kamienie z tą samą liczbą w różnych kolorach. Przeciągaj kamienie, żeby je przesuwać, albo dotknij Szeregi, Grupy lub Pary, żeby je posortować.",
+        "Gdy 14 kamieni tworzy komplet układów albo siedem par, dotknij Zakończ: 15. kamień ląduje na środku, a rozdanie jest twoje. Każdy z pozostałych graczy traci 2 punkty, 4 jeśli skończysz, odrzucając okey, albo siedmioma parami, a 8 przy obu naraz.",
+        "Jeśli w pierwszej turze masz bliźniaka wskaźnika, dotknij Pokaż, a każdy z pozostałych graczy straci 1 punkt. Wszyscy zaczynają z 20 punktami (10 w krótkiej grze). Gdy ktoś zejdzie do 0, wygrywa gracz z najwyższym wynikiem.",
+      ],
+      tips: [
+        "Najpierw znajdź okey: spójrz na wskaźnik, policz jeden w górę w jego kolorze i zachowaj oba okey. Odrzucenie okey to darmowy dżoker dla gracza po twojej prawej.",
+        "Trzymaj pary, które mogą rosnąć z obu stron (czerwone 5-6 czeka na 4 albo 7), zamiast dziur (czerwone 5-7 potrzebuje dokładnie 6).",
+        "Obserwuj kamień po lewej: gdy go weźmiesz, wszyscy widzą, co zbierasz, więc bierz go, gdy kończy układ albo pasuje do mocnej pary.",
+        "Nie dokarmiaj gracza po prawej. Jeśli wcześniej wziął niebieską 8, dwa razy się zastanów, zanim odrzucisz niebieską 7, niebieską 9 albo kolejną 8.",
+        "Licz, co już wyszło. Gdy oba egzemplarze kamienia leżą w rogach, każdy układ, który na niego czeka, jest martwy, więc rozbij go jako pierwszy.",
+        "Jeśli na początku masz pięć lub więcej par, gra na siedem par jest często szybsza, a każdy przeciwnik traci wtedy 4 punkty.",
+        "Zachowaj okey na koniec: skończenie z odrzuceniem okey podwaja twoją wygraną.",
+        "Dopiero się uczysz? Naciśnij Naucz mnie: Hops wskaże kamień do wzięcia albo odrzucenia, albo powie, że możesz skończyć, i w jednym zdaniu wyjaśni dlaczego.",
+      ],
+      faq: [
+        ["Jak grać w Okey?", "Czterech graczy dostaje po 14 kamieni, a gracz rozpoczynający 15. W swojej kolejce bierzesz kamień ze środka albo ten, który właśnie odrzucił sąsiad z lewej, a potem odrzucasz jeden. Kto pierwszy ułoży 14 kamieni w szeregi i grupy albo w siedem par, kładzie 15. kamień na środku i wygrywa rozdanie."],
+        ["Czym jest kamień okey?", "Okey to kamień o jeden wyższy niż odkryty wskaźnik, w tym samym kolorze; po 13 jest 1. Oba egzemplarze to dżokery. Dwa fałszywe jokery (sahte okey) przyjmują numer i kolor okey."],
+        ["Czy 13 i 1 mogą być razem w szeregu?", "Tak. 1 może następować po 13, więc 11-12-13-1 to szereg. Nie da się jednak „zawinąć” dalej: 13-1-2 szeregiem nie jest."],
+        ["Jak działa punktacja w Okey?", "W klasycznej grze na punkty każdy zaczyna z 20 punktami. Gdy ktoś skończy, każdy z pozostałych traci 2. Skończenie z odrzuceniem okey albo siedmioma parami kosztuje wszystkich 4, a oba naraz 8. Pokazanie bliźniaka wskaźnika w pierwszej turze kosztuje pozostałych 1 punkt. Gdy gracz dojdzie do 0, wygrywa ten z najwyższym wynikiem."],
+        ["Co oznacza pokazanie wskaźnika?", "Jeśli masz drugi egzemplarz odkrytego kamienia wskaźnikowego, możesz go pokazać w pierwszej turze, a każdy z pozostałych graczy straci 1 punkt. Po pierwszej turze jest już za późno."],
+        ["Co się dzieje, gdy skończą się kamienie na środku?", "Jeśli nikt nie skończy, zanim ostatni kamień zostanie dobrany i odrzucony, rozdanie kończy się bez zwycięzcy i nikt nie traci punktów."],
+        ["Czy mogę zagrać w Okey online ze znajomymi?", "Tak. Wybierz Online, potem Zagraj ze znajomym, ustaw 2, 3 lub 4 graczy i wyślij link. Puste miejsca zajmą przyjaciele Hopsa ze stawu, więc zawsze są cztery stojaki. Szybka gra znajdzie ci innego gracza."],
+        ["Czy to Okey 101?", "Nie. To standardowy Okey, w którym kończysz kompletną ręką. Okey 101, w którym otwierasz układami wartymi 101 punktów, to inna gra."],
+      ],
+    },
+    golf: {
+      intro:
+        "Zagraj w Pasjans Golf online za darmo: 35 kart leży odkrytych w siedmiu kolumnach, a ty zbierasz je, przekładając na stos karty o jedną wyższe lub niższe, niezależnie od koloru. Gra toczy się na dziewięciu dołkach jak prawdziwy golf: każdy dołek liczy karty, które zostały w kolumnach, więc im mniej, tym lepiej. Każde rozdanie sprawdził solver i da się je rozegrać do końca. Wybierz poziom Łatwy, Średni lub Trudny albo zagraj w dołek dnia.",
+      howTo: [
+        "Dolna karta każdej kolumny jest wolna. Połóż ją na stosie, jeśli jest o jedną wyższa lub niższa od wierzchniej karty stosu: siódemka pasuje do szóstki i ósemki. Kolory się nie liczą.",
+        "Stuknij wolną kartę, żeby ją przełożyć, albo przeciągnij ją na stos. Na Łatwym pasujące karty się podświetlają.",
+        "Gdy nic nie pasuje, stuknij stos rezerwowy, żeby odkryć nową kartę. Liczba na stosie pokazuje, ile kart jeszcze w nim zostało.",
+        "Króle zależą od poziomu: na Łatwym króle i asy sąsiadują (D–K–A–2), na Średnim damę można położyć na króla, ale dalej nic się nie zapętla, a na Trudnym na króla nie kładzie się nic.",
+        "Dołek kończy się, gdy kolumny są puste albo gdy skończy się stos rezerwowy i nic nie pasuje. Wynik to liczba kart zostawionych w kolumnach. Jeśli zbierzesz wszystkie, każda niewykorzystana karta ze stosu rezerwowego daje minus jeden.",
+        "Runda to dziewięć dołków, każdy z parem 3, 4 lub 5. Na karcie wyników birdie są zakreślone kółkiem, a bogey ramką. Skończ na parze lub poniżej, żeby wygrać rundę.",
+      ],
+      tips: [
+        "Gdy pasują dwie karty, weź tę, która otwiera dłuższą serię. Szóstka, po której zagrasz 5, 4, 3, jest lepsza niż szóstka prowadząca donikąd.",
+        "Zacznij od wysokich kolumn. W kolumnie z pięcioma kartami cztery są jeszcze poza zasięgiem, a krótkie kolumny łatwo skończyć później.",
+        "Licz karty, które już poszły: każdej wartości są cztery. Jeśli trzy ósemki leżą już na stosie, siódemka lub dziewiątka czekająca na ósemkę może potrzebować innego wyjścia.",
+        "Stos rezerwowy odkrywaj oszczędnie: gdy kolumny są puste, każda niepotrzebna karta z rezerwy obniża twój wynik o kolejny punkt.",
+        "Na Trudnym król na stosie kończy serię, więc zagrywaj króle dopiero wtedy, gdy nic innego nie pasuje.",
+        "Utknąłeś? Naciśnij Naucz mnie: Hops zapyta solver o ruch, po którym rozdanie nadal da się wyczyścić, podświetli go i wyjaśni w jednym zdaniu dlaczego.",
+      ],
+      faq: [
+        ["Jak grać w Pasjansa Golfa?", "Połóż dolną kartę dowolnej z siedmiu kolumn na stosie, gdy jest o jedną wartość wyższa lub niższa od wierzchniej karty stosu, niezależnie od koloru. Gdy nic nie pasuje, odkryj nową kartę ze stosu rezerwowego. Zbierz wszystkie 35 kart, żeby uzyskać najlepszy wynik na dołku."],
+        ["Jak liczy się punkty w Pasjansie Golfie?", "Jak w golfie: im mniej, tym lepiej. Wynik dołka to liczba kart zostawionych w kolumnach. Jeśli zbierzesz wszystkie, każda niewykorzystana karta ze stosu rezerwowego daje minus jeden. Runda to dziewięć dołków, każdy z parem 3, 4 lub 5."],
+        ["Czy w Pasjansie Golfie można położyć króla na asa?", "Na Łatwym tak: króle i asy sąsiadują, więc pasuje zarówno K na A, jak i A na K. Na Średnim nie, ale damę można położyć na króla. Na Trudnym na króla nie kładzie się nic, to najostrzejsza z tradycyjnych zasad."],
+        ["Czy każde rozdanie w Pasjansie Golfie da się wygrać?", "Nie. Przy ścisłych zasadach mniej niż połowę losowych rozdań da się rozegrać do końca. Każde rozdanie w GameLake sprawdził solver według zasad danego poziomu, więc każde da się wyczyścić."],
+        ["Co to jest dołek dnia?", "Codziennie wszyscy dostają to samo rozdanie, rozgrywane według zasad poziomu Średni i z własnym parem. Rozegraj je, żeby utrzymać dzienną serię i porównać wynik ze znajomymi."],
+        ["Czy Pasjans Golf jest darmowy?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez rejestracji."],
+      ],
+    },
+    tripeaks: {
+      intro:
+        "Zagraj w Pasjans TriPeaks online za darmo: 28 kart tworzy trzy nakładające się szczyty, a ty rozbierasz je, dokładając karty o jeden wyższe lub niższe od karty na stosie, niezależnie od koloru. Długie serie dają coraz więcej punktów, a każdy szczyt to bonus. Każde rozdanie sprawdził solver, więc zawsze da się je wygrać. Wybierz poziom Łatwy, Średni lub Trudny albo zagraj w rozdanie dnia.",
+      howTo: [
+        "Dolny rząd dziesięciu kart na starcie leży odkryty. Kartę możesz zagrać, gdy nic jej nie zakrywa: stuknij ją albo przeciągnij na stos.",
+        "Musi być o jeden wyższa lub niższa od wierzchniej karty stosu: 9 pasuje do 8 i do 10. Kolor nie ma znaczenia. Na poziomie Łatwym i Średnim król i as sąsiadują ze sobą (Q–K–A–2), na Trudnym nie.",
+        "Zakryta karta odwraca się, gdy znikną obie karty, które ją zakrywały.",
+        "Gdy nic nie pasuje, stuknij talię i wyłóż nową kartę na stos. Licznik na talii pokazuje, ile kart jeszcze w niej zostało.",
+        "Każda karta w serii jest warta o 10 punktów więcej niż poprzednia, więc długie serie dają dużo. Dobranie karty zaczyna nową serię. Każdy szczyt daje bonus, a niewykorzystane karty z talii liczą się po wygranej.",
+        "Rozbierz wszystkie trzy szczyty, żeby wygrać. Jeśli talia się skończy i nic nie pasuje, cofnij kilka ruchów albo zagraj to rozdanie jeszcze raz.",
+      ],
+      tips: [
+        "Najpierw zagrywaj karty, które odsłaniają zakryte: każda nowa karta to kolejna szansa, żeby przedłużyć serię.",
+        "Zanim zaczniesz serię, poszukaj najdłuższej ścieżki: 7, 8, 9, 10 daje o wiele więcej niż zatrzymanie się na 8.",
+        "Gdy pasują dwie karty, zostaw tę, która lepiej posłuży później jako most, zwłaszcza jeśli to ostatnia karta danej wartości na stole.",
+        "Pracuj nad wszystkimi trzema szczytami. Szczyt, który pomijasz, trzyma swoje zakryte karty zablokowane aż do końca.",
+        "Dobieraj z talii tylko wtedy, gdy nic sensownego nie pasuje: każda karta z talii, której nie zużyjesz, daje punkty po wygranej.",
+        "Utknąłeś? Naciśnij Naucz mnie: Hops zapyta solver o ruch, który zachowa rozdanie do wygrania, podświetli go i wyjaśni dlaczego w jednym zdaniu, nie zdradzając żadnej zakrytej karty.",
+      ],
+      faq: [
+        ["Jak grać w Pasjans TriPeaks?", "Zagraj dowolną odkrytą kartę na stos, gdy jest o jeden wyższa lub niższa od wierzchniej karty, niezależnie od koloru. Karty odwracają się, gdy przestają być zakryte. Gdy nic nie pasuje, odkryj kartę z talii. Rozbierz wszystkie trzy szczyty, żeby wygrać."],
+        ["Czy w TriPeaks król pasuje do asa?", "Na poziomie Łatwym i Średnim tak: wartości zataczają koło, więc król pasuje do asa i do damy, a as do króla i do dwójki. Na Trudnym tak nie jest."],
+        ["Jak działa punktacja w TriPeaks?", "Każda karta w serii daje o 10 punktów więcej niż poprzednia (10, 20, 30…), więc długie serie się opłacają. Dobranie z talii zaczyna nową serię. Każdy szczyt to bonus 150 punktów, ostatni 500, a każda karta z talii, która zostanie po wygranej, dodaje 25. Szybkie zakończenie daje dodatkowy bonus, a na poziomie Średnim i w rozdaniu dnia wynik się podwaja, na Trudnym potraja."],
+        ["Czy każdą grę w TriPeaks da się wygrać?", "Nie każde losowe rozdanie, ale większość tak, jeśli wiesz, gdzie leży każda karta. Każde rozdanie na GameLake sprawdził solver według zasad danego poziomu, więc każde da się wygrać."],
+        ["Czym jest codzienny TriPeaks?", "Każdy dostaje codziennie to samo rozdanie, grane według zasad poziomu Średniego. Rozbierz je, żeby utrzymać codzienną serię, i porównaj wynik ze znajomymi."],
+        ["Czy Pasjans TriPeaks jest darmowy?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez rejestracji."],
+      ],
+    },
+    backgammon: {
+      intro:
+        "Zagraj w tryktraka online za darmo na drewnianej planszy unoszącej się na jeziorze. Rzucaj kośćmi, przeprowadź 15 pionków dookoła planszy, zbijaj samotne pionki rywala i pierwszy wyprowadź swoje z gry. Rozegraj mecz do 1, 3 lub 5 punktów z żółwiem Hops na poziomie Łatwym, Średnim lub Trudnym, z kostką podwajającą albo bez niej. Możesz też zagrać ze znajomym na jednym ekranie albo online.",
+      howTo: [
+        "Grasz zielonymi pionkami i prowadzisz je do swojego domu w prawym dolnym rogu, od pola 24 do pola 1. Hops gra drewnianymi pionkami w przeciwnym kierunku.",
+        "Na początek każdy rzuca jedną kostką. Wyższy wynik zaczyna i gra oba wyrzucone oczka. Potem kości rzucają się za ciebie na początku każdej tury.",
+        "Stuknij pionek, a potem podświetlone pole, albo przeciągnij pionek na to pole. Każda kostka przesuwa jeden pionek o tyle pól, ile wskazuje, a obie mogą przesunąć ten sam pionek. Dublet gra się cztery razy. Jeśli się da, musisz wykorzystać obie kostki, a jeśli tylko jedną, to tę z większym oczkiem.",
+        "Możesz stanąć na pustym polu, na swoich pionkach albo na pojedynczym pionku rywala (samotnym pionku). Stanięcie na nim bije go: pionek trafia na bar i zanim ruszy cokolwiek innego, musi wrócić do gry przez dom przeciwnika. Dwa lub więcej pionków na polu blokują je.",
+        "Cofnij wycofuje ruch, a gdy skończysz turę, naciśnij Gotowe. Kiedy wszystkie twoje pionki są już w domu, zdejmuj je do tacy po prawej. Kto pierwszy wyprowadzi wszystkie 15, wygrywa grę.",
+        "Wygrana to 1 punkt, gammon (przegrany nie wyprowadził ani jednego pionka) to 2, a backgammon (przegrany ma jeszcze pionek na barze albo w domu zwycięzcy) to 3. Z włączoną kostką podwajającą możesz podwoić stawkę przed rzutem: rywal przyjmuje i gra dalej o dwa razy więcej albo pasuje i przegrywa grę o aktualną stawkę.",
+      ],
+      tips: [
+        "Zajmuj pola, przede wszystkim swoje pole 5, pole 4 i pole barowe (7). Dwóch pionków stojących razem nie da się zbić, a do tego blokują Hopsowi drogę do domu.",
+        "Jeśli możesz, nie zostawiaj samotnych pionków w odległości do sześciu pól od pionków Hopsa: taki pionek zostaje zbity mniej więcej co trzeci rzut. Dalej od rywala jest dużo bezpieczniej.",
+        "Zbuduj blokadę. Sześć pól z rzędu całkowicie zamyka pionek za sobą, a nawet cztery czy pięć z rzędu bardzo utrudnia ucieczkę.",
+        "Ruszaj tylnymi pionkami wcześnie albo zrób kotwicę na polu 5 lub 4 Hopsa, żeby zawsze miały bezpieczne miejsce do lądowania.",
+        "Patrz na liczbę oczek na tacy. Prowadzisz w wyścigu? Przestań walczyć i biegnij do domu. Przegrywasz? Trzymaj kotwicę i czekaj na okazję do bicia.",
+        "Przegrywasz i grozi ci gammon? Szybko wyprowadź jeden pionek: jeden zdjęty pionek ratuje cię przed podwójną porażką.",
+        "Podwajaj, gdy wyraźnie prowadzisz, ale gra nie jest jeszcze wygrana. Przyjmuj podwojenie, jeśli nadal wygrasz mniej więcej co czwartą grę.",
+        "Utknąłeś? Naciśnij Naucz mnie: Hops podświetli najlepszy ruch dla twojego rzutu i wyjaśni go w jednym zdaniu, a podpowie też, kiedy podwoić, przyjąć albo spasować. Mecze z podpowiedziami liczą się jako trening.",
+      ],
+      faq: [
+        ["Jak grać w tryktraka?", "Każdy gracz ma 15 pionków i przesuwa je po planszy zgodnie z wynikiem rzutu dwiema kostkami, w stronę własnego domu. Nie możesz stanąć na polu zajętym przez dwa lub więcej pionków rywala, a stanięcie na pojedynczym pionku wysyła go na bar. Gdy wszystkie twoje pionki są w domu, zdejmujesz je z planszy. Wygrywa ten, kto pierwszy wyprowadzi wszystkie 15."],
+        ["Jak wygrać w tryktraka?", "Zajmuj pola, żeby blokować rywala, zbijaj jego samotne pionki, gdy jest to bezpieczne, nie zostawiaj własnych w zasięgu i ścigaj się do domu, gdy prowadzisz w liczbie oczek. Blokada z kilku pól z rzędu może uwięzić pionki przeciwnika do końca gry."],
+        ["Czym są gammon i backgammon?", "Jeśli wyprowadzisz wszystkie pionki, zanim rywal wyprowadzi choćby jeden, wygrywasz gammona wartego 2 punkty. Jeśli ma on dodatkowo pionek na barze albo w twoim domu, to backgammon, wart 3 punkty. Kostka podwajająca mnoży te wartości."],
+        ["Jak działa kostka podwajająca?", "Przed rzutem gracz, który może użyć kostki, może podwoić stawkę. Rywal albo przyjmuje, czyli gra dalej o dwa razy więcej punktów i przejmuje kostkę (tylko on może podwoić następny), albo pasuje i przegrywa grę o aktualną stawkę. W meczu partia zaraz po tym, jak ktoś zbliży się na jeden punkt do wygranej, to partia Crawforda, grana bez podwajania."],
+        ["Co jeśli nie mogę wykonać ruchu?", "Jeśli żaden pionek nie może się ruszyć przy twoim rzucie, tracisz kolejkę. Jeśli możesz zagrać tylko jedną z dwóch liczb, grasz tę jedną, a jeśli możesz zagrać każdą z nich, ale nie obie, musisz zagrać większą. Gra pokazuje tylko ruchy dozwolone przez zasady."],
+        ["Co oznaczają liczby na planszy?", "Każde pole jest ponumerowane od twojej strony, od 1 do 24, w kolejności, w jakiej poruszają się twoje pionki. Taca po prawej pokazuje liczbę oczek każdej strony: łączną liczbę pól, które jej pionki muszą jeszcze przejść."],
+        ["Czy mogę grać w tryktraka online ze znajomym?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij link. Gry online to mecz do 3 punktów z kostką podwajającą, a stół rzuca kośćmi i sprawdza każdy ruch. Na każdą turę masz 60 sekund. Szybka gra znajdzie ci innego gracza, a jeśli nikt nie dołączy w 20 sekund, jego miejsce zajmie Hops."],
+        ["Jak mocny jest Hops?", "Na poziomie Łatwym Hops gra swobodnie i często się myli, co dobrze pasuje początkującym. Na Średnim rozważa każdy możliwy ruch dla swojego rzutu, a na Trudnym patrzy dodatkowo, jak mógłbyś na każdy z nich odpowiedzieć."],
+        ["Czy tryktrak jest darmowy?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+      ],
+    },
+    dotsandboxes: {
+      intro:
+        "Zagraj w Kropki i kreski online za darmo z żółwiem Hopsem albo podaj telefon dalej i grajcie w 2 do 4 osób. Rysujecie na zmianę kreski między kropkami, a kto domknie czwarty bok pola, zabiera je i rysuje jeszcze raz. Wybierz małą, średnią lub dużą planszę. Możesz też zagrać w Kropki i kreski online ze znajomymi: wyślij link, a dołączą z dowolnego telefonu lub komputera.",
+      howTo: [
+        "Wybierz Łatwy, Średni lub Trudny, żeby grać z Hopsem (przy 3 lub 4 graczach dołączają jego koledzy ze stawu), albo Znajomi, żeby grać na jednym urządzeniu. Wybierz planszę 3×3, 5×5 lub 7×7 pól i naciśnij Start.",
+        "W swojej turze narysuj jedną kreskę między dwiema sąsiednimi kropkami: stuknij w przerwę między nimi albo przeciągnij palcem od jednej kropki do drugiej.",
+        "Jeśli narysujesz czwarty bok pola, jest twoje: wypełnia się twoim kolorem, a ty rysujesz kolejną kreskę.",
+        "Twoja tura kończy się kreską, która nie domyka żadnego pola. Kreska, która daje polu trzeci bok, oddaje to pole następnemu graczowi.",
+        "Gdy wszystkie pola są zajęte, wygrywa gracz z największą liczbą pól.",
+      ],
+      tips: [
+        "Na początku nigdy nie rysuj trzeciego boku pola: następny gracz po prostu je zabierze.",
+        "Prędzej czy później każda kreska będzie coś oddawać. Wtedy oddawaj najpierw najkrótszy łańcuch.",
+        "Łańcuch z dwóch pól oddawaj kreską pośrodku, żeby rywal nie mógł ci go odesłać.",
+        "Podwójne oddanie (double-cross): gdy rywal otworzy długi łańcuch, weź wszystkie pola oprócz dwóch ostatnich i zostaw je z jedną kreską między nimi. Rywal je zabierze, ale potem musi otworzyć dla ciebie następny łańcuch.",
+        "Reguła długich łańcuchów dla dwóch graczy: na wszystkich trzech planszach tutaj (parzysta liczba kropek) ten, kto zaczynał, chce parzystej liczby długich łańcuchów (3 pola lub więcej), a drugi gracz nieparzystej. Walcz o to, dopóki są bezpieczne kreski.",
+        "Pętle drogo kosztują, jeśli chcesz zachować kontrolę: oddajesz cztery pola zamiast dwóch.",
+        "Utknąłeś? Naciśnij Naucz mnie, a Hops pokaże dobrą kreskę i powie, dlaczego jest dobra, np. „Ta kreska niczego nie oddaje”.",
+        "Żeby zagrać ze znajomymi online, otwórz zakładkę Online, wybierz Zagraj ze znajomym, ustaw 2, 3 lub 4 graczy i wyślij link. Gry online toczą się na planszy 5×5, a na każdą kreskę masz 30 sekund.",
+      ],
+      faq: [
+        ["Jak grać w Kropki i kreski?", "Zaczynacie od planszy z kropek. Gracze rysują na zmianę kreskę między dwiema sąsiednimi kropkami. Kto narysuje czwarty bok pola, zabiera je i rysuje jeszcze raz. Gdy wszystkie pola są zajęte, wygrywa ten, kto ma ich najwięcej."],
+        ["Czy po domknięciu pola mam kolejny ruch?", "Tak. Domknięcie pola (albo dwóch naraz) oznacza, że musisz narysować jeszcze jedną kreskę. Twoja tura kończy się pierwszą kreską, która nie domyka pola."],
+        ["Jaka jest najlepsza strategia w Kropkach i kreskach?", "Dopóki się da, nie oddawaj trzecich boków. Gdy każda kreska coś oddaje, oddawaj najpierw najkrótsze łańcuchy i walcz o kontrolę nad długimi: w każdym łańcuchu otwartym przez rywala bierz wszystkie pola oprócz dwóch ostatnich, a te dwa oddaj, żeby rywal musiał otworzyć następny łańcuch."],
+        ["Co to jest reguła długich łańcuchów?", "To reguła dla dwóch graczy, która podpowiada, kto dostanie długie łańcuchy. Na planszy z parzystą liczbą kropek, jak wszystkie trzy tutaj, pierwszy gracz chce parzystej liczby długich łańcuchów (3 pola lub więcej), a drugi nieparzystej."],
+        ["Co to jest podwójne oddanie (double-cross)?", "Gdy zabierasz wszystkie pola łańcucha oprócz dwóch ostatnich i zostawiasz je z jedną kreską między nimi, rywal może zabrać oba pola jedną kreską. To właśnie double-cross. Potem musi ruszyć się jeszcze raz, zwykle otwierając dla ciebie kolejny łańcuch."],
+        ["Jak ta gra nazywa się w innych językach?", "Po hiszpańsku to Timbiriche (albo puntos y cajas), po portugalsku Jogo dos Pontinhos, po turecku Kutu Kapmaca, po francusku Pipopipette, a po niemiecku Käsekästchen. Pierwszy opisał tę grę w 1889 roku francuski matematyk Édouard Lucas."],
+        ["Jak mądry jest Hops?", "Na poziomie Łatwy gra na luzie i czasem oddaje pola. Średni zabiera każde darmowe pole i unika trzecich boków. Trudny liczy łańcuchy i pętle, walczy o kontrolę według reguły długich łańcuchów, a w końcówce robi ci podwójne oddanie."],
+        ["Czy mogę grać w Kropki i kreski online ze znajomymi?", "Tak. Wybierz Online, potem Zagraj ze znajomym, ustaw 2, 3 lub 4 graczy i wyślij link. Puste miejsca zajmują Hops i jego koledzy ze stawu. Szybka gra znajdzie ci zamiast tego innego gracza. Nie potrzebujesz konta."],
+        ["Czy Kropki i kreski są darmowe?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta. Jeśli wyjdziesz w trakcie, gra się zapisze."],
+      ],
+    },
+    cribbage: {
+      intro:
+        "Zagraj w cribbage online za darmo przeciwko Hops, na prawdziwej tablicy do liczenia punktów nad jeziorem. Odrzucasz karty do cribu, zbierasz punkty za piętnastki, pary i sekwencje, a Hops liczy na głos: piętnaście dwa, piętnaście cztery. Kto pierwszy dojdzie do 121, wygrywa. Wybierz poziom Łatwy, Średni lub Trudny albo zagraj ze znajomym online.",
+      howTo: [
+        "Ty i Hops dostajecie po 6 kart. Odkładasz 2 do cribu, czyli dodatkowej ręki rozdającego. Potem odkrywana jest karta z talii, tak zwana starter. Liczy się jak piąta karta w każdej ręce i w cribie.",
+        "Pegging: na zmianę wykładacie karty, a suma rośnie, ale nie może przekroczyć 31. Za 15 lub 31 dostajesz 2 punkty, tyle samo za parę, a za sekwencję po punkcie za kartę. Kto nie może zagrać, mówi „Go”, a ostatnia zagrana karta daje 1 punkt.",
+        "Pokazanie kart: liczycie ręce i crib razem ze starterem. Każdy zestaw kart dający 15 to 2 punkty, para to 2, a sekwencja to 1 punkt za kartę. Dochodzi kolor i walet w kolorze startera.",
+        "Punkty przesuwasz kołkiem na tablicy. Kto pierwszy dojdzie do 121, wygrywa od razu, nawet w środku rozdania.",
+      ],
+      tips: [
+        "Do własnego cribu odkładaj karty, które do siebie pasują, na przykład piątkę, parę albo dwie karty dające 15. Do cribu Hops odkładaj karty dalekie od siebie i unikaj piątek.",
+        "Nie wiesz, co odłożyć? Naciśnij Naucz mnie: Hops podpowie najlepsze karty i wyjaśni dlaczego. Gry z podpowiedziami liczą się jako trening.",
+      ],
+      faq: [
+        ["Jak grać w cribbage?", "Dwoje graczy dostaje po 6 kart i odkłada 2 do cribu rozdającego, potem odkrywana jest karta starter. Na zmianę wykładacie karty, nie przekraczając 31, i zbieracie punkty za piętnastki, pary i sekwencje. Następnie liczycie ręce i crib ze starterem. Pierwszy do 121 punktów wygrywa."],
+        ["Czy cribbage jest darmowy?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+      ],
+    },
+    pinochle: {
+      intro:
+        "Zagraj w Pinochle online za darmo w przeglądarce: to klasyczna amerykańska gra karciana dla czterech osób, rozgrywana talią 48 kart. Ty i Shelly gracie w parze przeciwko Hopsowi i Pipowi na poziomie łatwym, średnim lub trudnym, z trybem Naucz mnie uczysz się w trakcie gry, a możesz też zagrać online z maksymalnie trzema znajomymi.",
+      howTo: [
+        "Talia ma 48 kart: po dwie z każdej figury 9, J, Q, K, 10 i A w czterech kolorach. Kolejność kart: A, 10, K, Q, J, 9. Partner siedzi naprzeciwko.",
+        "Licytujecie, ile punktów zdobędzie wasza para z układów i lew. Licytacja zaczyna się od 250, podbijasz co 10, a pas jest ostateczny.",
+        "Zwycięzca licytacji wybiera atut, a wszyscy pokazują układy, np. sekwens (150), cztery asy (100) albo pinochle, czyli Q♠ J♦ (40).",
+        "Dokładasz do koloru i bijesz kartę, jeśli możesz; bez koloru musisz dać atut. Asy, dziesiątki i króle w lewach to po 10 punktów, ostatnia lewa daje 10 więcej. Kto nie osiągnie swojej oferty, traci ją.",
+      ],
+      tips: [
+        "Policz przed licytacją: układy z najlepszym kolorem jako atutem, około 100–150 punktów z lew i trochę za układy partnera.",
+        "Dopiero się uczysz? Włącz Naucz mnie: Hops podpowie licytację, atut lub kartę i wyjaśni dlaczego jednym zdaniem. Gry z podpowiedziami to trening, więc nie liczą się jako wygrane.",
+      ],
+      faq: [
+        ["Jak grać w Pinochle?", "Czterech graczy w dwóch parach dostaje po 12 kart z talii 48 kart. Licytujecie, ile punktów zdobędzie wasza para, zwycięzca wybiera atut, wszyscy pokazują układy i rozgrywacie 12 lew. Dokładaj do koloru, bij kartę, jeśli możesz, a bez koloru dawaj atut. Strona, która licytowała, musi osiągnąć swoją ofertę, inaczej ją traci."],
+        ["Czy mogę zagrać w Pinochle online ze znajomymi?", "Tak. Wybierz Graj online, potem Zagraj ze znajomym, ustaw 2, 3 lub 4 graczy i wyślij link. Puste miejsca zajmują Hops i jego znajomi, a stół pilnuje każdej licytacji i karty. Gry online toczą się do 1000 punktów. Całość jest darmowa, bez pobierania i bez konta."],
+      ],
+    },
+  },
+};
+
+export default pl;

@@ -302,4 +302,48 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
         `Ein ruhiger Zug: Jetzt weniger umdrehen heißt, ${f} hat später weniger Züge.`,
     },
   },
+  pl: {
+    help: "Dotknij kropki, żeby położyć pionek. Zamknij białe pionki Hopsa między swoimi czarnymi, żeby je odwrócić.",
+    black: "Czarne",
+    white: "Białe",
+    you: "Ty",
+    p1: "Gracz 1",
+    p2: "Gracz 2",
+    foe2p: "twój przeciwnik",
+    youPass: "Nie masz ruchu, więc pasujesz. Znowu moja kolej!",
+    hopPass: "Nie mam dokąd pójść… pasuję. Znowu twoja kolej!",
+    playerPass: (n) => `Gracz ${n} nie ma ruchu i pasuje.`,
+    noMoves: "Nikt nie może się ruszyć. Liczymy!",
+    onlineYouPass: (n) => `Nie masz ruchu, więc pasujesz. Znowu gra: ${n}.`,
+    onlineTheyPass: (n) => `${n} nie ma ruchu i pasuje. Znowu twoja kolej!`,
+    quips: {
+      cornerMine: [
+        "Róg dla mnie! Nikt go nie odwróci.",
+        "Ten róg jest mój na stałe!",
+      ],
+      cornerYours: ["O nie, róg poszedł do ciebie!", "Hej, to był mój róg!"],
+      bigFlip: ["Ojej, ile odwróceń!", "Moje biedne pionki!"],
+    },
+    teach: {
+      corner: "Zajmij róg: pionków w rogu nie da się już odwrócić.",
+      blockCorner: (f) =>
+        `Zagraj tu: zabierasz róg, który ${f} mógłby zająć w następnym ruchu.`,
+      avoidX: (f) =>
+        `Unikaj pola obok pustego rogu (pomarańczowa obwódka): ${f} zajmie wtedy róg. Zielona obwódka jest bezpieczniejsza.`,
+      fewChoices: (f, n) =>
+        `Ten ruch odwraca mniej pionków, ale ${f} ma potem tylko ${n === 1 ? "jedną odpowiedź" : `${n} odpowiedzi`}. Mniej wyboru dla ${f} to dobrze dla ciebie.`,
+      foePass: (f) =>
+        `Zagraj tu, a ${f} nie ma żadnego ruchu, więc grasz dalej.`,
+      edge: (f) =>
+        `Bezpieczne pole przy krawędzi: ${f} ma trudności z odwracaniem pionków z brzegu.`,
+      endgame: (m) =>
+        m > 0
+          ? `Zostało już tylko kilka pól i wszystko jest policzone do końca: ten ruch wygrywa różnicą ${m}.`
+          : m === 0
+            ? "Zostało tylko kilka pól: ten ruch daje remis."
+            : "Zostało tylko kilka pól: z tym ruchem przegrasz najmniejszą różnicą.",
+      quiet: (f) =>
+        `Spokojny ruch: im mniej pionków odwrócisz teraz, tym mniej ruchów później ma ${f}.`,
+    },
+  },
 };

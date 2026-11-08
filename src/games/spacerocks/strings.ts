@@ -419,4 +419,62 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
       combo: ["Krach!", "Bumm!", "Knack!"],
     },
   },
+  pl: {
+    help: "Strzałki lub WASD do skrętu i lotu, spacja strzela, P to pauza. Rozbij wszystkie asteroidy, by skończyć falę.",
+    helpTouch:
+      "Celuj: dotknij nieba tam, gdzie chcesz strzelić, a Hops obróci się i wystrzeli. Pad: skręcaj i leć po lewej, strzelaj po prawej.",
+    lives: "Statki",
+    wave: "Fala",
+    waveN: (n) => `Fala ${n}`,
+    start: "Naciśnij spację, by zacząć",
+    startTouch: "Dotknij, by zacząć",
+    paused: "Pauza. Dotknij, by wrócić",
+    pause: "Pauza",
+    resume: "Dalej",
+    aim: "Celuj",
+    pad: "Pad",
+    controls: "Sterowanie",
+    thrust: "Leć",
+    fire: "Strzał",
+    left: "Skręć w lewo",
+    right: "Skręć w prawo",
+    aimHint: "Dotknij nieba, by wycelować i strzelić",
+    overTitle: "Koniec gry",
+    overBody: "Tym razem wygrały asteroidy. Jeszcze jeden lot?",
+    waves: "Fale",
+    race: {
+      intro: "Te same asteroidy dla was obojga. Wygrywa lepszy wynik po 3 minutach!",
+      help: "Oboje lecicie w tej samej grze na poziomie Średni: te same asteroidy i spodki pojawiają się w tych samych momentach. Wygrywa lepszy wynik, gdy skończy się czas. Jeśli stracisz ostatni statek, twój wynik zostaje.",
+    },
+    teach: {
+      hello:
+        "Zakreślę asteroidę, na którą warto uważać, i pokażę, gdzie strzelać. Gry z podpowiedziami to trening: bez rekordu.",
+      practice:
+        "Gry z podpowiedziami to trening, więc ten wynik nie zapisze się jako rekord.",
+      on: {
+        threat:
+          "Ta zakreślona asteroida leci prosto na ciebie. Obróć się i zestrzel ją, zanim się zbliży.",
+        saucer:
+          "Spodek! Zestrzel go pierwszy: strzela do ciebie i daje mnóstwo punktów.",
+        aim: "Strzelaj tam, gdzie kończy się kropkowana linia: tam będzie asteroida, gdy dotrze twój pocisk.",
+        slow: "Lecisz za szybko! Puść Leć i obróć się, żeby zwolnić.",
+        safe: "Wokół ciebie czysto. Zostań na środku i zestrzeliwuj duże asteroidy po kolei.",
+      },
+    },
+    hop: {
+      start: [
+        "Gotowi do startu!",
+        "Czyścimy niebo!",
+        "Asteroidy przed nami!",
+      ],
+      wave: (n) => `Fala ${n}! Nadlatują!`,
+      clear: ["Niebo czyste!", "Fala za nami, ładny lot!", "Ani jednej asteroidy!"],
+      life: "Dodatkowy statek!",
+      saucer: "Spodek! Łap go!",
+      saucerHit: ["Spodek zestrzelony!", "W dziesiątkę!", "Mam go!"],
+      oops: ["Uff! Asteroida trafiła.", "Bum! Kolejny statek!", "Au! Jeszcze raz!"],
+      last: "Ostatni statek, ostrożnie!",
+      combo: ["Bum!", "Pow!", "Chrup!"],
+    },
+  },
 };

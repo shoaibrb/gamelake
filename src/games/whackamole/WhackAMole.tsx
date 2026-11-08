@@ -103,6 +103,7 @@ const KEY_LABELS: Record<Locale, string[]> = {
   tr: ["QWE", "ASD", "ZXC"],
   fr: ["AZE", "QSD", "WXC"],
   de: ["QWE", "ASD", "YXC"],
+  pl: ["QWE", "ASD", "ZXC"],
 };
 function holeForKey(code: string, level: Level): number {
   const rows = level === "easy" ? 2 : 3;

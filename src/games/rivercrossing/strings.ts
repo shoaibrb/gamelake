@@ -375,4 +375,57 @@ const de: RcStrings = {
   help: "Alle starten am Startufer. Tippe ein Tier an, das am selben Ufer wie das Boot steht, um es einzuladen, und drücke Fluss überqueren. Sind an einem Ufer mehr Füchse als Hühner, werden die Hühner gefressen. Bring alle mit möglichst wenigen Überfahrten ans sichere Ufer.",
 };
 
-export const rcStrings: Record<Locale, RcStrings> = { en, es, pt, tr, fr, de };
+const pl: RcStrings = {
+  levelsMode: "Poziomy",
+  levelsBtn: "Poziomy",
+  levelN: (n) => `Poziom ${n}`,
+  name: { corn: "Lis, kura i kukurydza", two: "Dwa i dwa", three2: "Trzy kury, dwa lisy", three: "Trzy i trzy", four: "Cztery i cztery", five: "Pięć i pięć", six: "Sześć i sześć" },
+  note: { corn: "Rolnik wiosłuje, jeden pasażer naraz", three: "Klasyczna łamigłówka" },
+  sub: (c, f, cap) => `Kury: ${c}, lisy: ${f} · limit łodzi: ${cap}`,
+  moves: "Przeprawy",
+  par: "Optimum",
+  bestMoves: "Twój rekord",
+  startBank: "Brzeg startowy",
+  safeBank: "Bezpieczny brzeg",
+  boatHolds: (n) => `Limit łodzi: ${n}`,
+  cross: "Przepłyń rzekę",
+  undo: "Cofnij",
+  restart: "Od nowa",
+  nextLevel: "Następny poziom",
+  again: "Zdobądź 3 gwiazdki",
+  levelList: "Wszystkie poziomy",
+  ruleFox: "Nigdy nie zostawiaj na brzegu więcej lisów niż kur, bo kury znikną.",
+  ruleCorn: "Wiosłuje rolnik. Nie zostawiaj lisa z kurą ani kury z kukurydzą.",
+  intro: "Stuknij zwierzęta, żeby załadować łódź, i przepłyń rzekę.",
+  boatFull: (n) => `Limit łodzi: ${n}.`,
+  boatEmpty: "Ktoś musi wiosłować. Najpierw wsadź zwierzę do łodzi.",
+  otherBank: "Łódź jest na drugim brzegu.",
+  eaten: (s) => `Lisy zjadłyby kury na ${s ? "bezpiecznym" : "startowym"} brzegu!`,
+  eatenCorn: (s) => `Ktoś zostanie zjedzony na ${s ? "bezpiecznym" : "startowym"} brzegu!`,
+  crossed: ["Płyniemy!", "Gładka przeprawa.", "Plusk! Udało się.", "Tak trzymać."],
+  nearly: "Prawie wszyscy są już po drugiej stronie.",
+  stuck: "Tego układu nie da się rozwiązać. Cofnij ruch albo zacznij od nowa.",
+  undone: "Cofnięto. Spróbuj inaczej.",
+  teachMove: (p, toSafe) => {
+    const list = p.map((x) => (x.k === "corn" ? "kukurydzę" : x.n === 1 ? (x.k === "fox" ? "lisa" : "kurę") : `${x.n} ${x.k === "fox" ? (x.n < 5 ? "lisy" : "lisów") : (x.n < 5 ? "kury" : "kur")}`)).join(" i ");
+    return toSafe ? `Przewieź ${list} na bezpieczny brzeg.` : `Zabierz ${list} z powrotem na brzeg startowy.`;
+  },
+  teachAlone: (toSafe) => (toSafe ? "Przepłyń sam i zostaw wszystkich tam, gdzie są." : "Wróć sam na brzeg startowy."),
+  teachStuck: "Stąd nie ma wyjścia. Cofnij kilka przepraw.",
+  wonPar: "Idealna przeprawa!",
+  wonNear: "Wszyscy są po drugiej stronie!",
+  wonOver: "Nareszcie po drugiej stronie!",
+  body: (s, p) => (s <= p ? `Przepraw: ${s}. Mniej się nie da.` : `Przepraw: ${s}. Najlepszy możliwy wynik to ${p}.`),
+  unlocked: (n) => `Odblokowano poziom ${n}`,
+  allDone: "Wszystkie poziomy za tobą.",
+  dailyDone: "Dzisiejsza rzeka przepłynięta. Jutro wróć po nową.",
+  dailyIntro: (p) => `Dzisiejsza rzeka. Uda ci się osiągnąć optimum (${p})?`,
+  animal: (k, w) => `${k === "fox" ? "Lis" : k === "chicken" ? "Kura" : "Kukurydza"}, ${w}`,
+  inBoat: "w łodzi",
+  scene: "Rzeka z brzegiem startowym po lewej, bezpiecznym brzegiem po prawej i małą łodzią",
+  starsOf: (g, t) => `Gwiazdki: ${g} z ${t}`,
+  locked: "Zablokowany",
+  help: "Wszyscy zaczynają na brzegu startowym. Stuknij zwierzę na brzegu, przy którym stoi łódź, żeby je wsadzić, a potem wybierz „Przepłyń rzekę”. Jeśli na którymś brzegu jest więcej lisów niż kur, kury zostaną zjedzone. Przewieź wszystkich na bezpieczny brzeg w jak najmniejszej liczbie przepraw.",
+};
+
+export const rcStrings: Record<Locale, RcStrings> = { en, es, pt, tr, fr, de, pl };

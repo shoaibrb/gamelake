@@ -246,4 +246,40 @@ export const bsStrings: Record<Locale, BsStrings> = {
         `Ziel dorthin, wo mein größtes Boot noch Platz hat. Es ist ${n} Felder lang und passt nicht in die kleinen Lücken zwischen deinen Fehlschüssen. Ums leuchtende Feld ist am meisten Platz (gestrichelt).`,
     },
   },
+  pl: {
+    help: "Ukryj pięć łodzi, a potem strzelajcie na zmianę w jezioro Hopsa. Dotknij pola, żeby strzelić. Trafienie daje kolejny strzał. Wygrywa ten, kto pierwszy zatopi wszystkie łodzie Hopsa.",
+    place: "Oto twoja flota. Tasuj, aż ci się spodoba, i zaczynaj!",
+    shuffle: "Przetasuj łodzie",
+    start: "Zacznij bitwę",
+    yourLake: "Twoje jezioro",
+    hopLake: "Jezioro Hopsa",
+    hit: "Trafiony! Strzelaj dalej!",
+    miss: "Plusk, pudło.",
+    sunk: "Zatopiony! Strzelaj dalej!",
+    boatsLeft: "Łodzie",
+    accuracy: "Celność",
+    shots: "Strzały",
+    theirLake: (n) => `Jezioro: ${n}`,
+    lockIn: "Gotowe!",
+    ready: "Gotowe",
+    placeOnline: (n) => `Ukryj flotę przed graczem ${n}! Tasuj, aż ci się spodoba, i dotknij Gotowe.`,
+    waitPlace: (n) => `Flota ukryta. Czekamy, aż ${n} ukryje swoją…`,
+    youFirst: "Obie floty są ukryte. Zaczynasz strzelanie!",
+    theyHit: (n) => `${n} trafia twoją łódź! Strzela jeszcze raz.`,
+    theySunk: (n) => `Ojej, ${n} zatapia jedną z twoich łodzi!`,
+    teach: {
+      finish: () =>
+        "Trafienie, ale łódź jeszcze pływa! Łodzie leżą prosto, więc reszta jest tuż obok trafienia: wyżej, niżej, z lewej lub z prawej. Spróbuj podświetlonego pola. Pola z przerywaną ramką to inne możliwości.",
+      line: () =>
+        "Dwa trafienia w jednej linii pokazują, jak leży łódź. Strzelaj dalej wzdłuż tej linii, z któregokolwiek końca. Podświetlony koniec ma więcej miejsca na łódź.",
+      lineEnd: () =>
+        "Ten koniec linii jest zablokowany, więc reszta łodzi musi być z drugiej strony. Strzel w podświetlone pole!",
+      gap: () =>
+        "Zatopiona! Łodzie nigdy się nie stykają, nawet rogami, więc pola z przerywaną ramką wokół niej to pusta woda. Nie marnuj tam strzałów. Spróbuj podświetlonego pola.",
+      checker: () =>
+        "Poluj jak na szachownicy! Każda łódź zajmuje co najmniej 2 pola, więc zawsze stoi na jednym z pól z przerywaną ramką. Strzelając tylko w nie, znajdziesz każdą łódź w o połowę mniejszej liczbie strzałów.",
+      biggest: (n) =>
+        `Celuj tam, gdzie jeszcze zmieści się moja największa łódź. Jej długość to ${n}, więc nie wciśnie się w małe luki między twoimi pudłami. Podświetlone pole ma wokół siebie najwięcej miejsca (przerywana ramka).`,
+    },
+  },
 };

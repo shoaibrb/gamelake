@@ -1,7 +1,7 @@
 # GameLake — working notes
 
 Poki-style browser games portal at gamelake.com. Next.js 15 static export on Cloudflare Pages
-(Pages Functions in `functions/`, D1 bound as `DB`). Six locales: en, es, pt, tr, fr, de.
+(Pages Functions in `functions/`, D1 bound as `DB`). Seven locales: en, es, pt, tr, fr, de, pl (Polish: informal "ty", ASCII slugs, glossary in `scripts/polish/glossary.json`).
 Site operator (legal pages): Escenders (escenders.com). Contact: hello@gamelake.com.
 
 ## Online tables
@@ -14,11 +14,11 @@ client hook `useTable`, UI `Online.tsx`, strings `onlineStrings.ts`. See `tables
 Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Authored-By or other trailers.
 
 ## Checklist for every new game
-1. Engine + component + strings (all 6 locales) in `src/games/<id>/`, framed by `src/games/shared/GameShell.tsx`.
+1. Engine + component + strings (all 7 locales) in `src/games/<id>/`, framed by `src/games/shared/GameShell.tsx`.
 2. Register it: `src/lib/games.ts` (names/slugs per locale, category), `src/components/GameSwitch.tsx`,
    `src/lib/account.ts` (scoreGames/vsGames) and the API sets in `functions/api/[[path]].ts`.
    Give it a genre in `GENRES` (`src/lib/categories.ts`, the build fails without one): genres are the sections on
-   the guides, category (/board-games/ …) and developers pages. A new genre needs its name in all 6 locales.
+   the guides, category (/board-games/ …) and developers pages. A new genre needs its name in all 7 locales.
    Games are embeddable by default (listed with an Embed button on the For Developers page only, `/embed/<id>/` with the GameLake bar); only
    third-party/distributor games set `embeddable: false`. Contributed games set `credit`.
    If it has a Daily mode: `daily: true` in games.ts, append the id to the END of `DAILY_BITS` in
@@ -30,8 +30,8 @@ Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Auth
 3. Cover art in the lake style showing only the game, no mascot (a new function in `scripts/covers/covers.js`; `public/covers`, 720×720 webp), add the id to `coversAvailable` (the cover is also
    the page's og:image and shows beside the title). Its calm backdrop: an entry in `SCENES` (`src/games/shared/scenes.ts`): the game's own gradient and one faint motif at the edges, no pictures.
    Every `<img>` needs alt text in the page's language (`coverAlt` for covers).
-4. Page guide (intro, howTo, tips, faq) in `src/content/guides/{en,es,pt,tr,fr,de}.ts`.
-   The first-time "How to play" card shows 3 short lines from `src/content/quickstart.ts`: add the game there (6 locales).
+4. Page guide (intro, howTo, tips, faq) in `src/content/guides/{en,es,pt,tr,fr,de,pl}.ts`.
+   The first-time "How to play" card shows 3 short lines from `src/content/quickstart.ts`: add the game there (7 locales).
 5. "Teach me": never draw your own button. Pass `teach={{ onClick, disabled, on? }}` to GameShell (null where it
    doesn't apply, e.g. online); the shell draws the one shared button next to Hops. Hops says the hint (`say(...)` /
    quip) and the board highlights the move; also pass the text as `lesson` (counts for the achievement) but don't
@@ -79,7 +79,7 @@ the For Developers page (`DevelopersView`). `scripts/offline-manifest.mjs`
 runs after `next build` and writes `out/offline.json` (shared files + each game's pages/pictures per locale) from
 `src/app/offline-games.json/route.ts`; a game that loads extra pictures at runtime needs its folder in `EXTRA_FOLDERS`
 there. Client side: `src/lib/offline.ts` (Cache Storage "gl-offline", refreshes saved games after each release),
-UI in `src/components/Offline.tsx`, strings `src/lib/offlineStrings.ts` (6 locales). `public/sw.js` serves the cache
+UI in `src/components/Offline.tsx`, strings `src/lib/offlineStrings.ts` (7 locales). `public/sw.js` serves the cache
 with no internet and `/offline/` for pages that weren't saved; never delete "gl-offline" there.
 App mode = the Android app (Trusted Web Activity opening `/?app=android`): `src/lib/appModeScript.ts` marks
 `<html data-app>`; anything with `data-app-hide` is hidden (footer, Embed, install prompts); games are always full

@@ -324,4 +324,50 @@ export const solStrings: Record<Locale, SolStrings> = {
         "Der Stapel ist leer. Dreh die Karten um und geh sie noch einmal durch.",
     },
   },
+  pl: {
+    help: "Stuknij kartę, by wysłać ją tam, gdzie pasuje, albo ją przeciągnij. Ułóż cztery kolory od asa do króla.",
+    draw1: "Dobierz 1",
+    draw3: "Dobierz 3",
+    moves: "Ruchy",
+    undo: "Cofnij",
+    autoFinish: "Dokończ",
+    solved: "Rozwiązane!",
+    solvedBody: "Wszystkie karty na miejscu. Rozdać jeszcze raz?",
+    stuck: "Brak ruchów. Cofnij albo rozdaj od nowa.",
+    recycle: "Odwróć stos",
+    stock: "Dobierz karty",
+    hop: {
+      start: "Każde rozdanie da się tu wygrać. Zaczynamy!",
+      nice: ["Idzie na stos!", "Ładnie, kolejna karta na górze!", "Dobry ruch!"],
+      flip: ["Ooo, nowa karta!", "Co tam jest pod spodem…?"],
+      stuck: "Hmm, nie widzę ruchu. Może Cofnij?",
+      finish: "Wszystkie karty odkryte. Dokończmy to!",
+      lost: "Hmm, tego rozdania nie da się już wygrać. Cofnij kilka ruchów i spróbuj inaczej.",
+      thinking: "Niech pomyślę…",
+    },
+    teach: {
+      homeLow: (c) =>
+        `Wyślij ${c} na stos. Asy i dwójki zawsze można bezpiecznie przenieść!`,
+      home: (c) =>
+        `${c} może iść na stos swojego koloru. Każda karta na stosie przybliża cię do wygranej.`,
+      homeFlip: (c) => `Wyślij ${c} na stos. Odkryjesz przy tym ukrytą kartę!`,
+      kingEmpty: (c) =>
+        `Na puste miejsce pasuje tylko król, więc przenieś tam ${c}.`,
+      kingEmptyFlip: (c) =>
+        `Przenieś ${c} na puste miejsce. Pasuje tam tylko król, a przy okazji odkryjesz ukrytą kartę!`,
+      flip: (c, o) =>
+        `Przenieś ${c} na ${o}. Odkryjesz ukrytą kartę, a to w pasjansie najważniejsze!`,
+      empty: (c, o) =>
+        `Przenieś ${c} na ${o}. Opróżnisz kolumnę, a to idealne miejsce dla króla.`,
+      free: (c, o, f) =>
+        `Przenieś ${c} na ${o}, żeby karta ${f} spod niej mogła trafić na stos.`,
+      waste: (c, o) =>
+        `Połóż kartę ${c} z talii na ${o}. Gdy grasz kartami z talii, możesz dobierać kolejne.`,
+      build: (c, o) =>
+        `Przenieś ${c} na ${o}: o jeden niżej i w przeciwnym kolorze.`,
+      draw: "Na stole nie ma dobrego ruchu, więc dobierz z talii.",
+      recycle:
+        "Talia jest pusta. Odwróć stos, żeby przejść przez karty jeszcze raz.",
+    },
+  },
 };

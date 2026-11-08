@@ -18,6 +18,7 @@ export const EVERYDAY: Record<Locale, string> = {
   tr: "Gündelik kelimeler",
   fr: "Mots de tous les jours",
   de: "Alltagswörter",
+  pl: "Słowa na co dzień",
 };
 export const EVERYDAY_ID = "everyday";
 

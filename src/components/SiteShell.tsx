@@ -36,6 +36,7 @@ const LANGUAGE_LABEL: Record<Locale, string> = {
   tr: "Dil",
   fr: "Langue",
   de: "Sprache",
+  pl: "Język",
 };
 
 import { LogoMark } from "./LogoMark";

@@ -140,4 +140,27 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Ist es kostenlos und brauchen wir ein Konto?", "Ja, es ist kostenlos. Ihr müsst nichts herunterladen und kein Konto anlegen. Es läuft im Browser auf Handy oder Computer."],
     ],
   },
+  pl: {
+    intro:
+      "Związek na odległość: pytania to darmowa gra karciana dla par, które są daleko od siebie. Wyślij partnerowi link, włączcie rozmowę wideo albo głosową i grajcie razem online z różnych miejsc, bez pobierania i bez konta. Czytajcie karty na głos i odpowiadajcie oboje. Część kart to pytania, a część to drobne zadania do zrobienia w trakcie rozmowy, np. pokazanie widoku z okna. Działa na telefonie i komputerze. 100 kart w 4 pakietach: Codzienność, Uczucia, Nasza przyszłość i Zabawa na wideo.",
+    howTo: [
+      "Wybierz Online, a potem Zagraj ze znajomym. Wybierz pakiet (albo Mix) i liczbę kart, po czym utwórz stół.",
+      "Wyślij partnerowi link z zaproszeniem. Każde z was otwiera go na swoim telefonie lub komputerze, a obok włączacie rozmowę wideo albo głosową.",
+      "Czytajcie karty na głos na zmianę, a potem odpowiadajcie oboje. Karty typu „pokaż mi swój widok” to szybkie zadania do zrobienia przed kamerą.",
+      "Przechodź do następnej karty, kiedy chcesz. Pomijaj te, które nie pasują do chwili.",
+      "Zagrajcie rundę 10 albo 20 kart, a potem pogadajcie o ulubionych odpowiedziach albo weźcie kolejny pakiet.",
+    ],
+    tips: [
+      "Zacznij od Codzienności: to najłatwiejszy sposób, żeby poczuć się, jakbyście byli w jednym pokoju.",
+      "Powiedz odpowiedź, a potem zapytaj dlaczego. Właśnie w dopytywaniu zaczynają się dobre rozmowy.",
+      "Nasza przyszłość zostaw na spokojny wieczór i zapiszcie plany, które oboje uwielbiacie.",
+      "Zróbcie z tego cotygodniowy rytuał o stałej porze, z przekąskami po obu stronach.",
+    ],
+    faq: [
+      ["Jakie są dobre pytania do związku na odległość?", "Najlepsze łączą codzienność z uczuciami i planami: co dziś wywołało twój uśmiech, za czym tęsknisz, gdzie spotkamy się następnym razem. W tej grze znajdziesz 100 takich pytań w czterech pakietach."],
+      ["Jak grać razem online?", "Utwórz stół, wyślij partnerowi link i otwórzcie go na swoich urządzeniach. Włączcie w tym samym czasie rozmowę wideo albo głosową, żeby czytać karty i rozmawiać."],
+      ["Co robić na rozmowie wideo poza gadaniem?", "Pakiet Zabawa na wideo ma gry i wyzwania, np. ocenianie przekąsek, dwie prawdy i jedno kłamstwo oraz taniec do tej samej piosenki. W Codzienności są też karty typu „pokaż i opowiedz”."],
+      ["Czy to jest darmowe i czy trzeba mieć konto?", "Tak, jest darmowe. Nic nie musisz pobierać ani zakładać konta. Działa w przeglądarce na telefonie i na komputerze."],
+    ],
+  },
 };

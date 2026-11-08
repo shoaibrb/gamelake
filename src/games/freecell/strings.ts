@@ -273,4 +273,43 @@ export const fcStrings: Record<Locale, FcStrings> = {
         `Leg die Karte ${c} auf die Karte ${o}. Baue immer auf eine Karte, die eins höher ist und die andere Farbe hat.`,
     },
   },
+  pl: {
+    help: "Wszystkie karty są odkryte. Odkładaj karty na cztery wolne komórki, układaj kolumny malejąco na przemian kolorami i przenoś każdy kolor na stos od asa do króla.",
+    dealNo: (n) => `Rozdanie nr ${n}`,
+    moves: "Ruchy",
+    solved: "FreeCell rozwiązany!",
+    solvedBody: "Wszystkie kolory są na stosach. Kolejne rozdanie?",
+    cell: "Wolna komórka",
+    hop: {
+      start: "Wszystkie karty widać. Planuj z wyprzedzeniem!",
+      home: ["Idzie na stos!", "Super, stosy rosną!"],
+      stuck: "Nie widzę sensownego ruchu. Spróbuj Cofnij?",
+      tight: "Uważaj, wolne komórki prawie pełne!",
+      thinking: "Niech pomyślę…",
+    },
+    teach: {
+      homeLow: (c) =>
+        `Odeślij ${c} na stos. Asy i dwójki zawsze można bezpiecznie przenieść!`,
+      home: (c) =>
+        `${c} może iść na stos swojego koloru. Każda karta na stosie robi więcej miejsca na stole.`,
+      digTab: (c, o, t) =>
+        `Przełóż ${c} na ${o}, żeby odkopać ${t} pod spodem. Najpierw uwalniaj niskie karty!`,
+      digCell: (c, t) =>
+        `Odłóż ${c} na wolną komórkę, żeby odkopać ${t} pod spodem.`,
+      digEmpty: (c, t) =>
+        `Przenieś ${c} do pustej kolumny, żeby odkopać ${t} pod spodem.`,
+      cell: (c) => `Odłóż ${c} na razie na wolną komórkę.`,
+      keepCell: " Staraj się, jeśli możesz, zostawiać co najmniej jedną komórkę pustą.",
+      lastCell: " To twoja ostatnia wolna komórka, więc wykorzystaj ją mądrze!",
+      fromCell: (c) =>
+        `Zdejmij ${c} z wolnej komórki z powrotem na stół. Puste komórki dają ci pole do manewru.`,
+      emptyCol: (c, o) =>
+        `Przenieś ${c} na ${o}. Opróżnisz w ten sposób kolumnę, a pusta kolumna pozwala przenosić dłuższe ciągi!`,
+      king: (c) =>
+        `Połóż ${c} w pustej kolumnie. Król w takim miejscu już nigdy nie musi się ruszać.`,
+      intoEmpty: (c) => `Przenieś ${c} do pustej kolumny, żeby zrobić miejsce.`,
+      build: (c, o) =>
+        `Przenieś ${c} na ${o}. Zawsze układaj na karcie o jeden wyższej w przeciwnym kolorze.`,
+    },
+  },
 };

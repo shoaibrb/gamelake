@@ -11,6 +11,7 @@ export const ITEMS: Item[] = [
       tr: ["Sıradan bir günün sonunda en iyi gelen?", "Telefonsuz, baş başa bir saat", "\"Seni düşündüm\" hediyesi", "Listemden bir işin eksilmesi", "Kapıda uzun sarılma"],
       fr: ["En fin de journée ordinaire, qu'est-ce qui fait le plus de bien ?", "Une heure à deux, sans écran", "Un petit « j'ai pensé à toi »", "Une corvée en moins", "Un long câlin à la porte"],
       de: ["Was tut dir am Ende eines normalen Tages am besten?", "Eine Stunde ohne Handy", "Ein „Hab an dich gedacht“", "Eine Aufgabe weniger", "Lange Umarmung an der Tür"],
+      pl: ["Co jest najprzyjemniejsze na koniec zwykłego dnia?", "Godzina tylko dla nas, bez telefonów", "Prezent „myślę o tobie”", "Obowiązek zdjęty z mojej listy", "Długi uścisk w drzwiach"],
     },
   },
   {
@@ -22,6 +23,7 @@ export const ITEMS: Item[] = [
       tr: ["Sıradan bir salı günü hangi küçük şey sana en çok sevildiğini hissettirir?", "Evde favori atıştırmalığım", "Ben istemeden hazır yemek", "Geçerken sırtıma dokunuş", "Gurur duyduğunu yazan mesaj"],
       fr: ["Un mardi ordinaire, quel petit geste te touche le plus ?", "Mon en-cas préféré rapporté", "Le dîner prêt sans rien dire", "Une main dans mon dos", "Un SMS « fier(ère) de toi »"],
       de: ["Welche Kleinigkeit gibt dir an einem ganz normalen Dienstag das Gefühl, geliebt zu sein?", "Mein Lieblingssnack daheim", "Essen, ohne dass ich frage", "Eine Hand auf meinem Rücken", "Eine Nachricht voller Stolz"],
+      pl: ["Co we wtorek najmocniej daje ci poczuć, że ktoś cię kocha?", "Moja ulubiona przekąska w domu", "Obiad zrobiony bez proszenia", "Dłoń na plecach w przelocie", "Wiadomość pełna dumy ze mnie"],
     },
   },
   {
@@ -33,6 +35,7 @@ export const ITEMS: Item[] = [
       tr: ["Sabahını ne güzel başlatır?", "Uyanınca hazır kahvaltı", "Kalkmadan önce sarılmak", "Tatlı bir not ya da mesaj", "Acele etmeden birlikte kahve"],
       fr: ["Qu'est-ce qui te fait bien commencer la journée ?", "Petit-déj prêt à mon réveil", "Un câlin avant de se lever", "Un mot doux ou un message", "Un café ensemble, sans courir"],
       de: ["Was bringt deinen Morgen gut in Gang?", "Frühstück steht schon bereit", "Kuscheln vor dem Aufstehen", "Eine liebe Nachricht", "Kaffee zusammen, ohne Hast"],
+      pl: ["Co dobrze zaczyna twój poranek?", "Śniadanie gotowe, gdy się budzę", "Przytulanie przed wstaniem", "Słodki liścik lub wiadomość", "Kawa razem, bez pośpiechu"],
     },
   },
   {
@@ -44,6 +47,7 @@ export const ITEMS: Item[] = [
       tr: ["Tembel bir hafta sonunda en çok neden keyif alırsın?", "Kanepede sarılıp yatmak", "Bende neyi sevdiğini duymak", "Ağır ağır, bütün gün birlikte", "Küçük bir sürpriz"],
       fr: ["Un week-end tranquille, qu'est-ce qui te plairait le plus ?", "Des câlins sur le canapé", "Entendre ce qu'on aime en moi", "Une journée lente à deux", "Une petite gâterie surprise"],
       de: ["Was würdest du an einem faulen Wochenende am meisten genießen?", "Kuscheln auf dem Sofa", "Hören, was man an mir liebt", "Einen langsamen Tag zu zweit", "Eine kleine Überraschung"],
+      pl: ["Co byłoby dla ciebie najlepsze w leniwy weekend?", "Przytulanie na kanapie", "Usłyszeć, co ktoś we mnie kocha", "Cały spokojny dzień razem", "Mały słodki upominek"],
     },
   },
   {
@@ -55,6 +59,7 @@ export const ITEMS: Item[] = [
       tr: ["Akşamını ne güzelleştirirdi?", "Bulaşıkların yıkanmış olması", "Sebepsiz bir çiçek", "Baş başa bir yürüyüş", "Durup dururken bir iltifat"],
       fr: ["Qu'est-ce qui rendrait ta soirée parfaite ?", "La vaisselle déjà faite", "Une fleur, sans raison", "Une balade rien que nous deux", "Un compliment surprise"],
       de: ["Was würde deinen Abend schöner machen?", "Das Geschirr schon gespült", "Eine Blume, einfach so", "Ein Spaziergang zu zweit", "Ein Kompliment aus dem Nichts"],
+      pl: ["Co zrobiłoby ci wieczór?", "Naczynia już pozmywane", "Jeden kwiatek, tak po prostu", "Spacer tylko we dwoje", "Komplement z zaskoczenia"],
     },
   },
   {
@@ -66,6 +71,7 @@ export const ITEMS: Item[] = [
       tr: ["Eve girince umduğun şey...", "Tüm ilgisini bana vermesi", "Öpücük ve sıkı sarılma", "Hallolmuş bir iş", "Beni bekleyen küçük sürpriz"],
       fr: ["En rentrant, tu espères…", "Toute son attention un moment", "Un bisou et une étreinte", "Un truc déjà réglé", "Une petite surprise"],
       de: ["Wenn du heimkommst, hoffst du auf …", "Volle Aufmerksamkeit", "Kuss und Umarmung", "Etwas schon Erledigtes", "Eine kleine Überraschung"],
+      pl: ["Gdy wchodzisz do domu, liczysz na...", "Pełną uwagę", "Całusa i uścisk", "Zrobioną już robotę", "Mały smakołyk czekający na mnie"],
     },
   },
   {
@@ -77,6 +83,7 @@ export const ITEMS: Item[] = [
       tr: ["Hangi hareket \"seni görüyorum\" demenin en iyi yolu?", "Dinlendiğimi gösteren hediye", "\"Yaptığın her şey için sağ ol\"", "Yürürken elimi tutmak", "Ertelediğim işi halletmek"],
       fr: ["Quel geste te montre le mieux qu'on fait attention à toi ?", "Un cadeau qui montre l'écoute", "« Merci pour tout »", "Me tenir la main en marchant", "Régler ce que je repousse"],
       de: ["Welche Geste zeigt dir am besten, dass man dich wirklich sieht?", "Ein Geschenk, das passt", "„Danke für alles“", "Händchenhalten beim Gehen", "Erledigen, was ich aufschiebe"],
+      pl: ["Który gest najlepiej mówi: „widzę cię”?", "Prezent, który pokazuje, że ktoś słuchał", "„Dziękuję za wszystko, co robisz”", "Trzymanie mnie za rękę na spacerze", "Naprawa tego, co odkładam"],
     },
   },
   {
@@ -88,6 +95,7 @@ export const ITEMS: Item[] = [
       tr: ["Sıradan bir akşam yemeğini ne özel kılar?", "Favori yemeğimi pişirmek", "Ekransız, acele etmeden yemek", "Bize bir kadeh kaldırmak", "Masa altında dizlerin değmesi"],
       fr: ["Qu'est-ce qui rend un dîner ordinaire spécial ?", "Cuisiner mon plat préféré", "Manger sans hâte ni écrans", "Un toast à nous deux", "Nos genoux qui se frôlent"],
       de: ["Was macht ein ganz normales Abendessen besonders?", "Mein Lieblingsgericht kochen", "Ohne Eile und Bildschirme", "Ein Toast auf uns", "Knie, die sich berühren"],
+      pl: ["Co sprawia, że zwykła kolacja jest wyjątkowa?", "Ugotowanie mojego ulubionego dania", "Powolne jedzenie, bez ekranów", "Toast za nas", "Stykające się kolana przy stole"],
     },
   },
   {
@@ -99,6 +107,7 @@ export const ITEMS: Item[] = [
       tr: ["Durup dururken en çok hoşuna giden...", "\"Seni seviyorum\" sesli mesajı", "\"Akşam boş musun? Çıkalım\"", "Sebepsiz küçük hediye", "Arkadan sürpriz sarılma"],
       fr: ["Sans prévenir, tu adorerais…", "Un vocal « je t'aime »", "« Libre ce soir ? On sort ? »", "Un petit cadeau sans raison", "Un câlin surprise"],
       de: ["Was würdest du aus heiterem Himmel lieben?", "Audio: „Ich liebe dich“", "„Heute frei? Wir gehen aus!“", "Ein Geschenk ohne Grund", "Eine Umarmung von hinten"],
+      pl: ["Nagle, bez powodu, ucieszyłoby cię...", "Nagranie głosowe „kocham cię”", "„Masz plany na wieczór? Wyjdźmy gdzieś”", "Malutki prezent bez okazji", "Niespodziewany uścisk od tyłu"],
     },
   },
   {
@@ -110,6 +119,7 @@ export const ITEMS: Item[] = [
       tr: ["Küçük anlarda en çok ne önemlidir?", "Yan yana hiçbir şey yapmamak", "İnce düşünülmüş bir jest", "Bir işimi halletmesi", "\"İyi ki sensin\" demesi"],
       fr: ["Dans les petits moments, qu'est-ce qui compte le plus ?", "Ne rien faire, côte à côte", "Une attention bien pensée", "Faire une course pour moi", "Entendre « j'ai de la chance »"],
       de: ["Was zählt in den kleinen Momenten am meisten?", "Nebeneinander nichts tun", "Eine durchdachte Kleinigkeit", "Eine Besorgung für mich", "„Gut, dass es dich gibt“"],
+      pl: ["Co liczy się najbardziej w drobnych chwilach?", "Nicnierobienie, tuż obok siebie", "Coś małego i przemyślanego", "Załatwienie sprawy za mnie", "Słowa „cieszę się, że to ty”"],
     },
   },
   {
@@ -121,6 +131,7 @@ export const ITEMS: Item[] = [
       tr: ["Hangisi haftanı güzelleştirirdi?", "Bir hafta ev işinde yardım", "Her zamankinden çok sarılma", "Onun planladığı buluşma", "Benim için seçilmiş kitap"],
       fr: ["Qu'est-ce qui égayerait ta semaine ?", "Une semaine de coups de main", "Plus de câlins que d'habitude", "Un rendez-vous organisé", "Un livre ou une gâterie"],
       de: ["Was würde deine Woche versüßen?", "Eine Woche Hilfe im Haushalt", "Mehr Kuscheln als sonst", "Ein geplantes Date", "Ein Buch oder eine Leckerei"],
+      pl: ["Co zrobiłoby ci cały tydzień?", "Tydzień, w którym druga osoba bierze część obowiązków", "Więcej przytulania niż zwykle", "Randka zaplanowana przez drugą osobę", "Książka lub przysmak wybrane dla mnie"],
     },
   },
   {
@@ -132,6 +143,7 @@ export const ITEMS: Item[] = [
       tr: ["Sana nasıl teşekkür edilmesini seversin?", "Sıcacık, sıkı sarılma", "İçten bir teşekkür notu", "Güzel paketlenmiş hediye", "İyiliğe iyilikle karşılık"],
       fr: ["Comment aimes-tu le plus qu'on te remercie ?", "Une grosse étreinte", "Un mot de merci sincère", "Un petit cadeau emballé", "Rendre service en retour"],
       de: ["Wie bedankt man sich bei dir am liebsten?", "Eine große, warme Umarmung", "Ein herzlicher Dankeszettel", "Ein verpacktes Geschenk", "Ein Gefallen als Dank"],
+      pl: ["Jak najbardziej lubisz, gdy ci dziękują?", "Duży, ciepły uścisk", "Szczery list z podziękowaniem", "Mały, ładnie zapakowany prezent", "Przysługa w zamian"],
     },
   },
   {
@@ -143,6 +155,7 @@ export const ITEMS: Item[] = [
       tr: ["İyi geceler demenin en güzel yolu?", "Sarılıp uykuya dalmak", "Kapıyı benim için kilitlemek", "Karanlıkta biraz sohbet", "Bugün neyi sevdiğini söylemek"],
       fr: ["Quelle est la plus belle façon de dire bonne nuit ?", "S'endormir blottis", "Tout fermer à ma place", "Bavarder un peu dans le noir", "Entendre ses moments préférés"],
       de: ["Wie sagt man dir am schönsten gute Nacht?", "Eingekuschelt einschlafen", "Die Tür für mich abschließen", "Noch im Dunkeln quatschen", "Sagen, was heute schön war"],
+      pl: ["Jaki jest najlepszy sposób na powiedzenie dobranoc?", "Zasypianie w objęciach", "Zamknięcie wszystkiego na noc za mnie", "Rozmowa w ciemności przez chwilę", "Powiedzenie, co dziś najbardziej się podobało"],
     },
   },
   {
@@ -154,6 +167,7 @@ export const ITEMS: Item[] = [
       tr: ["Seni partnerine en çok ne yakınlaştırır?", "İçimi okuyan sözler", "Birbirimize sarılmak", "Bana tam uyan bir hediye", "Baş başa, bölünmeyen zaman"],
       fr: ["Qu'est-ce qui te rapproche le plus de l'autre ?", "Des mots qui me touchent", "Se serrer l'un contre l'autre", "Un cadeau qui me ressemble", "Du temps sans distraction"],
       de: ["Wobei fühlst du dich deinem Schatz am nächsten?", "Worte, die mich verstehen", "Einander festhalten", "Ein Geschenk, das mich kennt", "Ungeteilte gemeinsame Zeit"],
+      pl: ["Co sprawia, że czujesz największą bliskość z partnerem?", "Słowa, które pokazują, że mnie widać", "Mocne przytulanie", "Prezent, który do mnie pasuje", "Czas razem bez rozpraszaczy"],
     },
   },
   {
@@ -165,6 +179,7 @@ export const ITEMS: Item[] = [
       tr: ["Sakin bir pazar günü sana sevgi gibi gelen ne?", "Plansız, yavaş bir gün", "Saklanmış tatlı bir mesaj", "Temiz çarşaf, derli toplu ev", "Sevdiğim fırından poğaça"],
       fr: ["Un dimanche tranquille, qu'est-ce qui te fait te sentir aimé(e) ?", "Une journée lente sans plan", "Un mot doux caché", "Draps propres, maison rangée", "Ma viennoiserie préférée"],
       de: ["Was fühlt sich an einem ruhigen Sonntag nach Liebe an?", "Ein langsamer Tag ohne Plan", "Eine versteckte Nachricht", "Frische Bettwäsche, Ordnung", "Mein Lieblingsgebäck"],
+      pl: ["Co w spokojną niedzielę jest wyrazem miłości?", "Leniwy dzień bez planów", "Słodka wiadomość schowana gdzieś", "Czysta pościel i posprzątany dom", "Rogalik z mojej piekarni"],
     },
   },
   {
@@ -176,6 +191,7 @@ export const ITEMS: Item[] = [
       tr: ["Gerçekten zor bir günün ardından en çok ne iyi gelir?", "Her işin üzerimden alınması", "Moral veren küçük bir ikram", "Yanımda sessizce oturan biri", "Uzun, sessiz bir sarılma"],
       fr: ["Après une journée vraiment dure, qu'est-ce qui aide le plus ?", "Tout pris en charge", "Une douceur réconfortante", "Quelqu'un à mes côtés", "Un long câlin silencieux"],
       de: ["Was hilft nach einem richtig harten Tag am meisten?", "Alles wird mir abgenommen", "Ein kleines Trostgeschenk", "Jemand, der bei mir sitzt", "Eine lange, stille Umarmung"],
+      pl: ["Co pomogłoby najbardziej po naprawdę ciężkim dniu?", "Wszystko zdjęte z mojej głowy", "Mały pocieszający smakołyk", "Ktoś, kto po prostu przy mnie siedzi", "Długi, cichy uścisk"],
     },
   },
   {
@@ -187,6 +203,7 @@ export const ITEMS: Item[] = [
       tr: ["Stresliyken ne iyi gelir?", "\"Sana inanıyorum\"", "Sevdiğim atıştırmalığın gelmesi", "Yemeği ve gerisini üstlenmesi", "Omzumda bir el"],
       fr: ["Quand tu es stressé(e), qu'est-ce qui t'aide ?", "« Je crois en toi »", "Mon en-cas réconfort livré", "Gérer le dîner et le reste", "Une main sur l'épaule"],
       de: ["Was hilft dir, wenn du gestresst bist?", "„Ich glaube an dich“", "Mein Lieblingssnack, geliefert", "Abendessen übernehmen", "Hand auf der Schulter"],
+      pl: ["Co pomaga, gdy stres cię przytłacza?", "„Wierzę w ciebie”", "Moja przekąska pocieszycielka z dostawą", "Ogarnięty obiad i reszta", "Dłoń na moim ramieniu"],
     },
   },
   {
@@ -198,6 +215,7 @@ export const ITEMS: Item[] = [
       tr: ["Moralin bozuk. Seni ne toparlardı?", "Konuşmadan yanımda olması", "Bana yapılmış sıcak bir yemek", "Geçene kadar sarılmak", "Kendimi hatırlatan sözler"],
       fr: ["Tu as le moral bas. Qu'est-ce qui te remonterait ?", "Sa présence, sans parler", "Un repas chaud pour moi", "Un câlin, le temps qu'il faut", "Des mots qui me relèvent"],
       de: ["Du bist niedergeschlagen. Was würde dich aufbauen?", "Da sein, ohne zu reden", "Ein warmes Essen für mich", "Gehalten werden", "Worte, die mich aufrichten"],
+      pl: ["Nie masz humoru. Co by cię podniosło na duchu?", "Towarzystwo, bez gadania", "Ciepły posiłek zrobiony dla mnie", "Przytulanie, aż minie", "Słowa, które przypominają mi, kim jestem"],
     },
   },
   {
@@ -209,6 +227,7 @@ export const ITEMS: Item[] = [
       tr: ["İşte zor bir gün geçirdin. İstediğin şey...", "Neşelendiren küçük ikram", "Kanepede sarılmak", "\"Çok zor olmuş\" demesi", "Rahatlayacağım uzun bir akşam"],
       fr: ["Grosse journée au travail. Tu voudrais…", "Une gâterie pour me remonter", "Un câlin sur le canapé", "Entendre « ça a dû être dur »", "Une soirée pour décompresser"],
       de: ["Du hattest einen harten Arbeitstag. Was wünschst du dir?", "Eine kleine Aufmunterung", "Auf dem Sofa kuscheln", "„Das klingt echt hart“ hören", "Einen Abend zum Runterkommen"],
+      pl: ["Co by ci pomogło po ciężkim dniu w pracy?", "Mały smakołyk na poprawę humoru", "Przytulanie na kanapie", "Usłyszeć: „to brzmi naprawdę ciężko”", "Długi wieczór na odpoczynek"],
     },
   },
   {
@@ -220,6 +239,7 @@ export const ITEMS: Item[] = [
       tr: ["Bunaldığında ne iyi gelir?", "Listemi birlikte düzenlemek", "Sakin bir \"birlikte çözeriz\"", "Benim için boşaltılmış akşam", "Bir moral paketi"],
       fr: ["Qu'est-ce qui aide quand tout te submerge ?", "Qu'on trie ma liste de tâches", "Un « on va s'en sortir » apaisant", "Une soirée libérée pour moi", "Un colis de petits réconforts"],
       de: ["Was hilft dir, wenn dir alles zu viel wird?", "Die To-do-Liste sortieren", "Ein ruhiges „Wir schaffen das“", "Ein Abend nur für mich", "Ein Päckchen mit Trostdingen"],
+      pl: ["Co pomaga, gdy wszystko cię przytłacza?", "Ogarnięcie mojej listy zadań", "Spokojne „jakoś to rozwiążemy”", "Wolny wieczór specjalnie dla mnie", "Paczka z pocieszającymi drobiazgami"],
     },
   },
   {
@@ -231,6 +251,7 @@ export const ITEMS: Item[] = [
       tr: ["Hastayken sana en şefkatli gelen ne?", "Alnımda nazik bir el", "Evdeki işlerle ilgilenmesi", "Geçmiş olsun sürprizi", "Yakınımda kalması"],
       fr: ["Quand tu es malade, quelle attention est la plus tendre ?", "Une main douce sur mon front", "S'occuper de la maison", "Un petit remède apporté", "Qu'on reste près de moi"],
       de: ["Du bist krank. Was fühlt sich am fürsorglichsten an?", "Sanfte Hand auf der Stirn", "Den Haushalt übernehmen", "Ein Gute-Besserung-Geschenk", "Jemand bleibt bei mir"],
+      pl: ["Co najbardziej pokazuje troskę, gdy chorujesz?", "Delikatna dłoń na czole", "Ogarnianie spraw w domu", "Niespodzianka na zdrowie", "Bycie blisko mnie"],
     },
   },
   {
@@ -242,6 +263,7 @@ export const ITEMS: Item[] = [
       tr: ["Endişeden uyuyamıyorsun. İstediğin...", "Karanlıkta yatıştıran sözler", "Omzuma atılan bir kol", "Bana getirilen sıcak içecek", "Sıcacık çoraplar"],
       fr: ["Les soucis t'empêchent de dormir. Tu aimerais…", "Des mots doux dans le noir", "Un bras autour de moi", "Une boisson chaude apportée", "Des chaussettes bien chaudes"],
       de: ["Du kannst vor Sorgen nicht schlafen. Was wünschst du dir?", "Beruhigende Worte im Dunkeln", "Einen Arm um mich", "Ein warmes Getränk ans Bett", "Kuschelige warme Socken"],
+      pl: ["Nie możesz spać z niepokoju. Co by pomogło?", "Kojące słowa w ciemności", "Ramię wokół mnie", "Ciepły napój podany do łóżka", "Przytulne, ciepłe skarpetki"],
     },
   },
   {
@@ -253,6 +275,7 @@ export const ITEMS: Item[] = [
       tr: ["Bir tartışmadan sonra arayı en iyi ne düzeltir?", "Oturup konuşarak çözmek", "İçten bir \"özür dilerim\"", "Sözden önce bir sarılma", "Telafi için bir şey yapmak"],
       fr: ["Après une dispute, qu'est-ce qui répare le mieux ?", "S'asseoir pour en parler", "Un « pardon » sincère", "Un câlin avant tout mot", "Faire un geste pour réparer"],
       de: ["Was hilft nach einem Streit am meisten?", "Sich hinsetzen und reden", "Ein ehrliches „Tut mir leid“", "Erst umarmen, dann reden", "Etwas tun, um es gutzumachen"],
+      pl: ["Po kłótni co najlepiej wszystko naprawia?", "Spokojna rozmowa", "Szczere „przepraszam, kocham cię”", "Przytulenie, zanim padną słowa", "Zrobienie czegoś, żeby to naprawić"],
     },
   },
   {
@@ -264,6 +287,7 @@ export const ITEMS: Item[] = [
       tr: ["Bir şeyler ters gitti. Neye ihtiyacın var?", "Önemsediğini gösteren jest", "Sabırlı ilgisi", "Aramızın iyi olduğuna güvence", "Bir dakika sarılmak"],
       fr: ["Quelque chose a mal tourné. De quoi as-tu besoin ?", "Un petit geste de tendresse", "Son attention patiente", "Savoir qu'entre nous, ça va", "Une minute dans ses bras"],
       de: ["Etwas ist schiefgelaufen. Was brauchst du?", "Eine kleine liebe Geste", "Geduldige Aufmerksamkeit", "Zu wissen, dass wir okay sind", "Eine Minute gehalten werden"],
+      pl: ["Coś poszło nie tak. Czego potrzebujesz?", "Drobnego gestu troski", "Cierpliwego wysłuchania", "Zapewnienia, że jest okej", "Przytulenia na chwilę"],
     },
   },
   {
@@ -275,6 +299,7 @@ export const ITEMS: Item[] = [
       tr: ["Üzgün bir günde seni ne teselli ederdi?", "Ne ifade ettiğimi yazan not", "Günü birlikte geçirmek", "\"Buradayım\" diyen hediye", "İşlerimi üstlenmesi"],
       fr: ["Un jour de tristesse, qu'est-ce qui te consolerait ?", "Des mots qui me valorisent", "Passer la journée ensemble", "Un cadeau « je suis là »", "Me décharger de mes courses"],
       de: ["Was würde dich an einem traurigen Tag trösten?", "„Du bist mir wichtig“ als Zettel", "Den Tag zusammen verbringen", "Ein Geschenk: „Ich bin da“", "Meine Besorgungen übernehmen"],
+      pl: ["W smutny dzień co by cię pocieszyło?", "Liścik o tym, ile znaczę", "Wspólny dzień", "Prezent, który mówi „jestem przy tobie”", "Ogarnięcie moich spraw"],
     },
   },
   {
@@ -286,6 +311,7 @@ export const ITEMS: Item[] = [
       tr: ["Bir şey seni endişelendirince ne iyi gelir?", "Dikkatimi dağıtan sürpriz", "Hazırlanmama yardım etmek", "Elimi sıkıca tutması", "Gece geç saate kadar konuşmak"],
       fr: ["Qu'est-ce qui aide quand quelque chose t'inquiète ?", "Une surprise pour me distraire", "M'aider à me préparer", "Une main serrée qui rassure", "Parler tard dans la nuit"],
       de: ["Was hilft, wenn dich etwas beunruhigt?", "Eine Überraschung als Ablenkung", "Beim Vorbereiten helfen", "Beruhigender Händedruck", "Bis spät in die Nacht reden"],
+      pl: ["Co pomaga, gdy coś cię martwi?", "Niespodzianka na odwrócenie uwagi", "Pomoc w przygotowaniach", "Uspokajający uścisk dłoni", "Rozmowa do późna w nocy"],
     },
   },
   {
@@ -297,6 +323,7 @@ export const ITEMS: Item[] = [
       tr: ["Zor bir hafta bitmek üzere. En iyisi?", "Ev işi olmayan bir hafta sonu", "Omuz masajı", "Moral veren bir mesaj", "Atlattığım için küçük ödül"],
       fr: ["Une semaine difficile s'achève. Le mieux ?", "Un week-end sans corvées", "Un massage des épaules", "Un message d'encouragement", "Une récompense bien méritée"],
       de: ["Eine harte Woche ist fast vorbei. Was wäre jetzt am schönsten?", "Ein Wochenende ohne Pflichten", "Eine Schultermassage", "Eine aufmunternde Nachricht", "Eine Belohnung"],
+      pl: ["Ciężki tydzień prawie za nami. Co byłoby najlepsze?", "Weekend bez obowiązków", "Masaż ramion", "Wiadomość dodająca otuchy", "Nagroda za przetrwanie"],
     },
   },
   {
@@ -308,6 +335,7 @@ export const ITEMS: Item[] = [
       tr: ["Enerjin düşük. En çok istediğin...", "Battaniye altında sarılmak", "Cesaret veren sözler", "Hiçbir şey yapmadan yanımda olması", "İşlerimi onun halletmesi"],
       fr: ["Tu manques d'énergie. Tu adorerais…", "Un câlin sous la couverture", "Des mots d'encouragement", "Sa compagnie, sans rien faire", "Qu'on fasse mes courses"],
       de: ["Du hast kaum Energie. Was wäre jetzt schön?", "Kuscheln unter der Decke", "Aufmunternde Worte", "Nähe, ohne etwas zu tun", "Besorgungen abgenommen"],
+      pl: ["Brakuje ci energii. Co by ci pomogło?", "Przytulanie pod ciepłym kocem", "Słowa otuchy", "Towarzystwo bez żadnych planów", "Załatwienie moich spraw"],
     },
   },
   {
@@ -319,6 +347,7 @@ export const ITEMS: Item[] = [
       tr: ["Kendinden şüphe edince ne iyi gelir?", "Sıkı, güven veren sarılma", "Saklayacağım küçük bir hatıra", "Konuşmak için zaman", "Neye hayran olduğunu duymak"],
       fr: ["Qu'est-ce qui aide quand tu doutes de toi ?", "Une forte étreinte", "Un objet-souvenir rassurant", "Du temps pour en parler", "Entendre ce qu'on admire en moi"],
       de: ["Was hilft dir, wenn du an dir zweifelst?", "Feste Umarmung: „Ich bin da“", "Ein Andenken zur Erinnerung", "Zeit, darüber zu reden", "Hören, was man an mir mag"],
+      pl: ["Co pomaga, gdy w siebie wątpisz?", "Mocny, spokojny uścisk", "Pamiątka, która mi przypomni", "Czas na rozmowę", "Słowa uznania"],
     },
   },
   {
@@ -330,6 +359,7 @@ export const ITEMS: Item[] = [
       tr: ["Kanepede hastasın. En iyi bakım...", "Halimi soran tatlı mesajlar", "Her şeyi üstlenmesi", "Neşelendiren sürpriz", "Yanımda film izlemesi"],
       fr: ["Tu es malade sur le canapé. Le meilleur soin :", "Des petits messages doux", "Qu'on s'occupe de tout", "Une surprise réconfortante", "Un film regardé à mes côtés"],
       de: ["Du liegst krank auf dem Sofa. Die beste Fürsorge ist …", "Liebe Nachrichten", "Alles für mich übernehmen", "Eine kleine Überraschung", "Zusammen einen Film schauen"],
+      pl: ["Chorujesz na kanapie. Najlepsza opieka to...", "Miłe wiadomości z pytaniem, jak się czuję", "Przejęcie wszystkich obowiązków", "Niespodzianka na poprawę humoru", "Film oglądany obok mnie"],
     },
   },
   {
@@ -341,6 +371,7 @@ export const ITEMS: Item[] = [
       tr: ["Doğum günün. En güzel hediye...", "Özenle seçilmiş bir hediye", "İkimize planlanmış bir gün", "Kocaman sarılmayla uyanmak", "Her şeyin ayarlanmış olması"],
       fr: ["C'est ton anniversaire. Le plus beau cadeau :", "Un cadeau vraiment bien pensé", "Un jour rien que pour nous", "Un gros câlin au réveil", "Tout organisé pour moi"],
       de: ["Du hast Geburtstag. Das schönste Geschenk ist …", "Ein durchdachtes Geschenk", "Ein Tag nur für uns zwei", "Mit einer Umarmung aufwachen", "Alles ist schon organisiert"],
+      pl: ["Twoje urodziny. Najlepszy prezent to...", "Prezent wybrany z sercem", "Dzień zaplanowany tylko dla nas", "Budzenie się w wielkim uścisku", "Wszystko zorganizowane za mnie"],
     },
   },
   {
@@ -352,6 +383,7 @@ export const ITEMS: Item[] = [
       tr: ["Harika bir haber aldın. Partnerin nasıl tepki vermeli?", "Bütün akşamı planlaması", "Kutlamak için küçük hediye", "\"Seninle gurur duyuyorum!\"", "Sarılıp beni havada döndürmesi"],
       fr: ["Tu reçois une super nouvelle. Quelle réaction aimerais-tu ?", "Organiser toute la soirée", "Un petit cadeau pour fêter ça", "« Je suis si fier(ère) de toi ! »", "Un câlin et une pirouette"],
       de: ["Du bekommst tolle Neuigkeiten. Wie soll man reagieren?", "Den Abend komplett planen", "Ein Geschenk zur Feier", "„Ich bin so stolz auf dich!“", "Hochheben und herumwirbeln"],
+      pl: ["Dostajesz świetne wieści. Jak powinna wyglądać reakcja?", "Zaplanowanie całego wieczoru", "Mały prezent z tej okazji", "„Aż mnie rozpiera duma!”", "Radosny uścisk i obrót w ramionach"],
     },
   },
   {
@@ -363,6 +395,7 @@ export const ITEMS: Item[] = [
       tr: ["Bir başarıyı nasıl kutlamak istersin?", "Benim için içten bir kadeh", "İkimize özel bir akşam", "Hepsini onun planlaması", "Mutfakta sarılıp dans etmek"],
       fr: ["Comment veux-tu fêter une réussite ?", "Un toast sincère pour moi", "Une sortie spéciale à deux", "Tout planifier et réserver", "Un slow dans la cuisine"],
       de: ["Wie möchtest du einen Erfolg feiern?", "Ein herzlicher Toast auf mich", "Ein besonderer Abend zu zweit", "Alles planen und buchen", "Eng tanzen in der Küche"],
+      pl: ["Jak chcesz świętować sukces?", "Szczery toast na moją cześć", "Wyjątkowy wieczór we dwoje", "Wszystko zaplanowane i zarezerwowane", "Taniec w kuchni, przytuleni"],
     },
   },
   {
@@ -374,6 +407,7 @@ export const ITEMS: Item[] = [
       tr: ["Doğum günü sabahı en çok istediğin...", "Birlikte izinli bir gün", "Paketlenmiş bir sürpriz", "Uzun süren bir sarılma", "Sözlerle dolu bir kart"],
       fr: ["Le matin de ton anniversaire, tu adorerais…", "Un jour de congé à deux", "Une surprise emballée", "Un câlin qui dure", "Une carte avec de vrais mots"],
       de: ["Was wünschst du dir am Morgen deines Geburtstags?", "Einen gemeinsamen freien Tag", "Eine verpackte Überraschung", "Eine lange Umarmung", "Eine Karte mit ehrlichen Worten"],
+      pl: ["Poranek w urodziny. Co by cię ucieszyło?", "Wspólny dzień wolny", "Zapakowana niespodzianka", "Długi uścisk", "Kartka ze szczerymi słowami"],
     },
   },
   {
@@ -385,6 +419,7 @@ export const ITEMS: Item[] = [
       tr: ["Özel bir gün ya da yıl dönümü: ne öne çıkar?", "Anlamlı, kişisel bir şey", "Her şeyi onun hallettiği gün", "Mektup ya da içten konuşma", "İkimize günübirlik gezi"],
       fr: ["Un jour spécial ou un anniversaire de couple : qu'est-ce qui te touche le plus ?", "Un cadeau plein de sens", "Une journée où tout est géré", "Une lettre ou un discours", "Une escapade d'un jour à deux"],
       de: ["Was bleibt dir von einem Jahrestag am meisten in Erinnerung?", "Ein persönliches Geschenk", "Ein perfekt geplanter Tag", "Ein Brief oder eine Rede", "Ein Tagesausflug für zwei"],
+      pl: ["Wyjątkowy dzień lub rocznica: co robi największe wrażenie?", "Coś osobistego", "Zajęcie się wszystkim", "List lub serdeczne przemówienie", "Wycieczka we dwoje"],
     },
   },
   {
@@ -396,6 +431,7 @@ export const ITEMS: Item[] = [
       tr: ["Terfi ya da büyük bir dönüm noktası! İstediğin...", "Kocaman, mutlu sarılma", "Hafta sonu kutlama kaçamağı", "O günü hatırlatan bir hatıra", "Onun hazırladığı kutlama"],
       fr: ["Une promotion ou une grande étape ! Tu voudrais…", "Un gros câlin joyeux", "Un week-end pour fêter ça", "Un souvenir de ce moment", "Une fête organisée pour moi"],
       de: ["Eine Beförderung oder ein Meilenstein! Was wünschst du dir?", "Eine fröhliche Umarmung", "Ein Wochenende zum Feiern", "Ein Andenken zur Erinnerung", "Eine organisierte Feier"],
+      pl: ["Awans albo duży sukces! Co by ci się marzyło?", "Wielki, radosny uścisk", "Weekend poza domem na świętowanie", "Pamiątka tej chwili", "Uroczystość zorganizowana dla mnie"],
     },
   },
   {
@@ -407,6 +443,7 @@ export const ITEMS: Item[] = [
       tr: ["Bir kutlamayı ne sevgi dolu yapar?", "Akşam boyunca yakın olmak", "Benim için süsleme ya da yemek", "Düşünceli bir hediye", "Hak ettiğime dair sözler"],
       fr: ["Pendant une fête, qu'est-ce qui te fait te sentir aimé(e) ?", "Rester proches ce soir", "Décorer ou cuisiner pour moi", "Un cadeau réfléchi", "Entendre que je le mérite"],
       de: ["Was macht eine Feier liebevoll?", "Den ganzen Abend nah sein", "Dekorieren oder kochen", "Ein durchdachtes Geschenk", "Hören, warum ich es verdiene"],
+      pl: ["Co sprawia, że świętowanie jest pełne miłości?", "Bliskość przez cały wieczór", "Dekoracje lub gotowanie dla mnie", "Przemyślany prezent", "Słowa o tym, dlaczego na to zasługuję"],
     },
   },
   {
@@ -418,6 +455,7 @@ export const ITEMS: Item[] = [
       tr: ["Sürpriz parti! Seni en çok ne duygulandırır?", "Partnerimden bir konuşma", "Girer girmez sıkı sarılma", "Tüm hazırlığı onun yapması", "Bana ayrılmış bir gün"],
       fr: ["Une fête surprise ! Qu'est-ce qui te touche le plus ?", "Un discours d'amour", "Une forte étreinte en entrant", "Que tout soit préparé", "Un jour pensé pour moi"],
       de: ["Eine Überraschungsparty! Was berührt dich am meisten?", "Eine Rede von meinem Schatz", "Feste Umarmung beim Reinkommen", "Dass alles vorbereitet ist", "Ein Tag nur für mich"],
+      pl: ["Przyjęcie niespodzianka! Co wzruszy cię najbardziej?", "Przemowa mojej drugiej połówki", "Mocny uścisk na wejściu", "Że wszystko samodzielnie przygotowano", "Dzień zaplanowany wokół mnie"],
     },
   },
   {
@@ -429,6 +467,7 @@ export const ITEMS: Item[] = [
       tr: ["Büyük bir hedefe ulaştın. Ne isterdin?", "Birlikte kutlanan bir gün", "Gurur duyduğunu yazan mesaj", "Bir sarılma ve öpücük", "Küçük kupa ya da hatıra"],
       fr: ["Tu as atteint un grand objectif. Qu'aimerais-tu ?", "Un jour pour savourer à deux", "Un message plein de fierté", "Un câlin et un baiser", "Un petit trophée ou souvenir"],
       de: ["Du hast ein großes Ziel erreicht. Was wäre schön?", "Ein Tag zum Auskosten", "Eine Nachricht voller Stolz", "Umarmung und Kuss", "Ein Pokal oder Andenken"],
+      pl: ["Osiągasz wielki cel. Co by cię ucieszyło?", "Dzień na wspólne celebrowanie", "Wiadomość pełna dumy", "Uścisk i pocałunek", "Mały puchar lub pamiątka"],
     },
   },
   {
@@ -440,6 +479,7 @@ export const ITEMS: Item[] = [
       tr: ["En sevdiğin bayram geldi. En çok neye sevinirsin?", "Hikâyesi olan hediye", "Bize ait küçük gelenekler", "Tatlı notlu kart", "Misafirleri onun ağırlaması"],
       fr: ["Ta fête préférée arrive. Tu chérirais…", "Un cadeau qui a une histoire", "Nos petites traditions", "Une carte avec un mot doux", "Qu'on gère la réception"],
       de: ["Dein Lieblingsfest steht an. Worüber freust du dich am meisten?", "Ein Geschenk mit Geschichte", "Unsere kleinen Traditionen", "Eine Karte mit lieben Worten", "Jemand übernimmt das Gastgeben"],
+      pl: ["Nadchodzą twoje ulubione święta. Co jest dla ciebie najcenniejsze?", "Prezent z historią", "Nasze własne małe tradycje", "Kartka z miłym słowem", "Przejęcie roli gospodarza"],
     },
   },
   {
@@ -451,6 +491,7 @@ export const ITEMS: Item[] = [
       tr: ["Doğum gününde en çok ne sevgiyi gösterir?", "Bütün gününü bana ayırması", "Bana tam uyan hediye", "İş yok, sadece eğlence", "Sabah boyu sarılmalar"],
       fr: ["Pour un anniversaire, qu'est-ce qui montre le plus d'amour ?", "Toute sa journée pour moi", "Un cadeau qui me ressemble", "Zéro corvée, que du plaisir", "Des câlins toute la matinée"],
       de: ["Was zeigt an einem Geburtstag die meiste Liebe?", "Der ganze Tag für mich", "Ein Geschenk, das zu mir passt", "Keine Pflichten, nur Spaß", "Morgens lange kuscheln"],
+      pl: ["Co w urodziny pokazuje najwięcej miłości?", "Cały dzień poświęcony mnie", "Prezent dopasowany do mnie", "Zero obowiązków, same przyjemności", "Poranek pełen przytulania"],
     },
   },
   {
@@ -462,6 +503,7 @@ export const ITEMS: Item[] = [
       tr: ["Dışarıda özel bir akşam yemeği: onu ne kusursuz yapar?", "Masada küçük hediye", "Her ayrıntının ayarlanması", "Masanın üstünden el ele", "Tatlı kadeh, güzel sözler"],
       fr: ["Un dîner spécial au restaurant : qu'est-ce qui le rend parfait ?", "Un petit cadeau à table", "Chaque détail organisé", "Se tenir la main sur la table", "Un toast et des mots doux"],
       de: ["Ein besonderes Essen im Restaurant: Was macht es perfekt?", "Ein kleines Geschenk am Tisch", "Jedes Detail organisiert", "Händchenhalten am Tisch", "Ein Toast mit lieben Worten"],
+      pl: ["Wyjątkowa kolacja w restauracji: co czyni ją idealną?", "Mały prezent przy stoliku", "Każdy szczegół dopracowany", "Trzymanie się za ręce nad stołem", "Miły toast, ciepłe słowa"],
     },
   },
   {
@@ -473,6 +515,7 @@ export const ITEMS: Item[] = [
       tr: ["Senin için büyük bir zafer. Nasıl kutlansın?", "Yemek hazır, yapacak iş yok", "Gururla, uzun uzun sarılma", "Ne kadar çabaladığımı duymak", "Sadece ikimizin akşamı"],
       fr: ["Une grande victoire pour toi. Comment la marquer ?", "Dîner prêt, rien à faire", "Un long câlin plein de fierté", "Entendre que j'ai bossé dur", "Une soirée rien que nous"],
       de: ["Du hast einen großen Erfolg. Wie soll gefeiert werden?", "Ich muss keinen Finger rühren", "Eine lange, stolze Umarmung", "Hören, wie fleißig ich war", "Ein Abend nur für uns"],
+      pl: ["Wielki sukces. Jak go uczcić?", "Kolacja gotowa, nic do roboty", "Długi uścisk pełen dumy", "Słowa uznania za włożony wysiłek", "Wieczór tylko we dwoje"],
     },
   },
   {
@@ -484,6 +527,7 @@ export const ITEMS: Item[] = [
       tr: ["Seni eğlendirecek bir sürpriz şu olabilir...", "Bir anda dansa kaldırılmak", "Ondan bir sesli mesaj", "Planladığı gizli buluşma", "Küçük, paketli hediye"],
       fr: ["Une surprise sympa pour toi, ce serait…", "Être entraîné dans une danse", "Un vocal de sa part", "Un rendez-vous secret", "Un tout petit cadeau emballé"],
       de: ["Eine schöne Überraschung für dich wäre …", "Spontan zum Tanzen aufgefordert", "Eine Sprachnachricht", "Ein geheim geplantes Date", "Ein winziges Geschenk"],
+      pl: ["Miła niespodzianka to na przykład...", "Porwanie do tańca", "Wiadomość głosowa", "Tajna, zaplanowana randka", "Malutki zapakowany prezent"],
     },
   },
   {
@@ -495,6 +539,7 @@ export const ITEMS: Item[] = [
       tr: ["Yeni yılı birlikte karşılamanın en güzel yolu?", "Bütün geceyi onun planlaması", "Yeni yıl için küçük hediye", "Baş başa, sabaha kadar uyanık", "Yıl için dilekleri paylaşmak"],
       fr: ["La façon idéale de fêter le nouvel an à deux ?", "Organiser toute la nuit", "Un cadeau de nouvel an", "Veiller à deux, rien que nous", "Partager nos vœux"],
       de: ["Der perfekte Jahreswechsel zu zweit?", "Die ganze Nacht geplant", "Ein Geschenk fürs neue Jahr", "Gemeinsam wach bleiben", "Wünsche fürs neue Jahr teilen"],
+      pl: ["Idealny sposób na powitanie Nowego Roku razem?", "Cała noc zaplanowana za mnie", "Mały prezent na nowy rok", "Czuwanie do rana, tylko we dwoje", "Dzielenie się nadziejami na ten rok"],
     },
   },
   {
@@ -506,6 +551,7 @@ export const ITEMS: Item[] = [
       tr: ["Birbirinizi özlüyorsunuz. En çok ne iyi gelir?", "Uzun bir görüntülü konuşma", "Sonunda kavuşma sarılması", "Uzaktan bir işimi halletmesi", "Postayla küçük bir paket"],
       fr: ["Vous vous manquez. Qu'est-ce qui aide le plus ?", "Un long appel vidéo", "Le câlin des retrouvailles", "Régler un truc pour moi", "Un petit colis par la poste"],
       de: ["Ihr vermisst euch. Was hilft am meisten?", "Ein langer Videoanruf", "Die Umarmung beim Wiedersehen", "Etwas für mich regeln", "Ein kleines Päckchen per Post"],
+      pl: ["Tęsknicie za sobą. Co pomaga najbardziej?", "Długa rozmowa wideo", "Uścisk na powitanie, wreszcie", "Załatwienie za mnie jakiejś sprawy", "Mała paczka pocztą"],
     },
   },
   {
@@ -517,6 +563,7 @@ export const ITEMS: Item[] = [
       tr: ["Uzun bir gün ayrısınız. Ondan ne istersin?", "Sürpriz bir teslimat", "İyi geceler mesajı", "Buluşunca sarılmak", "Bizim için bir şey ayarlamak"],
       fr: ["Une longue journée loin l'un de l'autre. Qu'aimerais-tu ?", "Une livraison surprise", "Un message de bonne nuit", "Un câlin quand on se retrouve", "Réserver un truc pour nous"],
       de: ["Ein langer Tag getrennt. Was wünschst du dir?", "Eine Überraschungslieferung", "Eine Gute-Nacht-Nachricht", "Beim Treffen gehalten werden", "Etwas für uns buchen"],
+      pl: ["Długi dzień osobno. Czego ci wtedy trzeba?", "Niespodzianki z dostawą", "Wiadomości na dobranoc", "Przytulenia na spotkaniu", "Zarezerwowania czegoś dla nas"],
     },
   },
   {
@@ -528,6 +575,7 @@ export const ITEMS: Item[] = [
       tr: ["Özlüyorsun. Seni ne neşelendirir?", "Takıldığım işte yardım", "Acelesiz uzun bir konuşma", "Sabah sesli mesajı", "Sarılmaya kalan günleri saymak"],
       fr: ["L'autre te manque. Qu'est-ce qui te remonte le moral ?", "Un coup de main sur un souci", "Un appel, juste pour parler", "Un vocal le matin", "Compter les jours"],
       de: ["Du vermisst deinen Schatz. Was baut dich auf?", "Hilfe, wenn ich feststecke", "Ein Anruf ohne Ablenkung", "Morgens eine Sprachnachricht", "Tage bis zur Umarmung zählen"],
+      pl: ["Tęsknisz. Co cię podnosi na duchu?", "Pomoc z czymś, co mnie przerasta", "Rozmowa bez żadnych innych zajęć", "Wiadomość głosowa rano", "Odliczanie do uścisku"],
     },
   },
   {
@@ -539,6 +587,7 @@ export const ITEMS: Item[] = [
       tr: ["Partnerin uzakta. Ne almak isterdin?", "Uzun, sevgi dolu mesaj", "Her gece ayarlı bir konuşma", "Özenle hazırlanmış bir paket", "Döner dönmez sarılmak"],
       fr: ["L'autre est en voyage. Tu adorerais recevoir…", "Un long message d'amour", "Un appel prévu chaque soir", "Un colis avec une attention", "Un câlin dès le retour"],
       de: ["Dein Schatz ist verreist. Worüber würdest du dich freuen?", "Eine lange, liebe Nachricht", "Einen festen Abendanruf", "Ein liebevoll gepacktes Paket", "Eine Umarmung bei der Rückkehr"],
+      pl: ["Druga osoba wyjechała. Co chcesz dostać?", "Długą, czułą wiadomość", "Codzienną rozmowę o stałej porze", "Paczkę z czymś miłym", "Uścisk od razu po powrocie"],
     },
   },
   {
@@ -550,6 +599,7 @@ export const ITEMS: Item[] = [
       tr: ["Uzaktan yakın kalmayı nasıl seversin?", "Çevrimiçi birlikte film", "Sürpriz bir paket", "Üzerimden bir işi almak", "Her gün büyük küçük notlar"],
       fr: ["Comment aimes-tu rester proche à distance ?", "Un film ensemble en ligne", "Un colis surprise", "M'enlever une tâche", "Des petits mots chaque jour"],
       de: ["Wie bleibst du auf Distanz am liebsten nah?", "Online zusammen Film sehen", "Ein Überraschungspaket", "Mir eine Aufgabe abnehmen", "Täglich kleine Nachrichten"],
+      pl: ["Jak lubisz być blisko na odległość?", "Wspólny film online", "Niespodziewana paczka", "Przejęcie jednego z moich zadań", "Codzienne wiadomości, duże i małe"],
     },
   },
   {
@@ -561,6 +611,7 @@ export const ITEMS: Item[] = [
       tr: ["Partnerin iş için seyahatte. Ne işini kolaylaştırır?", "Yükü uzaktan paylaşmak", "Döner dönmez kocaman sarılma", "Yokken görüntülü buluşmalar", "Çantama saklanmış hediye"],
       fr: ["L'autre part en déplacement pro. Qu'est-ce qui t'aide ?", "Partager la charge à distance", "Gros câlin à l'atterrissage", "Des rendez-vous en visio", "Un petit cadeau dans mon sac"],
       de: ["Dein Schatz ist auf Dienstreise. Was macht es leichter?", "Aus der Ferne mit anpacken", "Umarmung nach der Landung", "Videodates während der Reise", "Ein Geschenk in meiner Tasche"],
+      pl: ["Druga osoba jeździ w delegacje. Co to ułatwia?", "Dzielenie obowiązków na odległość", "Wielki uścisk po wylądowaniu", "Randki wideo w trakcie wyjazdu", "Mały prezent ukryty w mojej torbie"],
     },
   },
   {
@@ -572,6 +623,7 @@ export const ITEMS: Item[] = [
       tr: ["Yalnız bir akşamda seni ne neşelendirir?", "Yakında sarılacağını bilmek", "Durup dururken sevimli mesaj", "\"Seni düşündüm\" paketi", "Uzaktan bana yemek söylemesi"],
       fr: ["Qu'est-ce qui te réchauffe un soir de solitude ?", "Savoir qu'un câlin approche", "Un message mignon surprise", "Un colis « je pense à toi »", "Me commander à dîner"],
       de: ["Was heitert dich an einem einsamen Abend auf?", "Zu wissen: Bald umarmen wir uns", "Eine süße Nachricht", "Ein „Ich denk an dich“-Paket", "Mir Essen bestellen"],
+      pl: ["Co podnosi cię na duchu w samotny wieczór?", "Wiedza, że uścisk już czeka", "Urocza wiadomość znikąd", "Paczka „myślę o tobie”", "Zamówiona dla mnie kolacja z daleka"],
     },
   },
   {
@@ -583,6 +635,7 @@ export const ITEMS: Item[] = [
       tr: ["\"Seni özledim\" demenin en güzel yolu?", "Gelince uzun sarılma", "Benim için güzel bir şey yapmak", "Sırf birlikte olmak için arama", "Sevgi dolu mesaj ya da mektup"],
       fr: ["Comment aimes-tu entendre « tu me manques » ?", "Un long câlin à l'arrivée", "Un geste gentil pour moi", "Un appel pour être ensemble", "Un mot ou une lettre d'amour"],
       de: ["Wie zeigt man dir am schönsten „Ich vermisse dich“?", "Lange Umarmung bei der Ankunft", "Etwas Liebes für mich tun", "Ein Anruf, nur um da zu sein", "Liebesbrief oder Nachricht"],
+      pl: ["Jak chcesz powiedzieć „tęsknię za tobą”?", "Długi uścisk na powitanie", "Zrobienie dla mnie czegoś miłego", "Rozmowa, żeby po prostu być razem", "Czuła wiadomość lub list"],
     },
   },
   {
@@ -594,6 +647,7 @@ export const ITEMS: Item[] = [
       tr: ["Uzakta geçen bir yıl dönümü. En çok isterdin...", "İçten bir mektup", "Yakında kocaman sarılma", "O gün gelen bir hediye", "Süslenip görüntülü buluşma"],
       fr: ["Un anniversaire de couple à distance. Tu adorerais…", "Une lettre sincère", "Un gros câlin bientôt prévu", "Un cadeau livré le jour J", "Un rendez-vous vidéo chic"],
       de: ["Ein Jahrestag auf Distanz. Was wäre am schönsten?", "Ein herzlicher Brief", "Bald eine dicke Umarmung", "Ein Geschenk am richtigen Tag", "Ein schickes Videodate"],
+      pl: ["Rocznica na odległość. Co by ci się spodobało?", "Szczery list", "Wielki uścisk zaplanowany na niedługo", "Prezent, który dotrze w ten dzień", "Randka wideo w eleganckich strojach"],
     },
   },
   {
@@ -605,6 +659,7 @@ export const ITEMS: Item[] = [
       tr: ["Kavuşmaya geri sayarken değer vereceğin...", "Birlikte geçecek günlere plan", "Her gün geri sayım notu", "Yol işlerini halletmesi", "Beklerken küçük sürpriz"],
       fr: ["En comptant les jours avant les retrouvailles, tu chérirais…", "Un plan pour être ensemble", "Un petit mot de décompte", "Les détails du voyage réglés", "Une attention pour patienter"],
       de: ["Der Countdown zum Wiedersehen läuft. Was hilft dir am meisten?", "Ein Plan für unsere Zeit", "Täglich ein Countdown-Zettel", "Alle Reisedetails geklärt", "Eine Kleinigkeit fürs Warten"],
+      pl: ["Odliczasz dni do spotkania. Co byłoby dla ciebie cenne?", "Plan na nasz wspólny czas", "Codzienna kartka z odliczaniem", "Szczegóły podróży ogarnięte za mnie", "Coś miłego na czas oczekiwania"],
     },
   },
   {
@@ -616,6 +671,7 @@ export const ITEMS: Item[] = [
       tr: ["Saat dilimleri farklı. Mesafeyi ne kapatır?", "Dinleneyim diye işleri halletmesi", "Kapımda bir sürpriz", "Benim için gece yarısı araması", "Biriktirilmiş kocaman sarılma"],
       fr: ["Un décalage horaire vous sépare. Qu'est-ce qui vous rapproche ?", "Régler un truc pour moi", "Une surprise devant ma porte", "Un appel à une heure bizarre", "Un gros câlin gardé de côté"],
       de: ["Zwischen euch liegen Zeitzonen. Was überbrückt die Distanz?", "Mir etwas abnehmen", "Überraschung vor der Tür", "Ein Anruf zu jeder Uhrzeit", "Eine aufgesparte Umarmung"],
+      pl: ["Dzieli was strefa czasowa. Co zasypuje dystans?", "Załatwianie spraw, żeby było mi lżej", "Niespodzianka pod drzwiami", "Telefon o dziwnej porze, dla mnie", "Wielki uścisk odłożony na spotkanie"],
     },
   },
   {
@@ -627,6 +683,7 @@ export const ITEMS: Item[] = [
       tr: ["Çok özlüyorsun. En çok ne iyi gelir?", "\"Sabırsızlanıyorum\" demesi", "Yanımda taşıyacağım hatıra", "Sonraki ziyareti planlamak", "Buluşunca ilk sarılma"],
       fr: ["L'autre te manque terriblement. Qu'est-ce qui te fait du bien ?", "Entendre « j'ai hâte »", "Un souvenir à garder sur moi", "Organiser ma prochaine visite", "Le tout premier câlin"],
       de: ["Die Sehnsucht ist groß. Was tut am besten?", "„Ich kann es kaum erwarten“", "Ein Andenken zum Mitnehmen", "Den nächsten Besuch planen", "Die erste Umarmung danach"],
+      pl: ["Bardzo tęsknisz. Co robi ci najlepiej?", "„Nie mogę się doczekać”", "Pamiątka do noszenia przy sobie", "Planowanie mojej następnej wizyty", "Pierwszy uścisk na spotkaniu"],
     },
   },
   {
@@ -638,6 +695,7 @@ export const ITEMS: Item[] = [
       tr: ["Özlemek senin için neye benzer?", "Her günün sonunda arama", "Benim için küçük iyilikler", "İstasyonda uzun sarılma", "Her gün günaydın mesajı"],
       fr: ["Pour toi, « tu me manques », ça se montre comment ?", "Un appel en fin de journée", "De petits services pour moi", "Un long câlin à la gare", "Un SMS de bonjour chaque jour"],
       de: ["Was tröstet dich am meisten, wenn ihr getrennt seid?", "Ein Anruf am Tagesende", "Kleine Gefallen für mich", "Lange Umarmung am Bahnhof", "Jeden Tag ein Guten-Morgen-Gruß"],
+      pl: ["Jak według ciebie wygląda tęsknota?", "Telefon na koniec każdego dnia", "Drobne przysługi dla mnie", "Długi uścisk na dworcu", "SMS na dzień dobry każdego dnia"],
     },
   },
   {
@@ -649,6 +707,7 @@ export const ITEMS: Item[] = [
       tr: ["Sakin bir gece yalnızsın. Ne iyi gelir?", "Açılacak küçük paket", "Buluşunca uzun sarılma", "Ondan tatlı bir mesaj", "Uyanık kalıp konuşmak"],
       fr: ["Une soirée calme, seul(e). Qu'est-ce qui t'aiderait ?", "Un petit colis à ouvrir", "Un long câlin au retour", "Un message doux de sa part", "Un appel pour veiller"],
       de: ["Ein ruhiger Abend allein. Was würde helfen?", "Ein kleines Paket zum Öffnen", "Lange Umarmung beim Treffen", "Eine liebe Nachricht", "Ein Anruf bis spät in die Nacht"],
+      pl: ["Spokojna noc w samotności. Co by pomogło?", "Mała paczka do otwarcia", "Długi uścisk przy następnym spotkaniu", "Miła wiadomość", "Rozmowa i czuwanie razem"],
     },
   },
   {
@@ -660,6 +719,7 @@ export const ITEMS: Item[] = [
       tr: ["Mesafeyi daha küçük hissettirmek için ne yapabilirler?", "Pratik işlerle ilgilenmek", "Her gün bir mesaj", "Haftalık ortak buluşma", "Postayla küçük hediye"],
       fr: ["Comment peut-on rendre la distance plus petite ?", "S'occuper du pratique", "Un message par jour", "Un rendez-vous hebdo à deux", "Un petit cadeau par la poste"],
       de: ["Wie kann dein Schatz die Distanz kleiner wirken lassen?", "Sich um Praktisches kümmern", "Jeden Tag eine Nachricht", "Ein festes wöchentliches Date", "Ein kleines Geschenk per Post"],
+      pl: ["Jak sprawić, żeby dystans był mniejszy?", "Ogarnianie praktycznych spraw", "Wiadomość każdego dnia", "Cotygodniowa wspólna randka", "Mały prezent pocztą"],
     },
   },
 ];

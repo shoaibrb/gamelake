@@ -113,6 +113,17 @@ const ordinalBoxes: Record<Locale, string[]> = {
     "das Feld unten",
     "das Feld unten rechts",
   ],
+  pl: [
+    "lewy górny kwadrat",
+    "górny środkowy kwadrat",
+    "prawy górny kwadrat",
+    "lewy środkowy kwadrat",
+    "środkowy kwadrat",
+    "prawy środkowy kwadrat",
+    "lewy dolny kwadrat",
+    "dolny środkowy kwadrat",
+    "prawy dolny kwadrat",
+  ],
 };
 
 export const bpStrings: Record<Locale, BpStrings> = {
@@ -441,6 +452,62 @@ export const bpStrings: Record<Locale, BpStrings> = {
       over: "Der Teich ist voll!",
       undone: "Okay, noch ein Versuch!",
       noFit: "Das Teil passt da nicht hin.",
+    },
+  },
+  pl: {
+    help: "Przeciągnij element na planszę. Wypełnij wiersz, kolumnę albo kwadrat 3×3, żeby go wyczyścić. Gra kończy się, gdy żaden element się nie mieści.",
+    best: "Rekord",
+    target: "Cel",
+    undo: "Cofnij",
+    undoLeft: "Cofnięcia",
+    piece: (n, cells) => `Element ${n}, bloki: ${cells}`,
+    board: "Plansza gry Klocki",
+    line: (l) =>
+      l.kind === "row"
+        ? `wiersz ${l.i + 1}`
+        : l.kind === "col"
+          ? `kolumna ${l.i + 1}`
+          : ordinalBoxes.pl[l.i],
+    and: "i",
+    combo: (n) => `Kombo ×${n}`,
+    streak: (n) => `Seria ×${n}`,
+    overTitle: "Brak miejsca",
+    overBody: "Żaden element się nie mieści. Jeszcze raz?",
+    wonTitle: "Cel rozbity!",
+    wonBody: (t) =>
+      `Masz ponad ${t.toLocaleString("pl")} punktów, zanim staw się zapełnił.`,
+    stuckTitle: "Zablokowane!",
+    stuckBody:
+      "Żaden element się nie mieści. Został ci jeden ruch do cofnięcia: cofnij ostatni ruch i spróbuj w innym miejscu.",
+    finish: "Zakończ grę",
+    lines: "Linie",
+    teach: {
+      clear: (lines, many) =>
+        `Zapełnia i czyści: ${lines}${many ? ", wszystko naraz, więc dostajesz bonus za kombo" : ""}.`,
+      almost: (line, gaps) =>
+        `Nic jeszcze nie znika, ale blisko: ${line}. Brakujące pola: ${gaps}.`,
+      snug: "Nic jeszcze nie znika, więc dosuń element ciasno do krawędzi i innych klocków, bez samotnych dziur.",
+      bigFirst: "Połóż duży element teraz, póki jest dla niego miejsce.",
+      middle: "Zostaw środek wolny dla dużych elementów.",
+    },
+    hop: {
+      start: "Przeciągnij element na liście lilii wodnych!",
+      daily: (t) =>
+        `Dziś wszyscy mają te same elementy. Dobijesz do ${t.toLocaleString("pl")}?`,
+      nice: ["Plusk!", "Ładne czyszczenie!", "Ładnie!"],
+      double: ["Podwójny plusk!", "Dwie naraz, wow!", "Kombo!"],
+      big: [
+        "MEGA PLUSK!",
+        "Wow, co za czyszczenie!",
+        "Takie kombo zwala z pancerza!",
+      ],
+      streak: (n) => `Seria ×${n}! Tak trzymaj!`,
+      target: "Cel osiągnięty! Graj dalej po rekord!",
+      tight: "Uważaj, staw się zapełnia!",
+      stuck: "Oj, nic się nie mieści…",
+      over: "Staw jest pełny!",
+      undone: "Dobra, jeszcze raz!",
+      noFit: "Ten element tu nie pasuje.",
     },
   },
 };

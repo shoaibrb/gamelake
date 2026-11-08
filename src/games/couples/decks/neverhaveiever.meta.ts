@@ -10,6 +10,7 @@ export const neverhaveiever: DeckMeta = {
     tr: "Ben Hiç Oyunu: Çiftler İçin",
     fr: "Je n'ai jamais pour couples",
     de: "Ich hab noch nie für Paare",
+    pl: "Nigdy przenigdy",
   },
   slug: {
     en: "never-have-i-ever-for-couples",
@@ -18,6 +19,7 @@ export const neverhaveiever: DeckMeta = {
     tr: "ben-hic-oyunu-ciftler-icin",
     fr: "je-n-ai-jamais-pour-couples",
     de: "ich-hab-noch-nie-fuer-paare",
+    pl: "nigdy-przenigdy",
   },
   blurb: {
     en: "Have you or haven't you? Answer in secret, guess your partner's answer and swap the stories behind it.",
@@ -26,6 +28,7 @@ export const neverhaveiever: DeckMeta = {
     tr: "Yaptın mı, yapmadın mı? Gizlice cevapla, partnerinin cevabını tahmin et ve ardındaki hikâyeleri paylaşın.",
     fr: "Fait ou jamais fait ? Répondez en secret, devinez l'autre et racontez-vous les histoires.",
     de: "Schon gemacht oder noch nie? Antworte heimlich, rate die Antwort deines Schatzes und erzählt euch die Geschichten.",
+    pl: "Zdarzyło się czy nie? Odpowiadaj w tajemnicy, zgaduj odpowiedzi drugiej połówki i opowiedzcie sobie historie, które za nimi stoją.",
   },
   quickstart: {
     en: ["Read the card and answer: I have, or Never.", "Then guess what your partner answered.", "Swap the stories behind the surprises."],
@@ -34,6 +37,7 @@ export const neverhaveiever: DeckMeta = {
     tr: ["Kartı oku ve cevapla: Yaptım ya da Hiç yapmadım.", "Sonra partnerinin cevabını tahmin et.", "Sürprizlerin ardındaki hikâyeleri paylaşın."],
     fr: ["Lisez la carte et répondez : Je l'ai fait, ou Jamais.", "Devinez ensuite la réponse de l'autre.", "Racontez-vous les histoires derrière les surprises."],
     de: ["Lies die Karte und antworte: „Hab ich schon“ oder „Noch nie“.", "Rate dann die Antwort deines Schatzes.", "Erzählt euch die Geschichten hinter den Überraschungen."],
+    pl: ["Przeczytaj kartę i odpowiedz: zdarzyło się albo nigdy.", "Potem zgadnij, co odpowiedziała druga osoba.", "Opowiedzcie sobie historie kryjące się za niespodziankami."],
   },
   intro: {
     en: "Each card starts with \"Never have I ever…\". Say whether you have or you haven't, then guess what your partner said. The fun is in the stories that come out.",
@@ -42,6 +46,7 @@ export const neverhaveiever: DeckMeta = {
     tr: "Her kart “Ben hiç” diye başlar. Yapıp yapmadığını söyle, sonra partnerinin cevabını tahmin et. Eğlence, ortaya çıkan hikâyelerde.",
     fr: "Chaque carte commence par « Je n'ai jamais ». Dites si ça vous est déjà arrivé ou non, puis devinez la réponse de l'autre. Le plaisir, ce sont les histoires qui en sortent.",
     de: "Jede Karte beginnt mit „Ich habe noch nie“. Sag, ob du es schon mal gemacht hast oder nicht, und rate dann die Antwort deines Schatzes. Der Spaß steckt in den Geschichten dahinter.",
+    pl: "Każda karta zaczyna się od „Nigdy przenigdy…”. Powiedz, czy ci się to zdarzyło, czy nie, a potem zgadnij, co odpowiedziała druga osoba. Cała zabawa jest w historiach, które przy tym wychodzą.",
   },
   hint: {
     en: "Have you ever done this?",
@@ -50,6 +55,7 @@ export const neverhaveiever: DeckMeta = {
     tr: "Sen hiç yaptın mı?",
     fr: "Est-ce que tu l'as déjà fait ?",
     de: "Hast du das schon mal gemacht?",
+    pl: "Zdarzyło ci się to kiedyś?",
   },
   opts: {
     en: ["I have", "Never"],
@@ -58,27 +64,28 @@ export const neverhaveiever: DeckMeta = {
     tr: ["Yaptım", "Hiç yapmadım"],
     fr: ["Je l'ai fait", "Jamais"],
     de: ["Hab ich schon", "Noch nie"],
+    pl: ["Zdarzyło się", "Nigdy"],
   },
   packs: [
     {
       id: "nh_silly",
-      name: { en: "Silly moments", es: "Momentos tontos", pt: "Momentos bobos", tr: "Komik anlar", fr: "Moments gênants", de: "Peinliche Momente" },
-      eg: { en: "Funny everyday slips", es: "Despistes divertidos", pt: "Micos do dia a dia", tr: "Günlük komik kazalar", fr: "Petites gaffes du quotidien", de: "Kleine Alltagspannen" },
+      name: { en: "Silly moments", es: "Momentos tontos", pt: "Momentos bobos", tr: "Komik anlar", fr: "Moments gênants", de: "Peinliche Momente", pl: "Wpadki i wygłupy" },
+      eg: { en: "Funny everyday slips", es: "Despistes divertidos", pt: "Micos do dia a dia", tr: "Günlük komik kazalar", fr: "Petites gaffes du quotidien", de: "Kleine Alltagspannen", pl: "Śmieszne codzienne wpadki" },
     },
     {
       id: "nh_love",
-      name: { en: "Love and dating", es: "Amor y citas", pt: "Amor e encontros", tr: "Aşk ve randevu", fr: "Amour et rencontres", de: "Liebe und Dating" },
-      eg: { en: "Crushes and romance", es: "Flechazos y romance", pt: "Paixões e romance", tr: "Platonik aşklar ve romantizm", fr: "Coups de cœur et romance", de: "Schwärmereien und Romantik" },
+      name: { en: "Love and dating", es: "Amor y citas", pt: "Amor e encontros", tr: "Aşk ve randevu", fr: "Amour et rencontres", de: "Liebe und Dating", pl: "Miłość i randki" },
+      eg: { en: "Crushes and romance", es: "Flechazos y romance", pt: "Paixões e romance", tr: "Platonik aşklar ve romantizm", fr: "Coups de cœur et romance", de: "Schwärmereien und Romantik", pl: "Zauroczenia i romantyzm" },
     },
     {
       id: "nh_travel",
-      name: { en: "Trips and food", es: "Viajes y comida", pt: "Viagens e comida", tr: "Seyahat ve yemek", fr: "Voyages et saveurs", de: "Reisen und Essen" },
-      eg: { en: "Adventures abroad", es: "Aventuras fuera de casa", pt: "Aventuras por aí", tr: "Yurt dışı maceraları", fr: "Aventures en route", de: "Abenteuer unterwegs" },
+      name: { en: "Trips and food", es: "Viajes y comida", pt: "Viagens e comida", tr: "Seyahat ve yemek", fr: "Voyages et saveurs", de: "Reisen und Essen", pl: "Podróże i jedzenie" },
+      eg: { en: "Adventures abroad", es: "Aventuras fuera de casa", pt: "Aventuras por aí", tr: "Yurt dışı maceraları", fr: "Aventures en route", de: "Abenteuer unterwegs", pl: "Przygody za granicą" },
     },
     {
       id: "nh_past",
-      name: { en: "Back in the day", es: "Cuando éramos jóvenes", pt: "Antigamente", tr: "Eski günler", fr: "Dans le temps", de: "Früher mal" },
-      eg: { en: "School, childhood, jobs", es: "Colegio, infancia, trabajos", pt: "Escola, infância, empregos", tr: "Okul, çocukluk, işler", fr: "École, enfance, jobs", de: "Schule, Kindheit, Jobs" },
+      name: { en: "Back in the day", es: "Cuando éramos jóvenes", pt: "Antigamente", tr: "Eski günler", fr: "Dans le temps", de: "Früher mal", pl: "Dawne czasy" },
+      eg: { en: "School, childhood, jobs", es: "Colegio, infancia, trabajos", pt: "Escola, infância, empregos", tr: "Okul, çocukluk, işler", fr: "École, enfance, jobs", de: "Schule, Kindheit, Jobs", pl: "Szkoła, dzieciństwo, praca" },
     },
   ],
   rounds: [10, 16],

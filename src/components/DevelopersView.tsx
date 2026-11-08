@@ -37,6 +37,7 @@ const PICK: Record<Locale, { placeholder: string; all: string; empty: string; co
   tr: { placeholder: "Yerleştirilecek oyunu bul", all: "Tümü", empty: "Oyun bulunamadı", count: { one: "1 oyun", many: "{n} oyun" }, more: { all: "{n} oyunun hepsini gör", less: "Daha az göster" } },
   fr: { placeholder: "Trouver un jeu à intégrer", all: "Tous", empty: "Aucun jeu trouvé", count: { one: "1 jeu", many: "{n} jeux" }, more: { all: "Voir les {n} jeux", less: "Voir moins" } },
   de: { placeholder: "Spiel zum Einbetten finden", all: "Alle", empty: "Keine Spiele gefunden", count: { one: "1 Spiel", many: "{n} Spiele" }, more: { all: "Alle {n} Spiele zeigen", less: "Weniger zeigen" } },
+  pl: { placeholder: "Znajdź grę do osadzenia", all: "Wszystkie", empty: "Nie znaleziono gier", count: { one: "1 gra", many: "Gry: {n}" }, more: { all: "Pokaż wszystkie gry ({n})", less: "Pokaż mniej" } },
 };
 
 /** "For developers": embed our games, and send us yours. */

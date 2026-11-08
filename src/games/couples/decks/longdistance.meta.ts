@@ -10,6 +10,7 @@ export const longdistance: DeckMeta = {
     tr: "Uzak Mesafe İlişki Soruları",
     fr: "Questions pour couple à distance",
     de: "Fernbeziehung: Fragen für Paare",
+    pl: "Związek na odległość: pytania",
   },
   slug: {
     en: "long-distance-relationship-questions",
@@ -18,6 +19,7 @@ export const longdistance: DeckMeta = {
     tr: "uzak-mesafe-iliski-sorulari",
     fr: "questions-couple-a-distance",
     de: "fernbeziehung-fragen",
+    pl: "zwiazek-na-odleglosc-pytania",
   },
   blurb: {
     en: "100 cards for couples who are apart: share your day, say what you feel, plan your future and play on the call.",
@@ -26,6 +28,7 @@ export const longdistance: DeckMeta = {
     tr: "Uzaktaki çiftler için 100 kart: gününüzü paylaşın, hislerinizi anlatın, geleceği planlayın ve oynayın.",
     fr: "100 cartes pour les couples séparés : partagez votre journée, vos émotions et vos projets, et jouez en appel.",
     de: "100 Karten für die Fernbeziehung: den Tag teilen, über Gefühle reden, die Zukunft planen und im Videocall spielen.",
+    pl: "100 kart dla par na odległość: podzielcie się dniem, powiedzcie, co czujecie, i zaplanujcie przyszłość.",
   },
   quickstart: {
     en: ["Open the same table on both phones and start a call.", "Read each card out loud, then both of you answer.", "Do the little call activities, then talk about what you learned."],
@@ -34,6 +37,7 @@ export const longdistance: DeckMeta = {
     tr: ["İki telefonda aynı masayı açın ve görüşmeyi başlatın.", "Her kartı yüksek sesle okuyun, ikiniz de cevap verin.", "Küçük görüşme etkinliklerini yapın, sonra öğrendiklerinizi konuşun."],
     fr: ["Ouvrez la même table sur vos deux téléphones et lancez un appel.", "Lisez chaque carte à voix haute, puis répondez tous les deux.", "Faites les mini-activités en appel, puis parlez de ce que vous avez appris."],
     de: ["Öffnet denselben Tisch auf beiden Handys und startet einen Call.", "Lest jede Karte laut vor und antwortet beide.", "Macht die kleinen Call-Aktionen und sprecht über das, was ihr erfahrt."],
+    pl: ["Wejdźcie na obu telefonach do tej samej gry i zadzwońcie do siebie.", "Czytajcie karty na głos, a potem oboje odpowiadajcie.", "Zróbcie małe zadania w trakcie rozmowy i pogadajcie o wynikach."],
   },
   intro: {
     en: "Play together online from different places: send your partner the link, start a video or voice call and read the cards aloud. Some are questions, some are tiny things to do on the call.",
@@ -42,6 +46,7 @@ export const longdistance: DeckMeta = {
     tr: "Farklı yerlerden birlikte çevrimiçi oynayın: partnerinize bağlantıyı gönderin, görüşmeyi başlatın ve kartları yüksek sesle okuyun. Bazıları soru, bazıları görüşmede yapılacak küçük etkinlikler.",
     fr: "Jouez ensemble en ligne depuis des endroits différents : envoyez le lien à votre partenaire, lancez un appel et lisez les cartes à voix haute. Certaines sont des questions, d'autres de petites activités à faire en appel.",
     de: "Spielt zusammen online, egal wo ihr gerade seid: Schick deinem Schatz den Link, startet einen Call und lest die Karten laut vor. Manche sind Fragen, manche kleine Aktionen für den Call.",
+    pl: "Graj razem online z różnych miejsc: wyślij drugiej osobie link, włącz rozmowę wideo lub głosową i czytajcie karty na głos. Część to pytania, część to drobne zadania do zrobienia w trakcie rozmowy.",
   },
   hint: {
     en: "Read it out loud on your call, then both answer.",
@@ -50,27 +55,28 @@ export const longdistance: DeckMeta = {
     tr: "Görüşmede yüksek sesle oku, sonra ikiniz de cevap verin.",
     fr: "Lisez-la à voix haute pendant l'appel, puis répondez tous les deux.",
     de: "Lies sie im Call laut vor, dann antwortet ihr beide.",
+    pl: "Przeczytaj na głos w rozmowie, a potem oboje odpowiedzcie.",
   },
   packs: [
     {
       id: "ld_daily",
-      name: { en: "Daily life", es: "Día a día", pt: "Dia a dia", tr: "Günlük hayat", fr: "Au quotidien", de: "Alltag" },
-      eg: { en: "Show me your view", es: "Enséñame tu vista", pt: "Me mostre a sua vista", tr: "Manzaranı göster", fr: "Montre-moi ta vue", de: "Zeig mir deine Aussicht" },
+      name: { en: "Daily life", es: "Día a día", pt: "Dia a dia", tr: "Günlük hayat", fr: "Au quotidien", de: "Alltag", pl: "Codzienność" },
+      eg: { en: "Show me your view", es: "Enséñame tu vista", pt: "Me mostre a sua vista", tr: "Manzaranı göster", fr: "Montre-moi ta vue", de: "Zeig mir deine Aussicht", pl: "Pokaż mi swój widok" },
     },
     {
       id: "ld_feelings",
-      name: { en: "Feelings", es: "Sentimientos", pt: "Sentimentos", tr: "Duygular", fr: "Ressentis", de: "Gefühle" },
-      eg: { en: "Missing, trust, calls", es: "Echar de menos, confianza", pt: "Saudade, confiança", tr: "Özlem, güven", fr: "Manque, confiance", de: "Vermissen, Vertrauen" },
+      name: { en: "Feelings", es: "Sentimientos", pt: "Sentimentos", tr: "Duygular", fr: "Ressentis", de: "Gefühle", pl: "Uczucia" },
+      eg: { en: "Missing, trust, calls", es: "Echar de menos, confianza", pt: "Saudade, confiança", tr: "Özlem, güven", fr: "Manque, confiance", de: "Vermissen, Vertrauen", pl: "Tęsknota, zaufanie, rozmowy" },
     },
     {
       id: "ld_future",
-      name: { en: "Our future", es: "Nuestro futuro", pt: "Nosso futuro", tr: "Geleceğimiz", fr: "Notre avenir", de: "Unsere Zukunft" },
-      eg: { en: "When we're together", es: "Cuando estemos juntos", pt: "Quando estivermos juntos", tr: "Birlikte olunca", fr: "Quand on sera ensemble", de: "Wenn wir zusammen sind" },
+      name: { en: "Our future", es: "Nuestro futuro", pt: "Nosso futuro", tr: "Geleceğimiz", fr: "Notre avenir", de: "Unsere Zukunft", pl: "Nasza przyszłość" },
+      eg: { en: "When we're together", es: "Cuando estemos juntos", pt: "Quando estivermos juntos", tr: "Birlikte olunca", fr: "Quand on sera ensemble", de: "Wenn wir zusammen sind", pl: "Kiedy już będziemy razem" },
     },
     {
       id: "ld_fun",
-      name: { en: "Video-call fun", es: "Diversión en la llamada", pt: "Diversão na chamada", tr: "Görüşmede eğlence", fr: "Jeux en appel", de: "Spaß im Call" },
-      eg: { en: "Games and challenges", es: "Juegos y retos", pt: "Jogos e desafios", tr: "Oyunlar ve küçük görevler", fr: "Jeux et défis", de: "Spiele und Challenges" },
+      name: { en: "Video-call fun", es: "Diversión en la llamada", pt: "Diversão na chamada", tr: "Görüşmede eğlence", fr: "Jeux en appel", de: "Spaß im Call", pl: "Zabawa na wideo" },
+      eg: { en: "Games and challenges", es: "Juegos y retos", pt: "Jogos e desafios", tr: "Oyunlar ve küçük görevler", fr: "Jeux et défis", de: "Spiele und Challenges", pl: "Gry i wyzwania" },
     },
   ],
   rounds: [10, 20],

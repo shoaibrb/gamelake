@@ -60,6 +60,15 @@ const T: Record<Locale, { title: string; body: string; label: string; join: stri
     gone: "Kein offener Tisch hat diesen Code. Frag nach einem neuen.",
     down: "Online-Spiele sind gerade nicht verfügbar.",
   },
+  pl: {
+    title: "Masz kod od znajomego?",
+    body: "Wpisz go, żeby dosiąść się do jego stołu.",
+    label: "Kod stołu",
+    join: "Dołącz",
+    bad: "To nie wygląda na kod stołu. Sprawdź go i spróbuj jeszcze raz.",
+    gone: "Żaden otwarty stół nie ma takiego kodu. Poproś znajomego o nowy.",
+    down: "Gra online jest teraz niedostępna.",
+  },
 };
 
 /**

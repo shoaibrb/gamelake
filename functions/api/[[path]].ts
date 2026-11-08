@@ -166,7 +166,7 @@ const PUSH_SCHEMA = `CREATE TABLE IF NOT EXISTS push_subs (
 
 const EVENT_KINDS = new Set(["view", "start", "finish"]);
 const PAGES = new Set(["home", "me", "cat-board", "cat-cards", "cat-puzzle", "cat-word", "cat-arcade", "battleship", "solitaire", "spider", "freecell", "mahjong", "2048", "minesweeper", "sudoku", "wordsearch", "crossword", "snake", "tictactoe", "connect4", "chess", "bubbleshooter", "blockpuzzle", "checkers", "jigsaw", "wordguess", "reversi", "ludo", "watersort", "nonograms", "dominoes", "spacerocks", "minigolf", "brickbreaker", "pinball", "whackamole", "airhockey", "dinorun", "pingpong", "mancala", "scramble", "groups", "hearts", "spades", "pyramid", "belote", "chinesecheckers", "batak", "farkle", "okey", "wordladder", "rivercrossing", "golf", "tripeaks", "backgammon", "hangman", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "thisorthat", "datenight", "deepquestions", "fallinlove", "firstdate", "flirty", "hottakes", "knowme", "longdistance", "memories", "mostlikely", "neverhaveiever", "redgreen", "truthordare", "wouldyourather", "lovelanguage"]);
-const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de"]);
+const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl"]);
 
 /** Columns added after launch; each is applied once and ignored if present. */
 const MIGRATIONS = [`ALTER TABLE push_subs ADD COLUMN fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN wall INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN country TEXT`, ...ANALYTICS_MIGRATIONS];

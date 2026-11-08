@@ -203,4 +203,34 @@ export const mjStrings: Record<Locale, MjStrings> = {
       noShuffle: "Hmm, auch Mischen hilft nicht. Versuch Zurück.",
     },
   },
+  pl: {
+    teach: {
+      only: "To jedyne pasujące wolne kafelki, bierz je!",
+      bury: "Trzy z nich są wolne, ale czwarty chowa się pod jednym z nich. Zabierz teraz ten wierzchni, bo jego bliźniak utknie pod nim na dobre!",
+      careful:
+        "Uważaj! Niektóre pary tutaj zablokowałyby później planszę. Ta zostawia ją do wygrania.",
+      four: "Wszystkie cztery pasują: weź parę, która uwalnia więcej kafelków.",
+      three:
+        "Trzy z nich pasują: weź dwa, które uwalniają najwięcej. Trzeci poczeka na ostatniego bliźniaka.",
+      frees: (n) =>
+        `Najpierw bierz kafelki leżące na innych lub na końcach długich rzędów. Nowe wolne kafelki po tej parze: ${n}!`,
+      plain:
+        "Żadna para nie uwalnia od razu kafelka, więc weź tę, która blokuje najwięcej kafelków.",
+      shuffle: "Brak par: dotknij Wymieszaj, żeby przemieszać kafelki.",
+      lost: "Ups, z tego układu nie da się już oczyścić planszy. Dotknij Wymieszaj, żeby ułożyć ją na nowo, albo Cofnij.",
+    },
+    help: "Dotknij dwóch pasujących kafelków, żeby je usunąć. Kafelek możesz wybrać, gdy nic na nim nie leży, a jego lewa lub prawa strona jest wolna. Każdy kwiat pasuje do dowolnego kwiatu, a każda pora roku do dowolnej pory roku.",
+    pairs: "Pary",
+    shuffle: "Wymieszaj",
+    undo: "Cofnij",
+    solved: "Plansza czysta!",
+    solvedBody: "Wszystkie kafelki dopasowane. Kolejna plansza?",
+    hop: {
+      start: "Każdą tutejszą planszę da się rozwiązać. Szukaj par!",
+      nice: ["Ładna para!", "Plusk, znika!", "Kombo!"],
+      stuck: "Nie ma już par do wzięcia. Wymieszaj planszę!",
+      blocked: "Ten kafelek jest zablokowany. Wolny ma otwartą stronę.",
+      noShuffle: "Hm, nawet mieszanie nie pomoże. Spróbuj Cofnij.",
+    },
+  },
 };

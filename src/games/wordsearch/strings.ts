@@ -165,6 +165,29 @@ const own: Record<Locale, Own> = {
       lost: ["Probieren wir ein anderes.", "Nochmal?"],
     },
   },
+  pl: {
+    won: "Wszystkie słowa znalezione!",
+    help: "Przeciągnij po słowie, żeby je zakreślić, albo stuknij jego pierwszą i ostatnią literę. Na poziomie Trudny słowa mogą biec w każdą stronę.",
+    dailyDone: "Dzisiejsza wykreślanka gotowa. Nowa o północy.",
+    next: "Kolejna łamigłówka",
+    words: "Słowa",
+    found: (n, of) => `Znaleziono ${n} z ${of}`,
+    theme: "Temat",
+    hintSay: "Patrz, gdzie wskazuję. Właśnie tam zaczyna się słowo!",
+    shareText: (n, th, time, score, streak) => `GameLake Wykreślanka dnia #${n}: ${th}\n⏱ ${time} · ⭐ ${score} pkt · 🔥 seria: ${streak}\ngamelake.com/games/word-search/`,
+    race: {
+      intro: "Ta sama plansza i te same słowa dla was obojga. Kto pierwszy znajdzie wszystkie, wygrywa!",
+      help: "Przeciągnij po słowie albo stuknij jego pierwszą i ostatnią literę. Znalezione słowa sprawdza gra, a wygrywa ten, kto pierwszy znajdzie wszystkie.",
+    },
+    hop: {
+      idle: ["Słowa chowają się w trzcinach. Znajdź je!", "Patrzę, patrzę… i coś widzę!"],
+      think: ["Zacznij od długich słów.", "Wypatruj nietypowej litery, np. Z albo K."],
+      nervous: ["Hmm, nie to.", "Prawie!"],
+      happy: ["Mam jedno!", "Bystre oko!", "Kolejne złapane!"],
+      win: ["Wszystkie słowa znalezione! Mistrz stawu!", "Orle oko! No dobra, żółwie."],
+      lost: ["Spróbujmy innej.", "Jeszcze raz?"],
+    },
+  },
 };
 
 export const wsStrings: Record<Locale, WsStrings> = Object.fromEntries(
@@ -237,6 +260,17 @@ export const wsTeach: Record<Locale, (l: Lesson) => string> = {
       case "rare": return `Such ${l.word}. Such nicht den ersten Buchstaben, sondern ${l.letter}, den seltensten: Er kommt ${n} vor. Schau rund um ${each} ${l.letter} in alle 8 Richtungen. Der Kreis zeigt, wo ${l.word} anfängt, mit ${l.first}.`;
       case "double": return `Such ${l.word}. Achte auf das doppelte ${l.letter}${l.letter}: Zwei gleiche Buchstaben nebeneinander fallen sofort auf. Dann schau in alle 8 Richtungen. Der Kreis zeigt den ersten Buchstaben, ${l.first}.`;
       case "dir": return `Immer noch versteckt? ${l.word} läuft vom eingekreisten ${l.first} aus ${fam}. Schau nur in diese Richtung und folge ihm Buchstabe für Buchstabe!`;
+    }
+  },
+  pl: (l) => {
+    const n = l.count === 1 ? "tylko raz" : `tylko ${l.count} razy`;
+    const fam = { across: "poziomo", down: "pionowo (w górę lub w dół)", diagonal: "po przekątnej" }[l.family];
+    const each = l.count === 1 ? "tę literę" : "każdą taką literę";
+    switch (l.kind) {
+      case "first": return `Szukaj słowa ${l.word}. Zaczyna się od ${l.first}, a litera ${l.first} pojawia się w planszy ${n}. Znajdź ${each}, a potem sprawdź od niej wszystkie 8 kierunków. Kółko pokazuje, gdzie słowo się zaczyna!`;
+      case "rare": return `Szukaj słowa ${l.word}. Nie wypatruj pierwszej litery, tylko ${l.letter}, najrzadszej w tym słowie, która pojawia się ${n}. Znajdź ${each} i sprawdź od niej wszystkie 8 kierunków. Kółko pokazuje, gdzie ${l.word} się zaczyna, czyli literę ${l.first}.`;
+      case "double": return `Szukaj słowa ${l.word}. Wypatruj podwójnego ${l.letter}${l.letter}: dwie takie same litery obok siebie rzucają się w oczy na planszy. Potem sprawdź wszystkie 8 kierunków. Kółko oznacza pierwszą literę, ${l.first}.`;
+      case "dir": return `Wciąż się chowa? ${l.word} biegnie ${fam} od zakreślonej litery ${l.first}. Patrz tylko w tę stronę i idź literka po literce!`;
     }
   },
 };

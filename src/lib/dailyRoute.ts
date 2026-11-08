@@ -8,6 +8,7 @@ export const dailySegment: Record<Locale, string> = {
   tr: "gunluk",
   fr: "du-jour",
   de: "taeglich",
+  pl: "lamiglowka-dnia",
 };
 
 export const dailyHubPath = (l: Locale) => localePath(l, `${dailySegment[l]}/`);

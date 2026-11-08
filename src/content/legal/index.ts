@@ -3,12 +3,13 @@ import de from "./de";
 import en from "./en";
 import es from "./es";
 import fr from "./fr";
+import pl from "./pl";
 import pt from "./pt";
 import tr from "./tr";
 import type { LegalSet } from "./types";
 
 /** Legal pages per language; a language without its own file falls back to English. */
-const sets: Partial<Record<Locale, LegalSet>> = { en, es, pt, tr, fr, de };
+const sets: Partial<Record<Locale, LegalSet>> = { en, es, pt, tr, fr, de, pl };
 
 export function legalSet(locale: Locale): LegalSet {
   return sets[locale] ?? en;
