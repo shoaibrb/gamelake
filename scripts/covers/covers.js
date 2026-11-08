@@ -4073,18 +4073,39 @@ function brickbreakerSunA() {
   rows.forEach((row, r) => row.forEach((k, c) => { if (k) o += bbsBrick(x0 + c * (W + gap) + (r % 2 ? -W / 2 : 0), y0 + r * (H + gap + 4), W, H, BBS[k]); }));
   // the broken brick: shards flying out of the gap
   const bx = x0 + 2 * (W + gap) - W / 2 + W / 2, by = y0 + (H + gap + 4) + H / 2;
-  o += glowAt(bx, by, 70, "#FFF2B0", 0.75, 16);
-  const rnd = rng(7);
-  for (let i = 0; i < 11; i++) {
-    const a = (i / 11) * Math.PI * 2 + rnd() * 0.4, d = 44 + rnd() * 46, s = 8 + rnd() * 12;
-    const x = bx + Math.cos(a) * d, y = by + Math.sin(a) * d * 0.8;
-    o += `<path transform="translate(${f(x)} ${f(y)}) rotate(${f(rnd() * 360)})" d="M0 0 L${f(s)} ${f(s * 0.3)} L${f(s * 0.4)} ${f(s * 0.9)}Z" fill="${i % 3 ? "#9BE22A" : "#D8FF8A"}" opacity=".95"/>`;
+  // hairline cracks on the bricks either side of the hit
+  const crack = (x, y, s, m) => `<path d="M${f(x)} ${f(y)} l${f(9 * m * s)} ${f(-6 * s)} l${f(6 * m * s)} ${f(7 * s)} l${f(10 * m * s)} ${f(-9 * s)} M${f(x + 15 * m * s)} ${f(y + 1 * s)} l${f(4 * m * s)} ${f(10 * s)}" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".8"/>`;
+  o += crack(bx - 62, by - 4, 1.1, -1) + crack(bx + 62, by + 2, 1.1, 1);
+  // the flash and two shockwave rings
+  o += glowAt(bx, by, 96, "#FFB0D6", 0.55, 22) + glowAt(bx, by, 54, "#FFF6D6", 0.95, 12);
+  o += `<ellipse cx="${f(bx)}" cy="${f(by)}" rx="78" ry="58" fill="none" stroke="#FFE38A" stroke-width="3" opacity=".55"/>`;
+  o += `<ellipse cx="${f(bx)}" cy="${f(by)}" rx="104" ry="78" fill="none" stroke="#FF8AD8" stroke-width="2" stroke-dasharray="14 10" opacity=".45"/>`;
+  // impact lines bursting out around the ball
+  for (let a = 0; a < 360; a += 24) {
+    const t = (a * Math.PI) / 180, long = (a / 24) % 2 === 0;
+    o += `<path d="M${f(bx + Math.cos(t) * 30)} ${f(by + Math.sin(t) * 28)} L${f(bx + Math.cos(t) * (long ? 66 : 50))} ${f(by + Math.sin(t) * (long ? 60 : 44))}" stroke="${long ? "#FFFFFF" : "#FFE38A"}" stroke-width="${long ? 5 : 3.5}" stroke-linecap="round" opacity=".92"/>`;
   }
-  for (let a = 0; a < 360; a += 30) { const t = (a * Math.PI) / 180; o += `<path d="M${f(bx + Math.cos(t) * 30)} ${f(by + Math.sin(t) * 26)} L${f(bx + Math.cos(t) * 48)} ${f(by + Math.sin(t) * 42)}" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".85"/>`; }
+  // chunks of the broken green brick flying out, each with a little motion streak
+  const rnd = rng(11), [gdefs, gfill] = lg("#E8FFB0", "#7BC21E");
+  o += gdefs;
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 9) * Math.PI * 2 + 0.3 + rnd() * 0.35, d = 74 + rnd() * 50, s = 12 + rnd() * 12;
+    const x = bx + Math.cos(a) * d, y = by + Math.sin(a) * d * 0.82;
+    o += `<path d="M${f(x - Math.cos(a) * 26)} ${f(y - Math.sin(a) * 22)} L${f(x)} ${f(y)}" stroke="#D8FF8A" stroke-width="3" stroke-linecap="round" opacity=".45"/>`;
+    o += `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rnd() * 360)})"><path d="M${f(-s / 2)} ${f(-s * 0.35)} L${f(s / 2)} ${f(-s * 0.45)} L${f(s * 0.4)} ${f(s * 0.4)} L${f(-s * 0.3)} ${f(s * 0.3)}Z" fill="#3A6A06"/><path d="M${f(-s / 2)} ${f(-s * 0.45)} L${f(s / 2)} ${f(-s * 0.55)} L${f(s * 0.4)} ${f(s * 0.25)} L${f(-s * 0.3)} ${f(s * 0.18)}Z" fill="${gfill}"/><path d="M${f(-s * 0.35)} ${f(-s * 0.4)} L${f(s * 0.2)} ${f(-s * 0.46)}" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/></g>`;
+  }
+  // hot sparks
+  for (let i = 0; i < 16; i++) {
+    const a = rnd() * Math.PI * 2, d = 40 + rnd() * 90;
+    o += `<circle cx="${f(bx + Math.cos(a) * d)}" cy="${f(by + Math.sin(a) * d * 0.8)}" r="${f(1.5 + rnd() * 2.2)}" fill="${i % 2 ? "#FFE38A" : "#FFFFFF"}" opacity="${f(0.7 + rnd() * 0.3)}"/>`;
+  }
+  // the ball, right in the middle of the impact, coming up from the lower left
+  o += bbsBall(bx, by, 21, 130, -230);
   o += `</g>`;
-  // the ball coming up from the lower left through the gap
-  o += bbsBall(196, 118, 17, 150, -220);
-  o += sparkle(320, 210, 12, "#FFFFFF") + sparkle(70, 250, 8, "#FFE38A", 0.9) + sparkle(250, 60, 7, "#FFFFFF", 0.85);
+  // a power-up capsule dropping out of the smash
+  o += `<g transform="rotate(-14 300 248)">` + glowAt(300, 248, 34, "#9B6BFF", 0.55, 10) + `<rect x="272" y="236" width="56" height="26" rx="13" fill="#5A2DB0"/><rect x="272" y="232" width="56" height="26" rx="13" fill="#9B6BFF"/><rect x="278" y="236" width="44" height="7" rx="3.5" fill="#D4B3FF"/><circle cx="291" cy="248" r="4.5" fill="#fff"/><circle cx="300" cy="248" r="4.5" fill="#fff"/><circle cx="309" cy="248" r="4.5" fill="#fff"/></g>`;
+  o += `<path d="M298 214 v-14 M286 218 l-6 -11 M310 218 l6 -11" stroke="#D4B3FF" stroke-width="3" stroke-linecap="round" opacity=".6"/>`;
+  o += sparkle(346, 186, 13, "#FFFFFF") + sparkle(58, 252, 9, "#FFE38A", 0.95) + sparkle(262, 30, 8, "#FFFFFF", 0.9) + sparkle(120, 196, 6, "#FFB0D6", 0.9);
   return o;
 }
 /** B: the paddle up close on the grid, ball just leaving it, bricks across the top. */
