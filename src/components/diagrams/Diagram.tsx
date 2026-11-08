@@ -1339,14 +1339,45 @@ function Checkers({
 
 /* ---------------- Bubble Shooter ---------------- */
 
+// the game's Soft Midnight colours (light, mid, dark), each with its symbol
 const BUBBLE = [
-  { fill: "#FF7AA8", dark: "#C2275F" },
-  { fill: "#FFC93C", dark: "#C98A00" },
-  { fill: "#86D94A", dark: "#3E8A17" },
-  { fill: "#3D8BFF", dark: "#1546A8" },
-  { fill: "#A673FF", dark: "#5A2DB0" },
-  { fill: "#FF6B2C", dark: "#B23A06" },
+  { l: "#FFC2DC", fill: "#F2709F", dark: "#7A2650", sym: "heart" },
+  { l: "#FFEAB0", fill: "#F2BE52", dark: "#7A5418", sym: "star" },
+  { l: "#E9FFB0", fill: "#A9D85A", dark: "#46621E", sym: "leaf" },
+  { l: "#C4F1FF", fill: "#5EC8E8", dark: "#1E5870", sym: "drop" },
+  { l: "#E4D2FF", fill: "#A98BF0", dark: "#4A3482", sym: "moon" },
+  { l: "#FFD4BC", fill: "#F29468", dark: "#7A3A1E", sym: "flower" },
 ];
+
+function bubbleSymbol(sym: string, x: number, y: number, s: number): string {
+  const f = (n: number) => n.toFixed(1);
+  if (sym === "heart")
+    return `M${f(x)} ${f(y + s * 0.42)} C${f(x - s * 0.9)} ${f(y - s * 0.15)} ${f(x - s * 0.45)} ${f(y - s * 0.75)} ${f(x)} ${f(y - s * 0.28)} C${f(x + s * 0.45)} ${f(y - s * 0.75)} ${f(x + s * 0.9)} ${f(y - s * 0.15)} ${f(x)} ${f(y + s * 0.42)}Z`;
+  if (sym === "leaf")
+    return `M${f(x - s * 0.5)} ${f(y + s * 0.4)} C${f(x - s * 0.5)} ${f(y - s * 0.3)} ${f(x + s * 0.1)} ${f(y - s * 0.6)} ${f(x + s * 0.55)} ${f(y - s * 0.5)} C${f(x + s * 0.5)} ${f(y + s * 0.1)} ${f(x)} ${f(y + s * 0.5)} ${f(x - s * 0.5)} ${f(y + s * 0.4)}Z`;
+  if (sym === "drop")
+    return `M${f(x)} ${f(y - s * 0.6)} C${f(x + s * 0.5)} ${f(y - s * 0.05)} ${f(x + s * 0.45)} ${f(y + s * 0.5)} ${f(x)} ${f(y + s * 0.5)} C${f(x - s * 0.45)} ${f(y + s * 0.5)} ${f(x - s * 0.5)} ${f(y - s * 0.05)} ${f(x)} ${f(y - s * 0.6)}Z`;
+  if (sym === "moon")
+    return `M${f(x + s * 0.15)} ${f(y - s * 0.55)} A${f(s * 0.55)} ${f(s * 0.55)} 0 1 0 ${f(x + s * 0.5)} ${f(y + s * 0.3)} A${f(s * 0.42)} ${f(s * 0.42)} 0 1 1 ${f(x + s * 0.15)} ${f(y - s * 0.55)}Z`;
+  if (sym === "star") {
+    let d = "";
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + (i * Math.PI) / 5;
+      const r = i % 2 ? s * 0.24 : s * 0.56;
+      d += `${i ? "L" : "M"}${f(x + Math.cos(a) * r)} ${f(y + Math.sin(a) * r)}`;
+    }
+    return d + "Z";
+  }
+  let d = "";
+  for (let i = 0; i < 5; i++) {
+    const a = (i * Math.PI * 2) / 5 - Math.PI / 2;
+    const cx = x + Math.cos(a) * s * 0.3;
+    const cy = y + Math.sin(a) * s * 0.3;
+    const r = s * 0.22;
+    d += `M${f(cx - r)} ${f(cy)} a${f(r)} ${f(r)} 0 1 0 ${f(2 * r)} 0 a${f(r)} ${f(r)} 0 1 0 ${f(-2 * r)} 0`;
+  }
+  return d;
+}
 
 function BubbleBall({
   x,
@@ -1362,21 +1393,18 @@ function BubbleBall({
   const col = BUBBLE["abcdef".indexOf(ch)] ?? BUBBLE[0];
   return (
     <g>
-      <circle
-        cx={x}
-        cy={y}
-        r={r * 0.93}
-        fill={col.fill}
-        stroke={col.dark}
-        strokeWidth={r * 0.12}
-      />
-      <ellipse
-        cx={x - r * 0.3}
-        cy={y - r * 0.35}
-        rx={r * 0.3}
-        ry={r * 0.18}
-        fill="#ffffff"
-        opacity={0.55}
+      <circle cx={x} cy={y} r={r * 0.95} fill={col.dark} />
+      <circle cx={x} cy={y - r * 0.04} r={r * 0.93} fill={col.fill} />
+      <circle cx={x - r * 0.18} cy={y - r * 0.22} r={r * 0.6} fill={col.l} opacity={0.45} />
+      <circle cx={x} cy={y} r={r * 0.86} fill="none" stroke={col.l} strokeWidth={r * 0.08} opacity={0.7} />
+      <path d={bubbleSymbol(col.sym, x, y + r * 0.04, r * 0.9)} fill="#ffffff" opacity={0.9} />
+      <path
+        d={`M${x - r * 0.58} ${y - r * 0.2} A${r * 0.64} ${r * 0.64} 0 0 1 ${x - r * 0.12} ${y - r * 0.6}`}
+        stroke="#ffffff"
+        strokeWidth={r * 0.13}
+        fill="none"
+        strokeLinecap="round"
+        opacity={0.6}
       />
     </g>
   );
@@ -1406,17 +1434,18 @@ function Bubble({ d, alt }: { d: BubbleDiagram; alt: string }) {
   }
   return (
     <Svg alt={alt} viewBox={`0 0 ${px(18)} ${px(H)}`} maxWidth={300}>
-      <rect width={px(18)} height={px(H)} rx={14} fill={C.water} />
-      <rect width={px(18)} height={5} fill="#6b4a22" />
+      <rect width={px(18)} height={px(H)} rx={14} fill="#141A3A" />
+      <rect width={px(18)} height={px(H) * 0.45} rx={14} fill="#1B2550" opacity={0.8} />
+      <rect width={px(18)} height={5} fill="#5EC8E8" />
       <line
         x1={0}
         y1={px(lineY)}
         x2={px(18)}
         y2={px(lineY)}
-        stroke={C.orange}
-        strokeWidth={2.5}
+        stroke="#DDE6FF"
+        strokeWidth={2}
         strokeDasharray="8 6"
-        opacity={0.8}
+        opacity={0.35}
       />
       {d.rows.map((row, r) =>
         row.split("").map((ch, c) => {
@@ -1496,7 +1525,9 @@ function Bubble({ d, alt }: { d: BubbleDiagram; alt: string }) {
         cy={px(launch.y + 1.1)}
         rx={px(2.2)}
         ry={px(0.7)}
-        fill="#3f8c1e"
+        fill="#1E2A5A"
+        stroke="#5EC8E8"
+        strokeWidth={2}
       />
       <BubbleBall x={px(launch.x)} y={px(launch.y)} r={U} ch={d.shooter} />
       {d.next && (

@@ -6,6 +6,7 @@
   touch-action: none;
 }
 .board {
+  position: relative;
   margin: 0 auto;
   display: grid;
   gap: 6px;
@@ -23,8 +24,123 @@
 }
 .lvl {
   display: grid;
+  justify-items: start;
   line-height: 1.05;
   min-width: 44px;
+  padding: 2px 6px 2px 2px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.lvl:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+.lvl:disabled {
+  cursor: default;
+}
+.mapIcon {
+  margin-left: 3px;
+  color: #c8f53b;
+}
+/* the level map: a panel over the board */
+.map {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border-radius: 18px;
+  background: #0e142e;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: #eef2ff;
+  overflow: hidden;
+}
+.mapHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 12px 8px 16px;
+}
+.mapHead b {
+  font: 900 18px var(--font-display);
+}
+.mapHead span {
+  color: #9aa8d0;
+  font: 700 12px var(--font-display);
+}
+.mapClose {
+  margin-left: auto;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #eef2ff;
+  font-size: 16px;
+  cursor: pointer;
+}
+.mapGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 4px 12px 16px;
+  overflow-y: auto;
+  align-content: start;
+}
+.node {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 0 7px;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(94, 200, 232, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(94, 200, 232, 0.25);
+  color: #eef2ff;
+  cursor: pointer;
+}
+.node b {
+  font: 900 18px var(--font-display);
+}
+.node:disabled {
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: none;
+  color: #6c7699;
+  cursor: default;
+}
+.nodeBoss {
+  background: rgba(242, 112, 159, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(242, 112, 159, 0.4);
+}
+.nodeNow {
+  box-shadow:
+    inset 0 0 0 2px #c8f53b,
+    0 0 12px rgba(200, 245, 59, 0.25);
+}
+.nodeStars {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.nodeStars i {
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.22);
+}
+.nodeStars .on {
+  color: #f2be52;
+}
+.nodeTag {
+  position: absolute;
+  top: -5px;
+  right: -3px;
+  padding: 1px 4px;
+  border-radius: 6px;
+  background: #f2709f;
+  color: #fff;
+  font: 800 8px var(--font-display);
+  text-transform: uppercase;
 }
 .lvl small,
 .shots small {

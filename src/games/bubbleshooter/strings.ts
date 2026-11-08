@@ -42,6 +42,9 @@ export type BubbleStrings = {
     /** On the bottom strip on touch screens: slide there to aim. */
     slideAim: string;
     stars: string;
+    /** The level map: its title and the close button. */
+    map: string;
+    close: string;
   };
   /** "Teach me": where Hops aims and why (c = the bubble's colour name, n = bubbles that pop / fall). */
   teach: {
@@ -75,8 +78,8 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
     dropIn: "Shots until the ceiling drops",
     swap: "Swap",
     next: "Next",
-    winTitle: "Pond cleared!",
-    winBody: "Every bubble popped. Ready for a fresh pond?",
+    winTitle: "Daily level done!",
+    winBody: "Come back tomorrow for a new one.",
     loseTitle: "Too low!",
     loseBody: "The bubbles crossed the line. Have another go?",
     shots: "Shots",
@@ -123,6 +126,8 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
       freed: "Free!",
       slideAim: "Slide here to aim, let go to shoot",
       stars: "Stars",
+      map: "All levels",
+      close: "Close",
     },
     teach: {
       colours: ["pink heart", "yellow star", "green leaf", "blue drop", "purple moon", "orange flower"],
@@ -164,8 +169,8 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
     dropIn: "Disparos hasta que baje el techo",
     swap: "Cambiar",
     next: "Siguiente",
-    winTitle: "¡Estanque limpio!",
-    winBody: "Explotaste todas las burbujas. ¿Otro estanque?",
+    winTitle: "¡Nivel diario superado!",
+    winBody: "Vuelve mañana para uno nuevo.",
     loseTitle: "¡Demasiado abajo!",
     loseBody: "Las burbujas cruzaron la línea. ¿Lo intentas otra vez?",
     shots: "Disparos",
@@ -212,6 +217,8 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
       freed: "¡Libre!",
       slideAim: "Desliza aquí para apuntar y suelta",
       stars: "Estrellas",
+      map: "Todos los niveles",
+      close: "Cerrar",
     },
     teach: {
       colours: ["corazón rosa", "estrella amarilla", "hoja verde", "gota azul", "luna morada", "flor naranja"],
@@ -253,8 +260,8 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
     dropIn: "Tiros até o teto descer",
     swap: "Trocar",
     next: "Próxima",
-    winTitle: "Lagoa limpa!",
-    winBody: "Você estourou todas as bolinhas. Mais uma lagoa?",
+    winTitle: "Fase do dia concluída!",
+    winBody: "Volte amanhã para uma nova.",
     loseTitle: "Baixo demais!",
     loseBody: "As bolinhas passaram da linha. Tenta de novo?",
     shots: "Tiros",
@@ -301,6 +308,8 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
       freed: "Livre!",
       slideAim: "Deslize aqui para mirar e solte",
       stars: "Estrelas",
+      map: "Todas as fases",
+      close: "Fechar",
     },
     teach: {
       colours: ["coração rosa", "estrela amarela", "folha verde", "gota azul", "lua roxa", "flor laranja"],
@@ -342,8 +351,8 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
     dropIn: "Tavan inene kadar kalan atış",
     swap: "Değiştir",
     next: "Sıradaki",
-    winTitle: "Göl temizlendi!",
-    winBody: "Bütün balonları patlattın. Yeni bir göle hazır mısın?",
+    winTitle: "Günün bölümü tamam!",
+    winBody: "Yarın yenisi için tekrar gel.",
     loseTitle: "Çok aşağıda!",
     loseBody: "Balonlar çizgiyi geçti. Bir daha dene?",
     shots: "Atış",
@@ -390,6 +399,8 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
       freed: "Kurtuldu!",
       slideAim: "Nişan için burada kaydır, bırak",
       stars: "Yıldız",
+      map: "Tüm bölümler",
+      close: "Kapat",
     },
     teach: {
       colours: ["pembe kalp", "sarı yıldız", "yeşil yaprak", "mavi damla", "mor ay", "turuncu çiçek"],
@@ -431,8 +442,8 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
     dropIn: "Tirs avant que le plafond descende",
     swap: "Échanger",
     next: "Suivante",
-    winTitle: "Étang nettoyé !",
-    winBody: "Toutes les bulles ont éclaté. Un nouvel étang ?",
+    winTitle: "Niveau du jour réussi !",
+    winBody: "Revenez demain pour un nouveau.",
     loseTitle: "Trop bas !",
     loseBody: "Les bulles ont franchi la ligne. On réessaie ?",
     shots: "Tirs",
@@ -479,6 +490,8 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
       freed: "Libre !",
       slideAim: "Glissez ici pour viser, relâchez",
       stars: "Étoiles",
+      map: "Tous les niveaux",
+      close: "Fermer",
     },
     teach: {
       colours: ["cœur rose", "étoile jaune", "feuille verte", "goutte bleue", "lune violette", "fleur orange"],
@@ -520,8 +533,8 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
     dropIn: "Schüsse, bis die Decke sinkt",
     swap: "Tauschen",
     next: "Nächste",
-    winTitle: "Teich geleert!",
-    winBody: "Alle Blasen sind geplatzt. Noch ein Teich?",
+    winTitle: "Tageslevel geschafft!",
+    winBody: "Komm morgen für ein neues wieder.",
     loseTitle: "Zu tief!",
     loseBody: "Die Blasen haben die Linie erreicht. Noch mal?",
     shots: "Schüsse",
@@ -568,6 +581,8 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
       freed: "Frei!",
       slideAim: "Hier wischen zum Zielen, loslassen",
       stars: "Sterne",
+      map: "Alle Level",
+      close: "Schließen",
     },
     teach: {
       colours: ["rosa Herz", "gelber Stern", "grünes Blatt", "blauer Tropfen", "lila Mond", "orange Blume"],
@@ -609,8 +624,8 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
     dropIn: "Colpi prima che il soffitto scenda",
     swap: "Scambia",
     next: "Prossima",
-    winTitle: "Stagno ripulito!",
-    winBody: "Tutte le bolle sono scoppiate. Pronto per uno stagno nuovo?",
+    winTitle: "Livello del giorno superato!",
+    winBody: "Torna domani per uno nuovo.",
     loseTitle: "Troppo in basso!",
     loseBody: "Le bolle hanno superato la linea. Vuoi riprovare?",
     shots: "Colpi",
@@ -657,6 +672,8 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
       freed: "Libera!",
       slideAim: "Scorri qui per mirare, poi rilascia",
       stars: "Stelle",
+      map: "Tutti i livelli",
+      close: "Chiudi",
     },
     teach: {
       colours: ["cuore rosa", "stella gialla", "foglia verde", "goccia blu", "luna viola", "fiore arancione"],
@@ -698,8 +715,8 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
     dropIn: "Strzały do opadnięcia sufitu",
     swap: "Zamień",
     next: "Następny",
-    winTitle: "Staw oczyszczony!",
-    winBody: "Wszystkie bąbelki pękły. Czas na nowy staw?",
+    winTitle: "Poziom dnia zaliczony!",
+    winBody: "Wróć jutro po nowy.",
     loseTitle: "Za nisko!",
     loseBody: "Bąbelki przekroczyły linię. Spróbujesz jeszcze raz?",
     shots: "Strzały",
@@ -748,6 +765,8 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
       freed: "Wolny!",
       slideAim: "Przesuń tu, by celować, puść",
       stars: "Gwiazdki",
+      map: "Wszystkie poziomy",
+      close: "Zamknij",
     },
     teach: {
       colours: ["różowe serce", "żółta gwiazdka", "zielony liść", "niebieska kropla", "fioletowy księżyc", "pomarańczowy kwiat"],

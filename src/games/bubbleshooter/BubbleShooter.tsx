@@ -159,6 +159,9 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
   const [touch, setTouch] = useState(false);
   const [full, setFull] = useState(false);
   const [fullTop, setFullTop] = useState(0);
+  /** The level map (pick any level you've reached). */
+  const [map, setMap] = useState<{ furthest: number; stars: Record<string, number> } | null>(null);
+  const mapList = useRef<HTMLDivElement>(null);
   /** "Teach me": Hops' explanation of the shot he's drawing on the board. */
   const [lesson, setLesson] = useState<string | null>(null);
 
@@ -380,7 +383,7 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
           setEnd({
             result: won ? "won" : "lost",
             title: won ? (st.mode === "daily" ? t.winTitle : lv.doneTitle(n)) : out ? lv.outTitle : t.loseTitle,
-            body: won ? `${earnedText || lv.doneBody}` : out ? lv.outBody : t.loseBody,
+            body: won ? earnedText || (st.mode === "daily" ? t.winBody : lv.doneBody) : out ? lv.outBody : t.loseBody,
             stars: nStars,
             cells: [
               { label: c.score, value: st.score.toLocaleString(locale) },
@@ -597,6 +600,19 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
     sync();
     say("happy", lv.boosterReady[b]);
   };
+
+  /* ---------- the level map ---------- */
+  const openMap = () => {
+    if (mode === "daily" || g.current.flight) return;
+    unlock();
+    setMap({ furthest: store<number>(levelKey(mode)) ?? 1, stars: store<Record<string, number>>(starsKey(mode)) ?? {} });
+  };
+  useEffect(() => {
+    // open on the level you're at
+    if (!map) return;
+    const el = mapList.current?.querySelector<HTMLElement>("[data-current]");
+    el?.scrollIntoView({ block: "center" });
+  }, [map]);
 
   /* ---------- Teach me ---------- */
   const useTeach = () => {
@@ -1110,13 +1126,22 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
         {size.w > 0 && hud && (
           <div className={s.board} style={{ width: fieldW }}>
             <div className={s.bar}>
-              <div className={s.lvl}>
-                <small>{mode === "daily" ? c.daily : lv.level}</small>
+              <button
+                type="button"
+                className={s.lvl}
+                onClick={openMap}
+                disabled={mode === "daily" || !!end}
+                aria-label={mode === "daily" ? c.daily : `${lv.levelN(hud.level)}. ${lv.map}`}
+              >
+                <small>
+                  {mode === "daily" ? c.daily : lv.level}
+                  {mode !== "daily" && <span className={s.mapIcon} aria-hidden="true">▾</span>}
+                </small>
                 <b>
                   {mode === "daily" ? dailyNumber() : hud.level}
                   {hud.boss && <span className={s.boss}>{lv.boss}</span>}
                 </b>
-              </div>
+              </button>
               <div className={s.prog}>
                 <div className={s.track} aria-hidden="true">
                   <span className={s.fill} style={{ width: `${pct * 100}%` }} />
@@ -1167,6 +1192,47 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
                 </span>
               )}
             </div>
+            {map && (
+              <div className={s.map} role="dialog" aria-label={lv.map}>
+                <div className={s.mapHead}>
+                  <b>{lv.map}</b>
+                  <span>{mode === "easy" ? c.easy : mode === "medium" ? c.medium : c.hard}</span>
+                  <button type="button" className={s.mapClose} onClick={() => setMap(null)} aria-label={lv.close}>
+                    ✕
+                  </button>
+                </div>
+                <div ref={mapList} className={s.mapGrid}>
+                  {Array.from({ length: map.furthest + 6 }, (_, i) => i + 1).map((n) => {
+                    const open = n <= map.furthest;
+                    const st = map.stars[n] ?? 0;
+                    return (
+                      <button
+                        key={n}
+                        type="button"
+                        className={`${s.node} ${n % 10 === 0 ? s.nodeBoss : ""} ${n === hud.level ? s.nodeNow : ""}`}
+                        disabled={!open}
+                        data-current={n === hud.level ? "" : undefined}
+                        onClick={() => {
+                          setMap(null);
+                          begin(mode, n);
+                        }}
+                        aria-label={`${lv.levelN(n)}${st ? `, ${st}★` : ""}`}
+                      >
+                        <b>{open ? n : "🔒"}</b>
+                        <span className={s.nodeStars} aria-hidden="true">
+                          {[0, 1, 2].map((k) => (
+                            <i key={k} className={k < st ? s.on : undefined}>
+                              ★
+                            </i>
+                          ))}
+                        </span>
+                        {n % 10 === 0 && <span className={s.nodeTag}>{lv.boss}</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
             <div className={s.tray}>
               {BOOSTERS.map((b, i) => {
                 const on =
