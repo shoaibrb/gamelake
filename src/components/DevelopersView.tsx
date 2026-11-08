@@ -8,6 +8,7 @@ import { pageMetadata, siteUrl } from "@/lib/seo";
 import { EmbedButton } from "./EmbedDialog";
 import { GameArt } from "./GameArt";
 import { gameHref } from "./GameCard";
+import { PageTracker } from "./PageTracker";
 import { SiteShell } from "./SiteShell";
 import { SubmitGameForm } from "./SubmitGameForm";
 import s from "./site.module.css";
@@ -55,6 +56,7 @@ export function DevelopersView({ locale }: { locale: Locale }) {
   };
   return (
     <SiteShell locale={locale} alternates={developersAlternates}>
+      <PageTracker page="developers" locale={locale} />
       <main className={s.main}>
         <div className={`${s.content} ${d.page}`}>
           <header className={d.hero}>

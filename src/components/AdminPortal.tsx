@@ -21,6 +21,13 @@ const PAGE_NAMES: Record<string, string> = {
   "cat-puzzle": "Puzzle games page",
   "cat-word": "Word games page",
   "cat-arcade": "Arcade games page",
+  daily: "Daily hub",
+  couples: "Couples hub",
+  guide: "Guide articles",
+  guides: "Guides index",
+  legal: "About, privacy and terms",
+  contribute: "Contribute page",
+  developers: "For Developers page",
 };
 
 /** 14 daily bars (UTC), one series, hover for the value. */

@@ -15,6 +15,7 @@ import { getDictionary, hreflang, localePath, type Locale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
 import { GameArt } from "./GameArt";
 import { gameHref } from "./GameCard";
+import { PageTracker } from "./PageTracker";
 import { SiteShell } from "./SiteShell";
 import g from "./guides.module.css";
 
@@ -83,6 +84,7 @@ export function GuidesIndexView({ locale = "en" }: { locale?: Locale }) {
   ];
   return (
     <SiteShell locale={locale} alternates={guidesIndexSwitcher()}>
+      <PageTracker page="guides" locale={locale} />
       <main className={g.main}>
         <div className={g.indexHead}>
           <nav aria-label={t.breadcrumb} className={g.crumbs}>

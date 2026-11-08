@@ -3,6 +3,7 @@ import { locales, localePath, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { games } from "@/lib/games";
 import { creditStrings } from "@/lib/developerStrings";
+import { PageTracker } from "./PageTracker";
 import { SiteShell } from "./SiteShell";
 import s from "./site.module.css";
 
@@ -20,6 +21,7 @@ export function LegalView({ locale, kind }: { locale: Locale; kind: LegalKind })
   const page = set[kind];
   return (
     <SiteShell locale={locale} alternates={legalAlternates(kind)}>
+      <PageTracker page="legal" locale={locale} />
       <main className={s.main}>
         <article className={s.legal}>
           <h1>{page.title}</h1>

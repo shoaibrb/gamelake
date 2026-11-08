@@ -4,6 +4,7 @@ import { developersPath } from "@/lib/developerStrings";
 import { locales, type Locale } from "@/lib/i18n";
 import { pageMetadata, siteUrl } from "@/lib/seo";
 import { ContributeForms } from "./ContributeForms";
+import { PageTracker } from "./PageTracker";
 import { SiteShell } from "./SiteShell";
 import { ThanksWall } from "./ThanksWall";
 import { TranslationReview } from "./TranslationReview";
@@ -74,6 +75,7 @@ export function ContributeView({ locale }: { locale: Locale }) {
   ];
   return (
     <SiteShell locale={locale} alternates={contributeAlternates}>
+      <PageTracker page="contribute" locale={locale} />
       <main className={s.main}>
         <div className={`${s.content} ${c.page}`}>
           <header className={c.hero}>
