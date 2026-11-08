@@ -7,11 +7,11 @@ const article: TranslatedArticle = {
   title: "Como jogar Buraco: guia simples para dois jogadores",
   seoTitle: "Como jogar Buraco: guia simples para 2 | GameLake",
   description:
-    "Como jogar Buraco a dois: distribuição, compra, jogos e sequências, buraco de 7 cartas, pozzetto e como bater. Passo a passo, com imagens.",
+    "Como jogar Buraco (canastra) a dois: distribuição, compra, jogos e sequências, buraco de 7 cartas, pozzetto e como bater. Passo a passo, com imagens.",
   published: "2026-11-08",
   updated: "2026-11-08",
   answer:
-    "**O Buraco é um jogo de cartas estilo rummy: na sua vez você compra uma carta (ou pega o descarte), baixa jogos e descarta uma carta.** Um jogo tem 3 ou mais cartas do mesmo número, ou do mesmo naipe em sequência. Um jogo de **7 cartas é um buraco**, com um bônus grande. Esvazie a mão, pegue sua segunda mão de 11 cartas (o pozzetto) e bata com um buraco na mesa para encerrar a mão. Vence quem chegar primeiro a 2005 pontos.",
+    "**O Buraco, também conhecido como canastra, é um jogo de cartas estilo rummy: na sua vez você compra uma carta (ou pega o descarte), baixa jogos e descarta uma carta.** Um jogo tem 3 ou mais cartas do mesmo número, ou do mesmo naipe em sequência. Um jogo de **7 cartas é um buraco**, com um bônus grande. Esvazie a mão, pegue sua segunda mão de 11 cartas (o pozzetto) e bata com um buraco na mesa para encerrar a mão. Vence quem chegar primeiro a 2005 pontos.",
   sections: [
     {
       heading: "O que você precisa",
