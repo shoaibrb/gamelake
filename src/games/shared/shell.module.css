@@ -635,3 +635,21 @@ a.endSponsor:focus-visible {
   box-shadow: 0 6px 20px rgba(6, 21, 30, 0.45);
   cursor: pointer;
 }
+
+/* full screen on a phone on its side, for games that ask for it (they add gl-compact to <html> while they lay out
+   for a short, wide screen; Draw Together does): height is what's scarce, so the frame is as tight as on an upright
+   phone and Hops' line takes one line (the rest opens with "more"). Other games keep their own sizing. */
+@media (orientation: landscape) and (max-height: 500px) {
+  :global(html.gl-full.gl-compact) .root {
+    gap: 6px;
+  }
+  :global(html.gl-full.gl-compact) .root .stage {
+    padding: 6px;
+  }
+  :global(html.gl-full.gl-compact) .bubbleBox {
+    height: 1.4em;
+  }
+  :global(html.gl-full.gl-compact) .bubbleText {
+    -webkit-line-clamp: 1;
+  }
+}

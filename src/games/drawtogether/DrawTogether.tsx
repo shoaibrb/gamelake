@@ -93,7 +93,6 @@ const P: Record<string, string> = {
   more: "M4 6h16M4 12h16M4 18h10",
   close: "M6 6l12 12M18 6 6 18",
   drop: "m19 5-3-3-3 3 2 2-9 9-2 5 5-2 9-9 2 2 3-3z",
-  fit: "M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5",
   share: "M12 3v12M7 8l5-5 5 5M5 14v6h14v-6",
 };
 const Icon = ({ d, size = 22 }: { d: string; size?: number }) => (
@@ -268,7 +267,8 @@ export function DrawTogether({ locale }: { locale: Locale }) {
   const [saveUrl, setSaveUrl] = useState<string | null>(null);
   const [savedNote, setSavedNote] = useState(false);
   const [zoom, setZoom] = useState({ k: 1, x: 0, y: 0 });
-  const [box, setBox] = useState({ w: 0, avail: 800, full: false, top: 0 });
+  /** w: our width; avail: window height; room: the height the game area gives us in full screen (0 = not full screen); short: a phone on its side */
+  const [box, setBox] = useState({ w: 0, avail: 800, room: 0, short: false });
   const [undoState, setUndoState] = useState({ undo: false, redo: false });
 
   const painting = useRef<Painting | null>(null);
@@ -559,7 +559,19 @@ export function DrawTogether({ locale }: { locale: Locale }) {
     if (!el) return;
     const check = () => {
       const full = document.documentElement.classList.contains("gl-full");
-      setBox({ w: el.clientWidth, avail: window.innerHeight, full, top: Math.max(0, Math.round(el.getBoundingClientRect().top)) });
+      // full screen: the game area (the shell's stage) has a fixed height; measure it, not where we sit inside it
+      // (we're centred in it, so our own top depends on our size)
+      let room = 0;
+      const stage = full ? el.closest<HTMLElement>("[data-gl-fit]")?.parentElement : null;
+      if (stage) {
+        const cs = getComputedStyle(stage);
+        room = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      }
+      const short = window.innerHeight < 560 && window.innerWidth > window.innerHeight * 1.2;
+      setBox((b) => {
+        const n = { w: el.clientWidth, avail: window.innerHeight, room: Math.max(0, Math.round(room)), short };
+        return b.w === n.w && b.avail === n.avail && b.room === n.room && b.short === n.short ? b : n;
+      });
     };
     check();
     const ro = new ResizeObserver(check);
@@ -575,13 +587,27 @@ export function DrawTogether({ locale }: { locale: Locale }) {
       window.removeEventListener("gl-relayout", check);
     };
   }, []);
-  const wide = box.w >= 760;
+  // three layouts: a phone on its side (tools in slim rails left and right of the canvas), wide screens (panel on
+  // the right) and phones upright (tools under the canvas)
+  const side = box.short;
+  const wide = !side && box.w >= 760;
   const pt = painting.current;
   const W = pt?.W ?? 1024, H = pt?.H ?? 1024;
-  const maxW = Math.max(240, (wide ? box.w - 314 : box.w) - 4);
-  // phones: the canvas takes the height left above the tools; full screen grows into the whole screen
-  const reserve = box.full ? box.top + (wide ? 70 : 190) : wide ? 300 : 360;
-  const maxH = Math.max(260, Math.min(box.full ? 4000 : 900, box.avail - reserve));
+  const RAIL = 56;
+  // on its side, ask the game frame for its tight full-screen spacing (see shell.module.css, gl-compact)
+  useEffect(() => {
+    const html = document.documentElement;
+    html.classList.toggle("gl-compact", side);
+    window.dispatchEvent(new Event("gl-relayout"));
+    return () => html.classList.remove("gl-compact");
+  }, [side]);
+  const maxW = Math.max(200, (side ? box.w - 2 * RAIL - 24 : wide ? box.w - 314 : box.w) - 4);
+  // the height the canvas may take: in full screen, the game area less the rows around the canvas;
+  // otherwise the window less the page around the game (phones scroll a little to reach the tools)
+  const around = side ? 12 : wide ? 70 : 186;
+  const maxH = box.room
+    ? Math.max(side ? 160 : 240, box.room - around)
+    : Math.max(side ? 160 : 260, Math.min(900, box.avail - (side ? 16 : wide ? 300 : 360)));
   const scale = Math.min(maxW / W, maxH / H);
   const dispW = Math.round(W * scale), dispH = Math.round(H * scale);
 
@@ -1193,14 +1219,6 @@ export function DrawTogether({ locale }: { locale: Locale }) {
         ))}
       </div>
       {!pEmpty && <span className={s.small}>{t.shapeNote}</span>}
-      <div className={s.row}>
-        <button type="button" className={s.ghost} onClick={() => setZoom({ k: 1, x: 0, y: 0 })}>
-          {t.tools.fit}
-        </button>
-        <button type="button" className={s.ghost} onClick={() => zoomBy(1.5)}>
-          {t.tools.zoomIn}
-        </button>
-      </div>
       {freshConfirm ? (
         <>
           <span className={s.small}>{t.freshConfirm}</span>
@@ -1280,6 +1298,74 @@ export function DrawTogether({ locale }: { locale: Locale }) {
   );
   const isBrush = (BRUSHES as readonly string[]).includes(tool);
 
+  // phones: tools open in a sheet over the canvas (upright) or over the right side of the game (on its side)
+  const sheetEl =
+    !wide && sheet ? (
+      <div className={s.sheet} role="dialog" aria-label={titles[sheet]} onPointerDown={(e) => e.stopPropagation()}>
+        <div className={s.grab} />
+        <div className={s.sh}>
+          <h2>{titles[sheet]}</h2>
+          <button type="button" className={s.ib} aria-label={t.sheets.close} onClick={() => setSheet(null)}>
+            <Icon d={P.close} size={20} />
+          </button>
+        </div>
+        {body[sheet]}
+      </div>
+    ) : null;
+  const undoBtn = (
+    <button type="button" className={`${side ? s.tool : s.ib} ${hint === "undo" ? s.hint : ""}`} aria-label={t.tools.undo} disabled={!undoState.undo} onClick={undo}>
+      <Icon d={P.undo} />
+    </button>
+  );
+  const redoBtn = (
+    <button type="button" className={side ? s.tool : s.ib} aria-label={t.tools.redo} disabled={!undoState.redo} onClick={redoIt}>
+      <Icon d={P.redo} />
+    </button>
+  );
+  const brushBtn = (
+    <button
+      type="button"
+      className={`${s.tool} ${isBrush && !picking ? s.on : ""} ${hint && (BRUSHES as readonly string[]).includes(hint) ? s.hint : ""}`}
+      aria-label={t.tools.brush}
+      aria-expanded={sheet === "brush"}
+      onClick={() => {
+        if (!isBrush) setTool("water");
+        setSheet((x) => (x === "brush" ? null : "brush"));
+      }}
+    >
+      <Icon d={P.brush} />
+    </button>
+  );
+  const moreBtn = (
+    <button type="button" className={`${s.tool} ${hint === "more" ? s.hint : ""}`} aria-label={t.tools.more} aria-expanded={sheet === "canvas"} onClick={() => setSheet((x) => (x === "canvas" ? null : "canvas"))}>
+      <Icon d={P.more} />
+    </button>
+  );
+  const swatchBtn = (
+    <button
+      type="button"
+      className={`${s.swatch} ${hint === "colour" ? s.hint : ""}`}
+      style={{ background: color }}
+      aria-label={t.tools.colour}
+      aria-expanded={sheet === "colour"}
+      onClick={() => setSheet((x) => (x === "colour" ? null : "colour"))}
+    />
+  );
+  // small zoom control in the canvas corner: − and +, and the percentage puts the whole picture back
+  const zoomCtl = (
+    <div className={s.zoomCtl} onPointerDown={(e) => e.stopPropagation()}>
+      <button type="button" aria-label={t.tools.zoomOut} disabled={zoom.k <= 1.01} onClick={() => zoomBy(1 / 1.5)}>
+        <Icon d="M6 12h12" size={18} />
+      </button>
+      <button type="button" className={s.zoomPct} aria-label={t.tools.fit} title={t.tools.fit} disabled={zoom.k <= 1.01} onClick={() => setZoom({ k: 1, x: 0, y: 0 })}>
+        {Math.round(zoom.k * 100)}%
+      </button>
+      <button type="button" aria-label={t.tools.zoomIn} disabled={zoom.k >= 7.99} onClick={() => zoomBy(1.5)}>
+        <Icon d="M6 12h12M12 6v12" size={18} />
+      </button>
+    </div>
+  );
+
   const stats = <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: "1.05rem" }}>{online ? (them ? t.paintingWith(them) : o.online) : t.yourPainting}</span>;
 
   return (
@@ -1303,15 +1389,24 @@ export function DrawTogether({ locale }: { locale: Locale }) {
       below={online ? <OnlineBar table={table} locale={locale} colors={["#C8F53B", "#FFB8C9"]} showTurn={false} /> : undefined}
     >
       <div ref={wrapRef} className={s.wrap} data-pver={pver}>
-        <div className={s.layout}>
+        <div className={`${s.layout} ${side ? s.sideLayout : ""}`}>
+          {side && (
+            <div className={s.rail}>
+              {undoBtn}
+              {redoBtn}
+              <button type="button" className={s.tool} aria-label={t.tools.idea} title={t.tools.idea} onClick={idea}>
+                <Icon d={P.idea} />
+              </button>
+              <button type="button" className={`${s.tool} ${s.toolGo}`} aria-label={t.tools.save} onClick={() => void openSave()}>
+                <Icon d={P.save} />
+              </button>
+            </div>
+          )}
           <div className={s.main}>
+            {!side && (
             <div className={s.bar} style={{ maxWidth: dispW }}>
-              <button type="button" className={`${s.ib} ${hint === "undo" ? s.hint : ""}`} aria-label={t.tools.undo} disabled={!undoState.undo} onClick={undo}>
-                <Icon d={P.undo} />
-              </button>
-              <button type="button" className={s.ib} aria-label={t.tools.redo} disabled={!undoState.redo} onClick={redoIt}>
-                <Icon d={P.redo} />
-              </button>
+              {undoBtn}
+              {redoBtn}
               {dispW >= 420 ? (
                 <button type="button" className={s.pill} onClick={idea}>
                   <Icon d={P.idea} size={20} /> {t.tools.idea}
@@ -1322,15 +1417,11 @@ export function DrawTogether({ locale }: { locale: Locale }) {
                 </button>
               )}
               <span className={s.grow} />
-              {zoom.k > 1.01 && (
-                <button type="button" className={s.ib} aria-label={t.tools.fit} onClick={() => setZoom({ k: 1, x: 0, y: 0 })}>
-                  <Icon d={P.fit} />
-                </button>
-              )}
               <button type="button" className={`${s.pill} ${s.go}`} onClick={() => void openSave()}>
                 <Icon d={P.save} size={20} /> {t.tools.save}
               </button>
             </div>
+            )}
             {askBanner}
             <div
               ref={stageRef}
@@ -1351,51 +1442,20 @@ export function DrawTogether({ locale }: { locale: Locale }) {
                   {them}
                 </div>
               </div>
-              {zoom.k > 1.01 && <span className={s.zoomTag}>{Math.round(zoom.k * 100)}%</span>}
+              {!(sheet && !wide) && zoomCtl}
               <div ref={loadRef} className={s.loading} />
               {online && lv?.full && <div className={s.note}>{t.full}</div>}
               {online && !playing && table.phase === "live" && view?.status === "waiting" && <div className={s.note}>{t.waiting}</div>}
-              {!wide && sheet && (
-                <div className={s.sheet} role="dialog" aria-label={titles[sheet]} onPointerDown={(e) => e.stopPropagation()}>
-                  <div className={s.grab} />
-                  <div className={s.sh}>
-                    <h2>{titles[sheet]}</h2>
-                    <button type="button" className={s.ib} aria-label={t.sheets.close} onClick={() => setSheet(null)}>
-                      <Icon d={P.close} size={20} />
-                    </button>
-                  </div>
-                  {body[sheet]}
-                </div>
-              )}
+              {!wide && !side && sheetEl}
             </div>
-            {!wide && (
+            {!wide && !side && (
               <>
                 <div className={s.dock}>
-                  <button
-                    type="button"
-                    className={`${s.tool} ${isBrush && !picking ? s.on : ""} ${hint && (BRUSHES as readonly string[]).includes(hint) ? s.hint : ""}`}
-                    aria-label={t.tools.brush}
-                    aria-expanded={sheet === "brush"}
-                    onClick={() => {
-                      if (!isBrush) setTool("water");
-                      setSheet((x) => (x === "brush" ? null : "brush"));
-                    }}
-                  >
-                    <Icon d={P.brush} />
-                  </button>
+                  {brushBtn}
                   {dockTool("eraser", P.eraser, t.brushes.eraser)}
                   {dockTool("fill", P.fill, t.brushes.fill)}
-                  <button type="button" className={`${s.tool} ${hint === "more" ? s.hint : ""}`} aria-label={t.tools.more} aria-expanded={sheet === "canvas"} onClick={() => setSheet((x) => (x === "canvas" ? null : "canvas"))}>
-                    <Icon d={P.more} />
-                  </button>
-                  <button
-                    type="button"
-                    className={`${s.swatch} ${hint === "colour" ? s.hint : ""}`}
-                    style={{ background: color }}
-                    aria-label={t.tools.colour}
-                    aria-expanded={sheet === "colour"}
-                    onClick={() => setSheet((x) => (x === "colour" ? null : "colour"))}
-                  />
+                  {moreBtn}
+                  {swatchBtn}
                 </div>
                 <div className={s.quick}>
                   {tool !== "fill" && (
@@ -1414,6 +1474,16 @@ export function DrawTogether({ locale }: { locale: Locale }) {
               </>
             )}
           </div>
+          {side && (
+            <div className={s.rail}>
+              {brushBtn}
+              {dockTool("eraser", P.eraser, t.brushes.eraser)}
+              {dockTool("fill", P.fill, t.brushes.fill)}
+              {moreBtn}
+              {swatchBtn}
+            </div>
+          )}
+          {side && sheetEl}
           {wide && (
             <aside className={s.side} aria-label={titles[sideSheet]}>
               <div className={s.seg} role="tablist">
