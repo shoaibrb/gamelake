@@ -108,6 +108,30 @@ const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x
 /** Card text for messages, e.g. "Q♠" (the variation selector keeps iPhones from drawing an emoji). */
 const cardText = (c: Card, joker: string) => (isJoker(c) ? joker : `${RANKS[rankOf(c) - 1]}${SUITS[suitOf(c)]}︎`);
 
+/** Puts another player's name where a line says "Hops". In Turkish the case ending after the name follows the name's own
+ *  sounds (Hops'un but Pip'in, Shelly'nin; Hops'a but Pip'e), so those endings are rebuilt for the new name. */
+const DIGIT_TAIL = ["sıfır", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"];
+function trEndings(name: string): { gen: string; dat: string } {
+  let w = name.toLowerCase();
+  const d = w.match(/(\d)$/);
+  if (d) w = DIGIT_TAIL[+d[1]];
+  w = w.replace(/y$/, "i");
+  const vowels = w.match(/[aıoueiöü]/g);
+  const v = vowels ? vowels[vowels.length - 1] : "e";
+  const endsVowel = /[aıoueiöü]$/.test(w);
+  const g = "aı".includes(v) ? "ın" : "ei".includes(v) ? "in" : "ou".includes(v) ? "un" : "ün";
+  const a = "aıou".includes(v) ? "a" : "e";
+  return { gen: endsVowel ? `n${g}` : g, dat: endsVowel ? `y${a}` : a };
+}
+function withName(x: string, name: string, locale: Locale): string {
+  if (name === "Hops") return x;
+  if (locale === "tr") {
+    const e = trEndings(name);
+    x = x.replaceAll("Hops'un", `${name}'${e.gen}`).replaceAll("Hops'a", `${name}'${e.dat}`);
+  }
+  return x.replaceAll("Hops", name);
+}
+
 const sound = {
   flick() {
     noise(0.06, { from: 4200, to: 1500, vol: 0.18 });
@@ -442,7 +466,7 @@ export function Burraco({ locale }: { locale: Locale }) {
     const burr = (x: Match) => x.teams[tm].melds.filter(isBurraco).length;
     const before = { cards: meldCards(mm), burr: burr(mm), poz: mm.teams[tm].poz };
     const { events } = botTurn(mm, lvl);
-    const nm = (x: string) => (name === "Hops" ? x : x.replaceAll("Hops", name));
+    const nm = (x: string) => withName(x, name, locale);
     const parts: string[] = [nm(events.includes("takeDiscard") ? t.hopsTakes(pile) : t.hopsDraws)];
     const laid = meldCards(mm) - before.cards;
     if (laid > 0) parts.push(nm(t.hopsMelds2(laid)));
@@ -660,7 +684,7 @@ export function Burraco({ locale }: { locale: Locale }) {
       ? "—"
       : m.turn !== 0
         ? four || online
-          ? t.hopsTurn.replaceAll("Hops", seatName(m.turn))
+          ? withName(t.hopsTurn, seatName(m.turn), locale)
           : t.hopsTurn
         : v.yourTurn;
   const modes = [
@@ -777,7 +801,7 @@ export function Burraco({ locale }: { locale: Locale }) {
 
             <div className={s.area}>
               <p className={s.areaTitle}>
-                <span>{four ? t.theirMelds : online ? t.hopsMelds.replaceAll("Hops", seatName(1)) : t.hopsMelds}</span>
+                <span>{four ? t.theirMelds : online ? withName(t.hopsMelds, seatName(1), locale) : t.hopsMelds}</span>
                 <span>
                   {four ? `${seatName(1)} ${m.hands[1].length} · ${seatName(3)} ${m.hands[3].length}` : `${m.hands[1].length}`} ♦
                 </span>
