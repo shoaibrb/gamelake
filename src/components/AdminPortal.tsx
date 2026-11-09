@@ -1821,6 +1821,7 @@ type SponsorState = {
 };
 /** Where each game shows the sponsor logo besides the end card (shown in the editor so admins know what it does). */
 const LOGO_SPOTS: Record<string, string> = {
+  drawtogether: "faintly in the bottom corner of the paper, under the paint (not on saved pictures)",
   ludo: "faintly in the middle of the board",
   mancala: "faintly in the middle of the board",
   checkers: "faintly in the middle of the board",
