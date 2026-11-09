@@ -5,7 +5,7 @@ const article: TranslatedArticle = {
   "source": "word-guess-quad-strategy",
   "game": "wordquad",
   "title": "Zgadnij 4 słowa – strategia: najlepsze słowa na start i porady",
-  "seoTitle": "Zgadnij 4 słowa: strategia i najlepsze słowa na start | GameLake",
+  "seoTitle": "Zgadnij 4 słowa: najlepsze słowa na 5 liter na start | GameLake",
   "description": "Jak wygrać w zgadywanie 4 słów w 9 próbach: najlepsze słowa na start, którą planszę kończyć najpierw, jak czytać klawiaturę i jak oszczędzać ostatnie próby.",
   "published": "2026-11-09",
   "updated": "2026-11-09",

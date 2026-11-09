@@ -5,7 +5,7 @@ const article: TranslatedArticle = {
   "source": "word-guess-quad-strategy",
   "game": "wordquad",
   "title": "Stratégie du mot mystère à 4 mots : meilleurs mots de départ et astuces",
-  "seoTitle": "Mot mystère à 4 mots : meilleurs mots de départ | GameLake",
+  "seoTitle": "Meilleurs mots de 5 lettres pour commencer (4 mots) | GameLake",
   "description": "Comment gagner à un jeu de 4 mots mystères en 9 essais : les meilleurs mots d'ouverture, quelle grille finir d'abord, lire le clavier et garder vos derniers essais.",
   "published": "2026-11-09",
   "updated": "2026-11-09",

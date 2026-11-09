@@ -1577,7 +1577,7 @@ const it: GuideSet = {
       ]
     },
     wordquad: {
-      "intro": "Gioca gratis online a Indovina 4 parole: quattro parole nascoste di 5 lettere insieme, una sola tastiera e 9 tentativi. Ogni parola che scrivi finisce su tutte e quattro le griglie e ognuna la colora secondo la sua soluzione, così un buon tentativo può accendere più parole alla volta. Passa a 8 parole per la grande sfida con 13 tentativi, torna ogni giorno per l'enigma del giorno (le stesse quattro parole per tutti) e premi Insegnami quando sei bloccato: Hops sceglie la griglia più vicina alla soluzione e ti mostra una parola che va bene.",
+      "intro": "Il gioco indovina la parola, ma con quattro parole insieme. Gioca gratis online a Indovina 4 parole: quattro parole nascoste di 5 lettere insieme, una sola tastiera e 9 tentativi. Ogni parola che scrivi finisce su tutte e quattro le griglie e ognuna la colora secondo la sua soluzione, così un buon tentativo può accendere più parole alla volta. Passa a 8 parole per la grande sfida con 13 tentativi, torna ogni giorno per l'enigma del giorno (le stesse quattro parole per tutti) e premi Insegnami quando sei bloccato: Hops sceglie la griglia più vicina alla soluzione e ti mostra una parola che va bene.",
       "howTo": [
         "Scrivi una qualsiasi parola vera di 5 lettere e premi Invio. Va su tutte e quattro le griglie nello stesso momento.",
         "Ogni griglia colora il tentativo secondo la sua parola nascosta: arancione = lettera giusta al posto giusto, verde acqua (con un puntino) = in quella parola ma in un altro posto, scuro = non c'è in quella parola.",

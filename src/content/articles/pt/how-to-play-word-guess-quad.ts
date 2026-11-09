@@ -5,7 +5,7 @@ const article: TranslatedArticle = {
   "source": "how-to-play-word-guess-quad",
   "game": "wordquad",
   "title": "Como jogar o jogo de 4 palavras: regras e primeiros palpites",
-  "seoTitle": "Como jogar o jogo de 4 palavras (ao mesmo tempo) | GameLake",
+  "seoTitle": "Como jogar Quarteto de Palavras (4 ao mesmo tempo) | GameLake",
   "description": "Como jogar o jogo de adivinhar 4 palavras: um palpite em quatro tabuleiros, 9 tentativas, o que as cores e o teclado mostram e o modo de 8 palavras.",
   "published": "2026-11-09",
   "updated": "2026-11-09",

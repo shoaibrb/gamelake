@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   "description": "Come si gioca a indovinare 4 parole insieme: un tentativo su quattro griglie, 9 tentativi, cosa vogliono dire i colori e la tastiera, e la modalità 8 parole.",
   "published": "2026-11-09",
   "updated": "2026-11-09",
-  "answer": "**In un gioco a 4 parole cerchi quattro parole nascoste di 5 lettere nello stesso momento, con 9 tentativi.** Ogni parola che scrivi va su tutte e quattro le griglie e **ogni griglia la colora secondo la sua soluzione**: arancione per il posto giusto, verde acqua per un altro posto in quella parola, scuro se non c'è in quella parola. Una griglia si ferma quando la risolvi; **risolvile tutte e quattro entro 9 tentativi per vincere** (con 8 parole hai 13 tentativi).",
+  "answer": "È il classico gioco «indovina la parola», ma con quattro parole insieme. **In un gioco a 4 parole cerchi quattro parole nascoste di 5 lettere nello stesso momento, con 9 tentativi.** Ogni parola che scrivi va su tutte e quattro le griglie e **ogni griglia la colora secondo la sua soluzione**: arancione per il posto giusto, verde acqua per un altro posto in quella parola, scuro se non c'è in quella parola. Una griglia si ferma quando la risolvi; **risolvile tutte e quattro entro 9 tentativi per vincere** (con 8 parole hai 13 tentativi).",
   "sections": [
     {
       "heading": "L'idea",

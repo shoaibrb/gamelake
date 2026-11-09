@@ -5,7 +5,7 @@ const article: TranslatedArticle = {
   "source": "word-guess-quad-strategy",
   "game": "wordquad",
   "title": "4 Kelime Tahmin Stratejisi: En İyi Başlangıç Kelimeleri ve İpuçları",
-  "seoTitle": "4 Kelime Tahmin Stratejisi: En İyi Başlangıç Kelimeleri | GameLake",
+  "seoTitle": "Kelime Tahmin Stratejisi: En İyi 5 Harfli İlk Kelimeler | GameLake",
   "description": "4 kelime tahmin oyununu 9 denemede kazanmak: en iyi açılış kelimeleri, önce hangi tahtayı bitireceğin, klavyeyi okumak ve son haklarını korumak.",
   "published": "2026-11-09",
   "updated": "2026-11-09",

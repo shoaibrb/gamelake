@@ -5,7 +5,7 @@ const article: TranslatedArticle = {
   "source": "word-guess-quad-strategy",
   "game": "wordquad",
   "title": "Strategia per Indovina 4 parole: parole iniziali e consigli",
-  "seoTitle": "Strategia Indovina 4 parole: le migliori parole iniziali | GameLake",
+  "seoTitle": "Migliori parole di 5 lettere per iniziare (4 parole) | GameLake",
   "description": "Come vincere a indovinare 4 parole in 9 tentativi: le migliori parole iniziali, quale griglia chiudere prima, come leggere la tastiera e risparmiare tentativi.",
   "published": "2026-11-09",
   "updated": "2026-11-09",

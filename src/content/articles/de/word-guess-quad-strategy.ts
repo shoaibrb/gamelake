@@ -5,7 +5,7 @@ const article: TranslatedArticle = {
   "source": "word-guess-quad-strategy",
   "game": "wordquad",
   "title": "4 Wörter raten: Strategie, beste Startwörter und Tipps",
-  "seoTitle": "4 Wörter raten: Strategie und beste Startwörter | GameLake",
+  "seoTitle": "4 Wörter raten: beste Startwörter mit 5 Buchstaben | GameLake",
   "description": "So gewinnst du beim Raten von 4 Wörtern in 9 Versuchen: die besten Startwörter, welches Feld zuerst dran ist, die Tastatur lesen und die letzten Versuche sparen.",
   "published": "2026-11-09",
   "updated": "2026-11-09",

@@ -5,7 +5,7 @@ const article: TranslatedArticle = {
   "source": "word-guess-quad-strategy",
   "game": "wordquad",
   "title": "Estratégia para o jogo de 4 palavras: melhores palavras iniciais e dicas",
-  "seoTitle": "Jogo de 4 palavras: melhores palavras para começar | GameLake",
+  "seoTitle": "Quarteto: melhores palavras de 5 letras para começar | GameLake",
   "description": "Como vencer o jogo de adivinhar 4 palavras em 9 tentativas: as melhores palavras iniciais, qual tabuleiro fechar primeiro, o teclado e as últimas tentativas.",
   "published": "2026-11-09",
   "updated": "2026-11-09",

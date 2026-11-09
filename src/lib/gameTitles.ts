@@ -1316,35 +1316,35 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   },
   wordquad: {
     en: {
-      title: "Word Guess Quad: Guess 4 Words at Once, Free",
+      title: "Word Guess Quad: Free 4-Word Guessing Game",
       description: "Guess 4 hidden 5-letter words at once in 9 tries, or 8 words in 13. One keyboard, every guess on every board, a free Daily and Teach me hints.",
     },
     es: {
-      title: "Adivina 4 palabras a la vez: juego gratis",
+      title: "Adivina 4 palabras: juego de adivinar palabras",
       description: "Adivina 4 palabras ocultas de 5 letras a la vez en 9 intentos, u 8 en 13. Un teclado, cada intento en todos los tableros y un reto diario gratis.",
     },
     pt: {
-      title: "Quarteto de Palavras: adivinhe 4 palavras",
+      title: "Quarteto de Palavras: jogo de adivinhar palavras",
       description: "Adivinhe 4 palavras secretas de 5 letras ao mesmo tempo em 9 tentativas, ou 8 em 13. Um teclado, cada palpite em todos os tabuleiros e desafio diário.",
     },
     tr: {
-      title: "Dörtlü Kelime Tahmin: 4 kelimeyi birden bul",
+      title: "Dörtlü Kelime Tahmin: 5 Harfli Kelime Oyunu",
       description: "4 gizli 5 harfli kelimeyi aynı anda 9 denemede bul, ya da 13 denemede 8 kelime. Tek klavye, her tahmin tüm tahtalarda ve ücretsiz günlük bulmaca.",
     },
     fr: {
-      title: "Mot mystère x4 : 4 mots à la fois, gratuit",
+      title: "Mot mystère x4 : jeu de mots à deviner en ligne",
       description: "Trouvez 4 mots cachés de 5 lettres à la fois en 9 essais, ou 8 mots en 13. Un seul clavier, chaque essai sur toutes les grilles et un défi du jour.",
     },
     de: {
-      title: "Vier Wörter raten: 4 Wörter gleichzeitig",
+      title: "Vier Wörter raten: Wortspiel mit 5 Buchstaben",
       description: "Errate 4 versteckte Wörter mit 5 Buchstaben gleichzeitig in 9 Versuchen, oder 8 in 13. Eine Tastatur, jeder Versuch auf allen Feldern, tägliches Rätsel.",
     },
     it: {
-      title: "Indovina 4 parole insieme: gioco gratis",
+      title: "Indovina 4 parole: gioco indovina la parola",
       description: "Indovina 4 parole nascoste di 5 lettere insieme in 9 tentativi, o 8 in 13. Una tastiera, ogni tentativo su tutte le griglie e una sfida al giorno.",
     },
     pl: {
-      title: "Zgadnij 4 słowa naraz: darmowa gra",
+      title: "Zgadnij 4 słowa: gra w słowa po polsku",
       description: "Zgadnij 4 ukryte 5-literowe słowa naraz w 9 próbach albo 8 słów w 13. Jedna klawiatura, każda próba na wszystkich planszach i codzienne wyzwanie.",
     },
   },
