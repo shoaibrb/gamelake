@@ -166,8 +166,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 8, shots: [{ angle: 104, power: 100 }] },
-          alt: "El hoyo 8 del Lago de los Nenúfares desde arriba: un green en forma de U con agua en el centro, la salida abajo en el brazo izquierdo y el hoyo abajo en el brazo derecho. Un carril corto a la izquierda acaba en la boca oscura de un tronco hueco. Una línea de puntos lima va de la salida al tronco, un arco de puntos muestra el paso por dentro, y sale por la salida discontinua del brazo derecho, rodando hasta un anillo lima justo encima del hoyo.",
+          diagram: { kind: "lakegolf", hole: 8, shots: [{ angle: 104, power: 85 }] },
+          alt: "El hoyo 8 del Lago de los Nenúfares desde arriba: un green en forma de U con agua en el centro, la salida abajo en el brazo izquierdo y el hoyo abajo en el brazo derecho. Un carril corto a la izquierda acaba en la boca oscura de un tronco hueco. Una línea de puntos lima va de la salida al tronco, un arco de puntos muestra el paso por dentro, y sale por la salida del tronco del brazo derecho, rodando hasta un anillo lima justo encima del hoyo.",
           caption:
             "Hoyo 8, Túnel del tronco. En vez de dar toda la vuelta a la U, un golpe a toda fuerza al tronco hueco de la izquierda saca la bola al otro lado, a un toquecito del hoyo.",
         },

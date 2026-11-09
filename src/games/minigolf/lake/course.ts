@@ -61,8 +61,8 @@ const LOCAL: Local[] = [
     par: 2,
     tee: { x: 0, y: 0 },
     cup: { x: 9, y: 1.4 },
-    pieces: [{ pts: [[0, -1], [0, 12], [9, 12], [9, 0]] }, { pts: [[0, 6], [-2.6, 6]], w: 1.6 }],
-    tubes: [{ a: { x: -2.6, y: 6 }, b: { x: 9, y: 7 }, deg: 270 }],
+    pieces: [{ pts: [[0, -1], [0, 12], [9, 12], [9, 0]] }, { pts: [[0, 6], [-3, 6]], w: 1.6 }],
+    tubes: [{ a: { x: -2.2, y: 6 }, adeg: 180, b: { x: 9, y: 7 }, deg: 270 }],
   },
   // 9 Lily Pond: a wide green with water on it
   {

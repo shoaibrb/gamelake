@@ -166,8 +166,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 8, shots: [{ angle: 104, power: 100 }] },
-          alt: "Le trou 8 du Lac aux Nénuphars vu du dessus : un green en U avec de l'eau au milieu, le départ en bas de la branche gauche et le trou en bas de la branche droite. Une courte piste à gauche se termine par l'entrée sombre d'un tronc creux. Une ligne pointillée vert citron va du départ au tronc, un arc pointillé montre le passage à l'intérieur, et la balle ressort par la sortie en tirets sur la branche droite, puis roule jusqu'à un anneau vert juste au-dessus du trou.",
+          diagram: { kind: "lakegolf", hole: 8, shots: [{ angle: 104, power: 85 }] },
+          alt: "Le trou 8 du Lac aux Nénuphars vu du dessus : un green en U avec de l'eau au milieu, le départ en bas de la branche gauche et le trou en bas de la branche droite. Une courte piste à gauche se termine par l'entrée sombre d'un tronc creux. Une ligne pointillée vert citron va du départ au tronc, un arc pointillé montre le passage à l'intérieur, et la balle ressort par le tronc de sortie sur la branche droite, puis roule jusqu'à un anneau vert juste au-dessus du trou.",
           caption:
             "Trou 8, Tunnel du tronc. Au lieu de faire tout le tour du U, un putt à pleine puissance dans le tronc creux de gauche fait ressortir la balle de l'autre côté, à une petite touche du trou.",
         },

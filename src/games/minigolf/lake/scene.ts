@@ -6,6 +6,8 @@
 import * as THREE from "three";
 import ClipperLib from "clipper-lib";
 import {
+  LOG_LEN,
+  LOG_R,
   SAIL_OFF,
   BALL_R,
   CUP_R,
@@ -280,6 +282,9 @@ export class LakeScene {
     m.lily = new THREE.MeshStandardMaterial({ color: "#4cbf55", roughness: 0.8, side: THREE.DoubleSide });
     m.log = new THREE.MeshStandardMaterial({ color: "#9a6232", roughness: 0.9 });
     m.logEnd = new THREE.MeshStandardMaterial({ color: "#3b2414", roughness: 1 });
+    m.logInside = new THREE.MeshStandardMaterial({ color: "#2a190d", roughness: 1, side: THREE.BackSide });
+    m.logSide = new THREE.MeshStandardMaterial({ color: "#9a6232", roughness: 0.9 });
+    m.logRim = new THREE.MeshStandardMaterial({ color: "#d9a46b", roughness: 0.8, side: THREE.DoubleSide });
     m.tee = new THREE.MeshStandardMaterial({ color: "#3fa83a", roughness: 0.95 });
     m.rock = new THREE.MeshStandardMaterial({ color: "#9aa7a8", roughness: 0.9, flatShading: true });
     const pad = canvasTex(
@@ -598,38 +603,29 @@ export class LakeScene {
       this.movers.push({ m: mv, mesh: log, h: hh + mv.hy });
     }
     for (const tb of h.tubesC) {
-      // the mouth: a hollow log end; the way out: another log pointing where the ball goes
-      for (const [p, dirx, diry] of [
-        [tb.a, 0, 0],
-        [tb.b, tb.ux, tb.uy],
+      // the two hollow logs, exactly where the physics has them (solid, open at one end): the way in lies beyond
+      // its opening at a; the way out lies behind its opening at b. Local +x of each group points from the
+      // opening into the log.
+      for (const [p, dx, dy] of [
+        [tb.a, tb.vx, tb.vy],
+        [tb.b, -tb.ux, -tb.uy],
       ] as [{ x: number; y: number }, number, number][]) {
         const hh = heightAt(h, p.x, p.y);
         const g = new THREE.Group();
-        const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 1.1, 18, 1, true), this.mats.log);
-        tube.material = this.mats.log;
-        (tube.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
-        tube.rotation.z = Math.PI / 2;
-        const hole = new THREE.Mesh(new THREE.CircleGeometry(0.5, 18), this.mats.logEnd);
-        hole.rotation.y = -Math.PI / 2;
-        hole.position.x = 0.3;
-        g.add(tube, hole);
-        g.position.copy(W3(p.x, p.y, hh + 0.42));
-        if (dirx || diry) {
-          // exit log sits just behind the exit point, open towards the way out
-          g.rotation.y = Math.atan2(diry, dirx) + Math.PI;
-          g.position.copy(W3(p.x - dirx * 0.7, p.y - diry * 0.7, hh + 0.42));
-          g.scale.set(1, 0.85, 0.85);
-          hole.visible = false;
-        } else {
-          // mouth log lies beyond the spur's end, its open end facing back along the spur
-          const n = nearest(h, p.x, p.y);
-          const s = h.segs[n.i];
-          const ang = Math.atan2(s.uy, s.ux);
-          g.rotation.y = ang;
-          g.position.copy(W3(p.x + s.ux * 0.55, p.y + s.uy * 0.55, hh + 0.42));
-          hole.position.x = -0.3;
-          hole.rotation.y = Math.PI / 2;
-        }
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(LOG_R, LOG_R, LOG_LEN, 20, 1, true), this.mats.logSide);
+        body.rotation.z = Math.PI / 2;
+        // the dark inside, seen through the opening
+        const inside = new THREE.Mesh(new THREE.CylinderGeometry(LOG_R - 0.07, LOG_R - 0.07, LOG_LEN, 20, 1, true), this.mats.logInside);
+        inside.rotation.z = Math.PI / 2;
+        const back = new THREE.Mesh(new THREE.CircleGeometry(LOG_R, 20), this.mats.log);
+        back.rotation.y = Math.PI / 2;
+        back.position.x = LOG_LEN / 2;
+        const rim = new THREE.Mesh(new THREE.RingGeometry(LOG_R - 0.08, LOG_R, 24), this.mats.logRim);
+        rim.rotation.y = -Math.PI / 2;
+        rim.position.x = -LOG_LEN / 2 - 0.001;
+        g.add(body, inside, back, rim);
+        g.rotation.y = Math.atan2(dy, dx);
+        g.position.copy(W3(p.x + dx * (LOG_LEN / 2 + 0.02), p.y + dy * (LOG_LEN / 2 + 0.02), hh + LOG_R));
         this.add(g);
       }
     }

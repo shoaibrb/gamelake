@@ -14,7 +14,10 @@ export const DT = 1 / HZ;
 export const BALL_R = 0.17;
 export const CUP_R = 0.3;
 export const POST_R = 0.3;
-export const TUBE_R = 0.42;
+export const TUBE_R = 0.55;
+/** A hollow log: radius and length (both logs of a tube are solid, open at one end). */
+export const LOG_R = 0.55;
+export const LOG_LEN = 1.1;
 export const BOX_R = 0.55;
 /** Full-power putt speed, units/s (a full putt rolls about 25 units on the flat). */
 export const VMAX = 11;
@@ -51,8 +54,12 @@ export type P = { x: number; y: number };
 export type Mill = { x: number; y: number; deg: number; span: number; gap?: number; period: number; phase?: number };
 /** A log sliding to and fro between a and b (half sizes hx, hy, axis-aligned). */
 export type Mover = { a: P; b: P; hx: number; hy: number; period: number; phase?: number };
-/** A hollow log: roll into one end, come out of the other heading `deg`. */
-export type Tube = { a: P; b: P; deg: number };
+/**
+ * A hollow log: `a` is the open end of the way in (the log lies beyond it, heading `adeg`, so the opening faces
+ * a ball rolling that way); roll into it and come out at `b`, the open end of the way out, heading `deg`.
+ * Both logs are solid: the ball bounces off their sides.
+ */
+export type Tube = { a: P; adeg: number; b: P; deg: number };
 /** A speed pad pushing towards `deg`. */
 export type Pad = { x: number; y: number; r: number; deg: number };
 
@@ -87,7 +94,7 @@ export type Seg = {
 };
 type MillC = Mill & { ux: number; uy: number; gap: number; side: number };
 type PadC = Pad & { ux: number; uy: number };
-type TubeC = Tube & { ux: number; uy: number };
+type TubeC = Tube & { ux: number; uy: number; vx: number; vy: number };
 
 /** A hole ready to play: its pieces as segments and its things with their directions worked out. */
 export type Hole = HoleDef & {
@@ -136,7 +143,8 @@ export function compile(h: HoleDef): Hole {
   });
   const tubesC = (h.tubes ?? []).map((t) => {
     const [ux, uy] = dirDeg(t.deg);
-    return { ...t, ux, uy };
+    const [vx, vy] = dirDeg(t.adeg);
+    return { ...t, ux, uy, vx, vy };
   });
   return { ...h, segs, millsC, padsC, tubesC, minX, maxX, minY, maxY };
 }
@@ -445,6 +453,11 @@ function collide(h: Hole, b: B, tick: number, ghost: boolean, note: Note) {
     rect(b, m.x + nx * off, m.y + ny * off, m.ux, m.uy, 0.55, m.side / 2, 0, 0, note);
     rect(b, m.x - nx * off, m.y - ny * off, m.ux, m.uy, 0.55, m.side / 2, 0, 0, note);
     if (millAt(m, tick).block) rect(b, m.x - m.ux * SAIL_OFF, m.y - m.uy * SAIL_OFF, m.ux, m.uy, 0.09, m.gap / 2, 0, 0, note);
+  }
+  // hollow logs: the way in lies beyond its opening, the way out behind its opening; both are solid
+  for (const tb of h.tubesC) {
+    rect(b, tb.a.x + tb.vx * (LOG_LEN / 2 + 0.02), tb.a.y + tb.vy * (LOG_LEN / 2 + 0.02), tb.vx, tb.vy, LOG_LEN / 2, LOG_R, 0, 0, note);
+    rect(b, tb.b.x - tb.ux * (LOG_LEN / 2 + 0.02), tb.b.y - tb.uy * (LOG_LEN / 2 + 0.02), tb.ux, tb.uy, LOG_LEN / 2, LOG_R, 0, 0, note);
   }
   // sliding logs
   for (const mv of h.movers ?? []) {

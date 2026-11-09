@@ -1,7 +1,7 @@
 import ClipperLib from "clipper-lib";
 import type { LakeGolfDiagram } from "@/content/articles/types";
 import { LILY_LAKE } from "@/games/minigolf/lake/course";
-import { SAIL_OFF, ANG, BALL_R, CUP_R, POST_R, TUBE_R, POW, millAt, moverAt, roll, type Hole } from "@/games/minigolf/lake/engine";
+import { SAIL_OFF, LOG_LEN, LOG_R, ANG, BALL_R, CUP_R, POST_R, POW, millAt, moverAt, roll, type Hole } from "@/games/minigolf/lake/engine";
 import { C, Svg } from "./Diagram";
 
 const S = 24; // px per course unit
@@ -122,13 +122,36 @@ export function LakeGolf({ d, alt }: { d: LakeGolfDiagram; alt: string }) {
           </text>
         </g>
       ))}
-      {h.tubesC.map((tb, i) => (
-        <g key={`t${i}`}>
-          <circle cx={X(tb.a.x)} cy={Y(tb.a.y)} r={TUBE_R * S * 1.3} fill="#3b2414" stroke="#9a6232" strokeWidth="4" />
-          <circle cx={X(tb.b.x)} cy={Y(tb.b.y)} r={TUBE_R * S * 1.3} fill="none" stroke="#9a6232" strokeWidth="4" strokeDasharray="5 4" />
-          <path d={`M${X(tb.a.x)},${Y(tb.a.y)} Q${X((tb.a.x + tb.b.x) / 2)},${Y(Math.max(tb.a.y, tb.b.y) + 2)} ${X(tb.b.x)},${Y(tb.b.y)}`} stroke="#9a6232" strokeWidth="2" strokeDasharray="2 6" fill="none" strokeLinecap="round" opacity=".8" />
-        </g>
-      ))}
+      {h.tubesC.map((tb, i) => {
+        // the two hollow logs as the physics has them: the way in beyond its opening at a, the way out behind b
+        const log = (px: number, py: number, dx: number, dy: number, key: string) => {
+          const cx = px + dx * (LOG_LEN / 2 + 0.02);
+          const cy = py + dy * (LOG_LEN / 2 + 0.02);
+          const nx = -dy,
+            ny = dx;
+          const pts = [
+            [LOG_LEN / 2, LOG_R],
+            [LOG_LEN / 2, -LOG_R],
+            [-LOG_LEN / 2, -LOG_R],
+            [-LOG_LEN / 2, LOG_R],
+          ].map(([u, n]) => `${X(cx + dx * u + nx * n).toFixed(1)},${Y(cy + dy * u + ny * n).toFixed(1)}`);
+          const o1 = `${X(px + nx * LOG_R * 0.8).toFixed(1)},${Y(py + ny * LOG_R * 0.8).toFixed(1)}`;
+          const o2 = `${X(px - nx * LOG_R * 0.8).toFixed(1)},${Y(py - ny * LOG_R * 0.8).toFixed(1)}`;
+          return (
+            <g key={key}>
+              <polygon points={pts.join(" ")} fill="#9a6232" stroke="#5c3818" strokeWidth="2" strokeLinejoin="round" />
+              <polyline points={`${o1} ${o2}`} stroke="#2a190d" strokeWidth="5" strokeLinecap="round" />
+            </g>
+          );
+        };
+        return (
+          <g key={`t${i}`}>
+            <path d={`M${X(tb.a.x)},${Y(tb.a.y)} Q${X((tb.a.x + tb.b.x) / 2)},${Y(Math.max(tb.a.y, tb.b.y) + 2)} ${X(tb.b.x)},${Y(tb.b.y)}`} stroke="#9a6232" strokeWidth="2" strokeDasharray="2 6" fill="none" strokeLinecap="round" opacity=".8" />
+            {log(tb.a.x, tb.a.y, tb.vx, tb.vy, "in")}
+            {log(tb.b.x, tb.b.y, -tb.ux, -tb.uy, "out")}
+          </g>
+        );
+      })}
       {h.millsC.map((m, i) => {
         const nx = -m.uy;
         const ny = m.ux;
@@ -168,14 +191,28 @@ export function LakeGolf({ d, alt }: { d: LakeGolfDiagram; alt: string }) {
       {shots.map(({ r, fx, fy, tone: tn }, i) => {
         const path = r.path!;
         const n = path.length / 2;
-        const pts: string[] = [];
-        for (let k = 0; k < n; k += 4) pts.push(`${X(path[k * 2]).toFixed(1)},${Y(path[k * 2 + 1]).toFixed(1)}`);
-        pts.push(`${X(r.x).toFixed(1)},${Y(r.y).toFixed(1)}`);
+        // one line per stretch on the green: a jump through a hollow log starts a new line (the arc shows it)
+        const parts: string[][] = [[]];
+        let lx = path[0],
+          ly = path[1];
+        for (let k = 0; k < n; k++) {
+          const x = path[k * 2],
+            y = path[k * 2 + 1];
+          if (Math.hypot(x - lx, y - ly) > 0.8) parts.push([]);
+          lx = x;
+          ly = y;
+          if (k % 4 === 0 || k === n - 1) parts[parts.length - 1].push(`${X(x).toFixed(1)},${Y(y).toFixed(1)}`);
+        }
+        parts[parts.length - 1].push(`${X(r.x).toFixed(1)},${Y(r.y).toFixed(1)}`);
         const col = tone(tn);
         return (
           <g key={`sh${i}`}>
-            <polyline points={pts.join(" ")} fill="none" stroke={C.ink} strokeOpacity=".35" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1 9" />
-            <polyline points={pts.join(" ")} fill="none" stroke={col} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1 9" />
+            {parts.map((pts, j) => (
+              <g key={j}>
+                <polyline points={pts.join(" ")} fill="none" stroke={C.ink} strokeOpacity=".35" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1 9" />
+                <polyline points={pts.join(" ")} fill="none" stroke={col} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1 9" />
+              </g>
+            ))}
             {r.result !== "cup" && <circle cx={X(r.x)} cy={Y(r.y)} r={BALL_R * S + 6} fill="none" stroke={col} strokeWidth="3" />}
             <circle cx={X(fx)} cy={Y(fy)} r={BALL_R * S + 1} fill="#fff" stroke={C.ink} strokeOpacity=".4" strokeWidth="1.5" />
           </g>

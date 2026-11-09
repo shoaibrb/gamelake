@@ -166,8 +166,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 8, shots: [{ angle: 104, power: 100 }] },
-          alt: "La buca 8 del Lago delle Ninfee vista dall'alto: un green a U con l'acqua in mezzo, la partenza in fondo al braccio sinistro e la buca in fondo al braccio destro. Una corta corsia a sinistra finisce nella bocca scura di un tronco cavo. Una linea tratteggiata verde lime va dalla partenza dentro il tronco, un arco tratteggiato mostra il passaggio all'interno, e la pallina esce dall'uscita tratteggiata sul braccio destro, rotolando fino a un anello verde appena sopra la buca.",
+          diagram: { kind: "lakegolf", hole: 8, shots: [{ angle: 104, power: 85 }] },
+          alt: "La buca 8 del Lago delle Ninfee vista dall'alto: un green a U con l'acqua in mezzo, la partenza in fondo al braccio sinistro e la buca in fondo al braccio destro. Una corta corsia a sinistra finisce nella bocca scura di un tronco cavo. Una linea tratteggiata verde lime va dalla partenza dentro il tronco, un arco tratteggiato mostra il passaggio all'interno, e la pallina esce dall'uscita del tronco sul braccio destro, rotolando fino a un anello verde appena sopra la buca.",
           caption:
             "Buca 8, Tunnel del tronco. Invece di fare tutto il giro della U, un tiro a tutta forza nel tronco cavo a sinistra fa uscire la pallina dall'altra parte, a un tocchetto dalla buca.",
         },

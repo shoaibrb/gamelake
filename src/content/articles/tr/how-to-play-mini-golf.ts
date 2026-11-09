@@ -166,8 +166,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 8, shots: [{ angle: 104, power: 100 }] },
-          alt: "Nilüfer Gölü'nün 8. deliği yukarıdan: ortasında su olan U biçiminde bir yeşil alan; başlangıç sol kolun altında, delik sağ kolun altında. Soldaki kısa bir yan yol, içi boş bir kütüğün karanlık ağzında bitiyor. Limon yeşili noktalı çizgi başlangıçtan kütüğe gidiyor, noktalı bir yay içinden geçişi gösteriyor ve top sağ koldaki kesikli çıkıştan çıkıp deliğin hemen üstündeki yeşil halkaya kadar yuvarlanıyor.",
+          diagram: { kind: "lakegolf", hole: 8, shots: [{ angle: 104, power: 85 }] },
+          alt: "Nilüfer Gölü'nün 8. deliği yukarıdan: ortasında su olan U biçiminde bir yeşil alan; başlangıç sol kolun altında, delik sağ kolun altında. Soldaki kısa bir yan yol, içi boş bir kütüğün karanlık ağzında bitiyor. Limon yeşili noktalı çizgi başlangıçtan kütüğe gidiyor, noktalı bir yay içinden geçişi gösteriyor ve top sağ koldaki çıkış kütüğünden çıkıp deliğin hemen üstündeki yeşil halkaya kadar yuvarlanıyor.",
           caption:
             "8. delik, Kütük Tüneli. U'nun etrafından uzun yoldan gitmek yerine, soldaki içi boş kütüğe tam güçle bir vuruş topu öbür taraftan çıkarır, deliğe küçük bir dokunuş mesafede.",
         },

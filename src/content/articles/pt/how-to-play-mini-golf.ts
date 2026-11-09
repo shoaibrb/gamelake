@@ -166,8 +166,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 8, shots: [{ angle: 104, power: 100 }] },
-          alt: "O buraco 8 do Lago das Vitórias-régias visto de cima: um green em forma de U com água no meio, a saída embaixo no braço esquerdo e o buraco embaixo no braço direito. Uma pista curta à esquerda termina na boca escura de um tronco oco. Uma linha pontilhada verde-limão vai da saída até o tronco, um arco pontilhado mostra a passagem por dentro, e a bola sai pela saída tracejada no braço direito, rolando até um anel verde logo acima do buraco.",
+          diagram: { kind: "lakegolf", hole: 8, shots: [{ angle: 104, power: 85 }] },
+          alt: "O buraco 8 do Lago das Vitórias-régias visto de cima: um green em forma de U com água no meio, a saída embaixo no braço esquerdo e o buraco embaixo no braço direito. Uma pista curta à esquerda termina na boca escura de um tronco oco. Uma linha pontilhada verde-limão vai da saída até o tronco, um arco pontilhado mostra a passagem por dentro, e a bola sai pela saída do tronco no braço direito, rolando até um anel verde logo acima do buraco.",
           caption:
             "Buraco 8, Túnel do tronco. Em vez de dar a volta toda no U, uma tacada com força máxima no tronco oco da esquerda faz a bola sair do outro lado, a um toquinho do buraco.",
         },

@@ -165,8 +165,8 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 8, shots: [{ angle: 104, power: 100 }] },
-          alt: "Hole 8 of Lily Lake from above: a U-shaped green with water in the middle, the tee at the bottom of the left arm and the cup at the bottom of the right arm. A short side lane on the left ends in the dark mouth of a hollow log. A lime dotted line goes from the tee up into the log, a dotted arc shows it travelling through, and it comes out of the dashed exit on the right arm, rolling down to a lime ring just above the cup.",
+          diagram: { kind: "lakegolf", hole: 8, shots: [{ angle: 104, power: 85 }] },
+          alt: "Hole 8 of Lily Lake from above: a U-shaped green with water in the middle, the tee at the bottom of the left arm and the cup at the bottom of the right arm. A short side lane on the left ends in the dark mouth of a hollow log. A lime dotted line goes from the tee up into the log, a dotted arc shows it travelling through, and it comes out of the exit log on the right arm, rolling down to a lime ring just above the cup.",
           caption:
             "Hole 8, Log Tunnel. Instead of the long way round the U, a full-power putt into the hollow log on the left pops the ball out on the far side, a short tap from the cup.",
         },

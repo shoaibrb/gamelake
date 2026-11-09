@@ -166,8 +166,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 8, shots: [{ angle: 104, power: 100 }] },
-          alt: "Bahn 8 des Seerosensees von oben: ein U-förmiges Grün mit Wasser in der Mitte, der Abschlag unten im linken Arm und das Loch unten im rechten Arm. Eine kurze Seitenbahn links endet an der dunklen Öffnung eines hohlen Baumstamms. Eine limettengrüne gepunktete Linie führt vom Abschlag in den Stamm, ein gepunkteter Bogen zeigt den Weg hindurch, und der Ball kommt am gestrichelten Ausgang im rechten Arm heraus und rollt bis zu einem grünen Ring knapp über dem Loch.",
+          diagram: { kind: "lakegolf", hole: 8, shots: [{ angle: 104, power: 85 }] },
+          alt: "Bahn 8 des Seerosensees von oben: ein U-förmiges Grün mit Wasser in der Mitte, der Abschlag unten im linken Arm und das Loch unten im rechten Arm. Eine kurze Seitenbahn links endet an der dunklen Öffnung eines hohlen Baumstamms. Eine limettengrüne gepunktete Linie führt vom Abschlag in den Stamm, ein gepunkteter Bogen zeigt den Weg hindurch, und der Ball kommt am Ausgangsstamm im rechten Arm heraus und rollt bis zu einem grünen Ring knapp über dem Loch.",
           caption:
             "Bahn 8, Baumstammtunnel. Statt den langen Weg um das U zu nehmen, schickt ein Putt mit voller Kraft in den hohlen Stamm links den Ball auf der anderen Seite heraus, nur einen Stupser vom Loch entfernt.",
         },
