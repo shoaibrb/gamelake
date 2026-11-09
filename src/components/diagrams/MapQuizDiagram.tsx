@@ -1,5 +1,5 @@
 import type { MapQuizDiagram } from "@/content/articles/types";
-import { C, Svg } from "./Diagram";
+import type { ReactNode } from "react";
 import world from "@/games/mapquiz/data/lite/world.json";
 import europe from "@/games/mapquiz/data/lite/europe.json";
 import africa from "@/games/mapquiz/data/lite/africa.json";
@@ -22,7 +22,16 @@ const MAPS: Record<MapQuizDiagram["region"], Lite> = {
   "south-america": southAmerica,
   oceania,
 } as Record<MapQuizDiagram["region"], Lite>;
+const C = { lime: "#c8f53b", muted: "#9db7bf" };
 const FILL = { lime: C.lime, teal: "#1fd1c1", orange: "#ff9a3c" };
+/* same frame as the other diagrams (kept here: importing ./Diagram from this file would be a circular import) */
+function Svg({ alt, viewBox, maxWidth, children }: { alt: string; viewBox: string; maxWidth: number; children: ReactNode }) {
+  return (
+    <svg role="img" aria-label={alt} viewBox={viewBox} style={{ width: "100%", maxWidth, height: "auto", display: "block", margin: "0 auto" }}>
+      {children}
+    </svg>
+  );
+}
 
 /* A Map Quiz region map in the guides: the same outlines the game uses (a lighter copy), with marked countries
    lit up and labelled. Server-rendered, so only the map in the picture ends up in the page. */
