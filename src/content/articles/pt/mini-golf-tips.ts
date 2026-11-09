@@ -37,7 +37,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Tente fazer a bola parar a poucas bolas depois do buraco se errar. Assim até o erro deixa um toquinho fácil. Isso se chama **deixar perto**, e é assim que os bons jogadores evitam três tacadas. No Fácil a guia pontilhada longa mostra por onde a bola vai rolar; no Médio ela é curta e no Difícil é com você, então treine logo a sensação do puxão.",
+          text: "Tente fazer a bola parar a poucas bolas depois do buraco se errar. Assim até o erro deixa um toquinho fácil. Isso se chama **deixar perto**, e é assim que os bons jogadores evitam três tacadas. A seta só mostra a direção e a força (verde, amarelo, vermelho), não onde a bola para, então treine logo a sensação do puxão.",
         },
       ],
     },
@@ -50,8 +50,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 15, shots: [{ angle: 74, power: 64 }] },
-          alt: "O buraco 15 do Lago das Vitórias-régias visto de cima: uma pista estreita sai da saída e se abre num green largo e redondo, com setas mostrando rampas que descem até um vale onde fica o buraco, e uma mancha de areia à direita. Uma linha pontilhada verde-limão sai para a direita, raspa na borda direita logo antes de a pista se alargar e faz a curva de volta até o buraco.",
+          diagram: { kind: "lakegolf", hole: 15, shots: [{ angle: 80, power: 77 }] },
+          alt: "O buraco 15 do Lago das Vitórias-régias visto de cima: uma pista estreita sai da saída e se abre num green redondo em forma de flor, com setas mostrando rampas que descem até um vale onde fica o buraco, e uma mancha de areia na pétala do fundo. Uma linha pontilhada verde-limão sai para a direita, raspa na borda direita logo antes de a pista se alargar e faz a curva de volta até o buraco.",
           caption:
             "Buraco 15, O vale: mire pelo lado direito. A bola raspa na borda direita logo antes de a pista se abrir, e a descida para o vale a leva até o buraco.",
         },
@@ -175,7 +175,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Comece no Fácil, onde uma guia pontilhada longa mostra por onde cada tacada vai rolar, depois passe para o Médio e o Difícil, e experimente o Diário para comparar a sua pontuação com a de todo mundo. É novo no jogo? Comece por [como jogar mini golf](/pt/guias/como-jogar-mini-golf/).",
+          text: "Comece no Fácil, os 9 primeiros buracos, depois passe para o Médio e o Difícil, e experimente o Diário para comparar a sua pontuação com a de todo mundo. É novo no jogo? Comece por [como jogar mini golf](/pt/guias/como-jogar-mini-golf/).",
         },
       ],
     },

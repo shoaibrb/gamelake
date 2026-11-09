@@ -154,7 +154,7 @@ const article: TranslatedArticle = {
           items: [
             "**Vuruş:** topundan geriye doğru, sapan gibi sürükle. Ne kadar çok çekersen vuruş o kadar güçlü olur; vurmak için bırak. Bilgisayarda ok tuşları nişan alır ve gücü ayarlar, Boşluk vurur.",
             "**Kamera:** kamerayı çevirmek için başka herhangi bir yeri sürükle, yakınlaştırmak için iki parmakla sıkıştır (ya da fare tekerleğini kullan). 🔭 ileriye, sıradaki deliğe bakar; ⟲ kamerayı topuna geri getirir.",
-            "**Kolay** ilk 9 deliktir (1–9) ve topun nereye yuvarlanacağını gösteren uzun bir noktalı kılavuz vardır. **Orta** 18 deliğin tamamıdır ve kılavuz kısadır. **Zor** kılavuzsuz 18 deliktir ve top 8 yerine 6 vuruştan sonra alınır.",
+            "**Kolay** ilk 9 deliktir (1–9) ve bitirince 10–18. deliklerle devam edebilirsin. **Orta** 18 deliğin tamamıdır. **Zor** yine 18 deliktir ve top 8 yerine 6 vuruştan sonra alınır. Her modda bir ok nişanı ve gücü gösterir: yeşil hafif, sarı orta, kırmızı tam güç.",
             "**Günlük:** parkurdan art arda altı delik; her gün herkes için aynıdır, böylece skorları karşılaştırabilirsin.",
             "**Klasik:** eski 2D oyun hâlâ orada. Şimdilik aynı cihazda 2–4 oyuncu oynamak ya da online yarışmak için orası var.",
             "**Öğret:** Hops gerçek fizikle bir vuruş planlar, çizgiyi sahaya çizer ve açıklar. Öğret'in yardım ettiği turlar alıştırma sayılır.",

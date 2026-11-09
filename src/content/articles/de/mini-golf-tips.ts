@@ -37,7 +37,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Ziel so, dass der Ball bei einem Fehlschlag ein paar Balllängen hinter dem Loch liegen bleibt. Dann bleibt selbst nach dem Fehlschlag ein leichter Stupser. Das nennt man **Lag-Putt**, und so vermeiden gute Spieler drei Putts. Auf Leicht zeigt die lange gepunktete Hilfslinie, wohin der Ball rollt; auf Mittel ist sie kurz, und auf Schwer schätzt du selbst, also übe das Gefühl fürs Ziehen früh.",
+          text: "Ziel so, dass der Ball bei einem Fehlschlag ein paar Balllängen hinter dem Loch liegen bleibt. Dann bleibt selbst nach dem Fehlschlag ein leichter Stupser. Das nennt man **Lag-Putt**, und so vermeiden gute Spieler drei Putts. Der Pfeil zeigt nur Richtung und Stärke (Grün, Gelb, Rot), nicht wo der Ball liegen bleibt, also übe das Gefühl fürs Ziehen früh.",
         },
       ],
     },
@@ -50,8 +50,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 15, shots: [{ angle: 74, power: 64 }] },
-          alt: "Bahn 15 des Seerosensees von oben: Eine schmale Bahn vom Abschlag öffnet sich zu einem breiten, runden Grün; Winkelpfeile zeigen Hänge, die in eine Mulde mit dem Loch hinabführen, rechts liegt ein Sandfleck. Eine limettengrüne gepunktete Linie startet nach rechts, streift die rechte Bande kurz bevor die Bahn breiter wird, und biegt zurück ins Loch.",
+          diagram: { kind: "lakegolf", hole: 15, shots: [{ angle: 80, power: 77 }] },
+          alt: "Bahn 15 des Seerosensees von oben: Eine schmale Bahn vom Abschlag öffnet sich zu einem runden Grün in Blütenform; Winkelpfeile zeigen Hänge, die in eine Mulde mit dem Loch hinabführen, auf dem hinteren Blütenblatt liegt ein Sandfleck. Eine limettengrüne gepunktete Linie startet nach rechts, streift die rechte Bande kurz bevor die Bahn breiter wird, und biegt zurück ins Loch.",
           caption:
             "Bahn 15, Das Tal: Ziel auf die rechte Seite. Der Ball streift die rechte Bande kurz bevor die Bahn breiter wird, und der Hang in die Mulde trägt ihn ins Loch.",
         },
@@ -175,7 +175,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Fang auf Leicht an, wo eine lange gepunktete Hilfslinie zeigt, wohin jeder Putt rollt, steig dann auf Mittel und Schwer um und probier den Modus Täglich, um dein Ergebnis mit allen anderen zu vergleichen. Neu im Spiel? Fang mit den [Minigolf-Regeln](/de/ratgeber/minigolf-regeln/) an.",
+          text: "Fang auf Leicht an, den ersten 9 Bahnen, steig dann auf Mittel und Schwer um und probier den Modus Täglich, um dein Ergebnis mit allen anderen zu vergleichen. Neu im Spiel? Fang mit den [Minigolf-Regeln](/de/ratgeber/minigolf-regeln/) an.",
         },
       ],
     },

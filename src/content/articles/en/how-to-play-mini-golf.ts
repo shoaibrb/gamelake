@@ -153,7 +153,7 @@ const article: Article = {
           items: [
             "**Putting:** drag back from your ball, like a slingshot. The further you pull, the harder the putt; let go to putt. On a computer, the arrow keys aim and set the power, and Space putts.",
             "**Camera:** drag anywhere else to turn the camera, and pinch (or use the mouse wheel) to zoom. 🔭 looks ahead up the course to the next hole, and ⟲ brings the camera back to your ball.",
-            "**Easy** is the front nine (holes 1–9) with a long dotted guide that shows where the putt will roll. **Medium** is all 18 holes with a short guide. **Hard** is all 18 with no guide, and the ball is picked up after 6 strokes instead of 8.",
+            "**Easy** is the front nine (holes 1–9), and when you finish you can keep going to holes 10–18. **Medium** is all 18 holes. **Hard** is all 18, and the ball is picked up after 6 strokes instead of 8. In every mode an arrow shows your aim and power: green is soft, yellow medium, red full.",
             "**Daily:** six holes in a row from the course, the same for everyone each day, so you can compare scores.",
             "**Classic:** the original 2D game is still there. That's where you play with 2–4 players on one device or race someone online, for now.",
             "**Teach me:** Hops plans a putt with the real physics, draws the line on the course and explains it. Rounds where Teach me helped count as practice.",

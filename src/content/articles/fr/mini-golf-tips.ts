@@ -37,7 +37,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Visez pour que la balle, si elle rate, s'arrête quelques longueurs de balle après le trou. Même le raté laisse alors un petit putt facile. C'est ce qu'on appelle **approcher** le putt, et c'est comme ça que les bons joueurs évitent les trois putts. En Facile, le long guide en pointillés montre où la balle va rouler ; en Moyen il est court, et en Difficile c'est à vous de juger, alors travaillez tôt la sensation du tir.",
+          text: "Visez pour que la balle, si elle rate, s'arrête quelques longueurs de balle après le trou. Même le raté laisse alors un petit putt facile. C'est ce qu'on appelle **approcher** le putt, et c'est comme ça que les bons joueurs évitent les trois putts. La flèche ne montre que la direction et la force (vert, jaune, rouge), pas l'endroit où la balle s'arrête, alors travaillez tôt la sensation du tir.",
         },
       ],
     },
@@ -50,8 +50,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 15, shots: [{ angle: 74, power: 64 }] },
-          alt: "Le trou 15 du Lac aux Nénuphars vu du dessus : une piste étroite part du départ et s'ouvre sur un large green rond, avec des chevrons montrant des pentes qui descendent vers un creux où se trouve le trou, et une tache de sable à droite. Une ligne pointillée vert citron part vers la droite, frôle la bordure droite juste avant que la piste ne s'élargisse, puis revient en courbe jusque dans le trou.",
+          diagram: { kind: "lakegolf", hole: 15, shots: [{ angle: 80, power: 77 }] },
+          alt: "Le trou 15 du Lac aux Nénuphars vu du dessus : une piste étroite part du départ et s'ouvre sur un green rond en forme de fleur, avec des chevrons montrant des pentes qui descendent vers un creux où se trouve le trou, et une tache de sable sur le pétale du fond. Une ligne pointillée vert citron part vers la droite, frôle la bordure droite juste avant que la piste ne s'élargisse, puis revient en courbe jusque dans le trou.",
           caption:
             "Trou 15, La vallée : visez le côté droit. La balle frôle la bordure droite juste avant que la piste ne s'ouvre, et la pente vers le creux l'emmène dans le trou.",
         },
@@ -175,7 +175,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Commencez en Facile, où un long guide en pointillés montre où roulera chaque putt, puis passez en Moyen et en Difficile, et essayez le Quotidien pour comparer votre score avec celui des autres. Vous découvrez le jeu ? Commencez par les [règles du mini-golf](/fr/guides/regles-du-mini-golf/).",
+          text: "Commencez en Facile, les 9 premiers trous, puis passez en Moyen et en Difficile, et essayez le Quotidien pour comparer votre score avec celui des autres. Vous découvrez le jeu ? Commencez par les [règles du mini-golf](/fr/guides/regles-du-mini-golf/).",
         },
       ],
     },

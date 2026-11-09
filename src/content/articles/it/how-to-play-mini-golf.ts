@@ -154,7 +154,7 @@ const article: TranslatedArticle = {
           items: [
             "**Tirare:** trascina all'indietro dalla tua pallina, come una fionda. Più tiri indietro, più forte è il colpo; lascia per tirare. Al computer le frecce mirano e regolano la forza, e Spazio tira.",
             "**Telecamera:** trascina in qualsiasi altro punto per girare la telecamera e pizzica (o usa la rotellina) per lo zoom. 🔭 guarda avanti, verso la buca successiva, e ⟲ riporta la telecamera sulla tua pallina.",
-            "**Facile** sono le prime 9 buche (dalla 1 alla 9) con una lunga guida tratteggiata che mostra dove rotolerà la pallina. **Medio** sono tutte e 18 con una guida corta. **Difficile** sono tutte e 18 senza guida, e la pallina viene raccolta dopo 6 colpi invece di 8.",
+            "**Facile** sono le prime 9 buche (dalla 1 alla 9), e alla fine puoi continuare con le buche 10–18. **Medio** sono tutte e 18. **Difficile** sono tutte e 18, e la pallina viene raccolta dopo 6 colpi invece di 8. In ogni modalità una freccia mostra mira e forza: verde è leggero, giallo medio, rosso al massimo.",
             "**Ogni giorno:** sei buche di fila del percorso, uguali per tutti ogni giorno, così puoi confrontare i punteggi.",
             "**Classico:** il gioco originale in 2D c'è ancora. Per ora è lì che giochi in 2–4 sullo stesso dispositivo o fai una sfida online.",
             "**Insegnami:** Hops prepara un tiro con la vera fisica, disegna la linea sul percorso e te lo spiega. I giri in cui Insegnami ti ha aiutato contano come allenamento.",

@@ -154,7 +154,7 @@ const article: TranslatedArticle = {
           items: [
             "**Putten:** Zieh von deinem Ball nach hinten, wie bei einer Schleuder. Je weiter du ziehst, desto fester der Putt; lass los zum Putten. Am Computer zielst du mit den Pfeiltasten und stellst die Stärke ein, die Leertaste puttet.",
             "**Kamera:** Zieh irgendwo anders, um die Kamera zu drehen, und zoome mit zwei Fingern (oder dem Mausrad). 🔭 schaut voraus bis zur nächsten Bahn, ⟲ holt die Kamera zurück zu deinem Ball.",
-            "**Leicht** sind die ersten 9 Bahnen (1–9) mit einer langen gepunkteten Hilfslinie, die zeigt, wohin der Ball rollt. **Mittel** sind alle 18 Bahnen mit einer kurzen Hilfslinie. **Schwer** sind alle 18 ohne Hilfslinie, und der Ball wird schon nach 6 statt 8 Schlägen aufgehoben.",
+            "**Leicht** sind die ersten 9 Bahnen (1–9), danach kannst du mit den Bahnen 10–18 weitermachen. **Mittel** sind alle 18 Bahnen. **Schwer** sind alle 18, und der Ball wird schon nach 6 statt 8 Schlägen aufgehoben. In jedem Modus zeigt ein Pfeil Richtung und Stärke: Grün ist sanft, Gelb mittel, Rot volle Kraft.",
             "**Täglich:** sechs Bahnen hintereinander aus dem Platz, jeden Tag dieselben für alle, damit ihr eure Ergebnisse vergleichen könnt.",
             "**Klassisch:** Das ursprüngliche 2D-Spiel gibt es weiterhin. Dort spielst du vorerst mit 2–4 Spielern an einem Gerät oder ein Online-Rennen.",
             "**Zeig's mir:** Hops plant einen Putt mit der echten Physik, zeichnet die Linie auf den Platz und erklärt sie. Runden, in denen Zeig's mir geholfen hat, zählen als Training.",

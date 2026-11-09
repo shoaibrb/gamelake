@@ -37,7 +37,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Iskalarsa topun deliği birkaç top boyu geçip durmasını hedefle. Böylece ıska bile kolay bir dokunuş bırakır. Buna **yaklaştırma** denir ve iyi oyuncular üç vuruştan böyle kaçınır. Kolay'da uzun noktalı kılavuz topun nereye yuvarlanacağını gösterir; Orta'da kısadır, Zor'da ise kararı sen verirsin, o yüzden çekiş hissine erkenden alış.",
+          text: "Iskalarsa topun deliği birkaç top boyu geçip durmasını hedefle. Böylece ıska bile kolay bir dokunuş bırakır. Buna **yaklaştırma** denir ve iyi oyuncular üç vuruştan böyle kaçınır. Ok yalnızca yönü ve gücü gösterir (yeşil, sarı, kırmızı), topun nerede duracağını göstermez, o yüzden çekiş hissine erkenden alış.",
         },
       ],
     },
@@ -50,8 +50,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 15, shots: [{ angle: 74, power: 64 }] },
-          alt: "Nilüfer Gölü'nün 15. deliği yukarıdan: başlangıçtan çıkan dar bir yol geniş, yuvarlak bir yeşil alana açılıyor; oklar deliğin bulunduğu çukura inen eğimleri gösteriyor, sağda bir kum alanı var. Limon yeşili noktalı çizgi sağa doğru çıkıyor, yol genişlemeden hemen önce sağ kenarlığı sıyırıyor ve kıvrılıp deliğe giriyor.",
+          diagram: { kind: "lakegolf", hole: 15, shots: [{ angle: 80, power: 77 }] },
+          alt: "Nilüfer Gölü'nün 15. deliği yukarıdan: başlangıçtan çıkan dar bir yol çiçek biçiminde yuvarlak bir yeşil alana açılıyor; oklar deliğin bulunduğu çukura inen eğimleri gösteriyor, uzaktaki yaprakta bir kum alanı var. Limon yeşili noktalı çizgi sağa doğru çıkıyor, yol genişlemeden hemen önce sağ kenarlığı sıyırıyor ve kıvrılıp deliğe giriyor.",
           caption:
             "15. delik, Vadi: sağ taraftan nişan al. Top, yol açılmadan hemen önce sağ kenarlığı sıyırır ve çukura inen eğim onu deliğe taşır.",
         },
@@ -175,7 +175,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Her vuruşun nereye yuvarlanacağını uzun noktalı bir kılavuzun gösterdiği Kolay'da başla, sonra Orta ve Zor'a geç; skorunu herkesinkiyle karşılaştırmak için de Günlük'ü dene. Oyunda yeni misin? [Mini golf nasıl oynanır](/tr/rehberler/mini-golf-nasil-oynanir/) yazısıyla başla.",
+          text: "İlk 9 delikten oluşan Kolay'da başla, sonra Orta ve Zor'a geç; skorunu herkesinkiyle karşılaştırmak için de Günlük'ü dene. Oyunda yeni misin? [Mini golf nasıl oynanır](/tr/rehberler/mini-golf-nasil-oynanir/) yazısıyla başla.",
         },
       ],
     },

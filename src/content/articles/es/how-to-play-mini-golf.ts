@@ -154,7 +154,7 @@ const article: TranslatedArticle = {
           items: [
             "**Golpear:** arrastra hacia atrás desde tu bola, como un tirachinas. Cuanto más arrastras, más fuerte es el golpe; suelta para golpear. En el ordenador, las flechas apuntan y eligen la fuerza, y Espacio golpea.",
             "**Cámara:** arrastra en cualquier otro sitio para girar la cámara y pellizca (o usa la rueda del ratón) para el zoom. 🔭 mira adelante hacia el siguiente hoyo y ⟲ devuelve la cámara a tu bola.",
-            "**Fácil** son los 9 primeros hoyos (del 1 al 9) con una guía de puntos larga que muestra por dónde rodará la bola. **Medio** son los 18 hoyos con una guía corta. **Difícil** son los 18 sin guía, y la bola se recoge tras 6 golpes en vez de 8.",
+            "**Fácil** son los 9 primeros hoyos (del 1 al 9), y al terminar puedes seguir con los hoyos 10–18. **Medio** son los 18 hoyos. **Difícil** son los 18, y la bola se recoge tras 6 golpes en vez de 8. En todos los modos una flecha muestra la dirección y la fuerza: verde es suave, amarillo medio y rojo a tope.",
             "**Diario:** seis hoyos seguidos del recorrido, los mismos para todos cada día, para comparar resultados.",
             "**Clásico:** el juego original en 2D sigue ahí. De momento, ahí es donde juegas de 2 a 4 en un mismo dispositivo o echas una carrera online.",
             "**Enséñame:** Hops planea un golpe con la física real, dibuja la línea en el campo y te lo explica. Las rondas en las que Enséñame te ayudó cuentan como práctica.",

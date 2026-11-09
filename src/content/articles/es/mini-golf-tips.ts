@@ -37,7 +37,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Intenta que, si falla, la bola acabe unas pocas bolas más allá del hoyo. Así hasta el fallo te deja un toquecito fácil. Es lo que se llama **dejarla cerca**, y así evitan los buenos jugadores los tres golpes. En Fácil la guía de puntos larga muestra por dónde rodará la bola; en Medio es corta y en Difícil lo calculas tú, así que practica pronto el tacto del arrastre.",
+          text: "Intenta que, si falla, la bola acabe unas pocas bolas más allá del hoyo. Así hasta el fallo te deja un toquecito fácil. Es lo que se llama **dejarla cerca**, y así evitan los buenos jugadores los tres golpes. La flecha solo muestra la dirección y la fuerza (verde, amarillo, rojo), no dónde se para la bola, así que practica pronto el tacto del arrastre.",
         },
       ],
     },
@@ -50,8 +50,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 15, shots: [{ angle: 74, power: 64 }] },
-          alt: "El hoyo 15 del Lago de los Nenúfares desde arriba: una pista estrecha que sale de la salida y se abre en un green ancho y redondo, con galones que muestran cuestas que bajan hasta una hondonada donde está el hoyo, y una mancha de arena a la derecha. Una línea de puntos lima sale hacia la derecha, roza el borde derecho justo antes de que la pista se ensanche y se curva de vuelta hasta el hoyo.",
+          diagram: { kind: "lakegolf", hole: 15, shots: [{ angle: 80, power: 77 }] },
+          alt: "El hoyo 15 del Lago de los Nenúfares desde arriba: una pista estrecha que sale de la salida y se abre en un green redondo con forma de flor, con galones que muestran cuestas que bajan hasta una hondonada donde está el hoyo, y una mancha de arena en el pétalo del fondo. Una línea de puntos lima sale hacia la derecha, roza el borde derecho justo antes de que la pista se ensanche y se curva de vuelta hasta el hoyo.",
           caption:
             "Hoyo 15, El valle: apunta por el lado derecho. La bola roza el borde derecho justo antes de que la pista se abra, y la bajada hacia la hondonada la lleva al hoyo.",
         },
@@ -175,7 +175,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Empieza en Fácil, donde una guía de puntos larga muestra por dónde rodará cada golpe, sube luego a Medio y Difícil, y prueba el Diario para comparar tu resultado con el de todos los demás. ¿Eres nuevo? Empieza por las [reglas del minigolf](/es/guias/reglas-del-minigolf/).",
+          text: "Empieza en Fácil, los 9 primeros hoyos, sube luego a Medio y Difícil, y prueba el Diario para comparar tu resultado con el de todos los demás. ¿Eres nuevo? Empieza por las [reglas del minigolf](/es/guias/reglas-del-minigolf/).",
         },
       ],
     },

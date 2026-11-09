@@ -36,8 +36,9 @@ const DRAG = 0.2;
 const G = 9;
 const PAD_ACC = 26;
 const E_RAIL = 0.78;
-const E_POST = 0.95;
-const POST_KICK = 0.8;
+/** Bumpers kick like pinball bumpers: the ball leaves faster than it came, plus a push. */
+const E_POST = 1.05;
+const POST_KICK = 2.8;
 const E_BLOCK = 0.7;
 /** A ball slower than this over the cup drops in (only a fast one skips across). */
 const CAPTURE = 3.4;

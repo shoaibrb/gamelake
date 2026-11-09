@@ -36,7 +36,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Aim to have the ball finish a few ball lengths past the cup if it misses. Then even the miss leaves an easy tap-in. This is called **lagging** the putt, and it's how good players avoid three-putts. On Easy the long dotted guide shows where the ball will roll; on Medium it's short, and on Hard you judge it yourself, so practise the feel of the pull early.",
+          text: "Aim to have the ball finish a few ball lengths past the cup if it misses. Then even the miss leaves an easy tap-in. This is called **lagging** the putt, and it's how good players avoid three-putts. The arrow only shows the line and the power (green, yellow, red), not where the ball stops, so practise the feel of the pull early.",
         },
       ],
     },
@@ -49,8 +49,8 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 15, shots: [{ angle: 74, power: 64 }] },
-          alt: "Hole 15 of Lily Lake from above: a narrow lane from the tee opens into a wide round green, with chevrons showing slopes running down into a dip where the cup sits, and a sand patch on the right. A lime dotted line leaves the tee to the right, glances off the right rail just before the lane widens, and curves back into the cup.",
+          diagram: { kind: "lakegolf", hole: 15, shots: [{ angle: 80, power: 77 }] },
+          alt: "Hole 15 of Lily Lake from above: a narrow lane from the tee opens into a round, flower-shaped green, with chevrons showing slopes running down into a dip where the cup sits, and a sand patch on the far petal. A lime dotted line leaves the tee to the right, glances off the right rail just before the lane widens, and curves back into the cup.",
           caption:
             "Hole 15, The Valley: aim up the right side. The ball glances off the right rail just before the lane opens out, and the slope into the dip carries it into the cup.",
         },
@@ -174,7 +174,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Start on Easy, where a long dotted guide shows where each putt will roll, then move up to Medium and Hard, and try the Daily to compare your score with everyone else's. New to the game? Start with [how to play mini golf](/guides/how-to-play-mini-golf/).",
+          text: "Start on Easy, the front nine, then move up to Medium and Hard, and try the Daily to compare your score with everyone else's. New to the game? Start with [how to play mini golf](/guides/how-to-play-mini-golf/).",
         },
       ],
     },

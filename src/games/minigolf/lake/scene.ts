@@ -119,6 +119,7 @@ export class LakeScene {
   private trailPts: THREE.Vector3[] = [];
   private aimDots: THREE.InstancedMesh;
   private arrow: THREE.Mesh;
+  private arrowHead: THREE.Mesh;
   private lessonLine: THREE.Line;
   private lessonEnd: THREE.Mesh;
   private billboard: THREE.Group;
@@ -181,20 +182,25 @@ export class LakeScene {
     this.aimDots.count = 0;
     this.aimDots.frustumCulled = false;
     sc.add(this.aimDots);
-    const arrowShape = new THREE.Shape();
-    arrowShape.moveTo(-0.07, 0);
-    arrowShape.lineTo(0.07, 0);
-    arrowShape.lineTo(0.07, 0.75);
-    arrowShape.lineTo(0.2, 0.75);
-    arrowShape.lineTo(0, 1);
-    arrowShape.lineTo(-0.2, 0.75);
-    arrowShape.lineTo(-0.07, 0.75);
-    arrowShape.closePath();
-    const ag = new THREE.ShapeGeometry(arrowShape);
-    ag.rotateX(-Math.PI / 2);
-    this.arrow = new THREE.Mesh(ag, new THREE.MeshBasicMaterial({ color: "#c8f53b", transparent: true, opacity: 0.95, depthWrite: false }));
-    this.arrow.visible = false;
-    sc.add(this.arrow);
+    // the aim arrow: a shaft (stretched to the power) and a head at its tip, both flat and drawn on top
+    const arrowMat = () => new THREE.MeshBasicMaterial({ color: "#3ddc5a", depthTest: false, transparent: true, opacity: 0.95 });
+    const sg = new THREE.PlaneGeometry(1, 0.17);
+    sg.rotateX(-Math.PI / 2);
+    this.arrow = new THREE.Mesh(sg, arrowMat());
+    const head = new THREE.Shape();
+    head.moveTo(0, -0.26);
+    head.lineTo(0.5, 0);
+    head.lineTo(0, 0.26);
+    head.closePath();
+    const hg = new THREE.ShapeGeometry(head);
+    hg.rotateX(-Math.PI / 2);
+    this.arrowHead = new THREE.Mesh(hg, arrowMat());
+    for (const m of [this.arrow, this.arrowHead]) {
+      m.renderOrder = 20;
+      m.visible = false;
+      m.frustumCulled = false;
+      sc.add(m);
+    }
     this.lessonLine = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineDashedMaterial({ color: "#c8f53b", dashSize: 0.18, gapSize: 0.14 }));
     this.lessonLine.frustumCulled = false;
     this.lessonLine.visible = false;
@@ -272,11 +278,11 @@ export class LakeScene {
     m.cream = new THREE.MeshStandardMaterial({ color: "#fff1d6", roughness: 0.6 });
     m.red = new THREE.MeshStandardMaterial({ color: "#e8414f", roughness: 0.5 });
     m.white = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.4 });
-    m.sand = new THREE.MeshStandardMaterial({ color: "#f3d899", roughness: 1 });
+    m.sand = new THREE.MeshStandardMaterial({ color: "#f3d899", roughness: 1, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
     m.sandIsle = new THREE.MeshStandardMaterial({ color: "#f6dea1", roughness: 1 });
     m.cup = new THREE.MeshStandardMaterial({ color: "#0f2a1d" });
-    m.pond = new THREE.MeshStandardMaterial({ color: "#2fb6da", roughness: 0.2, metalness: 0.1 });
-    m.pondRim = new THREE.MeshStandardMaterial({ color: "#c9b48a", roughness: 0.9 });
+    m.pond = new THREE.MeshStandardMaterial({ color: "#2fb6da", roughness: 0.2, metalness: 0.1, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 });
+    m.pondRim = new THREE.MeshStandardMaterial({ color: "#c9b48a", roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
     m.leaf = new THREE.MeshStandardMaterial({ color: "#3fb24a", roughness: 0.8 });
     m.trunk = new THREE.MeshStandardMaterial({ color: "#8a5a2b", roughness: 0.9 });
     m.lily = new THREE.MeshStandardMaterial({ color: "#4cbf55", roughness: 0.8, side: THREE.DoubleSide });
@@ -310,7 +316,7 @@ export class LakeScene {
       },
       false,
     );
-    m.pad = new THREE.MeshStandardMaterial({ map: pad, transparent: true, roughness: 0.5, emissive: "#ff9a3d", emissiveIntensity: 0.25, depthWrite: false });
+    m.pad = new THREE.MeshStandardMaterial({ map: pad, transparent: true, roughness: 0.5, emissive: "#ff9a3d", emissiveIntensity: 0.25, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
     const q = canvasTex(
       128,
       128,
@@ -377,14 +383,36 @@ export class LakeScene {
         const n = nearest(h, cx, cy);
         if (n.d > cell * 0.75) continue;
         const arr = groups.felt;
-        const corners = [
-          [x0, y0],
-          [x0 + cell, y0],
-          [x0 + cell, y0 + cell],
-          [x0, y0 + cell],
-        ].map(([x, y]) => [x, heightAt(h, x, y), -y]);
-        const [a, b, cc, d] = corners;
-        arr.push(...a, ...b, ...cc, ...a, ...cc, ...d);
+        const lift = (x: number, y: number) => [x, heightAt(h, x, y), -y];
+        if (n.d < -cell * 0.75) {
+          // wholly inside: one square
+          const [a, b, cc, d] = [
+            [x0, y0],
+            [x0 + cell, y0],
+            [x0 + cell, y0 + cell],
+            [x0, y0 + cell],
+          ].map(([x, y]) => lift(x, y));
+          arr.push(...a, ...b, ...cc, ...a, ...cc, ...d);
+          continue;
+        }
+        // on the edge: the square cut exactly to the inside of the rails (no grass pokes through a rail)
+        const sq: Poly = [
+          { X: Math.round(x0 * S), Y: Math.round(y0 * S) },
+          { X: Math.round((x0 + cell) * S), Y: Math.round(y0 * S) },
+          { X: Math.round((x0 + cell) * S), Y: Math.round((y0 + cell) * S) },
+          { X: Math.round(x0 * S), Y: Math.round((y0 + cell) * S) },
+        ];
+        for (const e of clip([sq], inner, ClipperLib.ClipType.ctIntersection)) {
+          const pts = e.outer.map((q) => new THREE.Vector2(q.X / S, q.Y / S));
+          if (pts.length < 3) continue;
+          for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(pts, [])) {
+            // keep every triangle facing up (counter-clockwise in game x/y, like the squares)
+            const [a, b, c] = [pts[i], pts[j], pts[k]];
+            const ccw = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x) > 0;
+            const [p1, p2, p3] = ccw ? [a, b, c] : [a, c, b];
+            arr.push(...lift(p1.x, p1.y), ...lift(p2.x, p2.y), ...lift(p3.x, p3.y));
+          }
+        }
       }
     for (const k of Object.keys(groups)) {
       if (!groups[k].length) continue;
@@ -769,58 +797,32 @@ export class LakeScene {
   }
 
   /**
-   * The aim: one line of dots from the ball. Its length is the power (longer = harder) and so is its colour
-   * (green, yellow, orange). With a guide it follows the real roll, bounces included; without one (Hard) it
-   * runs straight along the aim.
+   * The aim: one arrow from the ball the way the putt goes. Its length is the power, and so is its colour:
+   * green soft, yellow medium, red full. Drawn on top of everything, so it never sinks into a slope.
    */
   setAim(hole: Hole, aim: AimView) {
-    this.arrow.visible = false;
+    this.aimDots.count = 0;
     if (!aim) {
-      this.aimDots.count = 0;
+      this.arrow.visible = false;
+      this.arrowHead.visible = false;
       return;
     }
-    const col = new THREE.Color(aim.p < 0.4 ? "#c8f53b" : aim.p < 0.75 ? "#ffc93c" : "#ff6b2c");
-    const m = new THREE.Matrix4();
-    let n = 0;
-    const put = (x: number, y: number, k: number) => {
-      // dots shrink a little towards the end of the line
-      const sc = 1.25 - Math.min(0.55, k * 0.02);
-      m.makeScale(sc, sc, sc).setPosition(x, heightAt(hole, x, y) + 0.08, -y);
-      this.aimDots.setMatrixAt(n, m);
-      this.aimDots.setColorAt(n, col);
-      n++;
-    };
-    const step = 0.34;
-    if (aim.guide) {
-      let dist = 0;
-      let next = 0.3;
-      let lx = aim.guide[0],
-        ly = aim.guide[1];
-      for (let k = 1; k * 2 + 1 < aim.guide.length && n < 60; k++) {
-        const x = aim.guide[k * 2],
-          y = aim.guide[k * 2 + 1];
-        dist += Math.hypot(x - lx, y - ly);
-        lx = x;
-        ly = y;
-        if (dist > aim.guideLen) break;
-        if (dist >= next) {
-          next += step;
-          put(x, y, n);
-        }
-      }
-    } else {
-      const dx = Math.cos(aim.a);
-      const dy = Math.sin(aim.a);
-      for (let d = 0.3; d <= aim.guideLen && n < 60; d += step) {
-        const x = aim.x + dx * d;
-        const y = aim.y + dy * d;
-        if (nearest(hole, x, y).d > -0.05) break;
-        put(x, y, n);
-      }
-    }
-    this.aimDots.count = n;
-    this.aimDots.instanceMatrix.needsUpdate = true;
-    if (this.aimDots.instanceColor) this.aimDots.instanceColor.needsUpdate = true;
+    const h = heightAt(hole, aim.x, aim.y) + 0.1;
+    const dx = Math.cos(aim.a);
+    const dy = Math.sin(aim.a);
+    const len = 0.6 + aim.p * 3.4;
+    const col = aim.p < 0.4 ? "#3ddc5a" : aim.p < 0.75 ? "#ffd23c" : "#ff3b3b";
+    const yaw = Math.atan2(dy, dx);
+    const start = BALL_R + 0.12;
+    const shaft = Math.max(0.05, len - 0.5);
+    this.arrow.visible = this.arrowHead.visible = true;
+    this.arrow.scale.set(shaft, 1, 1);
+    this.arrow.position.copy(W3(aim.x + dx * (start + shaft / 2), aim.y + dy * (start + shaft / 2), h));
+    this.arrow.rotation.set(0, yaw, 0);
+    this.arrowHead.position.copy(W3(aim.x + dx * (start + shaft), aim.y + dy * (start + shaft), h));
+    this.arrowHead.rotation.set(0, yaw, 0);
+    (this.arrow.material as THREE.MeshBasicMaterial).color.set(col);
+    (this.arrowHead.material as THREE.MeshBasicMaterial).color.set(col);
   }
 
   setLesson(hole: Hole, path: Float32Array | null) {

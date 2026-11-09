@@ -34,7 +34,6 @@ import {
   mulligan,
   newCard,
   playShot,
-  roll,
   scoreName,
   starsFor,
   total,
@@ -65,16 +64,6 @@ const MAX_STROKES: Record<LakeMode, number> = {
   medium: 8,
   hard: 6,
   daily: 8,
-};
-/**
- * The aim line: its length grows with the power, up to `max` units at full power; `roll` = it follows the real
- * roll (bounces included), otherwise (Hard) it just runs straight along the aim.
- */
-const GUIDE: Record<LakeMode, { max: number; roll: boolean }> = {
-  easy: { max: 8, roll: true },
-  medium: { max: 4.5, roll: true },
-  hard: { max: 4, roll: false },
-  daily: { max: 4.5, roll: true },
 };
 const ITEM_ICON: Record<Item, string> = {
   ghost: "👻",
@@ -903,30 +892,8 @@ export function Lake({
       const aim = gg.aim;
       if (aim && !rl && !gg.busy) {
         const a = Math.round(aim.a) % ANG;
-        const p = Math.max(1, Math.round(aim.p * POW));
-        const key = `${a}:${p}:${gg.armed}:${Math.floor(gg.tick / 6)}`;
-        const gd = GUIDE[gg.mode];
-        const guideLen = 0.7 + aim.p * (gd.max - 0.7);
-        if (gd.roll && key !== gg.guideKey) {
-          gg.guideKey = key;
-          gg.guide = roll(
-            h,
-            gg.card.x,
-            gg.card.y,
-            { a, p, t: Math.floor(gg.tick), item: gg.armed },
-            true,
-            true,
-          ).path;
-        }
         const r = (a / ANG) * Math.PI * 2;
-        sc.setAim(h, {
-          x: gg.card.x,
-          y: gg.card.y,
-          a: r,
-          p: aim.p,
-          guide: gd.roll ? gg.guide : null,
-          guideLen,
-        });
+        sc.setAim(h, { x: gg.card.x, y: gg.card.y, a: r, p: aim.p, guide: null, guideLen: 0 });
       } else sc.setAim(h, null);
       setMusicIntensity(rl ? 0.6 : gg.busy ? 0.8 : 0.15);
       gg.sunk = gg.sunk > 0 ? Math.min(1, gg.sunk + dt / 300) : 0;

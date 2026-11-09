@@ -37,7 +37,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Cerca di far fermare la pallina qualche pallina oltre la buca, se la manchi. Così anche l'errore ti lascia un tocchetto facile. Si chiama **avvicinare** il putt, ed è così che i bravi giocatori evitano i tre putt. In Facile la lunga guida tratteggiata mostra dove rotolerà la pallina; in Medio è corta e in Difficile decidi tu, quindi allena presto la sensibilità del trascinamento.",
+          text: "Cerca di far fermare la pallina qualche pallina oltre la buca, se la manchi. Così anche l'errore ti lascia un tocchetto facile. Si chiama **avvicinare** il putt, ed è così che i bravi giocatori evitano i tre putt. La freccia mostra solo direzione e forza (verde, giallo, rosso), non dove si ferma la pallina, quindi allena presto la sensibilità del trascinamento.",
         },
       ],
     },
@@ -50,8 +50,8 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 15, shots: [{ angle: 74, power: 64 }] },
-          alt: "La buca 15 del Lago delle Ninfee vista dall'alto: una pista stretta parte dalla partenza e si apre su un green largo e rotondo, con delle frecce che mostrano pendenze che scendono verso una conca dove c'è la buca, e una macchia di sabbia a destra. Una linea tratteggiata verde lime parte verso destra, sfiora la sponda destra poco prima che la pista si allarghi e curva di nuovo fino in buca.",
+          diagram: { kind: "lakegolf", hole: 15, shots: [{ angle: 80, power: 77 }] },
+          alt: "La buca 15 del Lago delle Ninfee vista dall'alto: una pista stretta parte dalla partenza e si apre su un green rotondo a forma di fiore, con delle frecce che mostrano pendenze che scendono verso una conca dove c'è la buca, e una macchia di sabbia sul petalo in fondo. Una linea tratteggiata verde lime parte verso destra, sfiora la sponda destra poco prima che la pista si allarghi e curva di nuovo fino in buca.",
           caption:
             "Buca 15, La valle: mira sul lato destro. La pallina sfiora la sponda destra poco prima che la pista si apra, e la discesa nella conca la porta in buca.",
         },
@@ -175,7 +175,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Inizia da Facile, dove una lunga guida tratteggiata mostra dove rotolerà ogni tiro, poi passa a Medio e Difficile e prova Ogni giorno per confrontare il tuo punteggio con quello di tutti gli altri. Sei alle prime armi? Parti da [come si gioca a minigolf](/it/guide/regole-minigolf/).",
+          text: "Inizia da Facile, le prime 9 buche, poi passa a Medio e Difficile e prova Ogni giorno per confrontare il tuo punteggio con quello di tutti gli altri. Sei alle prime armi? Parti da [come si gioca a minigolf](/it/guide/regole-minigolf/).",
         },
       ],
     },

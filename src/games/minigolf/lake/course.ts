@@ -124,16 +124,23 @@ const LOCAL: Local[] = [
     cup: { x: 10, y: 21 },
     pieces: [{ pts: [[0, -1], [0, 6]] }, { pts: [[0, 6], [0, 14], [6, 18]], w: 3, kind: "ice" }, { pts: [[6, 18], [10, 18], [10, 22.4]] }],
   },
-  // 15 The Valley: the cup sits in a dip, too hard and it rolls back
+  // 15 The Valley: a lane into a round lily-flower bowl; every petal slopes down to the cup in the middle
   {
     par: 2,
     tee: { x: 0, y: 0 },
-    cup: { x: 0, y: 13 },
+    cup: { x: 0, y: 13.2 },
     pieces: [
-      { pts: [[0, -1, 0.6], [0, 8, 0.6]] },
-      { pts: [[0, 8, 0.6], [0, 13, 0], [0, 17, 0.7]], w: 5 },
+      { pts: [[0, -1, 0.4], [0, 10.2, 0.4]] },
+      // six petals from the cup outwards, each rising to the rim
+      ...[30, 90, 150, 210, 270, 330].map((deg) => ({
+        pts: [
+          [0, 13.2, 0],
+          [Math.round(Math.cos((deg * Math.PI) / 180) * 3000) / 1000, Math.round((13.2 + Math.sin((deg * Math.PI) / 180) * 3) * 1000) / 1000, 0.4],
+        ] as [number, number, number][],
+        w: 2.4,
+      })),
     ],
-    sand: [{ x: 1.7, y: 15.6, r: 0.7 }],
+    sand: [{ x: 0, y: 15.9, r: 0.6 }],
   },
   // 16 Rolling Logs: logs slide across the lane
   {
