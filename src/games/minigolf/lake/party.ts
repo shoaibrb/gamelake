@@ -1,0 +1,492 @@
+/**
+ * Mini Golf party (stage 2): up to 8 balls on the same hole at once, each player putting whenever their ball is
+ * still. Balls knock each other about, a ? box can hold a sabotage item, every hole has a timer, and Hops'
+ * bots fill empty seats. The same code runs on the tables Worker (online, it is the referee) and in the page
+ * (offline "vs Hops" party), so it is deterministic: no Math.random, its own seeded generator (`rs`), whole
+ * ticks, and everything in plain JSON so the table can save it.
+ */
+import { LILY_LAKE } from "./course";
+import { bestShot, distField, type Field } from "./brain";
+import {
+  ANG,
+  BALL_R,
+  HZ,
+  POW,
+  heightAt,
+  launch,
+  nearest,
+  stepBall,
+  validShot,
+  type BallState,
+  type Hole,
+  type Item,
+} from "./engine";
+
+export const COURSE: Hole[] = LILY_LAKE;
+export const PARTY_MAX = 8;
+/** Strokes before the ball is picked up. */
+export const PARTY_STROKES = 8;
+const INTRO_S = 3;
+const BETWEEN_S = 6;
+/** Seconds to play a hole: a base plus some per par. */
+export const holeSeconds = (par: number) => 45 + 15 * par;
+const FREEZE_S = 6;
+const FOG_S = 10;
+const GUST_V = 2.6;
+const E_BALL = 0.92;
+
+export type Sabotage = "freeze" | "gust" | "fog" | "swap";
+export type PItem = Item | Sabotage;
+export const SABOTAGE: Sabotage[] = ["freeze", "gust", "fog", "swap"];
+/** Items armed for the next putt (the others are used straight away). */
+export const ARMED: PItem[] = ["ghost", "magnet", "sticky"];
+const BAG = 3;
+
+export type PBall = {
+  /** Where the ball rests (or where it was struck from, while it rolls). */
+  x: number;
+  y: number;
+  roll: BallState | null;
+  /** The roll is the player's own putt (else a knock or a gust: no penalty in the water). */
+  shot: boolean;
+  /** Where the last putt started (water puts it back, a Mulligan too). */
+  from: { x: number; y: number; cur: number } | null;
+  /** Where it rested before it was knocked (water from a knock puts it back here). */
+  rest: { x: number; y: number } | null;
+  cur: number;
+  done: boolean;
+  holed: boolean;
+  items: PItem[];
+  armed: PItem | null;
+  took: boolean;
+  /** Ticks until which the ball can't be putted (Freeze) / the aim arrow is hidden (Fog). */
+  frozen: number;
+  fog: number;
+  /** Bots: the tick they putt at. */
+  botAt: number;
+};
+
+export type PEvKind = "shot" | "cup" | "water" | "knock" | "box" | "use" | "picked" | "timeout" | "full";
+export type PEv = { id: number; t: number; s: number; e: PEvKind; v?: string | number; to?: number };
+
+export type Party = {
+  n: number;
+  holes: number[];
+  i: number;
+  tick: number;
+  phase: "intro" | "play" | "between" | "done";
+  phaseEnd: number;
+  balls: PBall[];
+  /** Strokes per seat per hole played. */
+  strokes: number[][];
+  bots: boolean[];
+  /** Bots: how far off their aim (ANG units) and power (fraction) can be. */
+  skill: { aim: number; pow: number }[];
+  rs: number;
+  ev: PEv[];
+  evId: number;
+};
+
+/* ---------------- helpers ---------------- */
+
+function rnd(p: Party): number {
+  p.rs = (p.rs + 0x6d2b79f5) >>> 0;
+  let t = p.rs;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+function note(p: Party, s: number, e: PEvKind, v?: string | number, to?: number) {
+  p.ev.push({ id: ++p.evId, t: p.tick, s, e, v, to });
+  if (p.ev.length > 48) p.ev.splice(0, p.ev.length - 48);
+}
+export const holeOf = (p: Party) => COURSE[p.holes[Math.min(p.i, p.holes.length - 1)]];
+export const ballPos = (b: PBall) => (b.roll ? { x: b.roll.x, y: b.roll.y } : { x: b.x, y: b.y });
+export const totalOf = (p: Party, s: number) => p.strokes[s].reduce((a, b) => a + b, 0);
+
+/** Where seat k of n starts on a hole: a row of up to four across the tee, a second row behind. */
+export function teeSpot(h: Hole, k: number, n: number) {
+  const row = Math.floor(k / 4);
+  const inRow = Math.min(4, n - row * 4);
+  const col = k % 4;
+  const x = h.tee.x + (col - (inRow - 1) / 2) * 0.48;
+  const y = h.tee.y - row * 0.5;
+  return nearest(h, x, y).d < -BALL_R - 0.05 ? { x, y } : { x: h.tee.x, y: h.tee.y };
+}
+
+const fields = new Map<number, Field>();
+function fieldOf(idx: number): Field {
+  let f = fields.get(idx);
+  if (!f) {
+    f = distField(COURSE[idx]);
+    fields.set(idx, f);
+  }
+  return f;
+}
+
+/* ---------------- a party ---------------- */
+
+export function newParty(n: number, holes: number[], seed: number, bots: boolean[]): Party {
+  const p: Party = {
+    n,
+    holes,
+    i: 0,
+    tick: 0,
+    phase: "intro",
+    phaseEnd: INTRO_S * HZ,
+    balls: [],
+    strokes: Array.from({ length: n }, () => []),
+    bots: bots.slice(0, n),
+    skill: [],
+    rs: seed >>> 0 || 1,
+    ev: [],
+    evId: 0,
+  };
+  for (let s = 0; s < n; s++) p.skill.push({ aim: 8 + Math.floor(rnd(p) * 22), pow: 0.03 + rnd(p) * 0.07 });
+  setHole(p);
+  return p;
+}
+
+function setHole(p: Party) {
+  const h = holeOf(p);
+  p.balls = Array.from({ length: p.n }, (_, k) => {
+    const old = p.balls[k];
+    const t = teeSpot(h, k, p.n);
+    return {
+      x: t.x,
+      y: t.y,
+      roll: null,
+      shot: false,
+      from: null,
+      rest: null,
+      cur: 0,
+      done: false,
+      holed: false,
+      items: old ? old.items : [],
+      armed: null,
+      took: false,
+      frozen: 0,
+      fog: 0,
+      botAt: -1,
+    };
+  });
+}
+
+/** A seat putts. Returns false if it can't right now. */
+export function shoot(p: Party, s: number, a: number, pw: number, item: PItem | null = null): boolean {
+  const b = p.balls[s];
+  if (!b || p.phase !== "play" || b.done || b.roll || b.frozen > p.tick) return false;
+  const shot = { a: Math.round(a), p: Math.round(pw), t: p.tick };
+  if (!validShot(shot)) return false;
+  let it: Item | null = null;
+  if (item) {
+    const k = b.items.indexOf(item);
+    if (k < 0 || !ARMED.includes(item)) return false;
+    b.items.splice(k, 1);
+    it = item as Item;
+  }
+  b.from = { x: b.x, y: b.y, cur: b.cur };
+  b.cur++;
+  b.roll = launch(b.x, b.y, { ...shot, item: it }, b.took);
+  b.shot = true;
+  b.rest = null;
+  b.armed = null;
+  note(p, s, "shot", pw);
+  return true;
+}
+
+/** Use an item straight away (Mulligan and the sabotage ones). Returns false if it can't be used now. */
+export function playItem(p: Party, s: number, item: PItem): boolean {
+  const b = p.balls[s];
+  if (!b || p.phase !== "play" || b.done) return false;
+  const k = b.items.indexOf(item);
+  if (k < 0) return false;
+  const h = holeOf(p);
+  const rivals = p.balls.map((r, i) => ({ r, i })).filter(({ r, i }) => i !== s && !r.done);
+  if (item === "mulligan") {
+    if (b.roll || !b.from) return false;
+    b.x = b.from.x;
+    b.y = b.from.y;
+    b.cur = b.from.cur;
+    b.from = null;
+  } else if (item === "freeze") {
+    // the rival doing best (fewest strokes so far, then fewest on this hole)
+    const t = rivals.sort((A, B) => totalOf(p, A.i) + A.r.cur - (totalOf(p, B.i) + B.r.cur))[0];
+    if (!t) return false;
+    t.r.frozen = p.tick + FREEZE_S * HZ;
+    note(p, s, "use", item, t.i);
+    b.items.splice(k, 1);
+    return true;
+  } else if (item === "gust") {
+    if (!rivals.length) return false;
+    const ang = rnd(p) * Math.PI * 2;
+    const gx = Math.cos(ang) * GUST_V;
+    const gy = Math.sin(ang) * GUST_V;
+    for (const { r } of rivals) {
+      if (!r.roll) wake(r);
+      r.roll!.vx += gx;
+      r.roll!.vy += gy;
+    }
+    note(p, s, "use", item, Math.round((ang * 180) / Math.PI));
+    b.items.splice(k, 1);
+    return true;
+  } else if (item === "fog") {
+    if (!rivals.length) return false;
+    for (const { r } of rivals) r.fog = p.tick + FOG_S * HZ;
+  } else if (item === "swap") {
+    // swap with the still rival nearest the cup, if they're nearer than me
+    if (b.roll) return false;
+    const d = (x: number, y: number) => Math.hypot(x - h.cup.x, y - h.cup.y);
+    const t = rivals.filter(({ r }) => !r.roll).sort((A, B) => d(A.r.x, A.r.y) - d(B.r.x, B.r.y))[0];
+    if (!t || d(t.r.x, t.r.y) >= d(b.x, b.y)) return false;
+    [b.x, t.r.x] = [t.r.x, b.x];
+    [b.y, t.r.y] = [t.r.y, b.y];
+    note(p, s, "use", item, t.i);
+    b.items.splice(k, 1);
+    return true;
+  } else if (ARMED.includes(item)) {
+    // armed items: switch on (or off) for the next putt
+    b.armed = b.armed === item ? null : item;
+    return true;
+  } else return false;
+  b.items.splice(k, 1);
+  note(p, s, "use", item);
+  return true;
+}
+
+/** A still ball starts moving (knocked or blown): no stroke, and water puts it back where it was. */
+function wake(b: PBall) {
+  b.roll = launch(b.x, b.y, { a: 0, p: 1, t: 0 }, b.took);
+  b.roll.vx = 0;
+  b.roll.vy = 0;
+  b.shot = false;
+  b.rest = { x: b.x, y: b.y };
+}
+
+function grant(p: Party, s: number) {
+  const b = p.balls[s];
+  // the party pool has the sabotage items too
+  const r = rnd(p);
+  const it: PItem = r < 0.13 ? "ghost" : r < 0.27 ? "magnet" : r < 0.37 ? "sticky" : r < 0.46 ? "mulligan" : r < 0.62 ? "freeze" : r < 0.78 ? "gust" : r < 0.9 ? "fog" : "swap";
+  if (b.items.length >= BAG) {
+    note(p, s, "full");
+    return;
+  }
+  b.items.push(it);
+  note(p, s, "box", it);
+}
+
+function settle(p: Party, s: number, r: "cup" | "water" | "stop") {
+  const b = p.balls[s];
+  const roll = b.roll!;
+  b.roll = null;
+  if (r === "cup") {
+    b.x = roll.x;
+    b.y = roll.y;
+    b.holed = b.done = true;
+    p.strokes[s][p.i] = b.cur;
+    note(p, s, "cup", b.cur);
+    return;
+  }
+  if (r === "water") {
+    if (b.shot && b.from) {
+      b.x = b.from.x;
+      b.y = b.from.y;
+      b.cur++;
+    } else if (b.rest) {
+      b.x = b.rest.x;
+      b.y = b.rest.y;
+    }
+    note(p, s, "water");
+  } else {
+    b.x = roll.x;
+    b.y = roll.y;
+  }
+  b.rest = null;
+  b.shot = false;
+  if (b.cur >= PARTY_STROKES) {
+    b.done = true;
+    p.strokes[s][p.i] = PARTY_STROKES;
+    note(p, s, "picked");
+  }
+  if (p.bots[s] && !b.done) b.botAt = p.tick + Math.round((1.4 + rnd(p) * 1.8) * HZ);
+}
+
+/** Balls that touch bounce off each other (equal weight), unless one is a Ghost ball. */
+function knocks(p: Party) {
+  const n = p.balls.length;
+  for (let i = 0; i < n; i++)
+    for (let j = i + 1; j < n; j++) {
+      const A = p.balls[i];
+      const B = p.balls[j];
+      if (A.done || B.done || (!A.roll && !B.roll)) continue;
+      if (A.roll?.item === "ghost" || B.roll?.item === "ghost") continue;
+      const a = ballPos(A);
+      const b = ballPos(B);
+      let dx = b.x - a.x;
+      let dy = b.y - a.y;
+      const d2 = dx * dx + dy * dy;
+      const min = BALL_R * 2;
+      if (d2 >= min * min) continue;
+      const d = Math.sqrt(d2) || 1e-6;
+      dx /= d;
+      dy /= d;
+      const avx = A.roll ? A.roll.vx : 0;
+      const avy = A.roll ? A.roll.vy : 0;
+      const bvx = B.roll ? B.roll.vx : 0;
+      const bvy = B.roll ? B.roll.vy : 0;
+      const rel = (avx - bvx) * dx + (avy - bvy) * dy;
+      if (rel <= 0) continue;
+      if (!A.roll) wake(A);
+      if (!B.roll) wake(B);
+      const ra = A.roll!;
+      const rb = B.roll!;
+      // pull them apart, then trade the push along the line between them
+      const push = (min - d) / 2;
+      ra.x -= dx * push;
+      ra.y -= dy * push;
+      rb.x += dx * push;
+      rb.y += dy * push;
+      const jv = ((1 + E_BALL) / 2) * rel;
+      ra.vx -= dx * jv;
+      ra.vy -= dy * jv;
+      rb.vx += dx * jv;
+      rb.vy += dy * jv;
+      ra.still = rb.still = 0;
+      if (rel > 0.6) note(p, i, "knock", Math.round(rel * 10) / 10, j);
+    }
+}
+
+/** Bots: plan a putt with Hops' brain, then miss by a human amount; use an item now and then. */
+function botTurn(p: Party, s: number) {
+  const b = p.balls[s];
+  const hIdx = p.holes[p.i];
+  const h = COURSE[hIdx];
+  // sabotage first, if holding some
+  const sab = b.items.find((it) => SABOTAGE.includes(it as Sabotage));
+  if (sab && rnd(p) < 0.6 && playItem(p, s, sab)) {
+    b.botAt = p.tick + Math.round(0.8 * HZ);
+    return;
+  }
+  const c = bestShot(h, fieldOf(hIdx), b.x, b.y, p.tick, { angles: 48, powers: 9, jitter: 7, tries: 1 });
+  const sk = p.skill[s];
+  const a = (c.a + Math.round((rnd(p) * 2 - 1) * sk.aim) + ANG) % ANG;
+  const pw = Math.max(1, Math.min(POW, Math.round(c.p * (1 + (rnd(p) * 2 - 1) * sk.pow))));
+  let item: PItem | null = null;
+  const near = Math.hypot(b.x - h.cup.x, b.y - h.cup.y) < 5;
+  if (near && b.items.includes("magnet")) item = "magnet";
+  else if ((h.millsC.length || h.movers?.length) && b.items.includes("ghost")) item = "ghost";
+  shoot(p, s, a, pw, item);
+}
+
+/** Move the party on one tick. */
+export function stepParty(p: Party) {
+  const t = p.tick;
+  if (p.phase === "intro" && t >= p.phaseEnd) {
+    p.phase = "play";
+    p.phaseEnd = t + holeSeconds(holeOf(p).par) * HZ;
+    p.balls.forEach((b, s) => {
+      if (p.bots[s]) b.botAt = t + Math.round((0.6 + rnd(p) * 2.2) * HZ);
+    });
+  } else if (p.phase === "between" && t >= p.phaseEnd) {
+    p.i++;
+    if (p.i >= p.holes.length) {
+      p.phase = "done";
+      p.i = p.holes.length;
+    } else {
+      setHole(p);
+      p.phase = "intro";
+      p.phaseEnd = t + INTRO_S * HZ;
+    }
+  }
+  if (p.phase === "play") {
+    const h = holeOf(p);
+    for (let s = 0; s < p.n; s++) {
+      const b = p.balls[s];
+      if (p.bots[s] && !b.done && !b.roll && b.frozen <= t && b.botAt >= 0 && t >= b.botAt) {
+        b.botAt = -1;
+        botTurn(p, s);
+      }
+    }
+    for (let s = 0; s < p.n; s++) {
+      const b = p.balls[s];
+      if (!b.roll) continue;
+      const r = stepBall(h, b.roll, t);
+      b.roll.k++;
+      // keep the saved state small: the party doesn't need each roll's event list
+      if (b.roll.events.length > 4) b.roll.events.length = 0;
+      if (b.roll.box >= 0 && !b.took) {
+        b.took = true;
+        b.roll.taken = true;
+        grant(p, s);
+      }
+      if (r) settle(p, s, r);
+    }
+    knocks(p);
+    const allDone = p.balls.every((b) => b.done);
+    if (allDone || t >= p.phaseEnd) {
+      p.balls.forEach((b, s) => {
+        if (b.done) return;
+        b.roll = null;
+        b.done = true;
+        p.strokes[s][p.i] = Math.min(PARTY_STROKES, b.cur + 2);
+        note(p, s, "timeout");
+      });
+      p.phase = "between";
+      p.phaseEnd = t + BETWEEN_S * HZ;
+    }
+  }
+  p.tick++;
+}
+
+/** Bring the party up to tick `to` (at most `cap` ticks in one go). */
+export function advance(p: Party, to: number, cap = HZ * 2) {
+  let n = 0;
+  while (p.tick < to && n++ < cap && p.phase !== "done") stepParty(p);
+  if (p.phase === "done" && p.tick < to) p.tick = to;
+}
+
+/** Final places: seats ordered by total strokes; the winner is the only lowest (else a draw). */
+export function partyResult(p: Party): { winner: number | "draw" } | null {
+  if (p.phase !== "done") return null;
+  const tot = p.strokes.map((_, s) => totalOf(p, s));
+  const best = Math.min(...tot);
+  const w = tot.flatMap((v, s) => (v === best ? [s] : []));
+  return { winner: w.length === 1 ? w[0] : "draw" };
+}
+
+/* ---------------- what a screen needs ---------------- */
+
+export type PartySnap = {
+  t: number;
+  ph: Party["phase"];
+  pe: number;
+  i: number;
+  holes: number[];
+  /** Per seat: x, y, height, flags (1 moving, 2 done, 4 holed, 8 frozen), strokes this hole. */
+  b: number[][];
+  st: number[][];
+  /** My bag, armed item, fogged until. */
+  my: { items: PItem[]; armed: PItem | null; fog: number } | null;
+  ev: PEv[];
+};
+
+export function partySnap(p: Party, seat: number, evFrom = 0): PartySnap {
+  const h = holeOf(p);
+  const me = p.balls[seat];
+  return {
+    t: p.tick,
+    ph: p.phase,
+    pe: p.phaseEnd,
+    i: p.i,
+    holes: p.holes,
+    b: p.balls.map((b) => {
+      const q = ballPos(b);
+      const f = (b.roll ? 1 : 0) | (b.done ? 2 : 0) | (b.holed ? 4 : 0) | (b.frozen > p.tick ? 8 : 0);
+      return [Math.round(q.x * 1000) / 1000, Math.round(q.y * 1000) / 1000, Math.round(heightAt(h, q.x, q.y) * 1000) / 1000, f, b.cur];
+    }),
+    st: p.strokes,
+    my: me ? { items: me.items, armed: me.armed, fog: me.fog } : null,
+    ev: p.ev.filter((e) => e.id > evFrom),
+  };
+}

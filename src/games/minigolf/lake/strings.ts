@@ -1,7 +1,28 @@
 import type { Locale } from "@/lib/i18n";
 import type { Item } from "./engine";
 
+export type PartyStrings = {
+  vsHops: string;
+  sab: Record<"freeze" | "gust" | "fog" | "swap", { name: string; info: string }>;
+  you: string;
+  used: (who: string, item: string) => string;
+  usedOn: (who: string, item: string, target: string) => string;
+  holed: (who: string) => string;
+  knocked: (who: string) => string;
+  frozen: string;
+  fogged: string;
+  watching: string;
+  holeDone: string;
+  total: string;
+  won: string;
+  place: (n: number) => string;
+  placeTitle: (n: number) => string;
+  bots: string;
+  help: string;
+};
+
 export type LakeStrings = {
+  party: PartyStrings;
   course: string;
   holes: string[];
   help: string;
@@ -27,6 +48,30 @@ export type LakeStrings = {
 };
 
 const en: LakeStrings = {
+  party: {
+    vsHops: "Party vs Hops",
+    sab: {
+      freeze: { name: "Freeze", info: "The leader's ball is stuck in ice for a few seconds" },
+      gust: { name: "Gust", info: "Blows every other ball off its line" },
+      fog: { name: "Fog", info: "Hides everyone else's aim arrow for a while" },
+      swap: { name: "Swap", info: "Swap places with the ball nearest the cup" },
+    },
+    you: "You",
+    used: (w, i) => `${w} used ${i}!`,
+    usedOn: (w, i, t) => `${w} used ${i} on ${t}!`,
+    holed: (w) => `${w} holed it!`,
+    knocked: (w) => `${w} knocked your ball!`,
+    frozen: "Frozen! Wait a moment…",
+    fogged: "Fog! No aim arrow for a bit",
+    watching: "In! Watch the others finish",
+    holeDone: "Hole done",
+    total: "Total",
+    won: "You won the party!",
+    place: (n) => ["1st", "2nd", "3rd"][n - 1] ?? `${n}th`,
+    placeTitle: (n) => `You came ${["1st", "2nd", "3rd"][n - 1] ?? `${n}th`}`,
+    bots: "Hops and friends",
+    help: "Everyone putts the same hole at once: drag back from your ball whenever it's still. Balls knock each other about. Roll through ? boxes for items, some of them tricks to play on the others. The fewest strokes over the round wins.",
+  },
   course: "Lily Lake",
   holes: ["First Putt", "Lily Bend", "Plank Bridge", "Bumper Bend", "Little Hill", "Sand Trap", "The Windmill", "Log Tunnel", "Lily Pond", "Speed Lane", "Zig Zag", "Island Green", "Twin Mills", "Slick Dock", "The Valley", "Rolling Logs", "The Long Way", "Grand Finale"],
   help: "Drag back from your ball to aim and set the power, then let go. Drag anywhere else to turn the camera, pinch to zoom. Roll through ? boxes for items.",
@@ -64,6 +109,30 @@ const en: LakeStrings = {
 };
 
 const es: LakeStrings = {
+  party: {
+    vsHops: "Fiesta con Hops",
+    sab: {
+      freeze: { name: "Congelar", info: "La bola del líder se queda atrapada en hielo unos segundos" },
+      gust: { name: "Ráfaga", info: "Desvía todas las demás bolas" },
+      fog: { name: "Niebla", info: "Oculta un rato la flecha de los demás" },
+      swap: { name: "Cambio", info: "Cambia tu sitio con la bola más cercana al hoyo" },
+    },
+    you: "Tú",
+    used: (w, i) => `¡${w} usó ${i}!`,
+    usedOn: (w, i, t) => `¡${w} usó ${i} contra ${t}!`,
+    holed: (w) => `¡${w} la metió!`,
+    knocked: (w) => `¡${w} golpeó tu bola!`,
+    frozen: "¡Congelada! Espera un momento…",
+    fogged: "¡Niebla! Sin flecha durante un rato",
+    watching: "¡Dentro! Mira cómo terminan los demás",
+    holeDone: "Hoyo terminado",
+    total: "Total",
+    won: "¡Has ganado la fiesta!",
+    place: (n) => `${n}.º`,
+    placeTitle: (n) => `Has quedado ${n}.º`,
+    bots: "Hops y sus amigos",
+    help: "Todos juegan el mismo hoyo a la vez: arrastra hacia atrás desde tu bola cuando esté quieta. Las bolas chocan entre sí. Pasa por las cajas ? para conseguir objetos, algunos para fastidiar a los demás. Gana quien haga menos golpes en la ronda.",
+  },
   course: "Lago de los Nenúfares",
   holes: ["Primer golpe", "Curva del nenúfar", "Puente de tablas", "Curva de rebotes", "Colinita", "Trampa de arena", "El molino", "Túnel del tronco", "Estanque", "Carril rápido", "Zigzag", "Green isla", "Molinos gemelos", "Muelle resbaladizo", "El valle", "Troncos rodantes", "El camino largo", "Gran final"],
   help: "Arrastra hacia atrás desde tu bola para apuntar y elegir la fuerza, y suelta. Arrastra en otro sitio para girar la cámara y pellizca para hacer zoom. Pasa por las cajas ? para conseguir objetos.",
@@ -101,6 +170,30 @@ const es: LakeStrings = {
 };
 
 const pt: LakeStrings = {
+  party: {
+    vsHops: "Festa com o Hops",
+    sab: {
+      freeze: { name: "Congelar", info: "A bola de quem lidera fica presa no gelo por alguns segundos" },
+      gust: { name: "Rajada", info: "Tira todas as outras bolas da linha" },
+      fog: { name: "Neblina", info: "Esconde por um tempo a seta dos outros" },
+      swap: { name: "Troca", info: "Troque de lugar com a bola mais perto do buraco" },
+    },
+    you: "Você",
+    used: (w, i) => `${w} usou ${i}!`,
+    usedOn: (w, i, t) => `${w} usou ${i} em ${t}!`,
+    holed: (w) => `${w} acertou o buraco!`,
+    knocked: (w) => `${w} bateu na sua bola!`,
+    frozen: "Congelada! Espere um pouco…",
+    fogged: "Neblina! Sem seta por um tempo",
+    watching: "Dentro! Veja os outros terminarem",
+    holeDone: "Buraco concluído",
+    total: "Total",
+    won: "Você venceu a festa!",
+    place: (n) => `${n}º`,
+    placeTitle: (n) => `Você ficou em ${n}º`,
+    bots: "Hops e amigos",
+    help: "Todos jogam o mesmo buraco ao mesmo tempo: arraste para trás a partir da sua bola quando ela estiver parada. As bolas batem umas nas outras. Passe pelas caixas ? para ganhar itens, alguns para pregar peças nos outros. Vence quem fizer menos tacadas na rodada.",
+  },
   course: "Lago das Vitórias-régias",
   holes: ["Primeira tacada", "Curva da vitória-régia", "Ponte de tábuas", "Curva dos batentes", "Morrinho", "Armadilha de areia", "O moinho", "Túnel do tronco", "Lagoa", "Pista veloz", "Zigue-zague", "Green ilha", "Moinhos gêmeos", "Cais escorregadio", "O vale", "Troncos rolantes", "O caminho longo", "Grande final"],
   help: "Arraste para trás a partir da sua bola para mirar e escolher a força, e solte. Arraste em outro lugar para girar a câmera e faça pinça para o zoom. Passe pelas caixas ? para ganhar itens.",
@@ -138,6 +231,30 @@ const pt: LakeStrings = {
 };
 
 const tr: LakeStrings = {
+  party: {
+    vsHops: "Hops ile parti",
+    sab: {
+      freeze: { name: "Dondur", info: "Öndeki oyuncunun topu birkaç saniye buzda kalır" },
+      gust: { name: "Rüzgâr", info: "Diğer bütün topları yolundan saptırır" },
+      fog: { name: "Sis", info: "Bir süre diğerlerinin nişan okunu gizler" },
+      swap: { name: "Takas", info: "Deliğe en yakın topla yer değiştir" },
+    },
+    you: "Sen",
+    used: (w, i) => `${w} ${i} kullandı!`,
+    usedOn: (w, i, t) => `${w}, ${t} üzerinde ${i} kullandı!`,
+    holed: (w) => `${w} deliğe soktu!`,
+    knocked: (w) => `${w} topuna çarptı!`,
+    frozen: "Dondun! Biraz bekle…",
+    fogged: "Sis! Bir süre nişan oku yok",
+    watching: "Delikte! Diğerlerinin bitirmesini izle",
+    holeDone: "Delik bitti",
+    total: "Toplam",
+    won: "Partiyi kazandın!",
+    place: (n) => `${n}.`,
+    placeTitle: (n) => `${n}. oldun`,
+    bots: "Hops ve arkadaşları",
+    help: "Herkes aynı deliği aynı anda oynar: topun dururken geriye sürükle. Toplar birbirine çarpar. Eşya için ? kutularından geç; bazıları diğerlerine oyun oynamak için. Turu en az vuruşla bitiren kazanır.",
+  },
   course: "Nilüfer Gölü",
   holes: ["İlk Vuruş", "Nilüfer Virajı", "Tahta Köprü", "Tampon Virajı", "Küçük Tepe", "Kum Tuzağı", "Yel Değirmeni", "Kütük Tüneli", "Nilüfer Havuzu", "Hız Şeridi", "Zikzak", "Ada Yeşili", "İkiz Değirmen", "Kaygan İskele", "Vadi", "Yuvarlanan Kütükler", "Uzun Yol", "Büyük Final"],
   help: "Topundan geriye sürükleyerek nişan al ve gücü ayarla, sonra bırak. Kamerayı çevirmek için başka bir yeri sürükle, yakınlaştırmak için iki parmakla sıkıştır. Eşya almak için ? kutularından geç.",
@@ -175,6 +292,30 @@ const tr: LakeStrings = {
 };
 
 const fr: LakeStrings = {
+  party: {
+    vsHops: "Fête avec Hops",
+    sab: {
+      freeze: { name: "Gel", info: "La balle du meneur reste prise dans la glace quelques secondes" },
+      gust: { name: "Rafale", info: "Dévie toutes les autres balles" },
+      fog: { name: "Brouillard", info: "Cache un moment la flèche des autres" },
+      swap: { name: "Échange", info: "Échangez votre place avec la balle la plus proche du trou" },
+    },
+    you: "Vous",
+    used: (w, i) => `${w} a utilisé ${i} !`,
+    usedOn: (w, i, t) => `${w} a utilisé ${i} sur ${t} !`,
+    holed: (w) => `${w} l'a rentrée !`,
+    knocked: (w) => `${w} a cogné votre balle !`,
+    frozen: "Gelée ! Attendez un instant…",
+    fogged: "Brouillard ! Plus de flèche un moment",
+    watching: "Dans le trou ! Regardez les autres finir",
+    holeDone: "Trou terminé",
+    total: "Total",
+    won: "Vous avez gagné la fête !",
+    place: (n) => (n === 1 ? "1er" : `${n}e`),
+    placeTitle: (n) => `Vous finissez ${n === 1 ? "1er" : `${n}e`}`,
+    bots: "Hops et ses amis",
+    help: "Tout le monde joue le même trou en même temps : tirez en arrière depuis votre balle dès qu'elle est immobile. Les balles se cognent. Passez dans les caisses ? pour gagner des objets, dont certains pour jouer des tours aux autres. Le moins de coups sur la partie gagne.",
+  },
   course: "Lac aux Nénuphars",
   holes: ["Premier putt", "Virage du nénuphar", "Pont de planches", "Virage à rebonds", "Petite colline", "Piège de sable", "Le moulin", "Tunnel du tronc", "Mare aux nénuphars", "Voie rapide", "Zigzag", "Green île", "Moulins jumeaux", "Ponton glissant", "La vallée", "Troncs roulants", "Le long chemin", "Grand final"],
   help: "Tirez en arrière depuis votre balle pour viser et choisir la force, puis lâchez. Glissez ailleurs pour tourner la caméra, pincez pour zoomer. Passez dans les caisses ? pour gagner des objets.",
@@ -212,6 +353,30 @@ const fr: LakeStrings = {
 };
 
 const de: LakeStrings = {
+  party: {
+    vsHops: "Party mit Hops",
+    sab: {
+      freeze: { name: "Frost", info: "Der Ball der Führenden steckt ein paar Sekunden im Eis fest" },
+      gust: { name: "Windstoß", info: "Bläst alle anderen Bälle von ihrer Linie" },
+      fog: { name: "Nebel", info: "Versteckt eine Weile den Zielpfeil der anderen" },
+      swap: { name: "Tausch", info: "Tausche den Platz mit dem Ball, der dem Loch am nächsten ist" },
+    },
+    you: "Du",
+    used: (w, i) => `${w} hat ${i} benutzt!`,
+    usedOn: (w, i, t) => `${w} hat ${i} gegen ${t} benutzt!`,
+    holed: (w) => `${w} hat eingelocht!`,
+    knocked: (w) => `${w} hat deinen Ball angestoßen!`,
+    frozen: "Eingefroren! Warte kurz…",
+    fogged: "Nebel! Eine Weile kein Zielpfeil",
+    watching: "Drin! Sieh zu, wie die anderen fertig werden",
+    holeDone: "Loch geschafft",
+    total: "Gesamt",
+    won: "Du hast die Party gewonnen!",
+    place: (n) => `${n}.`,
+    placeTitle: (n) => `Du bist ${n}.`,
+    bots: "Hops und Freunde",
+    help: "Alle spielen dasselbe Loch gleichzeitig: Zieh von deinem Ball zurück, sobald er still liegt. Die Bälle stoßen sich gegenseitig an. Roll durch ?-Kisten für Extras, manche davon, um den anderen einen Streich zu spielen. Wer die wenigsten Schläge braucht, gewinnt.",
+  },
   course: "Seerosensee",
   holes: ["Erster Putt", "Seerosenkurve", "Plankenbrücke", "Prallkurve", "Kleiner Hügel", "Sandfalle", "Die Windmühle", "Baumstammtunnel", "Seerosenteich", "Turbospur", "Zickzack", "Inselgrün", "Zwillingsmühlen", "Rutschiger Steg", "Das Tal", "Rollende Stämme", "Der lange Weg", "Großes Finale"],
   help: "Zieh von deinem Ball nach hinten, um zu zielen und die Stärke zu wählen, dann lass los. Zieh woanders, um die Kamera zu drehen, und zoome mit zwei Fingern. Roll durch ?-Kisten, um Extras zu bekommen.",
@@ -249,6 +414,30 @@ const de: LakeStrings = {
 };
 
 const pl: LakeStrings = {
+  party: {
+    vsHops: "Impreza z Hopsem",
+    sab: {
+      freeze: { name: "Mróz", info: "Piłka lidera zamarza na kilka sekund" },
+      gust: { name: "Podmuch", info: "Zdmuchuje wszystkie inne piłki z toru" },
+      fog: { name: "Mgła", info: "Na chwilę ukrywa strzałkę celowania innym" },
+      swap: { name: "Zamiana", info: "Zamień się miejscem z piłką najbliżej dołka" },
+    },
+    you: "Ty",
+    used: (w, i) => `${w}: ${i}!`,
+    usedOn: (w, i, t) => `${w}: ${i} na ${t}!`,
+    holed: (w) => `${w} trafia do dołka!`,
+    knocked: (w) => `${w} uderza w twoją piłkę!`,
+    frozen: "Zamarzłeś! Poczekaj chwilę…",
+    fogged: "Mgła! Przez chwilę bez strzałki",
+    watching: "W dołku! Patrz, jak kończą inni",
+    holeDone: "Dołek skończony",
+    total: "Razem",
+    won: "Wygrywasz imprezę!",
+    place: (n) => `${n}.`,
+    placeTitle: (n) => `Zajmujesz ${n}. miejsce`,
+    bots: "Hops i przyjaciele",
+    help: "Wszyscy grają ten sam dołek jednocześnie: pociągnij od swojej piłki, gdy stoi. Piłki się zderzają. Przetocz się przez skrzynki ?, żeby zdobyć przedmioty, niektóre do robienia psikusów innym. Wygrywa najmniej uderzeń w rundzie.",
+  },
   course: "Jezioro Lilii",
   holes: ["Pierwszy putt", "Zakręt lilii", "Mostek z desek", "Zakręt odbojników", "Mały pagórek", "Pułapka z piasku", "Wiatrak", "Tunel z pnia", "Staw z liliami", "Szybki pas", "Zygzak", "Zielona wyspa", "Bliźniacze wiatraki", "Śliski pomost", "Dolina", "Toczące się pnie", "Długa droga", "Wielki finał"],
   help: "Pociągnij do tyłu od swojej piłki, żeby wycelować i wybrać siłę, potem puść. Przeciągnij gdzie indziej, żeby obrócić kamerę, a dwoma palcami przybliż. Przetocz się przez skrzynki ?, żeby zdobyć przedmioty.",
@@ -286,6 +475,30 @@ const pl: LakeStrings = {
 };
 
 const it: LakeStrings = {
+  party: {
+    vsHops: "Festa con Hops",
+    sab: {
+      freeze: { name: "Gelo", info: "La pallina di chi è in testa resta bloccata nel ghiaccio per qualche secondo" },
+      gust: { name: "Raffica", info: "Spinge fuori linea tutte le altre palline" },
+      fog: { name: "Nebbia", info: "Nasconde per un po' la freccia degli altri" },
+      swap: { name: "Scambio", info: "Scambia il posto con la pallina più vicina alla buca" },
+    },
+    you: "Tu",
+    used: (w, i) => `${w} ha usato ${i}!`,
+    usedOn: (w, i, t) => `${w} ha usato ${i} su ${t}!`,
+    holed: (w) => `${w} l'ha messa in buca!`,
+    knocked: (w) => `${w} ha colpito la tua pallina!`,
+    frozen: "Congelata! Aspetta un attimo…",
+    fogged: "Nebbia! Niente freccia per un po'",
+    watching: "In buca! Guarda gli altri finire",
+    holeDone: "Buca finita",
+    total: "Totale",
+    won: "Hai vinto la festa!",
+    place: (n) => `${n}º`,
+    placeTitle: (n) => `Sei arrivato ${n}º`,
+    bots: "Hops e amici",
+    help: "Tutti giocano la stessa buca nello stesso momento: trascina all'indietro dalla tua pallina quando è ferma. Le palline si urtano. Passa nelle casse ? per prendere oggetti, alcuni per fare scherzi agli altri. Vince chi fa meno colpi nel giro.",
+  },
   course: "Lago delle Ninfee",
   holes: ["Primo putt", "Curva della ninfea", "Ponte di assi", "Curva dei respingenti", "Collinetta", "Trappola di sabbia", "Il mulino", "Tunnel del tronco", "Stagno delle ninfee", "Corsia veloce", "Zigzag", "Green isola", "Mulini gemelli", "Pontile scivoloso", "La valle", "Tronchi rotolanti", "La strada lunga", "Gran finale"],
   help: "Trascina all'indietro dalla tua pallina per mirare e scegliere la forza, poi lascia. Trascina altrove per girare la telecamera, pizzica per lo zoom. Passa nelle casse ? per prendere oggetti.",

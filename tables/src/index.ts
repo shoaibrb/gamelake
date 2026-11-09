@@ -180,7 +180,7 @@ export class Table extends DurableObject<Env> {
         return;
       }
       const now = Date.now();
-      const changed = plug.tick(s.g, now, rand);
+      const changed = plug.tick(s.g, now, rand, this.ctxOf(s));
       for (const ws of this.ctx.getWebSockets()) {
         const seat = s.seats.findIndex((p) => p?.uid === this.ctx.getTags(ws)[0]);
         if (seat < 0) continue;
@@ -318,7 +318,7 @@ export class Table extends DurableObject<Env> {
       s.race = null;
       this.afterTurn(s);
     } else if (meta.kind === "live") {
-      s.g = this.livePlugin(s).init(s.size, rand, s.round, Date.now());
+      s.g = this.livePlugin(s).init(s.size, rand, s.round, Date.now(), this.ctxOf(s));
       s.race = null;
       this.startLive();
     } else {

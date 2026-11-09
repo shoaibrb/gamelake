@@ -156,7 +156,7 @@ const article: TranslatedArticle = {
             "**Telecamera:** trascina in qualsiasi altro punto per girare la telecamera e pizzica (o usa la rotellina) per lo zoom. 🔭 guarda avanti, verso la buca successiva, e ⟲ riporta la telecamera sulla tua pallina.",
             "**Facile** sono le prime 9 buche (dalla 1 alla 9), e alla fine puoi continuare con le buche 10–18. **Medio** sono tutte e 18. **Difficile** sono tutte e 18, e la pallina viene raccolta dopo 6 colpi invece di 8. In ogni modalità una freccia mostra mira e forza: verde è leggero, giallo medio, rosso al massimo.",
             "**Ogni giorno:** sei buche di fila del percorso, uguali per tutti ogni giorno, così puoi confrontare i punteggi.",
-            "**Classico:** il gioco originale in 2D c'è ancora. Per ora è lì che giochi in 2–4 sullo stesso dispositivo o fai una sfida online.",
+            "**Festa:** scegli Online e condividi il link per giocare la stessa buca con fino a 8 giocatori insieme, con un tempo per buca (Hops occupa i posti liberi), oppure Festa con Hops per lo stesso gioco offline. Le palline si urtano e le casse ? aggiungono dispetti: Gelo, Raffica, Nebbia e Scambio. **Classico** tiene il gioco originale in 2D per 2–4 giocatori sullo stesso dispositivo.",
             "**Insegnami:** Hops prepara un tiro con la vera fisica, disegna la linea sul percorso e te lo spiega. I giri in cui Insegnami ti ha aiutato contano come allenamento.",
           ],
         },

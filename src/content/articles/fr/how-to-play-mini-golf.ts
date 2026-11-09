@@ -156,7 +156,7 @@ const article: TranslatedArticle = {
             "**Caméra :** glissez n'importe où ailleurs pour tourner la caméra, et pincez (ou utilisez la molette) pour zoomer. 🔭 regarde plus loin, vers le trou suivant, et ⟲ ramène la caméra sur votre balle.",
             "**Facile**, ce sont les 9 premiers trous (1 à 9), et à la fin vous pouvez continuer avec les trous 10 à 18. **Moyen**, les 18 trous. **Difficile**, les 18 trous, et la balle est ramassée après 6 coups au lieu de 8. Dans tous les modes, une flèche montre la visée et la force : vert pour un petit coup, jaune moyen, rouge à fond.",
             "**Quotidien :** six trous à la suite du parcours, les mêmes pour tout le monde chaque jour, pour comparer les scores.",
-            "**Classique :** le jeu d'origine en 2D est toujours là. Pour l'instant, c'est là qu'on joue de 2 à 4 sur un même appareil ou qu'on fait une course en ligne.",
+            "**Fête :** choisissez En ligne et partagez le lien pour jouer le même trou avec jusqu'à 8 joueurs à la fois, avec un temps par trou (Hops prend les places libres), ou Fête avec Hops pour le même jeu hors ligne. Les balles se cognent et les boîtes ? ajoutent des coups bas : Gel, Rafale, Brouillard et Échange. **Classique** garde le jeu d'origine en 2D, de 2 à 4 sur un même appareil.",
             "**Apprends-moi :** Hops prépare un putt avec la vraie physique, trace la ligne sur le parcours et l'explique. Les parties où Apprends-moi a aidé comptent comme entraînement.",
           ],
         },

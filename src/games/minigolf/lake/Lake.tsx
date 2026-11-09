@@ -130,7 +130,7 @@ const parOfHoles = (holes: number[]) =>
   holes.reduce((a, i) => a + COURSE[i].par, 0);
 
 /** Where the camera should look from a resting ball: along the walk to the cup, a few units ahead. */
-function lookPoint(
+export function lookPoint(
   h: Hole,
   f: Field,
   x: number,
@@ -1237,9 +1237,9 @@ export function Lake({
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
     { id: "daily", label: c.daily, daily: true, done: dailyDone },
+    { id: "hops", label: lt.party.vsHops },
+    ...(embedded ? [] : [{ id: "online", label: o.online }]),
     { id: "classic", label: lt.classic },
-    { id: "party", label: t.party },
-    ...(embedded ? [] : [{ id: "race", label: o.race }]),
   ];
 
   return (

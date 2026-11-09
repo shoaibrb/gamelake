@@ -94,7 +94,8 @@ export const TABLE_GAMES = {
   jigsaw: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
   "2048": { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
   spacerocks: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
-  minigolf: { kind: "race", seats: { min: 2, max: 4 }, race: "score", duration: 480 },
+  // Mini Golf party: up to 8 on the same hole at once on the 3D Lake Course (the table runs the physics)
+  minigolf: { kind: "live", seats: { min: 2, max: 8 }, options: { holes: { values: ["9", "18"], default: "9", tag: true } } },
   brickbreaker: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 150 },
   pinball: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
   // a 60-second round, plus a second for the last hits to arrive

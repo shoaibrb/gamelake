@@ -95,11 +95,12 @@ export interface RacePlugin<Sec = unknown, P = unknown> {
 export interface LivePlugin<S = unknown> {
   kind: "live";
   hz: number;
-  init(seats: number, rand: Rand, round: number, now: number): S;
+  /** `ctx` tells who Hops plays and the table's options (games that need them). */
+  init(seats: number, rand: Rand, round: number, now: number, ctx?: TableCtx): S;
   /** A player's message; may return a reply for that player only (e.g. a clock-sync answer). */
   input(s: S, seat: number, d: unknown, now: number): unknown;
   /** Advance to `now`. Return true when something worth saving changed (a point, the end). */
-  tick(s: S, now: number, rand: Rand): boolean;
+  tick(s: S, now: number, rand: Rand, ctx?: TableCtx): boolean;
   snap(s: S, seat: number, now: number): unknown;
   result(s: S): { winner: number | "draw" } | null;
   /** What goes into the table view (score etc.), sent with the normal state messages. */

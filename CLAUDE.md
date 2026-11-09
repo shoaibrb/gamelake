@@ -111,10 +111,15 @@ sand, ponds, posts, windmills `millAt`, sliding logs `moverAt`, hollow logs (tub
 ghost/magnet/sticky/mulligan), `course.ts` (Lily Lake: 18 holes laid out one after another on one map), `brain.ts` (Teach me,
 par checker, later bots), `scene.ts` (the 3D picture, built from the same numbers: never draw a rail or obstacle that isn't in
 the engine), `Lake.tsx` (modes Easy = front 9, Medium/Hard = 18, Daily = 6 holes in a row from 2026-11-11 via `dailyHoles`;
-before that the Daily stays Classic). The old 2D game is `Classic` in `MiniGolf.tsx` (2–4 players, online races, its own solo
-holes); `MiniGolf` switches between the two. Pars come from the checker (bot with human-sized aim/power errors): re-run it after
-changing a hole. Guide diagrams: `kind: "lakegolf"` (`LakeGolfDiagram.tsx`, rolled with the real engine). Stage 2 (planned):
-8-player party on the same hole, ball-to-ball knocks ON, sabotage items; stage 3: teams, more courses, Endless, Grand Tour.
+before that the Daily stays Classic). The old 2D game is `Classic` in `MiniGolf.tsx` (2–4 players on one device, its own solo
+holes; its online race is gone); `MiniGolf` switches between Lake, Party and Classic. Pars come from the checker (bot with human-sized aim/power errors): re-run it after
+changing a hole. Guide diagrams: `kind: "lakegolf"` (`LakeGolfDiagram.tsx`, rolled with the real engine).
+Party (stage 2, Nov 2026): `party.ts` is one deterministic sim shared by the table and the page: up to 8 balls on the same hole at once,
+a timer per hole (`holeSeconds`), ball-to-ball knocks, ? boxes with the solo items plus sabotage (Freeze, Gust, Fog, Swap), Hops bots
+for empty seats and leavers. Online = the live plugin `tables/src/plugins/minigolf.ts` (15 Hz snapshots, option holes 9/18; LivePlugin
+init/tick get the table ctx); "Party vs Hops" runs the same sim in the browser (`LakeParty.tsx`). Test changes with the node
+multi-client sim (2 lagged clients + a bot, one leaving mid-round) before shipping. Stage 3 (planned): teams with abilities, more
+courses, Endless, Grand Tour.
 
 ## Air Hockey online
 Real-time (`src/games/airhockey/live.ts`, plugin `tables/src/plugins/airhockey.ts`): each player's browser runs the puck while it is

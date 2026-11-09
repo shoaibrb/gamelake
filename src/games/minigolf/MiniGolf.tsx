@@ -19,6 +19,7 @@ import { haptic, sfx, unlock } from "../shared/sfx";
 import { takeDailyLink } from "../shared/dailies";
 import { Lake, lakeDailyLive, type LakeMode } from "./lake/Lake";
 import { lakeStrings } from "./lake/strings";
+import { LakeParty, type PartyKind } from "./lake/LakeParty";
 import {
   EmoteBubble,
   OnlineBar,
@@ -29,7 +30,7 @@ import {
 } from "../shared/Online";
 import { fmtTime, onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
-import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
+import { useOnlineRound } from "../shared/useOnlineRound";
 import { useEmbed } from "../shared/EmbedContext";
 import { finishVs } from "../shared/vs";
 import sh from "../shared/shell.module.css";
@@ -1283,9 +1284,10 @@ function Classic({ locale, start, onSwitch }: { locale: Locale; start: string; o
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
     { id: "daily", label: c.daily, daily: true, done: dailyDone },
+    { id: "hops", label: lakeStrings[locale].party.vsHops },
+    ...(embedded ? [] : [{ id: "online", label: o.online }]),
     { id: "classic", label: lakeStrings[locale].classic },
     { id: "party", label: t.party },
-    ...onlineMode(table, embedded, "race", o.race),
   ];
 
   const parTotal = hud.ids.length
@@ -1305,7 +1307,7 @@ function Classic({ locale, start, onSwitch }: { locale: Locale; start: string; o
       mode={mode === "easy" || mode === "medium" || mode === "hard" ? "classic" : mode}
       onMode={(m) => {
         // the 3D Lake Course has the solo modes (and the Daily once it moves there)
-        if (m === "easy" || m === "medium" || m === "hard" || (m === "daily" && lakeDailyLive())) {
+        if (m === "easy" || m === "medium" || m === "hard" || m === "hops" || m === "online" || (m === "daily" && lakeDailyLive())) {
           if (race) table.leave();
           onSwitch(m);
           return;
@@ -1759,18 +1761,24 @@ function GolfRaceStrip({
   );
 }
 
-/** Mini Golf: the 3D Lake Course, with the old game as "Classic" (2–4 players, online races, and its own solo holes). */
+/**
+ * Mini Golf: the 3D Lake Course (solo), its party (vs Hops, or online for up to 8: the table runs it), and the
+ * old game as "Classic" (its own solo holes and 2–4 players on one device).
+ */
 export function MiniGolf({ locale }: { locale: Locale }) {
-  const [which, setWhich] = useState<{ classic: boolean; mode: string } | null>(null);
+  const [which, setWhich] = useState<{ screen: "lake" | "party" | "classic"; mode: string } | null>(null);
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("table")) setWhich({ classic: true, mode: "race" });
-    else if (takeDailyLink()) setWhich({ classic: !lakeDailyLive(), mode: "daily" });
-    else setWhich({ classic: false, mode: "easy" });
+    if (new URLSearchParams(window.location.search).get("table")) setWhich({ screen: "party", mode: "online" });
+    else if (takeDailyLink()) setWhich({ screen: lakeDailyLive() ? "lake" : "classic", mode: "daily" });
+    else setWhich({ screen: "lake", mode: "easy" });
   }, []);
+  const go = (m: string) => {
+    if (m === "hops" || m === "online") setWhich({ screen: "party", mode: m });
+    else if (m === "classic" || m === "party" || (m === "daily" && !lakeDailyLive())) setWhich({ screen: "classic", mode: m });
+    else setWhich({ screen: "lake", mode: m });
+  };
   if (!which) return null;
-  return which.classic ? (
-    <Classic key="classic" locale={locale} start={which.mode} onSwitch={(m) => setWhich({ classic: false, mode: m })} />
-  ) : (
-    <Lake key="lake" locale={locale} start={which.mode as LakeMode} onSwitch={(m) => setWhich({ classic: true, mode: m })} />
-  );
+  if (which.screen === "party") return <LakeParty key="party" locale={locale} start={which.mode as PartyKind} onSwitch={go} />;
+  if (which.screen === "classic") return <Classic key="classic" locale={locale} start={which.mode} onSwitch={go} />;
+  return <Lake key="lake" locale={locale} start={which.mode as LakeMode} onSwitch={go} />;
 }

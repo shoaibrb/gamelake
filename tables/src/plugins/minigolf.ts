@@ -1,64 +1,64 @@
+import { HZ } from "../../../src/games/minigolf/lake/engine";
 import {
-  HZ,
-  mixCourse,
-  newCard,
-  playShot,
-  raceScore,
-  validShot,
-  type Card,
-  type Shot,
-} from "../../../src/games/minigolf/engine";
-import type { RacePlugin } from "./types";
-
-/** The ball's roll time so far may run ahead of the clock by this much (lag, a shot sent as it stops). */
-const SLACK_MS = 3000;
-
-/** This seat's card, and how long its rolls have taken in total (a roll can't finish before it's played). */
-type Mine = { card: Card; rolled: number };
+  advance,
+  newParty,
+  partyResult,
+  partySnap,
+  shoot,
+  totalOf,
+  playItem,
+  type Party,
+  type PItem,
+} from "../../../src/games/minigolf/lake/party";
+import type { LivePlugin } from "./types";
 
 /**
- * Mini Golf stroke race: everyone plays the same nine holes (a seeded mix of easy, medium and hard).
- * The browser sends each putt (aim, power, and the hole's tick when it was taken, which places the logs
- * and sails); the table rolls it with the same physics and keeps the card, so strokes can't be made up.
- * Score = 100 per finished hole minus its strokes: more holes beats fewer, then fewer strokes wins.
+ * Mini Golf party: up to 8 players on the same hole of the 3D Lake Course at once (src/games/minigolf/lake/party.ts).
+ * The table is the referee: it runs every ball (knocks, items, Hops' bots for empty seats) on its clock and sends
+ * each seat a snapshot 15 times a second; players send their putts and items. Replaces the old stroke race.
  */
-export const minigolf: RacePlugin<{ seed: number }, Mine> = {
-  kind: "race",
-  setup(_locale, rand) {
-    const seed = Math.floor(rand() * 2 ** 31);
-    return { secret: { seed }, pub: { seed } };
+type S = { p: Party; t0: number };
+
+/** The party's tick at a moment (120 a second since the round began). */
+const tickAt = (s: S, now: number) => Math.max(0, Math.floor(((now - s.t0) * HZ) / 1000));
+
+export type GolfInput = { k: "shot"; a: number; p: number; item?: PItem | null } | { k: "use"; item: PItem } | { k: "sync"; c: number };
+
+export const minigolf: LivePlugin<S> = {
+  kind: "live",
+  hz: 15,
+  init: (n, rand, _round, now, ctx) => {
+    const holes = Array.from({ length: ctx?.options.holes === "18" ? 18 : 9 }, (_, i) => i);
+    return { p: newParty(n, holes, Math.floor(rand() * 2147483647), ctx?.bots ?? []), t0: now };
   },
-  seat: (sec) => ({ card: newCard(mixCourse(sec.seed)), rolled: 0 }),
-  act(_sec, mine, d, _locale, ms) {
-    const s = d as Partial<Shot> | null;
-    if (!mine || !s || mine.card.hole >= mine.card.ids.length) return null;
-    const shot = { a: s.a, p: s.p, t: s.t } as Shot;
-    if (!validShot(shot)) return null;
-    // a putt can't start before the previous one has stopped rolling
-    if (mine.rolled > ms + SLACK_MS) return null;
-    const res = playShot(mine.card, shot);
-    const card = res.card;
-    const done = card.hole >= card.ids.length;
-    return {
-      mine: { card, rolled: mine.rolled + (res.roll.ticks * 1000) / HZ },
-      score: raceScore(card.strokes),
-      pct: done ? 100 : Math.round((card.hole / card.ids.length) * 100),
-      reply: {
-        hole: card.hole,
-        cur: card.cur,
-        x: card.x,
-        y: card.y,
-        strokes: card.strokes,
-      },
-      ...(done ? { done: true } : {}),
-    };
+  input: (s, seat, d, now) => {
+    const m = d as GolfInput;
+    if (!m || typeof m !== "object") return null;
+    advance(s.p, tickAt(s, now));
+    if (m.k === "sync") return { sync: m.c, t: ((now - s.t0) * HZ) / 1000 };
+    if (m.k === "shot" && Number.isFinite(m.a) && Number.isFinite(m.p)) shoot(s.p, seat, m.a, m.p, m.item ?? null);
+    else if (m.k === "use" && typeof m.item === "string") playItem(s.p, seat, m.item);
+    return null;
   },
-  /** Enough to carry on after a reconnect: the card as the table has it. */
-  view: (_sec, mine) => ({
-    hole: mine.card.hole,
-    cur: mine.card.cur,
-    x: mine.card.x,
-    y: mine.card.y,
-    strokes: mine.card.strokes,
-  }),
+  tick: (s, now, _rand, ctx) => {
+    const p = s.p;
+    // people who leave are played by Hops from then on (and back to them if they return)
+    if (ctx)
+      for (let k = 0; k < p.n; k++) {
+        const bot = !!ctx.bots[k];
+        if (bot && !p.bots[k]) p.balls[k].botAt = p.tick + 2 * HZ;
+        p.bots[k] = bot;
+      }
+    const before = `${p.phase}:${p.i}`;
+    advance(p, tickAt(s, now));
+    return `${p.phase}:${p.i}` !== before;
+  },
+  // the last 3 seconds of events: the page keeps what it hasn't seen (by id)
+  snap: (s, seat) => {
+    const sn = partySnap(s.p, seat);
+    sn.ev = sn.ev.filter((e) => e.t > s.p.tick - 3 * HZ);
+    return sn;
+  },
+  result: (s) => partyResult(s.p),
+  view: (s) => ({ i: s.p.i, holes: s.p.holes.length, totals: s.p.strokes.map((_, k) => totalOf(s.p, k)) }),
 };

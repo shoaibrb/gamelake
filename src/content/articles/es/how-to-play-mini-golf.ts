@@ -156,7 +156,7 @@ const article: TranslatedArticle = {
             "**Cámara:** arrastra en cualquier otro sitio para girar la cámara y pellizca (o usa la rueda del ratón) para el zoom. 🔭 mira adelante hacia el siguiente hoyo y ⟲ devuelve la cámara a tu bola.",
             "**Fácil** son los 9 primeros hoyos (del 1 al 9), y al terminar puedes seguir con los hoyos 10–18. **Medio** son los 18 hoyos. **Difícil** son los 18, y la bola se recoge tras 6 golpes en vez de 8. En todos los modos una flecha muestra la dirección y la fuerza: verde es suave, amarillo medio y rojo a tope.",
             "**Diario:** seis hoyos seguidos del recorrido, los mismos para todos cada día, para comparar resultados.",
-            "**Clásico:** el juego original en 2D sigue ahí. De momento, ahí es donde juegas de 2 a 4 en un mismo dispositivo o echas una carrera online.",
+            "**Fiesta:** elige En línea y comparte el enlace para jugar el mismo hoyo con hasta 8 jugadores a la vez, con tiempo por hoyo (Hops ocupa los sitios libres), o Fiesta con Hops para jugar lo mismo sin conexión. Las bolas chocan entre sí y las cajas ? añaden sabotajes: Congelar, Ráfaga, Niebla y Cambio. **Clásico** conserva el juego original en 2D para 2–4 jugadores en un mismo dispositivo.",
             "**Enséñame:** Hops planea un golpe con la física real, dibuja la línea en el campo y te lo explica. Las rondas en las que Enséñame te ayudó cuentan como práctica.",
           ],
         },

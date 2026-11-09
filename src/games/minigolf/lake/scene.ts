@@ -25,7 +25,7 @@ const WATER_Y = -0.9;
 const S = 1000;
 const SKY = "#bdeefa";
 
-export type BallView = { x: number; y: number; color: string; visible: boolean; ring?: boolean; sunk?: number };
+export type BallView = { x: number; y: number; color: string; visible: boolean; ring?: boolean; sunk?: number; ice?: boolean; h?: number };
 export type AimView = { x: number; y: number; a: number; p: number; guide: Float32Array | null; guideLen: number } | null;
 
 type Poly = { X: number; Y: number }[];
@@ -114,7 +114,7 @@ export class LakeScene {
   private movers: { m: NonNullable<Hole["movers"]>[number]; mesh: THREE.Object3D; h: number }[] = [];
   private boxes: THREE.Mesh[][] = [];
   private water: THREE.Mesh;
-  private ballMeshes: { ball: THREE.Mesh; ring: THREE.Mesh }[] = [];
+  private ballMeshes: { ball: THREE.Mesh; ring: THREE.Mesh; ice: THREE.Mesh }[] = [];
   private trail: THREE.Line;
   private trailPts: THREE.Vector3[] = [];
   private aimDots: THREE.InstancedMesh;
@@ -172,8 +172,11 @@ export class LakeScene {
       const ring = new THREE.Mesh(new THREE.RingGeometry(BALL_R + 0.06, BALL_R + 0.17, 32), new THREE.MeshBasicMaterial({ color: "#ff4f7b", transparent: true, opacity: 0.9, depthWrite: false }));
       ring.rotation.x = -Math.PI / 2;
       ring.visible = false;
-      sc.add(ball, ring);
-      this.ballMeshes.push({ ball, ring });
+      // a Freeze in the party: the ball sits in a cube of ice
+      const ice = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.55, 0.62), new THREE.MeshStandardMaterial({ color: "#bfefff", transparent: true, opacity: 0.55, roughness: 0.1, metalness: 0.1 }));
+      ice.visible = false;
+      sc.add(ball, ring, ice);
+      this.ballMeshes.push({ ball, ring, ice });
     }
     this.trail = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.55 }));
     this.trail.frustumCulled = false;
@@ -773,10 +776,15 @@ export class LakeScene {
     this.ballMeshes.forEach((bm, i) => {
       const b = balls[i];
       if (!b || !b.visible) {
-        bm.ball.visible = bm.ring.visible = false;
+        bm.ball.visible = bm.ring.visible = bm.ice.visible = false;
         return;
       }
-      const h = heightAt(hole, b.x, b.y);
+      const h = b.h ?? heightAt(hole, b.x, b.y);
+      bm.ice.visible = !!b.ice;
+      if (b.ice) {
+        bm.ice.position.copy(W3(b.x, b.y, h + 0.27));
+        bm.ice.rotation.y = 0.5;
+      }
       bm.ball.visible = true;
       bm.ball.position.copy(W3(b.x, b.y, h + BALL_R - (b.sunk ?? 0) * 0.4));
       bm.ring.visible = !!b.ring && !b.sunk;

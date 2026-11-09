@@ -101,6 +101,8 @@ export type OnlineStrings = {
     /** This or That: the question pack and the number of rounds */
     pack: { label: string; names: Record<string, string> };
     rounds: { label: string; about: (n: number) => string };
+    /** Mini Golf party: 9 or 18 holes */
+    holes: { label: string; about: (n: number) => string };
   };
 };
 
@@ -194,6 +196,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       points: { label: "Points", about: (n) => `First to ${n} points wins` },
       pack: { label: "Pack", names: { mix: "Mix", everyday: "Everyday", date: "Date night", travel: "Travel", food: "Food", dreams: "Dreams", ...couplePackNames("en") } },
       rounds: { label: "Rounds", about: (n) => `${n} questions` },
+      holes: { label: "Holes", about: (n) => `A round of ${n} holes` },
       words: {
         label: "Words",
         table: "GameLake picks",
@@ -292,6 +295,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       points: { label: "Puntos", about: (n) => `Gana quien llegue primero a ${n}` },
       pack: { label: "Pack", names: { mix: "Mezcla", everyday: "Del día a día", date: "Noche de cita", travel: "Viajes", food: "Comida", dreams: "Sueños", ...couplePackNames("es") } },
       rounds: { label: "Rondas", about: (n) => `${n} preguntas` },
+      holes: { label: "Hoyos", about: (n) => `Una ronda de ${n} hoyos` },
       words: {
         label: "Palabras",
         table: "Las elige GameLake",
@@ -390,6 +394,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       points: { label: "Pontos", about: (n) => `Vence quem chegar primeiro a ${n}` },
       pack: { label: "Pacote", names: { mix: "Mistura", everyday: "Dia a dia", date: "Noite a dois", travel: "Viagens", food: "Comida", dreams: "Sonhos", ...couplePackNames("pt") } },
       rounds: { label: "Rodadas", about: (n) => `${n} perguntas` },
+      holes: { label: "Buracos", about: (n) => `Uma rodada de ${n} buracos` },
       words: {
         label: "Palavras",
         table: "O GameLake escolhe",
@@ -488,6 +493,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       points: { label: "Puan", about: (n) => `${n} puana ilk ulaşan kazanır` },
       pack: { label: "Paket", names: { mix: "Karışık", everyday: "Günlük", date: "Buluşma gecesi", travel: "Seyahat", food: "Yemek", dreams: "Hayaller", ...couplePackNames("tr") } },
       rounds: { label: "Tur", about: (n) => `${n} soru` },
+      holes: { label: "Delik", about: (n) => `${n} delikli bir tur` },
       words: {
         label: "Kelimeler",
         table: "GameLake seçsin",
@@ -586,6 +592,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       points: { label: "Points", about: (n) => `Le premier à ${n} points gagne` },
       pack: { label: "Pack", names: { mix: "Mélange", everyday: "Au quotidien", date: "Soirée en amoureux", travel: "Voyage", food: "Gourmandise", dreams: "Rêves", ...couplePackNames("fr") } },
       rounds: { label: "Manches", about: (n) => `${n} questions` },
+      holes: { label: "Trous", about: (n) => `Une partie de ${n} trous` },
       words: {
         label: "Mots",
         table: "GameLake choisit",
@@ -684,6 +691,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       points: { label: "Punkte", about: (n) => `Wer zuerst ${n} Punkte hat, gewinnt` },
       pack: { label: "Paket", names: { mix: "Mix", everyday: "Alltag", date: "Date-Abend", travel: "Reisen", food: "Essen", dreams: "Träume", ...couplePackNames("de") } },
       rounds: { label: "Runden", about: (n) => `${n} Fragen` },
+      holes: { label: "Löcher", about: (n) => `Eine Runde mit ${n} Löchern` },
       words: {
         label: "Wörter",
         table: "GameLake wählt",
@@ -782,6 +790,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       points: { label: "Punti", about: (n) => `Vince chi arriva prima a ${n} punti` },
       pack: { label: "Pacchetto", names: { mix: "Misto", everyday: "Di tutti i giorni", date: "Serata romantica", travel: "Viaggi", food: "Cibo", dreams: "Sogni", ...couplePackNames("it") } },
       rounds: { label: "Round", about: (n) => `${n} domande` },
+      holes: { label: "Buche", about: (n) => `Un giro di ${n} buche` },
       words: {
         label: "Parole",
         table: "Sceglie GameLake",
@@ -880,6 +889,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       points: { label: "Punkty", about: (n) => `Wygrywa pierwszy, kto zdobędzie ${n} pkt` },
       pack: { label: "Zestaw", names: { mix: "Mix", everyday: "Na co dzień", date: "Randka", travel: "Podróże", food: "Jedzenie", dreams: "Marzenia", ...couplePackNames("pl") } },
       rounds: { label: "Rundy", about: (n) => `Pytania: ${n}` },
+      holes: { label: "Dołki", about: (n) => `Runda na ${n} dołków` },
       words: {
         label: "Słowa",
         table: "Wybiera GameLake",
@@ -901,11 +911,12 @@ export function optionText(t: OnlineStrings, key: string, value: string): { pill
   if (key === "points") return { pill: value, about: t.opt.points.about(Number(value)) };
   if (key === "pack") return { pill: t.opt.pack.names[value] ?? value, about: "" };
   if (key === "rounds") return { pill: value, about: t.opt.rounds.about(Number(value)) };
+  if (key === "holes") return { pill: value, about: t.opt.holes.about(Number(value)) };
   return { pill: value, about: "" };
 }
 /** An option's name ("Time", "Words"). */
 export const optionLabel = (t: OnlineStrings, key: string) =>
-  key === "tc" ? t.opt.tc.label : key === "words" ? t.opt.words.label : key === "points" ? t.opt.points.label : key === "pack" ? t.opt.pack.label : key === "rounds" ? t.opt.rounds.label : key;
+  key === "tc" ? t.opt.tc.label : key === "words" ? t.opt.words.label : key === "points" ? t.opt.points.label : key === "pack" ? t.opt.pack.label : key === "rounds" ? t.opt.rounds.label : key === "holes" ? t.opt.holes.label : key;
 
 export function fmtTime(ms: number): string {
   const s = Math.max(0, Math.round(ms / 1000));

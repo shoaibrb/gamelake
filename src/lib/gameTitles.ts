@@ -433,35 +433,35 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   minigolf: {
     en: {
       title: "Mini Golf Game: Play Free Online",
-      description: "Free 3D mini golf online: 18 holes on Lily Lake with windmills, bridges, hills and items. A Daily course, plus Classic for 2–4 players and online races.",
+      description: "Free 3D mini golf online: 18 holes on Lily Lake with windmills, bridges, hills and items. A Daily course and online parties for up to 8 players.",
     },
     es: {
       title: "Minigolf online gratis",
-      description: "Minigolf 3D online gratis: 18 hoyos en un lago con molinos, puentes, cuestas y objetos. Recorrido diario y Clásico para 2 a 4 jugadores y carreras online.",
+      description: "Minigolf 3D online gratis: 18 hoyos en un lago con molinos, puentes, cuestas y objetos. Recorrido diario y fiestas online de hasta 8 jugadores.",
     },
     pt: {
       title: "Mini Golf online grátis",
-      description: "Mini golf 3D grátis online: 18 buracos num lago com moinhos, pontes, rampas e itens. Percurso diário e Clássico para 2 a 4 jogadores e corridas online.",
+      description: "Mini golf 3D grátis online: 18 buracos num lago com moinhos, pontes, rampas e itens. Percurso diário e festas online com até 8 jogadores.",
     },
     tr: {
       title: "Mini Golf oyna: ücretsiz online oyun",
-      description: "Ücretsiz 3D mini golf: bir gölde yel değirmenli, köprülü, tepeli ve eşyalı 18 delik. Günlük parkur, 2–4 oyunculu Klasik mod ve online yarışlar.",
+      description: "Ücretsiz 3D mini golf: bir gölde yel değirmenli, köprülü, tepeli ve eşyalı 18 delik. Günlük parkur ve 8 oyuncuya kadar online partiler.",
     },
     fr: {
       title: "Mini-golf en ligne gratuit",
-      description: "Mini-golf 3D gratuit en ligne : 18 trous sur un lac avec moulins, ponts, pentes et objets. Parcours du jour et mode Classique de 2 à 4 joueurs ou en ligne.",
+      description: "Mini-golf 3D gratuit en ligne : 18 trous sur un lac avec moulins, ponts, pentes et objets. Parcours du jour et parties en ligne jusqu'à 8 joueurs.",
     },
     de: {
       title: "Minigolf spielen: kostenlos online",
-      description: "Kostenloses 3D-Minigolf online: 18 Bahnen am See mit Windmühlen, Brücken, Hügeln und Extras. Tagesplatz, Klassisch für 2–4 Spieler und Online-Rennen.",
+      description: "Kostenloses 3D-Minigolf online: 18 Bahnen am See mit Windmühlen, Brücken, Hügeln und Extras. Tagesplatz und Online-Partys mit bis zu 8 Spielern.",
     },
     it: {
       title: "Minigolf: gioca gratis online",
-      description: "Minigolf 3D gratis online: 18 buche su un lago con mulini, ponti, salite e oggetti. Percorso del giorno e Classico per 2-4 giocatori e sfide online.",
+      description: "Minigolf 3D gratis online: 18 buche su un lago con mulini, ponti, salite e oggetti. Percorso del giorno e feste online fino a 8 giocatori.",
     },
     pl: {
       title: "Minigolf: graj online za darmo",
-      description: "Darmowy minigolf 3D: 18 dołków nad jeziorem z wiatrakami, mostkami, pagórkami i przedmiotami. Tor dnia oraz tryb Klasyczny dla 2–4 graczy i wyścigi online.",
+      description: "Darmowy minigolf 3D: 18 dołków nad jeziorem z wiatrakami, mostkami, pagórkami i przedmiotami. Tor dnia i imprezy online nawet dla 8 graczy.",
     },
   },
   whackamole: {
