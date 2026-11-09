@@ -17,6 +17,7 @@
   user-select: text;
 }
 .regions {
+  position: relative;
   display: flex;
   gap: 6px;
   width: 100%;

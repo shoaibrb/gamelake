@@ -11,6 +11,8 @@ import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { takeDailyLink } from "../shared/dailies";
+import { useTypingView } from "../shared/useTypingView";
+import { useFullScreen } from "../shared/useFullScreen";
 import countries from "../flags/data/countries.json";
 import { buildIndex, lookup, suggest, type Country } from "../flags/engine";
 import { dailyCountries, levelCountries, loadMap, passFor, REGIONS, TRIES, type MapData, type Region } from "./engine";
@@ -503,7 +505,12 @@ export function MapQuiz({ locale, region: fixedRegion }: { locale: Locale; regio
   const W = Math.max(280, size.w);
   const phone = W < 560;
   const aspect = map ? map.h / map.w : 0.8;
-  const maxH = Math.max(260, (size.avail || 700) - (phone ? 300 : 330));
+  // full screen: the map grows into the height left under the bar (above it: region chips and the prompt; below: the box on Hard)
+  const fs = useFullScreen(wrap);
+  const below = level === "hard" && mode !== "daily" ? 76 : 18;
+  const maxH = fs.on
+    ? Math.max(240, (size.avail || 700) - fs.top - (fixedRegion || mode === "daily" ? 54 : 104) - below)
+    : Math.max(260, (size.avail || 700) - (phone ? 300 : 330));
   const mapW = Math.min(W, maxH / aspect, 1100);
   const mapH = mapW * aspect;
   const k = view.w / mapW; // map units per screen pixel
@@ -518,55 +525,21 @@ export function MapQuiz({ locale, region: fixedRegion }: { locale: Locale; regio
     { id: "daily", label: c.daily, daily: true, done: dailyDone },
   ];
 
-  // phones while typing: the map and box fill what the keyboard leaves (same idea as Flag Quiz)
-  const [vv, setVv] = useState<{ top: number; h: number } | null>(null);
+  // phones while typing: the map and box fill what the keyboard leaves (shared helper, same as Flag Quiz)
+  const cardRef = useRef<HTMLDivElement>(null);
+  // keep the chosen region's chip in view (scrolls only the chip row, never the page)
+  const chipsRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!focus || !phone) {
-      setVv(null);
-      return;
-    }
-    const v = window.visualViewport;
-    if (!v) return;
-    const fullH = Math.max(v.height, window.innerHeight);
-    let up = false;
-    const fit = () => {
-      setVv({ top: v.offsetTop, h: v.height });
-      if (v.height < fullH * 0.85) up = true;
-      else if (up && v.height > fullH * 0.93) inputRef.current?.blur();
-    };
-    fit();
-    v.addEventListener("resize", fit);
-    v.addEventListener("scroll", fit);
-    return () => {
-      v.removeEventListener("resize", fit);
-      v.removeEventListener("scroll", fit);
-    };
-  }, [focus, phone]);
+    const row = chipsRef.current;
+    const chip = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!row || !chip) return;
+    row.scrollTo({ left: chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2, behavior: "smooth" });
+  }, [region, size.w]);
+  const vv = useTypingView(focus, phone, inputRef, cardRef, "gl-mq-typing");
+  const typingView = !!vv;
   useEffect(() => {
     if (end) inputRef.current?.blur();
   }, [end]);
-  const cardRef = useRef<HTMLDivElement>(null);
-  const typingView = focus && !!vv;
-  useEffect(() => {
-    document.documentElement.classList.toggle("gl-mq-typing", typingView);
-    const lifted: [HTMLElement, string][] = [];
-    if (typingView) {
-      for (let el = cardRef.current?.parentElement ?? null; el && el !== document.body; el = el.parentElement) {
-        const cs = getComputedStyle(el);
-        if (cs.transform !== "none" || cs.filter !== "none" || cs.perspective !== "none" || /paint|layout|strict|content/.test(cs.contain)) {
-          lifted.push([el, el.style.cssText]);
-          el.style.transform = "none";
-          el.style.filter = "none";
-          el.style.perspective = "none";
-          el.style.contain = "none";
-        }
-      }
-    }
-    return () => {
-      document.documentElement.classList.remove("gl-mq-typing");
-      for (const [el, css] of lifted) el.style.cssText = css;
-    };
-  }, [typingView]);
   const compactMapH = vv ? Math.max(120, vv.h - 24 - 50 - (sugg.length ? (sugg.length > 2 ? 108 : 54) : 0) - 40) : 0;
 
   const prompt = !target
@@ -614,7 +587,7 @@ export function MapQuiz({ locale, region: fixedRegion }: { locale: Locale; regio
     >
       <div ref={wrap} className={s.wrap}>
         {!daily && !fixedRegion && (
-          <div className={s.regions} role="group" aria-label={t.pickRegion}>
+          <div ref={chipsRef} className={s.regions} role="group" aria-label={t.pickRegion}>
             {REGIONS.map((r) => (
               <button
                 key={r}

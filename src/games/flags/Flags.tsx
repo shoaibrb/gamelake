@@ -11,6 +11,7 @@ import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { takeDailyLink } from "../shared/dailies";
+import { useTypingView } from "../shared/useTypingView";
 import data from "./data/countries.json";
 import {
   arrowOf,
@@ -106,8 +107,6 @@ export function Flags({ locale }: { locale: Locale }) {
   const formRef = useRef<HTMLFormElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
-  /** The part of the screen the keyboard leaves (phones), while typing. */
-  const [vv, setVv] = useState<{ top: number; h: number } | null>(null);
   const [coached, setCoached] = useState(false);
   // ---- typing (Hard and Daily) ----
   const [text, setText] = useState("");
@@ -323,58 +322,9 @@ export function Flags({ locale }: { locale: Locale }) {
   // ---- typing ----
   const skip = useMemo(() => new Set(guesses.map((g) => g.c)), [guesses]);
   const sugg = useMemo(() => (text.trim() ? suggest(ix, text, 4, daily ? skip : new Set()) : []), [ix, text, daily, skip]);
-  // Phones: while typing, the card becomes a full-width view over exactly the part of the screen the keyboard leaves
-  // (visualViewport). That works the same whether the browser shrinks the page for the keyboard (Android, the app)
-  // or only the visible area (iPhone). When the keyboard goes away (back button, swipe), the typing view closes too.
-  const phoneNow = () => typeof window !== "undefined" && window.innerWidth < 560;
-  useEffect(() => {
-    if (!focus || !phoneNow()) {
-      setVv(null);
-      return;
-    }
-    const v = window.visualViewport;
-    if (!v) return;
-    const full = Math.max(v.height, window.innerHeight);
-    let up = false;
-    const fit = () => {
-      setVv({ top: v.offsetTop, h: v.height });
-      if (v.height < full * 0.85) up = true;
-      else if (up && v.height > full * 0.93) inputRef.current?.blur();
-    };
-    fit();
-    v.addEventListener("resize", fit);
-    v.addEventListener("scroll", fit);
-    return () => {
-      v.removeEventListener("resize", fit);
-      v.removeEventListener("scroll", fit);
-    };
-  }, [focus]);
-  // nothing else on the page may paint over the typing view (the shell's buttons, Hops, pop-ups)
-  const typingView = focus && !!vv;
-  useEffect(() => {
-    document.documentElement.classList.toggle("gl-flags-typing", typingView);
-    // A transformed parent (full screen scales the game to fit) would pin the "fixed" typing view to itself instead of
-    // the screen, so lift those transforms while typing and put them back afterwards.
-    const lifted: [HTMLElement, string][] = [];
-    if (typingView) {
-      for (let el = cardRef.current?.parentElement ?? null; el && el !== document.body; el = el.parentElement) {
-        const cs = getComputedStyle(el);
-        if (cs.transform !== "none" || cs.filter !== "none" || (cs as CSSStyleDeclaration & { backdropFilter?: string }).backdropFilter?.startsWith("blur") || cs.perspective !== "none" || /paint|layout|strict|content/.test(cs.contain) || cs.willChange.includes("transform")) {
-          lifted.push([el, el.style.cssText]);
-          el.style.transform = "none";
-          el.style.filter = "none";
-          el.style.perspective = "none";
-          el.style.contain = "none";
-          el.style.willChange = "auto";
-          el.style.setProperty("backdrop-filter", "none");
-        }
-      }
-    }
-    return () => {
-      document.documentElement.classList.remove("gl-flags-typing");
-      for (const [el, css] of lifted) el.style.cssText = css;
-    };
-  }, [typingView]);
+  // Phones: while typing, the card becomes a full-width view over exactly what the keyboard leaves (shared helper)
+  const vv = useTypingView(focus, Math.max(280, size.w) < 560, inputRef, cardRef, "gl-flags-typing");
+  const typingView = !!vv;
   // the run or the Daily is over: put the keyboard away
   useEffect(() => {
     if (end) inputRef.current?.blur();
