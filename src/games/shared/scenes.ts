@@ -750,6 +750,13 @@ export const SCENES: Record<string, Scene> = {
       ["tiles", 97, 96, 120, 10],
     ],
   },
+  flags: {
+    c: ["#1d3b52", "#132a3b", "#0c1c28"],
+    marks: [
+      ["row5", 3, 4, 150, -6],
+      ["row5", 97, 96, 150, 6],
+    ],
+  },
   wordquad: {
     c: ["#26303e", "#1a212c", "#121820"],
     marks: [

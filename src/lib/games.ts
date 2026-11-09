@@ -22,6 +22,7 @@ export type GameArt =
   | "jigsaw"
   | "wordguess"
   | "wordquad"
+  | "flags"
   | "reversi"
   | "ludo"
   | "watersort"
@@ -89,7 +90,7 @@ export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "coupl
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
-  "checkers", "jigsaw", "wordguess", "wordquad", "reversi", "ludo", "watersort", "nonograms", "dominoes",
+  "checkers", "jigsaw", "wordguess", "wordquad", "flags", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",
   "rivercrossing",
   "minigolf",
@@ -574,6 +575,24 @@ export const games: Game[] = [
       de: "Errate 4 versteckte Wörter gleichzeitig, oder 8 auf dem großen Brett. Eine Tastatur, jeder Versuch zählt auf allen Feldern.",
       it: "Indovina 4 parole nascoste insieme, o 8 nel tabellone grande. Una sola tastiera, ogni tentativo vale su tutte le griglie.",
       pl: "Zgadnij 4 ukryte słowa naraz albo 8 na dużej planszy. Jedna klawiatura, każda próba liczy się na wszystkich planszach.",
+    },
+  },
+  {
+    id: "flags",
+    art: "flags",
+    category: "puzzle",
+    daily: true,
+    name: { en: "Flag Quiz", es: "Juego de banderas", pt: "Quiz de Bandeiras", tr: "Bayrak Bilmece", fr: "Quiz des drapeaux", de: "Flaggen-Quiz", it: "Quiz bandiere", pl: "Flagi quiz" },
+    slug: { en: "flag-quiz", es: "juego-de-banderas", pt: "quiz-de-bandeiras", tr: "bayrak-bilmece", fr: "quiz-drapeaux", de: "flaggen-quiz", it: "quiz-bandiere", pl: "flagi-quiz" },
+    blurb: {
+      en: "Name the country of every flag, then guess the Daily country from its outline with distance and direction clues.",
+      es: "Adivina el país de cada bandera y descubre el país del día por su silueta, con pistas de distancia y dirección.",
+      pt: "Diga de que país é cada bandeira e descubra o país do dia pelo contorno, com dicas de distância e direção.",
+      tr: "Her bayrağın hangi ülkeye ait olduğunu bul, günün ülkesini de mesafe ve yön ipuçlarıyla şeklinden tahmin et.",
+      fr: "Trouvez le pays de chaque drapeau, puis devinez le pays du jour d'après sa silhouette, avec distance et direction.",
+      de: "Errate das Land zu jeder Flagge und dann das Land des Tages an seinem Umriss, mit Entfernung und Richtung als Hinweis.",
+      it: "Indovina il paese di ogni bandiera, poi il paese del giorno dalla sua sagoma, con indizi su distanza e direzione.",
+      pl: "Odgadnij kraj każdej flagi, a potem kraj dnia po jego kształcie, z podpowiedziami o odległości i kierunku.",
     },
   },
   {

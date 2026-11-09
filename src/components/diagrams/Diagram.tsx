@@ -45,6 +45,7 @@ import { Memory } from "./MemoryDiagram";
 import { Crossing } from "./CrossingDiagram";
 import { Hearts } from "./HeartsDiagram";
 import { Briscola } from "./BriscolaDiagram";
+import { Flags } from "./FlagsDiagram";
 import { Backgammon, Dice, Groups, Letters, Okey, Pyramid, Star } from "./WordCardDiagrams";
 import type {
   CardsDiagram,
@@ -3751,6 +3752,8 @@ export function Diagram({
       return <Mancala d={spec} alt={alt} t={t.mancala} />;
     case "briscola":
       return <Briscola d={spec} alt={alt} />;
+    case "flags":
+      return <Flags d={spec} alt={alt} />;
     case "hearts":
       return <Hearts d={spec} alt={alt} you={t.hearts.you} />;
     case "pyramid":

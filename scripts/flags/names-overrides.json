@@ -1,0 +1,950 @@
+{
+ "TW": {
+  "en": "Taiwan",
+  "es": "Taiwán",
+  "pt": "Taiwan",
+  "tr": "Tayvan",
+  "fr": "Taïwan",
+  "de": "Taiwan",
+  "it": "Taiwan",
+  "pl": "Tajwan",
+  "alias": [
+   "República de China",
+   "Taiwan",
+   "Formosa",
+   "Çin Cumhuriyeti",
+   "Republik China",
+   "Repubblica di Cina",
+   "Republika Chińska"
+  ]
+ },
+ "PS": {
+  "en": "Palestine",
+  "es": "Palestina",
+  "pt": "Palestina",
+  "tr": "Filistin",
+  "fr": "Palestine",
+  "de": "Palästina",
+  "it": "Palestina",
+  "pl": "Palestyna",
+  "alias": [
+   "Estado de Palestina",
+   "Territorios Palestinos",
+   "Filistin Devleti",
+   "Territoires palestiniens",
+   "Palästinensische Gebiete",
+   "Palaestina",
+   "Territori Palestinesi",
+   "Stato di Palestina"
+  ]
+ },
+ "CD": {
+  "es": "República Democrática del Congo",
+  "alias": [
+   "RDC",
+   "RD Congo",
+   "Congo Kinshasa",
+   "Congo-Kinshasa",
+   "Congo Democrático",
+   "DKC",
+   "Kongo Kinşasa",
+   "Kongo - Kinşasa",
+   "Demokratik Kongo",
+   "DR Kongo",
+   "Kongo-Kinshasa",
+   "DRK",
+   "Kongo",
+   "Zaire",
+   "DR Konga",
+   "Kongo-Kinszasa",
+   "Kongo Kinszasa",
+   "Zair"
+  ],
+  "pt": "República Democrática do Congo",
+  "tr": "Kongo Demokratik Cumhuriyeti",
+  "fr": "République démocratique du Congo",
+  "de": "Demokratische Republik Kongo",
+  "it": "Repubblica Democratica del Congo",
+  "pl": "Demokratyczna Republika Konga"
+ },
+ "CG": {
+  "es": "República del Congo",
+  "alias": [
+   "Congo Brazzaville",
+   "Congo-Brazzaville",
+   "Congo",
+   "Kongo Brazavil",
+   "Kongo - Brazavil",
+   "Kongo",
+   "Kongo-Brazzaville",
+   "Kongo Brazzaville"
+  ],
+  "pt": "República do Congo",
+  "tr": "Kongo Cumhuriyeti",
+  "fr": "République du Congo",
+  "de": "Republik Kongo",
+  "it": "Repubblica del Congo",
+  "pl": "Republika Konga"
+ },
+ "LA": {
+  "es": "Laos",
+  "alias": [
+   "República Democrática Popular Lao",
+   "Lao",
+   "Demokratische Volksrepublik Laos"
+  ],
+  "tr": "Laos",
+  "fr": "Laos",
+  "de": "Laos",
+  "it": "Laos"
+ },
+ "SY": {
+  "es": "Siria",
+  "alias": [
+   "Arabische Republik Syrien"
+  ],
+  "de": "Syrien",
+  "it": "Siria"
+ },
+ "KP": {
+  "es": "Corea del Norte",
+  "alias": [
+   "Kore Demokratik Halk Cumhuriyeti",
+   "Demokratische Volksrepublik Korea",
+   "Nord Corea",
+   "Corea Nord",
+   "KRLD"
+  ],
+  "tr": "Kuzey Kore",
+  "fr": "Corée du Nord",
+  "de": "Nordkorea",
+  "it": "Corea del Nord",
+  "pl": "Korea Północna"
+ },
+ "KR": {
+  "es": "Corea del Sur",
+  "alias": [
+   "Kore Cumhuriyeti",
+   "Corée",
+   "Republik Korea",
+   "Sudkorea",
+   "Sud Corea",
+   "Corea Sud",
+   "Korea",
+   "Republika Korei"
+  ],
+  "tr": "Güney Kore",
+  "fr": "Corée du Sud",
+  "de": "Südkorea",
+  "it": "Corea del Sud",
+  "pl": "Korea Południowa"
+ },
+ "BH": {
+  "es": "Baréin",
+  "alias": [
+   "Bahrein",
+   "Barein"
+  ],
+  "pt": "Bahrein"
+ },
+ "GW": {
+  "es": "Guinea-Bisáu",
+  "alias": [
+   "Guinea Bissau",
+   "Guinea-Bissau",
+   "Gwinea-Bissau"
+  ],
+  "pl": "Gwinea Bissau"
+ },
+ "BN": {
+  "es": "Brunéi",
+  "alias": [
+   "Brunei",
+   "Brunei Darussalam",
+   "Brunéi"
+  ],
+  "fr": "Brunei",
+  "de": "Brunei",
+  "it": "Brunei"
+ },
+ "VA": {
+  "es": "Ciudad del Vaticano",
+  "alias": [
+   "Vaticano",
+   "Santa Sede",
+   "Estado del Vaticano",
+   "Cidade do Vaticano",
+   "Santa Sé",
+   "Vatikan Şehir Devleti",
+   "Kutsal Makam",
+   "Cité du Vatican",
+   "État de la Cité du Vatican",
+   "Saint-Siège",
+   "Saint Siège",
+   "Vatikan",
+   "Stato della Città del Vaticano",
+   "Państwo Watykańskie",
+   "Stolica Apostolska",
+   "Państwo Miasto Watykan"
+  ],
+  "pt": "Vaticano",
+  "tr": "Vatikan",
+  "fr": "Vatican",
+  "de": "Vatikanstadt",
+  "it": "Città del Vaticano",
+  "pl": "Watykan"
+ },
+ "TL": {
+  "es": "Timor Oriental",
+  "alias": [
+   "Timor-Leste",
+   "Timor Leste",
+   "Timor Oriental"
+  ],
+  "pt": "Timor-Leste",
+  "tr": "Doğu Timor",
+  "fr": "Timor oriental",
+  "de": "Osttimor",
+  "it": "Timor Est",
+  "pl": "Timor Wschodni"
+ },
+ "KN": {
+  "es": "San Cristóbal y Nieves",
+  "alias": [
+   "Saint Kitts y Nevis",
+   "San Cristobal y Nieves",
+   "São Cristóvão e Neves",
+   "Saint-Kitts-et-Nevis",
+   "Saint Kitts et Nevis",
+   "Saint Kitts und Nevis",
+   "San Cristoforo e Nevis",
+   "Święty Krzysztof i Nevis"
+  ],
+  "pt": "São Cristóvão e Névis",
+  "fr": "Saint-Christophe-et-Niévès",
+  "de": "St. Kitts und Nevis",
+  "it": "Saint Kitts e Nevis",
+  "pl": "Saint Kitts i Nevis"
+ },
+ "US": {
+  "es": "Estados Unidos",
+  "alias": [
+   "EEUU",
+   "EE.UU.",
+   "EE UU",
+   "USA",
+   "Estados Unidos de América",
+   "Estados Unidos de America",
+   "EUA",
+   "Estados Unidos da América",
+   "ABD",
+   "A.B.D.",
+   "Amerika",
+   "EU",
+   "Etats-Unis",
+   "États-Unis d'Amérique",
+   "Amérique",
+   "Vereinigte Staaten",
+   "Vereinigte Staaten von Amerika",
+   "US",
+   "United States",
+   "Stati Uniti d'America",
+   "Stati Uniti d’America",
+   "America",
+   "Stany Zjednoczone Ameryki",
+   "Ameryka"
+  ],
+  "pt": "Estados Unidos",
+  "tr": "Amerika Birleşik Devletleri",
+  "fr": "États-Unis",
+  "de": "USA",
+  "it": "Stati Uniti",
+  "pl": "Stany Zjednoczone"
+ },
+ "GB": {
+  "es": "Reino Unido",
+  "alias": [
+   "UK",
+   "Gran Bretaña",
+   "Inglaterra y Escocia",
+   "Reino Unido de Gran Bretaña",
+   "Grã-Bretanha",
+   "BK",
+   "Birleşik Krallik",
+   "Grande-Bretagne",
+   "Angleterre",
+   "Großbritannien",
+   "Grossbritannien",
+   "GB",
+   "England",
+   "Gran Bretagna",
+   "Great Britain",
+   "Zjednoczone Królestwo",
+   "Wielka Brytania i Irlandia Północna"
+  ],
+  "pt": "Reino Unido",
+  "tr": "Birleşik Krallık",
+  "fr": "Royaume-Uni",
+  "de": "Vereinigtes Königreich",
+  "it": "Regno Unito",
+  "pl": "Wielka Brytania"
+ },
+ "NL": {
+  "es": "Países Bajos",
+  "alias": [
+   "Holanda",
+   "Hollanda Krallığı",
+   "Netherlands",
+   "Hollande",
+   "Holland",
+   "Olanda",
+   "Niderlandy",
+   "Królestwo Niderlandów"
+  ],
+  "pt": "Países Baixos",
+  "tr": "Hollanda",
+  "fr": "Pays-Bas",
+  "de": "Niederlande",
+  "it": "Paesi Bassi",
+  "pl": "Holandia"
+ },
+ "CZ": {
+  "es": "República Checa",
+  "alias": [
+   "Chequia",
+   "Republica Checa",
+   "Tchéquia",
+   "Chéquia",
+   "Tcheca",
+   "Çek Cumhuriyeti",
+   "Tchéquie",
+   "Tchequie",
+   "Republique tcheque",
+   "Tschechische Republik",
+   "Cechia",
+   "Republika Czeska",
+   "Czechia"
+  ],
+  "pt": "República Tcheca",
+  "tr": "Çekya",
+  "fr": "République tchèque",
+  "de": "Tschechien",
+  "it": "Repubblica Ceca",
+  "pl": "Czechy"
+ },
+ "RO": {
+  "es": "Rumanía",
+  "alias": [
+   "Rumania"
+  ],
+  "pt": "Romênia"
+ },
+ "CI": {
+  "es": "Costa de Marfil",
+  "alias": [
+   "Côte d'Ivoire",
+   "Cote d'Ivoire",
+   "Costa Marfil",
+   "Côte-d'Ivoire",
+   "Costa d’Avorio",
+   "Ivory Coast",
+   "Kot d'Iwuar"
+  ],
+  "pt": "Costa do Marfim",
+  "tr": "Fildişi Sahili",
+  "fr": "Côte d'Ivoire",
+  "de": "Elfenbeinküste",
+  "it": "Costa d'Avorio",
+  "pl": "Wybrzeże Kości Słoniowej"
+ },
+ "MK": {
+  "es": "Macedonia del Norte",
+  "alias": [
+   "Macedonia",
+   "Macedônia",
+   "Makedonya",
+   "Macédoine",
+   "Mazedonien"
+  ],
+  "pt": "Macedônia do Norte",
+  "tr": "Kuzey Makedonya",
+  "fr": "Macédoine du Nord",
+  "de": "Nordmazedonien",
+  "it": "Macedonia del Nord",
+  "pl": "Macedonia Północna"
+ },
+ "MD": {
+  "es": "Moldavia",
+  "alias": [
+   "Moldova",
+   "Moldau",
+   "Republik Moldau"
+  ],
+  "de": "Moldawien",
+  "it": "Moldavia"
+ },
+ "SZ": {
+  "es": "Esuatini",
+  "alias": [
+   "Suazilandia",
+   "Eswatini",
+   "Suazilândia",
+   "Svaziland",
+   "Swaziland",
+   "Swasiland",
+   "Suazi",
+   "Suazyland"
+  ],
+  "pt": "Essuatíni",
+  "tr": "Esvatini",
+  "fr": "Eswatini",
+  "de": "Eswatini",
+  "it": "Eswatini",
+  "pl": "Eswatini"
+ },
+ "MM": {
+  "es": "Myanmar",
+  "alias": [
+   "Birmania",
+   "Birmânia",
+   "Myanmar",
+   "Burma",
+   "Birmanie",
+   "Birma"
+  ],
+  "pt": "Mianmar",
+  "tr": "Myanmar",
+  "fr": "Myanmar",
+  "de": "Myanmar",
+  "it": "Myanmar",
+  "pl": "Mjanma"
+ },
+ "TR": {
+  "es": "Turquía",
+  "alias": [
+   "Turkiye",
+   "Türkiye",
+   "Türkiye Cumhuriyeti",
+   "Turkey",
+   "Turkei"
+  ],
+  "pt": "Turquia",
+  "tr": "Türkiye",
+  "fr": "Turquie",
+  "de": "Türkei",
+  "it": "Turchia",
+  "pl": "Turcja"
+ },
+ "AE": {
+  "es": "Emiratos Árabes Unidos",
+  "alias": [
+   "EAU",
+   "Emiratos",
+   "Emiratos Árabes",
+   "Emirados Árabes",
+   "BAE",
+   "Arap Emirlikleri",
+   "Emirats arabes unis",
+   "Émirats",
+   "VAE",
+   "Emirate",
+   "Emirati Arabi",
+   "UAE",
+   "Emirati",
+   "ZEA",
+   "Emiraty Arabskie",
+   "Emiraty"
+  ],
+  "pt": "Emirados Árabes Unidos",
+  "tr": "Birleşik Arap Emirlikleri",
+  "fr": "Émirats arabes unis",
+  "de": "Vereinigte Arabische Emirate",
+  "it": "Emirati Arabi Uniti",
+  "pl": "Zjednoczone Emiraty Arabskie"
+ },
+ "BY": {
+  "es": "Bielorrusia",
+  "alias": [
+   "Belarús",
+   "Belarus",
+   "Bélarus",
+   "Weißrussland",
+   "Weissrussland"
+  ],
+  "pt": "Bielorrússia",
+  "tr": "Beyaz Rusya",
+  "fr": "Biélorussie",
+  "de": "Belarus",
+  "it": "Bielorussia",
+  "pl": "Białoruś"
+ },
+ "KG": {
+  "es": "Kirguistán",
+  "alias": [
+   "Kirguizistán",
+   "Kirguizia",
+   "Kyrgyzstan",
+   "Kirgizja"
+  ],
+  "it": "Kirghizistan",
+  "pl": "Kirgistan"
+ },
+ "KZ": {
+  "es": "Kazajistán",
+  "alias": [
+   "Kazakstán",
+   "Kazakhstan"
+  ],
+  "it": "Kazakistan"
+ },
+ "BA": {
+  "es": "Bosnia y Herzegovina",
+  "alias": [
+   "Bosnia",
+   "Bósnia",
+   "Bosna-Hersek",
+   "Bosna",
+   "Bosnien",
+   "Bosnien-Herzegowina",
+   "Bosnia Erzegovina",
+   "Bosnia-Erzegovina",
+   "Bośnia",
+   "Bośnia Hercegowina"
+  ],
+  "pt": "Bósnia e Herzegovina",
+  "tr": "Bosna Hersek",
+  "de": "Bosnien und Herzegowina",
+  "it": "Bosnia ed Erzegovina",
+  "pl": "Bośnia i Hercegowina"
+ },
+ "MX": {
+  "es": "México",
+  "alias": [
+   "Méjico"
+  ]
+ },
+ "CV": {
+  "es": "Cabo Verde",
+  "alias": [
+   "Cape Verde",
+   "Cabo-Verde",
+   "Yeşil Burun",
+   "Cabo Verde",
+   "Cap Vert",
+   "Kapverden",
+   "Kapverdische Inseln",
+   "Wyspy Zielonego Przylądka",
+   "Zielony Przylądek"
+  ],
+  "pt": "Cabo Verde",
+  "tr": "Yeşil Burun Adaları",
+  "fr": "Cap-Vert",
+  "de": "Kap Verde",
+  "it": "Capo Verde",
+  "pl": "Republika Zielonego Przylądka"
+ },
+ "MW": {
+  "es": "Malaui",
+  "alias": [
+   "Malawi",
+   "Malaui"
+  ],
+  "pt": "Malauí"
+ },
+ "RW": {
+  "es": "Ruanda",
+  "alias": [
+   "Rwanda"
+  ]
+ },
+ "MU": {
+  "es": "Mauricio",
+  "alias": [
+   "Maurícia",
+   "Moris"
+  ],
+  "pt": "Maurício",
+  "tr": "Mauritius"
+ },
+ "TT": {
+  "es": "Trinidad y Tobago",
+  "alias": [
+   "Trinidad Tobago",
+   "Trinidad",
+   "Trinidad i Tobago"
+  ],
+  "de": "Trinidad und Tobago",
+  "it": "Trinidad e Tobago",
+  "pl": "Trynidad i Tobago"
+ },
+ "VC": {
+  "es": "San Vicente y las Granadinas",
+  "alias": [
+   "San Vicente",
+   "San Vicente y Granadinas",
+   "Saint Vincent und die Grenadinen",
+   "St. Vincent",
+   "Saint Vincent e le Grenadine",
+   "San Vincenzo e Grenadine",
+   "Święty Wincenty i Grenadyny"
+  ],
+  "de": "St. Vincent und die Grenadinen",
+  "it": "Saint Vincent e Grenadine",
+  "pl": "Saint Vincent i Grenadyny"
+ },
+ "AG": {
+  "es": "Antigua y Barbuda",
+  "alias": [
+   "Antigua"
+  ],
+  "de": "Antigua und Barbuda"
+ },
+ "ST": {
+  "es": "Santo Tomé y Príncipe",
+  "alias": [
+   "Santo Tomé",
+   "Sao Tomé y Príncipe",
+   "Santo Tome y Principe",
+   "Sao Tome e Principe",
+   "Sao Tome ve Principe",
+   "Sao Tome",
+   "São Tomé-et-Príncipe",
+   "Sao Tome et Principe",
+   "Sao Tome und Principe",
+   "Sao Tomé e Príncipe",
+   "Wyspy Św. Tomasza i Książęca",
+   "Sao Tome i Principe",
+   "São Tomé i Príncipe"
+  ],
+  "pt": "São Tomé e Príncipe",
+  "tr": "São Tomé ve Príncipe",
+  "fr": "Sao Tomé-et-Principe",
+  "de": "São Tomé und Príncipe",
+  "it": "São Tomé e Príncipe",
+  "pl": "Wyspy Świętego Tomasza i Książęca"
+ },
+ "BS": {
+  "es": "Bahamas",
+  "alias": [
+   "Las Bahamas",
+   "Bahama Adaları",
+   "Bahamas",
+   "Bahama",
+   "Wyspy Bahama"
+  ],
+  "tr": "Bahamalar",
+  "it": "Bahamas",
+  "pl": "Bahamy"
+ },
+ "GM": {
+  "es": "Gambia",
+  "alias": [
+   "La Gambia"
+  ]
+ },
+ "CF": {
+  "es": "República Centroafricana",
+  "alias": [
+   "RCA",
+   "Centroáfrica",
+   "Centro-Africana",
+   "Centrafrique",
+   "ZAR",
+   "Centrafrica",
+   "RŚA",
+   "Afryka Środkowa"
+  ],
+  "pt": "República Centro-Africana",
+  "fr": "République centrafricaine",
+  "de": "Zentralafrikanische Republik",
+  "it": "Repubblica Centrafricana",
+  "pl": "Republika Środkowoafrykańska"
+ },
+ "PG": {
+  "es": "Papua Nueva Guinea",
+  "alias": [
+   "Papúa Nueva Guinea",
+   "Papua Yeni Ginesi",
+   "Papua Nowa Gwinea"
+  ],
+  "tr": "Papua Yeni Gine",
+  "pl": "Papua-Nowa Gwinea"
+ },
+ "NZ": {
+  "es": "Nueva Zelanda",
+  "alias": [
+   "Nueva Zelandia"
+  ]
+ },
+ "SA": {
+  "es": "Arabia Saudita",
+  "alias": [
+   "Arabia Saudí",
+   "Arabie Saoudite"
+  ],
+  "fr": "Arabie saoudite"
+ },
+ "YE": {
+  "es": "Yemen",
+  "alias": [
+   "Yemén"
+  ],
+  "pt": "Iêmen"
+ },
+ "IR": {
+  "es": "Irán",
+  "alias": [
+   "Persia",
+   "Iran"
+  ],
+  "pt": "Irã",
+  "tr": "İran"
+ },
+ "IQ": {
+  "es": "Iraq",
+  "alias": [
+   "Irak"
+  ]
+ },
+ "MC": {
+  "es": "Mónaco",
+  "alias": [
+   "Monaco"
+  ],
+  "pt": "Mônaco",
+  "pl": "Monako"
+ },
+ "SS": {
+  "es": "Sudán del Sur",
+  "alias": [
+   "Sudan del Sur",
+   "Sud Sudan"
+  ],
+  "it": "Sudan del Sud"
+ },
+ "KE": {
+  "pt": "Quênia",
+  "alias": []
+ },
+ "VN": {
+  "pt": "Vietnã",
+  "alias": [
+   "Vietname"
+  ]
+ },
+ "PL": {
+  "pt": "Polônia",
+  "alias": []
+ },
+ "LV": {
+  "pt": "Letônia",
+  "alias": []
+ },
+ "EE": {
+  "pt": "Estônia",
+  "alias": []
+ },
+ "AM": {
+  "pt": "Armênia",
+  "alias": []
+ },
+ "SI": {
+  "pt": "Eslovênia",
+  "alias": []
+ },
+ "TJ": {
+  "pt": "Tadjiquistão",
+  "alias": [
+   "Tajiquistão",
+   "Tajikistan"
+  ],
+  "it": "Tagikistan"
+ },
+ "TM": {
+  "pt": "Turcomenistão",
+  "alias": [
+   "Turquemenistão"
+  ]
+ },
+ "SC": {
+  "pt": "Seicheles",
+  "alias": [
+   "Seychelles"
+  ]
+ },
+ "KW": {
+  "pt": "Kuwait",
+  "alias": [
+   "Koweit"
+  ]
+ },
+ "KI": {
+  "pt": "Kiribati",
+  "alias": [
+   "Quiribati"
+  ]
+ },
+ "BJ": {
+  "pt": "Benin",
+  "alias": [
+   "Benim"
+  ]
+ },
+ "BW": {
+  "pt": "Botsuana",
+  "alias": [
+   "Botswana"
+  ]
+ },
+ "CY": {
+  "tr": "Kıbrıs",
+  "alias": [
+   "Güney Kıbrıs",
+   "GKRY",
+   "Kıbrıs Rum Kesimi",
+   "Güney Kıbrıs Rum Kesimi"
+  ]
+ },
+ "RU": {
+  "tr": "Rusya",
+  "alias": [
+   "Rusya Federasyonu",
+   "Fédération de Russie",
+   "Russische Föderation"
+  ],
+  "fr": "Russie",
+  "de": "Russland"
+ },
+ "SR": {
+  "tr": "Surinam",
+  "alias": [
+   "Suriname"
+  ]
+ },
+ "ZA": {
+  "tr": "Güney Afrika",
+  "alias": [
+   "Güney Afrika Cumhuriyeti",
+   "RPA",
+   "Południowa Afryka",
+   "Afryka Południowa"
+  ],
+  "pl": "Republika Południowej Afryki"
+ },
+ "IE": {
+  "tr": "İrlanda",
+  "alias": [
+   "İrlanda Cumhuriyeti"
+  ]
+ },
+ "FM": {
+  "tr": "Mikronezya",
+  "alias": [
+   "Mikronezya Federe Devletleri",
+   "États fédérés de Micronésie",
+   "Stati Federati di Micronesia"
+  ],
+  "fr": "Micronésie",
+  "it": "Micronesia"
+ },
+ "GQ": {
+  "tr": "Ekvator Ginesi",
+  "alias": [
+   "Ekvatoral Gine"
+  ]
+ },
+ "TZ": {
+  "fr": "Tanzanie",
+  "alias": []
+ },
+ "DO": {
+  "fr": "République dominicaine",
+  "alias": [
+   "Republique dominicaine",
+   "Dominikanische Rep.",
+   "Republika Dominikańska",
+   "Dominikańska Republika"
+  ],
+  "de": "Dominikanische Republik",
+  "pl": "Dominikana"
+ },
+ "MZ": {
+  "fr": "Mozambique",
+  "alias": []
+ },
+ "SB": {
+  "fr": "Îles Salomon",
+  "alias": [
+   "Salomon",
+   "Salomonen-Inseln",
+   "Salomoninseln",
+   "Salomone"
+  ],
+  "de": "Salomonen",
+  "it": "Isole Salomone"
+ },
+ "MH": {
+  "fr": "Îles Marshall",
+  "alias": [
+   "Marshall",
+   "Marshall-Inseln"
+  ],
+  "de": "Marshallinseln",
+  "it": "Isole Marshall"
+ },
+ "LC": {
+  "de": "St. Lucia",
+  "alias": [
+   "Saint Lucia",
+   "Sankt Lucia",
+   "Święta Łucja"
+  ],
+  "it": "Santa Lucia",
+  "pl": "Saint Lucia"
+ },
+ "FJ": {
+  "de": "Fidschi",
+  "alias": [
+   "Fiji"
+  ]
+ },
+ "SG": {
+  "de": "Singapur",
+  "alias": [
+   "Singapore"
+  ]
+ },
+ "PA": {
+  "it": "Panama",
+  "alias": [
+   "Panamá"
+  ]
+ },
+ "MV": {
+  "it": "Maldive",
+  "alias": []
+ },
+ "HT": {
+  "it": "Haiti",
+  "alias": []
+ },
+ "AZ": {
+  "it": "Azerbaigian",
+  "alias": [
+   "Azerbaijan"
+  ]
+ },
+ "TH": {
+  "it": "Thailandia",
+  "alias": [
+   "Thailand"
+  ]
+ },
+ "CN": {
+  "pl": "Chiny",
+  "alias": [
+   "ChRL",
+   "Chińska Republika Ludowa"
+  ]
+ }
+}

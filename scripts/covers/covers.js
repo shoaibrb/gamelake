@@ -3869,6 +3869,38 @@ function wordquad() {
   return o;
 }
 
+/* ---------- Flag Quiz: the game screen. The Daily's lime outline of Italy on the dark sea with two guess rows
+   (closeness bars and arrows pointing the way), and a flag card from the quiz (Japan) lit lime for a right answer. ---------- */
+const ITALY_PATH = "M13.7,15L15.7,15.2L17.1,14.5L18.7,15.1L20,14.2L20.9,12.8L20.7,11.8L21.6,11.1L22.5,10.1L22.9,11.7L23.8,12.8L25.5,13.6L25.9,15.1L26.8,15.8L26.6,14.5L27.1,13.4L28,12.3L28.4,10.6L28.6,9.6L29.5,10.3L30.1,11.4L31.8,11L32.8,10.9L33.5,12.1L33.9,10.9L33.5,9.7L33.8,8.6L35,9L36,9.1L35.8,8L36.2,6.1L37.7,6.3L38.6,7L39.7,6.9L40.7,5.4L42.6,5L43.9,4.8L46.1,4.4L47.5,4L47.4,5.4L48.1,6.4L48.9,7.7L50.3,8.1L51.6,8.4L54,8.9L55.2,9L57.5,9.4L56.6,10.4L55.5,11.3L56.1,12.3L57.1,12.8L56.1,14L56.9,14.7L56.7,15.9L57.6,16.6L58.4,17.4L57.6,18.2L57,16.5L56,17.1L54.3,16.5L53.1,17.8L51.3,18.6L50.4,19.1L49.2,19.3L48.1,19.5L47.8,21.5L48.9,23.3L49.8,24L49.4,25.1L48.2,25.3L48,26.3L48.4,29L48.9,30.9L49.5,31.7L50.9,33L52.3,33.6L54.9,35.8L56.3,36.4L57.5,38.4L58.2,40.3L59,43.3L59.5,44.7L60.7,46.4L63,48.7L65.2,50.4L67.1,51.4L68.7,51.6L72.4,51.4L73.7,51.8L73.6,53L72,54.2L72.7,55.8L76.2,57.6L79.8,59.1L81,59.8L82.3,61L85.4,62.6L87.9,65.1L88.8,66.4L88.9,67.4L88.5,68.4L88,69.8L86.2,68.8L84.8,65.9L82.3,65.6L80.9,64.8L80.4,63.9L78.7,64.3L77.9,65.5L77,67.1L76.1,69.5L76.5,71.4L78,71.9L79.2,72.7L79.9,73.6L80,75.6L80.3,76.8L78.8,77.3L77.6,77.7L76.6,78.5L76.4,81L74.5,83.1L73.6,84.4L73,85.7L70.8,85.7L70.3,83.7L71.4,82.6L72,81.1L71.8,80L72.4,79.2L73.9,78.8L74,77.3L73.1,75.6L72.7,73.8L71.6,71.5L71,69.4L70.6,68.4L68.6,67.8L65.7,66.2L65.9,65L65.4,63.5L64.5,62.5L63.5,62.7L62,63.1L62.5,62L61.5,61.3L60.4,61.2L58.5,58.5L57.7,57.6L56.6,57.6L55.3,57.2L54.1,57.2L53.1,57L51.9,56.1L50.5,55.5L47.7,52.5L46.8,51.4L45.1,50.1L44,48.3L43,47.7L41.7,47.1L40.7,47.4L40.9,46.1L39.4,44.3L38.5,43.7L37.9,42.5L36.6,42.3L36.7,40.7L36.2,38.6L35.3,37.3L34.8,34.3L33.5,32.7L31.4,32L28.6,30L26.2,29.2L25.1,29L23.7,29.7L22,31.7L20.6,33.6L18.3,34.7L16.8,35L16.9,33.7L17.8,32.6L17.7,31.4L16,31.7L14.5,31.1L13.3,30.3L12.7,29.3L12.5,28.2L13.1,27.1L13.7,26.3L13.5,25.3L12.2,24.8L11.5,23.5L11.5,22.4L13.4,21.7L14.3,20.5L13.6,19L12.7,17.4L12.1,16.4L13.1,15.6ZM35.8,43.2L36,44.5L34.6,44.3L35.6,43.5ZM69.8,83.3L69.4,84.3L67.6,87L67.3,88.1L66.9,89.1L66.7,90.3L67.5,91.4L67.9,92.6L67.3,94L66.7,95.2L65.3,95.7L63.5,95.3L61.9,93.7L60.4,92.6L58.9,92.6L56.8,91.3L55.3,90.6L54.4,89.7L53.2,89.3L52.1,88.7L50.9,88.7L49.8,87.9L49.2,86.7L49.5,85.7L49.9,84.7L51,84L51.9,84.6L53.2,84.5L54,83.6L55.2,83.7L56.1,84.3L57.4,85.2L59.1,85L61.4,85L62.8,84.8L64.3,83.9L65.9,83.8L67.2,83.8L68.3,83.4L69.3,82.7ZM30.8,60.7L31.9,63.5L31.6,64.8L30.9,66L31.2,67.5L31.2,68.9L30.7,73.8L30.3,75.4L29.2,75.3L28,75L27,74.7L26.8,76.4L25.9,77.5L24.8,77.4L23.7,76.5L22.8,75L22.7,72.7L23.1,71.3L23.6,70.2L23.3,69.1L22.8,67.9L23.2,65.7L22.6,64.5L22,63.5L21.3,62.7L21.3,61.6L21.6,60.4L22.5,61L23.8,60.9L25.5,60.1L26.6,58.7L27.7,58L29,57.9L29.9,58.7L30.7,59.5Z";
+function flags() {
+  const id = U("fl");
+  let o = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D3B52"/><stop offset="1" stop-color="#0C1C28"/></linearGradient><radialGradient id="${id}s" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#12404C"/><stop offset="1" stop-color="#0A2530"/></radialGradient></defs><rect width="400" height="400" fill="url(#${id})"/>`;
+  o += glowAt(150, 150, 170, "#C8F53B", 0.14, 40);
+  // the Daily panel with Italy's outline
+  const px = 22, py = 22, pw = 240, ph = 240;
+  o += `<rect x="${px}" y="${py + 5}" width="${pw}" height="${ph}" rx="26" fill="#02121A" opacity=".5"/><rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="26" fill="url(#${id}s)"/><rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="26" fill="none" stroke="#1FD1C1" stroke-opacity=".3" stroke-width="3"/>`;
+  o += `<g transform="translate(${px + 18} ${py + 18}) scale(2.04)"><path d="${ITALY_PATH}" fill="#C8F53B" stroke="#E8FFB0" stroke-width=".5" stroke-linejoin="round"/></g>`;
+  // guess rows: name bar, closeness bar, arrow
+  const arrow = (cx, cy, deg) => `<g transform="translate(${cx} ${cy}) rotate(${deg})"><path d="M0 -11 L8 -1 L3 -1 L3 10 L-3 10 L-3 -1 L-8 -1 Z" fill="#EEF6EE"/></g>`;
+  [[0.62, 135], [0.88, 200]].forEach(([p, deg], i) => {
+    const y = 284 + i * 50, x = 22, w = 356;
+    o += `<rect x="${x}" y="${y + 3}" width="${w}" height="40" rx="10" fill="#02121A" opacity=".45"/><rect x="${x}" y="${y}" width="${w}" height="40" rx="10" fill="#2A3A47"/>`;
+    o += `<rect x="${x + 14}" y="${y + 14}" width="${110 - i * 24}" height="12" rx="6" fill="#EEF6EE" opacity=".55"/>`;
+    o += `<rect x="${x + 150}" y="${y + 14}" width="58" height="12" rx="6" fill="#EEF6EE" opacity=".3"/>`;
+    o += arrow(x + 236, y + 20, deg);
+    o += `<rect x="${x + 262}" y="${y + 9}" width="82" height="22" rx="6" fill="#0E2A36"/><rect x="${x + 262}" y="${y + 9}" width="${82 * p}" height="22" rx="6" fill="#1FD1C1" opacity=".75"/>`;
+  });
+  // a quiz flag card: Japan, answered right
+  const fx = 238, fy = 150, fw = 140, fh = 105;
+  o += `<g transform="rotate(8 ${fx + fw / 2} ${fy + fh / 2})">`;
+  o += `<rect x="${fx - 8}" y="${fy - 2}" width="${fw + 16}" height="${fh + 16}" rx="14" fill="#02121A" opacity=".45"/>`;
+  o += `<rect x="${fx - 8}" y="${fy - 8}" width="${fw + 16}" height="${fh + 16}" rx="14" fill="#F6F3EA"/><rect x="${fx - 12}" y="${fy - 12}" width="${fw + 24}" height="${fh + 24}" rx="17" fill="none" stroke="#C8F53B" stroke-width="5"/>`;
+  o += `<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" rx="4" fill="#FFFFFF" stroke="#00000022"/><circle cx="${fx + fw / 2}" cy="${fy + fh / 2}" r="${fh * 0.3}" fill="#BC002D"/>`;
+  o += `</g>`;
+  o += sparkle(380, 140, 9, "#E8FFB0", 0.95) + sparkle(232, 140, 7, "#fff", 0.9) + sparkle(56, 40, 6, "#E8FFB0", 0.8);
+  return o;
+}
+
 /* ---------- Word Search: a lemon page of letters, two found words in marker, a magnifier ---------- */
 function wordsearchN() {
   let o = bgFill("#FFF6B8", "#FFD45C", { light: "#FFFFFF", lo: 0.6, vig: 0.15 });
@@ -4450,7 +4482,7 @@ const COVERS = {
   tressette,
   briscola: briscolaM,
   minesweeper, sudoku: sudokuB, wordsearch: wordsearchN, crossword: crosswordN, tictactoe: tictactoeN, connect4: connect4N, snake: snakeB, chess: chessN,
-  solitaire: solitaireN, spider: spiderN, freecell: freecellN, mahjong: mahjongN, 2048: g2048N, battleship, wordguess: wordguessN, wordquad, blockpuzzle, checkers: checkersN,
+  solitaire: solitaireN, spider: spiderN, freecell: freecellN, mahjong: mahjongN, 2048: g2048N, battleship, wordguess: wordguessN, wordquad, flags, blockpuzzle, checkers: checkersN,
   bubbleshooter: bubbleshooterMid, jigsaw: jigsawN, ludo, reversi: reversiN, watersort: watersortN, nonograms: nonogramsB, dominoes: dominoesN,
   spacerocks,
   minigolf: minigolfLake,

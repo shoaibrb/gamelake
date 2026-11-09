@@ -625,7 +625,18 @@ export type DiagramSpec =
   | OkeyDiagram
   | StarDiagram
   | BackgammonDiagram
-  | BriscolaDiagram;
+  | BriscolaDiagram
+  | FlagsDiagram;
+
+/**
+ * A row of national flags (Flag Quiz guides): ISO codes like "td", "ro"; an optional short label under each
+ * (a country name in the article's language) and a lime ring to point at one.
+ */
+export type FlagsDiagram = {
+  kind: "flags";
+  flags: { code: string; label?: string; ring?: boolean }[];
+  note?: string;
+};
 
 /**
  * A row of Italian-deck cards (Briscola): a trick, a hand, the Aces and Threes. Cards are "1d" (Ace of coins), "3c", "10s", "7b":

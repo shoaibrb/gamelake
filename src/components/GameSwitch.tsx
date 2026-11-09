@@ -32,6 +32,7 @@ const Battleship = dynamic(() => import("@/games/battleship/Battleship").then((m
 const BubbleShooter = dynamic(() => import("@/games/bubbleshooter/BubbleShooter").then((m) => m.BubbleShooter));
 const WordGuess = dynamic(() => import("@/games/wordguess/WordGuess").then((m) => m.WordGuess));
 const WordQuad = dynamic(() => import("@/games/wordquad/WordQuad").then((m) => m.WordQuad));
+const Flags = dynamic(() => import("@/games/flags/Flags").then((m) => m.Flags));
 const Reversi = dynamic(() => import("@/games/reversi/Reversi").then((m) => m.Reversi));
 const Ludo = dynamic(() => import("@/games/ludo/Ludo").then((m) => m.Ludo));
 const WaterSort = dynamic(() => import("@/games/watersort/WaterSort").then((m) => m.WaterSort));
@@ -134,6 +135,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <WordGuess locale={locale} />
       ) : id === "wordquad" ? (
         <WordQuad locale={locale} />
+      ) : id === "flags" ? (
+        <Flags locale={locale} />
       ) : id === "spacerocks" ? (
         <SpaceRocks locale={locale} />
       ) : id === "minigolf" ? (
