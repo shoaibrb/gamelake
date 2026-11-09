@@ -543,7 +543,7 @@ export function WordQuad({ locale }: { locale: Locale }) {
     >
       <div ref={wrap} className={s.wrap}>
         {size.w > 0 && (
-          <div ref={scroller} className={s.scroll} style={scrolls ? { maxHeight: `${Math.round(boardsH)}px` } : undefined}>
+          <div ref={scroller} className={s.scroll} style={scrolls ? { maxHeight: `${Math.round(boardsH - 20)}px` } : undefined}>
             <div className={s.boards} style={{ "--cols": cols, "--bgap": `${boardGap}px` } as CSSProperties}>
               {words.map((ans, b) => {
                 const rows = boards[b];
