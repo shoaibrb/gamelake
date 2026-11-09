@@ -1673,10 +1673,10 @@ const fr: GuideSet = {
       ]
     },
     flags: {
-      "intro": "Jouez gratuitement en ligne au Quiz des drapeaux : retrouvez le pays de chaque drapeau et voyez jusqu'où va votre série. Le niveau Facile reprend les drapeaux du monde les plus connus avec 4 réponses, le niveau Moyen couvre les 195 pays avec des réponses pièges du même continent, et en Difficile vous tapez le nom. Essayez ensuite le pays du jour : devinez le pays d'aujourd'hui d'après sa forme en 6 essais, avec la distance, la direction et votre degré de proximité après chaque proposition.",
+      "intro": "Jouez gratuitement en ligne au Quiz des drapeaux : retrouvez le pays de chaque drapeau et montez de niveau en niveau. Le niveau Facile reprend les drapeaux du monde les plus connus avec 4 réponses, le niveau Moyen couvre les 195 pays avec des réponses pièges du même continent, et en Difficile vous tapez le nom. Essayez ensuite le pays du jour : devinez le pays d'aujourd'hui d'après sa forme en 6 essais, avec la distance, la direction et votre degré de proximité après chaque proposition.",
       "howTo": [
         "Choisissez Facile, Moyen ou Difficile. Un drapeau s'affiche : choisissez (ou tapez) le pays auquel il appartient.",
-        "Chaque bonne réponse allonge votre série d'un point ; chaque erreur vous coûte une vie. Trois erreurs mettent fin à la partie.",
+        "Chaque niveau compte 10 drapeaux : trouvez-en 8 pour le réussir et débloquer le suivant, avec des drapeaux moins connus au fil des niveaux. Trois erreurs mettent fin au niveau.",
         "En Moyen, les mauvaises réponses viennent du même continent : les drapeaux se ressemblent davantage.",
         "Dans le défi du jour, tapez n'importe quel pays pour deviner la forme du jour. Chaque essai indique à combien de km se trouve la réponse, une flèche qui pointe vers elle et un score de proximité (100 % = trouvé).",
         "Apprends-moi : dans le quiz, Hops donne le continent et retire deux mauvaises réponses ; dans le défi du jour, il donne le continent, puis la première lettre, puis le drapeau."
@@ -1691,7 +1691,7 @@ const fr: GuideSet = {
       "faq": [
         [
           "Comment jouer au Quiz des drapeaux ?",
-          "Un drapeau s'affiche et vous choisissez le pays correspondant parmi 4 réponses (ou vous le tapez en Difficile). Chaque bonne réponse allonge votre série ; trois erreurs y mettent fin."
+          "Un drapeau s'affiche et vous choisissez le pays correspondant parmi 4 réponses (ou vous le tapez en Difficile). Chaque niveau compte 10 drapeaux ; trouvez-en 8 pour le réussir et débloquer le niveau suivant."
         ],
         [
           "Combien de drapeaux des pays y a-t-il ?",

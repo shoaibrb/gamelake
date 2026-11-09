@@ -18,8 +18,17 @@ export type FlagStrings = {
   continents: { AF: string; AN: string; AS: string; EU: string; NA: string; OC: string; SA: string };
   teachPick: (continent: string) => string;
   teachType: (continent: string, letter: string) => string;
-  endTitle: (n: number) => string;
-  endBody: (best: number) => string;
+  /** Levels of 10 flags, 8 right to clear. */
+  level: string;
+  right10: string;
+  levelStart: (n: number) => string;
+  levelWon: (n: number) => string;
+  levelLost: (n: number) => string;
+  levelBody: (right: number, won: boolean, n: number) => string;
+  nextLevel: string;
+  tryAgain: string;
+  /** Closes the typing view (and the keyboard). */
+  done: string;
   /** Daily country */
   dailyStart: string;
   unknown: string;
@@ -39,7 +48,7 @@ export type FlagStrings = {
 
 export const flagStrings: Record<Locale, FlagStrings> = {
   en: {
-    help: "Name the country each flag belongs to. Easy: well-known flags, 4 choices. Medium: every country, and the wrong choices come from the same continent. Hard: type the name. Three misses and the run ends.",
+    help: "Name the country each flag belongs to. Easy: well-known flags, 4 choices. Medium: every country, and the wrong choices come from the same continent. Hard: type the name. Each level has 10 flags: get 8 right to clear it.",
     helpDaily:
       "Guess today's country from its outline in 6 tries. After each guess you see how far away the answer is, which way to go and how close you are (100% = right on it). Teach me gives the continent, then the first letter, then the flag.",
     flagAlt: "The flag to guess",
@@ -56,8 +65,15 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     continents: { AF: "Africa", AN: "Antarctica", AS: "Asia", EU: "Europe", NA: "North America", OC: "Oceania", SA: "South America" },
     teachPick: (c) => `This flag belongs to a country in ${c}, and two wrong answers are gone.`,
     teachType: (c, l) => `It's a country in ${c}, and its name starts with ${l}.`,
-    endTitle: (n) => (n === 1 ? "1 flag in a row!" : `${n} flags in a row!`),
-    endBody: (b) => `Your best run is ${b}. Play again to beat it!`,
+    level: "Level",
+    right10: "Right",
+    levelStart: (n) => `Level ${n}: get 8 of these 10 flags right!`,
+    levelWon: (n) => `Level ${n} cleared!`,
+    levelLost: (n) => `Level ${n} not cleared`,
+    levelBody: (r, won, n) => (won ? `${r} of 10 flags right. On to level ${n + 1}!` : `${r} of 10 right: you need 8. Try again!`),
+    nextLevel: "Next level",
+    tryAgain: "Try again",
+    done: "Done",
     dailyStart: "Which country has this shape? Type a guess to begin.",
     unknown: "That isn't a country on the list.",
     already: "You already guessed that one.",
@@ -80,7 +96,7 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     },
   },
   es: {
-    help: "Di de qué país es cada bandera. Fácil: banderas conocidas, 4 opciones. Medio: todos los países, y las opciones incorrectas son del mismo continente. Difícil: escribe el nombre. Con tres fallos termina la partida.",
+    help: "Di de qué país es cada bandera. Fácil: banderas conocidas, 4 opciones. Medio: todos los países, y las opciones incorrectas son del mismo continente. Difícil: escribe el nombre. Cada nivel tiene 10 banderas: acierta 8 para superarlo.",
     helpDaily:
       "Adivina el país de hoy por su silueta en 6 intentos. Después de cada intento ves a qué distancia está la respuesta, hacia dónde ir y cuánto te acercas (100 % = acertaste). Enséñame te da el continente, luego la primera letra y después la bandera.",
     flagAlt: "La bandera que hay que adivinar",
@@ -97,8 +113,15 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     continents: { AF: "África", AN: "Antártida", AS: "Asia", EU: "Europa", NA: "América del Norte", OC: "Oceanía", SA: "América del Sur" },
     teachPick: (c) => `Esta bandera es de un país de ${c}, y se han ido dos respuestas incorrectas.`,
     teachType: (c, l) => `Es un país de ${c} y su nombre empieza por ${l}.`,
-    endTitle: (n) => (n === 1 ? "¡1 bandera seguida!" : `¡${n} banderas seguidas!`),
-    endBody: (b) => `Tu mejor racha es ${b}. ¡Juega otra vez para superarla!`,
+    level: "Nivel",
+    right10: "Aciertos",
+    levelStart: (n) => `Nivel ${n}: ¡acierta 8 de estas 10 banderas!`,
+    levelWon: (n) => `¡Nivel ${n} superado!`,
+    levelLost: (n) => `Nivel ${n} no superado`,
+    levelBody: (r, won, n) => (won ? `${r} de 10 banderas acertadas. ¡Al nivel ${n + 1}!` : `${r} de 10 aciertos: necesitas 8. ¡Inténtalo otra vez!`),
+    nextLevel: "Siguiente nivel",
+    tryAgain: "Reintentar",
+    done: "Listo",
     dailyStart: "¿Qué país tiene esta forma? Escribe un intento para empezar.",
     unknown: "Ese país no está en la lista.",
     already: "Ya probaste ese.",
@@ -121,7 +144,7 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     },
   },
   pt: {
-    help: "Diga a qual país pertence cada bandeira. Fácil: bandeiras bem conhecidas, 4 opções. Médio: todos os países, e as opções erradas são do mesmo continente. Difícil: digite o nome. Três erros e a partida termina.",
+    help: "Diga a qual país pertence cada bandeira. Fácil: bandeiras bem conhecidas, 4 opções. Médio: todos os países, e as opções erradas são do mesmo continente. Difícil: digite o nome. Cada fase tem 10 bandeiras: acerte 8 para passar.",
     helpDaily:
       "Descubra o país de hoje pelo contorno em 6 tentativas. Depois de cada palpite você vê a que distância está a resposta, para que lado ir e o quanto chegou perto (100% = acertou em cheio). O Ensinar mostra o continente, depois a primeira letra e por fim a bandeira.",
     flagAlt: "A bandeira para adivinhar",
@@ -138,8 +161,15 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     continents: { AF: "África", AN: "Antártida", AS: "Ásia", EU: "Europa", NA: "América do Norte", OC: "Oceania", SA: "América do Sul" },
     teachPick: (c) => `Esta bandeira é de um país da ${c}, e duas opções erradas saíram.`,
     teachType: (c, l) => `É um país da ${c}, e o nome começa com ${l}.`,
-    endTitle: (n) => (n === 1 ? "1 bandeira seguida!" : `${n} bandeiras seguidas!`),
-    endBody: (b) => `Seu recorde é ${b}. Jogue de novo para superar!`,
+    level: "Fase",
+    right10: "Acertos",
+    levelStart: (n) => `Fase ${n}: acerte 8 destas 10 bandeiras!`,
+    levelWon: (n) => `Fase ${n} concluída!`,
+    levelLost: (n) => `Fase ${n} não concluída`,
+    levelBody: (r, won, n) => (won ? `${r} de 10 bandeiras certas. Rumo à fase ${n + 1}!` : `${r} de 10 acertos: você precisa de 8. Tente de novo!`),
+    nextLevel: "Próxima fase",
+    tryAgain: "Tentar de novo",
+    done: "Pronto",
     dailyStart: "Que país tem este formato? Digite um palpite para começar.",
     unknown: "Esse país não está na lista.",
     already: "Você já tentou esse.",
@@ -162,7 +192,7 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     },
   },
   tr: {
-    help: "Her bayrağın hangi ülkeye ait olduğunu bul. Kolay: bilinen bayraklar, 4 seçenek. Orta: tüm ülkeler, yanlış seçenekler aynı kıtadan gelir. Zor: ülkenin adını yaz. Üç yanlışta oyun biter.",
+    help: "Her bayrağın hangi ülkeye ait olduğunu bul. Kolay: bilinen bayraklar, 4 seçenek. Orta: tüm ülkeler, yanlış seçenekler aynı kıtadan gelir. Zor: ülkenin adını yaz. Her seviyede 10 bayrak var: geçmek için 8'ini bil.",
     helpDaily:
       "Bugünün ülkesini şeklinden 6 denemede bul. Her tahminden sonra cevabın ne kadar uzakta olduğunu, hangi yöne gideceğini ve ne kadar yaklaştığını görürsün (%100 = tam isabet). Öğret sırayla kıtayı, ilk harfi, sonra bayrağı gösterir.",
     flagAlt: "Tahmin edilecek bayrak",
@@ -179,8 +209,15 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     continents: { AF: "Afrika", AN: "Antarktika", AS: "Asya", EU: "Avrupa", NA: "Kuzey Amerika", OC: "Okyanusya", SA: "Güney Amerika" },
     teachPick: (c) => `Bu bayrak ${c} kıtasındaki bir ülkeye ait. İki yanlış seçenek de elendi.`,
     teachType: (c, l) => `${c} kıtasında bir ülke. Adı şu harfle başlıyor: ${l}.`,
-    endTitle: (n) => (n === 1 ? "Üst üste 1 bayrak!" : `Üst üste ${n} bayrak!`),
-    endBody: (b) => `En iyi serin ${b}. Geçmek için tekrar oyna!`,
+    level: "Seviye",
+    right10: "Doğru",
+    levelStart: (n) => `Seviye ${n}: bu 10 bayraktan 8'ini bil!`,
+    levelWon: (n) => `Seviye ${n} geçildi!`,
+    levelLost: (n) => `Seviye ${n} geçilemedi`,
+    levelBody: (r, won, n) => (won ? `10 bayraktan ${r} doğru. Sıradaki: seviye ${n + 1}!` : `10 bayraktan ${r} doğru: 8 gerekiyor. Tekrar dene!`),
+    nextLevel: "Sonraki seviye",
+    tryAgain: "Tekrar dene",
+    done: "Tamam",
     dailyStart: "Hangi ülkenin şekli bu? Başlamak için bir tahmin yaz.",
     unknown: "Bu, listede olan bir ülke değil.",
     already: "Bunu zaten tahmin ettin.",
@@ -203,7 +240,7 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     },
   },
   fr: {
-    help: "Trouvez le pays de chaque drapeau. Facile : drapeaux connus, 4 choix. Moyen : tous les pays, et les mauvaises réponses viennent du même continent. Difficile : tapez le nom. Après trois erreurs, la partie est terminée.",
+    help: "Trouvez le pays de chaque drapeau. Facile : drapeaux connus, 4 choix. Moyen : tous les pays, et les mauvaises réponses viennent du même continent. Difficile : tapez le nom. Chaque niveau compte 10 drapeaux : trouvez-en 8 pour le réussir.",
     helpDaily:
       "Devinez le pays du jour d'après sa forme en 6 essais. Après chaque essai, vous voyez à quelle distance se trouve la réponse, dans quelle direction aller et à quel point vous êtes proche (100 % = pile dessus). « Apprends-moi » donne le continent, puis la première lettre, puis le drapeau.",
     flagAlt: "Le drapeau à deviner",
@@ -220,8 +257,15 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     continents: { AF: "Afrique", AN: "Antarctique", AS: "Asie", EU: "Europe", NA: "Amérique du Nord", OC: "Océanie", SA: "Amérique du Sud" },
     teachPick: (c) => `Ce drapeau est celui d'un pays de ce continent : ${c}. Deux mauvaises réponses ont disparu.`,
     teachType: (c, l) => `C'est un pays de ce continent : ${c}, et son nom commence par la lettre ${l}.`,
-    endTitle: (n) => (n === 0 || n === 1 ? `${n} drapeau d'affilée !` : `${n} drapeaux d'affilée !`),
-    endBody: (b) => `Votre record est de ${b}. Rejouez pour le battre !`,
+    level: "Niveau",
+    right10: "Trouvés",
+    levelStart: (n) => `Niveau ${n} : trouvez 8 de ces 10 drapeaux !`,
+    levelWon: (n) => `Niveau ${n} réussi !`,
+    levelLost: (n) => `Niveau ${n} raté`,
+    levelBody: (r, won, n) => (won ? `${r} drapeaux sur 10 trouvés. En route pour le niveau ${n + 1} !` : `${r} sur 10 : il en faut 8. Réessayez !`),
+    nextLevel: "Niveau suivant",
+    tryAgain: "Réessayer",
+    done: "OK",
     dailyStart: "Quel pays a cette forme ? Tapez un essai pour commencer.",
     unknown: "Ce pays n'est pas dans la liste.",
     already: "Vous avez déjà essayé celui-là.",
@@ -244,7 +288,7 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     },
   },
   de: {
-    help: "Nenne das Land, zu dem jede Flagge gehört. Leicht: bekannte Flaggen, 4 Antworten. Mittel: alle Länder, und die falschen Antworten stammen vom selben Kontinent. Schwer: Tippe den Namen ein. Nach drei Fehlern ist der Durchgang vorbei.",
+    help: "Nenne das Land, zu dem jede Flagge gehört. Leicht: bekannte Flaggen, 4 Antworten. Mittel: alle Länder, und die falschen Antworten stammen vom selben Kontinent. Schwer: Tippe den Namen ein. Jedes Level hat 10 Flaggen: Errate 8, um es zu schaffen.",
     helpDaily:
       "Errate das heutige Land anhand seiner Umrisse in 6 Versuchen. Nach jedem Tipp siehst du, wie weit die Lösung entfernt ist, in welche Richtung du musst und wie nah du dran bist (100 % = voll getroffen). „Zeig mir’s“ verrät dir den Kontinent, dann den ersten Buchstaben, dann die Flagge.",
     flagAlt: "Die Flagge, die du erraten sollst",
@@ -261,8 +305,15 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     continents: { AF: "Afrika", AN: "Antarktis", AS: "Asien", EU: "Europa", NA: "Nordamerika", OC: "Ozeanien", SA: "Südamerika" },
     teachPick: (c) => `Diese Flagge gehört zu einem Land in ${c}, und zwei falsche Antworten sind weg.`,
     teachType: (c, l) => `Es ist ein Land in ${c}, und sein Name beginnt mit ${l}.`,
-    endTitle: (n) => (n === 1 ? "1 Flagge in Folge!" : `${n} Flaggen in Folge!`),
-    endBody: (b) => `Dein Rekord liegt bei ${b}. Spiel noch einmal und schlag ihn!`,
+    level: "Level",
+    right10: "Richtig",
+    levelStart: (n) => `Level ${n}: Errate 8 dieser 10 Flaggen!`,
+    levelWon: (n) => `Level ${n} geschafft!`,
+    levelLost: (n) => `Level ${n} nicht geschafft`,
+    levelBody: (r, won, n) => (won ? `${r} von 10 Flaggen richtig. Weiter zu Level ${n + 1}!` : `${r} von 10 richtig: Du brauchst 8. Versuch es noch mal!`),
+    nextLevel: "Nächstes Level",
+    tryAgain: "Nochmal",
+    done: "Fertig",
     dailyStart: "Welches Land hat diese Form? Tippe einen Namen, um zu starten.",
     unknown: "Dieses Land steht nicht auf der Liste.",
     already: "Das hast du schon getippt.",
@@ -285,7 +336,7 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     },
   },
   it: {
-    help: "Indovina a quale paese appartiene ogni bandiera. Facile: bandiere famose, 4 scelte. Medio: tutti i paesi, e le risposte sbagliate sono dello stesso continente. Difficile: scrivi il nome. Dopo tre errori la partita finisce.",
+    help: "Indovina a quale paese appartiene ogni bandiera. Facile: bandiere famose, 4 scelte. Medio: tutti i paesi, e le risposte sbagliate sono dello stesso continente. Difficile: scrivi il nome. Ogni livello ha 10 bandiere: indovinane 8 per superarlo.",
     helpDaily:
       "Indovina il paese di oggi dalla sua sagoma in 6 tentativi. Dopo ogni tentativo vedi quanto è lontana la risposta, in che direzione andare e quanto sei vicino (100% = centro!). Insegnami ti dà il continente, poi la prima lettera, poi la bandiera.",
     flagAlt: "La bandiera da indovinare",
@@ -302,8 +353,15 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     continents: { AF: "Africa", AN: "Antartide", AS: "Asia", EU: "Europa", NA: "Nord America", OC: "Oceania", SA: "Sud America" },
     teachPick: (c) => `Questa bandiera è di un paese in ${c}, e due risposte sbagliate sono sparite.`,
     teachType: (c, l) => `È un paese in ${c} e il suo nome inizia con la ${l}.`,
-    endTitle: (n) => (n === 1 ? "1 bandiera di fila!" : `${n} bandiere di fila!`),
-    endBody: (b) => `Il tuo record è ${b}. Gioca ancora per batterlo!`,
+    level: "Livello",
+    right10: "Giuste",
+    levelStart: (n) => `Livello ${n}: indovina 8 di queste 10 bandiere!`,
+    levelWon: (n) => `Livello ${n} superato!`,
+    levelLost: (n) => `Livello ${n} non superato`,
+    levelBody: (r, won, n) => (won ? `${r} bandiere giuste su 10. Avanti col livello ${n + 1}!` : `${r} giuste su 10: ne servono 8. Riprova!`),
+    nextLevel: "Livello successivo",
+    tryAgain: "Riprova",
+    done: "Fatto",
     dailyStart: "Quale paese ha questa forma? Scrivi un tentativo per iniziare.",
     unknown: "Non è un paese dell’elenco.",
     already: "Hai già provato questo.",
@@ -326,7 +384,7 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     },
   },
   pl: {
-    help: "Podaj kraj, do którego należy każda flaga. Łatwy: znane flagi, 4 odpowiedzi do wyboru. Średni: wszystkie kraje, a złe odpowiedzi pochodzą z tego samego kontynentu. Trudny: wpisz nazwę. Trzy pomyłki i koniec serii.",
+    help: "Podaj kraj, do którego należy każda flaga. Łatwy: znane flagi, 4 odpowiedzi do wyboru. Średni: wszystkie kraje, a złe odpowiedzi pochodzą z tego samego kontynentu. Trudny: wpisz nazwę. Każdy poziom to 10 flag: rozpoznaj 8, żeby go zaliczyć.",
     helpDaily:
       "Odgadnij dzisiejszy kraj po jego kształcie w 6 próbach. Po każdej próbie widzisz, jak daleko jest odpowiedź, w którą stronę iść i jak blisko jesteś (100% = trafione). Naucz mnie podaje kontynent, potem pierwszą literę, a na końcu flagę.",
     flagAlt: "Flaga do odgadnięcia",
@@ -343,13 +401,15 @@ export const flagStrings: Record<Locale, FlagStrings> = {
     continents: { AF: "Afryka", AN: "Antarktyda", AS: "Azja", EU: "Europa", NA: "Ameryka Północna", OC: "Oceania", SA: "Ameryka Południowa" },
     teachPick: (c) => `Kontynent: ${c}. Dwie złe odpowiedzi zniknęły.`,
     teachType: (c, l) => `Kontynent: ${c}. Nazwa kraju zaczyna się na ${l}.`,
-    endTitle: (n) =>
-      n === 1
-        ? "1 flaga z rzędu!"
-        : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)
-          ? `${n} flagi z rzędu!`
-          : `${n} flag z rzędu!`,
-    endBody: (b) => `Twój rekord to ${b}. Zagraj jeszcze raz, żeby go pobić!`,
+    level: "Poziom",
+    right10: "Trafione",
+    levelStart: (n) => `Poziom ${n}: rozpoznaj 8 z tych 10 flag!`,
+    levelWon: (n) => `Poziom ${n} zaliczony!`,
+    levelLost: (n) => `Poziom ${n} niezaliczony`,
+    levelBody: (r, won, n) => (won ? `${r} z 10 flag trafionych. Czas na poziom ${n + 1}!` : `${r} z 10 trafionych: potrzeba 8. Spróbuj jeszcze raz!`),
+    nextLevel: "Następny poziom",
+    tryAgain: "Spróbuj ponownie",
+    done: "Gotowe",
     dailyStart: "Który kraj ma taki kształt? Wpisz pierwszą próbę.",
     unknown: "Tego kraju nie ma na liście.",
     already: "Ten kraj już był.",

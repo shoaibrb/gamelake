@@ -17,7 +17,9 @@ import {
   bearing,
   buildIndex,
   dailyCountry,
-  deck,
+  levelFlags,
+  PASS,
+  PER_LEVEL,
   distance,
   lookup,
   options,
@@ -32,7 +34,8 @@ import { flagStrings } from "./strings";
 import s from "./flags.module.css";
 
 /**
- * Flag Quiz. Easy / Medium / Hard: name the country of each flag (4 choices, or typed on Hard); three misses end the run.
+ * Flag Quiz. Easy / Medium / Hard: name the country of each flag (4 choices, or typed on Hard), in levels of 10 flags
+ * (8 right clears a level; level n is the same for everyone, saved per difficulty in gl-flags-level-<level>).
  * Daily: guess today's country from its outline in 6 tries, with distance, direction and closeness after each guess
  * (the same country for everyone, a fixed shuffle walked one a day).
  */
@@ -58,7 +61,7 @@ function store<T>(k: string, v?: T | null): T | null {
   return null;
 }
 const dailyKey = () => `gl-flags-daily-${todayKey()}`;
-const bestKey = (l: Level) => `gl-flags-best-${l}`;
+const levelKey = (l: Level) => `gl-flags-level-${l}`;
 
 export function Flags({ locale }: { locale: Locale }) {
   const c = chrome(locale);
@@ -98,9 +101,12 @@ export function Flags({ locale }: { locale: Locale }) {
   const [picked, setPicked] = useState<string | null>(null);
   const [score, setScore] = useState(0);
   const [lives, setLives] = useState(LIVES);
-  const [best, setBest] = useState(0);
+  const [lvl, setLvl] = useState(1);
   const [focus, setFocus] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  /** The part of the screen the keyboard leaves (phones), while typing. */
+  const [vv, setVv] = useState<{ top: number; h: number } | null>(null);
   const [coached, setCoached] = useState(false);
   // ---- typing (Hard and Daily) ----
   const [text, setText] = useState("");
@@ -132,6 +138,25 @@ export function Flags({ locale }: { locale: Locale }) {
       setLesson(null);
     },
     [],
+  );
+
+  const startLevel = useCallback(
+    (m: Level, n: number) => {
+      clearTimers();
+      setMode(m);
+      setEnd(null);
+      setToast(null);
+      const ord = levelFlags(ALL, m, n);
+      setLvl(n);
+      setOrder(ord);
+      setAt(0);
+      setScore(0);
+      setLives(LIVES);
+      setCoached(false);
+      newRound(ord, 0, m);
+      say("idle", t.levelStart(n));
+    },
+    [newRound, say, t],
   );
 
   const toGuess = useCallback(
@@ -193,20 +218,15 @@ export function Flags({ locale }: { locale: Locale }) {
         }
         return;
       }
-      const ord = deck(quizPool(ALL, m), (Math.random() * 2 ** 31) >>> 0);
-      setOrder(ord);
-      setAt(0);
-      setScore(0);
-      setLives(LIVES);
-      setCoached(false);
-      setBest(store<number>(bestKey(m)) ?? 0);
-      newRound(ord, 0, m);
-      say("idle", t.hop.start);
+      const n = Math.max(1, store<number>(levelKey(m)) ?? 1);
+      startLevelRef.current(m, n);
     },
-    [toGuess, say, t, c, locale, dailyEnd, newRound],
+    [toGuess, say, t, c, locale, dailyEnd],
   );
+  const startLevelRef = useRef<(m: Level, n: number) => void>(() => {});
   const beginRef = useRef(begin);
   beginRef.current = begin;
+  startLevelRef.current = startLevel;
 
   useEffect(() => {
     setProfile(loadProfile());
@@ -228,35 +248,41 @@ export function Flags({ locale }: { locale: Locale }) {
   }, [daily, shapes]);
 
   // ---- flag quiz ----
-  const finishRun = (sc: number) => {
+  const finishLevel = (right: number) => {
     const lv = mode as Level;
-    const b = Math.max(best, sc);
-    store(bestKey(lv), b);
-    setBest(b);
+    const won = right >= PASS;
+    const saved = Math.max(1, store<number>(levelKey(lv)) ?? 1);
+    if (won && lvl + 1 > saved) store(levelKey(lv), lvl + 1);
+    inputRef.current?.blur();
     const p = profile ?? loadProfile();
-    const won = sc >= 10;
-    const r = recordGame(p, { won, score: sc * 10, difficulty: `flags-${lv}`, daily: null });
+    const r = recordGame(p, { won, score: right * 10 + (won ? lvl * 5 : 0), difficulty: `flags-${lv}`, daily: null });
     setProfile({ ...p });
     if (won) {
       particles.current?.fireworks();
       sfx.win();
-    } else sfx.boom();
+      say("win", t.levelWon(lvl));
+    } else {
+      sfx.boom();
+      say("lost", t.levelLost(lvl));
+    }
     later(
       () =>
         setEnd({
           result: won ? "won" : "lost",
-          title: t.endTitle(sc),
-          body: t.endBody(b),
-          stars: sc >= 25 ? 3 : sc >= 15 ? 2 : sc >= 10 ? 1 : undefined,
+          title: won ? t.levelWon(lvl) : t.levelLost(lvl),
+          body: t.levelBody(right, won, lvl),
+          stars: won ? (right >= 10 ? 3 : right >= 9 ? 2 : 1) : undefined,
           cells: [
-            { label: t.score, value: String(sc) },
-            { label: t.best, value: String(b) },
+            { label: t.level, value: String(lvl) },
+            { label: t.right10, value: `${right}/${PER_LEVEL}` },
             { label: c.streak, value: String(p.streak ?? 0) },
           ],
           xp: r.xpGained,
           hats: r.newHats,
           leveled: r.leveledUp,
-          primary: { label: c.playAgain, onClick: () => beginRef.current(lv) },
+          primary: won
+            ? { label: t.nextLevel, onClick: () => startLevelRef.current(lv, lvl + 1) }
+            : { label: t.tryAgain, onClick: () => startLevelRef.current(lv, lvl) },
         }),
       900,
     );
@@ -274,7 +300,6 @@ export function Flags({ locale }: { locale: Locale }) {
       const sc = score + 1;
       setScore(sc);
       say("happy", sc % 5 === 0 ? pick(t.hop.streak) : t.right(name(answer)));
-      if (sc % 10 === 0) particles.current?.fireworks();
     } else {
       sfx.unflag();
       haptic([12, 40, 12]);
@@ -284,16 +309,11 @@ export function Flags({ locale }: { locale: Locale }) {
     const left = ok ? lives : lives - 1;
     later(
       () => {
-        if (left <= 0) return finishRun(score + (ok ? 1 : 0));
-        let ord = order;
-        let i = at + 1;
-        if (i >= ord.length) {
-          ord = deck(quizPool(ALL, level), (Math.random() * 2 ** 31) >>> 0);
-          setOrder(ord);
-          i = 0;
-        }
-        setAt(i);
-        newRound(ord, i, level);
+        const right = score + (ok ? 1 : 0);
+        // the level ends after 10 flags, or as soon as 8 right is out of reach (3 misses)
+        if (left <= 0 || at + 1 >= order.length) return finishLevel(right);
+        setAt(at + 1);
+        newRound(order, at + 1, level);
       },
       ok ? 800 : 1700,
     );
@@ -302,18 +322,42 @@ export function Flags({ locale }: { locale: Locale }) {
   // ---- typing ----
   const skip = useMemo(() => new Set(guesses.map((g) => g.c)), [guesses]);
   const sugg = useMemo(() => (text.trim() ? suggest(ix, text, 4, daily ? skip : new Set()) : []), [ix, text, daily, skip]);
-  // phones: keep the box (and its suggestions) above the on-screen keyboard
+  // Phones: while typing, the card becomes a full-width view over exactly the part of the screen the keyboard leaves
+  // (visualViewport). That works the same whether the browser shrinks the page for the keyboard (Android, the app)
+  // or only the visible area (iPhone). When the keyboard goes away (back button, swipe), the typing view closes too.
+  const phoneNow = () => typeof window !== "undefined" && window.innerWidth < 560;
   useEffect(() => {
-    if (!focus) return;
-    const vv = typeof window !== "undefined" ? window.visualViewport : null;
-    const fit = () => formRef.current?.scrollIntoView({ block: "end", behavior: "smooth" });
-    const id = window.setTimeout(fit, 320);
-    vv?.addEventListener("resize", fit);
-    return () => {
-      window.clearTimeout(id);
-      vv?.removeEventListener("resize", fit);
+    if (!focus || !phoneNow()) {
+      setVv(null);
+      return;
+    }
+    const v = window.visualViewport;
+    if (!v) return;
+    const full = Math.max(v.height, window.innerHeight);
+    let up = false;
+    const fit = () => {
+      setVv({ top: v.offsetTop, h: v.height });
+      if (v.height < full * 0.85) up = true;
+      else if (up && v.height > full * 0.93) inputRef.current?.blur();
     };
-  }, [focus, sugg.length]);
+    fit();
+    v.addEventListener("resize", fit);
+    v.addEventListener("scroll", fit);
+    return () => {
+      v.removeEventListener("resize", fit);
+      v.removeEventListener("scroll", fit);
+    };
+  }, [focus]);
+  // nothing else on the page may paint over the typing view (the shell's buttons, Hops, pop-ups)
+  const typingView = focus && !!vv;
+  useEffect(() => {
+    document.documentElement.classList.toggle("gl-flags-typing", typingView);
+    return () => document.documentElement.classList.remove("gl-flags-typing");
+  }, [typingView]);
+  // the run or the Daily is over: put the keyboard away
+  useEffect(() => {
+    if (end) inputRef.current?.blur();
+  }, [end]);
 
   const submitTyped = (forced?: Country) => {
     const g = forced ?? sugg[sel] ?? lookup(ix, text);
@@ -386,8 +430,14 @@ export function Flags({ locale }: { locale: Locale }) {
   // ---- layout ----
   const W = Math.max(280, size.w);
   const phone = W < 560;
-  const compact = phone && focus;
-  const flagW = compact ? Math.min(W - 24, 200) : Math.min(W - 24, phone ? 340 : 420);
+  const compact = phone && focus && !!vv;
+  // room for the picture in the typing view: what the keyboard leaves minus the box, suggestions and answer line
+  const room = vv ? vv.h - 24 - 50 - (sugg.length ? (sugg.length > 2 ? 108 : 54) : 0) - (picked ? 34 : 0) - 44 : 0;
+  const filled = daily ? guesses.length : 0;
+  const flagW = compact
+    ? Math.max(90, Math.min(W - 24, 340, Math.floor((room - 30) * 1.45)))
+    : Math.min(W - 24, phone ? 340 : 420);
+  const shapeW = compact ? Math.max(64, Math.min(170, room - Math.min(filled, 3) * 40 - 10)) : undefined;
   const typing = daily || level === "hard";
   const playingNow = daily ? dStatus === "playing" && !end : !picked && !end;
   const modes = [
@@ -421,16 +471,18 @@ export function Flags({ locale }: { locale: Locale }) {
           </>
         ) : (
           <>
-            <Stat label={t.score}>
-              <span aria-hidden="true">🏁</span>
-              <b>{score}</b>
+            <Stat label={t.level}>
+              <span aria-hidden="true">🏳️</span>
+              <b>{lvl}</b>
+            </Stat>
+            <Stat label={t.right10}>
+              <span aria-hidden="true">✅</span>
+              <b>
+                {score}/{PER_LEVEL}
+              </b>
             </Stat>
             <Stat label={t.lives}>
               <span aria-hidden="true">{"❤️".repeat(Math.max(0, lives))}{"🤍".repeat(Math.max(0, LIVES - lives))}</span>
-            </Stat>
-            <Stat label={t.best}>
-              <span aria-hidden="true">⭐</span>
-              <b>{best}</b>
             </Stat>
           </>
         )
@@ -447,7 +499,22 @@ export function Flags({ locale }: { locale: Locale }) {
     >
       <div ref={wrap} className={s.wrap}>
         {answer && (
-          <div className={s.card} data-compact={compact || undefined} style={{ "--fw": `${flagW}px` } as CSSProperties}>
+          <div
+            className={s.card}
+            data-compact={compact || undefined}
+            style={
+              {
+                "--fw": `${flagW}px`,
+                ...(compact && vv ? { top: vv.top, height: vv.h, "--sw": `${shapeW}px` } : {}),
+              } as CSSProperties
+            }
+          >
+            {compact && <style>{"html.gl-flags-typing body *{visibility:hidden}"}</style>}
+            {compact && (
+              <button type="button" className={s.done} onPointerDown={(e) => e.preventDefault()} onClick={() => inputRef.current?.blur()}>
+                {t.done}
+              </button>
+            )}
             {daily ? (
               <>
                 <div className={s.shape} role="img" aria-label={t.shapeAlt}>
@@ -535,6 +602,7 @@ export function Flags({ locale }: { locale: Locale }) {
               >
                 <div className={s.field}>
                   <input
+                    ref={inputRef}
                     value={text}
                     onChange={(e) => {
                       setText(e.target.value);

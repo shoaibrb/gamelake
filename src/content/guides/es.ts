@@ -1673,10 +1673,10 @@ const es: GuideSet = {
       ]
     },
     flags: {
-      "intro": "Juega gratis online a adivinar la bandera: di de qué país es cada una de las banderas del mundo y mira hasta dónde llega tu racha. Fácil usa las banderas más conocidas con 4 opciones, Medio usa los 195 países con opciones parecidas del mismo continente y en Difícil tienes que escribir el nombre. Después prueba el país del día: adivínalo por su silueta en 6 intentos, con la distancia, la dirección y lo cerca que estás después de cada intento.",
+      "intro": "Juega gratis online a adivinar la bandera: di de qué país es cada una de las banderas del mundo y ve subiendo de nivel. Fácil usa las banderas más conocidas con 4 opciones, Medio usa los 195 países con opciones parecidas del mismo continente y en Difícil tienes que escribir el nombre. Después prueba el país del día: adivínalo por su silueta en 6 intentos, con la distancia, la dirección y lo cerca que estás después de cada intento.",
       "howTo": [
         "Elige Fácil, Medio o Difícil. Aparece una bandera y tú eliges (o escribes) el país al que pertenece.",
-        "Cada acierto suma uno a tu racha; cada fallo te quita una vida. Con tres fallos termina la partida.",
+        "Cada nivel tiene 10 banderas: acierta 8 para superarlo y desbloquear el siguiente, con banderas menos conocidas a medida que avanzas. Con tres fallos termina el nivel.",
         "En Medio las opciones incorrectas son del mismo continente, así que las banderas se parecen más.",
         "En el reto diario, escribe cualquier país para adivinar la silueta de hoy. Cada intento muestra a cuántos km está la respuesta, una flecha que apunta hacia ella y un porcentaje de cercanía (100 % = acertaste).",
         "Enséñame: en el quiz, Hops te dice el continente y quita dos respuestas incorrectas; en el reto diario te da el continente, luego la primera letra y después la bandera."
@@ -1691,7 +1691,7 @@ const es: GuideSet = {
       "faq": [
         [
           "¿Cómo se juega al Juego de banderas?",
-          "Aparece una bandera y eliges entre 4 opciones el país al que pertenece (o lo escribes en Difícil). Cada acierto suma a tu racha; con tres fallos se acaba."
+          "Aparece una bandera y eliges entre 4 opciones el país al que pertenece (o lo escribes en Difícil). Cada nivel tiene 10 banderas; acierta 8 para superarlo y desbloquear el siguiente."
         ],
         [
           "¿Cuántas banderas de países hay?",

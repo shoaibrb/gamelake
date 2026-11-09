@@ -187,19 +187,54 @@
   -webkit-user-select: text;
   user-select: text;
 }
-/* while typing on a phone: smaller flag / outline, no question line */
+/* while typing on a phone only the typing view paints (the page-wide hide rule is added by Flags.tsx) */
+.card[data-compact],
+.card[data-compact] * {
+  visibility: visible;
+}
+/* while typing on a phone: the card covers exactly what the keyboard leaves (top/height set from visualViewport) */
 .card[data-compact] {
-  width: min(100%, 380px);
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  width: auto;
+  box-sizing: border-box;
+  padding: 12px 12px 10px;
   gap: 8px;
+  align-content: end;
+  background: #0b1d24;
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 .card[data-compact] .ask {
   display: none;
 }
 .card[data-compact] .shape {
-  width: 150px;
+  width: var(--sw, 150px);
 }
 .card[data-compact] .grow[data-empty] {
   display: none;
+}
+.card[data-compact] .guesses {
+  max-height: 124px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* only the latest guesses show */
+}
+.done {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 2;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--ink);
+  font: 700 14px/1.2 var(--font-sans);
+  cursor: pointer;
 }
 
 /* daily */

@@ -1616,10 +1616,10 @@ const it: GuideSet = {
       ]
     },
     flags: {
-      "intro": "Gioca gratis online al Quiz bandiere: indovina la bandiera, cioè il paese a cui appartiene, e vedi quante ne riesci a fare di fila. Facile usa le bandiere dei paesi più conosciuti con 4 scelte, Medio tutte le bandiere del mondo (195 paesi) con risposte sbagliate dello stesso continente che si somigliano, e Difficile ti chiede di scrivere il nome. Poi prova il paese del giorno: indovinalo dalla sua sagoma in 6 tentativi, con distanza, direzione e quanto sei vicino dopo ogni tentativo.",
+      "intro": "Gioca gratis online al Quiz bandiere: indovina la bandiera, cioè il paese a cui appartiene, e sali di livello in livello. Facile usa le bandiere dei paesi più conosciuti con 4 scelte, Medio tutte le bandiere del mondo (195 paesi) con risposte sbagliate dello stesso continente che si somigliano, e Difficile ti chiede di scrivere il nome. Poi prova il paese del giorno: indovinalo dalla sua sagoma in 6 tentativi, con distanza, direzione e quanto sei vicino dopo ogni tentativo.",
       "howTo": [
         "Scegli Facile, Medio o Difficile. Compare una bandiera e tu scegli (o scrivi) il paese a cui appartiene.",
-        "Ogni risposta giusta allunga la tua serie; ogni errore ti costa una vita. Dopo tre errori la partita finisce.",
+        "Ogni livello ha 10 bandiere: indovinane 8 per superarlo e sbloccare il successivo, con bandiere meno conosciute man mano che avanzi. Dopo tre errori il livello finisce.",
         "A Medio le risposte sbagliate sono dello stesso continente, quindi le bandiere si somigliano di più.",
         "Nella sfida del giorno scrivi un paese qualsiasi per indovinare la sagoma di oggi. Ogni tentativo ti mostra a quanti km si trova la risposta, una freccia che punta verso di lei e una percentuale di vicinanza (100% = trovato).",
         "Insegnami: nel quiz Hops ti dice il continente e toglie due risposte sbagliate; nella sfida del giorno ti dà il continente, poi la prima lettera, poi la bandiera."
@@ -1634,7 +1634,7 @@ const it: GuideSet = {
       "faq": [
         [
           "Come si gioca al Quiz bandiere?",
-          "Compare una bandiera e scegli tra 4 risposte il paese a cui appartiene (a Difficile lo scrivi). Ogni risposta giusta allunga la tua serie; tre risposte sbagliate la chiudono."
+          "Compare una bandiera e scegli tra 4 risposte il paese a cui appartiene (a Difficile lo scrivi). Ogni livello ha 10 bandiere; indovinane 8 per superarlo e sbloccare il livello successivo."
         ],
         [
           "Quante bandiere ci sono?",

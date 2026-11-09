@@ -1672,10 +1672,10 @@ const pt: GuideSet = {
       ]
     },
     flags: {
-      "intro": "Jogue o Quiz de Bandeiras grátis online: diga de qual país é cada bandeira e veja até onde vai a sua sequência. O Fácil usa as bandeiras dos países mais conhecidos com 4 opções, o Médio usa todos os 195 países com opções parecidas do mesmo continente, e no Difícil você digita o nome. Depois, encare o país do dia: adivinhe o país de hoje pelo contorno em 6 tentativas, vendo a distância, a direção e o quanto você chegou perto a cada palpite.",
+      "intro": "Jogue o Quiz de Bandeiras grátis online: diga de qual país é cada bandeira e vá subindo de fase. O Fácil usa as bandeiras dos países mais conhecidos com 4 opções, o Médio usa todos os 195 países com opções parecidas do mesmo continente, e no Difícil você digita o nome. Depois, encare o país do dia: adivinhe o país de hoje pelo contorno em 6 tentativas, vendo a distância, a direção e o quanto você chegou perto a cada palpite.",
       "howTo": [
         "Escolha Fácil, Médio ou Difícil. Aparece uma bandeira e você escolhe (ou digita) o país a que ela pertence.",
-        "Cada acerto soma um à sua sequência; cada erro custa uma vida. Três erros encerram a rodada.",
+        "Cada fase tem 10 bandeiras: acerte 8 para passar e desbloquear a próxima, com bandeiras menos conhecidas conforme você avança. Três erros encerram a fase.",
         "No Médio, as opções erradas são do mesmo continente, então as bandeiras ficam mais parecidas.",
         "No Diário, digite qualquer país para tentar adivinhar o contorno de hoje. Cada palpite mostra a quantos km está a resposta, uma seta apontando para ela e uma porcentagem de proximidade (100% = acertou).",
         "Me ensina: no quiz, o Hops diz o continente e tira duas respostas erradas; no Diário, ele dá o continente, depois a primeira letra e depois a bandeira."
@@ -1690,7 +1690,7 @@ const pt: GuideSet = {
       "faq": [
         [
           "Como se joga o Quiz de Bandeiras?",
-          "Aparece uma bandeira e você escolhe o país dela entre 4 opções (ou digita o nome no Difícil). Cada acerto aumenta a sua sequência; três erros encerram a rodada."
+          "Aparece uma bandeira e você escolhe o país dela entre 4 opções (ou digita o nome no Difícil). Cada fase tem 10 bandeiras; acerte 8 para passar e desbloquear a próxima fase."
         ],
         [
           "Quantas bandeiras do mundo tem o quiz?",

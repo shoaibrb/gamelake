@@ -1672,10 +1672,10 @@ const tr: GuideSet = {
       ]
     },
     flags: {
-      "intro": "Bayrak Bilmece'yi ücretsiz ve online oyna: ülke bayraklarını tanı, her bayrağın hangi ülkeye ait olduğunu bil ve ne kadar uzun bir seri yapabileceğini gör. Kolay seviyede en bilinen dünya bayrakları 4 seçenekle gelir, Orta seviyede 195 ülkenin tamamı aynı kıtadan birbirine benzeyen seçeneklerle gelir, Zor seviyede ise ülkenin adını kendin yazarsın. Ardından günlük ülke bilmecesini dene: bugünün ülkesini şeklinden 6 denemede tahmin et; her tahminden sonra mesafeyi, yönü ve ne kadar yaklaştığını görürsün.",
+      "intro": "Bayrak Bilmece'yi ücretsiz ve online oyna: ülke bayraklarını tanı, her bayrağın hangi ülkeye ait olduğunu bil ve seviye seviye ilerle. Kolay seviyede en bilinen dünya bayrakları 4 seçenekle gelir, Orta seviyede 195 ülkenin tamamı aynı kıtadan birbirine benzeyen seçeneklerle gelir, Zor seviyede ise ülkenin adını kendin yazarsın. Ardından günlük ülke bilmecesini dene: bugünün ülkesini şeklinden 6 denemede tahmin et; her tahminden sonra mesafeyi, yönü ve ne kadar yaklaştığını görürsün.",
       "howTo": [
         "Kolay, Orta veya Zor'u seç. Ekrana bir bayrak gelir; hangi ülkeye ait olduğunu seçersin (ya da yazarsın).",
-        "Her doğru cevap serine bir ekler; her yanlış cevap bir can götürür. Üç hata seriyi bitirir.",
+        "Her seviyede 10 bayrak var: seviyeyi geçmek ve bir sonrakinin kilidini açmak için 8'ini doğru bil; ilerledikçe daha az bilinen bayraklar gelir. Üç hata seviyeyi bitirir.",
         "Orta seviyede yanlış seçenekler aynı kıtadan gelir, bu yüzden bayraklar birbirine daha çok benzer.",
         "Günlük modda bugünün ülkesini tahmin etmek için herhangi bir ülkenin adını yaz. Her tahmin, cevabın kaç km uzakta olduğunu, ona doğru bakan bir oku ve bir yakınlık puanını gösterir (%100 = buldun).",
         "Bana öğret: bilmecede Hops kıtayı söyler ve iki yanlış cevabı eler; Günlük modda önce kıtayı, sonra ilk harfi, en son da bayrağı verir."
@@ -1690,7 +1690,7 @@ const tr: GuideSet = {
       "faq": [
         [
           "Bayrak Bilmece nasıl oynanır?",
-          "Ekrana bir bayrak gelir ve 4 seçenek arasından hangi ülkeye ait olduğunu seçersin (Zor'da adını yazarsın). Her doğru cevap serini uzatır; üç yanlış cevap seriyi bitirir."
+          "Ekrana bir bayrak gelir ve 4 seçenek arasından hangi ülkeye ait olduğunu seçersin (Zor'da adını yazarsın). Her seviyede 10 bayrak var; seviyeyi geçip bir sonrakinin kilidini açmak için 8'ini doğru bil."
         ],
         [
           "Oyunda kaç ülke bayrağı var?",

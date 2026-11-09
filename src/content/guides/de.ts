@@ -1672,10 +1672,10 @@ const de: GuideSet = {
       ]
     },
     flags: {
-      "intro": "Spiel das Flaggen-Quiz kostenlos online: Errate zu jeder Flagge das Land und schau, wie lange deine Serie wird. Leicht zeigt die bekanntesten Länderflaggen mit 4 Antworten, Mittel alle 195 Länder mit ähnlichen Antworten aus demselben Kontinent, und bei Schwer tippst du den Namen selbst ein. Dazu kommt das tägliche Länderrätsel: Errate das Land des Tages an seinem Umriss in 6 Versuchen, mit Entfernung, Richtung und Nähe nach jedem Tipp. So lernst du die Flaggen der Welt ganz nebenbei.",
+      "intro": "Spiel das Flaggen-Quiz kostenlos online: Errate zu jeder Flagge das Land und steig Level für Level auf. Leicht zeigt die bekanntesten Länderflaggen mit 4 Antworten, Mittel alle 195 Länder mit ähnlichen Antworten aus demselben Kontinent, und bei Schwer tippst du den Namen selbst ein. Dazu kommt das tägliche Länderrätsel: Errate das Land des Tages an seinem Umriss in 6 Versuchen, mit Entfernung, Richtung und Nähe nach jedem Tipp. So lernst du die Flaggen der Welt ganz nebenbei.",
       "howTo": [
         "Wähle Leicht, Mittel oder Schwer. Eine Flagge erscheint, und du wählst (oder tippst) das Land, zu dem sie gehört.",
-        "Jede richtige Antwort verlängert deine Serie, jede falsche kostet ein Leben. Nach drei Fehlern ist die Runde vorbei.",
+        "Jedes Level hat 10 Flaggen: Mit 8 richtigen Antworten schaffst du es und schaltest das nächste frei, die Flaggen werden dabei immer weniger bekannt. Nach drei Fehlern ist das Level vorbei.",
         "Bei Mittel stammen die falschen Antworten aus demselben Kontinent, deshalb sehen sich die Flaggen ähnlicher.",
         "Im Tagesrätsel tippst du ein beliebiges Land, um den Umriss des Tages zu erraten. Jeder Tipp zeigt dir, wie viele km die Lösung entfernt ist, einen Pfeil in ihre Richtung und einen Nähe-Wert (100 % = gefunden).",
         "Zeig's mir: Im Quiz nennt dir Hops den Kontinent und streicht zwei falsche Antworten, im Tagesrätsel verrät er erst den Kontinent, dann den Anfangsbuchstaben und zuletzt die Flagge."
@@ -1690,7 +1690,7 @@ const de: GuideSet = {
       "faq": [
         [
           "Wie funktioniert das Flaggen-Quiz?",
-          "Eine Flagge erscheint, und du wählst aus 4 Antworten das passende Land (bei Schwer tippst du es ein). Jede richtige Antwort verlängert deine Serie, drei falsche beenden sie."
+          "Eine Flagge erscheint, und du wählst aus 4 Antworten das passende Land (bei Schwer tippst du es ein). Jedes Level hat 10 Flaggen; mit 8 richtigen schaffst du es und schaltest das nächste Level frei."
         ],
         [
           "Wie viele Länderflaggen gibt es im Quiz?",

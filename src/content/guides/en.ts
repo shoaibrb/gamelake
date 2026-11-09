@@ -1674,10 +1674,10 @@ const en: GuideSet = {
       ]
     },
     flags: {
-      "intro": "Play the Flag Quiz free online: name the country of every flag and see how long a run you can make. Easy uses the best-known flags with 4 choices, Medium uses all 195 countries with look-alike choices from the same continent, and Hard asks you to type the name. Then try the Daily country: guess today's country from its outline in 6 tries, with the distance, direction and how close you are after every guess.",
+      "intro": "Play the Flag Quiz free online: name the country of every flag and climb through the levels. Easy uses the best-known flags with 4 choices, Medium uses all 195 countries with look-alike choices from the same continent, and Hard asks you to type the name. Then try the Daily country: guess today's country from its outline in 6 tries, with the distance, direction and how close you are after every guess.",
       "howTo": [
         "Pick Easy, Medium or Hard. A flag appears and you choose (or type) the country it belongs to.",
-        "A right answer adds one to your run; a wrong one costs a life. Three misses end the run.",
+        "Each level has 10 flags: get 8 right to clear it and unlock the next, with less familiar flags as you go. Three misses end the level.",
         "Medium keeps the wrong choices on the same continent, so the flags look more alike.",
         "In the Daily, type any country to guess today's outline. Each guess shows how many km away the answer is, an arrow pointing to it and a closeness score (100% = found).",
         "Teach me: in the quiz Hops names the continent and removes two wrong answers; in the Daily he gives the continent, then the first letter, then the flag."
@@ -1692,7 +1692,7 @@ const en: GuideSet = {
       "faq": [
         [
           "How do you play the Flag Quiz?",
-          "A flag appears and you pick the country it belongs to from 4 choices (or type it on Hard). Each right answer adds to your run; three wrong answers end it."
+          "A flag appears and you pick the country it belongs to from 4 choices (or type it on Hard). Each level has 10 flags; get 8 right to clear it and unlock the next level."
         ],
         [
           "How many flags are there?",

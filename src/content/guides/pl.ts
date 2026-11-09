@@ -1617,10 +1617,10 @@ const pl: GuideSet = {
       ]
     },
     flags: {
-      "intro": "Zagraj za darmo w quiz flagi online: rozpoznawaj flagi państw i sprawdź, jak długą serię uda ci się zrobić. Poziom Łatwy to najbardziej znane flagi świata i 4 odpowiedzi do wyboru, Średni obejmuje wszystkie 195 krajów, a podchwytliwe odpowiedzi pochodzą z tego samego kontynentu, na Trudnym musisz sam wpisać nazwę. Potem spróbuj trybu Codziennie: zgadnij kraj dnia po jego kształcie w 6 próbach, a po każdej z nich zobaczysz odległość, kierunek i to, jak blisko jesteś.",
+      "intro": "Zagraj za darmo w quiz flagi online: rozpoznawaj flagi państw i przechodź kolejne poziomy. Poziom Łatwy to najbardziej znane flagi świata i 4 odpowiedzi do wyboru, Średni obejmuje wszystkie 195 krajów, a podchwytliwe odpowiedzi pochodzą z tego samego kontynentu, na Trudnym musisz sam wpisać nazwę. Potem spróbuj trybu Codziennie: zgadnij kraj dnia po jego kształcie w 6 próbach, a po każdej z nich zobaczysz odległość, kierunek i to, jak blisko jesteś.",
       "howTo": [
         "Wybierz poziom: Łatwy, Średni albo Trudny. Pojawia się flaga, a ty wybierasz (lub wpisujesz) kraj, do którego należy.",
-        "Dobra odpowiedź przedłuża serię o jeden, zła zabiera życie. Po trzech pomyłkach seria się kończy.",
+        "Każdy poziom ma 10 flag: rozpoznaj 8, żeby go przejść i odblokować następny, a im dalej, tym mniej znane flagi. Po trzech pomyłkach poziom się kończy.",
         "Na Średnim złe odpowiedzi pochodzą z tego samego kontynentu, więc flagi są do siebie bardziej podobne.",
         "W trybie Codziennie wpisz dowolny kraj, żeby zgadnąć dzisiejszy kształt. Każda próba pokazuje, ile kilometrów dzieli cię od odpowiedzi, strzałkę w jej stronę i procent bliskości (100% = trafione).",
         "Naucz mnie: w quizie Hops podaje kontynent i usuwa dwie złe odpowiedzi, a w trybie Codziennie zdradza kontynent, potem pierwszą literę nazwy, a na końcu flagę."
@@ -1635,7 +1635,7 @@ const pl: GuideSet = {
       "faq": [
         [
           "Jak grać w quiz flagi?",
-          "Pojawia się flaga, a ty wybierasz kraj, do którego należy, spośród 4 odpowiedzi (na Trudnym wpisujesz nazwę). Każda dobra odpowiedź wydłuża serię, trzy złe ją kończą."
+          "Pojawia się flaga, a ty wybierasz kraj, do którego należy, spośród 4 odpowiedzi (na Trudnym wpisujesz nazwę). Każdy poziom ma 10 flag; rozpoznaj 8, żeby go przejść i odblokować następny poziom."
         ],
         [
           "Ile flag państw jest w quizie?",
