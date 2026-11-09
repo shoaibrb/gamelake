@@ -12,7 +12,7 @@ import { dsin, dcos } from "../engine";
 export const HZ = 120;
 export const DT = 1 / HZ;
 export const BALL_R = 0.17;
-export const CUP_R = 0.28;
+export const CUP_R = 0.3;
 export const POST_R = 0.3;
 export const TUBE_R = 0.42;
 export const BOX_R = 0.55;
@@ -36,8 +36,9 @@ const E_RAIL = 0.78;
 const E_POST = 0.95;
 const POST_KICK = 0.8;
 const E_BLOCK = 0.7;
-const CAPTURE = 1.8;
-const PULL = 1.6;
+/** A ball slower than this over the cup drops in (only a fast one skips across). */
+const CAPTURE = 3.4;
+const PULL = 2.6;
 const STOP = 0.05;
 const TAU = 6.283185307179586;
 
@@ -341,7 +342,7 @@ export function stepBall(h: Hole, b: BallState, tick: number): "cup" | "water" |
   const ey = b.y - h.cup.y;
   const e2 = ex * ex + ey * ey;
   if (e2 < capR * capR) {
-    if (sp < capV * (1 - (0.6 * e2) / (capR * capR))) {
+    if (sp < capV * (1 - (0.3 * e2) / (capR * capR))) {
       b.x = h.cup.x;
       b.y = h.cup.y;
       return "cup";

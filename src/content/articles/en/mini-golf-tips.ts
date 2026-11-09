@@ -28,7 +28,7 @@ const article: Article = {
               caption: "Rolling up gently: the ball drops in.",
             },
             {
-              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 92, tone: "bad" }] },
+              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 96, tone: "bad" }] },
               alt: "The same hole. An orange dotted line runs straight up over the cup and stops beyond it near the top rail, where an orange ring marks the ball.",
               caption: "A little harder on the same line: it catches the lip and runs on past.",
             },

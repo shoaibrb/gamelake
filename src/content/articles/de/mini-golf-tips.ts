@@ -29,7 +29,7 @@ const article: TranslatedArticle = {
               caption: "Sanft herangerollt: Der Ball fällt.",
             },
             {
-              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 92, tone: "bad" }] },
+              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 96, tone: "bad" }] },
               alt: "Dieselbe Bahn. Eine orange gepunktete Linie läuft geradeaus übers Loch und endet dahinter nahe der oberen Bande, wo ein oranger Ring den Ball markiert.",
               caption: "Etwas fester auf derselben Linie: Er erwischt den Lochrand und rollt vorbei.",
             },

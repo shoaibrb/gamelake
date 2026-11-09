@@ -66,12 +66,15 @@ const MAX_STROKES: Record<LakeMode, number> = {
   hard: 6,
   daily: 8,
 };
-/** How far the dotted guide shows the roll (units). */
-const GUIDE: Record<LakeMode, number> = {
-  easy: 7,
-  medium: 2.6,
-  hard: 0,
-  daily: 2.6,
+/**
+ * The aim line: its length grows with the power, up to `max` units at full power; `roll` = it follows the real
+ * roll (bounces included), otherwise (Hard) it just runs straight along the aim.
+ */
+const GUIDE: Record<LakeMode, { max: number; roll: boolean }> = {
+  easy: { max: 8, roll: true },
+  medium: { max: 4.5, roll: true },
+  hard: { max: 4, roll: false },
+  daily: { max: 4.5, roll: true },
 };
 const ITEM_ICON: Record<Item, string> = {
   ghost: "👻",
@@ -95,6 +98,7 @@ type Rolling = {
   shot: Shot;
   after: ReturnType<typeof playShot>;
   ev: number;
+  boxShown?: boolean;
 };
 type Lesson = { c: Candidate; text: string };
 
@@ -363,7 +367,7 @@ export function Lake({
   }, []);
 
   const begin = useCallback(
-    (md: LakeMode, sv?: Save) => {
+    (md: LakeMode, sv?: Save, hs?: number[], glide = false) => {
       const gg = g.current;
       gg.mode = md;
       gg.finished = false;
@@ -373,7 +377,7 @@ export function Lake({
       gg.armed = null;
       gg.pending = null;
       gg.coached = sv?.coached ?? gg.teach;
-      const holes = holesFor(md);
+      const holes = hs ?? holesFor(md);
       gg.card = sv
         ? sv.card
         : newCard(
@@ -385,7 +389,7 @@ export function Lake({
       setEnd(null);
       setBest(store<number>(bestKey(md)));
       scn.current?.trailTo(null);
-      if (scn.current) loadHole(true);
+      if (scn.current) loadHole(!glide);
       say("idle", pick(t.hop.start));
       syncHud();
       if (!sv) store(SAVE, null);
@@ -496,8 +500,11 @@ export function Lake({
       store(`gl-minigolf-daily-${daily}`, 1);
       setDailyDone(true);
     }
+    const backNine = gg.mode === "easy" && cd.holes[cd.holes.length - 1] === 8;
+    // a best counts for rounds from hole 1 (the back 9 on its own isn't the same round)
+    const fromStart = cd.holes[0] === 0 || gg.mode === "daily";
     const prev = store<number>(bestKey(gg.mode));
-    const newBest = !gg.coached && (prev === null || strokes < prev);
+    const newBest = fromStart && !gg.coached && (prev === null || strokes < prev);
     if (newBest) {
       store(bestKey(gg.mode), strokes);
       setBest(strokes);
@@ -535,10 +542,11 @@ export function Lake({
           leveled: res.leveledUp,
           newBest: newBest && prev !== null,
           share: `⛳ ${lt.course}\n${cd.strokes.map((st, i) => (st === 1 ? "🎯" : st < COURSE[cd.holes[i]].par ? "🟢" : st === COURSE[cd.holes[i]].par ? "⚪" : "🟠")).join("")}\n${t.strokes} ${strokes} (${vsParText(t, strokes - par)})`,
-          primary: {
-            label: c.playAgain,
-            onClick: () => begin(m === "daily" ? "medium" : m),
-          },
+          // Easy ends after the front 9, but the course goes on: offer the back 9 straight away
+          primary: backNine
+            ? { label: lt.backNine, onClick: () => begin("easy", undefined, Array.from({ length: 9 }, (_, i) => i + 9), true) }
+            : { label: c.playAgain, onClick: () => begin(m === "daily" ? "medium" : m) },
+          secondary: backNine ? { label: c.playAgain, onClick: () => begin("easy") } : undefined,
         }),
       1100,
     );
@@ -577,6 +585,23 @@ export function Lake({
     [syncHud],
   );
 
+  /** The ball rolled through a ? box: the item is yours right away (it shows in the bag while the ball rolls). */
+  const giveBox = useCallback(
+    (rl: Rolling) => {
+      if (rl.boxShown) return;
+      rl.boxShown = true;
+      const { after } = rl;
+      if (after.got) {
+        golfSfx.box();
+        showBanner(`${ITEM_ICON[after.got]} ${lt.got(lt.items[after.got].name)}`, lt.items[after.got].info);
+        const gg = g.current;
+        if (gg.card) gg.card = { ...gg.card, items: after.card.items, took: true };
+        syncHud();
+      } else showBanner(lt.bagFull);
+    },
+    [showBanner, syncHud, lt],
+  );
+
   const settle = useCallback(() => {
     const gg = g.current;
     const rl = gg.rolling;
@@ -586,13 +611,7 @@ export function Lake({
     const before = gg.card!;
     const h = gg.hole!;
     gg.card = after.card;
-    if (after.got) {
-      golfSfx.box();
-      showBanner(
-        `${ITEM_ICON[after.got]} ${lt.got(lt.items[after.got].name)}`,
-        lt.items[after.got].info,
-      );
-    } else if (rl.r.box >= 0 && !before.took) showBanner(lt.bagFull);
+    if (rl.r.box >= 0 && !before.took) giveBox(rl);
     if (rl.r.result === "water") {
       golfSfx.splash();
       haptic([30, 30, 30]);
@@ -664,7 +683,7 @@ export function Lake({
       after.card.took,
     );
     syncHud();
-  }, [finishRound, followCam, loadHole, save, say, showBanner, syncHud, t, lt]);
+  }, [finishRound, followCam, giveBox, loadHole, save, say, showBanner, syncHud, t, lt]);
 
   /* ---------------- Teach me ---------------- */
   const lessonText = useCallback(
@@ -850,6 +869,7 @@ export function Lake({
           else if (e.e === "pad") golfSfx.pad();
           else if (e.e === "sand") golfSfx.sand();
           else if (e.e === "lip") golfSfx.lip();
+          else if (e.e === "box") giveBox(rl);
         }
         sc.trailTo(h, bx, by);
         sc.cam.tx += (bx - sc.cam.tx) * 0.08;
@@ -882,8 +902,9 @@ export function Lake({
         const a = Math.round(aim.a) % ANG;
         const p = Math.max(1, Math.round(aim.p * POW));
         const key = `${a}:${p}:${gg.armed}:${Math.floor(gg.tick / 6)}`;
-        const guideLen = GUIDE[gg.mode];
-        if (guideLen > 0 && key !== gg.guideKey) {
+        const gd = GUIDE[gg.mode];
+        const guideLen = 0.7 + aim.p * (gd.max - 0.7);
+        if (gd.roll && key !== gg.guideKey) {
           gg.guideKey = key;
           gg.guide = roll(
             h,
@@ -900,7 +921,7 @@ export function Lake({
           y: gg.card.y,
           a: r,
           p: aim.p,
-          guide: guideLen > 0 ? gg.guide : null,
+          guide: gd.roll ? gg.guide : null,
           guideLen,
         });
       } else sc.setAim(h, null);
@@ -921,7 +942,7 @@ export function Lake({
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [ready, settle, shoot, plan, followCam]);
+  }, [ready, settle, shoot, plan, followCam, giveBox]);
 
   /* ---------------- size ---------------- */
   const phone = size.w > 0 && size.w < 560;
@@ -1311,7 +1332,9 @@ export function Lake({
             <span className={s.course}>
               ⛳ {lt.course} ·{" "}
               {mode === "easy"
-                ? lt.front
+                ? cd && cd.holes[0] === 9
+                  ? "10–18"
+                  : lt.front
                 : mode === "daily"
                   ? lt.daily
                   : lt.full}
@@ -1395,28 +1418,27 @@ export function Lake({
           )}
           {ready && cd && (
             <div className={s.items} onPointerDown={(e) => e.stopPropagation()}>
-              {[0, 1, 2].map((i) => {
-                const it = cd.items[i];
-                return it ? (
+              {/* one slot per kind of item, with a count when there's more than one; empty slots show the room left */}
+              {[...new Set(cd.items)].map((it) => {
+                const n = cd.items.filter((x) => x === it).length;
+                return (
                   <button
-                    key={i}
+                    key={it}
                     type="button"
-                    className={`${s.slot} ${hud.armed === it && cd.items.indexOf(it) === i ? s.armed : ""}`}
+                    className={`${s.slot} ${hud.armed === it ? s.armed : ""}`}
                     onClick={() => applyItem(it)}
                     disabled={hud.rolling || (it === "mulligan" && !cd.prev)}
-                    aria-label={`${lt.items[it].name}: ${lt.items[it].info}`}
+                    aria-label={`${lt.items[it].name}${n > 1 ? ` ×${n}` : ""}: ${lt.items[it].info}`}
                     title={`${lt.items[it].name}: ${lt.items[it].info}`}
                   >
                     {ITEM_ICON[it]}
+                    {n > 1 && <span className={s.count}>×{n}</span>}
                   </button>
-                ) : (
-                  <span
-                    key={i}
-                    className={`${s.slot} ${s.empty}`}
-                    aria-hidden="true"
-                  />
                 );
               })}
+              {Array.from({ length: Math.max(0, 3 - cd.items.length) }, (_, i) => (
+                <span key={`e${i}`} className={`${s.slot} ${s.empty}`} aria-hidden="true" />
+              ))}
             </div>
           )}
           {teachOn && lesson && !hud.rolling && (

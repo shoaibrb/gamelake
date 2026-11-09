@@ -29,7 +29,7 @@ const article: TranslatedArticle = {
               caption: "Yavaşça gelen top deliğe düşer.",
             },
             {
-              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 92, tone: "bad" }] },
+              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 96, tone: "bad" }] },
               alt: "Aynı delik. Turuncu noktalı bir çizgi deliğin üstünden dümdüz geçiyor ve onun ötesinde, üst kenarlığa yakın, turuncu bir halkanın işaretlediği yerde duruyor.",
               caption: "Aynı çizgide biraz daha sert: deliğin ağzına çarpar ve geçip gider.",
             },

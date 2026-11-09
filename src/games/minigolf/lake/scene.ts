@@ -175,7 +175,7 @@ export class LakeScene {
     this.trail = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.55 }));
     this.trail.frustumCulled = false;
     sc.add(this.trail);
-    this.aimDots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.055, 8, 6), new THREE.MeshBasicMaterial({ color: "#ffffff" }), 60);
+    this.aimDots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.075, 10, 8), new THREE.MeshBasicMaterial({ color: "#ffffff" }), 60);
     this.aimDots.count = 0;
     this.aimDots.frustumCulled = false;
     sc.add(this.aimDots);
@@ -736,26 +736,32 @@ export class LakeScene {
     this.trail.geometry.setFromPoints(this.trailPts);
   }
 
+  /**
+   * The aim: one line of dots from the ball. Its length is the power (longer = harder) and so is its colour
+   * (green, yellow, orange). With a guide it follows the real roll, bounces included; without one (Hard) it
+   * runs straight along the aim.
+   */
   setAim(hole: Hole, aim: AimView) {
+    this.arrow.visible = false;
     if (!aim) {
       this.aimDots.count = 0;
-      this.arrow.visible = false;
       return;
     }
-    const h = heightAt(hole, aim.x, aim.y);
-    const dx = Math.cos(aim.a);
-    const dy = Math.sin(aim.a);
-    this.arrow.visible = true;
-    const len = 0.5 + aim.p * 1.6;
-    this.arrow.scale.set(1, 1, len);
-    this.arrow.position.copy(W3(aim.x + dx * 0.25, aim.y + dy * 0.25, h + 0.03));
-    this.arrow.rotation.y = Math.atan2(dy, dx) - Math.PI / 2;
-    (this.arrow.material as THREE.MeshBasicMaterial).color.set(aim.p < 0.4 ? "#c8f53b" : aim.p < 0.75 ? "#ffc93c" : "#ff6b2c");
+    const col = new THREE.Color(aim.p < 0.4 ? "#c8f53b" : aim.p < 0.75 ? "#ffc93c" : "#ff6b2c");
     const m = new THREE.Matrix4();
     let n = 0;
+    const put = (x: number, y: number, k: number) => {
+      // dots shrink a little towards the end of the line
+      const sc = 1.25 - Math.min(0.55, k * 0.02);
+      m.makeScale(sc, sc, sc).setPosition(x, heightAt(hole, x, y) + 0.08, -y);
+      this.aimDots.setMatrixAt(n, m);
+      this.aimDots.setColorAt(n, col);
+      n++;
+    };
+    const step = 0.34;
     if (aim.guide) {
       let dist = 0;
-      let next = 0.4;
+      let next = 0.3;
       let lx = aim.guide[0],
         ly = aim.guide[1];
       for (let k = 1; k * 2 + 1 < aim.guide.length && n < 60; k++) {
@@ -766,14 +772,23 @@ export class LakeScene {
         ly = y;
         if (dist > aim.guideLen) break;
         if (dist >= next) {
-          next += 0.36;
-          m.makeTranslation(x, heightAt(hole, x, y) + 0.07, -y);
-          this.aimDots.setMatrixAt(n++, m);
+          next += step;
+          put(x, y, n);
         }
+      }
+    } else {
+      const dx = Math.cos(aim.a);
+      const dy = Math.sin(aim.a);
+      for (let d = 0.3; d <= aim.guideLen && n < 60; d += step) {
+        const x = aim.x + dx * d;
+        const y = aim.y + dy * d;
+        if (nearest(hole, x, y).d > -0.05) break;
+        put(x, y, n);
       }
     }
     this.aimDots.count = n;
     this.aimDots.instanceMatrix.needsUpdate = true;
+    if (this.aimDots.instanceColor) this.aimDots.instanceColor.needsUpdate = true;
   }
 
   setLesson(hole: Hole, path: Float32Array | null) {

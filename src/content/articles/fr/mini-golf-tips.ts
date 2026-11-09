@@ -29,7 +29,7 @@ const article: TranslatedArticle = {
               caption: "Elle arrive doucement : la balle tombe.",
             },
             {
-              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 92, tone: "bad" }] },
+              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 96, tone: "bad" }] },
               alt: "Le même trou. Une ligne pointillée orange monte tout droit par-dessus le trou et s'arrête au-delà, près de la bordure du haut, où un anneau orange marque la balle.",
               caption: "Un peu plus fort sur la même ligne : elle touche le bord du trou et file plus loin.",
             },

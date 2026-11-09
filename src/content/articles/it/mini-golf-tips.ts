@@ -29,7 +29,7 @@ const article: TranslatedArticle = {
               caption: "Arriva piano: la pallina cade.",
             },
             {
-              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 92, tone: "bad" }] },
+              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 96, tone: "bad" }] },
               alt: "La stessa buca. Una linea tratteggiata arancione sale dritta oltre la buca e si ferma più in là, vicino alla sponda in alto, dove un anello arancione segna la pallina.",
               caption: "Un po' più forte sulla stessa linea: tocca il bordo della buca e tira dritto.",
             },

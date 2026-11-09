@@ -10,6 +10,7 @@ export type LakeStrings = {
   full: string;
   daily: string;
   classic: string;
+  backNine: string;
   holeOf: (n: number, of: number) => string;
   items: Record<Item, { name: string; info: string }>;
   got: (item: string) => string;
@@ -34,6 +35,7 @@ const en: LakeStrings = {
   full: "18 holes",
   daily: "Today's 6 holes",
   classic: "Classic",
+  backNine: "Keep going: holes 10–18",
   holeOf: (n, o) => `Hole ${n} of ${o}`,
   items: {
     ghost: { name: "Ghost ball", info: "Passes through bumpers, mills and logs for one putt" },
@@ -70,6 +72,7 @@ const es: LakeStrings = {
   full: "18 hoyos",
   daily: "Los 6 hoyos de hoy",
   classic: "Clásico",
+  backNine: "Seguir: hoyos 10–18",
   holeOf: (n, o) => `Hoyo ${n} de ${o}`,
   items: {
     ghost: { name: "Bola fantasma", info: "Atraviesa topes, molinos y troncos durante un golpe" },
@@ -106,6 +109,7 @@ const pt: LakeStrings = {
   full: "18 buracos",
   daily: "Os 6 buracos de hoje",
   classic: "Clássico",
+  backNine: "Continuar: buracos 10–18",
   holeOf: (n, o) => `Buraco ${n} de ${o}`,
   items: {
     ghost: { name: "Bola fantasma", info: "Atravessa batentes, moinhos e troncos por uma tacada" },
@@ -142,6 +146,7 @@ const tr: LakeStrings = {
   full: "18 delik",
   daily: "Bugünün 6 deliği",
   classic: "Klasik",
+  backNine: "Devam et: 10–18. delikler",
   holeOf: (n, o) => `Delik ${n}/${o}`,
   items: {
     ghost: { name: "Hayalet top", info: "Bir vuruş boyunca tamponların, değirmenlerin ve kütüklerin içinden geçer" },
@@ -178,6 +183,7 @@ const fr: LakeStrings = {
   full: "18 trous",
   daily: "Les 6 trous du jour",
   classic: "Classique",
+  backNine: "Continuer : trous 10 à 18",
   holeOf: (n, o) => `Trou ${n} sur ${o}`,
   items: {
     ghost: { name: "Balle fantôme", info: "Traverse butoirs, moulins et troncs pendant un putt" },
@@ -214,6 +220,7 @@ const de: LakeStrings = {
   full: "18 Löcher",
   daily: "Die 6 Löcher von heute",
   classic: "Klassisch",
+  backNine: "Weiter: Löcher 10–18",
   holeOf: (n, o) => `Loch ${n} von ${o}`,
   items: {
     ghost: { name: "Geisterball", info: "Rollt einen Putt lang durch Prallpfosten, Mühlen und Stämme" },
@@ -250,6 +257,7 @@ const pl: LakeStrings = {
   full: "18 dołków",
   daily: "Dzisiejsze 6 dołków",
   classic: "Klasyczny",
+  backNine: "Graj dalej: dołki 10–18",
   holeOf: (n, o) => `Dołek ${n} z ${o}`,
   items: {
     ghost: { name: "Piłka duch", info: "Przez jedno uderzenie przelatuje przez odbojniki, wiatraki i pnie" },
@@ -286,6 +294,7 @@ const it: LakeStrings = {
   full: "18 buche",
   daily: "Le 6 buche di oggi",
   classic: "Classico",
+  backNine: "Continua: buche 10–18",
   holeOf: (n, o) => `Buca ${n} di ${o}`,
   items: {
     ghost: { name: "Pallina fantasma", info: "Per un putt attraversa respingenti, mulini e tronchi" },

@@ -29,7 +29,7 @@ const article: TranslatedArticle = {
               caption: "Llegando despacio: la bola entra.",
             },
             {
-              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 92, tone: "bad" }] },
+              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 96, tone: "bad" }] },
               alt: "El mismo hoyo. Una línea de puntos naranja sube recta por encima del hoyo y se para más allá, cerca del borde de arriba, donde un anillo naranja marca la bola.",
               caption: "Un poco más fuerte por la misma línea: toca el borde del hoyo y pasa de largo.",
             },

@@ -29,7 +29,7 @@ const article: TranslatedArticle = {
               caption: "Chegando devagar: a bola cai.",
             },
             {
-              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 92, tone: "bad" }] },
+              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 96, tone: "bad" }] },
               alt: "O mesmo buraco. Uma linha pontilhada laranja sobe reta por cima do buraco e para depois dele, perto da borda de cima, onde um anel laranja marca a bola.",
               caption: "Um pouco mais forte na mesma linha: bate na borda do buraco e passa direto.",
             },
