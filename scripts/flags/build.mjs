@@ -10,7 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { feature } from "topojson-client";
+import { feature, merge } from "topojson-client";
 import { geoArea, geoCentroid, geoMercator, geoPath, geoBounds } from "d3-geo";
 
 const require = createRequire(import.meta.url);
@@ -60,9 +60,16 @@ const out = [];
 const shapes = {};
 // some codes have several features (e.g. a country and its small islands): keep the biggest
 const byCode = new Map();
+// GameLake content rule (Shoaib, 9 Nov 2026): that land is drawn as part of Palestine's outline
+const mergeInto = { IL: "PS" };
+const extra = new Map();
 for (const f of feats) {
   const a2 = f.id ? iso.numericToAlpha2(f.id) : null;
   if (!a2) continue;
+  if (mergeInto[a2]) {
+    (extra.get(mergeInto[a2]) ?? extra.set(mergeInto[a2], []).get(mergeInto[a2])).push(f);
+    continue;
+  }
   const ar = Math.min(geoArea(f), 4 * Math.PI - geoArea(f));
   if (!byCode.has(a2) || byCode.get(a2).ar < ar) byCode.set(a2, { f, ar });
 }
@@ -83,8 +90,11 @@ for (const [a2, { f, ar }] of byCode) {
   alias.add(CL[a2].name);
   for (const n of overrides[a2]?.alias || []) alias.add(n);
   // outline in a 100×100 box (Mercator fitted to the country; very wide countries keep their shape)
-  const proj = geoMercator().rotate([-lon, 0]).fitExtent([[4, 4], [96, 96]], f);
-  const d = simplify(geoPath(proj)(f));
+  const shape = extra.has(a2)
+    ? { type: "Feature", properties: {}, geometry: merge(topo, topo.objects.countries.geometries.filter((g) => [a2, ...Object.keys(mergeInto).filter((k) => mergeInto[k] === a2)].includes(iso.numericToAlpha2(g.id)))) }
+    : f;
+  const proj = geoMercator().rotate([-lon, 0]).fitExtent([[4, 4], [96, 96]], shape);
+  const d = simplify(geoPath(proj)(shape));
   shapes[a2.toLowerCase()] = d;
   out.push({
     c: a2.toLowerCase(),

@@ -32,6 +32,7 @@ import { Crossword, G2048, SeaBattle, Snake, WordSearch } from "./GridDiagrams";
 import { SpaceRocks } from "./SpaceRocksDiagram";
 import { Golf } from "./GolfDiagram";
 import { LakeGolf } from "./LakeGolfDiagram";
+import { MapQuiz } from "./MapQuizDiagram";
 import { BrickBreaker } from "./BrickDiagram";
 import { Pinball } from "./PinballDiagram";
 import { WhackAMole } from "./WhackDiagram";
@@ -3730,6 +3731,8 @@ export function Diagram({
       return <Golf d={spec} alt={alt} />;
     case "lakegolf":
       return <LakeGolf d={spec} alt={alt} />;
+    case "mapquiz":
+      return <MapQuiz d={spec} alt={alt} />;
     case "brickbreaker":
       return <BrickBreaker d={spec} alt={alt} />;
     case "whackamole":

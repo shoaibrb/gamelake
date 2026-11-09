@@ -626,7 +626,20 @@ export type DiagramSpec =
   | StarDiagram
   | BackgammonDiagram
   | BriscolaDiagram
-  | FlagsDiagram;
+  | FlagsDiagram
+  | MapQuizDiagram;
+
+/**
+ * A region map from Map Quiz (the game's own map, a lighter copy): some countries lit up and labelled, one with a
+ * lime ring. `crop` zooms to part of the map: [x, y, width, height] as fractions of the map (0–1).
+ */
+export type MapQuizDiagram = {
+  kind: "mapquiz";
+  region: "world" | "europe" | "africa" | "asia" | "middle-east" | "north-america" | "central-america" | "south-america" | "oceania";
+  marks: { code: string; color?: "lime" | "teal" | "orange"; label?: string; ring?: boolean }[];
+  crop?: [number, number, number, number];
+  note?: string;
+};
 
 /**
  * A row of national flags (Flag Quiz guides): ISO codes like "td", "ro"; an optional short label under each

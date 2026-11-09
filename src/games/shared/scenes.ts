@@ -218,6 +218,11 @@ export const ART: Record<string, Prim[]> = {
     { t: "R", x: 50, y: 42, fs: 16 },
     { t: "T", x: 81, y: 52, fs: 16 },
   ],
+  compass: [
+    { d: cir(50, 50, 30) + cir(50, 50, 22), w: 1.3 },
+    { d: "M50 12L56 50L50 88L44 50Z", w: 1.3 },
+    { d: "M12 50L50 44L88 50L50 56Z", w: 1.1, o: 0.7 },
+  ],
   row5: [
     { d: [0, 1, 2, 3, 4].map((i) => rr(3 + i * 19.2, 41, 16, 16, 2.5)).join(""), w: 1.3 },
     { d: rr(41.4, 41, 16, 16, 2.5), f: true, o: 0.45 },
@@ -755,6 +760,13 @@ export const SCENES: Record<string, Scene> = {
     marks: [
       ["row5", 3, 4, 150, -6],
       ["row5", 97, 96, 150, 6],
+    ],
+  },
+  mapquiz: {
+    c: ["#16405a", "#0f2d40", "#0a1f2c"],
+    marks: [
+      ["compass", 4, 6, 130, -8],
+      ["compass", 96, 94, 130, 8],
     ],
   },
   wordquad: {

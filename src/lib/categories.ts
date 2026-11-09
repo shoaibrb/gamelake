@@ -292,7 +292,7 @@ export const GENRES: Genre[] = [
     name: { en: "Match and sort", es: "Emparejar y ordenar", pt: "Combinar e ordenar", tr: "Eşleştir ve sırala", fr: "Associer et trier", de: "Zuordnen und sortieren", it: "Abbina e ordina", pl: "Dopasuj i sortuj" } },
   { id: "pieces", category: "puzzle", games: ["2048", "blockpuzzle", "jigsaw"],
     name: { en: "Pieces and numbers", es: "Piezas y números", pt: "Peças e números", tr: "Parçalar ve sayılar", fr: "Pièces et nombres", de: "Teile und Zahlen", it: "Pezzi e numeri", pl: "Układanki i liczby" } },
-  { id: "geography", category: "puzzle", games: ["flags"],
+  { id: "geography", category: "puzzle", games: ["flags", "mapquiz"],
     name: { en: "Flags and geography", es: "Banderas y geografía", pt: "Bandeiras e geografia", tr: "Bayraklar ve coğrafya", fr: "Drapeaux et géographie", de: "Flaggen und Geografie", it: "Bandiere e geografia", pl: "Flagi i geografia" } },
   { id: "grids", category: "word", games: ["crossword", "wordsearch"],
     name: { en: "Crosswords and word search", es: "Crucigramas y sopas de letras", pt: "Palavras cruzadas e caça-palavras", tr: "Bulmaca ve kelime avı", fr: "Mots croisés et mots mêlés", de: "Kreuzworträtsel und Suchsel", it: "Cruciverba e cerca parole", pl: "Krzyżówki i wykreślanki" } },

@@ -23,6 +23,7 @@ export type GameArt =
   | "wordguess"
   | "wordquad"
   | "flags"
+  | "mapquiz"
   | "reversi"
   | "ludo"
   | "watersort"
@@ -90,7 +91,7 @@ export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "coupl
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
-  "checkers", "jigsaw", "wordguess", "wordquad", "flags", "reversi", "ludo", "watersort", "nonograms", "dominoes",
+  "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",
   "rivercrossing",
   "minigolf",
@@ -593,6 +594,24 @@ export const games: Game[] = [
       de: "Errate das Land zu jeder Flagge und dann das Land des Tages an seinem Umriss, mit Entfernung und Richtung als Hinweis.",
       it: "Indovina il paese di ogni bandiera, poi il paese del giorno dalla sua sagoma, con indizi su distanza e direzione.",
       pl: "Odgadnij kraj każdej flagi, a potem kraj dnia po jego kształcie, z podpowiedziami o odległości i kierunku.",
+    },
+  },
+  {
+    id: "mapquiz",
+    art: "mapquiz",
+    category: "puzzle",
+    daily: true,
+    name: { en: "Map Quiz", es: "Juego de mapas", pt: "Jogo dos Países", tr: "Harita Oyunu", fr: "Quiz des pays", de: "Länder-Quiz", it: "Quiz geografia", pl: "Quiz geograficzny" },
+    slug: { en: "map-quiz", es: "juego-de-mapas", pt: "jogo-dos-paises", tr: "harita-oyunu", fr: "quiz-pays-du-monde", de: "laender-quiz", it: "quiz-geografia", pl: "quiz-geograficzny" },
+    blurb: {
+      en: "Tap the country on the map: Europe, Africa, Asia, the Americas and the whole world, level by level, plus a Daily.",
+      es: "Toca el país en el mapa: Europa, África, Asia, América y el mundo entero, nivel a nivel, y un reto diario.",
+      pt: "Toque no país no mapa: Europa, África, Ásia, Américas e o mundo todo, fase a fase, e um desafio diário.",
+      tr: "Haritada ülkeye dokun: Avrupa, Afrika, Asya, Amerika ve tüm dünya, seviye seviye, bir de günlük harita.",
+      fr: "Touchez le pays sur la carte : Europe, Afrique, Asie, Amériques et le monde entier, niveau par niveau, plus un défi du jour.",
+      de: "Tippe das Land auf der Karte an: Europa, Afrika, Asien, Amerika und die ganze Welt, Level für Level, dazu ein tägliches Rätsel.",
+      it: "Tocca il paese sulla mappa: Europa, Africa, Asia, Americhe e il mondo intero, livello per livello, più una sfida del giorno.",
+      pl: "Wskaż kraj na mapie: Europa, Afryka, Azja, obie Ameryki i cały świat, poziom po poziomie, do tego codzienna mapa.",
     },
   },
   {

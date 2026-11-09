@@ -51,6 +51,7 @@ export const scoreGames = [
   "wordguess",
   "wordquad",
   "flags",
+  "mapquiz",
   "watersort",
   "nonograms",
   "spacerocks",

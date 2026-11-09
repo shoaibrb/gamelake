@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import type { ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
+import type { Region } from "@/games/mapquiz/engine";
 
 /**
  * Picks the game by id. Each game is loaded on demand (next/dynamic from a client component), so a game
@@ -33,6 +34,7 @@ const BubbleShooter = dynamic(() => import("@/games/bubbleshooter/BubbleShooter"
 const WordGuess = dynamic(() => import("@/games/wordguess/WordGuess").then((m) => m.WordGuess));
 const WordQuad = dynamic(() => import("@/games/wordquad/WordQuad").then((m) => m.WordQuad));
 const Flags = dynamic(() => import("@/games/flags/Flags").then((m) => m.Flags));
+const MapQuiz = dynamic(() => import("@/games/mapquiz/MapQuiz").then((m) => m.MapQuiz));
 const Reversi = dynamic(() => import("@/games/reversi/Reversi").then((m) => m.Reversi));
 const Ludo = dynamic(() => import("@/games/ludo/Ludo").then((m) => m.Ludo));
 const WaterSort = dynamic(() => import("@/games/watersort/WaterSort").then((m) => m.WaterSort));
@@ -137,6 +139,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <WordQuad locale={locale} />
       ) : id === "flags" ? (
         <Flags locale={locale} />
+      ) : id === "mapquiz" ? (
+        <MapQuiz locale={locale} region={v?.startsWith("mapquiz-") ? (v.slice(8) as Region) : undefined} />
       ) : id === "spacerocks" ? (
         <SpaceRocks locale={locale} />
       ) : id === "minigolf" ? (
