@@ -905,6 +905,7 @@ export function Lake({
           visible: !(gg.busy && gg.sunk >= 1 && !rl),
           ring: true,
           sunk: gg.sunk,
+          ghost: !!rl && rl.shot.item === "ghost",
         },
       ]);
       sc.render(gg.tick, now, now < gg.glide ? dt * 0.3 : dt);

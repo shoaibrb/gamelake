@@ -214,6 +214,8 @@ export function playItem(p: Party, s: number, item: PItem): boolean {
     const t = rivals.sort((A, B) => totalOf(p, A.i) + A.r.cur - (totalOf(p, B.i) + B.r.cur))[0];
     if (!t) return false;
     t.r.frozen = p.tick + FREEZE_S * HZ;
+    // the ice stops it where it is
+    if (t.r.roll) settle(p, t.i, "stop");
     note(p, s, "use", item, t.i);
     b.items.splice(k, 1);
     return true;
@@ -223,6 +225,7 @@ export function playItem(p: Party, s: number, item: PItem): boolean {
     const gx = Math.cos(ang) * GUST_V;
     const gy = Math.sin(ang) * GUST_V;
     for (const { r } of rivals) {
+      if (r.frozen > p.tick) continue;
       if (!r.roll) wake(r);
       r.roll!.vx += gx;
       r.roll!.vy += gy;
@@ -312,23 +315,72 @@ function settle(p: Party, s: number, r: "cup" | "water" | "stop") {
   if (p.bots[s] && !b.done) b.botAt = p.tick + Math.round((1.4 + rnd(p) * 1.8) * HZ);
 }
 
-/** Balls that touch bounce off each other (equal weight), unless one is a Ghost ball. */
-function knocks(p: Party) {
+/** Balls that touch bounce off each other (equal weight), unless one is a Ghost ball. A frozen ball is stuck in its ice:
+ * the other one bounces off it. `prev` = where each ball was at the start of the tick, so fast balls that would pass
+ * between two ticks still meet. Still balls that end up on top of each other (a reset, a swap) are eased apart. */
+function knocks(p: Party, prev: { x: number; y: number }[]) {
   const n = p.balls.length;
+  const min = BALL_R * 2;
+  const h = holeOf(p);
   for (let i = 0; i < n; i++)
     for (let j = i + 1; j < n; j++) {
       const A = p.balls[i];
       const B = p.balls[j];
-      if (A.done || B.done || (!A.roll && !B.roll)) continue;
-      if (A.roll?.item === "ghost" || B.roll?.item === "ghost") continue;
+      if (A.done || B.done) continue;
       const a = ballPos(A);
       const b = ballPos(B);
       let dx = b.x - a.x;
       let dy = b.y - a.y;
-      const d2 = dx * dx + dy * dy;
-      const min = BALL_R * 2;
-      if (d2 >= min * min) continue;
-      const d = Math.sqrt(d2) || 1e-6;
+      let d = Math.hypot(dx, dy);
+      if (!A.roll && !B.roll) {
+        // two still balls overlapping: ease them apart (no speed), each staying on the green
+        if (d >= min - 1e-4) continue;
+        if (d < 1e-6) {
+          dx = 1;
+          dy = 0;
+          d = 1e-6;
+        }
+        const ux = dx / d;
+        const uy = dy / d;
+        const gap = min - d + 0.002;
+        const okA = A.frozen <= p.tick && nearest(h, A.x - ux * gap, A.y - uy * gap).d < -BALL_R;
+        const okB = B.frozen <= p.tick && nearest(h, B.x + ux * gap, B.y + uy * gap).d < -BALL_R;
+        const sa = okA && okB ? 0.5 : okA ? 1 : 0;
+        const sb = okA && okB ? 0.5 : okB ? 1 : 0;
+        A.x -= ux * gap * sa;
+        A.y -= uy * gap * sa;
+        B.x += ux * gap * sb;
+        B.y += uy * gap * sb;
+        continue;
+      }
+      if (A.roll?.item === "ghost" || B.roll?.item === "ghost") continue;
+      let ax = a.x;
+      let ay = a.y;
+      let bx = b.x;
+      let by = b.y;
+      if (d >= min) {
+        // did they pass through each other during the tick? find the moment they first touched
+        const r0x = prev[j].x - prev[i].x;
+        const r0y = prev[j].y - prev[i].y;
+        const drx = dx - r0x;
+        const dry = dy - r0y;
+        const qa = drx * drx + dry * dry;
+        const qb = 2 * (r0x * drx + r0y * dry);
+        const qc = r0x * r0x + r0y * r0y - min * min;
+        if (qa < 1e-12 || qc < 0) continue;
+        const disc = qb * qb - 4 * qa * qc;
+        if (disc < 0) continue;
+        const t = (-qb - Math.sqrt(disc)) / (2 * qa);
+        if (t < 0 || t > 1) continue;
+        ax = prev[i].x + (a.x - prev[i].x) * t;
+        ay = prev[i].y + (a.y - prev[i].y) * t;
+        bx = prev[j].x + (b.x - prev[j].x) * t;
+        by = prev[j].y + (b.y - prev[j].y) * t;
+        dx = bx - ax;
+        dy = by - ay;
+        d = Math.hypot(dx, dy);
+      }
+      d = d || 1e-6;
       dx /= d;
       dy /= d;
       const avx = A.roll ? A.roll.vx : 0;
@@ -337,22 +389,35 @@ function knocks(p: Party) {
       const bvy = B.roll ? B.roll.vy : 0;
       const rel = (avx - bvx) * dx + (avy - bvy) * dy;
       if (rel <= 0) continue;
-      if (!A.roll) wake(A);
-      if (!B.roll) wake(B);
-      const ra = A.roll!;
-      const rb = B.roll!;
-      // pull them apart, then trade the push along the line between them
-      const push = (min - d) / 2;
-      ra.x -= dx * push;
-      ra.y -= dy * push;
-      rb.x += dx * push;
-      rb.y += dy * push;
-      const jv = ((1 + E_BALL) / 2) * rel;
-      ra.vx -= dx * jv;
-      ra.vy -= dy * jv;
-      rb.vx += dx * jv;
-      rb.vy += dy * jv;
-      ra.still = rb.still = 0;
+      const fa = A.frozen > p.tick;
+      const fb = B.frozen > p.tick;
+      if (fa && fb) continue;
+      if (!fa && !A.roll) wake(A);
+      if (!fb && !B.roll) wake(B);
+      // where they touch, then pulled apart; a frozen ball doesn't move
+      const push = Math.max(0, min - d);
+      const ka = fa ? 0 : fb ? 1 : 0.5;
+      const kb = fb ? 0 : fa ? 1 : 0.5;
+      if (A.roll) {
+        A.roll.x = ax - dx * push * ka;
+        A.roll.y = ay - dy * push * ka;
+      }
+      if (B.roll) {
+        B.roll.x = bx + dx * push * kb;
+        B.roll.y = by + dy * push * kb;
+      }
+      // trade the push along the line between them (all of it bounces back off ice)
+      const jv = (1 + E_BALL) * rel;
+      if (A.roll && !fa) {
+        A.roll.vx -= dx * jv * ka;
+        A.roll.vy -= dy * jv * ka;
+        A.roll.still = 0;
+      }
+      if (B.roll && !fb) {
+        B.roll.vx += dx * jv * kb;
+        B.roll.vy += dy * jv * kb;
+        B.roll.still = 0;
+      }
       if (rel > 0.6) note(p, i, "knock", Math.round(rel * 10) / 10, j);
     }
 }
@@ -408,6 +473,7 @@ export function stepParty(p: Party) {
         botTurn(p, s);
       }
     }
+    const prev = p.balls.map(ballPos);
     for (let s = 0; s < p.n; s++) {
       const b = p.balls[s];
       if (!b.roll) continue;
@@ -422,7 +488,7 @@ export function stepParty(p: Party) {
       }
       if (r) settle(p, s, r);
     }
-    knocks(p);
+    knocks(p, prev);
     const allDone = p.balls.every((b) => b.done);
     if (allDone || t >= p.phaseEnd) {
       p.balls.forEach((b, s) => {
@@ -463,7 +529,7 @@ export type PartySnap = {
   pe: number;
   i: number;
   holes: number[];
-  /** Per seat: x, y, height, flags (1 moving, 2 done, 4 holed, 8 frozen), strokes this hole. */
+  /** Per seat: x, y, height, flags (1 moving, 2 done, 4 holed, 8 frozen, 16 ghost ball), strokes this hole. */
   b: number[][];
   st: number[][];
   /** My bag, armed item, fogged until. */
@@ -482,7 +548,7 @@ export function partySnap(p: Party, seat: number, evFrom = 0): PartySnap {
     holes: p.holes,
     b: p.balls.map((b) => {
       const q = ballPos(b);
-      const f = (b.roll ? 1 : 0) | (b.done ? 2 : 0) | (b.holed ? 4 : 0) | (b.frozen > p.tick ? 8 : 0);
+      const f = (b.roll ? 1 : 0) | (b.done ? 2 : 0) | (b.holed ? 4 : 0) | (b.frozen > p.tick ? 8 : 0) | (b.roll?.item === "ghost" ? 16 : 0);
       return [Math.round(q.x * 1000) / 1000, Math.round(q.y * 1000) / 1000, Math.round(heightAt(h, q.x, q.y) * 1000) / 1000, f, b.cur];
     }),
     st: p.strokes,

@@ -363,3 +363,47 @@
 .results .me {
   color: #c8f53b;
 }
+
+/* Gust: wind streaks blowing the way the balls are pushed */
+.gust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.gustField {
+  position: absolute;
+  left: -50%;
+  top: -50%;
+  width: 200%;
+  height: 200%;
+}
+.gustField i {
+  position: absolute;
+  left: 0;
+  width: 30%;
+  height: 5px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.95));
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+  animation: gustBlow 1.1s ease-in forwards;
+  opacity: 0;
+}
+@keyframes gustBlow {
+  0% {
+    transform: translateX(10%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(380%);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gustField i {
+    animation-duration: 0.01s;
+  }
+}

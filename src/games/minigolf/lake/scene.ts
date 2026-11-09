@@ -25,7 +25,7 @@ const WATER_Y = -0.9;
 const S = 1000;
 const SKY = "#bdeefa";
 
-export type BallView = { x: number; y: number; color: string; visible: boolean; ring?: boolean; sunk?: number; ice?: boolean; h?: number };
+export type BallView = { x: number; y: number; color: string; visible: boolean; ring?: boolean; sunk?: number; ice?: boolean; h?: number; ghost?: boolean };
 export type AimView = { x: number; y: number; a: number; p: number; guide: Float32Array | null; guideLen: number } | null;
 
 type Poly = { X: number; Y: number }[];
@@ -786,6 +786,15 @@ export class LakeScene {
         bm.ice.rotation.y = 0.5;
       }
       bm.ball.visible = true;
+      // a Ghost ball is see-through while it rolls
+      const mat = bm.ball.material as THREE.MeshStandardMaterial;
+      const op = b.ghost ? 0.38 : 1;
+      if (mat.opacity !== op) {
+        mat.transparent = op < 1;
+        mat.opacity = op;
+        mat.needsUpdate = true;
+      }
+      bm.ball.castShadow = !b.ghost;
       bm.ball.position.copy(W3(b.x, b.y, h + BALL_R - (b.sunk ?? 0) * 0.4));
       bm.ring.visible = !!b.ring && !b.sunk;
       (bm.ring.material as THREE.MeshBasicMaterial).color.set(b.color);

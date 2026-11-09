@@ -76,6 +76,9 @@ export function LakeParty({ locale, start, onSwitch }: { locale: Locale; start: 
   const [onlineEnd, setOnlineEnd] = useState<EndCard | null>(null);
   const [hud, setHud] = useState<Hud | null>(null);
   const [banner, setBanner] = useState<{ big: string; small?: string; key: number } | null>(null);
+  /** A Gust blowing across the screen: its direction on screen (degrees). */
+  const [gust, setGust] = useState<{ deg: number; key: number } | null>(null);
+  const gustTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [ready, setReady] = useState(false);
   const [no3d, setNo3d] = useState(false);
   const [full, setFull] = useState(false);
@@ -348,8 +351,10 @@ export function LakeParty({ locale, start, onSwitch }: { locale: Locale; start: 
       gg.glide = snap ? 0 : performance.now() + 1800;
       gg.intro = performance.now() + 2600;
       showBanner(`${t.hole} ${idx + 1} · ${lt.holes[idx]}`, `${t.par} ${h.par} · ${lt.holeOf(Math.min(i, holes.length - 1) + 1, holes.length)}`);
+      // Hops' last line was about the hole before
+      if (!snap) say("idle", `${lt.holes[idx]}: ${t.par} ${h.par}`);
     },
-    [showBanner, t, lt],
+    [showBanner, say, t, lt],
   );
   const sponsorImgRef = useRef<HTMLImageElement | null>(null);
   sponsorImgRef.current = sponsorImg;
@@ -393,6 +398,22 @@ export function LakeParty({ locale, start, onSwitch }: { locale: Locale; start: 
             showBanner(`${ICON[it]} ${e.to !== undefined && it !== "gust" ? pt.usedOn(who, itemName(it), nameOf(e.to)) : pt.used(who, itemName(it))}`);
           }
           if (e.to === gg.seat && it === "freeze") haptic([30, 30, 30]);
+          if (it === "gust" && typeof e.to === "number") {
+            // show the wind going the way it pushes, as the camera sees it
+            const sc = scn.current;
+            const cv = canvas.current;
+            const hh = gg.hole;
+            if (sc && cv && hh) {
+              const r = (e.to * Math.PI) / 180;
+              const w = cv.clientWidth;
+              const ht = cv.clientHeight;
+              const p0 = sc.project(hh.cup.x, hh.cup.y, 0, w, ht);
+              const p1 = sc.project(hh.cup.x + Math.cos(r) * 3, hh.cup.y + Math.sin(r) * 3, 0, w, ht);
+              setGust({ deg: (Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180) / Math.PI, key: Date.now() });
+              if (gustTimer.current) clearTimeout(gustTimer.current);
+              gustTimer.current = setTimeout(() => setGust(null), 1600);
+            }
+          }
         } else if (e.e === "picked" && mine) {
           golfSfx.picked();
           say("idle", lt.picked(PARTY_STROKES));
@@ -536,6 +557,7 @@ export function LakeParty({ locale, start, onSwitch }: { locale: Locale; start: 
           ring: true,
           visible: (q[3] & 4) === 0,
           ice: (q[3] & 8) !== 0,
+          ghost: (q[3] & 16) !== 0,
         })),
       );
       setMusicIntensity(sn.ph === "play" ? 0.4 : 0.15);
@@ -767,6 +789,7 @@ export function LakeParty({ locale, start, onSwitch }: { locale: Locale; start: 
       seat: () => g.current.seat,
       putt: (a: number, p: number) => putt(a, p),
       use: (it: PItem) => applyItem(it),
+      give: (it: PItem) => g.current.sim?.balls[0].items.push(it),
       best: () => {
         const gg = g.current;
         const b = myBall();
@@ -929,6 +952,15 @@ export function LakeParty({ locale, start, onSwitch }: { locale: Locale; start: 
             </div>
           )}
           {hud?.fog && <div className={s.fog} aria-hidden="true" />}
+          {gust && (
+            <div key={gust.key} className={s.gust} aria-hidden="true">
+              <div className={s.gustField} style={{ transform: `rotate(${gust.deg}deg)` }}>
+                {Array.from({ length: 13 }, (_, i) => (
+                  <i key={i} style={{ top: `${4 + i * 7.5}%`, animationDelay: `${(i * 137) % 400}ms` }} />
+                ))}
+              </div>
+            </div>
+          )}
           {status && <div className={s.hint}>{status}</div>}
           {hud && hud.ph === "between" && (
             <div className={s.results} role="status">
