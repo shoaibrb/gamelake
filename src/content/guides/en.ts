@@ -1714,6 +1714,45 @@ const en: GuideSet = {
         ]
       ]
     },
+    mapquiz: {
+      "intro": "Play Map Quiz free online: a country's name appears and you tap it on the map. Learn Europe, Africa, Asia, the Middle East, North, Central and South America, Oceania or the whole world level by level, with bigger countries first and smaller ones as you climb. Hard asks you to name the country that lights up, and the Daily gives everyone the same 10 countries on the world map.",
+      "howTo": [
+        "Pick a map at the top: the World or a region such as Europe or Africa.",
+        "A country's name appears above the map. Tap that country. You get 3 taps per country, and after a wrong tap you see which country you hit.",
+        "Each level has 10 countries: find 8 to clear it and unlock the next one. Early levels use the biggest countries, later levels the small ones.",
+        "Zoom with two fingers, the mouse wheel or the + and − buttons, and drag to move around. Very small countries are marked with a circle you can tap.",
+        "Hard: a country lights up and you type its name, with suggestions as you type. Teach me draws a ring around the area where the country is (on Hard it gives the first letter)."
+      ],
+      "tips": [
+        "Learn a region by its big countries first, then place the small ones between them: Slovenia sits between Italy, Austria and Croatia; Rwanda and Burundi sit between Uganda, Tanzania and the DR Congo.",
+        "Use coastlines and seas as landmarks: which countries touch the Baltic, the Red Sea or the Caribbean is easier to remember than borders on land.",
+        "When you miss, read the name of the country you tapped: it tells you which way to look next.",
+        "Zoom in before you tap a small country, so you hit it on the first try.",
+        "Play the Daily every day: 10 countries from all over the world, the same for everyone."
+      ],
+      "faq": [
+        [
+          "How do you play Map Quiz?",
+          "A country's name appears and you tap it on the map. You have 3 taps per country; find 8 of the 10 countries in a level to clear it."
+        ],
+        [
+          "Which maps are there?",
+          "The World, Europe, Africa, Asia, the Middle East, North America, Central America and the Caribbean, South America and Oceania."
+        ],
+        [
+          "How do I tap a very small country?",
+          "Zoom in with two fingers, the mouse wheel or the + button. Tiny countries such as Malta, Monaco or the island nations of the Pacific also have a circle you can tap."
+        ],
+        [
+          "What is Hard mode?",
+          "A country lights up on the map and you type its name in your language. Suggestions appear as you type."
+        ],
+        [
+          "Is there a Daily?",
+          "Yes: 10 countries on the world map, the same for everyone each day. Share your score and come back tomorrow for 10 new ones."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Play Briscola free online against Hops: the Italian trick-taking card game for two players, or four in partners (2 vs 2). Play one card per turn on the 40-card Italian deck, win tricks with the highest card of the led suit or with a trump, and collect the Aces and Threes. Reach 61 of the 120 points to win. Pick Easy, Medium or Hard, press Teach me for a hint, or open an online table with a friend.",
       "howTo": [

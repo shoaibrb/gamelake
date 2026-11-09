@@ -1713,6 +1713,45 @@ const es: GuideSet = {
         ]
       ]
     },
+    mapquiz: {
+      "intro": "Juega gratis a este juego de mapas online: aparece el nombre de un país y tienes que tocarlo en el mapa. Aprende Europa, África, Asia, Oriente Medio, América del Norte, Centroamérica y el Caribe, América del Sur, Oceanía o el mundo entero nivel a nivel, primero con los países grandes y después con los pequeños. En Difícil te toca adivinar el país que se ilumina, y el reto Diario da a todo el mundo los mismos 10 países en el mapa del mundo.",
+      "howTo": [
+        "Elige un mapa arriba: el Mundo o una región como Europa o África.",
+        "Encima del mapa aparece el nombre de un país. Tócalo. Tienes 3 toques por país y, si fallas, verás qué país has tocado.",
+        "Cada nivel tiene 10 países: encuentra 8 para superarlo y desbloquear el siguiente. Los primeros niveles usan los países más grandes; los últimos, los pequeños.",
+        "Haz zoom con dos dedos, la rueda del ratón o los botones + y −, y arrastra para moverte. Los países muy pequeños llevan un círculo que puedes tocar.",
+        "Difícil: se ilumina un país y escribes su nombre, con sugerencias mientras escribes. Enséñame dibuja un círculo alrededor de la zona donde está el país (en Difícil te da la primera letra)."
+      ],
+      "tips": [
+        "Aprende cada región empezando por los países grandes y luego coloca los pequeños entre ellos: Eslovenia está entre Italia, Austria y Croacia; Ruanda y Burundi, entre Uganda, Tanzania y la República Democrática del Congo.",
+        "Usa las costas y los mares como referencia: es más fácil recordar qué países dan al Báltico, al mar Rojo o al Caribe que las fronteras de tierra.",
+        "Cuando falles, lee el nombre del país que has tocado: te indica hacia dónde mirar.",
+        "Haz zoom antes de tocar un país pequeño para acertar al primer intento.",
+        "Juega al Diario cada día: 10 países de todo el mundo, los mismos para todos."
+      ],
+      "faq": [
+        [
+          "¿Cómo se juega a este juego de mapas?",
+          "Aparece el nombre de un país y lo tocas en el mapa. Tienes 3 toques por país; encuentra 8 de los 10 países de un nivel para superarlo."
+        ],
+        [
+          "¿Qué mapas hay?",
+          "El Mundo, Europa, África, Asia, Oriente Medio, América del Norte, Centroamérica y el Caribe, América del Sur y Oceanía."
+        ],
+        [
+          "¿Cómo toco un país muy pequeño?",
+          "Haz zoom con dos dedos, la rueda del ratón o el botón +. Los países diminutos, como Malta, Mónaco o las islas del Pacífico, también tienen un círculo que puedes tocar."
+        ],
+        [
+          "¿Qué es el modo Difícil?",
+          "Es el modo de adivinar el país: uno se ilumina en el mapa y escribes su nombre en tu idioma. Aparecen sugerencias mientras escribes."
+        ],
+        [
+          "¿Hay un reto diario?",
+          "Sí: 10 países en el mapa del mundo, los mismos para todos cada día. Comparte tu puntuación y vuelve mañana a por 10 nuevos."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Juega gratis a la Briscola online contra Hops: la Briscola italiana, muy parecida a la brisca española, un juego de bazas para dos jugadores o para cuatro por parejas (2 contra 2). Juegas una carta por turno con la baraja italiana de 40 cartas, ganas bazas con la carta más alta del palo de salida o con un triunfo y te quedas con los Ases y los Tres. Con 61 de los 120 puntos ganas. Elige Fácil, Medio o Difícil, pulsa Enséñame para recibir una pista o abre una mesa online con un amigo.",
       "howTo": [

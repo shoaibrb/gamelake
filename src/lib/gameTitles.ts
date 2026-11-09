@@ -1348,6 +1348,40 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Zgadnij flagi państw świata: wybierz z 4 krajów albo wpisz nazwę, 194 flagi. Do tego codzienna zagadka: zgadnij kraj po kształcie w 6 próbach.",
     },
   },
+  mapquiz: {
+    en: {
+      title: "Map Quiz: Countries of the World Map Game",
+      description: "Tap the country on the map: Europe, Africa, Asia, the Americas, Oceania and the whole world, level by level. Hard mode, zoom and a free Daily.",
+    },
+    es: {
+      title: "Juego de mapas: adivina el país en el mapa",
+      description: "Juego de países del mundo: toca el país en el mapa de Europa, África, Asia, América, Oceanía o el mundo, nivel a nivel. Modo Difícil, zoom y reto diario.",
+    },
+    pt: {
+      title: "Quiz de países: jogo dos países no mapa-múndi",
+      description: "Jogo dos países grátis: toque no país certo no mapa. Europa, África, Ásia, Américas, Oceania e o mundo todo, fase por fase, com modo Difícil e Diário.",
+    },
+    tr: {
+      title: "Harita Oyunu: Dünya Haritası Ülke Bulma Oyunu",
+      description: "Haritada ülkeyi bul ve dokun: Avrupa, Afrika, Asya, Amerika, Okyanusya ve tüm dünya, seviye seviye. Zor mod, yakınlaştırma ve ücretsiz Günlük.",
+    },
+    fr: {
+      title: "Quiz pays du monde : géographie sur la carte",
+      description: "Quiz géographie gratuit : touchez le pays sur la carte, en Europe, Afrique, Asie, Amériques, Océanie ou le monde entier. Mode Difficile et défi du jour.",
+    },
+    de: {
+      title: "Länder-Quiz: Länder der Welt auf der Karte raten",
+      description: "Länder-Quiz kostenlos: Tippe die Länder der Welt auf der Karte an, von Europa bis Ozeanien, Level für Level. Mit Modus Schwer, Zoom und Tagesrätsel.",
+    },
+    it: {
+      title: "Quiz geografia: gli stati del mondo sulla cartina",
+      description: "Quiz di geografia sugli stati del mondo: tocca lo stato sulla cartina di Europa, Africa, Asia, Americhe e Oceania. Livelli, Difficile e sfida quotidiana.",
+    },
+    pl: {
+      title: "Quiz geograficzny: państwa świata na mapie",
+      description: "Mapa świata quiz za darmo: wskaż państwo na mapie. Europa, Afryka, Azja, obie Ameryki, Oceania i cały świat, poziom po poziomie. Tryb Trudny i Codziennie.",
+    },
+  },
   wordquad: {
     en: {
       title: "Word Guess Quad: Free 4-Word Guessing Game",

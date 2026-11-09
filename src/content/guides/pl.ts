@@ -1657,6 +1657,45 @@ const pl: GuideSet = {
         ]
       ]
     },
+    mapquiz: {
+      "intro": "Quiz geograficzny za darmo online: pojawia się nazwa państwa, a ty wskazujesz je na mapie. Ucz się Europy, Afryki, Azji, Bliskiego Wschodu, Ameryki Północnej, Środkowej i Południowej, Oceanii albo całej mapy świata poziom po poziomie: najpierw duże państwa, potem coraz mniejsze. W trybie Trudnym wpisujesz nazwę państwa, które się podświetla, a w trybie Codziennie wszyscy dostają te same 10 państw na mapie świata.",
+      "howTo": [
+        "Wybierz mapę na górze: cały świat albo region, np. Europę lub Afrykę.",
+        "Nad mapą pojawia się nazwa państwa. Dotknij go na mapie. Na każde państwo masz 3 próby, a po pomyłce widzisz, w które państwo trafiłeś.",
+        "Każdy poziom to 10 państw: znajdź 8, by go przejść i odblokować następny. Pierwsze poziomy to największe państwa, kolejne coraz mniejsze.",
+        "Przybliżaj dwoma palcami, kółkiem myszy albo przyciskami + i −, a przeciągaj, by przesuwać mapę. Bardzo małe państwa mają kółko, które możesz dotknąć.",
+        "Trudny: podświetla się państwo, a ty wpisujesz jego nazwę, z podpowiedziami w trakcie pisania. Naucz mnie zakreśla okrąg wokół obszaru, w którym leży państwo (w trybie Trudnym podaje pierwszą literę)."
+      ],
+      "tips": [
+        "Region zacznij od dużych państw, a małe umieszczaj między nimi: Słowenia leży między Włochami, Austrią i Chorwacją, a Rwanda i Burundi między Ugandą, Tanzanią i DR Konga.",
+        "Korzystaj z wybrzeży i mórz: łatwiej zapamiętać, które państwa leżą nad Bałtykiem, Morzem Czerwonym czy Karaibskim, niż granice na lądzie.",
+        "Po pomyłce przeczytaj nazwę państwa, którego dotknąłeś: podpowie ci, w którą stronę szukać.",
+        "Zanim dotkniesz małego państwa, przybliż mapę, żeby trafić za pierwszym razem.",
+        "Zaglądaj każdego dnia do trybu Codziennie: 10 państw z całego świata, te same dla wszystkich."
+      ],
+      "faq": [
+        [
+          "Jak grać w quiz geograficzny?",
+          "Pojawia się nazwa państwa, a ty dotykasz go na mapie. Na każde państwo masz 3 próby; znajdź 8 z 10 państw na poziomie, by go przejść."
+        ],
+        [
+          "Jakie mapy są w grze?",
+          "Cały świat, Europa, Afryka, Azja, Bliski Wschód, Ameryka Północna, Ameryka Środkowa i Karaiby, Ameryka Południowa oraz Oceania."
+        ],
+        [
+          "Jak trafić w bardzo małe państwo?",
+          "Przybliż mapę dwoma palcami, kółkiem myszy albo przyciskiem +. Maleńkie państwa, takie jak Malta, Monako czy wyspiarskie państwa Pacyfiku, mają też kółko, które możesz dotknąć."
+        ],
+        [
+          "Na czym polega tryb Trudny?",
+          "Na mapie podświetla się państwo, a ty wpisujesz jego nazwę po polsku. W trakcie pisania pojawiają się podpowiedzi."
+        ],
+        [
+          "Czy jest tryb Codziennie?",
+          "Tak: 10 państw na mapie świata, każdego dnia te same dla wszystkich. Podziel się wynikiem i wróć jutro po 10 nowych."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Zagraj w Briscolę za darmo online przeciwko Hopsowi: to włoska gra w lewy dla dwóch osób albo dla czterech w parach (2 na 2). W każdej kolejce zagrywasz jedną kartę z 40-kartowej włoskiej talii, bierzesz lewy najwyższą kartą w kolorze wyjścia albo atutem i zbierasz Asy oraz Trójki. Wygrywasz, gdy zdobędziesz 61 z 120 punktów. Wybierz poziom Łatwy, Średni lub Trudny, kliknij Naucz mnie, jeśli potrzebujesz podpowiedzi, albo otwórz stół online ze znajomym.",
       "howTo": [

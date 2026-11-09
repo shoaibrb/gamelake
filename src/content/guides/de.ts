@@ -1712,6 +1712,45 @@ const de: GuideSet = {
         ]
       ]
     },
+    mapquiz: {
+      "intro": "Spiel das Länder-Quiz kostenlos online: Ein Ländername erscheint und du tippst das Land auf der Karte an. Lerne Europa, Afrika, Asien, den Nahen Osten, Nord-, Mittel- und Südamerika, Ozeanien oder die ganze Welt Level für Level, erst die großen Länder, dann die kleinen. Auf Schwer leuchtet ein Land auf und du musst es raten, und im Tagesrätsel bekommen alle dieselben 10 Länder auf der Weltkarte.",
+      "howTo": [
+        "Wähle oben eine Karte: die Welt oder eine Region wie Europa oder Afrika.",
+        "Über der Karte erscheint ein Ländername. Tippe das Land an. Du hast 3 Versuche pro Land, und nach einem Fehltipp siehst du, welches Land du getroffen hast.",
+        "Jedes Level hat 10 Länder: Finde 8, um es zu schaffen und das nächste freizuschalten. Die ersten Level nehmen die größten Länder, spätere die kleinen.",
+        "Zoome mit zwei Fingern, dem Mausrad oder den Tasten + und −, und zieh die Karte, um sie zu verschieben. Sehr kleine Länder sind mit einem Kreis markiert, den du antippen kannst.",
+        "Schwer: Ein Land leuchtet auf und du tippst seinen Namen ein, mit Vorschlägen beim Tippen. Zeig's mir zeichnet einen Ring um die Gegend, in der das Land liegt (auf Schwer verrät es den ersten Buchstaben)."
+      ],
+      "tips": [
+        "Lerne eine Region zuerst über ihre großen Länder und setz die kleinen dazwischen: Slowenien liegt zwischen Italien, Österreich und Kroatien, Ruanda und Burundi zwischen Uganda, Tansania und der DR Kongo.",
+        "Nutze Küsten und Meere als Orientierung: Welche Länder an der Ostsee, am Roten Meer oder an der Karibik liegen, merkt man sich leichter als Grenzen an Land.",
+        "Wenn du danebentippst, lies den Namen des getroffenen Landes: Er zeigt dir, in welche Richtung du weitersuchen musst.",
+        "Zoome hinein, bevor du ein kleines Land antippst, damit du es beim ersten Versuch triffst.",
+        "Spiel jeden Tag das Tagesrätsel: 10 Länder aus der ganzen Welt, für alle gleich."
+      ],
+      "faq": [
+        [
+          "Wie funktioniert das Länder-Quiz?",
+          "Ein Ländername erscheint und du tippst das Land auf der Karte an. Du hast 3 Versuche pro Land; finde 8 der 10 Länder eines Levels, um es zu schaffen."
+        ],
+        [
+          "Welche Karten gibt es?",
+          "Die Welt, Europa, Afrika, Asien, den Nahen Osten, Nordamerika, Mittelamerika und die Karibik, Südamerika und Ozeanien."
+        ],
+        [
+          "Wie treffe ich ein sehr kleines Land?",
+          "Zoome mit zwei Fingern, dem Mausrad oder der Taste + hinein. Winzige Länder wie Malta, Monaco oder die Inselstaaten im Pazifik haben außerdem einen Kreis, den du antippen kannst."
+        ],
+        [
+          "Was ist der Modus Schwer?",
+          "Ein Land leuchtet auf der Karte auf und du musst es raten: Tipp seinen Namen auf Deutsch ein. Beim Tippen erscheinen Vorschläge."
+        ],
+        [
+          "Gibt es ein Tagesrätsel?",
+          "Ja: 10 Länder auf der Weltkarte, jeden Tag für alle gleich. Teile dein Ergebnis und komm morgen für 10 neue Länder wieder."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Spiele Briscola kostenlos online gegen Hops: das italienische Stichspiel für zwei Spieler oder zu viert mit Partner (2 gegen 2). Pro Zug spielst du eine Karte aus dem italienischen 40-Karten-Blatt, gewinnst Stiche mit der höchsten Karte der ausgespielten Farbe oder mit Trumpf und sammelst die Asse und Dreier. Mit 61 von 120 Punkten hast du gewonnen. Wähle Leicht, Mittel oder Schwer, drück auf „Zeig mir den Zug“ für einen Tipp oder eröffne einen Online-Tisch mit einem Freund.",
       "howTo": [

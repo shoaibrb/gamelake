@@ -159,6 +159,15 @@ for (const [id, reg] of Object.entries(REGIONS)) {
     lite.countries[code] = { d: half(c.d), x: Math.round(c.x / 2), y: Math.round(c.y / 2), ...(c.r ? { r: 1 } : {}) };
   fs.mkdirSync(path.join(outDir, "lite"), { recursive: true });
   fs.writeFileSync(path.join(outDir, "lite", `${id}.json`), JSON.stringify(lite));
+  // the guides' base map as one cached picture (public/maps/<region>.svg); the diagrams draw only the marked countries on top
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${lite.w} ${lite.h}" width="${lite.w}" height="${lite.h}">` +
+    `<rect width="${lite.w}" height="${lite.h}" fill="#0b2530"/>` +
+    `<path d="${lite.land.join("")}" fill="#213c46"/>` +
+    `<path d="${Object.values(lite.countries).map((c) => c.d).join("")}" fill="#1d5470" stroke="#0b2530" stroke-width="0.9" stroke-linejoin="round"/>` +
+    `</svg>`;
+  fs.mkdirSync(path.join(root, "public/maps"), { recursive: true });
+  fs.writeFileSync(path.join(root, "public/maps", `${id}.svg`), svg);
   sizes[id] = `${Object.keys(out.countries).length} countries, ${Math.round(JSON.stringify(out).length / 1024)} KB`;
 }
 console.log(sizes);

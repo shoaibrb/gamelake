@@ -1656,6 +1656,45 @@ const it: GuideSet = {
         ]
       ]
     },
+    mapquiz: {
+      "intro": "Gioca gratis al quiz di geografia online: appare il nome di uno stato e tu lo tocchi sulla cartina. Impara gli stati del mondo intero o di una regione (Europa, Africa, Asia, Medio Oriente, America del Nord, Centrale e del Sud, Oceania) livello dopo livello, prima i paesi grandi e poi quelli piccoli. In Difficile si illumina uno stato e devi scriverne il nome, mentre la sfida del giorno dà a tutti gli stessi 10 stati sulla cartina del mondo.",
+      "howTo": [
+        "Scegli una cartina in alto: il Mondo o una regione come l’Europa o l’Africa.",
+        "Sopra la cartina appare il nome di uno stato: toccalo. Hai 3 tocchi per ogni stato e, se sbagli, vedi quale stato hai toccato.",
+        "Ogni livello ha 10 stati: trovane 8 per superarlo e sbloccare il successivo. I primi livelli usano gli stati più grandi, quelli dopo i più piccoli.",
+        "Fai zoom con due dita, con la rotellina del mouse o con i pulsanti + e −, e trascina per spostarti. Gli stati più piccoli hanno un cerchio che puoi toccare.",
+        "Difficile: si illumina uno stato e ne scrivi il nome, con i suggerimenti mentre digiti. Insegnami disegna un cerchio intorno alla zona dove si trova lo stato (in Difficile ti dà la prima lettera)."
+      ],
+      "tips": [
+        "Impara una regione partendo dagli stati grandi, poi sistema quelli piccoli in mezzo: la Slovenia sta tra Italia, Austria e Croazia; Ruanda e Burundi stanno tra Uganda, Tanzania e Repubblica Democratica del Congo.",
+        "Usa coste e mari come punti di riferimento: quali stati si affacciano sul Baltico, sul Mar Rosso o sui Caraibi si ricorda più facilmente dei confini di terra.",
+        "Quando sbagli, leggi il nome dello stato che hai toccato: ti dice da che parte cercare.",
+        "Fai zoom prima di toccare uno stato piccolo, così lo prendi al primo colpo.",
+        "Gioca la sfida del giorno ogni giorno: 10 stati da tutto il mondo, uguali per tutti."
+      ],
+      "faq": [
+        [
+          "Come si gioca al quiz di geografia?",
+          "Appare il nome di uno stato e tu lo tocchi sulla cartina. Hai 3 tocchi per stato; trova 8 dei 10 stati di un livello per superarlo."
+        ],
+        [
+          "Quali cartine ci sono?",
+          "Il Mondo, l’Europa, l’Africa, l’Asia, il Medio Oriente, l’America del Nord, l’America Centrale e i Caraibi, l’America del Sud e l’Oceania."
+        ],
+        [
+          "Come tocco uno stato piccolissimo?",
+          "Fai zoom con due dita, con la rotellina del mouse o con il pulsante +. Gli stati minuscoli come Malta, Monaco o le isole del Pacifico hanno anche un cerchio che puoi toccare."
+        ],
+        [
+          "Cos’è la modalità Difficile?",
+          "Sulla cartina si illumina uno stato e tu ne scrivi il nome in italiano. Mentre digiti compaiono i suggerimenti."
+        ],
+        [
+          "C’è una sfida del giorno?",
+          "Sì: 10 stati sulla cartina del mondo, gli stessi per tutti ogni giorno. Condividi il punteggio e torna domani per altri 10."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Gioca a Briscola gratis online contro Hops: il classico gioco di carte italiano per due giocatori, oppure in quattro a coppie (2 contro 2). Se cerchi le regole della briscola o come si gioca a briscola, qui trovi tutto: si gioca con il mazzo da 40 carte italiane, una carta per turno, si vincono le mani con la carta più alta del seme di mano o con una briscola e si cercano i carichi, Asso e Tre. Vince chi arriva a 61 punti su 120. Scegli Facile, Medio o Difficile, premi Insegnami per un suggerimento o apri un tavolo online con un amico.",
       "howTo": [

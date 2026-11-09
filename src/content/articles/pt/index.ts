@@ -17,6 +17,9 @@ import t_machiavelli_strategy from "./machiavelli-strategy";
 import t_briscola_rules from "./briscola-rules";
 import t_how_to_play_briscola from "./how-to-play-briscola";
 import t_briscola_strategy from "./briscola-strategy";
+import t_countries_of_africa from "./countries-of-africa";
+import t_central_american_countries from "./central-american-countries";
+import t_south_american_countries from "./south-american-countries";
 import t_flags_that_look_alike from "./flags-that-look-alike";
 import t_how_to_learn_flags_of_the_world from "./how-to-learn-flags-of-the-world";
 import t_guess_the_country_by_shape from "./guess-the-country-by-shape";
@@ -383,6 +386,9 @@ export const translations: TranslatedArticle[] = [
   t_flags_that_look_alike,
   t_how_to_learn_flags_of_the_world,
   t_guess_the_country_by_shape,
+  t_countries_of_africa,
+  t_central_american_countries,
+  t_south_american_countries,
   t_briscola_rules,
   t_how_to_play_briscola,
   t_briscola_strategy,

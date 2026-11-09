@@ -1712,6 +1712,45 @@ const pt: GuideSet = {
         ]
       ]
     },
+    mapquiz: {
+      "intro": "Jogue o Jogo dos Países grátis: um quiz de países em que aparece o nome de um país e você toca nele no mapa. Aprenda a Europa, a África, a Ásia, o Oriente Médio, as Américas do Norte, Central e do Sul, a Oceania ou o mundo inteiro fase por fase, começando pelos países grandes e chegando aos pequenos conforme avança. No Difícil, um país se acende e você escreve o nome dele, e o Diário traz os mesmos 10 países do mapa-múndi para todo mundo.",
+      "howTo": [
+        "Escolha um mapa no topo: o Mundo ou uma região, como a Europa ou a África.",
+        "O nome de um país aparece acima do mapa. Toque nesse país. Você tem 3 toques por país e, depois de um toque errado, vê em qual país acertou.",
+        "Cada fase tem 10 países: ache 8 para passar e liberar a próxima. As primeiras fases usam os maiores países; as seguintes, os pequenos.",
+        "Dê zoom com dois dedos, com a roda do mouse ou com os botões + e −, e arraste para se mover. Países muito pequenos têm um círculo em que você pode tocar.",
+        "Difícil: um país se acende e você escreve o nome dele, com sugestões enquanto digita. O Me ensina desenha um anel em volta da área onde fica o país (no Difícil, ele dá a primeira letra)."
+      ],
+      "tips": [
+        "Aprenda uma região pelos países grandes primeiro e depois encaixe os pequenos entre eles: a Eslovênia fica entre a Itália, a Áustria e a Croácia; Ruanda e Burundi ficam entre Uganda, a Tanzânia e a RD Congo.",
+        "Use litorais e mares como referência: é mais fácil lembrar quais países tocam o Báltico, o Mar Vermelho ou o Caribe do que decorar fronteiras em terra.",
+        "Quando errar, leia o nome do país em que você tocou: ele mostra para que lado procurar.",
+        "Dê zoom antes de tocar em um país pequeno, para acertar logo na primeira.",
+        "Jogue o Diário todo dia: 10 países do mundo todo, os mesmos para todo mundo."
+      ],
+      "faq": [
+        [
+          "Como se joga o Jogo dos Países?",
+          "Aparece o nome de um país e você toca nele no mapa. São 3 toques por país; ache 8 dos 10 países de uma fase para passar."
+        ],
+        [
+          "Quais mapas existem?",
+          "Mundo, Europa, África, Ásia, Oriente Médio, América do Norte, América Central e Caribe, América do Sul e Oceania."
+        ],
+        [
+          "Como toco em um país muito pequeno?",
+          "Dê zoom com dois dedos, com a roda do mouse ou com o botão +. Países minúsculos, como Malta, Mônaco ou as nações insulares do Pacífico, também têm um círculo em que você pode tocar."
+        ],
+        [
+          "O que é o modo Difícil?",
+          "Um país se acende no mapa e você escreve o nome dele em português. Aparecem sugestões enquanto você digita."
+        ],
+        [
+          "Tem desafio diário?",
+          "Sim: o Diário traz 10 países no mapa-múndi, os mesmos para todo mundo a cada dia. Compartilhe sua pontuação e volte amanhã para mais 10."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Jogue Briscola grátis online contra o Hops: o jogo de vazas italiano para dois jogadores, ou quatro em duplas (2 contra 2). Você joga uma carta por rodada com o baralho italiano de 40 cartas, ganha vazas com a carta mais alta do naipe puxado ou com um trunfo e junta os Ases e os Ternos. Chegue a 61 dos 120 pontos para vencer. Escolha Fácil, Médio ou Difícil, aperte Me ensina para ganhar uma dica ou abra uma mesa online com um amigo.",
       "howTo": [

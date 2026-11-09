@@ -1713,6 +1713,45 @@ const fr: GuideSet = {
         ]
       ]
     },
+    mapquiz: {
+      "intro": "Jouez gratuitement au quiz des pays du monde : le nom d'un pays s'affiche et vous le touchez sur la carte. Apprenez l'Europe, l'Afrique, l'Asie, le Moyen-Orient, l'Amérique du Nord, centrale et du Sud, l'Océanie ou le monde entier niveau par niveau, d'abord les grands pays, puis les plus petits à mesure que vous progressez. En Difficile, vous nommez le pays qui s'allume, et le mode Du jour donne à tout le monde les mêmes 10 pays sur la carte du monde.",
+      "howTo": [
+        "Choisissez une carte en haut : le Monde ou une région comme l'Europe ou l'Afrique.",
+        "Le nom d'un pays s'affiche au-dessus de la carte. Touchez ce pays. Vous avez 3 essais par pays, et après une erreur vous voyez quel pays vous avez touché.",
+        "Chaque niveau compte 10 pays : trouvez-en 8 pour le réussir et débloquer le suivant. Les premiers niveaux proposent les plus grands pays, les derniers les petits.",
+        "Zoomez avec deux doigts, la molette de la souris ou les boutons + et −, et faites glisser pour vous déplacer. Les très petits pays sont marqués d'un cercle à toucher.",
+        "Difficile : un pays s'allume et vous tapez son nom, avec des suggestions pendant la saisie. Apprends-moi trace un cercle autour de la zone où se trouve le pays (en Difficile, il donne la première lettre)."
+      ],
+      "tips": [
+        "Apprenez une région par ses grands pays d'abord, puis placez les petits entre eux : la Slovénie est entre l'Italie, l'Autriche et la Croatie ; le Rwanda et le Burundi entre l'Ouganda, la Tanzanie et la RD Congo.",
+        "Servez-vous des côtes et des mers comme repères : on retient plus facilement les pays qui bordent la Baltique, la mer Rouge ou la mer des Caraïbes que les frontières terrestres.",
+        "Après une erreur, lisez le nom du pays touché : il vous indique dans quelle direction chercher.",
+        "Zoomez avant de toucher un petit pays, pour le trouver du premier coup.",
+        "Jouez au mode Du jour chaque jour : 10 pays du monde entier, les mêmes pour tout le monde."
+      ],
+      "faq": [
+        [
+          "Comment jouer au quiz des pays du monde ?",
+          "Le nom d'un pays s'affiche et vous le touchez sur la carte. Vous avez 3 essais par pays ; trouvez 8 des 10 pays d'un niveau pour le réussir."
+        ],
+        [
+          "Quelles cartes sont proposées ?",
+          "Le Monde, l'Europe, l'Afrique, l'Asie, le Moyen-Orient, l'Amérique du Nord, l'Amérique centrale et les Caraïbes, l'Amérique du Sud et l'Océanie."
+        ],
+        [
+          "Comment toucher un tout petit pays ?",
+          "Zoomez avec deux doigts, la molette de la souris ou le bouton +. Les micro-États comme Malte, Monaco ou les îles du Pacifique ont aussi un cercle à toucher."
+        ],
+        [
+          "Qu'est-ce que le mode Difficile ?",
+          "Un pays s'allume sur la carte et vous tapez son nom en français. Des suggestions apparaissent pendant la saisie."
+        ],
+        [
+          "Y a-t-il un défi du jour ?",
+          "Oui : 10 pays sur la carte du monde, les mêmes pour tout le monde chaque jour. Partagez votre score et revenez demain pour 10 nouveaux pays."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Joue gratuitement à la Briscola en ligne contre Hops : le jeu de plis italien pour deux joueurs, ou quatre en équipes (2 contre 2). Joue une carte par tour avec le jeu italien de 40 cartes, remporte des plis avec la plus forte carte de la couleur demandée ou avec un atout, et ramasse les As et les Trois. Atteins 61 points sur 120 pour gagner. Choisis Facile, Moyen ou Difficile, appuie sur Montre-moi pour un conseil, ou ouvre une table en ligne avec un ami.",
       "howTo": [

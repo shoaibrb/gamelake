@@ -117,6 +117,9 @@ import machiavelliStrategy from "./en/machiavelli-strategy";
 import briscolaHowToPlay from "./en/how-to-play-briscola";
 import briscolaRules from "./en/briscola-rules";
 import briscolaStrategy from "./en/briscola-strategy";
+import mqAfrica from "./en/countries-of-africa";
+import mqCentral from "./en/central-american-countries";
+import mqSouth from "./en/south-american-countries";
 import flagsLookAlike from "./en/flags-that-look-alike";
 import flagsLearn from "./en/how-to-learn-flags-of-the-world";
 import flagsByShape from "./en/guess-the-country-by-shape";
@@ -342,6 +345,9 @@ export const articles: Article[] = [
   flagsLookAlike,
   flagsLearn,
   flagsByShape,
+  mqAfrica,
+  mqCentral,
+  mqSouth,
   briscolaHowToPlay,
   briscolaRules,
   briscolaStrategy,

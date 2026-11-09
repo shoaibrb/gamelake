@@ -45,12 +45,11 @@ export function MapQuiz({ d, alt }: { d: MapQuizDiagram; alt: string }) {
   return (
     <Svg alt={alt} viewBox={`${vx} ${vy} ${vw} ${vh + noteH}`} maxWidth={560}>
       <rect x={vx} y={vy} width={vw} height={vh + noteH} rx={16 * k} fill="#0b2530" />
-      {m.land.map((p, i) => (
-        <path key={i} d={p} fill="#213c46" />
-      ))}
-      {Object.entries(m.countries).map(([code, c]) => {
-        const mk = marks.get(code);
-        return <path key={code} d={c.d} fill={mk ? FILL[mk.color ?? "lime"] : "#1d5470"} stroke="#0b2530" strokeWidth={0.9 * k} strokeLinejoin="round" />;
+      {/* the base map is a cached picture (public/maps, built with the game's maps); only marked countries are drawn here */}
+      <image href={`/maps/${d.region}.svg`} x={0} y={0} width={m.w} height={m.h} preserveAspectRatio="none" />
+      {d.marks.map((mk) => {
+        const c = m.countries[mk.code];
+        return c?.d ? <path key={`f${mk.code}`} d={c.d} fill={FILL[mk.color ?? "lime"]} stroke="#0b2530" strokeWidth={0.9 * k} strokeLinejoin="round" /> : null;
       })}
       {d.marks.map((mk) => {
         const c = m.countries[mk.code];

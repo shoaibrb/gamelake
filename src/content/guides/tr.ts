@@ -1712,6 +1712,45 @@ const tr: GuideSet = {
         ]
       ]
     },
+    mapquiz: {
+      "intro": "Harita Oyunu'nu ücretsiz oyna: bir ülke adı çıkar, sen de haritada o ülkeye dokunursun. Bu dünya haritası oyunu ile Avrupa'yı, Afrika'yı, Asya'yı, Orta Doğu'yu, Kuzey, Orta ve Güney Amerika'yı, Okyanusya'yı ya da bütün dünyayı seviye seviye öğren: önce büyük ülkeler gelir, ilerledikçe küçükler. Zor modda yanan ülkenin adını yazarsın, Günlük ise herkese dünya haritasında aynı 10 ülkeyi sorar.",
+      "howTo": [
+        "Üstten bir harita seç: Dünya ya da Avrupa, Afrika gibi bir bölge.",
+        "Haritanın üstünde bir ülke adı çıkar. O ülkeye dokun. Her ülke için 3 dokunma hakkın var ve yanlış dokunduğunda hangi ülkeye bastığını görürsün.",
+        "Her seviyede 10 ülke var: geçmek ve sonrakini açmak için 8'ini bul. İlk seviyelerde en büyük ülkeler, sonrakilerde küçükler sorulur.",
+        "İki parmakla, fare tekerleğiyle ya da + ve − düğmeleriyle yakınlaştır, haritayı kaydırmak için sürükle. Çok küçük ülkeler, dokunabileceğin bir daireyle işaretlidir.",
+        "Zor: bir ülke yanar ve sen adını yazarsın, yazarken öneriler çıkar. Öğret, ülkenin bulunduğu bölgenin etrafına bir halka çizer (Zor modda ilk harfi verir)."
+      ],
+      "tips": [
+        "Bir bölgeyi önce büyük ülkeleriyle öğren, sonra küçükleri aralarına yerleştir: Slovenya İtalya, Avusturya ve Hırvatistan'ın arasındadır; Ruanda ile Burundi ise Uganda, Tanzanya ve Kongo Demokratik Cumhuriyeti'nin arasında.",
+        "Kıyıları ve denizleri işaret olarak kullan: Baltık Denizi'ne, Kızıldeniz'e ya da Karayipler'e hangi ülkelerin kıyısı olduğunu hatırlamak, karadaki sınırları hatırlamaktan kolaydır.",
+        "Iskaladığında dokunduğun ülkenin adını oku: sonra hangi yöne bakman gerektiğini söyler.",
+        "Küçük bir ülkeye dokunmadan önce yakınlaştır, böylece ilk denemede tutturursun.",
+        "Günlük'ü her gün oyna: dünyanın dört bir yanından 10 ülke, herkes için aynı."
+      ],
+      "faq": [
+        [
+          "Harita Oyunu nasıl oynanır?",
+          "Bir ülke adı çıkar ve haritada o ülkeye dokunursun. Her ülke için 3 dokunma hakkın var; bir seviyeyi geçmek için 10 ülkeden 8'ini bulman gerekir."
+        ],
+        [
+          "Hangi haritalar var?",
+          "Dünya, Avrupa, Afrika, Asya, Orta Doğu, Kuzey Amerika, Orta Amerika ve Karayipler, Güney Amerika ve Okyanusya."
+        ],
+        [
+          "Çok küçük bir ülkeye nasıl dokunurum?",
+          "İki parmakla, fare tekerleğiyle ya da + düğmesiyle yakınlaştır. Malta, Monako ya da Pasifik'teki ada ülkeleri gibi minik ülkelerin ayrıca dokunabileceğin bir dairesi var."
+        ],
+        [
+          "Zor mod nedir?",
+          "Haritada bir ülke yanar ve sen adını kendi dilinde yazarsın. Yazarken öneriler çıkar."
+        ],
+        [
+          "Günlük oyun var mı?",
+          "Evet: her gün dünya haritasında herkes için aynı 10 ülke. Skorunu paylaş ve yarın 10 yeni ülke için geri gel."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Briscola'yı Hops'a karşı ücretsiz çevrimiçi oyna: iki kişilik (ya da dört kişilik, 2'ye 2 eşli) İtalyan el kazanma oyunu. 40 kartlık İtalyan destesiyle her elde bir kart oynar, elleri açılan takımın en yüksek kartıyla ya da kozla alırsın; As'ları ve Üçlüleri toplarsın. 120 puanın 61'ine ulaşan kazanır. Kolay, Orta ya da Zor seviyesini seç, ipucu için Bana öğret'e bas ya da bir arkadaşınla çevrimiçi masa aç.",
       "howTo": [

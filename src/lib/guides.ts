@@ -20,6 +20,7 @@ import { translations as pt } from "@/content/articles/pt";
 import { translations as tr } from "@/content/articles/tr";
 import type { Article, TranslatedArticle } from "@/content/articles/types";
 import { games, gamesSegment, type Game } from "./games";
+import { variants } from "./variants";
 import { locales, localePath, type Locale } from "./i18n";
 
 /** Path segment for the guides in each language: /guides/, /es/guias/, /de/ratgeber/ … */
@@ -186,6 +187,7 @@ export function internalPathExists(path: string): boolean {
     if (clean === localePath(l)) return true;
     if (clean === guidesIndexPath(l) && hasGuides(l)) return true;
     if (games.some((g) => clean === localePath(l, `${gamesSegment[l]}/${g.slug[l]}/`))) return true;
+    if (variants.some((v) => clean === localePath(l, `${gamesSegment[l]}/${v.slug[l]}/`))) return true;
     if (byLocale[l].some((a) => clean === localizedArticlePath(a))) return true;
     if (CATEGORIES.some((c) => clean === categoryPath(l, c))) return true;
     if (clean === couplesPath(l)) return true;
