@@ -591,6 +591,9 @@ export function Lake({
       if (rl.boxShown) return;
       rl.boxShown = true;
       const { after } = rl;
+      // the box is gone as soon as the ball rolls through it
+      const gc = g.current.card;
+      if (gc) scn.current?.setBoxes(gc.holes[gc.i], true);
       if (after.got) {
         golfSfx.box();
         showBanner(`${ITEM_ICON[after.got]} ${lt.got(lt.items[after.got].name)}`, lt.items[after.got].info);

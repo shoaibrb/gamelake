@@ -242,7 +242,7 @@ export class LakeScene {
       g.fillRect(0, 0, 64, 32);
     });
     felt.repeat.set(0.45, 0.45);
-    m.felt = new THREE.MeshStandardMaterial({ map: felt, roughness: 0.92 });
+    m.felt = new THREE.MeshStandardMaterial({ map: felt, roughness: 0.92, vertexColors: true });
     const plank = canvasTex(64, 64, (g) => {
       g.fillStyle = "#c98a4f";
       g.fillRect(0, 0, 64, 64);
@@ -392,6 +392,19 @@ export class LakeScene {
         uv[i * 2 + 1] = -pos[i * 3 + 2];
       }
       g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+      // shade by height so hills and dips show: lower is a little darker, higher a little lighter
+      const hs = h.segs.flatMap((sg) => [sg.ha, sg.hb]);
+      const lo = Math.min(...hs);
+      const span = Math.max(...hs) - lo;
+      const col = new Float32Array(pos.length);
+      for (let i = 0; i < pos.length / 3; i++) {
+        const t = span > 0 ? (pos[i * 3 + 1] - lo) / span : 1;
+        const v = 0.74 + 0.3 * t;
+        col[i * 3] = v;
+        col[i * 3 + 1] = v;
+        col[i * 3 + 2] = v;
+      }
+      g.setAttribute("color", new THREE.BufferAttribute(col, 3));
       g.computeVertexNormals();
       const mesh = new THREE.Mesh(g, this.mats[k]);
       mesh.receiveShadow = true;
@@ -477,11 +490,34 @@ export class LakeScene {
       this.scene.add(rim, w);
     }
     for (const p of h.padsC) {
-      const m = new THREE.Mesh(new THREE.CircleGeometry(p.r, 32), this.mats.pad);
-      m.rotation.x = -Math.PI / 2;
-      m.rotation.z = Math.atan2(p.uy, p.ux);
-      m.position.copy(W3(p.x, p.y, heightAt(h, p.x, p.y) + 0.016));
-      this.add(m, false);
+      // a fan of points, each at the height of the green under it, so a pad on a slope lies flat on it
+      const seg = 40;
+      const pos: number[] = [];
+      const uv: number[] = [];
+      const ang = Math.atan2(p.uy, p.ux);
+      const at = (k: number) => {
+        const a = (k / seg) * Math.PI * 2;
+        const x = p.x + Math.cos(a) * p.r;
+        const y = p.y + Math.sin(a) * p.r;
+        // texture: arrows point along the pad's direction
+        const u = 0.5 + 0.5 * Math.cos(a - ang);
+        const v = 0.5 + 0.5 * Math.sin(a - ang);
+        return { x, y, u, v };
+      };
+      const ch = heightAt(h, p.x, p.y) + 0.016;
+      for (let k = 0; k < seg; k++) {
+        const a = at(k);
+        const b = at(k + 1);
+        pos.push(p.x, ch, -p.y, a.x, heightAt(h, a.x, a.y) + 0.016, -a.y, b.x, heightAt(h, b.x, b.y) + 0.016, -b.y);
+        uv.push(0.5, 0.5, a.u, a.v, b.u, b.v);
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+      g.computeVertexNormals();
+      const m = new THREE.Mesh(g, this.mats.pad);
+      m.receiveShadow = true;
+      this.scene.add(m);
     }
     // windmills: a mill house over the lane. Its walls either side of the tunnel are the physics' two blocks;
     // a beam over the tunnel, a gabled roof, and four sails on the tee side that sweep down across the tunnel

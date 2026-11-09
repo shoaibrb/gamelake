@@ -154,7 +154,7 @@ const LOCAL: Local[] = [
     cup: { x: 14, y: 28.5 },
     pieces: [{ pts: [[0, -1, 0], [0, 10, 0], [0, 14, 0.8], [0, 18, 0.8], [8, 22, 0.8], [14, 22, 0.8], [14, 25, 0], [14, 30, 0]] }],
     sand: [{ x: 7.4, y: 23.6, r: 0.9 }],
-    posts: [{ x: 12.6, y: 27.4 }],
+    posts: [{ x: 13.4, y: 27 }],
   },
   // 18 Grand Finale: a windmill, a bend, then a pad up to the last green
   {
