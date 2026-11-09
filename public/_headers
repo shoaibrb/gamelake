@@ -2,9 +2,11 @@
 # Cloudflare applies every rule that matches a path, in order, and merges them.
 #
 # Every page: only GameLake itself may put it in a frame (clickjacking protection).
+# TEMPORARY (Nov 2026): LaunchBuff's tournament viewer may frame the site too. X-Frame-Options can't name another
+# site, so it's left out while this lasts (browsers use frame-ancestors when it's there). After the LaunchBuff
+# tournament ends, put back "X-Frame-Options: SAMEORIGIN" and "frame-ancestors 'self'" only.
 /*
-  X-Frame-Options: SAMEORIGIN
-  Content-Security-Policy: frame-ancestors 'self'
+  Content-Security-Policy: frame-ancestors 'self' https://launchbuff.com https://www.launchbuff.com
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
