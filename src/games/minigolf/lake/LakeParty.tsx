@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../../cards/useTableSize";
 import { GameShell, Stat, type EndCard } from "../../shared/GameShell";
@@ -22,7 +22,6 @@ import { ANG, HZ, POW, angOf, heightAt, type Hole } from "./engine";
 import { lookPoint } from "./Lake";
 import {
   ARMED,
-  COURSE,
   PARTY_STROKES,
   advance,
   newParty,
@@ -34,6 +33,7 @@ import {
   type PItem,
 } from "./party";
 import { LakeScene } from "./scene";
+import { COURSES, courseNames, isCourse, type CourseId } from "./courses";
 import { lakeStrings } from "./strings";
 import s from "./lake.module.css";
 
@@ -61,10 +61,20 @@ type Hud = {
   moving: boolean;
 };
 
-export function LakeParty({ locale, start, onSwitch }: { locale: Locale; start: PartyKind; onSwitch: (mode: string) => void }) {
+/** The course on screen: the one picked for a party vs Hops, or the online table's. */
+let PCID: CourseId = "lily";
+const crs = () => COURSES[PCID].holes;
+
+export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale: Locale; start: PartyKind; onSwitch: (mode: string) => void; course?: CourseId }) {
   const c = chrome(locale);
   const t = golfStrings[locale];
-  const lt = lakeStrings[locale];
+  const lt0 = lakeStrings[locale];
+  const [shown, setShown] = useState<CourseId>(start === "online" ? "lily" : course);
+  // the course's own name and hole names stand in for Lily Lake's
+  const lt = useMemo(() => {
+    const nm = courseNames(lt0, shown);
+    return { ...lt0, course: nm.course, holes: nm.holes };
+  }, [lt0, shown]);
   const pt = lt.party;
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
@@ -217,7 +227,7 @@ export function LakeParty({ locale, start, onSwitch }: { locale: Locale; start: 
       gg.seat = 0;
       gg.names = ["", ...BOT_NAMES.slice(0, n - 1)];
       gg.hats = Array(n).fill("none");
-      gg.sim = newParty(n, Array.from({ length: holes }, (_, i) => i), (Date.now() >>> 3) & 0x7fffffff, [false, true, true, true]);
+      gg.sim = newParty(n, Array.from({ length: holes }, (_, i) => i), (Date.now() >>> 3) & 0x7fffffff, [false, true, true, true], course);
       gg.t0 = performance.now();
       gg.snap = null;
       gg.lastEv = 0;
@@ -227,7 +237,7 @@ export function LakeParty({ locale, start, onSwitch }: { locale: Locale; start: 
       setEnd(null);
       say("happy", pt.help);
     },
-    [table, say, pt],
+    [table, say, pt, course],
   );
   const startHopsRef = useRef(startHops);
   startHopsRef.current = startHops;
@@ -245,7 +255,8 @@ export function LakeParty({ locale, start, onSwitch }: { locale: Locale; start: 
       if (cancelled || !canvas.current) return;
       try {
         const low = (navigator.hardwareConcurrency ?? 8) <= 3;
-        scn.current = new LakeScene(canvas.current, COURSE, { low });
+        PCID = start === "online" ? "lily" : course;
+        scn.current = new LakeScene(canvas.current, crs(), { low, theme: COURSES[PCID].theme });
         setReady(true);
       } catch {
         setNo3d(true);
@@ -331,7 +342,7 @@ export function LakeParty({ locale, start, onSwitch }: { locale: Locale; start: 
       const gg = g.current;
       const sc = scn.current;
       const idx = holes[Math.min(i, holes.length - 1)];
-      const h = COURSE[idx];
+      const h = crs()[idx];
       gg.hole = h;
       gg.field = distField(h);
       gg.manual = false;
@@ -432,7 +443,7 @@ export function LakeParty({ locale, start, onSwitch }: { locale: Locale; start: 
       const tot = sn.st.map((r) => r.reduce((a, b) => a + b, 0));
       const mine = tot[gg.seat];
       const place = 1 + tot.filter((v) => v < mine).length;
-      const par = sn.holes.reduce((a, i) => a + COURSE[i].par, 0);
+      const par = sn.holes.reduce((a, i) => a + crs()[i].par, 0);
       const p = profile ?? loadProfile();
       const res = recordGame(p, { won: place === 1, score: Math.max(0, 200 - mine * 4), difficulty: "minigolf-party", daily: null, practice: false });
       setProfile({ ...p });
@@ -510,6 +521,18 @@ export function LakeParty({ locale, start, onSwitch }: { locale: Locale; start: 
         return;
       }
       gg.snap = sn;
+      // a table on the other course: build that world, then carry on
+      const want = isCourse(sn.c) ? sn.c : "lily";
+      if (want !== PCID && canvas.current) {
+        PCID = want;
+        sc.dispose();
+        const low = (navigator.hardwareConcurrency ?? 8) <= 3;
+        scn.current = new LakeScene(canvas.current, crs(), { low, theme: COURSES[PCID].theme });
+        scn.current.setSize(gg.w, gg.h, window.devicePixelRatio || 1);
+        setShown(PCID);
+        gg.holeAt = -1;
+        return;
+      }
       if (sn.i !== gg.holeAt && sn.i < sn.holes.length) {
         const first = gg.holeAt < 0;
         gg.holeAt = sn.i;
@@ -537,7 +560,7 @@ export function LakeParty({ locale, start, onSwitch }: { locale: Locale; start: 
         } else if (!myDone && !drag.current) followCam(me[0], me[1]);
       }
       if (gg.ahead && sn.i + 1 < sn.holes.length) {
-        const nx = COURSE[sn.holes[sn.i + 1]];
+        const nx = crs()[sn.holes[sn.i + 1]];
         sc.cam.tx = (nx.minX + nx.maxX) / 2;
         sc.cam.ty = nx.minY + 6;
         sc.cam.th = 0;

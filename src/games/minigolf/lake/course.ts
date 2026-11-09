@@ -6,7 +6,7 @@
  */
 import { compile, type HoleDef, type Hole, type P } from "./engine";
 
-type Local = Omit<HoleDef, "id">;
+export type Local = Omit<HoleDef, "id">;
 
 const LOCAL: Local[] = [
   // 1 First Putt: straight, one idea: line and power
@@ -191,17 +191,19 @@ function shift(d: Local, ox: number, oy: number, id: string): HoleDef {
     tubes: d.tubes?.map((t) => ({ ...t, a: sp(t.a), b: sp(t.b) })),
     pads: d.pads?.map((p) => ({ ...p, ...sp(p) })),
     boxes: d.boxes?.map(sp),
+    blocks: d.blocks?.map((b) => ({ ...b, ...sp(b) })),
+    spinners: d.spinners?.map((b) => ({ ...b, ...sp(b) })),
   };
 }
 
-/** The gap of water between one hole and the next. */
-const GAP = 5.5;
-
-function layout(): Hole[] {
+/**
+ * Lay holes drawn around their own tees out one after another: each next tee a short way past the last cup, weaving
+ * left and right, with `gap` of open space (water, or night air on Neon City) between one hole and the next.
+ */
+export function layoutCourse(holes: Local[], gap: number, prefix = ""): Hole[] {
   const out: Hole[] = [];
-  let x = 0;
   let top = 0;
-  LOCAL.forEach((d, i) => {
+  holes.forEach((d, i) => {
     const local = compile({ ...d, id: "x" });
     // next tee a little to the side of the last cup, weaving left and right; keep the course near the middle
     const prevCup = out.length ? out[out.length - 1].cup : { x: 0, y: 0 };
@@ -209,14 +211,13 @@ function layout(): Hole[] {
     const mid = (local.minX + local.maxX) / 2;
     if (tx + mid > 12) tx = 12 - mid;
     if (tx + mid < -12) tx = -12 - mid;
-    x = tx;
-    const oy = out.length ? top + GAP - local.minY : 0;
-    const h = compile(shift(d, x, oy, String(i + 1)));
+    const oy = out.length ? top + gap - local.minY : 0;
+    const h = compile(shift(d, tx, oy, prefix + String(i + 1)));
     out.push(h);
     top = h.maxY;
   });
   return out;
 }
 
-export const LILY_LAKE: Hole[] = layout();
+export const LILY_LAKE: Hole[] = layoutCourse(LOCAL, 5.5);
 export const COURSE_ID = "lily";

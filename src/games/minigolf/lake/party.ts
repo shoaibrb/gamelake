@@ -6,6 +6,7 @@
  * ticks, and everything in plain JSON so the table can save it.
  */
 import { LILY_LAKE } from "./course";
+import { COURSES, isCourse, type CourseId } from "./courses";
 import { bestShot, distField, type Field } from "./brain";
 import {
   ANG,
@@ -23,6 +24,8 @@ import {
 } from "./engine";
 
 export const COURSE: Hole[] = LILY_LAKE;
+/** The holes of a party's course (Lily Lake unless it says otherwise). */
+export const courseOf = (p: { c?: CourseId }): Hole[] => COURSES[isCourse(p.c) ? p.c : "lily"].holes;
 export const PARTY_MAX = 8;
 /** Strokes before the ball is picked up. */
 export const PARTY_STROKES = 8;
@@ -85,6 +88,8 @@ export type Party = {
   rs: number;
   ev: PEv[];
   evId: number;
+  /** Which course (Lily Lake or Neon City). */
+  c: CourseId;
 };
 
 /* ---------------- helpers ---------------- */
@@ -100,7 +105,7 @@ function note(p: Party, s: number, e: PEvKind, v?: string | number, to?: number)
   p.ev.push({ id: ++p.evId, t: p.tick, s, e, v, to });
   if (p.ev.length > 48) p.ev.splice(0, p.ev.length - 48);
 }
-export const holeOf = (p: Party) => COURSE[p.holes[Math.min(p.i, p.holes.length - 1)]];
+export const holeOf = (p: Party) => courseOf(p)[p.holes[Math.min(p.i, p.holes.length - 1)]];
 export const ballPos = (b: PBall) => (b.roll ? { x: b.roll.x, y: b.roll.y } : { x: b.x, y: b.y });
 export const totalOf = (p: Party, s: number) => p.strokes[s].reduce((a, b) => a + b, 0);
 
@@ -114,19 +119,20 @@ export function teeSpot(h: Hole, k: number, n: number) {
   return nearest(h, x, y).d < -BALL_R - 0.05 ? { x, y } : { x: h.tee.x, y: h.tee.y };
 }
 
-const fields = new Map<number, Field>();
-function fieldOf(idx: number): Field {
-  let f = fields.get(idx);
+const fields = new Map<string, Field>();
+function fieldOf(p: Party, idx: number): Field {
+  const key = `${p.c}:${idx}`;
+  let f = fields.get(key);
   if (!f) {
-    f = distField(COURSE[idx]);
-    fields.set(idx, f);
+    f = distField(courseOf(p)[idx]);
+    fields.set(key, f);
   }
   return f;
 }
 
 /* ---------------- a party ---------------- */
 
-export function newParty(n: number, holes: number[], seed: number, bots: boolean[]): Party {
+export function newParty(n: number, holes: number[], seed: number, bots: boolean[], c: CourseId = "lily"): Party {
   const p: Party = {
     n,
     holes,
@@ -141,6 +147,7 @@ export function newParty(n: number, holes: number[], seed: number, bots: boolean
     rs: seed >>> 0 || 1,
     ev: [],
     evId: 0,
+    c: isCourse(c) ? c : "lily",
   };
   for (let s = 0; s < n; s++) p.skill.push({ aim: 8 + Math.floor(rnd(p) * 22), pow: 0.03 + rnd(p) * 0.07 });
   setHole(p);
@@ -426,14 +433,14 @@ function knocks(p: Party, prev: { x: number; y: number }[]) {
 function botTurn(p: Party, s: number) {
   const b = p.balls[s];
   const hIdx = p.holes[p.i];
-  const h = COURSE[hIdx];
+  const h = courseOf(p)[hIdx];
   // sabotage first, if holding some
   const sab = b.items.find((it) => SABOTAGE.includes(it as Sabotage));
   if (sab && rnd(p) < 0.6 && playItem(p, s, sab)) {
     b.botAt = p.tick + Math.round(0.8 * HZ);
     return;
   }
-  const c = bestShot(h, fieldOf(hIdx), b.x, b.y, p.tick, { angles: 48, powers: 9, jitter: 7, tries: 1 });
+  const c = bestShot(h, fieldOf(p, hIdx), b.x, b.y, p.tick, { angles: 48, powers: 9, jitter: 7, tries: 1 });
   const sk = p.skill[s];
   const a = (c.a + Math.round((rnd(p) * 2 - 1) * sk.aim) + ANG) % ANG;
   const pw = Math.max(1, Math.min(POW, Math.round(c.p * (1 + (rnd(p) * 2 - 1) * sk.pow))));
@@ -524,6 +531,8 @@ export function partyResult(p: Party): { winner: number | "draw" } | null {
 /* ---------------- what a screen needs ---------------- */
 
 export type PartySnap = {
+  /** The course. */
+  c: CourseId;
   t: number;
   ph: Party["phase"];
   pe: number;
@@ -541,6 +550,7 @@ export function partySnap(p: Party, seat: number, evFrom = 0): PartySnap {
   const h = holeOf(p);
   const me = p.balls[seat];
   return {
+    c: p.c,
     t: p.tick,
     ph: p.phase,
     pe: p.phaseEnd,

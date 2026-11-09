@@ -63,6 +63,15 @@ export type Mover = { a: P; b: P; hx: number; hy: number; period: number; phase?
 export type Tube = { a: P; adeg: number; b: P; deg: number };
 /** A speed pad pushing towards `deg`. */
 export type Pad = { x: number; y: number; r: number; deg: number };
+/** A solid block standing on the fairway (half sizes hx along `deg`, hy across). */
+export type Block = { x: number; y: number; hx: number; hy: number; deg?: number };
+/**
+ * A spinner: `arms` bars of length `len` turning round a pivot, one turn every `period` ticks (`dir` -1 turns clockwise).
+ * A bar hits the ball with its own speed where they touch, so the far end bats harder than the middle.
+ */
+export type Spinner = { x: number; y: number; len: number; period: number; arms?: number; dir?: number; phase?: number };
+export const SPIN_HW = 0.12;
+export const HUB_R = 0.28;
 
 export type HoleDef = {
   id: string;
@@ -78,6 +87,8 @@ export type HoleDef = {
   tubes?: Tube[];
   pads?: Pad[];
   boxes?: P[];
+  blocks?: Block[];
+  spinners?: Spinner[];
 };
 
 export type Seg = {
@@ -194,6 +205,12 @@ export function millAt(m: Mill, tick: number): { a: number; block: boolean } {
   const a = (ph / m.period) * (TAU / 4);
   const w = m.period * 0.17;
   return { a, block: ph < w || ph > m.period - w };
+}
+
+/** A spinner's turn at a tick (radians, arm 0). */
+export function spinAt(sp: Spinner, tick: number): number {
+  const ph = (((tick + (sp.phase ?? 0)) % sp.period) + sp.period) % sp.period;
+  return (sp.dir ?? 1) * (ph / sp.period) * TAU;
 }
 
 /** A sliding log's centre at a tick (eased at both ends). */
@@ -463,6 +480,48 @@ function collide(h: Hole, b: B, tick: number, ghost: boolean, note: Note) {
     rect(b, tb.a.x + tb.vx * (LOG_LEN / 2 + 0.02), tb.a.y + tb.vy * (LOG_LEN / 2 + 0.02), tb.vx, tb.vy, LOG_LEN / 2, LOG_R, 0, 0, note);
     rect(b, tb.b.x - tb.ux * (LOG_LEN / 2 + 0.02), tb.b.y - tb.uy * (LOG_LEN / 2 + 0.02), tb.ux, tb.uy, LOG_LEN / 2, LOG_R, 0, 0, note);
   }
+  // blocks
+  for (const bk of h.blocks ?? []) {
+    const [ux, uy] = dirDeg(bk.deg ?? 0);
+    rect(b, bk.x, bk.y, ux, uy, bk.hx, bk.hy, 0, 0, note);
+  }
+  // spinners: each arm is a thin bar moving with the turn (speed = turn rate × distance from the pivot)
+  for (const sp of h.spinners ?? []) {
+    const a0 = spinAt(sp, tick);
+    const w = ((sp.dir ?? 1) * TAU * HZ) / sp.period;
+    const arms = sp.arms ?? 2;
+    const rx = b.x - sp.x;
+    const ry = b.y - sp.y;
+    if (rx * rx + ry * ry > (sp.len + BALL_R + 0.2) ** 2) continue;
+    for (let k = 0; k < arms; k++) {
+      const a = a0 + (k * TAU) / arms;
+      const ux = dcos(a);
+      const uy = dsin(a);
+      let t = rx * ux + ry * uy;
+      t = t < 0 ? 0 : t > sp.len ? sp.len : t;
+      // the bar's speed at the point nearest the ball
+      const mvx = -uy * w * t;
+      const mvy = ux * w * t;
+      rect(b, sp.x + (ux * sp.len) / 2, sp.y + (uy * sp.len) / 2, ux, uy, sp.len / 2, SPIN_HW, mvx, mvy, note);
+    }
+    // the hub
+    const dx = b.x - sp.x;
+    const dy = b.y - sp.y;
+    const r = HUB_R + BALL_R;
+    const d2 = dx * dx + dy * dy;
+    if (d2 < r * r && d2 > 1e-12) {
+      const d = Math.sqrt(d2);
+      const nx = dx / d;
+      const ny = dy / d;
+      b.x = sp.x + nx * r;
+      b.y = sp.y + ny * r;
+      const vn = b.vx * nx + b.vy * ny;
+      if (vn < 0) {
+        b.vx -= (1 + E_BLOCK) * vn * nx;
+        b.vy -= (1 + E_BLOCK) * vn * ny;
+      }
+    }
+  }
   // sliding logs
   for (const mv of h.movers ?? []) {
     const p = moverAt(mv, tick);
@@ -485,7 +544,11 @@ function rect(b: B, cx: number, cy: number, ux: number, uy: number, hu: number, 
     // the centre got inside: out the nearest face
     const fu = hu - Math.abs(lu);
     const fn = hn - Math.abs(ln);
-    if (fu < fn) {
+    // inside a moving box (a ball resting where a gate slides through): out across its track, never ahead of it
+    const mu = Math.abs(mvx * ux + mvy * uy);
+    const mn = Math.abs(-mvx * uy + mvy * ux);
+    const moving = mu + mn > 1e-6;
+    if (moving ? mn > mu : fu < fn) {
       nu = lu < 0 ? -1 : 1;
       nn = 0;
       pen = fu + BALL_R;
@@ -514,6 +577,22 @@ function rect(b: B, cx: number, cy: number, ux: number, uy: number, hu: number, 
     if (vn < -0.4) note("block", -vn);
     b.vx = rvx - (1 + E_BLOCK) * vn * nx + mvx;
     b.vy = rvy - (1 + E_BLOCK) * vn * ny + mvy;
+    // the end of a sliding gate: also nudge the ball off its track, so it can't ping-pong along it against a rail
+    const ms = Math.sqrt(mvx * mvx + mvy * mvy);
+    if (ms > 1e-6 && Math.abs((mvx * nx + mvy * ny) / ms) > 0.9) {
+      const k = 0.5 * -vn;
+      if (nu !== 0) {
+        // hit by an end (along u): off to the side across the box
+        const side = ln < 0 ? -1 : 1;
+        b.vx += -uy * side * k;
+        b.vy += ux * side * k;
+      } else {
+        // hit by a long face moving across: off along the box
+        const side = lu < 0 ? -1 : 1;
+        b.vx += ux * side * k;
+        b.vy += uy * side * k;
+      }
+    }
   }
 }
 

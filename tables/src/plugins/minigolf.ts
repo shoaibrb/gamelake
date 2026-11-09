@@ -29,7 +29,8 @@ export const minigolf: LivePlugin<S> = {
   hz: 15,
   init: (n, rand, _round, now, ctx) => {
     const holes = Array.from({ length: ctx?.options.holes === "18" ? 18 : 9 }, (_, i) => i);
-    return { p: newParty(n, holes, Math.floor(rand() * 2147483647), ctx?.bots ?? []), t0: now };
+    const course = ctx?.options.course === "neon" ? "neon" : "lily";
+    return { p: newParty(n, holes, Math.floor(rand() * 2147483647), ctx?.bots ?? [], course), t0: now };
   },
   input: (s, seat, d, now) => {
     const m = d as GolfInput;

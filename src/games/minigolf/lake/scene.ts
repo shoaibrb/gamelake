@@ -13,17 +13,26 @@ import {
   CUP_R,
   POST_R,
   RAIL_H,
+  HUB_R,
+  SPIN_HW,
+  dirDeg,
   heightAt,
   millAt,
   moverAt,
   nearest,
+  spinAt,
   type Hole,
+  type Spinner,
 } from "./engine";
+
+import type { Theme } from "./courses";
+export type { Theme };
 
 const RAIL_W = 0.38;
 const WATER_Y = -0.9;
 const S = 1000;
 const SKY = "#bdeefa";
+const NIGHT = "#0b1030";
 
 export type BallView = { x: number; y: number; color: string; visible: boolean; ring?: boolean; sunk?: number; ice?: boolean; h?: number; ghost?: boolean };
 export type AimView = { x: number; y: number; a: number; p: number; guide: Float32Array | null; guideLen: number; plain?: boolean } | null;
@@ -113,6 +122,10 @@ export class LakeScene {
   private mills: { m: Hole["millsC"][number]; sails: THREE.Group; hi: number; k: number }[] = [];
   private movers: { m: NonNullable<Hole["movers"]>[number]; mesh: THREE.Object3D; h: number; hi: number; k: number }[] = [];
   private boxes: THREE.Mesh[][] = [];
+  private spinners: { sp: Spinner; g: THREE.Group; hi: number; k: number }[] = [];
+  private theme: Theme;
+  /** Where the islands' sides reach down to: the water, or the grid far below on Neon City. */
+  private floorY: number;
   private water: THREE.Mesh;
   private ballMeshes: { ball: THREE.Mesh; ring: THREE.Mesh; ice: THREE.Mesh }[] = [];
   private trail: THREE.Line;
@@ -131,8 +144,11 @@ export class LakeScene {
   private camNow = { tx: 0, ty: 0, th: 0, yaw: Math.PI / 2, pitch: 0.72, dist: 10 };
   private quality: number;
 
-  constructor(canvas: HTMLCanvasElement, course: Hole[], opts: { low: boolean }) {
+  constructor(canvas: HTMLCanvasElement, course: Hole[], opts: { low: boolean; theme?: Theme }) {
     this.course = course;
+    this.theme = opts.theme ?? "lake";
+    const neon = this.theme === "neon";
+    this.floorY = neon ? -5 : WATER_Y;
     this.quality = 2;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: !opts.low, powerPreference: "high-performance" });
     this.renderer.shadowMap.enabled = true;
@@ -140,10 +156,10 @@ export class LakeScene {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.camera = new THREE.PerspectiveCamera(52, 1, 0.1, 260);
     const sc = this.scene;
-    sc.background = new THREE.Color(SKY);
-    sc.fog = new THREE.Fog(SKY, 34, 95);
-    sc.add(new THREE.HemisphereLight("#ffffff", "#2a8fb5", 1.55));
-    this.sun = new THREE.DirectionalLight("#fff4e0", 2.3);
+    sc.background = new THREE.Color(neon ? NIGHT : SKY);
+    sc.fog = neon ? new THREE.Fog(NIGHT, 45, 150) : new THREE.Fog(SKY, 34, 95);
+    sc.add(neon ? new THREE.HemisphereLight("#b9c8ff", "#1a1a3a", 1.6) : new THREE.HemisphereLight("#ffffff", "#2a8fb5", 1.55));
+    this.sun = neon ? new THREE.DirectionalLight("#e6eeff", 2) : new THREE.DirectionalLight("#fff4e0", 2.3);
     this.sun.castShadow = true;
     const sm = opts.low ? 1024 : 2048;
     this.sun.shadow.mapSize.set(sm, sm);
@@ -156,13 +172,14 @@ export class LakeScene {
     const wtex = this.mats.water as THREE.MeshStandardMaterial;
     this.water = new THREE.Mesh(new THREE.PlaneGeometry(600, 900), wtex);
     this.water.rotation.x = -Math.PI / 2;
-    this.water.position.set(0, WATER_Y, -250);
+    this.water.position.set(0, this.floorY, -250);
     this.water.receiveShadow = true;
     sc.add(this.water);
 
     course.forEach((h, i) => this.buildHole(h, i));
     this.buildWalkways();
-    this.buildScenery();
+    if (neon) this.buildSkyline();
+    else this.buildScenery();
 
     // balls (up to 8 for later)
     for (let i = 0; i < 8; i++) {
@@ -346,6 +363,108 @@ export class LakeScene {
       false,
     );
     m.box = new THREE.MeshStandardMaterial({ map: q, emissive: "#ff9a3d", emissiveIntensity: 0.35 });
+    m.post = m.red;
+    m.postRing = m.white;
+    m.block = new THREE.MeshStandardMaterial({ color: "#fff1d6", roughness: 0.6 });
+    m.blockTop = m.red;
+    m.spin = m.red;
+    m.hub = m.white;
+    if (this.theme === "neon") this.neonMaterials();
+  }
+
+  /** Neon City: dark surfaces with quiet grid lines, soft-glowing edges (no bloom: easy on the eyes). */
+  private neonMaterials() {
+    const m = this.mats;
+    const glow = (color: string, k = 1) => new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.75 * k, roughness: 0.5 });
+    const dark = (color: string) => new THREE.MeshStandardMaterial({ color, roughness: 0.45, metalness: 0.35 });
+    const floor = canvasTex(128, 128, (g) => {
+      g.fillStyle = "#070a22";
+      g.fillRect(0, 0, 128, 128);
+      g.strokeStyle = "#3a2c9a";
+      g.lineWidth = 3;
+      g.strokeRect(0, 0, 128, 128);
+    });
+    floor.repeat.set(120, 180);
+    m.water = new THREE.MeshStandardMaterial({ map: floor, emissive: "#ffffff", emissiveMap: floor, emissiveIntensity: 0.5, roughness: 0.9 });
+    const felt = canvasTex(128, 128, (g) => {
+      g.fillStyle = "#2a4a7c";
+      g.fillRect(0, 0, 128, 128);
+      g.strokeStyle = "#3a66a0";
+      g.lineWidth = 3;
+      g.strokeRect(0, 0, 128, 128);
+    });
+    felt.repeat.set(0.5, 0.5);
+    m.felt = new THREE.MeshStandardMaterial({ map: felt, roughness: 0.85, vertexColors: true });
+    m.bridge = new THREE.MeshStandardMaterial({ color: "#4f7dff", emissive: "#2b4bd6", emissiveIntensity: 0.5, transparent: true, opacity: 0.8, roughness: 0.2 });
+    m.ice = new THREE.MeshStandardMaterial({ color: "#8fe6ff", emissive: "#3aa8d0", emissiveIntensity: 0.3, roughness: 0.1 });
+    m.rail = new THREE.MeshStandardMaterial({ color: "#7c2a8c", emissive: "#c0309f", emissiveIntensity: 0.55, roughness: 0.5 });
+    m.base = dark("#120f2e");
+    m.wood = dark("#1d1840");
+    m.cream = dark("#2a2350");
+    m.red = glow("#25e6ff");
+    m.sand = new THREE.MeshStandardMaterial({ color: "#8a4dff", emissive: "#6a2cff", emissiveIntensity: 0.45, roughness: 0.3, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+    m.sandIsle = dark("#1a1638");
+    m.pond = new THREE.MeshStandardMaterial({ color: "#05040e", roughness: 1, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 });
+    m.pondRim = new THREE.MeshStandardMaterial({ color: "#ff3b5c", emissive: "#ff3b5c", emissiveIntensity: 0.6, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+    m.tee = glow("#3dffb0", 0.5);
+    m.log = glow("#ff3b5c");
+    m.logEnd = glow("#ff8aa0");
+    m.logSide = dark("#2a2350");
+    m.logRim = glow("#25e6ff", 0.7);
+    m.post = new THREE.MeshStandardMaterial({ color: "#5a46c8", emissive: "#4a32c8", emissiveIntensity: 0.45, roughness: 0.4 });
+    m.postRing = glow("#25e6ff");
+    m.block = dark("#3a3170");
+    m.blockTop = glow("#25e6ff", 0.7);
+    m.spin = glow("#ffd23c", 0.8);
+    m.hub = dark("#1b1640");
+    m.cup = new THREE.MeshStandardMaterial({ color: "#000000", polygonOffset: true, polygonOffsetFactor: -8, polygonOffsetUnits: -8 });
+    const pad = canvasTex(
+      128,
+      128,
+      (g) => {
+        g.fillStyle = "#0d0a26";
+        g.beginPath();
+        g.arc(64, 64, 62, 0, 7);
+        g.fill();
+        g.strokeStyle = "#ffd23c";
+        g.lineWidth = 6;
+        g.beginPath();
+        g.arc(64, 64, 58, 0, 7);
+        g.stroke();
+        g.fillStyle = "#ffd23c";
+        for (const o of [-26, 6]) {
+          g.beginPath();
+          g.moveTo(54 + o, 34);
+          g.lineTo(84 + o, 64);
+          g.lineTo(54 + o, 94);
+          g.lineTo(42 + o, 94);
+          g.lineTo(72 + o, 64);
+          g.lineTo(42 + o, 34);
+          g.closePath();
+          g.fill();
+        }
+      },
+      false,
+    );
+    m.pad = new THREE.MeshStandardMaterial({ map: pad, transparent: true, emissive: "#ffffff", emissiveMap: pad, emissiveIntensity: 0.55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+    const q = canvasTex(
+      128,
+      128,
+      (g) => {
+        g.fillStyle = "#120a2a";
+        g.fillRect(0, 0, 128, 128);
+        g.strokeStyle = "#25e6ff";
+        g.lineWidth = 10;
+        g.strokeRect(6, 6, 116, 116);
+        g.fillStyle = "#25e6ff";
+        g.font = "900 88px system-ui, sans-serif";
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.fillText("?", 64, 70);
+      },
+      false,
+    );
+    m.box = new THREE.MeshStandardMaterial({ map: q, emissive: "#ffffff", emissiveMap: q, emissiveIntensity: 0.8 });
   }
 
   private add<T extends THREE.Object3D>(o: T, shadow = true): T {
@@ -378,7 +497,8 @@ export class LakeScene {
       for (const e of clip(baseP, [], ClipperLib.ClipType.ctUnion)) for (const ring of [e.outer, ...e.holes]) this.add(this.wall(h, dense(ring, 0.3)));
     }
     // the playing surface: a fine grid following the heights, cut to the inside of the rails
-    const cell = 0.3;
+    // Neon City's fields are wide and mostly flat: a coarser grid keeps the build quick on phones
+    const cell = this.theme === "neon" ? 0.45 : 0.3;
     const groups: Record<string, number[]> = { felt: [], bridge: [], ice: [] };
     const nx = Math.ceil((h.maxX - h.minX) / cell) + 1;
     const ny = Math.ceil((h.maxY - h.minY) / cell) + 1;
@@ -514,9 +634,9 @@ export class LakeScene {
     // posts
     for (const p of h.posts ?? []) {
       const g = new THREE.Group();
-      const a = new THREE.Mesh(new THREE.CylinderGeometry(POST_R, POST_R, 0.5, 20), this.mats.red);
+      const a = new THREE.Mesh(new THREE.CylinderGeometry(POST_R, POST_R, 0.5, 20), this.mats.post);
       a.position.y = 0.25;
-      const b = new THREE.Mesh(new THREE.CylinderGeometry(POST_R + 0.01, POST_R + 0.01, 0.12, 20), this.mats.white);
+      const b = new THREE.Mesh(new THREE.CylinderGeometry(POST_R + 0.01, POST_R + 0.01, 0.12, 20), this.mats.postRing);
       b.position.y = 0.3;
       g.add(a, b);
       g.position.copy(W3(p.x, p.y, heightAt(h, p.x, p.y)));
@@ -675,6 +795,50 @@ export class LakeScene {
         this.add(g);
       }
     }
+    // blocks: solid, exactly the physics' boxes, with a lit top edge
+    for (const bk of h.blocks ?? []) {
+      const [ux, uy] = dirDeg(bk.deg ?? 0);
+      const hh = heightAt(h, bk.x, bk.y);
+      const g = new THREE.Group();
+      const body = new THREE.Mesh(new THREE.BoxGeometry(bk.hx * 2, 0.55, bk.hy * 2), this.mats.block);
+      body.position.y = 0.275;
+      const top = new THREE.Mesh(new THREE.BoxGeometry(bk.hx * 2 + 0.02, 0.08, bk.hy * 2 + 0.02), this.mats.blockTop);
+      top.position.y = 0.55;
+      g.add(body, top);
+      g.rotation.y = Math.atan2(uy, ux);
+      g.position.copy(W3(bk.x, bk.y, hh));
+      this.add(g);
+    }
+    // spinners: a hub and its arms (local +x = arm 0), turned each frame by spinAt
+    for (const [sk, sp] of (h.spinners ?? []).entries()) {
+      const hh = heightAt(h, sp.x, sp.y);
+      const g = new THREE.Group();
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(HUB_R, HUB_R, 0.5, 20), this.mats.hub);
+      hub.position.y = 0.25;
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(HUB_R * 0.7, HUB_R * 0.7, 0.08, 20), this.mats.spin);
+      cap.position.y = 0.52;
+      g.add(hub, cap);
+      const arms = sp.arms ?? 2;
+      for (let k = 0; k < arms; k++) {
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(sp.len, 0.24, SPIN_HW * 2), this.mats.spin);
+        const a = (k * Math.PI * 2) / arms;
+        arm.position.set((Math.cos(a) * sp.len) / 2, 0.22, (-Math.sin(a) * sp.len) / 2);
+        arm.rotation.y = a;
+        g.add(arm);
+      }
+      g.position.copy(W3(sp.x, sp.y, hh));
+      this.add(g);
+      this.spinners.push({ sp, g, hi: index, k: sk });
+    }
+    // Neon City: a soft beam of light up from each cup, to find it across the big fields
+    if (this.theme === "neon") {
+      const beam = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.16, 0.22, 7, 20, 1, true),
+        new THREE.MeshBasicMaterial({ color: "#ffd23c", transparent: true, opacity: 0.14, side: THREE.DoubleSide, depthWrite: false, alphaMap: this.beamFade() }),
+      );
+      beam.position.copy(W3(h.cup.x, h.cup.y, heightAt(h, h.cup.x, h.cup.y) + 3.5));
+      this.scene.add(beam);
+    }
     const bx: THREE.Mesh[] = [];
     for (const q of h.boxes ?? []) {
       const m = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 0.5), this.mats.box);
@@ -686,6 +850,80 @@ export class LakeScene {
     this.boxes.push(bx);
   }
 
+  private fade: THREE.Texture | null = null;
+  private beamFade() {
+    if (!this.fade)
+      this.fade = canvasTex(
+        4,
+        64,
+        (g) => {
+          const gr = g.createLinearGradient(0, 0, 0, 64);
+          gr.addColorStop(0, "#000");
+          gr.addColorStop(1, "#fff");
+          g.fillStyle = gr;
+          g.fillRect(0, 0, 4, 64);
+        },
+        false,
+      );
+    return this.fade;
+  }
+
+  /** Neon City's surroundings: stars, a pale moon and a lit skyline far off on both sides (never near the course). */
+  private buildSkyline() {
+    const r = rnd(11);
+    const top = this.course[this.course.length - 1].maxY + 40;
+    const minX = Math.min(...this.course.map((h) => h.minX));
+    const maxX = Math.max(...this.course.map((h) => h.maxX));
+    const win = (hue: number) =>
+      canvasTex(64, 128, (g) => {
+        g.fillStyle = "#0a0a20";
+        g.fillRect(0, 0, 64, 128);
+        for (let y = 4; y < 128; y += 10)
+          for (let x = 4; x < 64; x += 9)
+            if (r() < 0.22) {
+              g.fillStyle = r() < 0.15 ? `hsl(${hue},90%,65%)` : "#ffdcb0";
+              g.globalAlpha = 0.5 + r() * 0.5;
+              g.fillRect(x, y, 4, 6);
+            }
+        g.globalAlpha = 1;
+      });
+    const mats = [300, 190, 260].map((hue) => {
+      const t = win(hue);
+      t.repeat.set(2, 3);
+      return new THREE.MeshStandardMaterial({ color: "#0c0a22", map: t, emissive: "#ffffff", emissiveMap: t, emissiveIntensity: 0.45, roughness: 0.9 });
+    });
+    const box = new THREE.BoxGeometry(1, 1, 1);
+    this.disposables.push(box);
+    for (let y = -40; y < top; y += 7)
+      for (const side of [-1, 1]) {
+        for (let k = 0; k < 2; k++) {
+          const w = 5 + r() * 7;
+          const d = 5 + r() * 7;
+          const hgt = 14 + r() * 34;
+          const x = side < 0 ? minX - 26 - r() * 40 : maxX + 26 + r() * 40;
+          const t = new THREE.Mesh(box, mats[Math.floor(r() * 3)]);
+          t.scale.set(w, hgt, d);
+          t.position.copy(W3(x, y + r() * 6, this.floorY + hgt / 2));
+          this.scene.add(t);
+        }
+      }
+    const sn = 500;
+    const pos = new Float32Array(sn * 3);
+    for (let i = 0; i < sn; i++) {
+      const th = r() * Math.PI * 2;
+      const ph = 0.08 + r() * 0.5 * Math.PI;
+      pos.set([Math.cos(th) * Math.cos(ph) * 220, Math.sin(ph) * 200, Math.sin(th) * Math.cos(ph) * 220 - top / 2], i * 3);
+    }
+    const sg = new THREE.BufferGeometry();
+    sg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: "#dfe6ff", size: 1.4, sizeAttenuation: false, fog: false }));
+    this.scene.add(stars);
+    const moon = new THREE.Mesh(new THREE.CircleGeometry(14, 48), new THREE.MeshBasicMaterial({ color: "#c9d6f5", fog: false }));
+    moon.position.copy(W3(40, top + 160, 55));
+    moon.lookAt(W3(0, top / 2, 0));
+    this.scene.add(moon);
+  }
+
   private wall(h: Hole, pts: THREE.Vector2[]): THREE.Mesh {
     const pos: number[] = [];
     const n = pts.length;
@@ -694,7 +932,7 @@ export class LakeScene {
       const b = pts[(i + 1) % n];
       const ha = heightAt(h, a.x, a.y) - 0.28;
       const hb = heightAt(h, b.x, b.y) - 0.28;
-      const lo = WATER_Y - 0.25;
+      const lo = this.floorY - 0.25;
       pos.push(a.x, lo, -a.y, b.x, lo, -b.y, b.x, hb, -b.y, a.x, lo, -a.y, b.x, hb, -b.y, a.x, ha, -a.y);
     }
     const g = new THREE.BufferGeometry();
@@ -892,6 +1130,7 @@ export class LakeScene {
   setCourse(course: Hole[]) {
     for (const e of this.mills) e.m = course[e.hi].millsC[e.k];
     for (const e of this.movers) e.m = course[e.hi].movers![e.k];
+    for (const e of this.spinners) e.sp = course[e.hi].spinners![e.k];
   }
 
   setLesson(hole: Hole, path: Float32Array | null) {
@@ -957,6 +1196,7 @@ export class LakeScene {
       const p = moverAt(m, tick);
       mesh.position.copy(W3(p.x, p.y, h));
     }
+    for (const { sp, g } of this.spinners) g.rotation.y = spinAt(sp, tick);
     for (const list of this.boxes)
       for (const b of list) {
         b.rotation.y = now / 700;

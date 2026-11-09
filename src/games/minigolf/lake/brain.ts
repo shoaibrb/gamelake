@@ -3,7 +3,7 @@
  * putts with the real physics, keeps the ones that still work when the aim or power is a little off, and
  * picks the one that leaves the fewest strokes.
  */
-import { ANG, BALL_R, POW, inSand, nearest, roll, type Hole, type Roll, type Shot } from "./engine";
+import { ANG, BALL_R, POW, dirDeg, inSand, nearest, roll, type Hole, type Roll, type Shot } from "./engine";
 
 const CELL = 0.25;
 
@@ -24,6 +24,15 @@ export function distField(h: Hole): Field {
       const y = y0 + (r + 0.5) * CELL;
       if (nearest(h, x, y).d > -BALL_R) continue;
       if ((h.ponds ?? []).some((p) => (x - p.x) ** 2 + (y - p.y) ** 2 < (p.r + BALL_R) ** 2)) continue;
+      if (
+        (h.blocks ?? []).some((bk) => {
+          const [ux, uy] = dirDeg(bk.deg ?? 0);
+          const lu = (x - bk.x) * ux + (y - bk.y) * uy;
+          const ln = -(x - bk.x) * uy + (y - bk.y) * ux;
+          return Math.abs(lu) < bk.hx + BALL_R && Math.abs(ln) < bk.hy + BALL_R;
+        })
+      )
+        continue;
       ok[r * w + c] = 1;
       if (inSand(h, x, y)) cost[r * w + c] = 2.5;
     }

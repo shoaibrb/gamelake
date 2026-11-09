@@ -25,6 +25,12 @@ export type LakeStrings = {
   party: PartyStrings;
   course: string;
   holes: string[];
+  /** The second course (Neon City): its name and hole names. */
+  neon: { course: string; holes: string[] };
+  /** The course switch under the game. */
+  pickCourse: string;
+  /** Hops' line when you switch to Neon City. */
+  neonTip: string;
   help: string;
   helpDesk: string;
   front: string;
@@ -76,6 +82,12 @@ const en: LakeStrings = {
   },
   course: "Lily Lake",
   holes: ["First Putt", "Lily Bend", "Plank Bridge", "Bumper Bend", "Little Hill", "Sand Trap", "The Windmill", "Log Tunnel", "Lily Pond", "Speed Lane", "Zig Zag", "Island Green", "Twin Mills", "Slick Dock", "The Valley", "Rolling Logs", "The Long Way", "Grand Finale"],
+  neon: {
+    course: "Neon City",
+    holes: ["Launch Pad", "Pinball Plaza", "First Spin", "Goo Corner", "Block Party", "Up the Ramp", "Twin Spinners", "Neon Mill", "Moon Bowl", "Laser Gates", "Split Decision", "Bumper Field", "Glide Lane", "Sky Bridge", "Turbine", "Night Market", "Gravity Well", "Grand Neon"],
+  },
+  pickCourse: "Course",
+  neonTip: "Neon City: big open fields with spinning bars, sliding gates, speed pads and slow purple goo.",
   help: "Drag back from your ball to aim and set the power, then let go. Drag anywhere else to turn the camera, pinch to zoom. Roll through ? boxes for items.",
   helpDesk: "Drag back from your ball to aim and set the power, then let go. Drag anywhere else to turn the camera, scroll to zoom. Arrow keys aim too, Space putts. Roll through ? boxes for items.",
   modeTip: {
@@ -142,6 +154,12 @@ const es: LakeStrings = {
   },
   course: "Lago de los Nenúfares",
   holes: ["Primer golpe", "Curva del nenúfar", "Puente de tablas", "Curva de rebotes", "Colinita", "Trampa de arena", "El molino", "Túnel del tronco", "Estanque", "Carril rápido", "Zigzag", "Green isla", "Molinos gemelos", "Muelle resbaladizo", "El valle", "Troncos rodantes", "El camino largo", "Gran final"],
+  neon: {
+    course: "Ciudad Neón",
+    holes: ["Plataforma de lanzamiento", "Plaza pinball", "Primer giro", "Esquina pegajosa", "Fiesta de bloques", "Rampa arriba", "Aspas gemelas", "Molino de neón", "Cuenco lunar", "Puertas láser", "Decisión dividida", "Campo de topes", "Carril planeador", "Puente del cielo", "Turbina", "Mercado nocturno", "Pozo de gravedad", "Gran neón"],
+  },
+  pickCourse: "Recorrido",
+  neonTip: "Ciudad Neón: campos grandes y abiertos con aspas que giran, puertas que se deslizan, aceleradores y un moco morado que frena.",
   help: "Arrastra hacia atrás desde tu bola para apuntar y elegir la fuerza, y suelta. Arrastra en otro sitio para girar la cámara y pellizca para hacer zoom. Pasa por las cajas ? para conseguir objetos.",
   helpDesk: "Arrastra hacia atrás desde tu bola para apuntar y elegir la fuerza, y suelta. Arrastra en otro sitio para girar la cámara y usa la rueda para el zoom. También apuntas con las flechas y golpeas con Espacio. Pasa por las cajas ? para conseguir objetos.",
   modeTip: {
@@ -208,6 +226,12 @@ const pt: LakeStrings = {
   },
   course: "Lago das Vitórias-régias",
   holes: ["Primeira tacada", "Curva da vitória-régia", "Ponte de tábuas", "Curva dos batentes", "Morrinho", "Armadilha de areia", "O moinho", "Túnel do tronco", "Lagoa", "Pista veloz", "Zigue-zague", "Green ilha", "Moinhos gêmeos", "Cais escorregadio", "O vale", "Troncos rolantes", "O caminho longo", "Grande final"],
+  neon: {
+    course: "Cidade Neon",
+    holes: ["Plataforma de lançamento", "Praça pinball", "Primeiro giro", "Esquina grudenta", "Festa dos blocos", "Rampa acima", "Pás gêmeas", "Moinho neon", "Tigela lunar", "Portões laser", "Decisão dividida", "Campo de batentes", "Pista deslizante", "Ponte do céu", "Turbina", "Mercado noturno", "Poço de gravidade", "Grande neon"],
+  },
+  pickCourse: "Percurso",
+  neonTip: "Cidade Neon: campos grandes e abertos com pás girando, portões deslizantes, aceleradores e uma gosma roxa que freia.",
   help: "Arraste para trás a partir da sua bola para mirar e escolher a força, e solte. Arraste em outro lugar para girar a câmera e faça pinça para o zoom. Passe pelas caixas ? para ganhar itens.",
   helpDesk: "Arraste para trás a partir da sua bola para mirar e escolher a força, e solte. Arraste em outro lugar para girar a câmera e use a rodinha para o zoom. As setas também miram e Espaço dá a tacada. Passe pelas caixas ? para ganhar itens.",
   modeTip: {
@@ -274,6 +298,12 @@ const tr: LakeStrings = {
   },
   course: "Nilüfer Gölü",
   holes: ["İlk Vuruş", "Nilüfer Virajı", "Tahta Köprü", "Tampon Virajı", "Küçük Tepe", "Kum Tuzağı", "Yel Değirmeni", "Kütük Tüneli", "Nilüfer Havuzu", "Hız Şeridi", "Zikzak", "Ada Yeşili", "İkiz Değirmen", "Kaygan İskele", "Vadi", "Yuvarlanan Kütükler", "Uzun Yol", "Büyük Final"],
+  neon: {
+    course: "Neon Şehir",
+    holes: ["Fırlatma Rampası", "Langırt Meydanı", "İlk Dönüş", "Yapışkan Köşe", "Blok Partisi", "Rampa Yukarı", "İkiz Pervaneler", "Neon Değirmen", "Ay Çanağı", "Lazer Kapılar", "Yol Ayrımı", "Tampon Tarlası", "Kayma Şeridi", "Gökyüzü Köprüsü", "Türbin", "Gece Pazarı", "Çekim Kuyusu", "Büyük Neon"],
+  },
+  pickCourse: "Parkur",
+  neonTip: "Neon Şehir: dönen çubuklar, kayan kapılar, hız pedleri ve topu yavaşlatan mor yapışkanla dolu geniş açık alanlar.",
   help: "Topundan geriye sürükleyerek nişan al ve gücü ayarla, sonra bırak. Kamerayı çevirmek için başka bir yeri sürükle, yakınlaştırmak için iki parmakla sıkıştır. Eşya almak için ? kutularından geç.",
   helpDesk: "Topundan geriye sürükleyerek nişan al ve gücü ayarla, sonra bırak. Kamerayı çevirmek için başka bir yeri sürükle, yakınlaştırmak için tekerleği kullan. Ok tuşlarıyla da nişan alırsın, Boşluk vurur. Eşya almak için ? kutularından geç.",
   modeTip: {
@@ -340,6 +370,12 @@ const fr: LakeStrings = {
   },
   course: "Lac aux Nénuphars",
   holes: ["Premier putt", "Virage du nénuphar", "Pont de planches", "Virage à rebonds", "Petite colline", "Piège de sable", "Le moulin", "Tunnel du tronc", "Mare aux nénuphars", "Voie rapide", "Zigzag", "Green île", "Moulins jumeaux", "Ponton glissant", "La vallée", "Troncs roulants", "Le long chemin", "Grand final"],
+  neon: {
+    course: "Ville Néon",
+    holes: ["Rampe de lancement", "Place flipper", "Premier tour", "Coin gluant", "Fête des blocs", "Montée de la rampe", "Hélices jumelles", "Moulin néon", "Bol lunaire", "Portes laser", "Choix décisif", "Champ de butoirs", "Piste glissée", "Pont céleste", "Turbine", "Marché de nuit", "Puits de gravité", "Grand final néon"],
+  },
+  pickCourse: "Parcours",
+  neonTip: "Ville Néon : de grands terrains ouverts avec des barres qui tournent, des portes qui coulissent, des accélérateurs et une gelée violette qui freine.",
   help: "Tirez en arrière depuis votre balle pour viser et choisir la force, puis lâchez. Glissez ailleurs pour tourner la caméra, pincez pour zoomer. Passez dans les caisses ? pour gagner des objets.",
   helpDesk: "Tirez en arrière depuis votre balle pour viser et choisir la force, puis lâchez. Glissez ailleurs pour tourner la caméra, molette pour zoomer. Les flèches visent aussi, Espace tire. Passez dans les caisses ? pour gagner des objets.",
   modeTip: {
@@ -406,6 +442,12 @@ const de: LakeStrings = {
   },
   course: "Seerosensee",
   holes: ["Erster Putt", "Seerosenkurve", "Plankenbrücke", "Prallkurve", "Kleiner Hügel", "Sandfalle", "Die Windmühle", "Baumstammtunnel", "Seerosenteich", "Turbospur", "Zickzack", "Inselgrün", "Zwillingsmühlen", "Rutschiger Steg", "Das Tal", "Rollende Stämme", "Der lange Weg", "Großes Finale"],
+  neon: {
+    course: "Neonstadt",
+    holes: ["Startrampe", "Flipperplatz", "Erste Drehung", "Klebrige Ecke", "Blockparty", "Die Rampe hoch", "Doppelrotor", "Neonmühle", "Mondschüssel", "Lasertore", "Weggabelung", "Prallfeld", "Gleitbahn", "Himmelsbrücke", "Turbine", "Nachtmarkt", "Schwerkraftmulde", "Großes Neonfinale"],
+  },
+  pickCourse: "Platz",
+  neonTip: "Neonstadt: große offene Felder mit drehenden Balken, Schiebetoren, Turbofeldern und lila Glibber, der bremst.",
   help: "Zieh von deinem Ball nach hinten, um zu zielen und die Stärke zu wählen, dann lass los. Zieh woanders, um die Kamera zu drehen, und zoome mit zwei Fingern. Roll durch ?-Kisten, um Extras zu bekommen.",
   helpDesk: "Zieh von deinem Ball nach hinten, um zu zielen und die Stärke zu wählen, dann lass los. Zieh woanders, um die Kamera zu drehen, und zoome mit dem Mausrad. Mit den Pfeiltasten zielst du auch, Leertaste puttet. Roll durch ?-Kisten, um Extras zu bekommen.",
   modeTip: {
@@ -472,6 +514,12 @@ const pl: LakeStrings = {
   },
   course: "Jezioro Lilii",
   holes: ["Pierwszy putt", "Zakręt lilii", "Mostek z desek", "Zakręt odbojników", "Mały pagórek", "Pułapka z piasku", "Wiatrak", "Tunel z pnia", "Staw z liliami", "Szybki pas", "Zygzak", "Zielona wyspa", "Bliźniacze wiatraki", "Śliski pomost", "Dolina", "Toczące się pnie", "Długa droga", "Wielki finał"],
+  neon: {
+    course: "Neonowe Miasto",
+    holes: ["Wyrzutnia", "Plac flippera", "Pierwszy obrót", "Lepki zakręt", "Impreza bloków", "Pod rampę", "Bliźniacze śmigła", "Neonowy wiatrak", "Księżycowa misa", "Bramki laserowe", "Rozwidlenie", "Pole odbojników", "Pas ślizgowy", "Podniebny most", "Turbina", "Nocny targ", "Studnia grawitacji", "Wielki neon"],
+  },
+  pickCourse: "Pole",
+  neonTip: "Neonowe Miasto: duże otwarte pola z obracającymi się drągami, przesuwanymi bramkami, przyspieszaczami i fioletową mazią, która hamuje.",
   help: "Pociągnij do tyłu od swojej piłki, żeby wycelować i wybrać siłę, potem puść. Przeciągnij gdzie indziej, żeby obrócić kamerę, a dwoma palcami przybliż. Przetocz się przez skrzynki ?, żeby zdobyć przedmioty.",
   helpDesk: "Pociągnij do tyłu od swojej piłki, żeby wycelować i wybrać siłę, potem puść. Przeciągnij gdzie indziej, żeby obrócić kamerę, a kółkiem myszy przybliż. Strzałki też celują, Spacja uderza. Przetocz się przez skrzynki ?, żeby zdobyć przedmioty.",
   modeTip: {
@@ -538,6 +586,12 @@ const it: LakeStrings = {
   },
   course: "Lago delle Ninfee",
   holes: ["Primo putt", "Curva della ninfea", "Ponte di assi", "Curva dei respingenti", "Collinetta", "Trappola di sabbia", "Il mulino", "Tunnel del tronco", "Stagno delle ninfee", "Corsia veloce", "Zigzag", "Green isola", "Mulini gemelli", "Pontile scivoloso", "La valle", "Tronchi rotolanti", "La strada lunga", "Gran finale"],
+  neon: {
+    course: "Città Neon",
+    holes: ["Rampa di lancio", "Piazza flipper", "Primo giro", "Angolo appiccicoso", "Festa dei blocchi", "Su per la rampa", "Pale gemelle", "Mulino al neon", "Conca lunare", "Cancelli laser", "Bivio", "Campo di respingenti", "Corsia scivolosa", "Ponte nel cielo", "Turbina", "Mercato notturno", "Pozzo gravitazionale", "Gran finale al neon"],
+  },
+  pickCourse: "Percorso",
+  neonTip: "Città Neon: grandi campi aperti con barre che girano, cancelli scorrevoli, acceleratori e una gelatina viola che frena.",
   help: "Trascina all'indietro dalla tua pallina per mirare e scegliere la forza, poi lascia. Trascina altrove per girare la telecamera, pizzica per lo zoom. Passa nelle casse ? per prendere oggetti.",
   helpDesk: "Trascina all'indietro dalla tua pallina per mirare e scegliere la forza, poi lascia. Trascina altrove per girare la telecamera, rotellina per lo zoom. Anche le frecce mirano, Spazio tira. Passa nelle casse ? per prendere oggetti.",
   modeTip: {

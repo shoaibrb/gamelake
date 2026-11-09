@@ -3,6 +3,7 @@
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type PointerEvent as RPointerEvent,
@@ -23,6 +24,7 @@ import { onlineStrings } from "../../shared/onlineStrings";
 import { useEmbed } from "../../shared/EmbedContext";
 import { golfStrings, vsParText } from "../strings";
 import { LILY_LAKE } from "./course";
+import { COURSES, COURSE_IDS, courseNames, type CourseId } from "./courses";
 import {
   ANG,
   HZ,
@@ -78,14 +80,32 @@ const TEACH_AHEAD = 180;
  * The course the current mode plays. Same holes and pars everywhere; Easy's cups pull the ball in from further
  * away, Hard's windmills and sliding logs turn and slide faster.
  */
-const EASY_COURSE: Hole[] = LILY_LAKE.map((h) => ({ ...h, cupK: 1.35 }));
-const HARD_COURSE: Hole[] = LILY_LAKE.map((h) => ({
-  ...h,
-  millsC: h.millsC.map((m) => ({ ...m, period: Math.round(m.period * 0.72) })),
-  movers: h.movers?.map((m) => ({ ...m, period: Math.round(m.period * 0.72) })),
-}));
-const courseFor = (md: LakeMode): Hole[] => (md === "easy" ? EASY_COURSE : md === "hard" ? HARD_COURSE : LILY_LAKE);
+const easyOf = (c: Hole[]): Hole[] => c.map((h) => ({ ...h, cupK: 1.35 }));
+const hardOf = (c: Hole[]): Hole[] =>
+  c.map((h) => ({
+    ...h,
+    millsC: h.millsC.map((m) => ({ ...m, period: Math.round(m.period * 0.72) })),
+    movers: h.movers?.map((m) => ({ ...m, period: Math.round(m.period * 0.72) })),
+    spinners: h.spinners?.map((m) => ({ ...m, period: Math.round(m.period * 0.72) })),
+  }));
+const variants = new Map<string, Hole[]>();
+/** The course being played (the Daily is always on Lily Lake). */
+let CID: CourseId = "lily";
+function courseFor(md: LakeMode): Hole[] {
+  const cid: CourseId = md === "daily" ? "lily" : CID;
+  const kind = md === "easy" ? "easy" : md === "hard" ? "hard" : "plain";
+  const key = `${cid}:${kind}`;
+  let v = variants.get(key);
+  if (!v) {
+    const base = COURSES[cid].holes;
+    v = kind === "easy" ? easyOf(base) : kind === "hard" ? hardOf(base) : base;
+    variants.set(key, v);
+  }
+  return v;
+}
 let COURSE: Hole[] = LILY_LAKE;
+/** Each course keeps its own round in progress and its own bests. */
+const saveKey = () => (CID === "neon" ? "gl-golf-neon-save" : SAVE);
 /** Easy's dotted preview: how far along the real roll it reaches. */
 const PREVIEW = 3.6;
 
@@ -120,12 +140,12 @@ function store<T>(k: string, v?: T | null): T | null {
 }
 const pick = <T,>(l: readonly T[]) => l[Math.floor(Math.random() * l.length)];
 const bestKey = (m: LakeMode) =>
-  `gl-golf-lake-best-${m === "daily" ? `daily-${todayKey()}` : m}`;
+  `gl-golf-${CID === "neon" && m !== "daily" ? "neon" : "lake"}-best-${m === "daily" ? `daily-${todayKey()}` : m}`;
 
 /** The day's six holes: a stretch of the course, walking a shuffled order so starts don't repeat soon. */
 export function dailyHoles(day = todayKey()): number[] {
   const n = Math.max(0, dailyNumber(day) - dailyNumber(LAKE_DAILY_FROM));
-  const starts = COURSE.length - 5;
+  const starts = LILY_LAKE.length - 5;
   const round = Math.floor(n / starts);
   const order = Array.from({ length: starts }, (_, i) => i);
   const r = mulberry(4242 + round * 101);
@@ -181,14 +201,27 @@ export function Lake({
   locale,
   start,
   onSwitch,
+  course = "lily",
+  want = course,
+  onCourse,
 }: {
   locale: Locale;
   start: LakeMode;
   onSwitch: (mode: string) => void;
+  /** The course on screen (the Daily is always Lily Lake) and the one the player picked. */
+  course?: CourseId;
+  want?: CourseId;
+  onCourse?: (c: CourseId) => void;
 }) {
+  CID = course;
   const c = chrome(locale);
   const t = golfStrings[locale];
-  const lt = lakeStrings[locale];
+  const lt0 = lakeStrings[locale];
+  // the course's own name and hole names stand in for Lily Lake's
+  const lt = useMemo(() => {
+    const nm = courseNames(lt0, course);
+    return { ...lt0, course: nm.course, holes: nm.holes };
+  }, [lt0, course]);
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
   const [mode, setMode] = useState<LakeMode>(start);
@@ -238,6 +271,7 @@ export function Lake({
     aim: null as { a: number; p: number } | null,
     guide: null as Float32Array | null,
     guideKey: "",
+    tipped: false,
     armed: null as Item | null,
     busy: false,
     finished: false,
@@ -361,7 +395,7 @@ export function Lake({
   const save = useCallback(() => {
     const gg = g.current;
     if (!gg.card || gg.finished) return;
-    store<Save>(SAVE, {
+    store<Save>(saveKey(), {
       mode: gg.mode,
       card: gg.card,
       day: gg.mode === "daily" ? todayKey() : null,
@@ -396,9 +430,9 @@ export function Lake({
       setBest(store<number>(bestKey(md)));
       scn.current?.trailTo(null);
       if (scn.current) loadHole(!glide);
-      say("idle", md === "daily" || sv ? pick(t.hop.start) : lt.modeTip[md]);
+      say("idle", md === "daily" || sv ? pick(t.hop.start) : CID === "neon" && !g.current.tipped ? ((g.current.tipped = true), lt.neonTip) : lt.modeTip[md]);
       syncHud();
-      if (!sv) store(SAVE, null);
+      if (!sv) store(saveKey(), null);
     },
     [loadHole, say, syncHud, t, lt],
   );
@@ -417,7 +451,7 @@ export function Lake({
     setProfile(loadProfile());
     setDailyDone(!!store(`gl-minigolf-daily-${todayKey()}`));
     const deep = takeDailyLink();
-    const sv = store<Save>(SAVE);
+    const sv = store<Save>(saveKey());
     const first: { md: LakeMode; sv?: Save } =
       deep || start === "daily"
         ? sv && sv.mode === "daily" && sv.day === todayKey()
@@ -438,7 +472,7 @@ export function Lake({
         // only weak devices lose smoothing (phones keep it: without it the rails look stair-stepped)
         const low = (navigator.hardwareConcurrency ?? 8) <= 3;
         const t0 = performance.now();
-        scn.current = new LakeScene(canvas.current, COURSE, { low });
+        scn.current = new LakeScene(canvas.current, COURSE, { low, theme: COURSES[CID].theme });
         scn.current.setCourse(COURSE);
         (window as unknown as { __lakeBuildMs?: number }).__lakeBuildMs =
           Math.round(performance.now() - t0);
@@ -486,7 +520,7 @@ export function Lake({
     const cd = gg.card;
     if (!cd || gg.finished) return;
     gg.finished = true;
-    store(SAVE, null);
+    store(saveKey(), null);
     const par = parOfHoles(cd.holes);
     const strokes = total(cd.strokes);
     const points = cd.strokes.reduce(
@@ -1278,10 +1312,15 @@ export function Lake({
       modes={modes}
       mode={mode}
       onMode={(m) => {
+        // the Daily is played on Lily Lake, the rest on the course picked: a different course rebuilds the page
+        if ((m === "easy" || m === "medium" || m === "hard" || m === "daily") && (m === "daily" ? "lily" : want) !== course) {
+          onSwitch(m);
+          return;
+        }
         if (m === "easy" || m === "medium" || m === "hard") begin(m);
         else if (m === "daily") {
           if (lakeDailyLive()) {
-            const sv = store<Save>(SAVE);
+            const sv = store<Save>(saveKey());
             begin(
               "daily",
               sv && sv.mode === "daily" && sv.day === todayKey()
@@ -1341,6 +1380,21 @@ export function Lake({
             {best !== null && (
               <span className={s.best}>
                 🏆 {c.best}: <b>{best}</b>
+              </span>
+            )}
+            {onCourse && (
+              <span className={s.courses} role="group" aria-label={lt.pickCourse}>
+                {COURSE_IDS.map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className={`${s.courseBtn} ${id === want ? s.courseOn : ""}`}
+                    aria-pressed={id === want}
+                    onClick={() => id !== want && onCourse(id)}
+                  >
+                    {id === "neon" ? "🌃" : "🌊"} {courseNames(lt0, id).course}
+                  </button>
+                ))}
               </span>
             )}
           </div>

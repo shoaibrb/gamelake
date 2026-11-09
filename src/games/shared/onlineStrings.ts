@@ -103,6 +103,8 @@ export type OnlineStrings = {
     rounds: { label: string; about: (n: number) => string };
     /** Mini Golf party: 9 or 18 holes */
     holes: { label: string; about: (n: number) => string };
+    /** Mini Golf party: which course */
+    course: { label: string; names: Record<string, string> };
   };
 };
 
@@ -197,6 +199,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Pack", names: { mix: "Mix", everyday: "Everyday", date: "Date night", travel: "Travel", food: "Food", dreams: "Dreams", ...couplePackNames("en") } },
       rounds: { label: "Rounds", about: (n) => `${n} questions` },
       holes: { label: "Holes", about: (n) => `A round of ${n} holes` },
+      course: { label: "Course", names: { lily: "Lily Lake", neon: "Neon City" } },
       words: {
         label: "Words",
         table: "GameLake picks",
@@ -296,6 +299,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Pack", names: { mix: "Mezcla", everyday: "Del día a día", date: "Noche de cita", travel: "Viajes", food: "Comida", dreams: "Sueños", ...couplePackNames("es") } },
       rounds: { label: "Rondas", about: (n) => `${n} preguntas` },
       holes: { label: "Hoyos", about: (n) => `Una ronda de ${n} hoyos` },
+      course: { label: "Recorrido", names: { lily: "Lago de los Nenúfares", neon: "Ciudad Neón" } },
       words: {
         label: "Palabras",
         table: "Las elige GameLake",
@@ -395,6 +399,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Pacote", names: { mix: "Mistura", everyday: "Dia a dia", date: "Noite a dois", travel: "Viagens", food: "Comida", dreams: "Sonhos", ...couplePackNames("pt") } },
       rounds: { label: "Rodadas", about: (n) => `${n} perguntas` },
       holes: { label: "Buracos", about: (n) => `Uma rodada de ${n} buracos` },
+      course: { label: "Percurso", names: { lily: "Lago das Vitórias-régias", neon: "Cidade Neon" } },
       words: {
         label: "Palavras",
         table: "O GameLake escolhe",
@@ -494,6 +499,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Paket", names: { mix: "Karışık", everyday: "Günlük", date: "Buluşma gecesi", travel: "Seyahat", food: "Yemek", dreams: "Hayaller", ...couplePackNames("tr") } },
       rounds: { label: "Tur", about: (n) => `${n} soru` },
       holes: { label: "Delik", about: (n) => `${n} delikli bir tur` },
+      course: { label: "Parkur", names: { lily: "Nilüfer Gölü", neon: "Neon Şehir" } },
       words: {
         label: "Kelimeler",
         table: "GameLake seçsin",
@@ -593,6 +599,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Pack", names: { mix: "Mélange", everyday: "Au quotidien", date: "Soirée en amoureux", travel: "Voyage", food: "Gourmandise", dreams: "Rêves", ...couplePackNames("fr") } },
       rounds: { label: "Manches", about: (n) => `${n} questions` },
       holes: { label: "Trous", about: (n) => `Une partie de ${n} trous` },
+      course: { label: "Parcours", names: { lily: "Lac aux Nénuphars", neon: "Ville Néon" } },
       words: {
         label: "Mots",
         table: "GameLake choisit",
@@ -692,6 +699,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Paket", names: { mix: "Mix", everyday: "Alltag", date: "Date-Abend", travel: "Reisen", food: "Essen", dreams: "Träume", ...couplePackNames("de") } },
       rounds: { label: "Runden", about: (n) => `${n} Fragen` },
       holes: { label: "Löcher", about: (n) => `Eine Runde mit ${n} Löchern` },
+      course: { label: "Platz", names: { lily: "Seerosensee", neon: "Neonstadt" } },
       words: {
         label: "Wörter",
         table: "GameLake wählt",
@@ -791,6 +799,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Pacchetto", names: { mix: "Misto", everyday: "Di tutti i giorni", date: "Serata romantica", travel: "Viaggi", food: "Cibo", dreams: "Sogni", ...couplePackNames("it") } },
       rounds: { label: "Round", about: (n) => `${n} domande` },
       holes: { label: "Buche", about: (n) => `Un giro di ${n} buche` },
+      course: { label: "Percorso", names: { lily: "Lago delle Ninfee", neon: "Città Neon" } },
       words: {
         label: "Parole",
         table: "Sceglie GameLake",
@@ -890,6 +899,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Zestaw", names: { mix: "Mix", everyday: "Na co dzień", date: "Randka", travel: "Podróże", food: "Jedzenie", dreams: "Marzenia", ...couplePackNames("pl") } },
       rounds: { label: "Rundy", about: (n) => `Pytania: ${n}` },
       holes: { label: "Dołki", about: (n) => `Runda na ${n} dołków` },
+      course: { label: "Pole", names: { lily: "Jezioro Lilii", neon: "Neonowe Miasto" } },
       words: {
         label: "Słowa",
         table: "Wybiera GameLake",
@@ -912,11 +922,12 @@ export function optionText(t: OnlineStrings, key: string, value: string): { pill
   if (key === "pack") return { pill: t.opt.pack.names[value] ?? value, about: "" };
   if (key === "rounds") return { pill: value, about: t.opt.rounds.about(Number(value)) };
   if (key === "holes") return { pill: value, about: t.opt.holes.about(Number(value)) };
+  if (key === "course") return { pill: t.opt.course.names[value] ?? value, about: "" };
   return { pill: value, about: "" };
 }
 /** An option's name ("Time", "Words"). */
 export const optionLabel = (t: OnlineStrings, key: string) =>
-  key === "tc" ? t.opt.tc.label : key === "words" ? t.opt.words.label : key === "points" ? t.opt.points.label : key === "pack" ? t.opt.pack.label : key === "rounds" ? t.opt.rounds.label : key === "holes" ? t.opt.holes.label : key;
+  key === "tc" ? t.opt.tc.label : key === "words" ? t.opt.words.label : key === "points" ? t.opt.points.label : key === "pack" ? t.opt.pack.label : key === "rounds" ? t.opt.rounds.label : key === "holes" ? t.opt.holes.label : key === "course" ? t.opt.course.label : key;
 
 export function fmtTime(ms: number): string {
   const s = Math.max(0, Math.round(ms / 1000));

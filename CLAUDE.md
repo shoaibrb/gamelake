@@ -119,7 +119,14 @@ before that the Daily stays Classic). Difficulty: Easy (`EASY_COURSE`, `cupK` 1.
 roll past the arrow tip), Medium (arrow with power colours), Hard (`HARD_COURSE`: mills/logs periods ×0.72, plain white arrow,
 picked up after 6); same holes and pars, `scene.setCourse` swaps the timings. The old 2D game (`Classic` in `MiniGolf.tsx`)
 has no tab any more and only runs the Daily until 2026-11-11; after that its code (and `GolfDiagram`) can be deleted.
-`MiniGolf` switches between Lake and Party. Pars come from the checker (bot with human-sized aim/power errors): re-run it after
+`MiniGolf` switches between Lake and Party.
+Courses (`courses.ts`, Nov 2026): Lily Lake and Neon City (`neonCity.ts`: 18 big open fields, theme "neon" in `scene.ts`: night
+grid floor, far skyline, soft glow, no bloom). The pick is remembered (`coursePref.ts`, switch under the game), each course has its own
+save and bests, the Daily is always Lily Lake, and parties/online tables carry the course (`Party.c`, table option `course`).
+Engine extras for open fields: `blocks` (solid boxes) and `spinners` (turning bars that bat the ball with their real speed;
+`spinAt`); a ball inside a moving gate is pushed off its track, and a gate's end nudges it sideways (no ping-pong against a rail).
+`layoutCourse(holes, gap, prefix)` lays any course out. Check a new course with the checker plus a fuzz of random putts
+(never outside the field, inside an obstacle or rolling 30 s). Pars come from the checker (bot with human-sized aim/power errors): re-run it after
 changing a hole. Guide diagrams: `kind: "lakegolf"` (`LakeGolfDiagram.tsx`, rolled with the real engine).
 Party (stage 2, Nov 2026): `party.ts` is one deterministic sim shared by the table and the page: up to 8 balls on the same hole at once,
 a timer per hole (`holeSeconds`), ball-to-ball knocks, ? boxes with the solo items plus sabotage (Freeze, Gust, Fog, Swap), Hops bots

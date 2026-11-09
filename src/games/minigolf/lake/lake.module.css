@@ -407,3 +407,34 @@
     animation-duration: 0.01s;
   }
 }
+
+/* the course switch under the game */
+.courses {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+}
+.courseBtn {
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted, #9fc0c8);
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.courseBtn:hover {
+  color: #fff;
+}
+.courseOn {
+  color: #102a33;
+  background: #c8f53b;
+}
+.courseOn:hover {
+  color: #102a33;
+}

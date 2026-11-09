@@ -18,6 +18,8 @@ import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { takeDailyLink } from "../shared/dailies";
 import { Lake, lakeDailyLive, type LakeMode } from "./lake/Lake";
+import { type CourseId } from "./lake/courses";
+import { loadCourse, saveCourse } from "./lake/coursePref";
 import { lakeStrings } from "./lake/strings";
 import { LakeParty, type PartyKind } from "./lake/LakeParty";
 import {
@@ -1757,7 +1759,10 @@ function GolfRaceStrip({
  */
 export function MiniGolf({ locale }: { locale: Locale }) {
   const [which, setWhich] = useState<{ screen: "lake" | "party" | "classic"; mode: string } | null>(null);
+  // the course the player picked (remembered); the Daily is always Lily Lake
+  const [want, setWant] = useState<CourseId>("lily");
   useEffect(() => {
+    setWant(loadCourse());
     if (new URLSearchParams(window.location.search).get("table")) setWhich({ screen: "party", mode: "online" });
     else if (takeDailyLink()) setWhich({ screen: lakeDailyLive() ? "lake" : "classic", mode: "daily" });
     else setWhich({ screen: "lake", mode: "easy" });
@@ -1768,7 +1773,22 @@ export function MiniGolf({ locale }: { locale: Locale }) {
     else setWhich({ screen: "lake", mode: m });
   };
   if (!which) return null;
-  if (which.screen === "party") return <LakeParty key="party" locale={locale} start={which.mode as PartyKind} onSwitch={go} />;
+  if (which.screen === "party") return <LakeParty key={`party-${want}`} locale={locale} start={which.mode as PartyKind} onSwitch={go} course={want} />;
   if (which.screen === "classic") return <Classic key="classic" locale={locale} start={which.mode} onSwitch={go} />;
-  return <Lake key="lake" locale={locale} start={which.mode as LakeMode} onSwitch={go} />;
+  const course: CourseId = which.mode === "daily" ? "lily" : want;
+  return (
+    <Lake
+      key={`lake-${course}`}
+      locale={locale}
+      start={which.mode as LakeMode}
+      onSwitch={go}
+      course={course}
+      want={want}
+      onCourse={(cid) => {
+        saveCourse(cid);
+        setWant(cid);
+        setWhich({ screen: "lake", mode: which.mode === "daily" ? "easy" : which.mode });
+      }}
+    />
+  );
 }
