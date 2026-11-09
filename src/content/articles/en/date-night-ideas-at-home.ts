@@ -7,7 +7,7 @@ const article: Article = {
   "seoTitle": "40 Date Night Ideas at Home for Couples | GameLake",
   "description": "40 easy date night ideas at home: cook together, play free two-player games, talk with question games and plan a movie night. Works for long distance too.",
   "published": "2026-11-08",
-  "updated": "2026-11-08",
+  "updated": "2026-11-10",
   "answer": "**Date night ideas at home** work best when they are simple, have one shared activity and phones are used for the game, not for scrolling. Below are 40 easy ideas in five groups: talk, play, cook, cozy and long distance, plus a quick plan for the evening. Want to start now? [Play Date Night Questions free online](/games/date-night-questions/).",
   "sections": [
     {
@@ -88,7 +88,7 @@ const article: Article = {
             "Make a shared playlist of songs from the year you met.",
             "Look through old photos and tell the story behind five of them.",
             "Plan your next trip on a map and write the first three stops.",
-            "Draw each other or write a short letter to open in a year.",
+            "Paint each other in [Draw Together](/games/draw-together/), on one canvas from two phones, or write a short letter to open in a year.",
             "Do a puzzle or a jigsaw together, like the daily jigsaw in the [daily hub](/daily/).",
             "Turn off the lights and light a candle for a no-screens hour."
           ]

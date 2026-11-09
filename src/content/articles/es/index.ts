@@ -150,6 +150,9 @@ import t_36QuestionsToFallInLove from "./36-questions-to-fall-in-love";
 import t_anniversaryQuestionsForCouples from "./anniversary-questions-for-couples";
 import t_dateNightQuestions from "./date-night-questions";
 import t_dateNightIdeasAtHome from "./date-night-ideas-at-home";
+import t_coupleDrawingIdeas from "./couple-drawing-ideas";
+import t_drawingPrompts from "./drawing-prompts";
+import t_virtualDateIdeas from "./virtual-date-ideas";
 import t_deepQuestionsForCouples from "./deep-questions-for-couples";
 import t_firstDateQuestions from "./first-date-questions";
 import t_flirtyQuestionsForCouples from "./flirty-questions-for-couples";
@@ -398,4 +401,7 @@ export const translations: TranslatedArticle[] = [
   t_flirtyGirl,
   t_flirtyGuy,
   t_dateNightIdeasAtHome,
+  t_coupleDrawingIdeas,
+  t_drawingPrompts,
+  t_virtualDateIdeas,
 ];

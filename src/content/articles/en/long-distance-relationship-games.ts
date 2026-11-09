@@ -7,7 +7,7 @@ const article: Article = {
   seoTitle: "Online Games for Long Distance Couples | GameLake",
   description: "18 free online games for long distance couples: question games and classics you open with one link, a video-call game night plan and games for texting.",
   published: "2026-11-07",
-  updated: "2026-11-07",
+  updated: "2026-11-10",
   answer: "The best **online games for long distance couples** let you play the same game at the same moment from two places, with one link and nothing to download. Start with [Long Distance Relationship Questions](/games/long-distance-relationship-questions/), a free card game made for couples who are apart, then add a quick round of This or That and a classic like 4 in a Row. Below are 18 free picks, how to set them up on a call, and a few games you can play over text.",
   sections: [
     {
@@ -52,6 +52,10 @@ const article: Article = {
             "**[Cribbage](/games/cribbage/)**: a classic card game for two, for couples who enjoy counting points together.",
             "**[Chess](/games/chess/)**: for a slow, thoughtful evening. Talk through your moves or keep a straight face."
           ]
+        },
+        {
+          "type": "p",
+          "text": "Rather make something than win something? In [Draw Together](/games/draw-together/) you both paint one canvas at the same time, each on your own phone, and save the picture at the end. More ideas in [virtual date ideas](/guides/virtual-date-ideas/)."
         }
       ]
     },

@@ -132,6 +132,9 @@ import t_yatzy_strategy from "./yatzy-strategy";
 import t_tripeaks_solitaire_strategy from "./tripeaks-solitaire-strategy";
 import t_questions_to_ask_your_crush from "./questions-to-ask-your-crush";
 import t_date_night_ideas_at_home from "./date-night-ideas-at-home";
+import t_couple_drawing_ideas from "./couple-drawing-ideas";
+import t_drawing_prompts from "./drawing-prompts";
+import t_virtual_date_ideas from "./virtual-date-ideas";
 
 export const translations: TranslatedArticle[] = [
   t_how_to_play_solitaire,
@@ -267,4 +270,7 @@ export const translations: TranslatedArticle[] = [
   t_tripeaks_solitaire_strategy,
   t_questions_to_ask_your_crush,
   t_date_night_ideas_at_home,
+  t_couple_drawing_ideas,
+  t_drawing_prompts,
+  t_virtual_date_ideas,
 ];
