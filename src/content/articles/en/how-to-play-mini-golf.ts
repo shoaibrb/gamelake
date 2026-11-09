@@ -153,9 +153,9 @@ const article: Article = {
           items: [
             "**Putting:** drag back from your ball, like a slingshot. The further you pull, the harder the putt; let go to putt. On a computer, the arrow keys aim and set the power, and Space putts.",
             "**Camera:** drag anywhere else to turn the camera, and pinch (or use the mouse wheel) to zoom. 🔭 looks ahead up the course to the next hole, and ⟲ brings the camera back to your ball.",
-            "**Easy** is the front nine (holes 1–9), and when you finish you can keep going to holes 10–18. **Medium** is all 18 holes. **Hard** is all 18, and the ball is picked up after 6 strokes instead of 8. In every mode an arrow shows your aim and power: green is soft, yellow medium, red full.",
+            "**Easy** is the front nine (holes 1–9), and when you finish you can keep going to holes 10–18. **Medium** is all 18 holes. **Hard** is all 18, and the ball is picked up after 6 strokes instead of 8. On Easy, dots also show where the ball will roll and the cups pull it in from further away. On Easy and Medium the arrow's colour shows the power (green soft, yellow medium, red full); on Hard it's plain white, and the windmills and logs move faster.",
             "**Daily:** six holes in a row from the course, the same for everyone each day, so you can compare scores.",
-            "**Party:** choose Online and share the link to putt the same hole as up to 8 players at once, with a timer on each hole (Hops fills empty seats), or Party vs Hops to play the same game offline. Balls knock each other about, and ? boxes add sabotage: Freeze, Gust, Fog and Swap. **Classic** keeps the original 2D game for 2–4 players on one device.",
+            "**Party:** choose Online and share the link to putt the same hole as up to 8 players at once, with a timer on each hole (Hops fills empty seats), or Party vs Hops to play the same game offline. Balls knock each other about, and ? boxes add sabotage: Freeze, Gust, Fog and Swap.",
             "**Teach me:** Hops plans a putt with the real physics, draws the line on the course and explains it. Rounds where Teach me helped count as practice.",
           ],
         },

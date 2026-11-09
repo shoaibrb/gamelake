@@ -34,6 +34,7 @@ import {
   mulligan,
   newCard,
   playShot,
+  roll,
   scoreName,
   starsFor,
   total,
@@ -73,7 +74,20 @@ const ITEM_ICON: Record<Item, string> = {
 };
 /** Hops plans his putt this many ticks ahead (thinking time + a tap). */
 const TEACH_AHEAD = 180;
-const COURSE = LILY_LAKE;
+/**
+ * The course the current mode plays. Same holes and pars everywhere; Easy's cups pull the ball in from further
+ * away, Hard's windmills and sliding logs turn and slide faster.
+ */
+const EASY_COURSE: Hole[] = LILY_LAKE.map((h) => ({ ...h, cupK: 1.35 }));
+const HARD_COURSE: Hole[] = LILY_LAKE.map((h) => ({
+  ...h,
+  millsC: h.millsC.map((m) => ({ ...m, period: Math.round(m.period * 0.72) })),
+  movers: h.movers?.map((m) => ({ ...m, period: Math.round(m.period * 0.72) })),
+}));
+const courseFor = (md: LakeMode): Hole[] => (md === "easy" ? EASY_COURSE : md === "hard" ? HARD_COURSE : LILY_LAKE);
+let COURSE: Hole[] = LILY_LAKE;
+/** Easy's dotted preview: how far along the real roll it reaches. */
+const PREVIEW = 3.6;
 
 type Save = {
   mode: LakeMode;
@@ -366,6 +380,9 @@ export function Lake({
       gg.armed = null;
       gg.pending = null;
       gg.coached = sv?.coached ?? gg.teach;
+      COURSE = courseFor(md);
+      scn.current?.setCourse(COURSE);
+      gg.guideKey = "";
       const holes = hs ?? holesFor(md);
       gg.card = sv
         ? sv.card
@@ -379,11 +396,11 @@ export function Lake({
       setBest(store<number>(bestKey(md)));
       scn.current?.trailTo(null);
       if (scn.current) loadHole(!glide);
-      say("idle", pick(t.hop.start));
+      say("idle", md === "daily" || sv ? pick(t.hop.start) : lt.modeTip[md]);
       syncHud();
       if (!sv) store(SAVE, null);
     },
-    [loadHole, say, syncHud, t],
+    [loadHole, say, syncHud, t, lt],
   );
 
   // its own island music while the course is open
@@ -422,6 +439,7 @@ export function Lake({
         const low = (navigator.hardwareConcurrency ?? 8) <= 3;
         const t0 = performance.now();
         scn.current = new LakeScene(canvas.current, COURSE, { low });
+        scn.current.setCourse(COURSE);
         (window as unknown as { __lakeBuildMs?: number }).__lakeBuildMs =
           Math.round(performance.now() - t0);
         loadHole(true);
@@ -893,7 +911,18 @@ export function Lake({
       if (aim && !rl && !gg.busy) {
         const a = Math.round(aim.a) % ANG;
         const r = (a / ANG) * Math.PI * 2;
-        sc.setAim(h, { x: gg.card.x, y: gg.card.y, a: r, p: aim.p, guide: null, guideLen: 0 });
+        // Easy: the first stretch of the real roll as dots (redone when the aim, power or obstacles move)
+        let guide: Float32Array | null = null;
+        if (gg.mode === "easy") {
+          const p = Math.max(1, Math.round(aim.p * POW));
+          const key = `${a}:${p}:${gg.armed}:${Math.floor(gg.tick / 6)}`;
+          if (key !== gg.guideKey) {
+            gg.guideKey = key;
+            gg.guide = roll(h, gg.card.x, gg.card.y, { a, p, t: Math.floor(gg.tick), item: gg.armed }, true, gg.card.took).path;
+          }
+          guide = gg.guide;
+        }
+        sc.setAim(h, { x: gg.card.x, y: gg.card.y, a: r, p: aim.p, guide, guideLen: PREVIEW, plain: gg.mode === "hard" });
       } else sc.setAim(h, null);
       setMusicIntensity(rl ? 0.6 : gg.busy ? 0.8 : 0.15);
       gg.sunk = gg.sunk > 0 ? Math.min(1, gg.sunk + dt / 300) : 0;
@@ -1240,7 +1269,6 @@ export function Lake({
     { id: "daily", label: c.daily, daily: true, done: dailyDone },
     { id: "hops", label: lt.party.vsHops },
     ...(embedded ? [] : [{ id: "online", label: o.online }]),
-    { id: "classic", label: lt.classic },
   ];
 
   return (
@@ -1347,13 +1375,6 @@ export function Lake({
           {no3d && (
             <div className={s.loading}>
               <p>{lt.no3d}</p>
-              <button
-                type="button"
-                className={s.classicBig}
-                onClick={() => onSwitch("classic")}
-              >
-                {lt.classic}
-              </button>
             </div>
           )}
           {ready && holeIdx !== null && (

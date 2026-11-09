@@ -99,6 +99,8 @@ type TubeC = Tube & { ux: number; uy: number; vx: number; vy: number };
 
 /** A hole ready to play: its pieces as segments and its things with their directions worked out. */
 export type Hole = HoleDef & {
+  /** Easy mode: the cup pulls the ball in from further away (× its reach). */
+  cupK?: number;
   segs: Seg[];
   millsC: MillC[];
   padsC: PadC[];
@@ -263,8 +265,9 @@ export function stepBall(h: Hole, b: BallState, tick: number): "cup" | "water" |
   const ghost = b.item === "ghost";
   const sticky = b.item === "sticky";
   const magnet = b.item === "magnet";
-  const capR = magnet ? CUP_R * 1.9 : CUP_R;
-  const capV = magnet ? CAPTURE * 1.5 : CAPTURE;
+  const ck = h.cupK ?? 1;
+  const capR = magnet ? CUP_R * 1.9 : CUP_R * ck;
+  const capV = magnet ? CAPTURE * 1.5 : CAPTURE * (1 + (ck - 1) * 0.6);
   const events = b.events;
   const k = b.k;
   const note = (e: EvKind, s: number, i?: number) => {

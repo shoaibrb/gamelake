@@ -154,9 +154,9 @@ const article: TranslatedArticle = {
           items: [
             "**Tacar:** arraste para trás a partir da sua bola, como um estilingue. Quanto mais você puxa, mais forte a tacada; solte para tacar. No computador, as setas miram e escolhem a força, e Espaço dá a tacada.",
             "**Câmera:** arraste em qualquer outro lugar para girar a câmera e faça pinça (ou use a rodinha do mouse) para o zoom. 🔭 olha à frente, até o próximo buraco, e ⟲ traz a câmera de volta para a sua bola.",
-            "**Fácil** são os 9 primeiros buracos (do 1 ao 9), e ao terminar você pode continuar nos buracos 10–18. **Médio** são os 18 buracos. **Difícil** são os 18, e a bola é recolhida depois de 6 tacadas em vez de 8. Em todos os modos uma seta mostra a mira e a força: verde é fraca, amarelo média e vermelho no máximo.",
+            "**Fácil** são os 9 primeiros buracos (do 1 ao 9), e ao terminar você pode continuar nos buracos 10–18. **Médio** são os 18 buracos. **Difícil** são os 18, e a bola é recolhida depois de 6 tacadas em vez de 8. No Fácil, pontinhos também mostram por onde a bola vai rolar e os buracos a puxam de mais longe. No Fácil e no Médio a cor da seta mostra a força (verde fraca, amarelo média, vermelho no máximo); no Difícil ela é branca, e os moinhos e troncos andam mais rápido.",
             "**Diário:** seis buracos em sequência do percurso, os mesmos para todo mundo a cada dia, para comparar pontuações.",
-            "**Festa:** escolha Online e compartilhe o link para jogar o mesmo buraco com até 8 jogadores ao mesmo tempo, com tempo por buraco (o Hops ocupa os lugares vazios), ou Festa com o Hops para jogar o mesmo offline. As bolas batem umas nas outras e as caixas ? trazem sabotagens: Congelar, Rajada, Neblina e Troca. O **Clássico** mantém o jogo original em 2D para 2–4 jogadores no mesmo aparelho.",
+            "**Festa:** escolha Online e compartilhe o link para jogar o mesmo buraco com até 8 jogadores ao mesmo tempo, com tempo por buraco (o Hops ocupa os lugares vazios), ou Festa com o Hops para jogar o mesmo offline. As bolas batem umas nas outras e as caixas ? trazem sabotagens: Congelar, Rajada, Neblina e Troca.",
             "**Me ensina:** o Hops planeja uma tacada com a física real, desenha a linha no campo e explica. Rodadas em que o Me ensina ajudou contam como treino.",
           ],
         },

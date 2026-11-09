@@ -26,7 +26,7 @@ const S = 1000;
 const SKY = "#bdeefa";
 
 export type BallView = { x: number; y: number; color: string; visible: boolean; ring?: boolean; sunk?: number; ice?: boolean; h?: number; ghost?: boolean };
-export type AimView = { x: number; y: number; a: number; p: number; guide: Float32Array | null; guideLen: number } | null;
+export type AimView = { x: number; y: number; a: number; p: number; guide: Float32Array | null; guideLen: number; plain?: boolean } | null;
 
 type Poly = { X: number; Y: number }[];
 
@@ -110,8 +110,8 @@ export class LakeScene {
   camera: THREE.PerspectiveCamera;
   private sun: THREE.DirectionalLight;
   private course: Hole[];
-  private mills: { m: Hole["millsC"][number]; sails: THREE.Group }[] = [];
-  private movers: { m: NonNullable<Hole["movers"]>[number]; mesh: THREE.Object3D; h: number }[] = [];
+  private mills: { m: Hole["millsC"][number]; sails: THREE.Group; hi: number; k: number }[] = [];
+  private movers: { m: NonNullable<Hole["movers"]>[number]; mesh: THREE.Object3D; h: number; hi: number; k: number }[] = [];
   private boxes: THREE.Mesh[][] = [];
   private water: THREE.Mesh;
   private ballMeshes: { ball: THREE.Mesh; ring: THREE.Mesh; ice: THREE.Mesh }[] = [];
@@ -181,7 +181,12 @@ export class LakeScene {
     this.trail = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.55 }));
     this.trail.frustumCulled = false;
     sc.add(this.trail);
-    this.aimDots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.075, 10, 8), new THREE.MeshBasicMaterial({ color: "#ffffff" }), 60);
+    this.aimDots = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.1, 10, 8),
+      new THREE.MeshBasicMaterial({ color: "#ffffff", depthTest: false, transparent: true, opacity: 0.9 }),
+      60,
+    );
+    this.aimDots.renderOrder = 19;
     this.aimDots.count = 0;
     this.aimDots.frustumCulled = false;
     sc.add(this.aimDots);
@@ -558,7 +563,7 @@ export class LakeScene {
     // windmills: a mill house over the lane. Its walls either side of the tunnel are the physics' two blocks;
     // a beam over the tunnel, a gabled roof, and four sails on the tee side that sweep down across the tunnel
     // mouth (a sail is down exactly when the physics closes the gap).
-    for (const m of h.millsC) {
+    for (const [mk, m] of h.millsC.entries()) {
       const g = new THREE.Group();
       const hh = heightAt(h, m.x, m.y);
       const width = m.gap + m.side * 2;
@@ -616,9 +621,9 @@ export class LakeScene {
       g.rotation.y = Math.atan2(m.uy, m.ux);
       g.position.copy(W3(m.x, m.y, hh));
       this.add(g);
-      this.mills.push({ m, sails });
+      this.mills.push({ m, sails, hi: index, k: mk });
     }
-    for (const mv of h.movers ?? []) {
+    for (const [vk, mv] of (h.movers ?? []).entries()) {
       const hh = heightAt(h, mv.a.x, mv.a.y);
       const log = new THREE.Group();
       const body = new THREE.Mesh(new THREE.CylinderGeometry(mv.hy, mv.hy, mv.hx * 2, 16), this.mats.log);
@@ -631,7 +636,7 @@ export class LakeScene {
         log.add(end);
       }
       this.add(log);
-      this.movers.push({ m: mv, mesh: log, h: hh + mv.hy });
+      this.movers.push({ m: mv, mesh: log, h: hh + mv.hy, hi: index, k: vk });
     }
     for (const tb of h.tubesC) {
       // the two hollow logs, exactly where the physics has them (solid, open at one end): the way in lies beyond
@@ -838,8 +843,45 @@ export class LakeScene {
     this.arrow.rotation.set(0, yaw, 0);
     this.arrowHead.position.copy(W3(aim.x + dx * (start + shaft), aim.y + dy * (start + shaft), h));
     this.arrowHead.rotation.set(0, yaw, 0);
-    (this.arrow.material as THREE.MeshBasicMaterial).color.set(col);
-    (this.arrowHead.material as THREE.MeshBasicMaterial).color.set(col);
+    (this.arrow.material as THREE.MeshBasicMaterial).color.set(aim.plain ? "#ffffff" : col);
+    (this.arrowHead.material as THREE.MeshBasicMaterial).color.set(aim.plain ? "#ffffff" : col);
+    // Easy: dots along where the ball really rolls (bounces included), carrying on from the arrow's tip
+    const g = aim.guide;
+    if (g && g.length >= 4) {
+      const m4 = new THREE.Matrix4();
+      const step = 0.46;
+      let walked = 0;
+      // from just past the arrow's tip, for guideLen more
+      let next = start + shaft + 0.75;
+      const until = next + aim.guideLen;
+      let n = 0;
+      for (let k = 1; k < g.length / 2 && n < 60; k++) {
+        const x0 = g[k * 2 - 2],
+          y0 = g[k * 2 - 1],
+          x1 = g[k * 2],
+          y1 = g[k * 2 + 1];
+        const sl = Math.hypot(x1 - x0, y1 - y0);
+        while (sl > 0 && next <= walked + sl && next <= until && n < 60) {
+          const f = (next - walked) / sl;
+          const px = x0 + (x1 - x0) * f,
+            py = y0 + (y1 - y0) * f;
+          const sz = 1 - ((next - (until - aim.guideLen)) / aim.guideLen) * 0.5;
+          m4.makeScale(sz, sz, sz).setPosition(W3(px, py, heightAt(hole, px, py) + 0.09));
+          this.aimDots.setMatrixAt(n++, m4);
+          next += step;
+        }
+        walked += sl;
+        if (walked > until) break;
+      }
+      this.aimDots.count = n;
+      this.aimDots.instanceMatrix.needsUpdate = true;
+    }
+  }
+
+  /** Swap in the same course with other timings (Hard: faster windmills and logs). Same holes, same order. */
+  setCourse(course: Hole[]) {
+    for (const e of this.mills) e.m = course[e.hi].millsC[e.k];
+    for (const e of this.movers) e.m = course[e.hi].movers![e.k];
   }
 
   setLesson(hole: Hole, path: Float32Array | null) {

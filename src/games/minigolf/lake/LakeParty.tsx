@@ -812,7 +812,6 @@ export function LakeParty({ locale, start, onSwitch }: { locale: Locale; start: 
     { id: "daily", label: c.daily, daily: true },
     { id: "hops", label: pt.vsHops },
     ...onlineMode(table, embedded, "online", o.online),
-    { id: "classic", label: lt.classic },
   ];
   const n = hud?.cur.length ?? 0;
   const order = Array.from({ length: n }, (_, k) => k).sort((a, b) => (hud!.tot[a] - hud!.tot[b]) || a - b);
@@ -887,9 +886,6 @@ export function LakeParty({ locale, start, onSwitch }: { locale: Locale; start: 
           {no3d && (
             <div className={s.loading}>
               <p>{lt.no3d}</p>
-              <button type="button" className={s.classicBig} onClick={() => onSwitch("classic")}>
-                {lt.classic}
-              </button>
             </div>
           )}
           {/* name tags */}

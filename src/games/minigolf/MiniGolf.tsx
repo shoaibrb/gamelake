@@ -516,7 +516,7 @@ function Classic({ locale, start, onSwitch }: { locale: Locale; start: string; o
       sv.cards?.some((cd) => cd.hole < sv.ids.length)
     ) {
       begin(sv.mode, sv.cards.length, sv);
-    } else begin(deep ? "daily" : start === "classic" ? "easy" : "party");
+    } else begin("daily");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -1286,8 +1286,6 @@ function Classic({ locale, start, onSwitch }: { locale: Locale; start: string; o
     { id: "daily", label: c.daily, daily: true, done: dailyDone },
     { id: "hops", label: lakeStrings[locale].party.vsHops },
     ...(embedded ? [] : [{ id: "online", label: o.online }]),
-    { id: "classic", label: lakeStrings[locale].classic },
-    { id: "party", label: t.party },
   ];
 
   const parTotal = hud.ids.length
@@ -1304,23 +1302,15 @@ function Classic({ locale, start, onSwitch }: { locale: Locale; start: string; o
       locale={locale}
       scene="snake-water"
       modes={modes}
-      mode={mode === "easy" || mode === "medium" || mode === "hard" ? "classic" : mode}
+      mode={mode}
       onMode={(m) => {
-        // the 3D Lake Course has the solo modes (and the Daily once it moves there)
-        if (m === "easy" || m === "medium" || m === "hard" || m === "hops" || m === "online" || (m === "daily" && lakeDailyLive())) {
+        // the old 2D game only runs the Daily until it moves to the 3D course; every other mode is the Lake Course
+        if (m !== "daily" || lakeDailyLive()) {
           if (race) table.leave();
           onSwitch(m);
           return;
         }
-        if (m === "classic") m = "easy";
-        if (race && m !== "race") table.leave();
-        if (m === "race") table.setProblem(null);
-        if (m === "party") {
-          begin("party", 2);
-          setPartyPick(true);
-          return;
-        }
-        begin(m as Mode);
+        begin("daily");
       }}
       stats={
         <>
@@ -1762,8 +1752,8 @@ function GolfRaceStrip({
 }
 
 /**
- * Mini Golf: the 3D Lake Course (solo), its party (vs Hops, or online for up to 8: the table runs it), and the
- * old game as "Classic" (its own solo holes and 2–4 players on one device).
+ * Mini Golf: the 3D Lake Course (solo) and its party (vs Hops, or online for up to 8: the table runs it). The old
+ * 2D game ("Classic") is gone except as the Daily until LAKE_DAILY_FROM (then this file's Classic can be deleted).
  */
 export function MiniGolf({ locale }: { locale: Locale }) {
   const [which, setWhich] = useState<{ screen: "lake" | "party" | "classic"; mode: string } | null>(null);
@@ -1774,7 +1764,7 @@ export function MiniGolf({ locale }: { locale: Locale }) {
   }, []);
   const go = (m: string) => {
     if (m === "hops" || m === "online") setWhich({ screen: "party", mode: m });
-    else if (m === "classic" || m === "party" || (m === "daily" && !lakeDailyLive())) setWhich({ screen: "classic", mode: m });
+    else if (m === "daily" && !lakeDailyLive()) setWhich({ screen: "classic", mode: m });
     else setWhich({ screen: "lake", mode: m });
   };
   if (!which) return null;

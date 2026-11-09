@@ -154,9 +154,9 @@ const article: TranslatedArticle = {
           items: [
             "**Tirare:** trascina all'indietro dalla tua pallina, come una fionda. Più tiri indietro, più forte è il colpo; lascia per tirare. Al computer le frecce mirano e regolano la forza, e Spazio tira.",
             "**Telecamera:** trascina in qualsiasi altro punto per girare la telecamera e pizzica (o usa la rotellina) per lo zoom. 🔭 guarda avanti, verso la buca successiva, e ⟲ riporta la telecamera sulla tua pallina.",
-            "**Facile** sono le prime 9 buche (dalla 1 alla 9), e alla fine puoi continuare con le buche 10–18. **Medio** sono tutte e 18. **Difficile** sono tutte e 18, e la pallina viene raccolta dopo 6 colpi invece di 8. In ogni modalità una freccia mostra mira e forza: verde è leggero, giallo medio, rosso al massimo.",
+            "**Facile** sono le prime 9 buche (dalla 1 alla 9), e alla fine puoi continuare con le buche 10–18. **Medio** sono tutte e 18. **Difficile** sono tutte e 18, e la pallina viene raccolta dopo 6 colpi invece di 8. In Facile dei puntini mostrano anche dove rotolerà la pallina e le buche la attirano da più lontano. In Facile e Medio il colore della freccia indica la forza (verde leggero, giallo medio, rosso al massimo); in Difficile è bianca, e mulini e tronchi vanno più veloci.",
             "**Ogni giorno:** sei buche di fila del percorso, uguali per tutti ogni giorno, così puoi confrontare i punteggi.",
-            "**Festa:** scegli Online e condividi il link per giocare la stessa buca con fino a 8 giocatori insieme, con un tempo per buca (Hops occupa i posti liberi), oppure Festa con Hops per lo stesso gioco offline. Le palline si urtano e le casse ? aggiungono dispetti: Gelo, Raffica, Nebbia e Scambio. **Classico** tiene il gioco originale in 2D per 2–4 giocatori sullo stesso dispositivo.",
+            "**Festa:** scegli Online e condividi il link per giocare la stessa buca con fino a 8 giocatori insieme, con un tempo per buca (Hops occupa i posti liberi), oppure Festa con Hops per lo stesso gioco offline. Le palline si urtano e le casse ? aggiungono dispetti: Gelo, Raffica, Nebbia e Scambio.",
             "**Insegnami:** Hops prepara un tiro con la vera fisica, disegna la linea sul percorso e te lo spiega. I giri in cui Insegnami ti ha aiutato contano come allenamento.",
           ],
         },

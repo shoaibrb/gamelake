@@ -154,9 +154,9 @@ const article: TranslatedArticle = {
           items: [
             "**Vuruş:** topundan geriye doğru, sapan gibi sürükle. Ne kadar çok çekersen vuruş o kadar güçlü olur; vurmak için bırak. Bilgisayarda ok tuşları nişan alır ve gücü ayarlar, Boşluk vurur.",
             "**Kamera:** kamerayı çevirmek için başka herhangi bir yeri sürükle, yakınlaştırmak için iki parmakla sıkıştır (ya da fare tekerleğini kullan). 🔭 ileriye, sıradaki deliğe bakar; ⟲ kamerayı topuna geri getirir.",
-            "**Kolay** ilk 9 deliktir (1–9) ve bitirince 10–18. deliklerle devam edebilirsin. **Orta** 18 deliğin tamamıdır. **Zor** yine 18 deliktir ve top 8 yerine 6 vuruştan sonra alınır. Her modda bir ok nişanı ve gücü gösterir: yeşil hafif, sarı orta, kırmızı tam güç.",
+            "**Kolay** ilk 9 deliktir (1–9) ve bitirince 10–18. deliklerle devam edebilirsin. **Orta** 18 deliğin tamamıdır. **Zor** yine 18 deliktir ve top 8 yerine 6 vuruştan sonra alınır. Kolay'da noktalar ayrıca topun nereden yuvarlanacağını gösterir ve delikler topu daha uzaktan çeker. Kolay ve Orta'da okun rengi gücü gösterir (yeşil hafif, sarı orta, kırmızı tam güç); Zor'da ok beyazdır, yel değirmenleri ve kütükler daha hızlı döner.",
             "**Günlük:** parkurdan art arda altı delik; her gün herkes için aynıdır, böylece skorları karşılaştırabilirsin.",
-            "**Parti:** Çevrimiçi'yi seçip bağlantıyı paylaş ve 8 oyuncuya kadar aynı deliği aynı anda oyna; her deliğin bir süresi var, boş koltukları Hops doldurur. Ya da aynı oyunu çevrimdışı oynamak için Hops ile parti'yi seç. Toplar birbirine çarpar, ? kutuları sabotaj ekler: Dondur, Rüzgâr, Sis ve Takas. **Klasik** ise eski 2D oyunu tek cihazda 2–4 oyuncu için tutar.",
+            "**Parti:** Çevrimiçi'yi seçip bağlantıyı paylaş ve 8 oyuncuya kadar aynı deliği aynı anda oyna; her deliğin bir süresi var, boş koltukları Hops doldurur. Ya da aynı oyunu çevrimdışı oynamak için Hops ile parti'yi seç. Toplar birbirine çarpar, ? kutuları sabotaj ekler: Dondur, Rüzgâr, Sis ve Takas.",
             "**Öğret:** Hops gerçek fizikle bir vuruş planlar, çizgiyi sahaya çizer ve açıklar. Öğret'in yardım ettiği turlar alıştırma sayılır.",
           ],
         },

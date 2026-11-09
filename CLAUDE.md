@@ -111,8 +111,11 @@ sand, ponds, posts, windmills `millAt`, sliding logs `moverAt`, hollow logs (tub
 ghost/magnet/sticky/mulligan), `course.ts` (Lily Lake: 18 holes laid out one after another on one map), `brain.ts` (Teach me,
 par checker, later bots), `scene.ts` (the 3D picture, built from the same numbers: never draw a rail or obstacle that isn't in
 the engine), `Lake.tsx` (modes Easy = front 9, Medium/Hard = 18, Daily = 6 holes in a row from 2026-11-11 via `dailyHoles`;
-before that the Daily stays Classic). The old 2D game is `Classic` in `MiniGolf.tsx` (2–4 players on one device, its own solo
-holes; its online race is gone); `MiniGolf` switches between Lake, Party and Classic. Pars come from the checker (bot with human-sized aim/power errors): re-run it after
+before that the Daily stays Classic). Difficulty: Easy (`EASY_COURSE`, `cupK` 1.35: wider cup pull, plus dots along the real
+roll past the arrow tip), Medium (arrow with power colours), Hard (`HARD_COURSE`: mills/logs periods ×0.72, plain white arrow,
+picked up after 6); same holes and pars, `scene.setCourse` swaps the timings. The old 2D game (`Classic` in `MiniGolf.tsx`)
+has no tab any more and only runs the Daily until 2026-11-11; after that its code (and `GolfDiagram`) can be deleted.
+`MiniGolf` switches between Lake and Party. Pars come from the checker (bot with human-sized aim/power errors): re-run it after
 changing a hole. Guide diagrams: `kind: "lakegolf"` (`LakeGolfDiagram.tsx`, rolled with the real engine).
 Party (stage 2, Nov 2026): `party.ts` is one deterministic sim shared by the table and the page: up to 8 balls on the same hole at once,
 a timer per hole (`holeSeconds`), ball-to-ball knocks, ? boxes with the solo items plus sabotage (Freeze, Gust, Fog, Swap), Hops bots

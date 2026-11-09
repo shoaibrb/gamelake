@@ -28,6 +28,8 @@ export type LakeStrings = {
   help: string;
   helpDesk: string;
   front: string;
+  /** What each difficulty changes (Hops says it when you pick one). */
+  modeTip: { easy: string; medium: string; hard: string };
   full: string;
   daily: string;
   classic: string;
@@ -76,6 +78,11 @@ const en: LakeStrings = {
   holes: ["First Putt", "Lily Bend", "Plank Bridge", "Bumper Bend", "Little Hill", "Sand Trap", "The Windmill", "Log Tunnel", "Lily Pond", "Speed Lane", "Zig Zag", "Island Green", "Twin Mills", "Slick Dock", "The Valley", "Rolling Logs", "The Long Way", "Grand Finale"],
   help: "Drag back from your ball to aim and set the power, then let go. Drag anywhere else to turn the camera, pinch to zoom. Roll through ? boxes for items.",
   helpDesk: "Drag back from your ball to aim and set the power, then let go. Drag anywhere else to turn the camera, scroll to zoom. Arrow keys aim too, Space putts. Roll through ? boxes for items.",
+  modeTip: {
+    easy: "Easy: dots show where your ball will roll, and the cups pull it in from further away.",
+    medium: "Medium: just the arrow. Read the slopes yourself.",
+    hard: "Hard: a plain arrow with no power colours, faster windmills and logs, and you're picked up after 6.",
+  },
   front: "Front 9",
   full: "18 holes",
   daily: "Today's 6 holes",
@@ -97,7 +104,7 @@ const en: LakeStrings = {
   turnHint: "Drag the course to turn the camera",
   picked: (n) => `That's ${n}. Hops picks the ball up: on to the next hole!`,
   loading: "Building the course…",
-  no3d: "This browser can't show the 3D course. Classic mini golf works everywhere.",
+  no3d: "This browser can't show the 3D course. Turn on hardware acceleration in its settings, or try another browser.",
   teach: {
     tube: "Roll it into the hollow log: it comes out right by the cup.",
     pad: "The speed pad carries it up the slope.",
@@ -137,6 +144,11 @@ const es: LakeStrings = {
   holes: ["Primer golpe", "Curva del nenúfar", "Puente de tablas", "Curva de rebotes", "Colinita", "Trampa de arena", "El molino", "Túnel del tronco", "Estanque", "Carril rápido", "Zigzag", "Green isla", "Molinos gemelos", "Muelle resbaladizo", "El valle", "Troncos rodantes", "El camino largo", "Gran final"],
   help: "Arrastra hacia atrás desde tu bola para apuntar y elegir la fuerza, y suelta. Arrastra en otro sitio para girar la cámara y pellizca para hacer zoom. Pasa por las cajas ? para conseguir objetos.",
   helpDesk: "Arrastra hacia atrás desde tu bola para apuntar y elegir la fuerza, y suelta. Arrastra en otro sitio para girar la cámara y usa la rueda para el zoom. También apuntas con las flechas y golpeas con Espacio. Pasa por las cajas ? para conseguir objetos.",
+  modeTip: {
+    easy: "Fácil: unos puntos muestran por dónde rodará tu bola, y los hoyos la atraen desde más lejos.",
+    medium: "Medio: solo la flecha. Las cuestas las lees tú.",
+    hard: "Difícil: una flecha sin colores de fuerza, molinos y troncos más rápidos, y te recogen la bola tras 6 golpes.",
+  },
   front: "9 hoyos",
   full: "18 hoyos",
   daily: "Los 6 hoyos de hoy",
@@ -158,7 +170,7 @@ const es: LakeStrings = {
   turnHint: "Arrastra el campo para girar la cámara",
   picked: (n) => `Ya van ${n}. Hops recoge la bola: ¡al siguiente hoyo!`,
   loading: "Construyendo el recorrido…",
-  no3d: "Este navegador no puede mostrar el recorrido en 3D. El minigolf clásico funciona en todas partes.",
+  no3d: "Este navegador no puede mostrar el recorrido en 3D. Activa la aceleración por hardware en sus ajustes o prueba otro navegador.",
   teach: {
     tube: "Métela en el tronco hueco: sale justo al lado del hoyo.",
     pad: "El acelerador la sube por la cuesta.",
@@ -198,6 +210,11 @@ const pt: LakeStrings = {
   holes: ["Primeira tacada", "Curva da vitória-régia", "Ponte de tábuas", "Curva dos batentes", "Morrinho", "Armadilha de areia", "O moinho", "Túnel do tronco", "Lagoa", "Pista veloz", "Zigue-zague", "Green ilha", "Moinhos gêmeos", "Cais escorregadio", "O vale", "Troncos rolantes", "O caminho longo", "Grande final"],
   help: "Arraste para trás a partir da sua bola para mirar e escolher a força, e solte. Arraste em outro lugar para girar a câmera e faça pinça para o zoom. Passe pelas caixas ? para ganhar itens.",
   helpDesk: "Arraste para trás a partir da sua bola para mirar e escolher a força, e solte. Arraste em outro lugar para girar a câmera e use a rodinha para o zoom. As setas também miram e Espaço dá a tacada. Passe pelas caixas ? para ganhar itens.",
+  modeTip: {
+    easy: "Fácil: pontinhos mostram por onde a bola vai rolar, e os buracos a puxam de mais longe.",
+    medium: "Médio: só a seta. As rampas você lê sozinho.",
+    hard: "Difícil: uma seta sem cores de força, moinhos e troncos mais rápidos, e a bola é recolhida depois de 6 tacadas.",
+  },
   front: "9 buracos",
   full: "18 buracos",
   daily: "Os 6 buracos de hoje",
@@ -219,7 +236,7 @@ const pt: LakeStrings = {
   turnHint: "Arraste o campo para girar a câmera",
   picked: (n) => `Já são ${n}. O Hops pega a bola: próximo buraco!`,
   loading: "Montando o campo…",
-  no3d: "Este navegador não consegue mostrar o campo em 3D. O minigolfe clássico funciona em qualquer lugar.",
+  no3d: "Este navegador não consegue mostrar o campo em 3D. Ative a aceleração de hardware nas configurações ou tente outro navegador.",
   teach: {
     tube: "Jogue no tronco oco: ela sai bem perto do buraco.",
     pad: "O acelerador leva a bola rampa acima.",
@@ -259,6 +276,11 @@ const tr: LakeStrings = {
   holes: ["İlk Vuruş", "Nilüfer Virajı", "Tahta Köprü", "Tampon Virajı", "Küçük Tepe", "Kum Tuzağı", "Yel Değirmeni", "Kütük Tüneli", "Nilüfer Havuzu", "Hız Şeridi", "Zikzak", "Ada Yeşili", "İkiz Değirmen", "Kaygan İskele", "Vadi", "Yuvarlanan Kütükler", "Uzun Yol", "Büyük Final"],
   help: "Topundan geriye sürükleyerek nişan al ve gücü ayarla, sonra bırak. Kamerayı çevirmek için başka bir yeri sürükle, yakınlaştırmak için iki parmakla sıkıştır. Eşya almak için ? kutularından geç.",
   helpDesk: "Topundan geriye sürükleyerek nişan al ve gücü ayarla, sonra bırak. Kamerayı çevirmek için başka bir yeri sürükle, yakınlaştırmak için tekerleği kullan. Ok tuşlarıyla da nişan alırsın, Boşluk vurur. Eşya almak için ? kutularından geç.",
+  modeTip: {
+    easy: "Kolay: noktalar topun nereden yuvarlanacağını gösterir, delikler de topu daha uzaktan çeker.",
+    medium: "Orta: sadece ok. Eğimleri sen okursun.",
+    hard: "Zor: güç renkleri olmayan düz bir ok, daha hızlı yel değirmenleri ve kütükler; 6 vuruştan sonra top alınır.",
+  },
   front: "9 delik",
   full: "18 delik",
   daily: "Bugünün 6 deliği",
@@ -280,7 +302,7 @@ const tr: LakeStrings = {
   turnHint: "Kamerayı çevirmek için sahayı sürükle",
   picked: (n) => `${n} oldu. Hops topu alıyor: sıradaki deliğe!`,
   loading: "Saha kuruluyor…",
-  no3d: "Bu tarayıcı 3D sahayı gösteremiyor. Klasik mini golf her yerde çalışır.",
+  no3d: "Bu tarayıcı 3D sahayı gösteremiyor. Ayarlarından donanım hızlandırmayı aç ya da başka bir tarayıcı dene.",
   teach: {
     tube: "Topu içi boş kütüğe sok: deliğin hemen yanından çıkar.",
     pad: "Hız pedi topu yokuş yukarı taşır.",
@@ -320,6 +342,11 @@ const fr: LakeStrings = {
   holes: ["Premier putt", "Virage du nénuphar", "Pont de planches", "Virage à rebonds", "Petite colline", "Piège de sable", "Le moulin", "Tunnel du tronc", "Mare aux nénuphars", "Voie rapide", "Zigzag", "Green île", "Moulins jumeaux", "Ponton glissant", "La vallée", "Troncs roulants", "Le long chemin", "Grand final"],
   help: "Tirez en arrière depuis votre balle pour viser et choisir la force, puis lâchez. Glissez ailleurs pour tourner la caméra, pincez pour zoomer. Passez dans les caisses ? pour gagner des objets.",
   helpDesk: "Tirez en arrière depuis votre balle pour viser et choisir la force, puis lâchez. Glissez ailleurs pour tourner la caméra, molette pour zoomer. Les flèches visent aussi, Espace tire. Passez dans les caisses ? pour gagner des objets.",
+  modeTip: {
+    easy: "Facile : des points montrent où la balle va rouler, et les trous l'attirent de plus loin.",
+    medium: "Moyen : juste la flèche. Les pentes, c'est à vous de les lire.",
+    hard: "Difficile : une flèche sans couleurs de puissance, des moulins et des rondins plus rapides, et la balle est ramassée après 6 coups.",
+  },
   front: "9 trous",
   full: "18 trous",
   daily: "Les 6 trous du jour",
@@ -341,7 +368,7 @@ const fr: LakeStrings = {
   turnHint: "Glissez le parcours pour tourner la caméra",
   picked: (n) => `Ça fait ${n}. Hops ramasse la balle : trou suivant !`,
   loading: "Construction du parcours…",
-  no3d: "Ce navigateur ne peut pas afficher le parcours en 3D. Le mini-golf classique fonctionne partout.",
+  no3d: "Ce navigateur ne peut pas afficher le parcours en 3D. Activez l'accélération matérielle dans ses réglages ou essayez un autre navigateur.",
   teach: {
     tube: "Envoyez-la dans le tronc creux : elle ressort juste à côté du trou.",
     pad: "L'accélérateur la fait monter la pente.",
@@ -381,6 +408,11 @@ const de: LakeStrings = {
   holes: ["Erster Putt", "Seerosenkurve", "Plankenbrücke", "Prallkurve", "Kleiner Hügel", "Sandfalle", "Die Windmühle", "Baumstammtunnel", "Seerosenteich", "Turbospur", "Zickzack", "Inselgrün", "Zwillingsmühlen", "Rutschiger Steg", "Das Tal", "Rollende Stämme", "Der lange Weg", "Großes Finale"],
   help: "Zieh von deinem Ball nach hinten, um zu zielen und die Stärke zu wählen, dann lass los. Zieh woanders, um die Kamera zu drehen, und zoome mit zwei Fingern. Roll durch ?-Kisten, um Extras zu bekommen.",
   helpDesk: "Zieh von deinem Ball nach hinten, um zu zielen und die Stärke zu wählen, dann lass los. Zieh woanders, um die Kamera zu drehen, und zoome mit dem Mausrad. Mit den Pfeiltasten zielst du auch, Leertaste puttet. Roll durch ?-Kisten, um Extras zu bekommen.",
+  modeTip: {
+    easy: "Leicht: Punkte zeigen, wohin dein Ball rollt, und die Löcher ziehen ihn von weiter weg herein.",
+    medium: "Mittel: nur der Pfeil. Die Hänge liest du selbst.",
+    hard: "Schwer: ein schlichter Pfeil ohne Kraftfarben, schnellere Windmühlen und Baumstämme, und nach 6 Schlägen wird der Ball aufgehoben.",
+  },
   front: "9 Löcher",
   full: "18 Löcher",
   daily: "Die 6 Löcher von heute",
@@ -402,7 +434,7 @@ const de: LakeStrings = {
   turnHint: "Zieh die Bahn, um die Kamera zu drehen",
   picked: (n) => `Das sind ${n}. Hops hebt den Ball auf: weiter zum nächsten Loch!`,
   loading: "Die Bahn wird gebaut…",
-  no3d: "Dieser Browser kann die 3D-Bahn nicht zeigen. Klassisches Minigolf läuft überall.",
+  no3d: "Dieser Browser kann die 3D-Bahn nicht zeigen. Schalte in den Einstellungen die Hardwarebeschleunigung ein oder probier einen anderen Browser.",
   teach: {
     tube: "Roll ihn in den hohlen Stamm: Er kommt direkt am Loch wieder heraus.",
     pad: "Das Turbofeld trägt ihn den Hang hinauf.",
@@ -442,6 +474,11 @@ const pl: LakeStrings = {
   holes: ["Pierwszy putt", "Zakręt lilii", "Mostek z desek", "Zakręt odbojników", "Mały pagórek", "Pułapka z piasku", "Wiatrak", "Tunel z pnia", "Staw z liliami", "Szybki pas", "Zygzak", "Zielona wyspa", "Bliźniacze wiatraki", "Śliski pomost", "Dolina", "Toczące się pnie", "Długa droga", "Wielki finał"],
   help: "Pociągnij do tyłu od swojej piłki, żeby wycelować i wybrać siłę, potem puść. Przeciągnij gdzie indziej, żeby obrócić kamerę, a dwoma palcami przybliż. Przetocz się przez skrzynki ?, żeby zdobyć przedmioty.",
   helpDesk: "Pociągnij do tyłu od swojej piłki, żeby wycelować i wybrać siłę, potem puść. Przeciągnij gdzie indziej, żeby obrócić kamerę, a kółkiem myszy przybliż. Strzałki też celują, Spacja uderza. Przetocz się przez skrzynki ?, żeby zdobyć przedmioty.",
+  modeTip: {
+    easy: "Łatwy: kropki pokazują, którędy potoczy się piłka, a dołki wciągają ją z większej odległości.",
+    medium: "Średni: tylko strzałka. Spadki czytasz sam.",
+    hard: "Trudny: zwykła strzałka bez kolorów siły, szybsze wiatraki i kłody, a po 6 uderzeniach piłka jest zabierana.",
+  },
   front: "9 dołków",
   full: "18 dołków",
   daily: "Dzisiejsze 6 dołków",
@@ -463,7 +500,7 @@ const pl: LakeStrings = {
   turnHint: "Przeciągnij pole, żeby obrócić kamerę",
   picked: (n) => `To już ${n}. Hops podnosi piłkę: następny dołek!`,
   loading: "Budujemy pole…",
-  no3d: "Ta przeglądarka nie pokaże pola w 3D. Klasyczny minigolf działa wszędzie.",
+  no3d: "Ta przeglądarka nie pokaże pola w 3D. Włącz w ustawieniach akcelerację sprzętową albo spróbuj innej przeglądarki.",
   teach: {
     tube: "Wtocz ją do pustego pnia: wyjdzie tuż przy dołku.",
     pad: "Przyspieszacz wniesie ją pod górę.",
@@ -503,6 +540,11 @@ const it: LakeStrings = {
   holes: ["Primo putt", "Curva della ninfea", "Ponte di assi", "Curva dei respingenti", "Collinetta", "Trappola di sabbia", "Il mulino", "Tunnel del tronco", "Stagno delle ninfee", "Corsia veloce", "Zigzag", "Green isola", "Mulini gemelli", "Pontile scivoloso", "La valle", "Tronchi rotolanti", "La strada lunga", "Gran finale"],
   help: "Trascina all'indietro dalla tua pallina per mirare e scegliere la forza, poi lascia. Trascina altrove per girare la telecamera, pizzica per lo zoom. Passa nelle casse ? per prendere oggetti.",
   helpDesk: "Trascina all'indietro dalla tua pallina per mirare e scegliere la forza, poi lascia. Trascina altrove per girare la telecamera, rotellina per lo zoom. Anche le frecce mirano, Spazio tira. Passa nelle casse ? per prendere oggetti.",
+  modeTip: {
+    easy: "Facile: dei puntini mostrano dove rotolerà la pallina, e le buche la attirano da più lontano.",
+    medium: "Medio: solo la freccia. Le pendenze le leggi tu.",
+    hard: "Difficile: una freccia senza colori di potenza, mulini e tronchi più veloci, e la pallina viene raccolta dopo 6 colpi.",
+  },
   front: "9 buche",
   full: "18 buche",
   daily: "Le 6 buche di oggi",
@@ -524,7 +566,7 @@ const it: LakeStrings = {
   turnHint: "Trascina il percorso per girare la telecamera",
   picked: (n) => `Siamo a ${n}. Hops raccoglie la pallina: alla prossima buca!`,
   loading: "Costruiamo il percorso…",
-  no3d: "Questo browser non riesce a mostrare il percorso in 3D. Il minigolf classico funziona ovunque.",
+  no3d: "Questo browser non riesce a mostrare il percorso in 3D. Attiva l'accelerazione hardware nelle impostazioni o prova un altro browser.",
   teach: {
     tube: "Mandala nel tronco cavo: esce proprio vicino alla buca.",
     pad: "L'acceleratore la porta su per la salita.",
