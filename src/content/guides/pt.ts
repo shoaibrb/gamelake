@@ -330,6 +330,31 @@ const pt: GuideSet = {
         ["Dá para jogar o jogo da memória com amigos?", "Sim. Escolha Amigos para 2 a 4 jogadores se revezando no mesmo aparelho, ou Online para jogar com amigos de qualquer lugar por link ou código, ou numa partida rápida."],
       ],
     },
+    drawtogether: {
+      intro:
+        "Jogue Desenhar juntos grátis: duas pessoas pintam o mesmo quadro ao mesmo tempo, cada uma no seu celular ou computador, e veem os traços uma da outra aparecerem ao vivo. Pincéis de verdade como aquarela, tinta a óleo, lápis e aerógrafo, tinta molhada que se mistura com o que já está lá e um link de convite grátis, sem cadastro. Também dá para pintar sozinho neste aparelho e salvar a imagem.",
+      howTo: [
+        "Escolha Online, crie uma mesa e mande o link para seu par. Quando ele abrir, vocês estão na mesma tela.",
+        "Escolha um pincel embaixo da tela e depois uma cor da roda, de uma paleta ou direto da pintura.",
+        "Pinte com o dedo, o mouse ou uma caneta. Os traços do seu par aparecem enquanto ele desenha, com o nome ao lado do pincel.",
+        "Desfazer só tira os seus traços. Em Tela e detalhes você escolhe se seu par pode apagar sua tinta e qual papel usar.",
+        "Toque em Salvar para guardar o quadro pronto no seu aparelho. Nada é enviado.",
+      ],
+      tips: [
+        "Comece com formas grandes e suaves com Aquarela ou Redondo macio e depois faça os detalhes por cima com a Caneta nanquim ou o Lápis.",
+        "Use o Esfumador onde duas cores se encontram para céus e pele suaves; a Tinta a óleo com mais Umidade se mistura ao ser arrastada.",
+        "Aproxime com dois dedos para os detalhes e toque em Ajustar para ver a pintura inteira de novo.",
+        "Sem ideia? Toque em Quer uma ideia? e o Hops sugere algo para vocês pintarem juntos.",
+        "Dividam o trabalho: um pinta o fundo, o outro o que fica na frente. É um jeito divertido de conversar sem palavras.",
+      ],
+      faq: [
+        ["Duas pessoas podem desenhar na mesma tela online?", "Sim. Escolha **Online**, crie uma mesa e mande o link. Cada um pinta no seu aparelho e vocês veem os traços um do outro enquanto são feitos, sem conta e sem app."],
+        ["Desenhar juntos é grátis?", "Sim, é grátis no navegador do celular, tablet ou computador. Não tem compras nem nada para instalar."],
+        ["Meu par pode apagar meu desenho?", "Só se você deixar. Em **Tela e detalhes** desligue *pode apagar meus traços* e a borracha dele não mexe na sua tinta. Desfazer nunca tira os traços do outro."],
+        ["Como salvo nosso desenho?", "Toque em **Salvar**. A imagem é feita no seu aparelho, com o papel escolhido, e salva ou compartilhada dali. Ela não é enviada para lugar nenhum."],
+        ["E se meu par sair?", "A pintura fica. Você pode continuar pintando sozinho ou convidar de novo, e a nova mesa começa com o mesmo quadro."],
+      ],
+    },
     thisorthat: {
       intro:
         "Jogue Isto ou Aquilo grátis online com seu par: escolha a carta de que mais gosta e adivinhe qual o outro escolheu. É um jeito leve e divertido de descobrir o quanto vocês se conhecem, ótimo entre os jogos para casais. Jogue em um só celular, juntos online por link ou experimente Os 5 de hoje, as mesmas cinco perguntas para todo mundo a cada dia. 100 perguntas em cinco pacotes: Dia a dia, Encontro, Viagens, Comida e Sonhos.",

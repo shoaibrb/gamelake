@@ -330,6 +330,31 @@ const fr: GuideSet = {
         ["Peut-on jouer entre amis ?", "Oui. Choisissez Entre amis pour 2 à 4 joueurs chacun leur tour sur le même appareil, ou En ligne pour jouer avec des amis où qu'ils soient grâce à un lien ou un code, ou en partie rapide."],
       ],
     },
+    drawtogether: {
+      intro:
+        "Jouez gratuitement à Dessiner à deux : deux personnes peignent le même tableau en même temps, chacune sur son téléphone ou son ordinateur, et voient les traits de l'autre apparaître en direct. De vrais pinceaux comme l'aquarelle, la peinture à l'huile, le crayon et l'aérographe, une peinture humide qui se mêle à ce qui est déjà là et un lien d'invitation gratuit, sans inscription. Vous pouvez aussi peindre seul sur cet appareil et enregistrer l'image.",
+      howTo: [
+        "Choisissez En ligne, créez une table et envoyez le lien à l'autre. Dès qu'il l'ouvre, vous êtes sur la même toile.",
+        "Choisissez un pinceau sous la toile, puis une couleur sur la roue, dans une palette ou directement dans le tableau.",
+        "Peignez au doigt, à la souris ou au stylet. Les traits de l'autre apparaissent pendant qu'il dessine, avec son nom près de son pinceau.",
+        "Annuler ne retire que vos traits. Dans Toile et détails, vous choisissez si l'autre peut effacer votre peinture et le papier à utiliser.",
+        "Touchez Enregistrer pour garder le tableau fini sur votre appareil. Rien n'est envoyé en ligne.",
+      ],
+      tips: [
+        "Posez d'abord de grandes formes douces à l'Aquarelle ou au Rond doux, puis ajoutez les détails à la Plume à encre ou au Crayon.",
+        "Passez l'Estompe là où deux couleurs se rejoignent pour des ciels et des peaux tout en douceur ; la Peinture à l'huile bien humide se mélange en la poussant.",
+        "Zoomez à deux doigts pour les détails et touchez Ajuster pour revoir tout le tableau.",
+        "En panne d'idée ? Touchez Une idée ? et Hops vous propose quelque chose à peindre ensemble.",
+        "Partagez le travail : l'un peint le fond, l'autre le sujet. Une jolie façon de se parler sans mots.",
+      ],
+      faq: [
+        ["Peut-on dessiner à deux sur la même toile en ligne ?", "Oui. Choisissez **En ligne**, créez une table et envoyez le lien. Chacun peint sur son appareil et vous voyez les traits de l'autre au fur et à mesure, sans compte ni appli."],
+        ["Dessiner à deux est-il gratuit ?", "Oui, c'est gratuit dans le navigateur sur téléphone, tablette et ordinateur. Pas d'achats, rien à installer."],
+        ["L'autre peut-il effacer mon dessin ?", "Seulement si vous le permettez. Dans **Toile et détails**, désactivez *peut effacer mes traits* : sa gomme épargnera votre peinture. Annuler ne retire jamais les traits de l'autre."],
+        ["Comment enregistrer notre dessin ?", "Touchez **Enregistrer**. L'image est créée sur votre appareil, avec le papier choisi, puis enregistrée ou partagée. Elle n'est envoyée nulle part."],
+        ["Que se passe-t-il si l'autre s'en va ?", "Le tableau reste. Vous pouvez continuer seul ou l'inviter à nouveau : la nouvelle table reprend le même tableau."],
+      ],
+    },
     thisorthat: {
       intro:
         "Jouez à Ceci ou Cela gratuitement en ligne avec votre partenaire : choisissez la carte que vous préférez, puis devinez celle qu'il ou elle a choisie. C'est une façon douce de découvrir à quel point vous vous connaissez, et un chouette jeu pour couples. Jouez sur un seul téléphone, ensemble en ligne avec un lien, ou tentez Les 5 du jour, les mêmes cinq questions pour tout le monde chaque jour. 100 questions en cinq packs : Quotidien, Rendez-vous, Voyage, Cuisine et Rêves.",

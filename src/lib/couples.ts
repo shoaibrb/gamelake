@@ -30,7 +30,7 @@ type Group = { id: "talk" | "quick" | "evening" | "active"; ids: string[] };
 export const couplesGroups: Group[] = [
   { id: "talk", ids: ["thisorthat","wouldyourather","knowme","hottakes","neverhaveiever","redgreen","lovelanguage","mostlikely","truthordare","fallinlove","deepquestions","firstdate","datenight","flirty","longdistance","memories"] },
   { id: "quick", ids: ["connect4", "tictactoe", "dotsandboxes", "hangman", "memory", "battleship"] },
-  { id: "evening", ids: ["mancala", "backgammon", "cribbage", "chess", "ludo"] },
+  { id: "evening", ids: ["drawtogether", "mancala", "backgammon", "cribbage", "chess", "ludo"] },
   { id: "active", ids: ["minigolf", "pingpong", "airhockey"] },
 ];
 
@@ -99,6 +99,14 @@ const tag: Record<string, Tag> = {
     "Şans ve strateji bir arada: zarlar havayı dostane, seçimler oyunu ilginç tutar.",
     "Chance et stratégie : les dés gardent l'ambiance légère, les choix la rendent intéressante.",
     "Glück und Strategie: Die Würfel halten es locker, die Entscheidungen spannend.",
+  ],
+  drawtogether: [
+    "Paint one picture at the same time from two phones. No winner, just something you made together.",
+    "Pinten un cuadro a la vez desde dos móviles. Nadie gana: es algo que hicieron juntos.",
+    "Pintem um quadro ao mesmo tempo em dois celulares. Ninguém ganha: é algo que vocês fizeram juntos.",
+    "İki telefondan aynı anda tek bir resim boyayın. Kazanan yok, birlikte yaptığınız bir şey var.",
+    "Peignez un même tableau en même temps depuis deux téléphones. Pas de gagnant, juste une œuvre à deux.",
+    "Malt gleichzeitig ein Bild auf zwei Handys. Keiner gewinnt, ihr habt einfach etwas zusammen gemacht.",
   ],
   thisorthat: [
     "Pick your favourite, guess your partner's, and find out how well you know each other.",

@@ -286,6 +286,8 @@ export const GENRES: Genre[] = [
     name: { en: "More card classics", es: "Más clásicos de cartas", pt: "Mais clássicos de cartas", tr: "Diğer klasik kart oyunları", fr: "Autres classiques de cartes", de: "Weitere Kartenklassiker", it: "Altri classici di carte", pl: "Więcej klasyków karcianych" } },
   { id: "together", category: "couples", games: ["thisorthat", ...coupleIds],
     name: { en: "Questions for two", es: "Preguntas para dos", pt: "Perguntas para dois", tr: "İki kişilik sorular", fr: "Questions à deux", de: "Fragen für zwei", it: "Domande per due", pl: "Pytania dla dwojga" } },
+  { id: "create", category: "couples", games: ["drawtogether"],
+    name: { en: "Create together", es: "Crear juntos", pt: "Criar juntos", tr: "Birlikte yaratın", fr: "Créer à deux", de: "Gemeinsam gestalten", it: "Creare insieme", pl: "Twórzcie razem" } },
   { id: "logic", category: "puzzle", games: ["sudoku", "nonograms", "minesweeper", "rivercrossing"],
     name: { en: "Logic puzzles", es: "Puzles de lógica", pt: "Quebra-cabeças de lógica", tr: "Mantık bulmacaları", fr: "Casse-tête logiques", de: "Logikrätsel", it: "Giochi di logica", pl: "Łamigłówki logiczne" } },
   { id: "match", category: "puzzle", games: ["mahjong", "memory", "watersort"],

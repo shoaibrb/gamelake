@@ -330,6 +330,31 @@ const en: GuideSet = {
         ["Can I play the memory game with friends?", "Yes. Choose Friends for 2 to 4 players taking turns on one device, or Online to play friends anywhere with a link or a code, or with a quick match."],
       ],
     },
+    drawtogether: {
+      intro:
+        "Play Draw Together free online: two people paint one picture at the same time, each on their own phone or computer, and see each other's lines appear live. Real brushes like watercolour, oil paint, pencil and an airbrush, wet paint that blends with what's already there, and a free invite link with no sign-up. You can also paint on your own on this device and save the picture.",
+      howTo: [
+        "Choose Online, create a table and send your partner the link. When they open it you're both on the same canvas.",
+        "Pick a brush under the canvas, then a colour from the wheel, a palette or straight from the picture.",
+        "Paint with your finger, a mouse or a stylus. Your partner's lines show up as they draw them, with their name next to their pen.",
+        "Undo only takes back your own lines. In Canvas and detail you can choose whether your partner may erase your paint, and pick the paper.",
+        "Tap Save to keep the finished picture on your device. Nothing is uploaded.",
+      ],
+      tips: [
+        "Lay in big soft shapes first with Watercolour or Soft round, then add details on top with Ink pen or Pencil.",
+        "Use the Blender where two colours meet for smooth skies and skin; Oil paint with more Wetness mixes as you push it.",
+        "Zoom in with two fingers for small details and tap Fit to see the whole painting again.",
+        "Stuck for an idea? Tap Need an idea? and Hops suggests something to paint together.",
+        "Split the work: one paints the background, the other the thing in front. It's a fun way to talk without talking.",
+      ],
+      faq: [
+        ["Can two people draw on the same canvas online?", "Yes. Choose **Online**, create a table and send the link. You each paint on your own device and see each other's strokes as they're drawn, with no account or app."],
+        ["Is Draw Together free?", "Yes, it's free in your browser on phones, tablets and computers. There are no in-app purchases and nothing to install."],
+        ["Can my partner erase my drawing?", "Only if you let them. In **Canvas and detail** switch off *can erase my lines* and their eraser leaves your paint alone. Undo never removes the other person's lines."],
+        ["How do I save our drawing?", "Tap **Save**. The picture is made on your device, with the paper you chose, and saved or shared from there. It isn't uploaded anywhere."],
+        ["What happens if my partner leaves?", "The painting stays. You can keep painting on your own, or invite them again and the new table starts with the same picture."],
+      ],
+    },
     thisorthat: {
       intro:
         "Play This or That free online with your partner: pick the card you like more, then guess which one they picked. It's a gentle way to find out how well you know each other. Play on one phone, together online with a link, or try the Daily 5, the same five questions for everyone each day. 100 questions in five packs: Everyday, Date night, Travel, Food and Dreams.",

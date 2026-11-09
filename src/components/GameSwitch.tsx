@@ -73,6 +73,7 @@ const RiverCrossing = dynamic(() => import("@/games/rivercrossing/RiverCrossing"
 const Hangman = dynamic(() => import("@/games/hangman/Hangman").then((m) => m.Hangman));
 const Memory = dynamic(() => import("@/games/memory/Memory").then((m) => m.Memory));
 const ThisOrThat = dynamic(() => import("@/games/thisorthat/ThisOrThat").then((m) => m.ThisOrThat));
+const DrawTogether = dynamic(() => import("@/games/drawtogether/DrawTogether").then((m) => m.DrawTogether));
 const CoupleGame = dynamic(() => import("@/games/couples/CoupleGame").then((m) => m.CoupleGame));
 const ShutTheBox = dynamic(() => import("@/games/shutthebox/ShutTheBox").then((m) => m.ShutTheBox));
 const Golf = dynamic(() => import("@/games/golf/Golf").then((m) => m.Golf));
@@ -175,6 +176,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <CoupleGame id={id} locale={locale} />
       ) : id === "thisorthat" ? (
         <ThisOrThat locale={locale} />
+      ) : id === "drawtogether" ? (
+        <DrawTogether locale={locale} />
       ) : id === "shutthebox" ? (
         <ShutTheBox locale={locale} />
       ) : id === "pyramid" ? (

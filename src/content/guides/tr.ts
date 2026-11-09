@@ -330,6 +330,31 @@ const tr: GuideSet = {
         ["Hafıza oyununu arkadaşlarla oynayabilir miyim?", "Evet. Aynı cihazda sırayla 2 ila 4 kişi için Arkadaşlar'ı, her yerden bağlantı ya da kodla veya hızlı eşleşmeyle oynamak için Çevrimiçi'yi seç."],
       ],
     },
+    drawtogether: {
+      intro:
+        "Birlikte Çiz'i ücretsiz oyna: iki kişi, her biri kendi telefonunda ya da bilgisayarında aynı resmi aynı anda boyar ve birbirinin çizgilerini canlı olarak görür. Suluboya, yağlı boya, kurşun kalem ve airbrush gibi gerçek fırçalar, alttaki renkle karışan ıslak boya ve üyelik gerektirmeyen ücretsiz bir davet bağlantısı. Bu cihazda tek başına da boyayıp resmi kaydedebilirsin.",
+      howTo: [
+        "Çevrimiçi'yi seç, bir masa aç ve bağlantıyı partnerine gönder. Açtığında ikiniz aynı tuvalde olursunuz.",
+        "Tuvalin altından bir fırça seç, sonra renk çarkından, bir paletten ya da doğrudan resimden bir renk al.",
+        "Parmağınla, fareyle ya da kalemle boya. Partnerinin çizgileri o çizerken görünür, fırçasının yanında adı yazar.",
+        "Geri al yalnızca senin çizgilerini geri alır. Tuval ve ayrıntı'da partnerinin boyanı silip silemeyeceğini ve kâğıdı seçersin.",
+        "Bitmiş resmi cihazında saklamak için Kaydet'e dokun. Hiçbir şey yüklenmez.",
+      ],
+      tips: [
+        "Önce Suluboya ya da Yumuşak fırçayla büyük ve yumuşak şekiller yap, ayrıntıları sonra Mürekkep kalemi ya da Kurşun kalemle ekle.",
+        "Yumuşak gökyüzü ve ten için iki rengin birleştiği yerde Karıştırıcı'yı kullan; Islaklığı yüksek Yağlı boya ittikçe karışır.",
+        "Ayrıntılar için iki parmakla yakınlaştır, tüm resmi yeniden görmek için Sığdır'a dokun.",
+        "Fikir mi yok? Fikir mi lazım?'a dokun, Hops birlikte boyayacak bir şey önersin.",
+        "İşi bölüşün: biri arka planı, öteki öndeki şeyi boyasın. Konuşmadan konuşmanın eğlenceli bir yolu.",
+      ],
+      faq: [
+        ["İki kişi çevrimiçi aynı tuvale çizebilir mi?", "Evet. **Çevrimiçi**'yi seç, bir masa aç ve bağlantıyı gönder. Her biriniz kendi cihazında boyar ve birbirinizin fırça darbelerini çizilirken görürsünüz; hesap ya da uygulama gerekmez."],
+        ["Birlikte Çiz ücretsiz mi?", "Evet, telefon, tablet ve bilgisayarda tarayıcıda ücretsizdir. Satın alma yok, kurulacak bir şey yok."],
+        ["Partnerim çizimimi silebilir mi?", "Sadece izin verirsen. **Tuval ve ayrıntı**'da *çizgilerimi silebilir*'i kapat, silgisi senin boyana dokunmaz. Geri al asla diğer kişinin çizgilerini kaldırmaz."],
+        ["Çizimimizi nasıl kaydederim?", "**Kaydet**'e dokun. Resim, seçtiğin kâğıtla senin cihazında oluşturulur ve oradan kaydedilir ya da paylaşılır. Hiçbir yere yüklenmez."],
+        ["Partnerim çıkarsa ne olur?", "Resim kalır. Tek başına boyamaya devam edebilir ya da yeniden davet edebilirsin; yeni masa aynı resimle başlar."],
+      ],
+    },
     thisorthat: {
       intro:
         "Bu mu Şu mu oyununu partnerinle ücretsiz oyna: daha çok sevdiğin kartı seç, sonra partnerinin hangisini seçtiğini tahmin et. Birbirinizi ne kadar iyi tanıdığınızı öğrenmenin tatlı bir yolu ve çiftler için güzel bir oyun. Tek telefonda, bağlantıyla birlikte çevrimiçi oyna ya da her gün herkes için aynı beş soruluk Günün 5'ini dene. Beş pakette 100 soru: Günlük, Randevu, Seyahat, Yemek ve Hayaller.",

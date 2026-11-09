@@ -330,6 +330,31 @@ const pl: GuideSet = {
         ["Czy mogę zagrać w memory ze znajomymi?", "Tak. Wybierz Znajomi, żeby grać we 2 do 4 osób na zmianę na jednym urządzeniu, albo Online, żeby zagrać ze znajomymi gdziekolwiek przez link lub kod, albo w szybkim meczu."],
       ],
     },
+    drawtogether: {
+      intro:
+        "Graj za darmo w Rysujcie razem: dwie osoby malują ten sam obraz w tym samym czasie, każda na swoim telefonie lub komputerze, i widzą na żywo, jak pojawiają się linie drugiej osoby. Prawdziwe pędzle, jak akwarela, farba olejna, ołówek i aerograf, mokra farba, która miesza się z tym, co już jest, i darmowy link z zaproszeniem, bez rejestracji. Możesz też malować sam na tym urządzeniu i zapisać obraz.",
+      howTo: [
+        "Wybierz Online, utwórz stół i wyślij link drugiej osobie. Gdy go otworzy, jesteście na tym samym płótnie.",
+        "Wybierz pędzel pod płótnem, a potem kolor z koła, z palety albo prosto z obrazu.",
+        "Maluj palcem, myszką albo rysikiem. Linie drugiej osoby pojawiają się, gdy je rysuje, z jej imieniem przy pędzlu.",
+        "Cofnij usuwa tylko twoje linie. W Płótnie i szczegółach decydujesz, czy druga osoba może ścierać twoją farbę, i wybierasz papier.",
+        "Dotknij Zapisz, by zachować gotowy obraz na urządzeniu. Nic nie jest wysyłane.",
+      ],
+      tips: [
+        "Najpierw połóż duże, miękkie kształty Akwarelą albo Miękkim pędzlem, a szczegóły dodaj na wierzchu Piórem z tuszem albo Ołówkiem.",
+        "Użyj Rozcieracza tam, gdzie spotykają się dwa kolory, by uzyskać gładkie niebo i skórę; Farba olejna z większą Wilgotnością miesza się, gdy ją rozprowadzasz.",
+        "Powiększ dwoma palcami, by dopracować szczegóły, i dotknij Dopasuj, by znów zobaczyć cały obraz.",
+        "Brak pomysłu? Dotknij Potrzebujesz pomysłu?, a Hops podsunie wam coś do wspólnego malowania.",
+        "Podzielcie się pracą: jedno maluje tło, drugie to, co z przodu. To fajny sposób, by rozmawiać bez słów.",
+      ],
+      faq: [
+        ["Czy dwie osoby mogą rysować online na jednym płótnie?", "Tak. Wybierz **Online**, utwórz stół i wyślij link. Każde z was maluje na swoim urządzeniu i widzicie linie drugiej osoby, gdy powstają, bez konta i bez aplikacji."],
+        ["Czy Rysujcie razem jest za darmo?", "Tak, za darmo w przeglądarce na telefonie, tablecie i komputerze. Bez zakupów i bez instalowania."],
+        ["Czy druga osoba może zetrzeć mój rysunek?", "Tylko jeśli na to pozwolisz. W **Płótnie i szczegółach** wyłącz *może ścierać moje linie*, a jej gumka ominie twoją farbę. Cofnij nigdy nie usuwa linii drugiej osoby."],
+        ["Jak zapisać nasz rysunek?", "Dotknij **Zapisz**. Obraz powstaje na twoim urządzeniu, z wybranym papierem, i stamtąd go zapisujesz lub udostępniasz. Nie jest nigdzie wysyłany."],
+        ["Co się stanie, gdy druga osoba wyjdzie?", "Obraz zostaje. Możesz malować dalej sam albo zaprosić ją ponownie, a nowy stół zacznie od tego samego obrazu."],
+      ],
+    },
     thisorthat: {
       intro:
         "Zagraj w Wolisz? online za darmo ze swoją drugą połówką: wybierz kartę, która bardziej ci się podoba, a potem zgadnij, co wybrała druga osoba. To łagodny sposób, żeby sprawdzić, jak dobrze się znacie. Gracie na jednym telefonie, razem online przez link albo w Codziennej piątce, czyli tych samych pięciu pytaniach dla wszystkich każdego dnia. W grze jest 100 pytań w pięciu zestawach: Codzienne, Randka, Podróże, Jedzenie i Marzenia.",

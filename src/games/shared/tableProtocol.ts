@@ -155,6 +155,8 @@ export const TABLE_GAMES = {
   },
   // 2–4 people, one round each on tiles 1–9; a move is one roll or one set of tiles
   shutthebox: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
+  // two people painting one canvas at the same time, invited by link; nobody wins
+  drawtogether: { kind: "live", seats: { min: 2, max: 2 }, friendsOnly: true },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;

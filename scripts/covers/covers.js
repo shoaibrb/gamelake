@@ -4174,6 +4174,45 @@ function thisorthatN() {
   return o;
 }
 
+/* ---------- Draw Together: one heart painted in two strokes, rose and teal, blending where they meet ---------- */
+function drawtogetherN() {
+  let o = bgFill("#4B3768", "#1C1430", { light: "#FFB8C9", lo: 0.32, lx: 50, ly: 36, vig: 0.34 });
+  const tex = U("tx"), mixB = U("mb"), mixT = U("mt"), soft = U("sf");
+  o += `<defs><filter id="${tex}" filterUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"><feTurbulence type="fractalNoise" baseFrequency="0.7 0.05" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>` +
+    `<linearGradient id="${mixB}" gradientUnits="userSpaceOnUse" x1="150" y1="0" x2="250" y2="0"><stop offset="0" stop-color="#FF8FB1" stop-opacity="0"/><stop offset=".3" stop-color="#FF8FB1"/><stop offset=".5" stop-color="#A99BD0"/><stop offset=".7" stop-color="#1FD1C1"/><stop offset="1" stop-color="#1FD1C1" stop-opacity="0"/></linearGradient>` +
+    `<linearGradient id="${mixT}" gradientUnits="userSpaceOnUse" x1="176" y1="0" x2="224" y2="0"><stop offset="0" stop-color="#FF8FB1" stop-opacity="0"/><stop offset=".35" stop-color="#FF8FB1"/><stop offset=".5" stop-color="#A99BD0"/><stop offset=".65" stop-color="#1FD1C1"/><stop offset="1" stop-color="#1FD1C1" stop-opacity="0"/></linearGradient>` +
+    `<filter id="${soft}" filterUnits="userSpaceOnUse" x="0" y="0" width="400" height="400"><feGaussianBlur stdDeviation="2.4"/></filter></defs>`;
+  o += ssh(200, 352, 128, 12, 0.5, 10);
+  const left = "M200 318 C150 280 96 238 96 180 C96 142 124 118 156 118 C180 118 194 132 200 150";
+  const right = "M200 318 C250 280 304 238 304 180 C304 142 276 118 244 118 C220 118 206 132 200 150";
+  const stroke = (d, c, w, extra = "") => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+  // depth, then the paint itself
+  o += `<g transform="translate(0 8)" opacity=".5">` + stroke(left, "#7E2F55", 54) + stroke(right, "#0B6963", 54) + `</g>`;
+  o += `<g filter="url(#${tex})">` + stroke(left, "#FF8FB1", 52) + stroke(right, "#1FD1C1", 52) + `</g>`;
+  // wet paint mixing where the two strokes meet
+  o += `<g filter="url(#${soft})"><path d="M162 288 C178 300 192 308 200 314 C208 308 222 300 238 288" fill="none" stroke="url(#${mixB})" stroke-width="40" stroke-linecap="butt"/>` +
+    `<path d="M182 140 C190 132 197 138 200 150 C203 138 210 132 218 140" fill="none" stroke="url(#${mixT})" stroke-width="34" stroke-linecap="round"/></g>`;
+  // bristle marks running along each stroke
+  const marks = (d, c, dx, dy, w, dash, op) => stroke(d, c, w, `stroke-dasharray="${dash}" transform="translate(${dx} ${dy})" opacity="${op}"`);
+  o += marks(left, "#FFE0EA", -12, -3, 2.5, "90 14 40 22", 0.55) + marks(left, "#D9577F", 11, 5, 2.5, "60 30 80 18", 0.45) + marks(left, "#FFE0EA", 2, 0, 1.6, "30 40 120 20", 0.4);
+  o += marks(right, "#D2FFF8", 12, -3, 2.5, "90 14 40 22", 0.55) + marks(right, "#0F9A8E", -11, 5, 2.5, "60 30 80 18", 0.45) + marks(right, "#D2FFF8", -2, 0, 1.6, "30 40 120 20", 0.4);
+  // the two brushes that painted it, crossed above the heart
+  const brush = (x, y, rot, wet, handle, handleD) =>
+    `<g transform="translate(${x} ${y}) rotate(${rot})">` +
+    `<g transform="translate(5 7)" opacity=".28"><rect x="-10" y="-96" width="20" height="124" rx="10" fill="#08060f"/><path d="M-13 28 C-15 56 -8 84 0 98 C8 84 15 56 13 28Z" fill="#08060f"/></g>` +
+    `<rect x="-10" y="-96" width="20" height="124" rx="10" fill="${handleD}" transform="translate(0 3)"/>` +
+    `<rect x="-10" y="-96" width="20" height="124" rx="10" fill="${handle}"/>` +
+    `<rect x="-6" y="-90" width="4" height="104" rx="2" fill="#FFFFFF" opacity=".2"/>` +
+    `<rect x="-12" y="18" width="24" height="30" rx="4" fill="#CBD5D8"/><rect x="-12" y="18" width="24" height="6" fill="#98A6AB"/><rect x="-7" y="24" width="4" height="22" fill="#FFFFFF" opacity=".55"/>` +
+    `<path d="M-13 48 C-15 66 -8 86 0 100 C8 86 15 66 13 48Z" fill="#EBDDC2"/>` +
+    `<path d="M-12 66 C-12 80 -6 92 0 100 C6 92 12 80 12 66Z" fill="${wet}"/>` +
+    `<path d="M-4 52 C-5 70 -3 86 0 96" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".35"/>` +
+    `</g>`;
+  o += brush(124, 52, -36, "#D9577F", "#2B6F8A", "#1A4A5E");
+  o += brush(276, 52, 36, "#0F9A8E", "#E06A4B", "#A8462E");
+  return o;
+}
+
 /* ---------- Brick Breaker: Sunset Arcade (Nov 2026), a close-up of the ball smashing a chrome brick ---------- */
 const BBS = {
   p: ["#FFFFFF", "#FFB0D6", "#FF4FA3", "#8A0E52"],
@@ -4545,6 +4584,7 @@ const COVERS = {
   morris,
   truco,
   thisorthat: thisorthatN,
+  drawtogether: drawtogetherN,
   rivercrossing,
   ...(window.COUPLE_COVERS || {}),
 };

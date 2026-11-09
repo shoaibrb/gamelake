@@ -32,7 +32,7 @@ const TIPS_TOGETHER: Record<Locale, string> = {
   it: "Consigli per una bella partita",
   pl: "Wskazówki na udaną grę",
 };
-const TOGETHER = new Set<string>([...coupleIds, "thisorthat"]);
+const TOGETHER = new Set<string>([...coupleIds, "thisorthat", "drawtogether"]);
 import s from "./site.module.css";
 import { variantAlternates, variantHref, variantsOf, type Variant } from "@/lib/variants";
 

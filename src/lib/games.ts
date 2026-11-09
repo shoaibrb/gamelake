@@ -69,6 +69,7 @@ export type GameArt =
   | "morris"
   | "truco"
   | "thisorthat"
+  | "drawtogether"
   | "redgreen"
   | "wouldyourather"
   | "knowme"
@@ -132,6 +133,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "morris",
   "truco",
   "thisorthat",
+  "drawtogether",
   ...coupleIds,
 ]);
 
@@ -1397,6 +1399,23 @@ export const games: Game[] = [
       de: "Wähle deinen Favoriten, rate den deines Partners und finde heraus, wie gut ihr euch kennt.",
       it: "Scegli il tuo preferito, indovina quello del partner e scopri quanto vi conoscete.",
       pl: "Wybierz swoje ulubione, zgadnij wybór drugiej połówki i sprawdź, jak dobrze się znacie.",
+    },
+  },
+  {
+    id: "drawtogether",
+    art: "drawtogether",
+    category: "couples",
+    name: { en: "Draw Together", es: "Dibujar juntos", pt: "Desenhar juntos", tr: "Birlikte Çiz", fr: "Dessiner à deux", de: "Zusammen malen", it: "Disegnare insieme", pl: "Rysujcie razem" },
+    slug: { en: "draw-together", es: "dibujar-juntos", pt: "desenhar-juntos", tr: "birlikte-ciz", fr: "dessiner-a-deux", de: "zusammen-malen", it: "disegnare-insieme", pl: "rysujcie-razem" },
+    blurb: {
+      en: "Paint one picture together from two phones, live: real brushes, wet paint that blends, and a free invite link.",
+      es: "Pinten un cuadro juntos desde dos móviles, en directo: pinceles reales, pintura húmeda que se mezcla y un enlace gratis.",
+      pt: "Pintem um quadro juntos em dois celulares, ao vivo: pincéis de verdade, tinta molhada que se mistura e um link grátis.",
+      tr: "İki telefondan tek bir resmi canlı olarak birlikte boyayın: gerçek fırçalar, karışan ıslak boya ve ücretsiz davet bağlantısı.",
+      fr: "Peignez un tableau à deux depuis deux téléphones, en direct : vrais pinceaux, peinture humide qui se mélange, lien gratuit.",
+      de: "Malt zusammen ein Bild auf zwei Handys, live: echte Pinsel, nasse Farbe, die sich mischt, und ein kostenloser Einladungslink.",
+      it: "Dipingete un quadro insieme da due telefoni, dal vivo: pennelli veri, colore bagnato che si mescola e un link gratuito.",
+      pl: "Malujcie jeden obraz razem na dwóch telefonach, na żywo: prawdziwe pędzle, mokra farba, która się miesza, i darmowy link.",
     },
   },
   ...coupleGames,

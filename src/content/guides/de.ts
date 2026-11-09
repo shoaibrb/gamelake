@@ -330,6 +330,31 @@ const de: GuideSet = {
         ["Kann ich mit Freunden spielen?", "Ja. Wähl Mit Freunden für 2 bis 4 Spieler abwechselnd an einem Gerät, oder Online, um mit Freunden überall per Link oder Code zu spielen, oder per Schnellspiel."],
       ],
     },
+    drawtogether: {
+      intro:
+        "Spiel Zusammen malen kostenlos online: Zwei Menschen malen gleichzeitig dasselbe Bild, jeder auf dem eigenen Handy oder Computer, und sehen die Striche des anderen live entstehen. Echte Pinsel wie Aquarell, Ölfarbe, Bleistift und Airbrush, nasse Farbe, die sich mit dem mischt, was schon da ist, und ein kostenloser Einladungslink ohne Anmeldung. Du kannst auch allein auf diesem Gerät malen und das Bild speichern.",
+      howTo: [
+        "Wähle Online, eröffne einen Tisch und schick deinem Schatz den Link. Sobald er geöffnet ist, seid ihr auf derselben Leinwand.",
+        "Wähl unter der Leinwand einen Pinsel und dann eine Farbe aus dem Farbkreis, einer Palette oder direkt aus dem Bild.",
+        "Mal mit dem Finger, der Maus oder einem Stift. Die Striche deines Schatzes erscheinen, während sie gemalt werden, mit dem Namen am Pinsel.",
+        "Rückgängig nimmt nur deine eigenen Striche zurück. Unter Leinwand und Details legst du fest, ob dein Schatz deine Farbe radieren darf, und wählst das Papier.",
+        "Tippe auf Speichern, um das fertige Bild auf deinem Gerät zu behalten. Es wird nichts hochgeladen.",
+      ],
+      tips: [
+        "Leg zuerst große, weiche Formen mit Aquarell oder dem weichen Rundpinsel an und setz Details mit Tuschestift oder Bleistift darüber.",
+        "Nimm den Verwischer, wo zwei Farben aufeinandertreffen, für weiche Himmel und Haut; Ölfarbe mit viel Nässe mischt sich beim Schieben.",
+        "Zoom mit zwei Fingern für Details hinein und tippe auf Einpassen, um wieder das ganze Bild zu sehen.",
+        "Keine Idee? Tippe auf Eine Idee? und Hops schlägt euch etwas zum gemeinsamen Malen vor.",
+        "Teilt euch die Arbeit: Einer malt den Hintergrund, der andere das Motiv davor. Eine schöne Art, ohne Worte zu reden.",
+      ],
+      faq: [
+        ["Können zwei Leute online auf derselben Leinwand malen?", "Ja. Wähle **Online**, eröffne einen Tisch und schick den Link. Jeder malt auf seinem Gerät und ihr seht die Striche des anderen, während sie entstehen, ohne Konto und ohne App."],
+        ["Ist Zusammen malen kostenlos?", "Ja, kostenlos im Browser auf Handy, Tablet und Computer. Keine Käufe, nichts zu installieren."],
+        ["Kann mein Schatz mein Bild radieren?", "Nur wenn du es erlaubst. Schalte unter **Leinwand und Details** *darf meine Striche radieren* aus, dann lässt sein Radiergummi deine Farbe in Ruhe. Rückgängig entfernt nie die Striche des anderen."],
+        ["Wie speichere ich unser Bild?", "Tippe auf **Speichern**. Das Bild entsteht auf deinem Gerät mit dem gewählten Papier und wird von dort gespeichert oder geteilt. Es wird nirgends hochgeladen."],
+        ["Was passiert, wenn mein Schatz den Tisch verlässt?", "Das Bild bleibt. Du kannst allein weitermalen oder wieder einladen, und der neue Tisch beginnt mit demselben Bild."],
+      ],
+    },
     thisorthat: {
       intro:
         "Spiel Dies oder Das kostenlos online mit deinem Partner oder deiner Partnerin: Wähl die Karte, die dir besser gefällt, und rate, welche der andere gewählt hat. So findest du auf sanfte, lustige Art heraus, wie gut ihr euch kennt, ein schönes Spiel für Paare. Spiel an einem Handy, zusammen online per Link oder probier Die Tages-5, jeden Tag dieselben fünf Fragen für alle. 100 Fragen in fünf Paketen: Alltag, Date-Abend, Reisen, Essen und Träume.",

@@ -329,6 +329,31 @@ const it: GuideSet = {
         ["Posso giocare a Memory con gli amici?", "Sì. Scegli Amici per giocare in 2-4 a turno sullo stesso dispositivo, oppure Online per sfidare gli amici ovunque con un link o un codice, o con una partita veloce."],
       ],
     },
+    drawtogether: {
+      intro:
+        "Gioca gratis a Disegnare insieme: due persone dipingono lo stesso quadro nello stesso momento, ognuna sul proprio telefono o computer, e vedono comparire dal vivo i tratti dell'altra. Pennelli veri come acquerello, colore a olio, matita e aerografo, colore bagnato che si mescola con quello che c'è già e un link di invito gratuito, senza registrazione. Puoi anche dipingere da solo su questo dispositivo e salvare l'immagine.",
+      howTo: [
+        "Scegli Online, crea un tavolo e manda il link al partner. Quando lo apre siete sulla stessa tela.",
+        "Scegli un pennello sotto la tela, poi un colore dalla ruota, da una tavolozza o direttamente dal quadro.",
+        "Dipingi con il dito, il mouse o una penna. I tratti del partner compaiono mentre li disegna, con il suo nome accanto al pennello.",
+        "Annulla toglie solo i tuoi tratti. In Tela e dettagli scegli se il partner può cancellare il tuo colore e quale carta usare.",
+        "Tocca Salva per tenere il quadro finito sul tuo dispositivo. Non viene caricato niente.",
+      ],
+      tips: [
+        "Stendi prima forme grandi e morbide con Acquerello o Tondo morbido, poi aggiungi i dettagli sopra con la Penna a inchiostro o la Matita.",
+        "Usa lo Sfumino dove si incontrano due colori per cieli e pelle morbidi; il Colore a olio con più Umidità si mescola mentre lo stendi.",
+        "Ingrandisci con due dita per i dettagli e tocca Adatta per rivedere tutto il quadro.",
+        "Niente idee? Tocca Un'idea? e Hops vi suggerisce qualcosa da dipingere insieme.",
+        "Dividetevi il lavoro: uno dipinge lo sfondo, l'altro il soggetto. È un modo divertente di parlarsi senza parole.",
+      ],
+      faq: [
+        ["Due persone possono disegnare sulla stessa tela online?", "Sì. Scegli **Online**, crea un tavolo e manda il link. Ognuno dipinge sul proprio dispositivo e vedete i tratti dell'altro mentre vengono disegnati, senza account e senza app."],
+        ["Disegnare insieme è gratis?", "Sì, è gratis nel browser su telefono, tablet e computer. Niente acquisti, niente da installare."],
+        ["Il mio partner può cancellare il mio disegno?", "Solo se glielo permetti. In **Tela e dettagli** spegni *può cancellare i miei tratti* e la sua gomma non toccherà il tuo colore. Annulla non toglie mai i tratti dell'altro."],
+        ["Come salvo il nostro disegno?", "Tocca **Salva**. L'immagine viene creata sul tuo dispositivo, con la carta scelta, e da lì la salvi o la condividi. Non viene caricata da nessuna parte."],
+        ["Cosa succede se il partner esce?", "Il quadro resta. Puoi continuare a dipingere da solo o invitarlo di nuovo, e il nuovo tavolo parte con lo stesso quadro."],
+      ],
+    },
     thisorthat: {
       intro:
         "Gioca a Meglio questo o quello? online gratis con il tuo partner: scegli la carta che ti piace di più, poi indovina quale ha scelto l’altro. È un modo leggero per scoprire quanto vi conoscete davvero. Gioca sullo stesso telefono, online insieme con un link, oppure prova i 5 del giorno: ogni giorno le stesse cinque domande per tutti. 100 domande in cinque pacchetti: Quotidiano, Serata romantica, Viaggi, Cibo e Sogni.",

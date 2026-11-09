@@ -203,6 +203,16 @@ const QUICK: Record<string, Quick> = {
     it: ["Trascina per mirare e rilascia, o scorri sulla striscia in basso.", "Unisci 3 bolle uguali; taglia i grappoli per farli cadere.", "Raggiungi l'obiettivo prima di finire i colpi."],
     pl: ["Przeciągnij, by celować, i puść albo przesuwaj po pasku na dole.", "Połącz 3 kulki w kolorze; odetnij grona, by spadły.", "Osiągnij cel poziomu, zanim skończą ci się strzały."],
   },
+  drawtogether: {
+    en: ["Pick a brush and a colour, then paint with your finger, mouse or pen.", "Online, you both paint the same canvas and see each other's lines live.", "Tap Save to keep the picture on your device."],
+    es: ["Elige un pincel y un color, y pinta con el dedo, el ratón o un lápiz.", "Online, los dos pintan el mismo lienzo y ven los trazos del otro en directo.", "Toca Guardar para conservar la imagen en tu dispositivo."],
+    pt: ["Escolha um pincel e uma cor e pinte com o dedo, o mouse ou uma caneta.", "Online, vocês pintam a mesma tela e veem os traços um do outro ao vivo.", "Toque em Salvar para guardar a imagem no seu aparelho."],
+    tr: ["Bir fırça ve renk seç, sonra parmağınla, fareyle ya da kalemle boya.", "Çevrimiçi ikiniz aynı tuvale boyar, birbirinizin çizgilerini canlı görürsünüz.", "Resmi cihazında saklamak için Kaydet'e dokun."],
+    fr: ["Choisissez un pinceau et une couleur, puis peignez au doigt, à la souris ou au stylet.", "En ligne, vous peignez la même toile et voyez les traits de l'autre en direct.", "Touchez Enregistrer pour garder l'image sur votre appareil."],
+    de: ["Wähl einen Pinsel und eine Farbe und mal mit dem Finger, der Maus oder einem Stift.", "Online malt ihr auf derselben Leinwand und seht die Striche des anderen live.", "Tippe auf Speichern, um das Bild auf deinem Gerät zu behalten."],
+    it: ["Scegli un pennello e un colore, poi dipingi con il dito, il mouse o una penna.", "Online dipingete sulla stessa tela e vedete i tratti dell'altro dal vivo.", "Tocca Salva per tenere l'immagine sul tuo dispositivo."],
+    pl: ["Wybierz pędzel i kolor, a potem maluj palcem, myszką albo rysikiem.", "Online malujecie na tym samym płótnie i widzicie swoje linie na żywo.", "Dotknij Zapisz, by zachować obraz na urządzeniu."],
+  },
   thisorthat: {
     en: ["Pick the card you like more. Only you see it.", "Then guess which card your partner picked.", "See your matches, your surprises and what to ask each other."],
     es: ["Elige la carta que más te guste. Solo tú la ves.", "Luego adivina cuál eligió tu pareja.", "Mira tus coincidencias, tus sorpresas y qué preguntarse."],
