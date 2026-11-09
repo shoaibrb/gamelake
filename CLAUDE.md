@@ -10,6 +10,13 @@ guides, words, pictures), and does not target that audience (no Hebrew locale, n
 land is drawn as part of Palestine (merged into one shape): `scripts/flags/build.mjs` (`SKIP`, `mergeInto`) and
 `scripts/mapquiz/build.mjs`.
 
+## Geography games (Nov 2026)
+Flag Quiz (`src/games/flags/`): levels of 10 (8 to clear), kinds Flags / Capitals / Europe capitals (`kind`, data
+`data/capitals.json` with aliases; variant pages `flags-capitals`, `flags-capitals-europe`), Daily = outline in 6 tries (`DAILY_ORDER` frozen).
+Map Quiz (`src/games/mapquiz/`): 9 region maps (`scripts/mapquiz/build.mjs`) plus home-country packs (`scripts/mapquiz/packs.mjs`
+from Natural Earth admin-1, names checked in `scripts/mapquiz/pack-names.json`; each pack is a variant page `mapquiz-<pack>`, and the
+page language's own pack comes right after World in the chips). Both games share `src/games/shared/useTypingView.ts` for typing on phones.
+
 ## Online tables
 Online play (26 games: turn games, races, score races, real-time Ping Pong Classic and Air Hockey) runs on the `gamelake-tables` Worker in
 `tables/` (Durable Objects, bound to Pages as TABLE and LOBBY; site side in `functions/rt/`). The same Worker's cron

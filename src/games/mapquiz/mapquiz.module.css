@@ -92,6 +92,11 @@
   fill: #213c46;
   stroke: none;
 }
+.inset {
+  fill: #0b2530;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-dasharray: 6 5;
+}
 .country {
   fill: #1d5470;
   stroke: #0b2530;

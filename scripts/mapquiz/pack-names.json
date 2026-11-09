@@ -1,0 +1,203 @@
+{
+ "es-l": {
+  "es": "Lleida",
+  "tr": "Lleida"
+ },
+ "es-gi": {
+  "es": "Girona",
+  "tr": "Girona"
+ },
+ "es-or": {
+  "es": "Ourense",
+  "fr": "Ourense"
+ },
+ "es-c": {
+  "es": "A Coruña",
+  "fr": "La Corogne",
+  "it": "La Coruña"
+ },
+ "es-vi": {
+  "en": "Álava",
+  "es": "Araba/Álava",
+  "pl": "Álava"
+ },
+ "es-m": {
+  "en": "Madrid",
+  "pt": "Madri",
+  "fr": "Madrid",
+  "de": "Madrid",
+  "it": "Madrid"
+ },
+ "es-mu": {
+  "pt": "Múrcia",
+  "de": "Murcia"
+ },
+ "es-s": {
+  "de": "Kantabrien"
+ },
+ "es-al": {
+  "pt": "Almería",
+  "fr": "Almería"
+ },
+ "es-va": {
+  "pt": "Valladolid"
+ },
+ "es-cr": {
+  "pt": "Ciudad Real"
+ },
+ "es-t": {
+  "tr": "Tarragona"
+ },
+ "es-tf": {
+  "tr": "Santa Cruz de Tenerife"
+ },
+ "es-te": {
+  "tr": "Teruel"
+ },
+ "es-ss": {
+  "tr": "Gipuzkoa",
+  "pl": "Gipuzkoa"
+ },
+ "es-bi": {
+  "tr": "Bizkaia",
+  "pl": "Bizkaia"
+ },
+ "es-o": {
+  "tr": "Asturias"
+ },
+ "es-a": {
+  "fr": "Alicante"
+ },
+ "es-ab": {
+  "fr": "Albacete"
+ },
+ "es-av": {
+  "fr": "Ávila"
+ },
+ "es-gr": {
+  "pl": "Granada"
+ },
+ "tr-30": {
+  "en": "Hakkari"
+ },
+ "tr-35": {
+  "en": "Izmir"
+ },
+ "tr-63": {
+  "es": "Şanlıurfa"
+ },
+ "tr-09": {
+  "es": "Aydın",
+  "pt": "Aydın"
+ },
+ "tr-57": {
+  "es": "Sinop"
+ },
+ "tr-61": {
+  "pt": "Trabzon"
+ },
+ "tr-07": {
+  "it": "Antalya"
+ },
+ "tr-23": {
+  "tr": "Elazığ",
+  "fr": "Elazığ",
+  "it": "Elazığ"
+ },
+ "de-hb": {
+  "en": "Bremen"
+ },
+ "de-sn": {
+  "pt": "Saxônia"
+ },
+ "de-th": {
+  "tr": "Thüringen"
+ },
+ "de-rp": {
+  "tr": "Rheinland-Pfalz"
+ },
+ "pl-op": {
+  "pt": "Opole"
+ },
+ "pl-lu": {
+  "pt": "Lublin"
+ },
+ "pl-ld": {
+  "pt": "Łódź"
+ },
+ "pl-sk": {
+  "pt": "Santa Cruz"
+ },
+ "pl-ma": {
+  "pt": "Pequena Polônia"
+ },
+ "pl-wp": {
+  "pt": "Grande Polônia"
+ },
+ "us-wa": {
+  "tr": "Washington"
+ },
+ "us-va": {
+  "tr": "Virginia"
+ },
+ "us-ny": {
+  "pt": "Nova York",
+  "fr": "New York"
+ },
+ "us-nj": {
+  "pt": "Nova Jersey"
+ },
+ "br-ac": {
+  "es": "Acre"
+ },
+ "br-rj": {
+  "es": "Río de Janeiro"
+ },
+ "br-sp": {
+  "es": "São Paulo"
+ },
+ "br-df": {
+  "en": "Federal District",
+  "es": "Distrito Federal",
+  "fr": "District fédéral",
+  "it": "Distretto Federale",
+  "pl": "Dystrykt Federalny"
+ },
+ "fr-64": {
+  "en": "Pyrénées-Atlantiques",
+  "de": "Pyrénées-Atlantiques"
+ },
+ "fr-68": {
+  "fr": "Haut-Rhin"
+ },
+ "fr-77": {
+  "fr": "Seine-et-Marne"
+ },
+ "fr-19": {
+  "es": "Corrèze"
+ },
+ "fr-93": {
+  "es": "Sena-Saint-Denis"
+ },
+ "fr-47": {
+  "pt": "Lot-et-Garonne"
+ },
+ "fr-90": {
+  "pl": "Territoire de Belfort"
+ },
+ "fr-22": {
+  "de": "Côtes-d'Armor"
+ },
+ "fr-95": {
+  "de": "Val-d'Oise"
+ },
+ "fr-21": {
+  "en": "Côte-d'Or",
+  "es": "Côte-d'Or",
+  "pt": "Côte-d'Or",
+  "tr": "Côte-d'Or",
+  "de": "Côte-d'Or",
+  "it": "Côte-d'Or",
+  "pl": "Côte-d'Or"
+ }
+}

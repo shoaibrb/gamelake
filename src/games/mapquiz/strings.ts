@@ -4,6 +4,8 @@ import type { Region } from "./engine";
 export type MqStrings = {
   help: string;
   helpHard: string;
+  /** help on a home-country pack (places, not countries) */
+  helpPack: string;
   helpDaily: string;
   regions: Record<Region, string>;
   /** "Find France" — the country to tap. */
@@ -22,6 +24,10 @@ export type MqStrings = {
   level: string;
   found: string;
   levelStart: (region: string, n: number) => string;
+  /** the same for a home-country pack (provinces, states…: not "countries") */
+  packStart: (region: string, n: number) => string;
+  /** Hard on a pack */
+  nameItPack: string;
   levelWon: (n: number) => string;
   levelLost: (n: number) => string;
   levelBody: (found: number, of: number, won: boolean, need: number) => string;
@@ -43,6 +49,7 @@ export type MqStrings = {
 };
 
 const en: MqStrings = {
+  helpPack: "A name appears: tap that place on the map. You get 3 taps each; after a wrong tap you see which one you hit. Pinch or use + and − to zoom, drag to move. Each level has 10: find 8 to clear it.",
   help: "A country's name appears: tap it on the map. You get 3 taps per country; after a wrong tap you see which country you hit. Pinch or use + and − to zoom, drag to move. Each level has 10 countries: find 8 to clear it.",
   helpHard: "Hard: a country lights up on the map and you type its name. Each level has 10 countries: name 8 to clear it.",
   helpDaily: "Today's 10 countries on the world map, the same for everyone. 3 taps per country; find as many as you can.",
@@ -56,6 +63,14 @@ const en: MqStrings = {
     "central-america": "Central America & Caribbean",
     "south-america": "South America",
     oceania: "Oceania",
+    "us-states": "US states",
+    "es-provinces": "Spain provinces",
+    "tr-provinces": "Türkiye provinces",
+    "br-states": "Brazil states",
+    "fr-departments": "France departments",
+    "de-states": "Germany states",
+    "it-regions": "Italy regions",
+    "pl-voivodeships": "Poland voivodeships",
   },
   find: (n) => `Find ${n}`,
   nameIt: "Which country is lit up?",
@@ -69,6 +84,8 @@ const en: MqStrings = {
   level: "Level",
   found: "Found",
   levelStart: (r, n) => `${r}, level ${n}: find 8 of these 10 countries!`,
+  packStart: (r, n) => `${r}, level ${n}: find 8 of these 10!`,
+  nameItPack: "Which one is lit up?",
   levelWon: (n) => `Level ${n} cleared!`,
   levelLost: (n) => `Level ${n} not cleared`,
   levelBody: (f, of, won, need) => (won ? `You found ${f} of ${of}. On to the next level!` : `You found ${f} of ${of}: you need ${need}. Try again!`),
@@ -92,6 +109,7 @@ const en: MqStrings = {
 };
 
 const es: MqStrings = {
+  helpPack: "Aparece un nombre: tócalo en el mapa. Tienes 3 toques por lugar; si fallas, verás cuál has tocado. Pellizca o usa + y − para hacer zoom, y arrastra para moverte. Cada nivel tiene 10: encuentra 8 para superarlo.",
   help: "Aparece el nombre de un país: tócalo en el mapa. Tienes 3 toques por país; si fallas, verás qué país has tocado. Pellizca o usa + y − para hacer zoom, y arrastra para moverte. Cada nivel tiene 10 países: encuentra 8 para superarlo.",
   helpHard: "Difícil: un país se ilumina en el mapa y tienes que escribir su nombre. Cada nivel tiene 10 países: acierta 8 para superarlo.",
   helpDaily: "Los 10 países de hoy en el mapa del mundo, los mismos para todos. 3 toques por país; encuentra todos los que puedas.",
@@ -105,6 +123,14 @@ const es: MqStrings = {
     "central-america": "Centroamérica y el Caribe",
     "south-america": "Sudamérica",
     oceania: "Oceanía",
+    "us-states": "Estados de EE. UU.",
+    "es-provinces": "Provincias de España",
+    "tr-provinces": "Provincias de Turquía",
+    "br-states": "Estados de Brasil",
+    "fr-departments": "Departamentos de Francia",
+    "de-states": "Estados de Alemania",
+    "it-regions": "Regiones de Italia",
+    "pl-voivodeships": "Voivodatos de Polonia",
   },
   find: (n) => `Encuentra ${n}`,
   nameIt: "¿Qué país está iluminado?",
@@ -118,6 +144,8 @@ const es: MqStrings = {
   level: "Nivel",
   found: "Encontrados",
   levelStart: (r, n) => `${r}, nivel ${n}: ¡encuentra 8 de estos 10 países!`,
+  packStart: (r, n) => `${r}, nivel ${n}: ¡encuentra 8 de estos 10!`,
+  nameItPack: "¿Cuál está iluminado?",
   levelWon: (n) => `¡Nivel ${n} superado!`,
   levelLost: (n) => `Nivel ${n} no superado`,
   levelBody: (f, of, won, need) => (won ? `Has encontrado ${f} de ${of}. ¡Al siguiente nivel!` : `Has encontrado ${f} de ${of} y necesitas ${need}. ¡Inténtalo otra vez!`),
@@ -141,6 +169,7 @@ const es: MqStrings = {
 };
 
 const pt: MqStrings = {
+  helpPack: "Aparece um nome: toque nesse lugar no mapa. Você tem 3 toques por lugar; depois de um erro, você vê qual tocou. Use a pinça ou + e − para dar zoom e arraste para mover. Cada fase tem 10: encontre 8 para passar.",
   help: "Aparece o nome de um país: toque nele no mapa. Você tem 3 toques por país; depois de um erro, você vê qual país tocou. Use o movimento de pinça ou + e − para dar zoom e arraste para mover. Cada fase tem 10 países: encontre 8 para passar.",
   helpHard: "Difícil: um país se acende no mapa e você digita o nome dele. Cada fase tem 10 países: acerte 8 para passar.",
   helpDaily: "Os 10 países de hoje no mapa-múndi, os mesmos para todo mundo. 3 toques por país; encontre o máximo que puder.",
@@ -154,6 +183,14 @@ const pt: MqStrings = {
     "central-america": "América Central e Caribe",
     "south-america": "América do Sul",
     oceania: "Oceania",
+    "us-states": "Estados dos EUA",
+    "es-provinces": "Províncias da Espanha",
+    "tr-provinces": "Províncias da Turquia",
+    "br-states": "Estados do Brasil",
+    "fr-departments": "Departamentos da França",
+    "de-states": "Estados da Alemanha",
+    "it-regions": "Regiões da Itália",
+    "pl-voivodeships": "Voivodias da Polônia",
   },
   find: (n) => `Encontre: ${n}`,
   nameIt: "Qual país está aceso?",
@@ -167,6 +204,8 @@ const pt: MqStrings = {
   level: "Fase",
   found: "Encontrados",
   levelStart: (r, n) => `${r}, fase ${n}: encontre 8 destes 10 países!`,
+  packStart: (r, n) => `${r}, fase ${n}: encontre 8 destes 10!`,
+  nameItPack: "Qual está aceso?",
   levelWon: (n) => `Fase ${n} concluída!`,
   levelLost: (n) => `Fase ${n} não concluída`,
   levelBody: (f, of, won, need) => (won ? `Você encontrou ${f} de ${of}. Rumo à próxima fase!` : `Você encontrou ${f} de ${of}, mas precisa de ${need}. Tente de novo!`),
@@ -190,6 +229,7 @@ const pt: MqStrings = {
 };
 
 const tr: MqStrings = {
+  helpPack: "Bir isim çıkar: haritada o yere dokun. Her yer için 3 hakkın var; yanlış dokunursan hangisine dokunduğunu görürsün. Yakınlaştırmak için iki parmakla sıkıştır ya da + ve − kullan, kaydırmak için sürükle. Her seviyede 10 yer var: geçmek için 8'ini bul.",
   help: "Bir ülkenin adı çıkar: haritada ona dokun. Her ülke için 3 hakkın var; yanlış dokunursan hangi ülkeye dokunduğunu görürsün. Yakınlaştırmak için iki parmakla sıkıştır ya da + ve − kullan, kaydırmak için sürükle. Her seviyede 10 ülke var: geçmek için 8'ini bul.",
   helpHard: "Zor: haritada bir ülke yanar, sen de adını yazarsın. Her seviyede 10 ülke var: geçmek için 8'ini bil.",
   helpDaily: "Bugünün 10 ülkesi dünya haritasında, herkes için aynı. Her ülke için 3 hakkın var; bulabildiğin kadarını bul.",
@@ -203,6 +243,14 @@ const tr: MqStrings = {
     "central-america": "Orta Amerika ve Karayipler",
     "south-america": "Güney Amerika",
     oceania: "Okyanusya",
+    "us-states": "ABD eyaletleri",
+    "es-provinces": "İspanya illeri",
+    "tr-provinces": "Türkiye illeri",
+    "br-states": "Brezilya eyaletleri",
+    "fr-departments": "Fransa departmanları",
+    "de-states": "Almanya eyaletleri",
+    "it-regions": "İtalya bölgeleri",
+    "pl-voivodeships": "Polonya voyvodalıkları",
   },
   find: (n) => `${n} nerede?`,
   nameIt: "Yanan ülke hangisi?",
@@ -216,6 +264,8 @@ const tr: MqStrings = {
   level: "Seviye",
   found: "Bulunan",
   levelStart: (r, n) => `${r}, seviye ${n}: bu 10 ülkeden 8'ini bul!`,
+  packStart: (r, n) => `${r}, seviye ${n}: bu 10 yerden 8'ini bul!`,
+  nameItPack: "Yanan yer hangisi?",
   levelWon: (n) => `Seviye ${n} geçildi!`,
   levelLost: (n) => `Seviye ${n} geçilemedi`,
   levelBody: (f, of, won, need) => (won ? `${of} ülkeden ${f} tanesini buldun. Sıradaki seviyeye!` : `${of} ülkeden ${f} tanesini buldun, ${need} tane gerekiyordu. Tekrar dene!`),
@@ -239,6 +289,7 @@ const tr: MqStrings = {
 };
 
 const fr: MqStrings = {
+  helpPack: "Un nom s'affiche : touchez cet endroit sur la carte. Vous avez 3 essais à chaque fois ; après une erreur, vous voyez ce que vous avez touché. Pincez ou utilisez + et − pour zoomer, faites glisser pour vous déplacer. Chaque niveau en compte 10 : trouvez-en 8 pour le réussir.",
   help: "Le nom d'un pays s'affiche : touchez-le sur la carte. Vous avez 3 essais par pays ; après une erreur, vous voyez quel pays vous avez touché. Pincez ou utilisez + et − pour zoomer, faites glisser pour vous déplacer. Chaque niveau compte 10 pays : trouvez-en 8 pour le réussir.",
   helpHard: "Difficile : un pays s'allume sur la carte et vous tapez son nom. Chaque niveau compte 10 pays : nommez-en 8 pour le réussir.",
   helpDaily: "Les 10 pays du jour sur la carte du monde, les mêmes pour tout le monde. 3 essais par pays ; trouvez-en le plus possible.",
@@ -252,6 +303,14 @@ const fr: MqStrings = {
     "central-america": "Amérique centrale et Caraïbes",
     "south-america": "Amérique du Sud",
     oceania: "Océanie",
+    "us-states": "États américains",
+    "es-provinces": "Provinces d'Espagne",
+    "tr-provinces": "Provinces de Turquie",
+    "br-states": "États du Brésil",
+    "fr-departments": "Départements français",
+    "de-states": "Länder allemands",
+    "it-regions": "Régions d'Italie",
+    "pl-voivodeships": "Voïvodies de Pologne",
   },
   find: (n) => `Trouvez : ${n}`,
   nameIt: "Quel pays est allumé ?",
@@ -265,6 +324,8 @@ const fr: MqStrings = {
   level: "Niveau",
   found: "Trouvés",
   levelStart: (r, n) => `${r}, niveau ${n} : trouvez 8 de ces 10 pays !`,
+  packStart: (r, n) => `${r}, niveau ${n} : trouvez-en 8 sur 10 !`,
+  nameItPack: "Lequel est allumé ?",
   levelWon: (n) => `Niveau ${n} réussi !`,
   levelLost: (n) => `Niveau ${n} non réussi`,
   levelBody: (f, of, won, need) => (won ? `Score : ${f} sur ${of}. En route pour le niveau suivant !` : `Score : ${f} sur ${of}, il en fallait ${need}. Réessayez !`),
@@ -288,6 +349,7 @@ const fr: MqStrings = {
 };
 
 const de: MqStrings = {
+  helpPack: "Ein Name erscheint: Tippe den Ort auf der Karte an. Du hast 3 Versuche pro Ort; nach einem Fehler siehst du, was du getroffen hast. Zum Zoomen zwei Finger oder + und −, zum Verschieben ziehen. Jedes Level hat 10: Finde 8, um es zu schaffen.",
   help: "Ein Ländername erscheint: Tippe das Land auf der Karte an. Du hast 3 Versuche pro Land; nach einem Fehltipp siehst du, welches Land du getroffen hast. Zoome mit zwei Fingern oder mit + und −, zum Verschieben ziehen. Jedes Level hat 10 Länder: Finde 8, um es zu schaffen.",
   helpHard: "Schwer: Ein Land leuchtet auf der Karte auf und du tippst seinen Namen ein. Jedes Level hat 10 Länder: Nenne 8, um es zu schaffen.",
   helpDaily: "Die 10 Länder von heute auf der Weltkarte, für alle gleich. 3 Versuche pro Land; finde so viele wie möglich.",
@@ -301,6 +363,14 @@ const de: MqStrings = {
     "central-america": "Mittelamerika & Karibik",
     "south-america": "Südamerika",
     oceania: "Ozeanien",
+    "us-states": "US-Bundesstaaten",
+    "es-provinces": "Provinzen Spaniens",
+    "tr-provinces": "Provinzen der Türkei",
+    "br-states": "Bundesstaaten Brasiliens",
+    "fr-departments": "Departements Frankreichs",
+    "de-states": "Bundesländer",
+    "it-regions": "Regionen Italiens",
+    "pl-voivodeships": "Woiwodschaften Polens",
   },
   find: (n) => `Finde ${n}`,
   nameIt: "Welches Land leuchtet?",
@@ -314,6 +384,8 @@ const de: MqStrings = {
   level: "Level",
   found: "Gefunden",
   levelStart: (r, n) => `${r}, Level ${n}: Finde 8 dieser 10 Länder!`,
+  packStart: (r, n) => `${r}, Level ${n}: Finde 8 von diesen 10!`,
+  nameItPack: "Was ist hier markiert?",
   levelWon: (n) => `Level ${n} geschafft!`,
   levelLost: (n) => `Level ${n} nicht geschafft`,
   levelBody: (f, of, won, need) => (won ? `Du hast ${f} von ${of} gefunden. Weiter zum nächsten Level!` : `Du hast ${f} von ${of} gefunden, du brauchst ${need}. Versuch es noch mal!`),
@@ -337,6 +409,7 @@ const de: MqStrings = {
 };
 
 const it: MqStrings = {
+  helpPack: "Appare un nome: tocca quel posto sulla mappa. Hai 3 tocchi per ognuno; dopo un errore vedi cosa hai toccato. Pizzica o usa + e − per lo zoom, trascina per spostarti. Ogni livello ne ha 10: trovane 8 per superarlo.",
   help: "Compare il nome di un paese: toccalo sulla mappa. Hai 3 tocchi per paese; dopo un errore vedi quale paese hai toccato. Pizzica o usa + e − per lo zoom, trascina per spostarti. Ogni livello ha 10 paesi: trovane 8 per superarlo.",
   helpHard: "Difficile: un paese si illumina sulla mappa e tu scrivi il suo nome. Ogni livello ha 10 paesi: indovinane 8 per superarlo.",
   helpDaily: "I 10 paesi di oggi sulla mappa del mondo, uguali per tutti. 3 tocchi per paese; trovane il più possibile.",
@@ -350,6 +423,14 @@ const it: MqStrings = {
     "central-america": "Centro America e Caraibi",
     "south-america": "Sud America",
     oceania: "Oceania",
+    "us-states": "Stati USA",
+    "es-provinces": "Province spagnole",
+    "tr-provinces": "Province turche",
+    "br-states": "Stati del Brasile",
+    "fr-departments": "Dipartimenti francesi",
+    "de-states": "Länder tedeschi",
+    "it-regions": "Regioni italiane",
+    "pl-voivodeships": "Voivodati polacchi",
   },
   find: (n) => `Trova: ${n}`,
   nameIt: "Quale paese è illuminato?",
@@ -363,6 +444,8 @@ const it: MqStrings = {
   level: "Livello",
   found: "Trovati",
   levelStart: (r, n) => `${r}, livello ${n}: trova 8 di questi 10 paesi!`,
+  packStart: (r, n) => `${r}, livello ${n}: trovane 8 su 10!`,
+  nameItPack: "Quale è illuminato?",
   levelWon: (n) => `Livello ${n} superato!`,
   levelLost: (n) => `Livello ${n} non superato`,
   levelBody: (f, of, won, need) => (won ? `Hai fatto ${f} su ${of}. Avanti al prossimo livello!` : `Hai fatto ${f} su ${of}, ne servono ${need}. Riprova!`),
@@ -386,6 +469,7 @@ const it: MqStrings = {
 };
 
 const pl: MqStrings = {
+  helpPack: "Pojawia się nazwa: dotknij tego miejsca na mapie. Masz 3 dotknięcia na każde; po pomyłce zobaczysz, co dotknąłeś. Zbliżaj dwoma palcami albo + i −, przesuwaj, przeciągając. Każdy poziom ma 10: znajdź 8, żeby go zaliczyć.",
   help: "Pojawia się nazwa kraju: dotknij go na mapie. Masz 3 próby na kraj; po pomyłce zobaczysz, jaki to był kraj. Przybliżaj dwoma palcami albo przyciskami + i −, przeciągaj, aby przesuwać mapę. Każdy poziom to 10 krajów: znajdź 8, żeby go zaliczyć.",
   helpHard: "Trudny: na mapie podświetla się kraj, a ty wpisujesz jego nazwę. Każdy poziom to 10 krajów: nazwij 8, żeby go zaliczyć.",
   helpDaily: "Dzisiejsze 10 krajów na mapie świata, takie same dla wszystkich. 3 próby na kraj; znajdź jak najwięcej.",
@@ -399,6 +483,14 @@ const pl: MqStrings = {
     "central-america": "Ameryka Środkowa i Karaiby",
     "south-america": "Ameryka Południowa",
     oceania: "Oceania",
+    "us-states": "Stany USA",
+    "es-provinces": "Prowincje Hiszpanii",
+    "tr-provinces": "Prowincje Turcji",
+    "br-states": "Stany Brazylii",
+    "fr-departments": "Departamenty Francji",
+    "de-states": "Kraje związkowe Niemiec",
+    "it-regions": "Regiony Włoch",
+    "pl-voivodeships": "Województwa",
   },
   find: (n) => `Gdzie jest ${n}?`,
   nameIt: "Który kraj jest podświetlony?",
@@ -412,6 +504,8 @@ const pl: MqStrings = {
   level: "Poziom",
   found: "Znalezione",
   levelStart: (r, n) => `${r}, poziom ${n}: znajdź 8 z tych 10 krajów!`,
+  packStart: (r, n) => `${r}, poziom ${n}: znajdź 8 z tych 10!`,
+  nameItPack: "Co jest podświetlone?",
   levelWon: (n) => `Poziom ${n} zaliczony!`,
   levelLost: (n) => `Poziom ${n} niezaliczony`,
   levelBody: (f, of, won, need) => (won ? `Wynik: ${f} z ${of}. Czas na kolejny poziom!` : `Wynik: ${f} z ${of}, a potrzeba ${need}. Spróbuj jeszcze raz!`),

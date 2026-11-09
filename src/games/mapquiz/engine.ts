@@ -3,8 +3,10 @@
  * one region at a time. Country names and sizes come from the Flag Quiz list (../flags/data/countries.json).
  */
 import type { Country } from "../flags/engine";
+import type { Locale } from "@/lib/i18n";
 
 export type Region =
+  | Pack
   | "world"
   | "europe"
   | "africa"
@@ -16,6 +18,17 @@ export type Region =
   | "oceania";
 export const REGIONS: Region[] = ["world", "europe", "africa", "asia", "middle-east", "north-america", "central-america", "south-america", "oceania"];
 
+/** Home-country packs: the provinces, states or regions of one country (scripts/mapquiz/packs.mjs). */
+export type Pack = "es-provinces" | "tr-provinces" | "de-states" | "pl-voivodeships" | "it-regions" | "us-states" | "br-states" | "fr-departments";
+export const PACKS: Pack[] = ["us-states", "es-provinces", "tr-provinces", "br-states", "fr-departments", "de-states", "it-regions", "pl-voivodeships"];
+/** Each language's own country comes right after World in the map chips. */
+const HOME: Record<Locale, Pack> = { en: "us-states", es: "es-provinces", pt: "br-states", tr: "tr-provinces", fr: "fr-departments", de: "de-states", it: "it-regions", pl: "pl-voivodeships" };
+export const ALL_MAPS: Region[] = [...REGIONS, ...PACKS];
+export function chipOrder(l: Locale): Region[] {
+  const home = HOME[l];
+  return ["world", home, ...REGIONS.slice(1), ...PACKS.filter((p) => p !== home)];
+}
+
 export type MapData = {
   w: number;
   h: number;
@@ -23,6 +36,11 @@ export type MapData = {
   countries: Record<string, { d: string; x: number; y: number; r?: number }>;
   /** land in view that is never asked or named */
   land: string[];
+  /** packs: each place's name in every language, and its size in km² (big places come in the early levels) */
+  names?: Record<string, Record<Locale, string>>;
+  area?: Record<string, number>;
+  /** packs: a box drawn around an inset (Spain's Canary Islands): x, y, width, height */
+  inset?: [number, number, number, number];
 };
 
 export const loadMap = (r: Region): Promise<MapData> =>

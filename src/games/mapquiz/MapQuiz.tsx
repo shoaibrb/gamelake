@@ -15,7 +15,7 @@ import { useTypingView } from "../shared/useTypingView";
 import { useFullScreen } from "../shared/useFullScreen";
 import countries from "../flags/data/countries.json";
 import { buildIndex, lookup, suggest, type Country } from "../flags/engine";
-import { dailyCountries, levelCountries, loadMap, passFor, REGIONS, TRIES, type MapData, type Region } from "./engine";
+import { ALL_MAPS, chipOrder, dailyCountries, levelCountries, loadMap, passFor, TRIES, type MapData, type Region } from "./engine";
 import { mqStrings } from "./strings";
 import s from "./mapquiz.module.css";
 
@@ -33,6 +33,19 @@ type DailySave = { done: boolean; found: number; res: Result[]; secs: number; xp
 
 const ALL = countries as Country[];
 const BY = new Map(ALL.map((c) => [c.c, c]));
+/** The places a map asks about: the countries, or a pack's own places (names in every language, size for the levels). */
+const packPlaces = new WeakMap<MapData, Map<string, Country>>();
+function placesOf(md: MapData | null): Map<string, Country> {
+  if (!md?.names) return BY;
+  let m = packPlaces.get(md);
+  if (!m) {
+    m = new Map(
+      Object.entries(md.names).map(([code, n]) => [code, { c: code, ct: "EU", lat: 0, lon: 0, area: md.area?.[code] ?? 0, n, alias: [...new Set(Object.values(n))] } as Country]),
+    );
+    packPlaces.set(md, m);
+  }
+  return m;
+}
 const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
 function store<T>(k: string, v?: T | null): T | null {
   try {
@@ -57,12 +70,14 @@ type View = { x: number; y: number; w: number; h: number };
 export function MapQuiz({ locale, region: fixedRegion }: { locale: Locale; region?: Region }) {
   const c = chrome(locale);
   const t = mqStrings[locale];
-  const ix = useMemo(() => buildIndex(ALL, locale), [locale]);
-  const name = useCallback((code: string) => BY.get(code)?.n[locale] ?? code, [locale]);
 
   const [mode, setMode] = useState<Mode>("easy");
   const [region, setRegion] = useState<Region>(fixedRegion ?? "europe");
   const [map, setMap] = useState<MapData | null>(null);
+  // what can be asked on this map: countries, or a home-country pack's provinces/states (with their own names)
+  const places = useMemo(() => placesOf(map), [map]);
+  const ix = useMemo(() => buildIndex([...places.values()], locale), [places, locale]);
+  const name = useCallback((code: string) => places.get(code)?.n[locale] ?? BY.get(code)?.n[locale] ?? code, [places, locale]);
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState("");
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -258,9 +273,9 @@ export function MapQuiz({ locale, region: fixedRegion }: { locale: Locale; regio
       setSecs(0);
       // the region's map decides which countries can be asked; it may still be loading
       loadMap(r).then((md) => {
-        const l = levelCountries(Object.keys(md.countries), BY, r, m, n);
+        const l = levelCountries(Object.keys(md.countries), placesOf(md), r, m, n);
         setList(l);
-        say("idle", t.levelStart(t.regions[r], n));
+        say("idle", md.names ? t.packStart(t.regions[r], n) : t.levelStart(t.regions[r], n));
       });
     },
     [say, t],
@@ -316,7 +331,7 @@ export function MapQuiz({ locale, region: fixedRegion }: { locale: Locale; regio
     setDailyDone(done);
     const r = fixedRegion ?? (store<Region>("gl-mapquiz-region") as Region | null) ?? "europe";
     if (link) startDaily();
-    else beginRef.current("easy", REGIONS.includes(r) ? r : "europe");
+    else beginRef.current("easy", ALL_MAPS.includes(r) ? r : "europe");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -545,7 +560,9 @@ export function MapQuiz({ locale, region: fixedRegion }: { locale: Locale; regio
   const prompt = !target
     ? ""
     : hard
-      ? t.nameIt
+      ? map?.names
+        ? t.nameItPack
+        : t.nameIt
       : t.find(name(target));
 
   return (
@@ -581,14 +598,14 @@ export function MapQuiz({ locale, region: fixedRegion }: { locale: Locale; regio
       onProfile={setProfile}
       stageRef={stage}
       end={end}
-      help={daily ? t.helpDaily : hard ? t.helpHard : t.help}
+      help={daily ? t.helpDaily : hard ? t.helpHard : map?.names ? t.helpPack : t.help}
       lesson={lesson}
       teach={{ onClick: teach, disabled: !playing }}
     >
       <div ref={wrap} className={s.wrap}>
         {!daily && !fixedRegion && (
           <div ref={chipsRef} className={s.regions} role="group" aria-label={t.pickRegion}>
-            {REGIONS.map((r) => (
+            {chipOrder(locale).map((r) => (
               <button
                 key={r}
                 type="button"
@@ -638,6 +655,9 @@ export function MapQuiz({ locale, region: fixedRegion }: { locale: Locale; regio
                 {map.land.map((d, i) => (
                   <path key={i} d={d} className={s.land} />
                 ))}
+                {map.inset && (
+                  <rect x={map.inset[0]} y={map.inset[1]} width={map.inset[2]} height={map.inset[3]} rx={8} className={s.inset} strokeWidth={1.5 * k} />
+                )}
                 {Object.entries(map.countries).map(([code, m]) => {
                   const r = res[code];
                   const st =

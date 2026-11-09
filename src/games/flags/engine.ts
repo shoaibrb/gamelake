@@ -151,12 +151,12 @@ function byFame(pool: Country[]): Country[] {
   return [...pool].sort((a, b) => score(b) - score(a) || a.c.localeCompare(b.c));
 }
 /** The 10 flags of level n (1, 2, …): the same for everyone. Each level slides a window down the fame list. */
-export function levelFlags(all: Country[], level: Level, n: number): Country[] {
+export function levelFlags(all: Country[], level: Level, n: number, salt = "flags"): Country[] {
   const pool = byFame(quizPool(all, level));
   const step = 7;
   const lo = (n - 1) * step;
   const win = lo + PER_LEVEL > pool.length ? pool : pool.slice(Math.max(0, lo - 4), lo + 20);
-  return shuffle(win, rng(hash(`flags-${level}-${n}`))).slice(0, PER_LEVEL);
+  return shuffle(win, rng(hash(`${salt === "flags" ? "flags" : `flags-${salt}`}-${level}-${n}`))).slice(0, PER_LEVEL);
 }
 
 /** A shuffled run through the pool: each flag comes up once before any repeats. */

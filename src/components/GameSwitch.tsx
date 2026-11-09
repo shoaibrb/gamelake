@@ -138,7 +138,7 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
       ) : id === "wordquad" ? (
         <WordQuad locale={locale} />
       ) : id === "flags" ? (
-        <Flags locale={locale} />
+        <Flags locale={locale} kind={v === "flags-capitals" ? "capitals" : v === "flags-capitals-europe" ? "capitals-eu" : undefined} />
       ) : id === "mapquiz" ? (
         <MapQuiz locale={locale} region={v?.startsWith("mapquiz-") ? (v.slice(8) as Region) : undefined} />
       ) : id === "spacerocks" ? (

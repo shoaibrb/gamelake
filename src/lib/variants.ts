@@ -25,7 +25,17 @@ export type VariantId =
   | "mapquiz-north-america"
   | "mapquiz-central-america"
   | "mapquiz-south-america"
-  | "mapquiz-oceania";
+  | "mapquiz-oceania"
+  | "mapquiz-us-states"
+  | "mapquiz-es-provinces"
+  | "mapquiz-tr-provinces"
+  | "mapquiz-br-states"
+  | "mapquiz-fr-departments"
+  | "mapquiz-de-states"
+  | "mapquiz-it-regions"
+  | "mapquiz-pl-voivodeships"
+  | "flags-capitals"
+  | "flags-capitals-europe";
 
 export type Variant = {
   id: VariantId;
@@ -920,6 +930,686 @@ export const variants: Variant[] = [
       pl: {
         title: "Mapa Australii i Oceanii quiz: wyspy Pacyfiku",
         description: "Znajdź na mapie państwa Oceanii: Australię, Nową Zelandię, Papuę-Nową Gwineę i wyspiarskie państwa Pacyfiku, od Fidżi po Kiribati. Za darmo.",
+      },
+    },
+  },
+  {
+    id: "mapquiz-us-states",
+    parent: "mapquiz",
+    name: {
+      en: "50 States Quiz",
+      es: "Estados de EE. UU.: juego de mapa",
+      pt: "Quiz dos 50 Estados dos EUA",
+      tr: "ABD Eyaletleri Oyunu",
+      fr: "Quiz des 50 États américains",
+      de: "US-Bundesstaaten-Quiz",
+      it: "Quiz dei 50 stati USA",
+      pl: "Stany USA quiz",
+    },
+    slug: {
+      en: "50-states-quiz",
+      es: "estados-de-eeuu-juego",
+      pt: "estados-dos-eua-quiz",
+      tr: "abd-eyaletleri-oyunu",
+      fr: "etats-americains-quiz",
+      de: "us-bundesstaaten-quiz",
+      it: "stati-usa-quiz",
+      pl: "stany-usa-quiz",
+    },
+    blurb: {
+      en: "Tap all 50 US states on the map, level by level.",
+      es: "Toca los 50 estados de Estados Unidos en el mapa, nivel a nivel.",
+      pt: "Toque nos 50 estados dos EUA no mapa, fase por fase.",
+      tr: "ABD'nin 50 eyaletini haritada seviye seviye bul.",
+      fr: "Touchez les 50 États américains sur la carte, niveau par niveau.",
+      de: "Tippe alle 50 US-Bundesstaaten auf der Karte an, Level für Level.",
+      it: "Tocca tutti i 50 stati USA sulla cartina, livello dopo livello.",
+      pl: "Wskaż na mapie wszystkie 50 stanów USA, poziom po poziomie.",
+    },
+    seo: {
+      en: {
+        title: "50 States Quiz: Find Every US State on the Map",
+        description: "Find all 50 US states on the map, from Alaska to Rhode Island. Tap them level by level, then type the names on Hard. Free, no sign-up.",
+      },
+      es: {
+        title: "Estados de EE. UU. juego: los 50 en el mapa",
+        description: "Encuentra los 50 estados de Estados Unidos en el mapa, de Alaska a Rhode Island. Tócalos nivel a nivel y escribe los nombres en Difícil. Gratis.",
+      },
+      pt: {
+        title: "Quiz dos Estados dos EUA: todos os 50 no mapa",
+        description: "Encontre os 50 estados dos EUA no mapa, do Alasca a Rhode Island. Toque neles fase por fase e digite os nomes no Difícil. Grátis, sem cadastro.",
+      },
+      tr: {
+        title: "ABD Eyaletleri Oyunu: 50 Eyaleti Haritada Bul",
+        description: "Alaska'dan Rhode Island'a, ABD'nin 50 eyaletini haritada bul. Seviye seviye dokun, Zor modda adlarını yaz. Ücretsiz, üyelik gerekmez.",
+      },
+      fr: {
+        title: "Quiz des 50 États américains sur la carte",
+        description: "Trouvez les 50 États des États-Unis sur la carte, de l'Alaska au Rhode Island. Touchez-les niveau par niveau, puis tapez leur nom en Difficile. Gratuit.",
+      },
+      de: {
+        title: "US-Bundesstaaten-Quiz: alle 50 Staaten der USA",
+        description: "Finde alle 50 Bundesstaaten der USA auf der Karte, von Alaska bis Rhode Island. Tippe sie Level für Level an oder tippe die Namen auf Schwer. Gratis.",
+      },
+      it: {
+        title: "Quiz stati USA: trova tutti i 50 sulla cartina",
+        description: "Trova tutti i 50 stati degli USA sulla cartina, dall’Alaska al Rhode Island. Toccali livello dopo livello, poi scrivi i nomi in Difficile. Gratis.",
+      },
+      pl: {
+        title: "Stany USA quiz: wszystkie 50 stanów na mapie",
+        description: "Znajdź na mapie wszystkie 50 stanów USA, od Alaski po Rhode Island. Wskazuj je poziom po poziomie, a w trybie Trudnym wpisuj nazwy. Za darmo.",
+      },
+    },
+  },
+  {
+    id: "mapquiz-es-provinces",
+    parent: "mapquiz",
+    name: {
+      en: "Spain Provinces Quiz",
+      es: "Provincias de España: juego",
+      pt: "Quiz das Províncias da Espanha",
+      tr: "İspanya İlleri Oyunu",
+      fr: "Quiz des provinces d'Espagne",
+      de: "Spanien-Provinzen-Quiz",
+      it: "Quiz delle province spagnole",
+      pl: "Prowincje Hiszpanii quiz",
+    },
+    slug: {
+      en: "spain-provinces-quiz",
+      es: "provincias-de-espana-juego",
+      pt: "provincias-da-espanha-quiz",
+      tr: "ispanya-illeri-oyunu",
+      fr: "provinces-espagne-quiz",
+      de: "spanien-provinzen-quiz",
+      it: "province-spagnole-quiz",
+      pl: "prowincje-hiszpanii-quiz",
+    },
+    blurb: {
+      en: "Tap Spain's 50 provinces on the map, from A Coruña to Almería.",
+      es: "Toca las 50 provincias de España en el mapa, de A Coruña a Almería.",
+      pt: "Toque nas 50 províncias da Espanha no mapa, da Corunha a Almería.",
+      tr: "İspanya'nın 50 ilini A Coruña'dan Almería'ya haritada bul.",
+      fr: "Touchez les 50 provinces d'Espagne sur la carte, de La Corogne à Almería.",
+      de: "Tippe die 50 Provinzen Spaniens auf der Karte an, von A Coruña bis Almería.",
+      it: "Tocca le 50 province della Spagna sulla cartina, da La Coruña ad Almería.",
+      pl: "Wskaż na mapie 50 prowincji Hiszpanii, od A Coruña po Almeríę.",
+    },
+    seo: {
+      en: {
+        title: "Spain Provinces Quiz: All 50 on the Map",
+        description: "Find all 50 provinces of Spain on the map, including the Balearic and Canary Islands. Tap them level by level, or type the names on Hard. Free.",
+      },
+      es: {
+        title: "Provincias de España juego: las 50 en el mapa",
+        description: "Juego de las provincias de España: encuentra las 50 en el mapa, con Baleares y Canarias. Tócalas nivel a nivel o escribe los nombres en Difícil. Gratis.",
+      },
+      pt: {
+        title: "Províncias da Espanha: quiz com as 50 no mapa",
+        description: "Encontre as 50 províncias da Espanha no mapa, incluindo as Ilhas Baleares e as Canárias. Toque nelas fase por fase ou digite os nomes no Difícil. Grátis.",
+      },
+      tr: {
+        title: "İspanya İlleri Oyunu: 50 İli Haritada Bul",
+        description: "Balear ve Kanarya Adaları dahil İspanya'nın 50 ilini haritada bul. Seviye seviye dokun ya da Zor modda adlarını yaz. Ücretsiz harita oyunu.",
+      },
+      fr: {
+        title: "Quiz provinces d'Espagne : les 50 sur la carte",
+        description: "Trouvez les 50 provinces d'Espagne sur la carte, Baléares et Canaries comprises. Touchez-les niveau par niveau, ou tapez leur nom en Difficile. Gratuit.",
+      },
+      de: {
+        title: "Spanien-Provinzen-Quiz: alle 50 auf der Karte",
+        description: "Finde alle 50 Provinzen Spaniens auf der Karte, auch die Balearen und Kanaren. Tippe sie Level für Level an oder tippe die Namen auf Schwer. Gratis.",
+      },
+      it: {
+        title: "Quiz province spagnole: tutte e 50 sulla cartina",
+        description: "Trova tutte le 50 province della Spagna sulla cartina, Isole Baleari e Canarie comprese. Toccale livello dopo livello o scrivi i nomi in Difficile. Gratis.",
+      },
+      pl: {
+        title: "Prowincje Hiszpanii quiz: wszystkie 50 na mapie",
+        description: "Znajdź na mapie wszystkie 50 prowincji Hiszpanii, z Balearami i Wyspami Kanaryjskimi. Wskazuj je poziom po poziomie albo wpisuj nazwy. Za darmo.",
+      },
+    },
+  },
+  {
+    id: "mapquiz-tr-provinces",
+    parent: "mapquiz",
+    name: {
+      en: "Türkiye Provinces Quiz",
+      es: "Provincias de Turquía: juego",
+      pt: "Quiz das Províncias da Turquia",
+      tr: "Türkiye Haritası Oyunu",
+      fr: "Quiz des provinces de Turquie",
+      de: "Türkei-Provinzen-Quiz",
+      it: "Quiz delle province turche",
+      pl: "Prowincje Turcji quiz",
+    },
+    slug: {
+      en: "turkiye-provinces-quiz",
+      es: "provincias-de-turquia-juego",
+      pt: "provincias-da-turquia-quiz",
+      tr: "turkiye-haritasi-oyunu",
+      fr: "provinces-turquie-quiz",
+      de: "tuerkei-provinzen-quiz",
+      it: "province-turche-quiz",
+      pl: "prowincje-turcji-quiz",
+    },
+    blurb: {
+      en: "Tap Türkiye's 81 provinces on the map, level by level.",
+      es: "Toca las 81 provincias de Turquía en el mapa, nivel a nivel.",
+      pt: "Toque nas 81 províncias da Turquia no mapa, fase por fase.",
+      tr: "Türkiye'nin 81 ilini haritada seviye seviye bul.",
+      fr: "Touchez les 81 provinces de Turquie sur la carte, niveau par niveau.",
+      de: "Tippe die 81 Provinzen der Türkei auf der Karte an, Level für Level.",
+      it: "Tocca le 81 province della Turchia sulla cartina, livello dopo livello.",
+      pl: "Wskaż na mapie 81 prowincji Turcji, poziom po poziomie.",
+    },
+    seo: {
+      en: {
+        title: "Türkiye Provinces Quiz: All 81 on the Map",
+        description: "Find all 81 provinces of Türkiye on the map, from Edirne to Hakkari. Tap them level by level, or type the names on Hard. A free map game.",
+      },
+      es: {
+        title: "Provincias de Turquía juego: las 81 en el mapa",
+        description: "Encuentra las 81 provincias de Turquía en el mapa, de Edirne a Hakkâri. Tócalas nivel a nivel o escribe los nombres en Difícil. Un juego de mapas gratis.",
+      },
+      pt: {
+        title: "Províncias da Turquia: quiz com as 81 no mapa",
+        description: "Encontre as 81 províncias da Turquia no mapa, de Edirne a Hakkâri. Toque nelas fase por fase ou digite os nomes no Difícil. Um jogo de mapa grátis.",
+      },
+      tr: {
+        title: "Türkiye Haritası Oyunu: 81 İli Haritada Bul",
+        description: "Ücretsiz Türkiye haritası oyunu: Edirne'den Hakkâri'ye 81 ili bul. Seviye seviye dokun, Zor modda il adlarını yaz. Üyelik gerektirmeyen harita oyunu.",
+      },
+      fr: {
+        title: "Quiz provinces de Turquie : les 81 sur la carte",
+        description: "Trouvez les 81 provinces de Turquie sur la carte, d'Edirne à Hakkari. Touchez-les niveau par niveau, ou tapez leur nom en Difficile. Jeu gratuit.",
+      },
+      de: {
+        title: "Türkei-Provinzen-Quiz: alle 81 auf der Karte",
+        description: "Finde alle 81 Provinzen der Türkei auf der Karte, von Edirne bis Hakkâri. Tippe sie Level für Level an oder tippe die Namen auf Schwer. Gratis.",
+      },
+      it: {
+        title: "Quiz province turche: tutte e 81 sulla cartina",
+        description: "Trova tutte le 81 province della Turchia sulla cartina, da Edirne a Hakkâri. Toccale livello dopo livello o scrivi i nomi in Difficile. Gioco gratis.",
+      },
+      pl: {
+        title: "Prowincje Turcji quiz: wszystkie 81 na mapie",
+        description: "Znajdź na mapie wszystkie 81 prowincji Turcji, od Edirne po Hakkari. Wskazuj je poziom po poziomie albo wpisuj nazwy w trybie Trudnym. Za darmo.",
+      },
+    },
+  },
+  {
+    id: "mapquiz-br-states",
+    parent: "mapquiz",
+    name: {
+      en: "Brazil States Quiz",
+      es: "Estados de Brasil: juego",
+      pt: "Estados do Brasil: Jogo do Mapa",
+      tr: "Brezilya Eyaletleri Oyunu",
+      fr: "Quiz des États du Brésil",
+      de: "Brasilien-Bundesstaaten-Quiz",
+      it: "Quiz degli stati del Brasile",
+      pl: "Stany Brazylii quiz",
+    },
+    slug: {
+      en: "brazil-states-quiz",
+      es: "estados-de-brasil-juego",
+      pt: "estados-do-brasil-jogo",
+      tr: "brezilya-eyaletleri-oyunu",
+      fr: "etats-du-bresil-quiz",
+      de: "brasilien-bundesstaaten-quiz",
+      it: "stati-del-brasile-quiz",
+      pl: "stany-brazylii-quiz",
+    },
+    blurb: {
+      en: "Tap Brazil's 26 states and the Federal District on the map.",
+      es: "Toca los 26 estados de Brasil y el Distrito Federal en el mapa.",
+      pt: "Toque nos 26 estados do Brasil e no Distrito Federal no mapa.",
+      tr: "Brezilya'nın 26 eyaletini ve Federal Bölge'yi haritada bul.",
+      fr: "Touchez les 26 États du Brésil et le District fédéral sur la carte.",
+      de: "Tippe die 26 Bundesstaaten Brasiliens und den Bundesdistrikt auf der Karte an.",
+      it: "Tocca i 26 stati del Brasile e il Distretto Federale sulla cartina.",
+      pl: "Wskaż na mapie 26 stanów Brazylii i Dystrykt Federalny.",
+    },
+    seo: {
+      en: {
+        title: "Brazil States Quiz: All 27 on the Map",
+        description: "Find Brazil's 26 states and the Federal District on the map, from Amazonas to Rio Grande do Sul. Tap them, or type the names on Hard. Free.",
+      },
+      es: {
+        title: "Estados de Brasil juego: los 27 en el mapa",
+        description: "Encuentra los 26 estados de Brasil y el Distrito Federal en el mapa, de Amazonas a Río Grande del Sur. Tócalos o escribe los nombres en Difícil. Gratis.",
+      },
+      pt: {
+        title: "Estados do Brasil Jogo: os 27 no mapa, grátis",
+        description: "Estados do Brasil jogo grátis: encontre os 26 estados e o Distrito Federal no mapa, do Amazonas ao Rio Grande do Sul. Toque ou digite os nomes no Difícil.",
+      },
+      tr: {
+        title: "Brezilya Eyaletleri Oyunu: 27'sini Haritada Bul",
+        description: "Amazonas'tan Rio Grande do Sul'a, Brezilya'nın 26 eyaletini ve Federal Bölge'yi haritada bul. Dokun ya da Zor modda adlarını yaz. Ücretsiz.",
+      },
+      fr: {
+        title: "Quiz des États du Brésil : les 27 sur la carte",
+        description: "Trouvez les 26 États du Brésil et le District fédéral sur la carte, de l'Amazonas au Rio Grande do Sul. Touchez-les ou tapez leur nom en Difficile.",
+      },
+      de: {
+        title: "Brasilien-Bundesstaaten-Quiz: alle 27",
+        description: "Finde die 26 Bundesstaaten Brasiliens und den Bundesdistrikt auf der Karte, von Amazonas bis Rio Grande do Sul. Tippe sie an oder tippe die Namen. Gratis.",
+      },
+      it: {
+        title: "Quiz stati del Brasile: tutti e 27 sulla cartina",
+        description: "Trova i 26 stati del Brasile e il Distretto Federale sulla cartina, dall’Amazonas al Rio Grande do Sul. Toccali o scrivi i nomi in Difficile. Gratis.",
+      },
+      pl: {
+        title: "Stany Brazylii quiz: wszystkie 27 na mapie",
+        description: "Znajdź na mapie 26 stanów Brazylii i Dystrykt Federalny, od Amazonas po Rio Grande do Sul. Wskazuj je albo wpisuj nazwy w trybie Trudnym. Za darmo.",
+      },
+    },
+  },
+  {
+    id: "mapquiz-fr-departments",
+    parent: "mapquiz",
+    name: {
+      en: "France Departments Quiz",
+      es: "Departamentos de Francia: juego",
+      pt: "Quiz dos Departamentos da França",
+      tr: "Fransa Departmanları Oyunu",
+      fr: "Quiz des départements de France",
+      de: "Frankreich-Départements-Quiz",
+      it: "Quiz dei dipartimenti francesi",
+      pl: "Departamenty Francji quiz",
+    },
+    slug: {
+      en: "france-departments-quiz",
+      es: "departamentos-de-francia-juego",
+      pt: "departamentos-da-franca-quiz",
+      tr: "fransa-departmanlari-oyunu",
+      fr: "departements-de-france-quiz",
+      de: "frankreich-departements-quiz",
+      it: "dipartimenti-francesi-quiz",
+      pl: "departamenty-francji-quiz",
+    },
+    blurb: {
+      en: "Tap the 96 departments of mainland France and Corsica.",
+      es: "Toca los 96 departamentos de la Francia continental y Córcega.",
+      pt: "Toque nos 96 departamentos da França continental e da Córsega.",
+      tr: "Anakara Fransa ve Korsika'nın 96 departmanını haritada bul.",
+      fr: "Touchez les 96 départements de France métropolitaine et de Corse.",
+      de: "Tippe die 96 Départements des französischen Festlands und Korsikas an.",
+      it: "Tocca i 96 dipartimenti della Francia metropolitana e della Corsica.",
+      pl: "Wskaż 96 departamentów Francji kontynentalnej i Korsyki.",
+    },
+    seo: {
+      en: {
+        title: "France Departments Quiz: All 96 on the Map",
+        description: "Find the 96 departments of mainland France and Corsica on the map. Tap them level by level, or type the names on Hard. A free map game.",
+      },
+      es: {
+        title: "Departamentos de Francia juego: los 96",
+        description: "Encuentra los 96 departamentos de la Francia continental y Córcega en el mapa. Tócalos nivel a nivel o escribe los nombres en Difícil. Gratis.",
+      },
+      pt: {
+        title: "Departamentos da França: quiz com os 96 no mapa",
+        description: "Encontre os 96 departamentos da França continental e da Córsega no mapa. Toque neles fase por fase ou digite os nomes no Difícil. Um jogo de mapa grátis.",
+      },
+      tr: {
+        title: "Fransa Departmanları Oyunu: 96'sını Haritada Bul",
+        description: "Anakara Fransa ve Korsika'nın 96 departmanını haritada bul. Seviye seviye dokun ya da Zor modda adlarını yaz. Ücretsiz bir harita oyunu.",
+      },
+      fr: {
+        title: "Départements de France quiz : les 96 sur la carte",
+        description: "Départements de France quiz gratuit : placez les 96 départements de métropole et de Corse sur la carte, niveau par niveau, ou tapez leur nom en Difficile.",
+      },
+      de: {
+        title: "Frankreich-Départements-Quiz: alle 96",
+        description: "Finde die 96 Départements des französischen Festlands und Korsikas auf der Karte. Tippe sie Level für Level an oder tippe die Namen auf Schwer. Gratis.",
+      },
+      it: {
+        title: "Quiz dipartimenti francesi: tutti e 96",
+        description: "Trova sulla cartina i 96 dipartimenti della Francia metropolitana e della Corsica. Toccali livello dopo livello o scrivi i nomi in Difficile. Gioco gratis.",
+      },
+      pl: {
+        title: "Departamenty Francji quiz: wszystkie 96 na mapie",
+        description: "Znajdź na mapie 96 departamentów Francji kontynentalnej i Korsyki. Wskazuj je poziom po poziomie albo wpisuj nazwy w trybie Trudnym. Za darmo.",
+      },
+    },
+  },
+  {
+    id: "mapquiz-de-states",
+    parent: "mapquiz",
+    name: {
+      en: "Germany States Quiz",
+      es: "Estados de Alemania: juego",
+      pt: "Quiz dos Estados da Alemanha",
+      tr: "Almanya Eyaletleri Oyunu",
+      fr: "Quiz des Länder allemands",
+      de: "Bundesländer-Quiz",
+      it: "Quiz dei Länder tedeschi",
+      pl: "Kraje związkowe Niemiec quiz",
+    },
+    slug: {
+      en: "germany-states-quiz",
+      es: "estados-de-alemania-juego",
+      pt: "estados-da-alemanha-quiz",
+      tr: "almanya-eyaletleri-oyunu",
+      fr: "lander-allemands-quiz",
+      de: "bundeslaender-quiz",
+      it: "lander-tedeschi-quiz",
+      pl: "kraje-zwiazkowe-niemiec-quiz",
+    },
+    blurb: {
+      en: "Tap Germany's 16 states on the map.",
+      es: "Toca los 16 estados federados de Alemania en el mapa.",
+      pt: "Toque nos 16 estados da Alemanha no mapa.",
+      tr: "Almanya'nın 16 eyaletini haritada bul.",
+      fr: "Touchez les 16 Länder d'Allemagne sur la carte.",
+      de: "Tippe die 16 Bundesländer Deutschlands auf der Karte an.",
+      it: "Tocca i 16 Länder della Germania sulla cartina.",
+      pl: "Wskaż na mapie 16 krajów związkowych Niemiec.",
+    },
+    seo: {
+      en: {
+        title: "Germany States Quiz: All 16 on the Map",
+        description: "Find Germany's 16 states on the map, from Schleswig-Holstein to Bavaria, with the city-states Berlin, Hamburg and Bremen. Tap them or type them.",
+      },
+      es: {
+        title: "Estados de Alemania juego: los 16 en el mapa",
+        description: "Encuentra los 16 estados de Alemania en el mapa, de Schleswig-Holstein a Baviera, con las ciudades-estado Berlín, Hamburgo y Bremen. Tócalos o escríbelos.",
+      },
+      pt: {
+        title: "Estados da Alemanha: quiz com os 16 no mapa",
+        description: "Encontre os 16 estados da Alemanha no mapa, de Schleswig-Holstein à Baviera, com as cidades-estado Berlim, Hamburgo e Bremen. Toque ou digite os nomes.",
+      },
+      tr: {
+        title: "Almanya Eyaletleri Oyunu: 16'sını Haritada Bul",
+        description: "Schleswig-Holstein'dan Bavyera'ya, şehir eyaletleri Berlin, Hamburg ve Bremen dahil Almanya'nın 16 eyaletini haritada bul. Dokun ya da yaz.",
+      },
+      fr: {
+        title: "Quiz des Länder allemands : les 16 sur la carte",
+        description: "Trouvez les 16 Länder allemands sur la carte, du Schleswig-Holstein à la Bavière, villes-États comprises. Touchez-les ou tapez leur nom en Difficile.",
+      },
+      de: {
+        title: "Bundesländer-Quiz: alle 16 Länder auf der Karte",
+        description: "Das Bundesländer-Quiz: Finde alle 16 Bundesländer Deutschlands auf der Karte, von Schleswig-Holstein bis Bayern. Antippen oder Namen eintippen. Gratis.",
+      },
+      it: {
+        title: "Quiz Länder tedeschi: tutti e 16 sulla cartina",
+        description: "Trova i 16 Länder della Germania sulla cartina, dallo Schleswig-Holstein alla Baviera, con le città-stato Berlino, Amburgo e Brema. Toccali o scrivili.",
+      },
+      pl: {
+        title: "Kraje związkowe Niemiec quiz: wszystkie 16",
+        description: "Znajdź na mapie 16 krajów związkowych Niemiec, od Szlezwika-Holsztyna po Bawarię, z miastami-krajami Berlinem, Hamburgiem i Bremą. Wskazuj albo wpisuj.",
+      },
+    },
+  },
+  {
+    id: "mapquiz-it-regions",
+    parent: "mapquiz",
+    name: {
+      en: "Italy Regions Quiz",
+      es: "Regiones de Italia: juego",
+      pt: "Quiz das Regiões da Itália",
+      tr: "İtalya Bölgeleri Oyunu",
+      fr: "Quiz des régions d'Italie",
+      de: "Italien-Regionen-Quiz",
+      it: "Quiz regioni italiane",
+      pl: "Regiony Włoch quiz",
+    },
+    slug: {
+      en: "italy-regions-quiz",
+      es: "regiones-de-italia-juego",
+      pt: "regioes-da-italia-quiz",
+      tr: "italya-bolgeleri-oyunu",
+      fr: "regions-italie-quiz",
+      de: "italien-regionen-quiz",
+      it: "quiz-regioni-italiane",
+      pl: "regiony-wloch-quiz",
+    },
+    blurb: {
+      en: "Tap Italy's 20 regions on the map.",
+      es: "Toca las 20 regiones de Italia en el mapa.",
+      pt: "Toque nas 20 regiões da Itália no mapa.",
+      tr: "İtalya'nın 20 bölgesini haritada bul.",
+      fr: "Touchez les 20 régions d'Italie sur la carte.",
+      de: "Tippe die 20 Regionen Italiens auf der Karte an.",
+      it: "Tocca le 20 regioni italiane sulla cartina.",
+      pl: "Wskaż na mapie 20 regionów Włoch.",
+    },
+    seo: {
+      en: {
+        title: "Italy Regions Quiz: All 20 on the Map",
+        description: "Find Italy's 20 regions on the map, from Valle d'Aosta to Sicily and Sardinia. Tap them level by level, or type the names on Hard. Free.",
+      },
+      es: {
+        title: "Regiones de Italia juego: las 20 en el mapa",
+        description: "Encuentra las 20 regiones de Italia en el mapa, del Valle de Aosta a Sicilia y Cerdeña. Tócalas nivel a nivel o escribe los nombres en Difícil. Gratis.",
+      },
+      pt: {
+        title: "Regiões da Itália: quiz com as 20 no mapa",
+        description: "Encontre as 20 regiões da Itália no mapa, do Vale de Aosta à Sicília e à Sardenha. Toque nelas fase por fase ou digite os nomes no Difícil. Grátis.",
+      },
+      tr: {
+        title: "İtalya Bölgeleri Oyunu: 20'sini Haritada Bul",
+        description: "Aosta Vadisi'nden Sicilya ve Sardinya'ya, İtalya'nın 20 bölgesini haritada bul. Seviye seviye dokun ya da Zor modda adlarını yaz. Ücretsiz.",
+      },
+      fr: {
+        title: "Quiz des régions d'Italie : les 20 sur la carte",
+        description: "Trouvez les 20 régions d'Italie sur la carte, de la Vallée d'Aoste à la Sicile et la Sardaigne. Touchez-les, ou tapez leur nom en Difficile.",
+      },
+      de: {
+        title: "Italien-Regionen-Quiz: alle 20 auf der Karte",
+        description: "Finde alle 20 Regionen Italiens auf der Karte, vom Aostatal bis Sizilien und Sardinien. Tippe sie Level für Level an oder tippe die Namen auf Schwer.",
+      },
+      it: {
+        title: "Quiz regioni italiane: tutte e 20 sulla cartina",
+        description: "Quiz regioni italiane gratis: trova tutte le 20 regioni sulla cartina, dalla Valle d'Aosta a Sicilia e Sardegna. Toccale o scrivi i nomi in Difficile.",
+      },
+      pl: {
+        title: "Regiony Włoch quiz: wszystkie 20 na mapie",
+        description: "Znajdź na mapie 20 regionów Włoch, od Doliny Aosty po Sycylię i Sardynię. Wskazuj je poziom po poziomie albo wpisuj nazwy w trybie Trudnym. Za darmo.",
+      },
+    },
+  },
+  {
+    id: "mapquiz-pl-voivodeships",
+    parent: "mapquiz",
+    name: {
+      en: "Poland Voivodeships Quiz",
+      es: "Voivodatos de Polonia: juego",
+      pt: "Quiz das Voivodias da Polônia",
+      tr: "Polonya Voyvodalıkları Oyunu",
+      fr: "Quiz des voïvodies de Pologne",
+      de: "Polen-Woiwodschaften-Quiz",
+      it: "Quiz dei voivodati polacchi",
+      pl: "Województwa quiz",
+    },
+    slug: {
+      en: "poland-voivodeships-quiz",
+      es: "voivodatos-de-polonia-juego",
+      pt: "voivodias-da-polonia-quiz",
+      tr: "polonya-voyvodaliklari-oyunu",
+      fr: "voivodies-pologne-quiz",
+      de: "polen-woiwodschaften-quiz",
+      it: "voivodati-polacchi-quiz",
+      pl: "wojewodztwa-quiz",
+    },
+    blurb: {
+      en: "Tap Poland's 16 voivodeships on the map.",
+      es: "Toca los 16 voivodatos de Polonia en el mapa.",
+      pt: "Toque nas 16 voivodias da Polônia no mapa.",
+      tr: "Polonya'nın 16 voyvodalığını haritada bul.",
+      fr: "Touchez les 16 voïvodies de Pologne sur la carte.",
+      de: "Tippe die 16 Woiwodschaften Polens auf der Karte an.",
+      it: "Tocca i 16 voivodati della Polonia sulla cartina.",
+      pl: "Wskaż na mapie Polski wszystkie 16 województw.",
+    },
+    seo: {
+      en: {
+        title: "Poland Voivodeships Quiz: All 16 on the Map",
+        description: "Find Poland's 16 voivodeships on the map, from Pomerania to Lesser Poland. Tap them level by level, or type the names on Hard. A free map game.",
+      },
+      es: {
+        title: "Voivodatos de Polonia juego: los 16 en el mapa",
+        description: "Encuentra los 16 voivodatos de Polonia en el mapa, de Pomerania a Pequeña Polonia. Tócalos nivel a nivel o escribe los nombres en Difícil. Gratis.",
+      },
+      pt: {
+        title: "Voivodias da Polônia: quiz com as 16 no mapa",
+        description: "Encontre as 16 voivodias da Polônia no mapa, da Pomerânia à Pequena Polônia. Toque nelas fase por fase ou digite os nomes no Difícil. Jogo de mapa grátis.",
+      },
+      tr: {
+        title: "Polonya Voyvodalıkları: 16'sını Haritada Bul",
+        description: "Pomeranya'dan Küçük Polonya'ya, Polonya'nın 16 voyvodalığını haritada bul. Seviye seviye dokun ya da Zor modda adlarını yaz. Ücretsiz harita oyunu.",
+      },
+      fr: {
+        title: "Quiz voïvodies de Pologne : les 16 sur la carte",
+        description: "Trouvez les 16 voïvodies de Pologne sur la carte, de la Poméranie à la Petite-Pologne. Touchez-les niveau par niveau, ou tapez leur nom en Difficile.",
+      },
+      de: {
+        title: "Polen-Woiwodschaften-Quiz: alle 16",
+        description: "Finde die 16 Woiwodschaften Polens auf der Karte, von Pommern bis Kleinpolen. Tippe sie Level für Level an oder tippe die Namen auf Schwer. Gratis.",
+      },
+      it: {
+        title: "Quiz voivodati polacchi: tutti e 16 sulla cartina",
+        description: "Trova i 16 voivodati della Polonia sulla cartina, dalla Pomerania alla Piccola Polonia. Toccali livello dopo livello o scrivi i nomi in Difficile. Gratis.",
+      },
+      pl: {
+        title: "Województwa quiz: wszystkie 16 na mapie Polski",
+        description: "Województwa quiz za darmo: znajdź na mapie Polski wszystkie 16 województw, od pomorskiego po małopolskie. Wskazuj je albo wpisuj nazwy w trybie Trudnym.",
+      },
+    },
+  },
+  {
+    id: "flags-capitals",
+    parent: "flags",
+    name: {
+      en: "World Capitals Quiz",
+      es: "Juego de capitales del mundo",
+      pt: "Quiz das capitais do mundo",
+      tr: "Dünya Başkentleri Oyunu",
+      fr: "Quiz capitales du monde",
+      de: "Hauptstädte-Quiz der Welt",
+      it: "Quiz capitali del mondo",
+      pl: "Quiz: stolice świata",
+    },
+    slug: {
+      en: "world-capitals-quiz",
+      es: "capitales-del-mundo-juego",
+      pt: "capitais-do-mundo-quiz",
+      tr: "dunya-baskentleri-oyunu",
+      fr: "quiz-capitales",
+      de: "hauptstaedte-quiz",
+      it: "capitali-del-mondo-quiz",
+      pl: "stolice-swiata-quiz",
+    },
+    blurb: {
+      en: "Name the capital of every country: 4 choices or type it, level by level.",
+      es: "Adivina la capital de cada país: elige entre 4 o escríbela, nivel a nivel.",
+      pt: "Acerte a capital de cada país: escolha entre 4 ou digite, fase por fase.",
+      tr: "Her ülkenin başkentini bil: 4 şıktan seç ya da yaz, seviye seviye.",
+      fr: "Trouvez la capitale de chaque pays : 4 choix ou saisie, niveau par niveau.",
+      de: "Nenne die Hauptstadt jedes Landes: 4 Antworten oder selbst tippen, Level für Level.",
+      it: "Indovina la capitale di ogni paese: scegli tra 4 o scrivila, livello dopo livello.",
+      pl: "Podaj stolicę każdego kraju: wybierz z 4 albo wpisz, poziom po poziomie.",
+    },
+    seo: {
+      en: {
+        title: "World Capitals Quiz: Name Every Capital City",
+        description: "Name the capital of every country in the world, from Paris to Ouagadougou. Pick from 4 or type it on Hard, level by level. Free, no sign-up.",
+      },
+      es: {
+        title: "Capitales del mundo: juego de preguntas gratis",
+        description: "Juego de capitales del mundo: adivina la capital de cada país, de París a Uagadugú. Elige entre 4 o escríbela en Difícil, nivel a nivel. Gratis.",
+      },
+      pt: {
+        title: "Quiz das capitais do mundo: acerte todas",
+        description: "Quiz das capitais do mundo: acerte a capital de cada país, de Paris a Uagadugu. Escolha entre 4 ou digite no Difícil, fase por fase. Grátis, sem cadastro.",
+      },
+      tr: {
+        title: "Dünya Başkentleri Oyunu: Her Ülkenin Başkenti",
+        description: "Dünya başkentleri oyununda her ülkenin başkentini bil, Paris'ten Vagadugu'ya. 4 şıktan seç ya da Zor'da yaz, seviye seviye. Ücretsiz, üyelik yok.",
+      },
+      fr: {
+        title: "Quiz capitales : toutes les capitales du monde",
+        description: "Quiz capitales : trouvez la capitale de chaque pays du monde, de Paris à Ouagadougou. 4 choix ou saisie en Difficile, niveau par niveau. Gratuit.",
+      },
+      de: {
+        title: "Hauptstädte Quiz: alle Hauptstädte der Welt",
+        description: "Hauptstädte-Quiz: Nenne die Hauptstadt jedes Landes der Welt, von Paris bis Ouagadougou. 4 Antworten oder auf Schwer tippen, Level für Level. Gratis.",
+      },
+      it: {
+        title: "Capitali del mondo quiz: indovinale tutte",
+        description: "Quiz sulle capitali del mondo: indovina la capitale di ogni paese, da Parigi a Ouagadougou. Scegli tra 4 o scrivila in Difficile, livello per livello.",
+      },
+      pl: {
+        title: "Stolice świata quiz: zgadnij każdą stolicę",
+        description: "Quiz ze stolic świata: podaj stolicę każdego kraju, od Paryża po Wagadugu. 4 odpowiedzi do wyboru lub wpisywanie w trybie Trudnym. Za darmo.",
+      },
+    },
+  },
+  {
+    id: "flags-capitals-europe",
+    parent: "flags",
+    name: {
+      en: "Europe Capitals Quiz",
+      es: "Juego de capitales de Europa",
+      pt: "Quiz das capitais da Europa",
+      tr: "Avrupa Başkentleri Oyunu",
+      fr: "Quiz capitales d'Europe",
+      de: "Hauptstädte-Quiz Europa",
+      it: "Quiz capitali europee",
+      pl: "Quiz: stolice Europy",
+    },
+    slug: {
+      en: "europe-capitals-quiz",
+      es: "capitales-de-europa-juego",
+      pt: "capitais-da-europa-quiz",
+      tr: "avrupa-baskentleri-oyunu",
+      fr: "quiz-capitales-europe",
+      de: "hauptstaedte-europa-quiz",
+      it: "capitali-europee-quiz",
+      pl: "stolice-europy-quiz",
+    },
+    blurb: {
+      en: "Name the capital of every European country, level by level.",
+      es: "Adivina la capital de cada país europeo, nivel a nivel.",
+      pt: "Acerte a capital de cada país europeu, fase por fase.",
+      tr: "Her Avrupa ülkesinin başkentini bil, seviye seviye.",
+      fr: "Trouvez la capitale de chaque pays européen, niveau par niveau.",
+      de: "Nenne die Hauptstadt jedes europäischen Landes, Level für Level.",
+      it: "Indovina la capitale di ogni paese europeo, livello dopo livello.",
+      pl: "Podaj stolicę każdego kraju Europy, poziom po poziomie.",
+    },
+    seo: {
+      en: {
+        title: "Europe Capitals Quiz: All the Capitals of Europe",
+        description: "Name the capitals of Europe, from Lisbon to Moscow and from Reykjavík to Valletta. Pick from 4 or type it on Hard, level by level. Free.",
+      },
+      es: {
+        title: "Capitales de Europa: juego de todas las capitales",
+        description: "Juego de capitales de Europa: adivínalas todas, de Lisboa a Moscú y de Reikiavik a La Valeta. Elige entre 4 o escríbela en Difícil, nivel a nivel. Gratis.",
+      },
+      pt: {
+        title: "Capitais da Europa: quiz com todas as capitais",
+        description: "Acerte as capitais da Europa, de Lisboa a Moscou e de Reykjavík a Valeta. Escolha entre 4 ou digite no Difícil, fase por fase. Grátis.",
+      },
+      tr: {
+        title: "Avrupa Başkentleri Oyunu: Tüm Başkentler",
+        description: "Avrupa başkentlerini bil, Lizbon'dan Moskova'ya, Reykjavik'ten Valletta'ya. 4 şıktan seç ya da Zor'da yaz, seviye seviye. Ücretsiz.",
+      },
+      fr: {
+        title: "Quiz capitales d'Europe : toutes les capitales",
+        description: "Trouvez les capitales d'Europe, de Lisbonne à Moscou et de Reykjavik à La Valette. 4 choix ou saisie en Difficile, niveau par niveau. Gratuit.",
+      },
+      de: {
+        title: "Hauptstädte Europa Quiz: alle Hauptstädte",
+        description: "Nenne die Hauptstädte Europas, von Lissabon bis Moskau und von Reykjavík bis Valletta. 4 Antworten oder auf Schwer tippen, Level für Level. Gratis.",
+      },
+      it: {
+        title: "Quiz capitali europee: tutte le capitali d'Europa",
+        description: "Indovina le capitali europee, da Lisbona a Mosca e da Reykjavík a La Valletta. Scegli tra 4 o scrivila in Difficile, livello per livello. Gratis.",
+      },
+      pl: {
+        title: "Stolice Europy quiz: sprawdź, czy znasz wszystkie",
+        description: "Podaj stolice Europy, od Lizbony po Moskwę i od Reykjavíku po Vallettę. 4 odpowiedzi do wyboru lub wpisywanie w trybie Trudnym. Za darmo.",
       },
     },
   },

@@ -13,6 +13,7 @@ import { haptic, sfx, unlock } from "../shared/sfx";
 import { takeDailyLink } from "../shared/dailies";
 import { useTypingView } from "../shared/useTypingView";
 import data from "./data/countries.json";
+import capitals from "./data/capitals.json";
 import {
   arrowOf,
   bearing,
@@ -62,14 +63,37 @@ function store<T>(k: string, v?: T | null): T | null {
   return null;
 }
 const dailyKey = () => `gl-flags-daily-${todayKey()}`;
-const levelKey = (l: Level) => `gl-flags-level-${l}`;
+/** What the quiz asks: the flag's country, or the country's capital (all countries, or Europe only). */
+export type Kind = "flags" | "capitals" | "capitals-eu";
+/** A capital's names per language (without the aliases). */
+function pickLocales(c?: Record<string, unknown>): Partial<Record<Locale, string>> {
+  const o: Partial<Record<Locale, string>> = {};
+  if (c) for (const l of ["en", "es", "pt", "tr", "fr", "de", "it", "pl"] as Locale[]) if (typeof c[l] === "string") o[l] = c[l] as string;
+  return o;
+}
+const levelKey = (l: Level, k: Kind = "flags") => (k === "flags" ? `gl-flags-level-${l}` : `gl-${k}-level-${l}`);
+type Caps = Record<string, Record<Locale, string> & { alias: string[] }>;
+const CAPS = capitals as unknown as Caps;
+/** Europe for the capitals quiz: the continent plus Türkiye and Russia, as most quizzes count them. */
+const EUROPE = (data as Country[]).filter((c) => c.ct === "EU" || c.c === "tr" || c.c === "ru");
 
-export function Flags({ locale }: { locale: Locale }) {
+export function Flags({ locale, kind: fixedKind }: { locale: Locale; kind?: Kind }) {
   const c = chrome(locale);
   const t = flagStrings[locale];
   const ix = useMemo(() => buildIndex(ALL, locale), [locale]);
   const byCode = useMemo(() => new Map(ALL.map((x) => [x.c, x])), []);
   const name = (x: Country) => x.n[locale];
+  const [kind, setKind] = useState<Kind>(fixedKind ?? "flags");
+  const kindRef = useRef(kind);
+  kindRef.current = kind;
+  const capOf = (x: Country) => CAPS[x.c]?.[locale] ?? name(x);
+  /** what an answer is called in this quiz: the country (flags) or its capital */
+  const label = (x: Country) => (kind === "flags" ? name(x) : capOf(x));
+  // typing a capital: every capital (in any language, plus common spellings) points to its country
+  const ixCap = useMemo(
+    () => buildIndex(ALL.map((x) => ({ ...x, n: { ...x.n, ...pickLocales(CAPS[x.c]) }, alias: CAPS[x.c]?.alias ?? [] })), locale),
+    [locale],
+  );
 
   const [mode, setMode] = useState<Mode>("daily");
   const [mood, setMood] = useState<Mood>("idle");
@@ -130,7 +154,8 @@ export function Flags({ locale }: { locale: Locale }) {
   const newRound = useCallback(
     (ord: Country[], i: number, lv: Level) => {
       const a = ord[i];
-      setOpts(lv === "hard" ? [] : options(ALL, quizPool(ALL, lv), a, lv, rng((Math.random() * 2 ** 31) >>> 0)));
+      const scope = kindRef.current === "capitals-eu" ? EUROPE : ALL;
+      setOpts(lv === "hard" ? [] : options(scope, quizPool(scope, lv), a, lv, rng((Math.random() * 2 ** 31) >>> 0)));
       setGone(new Set());
       setPicked(null);
       setText("");
@@ -146,7 +171,8 @@ export function Flags({ locale }: { locale: Locale }) {
       setMode(m);
       setEnd(null);
       setToast(null);
-      const ord = levelFlags(ALL, m, n);
+      const k = kindRef.current;
+      const ord = levelFlags(k === "capitals-eu" ? EUROPE : ALL, m, n, k);
       setLvl(n);
       setOrder(ord);
       setAt(0);
@@ -154,7 +180,7 @@ export function Flags({ locale }: { locale: Locale }) {
       setLives(LIVES);
       setCoached(false);
       newRound(ord, 0, m);
-      say("idle", t.levelStart(n));
+      say("idle", k === "flags" ? t.levelStart(n) : t.levelStartCap(n));
     },
     [newRound, say, t],
   );
@@ -218,7 +244,7 @@ export function Flags({ locale }: { locale: Locale }) {
         }
         return;
       }
-      const n = Math.max(1, store<number>(levelKey(m)) ?? 1);
+      const n = Math.max(1, store<number>(levelKey(m, kindRef.current)) ?? 1);
       startLevelRef.current(m, n);
     },
     [toGuess, say, t, c, locale, dailyEnd],
@@ -251,8 +277,8 @@ export function Flags({ locale }: { locale: Locale }) {
   const finishLevel = (right: number) => {
     const lv = mode as Level;
     const won = right >= PASS;
-    const saved = Math.max(1, store<number>(levelKey(lv)) ?? 1);
-    if (won && lvl + 1 > saved) store(levelKey(lv), lvl + 1);
+    const saved = Math.max(1, store<number>(levelKey(lv, kind)) ?? 1);
+    if (won && lvl + 1 > saved) store(levelKey(lv, kind), lvl + 1);
     inputRef.current?.blur();
     const p = profile ?? loadProfile();
     const r = recordGame(p, { won, score: right * 10 + (won ? lvl * 5 : 0), difficulty: `flags-${lv}`, daily: null });
@@ -270,7 +296,7 @@ export function Flags({ locale }: { locale: Locale }) {
         setEnd({
           result: won ? "won" : "lost",
           title: won ? t.levelWon(lvl) : t.levelLost(lvl),
-          body: t.levelBody(right, won, lvl),
+          body: kind === "flags" ? t.levelBody(right, won, lvl) : t.levelBodyCap(right, won, lvl),
           stars: won ? (right >= 10 ? 3 : right >= 9 ? 2 : 1) : undefined,
           cells: [
             { label: t.level, value: String(lvl) },
@@ -299,12 +325,12 @@ export function Flags({ locale }: { locale: Locale }) {
       haptic(8);
       const sc = score + 1;
       setScore(sc);
-      say("happy", sc % 5 === 0 ? pick(t.hop.streak) : t.right(name(answer)));
+      say("happy", sc % 5 === 0 ? pick(t.hop.streak) : t.right(label(answer)));
     } else {
       sfx.unflag();
       haptic([12, 40, 12]);
       setLives((x) => x - 1);
-      say("think", `${t.wrong(name(answer))} ${pick(t.hop.miss)}`);
+      say("think", `${t.wrong(label(answer))} ${pick(t.hop.miss)}`);
     }
     const left = ok ? lives : lives - 1;
     later(
@@ -321,7 +347,9 @@ export function Flags({ locale }: { locale: Locale }) {
 
   // ---- typing ----
   const skip = useMemo(() => new Set(guesses.map((g) => g.c)), [guesses]);
-  const sugg = useMemo(() => (text.trim() ? suggest(ix, text, 4, daily ? skip : new Set()) : []), [ix, text, daily, skip]);
+  // capitals: typing finds capitals (each one points to its country)
+  const tix = !daily && kind !== "flags" ? ixCap : ix;
+  const sugg = useMemo(() => (text.trim() ? suggest(tix, text, 4, daily ? skip : new Set()) : []), [tix, text, daily, skip]);
   // Phones: while typing, the card becomes a full-width view over exactly what the keyboard leaves (shared helper)
   const vv = useTypingView(focus, Math.max(280, size.w) < 560, inputRef, cardRef, "gl-flags-typing");
   const typingView = !!vv;
@@ -331,7 +359,7 @@ export function Flags({ locale }: { locale: Locale }) {
   }, [end]);
 
   const submitTyped = (forced?: Country) => {
-    const g = forced ?? sugg[sel] ?? lookup(ix, text);
+    const g = forced ?? sugg[sel] ?? lookup(tix, text);
     if (!daily && picked) return; // the answer is still showing; the box stays open so the keyboard does too
     if (!g) return flash(t.unknown);
     setText("");
@@ -386,14 +414,15 @@ export function Flags({ locale }: { locale: Locale }) {
     if (picked) return;
     setCoached(true);
     if (level === "hard") {
-      const txt = t.teachType(cont, name(answer).charAt(0).toLocaleUpperCase(locale));
+      const txt =
+        kind === "flags" ? t.teachType(cont, name(answer).charAt(0).toLocaleUpperCase(locale)) : t.teachCap(capOf(answer).charAt(0).toLocaleUpperCase(locale));
       setLesson(txt);
       say("think", txt);
       return;
     }
     const wrong = opts.filter((o) => o.c !== answer.c);
     setGone(new Set(wrong.slice(0, 2).map((o) => o.c)));
-    const txt = t.teachPick(cont);
+    const txt = kind === "flags" ? t.teachPick(cont) : t.teachCap(capOf(answer).charAt(0).toLocaleUpperCase(locale));
     setLesson(txt);
     say("think", txt);
   };
@@ -407,7 +436,7 @@ export function Flags({ locale }: { locale: Locale }) {
   const filled = daily ? guesses.length : 0;
   const flagW = compact
     ? Math.max(90, Math.min(W - 24, 340, Math.floor((room - 30) * 1.45)))
-    : Math.min(W - 24, phone ? 340 : 420);
+    : Math.min(W - 24, kind !== "flags" ? (phone ? 200 : 260) : phone ? 340 : 420);
   const shapeW = compact ? Math.max(64, Math.min(170, room - Math.min(filled, 3) * 40 - 10)) : undefined;
   const typing = daily || level === "hard";
   const playingNow = daily ? dStatus === "playing" && !end : !picked && !end;
@@ -464,11 +493,31 @@ export function Flags({ locale }: { locale: Locale }) {
       onProfile={setProfile}
       stageRef={stage}
       end={end}
-      help={daily ? t.helpDaily : t.help}
+      help={daily ? t.helpDaily : kind !== "flags" ? t.helpCap : t.help}
       lesson={lesson}
       teach={{ onClick: teach, disabled: !playingNow || (daily && hints >= 3) }}
     >
       <div ref={wrap} className={s.wrap}>
+        {!daily && !fixedKind && (
+          <div className={s.kinds} role="group">
+            {(["flags", "capitals", "capitals-eu"] as Kind[]).map((k) => (
+              <button
+                key={k}
+                type="button"
+                className={s.kind}
+                aria-pressed={k === kind}
+                onClick={() => {
+                  if (k === kind) return;
+                  kindRef.current = k;
+                  setKind(k);
+                  begin(mode);
+                }}
+              >
+                {k === "flags" ? t.kinds.flags : k === "capitals" ? t.kinds.capitals : t.kinds.capitalsEu}
+              </button>
+            ))}
+          </div>
+        )}
         {answer && (
           <div
             ref={cardRef}
@@ -532,7 +581,9 @@ export function Flags({ locale }: { locale: Locale }) {
               </>
             ) : (
               <>
-                <p className={s.ask}>{level === "hard" ? t.askType : t.ask}</p>
+                <p className={s.ask} data-cap={kind !== "flags" || undefined}>
+                  {kind !== "flags" ? t.askCapital(name(answer)) : level === "hard" ? t.askType : t.ask}
+                </p>
                 <div className={s.flagBox} data-res={picked ? (picked === answer.c ? "ok" : "no") : undefined}>
                   <img key={answer.c} className={s.flag} src={`/flags/${answer.c}.svg`} alt={t.flagAlt} draggable={false} />
                 </div>
@@ -550,7 +601,7 @@ export function Flags({ locale }: { locale: Locale }) {
                           data-gone={gone.has(o.c) || undefined}
                           onClick={() => answerQuiz(o)}
                         >
-                          {name(o)}
+                          {label(o)}
                         </button>
                       );
                     })}
@@ -558,7 +609,7 @@ export function Flags({ locale }: { locale: Locale }) {
                 )}
                 {level === "hard" && picked && (
                   <p className={s.reveal} data-st={picked === answer.c ? "ok" : "no"}>
-                    {name(answer)}
+                    {label(answer)}
                   </p>
                 )}
               </>
@@ -589,8 +640,8 @@ export function Flags({ locale }: { locale: Locale }) {
                         setSel((x) => Math.max(0, x - 1));
                       }
                     }}
-                    placeholder={t.placeholder}
-                    aria-label={t.placeholder}
+                    placeholder={!daily && kind !== "flags" ? t.placeholderCap : t.placeholder}
+                    aria-label={!daily && kind !== "flags" ? t.placeholderCap : t.placeholder}
                     autoComplete="off"
                     autoCorrect="off"
                     spellCheck={false}
