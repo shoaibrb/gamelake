@@ -862,6 +862,8 @@ export class Painting {
   /* ---------- partner previews ---------- */
 
   previewPiece(s: number, id: string, hd: Head | undefined, pts: Pt[], end: boolean) {
+    // a late piece of a stroke that is already painted: never bring its preview back
+    if (this.strokeIdx.has(id)) return;
     let pv = this.previews.get(id);
     if (!pv) {
       if (!hd) return;
@@ -882,6 +884,8 @@ export class Painting {
       if (now - pv.at > 8000) {
         this.previews.delete(id);
         this.previewStale = true;
+        // redraw, or the dropped line stays on screen until something else changes
+        this.dirty = true;
       }
   }
   private drawPreviews() {

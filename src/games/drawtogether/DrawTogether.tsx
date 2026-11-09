@@ -729,6 +729,11 @@ export function DrawTogether({ locale }: { locale: Locale }) {
       return;
     }
     unlock();
+    // the same pen pressed again: its lift never reached us, so that stroke is done
+    if (draw.current?.pointer === e.pointerId) {
+      pointers.current.delete(e.pointerId);
+      finishStroke();
+    }
     e.currentTarget.setPointerCapture(e.pointerId);
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     // two fingers: zoom and move (a stroke that only just started is dropped)
@@ -833,6 +838,30 @@ export function DrawTogether({ locale }: { locale: Locale }) {
     }
     finishStroke();
   };
+
+  // the canvas lost the pen without a lift (another window or app took it): finish the stroke as drawn so far
+  const onLost = (e: RPointerEvent<HTMLDivElement>) => {
+    pointers.current.delete(e.pointerId);
+    if (pointers.current.size < 2) pinch.current = null;
+    if (draw.current?.pointer === e.pointerId) finishStroke();
+  };
+  // leaving the page mid-stroke (tab switch, app switch, a call): the lift may never come, so finish it now
+  const finishRef = useRef(finishStroke);
+  finishRef.current = finishStroke;
+  useEffect(() => {
+    const away = () => {
+      if (document.visibilityState === "visible" && document.hasFocus()) return;
+      pointers.current.clear();
+      pinch.current = null;
+      if (draw.current) finishRef.current();
+    };
+    window.addEventListener("blur", away);
+    document.addEventListener("visibilitychange", away);
+    return () => {
+      window.removeEventListener("blur", away);
+      document.removeEventListener("visibilitychange", away);
+    };
+  }, []);
 
   const clampZoom = (z: { k: number; x: number; y: number }) => {
     const k = Math.max(1, Math.min(8, z.k));
@@ -1311,6 +1340,7 @@ export function DrawTogether({ locale }: { locale: Locale }) {
               onPointerMove={onMove}
               onPointerUp={onUp}
               onPointerCancel={onUp}
+              onLostPointerCapture={onLost}
               onContextMenu={(e) => e.preventDefault()}
             >
               <div className={s.zoomer} style={{ width: dispW, height: dispH, transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.k})` }}>
