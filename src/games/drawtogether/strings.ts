@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 import type { PaperId, ShapeId, ToolId } from "./engine";
+import type { Frame } from "./paint";
 
 export type PaletteId = "lake" | "golden" | "pastel" | "botanical" | "portrait" | "ink";
 /** What a Teach me tip points at: a tool, the colour button or the canvas menu. */
@@ -57,6 +58,21 @@ export type DtStrings = {
   tips: { text: string; on: TipTarget }[];
   onlineIntro: string;
   help: string;
+  mirror: string;
+  /** Off, side to side, four-way, eight-way. */
+  mirrorNames: [string, string, string, string];
+  shapes: string;
+  shapeTools: { free: string; line: string; rect: string; ellipse: string };
+  shapeHint: string;
+  finish: string;
+  warmCool: string;
+  glow: string;
+  vignette: string;
+  frame: string;
+  frameNames: Record<Frame, string>;
+  titleLabel: string;
+  titlePlaceholder: string;
+  you: string;
 };
 
 const en: DtStrings = {
@@ -144,6 +160,20 @@ const en: DtStrings = {
   ],
   onlineIntro: "Paint one picture together, each on your own device. Send your partner the link and you'll see each other's lines as they're drawn.",
   help: "Paint on the canvas. Brushes, colours and paper are in the buttons under it. Two fingers zoom and move.",
+  mirror: "Mirror drawing",
+  mirrorNames: ["Off", "Side to side", "4-way", "8-way"],
+  shapes: "Lines and shapes",
+  shapeTools: {free: "Freehand", line: "Line", rect: "Rectangle", ellipse: "Ellipse"},
+  shapeHint: "Drag to draw it. Hold Shift to keep it straight, square or round.",
+  finish: "Finishing touches",
+  warmCool: "Warm / cool",
+  glow: "Soft glow",
+  vignette: "Vignette",
+  frame: "Frame",
+  frameNames: {none: "None", thin: "Thin", polaroid: "Polaroid", gallery: "Gallery"},
+  titleLabel: "Title",
+  titlePlaceholder: "Give it a name",
+  you: "You",
 };
 
 const es: DtStrings = {
@@ -231,6 +261,20 @@ const es: DtStrings = {
   ],
   onlineIntro: "Pinten un cuadro juntos, cada uno en su dispositivo. Envía el enlace a tu pareja y verán los trazos del otro mientras se dibujan.",
   help: "Pinta en el lienzo. Los pinceles, colores y el papel están en los botones de abajo. Con dos dedos amplías y mueves.",
+  mirror: "Dibujo en espejo",
+  mirrorNames: ["No", "Lado a lado", "4 lados", "8 lados"],
+  shapes: "Líneas y formas",
+  shapeTools: {free: "A mano", line: "Línea", rect: "Rectángulo", ellipse: "Elipse"},
+  shapeHint: "Arrastra para dibujarla. Mantén Mayús para que quede recta, cuadrada o redonda.",
+  finish: "Toques finales",
+  warmCool: "Cálido / frío",
+  glow: "Brillo suave",
+  vignette: "Viñeta",
+  frame: "Marco",
+  frameNames: {none: "Sin marco", thin: "Fino", polaroid: "Polaroid", gallery: "Galería"},
+  titleLabel: "Título",
+  titlePlaceholder: "Ponle un nombre",
+  you: "Tú",
 };
 
 const pt: DtStrings = {
@@ -318,6 +362,20 @@ const pt: DtStrings = {
   ],
   onlineIntro: "Pintem um quadro juntos, cada um no seu aparelho. Mande o link para seu par e vocês veem os traços um do outro enquanto são feitos.",
   help: "Pinte na tela. Pincéis, cores e papel ficam nos botões embaixo. Dois dedos aproximam e movem.",
+  mirror: "Desenho espelhado",
+  mirrorNames: ["Não", "Lado a lado", "4 lados", "8 lados"],
+  shapes: "Linhas e formas",
+  shapeTools: {free: "À mão", line: "Linha", rect: "Retângulo", ellipse: "Elipse"},
+  shapeHint: "Arraste para desenhar. Segure Shift para ficar reta, quadrada ou redonda.",
+  finish: "Toques finais",
+  warmCool: "Quente / frio",
+  glow: "Brilho suave",
+  vignette: "Vinheta",
+  frame: "Moldura",
+  frameNames: {none: "Sem moldura", thin: "Fina", polaroid: "Polaroid", gallery: "Galeria"},
+  titleLabel: "Título",
+  titlePlaceholder: "Dê um nome",
+  you: "Você",
 };
 
 const tr: DtStrings = {
@@ -405,6 +463,20 @@ const tr: DtStrings = {
   ],
   onlineIntro: "Her biriniz kendi cihazında, tek bir resmi birlikte boyayın. Bağlantıyı partnerine gönder; birbirinizin çizgilerini çizilirken göreceksiniz.",
   help: "Tuvale boya. Fırçalar, renkler ve kâğıt alttaki düğmelerde. İki parmakla yakınlaştırıp taşıyabilirsin.",
+  mirror: "Ayna çizimi",
+  mirrorNames: ["Kapalı", "Yan yana", "4 yönlü", "8 yönlü"],
+  shapes: "Çizgiler ve şekiller",
+  shapeTools: {free: "Serbest", line: "Çizgi", rect: "Dikdörtgen", ellipse: "Elips"},
+  shapeHint: "Sürükleyerek çiz. Düz, kare ya da yuvarlak olsun diye Shift'i basılı tut.",
+  finish: "Son dokunuşlar",
+  warmCool: "Sıcak / soğuk",
+  glow: "Yumuşak parıltı",
+  vignette: "Vinyet",
+  frame: "Çerçeve",
+  frameNames: {none: "Yok", thin: "İnce", polaroid: "Polaroid", gallery: "Galeri"},
+  titleLabel: "Başlık",
+  titlePlaceholder: "Bir ad ver",
+  you: "Sen",
 };
 
 const fr: DtStrings = {
@@ -492,6 +564,20 @@ const fr: DtStrings = {
   ],
   onlineIntro: "Peignez un tableau à deux, chacun sur son appareil. Envoyez le lien à l'autre : vous verrez vos traits apparaître au fur et à mesure.",
   help: "Peignez sur la toile. Pinceaux, couleurs et papier sont dans les boutons en dessous. Deux doigts pour zoomer et déplacer.",
+  mirror: "Dessin en miroir",
+  mirrorNames: ["Non", "Gauche-droite", "4 côtés", "8 côtés"],
+  shapes: "Lignes et formes",
+  shapeTools: {free: "Main levée", line: "Ligne", rect: "Rectangle", ellipse: "Ellipse"},
+  shapeHint: "Faites glisser pour la tracer. Maintenez Maj pour la garder droite, carrée ou ronde.",
+  finish: "Touches finales",
+  warmCool: "Chaud / froid",
+  glow: "Lueur douce",
+  vignette: "Vignette",
+  frame: "Cadre",
+  frameNames: {none: "Aucun", thin: "Fin", polaroid: "Polaroïd", gallery: "Galerie"},
+  titleLabel: "Titre",
+  titlePlaceholder: "Donnez-lui un nom",
+  you: "Vous",
 };
 
 const de: DtStrings = {
@@ -579,6 +665,20 @@ const de: DtStrings = {
   ],
   onlineIntro: "Malt zusammen ein Bild, jeder auf seinem eigenen Gerät. Schick deinem Schatz den Link, dann seht ihr die Striche des anderen, während sie gemalt werden.",
   help: "Mal auf der Leinwand. Pinsel, Farben und Papier findest du in den Knöpfen darunter. Mit zwei Fingern zoomen und verschieben.",
+  mirror: "Spiegelmalen",
+  mirrorNames: ["Aus", "Links-rechts", "4-fach", "8-fach"],
+  shapes: "Linien und Formen",
+  shapeTools: {free: "Freihand", line: "Linie", rect: "Rechteck", ellipse: "Ellipse"},
+  shapeHint: "Zum Zeichnen ziehen. Halte Shift gedrückt für gerade, quadratisch oder rund.",
+  finish: "Letzter Schliff",
+  warmCool: "Warm / kühl",
+  glow: "Sanftes Leuchten",
+  vignette: "Vignette",
+  frame: "Rahmen",
+  frameNames: {none: "Ohne", thin: "Schmal", polaroid: "Polaroid", gallery: "Galerie"},
+  titleLabel: "Titel",
+  titlePlaceholder: "Gib ihm einen Namen",
+  you: "Du",
 };
 
 const it: DtStrings = {
@@ -666,6 +766,20 @@ const it: DtStrings = {
   ],
   onlineIntro: "Dipingete un quadro insieme, ognuno sul proprio dispositivo. Manda il link al partner e vedrete i tratti dell'altro mentre vengono disegnati.",
   help: "Dipingi sulla tela. Pennelli, colori e carta sono nei pulsanti qui sotto. Con due dita ingrandisci e sposti.",
+  mirror: "Disegno a specchio",
+  mirrorNames: ["No", "Destra-sinistra", "4 lati", "8 lati"],
+  shapes: "Linee e forme",
+  shapeTools: {free: "A mano libera", line: "Linea", rect: "Rettangolo", ellipse: "Ellisse"},
+  shapeHint: "Trascina per disegnarla. Tieni premuto Maiusc per farla dritta, quadrata o tonda.",
+  finish: "Ultimi ritocchi",
+  warmCool: "Caldo / freddo",
+  glow: "Bagliore morbido",
+  vignette: "Vignettatura",
+  frame: "Cornice",
+  frameNames: {none: "Nessuna", thin: "Sottile", polaroid: "Polaroid", gallery: "Galleria"},
+  titleLabel: "Titolo",
+  titlePlaceholder: "Dagli un nome",
+  you: "Tu",
 };
 
 const pl: DtStrings = {
@@ -753,6 +867,20 @@ const pl: DtStrings = {
   ],
   onlineIntro: "Malujcie jeden obraz razem, każde na swoim urządzeniu. Wyślij link drugiej osobie, a zobaczycie swoje linie, gdy tylko powstają.",
   help: "Maluj na płótnie. Pędzle, kolory i papier znajdziesz w przyciskach pod spodem. Dwoma palcami powiększasz i przesuwasz.",
+  mirror: "Rysowanie lustrzane",
+  mirrorNames: ["Wył.", "Lewo-prawo", "4 strony", "8 stron"],
+  shapes: "Linie i kształty",
+  shapeTools: {free: "Odręcznie", line: "Linia", rect: "Prostokąt", ellipse: "Elipsa"},
+  shapeHint: "Przeciągnij, by narysować. Przytrzymaj Shift, by była prosta, kwadratowa lub okrągła.",
+  finish: "Ostatnie szlify",
+  warmCool: "Ciepło / zimno",
+  glow: "Miękka poświata",
+  vignette: "Winieta",
+  frame: "Rama",
+  frameNames: {none: "Brak", thin: "Cienka", polaroid: "Polaroid", gallery: "Galeria"},
+  titleLabel: "Tytuł",
+  titlePlaceholder: "Nadaj mu nazwę",
+  you: "Ty",
 };
 
 export const dtStrings: Record<Locale, DtStrings> = { en, es, pt, tr, fr, de, it, pl };

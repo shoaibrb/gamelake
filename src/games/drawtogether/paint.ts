@@ -9,7 +9,7 @@
  * before it is laid down. `cov` remembers whose paint is on top where (half size), so an eraser can leave
  * a partner's paint alone when they asked for that.
  */
-import { CHECK_EVERY, CHECKS_KEPT, decodePts, type Head, type Op, type PaperId, type StrokeOp } from "./engine";
+import { CHECK_EVERY, CHECKS_KEPT, decodePts, mirrorCopies, type Head, type Op, type PaperId, type StrokeOp } from "./engine";
 
 type Pt = { x: number; y: number; p: number };
 type C2 = CanvasRenderingContext2D;
@@ -457,6 +457,53 @@ export class StrokePainter {
   }
 }
 
+/** What paints a stroke: one StrokePainter, or one per copy when the stroke is mirrored. */
+export type Painter = {
+  readonly hd: Head;
+  readonly layer: C2;
+  readonly box: Box;
+  readonly usesTemp: boolean;
+  add(pts: Pt[]): void;
+  layAlpha(): number;
+  layOp(): GlobalCompositeOperation;
+};
+
+/** A stroke and its mirrored copies, painted together into the same layer. */
+export class GroupPainter implements Painter {
+  private parts: { sp: StrokePainter; f: (x: number, y: number) => [number, number] }[];
+  constructor(P: Painting, readonly hd: Head, seed: string, target: C2, total: number | null, readonly layer: C2) {
+    this.parts = mirrorCopies(hd.m, P.W, P.H).map((f, k) => ({ sp: new StrokePainter(P, hd, k ? `${seed}:${k}` : seed, target, total, layer), f }));
+  }
+  get box(): Box {
+    const b: Box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+    for (const { sp } of this.parts) {
+      b.x0 = Math.min(b.x0, sp.box.x0);
+      b.y0 = Math.min(b.y0, sp.box.y0);
+      b.x1 = Math.max(b.x1, sp.box.x1);
+      b.y1 = Math.max(b.y1, sp.box.y1);
+    }
+    return b;
+  }
+  get usesTemp() {
+    return this.parts[0].sp.usesTemp;
+  }
+  add(pts: Pt[]) {
+    for (const { sp, f } of this.parts)
+      sp.add(
+        pts.map((q) => {
+          const [x, y] = f(q.x, q.y);
+          return { x, y, p: q.p };
+        }),
+      );
+  }
+  layAlpha() {
+    return this.parts[0].sp.layAlpha();
+  }
+  layOp() {
+    return this.parts[0].sp.layOp();
+  }
+}
+
 /* ---------------- flood fill ---------------- */
 
 function fillMask(img: ImageData, sx: number, sy: number, tol: number): { mask: Uint8Array; box: Box } | null {
@@ -749,14 +796,14 @@ export class Painting {
     if (op.hd.b === "fill") return this.fill(g, op, pts[0], lasting);
     let total = 0;
     for (let i = 1; i < pts.length; i++) total += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y);
-    const sp = new StrokePainter(this, op.hd, op.id, g, total, this.tempG);
+    const sp = new GroupPainter(this, op.hd, op.id, g, total, this.tempG);
     this.footG.clearRect(0, 0, this.W / 2, this.H / 2);
     sp.add(pts);
     this.lay(g, sp, op.x ?? [], lasting ? op.s : -1);
   }
 
   /** Lay a finished stroke's layer down onto `g` and update whose paint is where. */
-  lay(g: C2, sp: StrokePainter, protect: number[], seat: number) {
+  lay(g: C2, sp: Painter, protect: number[], seat: number) {
     const b = sp.box;
     const x0 = Math.max(0, Math.floor(b.x0)), y0 = Math.max(0, Math.floor(b.y0));
     const x1 = Math.min(this.W, Math.ceil(b.x1)), y1 = Math.min(this.H, Math.ceil(b.y1));
@@ -862,7 +909,7 @@ export class Painting {
   /* ---------- partner previews ---------- */
 
   previewPiece(s: number, id: string, hd: Head | undefined, pts: Pt[], end: boolean) {
-    // a late piece of a stroke that is already painted: never bring its preview back
+    // the finished stroke is already in the log (a late piece, or pieces in the same message): no preview
     if (this.strokeIdx.has(id)) return;
     let pv = this.previews.get(id);
     if (!pv) {
@@ -919,7 +966,7 @@ export class Painting {
    * Draw what's on screen into `out` (same size as the painting): the painting, your stroke in progress
    * (`live`, with whose paint an eraser must skip), and your partner's strokes in progress.
    */
-  present(out: C2, live: StrokePainter | null, protect: number[]) {
+  present(out: C2, live: Painter | null, protect: number[]) {
     out.globalCompositeOperation = "copy";
     out.globalAlpha = 1;
     const showWork = !!live || this.needsWork;
@@ -950,15 +997,15 @@ export class Painting {
   }
 
   /** A new stroke of yours, painted into `work` as you draw. */
-  begin(hd: Head, id: string): StrokePainter {
+  begin(hd: Head, id: string): Painter {
     this.freshWork();
     this.workStale = true;
     this.footG.clearRect(0, 0, this.W / 2, this.H / 2);
     this.ltempG.clearRect(0, 0, this.W, this.H);
-    return new StrokePainter(this, hd, id, this.workG, null, this.ltempG);
+    return new GroupPainter(this, hd, id, this.workG, null, this.ltempG);
   }
   /** The stroke you drew is done: it waits in `pending` until the table puts it in order. */
-  end(sp: StrokePainter, op: StrokeOp) {
+  end(sp: Painter, op: StrokeOp) {
     this.ltempG.clearRect(0, 0, this.W, this.H);
     this.footG.clearRect(0, 0, this.W / 2, this.H / 2);
     this.pending.push(op);
@@ -1024,12 +1071,118 @@ export function paintPaper(g: C2, w: number, h: number, paper: PaperId) {
   }
 }
 
-/** The finished picture: paper plus paint, as a PNG or JPEG blob. */
-export async function exportPicture(p: Painting, paper: PaperId, type: "image/png" | "image/jpeg" = "image/png"): Promise<Blob | null> {
+export type Frame = "none" | "thin" | "polaroid" | "gallery";
+export const FRAMES: Frame[] = ["none", "thin", "polaroid", "gallery"];
+/** Finishing touches for the saved picture. warm: −100 (cool) … 100 (warm); glow, vignette: 0–100. */
+export type Finish = { warm: number; glow: number; vignette: number; frame: Frame; title: string; byline: string };
+export const NO_FINISH: Finish = { warm: 0, glow: 0, vignette: 0, frame: "none", title: "", byline: "" };
+
+/** A soft blur that works in every browser: down to a small copy and back up. */
+function blurred(src: HTMLCanvasElement, k: number) {
+  const s = mk(Math.max(1, src.width / k), Math.max(1, src.height / k));
+  const sg = ctx2(s);
+  sg.imageSmoothingQuality = "high";
+  sg.drawImage(src, 0, 0, s.width, s.height);
+  const back = mk(src.width, src.height);
+  const bg = ctx2(back);
+  bg.imageSmoothingQuality = "high";
+  bg.drawImage(s, 0, 0, src.width, src.height);
+  return back;
+}
+
+/** The picture with its finishing touches (no frame). */
+function finished(p: Painting, paper: PaperId, f: Finish) {
   const c = mk(p.W, p.H);
   const g = ctx2(c);
   paintPaper(g, p.W, p.H, paper);
   p.freshWork();
   g.drawImage(p.needsWork ? p.work : p.base, 0, 0);
+  if (f.glow > 0) {
+    // light colours bloom a little, like a photo of a painting in soft light
+    g.globalCompositeOperation = "screen";
+    g.globalAlpha = (f.glow / 100) * 0.55;
+    g.drawImage(blurred(c, 10), 0, 0);
+  }
+  if (f.warm !== 0) {
+    g.globalCompositeOperation = "soft-light";
+    g.globalAlpha = (Math.abs(f.warm) / 100) * 0.55;
+    g.fillStyle = f.warm > 0 ? "#ff9a4d" : "#4d9aff";
+    g.fillRect(0, 0, c.width, c.height);
+  }
+  if (f.vignette > 0) {
+    const r = Math.hypot(c.width, c.height) / 2;
+    const grad = g.createRadialGradient(c.width / 2, c.height / 2, r * 0.45, c.width / 2, c.height / 2, r);
+    grad.addColorStop(0, "rgba(0,0,0,0)");
+    grad.addColorStop(1, `rgba(20,14,10,${(f.vignette / 100) * 0.7})`);
+    g.globalCompositeOperation = "multiply";
+    g.globalAlpha = 1;
+    g.fillStyle = grad;
+    g.fillRect(0, 0, c.width, c.height);
+  }
+  g.globalCompositeOperation = "source-over";
+  g.globalAlpha = 1;
+  return c;
+}
+
+/** The finished picture as a canvas: finishing touches, then the frame (with the title on a Polaroid). */
+export function framedPicture(p: Painting, paper: PaperId, f: Finish = NO_FINISH): HTMLCanvasElement {
+  const art = finished(p, paper, f);
+  const W = art.width, H = art.height;
+  if (f.frame === "none") return art;
+  const unit = Math.round(Math.min(W, H) / 32);
+  if (f.frame === "thin") {
+    const m = unit;
+    const c = mk(W + m * 2, H + m * 2);
+    const g = ctx2(c);
+    g.fillStyle = "#fffdf7";
+    g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(art, m, m);
+    g.strokeStyle = "rgba(10,31,43,0.25)";
+    g.lineWidth = Math.max(1, unit / 8);
+    g.strokeRect(m - unit / 4, m - unit / 4, W + unit / 2, H + unit / 2);
+    return c;
+  }
+  if (f.frame === "gallery") {
+    const wood = unit * 1.6, mat = unit * 3;
+    const c = mk(W + (wood + mat) * 2, H + (wood + mat) * 2);
+    const g = ctx2(c);
+    const grad = g.createLinearGradient(0, 0, c.width, c.height);
+    grad.addColorStop(0, "#3b2a1f");
+    grad.addColorStop(0.5, "#5a3f2c");
+    grad.addColorStop(1, "#2e2018");
+    g.fillStyle = grad;
+    g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = "#f4efe4";
+    g.fillRect(wood, wood, c.width - wood * 2, c.height - wood * 2);
+    g.fillStyle = "rgba(0,0,0,0.12)";
+    g.fillRect(wood + mat - unit / 6, wood + mat - unit / 6, W + unit / 3, H + unit / 3);
+    g.drawImage(art, wood + mat, wood + mat);
+    return c;
+  }
+  // Polaroid: white border, a deep bottom with the title and who painted it
+  const side = unit * 1.5, bottom = unit * (f.title || f.byline ? 6 : 4.5);
+  const c = mk(W + side * 2, H + side + bottom);
+  const g = ctx2(c);
+  g.fillStyle = "#fffdf7";
+  g.fillRect(0, 0, c.width, c.height);
+  g.drawImage(art, side, side);
+  g.textAlign = "center";
+  g.fillStyle = "#0a1f2b";
+  const cx = c.width / 2;
+  if (f.title) {
+    g.font = `800 ${Math.round(unit * 1.5)}px "Bricolage Grotesque", "Arial Black", system-ui, sans-serif`;
+    g.fillText(f.title.slice(0, 48), cx, H + side + unit * 2.6, c.width - side * 2);
+  }
+  if (f.byline) {
+    g.font = `700 ${Math.round(unit * 0.85)}px Figtree, system-ui, sans-serif`;
+    g.fillStyle = "#5a6a6a";
+    g.fillText(f.byline.slice(0, 64), cx, H + side + unit * (f.title ? 4.2 : 2.6), c.width - side * 2);
+  }
+  return c;
+}
+
+/** The finished picture as a PNG or JPEG blob. */
+export async function exportPicture(p: Painting, paper: PaperId, f: Finish = NO_FINISH, type: "image/png" | "image/jpeg" = "image/png"): Promise<Blob | null> {
+  const c = framedPicture(p, paper, f);
   return new Promise((res) => c.toBlob((b) => res(b), type, 0.92));
 }

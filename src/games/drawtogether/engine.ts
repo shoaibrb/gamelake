@@ -34,8 +34,10 @@ export const isPaper = (v: unknown): v is PaperId => typeof v === "string" && (P
  * How a stroke is painted. Every number is 0–100 unless noted.
  * b brush · c colour #rrggbb · w size in canvas px (1–160) · o opacity · h softness (fill: tolerance)
  * g paper grain · wet how much the paint picks up and mixes what is under it · tp taper the ends (0/1)
+ * m mirror drawing: 0 off, 1 side to side, 2 four-way (both axes), 3 eight-way (turned and mirrored around the centre)
  */
-export type Head = { b: ToolId; c: string; w: number; o: number; h: number; g: number; wet: number; tp: 0 | 1 };
+export type Head = { b: ToolId; c: string; w: number; o: number; h: number; g: number; wet: number; tp: 0 | 1; m?: Mirror };
+export type Mirror = 0 | 1 | 2 | 3;
 
 export type StrokeOp = {
   k: "s";
@@ -81,6 +83,7 @@ export function cleanHead(raw: unknown): Head | null {
     g: clamp(r.g, 0, 100, 0),
     wet: clamp(r.wet, 0, 100, 0),
     tp: r.tp === 1 ? 1 : 0,
+    ...(r.m === 1 || r.m === 2 || r.m === 3 ? { m: r.m as Mirror } : {}),
   };
 }
 
@@ -147,6 +150,28 @@ export function decodePts(s: string): { x: number; y: number; p: number }[] {
     }
   }
   return out;
+}
+
+/**
+ * The copies a mirrored stroke paints, as functions of a point (canvas w × h). The first copy is the stroke
+ * itself. Eight-way turns the stroke a quarter at a time around the centre and mirrors each turn.
+ */
+export function mirrorCopies(m: Mirror | undefined, w: number, h: number): ((x: number, y: number) => [number, number])[] {
+  const id = (x: number, y: number): [number, number] => [x, y];
+  if (!m) return [id];
+  const fx = (x: number, y: number): [number, number] => [w - x, y];
+  if (m === 1) return [id, fx];
+  const fy = (x: number, y: number): [number, number] => [x, h - y];
+  const fxy = (x: number, y: number): [number, number] => [w - x, h - y];
+  if (m === 2) return [id, fx, fy, fxy];
+  const cx = w / 2, cy = h / 2;
+  // a quarter turn around the centre (on a non-square canvas the turned copies may fall partly off the edge)
+  const rot = (k: number) => (x: number, y: number): [number, number] => {
+    let dx = x - cx, dy = y - cy;
+    for (let i = 0; i < k; i++) [dx, dy] = [-dy, dx];
+    return [cx + dx, cy + dy];
+  };
+  return [0, 1, 2, 3].flatMap((k) => [rot(k), (x: number, y: number) => rot(k)(w - x, y)]);
 }
 
 /* ---------------- the table (online) ---------------- */

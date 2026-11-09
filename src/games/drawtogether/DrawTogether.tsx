@@ -7,6 +7,8 @@ import type { Mood } from "../shared/Mascot";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { useEmbed } from "../shared/EmbedContext";
+import { useSponsorLogo } from "../shared/SponsorContext";
+import { SPONSOR_LOGO_ALT } from "../shared/SponsorMark";
 import { OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
@@ -26,6 +28,7 @@ import {
   splitPts,
   type Head,
   type LiveView,
+  type Mirror,
   type Op,
   type OpOut,
   type PaperId,
@@ -34,7 +37,7 @@ import {
   type StrokeOp,
   type ToolId,
 } from "./engine";
-import { exportPicture, paintPaper, Painting, PAPER_LOOK, type StrokePainter } from "./paint";
+import { exportPicture, FRAMES, framedPicture, NO_FINISH, paintPaper, Painting, PAPER_LOOK, type Finish, type Painter } from "./paint";
 import { loadLocal, saveLocal } from "./store";
 import { dtStrings, PALETTES, type PaletteId, type TipTarget } from "./strings";
 import s from "./drawtogether.module.css";
@@ -226,10 +229,47 @@ function Toggle({ label, note, checked, onChange }: { label: string; note?: stri
   );
 }
 
+type ShapeTool = "free" | "line" | "rect" | "ellipse";
+type Pt = { x: number; y: number; p: number };
+
+/** The outline of a line, rectangle or ellipse from a drag, as points about 2 px apart. Shift keeps it straight, square or round. */
+function shapePoints(kind: Exclude<ShapeTool, "free">, a: { x: number; y: number }, b0: { x: number; y: number }, keep: boolean): Pt[] {
+  let b = b0;
+  if (kind === "line") {
+    const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
+    let ang = Math.atan2(dy, dx);
+    const step = Math.PI / 12;
+    const snapped = Math.round(ang / step) * step;
+    // Shift: every 15°; otherwise flat, upright and diagonal lines snap when they are within 4°
+    if (keep || (Math.abs(snapped - ang) < (4 * Math.PI) / 180 && Math.round(ang / step) % 3 === 0)) ang = snapped;
+    b = { x: a.x + Math.cos(ang) * len, y: a.y + Math.sin(ang) * len };
+    const n = Math.max(2, Math.ceil(len / 2));
+    return Array.from({ length: n + 1 }, (_, i) => ({ x: a.x + (b.x - a.x) * (i / n), y: a.y + (b.y - a.y) * (i / n), p: 1 }));
+  }
+  if (keep) {
+    const s = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y));
+    b = { x: a.x + Math.sign(b.x - a.x || 1) * s, y: a.y + Math.sign(b.y - a.y || 1) * s };
+  }
+  if (kind === "rect") {
+    const c = [a, { x: b.x, y: a.y }, b, { x: a.x, y: b.y }, a];
+    const out: Pt[] = [];
+    for (let k = 0; k < 4; k++) {
+      const p = c[k], q = c[k + 1];
+      const n = Math.max(1, Math.ceil(Math.hypot(q.x - p.x, q.y - p.y) / 2));
+      for (let i = 0; i < n; i++) out.push({ x: p.x + (q.x - p.x) * (i / n), y: p.y + (q.y - p.y) * (i / n), p: 1 });
+    }
+    out.push({ ...a, p: 1 });
+    return out;
+  }
+  const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2, rx = Math.abs(b.x - a.x) / 2, ry = Math.abs(b.y - a.y) / 2;
+  const n = Math.max(48, Math.ceil((Math.PI * (rx + ry)) / 2));
+  return Array.from({ length: n + 1 }, (_, i) => ({ x: cx + Math.cos((i / n) * Math.PI * 2) * rx, y: cy + Math.sin((i / n) * Math.PI * 2) * ry, p: 1 }));
+}
+
 type Draw = {
   id: string;
   hd: Head;
-  painter: StrokePainter;
+  painter: Painter;
   pointer: number;
   at: number;
   all: { x: number; y: number; p: number }[];
@@ -270,6 +310,10 @@ export function DrawTogether({ locale }: { locale: Locale }) {
   /** w: our width; avail: window height; room: the height the game area gives us in full screen (0 = not full screen); short: a phone on its side */
   const [box, setBox] = useState({ w: 0, avail: 800, room: 0, short: false });
   const [undoState, setUndoState] = useState({ undo: false, redo: false });
+  const [mirror, setMirror] = useState<Mirror>(0);
+  const [shapeTool, setShapeTool] = useState<ShapeTool>("free");
+  const [finish, setFinish] = useState<Finish>(NO_FINISH);
+  const sponsorLogo = useSponsorLogo();
 
   const painting = useRef<Painting | null>(null);
   const viewRef = useRef<HTMLCanvasElement>(null);
@@ -277,6 +321,9 @@ export function DrawTogether({ locale }: { locale: Locale }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const tagRef = useRef<HTMLDivElement>(null);
+  const guideRef = useRef<HTMLCanvasElement>(null);
+  /** A line or shape being dragged out (canvas px). */
+  const shapeDraft = useRef<{ a: { x: number; y: number }; b: { x: number; y: number }; keep: boolean; pointer: number } | null>(null);
   const loadRef = useRef<HTMLDivElement>(null);
   const draw = useRef<Draw | null>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
@@ -306,6 +353,8 @@ export function DrawTogether({ locale }: { locale: Locale }) {
     const pt = painting.current;
     if (!pt || !d || typeof d !== "object") return;
     const m = d as { b: number; n?: number; o?: OpOut[]; pv?: (Piece & { s: number })[] };
+    // previews first: a stroke finished in this same message then replaces its own preview
+    if (Array.isArray(m.pv)) for (const pc of m.pv) pt.previewPiece(pc.s, pc.i, pc.hd, pc.p ? decodePts(pc.p) : [], pc.e === 1);
     if (Array.isArray(m.o) && typeof m.n === "number") {
       if (pt.total < m.b) pt.reset(m.b);
       let n = m.n;
@@ -335,7 +384,6 @@ export function DrawTogether({ locale }: { locale: Locale }) {
         n++;
       }
     }
-    if (Array.isArray(m.pv)) for (const pc of m.pv) pt.previewPiece(pc.s, pc.i, pc.hd, pc.p ? decodePts(pc.p) : [], pc.e === 1);
   }, []);
   const table = useTable({ game: "drawtogether", locale, onLive });
   const tableRef = useRef(table);
@@ -686,7 +734,7 @@ export function DrawTogether({ locale }: { locale: Locale }) {
   /* ---------- strokes ---------- */
   const head = (tl: ToolId): Head => {
     const st = settings[tl];
-    return { b: tl, c: color, w: st.w, o: st.o, h: st.h, g: st.g, wet: st.wet, tp: st.tp };
+    return { b: tl, c: color, w: st.w, o: st.o, h: st.h, g: st.g, wet: st.wet, tp: st.tp, ...(mirror && tl !== "fill" ? { m: mirror } : {}) };
   };
   const send = useCallback((d: unknown) => tableRef.current.send({ t: "live", d }), []);
   const canPaint = !online || (playing && table.connected && !lv?.full);
@@ -695,14 +743,20 @@ export function DrawTogether({ locale }: { locale: Locale }) {
     (endIt: boolean) => {
       const d = draw.current;
       if (!d) return;
-      const chunk = d.unsent.length ? encodePts(d.unsent) : "";
+      // the table takes up to ~6000 characters per piece: long lines and shapes go in several
+      const parts: string[] = [];
+      for (let i = 0; i < d.unsent.length; i += 1200) parts.push(encodePts(d.unsent.slice(i, i + 1200)));
       d.unsent = [];
-      if (chunk) d.chunks.push(chunk);
+      d.chunks.push(...parts);
       if (!online) return;
-      if (!chunk && !endIt && d.headSent) return;
-      const pc: Piece = { i: d.id, p: chunk, ...(d.headSent ? {} : { hd: d.hd }), ...(endIt ? { e: 1 as const } : {}) };
-      d.headSent = true;
-      send({ a: [pc] });
+      if (!parts.length && !endIt && d.headSent) return;
+      if (!parts.length) parts.push("");
+      parts.forEach((chunk, k) => {
+        const last = k === parts.length - 1;
+        const pc: Piece = { i: d.id, p: chunk, ...(d.headSent ? {} : { hd: d.hd }), ...(endIt && last ? { e: 1 as const } : {}) };
+        d.headSent = true;
+        send({ a: [pc] });
+      });
     },
     [online, send],
   );
@@ -713,6 +767,62 @@ export function DrawTogether({ locale }: { locale: Locale }) {
     const id = setInterval(() => draw.current && flushDraw(false), FLUSH_MS);
     return () => clearInterval(id);
   }, [online, flushDraw]);
+
+  /** Mirror lines and the shape being dragged, drawn over the painting (never part of it). */
+  const drawGuides = () => {
+    const c = guideRef.current;
+    const p = painting.current;
+    if (!c || !p) return;
+    if (c.width !== p.W || c.height !== p.H) {
+      c.width = p.W;
+      c.height = p.H;
+    }
+    const g = c.getContext("2d")!;
+    g.clearRect(0, 0, c.width, c.height);
+    const unit = p.W / Math.max(1, dispW);
+    if (mirror) {
+      g.save();
+      g.setLineDash([8 * unit, 8 * unit]);
+      g.lineWidth = Math.max(1, unit * 1.2);
+      g.strokeStyle = "rgba(29, 84, 112, 0.35)";
+      g.beginPath();
+      g.moveTo(p.W / 2, 0);
+      g.lineTo(p.W / 2, p.H);
+      if (mirror >= 2) {
+        g.moveTo(0, p.H / 2);
+        g.lineTo(p.W, p.H / 2);
+      }
+      if (mirror === 3) {
+        const r = Math.min(p.W, p.H) / 2;
+        g.moveTo(p.W / 2 - r, p.H / 2 - r);
+        g.lineTo(p.W / 2 + r, p.H / 2 + r);
+        g.moveTo(p.W / 2 + r, p.H / 2 - r);
+        g.lineTo(p.W / 2 - r, p.H / 2 + r);
+      }
+      g.stroke();
+      g.restore();
+    }
+    const sd = shapeDraft.current;
+    if (sd && shapeTool !== "free") {
+      const pts = shapePoints(shapeTool, sd.a, sd.b, sd.keep);
+      const st = settings[tool];
+      g.save();
+      g.lineCap = "round";
+      g.lineJoin = "round";
+      g.globalAlpha = 0.7;
+      g.strokeStyle = tool === "eraser" ? "#ffffff" : color;
+      g.lineWidth = Math.max(unit, st.w * 0.8);
+      if (tool === "eraser") g.setLineDash([6 * unit, 6 * unit]);
+      g.beginPath();
+      pts.forEach((q, i) => (i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)));
+      g.stroke();
+      g.restore();
+    }
+  };
+  useEffect(() => {
+    drawGuides();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mirror, pver, dispW]);
 
   const toCanvas = (clientX: number, clientY: number) => {
     const c = viewRef.current!;
@@ -801,6 +911,11 @@ export function DrawTogether({ locale }: { locale: Locale }) {
       haptic(8);
       return;
     }
+    if (shapeTool !== "free") {
+      shapeDraft.current = { a: q, b: q, keep: e.shiftKey, pointer: e.pointerId };
+      drawGuides();
+      return;
+    }
     const painter = p.begin(hd, id);
     const first = { x: q.x, y: q.y, p: pr };
     draw.current = { id, hd, painter, pointer: e.pointerId, at: performance.now(), all: [first], unsent: [first], chunks: [], headSent: false, sx: q.x, sy: q.y };
@@ -828,6 +943,13 @@ export function DrawTogether({ locale }: { locale: Locale }) {
       setZoom((z) => clampZoom({ ...z, x: z.x + e.movementX, y: z.y + e.movementY }));
       return;
     }
+    const sd = shapeDraft.current;
+    if (sd && sd.pointer === e.pointerId) {
+      sd.b = toCanvas(e.clientX, e.clientY);
+      sd.keep = e.shiftKey;
+      drawGuides();
+      return;
+    }
     const d = draw.current;
     if (!d || d.pointer !== e.pointerId) return;
     const evs = (e.nativeEvent as PointerEvent).getCoalescedEvents?.() ?? [e.nativeEvent];
@@ -851,6 +973,22 @@ export function DrawTogether({ locale }: { locale: Locale }) {
   const onUp = (e: RPointerEvent<HTMLDivElement>) => {
     pointers.current.delete(e.pointerId);
     if (pointers.current.size < 2) pinch.current = null;
+    const sd = shapeDraft.current;
+    if (sd && sd.pointer === e.pointerId && shapeTool !== "free") {
+      shapeDraft.current = null;
+      const p = painting.current;
+      const pts = shapePoints(shapeTool, sd.a, toCanvas(e.clientX, e.clientY), sd.keep || e.shiftKey);
+      drawGuides();
+      if (!p || e.type === "pointercancel" || Math.hypot(pts[pts.length - 1].x - pts[0].x, pts[pts.length - 1].y - pts[0].y) + pts.length < 6) return;
+      // a line or shape is painted with the brush in hand, all at once
+      const hd = head(tool);
+      const id = newId();
+      const painter = p.begin(hd, id);
+      painter.add(pts);
+      draw.current = { id, hd, painter, pointer: e.pointerId, at: performance.now(), all: pts, unsent: [...pts], chunks: [], headSent: false, sx: 0, sy: 0 };
+      finishStroke();
+      return;
+    }
     const d = draw.current;
     if (!d || d.pointer !== e.pointerId) return;
     // finish exactly where the pen lifted
@@ -1028,13 +1166,38 @@ export function DrawTogether({ locale }: { locale: Locale }) {
     if (!p) return;
     setSheet("save");
     setSavedNote(false);
-    const b = await exportPicture(p, paper);
-    if (b) setSaveUrl((u) => (u && URL.revokeObjectURL(u), URL.createObjectURL(b)));
+    renderPreview();
   };
+  const byline = () => {
+    const date = new Date().toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
+    return online && them ? `${t.you} & ${them} · ${date}` : date;
+  };
+  const finishNow = (): Finish => ({ ...finish, byline: finish.frame === "polaroid" ? byline() : "" });
+  /** The preview on the Save sheet, redrawn (gently) as the finishing touches change. */
+  const previewTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const renderPreview = () => {
+    if (previewTimer.current) clearTimeout(previewTimer.current);
+    previewTimer.current = setTimeout(() => {
+      const p = painting.current;
+      if (!p) return;
+      const c = framedPicture(p, paper, finishNow());
+      // a small copy is plenty for the preview
+      const k = Math.min(1, 640 / Math.max(c.width, c.height));
+      const sm = document.createElement("canvas");
+      sm.width = Math.round(c.width * k);
+      sm.height = Math.round(c.height * k);
+      sm.getContext("2d")!.drawImage(c, 0, 0, sm.width, sm.height);
+      sm.toBlob((b) => b && setSaveUrl((u) => (u && URL.revokeObjectURL(u), URL.createObjectURL(b))), "image/png");
+    }, 120);
+  };
+  useEffect(() => {
+    if (sheet === "save") renderPreview();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [finish, paper]);
   const doSave = async (share: boolean) => {
     const p = painting.current;
     if (!p) return;
-    const b = await exportPicture(p, paper);
+    const b = await exportPicture(p, paper, finishNow());
     if (!b) return;
     const name = `gamelake-painting-${new Date().toISOString().slice(0, 10)}.png`;
     const file = new File([b], name, { type: "image/png" });
@@ -1201,6 +1364,23 @@ export function DrawTogether({ locale }: { locale: Locale }) {
           onChange={(v) => send({ l: !v })}
         />
       )}
+      <div className={s.lbl}>{t.mirror}</div>
+      <div className={s.seg} role="radiogroup" aria-label={t.mirror}>
+        {t.mirrorNames.map((nm, k) => (
+          <button key={k} type="button" role="radio" aria-checked={mirror === k} className={mirror === k ? s.on : ""} onClick={() => setMirror(k as Mirror)}>
+            {nm}
+          </button>
+        ))}
+      </div>
+      <div className={s.lbl}>{t.shapes}</div>
+      <div className={s.seg} role="radiogroup" aria-label={t.shapes}>
+        {(["free", "line", "rect", "ellipse"] as const).map((k) => (
+          <button key={k} type="button" role="radio" aria-checked={shapeTool === k} className={shapeTool === k ? s.on : ""} onClick={() => setShapeTool(k)}>
+            {t.shapeTools[k]}
+          </button>
+        ))}
+      </div>
+      {shapeTool !== "free" && <span className={s.small}>{t.shapeHint}</span>}
       <div className={s.lbl}>{t.paper}</div>
       <div className={s.papers}>
         {PAPERS.map((pp) => (
@@ -1249,6 +1429,24 @@ export function DrawTogether({ locale }: { locale: Locale }) {
           <div style={{ aspectRatio: `${W} / ${H}` }} />
         )}
       </div>
+      <div className={s.lbl}>{t.finish}</div>
+      <Range label={t.warmCool} value={finish.warm} min={-100} max={100} onChange={(v) => setFinish((f) => ({ ...f, warm: v }))} show={finish.warm > 0 ? `+${finish.warm}` : `${finish.warm}`} />
+      <Range label={t.glow} value={finish.glow} min={0} max={100} onChange={(v) => setFinish((f) => ({ ...f, glow: v }))} show={`${finish.glow}%`} />
+      <Range label={t.vignette} value={finish.vignette} min={0} max={100} onChange={(v) => setFinish((f) => ({ ...f, vignette: v }))} show={`${finish.vignette}%`} />
+      <div className={s.lbl}>{t.frame}</div>
+      <div className={s.seg} role="radiogroup" aria-label={t.frame}>
+        {FRAMES.map((fr) => (
+          <button key={fr} type="button" role="radio" aria-checked={finish.frame === fr} className={finish.frame === fr ? s.on : ""} onClick={() => setFinish((f) => ({ ...f, frame: fr }))}>
+            {t.frameNames[fr]}
+          </button>
+        ))}
+      </div>
+      {finish.frame === "polaroid" && (
+        <label className={s.sl} style={{ gridTemplateColumns: "100px 1fr" }}>
+          <span>{t.titleLabel}</span>
+          <input className={s.hex} value={finish.title} maxLength={48} placeholder={t.titlePlaceholder} onChange={(e) => setFinish((f) => ({ ...f, title: e.target.value }))} />
+        </label>
+      )}
       <span className={s.small} style={{ textAlign: "center" }}>
         {savedNote ? t.saved : t.saveNote}
       </span>
@@ -1436,13 +1634,24 @@ export function DrawTogether({ locale }: { locale: Locale }) {
             >
               <div className={s.zoomer} style={{ width: dispW, height: dispH, transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.k})` }}>
                 <canvas ref={paperRef} aria-hidden="true" />
+                {sponsorLogo && (
+                  // the sponsor's logo printed faintly in the paper's corner, under the paint (not on saved pictures)
+                  // eslint-disable-next-line @next/next/no-img-element -- sponsor picture served by the API
+                  <img className={s.paperMark} src={sponsorLogo.src} alt={SPONSOR_LOGO_ALT[locale]} aria-hidden="true" />
+                )}
                 <canvas ref={viewRef} className={s.view} role="img" aria-label={online && them ? t.paintingWith(them) : t.yourPainting} />
+                <canvas ref={guideRef} className={s.guides} aria-hidden="true" />
                 <div ref={tagRef} className={s.tag}>
                   <i />
                   {them}
                 </div>
               </div>
               {!(sheet && !wide) && zoomCtl}
+              {(mirror > 0 || shapeTool !== "free") && (
+                <button type="button" className={s.modeTag} onClick={() => setSheet("canvas")}>
+                  {[mirror ? `${t.mirror}: ${t.mirrorNames[mirror]}` : "", shapeTool !== "free" ? t.shapeTools[shapeTool] : ""].filter(Boolean).join(" · ")}
+                </button>
+              )}
               <div ref={loadRef} className={s.loading} />
               {online && lv?.full && <div className={s.note}>{t.full}</div>}
               {online && !playing && table.phase === "live" && view?.status === "waiting" && <div className={s.note}>{t.waiting}</div>}

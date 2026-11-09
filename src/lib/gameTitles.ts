@@ -58,6 +58,40 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Zagraj w Memory za darmo online: odkrywaj dwie karty i szukaj par. Plansze od 6 do 18 par, plansza dnia, Hops na trzech poziomach, gra ze znajomymi online.",
     },
   },
+  drawtogether: {
+    en: {
+      title: "Draw Together: Online Drawing Game for Couples",
+      description: "Paint one picture together from two phones, live: watercolour, oil paint and 10 more brushes, paint that blends, and a free invite link. No sign-up.",
+    },
+    es: {
+      title: "Dibujar juntos: juego de dibujar para parejas",
+      description: "Pinten un cuadro juntos desde dos celulares, en vivo: acuarela, óleo y 10 pinceles más, pintura que se mezcla y un enlace gratis. Sin registro.",
+    },
+    pt: {
+      title: "Desenhar juntos: jogo online para casal",
+      description: "Pintem um quadro juntos em dois celulares, ao vivo: aquarela, óleo e mais 10 pincéis, tinta que se mistura e link de convite grátis. Sem cadastro.",
+    },
+    tr: {
+      title: "Birlikte Çiz: Sevgiliyle Oynanacak Oyun",
+      description: "Sevgilinle iki telefondan aynı resmi canlı boyayın: suluboya, yağlı boya ve 10 fırça daha, karışan boya ve ücretsiz davet bağlantısı. Üyelik yok.",
+    },
+    fr: {
+      title: "Dessiner à deux : jeu de couple en ligne",
+      description: "Peignez un même tableau à deux depuis deux téléphones, en direct : aquarelle, huile et 10 autres pinceaux, peinture qui se mêle, lien gratuit.",
+    },
+    de: {
+      title: "Zusammen malen: Online-Spiel für Paare",
+      description: "Malt zu zweit live ein Bild auf zwei Handys: Aquarell, Ölfarbe und 10 weitere Pinsel, Farbe, die sich mischt, und ein kostenloser Link. Ohne Anmeldung.",
+    },
+    it: {
+      title: "Disegnare insieme: gioco di coppia online",
+      description: "Dipingete un quadro insieme da due telefoni, dal vivo: acquerello, olio e altri 10 pennelli, colore che si mescola e un link gratuito. Senza registrazione.",
+    },
+    pl: {
+      title: "Rysujcie razem: gra dla par online",
+      description: "Malujcie razem jeden obraz na dwóch telefonach, na żywo: akwarela, farba olejna i 10 innych pędzli, mieszająca się farba i darmowy link. Bez rejestracji.",
+    },
+  },
   hangman: {
     en: {
       title: "Hangman Game: Play Free Online",
