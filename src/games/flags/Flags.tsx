@@ -105,6 +105,7 @@ export function Flags({ locale }: { locale: Locale }) {
   const [focus, setFocus] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   /** The part of the screen the keyboard leaves (phones), while typing. */
   const [vv, setVv] = useState<{ top: number; h: number } | null>(null);
   const [coached, setCoached] = useState(false);
@@ -352,7 +353,27 @@ export function Flags({ locale }: { locale: Locale }) {
   const typingView = focus && !!vv;
   useEffect(() => {
     document.documentElement.classList.toggle("gl-flags-typing", typingView);
-    return () => document.documentElement.classList.remove("gl-flags-typing");
+    // A transformed parent (full screen scales the game to fit) would pin the "fixed" typing view to itself instead of
+    // the screen, so lift those transforms while typing and put them back afterwards.
+    const lifted: [HTMLElement, string][] = [];
+    if (typingView) {
+      for (let el = cardRef.current?.parentElement ?? null; el && el !== document.body; el = el.parentElement) {
+        const cs = getComputedStyle(el);
+        if (cs.transform !== "none" || cs.filter !== "none" || (cs as CSSStyleDeclaration & { backdropFilter?: string }).backdropFilter?.startsWith("blur") || cs.perspective !== "none" || /paint|layout|strict|content/.test(cs.contain) || cs.willChange.includes("transform")) {
+          lifted.push([el, el.style.cssText]);
+          el.style.transform = "none";
+          el.style.filter = "none";
+          el.style.perspective = "none";
+          el.style.contain = "none";
+          el.style.willChange = "auto";
+          el.style.setProperty("backdrop-filter", "none");
+        }
+      }
+    }
+    return () => {
+      document.documentElement.classList.remove("gl-flags-typing");
+      for (const [el, css] of lifted) el.style.cssText = css;
+    };
   }, [typingView]);
   // the run or the Daily is over: put the keyboard away
   useEffect(() => {
@@ -500,6 +521,7 @@ export function Flags({ locale }: { locale: Locale }) {
       <div ref={wrap} className={s.wrap}>
         {answer && (
           <div
+            ref={cardRef}
             className={s.card}
             data-compact={compact || undefined}
             style={
