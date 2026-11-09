@@ -99,6 +99,8 @@ export function Flags({ locale }: { locale: Locale }) {
   const [score, setScore] = useState(0);
   const [lives, setLives] = useState(LIVES);
   const [best, setBest] = useState(0);
+  const [focus, setFocus] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
   const [coached, setCoached] = useState(false);
   // ---- typing (Hard and Daily) ----
   const [text, setText] = useState("");
@@ -299,10 +301,23 @@ export function Flags({ locale }: { locale: Locale }) {
 
   // ---- typing ----
   const skip = useMemo(() => new Set(guesses.map((g) => g.c)), [guesses]);
-  const sugg = useMemo(() => (text.trim() ? suggest(ix, text, 6, daily ? skip : new Set()) : []), [ix, text, daily, skip]);
+  const sugg = useMemo(() => (text.trim() ? suggest(ix, text, 4, daily ? skip : new Set()) : []), [ix, text, daily, skip]);
+  // phones: keep the box (and its suggestions) above the on-screen keyboard
+  useEffect(() => {
+    if (!focus) return;
+    const vv = typeof window !== "undefined" ? window.visualViewport : null;
+    const fit = () => formRef.current?.scrollIntoView({ block: "end", behavior: "smooth" });
+    const id = window.setTimeout(fit, 320);
+    vv?.addEventListener("resize", fit);
+    return () => {
+      window.clearTimeout(id);
+      vv?.removeEventListener("resize", fit);
+    };
+  }, [focus, sugg.length]);
 
   const submitTyped = (forced?: Country) => {
     const g = forced ?? sugg[sel] ?? lookup(ix, text);
+    if (!daily && picked) return; // the answer is still showing; the box stays open so the keyboard does too
     if (!g) return flash(t.unknown);
     setText("");
     setSel(0);
@@ -371,7 +386,8 @@ export function Flags({ locale }: { locale: Locale }) {
   // ---- layout ----
   const W = Math.max(280, size.w);
   const phone = W < 560;
-  const flagW = Math.min(W - 24, phone ? 340 : 420);
+  const compact = phone && focus;
+  const flagW = compact ? Math.min(W - 24, 200) : Math.min(W - 24, phone ? 340 : 420);
   const typing = daily || level === "hard";
   const playingNow = daily ? dStatus === "playing" && !end : !picked && !end;
   const modes = [
@@ -431,7 +447,7 @@ export function Flags({ locale }: { locale: Locale }) {
     >
       <div ref={wrap} className={s.wrap}>
         {answer && (
-          <div className={s.card} style={{ "--fw": `${flagW}px` } as CSSProperties}>
+          <div className={s.card} data-compact={compact || undefined} style={{ "--fw": `${flagW}px` } as CSSProperties}>
             {daily ? (
               <>
                 <div className={s.shape} role="img" aria-label={t.shapeAlt}>
@@ -508,8 +524,9 @@ export function Flags({ locale }: { locale: Locale }) {
                 )}
               </>
             )}
-            {typing && playingNow && (
+            {typing && (daily ? playingNow : !end) && (
               <form
+                ref={formRef}
                 className={s.type}
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -538,6 +555,8 @@ export function Flags({ locale }: { locale: Locale }) {
                     autoCorrect="off"
                     spellCheck={false}
                     enterKeyHint="go"
+                    onFocus={() => setFocus(true)}
+                    onBlur={() => setFocus(false)}
                   />
                   <button type="submit" className={s.go} disabled={!text.trim()}>
                     {t.guess}
@@ -547,7 +566,17 @@ export function Flags({ locale }: { locale: Locale }) {
                   <ul className={s.sugg} role="listbox">
                     {sugg.map((x, i) => (
                       <li key={x.c} role="option" aria-selected={i === sel}>
-                        <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => submitTyped(x)}>
+                        <button
+                          type="button"
+                          onPointerDown={(e) => {
+                            // answer on touch: the tap never reaches the text under it, and the keyboard stays open
+                            e.preventDefault();
+                            submitTyped(x);
+                          }}
+                          onClick={(e) => {
+                            if (e.detail === 0) submitTyped(x); // keyboard (Enter / Space on the button)
+                          }}
+                        >
                           {name(x)}
                         </button>
                       </li>
