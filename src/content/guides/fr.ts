@@ -1672,6 +1672,45 @@ const fr: GuideSet = {
         ]
       ]
     },
+    flags: {
+      "intro": "Jouez gratuitement en ligne au Quiz des drapeaux : retrouvez le pays de chaque drapeau et voyez jusqu'où va votre série. Le niveau Facile reprend les drapeaux du monde les plus connus avec 4 réponses, le niveau Moyen couvre les 195 pays avec des réponses pièges du même continent, et en Difficile vous tapez le nom. Essayez ensuite le pays du jour : devinez le pays d'aujourd'hui d'après sa forme en 6 essais, avec la distance, la direction et votre degré de proximité après chaque proposition.",
+      "howTo": [
+        "Choisissez Facile, Moyen ou Difficile. Un drapeau s'affiche : choisissez (ou tapez) le pays auquel il appartient.",
+        "Chaque bonne réponse allonge votre série d'un point ; chaque erreur vous coûte une vie. Trois erreurs mettent fin à la partie.",
+        "En Moyen, les mauvaises réponses viennent du même continent : les drapeaux se ressemblent davantage.",
+        "Dans le défi du jour, tapez n'importe quel pays pour deviner la forme du jour. Chaque essai indique à combien de km se trouve la réponse, une flèche qui pointe vers elle et un score de proximité (100 % = trouvé).",
+        "Apprends-moi : dans le quiz, Hops donne le continent et retire deux mauvaises réponses ; dans le défi du jour, il donne le continent, puis la première lettre, puis le drapeau."
+      ],
+      "tips": [
+        "Apprenez les drapeaux par familles : les croix nordiques, le rouge, blanc, noir et vert panarabe, le vert, jaune et rouge panafricain, le blanc, bleu et rouge panslave.",
+        "Regardez les détails qui distinguent les jumeaux : le Tchad et la Roumanie sont presque identiques, mais l'Andorre et la Moldavie ajoutent des armoiries au centre.",
+        "Dans le défi du jour, commencez par un grand pays central pour obtenir vite une direction, puis suivez la flèche.",
+        "Un score de proximité supérieur à 90 % indique un voisin : pensez aux pays qui ont une frontière commune avec votre proposition.",
+        "Jouez au défi du jour chaque jour : le pays est le même pour tout le monde, et votre série s'allonge."
+      ],
+      "faq": [
+        [
+          "Comment jouer au Quiz des drapeaux ?",
+          "Un drapeau s'affiche et vous choisissez le pays correspondant parmi 4 réponses (ou vous le tapez en Difficile). Chaque bonne réponse allonge votre série ; trois erreurs y mettent fin."
+        ],
+        [
+          "Combien de drapeaux des pays y a-t-il ?",
+          "195 pays, des plus grands aux plus petits. Le niveau Facile reprend environ 130 des pays les plus grands et les plus connus."
+        ],
+        [
+          "Qu'est-ce que le pays du jour ?",
+          "Un pays à deviner d'après sa forme en 6 essais. Après chaque essai, vous voyez la distance en km, la direction et votre degré de proximité. C'est le même pays pour tout le monde chaque jour."
+        ],
+        [
+          "Faut-il taper les noms en anglais ?",
+          "Non : tapez-les en français. Les formes courtes comme USA ou UK fonctionnent aussi, et la liste vous suggère des noms pendant la saisie."
+        ],
+        [
+          "Est-ce que ça ressemble à Worldle ?",
+          "Le défi du jour fonctionne de la même façon (une forme, une distance et une direction), et le quiz drapeaux est un mode à part avec trois niveaux."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Joue gratuitement à la Briscola en ligne contre Hops : le jeu de plis italien pour deux joueurs, ou quatre en équipes (2 contre 2). Joue une carte par tour avec le jeu italien de 40 cartes, remporte des plis avec la plus forte carte de la couleur demandée ou avec un atout, et ramasse les As et les Trois. Atteins 61 points sur 120 pour gagner. Choisis Facile, Moyen ou Difficile, appuie sur Montre-moi pour un conseil, ou ouvre une table en ligne avec un ami.",
       "howTo": [

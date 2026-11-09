@@ -1671,6 +1671,45 @@ const de: GuideSet = {
         ]
       ]
     },
+    flags: {
+      "intro": "Spiel das Flaggen-Quiz kostenlos online: Errate zu jeder Flagge das Land und schau, wie lange deine Serie wird. Leicht zeigt die bekanntesten Länderflaggen mit 4 Antworten, Mittel alle 195 Länder mit ähnlichen Antworten aus demselben Kontinent, und bei Schwer tippst du den Namen selbst ein. Dazu kommt das tägliche Länderrätsel: Errate das Land des Tages an seinem Umriss in 6 Versuchen, mit Entfernung, Richtung und Nähe nach jedem Tipp. So lernst du die Flaggen der Welt ganz nebenbei.",
+      "howTo": [
+        "Wähle Leicht, Mittel oder Schwer. Eine Flagge erscheint, und du wählst (oder tippst) das Land, zu dem sie gehört.",
+        "Jede richtige Antwort verlängert deine Serie, jede falsche kostet ein Leben. Nach drei Fehlern ist die Runde vorbei.",
+        "Bei Mittel stammen die falschen Antworten aus demselben Kontinent, deshalb sehen sich die Flaggen ähnlicher.",
+        "Im Tagesrätsel tippst du ein beliebiges Land, um den Umriss des Tages zu erraten. Jeder Tipp zeigt dir, wie viele km die Lösung entfernt ist, einen Pfeil in ihre Richtung und einen Nähe-Wert (100 % = gefunden).",
+        "Zeig's mir: Im Quiz nennt dir Hops den Kontinent und streicht zwei falsche Antworten, im Tagesrätsel verrät er erst den Kontinent, dann den Anfangsbuchstaben und zuletzt die Flagge."
+      ],
+      "tips": [
+        "Lerne Flaggen in Familien: die nordischen Kreuze, die panarabischen Farben Rot, Weiß, Schwarz und Grün, die panafrikanischen Farben Grün, Gelb und Rot und die panslawischen Farben Weiß, Blau und Rot.",
+        "Achte auf die Details, die Zwillinge unterscheiden: Tschad und Rumänien sind fast gleich, Andorra und Moldawien haben zusätzlich ein Wappen in der Mitte.",
+        "Starte im Tagesrätsel mit einem großen Land in der Mitte der Karte, damit du schnell eine Richtung bekommst, und folge dann dem Pfeil.",
+        "Ein Nähe-Wert über 90 % bedeutet ein Nachbarland: Überleg, welche Länder an deinen Tipp grenzen.",
+        "Spiel das Tagesrätsel jeden Tag: Das Land ist für alle gleich, und deine Serie wächst."
+      ],
+      "faq": [
+        [
+          "Wie funktioniert das Flaggen-Quiz?",
+          "Eine Flagge erscheint, und du wählst aus 4 Antworten das passende Land (bei Schwer tippst du es ein). Jede richtige Antwort verlängert deine Serie, drei falsche beenden sie."
+        ],
+        [
+          "Wie viele Länderflaggen gibt es im Quiz?",
+          "195 Länder, von den größten bis zu den kleinsten. Leicht nutzt etwa 130 der größten und bekanntesten."
+        ],
+        [
+          "Was ist das tägliche Länderrätsel?",
+          "Du errätst ein Land an seinem Umriss in 6 Versuchen. Nach jedem Tipp siehst du die Entfernung in km, die Richtung und wie nah du dran bist. Jeden Tag ist es für alle dasselbe Land."
+        ],
+        [
+          "Muss ich die Namen auf Englisch eingeben?",
+          "Nein, du tippst sie auf Deutsch. Gängige Kurzformen wie USA, UK oder Großbritannien gehen auch, und die Liste schlägt dir schon beim Tippen Namen vor."
+        ],
+        [
+          "Ist das wie Worldle?",
+          "Das Tagesrätsel funktioniert genauso (Umriss, Entfernung und Richtung), und das Flaggen raten ist ein eigener Modus mit drei Stufen."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Spiele Briscola kostenlos online gegen Hops: das italienische Stichspiel für zwei Spieler oder zu viert mit Partner (2 gegen 2). Pro Zug spielst du eine Karte aus dem italienischen 40-Karten-Blatt, gewinnst Stiche mit der höchsten Karte der ausgespielten Farbe oder mit Trumpf und sammelst die Asse und Dreier. Mit 61 von 120 Punkten hast du gewonnen. Wähle Leicht, Mittel oder Schwer, drück auf „Zeig mir den Zug“ für einen Tipp oder eröffne einen Online-Tisch mit einem Freund.",
       "howTo": [

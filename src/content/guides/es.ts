@@ -1672,6 +1672,45 @@ const es: GuideSet = {
         ]
       ]
     },
+    flags: {
+      "intro": "Juega gratis online a adivinar la bandera: di de qué país es cada una de las banderas del mundo y mira hasta dónde llega tu racha. Fácil usa las banderas más conocidas con 4 opciones, Medio usa los 195 países con opciones parecidas del mismo continente y en Difícil tienes que escribir el nombre. Después prueba el país del día: adivínalo por su silueta en 6 intentos, con la distancia, la dirección y lo cerca que estás después de cada intento.",
+      "howTo": [
+        "Elige Fácil, Medio o Difícil. Aparece una bandera y tú eliges (o escribes) el país al que pertenece.",
+        "Cada acierto suma uno a tu racha; cada fallo te quita una vida. Con tres fallos termina la partida.",
+        "En Medio las opciones incorrectas son del mismo continente, así que las banderas se parecen más.",
+        "En el reto diario, escribe cualquier país para adivinar la silueta de hoy. Cada intento muestra a cuántos km está la respuesta, una flecha que apunta hacia ella y un porcentaje de cercanía (100 % = acertaste).",
+        "Enséñame: en el quiz, Hops te dice el continente y quita dos respuestas incorrectas; en el reto diario te da el continente, luego la primera letra y después la bandera."
+      ],
+      "tips": [
+        "Aprende las banderas de países por familias: las cruces nórdicas, el rojo, blanco, negro y verde panárabe, el verde, amarillo y rojo panafricano, y el blanco, azul y rojo paneslavo.",
+        "Fíjate en los detalles que separan a las gemelas: Chad y Rumanía son casi iguales, pero Andorra y Moldavia añaden un escudo en el centro.",
+        "En el reto diario, empieza por un país grande y central para tener una dirección enseguida, y luego sigue la flecha.",
+        "Una cercanía de más del 90 % significa un vecino: piensa en los países que tienen frontera con tu intento.",
+        "Juega el reto diario todos los días: el país es el mismo para todo el mundo y tu racha va creciendo."
+      ],
+      "faq": [
+        [
+          "¿Cómo se juega al Juego de banderas?",
+          "Aparece una bandera y eliges entre 4 opciones el país al que pertenece (o lo escribes en Difícil). Cada acierto suma a tu racha; con tres fallos se acaba."
+        ],
+        [
+          "¿Cuántas banderas de países hay?",
+          "195 países, de los más grandes a los más pequeños. Fácil usa unos 130 de los más grandes y conocidos."
+        ],
+        [
+          "¿Qué es el país del día?",
+          "Un país que adivinas por su silueta en 6 intentos. Después de cada intento ves la distancia en km, la dirección y lo cerca que estás. Cada día es el mismo país para todo el mundo."
+        ],
+        [
+          "¿Tengo que escribir los nombres en inglés?",
+          "No: escríbelos en español. También valen formas cortas como EE. UU. o UK, y la lista te sugiere nombres mientras escribes."
+        ],
+        [
+          "¿Es como Worldle?",
+          "El reto diario funciona igual (una silueta, distancia y dirección), y el quiz de banderas es un modo aparte con tres niveles."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Juega gratis a la Briscola online contra Hops: la Briscola italiana, muy parecida a la brisca española, un juego de bazas para dos jugadores o para cuatro por parejas (2 contra 2). Juegas una carta por turno con la baraja italiana de 40 cartas, ganas bazas con la carta más alta del palo de salida o con un triunfo y te quedas con los Ases y los Tres. Con 61 de los 120 puntos ganas. Elige Fácil, Medio o Difícil, pulsa Enséñame para recibir una pista o abre una mesa online con un amigo.",
       "howTo": [

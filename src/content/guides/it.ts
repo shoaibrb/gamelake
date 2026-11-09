@@ -1615,6 +1615,45 @@ const it: GuideSet = {
         ]
       ]
     },
+    flags: {
+      "intro": "Gioca gratis online al Quiz bandiere: indovina la bandiera, cioè il paese a cui appartiene, e vedi quante ne riesci a fare di fila. Facile usa le bandiere dei paesi più conosciuti con 4 scelte, Medio tutte le bandiere del mondo (195 paesi) con risposte sbagliate dello stesso continente che si somigliano, e Difficile ti chiede di scrivere il nome. Poi prova il paese del giorno: indovinalo dalla sua sagoma in 6 tentativi, con distanza, direzione e quanto sei vicino dopo ogni tentativo.",
+      "howTo": [
+        "Scegli Facile, Medio o Difficile. Compare una bandiera e tu scegli (o scrivi) il paese a cui appartiene.",
+        "Ogni risposta giusta allunga la tua serie; ogni errore ti costa una vita. Dopo tre errori la partita finisce.",
+        "A Medio le risposte sbagliate sono dello stesso continente, quindi le bandiere si somigliano di più.",
+        "Nella sfida del giorno scrivi un paese qualsiasi per indovinare la sagoma di oggi. Ogni tentativo ti mostra a quanti km si trova la risposta, una freccia che punta verso di lei e una percentuale di vicinanza (100% = trovato).",
+        "Insegnami: nel quiz Hops ti dice il continente e toglie due risposte sbagliate; nella sfida del giorno ti dà il continente, poi la prima lettera, poi la bandiera."
+      ],
+      "tips": [
+        "Impara le bandiere per famiglie: le croci nordiche, il rosso, bianco, nero e verde panarabo, il verde, giallo e rosso panafricano, il bianco, blu e rosso panslavo.",
+        "Guarda i dettagli che distinguono le gemelle: Ciad e Romania sono quasi identiche, ma Andorra e Moldavia aggiungono uno stemma al centro.",
+        "Nella sfida del giorno parti da un paese grande e centrale per avere subito una direzione, poi segui la freccia.",
+        "Una vicinanza sopra il 90% indica un paese confinante: pensa ai vicini del paese che hai provato.",
+        "Gioca ogni giorno: il paese è lo stesso per tutti e la tua serie cresce."
+      ],
+      "faq": [
+        [
+          "Come si gioca al Quiz bandiere?",
+          "Compare una bandiera e scegli tra 4 risposte il paese a cui appartiene (a Difficile lo scrivi). Ogni risposta giusta allunga la tua serie; tre risposte sbagliate la chiudono."
+        ],
+        [
+          "Quante bandiere ci sono?",
+          "Le bandiere di 195 paesi, dai più grandi ai più piccoli. Facile usa circa 130 dei paesi più grandi e conosciuti."
+        ],
+        [
+          "Cos'è il paese del giorno?",
+          "Un paese da indovinare dalla sua sagoma in 6 tentativi. Dopo ogni tentativo vedi la distanza in km, la direzione e quanto sei vicino. Ogni giorno il paese è lo stesso per tutti."
+        ],
+        [
+          "Devo scrivere i nomi in inglese?",
+          "No: scrivili in italiano. Funzionano anche le forme brevi più comuni come USA o UK, e mentre scrivi l'elenco ti suggerisce i nomi."
+        ],
+        [
+          "È come Worldle?",
+          "La sfida del giorno funziona allo stesso modo (una sagoma, distanza e direzione), mentre il quiz sulle bandiere del mondo è una modalità a parte con tre livelli."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Gioca a Briscola gratis online contro Hops: il classico gioco di carte italiano per due giocatori, oppure in quattro a coppie (2 contro 2). Se cerchi le regole della briscola o come si gioca a briscola, qui trovi tutto: si gioca con il mazzo da 40 carte italiane, una carta per turno, si vincono le mani con la carta più alta del seme di mano o con una briscola e si cercano i carichi, Asso e Tre. Vince chi arriva a 61 punti su 120. Scegli Facile, Medio o Difficile, premi Insegnami per un suggerimento o apri un tavolo online con un amico.",
       "howTo": [

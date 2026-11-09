@@ -1671,6 +1671,45 @@ const tr: GuideSet = {
         ]
       ]
     },
+    flags: {
+      "intro": "Bayrak Bilmece'yi ücretsiz ve online oyna: ülke bayraklarını tanı, her bayrağın hangi ülkeye ait olduğunu bil ve ne kadar uzun bir seri yapabileceğini gör. Kolay seviyede en bilinen dünya bayrakları 4 seçenekle gelir, Orta seviyede 195 ülkenin tamamı aynı kıtadan birbirine benzeyen seçeneklerle gelir, Zor seviyede ise ülkenin adını kendin yazarsın. Ardından günlük ülke bilmecesini dene: bugünün ülkesini şeklinden 6 denemede tahmin et; her tahminden sonra mesafeyi, yönü ve ne kadar yaklaştığını görürsün.",
+      "howTo": [
+        "Kolay, Orta veya Zor'u seç. Ekrana bir bayrak gelir; hangi ülkeye ait olduğunu seçersin (ya da yazarsın).",
+        "Her doğru cevap serine bir ekler; her yanlış cevap bir can götürür. Üç hata seriyi bitirir.",
+        "Orta seviyede yanlış seçenekler aynı kıtadan gelir, bu yüzden bayraklar birbirine daha çok benzer.",
+        "Günlük modda bugünün ülkesini tahmin etmek için herhangi bir ülkenin adını yaz. Her tahmin, cevabın kaç km uzakta olduğunu, ona doğru bakan bir oku ve bir yakınlık puanını gösterir (%100 = buldun).",
+        "Bana öğret: bilmecede Hops kıtayı söyler ve iki yanlış cevabı eler; Günlük modda önce kıtayı, sonra ilk harfi, en son da bayrağı verir."
+      ],
+      "tips": [
+        "Bayrakları aileler hâlinde öğren: İskandinav haçları, Pan-Arap kırmızı, beyaz, siyah ve yeşili, Pan-Afrika yeşil, sarı ve kırmızısı, Pan-Slav beyaz, mavi ve kırmızısı.",
+        "İkizleri ayıran ayrıntılara bak: Çad ile Romanya'nın bayrakları neredeyse aynıdır, ama Andorra ve Moldova'nın bayraklarında ortada bir arma vardır.",
+        "Günlük modda yönü hızlıca bulmak için büyük ve haritanın ortasında bir ülkeyle başla, sonra oku takip et.",
+        "%90'ın üzerindeki bir yakınlık puanı komşu demektir: tahmininle sınırı olan ülkeleri düşün.",
+        "Günlük modu her gün oyna: ülke herkes için aynıdır ve serin büyür."
+      ],
+      "faq": [
+        [
+          "Bayrak Bilmece nasıl oynanır?",
+          "Ekrana bir bayrak gelir ve 4 seçenek arasından hangi ülkeye ait olduğunu seçersin (Zor'da adını yazarsın). Her doğru cevap serini uzatır; üç yanlış cevap seriyi bitirir."
+        ],
+        [
+          "Oyunda kaç ülke bayrağı var?",
+          "En büyüğünden en küçüğüne 195 ülke. Kolay seviyede bunların en büyük ve en bilinen yaklaşık 130'u kullanılır."
+        ],
+        [
+          "Günlük ülke bilmecesi nedir?",
+          "Şeklinden 6 denemede tahmin ettiğin bir ülke. Her tahminden sonra km cinsinden mesafeyi, yönü ve ne kadar yaklaştığını görürsün. Ülke her gün herkes için aynıdır."
+        ],
+        [
+          "Ülke adlarını İngilizce mi yazmam gerekiyor?",
+          "Hayır, Türkçe yazabilirsin. ABD veya BK gibi yaygın kısaltmalar da çalışır ve sen yazarken liste ülke adları önerir."
+        ],
+        [
+          "Worldle'a benziyor mu?",
+          "Günlük mod aynı şekilde çalışır (bir ülke silueti, mesafe ve yön); bayrak bilmecesi ise üç seviyesi olan ayrı bir moddur."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Briscola'yı Hops'a karşı ücretsiz çevrimiçi oyna: iki kişilik (ya da dört kişilik, 2'ye 2 eşli) İtalyan el kazanma oyunu. 40 kartlık İtalyan destesiyle her elde bir kart oynar, elleri açılan takımın en yüksek kartıyla ya da kozla alırsın; As'ları ve Üçlüleri toplarsın. 120 puanın 61'ine ulaşan kazanır. Kolay, Orta ya da Zor seviyesini seç, ipucu için Bana öğret'e bas ya da bir arkadaşınla çevrimiçi masa aç.",
       "howTo": [

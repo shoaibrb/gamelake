@@ -1673,6 +1673,45 @@ const en: GuideSet = {
         ]
       ]
     },
+    flags: {
+      "intro": "Play the Flag Quiz free online: name the country of every flag and see how long a run you can make. Easy uses the best-known flags with 4 choices, Medium uses all 195 countries with look-alike choices from the same continent, and Hard asks you to type the name. Then try the Daily country: guess today's country from its outline in 6 tries, with the distance, direction and how close you are after every guess.",
+      "howTo": [
+        "Pick Easy, Medium or Hard. A flag appears and you choose (or type) the country it belongs to.",
+        "A right answer adds one to your run; a wrong one costs a life. Three misses end the run.",
+        "Medium keeps the wrong choices on the same continent, so the flags look more alike.",
+        "In the Daily, type any country to guess today's outline. Each guess shows how many km away the answer is, an arrow pointing to it and a closeness score (100% = found).",
+        "Teach me: in the quiz Hops names the continent and removes two wrong answers; in the Daily he gives the continent, then the first letter, then the flag."
+      ],
+      "tips": [
+        "Learn flags in families: the Nordic crosses, the Pan-Arab red, white, black and green, the Pan-African green, yellow and red, the Pan-Slavic white, blue and red.",
+        "Look at the details that tell twins apart: Chad and Romania are almost the same, but Andorra and Moldova add a coat of arms in the middle.",
+        "In the Daily, start with a big, central country to get a direction fast, then follow the arrow.",
+        "A closeness score above 90% means a neighbour: think of the countries that share a border with your guess.",
+        "Play the Daily every day: the country is the same for everyone, and your streak grows."
+      ],
+      "faq": [
+        [
+          "How do you play the Flag Quiz?",
+          "A flag appears and you pick the country it belongs to from 4 choices (or type it on Hard). Each right answer adds to your run; three wrong answers end it."
+        ],
+        [
+          "How many flags are there?",
+          "195 countries, from the biggest to the smallest. Easy uses about 130 of the biggest and best-known ones."
+        ],
+        [
+          "What is the Daily country?",
+          "A country you guess from its outline in 6 tries. After each guess you see the distance in km, the direction and how close you are. It's the same country for everyone each day."
+        ],
+        [
+          "Do I have to type names in English?",
+          "No: type in your language. Common short forms like USA or UK work too, and the list suggests names as you type."
+        ],
+        [
+          "Is it like Worldle?",
+          "The Daily works the same way (an outline, distance and direction), and the flag quiz is a separate mode with three levels."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Play Briscola free online against Hops: the Italian trick-taking card game for two players, or four in partners (2 vs 2). Play one card per turn on the 40-card Italian deck, win tricks with the highest card of the led suit or with a trump, and collect the Aces and Threes. Reach 61 of the 120 points to win. Pick Easy, Medium or Hard, press Teach me for a hint, or open an online table with a friend.",
       "howTo": [

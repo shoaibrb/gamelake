@@ -664,6 +664,16 @@ const QUICK: Record<string, Quick> = {
     it: ["Trova 4 parole nascoste di 5 lettere insieme in 9 tentativi.", "Ogni parola che scrivi va su tutte e quattro le griglie.", "Ogni griglia la colora per la sua parola: arancione = posto giusto, verde acqua = altrove."],
     pl: ["Znajdź 4 ukryte 5-literowe słowa naraz w 9 próbach.", "Każda próba trafia na wszystkie cztery plansze.", "Każda plansza koloruje ją według swojego słowa: pomarańczowy = dobre miejsce, turkusowy = gdzie indziej."],
   },
+  flags: {
+    en: ["Name the country each flag belongs to.", "Easy and Medium give 4 choices; on Hard you type the name.", "Three misses end the run. The Daily: guess a country from its outline."],
+    es: ["Di de qué país es cada bandera.", "Fácil y Medio te dan 4 opciones; en Difícil escribes el nombre.", "Con tres fallos termina la partida. El reto diario: adivina un país por su silueta."],
+    pt: ["Diga de qual país é cada bandeira.", "No Fácil e no Médio há 4 opções; no Difícil você digita o nome.", "Três erros encerram a rodada. No Diário: adivinhe o país pelo contorno."],
+    tr: ["Her bayrağın hangi ülkeye ait olduğunu bil.", "Kolay ve Orta'da 4 seçenek var; Zor'da ülkenin adını yazarsın.", "Üç hata seriyi bitirir. Günlük: ülkeyi şeklinden tahmin et."],
+    fr: ["Trouvez le pays de chaque drapeau.", "Facile et Moyen proposent 4 réponses ; en Difficile, vous tapez le nom.", "Trois erreurs mettent fin à la partie. Le défi du jour : devinez un pays d'après sa forme."],
+    de: ["Errate, zu welchem Land jede Flagge gehört.", "Leicht und Mittel geben dir 4 Antworten, bei Schwer tippst du den Namen ein.", "Drei Fehler beenden die Runde. Im Tagesrätsel errätst du ein Land an seinem Umriss."],
+    it: ["Indovina a quale paese appartiene ogni bandiera.", "Facile e Medio ti danno 4 scelte; a Difficile scrivi tu il nome.", "Tre errori e la partita finisce. Ogni giorno: indovina un paese dalla sua sagoma."],
+    pl: ["Rozpoznaj, do którego kraju należy każda flaga.", "Na poziomie Łatwym i Średnim wybierasz z 4 odpowiedzi, na Trudnym wpisujesz nazwę.", "Trzy pomyłki kończą serię. W trybie Codziennie zgadujesz kraj po kształcie."],
+  },
   briscola: {
     en: ["Play one card per turn. The highest card of the led suit wins, unless someone plays a trump (the suit of the turned-up card).", "The winner takes both cards and draws first. Aces (11) and Threes (10) are the big prizes, then King 4, Knight 3, Knave 2.", "You need 61 of the 120 points to win. Tap a card to play it."],
     es: ["Juega una carta por turno. Gana la carta más alta del palo de salida, salvo que alguien juegue un triunfo (el palo de la carta descubierta).", "Quien gana la baza se lleva las dos cartas y roba primero. El As (11) y el Tres (10) son los grandes premios; después, Rey 4, Caballo 3 y Sota 2.", "Necesitas 61 de los 120 puntos para ganar. Toca una carta para jugarla."],

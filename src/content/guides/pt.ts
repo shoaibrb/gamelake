@@ -1671,6 +1671,45 @@ const pt: GuideSet = {
         ]
       ]
     },
+    flags: {
+      "intro": "Jogue o Quiz de Bandeiras grátis online: diga de qual país é cada bandeira e veja até onde vai a sua sequência. O Fácil usa as bandeiras dos países mais conhecidos com 4 opções, o Médio usa todos os 195 países com opções parecidas do mesmo continente, e no Difícil você digita o nome. Depois, encare o país do dia: adivinhe o país de hoje pelo contorno em 6 tentativas, vendo a distância, a direção e o quanto você chegou perto a cada palpite.",
+      "howTo": [
+        "Escolha Fácil, Médio ou Difícil. Aparece uma bandeira e você escolhe (ou digita) o país a que ela pertence.",
+        "Cada acerto soma um à sua sequência; cada erro custa uma vida. Três erros encerram a rodada.",
+        "No Médio, as opções erradas são do mesmo continente, então as bandeiras ficam mais parecidas.",
+        "No Diário, digite qualquer país para tentar adivinhar o contorno de hoje. Cada palpite mostra a quantos km está a resposta, uma seta apontando para ela e uma porcentagem de proximidade (100% = acertou).",
+        "Me ensina: no quiz, o Hops diz o continente e tira duas respostas erradas; no Diário, ele dá o continente, depois a primeira letra e depois a bandeira."
+      ],
+      "tips": [
+        "Aprenda as bandeiras por famílias: as cruzes nórdicas, o vermelho, branco, preto e verde pan-árabe, o verde, amarelo e vermelho pan-africano e o branco, azul e vermelho pan-eslavo.",
+        "Repare nos detalhes que separam as gêmeas: Chade e Romênia são quase iguais, mas Andorra e Moldávia têm um brasão no meio.",
+        "No Diário, comece por um país grande e central para pegar logo a direção, e depois siga a seta.",
+        "Proximidade acima de 90% indica um vizinho: pense nos países que fazem fronteira com o seu palpite.",
+        "Jogue o Diário todo dia: o país é o mesmo para todo mundo, e a sua sequência de dias cresce."
+      ],
+      "faq": [
+        [
+          "Como se joga o Quiz de Bandeiras?",
+          "Aparece uma bandeira e você escolhe o país dela entre 4 opções (ou digita o nome no Difícil). Cada acerto aumenta a sua sequência; três erros encerram a rodada."
+        ],
+        [
+          "Quantas bandeiras do mundo tem o quiz?",
+          "As bandeiras de 195 países, dos maiores aos menores. O Fácil usa cerca de 130 dos maiores e mais conhecidos."
+        ],
+        [
+          "O que é o país do dia?",
+          "Um país que você adivinha pelo contorno em 6 tentativas. Depois de cada palpite você vê a distância em km, a direção e o quanto chegou perto. O país é o mesmo para todo mundo a cada dia."
+        ],
+        [
+          "Preciso digitar os nomes em inglês?",
+          "Não: digite em português. Abreviações comuns como EUA também funcionam, e a lista sugere nomes enquanto você digita."
+        ],
+        [
+          "É parecido com o Worldle?",
+          "O Diário funciona do mesmo jeito (contorno, distância e direção), e o quiz de bandeiras é um modo separado com três níveis."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Jogue Briscola grátis online contra o Hops: o jogo de vazas italiano para dois jogadores, ou quatro em duplas (2 contra 2). Você joga uma carta por rodada com o baralho italiano de 40 cartas, ganha vazas com a carta mais alta do naipe puxado ou com um trunfo e junta os Ases e os Ternos. Chegue a 61 dos 120 pontos para vencer. Escolha Fácil, Médio ou Difícil, aperte Me ensina para ganhar uma dica ou abra uma mesa online com um amigo.",
       "howTo": [

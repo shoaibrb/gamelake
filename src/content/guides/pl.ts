@@ -1616,6 +1616,45 @@ const pl: GuideSet = {
         ]
       ]
     },
+    flags: {
+      "intro": "Zagraj za darmo w quiz flagi online: rozpoznawaj flagi państw i sprawdź, jak długą serię uda ci się zrobić. Poziom Łatwy to najbardziej znane flagi świata i 4 odpowiedzi do wyboru, Średni obejmuje wszystkie 195 krajów, a podchwytliwe odpowiedzi pochodzą z tego samego kontynentu, na Trudnym musisz sam wpisać nazwę. Potem spróbuj trybu Codziennie: zgadnij kraj dnia po jego kształcie w 6 próbach, a po każdej z nich zobaczysz odległość, kierunek i to, jak blisko jesteś.",
+      "howTo": [
+        "Wybierz poziom: Łatwy, Średni albo Trudny. Pojawia się flaga, a ty wybierasz (lub wpisujesz) kraj, do którego należy.",
+        "Dobra odpowiedź przedłuża serię o jeden, zła zabiera życie. Po trzech pomyłkach seria się kończy.",
+        "Na Średnim złe odpowiedzi pochodzą z tego samego kontynentu, więc flagi są do siebie bardziej podobne.",
+        "W trybie Codziennie wpisz dowolny kraj, żeby zgadnąć dzisiejszy kształt. Każda próba pokazuje, ile kilometrów dzieli cię od odpowiedzi, strzałkę w jej stronę i procent bliskości (100% = trafione).",
+        "Naucz mnie: w quizie Hops podaje kontynent i usuwa dwie złe odpowiedzi, a w trybie Codziennie zdradza kontynent, potem pierwszą literę nazwy, a na końcu flagę."
+      ],
+      "tips": [
+        "Ucz się flag rodzinami: krzyże skandynawskie, panarabska czerwień, biel, czerń i zieleń, panafrykańska zieleń, żółć i czerwień oraz panslawistyczna biel, błękit i czerwień.",
+        "Patrz na szczegóły, które odróżniają bliźniaki: flagi Czadu i Rumunii są prawie identyczne, ale Andora i Mołdawia mają pośrodku herb.",
+        "W trybie Codziennie zacznij od dużego kraju w środku mapy, żeby szybko poznać kierunek, a potem idź za strzałką.",
+        "Bliskość powyżej 90% oznacza sąsiada: pomyśl o krajach, które graniczą z twoim typem.",
+        "Graj codziennie: kraj dnia jest taki sam dla wszystkich, a twoja seria rośnie."
+      ],
+      "faq": [
+        [
+          "Jak grać w quiz flagi?",
+          "Pojawia się flaga, a ty wybierasz kraj, do którego należy, spośród 4 odpowiedzi (na Trudnym wpisujesz nazwę). Każda dobra odpowiedź wydłuża serię, trzy złe ją kończą."
+        ],
+        [
+          "Ile flag państw jest w quizie?",
+          "195 krajów, od największych po najmniejsze. Poziom Łatwy to około 130 największych i najbardziej znanych."
+        ],
+        [
+          "Na czym polega tryb Codziennie (zgadnij kraj)?",
+          "Zgadujesz kraj po jego kształcie w 6 próbach. Po każdej próbie widzisz odległość w km, kierunek i to, jak blisko jesteś. Każdego dnia wszyscy zgadują ten sam kraj."
+        ],
+        [
+          "Czy muszę wpisywać nazwy po angielsku?",
+          "Nie, wpisuj po polsku. Popularne skróty, jak USA czy ZEA, też działają, a lista podpowiada nazwy w trakcie pisania."
+        ],
+        [
+          "Czy to coś jak Worldle?",
+          "Tryb Codziennie działa tak samo (kształt, odległość i kierunek), a quiz flagi to osobny tryb z trzema poziomami."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Zagraj w Briscolę za darmo online przeciwko Hopsowi: to włoska gra w lewy dla dwóch osób albo dla czterech w parach (2 na 2). W każdej kolejce zagrywasz jedną kartę z 40-kartowej włoskiej talii, bierzesz lewy najwyższą kartą w kolorze wyjścia albo atutem i zbierasz Asy oraz Trójki. Wygrywasz, gdy zdobędziesz 61 z 120 punktów. Wybierz poziom Łatwy, Średni lub Trudny, kliknij Naucz mnie, jeśli potrzebujesz podpowiedzi, albo otwórz stół online ze znajomym.",
       "howTo": [

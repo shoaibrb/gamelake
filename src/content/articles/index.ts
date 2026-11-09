@@ -117,6 +117,9 @@ import machiavelliStrategy from "./en/machiavelli-strategy";
 import briscolaHowToPlay from "./en/how-to-play-briscola";
 import briscolaRules from "./en/briscola-rules";
 import briscolaStrategy from "./en/briscola-strategy";
+import flagsLookAlike from "./en/flags-that-look-alike";
+import flagsLearn from "./en/how-to-learn-flags-of-the-world";
+import flagsByShape from "./en/guess-the-country-by-shape";
 import wordquadHowToPlay from "./en/how-to-play-word-guess-quad";
 import wordquadStrategy from "./en/word-guess-quad-strategy";
 import wordquadEight from "./en/8-word-guess-tips";
@@ -336,6 +339,9 @@ export const articles: Article[] = [
   wordquadHowToPlay,
   wordquadStrategy,
   wordquadEight,
+  flagsLookAlike,
+  flagsLearn,
+  flagsByShape,
   briscolaHowToPlay,
   briscolaRules,
   briscolaStrategy,
