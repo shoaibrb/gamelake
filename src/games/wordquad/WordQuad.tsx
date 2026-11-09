@@ -430,14 +430,19 @@ export function WordQuad({ locale }: { locale: Locale }) {
   const W = Math.max(280, size.w);
   const phone = W < 560;
   const cols = W >= 700 ? 4 : 2;
-  const gap = phone ? 3 : 4;
-  const boardGap = phone ? 8 : 12;
-  // the boards get the height left above the keyboard; they scroll inside it when they don't fit
-  const boardsH = full.on ? Math.max(260, size.avail - full.top - (phone ? 290 : 280)) : phone ? Math.max(300, size.avail - 470) : Math.max(380, size.avail - 360);
+  const gap = 4;
+  const boardGap = phone ? 14 : 16;
+  // Phones: all four boards and the keyboard fit on one screen once the page is scrolled to the game (no scrolling inside the
+  // boards); the tiles shrink to the height instead. Eight boards can't fit, so they scroll inside their own area.
+  // keyboard + the site's bottom bar on phones (no bottom bar in full screen)
+  const kbH = phone ? (full.on ? 170 : 248) : 260;
+  const boardsH = full.on ? Math.max(260, size.avail - full.top - kbH - 30) : Math.max(phone ? 300 : 380, size.avail - kbH - (phone ? 8 : 100));
   const boardRowsN = Math.ceil(N / cols);
+  const fitRows = N === 8 && phone ? 2 : boardRowsN;
   const byWidth = (W - 16 - boardGap * (cols - 1)) / cols / LEN - gap - 3;
-  const byHeight = (boardsH - boardGap * (boardRowsN - 1)) / boardRowsN / TRIES - gap - 1;
-  const tile = Math.floor(Math.max(phone ? 20 : 22, Math.min(phone ? 34 : 44, byWidth, Math.max(byHeight, N === 8 ? 20 : 22))));
+  const byHeight = (boardsH - boardGap * (fitRows - 1)) / fitRows / TRIES - gap - 16 / TRIES;
+  const tile = Math.floor(Math.max(phone ? 16 : 18, Math.min(phone ? 34 : 44, byWidth, byHeight)));
+  const scrolls = N === 8 && (phone || boardRowsN * (TRIES * (tile + gap) + 16) > boardsH);
   const playing = status === "playing";
   const lessonWord = lesson && !cur.length ? letters(lesson.word) : null;
   const freshKeys = new Set(lesson?.fresh ?? []);
@@ -496,7 +501,7 @@ export function WordQuad({ locale }: { locale: Locale }) {
               return (
                 <div key={r} className={wg.kbRow} style={{ "--n": Array.from(row).length + (last ? 3 : 0) } as CSSProperties}>
                   {last && (
-                    <button type="button" className={`${wg.key} ${wg.wide} ${wg.enter}`} onPointerDown={(e) => e.preventDefault()} onClick={submit}>
+                    <button type="button" className={`${wg.key} ${s.key} ${wg.wide} ${wg.enter}`} onPointerDown={(e) => e.preventDefault()} onClick={submit}>
                       {w.enter}
                     </button>
                   )}
@@ -518,7 +523,7 @@ export function WordQuad({ locale }: { locale: Locale }) {
                     </button>
                   ))}
                   {last && (
-                    <button type="button" className={`${wg.key} ${wg.wide}`} onPointerDown={(e) => e.preventDefault()} onClick={del} aria-label={w.back}>
+                    <button type="button" className={`${wg.key} ${s.key} ${wg.wide}`} onPointerDown={(e) => e.preventDefault()} onClick={del} aria-label={w.back}>
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M9 5 H20 A1 1 0 0 1 21 6 V18 A1 1 0 0 1 20 19 H9 L3 12 Z M12 9 L17 15 M17 9 L12 15" />
                       </svg>
@@ -538,7 +543,7 @@ export function WordQuad({ locale }: { locale: Locale }) {
     >
       <div ref={wrap} className={s.wrap}>
         {size.w > 0 && (
-          <div ref={scroller} className={s.scroll} style={{ maxHeight: `${Math.round(boardsH)}px` }}>
+          <div ref={scroller} className={s.scroll} style={scrolls ? { maxHeight: `${Math.round(boardsH)}px` } : undefined}>
             <div className={s.boards} style={{ "--cols": cols, "--bgap": `${boardGap}px` } as CSSProperties}>
               {words.map((ans, b) => {
                 const rows = boards[b];
