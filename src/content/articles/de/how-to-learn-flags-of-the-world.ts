@@ -168,7 +168,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Wie viele Länderflaggen gibt es?",
-      "In unserem Quiz sind es 195 Länder, jedes mit seiner eigenen Flagge."
+      "In unserem Quiz sind es 194 Länder, jedes mit seiner eigenen Flagge."
     ]
   ],
   "related": [

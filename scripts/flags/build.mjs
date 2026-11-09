@@ -24,7 +24,8 @@ const topo = require("world-atlas/countries-50m.json");
 const feats = feature(topo, topo.objects.countries).features;
 const overrides = JSON.parse(fs.readFileSync(path.join(root, "scripts/flags/names-overrides.json"), "utf8"));
 // not countries people would guess: uninhabited or research territories
-const SKIP = new Set(["AQ", "BV", "HM", "UM", "GS", "TF", "IO", "CX", "CC", "NF", "PN", "SH", "FK", "WF", "MF", "BL", "PM", "SX", "AX", "GG", "JE", "IM", "AS", "MP", "GU", "VI", "AI", "MS", "TC", "VG", "KY", "BM", "CK", "NU", "TK", "PF", "NC", "AW", "CW", "EH", "HK", "MO", "FO", "GL", "PR"]);
+// IL: GameLake does not include Israel (its name, flag or anything related) anywhere on the site.
+const SKIP = new Set(["IL", "AQ", "BV", "HM", "UM", "GS", "TF", "IO", "CX", "CC", "NF", "PN", "SH", "FK", "WF", "MF", "BL", "PM", "SX", "AX", "GG", "JE", "IM", "AS", "MP", "GU", "VI", "AI", "MS", "TC", "VG", "KY", "BM", "CK", "NU", "TK", "PF", "NC", "AW", "CW", "EH", "HK", "MO", "FO", "GL", "PR"]);
 
 const clean = (n) => n.replace(/\s*\(.*?\)\s*/g, " ").trim();
 function pickName(code, l) {

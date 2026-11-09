@@ -167,7 +167,7 @@ const article: Article = {
     ],
     [
       "How many country flags are there?",
-      "There are 195 countries in our quiz, each with its own flag."
+      "There are 194 countries in our quiz, each with its own flag."
     ]
   ],
   "related": [

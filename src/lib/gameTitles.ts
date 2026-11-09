@@ -1317,35 +1317,35 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   flags: {
     en: {
       title: "Flag Quiz: Guess the Flag & the Country",
-      description: "Guess the flags of the world: pick from 4 countries or type the name, 195 flags in all. Plus a free Daily: name the country from its outline in 6 tries.",
+      description: "Guess the flags of the world: pick from 4 countries or type the name, 194 flags in all. Plus a free Daily: name the country from its outline in 6 tries.",
     },
     es: {
       title: "Juego de banderas: adivina la bandera y el país",
-      description: "Adivina las banderas del mundo: elige entre 4 países o escribe el nombre, 195 banderas. Y un reto diario: adivina el país por su forma en 6 intentos.",
+      description: "Adivina las banderas del mundo: elige entre 4 países o escribe el nombre, 194 banderas. Y un reto diario: adivina el país por su forma en 6 intentos.",
     },
     pt: {
       title: "Quiz de Bandeiras: adivinhe a bandeira e o país",
-      description: "Adivinhe as bandeiras dos países: escolha entre 4 opções ou digite o nome, 195 bandeiras. E um desafio diário: o país pelo formato em 6 tentativas.",
+      description: "Adivinhe as bandeiras dos países: escolha entre 4 opções ou digite o nome, 194 bandeiras. E um desafio diário: o país pelo formato em 6 tentativas.",
     },
     tr: {
       title: "Bayrak Bilmece: Ülke Bayrakları Bilme Oyunu",
-      description: "Ülke bayraklarını bil: 4 ülke arasından seç ya da adını yaz, toplam 195 bayrak. Her gün yeni bir ülke bilmece: ülkeyi şeklinden 6 denemede bul.",
+      description: "Ülke bayraklarını bil: 4 ülke arasından seç ya da adını yaz, toplam 194 bayrak. Her gün yeni bir ülke bilmece: ülkeyi şeklinden 6 denemede bul.",
     },
     fr: {
       title: "Quiz des drapeaux : devine le drapeau et le pays",
-      description: "Devinez les drapeaux du monde : 4 pays au choix ou tapez le nom, 195 drapeaux en tout. Et un défi du jour : trouvez le pays par sa forme en 6 essais.",
+      description: "Devinez les drapeaux du monde : 4 pays au choix ou tapez le nom, 194 drapeaux en tout. Et un défi du jour : trouvez le pays par sa forme en 6 essais.",
     },
     de: {
       title: "Flaggen-Quiz: Flaggen raten & Länder raten",
-      description: "Flaggen der Welt raten: wähle aus 4 Ländern oder tippe den Namen, 195 Flaggen. Dazu ein tägliches Rätsel: errate das Land am Umriss in 6 Versuchen.",
+      description: "Flaggen der Welt raten: wähle aus 4 Ländern oder tippe den Namen, 194 Flaggen. Dazu ein tägliches Rätsel: errate das Land am Umriss in 6 Versuchen.",
     },
     it: {
       title: "Quiz bandiere: indovina la bandiera e il paese",
-      description: "Indovina le bandiere del mondo: scegli tra 4 paesi o scrivi il nome, 195 bandiere. E una sfida del giorno: il paese dalla forma in 6 tentativi.",
+      description: "Indovina le bandiere del mondo: scegli tra 4 paesi o scrivi il nome, 194 bandiere. E una sfida del giorno: il paese dalla forma in 6 tentativi.",
     },
     pl: {
       title: "Flagi quiz: quiz flagi świata i zgadnij kraj",
-      description: "Zgadnij flagi państw świata: wybierz z 4 krajów albo wpisz nazwę, 195 flag. Do tego codzienna zagadka: zgadnij kraj po kształcie w 6 próbach.",
+      description: "Zgadnij flagi państw świata: wybierz z 4 krajów albo wpisz nazwę, 194 flagi. Do tego codzienna zagadka: zgadnij kraj po kształcie w 6 próbach.",
     },
   },
   wordquad: {

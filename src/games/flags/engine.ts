@@ -116,17 +116,23 @@ const shuffle = <T,>(xs: T[], r: () => number) => {
 /** Countries big enough to recognise by their outline. */
 export const dailyPool = (all: Country[]) => all.filter((c) => c.area >= 2500).sort((a, b) => a.c.localeCompare(b.c));
 
-/** Today's country: a fixed shuffle walked one country a day, the same for everyone in every language. */
+/**
+ * The Daily order: a fixed list walked one country a day, the same for everyone in every language. It was the shuffle of
+ * dailyPool with the seed "flags-daily-v1", frozen here so changing the country data never moves a day's answer.
+ */
+const DAILY_ORDER = ["sa", "jm", "er", "sv", "lu", "al", "dj", "me", "et", "am", "ee", "ru", "ng", "ht", "la", "ls", "kp", "fi", "mg", "kg", "om", "cy", "bt", "bw", "ao", "sl", "ke", "bf", "np", "zw", "ye", "jo", "uz", "gq", "pl", "co", "ba", "ec", "sb", "tn", "mw", "cz", "mx", "is", "bz", "lr", "bi", "fj", "mm", "ma", "at", "kr", "ch", "dk", "bn", "my", "lb", "cl", "cv", "id", "tz", "be", "si", "gm", "tt", "no", "nz", "bo", "ml", "gt", "th", "qa", "by", "zm", "dz", "bg", "hn", "in", "pe", "sy", "ar", "uy", "tm", "sr", "ci", "gn", "cm", "ro", "pa", "ws", "td", "mk", "de", "pg", "sd", "tr", "br", "it", "vu", "hu", "nl", "kz", "af", "rw", "kh", "mr", "do", "tl", "us", "cd", "gr", "gh", "py", "ir", "rs", "gy", "gb", "cr", "cn", "eg", "ga", "na", "ps", "za", "pk", "tg", "kw", "ug", "ss", "sk", "cu", "vn", "jp", "bs", "se", "bj", "iq", "tj", "ae", "ua", "lk", "ph", "pt", "ca", "sz", "ve", "mz", "md", "ne", "lv", "es", "mn", "gw", "hr", "lt", "ly", "tw", "ge", "so", "fr", "az", "au", "ni", "bd", "sn", "cg", "ie", "cf"];
+const byCode = new Map<string, Country>();
+/** Today's country. */
 export function dailyCountry(all: Country[], day: number): Country {
-  const pool = dailyPool(all);
-  const order = shuffle(pool, rng(hash("flags-daily-v1")));
-  return order[((day % order.length) + order.length) % order.length];
+  if (!byCode.size) for (const c of all) byCode.set(c.c, c);
+  const order = DAILY_ORDER.filter((c) => byCode.has(c));
+  return byCode.get(order[((day % order.length) + order.length) % order.length])!;
 }
 
 // ---- the flag quiz ----------------------------------------------------------------------------------
 export type Level = "easy" | "medium" | "hard";
 /** Small countries most people know the flag of, kept in Easy despite their size. */
-const FAMOUS_SMALL = new Set(["sg", "ch", "nl", "be", "dk", "il", "qa", "lb", "jm", "kw", "pt", "ie", "at", "cz", "gr", "hr", "kr", "jp", "gb", "lu", "mt", "va", "mc", "cy", "ae", "tw", "lk", "cu", "do", "ht", "pa", "cr", "uy", "ec", "nz", "ph", "vn", "my", "bd", "np", "is", "rs", "hu", "sk", "si", "ba"]);
+const FAMOUS_SMALL = new Set(["sg", "ch", "nl", "be", "dk", "qa", "lb", "jm", "kw", "pt", "ie", "at", "cz", "gr", "hr", "kr", "jp", "gb", "lu", "mt", "va", "mc", "cy", "ae", "tw", "lk", "cu", "do", "ht", "pa", "cr", "uy", "ec", "nz", "ph", "vn", "my", "bd", "np", "is", "rs", "hu", "sk", "si", "ba"]);
 
 export function quizPool(all: Country[], level: Level): Country[] {
   if (level !== "easy") return all;

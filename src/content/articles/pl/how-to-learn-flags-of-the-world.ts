@@ -168,7 +168,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Ile jest flag państw?",
-      "W naszym quizie jest 195 krajów, każdy z własną flagą."
+      "W naszym quizie są 194 kraje, każdy z własną flagą."
     ]
   ],
   "related": [

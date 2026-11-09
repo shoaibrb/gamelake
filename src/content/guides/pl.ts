@@ -1618,7 +1618,7 @@ const pl: GuideSet = {
       ]
     },
     flags: {
-      "intro": "Zagraj za darmo w quiz flagi online: rozpoznawaj flagi państw i przechodź kolejne poziomy. Poziom Łatwy to najbardziej znane flagi świata i 4 odpowiedzi do wyboru, Średni obejmuje wszystkie 195 krajów, a podchwytliwe odpowiedzi pochodzą z tego samego kontynentu, na Trudnym musisz sam wpisać nazwę. Potem spróbuj trybu Codziennie: zgadnij kraj dnia po jego kształcie w 6 próbach, a po każdej z nich zobaczysz odległość, kierunek i to, jak blisko jesteś.",
+      "intro": "Zagraj za darmo w quiz flagi online: rozpoznawaj flagi państw i przechodź kolejne poziomy. Poziom Łatwy to najbardziej znane flagi świata i 4 odpowiedzi do wyboru, Średni obejmuje wszystkie 194 kraje, a podchwytliwe odpowiedzi pochodzą z tego samego kontynentu, na Trudnym musisz sam wpisać nazwę. Potem spróbuj trybu Codziennie: zgadnij kraj dnia po jego kształcie w 6 próbach, a po każdej z nich zobaczysz odległość, kierunek i to, jak blisko jesteś.",
       "howTo": [
         "Wybierz poziom: Łatwy, Średni albo Trudny. Pojawia się flaga, a ty wybierasz (lub wpisujesz) kraj, do którego należy.",
         "Każdy poziom ma 10 flag: rozpoznaj 8, żeby go przejść i odblokować następny, a im dalej, tym mniej znane flagi. Po trzech pomyłkach poziom się kończy.",
@@ -1640,7 +1640,7 @@ const pl: GuideSet = {
         ],
         [
           "Ile flag państw jest w quizie?",
-          "195 krajów, od największych po najmniejsze. Poziom Łatwy to około 130 największych i najbardziej znanych."
+          "194 kraje, od największych po najmniejsze. Poziom Łatwy to około 130 największych i najbardziej znanych."
         ],
         [
           "Na czym polega tryb Codziennie (zgadnij kraj)?",

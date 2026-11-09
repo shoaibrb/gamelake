@@ -168,7 +168,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Cuántas banderas de países hay?",
-      "En nuestro quiz hay 195 países, cada uno con su bandera."
+      "En nuestro quiz hay 194 países, cada uno con su bandera."
     ]
   ],
   "related": [

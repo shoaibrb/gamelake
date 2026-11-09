@@ -5,6 +5,10 @@ Poki-style browser games portal at gamelake.com. Next.js 15 static export on Clo
 Italian: informal "tu", ASCII slugs, glossary in `scripts/italian/glossary.json`, pipeline in `scripts/italian/pipeline/`).
 Site operator (legal pages): Escenders (escenders.com). Contact: hello@gamelake.com.
 
+**Content rule (Shoaib, 9 Nov 2026): GameLake does not use Israel's name, flag or anything related anywhere (games, data,
+guides, words, pictures), and does not target that audience (no Hebrew locale, no marketing there).** Flag Quiz excludes it in
+`scripts/flags/build.mjs` (`SKIP`).
+
 ## Online tables
 Online play (26 games: turn games, races, score races, real-time Ping Pong Classic and Air Hockey) runs on the `gamelake-tables` Worker in
 `tables/` (Durable Objects, bound to Pages as TABLE and LOBBY; site side in `functions/rt/`). The same Worker's cron

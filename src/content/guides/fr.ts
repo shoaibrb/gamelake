@@ -1674,7 +1674,7 @@ const fr: GuideSet = {
       ]
     },
     flags: {
-      "intro": "Jouez gratuitement en ligne au Quiz des drapeaux : retrouvez le pays de chaque drapeau et montez de niveau en niveau. Le niveau Facile reprend les drapeaux du monde les plus connus avec 4 réponses, le niveau Moyen couvre les 195 pays avec des réponses pièges du même continent, et en Difficile vous tapez le nom. Essayez ensuite le pays du jour : devinez le pays d'aujourd'hui d'après sa forme en 6 essais, avec la distance, la direction et votre degré de proximité après chaque proposition.",
+      "intro": "Jouez gratuitement en ligne au Quiz des drapeaux : retrouvez le pays de chaque drapeau et montez de niveau en niveau. Le niveau Facile reprend les drapeaux du monde les plus connus avec 4 réponses, le niveau Moyen couvre les 194 pays avec des réponses pièges du même continent, et en Difficile vous tapez le nom. Essayez ensuite le pays du jour : devinez le pays d'aujourd'hui d'après sa forme en 6 essais, avec la distance, la direction et votre degré de proximité après chaque proposition.",
       "howTo": [
         "Choisissez Facile, Moyen ou Difficile. Un drapeau s'affiche : choisissez (ou tapez) le pays auquel il appartient.",
         "Chaque niveau compte 10 drapeaux : trouvez-en 8 pour le réussir et débloquer le suivant, avec des drapeaux moins connus au fil des niveaux. Trois erreurs mettent fin au niveau.",
@@ -1696,7 +1696,7 @@ const fr: GuideSet = {
         ],
         [
           "Combien de drapeaux des pays y a-t-il ?",
-          "195 pays, des plus grands aux plus petits. Le niveau Facile reprend environ 130 des pays les plus grands et les plus connus."
+          "194 pays, des plus grands aux plus petits. Le niveau Facile reprend environ 130 des pays les plus grands et les plus connus."
         ],
         [
           "Qu'est-ce que le pays du jour ?",

@@ -1673,7 +1673,7 @@ const de: GuideSet = {
       ]
     },
     flags: {
-      "intro": "Spiel das Flaggen-Quiz kostenlos online: Errate zu jeder Flagge das Land und steig Level für Level auf. Leicht zeigt die bekanntesten Länderflaggen mit 4 Antworten, Mittel alle 195 Länder mit ähnlichen Antworten aus demselben Kontinent, und bei Schwer tippst du den Namen selbst ein. Dazu kommt das tägliche Länderrätsel: Errate das Land des Tages an seinem Umriss in 6 Versuchen, mit Entfernung, Richtung und Nähe nach jedem Tipp. So lernst du die Flaggen der Welt ganz nebenbei.",
+      "intro": "Spiel das Flaggen-Quiz kostenlos online: Errate zu jeder Flagge das Land und steig Level für Level auf. Leicht zeigt die bekanntesten Länderflaggen mit 4 Antworten, Mittel alle 194 Länder mit ähnlichen Antworten aus demselben Kontinent, und bei Schwer tippst du den Namen selbst ein. Dazu kommt das tägliche Länderrätsel: Errate das Land des Tages an seinem Umriss in 6 Versuchen, mit Entfernung, Richtung und Nähe nach jedem Tipp. So lernst du die Flaggen der Welt ganz nebenbei.",
       "howTo": [
         "Wähle Leicht, Mittel oder Schwer. Eine Flagge erscheint, und du wählst (oder tippst) das Land, zu dem sie gehört.",
         "Jedes Level hat 10 Flaggen: Mit 8 richtigen Antworten schaffst du es und schaltest das nächste frei, die Flaggen werden dabei immer weniger bekannt. Nach drei Fehlern ist das Level vorbei.",
@@ -1695,7 +1695,7 @@ const de: GuideSet = {
         ],
         [
           "Wie viele Länderflaggen gibt es im Quiz?",
-          "195 Länder, von den größten bis zu den kleinsten. Leicht nutzt etwa 130 der größten und bekanntesten."
+          "194 Länder, von den größten bis zu den kleinsten. Leicht nutzt etwa 130 der größten und bekanntesten."
         ],
         [
           "Was ist das tägliche Länderrätsel?",

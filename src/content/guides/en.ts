@@ -1675,7 +1675,7 @@ const en: GuideSet = {
       ]
     },
     flags: {
-      "intro": "Play the Flag Quiz free online: name the country of every flag and climb through the levels. Easy uses the best-known flags with 4 choices, Medium uses all 195 countries with look-alike choices from the same continent, and Hard asks you to type the name. Then try the Daily country: guess today's country from its outline in 6 tries, with the distance, direction and how close you are after every guess.",
+      "intro": "Play the Flag Quiz free online: name the country of every flag and climb through the levels. Easy uses the best-known flags with 4 choices, Medium uses all 194 countries with look-alike choices from the same continent, and Hard asks you to type the name. Then try the Daily country: guess today's country from its outline in 6 tries, with the distance, direction and how close you are after every guess.",
       "howTo": [
         "Pick Easy, Medium or Hard. A flag appears and you choose (or type) the country it belongs to.",
         "Each level has 10 flags: get 8 right to clear it and unlock the next, with less familiar flags as you go. Three misses end the level.",
@@ -1697,7 +1697,7 @@ const en: GuideSet = {
         ],
         [
           "How many flags are there?",
-          "195 countries, from the biggest to the smallest. Easy uses about 130 of the biggest and best-known ones."
+          "194 countries, from the biggest to the smallest. Easy uses about 130 of the biggest and best-known ones."
         ],
         [
           "What is the Daily country?",

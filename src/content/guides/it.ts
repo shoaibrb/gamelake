@@ -1617,7 +1617,7 @@ const it: GuideSet = {
       ]
     },
     flags: {
-      "intro": "Gioca gratis online al Quiz bandiere: indovina la bandiera, cioè il paese a cui appartiene, e sali di livello in livello. Facile usa le bandiere dei paesi più conosciuti con 4 scelte, Medio tutte le bandiere del mondo (195 paesi) con risposte sbagliate dello stesso continente che si somigliano, e Difficile ti chiede di scrivere il nome. Poi prova il paese del giorno: indovinalo dalla sua sagoma in 6 tentativi, con distanza, direzione e quanto sei vicino dopo ogni tentativo.",
+      "intro": "Gioca gratis online al Quiz bandiere: indovina la bandiera, cioè il paese a cui appartiene, e sali di livello in livello. Facile usa le bandiere dei paesi più conosciuti con 4 scelte, Medio tutte le bandiere del mondo (194 paesi) con risposte sbagliate dello stesso continente che si somigliano, e Difficile ti chiede di scrivere il nome. Poi prova il paese del giorno: indovinalo dalla sua sagoma in 6 tentativi, con distanza, direzione e quanto sei vicino dopo ogni tentativo.",
       "howTo": [
         "Scegli Facile, Medio o Difficile. Compare una bandiera e tu scegli (o scrivi) il paese a cui appartiene.",
         "Ogni livello ha 10 bandiere: indovinane 8 per superarlo e sbloccare il successivo, con bandiere meno conosciute man mano che avanzi. Dopo tre errori il livello finisce.",
@@ -1639,7 +1639,7 @@ const it: GuideSet = {
         ],
         [
           "Quante bandiere ci sono?",
-          "Le bandiere di 195 paesi, dai più grandi ai più piccoli. Facile usa circa 130 dei paesi più grandi e conosciuti."
+          "Le bandiere di 194 paesi, dai più grandi ai più piccoli. Facile usa circa 130 dei paesi più grandi e conosciuti."
         ],
         [
           "Cos'è il paese del giorno?",

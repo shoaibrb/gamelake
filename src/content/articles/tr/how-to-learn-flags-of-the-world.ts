@@ -168,7 +168,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Kaç ülke bayrağı var?",
-      "Bilmecemizde 195 ülke var ve her birinin kendi bayrağı bulunuyor."
+      "Bilmecemizde 194 ülke var ve her birinin kendi bayrağı bulunuyor."
     ]
   ],
   "related": [

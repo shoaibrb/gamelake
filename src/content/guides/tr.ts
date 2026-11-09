@@ -1673,7 +1673,7 @@ const tr: GuideSet = {
       ]
     },
     flags: {
-      "intro": "Bayrak Bilmece'yi ücretsiz ve online oyna: ülke bayraklarını tanı, her bayrağın hangi ülkeye ait olduğunu bil ve seviye seviye ilerle. Kolay seviyede en bilinen dünya bayrakları 4 seçenekle gelir, Orta seviyede 195 ülkenin tamamı aynı kıtadan birbirine benzeyen seçeneklerle gelir, Zor seviyede ise ülkenin adını kendin yazarsın. Ardından günlük ülke bilmecesini dene: bugünün ülkesini şeklinden 6 denemede tahmin et; her tahminden sonra mesafeyi, yönü ve ne kadar yaklaştığını görürsün.",
+      "intro": "Bayrak Bilmece'yi ücretsiz ve online oyna: ülke bayraklarını tanı, her bayrağın hangi ülkeye ait olduğunu bil ve seviye seviye ilerle. Kolay seviyede en bilinen dünya bayrakları 4 seçenekle gelir, Orta seviyede 194 ülkenin tamamı aynı kıtadan birbirine benzeyen seçeneklerle gelir, Zor seviyede ise ülkenin adını kendin yazarsın. Ardından günlük ülke bilmecesini dene: bugünün ülkesini şeklinden 6 denemede tahmin et; her tahminden sonra mesafeyi, yönü ve ne kadar yaklaştığını görürsün.",
       "howTo": [
         "Kolay, Orta veya Zor'u seç. Ekrana bir bayrak gelir; hangi ülkeye ait olduğunu seçersin (ya da yazarsın).",
         "Her seviyede 10 bayrak var: seviyeyi geçmek ve bir sonrakinin kilidini açmak için 8'ini doğru bil; ilerledikçe daha az bilinen bayraklar gelir. Üç hata seviyeyi bitirir.",
@@ -1695,7 +1695,7 @@ const tr: GuideSet = {
         ],
         [
           "Oyunda kaç ülke bayrağı var?",
-          "En büyüğünden en küçüğüne 195 ülke. Kolay seviyede bunların en büyük ve en bilinen yaklaşık 130'u kullanılır."
+          "En büyüğünden en küçüğüne 194 ülke. Kolay seviyede bunların en büyük ve en bilinen yaklaşık 130'u kullanılır."
         ],
         [
           "Günlük ülke bilmecesi nedir?",

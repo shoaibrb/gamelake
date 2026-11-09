@@ -1673,7 +1673,7 @@ const pt: GuideSet = {
       ]
     },
     flags: {
-      "intro": "Jogue o Quiz de Bandeiras grátis online: diga de qual país é cada bandeira e vá subindo de fase. O Fácil usa as bandeiras dos países mais conhecidos com 4 opções, o Médio usa todos os 195 países com opções parecidas do mesmo continente, e no Difícil você digita o nome. Depois, encare o país do dia: adivinhe o país de hoje pelo contorno em 6 tentativas, vendo a distância, a direção e o quanto você chegou perto a cada palpite.",
+      "intro": "Jogue o Quiz de Bandeiras grátis online: diga de qual país é cada bandeira e vá subindo de fase. O Fácil usa as bandeiras dos países mais conhecidos com 4 opções, o Médio usa todos os 194 países com opções parecidas do mesmo continente, e no Difícil você digita o nome. Depois, encare o país do dia: adivinhe o país de hoje pelo contorno em 6 tentativas, vendo a distância, a direção e o quanto você chegou perto a cada palpite.",
       "howTo": [
         "Escolha Fácil, Médio ou Difícil. Aparece uma bandeira e você escolhe (ou digita) o país a que ela pertence.",
         "Cada fase tem 10 bandeiras: acerte 8 para passar e desbloquear a próxima, com bandeiras menos conhecidas conforme você avança. Três erros encerram a fase.",
@@ -1695,7 +1695,7 @@ const pt: GuideSet = {
         ],
         [
           "Quantas bandeiras do mundo tem o quiz?",
-          "As bandeiras de 195 países, dos maiores aos menores. O Fácil usa cerca de 130 dos maiores e mais conhecidos."
+          "As bandeiras de 194 países, dos maiores aos menores. O Fácil usa cerca de 130 dos maiores e mais conhecidos."
         ],
         [
           "O que é o país do dia?",

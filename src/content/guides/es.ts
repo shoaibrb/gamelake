@@ -1674,7 +1674,7 @@ const es: GuideSet = {
       ]
     },
     flags: {
-      "intro": "Juega gratis online a adivinar la bandera: di de qué país es cada una de las banderas del mundo y ve subiendo de nivel. Fácil usa las banderas más conocidas con 4 opciones, Medio usa los 195 países con opciones parecidas del mismo continente y en Difícil tienes que escribir el nombre. Después prueba el país del día: adivínalo por su silueta en 6 intentos, con la distancia, la dirección y lo cerca que estás después de cada intento.",
+      "intro": "Juega gratis online a adivinar la bandera: di de qué país es cada una de las banderas del mundo y ve subiendo de nivel. Fácil usa las banderas más conocidas con 4 opciones, Medio usa los 194 países con opciones parecidas del mismo continente y en Difícil tienes que escribir el nombre. Después prueba el país del día: adivínalo por su silueta en 6 intentos, con la distancia, la dirección y lo cerca que estás después de cada intento.",
       "howTo": [
         "Elige Fácil, Medio o Difícil. Aparece una bandera y tú eliges (o escribes) el país al que pertenece.",
         "Cada nivel tiene 10 banderas: acierta 8 para superarlo y desbloquear el siguiente, con banderas menos conocidas a medida que avanzas. Con tres fallos termina el nivel.",
@@ -1696,7 +1696,7 @@ const es: GuideSet = {
         ],
         [
           "¿Cuántas banderas de países hay?",
-          "195 países, de los más grandes a los más pequeños. Fácil usa unos 130 de los más grandes y conocidos."
+          "194 países, de los más grandes a los más pequeños. Fácil usa unos 130 de los más grandes y conocidos."
         ],
         [
           "¿Qué es el país del día?",

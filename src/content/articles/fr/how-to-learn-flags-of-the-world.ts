@@ -168,7 +168,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Combien y a-t-il de drapeaux des pays du monde ?",
-      "Notre quiz compte 195 pays, chacun avec son propre drapeau."
+      "Notre quiz compte 194 pays, chacun avec son propre drapeau."
     ]
   ],
   "related": [
