@@ -49,6 +49,7 @@ export const scoreGames = [
   "blockpuzzle",
   "jigsaw",
   "wordguess",
+  "wordquad",
   "watersort",
   "nonograms",
   "spacerocks",

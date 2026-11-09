@@ -1,0 +1,79 @@
+/* Word Guess Quad: the Word Guess tiles and keyboard, four (or eight) small basins side by side.
+   Each key carries one small patch per board showing that board's colour for the letter. */
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 8px 4px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 2px;
+}
+.boards {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), max-content);
+  justify-content: center;
+  gap: var(--bgap);
+}
+.board {
+  padding: calc(var(--gap) + 3px);
+  border-radius: 12px;
+  transition: opacity 0.3s, box-shadow 0.3s;
+}
+.board[data-done] {
+  opacity: 0.55;
+}
+.board[data-teach] {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 3px #c8f53b,
+    0 8px 18px rgba(2, 18, 26, 0.45);
+}
+.board > [data-after] {
+  opacity: 0.35;
+}
+.board [role="gridcell"] {
+  font-size: calc(var(--tile) * 0.55);
+}
+.missed {
+  color: #ffb3a3;
+  box-shadow: inset 0 0 0 2px rgba(255, 120, 100, 0.7);
+}
+.win {
+  box-shadow: 0 0 0 2px #c8f53b;
+}
+
+/* keyboard: one patch per board */
+.key {
+  position: relative;
+  overflow: hidden;
+}
+.quads {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  pointer-events: none;
+}
+.quads[data-n="8"] {
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+.quads > i[data-mark="correct"] {
+  background: #ff8a3d;
+}
+.quads > i[data-mark="present"] {
+  background: #1fd1c1;
+}
+.quads > i[data-mark="absent"] {
+  background: rgba(10, 25, 33, 0.65);
+}
+.ch {
+  position: relative;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}

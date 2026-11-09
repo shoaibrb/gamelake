@@ -117,6 +117,9 @@ import machiavelliStrategy from "./en/machiavelli-strategy";
 import briscolaHowToPlay from "./en/how-to-play-briscola";
 import briscolaRules from "./en/briscola-rules";
 import briscolaStrategy from "./en/briscola-strategy";
+import wordquadHowToPlay from "./en/how-to-play-word-guess-quad";
+import wordquadStrategy from "./en/word-guess-quad-strategy";
+import wordquadEight from "./en/8-word-guess-tips";
 import tressetteHowToPlay from "./en/how-to-play-tressette";
 import tressetteRules from "./en/tressette-rules";
 import tressetteStrategy from "./en/tressette-strategy";
@@ -330,6 +333,9 @@ export const articles: Article[] = [
   tressetteHowToPlay,
   tressetteRules,
   tressetteStrategy,
+  wordquadHowToPlay,
+  wordquadStrategy,
+  wordquadEight,
   briscolaHowToPlay,
   briscolaRules,
   briscolaStrategy,

@@ -31,6 +31,7 @@ const Nonograms = dynamic(() => import("@/games/nonograms/Nonograms").then((m) =
 const Battleship = dynamic(() => import("@/games/battleship/Battleship").then((m) => m.Battleship));
 const BubbleShooter = dynamic(() => import("@/games/bubbleshooter/BubbleShooter").then((m) => m.BubbleShooter));
 const WordGuess = dynamic(() => import("@/games/wordguess/WordGuess").then((m) => m.WordGuess));
+const WordQuad = dynamic(() => import("@/games/wordquad/WordQuad").then((m) => m.WordQuad));
 const Reversi = dynamic(() => import("@/games/reversi/Reversi").then((m) => m.Reversi));
 const Ludo = dynamic(() => import("@/games/ludo/Ludo").then((m) => m.Ludo));
 const WaterSort = dynamic(() => import("@/games/watersort/WaterSort").then((m) => m.WaterSort));
@@ -131,6 +132,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <WhackAMole locale={locale} />
       ) : id === "wordguess" ? (
         <WordGuess locale={locale} />
+      ) : id === "wordquad" ? (
+        <WordQuad locale={locale} />
       ) : id === "spacerocks" ? (
         <SpaceRocks locale={locale} />
       ) : id === "minigolf" ? (

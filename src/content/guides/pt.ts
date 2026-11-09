@@ -1632,6 +1632,45 @@ const pt: GuideSet = {
         ]
       ]
     },
+    wordquad: {
+      "intro": "Jogue Quarteto de Palavras grátis online: quatro palavras secretas de 5 letras ao mesmo tempo, um só teclado e 9 tentativas. Cada palavra que você digita vai para os quatro tabuleiros, e cada tabuleiro pinta o palpite conforme a sua própria resposta, então um bom palpite pode acender várias palavras de uma vez. Mude para 8 palavras e encare o grande desafio de 13 tentativas, volte todo dia para o Diário (as mesmas quatro palavras para todo mundo) e toque em Me ensina quando travar: o Hops escolhe o tabuleiro mais perto de ser resolvido e mostra uma palavra que serve.",
+      "howTo": [
+        "Digite qualquer palavra de 5 letras que exista e aperte Enter. Ela vai para os quatro tabuleiros ao mesmo tempo.",
+        "Cada tabuleiro pinta o palpite conforme a sua palavra secreta: laranja = letra certa no lugar certo, turquesa (com um pontinho) = está nessa palavra, mas em outro lugar, escuro = não está nessa palavra.",
+        "Um tabuleiro fica resolvido quando você digita a palavra dele; ele para ali e os outros continuam.",
+        "Resolva os quatro em até 9 tentativas para vencer. No modo de 8 palavras, você tem 13 tentativas para oito tabuleiros.",
+        "O teclado mostra um quadradinho por tabuleiro, então você vê num relance o que cada letra fez em cada tabuleiro."
+      ],
+      "tips": [
+        "Comece com duas ou três palavras de letras comuns e diferentes, como CARNE, VOLTS e PUDIM: juntas, elas testam quinze letras em todos os tabuleiros.",
+        "Depois das palavras de abertura, termine primeiro o tabuleiro com menos palavras possíveis e use o que aprendeu ali nos outros.",
+        "Não gaste as últimas tentativas em tabuleiros que você ainda não consegue resolver: faça cada palpite valer como resposta possível de algum tabuleiro.",
+        "Fique de olho nos quadradinhos do teclado: uma letra escura em três tabuleiros e laranja em um mostra exatamente onde ela entra.",
+        "Aprendendo? Toque em Me ensina: o Hops diz em qual tabuleiro trabalhar e uma palavra que combina com todas as pistas. Partidas com ajuda também contam como vitória."
+      ],
+      "faq": [
+        [
+          "Como se joga Quarteto de Palavras?",
+          "Digite uma palavra de 5 letras e aperte Enter. O palpite aparece nos quatro tabuleiros e cada um pinta conforme a sua palavra secreta. Descubra as quatro palavras em 9 tentativas para vencer."
+        ],
+        [
+          "Quantas tentativas eu tenho?",
+          "9 tentativas para quatro palavras e 13 tentativas para oito palavras. Um tabuleiro para assim que você o resolve."
+        ],
+        [
+          "Tem desafio diário?",
+          "Tem. O Diário são quatro palavras, as mesmas para todo mundo no seu idioma a cada dia, com sequência de dias no GameLake."
+        ],
+        [
+          "O que o teclado mostra?",
+          "Cada tecla tem um quadradinho por tabuleiro: laranja, turquesa ou escuro conforme o que aquela letra fez naquele tabuleiro, e um quadradinho vazio quando o tabuleiro já foi resolvido."
+        ],
+        [
+          "É parecido com Quordle e Octordle?",
+          "É a mesma ideia de resolver várias palavras de 5 letras ao mesmo tempo com palpites compartilhados, com as listas de palavras do próprio GameLake em 8 idiomas e um desafio diário grátis."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Jogue Briscola grátis online contra o Hops: o jogo de vazas italiano para dois jogadores, ou quatro em duplas (2 contra 2). Você joga uma carta por rodada com o baralho italiano de 40 cartas, ganha vazas com a carta mais alta do naipe puxado ou com um trunfo e junta os Ases e os Ternos. Chegue a 61 dos 120 pontos para vencer. Escolha Fácil, Médio ou Difícil, aperte Me ensina para ganhar uma dica ou abra uma mesa online com um amigo.",
       "howTo": [

@@ -1633,6 +1633,45 @@ const es: GuideSet = {
         ]
       ]
     },
+    wordquad: {
+      "intro": "Juega gratis online a Adivina 4 palabras: cuatro palabras ocultas de 5 letras a la vez, un solo teclado y 9 intentos. Cada palabra que escribes va a los cuatro tableros, y cada tablero la colorea según su propia respuesta, así que un buen intento puede iluminar varias palabras. Cambia a 8 palabras para el gran reto de 13 intentos, vuelve cada día al Diario (las mismas cuatro palabras para todos) y pulsa Enséñame cuando te atasques: Hops elige el tablero más cerca de resolverse y te muestra una palabra que encaja.",
+      "howTo": [
+        "Escribe cualquier palabra real de 5 letras y pulsa Enter. Va a los cuatro tableros a la vez.",
+        "Cada tablero colorea el intento según su propia palabra oculta: naranja = letra correcta en su sitio, turquesa (con un punto) = está en esa palabra pero en otro sitio, oscuro = no está en esa palabra.",
+        "Un tablero se resuelve cuando escribes su palabra; ahí se detiene y los demás siguen.",
+        "Resuelve los cuatro en 9 intentos para ganar. En el modo de 8 palabras tienes 13 intentos para ocho tableros.",
+        "El teclado muestra un pequeño parche por tablero, así ves de un vistazo qué hizo cada letra en cada tablero."
+      ],
+      "tips": [
+        "Empieza con dos o tres palabras que usen letras comunes distintas, como PONER, MITAD y CLUBS: juntas prueban quince letras en todos los tableros.",
+        "Después de las aperturas, termina el tablero al que le queden menos palabras posibles y usa lo que aprendas ahí en los demás.",
+        "No gastes tus últimos intentos en tableros que aún no puedes resolver: apunta cada intento a un tablero donde pueda ser la respuesta.",
+        "Mira los parches del teclado: una letra oscura en tres tableros y naranja en uno te dice exactamente dónde va.",
+        "¿Estás aprendiendo? Pulsa Enséñame: Hops te dice en qué tablero trabajar y una palabra que encaja con todas las pistas. Las partidas con ayuda también cuentan como victorias."
+      ],
+      "faq": [
+        [
+          "¿Cómo se juega a Adivina 4 palabras?",
+          "Escribe una palabra de 5 letras y pulsa Enter. El intento aparece en los cuatro tableros y cada uno lo colorea según su propia palabra oculta. Encuentra las cuatro palabras en 9 intentos para ganar."
+        ],
+        [
+          "¿Cuántos intentos tienes?",
+          "9 intentos para cuatro palabras y 13 intentos para ocho palabras. Un tablero se detiene en cuanto lo resuelves."
+        ],
+        [
+          "¿Hay un reto diario?",
+          "Sí. El Diario son cuatro palabras, las mismas para todos en tu idioma cada día, con racha en GameLake."
+        ],
+        [
+          "¿Qué muestra el teclado?",
+          "Cada tecla tiene un pequeño parche por tablero: naranja, turquesa u oscuro según lo que hizo esa letra en ese tablero, y un parche vacío cuando el tablero ya está resuelto."
+        ],
+        [
+          "¿Es como Quordle y Octordle?",
+          "Es la misma idea de resolver varias palabras de 5 letras a la vez con intentos compartidos, con las listas de palabras propias de GameLake en 8 idiomas y un reto diario gratis."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Juega gratis a la Briscola online contra Hops: la Briscola italiana, muy parecida a la brisca española, un juego de bazas para dos jugadores o para cuatro por parejas (2 contra 2). Juegas una carta por turno con la baraja italiana de 40 cartas, ganas bazas con la carta más alta del palo de salida o con un triunfo y te quedas con los Ases y los Tres. Con 61 de los 120 puntos ganas. Elige Fácil, Medio o Difícil, pulsa Enséñame para recibir una pista o abre una mesa online con un amigo.",
       "howTo": [

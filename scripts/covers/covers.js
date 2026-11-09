@@ -3798,6 +3798,77 @@ function wordguessN() {
   return o;
 }
 
+/* ---------- Word Guess Quad: the real game screen. Four basins with the same three guesses coloured for four different
+   words, the top-left board just solved (PLANT, all orange), and the keyboard below with one small patch per board. ---------- */
+function wordquad() {
+  const id = U("wq");
+  let o = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26303E"/><stop offset="1" stop-color="#121820"/></linearGradient><linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A3442"/><stop offset="1" stop-color="#061E28"/></linearGradient></defs><rect width="400" height="400" fill="url(#${id})"/>`;
+  o += glowAt(110, 80, 150, "#C8F53B", 0.12, 40);
+  const COL = { c: "#FF8A3D", p: "#1FD1C1", a: "#2B4757" };
+  const sc = (g, a) => {
+    const m = Array(5).fill("a"), left = [];
+    for (let i = 0; i < 5; i++) if (g[i] === a[i]) m[i] = "c"; else left.push(a[i]);
+    for (let i = 0; i < 5; i++) if (m[i] !== "c") { const k = left.indexOf(g[i]); if (k >= 0) { m[i] = "p"; left.splice(k, 1); } }
+    return m;
+  };
+  const answers = ["PLANT", "HOUSE", "WORLD", "TRAIL"];
+  const guesses = ["RAISE", "COUNT", "GLYPH"];
+  const ts = 26, tg = 4, pad = 7, bw = 5 * ts + 4 * tg + pad * 2, bh = 4 * ts + 3 * tg + pad * 2, gx = 12, x0 = (400 - (2 * bw + gx)) / 2, y0 = 16;
+  o += glowAt(x0 + bw / 2, y0 + bh / 2, 130, "#FF8A3D", 0.22, 30);
+  const tile = (x, y, ch, m, lit) => {
+    let t = "";
+    if (m) {
+      t += `<rect x="${x}" y="${y + 2}" width="${ts}" height="${ts}" rx="5" fill="#000" opacity=".25"/><rect x="${x}" y="${y}" width="${ts}" height="${ts}" rx="5" fill="${COL[m]}"/><rect x="${x + 3}" y="${y + 2}" width="${ts - 6}" height="3" rx="1.5" fill="#fff" opacity=".28"/>`;
+      if (m === "p") t += `<circle cx="${x + ts - 5}" cy="${y + ts - 5}" r="2" fill="#0A1F2B" opacity=".7"/>`;
+    } else t += `<rect x="${x + 1}" y="${y + 1}" width="${ts - 2}" height="${ts - 2}" rx="5" fill="#EEF6EE" fill-opacity=".07" stroke="#EEF6EE" stroke-opacity="${lit ? 0.7 : 0.16}" stroke-width="2"/>`;
+    if (ch) t += T(x + ts / 2, y + ts / 2 + 1, ch, ts * 0.56, m === "c" || m === "p" ? "#0A1F2B" : "#EEF6EE");
+    return t;
+  };
+  answers.forEach((ans, b) => {
+    const bx = x0 + (b % 2) * (bw + gx), by = y0 + Math.floor(b / 2) * (bh + gx);
+    const solved = b === 0;
+    o += `<rect x="${bx}" y="${by + 4}" width="${bw}" height="${bh}" rx="14" fill="#02121A" opacity=".45"/><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="14" fill="url(#${id}b)"/>`;
+    o += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="14" fill="none" stroke="${solved ? "#C8F53B" : "#1FD1C1"}" stroke-opacity="${solved ? 0.95 : 0.25}" stroke-width="${solved ? 3.5 : 3}"/>`;
+    const rows = solved ? [...guesses, ans] : [...guesses, ""];
+    rows.forEach((g, r) => {
+      for (let i = 0; i < 5; i++) {
+        const x = bx + pad + i * (ts + tg), y = by + pad + r * (ts + tg);
+        if (g) o += tile(x, y, g[i], sc(g, ans)[i]);
+        else o += tile(x, y, i < 2 ? "SH"[i] : "", null, i < 2);
+      }
+    });
+  });
+  // the solved board sparkles
+  o += sparkle(x0 + bw - 8, y0 + 6, 9, "#E8FFB0", 0.95) + sparkle(x0 + 10, y0 + bh - 4, 6, "#fff", 0.85);
+  // keyboard: one patch per board on every key
+  const kbY = y0 + 2 * bh + gx + 16, rowsK = ["QWERTYUIOP", "ASDFGHJKL"], kw = 34, kh = 40, kg = 4;
+  const state = (ch, b) => {
+    if (b === 0) return null; // solved board: blank patch
+    let best = null;
+    for (const g of guesses) {
+      const m = sc(g, answers[b]);
+      for (let i = 0; i < 5; i++) if (g[i] === ch) { const v = m[i]; if (v === "c" || (v === "p" && best !== "c") || (!best && v === "a")) best = v; }
+    }
+    return best;
+  };
+  rowsK.forEach((row, r) => {
+    const n = row.length, wRow = n * kw + (n - 1) * kg, kx0 = (400 - wRow) / 2;
+    [...row].forEach((ch, i) => {
+      const x = kx0 + i * (kw + kg), y = kbY + r * (kh + 6);
+      o += `<rect x="${x}" y="${y + 3}" width="${kw}" height="${kh}" rx="7" fill="#0B141B"/><rect x="${x}" y="${y}" width="${kw}" height="${kh}" rx="7" fill="#2A3A47"/>`;
+      o += `<clipPath id="${id}k${r}${i}"><rect x="${x}" y="${y}" width="${kw}" height="${kh}" rx="7"/></clipPath><g clip-path="url(#${id}k${r}${i})">`;
+      for (let b = 0; b < 4; b++) {
+        const st = state(ch, b);
+        if (!st) continue;
+        const px = x + (b % 2) * (kw / 2), py = y + Math.floor(b / 2) * (kh / 2);
+        o += `<rect x="${px}" y="${py}" width="${kw / 2}" height="${kh / 2}" fill="${st === "a" ? "#0A1921" : COL[st]}" opacity="${st === "a" ? 0.65 : 1}"/>`;
+      }
+      o += `</g>` + T(x + kw / 2, y + kh / 2 + 1, ch, 17, "#EEF6EE", `stroke="#0A1921" stroke-width="3" paint-order="stroke"`);
+    });
+  });
+  return o;
+}
+
 /* ---------- Word Search: a lemon page of letters, two found words in marker, a magnifier ---------- */
 function wordsearchN() {
   let o = bgFill("#FFF6B8", "#FFD45C", { light: "#FFFFFF", lo: 0.6, vig: 0.15 });
@@ -4379,7 +4450,7 @@ const COVERS = {
   tressette,
   briscola: briscolaM,
   minesweeper, sudoku: sudokuB, wordsearch: wordsearchN, crossword: crosswordN, tictactoe: tictactoeN, connect4: connect4N, snake: snakeB, chess: chessN,
-  solitaire: solitaireN, spider: spiderN, freecell: freecellN, mahjong: mahjongN, 2048: g2048N, battleship, wordguess: wordguessN, blockpuzzle, checkers: checkersN,
+  solitaire: solitaireN, spider: spiderN, freecell: freecellN, mahjong: mahjongN, 2048: g2048N, battleship, wordguess: wordguessN, wordquad, blockpuzzle, checkers: checkersN,
   bubbleshooter: bubbleshooterMid, jigsaw: jigsawN, ludo, reversi: reversiN, watersort: watersortN, nonograms: nonogramsB, dominoes: dominoesN,
   spacerocks,
   minigolf: minigolfLake,

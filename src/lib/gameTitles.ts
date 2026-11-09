@@ -1314,6 +1314,108 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Graj w Tressette online za darmo: bez atutu, Trójka bije Asa, trzeba dokładać do koloru, ostatnia lewa to punkt. Solo lub w parach, stoły online.",
     },
   },
+  wordquad: {
+    en: {
+      title: "Word Guess Quad: Guess 4 Words at Once, Free",
+      description: "Guess 4 hidden 5-letter words at once in 9 tries, or 8 words in 13. One keyboard, every guess on every board, a free Daily and Teach me hints.",
+    },
+    es: {
+      title: "Adivina 4 palabras a la vez: juego gratis",
+      description: "Adivina 4 palabras ocultas de 5 letras a la vez en 9 intentos, u 8 en 13. Un teclado, cada intento en todos los tableros y un reto diario gratis.",
+    },
+    pt: {
+      title: "Quarteto de Palavras: adivinhe 4 palavras",
+      description: "Adivinhe 4 palavras secretas de 5 letras ao mesmo tempo em 9 tentativas, ou 8 em 13. Um teclado, cada palpite em todos os tabuleiros e desafio diário.",
+    },
+    tr: {
+      title: "Dörtlü Kelime Tahmin: 4 kelimeyi birden bul",
+      description: "4 gizli 5 harfli kelimeyi aynı anda 9 denemede bul, ya da 13 denemede 8 kelime. Tek klavye, her tahmin tüm tahtalarda ve ücretsiz günlük bulmaca.",
+    },
+    fr: {
+      title: "Mot mystère x4 : 4 mots à la fois, gratuit",
+      description: "Trouvez 4 mots cachés de 5 lettres à la fois en 9 essais, ou 8 mots en 13. Un seul clavier, chaque essai sur toutes les grilles et un défi du jour.",
+    },
+    de: {
+      title: "Vier Wörter raten: 4 Wörter gleichzeitig",
+      description: "Errate 4 versteckte Wörter mit 5 Buchstaben gleichzeitig in 9 Versuchen, oder 8 in 13. Eine Tastatur, jeder Versuch auf allen Feldern, tägliches Rätsel.",
+    },
+    it: {
+      title: "Indovina 4 parole insieme: gioco gratis",
+      description: "Indovina 4 parole nascoste di 5 lettere insieme in 9 tentativi, o 8 in 13. Una tastiera, ogni tentativo su tutte le griglie e una sfida al giorno.",
+    },
+    pl: {
+      title: "Zgadnij 4 słowa naraz: darmowa gra",
+      description: "Zgadnij 4 ukryte 5-literowe słowa naraz w 9 próbach albo 8 słów w 13. Jedna klawiatura, każda próba na wszystkich planszach i codzienne wyzwanie.",
+    },
+  },
+  snake: {
+    en: {
+      title: "Snake Game: Play the Classic Free Online",
+      description: "Play the classic snake game free online: eat, grow longer and don't bite your tail. Smooth controls on phone and desktop, beat your high score.",
+    },
+    es: {
+      title: "Juego de la serpiente: Snake gratis online",
+      description: "Juega gratis al juego de la serpiente: come, crece y no te muerdas la cola. Controles suaves en el móvil y el ordenador; supera tu récord.",
+    },
+    pt: {
+      title: "Jogo da Cobrinha: jogue grátis online",
+      description: "Jogue o clássico jogo da cobrinha grátis: coma, cresça e não morda o próprio rabo. Controles suaves no celular e no PC; bata o seu recorde.",
+    },
+    tr: {
+      title: "Yılan Oyunu: ücretsiz oyna",
+      description: "Klasik yılan oyununu ücretsiz oyna: ye, uza ve kuyruğunu ısırma. Telefonda ve bilgisayarda akıcı kontroller; rekorunu kır.",
+    },
+    fr: {
+      title: "Jeu du serpent : Snake gratuit en ligne",
+      description: "Jouez gratuitement au jeu du serpent : mangez, grandissez et ne vous mordez pas la queue. Sur mobile et ordinateur : battez votre record.",
+    },
+    de: {
+      title: "Snake: das Schlangenspiel kostenlos",
+      description: "Spiele Snake kostenlos online: fressen, länger werden und nicht in den eigenen Schwanz beißen. Auf Handy und PC: knack deinen Highscore.",
+    },
+    it: {
+      title: "Gioco del serpente: Snake gratis online",
+      description: "Gioca gratis al gioco del serpente: mangia, cresci e non morderti la coda. Comandi fluidi su telefono e computer: batti il tuo record.",
+    },
+    pl: {
+      title: "Gra w węża: Snake za darmo online",
+      description: "Graj za darmo w klasycznego węża: jedz, rośnij i nie gryź własnego ogona. Płynne sterowanie na telefonie i komputerze, pobij swój rekord.",
+    },
+  },
+  blockpuzzle: {
+    en: {
+      title: "Block Puzzle: Free Block Game Online",
+      description: "Play Block Puzzle free online: drag blocks onto the 9×9 board, clear rows, columns and squares and chain combos. No download, plus a Daily.",
+    },
+    es: {
+      title: "Block Puzzle: juego de bloques gratis",
+      description: "Juega gratis a Block Puzzle: arrastra bloques al tablero de 9×9, borra filas, columnas y cuadrados y encadena combos. Sin descargas y con reto diario.",
+    },
+    pt: {
+      title: "Jogo de Blocos: Block Puzzle grátis",
+      description: "Jogue Block Puzzle grátis: arraste blocos para o tabuleiro 9×9, limpe linhas, colunas e quadrados e faça combos. Sem download e com desafio diário.",
+    },
+    tr: {
+      title: "Blok Oyunu: ücretsiz blok bulmaca",
+      description: "Blok oyununu ücretsiz oyna: blokları 9×9 tahtaya sürükle, satır, sütun ve kareleri temizle, kombo yap. İndirme yok, her gün yeni bulmaca.",
+    },
+    fr: {
+      title: "Jeu de blocs : Block Puzzle gratuit",
+      description: "Jouez gratuitement au jeu de blocs : glissez des blocs sur la grille 9×9, effacez lignes, colonnes et carrés et enchaînez les combos. Défi du jour.",
+    },
+    de: {
+      title: "Block Puzzle: Blockspiel kostenlos",
+      description: "Spiele Block Puzzle kostenlos: Blöcke aufs 9×9-Feld ziehen, Reihen, Spalten und Quadrate leeren und Kombos sammeln. Ohne Download, mit Tagesrätsel.",
+    },
+    it: {
+      title: "Blocchi: Block Puzzle gratis online",
+      description: "Gioca gratis a Block Puzzle: trascina i blocchi sulla griglia 9×9, svuota righe, colonne e quadrati e fai combo. Senza download, con sfida del giorno.",
+    },
+    pl: {
+      title: "Klocki: Block Puzzle za darmo",
+      description: "Graj za darmo w Block Puzzle: przeciągaj klocki na planszę 9×9, czyść rzędy, kolumny i kwadraty, rób kombosy. Bez pobierania, z codziennym wyzwaniem.",
+    },
+  },
 };
 
 export function gameSeoFor(id: string, locale: Locale) {

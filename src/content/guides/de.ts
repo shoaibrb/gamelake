@@ -1632,6 +1632,45 @@ const de: GuideSet = {
         ]
       ]
     },
+    wordquad: {
+      "intro": "Spiel Vier Wörter raten kostenlos online: vier versteckte Wörter mit 5 Buchstaben gleichzeitig, eine Tastatur und 9 Versuche. Jedes Wort, das du tippst, landet auf allen vier Feldern, und jedes Feld färbt es für sein eigenes Lösungswort – ein guter Versuch kann also mehrere Wörter auf einmal aufdecken. Wechsle zu 8 Wörtern für die große Herausforderung mit 13 Versuchen, komm für das Tagesrätsel zurück (jeden Tag dieselben vier Wörter für alle) und drück auf „Zeig's mir“, wenn du feststeckst: Hops wählt das Feld, das der Lösung am nächsten ist, und zeigt dir ein passendes Wort.",
+      "howTo": [
+        "Tippe ein echtes Wort mit 5 Buchstaben und drück Enter. Es erscheint gleichzeitig auf allen vier Feldern.",
+        "Jedes Feld färbt den Versuch für sein eigenes verstecktes Wort: Orange = richtiger Buchstabe an der richtigen Stelle, Türkis (mit Punkt) = in diesem Wort, aber an einer anderen Stelle, Dunkel = nicht in diesem Wort.",
+        "Ein Feld ist gelöst, wenn du sein Wort tippst; dort ist dann Schluss, die anderen Felder laufen weiter.",
+        "Löse alle vier in höchstens 9 Versuchen, um zu gewinnen. Im Modus mit 8 Wörtern hast du 13 Versuche für acht Felder.",
+        "Die Tastatur zeigt pro Feld ein kleines Kästchen, so siehst du auf einen Blick, was jeder Buchstabe auf jedem Feld bewirkt hat."
+      ],
+      "tips": [
+        "Starte mit zwei oder drei Wörtern aus verschiedenen häufigen Buchstaben, zum Beispiel HERAN, FOLGT und MUSIK: Zusammen testen sie fünfzehn Buchstaben auf jedem Feld.",
+        "Löse nach den Startwörtern zuerst das Feld, auf das die wenigsten Wörter noch passen, und nutz das Gelernte dann für die anderen.",
+        "Verschwende deine letzten Versuche nicht an Felder, die du noch nicht lösen kannst: Jeder Versuch sollte auf einem Feld die Lösung sein können.",
+        "Achte auf die Kästchen auf der Tastatur: Ein Buchstabe, der auf drei Feldern dunkel und auf einem orange ist, verrät dir genau, wo er hingehört.",
+        "Du lernst noch? Drück auf „Zeig's mir“: Hops sagt dir, an welchem Feld du arbeiten solltest, und nennt ein Wort, das zu allen Hinweisen passt. Spiele mit Hilfe zählen trotzdem als Sieg."
+      ],
+      "faq": [
+        [
+          "Wie spielt man Vier Wörter raten?",
+          "Tippe ein Wort mit 5 Buchstaben und drück Enter. Der Versuch erscheint auf allen vier Feldern, und jedes färbt ihn für sein eigenes verstecktes Wort. Finde alle vier Wörter in 9 Versuchen, um zu gewinnen."
+        ],
+        [
+          "Wie viele Versuche hat man?",
+          "9 Versuche für vier Wörter und 13 Versuche für acht Wörter. Ein Feld stoppt, sobald du es gelöst hast."
+        ],
+        [
+          "Gibt es ein tägliches Rätsel?",
+          "Ja. Das Tagesrätsel hat vier Wörter, jeden Tag dieselben für alle, die in deiner Sprache spielen, mit einer Serie auf GameLake."
+        ],
+        [
+          "Was zeigt die Tastatur?",
+          "Jede Taste hat pro Feld ein kleines Kästchen: orange, türkis oder dunkel, je nachdem, was der Buchstabe auf diesem Feld bewirkt hat, und ein leeres Kästchen, sobald ein Feld gelöst ist."
+        ],
+        [
+          "Ist das wie Quordle und Octordle?",
+          "Es ist dieselbe Idee: mehrere Wörter mit 5 Buchstaben gleichzeitig mit gemeinsamen Versuchen lösen – mit GameLakes eigenen Wortlisten in 8 Sprachen und einem kostenlosen Tagesrätsel."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Spiele Briscola kostenlos online gegen Hops: das italienische Stichspiel für zwei Spieler oder zu viert mit Partner (2 gegen 2). Pro Zug spielst du eine Karte aus dem italienischen 40-Karten-Blatt, gewinnst Stiche mit der höchsten Karte der ausgespielten Farbe oder mit Trumpf und sammelst die Asse und Dreier. Mit 61 von 120 Punkten hast du gewonnen. Wähle Leicht, Mittel oder Schwer, drück auf „Zeig mir den Zug“ für einen Tipp oder eröffne einen Online-Tisch mit einem Freund.",
       "howTo": [

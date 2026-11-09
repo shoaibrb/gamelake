@@ -750,6 +750,13 @@ export const SCENES: Record<string, Scene> = {
       ["tiles", 97, 96, 120, 10],
     ],
   },
+  wordquad: {
+    c: ["#26303e", "#1a212c", "#121820"],
+    marks: [
+      ["row5", 3, 4, 150, -6],
+      ["row5", 97, 96, 150, 6],
+    ],
+  },
   wordguess: {
     c: ["#22303c", "#17212a", "#11191f"],
     marks: [

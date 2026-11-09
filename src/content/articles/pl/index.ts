@@ -104,6 +104,9 @@ import t_machiavelli_strategy from "./machiavelli-strategy";
 import t_briscola_rules from "./briscola-rules";
 import t_how_to_play_briscola from "./how-to-play-briscola";
 import t_briscola_strategy from "./briscola-strategy";
+import t_how_to_play_word_guess_quad from "./how-to-play-word-guess-quad";
+import t_word_guess_quad_strategy from "./word-guess-quad-strategy";
+import t_eight_word_guess_tips from "./8-word-guess-tips";
 import t_tressette_rules from "./tressette-rules";
 import t_how_to_play_tressette from "./how-to-play-tressette";
 import t_tressette_strategy from "./tressette-strategy";
@@ -233,6 +236,9 @@ export const translations: TranslatedArticle[] = [
   t_tressette_rules,
   t_how_to_play_tressette,
   t_tressette_strategy,
+  t_how_to_play_word_guess_quad,
+  t_word_guess_quad_strategy,
+  t_eight_word_guess_tips,
   t_briscola_rules,
   t_how_to_play_briscola,
   t_briscola_strategy,

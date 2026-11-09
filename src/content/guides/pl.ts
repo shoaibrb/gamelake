@@ -1577,6 +1577,45 @@ const pl: GuideSet = {
         ]
       ]
     },
+    wordquad: {
+      "intro": "Zagraj w Zgadnij 4 słowa online za darmo: cztery ukryte 5-literowe słowa naraz, jedna klawiatura i 9 prób. Każde wpisane słowo trafia na wszystkie cztery plansze, a każda plansza koloruje je według swojej odpowiedzi, więc jedna dobra próba może rozświetlić kilka słów. Przełącz na 8 słów, jeśli chcesz większego wyzwania z 13 próbami, wracaj po Łamigłówkę dnia (te same cztery słowa dla wszystkich, codziennie), a kiedy utkniesz, kliknij Naucz mnie: Hops wybierze planszę najbliższą rozwiązania i pokaże pasujące słowo.",
+      "howTo": [
+        "Wpisz dowolne prawdziwe 5-literowe słowo i naciśnij Enter. Trafia ono na wszystkie cztery plansze naraz.",
+        "Każda plansza koloruje próbę według swojego ukrytego słowa: pomarańczowy = dobra litera na dobrym miejscu, turkusowy (z kropką) = litera jest w tym słowie, ale gdzie indziej, ciemny = tej litery nie ma w tym słowie.",
+        "Plansza jest rozwiązana, gdy wpiszesz jej słowo. Wtedy się zatrzymuje, a pozostałe grają dalej.",
+        "Rozwiąż wszystkie cztery w 9 próbach, żeby wygrać. W trybie 8 słów masz 13 prób na osiem plansz.",
+        "Na klawiaturze każdy klawisz ma jedną małą łatkę na planszę, więc od razu widzisz, co dana litera dała na każdej planszy."
+      ],
+      "tips": [
+        "Zacznij od dwóch lub trzech słów z różnymi, częstymi literami, na przykład DANIE, WZROK i PUSTY: razem sprawdzają piętnaście liter na każdej planszy.",
+        "Po słowach na start dokończ planszę, na której pasuje najmniej słów, a to, czego się tam dowiesz, wykorzystaj na pozostałych.",
+        "Nie marnuj ostatnich prób na plansze, których jeszcze nie da się rozwiązać: celuj każdą próbą w planszę, na której to słowo może być odpowiedzią.",
+        "Patrz na łatki na klawiaturze: litera ciemna na trzech planszach i pomarańczowa na jednej mówi ci dokładnie, gdzie pasuje.",
+        "Uczysz się? Kliknij Naucz mnie: Hops powie, nad którą planszą pracować, i poda słowo pasujące do wszystkich wskazówek. Gry z podpowiedziami też liczą się jako wygrane."
+      ],
+      "faq": [
+        [
+          "Jak grać w Zgadnij 4 słowa?",
+          "Wpisz 5-literowe słowo i naciśnij Enter. Próba pojawia się na wszystkich czterech planszach, a każda koloruje ją według swojego ukrytego słowa. Znajdź wszystkie cztery słowa w 9 próbach, żeby wygrać."
+        ],
+        [
+          "Ile masz prób?",
+          "9 prób na cztery słowa i 13 prób na osiem słów. Plansza zatrzymuje się, gdy tylko ją rozwiążesz."
+        ],
+        [
+          "Czy jest łamigłówka dnia?",
+          "Tak. Łamigłówka dnia to cztery słowa, codziennie takie same dla wszystkich grających w twoim języku, z serią na GameLake."
+        ],
+        [
+          "Co pokazuje klawiatura?",
+          "Każdy klawisz ma małą łatkę na każdą planszę: pomarańczową, turkusową albo ciemną, zależnie od tego, co ta litera dała na tej planszy, i pustą, gdy plansza jest już rozwiązana."
+        ],
+        [
+          "Czy to gra podobna do Quordle i Octordle?",
+          "Tak, to ten sam pomysł: kilka 5-literowych słów naraz i wspólne próby, ale z własnymi listami słów GameLake w 8 językach i darmową łamigłówką dnia."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Zagraj w Briscolę za darmo online przeciwko Hopsowi: to włoska gra w lewy dla dwóch osób albo dla czterech w parach (2 na 2). W każdej kolejce zagrywasz jedną kartę z 40-kartowej włoskiej talii, bierzesz lewy najwyższą kartą w kolorze wyjścia albo atutem i zbierasz Asy oraz Trójki. Wygrywasz, gdy zdobędziesz 61 z 120 punktów. Wybierz poziom Łatwy, Średni lub Trudny, kliknij Naucz mnie, jeśli potrzebujesz podpowiedzi, albo otwórz stół online ze znajomym.",
       "howTo": [

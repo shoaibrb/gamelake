@@ -103,7 +103,7 @@ const fr: GuideSet = {
     },
     blockpuzzle: {
       intro:
-        "Jouez gratuitement à Block Puzzle, le jeu de blocs : glissez des blocs en bois sur une mare de 9×9, remplissez lignes, colonnes et carrés 3×3 pour les effacer et enchaînez les combos pour un gros score. Sans téléchargement, pensé pour le mobile, avec un défi du jour.",
+        "Jouez gratuitement à Block Puzzle, le jeu de blocs : glissez des blocs en bois sur une mare de 9×9, remplissez lignes, colonnes et carrés 3×3 pour les effacer et enchaînez les combos pour un gros score. Sans téléchargement, pensé pour le mobile, avec un défi du jour. Si vous aimez Block Blast, vous retrouverez ici le même plaisir de remplir et d'effacer des lignes, gratuitement dans votre navigateur.",
       howTo: [
         "Vous recevez trois pièces à la fois. Faites-en glisser une sur la grille et lâchez-la là où l'ombre montre qu'elle tombera.",
         "Remplissez une ligne entière, une colonne entière ou l'un des neuf carrés 3×3 : ces blocs s'effacent et libèrent de la place.",
@@ -1630,6 +1630,45 @@ const fr: GuideSet = {
         [
           "Peut-on jouer au Tressette à 4 joueurs ?",
           "Oui : 2 contre 2 en équipes, avec ton partenaire assis en face de toi. Chaque joueur a 10 cartes et il n’y a pas de pioche, donc tu dois toujours fournir."
+        ]
+      ]
+    },
+    wordquad: {
+      "intro": "Jouez gratuitement en ligne à Mot mystère x4 : quatre mots cachés de 5 lettres à la fois, un seul clavier et 9 essais. Chaque mot que vous tapez s'inscrit sur les quatre grilles, et chaque grille le colore pour sa propre réponse : une bonne proposition peut donc éclairer plusieurs mots d'un coup. Passez à 8 mots pour le grand défi en 13 essais, revenez chaque jour pour le Quotidien (les mêmes quatre mots pour tout le monde) et touchez Apprends-moi si vous bloquez : Hops choisit la grille la plus proche d'être résolue et vous montre un mot qui convient.",
+      "howTo": [
+        "Tapez un vrai mot de 5 lettres et appuyez sur Valider. Il s'inscrit sur les quatre grilles en même temps.",
+        "Chaque grille colore la proposition pour son propre mot caché : orange = bonne lettre à la bonne place, turquoise (avec un point) = dans ce mot mais ailleurs, foncé = absent de ce mot.",
+        "Une grille est résolue quand vous tapez son mot : elle s'arrête là et les autres continuent.",
+        "Résolvez les quatre en 9 essais maximum pour gagner. En mode 8 mots, vous avez 13 essais pour huit grilles.",
+        "Le clavier affiche une petite pastille par grille : vous voyez d'un coup d'œil ce que chaque lettre a donné sur chaque grille."
+      ],
+      "tips": [
+        "Ouvrez avec deux ou trois mots qui utilisent des lettres fréquentes différentes, comme TEMPS, CARGO et LUNDI : ensemble, ils testent quinze lettres sur chaque grille.",
+        "Après ces mots d'ouverture, terminez la grille où il reste le moins de mots possibles, puis servez-vous de ce que vous y avez appris pour les autres.",
+        "Ne gaspillez pas vos derniers essais sur des grilles que vous ne pouvez pas encore résoudre : chaque proposition doit pouvoir être la réponse d'une grille.",
+        "Surveillez les pastilles du clavier : une lettre foncée sur trois grilles et orange sur une vous dit exactement où elle va.",
+        "Vous apprenez ? Touchez Apprends-moi : Hops vous indique sur quelle grille travailler et un mot qui respecte tous les indices. Les parties guidées comptent quand même comme des victoires."
+      ],
+      "faq": [
+        [
+          "Comment jouer à Mot mystère x4 ?",
+          "Tapez un mot de 5 lettres et appuyez sur Valider. La proposition apparaît sur les quatre grilles et chacune la colore pour son propre mot caché. Trouvez les quatre mots en 9 essais pour gagner."
+        ],
+        [
+          "Combien d'essais avez-vous ?",
+          "9 essais pour quatre mots, et 13 essais pour huit mots. Une grille s'arrête dès que vous la résolvez."
+        ],
+        [
+          "Y a-t-il une grille du jour ?",
+          "Oui. Le Quotidien, ce sont quatre mots, les mêmes chaque jour pour tous les joueurs de votre langue, avec une série de jours sur GameLake."
+        ],
+        [
+          "Que montre le clavier ?",
+          "Chaque touche porte une petite pastille par grille : orange, turquoise ou foncée selon ce que la lettre a donné sur cette grille, et vide une fois la grille résolue."
+        ],
+        [
+          "Est-ce comme Quordle et Octordle ?",
+          "C'est le même principe : résoudre plusieurs mots de 5 lettres à la fois avec des propositions communes, avec les listes de mots de GameLake en 8 langues et un défi quotidien gratuit."
         ]
       ]
     },

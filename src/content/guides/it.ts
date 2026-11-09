@@ -1576,6 +1576,45 @@ const it: GuideSet = {
         ]
       ]
     },
+    wordquad: {
+      "intro": "Gioca gratis online a Indovina 4 parole: quattro parole nascoste di 5 lettere insieme, una sola tastiera e 9 tentativi. Ogni parola che scrivi finisce su tutte e quattro le griglie e ognuna la colora secondo la sua soluzione, così un buon tentativo può accendere più parole alla volta. Passa a 8 parole per la grande sfida con 13 tentativi, torna ogni giorno per l'enigma del giorno (le stesse quattro parole per tutti) e premi Insegnami quando sei bloccato: Hops sceglie la griglia più vicina alla soluzione e ti mostra una parola che va bene.",
+      "howTo": [
+        "Scrivi una qualsiasi parola vera di 5 lettere e premi Invio. Va su tutte e quattro le griglie nello stesso momento.",
+        "Ogni griglia colora il tentativo secondo la sua parola nascosta: arancione = lettera giusta al posto giusto, verde acqua (con un puntino) = in quella parola ma in un altro posto, scuro = non c'è in quella parola.",
+        "Una griglia è risolta quando scrivi la sua parola: lì si ferma, mentre le altre griglie vanno avanti.",
+        "Risolvile tutte e quattro entro 9 tentativi per vincere. Nella modalità 8 parole hai 13 tentativi per otto griglie.",
+        "La tastiera mostra una piccola macchia per ogni griglia, così vedi con un'occhiata cosa ha fatto ogni lettera su ogni griglia."
+      ],
+      "tips": [
+        "Apri con due o tre parole che usano lettere comuni diverse, come SPORT, CLIMA e FUNGE: insieme provano quindici lettere su ogni griglia.",
+        "Dopo le aperture, chiudi la griglia con meno parole possibili rimaste, poi usa quello che hai scoperto lì sulle altre.",
+        "Non sprecare gli ultimi tentativi su griglie che non puoi ancora risolvere: punta ogni parola su una griglia dove può essere la soluzione.",
+        "Guarda le macchie sulla tastiera: una lettera scura su tre griglie e arancione su una ti dice esattamente dove va.",
+        "Stai imparando? Premi Insegnami: Hops ti dice su quale griglia lavorare e una parola che rispetta tutti gli indizi. Anche le partite con l'aiuto contano come vittorie."
+      ],
+      "faq": [
+        [
+          "Come si gioca a Indovina 4 parole?",
+          "Scrivi una parola di 5 lettere e premi Invio. Il tentativo compare su tutte e quattro le griglie e ognuna lo colora per la sua parola nascosta. Trova tutte e quattro le parole in 9 tentativi per vincere."
+        ],
+        [
+          "Quanti tentativi hai?",
+          "9 tentativi per quattro parole e 13 tentativi per otto parole. Una griglia si ferma appena la risolvi."
+        ],
+        [
+          "C'è un enigma del giorno?",
+          "Sì. La modalità Ogni giorno ha quattro parole, le stesse per tutti quelli che giocano nella tua lingua, con una serie di giorni su GameLake."
+        ],
+        [
+          "Cosa mostra la tastiera?",
+          "Ogni tasto ha una piccola macchia per griglia: arancione, verde acqua o scura secondo cosa ha fatto quella lettera su quella griglia, e una macchia vuota quando la griglia è risolta."
+        ],
+        [
+          "È come Quordle e Octordle?",
+          "L'idea è la stessa: risolvere più parole di 5 lettere insieme con tentativi condivisi, ma con le liste di parole di GameLake in 8 lingue e un enigma del giorno gratis."
+        ]
+      ]
+    },
     briscola: {
       "intro": "Gioca a Briscola gratis online contro Hops: il classico gioco di carte italiano per due giocatori, oppure in quattro a coppie (2 contro 2). Se cerchi le regole della briscola o come si gioca a briscola, qui trovi tutto: si gioca con il mazzo da 40 carte italiane, una carta per turno, si vincono le mani con la carta più alta del seme di mano o con una briscola e si cercano i carichi, Asso e Tre. Vince chi arriva a 61 punti su 120. Scegli Facile, Medio o Difficile, premi Insegnami per un suggerimento o apri un tavolo online con un amico.",
       "howTo": [

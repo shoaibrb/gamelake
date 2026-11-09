@@ -21,6 +21,7 @@ export type GameArt =
   | "checkers"
   | "jigsaw"
   | "wordguess"
+  | "wordquad"
   | "reversi"
   | "ludo"
   | "watersort"
@@ -88,7 +89,7 @@ export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "coupl
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
-  "checkers", "jigsaw", "wordguess", "reversi", "ludo", "watersort", "nonograms", "dominoes",
+  "checkers", "jigsaw", "wordguess", "wordquad", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",
   "rivercrossing",
   "minigolf",
@@ -555,6 +556,24 @@ export const games: Game[] = [
       de: "Errate das Wort mit 5 Buchstaben in 6 Versuchen.",
       it: "Indovina la parola nascosta di 5 lettere in 6 tentativi.",
       pl: "Zgadnij ukryte 5-literowe słowo w 6 próbach.",
+    },
+  },
+  {
+    id: "wordquad",
+    art: "wordquad",
+    category: "word",
+    daily: true,
+    name: { en: "Word Guess Quad", es: "Adivina 4 palabras", pt: "Quarteto de Palavras", tr: "Dörtlü Kelime Tahmin", fr: "Mot mystère x4", de: "Vier Wörter raten", it: "Indovina 4 parole", pl: "Zgadnij 4 słowa" },
+    slug: { en: "word-guess-quad", es: "adivina-4-palabras", pt: "quarteto-de-palavras", tr: "dortlu-kelime-tahmin", fr: "mot-mystere-x4", de: "vier-woerter-raten", it: "indovina-4-parole", pl: "zgadnij-4-slowa" },
+    blurb: {
+      en: "Guess 4 hidden words at once, or 8 on the big board. One keyboard, every guess counts on every board.",
+      es: "Adivina 4 palabras ocultas a la vez, u 8 en el tablero grande. Un solo teclado y cada intento cuenta en todos los tableros.",
+      pt: "Adivinhe 4 palavras ao mesmo tempo, ou 8 no tabuleiro grande. Um só teclado e cada palpite vale em todos os tabuleiros.",
+      tr: "Aynı anda 4 gizli kelimeyi, büyük tahtada 8'ini bul. Tek klavye, her tahmin tüm tahtalarda sayılır.",
+      fr: "Trouvez 4 mots cachés à la fois, ou 8 sur le grand plateau. Un seul clavier, chaque essai compte sur toutes les grilles.",
+      de: "Errate 4 versteckte Wörter gleichzeitig, oder 8 auf dem großen Brett. Eine Tastatur, jeder Versuch zählt auf allen Feldern.",
+      it: "Indovina 4 parole nascoste insieme, o 8 nel tabellone grande. Una sola tastiera, ogni tentativo vale su tutte le griglie.",
+      pl: "Zgadnij 4 ukryte słowa naraz albo 8 na dużej planszy. Jedna klawiatura, każda próba liczy się na wszystkich planszach.",
     },
   },
   {

@@ -103,7 +103,7 @@ const tr: GuideSet = {
     },
     blockpuzzle: {
       intro:
-        "Blok oyunu ücretsiz: tahta blokları 9×9'luk nilüferli bir gölete sürükle, satırları, sütunları ve 3×3 kutuları doldurup temizle, kombolarla yüksek puan topla. İndirme yok, telefona göre yapıldı ve her gün yeni bir günlük bulmaca var.",
+        "Blok oyunu ücretsiz: tahta blokları 9×9'luk nilüferli bir gölete sürükle, satırları, sütunları ve 3×3 kutuları doldurup temizle, kombolarla yüksek puan topla. İndirme yok, telefona göre yapıldı ve her gün yeni bir günlük bulmaca var. Block Blast seviyorsan, satır doldurup temizlemenin aynı keyfini burada tarayıcında ücretsiz yaşarsın.",
       howTo: [
         "Her seferinde üç parça alırsın. Birini tahtaya sürükle ve gölgenin gösterdiği yere bırak.",
         "Bir satırı, bir sütunu ya da dokuz 3×3 kutudan birini tamamen doldur; o bloklar temizlenir ve yine yer açılır.",
@@ -1629,6 +1629,45 @@ const tr: GuideSet = {
         [
           "Tressette 4 kişiyle oynanır mı?",
           "Evet: eşli, 2'ye 2 ve eşin karşında oturur. Her oyuncunun 10 kartı vardır, deste yoktur; bu yüzden her seferinde açılan takıma uymak zorundasın."
+        ]
+      ]
+    },
+    wordquad: {
+      "intro": "Dörtlü Kelime Tahmin'i ücretsiz online oyna: aynı anda dört gizli 5 harfli kelime, tek klavye ve 9 deneme. Yazdığın her kelime dört tahtanın hepsine düşer ve her tahta onu kendi cevabına göre boyar; yani tek bir iyi tahmin birkaç kelimeyi birden aydınlatabilir. 13 denemelik büyük meydan okuma için 8 kelimeye geç, her gün Günlük için geri gel (herkes için aynı dört kelime) ve takıldığında Öğret'e bas: Hops çözüme en yakın tahtayı seçer ve uyan bir kelime gösterir.",
+      "howTo": [
+        "Gerçek bir 5 harfli kelime yaz ve Enter'a bas. Kelime aynı anda dört tahtanın hepsine gider.",
+        "Her tahta tahmini kendi gizli kelimesine göre boyar: turuncu = doğru harf doğru yerde, turkuaz (noktalı) = o kelimede var ama başka yerde, koyu = o kelimede yok.",
+        "Bir tahtanın kelimesini yazdığında o tahta çözülür ve orada durur; diğer tahtalar devam eder.",
+        "Kazanmak için dördünü de 9 denemede çöz. 8 kelime modunda sekiz tahta için 13 hakkın var.",
+        "Klavyedeki her tuşta tahta başına bir küçük yama var; böylece her harfin her tahtada ne yaptığını bir bakışta görürsün."
+      ],
+      "tips": [
+        "Farklı sık harfler kullanan iki ya da üç kelimeyle aç, örneğin BALIK, YORUM ve TENİS: üçü birlikte her tahtada on beş harfi dener.",
+        "Açılışlardan sonra en az olası kelimesi kalan tahtayı bitir, orada öğrendiklerini diğerlerinde kullan.",
+        "Son haklarını henüz çözemeyeceğin tahtalara harcama: her tahmini cevap olabileceği bir tahtaya yönelt.",
+        "Klavye yamalarını izle: üç tahtada koyu, birinde turuncu olan bir harf sana tam olarak nereye gittiğini söyler.",
+        "Yeni mi öğreniyorsun? Öğret'e bas: Hops hangi tahtaya odaklanman gerektiğini ve bütün ipuçlarına uyan bir kelimeyi söyler. Yardımlı oyunlar da galibiyet sayılır."
+      ],
+      "faq": [
+        [
+          "Dörtlü Kelime Tahmin nasıl oynanır?",
+          "5 harfli bir kelime yaz ve Enter'a bas. Tahmin dört tahtanın hepsinde görünür ve her tahta onu kendi gizli kelimesine göre boyar. Kazanmak için dört kelimenin hepsini 9 denemede bul."
+        ],
+        [
+          "Kaç tahmin hakkın var?",
+          "Dört kelime için 9 hak, sekiz kelime için 13 hak. Bir tahta, onu çözdüğün anda durur."
+        ],
+        [
+          "Günlük bulmaca var mı?",
+          "Evet. Günlük, her gün senin dilinde oynayan herkes için aynı olan dört kelimedir ve GameLake'te bir seri tutar."
+        ],
+        [
+          "Klavye neyi gösterir?",
+          "Her tuşta tahta başına küçük bir yama var: o harfin o tahtada ne yaptığına göre turuncu, turkuaz ya da koyu; bir tahta çözülünce yaması boş kalır."
+        ],
+        [
+          "Quordle ve Octordle gibi mi?",
+          "Aynı fikir: ortak tahminlerle birkaç 5 harfli kelimeyi aynı anda çözmek. GameLake'te 8 dilde kendi kelime listeleri ve ücretsiz bir Günlük bulmaca var."
         ]
       ]
     },
