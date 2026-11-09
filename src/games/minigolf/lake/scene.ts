@@ -288,7 +288,7 @@ export class LakeScene {
     m.white = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.4 });
     m.sand = new THREE.MeshStandardMaterial({ color: "#f3d899", roughness: 1, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
     m.sandIsle = new THREE.MeshStandardMaterial({ color: "#f6dea1", roughness: 1 });
-    m.cup = new THREE.MeshStandardMaterial({ color: "#0f2a1d" });
+    m.cup = new THREE.MeshStandardMaterial({ color: "#0f2a1d", polygonOffset: true, polygonOffsetFactor: -8, polygonOffsetUnits: -8 });
     m.pond = new THREE.MeshStandardMaterial({ color: "#2fb6da", roughness: 0.2, metalness: 0.1, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 });
     m.pondRim = new THREE.MeshStandardMaterial({ color: "#c9b48a", roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
     m.leaf = new THREE.MeshStandardMaterial({ color: "#3fb24a", roughness: 0.8 });
@@ -478,8 +478,18 @@ export class LakeScene {
     tee.position.copy(W3(h.tee.x, h.tee.y, heightAt(h, h.tee.x, h.tee.y) + 0.005));
     this.add(tee, false);
     const ch = heightAt(h, h.cup.x, h.cup.y);
-    const cup = new THREE.Mesh(new THREE.CylinderGeometry(CUP_R, CUP_R, 0.02, 28), this.mats.cup);
-    cup.position.copy(W3(h.cup.x, h.cup.y, ch + 0.006));
+    // the cup follows the ground under it, so a cup at the bottom of a bowl isn't buried by the felt around it
+    const cg = new THREE.CircleGeometry(CUP_R, 28);
+    cg.rotateX(-Math.PI / 2);
+    const cp = cg.attributes.position;
+    for (let k = 0; k < cp.count; k++) {
+      const x = h.cup.x + cp.getX(k);
+      const y = h.cup.y - cp.getZ(k);
+      cp.setY(k, heightAt(h, x, y) - ch + 0.03);
+    }
+    cg.computeVertexNormals();
+    const cup = new THREE.Mesh(cg, this.mats.cup);
+    cup.position.copy(W3(h.cup.x, h.cup.y, ch));
     this.add(cup, false);
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 2.2, 8), this.mats.white);
     pole.position.copy(W3(h.cup.x, h.cup.y, ch + 1.1));
