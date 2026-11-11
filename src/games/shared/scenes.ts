@@ -507,8 +507,9 @@ export const SCENES: Record<string, Scene> = {
   hopsketch: {
     c: ["#1f5e72", "#164656", "#0d2a36"],
     blobs: [
-      [80, -10, 320, "rgba(255, 227, 138, 0.10)"],
-      [10, 4, 280, "rgba(255, 184, 201, 0.07)"],
+      // the cover's sticker colours, faint: sunny yellow and pink
+      [80, -10, 320, "rgba(255, 210, 63, 0.16)"],
+      [10, 4, 280, "rgba(255, 79, 121, 0.09)"],
     ],
     marks: [
       ["sketchq", 4, 94, 120, -10],

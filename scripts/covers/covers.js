@@ -4213,8 +4213,14 @@ function drawtogetherN() {
   return o;
 }
 
-/* ---------- Hopsketch (Guess the Drawing): a sketch pad mid-doodle, a pencil, and the guesses flying in ---------- */
+/* ---------- Hopsketch (Guess the Drawing), chosen 12 Nov: its own sticker look (bold outlines, yellow halftone),
+   a sketchpad with a doodled rocket, a chunky pencil and a guess bubble filling in letters ---------- */
 function hopsketchN() {
+  const d = U("dots");
+  return `<defs><pattern id="${d}" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="2.2" fill="#F2A900" opacity=".55"/></pattern></defs><rect width="400" height="400" fill="#FFD23F"/><rect width="400" height="400" fill="url(#${d})"/><g transform="rotate(-6 200 200)"><rect x="78" y="70" width="250" height="250" rx="22" fill="#1B1B2F" transform="translate(8 10)"/><rect x="78" y="70" width="250" height="250" rx="22" fill="#FFFDF6" stroke="#1B1B2F" stroke-width="8"/><g fill="#1B1B2F"><circle cx="110" cy="66" r="7"/><circle cx="150" cy="66" r="7"/><circle cx="190" cy="66" r="7"/><circle cx="230" cy="66" r="7"/><circle cx="270" cy="66" r="7"/><circle cx="310" cy="66" r="7"/></g><g stroke="#1B1B2F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M203 112 C238 140 246 196 230 238 L176 238 C160 196 168 140 203 112Z" fill="#FF4F79"/><circle cx="203" cy="170" r="16" fill="#3EC6FF"/><path d="M176 222 L150 256 L180 248" fill="#FFD23F"/><path d="M230 222 L256 256 L226 248" fill="#FFD23F"/><path d="M188 244 C192 270 214 270 218 244" fill="#FF8C2B"/></g><path d="M120 290 c10 -8 20 8 30 0 s20 8 30 0" stroke="#1B1B2F" stroke-width="4" fill="none" stroke-linecap="round"/></g><g transform="rotate(38 300 300)"><rect x="230" y="282" width="150" height="34" rx="6" fill="#1B1B2F" transform="translate(5 7)"/><rect x="252" y="282" width="128" height="34" fill="#7ED957" stroke="#1B1B2F" stroke-width="6"/><rect x="352" y="282" width="28" height="34" fill="#FF9FB7" stroke="#1B1B2F" stroke-width="6"/><path d="M252 282 L218 299 L252 316Z" fill="#F7D6A5" stroke="#1B1B2F" stroke-width="6" stroke-linejoin="round"/><path d="M226 295 L218 299 L226 303Z" fill="#1B1B2F"/></g><g transform="rotate(8 92 330)"><path d="M30 300 h110 a18 18 0 0 1 18 18 v28 a18 18 0 0 1 -18 18 h-70 l-22 18 v-18 h-18 a18 18 0 0 1 -18 -18 v-28 a18 18 0 0 1 18 -18Z" fill="#1B1B2F" transform="translate(5 6)"/><path d="M30 300 h110 a18 18 0 0 1 18 18 v28 a18 18 0 0 1 -18 18 h-70 l-22 18 v-18 h-18 a18 18 0 0 1 -18 -18 v-28 a18 18 0 0 1 18 -18Z" fill="#3EC6FF" stroke="#1B1B2F" stroke-width="6"/><g fill="#1B1B2F"><rect x="34" y="344" width="15" height="6" rx="3"/><rect x="54" y="344" width="15" height="6" rx="3"/><rect x="74" y="344" width="15" height="6" rx="3"/><rect x="94" y="344" width="15" height="6" rx="3"/><rect x="114" y="344" width="15" height="6" rx="3"/><rect x="134" y="344" width="15" height="6" rx="3"/></g><text x="41" y="335" text-anchor="middle" font-family="Bric" font-weight="800" font-size="30" fill="#FFFDF6" stroke="#1B1B2F" stroke-width="2">R</text></g><g fill="#FF4F79" stroke="#1B1B2F" stroke-width="4" stroke-linejoin="round"><path d="M340 70 l8 18 18 8 -18 8 -8 18 -8 -18 -18 -8 18 -8z"/></g><g fill="#FFFDF6" stroke="#1B1B2F" stroke-width="4" stroke-linejoin="round"><path d="M50 120 l6 13 13 6 -13 6 -6 13 -6 -13 -13 -6 13 -6z"/></g>`;
+}
+/* ---------- Hopsketch (Guess the Drawing): a sketch pad mid-doodle, a pencil, and the guesses flying in ---------- */
+function hopsketchOld() {
   let o = bgFill("#1F5E72", "#0D2A36", { light: "#FFE38A", lo: 0.3, lx: 46, ly: 30, vig: 0.32 });
   const pencilLine = (d, c, w, op = 1) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"/>`;
   // the pad, tilted, with a soft shadow
@@ -4631,6 +4637,7 @@ const COVERS = {
 // earlier designs kept for reference, and drafts not yet chosen
 void wordsearch, void crossword, void tictactoe, void connect4, void chess, void solitaire, void spider, void freecell, void mahjong, void g2048, void wordguess, void bubbleshooter, void jigsaw, void reversi, void watersort, void dominoes, void memory, void snake, void snakeN, void nonograms, void wordladder;
 void checkers;
+void hopsketchOld;
 void airhockeyLake;
 void bubbleshooterN;
 void brickbreakerLake, void pingpong, void brickbreakerSunB, void heartsOld, void spadesOld, void beloteOld, void pinochleOld, void batakOld, void batakB, void batakC, void batakD, void burracoA, void burracoB, void burracoC, void burracoD, void burracoE, void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
