@@ -17,7 +17,7 @@
  * Coordinates: the table uses the engine's world with seat 0 at the bottom. A seat-1 browser draws
  * itself at the bottom too, so its positions are turned round (x → W − x, y → H − y) both ways.
  */
-import { GOAL_W, H, MALLET_R, PUCK_CAP, PUCK_R, W, WIN_SCORE, predict, servePoint } from "./engine";
+import { GOAL_W, H, MALLET_R, PUCK_CAP, PUCK_R, W, WIN_SCORE, predict, servePoint, SPIN_FADE } from "./engine";
 
 export const LIVE_HZ = 30;
 /** The online puck's top speed. */
@@ -118,7 +118,7 @@ export function glide(p: PuckRep, ms: number): { x: number; y: number; vx: numbe
     if (q.y < 0 || q.y > H) return { ...q, spin: 0, goal: q.y < 0 ? 0 : 1, goalAt: p.t + q.t * 1000 };
   }
   const e = path[path.length - 1] ?? { x: p.x, y: p.y, vx: p.vx, vy: p.vy };
-  return { x: e.x, y: e.y, vx: e.vx, vy: e.vy, spin: p.spin * Math.exp(-1.6 * secs), goal: null, goalAt: 0 };
+  return { x: e.x, y: e.y, vx: e.vx, vy: e.vy, spin: p.spin * Math.exp(-SPIN_FADE * secs), goal: null, goalAt: 0 };
 }
 
 /** A player's message. Returns a reply for that player only (clock sync), or null. */

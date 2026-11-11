@@ -158,7 +158,8 @@ nothing Israel-related). Table options `laps` (turns each) and `secs`.
 Real-time (`src/games/airhockey/live.ts`, plugin `tables/src/plugins/airhockey.ts`): each player's browser runs the puck while it is
 on their half and reports it; the other screen glides it from the last report (`predict`, spin-aware). The table only accepts a report
 from the half the puck is on, hits near that player's mallet history and glides that match the physics; a goal counts on the
-defender's `goal` message or after `GRACE_MS` of the table's own glide going in. Test protocol changes with a two-client latency
+defender's `goal` message or after `GRACE_MS` of the table's own glide going in. Aim (12 Nov 2026): a hit takes part of the mallet's sideways sweep (`GRIP`), so the puck goes where you swing; spin is
+small and fades fast (`SPIN_K`, `SPIN_MAX`, `SPIN_FADE`, shared by `predict` and `glide`). Test protocol changes with a two-client latency
 simulation (bots, 1–200 ms) before shipping.
 
 ## Page weight

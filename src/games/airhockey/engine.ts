@@ -44,10 +44,19 @@ const E_MALLET = 0.88;
 const E_WALL = 0.9;
 /** Gentle air drag: the puck keeps gliding but slowly settles. Per second. */
 const DRAG = 0.22;
-/** Spin from a mallet's sweep across the puck (rad/s per unit/s), its cap and how fast it fades. */
-const SPIN_K = 0.0011;
-const SPIN_MAX = 2.4;
-const SPIN_FADE = 1.6;
+/**
+ * Spin from a mallet's sweep across the puck (rad/s per unit/s), its cap and how fast it fades. Kept small
+ * (12 Nov 2026): a big curve made shots go anywhere but where they were aimed. A hard sideways swipe still
+ * bends the puck a little, and the bend is gone within about a second.
+ */
+const SPIN_K = 0.00025;
+const SPIN_MAX = 0.7;
+export const SPIN_FADE = 3.2;
+/**
+ * Grip: how much of the mallet's sideways motion (along the contact) the puck takes on. With none, the puck
+ * only bounced off the contact normal, so a swing's direction barely mattered; with grip it goes the way you swing.
+ */
+const GRIP = 0.45;
 /** A hit this close to the top speed is a power shot (it glows for POWER_T ticks). */
 const POWER_AT = 0.86;
 const POWER_T = Math.round(HZ * 0.7);
@@ -327,6 +336,11 @@ function movePuck(
       if (vn < 0) {
         p.vx -= (1 + E_MALLET) * vn * nx;
         p.vy -= (1 + E_MALLET) * vn * ny;
+        // the puck takes on part of the mallet's motion along the contact, so it follows the swing
+        const tx = -ny, ty = nx;
+        const vtRel = rvx * tx + rvy * ty;
+        p.vx -= GRIP * vtRel * tx;
+        p.vy -= GRIP * vtRel * ty;
         // the mallet sweeping across the puck sets it spinning
         const vt = m.vx * -ny + m.vy * nx;
         p.spin = clamp(p.spin * 0.3 - vt * SPIN_K, -SPIN_MAX, SPIN_MAX);
