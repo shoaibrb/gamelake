@@ -254,7 +254,7 @@ const article: TranslatedArticle = {
             "**Parti dalle forme.** Quasi tutto è fatto di cerchi, scatole e triangoli. Disegna prima quelli, poi aggiungi i dettagli.",
             "**Prima linee leggere.** Tieni chiaro il primo schizzo, così puoi ridisegnarci sopra senza cancellare.",
             "**Prima il grande, poi il piccolo.** Riempi le aree grandi e lascia i dettagli per la fine.",
-            "**Sfuma.** Sul telefono un pennello morbido e lo sfumino rendono le ombre morbide.",
+            "**Riempi, poi ombreggia.** Riempi una forma con un tocco, poi ripassa un lato con il pennarello trasparente di un colore più scuro per un'ombra morbida.",
             "**Piccolo e veloce.** Dieci disegni piccoli ti insegnano più di uno grande.",
           ],
         },

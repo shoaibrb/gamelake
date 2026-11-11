@@ -134,9 +134,9 @@ const article: TranslatedArticle = {
           type: "ol",
           items: [
             "Scegli **Online**, tocca **Sfida un amico** e manda il link al partner. Niente account, niente app.",
-            "Scegli un pennello: matita e penna a inchiostro per le linee, acquerello e colore a olio per il colore, lo sfumino per ammorbidire.",
+            "Scegli uno strumento: la penna per le linee, il pennarello trasparente o il riempimento per il colore, i timbri per cuori e stelle.",
             "Dipingete insieme. Annulla toglie solo i tuoi tratti.",
-            "Vuoi proteggere la tua parte? Spegni *può cancellare i miei tratti* e la gomma del partner non toccherà il tuo colore.",
+            "Senza idee? Tocca **Un'idea?** e Hops vi suggerisce qualcosa da disegnare insieme.",
             "Tocca **Salva** per tenere l'immagine sul telefono. Non viene caricato niente.",
           ],
         },
@@ -185,7 +185,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Bisogna saper disegnare?",
-      "No. Idee facili come due tazze, due nuvole o una casetta richiedono pochi tratti. Pennelli come l'acquerello e lo sfumino rendono le forme semplici morbide e finite.",
+      "No. Idee facili come due tazze, due nuvole o una casetta richiedono pochi tratti. Riempi una forma con un tocco e aggiungi qualche timbro: anche un disegno semplice sembra finito.",
     ],
   ],
   related: ["date-night-ideas-at-home", "long-distance-relationship-games", "card-games-for-couples"],

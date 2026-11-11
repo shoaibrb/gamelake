@@ -332,25 +332,25 @@ const es: GuideSet = {
     },
     drawtogether: {
       intro:
-        "Juega gratis a Dibujar juntos: dos personas pintan un mismo cuadro a la vez, cada una en su móvil u ordenador, y ven los trazos del otro aparecer en directo. Pinceles reales como acuarela, óleo, lápiz y aerógrafo, pintura húmeda que se mezcla con lo que ya hay y un enlace de invitación gratis, sin registro. También puedes pintar a solas en este dispositivo y guardar la imagen.",
+        "Juega gratis a Dibujar juntos: dos personas dibujan un mismo cuadro a la vez, cada una en su móvil u ordenador, y ven los trazos del otro aparecer en directo. Herramientas sencillas y rápidas (lápiz, rotulador transparente, cera, arcoíris, sellos y relleno) que van fluidas por muy detallado que sea el dibujo, y un enlace de invitación gratis sin registrarse. También puedes dibujar a solas en este dispositivo y guardar la imagen.",
       howTo: [
         "Elige Online, crea una mesa y envía el enlace a tu pareja. Cuando lo abra, estarán en el mismo lienzo.",
-        "Elige un pincel bajo el lienzo y luego un color de la rueda, de una paleta o directamente del cuadro.",
+        "Elige una herramienta debajo del lienzo: Lápiz, Rotulador, Cera, Arcoíris, Sellos, Goma o Rellenar. Luego toca un color, o el último para mezclar el tuyo.",
         "Pinta con el dedo, el ratón o un lápiz. Los trazos de tu pareja aparecen mientras los dibuja, con su nombre junto a su pincel.",
-        "Deshacer solo quita tus trazos. En Lienzo y detalles eliges si tu pareja puede borrar tu pintura y qué papel usar.",
+        "Deshacer solo quita tus propias líneas. Con el botón de menú cambias el papel o empiezas un lienzo nuevo (online, los dos tienen que decir que sí).",
         "Toca Guardar para conservar el cuadro terminado en tu dispositivo. No se sube nada.",
       ],
       tips: [
-        "Empieza con formas grandes y suaves con Acuarela o Redondo suave, y añade los detalles encima con la Pluma de tinta o el Lápiz.",
-        "Usa el Difuminador donde se juntan dos colores para cielos y piel suaves; el Óleo con más Humedad se mezcla al arrastrarlo.",
-        "Acércate con dos dedos para los detalles y toca Ajustar para ver de nuevo todo el cuadro.",
+        "Colorea primero las zonas grandes con el Rotulador transparente y luego dibuja los contornos encima con el Lápiz.",
+        "Dibuja una forma cerrada con el Lápiz y rellénala con un toque. Los Sellos reparten corazones, estrellas o flores a lo largo de una línea.",
+        "Amplía con dos dedos para los detalles pequeños y toca el porcentaje para volver a ver todo el dibujo.",
         "¿Sin ideas? Toca ¿Una idea? y Hops les propone algo para pintar juntos.",
         "Repártanse el trabajo: uno pinta el fondo y el otro lo que va delante. Es una forma divertida de hablar sin palabras.",
       ],
       faq: [
         ["¿Pueden dos personas dibujar en el mismo lienzo online?", "Sí. Elige **Online**, crea una mesa y envía el enlace. Cada uno pinta en su dispositivo y ven los trazos del otro mientras se dibujan, sin cuenta ni app."],
         ["¿Dibujar juntos es gratis?", "Sí, es gratis en el navegador del móvil, la tableta o el ordenador. No hay compras ni nada que instalar."],
-        ["¿Mi pareja puede borrar mi dibujo?", "Solo si lo permites. En **Lienzo y detalles** desactiva *puede borrar mis trazos* y su goma no tocará tu pintura. Deshacer nunca quita los trazos del otro."],
+        ["¿Mi pareja puede deshacer mis líneas?", "No. Deshacer solo quita tus propias líneas, nunca las de la otra persona. Los dos pueden usar la goma en cualquier parte del dibujo, igual que en papel."],
         ["¿Cómo guardo nuestro dibujo?", "Toca **Guardar**. La imagen se crea en tu dispositivo, con el papel elegido, y se guarda o se comparte desde ahí. No se sube a ningún sitio."],
         ["¿Qué pasa si mi pareja se va?", "El cuadro se queda. Puedes seguir pintando a solas o invitarla de nuevo y la mesa nueva empieza con el mismo cuadro."],
       ],

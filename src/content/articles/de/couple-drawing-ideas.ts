@@ -134,9 +134,9 @@ const article: TranslatedArticle = {
           type: "ol",
           items: [
             "Wähl **Online**, tippe auf **Mit Freunden spielen** und schick deinem Schatz den Link. Ohne Konto und ohne App.",
-            "Such dir einen Pinsel aus: Bleistift und Tuschestift für Linien, Aquarell und Ölfarbe für Farbe, den Verwischer für weiche Übergänge.",
+            "Such dir ein Werkzeug aus: den Stift für Linien, den durchscheinenden Marker oder Füllen für Farbe, Stempel für Herzen und Sterne.",
             "Malt gleichzeitig. Rückgängig nimmt nur deine eigenen Striche zurück.",
-            "Willst du deinen Teil schützen? Schalte *darf meine Striche radieren* aus, dann lässt der Radiergummi deines Schatzes deine Farbe in Ruhe.",
+            "Keine Idee? Tipp auf **Eine Idee?** und Hops schlägt euch etwas zum Zeichnen vor.",
             "Tippe auf **Speichern**, um das Bild auf deinem Handy zu behalten. Es wird nichts hochgeladen.",
           ],
         },
@@ -185,7 +185,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Muss man gut zeichnen können?",
-      "Nein. Einfache Motive wie zwei Tassen, zwei Wolken oder ein kleines Haus brauchen nur ein paar Striche. Pinsel wie Aquarell und der Verwischer lassen einfache Formen weich und fertig aussehen.",
+      "Nein. Einfache Motive wie zwei Tassen, zwei Wolken oder ein kleines Haus brauchen nur ein paar Striche. Füll eine Form mit einem Tipp und setz ein paar Stempel dazu, schon sieht auch ein einfaches Bild fertig aus.",
     ],
   ],
   related: ["date-night-ideas-at-home", "long-distance-relationship-games", "card-games-for-couples"],

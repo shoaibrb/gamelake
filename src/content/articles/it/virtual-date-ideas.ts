@@ -112,7 +112,7 @@ const article: TranslatedArticle = {
             "Scegliete un orario e la stessa bevanda e gli stessi stuzzichini, così sembra di essere allo stesso tavolo.",
             "Uno apre [Disegnare insieme](/it/giochi/disegnare-insieme/), sceglie **Online**, tocca **Sfida un amico** e manda il link. L'altro lo tocca e siete sulla stessa tela.",
             "Decidete cosa dipingere. Niente idee? Toccate **Un'idea?** e Hops vi suggerisce qualcosa, come un tramonto sull'acqua o una casa dove vi piacerebbe vivere.",
-            "Dividetevi il lavoro: uno dipinge lo sfondo con l'**Acquerello**, l'altro i dettagli con la **Penna a inchiostro**. Dove i colori si incontrano usate lo **Sfumino**.",
+            "Dividetevi il lavoro: uno colora lo sfondo con il **Pennarello**, l'altro disegna i dettagli con la **Penna**. Finite con qualche **Timbro**.",
             "Dipingete per 30-45 minuti chiacchierando. Annulla toglie solo i tuoi tratti, quindi nessuno cancella per sbaglio il lavoro dell'altro.",
             "Toccate **Salva** per tenere il quadro. Viene creato sul tuo telefono e non viene caricato niente."
           ]

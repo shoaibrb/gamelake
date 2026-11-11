@@ -112,7 +112,7 @@ const article: TranslatedArticle = {
             "Bir saat ve aynı içeceği, aynı atıştırmalığı seçin; aynı masadaymış gibi hissedin.",
             "Biriniz [Birlikte Çiz](/tr/oyunlar/birlikte-ciz/)'i açsın, **Çevrimiçi**'yi seçsin, **Arkadaşınla oyna**'ya dokunup bağlantıyı göndersin. Öteki dokunduğunda aynı tuvaldesiniz.",
             "Ne boyayacağınıza karar verin. Fikir yoksa **Fikir mi lazım?**'a dokunun; Hops su üzerinde gün batımı ya da yaşamak isteyeceğiniz bir ev gibi bir öneri yapar.",
-            "İşi bölüşün: biri arka planı **Suluboya** ile, öteki ayrıntıları **Mürekkep kalemi** ile boyasın. Renklerin birleştiği yerde **Karıştırıcı**'yı kullanın.",
+            "İşi bölüşün: biri arka planı **Keçeli kalem** ile boyasın, öteki ayrıntıları **Kalem** ile çizsin. Birkaç **Damga** ile bitirin.",
             "Sohbet ederken 30-45 dakika boyayın. Geri al yalnızca kendi çizgilerini geri alır; kimse yanlışlıkla ötekinin emeğini silmez.",
             "Resmi saklamak için **Kaydet**'e dokunun. Resim telefonunuzda oluşturulur, hiçbir şey yüklenmez."
           ]

@@ -111,7 +111,7 @@ const article: Article = {
             "Pick a time and the same drink and snack, so it feels like one table.",
             "One of you opens [Draw Together](/games/draw-together/), chooses **Online**, taps **Play a friend** and sends the link. The other taps it and you're on the same canvas.",
             "Choose what to paint. Stuck? Tap **Need an idea?** for a suggestion, like a sunset over water or a house you'd love to live in.",
-            "Split the work: one paints the background with **Watercolour**, the other the details with the **Ink pen**. Use the **Blender** where your colours meet.",
+            "Split the work: one colours the background with the **Marker**, the other draws the details with the **Pen**. Finish with a few **Stamps**.",
             "Paint for 30 to 45 minutes while you talk. Undo only takes back your own lines, so nobody erases the other's work by mistake.",
             "Tap **Save** to keep the picture. It's made on your phone and nothing is uploaded."
           ]

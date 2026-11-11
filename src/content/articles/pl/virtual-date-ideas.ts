@@ -112,7 +112,7 @@ const article: TranslatedArticle = {
             "Wybierzcie godzinę oraz ten sam napój i przekąskę, żeby poczuć się jak przy jednym stole.",
             "Jedno otwiera [Rysujcie razem](/pl/gry/rysujcie-razem/), wybiera **Online**, dotyka **Zagraj ze znajomym** i wysyła link. Drugie go dotyka i jesteście na tym samym płótnie.",
             "Zdecydujcie, co malujecie. Brak pomysłu? Dotknijcie **Potrzebujesz pomysłu?**, a Hops coś podsunie, na przykład zachód słońca nad wodą albo dom, w którym chcielibyście mieszkać.",
-            "Podzielcie się pracą: jedno maluje tło **Akwarelą**, drugie szczegóły **Piórem z tuszem**. Tam, gdzie spotykają się wasze kolory, użyjcie **Rozcieracza**.",
+            "Podzielcie się pracą: jedno koloruje tło **Markerem**, drugie rysuje szczegóły **Piórem**. Na koniec kilka **Stempli**.",
             "Malujcie 30–45 minut i rozmawiajcie. Cofnij usuwa tylko twoje linie, więc nikt przez przypadek nie zetrze pracy drugiej osoby.",
             "Dotknijcie **Zapisz**, by zachować obraz. Powstaje na twoim telefonie i nic nie jest wysyłane."
           ]

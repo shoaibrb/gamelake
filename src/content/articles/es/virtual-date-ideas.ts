@@ -112,7 +112,7 @@ const article: TranslatedArticle = {
             "Elijan una hora y la misma bebida y botana, para que se sienta como una sola mesa.",
             "Uno abre [Dibujar juntos](/es/juegos/dibujar-juntos/), elige **En línea**, toca **Jugar con un amigo** y manda el enlace. El otro lo toca y ya están en el mismo lienzo.",
             "Decidan qué pintar. ¿Sin ideas? Toquen **¿Una idea?** y Hops les sugiere algo, como un atardecer sobre el agua o la casa donde les encantaría vivir.",
-            "Repártanse el trabajo: uno pinta el fondo con **Acuarela** y el otro los detalles con la **Pluma de tinta**. Usen el **Difuminador** donde se juntan sus colores.",
+            "Repártanse el trabajo: uno colorea el fondo con el **Rotulador** y el otro dibuja los detalles con el **Lápiz**. Terminen con unos **Sellos**.",
             "Pinten de 30 a 45 minutos mientras charlan. Deshacer solo quita tus propios trazos, así que nadie borra por error el trabajo del otro.",
             "Toquen **Guardar** para quedarse con el cuadro. Se crea en tu móvil y no se sube nada."
           ]

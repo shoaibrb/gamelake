@@ -166,12 +166,15 @@ export class Table extends DurableObject<Env> {
     return PLUGINS[s.game] as LivePlugin<unknown>;
   }
 
-  /** Live games: tick the game and send every seat its snapshot, until the round ends. */
+  /** Live games: tick the game and send every seat its snapshot, until the round ends. Games with
+   *  `hz: 0` have no clock: they step only when a message arrives (see `liveStep`), so an idle table sleeps. */
   private startLive() {
     if (this.liveTimer) clearInterval(this.liveTimer);
+    this.liveTimer = null;
     const s0 = this.s;
     if (!s0) return;
     const plug = this.livePlugin(s0);
+    if (!plug.hz) return;
     this.liveTimer = setInterval(() => {
       const s = this.s;
       if (!s || s.status !== "playing" || metaOf(s.game).kind !== "live" || s.g === null) {
@@ -179,23 +182,37 @@ export class Table extends DurableObject<Env> {
         this.liveTimer = null;
         return;
       }
-      const now = Date.now();
-      const changed = plug.tick(s.g, now, rand, this.ctxOf(s));
-      for (const ws of this.ctx.getWebSockets()) {
-        const seat = s.seats.findIndex((p) => p?.uid === this.ctx.getTags(ws)[0]);
-        if (seat < 0) continue;
-        try {
-          ws.send(JSON.stringify({ t: "live", d: plug.snap(s.g, seat, now) } satisfies ServerMsg));
-        } catch {
-          /* socket went away */
-        }
+      this.liveStep(s);
+    }, 1000 / plug.hz);
+  }
+
+  /** One step of a live game: tick, send every seat its snapshot (if it has one), save when it changed. */
+  private liveStep(s: State) {
+    const plug = this.livePlugin(s);
+    const now = Date.now();
+    const changed = plug.tick(s.g, now, rand, this.ctxOf(s));
+    for (const ws of this.ctx.getWebSockets()) {
+      const seat = s.seats.findIndex((p) => p?.uid === this.ctx.getTags(ws)[0]);
+      if (seat < 0) continue;
+      try {
+        if (plug.hz) ws.send(JSON.stringify({ t: "live", d: plug.snap(s.g, seat, now) } satisfies ServerMsg));
+        else
+          // no clock to send the rest later: everything waiting goes now, a few messages if it's long
+          for (let k = 0; k < 400; k++) {
+            const d = plug.snap(s.g, seat, now);
+            if (d === null) break;
+            ws.send(JSON.stringify({ t: "live", d } satisfies ServerMsg));
+          }
+      } catch {
+        /* socket went away */
       }
-      if (!changed) return;
+    }
+    if (changed) {
       const res = plug.result(s.g);
       if (res) this.finish(s, res.winner, res.winner === "draw" ? "draw" : "win");
       void this.save();
       this.broadcast();
-    }, 1000 / plug.hz);
+    } else if (!plug.hz && plug.flushAt?.(s.g) != null) void this.schedule();
   }
 
   async fetch(req: Request): Promise<Response> {
@@ -442,8 +459,11 @@ export class Table extends DurableObject<Env> {
       case "live": {
         // many times a second: answered straight away, never saved or broadcast on its own
         if (meta.kind !== "live" || s.status !== "playing" || s.g === null) return;
-        const reply = this.livePlugin(s).input(s.g, seat, m.d, Date.now());
+        const plug = this.livePlugin(s);
+        const reply = plug.input(s.g, seat, m.d, Date.now());
         if (reply) send({ t: "live", d: reply });
+        // a game without a clock answers everyone at once
+        if (!plug.hz) this.liveStep(s);
         return;
       }
       case "move": {
@@ -617,6 +637,11 @@ export class Table extends DurableObject<Env> {
       for (const p of s.seats) if (p?.awaySince && !p.bot) t.push(p.awaySince + AWAY_S * 1000);
       if (s.race?.endsAt) t.push(s.race.endsAt);
       if (s.race && !s.race.endsAt) t.push(s.race.startsAt + 60 * 60 * 1000);
+      // a live game without a clock: save what's waiting a little later
+      if (s.g !== null && metaOf(s.game).kind === "live") {
+        const at = this.livePlugin(s).flushAt?.(s.g);
+        if (at != null) t.push(Math.max(Date.now() + 200, at));
+      }
     }
     if (s.status === "waiting") t.push(s.createdAt + 60 * 60 * 1000);
     if (s.status === "over" || s.status === "closed") t.push(Date.now() + 30 * 60 * 1000);
@@ -665,6 +690,10 @@ export class Table extends DurableObject<Env> {
           }
           if (s.status === "playing") this.afterTurn(s);
         }
+      } else if (meta.kind === "live" && s.g !== null) {
+        const plug = this.livePlugin(s);
+        const at = plug.flushAt?.(s.g);
+        if (at != null && now >= at) plug.tick(s.g, now, rand, this.ctxOf(s));
       } else if (s.race) {
         if (s.race.endsAt && now >= s.race.endsAt) this.settleScore(s);
         else if (!s.race.endsAt && now >= s.race.startsAt + 60 * 60 * 1000) this.finish(s, "draw", "timeout");

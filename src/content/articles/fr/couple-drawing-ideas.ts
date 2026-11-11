@@ -134,9 +134,9 @@ const article: TranslatedArticle = {
           type: "ol",
           items: [
             "Choisissez **En ligne**, touchez **Jouer avec un ami** et envoyez le lien à l'autre. Sans compte ni appli.",
-            "Choisissez un pinceau : crayon et plume à encre pour les traits, aquarelle et peinture à l'huile pour la couleur, l'estompe pour adoucir.",
+            "Choisissez un outil : le stylo pour les traits, le feutre transparent ou le remplissage pour la couleur, les tampons pour les cœurs et les étoiles.",
             "Peignez en même temps. Annuler ne retire que vos propres traits.",
-            "Envie de protéger votre partie ? Désactivez *peut effacer mes traits* : la gomme de l'autre épargnera votre peinture.",
+            "En panne d'idée ? Touchez **Une idée ?** et Hops vous propose quelque chose à dessiner à deux.",
             "Touchez **Enregistrer** pour garder l'image sur votre téléphone. Rien n'est envoyé en ligne.",
           ],
         },
@@ -185,7 +185,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Faut-il savoir dessiner ?",
-      "Non. Des idées faciles comme deux tasses, deux nuages ou une petite maison ne demandent que quelques traits. L'aquarelle et l'estompe rendent les formes simples douces et finies.",
+      "Non. Des idées faciles comme deux tasses, deux nuages ou une petite maison ne demandent que quelques traits. Remplissez une forme d'un toucher, ajoutez quelques tampons, et même un dessin simple a l'air fini.",
     ],
   ],
   related: ["date-night-ideas-at-home", "long-distance-relationship-games", "card-games-for-couples"],

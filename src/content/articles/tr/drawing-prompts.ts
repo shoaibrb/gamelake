@@ -254,7 +254,7 @@ const article: TranslatedArticle = {
             "**Şekillerle başla.** Neredeyse her şey daire, kutu ve üçgendir. Önce onları çiz, sonra ayrıntıları ekle.",
             "**Önce hafif çizgiler.** İlk taslağı silik çiz ki üstünden silmeden çizebilesin.",
             "**Önce büyük, sonra küçük.** Büyük alanları doldur, ayrıntıları sona bırak.",
-            "**Karıştırıcıyla yumuşat.** Telefonda yumuşak fırça ve karıştırıcı gölgeleri pürüzsüz gösterir.",
+            "**Doldur, sonra gölgele.** Bir şekli tek dokunuşla doldur, sonra bir kenarından daha koyu renkte yarı saydam keçeli kalemle geçerek yumuşak bir gölge ver.",
             "**Küçük ve hızlı çiz.** On küçük çizim, tek büyük çizimden daha çok şey öğretir.",
           ],
         },

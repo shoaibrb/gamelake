@@ -332,25 +332,25 @@ const en: GuideSet = {
     },
     drawtogether: {
       intro:
-        "Play Draw Together free online: two people paint one picture at the same time, each on their own phone or computer, and see each other's lines appear live. Real brushes like watercolour, oil paint, pencil and an airbrush, wet paint that blends with what's already there, and a free invite link with no sign-up. You can also paint on your own on this device and save the picture.",
+        "Play Draw Together free online: two people draw one picture at the same time, each on their own phone or computer, and see each other's lines appear live. Simple, quick tools (pen, see-through marker, crayon, rainbow, stamps and fill) that stay smooth however detailed the drawing gets, and a free invite link with no sign-up. You can also draw on your own on this device and save the picture.",
       howTo: [
         "Choose Online, create a table and send your partner the link. When they open it you're both on the same canvas.",
-        "Pick a brush under the canvas, then a colour from the wheel, a palette or straight from the picture.",
+        "Pick a tool under the canvas: Pen, Marker, Crayon, Rainbow, Stamps, Eraser or Fill. Then tap a colour, or the last one to mix your own.",
         "Paint with your finger, a mouse or a stylus. Your partner's lines show up as they draw them, with their name next to their pen.",
-        "Undo only takes back your own lines. In Canvas and detail you can choose whether your partner may erase your paint, and pick the paper.",
+        "Undo only takes back your own lines. The menu button lets you change the paper or start a fresh canvas (online, you both say yes first).",
         "Tap Save to keep the finished picture on your device. Nothing is uploaded.",
       ],
       tips: [
-        "Lay in big soft shapes first with Watercolour or Soft round, then add details on top with Ink pen or Pencil.",
-        "Use the Blender where two colours meet for smooth skies and skin; Oil paint with more Wetness mixes as you push it.",
-        "Zoom in with two fingers for small details and tap Fit to see the whole painting again.",
+        "Colour big areas with the see-through Marker first, then draw the outlines on top with the Pen.",
+        "Draw a closed shape with the Pen and fill it in one tap. Stamps scatter hearts, stars or flowers along a line.",
+        "Zoom in with two fingers for small details and tap the percentage to see the whole picture again.",
         "Stuck for an idea? Tap Need an idea? and Hops suggests something to paint together.",
         "Split the work: one paints the background, the other the thing in front. It's a fun way to talk without talking.",
       ],
       faq: [
         ["Can two people draw on the same canvas online?", "Yes. Choose **Online**, create a table and send the link. You each paint on your own device and see each other's strokes as they're drawn, with no account or app."],
         ["Is Draw Together free?", "Yes, it's free in your browser on phones, tablets and computers. There are no in-app purchases and nothing to install."],
-        ["Can my partner erase my drawing?", "Only if you let them. In **Canvas and detail** switch off *can erase my lines* and their eraser leaves your paint alone. Undo never removes the other person's lines."],
+        ["Can my partner undo my lines?", "No. Undo only takes back your own lines, never the other person's. You can both use the eraser anywhere on the picture, just like on paper."],
         ["How do I save our drawing?", "Tap **Save**. The picture is made on your device, with the paper you chose, and saved or shared from there. It isn't uploaded anywhere."],
         ["What happens if my partner leaves?", "The painting stays. You can keep painting on your own, or invite them again and the new table starts with the same picture."],
       ],

@@ -134,9 +134,9 @@ const article: TranslatedArticle = {
           type: "ol",
           items: [
             "**Çevrimiçi**'yi seç, **Arkadaşınla oyna**'ya dokun ve bağlantıyı partnerine gönder. Hesap da uygulama da gerekmez.",
-            "Bir fırça seç: çizgiler için kurşun kalem ve mürekkep kalemi, renk için suluboya ve yağlı boya, yumuşatmak için karıştırıcı.",
+            "Bir araç seç: çizgiler için kalem, renk için yarı saydam keçeli kalem ya da doldurma, kalp ve yıldızlar için damgalar.",
             "Aynı anda boyayın. Geri al yalnızca senin çizgilerini geri alır.",
-            "Kendi kısmını korumak mı istiyorsun? *Çizgilerimi silebilir*'i kapat; partnerinin silgisi boyana dokunmaz.",
+            "Aklına bir şey gelmiyor mu? **Fikir mi lazım?**'a dokun, Hops birlikte çizecek bir şey önersin.",
             "Resmi telefonunda saklamak için **Kaydet**'e dokun. Hiçbir şey yüklenmez.",
           ],
         },
@@ -185,7 +185,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Çizim bilmek gerekir mi?",
-      "Hayır. İki kupa, iki bulut ya da minik bir ev gibi kolay fikirler birkaç çizgiyle olur. Suluboya ve karıştırıcı gibi fırçalar basit şekilleri yumuşak ve bitmiş gösterir.",
+      "Hayır. İki kupa, iki bulut ya da minik bir ev gibi kolay fikirler birkaç çizgiyle olur. Bir şekli tek dokunuşla doldurup birkaç damga ekleyince basit bir çizim bile bitmiş görünür.",
     ],
   ],
   related: ["date-night-ideas-at-home", "long-distance-relationship-games", "card-games-for-couples"],

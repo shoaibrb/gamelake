@@ -112,7 +112,7 @@ const article: TranslatedArticle = {
             "Wählt eine Uhrzeit und dasselbe Getränk und denselben Snack, damit es sich wie ein gemeinsamer Tisch anfühlt.",
             "Einer öffnet [Zusammen malen](/de/spiele/zusammen-malen/), wählt **Online**, tippt auf **Mit Freunden spielen** und schickt den Link. Der andere tippt darauf und ihr seid auf derselben Leinwand.",
             "Entscheidet, was ihr malt. Keine Idee? Tippt auf **Eine Idee?** und Hops schlägt etwas vor, etwa einen Sonnenuntergang am Wasser oder ein Haus, in dem ihr gern wohnen würdet.",
-            "Teilt euch die Arbeit: Einer malt den Hintergrund mit **Aquarell**, der andere die Details mit dem **Tuschestift**. Wo eure Farben sich treffen, hilft der **Verwischer**.",
+            "Teilt euch die Arbeit: Einer malt den Hintergrund mit dem **Marker** aus, der andere zeichnet die Details mit dem **Stift**. Zum Schluss ein paar **Stempel**.",
             "Malt 30 bis 45 Minuten und redet dabei. Rückgängig nimmt nur die eigenen Striche zurück, also löscht niemand aus Versehen die Arbeit des anderen.",
             "Tippt auf **Speichern**, um das Bild zu behalten. Es entsteht auf deinem Handy, es wird nichts hochgeladen."
           ]

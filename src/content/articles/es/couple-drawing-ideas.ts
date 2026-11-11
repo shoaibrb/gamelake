@@ -134,9 +134,9 @@ const article: TranslatedArticle = {
           type: "ol",
           items: [
             "Elige **En línea**, toca **Jugar con un amigo** y envía el enlace a tu pareja. Sin cuenta ni app.",
-            "Elige un pincel: lápiz y pluma de tinta para las líneas, acuarela y óleo para el color, el difuminador para suavizar.",
+            "Elige una herramienta: el lápiz para las líneas, el rotulador transparente o el relleno para el color, los sellos para corazones y estrellas.",
             "Pinten al mismo tiempo. Deshacer solo quita tus propios trazos.",
-            "¿Quieres proteger tu parte? Desactiva *puede borrar mis trazos* y la goma de tu pareja no tocará tu pintura.",
+            "¿Sin ideas? Toca **¿Una idea?** y Hops les propone algo para dibujar juntos.",
             "Toca **Guardar** para quedarte con la imagen en tu móvil. No se sube nada.",
           ],
         },
@@ -185,7 +185,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Hace falta saber dibujar?",
-      "No. Ideas fáciles como dos tazas, dos nubes o una casita necesitan pocas líneas. Pinceles como la acuarela y el difuminador hacen que las formas simples se vean suaves y terminadas.",
+      "No. Ideas fáciles como dos tazas, dos nubes o una casita necesitan pocas líneas. Rellena una forma con un toque y añade unos sellos, y hasta un dibujo sencillo se ve terminado.",
     ],
   ],
   related: ["date-night-ideas-at-home", "long-distance-relationship-games", "card-games-for-couples"],

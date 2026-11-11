@@ -254,7 +254,7 @@ const article: TranslatedArticle = {
             "**Empieza con figuras.** Casi todo son círculos, cajas y triángulos. Trázalos primero y luego agrega detalles.",
             "**Primero líneas suaves.** Haz el primer boceto clarito para poder dibujar encima sin borrar.",
             "**Primero lo grande, luego lo chico.** Rellena las áreas grandes y deja los detalles para el final.",
-            "**Difumina.** En el móvil, un pincel suave y el difuminador hacen que las sombras se vean lisas.",
+            "**Rellena y sombrea.** Rellena una forma con un toque y luego pasa el rotulador transparente en un color más oscuro por un lado para una sombra suave.",
             "**Dibujos chicos y rápidos.** Diez dibujos pequeños te enseñan más que uno grande.",
           ],
         },

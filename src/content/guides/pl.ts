@@ -332,25 +332,25 @@ const pl: GuideSet = {
     },
     drawtogether: {
       intro:
-        "Graj za darmo w Rysujcie razem: dwie osoby malują ten sam obraz w tym samym czasie, każda na swoim telefonie lub komputerze, i widzą na żywo, jak pojawiają się linie drugiej osoby. Prawdziwe pędzle, jak akwarela, farba olejna, ołówek i aerograf, mokra farba, która miesza się z tym, co już jest, i darmowy link z zaproszeniem, bez rejestracji. Możesz też malować sam na tym urządzeniu i zapisać obraz.",
+        "Graj za darmo w Rysujcie razem: dwie osoby rysują ten sam obraz w tym samym czasie, każda na swoim telefonie lub komputerze, i widzą na żywo, jak pojawiają się linie drugiej osoby. Proste, szybkie narzędzia (pióro, półprzezroczysty marker, kredka świecowa, tęcza, stemple i wypełnianie), które działają płynnie, nawet gdy rysunek robi się bardzo szczegółowy, i darmowy link z zaproszeniem bez rejestracji. Możesz też rysować sam na tym urządzeniu i zapisać obrazek.",
       howTo: [
         "Wybierz Online, utwórz stół i wyślij link drugiej osobie. Gdy go otworzy, jesteście na tym samym płótnie.",
-        "Wybierz pędzel pod płótnem, a potem kolor z koła, z palety albo prosto z obrazu.",
+        "Wybierz narzędzie pod płótnem: Pióro, Marker, Kredka świecowa, Tęcza, Stemple, Gumka albo Wypełnij. Potem dotknij koloru albo ostatniego, żeby zmieszać własny.",
         "Maluj palcem, myszką albo rysikiem. Linie drugiej osoby pojawiają się, gdy je rysuje, z jej imieniem przy pędzlu.",
-        "Cofnij usuwa tylko twoje linie. W Płótnie i szczegółach decydujesz, czy druga osoba może ścierać twoją farbę, i wybierasz papier.",
+        "Cofnij zabiera tylko twoje linie. Przyciskiem menu zmienisz papier albo zaczniesz nowe płótno (online oboje musicie się zgodzić).",
         "Dotknij Zapisz, by zachować gotowy obraz na urządzeniu. Nic nie jest wysyłane.",
       ],
       tips: [
-        "Najpierw połóż duże, miękkie kształty Akwarelą albo Miękkim pędzlem, a szczegóły dodaj na wierzchu Piórem z tuszem albo Ołówkiem.",
-        "Użyj Rozcieracza tam, gdzie spotykają się dwa kolory, by uzyskać gładkie niebo i skórę; Farba olejna z większą Wilgotnością miesza się, gdy ją rozprowadzasz.",
-        "Powiększ dwoma palcami, by dopracować szczegóły, i dotknij Dopasuj, by znów zobaczyć cały obraz.",
+        "Najpierw pokoloruj duże obszary półprzezroczystym Markerem, a potem narysuj kontury Piórem na wierzchu.",
+        "Narysuj Piórem zamknięty kształt i wypełnij go jednym dotknięciem. Stemple rozsypują serduszka, gwiazdki albo kwiatki wzdłuż linii.",
+        "Powiększ dwoma palcami drobne szczegóły i dotknij procentów, żeby znów zobaczyć cały rysunek.",
         "Brak pomysłu? Dotknij Potrzebujesz pomysłu?, a Hops podsunie wam coś do wspólnego malowania.",
         "Podzielcie się pracą: jedno maluje tło, drugie to, co z przodu. To fajny sposób, by rozmawiać bez słów.",
       ],
       faq: [
         ["Czy dwie osoby mogą rysować online na jednym płótnie?", "Tak. Wybierz **Online**, utwórz stół i wyślij link. Każde z was maluje na swoim urządzeniu i widzicie linie drugiej osoby, gdy powstają, bez konta i bez aplikacji."],
         ["Czy Rysujcie razem jest za darmo?", "Tak, za darmo w przeglądarce na telefonie, tablecie i komputerze. Bez zakupów i bez instalowania."],
-        ["Czy druga osoba może zetrzeć mój rysunek?", "Tylko jeśli na to pozwolisz. W **Płótnie i szczegółach** wyłącz *może ścierać moje linie*, a jej gumka ominie twoją farbę. Cofnij nigdy nie usuwa linii drugiej osoby."],
+        ["Czy druga osoba może cofnąć moje linie?", "Nie. Cofnij zabiera tylko twoje linie, nigdy linii drugiej osoby. Gumki możecie oboje używać w dowolnym miejscu rysunku, jak na papierze."],
         ["Jak zapisać nasz rysunek?", "Dotknij **Zapisz**. Obraz powstaje na twoim urządzeniu, z wybranym papierem, i stamtąd go zapisujesz lub udostępniasz. Nie jest nigdzie wysyłany."],
         ["Co się stanie, gdy druga osoba wyjdzie?", "Obraz zostaje. Możesz malować dalej sam albo zaprosić ją ponownie, a nowy stół zacznie od tego samego obrazu."],
       ],

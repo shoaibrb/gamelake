@@ -133,9 +133,9 @@ const article: Article = {
           type: "ol",
           items: [
             "Choose **Online**, tap **Play a friend** and send your partner the link. No account, no app.",
-            "Pick a brush: pencil and ink pen for lines, watercolour and oil paint for colour, the blender to soften edges.",
+            "Pick a tool: the pen for lines, the see-through marker or the fill bucket for colour, stamps for hearts and stars.",
             "Paint at the same time. Undo only takes back your own lines.",
-            "Want to protect your part? Switch off *can erase my lines* and your partner's eraser leaves your paint alone.",
+            "Stuck? Tap **Need an idea?** and Hops suggests something to draw together.",
             "Tap **Save** to keep the picture on your phone. Nothing is uploaded.",
           ],
         },
@@ -180,7 +180,7 @@ const article: Article = {
     ],
     [
       "Do we need to be good at drawing?",
-      "No. Easy ideas like two mugs, two clouds or a tiny house need only a few lines. Brushes like watercolour and the blender make simple shapes look soft and finished.",
+      "No. Easy ideas like two mugs, two clouds or a tiny house need only a few lines. Fill a shape in one tap and add a few stamps, and even simple drawings look finished.",
     ],
   ],
   related: ["date-night-ideas-at-home", "long-distance-relationship-games", "card-games-for-couples"],

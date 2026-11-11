@@ -332,25 +332,25 @@ const pt: GuideSet = {
     },
     drawtogether: {
       intro:
-        "Jogue Desenhar juntos grátis: duas pessoas pintam o mesmo quadro ao mesmo tempo, cada uma no seu celular ou computador, e veem os traços uma da outra aparecerem ao vivo. Pincéis de verdade como aquarela, tinta a óleo, lápis e aerógrafo, tinta molhada que se mistura com o que já está lá e um link de convite grátis, sem cadastro. Também dá para pintar sozinho neste aparelho e salvar a imagem.",
+        "Jogue Desenhar juntos grátis: duas pessoas desenham o mesmo quadro ao mesmo tempo, cada uma no seu celular ou computador, e veem os traços uma da outra aparecerem ao vivo. Ferramentas simples e rápidas (caneta, marcador transparente, giz de cera, arco-íris, carimbos e preencher) que continuam fluidas por mais detalhado que fique o desenho, e um link de convite grátis sem cadastro. Você também pode desenhar sozinho neste aparelho e salvar a imagem.",
       howTo: [
         "Escolha Online, crie uma mesa e mande o link para seu par. Quando ele abrir, vocês estão na mesma tela.",
-        "Escolha um pincel embaixo da tela e depois uma cor da roda, de uma paleta ou direto da pintura.",
+        "Escolha uma ferramenta embaixo da tela: Caneta, Marcador, Giz de cera, Arco-íris, Carimbos, Borracha ou Preencher. Depois toque numa cor, ou na última para misturar a sua.",
         "Pinte com o dedo, o mouse ou uma caneta. Os traços do seu par aparecem enquanto ele desenha, com o nome ao lado do pincel.",
-        "Desfazer só tira os seus traços. Em Tela e detalhes você escolhe se seu par pode apagar sua tinta e qual papel usar.",
+        "Desfazer só tira as suas próprias linhas. No botão de menu você troca o papel ou começa uma tela nova (online, os dois precisam dizer sim).",
         "Toque em Salvar para guardar o quadro pronto no seu aparelho. Nada é enviado.",
       ],
       tips: [
-        "Comece com formas grandes e suaves com Aquarela ou Redondo macio e depois faça os detalhes por cima com a Caneta nanquim ou o Lápis.",
-        "Use o Esfumador onde duas cores se encontram para céus e pele suaves; a Tinta a óleo com mais Umidade se mistura ao ser arrastada.",
-        "Aproxime com dois dedos para os detalhes e toque em Ajustar para ver a pintura inteira de novo.",
+        "Pinte primeiro as áreas grandes com o Marcador transparente e depois desenhe os contornos por cima com a Caneta.",
+        "Desenhe uma forma fechada com a Caneta e preencha com um toque. Os Carimbos espalham corações, estrelas ou flores ao longo de uma linha.",
+        "Aproxime com dois dedos para os detalhes pequenos e toque na porcentagem para ver o desenho inteiro de novo.",
         "Sem ideia? Toque em Quer uma ideia? e o Hops sugere algo para vocês pintarem juntos.",
         "Dividam o trabalho: um pinta o fundo, o outro o que fica na frente. É um jeito divertido de conversar sem palavras.",
       ],
       faq: [
         ["Duas pessoas podem desenhar na mesma tela online?", "Sim. Escolha **Online**, crie uma mesa e mande o link. Cada um pinta no seu aparelho e vocês veem os traços um do outro enquanto são feitos, sem conta e sem app."],
         ["Desenhar juntos é grátis?", "Sim, é grátis no navegador do celular, tablet ou computador. Não tem compras nem nada para instalar."],
-        ["Meu par pode apagar meu desenho?", "Só se você deixar. Em **Tela e detalhes** desligue *pode apagar meus traços* e a borracha dele não mexe na sua tinta. Desfazer nunca tira os traços do outro."],
+        ["Meu par pode desfazer as minhas linhas?", "Não. Desfazer só tira as suas próprias linhas, nunca as da outra pessoa. Vocês dois podem usar a borracha em qualquer parte do desenho, como no papel."],
         ["Como salvo nosso desenho?", "Toque em **Salvar**. A imagem é feita no seu aparelho, com o papel escolhido, e salva ou compartilhada dali. Ela não é enviada para lugar nenhum."],
         ["E se meu par sair?", "A pintura fica. Você pode continuar pintando sozinho ou convidar de novo, e a nova mesa começa com o mesmo quadro."],
       ],

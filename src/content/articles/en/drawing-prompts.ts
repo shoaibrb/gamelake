@@ -253,7 +253,7 @@ const article: Article = {
             "**Start with shapes.** Almost everything is circles, boxes and triangles. Sketch those first, then add the details.",
             "**Draw light lines first.** Keep the first sketch faint so you can draw over it without erasing.",
             "**Big shapes, then small ones.** Fill the big areas first and add the details last.",
-            "**Soften with a blender.** On a phone, a soft brush and the blender make shading look smooth.",
+            "**Fill, then shade.** Fill a shape in one tap, then go over one side with the see-through marker in a darker colour for a soft shadow.",
             "**Keep it small and quick.** Ten small drawings teach you more than one big one.",
           ],
         },

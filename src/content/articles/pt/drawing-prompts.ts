@@ -254,7 +254,7 @@ const article: TranslatedArticle = {
             "**Comece pelas formas.** Quase tudo é círculo, caixa e triângulo. Faça essas formas primeiro e depois os detalhes.",
             "**Traços leves primeiro.** Deixe o primeiro esboço clarinho para poder desenhar por cima sem apagar.",
             "**Primeiro o grande, depois o pequeno.** Preencha as áreas grandes e deixe os detalhes para o final.",
-            "**Esfume.** No celular, um pincel macio e o esfumador deixam as sombras suaves.",
+            "**Preencha e sombreie.** Preencha uma forma com um toque e depois passe o marcador transparente numa cor mais escura de um lado para uma sombra suave.",
             "**Desenhos pequenos e rápidos.** Dez desenhos pequenos ensinam mais que um grande.",
           ],
         },

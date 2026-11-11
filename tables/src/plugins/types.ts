@@ -94,7 +94,11 @@ export interface RacePlugin<Sec = unknown, P = unknown> {
  */
 export interface LivePlugin<S = unknown> {
   kind: "live";
+  /** Ticks a second; 0 = no clock: the table steps the game only when a message comes in, and an idle
+   *  table costs nothing (a snap of null then sends nothing to that seat). */
   hz: number;
+  /** Clockless games: when the table should save what's waiting (epoch ms; 0 = now), or null. */
+  flushAt?(s: S): number | null;
   /** `ctx` tells who Hops plays and the table's options (games that need them). */
   init(seats: number, rand: Rand, round: number, now: number, ctx?: TableCtx): S;
   /** A player's message; may return a reply for that player only (e.g. a clock-sync answer). */

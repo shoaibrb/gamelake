@@ -332,25 +332,25 @@ const tr: GuideSet = {
     },
     drawtogether: {
       intro:
-        "Birlikte Çiz'i ücretsiz oyna: iki kişi, her biri kendi telefonunda ya da bilgisayarında aynı resmi aynı anda boyar ve birbirinin çizgilerini canlı olarak görür. Suluboya, yağlı boya, kurşun kalem ve airbrush gibi gerçek fırçalar, alttaki renkle karışan ıslak boya ve üyelik gerektirmeyen ücretsiz bir davet bağlantısı. Bu cihazda tek başına da boyayıp resmi kaydedebilirsin.",
+        "Birlikte Çiz'i ücretsiz oyna: iki kişi, her biri kendi telefonunda ya da bilgisayarında aynı resmi aynı anda çizer ve birbirinin çizgilerini canlı olarak görür. Çizim ne kadar ayrıntılı olursa olsun akıcı kalan basit ve hızlı araçlar (kalem, yarı saydam keçeli kalem, pastel boya, gökkuşağı, damgalar ve doldurma) ve üyelik gerektirmeyen ücretsiz bir davet bağlantısı. Bu cihazda tek başına da çizip resmi kaydedebilirsin.",
       howTo: [
         "Çevrimiçi'yi seç, bir masa aç ve bağlantıyı partnerine gönder. Açtığında ikiniz aynı tuvalde olursunuz.",
-        "Tuvalin altından bir fırça seç, sonra renk çarkından, bir paletten ya da doğrudan resimden bir renk al.",
+        "Tuvalin altından bir araç seç: Kalem, Keçeli kalem, Pastel boya, Gökkuşağı, Damgalar, Silgi ya da Doldur. Sonra bir renge dokun ya da kendi rengini karıştırmak için sonuncusuna.",
         "Parmağınla, fareyle ya da kalemle boya. Partnerinin çizgileri o çizerken görünür, fırçasının yanında adı yazar.",
-        "Geri al yalnızca senin çizgilerini geri alır. Tuval ve ayrıntı'da partnerinin boyanı silip silemeyeceğini ve kâğıdı seçersin.",
+        "Geri al yalnızca senin çizgilerini geri alır. Menü düğmesinden kâğıdı değiştirebilir ya da yeni bir tuvale başlayabilirsin (çevrimiçi ikiniz de evet demelisiniz).",
         "Bitmiş resmi cihazında saklamak için Kaydet'e dokun. Hiçbir şey yüklenmez.",
       ],
       tips: [
-        "Önce Suluboya ya da Yumuşak fırçayla büyük ve yumuşak şekiller yap, ayrıntıları sonra Mürekkep kalemi ya da Kurşun kalemle ekle.",
-        "Yumuşak gökyüzü ve ten için iki rengin birleştiği yerde Karıştırıcı'yı kullan; Islaklığı yüksek Yağlı boya ittikçe karışır.",
-        "Ayrıntılar için iki parmakla yakınlaştır, tüm resmi yeniden görmek için Sığdır'a dokun.",
+        "Önce büyük alanları yarı saydam Keçeli kalemle boya, sonra kenar çizgilerini Kalemle üstüne çiz.",
+        "Kalemle kapalı bir şekil çiz ve tek dokunuşla doldur. Damgalar bir çizgi boyunca kalp, yıldız ya da çiçek serper.",
+        "Küçük ayrıntılar için iki parmakla yakınlaştır, resmin tamamını yeniden görmek için yüzdeye dokun.",
         "Fikir mi yok? Fikir mi lazım?'a dokun, Hops birlikte boyayacak bir şey önersin.",
         "İşi bölüşün: biri arka planı, öteki öndeki şeyi boyasın. Konuşmadan konuşmanın eğlenceli bir yolu.",
       ],
       faq: [
         ["İki kişi çevrimiçi aynı tuvale çizebilir mi?", "Evet. **Çevrimiçi**'yi seç, bir masa aç ve bağlantıyı gönder. Her biriniz kendi cihazında boyar ve birbirinizin fırça darbelerini çizilirken görürsünüz; hesap ya da uygulama gerekmez."],
         ["Birlikte Çiz ücretsiz mi?", "Evet, telefon, tablet ve bilgisayarda tarayıcıda ücretsizdir. Satın alma yok, kurulacak bir şey yok."],
-        ["Partnerim çizimimi silebilir mi?", "Sadece izin verirsen. **Tuval ve ayrıntı**'da *çizgilerimi silebilir*'i kapat, silgisi senin boyana dokunmaz. Geri al asla diğer kişinin çizgilerini kaldırmaz."],
+        ["Partnerim çizgilerimi geri alabilir mi?", "Hayır. Geri al yalnızca kendi çizgilerini geri alır, diğer kişininkileri asla. Kâğıtta olduğu gibi ikiniz de silgiyi resmin her yerinde kullanabilirsiniz."],
         ["Çizimimizi nasıl kaydederim?", "**Kaydet**'e dokun. Resim, seçtiğin kâğıtla senin cihazında oluşturulur ve oradan kaydedilir ya da paylaşılır. Hiçbir yere yüklenmez."],
         ["Partnerim çıkarsa ne olur?", "Resim kalır. Tek başına boyamaya devam edebilir ya da yeniden davet edebilirsin; yeni masa aynı resimle başlar."],
       ],

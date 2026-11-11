@@ -112,7 +112,7 @@ const article: TranslatedArticle = {
             "Escolham um horário e a mesma bebida e petisco, para parecer uma mesa só.",
             "Um abre o [Desenhar juntos](/pt/jogos/desenhar-juntos/), escolhe **Online**, toca em **Jogar com um amigo** e manda o link. O outro toca e vocês já estão na mesma tela.",
             "Decidam o que pintar. Sem ideia? Toquem em **Quer uma ideia?** e o Hops sugere algo, como um pôr do sol na água ou a casa onde vocês adorariam morar.",
-            "Dividam o trabalho: um pinta o fundo com **Aquarela**, o outro os detalhes com a **Caneta nanquim**. Usem o **Esfumador** onde as cores se encontram.",
+            "Dividam o trabalho: um pinta o fundo com o **Marcador**, o outro desenha os detalhes com a **Caneta**. Terminem com alguns **Carimbos**.",
             "Pintem de 30 a 45 minutos enquanto conversam. Desfazer só tira os seus próprios traços, então ninguém apaga o trabalho do outro sem querer.",
             "Toquem em **Salvar** para guardar o quadro. Ele é feito no seu celular e nada é enviado."
           ]

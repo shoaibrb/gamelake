@@ -254,7 +254,7 @@ const article: TranslatedArticle = {
             "**Fang mit Formen an.** Fast alles besteht aus Kreisen, Kästen und Dreiecken. Zeichne die zuerst und dann die Details.",
             "**Erst leichte Linien.** Halte die erste Skizze blass, dann kannst du ohne Radieren darüberzeichnen.",
             "**Erst groß, dann klein.** Füll die großen Flächen zuerst und heb dir die Details für den Schluss auf.",
-            "**Verwischen.** Auf dem Handy machen ein weicher Pinsel und der Verwischer Schatten schön weich.",
+            "**Füllen, dann schattieren.** Füll eine Form mit einem Tipp und geh dann an einer Seite mit dem durchscheinenden Marker in einer dunkleren Farbe darüber, das gibt einen weichen Schatten.",
             "**Klein und schnell.** Zehn kleine Bilder bringen dir mehr als ein großes.",
           ],
         },

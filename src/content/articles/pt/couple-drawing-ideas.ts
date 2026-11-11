@@ -134,9 +134,9 @@ const article: TranslatedArticle = {
           type: "ol",
           items: [
             "Escolha **Online**, toque em **Jogar com um amigo** e mande o link para o seu par. Sem conta e sem app.",
-            "Escolha um pincel: lápis e caneta nanquim para as linhas, aquarela e tinta a óleo para a cor, o esfumador para suavizar.",
+            "Escolha uma ferramenta: a caneta para as linhas, o marcador transparente ou o preencher para a cor, os carimbos para corações e estrelas.",
             "Pintem ao mesmo tempo. Desfazer só tira os seus traços.",
-            "Quer proteger a sua parte? Desligue *pode apagar meus traços* e a borracha do seu par não mexe na sua tinta.",
+            "Sem ideia? Toque em **Quer uma ideia?** e o Hops sugere algo para vocês desenharem juntos.",
             "Toque em **Salvar** para guardar a imagem no celular. Nada é enviado.",
           ],
         },
@@ -185,7 +185,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Precisa saber desenhar?",
-      "Não. Ideias fáceis como duas canecas, duas nuvens ou uma casinha pedem poucos traços. Pincéis como a aquarela e o esfumador deixam formas simples suaves e bonitas.",
+      "Não. Ideias fáceis como duas canecas, duas nuvens ou uma casinha pedem poucos traços. Preencha uma forma com um toque e coloque alguns carimbos, e até um desenho simples fica caprichado.",
     ],
   ],
   related: ["date-night-ideas-at-home", "long-distance-relationship-games", "card-games-for-couples"],

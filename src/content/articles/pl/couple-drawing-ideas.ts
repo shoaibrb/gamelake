@@ -134,9 +134,9 @@ const article: TranslatedArticle = {
           type: "ol",
           items: [
             "Wybierz **Online**, dotknij **Zagraj ze znajomym** i wyślij link drugiej osobie. Bez konta i bez aplikacji.",
-            "Wybierz pędzel: ołówek i pióro z tuszem do linii, akwarelę i farbę olejną do koloru, rozcieracz do zmiękczania.",
+            "Wybierz narzędzie: pióro do linii, półprzezroczysty marker albo wypełnianie do koloru, stemple do serduszek i gwiazdek.",
             "Malujcie jednocześnie. Cofnij usuwa tylko twoje linie.",
-            "Chcesz chronić swoją część? Wyłącz *może ścierać moje linie*, a gumka drugiej osoby ominie twoją farbę.",
+            "Brak pomysłu? Dotknij **Potrzebujesz pomysłu?**, a Hops podsunie wam coś do narysowania.",
             "Dotknij **Zapisz**, by zachować obraz na telefonie. Nic nie jest wysyłane.",
           ],
         },
@@ -185,7 +185,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Czy trzeba umieć rysować?",
-      "Nie. Łatwe pomysły, jak dwa kubki, dwie chmurki czy domek, wymagają kilku kresek. Pędzle takie jak akwarela i rozcieracz sprawiają, że proste kształty wyglądają miękko i na skończone.",
+      "Nie. Łatwe pomysły, jak dwa kubki, dwie chmurki czy domek, wymagają kilku kresek. Wypełnij kształt jednym dotknięciem i dodaj kilka stempli, a nawet prosty rysunek wygląda na skończony.",
     ],
   ],
   related: ["date-night-ideas-at-home", "long-distance-relationship-games", "card-games-for-couples"],

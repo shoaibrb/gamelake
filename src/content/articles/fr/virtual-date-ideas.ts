@@ -112,7 +112,7 @@ const article: TranslatedArticle = {
             "Choisissez une heure et la même boisson, les mêmes amuse-bouches, pour avoir l'impression d'être à la même table.",
             "L'un ouvre [Dessiner à deux](/fr/jeux/dessiner-a-deux/), choisit **En ligne**, touche **Jouer avec un ami** et envoie le lien. L'autre le touche et vous voilà sur la même toile.",
             "Décidez quoi peindre. En panne ? Touchez **Une idée ?** et Hops vous propose un sujet, comme un coucher de soleil sur l'eau ou la maison où vous aimeriez vivre.",
-            "Partagez le travail : l'un peint le fond à l'**Aquarelle**, l'autre les détails à la **Plume à encre**. Passez l'**Estompe** là où vos couleurs se rejoignent.",
+            "Partagez le travail : l'un colorie le fond au **Feutre**, l'autre dessine les détails au **Stylo**. Finissez avec quelques **Tampons**.",
             "Peignez 30 à 45 minutes en discutant. Annuler ne retire que vos propres traits : personne n'efface le travail de l'autre par erreur.",
             "Touchez **Enregistrer** pour garder le tableau. Il est créé sur votre téléphone, rien n'est envoyé en ligne."
           ]

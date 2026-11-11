@@ -1,67 +1,57 @@
 /**
- * Draw Together: two people paint one canvas at the same time, each on their own device.
+ * Draw Together: two people draw one picture at the same time, each on their own device.
  *
  * Shared by the browser and the table server (tables/src/plugins/drawtogether.ts), so keep it free of
- * React and browser APIs. A painting is an ordered log of operations ("ops"): finished strokes, undo and
+ * React and browser APIs. A drawing is an ordered log of operations ("ops"): finished strokes, undo and
  * redo of a stroke, and a fresh canvas. The table puts every finished stroke in one order and both
- * browsers replay the log in that order, so wet paint mixes the same way on both screens.
+ * browsers draw the log in that order, so both screens show the same picture.
  *
  * Online, while a stroke is still being drawn its points travel in small batches (every ~150 ms, never
- * one message per pointer event) and the partner sees a light preview; the stroke joins the log when the
- * pen lifts.
+ * one message per pointer event) and the partner sees it appear; the stroke joins the log when the pen lifts.
+ *
+ * Every tool is a plain line or shape the browser draws in one go (no paint mixing, no per-dab work), so a
+ * stroke costs well under a millisecond however detailed the drawing gets.
  */
 
-/* ---------------- brushes and canvas ---------------- */
+/* ---------------- tools and canvas ---------------- */
 
-export const BRUSHES = ["pencil", "ink", "marker", "water", "oil", "crayon", "air", "soft", "calli", "sparkle", "neon", "blend"] as const;
-/** Tools that make a stroke: the brushes plus the eraser and the fill bucket. */
+/** Drawing tools (the eraser and fill bucket are separate buttons). */
+export const BRUSHES = ["pen", "marker", "crayon", "rainbow", "stamp"] as const;
 export const TOOLS = [...BRUSHES, "eraser", "fill"] as const;
 export type BrushId = (typeof BRUSHES)[number];
 export type ToolId = (typeof TOOLS)[number];
+/** Stamps: heart, star, flower. */
+export const STAMPS = 3;
 
-/** Canvas shapes: pixel size of the painting. Kept near one megapixel so phones replay it quickly. */
-export const SHAPES = { square: [1024, 1024], portrait: [896, 1120], wide: [1280, 720], story: [768, 1366] } as const;
-export type ShapeId = keyof typeof SHAPES;
-export const SHAPE_IDS = Object.keys(SHAPES) as ShapeId[];
-export const isShape = (v: unknown): v is ShapeId => typeof v === "string" && Object.prototype.hasOwnProperty.call(SHAPES, v);
+/** The drawing's size in pixels (square). */
+export const SIZE_PX = 1024;
 
-/** Papers under the paint (drawn below the canvas; the eraser shows the paper again). */
-export const PAPERS = ["smooth", "watercolour", "canvas", "kraft", "night"] as const;
+/** Paper colours under the drawing (the eraser shows the paper again). */
+export const PAPERS = ["paper", "white", "night"] as const;
 export type PaperId = (typeof PAPERS)[number];
 export const isPaper = (v: unknown): v is PaperId => typeof v === "string" && (PAPERS as readonly string[]).includes(v);
 
-/**
- * How a stroke is painted. Every number is 0–100 unless noted.
- * b brush · c colour #rrggbb · w size in canvas px (1–160) · o opacity · h softness (fill: tolerance)
- * g paper grain · wet how much the paint picks up and mixes what is under it · tp taper the ends (0/1)
- * m mirror drawing: 0 off, 1 side to side, 2 four-way (both axes), 3 eight-way (turned and mirrored around the centre)
- */
-export type Head = { b: ToolId; c: string; w: number; o: number; h: number; g: number; wet: number; tp: 0 | 1; m?: Mirror };
-export type Mirror = 0 | 1 | 2 | 3;
+/** How a stroke is drawn: b tool · c colour #rrggbb · w size in canvas px · k stamp kind (0 heart, 1 star, 2 flower). */
+export type Head = { b: ToolId; c: string; w: number; k?: number };
 
 export type StrokeOp = {
   k: "s";
   id: string;
-  /** Seat that painted it (0 on this device). */
+  /** Seat that drew it (0 on this device). */
   s: number;
   hd: Head;
   /** Points: chunks from encodePts joined with "." */
   p: string;
-  /** Eraser only: seats whose paint this eraser leaves alone (they switched "partner can erase my lines" off). */
-  x?: number[];
 };
 export type Op = StrokeOp | { k: "u"; id: string } | { k: "r"; id: string } | { k: "x" };
 
-export const MAX_SIZE = 160;
+export const MIN_SIZE = 2;
+export const MAX_SIZE = 90;
 /** One stroke's points, in characters of the encoded string. */
 export const MAX_STROKE_CHARS = 24_000;
-/** The whole painting at a table, in characters (the table saves its state as one value). */
+/** The whole drawing at a table, in characters (the table saves its state as one value). */
 export const MAX_BYTES = 1_200_000;
 export const MAX_OPS = 9_000;
-/** Strokes between the browser's saved snapshots (undo replays from the nearest one). */
-export const CHECK_EVERY = 24;
-/** Snapshots kept; undo reaches back as far as the oldest one. */
-export const CHECKS_KEPT = 6;
 
 const clamp = (v: unknown, lo: number, hi: number, def: number) => {
   const n = typeof v === "number" && Number.isFinite(v) ? Math.round(v) : def;
@@ -77,13 +67,8 @@ export function cleanHead(raw: unknown): Head | null {
   return {
     b: r.b as ToolId,
     c: r.c.toLowerCase(),
-    w: clamp(r.w, 1, MAX_SIZE, 12),
-    o: clamp(r.o, 1, 100, 100),
-    h: clamp(r.h, 0, 100, 50),
-    g: clamp(r.g, 0, 100, 0),
-    wet: clamp(r.wet, 0, 100, 0),
-    tp: r.tp === 1 ? 1 : 0,
-    ...(r.m === 1 || r.m === 2 || r.m === 3 ? { m: r.m as Mirror } : {}),
+    w: clamp(r.w, MIN_SIZE, MAX_SIZE, 8),
+    ...(r.b === "stamp" ? { k: clamp(r.k, 0, STAMPS - 1, 0) } : {}),
   };
 }
 
@@ -152,28 +137,6 @@ export function decodePts(s: string): { x: number; y: number; p: number }[] {
   return out;
 }
 
-/**
- * The copies a mirrored stroke paints, as functions of a point (canvas w × h). The first copy is the stroke
- * itself. Eight-way turns the stroke a quarter at a time around the centre and mirrors each turn.
- */
-export function mirrorCopies(m: Mirror | undefined, w: number, h: number): ((x: number, y: number) => [number, number])[] {
-  const id = (x: number, y: number): [number, number] => [x, y];
-  if (!m) return [id];
-  const fx = (x: number, y: number): [number, number] => [w - x, y];
-  if (m === 1) return [id, fx];
-  const fy = (x: number, y: number): [number, number] => [x, h - y];
-  const fxy = (x: number, y: number): [number, number] => [w - x, h - y];
-  if (m === 2) return [id, fx, fy, fxy];
-  const cx = w / 2, cy = h / 2;
-  // a quarter turn around the centre (on a non-square canvas the turned copies may fall partly off the edge)
-  const rot = (k: number) => (x: number, y: number): [number, number] => {
-    let dx = x - cx, dy = y - cy;
-    for (let i = 0; i < k; i++) [dx, dy] = [-dy, dx];
-    return [cx + dx, cy + dy];
-  };
-  return [0, 1, 2, 3].flatMap((k) => [rot(k), (x: number, y: number) => rot(k)(w - x, y)]);
-}
-
 /* ---------------- the table (online) ---------------- */
 
 /** A piece of a stroke still being drawn: id, settings (first piece only), points, end. */
@@ -196,12 +159,9 @@ export type Live = {
   pv: (Piece & { s: number })[][];
   /** Strokes being drawn, per seat. */
   open: Record<string, { hd: Head; p: string[]; len: number }>[];
-  /** "My partner may not erase my lines", per seat. */
-  lock: boolean[];
   /** Asked for a fresh canvas, per seat (it happens when both ask). */
   ask: boolean[];
   paper: PaperId;
-  shape: ShapeId;
   full: boolean;
   /** Saved state needs writing: 1 soon, 2 now (settings the other person should see at once). */
   dirty: 0 | 1 | 2;
@@ -209,7 +169,7 @@ export type Live = {
   /** A host may bring the painting from their device while nobody else has painted yet. */
   seedable: boolean;
   /** A long brought-along stroke arriving in several messages (`m: 1` on every part but the last). */
-  seedBuf?: { i: string; hd: Head; s: number; x?: number[]; p: string[]; len: number } | null;
+  seedBuf?: { i: string; hd: Head; s: number; p: string[]; len: number } | null;
 };
 
 /** Longest message text the browser sends at once (the table drops messages over 20,000 characters). */
@@ -233,7 +193,8 @@ export function splitPts(p: string, max = SEND_CHARS): string[] {
   return out;
 }
 
-export const LIVE_HZ = 10;
+/** The table has no clock for this game: it passes strokes on the moment they arrive (see the plug-in). */
+export const LIVE_HZ = 0;
 /** Longest piece of a stroke the table takes in one go (a 150 ms batch is far smaller). */
 export const PIECE_CHARS = 6000;
 const OPEN_MAX = 4;
@@ -241,7 +202,7 @@ const OPEN_MAX = 4;
 const PV_CHARS = 40_000;
 const SNAP_CHARS = 14_000;
 
-export function liveInit(seats: number, now: number, shape: unknown): Live {
+export function liveInit(seats: number, now: number): Live {
   return {
     ops: [],
     base: 0,
@@ -251,10 +212,8 @@ export function liveInit(seats: number, now: number, shape: unknown): Live {
     own: new Array(seats).fill(true),
     pv: Array.from({ length: seats }, () => []),
     open: Array.from({ length: seats }, () => ({})),
-    lock: new Array(seats).fill(false),
     ask: new Array(seats).fill(false),
-    paper: "smooth",
-    shape: isShape(shape) ? shape : "square",
+    paper: "paper",
     full: false,
     dirty: 0,
     savedAt: now,
@@ -327,14 +286,13 @@ export function liveInput(s: Live, seat: number, d: unknown): void {
         delete open[pc.i];
         if (!st.p.length) continue;
         const op: StrokeOp = { k: "s", id: pc.i, s: seat, hd: st.hd, p: st.p.join(".") };
-        if (st.hd.b === "eraser" && s.lock[other]) op.x = [other];
         if (commit(s, op) && st.hd.b !== "eraser") s.seedable = s.seedable && seat === 0;
       }
     }
   }
   // a painting brought from the host's device (a new table after the partner left): whole strokes
-  // Each stroke keeps whose it was (`s`: 0 the host, 1 the other person), so an eraser that skipped
-  // someone's paint still skips it. A stroke longer than one message comes in parts marked `m: 1`.
+  // Each stroke keeps whose it was (`s`: 0 the host, 1 the other person), so undo stays with its owner.
+  // A stroke longer than one message comes in parts marked `m: 1`.
   if (Array.isArray(m.seed) && seat === 0 && s.seedable) {
     for (const raw of m.seed.slice(0, 40)) {
       if (!raw || typeof raw !== "object") continue;
@@ -350,7 +308,7 @@ export function liveInput(s: Live, seat: number, d: unknown): void {
         buf.p.push(r.p);
         buf.len += r.p.length + 1;
         if (!more) {
-          commit(s, { k: "s", id: buf.i, s: buf.s, hd: buf.hd, p: buf.p.join("."), ...(buf.x ? { x: buf.x } : {}) });
+          commit(s, { k: "s", id: buf.i, s: buf.s, hd: buf.hd, p: buf.p.join(".") });
           s.seedBuf = null;
         }
         continue;
@@ -358,12 +316,11 @@ export function liveInput(s: Live, seat: number, d: unknown): void {
       const hd = cleanHead(r.hd);
       if (!hd) continue;
       const who = r.s === 1 ? 1 : 0;
-      const x = hd.b === "eraser" && Array.isArray(r.x) ? r.x.filter((v): v is number => v === 0 || v === 1) : undefined;
       if (more) {
-        s.seedBuf = { i: r.i, hd, s: who, ...(x ? { x } : {}), p: [r.p], len: r.p.length };
+        s.seedBuf = { i: r.i, hd, s: who, p: [r.p], len: r.p.length };
         continue;
       }
-      commit(s, { k: "s", id: r.i, s: who, hd, p: r.p, ...(x ? { x } : {}) });
+      commit(s, { k: "s", id: r.i, s: who, hd, p: r.p });
     }
   }
   // undo / redo one of your own strokes
@@ -378,15 +335,6 @@ export function liveInput(s: Live, seat: number, d: unknown): void {
     else continue;
     s.ops.push({ k, id });
     if (s.dirty < 1) s.dirty = 1;
-  }
-  if (typeof m.l === "boolean") {
-    s.lock[seat] = m.l;
-    s.dirty = 2;
-  }
-  // the canvas shape can change until the first stroke is painted
-  if (isShape(m.sh) && !s.ops.some((o) => o.k === "s")) {
-    s.shape = m.sh;
-    s.dirty = 2;
   }
   if (isPaper(m.pp)) {
     s.paper = m.pp;
@@ -408,7 +356,12 @@ export function liveInput(s: Live, seat: number, d: unknown): void {
   }
 }
 
-/** Save now and then while people paint, at once for settings. */
+/** When the table should next save, if something is waiting to be saved (null: nothing). */
+export function liveFlushAt(s: Live): number | null {
+  return s.dirty === 2 ? 0 : s.dirty === 1 ? s.savedAt + 2500 : null;
+}
+
+/** Save now and then while people draw, at once for settings. */
 export function liveTick(s: Live, now: number): boolean {
   if (s.dirty === 2 || (s.dirty === 1 && now - s.savedAt > 2500)) {
     s.dirty = 0;
@@ -449,7 +402,7 @@ export function liveSnap(s: Live, seat: number): { b: number; n?: number; o?: Op
 
 /** Sent with the table's normal state messages: settings both people see. */
 export function liveView(s: Live) {
-  return { lock: s.lock, ask: s.ask, paper: s.paper, shape: s.shape, n: s.base + s.ops.length, full: s.full };
+  return { ask: s.ask, paper: s.paper, n: s.base + s.ops.length, full: s.full };
 }
 export type LiveView = ReturnType<typeof liveView>;
 

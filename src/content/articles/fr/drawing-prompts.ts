@@ -254,7 +254,7 @@ const article: TranslatedArticle = {
             "**Commencez par les formes.** Presque tout est fait de cercles, de boîtes et de triangles. Posez-les d'abord, puis ajoutez les détails.",
             "**Des traits légers d'abord.** Gardez le premier croquis pâle pour pouvoir redessiner par-dessus sans gommer.",
             "**Le grand d'abord, le petit ensuite.** Remplissez les grandes zones et gardez les détails pour la fin.",
-            "**Estompez.** Sur téléphone, un pinceau doux et l'estompe rendent les ombres bien lisses.",
+            "**Remplissez, puis ombrez.** Remplissez une forme d'un toucher, puis repassez un côté au feutre transparent dans une couleur plus foncée pour une ombre douce.",
             "**Petit et rapide.** Dix petits dessins vous apprennent plus qu'un grand.",
           ],
         },

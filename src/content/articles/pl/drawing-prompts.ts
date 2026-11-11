@@ -254,7 +254,7 @@ const article: TranslatedArticle = {
             "**Zacznij od kształtów.** Prawie wszystko to koła, pudełka i trójkąty. Najpierw je naszkicuj, potem dodaj szczegóły.",
             "**Najpierw lekkie linie.** Pierwszy szkic rób delikatnie, żeby rysować po nim bez gumowania.",
             "**Najpierw duże, potem małe.** Wypełnij duże plamy, a szczegóły zostaw na koniec.",
-            "**Rozcieraj.** Na telefonie miękki pędzel i rozcieracz robią gładkie cienie.",
+            "**Wypełnij, potem cieniuj.** Wypełnij kształt jednym dotknięciem, a potem przejedź jeden bok półprzezroczystym markerem w ciemniejszym kolorze, żeby dodać miękki cień.",
             "**Małe i szybkie.** Dziesięć małych rysunków nauczy cię więcej niż jeden duży.",
           ],
         },
