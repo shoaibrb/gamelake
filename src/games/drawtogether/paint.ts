@@ -1071,8 +1071,8 @@ export function paintPaper(g: C2, w: number, h: number, paper: PaperId) {
   }
 }
 
-export type Frame = "none" | "thin" | "polaroid" | "gallery";
-export const FRAMES: Frame[] = ["none", "thin", "polaroid", "gallery"];
+export type Frame = "none" | "thin" | "snapshot" | "gallery";
+export const FRAMES: Frame[] = ["none", "thin", "snapshot", "gallery"];
 /** Finishing touches for the saved picture. warm: −100 (cool) … 100 (warm); glow, vignette: 0–100. */
 export type Finish = { warm: number; glow: number; vignette: number; frame: Frame; title: string; byline: string };
 export const NO_FINISH: Finish = { warm: 0, glow: 0, vignette: 0, frame: "none", title: "", byline: "" };
@@ -1124,7 +1124,7 @@ function finished(p: Painting, paper: PaperId, f: Finish) {
   return c;
 }
 
-/** The finished picture as a canvas: finishing touches, then the frame (with the title on a Polaroid). */
+/** The finished picture as a canvas: finishing touches, then the frame (with the title on a snapshot). */
 export function framedPicture(p: Painting, paper: PaperId, f: Finish = NO_FINISH): HTMLCanvasElement {
   const art = finished(p, paper, f);
   const W = art.width, H = art.height;
@@ -1159,7 +1159,7 @@ export function framedPicture(p: Painting, paper: PaperId, f: Finish = NO_FINISH
     g.drawImage(art, wood + mat, wood + mat);
     return c;
   }
-  // Polaroid: white border, a deep bottom with the title and who painted it
+  // Snapshot: white border, a deep bottom with the title and who painted it
   const side = unit * 1.5, bottom = unit * (f.title || f.byline ? 6 : 4.5);
   const c = mk(W + side * 2, H + side + bottom);
   const g = ctx2(c);

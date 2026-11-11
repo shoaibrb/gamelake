@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
           items: [
             "Un gatto acciambellato in una tazza di caffè",
             "Un cane con l'impermeabile",
-            "Una rana su una ninfea sotto la pioggia",
+            "Un'anatra che sguazza nelle pozzanghere sotto la pioggia",
             "Un gufo che legge un libro",
             "Una volpe che dorme nella neve",
             "Una tartaruga con un minuscolo giardino sul guscio",

@@ -65,7 +65,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
     es: {
       title: "Dibujar juntos: juego de dibujar para parejas",
-      description: "Pinten un cuadro juntos desde dos celulares, en vivo: acuarela, óleo y 10 pinceles más, pintura que se mezcla y un enlace gratis. Sin registro.",
+      description: "Pinten un cuadro juntos desde dos móviles, en directo: acuarela, óleo y 10 pinceles más, pintura que se mezcla y un enlace gratis. Sin registro.",
     },
     pt: {
       title: "Desenhar juntos: jogo online para casal",

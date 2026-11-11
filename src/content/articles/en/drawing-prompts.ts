@@ -29,7 +29,7 @@ const article: Article = {
           items: [
             "A cat curled up inside a coffee mug",
             "A dog wearing a raincoat",
-            "A frog on a lily pad in the rain",
+            "A duck splashing through rain puddles",
             "An owl reading a book",
             "A fox asleep in the snow",
             "A turtle carrying a tiny garden on its shell",

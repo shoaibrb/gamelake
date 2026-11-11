@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
           items: [
             "Kot zwinięty w kubku kawy",
             "Pies w płaszczu przeciwdeszczowym",
-            "Żaba na liściu lilii wodnej w deszczu",
+            "Kaczka chlapiąca się w kałużach w deszczu",
             "Sowa czytająca książkę",
             "Lis śpiący w śniegu",
             "Żółw z malutkim ogródkiem na skorupie",

@@ -11,7 +11,7 @@ const article: TranslatedArticle = {
   published: "2026-11-10",
   updated: "2026-11-10",
   answer:
-    "¿No sabes qué dibujar? Elige una de estas **100 ideas para dibujar**: un gato dentro de una taza, una casita sobre una nube, tu desayuno visto desde arriba, un monstruo que le tiene miedo a las arañas. Están agrupadas por tema y todas se pueden hacer con un lápiz o con el celular. ¿Quieres dibujar con alguien? [Dibujar juntos](/es/juegos/dibujar-juntos/) es un lienzo gratis en el que pintan los dos a la vez, cada uno desde su celular.",
+    "¿No sabes qué dibujar? Elige una de estas **100 ideas para dibujar**: un gato dentro de una taza, una casita sobre una nube, tu desayuno visto desde arriba, un monstruo que le tiene miedo a las arañas. Están agrupadas por tema y todas se pueden hacer con un lápiz o con el móvil. ¿Quieres dibujar con alguien? [Dibujar juntos](/es/juegos/dibujar-juntos/) es un lienzo gratis en el que pintan los dos a la vez, cada uno desde su móvil.",
   sections: [
     {
       heading: "Cómo usar estas ideas",
@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
           items: [
             "Un gato hecho bolita dentro de una taza de café",
             "Un perro con impermeable",
-            "Una rana sobre un nenúfar bajo la lluvia",
+            "Un pato chapoteando en charcos de lluvia",
             "Un búho leyendo un libro",
             "Un zorro dormido en la nieve",
             "Una tortuga con un jardín diminuto en el caparazón",
@@ -97,7 +97,7 @@ const article: TranslatedArticle = {
             "Un castillo de arena",
             "Una puerta secreta en el muro de un jardín",
             "Un tren cruzando un puente",
-            "La recámara de tus sueños",
+            "El dormitorio de tus sueños",
           ],
         },
       ],
@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
             "Tus llaves y todo lo que cuelga del llavero",
             "Una lámpara iluminando un cuarto oscuro",
             "Un paraguas abierto secándose",
-            "Un fuerte de cobijas",
+            "Un fuerte de mantas",
           ],
         },
       ],
@@ -157,7 +157,7 @@ const article: TranslatedArticle = {
             "Círculos encimados en tres colores",
             "Un marco de enredaderas alrededor de la página",
             "Zigzags que cambian de color poco a poco",
-            "Todo lo que hay en tu escritorio, en chiquito",
+            "Todo lo que hay en tu escritorio, en pequeño",
           ],
         },
       ],
@@ -227,7 +227,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Dibujar con alguien quita la presión: nadie tiene que hacerlo bien, y lo más divertido es ver qué agrega la otra persona. En [Dibujar juntos](/es/juegos/dibujar-juntos/) pintan los dos en el mismo lienzo al mismo tiempo, cada uno en su celular o computadora, con un enlace de invitación gratis. Tiene pinceles de verdad (acuarela, óleo, lápiz, aerógrafo y más) y pueden guardar el dibujo terminado.",
+          text: "Dibujar con alguien quita la presión: nadie tiene que hacerlo bien, y lo más divertido es ver qué agrega la otra persona. En [Dibujar juntos](/es/juegos/dibujar-juntos/) pintan los dos en el mismo lienzo al mismo tiempo, cada uno en su móvil u ordenador, con un enlace de invitación gratis. Tiene pinceles de verdad (acuarela, óleo, lápiz, aerógrafo y más) y pueden guardar el dibujo terminado.",
         },
         {
           type: "ul",
@@ -254,7 +254,7 @@ const article: TranslatedArticle = {
             "**Empieza con figuras.** Casi todo son círculos, cajas y triángulos. Trázalos primero y luego agrega detalles.",
             "**Primero líneas suaves.** Haz el primer boceto clarito para poder dibujar encima sin borrar.",
             "**Primero lo grande, luego lo chico.** Rellena las áreas grandes y deja los detalles para el final.",
-            "**Difumina.** En el celular, un pincel suave y el difuminador hacen que las sombras se vean lisas.",
+            "**Difumina.** En el móvil, un pincel suave y el difuminador hacen que las sombras se vean lisas.",
             "**Dibujos chicos y rápidos.** Diez dibujos pequeños te enseñan más que uno grande.",
           ],
         },
@@ -280,7 +280,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Puedo dibujar en línea con un amigo o con mi pareja?",
-      "Sí. [Dibujar juntos](/es/juegos/dibujar-juntos/) es un lienzo gratis en el que dos personas pintan al mismo tiempo desde dos celulares o computadoras. Envía el enlace y verán los trazos del otro mientras se dibujan.",
+      "Sí. [Dibujar juntos](/es/juegos/dibujar-juntos/) es un lienzo gratis en el que dos personas pintan al mismo tiempo desde dos móviles u ordenadores. Envía el enlace y verán los trazos del otro mientras se dibujan.",
     ],
   ],
   related: ["date-night-ideas-at-home", "long-distance-relationship-games", "card-games-for-couples"],

@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
           items: [
             "Kahve fincanının içinde kıvrılmış bir kedi",
             "Yağmurluk giymiş bir köpek",
-            "Yağmurda nilüfer yaprağında oturan bir kurbağa",
+            "Yağmur birikintilerinde su sıçratan bir ördek",
             "Kitap okuyan bir baykuş",
             "Karda uyuyan bir tilki",
             "Kabuğunda minik bir bahçe taşıyan bir kaplumbağa",

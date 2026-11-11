@@ -1008,6 +1008,11 @@ export function DrawTogether({ locale }: { locale: Locale }) {
     pointers.current.delete(e.pointerId);
     if (pointers.current.size < 2) pinch.current = null;
     if (draw.current?.pointer === e.pointerId) finishStroke();
+    // a line or shape whose lift never came is dropped (its outline was only a guide)
+    if (shapeDraft.current?.pointer === e.pointerId) {
+      shapeDraft.current = null;
+      drawGuides();
+    }
   };
   // leaving the page mid-stroke (tab switch, app switch, a call): the lift may never come, so finish it now
   const finishRef = useRef(finishStroke);
@@ -1018,6 +1023,7 @@ export function DrawTogether({ locale }: { locale: Locale }) {
       pointers.current.clear();
       pinch.current = null;
       if (draw.current) finishRef.current();
+      shapeDraft.current = null;
     };
     window.addEventListener("blur", away);
     document.addEventListener("visibilitychange", away);
@@ -1172,7 +1178,7 @@ export function DrawTogether({ locale }: { locale: Locale }) {
     const date = new Date().toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
     return online && them ? `${t.you} & ${them} · ${date}` : date;
   };
-  const finishNow = (): Finish => ({ ...finish, byline: finish.frame === "polaroid" ? byline() : "" });
+  const finishNow = (): Finish => ({ ...finish, byline: finish.frame === "snapshot" ? byline() : "" });
   /** The preview on the Save sheet, redrawn (gently) as the finishing touches change. */
   const previewTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const renderPreview = () => {
@@ -1441,7 +1447,7 @@ export function DrawTogether({ locale }: { locale: Locale }) {
           </button>
         ))}
       </div>
-      {finish.frame === "polaroid" && (
+      {finish.frame === "snapshot" && (
         <label className={s.sl} style={{ gridTemplateColumns: "100px 1fr" }}>
           <span>{t.titleLabel}</span>
           <input className={s.hex} value={finish.title} maxLength={48} placeholder={t.titlePlaceholder} onChange={(e) => setFinish((f) => ({ ...f, title: e.target.value }))} />

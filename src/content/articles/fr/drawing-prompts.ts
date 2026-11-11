@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
           items: [
             "Un chat roulé en boule dans une tasse de café",
             "Un chien en ciré jaune",
-            "Une grenouille sur un nénuphar sous la pluie",
+            "Un canard qui barbote dans les flaques de pluie",
             "Un hibou qui lit un livre",
             "Un renard endormi dans la neige",
             "Une tortue avec un minuscule jardin sur la carapace",

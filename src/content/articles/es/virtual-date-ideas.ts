@@ -16,7 +16,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Elijan una idea de dos grupos distintos, por ejemplo algo para crear y algo para jugar, y ya tienen la noche completa. Todo funciona en el celular o la laptop, y cada juego enlazado es gratis, sin descargas ni registro."
+          "text": "Elijan una idea de dos grupos distintos, por ejemplo algo para crear y algo para jugar, y ya tienen la noche completa. Todo funciona en el móvil o el portátil, y cada juego enlazado es gratis, sin descargas ni registro."
         }
       ]
     },
@@ -26,7 +26,7 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "**Pinten un cuadro juntos** en [Dibujar juntos](/es/juegos/dibujar-juntos/): cada uno pinta en su celular y ven aparecer en directo los trazos del otro en el mismo lienzo.",
+            "**Pinten un cuadro juntos** en [Dibujar juntos](/es/juegos/dibujar-juntos/): cada uno pinta en su móvil y ven aparecer en directo los trazos del otro en el mismo lienzo.",
             "Organicen una **cita de pintar y brindar en casa**: la misma bebida, la misma idea para pintar, 45 minutos. Abajo está el plan paso a paso.",
             "Píntense el uno al otro como un animal y luego expliquen por qué lo eligieron.",
             "Armen una playlist para un viaje en carretera que harán juntos, una canción cada uno por turnos.",
@@ -43,7 +43,7 @@ const article: TranslatedArticle = {
           "items": [
             "Abran [Preguntas para parejas a distancia](/es/juegos/preguntas-para-parejas-a-distancia/): cartas escritas para parejas que están lejos.",
             "Jueguen diez rondas rápidas de [Esto o Aquello](/es/juegos/esto-o-aquello/) y cuenten cuántas veces coincidieron.",
-            "Abran una mesa online de [4 en raya](/es/juegos/4-en-raya/) o [Timbiriche](/es/juegos/timbiriche/) y jueguen mientras platican.",
+            "Abran una mesa online de [4 en raya](/es/juegos/4-en-raya/) o [Timbiriche](/es/juegos/timbiriche/) y jueguen mientras charlan.",
             "Jueguen el mismo recorrido de [Minigolf](/es/juegos/minigolf/) al mismo tiempo y festejen cada tiro.",
             "Escondan sus barcos en [Hundir la flota](/es/juegos/hundir-la-flota/) y canten sus disparos frente a la cámara.",
             "Resuelvan juntos los retos del día en [Diarios](/es/diarios/): uno lee las pistas y el otro escribe."
@@ -78,7 +78,7 @@ const article: TranslatedArticle = {
           "items": [
             "Cocinen la misma receta en videollamada y siéntense a comer al mismo tiempo.",
             "Pongan la misma película a la cuenta de tres y comenten por chat.",
-            "Hagan un recorrido virtual por un museo o vean juntos un concierto en vivo.",
+            "Hagan un recorrido virtual por un museo o vean juntos un concierto en directo.",
             "Tengan un desayuno con cambio de horario: uno desayuna y el otro toma el postre.",
             "Pídanle la cena a domicilio al otro y adivinen qué eligió cada uno."
           ]
@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Guarden el cuadro que pintaron juntos y pónganlo de fondo de pantalla en los dos celulares.",
+            "Guarden el cuadro que pintaron juntos y pónganlo de fondo de pantalla en los dos móviles.",
             "Escriban una carta para abrir en su próxima visita.",
             "Planeen juntos, hora por hora, el primer día de su próxima visita.",
             "Recreen su primera cita por video: la misma comida, la misma música, las mismas preguntas."
@@ -104,7 +104,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Una cita de pintar y brindar funciona aunque vivan lejos. No necesitan lienzos ni pinturas, solo dos celulares o laptops y una bebida que les guste a los dos."
+          "text": "Una cita de pintar y brindar funciona aunque vivan lejos. No necesitan lienzos ni pinturas, solo dos móviles o portátiles y una bebida que les guste a los dos."
         },
         {
           "type": "ol",
@@ -113,8 +113,8 @@ const article: TranslatedArticle = {
             "Uno abre [Dibujar juntos](/es/juegos/dibujar-juntos/), elige **En línea**, toca **Jugar con un amigo** y manda el enlace. El otro lo toca y ya están en el mismo lienzo.",
             "Decidan qué pintar. ¿Sin ideas? Toquen **¿Una idea?** y Hops les sugiere algo, como un atardecer sobre el agua o la casa donde les encantaría vivir.",
             "Repártanse el trabajo: uno pinta el fondo con **Acuarela** y el otro los detalles con la **Pluma de tinta**. Usen el **Difuminador** donde se juntan sus colores.",
-            "Pinten de 30 a 45 minutos mientras platican. Deshacer solo quita tus propios trazos, así que nadie borra por error el trabajo del otro.",
-            "Toquen **Guardar** para quedarse con el cuadro. Se crea en tu celular y no se sube nada."
+            "Pinten de 30 a 45 minutos mientras charlan. Deshacer solo quita tus propios trazos, así que nadie borra por error el trabajo del otro.",
+            "Toquen **Guardar** para quedarse con el cuadro. Se crea en tu móvil y no se sube nada."
           ]
         },
         {
@@ -155,7 +155,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Cómo hacer una cita de pintar y brindar a distancia?",
-      "Elijan la misma bebida, abran Dibujar juntos, elijan En línea y manden el enlace a su pareja. Los dos pintan el mismo lienzo desde su celular y luego tocan Guardar para quedarse con la imagen."
+      "Elijan la misma bebida, abran Dibujar juntos, elijan En línea y manden el enlace a su pareja. Los dos pintan el mismo lienzo desde su móvil y luego tocan Guardar para quedarse con la imagen."
     ],
     [
       "¿Pueden dos personas pintar el mismo cuadro online?",
@@ -167,7 +167,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Cuánto debe durar una cita virtual?",
-      "Con una hora basta: un juego corto para calentar, una actividad principal y unos minutos para platicar al final. Si los dos la están pasando bien, que dure más."
+      "Con una hora basta: un juego corto para calentar, una actividad principal y unos minutos para charlar al final. Si los dos la están pasando bien, que dure más."
     ]
   ],
   "related": [

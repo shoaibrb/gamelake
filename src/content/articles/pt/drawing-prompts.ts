@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
           items: [
             "Um gato enrolado dentro de uma xícara de café",
             "Um cachorro de capa de chuva",
-            "Um sapo numa vitória-régia debaixo de chuva",
+            "Um pato chapinhando nas poças de chuva",
             "Uma coruja lendo um livro",
             "Uma raposa dormindo na neve",
             "Uma tartaruga com um jardim minúsculo no casco",

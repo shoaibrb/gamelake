@@ -11,20 +11,20 @@ const article: TranslatedArticle = {
   published: "2026-11-10",
   updated: "2026-11-10",
   answer:
-    "Los mejores **dibujos de parejas** son sencillos, personales y hechos a cuatro manos: dos tazas con sus iniciales, la casa donde les encantaría vivir, el lugar donde se conocieron o cada uno dibujado como un animal. Aquí tienen 40 ideas en cinco grupos, desde dibujos fáciles hasta **dibujos para tu novio** o novia. Pueden dibujar cualquiera juntos, incluso desde dos celulares, con [Dibujar juntos](/es/juegos/dibujar-juntos/), gratis en el navegador.",
+    "Los mejores **dibujos de parejas** son sencillos, personales y hechos a cuatro manos: dos tazas con sus iniciales, la casa donde les encantaría vivir, el lugar donde se conocieron o cada uno dibujado como un animal. Aquí tienen 40 ideas en cinco grupos, desde dibujos fáciles hasta **dibujos para tu novio** o novia. Pueden dibujar cualquiera juntos, incluso desde dos móviles, con [Dibujar juntos](/es/juegos/dibujar-juntos/), gratis en el navegador.",
   sections: [
     {
       heading: "Dibujos de parejas fáciles y bonitos",
       blocks: [
         {
           type: "p",
-          text: "Empiecen por aquí si ninguno de los dos cree que sabe dibujar. Bastan unas pocas líneas y un par de colores, y se ven mejor un poco chuecos.",
+          text: "Empiecen por aquí si ninguno de los dos cree que sabe dibujar. Bastan unas pocas líneas y un par de colores, y se ven mejor un poco torcidos.",
         },
         {
           type: "ol",
           items: [
             "Dos tazas de café, una para cada uno, con sus iniciales.",
-            "Dos gatos (o perros) acurrucados en la misma cobija.",
+            "Dos gatos (o perros) acurrucados en la misma manta.",
             "Dos pares de zapatos junto a la puerta: los tuyos y los suyos.",
             "Dos girasoles que crecen en la misma maceta.",
             "Una casita con dos ventanas encendidas de noche.",
@@ -90,8 +90,8 @@ const article: TranslatedArticle = {
           type: "ol",
           items: [
             "Su comida favorita, con una notita debajo.",
-            "Un retrato chiquito haciendo eso que siempre hace.",
-            "Un boleto para una cita que piensas regalarle.",
+            "Un retrato pequeño haciendo eso que siempre hace.",
+            "Una entrada para una cita que piensas regalarle.",
             "Un frasco lleno de corazones, uno por cada cosa que te gusta de esa persona.",
             "Ustedes dos como monitos de palitos en sus próximas vacaciones.",
             "Su mascota dibujada como superhéroe.",
@@ -128,7 +128,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "[Dibujar juntos](/es/juegos/dibujar-juntos/) es un juego gratis para parejas: los dos pintan **el mismo lienzo al mismo tiempo**, cada uno en su celular o computadora, y ven los trazos del otro mientras aparecen.",
+          text: "[Dibujar juntos](/es/juegos/dibujar-juntos/) es un juego gratis para parejas: los dos pintan **el mismo lienzo al mismo tiempo**, cada uno en su móvil u ordenador, y ven los trazos del otro mientras aparecen.",
         },
         {
           type: "ol",
@@ -137,7 +137,7 @@ const article: TranslatedArticle = {
             "Elige un pincel: lápiz y pluma de tinta para las líneas, acuarela y óleo para el color, el difuminador para suavizar.",
             "Pinten al mismo tiempo. Deshacer solo quita tus propios trazos.",
             "¿Quieres proteger tu parte? Desactiva *puede borrar mis trazos* y la goma de tu pareja no tocará tu pintura.",
-            "Toca **Guardar** para quedarte con la imagen en tu celular. No se sube nada.",
+            "Toca **Guardar** para quedarte con la imagen en tu móvil. No se sube nada.",
           ],
         },
         {
@@ -152,7 +152,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Tómenlo a la ligera.** Las líneas chuecas y los colores raros son parte del encanto. Nadie está calificando.",
+            "**Tómenlo a la ligera.** Las líneas torcidas y los colores raros son parte del encanto. Nadie está calificando.",
             "**Pongan un temporizador.** Diez minutos por dibujo evitan que alguien le dé demasiadas vueltas.",
             "**Cambien de papel.** Si uno siempre hace los contornos, la próxima vez cambien.",
             "**Platiquen mientras dibujan.** Pregunten qué está añadiendo el otro y por qué.",
@@ -173,11 +173,11 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Qué dibujo bonito le puedo hacer a mi novio o novia?",
-      "Su comida favorita con una nota, un retrato chiquito haciendo lo de siempre, un boleto para una cita o un frasco de corazones con un motivo en cada uno. Una broma de ustedes vale más que un dibujo perfecto.",
+      "Su comida favorita con una nota, un retrato pequeño haciendo lo de siempre, una entrada para una cita o un frasco de corazones con un motivo en cada uno. Una broma de ustedes vale más que un dibujo perfecto.",
     ],
     [
       "¿Se puede dibujar juntos online?",
-      "Sí. [Dibujar juntos](/es/juegos/dibujar-juntos/) deja que dos personas pinten el mismo lienzo en vivo desde dos dispositivos. Envía el enlace y verán los trazos del otro mientras aparecen. Es gratis y sin registro.",
+      "Sí. [Dibujar juntos](/es/juegos/dibujar-juntos/) deja que dos personas pinten el mismo lienzo en directo desde dos dispositivos. Envía el enlace y verán los trazos del otro mientras aparecen. Es gratis y sin registro.",
     ],
     [
       "¿Pintar juntos es una buena idea para una cita?",

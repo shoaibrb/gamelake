@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
           items: [
             "Eine Katze, zusammengerollt in einer Kaffeetasse",
             "Ein Hund im Regenmantel",
-            "Ein Frosch auf einem Seerosenblatt im Regen",
+            "Eine Ente, die durch Regenpfützen paddelt",
             "Eine Eule, die ein Buch liest",
             "Ein Fuchs, der im Schnee schläft",
             "Eine Schildkröte mit einem winzigen Garten auf dem Panzer",
