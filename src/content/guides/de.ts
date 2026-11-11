@@ -382,24 +382,24 @@ const de: GuideSet = {
     },
     hopsketch: {
       intro:
-        "Spiel Hopsketch, ein kostenloses Zeichnen-und-Raten-Spiel für 2 bis 8 Leute: In jeder Runde wählt eine Person ein Wort und zeichnet es, und alle anderen raten um die Wette. Online kommen deine Freunde per Link vom eigenen Handy oder Computer dazu und tippen ihre Tipps; auf einem Gerät reicht ihr es herum und ruft. Mit Uhr, Buchstabentipps, Punkten für schnelle Treffer und Auszeichnungen am Ende ist es ein tolles Partyspiel, ohne Anmeldung und ohne Download.",
+        "Spiel Hopsketch kostenlos, ein Zeichen-Ratespiel für 2 bis 8 Spieler: In jeder Runde wählt eine Person ein Wort und zeichnet es, alle anderen versuchen, es als Erste zu schreiben. Richtig platzierte Buchstaben füllen deine Lücken, und wer zuerst das ganze Wort schreibt, gewinnt die Runde. Online kommen Freunde per Link vom eigenen Handy oder Computer dazu; auf einem Gerät gebt ihr es herum. Timer, Buchstabentipps und Auszeichnungen am Ende machen es zum perfekten Partyspiel, ohne Anmeldung und Download.",
       howTo: [
         "Wähl Online und Mit Freunden spielen, stell Spielerzahl, Runden und Sekunden ein und schick den Link. Wer die Runde eröffnet hat, startet, sobald alle da sind (oder spielt auf Einem Gerät und reicht es herum).",
         "Bist du dran, wähl eins von drei Wörtern: leicht, mittel oder schwer. Schwere Wörter bringen mehr Punkte.",
         "Zeichne es, bevor die Zeit abläuft. Keine Buchstaben oder Zahlen! Du hast Stift, Marker, Füllen, Radiergummi, Farben und drei Größen.",
-        "Alle anderen tippen ihre Tipps. Falsche sehen alle; ein Treffer bleibt verborgen und bringt Punkte. Hops sagt dir privat, wenn du nah dran bist.",
-        "Striche zeigen, wie viele Buchstaben das Wort hat, und zur Hälfte der Zeit und im letzten Viertel erscheint je ein Buchstabe. Wenn alle gezeichnet haben, gewinnt die höchste Punktzahl.",
+        "Alle anderen tippen ihre Tipps. Richtig platzierte Buchstaben füllen deine eigenen Lücken und bringen ein paar Punkte; wer zuerst das ganze Wort schreibt, gewinnt die Runde. Falsche Tipps sehen alle, und Hops sagt dir heimlich, wenn du nah dran bist.",
+        "Die Lücken zeigen, wie viele Buchstaben das Wort hat, und zur Hälfte der Zeit und wenn noch ein Viertel übrig ist, erscheinen Buchstaben für alle. Wenn alle gezeichnet haben, gewinnt die höchste Punktzahl.",
       ],
       tips: [
         "Zeichne erst die große Form und dann ein Detail, das sie verrät: Ohren und Schnurrhaare machen aus einem Kreis eine Katze.",
         "Bei schweren Wörtern zeichnest du die Teile: „Sandburg“ ist ein Eimer Sand und eine Burg.",
-        "Beim Raten tippst du alles, was dir einfällt. Knappe Tipps bekommen einen Hinweis, und falsch raten kostet nichts.",
+        "Ratende: Schreibt weiter. Jeder richtig platzierte Buchstabe füllt eure Lücken, und falsche Tipps kosten nichts.",
         "Achte auf die Striche: Die Zahl der Buchstaben und Leerzeichen grenzt vieles ein.",
       ],
       faq: [
-        ["Wie spielt man Zeichnen und Raten?", "Eine Person bekommt ein geheimes Wort und zeichnet es ohne Buchstaben oder Zahlen; die anderen versuchen, das Wort zu erraten. Je schneller du es hast, desto mehr Punkte gibt es, und wer zeichnet, punktet bei jedem Treffer. Alle zeichnen reihum."],
-        ["Wie viele können mitspielen?", "2 bis 8 Leute. Online spielt jeder mit einem Einladungslink auf dem eigenen Gerät. Auf einem Gerät gebt ihr es der Person, die zeichnet, und die anderen rufen ihre Tipps."],
-        ["Wie werden Punkte vergeben?", "Ein Treffer bringt bis zu 100 Punkte, weniger je später er kommt, dazu einen Bonus für die ersten drei. Schwere Wörter vervielfachen die Punkte. Wer zeichnet, bekommt Punkte für jede Person, die es errät, und einen Bonus, wenn alle es erraten."],
+        ["Wie spielt man Zeichnen und Raten?", "Eine Person bekommt ein geheimes Wort und zeichnet es ohne Buchstaben oder Zahlen; die anderen tippen ihre Tipps. Richtig platzierte Buchstaben werden aufgedeckt, und wer zuerst das ganze Wort schreibt, gewinnt die Runde und die meisten Punkte. Alle zeichnen der Reihe nach."],
+        ["Wie viele können mitspielen?", "2 bis 8 Spieler. Online spielt jeder auf dem eigenen Gerät mit einem Einladungslink. Auf einem Gerät zeichnet einer, und die anderen tippen ihre Tipps abwechselnd darauf ein."],
+        ["Wie werden Punkte vergeben?", "Wer das Wort schreibt, gewinnt die Runde: bis zu 150 Punkte, weniger, je später. Vorher bringt jeder richtig platzierte Buchstabe 5 Punkte. Schwere Wörter vervielfachen die Punkte, und wer zeichnet, bekommt die Hälfte der Punkte des Gewinners."],
         ["Ist Hopsketch kostenlos?", "Ja. Es ist kostenlos im Browser auf Handy, Tablet und Computer, ohne Konto, ohne Download und ohne Werbung im Spiel."],
         ["Kann ich online mit Freunden zeichnen und raten?", "Ja. Wähl Online, dann Mit Freunden spielen, und schick den Link oder Code. Bis zu 8 Leute können an einen Tisch."],
       ],

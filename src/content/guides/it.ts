@@ -381,24 +381,24 @@ const it: GuideSet = {
     },
     hopsketch: {
       intro:
-        "Gioca a Hopsketch, un gioco gratis di disegni da indovinare per 2-8 giocatori: a ogni turno una persona sceglie una parola e la disegna, e tutti gli altri fanno a gara a indovinarla. Online i tuoi amici entrano con un link dal loro telefono o computer e scrivono le risposte; su un solo dispositivo ve lo passate e urlate. Timer, lettere di aiuto, punti per chi è veloce e premi finali lo rendono un ottimo gioco per le feste, senza registrazione né download.",
+        "Gioca gratis a Hopsketch, un gioco di disegni da indovinare per 2-8 giocatori: a ogni turno una persona sceglie una parola e la disegna, e gli altri fanno a gara a scriverla. Le lettere che azzecchi al posto giusto riempiono le tue caselle, e chi scrive per primo la parola intera vince il turno. Online gli amici entrano con un link dal proprio telefono o computer; su un solo dispositivo ve lo passate. Timer, indizi a lettere e premi finali: un gioco da festa perfetto, senza registrazione né download.",
       howTo: [
         "Scegli Online e Sfida un amico, imposta giocatori, turni e secondi, e manda il link. Chi ha creato il tavolo avvia quando ci sono tutti (oppure giocate sullo Stesso dispositivo passandolo).",
         "Al tuo turno scegli una di tre parole: facile, media o difficile. Le difficili valgono più punti.",
         "Disegnala prima che scada il tempo. Niente lettere né numeri! Hai penna, pennarello, riempimento, gomma, colori e tre misure.",
-        "Gli altri scrivono le risposte. Quelle sbagliate le vedono tutti; una giusta resta nascosta e fa punti. Hops ti dice in privato quando ci sei vicino.",
-        "I trattini mostrano quante lettere ha la parola, e compaiono lettere a metà tempo e quando manca un quarto. Quando tutti hanno disegnato, vince il punteggio più alto.",
+        "Gli altri scrivono le risposte. Le lettere al posto giusto riempiono le tue caselle e valgono qualche punto; chi scrive per primo la parola intera vince il turno. Le risposte sbagliate le vedono tutti, e Hops ti dice in privato quando ci sei vicino.",
+        "Le caselle mostrano quante lettere ha la parola, e a metà tempo e quando ne resta un quarto compaiono lettere per tutti. Quando tutti hanno disegnato, vince il punteggio più alto.",
       ],
       tips: [
         "Disegna prima la forma grande, poi un dettaglio che la tradisce: orecchie e baffi trasformano un cerchio in un gatto.",
         "Per le parole difficili disegna le parti: 'castello di sabbia' è un secchiello di sabbia e un castello.",
-        "Quando indovini, scrivi tutto ciò che ti viene in mente. Le risposte vicine ricevono un aiuto e sbagliare non costa nulla.",
+        "Chi indovina: continua a scrivere. Ogni lettera al posto giusto riempie le tue caselle, e sbagliare non costa niente.",
         "Guarda i trattini: il numero di lettere e spazi restringe molto le possibilità.",
       ],
       faq: [
-        ["Come si gioca a disegna e indovina?", "Un giocatore riceve una parola segreta e la disegna senza lettere né numeri; gli altri cercano di indovinarla. Più sei veloce, più punti fai, e chi disegna guadagna a ogni risposta giusta. Tutti disegnano a turno."],
-        ["Quante persone possono giocare?", "Da 2 a 8 giocatori. Online ognuno gioca sul proprio dispositivo con un link di invito. Su un solo dispositivo passatelo a chi disegna e gli altri urlano le risposte."],
-        ["Come si fanno i punti?", "Una risposta giusta vale fino a 100 punti, meno man mano che passa il tempo, più un bonus per i primi tre. Le parole difficili moltiplicano i punti. Chi disegna guadagna per ogni persona che indovina e un bonus se indovinano tutti."],
+        ["Come si gioca a disegna e indovina?", "Un giocatore riceve una parola segreta e la disegna senza lettere né numeri; gli altri scrivono le risposte. Le lettere al posto giusto si riempiono, e chi scrive per primo la parola intera vince il turno e più punti. Tutti disegnano a turno."],
+        ["Quante persone possono giocare?", "Da 2 a 8 giocatori. Online ognuno gioca sul proprio dispositivo con un link di invito. Su un solo dispositivo chi disegna disegna e gli altri, a turno, ci scrivono le loro risposte."],
+        ["Come si fanno i punti?", "Scrivere la parola vince il turno: fino a 150 punti, meno man mano che passa il tempo. Prima, ogni lettera azzeccata al posto giusto vale 5. Le parole difficili moltiplicano i punti, e chi disegna prende metà dei punti del vincitore."],
         ["Hopsketch è gratis?", "Sì. È gratis nel browser su telefono, tablet e computer, senza account, senza download e senza pubblicità nel gioco."],
         ["Posso giocare a disegna e indovina online con gli amici?", "Sì. Scegli Online, poi Sfida un amico, e manda il link o il codice. Fino a 8 persone possono sedersi a un tavolo."],
       ],

@@ -382,24 +382,24 @@ const en: GuideSet = {
     },
     hopsketch: {
       intro:
-        "Play Hopsketch, a free guess the drawing game for 2 to 8 players: each turn one person picks a word and draws it, and everyone else races to guess what it is. Online, friends join with a link from their own phones or computers and type their guesses; on one device, you pass it round and shout. A timer, letter hints, points for fast guesses and awards at the end make it a great party game, with no sign-up or download.",
+        "Play Hopsketch, a free guess the drawing game for 2 to 8 players: each turn one person picks a word and draws it, and everyone else races to type it. Letters you get in the right place fill in your blanks, and the first to type the whole word wins the turn. Online, friends join with a link from their own phones or computers; on one device, you pass it round. A timer, letter hints and awards at the end make it a great party game, with no sign-up or download.",
       howTo: [
         "Choose Online and Play a friend, pick how many players, turns and seconds, and send the link. The host starts when everyone is in (or play on Same device and pass it round).",
         "When it's your turn, pick one of three words: easy, medium or hard. Harder words are worth more points.",
         "Draw it before the time runs out. No letters or numbers! You have a pen, a marker, fill, an eraser, colours and three sizes.",
-        "Everyone else types guesses. Wrong ones show up for all to see; a right guess is hidden and scores. Hops tells you privately when you're close.",
-        "Blanks show how many letters the word has, and letters appear at half time and with a quarter left. After everyone has drawn, the highest score wins.",
+        "Everyone else types guesses. Letters in the right place fill in your own blanks and score a few points; the first to type the whole word wins the turn. Wrong guesses show up for all to see, and Hops tells you privately when you're close.",
+        "Blanks show how many letters the word has, and letters appear for everyone at half time and with a quarter left. After everyone has drawn, the highest score wins.",
       ],
       tips: [
         "Draw the big shape first, then add one detail that gives it away: ears and whiskers turn a circle into a cat.",
         "For hard words, draw the parts: 'sandcastle' is a bucket of sand and a castle.",
-        "Guessers: type everything that comes to mind. Close guesses get a hint, and wrong guesses cost nothing.",
+        "Guessers: keep typing. Every letter in the right place fills in your blanks, and wrong guesses cost nothing.",
         "Watch the blanks: the number of letters and spaces narrows it down a lot.",
       ],
       faq: [
-        ["How do you play guess the drawing?", "One player gets a secret word and draws it without letters or numbers; the others try to guess the word. The faster you guess, the more points you get, and the artist scores for every right guess. Everyone takes a turn to draw."],
-        ["How many people can play?", "2 to 8 players. Online, everyone plays on their own device with an invite link. On one device, pass it to whoever is drawing and the others shout their guesses."],
-        ["How are points scored?", "A right guess is worth up to 100 points, less as time runs out, plus a bonus for the first three people to get it. Harder words multiply the points. The artist gets points for every person who guesses it, and a bonus if everyone does."],
+        ["How do you play guess the drawing?", "One player gets a secret word and draws it without letters or numbers; the others type guesses. Letters in the right place fill in, and the first to type the whole word wins the turn and the most points. Everyone takes a turn to draw."],
+        ["How many people can play?", "2 to 8 players. Online, everyone plays on their own device with an invite link. On one device, the artist draws and the others take turns typing their guesses on it."],
+        ["How are points scored?", "Typing the word wins the turn: up to 150 points, less as time runs out. Each letter you get in the right place before that is worth 5. Harder words multiply the points, and the artist gets half of the winner's points."],
         ["Is Hopsketch free?", "Yes. It's free in the browser on phones, tablets and computers, with no account, no download and no ads in the game."],
         ["Can I play draw and guess with friends online?", "Yes. Choose Online, then Play a friend, and send the link or code. Up to 8 people can join one table."],
       ],

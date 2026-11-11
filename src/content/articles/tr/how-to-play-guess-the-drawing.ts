@@ -28,8 +28,8 @@ const article: TranslatedArticle = {
             "İlk kimin çizeceğine karar verin; sonra sıra herkes aynı sayıda çizecek şekilde döner.",
             "Çizen kolay, orta ve zor üç kelime görür ve birini seçer. Kelimeyi başka kimse görmez.",
             "Çizenin çizmek için 60-100 saniyesi vardır. Harf, rakam ya da sözlü ipucu yok; el kol hareketi de sayılmaz.",
-            "Diğerleri yüksek sesle ya da yazarak tahmin eder. Yanlış tahminin bedeli yok; doğru tahmin anında puan getirir.",
-            "Süre bitince ya da herkes bilince tur biter. Kelime gösterilir ve sıradaki kişi çizer.",
+            "Diğerleri tahmin eder (Hopsketch'te yazarak). Doğru yerdeki harfler dolar, yanlış tahmin bir şey kaybettirmez.",
+            "Biri kelimenin tamamını bildiğinde ya da süre bittiğinde tur biter. Kelime gösterilir ve sıradaki kişi çizer.",
             "Son turdan sonra puanlar toplanır: en yüksek puan kazanır.",
           ],
         },
@@ -38,16 +38,15 @@ const article: TranslatedArticle = {
     {
       heading: "Puanlama nasıl işler?",
       blocks: [
-        { type: "p", text: "Puanlar hızı ödüllendirir. Hopsketch'te doğru tahmin başta 100 puan değerindedir ve sonda 20'ye düşer; ilk bilen üç kişiye bonus vardır. Orta kelimeler 1,25 kat, zor kelimeler 1,5 kat değerlidir. Çizen her doğru tahminde puan alır, yani net çizmek kazandırır." },
+        { type: "p", text: "Puanlar hızı ödüllendirir. Hopsketch'te kelimeyi ilk yazan turu kazanır: hemen yazarsa 150 puan, son saniyede 70. Ondan önce doğru yerde bildiğin her harf boşluklarını doldurur ve 5 puan değerindedir. Orta kelimeler 1,25 kat, zor kelimeler 1,5 kat değerlidir. Çizen, kazananın puanının yarısını alır; yani net çizmek kazandırır." },
         {
           type: "table",
           head: ["", "Kolay", "Orta", "Zor"],
           rows: [
-            ["Hemen bilmek", "100", "125", "150"],
-            ["Son saniyede bilmek", "20", "25", "30"],
-            ["1. / 2. / 3. bilene bonus", "+50 / +30 / +15", "+65 / +40 / +20", "+75 / +45 / +25"],
-            ["Çizen, doğru tahmin başına", "35", "45", "55"],
-            ["Çizen, herkes bilirse", "+20", "+20", "+20"],
+            ["Kelimeyi hemen yazmak", "150", "190", "225"],
+            ["Kelimeyi son saniyede yazmak", "70", "90", "105"],
+            ["Doğru yerdeki her harf", "5", "5", "10"],
+            ["Çizen, hemen bilinirse", "75", "95", "115"],
           ],
         },
       ],
@@ -73,7 +72,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Erken ve sık tahmin et.** Yanlışın bedeli yok, ilk doğru tahmin bonus alır.",
+            "**Erken ve sık tahmin et.** Yanlış tahmin bir şey kaybettirmez, doğru yerdeki harfler boşluklarını doldurur.",
             "**Boşlukları say.** Harf ve kelime sayısı çoğu fikri eler.",
             "**Önce kategori, sonra daralt.** Hayvan, sonra kuş, sonra penguen.",
             "**İpuçlarını izle.** Sürenin yarısında bir harf, son çeyrekte bir harf daha açılır.",
@@ -85,7 +84,7 @@ const article: TranslatedArticle = {
     {
       heading: "Tek cihazda oynamak",
       blocks: [
-        { type: "p", text: "Herkesin telefonu yok mu? Hopsketch'te Aynı cihaz'ı seç. Cihazı çizene ver; üç kelimeye bakıp birini seçer, diğerleri tahminlerini bağırır, çizen de bilenlerin adlarına sırayla dokunur. Süre, ipuçları ve puanlar aynı şekilde işler." },
+        { type: "p", text: "Herkesin telefonu yok mu? Hopsketch'te Aynı cihaz'ı seç. Cihazı çizene ver; üç kelimeye bakıp birini seçsin. O çizerken tahmin edenler tuvalin altındaki adına dokunup yazar; harfleri dolar ve kelimeyi ilk yazan turu kazanır. Süre, ipuçları ve puanlar aynı şekilde işler." },
       ],
     },
     {
@@ -106,7 +105,7 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Çiz ve tahmin et nasıl oynanır?",
-      "Bir oyuncu gizli bir kelime seçip harf ya da rakam kullanmadan çizer; diğerleri tahmin eder. Doğru tahminler puan getirir, hızlılar daha çok; çizen de her doğru tahminde puan alır. Herkes sırayla çizer, en yüksek puan kazanır.",
+      "Bir oyuncu gizli bir kelime seçer ve harf ya da rakam kullanmadan çizer; diğerleri tahmin eder. Doğru yerdeki harfler dolar, kelimenin tamamını ilk bilen turu kazanır, çizen de puan alır. Herkes sırayla çizer ve en yüksek puan kazanır.",
     ],
     [
       "Kaç kişi gerekir?",

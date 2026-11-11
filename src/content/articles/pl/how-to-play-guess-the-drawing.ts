@@ -28,8 +28,8 @@ const article: TranslatedArticle = {
             "Ustalcie, kto rysuje pierwszy; potem kolejka idzie dookoła, żeby każdy rysował tyle samo razy.",
             "Rysujący widzi trzy hasła, łatwe, średnie i trudne, i wybiera jedno. Nikt inny go nie widzi.",
             "Na rysunek jest od 60 do 100 sekund. Bez liter, cyfr i podpowiedzi na głos; gesty też się nie liczą.",
-            "Pozostali zgadują na głos albo wpisując. Pomyłka nic nie kosztuje; trafienie od razu daje punkty.",
-            "Kolejka kończy się, gdy minie czas albo wszyscy zgadną. Pojawia się hasło i rysuje następna osoba.",
+            "Reszta zgaduje (w Hopsketch wpisując). Litery na właściwym miejscu się odkrywają, a pomyłka nic nie kosztuje.",
+            "Tura kończy się, gdy ktoś odgadnie całe hasło albo skończy się czas. Hasło zostaje pokazane i rysuje następna osoba.",
             "Po ostatniej kolejce liczycie punkty: wygrywa najwyższy wynik.",
           ],
         },
@@ -38,16 +38,15 @@ const article: TranslatedArticle = {
     {
       heading: "Jak liczone są punkty",
       blocks: [
-        { type: "p", text: "Punkty nagradzają szybkość. W Hopsketch trafienie na początku jest warte 100 punktów, a pod koniec spada do 20; pierwsze trzy osoby dostają premię. Średnie hasła są warte 1,25 raza więcej, trudne 1,5 raza. Rysujący punktuje za każde trafienie, więc wyraźny rysunek się opłaca." },
+        { type: "p", text: "Punkty nagradzają szybkość. W Hopsketch turę wygrywa ten, kto pierwszy wpisze hasło: od razu 150 punktów, na sam koniec 70. Wcześniej każda litera trafiona na właściwym miejscu wypełnia kratki i jest warta 5 punktów. Średnie hasła są warte 1,25 raza więcej, a trudne 1,5 raza. Rysujący dostaje połowę punktów zwycięzcy, więc wyraźny rysunek się opłaca." },
         {
           type: "table",
           head: ["", "Łatwe", "Średnie", "Trudne"],
           rows: [
-            ["Trafienie od razu", "100", "125", "150"],
-            ["Trafienie w ostatniej sekundzie", "20", "25", "30"],
-            ["Premia za 1. / 2. / 3. miejsce", "+50 / +30 / +15", "+65 / +40 / +20", "+75 / +45 / +25"],
-            ["Rysujący, za każde trafienie", "35", "45", "55"],
-            ["Rysujący, gdy zgadną wszyscy", "+20", "+20", "+20"],
+            ["Wpisanie hasła od razu", "150", "190", "225"],
+            ["Wpisanie hasła w ostatniej sekundzie", "70", "90", "105"],
+            ["Każda litera na właściwym miejscu", "5", "5", "10"],
+            ["Rysujący, gdy zgadną od razu", "75", "95", "115"],
           ],
         },
       ],
@@ -73,7 +72,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Zgaduj wcześnie i często.** Pomyłki nic nie kosztują, a pierwsze trafienie dostaje premię.",
+            "**Zgaduj wcześnie i często.** Pomyłka nic nie kosztuje, a litery na właściwym miejscu wypełniają kratki.",
             "**Licz kreski.** Liczba liter i spacji wyklucza większość pomysłów.",
             "**Najpierw kategoria, potem dokładniej.** Zwierzę, potem ptak, potem pingwin.",
             "**Patrz na podpowiedzi.** W połowie czasu pojawia się litera, a w ostatniej ćwiartce kolejna.",
@@ -85,7 +84,7 @@ const article: TranslatedArticle = {
     {
       heading: "Gra na jednym urządzeniu",
       blocks: [
-        { type: "p", text: "Nie każdy ma telefon? Wybierz w Hopsketch Jedno urządzenie. Podaj je rysującemu, który podgląda trzy hasła i wybiera jedno; reszta krzyczy odpowiedzi, a rysujący dotyka po kolei imion osób, które zgadły. Czas, podpowiedzi i punkty działają tak samo." },
+        { type: "p", text: "Nie każdy ma telefon? Wybierz w Hopsketch Jedno urządzenie. Podaj je rysującemu, który patrzy na trzy hasła i wybiera jedno. Gdy rysuje, zgadujący dotykają swojego imienia pod płótnem i piszą; ich litery się odkrywają, a kto pierwszy wpisze hasło, wygrywa turę. Czas, podpowiedzi i punkty działają tak samo." },
       ],
     },
     {
@@ -106,7 +105,7 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Jak grać w kalambury rysunkowe?",
-      "Jeden gracz wybiera tajne hasło i rysuje je bez liter i cyfr; reszta zgaduje. Trafienia dają punkty, szybkie więcej, a rysujący punktuje za każde. Wszyscy rysują po kolei, a wygrywa najwyższy wynik.",
+      "Jeden gracz wybiera tajne hasło i rysuje je bez liter i cyfr; reszta zgaduje. Litery na właściwym miejscu się odkrywają, kto pierwszy odgadnie całe hasło, wygrywa turę, a rysujący też dostaje punkty. Wszyscy rysują po kolei i wygrywa najwyższy wynik.",
     ],
     [
       "Ile osób jest potrzebnych?",

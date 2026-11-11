@@ -382,24 +382,24 @@ const pt: GuideSet = {
     },
     hopsketch: {
       intro:
-        "Jogue Hopsketch, um jogo grátis de desenhar e adivinhar para 2 a 8 jogadores: a cada vez uma pessoa escolhe uma palavra e desenha, e todo mundo corre para adivinhar. Online, os amigos entram por um link no celular ou no computador e digitam os palpites; num aparelho só, vocês passam de mão em mão e gritam. Tempo, dicas de letras, pontos por rapidez e prêmios no final fazem dele um ótimo jogo de festa, sem cadastro nem download.",
+        "Jogue Hopsketch grátis, um jogo de adivinhar desenhos para 2 a 8 jogadores: a cada vez uma pessoa escolhe uma palavra e desenha, e os outros correm para digitá-la. As letras que você acerta no lugar certo preenchem seus espaços, e quem digitar primeiro a palavra inteira ganha a vez. Online, os amigos entram por um link do próprio celular ou computador; num aparelho só, vocês passam de mão em mão. Cronômetro, dicas de letras e prêmios no final: um ótimo jogo de festa, sem cadastro nem download.",
       howTo: [
         "Escolha Online e Jogar com um amigo, defina quantos jogadores, vezes e segundos, e mande o link. O anfitrião começa quando todos chegarem (ou joguem no Mesmo aparelho e passem de mão em mão).",
         "Na sua vez, escolha uma de três palavras: fácil, média ou difícil. As difíceis valem mais pontos.",
         "Desenhe antes que o tempo acabe. Nada de letras ou números! Você tem caneta, marcador, preencher, borracha, cores e três tamanhos.",
-        "Os outros digitam palpites. Os errados aparecem para todos; um acerto fica escondido e pontua. O Hops avisa em particular quando você está perto.",
-        "Os espaços mostram quantas letras a palavra tem, e letras aparecem na metade do tempo e quando falta um quarto. Depois que todos desenham, vence a maior pontuação.",
+        "Os outros digitam palpites. Letras no lugar certo preenchem seus espaços e valem alguns pontos; quem digitar primeiro a palavra inteira ganha a vez. Os palpites errados aparecem para todos, e o Hops avisa em particular quando você está perto.",
+        "Os espaços mostram quantas letras a palavra tem, e letras aparecem para todos na metade do tempo e quando falta um quarto. Depois que todos desenharem, vence a maior pontuação.",
       ],
       tips: [
         "Desenhe primeiro a forma grande e depois um detalhe que entregue: orelhas e bigodes transformam um círculo num gato.",
         "Para palavras difíceis, desenhe as partes: 'castelo de areia' é um balde de areia e um castelo.",
-        "Quem adivinha: digite tudo que vier à cabeça. Palpites perto ganham dica, e errar não custa nada.",
+        "Quem adivinha: continue digitando. Cada letra no lugar certo preenche seus espaços, e errar não custa nada.",
         "Olhe os espaços: o número de letras e de palavras ajuda muito.",
       ],
       faq: [
-        ["Como se joga desenhe e adivinhe?", "Um jogador recebe uma palavra secreta e desenha sem letras nem números; os outros tentam adivinhar. Quanto mais rápido o acerto, mais pontos, e o artista pontua a cada acerto. Todos desenham na sua vez."],
-        ["Quantas pessoas podem jogar?", "De 2 a 8 jogadores. Online, cada um joga no seu aparelho com um link de convite. Num aparelho só, passem para quem vai desenhar e os outros gritam os palpites."],
-        ["Como funcionam os pontos?", "Um acerto vale até 100 pontos, menos conforme o tempo passa, mais um bônus para os três primeiros. Palavras difíceis multiplicam os pontos. O artista ganha pontos a cada pessoa que acerta e um bônus se todos acertarem."],
+        ["Como se joga desenhe e adivinhe?", "Um jogador recebe uma palavra secreta e desenha sem letras nem números; os outros digitam palpites. Letras no lugar certo são preenchidas, e quem digitar primeiro a palavra inteira ganha a vez e mais pontos. Todos desenham na sua vez."],
+        ["Quantas pessoas podem jogar?", "De 2 a 8 jogadores. Online, cada um joga no próprio aparelho com um link de convite. Num aparelho só, o artista desenha e os outros se revezam para digitar os palpites nele."],
+        ["Como funcionam os pontos?", "Digitar a palavra ganha a vez: até 150 pontos, menos conforme o tempo passa. Antes disso, cada letra que você acerta no lugar certo vale 5. Palavras difíceis multiplicam os pontos, e o artista ganha metade dos pontos de quem venceu."],
         ["O Hopsketch é grátis?", "Sim. É grátis no navegador do celular, tablet ou computador, sem conta, sem download e sem anúncios no jogo."],
         ["Dá para jogar desenhe e adivinhe online com amigos?", "Sim. Escolha Online, depois Jogar com um amigo, e mande o link ou o código. Até 8 pessoas podem entrar numa mesa."],
       ],

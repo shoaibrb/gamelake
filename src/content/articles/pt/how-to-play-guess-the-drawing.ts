@@ -28,8 +28,8 @@ const article: TranslatedArticle = {
             "Escolham quem desenha primeiro; depois a vez passa pela roda para todos desenharem o mesmo número de vezes.",
             "O artista vê três palavras, fácil, média e difícil, e escolhe uma. Ninguém mais vê.",
             "O artista tem de 60 a 100 segundos para desenhar. Nada de letras, números ou dicas faladas; gestos também não valem.",
-            "Os outros adivinham em voz alta ou digitando. Errar não custa nada; acertar pontua na hora.",
-            "A vez acaba quando o tempo termina ou todos acertam. A palavra aparece e o próximo desenha.",
+            "Os outros adivinham (no Hopsketch, digitando). Letras no lugar certo são preenchidas, e errar não custa nada.",
+            "A vez termina quando alguém acerta a palavra inteira ou o tempo acaba. A palavra é mostrada e a próxima pessoa desenha.",
             "Depois da última vez, somem os pontos: vence a maior pontuação.",
           ],
         },
@@ -38,16 +38,15 @@ const article: TranslatedArticle = {
     {
       heading: "Como funcionam os pontos",
       blocks: [
-        { type: "p", text: "Os pontos premiam a rapidez. No Hopsketch, um acerto vale 100 pontos no começo e cai até 20 no fim, mais um bônus para os três primeiros a acertar. Palavras médias valem 1,25 vez mais e as difíceis 1,5. O artista pontua a cada acerto, então desenhar com clareza compensa." },
+        { type: "p", text: "Os pontos premiam a rapidez. No Hopsketch, quem digitar primeiro a palavra ganha a vez: 150 pontos na hora, caindo para 70 no fim. Antes disso, cada letra que você acerta no lugar certo preenche seus espaços e vale 5 pontos. Palavras médias valem 1,25 vez mais e difíceis 1,5 vez. O artista ganha metade dos pontos de quem venceu, então desenhar claro compensa." },
         {
           type: "table",
           head: ["", "Fácil", "Média", "Difícil"],
           rows: [
-            ["Acerto na hora", "100", "125", "150"],
-            ["Acerto no último segundo", "20", "25", "30"],
-            ["Bônus para 1º / 2º / 3º", "+50 / +30 / +15", "+65 / +40 / +20", "+75 / +45 / +25"],
-            ["Artista, por acerto", "35", "45", "55"],
-            ["Artista, se todos acertarem", "+20", "+20", "+20"],
+            ["Digitar a palavra, na hora", "150", "190", "225"],
+            ["Digitar a palavra, no último segundo", "70", "90", "105"],
+            ["Cada letra no lugar certo", "5", "5", "10"],
+            ["Artista, se acertarem na hora", "75", "95", "115"],
           ],
         },
       ],
@@ -73,7 +72,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Chute cedo e muito.** Errar não custa nada e o primeiro acerto ganha bônus.",
+            "**Chute cedo e muito.** Errar não custa nada, e letras no lugar certo preenchem seus espaços.",
             "**Conte os espaços.** O número de letras e palavras elimina quase tudo.",
             "**Diga a categoria e depois afine.** Animal, depois ave, depois pinguim.",
             "**Fique de olho nas dicas.** Uma letra aparece na metade do tempo e outra quando falta um quarto.",
@@ -85,7 +84,7 @@ const article: TranslatedArticle = {
     {
       heading: "Jogar num aparelho só",
       blocks: [
-        { type: "p", text: "Nem todo mundo tem celular? Escolha Mesmo aparelho no Hopsketch. Passe o aparelho para o artista, que espia três palavras e escolhe uma; os outros gritam palpites e o artista toca nos nomes de quem acertou, em ordem. O tempo, as dicas e os pontos funcionam do mesmo jeito." },
+        { type: "p", text: "Não tem celular para todos? Escolha Mesmo aparelho no Hopsketch. Passe o aparelho para o artista, que vê três palavras e escolhe uma. Enquanto ele desenha, quem adivinha toca no próprio nome embaixo da tela e digita; as letras dele são preenchidas, e quem digitar primeiro a palavra ganha a vez. Cronômetro, dicas e pontos funcionam igual." },
       ],
     },
     {
@@ -106,7 +105,7 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Como se joga desenhe e adivinhe?",
-      "Um jogador escolhe uma palavra secreta e desenha sem letras nem números; os outros adivinham. Acertos pontuam, os rápidos valem mais, e o artista pontua a cada acerto. Todos desenham na sua vez e vence a maior pontuação.",
+      "Um jogador escolhe uma palavra secreta e desenha sem letras nem números; os outros adivinham. Letras no lugar certo são preenchidas, quem acertar primeiro a palavra inteira ganha a vez e o artista também pontua. Todos desenham na sua vez e vence a maior pontuação.",
     ],
     [
       "Quantas pessoas são necessárias?",

@@ -147,10 +147,11 @@ courses, Endless, Grand Tour.
 `src/games/hopsketch/`: 2–8 players take turns drawing a word while the others guess. `engine.ts` is shared with the
 clockless table plugin (`tables/src/plugins/hopsketch.ts`, `hz: 0`; its `flushAt` returns the next timer, word pick, hints
 at 50%/75%, end of turn, and the table's alarm steps it). The secret word stays on the table (and the artist / people who
-got it); guesses are judged there (`judge`: right, close = 1–2 letters off, part of a phrase). Scoring: guess 100 → 20 over
-the turn, +50/30/15 for the first three, ×1/1.25/1.5 by difficulty; the artist gets 35 (×) per right guess, +20 if everyone
-got it. Strokes reuse Draw Together's fast engine and protocol, wiped every turn (`tn`). Same device mode runs the same engine
-in the browser (the artist taps who guessed). Word lists in `words/<locale>.ts` (family-friendly, no brands, no frog words,
+got it); guesses are judged there (`judge`: right, close = 1–2 letters off, part of a phrase). Rules since 12 Nov: letters a
+guess gets in the right place fill in that guesser's own blanks (`findLetters`, `found`, 5 pts × difficulty each, at most 2 per
+guess, never the last letter); the FIRST person to type the whole word wins the turn (50 + 100 → 20 over the turn, ×1/1.25/1.5)
+and the turn ends; the artist gets half the winner's points. Same device: guessers tap their name and type (`guessFrom`). Strokes reuse Draw Together's fast engine and protocol, wiped every turn (`tn`). Same device mode runs the same engine
+in the browser. Word lists in `words/<locale>.ts` (family-friendly, no brands, no frog words,
 nothing Israel-related). Table options `laps` (turns each) and `secs`.
 
 ## Air Hockey online

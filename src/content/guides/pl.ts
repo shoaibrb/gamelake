@@ -382,24 +382,24 @@ const pl: GuideSet = {
     },
     hopsketch: {
       intro:
-        "Zagraj w Hopsketch, darmowe kalambury rysunkowe dla 2-8 graczy: w każdej kolejce jedna osoba wybiera hasło i je rysuje, a reszta ściga się, kto pierwszy zgadnie. Online znajomi dołączają przez link z własnego telefonu lub komputera i wpisują odpowiedzi; na jednym urządzeniu podajecie je sobie i krzyczycie. Czas, podpowiedzi liter, punkty za szybkość i nagrody na koniec robią z tego świetną grę na imprezę, bez rejestracji i pobierania.",
+        "Zagraj za darmo w Hopsketch, grę w zgadywanie rysunków dla 2–8 graczy: w każdej turze jedna osoba wybiera hasło i je rysuje, a reszta ściga się, by je wpisać. Litery trafione na właściwym miejscu wypełniają twoje kratki, a kto pierwszy wpisze całe hasło, wygrywa turę. Online znajomi dołączają przez link ze swoich telefonów lub komputerów; na jednym urządzeniu podajecie je sobie. Czas, podpowiedzi liter i nagrody na koniec: świetna gra na imprezę, bez rejestracji i pobierania.",
       howTo: [
         "Wybierz Online i Zagraj ze znajomym, ustaw liczbę graczy, kolejek i sekund, i wyślij link. Gospodarz zaczyna, gdy wszyscy są (albo grajcie na Jednym urządzeniu i podawajcie je sobie).",
         "W swojej kolejce wybierz jedno z trzech haseł: łatwe, średnie lub trudne. Trudne są warte więcej punktów.",
         "Narysuj je, zanim skończy się czas. Żadnych liter ani cyfr! Masz pióro, marker, wypełnianie, gumkę, kolory i trzy rozmiary.",
-        "Pozostali wpisują odpowiedzi. Błędne widzą wszyscy; trafienie jest ukryte i daje punkty. Hops mówi ci po cichu, gdy jesteś blisko.",
-        "Kreski pokazują, ile liter ma hasło, a w połowie czasu i w ostatniej ćwiartce pojawia się po literze. Gdy wszyscy narysują, wygrywa najwyższy wynik.",
+        "Reszta wpisuje odpowiedzi. Litery na właściwym miejscu wypełniają twoje kratki i dają kilka punktów; kto pierwszy wpisze całe hasło, wygrywa turę. Błędne odpowiedzi widzą wszyscy, a Hops po cichu mówi ci, gdy jesteś blisko.",
+        "Kratki pokazują, ile liter ma hasło, a w połowie czasu i gdy zostaje ćwierć, pojawiają się litery dla wszystkich. Gdy wszyscy narysują, wygrywa najwyższy wynik.",
       ],
       tips: [
         "Najpierw narysuj duży kształt, potem jeden szczegół, który go zdradza: uszy i wąsy zmieniają kółko w kota.",
         "Przy trudnych hasłach rysuj części: „zamek z piasku” to wiaderko piasku i zamek.",
-        "Zgadując, wpisuj wszystko, co przyjdzie ci do głowy. Bliskie odpowiedzi dostają podpowiedź, a pomyłka nic nie kosztuje.",
+        "Zgadujący: piszcie dalej. Każda litera na właściwym miejscu wypełnia kratki, a pomyłka nic nie kosztuje.",
         "Patrz na kreski: liczba liter i spacji mocno zawęża wybór.",
       ],
       faq: [
-        ["Jak grać w kalambury rysunkowe?", "Jeden gracz dostaje tajne hasło i rysuje je bez liter i cyfr; pozostali próbują je odgadnąć. Im szybciej zgadniesz, tym więcej punktów, a rysujący punktuje za każde trafienie. Wszyscy rysują po kolei."],
-        ["Ile osób może grać?", "Od 2 do 8 graczy. Online każdy gra na swoim urządzeniu z linkiem z zaproszeniem. Na jednym urządzeniu podajcie je osobie, która rysuje, a reszta krzyczy odpowiedzi."],
-        ["Jak liczone są punkty?", "Trafienie jest warte do 100 punktów, mniej z upływem czasu, plus premia dla pierwszych trzech osób. Trudne hasła mnożą punkty. Rysujący dostaje punkty za każdą osobę, która zgadnie, i premię, gdy zgadną wszyscy."],
+        ["Jak grać w kalambury rysunkowe?", "Jeden gracz dostaje tajne hasło i rysuje je bez liter i cyfr; reszta wpisuje odpowiedzi. Litery na właściwym miejscu się odkrywają, a kto pierwszy wpisze całe hasło, wygrywa turę i najwięcej punktów. Wszyscy rysują po kolei."],
+        ["Ile osób może grać?", "Od 2 do 8 graczy. Online każdy gra na swoim urządzeniu z linkiem zaproszenia. Na jednym urządzeniu rysujący rysuje, a reszta po kolei wpisuje na nim odpowiedzi."],
+        ["Jak liczone są punkty?", "Wpisanie hasła wygrywa turę: do 150 punktów, mniej z upływem czasu. Wcześniej każda litera trafiona na właściwym miejscu jest warta 5. Trudne hasła mnożą punkty, a rysujący dostaje połowę punktów zwycięzcy."],
         ["Czy Hopsketch jest darmowy?", "Tak. Działa za darmo w przeglądarce na telefonie, tablecie i komputerze, bez konta, pobierania i reklam w grze."],
         ["Czy mogę grać w kalambury online ze znajomymi?", "Tak. Wybierz Online, potem Zagraj ze znajomym, i wyślij link lub kod. Do jednego stołu może dołączyć do 8 osób."],
       ],

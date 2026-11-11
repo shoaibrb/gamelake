@@ -28,8 +28,8 @@ const article: TranslatedArticle = {
             "Decidete chi disegna per primo; poi il turno gira così tutti disegnano lo stesso numero di volte.",
             "Chi disegna vede tre parole, facile, media e difficile, e ne sceglie una. Nessun altro la vede.",
             "Ha da 60 a 100 secondi per disegnarla. Niente lettere, numeri o indizi a voce; nemmeno i gesti.",
-            "Gli altri indovinano a voce o scrivendo. Sbagliare non costa nulla; una risposta giusta fa punti subito.",
-            "Il turno finisce allo scadere del tempo o quando tutti hanno indovinato. Si mostra la parola e disegna il prossimo.",
+            "Gli altri indovinano (in Hopsketch scrivendo). Le lettere al posto giusto si riempiono, e sbagliare non costa niente.",
+            "Il turno finisce quando qualcuno indovina la parola intera o scade il tempo. Si mostra la parola e disegna la persona successiva.",
             "Dopo l'ultimo turno si sommano i punti: vince il punteggio più alto.",
           ],
         },
@@ -38,16 +38,15 @@ const article: TranslatedArticle = {
     {
       heading: "Come si fanno i punti",
       blocks: [
-        { type: "p", text: "I punti premiano la velocità. In Hopsketch una risposta giusta vale 100 punti all'inizio e scende fino a 20 alla fine, più un bonus per i primi tre. Le parole medie valgono 1,25 volte tanto e le difficili 1,5. Chi disegna guadagna a ogni risposta giusta, quindi disegnare chiaro conviene." },
+        { type: "p", text: "I punti premiano la velocità. In Hopsketch chi scrive per primo la parola vince il turno: 150 punti subito, che scendono a 70 allo scadere. Prima, ogni lettera azzeccata al posto giusto riempie le tue caselle e vale 5 punti. Le parole medie valgono 1,25 volte tanto e le difficili 1,5 volte. Chi disegna prende metà dei punti del vincitore, quindi disegnare chiaro conviene." },
         {
           type: "table",
           head: ["", "Facile", "Media", "Difficile"],
           rows: [
-            ["Risposta giusta subito", "100", "125", "150"],
-            ["Risposta giusta all'ultimo secondo", "20", "25", "30"],
-            ["Bonus per 1° / 2° / 3°", "+50 / +30 / +15", "+65 / +40 / +20", "+75 / +45 / +25"],
-            ["Chi disegna, per risposta giusta", "35", "45", "55"],
-            ["Chi disegna, se indovinano tutti", "+20", "+20", "+20"],
+            ["Scrivere la parola, subito", "150", "190", "225"],
+            ["Scrivere la parola, all'ultimo secondo", "70", "90", "105"],
+            ["Ogni lettera al posto giusto", "5", "5", "10"],
+            ["Chi disegna, se la indovinano subito", "75", "95", "115"],
           ],
         },
       ],
@@ -73,7 +72,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Prova presto e spesso.** Sbagliare non costa nulla e la prima risposta giusta ha un bonus.",
+            "**Prova presto e spesso.** Sbagliare non costa niente, e le lettere al posto giusto riempiono le tue caselle.",
             "**Conta i trattini.** Il numero di lettere e spazi esclude quasi tutto.",
             "**Di' la categoria, poi restringi.** Animale, poi uccello, poi pinguino.",
             "**Guarda gli aiuti.** Una lettera compare a metà tempo e un'altra quando manca un quarto.",
@@ -85,7 +84,7 @@ const article: TranslatedArticle = {
     {
       heading: "Giocare su un solo dispositivo",
       blocks: [
-        { type: "p", text: "Non tutti hanno il telefono? Scegli Stesso dispositivo in Hopsketch. Passa il dispositivo a chi disegna, che guarda tre parole e ne sceglie una; gli altri urlano le risposte e chi disegna tocca, in ordine, i nomi di chi ha indovinato. Timer, aiuti e punti funzionano allo stesso modo." },
+        { type: "p", text: "Non tutti hanno un telefono? Scegli Stesso dispositivo in Hopsketch. Passa il dispositivo a chi disegna, che guarda tre parole e ne sceglie una. Mentre disegna, chi indovina tocca il proprio nome sotto la tela e scrive; le sue lettere si riempiono, e chi scrive per primo la parola vince il turno. Timer, indizi e punti funzionano allo stesso modo." },
       ],
     },
     {
@@ -106,7 +105,7 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Come si gioca a disegna e indovina?",
-      "Un giocatore sceglie una parola segreta e la disegna senza lettere né numeri; gli altri indovinano. Le risposte giuste fanno punti, quelle veloci di più, e chi disegna guadagna per ognuna. Tutti disegnano a turno e vince il punteggio più alto.",
+      "Un giocatore sceglie una parola segreta e la disegna senza lettere né numeri; gli altri indovinano. Le lettere al posto giusto si riempiono, chi indovina per primo la parola intera vince il turno e anche chi disegna fa punti. Tutti disegnano a turno e vince il punteggio più alto.",
     ],
     [
       "Quante persone servono?",

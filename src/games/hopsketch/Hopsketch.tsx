@@ -13,7 +13,7 @@ import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { decodePts, encodePts, newId, SIZE_PX, splitPts, PIECE_CHARS, type Head, type Op, type OpOut, type Piece, type StrokeOp, type ToolId } from "../drawtogether/engine";
 import { Painting, type Pt } from "../drawtogether/paint";
-import { choose, endTurn, gotIt, maskOf, newGame, nextTurn, ROUND_COUNTS, step, TURN_SECONDS, view as viewOf, type Ev, type HS, type HsView } from "./engine";
+import { choose, endTurn, guessFrom, maskOf, newGame, nextTurn, ROUND_COUNTS, step, TURN_SECONDS, view as viewOf, type Ev, type HS, type HsView } from "./engine";
 import { hsStrings } from "./strings";
 import s from "./hopsketch.module.css";
 
@@ -80,6 +80,8 @@ export function Hopsketch({ locale }: { locale: Locale }) {
   const [screen, setScreen] = useState<"setup" | "pass" | "pick" | "play">("setup");
   const [ver, setVer] = useState(0);
   const [peek, setPeek] = useState(false);
+  /** Same device: who is typing a guess now. */
+  const [guesser, setGuesser] = useState(-1);
 
   const local = useRef<HS | null>(null);
   const painting = useRef<Painting | null>(null);
@@ -166,7 +168,8 @@ export function Hopsketch({ locale }: { locale: Locale }) {
               sfx.win();
               haptic([15, 30, 15]);
             } else sfx.pop(2);
-          } else if (e.k === "close") items.push({ kind: "hops", text: t.close(e.t) });
+          } else if (e.k === "letters") items.push({ kind: "hops", text: t.lettersFound(e.n, e.p) });
+          else if (e.k === "close") items.push({ kind: "hops", text: t.close(e.t) });
           else if (e.k === "part") items.push({ kind: "hops", text: t.part(e.t) });
         }
         addFeed(items);
@@ -185,7 +188,8 @@ export function Hopsketch({ locale }: { locale: Locale }) {
   seatRef.current = seat;
 
   /* ---------- local (same device) ---------- */
-  const lv: HsView | null = !online && local.current ? viewOf(local.current, -1) : null;
+  // same device: the blanks of whoever is guessing (their own letters filled in)
+  const lv: HsView | null = !online && local.current ? viewOf(local.current, guesser >= 0 && guesser !== local.current.artist ? guesser : -1) : null;
   const playerName = (i: number) => (online ? round.nameOf(i) : names[i]?.trim() || t.playerN(i + 1));
   namesRef.current = playerName;
   const v = online ? ov : lv;
@@ -476,16 +480,36 @@ export function Hopsketch({ locale }: { locale: Locale }) {
     setScreen("play");
     setVer((x) => x + 1);
   };
-  const localGot = (i: number) => {
+  /** Same device: a guess typed by `guesser`; the engine judges it, and its events go to the feed. */
+  const localGuess = () => {
     const g = local.current;
-    if (!g) return;
-    gotIt(g, i, Date.now());
-    sfx.pop(3);
-    haptic(10);
+    const text = guess.trim();
+    if (!g || guesser < 0 || !text) return;
+    guessFrom(g, guesser, text, Date.now());
+    setGuess("");
+    const items: Omit<FeedItem, "id">[] = [];
+    const seen = new Set<string>();
+    g.ev.forEach((q, k) => {
+      for (const e of q.splice(0)) {
+        // everyone's queue gets the shared events: show each once
+        const key = JSON.stringify(e);
+        if ((e.k === "g" || e.k === "ok" || e.k === "like") && seen.has(key)) continue;
+        seen.add(key);
+        if (e.k === "g") items.push({ kind: "g", who: e.s, text: e.t });
+        else if (e.k === "ok") items.push({ kind: "ok", who: e.s, text: t.gotIt(playerName(e.s), e.p) });
+        else if (e.k === "letters") items.push({ kind: "hops", text: `${playerName(k)}: ${t.lettersFound(e.n, e.p)}` });
+        else if (e.k === "close") items.push({ kind: "hops", text: `${playerName(k)}: ${t.close(e.t)}` });
+        else if (e.k === "part") items.push({ kind: "hops", text: `${playerName(k)}: ${t.part(e.t)}` });
+      }
+    });
+    addFeed(items);
     if (g.phase === "reveal") {
+      // the word was typed: the turn is won
       g.phaseEnds = Infinity;
+      sfx.win();
+      haptic([15, 30, 15]);
       say("happy", t.hopsAllGot);
-    }
+    } else sfx.pop(1);
     setVer((x) => x + 1);
   };
   const localEndTurn = () => {
@@ -500,6 +524,8 @@ export function Hopsketch({ locale }: { locale: Locale }) {
     if (!g) return;
     nextTurn(g, Date.now());
     if (g.phase === "pick") g.phaseEnds = Infinity;
+    setFeed([]);
+    setGuesser(-1);
     freshPainting();
     setScreen(g.phase === "over" ? "play" : "pass");
     setVer((x) => x + 1);
@@ -642,7 +668,7 @@ export function Hopsketch({ locale }: { locale: Locale }) {
     </div>
   );
 
-  const feedEl = online && (
+  const feedEl = (online || (screen === "play" && feed.length > 0)) && (
     <div ref={feedRef} className={s.feed} aria-live="polite">
       {feed.slice(-12).map((f) => (
         <p key={f.id} className={f.kind === "ok" ? s.fOk : f.kind === "hops" ? s.fHops : ""}>
@@ -660,7 +686,7 @@ export function Hopsketch({ locale }: { locale: Locale }) {
   );
 
   // phones and narrower windows: the latest guesses float over the canvas's bottom corner
-  const floatFeed = online && feed.length > 0 && v?.phase === "draw" && (
+  const floatFeed = feed.length > 0 && v?.phase === "draw" && (
     <div className={s.float} aria-live="polite">
       {feed.slice(-4).map((f) => (
         <p key={f.id} className={f.kind === "ok" ? s.fOk : f.kind === "hops" ? s.fHops : ""}>
@@ -829,18 +855,32 @@ export function Hopsketch({ locale }: { locale: Locale }) {
       </button>
       <div className={s.lbl}>{t.whoGotIt}</div>
       {wide && g.tn < 3 && <small className={s.dim}>{t.whoGotItBody}</small>}
-      <div className={s.gotBtns} role="group" aria-label={t.whoGotIt}>
+      <div className={s.gotBtns} role="radiogroup" aria-label={t.whoGotIt}>
         {g.order
           .filter((i) => i !== g.artist)
           .map((i) => (
-            <button key={i} type="button" className={g.got.includes(i) ? s.on : ""} disabled={g.got.includes(i)} onClick={() => localGot(i)}>
-              <Icon d={ICON.check} size={16} /> {playerName(i)}
+            <button key={i} type="button" role="radio" aria-checked={guesser === i} className={guesser === i ? s.on : ""} onClick={() => setGuesser(i)}>
+              {playerName(i)}
             </button>
           ))}
-        <button type="button" className={s.nobody} onClick={localEndTurn}>
-          {t.endTurn}
-        </button>
       </div>
+      {guesser >= 0 && guesser !== g.artist && (
+        <form
+          className={s.guessForm}
+          onSubmit={(e) => {
+            e.preventDefault();
+            localGuess();
+          }}
+        >
+          <input value={guess} maxLength={40} onChange={(e) => setGuess(e.target.value)} placeholder={t.guessPh} aria-label={t.guessPh} autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="send" />
+          <button type="submit" className={s.go}>
+            {t.send}
+          </button>
+        </form>
+      )}
+      <button type="button" className={s.nobody} onClick={localEndTurn}>
+        {t.endTurn}
+      </button>
     </div>
   );
 

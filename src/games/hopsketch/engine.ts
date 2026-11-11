@@ -1,7 +1,8 @@
 /**
  * Hopsketch (Guess the Drawing): 2–8 people take turns. The artist picks one of three words and draws it;
- * everyone else types guesses. A right guess scores more the sooner it comes (and the first ones get a bonus);
- * the artist scores for every person who gets it. Letters of the word appear as the clock runs down.
+ * everyone else types guesses. Letters a guess gets in the right place fill in that player's blanks (a few
+ * points each); the first person to type the whole word wins the turn (more the sooner) and the turn ends.
+ * The artist scores when someone gets it. Letters of the word also appear for everyone as the clock runs down.
  *
  * Shared by the browser and the table server (tables/src/plugins/hopsketch.ts), so keep it free of React and
  * browser APIs. The word is only known to the table and the artist (and people who guessed it) until the
@@ -19,9 +20,13 @@ export const PICK_S = 15;
 export const REVEAL_S = 6;
 /** Points: difficulty multiplier, bonus for the first right guesses, and the artist's share per right guess. */
 export const DIFF_MULT = [1, 1.25, 1.5] as const;
-export const FIRST_BONUS = [50, 30, 15] as const;
-export const ARTIST_PER = 35;
-export const ARTIST_ALL = 20;
+/** The winner of a turn: 50 + 100 → 20 over the turn; each letter found in the right place: 5 (× difficulty). */
+export const WIN_BONUS = 50;
+export const LETTER_PTS = 5;
+/** A guess uncovers at most this many new letters, and letters never uncover the whole word. */
+export const LETTERS_PER_GUESS = 2;
+/** The artist's share of the winner's points. */
+export const ARTIST_SHARE = 0.5;
 
 export type Phase = "pick" | "draw" | "reveal" | "over";
 export type Diff = 0 | 1 | 2;
@@ -31,6 +36,8 @@ export type Ev =
   | { k: "g"; s: number; t: string }
   /** `s` got it right, for `p` points */
   | { k: "ok"; s: number; p: number }
+  /** only to the guesser: their guess put `n` new letters in place, for `p` points */
+  | { k: "letters"; n: number; p: number }
   /** only to the guesser: one letter off / part of the answer */
   | { k: "close"; t: string }
   | { k: "part"; t: string }
@@ -59,6 +66,8 @@ export type HS = {
   drawStart: number;
   /** Letter positions shown to everyone. */
   hints: number[];
+  /** Letter positions each guesser has found with their own guesses this turn. */
+  found: number[][];
   score: number[];
   turnPts: number[];
   /** Seats that got it this turn, in order. */
@@ -187,6 +196,7 @@ export function newGame(n: number, lang: Locale, seed: number, now: number, bots
     phaseEnds: 0,
     drawStart: 0,
     hints: [],
+    found: Array.from({ length: n }, () => []),
     score: new Array(n).fill(0),
     turnPts: new Array(n).fill(0),
     got: [],
@@ -234,6 +244,7 @@ export function nextTurn(s: HS, now: number) {
   s.choices = pickWords(s);
   s.word = "";
   s.hints = [];
+  s.found = Array.from({ length: s.n }, () => []);
   s.got = [];
   s.turnPts = new Array(s.n).fill(0);
   s.liked = new Array(s.n).fill(false);
@@ -266,41 +277,71 @@ export function choose(s: HS, i: number, now: number) {
   s.dirty = true;
 }
 
-/** Points for a right guess `ms` into the turn, as the `nth` person (0 = first) to get it. */
-export function guessPoints(s: HS, ms: number, nth: number): number {
+const round5 = (v: number) => Math.round(v / 5) * 5;
+
+/** Points for typing the word `ms` into the turn. */
+export function guessPoints(s: HS, ms: number): number {
   const f = Math.max(0, Math.min(1, ms / s.turnMs));
-  const base = 20 + 80 * (1 - f) + (FIRST_BONUS[nth] ?? 0);
-  return Math.round((base * DIFF_MULT[s.d]) / 5) * 5;
+  return round5((WIN_BONUS + 20 + 80 * (1 - f)) * DIFF_MULT[s.d]);
 }
 
-/** `seat` got the word (typed online, or tapped by the artist on one device). */
+/** `seat` typed the word: they win the turn, the artist gets a share, and the turn ends. */
 export function gotIt(s: HS, seat: number, now: number) {
   if (s.phase !== "draw" || seat === s.artist || s.got.includes(seat) || seat < 0 || seat >= s.n) return;
   const ms = now - s.drawStart;
-  const p = guessPoints(s, ms, s.got.length);
+  const p = guessPoints(s, ms);
   s.got.push(seat);
   s.turnPts[seat] += p;
   s.score[seat] += p;
   s.gotTotal[seat]++;
   if (!s.fastest || ms < s.fastest.ms) s.fastest = { s: seat, ms };
-  const a = Math.round((ARTIST_PER * DIFF_MULT[s.d]) / 5) * 5;
+  const a = round5(p * ARTIST_SHARE);
   s.turnPts[s.artist] += a;
   s.score[s.artist] += a;
   for (let k = 0; k < s.n; k++) s.ev[k].push({ k: "ok", s: seat, p });
   s.dirty = true;
-  const waiting = people(s).filter((i) => i !== s.artist && !s.got.includes(i));
-  if (!waiting.length) endTurn(s, now);
+  endTurn(s, now);
 }
 
-/** Time's up (or everyone got it, or the artist left): show the word for a few seconds. */
+/** Positions of the word's letters (not spaces or dashes), in order. */
+const letterSlots = (word: string) => [...word].map((ch, i) => (/[\s\-'’]/.test(ch) ? -1 : i)).filter((i) => i >= 0);
+
+/**
+ * A wrong guess: letters in the right place (letter by letter, ignoring spaces) fill in that player's blanks,
+ * a few points each. At most LETTERS_PER_GUESS new ones a guess, and never the last hidden letter, so the
+ * word itself still has to be typed. Returns the number of new letters.
+ */
+export function findLetters(s: HS, seat: number, guess: string): number {
+  if (seat === s.artist || seat < 0 || seat >= s.n) return 0;
+  const g = squash(guess);
+  const slots = letterSlots(s.word);
+  const w = slots.map((i) => squash(s.word[i]));
+  const mine = s.found[seat];
+  const known = new Set([...mine, ...s.hints]);
+  // a guess of one letter repeated ("eeeee") finds nothing
+  if (g.length >= 3 && new Set(g).size === 1) return 0;
+  let added = 0;
+  for (let k = 0; k < Math.min(g.length, slots.length) && added < LETTERS_PER_GUESS; k++) {
+    if (!w[k] || g[k] !== w[k] || known.has(slots[k])) continue;
+    if (known.size >= slots.length - 1) break;
+    mine.push(slots[k]);
+    known.add(slots[k]);
+    added++;
+  }
+  if (added) {
+    const p = round5(added * LETTER_PTS * DIFF_MULT[s.d]) || added * LETTER_PTS;
+    s.turnPts[seat] += p;
+    s.score[seat] += p;
+    s.ev[seat].push({ k: "letters", n: added, p });
+    s.dirty = true;
+  }
+  return added;
+}
+
+/** Time's up (or someone got it, or the artist left): show the word for a few seconds. */
 export function endTurn(s: HS, now: number) {
   if (s.phase !== "draw" && s.phase !== "pick") return;
   if (s.phase === "pick") s.word = s.choices[0]?.w ?? "";
-  const guessers = people(s).filter((i) => i !== s.artist);
-  if (guessers.length && guessers.every((i) => s.got.includes(i))) {
-    s.turnPts[s.artist] += ARTIST_ALL;
-    s.score[s.artist] += ARTIST_ALL;
-  }
   s.phase = "reveal";
   s.phaseEnds = now + REVEAL_S * 1000;
   s.open = {};
@@ -386,16 +427,9 @@ export function input(s: HS, seat: number, d: unknown, now: number) {
     if (m.x === 1) s.ops.push({ k: "x" });
   }
   if (!artist && typeof m.g === "string" && s.phase === "draw" && !s.got.includes(seat) && !s.bots[seat]) {
-    if (now - s.lastGuess[seat] < 300) return;
+    if (now - s.lastGuess[seat] < 600) return;
     s.lastGuess[seat] = now;
-    const t = m.g.replace(/\s+/g, " ").trim().slice(0, GUESS_MAX);
-    if (!t) return;
-    const j = judge(t, s.word);
-    if (j === "right") gotIt(s, seat, now);
-    else if (j === "close") s.ev[seat].push({ k: "close", t });
-    else if (j === "part") s.ev[seat].push({ k: "part", t });
-    // wrong guesses go to everyone (half the fun); people who already know the word see them too
-    else for (let k = 0; k < s.n; k++) s.ev[k].push({ k: "g", s: seat, t });
+    guessFrom(s, seat, m.g, now);
   }
   if (m.like === 1 && !artist && (s.phase === "draw" || s.phase === "reveal") && !s.liked[seat]) {
     s.liked[seat] = true;
@@ -405,6 +439,20 @@ export function input(s: HS, seat: number, d: unknown, now: number) {
   }
   // keep each seat's waiting events short (a page that's gone doesn't need a pile)
   for (const q of s.ev) if (q.length > 60) q.splice(0, q.length - 60);
+}
+
+/** `seat` typed a guess (online, or on the shared device): the word wins the turn; otherwise letters may fill in. */
+export function guessFrom(s: HS, seat: number, raw: string, now: number) {
+  if (s.phase !== "draw" || seat === s.artist || s.got.includes(seat) || s.bots[seat]) return;
+  const t = raw.replace(/\s+/g, " ").trim().slice(0, GUESS_MAX);
+  if (!t) return;
+  const j = judge(t, s.word);
+  if (j === "right") return gotIt(s, seat, now);
+  findLetters(s, seat, t);
+  if (j === "close") s.ev[seat].push({ k: "close", t });
+  else if (j === "part") s.ev[seat].push({ k: "part", t });
+  // wrong guesses go to everyone (half the fun)
+  else for (let k = 0; k < s.n; k++) s.ev[k].push({ k: "g", s: seat, t });
 }
 
 function strokes(s: HS, seat: number, list: unknown[]) {
@@ -491,7 +539,9 @@ export function view(s: HS, seat: number) {
     turnS: s.turnMs / 1000,
     d: s.d,
     word: knows ? s.word : null,
-    mask: s.phase === "draw" ? maskOf(s.word, s.hints) : null,
+    // your own blanks: the letters everyone gets as the clock runs down, plus the ones your guesses found
+    mask: s.phase === "draw" ? maskOf(s.word, seat >= 0 && s.found[seat] ? [...s.hints, ...s.found[seat]] : s.hints) : null,
+    found: seat >= 0 && s.found[seat] ? s.found[seat].length : 0,
     choices: seat === s.artist && s.phase === "pick" ? s.choices : null,
     score: s.score,
     turnPts: s.turnPts,

@@ -28,8 +28,8 @@ const article: TranslatedArticle = {
             "Legt fest, wer anfängt; danach geht es reihum, sodass alle gleich oft zeichnen.",
             "Wer zeichnet, sieht drei Wörter, leicht, mittel und schwer, und wählt eins. Sonst sieht es niemand.",
             "Zum Zeichnen gibt es 60 bis 100 Sekunden. Keine Buchstaben, Zahlen oder gesprochenen Hinweise; Gesten zählen auch nicht.",
-            "Alle anderen raten laut oder tippen. Falsch raten kostet nichts; ein Treffer zählt sofort.",
-            "Die Runde endet, wenn die Zeit abläuft oder alle es erraten haben. Das Wort wird gezeigt, und die nächste Person zeichnet.",
+            "Alle anderen raten (bei Hopsketch per Tippen). Richtig platzierte Buchstaben werden aufgedeckt, und falsche Tipps kosten nichts.",
+            "Die Runde endet, wenn jemand das ganze Wort hat oder die Zeit abläuft. Das Wort wird gezeigt, und die nächste Person zeichnet.",
             "Nach der letzten Runde zählt ihr zusammen: Die höchste Punktzahl gewinnt.",
           ],
         },
@@ -38,16 +38,15 @@ const article: TranslatedArticle = {
     {
       heading: "So werden Punkte vergeben",
       blocks: [
-        { type: "p", text: "Punkte belohnen Tempo. Bei Hopsketch ist ein Treffer am Anfang 100 Punkte wert und fällt bis zum Schluss auf 20, dazu kommt ein Bonus für die ersten drei. Mittlere Wörter zählen das 1,25-Fache, schwere das 1,5-Fache. Wer zeichnet, punktet bei jedem Treffer, deutlich zeichnen lohnt sich also." },
+        { type: "p", text: "Punkte belohnen Tempo. Bei Hopsketch gewinnt die Runde, wer das Wort zuerst schreibt: sofort 150 Punkte, zum Schluss noch 70. Vorher füllt jeder richtig platzierte Buchstabe deine Lücken und bringt 5 Punkte. Mittlere Wörter zählen 1,25-mal so viel, schwere 1,5-mal. Wer zeichnet, bekommt die Hälfte der Punkte des Gewinners, eine klare Zeichnung lohnt sich also." },
         {
           type: "table",
           head: ["", "Leicht", "Mittel", "Schwer"],
           rows: [
-            ["Treffer sofort", "100", "125", "150"],
-            ["Treffer in der letzten Sekunde", "20", "25", "30"],
-            ["Bonus für 1. / 2. / 3.", "+50 / +30 / +15", "+65 / +40 / +20", "+75 / +45 / +25"],
-            ["Zeichner, pro Treffer", "35", "45", "55"],
-            ["Zeichner, wenn alle es haben", "+20", "+20", "+20"],
+            ["Wort sofort geschrieben", "150", "190", "225"],
+            ["Wort in der letzten Sekunde", "70", "90", "105"],
+            ["Jeder richtig platzierte Buchstabe", "5", "5", "10"],
+            ["Wer zeichnet, wenn es sofort erraten wird", "75", "95", "115"],
           ],
         },
       ],
@@ -73,7 +72,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Rate früh und oft.** Falsche Tipps kosten nichts, und der erste Treffer bekommt einen Bonus.",
+            "**Rate früh und oft.** Falsche Tipps kosten nichts, und richtig platzierte Buchstaben füllen deine Lücken.",
             "**Zähl die Striche.** Die Zahl der Buchstaben und Leerzeichen schließt das meiste aus.",
             "**Erst die Kategorie, dann genauer.** Tier, dann Vogel, dann Pinguin.",
             "**Achte auf die Hinweise.** Zur Hälfte der Zeit erscheint ein Buchstabe, im letzten Viertel noch einer.",
@@ -85,7 +84,7 @@ const article: TranslatedArticle = {
     {
       heading: "Auf einem Gerät spielen",
       blocks: [
-        { type: "p", text: "Nicht alle haben ein Handy? Wähl bei Hopsketch Ein Gerät. Gib das Gerät der Person, die zeichnet; sie schaut sich drei Wörter an und wählt eins, die anderen rufen ihre Tipps, und sie tippt der Reihe nach die Namen derer an, die es erraten haben. Uhr, Hinweise und Punkte funktionieren genauso." },
+        { type: "p", text: "Nicht jeder hat ein Handy? Wähl bei Hopsketch Ein Gerät. Gib das Gerät der Person, die zeichnet; sie schaut sich drei Wörter an und wählt eins. Während sie zeichnet, tippen die Ratenden unter der Leinwand auf ihren Namen und schreiben; ihre Buchstaben werden aufgedeckt, und wer zuerst das Wort schreibt, gewinnt die Runde. Timer, Tipps und Punkte funktionieren genauso." },
       ],
     },
     {
@@ -106,7 +105,7 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Wie spielt man Zeichnen und Raten?",
-      "Eine Person wählt ein geheimes Wort und zeichnet es ohne Buchstaben oder Zahlen; die anderen raten. Treffer bringen Punkte, schnelle mehr, und wer zeichnet, punktet bei jedem Treffer. Alle zeichnen reihum, die höchste Punktzahl gewinnt.",
+      "Eine Person wählt ein geheimes Wort und zeichnet es ohne Buchstaben oder Zahlen; die anderen raten. Richtig platzierte Buchstaben werden aufgedeckt, wer zuerst das ganze Wort hat, gewinnt die Runde, und wer zeichnet, punktet auch. Alle zeichnen der Reihe nach, die höchste Punktzahl gewinnt.",
     ],
     [
       "Wie viele Leute braucht man?",

@@ -382,24 +382,24 @@ const tr: GuideSet = {
     },
     hopsketch: {
       intro:
-        "Hopsketch'i oyna: 2-8 kişilik ücretsiz bir çizim tahmin oyunu. Her turda bir kişi bir kelime seçip çizer, diğerleri ne olduğunu bulmak için yarışır. Çevrimiçi oynarken arkadaşların kendi telefon ya da bilgisayarından bir bağlantıyla katılır ve tahminlerini yazar; tek cihazda ise cihazı elden ele dolaştırıp bağırırsınız. Süre, harf ipuçları, hızlı tahmine puan ve sonda ödüllerle harika bir parti oyunu; üyelik ya da indirme yok.",
+        "2 ila 8 oyunculu ücretsiz resim tahmin oyunu Hopsketch'i oyna: her turda biri bir kelime seçip çizer, diğerleri onu yazmak için yarışır. Doğru yerde bildiğin harfler boşluklarını doldurur, kelimenin tamamını ilk yazan turu kazanır. Çevrimiçi arkadaşlar kendi telefon ya da bilgisayarından bir bağlantıyla katılır; tek cihazda cihazı elden ele verirsiniz. Süre, harf ipuçları ve sonda ödüller; üyelik ve indirme gerektirmeyen harika bir parti oyunu.",
       howTo: [
         "Çevrimiçi'yi ve Arkadaşınla oyna'yı seç, oyuncu, tur ve saniye sayısını belirle, bağlantıyı gönder. Herkes gelince ev sahibi başlatır (ya da Aynı cihaz'da oynayıp cihazı dolaştırın).",
         "Sıra sana gelince üç kelimeden birini seç: kolay, orta ya da zor. Zor kelimeler daha çok puan değerindedir.",
         "Süre bitmeden çiz. Harf ya da rakam yok! Kalem, keçeli kalem, doldurma, silgi, renkler ve üç boyut var.",
-        "Diğerleri tahminlerini yazar. Yanlışlar herkese görünür; doğru tahmin gizli kalır ve puan getirir. Yaklaştığında Hops sana özelden söyler.",
-        "Boşluklar kelimenin kaç harfli olduğunu gösterir; sürenin yarısında ve son çeyrekte birer harf açılır. Herkes çizdikten sonra en yüksek puan kazanır.",
+        "Diğerleri tahmin yazar. Doğru yerdeki harfler kendi boşluklarını doldurur ve birkaç puan getirir; kelimenin tamamını ilk yazan turu kazanır. Yanlış tahminleri herkes görür, yaklaştığında Hops sana gizlice söyler.",
+        "Boşluklar kelimenin kaç harf olduğunu gösterir; sürenin yarısında ve çeyreği kaldığında herkese harf açılır. Herkes çizdikten sonra en yüksek puan kazanır.",
       ],
       tips: [
         "Önce büyük şekli çiz, sonra onu ele veren bir ayrıntı ekle: kulaklar ve bıyıklar bir daireyi kediye çevirir.",
         "Zor kelimelerde parçaları çiz: 'kumdan kale' bir kova kum ve bir kaledir.",
-        "Tahmin ederken aklına geleni yaz. Yakın tahminler ipucu alır, yanlış tahminin bedeli yok.",
+        "Tahmin edenler: yazmaya devam edin. Doğru yerdeki her harf boşluklarınızı doldurur, yanlış tahmin hiçbir şey kaybettirmez.",
         "Boşluklara bak: harf ve kelime sayısı seçenekleri çok daraltır.",
       ],
       faq: [
-        ["Çiz ve tahmin et nasıl oynanır?", "Bir oyuncu gizli bir kelime alır ve harf ya da rakam kullanmadan çizer; diğerleri kelimeyi bulmaya çalışır. Ne kadar hızlı bilirsen o kadar çok puan alırsın; çizen de her doğru tahminde puan kazanır. Herkes sırayla çizer."],
-        ["Kaç kişi oynayabilir?", "2 ile 8 oyuncu. Çevrimiçi herkes kendi cihazından bir davet bağlantısıyla oynar. Tek cihazda cihazı çizen kişiye verin, diğerleri tahminlerini bağırsın."],
-        ["Puanlar nasıl hesaplanır?", "Doğru bir tahmin süre azaldıkça düşen en fazla 100 puan ve ilk üç kişiye bonus kazandırır. Zor kelimeler puanı katlar. Çizen, bilen her kişi için puan alır; herkes bilirse bonus kazanır."],
+        ["Çiz ve tahmin et nasıl oynanır?", "Bir oyuncu gizli bir kelime alır ve harf ya da rakam kullanmadan çizer; diğerleri tahmin yazar. Doğru yerdeki harfler dolar, kelimenin tamamını ilk yazan turu ve en çok puanı kazanır. Herkes sırayla çizer."],
+        ["Kaç kişi oynayabilir?", "2 ila 8 oyuncu. Çevrimiçi herkes kendi cihazında bir davet bağlantısıyla oynar. Tek cihazda çizen çizer, diğerleri sırayla tahminlerini aynı cihaza yazar."],
+        ["Puanlar nasıl hesaplanır?", "Kelimeyi yazmak turu kazandırır: süre azaldıkça düşen en fazla 150 puan. Ondan önce doğru yerde bildiğin her harf 5 puan. Zor kelimeler puanı katlar, çizen de kazananın puanının yarısını alır."],
         ["Hopsketch ücretsiz mi?", "Evet. Telefon, tablet ve bilgisayarda tarayıcıda ücretsiz; hesap, indirme ya da oyun içinde reklam yok."],
         ["Arkadaşlarla çevrimiçi çizip tahmin edebilir miyim?", "Evet. Çevrimiçi'yi, sonra Arkadaşınla oyna'yı seç ve bağlantıyı ya da kodu gönder. Bir masaya 8 kişiye kadar katılabilir."],
       ],

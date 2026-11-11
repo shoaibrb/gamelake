@@ -28,8 +28,8 @@ const article: TranslatedArticle = {
             "Decidan quién dibuja primero; después el turno va pasando para que todos dibujen las mismas veces.",
             "El artista ve tres palabras, fácil, media y difícil, y elige una. Nadie más la ve.",
             "El artista tiene de 60 a 100 segundos para dibujarla. Sin letras, números ni pistas habladas; los gestos tampoco valen.",
-            "Los demás adivinan en voz alta o escribiendo. Fallar no cuesta nada; acertar suma al momento.",
-            "El turno acaba cuando se termina el tiempo o todos han acertado. Se muestra la palabra y dibuja el siguiente.",
+            "Los demás adivinan (en Hopsketch, escribiendo). Las letras en su sitio se rellenan, y fallar no cuesta nada.",
+            "El turno acaba cuando alguien acierta la palabra entera o se acaba el tiempo. Se muestra la palabra y dibuja la siguiente persona.",
             "Tras el último turno se suman los puntos: gana la puntuación más alta.",
           ],
         },
@@ -38,16 +38,15 @@ const article: TranslatedArticle = {
     {
       heading: "Cómo se puntúa",
       blocks: [
-        { type: "p", text: "Los puntos premian la rapidez. En Hopsketch un acierto vale 100 puntos al principio y baja hasta 20 al final, más un extra para los tres primeros en acertar. Las palabras medias valen 1,25 veces más y las difíciles 1,5. El artista suma por cada acierto, así que dibujar claro compensa." },
+        { type: "p", text: "Los puntos premian la rapidez. En Hopsketch, quien escribe antes la palabra gana el turno: 150 puntos al instante, que bajan a 70 al final. Antes de eso, cada letra que aciertas en su sitio rellena tus huecos y vale 5 puntos. Las palabras medias valen 1,25 veces más y las difíciles 1,5 veces. El artista se lleva la mitad de los puntos del ganador, así que dibujar claro compensa." },
         {
           type: "table",
           head: ["", "Fácil", "Media", "Difícil"],
           rows: [
-            ["Acierto al instante", "100", "125", "150"],
-            ["Acierto en el último segundo", "20", "25", "30"],
-            ["Extra para el 1.º / 2.º / 3.º", "+50 / +30 / +15", "+65 / +40 / +20", "+75 / +45 / +25"],
-            ["Artista, por cada acierto", "35", "45", "55"],
-            ["Artista, si aciertan todos", "+20", "+20", "+20"],
+            ["Escribir la palabra, al instante", "150", "190", "225"],
+            ["Escribir la palabra, en el último segundo", "70", "90", "105"],
+            ["Cada letra en su sitio", "5", "5", "10"],
+            ["Artista, si la aciertan al instante", "75", "95", "115"],
           ],
         },
       ],
@@ -73,7 +72,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Prueba pronto y a menudo.** Fallar no cuesta nada y el primer acierto lleva extra.",
+            "**Adivina pronto y a menudo.** Fallar no cuesta nada, y las letras en su sitio rellenan tus huecos.",
             "**Cuenta los huecos.** El número de letras y espacios descarta casi todo.",
             "**Di la categoría y luego afina.** Animal, luego pájaro, luego pingüino.",
             "**Atento a las pistas.** Aparece una letra a mitad de tiempo y otra cuando queda un cuarto.",
@@ -85,7 +84,7 @@ const article: TranslatedArticle = {
     {
       heading: "Jugar en un solo dispositivo",
       blocks: [
-        { type: "p", text: "¿No tiene móvil todo el mundo? Elige Mismo dispositivo en Hopsketch. Pasa el dispositivo al artista, que mira tres palabras y elige una; los demás gritan sus respuestas y el artista toca los nombres de quienes aciertan, en orden. El reloj, las pistas y los puntos funcionan igual." },
+        { type: "p", text: "¿No hay móvil para todos? Elige Mismo dispositivo en Hopsketch. Pasa el dispositivo al artista, que mira tres palabras y elige una. Mientras dibuja, quien adivina toca su nombre bajo el lienzo y escribe; sus letras se rellenan, y quien escriba antes la palabra gana el turno. El tiempo, las pistas y los puntos funcionan igual." },
       ],
     },
     {
@@ -106,7 +105,7 @@ const article: TranslatedArticle = {
   faq: [
     [
       "¿Cómo se juega a adivinar el dibujo?",
-      "Un jugador elige una palabra secreta y la dibuja sin letras ni números; los demás adivinan. Los aciertos suman, los rápidos más, y el artista suma por cada acierto. Todos dibujan por turnos y gana la puntuación más alta.",
+      "Un jugador elige una palabra secreta y la dibuja sin letras ni números; los demás adivinan. Las letras en su sitio se rellenan, quien acierta antes la palabra entera gana el turno y el artista también suma. Todos dibujan por turnos y gana la puntuación más alta.",
     ],
     [
       "¿Cuántas personas hacen falta?",

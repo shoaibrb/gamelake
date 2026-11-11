@@ -27,8 +27,8 @@ const article: Article = {
             "Pick who draws first; after that, the turn passes round the table so everyone draws the same number of times.",
             "The artist sees three words, easy, medium and hard, and picks one. Nobody else sees it.",
             "The artist has 60 to 100 seconds to draw it. No letters, numbers or spoken clues; gestures don't count either.",
-            "Everyone else guesses out loud or types. A wrong guess is fine and costs nothing; a right guess scores at once.",
-            "The turn ends when time runs out or everyone has guessed. The word is shown, and the next person draws.",
+            "Everyone else guesses (in Hopsketch they type). Letters in the right place fill in, and wrong guesses cost nothing.",
+            "The turn ends when someone gets the whole word or time runs out. The word is shown, and the next person draws.",
             "After the last turn, add up the points: the highest score wins.",
           ],
         },
@@ -37,16 +37,15 @@ const article: Article = {
     {
       heading: "How scoring works",
       blocks: [
-        { type: "p", text: "Points reward speed. In Hopsketch a right guess is worth 100 points at the start, falling to 20 at the buzzer, plus a bonus for the first three people to get it. Medium words are worth 1.25 times as much and hard words 1.5 times. The artist scores for every right guess, so a clear drawing pays." },
+        { type: "p", text: "Points reward speed. In Hopsketch the first person to type the word wins the turn: 150 points straight away, falling to 70 at the buzzer. Before that, every letter you get in the right place fills in your blanks and is worth 5 points. Medium words are worth 1.25 times as much and hard words 1.5 times. The artist gets half of the winner's points, so a clear drawing pays." },
         {
           type: "table",
           head: ["", "Easy", "Medium", "Hard"],
           rows: [
-            ["Right guess, straight away", "100", "125", "150"],
-            ["Right guess, at the last second", "20", "25", "30"],
-            ["Bonus for 1st / 2nd / 3rd", "+50 / +30 / +15", "+65 / +40 / +20", "+75 / +45 / +25"],
-            ["Artist, per right guess", "35", "45", "55"],
-            ["Artist, if everyone got it", "+20", "+20", "+20"],
+            ["Typing the word, straight away", "150", "190", "225"],
+            ["Typing the word, at the last second", "70", "90", "105"],
+            ["Each letter in the right place", "5", "5", "10"],
+            ["Artist, when it's guessed straight away", "75", "95", "115"],
           ],
         },
       ],
@@ -72,7 +71,7 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "**Guess early and often.** Wrong guesses cost nothing, and the first right guess earns a bonus.",
+            "**Guess early and often.** Wrong guesses cost nothing, and letters in the right place fill in your blanks.",
             "**Count the blanks.** The number of letters and spaces rules out most ideas.",
             "**Say the category, then narrow it.** Animal, then bird, then penguin.",
             "**Watch for hints.** A letter appears at half time and another with a quarter left.",
@@ -84,7 +83,7 @@ const article: Article = {
     {
       heading: "Playing on one device",
       blocks: [
-        { type: "p", text: "No phones for everyone? Choose Same device in Hopsketch. Pass the device to the artist, who peeks at three words and picks one; everyone else shouts guesses, and the artist taps the names of the people who got it, in order. The timer, hints and scores work the same way." },
+        { type: "p", text: "No phones for everyone? Choose Same device in Hopsketch. Pass the device to the artist, who peeks at three words and picks one. While they draw, guessers tap their name under the canvas and type; letters fill in for them, and the first to type the word wins the turn. The timer, hints and scores work the same way." },
       ],
     },
     {
@@ -105,7 +104,7 @@ const article: Article = {
   faq: [
     [
       "How do you play guess the drawing?",
-      "One player picks a secret word and draws it without letters or numbers; the others guess. Right guesses score, faster ones score more, and the artist scores for every right guess. Everyone draws in turn and the highest score wins.",
+      "One player picks a secret word and draws it without letters or numbers; the others guess. Letters in the right place fill in, the first to get the whole word wins the turn, and the artist scores too. Everyone draws in turn and the highest score wins.",
     ],
     [
       "How many people do you need?",
