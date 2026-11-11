@@ -9,12 +9,18 @@ import { useEffect, useState, type RefObject } from "react";
  * - The keyboard's size is read from visualViewport and window size, and polled for a moment after focus, because some
  *   Android browsers (and full screen) report it late. Same idea whether the page shrinks for the keyboard (Android,
  *   the app) or only the visible area does (iPhone).
+ * - Android's keyboard can carry a strip of autofill shortcuts (passwords, cards, addresses) that the browser does
+ *   not count as keyboard (Redmi, Samsung and others): the view keeps ANDROID_STRIP px clear above it, or the
+ *   answer box ends up under that strip.
  * - When the keyboard goes away (back button, swipe) the box loses focus, so the view closes with it.
  * - `cls` goes on <html> while the view is open; the game hides everything else with it (nothing may paint on top).
  * - A transformed parent (full screen scales the game to fit) would pin a "fixed" view to itself, so those transforms
  *   are lifted while typing. Only the properties we change are put back afterwards (never a stale copy of the whole
  *   style, which would undo the shell's newer full-screen fit), and the shell is asked to lay out again.
  */
+/** Room kept free above an Android keyboard for its autofill strip, which visualViewport doesn't report. */
+const ANDROID_STRIP = 56;
+
 export function useTypingView(
   focus: boolean,
   phone: boolean,
@@ -31,18 +37,21 @@ export function useTypingView(
     }
     const v = window.visualViewport;
     const fullH = Math.max(v?.height ?? 0, window.innerHeight, document.documentElement.clientHeight);
+    const android = /Android/i.test(navigator.userAgent);
     let up = false;
     let last = "";
     const fit = () => {
-      const h = Math.round(Math.min(v?.height ?? window.innerHeight, window.innerHeight));
+      const seen = Math.round(Math.min(v?.height ?? window.innerHeight, window.innerHeight));
+      // Android with the keyboard up: keep its autofill strip's height clear too
+      const h = android && seen < fullH * 0.85 ? seen - ANDROID_STRIP : seen;
       const top = Math.round(v?.offsetTop ?? 0);
       const key = `${top}/${h}`;
       if (key !== last) {
         last = key;
         setVv({ top, h });
       }
-      if (h < fullH * 0.85) up = true;
-      else if (up && h > fullH * 0.93) input.current?.blur();
+      if (seen < fullH * 0.85) up = true;
+      else if (up && seen > fullH * 0.93) input.current?.blur();
     };
     fit();
     // some browsers tell us about the keyboard late: keep looking for a moment after focus

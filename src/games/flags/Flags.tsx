@@ -437,7 +437,8 @@ export function Flags({ locale, kind: fixedKind }: { locale: Locale; kind?: Kind
   const flagW = compact
     ? Math.max(90, Math.min(W - 24, 340, Math.floor((room - 30) * 1.45)))
     : Math.min(W - 24, kind !== "flags" ? (phone ? 200 : 260) : phone ? 340 : 420);
-  const shapeW = compact ? Math.max(64, Math.min(170, room - Math.min(filled, 3) * 40 - 10)) : undefined;
+  // the Daily while typing: the outline on the left, the latest guesses beside it, so it keeps a good size
+  const shapeW = compact ? Math.max(84, Math.min(200, room - 24, Math.floor(((typeof window === "undefined" ? W : window.innerWidth) - 36) * 0.48))) : undefined;
   const typing = daily || level === "hard";
   const playingNow = daily ? dStatus === "playing" && !end : !picked && !end;
   const modes = [
@@ -554,6 +555,14 @@ export function Flags({ locale, kind: fixedKind }: { locale: Locale; kind?: Kind
                     </span>
                   )}
                 </div>
+                {compact && (
+                  // the six tries at a glance while typing (the rows only show the latest guesses)
+                  <span className={s.pips} aria-hidden="true">
+                    {Array.from({ length: MAX }, (_, i) => (
+                      <i key={i} data-st={guesses[i] ? (guesses[i].pct === 100 ? "hit" : "miss") : undefined} />
+                    ))}
+                  </span>
+                )}
                 <ol className={s.guesses} aria-live="polite">
                   {Array.from({ length: MAX }, (_, i) => {
                     const g = guesses[i];
