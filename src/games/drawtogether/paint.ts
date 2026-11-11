@@ -20,7 +20,12 @@ const mk = (w: number, h: number) => {
   c.height = Math.max(1, Math.ceil(h));
   return c;
 };
-const ctx2 = (c: HTMLCanvasElement, read = false) => c.getContext("2d", read ? { willReadFrequently: true } : undefined)!;
+/**
+ * Every canvas the painter works in is kept in main memory (willReadFrequently). Mixing them with canvases on the
+ * graphics card made each brush dab wait for the card to copy pixels back, hundreds of times per stroke, which froze
+ * the whole browser on fast PCs. Only the canvases on screen (in DrawTogether) are on the graphics card.
+ */
+const ctx2 = (c: HTMLCanvasElement) => c.getContext("2d", { willReadFrequently: true })!;
 
 /** A small seeded random generator, so sparkles and bristles land the same on every screen. */
 export function seeded(seed: string) {
@@ -132,20 +137,26 @@ function tip(kind: TipKind, hard: number, d: number): HTMLCanvasElement {
   return c;
 }
 
-/** A tip in a colour (cached per stroke). */
-function tinted(cache: Map<string, HTMLCanvasElement>, kind: TipKind, hard: number, d: number, color: string) {
+/** Tips in a colour, shared by every stroke (a stroke used to make its own, a few new canvases per stroke). */
+const tintCache = new Map<string, HTMLCanvasElement>();
+function tinted(_cache: unknown, kind: TipKind, hard: number, d: number, color: string) {
   const base = tip(kind, hard, d);
-  const key = `${base.width}:${kind}:${hard}`;
-  let c = cache.get(key);
-  if (!c) {
-    c = mk(base.width, base.height);
-    const g = ctx2(c);
-    g.drawImage(base, 0, 0);
-    g.globalCompositeOperation = "source-in";
-    g.fillStyle = color;
-    g.fillRect(0, 0, c.width, c.height);
-    cache.set(key, c);
+  const key = `${base.width}:${kind}:${Math.round(hard * 10)}:${color}`;
+  let c = tintCache.get(key);
+  if (c) {
+    // most recently used last, so the oldest goes first when the cache is full
+    tintCache.delete(key);
+    tintCache.set(key, c);
+    return c;
   }
+  c = mk(base.width, base.height);
+  const g = ctx2(c);
+  g.drawImage(base, 0, 0);
+  g.globalCompositeOperation = "source-in";
+  g.fillStyle = color;
+  g.fillRect(0, 0, c.width, c.height);
+  tintCache.set(key, c);
+  if (tintCache.size > 240) tintCache.delete(tintCache.keys().next().value!);
   return c;
 }
 
@@ -177,7 +188,7 @@ const DEFS: Partial<Record<Head["b"], Def>> = {
   pencil: { tip: "grain", hard: () => 0.85, spacing: 0.18, size: (p) => 0.55 + 0.45 * p, alpha: (_hd, p) => 0.45 + 0.4 * p, mode: "temp", minGrain: 35 },
   ink: { tip: "round", hard: (h) => 0.95 - h / 220, spacing: 0.07, size: (p) => 0.2 + 0.8 * p, alpha: () => 1, mode: "temp" },
   marker: { tip: "round", hard: (h) => 0.9 - h / 300, spacing: 0.08, size: () => 1, alpha: () => 1, mode: "temp", op: "source-over" },
-  water: { tip: "round", hard: (h) => 0.55 - h / 220, spacing: 0.1, size: (p) => 0.7 + 0.3 * p, alpha: (hd) => 0.1 + (hd.o / 100) * 0.18, mode: "temp", op: "multiply", pickup: 0.5 },
+  water: { tip: "round", hard: (h) => 0.55 - h / 220, spacing: 0.1, size: (p) => 0.7 + 0.3 * p, alpha: (hd) => 0.1 + (hd.o / 100) * 0.18, mode: "temp", pickup: 0.2 },
   oil: { tip: "bristle", hard: () => 0.8, spacing: 0.09, size: (p) => 0.75 + 0.25 * p, alpha: (hd) => (hd.o / 100) * (0.6 - (hd.wet / 100) * 0.3), mode: "direct", pickup: 0.85, turn: true },
   crayon: { tip: "grain", hard: () => 0.9, spacing: 0.14, size: (p) => 0.8 + 0.2 * p, alpha: () => 0.9, mode: "temp", minGrain: 55 },
   air: { tip: "round", hard: () => 0, spacing: 0.07, size: (p) => 0.6 + 0.4 * p, alpha: (_hd, p) => 0.035 + 0.04 * p, mode: "temp" },
@@ -447,7 +458,9 @@ export class StrokePainter {
   /** Strength and blend of laying the stroke layer down. */
   layAlpha() {
     const hd = this.hd;
-    if (hd.b === "water" || hd.b === "eraser") return 1;
+    if (hd.b === "eraser") return 1;
+    // watercolour: a see-through glaze that builds up as you go over it (not multiplied, so purple shows over orange)
+    if (hd.b === "water") return 0.4 + (hd.o / 100) * 0.6;
     if (hd.b === "marker") return (hd.o / 100) * 0.92;
     return hd.o / 100;
   }
@@ -471,7 +484,7 @@ export type Painter = {
 /** A stroke and its mirrored copies, painted together into the same layer. */
 export class GroupPainter implements Painter {
   private parts: { sp: StrokePainter; f: (x: number, y: number) => [number, number] }[];
-  constructor(P: Painting, readonly hd: Head, seed: string, target: C2, total: number | null, readonly layer: C2) {
+  constructor(private P: Painting, readonly hd: Head, seed: string, target: C2, total: number | null, readonly layer: C2) {
     this.parts = mirrorCopies(hd.m, P.W, P.H).map((f, k) => ({ sp: new StrokePainter(P, hd, k ? `${seed}:${k}` : seed, target, total, layer), f }));
   }
   get box(): Box {
@@ -488,6 +501,7 @@ export class GroupPainter implements Painter {
     return this.parts[0].sp.usesTemp;
   }
   add(pts: Pt[]) {
+    if (pts.length) this.P.dirty = true;
     for (const { sp, f } of this.parts)
       sp.add(
         pts.map((q) => {
@@ -600,6 +614,8 @@ export class Painting {
   private previewStale = false;
   /** Something changed on screen. */
   dirty = true;
+  /** Something besides your stroke in progress changed: the whole picture is redrawn, not just the stroke's area. */
+  fullDirty = true;
   /** Where the partner's pen is (canvas px), with their brush, for the little name tag. */
   partnerPen: { x: number; y: number; hd: Head; at: number } | null = null;
 
@@ -607,7 +623,7 @@ export class Painting {
     this.W = w;
     this.H = h;
     this.base = mk(w, h);
-    this.baseG = ctx2(this.base, true);
+    this.baseG = ctx2(this.base);
     this.work = mk(w, h);
     this.workG = ctx2(this.work);
     this.temp = mk(w, h);
@@ -692,7 +708,7 @@ export class Painting {
       this.baseG.clearRect(0, 0, this.W, this.H);
       this.covG.forEach((g) => g.clearRect(0, 0, this.W / 2, this.H / 2));
       this.workStale = true;
-      this.dirty = true;
+      this.dirty = this.fullDirty = true;
       return true;
     }
     this.ops.push(op);
@@ -726,7 +742,7 @@ export class Painting {
     this.baseG.clearRect(0, 0, this.W, this.H);
     this.covG.forEach((g) => g.clearRect(0, 0, this.W / 2, this.H / 2));
     this.workStale = true;
-    this.dirty = true;
+    this.dirty = this.fullDirty = true;
   }
 
   /** Redraw from the newest snapshot before `idx`. */
@@ -752,7 +768,7 @@ export class Painting {
     this.baseG.globalCompositeOperation = "source-over";
     this.sinceCheck = 0;
     this.workStale = true;
-    this.dirty = true;
+    this.dirty = this.fullDirty = true;
   }
 
   /** Render queued ops for up to `ms` milliseconds. Returns true when everything is drawn. */
@@ -763,7 +779,7 @@ export class Painting {
       this.done++;
       if (op.k === "s" && !this.del.has(op.id)) {
         this.paintStroke(this.baseG, op, true);
-        this.dirty = true;
+        this.dirty = this.fullDirty = true;
         this.workStale = true;
         if (++this.sinceCheck >= CHECK_EVERY) this.snapshot();
       }
@@ -903,7 +919,7 @@ export class Painting {
   }
   markWorkStale() {
     this.workStale = true;
-    this.dirty = true;
+    this.dirty = this.fullDirty = true;
   }
 
   /* ---------- partner previews ---------- */
@@ -922,7 +938,7 @@ export class Painting {
     const last = pv.pts[pv.pts.length - 1];
     if (last) this.partnerPen = { x: last.x, y: last.y, hd: pv.hd, at: pv.at };
     this.previewStale = true;
-    this.dirty = true;
+    this.dirty = this.fullDirty = true;
     void end;
   }
   /** Drop previews that never finished (the partner's connection dropped mid-stroke). */
@@ -932,7 +948,7 @@ export class Painting {
         this.previews.delete(id);
         this.previewStale = true;
         // redraw, or the dropped line stays on screen until something else changes
-        this.dirty = true;
+        this.dirty = this.fullDirty = true;
       }
   }
   private drawPreviews() {
@@ -967,6 +983,15 @@ export class Painting {
    * (`live`, with whose paint an eraser must skip), and your partner's strokes in progress.
    */
   present(out: C2, live: Painter | null, protect: number[]) {
+    // only your stroke changed since the last frame: redraw just its area
+    const b = live && !this.fullDirty && !this.previewStale && !this.previews.size ? live.box : null;
+    const clip = b && b.x1 > b.x0;
+    if (clip) {
+      out.save();
+      out.beginPath();
+      out.rect(Math.floor(b.x0) - 4, Math.floor(b.y0) - 4, Math.ceil(b.x1 - b.x0) + 8, Math.ceil(b.y1 - b.y0) + 8);
+      out.clip();
+    }
     out.globalCompositeOperation = "copy";
     out.globalAlpha = 1;
     const showWork = !!live || this.needsWork;
@@ -993,7 +1018,8 @@ export class Painting {
     }
     if (this.previewStale) this.drawPreviews();
     if (this.previews.size) out.drawImage(this.preview, 0, 0);
-    this.dirty = false;
+    if (clip) out.restore();
+    this.dirty = this.fullDirty = false;
   }
 
   /** A new stroke of yours, painted into `work` as you draw. */
@@ -1010,14 +1036,14 @@ export class Painting {
     this.footG.clearRect(0, 0, this.W / 2, this.H / 2);
     this.pending.push(op);
     this.workStale = true;
-    this.dirty = true;
+    this.dirty = this.fullDirty = true;
     void sp;
   }
   cancel() {
     this.ltempG.clearRect(0, 0, this.W, this.H);
     this.footG.clearRect(0, 0, this.W / 2, this.H / 2);
     this.workStale = true;
-    this.dirty = true;
+    this.dirty = this.fullDirty = true;
   }
 
   /** The colour under (x, y), or null on bare paper. */

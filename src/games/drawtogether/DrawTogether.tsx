@@ -104,13 +104,26 @@ const Icon = ({ d, size = 22 }: { d: string; size?: number }) => (
   </svg>
 );
 
-/** A stroke preview for the brush picker, painted with the real brush. */
+/** Brush previews already painted (tool + colour), and the one small painting they are painted on. */
+const sampleCache = new Map<string, HTMLCanvasElement>();
+let samplePainting: Painting | null = null;
+
+/** A stroke preview for the brush picker, painted with the real brush (once per tool and colour). */
 function BrushSample({ tool, color }: { tool: ToolId; color: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = ref.current;
     if (!c) return;
-    const p = new Painting(192, 64);
+    const key = `${tool}${color}`;
+    const hit = sampleCache.get(key);
+    if (hit) {
+      const g = c.getContext("2d")!;
+      g.clearRect(0, 0, c.width, c.height);
+      g.drawImage(hit, 0, 0);
+      return;
+    }
+    const p = (samplePainting ??= new Painting(192, 64));
+    p.reset(0);
     const st = DEFAULTS[tool];
     const hd: Head = { b: tool, c: tool === "eraser" ? "#000000" : color, w: Math.min(st.w, tool === "air" ? 40 : 26), o: st.o, h: st.h, g: st.g, wet: st.wet, tp: st.tp };
     const pts = Array.from({ length: 40 }, (_, i) => ({ x: 16 + i * 4, y: 34 + Math.sin(i / 5.5) * 14, p: 0.4 + 0.6 * Math.sin((i / 39) * Math.PI) }));
@@ -126,9 +139,15 @@ function BrushSample({ tool, color }: { tool: ToolId; color: string }) {
       g.strokeRect(40, 14, 112, 38);
       p.paintStroke(g, { k: "s", id: "fillx", s: 0, hd: { ...hd, h: 30 }, p: encodePts([{ x: 96, y: 32, p: 1 }]) }, false);
     } else p.paintStroke(p.baseG, { k: "s", id: `sample${tool}`, s: 0, hd, p: encodePts(pts) }, false);
+    const keep = document.createElement("canvas");
+    keep.width = 192;
+    keep.height = 64;
+    keep.getContext("2d")!.drawImage(p.base, 0, 0);
+    sampleCache.set(key, keep);
+    if (sampleCache.size > 120) sampleCache.delete(sampleCache.keys().next().value!);
     const g = c.getContext("2d")!;
     g.clearRect(0, 0, c.width, c.height);
-    g.drawImage(p.base, 0, 0);
+    g.drawImage(keep, 0, 0);
   }, [tool, color]);
   return <canvas ref={ref} width={192} height={64} aria-hidden="true" />;
 }
@@ -680,7 +699,7 @@ export function DrawTogether({ locale }: { locale: Locale }) {
       if (c.width !== p.W || c.height !== p.H) {
         c.width = p.W;
         c.height = p.H;
-        p.dirty = true;
+        p.dirty = p.fullDirty = true;
       }
       if (p.busy) p.pump(9);
       if (now - lastTidy > 1000) {
@@ -688,7 +707,7 @@ export function DrawTogether({ locale }: { locale: Locale }) {
         p.tidyPreviews(performance.now());
       }
       const d = draw.current;
-      if (p.dirty || d) {
+      if (p.dirty) {
         const lock = online && lv ? lv.lock : [false, false];
         p.present(c.getContext("2d")!, d?.painter ?? null, d && d.hd.b === "eraser" && lock[other] ? [other] : []);
       }
