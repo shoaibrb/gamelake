@@ -105,6 +105,9 @@ export type OnlineStrings = {
     holes: { label: string; about: (n: number) => string };
     /** Mini Golf party: which course */
     course: { label: string; names: Record<string, string> };
+    /** Hopsketch: turns each person draws, and seconds per drawing */
+    laps: { label: string; about: (n: number) => string };
+    secs: { label: string; about: (n: number) => string };
   };
 };
 
@@ -200,6 +203,8 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       rounds: { label: "Rounds", about: (n) => `${n} questions` },
       holes: { label: "Holes", about: (n) => `A round of ${n} holes` },
       course: { label: "Course", names: { lily: "Lily Lake", neon: "Neon City" } },
+      laps: { label: "Turns each", about: (n) => (n === 1 ? "Everyone draws once" : `Everyone draws ${n} times`) },
+      secs: { label: "Time to draw", about: (n) => `${n} seconds per drawing` },
       words: {
         label: "Words",
         table: "GameLake picks",
@@ -300,6 +305,8 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       rounds: { label: "Rondas", about: (n) => `${n} preguntas` },
       holes: { label: "Hoyos", about: (n) => `Una ronda de ${n} hoyos` },
       course: { label: "Recorrido", names: { lily: "Lago de los Nenúfares", neon: "Ciudad Neón" } },
+      laps: { label: "Turnos", about: (n) => (n === 1 ? "Todos dibujan una vez" : `Todos dibujan ${n} veces`) },
+      secs: { label: "Tiempo para dibujar", about: (n) => `${n} segundos por dibujo` },
       words: {
         label: "Palabras",
         table: "Las elige GameLake",
@@ -400,6 +407,8 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       rounds: { label: "Rodadas", about: (n) => `${n} perguntas` },
       holes: { label: "Buracos", about: (n) => `Uma rodada de ${n} buracos` },
       course: { label: "Percurso", names: { lily: "Lago das Vitórias-régias", neon: "Cidade Neon" } },
+      laps: { label: "Vezes", about: (n) => (n === 1 ? "Todos desenham uma vez" : `Todos desenham ${n} vezes`) },
+      secs: { label: "Tempo para desenhar", about: (n) => `${n} segundos por desenho` },
       words: {
         label: "Palavras",
         table: "O GameLake escolhe",
@@ -500,6 +509,8 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       rounds: { label: "Tur", about: (n) => `${n} soru` },
       holes: { label: "Delik", about: (n) => `${n} delikli bir tur` },
       course: { label: "Parkur", names: { lily: "Nilüfer Gölü", neon: "Neon Şehir" } },
+      laps: { label: "Tur", about: (n) => (n === 1 ? "Herkes bir kez çizer" : `Herkes ${n} kez çizer`) },
+      secs: { label: "Çizim süresi", about: (n) => `Çizim başına ${n} saniye` },
       words: {
         label: "Kelimeler",
         table: "GameLake seçsin",
@@ -600,6 +611,8 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       rounds: { label: "Manches", about: (n) => `${n} questions` },
       holes: { label: "Trous", about: (n) => `Une partie de ${n} trous` },
       course: { label: "Parcours", names: { lily: "Lac aux Nénuphars", neon: "Ville Néon" } },
+      laps: { label: "Tours", about: (n) => (n === 1 ? "Chacun dessine une fois" : `Chacun dessine ${n} fois`) },
+      secs: { label: "Temps pour dessiner", about: (n) => `${n} secondes par dessin` },
       words: {
         label: "Mots",
         table: "GameLake choisit",
@@ -700,6 +713,8 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       rounds: { label: "Runden", about: (n) => `${n} Fragen` },
       holes: { label: "Löcher", about: (n) => `Eine Runde mit ${n} Löchern` },
       course: { label: "Platz", names: { lily: "Seerosensee", neon: "Neonstadt" } },
+      laps: { label: "Runden", about: (n) => (n === 1 ? "Jeder zeichnet einmal" : `Jeder zeichnet ${n}-mal`) },
+      secs: { label: "Zeit zum Zeichnen", about: (n) => `${n} Sekunden pro Bild` },
       words: {
         label: "Wörter",
         table: "GameLake wählt",
@@ -800,6 +815,8 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       rounds: { label: "Round", about: (n) => `${n} domande` },
       holes: { label: "Buche", about: (n) => `Un giro di ${n} buche` },
       course: { label: "Percorso", names: { lily: "Lago delle Ninfee", neon: "Città Neon" } },
+      laps: { label: "Turni", about: (n) => (n === 1 ? "Tutti disegnano una volta" : `Tutti disegnano ${n} volte`) },
+      secs: { label: "Tempo per disegnare", about: (n) => `${n} secondi per disegno` },
       words: {
         label: "Parole",
         table: "Sceglie GameLake",
@@ -900,6 +917,8 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       rounds: { label: "Rundy", about: (n) => `Pytania: ${n}` },
       holes: { label: "Dołki", about: (n) => `Runda na ${n} dołków` },
       course: { label: "Pole", names: { lily: "Jezioro Lilii", neon: "Neonowe Miasto" } },
+      laps: { label: "Kolejki", about: (n) => (n === 1 ? "Każdy rysuje raz" : `Każdy rysuje ${n} razy`) },
+      secs: { label: "Czas na rysunek", about: (n) => `${n} sekund na rysunek` },
       words: {
         label: "Słowa",
         table: "Wybiera GameLake",
@@ -923,11 +942,13 @@ export function optionText(t: OnlineStrings, key: string, value: string): { pill
   if (key === "rounds") return { pill: value, about: t.opt.rounds.about(Number(value)) };
   if (key === "holes") return { pill: value, about: t.opt.holes.about(Number(value)) };
   if (key === "course") return { pill: t.opt.course.names[value] ?? value, about: "" };
+  if (key === "laps") return { pill: value, about: t.opt.laps.about(Number(value)) };
+  if (key === "secs") return { pill: `${value}s`, about: t.opt.secs.about(Number(value)) };
   return { pill: value, about: "" };
 }
 /** An option's name ("Time", "Words"). */
 export const optionLabel = (t: OnlineStrings, key: string) =>
-  key === "tc" ? t.opt.tc.label : key === "words" ? t.opt.words.label : key === "points" ? t.opt.points.label : key === "pack" ? t.opt.pack.label : key === "rounds" ? t.opt.rounds.label : key === "holes" ? t.opt.holes.label : key === "course" ? t.opt.course.label : key;
+  key === "tc" ? t.opt.tc.label : key === "words" ? t.opt.words.label : key === "points" ? t.opt.points.label : key === "pack" ? t.opt.pack.label : key === "rounds" ? t.opt.rounds.label : key === "holes" ? t.opt.holes.label : key === "course" ? t.opt.course.label : key === "laps" ? t.opt.laps.label : key === "secs" ? t.opt.secs.label : key;
 
 export function fmtTime(ms: number): string {
   const s = Math.max(0, Math.round(ms / 1000));

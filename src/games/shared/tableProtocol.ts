@@ -157,6 +157,13 @@ export const TABLE_GAMES = {
   shutthebox: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
   // two people painting one canvas at the same time, invited by link; nobody wins
   drawtogether: { kind: "live", seats: { min: 2, max: 2 }, friendsOnly: true },
+  // 2–8 friends take turns drawing while the others type guesses; invited by link (typed guesses are shown to everyone)
+  hopsketch: {
+    kind: "live",
+    seats: { min: 2, max: 8 },
+    friendsOnly: true,
+    options: { laps: { values: ["1", "2", "3"], default: "2", tag: true }, secs: { values: ["60", "80", "100"], default: "80", tag: true } },
+  },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;

@@ -4213,6 +4213,44 @@ function drawtogetherN() {
   return o;
 }
 
+/* ---------- Hopsketch (Guess the Drawing): a sketch pad mid-doodle, a pencil, and the guesses flying in ---------- */
+function hopsketchN() {
+  let o = bgFill("#1F5E72", "#0D2A36", { light: "#FFE38A", lo: 0.3, lx: 46, ly: 30, vig: 0.32 });
+  const pencilLine = (d, c, w, op = 1) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"/>`;
+  // the pad, tilted, with a soft shadow
+  o += ssh(196, 336, 128, 12, 0.45, 10);
+  o += `<g transform="rotate(-6 196 214)">` +
+    `<rect x="82" y="104" width="228" height="228" rx="16" fill="#0A1F2B" opacity=".35" transform="translate(6 8)"/>` +
+    `<rect x="82" y="104" width="228" height="228" rx="16" fill="#FFFDF7"/>` +
+    // spiral rings along the top
+    Array.from({ length: 7 }, (_, i) => `<rect x="${102 + i * 30}" y="94" width="10" height="24" rx="5" fill="#B9C4C8"/><rect x="${102 + i * 30}" y="94" width="10" height="9" rx="4.5" fill="#E6ECEE"/>`).join("") +
+    // the doodle: a house under a sun, drawn in quick strokes
+    pencilLine("M128 290 L128 226 L176 186 L224 226 L224 290 Z", "#1B1B1F", 7) +
+    pencilLine("M164 290 L164 252 L188 252 L188 290", "#E5383B", 7) +
+    pencilLine("M136 300 C170 296 220 302 262 296", "#2A9D5C", 7) +
+    `<circle cx="262" cy="160" r="22" fill="#FFB703"/>` +
+    pencilLine("M262 124 L262 112 M292 136 L301 128 M298 162 L310 162 M232 136 L223 128", "#FFB703", 6) +
+    pencilLine("M226 204 C232 196 238 196 242 204 C246 196 252 196 258 204", "#3A86FF", 5, 0.9) +
+    `</g>`;
+  // the pencil, leaning on the pad
+  o += `<g transform="translate(300 250) rotate(38)">` +
+    `<g transform="translate(5 7)" opacity=".3"><rect x="-11" y="-120" width="22" height="130" rx="4" fill="#08121a"/></g>` +
+    `<rect x="-11" y="-132" width="22" height="16" rx="4" fill="#FF8FB1"/><rect x="-11" y="-118" width="22" height="10" fill="#CBD5D8"/>` +
+    `<rect x="-11" y="-108" width="22" height="104" fill="#FFB703"/><rect x="-11" y="-108" width="7" height="104" fill="#FFD25A"/><rect x="4" y="-108" width="7" height="104" fill="#E09A00"/>` +
+    `<path d="M-11 -4 L11 -4 L0 26 Z" fill="#F2D7AE"/><path d="M-4 15 L4 15 L0 26 Z" fill="#1B1B1F"/>` +
+    `</g>`;
+  // guesses flying in: a question, a near miss, and the right one
+  const bubble = (x, y, w, fill, text, tc, tail) =>
+    `<g transform="translate(${x} ${y})"><rect x="3" y="5" width="${w}" height="44" rx="22" fill="#08121a" opacity=".25"/>` +
+    `<rect width="${w}" height="44" rx="22" fill="${fill}"/><path d="${tail}" fill="${fill}"/>` +
+    `<text x="${w / 2}" y="30" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="24" fill="${tc}">${text}</text></g>`;
+  o += bubble(40, 52, 64, "#FFFFFF", "?", "#1F5E72", "M18 40 L10 56 L30 42 Z");
+  o += bubble(286, 40, 84, "#FFB8C9", "?!", "#7E2F55", "M60 40 L70 56 L48 42 Z");
+  o += `<g transform="translate(36 214)"><rect x="3" y="5" width="56" height="56" rx="28" fill="#08121a" opacity=".25"/><circle cx="28" cy="28" r="28" fill="#C8F53B"/>` +
+    `<path d="M15 29 L25 39 L42 19" fill="none" stroke="#0A1F2B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  return o;
+}
+
 /* ---------- Brick Breaker: Sunset Arcade (Nov 2026), a close-up of the ball smashing a chrome brick ---------- */
 const BBS = {
   p: ["#FFFFFF", "#FFB0D6", "#FF4FA3", "#8A0E52"],
@@ -4585,6 +4623,7 @@ const COVERS = {
   truco,
   thisorthat: thisorthatN,
   drawtogether: drawtogetherN,
+  hopsketch: hopsketchN,
   rivercrossing,
   ...(window.COUPLE_COVERS || {}),
 };

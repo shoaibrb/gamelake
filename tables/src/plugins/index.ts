@@ -56,6 +56,7 @@ import { tressette } from "./tressette";
 import { machiavelli } from "./machiavelli";
 import { shutthebox } from "./shutthebox";
 import { drawtogether } from "./drawtogether";
+import { hopsketch } from "./hopsketch";
 
 export const PLUGINS: Record<TableGame, Plugin> = {
   connect4,
@@ -113,4 +114,5 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   tressette,
   shutthebox,
   drawtogether,
+  hopsketch,
 };

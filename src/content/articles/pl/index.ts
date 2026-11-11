@@ -134,6 +134,8 @@ import t_questions_to_ask_your_crush from "./questions-to-ask-your-crush";
 import t_date_night_ideas_at_home from "./date-night-ideas-at-home";
 import t_couple_drawing_ideas from "./couple-drawing-ideas";
 import t_drawing_prompts from "./drawing-prompts";
+import t_hs_words from "./drawing-game-words";
+import t_hs_howto from "./how-to-play-guess-the-drawing";
 import t_virtual_date_ideas from "./virtual-date-ideas";
 
 export const translations: TranslatedArticle[] = [
@@ -272,5 +274,7 @@ export const translations: TranslatedArticle[] = [
   t_date_night_ideas_at_home,
   t_couple_drawing_ideas,
   t_drawing_prompts,
+  t_hs_howto,
+  t_hs_words,
   t_virtual_date_ideas,
 ];

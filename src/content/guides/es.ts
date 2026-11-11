@@ -380,6 +380,30 @@ const es: GuideSet = {
         ["¿Y si elegimos cosas distintas muy a menudo?", "Es buena señal, no mala. Las elecciones distintas son lo más interesante: cada una es algo pequeño que acaban de descubrir el uno del otro."],
       ],
     },
+    hopsketch: {
+      intro:
+        "Juega a Hopsketch, un juego gratis de adivinar el dibujo para 2 a 8 jugadores: en cada turno una persona elige una palabra y la dibuja, y los demás compiten por adivinarla. Online, tus amigos entran con un enlace desde su móvil u ordenador y escriben sus respuestas; en un solo dispositivo, se lo van pasando y gritan. Reloj, pistas de letras, puntos por rapidez y premios al final lo convierten en un gran juego de fiesta, sin registro ni descargas.",
+      howTo: [
+        "Elige Online y Jugar con un amigo, decide cuántos jugadores, turnos y segundos, y envía el enlace. El anfitrión empieza cuando estén todos (o jueguen en el Mismo dispositivo y se lo pasen).",
+        "En tu turno, elige una de tres palabras: fácil, media o difícil. Las difíciles dan más puntos.",
+        "Dibújala antes de que se acabe el tiempo. ¡Sin letras ni números! Tienes lápiz, rotulador, relleno, goma, colores y tres tamaños.",
+        "Los demás escriben sus intentos. Los fallos los ven todos; un acierto queda oculto y suma puntos. Hops te avisa en privado si estás cerca.",
+        "Los huecos muestran cuántas letras tiene la palabra, y aparecen letras a mitad de tiempo y cuando queda un cuarto. Cuando todos han dibujado, gana quien tenga más puntos.",
+      ],
+      tips: [
+        "Dibuja primero la forma grande y luego un detalle que la delate: orejas y bigotes convierten un círculo en un gato.",
+        "Para palabras difíciles, dibuja las partes: «castillo de arena» es un cubo de arena y un castillo.",
+        "Si adivinas, escribe todo lo que se te ocurra. Los intentos cercanos reciben pista y fallar no cuesta nada.",
+        "Fíjate en los huecos: el número de letras y espacios reduce mucho las opciones.",
+      ],
+      faq: [
+        ["¿Cómo se juega a adivinar el dibujo?", "Un jugador recibe una palabra secreta y la dibuja sin letras ni números; los demás intentan adivinarla. Cuanto antes aciertas, más puntos, y el artista suma por cada acierto. Todos dibujan por turnos."],
+        ["¿Cuántas personas pueden jugar?", "De 2 a 8 jugadores. Online, cada uno juega en su propio dispositivo con un enlace. En un solo dispositivo, se lo pasan a quien dibuja y los demás gritan."],
+        ["¿Cómo se puntúa?", "Un acierto vale hasta 100 puntos, menos a medida que pasa el tiempo, más un extra para los tres primeros. Las palabras difíciles multiplican los puntos. El artista gana puntos por cada persona que acierta y un extra si aciertan todos."],
+        ["¿Hopsketch es gratis?", "Sí. Es gratis en el navegador del móvil, la tableta o el ordenador, sin cuenta, sin descargas y sin anuncios en la partida."],
+        ["¿Puedo jugar a dibujar y adivinar online con amigos?", "Sí. Elige Online, luego Jugar con un amigo, y envía el enlace o el código. Hasta 8 personas pueden unirse a una mesa."],
+      ],
+    },
     hangman: {
       intro:
         "Juega al ahorcado gratis online: adivina la palabra oculta letra a letra antes de que el dibujo de tiza esté completo. Cada palabra trae una categoría como pista, como Frutas o Aves. En Fácil tienes 8 fallos, en Medio 7 y en Difícil 6, con una palabra diaria nueva cada día, 2 jugadores en el mismo dispositivo y mesas online para 2 a 6 amigos.",

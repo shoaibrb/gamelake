@@ -380,6 +380,30 @@ const fr: GuideSet = {
         ["Et si nous choisissons souvent des choses différentes ?", "C'est bon signe, pas mauvais. Les choix différents sont le plus intéressant : chacun est une petite chose que vous venez de découvrir l'un sur l'autre."],
       ],
     },
+    hopsketch: {
+      intro:
+        "Jouez à Hopsketch, un jeu gratuit de dessin à deviner pour 2 à 8 joueurs : à chaque tour, une personne choisit un mot et le dessine, et tous les autres font la course pour le trouver. En ligne, vos amis rejoignent la partie avec un lien depuis leur téléphone ou leur ordinateur et tapent leurs propositions ; sur un seul appareil, vous vous le passez et vous criez. Chrono, indices de lettres, points pour les plus rapides et récompenses à la fin : un super jeu de soirée, sans inscription ni téléchargement.",
+      howTo: [
+        "Choisissez En ligne puis Jouer avec un ami, réglez le nombre de joueurs, de tours et de secondes, et envoyez le lien. L'hôte lance la partie quand tout le monde est là (ou jouez sur le Même appareil en vous le passant).",
+        "À votre tour, choisissez un mot parmi trois : facile, moyen ou difficile. Les mots difficiles rapportent plus.",
+        "Dessinez-le avant la fin du chrono. Ni lettres ni chiffres ! Vous avez un stylo, un feutre, le remplissage, une gomme, des couleurs et trois tailles.",
+        "Les autres tapent leurs propositions. Les mauvaises s'affichent pour tous ; une bonne réponse reste cachée et rapporte des points. Hops vous dit en privé quand vous brûlez.",
+        "Les tirets indiquent le nombre de lettres, et des lettres apparaissent à mi-temps puis quand il reste un quart du temps. Quand tout le monde a dessiné, le meilleur score gagne.",
+      ],
+      tips: [
+        "Dessinez d'abord la grande forme, puis un détail qui la trahit : des oreilles et des moustaches font d'un rond un chat.",
+        "Pour les mots difficiles, dessinez les morceaux : « château de sable », c'est un seau de sable et un château.",
+        "Pour deviner, tapez tout ce qui vous passe par la tête. Les propositions proches reçoivent un indice, et se tromper ne coûte rien.",
+        "Regardez les tirets : le nombre de lettres et d'espaces réduit beaucoup les possibilités.",
+      ],
+      faq: [
+        ["Comment jouer à devine le dessin ?", "Un joueur reçoit un mot secret et le dessine sans lettres ni chiffres ; les autres essaient de trouver le mot. Plus vous trouvez vite, plus vous marquez, et l'artiste marque pour chaque bonne réponse. Chacun dessine à son tour."],
+        ["Combien de personnes peuvent jouer ?", "De 2 à 8 joueurs. En ligne, chacun joue sur son appareil grâce à un lien d'invitation. Sur un seul appareil, passez-le à celui qui dessine et les autres crient leurs réponses."],
+        ["Comment marque-t-on des points ?", "Une bonne réponse vaut jusqu'à 100 points, moins à mesure que le temps passe, plus un bonus pour les trois premiers. Les mots difficiles multiplient les points. L'artiste marque pour chaque personne qui trouve, avec un bonus si tout le monde trouve."],
+        ["Hopsketch est-il gratuit ?", "Oui. Il est gratuit dans le navigateur sur téléphone, tablette et ordinateur, sans compte, sans téléchargement et sans publicité dans le jeu."],
+        ["Peut-on jouer à dessiner et deviner en ligne entre amis ?", "Oui. Choisissez En ligne, puis Jouer avec un ami, et envoyez le lien ou le code. Jusqu'à 8 personnes peuvent rejoindre une table."],
+      ],
+    },
     hangman: {
       intro:
         "Jouez au pendu gratuitement en ligne : devinez le mot caché lettre par lettre avant que le dessin à la craie soit terminé. Chaque mot vient avec une catégorie comme indice, par exemple Fruits ou Oiseaux. En Facile vous avez droit à 8 erreurs, en Moyen à 7 et en Difficile à 6, avec un nouveau mot du jour chaque jour, un mode à deux sur le même appareil et des tables en ligne pour 2 à 6 amis.",

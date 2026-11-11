@@ -70,6 +70,7 @@ export type GameArt =
   | "truco"
   | "thisorthat"
   | "drawtogether"
+  | "hopsketch"
   | "redgreen"
   | "wouldyourather"
   | "knowme"
@@ -134,6 +135,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "truco",
   "thisorthat",
   "drawtogether",
+  "hopsketch",
   ...coupleIds,
 ]);
 
@@ -706,6 +708,24 @@ export const games: Game[] = [
       de: "Errate das geheime Wort Buchstabe für Buchstabe, bevor das Männchen baden geht.",
       it: "Indovina la parola nascosta lettera per lettera prima che l'omino di gesso faccia un tuffo.",
       pl: "Odgadnij ukryte słowo litera po literze, zanim kredowy ludzik wpadnie do wody.",
+    },
+  },
+  {
+    id: "hopsketch",
+    art: "hopsketch",
+    category: "word",
+    original: true,
+    name: { en: "Hopsketch", es: "Hopsketch", pt: "Hopsketch", tr: "Hopsketch", fr: "Hopsketch", de: "Hopsketch", it: "Hopsketch", pl: "Hopsketch" },
+    slug: { en: "guess-the-drawing", es: "adivina-el-dibujo", pt: "desenhe-e-adivinhe", tr: "ciz-ve-tahmin-et", fr: "devine-le-dessin", de: "zeichnen-und-raten", it: "disegna-e-indovina", pl: "kalambury" },
+    blurb: {
+      en: "Guess the drawing with up to 8 friends: one draws, everyone else races to guess the word.",
+      es: "Adivina el dibujo con hasta 8 amigos: uno dibuja y los demás compiten por adivinar la palabra.",
+      pt: "Desenhe e adivinhe com até 8 amigos: um desenha e os outros correm para acertar a palavra.",
+      tr: "8 arkadaşına kadar çiz ve tahmin et: biri çizer, diğerleri kelimeyi ilk bulmak için yarışır.",
+      fr: "Devinez le dessin avec jusqu'à 8 amis : l'un dessine, les autres font la course pour trouver le mot.",
+      de: "Zeichnen und Raten mit bis zu 8 Freunden: Einer zeichnet, alle anderen raten um die Wette.",
+      it: "Disegna e indovina con fino a 8 amici: uno disegna, gli altri fanno a gara a indovinare la parola.",
+      pl: "Kalambury z nawet 8 znajomymi: jedna osoba rysuje, a reszta ściga się, kto pierwszy zgadnie hasło.",
     },
   },
   {

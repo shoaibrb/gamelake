@@ -1,0 +1,839 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
+import type { Locale } from "@/lib/i18n";
+import { GameShell, type EndCard } from "../shared/GameShell";
+import type { Mood } from "../shared/Mascot";
+import { loadProfile, recordGame, type Profile } from "../shared/profile";
+import { haptic, sfx, unlock } from "../shared/sfx";
+import { useEmbed } from "../shared/EmbedContext";
+import { OnlineBar, OnlineOverlay } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
+import { decodePts, encodePts, newId, SIZE_PX, splitPts, PIECE_CHARS, type Head, type Op, type OpOut, type Piece, type StrokeOp, type ToolId } from "../drawtogether/engine";
+import { Painting, type Pt } from "../drawtogether/paint";
+import { choose, endTurn, gotIt, maskOf, newGame, nextTurn, ROUND_COUNTS, step, TURN_SECONDS, view as viewOf, type Ev, type HS, type HsView } from "./engine";
+import { hsStrings } from "./strings";
+import s from "./hopsketch.module.css";
+
+type Mode = "here" | "online";
+const TOOLS: ToolId[] = ["pen", "marker", "fill", "eraser"];
+const SIZES = [5, 14, 32];
+const COLOURS = ["#1b1b1f", "#8a8f98", "#ffffff", "#7a4a2c", "#e5383b", "#ff6b2c", "#ffb703", "#8bc34a", "#2a9d5c", "#1fd1c1", "#3a86ff", "#8e5bd8", "#ff70a6", "#ffc8dd"];
+/** Send a stroke's new points this often while drawing online (ms). */
+const FLUSH_MS = 120;
+const PAPER = "#ffffff";
+
+const ICON: Record<string, string> = {
+  pen: "M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3",
+  marker: "m14 4 6 6-8 8H6v-6zM4 21h9",
+  fill: "m4 11 7-7 8 8-7 7zM20 15s2 3 2 4a2 2 0 0 1-4 0c0-1 2-4 2-4z",
+  eraser: "m7 21-4-4 11-11 7 7-8 8zM7 21h13M9 11l7 7",
+  undo: "M9 6 4 11l5 5M4 11h10a6 6 0 0 1 0 12h-3",
+  clear: "M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3",
+  heart: "M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z",
+  pencil: "M4 20l4-1L19 8l-3-3L5 16z",
+  check: "M5 12l5 5 9-10",
+};
+const Icon = ({ d, size = 20 }: { d: string; size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
+
+type FeedItem = { id: number; kind: "g" | "ok" | "hops" | "sys"; who?: number; text: string };
+type Draw = { id: string; hd: Head; pointer: number; last: Pt; sx: number; sy: number; unsent: Pt[]; chunks: string[]; headSent: boolean };
+
+/** The word's blanks: letters as "_", spaces as gaps, hints shown. */
+function Blanks({ mask }: { mask: (string | null)[] }) {
+  return (
+    <span className={s.blanks} aria-hidden="true">
+      {mask.map((ch, i) => (ch === " " ? <i key={i} className={s.gap} /> : <b key={i}>{ch ?? ""}</b>))}
+    </span>
+  );
+}
+
+export function Hopsketch({ locale }: { locale: Locale }) {
+  const t = hsStrings[locale];
+  const o = onlineStrings[locale];
+  const embedded = !!useEmbed();
+  const [mode, setMode] = useState<Mode>("here");
+  const [mood, setMood] = useState<Mood>("happy");
+  const [quip, setQuip] = useState(t.hopsStart);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [end, setEnd] = useState<EndCard | null>(null);
+  const [lesson, setLesson] = useState<string | null>(null);
+  const [tool, setTool] = useState<ToolId>("pen");
+  const [color, setColor] = useState("#1b1b1f");
+  const [size, setSize] = useState(1);
+  const [feed, setFeed] = useState<FeedItem[]>([]);
+  const [guess, setGuess] = useState("");
+  const [now, setNow] = useState(() => Date.now());
+  const [boxW, setBoxW] = useState(360);
+  // same device
+  const [count, setCount] = useState(4);
+  const [names, setNames] = useState<string[]>([]);
+  const [laps, setLaps] = useState(2);
+  const [secs, setSecs] = useState(80);
+  const [screen, setScreen] = useState<"setup" | "pass" | "pick" | "play">("setup");
+  const [ver, setVer] = useState(0);
+  const [peek, setPeek] = useState(false);
+
+  const local = useRef<HS | null>(null);
+  const painting = useRef<Painting | null>(null);
+  const viewRef = useRef<HTMLCanvasElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const draw = useRef<Draw | null>(null);
+  const curTn = useRef(-1);
+  const feedId = useRef(0);
+  const tipAt = useRef(0);
+  const recorded = useRef(false);
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
+  const feedRef = useRef<HTMLDivElement>(null);
+  // the newest guesses stay in view
+  useEffect(() => {
+    const el = feedRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [feed]);
+
+  const say = useCallback((m: Mood, text: string) => {
+    setMood(m);
+    setQuip(text);
+  }, []);
+  const addFeed = useCallback((items: Omit<FeedItem, "id">[]) => {
+    if (!items.length) return;
+    setFeed((f) => [...f, ...items.map((x) => ({ ...x, id: ++feedId.current }))].slice(-40));
+  }, []);
+
+  // the drawing: one per turn
+  const freshPainting = useCallback(() => {
+    painting.current = new Painting(SIZE_PX, SIZE_PX);
+    draw.current = null;
+  }, []);
+  if (!painting.current && typeof document !== "undefined") freshPainting();
+
+  /* ---------- online ---------- */
+  const tableRef = useRef<ReturnType<typeof useTable> | null>(null);
+  const namesRef = useRef<(i: number) => string>(() => "");
+  const seatRef = useRef(0);
+  const onLive = useCallback(
+    (d: unknown) => {
+      const m = d as { tn: number; n?: number; o?: OpOut[]; pv?: (Piece & { s: number })[]; ev?: Ev[] };
+      if (!m || typeof m !== "object") return;
+      let pt = painting.current;
+      if (m.tn !== curTn.current) {
+        curTn.current = m.tn;
+        freshPainting();
+        pt = painting.current;
+      }
+      if (!pt) return;
+      if (Array.isArray(m.pv)) for (const pc of m.pv) pt.previewPiece(pc.s, pc.i, pc.hd, pc.p ? decodePts(pc.p) : []);
+      if (Array.isArray(m.o) && typeof m.n === "number") {
+        let n = m.n;
+        for (const op of m.o) {
+          if (n < pt.total) {
+            n++;
+            continue;
+          }
+          if (n > pt.total) {
+            tableRef.current?.send({ t: "live", d: { h: pt.total, tn: curTn.current } });
+            break;
+          }
+          let full: Op | null = op as Op;
+          if (op.k === "s" && "me" in op) {
+            full = pt.pending.find((q) => q.id === op.id) ?? null;
+            if (!full) {
+              freshPainting();
+              tableRef.current?.send({ t: "live", d: { h: 0, tn: curTn.current, f: 1 } });
+              break;
+            }
+          }
+          pt.push(n, full);
+          n++;
+        }
+      }
+      if (Array.isArray(m.ev)) {
+        const me = seatRef.current;
+        const items: Omit<FeedItem, "id">[] = [];
+        for (const e of m.ev) {
+          if (e.k === "g") items.push({ kind: "g", who: e.s, text: e.t });
+          else if (e.k === "ok") {
+            items.push({ kind: "ok", who: e.s, text: e.s === me ? t.youGotIt(e.p) : t.gotIt(namesRef.current(e.s), e.p) });
+            if (e.s === me) {
+              sfx.win();
+              haptic([15, 30, 15]);
+            } else sfx.pop(2);
+          } else if (e.k === "close") items.push({ kind: "hops", text: t.close(e.t) });
+          else if (e.k === "part") items.push({ kind: "hops", text: t.part(e.t) });
+        }
+        addFeed(items);
+      }
+    },
+    [addFeed, freshPainting, t],
+  );
+  const table = useTable({ game: "hopsketch", locale, onLive });
+  tableRef.current = table;
+  const online = mode === "online";
+  const round = useOnlineRound({ table, locale, game: "hopsketch", active: online, profile, setProfile: (p) => setProfile(p), setEnd, say, narrate: false });
+  const tv = round.view;
+  const ov = online && tv?.g ? (tv.g as HsView) : null;
+  const playing = online && !!tv && tv.status === "playing" && table.phase === "live";
+  const seat = online && tv ? tv.you : -1;
+  seatRef.current = seat;
+
+  /* ---------- local (same device) ---------- */
+  const lv: HsView | null = !online && local.current ? viewOf(local.current, -1) : null;
+  const playerName = (i: number) => (online ? round.nameOf(i) : names[i]?.trim() || t.playerN(i + 1));
+  namesRef.current = playerName;
+  const v = online ? ov : lv;
+  const iDraw = online ? !!ov && ov.artist === seat : screen === "play" && v?.phase === "draw";
+  const canDraw = iDraw && v?.phase === "draw";
+
+  // a clock for the timer and the local game's turns
+  useEffect(() => {
+    const id = setInterval(() => {
+      const n = Date.now();
+      setNow(n);
+      const g = local.current;
+      if (!online && g && screen === "play") {
+        const before = g.phase;
+        if (step(g, n)) setVer((x) => x + 1);
+        if (before === "draw" && g.phase === "reveal") {
+          // the local game waits for "Next" instead of moving on by itself
+          g.phaseEnds = Infinity;
+          say(g.got.length ? "happy" : "think", g.got.length ? t.hopsAllGot : t.hopsNobody);
+        }
+      }
+    }, 250);
+    return () => clearInterval(id);
+  }, [online, screen, say, t]);
+
+  // first visit: an invite link opens the online table
+  useEffect(() => {
+    setProfile(loadProfile());
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      setMode("online");
+      void table.join(code.toUpperCase());
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // online: a new turn wipes the canvas and the feed's hints; say hello so the table sends what we lack
+  const lastTn = useRef(-1);
+  useEffect(() => {
+    if (!ov || !playing) return;
+    if (lastTn.current !== ov.tn) {
+      lastTn.current = ov.tn;
+      if (curTn.current !== ov.tn) {
+        curTn.current = ov.tn;
+        freshPainting();
+      }
+      table.send({ t: "live", d: { h: painting.current?.total ?? 0, tn: ov.tn } });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ov?.tn, playing]);
+  // Hops follows the turn
+  useEffect(() => {
+    if (!v) return;
+    if (v.phase === "pick") say("think", iDraw ? t.hopsPick : t.choosing(playerName(v.artist)));
+    else if (v.phase === "draw") say("happy", iDraw ? t.hopsDraw : t.hopsGuess);
+    else if (v.phase === "reveal") say(v.got.length ? "happy" : "think", v.got.length && v.got.length >= v.order.filter((i) => !v.bots[i]).length - 1 ? t.hopsAllGot : v.got.length ? `${t.wordWas}: ${v.word}` : t.hopsNobody);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [v?.phase, v?.tn]);
+  // reconnect: tell the table what we have
+  const wasConnected = useRef(true);
+  useEffect(() => {
+    const pt = painting.current;
+    if (table.connected && !wasConnected.current && playing && pt) {
+      table.send({ t: "live", d: { h: pt.total, tn: curTn.current } });
+      for (const op of pt.pending.slice(0, 20)) {
+        const parts = splitPts(op.p, PIECE_CHARS);
+        parts.forEach((part, k) => {
+          const pc: Piece = { i: op.id, p: part, ...(k === 0 ? { hd: op.hd } : {}), ...(k === parts.length - 1 ? { e: 1 as const } : {}) };
+          table.send({ t: "live", d: { a: [pc] } });
+        });
+      }
+    }
+    wasConnected.current = table.connected;
+  }, [table.connected, playing, table]);
+
+  /* ---------- layout and drawing loop ---------- */
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const check = () => {
+      const avail = window.innerHeight - (window.innerWidth < 760 ? 330 : 420);
+      setBoxW(Math.max(220, Math.min(el.clientWidth - (window.innerWidth >= 760 ? 300 : 0), Math.max(260, avail), 640)));
+    };
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    window.addEventListener("resize", check);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", check);
+    };
+  }, []);
+  useEffect(() => {
+    let raf = 0;
+    let ctx: CanvasRenderingContext2D | null = null;
+    let lastTidy = 0;
+    const loop = (n: number) => {
+      raf = requestAnimationFrame(loop);
+      const p = painting.current;
+      const c = viewRef.current;
+      if (!p || !c) return;
+      if (c.width !== p.W) {
+        c.width = p.W;
+        c.height = p.H;
+        p.dirty = true;
+        ctx = null;
+      }
+      ctx ??= c.getContext("2d");
+      if (p.busy) p.pump(8);
+      if (n - lastTidy > 1000) {
+        lastTidy = n;
+        p.tidyPreviews(performance.now());
+      }
+      if (p.dirty && ctx) p.present(ctx);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  /* ---------- strokes ---------- */
+  const send = useCallback((d: unknown) => tableRef.current?.send({ t: "live", d }), []);
+  const flushDraw = useCallback(
+    (endIt: boolean) => {
+      const d = draw.current;
+      if (!d) return;
+      const parts: string[] = [];
+      for (let i = 0; i < d.unsent.length; i += 1200) parts.push(encodePts(d.unsent.slice(i, i + 1200)));
+      d.unsent = [];
+      d.chunks.push(...parts);
+      if (modeRef.current !== "online") return;
+      if (!parts.length && !endIt && d.headSent) return;
+      if (!parts.length) parts.push("");
+      parts.forEach((chunk, k) => {
+        const pc: Piece = { i: d.id, p: chunk, ...(d.headSent ? {} : { hd: d.hd }), ...(endIt && k === parts.length - 1 ? { e: 1 as const } : {}) };
+        d.headSent = true;
+        send({ a: [pc] });
+      });
+    },
+    [send],
+  );
+  useEffect(() => {
+    if (!online) return;
+    const id = setInterval(() => draw.current && flushDraw(false), FLUSH_MS);
+    return () => clearInterval(id);
+  }, [online, flushDraw]);
+
+  const toCanvas = (x: number, y: number) => {
+    const c = viewRef.current!;
+    const r = c.getBoundingClientRect();
+    return { x: ((x - r.left) / r.width) * c.width, y: ((y - r.top) / r.height) * c.height };
+  };
+  const finishStroke = () => {
+    const d = draw.current;
+    const p = painting.current;
+    if (!d || !p) return;
+    flushDraw(true);
+    draw.current = null;
+    if (!d.chunks.length) return p.cancel();
+    const op: StrokeOp = { k: "s", id: d.id, s: Math.max(0, seatRef.current), hd: d.hd, p: d.chunks.join(".") };
+    p.end(op);
+    if (modeRef.current !== "online") p.push(p.total, op);
+  };
+  const onDown = (e: RPointerEvent<HTMLDivElement>) => {
+    const p = painting.current;
+    if (!p || !canDraw || draw.current || e.button > 0) return;
+    unlock();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    const q = toCanvas(e.clientX, e.clientY);
+    const w = SIZES[size] * (tool === "eraser" ? 1.6 : tool === "marker" ? 1.5 : 1);
+    const hd: Head = { b: tool, c: tool === "eraser" ? "#000000" : color, w: Math.round(w) };
+    const first = { x: q.x, y: q.y, p: 0.5 };
+    const id = newId();
+    draw.current = { id, hd, pointer: e.pointerId, last: first, sx: q.x, sy: q.y, unsent: [first], chunks: [], headSent: false };
+    p.begin(hd, id);
+    p.more([first]);
+    if (tool === "fill") finishStroke();
+  };
+  const onMove = (e: RPointerEvent<HTMLDivElement>) => {
+    const d = draw.current;
+    if (!d || d.pointer !== e.pointerId) return;
+    const evs = (e.nativeEvent as PointerEvent).getCoalescedEvents?.() ?? [e.nativeEvent];
+    const add: Pt[] = [];
+    for (const ev of evs.length ? evs : [e.nativeEvent]) {
+      const q = toCanvas(ev.clientX, ev.clientY);
+      d.sx += (q.x - d.sx) * 0.55;
+      d.sy += (q.y - d.sy) * 0.55;
+      if (Math.hypot(d.sx - d.last.x, d.sy - d.last.y) < 1.2) continue;
+      const pq = { x: d.sx, y: d.sy, p: ev.pointerType === "pen" ? Math.max(0.05, ev.pressure || 0.5) : 0.5 };
+      add.push(pq);
+      d.last = pq;
+    }
+    if (!add.length) return;
+    d.unsent.push(...add);
+    painting.current?.more(add);
+  };
+  const onUp = (e: RPointerEvent<HTMLDivElement>) => {
+    const d = draw.current;
+    if (!d || d.pointer !== e.pointerId) return;
+    finishStroke();
+  };
+  // the turn ended (or this page lost the pen) mid-stroke: finish it
+  useEffect(() => {
+    if (!canDraw && draw.current) finishStroke();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [canDraw]);
+
+  const undo = () => {
+    const p = painting.current;
+    if (!p) return;
+    const mine = p.strokesOf(Math.max(0, seatRef.current)).filter((x) => !x.deleted);
+    const last = mine[mine.length - 1];
+    if (!last) return;
+    if (online) send({ u: last.id });
+    else p.push(p.total, { k: "u", id: last.id });
+  };
+  const clear = () => {
+    const p = painting.current;
+    if (!p) return;
+    if (online) send({ x: 1 });
+    else p.push(p.total, { k: "x" });
+  };
+
+  /* ---------- guessing (online) ---------- */
+  const sendGuess = () => {
+    const g = guess.trim();
+    if (!g || !playing) return;
+    send({ g });
+    setGuess("");
+  };
+
+  /* ---------- same device ---------- */
+  const startLocal = () => {
+    unlock();
+    local.current = newGame(count, locale, Math.floor(Math.random() * 2 ** 31), Date.now(), [], { rounds: laps, seconds: secs });
+    // on one device the word pick waits for the artist (no clock while the device is passed round)
+    local.current.phaseEnds = Infinity;
+    recorded.current = false;
+    freshPainting();
+    setScreen("pass");
+    setVer((x) => x + 1);
+    setEnd(null);
+  };
+  const localPick = (i: number) => {
+    const g = local.current;
+    if (!g) return;
+    choose(g, i, Date.now());
+    freshPainting();
+    setScreen("play");
+    setVer((x) => x + 1);
+  };
+  const localGot = (i: number) => {
+    const g = local.current;
+    if (!g) return;
+    gotIt(g, i, Date.now());
+    sfx.pop(3);
+    haptic(10);
+    if (g.phase === "reveal") {
+      g.phaseEnds = Infinity;
+      say("happy", t.hopsAllGot);
+    }
+    setVer((x) => x + 1);
+  };
+  const localEndTurn = () => {
+    const g = local.current;
+    if (!g) return;
+    endTurn(g, Date.now());
+    g.phaseEnds = Infinity;
+    setVer((x) => x + 1);
+  };
+  const localNext = () => {
+    const g = local.current;
+    if (!g) return;
+    nextTurn(g, Date.now());
+    if (g.phase === "pick") g.phaseEnds = Infinity;
+    freshPainting();
+    setScreen(g.phase === "over" ? "play" : "pass");
+    setVer((x) => x + 1);
+  };
+  // the local game's end: the podium and a game played together
+  useEffect(() => {
+    const g = local.current;
+    if (online || !g || g.phase !== "over" || recorded.current) return;
+    recorded.current = true;
+    sfx.win();
+    const best = Math.max(...g.score);
+    const top = g.score.map((x, i) => (x === best ? i : -1)).filter((i) => i >= 0);
+    say("win", top.length === 1 ? t.winner(playerName(top[0])) : t.tie);
+    recordGame(profile ?? loadProfile(), { won: true, score: best, difficulty: "hopsketch-here" });
+    setProfile(loadProfile());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ver, online]);
+
+  /* ---------- modes ---------- */
+  const toMode = (m: Mode) => {
+    if (m === mode) return;
+    setEnd(null);
+    setFeed([]);
+    if (online && m !== "online") table.leave();
+    freshPainting();
+    curTn.current = -1;
+    lastTn.current = -1;
+    if (m === "online") {
+      table.setProblem(null);
+      say("happy", t.hopsOnline);
+    } else {
+      setScreen("setup");
+      say("happy", t.hopsStart);
+    }
+    setMode(m);
+  };
+  const modes = [{ id: "here", label: t.here }, ...(onlineMode(table, embedded, "online", o.online) as { id: string; label: string }[])];
+
+  const teach = () => {
+    const tip = t.tips[tipAt.current % t.tips.length];
+    tipAt.current++;
+    say("think", tip);
+    setLesson(tip);
+  };
+
+  /* ---------- what's on screen ---------- */
+  const left = v && v.ends && Number.isFinite(v.ends) ? Math.max(0, Math.ceil((v.ends - now) / 1000)) : null;
+  const n = v ? v.score.length : 0;
+  const seats = v ? v.order.filter((i) => !v.bots[i] || v.score[i] > 0) : [];
+  const ranked = v ? [...Array(n).keys()].filter((i) => !v.bots[i] || v.score[i] > 0).sort((a, b) => v.score[b] - v.score[a]) : [];
+  const mask = v?.mask ?? (v?.word && v.phase === "draw" ? maskOf(v.word, []) : null);
+  const myLetters = v?.word ? [...v.word].filter((ch) => /[^\s\-'’]/.test(ch)).length : (mask?.filter((c) => c !== " ").length ?? 0);
+
+  const wordBar = v && (
+    <div className={s.wordBar}>
+      <span className={s.round}>{t.roundOf(Math.min(v.round, v.rounds), v.rounds)}</span>
+      <span className={s.word}>
+        {v.phase === "draw" && (online && v.word ? <b>{v.word}</b> : mask ? <Blanks mask={mask} /> : null)}
+        {v.phase === "pick" && <span className={s.dim}>{iDraw ? t.pickTitle : t.choosing(playerName(v.artist))}</span>}
+        {(v.phase === "reveal" || v.phase === "over") && v.word && (
+          <>
+            <span className={s.dim}>{t.wordWas}</span> <b>{v.word}</b>
+          </>
+        )}
+        {v.phase === "draw" && myLetters > 0 && <small className={s.dim}>{t.letters(myLetters)}</small>}
+      </span>
+      {left !== null && (v.phase === "draw" || v.phase === "pick") && <span className={`${s.timer} ${left <= 10 && v.phase === "draw" ? s.hurry : ""}`}>{left}</span>}
+    </div>
+  );
+
+  const playersStrip = v && (
+    <ol className={s.players} aria-label={t.players}>
+      {seats.map((i) => (
+        <li key={i} className={`${i === v.artist && v.phase !== "over" ? s.artist : ""} ${v.got.includes(i) && v.phase !== "over" ? s.got : ""} ${i === seat ? s.me : ""}`}>
+          <span className={s.pname}>
+            {i === v.artist && v.phase !== "over" && <Icon d={ICON.pencil} size={14} />}
+            {v.got.includes(i) && v.phase !== "over" && <Icon d={ICON.check} size={14} />}
+            {playerName(i)}
+          </span>
+          <span className={s.pscore}>
+            {v.score[i]}
+            {v.turnPts[i] > 0 && v.phase !== "over" && (v.phase === "reveal" || v.got.includes(i)) && <em>+{v.turnPts[i]}</em>}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+
+  const toolsBar = canDraw && (
+    <div className={s.tools}>
+      <div className={s.toolRow}>
+        {TOOLS.map((tl) => (
+          <button key={tl} type="button" className={`${s.tool} ${tool === tl ? s.on : ""}`} aria-label={t.tools[tl as "pen"]} title={t.tools[tl as "pen"]} aria-pressed={tool === tl} onClick={() => setTool(tl)}>
+            <Icon d={ICON[tl]} />
+          </button>
+        ))}
+        <span className={s.sep} />
+        {SIZES.map((w, k) => (
+          <button key={w} type="button" className={`${s.tool} ${size === k ? s.on : ""}`} aria-label={`${t.tools.size} ${k + 1}`} aria-pressed={size === k} onClick={() => setSize(k)}>
+            <i className={s.sizeDot} style={{ width: 6 + k * 6, height: 6 + k * 6 }} />
+          </button>
+        ))}
+        <span className={s.sep} />
+        <button type="button" className={s.tool} aria-label={t.tools.undo} title={t.tools.undo} onClick={undo}>
+          <Icon d={ICON.undo} />
+        </button>
+        <button type="button" className={s.tool} aria-label={t.tools.clear} title={t.tools.clear} onClick={clear}>
+          <Icon d={ICON.clear} />
+        </button>
+      </div>
+      <div className={s.colours} role="group" aria-label={t.tools.colour}>
+        {COLOURS.map((c) => (
+          <button key={c} type="button" className={`${s.dot} ${c === color ? s.dotOn : ""}`} style={{ background: c }} aria-label={c} aria-pressed={c === color} onClick={() => setColor(c)} />
+        ))}
+      </div>
+    </div>
+  );
+
+  const guessBox = online && ov && ov.phase === "draw" && !iDraw && (
+    <div className={s.guessRow}>
+      {ov.got.includes(seat) ? (
+        <span className={s.gotNote}>{t.youGotIt(ov.turnPts[seat])}</span>
+      ) : (
+        <form
+          className={s.guessForm}
+          onSubmit={(e) => {
+            e.preventDefault();
+            sendGuess();
+          }}
+        >
+          <input value={guess} maxLength={40} onChange={(e) => setGuess(e.target.value)} placeholder={t.guessPh} aria-label={t.guessPh} autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="send" />
+          <button type="submit" className={s.go}>
+            {t.send}
+          </button>
+        </form>
+      )}
+      <button type="button" className={`${s.like} ${ov.liked ? s.on : ""}`} aria-label={t.like} aria-pressed={ov.liked} disabled={ov.liked} onClick={() => send({ like: 1 })}>
+        <Icon d={ICON.heart} /> {ov.likes > 0 && t.likes(ov.likes)}
+      </button>
+    </div>
+  );
+
+  const feedEl = online && (
+    <div ref={feedRef} className={s.feed} aria-live="polite">
+      {feed.slice(-12).map((f) => (
+        <p key={f.id} className={f.kind === "ok" ? s.fOk : f.kind === "hops" ? s.fHops : ""}>
+          {f.kind === "g" ? (
+            <>
+              <b>{playerName(f.who ?? 0)}</b> {f.text}
+            </>
+          ) : (
+            f.text
+          )}
+        </p>
+      ))}
+      {!feed.length && ov?.phase === "draw" && !iDraw && <p className={s.fHops}>{t.waitingArtist}</p>}
+    </div>
+  );
+
+  const podium = v && v.phase === "over" && (
+    <div className={`${s.card} ${s.over}`}>
+      <h2>{t.podium}</h2>
+      <ol className={s.podium}>
+        {ranked.slice(0, 8).map((i, k) => (
+          <li key={i} className={k === 0 ? s.first : ""}>
+            <span>{k + 1}</span> <b>{playerName(i)}</b> <em>{t.pts(v.score[i])}</em>
+          </li>
+        ))}
+      </ol>
+      <div className={s.awards}>
+        {v.fastest && (
+          <p>
+            <b>{t.awards.fastest}</b> {t.fastestAbout(playerName(v.fastest.s), Math.max(1, Math.round(v.fastest.ms / 1000)))}
+          </p>
+        )}
+        {Math.max(...v.likesTotal) > 0 && (
+          <p>
+            <b>{t.awards.artist}</b> {t.likesAbout(playerName(v.likesTotal.indexOf(Math.max(...v.likesTotal))), Math.max(...v.likesTotal))}
+          </p>
+        )}
+        {Math.max(...v.gotTotal) > 0 && (
+          <p>
+            <b>{t.awards.guesser}</b> {t.gotAbout(playerName(v.gotTotal.indexOf(Math.max(...v.gotTotal))), Math.max(...v.gotTotal))}
+          </p>
+        )}
+      </div>
+      {!online && (
+        <button type="button" className={s.go} onClick={() => setScreen("setup")}>
+          {t.again}
+        </button>
+      )}
+    </div>
+  );
+
+  // the canvas, with what goes over it (word picks, passing the device, the answer)
+  const g = local.current;
+  let over: React.ReactNode = null;
+  if (!online && screen === "setup") {
+    over = (
+      <div className={s.card}>
+        <div className={s.lbl}>{t.players}</div>
+        <div className={s.pills} role="radiogroup" aria-label={t.players}>
+          {[2, 3, 4, 5, 6, 7, 8].map((k) => (
+            <button key={k} type="button" role="radio" aria-checked={count === k} className={count === k ? s.on : ""} onClick={() => setCount(k)}>
+              {k}
+            </button>
+          ))}
+        </div>
+        <div className={s.names}>
+          {Array.from({ length: count }, (_, i) => (
+            <input key={i} value={names[i] ?? ""} maxLength={16} placeholder={t.playerN(i + 1)} aria-label={t.playerN(i + 1)} onChange={(e) => setNames((x) => Object.assign([...x], { [i]: e.target.value }))} />
+          ))}
+        </div>
+        <small className={s.dim}>{t.namesHint}</small>
+        <div className={s.lbl}>{t.laps}</div>
+        <div className={s.pills} role="radiogroup" aria-label={t.laps}>
+          {ROUND_COUNTS.map((k) => (
+            <button key={k} type="button" role="radio" aria-checked={laps === k} title={t.lapsAbout(k)} className={laps === k ? s.on : ""} onClick={() => setLaps(k)}>
+              {k}
+            </button>
+          ))}
+        </div>
+        <div className={s.lbl}>{t.secs}</div>
+        <div className={s.pills} role="radiogroup" aria-label={t.secs}>
+          {TURN_SECONDS.map((k) => (
+            <button key={k} type="button" role="radio" aria-checked={secs === k} className={secs === k ? s.on : ""} onClick={() => setSecs(k)}>
+              {k}s
+            </button>
+          ))}
+        </div>
+        <button type="button" className={s.go} onClick={startLocal}>
+          {t.start}
+        </button>
+      </div>
+    );
+  } else if (!online && g && screen === "pass" && g.phase === "pick") {
+    over = (
+      <div className={s.card}>
+        <h2>{t.passTo(playerName(g.artist))}</h2>
+        <p className={s.dim}>{t.passBody}</p>
+        <button type="button" className={s.go} onClick={() => setScreen("pick")}>
+          {t.showWords(playerName(g.artist))}
+        </button>
+      </div>
+    );
+  } else if (!online && g && screen === "pick" && g.phase === "pick") {
+    over = (
+      <div className={s.card}>
+        <h2>{t.pickTitle}</h2>
+        <p className={s.dim}>{t.pickBody}</p>
+        {g.choices.map((c, i) => (
+          <button key={c.w} type="button" className={`${s.choice} ${s[`d${c.d}`]}`} onClick={() => localPick(i)}>
+            <b>{c.w}</b> <span>{t.diff[c.d]}</span>
+          </button>
+        ))}
+      </div>
+    );
+  } else if (online && ov && ov.phase === "pick" && iDraw && ov.choices) {
+    over = (
+      <div className={s.card}>
+        <h2>{t.pickTitle}</h2>
+        <p className={s.dim}>{t.pickBody}</p>
+        {ov.choices.map((c, i) => (
+          <button key={c.w} type="button" className={`${s.choice} ${s[`d${c.d}`]}`} onClick={() => send({ pick: i })}>
+            <b>{c.w}</b> <span>{t.diff[c.d]}</span>
+          </button>
+        ))}
+      </div>
+    );
+  } else if (v && v.phase === "pick") {
+    over = (
+      <div className={s.card}>
+        <p>{t.choosing(playerName(v.artist))}</p>
+      </div>
+    );
+  } else if (v && v.phase === "reveal") {
+    over = (
+      <div className={`${s.card} ${s.reveal}`}>
+        <span className={s.dim}>{t.wordWas}</span>
+        <h2>{v.word}</h2>
+        {!v.got.length && <p className={s.dim}>{t.nobody}</p>}
+        {!online && (
+          <button type="button" className={s.go} onClick={localNext}>
+            {t.next}
+          </button>
+        )}
+      </div>
+    );
+  } else if (v && v.phase === "over") over = podium;
+
+  // same device: tap who guessed it; the artist can peek at the word
+  const localControls = !online && g && screen === "play" && g.phase === "draw" && (
+    <div className={s.local}>
+      <button
+        type="button"
+        className={s.peek}
+        onPointerDown={() => setPeek(true)}
+        onPointerUp={() => setPeek(false)}
+        onPointerLeave={() => setPeek(false)}
+        onContextMenu={(e) => e.preventDefault()}
+      >
+        {peek ? (
+          <>
+            {t.yourWord}: <b>{g.word}</b>
+          </>
+        ) : (
+          t.holdWord
+        )}
+      </button>
+      <div className={s.lbl}>{t.whoGotIt}</div>
+      <div className={s.gotBtns}>
+        {g.order
+          .filter((i) => i !== g.artist)
+          .map((i) => (
+            <button key={i} type="button" className={g.got.includes(i) ? s.on : ""} disabled={g.got.includes(i)} onClick={() => localGot(i)}>
+              {g.got.includes(i) && <Icon d={ICON.check} size={14} />} {playerName(i)}
+            </button>
+          ))}
+      </div>
+      <small className={s.dim}>{t.whoGotItBody}</small>
+      <button type="button" className={s.ghost} onClick={localEndTurn}>
+        {t.endTurn}
+      </button>
+    </div>
+  );
+
+  const stats = <span className={s.stats}>{v && v.phase !== "over" ? (iDraw ? t.youDraw : t.drawing(playerName(v.artist))) : online ? o.online : t.here}</span>;
+  void ver;
+
+  return (
+    <GameShell
+      locale={locale}
+      scene="hopsketch"
+      modes={modes}
+      mode={mode}
+      onMode={(m) => toMode(m as Mode)}
+      stats={stats}
+      mood={mood}
+      quip={quip}
+      profile={profile}
+      onProfile={setProfile}
+      end={end}
+      help={t.help}
+      lesson={lesson}
+      teach={{ onClick: teach }}
+      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="hopsketch" intro={t.onlineIntro} /> : undefined}
+      below={online ? <OnlineBar table={table} locale={locale} showTurn={false} /> : undefined}
+    >
+      <div ref={wrapRef} className={s.wrap}>
+        <div className={s.layout}>
+          <div className={s.main} style={{ width: boxW }}>
+            {wordBar}
+            <div
+              className={`${s.stage} ${canDraw ? s.drawing : ""}`}
+              style={{ width: boxW, height: boxW, background: PAPER }}
+              onPointerDown={onDown}
+              onPointerMove={onMove}
+              onPointerUp={onUp}
+              onPointerCancel={onUp}
+              onLostPointerCapture={onUp}
+              onContextMenu={(e) => e.preventDefault()}
+            >
+              <canvas ref={viewRef} className={s.view} role="img" aria-label={v ? t.drawing(playerName(v.artist)) : t.here} />
+              {over && <div className={s.overlay}>{over}</div>}
+            </div>
+            {toolsBar}
+            {guessBox}
+            {localControls}
+          </div>
+          <div className={s.side}>
+            {feedEl}
+            {playersStrip}
+          </div>
+        </div>
+      </div>
+    </GameShell>
+  );
+}

@@ -227,7 +227,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Dibujar con alguien quita la presión: nadie tiene que hacerlo bien, y lo más divertido es ver qué agrega la otra persona. En [Dibujar juntos](/es/juegos/dibujar-juntos/) pintan los dos en el mismo lienzo al mismo tiempo, cada uno en su móvil u ordenador, con un enlace de invitación gratis. Tiene pinceles de verdad (acuarela, óleo, lápiz, aerógrafo y más) y pueden guardar el dibujo terminado.",
+          text: "Dibujar con alguien quita la presión: nadie tiene que hacerlo bien, y lo más divertido es ver qué agrega la otra persona. En [Dibujar juntos](/es/juegos/dibujar-juntos/) pintan los dos en el mismo lienzo al mismo tiempo, cada uno en su móvil u ordenador, con un enlace de invitación gratis. Tiene lápiz, rotulador transparente, cera, arcoíris, sellos y relleno, y pueden guardar el dibujo terminado.",
         },
         {
           type: "ul",

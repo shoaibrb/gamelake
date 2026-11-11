@@ -179,6 +179,8 @@ import a_firstDateQuestions from "./en/first-date-questions";
 import a_dateNightIdeasAtHome from "./en/date-night-ideas-at-home";
 import a_coupleDrawingIdeas from "./en/couple-drawing-ideas";
 import a_drawingPrompts from "./en/drawing-prompts";
+import a_drawingGameWords from "./en/drawing-game-words";
+import a_howToPlayGuessTheDrawing from "./en/how-to-play-guess-the-drawing";
 import a_virtualDateIdeas from "./en/virtual-date-ideas";
 import a_flirtyQuestionsForCouples from "./en/flirty-questions-for-couples";
 import a_neverHaveIEverQuestions from "./en/never-have-i-ever-questions";
@@ -396,6 +398,8 @@ export const articles: Article[] = [
   a_dateNightIdeasAtHome,
   a_coupleDrawingIdeas,
   a_drawingPrompts,
+  a_howToPlayGuessTheDrawing,
+  a_drawingGameWords,
   a_virtualDateIdeas,
   a_neverHaveIEverQuestions,
   a_wouldYouRatherQuestions,

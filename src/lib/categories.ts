@@ -298,7 +298,7 @@ export const GENRES: Genre[] = [
     name: { en: "Flags and geography", es: "Banderas y geografía", pt: "Bandeiras e geografia", tr: "Bayraklar ve coğrafya", fr: "Drapeaux et géographie", de: "Flaggen und Geografie", it: "Bandiere e geografia", pl: "Flagi i geografia" } },
   { id: "grids", category: "word", games: ["crossword", "wordsearch"],
     name: { en: "Crosswords and word search", es: "Crucigramas y sopas de letras", pt: "Palavras cruzadas e caça-palavras", tr: "Bulmaca ve kelime avı", fr: "Mots croisés et mots mêlés", de: "Kreuzworträtsel und Suchsel", it: "Cruciverba e cerca parole", pl: "Krzyżówki i wykreślanki" } },
-  { id: "guess", category: "word", games: ["wordguess", "wordquad", "hangman", "groups"],
+  { id: "guess", category: "word", games: ["wordguess", "wordquad", "hangman", "groups", "hopsketch"],
     name: { en: "Guess the word", es: "Adivina la palabra", pt: "Adivinhe a palavra", tr: "Kelimeyi tahmin et", fr: "Devinez le mot", de: "Wörter raten", it: "Indovina la parola", pl: "Zgadnij słowo" } },
   { id: "wordplay", category: "word", games: ["scramble", "wordladder"],
     name: { en: "Letter games", es: "Juegos de letras", pt: "Jogos de letras", tr: "Harf oyunları", fr: "Jeux de lettres", de: "Buchstabenspiele", it: "Giochi di lettere", pl: "Gry z literami" } },

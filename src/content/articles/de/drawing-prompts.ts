@@ -227,7 +227,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Zu zweit zu malen nimmt den Druck raus: Keiner muss gut zeichnen können, und am lustigsten ist es zu sehen, was der andere dazumalt. Bei [Zusammen malen](/de/spiele/zusammen-malen/) malt ihr gleichzeitig auf derselben Leinwand, jeder auf seinem Handy oder Computer, über einen kostenlosen Einladungslink. Es gibt echte Pinsel (Aquarell, Ölfarbe, Bleistift, Airbrush und mehr), und ihr könnt das fertige Bild speichern.",
+          text: "Zu zweit zu malen nimmt den Druck raus: Keiner muss gut zeichnen können, und am lustigsten ist es zu sehen, was der andere dazumalt. Bei [Zusammen malen](/de/spiele/zusammen-malen/) malt ihr gleichzeitig auf derselben Leinwand, jeder auf seinem Handy oder Computer, über einen kostenlosen Einladungslink. Es gibt Stift, durchscheinenden Marker, Wachsmalstift, Regenbogen, Stempel und Füllen, und ihr könnt das fertige Bild speichern.",
         },
         {
           type: "ul",

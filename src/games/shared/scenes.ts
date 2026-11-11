@@ -136,6 +136,13 @@ export const ART: Record<string, Prim[]> = {
   spark: [{ d: "M50 8L59 41L92 50L59 59L50 92L41 59L8 50L41 41Z", w: 1.4 }, { d: "M82 10L85 18L93 21L85 24L82 32L79 24L71 21L79 18Z", w: 1.2, o: 0.7 }],
   plane: [{ d: "M8 46L92 12L64 88L48 60Z", w: 1.5 }, { d: "M48 60L92 12", w: 1.3 }, { d: "M8 46L48 60", w: 1.3 }],
   thisor: [{ d: rr(10, 22, 36, 50, 8), w: 1.4 }, { d: rr(54, 30, 36, 50, 8), w: 1.4, o: 0.75 }, { d: "M50 52c-6-4-9-8-9-11 0-3 2-5 5-5 2 0 3 1 4 2 1-1 2-2 4-2 3 0 5 2 5 5 0 3-3 7-9 11z", w: 1.2 }],
+  // a pencil and a guess bubble (Hopsketch)
+  sketchq: [
+    { d: "M18 84L66 36L76 46L28 94L14 98Z", w: 1.5 },
+    { d: "M62 40L72 50", w: 1.3 },
+    { d: rr(52, 8, 40, 26, 13), w: 1.4, o: 0.75 },
+    { d: "M66 34L60 42L72 34", w: 1.2, o: 0.75 },
+  ],
   // a round brush and a loose stroke of paint (Draw Together)
   brushes: [
     { d: "M22 84L58 38M58 38C62 32 70 30 74 34C78 38 76 46 70 50L58 38Z", w: 1.5 },
@@ -495,6 +502,17 @@ export const SCENES: Record<string, Scene> = {
     marks: [
       ["brushes", 3, 96, 120, -8],
       ["brushes", 97, 4, 100, 172],
+    ],
+  },
+  hopsketch: {
+    c: ["#1f5e72", "#164656", "#0d2a36"],
+    blobs: [
+      [80, -10, 320, "rgba(255, 227, 138, 0.10)"],
+      [10, 4, 280, "rgba(255, 184, 201, 0.07)"],
+    ],
+    marks: [
+      ["sketchq", 4, 94, 120, -10],
+      ["sketchq", 96, 6, 100, 160],
     ],
   },
   thisorthat: {

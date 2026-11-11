@@ -227,7 +227,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Rysowanie z kimś zdejmuje presję: nikt nie musi rysować dobrze, a najzabawniejsze jest to, co dorysuje druga osoba. W [Rysujcie razem](/pl/gry/rysujcie-razem/) malujecie na tym samym płótnie w tym samym czasie, każde na swoim telefonie albo komputerze, przez darmowy link z zaproszeniem. Są prawdziwe pędzle (akwarela, farba olejna, ołówek, aerograf i inne), a gotowy obraz możecie zapisać.",
+          text: "Rysowanie z kimś zdejmuje presję: nikt nie musi rysować dobrze, a najzabawniejsze jest to, co dorysuje druga osoba. W [Rysujcie razem](/pl/gry/rysujcie-razem/) malujecie na tym samym płótnie w tym samym czasie, każde na swoim telefonie albo komputerze, przez darmowy link z zaproszeniem. Jest pióro, półprzezroczysty marker, kredka świecowa, tęcza, stemple i wypełnianie, a gotowy rysunek możecie zapisać.",
         },
         {
           type: "ul",

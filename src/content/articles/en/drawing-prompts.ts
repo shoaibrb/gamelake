@@ -226,7 +226,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Drawing with someone takes the pressure off: nobody has to be good, and the funniest part is seeing what the other person adds. In [Draw Together](/games/draw-together/) you both paint on one canvas at the same time, each on your own phone or computer, from a free invite link. It has real brushes (watercolour, oil paint, pencil, an airbrush and more), and you can save the finished picture.",
+          text: "Drawing with someone takes the pressure off: nobody has to be good, and the funniest part is seeing what the other person adds. In [Draw Together](/games/draw-together/) you both paint on one canvas at the same time, each on your own phone or computer, from a free invite link. It has a pen, a see-through marker, crayon, rainbow, stamps and fill, and you can save the finished picture.",
         },
         {
           type: "ul",

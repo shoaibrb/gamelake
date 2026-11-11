@@ -227,7 +227,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Dessiner à deux enlève la pression : personne n'a besoin d'être doué, et le plus drôle, c'est de voir ce que l'autre ajoute. Avec [Dessiner à deux](/fr/jeux/dessiner-a-deux/), vous peignez sur la même toile en même temps, chacun sur son téléphone ou son ordinateur, grâce à un lien d'invitation gratuit. Il y a de vrais pinceaux (aquarelle, peinture à l'huile, crayon, aérographe et d'autres) et vous pouvez enregistrer le tableau terminé.",
+          text: "Dessiner à deux enlève la pression : personne n'a besoin d'être doué, et le plus drôle, c'est de voir ce que l'autre ajoute. Avec [Dessiner à deux](/fr/jeux/dessiner-a-deux/), vous peignez sur la même toile en même temps, chacun sur son téléphone ou son ordinateur, grâce à un lien d'invitation gratuit. Il y a un stylo, un feutre transparent, la craie grasse, l'arc-en-ciel, des tampons et le remplissage, et vous pouvez enregistrer le dessin terminé.",
         },
         {
           type: "ul",

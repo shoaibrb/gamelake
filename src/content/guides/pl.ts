@@ -380,6 +380,30 @@ const pl: GuideSet = {
         ["A jeśli często wybieramy co innego?", "To dobry znak, nie zły. Różne wybory są najciekawsze: każdy z nich to drobiazg, który właśnie odkryliście o sobie nawzajem."],
       ],
     },
+    hopsketch: {
+      intro:
+        "Zagraj w Hopsketch, darmowe kalambury rysunkowe dla 2-8 graczy: w każdej kolejce jedna osoba wybiera hasło i je rysuje, a reszta ściga się, kto pierwszy zgadnie. Online znajomi dołączają przez link z własnego telefonu lub komputera i wpisują odpowiedzi; na jednym urządzeniu podajecie je sobie i krzyczycie. Czas, podpowiedzi liter, punkty za szybkość i nagrody na koniec robią z tego świetną grę na imprezę, bez rejestracji i pobierania.",
+      howTo: [
+        "Wybierz Online i Zagraj ze znajomym, ustaw liczbę graczy, kolejek i sekund, i wyślij link. Gospodarz zaczyna, gdy wszyscy są (albo grajcie na Jednym urządzeniu i podawajcie je sobie).",
+        "W swojej kolejce wybierz jedno z trzech haseł: łatwe, średnie lub trudne. Trudne są warte więcej punktów.",
+        "Narysuj je, zanim skończy się czas. Żadnych liter ani cyfr! Masz pióro, marker, wypełnianie, gumkę, kolory i trzy rozmiary.",
+        "Pozostali wpisują odpowiedzi. Błędne widzą wszyscy; trafienie jest ukryte i daje punkty. Hops mówi ci po cichu, gdy jesteś blisko.",
+        "Kreski pokazują, ile liter ma hasło, a w połowie czasu i w ostatniej ćwiartce pojawia się po literze. Gdy wszyscy narysują, wygrywa najwyższy wynik.",
+      ],
+      tips: [
+        "Najpierw narysuj duży kształt, potem jeden szczegół, który go zdradza: uszy i wąsy zmieniają kółko w kota.",
+        "Przy trudnych hasłach rysuj części: „zamek z piasku” to wiaderko piasku i zamek.",
+        "Zgadując, wpisuj wszystko, co przyjdzie ci do głowy. Bliskie odpowiedzi dostają podpowiedź, a pomyłka nic nie kosztuje.",
+        "Patrz na kreski: liczba liter i spacji mocno zawęża wybór.",
+      ],
+      faq: [
+        ["Jak grać w kalambury rysunkowe?", "Jeden gracz dostaje tajne hasło i rysuje je bez liter i cyfr; pozostali próbują je odgadnąć. Im szybciej zgadniesz, tym więcej punktów, a rysujący punktuje za każde trafienie. Wszyscy rysują po kolei."],
+        ["Ile osób może grać?", "Od 2 do 8 graczy. Online każdy gra na swoim urządzeniu z linkiem z zaproszeniem. Na jednym urządzeniu podajcie je osobie, która rysuje, a reszta krzyczy odpowiedzi."],
+        ["Jak liczone są punkty?", "Trafienie jest warte do 100 punktów, mniej z upływem czasu, plus premia dla pierwszych trzech osób. Trudne hasła mnożą punkty. Rysujący dostaje punkty za każdą osobę, która zgadnie, i premię, gdy zgadną wszyscy."],
+        ["Czy Hopsketch jest darmowy?", "Tak. Działa za darmo w przeglądarce na telefonie, tablecie i komputerze, bez konta, pobierania i reklam w grze."],
+        ["Czy mogę grać w kalambury online ze znajomymi?", "Tak. Wybierz Online, potem Zagraj ze znajomym, i wyślij link lub kod. Do jednego stołu może dołączyć do 8 osób."],
+      ],
+    },
     hangman: {
       intro:
         "Zagraj w Wisielca online za darmo: odgadnij ukryte słowo litera po literze, zanim kredowa postać będzie gotowa. Do każdego słowa dostajesz kategorię jako podpowiedź, na przykład Owoce albo Ptaki. Na poziomie łatwym masz 8 pomyłek, na średnim 7, a na trudnym 6. Do tego nowe słowo Codziennie, gra dla 2 osób na jednym urządzeniu i stoły online dla 2 do 6 znajomych.",

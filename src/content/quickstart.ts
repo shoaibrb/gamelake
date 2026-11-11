@@ -323,6 +323,16 @@ const QUICK: Record<string, Quick> = {
     it: ["Cambia una lettera alla volta per arrivare alla parola in cima.", "Tocca una lettera, poi la nuova lettera sulla tastiera.", "Ogni passaggio deve essere una parola vera."],
     pl: ["Zmieniaj po jednej literze, by dojść do słowa na górze.", "Dotknij litery, potem nowej litery na klawiaturze.", "Każdy krok musi być prawdziwym słowem."],
   },
+  hopsketch: {
+    en: ["One person draws a secret word; everyone else guesses it.", "Online, type your guesses. On one device, shout them and the artist taps who got it.", "Faster guesses score more, and the artist scores for every right guess."],
+    es: ["Una persona dibuja una palabra secreta; los demás la adivinan.", "Online, escribe tus intentos. En un dispositivo, grítalos y el artista toca quién acertó.", "Cuanto antes aciertas, más puntos; el artista suma por cada acierto."],
+    pt: ["Uma pessoa desenha uma palavra secreta; os outros adivinham.", "Online, digite seus palpites. Num aparelho só, gritem e o artista toca em quem acertou.", "Quem acerta mais rápido ganha mais pontos, e o artista pontua a cada acerto."],
+    tr: ["Bir kişi gizli bir kelimeyi çizer; diğerleri tahmin eder.", "Çevrimiçi tahminlerini yaz. Tek cihazda bağırın, çizen kimin bildiğine dokunsun.", "Hızlı tahmin daha çok puan getirir; çizen de her doğru tahminde puan alır."],
+    fr: ["Une personne dessine un mot secret ; les autres le devinent.", "En ligne, tapez vos propositions. Sur un seul appareil, criez-les et l'artiste touche qui a trouvé.", "Plus on trouve vite, plus on marque ; l'artiste marque pour chaque bonne réponse."],
+    de: ["Eine Person zeichnet ein geheimes Wort, alle anderen raten.", "Online tippt ihr eure Tipps. Auf einem Gerät ruft ihr sie, und wer zeichnet, tippt an, wer es hatte.", "Schnelle Treffer bringen mehr Punkte, und wer zeichnet, punktet bei jedem Treffer."],
+    it: ["Una persona disegna una parola segreta; gli altri la indovinano.", "Online scrivi le tue risposte. Su un solo dispositivo urlatele e chi disegna tocca chi ha indovinato.", "Chi indovina prima fa più punti, e chi disegna guadagna a ogni risposta giusta."],
+    pl: ["Jedna osoba rysuje tajne hasło, a reszta zgaduje.", "Online wpisuj odpowiedzi. Na jednym urządzeniu krzyczcie je, a rysujący dotyka, kto zgadł.", "Szybsze odgadnięcie daje więcej punktów, a rysujący punktuje za każde trafienie."],
+  },
   hangman: {
     en: ["Guess the hidden word one letter at a time.", "Tap a letter or type it. The category is your hint.", "Find the word before the drawing is finished."],
     es: ["Adivina la palabra oculta letra a letra.", "Toca una letra o escríbela. La categoría es tu pista.", "Encuentra la palabra antes de que se complete el dibujo."],

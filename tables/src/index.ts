@@ -693,7 +693,8 @@ export class Table extends DurableObject<Env> {
       } else if (meta.kind === "live" && s.g !== null) {
         const plug = this.livePlugin(s);
         const at = plug.flushAt?.(s.g);
-        if (at != null && now >= at) plug.tick(s.g, now, rand, this.ctxOf(s));
+        // a clockless game's timer (or a save) is due: step it like a message would, and tell everyone
+        if (at != null && now >= at) this.liveStep(s);
       } else if (s.race) {
         if (s.race.endsAt && now >= s.race.endsAt) this.settleScore(s);
         else if (!s.race.endsAt && now >= s.race.startsAt + 60 * 60 * 1000) this.finish(s, "draw", "timeout");

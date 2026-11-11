@@ -227,7 +227,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Desenhar com alguém tira a pressão: ninguém precisa desenhar bem, e o mais divertido é ver o que a outra pessoa acrescenta. No [Desenhar juntos](/pt/jogos/desenhar-juntos/) vocês pintam na mesma tela ao mesmo tempo, cada um no seu celular ou computador, com um link de convite grátis. Tem pincéis de verdade (aquarela, tinta a óleo, lápis, aerógrafo e mais) e dá para salvar o desenho pronto.",
+          text: "Desenhar com alguém tira a pressão: ninguém precisa desenhar bem, e o mais divertido é ver o que a outra pessoa acrescenta. No [Desenhar juntos](/pt/jogos/desenhar-juntos/) vocês pintam na mesma tela ao mesmo tempo, cada um no seu celular ou computador, com um link de convite grátis. Tem caneta, marcador transparente, giz de cera, arco-íris, carimbos e preencher, e dá para salvar o desenho pronto.",
         },
         {
           type: "ul",

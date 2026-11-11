@@ -92,6 +92,40 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Rysujcie razem jeden obraz na dwóch telefonach, na żywo: pióro, marker, kredka, tęcza i stemple, płynnie na każdym telefonie, darmowy link. Bez rejestracji.",
     },
   },
+  hopsketch: {
+    en: {
+      title: "Hopsketch: Guess the Drawing Online with Friends",
+      description: "Guess the drawing with 2 to 8 friends: one draws a word, the others type guesses. Free draw and guess game with timer, hints and scores. No sign-up.",
+    },
+    es: {
+      title: "Hopsketch: adivina el dibujo online con amigos",
+      description: "Adivina el dibujo con 2 a 8 amigos: uno dibuja una palabra y los demás escriben. Juego gratis de dibujar y adivinar con reloj, pistas y puntos.",
+    },
+    pt: {
+      title: "Hopsketch: desenhe e adivinhe online com amigos",
+      description: "Desenhe e adivinhe com 2 a 8 amigos: um desenha uma palavra e os outros digitam palpites. Jogo grátis com tempo, dicas e pontos. Sem cadastro.",
+    },
+    tr: {
+      title: "Hopsketch: Arkadaşlarla Online Çiz ve Tahmin Et",
+      description: "2-8 arkadaşınla çiz ve tahmin et: biri kelimeyi çizer, diğerleri tahminini yazar. Süre, ipucu ve puanlı ücretsiz çizim tahmin oyunu. Üyelik yok.",
+    },
+    fr: {
+      title: "Hopsketch : devine le dessin en ligne entre amis",
+      description: "Devinez le dessin à 2 à 8 amis : l'un dessine un mot, les autres tapent leurs idées. Jeu gratuit de dessin à deviner avec chrono, indices et points.",
+    },
+    de: {
+      title: "Hopsketch: Zeichnen und Raten online mit Freunden",
+      description: "Zeichnen und Raten mit 2 bis 8 Freunden: Einer zeichnet ein Wort, die anderen tippen. Kostenloses Ratespiel mit Uhr, Tipps und Punkten. Ohne Anmeldung.",
+    },
+    it: {
+      title: "Hopsketch: disegna e indovina online con gli amici",
+      description: "Disegna e indovina con 2-8 amici: uno disegna una parola, gli altri scrivono. Gioco gratis di disegni da indovinare con timer, aiuti e punti.",
+    },
+    pl: {
+      title: "Hopsketch: kalambury online ze znajomymi",
+      description: "Kalambury rysunkowe dla 2-8 osób: jedna rysuje hasło, reszta wpisuje odpowiedzi. Darmowa gra z czasem, podpowiedziami i punktami. Bez rejestracji.",
+    },
+  },
   hangman: {
     en: {
       title: "Hangman Game: Play Free Online",

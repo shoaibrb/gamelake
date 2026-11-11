@@ -227,7 +227,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Biriyle çizmek baskıyı kaldırır: kimsenin iyi çizmesi gerekmez, en eğlencelisi de ötekinin ne eklediğini görmektir. [Birlikte Çiz](/tr/oyunlar/birlikte-ciz/) ile ikiniz aynı tuvale aynı anda, her biriniz kendi telefonundan ya da bilgisayarından, ücretsiz bir davet bağlantısıyla boyarsınız. Gerçek fırçalar var (suluboya, yağlı boya, kurşun kalem, airbrush ve daha fazlası) ve bitmiş resmi kaydedebilirsiniz.",
+          text: "Biriyle çizmek baskıyı kaldırır: kimsenin iyi çizmesi gerekmez, en eğlencelisi de ötekinin ne eklediğini görmektir. [Birlikte Çiz](/tr/oyunlar/birlikte-ciz/) ile ikiniz aynı tuvale aynı anda, her biriniz kendi telefonundan ya da bilgisayarından, ücretsiz bir davet bağlantısıyla boyarsınız. Kalem, yarı saydam keçeli kalem, pastel boya, gökkuşağı, damgalar ve doldurma var; bitmiş resmi kaydedebilirsiniz.",
         },
         {
           type: "ul",

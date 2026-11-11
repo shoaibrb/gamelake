@@ -227,7 +227,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Disegnare con qualcuno toglie la pressione: nessuno deve essere bravo, e la parte più divertente è vedere cosa aggiunge l'altro. Con [Disegnare insieme](/it/giochi/disegnare-insieme/) dipingete sulla stessa tela nello stesso momento, ognuno dal proprio telefono o computer, con un link di invito gratuito. Ci sono pennelli veri (acquerello, colore a olio, matita, aerografo e altri) e potete salvare il quadro finito.",
+          text: "Disegnare con qualcuno toglie la pressione: nessuno deve essere bravo, e la parte più divertente è vedere cosa aggiunge l'altro. Con [Disegnare insieme](/it/giochi/disegnare-insieme/) dipingete sulla stessa tela nello stesso momento, ognuno dal proprio telefono o computer, con un link di invito gratuito. Ci sono penna, pennarello trasparente, pastello a cera, arcobaleno, timbri e riempimento, e potete salvare il disegno finito.",
         },
         {
           type: "ul",
