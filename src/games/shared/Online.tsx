@@ -104,7 +104,20 @@ export function OptionPills({
 }
 
 /** The card over the board while choosing how to play online, looking for someone, or waiting for friends. */
-export function OnlineOverlay({ table, locale, game, intro: gameIntro }: { table: TableApi; locale: Locale; game: TableGame; intro?: string }) {
+export function OnlineOverlay({
+  table,
+  locale,
+  game,
+  intro: gameIntro,
+  noHops = false,
+}: {
+  table: TableApi;
+  locale: Locale;
+  game: TableGame;
+  intro?: string;
+  /** Hops doesn't sit in for missing players in this game (the start button says so). */
+  noHops?: boolean;
+}) {
   const t = onlineStrings[locale];
   const meta = metaOf(game);
   const [copied, setCopied] = useState<"link" | "code" | null>(null);
@@ -339,8 +352,9 @@ export function OnlineOverlay({ table, locale, game, intro: gameIntro }: { table
         </span>
         {friend ? (
           <>
-            <h2 className={o.title}>{t.inviteTitle}</h2>
-            <p className={ms.endBody}>{t.inviteBody}</p>
+            {/* a friend who joined a bigger table: they're in, and the host starts the game */}
+            <h2 className={o.title}>{big && view && !isHost ? t.joinedTitle : t.inviteTitle}</h2>
+            <p className={ms.endBody}>{big && view && !isHost ? t.joinedBody(view.seats[hostOf(view)]?.name ?? t.host) : t.inviteBody}</p>
             {table.code ? (
               <div className={o.codeBox}>
                 <span className={o.codeText}>
@@ -388,7 +402,7 @@ export function OnlineOverlay({ table, locale, game, intro: gameIntro }: { table
               <button type="button" className={o.choice} onClick={table.start}>
                 <span className={o.choiceIcon} aria-hidden="true"><HopsBadge size={22} /></span>
                 <span>
-                  <b>{t.startNow}</b>
+                  <b>{noHops ? t.startNowPlain : t.startNow}</b>
                 </span>
               </button>
             )}

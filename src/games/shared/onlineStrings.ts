@@ -64,6 +64,11 @@ export type OnlineStrings = {
   players: (n: number) => string;
   atTable: (n: number, of: number) => string;
   startNow: string;
+  /** Games where Hops doesn't take empty seats (Hopsketch): start with whoever is here. */
+  startNowPlain: string;
+  /** A friend who joined a bigger table, waiting for the host to start. */
+  joinedTitle: string;
+  joinedBody: (host: string) => string;
   hop: string;
   scoreRace: (min: number) => string;
   timeLeft: string;
@@ -170,6 +175,9 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     players: (n) => `${n} players`,
     atTable: (n, of) => `${n} of ${of} at the table`,
     startNow: "Start now with Hops",
+    startNowPlain: "Start now",
+    joinedTitle: "You're in!",
+    joinedBody: (h) => `Waiting for ${h} to start. More friends can still join with the code.`,
     hop: "Hops",
     scoreRace: (m) => `Same game for everyone. Best score after ${m} minutes wins.`,
     timeLeft: "Time left",
@@ -272,6 +280,9 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     players: (n) => `${n} jugadores`,
     atTable: (n, of) => `${n} de ${of} en la mesa`,
     startNow: "Empezar ya con Hops",
+    startNowPlain: "Empezar ya",
+    joinedTitle: "¡Ya estás dentro!",
+    joinedBody: (h) => `Esperando a que ${h} empiece. Más amigos pueden unirse con el código.`,
     hop: "Hops",
     scoreRace: (m) => `El mismo juego para todos. Gana la mejor puntuación en ${m} minutos.`,
     timeLeft: "Tiempo",
@@ -374,6 +385,9 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     players: (n) => `${n} jogadores`,
     atTable: (n, of) => `${n} de ${of} na mesa`,
     startNow: "Começar já com o Hops",
+    startNowPlain: "Começar já",
+    joinedTitle: "Você entrou!",
+    joinedBody: (h) => `Esperando ${h} começar. Mais amigos ainda podem entrar com o código.`,
     hop: "Hops",
     scoreRace: (m) => `O mesmo jogo para todos. Vence a melhor pontuação em ${m} minutos.`,
     timeLeft: "Tempo",
@@ -476,6 +490,9 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     players: (n) => `${n} oyuncu`,
     atTable: (n, of) => `Masada ${of} kişiden ${n}`,
     startNow: "Hops ile hemen başla",
+    startNowPlain: "Hemen başla",
+    joinedTitle: "Masadasın!",
+    joinedBody: (h) => `${h} oyunu başlatmayı bekliyor. Başka arkadaşlar da kodla katılabilir.`,
     hop: "Hops",
     scoreRace: (m) => `Herkese aynı oyun. ${m} dakika sonunda en yüksek puan kazanır.`,
     timeLeft: "Kalan süre",
@@ -578,6 +595,9 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     players: (n) => `${n} joueurs`,
     atTable: (n, of) => `${n} sur ${of} à la table`,
     startNow: "Commencer avec Hops",
+    startNowPlain: "Commencer",
+    joinedTitle: "Vous êtes à la table !",
+    joinedBody: (h) => `En attente que ${h} lance la partie. D'autres amis peuvent encore rejoindre avec le code.`,
     hop: "Hops",
     scoreRace: (m) => `Le même jeu pour tous. Le meilleur score après ${m} minutes gagne.`,
     timeLeft: "Temps restant",
@@ -680,6 +700,9 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     players: (n) => `${n} Spieler`,
     atTable: (n, of) => `${n} von ${of} am Tisch`,
     startNow: "Jetzt mit Hops starten",
+    startNowPlain: "Jetzt starten",
+    joinedTitle: "Du bist dabei!",
+    joinedBody: (h) => `Warte, bis ${h} startet. Weitere Freunde können noch mit dem Code beitreten.`,
     hop: "Hops",
     scoreRace: (m) => `Dasselbe Spiel für alle. Die beste Punktzahl nach ${m} Minuten gewinnt.`,
     timeLeft: "Restzeit",
@@ -782,6 +805,9 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     players: (n) => `${n} giocatori`,
     atTable: (n, of) => `${n} su ${of} al tavolo`,
     startNow: "Inizia subito con Hops",
+    startNowPlain: "Inizia ora",
+    joinedTitle: "Sei dentro!",
+    joinedBody: (h) => `In attesa che ${h} inizi. Altri amici possono ancora entrare con il codice.`,
     hop: "Hops",
     scoreRace: (m) => `Stessa partita per tutti. Vince il punteggio più alto dopo ${m} minuti.`,
     timeLeft: "Tempo rimasto",
@@ -884,6 +910,9 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     players: (n) => `Gracze: ${n}`,
     atTable: (n, of) => `${n} z ${of} przy stole`,
     startNow: "Zacznij teraz z Hopsem",
+    startNowPlain: "Zacznij teraz",
+    joinedTitle: "Jesteś przy stole!",
+    joinedBody: (h) => `Czekamy, aż ${h} zacznie. Inni znajomi mogą jeszcze dołączyć z kodem.`,
     hop: "Hops",
     scoreRace: (m) => `Ta sama gra dla wszystkich. Wygrywa najlepszy wynik po ${m} min.`,
     timeLeft: "Pozostały czas",

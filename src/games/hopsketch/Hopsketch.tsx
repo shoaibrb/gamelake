@@ -863,7 +863,7 @@ export function Hopsketch({ locale }: { locale: Locale }) {
       help={t.help}
       lesson={lesson}
       teach={{ onClick: teach }}
-      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="hopsketch" intro={t.onlineIntro} /> : undefined}
+      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="hopsketch" intro={t.onlineIntro} noHops /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} showTurn={false} /> : undefined}
     >
       <div ref={wrapRef} className={s.wrap}>
