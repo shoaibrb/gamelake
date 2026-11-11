@@ -1,11 +1,16 @@
-.wrap { position: relative; z-index: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 2px 2px 8px; color: #e9efec; }
-.layout { display: flex; gap: 14px; align-items: flex-start; justify-content: center; }
+.wrap { position: relative; z-index: 1; width: 100%; margin: 0 auto; padding: 0 0 8px; color: #e9efec; }
+.layout { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.wideLayout { flex-direction: row; gap: 12px; align-items: flex-start; justify-content: center; }
 .main { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex-shrink: 0; }
-.side { display: flex; flex-direction: column; gap: 10px; width: 280px; min-width: 0; }
-@media (max-width: 759px) {
-  .layout { flex-direction: column; align-items: center; }
-  .side { width: 100%; max-width: 640px; }
-}
+/* wide screens: tools in a rail left of the canvas, everything else in a column on the right */
+.rail { flex-shrink: 0; overflow-y: auto; scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+.side { flex-shrink: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; overflow-y: auto; }
+.toolsRail .toolRow { flex-wrap: wrap; justify-content: flex-start; gap: 4px; }
+.toolsRail .tool { flex: 0 0 46px; max-width: none; width: 46px; height: 44px; }
+.toolsRail .sep { width: 100%; height: 1px; }
+.toolsRail .colours { flex-wrap: wrap; overflow: visible; gap: 6px; padding: 4px 2px 2px; }
+.toolsRail .dot { width: 32px; height: 32px; }
 
 /* the word, the round and the clock */
 .wordBar { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 8px 6px 12px; border-radius: 14px; background: #142c37; }
@@ -70,10 +75,10 @@
 
 /* players and the feed */
 .players { list-style: none; margin: 0; padding: 6px; display: flex; flex-direction: column; gap: 4px; border-radius: 16px; background: #142c37; }
-@media (max-width: 759px) {
-  .players { flex-direction: row; flex-wrap: wrap; }
-  .players li { flex: 1 1 30%; }
-}
+/* phones: the players in one row over the canvas, scrolling sideways when there are many */
+.main > .players { width: 100%; box-sizing: border-box; flex-direction: row; overflow-x: auto; scrollbar-width: none; padding: 4px; }
+.main > .players::-webkit-scrollbar { display: none; }
+.main > .players li { flex: 0 0 auto; min-height: 30px; font-size: 0.82rem; }
 .players li { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 34px; padding: 4px 10px; border-radius: 10px; background: #0c1b22; font-size: 0.88rem; font-weight: 700; }
 .players li.artist { box-shadow: inset 0 0 0 2px #ffb703; }
 .players li.got { background: #1d4a2c; }
@@ -106,9 +111,22 @@
 .awards { display: flex; flex-direction: column; gap: 4px; font-size: 0.88rem; text-align: left; }
 .awards p { margin: 0; }
 .awards b { color: #ffb703; margin-right: 4px; }
-@media (max-width: 759px) {
-  .feed { max-height: 132px; }
-}
-@media (min-width: 760px) {
-  .side { flex-direction: column-reverse; justify-content: flex-end; }
-}
+.main > .feed { width: 100%; box-sizing: border-box; max-height: 120px; }
+.gotBtns button { background: #1d3a45; }
+.gotBtns button:not(:disabled):hover { background: #24505f; }
+
+/* the latest guesses, floating over the canvas (phones and narrower windows) */
+.float { position: absolute; left: 8px; bottom: 8px; z-index: 2; max-width: 70%; display: flex; flex-direction: column; gap: 3px; pointer-events: none; }
+.float p { margin: 0; align-self: flex-start; padding: 3px 9px; border-radius: 10px; background: rgba(10, 31, 43, 0.78); color: #e9efec; font-size: 0.82rem; font-weight: 700; overflow-wrap: anywhere; }
+.float p b { color: #9fb3af; }
+.float p:nth-last-child(n + 3) { opacity: 0.6; }
+.float p.fOk { color: #c8f53b; }
+.float p.fHops { color: #ffb8c9; }
+.nobody { flex-basis: 100% !important; background: transparent !important; box-shadow: inset 0 0 0 2px #1f3a45; color: #9fb3af !important; }
+/* phones: the same-device buttons in two short rows, so the canvas keeps the room */
+.localCompact { gap: 6px; padding: 6px; }
+.localCompact .peek { min-height: 40px; font-size: 0.9rem; }
+.localCompact .lbl { margin-top: 2px; }
+.localCompact .gotBtns { gap: 4px; }
+.localCompact .gotBtns button { flex: 1 1 22%; min-height: 40px; font-size: 0.85rem; padding: 0 6px; }
+.localCompact .gotBtns .nobody { flex-basis: auto !important; flex-grow: 0 !important; padding: 0 10px; }

@@ -70,7 +70,8 @@ export function Hopsketch({ locale }: { locale: Locale }) {
   const [feed, setFeed] = useState<FeedItem[]>([]);
   const [guess, setGuess] = useState("");
   const [now, setNow] = useState(() => Date.now());
-  const [boxW, setBoxW] = useState(360);
+  /** w: our width; avail: window height; room: the game area's height in full screen (0 otherwise) */
+  const [box, setBox] = useState({ w: 0, avail: 800, room: 0 });
   // same device
   const [count, setCount] = useState(4);
   const [names, setNames] = useState<string[]>([]);
@@ -265,16 +266,27 @@ export function Hopsketch({ locale }: { locale: Locale }) {
     const el = wrapRef.current;
     if (!el) return;
     const check = () => {
-      const avail = window.innerHeight - (window.innerWidth < 760 ? 330 : 420);
-      setBoxW(Math.max(220, Math.min(el.clientWidth - (window.innerWidth >= 760 ? 300 : 0), Math.max(260, avail), 640)));
+      // full screen: the game area has a fixed height; measure it, not where we sit inside it
+      let room = 0;
+      const stage = document.documentElement.classList.contains("gl-full") ? el.closest<HTMLElement>("[data-gl-fit]")?.parentElement : null;
+      if (stage) {
+        const cs = getComputedStyle(stage);
+        room = Math.round(stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom));
+      }
+      setBox((b) => (b.w === el.clientWidth && b.avail === window.innerHeight && b.room === room ? b : { w: el.clientWidth, avail: window.innerHeight, room: Math.max(0, room) }));
     };
     check();
     const ro = new ResizeObserver(check);
     ro.observe(el);
+    const mo = new MutationObserver(check);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     window.addEventListener("resize", check);
+    window.addEventListener("gl-relayout", check);
     return () => {
       ro.disconnect();
+      mo.disconnect();
       window.removeEventListener("resize", check);
+      window.removeEventListener("gl-relayout", check);
     };
   }, []);
   useEffect(() => {
@@ -303,6 +315,35 @@ export function Hopsketch({ locale }: { locale: Locale }) {
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
   }, []);
+
+  // two layouts: wide screens put the tools in a rail left of the canvas and the players, guesses and
+  // buttons in a column on the right, so the canvas takes all the height; phones stack everything under
+  // a canvas as wide as the screen
+  // three layouts. Wide (a computer at full width or in full screen): tools in a rail left of the canvas,
+  // players, guesses and buttons in a column on the right. Mid (a narrower window or a tablet): the rail,
+  // and the players over the canvas, guesses floating on it, the guess box under it. Phones: everything
+  // stacked round a canvas as wide as the screen.
+  const layout = box.w >= 1100 ? "wide" : box.w >= 760 ? "mid" : "phone";
+  const wide = layout === "wide";
+  const rail = layout !== "phone";
+  const RAIL = 112, SIDE = 280, GAP = 12;
+  const tall = box.room || box.avail - 96;
+  // phones in full screen: the canvas gets whatever height the bars and buttons around it leave
+  const [around, setAround] = useState(250);
+  const board = Math.round(
+    wide
+      ? Math.max(300, Math.min(box.w - RAIL - SIDE - 2 * GAP, tall - 58))
+      : rail
+        ? Math.max(300, Math.min(box.w - RAIL - GAP, tall - 58 - 44 - 62))
+        : Math.max(220, Math.min(box.w, box.room ? box.room - around - 8 : box.w)),
+  );
+  const mainRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = mainRef.current;
+    if (!el || rail) return;
+    const a = Math.round(el.scrollHeight - board);
+    if (Math.abs(a - around) > 4) setAround(a);
+  });
 
   /* ---------- strokes ---------- */
   const send = useCallback((d: unknown) => tableRef.current?.send({ t: "live", d }), []);
@@ -548,7 +589,7 @@ export function Hopsketch({ locale }: { locale: Locale }) {
   );
 
   const toolsBar = canDraw && (
-    <div className={s.tools}>
+    <div className={`${s.tools} ${rail ? s.toolsRail : ""}`}>
       <div className={s.toolRow}>
         {TOOLS.map((tl) => (
           <button key={tl} type="button" className={`${s.tool} ${tool === tl ? s.on : ""}`} aria-label={t.tools[tl as "pen"]} title={t.tools[tl as "pen"]} aria-pressed={tool === tl} onClick={() => setTool(tl)}>
@@ -615,6 +656,23 @@ export function Hopsketch({ locale }: { locale: Locale }) {
         </p>
       ))}
       {!feed.length && ov?.phase === "draw" && !iDraw && <p className={s.fHops}>{t.waitingArtist}</p>}
+    </div>
+  );
+
+  // phones and narrower windows: the latest guesses float over the canvas's bottom corner
+  const floatFeed = online && feed.length > 0 && v?.phase === "draw" && (
+    <div className={s.float} aria-live="polite">
+      {feed.slice(-4).map((f) => (
+        <p key={f.id} className={f.kind === "ok" ? s.fOk : f.kind === "hops" ? s.fHops : ""}>
+          {f.kind === "g" ? (
+            <>
+              <b>{playerName(f.who ?? 0)}</b> {f.text}
+            </>
+          ) : (
+            f.text
+          )}
+        </p>
+      ))}
     </div>
   );
 
@@ -751,7 +809,7 @@ export function Hopsketch({ locale }: { locale: Locale }) {
 
   // same device: tap who guessed it; the artist can peek at the word
   const localControls = !online && g && screen === "play" && g.phase === "draw" && (
-    <div className={s.local}>
+    <div className={`${s.local} ${wide ? "" : s.localCompact}`}>
       <button
         type="button"
         className={s.peek}
@@ -762,26 +820,27 @@ export function Hopsketch({ locale }: { locale: Locale }) {
       >
         {peek ? (
           <>
-            {t.yourWord}: <b>{g.word}</b>
+            {wide && `${t.yourWord}: `}
+            <b>{g.word}</b>
           </>
         ) : (
           t.holdWord
         )}
       </button>
       <div className={s.lbl}>{t.whoGotIt}</div>
-      <div className={s.gotBtns}>
+      {wide && g.tn < 3 && <small className={s.dim}>{t.whoGotItBody}</small>}
+      <div className={s.gotBtns} role="group" aria-label={t.whoGotIt}>
         {g.order
           .filter((i) => i !== g.artist)
           .map((i) => (
             <button key={i} type="button" className={g.got.includes(i) ? s.on : ""} disabled={g.got.includes(i)} onClick={() => localGot(i)}>
-              {g.got.includes(i) && <Icon d={ICON.check} size={14} />} {playerName(i)}
+              <Icon d={ICON.check} size={16} /> {playerName(i)}
             </button>
           ))}
+        <button type="button" className={s.nobody} onClick={localEndTurn}>
+          {t.endTurn}
+        </button>
       </div>
-      <small className={s.dim}>{t.whoGotItBody}</small>
-      <button type="button" className={s.ghost} onClick={localEndTurn}>
-        {t.endTurn}
-      </button>
     </div>
   );
 
@@ -808,12 +867,18 @@ export function Hopsketch({ locale }: { locale: Locale }) {
       below={online ? <OnlineBar table={table} locale={locale} showTurn={false} /> : undefined}
     >
       <div ref={wrapRef} className={s.wrap}>
-        <div className={s.layout}>
-          <div className={s.main} style={{ width: boxW }}>
+        <div className={`${s.layout} ${rail ? s.wideLayout : ""}`}>
+          {rail && (
+            <div className={s.rail} style={{ width: RAIL, maxHeight: board, marginTop: wide ? 58 : 102 }}>
+              {toolsBar}
+            </div>
+          )}
+          <div ref={mainRef} className={s.main} style={{ width: board }}>
+            {!wide && playersStrip}
             {wordBar}
             <div
               className={`${s.stage} ${canDraw ? s.drawing : ""}`}
-              style={{ width: boxW, height: boxW, background: PAPER }}
+              style={{ width: board, height: board, background: PAPER }}
               onPointerDown={onDown}
               onPointerMove={onMove}
               onPointerUp={onUp}
@@ -822,16 +887,21 @@ export function Hopsketch({ locale }: { locale: Locale }) {
               onContextMenu={(e) => e.preventDefault()}
             >
               <canvas ref={viewRef} className={s.view} role="img" aria-label={v ? t.drawing(playerName(v.artist)) : t.here} />
+              {!wide && floatFeed}
               {over && <div className={s.overlay}>{over}</div>}
             </div>
-            {toolsBar}
-            {guessBox}
-            {localControls}
+            {!rail && toolsBar}
+            {!wide && guessBox}
+            {!wide && localControls}
           </div>
-          <div className={s.side}>
-            {feedEl}
-            {playersStrip}
-          </div>
+          {wide && (
+            <aside className={s.side} style={{ width: SIDE, maxHeight: board + 58 }}>
+              {localControls}
+              {guessBox}
+              {feedEl}
+              {playersStrip}
+            </aside>
+          )}
         </div>
       </div>
     </GameShell>
