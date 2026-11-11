@@ -11,9 +11,9 @@ import { OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
-import { decodePts, encodePts, newId, SIZE_PX, splitPts, PIECE_CHARS, type Head, type Op, type OpOut, type Piece, type StrokeOp, type ToolId } from "../drawtogether/engine";
+import { decodePts, encodePts, newId, splitPts, PIECE_CHARS, type Head, type Op, type OpOut, type Piece, type StrokeOp, type ToolId } from "../drawtogether/engine";
 import { Painting, type Pt } from "../drawtogether/paint";
-import { choose, endTurn, guessFrom, maskOf, newGame, nextTurn, ROUND_COUNTS, step, TURN_SECONDS, view as viewOf, type Ev, type HS, type HsView } from "./engine";
+import { choose, cleanAr, endTurn, guessFrom, maskOf, newGame, nextTurn, ROUND_COUNTS, step, TURN_SECONDS, view as viewOf, type Ev, type HS, type HsView } from "./engine";
 import { hsStrings } from "./strings";
 import s from "./hopsketch.module.css";
 
@@ -24,6 +24,10 @@ const COLOURS = ["#1b1b1f", "#8a8f98", "#ffffff", "#7a4a2c", "#e5383b", "#ff6b2c
 /** Send a stroke's new points this often while drawing online (ms). */
 const FLUSH_MS = 120;
 const PAPER = "#ffffff";
+/** The drawing's height in canvas pixels; its width follows the turn's shape. */
+const DRAW_H = 900;
+/** Does the drawing on this page have shape `ar`? */
+const shapeIs = (p: Painting | null, ar: number) => !!p && Math.abs(p.W / p.H - cleanAr(ar)) < 0.02;
 
 const ICON: Record<string, string> = {
   pen: "M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3",
@@ -110,9 +114,9 @@ export function Hopsketch({ locale }: { locale: Locale }) {
     setFeed((f) => [...f, ...items.map((x) => ({ ...x, id: ++feedId.current }))].slice(-40));
   }, []);
 
-  // the drawing: one per turn
-  const freshPainting = useCallback(() => {
-    painting.current = new Painting(SIZE_PX, SIZE_PX);
+  // the drawing: one per turn, shaped like the artist's screen (width / height)
+  const freshPainting = useCallback((ar = 1) => {
+    painting.current = new Painting(Math.round(DRAW_H * cleanAr(ar)), DRAW_H);
     draw.current = null;
   }, []);
   if (!painting.current && typeof document !== "undefined") freshPainting();
@@ -123,12 +127,16 @@ export function Hopsketch({ locale }: { locale: Locale }) {
   const seatRef = useRef(0);
   const onLive = useCallback(
     (d: unknown) => {
-      const m = d as { tn: number; n?: number; o?: OpOut[]; pv?: (Piece & { s: number })[]; ev?: Ev[] };
+      const m = d as { tn: number; ar?: number; n?: number; o?: OpOut[]; pv?: (Piece & { s: number })[]; ev?: Ev[] };
       if (!m || typeof m !== "object") return;
       let pt = painting.current;
       if (m.tn !== curTn.current) {
         curTn.current = m.tn;
-        freshPainting();
+        freshPainting(m.ar ?? 1);
+        pt = painting.current;
+      } else if (m.ar && pt && !shapeIs(pt, m.ar) && !pt.total && !pt.pending.length) {
+        // the turn's shape arrived (the artist picked a word): a blank drawing of that shape
+        freshPainting(m.ar);
         pt = painting.current;
       }
       if (!pt) return;
@@ -234,7 +242,7 @@ export function Hopsketch({ locale }: { locale: Locale }) {
       lastTn.current = ov.tn;
       if (curTn.current !== ov.tn) {
         curTn.current = ov.tn;
-        freshPainting();
+        freshPainting(ov.ar);
       }
       table.send({ t: "live", d: { h: painting.current?.total ?? 0, tn: ov.tn } });
     }
@@ -332,21 +340,26 @@ export function Hopsketch({ locale }: { locale: Locale }) {
   const rail = layout !== "phone";
   const RAIL = 112, SIDE = 280, GAP = 12;
   const tall = box.room || box.avail - 96;
-  // phones in full screen: the canvas gets whatever height the bars and buttons around it leave
-  const [around, setAround] = useState(250);
-  const board = Math.round(
-    wide
-      ? Math.max(300, Math.min(box.w - RAIL - SIDE - 2 * GAP, tall - 58))
-      : rail
-        ? Math.max(300, Math.min(box.w - RAIL - GAP, tall - 58 - 44 - 62))
-        : Math.max(220, Math.min(box.w, box.room ? box.room - around - 8 : box.w)),
-  );
+  // phones: the canvas gets the height the bars and buttons leave. Their heights are fixed per role (never
+  // measured), so nothing on screen can change the canvas size while people play
+  const guessingHere = !online && screen === "play" && v?.phase === "draw";
+  const guessingOnline = online && v?.phase === "draw" && !iDraw;
+  const around = 44 + 52 + 3 * 8 + (canDraw ? 108 : 0) + (guessingOnline ? 56 + 36 : 0) + (guessingHere ? 100 + 36 : 0);
+  // the space the canvas may take; an artist draws in that shape, and everyone else sees the drawing fitted
+  // into their own space (a wide screen draws wide, a phone draws upright)
+  const aw = Math.max(220, wide ? box.w - RAIL - SIDE - 2 * GAP : rail ? box.w - RAIL - GAP : box.w);
+  const ah = Math.max(200, wide ? tall - 58 : rail ? tall - 58 - 44 - 62 : box.room ? box.room - around : Math.round(box.w * 1.2));
+  // the shape an artist draws in: the space left while drawing (tools and, on one device, the guess rows)
+  const drawRoom = rail || !box.room ? ah : Math.max(200, box.room - (44 + 52 + 24 + 108 + (online ? 0 : 136)));
+  const myAr = cleanAr(aw / drawRoom);
+  const turnAr = v && (v.phase === "draw" || v.phase === "reveal") ? v.ar : myAr;
+  const cw = Math.round(Math.min(aw, ah * turnAr));
+  const ch = Math.round(cw / turnAr);
   const mainRef = useRef<HTMLDivElement>(null);
+  // a blank drawing takes the turn's shape (strokes only start once the word is picked)
   useEffect(() => {
-    const el = mainRef.current;
-    if (!el || rail) return;
-    const a = Math.round(el.scrollHeight - board);
-    if (Math.abs(a - around) > 4) setAround(a);
+    const p = painting.current;
+    if (v && (v.phase === "draw" || v.phase === "reveal") && p && !shapeIs(p, v.ar) && !p.total && !p.pending.length) freshPainting(v.ar);
   });
 
   /* ---------- strokes ---------- */
@@ -475,8 +488,8 @@ export function Hopsketch({ locale }: { locale: Locale }) {
   const localPick = (i: number) => {
     const g = local.current;
     if (!g) return;
-    choose(g, i, Date.now());
-    freshPainting();
+    choose(g, i, Date.now(), myAr);
+    freshPainting(g.ar);
     setScreen("play");
     setVer((x) => x + 1);
   };
@@ -686,9 +699,9 @@ export function Hopsketch({ locale }: { locale: Locale }) {
   );
 
   // phones and narrower windows: the latest guesses float over the canvas's bottom corner
-  const floatFeed = feed.length > 0 && v?.phase === "draw" && (
-    <div className={s.float} aria-live="polite">
-      {feed.slice(-4).map((f) => (
+  const floatFeed = v?.phase === "draw" && (
+    <div className={s.strip} aria-live="polite">
+      {feed.slice(-2).map((f) => (
         <p key={f.id} className={f.kind === "ok" ? s.fOk : f.kind === "hops" ? s.fHops : ""}>
           {f.kind === "g" ? (
             <>
@@ -806,7 +819,7 @@ export function Hopsketch({ locale }: { locale: Locale }) {
         <h2>{t.pickTitle}</h2>
         <p className={s.dim}>{t.pickBody}</p>
         {ov.choices.map((c, i) => (
-          <button key={c.w} type="button" className={`${s.choice} ${s[`d${c.d}`]}`} onClick={() => send({ pick: i })}>
+          <button key={c.w} type="button" className={`${s.choice} ${s[`d${c.d}`]}`} onClick={() => send({ pick: i, ar: myAr })}>
             <b>{c.w}</b> <span>{t.diff[c.d]}</span>
           </button>
         ))}
@@ -834,55 +847,92 @@ export function Hopsketch({ locale }: { locale: Locale }) {
   } else if (v && v.phase === "over") over = podium;
 
   // same device: tap who guessed it; the artist can peek at the word
-  const localControls = !online && g && screen === "play" && g.phase === "draw" && (
-    <div className={`${s.local} ${wide ? "" : s.localCompact}`}>
-      <button
-        type="button"
-        className={s.peek}
-        onPointerDown={() => setPeek(true)}
-        onPointerUp={() => setPeek(false)}
-        onPointerLeave={() => setPeek(false)}
-        onContextMenu={(e) => e.preventDefault()}
-      >
-        {peek ? (
-          <>
-            {wide && `${t.yourWord}: `}
-            <b>{g.word}</b>
-          </>
-        ) : (
-          t.holdWord
-        )}
-      </button>
-      <div className={s.lbl}>{t.whoGotIt}</div>
-      {wide && g.tn < 3 && <small className={s.dim}>{t.whoGotItBody}</small>}
-      <div className={s.gotBtns} role="radiogroup" aria-label={t.whoGotIt}>
-        {g.order
-          .filter((i) => i !== g.artist)
-          .map((i) => (
-            <button key={i} type="button" role="radio" aria-checked={guesser === i} className={guesser === i ? s.on : ""} onClick={() => setGuesser(i)}>
-              {playerName(i)}
-            </button>
-          ))}
-      </div>
-      {guesser >= 0 && guesser !== g.artist && (
-        <form
-          className={s.guessForm}
-          onSubmit={(e) => {
-            e.preventDefault();
-            localGuess();
-          }}
-        >
-          <input value={guess} maxLength={40} onChange={(e) => setGuess(e.target.value)} placeholder={t.guessPh} aria-label={t.guessPh} autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="send" />
-          <button type="submit" className={s.go}>
-            {t.send}
-          </button>
-        </form>
+  const peekBtn = g && (
+    <button
+      type="button"
+      className={s.peek}
+      onPointerDown={() => setPeek(true)}
+      onPointerUp={() => setPeek(false)}
+      onPointerLeave={() => setPeek(false)}
+      onContextMenu={(e) => e.preventDefault()}
+    >
+      {peek ? (
+        <>
+          {wide && `${t.yourWord}: `}
+          <b>{g.word}</b>
+        </>
+      ) : wide ? (
+        t.holdWord
+      ) : (
+        t.yourWord
       )}
-      <button type="button" className={s.nobody} onClick={localEndTurn}>
-        {t.endTurn}
-      </button>
+    </button>
+  );
+  const nameChips = g && (
+    <div className={s.gotBtns} role="radiogroup" aria-label={t.whoGotIt}>
+      {g.order
+        .filter((i) => i !== g.artist)
+        .map((i) => (
+          <button key={i} type="button" role="radio" aria-checked={guesser === i} className={guesser === i ? s.on : ""} onClick={() => setGuesser(i)}>
+            {playerName(i)}
+          </button>
+        ))}
     </div>
   );
+  const localForm = (
+    <form
+      className={s.guessForm}
+      onSubmit={(e) => {
+        e.preventDefault();
+        localGuess();
+      }}
+    >
+      <input
+        value={guess}
+        maxLength={40}
+        disabled={guesser < 0}
+        onChange={(e) => setGuess(e.target.value)}
+        placeholder={guesser < 0 ? t.whoGotIt : t.guessPh}
+        aria-label={t.guessPh}
+        autoComplete="off"
+        autoCorrect="off"
+        spellCheck={false}
+        enterKeyHint="send"
+      />
+      <button type="submit" className={s.go} disabled={guesser < 0}>
+        {t.send}
+      </button>
+    </form>
+  );
+  // same device: who is guessing, then their guess (judged by the engine). Phones get two fixed rows.
+  const localControls =
+    !online &&
+    g &&
+    screen === "play" &&
+    g.phase === "draw" &&
+    (wide ? (
+      <div className={s.local}>
+        {peekBtn}
+        <div className={s.lbl}>{t.whoGotIt}</div>
+        {g.tn < 3 && <small className={s.dim}>{t.whoGotItBody}</small>}
+        {nameChips}
+        {guesser >= 0 && localForm}
+        <button type="button" className={s.nobody} onClick={localEndTurn}>
+          {t.endTurn}
+        </button>
+      </div>
+    ) : (
+      <div className={`${s.local} ${s.localCompact}`}>
+        <div className={s.localRow}>
+          {peekBtn}
+          {nameChips}
+          <button type="button" className={s.nobody} onClick={localEndTurn}>
+            {t.endTurn}
+          </button>
+        </div>
+        {localForm}
+      </div>
+    ));
 
   const stats = <span className={s.stats}>{v && v.phase !== "over" ? (iDraw ? t.youDraw : t.drawing(playerName(v.artist))) : online ? o.online : t.here}</span>;
   void ver;
@@ -904,21 +954,23 @@ export function Hopsketch({ locale }: { locale: Locale }) {
       lesson={lesson}
       teach={{ onClick: teach }}
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="hopsketch" intro={t.onlineIntro} noHops /> : undefined}
-      below={online ? <OnlineBar table={table} locale={locale} showTurn={false} /> : undefined}
+      below={online && !box.room ? <OnlineBar table={table} locale={locale} showTurn={false} /> : undefined}
     >
       <div ref={wrapRef} className={s.wrap}>
         <div className={`${s.layout} ${rail ? s.wideLayout : ""}`}>
           {rail && (
-            <div className={s.rail} style={{ width: RAIL, maxHeight: board, marginTop: wide ? 58 : 102 }}>
+            <div className={s.rail} style={{ width: RAIL, maxHeight: ch, marginTop: wide ? 58 : 102 }}>
               {toolsBar}
             </div>
           )}
-          <div ref={mainRef} className={s.main} style={{ width: board }}>
+          {/* phones: the column is the full width (buttons never wrap round a narrow canvas), the canvas centred in it */}
+          <div ref={mainRef} className={s.main} style={{ width: rail ? cw : box.w || undefined }}>
             {!wide && playersStrip}
             {wordBar}
             <div
               className={`${s.stage} ${canDraw ? s.drawing : ""}`}
-              style={{ width: board, height: board, background: PAPER }}
+              data-centre={!rail || undefined}
+              style={{ width: cw, height: ch, background: PAPER }}
               onPointerDown={onDown}
               onPointerMove={onMove}
               onPointerUp={onUp}
@@ -927,15 +979,15 @@ export function Hopsketch({ locale }: { locale: Locale }) {
               onContextMenu={(e) => e.preventDefault()}
             >
               <canvas ref={viewRef} className={s.view} role="img" aria-label={v ? t.drawing(playerName(v.artist)) : t.here} />
-              {!wide && floatFeed}
               {over && <div className={s.overlay}>{over}</div>}
             </div>
             {!rail && toolsBar}
             {!wide && guessBox}
+            {!wide && (guessingOnline || guessingHere || canDraw) && floatFeed}
             {!wide && localControls}
           </div>
           {wide && (
-            <aside className={s.side} style={{ width: SIDE, maxHeight: board + 58 }}>
+            <aside className={s.side} style={{ width: SIDE, maxHeight: ch + 58 }}>
               {localControls}
               {guessBox}
               {feedEl}

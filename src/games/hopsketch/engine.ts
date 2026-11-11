@@ -60,6 +60,8 @@ export type HS = {
   /** Turn number (strokes are wiped when it changes). */
   tn: number;
   choices: { w: string; d: Diff }[];
+  /** The drawing's shape this turn (width / height), from the artist's screen, so a wide screen draws wide. */
+  ar: number;
   word: string;
   d: Diff;
   phaseEnds: number;
@@ -191,6 +193,7 @@ export function newGame(n: number, lang: Locale, seed: number, now: number, bots
     artist: -1,
     tn: 0,
     choices: [],
+    ar: 1,
     word: "",
     d: 0,
     phaseEnds: 0,
@@ -242,6 +245,7 @@ export function nextTurn(s: HS, now: number) {
   s.tn++;
   s.phase = "pick";
   s.choices = pickWords(s);
+  s.ar = 1;
   s.word = "";
   s.hints = [];
   s.found = Array.from({ length: s.n }, () => []);
@@ -263,9 +267,15 @@ function endGame(s: HS) {
   s.dirty = true;
 }
 
-/** The artist chose a word (or the clock chose for them). */
-export function choose(s: HS, i: number, now: number) {
+/** Shapes a drawing may have (width / height): from a tall phone to a wide screen. */
+export const AR_MIN = 0.75;
+export const AR_MAX = 1.8;
+export const cleanAr = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? Math.round(Math.max(AR_MIN, Math.min(AR_MAX, v)) * 100) / 100 : 1);
+
+/** The artist chose a word (or the clock chose for them), on a screen of shape `ar`. */
+export function choose(s: HS, i: number, now: number, ar?: number) {
   if (s.phase !== "pick") return;
+  s.ar = cleanAr(ar ?? 1);
   const c = s.choices[Math.max(0, Math.min(s.choices.length - 1, Math.floor(i)))];
   if (!c) return;
   s.word = c.w;
@@ -417,7 +427,7 @@ export function input(s: HS, seat: number, d: unknown, now: number) {
     s.own[seat] = !same || m.f === 1;
   }
   const artist = seat === s.artist;
-  if (artist && typeof m.pick === "number") choose(s, m.pick, now);
+  if (artist && typeof m.pick === "number") choose(s, m.pick, now, m.ar as number);
   if (artist && s.phase === "draw") {
     if (Array.isArray(m.a)) strokes(s, seat, m.a);
     if (validId(m.u)) {
@@ -495,11 +505,11 @@ function strokes(s: HS, seat: number, list: unknown[]) {
 
 /* ---------------- what each seat gets ---------------- */
 
-export type Snap = { tn: number; n?: number; o?: OpOut[]; pv?: (Piece & { s: number })[]; ev?: Ev[] };
+export type Snap = { tn: number; ar?: number; n?: number; o?: OpOut[]; pv?: (Piece & { s: number })[]; ev?: Ev[] };
 
 /** New strokes, previews and events for `seat` (null if nothing). */
 export function snap(s: HS, seat: number): Snap | null {
-  const out: Snap = { tn: s.tn };
+  const out: Snap = { tn: s.tn, ...(s.phase === "draw" ? { ar: s.ar } : {}) };
   let from = s.sent[seat] ?? 0;
   if (from < s.ops.length) {
     const list: OpOut[] = [];
@@ -535,6 +545,7 @@ export function view(s: HS, seat: number) {
     artist: s.artist,
     order: s.order,
     tn: s.tn,
+    ar: s.ar,
     ends: s.phaseEnds,
     turnS: s.turnMs / 1000,
     d: s.d,
