@@ -7,7 +7,7 @@
  * Deterministic on purpose (own sin/cos, integer shots, fixed step): the same shot from the same spot at
  * the same tick always ends in the same place, so Teach me, the par checker and (later) online play agree.
  */
-import { dsin, dcos } from "../engine";
+import { dsin, dcos } from "./dmath";
 
 export const HZ = 120;
 export const DT = 1 / HZ;

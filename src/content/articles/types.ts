@@ -454,24 +454,6 @@ export type TrainsDiagram = {
 };
 
 /**
- * A Mini Golf hole from the game (its id, e.g. "e2", or "h7m" mirrored). Putts are rolled with the
- * game's own physics: angle in degrees (0 = right, 90 = down, 270 = up), power 0–100.
- */
-export type GolfDiagram = {
-  kind: "golf";
-  hole: string;
-  /** First and last row to show (default 0–11). */
-  rows?: [number, number];
-  /** Hole tick for logs and windmill sails (default 0). */
-  tick?: number;
-  shots?: { from?: [number, number]; angle: number; power: number; tick?: number; tone?: "good" | "bad" }[];
-  /** Dashed guide lines in tile coordinates. */
-  lines?: { pts: [number, number][]; tone?: "good" | "bad" | "plain" }[];
-  /** Rings in tile coordinates. */
-  marks?: { at: [number, number]; tone?: "good" | "bad" }[];
-};
-
-/**
  * A hole of the 3D Mini Golf Lake Course (Lily Lake, holes 1–18) from above, drawn from the game's course
  * data. Putts are rolled with the game's engine: `angle` in degrees (90 = straight up the page, the way the
  * hole starts), `power` 0–100, `from` an offset from the tee in course units (y = up the page).
@@ -608,7 +590,6 @@ export type DiagramSpec =
   | BlocksDiagram
   | JigsawDiagram
   | SpaceRocksDiagram
-  | GolfDiagram
   | LakeGolfDiagram
   | BrickBreakerDiagram
   | WhackAMoleDiagram

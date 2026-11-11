@@ -122,12 +122,12 @@ minigolf chunk): `engine.ts` (deterministic physics: pieces = centre lines with 
 sand, ponds, posts, windmills `millAt`, sliding logs `moverAt`, hollow logs (tubes), speed pads, ? boxes with items
 ghost/magnet/sticky/mulligan), `course.ts` (Lily Lake: 18 holes laid out one after another on one map), `brain.ts` (Teach me,
 par checker, later bots), `scene.ts` (the 3D picture, built from the same numbers: never draw a rail or obstacle that isn't in
-the engine), `Lake.tsx` (modes Easy = front 9, Medium/Hard = 18, Daily = 6 holes in a row from 2026-11-11 via `dailyHoles`;
-before that the Daily stays Classic). Difficulty: Easy (`EASY_COURSE`, `cupK` 1.35: wider cup pull, plus dots along the real
+the engine), `Lake.tsx` (modes Easy = front 9, Medium/Hard = 18, Daily = 6 holes in a row on Lily Lake via `dailyHoles`,
+numbered from `LAKE_DAILY_FROM` 2026-11-11). Difficulty: Easy (`EASY_COURSE`, `cupK` 1.35: wider cup pull, plus dots along the real
 roll past the arrow tip), Medium (arrow with power colours), Hard (`HARD_COURSE`: mills/logs periods ×0.72, plain white arrow,
-picked up after 6); same holes and pars, `scene.setCourse` swaps the timings. The old 2D game (`Classic` in `MiniGolf.tsx`)
-has no tab any more and only runs the Daily until 2026-11-11; after that its code (and `GolfDiagram`) can be deleted.
-`MiniGolf` switches between Lake and Party.
+picked up after 6); same holes and pars, `scene.setCourse` swaps the timings. The old 2D game is gone (Nov 2026: its
+engine, holes, drawing, Teach me and `GolfDiagram` were deleted; `lake/dmath.ts` keeps the exact sin/cos). `MiniGolf.tsx` only
+switches between Lake and Party.
 Courses (`courses.ts`, Nov 2026): Lily Lake and Neon City (`neonCity.ts`: 18 big open fields, theme "neon" in `scene.ts`: night
 grid floor, far skyline, soft glow, no bloom). The pick is remembered (`coursePref.ts`, switch under the game), each course has its own
 save and bests, the Daily is always Lily Lake, and parties/online tables carry the course (`Party.c`, table option `course`).

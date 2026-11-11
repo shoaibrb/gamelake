@@ -59,9 +59,8 @@ import s from "./lake.module.css";
 
 export type LakeMode = "easy" | "medium" | "hard" | "daily";
 const SAVE = "gl-golf-lake-save";
-/** The Lake Course Daily starts on this day (before it, the Daily is still the Classic one). */
+/** The Lake Course Daily's first day (its number counts from here). */
 export const LAKE_DAILY_FROM = "2026-11-11";
-export const lakeDailyLive = () => todayKey() >= LAKE_DAILY_FROM;
 const MAX_STROKES: Record<LakeMode, number> = {
   easy: 8,
   medium: 8,
@@ -1319,15 +1318,8 @@ export function Lake({
         }
         if (m === "easy" || m === "medium" || m === "hard") begin(m);
         else if (m === "daily") {
-          if (lakeDailyLive()) {
-            const sv = store<Save>(saveKey());
-            begin(
-              "daily",
-              sv && sv.mode === "daily" && sv.day === todayKey()
-                ? sv
-                : undefined,
-            );
-          } else onSwitch("daily");
+          const sv = store<Save>(saveKey());
+          begin("daily", sv && sv.mode === "daily" && sv.day === todayKey() ? sv : undefined);
         } else onSwitch(m);
       }}
       stats={

@@ -1,5 +1,13 @@
 import type { Locale } from "@/lib/i18n";
-import type { Lesson, Power, Side } from "./teach";
+type Power = "soft" | "medium" | "firm" | "full";
+type Side = "left" | "right" | "top" | "bottom";
+type Lesson = {
+  kind: "direct" | "bank" | "post" | "layup";
+  power: Power;
+  side?: Side;
+  via?: "log" | "mill" | "slope" | "sand" | "dock" | "corner";
+  timing: boolean;
+};
 
 type ScoreName =
   | "ace"
