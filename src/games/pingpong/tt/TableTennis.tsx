@@ -20,6 +20,7 @@ import { onlineStrings } from "../../shared/onlineStrings";
 import { tablesOnline } from "../../shared/useTable";
 import sh from "../../shared/shell.module.css";
 import {
+  PAD_X,
   PAD_Z_MAX,
   PAD_Z_MIN,
   PLAYER_REACH,
@@ -42,6 +43,8 @@ import {
   CYAN,
   VH,
   VW,
+  VW_MIN,
+  setVW,
   drawBall,
   drawCoach,
   drawCrowd,
@@ -64,7 +67,6 @@ import s from "./tt.module.css";
 export type TTMode = "tour" | "tt-easy" | "tt-medium" | "tt-hard";
 type Status = "ready" | "playing" | "paused" | "over";
 type Hud = { you: number; them: number; games: [number, number]; bestOf: number; serving: Side; rally: number; meter: number; armed: boolean; phase: string };
-const ASPECT = VH / VW;
 const HOPS: Rival = { id: "penguin", name: "Hops", face: "🐢", color: "#FF8A57" };
 const pick = <T,>(l: readonly T[]) => l[Math.floor(Math.random() * l.length)];
 const TOUR_KEY = "gl-tt-tour";
@@ -361,7 +363,7 @@ export function TableTennis({ locale, start, onSwitch }: { locale: Locale; start
   syncRef.current = syncHud;
 
   // ---- frame loop ----
-  const layers = useRef<{ scale: number; room: HTMLCanvasElement | null; table: HTMLCanvasElement | null }>({ scale: 0, room: null, table: null });
+  const layers = useRef<{ scale: number; vw: number; room: HTMLCanvasElement | null; table: HTMLCanvasElement | null }>({ scale: 0, vw: 0, room: null, table: null });
   useEffect(() => {
     let raf = 0;
     let hudAt = 0;
@@ -420,15 +422,16 @@ export function TableTennis({ locale, start, onSwitch }: { locale: Locale; start
       if (!cw) return;
       const k = cw / VW;
       const pw = Math.round(cw * dpr);
-      const ph = Math.round(cw * ASPECT * dpr);
+      const ph = Math.round((cw * VH * dpr) / VW);
       if (cv.width !== pw || cv.height !== ph) {
         cv.width = pw;
         cv.height = ph;
       }
       const ctx = cv.getContext("2d")!;
       const L = layers.current;
-      if (L.scale !== k * dpr) {
+      if (L.scale !== k * dpr || L.vw !== VW) {
         L.scale = k * dpr;
+        L.vw = VW;
         L.room = makeRoom(pw, ph, k * dpr);
         L.table = makeTable(pw, ph, k * dpr);
       }
@@ -526,7 +529,7 @@ export function TableTennis({ locale, start, onSwitch }: { locale: Locale; start
     const r = canvas.current?.getBoundingClientRect();
     if (!r) return { x: 0, z: -18 };
     const p = unproj(((clientX - r.left) / r.width) * VW, ((clientY - r.top) / r.width) * VW);
-    return { x: clamp(p.x, -110, 110), z: clamp(p.z, PAD_Z_MIN, PAD_Z_MAX) };
+    return { x: clamp(p.x, -PAD_X, PAD_X), z: clamp(p.z, PAD_Z_MIN, PAD_Z_MAX) };
   };
   const onDown = (e: RPointerEvent) => {
     const gg = g.current;
@@ -561,7 +564,7 @@ export function TableTennis({ locale, start, onSwitch }: { locale: Locale; start
     d.moved += Math.abs(e.clientX - d.x) + Math.abs(e.clientY - d.y);
     d.x = e.clientX;
     d.y = e.clientY;
-    gg.target = { x: clamp(gg.target.x + dx * 1.35, -110, 110), z: clamp(gg.target.z + dz * 1.25, PAD_Z_MIN, PAD_Z_MAX) };
+    gg.target = { x: clamp(gg.target.x + dx * 1.8, -PAD_X, PAD_X), z: clamp(gg.target.z + dz * 1.3, PAD_Z_MIN, PAD_Z_MAX) };
   };
   const onUp = (e: RPointerEvent) => {
     const d = drag.current;
@@ -644,7 +647,13 @@ export function TableTennis({ locale, start, onSwitch }: { locale: Locale; start
   const phone = size.w > 0 && size.w < 560;
   const extra = 62 + 74;
   const avail = full ? size.avail - fullTop - extra - 12 : size.avail - (phone ? 400 : 220) - extra + (phone ? 50 : 0);
-  const fieldW = Math.max(phone ? 240 : 300, Math.floor(Math.min(size.w - (phone ? 0 : 8), full ? 520 : 440, avail / ASPECT)));
+  // a wide arena: on a phone the full width (taller screens get the full table either way), on a computer as big as fits
+  // on a big screen the arena widens (more room each side of the table) instead of staying a tall strip
+  const roomW = Math.min(size.w - (phone ? 0 : 8), full ? 1400 : 900);
+  if (!phone && avail > 0) setVW((VH * roomW) / avail);
+  else setVW(VW_MIN);
+  const ASPECT = VH / VW;
+  const fieldW = phone && !full ? size.w : Math.max(phone ? 300 : 360, Math.floor(Math.min(roomW, avail / ASPECT)));
   const padH = full && touch ? Math.max(74, Math.min(170, 74 + avail - Math.round(fieldW * ASPECT))) : 74;
   const modes = [
     { id: "tour", label: t.modes.tour },

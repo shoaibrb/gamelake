@@ -93,7 +93,14 @@ export const SMASH_FILL = 8;
 export const TARGET = 11;
 
 export type Phase = "serve" | "rally" | "point" | "over";
-export type Pad = { x: number; z: number; vx: number; vz: number };
+/** sx / sz: your swing over the last moment (cm/s), so a swipe just before the ball still counts. */
+export type Pad = { x: number; z: number; vx: number; vz: number; sx?: number; sz?: number };
+/** The swing is averaged over about the last 50 ms. */
+const SWING_KEEP = 20;
+/** Pulling back this fast (cm/s) is a full backspin chop: much gentler than a full forward swing. */
+export const CHOP = 260;
+/** Sideways swing (cm/s) that counts as full sidespin: the ball curves and heads that way. */
+export const SIDE = 320;
 export type Match = {
   diff: Diff;
   style: Style;
@@ -344,6 +351,10 @@ export function tick(m: Match, you: { x: number; z: number }, rand: () => number
   p0.vz = p0.vz * 0.55 + (dz / dt) * 0.45;
   p0.x += dx;
   p0.z += dz;
+  // the swing over the last moment (a short average, so a swipe just before the ball still counts)
+  const keep = 1 - Math.exp(-SWING_KEEP * dt);
+  p0.sx = (p0.sx ?? 0) + (p0.vx - (p0.sx ?? 0)) * keep;
+  p0.sz = (p0.sz ?? 0) + (p0.vz - (p0.sz ?? 0)) * keep;
   moveAi(m, rand, dt);
 
   if (m.phase === "point") {
@@ -419,8 +430,12 @@ function hitNow(m: Match, side: Side, rand: () => number) {
   const off = b.x - pad.x;
   const u = clamp((side === 0 ? off : -off) / (reach + R), -1.2, 1.2);
   if (side === 0) {
-    // the swing: forward into the ball = topspin and pace, pulling back = backspin; a hard swing into a high ball smashes
-    const swing = clamp(pad.vz / SWING, -1, 1.4);
+    // the swing: forward into the ball = topspin and pace, pulling back (even gently) = backspin; a hard swing
+    // into a high ball smashes; swiping right / left = sidespin: the ball heads and curves that way
+    const vz = pad.sz ?? pad.vz;
+    const vx = pad.sx ?? pad.vx;
+    const swing = vz >= 0 ? clamp(vz / SWING, 0, 1.4) : clamp(vz / CHOP, -1, 0);
+    const side = clamp(vx / SIDE, -1, 1);
     const top = clamp(swing + m.swipe, -1, 1);
     const power = m.armed && m.meter >= SMASH_FILL;
     const skill = b.y >= SMASH_HEIGHT && swing >= 0.9;
@@ -430,7 +445,9 @@ function hitNow(m: Match, side: Side, rand: () => number) {
       m.meter = 0;
     }
     const pace = PLAYER_PACE[m.diff] * (1 - clamp(swing, -0.3, 1) * 0.12);
-    strike(m, 0, u, top, clamp(pad.vx * 0.55, -260, 260), pace, smash);
+    // aim: where the ball meets the paddle; a sideways swipe takes over and sends it that way
+    const aimU = clamp(u * 0.75 * (1 - Math.abs(side)) + side * 0.9, -0.92, 0.92);
+    strike(m, 0, aimU, top, side * 240, pace, smash);
     if (!power) m.meter = Math.min(SMASH_FILL, m.meter + 1);
   } else aiShot(m, u, rand);
 }

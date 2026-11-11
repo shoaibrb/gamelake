@@ -108,8 +108,9 @@ The Daily uses `makeDaily` from 2026-11-10 (the old `dailyLevel` before). Check 
 ## Ping Pong (Table Tennis)
 Since Nov 2026 the main game is realistic table tennis in a "Neon Club" look (`src/games/pingpong/tt/`: `engine.ts` ball with
 height, table bounces, net, out; your paddle moves across AND forward/back (`PAD_Z_MIN…MAX`) and hits wherever it meets the
-ball after the bounce; the swing gives spin (forward = topspin, back = backspin, sideways = curve) and a hard swing into a high
-ball smashes; serves switch every 2 points,
+ball after the bounce; the swing (averaged over the last ~50 ms, `sx`/`sz`) gives spin: forward = topspin, back = backspin (a gentle pull is
+enough, `CHOP`), right/left = the ball goes that way with sidespin (`SIDE`), and a hard swing into a high ball smashes;
+the view widens on big screens (`setVW`, 560–900 units) and your paddle is drawn large with a shadow so it's always visible; serves switch every 2 points,
 games to 11; Smash meter `SMASH_FILL`; AI `Style`s), `tour.ts` (endless Tour of rivals with styles, DJ Octo boss every 5th
 match over best of 3; progress `gl-tt-tour`, stars `gl-tt-stars`), `draw.ts` (perspective `proj`, lasers, crowd), `audio.ts`
 (club music). The old arcade game is the Classic tab and keeps 2 players and online play (`PingPong.tsx` `Classic`, its

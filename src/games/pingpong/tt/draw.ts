@@ -5,13 +5,19 @@
  */
 import { HIT_BACK, NET_H, TL, TW } from "./engine";
 
-export const VW = 390;
+/** Screen width in view units: 560 on phones, wider on a big screen (the camera stays in the middle). */
+export let VW = 560;
+export const VW_MIN = 560;
+export const VW_MAX = 900;
+export function setVW(w: number) {
+  VW = Math.max(VW_MIN, Math.min(VW_MAX, Math.round(w)));
+}
 export const VH = 604;
 // camera: behind and above your end of the table
-const CAM_Z = -175;
-const CAM_H = 200;
-const F = 373;
-const HY = 86;
+const CAM_Z = -240;
+const CAM_H = 180;
+const F = 560;
+const HY = 40;
 
 export const CYAN = "#3EE6FF";
 export const PINK = "#FF3EC8";
@@ -160,10 +166,12 @@ export function drawLasers(c: CanvasRenderingContext2D, now: number, reduced: bo
   const t = reduced ? 0 : now / 1000;
   const beams: [string, number, number, number][] = [
     [PINK, 40, 0.5, 0],
-    [CYAN, 350, 0.42, 1.3],
-    [PINK, 195, 0.6, 2.1],
-    [VIOLET, 120, 0.37, 3.3],
-    [CYAN, 270, 0.55, 4.2],
+    [CYAN, VW - 40, 0.42, 1.3],
+    [PINK, VW / 2, 0.6, 2.1],
+    [VIOLET, VW * 0.3, 0.37, 3.3],
+    [CYAN, VW * 0.7, 0.55, 4.2],
+    [LIME, VW * 0.88, 0.47, 5.1],
+    [VIOLET, VW * 0.12, 0.52, 0.7],
   ];
   c.save();
   c.globalCompositeOperation = "lighter";
@@ -196,7 +204,7 @@ export function drawCrowd(c: CanvasRenderingContext2D, now: number, reduced: boo
   const t = reduced ? 0 : now / 1000;
   const base = 174;
   const cols = [PINK, CYAN, LIME];
-  for (let i = 0; i < 24; i++) {
+  for (let i = 0, n = Math.ceil(VW / 16.5); i < n; i++) {
     const x = 4 + i * 16.5;
     const jump = reduced ? 0 : Math.max(0, Math.sin(t * 7 + i * 1.7)) * cheer * 5;
     const y = base + (i % 3) * 5 - jump;
@@ -285,22 +293,36 @@ export function drawNet(c: CanvasRenderingContext2D, flash: number) {
 export function drawPaddle(c: CanvasRenderingContext2D, x: number, side: 0 | 1, reach: number, rim: string, rubber: string, swing: number, tilt: number, zAt?: number) {
   const z = zAt ?? (side === 0 ? -HIT_BACK : TL + HIT_BACK);
   const [px, py, k] = proj(x, 24, z);
-  const r = reach * k;
-  // its shadow on the table (when over it): shows how far forward it is
-  if (Math.abs(x) <= TW / 2 && z >= 0 && z <= TL) {
-    const sp = proj(x, 0, z);
-    c.fillStyle = "rgba(62,230,255,0.18)";
+  // yours is drawn a little larger than its reach and never smaller than a thumb, so it is always easy to see
+  const r = side === 0 ? Math.max(30, reach * k * 1.1) : Math.max(9, reach * k);
+  // its shadow on the table or the floor: shows where it is and how far forward
+  const onTable = Math.abs(x) <= TW / 2 && z >= 0 && z <= TL;
+  const sp = proj(x, onTable ? 0 : -76, z);
+  c.fillStyle = side === 0 ? "rgba(62,230,255,0.28)" : "rgba(255,255,255,0.12)";
+  c.beginPath();
+  c.ellipse(sp[0], sp[1], r * 0.95, r * 0.3, 0, 0, 7);
+  c.fill();
+  if (side === 0) {
+    // a faint line from the paddle down to its shadow
+    c.strokeStyle = "rgba(62,230,255,0.35)";
+    c.lineWidth = 1.2;
+    c.setLineDash([3, 4]);
     c.beginPath();
-    c.ellipse(sp[0], sp[1], r * 0.9, r * 0.28, 0, 0, 7);
-    c.fill();
+    c.moveTo(px, py + r * 0.9);
+    c.lineTo(sp[0], sp[1]);
+    c.stroke();
+    c.setLineDash([]);
   }
   c.save();
   c.translate(px, py);
   c.rotate(tilt * 0.35 + (side === 0 ? -0.15 : 0.15));
   c.scale(1 + swing * 0.12, 1 - swing * 0.08);
+  if (side === 0) {
+    c.globalAlpha = 0.85;
+  }
   // glow
   c.shadowColor = rim;
-  c.shadowBlur = 18;
+  c.shadowBlur = side === 0 ? 28 : 18;
   c.fillStyle = "#0A0A14";
   c.beginPath();
   c.ellipse(0, 0, r, r * 0.92, 0, 0, 7);
@@ -319,8 +341,15 @@ export function drawPaddle(c: CanvasRenderingContext2D, x: number, side: 0 | 1, 
   c.ellipse(0, -r * 0.04, r * 0.93, r * 0.85, 0, 0, 7);
   c.fill();
   c.strokeStyle = rim;
-  c.lineWidth = Math.max(1.5, r * 0.08);
+  c.lineWidth = Math.max(2, r * 0.1);
   c.stroke();
+  if (side === 0) {
+    c.strokeStyle = "rgba(255,255,255,0.85)";
+    c.lineWidth = 1.2;
+    c.beginPath();
+    c.ellipse(0, -r * 0.04, r * 0.8, r * 0.72, 0, 0, 7);
+    c.stroke();
+  }
   c.fillStyle = "rgba(255,255,255,0.2)";
   c.beginPath();
   c.ellipse(-r * 0.28, -r * 0.36, r * 0.4, r * 0.2, -0.3, 0, 7);
