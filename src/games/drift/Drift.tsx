@@ -20,10 +20,10 @@ import { OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
-import { DriftLiveClient, seatSpec, stepMine, type LiveOut } from "./live";
+import { DriftLiveClient, isCircuit, seatSpec, stepMine, type LiveOut } from "./live";
 import { useTableSize } from "../cards/useTableSize";
-import { BOT_SKILL, botInput, kmh, newRace, SPECS, speedOf, STEP, stepRace, LAPS, type Bot, type Input, type Race } from "./engine";
-import { buildTrack, MIDNIGHT, type Track } from "./track";
+import { bendAhead, BOT_SKILL, botInput, kmh, newRace, SPECS, speedOf, STEP, stepRace, LAPS, type Bot, type Input, type Race } from "./engine";
+import { buildTrack, CIRCUIT_IDS, CIRCUITS, type CircuitId, type Track } from "./track";
 import type { CarLook } from "./car";
 import { driftStrings } from "./strings";
 import s from "./drift.module.css";
@@ -58,6 +58,7 @@ export function Drift({ locale }: { locale: Locale }) {
   const [mode, setMode] = useState<Mode>("medium");
   const [status, setStatusState] = useState<Status>("ready");
   const [count, setCount] = useState(0);
+  const [circuit, setCircuitState] = useState<CircuitId>("midnight");
   const [hud, setHud] = useState<Hud | null>(null);
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState(t.quips.start[0]);
@@ -81,6 +82,8 @@ export function Drift({ locale }: { locale: Locale }) {
   const size = useTableSize(wrap, true);
   const g = useRef({
     T: null as Track | null,
+    circuit: "midnight" as CircuitId,
+    SceneCls: null as typeof import("./scene").DriftScene | null,
     R: null as Race | null,
     scene: null as import("./scene").DriftScene | null,
     sceneFor: "solo" as string,
@@ -102,6 +105,7 @@ export function Drift({ locale }: { locale: Locale }) {
     lastCount: -1,
     cnt: 0,
     wasBoost: false,
+    wasFire: false,
     lastLap: 0,
     musicAt: 0,
     teach: false,
@@ -137,7 +141,7 @@ export function Drift({ locale }: { locale: Locale }) {
       setEnd(null);
       setStatus("ready");
       setLesson(null);
-      if (!gg.T) gg.T = buildTrack(MIDNIGHT);
+      if (!gg.T) gg.T = buildTrack(CIRCUITS[gg.circuit]);
       if (md === "online") {
         // the table starts the race; until then the grid waits behind the online screens
         gg.R = newRace(gg.T, Array.from({ length: 8 }, (_, k) => seatSpec(k)));
@@ -247,6 +251,9 @@ export function Drift({ locale }: { locale: Locale }) {
     gg.liveRound = view.round;
     gg.me = me;
     gg.live = new DriftLiveClient(me);
+    // the table's circuit (picked by the host)
+    const want = isCircuit(view.options?.circuit) ? view.options.circuit : "midnight";
+    if (want !== gg.circuit || !gg.T) switchCircuitRef.current(want, false);
     gg.R = newRace(gg.T!, Array.from({ length: n }, (_, k) => seatSpec(k)));
     gg.finished = false;
     gg.acc = 0;
@@ -324,12 +331,22 @@ export function Drift({ locale }: { locale: Locale }) {
     const tch = window.matchMedia("(pointer: coarse)").matches;
     gg.touch = tch;
     setTouch(tch);
+    try {
+      const pref = localStorage.getItem("gl-drift-circuit");
+      if (isCircuit(pref)) {
+        gg.circuit = pref;
+        setCircuitState(pref);
+      }
+    } catch {
+      /* private mode */
+    }
     // a ?table= link opens online play (set up by the effect above); otherwise a race against Hops
     if (!new URLSearchParams(window.location.search).get("table")) begin("medium");
-    else if (!gg.T) gg.T = buildTrack(MIDNIGHT);
+    else if (!gg.T) gg.T = buildTrack(CIRCUITS[gg.circuit]);
     let off = false;
     void import("./scene")
       .then(({ DriftScene }) => {
+        gg.SceneCls = DriftScene;
         if (off || !canvas.current || !gg.T) return;
         try {
           gg.scene = new DriftScene(canvas.current, gg.T, soloLooks(), { phone: window.innerWidth < 640, reduced: gg.reduced });
@@ -496,7 +513,13 @@ export function Drift({ locale }: { locale: Locale }) {
           const inp = gg.status === "racing" && mc.done === null ? playerInput() : null;
           const slide = mc.drifting ? Math.min(1, Math.abs(mc.slip) / 0.6) : Math.max(0, Math.abs(mc.slip) - 0.2) * 1.5;
           if (!gg.engine) gg.engine = new EngineSound();
-          gg.engine.update(sp, inp ? inp.throttle : 0, sp > 6 ? slide : 0, mc.boosting, gg.status === "racing" || gg.status === "over");
+          gg.engine.update(sp, inp ? inp.throttle : 0, sp > 6 ? slide : 0, mc.boosting, gg.status === "racing" || gg.status === "over", mc.rub > 0.05);
+          if (mc.fire && !gg.wasFire) {
+            driftSfx.fire();
+            setPop({ text: t.fire, good: true, key: now });
+            haptic(25);
+          }
+          gg.wasFire = mc.fire;
           if (mc.boosting && !gg.wasBoost) driftSfx.boost();
           gg.wasBoost = mc.boosting;
           if (now - gg.musicAt > 250) {
@@ -515,6 +538,35 @@ export function Drift({ locale }: { locale: Locale }) {
     return () => cancelAnimationFrame(raf);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  /** Change circuit: a new track and a new 3D world (the old one is thrown away), then a fresh race
+   *  unless an online table is starting one. `save` remembers the pick for next time. */
+  const switchCircuit = (id: CircuitId, save: boolean) => {
+    const gg = g.current;
+    gg.circuit = id;
+    gg.T = buildTrack(CIRCUITS[id]);
+    setCircuitState(id);
+    if (save)
+      try {
+        localStorage.setItem("gl-drift-circuit", id);
+      } catch {
+        /* private mode */
+      }
+    if (gg.scene && gg.SceneCls && canvas.current) {
+      gg.scene.dispose();
+      gg.scene = null;
+      try {
+        gg.scene = new gg.SceneCls(canvas.current, gg.T, soloLooks(), { phone: window.innerWidth < 640, reduced: gg.reduced });
+        delete canvas.current.dataset.w;
+        gg.sceneFor = "solo";
+      } catch {
+        setFailed(true);
+      }
+    }
+    if (save && gg.mode !== "online") begin(gg.mode);
+  };
+  const switchCircuitRef = useRef(switchCircuit);
+  switchCircuitRef.current = switchCircuit;
 
   const setCnt = (n: number) => {
     g.current.cnt = n;
@@ -536,24 +588,31 @@ export function Drift({ locale }: { locale: Locale }) {
     const k = gg.keys;
     const p = gg.pads;
     let steer = (k.left || p.left ? 1 : 0) - (k.right || p.right ? 1 : 0);
-    const gas = gg.touch ? (k.down ? 0 : 1) : k.up ? 1 : 0;
-    let drift = k.drift || p.drift;
-    // phone assist: thumbs only press on/off arrows, so the car follows the road by itself, the arrows
-    // steer on top of that, and holding a bend's arrow at speed starts a drift (no Drift button needed)
+    let gas = gg.touch ? (k.down ? 0 : 1) : k.up ? 1 : 0;
+    const drift = k.drift || p.drift;
+    let soft = false;
+    // holding the arrow toward a bend at speed asks for a gentle slide (phones and keyboards alike); the
+    // Drift button gives the deep, high-scoring one. On phones the car also follows the road by itself
+    // and the arrows steer on top of that (thumbs only press on/off buttons).
     const R = gg.R;
     const c = R?.cars[gg.me];
-    if (gg.touch && R && c && c.done === null) {
+    if (R && c && c.done === null) {
       const S = R.T.S;
       const sp = Math.hypot(c.vx, c.vz);
       const vdir = sp > 3 ? Math.atan2(c.vx, c.vz) : c.h;
       const ahead = S[(c.ti + Math.round(8 + sp * 0.45)) % S.length];
       const bend = wrapA(Math.atan2(ahead.tx, ahead.tz) - vdir);
-      // steering help that follows the road (c.off: + = right of travel); the arrows add to it
-      const auto = Math.max(-1, Math.min(1, bend * 1.6 + (c.off / R.T.hw) * 0.5));
-      if (steer !== 0 && sp > 16 && Math.sign(bend) === steer && Math.abs(bend) > 0.22) drift = true;
-      steer = steer !== 0 ? Math.max(-1, Math.min(1, auto * 0.6 + steer * 0.6)) : auto;
+      if (steer !== 0 && sp > 16 && Math.sign(bend) === steer && Math.abs(bend) > 0.22) soft = true;
+      if (gg.touch) {
+        // c.off: + = right of travel
+        const auto = Math.max(-1, Math.min(1, bend * 1.6 + (c.off / R.T.hw) * 0.5));
+        steer = steer !== 0 ? Math.max(-1, Math.min(1, auto * 0.6 + steer * 0.6)) : auto;
+        // the automatic gas lifts for a tight bend you're too fast for (unless you're sliding through it)
+        const kA = bendAhead(R.T, c.ti, 10 + sp * 1.4);
+        if (!c.drifting && !soft && !drift && sp > Math.sqrt(17 / Math.max(1e-4, kA))) gas = 0;
+      }
     }
-    return { steer, throttle: gas, brake: k.down ? 1 : 0, drift, nitro: k.nitro || p.nitro };
+    return { steer, throttle: gas, brake: k.down ? 1 : 0, drift, soft, nitro: k.nitro || p.nitro };
   };
 
   const teachTick = (R: Race) => {
@@ -709,7 +768,20 @@ export function Drift({ locale }: { locale: Locale }) {
       help={touch ? t.help : t.helpDesk}
       lesson={teachOn && !online ? lesson : null}
       teach={online ? null : { onClick: toggleTeach, on: teachOn }}
-      below={online ? <OnlineBar table={table} locale={locale} colors={["#ff2d6f", "#3ef0ff"]} showTurn={false} /> : undefined}
+      below={
+        online ? (
+          <OnlineBar table={table} locale={locale} colors={["#ff2d6f", "#3ef0ff"]} showTurn={false} />
+        ) : (
+          <div className={s.circuits} role="group" aria-label={o.opt.circuit.label}>
+            <span>{o.opt.circuit.label}</span>
+            {CIRCUIT_IDS.map((id) => (
+              <button key={id} type="button" className={`${s.circuitBtn} ${id === circuit ? s.circuitOn : ""}`} aria-pressed={id === circuit} onClick={() => id !== circuit && switchCircuit(id, true)}>
+                {id === "sakura" ? "🌸" : "🌃"} {o.opt.circuit.names[id]}
+              </button>
+            ))}
+          </div>
+        )
+      }
     >
       <div ref={wrap} className={s.wrap}>
         <div

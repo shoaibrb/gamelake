@@ -11,7 +11,7 @@
  * counts once the car has covered the whole distance.
  */
 import { botInput, BOT_SKILL, collide, LAPS, newRace, SPECS, STEP, stepCar, type Bot, type Car, type Race, type Spec } from "./engine";
-import { buildTrack, MIDNIGHT, type Track } from "./track";
+import { buildTrack, CIRCUITS, type CircuitId, type Track } from "./track";
 
 export const LIVE_HZ = 15;
 export const COUNT_MS = 4500;
@@ -23,18 +23,22 @@ export const seatSpec = (k: number): Spec => SPECS[BODY[k % 3]];
 export const seatBody = (k: number) => BODY[k % 3];
 
 /** A car as it travels (compact, rounded). */
-export type Pose = { x: number; z: number; h: number; vx: number; vz: number; w: number; sl: number; dr: 0 | 1; bo: 0 | 1; lap: number; d: number; sc: number; t: number };
+export type Pose = { x: number; z: number; h: number; vx: number; vz: number; w: number; sl: number; dr: 0 | 1 | 2; bo: 0 | 1; lap: number; d: number; sc: number; t: number };
 export type LiveIn = { k: "sync"; c: number } | ({ k: "p" } & Pose) | { k: "done"; time: number; sc: number };
-export type LiveSnap = { k: "s"; now: number; ph: Ph; t0: number; end: number; cars: (Pose & { done: number | null })[]; fin: number[]; bots: boolean[] };
+export type LiveSnap = { k: "s"; c?: CircuitId; now: number; ph: Ph; t0: number; end: number; cars: (Pose & { done: number | null })[]; fin: number[]; bots: boolean[] };
 export type LiveOut = { k: "sync"; c: number; s: number } | LiveSnap;
 type Ph = "grid" | "race" | "over";
 
-let track: Track | null = null;
-export const liveTrack = () => (track ??= buildTrack(MIDNIGHT));
+const tracks: Partial<Record<CircuitId, Track>> = {};
+export const isCircuit = (v: unknown): v is CircuitId => typeof v === "string" && v in CIRCUITS;
+/** The (cached) track for a circuit; Midnight Circuit when unknown. */
+export const liveTrack = (c: CircuitId = "midnight") => (tracks[c] ??= buildTrack(CIRCUITS[c]));
 
 type BotMem = { lane: number; wobble: number; seed: number };
 export type LiveMatch = {
   n: number;
+  /** The circuit this table races on. */
+  c: CircuitId;
   ph: Ph;
   t0: number;
   end: number;
@@ -52,11 +56,12 @@ export type LiveMatch = {
 const fin = (v: unknown) => typeof v === "number" && Number.isFinite(v);
 const r2 = (v: number) => Math.round(v * 100) / 100;
 
-export function liveInit(n: number, now: number, bots: boolean[], seed: number): LiveMatch {
-  const T = liveTrack();
+export function liveInit(n: number, now: number, bots: boolean[], seed: number, circuit: CircuitId = "midnight"): LiveMatch {
+  const T = liveTrack(circuit);
   const R = newRace(T, Array.from({ length: n }, (_, k) => seatSpec(k)));
   return {
     n,
+    c: circuit,
     ph: "grid",
     t0: now + COUNT_MS,
     end: 0,
@@ -92,17 +97,18 @@ export function liveInput(m: LiveMatch, seat: number, d: unknown, now: number): 
     c.vz = Math.max(-95, Math.min(95, msg.vz as number));
     c.w = fin(msg.w) ? (msg.w as number) : 0;
     c.slip = fin(msg.sl) ? (msg.sl as number) : 0;
-    c.drifting = msg.dr === 1;
+    c.drifting = msg.dr === 1 || msg.dr === 2;
+    c.fire = msg.dr === 2;
     c.boosting = msg.bo === 1;
     const d1 = msg.d as number;
     if (d1 >= c.dist - 30 && d1 <= c.dist + 95 * dt + 40) c.dist = d1;
-    c.lap = Math.max(c.lap, Math.min(LAPS, Math.floor(c.dist / liveTrack().len)));
+    c.lap = Math.max(c.lap, Math.min(LAPS, Math.floor(c.dist / liveTrack(m.c).len)));
     if (fin(msg.sc) && (msg.sc as number) >= c.score) c.score = Math.min(msg.sc as number, c.score + 60000 * dt);
     m.rep[seat] = now;
     return null;
   }
   if (msg.k === "done" && c.done === null && m.ph === "race") {
-    if (c.dist < LAPS * liveTrack().len - 30) return null;
+    if (c.dist < LAPS * liveTrack(m.c).len - 30) return null;
     c.done = (now - m.t0) / 1000;
     if (fin(msg.sc)) c.score = Math.max(c.score, Math.min(msg.sc as number, c.score + 20000));
     finish(m, seat, now);
@@ -128,7 +134,7 @@ export function liveTick(m: LiveMatch, now: number, bots?: boolean[]): boolean {
     changed = true;
   }
   if (m.ph !== "race") return changed;
-  const T = liveTrack();
+  const T = liveTrack(m.c);
   const R: Race = { T, cars: m.cars, time: (m.simT - m.t0) / 1000, ev: [], order: [], started: true, finished: m.fin.length };
   // drive the bots up to now (at most a second at a time)
   const steps = Math.min(120, Math.floor((now - m.simT) / (STEP * 1000)));
@@ -186,13 +192,14 @@ export function standingsOf(m: { cars: { done: number | null; dist: number }[]; 
 export function liveSnap(m: LiveMatch, now: number): LiveSnap {
   return {
     k: "s",
+    c: m.c,
     now,
     ph: m.ph,
     t0: m.t0,
     end: m.end,
     cars: m.cars.map((c, k) => ({
       x: r2(c.x), z: r2(c.z), h: r2(c.h), vx: r2(c.vx), vz: r2(c.vz), w: r2(c.w), sl: r2(c.slip),
-      dr: c.drifting ? 1 : 0, bo: c.boosting ? 1 : 0, lap: c.lap, d: Math.round(c.dist * 10) / 10, sc: Math.round(c.score), t: m.rep[k], done: c.done,
+      dr: c.fire ? 2 : c.drifting ? 1 : 0, bo: c.boosting ? 1 : 0, lap: c.lap, d: Math.round(c.dist * 10) / 10, sc: Math.round(c.score), t: m.rep[k], done: c.done,
     })),
     fin: [...m.fin],
     bots: [...m.bots],
@@ -243,7 +250,7 @@ export class DriftLiveClient {
     }
     if (local - this.lastRep >= 1000 / LIVE_HZ) {
       this.lastRep = local;
-      this.out.push({ k: "p", x: r2(c.x), z: r2(c.z), h: r2(c.h), vx: r2(c.vx), vz: r2(c.vz), w: r2(c.w), sl: r2(c.slip), dr: c.drifting ? 1 : 0, bo: c.boosting ? 1 : 0, lap: c.lap, d: Math.round(c.dist * 10) / 10, sc: Math.round(c.score), t: Math.round(this.serverNow(local)) });
+      this.out.push({ k: "p", x: r2(c.x), z: r2(c.z), h: r2(c.h), vx: r2(c.vx), vz: r2(c.vz), w: r2(c.w), sl: r2(c.slip), dr: c.fire ? 2 : c.drifting ? 1 : 0, bo: c.boosting ? 1 : 0, lap: c.lap, d: Math.round(c.dist * 10) / 10, sc: Math.round(c.score), t: Math.round(this.serverNow(local)) });
     }
     if (c.done !== null && !this.sentDone) {
       this.sentDone = true;
@@ -272,7 +279,8 @@ export class DriftLiveClient {
       c.vz = p.vz;
       c.w = p.w;
       c.slip = p.sl;
-      c.drifting = p.dr === 1;
+      c.drifting = p.dr >= 1;
+      c.fire = p.dr === 2;
       c.boosting = p.bo === 1;
       c.lap = p.lap;
       c.dist = p.d;

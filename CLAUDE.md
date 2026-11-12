@@ -136,6 +136,13 @@ spin from where they touched) cost speed, Nitro and the combo; bots `botInput` w
 lofted body with wheel arches, glass cabin with painted roof, lights, wing, detailed wheels; `mergeByMaterial` keeps draw calls
 low), `scene.ts` (the circuit built from the same samples, neon walls, street lights, skyline merged per material, smoke, skid
 marks, sparks, chase camera), `Drift.tsx` (Easy/Medium/Hard vs 7 bots, 2 laps, phone pads ◀ ▶ Drift Boost with auto gas).
+Circuits (`CIRCUITS` in `track.ts`): Midnight Circuit (night, `worldNight.ts`) and Sakura City (sunny Tokyo-style streets, `worldSakura.ts`:
+cherry trees, red gate, expressway, poles and wires, shop signs, pagoda, mountain, falling petals); shared props in `kit.ts`. The pick is
+saved (`gl-drift-circuit`, buttons under the game); online tables carry it (option `circuit`, `LiveMatch.c`). Drift kinds: holding the
+arrow into a bend at speed = gentle slide (`Input.soft`, less points); the Drift button = deep slide (`Car.deep`, ×1.35 points). A drift
+too fast for the bend scrubs speed (`bendAhead`) so it doesn't end in the wall; phones' auto gas lifts for tight bends. Car contacts ease
+apart (no snapping), rubbing only makes sparks/scrape sound; brake lamps light when braking or drifting; combo ×4 (`FIRE_MULT`) leaves a
+fire trail (`Car.fire`, sent online as `dr: 2`).
 Drifting is assisted (Nov 12): in a drift steering carves the direction of travel, the body holds a slip angle and a gentle pull follows the road
 (`off` is + to the RIGHT of travel); a drift keeps going while you steer and hold gas. Stuck (<2.5 m/s for 2.2 s) or wrong way for 3.5 s
 puts the car back on the road (`respawn`, ghost 1.6 s). Phones: the car follows the road by itself, ◀ ▶ add to it, and holding the bend's

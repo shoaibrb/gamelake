@@ -14,6 +14,8 @@
 import { KERB, locate, surfaceAt, type Surface, type Track } from "./track";
 
 export const STEP = 1 / 120;
+/** The combo multiplier at which a drift sets a fire trail. */
+export const FIRE_MULT = 4;
 export const LAPS = 2;
 export const CAR_LEN = 4.4;
 export const CAR_W = 1.9;
@@ -21,7 +23,9 @@ export const CAR_W = 1.9;
 const CR = 0.98;
 const COFF = 1.15;
 
-export type Input = { steer: number; throttle: number; brake: number; drift: boolean; nitro: boolean };
+/** `drift` = the Drift button (a deep, high-scoring slide); `soft` = steering into a bend asks for a gentle slide
+ *  (the game sets it when you hold the arrow toward a bend at speed). */
+export type Input = { steer: number; throttle: number; brake: number; drift: boolean; nitro: boolean; soft?: boolean };
 export const NO_INPUT: Input = { steer: 0, throttle: 0, brake: 0, drift: false, nitro: false };
 
 export type Spec = { top: number; accel: number; grip: number; mass: number };
@@ -61,6 +65,10 @@ export type Car = {
   /** Nitro 0…1 and whether it's firing. */
   nitro: number;
   boosting: boolean;
+  /** Braking (lights the brake lamps). */
+  braking: boolean;
+  /** A long combo (×4 and up) while sliding: the car leaves a fire trail. */
+  fire: boolean;
   /** After a crash: seconds of wobble, and the last impact (for sound / shake). */
   stun: number;
   hit: number;
@@ -73,6 +81,12 @@ export type Car = {
   wrongT: number;
   dgrace: number;
   ghost: number;
+  /** This slide was started (or upgraded) with the Drift button: deeper angle, more points. */
+  deep: boolean;
+  /** Seconds of side-by-side rubbing left to show (sparks and a scrape), and where it is. */
+  rub: number;
+  rubX: number;
+  rubZ: number;
 };
 
 export type Ev =
@@ -105,7 +119,7 @@ export function newCar(T: Track, id: number, k: number, spec: Spec): Car {
     id, spec, x: g.x, z: g.z, h: g.h, vx: 0, vz: 0, w: 0, steer: 0,
     ti: g.i, dist: -(T.len - T.S[g.i].s), lap: 0, lastS: T.S[g.i].s, done: null, off: 0, surf: "road",
     slip: 0, drifting: false, held: 0, combo: 0, mult: 1, idle: 0, score: 0,
-    nitro: 0.25, boosting: false, stun: 0, hit: 0, best: 0, crashes: 0, stuck: 0, wrongT: 0, dgrace: 0, ghost: 0,
+    nitro: 0.25, boosting: false, braking: false, fire: false, stun: 0, hit: 0, best: 0, crashes: 0, stuck: 0, wrongT: 0, dgrace: 0, ghost: 0, deep: false, rub: 0, rubX: 0, rubZ: 0,
   };
 }
 
@@ -141,19 +155,24 @@ export function stepCar(R: Race, c: Car, inp: Input, dt = STEP) {
   const brk = live ? inp.brake : 0;
   // steering eases in and is gentler at speed
   const want = clamp(inp.steer, -1, 1) * (live ? 1 : 0);
-  c.steer += (want - c.steer) * Math.min(1, dt * 9);
+  // in a slide the wheel moves slower (keys are all-or-nothing), so the car can't whip from side to side
+  c.steer += (want - c.steer) * Math.min(1, dt * (c.drifting ? 5.5 : 9));
+  c.rub = Math.max(0, c.rub - dt);
   // engine, nitro, brakes, rolling drag
   c.boosting = live && inp.nitro && c.nitro > 0.02 && !stun;
   const top = c.spec.top * (c.boosting ? 1.22 : 1) * (1 - DRAG[c.surf] * 0.6);
   let acc = thr * c.spec.accel * (c.boosting ? 1.6 : 1) * Math.max(0, 1 - vl / top);
   if (vl > top) acc -= (vl - top) * 0.8;
   if (c.boosting) c.nitro = Math.max(0, c.nitro - dt * 0.28);
+  c.braking = brk > 0 && vl > 1;
   if (brk > 0) acc -= brk * (vl > 0.5 ? 26 : vl > -8 ? 6 : 0);
   acc -= vl * (0.012 + DRAG[c.surf]) + Math.sign(vl) * 0.4;
   vl += acc * dt;
   // drift: the Drift button starts a slide (any speed above a jog); it holds while you keep the button, or keep
   // steering with the gas on, and lets go a moment after you straighten up
-  const wantDrift = live && (inp.drift || (c.drifting && Math.abs(c.steer) > 0.12 && thr > 0.2));
+  const wantDrift = live && (inp.drift || !!inp.soft || (c.drifting && Math.abs(c.steer) > 0.12 && thr > 0.2));
+  if (live && inp.drift) c.deep = true;
+  else if (!c.drifting && c.dgrace <= 0) c.deep = false;
   if (wantDrift) c.dgrace = 0.25;
   else c.dgrace = Math.max(0, c.dgrace - dt);
   const driftOn = live && sp > 8 && (wantDrift || (c.drifting && c.dgrace > 0));
@@ -166,20 +185,28 @@ export function stepCar(R: Race, c: Car, inp: Input, dt = STEP) {
     const spd0 = Math.hypot(c.vx, c.vz);
     let vdir = Math.atan2(c.vx, c.vz);
     // the path bends up to ~24 m/s² sideways (a tight drift line), less on a slippery surface
-    const carve = c.steer * Math.min(1.7, (24 * g) / Math.max(6, spd0)) * clamp(spd0 / 10, 0, 1);
+    const carve = c.steer * Math.min(1.35, (24 * g) / Math.max(6, spd0)) * clamp(spd0 / 10, 0, 1);
     // drift assist: the slide is drawn gently along the road ahead (and away from a wall it's heading for),
     // so a held drift follows the bend; your steering decides the angle and how tight you go
     const ahead = T.S[(c.ti + Math.round(6 + spd0 * 0.35)) % T.S.length];
     const roadDir = Math.atan2(ahead.tx, ahead.tz);
-    const pull = clamp(wrapA(roadDir - vdir) * 1.6 + (loc.off / T.hw) * 0.35, -1.1, 1.1); // off: + = right of travel
+    const edge = Math.max(0, Math.abs(loc.off) - T.hw * 0.55) * Math.sign(loc.off);
+    const pull = clamp(wrapA(roadDir - vdir) * 1.6 + (loc.off / T.hw) * 0.35 + (edge / T.hw) * 1.6, -1.3, 1.3); // off: + = right of travel
     vdir += (carve + pull * 0.75) * dt;
     delta = wrapA(c.h - vdir);
     const side = Math.abs(c.steer) > 0.12 ? Math.sign(c.steer) : Math.sign(delta) || 1;
-    const target = side * (0.42 + 0.24 * Math.abs(c.steer));
-    c.w = carve + (target - delta) * 5.5;
+    // a gentle slide (arrows) sits at ~17–25°, a Drift-button slide at ~29–43°
+    const target = side * (c.deep ? 0.5 + 0.25 * Math.abs(c.steer) : 0.3 + 0.14 * Math.abs(c.steer));
+    // the body swings toward that angle at a limited rate, like real weight transfer
+    c.w = carve + clamp((target - delta) * 4.2, -2, 2);
     c.h = wrapA(c.h + c.w * dt);
-    // a slide scrubs a little speed (more at a bigger angle); the gas, already applied, keeps it going
-    const spd = Math.max(0, spd0 - (1.2 + Math.abs(delta) * 3.2) * dt);
+    // a slide scrubs a little speed (more at a bigger angle); the gas, already applied, keeps it going.
+    // Too fast for the bend ahead? The slide scrubs harder (like a driver opening the angle), so a drift
+    // into a hairpin slows you enough to make it instead of carrying you into the wall.
+    const kA = bendAhead(T, c.ti, 6 + spd0 * 1.1);
+    const vOk = Math.sqrt((36 * g) / Math.max(1e-4, kA));
+    const over = Math.max(0, spd0 - vOk);
+    const spd = Math.max(0, spd0 - (1.2 + Math.abs(delta) * 3.2 + over * 1.3) * dt);
     c.vx = Math.sin(vdir) * spd;
     c.vz = Math.cos(vdir) * spd;
   } else {
@@ -214,12 +241,13 @@ export function stepCar(R: Race, c: Car, inp: Input, dt = STEP) {
   // drift scoring: a combo carries on from bend to bend if you're sliding again within a second and a half
   const ang = Math.abs(c.slip);
   c.drifting = driftOn && ang > 0.15 && speed > 8;
+  c.fire = c.drifting && c.mult >= FIRE_MULT;
   if (c.drifting && live) {
     c.held += dt;
     c.idle = 0;
     c.mult = Math.min(5, 1 + Math.floor(c.held / 1.1));
-    c.combo += ang * speed * dt * 14;
-    c.nitro = Math.min(1, c.nitro + dt * ang * 0.3);
+    c.combo += ang * speed * dt * 14 * (c.deep ? 1.35 : 0.65);
+    c.nitro = Math.min(1, c.nitro + dt * ang * 0.3 * (c.deep ? 1.3 : 0.7));
   } else if (c.combo > 0) {
     c.idle += dt;
     if (c.idle > 1.5) bank(R, c);
@@ -282,6 +310,14 @@ export function stepCar(R: Race, c: Car, inp: Input, dt = STEP) {
   }
 }
 
+/** The tightest curvature (1/radius) on the next `dist` metres of road. */
+export function bendAhead(T: Track, ti: number, dist: number): number {
+  let k = 0;
+  const n = T.S.length;
+  for (let d = 0; d < dist; d += 2) k = Math.max(k, Math.abs(T.S[(ti + d) % n].k));
+  return k;
+}
+
 /** Put a car back on the road at its place on the track, facing the right way, rolling, briefly a ghost. */
 export function respawn(R: Race, c: Car) {
   const T = R.T;
@@ -331,7 +367,8 @@ function crash(R: Race, c: Car, power: number) {
   c.crashes++;
 }
 
-/** Car-to-car contact: two circles per car, impulse with restitution, spin from where they touched. */
+/** Car-to-car contact: two circles per car. Cars are eased apart (no snapping), a real hit gets an impulse
+ *  with a little bounce and spin; rubbing side by side only scrubs a bit of speed and makes sparks. */
 export function collide(R: Race, a: Car, b: Car) {
   if (a.ghost > 0 || b.ghost > 0) return;
   const ca = circles(a);
@@ -345,38 +382,51 @@ export function collide(R: Race, a: Car, b: Car) {
     const nz = dz / d;
     const ma = a.spec.mass;
     const mb = b.spec.mass;
-    // separate
+    // ease apart: part of the overlap each step, so a long contact stays smooth instead of shaking
     const pen = CR * 2 - d;
-    a.x -= nx * pen * (mb / (ma + mb));
-    a.z -= nz * pen * (mb / (ma + mb));
-    b.x += nx * pen * (ma / (ma + mb));
-    b.z += nz * pen * (ma / (ma + mb));
+    const corr = Math.min(pen, Math.max(0.015, pen * 0.3));
+    a.x -= nx * corr * (mb / (ma + mb));
+    a.z -= nz * corr * (mb / (ma + mb));
+    b.x += nx * corr * (ma / (ma + mb));
+    b.z += nz * corr * (ma / (ma + mb));
     const rv = (b.vx - a.vx) * nx + (b.vz - a.vz) * nz;
-    if (rv >= 0) continue;
-    const e = 0.35;
+    // where they touch, for sparks
+    a.rub = b.rub = 0.12;
+    a.rubX = b.rubX = (p[0] + q[0]) / 2;
+    a.rubZ = b.rubZ = (p[1] + q[1]) / 2;
+    // sliding along each other: a little friction, no shove
+    const tx = -nz;
+    const tz = nx;
+    const rt = (b.vx - a.vx) * tx + (b.vz - a.vz) * tz;
+    const f = rt * 0.04;
+    a.vx += (tx * f * mb) / (ma + mb);
+    a.vz += (tz * f * mb) / (ma + mb);
+    b.vx -= (tx * f * ma) / (ma + mb);
+    b.vz -= (tz * f * ma) / (ma + mb);
+    if (rv >= 0) return;
+    const power = -rv;
+    // a soft touch just stops them closing; a real hit bounces a little
+    const e = power > 6 ? 0.3 : 0;
     const j = (-(1 + e) * rv) / (1 / ma + 1 / mb);
     a.vx -= (j * nx) / ma;
     a.vz -= (j * nz) / ma;
     b.vx += (j * nx) / mb;
     b.vz += (j * nz) / mb;
-    // spin: an off-centre push turns the car (rear-corner hits spin it most)
-    const power = -rv;
-    spinFrom(a, p, -nx, -nz, (j / ma) * 0.5);
-    spinFrom(b, q, nx, nz, (j / mb) * 0.5);
-    if (power > 5) {
-      if (power > 9) {
-        crash(R, a, power * 0.6);
-        crash(R, b, power * 0.6);
-      } else {
-        // a nudge: the combo survives, but you wobble
-        a.stun = Math.max(a.stun, 0.15);
-        b.stun = Math.max(b.stun, 0.15);
-      }
-      R.ev.push({ t: "bump", a: a.id, b: b.id, power, x: (p[0] + q[0]) / 2, z: (p[1] + q[1]) / 2 });
+    if (power > 4) {
+      // spin: an off-centre hit turns the car (rear-corner hits most), only for real hits
+      const k = Math.min(1, (power - 4) / 6) * 0.5;
+      spinFrom(a, p, -nx, -nz, (j / ma) * k);
+      spinFrom(b, q, nx, nz, (j / mb) * k);
     }
+    if (power > 9) {
+      crash(R, a, power * 0.6);
+      crash(R, b, power * 0.6);
+    }
+    if (power > 5) R.ev.push({ t: "bump", a: a.id, b: b.id, power, x: a.rubX, z: a.rubZ });
     return;
   }
 }
+
 
 function circles(c: Car): [number, number][] {
   const fx = Math.sin(c.h);

@@ -52,6 +52,12 @@ export const driftSfx = {
     hiss({ dur: 0.4, f: 3000, to: 800, q: 0.7, vol: 0.07 });
     osc({ f: 880, to: 1320, dur: 0.2, type: "sine", vol: 0.05, delay: 0.1 });
   },
+  /** A combo hot enough to set the trail alight: a whoomph and crackle. */
+  fire() {
+    hiss({ dur: 0.5, f: 300, to: 1400, q: 0.7, vol: 0.16, attack: 0.02 });
+    osc({ f: 70, to: 40, dur: 0.35, type: "sine", vol: 0.18 });
+    for (let k = 0; k < 6; k++) hiss({ dur: 0.03, f: 3000 + Math.random() * 3000, q: 2, vol: 0.05, delay: 0.15 + k * 0.07 + Math.random() * 0.04 });
+  },
   lap() {
     [783.99, 1046.5].forEach((f, k) => osc({ f, dur: 0.25, type: "square", vol: 0.035, lp: 3000, delay: k * 0.12 }));
   },
@@ -81,6 +87,7 @@ export class EngineSound {
   private eng!: GainNode;
   private sq!: BiquadFilterNode;
   private sqGain!: GainNode;
+  private scGain!: GainNode;
   private rpm = 0;
 
   private build(a: AudioContext, out: AudioNode) {
@@ -120,14 +127,22 @@ export class EngineSound {
     n.connect(sq).connect(sqGain);
     n.connect(sq2).connect(sqGain);
     sqGain.connect(out);
+    // metal-on-metal scrape when rubbing another car
+    const sc = a.createBiquadFilter();
+    sc.type = "bandpass";
+    sc.frequency.value = 3800;
+    sc.Q.value = 2.5;
+    const scGain = a.createGain();
+    scGain.gain.value = 0;
+    n.connect(sc).connect(scGain).connect(out);
     for (const o of [o1, o2, sub]) o.start();
     n.start();
-    Object.assign(this, { o1, o2, sub, lp, eng, sq, sqGain });
-    this.nodes = [o1, o2, sub, lp, eng, subG, n, sq, sq2, sqGain];
+    Object.assign(this, { o1, o2, sub, lp, eng, sq, sqGain, scGain });
+    this.nodes = [o1, o2, sub, lp, eng, subG, n, sq, sq2, sqGain, sc, scGain];
   }
 
   /** speed m/s, throttle 0–1, slide 0–1 (how hard the tyres are sliding), boosting, racing (engine on). */
-  update(speed: number, throttle: number, slide: number, boosting: boolean, on: boolean) {
+  update(speed: number, throttle: number, slide: number, boosting: boolean, on: boolean, rub = false) {
     const s = sfxOut();
     if (!s) {
       if (this.a) this.stop();
@@ -156,6 +171,7 @@ export class EngineSound {
     // squeal louder and a bit higher the harder the slide
     const sl = Math.max(0, Math.min(1, slide));
     this.sqGain.gain.setTargetAtTime(sl > 0.08 ? 0.05 + sl * 0.11 : 0, t, 0.06);
+    this.scGain.gain.setTargetAtTime(rub ? 0.07 : 0, t, rub ? 0.02 : 0.08);
     this.sq.frequency.setTargetAtTime(1300 + sl * 500 + Math.sin(t * 7) * 60, t, 0.05);
   }
 

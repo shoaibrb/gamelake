@@ -374,3 +374,36 @@
 .field[data-phone] .combo {
   top: 11%;
 }
+
+/* circuit picker under the game */
+.circuits {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px auto 0;
+  font-size: 0.85rem;
+}
+.circuits > span {
+  opacity: 0.75;
+  margin-right: 4px;
+}
+.circuitBtn {
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: inherit;
+  font-weight: 700;
+  color: #e7f1f4;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+.circuitBtn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.circuitOn,
+.circuitOn:hover {
+  color: #102a33;
+  background: #c8f53b;
+}

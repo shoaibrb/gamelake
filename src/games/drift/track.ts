@@ -160,13 +160,52 @@ export const MIDNIGHT: CircuitDef = {
     [118, -200],
     [72, -196],
     [52, -246],
-    [46, -284],
-    [34, -308],
-    [14, -310],
-    [2, -290],
+    [54, -284],
+    [42, -310],
+    [20, -320],
+    [5, -306],
   ],
   patches: [
     { s0: 300, s1: 340, o0: -7, o1: 1, kind: "slick" },
     { s0: 1180, s1: 1230, o0: -2, o1: 7, kind: "slick" },
   ],
 };
+
+/** Sakura City: a sunny daytime street circuit (Tokyo vibes): a long start straight, a flowing riverside run,
+ *  city-block corners and a fast sweeper back to the line. ~1.8 km, no puddles. */
+export const SAKURA: CircuitDef = {
+  id: "sakura",
+  hw: 7.5,
+  start: 0.02,
+  pts: [
+    [0, -200],
+    [0, 40],
+    [10, 110],
+    [60, 150],
+    [150, 150],
+    [200, 120],
+    [230, 60],
+    [280, 40],
+    [340, 60],
+    [370, 120],
+    [420, 150],
+    [480, 130],
+    [500, 70],
+    [480, 0],
+    [420, -30],
+    [380, -80],
+    [400, -150],
+    [380, -220],
+    [310, -250],
+    [220, -230],
+    [160, -260],
+    [110, -300],
+    [50, -300],
+    [10, -260],
+  ],
+  patches: [],
+};
+
+export const CIRCUITS = { midnight: MIDNIGHT, sakura: SAKURA } as const;
+export type CircuitId = keyof typeof CIRCUITS;
+export const CIRCUIT_IDS = Object.keys(CIRCUITS) as CircuitId[];
