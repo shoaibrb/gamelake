@@ -84,17 +84,43 @@ export function Drift({ locale }: { locale: Locale }) {
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
   const size = useTableSize(wrap, true);
-  // full screen: the lake's inner height, so the road fills all the room that is left
-  const [stageH, setStageH] = useState(0);
+  // full screen: the room under the lake's top edge, down to the bottom of the screen. Worked out from where the
+  // lake starts (which never depends on the road's own height), so the size can't feed back on itself.
+  const [roomH, setRoomH] = useState(0);
   useEffect(() => {
-    const el = stage.current;
-    if (!el) return;
-    const ro = new ResizeObserver(() => {
-      const cs = getComputedStyle(el);
-      setStageH(Math.floor(el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)));
-    });
-    ro.observe(el);
-    return () => ro.disconnect();
+    const html = document.documentElement;
+    let raf = 0;
+    const measure = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const el = stage.current;
+        if (!el || !html.classList.contains("gl-full")) return setRoomH(0);
+        const cs = getComputedStyle(el);
+        const top = el.getBoundingClientRect().top + parseFloat(cs.borderTopWidth) + parseFloat(cs.paddingTop);
+        const below = parseFloat(cs.paddingBottom) + parseFloat(cs.borderBottomWidth) + 2;
+        const vh = window.visualViewport?.height ?? window.innerHeight;
+        // the full-screen frame has a fixed height (the screen less the notch / home bar); fall back to the screen
+        const root = el.parentElement;
+        const bottom = root && !html.classList.contains("gl-tall") ? Math.min(vh, root.getBoundingClientRect().bottom) : vh - 14;
+        const h = Math.floor(bottom - top - below);
+        setRoomH((cur) => (Math.abs(cur - h) < 3 ? cur : h));
+      });
+    };
+    measure();
+    const mo = new MutationObserver(measure);
+    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("resize", measure);
+    window.addEventListener("gl-relayout", measure);
+    window.visualViewport?.addEventListener("resize", measure);
+    const t = setInterval(measure, 1000);
+    return () => {
+      cancelAnimationFrame(raf);
+      mo.disconnect();
+      clearInterval(t);
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("gl-relayout", measure);
+      window.visualViewport?.removeEventListener("resize", measure);
+    };
   }, []);
   const g = useRef({
     T: null as Track | null,
@@ -837,7 +863,7 @@ export function Drift({ locale }: { locale: Locale }) {
   const phone = size.w > 0 && size.w < 640;
   const fieldW = size.w || 360;
   const fieldH = Math.round(
-    full ? (stageH > 160 ? stageH - 2 : Math.max(320, size.avail - (phone ? 120 : 150))) : phone ? Math.min(fieldW * 1.32, size.avail - 170) : Math.min(fieldW * 0.5625, size.avail - 230),
+    full ? (roomH > 0 ? Math.max(200, roomH) : Math.max(320, size.avail - (phone ? 120 : 150))) : phone ? Math.min(fieldW * 1.32, size.avail - 170) : Math.min(fieldW * 0.5625, size.avail - 230),
   );
   const modes = [
     { id: "easy", label: c.easy },

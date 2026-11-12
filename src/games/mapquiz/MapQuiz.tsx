@@ -555,7 +555,9 @@ export function MapQuiz({ locale, region: fixedRegion }: { locale: Locale; regio
   useEffect(() => {
     if (end) inputRef.current?.blur();
   }, [end]);
-  const compactMapH = vv ? Math.max(120, vv.h - 24 - 50 - (sugg.length ? (sugg.length > 2 ? 108 : 54) : 0) - 40) : 0;
+  // the suggestions' room is always kept free under the box, so the box sits in the same place before and after you
+  // start typing (and stays clear of an Android keyboard's extra strip)
+  const compactMapH = vv ? Math.max(120, vv.h - 24 - 50 - 108 - 40) : 0;
 
   const prompt = !target
     ? ""

@@ -432,7 +432,7 @@ export function Flags({ locale, kind: fixedKind }: { locale: Locale; kind?: Kind
   const phone = W < 560;
   const compact = phone && focus && !!vv;
   // room for the picture in the typing view: what the keyboard leaves minus the box, suggestions and answer line
-  const room = vv ? vv.h - 24 - 50 - (sugg.length ? (sugg.length > 2 ? 108 : 54) : 0) - (picked ? 34 : 0) - 44 : 0;
+  const room = vv ? vv.h - 24 - 50 - 108 - (picked ? 34 : 0) - 44 : 0;
   const filled = daily ? guesses.length : 0;
   const flagW = compact
     ? Math.max(90, Math.min(W - 24, 340, Math.floor((room - 30) * 1.45)))

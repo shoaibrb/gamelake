@@ -86,7 +86,8 @@ Air Hockey does the same in `src/games/airhockey/audio.ts` (arena loop + its own
 are shared in `src/games/shared/synth.ts`. Every other game still uses the lake music and the shared effects. Only give a game its own sound when asked.
 
 ## Full screen
-Hops' line (Hops, Teach me, level) folds away in full screen for every game (`HopFold.tsx`: hide button at the end of the line, a Hops
+Drift Racing sizes its road from where the lake starts down to the frame's bottom (never from the lake's own height: that
+fed back on itself on Android and the road collapsed and grew in a loop). Hops' line (Hops, Teach me, level) folds away in full screen for every game (`HopFold.tsx`: hide button at the end of the line, a Hops
 button in the bar brings it back; remembered as `gl-hop-off`, folded by default on a phone on its side). Frames mark it with
 `data-hop-off` on the root and `data-hop-row` on the line (GameShell, Minesweeper, Sudoku, Word Search do). On a phone on its side the bar,
 gaps and lake frame are thin and games may shrink to 0.48 before the view scrolls.
@@ -135,8 +136,8 @@ guides belong to Table Tennis 3D. Tune the AI with a bot (both sides) after engi
 surfaces from the centre: road to `hw`, kerb, run-off, wall at `hw + RUNOFF`; `patches` = puddles with less grip; Midnight
 Circuit ~1.8 km), `engine.ts` (arcade car physics at 120 Hz: the world velocity keeps its direction while the car turns and the
 tyres pull the sideways part away, so drifts happen; Drift button starts a slide, throttle + steer hold it, angle self-limits;
-drifting scores angle × speed with a combo ×1–5 and fills Nitro; walls and car-to-car contacts (two circles a car, impulses,
-spin from where they touched) cost speed, Nitro and the combo; bots `botInput` with `BOT_SKILL`), `car.ts` (procedural cars:
+drifting scores angle × speed with a combo ×1–5 and fills Nitro; walls and car-to-car contacts (body boxes from `Spec.hl/hw`, separating-axis test, pushed apart along the shallowest
+axis each step so cars never pass through each other; impulses, spin from where they touched) cost speed, Nitro and the combo; bots `botInput` with `BOT_SKILL`), `car.ts` (procedural cars:
 lofted body with wheel arches, glass cabin with painted roof, lights, wing, detailed wheels; `mergeByMaterial` keeps draw calls
 low), `scene.ts` (the circuit built from the same samples, neon walls, street lights, skyline merged per material, smoke, skid
 marks, sparks, chase camera), `Drift.tsx` (Easy/Medium/Hard vs 7 bots, 2 laps, phone pads ◀ ▶ Drift Boost with auto gas).

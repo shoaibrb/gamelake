@@ -62,11 +62,14 @@ export function useTypingView(
       if (performance.now() < until) raf = requestAnimationFrame(poll);
     };
     raf = requestAnimationFrame(poll);
+    // and now and then while typing (a keyboard that changes height without telling anyone)
+    const slow = setInterval(fit, 400);
     v?.addEventListener("resize", fit);
     v?.addEventListener("scroll", fit);
     window.addEventListener("resize", fit);
     return () => {
       cancelAnimationFrame(raf);
+      clearInterval(slow);
       v?.removeEventListener("resize", fit);
       v?.removeEventListener("scroll", fit);
       window.removeEventListener("resize", fit);

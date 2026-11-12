@@ -513,7 +513,8 @@ a.endSponsor:focus-visible {
   z-index: 8;
   margin: 0 calc(-1 * max(var(--space-3), env(safe-area-inset-right))) 0
     calc(-1 * max(var(--space-3), env(safe-area-inset-left)));
-  padding: 8px 150px 8px 12px;
+  /* room on the right for sound, music and exit, which sit inside the notch side (iPhone held sideways) */
+  padding: 8px calc(146px + env(safe-area-inset-right)) 8px 12px;
   min-height: 52px;
   flex-wrap: nowrap;
   background: rgba(9, 22, 28, 0.86);
@@ -559,7 +560,7 @@ a.endSponsor:focus-visible {
 }
 @media (max-width: 640px) {
   :global(html.gl-full) .root > :first-child {
-    padding-right: 140px;
+    padding-right: calc(140px + env(safe-area-inset-right));
   }
   /* phones: the bar keeps the score and turn; modes are changed outside full screen */
   :global(html.gl-full) .root > :first-child > :first-child {

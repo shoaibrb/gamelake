@@ -19,21 +19,19 @@ export const FIRE_MULT = 4;
 export const LAPS = 2;
 export const CAR_LEN = 4.4;
 export const CAR_W = 1.9;
-/** Two circles per car (front and rear) for car-to-car contact. */
-const CR = 0.98;
-const COFF = 1.15;
 
 /** `drift` = the Drift button (a deep, high-scoring slide); `soft` = steering into a bend asks for a gentle slide
  *  (the game sets it when you hold the arrow toward a bend at speed). */
 export type Input = { steer: number; throttle: number; brake: number; drift: boolean; nitro: boolean; soft?: boolean };
 export const NO_INPUT: Input = { steer: 0, throttle: 0, brake: 0, drift: false, nitro: false };
 
-export type Spec = { top: number; accel: number; grip: number; mass: number };
+/** `hl`/`hw`: half length and half width of the body (metres), the box used for car-to-car contact. */
+export type Spec = { top: number; accel: number; grip: number; mass: number; hl: number; hw: number };
 /** Car classes: top speed (m/s), acceleration, grip, mass. Bots use the same specs. */
 export const SPECS: Record<"gt" | "hatch" | "muscle", Spec> = {
-  gt: { top: 66, accel: 15, grip: 1, mass: 1300 },
-  hatch: { top: 61, accel: 16.5, grip: 1.08, mass: 1100 },
-  muscle: { top: 69, accel: 14, grip: 0.93, mass: 1550 },
+  gt: { top: 66, accel: 15, grip: 1, mass: 1300, hl: 2.28, hw: 0.97 },
+  hatch: { top: 61, accel: 16.5, grip: 1.08, mass: 1100, hl: 2.05, hw: 0.92 },
+  muscle: { top: 69, accel: 14, grip: 0.93, mass: 1550, hl: 2.4, hw: 0.99 },
 };
 
 export type Car = {
@@ -370,72 +368,117 @@ function crash(R: Race, c: Car, power: number) {
 
 /** Car-to-car contact: two circles per car. Cars are eased apart (no snapping), a real hit gets an impulse
  *  with a little bounce and spin; rubbing side by side only scrubs a bit of speed and makes sparks. */
-export function collide(R: Race, a: Car, b: Car) {
-  if (a.ghost > 0 || b.ghost > 0) return;
-  const ca = circles(a);
-  const cb = circles(b);
-  for (const p of ca) for (const q of cb) {
-    const dx = q[0] - p[0];
-    const dz = q[1] - p[1];
-    const d = Math.hypot(dx, dz);
-    if (d >= CR * 2 || d < 1e-4) continue;
-    const nx = dx / d;
-    const nz = dz / d;
-    const ma = a.spec.mass;
-    const mb = b.spec.mass;
-    // ease apart: part of the overlap each step, so a long contact stays smooth instead of shaking
-    const pen = CR * 2 - d;
-    const corr = Math.min(pen, Math.max(0.015, pen * 0.3));
-    a.x -= nx * corr * (mb / (ma + mb));
-    a.z -= nz * corr * (mb / (ma + mb));
-    b.x += nx * corr * (ma / (ma + mb));
-    b.z += nz * corr * (ma / (ma + mb));
-    const rv = (b.vx - a.vx) * nx + (b.vz - a.vz) * nz;
-    // where they touch, for sparks
-    a.rub = b.rub = 0.12;
-    a.rubX = b.rubX = (p[0] + q[0]) / 2;
-    a.rubZ = b.rubZ = (p[1] + q[1]) / 2;
-    // sliding along each other: a little friction, no shove
-    const tx = -nz;
-    const tz = nx;
-    const rt = (b.vx - a.vx) * tx + (b.vz - a.vz) * tz;
-    const f = rt * 0.04;
-    a.vx += (tx * f * mb) / (ma + mb);
-    a.vz += (tz * f * mb) / (ma + mb);
-    b.vx -= (tx * f * ma) / (ma + mb);
-    b.vz -= (tz * f * ma) / (ma + mb);
-    if (rv >= 0) return;
-    const power = -rv;
-    // a soft touch just stops them closing; a real hit bounces a little
-    const e = power > 6 ? 0.3 : 0;
-    const j = (-(1 + e) * rv) / (1 / ma + 1 / mb);
-    a.vx -= (j * nx) / ma;
-    a.vz -= (j * nz) / ma;
-    b.vx += (j * nx) / mb;
-    b.vz += (j * nz) / mb;
-    if (power > 4) {
-      // spin: an off-centre hit turns the car (rear-corner hits most), only for real hits
-      const k = Math.min(1, (power - 4) / 6) * 0.5;
-      spinFrom(a, p, -nx, -nz, (j / ma) * k);
-      spinFrom(b, q, nx, nz, (j / mb) * k);
-    }
-    if (power > 9) {
-      crash(R, a, power * 0.6);
-      crash(R, b, power * 0.6);
-    }
-    if (power > 5) R.ev.push({ t: "bump", a: a.id, b: b.id, power, x: a.rubX, z: a.rubZ });
-    return;
-  }
-}
-
-
-function circles(c: Car): [number, number][] {
+/** The four corners of a car's body box. */
+function boxOf(c: Car): [number, number][] {
   const fx = Math.sin(c.h);
   const fz = Math.cos(c.h);
+  const { hl, hw } = c.spec;
   return [
-    [c.x + fx * COFF, c.z + fz * COFF],
-    [c.x - fx * COFF, c.z - fz * COFF],
+    [c.x + fx * hl + fz * hw, c.z + fz * hl - fx * hw],
+    [c.x + fx * hl - fz * hw, c.z + fz * hl + fx * hw],
+    [c.x - fx * hl - fz * hw, c.z - fz * hl + fx * hw],
+    [c.x - fx * hl + fz * hw, c.z - fz * hl - fx * hw],
   ];
+}
+const inBox = (c: Car, x: number, z: number) => {
+  const dx = x - c.x;
+  const dz = z - c.z;
+  const fx = Math.sin(c.h);
+  const fz = Math.cos(c.h);
+  return Math.abs(dx * fx + dz * fz) <= c.spec.hl && Math.abs(dx * fz - dz * fx) <= c.spec.hw;
+};
+
+/** Two cars touching: their body boxes never pass through each other (pushed apart along the shallowest way out,
+ *  most of the overlap each step), a soft touch only stops them closing and rubs (sparks, scrape), a real hit
+ *  bounces a little and turns them. */
+export function collide(R: Race, a: Car, b: Car) {
+  if (a.ghost > 0 || b.ghost > 0) return;
+  const dxc = b.x - a.x;
+  const dzc = b.z - a.z;
+  const reach = a.spec.hl + b.spec.hl;
+  if (dxc * dxc + dzc * dzc > reach * reach) return;
+  const A = boxOf(a);
+  const B = boxOf(b);
+  // separating axes: each car's forward and side directions
+  let pen = Infinity;
+  let nx = 0;
+  let nz = 0;
+  for (const h of [a.h, b.h]) {
+    for (const [ax, az] of [
+      [Math.sin(h), Math.cos(h)],
+      [Math.cos(h), -Math.sin(h)],
+    ]) {
+      let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+      for (const v of A) {
+        const d = v[0] * ax + v[1] * az;
+        a0 = Math.min(a0, d);
+        a1 = Math.max(a1, d);
+      }
+      for (const v of B) {
+        const d = v[0] * ax + v[1] * az;
+        b0 = Math.min(b0, d);
+        b1 = Math.max(b1, d);
+      }
+      const o = Math.min(a1, b1) - Math.max(a0, b0);
+      if (o <= 0) return;
+      if (o < pen) {
+        pen = o;
+        // the normal points from a to b
+        const s = dxc * ax + dzc * az >= 0 ? 1 : -1;
+        nx = ax * s;
+        nz = az * s;
+      }
+    }
+  }
+  // where they touch: the corners inside the other car (or halfway between them), for sparks and spin
+  let px = 0;
+  let pz = 0;
+  let pn = 0;
+  for (const v of A) if (inBox(b, v[0], v[1])) (px += v[0]), (pz += v[1]), pn++;
+  for (const v of B) if (inBox(a, v[0], v[1])) (px += v[0]), (pz += v[1]), pn++;
+  const cx = pn ? px / pn : a.x + dxc / 2;
+  const cz = pn ? pz / pn : a.z + dzc / 2;
+  const ma = a.spec.mass;
+  const mb = b.spec.mass;
+  // push apart: most of the overlap each step (smooth at 120 Hz, never sinking in)
+  const corr = Math.max(0, pen - 0.01) * 0.85;
+  a.x -= nx * corr * (mb / (ma + mb));
+  a.z -= nz * corr * (mb / (ma + mb));
+  b.x += nx * corr * (ma / (ma + mb));
+  b.z += nz * corr * (ma / (ma + mb));
+  a.rub = b.rub = 0.12;
+  a.rubX = b.rubX = cx;
+  a.rubZ = b.rubZ = cz;
+  // sliding along each other: a little friction, no shove
+  const tx = -nz;
+  const tz = nx;
+  const rt = (b.vx - a.vx) * tx + (b.vz - a.vz) * tz;
+  const f = rt * 0.04;
+  a.vx += (tx * f * mb) / (ma + mb);
+  a.vz += (tz * f * mb) / (ma + mb);
+  b.vx -= (tx * f * ma) / (ma + mb);
+  b.vz -= (tz * f * ma) / (ma + mb);
+  const rv = (b.vx - a.vx) * nx + (b.vz - a.vz) * nz;
+  if (rv >= 0) return;
+  const power = -rv;
+  // a soft touch just stops them closing; a real hit bounces a little
+  const e = power > 6 ? 0.3 : 0;
+  const j = (-(1 + e) * rv) / (1 / ma + 1 / mb);
+  a.vx -= (j * nx) / ma;
+  a.vz -= (j * nz) / ma;
+  b.vx += (j * nx) / mb;
+  b.vz += (j * nz) / mb;
+  if (power > 4) {
+    // spin: an off-centre hit turns the car (rear-corner hits most), only for real hits
+    const k = Math.min(1, (power - 4) / 6) * 0.5;
+    spinFrom(a, [cx, cz], -nx, -nz, (j / ma) * k);
+    spinFrom(b, [cx, cz], nx, nz, (j / mb) * k);
+  }
+  if (power > 9) {
+    crash(R, a, power * 0.6);
+    crash(R, b, power * 0.6);
+  }
+  if (power > 5) R.ev.push({ t: "bump", a: a.id, b: b.id, power, x: cx, z: cz });
 }
 
 function spinFrom(c: Car, at: [number, number], nx: number, nz: number, k: number) {
