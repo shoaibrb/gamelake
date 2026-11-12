@@ -57,6 +57,7 @@ export const scoreGames = [
   "spacerocks",
   "minigolf",
   "brickbreaker",
+  "drift",
   "pinball",
   "whackamole",
   "dinorun",

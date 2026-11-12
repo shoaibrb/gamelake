@@ -1044,6 +1044,29 @@ const de: GuideSet = {
         ["Ist dieses Ping-Pong-Spiel kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
       ],
     },
+    drift: {
+      intro:
+        "Spiel Drift Racing kostenlos online: acht Autos, zwei Runden auf dem Midnight Circuit, einem Neon-Stadtkurs bei Nacht, in 3D von hinter deinem Auto gesehen. Drifte durch die Kurven, um Punkte zu sammeln und dein Nitro zu füllen, zünde es auf den Geraden und halt dich von Wänden und anderen Autos fern: Jeder Treffer kostet Tempo und deine Kombo. Fahr gegen Hops und sechs Gegner auf Leicht, Mittel oder Schwer, am Handy oder Computer.",
+      howTo: [
+        "Am Handy gibt das Auto selbst Gas: lenk mit den Pfeiltasten. Am Computer: ↑ Gas, ↓ Bremse, ← → lenken.",
+        "Halt Drift (am Computer die Leertaste) beim Einlenken in die Kurve und lenk weiter hinein: Das Heck bricht aus und das Auto rutscht durch. Lass los und lenk gerade, dann greifen die Reifen wieder.",
+        "Driften gibt Punkte: mehr Winkel und mehr Tempo bringen mehr, und der Multiplikator steigt, je länger du den Drift hältst. Die Punkte werden gutgeschrieben, wenn der Drift endet.",
+        "Driften füllt auch dein Nitro. Tipp auf einer Geraden auf Boost (Umschalt) für einen Tempostoß.",
+        "Wände und Autos haben Folgen: Ein Treffer kostet Tempo, ein harter dreht dich und löscht die Kombo, die du aufgebaut hast, und ein Rempler hinten kann einen Gegner drehen. Die Pfützen in zwei Kurven haben weniger Grip, und die Auslaufzone neben der Straße ist langsam und rutschig. Fahr als Erster zwei Runden, um zu gewinnen.",
+      ],
+      tips: [
+        "Lenk etwas früher ein, tipp auf Drift und lenk in den Rutscher. Zu viel Winkel bremst; ein gleichmäßiger Winkel von 30 bis 40 Grad ist am schnellsten.",
+        "Heb dir das Nitro für die lange Start-Ziel-Gerade und den Ausgang der Haarnadel auf, dort wirkt es am längsten.",
+        "Überhol auf der Innenseite der Kurve. Ein Rempler an der hinteren Ecke dreht den Gegner, aber ein harter Treffer löscht auch deine Kombo.",
+        "Am Lernen? Drück „Zeig's mir“: Hops sagt die Kurven an und wann du driften und wann boosten solltest. Gecoachte Rennen sind Training und kommen nicht in die Bestenliste.",
+      ],
+      faq: [
+        ["Wie driftet man in Drift Racing?", "Halt Drift (am Computer die Leertaste) beim Einlenken und lenk weiter in die Kurve. Das Heck rutscht weg; bleib auf dem Gas und lenk, um den Winkel zu halten, dann lass Drift los und lenk gerade, damit die Reifen wieder greifen."],
+        ["Wofür ist das Nitro?", "Nitro gibt dir einen Tempostoß. Es füllt sich, während du driftest: Je mehr du rutschst, desto mehr Boost hast du. Tipp auf einer Geraden auf Boost (Umschalt); nach ein paar Sekunden ist es leer."],
+        ["Was passiert, wenn ich einen Unfall baue?", "Ein Wandtreffer kostet Tempo, je nachdem wie hart er war; ein harter oder schräger Treffer dreht das Auto, kostet Nitro und löscht deine Drift-Kombo. Autos rempeln sich auch an: Ein Stoß von hinten schiebt den Vordermann, ein Treffer an der hinteren Ecke kann ihn drehen."],
+        ["Ist Drift Racing kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+      ],
+    },
     tabletennis: {
       intro:
         "Spiel Tischtennis kostenlos online in einem Neon-Club: Laser, ein Publikum mit Leuchtstäben und ein leuchtender Tisch, in 3D von hinter deinem Schläger gesehen. Der Ball hat echte Höhe: Er springt auf dem Tisch auf, streift das Netz und geht ins Aus, jeder Punkt läuft also wie im echten Sport. Spiel Topspin, Unterschnitt und Seitenschnitt, füll die Power-Anzeige und schmetter. Kletter in der endlosen Tour gegen Gegner mit eigenem Stil nach oben oder spiel gegen Hops, die Schildkröte, auf Leicht, Mittel oder Schwer.",

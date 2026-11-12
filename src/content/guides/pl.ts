@@ -1043,6 +1043,29 @@ const pl: GuideSet = {
         ["Czy ta gra w ping ponga jest darmowa?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
       ],
     },
+    drift: {
+      intro:
+        "Zagraj w Drift Racing online za darmo: osiem aut, dwa okrążenia Midnight Circuit, neonowego toru ulicznego nocą, widzianego w 3D zza twojego auta. Driftuj w zakrętach, żeby zdobywać punkty i napełniać nitro, odpalaj turbo na prostych i trzymaj się z dala od ścian i innych aut, bo każde uderzenie kosztuje cię prędkość i combo. Ścigaj się z Hopsem i sześcioma rywalami na poziomie Łatwym, Średnim lub Trudnym, na telefonie albo komputerze.",
+      howTo: [
+        "Na telefonie gaz działa sam: skręcaj przyciskami ze strzałkami. Na komputerze ↑ to gaz, ↓ hamulec, a ← → skręt.",
+        "Przytrzymaj Drift (spacja na komputerze), wchodząc w zakręt, i dalej skręcaj do środka: tył ucieka, a auto przejeżdża bokiem. Puść i wyprostuj, żeby opony znów złapały przyczepność.",
+        "Drift daje punkty: większy kąt i większa prędkość dają więcej, a mnożnik rośnie, im dłużej trzymasz poślizg. Punkty dopisują się, gdy drift się kończy.",
+        "Drift napełnia też nitro. Na prostej dotknij Turbo (Shift), żeby nagle przyspieszyć.",
+        "Ściany i auta mają konsekwencje: uderzenie kosztuje prędkość, mocne obraca cię i kasuje uzbierane combo, a stuknięcie w tył może obrócić rywala. Kałuże w dwóch zakrętach mają mniejszą przyczepność, a pobocze przy torze jest wolne i śliskie. Przejedź dwa okrążenia pierwszy, żeby wygrać.",
+      ],
+      tips: [
+        "Wejdź w zakręt odrobinę wcześniej, dotknij Drift i skręcaj w poślizg. Za duży kąt hamuje; równe 30–40 stopni jest najszybsze.",
+        "Zachowaj nitro na długą prostą startową i wyjście z nawrotu, tam działa najdłużej.",
+        "Wyprzedzaj po wewnętrznej zakrętu. Stuknięcie rywala w tylny róg go obraca, ale mocne uderzenie kasuje też twoje combo.",
+        "Uczysz się? Naciśnij Naucz mnie: Hops zapowiada zakręty i podpowiada, kiedy driftować, a kiedy odpalić turbo. Wyścigi z pomocą to trening, więc nie trafiają do rankingu.",
+      ],
+      faq: [
+        ["Jak driftować w Drift Racing?", "Przytrzymaj Drift (spacja na komputerze), wchodząc w zakręt, i dalej skręcaj do środka. Tył auta zaczyna się ślizgać; trzymaj gaz i kontruj, żeby utrzymać kąt, a potem puść Drift i wyprostuj, żeby odzyskać przyczepność."],
+        ["Do czego służy nitro?", "Nitro daje nagły zastrzyk prędkości. Napełnia się podczas driftu, więc im więcej się ślizgasz, tym więcej masz turbo. Dotknij Turbo (Shift) na prostej; wyczerpuje się po kilku sekundach."],
+        ["Co się dzieje, gdy się rozbiję?", "Uderzenie w ścianę kosztuje prędkość zależnie od siły uderzenia, a mocne lub skośne uderzenie obraca auto, zabiera nitro i kasuje combo driftu. Auta też się zderzają: pchnięcie od tyłu przesuwa auto z przodu, a uderzenie w tylny róg może je obrócić."],
+        ["Czy Drift Racing jest darmowy?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+      ],
+    },
     tabletennis: {
       intro:
         "Zagraj w tenisa stołowego online za darmo w neonowym klubie: lasery, publiczność machająca świecącymi pałeczkami i lśniący stół, widziany w 3D zza twojej paletki. Piłka naprawdę leci w górę: odbija się od stołu, zahacza o siatkę i wypada na aut, więc każdy punkt rozgrywasz jak w prawdziwym sporcie. Graj topspinem, podcięciem i rotacją boczną, napełnij pasek mocy i zrób smecz. Wspinaj się w niekończącym się Turnieju przeciw rywalom z własnym stylem albo zagraj z żółwiem Hopsem na poziomie Łatwym, Średnim lub Trudnym.",

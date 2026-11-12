@@ -1042,6 +1042,29 @@ const it: GuideSet = {
         ["Questo gioco di ping pong è gratis?", "Sì. Gioca gratis nel browser da telefono, tablet o computer, senza scaricare nulla e senza account."],
       ],
     },
+    drift: {
+      intro:
+        "Gioca a Drift Racing online gratis: otto auto, due giri del Midnight Circuit, un circuito cittadino al neon di notte, visto in 3D da dietro la tua auto. Scivola nelle curve per fare punti drift e riempire il nitro, usa il turbo sui rettilinei e stai lontano dai muri e dalle altre auto, perché ogni colpo ti costa velocità e il combo. Sfida Hops e sei rivali a Facile, Medio o Difficile, da telefono o computer.",
+      howTo: [
+        "Sul telefono l'acceleratore è automatico: sterza con i tasti freccia. Sul computer usa ↑ per accelerare, ↓ per frenare e ← → per sterzare.",
+        "Tieni premuto Drift (Spazio sul computer) mentre entri in curva e continua a sterzare verso l'interno: il posteriore scivola e l'auto passa di traverso. Lascia e raddrizza per ritrovare aderenza.",
+        "Il drift dà punti: più angolo e più velocità valgono di più, e il moltiplicatore sale più a lungo tieni la scivolata. I punti si sommano quando il drift finisce.",
+        "Il drift riempie anche il nitro. Tocca Turbo (Maiusc) su un rettilineo per uno scatto di velocità.",
+        "Muri e auto hanno conseguenze: un colpo ti costa velocità, uno forte ti fa girare e cancella il combo che stavi costruendo, e un tocco dietro può far girare un rivale. Le pozzanghere di due curve hanno meno aderenza e la via di fuga a bordo pista è lenta e scivolosa. Chiudi per primo i due giri per vincere.",
+      ],
+      tips: [
+        "Entra in curva un po' prima, tocca Drift e sterza verso la scivolata. Troppo angolo ti rallenta: tra 30 e 40 gradi è il modo più veloce.",
+        "Tieni il nitro per il rettilineo di partenza e l'uscita del tornante, dove dura di più.",
+        "Sorpassa all'interno della curva. Toccare un rivale sull'angolo posteriore lo fa girare, ma un colpo forte cancella anche il tuo combo.",
+        "Stai imparando? Premi Insegnami: Hops ti annuncia le curve e ti dice quando fare drift e quando usare il turbo. Le gare con aiuto sono allenamento e non finiscono in classifica.",
+      ],
+      faq: [
+        ["Come si fa drift in Drift Racing?", "Tieni premuto Drift (Spazio sul computer) mentre entri in curva e continua a sterzare verso l'interno. Il posteriore scivola: resta sull'acceleratore e sterza per tenere l'angolo, poi lascia Drift e raddrizza per ritrovare aderenza."],
+        ["A cosa serve il nitro?", "Il nitro ti dà uno scatto di velocità. Si riempie mentre fai drift, quindi più scivoli, più turbo hai. Tocca Turbo (Maiusc) su un rettilineo; finisce dopo pochi secondi."],
+        ["Cosa succede se vado a sbattere?", "Colpire un muro ti costa velocità in base alla forza dell'urto, e un colpo forte o di traverso fa girare l'auto, ti fa perdere nitro e cancella il combo di drift. Anche le auto si urtano: una spinta da dietro sposta quella davanti e un tocco sull'angolo posteriore può farla girare."],
+        ["Drift Racing è gratis?", "Sì. Gioca gratis nel browser da telefono, tablet o computer, senza scaricare nulla e senza account."],
+      ],
+    },
     tabletennis: {
       intro:
         "Gioca a tennis da tavolo online gratis in un club al neon: laser, un pubblico che agita i braccialetti luminosi e un tavolo che brilla, visto in 3D da dietro la tua racchetta. La pallina ha un'altezza vera: rimbalza sul tavolo, tocca la rete ed esce, quindi ogni punto si gioca come nello sport vero. Dai topspin, backspin ed effetto laterale, riempi la barra della potenza e schiaccia. Scala il Tour senza fine contro avversari con il loro stile oppure sfida Hops la tartaruga a Facile, Medio o Difficile.",

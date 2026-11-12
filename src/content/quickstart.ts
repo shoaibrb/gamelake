@@ -483,6 +483,16 @@ const QUICK: Record<string, Quick> = {
     it: ["Scorri per muovere la racchetta. Tocca o premi Spazio per servire.", "Il bordo della racchetta apre l'angolo; muoviti mentre colpisci per farla curvare.", "Fai passare la pallina oltre l'altra racchetta. Vince chi arriva a 11 con 2 punti di vantaggio."],
     pl: ["Przesuwaj, by ruszać paletką. Dotknij lub naciśnij spację, by serwować.", "Krawędź paletki kieruje piłkę pod kątem; rusz nią przy uderzeniu, by podkręcić.", "Przebij piłkę obok drugiej paletki. Do 11, z przewagą 2 punktów."],
   },
+  drift: {
+    en: ["Steer with ◀ ▶ (← → on a computer); gas is automatic on phones.", "Hold Drift (Space) into a bend to slide and score; drifting fills Nitro.", "Boost on straights, keep off the walls, and finish two laps first."],
+    es: ["Gira con ◀ ▶ (← → en el ordenador); en el móvil acelera solo.", "Mantén Derrape (Espacio) en la curva para deslizarte y sumar; llena el nitro.", "Usa el turbo en las rectas, evita los muros y termina las dos vueltas el primero."],
+    pt: ["Vire com ◀ ▶ (← → no computador); no celular acelera sozinho.", "Segure Drift (Espaço) na curva para deslizar e pontuar; isso enche o nitro.", "Use o turbo nas retas, fuja dos muros e termine as duas voltas em primeiro."],
+    tr: ["◀ ▶ ile çevir (bilgisayarda ← →); telefonda gaz otomatik.", "Kaymak ve puan almak için virajda Drift'i (Space) basılı tut; nitro dolar.", "Düzlükte turbo bas, duvarlardan uzak dur, iki turu ilk sen bitir."],
+    fr: ["Tournez avec ◀ ▶ (← → sur ordinateur) ; sur téléphone, l'accélérateur est automatique.", "Maintenez Drift (Espace) dans le virage pour glisser et marquer ; ça remplit la nitro.", "Boostez dans les lignes droites, évitez les murs et bouclez deux tours en tête."],
+    de: ["Lenk mit ◀ ▶ (← → am Computer); am Handy gibt das Auto selbst Gas.", "Halt Drift (Leertaste) in der Kurve, um zu rutschen und zu punkten; das füllt Nitro.", "Boost auf den Geraden, meide die Wände und fahr als Erster zwei Runden."],
+    it: ["Sterza con ◀ ▶ (← → sul computer); sul telefono accelera da solo.", "Tieni Drift (Spazio) in curva per scivolare e fare punti; riempie il nitro.", "Usa il turbo sui rettilinei, evita i muri e chiudi per primo i due giri."],
+    pl: ["Skręcaj ◀ ▶ (← → na komputerze); na telefonie gaz działa sam.", "Przytrzymaj Drift (spacja) w zakręcie, żeby się ślizgać i punktować; to napełnia nitro.", "Odpalaj turbo na prostych, unikaj ścian i przejedź dwa okrążenia pierwszy."],
+  },
   tabletennis: {
     en: ["Slide to move your paddle. Tap or press Space to serve.", "Swipe up for topspin, down (even a little) for backspin, right or left to send it that way.", "Fill the power meter, then Smash. First to 11, win by 2."],
     es: ["Desliza para mover la pala. Toca o pulsa Espacio para sacar.", "Desliza arriba para liftado, abajo (aunque sea poco) para cortado, a un lado para mandarla hacia allí.", "Llena el medidor y remata. Gana quien llega a 11 con 2 de ventaja."],

@@ -1,0 +1,577 @@
+"use client";
+
+/**
+ * Drift Racing: eight cars, two laps of Midnight Circuit at night. Drift the bends to score and fill your
+ * Nitro, boost on the straights, and keep off the walls and other cars: hits cost speed and your combo.
+ * Physics in engine.ts, the circuit in track.ts, the 3D picture in scene.ts, the cars in car.ts.
+ */
+import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
+import type { Locale } from "@/lib/i18n";
+import { GameShell, Stat, type EndCard } from "../shared/GameShell";
+import { chrome } from "../shared/gameStrings";
+import type { Mood } from "../shared/Mascot";
+import { Particles, type ParticlesHandle } from "../shared/Particles";
+import { loadProfile, recordGame, type Profile } from "../shared/profile";
+import { haptic, unlock } from "../shared/sfx";
+import { useTableSize } from "../cards/useTableSize";
+import { BOT_SKILL, botInput, kmh, newRace, SPECS, speedOf, STEP, stepRace, LAPS, type Bot, type Input, type Race } from "./engine";
+import { buildTrack, MIDNIGHT, type Track } from "./track";
+import type { CarLook } from "./car";
+import { driftStrings } from "./strings";
+import s from "./drift.module.css";
+
+type Mode = "easy" | "medium" | "hard";
+type Status = "ready" | "count" | "racing" | "over";
+type Hud = {
+  place: number;
+  lap: number;
+  kmh: number;
+  combo: number;
+  mult: number;
+  score: number;
+  nitro: number;
+  boosting: boolean;
+  drifting: boolean;
+  wrong: boolean;
+  board: { id: number; name: string; score: number }[];
+  dots: { x: number; y: number; me: boolean }[];
+};
+
+const NAMES = ["Hops", "Nova", "Blaze", "Kite", "Rex", "Juno", "Vex"];
+const PAINTS = [0x3ef0ff, 0xffc21a, 0x9b6bff, 0xf2f2f2, 0x22c58b, 0xff7a1a, 0x1e6bff];
+const BODIES = ["hatch", "muscle", "gt", "hatch", "muscle", "gt", "hatch"] as const;
+const ME = 5; // grid slot: the player starts sixth of eight
+const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+
+export function Drift({ locale }: { locale: Locale }) {
+  const t = driftStrings[locale];
+  const c = chrome(locale);
+  const [mode, setMode] = useState<Mode>("medium");
+  const [status, setStatusState] = useState<Status>("ready");
+  const [count, setCount] = useState(0);
+  const [hud, setHud] = useState<Hud | null>(null);
+  const [mood, setMood] = useState<Mood>("idle");
+  const [quip, setQuip] = useState(t.quips.start[0]);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [end, setEnd] = useState<EndCard | null>(null);
+  const [touch, setTouch] = useState(false);
+  const [full, setFull] = useState(false);
+  const [teachOn, setTeachOn] = useState(false);
+  const [lesson, setLesson] = useState<string | null>(null);
+  const [pop, setPop] = useState<{ text: string; good: boolean; key: number } | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  const wrap = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const particles = useRef<ParticlesHandle>(null);
+  const size = useTableSize(wrap, true);
+  const g = useRef({
+    T: null as Track | null,
+    R: null as Race | null,
+    scene: null as import("./scene").DriftScene | null,
+    bots: [] as Bot[],
+    mode: "medium" as Mode,
+    status: "ready" as Status,
+    keys: { left: false, right: false, up: false, down: false, drift: false, nitro: false },
+    pads: { left: false, right: false, drift: false, nitro: false },
+    touch: false,
+    acc: 0,
+    last: 0,
+    countAt: 0,
+    place: ME + 1,
+    quipAt: 0,
+    teach: false,
+    coached: false,
+    lessonKey: "",
+    finished: false,
+    reduced: false,
+  });
+
+  const say = useCallback((m: Mood, text: string) => {
+    setMood(m);
+    setQuip(text);
+    g.current.quipAt = performance.now();
+  }, []);
+  const setStatus = (st: Status) => {
+    g.current.status = st;
+    setStatusState(st);
+  };
+
+  /** A new race: eight cars on the grid, the camera behind yours. */
+  const begin = useCallback(
+    (md: Mode) => {
+      const gg = g.current;
+      gg.mode = md;
+      gg.finished = false;
+      gg.coached = gg.teach;
+      gg.place = ME + 1;
+      setMode(md);
+      setEnd(null);
+      setStatus("ready");
+      setLesson(null);
+      if (!gg.T) gg.T = buildTrack(MIDNIGHT);
+      const specs = Array.from({ length: 8 }, (_, i) => (i === ME ? SPECS.gt : SPECS[BODIES[i < ME ? i : i - 1]]));
+      gg.R = newRace(gg.T, specs);
+      let seed = (Date.now() >>> 0) || 7;
+      const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const skill = BOT_SKILL[md];
+      gg.bots = gg.R.cars.map((_, i) => ({
+        // the front of the grid is quicker; easy fields are slower all round
+        skill: { ...skill, pace: skill.pace * (1.02 - i * 0.012) },
+        lane: (rand() - 0.5) * 6,
+        wobble: 0,
+        rand,
+      }));
+      say("idle", pick(t.quips.start));
+      syncHud();
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [say, t],
+  );
+
+  const looks = (): CarLook[] =>
+    Array.from({ length: 8 }, (_, i) => {
+      if (i === ME) return { body: "gt", paint: 0xff2d6f, accent: 0xffffff, caliper: 0xffc21a };
+      const k = i < ME ? i : i - 1;
+      return { body: BODIES[k], paint: PAINTS[k], caliper: 0xff2d6f };
+    });
+  const nameOf = (id: number) => (id === ME ? t.you : NAMES[id < ME ? id : id - 1]);
+
+  const syncHud = () => {
+    const gg = g.current;
+    const R = gg.R;
+    if (!R) return;
+    const me = R.cars[ME];
+    const place = R.order.indexOf(ME) + 1;
+    const T = R.T;
+    const p = T.S[me.ti];
+    // wrong way: driving against the track direction for a while
+    const wrong = speedOf(me) > 6 && Math.sin(me.h) * p.tx + Math.cos(me.h) * p.tz < -0.4;
+    setHud({
+      place,
+      lap: Math.min(LAPS, me.lap + 1),
+      kmh: kmh(speedOf(me)),
+      combo: Math.round(me.combo * me.mult),
+      mult: me.mult,
+      score: me.score,
+      nitro: me.nitro,
+      boosting: me.boosting,
+      drifting: me.drifting,
+      wrong,
+      board: R.order.slice(0, 4).concat(R.order.slice(0, 4).includes(ME) ? [] : [ME]).map((id) => ({ id, name: nameOf(id), score: R.cars[id].score })),
+      dots: R.cars.map((car) => ({ x: car.x, y: car.z, me: car.id === ME })),
+    });
+    if (gg.status === "racing" && place < gg.place && performance.now() - gg.quipAt > 2500) say("happy", pick(t.quips.pass));
+    gg.place = place;
+  };
+  const syncRef = useRef(syncHud);
+  syncRef.current = syncHud;
+
+  const finish = (place: number) => {
+    const gg = g.current;
+    const R = gg.R;
+    if (!R || gg.finished) return;
+    gg.finished = true;
+    setStatus("over");
+    const me = R.cars[ME];
+    const won = place === 1;
+    const p = profile ?? loadProfile();
+    const r = recordGame(p, { won, score: me.score, difficulty: `drift-${gg.mode}`, daily: null, practice: gg.coached, secs: Math.round(R.time) });
+    setProfile({ ...p });
+    if (won) {
+      particles.current?.fireworks();
+      haptic([20, 40, 20, 40, 60]);
+      say("win", pick(t.quips.win));
+    } else say(place <= 3 ? "happy" : "lost", pick(t.quips.lose));
+    const time = me.done ?? R.time;
+    const mm = Math.floor(time / 60);
+    const ss = (time % 60).toFixed(2).padStart(5, "0");
+    setTimeout(
+      () =>
+        setEnd({
+          result: won ? "won" : "lost",
+          title: won ? t.winTitle : place <= 3 ? t.podiumTitle(t.place(place)) : t.loseTitle(t.place(place)),
+          body: `${won ? t.winBody : t.loseBody}${gg.coached ? ` ${t.teach.practice}` : ""}`,
+          stars: place === 1 ? 3 : place === 2 ? 2 : place === 3 ? 1 : 0,
+          cells: [
+            { label: t.cPlace, value: `${t.place(place)} / 8` },
+            { label: t.cTime, value: `${mm}:${ss}` },
+            { label: t.cScore, value: me.score.toLocaleString(locale) },
+            { label: t.cBest, value: me.best.toLocaleString(locale) },
+          ],
+          xp: r.xpGained,
+          hats: r.newHats,
+          leveled: r.leveledUp,
+          newBest: r.newBestScore,
+          primary: { label: c.playAgain, onClick: () => begin(gg.mode) },
+        }),
+      1400,
+    );
+  };
+  const finishRef = useRef(finish);
+  finishRef.current = finish;
+
+  // ---- set up: profile, the 3D scene, the first race ----
+  useEffect(() => {
+    const gg = g.current;
+    setProfile(loadProfile());
+    gg.reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const tch = window.matchMedia("(pointer: coarse)").matches;
+    gg.touch = tch;
+    setTouch(tch);
+    begin("medium");
+    let off = false;
+    void import("./scene")
+      .then(({ DriftScene }) => {
+        if (off || !canvas.current || !gg.T) return;
+        try {
+          gg.scene = new DriftScene(canvas.current, gg.T, looks(), { phone: window.innerWidth < 640, reduced: gg.reduced });
+        } catch {
+          setFailed(true);
+        }
+      })
+      .catch(() => setFailed(true));
+    return () => {
+      off = true;
+      gg.scene?.dispose();
+      gg.scene = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // full screen
+  useEffect(() => {
+    const html = document.documentElement;
+    const check = () => setFull(html.classList.contains("gl-full"));
+    check();
+    const mo = new MutationObserver(check);
+    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
+    return () => mo.disconnect();
+  }, []);
+
+  // ---- the frame loop ----
+  useEffect(() => {
+    let raf = 0;
+    let hudAt = 0;
+    const frame = (now: number) => {
+      raf = requestAnimationFrame(frame);
+      const gg = g.current;
+      const R = gg.R;
+      const sc = gg.scene;
+      const dt = Math.min(0.05, Math.max(0, (now - (gg.last || now)) / 1000));
+      gg.last = now;
+      if (!R) return;
+      if (gg.status === "count") {
+        const left = 3 - Math.floor((now - gg.countAt) / 1000);
+        if (left <= 0) {
+          R.started = true;
+          setStatus("racing");
+          setCount(0);
+        } else setCount(left);
+      }
+      if (gg.status === "count" || gg.status === "racing" || gg.status === "over") {
+        gg.acc += dt;
+        let k = 0;
+        while (gg.acc >= STEP && k < 12) {
+          gg.acc -= STEP;
+          k++;
+          const inputs: Input[] = R.cars.map((car, i) => (i === ME ? (gg.status === "over" || car.done !== null ? botInput(R, car, gg.bots[i]) : playerInput()) : botInput(R, car, gg.bots[i])));
+          stepRace(R, inputs);
+        }
+        if (R.ev.length) {
+          for (const e of R.ev) {
+            if (e.t === "bank" && e.id === ME) {
+              setPop({ text: `+${e.points.toLocaleString()}${e.mult > 1 ? ` ×${e.mult}` : ""}`, good: true, key: now });
+              if (e.points > 1500 && now - gg.quipAt > 3000) say("happy", pick(t.quips.drift));
+            } else if (e.t === "lost" && e.id === ME) {
+              setPop({ text: t.lost, good: false, key: now });
+              haptic(30);
+            } else if ((e.t === "wall" && e.id === ME) || (e.t === "bump" && (e.a === ME || e.b === ME) && e.power > 7)) {
+              haptic(e.t === "wall" ? [30, 20, 30] : 20);
+              if (now - gg.quipAt > 2500) say("nervous", pick(t.quips.crash));
+            } else if (e.t === "finish" && e.id === ME) {
+              finishRef.current(e.place);
+            }
+          }
+          R.ev.length = 0;
+        }
+        // Teach me: call the bends ahead
+        if (gg.teach && gg.status === "racing") teachTick(R);
+      }
+      if (sc && canvas.current) {
+        const cv = canvas.current;
+        const w = cv.clientWidth;
+        const h = cv.clientHeight;
+        const cw = Math.round(w);
+        if (cv.dataset.w !== `${cw}x${h}`) {
+          cv.dataset.w = `${cw}x${h}`;
+          sc.resize(w, h);
+        }
+        sc.update(R, ME, dt);
+        sc.render();
+      }
+      if (now - hudAt > 90) {
+        hudAt = now;
+        syncRef.current();
+      }
+    };
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const playerInput = (): Input => {
+    const gg = g.current;
+    const k = gg.keys;
+    const p = gg.pads;
+    const steer = (k.left || p.left ? 1 : 0) - (k.right || p.right ? 1 : 0);
+    const gas = gg.touch ? (k.down ? 0 : 1) : k.up ? 1 : 0;
+    return { steer, throttle: gas, brake: k.down ? 1 : 0, drift: k.drift || p.drift, nitro: k.nitro || p.nitro };
+  };
+
+  const teachTick = (R: Race) => {
+    const gg = g.current;
+    const me = R.cars[ME];
+    const S = R.T.S;
+    const n = S.length;
+    let kMax = 0;
+    for (let i = 20; i < 70; i += 5) kMax = Math.max(kMax, Math.abs(S[(me.ti + i) % n].k));
+    let key = "";
+    let text = "";
+    if (kMax > 1 / 45 && speedOf(me) > 18) {
+      key = `bend${Math.floor(me.dist / 150)}`;
+      text = t.teach.bend;
+    } else if (kMax < 1 / 400 && me.nitro > 0.5) {
+      key = `str${Math.floor(me.dist / 300)}`;
+      text = t.teach.straight;
+    }
+    if (key && key !== gg.lessonKey) {
+      gg.lessonKey = key;
+      setLesson(text);
+      say("think", text);
+    }
+  };
+
+  const start = () => {
+    unlock();
+    const gg = g.current;
+    if (gg.status === "over") return begin(gg.mode);
+    if (gg.status !== "ready") return;
+    gg.countAt = performance.now();
+    gg.acc = 0;
+    gg.last = performance.now();
+    setStatus("count");
+    setCount(3);
+  };
+  const startRef = useRef(start);
+  startRef.current = start;
+
+  // keyboard
+  useEffect(() => {
+    const map: Record<string, keyof typeof g.current.keys> = {
+      ArrowLeft: "left", a: "left", A: "left",
+      ArrowRight: "right", d: "right", D: "right",
+      ArrowUp: "up", w: "up", W: "up",
+      ArrowDown: "down", s: "down", S: "down",
+      " ": "drift", Shift: "nitro", n: "nitro", N: "nitro",
+    };
+    const down = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (e.key === "Enter" && g.current.status === "ready") {
+        startRef.current();
+        e.preventDefault();
+        return;
+      }
+      const k = map[e.key];
+      if (!k) return;
+      if (g.current.status === "ready" && (k === "up" || k === "drift")) startRef.current();
+      g.current.keys[k] = true;
+      e.preventDefault();
+    };
+    const up = (e: KeyboardEvent) => {
+      const k = map[e.key];
+      if (k) g.current.keys[k] = false;
+    };
+    window.addEventListener("keydown", down);
+    window.addEventListener("keyup", up);
+    const blur = () => Object.keys(g.current.keys).forEach((k) => (g.current.keys[k as keyof typeof g.current.keys] = false));
+    window.addEventListener("blur", blur);
+    return () => {
+      window.removeEventListener("keydown", down);
+      window.removeEventListener("keyup", up);
+      window.removeEventListener("blur", blur);
+    };
+  }, []);
+
+  const pad = (k: keyof typeof g.current.pads, on: boolean) => (e: RPointerEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (on) {
+      unlock();
+      if (g.current.status === "ready") startRef.current();
+      try {
+        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+      } catch {
+        /* not capturable */
+      }
+    }
+    g.current.pads[k] = on;
+  };
+
+  const toggleTeach = () => {
+    const gg = g.current;
+    gg.teach = !gg.teach;
+    setTeachOn(gg.teach);
+    if (gg.teach) {
+      gg.coached = true;
+      setLesson(t.teach.hello);
+      say("think", t.teach.hello);
+    } else setLesson(null);
+  };
+
+  /* ---------- layout ---------- */
+  const phone = size.w > 0 && size.w < 640;
+  const fieldW = size.w || 360;
+  const fieldH = Math.round(
+    full ? Math.max(320, size.avail - (phone ? 120 : 150)) : phone ? Math.min(fieldW * 1.32, size.avail - 170) : Math.min(fieldW * 0.5625, size.avail - 230),
+  );
+  const modes = [
+    { id: "easy", label: c.easy },
+    { id: "medium", label: c.medium },
+    { id: "hard", label: c.hard },
+  ];
+  // the mini-map: the track outline once, scaled into a 100×100 box
+  const T = g.current.T;
+  const mapBox = (() => {
+    if (!T) return null;
+    const xs = T.S.map((p) => p.x);
+    const zs = T.S.map((p) => p.z);
+    const x0 = Math.min(...xs);
+    const z0 = Math.min(...zs);
+    const span = Math.max(Math.max(...xs) - x0, Math.max(...zs) - z0) || 1;
+    const k = 88 / span;
+    return { k, x0, z0, d: T.S.filter((_, i) => i % 6 === 0).map((p, i) => `${i ? "L" : "M"}${(6 + (p.x - x0) * k).toFixed(1)} ${(6 + (p.z - z0) * k).toFixed(1)}`).join(" ") + "Z" };
+  })();
+
+  return (
+    <GameShell
+      locale={locale}
+      scene="drift"
+      modes={modes}
+      mode={mode}
+      onMode={(md) => begin(md as Mode)}
+      stats={
+        <Stat label={t.cScore}>
+          <b>{(hud?.score ?? 0).toLocaleString(locale)}</b>
+        </Stat>
+      }
+      mood={mood}
+      quip={quip}
+      profile={profile}
+      onProfile={setProfile}
+      stageRef={stage}
+      end={end}
+      help={touch ? t.help : t.helpDesk}
+      lesson={teachOn ? lesson : null}
+      teach={{ onClick: toggleTeach, on: teachOn }}
+    >
+      <div ref={wrap} className={s.wrap}>
+        <div className={s.field} style={{ height: fieldH }} data-phone={phone ? "" : undefined}>
+          <canvas ref={canvas} className={s.canvas} role="img" aria-label={hud ? `${t.cPlace} ${hud.place}/8, ${t.lap} ${hud.lap}/${LAPS}` : t.tapStart} />
+          {failed && <div className={s.fail}>WebGL</div>}
+          {hud && (
+            <div className={s.hud} aria-hidden="true">
+              <div className={s.top}>
+                <div className={s.pos}>
+                  <b>{hud.place}</b>
+                  <span>/8</span>
+                </div>
+                <div className={s.lap}>
+                  <small>{t.lap}</small>
+                  <b>
+                    {hud.lap} / {LAPS}
+                  </b>
+                </div>
+              </div>
+              {hud.combo > 0 && (
+                <div className={s.combo}>
+                  <small>{t.drift}</small>
+                  <b>{hud.combo.toLocaleString(locale)}</b>
+                  {hud.mult > 1 && <i>×{hud.mult}</i>}
+                </div>
+              )}
+              {pop && (
+                <div key={pop.key} className={`${s.pop} ${pop.good ? s.good : s.bad}`}>
+                  {pop.text}
+                </div>
+              )}
+              {hud.wrong && <div className={s.wrong}>{t.wrongWay}</div>}
+              {!phone && (
+                <ol className={s.board}>
+                  {hud.board.map((b) => (
+                    <li key={b.id} className={b.id === ME ? s.meRow : undefined}>
+                      <i>{(g.current.R?.order.indexOf(b.id) ?? 0) + 1}</i>
+                      {b.name}
+                      <em>{b.score >= 1000 ? `${(b.score / 1000).toFixed(1)}K` : b.score}</em>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              <div className={s.speed}>
+                <b>{hud.kmh}</b>
+                <small>{t.kmh}</small>
+                <span className={s.nitro}>
+                  <i style={{ width: `${Math.round(hud.nitro * 100)}%` }} className={hud.boosting ? s.burn : undefined} />
+                </span>
+                <small>{t.nitro}</small>
+              </div>
+              {mapBox && !phone && (
+                <svg className={s.map} viewBox="0 0 100 100">
+                  <path d={mapBox.d} />
+                  {hud.dots.map((d, i) => (
+                    <circle key={i} cx={6 + (d.x - mapBox.x0) * mapBox.k} cy={6 + (d.y - mapBox.z0) * mapBox.k} r={d.me ? 3.6 : 2.4} className={d.me ? s.dotMe : undefined} />
+                  ))}
+                </svg>
+              )}
+            </div>
+          )}
+          {status === "count" && count > 0 && (
+            <div className={s.count} key={count}>
+              {count}
+            </div>
+          )}
+          {status === "racing" && hud && hud.lap === 1 && (g.current.R?.time ?? 9) < 0.9 && <div className={s.count}>{t.go}</div>}
+          {status === "ready" && (
+            <button type="button" className={s.start} onClick={start}>
+              {touch ? t.tapStart : t.keyStart}
+            </button>
+          )}
+          {touch && (status === "racing" || status === "count") && (
+            <div className={s.pads}>
+              <div className={s.side}>
+                <button type="button" className={s.pad} aria-label="◀" onPointerDown={pad("left", true)} onPointerUp={pad("left", false)} onPointerCancel={pad("left", false)} onContextMenu={(e) => e.preventDefault()}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+                </button>
+                <button type="button" className={s.pad} aria-label="▶" onPointerDown={pad("right", true)} onPointerUp={pad("right", false)} onPointerCancel={pad("right", false)} onContextMenu={(e) => e.preventDefault()}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+                </button>
+              </div>
+              <div className={s.side}>
+                <button type="button" className={`${s.pad} ${s.word}`} onPointerDown={pad("drift", true)} onPointerUp={pad("drift", false)} onPointerCancel={pad("drift", false)} onContextMenu={(e) => e.preventDefault()}>
+                  {t.drift}
+                </button>
+                <button type="button" className={`${s.pad} ${s.word} ${s.boost}`} disabled={!hud || hud.nitro < 0.05} onPointerDown={pad("nitro", true)} onPointerUp={pad("nitro", false)} onPointerCancel={pad("nitro", false)} onContextMenu={(e) => e.preventDefault()}>
+                  {t.boost}
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+      <Particles ref={particles} />
+    </GameShell>
+  );
+}
+

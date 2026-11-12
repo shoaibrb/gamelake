@@ -1045,6 +1045,29 @@ const es: GuideSet = {
         ["¿Este juego de ping pong es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
       ],
     },
+    drift: {
+      intro:
+        "Juega a Drift Racing gratis online: ocho coches, dos vueltas a Midnight Circuit, un circuito urbano de neón por la noche, visto en 3D desde detrás de tu coche. Derrapa en las curvas para sumar puntos y llenar el nitro, usa el turbo en las rectas y no te acerques a los muros ni a los demás coches, porque cada golpe te cuesta velocidad y el combo. Compite contra Hops y seis rivales en Fácil, Medio o Difícil, desde el móvil o el ordenador.",
+      howTo: [
+        "En el móvil el acelerador va solo: gira con los botones de flecha. En el ordenador usa ↑ para acelerar, ↓ para frenar y ← → para girar.",
+        "Mantén Derrape (Espacio en el ordenador) al entrar en la curva y sigue girando hacia ella: la parte trasera se va y el coche se desliza. Suelta y endereza para recuperar el agarre.",
+        "Derrapar da puntos: cuanto más ángulo y velocidad, más puntos, y el multiplicador sube cuanto más aguantas el derrape. Los puntos se suman al terminar el derrape.",
+        "Derrapar también llena el nitro. Pulsa Turbo (Mayús) en una recta para ganar velocidad de golpe.",
+        "Los muros y los coches tienen consecuencias: un golpe te quita velocidad, uno fuerte te hace trompear y borra el combo que llevabas, y un toque atrás puede hacer girar a un rival. Los charcos de dos curvas agarran menos y la escapatoria junto a la pista es lenta y resbaladiza. Termina las dos vueltas el primero para ganar.",
+      ],
+      tips: [
+        "Entra un poco antes en la curva, pulsa Derrape y gira hacia el deslizamiento. Demasiado ángulo te frena; entre 30 y 40 grados es lo más rápido.",
+        "Guarda el nitro para la recta de salida y la salida de la horquilla, donde dura más.",
+        "Adelanta por el interior de la curva. Tocar a un rival en la esquina trasera lo hace girar, pero un golpe fuerte también borra tu combo.",
+        "¿Estás aprendiendo? Pulsa Enséñame: Hops te avisa de las curvas y te dice cuándo derrapar y cuándo usar el turbo. Las carreras con ayuda son de práctica y no cuentan para la clasificación.",
+      ],
+      faq: [
+        ["¿Cómo se derrapa en Drift Racing?", "Mantén Derrape (Espacio en el ordenador) al entrar en la curva y sigue girando hacia ella. La parte trasera se desliza; mantén el acelerador y gira para aguantar el ángulo, luego suelta Derrape y endereza para recuperar el agarre."],
+        ["¿Para qué sirve el nitro?", "El nitro te da un golpe de velocidad. Se llena mientras derrapas, así que cuanto más te deslizas, más turbo tienes. Pulsa Turbo (Mayús) en una recta; se acaba a los pocos segundos."],
+        ["¿Qué pasa si choco?", "Chocar con un muro te quita velocidad según la fuerza del golpe, y un golpe fuerte o de lado te hace trompear, te quita nitro y borra el combo de derrape. Los coches también se golpean: un empujón por detrás desplaza al de delante y un toque en la esquina trasera puede hacerlo girar."],
+        ["¿Drift Racing es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
+      ],
+    },
     tabletennis: {
       intro:
         "Juega al tenis de mesa gratis online en un club de neón: láseres, un público agitando barras luminosas y una mesa que brilla, vista en 3D desde detrás de tu pala. La bola tiene altura de verdad: bota en la mesa, toca la red y se va fuera, así que cada punto se juega como en el deporte real. Dale liftado, cortado y efecto lateral, llena el medidor de potencia y remata. Sube por la Gira sin fin contra rivales con su propio estilo o juega contra Hops la tortuga en Fácil, Medio o Difícil.",

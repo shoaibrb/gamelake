@@ -18,6 +18,12 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Jouez au ping-pong gratuitement : des échanges arcade rapides sur le lac. Battez Hops en Facile, Moyen ou Difficile, jouez à deux ou en ligne.",
     },
   },
+  drift: {
+    en: {
+      title: "Drift Games: Play Drift Racing Online Free",
+      description: "Play Drift Racing free online: slide a 3D neon street circuit, fill your Nitro and race seven rivals. Crashes cost speed. Easy, Medium and Hard, no download.",
+    },
+  },
   tabletennis: {
     en: {
       title: "Table Tennis Game: Play 3D Table Tennis Online",

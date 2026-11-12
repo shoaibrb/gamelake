@@ -126,6 +126,19 @@ Ping Pong (id `pingpong`, /games/ping-pong-game/, lake cover) is the arcade game
 (`src/games/pingpong/`, its `live.ts` and the tables plugin are unchanged; a `?table=` link opens online). The three ping pong
 guides belong to Table Tennis 3D. Tune the AI with a bot (both sides) after engine changes: a human-like player should beat Easy, about tie Medium.
 
+## Drift Racing (12 Nov 2026)
+`src/games/drift/` (three.js, only in the drift chunk): `track.ts` (circuits: a closed centre line resampled every metre;
+surfaces from the centre: road to `hw`, kerb, run-off, wall at `hw + RUNOFF`; `patches` = puddles with less grip; Midnight
+Circuit ~1.8 km), `engine.ts` (arcade car physics at 120 Hz: the world velocity keeps its direction while the car turns and the
+tyres pull the sideways part away, so drifts happen; Drift button starts a slide, throttle + steer hold it, angle self-limits;
+drifting scores angle × speed with a combo ×1–5 and fills Nitro; walls and car-to-car contacts (two circles a car, impulses,
+spin from where they touched) cost speed, Nitro and the combo; bots `botInput` with `BOT_SKILL`), `car.ts` (procedural cars:
+lofted body with wheel arches, glass cabin with painted roof, lights, wing, detailed wheels; `mergeByMaterial` keeps draw calls
+low), `scene.ts` (the circuit built from the same samples, neon walls, street lights, skyline merged per material, smoke, skid
+marks, sparks, chase camera), `Drift.tsx` (Easy/Medium/Hard vs 7 bots, 2 laps, phone pads ◀ ▶ Drift Boost with auto gas).
+Cover is a render of the real scene. New circuits (desert, snow, mountain) = a new `CircuitDef` + its own scene theme; terrain
+grip/drag per surface. Online (planned): each browser runs its own car and sends it; contacts resolved on each side.
+
 ## Mini Golf (Lake Course, 3D)
 Since Nov 2026 the main game is the 3D "Lake Course" (`src/games/minigolf/lake/`, three.js + clipper-lib, loaded only in the
 minigolf chunk): `engine.ts` (deterministic physics: pieces = centre lines with widths and heights, rails are their rounded edge;

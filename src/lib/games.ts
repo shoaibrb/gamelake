@@ -2,6 +2,7 @@ import type { Locale } from "./i18n";
 import { coupleGames, coupleIds } from "./coupleGames";
 
 export type GameArt =
+  | "drift"
   | "tabletennis"
   | "crossword"
   | "sudoku"
@@ -99,6 +100,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "rivercrossing",
   "minigolf",
   "tabletennis",
+  "drift",
   "brickbreaker",
   "pinball",
   "whackamole",
@@ -995,6 +997,23 @@ export const games: Game[] = [
       de: "Arcade-Ping-Pong am See: schlag Hops, spiel zu zweit oder online.",
       it: "Ping pong arcade sul lago: batti Hops, gioca con un amico o online.",
       pl: "Zręcznościowy ping pong nad jeziorem: pokonaj Hopsa, zagraj z kumplem lub online.",
+    },
+  },
+  {
+    id: "drift",
+    art: "drift",
+    category: "arcade",
+    name: { en: "Drift Racing", es: "Drift Racing", pt: "Drift Racing", tr: "Drift Yarışı", fr: "Drift Racing", de: "Drift Racing", it: "Drift Racing", pl: "Drift Racing" },
+    slug: { en: "drift-games", es: "juego-de-drift", pt: "jogo-de-drift", tr: "drift-oyunu", fr: "jeu-de-drift", de: "drift-spiel", it: "gioco-di-drift", pl: "gra-drift" },
+    blurb: {
+      en: "Drift a neon street circuit at night, boost and race seven rivals.",
+      es: "Derrapa en un circuito urbano de neón, usa el turbo y gana a siete rivales.",
+      pt: "Faça drift num circuito urbano neon, use o turbo e vença sete rivais.",
+      tr: "Gece neon şehir pistinde drift yap, turbo bas ve yedi rakibi geç.",
+      fr: "Driftez sur un circuit urbain néon, boostez et battez sept rivaux.",
+      de: "Drifte nachts über einen Neon-Stadtkurs, zünde Nitro und schlag sieben Gegner.",
+      it: "Fai drift su un circuito cittadino al neon, usa il turbo e batti sette rivali.",
+      pl: "Driftuj nocą po neonowym torze ulicznym, odpalaj nitro i pokonaj siedmiu rywali.",
     },
   },
   {

@@ -1044,6 +1044,29 @@ const tr: GuideSet = {
         ["Bu ping pong oyunu ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez."],
       ],
     },
+    drift: {
+      intro:
+        "Drift Yarışı'nı ücretsiz online oyna: sekiz araba, gece neon ışıklı bir şehir pisti olan Midnight Circuit'te iki tur, hepsi arabanın arkasından 3D görünümde. Drift puanı toplamak ve nitronu doldurmak için virajlarda kay, düzlüklerde turbo bas, duvarlardan ve diğer arabalardan uzak dur; çünkü her çarpma hızına ve kombona mal olur. Hops ve altı rakiple Kolay, Orta ya da Zor seviyede, telefondan ya da bilgisayardan yarış.",
+      howTo: [
+        "Telefonda gaz otomatik: ok tuşlarıyla direksiyonu çevir. Bilgisayarda gaz için ↑, fren için ↓, direksiyon için ← → kullan.",
+        "Virajı dönerken Drift'i (bilgisayarda Space) basılı tut ve virajın içine çevirmeye devam et: arka kayar ve araba virajdan kayarak geçer. Bırak ve düzelt, araba yeniden yol tutar.",
+        "Drift puan getirir: açı ve hız arttıkça puan artar, kaymayı ne kadar uzun tutarsan çarpan o kadar yükselir. Puanlar drift bitince eklenir.",
+        "Drift nitroyu da doldurur. Bir düzlükte hız patlaması için Turbo'ya (Shift) bas.",
+        "Duvarların ve arabaların sonuçları vardır: çarpma hız kaybettirir, sert bir çarpma seni döndürür ve biriktirdiğin komboyu siler, arkadan bir dokunuş rakibi döndürebilir. İki virajdaki su birikintileri daha az yol tutar, pistin yanındaki kaçış alanı yavaş ve kaygandır. Kazanmak için iki turu ilk sen bitir.",
+      ],
+      tips: [
+        "Virajı biraz erken dön, Drift'e bas ve kaymaya doğru çevir. Fazla açı hızını keser; 30-40 derece en hızlısıdır.",
+        "Nitroyu uzun start düzlüğüne ve keskin virajın çıkışına sakla, orada en uzun etkiyi verir.",
+        "Virajın iç tarafından geç. Rakibe arka köşesinden dokunmak onu döndürür ama sert bir çarpma senin komboyu da siler.",
+        "Öğreniyor musun? Öğret'e bas: Hops virajları söyler, ne zaman drift yapacağını ve ne zaman turbo basacağını anlatır. Yardımlı yarışlar alıştırmadır, sıralamaya girmez.",
+      ],
+      faq: [
+        ["Drift Yarışı'nda nasıl drift yapılır?", "Virajı dönerken Drift'i (bilgisayarda Space) basılı tut ve virajın içine çevirmeye devam et. Arabanın arkası kayar; gazı açık tut ve açıyı korumak için direksiyonu ayarla, sonra Drift'i bırakıp düzelt."],
+        ["Nitro ne işe yarar?", "Nitro hız patlaması verir. Drift yaptıkça dolar; ne kadar çok kayarsan o kadar turbon olur. Bir düzlükte Turbo'ya (Shift) bas; birkaç saniyede biter."],
+        ["Çarparsam ne olur?", "Duvara çarpmak, çarpmanın sertliğine göre hız kaybettirir; sert ya da yandan bir çarpma arabayı döndürür, nitro harcatır ve drift kombonu siler. Arabalar da birbirine çarpar: arkadan itmek öndekini savurur, arka köşeye dokunmak onu döndürebilir."],
+        ["Drift Yarışı ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez."],
+      ],
+    },
     tabletennis: {
       intro:
         "Neon bir kulüpte ücretsiz online masa tenisi oyna: lazerler, ışıklı çubuklar sallayan bir seyirci kalabalığı ve parlayan bir masa, hepsi raketinin arkasından 3D görünümde. Topun gerçek bir yüksekliği var: masada seker, fileye takılır ve dışarı çıkar, yani her sayı gerçek spordaki gibi oynanır. Topspin, backspin ve yan falso ver, güç göstergesini doldur ve smaç at. Kendi tarzı olan rakiplere karşı sonu olmayan Tur'da yüksel ya da Kolay, Orta veya Zor seviyede kaplumbağa Hops'la oyna.",

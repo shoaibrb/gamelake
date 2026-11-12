@@ -1044,6 +1044,29 @@ const fr: GuideSet = {
         ["Ce jeu de ping-pong est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
       ],
     },
+    drift: {
+      intro:
+        "Jouez à Drift Racing gratuitement en ligne : huit voitures, deux tours de Midnight Circuit, un circuit urbain néon la nuit, vu en 3D depuis derrière votre voiture. Glissez dans les virages pour marquer des points de drift et remplir la nitro, boostez dans les lignes droites et évitez les murs et les autres voitures, car chaque choc vous coûte de la vitesse et votre combo. Affrontez Hops et six rivaux en Facile, Moyen ou Difficile, sur téléphone ou ordinateur.",
+      howTo: [
+        "Sur téléphone, l'accélérateur est automatique : tournez avec les flèches. Sur ordinateur, ↑ pour accélérer, ↓ pour freiner et ← → pour tourner.",
+        "Maintenez Drift (Espace sur ordinateur) en entrant dans le virage et continuez à braquer : l'arrière décroche et la voiture glisse. Relâchez et redressez pour retrouver l'adhérence.",
+        "Drifter rapporte des points : plus d'angle et plus de vitesse rapportent plus, et le multiplicateur grimpe tant que vous tenez la glisse. Les points sont comptés à la fin du drift.",
+        "Drifter remplit aussi la nitro. Touchez Turbo (Maj) dans une ligne droite pour un coup d'accélérateur.",
+        "Les murs et les voitures ont des conséquences : un choc coûte de la vitesse, un gros choc vous fait partir en tête-à-queue et efface votre combo, et une touchette à l'arrière peut faire tourner un rival. Les flaques de deux virages adhèrent moins, et le dégagement au bord de la piste est lent et glissant. Bouclez les deux tours en tête pour gagner.",
+      ],
+      tips: [
+        "Entrez un peu plus tôt dans le virage, touchez Drift et braquez dans la glisse. Trop d'angle vous freine : 30 à 40 degrés, c'est le plus rapide.",
+        "Gardez la nitro pour la ligne droite de départ et la sortie de l'épingle, là où elle dure le plus longtemps.",
+        "Dépassez à l'intérieur du virage. Toucher un rival à l'angle arrière le fait tourner, mais un gros choc efface aussi votre combo.",
+        "Vous débutez ? Appuyez sur Apprends-moi : Hops annonce les virages et vous dit quand drifter et quand booster. Les courses guidées sont de l'entraînement et ne vont pas au classement.",
+      ],
+      faq: [
+        ["Comment drifter dans Drift Racing ?", "Maintenez Drift (Espace sur ordinateur) en entrant dans le virage et continuez à braquer vers l'intérieur. L'arrière glisse : restez sur l'accélérateur et braquez pour tenir l'angle, puis relâchez Drift et redressez pour retrouver l'adhérence."],
+        ["À quoi sert la nitro ?", "La nitro donne un coup de vitesse. Elle se remplit pendant que vous driftez : plus vous glissez, plus vous avez de turbo. Touchez Turbo (Maj) dans une ligne droite ; elle s'épuise en quelques secondes."],
+        ["Que se passe-t-il si je percute quelque chose ?", "Toucher un mur coûte de la vitesse selon la force du choc, et un choc violent ou de biais fait tourner la voiture, fait perdre de la nitro et efface le combo de drift. Les voitures se percutent aussi : une poussée par l'arrière déplace la voiture de devant, et une touchette à l'angle arrière peut la faire tourner."],
+        ["Drift Racing est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
+      ],
+    },
     tabletennis: {
       intro:
         "Jouez au tennis de table gratuitement en ligne dans un club néon : des lasers, un public qui agite des bâtons lumineux et une table qui brille, vue en 3D depuis derrière votre raquette. La balle a une vraie hauteur : elle rebondit sur la table, touche le filet et sort, donc chaque point se joue comme dans le vrai sport. Donnez du lift, du coupé et de l'effet latéral, remplissez la jauge de puissance et smashez. Grimpez dans la Tournée sans fin face à des adversaires au style bien à eux ou affrontez Hops la tortue en Facile, Moyen ou Difficile.",
