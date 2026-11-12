@@ -1024,13 +1024,35 @@ const tr: GuideSet = {
     },
     pingpong: {
       intro:
-        "Neon bir kulüpte ücretsiz online masa tenisi oyna: lazerler, ışıklı çubuklar sallayan bir seyirci kalabalığı ve parlayan bir masa, hepsi raketinin arkasından 3D görünümde. Topun gerçek bir yüksekliği var: masada seker, fileye takılır ve dışarı çıkar, yani her sayı gerçek spordaki gibi oynanır. Topspin, backspin ve yan falso ver, güç göstergesini doldur ve smaç at. Kendi tarzı olan rakiplere karşı sonu olmayan Tur'da yüksel, Kolay, Orta ya da Zor seviyede kaplumbağa Hops'la oyna veya göldeki arcade oyunu Klasik'i seç; orada aynı cihazda 2 oyuncu ve Çevrimiçi de var.",
+        "Ücretsiz online ping pong oyna: gölde yüzen bir masada, yukarıdan görünen hızlı arcade ralliler. Raketini kaydır, kenarıyla topa açı ver, vururken kavis çizdir ve top rakibin raketini geçince sayıyı al. Kaplumbağa Hops'a karşı Kolay, Orta ya da Zor seviyede, aynı cihazda bir arkadaşınla ya da çevrim içi oyna. Masada seken top ve falsolarla gerçek sporu mu istiyorsun? Masa Tenisi 3D'yi dene.",
+      howTo: [
+        "Raketini masanın kendi tarafında kaydır: telefonda herhangi bir yerde sürükle, bilgisayarda fareyi (ya da W/S, ↑/↓) kullan. Servis için dokun, tıkla ya da Boşluk'a bas.",
+        "Topu raketinle karşıla. Orta topu düz geri yollar; top kenara ne kadar yakın değerse açı o kadar geniş olur.",
+        "Vururken raketini oynatırsan top kavis çizer. Ralli uzadıkça hızlanır.",
+        "Top rakibin raketini geçince sayıyı alırsın. 2 sayı farkla 11'e ilk ulaşan kazanır; servis her 2 sayıda bir, 10–10'dan sonra her sayıda el değiştirir.",
+      ],
+      tips: [
+        "Topu köşelere yollamak için kenarla vur, sonrakini diğer tarafa nişanla.",
+        "Vururken raketi oynatmak topu rakibin raketinden uzağa büker: sayı bitirmek için harika, sıkıştığında riskli.",
+        "Vuruşlar arasında kendi tarafının ortasına dön, böylece iki tarafa da yetişirsin.",
+        "Öğreniyor musun? Öğret'e bas, Hops topun nereye gittiğini ve raketini nereye koyacağını gösterir. Yardımlı oyunlar alıştırmadır, sıralamaya girmez.",
+      ],
+      faq: [
+        ["Online ping pong nasıl oynanır?", "Raketini topa doğru kaydır ve topu rakibinin yanından geçir. Raketin kenarı topa açı verir, vururken raketi oynatmak topa kavis çizdirir. Top öteki raketi geçince sayıyı alırsın; 2 sayı farkla 11'e ilk ulaşan kazanır."],
+        ["Arkadaşımla ping pong oynayabilir miyim?", "Evet. Bir cihazı paylaşmak için 2 oyuncu'yu seç: telefonda 1. oyuncu alt yarıda, 2. oyuncu üst yarıda sürükler; bilgisayarda 1. oyuncu W ve S, 2. oyuncu ok tuşlarını kullanır. Ya da Çevrimiçi'ni, sonra Arkadaşınla oyna'yı seçip bağlantıyı gönder; Hızlı eşleşme sana rastgele bir rakip bulur."],
+        ["Ping Pong ile Masa Tenisi 3D arasındaki fark ne?", "Ping Pong yukarıdan görünen hızlı arcade oyunudur: top masada sekmez, öteki raketi geçince sayı olur. Masa Tenisi 3D ise neon bir kulüpte, raketinin arkasından görünen gerçek spordur: sekmeler, file, topspin, backspin, yan falso ve rakiplerle dolu bir Tur."],
+        ["Bu ping pong oyunu ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez."],
+      ],
+    },
+    tabletennis: {
+      intro:
+        "Neon bir kulüpte ücretsiz online masa tenisi oyna: lazerler, ışıklı çubuklar sallayan bir seyirci kalabalığı ve parlayan bir masa, hepsi raketinin arkasından 3D görünümde. Topun gerçek bir yüksekliği var: masada seker, fileye takılır ve dışarı çıkar, yani her sayı gerçek spordaki gibi oynanır. Topspin, backspin ve yan falso ver, güç göstergesini doldur ve smaç at. Kendi tarzı olan rakiplere karşı sonu olmayan Tur'da yüksel ya da Kolay, Orta veya Zor seviyede kaplumbağa Hops'la oyna.",
       howTo: [
         "Raketini sağa sola ve ileri geri oynat: öne çıkmak için yukarı, geri çekilmek için aşağı kaydır (telefonda ekranın herhangi bir yerinde sürükle; bilgisayarda fareyle ya da ok tuşlarıyla). Raket, sekmeden sonra topla nerede buluşursa orada vurur; topu erken karşılamak için öne çık. Servis için dokun, tıkla ya da Boşluk'a bas.",
         "Topa, filenin öbür tarafında sekecek şekilde vur. Raketin ortası güvenli bir dönüştür; kenarı topu açığa gönderir ve masayı ıskalatabilir.",
-        "Falso vuruş hareketinden gelir: topspin için raketi topa doğru ileri it (yukarı kaydır ya da ↑'yi basılı tut), top daha hızlı, alçak ve derin gider; backspin için geri çek (↓), top daha yavaş, yüksek ve kısa gider. Vururken raketi yana oynatırsan top kavis çizer.",
+        "Falso vuruş hareketinden gelir: topspin için raketi topa doğru ileri it (yukarı kaydır ya da ↑'yi basılı tut), top daha hızlı, alçak ve derin gider; backspin için geri çek (↓), top daha yavaş, yüksek ve kısa gider. Vururken sağa ya da sola kaydırırsan top yan falsoyla o tarafa gider ve havada kavis çizer; biraz geri çekmek bile backspin verir.",
         "Vuruşun fileye takılır, dışarı çıkar ya da masaya düşmezse veya top senin tarafında iki kez sekerse sayıyı kaybedersin. Yüksek bir topa sert vurarak smaç atabilirsin; bir rallideki dönüşlerin ayrıca güç göstergesini doldurur: dolunca SMAÇ'a dokun (ya da S'ye bas), sıradaki vuruşun hızlı ve derin bir smaç olur.",
-        "Setler 11 sayıya kadar oynanır ve 2 farkla kazanmak gerekir. Servis her 2 sayıda bir, 10–10'dan sonra her sayıda el değiştirir. Tur, Kolay, Orta ya da Zor'u seç; arcade oyunu için Klasik, 2 oyuncu ve Çevrimiçi var.",
+        "Setler 11 sayıya kadar oynanır ve 2 farkla kazanmak gerekir. Servis her 2 sayıda bir, 10–10'dan sonra her sayıda el değiştirir. Tur'u ya da Hops'a karşı Kolay, Orta veya Zor'u seç.",
       ],
       tips: [
         "Zor durumdayken raketin ortasını kullan. Kenar sayıyı bitirmek içindir: topu açığa gönderir ama topların masanın dışına gitmesinin sebebi de odur.",
@@ -1043,10 +1065,8 @@ const tr: GuideSet = {
       faq: [
         ["Online masa tenisi nasıl oynanır?", "Raketini topa doğru kaydır ve topa öbür tarafta sekecek şekilde vur. Güvenli bir dönüş için raketin ortasını, açığa oynamak için kenarını kullan; falso için vururken raketi ileri it ya da geri çek. Rakibin ıskaladığında, fileye vurduğunda ya da top dışarı çıktığında sayı senindir; 2 sayı farkla 11'e ilk ulaşan kazanır."],
         ["Ping pong ile masa tenisi aynı şey mi?", "Evet. Masa tenisi sporun resmi adı, ping pong ise günlük dildeki adıdır; kurallar aynıdır. Bu oyun da o kurallara uyar: top öbür tarafta sekmeli, senin tarafında iki sekme sayıyı kaybettirir, setler 11'e kadar oynanır ve servis her 2 sayıda bir değişir."],
-        ["Topa nasıl falso verilir?", "Falso vuruş hareketinden gelir. Topspin için vururken raketi topa doğru ileri it (yukarı kaydır ya da ↑'yi basılı tut): top daha hızlı, alçak ve derin gider. Backspin için geri çek (↓): daha yavaş, yüksek bir kavisle ve kısa gider. Vururken raketi yana oynatırsan top kavis çizer."],
+        ["Topa nasıl falso verilir?", "Falso vuruş hareketinden gelir. Topspin için vururken raketi topa doğru ileri it (yukarı kaydır ya da ↑'yi basılı tut): top daha hızlı, alçak ve derin gider. Backspin için geri çek (↓): daha yavaş, yüksek bir kavisle ve kısa gider. Vururken sağa ya da sola kaydırırsan top yan falsoyla kavis çizerek o tarafa gider."],
         ["Tur nedir?", "Sonu olmayan bir rakip merdiveni: penguen Pip her şeyden biraz oynar, yengeç Pinch her vuruşu falsolu atar, baykuş Hoot her şeyi geri çevirir, kurbağa Zap yüksek toplara smaç atar ve ilerleyen maçlarda tilki Dash kısa stop toplar oynar. Her 5. maç 3 setin en iyisi üzerinden oynanan patron DJ Octo maçıdır. Yükseldikçe rakipler güçlenir; her galibiyet 1 ila 3 yıldız getirir (rakip set başına ortalama 3 ya da daha az sayı alırsa 3, 6 ya da daha az alırsa 2) ve Tur haritasında ulaştığın her maçı yeniden oynayabilirsin."],
-        ["Klasik mod nedir?", "Gölde yüzen bir masada yukarıdan görülen asıl arcade oyunu. Top masada sekmez: raketini kaydırırsın, kenar topa açı verir, kaydırarak vurmak kavis verir ve top öbür raketi geçince sayı alırsın. Klasik'te Hops'a karşı oynarsın; 2 oyuncu ve Çevrimiçi sekmeleri de aynı arcade oyununu kullanır."],
-        ["Arkadaşımla masa tenisi oynayabilir miyim?", "Evet, arcade oyununda. Tek cihazı paylaşmak için 2 oyuncu'yu seç: telefonda 1. oyuncu alt yarıda, 2. oyuncu üst yarıda sürükler; bilgisayarda 1. oyuncu W ve S, 2. oyuncu ok tuşlarını kullanır. Ya da Çevrimiçi'ni, sonra Arkadaşınla oyna'yı seç ve bağlantıyı gönder; Hızlı eşleşme sana rastgele bir rakip bulur."],
         ["Bu masa tenisi oyunu ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez. Kulübün kendi müziği var ve tam ekran masayı büyütür."],
       ],
     },

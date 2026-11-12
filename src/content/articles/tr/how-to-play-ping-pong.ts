@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   source: "how-to-play-ping-pong",
   slug: "masa-tenisi-kurallari",
-  game: "pingpong",
+  game: "tabletennis",
   title: "Masa Tenisi Kuralları: Nasıl Oynanır, Sayı ve Servis",
   seoTitle: "Masa Tenisi Kuralları: Sayı ve Servis | GameLake",
   description:
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "GameLake'teki oyun da bu kurallara uyar: top öbür tarafta sekmeli, fileye ya da masanın dışına giden vuruş sayıyı kaybettirir, senin tarafında iki sekme de öyle. Yalnızca Klasik sekmesi daha basit arcade sürümünü korur; orada top doğrudan sana gelir ve öbür raketi geçince sayı alırsın.",
+          text: "GameLake'teki oyun da bu kurallara uyar: top öbür tarafta sekmeli, fileye ya da masanın dışına giden vuruş sayıyı kaybettirir, senin tarafında iki sekme de öyle. Yalnızca ayrı arcade oyunumuz Ping Pong daha basit sürümü korur; orada top doğrudan sana gelir ve öbür raketi geçince sayı alırsın.",
         },
       ],
     },
@@ -142,7 +142,7 @@ const article: TranslatedArticle = {
             "**Raket**: raketin ortası güvenli bir dönüştür; kenarı topu açığa gönderir ve masayı ıskalatabilir.",
             "**Falso**: vururken raketi topa doğru ileri it, topspin olur: daha hızlı, alçak ve derin gider; geri çek, backspin olur: daha yavaş, daha yüksek bir kavisle ve kısa gider. Vururken raketi yana oynatırsan top kavis çizer.",
             "**Smaç**: yüksek bir topa sert vurursan smaç olur. Bir rallideki dönüşlerin ayrıca güç göstergesini doldurur; dolunca SMAÇ'a dokun (ya da S'ye bas), sıradaki vuruşun hızlı ve derin bir smaç olur.",
-            "**Modlar**: kendi tarzı olan rakiplerden oluşan ve her 5. maçta bir patronun çıktığı Tur; Hops'a karşı Kolay, Orta ya da Zor; ve göldeki arcade oyunu Klasik, aynı cihazda 2 oyuncu ve Çevrimiçi ile.",
+            "**Modlar**: kendi tarzı olan rakiplerden oluşan ve her 5. maçta bir patronun çıktığı Tur; Hops'a karşı Kolay, Orta ya da Zor.",
           ],
         },
         {

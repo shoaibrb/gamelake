@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   source: "ping-pong-vs-table-tennis",
   slug: "ping-pong-ou-tennis-de-table",
-  game: "pingpong",
+  game: "tabletennis",
   title: "Ping-pong ou tennis de table : quelle différence ?",
   seoTitle: "Ping-pong ou tennis de table : la différence | GameLake",
   description:
@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Quel que soit le nom que vous lui donnez, vous pouvez jouer tout de suite dans votre navigateur : le [jeu de ping-pong de GameLake](/fr/jeux/jeu-de-ping-pong/) est du vrai tennis de table dans un club néon, vu en 3D depuis derrière votre raquette. La balle rebondit sur la table, peut toucher le filet ou sortir, et vous donnez du lift, du coupé et de l'effet latéral, puis remplissez une jauge pour smasher. Grimpez dans la Tournée face à des adversaires au style bien à eux, affrontez Hops en Facile, Moyen ou Difficile, ou passez à Classique, le jeu d'arcade sur le lac, avec 2 joueurs sur le même appareil et En ligne. Le décompte est le vrai : en 11 points, 2 points d'écart, deux services chacun.",
+          text: "Quel que soit le nom que vous lui donnez, vous pouvez jouer tout de suite dans votre navigateur : le [jeu de ping-pong de GameLake](/fr/jeux/jeu-de-ping-pong/) est du vrai tennis de table dans un club néon, vu en 3D depuis derrière votre raquette. La balle rebondit sur la table, peut toucher le filet ou sortir, et vous donnez du lift, du coupé et de l'effet latéral, puis remplissez une jauge pour smasher. Grimpez dans la Tournée face à des adversaires au style bien à eux ou affrontez Hops en Facile, Moyen ou Difficile. Le décompte est le vrai : en 11 points, 2 points d'écart, deux services chacun.",
         },
         {
           type: "diagram",

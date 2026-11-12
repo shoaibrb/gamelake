@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   source: "how-to-play-ping-pong",
   slug: "reglas-del-ping-pong",
-  game: "pingpong",
+  game: "tabletennis",
   title: "Reglas del ping pong: cómo se juega, se puntúa y se saca",
   seoTitle: "Reglas del ping pong: puntos, saque y cómo jugar | GameLake",
   description:
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "El juego de GameLake también sigue estas reglas: la bola tiene que botar al otro lado, un golpe a la red o fuera de la mesa pierde el punto, y dos botes en tu lado también. Solo la pestaña Clásico mantiene la versión arcade más sencilla, en la que la bola te llega directa y marcas cuando pasa la otra pala.",
+          text: "El juego de GameLake también sigue estas reglas: la bola tiene que botar al otro lado, un golpe a la red o fuera de la mesa pierde el punto, y dos botes en tu lado también. Solo Ping Pong, nuestro juego arcade aparte, mantiene la versión arcade más sencilla, en la que la bola te llega directa y marcas cuando pasa la otra pala.",
         },
       ],
     },
@@ -142,7 +142,7 @@ const article: TranslatedArticle = {
             "**Pala**: el centro de la pala es una devolución segura; el borde manda la bola abierta y puede sacarla de la mesa.",
             "**Efecto**: empuja la pala hacia delante contra la bola al golpear para liftado, más rápido, bajo y profundo; tira hacia atrás para cortado, más lento, con más parábola y corto. Si mueves la pala de lado al golpear, la bola se curva.",
             "**Remate**: golpea fuerte una bola alta y la rematas. Además, tus devoluciones en un peloteo llenan un medidor de potencia: cuando está lleno, toca REMATE (o pulsa S) y tu siguiente golpe es un remate rápido y profundo.",
-            "**Modos**: la Gira, una escalera de rivales con su propio estilo y un jefe cada 5 partidos; Fácil, Medio o Difícil contra Hops; y Clásico, el juego arcade del lago, con 2 jugadores en el mismo dispositivo y En línea.",
+            "**Modos**: la Gira, una escalera de rivales con su propio estilo y un jefe cada 5 partidos; Fácil, Medio o Difícil contra Hops.",
           ],
         },
         {

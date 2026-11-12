@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   source: "ping-pong-vs-table-tennis",
   slug: "unterschied-ping-pong-tischtennis",
-  game: "pingpong",
+  game: "tabletennis",
   title: "Ping Pong oder Tischtennis: Was ist der Unterschied?",
   seoTitle: "Ping Pong und Tischtennis: Der Unterschied | GameLake",
   description:
@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Egal, wie du es nennst, du kannst sofort im Browser spielen: Das [Ping-Pong-Spiel von GameLake](/de/spiele/ping-pong-spiel/) ist echtes Tischtennis in einem Neon-Club, in 3D von hinter deinem Schläger gesehen. Der Ball springt auf dem Tisch auf, kann das Netz streifen oder ins Aus gehen, und du spielst Topspin, Unterschnitt und Seitenschnitt und füllst eine Anzeige für den Schmetterball. Kletter in der Tour gegen Gegner mit eigenem Stil nach oben, spiel gegen Hops auf Leicht, Mittel oder Schwer, oder wechsel zu Klassisch, dem Arcade-Spiel auf dem See, mit 2 Spielern an einem Gerät und Online. Gezählt wird wie im echten Spiel: bis 11, mit 2 Punkten Vorsprung, je zwei Aufschläge.",
+          text: "Egal, wie du es nennst, du kannst sofort im Browser spielen: Das [Ping-Pong-Spiel von GameLake](/de/spiele/ping-pong-spiel/) ist echtes Tischtennis in einem Neon-Club, in 3D von hinter deinem Schläger gesehen. Der Ball springt auf dem Tisch auf, kann das Netz streifen oder ins Aus gehen, und du spielst Topspin, Unterschnitt und Seitenschnitt und füllst eine Anzeige für den Schmetterball. Kletter in der Tour gegen Gegner mit eigenem Stil nach oben oder spiel gegen Hops auf Leicht, Mittel oder Schwer. Gezählt wird wie im echten Spiel: bis 11, mit 2 Punkten Vorsprung, je zwei Aufschläge.",
         },
         {
           type: "diagram",

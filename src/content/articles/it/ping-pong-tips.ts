@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   source: "ping-pong-tips",
   slug: "consigli-ping-pong",
-  game: "pingpong",
+  game: "tabletennis",
   title: "Consigli per il Ping Pong: come vincere più punti",
   seoTitle: "Consigli Ping Pong: angoli, effetto e come battere Hops | GameLake",
   description:
@@ -61,7 +61,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Attiva **Insegnami** e Hops ti mostra dove rimbalzerà la pallina e un anello luminoso dove mettere la racchetta. Dopo qualche scambio leggerai il rimbalzo da solo. Nella scheda Classico la pallina non rimbalza sul tavolo; lì guarda invece le sponde laterali.",
+          text: "Attiva **Insegnami** e Hops ti mostra dove rimbalzerà la pallina e un anello luminoso dove mettere la racchetta. Dopo qualche scambio leggerai il rimbalzo da solo.",
         },
       ],
     },

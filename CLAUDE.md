@@ -105,17 +105,18 @@ from balls lost (0 → 3★, 1 → 2★). Progress in `gl-brick-level-<mode>`, s
 its table plugin only use the hand-made levels (`raceCourse`), so keep `parseLevel`, `pointsFor` and those levels stable.
 The Daily uses `makeDaily` from 2026-11-10 (the old `dailyLevel` before). Check generated levels with a bot after changing `gen.ts`.
 
-## Ping Pong (Table Tennis)
-Since Nov 2026 the main game is realistic table tennis in a "Neon Club" look (`src/games/pingpong/tt/`: `engine.ts` ball with
+## Table Tennis 3D and Ping Pong
+Two games since 12 Nov 2026. Table Tennis 3D (id `tabletennis`, /games/table-tennis-game/) is realistic table tennis in a
+"Neon Club" look (`src/games/tabletennis/`: `engine.ts` ball with
 height, table bounces, net, out; your paddle moves across AND forward/back (`PAD_Z_MIN…MAX`) and hits wherever it meets the
 ball after the bounce; the swing (averaged over the last ~50 ms, `sx`/`sz`) gives spin: forward = topspin, back = backspin (a gentle pull is
 enough, `CHOP`), right/left = the ball goes that way with sidespin (`SIDE`), and a hard swing into a high ball smashes;
 the view widens on big screens (`setVW`, 560–900 units) and your paddle is drawn large with a shadow so it's always visible; serves switch every 2 points,
 games to 11; Smash meter `SMASH_FILL`; AI `Style`s), `tour.ts` (endless Tour of rivals with styles, DJ Octo boss every 5th
 match over best of 3; progress `gl-tt-tour`, stars `gl-tt-stars`), `draw.ts` (perspective `proj`, lasers, crowd), `audio.ts`
-(club music). The old arcade game is the Classic tab and keeps 2 players and online play (`PingPong.tsx` `Classic`, its
-`live.ts` and the tables plugin are unchanged); the `PingPong` wrapper switches between the two by tab, and a `?table=` link
-opens Classic. Tune the AI with a bot (both sides) after engine changes: a human-like player should beat Easy, about tie Medium.
+(club music). Ping Pong (id `pingpong`, /games/ping-pong-game/, lake cover) is the arcade game only: Easy/Medium/Hard, 2 players and online
+(`src/games/pingpong/`, its `live.ts` and the tables plugin are unchanged; a `?table=` link opens online). The three ping pong
+guides belong to Table Tennis 3D. Tune the AI with a bot (both sides) after engine changes: a human-like player should beat Easy, about tie Medium.
 
 ## Mini Golf (Lake Course, 3D)
 Since Nov 2026 the main game is the 3D "Lake Course" (`src/games/minigolf/lake/`, three.js + clipper-lib, loaded only in the

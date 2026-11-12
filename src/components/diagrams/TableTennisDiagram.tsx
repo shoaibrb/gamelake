@@ -1,6 +1,6 @@
 import type { TableTennisDiagram } from "@/content/articles/types";
-import { HIT_BACK, NET_H, STEP, STYLES, TL, TW, newMatch, stepBall, strike, type Ball } from "@/games/pingpong/tt/engine";
-import { proj } from "@/games/pingpong/tt/draw";
+import { HIT_BACK, NET_H, STEP, STYLES, TL, TW, newMatch, stepBall, strike, type Ball } from "@/games/tabletennis/engine";
+import { proj } from "@/games/tabletennis/draw";
 import { Svg } from "./Diagram";
 
 /*

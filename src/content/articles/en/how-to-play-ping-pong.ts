@@ -2,7 +2,7 @@ import type { Article } from "../types";
 
 const article: Article = {
   slug: "how-to-play-ping-pong",
-  game: "pingpong",
+  game: "tabletennis",
   title: "How to Play Ping Pong: Rules, Scoring and Serving",
   seoTitle: "How to Play Ping Pong: Rules, Scoring, Serves | GameLake",
   description:
@@ -21,7 +21,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "A full-size table is 2.74 m long and 1.525 m wide (9 ft by 5 ft), the net is 15.25 cm (6 in) high, and the ball is 40 mm across. You don't need any of that to play a casual game on a kitchen table, though, and you don't need a table at all to practise: the [GameLake ping pong game](/games/ping-pong-game/) works on a phone or a computer.",
+          text: "A full-size table is 2.74 m long and 1.525 m wide (9 ft by 5 ft), the net is 15.25 cm (6 in) high, and the ball is 40 mm across. You don't need any of that to play a casual game on a kitchen table, though, and you don't need a table at all to practise: the [GameLake table tennis game](/games/table-tennis-game/) works on a phone or a computer.",
         },
       ],
     },
@@ -41,7 +41,7 @@ const article: Article = {
         },
         {
           type: "tip",
-          text: "The GameLake game plays by these rules too: the ball has to bounce on the other side, a shot into the net or off the table loses the point, and so do two bounces on your side. Only the Classic tab keeps the simpler arcade version, where the ball comes straight to you and you score when it gets past the other paddle.",
+          text: "The GameLake game plays by these rules too: the ball has to bounce on the other side, a shot into the net or off the table loses the point, and so do two bounces on your side. Only Ping Pong, our separate arcade game, keeps the simpler version, where the ball comes straight to you and you score when it gets past the other paddle.",
         },
       ],
     },
@@ -141,7 +141,7 @@ const article: Article = {
             "**Paddle**: the middle of the paddle is a safe return; the edge sends the ball wide, and can miss the table.",
             "**Spin**: push your paddle forward into the ball as you hit for topspin, faster, lower and deeper; pull back for backspin, slower, with a higher arc, and shorter. Moving the paddle sideways as you hit curves the ball.",
             "**Smash**: swing hard into a high ball and you smash it. Your returns in a rally also fill a power meter: when it's full, tap SMASH (or press S) and your next hit is a fast, deep smash.",
-            "**Modes**: the Tour, a ladder of rivals with their own styles and a boss every 5th match; Easy, Medium or Hard against Hops; and Classic, the arcade game on the lake, with 2 players on one device and Online.",
+            "**Modes**: the Tour, a ladder of rivals with their own styles and a boss every 5th match; Easy, Medium or Hard against Hops.",
           ],
         },
         {

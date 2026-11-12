@@ -1023,13 +1023,35 @@ const pl: GuideSet = {
     },
     pingpong: {
       intro:
-        "Zagraj w Ping Ponga online za darmo w neonowym klubie: lasery, publiczność machająca świecącymi pałeczkami i lśniący stół, widziany w 3D zza twojej paletki. Piłka naprawdę leci w górę: odbija się od stołu, zahacza o siatkę i wypada na aut, więc każdy punkt rozgrywasz jak w prawdziwym sporcie. Graj topspinem, podcięciem i rotacją boczną, napełnij pasek mocy i zrób smecz. Wspinaj się w niekończącym się Turnieju przeciw rywalom z własnym stylem, zagraj z żółwiem Hopsem na poziomie Łatwym, Średnim lub Trudnym albo wybierz Klasyczny, zręcznościową grę na jeziorze, z trybem 2 graczy na jednym urządzeniu i Online.",
+        "Zagraj w ping ponga online za darmo: szybkie zręcznościowe wymiany na stole, który unosi się na jeziorze, widzianym z góry. Przesuwaj paletkę, kieruj piłkę pod kątem krawędzią, podkręcaj ją ruchem przy uderzeniu i zdobywaj punkt, gdy piłka minie drugą paletkę. Zagraj z żółwiem Hopsem na poziomie Łatwym, Średnim lub Trudnym, ze znajomym na jednym urządzeniu albo z kimś online. Chcesz prawdziwego sportu, z odbiciami od stołu i rotacją? Wypróbuj Tenis stołowy 3D.",
+      howTo: [
+        "Przesuwaj paletkę wzdłuż swojego końca stołu: na telefonie przeciągaj w dowolnym miejscu, na komputerze użyj myszki (albo W/S, ↑/↓). Dotknij, kliknij albo naciśnij spację, żeby zaserwować.",
+        "Wyjdź paletką naprzeciw piłce. Środek odbija ją prosto; im bliżej krawędzi trafi, tym większy kąt.",
+        "Rusz paletką przy uderzeniu, żeby piłka skręciła. Wymiany przyspieszają, im dłużej trwają.",
+        "Zdobywasz punkt, gdy piłka minie paletkę rywala. Wygrywa ten, kto pierwszy zdobędzie 11 punktów z przewagą 2; serwis zmienia się co 2 punkty, a od 10:10 po każdym punkcie.",
+      ],
+      tips: [
+        "Uderzaj krawędzią, żeby posłać piłkę w rogi, a następną celuj w drugą stronę.",
+        "Ruch przy uderzeniu wygina lot piłki z dala od paletki rywala: świetne na kończący punkt, ryzykowne pod presją.",
+        "Między uderzeniami wracaj na środek swojej strony, żeby sięgnąć w obie strony.",
+        "Uczysz się? Naciśnij Naucz mnie, a Hops pokaże, dokąd leci piłka i gdzie ustawić paletkę. Gry z pomocą to trening, więc nie trafiają do rankingu.",
+      ],
+      faq: [
+        ["Jak grać w ping ponga online?", "Przesuń paletkę do piłki i odbij ją tak, żeby minęła rywala. Krawędź paletki kieruje piłkę pod kątem, a ruch przy uderzeniu ją podkręca. Punkt zdobywasz, gdy piłka minie drugą paletkę; wygrywa ten, kto pierwszy ma 11 punktów z przewagą 2."],
+        ["Czy mogę zagrać w ping ponga ze znajomym?", "Tak. Wybierz 2 graczy, żeby grać na jednym urządzeniu: na telefonie gracz 1 przeciąga w dolnej połowie, a gracz 2 w górnej; na komputerze gracz 1 używa W i S, a gracz 2 strzałek. Albo wybierz Online, potem Zagraj ze znajomym, i wyślij link; Szybka gra znajdzie ci losowego rywala."],
+        ["Czym różni się Ping Pong od Tenisa stołowego 3D?", "Ping Pong to szybka gra zręcznościowa widziana z góry: piłka nie odbija się od stołu, a punkt zdobywasz, gdy minie drugą paletkę. Tenis stołowy 3D to prawdziwy sport w neonowym klubie, widziany zza twojej paletki, z odbiciami, siatką, topspinem, podcięciem i rotacją boczną oraz Turniejem rywali."],
+        ["Czy ta gra w ping ponga jest darmowa?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+      ],
+    },
+    tabletennis: {
+      intro:
+        "Zagraj w tenisa stołowego online za darmo w neonowym klubie: lasery, publiczność machająca świecącymi pałeczkami i lśniący stół, widziany w 3D zza twojej paletki. Piłka naprawdę leci w górę: odbija się od stołu, zahacza o siatkę i wypada na aut, więc każdy punkt rozgrywasz jak w prawdziwym sporcie. Graj topspinem, podcięciem i rotacją boczną, napełnij pasek mocy i zrób smecz. Wspinaj się w niekończącym się Turnieju przeciw rywalom z własnym stylem albo zagraj z żółwiem Hopsem na poziomie Łatwym, Średnim lub Trudnym.",
       howTo: [
         "Ruszaj paletką na boki oraz do przodu i do tyłu: przesuń w górę, by podejść, w dół, by się cofnąć (na telefonie przeciągnij w dowolnym miejscu ekranu, na komputerze myszką albo strzałkami). Paletka odbija piłkę tam, gdzie ją spotka po odbiciu od stołu, więc podejdź, by wziąć ją wcześnie. Dotknij, kliknij lub naciśnij spację, by zaserwować.",
         "Odbij piłkę tak, żeby odbiła się po drugiej stronie siatki. Środek paletki to bezpieczne odbicie, a krawędź posyła piłkę szeroko i może sprawić, że nie trafi w stół.",
-        "Rotacja bierze się z ruchu: pchnij paletkę do przodu w piłkę (przesuń w górę albo trzymaj ↑), żeby zagrać topspin, szybszy, niższy i dłuższy, a cofnij ją (↓), żeby podciąć, wolniej, wyżej i krócej. Gdy przy uderzeniu przesuniesz paletkę w bok, piłka skręci.",
+        "Rotacja bierze się z ruchu: pchnij paletkę do przodu w piłkę (przesuń w górę albo trzymaj ↑), żeby zagrać topspin, szybszy, niższy i dłuższy, a cofnij ją (↓), żeby podciąć, wolniej, wyżej i krócej. Przesuń w prawo albo w lewo przy uderzeniu, a piłka poleci w tę stronę z rotacją boczną, skręcając w locie; nawet lekkie cofnięcie daje podcięcie.",
         "Tracisz punkt, gdy twoje uderzenie trafi w siatkę, wyjdzie na aut albo minie stół, lub gdy piłka odbije się dwa razy po twojej stronie. Uderz mocno w wysoką piłkę, żeby zrobić smecz; twoje odbicia w wymianie napełniają też pasek mocy: gdy jest pełny, dotknij SMECZ (albo naciśnij S), a następne uderzenie będzie szybkim, długim smeczem.",
-        "Sety gra się do 11 punktów i trzeba wygrać przewagą 2. Serwis zmienia się co 2 punkty, a od 10:10 po każdym punkcie. Wybierz Turniej, Łatwy, Średni lub Trudny albo, dla gry zręcznościowej, Klasyczny, 2 graczy i Online.",
+        "Sety gra się do 11 punktów i trzeba wygrać przewagą 2. Serwis zmienia się co 2 punkty, a od 10:10 po każdym punkcie. Wybierz Turniej albo Łatwy, Średni lub Trudny przeciw Hopsowi.",
       ],
       tips: [
         "Pod presją graj środkiem paletki. Krawędź jest do kończenia punktów: posyła piłkę szeroko, ale właśnie przez nią piłki lądują poza stołem.",
@@ -1042,10 +1064,8 @@ const pl: GuideSet = {
       faq: [
         ["Jak grać w ping ponga online?", "Przesuń paletkę do piłki i odbij ją tak, żeby odbiła się po drugiej stronie. Środek paletki daje bezpieczne odbicie, krawędź pozwala zagrać szeroko, a pchnięcie do przodu lub cofnięcie paletki przy uderzeniu nadaje rotację. Punkt jest twój, gdy rywal nie trafi, zagra w siatkę albo piłka wyjdzie na aut; wygrywa ten, kto pierwszy zdobędzie 11 punktów z przewagą dwóch."],
         ["Czy ping pong i tenis stołowy to to samo?", "Tak. Tenis stołowy to oficjalna nazwa sportu, a ping pong to nazwa potoczna; zasady są takie same. Ta gra się ich trzyma: piłka musi odbić się po drugiej stronie, dwa odbicia po twojej stronie to strata punktu, sety gra się do 11, a serwis zmienia się co 2 punkty."],
-        ["Jak nadać piłce rotację?", "Rotacja bierze się z ruchu. Przy uderzeniu pchnij paletkę do przodu w piłkę (przesuń w górę albo trzymaj ↑), żeby zagrać topspin: piłka leci szybciej, niżej i dłużej. Cofnij ją (↓), żeby podciąć: wolniej, wyższym łukiem i krócej. Gdy przy uderzeniu przesuniesz paletkę w bok, piłka skręci."],
+        ["Jak nadać piłce rotację?", "Rotacja bierze się z ruchu. Przy uderzeniu pchnij paletkę do przodu w piłkę (przesuń w górę albo trzymaj ↑), żeby zagrać topspin: piłka leci szybciej, niżej i dłużej. Cofnij ją (↓), żeby podciąć: wolniej, wyższym łukiem i krócej. Przesuń w prawo albo w lewo przy uderzeniu, a piłka poleci w tę stronę, skręcając z rotacją boczną."],
         ["Czym jest Turniej?", "Niekończącą się drabinką rywali: pingwin Pip gra wszystkiego po trochu, krab Pinch podkręca każde uderzenie, sowa Hoot odbiera wszystko, żaba Zap smeczuje wysokie piłki, a dalej lis Dash gra krótkie skróty. Co 5. mecz grasz z bossem, DJ-em Octo, do dwóch wygranych setów. Im wyżej jesteś, tym lepsi rywale. Każda wygrana daje od 1 do 3 gwiazdek (3, gdy rywal zdobywa średnio 3 punkty lub mniej w secie, 2 przy 6 lub mniej), a na mapie Turnieju możesz powtórzyć każdy mecz, do którego już doszedłeś."],
-        ["Czym jest tryb Klasyczny?", "To pierwotna gra zręcznościowa, widziana z góry, przy stole unoszącym się na jeziorze. Piłka nie odbija się od stołu: przesuwasz paletkę, krawędź nadaje piłce kąt, przeciągnięcie ją podkręca, a punkt zdobywasz, gdy minie paletkę rywala. W trybie Klasycznym grasz z Hopsem, a zakładki 2 graczy i Online korzystają z tej samej gry zręcznościowej."],
-        ["Czy mogę zagrać w ping ponga ze znajomym?", "Tak, w grze zręcznościowej. Wybierz 2 graczy, żeby grać na jednym urządzeniu: na telefonie gracz 1 przeciąga palcem w dolnej połowie, a gracz 2 w górnej, na komputerze gracz 1 używa W i S, a gracz 2 strzałek. Możesz też wybrać Online, potem Zagraj ze znajomym, i wysłać link; Szybki mecz znajdzie ci losowego przeciwnika."],
         ["Czy ta gra w ping ponga jest darmowa?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta. Klub ma własną muzykę, a pełny ekran powiększa stół."],
       ],
     },

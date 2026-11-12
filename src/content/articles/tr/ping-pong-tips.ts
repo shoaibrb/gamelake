@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   source: "ping-pong-tips",
   slug: "masa-tenisi-taktikleri",
-  game: "pingpong",
+  game: "tabletennis",
   title: "Masa Tenisi Taktikleri: Daha Çok Sayı Nasıl Kazanılır?",
   seoTitle: "Masa Tenisi Taktikleri: Açı, Falso, Hops | GameLake",
   description:
@@ -61,7 +61,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "**Öğret**'i aç; Hops topun nerede sekeceğini ve raketini koyman gereken parlayan halkayı gösterir. Birkaç ralliden sonra sekmeyi kendin okumaya başlarsın. Klasik sekmesinde top masada sekmez; orada yan kenarlara dikkat et.",
+          text: "**Öğret**'i aç; Hops topun nerede sekeceğini ve raketini koyman gereken parlayan halkayı gösterir. Birkaç ralliden sonra sekmeyi kendin okumaya başlarsın.",
         },
       ],
     },

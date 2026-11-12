@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   source: "ping-pong-tips",
   slug: "astuces-ping-pong",
-  game: "pingpong",
+  game: "tabletennis",
   title: "Astuces de ping-pong : comment gagner plus de points",
   seoTitle: "Astuces ping-pong : angles, effet et Hops | GameLake",
   description:
@@ -61,7 +61,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Activez **Apprends-moi** : Hops montre où la balle va rebondir et un anneau lumineux où placer la raquette. Après quelques échanges, vous lirez le rebond tout seul. Dans l'onglet Classique, la balle ne rebondit pas sur la table ; là, surveillez plutôt les bandes.",
+          text: "Activez **Apprends-moi** : Hops montre où la balle va rebondir et un anneau lumineux où placer la raquette. Après quelques échanges, vous lirez le rebond tout seul.",
         },
       ],
     },

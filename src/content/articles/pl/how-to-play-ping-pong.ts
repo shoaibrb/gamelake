@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   source: "how-to-play-ping-pong",
   slug: "ping-pong-zasady",
-  game: "pingpong",
+  game: "tabletennis",
   title: "Ping pong: zasady gry, punktacja i serwis",
   seoTitle: "Ping pong: zasady, punktacja i serwis | GameLake",
   description:
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Gra na GameLake też trzyma się tych zasad: piłka musi odbić się po drugiej stronie, uderzenie w siatkę albo poza stół to strata punktu, tak samo jak dwa odbicia po twojej stronie. Tylko zakładka Klasyczny zachowuje prostszą wersję zręcznościową, w której piłka leci prosto do ciebie, a punkt zdobywasz, gdy minie paletkę rywala.",
+          text: "Gra na GameLake też trzyma się tych zasad: piłka musi odbić się po drugiej stronie, uderzenie w siatkę albo poza stół to strata punktu, tak samo jak dwa odbicia po twojej stronie. Tylko Ping Pong, nasza osobna gra zręcznościowa, zachowuje prostszą wersję zręcznościową, w której piłka leci prosto do ciebie, a punkt zdobywasz, gdy minie paletkę rywala.",
         },
       ],
     },
@@ -142,7 +142,7 @@ const article: TranslatedArticle = {
             "**Paletka**: środek paletki to bezpieczne odbicie; krawędź posyła piłkę szeroko i może sprawić, że minie stół.",
             "**Rotacja**: przy uderzeniu pchnij paletkę do przodu w piłkę, żeby zagrać topspin, szybszy, niższy i dłuższy; cofnij ją, żeby podciąć, wolniej, wyższym łukiem i krócej. Gdy przy uderzeniu przesuniesz paletkę w bok, piłka skręci.",
             "**Smecz**: uderz mocno w wysoką piłkę, a zrobisz smecz. Twoje odbicia w wymianie napełniają też pasek mocy: gdy jest pełny, dotknij SMECZ (albo naciśnij S), a następne uderzenie będzie szybkim, długim smeczem.",
-            "**Tryby**: Turniej, drabinka rywali z własnym stylem i bossem co 5. mecz; Łatwy, Średni lub Trudny przeciw Hopsowi; oraz Klasyczny, zręcznościowa gra na jeziorze, z trybem 2 graczy na jednym urządzeniu i Online.",
+            "**Tryby**: Turniej, drabinka rywali z własnym stylem i bossem co 5. mecz; Łatwy, Średni lub Trudny przeciw Hopsowi.",
           ],
         },
         {

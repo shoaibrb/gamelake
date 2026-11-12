@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   source: "ping-pong-vs-table-tennis",
   slug: "differenza-ping-pong-tennis-tavolo",
-  game: "pingpong",
+  game: "tabletennis",
   title: "Ping pong e tennistavolo: che differenza c'è?",
   seoTitle: "Differenza tra ping pong e tennistavolo | GameLake",
   description:
@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Comunque tu lo chiami, puoi giocare subito nel browser: il [gioco di ping pong di GameLake](/it/giochi/ping-pong/) è vero tennis da tavolo in un club al neon, visto in 3D da dietro la tua racchetta. La pallina rimbalza sul tavolo, può toccare la rete o uscire, e tu dai topspin, backspin ed effetto laterale e riempi una barra per la schiacciata. Scala il Tour contro avversari con il loro stile, sfida Hops a Facile, Medio o Difficile, oppure passa a Classico, il gioco arcade sul lago, con 2 giocatori sullo stesso dispositivo e Online. Il punteggio è quello vero: a 11, con 2 punti di vantaggio, due servizi a testa.",
+          text: "Comunque tu lo chiami, puoi giocare subito nel browser: il [gioco di ping pong di GameLake](/it/giochi/ping-pong/) è vero tennis da tavolo in un club al neon, visto in 3D da dietro la tua racchetta. La pallina rimbalza sul tavolo, può toccare la rete o uscire, e tu dai topspin, backspin ed effetto laterale e riempi una barra per la schiacciata. Scala il Tour contro avversari con il loro stile oppure sfida Hops a Facile, Medio o Difficile. Il punteggio è quello vero: a 11, con 2 punti di vantaggio, due servizi a testa.",
         },
         {
           type: "diagram",

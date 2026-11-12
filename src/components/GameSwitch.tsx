@@ -46,6 +46,7 @@ const WhackAMole = dynamic(() => import("@/games/whackamole/WhackAMole").then((m
 const AirHockey = dynamic(() => import("@/games/airhockey/AirHockey").then((m) => m.AirHockey));
 const DinoRun = dynamic(() => import("@/games/dinorun/DinoRun").then((m) => m.DinoRun));
 const PingPong = dynamic(() => import("@/games/pingpong/PingPong").then((m) => m.PingPong));
+const TableTennis = dynamic(() => import("@/games/tabletennis/TableTennis").then((m) => m.TableTennis));
 const Mancala = dynamic(() => import("@/games/mancala/Mancala").then((m) => m.Mancala));
 const Scramble = dynamic(() => import("@/games/scramble/Scramble").then((m) => m.Scramble));
 const Groups = dynamic(() => import("@/games/groups/Groups").then((m) => m.Groups));
@@ -155,6 +156,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <DinoRun locale={locale} />
       ) : id === "pingpong" ? (
         <PingPong locale={locale} />
+      ) : id === "tabletennis" ? (
+        <TableTennis locale={locale} />
       ) : id === "mancala" ? (
         <Mancala locale={locale} />
       ) : id === "scramble" ? (

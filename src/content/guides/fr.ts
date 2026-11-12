@@ -1024,13 +1024,35 @@ const fr: GuideSet = {
     },
     pingpong: {
       intro:
-        "Jouez au ping-pong gratuitement en ligne dans un club néon : des lasers, un public qui agite des bâtons lumineux et une table qui brille, vue en 3D depuis derrière votre raquette. La balle a une vraie hauteur : elle rebondit sur la table, touche le filet et sort, donc chaque point se joue comme dans le vrai sport. Donnez du lift, du coupé et de l'effet latéral, remplissez la jauge de puissance et smashez. Grimpez dans la Tournée sans fin face à des adversaires au style bien à eux, affrontez Hops la tortue en Facile, Moyen ou Difficile, ou choisissez Classique, le jeu d'arcade sur le lac, avec 2 joueurs sur le même appareil et En ligne.",
+        "Jouez au ping-pong gratuitement en ligne : des échanges d'arcade rapides sur une table qui flotte sur le lac, vue d'en haut. Faites glisser votre raquette, ouvrez l'angle avec le bord, courbez la balle d'un geste et marquez quand la balle passe l'autre raquette. Affrontez Hops la tortue en Facile, Moyen ou Difficile, un ami sur le même appareil ou quelqu'un en ligne. Envie du vrai sport, avec des rebonds sur la table et des effets ? Essayez Tennis de table 3D.",
+      howTo: [
+        "Faites glisser votre raquette le long de votre côté de la table : glissez n'importe où sur téléphone, ou utilisez la souris (ou W/S, ↑/↓) sur ordinateur. Touchez, cliquez ou appuyez sur Espace pour servir.",
+        "Allez chercher la balle avec la raquette. Le centre la renvoie droit ; plus elle touche près du bord, plus l'angle est ouvert.",
+        "Bougez la raquette en frappant pour courber la balle. Les échanges accélèrent à mesure qu'ils durent.",
+        "Vous marquez quand la balle passe la raquette adverse. Premier à 11 points, avec 2 points d'écart ; le service change tous les 2 points, puis à chaque point à partir de 10–10.",
+      ],
+      tips: [
+        "Frappez avec le bord pour envoyer la balle dans les coins, puis visez l'autre côté avec la suivante.",
+        "Bouger en frappant courbe la balle loin de la raquette adverse : idéal pour conclure, risqué quand vous êtes sous pression.",
+        "Revenez au milieu de votre côté entre deux frappes pour atteindre les deux côtés.",
+        "Vous débutez ? Appuyez sur Apprends-moi et Hops montre où va la balle et où placer la raquette. Les parties guidées sont de l'entraînement et ne vont pas au classement.",
+      ],
+      faq: [
+        ["Comment jouer au ping-pong en ligne ?", "Faites glisser la raquette vers la balle et renvoyez-la au-delà de votre adversaire. Le bord de la raquette ouvre l'angle et bouger en frappant courbe la balle. Vous marquez quand la balle passe l'autre raquette ; le premier à 11 avec 2 points d'écart gagne."],
+        ["Puis-je jouer au ping-pong avec un ami ?", "Oui. Choisissez 2 joueurs pour partager un appareil : sur téléphone, le joueur 1 glisse dans la moitié du bas et le joueur 2 dans celle du haut ; sur ordinateur, le joueur 1 utilise W et S, le joueur 2 les flèches. Ou choisissez En ligne, puis Jouer avec un ami, et envoyez le lien ; Partie rapide vous trouve un adversaire au hasard."],
+        ["Quelle différence entre Ping-pong et Tennis de table 3D ?", "Ping-pong est le jeu d'arcade rapide vu d'en haut : la balle ne rebondit pas sur la table et vous marquez quand elle passe l'autre raquette. Tennis de table 3D est le vrai sport dans un club néon, vu depuis derrière votre raquette, avec rebonds, filet, lift, coupé et effet latéral, et une Tournée d'adversaires."],
+        ["Ce jeu de ping-pong est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
+      ],
+    },
+    tabletennis: {
+      intro:
+        "Jouez au tennis de table gratuitement en ligne dans un club néon : des lasers, un public qui agite des bâtons lumineux et une table qui brille, vue en 3D depuis derrière votre raquette. La balle a une vraie hauteur : elle rebondit sur la table, touche le filet et sort, donc chaque point se joue comme dans le vrai sport. Donnez du lift, du coupé et de l'effet latéral, remplissez la jauge de puissance et smashez. Grimpez dans la Tournée sans fin face à des adversaires au style bien à eux ou affrontez Hops la tortue en Facile, Moyen ou Difficile.",
       howTo: [
         "Déplacez votre raquette en largeur et vers l'avant ou l'arrière : glissez vers le haut pour avancer, vers le bas pour reculer (sur téléphone, glissez n'importe où sur l'écran ; sur ordinateur, avec la souris ou les flèches). Elle frappe la balle là où elle la rencontre après le rebond : avancez pour la prendre tôt. Touchez, cliquez ou appuyez sur Espace pour servir.",
         "Frappez la balle pour qu'elle rebondisse de l'autre côté du filet. Le centre de la raquette donne un renvoi sûr ; le bord envoie la balle large et peut la faire sortir de la table.",
-        "L'effet vient de votre geste : poussez la raquette vers l'avant dans la balle (glissez vers le haut ou maintenez ↑) pour un lift, plus rapide, plus bas et plus long, et tirez-la vers l'arrière (↓) pour un coupé, plus lent, plus haut et plus court. Bouger la raquette sur le côté en frappant fait tourner la balle.",
+        "L'effet vient de votre geste : poussez la raquette vers l'avant dans la balle (glissez vers le haut ou maintenez ↑) pour un lift, plus rapide, plus bas et plus long, et tirez-la vers l'arrière (↓) pour un coupé, plus lent, plus haut et plus court. Glissez à droite ou à gauche en frappant et la balle part de ce côté avec de l'effet latéral, en courbant dans l'air ; tirer un peu en arrière suffit pour un coupé.",
         "Vous perdez le point si votre balle touche le filet, sort ou rate la table, ou si elle rebondit deux fois de votre côté. Frappez fort dans une balle haute pour la smasher ; vos renvois dans un échange remplissent aussi la jauge de puissance : quand elle est pleine, touchez SMASH (ou appuyez sur S) et votre prochaine frappe est un smash rapide et long.",
-        "Les manches se jouent en 11 points, avec 2 points d'écart. Le service change tous les 2 points, puis à chaque point à partir de 10–10. Choisissez Tournée, Facile, Moyen ou Difficile, ou Classique, 2 joueurs et En ligne pour le jeu d'arcade.",
+        "Les manches se jouent en 11 points, avec 2 points d'écart. Le service change tous les 2 points, puis à chaque point à partir de 10–10. Choisissez la Tournée, ou Facile, Moyen ou Difficile contre Hops.",
       ],
       tips: [
         "Jouez avec le centre de la raquette quand vous êtes sous pression. Le bord sert à conclure : il envoie la balle large, mais c'est aussi comme ça qu'elle finit hors de la table.",
@@ -1043,10 +1065,8 @@ const fr: GuideSet = {
       faq: [
         ["Comment jouer au ping-pong en ligne ?", "Faites glisser la raquette jusqu'à la balle et frappez-la pour qu'elle rebondisse de l'autre côté. Le centre de la raquette donne un renvoi sûr, le bord permet de jouer large, et pousser vers l'avant ou tirer vers l'arrière en frappant donne de l'effet. Vous marquez quand l'adversaire rate, touche le filet ou que la balle sort ; le premier à 11 avec deux points d'écart gagne."],
         ["Le ping-pong et le tennis de table, c'est la même chose ?", "Oui. Tennis de table est le nom officiel du sport et ping-pong son nom de tous les jours ; les règles sont les mêmes. Ce jeu les suit : la balle doit rebondir de l'autre côté, deux rebonds de votre côté font perdre le point, les manches se jouent en 11 points et le service change tous les 2 points."],
-        ["Comment donner de l'effet à la balle ?", "L'effet vient de votre geste. Poussez la raquette vers l'avant dans la balle en frappant (glissez vers le haut ou maintenez ↑) pour un lift : la balle va plus vite, plus bas et plus loin. Tirez vers l'arrière (↓) pour un coupé : plus lent, plus haut et plus court. Bougez la raquette sur le côté en frappant et la balle tourne."],
+        ["Comment donner de l'effet à la balle ?", "L'effet vient de votre geste. Poussez la raquette vers l'avant dans la balle en frappant (glissez vers le haut ou maintenez ↑) pour un lift : la balle va plus vite, plus bas et plus loin. Tirez vers l'arrière (↓) pour un coupé : plus lent, plus haut et plus court. Glissez à droite ou à gauche en frappant et la balle part de ce côté, en courbant avec de l'effet latéral."],
         ["Qu'est-ce que la Tournée ?", "Une échelle sans fin d'adversaires : Pip le manchot joue un peu de tout, Pinch le crabe courbe toutes ses balles, Hoot la chouette renvoie tout, Zap la grenouille smashe les balles hautes et, plus tard, Dash le renard joue des amorties courtes. Tous les 5 matchs vient le boss, DJ Octo, en deux manches gagnantes. Les adversaires progressent à mesure que vous montez, chaque victoire rapporte de 1 à 3 étoiles (3 si l'adversaire marque en moyenne 3 points ou moins par manche, 2 pour 6 ou moins) et la carte de la Tournée permet de rejouer tout match déjà atteint."],
-        ["Qu'est-ce que le mode Classique ?", "Le jeu d'arcade d'origine, vu de dessus sur une table qui flotte sur le lac. La balle ne rebondit pas sur la table : vous faites glisser la raquette, le bord donne un angle, glisser en frappant la fait tourner, et vous marquez quand elle passe l'autre raquette. En Classique, vous jouez contre Hops ; les onglets 2 joueurs et En ligne utilisent le même jeu d'arcade."],
-        ["Puis-je jouer au ping-pong avec un ami ?", "Oui, dans le jeu d'arcade. Choisissez 2 joueurs pour partager un appareil : sur téléphone, le joueur 1 glisse dans la moitié du bas et le joueur 2 dans celle du haut ; sur ordinateur, le joueur 1 utilise W et S, le joueur 2 les flèches. Ou choisissez En ligne, puis Jouer avec un ami, et envoyez le lien ; la partie rapide vous trouve un adversaire au hasard."],
         ["Ce jeu de ping-pong est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni compte. Le club a sa propre musique, et le plein écran agrandit la table."],
       ],
     },

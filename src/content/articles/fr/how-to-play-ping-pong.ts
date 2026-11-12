@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   source: "how-to-play-ping-pong",
   slug: "regles-du-ping-pong",
-  game: "pingpong",
+  game: "tabletennis",
   title: "Règles du ping-pong : points, service et comment jouer",
   seoTitle: "Règles du ping-pong : points et service | GameLake",
   description:
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Le jeu de GameLake suit lui aussi ces règles : la balle doit rebondir de l'autre côté, une frappe dans le filet ou hors de la table fait perdre le point, tout comme deux rebonds de votre côté. Seul l'onglet Classique garde la version arcade plus simple, où la balle arrive directement sur vous et où l'on marque quand elle passe l'autre raquette.",
+          text: "Le jeu de GameLake suit lui aussi ces règles : la balle doit rebondir de l'autre côté, une frappe dans le filet ou hors de la table fait perdre le point, tout comme deux rebonds de votre côté. Seul Ping-pong, notre jeu d'arcade à part, garde la version arcade plus simple, où la balle arrive directement sur vous et où l'on marque quand elle passe l'autre raquette.",
         },
       ],
     },
@@ -142,7 +142,7 @@ const article: TranslatedArticle = {
             "**Raquette** : le centre de la raquette donne un renvoi sûr ; le bord envoie la balle large et peut lui faire rater la table.",
             "**Effet** : poussez la raquette vers l'avant dans la balle en frappant pour un lift, plus rapide, plus bas et plus long ; tirez-la vers l'arrière pour un coupé, plus lent, plus haut et plus court. Bouger la raquette sur le côté en frappant fait tourner la balle.",
             "**Smash** : frappez fort dans une balle haute et vous la smashez. Vos renvois dans un échange remplissent aussi une jauge de puissance : quand elle est pleine, touchez SMASH (ou appuyez sur S) et votre prochaine frappe est un smash rapide et long.",
-            "**Modes** : la Tournée, une échelle d'adversaires au style bien à eux avec un boss tous les 5 matchs ; Facile, Moyen ou Difficile contre Hops ; et Classique, le jeu d'arcade sur le lac, avec 2 joueurs sur le même appareil et En ligne.",
+            "**Modes** : la Tournée, une échelle d'adversaires au style bien à eux avec un boss tous les 5 matchs ; Facile, Moyen ou Difficile contre Hops.",
           ],
         },
         {

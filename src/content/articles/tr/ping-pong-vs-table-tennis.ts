@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   source: "ping-pong-vs-table-tennis",
   slug: "pinpon-ve-masa-tenisi-farki",
-  game: "pingpong",
+  game: "tabletennis",
   title: "Pinpon ile Masa Tenisi Arasındaki Fark Nedir?",
   seoTitle: "Pinpon ile Masa Tenisi Farkı Nedir? | GameLake",
   description:
@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Adına ne dersen de, şimdi tarayıcında oynayabilirsin: [GameLake'in masa tenisi oyunu](/tr/oyunlar/masa-tenisi-oyunu/), raketinin arkasından 3D görülen neon bir kulüpte gerçek masa tenisidir. Top masada seker, fileye takılabilir ya da dışarı çıkabilir; sen de topspin, backspin ve yan falso verir, smaç için bir göstergeyi doldurursun. Kendi tarzı olan rakiplere karşı Tur'da yüksel, Kolay, Orta ya da Zor seviyede Hops'la oyna veya göldeki arcade oyunu Klasik'e geç; orada aynı cihazda 2 oyuncu ve Çevrimiçi var. Gerçek puanlama korunur: 2 farkla 11'e kadar, ikişer servis.",
+          text: "Adına ne dersen de, şimdi tarayıcında oynayabilirsin: [GameLake'in masa tenisi oyunu](/tr/oyunlar/masa-tenisi-oyunu/), raketinin arkasından 3D görülen neon bir kulüpte gerçek masa tenisidir. Top masada seker, fileye takılabilir ya da dışarı çıkabilir; sen de topspin, backspin ve yan falso verir, smaç için bir göstergeyi doldurursun. Kendi tarzı olan rakiplere karşı Tur'da yüksel ya da Kolay, Orta veya Zor seviyede Hops'la oyna. Gerçek puanlama korunur: 2 farkla 11'e kadar, ikişer servis.",
         },
         {
           type: "diagram",

@@ -10,12 +10,22 @@ import type { Locale } from "./i18n";
 export const gameSeo: Record<string, Partial<Record<Locale, { title: string; description: string }>>> = {
   pingpong: {
     en: {
-      title: "Ping Pong Game: Play Table Tennis Online Free",
-      description: "Play ping pong free online: 3D table tennis with real bounces, topspin, backspin and smashes. Climb the Tour, play Hops, or try Classic and online.",
+      title: "Ping Pong Game: Play Online Free, 1 or 2 Players",
+      description: "Play ping pong free online: quick arcade rallies on the lake. Beat Hops on Easy, Medium or Hard, play a friend on one device, or play online.",
     },
     fr: {
-      title: "Ping-pong : tennis de table en ligne gratuit",
-      description: "Jouez au ping-pong gratuitement : tennis de table en 3D avec vrais rebonds, lift, coupé et smashs. La Tournée, Hops, le mode Classique, à 2 et en ligne.",
+      title: "Ping-pong en ligne gratuit, à 1 ou 2 joueurs",
+      description: "Jouez au ping-pong gratuitement : des échanges arcade rapides sur le lac. Battez Hops en Facile, Moyen ou Difficile, jouez à deux ou en ligne.",
+    },
+  },
+  tabletennis: {
+    en: {
+      title: "Table Tennis Game: Play 3D Table Tennis Online",
+      description: "Play table tennis free online in 3D: real bounces, topspin, backspin and sidespin, smashes and a Tour of rivals. Easy, Medium and Hard against Hops.",
+    },
+    fr: {
+      title: "Tennis de table 3D : jouez en ligne gratuitement",
+      description: "Jouez au tennis de table en 3D : vrais rebonds, lift, coupé et effet latéral, smashs et une Tournée de rivaux. Facile, Moyen ou Difficile contre Hops.",
     },
   },
   crossword: {

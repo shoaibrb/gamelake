@@ -1024,13 +1024,35 @@ const de: GuideSet = {
     },
     pingpong: {
       intro:
-        "Spiel Ping Pong kostenlos online in einem Neon-Club: Laser, ein Publikum mit Leuchtstäben und ein leuchtender Tisch, in 3D von hinter deinem Schläger gesehen. Der Ball hat echte Höhe: Er springt auf dem Tisch auf, streift das Netz und geht ins Aus, jeder Punkt läuft also wie im echten Sport. Spiel Topspin, Unterschnitt und Seitenschnitt, füll die Power-Anzeige und schmetter. Kletter in der endlosen Tour gegen Gegner mit eigenem Stil nach oben, spiel gegen Hops, die Schildkröte, auf Leicht, Mittel oder Schwer, oder wähl Klassisch, das Arcade-Spiel auf dem See, mit 2 Spielern an einem Gerät und Online.",
+        "Spiel Ping Pong kostenlos online: schnelle Arcade-Ballwechsel auf einem Tisch, der auf dem See schwimmt, von oben gesehen. Schieb deinen Schläger, spiel den Ball mit dem Rand schräg, gib ihm mit einer Bewegung eine Kurve und punkte, wenn der Ball am anderen Schläger vorbeigeht. Spiel gegen Hops, die Schildkröte, auf Leicht, Mittel oder Schwer, gegen Freunde am selben Gerät oder online. Lieber den echten Sport, mit Aufsprung auf dem Tisch und Spin? Probier Tischtennis 3D.",
+      howTo: [
+        "Schieb deinen Schläger an deinem Tischende entlang: am Handy irgendwo wischen, am Computer mit der Maus (oder W/S, ↑/↓). Tippen, klicken oder Leertaste zum Aufschlag.",
+        "Nimm den Ball mit dem Schläger an. Die Mitte spielt ihn gerade zurück; je näher am Rand er trifft, desto schräger fliegt er.",
+        "Beweg den Schläger beim Schlag, damit der Ball eine Kurve fliegt. Ballwechsel werden schneller, je länger sie dauern.",
+        "Du punktest, wenn der Ball am Schläger deines Gegners vorbeigeht. Wer zuerst 11 hat, mit 2 Punkten Vorsprung, gewinnt; der Aufschlag wechselt alle 2 Punkte, ab 10:10 nach jedem Punkt.",
+      ],
+      tips: [
+        "Triff mit dem Rand, um den Ball in die Ecken zu spielen, und zieh den nächsten auf die andere Seite.",
+        "Eine Bewegung beim Schlag biegt den Ball vom gegnerischen Schläger weg: super für Gewinnschläge, riskant unter Druck.",
+        "Geh zwischen den Schlägen zurück in die Mitte, dann erreichst du beide Seiten.",
+        "Am Lernen? Drück „Zeig's mir“ und Hops zeigt, wohin der Ball fliegt und wohin dein Schläger muss. Gecoachte Spiele sind Training und kommen nicht in die Bestenliste.",
+      ],
+      faq: [
+        ["Wie spielt man Ping Pong online?", "Schieb deinen Schläger zum Ball und spiel ihn an deinem Gegner vorbei. Der Rand des Schlägers spielt den Ball schräg, eine Bewegung beim Schlag gibt ihm eine Kurve. Du punktest, wenn der Ball am anderen Schläger vorbeigeht; wer zuerst 11 hat, mit 2 Punkten Vorsprung, gewinnt."],
+        ["Kann ich mit Freunden Ping Pong spielen?", "Ja. Wähl 2 Spieler für ein gemeinsames Gerät: am Handy wischt Spieler 1 in der unteren Hälfte und Spieler 2 in der oberen; am Computer nutzt Spieler 1 W und S, Spieler 2 die Pfeiltasten. Oder wähl Online, dann Mit Freunden spielen, und schick den Link; Schnelles Spiel findet dir einen zufälligen Gegner."],
+        ["Was ist der Unterschied zwischen Ping Pong und Tischtennis 3D?", "Ping Pong ist das schnelle Arcade-Spiel von oben: Der Ball springt nicht auf dem Tisch auf, und du punktest, wenn er am anderen Schläger vorbeigeht. Tischtennis 3D ist der echte Sport in einem Neon-Club, von hinter deinem Schläger gesehen, mit Aufsprung, Netz, Topspin, Unterschnitt und Seitenschnitt und einer Tour gegen Rivalen."],
+        ["Ist dieses Ping-Pong-Spiel kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+      ],
+    },
+    tabletennis: {
+      intro:
+        "Spiel Tischtennis kostenlos online in einem Neon-Club: Laser, ein Publikum mit Leuchtstäben und ein leuchtender Tisch, in 3D von hinter deinem Schläger gesehen. Der Ball hat echte Höhe: Er springt auf dem Tisch auf, streift das Netz und geht ins Aus, jeder Punkt läuft also wie im echten Sport. Spiel Topspin, Unterschnitt und Seitenschnitt, füll die Power-Anzeige und schmetter. Kletter in der endlosen Tour gegen Gegner mit eigenem Stil nach oben oder spiel gegen Hops, die Schildkröte, auf Leicht, Mittel oder Schwer.",
       howTo: [
         "Beweg deinen Schläger quer und vor oder zurück: nach oben wischen, um vorzugehen, nach unten, um zurückzugehen (am Handy irgendwo auf dem Bildschirm ziehen, am Computer mit der Maus oder den Pfeiltasten). Er trifft den Ball dort, wo er ihn nach dem Aufspringen erwischt, also geh vor, um ihn früh zu nehmen. Tippen, klicken oder Leertaste zum Aufschlag.",
         "Spiel den Ball so, dass er auf der anderen Seite des Netzes aufspringt. Die Mitte des Schlägers ist ein sicherer Rückschlag; der Rand spielt den Ball weit raus und kann den Tisch verfehlen.",
-        "Der Spin kommt aus deiner Bewegung: Schieb den Schläger nach vorn in den Ball (nach oben wischen oder ↑ halten) für Topspin, schneller, flacher und länger, und zieh ihn zurück (↓) für Unterschnitt, langsamer, höher und kürzer. Bewegst du den Schläger beim Schlag seitlich, fliegt der Ball eine Kurve.",
+        "Der Spin kommt aus deiner Bewegung: Schieb den Schläger nach vorn in den Ball (nach oben wischen oder ↑ halten) für Topspin, schneller, flacher und länger, und zieh ihn zurück (↓) für Unterschnitt, langsamer, höher und kürzer. Wischst du beim Schlag nach rechts oder links, fliegt der Ball mit Seitenschnitt in diese Richtung und macht eine Kurve; schon ein kleines Zurückziehen gibt Unterschnitt.",
         "Du verlierst den Punkt, wenn dein Ball ins Netz oder ins Aus geht oder den Tisch verfehlt, oder wenn er zweimal auf deiner Seite aufspringt. Schlag kräftig in einen hohen Ball, um ihn zu schmettern; deine Rückschläge in einem Ballwechsel füllen außerdem die Power-Anzeige: Ist sie voll, tipp auf SCHMETTERN (oder drück S), und dein nächster Schlag wird ein schneller, langer Schmetterball.",
-        "Gespielt wird bis 11, mit 2 Punkten Vorsprung. Der Aufschlag wechselt alle 2 Punkte, ab 10:10 nach jedem Punkt. Wähl Tour, Leicht, Mittel oder Schwer, oder für das Arcade-Spiel Klassisch, 2 Spieler und Online.",
+        "Gespielt wird bis 11, mit 2 Punkten Vorsprung. Der Aufschlag wechselt alle 2 Punkte, ab 10:10 nach jedem Punkt. Wähl die Tour oder Leicht, Mittel oder Schwer gegen Hops.",
       ],
       tips: [
         "Nimm unter Druck die Schlägermitte. Der Rand ist für Gewinnschläge: Er spielt den Ball weit raus, aber so landen Bälle auch neben dem Tisch.",
@@ -1043,10 +1065,8 @@ const de: GuideSet = {
       faq: [
         ["Wie spielt man Ping Pong online?", "Schieb deinen Schläger zum Ball und spiel ihn so, dass er auf der anderen Seite aufspringt. Die Schlägermitte ist ein sicherer Rückschlag, mit dem Rand spielst du weit, und Vorschieben oder Zurückziehen beim Schlag gibt Spin. Du machst den Punkt, wenn dein Gegner verfehlt, ins Netz spielt oder der Ball ins Aus geht; wer zuerst 11 mit zwei Punkten Vorsprung hat, gewinnt."],
         ["Ist Ping Pong dasselbe wie Tischtennis?", "Ja. Tischtennis ist der offizielle Name des Sports, Ping Pong der Alltagsname; die Regeln sind dieselben. Dieses Spiel hält sich daran: Der Ball muss auf der anderen Seite aufspringen, zweimal Aufspringen auf deiner Seite kostet den Punkt, gespielt wird bis 11, und der Aufschlag wechselt alle 2 Punkte."],
-        ["Wie gibt man dem Ball Spin?", "Der Spin kommt aus deiner Bewegung. Schieb den Schläger beim Schlag nach vorn in den Ball (nach oben wischen oder ↑ halten) für Topspin: Der Ball wird schneller, flacher und länger. Zieh ihn zurück (↓) für Unterschnitt: langsamer, mit höherem Bogen und kürzer. Bewegst du den Schläger beim Schlag seitlich, fliegt der Ball eine Kurve."],
+        ["Wie gibt man dem Ball Spin?", "Der Spin kommt aus deiner Bewegung. Schieb den Schläger beim Schlag nach vorn in den Ball (nach oben wischen oder ↑ halten) für Topspin: Der Ball wird schneller, flacher und länger. Zieh ihn zurück (↓) für Unterschnitt: langsamer, mit höherem Bogen und kürzer. Wischst du beim Schlag nach rechts oder links, fliegt der Ball mit Seitenschnitt in einer Kurve dorthin."],
         ["Was ist die Tour?", "Eine endlose Leiter von Gegnern: Pip, der Pinguin, spielt von allem ein bisschen, Pinch, die Krabbe, schneidet jeden Ball an, Hoot, die Eule, kriegt alles zurück, Zap, der Frosch, schmettert hohe Bälle, und später spielt Dash, der Fuchs, kurze Stoppbälle. Jedes 5. Match geht gegen den Boss DJ Octo, auf zwei Gewinnsätze. Je höher du kommst, desto besser werden die Gegner. Jeder Sieg bringt 1 bis 3 Sterne (3, wenn der Gegner im Schnitt 3 Punkte oder weniger pro Satz macht, 2 bei 6 oder weniger), und auf der Tour-Karte kannst du jedes erreichte Match nochmal spielen."],
-        ["Was ist der Modus Klassisch?", "Das ursprüngliche Arcade-Spiel, von oben gesehen an einem Tisch, der auf dem See schwimmt. Der Ball springt nicht auf dem Tisch auf: Du schiebst den Schläger, der Rand gibt dem Ball einen Winkel, Wischen lässt ihn kurven, und du punktest, wenn er am anderen Schläger vorbeigeht. In Klassisch spielst du gegen Hops; die Tabs 2 Spieler und Online nutzen dasselbe Arcade-Spiel."],
-        ["Kann ich mit Freunden Ping Pong spielen?", "Ja, im Arcade-Spiel. Wähl 2 Spieler, um ein Gerät zu teilen: Am Handy wischt Spieler 1 in der unteren Hälfte und Spieler 2 in der oberen, am Computer nimmt Spieler 1 W und S, Spieler 2 die Pfeiltasten. Oder wähl Online, dann „Mit Freund spielen“, und schick den Link; „Schnelles Spiel“ sucht dir einen zufälligen Gegner."],
         ["Ist dieses Ping-Pong-Spiel kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto. Der Club hat seine eigene Musik, und im Vollbild wird der Tisch größer."],
       ],
     },

@@ -4599,7 +4599,8 @@ const COVERS = {
   whackamole,
   airhockey,
   dinorun,
-  pingpong: pingpongNeon,
+  pingpong,
+  tabletennis: pingpongNeon,
   mancala,
   scramble,
   groups,
@@ -4640,7 +4641,7 @@ void checkers;
 void hopsketchOld;
 void airhockeyLake;
 void bubbleshooterN;
-void brickbreakerLake, void pingpong, void brickbreakerSunB, void heartsOld, void spadesOld, void beloteOld, void pinochleOld, void batakOld, void batakB, void batakC, void batakD, void burracoA, void burracoB, void burracoC, void burracoD, void burracoE, void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
+void brickbreakerLake, void brickbreakerSunB, void heartsOld, void spadesOld, void beloteOld, void pinochleOld, void batakOld, void batakB, void batakC, void batakD, void burracoA, void burracoB, void burracoC, void burracoD, void burracoE, void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
 
 const q = new URLSearchParams(location.search);
 if (q.has("render")) document.body.classList.add("render");

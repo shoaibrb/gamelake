@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   source: "ping-pong-tips",
   slug: "dicas-de-ping-pong",
-  game: "pingpong",
+  game: "tabletennis",
   title: "Dicas de ping pong: como ganhar mais pontos",
   seoTitle: "Dicas de ping pong: ângulo, efeito e como vencer | GameLake",
   description:
@@ -61,7 +61,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Ligue o **Me ensina** e o Hops mostra onde a bola vai quicar e um anel brilhante onde pôr a raquete. Depois de alguns ralis você começa a ler o quique sozinho. Na aba Clássico a bola não quica na mesa; lá, preste atenção nas laterais.",
+          text: "Ligue o **Me ensina** e o Hops mostra onde a bola vai quicar e um anel brilhante onde pôr a raquete. Depois de alguns ralis você começa a ler o quique sozinho.",
         },
       ],
     },

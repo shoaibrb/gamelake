@@ -5,8 +5,8 @@
  * club loop: four-on-the-floor kick, offbeat hats, a pumping bass and bright stabs that get busier as the
  * rally goes on. Mute and the music switch are the shared ones (../../shared/sfx).
  */
-import { type MusicTrack } from "../../shared/sfx";
-import { hiss, osc } from "../../shared/synth";
+import { type MusicTrack } from "../shared/sfx";
+import { hiss, osc } from "../shared/synth";
 
 export const ttSfx = {
   /** A paddle hit: power 0 … 1. */

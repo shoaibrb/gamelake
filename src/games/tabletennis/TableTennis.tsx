@@ -1,24 +1,24 @@
 "use client";
 
 /**
- * Ping Pong's realistic mode (Neon Club, Nov 2026): table tennis seen from behind your paddle, with real
+ * Table Tennis 3D (Neon Club, Nov 2026; its own game since 12 Nov): table tennis seen from behind your paddle, with real
  * bounces, the net, topspin / backspin / sidespin and a Smash meter. Modes: Tour (an endless ladder of
  * rivals with stars and a map, a boss every 5th match) and quick games against Hops on Easy / Medium / Hard.
- * The arcade game (Classic, 2 players, online) lives in ../PingPong.tsx; the tabs switch between the two.
+ * The arcade game (Ping Pong, with 2 players and online) is a separate game in ../pingpong.
  */
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
-import { useTableSize } from "../../cards/useTableSize";
-import { GameShell, Stat, StarIcon, type EndCard } from "../../shared/GameShell";
-import { chrome, vsStrings } from "../../shared/gameStrings";
-import type { Mood } from "../../shared/Mascot";
-import { Particles, type ParticlesHandle } from "../../shared/Particles";
-import { loadProfile, recordGame, type Profile } from "../../shared/profile";
-import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../../shared/sfx";
-import { useEmbed } from "../../shared/EmbedContext";
-import { onlineStrings } from "../../shared/onlineStrings";
-import { tablesOnline } from "../../shared/useTable";
-import sh from "../../shared/shell.module.css";
+import { useTableSize } from "../cards/useTableSize";
+import { GameShell, Stat, StarIcon, type EndCard } from "../shared/GameShell";
+import { chrome, vsStrings } from "../shared/gameStrings";
+import type { Mood } from "../shared/Mascot";
+import { Particles, type ParticlesHandle } from "../shared/Particles";
+import { loadProfile, recordGame, type Profile } from "../shared/profile";
+import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../shared/sfx";
+import { useEmbed } from "../shared/EmbedContext";
+import { onlineStrings } from "../shared/onlineStrings";
+import { tablesOnline } from "../shared/useTable";
+import sh from "../shared/shell.module.css";
 import {
   PAD_X,
   PAD_Z_MAX,
@@ -87,7 +87,7 @@ function store<T>(k: string, v?: T | null): T | null {
 }
 const diffOf = (m: TTMode, n: number): Diff => (m === "tt-easy" ? "easy" : m === "tt-hard" ? "hard" : m === "tour" ? (n <= 5 ? "easy" : "medium") : "medium");
 
-export function TableTennis({ locale, start, onSwitch }: { locale: Locale; start: TTMode; onSwitch: (mode: string) => void }) {
+export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; start?: TTMode }) {
   const c = chrome(locale);
   const v = vsStrings[locale];
   const o = onlineStrings[locale];
@@ -255,7 +255,7 @@ export function TableTennis({ locale, start, onSwitch }: { locale: Locale; start
     const r = recordGame(p, {
       won,
       score: m.games[0] * 100 + m.score[0],
-      difficulty: `pingpong-${diffOf(md, gg.levelN)}`,
+      difficulty: `tabletennis-${diffOf(md, gg.levelN)}`,
       daily: null,
       practice: gg.coached,
       secs: Math.round(m.time),
@@ -660,9 +660,6 @@ export function TableTennis({ locale, start, onSwitch }: { locale: Locale; start
     { id: "tt-easy", label: c.easy },
     { id: "tt-medium", label: c.medium },
     { id: "tt-hard", label: c.hard },
-    { id: "medium", label: t.modes.classic },
-    { id: "2p", label: v.twoPlayer },
-    ...(onlineOk && !embedded ? [{ id: "online", label: o.online }] : []),
   ];
   const meter = hud?.meter ?? 0;
   const ready = meter >= SMASH_FILL;
@@ -672,13 +669,10 @@ export function TableTennis({ locale, start, onSwitch }: { locale: Locale; start
   return (
     <GameShell
       locale={locale}
-      scene="pingpong"
+      scene="tabletennis"
       modes={modes}
       mode={mode}
-      onMode={(md) => {
-        if (md === "tour" || md.startsWith("tt-")) begin(md as TTMode);
-        else onSwitch(md);
-      }}
+      onMode={(md) => begin(md as TTMode)}
       stats={
         <>
           {(hud?.bestOf ?? 1) > 1 && (

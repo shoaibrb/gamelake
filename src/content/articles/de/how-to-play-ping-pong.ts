@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   source: "how-to-play-ping-pong",
   slug: "ping-pong-regeln",
-  game: "pingpong",
+  game: "tabletennis",
   title: "Ping Pong Regeln: Zählweise, Aufschlag und Spielablauf",
   seoTitle: "Ping Pong Regeln: Zählweise und Aufschlag | GameLake",
   description:
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Das Spiel auf GameLake hält sich auch an diese Regeln: Der Ball muss auf der anderen Seite aufspringen, ein Schlag ins Netz oder neben den Tisch kostet den Punkt, und zweimal Aufspringen auf deiner Seite ebenso. Nur der Tab Klassisch behält die einfachere Arcade-Version, in der der Ball direkt zu dir kommt und du punktest, wenn er am anderen Schläger vorbeigeht.",
+          text: "Das Spiel auf GameLake hält sich auch an diese Regeln: Der Ball muss auf der anderen Seite aufspringen, ein Schlag ins Netz oder neben den Tisch kostet den Punkt, und zweimal Aufspringen auf deiner Seite ebenso. Nur Ping Pong, unser eigenes Arcade-Spiel, behält die einfachere Arcade-Version, in der der Ball direkt zu dir kommt und du punktest, wenn er am anderen Schläger vorbeigeht.",
         },
       ],
     },
@@ -142,7 +142,7 @@ const article: TranslatedArticle = {
             "**Schläger**: Die Mitte des Schlägers ist ein sicherer Rückschlag; der Rand spielt den Ball weit raus und kann den Tisch verfehlen.",
             "**Spin**: Schieb den Schläger beim Schlag nach vorn in den Ball für Topspin, schneller, flacher und länger; zieh ihn zurück für Unterschnitt, langsamer, mit höherem Bogen und kürzer. Bewegst du den Schläger beim Schlag seitlich, fliegt der Ball eine Kurve.",
             "**Schmetterball**: Schlag kräftig in einen hohen Ball, und du schmetterst ihn. Deine Rückschläge in einem Ballwechsel füllen außerdem eine Power-Anzeige: Ist sie voll, tipp auf SCHMETTERN (oder drück S), und dein nächster Schlag wird ein schneller, langer Schmetterball.",
-            "**Modi**: die Tour, eine Leiter von Gegnern mit eigenem Stil und einem Boss in jedem 5. Match; Leicht, Mittel oder Schwer gegen Hops; und Klassisch, das Arcade-Spiel auf dem See, mit 2 Spielern an einem Gerät und Online.",
+            "**Modi**: die Tour, eine Leiter von Gegnern mit eigenem Stil und einem Boss in jedem 5. Match; Leicht, Mittel oder Schwer gegen Hops.",
           ],
         },
         {

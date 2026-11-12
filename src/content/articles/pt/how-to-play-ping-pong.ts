@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   source: "how-to-play-ping-pong",
   slug: "regras-do-ping-pong",
-  game: "pingpong",
+  game: "tabletennis",
   title: "Regras do ping pong: pontos, saque e como jogar",
   seoTitle: "Regras do ping pong: pontos, saque e como jogar | GameLake",
   description:
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "O jogo do GameLake também segue essas regras: a bola tem que quicar do outro lado, uma batida na rede ou fora da mesa perde o ponto, e dois quiques do seu lado também. Só a aba Clássico mantém a versão arcade mais simples, em que a bola vem direto para você e você marca quando ela passa da outra raquete.",
+          text: "O jogo do GameLake também segue essas regras: a bola tem que quicar do outro lado, uma batida na rede ou fora da mesa perde o ponto, e dois quiques do seu lado também. Só o Ping Pong, nosso jogo arcade à parte, mantém a versão arcade mais simples, em que a bola vem direto para você e você marca quando ela passa da outra raquete.",
         },
       ],
     },
@@ -142,7 +142,7 @@ const article: TranslatedArticle = {
             "**Raquete**: o meio da raquete é uma devolução segura; a borda manda a bola aberta e pode tirá-la da mesa.",
             "**Efeito**: empurre a raquete para a frente contra a bola ao bater para topspin, mais rápido, baixo e fundo; puxe para trás para backspin, mais lento, com arco mais alto e curto. Mexer a raquete de lado ao bater faz a bola fazer curva.",
             "**Cortada**: bata forte numa bola alta e você dá a cortada. Suas devoluções num rali também enchem um medidor de força: quando está cheio, toque em CORTADA (ou aperte S) e a próxima batida é uma cortada rápida e funda.",
-            "**Modos**: a Turnê, uma escada de rivais com estilos próprios e um chefe a cada 5 partidas; Fácil, Médio ou Difícil contra o Hops; e Clássico, o jogo arcade da lagoa, com 2 jogadores no mesmo aparelho e Online.",
+            "**Modos**: a Turnê, uma escada de rivais com estilos próprios e um chefe a cada 5 partidas; Fácil, Médio ou Difícil contra o Hops.",
           ],
         },
         {

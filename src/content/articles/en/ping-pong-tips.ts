@@ -2,7 +2,7 @@ import type { Article } from "../types";
 
 const article: Article = {
   slug: "ping-pong-tips",
-  game: "pingpong",
+  game: "tabletennis",
   title: "Ping Pong Tips: How to Win More Points",
   seoTitle: "Ping Pong Tips: Angles, Spin and Beating Hops | GameLake",
   description:
@@ -17,7 +17,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "In the [GameLake ping pong game](/games/ping-pong-game/) the spot where the ball meets your paddle matters. The middle is a safe return that lands comfortably on the table. The edge sends the ball wide, which is how you win points, but also how balls end up off the side of the table. Use the middle when you're stretched or under pressure, and the edge when you're in position.",
+          text: "In the [GameLake table tennis game](/games/table-tennis-game/) the spot where the ball meets your paddle matters. The middle is a safe return that lands comfortably on the table. The edge sends the ball wide, which is how you win points, but also how balls end up off the side of the table. Use the middle when you're stretched or under pressure, and the edge when you're in position.",
         },
         {
           type: "diagram",
@@ -60,7 +60,7 @@ const article: Article = {
         },
         {
           type: "tip",
-          text: "Turn on **Teach me** and Hops shows where the ball will bounce and a glowing ring where to put your paddle. After a few rallies you'll start to read the bounce yourself. In the Classic tab the ball doesn't bounce on the table; there, watch the side rails instead.",
+          text: "Turn on **Teach me** and Hops shows where the ball will bounce and a glowing ring where to put your paddle. After a few rallies you'll start to read the bounce yourself.",
         },
       ],
     },

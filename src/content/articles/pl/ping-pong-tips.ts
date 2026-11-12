@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   source: "ping-pong-tips",
   slug: "ping-pong-jak-wygrywac",
-  game: "pingpong",
+  game: "tabletennis",
   title: "Ping pong: jak wygrywać? Wskazówki, kąty i rotacja",
   seoTitle: "Ping pong jak wygrywać: kąty, rotacja i Hops | GameLake",
   description:
@@ -61,7 +61,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Włącz **Naucz mnie**, a Hops pokaże, gdzie piłka się odbije, i świecący pierścień, w który masz wstawić paletkę. Po kilku wymianach zaczniesz czytać odbicie sam. W zakładce Klasyczny piłka nie odbija się od stołu; tam patrz raczej na boczne bandy.",
+          text: "Włącz **Naucz mnie**, a Hops pokaże, gdzie piłka się odbije, i świecący pierścień, w który masz wstawić paletkę. Po kilku wymianach zaczniesz czytać odbicie sam.",
         },
       ],
     },

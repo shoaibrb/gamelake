@@ -1025,13 +1025,35 @@ const es: GuideSet = {
     },
     pingpong: {
       intro:
-        "Juega al ping pong gratis online en un club de neón: láseres, un público agitando barras luminosas y una mesa que brilla, vista en 3D desde detrás de tu pala. La bola tiene altura de verdad: bota en la mesa, toca la red y se va fuera, así que cada punto se juega como en el deporte real. Dale liftado, cortado y efecto lateral, llena el medidor de potencia y remata. Sube por la Gira sin fin contra rivales con su propio estilo, juega contra Hops la tortuga en Fácil, Medio o Difícil, o elige Clásico, el juego arcade del lago, con 2 jugadores en el mismo dispositivo y En línea.",
+        "Juega al ping pong gratis online: peloteos arcade rápidos en una mesa que flota en el lago, vista desde arriba. Desliza la pala, abre el ángulo con el borde, curva la bola al golpear y marca cuando la bola pasa la otra pala. Juega contra Hops la tortuga en Fácil, Medio o Difícil, contra un amigo en el mismo dispositivo o contra alguien en línea. ¿Quieres el deporte de verdad, con botes en la mesa y efectos? Prueba Tenis de mesa 3D.",
+      howTo: [
+        "Desliza la pala por tu lado de la mesa: arrastra en cualquier parte en el móvil, o usa el ratón (o W/S, ↑/↓) en el ordenador. Toca, haz clic o pulsa Espacio para sacar.",
+        "Recibe la bola con la pala. El centro la devuelve recta; cuanto más cerca del borde, más abierto sale el ángulo.",
+        "Mueve la pala al golpear para curvar la bola. Los peloteos se aceleran cuanto más duran.",
+        "Marcas cuando la bola pasa la pala del rival. Gana quien llega a 11 con 2 puntos de ventaja; el saque cambia cada 2 puntos, y en cada punto desde el 10–10.",
+      ],
+      tips: [
+        "Golpea con el borde para mandar la bola a las esquinas y apunta la siguiente al otro lado.",
+        "Mover la pala al golpear curva la bola lejos de la pala del rival: ideal para ganar el punto, arriesgado si vas apurado.",
+        "Vuelve al centro de tu lado entre golpe y golpe para llegar a los dos lados.",
+        "¿Estás aprendiendo? Pulsa Enséñame y Hops te muestra adónde va la bola y dónde poner la pala. Las partidas con ayuda son de práctica y no cuentan para la clasificación.",
+      ],
+      faq: [
+        ["¿Cómo se juega al ping pong online?", "Desliza la pala hacia la bola y devuélvela más allá de tu rival. El borde de la pala abre el ángulo y mover la pala al golpear curva la bola. Marcas cuando la bola pasa la otra pala; gana quien llega a 11 con 2 puntos de ventaja."],
+        ["¿Puedo jugar al ping pong con un amigo?", "Sí. Elige 2 jugadores para compartir un dispositivo: en el móvil el jugador 1 arrastra en la mitad de abajo y el jugador 2 en la de arriba; en el ordenador el jugador 1 usa W y S, y el jugador 2 las flechas. O elige En línea, luego Jugar con un amigo, y envía el enlace; Partida rápida te busca un rival al azar."],
+        ["¿Qué diferencia hay entre Ping Pong y Tenis de mesa 3D?", "Ping Pong es el juego arcade rápido visto desde arriba: la bola no bota en la mesa y marcas cuando pasa la otra pala. Tenis de mesa 3D es el deporte de verdad en un club de neón, visto desde detrás de tu pala, con botes, red, liftado, cortado y efecto lateral, y una Gira de rivales."],
+        ["¿Este juego de ping pong es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
+      ],
+    },
+    tabletennis: {
+      intro:
+        "Juega al tenis de mesa gratis online en un club de neón: láseres, un público agitando barras luminosas y una mesa que brilla, vista en 3D desde detrás de tu pala. La bola tiene altura de verdad: bota en la mesa, toca la red y se va fuera, así que cada punto se juega como en el deporte real. Dale liftado, cortado y efecto lateral, llena el medidor de potencia y remata. Sube por la Gira sin fin contra rivales con su propio estilo o juega contra Hops la tortuga en Fácil, Medio o Difícil.",
       howTo: [
         "Mueve la pala a lo ancho y hacia delante o hacia atrás: desliza hacia arriba para avanzar y hacia abajo para retroceder (en el móvil, arrastra en cualquier parte de la pantalla; en el ordenador, con el ratón o las flechas). Golpea la bola allí donde la encuentra tras el bote, así que adelántate para tomarla pronto. Toca, haz clic o pulsa Espacio para sacar.",
         "Golpea la bola para que bote al otro lado de la red. El centro de la pala es una devolución segura; el borde manda la bola abierta y puede sacarla de la mesa.",
-        "El efecto sale de tu movimiento: empuja la pala hacia delante contra la bola (desliza hacia arriba o mantén ↑) para liftado, más rápido, bajo y profundo, y tira hacia atrás (↓) para cortado, más lento, alto y corto. Si mueves la pala de lado al golpear, la bola se curva.",
+        "El efecto sale de tu movimiento: empuja la pala hacia delante contra la bola (desliza hacia arriba o mantén ↑) para liftado, más rápido, bajo y profundo, y tira hacia atrás (↓) para cortado, más lento, alto y corto. Desliza a la derecha o a la izquierda al golpear y la bola va hacia ese lado con efecto lateral, curvándose en el aire; con tirar un poco hacia atrás ya le das cortado.",
         "Pierdes el punto si tu golpe da en la red, se va fuera o no toca la mesa, o si la bola bota dos veces en tu lado. Golpea fuerte una bola alta para rematarla; tus devoluciones en un peloteo también llenan el medidor de potencia: cuando esté lleno, toca REMATE (o pulsa S) y tu siguiente golpe será un remate rápido y profundo.",
-        "Los juegos son a 11 puntos y hay que ganar por 2. El saque cambia cada 2 puntos, y en cada punto desde el 10–10. Elige Gira, Fácil, Medio o Difícil, o Clásico, 2 jugadores y En línea para el juego arcade.",
+        "Los juegos son a 11 puntos y hay que ganar por 2. El saque cambia cada 2 puntos, y en cada punto desde el 10–10. Elige la Gira, o Fácil, Medio o Difícil contra Hops.",
       ],
       tips: [
         "Usa el centro de la pala cuando estés en apuros. El borde es para ganar el punto: manda la bola abierta, pero también es como acaba fuera de la mesa.",
@@ -1044,10 +1066,8 @@ const es: GuideSet = {
       faq: [
         ["¿Cómo se juega al ping pong online?", "Desliza la pala hasta la bola y golpéala para que bote al otro lado. Usa el centro de la pala para una devolución segura y el borde para jugar abierto, y empuja hacia delante o tira hacia atrás al golpear para darle efecto. Ganas el punto cuando tu rival falla, da en la red o la bola se va fuera; gana quien llegue a 11 con dos puntos de ventaja."],
         ["¿El ping pong y el tenis de mesa son lo mismo?", "Sí. Tenis de mesa es el nombre oficial del deporte y ping pong el de todos los días; las reglas son las mismas. Este juego las sigue: la bola tiene que botar al otro lado, dos botes en tu lado pierden el punto, los juegos son a 11 y el saque cambia cada 2 puntos."],
-        ["¿Cómo le doy efecto a la bola?", "El efecto sale de tu movimiento. Empuja la pala hacia delante contra la bola al golpear (desliza hacia arriba o mantén ↑) para liftado: la bola va más rápida, baja y profunda. Tira hacia atrás (↓) para cortado: más lenta, con más parábola y corta. Si mueves la pala de lado al golpear, la bola se curva."],
+        ["¿Cómo le doy efecto a la bola?", "El efecto sale de tu movimiento. Empuja la pala hacia delante contra la bola al golpear (desliza hacia arriba o mantén ↑) para liftado: la bola va más rápida, baja y profunda. Tira hacia atrás (↓) para cortado: más lenta, con más parábola y corta. Desliza a la derecha o a la izquierda al golpear y la bola va hacia ese lado, curvándose con efecto lateral."],
         ["¿Qué es la Gira?", "Una escalera sin fin de rivales: Pip el pingüino juega un poco de todo, Pinch el cangrejo curva todos sus golpes, Hoot el búho lo devuelve todo, Zap la rana remata las bolas altas y, más adelante, Dash el zorro juega dejadas cortas. Cada 5.º partido es contra el jefe, DJ Octo, al mejor de 3 juegos. Los rivales mejoran a medida que subes, cada victoria da de 1 a 3 estrellas (3 si el rival hace 3 puntos o menos por juego de media, 2 si hace 6 o menos) y el mapa de la Gira te deja repetir cualquier partido al que hayas llegado."],
-        ["¿Qué es el modo Clásico?", "El juego arcade original, visto desde arriba en una mesa que flota en el lago. La bola no bota en la mesa: mueves la pala, el borde le da ángulo, deslizar la curva y marcas cuando pasa la otra pala. En Clásico juegas contra Hops; las pestañas 2 jugadores y En línea usan el mismo juego arcade."],
-        ["¿Puedo jugar al ping pong con un amigo?", "Sí, en el juego arcade. Elige 2 jugadores para compartir un dispositivo: en el móvil el jugador 1 arrastra en la mitad de abajo y el jugador 2 en la de arriba; en el ordenador el jugador 1 usa W y S, y el jugador 2 las flechas. O elige En línea, luego Jugar con un amigo, y envía el enlace; Partida rápida te busca un rival al azar."],
         ["¿Este juego de ping pong es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta. El club tiene su propia música, y la pantalla completa hace la mesa más grande."],
       ],
     },

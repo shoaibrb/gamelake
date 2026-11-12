@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   source: "how-to-play-ping-pong",
   slug: "regole-ping-pong",
-  game: "pingpong",
+  game: "tabletennis",
   title: "Come si gioca a ping pong: regole, punteggio e servizio",
   seoTitle: "Regole del ping pong: punteggio e servizio | GameLake",
   description:
@@ -42,7 +42,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Anche il gioco di GameLake segue queste regole: la pallina deve rimbalzare dall'altra parte, un colpo in rete o fuori dal tavolo ti fa perdere il punto, e lo stesso vale per due rimbalzi nella tua metà. Solo la scheda Classico mantiene la versione arcade più semplice, in cui la pallina arriva dritta verso di te e fai punto quando supera l'altra racchetta.",
+          text: "Anche il gioco di GameLake segue queste regole: la pallina deve rimbalzare dall'altra parte, un colpo in rete o fuori dal tavolo ti fa perdere il punto, e lo stesso vale per due rimbalzi nella tua metà. Solo Ping Pong, il nostro gioco arcade a parte, mantiene la versione arcade più semplice, in cui la pallina arriva dritta verso di te e fai punto quando supera l'altra racchetta.",
         },
       ],
     },
@@ -142,7 +142,7 @@ const article: TranslatedArticle = {
             "**Racchetta**: il centro della racchetta è una risposta sicura; il bordo manda la pallina larga e può farle mancare il tavolo.",
             "**Effetto**: spingi la racchetta in avanti contro la pallina mentre colpisci per il topspin, più veloce, basso e profondo; tirala indietro per il backspin, più lento, con un arco più alto e corto. Se muovi la racchetta di lato mentre colpisci, la pallina curva.",
             "**Schiacciata**: colpisci forte una pallina alta e la schiacci. Le tue risposte in uno scambio riempiono anche una barra della potenza: quando è piena, tocca SCHIACCIATA (o premi S) e il colpo successivo è una schiacciata veloce e profonda.",
-            "**Modalità**: il Tour, una scala di avversari con il loro stile e un boss ogni 5 partite; Facile, Medio o Difficile contro Hops; e Classico, il gioco arcade sul lago, con 2 giocatori sullo stesso dispositivo e Online.",
+            "**Modalità**: il Tour, una scala di avversari con il loro stile e un boss ogni 5 partite; Facile, Medio o Difficile contro Hops.",
           ],
         },
         {

@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   source: "ping-pong-vs-table-tennis",
   slug: "ping-pong-a-tenis-stolowy",
-  game: "pingpong",
+  game: "tabletennis",
   title: "Ping pong a tenis stołowy: jaka jest różnica?",
   seoTitle: "Ping pong a tenis stołowy: różnica | GameLake",
   description:
@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Jakkolwiek to nazwiesz, możesz zagrać od razu w przeglądarce: [gra w ping ponga na GameLake](/pl/gry/ping-pong/) to prawdziwy tenis stołowy w neonowym klubie, widziany w 3D zza twojej paletki. Piłka odbija się od stołu, może zahaczyć o siatkę albo wyjść na aut, a ty grasz topspinem, podcięciem i rotacją boczną i napełniasz pasek, żeby zrobić smecz. Wspinaj się w Turnieju przeciw rywalom z własnym stylem, zagraj z Hopsem na poziomie Łatwym, Średnim lub Trudnym albo przejdź do trybu Klasyczny, zręcznościowej gry na jeziorze, z trybem 2 graczy na jednym urządzeniu i Online. Punkty liczy się jak w prawdziwej grze: do 11, z przewagą 2, po dwa serwisy.",
+          text: "Jakkolwiek to nazwiesz, możesz zagrać od razu w przeglądarce: [gra w ping ponga na GameLake](/pl/gry/ping-pong/) to prawdziwy tenis stołowy w neonowym klubie, widziany w 3D zza twojej paletki. Piłka odbija się od stołu, może zahaczyć o siatkę albo wyjść na aut, a ty grasz topspinem, podcięciem i rotacją boczną i napełniasz pasek, żeby zrobić smecz. Wspinaj się w Turnieju przeciw rywalom z własnym stylem albo zagraj z Hopsem na poziomie Łatwym, Średnim lub Trudnym. Punkty liczy się jak w prawdziwej grze: do 11, z przewagą 2, po dwa serwisy.",
         },
         {
           type: "diagram",

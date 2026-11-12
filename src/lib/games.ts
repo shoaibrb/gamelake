@@ -2,6 +2,7 @@ import type { Locale } from "./i18n";
 import { coupleGames, coupleIds } from "./coupleGames";
 
 export type GameArt =
+  | "tabletennis"
   | "crossword"
   | "sudoku"
   | "minesweeper"
@@ -97,6 +98,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "spacerocks",
   "rivercrossing",
   "minigolf",
+  "tabletennis",
   "brickbreaker",
   "pinball",
   "whackamole",
@@ -982,8 +984,25 @@ export const games: Game[] = [
     id: "pingpong",
     art: "pingpong",
     category: "arcade",
-    name: { en: "Ping Pong (Table Tennis)", es: "Ping Pong (Tenis de mesa)", pt: "Ping Pong (Tênis de mesa)", tr: "Ping Pong (Masa Tenisi)", fr: "Ping-pong (Tennis de table)", de: "Ping Pong (Tischtennis)", it: "Ping Pong (Tennis da tavolo)", pl: "Ping Pong (Tenis stołowy)" },
+    name: { en: "Ping Pong", es: "Ping Pong", pt: "Ping Pong", tr: "Ping Pong", fr: "Ping-pong", de: "Ping Pong", it: "Ping Pong", pl: "Ping Pong" },
     slug: { en: "ping-pong-game", es: "ping-pong-online", pt: "jogo-de-ping-pong", tr: "masa-tenisi-oyunu", fr: "jeu-de-ping-pong", de: "ping-pong-spiel", it: "ping-pong", pl: "ping-pong" },
+    blurb: {
+      en: "Arcade ping pong on the lake: beat Hops, play a friend or go online.",
+      es: "Ping pong arcade en el lago: gana a Hops, juega con un amigo o en línea.",
+      pt: "Ping pong arcade no lago: vença o Hops, jogue com um amigo ou online.",
+      tr: "Gölde arcade ping pong: Hops'u yen, arkadaşınla ya da çevrim içi oyna.",
+      fr: "Du ping-pong arcade sur le lac : battez Hops, jouez à deux ou en ligne.",
+      de: "Arcade-Ping-Pong am See: schlag Hops, spiel zu zweit oder online.",
+      it: "Ping pong arcade sul lago: batti Hops, gioca con un amico o online.",
+      pl: "Zręcznościowy ping pong nad jeziorem: pokonaj Hopsa, zagraj z kumplem lub online.",
+    },
+  },
+  {
+    id: "tabletennis",
+    art: "tabletennis",
+    category: "arcade",
+    name: { en: "Table Tennis 3D", es: "Tenis de mesa 3D", pt: "Tênis de mesa 3D", tr: "Masa Tenisi 3D", fr: "Tennis de table 3D", de: "Tischtennis 3D", it: "Tennis da tavolo 3D", pl: "Tenis stołowy 3D" },
+    slug: { en: "table-tennis-game", es: "tenis-de-mesa", pt: "tenis-de-mesa", tr: "masa-tenisi-3d", fr: "tennis-de-table", de: "tischtennis-spiel", it: "tennis-da-tavolo", pl: "tenis-stolowy" },
     blurb: {
       en: "Real table tennis in a neon club: spin, smash and climb the Tour.",
       es: "Tenis de mesa de verdad en un club de neón: efectos, remates y la Gira.",

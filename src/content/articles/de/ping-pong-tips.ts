@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   source: "ping-pong-tips",
   slug: "tischtennis-tipps",
-  game: "pingpong",
+  game: "tabletennis",
   title: "Tischtennis Tipps: So machst du mehr Punkte beim Ping Pong",
   seoTitle: "Tischtennis Tipps: Winkel, Effet und Taktik | GameLake",
   description:
@@ -61,7 +61,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Schalte **Zeig's mir** ein, und Hops zeigt, wo der Ball aufspringt, und einen leuchtenden Ring, wohin dein Schläger muss. Nach ein paar Ballwechseln liest du den Absprung selbst. Im Tab Klassisch springt der Ball nicht auf dem Tisch auf; dort achtest du stattdessen auf die Seitenbanden.",
+          text: "Schalte **Zeig's mir** ein, und Hops zeigt, wo der Ball aufspringt, und einen leuchtenden Ring, wohin dein Schläger muss. Nach ein paar Ballwechseln liest du den Absprung selbst.",
         },
       ],
     },

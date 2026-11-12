@@ -1023,13 +1023,35 @@ const en: GuideSet = {
     },
     pingpong: {
       intro:
-        "Play Ping Pong free online in a neon club: lasers, a crowd waving glow sticks and a glowing table, seen in 3D from behind your paddle. The ball has real height: it bounces on the table, clips the net and goes out, so every point plays like the real sport. Add topspin, backspin and sidespin, fill the power meter and smash. Climb the endless Tour against rivals with their own styles, play Hops the turtle on Easy, Medium or Hard, or pick Classic, the arcade game on the lake, with 2 players on one device and Online.",
+        "Play Ping Pong free online: quick arcade rallies on a table floating on the lake, seen from above. Slide your paddle, angle the ball off its edge, curve it with a swipe and score when the ball gets past the other paddle. Play Hops the turtle on Easy, Medium or Hard, a friend on the same device, or someone online. Want the real sport, with bounces on the table and spin? Try Table Tennis 3D.",
+      howTo: [
+        "Slide your paddle along your end of the table: drag anywhere on a phone, or use the mouse (or W/S, ↑/↓) on a computer. Tap, click or press Space to serve.",
+        "Meet the ball with your paddle. The middle sends it straight back; the nearer the edge it hits, the wider the angle.",
+        "Move your paddle as you hit to curve the ball. Rallies speed up the longer they last.",
+        "You score when the ball gets past your opponent's paddle. First to 11 wins, with a two-point lead; the serve switches every 2 points, and every point from 10–10.",
+      ],
+      tips: [
+        "Hit with the edge to send the ball into the far corners, then aim the next one at the other side.",
+        "A swipe as you hit bends the ball away from your opponent's paddle: great for winners, risky when you're under pressure.",
+        "Stay near the middle of your end between shots, so you can reach either side.",
+        "Learning? Press Teach me and Hops shows where the ball is going and where to put your paddle. Coached games are practice, so they don't go on the leaderboard.",
+      ],
+      faq: [
+        ["How do you play ping pong online?", "Slide your paddle to meet the ball and send it back past your opponent. The edge of the paddle angles the ball and a swipe as you hit curves it. You score when the ball gets past the other paddle; first to 11 with a two-point lead wins."],
+        ["Can I play ping pong with a friend?", "Yes. Choose 2 players to share one device: on a phone player 1 drags in the bottom half and player 2 in the top half; on a computer player 1 uses W and S, player 2 the arrow keys. Or choose Online, then Play a friend, and send the link; Quick match finds you a random opponent."],
+        ["What's the difference between Ping Pong and Table Tennis 3D?", "Ping Pong is the quick arcade game seen from above: the ball doesn't bounce on the table, and you score when it gets past the other paddle. Table Tennis 3D is the real sport in a neon club, seen from behind your paddle, with bounces, the net, topspin, backspin and sidespin, and a Tour of rivals."],
+        ["Is this ping pong game free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
+      ],
+    },
+    tabletennis: {
+      intro:
+        "Play table tennis free online in a neon club: lasers, a crowd waving glow sticks and a glowing table, seen in 3D from behind your paddle. The ball has real height: it bounces on the table, clips the net and goes out, so every point plays like the real sport. Add topspin, backspin and sidespin, fill the power meter and smash. Climb the endless Tour against rivals with their own styles, or play Hops the turtle on Easy, Medium or Hard.",
       howTo: [
         "Move your paddle across and forward or back: slide up to step forward, down to step back (on a phone, drag anywhere on the screen; on a computer, with the mouse or the arrow keys). It hits the ball wherever it meets it after the bounce, so step in to take it early. Tap, click or press Space to serve.",
         "Hit the ball so it bounces on the other side of the net. The middle of your paddle is a safe return; the edge sends the ball wide, and can miss the table.",
-        "Spin comes from your swing: push your paddle forward into the ball (slide up, or hold ↑) for topspin, which is faster, lower and deeper, and pull back (↓) for backspin, which is slower, higher and shorter. Moving your paddle sideways as you hit curves the ball.",
+        "Spin comes from your swing: push your paddle forward into the ball (slide up, or hold ↑) for topspin, which is faster, lower and deeper, and pull back (↓) for backspin, which is slower, higher and shorter. Swipe right or left as you hit and the ball goes that way with sidespin, curving as it flies; even a small pull back gives backspin.",
         "You lose the point if your shot hits the net, goes out or misses the table, or if the ball bounces twice on your side. Swing hard into a high ball to smash it; your returns in a rally also fill the power meter: when it's full, tap SMASH (or press S) and your next hit is a fast, deep smash.",
-        "Games go to 11, and you must win by 2. The serve switches every 2 points, and after every point from 10–10. Choose Tour, Easy, Medium or Hard, or Classic, 2 players and Online for the arcade game.",
+        "Games go to 11, and you must win by 2. The serve switches every 2 points, and after every point from 10–10. Choose the Tour, or Easy, Medium or Hard against Hops.",
       ],
       tips: [
         "Use the middle of your paddle when you're under pressure. The edge is for winners: it sends the ball wide, but it's also how balls end up off the table.",
@@ -1042,10 +1064,8 @@ const en: GuideSet = {
       faq: [
         ["How do you play ping pong online?", "Slide your paddle to meet the ball and hit it so it bounces on the other side. Use the middle of the paddle for a safe return and the edge to go wide, and push forward or pull back as you hit for spin. You win the point when your opponent misses, hits the net or the ball goes out; first to 11 with a two-point lead wins."],
         ["Is ping pong the same as table tennis?", "Yes. Table tennis is the official name of the sport and ping pong is the everyday one; the rules are the same. This game plays by them: the ball must bounce on the other side, two bounces on your side lose the point, games go to 11 and the serve switches every 2 points."],
-        ["How do you put spin on the ball?", "Spin comes from your swing. Push your paddle forward into the ball as you hit (slide up, or hold ↑) for topspin: the ball goes faster, lower and deeper. Pull back (↓) for backspin: it's slower, with a higher arc, and shorter. Move your paddle sideways as you hit and the ball curves."],
+        ["How do you put spin on the ball?", "Spin comes from your swing. Push your paddle forward into the ball as you hit (slide up, or hold ↑) for topspin: the ball goes faster, lower and deeper. Pull back (↓) for backspin: it's slower, with a higher arc, and shorter. Swipe right or left as you hit and the ball goes that way, curving with sidespin."],
         ["What is the Tour?", "An endless ladder of rival players: Pip the penguin plays a bit of everything, Pinch the crab curves every shot, Hoot the owl gets everything back, Zap the frog smashes high balls and, later on, Dash the fox plays short drop shots. Every 5th match is the boss, DJ Octo, over the best of 3 games. Rivals get better as you climb, each win earns 1 to 3 stars (3 if the rival averages 3 points or fewer a game, 2 for 6 or fewer), and the Tour map lets you replay any match you've reached."],
-        ["What is Classic mode?", "The original arcade game, seen from above on a table floating on the lake. The ball doesn't bounce on the table: you slide your paddle, the edge angles the ball, swiping curves it, and you score when it gets past the other paddle. In Classic you play Hops; the 2 players and Online tabs use the same arcade game."],
-        ["Can I play ping pong with a friend?", "Yes, in the arcade game. Choose 2 players to share one device: on a phone player 1 drags in the bottom half and player 2 in the top half; on a computer player 1 uses W and S, player 2 the arrow keys. Or choose Online, then Play a friend, and send the link; Quick match finds you a random opponent."],
         ["Is this ping pong game free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account. The club has its own music, and full screen makes the table bigger."],
       ],
     },

@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   source: "ping-pong-vs-table-tennis",
   slug: "diferencia-ping-pong-tenis-de-mesa",
-  game: "pingpong",
+  game: "tabletennis",
   title: "Ping pong y tenis de mesa: ¿cuál es la diferencia?",
   seoTitle: "Diferencia entre ping pong y tenis de mesa | GameLake",
   description:
@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Lo llames como lo llames, puedes jugar ahora mismo en el navegador: el [juego de ping pong de GameLake](/es/juegos/ping-pong-online/) es tenis de mesa de verdad en un club de neón, visto en 3D desde detrás de tu pala. La bola bota en la mesa, puede tocar la red o irse fuera, y tú le das liftado, cortado y efecto lateral, y llenas un medidor para rematar. Sube por la Gira contra rivales con su propio estilo, juega contra Hops en Fácil, Medio o Difícil, o pasa a Clásico, el juego arcade del lago, con 2 jugadores en el mismo dispositivo y En línea. Mantiene la puntuación real: a 11, ganando por 2, con dos saques cada uno.",
+          text: "Lo llames como lo llames, puedes jugar ahora mismo en el navegador: el [juego de ping pong de GameLake](/es/juegos/ping-pong-online/) es tenis de mesa de verdad en un club de neón, visto en 3D desde detrás de tu pala. La bola bota en la mesa, puede tocar la red o irse fuera, y tú le das liftado, cortado y efecto lateral, y llenas un medidor para rematar. Sube por la Gira contra rivales con su propio estilo o juega contra Hops en Fácil, Medio o Difícil. Mantiene la puntuación real: a 11, ganando por 2, con dos saques cada uno.",
         },
         {
           type: "diagram",

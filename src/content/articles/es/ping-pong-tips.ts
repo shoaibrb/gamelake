@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   source: "ping-pong-tips",
   slug: "trucos-ping-pong",
-  game: "pingpong",
+  game: "tabletennis",
   title: "Trucos de ping pong: cómo ganar más puntos",
   seoTitle: "Trucos de ping pong: ángulos, efecto y estrategia | GameLake",
   description:
@@ -61,7 +61,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Activa **Enséñame** y Hops te muestra dónde botará la bola y un anillo brillante donde poner la pala. Tras unos cuantos peloteos empezarás a leer el bote tú solo. En la pestaña Clásico la bola no bota en la mesa; allí, fíjate en las bandas laterales.",
+          text: "Activa **Enséñame** y Hops te muestra dónde botará la bola y un anillo brillante donde poner la pala. Tras unos cuantos peloteos empezarás a leer el bote tú solo.",
         },
       ],
     },

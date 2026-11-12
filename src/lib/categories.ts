@@ -304,7 +304,7 @@ export const GENRES: Genre[] = [
     name: { en: "Letter games", es: "Juegos de letras", pt: "Jogos de letras", tr: "Harf oyunları", fr: "Jeux de lettres", de: "Buchstabenspiele", it: "Giochi di lettere", pl: "Gry z literami" } },
   { id: "arcadeclassics", category: "arcade", games: ["snake", "spacerocks", "brickbreaker", "bubbleshooter", "pinball"],
     name: { en: "Arcade classics", es: "Clásicos arcade", pt: "Clássicos de arcade", tr: "Klasik arcade oyunları", fr: "Classiques d'arcade", de: "Arcade-Klassiker", it: "Classici arcade", pl: "Klasyki zręcznościowe" } },
-  { id: "sports", category: "arcade", games: ["minigolf", "airhockey", "pingpong"],
+  { id: "sports", category: "arcade", games: ["minigolf", "airhockey", "pingpong", "tabletennis"],
     name: { en: "Sports games", es: "Juegos de deportes", pt: "Jogos de esporte", tr: "Spor oyunları", fr: "Jeux de sport", de: "Sportspiele", it: "Giochi sportivi", pl: "Gry sportowe" } },
   { id: "reflex", category: "arcade", games: ["whackamole", "dinorun"],
     name: { en: "Quick reflexes", es: "Reflejos rápidos", pt: "Reflexos rápidos", tr: "Hızlı refleksler", fr: "Réflexes", de: "Reaktionsspiele", it: "Riflessi veloci", pl: "Szybki refleks" } },

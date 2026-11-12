@@ -2,7 +2,7 @@ import type { Article } from "../types";
 
 const article: Article = {
   slug: "ping-pong-vs-table-tennis",
-  game: "pingpong",
+  game: "tabletennis",
   title: "Ping Pong vs Table Tennis: What's the Difference?",
   seoTitle: "Ping Pong vs Table Tennis: The Difference | GameLake",
   description:
@@ -120,7 +120,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Whatever you call it, you can play right now in your browser: the [GameLake ping pong game](/games/ping-pong-game/) is real table tennis in a neon club, seen in 3D from behind your paddle. The ball bounces on the table, can clip the net or go out, and you add topspin, backspin and sidespin, then fill a meter for a smash. Climb the Tour against rivals with their own styles, play Hops on Easy, Medium or Hard, or switch to Classic, the arcade game on the lake, with 2 players on one device and Online. It keeps the real scoring: first to 11, win by 2, two serves each.",
+          text: "Whatever you call it, you can play right now in your browser: the [GameLake table tennis game](/games/table-tennis-game/) is real table tennis in a neon club, seen in 3D from behind your paddle. The ball bounces on the table, can clip the net or go out, and you add topspin, backspin and sidespin, then fill a meter for a smash. Climb the Tour against rivals with their own styles, or play Hops on Easy, Medium or Hard. It keeps the real scoring: first to 11, win by 2, two serves each.",
         },
         {
           type: "diagram",

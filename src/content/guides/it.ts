@@ -1022,13 +1022,35 @@ const it: GuideSet = {
     },
     pingpong: {
       intro:
-        "Gioca a ping pong online gratis in un club al neon: laser, un pubblico che agita i braccialetti luminosi e un tavolo che brilla, visto in 3D da dietro la tua racchetta. La pallina ha un'altezza vera: rimbalza sul tavolo, tocca la rete ed esce, quindi ogni punto si gioca come nello sport vero. Dai topspin, backspin ed effetto laterale, riempi la barra della potenza e schiaccia. Scala il Tour senza fine contro avversari con il loro stile, sfida Hops la tartaruga a Facile, Medio o Difficile, oppure scegli Classico, il gioco arcade sul lago, con 2 giocatori sullo stesso dispositivo e Online.",
+        "Gioca a ping pong online gratis: scambi arcade veloci su un tavolo che galleggia sul lago, visto dall'alto. Fai scorrere la racchetta, apri l'angolo con il bordo, fai curvare la pallina mentre colpisci e segna quando la pallina supera l'altra racchetta. Sfida Hops la tartaruga a Facile, Medio o Difficile, un amico sullo stesso dispositivo o qualcuno online. Vuoi lo sport vero, con i rimbalzi sul tavolo e gli effetti? Prova Tennis da tavolo 3D.",
+      howTo: [
+        "Fai scorrere la racchetta lungo il tuo lato del tavolo: trascina ovunque sul telefono, oppure usa il mouse (o W/S, ↑/↓) sul computer. Tocca, fai clic o premi Spazio per servire.",
+        "Vai incontro alla pallina con la racchetta. Il centro la rimanda dritta; più tocca vicino al bordo, più l'angolo è aperto.",
+        "Muovi la racchetta mentre colpisci per far curvare la pallina. Gli scambi accelerano più durano.",
+        "Segni quando la pallina supera la racchetta dell'avversario. Vince chi arriva a 11 con 2 punti di vantaggio; il servizio cambia ogni 2 punti, e a ogni punto dal 10–10.",
+      ],
+      tips: [
+        "Colpisci con il bordo per mandare la pallina negli angoli, poi mira la successiva dall'altra parte.",
+        "Muoverti mentre colpisci fa curvare la pallina lontano dalla racchetta avversaria: ottimo per chiudere il punto, rischioso quando sei sotto pressione.",
+        "Torna al centro del tuo lato tra un colpo e l'altro, così arrivi da entrambe le parti.",
+        "Stai imparando? Premi Insegnami e Hops ti mostra dove va la pallina e dove mettere la racchetta. Le partite con aiuto sono allenamento e non finiscono in classifica.",
+      ],
+      faq: [
+        ["Come si gioca a ping pong online?", "Fai scorrere la racchetta verso la pallina e rimandala oltre il tuo avversario. Il bordo della racchetta apre l'angolo e muoverti mentre colpisci fa curvare la pallina. Segni quando la pallina supera l'altra racchetta; vince chi arriva a 11 con 2 punti di vantaggio."],
+        ["Posso giocare a ping pong con un amico?", "Sì. Scegli 2 giocatori per condividere un dispositivo: sul telefono il giocatore 1 trascina nella metà in basso e il giocatore 2 in quella in alto; sul computer il giocatore 1 usa W e S, il giocatore 2 le frecce. Oppure scegli Online, poi Sfida un amico, e invia il link; Partita veloce ti trova un avversario a caso."],
+        ["Che differenza c'è tra Ping Pong e Tennis da tavolo 3D?", "Ping Pong è il gioco arcade veloce visto dall'alto: la pallina non rimbalza sul tavolo e segni quando supera l'altra racchetta. Tennis da tavolo 3D è lo sport vero in un club al neon, visto da dietro la tua racchetta, con rimbalzi, rete, topspin, backspin ed effetto laterale, e un Tour di avversari."],
+        ["Questo gioco di ping pong è gratis?", "Sì. Gioca gratis nel browser da telefono, tablet o computer, senza scaricare nulla e senza account."],
+      ],
+    },
+    tabletennis: {
+      intro:
+        "Gioca a tennis da tavolo online gratis in un club al neon: laser, un pubblico che agita i braccialetti luminosi e un tavolo che brilla, visto in 3D da dietro la tua racchetta. La pallina ha un'altezza vera: rimbalza sul tavolo, tocca la rete ed esce, quindi ogni punto si gioca come nello sport vero. Dai topspin, backspin ed effetto laterale, riempi la barra della potenza e schiaccia. Scala il Tour senza fine contro avversari con il loro stile oppure sfida Hops la tartaruga a Facile, Medio o Difficile.",
       howTo: [
         "Muovi la racchetta di lato e avanti o indietro: scorri verso l'alto per avanzare e verso il basso per arretrare (sul telefono trascina in qualsiasi punto dello schermo; sul computer con il mouse o le frecce). Colpisce la pallina dove la incontra dopo il rimbalzo, quindi avanza per prenderla presto. Tocca, clicca o premi Spazio per servire.",
         "Colpisci la pallina in modo che rimbalzi dall'altra parte della rete. Il centro della racchetta è una risposta sicura; il bordo la manda larga e può farle mancare il tavolo.",
-        "L'effetto nasce dal movimento: spingi la racchetta in avanti contro la pallina (scorri verso l'alto o tieni ↑) per il topspin, più veloce, basso e profondo, e tirala indietro (↓) per il backspin, più lento, alto e corto. Se muovi la racchetta di lato mentre colpisci, la pallina curva.",
+        "L'effetto nasce dal movimento: spingi la racchetta in avanti contro la pallina (scorri verso l'alto o tieni ↑) per il topspin, più veloce, basso e profondo, e tirala indietro (↓) per il backspin, più lento, alto e corto. Scorri a destra o a sinistra mentre colpisci e la pallina va da quella parte con effetto laterale, curvando in aria; basta tirare un po' indietro per il backspin.",
         "Perdi il punto se il tuo colpo finisce in rete, va fuori o manca il tavolo, o se la pallina rimbalza due volte nella tua metà. Colpisci forte una pallina alta per schiacciarla; le tue risposte in uno scambio riempiono anche la barra della potenza: quando è piena, tocca SCHIACCIATA (o premi S) e il colpo successivo è una schiacciata veloce e profonda.",
-        "I set si giocano a 11 punti e devi vincere con 2 di vantaggio. Il servizio cambia ogni 2 punti, e a ogni punto dal 10–10. Scegli Tour, Facile, Medio o Difficile, oppure Classico, 2 giocatori e Online per il gioco arcade.",
+        "I set si giocano a 11 punti e devi vincere con 2 di vantaggio. Il servizio cambia ogni 2 punti, e a ogni punto dal 10–10. Scegli il Tour, oppure Facile, Medio o Difficile contro Hops.",
       ],
       tips: [
         "Quando sei sotto pressione, usa il centro della racchetta. Il bordo serve per chiudere il punto: manda la pallina larga, ma è anche così che finisce fuori dal tavolo.",
@@ -1041,10 +1063,8 @@ const it: GuideSet = {
       faq: [
         ["Come si gioca a ping pong online?", "Fai scorrere la racchetta fino alla pallina e colpiscila in modo che rimbalzi dall'altra parte. Usa il centro della racchetta per una risposta sicura e il bordo per giocare largo, e spingi in avanti o tira indietro mentre colpisci per dare effetto. Fai punto quando l'avversario sbaglia, colpisce la rete o la pallina va fuori; vince chi arriva per primo a 11 con due punti di vantaggio."],
         ["Ping pong e tennis da tavolo sono la stessa cosa?", "Sì. Tennis da tavolo è il nome ufficiale dello sport e ping pong quello di tutti i giorni; le regole sono le stesse. Questo gioco le segue: la pallina deve rimbalzare dall'altra parte, due rimbalzi nella tua metà ti fanno perdere il punto, i set si giocano a 11 e il servizio cambia ogni 2 punti."],
-        ["Come si dà effetto alla pallina?", "L'effetto nasce dal movimento. Spingi la racchetta in avanti contro la pallina mentre colpisci (scorri verso l'alto o tieni ↑) per il topspin: la pallina va più veloce, bassa e profonda. Tirala indietro (↓) per il backspin: più lenta, con un arco più alto e corta. Se muovi la racchetta di lato mentre colpisci, la pallina curva."],
+        ["Come si dà effetto alla pallina?", "L'effetto nasce dal movimento. Spingi la racchetta in avanti contro la pallina mentre colpisci (scorri verso l'alto o tieni ↑) per il topspin: la pallina va più veloce, bassa e profonda. Tirala indietro (↓) per il backspin: più lenta, con un arco più alto e corta. Scorri a destra o a sinistra mentre colpisci e la pallina va da quella parte, curvando con effetto laterale."],
         ["Che cos'è il Tour?", "Una scala senza fine di avversari: Pip il pinguino gioca un po' di tutto, Pinch il granchio dà effetto a ogni colpo, Hoot il gufo ribatte tutto, Zap la rana schiaccia le palle alte e, più avanti, Dash la volpe gioca smorzate corte. Ogni 5 partite arriva il boss, DJ Octo, al meglio dei 3 set. Gli avversari migliorano man mano che sali, ogni vittoria vale da 1 a 3 stelle (3 se l'avversario fa in media 3 punti o meno a set, 2 se ne fa 6 o meno) e con la mappa del Tour puoi rigiocare qualsiasi partita che hai già raggiunto."],
-        ["Che cos'è la modalità Classico?", "Il gioco arcade originale, visto dall'alto su un tavolo che galleggia sul lago. La pallina non rimbalza sul tavolo: muovi la racchetta, il bordo le dà l'angolo, strisciare la fa curvare e fai punto quando supera l'altra racchetta. In Classico giochi contro Hops; le schede 2 giocatori e Online usano lo stesso gioco arcade."],
-        ["Posso giocare a ping pong con un amico?", "Sì, nel gioco arcade. Scegli 2 giocatori per condividere un dispositivo: su telefono il giocatore 1 trascina nella metà in basso e il giocatore 2 in quella in alto; sul computer il giocatore 1 usa W e S, il giocatore 2 le frecce. Oppure scegli Online, poi Sfida un amico, e manda il link; con la partita veloce trovi un avversario a caso."],
         ["Questo gioco di ping pong è gratis?", "Sì. Gioca gratis nel browser da telefono, tablet o computer, senza scaricare nulla e senza account. Il club ha la sua musica, e lo schermo intero ingrandisce il tavolo."],
       ],
     },
