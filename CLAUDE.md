@@ -18,7 +18,7 @@ from Natural Earth admin-1, names checked in `scripts/mapquiz/pack-names.json`; 
 page language's own pack comes right after World in the chips). Both games share `src/games/shared/useTypingView.ts` for typing on phones.
 
 ## Online tables
-Online play (26 games: turn games, races, score races, real-time Ping Pong Classic and Air Hockey) runs on the `gamelake-tables` Worker in
+Online play (26 games: turn games, races, score races, real-time Ping Pong, Table Tennis 3D and Air Hockey) runs on the `gamelake-tables` Worker in
 `tables/` (Durable Objects, bound to Pages as TABLE and LOBBY; site side in `functions/rt/`). The same Worker's cron
 (every 15 min, `tables/wrangler.toml`) sends the daily-puzzle push reminders (`server/push.ts` → `sendDueReminders`; there is no GitHub job any more; the last run is in D1 `settings` key `push_last`). A failed send never uses up the day (`fails` column), the page re-registers its subscription on every visit (`syncPush`) and the service worker handles `pushsubscriptionchange`. Shared messages: `src/games/shared/tableProtocol.ts`;
 client hook `useTable`, UI `Online.tsx`, strings `onlineStrings.ts`. See `tables/README.md` to add a game.
@@ -114,7 +114,10 @@ enough, `CHOP`), right/left = the ball goes that way with sidespin (`SIDE`), and
 the view widens on big screens (`setVW`, 560–900 units) and your paddle is drawn large with a shadow so it's always visible; serves switch every 2 points,
 games to 11; Smash meter `SMASH_FILL`; AI `Style`s), `tour.ts` (endless Tour of rivals with styles, DJ Octo boss every 5th
 match over best of 3; progress `gl-tt-tour`, stars `gl-tt-stars`), `draw.ts` (perspective `proj`, lasers, crowd), `audio.ts`
-(club music). Ping Pong (id `pingpong`, /games/ping-pong-game/, lake cover) is the arcade game only: Easy/Medium/Hard, 2 players and online
+(club music). Online (12 Nov): shot by shot, `live.ts` + plugin `tables/src/plugins/tabletennis.ts`: each browser plays its own end
+(the engine's `remote` flag) and sends the ball as it leaves its paddle; the other browser fast-forwards it; the table works out every
+shot's flight (`flight`), checks a return was hit where the ball really was, and scores; test with the node latency sim before shipping.
+Ping Pong (id `pingpong`, /games/ping-pong-game/, lake cover) is the arcade game only: Easy/Medium/Hard, 2 players and online
 (`src/games/pingpong/`, its `live.ts` and the tables plugin are unchanged; a `?table=` link opens online). The three ping pong
 guides belong to Table Tennis 3D. Tune the AI with a bot (both sides) after engine changes: a human-like player should beat Easy, about tie Medium.
 

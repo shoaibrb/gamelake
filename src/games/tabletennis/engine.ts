@@ -136,6 +136,9 @@ export type Match = {
   pace: number;
   /** Your swipe at the moment of the hit (keyboard / old input): topspin (+) / backspin (−) −1 … 1. */
   swipe: number;
+  /** Online: side 1 is a person far away. Their paddle and hits come from the table (see live.ts), the
+   *  points and serves too; this browser only plays its own side. */
+  remote?: boolean;
 };
 
 export const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
@@ -184,6 +187,12 @@ export function newMatch(diff: Diff, style: Style, bestOf = 1, first: Side = 0):
   };
   placeServe(m);
   return m;
+}
+
+/** Online: the table says who serves next. */
+export function serveFrom(m: Match, server: Side) {
+  m.server = server;
+  placeServe(m);
 }
 
 /** The ball waits in front of the server's paddle. */
@@ -355,12 +364,12 @@ export function tick(m: Match, you: { x: number; z: number }, rand: () => number
   const keep = 1 - Math.exp(-SWING_KEEP * dt);
   p0.sx = (p0.sx ?? 0) + (p0.vx - (p0.sx ?? 0)) * keep;
   p0.sz = (p0.sz ?? 0) + (p0.vz - (p0.sz ?? 0)) * keep;
-  moveAi(m, rand, dt);
+  if (!m.remote) moveAi(m, rand, dt);
 
   if (m.phase === "point") {
-    // let the ball finish its flight for a moment, then the next serve
+    // let the ball finish its flight for a moment, then the next serve (online: the table says when)
     stepBall(m.ball, dt);
-    if (m.t > 1.1) nextPoint(m);
+    if (m.t > 1.1 && !m.remote) nextPoint(m);
     return;
   }
   if (m.phase === "over") return;
@@ -368,7 +377,7 @@ export function tick(m: Match, you: { x: number; z: number }, rand: () => number
     const s = m.server;
     m.ball.x = m.pads[s].x * 0.9;
     m.ball.y = 26 + Math.sin(m.t * 5) * 3;
-    if (s === 1 && m.t > 0.9 + rand() * 0.6) serve(m, 1, (rand() - 0.5) * 1.2, rand() < m.style.spin ? (rand() < 0.5 ? -0.7 : 0.7) : 0);
+    if (s === 1 && !m.remote && m.t > 0.9 + rand() * 0.6) serve(m, 1, (rand() - 0.5) * 1.2, rand() < m.style.spin ? (rand() < 0.5 ? -0.7 : 0.7) : 0);
     // nobody waits forever: your serve goes by itself after a while
     if (s === 0 && m.t > 6) serve(m, 0, m.pads[0].x / (TW / 2));
     return;
@@ -388,7 +397,7 @@ export function tick(m: Match, you: { x: number; z: number }, rand: () => number
     if (m.bounces[side] >= 2) {
       // a short ball bouncing twice: the receiver steps in and plays it if their paddle is close enough
       const reach = side === 0 ? PLAYER_REACH[m.diff] : m.style.reach;
-      if (side === 1 && Math.abs(b.x - m.pads[side].x) <= reach + R) return hitNow(m, side, rand);
+      if (side === 1 && !m.remote && Math.abs(b.x - m.pads[side].x) <= reach + R) return hitNow(m, side, rand);
       return award(m, (1 - side) as Side, "double");
     }
   } else if (r === "net") {
@@ -412,6 +421,8 @@ export function tick(m: Match, you: { x: number; z: number }, rand: () => number
     if (b.z < PAD_Z_MIN - 25) return award(m, 1, "miss");
     return;
   }
+  // online: the far player's own browser plays their side (the table sends their hit)
+  if (m.remote) return;
   // the far side's hitting line
   const line = TL + HIT_BACK;
   if (pz < line && b.z >= line) {

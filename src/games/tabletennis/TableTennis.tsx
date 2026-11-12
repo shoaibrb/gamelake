@@ -17,7 +17,10 @@ import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../shared/sfx";
 import { useEmbed } from "../shared/EmbedContext";
 import { onlineStrings } from "../shared/onlineStrings";
-import { tablesOnline } from "../shared/useTable";
+import { tablesOnline, useTable } from "../shared/useTable";
+import { OnlineBar, OnlineOverlay } from "../shared/Online";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
+import { TtLiveClient, turnSide, type LiveOut } from "./live";
 import sh from "../shared/shell.module.css";
 import {
   PAD_X,
@@ -33,6 +36,7 @@ import {
   newMatch,
   rng,
   serve,
+  serveFrom,
   tick,
   type Diff,
   type Match,
@@ -64,7 +68,7 @@ import { clubMusic, ttSfx } from "./audio";
 import { ttStrings } from "./strings";
 import s from "./tt.module.css";
 
-export type TTMode = "tour" | "tt-easy" | "tt-medium" | "tt-hard";
+export type TTMode = "tour" | "tt-easy" | "tt-medium" | "tt-hard" | "online";
 type Status = "ready" | "playing" | "paused" | "over";
 type Hud = { you: number; them: number; games: [number, number]; bestOf: number; serving: Side; rally: number; meter: number; armed: boolean; phase: string };
 const HOPS: Rival = { id: "penguin", name: "Hops", face: "🐢", color: "#FF8A57" };
@@ -110,6 +114,7 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
   const [full, setFull] = useState(false);
   const [fullTop, setFullTop] = useState(0);
   const [onlineOk, setOnlineOk] = useState(false);
+  const [onlineEnd, setOnlineEnd] = useState<EndCard | null>(null);
   const mapList = useRef<HTMLDivElement>(null);
 
   const wrap = useRef<HTMLDivElement>(null);
@@ -147,6 +152,8 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
     quipAt: 0,
     swipeY: 0,
     swipeT: 0,
+    live: null as TtLiveClient | null,
+    liveRound: 0,
   });
   const drag = useRef<{ id: number; x: number; y: number; moved: number; mouse: boolean } | null>(null);
 
@@ -179,9 +186,18 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
       gg.lessonStep = 0;
       setMode(md);
       setEnd(null);
+      setOnlineEnd(null);
       setMap(null);
+      gg.live = null;
+      gg.liveRound = 0;
       let r = HOPS;
-      if (md === "tour") {
+      if (md === "online") {
+        // the table starts the round; until then an empty table waits (see the round effect below)
+        gg.levelN = 1;
+        gg.m = newMatch("medium", STYLES.medium, 1, 0);
+        gg.m.remote = true;
+        gg.m.phase = "point";
+      } else if (md === "tour") {
         const furthest = store<number>(TOUR_KEY) ?? 1;
         const lv = Math.max(1, Math.min(furthest, n ?? furthest));
         gg.levelN = lv;
@@ -196,7 +212,7 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
         say("idle", pick(t.quips.start));
       }
       gg.rival = r;
-      gg.m.pace = gg.teach ? 0.85 : 1;
+      gg.m.pace = gg.teach && md !== "online" ? 0.85 : 1;
       gg.target = { x: 0, z: -18 };
       setRival(r);
       setLevelN(gg.levelN);
@@ -240,11 +256,77 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
     };
   }, []);
 
+  /* ---------- online: a live table, shot by shot (./live.ts) ---------- */
+  const beginRef = useRef(begin);
+  beginRef.current = begin;
+  const table = useTable({
+    game: "tabletennis",
+    locale,
+    onNoOpponent: () => {
+      beginRef.current("tt-medium");
+      setTimeout(() => say("happy", o.hopSits), 80);
+    },
+    onLive: (d) => g.current.live?.onMsg(d as LiveOut, performance.now()),
+  });
+  const sendRef = useRef(table.send);
+  sendRef.current = table.send;
+  const online = mode === "online";
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "tabletennis",
+    active: online,
+    profile,
+    setProfile,
+    setEnd: setOnlineEnd,
+    say,
+    fireworks: () => particles.current?.fireworks(),
+    narrate: false,
+  });
+  const view = round.view;
+  // a round starts at the table: a fresh match, seen from my end
+  useEffect(() => {
+    if (!online || !view || view.status !== "playing" || view.round === g.current.liveRound) return;
+    const gg = g.current;
+    gg.liveRound = view.round;
+    gg.live = new TtLiveClient(view.you === 1 ? 1 : 0);
+    gg.m = newMatch("medium", STYLES.medium, 1, 0);
+    gg.m.remote = true;
+    gg.m.phase = "point";
+    gg.fx = [];
+    gg.trail = [];
+    gg.theirPoints = 0;
+    gg.target = { x: 0, z: -18 };
+    gg.last = performance.now();
+    gg.acc = 0;
+    setStat("playing");
+    syncHud();
+    unlock();
+    say("happy", o.go);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, view?.round, view?.status]);
+  useEffect(() => {
+    if (online && view?.status === "over") {
+      const gg = g.current;
+      if (gg.m && gg.live?.snap) gg.m.score = gg.live.myScore();
+      syncHud();
+      setStat("over");
+    }
+  }, [online, view?.status]);
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      beginRef.current("online");
+      void table.join(code.toUpperCase());
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // ---- the end of a match ----
   const finish = (winner: Side) => {
     const gg = g.current;
     const m = gg.m;
-    if (!m || gg.finished) return;
+    if (!m || gg.finished || gg.mode === "online") return;
     gg.finished = true;
     setStat("over");
     const won = winner === 0;
@@ -384,11 +466,46 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
         if (fwd) gg.target.z = clamp(gg.target.z + fwd * 700 * dt, PAD_Z_MIN, PAD_Z_MAX);
         else if (!drag.current) gg.target.z += (-18 - gg.target.z) * Math.min(1, dt * 1.5);
         gg.acc += dt;
+        const lc = gg.mode === "online" ? gg.live : null;
+        if (lc) {
+          // what the table says: a new point (score and server), the other player's shot, their paddle
+          const sn = lc.snap;
+          if (sn) {
+            if (sn.ph === "serve" && lc.pts !== sn.pts) {
+              lc.pts = sn.pts;
+              m.score = lc.myScore();
+              serveFrom(m, turnSide(lc.seat, sn.sv));
+            }
+            const ns = lc.newShot(now);
+            if (ns) {
+              m.ball = ns.b;
+              m.last = 1;
+              m.bounces = [ns.bounces, 0];
+              m.phase = "rally";
+              m.t = 0;
+              m.rally++;
+              m.events.push({ t: "hit", side: 1, x: ns.b.x, y: ns.b.y, z: ns.b.z, power: Math.hypot(ns.b.vx, ns.b.vz), smash: false, top: ns.b.top, curve: ns.b.curve });
+            }
+            const fp = lc.farPad(dt);
+            m.pads[1].vx = (fp.x - m.pads[1].x) / Math.max(dt, 0.001);
+            m.pads[1].x = fp.x;
+            m.pads[1].z = fp.z;
+            if (sn.ph !== "rally" && sn.ph !== "serve") m.score = lc.myScore();
+          }
+        }
         let k = 0;
         while (gg.acc >= STEP && k < 10) {
           gg.acc -= STEP;
           k++;
           tick(m, gg.target, gg.rand);
+          if (lc) for (const e of m.events) if (e.t === "hit" && e.side === 0 && !(e as { sent?: boolean }).sent) {
+            (e as { sent?: boolean }).sent = true;
+            lc.hit(now, m.ball);
+          }
+        }
+        if (lc) {
+          lc.pump(now, m.pads[0]);
+          for (const d of lc.out.splice(0)) sendRef.current({ t: "live", d });
         }
         if (m.events.length) {
           onEventsRef.current(m);
@@ -499,6 +616,7 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
   };
   const togglePause = () => {
     const gg = g.current;
+    if (gg.mode === "online") return;
     if (gg.status === "playing") setStat("paused");
     else if (gg.status !== "over") startPlay();
   };
@@ -660,11 +778,13 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
     { id: "tt-easy", label: c.easy },
     { id: "tt-medium", label: c.medium },
     { id: "tt-hard", label: c.hard },
+    ...onlineMode(table, embedded, "online", o.online),
   ];
   const meter = hud?.meter ?? 0;
   const ready = meter >= SMASH_FILL;
   const myServe = hud?.serving === 0 && hud.phase === "serve";
   const boss = mode === "tour" && isBossLevel(levelN);
+  const oppName = online ? round.nameOf(view?.you === 1 ? 0 : 1) || "—" : rival.name;
 
   return (
     <GameShell
@@ -672,7 +792,11 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
       scene="tabletennis"
       modes={modes}
       mode={mode}
-      onMode={(md) => begin(md as TTMode)}
+      onMode={(md) => {
+        if (online && md !== "online") table.leave();
+        if (md === "online") table.setProblem(null);
+        begin(md as TTMode);
+      }}
       stats={
         <>
           {(hud?.bestOf ?? 1) > 1 && (
@@ -683,7 +807,7 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
               </b>
             </Stat>
           )}
-          {phone && (
+          {phone && !online && (
             <button type="button" className={`${sh.btn} ${s.pauseBtn}`} onClick={togglePause} disabled={status === "over"} aria-label={status === "playing" ? t.pause : t.resume}>
               {status === "playing" ? "❚❚" : "▶"}
             </button>
@@ -695,12 +819,15 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
       profile={profile}
       onProfile={setProfile}
       stageRef={stage}
-      end={end}
-      help={desk ? t.helpDesk : t.help}
-      lesson={teachOn ? lesson : null}
-      teach={{ onClick: toggleTeach, on: teachOn }}
+      end={online ? onlineEnd : end}
+      overlay={online && !onlineEnd ? <OnlineOverlay table={table} locale={locale} game="tabletennis" /> : undefined}
+      help={online ? t.helpOnline : desk ? t.helpDesk : t.help}
+      lesson={teachOn && !online ? lesson : null}
+      teach={online ? null : { onClick: toggleTeach, on: teachOn }}
       below={
-        phone ? undefined : (
+        online ? (
+          <OnlineBar table={table} locale={locale} colors={["#3EE6FF", "#FF3EC8"]} showTurn={false} />
+        ) : phone ? undefined : (
           <div className={sh.controls}>
             <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={togglePause} disabled={status === "over"}>
               {status === "playing" ? `❚❚ ${t.pause}` : `▶ ${t.resume}`}
@@ -733,6 +860,8 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
                   c.easy
                 ) : mode === "tt-hard" ? (
                   c.hard
+                ) : mode === "online" ? (
+                  o.online
                 ) : (
                   c.medium
                 )}
@@ -744,17 +873,17 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
                   ))}
                 </span>
               )}
-              <span className={s.state}>{hud && hud.rally >= 3 ? `${t.rally(hud.rally)} 🔥` : myServe ? (desk ? t.serveYouDesk : t.serveYou) : hud?.phase === "serve" ? t.serveThem : t.tour.vs(rival.name)}</span>
+              <span className={s.state}>{hud && hud.rally >= 3 ? `${t.rally(hud.rally)} 🔥` : myServe ? (desk ? t.serveYouDesk : t.serveYou) : hud?.phase === "serve" ? t.serveThem : t.tour.vs(oppName)}</span>
             </button>
             <div className={`${s.side} ${s.sideThem}`}>
               <b className={s.pts}>{hud?.them ?? 0}</b>
-              <span className={s.face} style={{ borderColor: rival.color }} title={rival.name} aria-label={rival.name}>
-                {rival.face}
+              <span className={s.face} style={{ borderColor: rival.color }} title={oppName} aria-label={oppName}>
+                {online ? oppName.slice(0, 1).toUpperCase() : rival.face}
               </span>
             </div>
           </div>
           <div className={s.field}>
-            <canvas ref={canvas} className={s.canvas} style={{ height: Math.round(fieldW * ASPECT) }} role="img" aria-label={`${t.you} ${hud?.you ?? 0} – ${hud?.them ?? 0} ${rival.name}`} />
+            <canvas ref={canvas} className={s.canvas} style={{ height: Math.round(fieldW * ASPECT) }} role="img" aria-label={`${t.you} ${hud?.you ?? 0} – ${hud?.them ?? 0} ${oppName}`} />
             {(status === "ready" || status === "paused") && !map && (
               <button
                 type="button"

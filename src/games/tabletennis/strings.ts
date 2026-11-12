@@ -19,6 +19,7 @@ export type TTStrings = {
   /** The meter's caption. */
   power: string;
   swipeHint: string;
+  helpOnline: string;
   slide: string;
   pause: string;
   resume: string;
@@ -73,6 +74,7 @@ export const ttStrings: Record<Locale, TTStrings> = {
     smashReady: "Smash ready!",
     power: "Power",
     swipeHint: "Up = topspin · down = backspin · sideways = curve",
+    helpOnline: "Online: you play the near end and your opponent the far end. Slide to move and swipe as you hit for spin. The serve switches every 2 points; first to 11, win by 2.",
     slide: "Slide here",
     pause: "Pause",
     resume: "Resume",
@@ -136,6 +138,7 @@ export const ttStrings: Record<Locale, TTStrings> = {
     smashReady: "¡Remate listo!",
     power: "Potencia",
     swipeHint: "Arriba = liftado · abajo = cortado · lado = efecto",
+    helpOnline: "En línea: tú juegas en el lado cercano y tu rival en el lejano. Desliza para moverte y al golpear para dar efecto. El saque cambia cada 2 puntos; gana quien llega a 11 con 2 de ventaja.",
     slide: "Desliza aquí",
     pause: "Pausa",
     resume: "Seguir",
@@ -199,6 +202,7 @@ export const ttStrings: Record<Locale, TTStrings> = {
     smashReady: "Cortada pronta!",
     power: "Força",
     swipeHint: "Cima = topspin · baixo = backspin · lado = efeito",
+    helpOnline: "Online: você joga no lado de perto e o adversário no de longe. Deslize para se mover e ao bater para dar efeito. O saque troca a cada 2 pontos; vence quem fizer 11 com 2 de vantagem.",
     slide: "Deslize aqui",
     pause: "Pausar",
     resume: "Continuar",
@@ -262,6 +266,7 @@ export const ttStrings: Record<Locale, TTStrings> = {
     smashReady: "Smaç hazır!",
     power: "Güç",
     swipeHint: "Yukarı = topspin · aşağı = backspin · yana = falso",
+    helpOnline: "Çevrimiçi: sen yakın tarafta, rakibin uzak tarafta oynar. Hareket için kaydır, falso için vururken kaydır. Servis her 2 sayıda değişir; 2 farkla 11'e ulaşan kazanır.",
     slide: "Burada kaydır",
     pause: "Duraklat",
     resume: "Devam",
@@ -325,6 +330,7 @@ export const ttStrings: Record<Locale, TTStrings> = {
     smashReady: "Smash prêt !",
     power: "Puissance",
     swipeHint: "Haut = lift · bas = coupé · côté = effet",
+    helpOnline: "En ligne : vous jouez du côté proche, votre adversaire du côté lointain. Glissez pour bouger et en frappant pour l'effet. Le service change tous les 2 points ; premier à 11, avec 2 points d'écart.",
     slide: "Glissez ici",
     pause: "Pause",
     resume: "Reprendre",
@@ -388,6 +394,7 @@ export const ttStrings: Record<Locale, TTStrings> = {
     smashReady: "Schmetterball bereit!",
     power: "Power",
     swipeHint: "Hoch = Topspin · runter = Unterschnitt · seitlich = Kurve",
+    helpOnline: "Online: Du spielst am nahen Tischende, dein Gegner am fernen. Wisch zum Bewegen und beim Schlag für Spin. Der Aufschlag wechselt alle 2 Punkte; bis 11, mit 2 Punkten Vorsprung.",
     slide: "Hier schieben",
     pause: "Pause",
     resume: "Weiter",
@@ -451,6 +458,7 @@ export const ttStrings: Record<Locale, TTStrings> = {
     smashReady: "Schiacciata pronta!",
     power: "Potenza",
     swipeHint: "Su = topspin · giù = backspin · lato = effetto",
+    helpOnline: "Online: tu giochi dal lato vicino e l'avversario da quello lontano. Scorri per muoverti e mentre colpisci per l'effetto. Il servizio cambia ogni 2 punti; vince chi arriva a 11 con 2 punti di vantaggio.",
     slide: "Scorri qui",
     pause: "Pausa",
     resume: "Riprendi",
@@ -514,6 +522,7 @@ export const ttStrings: Record<Locale, TTStrings> = {
     smashReady: "Smecz gotowy!",
     power: "Moc",
     swipeHint: "Góra = topspin · dół = podcięcie · bok = rotacja",
+    helpOnline: "Online: grasz przy bliższym końcu stołu, a rywal przy dalszym. Przesuwaj, żeby się ruszać, i przy uderzeniu, żeby nadać rotację. Serwis zmienia się co 2 punkty; do 11, z przewagą 2.",
     slide: "Przesuwaj tutaj",
     pause: "Pauza",
     resume: "Wznów",
