@@ -1025,7 +1025,7 @@ const es: GuideSet = {
     },
     pingpong: {
       intro:
-        "Juega al ping pong gratis online: peloteos arcade rápidos en una mesa que flota en el lago, vista desde arriba. Desliza la pala, abre el ángulo con el borde, curva la bola al golpear y marca cuando la bola pasa la otra pala. Juega contra Hops la tortuga en Fácil, Medio o Difícil, contra un amigo en el mismo dispositivo o contra alguien en línea. ¿Quieres el deporte de verdad, con botes en la mesa y efectos? Prueba Tenis de mesa 3D.",
+        "Juega al ping pong gratis online: peloteos arcade rápidos en una mesa azul de competición bajo los focos, vista desde arriba. Desliza la pala, abre el ángulo con el borde, curva la bola al golpear y marca cuando la bola pasa la otra pala. Juega contra Hops la tortuga en Fácil, Medio o Difícil, contra un amigo en el mismo dispositivo o contra alguien en línea. ¿Quieres el deporte de verdad, con botes en la mesa y efectos? Prueba Tenis de mesa 3D.",
       howTo: [
         "Desliza la pala por tu lado de la mesa: arrastra en cualquier parte en el móvil, o usa el ratón (o W/S, ↑/↓) en el ordenador. Toca, haz clic o pulsa Espacio para sacar.",
         "Recibe la bola con la pala. El centro la devuelve recta; cuanto más cerca del borde, más abierto sale el ángulo.",

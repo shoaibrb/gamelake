@@ -1024,7 +1024,7 @@ const pt: GuideSet = {
     },
     pingpong: {
       intro:
-        "Jogue ping pong grátis online: trocas rápidas de arcade numa mesa que flutua na lagoa, vista de cima. Deslize a raquete, abra o ângulo com a borda, faça a bola curvar ao bater e marque quando a bola passa a outra raquete. Jogue contra o Hops, a tartaruga, no Fácil, Médio ou Difícil, contra um amigo no mesmo aparelho ou contra alguém online. Quer o esporte de verdade, com quiques na mesa e efeito? Experimente o Tênis de mesa 3D.",
+        "Jogue ping pong grátis online: trocas rápidas de arcade numa mesa azul de competição sob os holofotes, vista de cima. Deslize a raquete, abra o ângulo com a borda, faça a bola curvar ao bater e marque quando a bola passa a outra raquete. Jogue contra o Hops, a tartaruga, no Fácil, Médio ou Difícil, contra um amigo no mesmo aparelho ou contra alguém online. Quer o esporte de verdade, com quiques na mesa e efeito? Experimente o Tênis de mesa 3D.",
       howTo: [
         "Deslize a raquete pelo seu lado da mesa: arraste em qualquer lugar no celular, ou use o mouse (ou W/S, ↑/↓) no computador. Toque, clique ou aperte Espaço para sacar.",
         "Receba a bola com a raquete. O meio devolve reto; quanto mais perto da borda, mais aberto o ângulo.",

@@ -1023,7 +1023,7 @@ const pl: GuideSet = {
     },
     pingpong: {
       intro:
-        "Zagraj w ping ponga online za darmo: szybkie zręcznościowe wymiany na stole, który unosi się na jeziorze, widzianym z góry. Przesuwaj paletkę, kieruj piłkę pod kątem krawędzią, podkręcaj ją ruchem przy uderzeniu i zdobywaj punkt, gdy piłka minie drugą paletkę. Zagraj z żółwiem Hopsem na poziomie Łatwym, Średnim lub Trudnym, ze znajomym na jednym urządzeniu albo z kimś online. Chcesz prawdziwego sportu, z odbiciami od stołu i rotacją? Wypróbuj Tenis stołowy 3D.",
+        "Zagraj w ping ponga online za darmo: szybkie zręcznościowe wymiany na niebieskim turniejowym stole w świetle reflektorów, widzianym z góry. Przesuwaj paletkę, kieruj piłkę pod kątem krawędzią, podkręcaj ją ruchem przy uderzeniu i zdobywaj punkt, gdy piłka minie drugą paletkę. Zagraj z żółwiem Hopsem na poziomie Łatwym, Średnim lub Trudnym, ze znajomym na jednym urządzeniu albo z kimś online. Chcesz prawdziwego sportu, z odbiciami od stołu i rotacją? Wypróbuj Tenis stołowy 3D.",
       howTo: [
         "Przesuwaj paletkę wzdłuż swojego końca stołu: na telefonie przeciągaj w dowolnym miejscu, na komputerze użyj myszki (albo W/S, ↑/↓). Dotknij, kliknij albo naciśnij spację, żeby zaserwować.",
         "Wyjdź paletką naprzeciw piłce. Środek odbija ją prosto; im bliżej krawędzi trafi, tym większy kąt.",

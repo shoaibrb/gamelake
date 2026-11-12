@@ -1024,7 +1024,7 @@ const tr: GuideSet = {
     },
     pingpong: {
       intro:
-        "Ücretsiz online ping pong oyna: gölde yüzen bir masada, yukarıdan görünen hızlı arcade ralliler. Raketini kaydır, kenarıyla topa açı ver, vururken kavis çizdir ve top rakibin raketini geçince sayıyı al. Kaplumbağa Hops'a karşı Kolay, Orta ya da Zor seviyede, aynı cihazda bir arkadaşınla ya da çevrim içi oyna. Masada seken top ve falsolarla gerçek sporu mu istiyorsun? Masa Tenisi 3D'yi dene.",
+        "Ücretsiz online ping pong oyna: spot ışıkları altındaki mavi turnuva masasında, yukarıdan görünen hızlı arcade ralliler. Raketini kaydır, kenarıyla topa açı ver, vururken kavis çizdir ve top rakibin raketini geçince sayıyı al. Kaplumbağa Hops'a karşı Kolay, Orta ya da Zor seviyede, aynı cihazda bir arkadaşınla ya da çevrim içi oyna. Masada seken top ve falsolarla gerçek sporu mu istiyorsun? Masa Tenisi 3D'yi dene.",
       howTo: [
         "Raketini masanın kendi tarafında kaydır: telefonda herhangi bir yerde sürükle, bilgisayarda fareyi (ya da W/S, ↑/↓) kullan. Servis için dokun, tıkla ya da Boşluk'a bas.",
         "Topu raketinle karşıla. Orta topu düz geri yollar; top kenara ne kadar yakın değerse açı o kadar geniş olur.",

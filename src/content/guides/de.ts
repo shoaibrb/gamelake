@@ -1024,7 +1024,7 @@ const de: GuideSet = {
     },
     pingpong: {
       intro:
-        "Spiel Ping Pong kostenlos online: schnelle Arcade-Ballwechsel auf einem Tisch, der auf dem See schwimmt, von oben gesehen. Schieb deinen Schläger, spiel den Ball mit dem Rand schräg, gib ihm mit einer Bewegung eine Kurve und punkte, wenn der Ball am anderen Schläger vorbeigeht. Spiel gegen Hops, die Schildkröte, auf Leicht, Mittel oder Schwer, gegen Freunde am selben Gerät oder online. Lieber den echten Sport, mit Aufsprung auf dem Tisch und Spin? Probier Tischtennis 3D.",
+        "Spiel Ping Pong kostenlos online: schnelle Arcade-Ballwechsel auf einem blauen Turniertisch im Scheinwerferlicht, von oben gesehen. Schieb deinen Schläger, spiel den Ball mit dem Rand schräg, gib ihm mit einer Bewegung eine Kurve und punkte, wenn der Ball am anderen Schläger vorbeigeht. Spiel gegen Hops, die Schildkröte, auf Leicht, Mittel oder Schwer, gegen Freunde am selben Gerät oder online. Lieber den echten Sport, mit Aufsprung auf dem Tisch und Spin? Probier Tischtennis 3D.",
       howTo: [
         "Schieb deinen Schläger an deinem Tischende entlang: am Handy irgendwo wischen, am Computer mit der Maus (oder W/S, ↑/↓). Tippen, klicken oder Leertaste zum Aufschlag.",
         "Nimm den Ball mit dem Schläger an. Die Mitte spielt ihn gerade zurück; je näher am Rand er trifft, desto schräger fliegt er.",
