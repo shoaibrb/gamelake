@@ -132,6 +132,26 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
 
   const wrap = useRef<HTMLDivElement>(null);
   const size = useTableSize(wrap, true);
+  // full screen (the player's full-screen button): how far down the page the table starts, so it can take the rest
+  const [full, setFull] = useState(false);
+  const [fullTop, setFullTop] = useState(0);
+  useEffect(() => {
+    const check = () => {
+      const on = document.documentElement.classList.contains("gl-full");
+      setFull(on);
+      if (on && wrap.current) setFullTop(Math.max(0, Math.round(wrap.current.getBoundingClientRect().top)));
+    };
+    check();
+    const mo = new MutationObserver(check);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("gl-relayout", check);
+    window.addEventListener("resize", check);
+    return () => {
+      mo.disconnect();
+      window.removeEventListener("gl-relayout", check);
+      window.removeEventListener("resize", check);
+    };
+  }, []);
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
@@ -1037,15 +1057,25 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
 
   /* ---------- layout ---------- */
   const phone = size.w > 0 && size.w < 560;
-  const land = desk && size.w >= 600;
+  // wide screens, and phones turned on their side, get the table turned (you on the left); touch still works,
+  // because drags are read in table units
+  const land = size.w >= 560;
+  // phones (and touch screens in full screen) keep pause in the score bar and drop the button row under the table
+  const compact = phone || (full && !desk);
   g.current.view.land = land;
-  const reserve = phone ? (online ? 500 : 456) : online ? 470 : 440;
-  const avail = Math.max(260, size.avail - reserve);
+  // full screen: everything below the bar is the table's (it grows past the normal caps); otherwise leave room
+  // for the modes, Hops' line and the page around it
+  const reserve = full
+    ? fullTop + (online ? 96 : 24)
+    : phone
+      ? (online ? 470 : 410)
+      : (online ? 470 : 440);
+  const avail = Math.max(240, size.avail - reserve);
   const fieldW = land
-    ? Math.max(320, Math.floor(Math.min(size.w - 8, 860, (avail * WH) / WW)))
+    ? Math.max(320, Math.floor(Math.min(size.w - 8, full ? 2400 : 1100, (avail * WH) / WW)))
     : Math.max(
         220,
-        Math.floor(Math.min(size.w - (phone ? 0 : 8), 460, (avail * WW) / WH)),
+        Math.floor(Math.min(size.w - (phone ? 0 : 8), full ? 1400 : 520, (avail * WW) / WH)),
       );
   const fieldH = Math.round(land ? (fieldW * WW) / WH : (fieldW * WH) / WW);
 
@@ -1108,7 +1138,7 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
             </Stat>
           )}
           
-          {!online && phone && (
+          {!online && compact && (
             <button
               type="button"
               className={`${sh.btn} ${s.pill}`}
@@ -1145,7 +1175,7 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
             colors={you === 0 ? [RED, RIPPLE[1]] : [RIPPLE[1], RED]}
             showTurn={false}
           />
-        ) : phone ? undefined : (
+        ) : compact ? undefined : (
           <div className={sh.controls}>
             
             <button
