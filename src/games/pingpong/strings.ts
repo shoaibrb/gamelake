@@ -88,7 +88,7 @@ export const pingStrings: Record<Locale, PingStrings> = {
       start: [
         "Ready? I've been practising all week!",
         "Let's rally!",
-        "Best paddle on the lake, that's me.",
+        "Best paddle in the building, that's me.",
       ],
       yourPoint: [
         "Hey! Nice shot!",
@@ -98,7 +98,7 @@ export const pingStrings: Record<Locale, PingStrings> = {
       hopPoint: [
         "Hehe, my point!",
         "Too fast for you?",
-        "Splash! Into the lake it goes.",
+        "Out! Somebody fetch that.",
       ],
       longRally: [
         "What a rally!",
@@ -165,14 +165,14 @@ export const pingStrings: Record<Locale, PingStrings> = {
       start: [
         "¿Listo? ¡He entrenado toda la semana!",
         "¡A pelotear!",
-        "La mejor paleta del lago, esa soy yo.",
+        "La mejor pala del pabellón, esa soy yo.",
       ],
       yourPoint: [
         "¡Eh! ¡Buen golpe!",
         "¡Ni la vi pasar!",
         "Uy, ese borde fue astuto.",
       ],
-      hopPoint: ["¡Jeje, punto mío!", "¿Demasiado rápido?", "¡Plof! Al lago."],
+      hopPoint: ["¡Jeje, punto mío!", "¿Demasiado rápido?", "¡Fuera! Que alguien la recoja."],
       longRally: ["¡Qué peloteo!", "¡Sigue, sigue!", "¡Me cansan los brazos!"],
       fast: ["¡Uau, ya vuela!", "¡Cada vez más rápido!"],
       spin: ["¡Uy, cómo gira!", "¡Mira cómo se curva!"],
@@ -234,7 +234,7 @@ export const pingStrings: Record<Locale, PingStrings> = {
       start: [
         "Pronto? Treinei a semana toda!",
         "Vamos trocar bolas!",
-        "A melhor raquete da lagoa sou eu.",
+        "A melhor raquete do ginásio sou eu.",
       ],
       yourPoint: [
         "Ei! Que golpe!",
@@ -244,7 +244,7 @@ export const pingStrings: Record<Locale, PingStrings> = {
       hopPoint: [
         "Hehe, ponto meu!",
         "Rápido demais?",
-        "Tchibum! Lá vai pra lagoa.",
+        "Fora! Alguém vai buscar essa.",
       ],
       longRally: ["Que rali!", "Continua!", "Meus braços estão cansando!"],
       fast: ["Uau, agora está voando!", "Cada vez mais rápido!"],
@@ -306,14 +306,14 @@ export const pingStrings: Record<Locale, PingStrings> = {
       start: [
         "Hazır mısın? Bütün hafta çalıştım!",
         "Vırak! Haydi ralliye!",
-        "Gölün en iyi raketi benim.",
+        "Salonun en iyi raketi benim.",
       ],
       yourPoint: [
         "Hey! Güzel vuruş!",
         "Onu görmedim bile!",
         "Vay, o kenar vuruşu sinsiydi.",
       ],
-      hopPoint: ["Hehe, sayı benim!", "Fazla mı hızlıydı?", "Şap! Göle gitti."],
+      hopPoint: ["Hehe, sayı benim!", "Fazla mı hızlıydı?", "Dışarı! Biri onu getirsin."],
       longRally: ["Ne ralli ama!", "Devam, devam!", "Kollarım yoruldu!"],
       fast: ["Vay, top uçuyor artık!", "Gittikçe hızlanıyor!"],
       spin: ["Vay, ne falso!", "Bak nasıl dönüyor!"],
@@ -373,7 +373,7 @@ export const pingStrings: Record<Locale, PingStrings> = {
       start: [
         "Prêt ? Je me suis entraîné toute la semaine !",
         "À vos raquettes !",
-        "La meilleure raquette du lac, c'est moi.",
+        "La meilleure raquette de la salle, c'est moi.",
       ],
       yourPoint: [
         "Hé ! Joli coup !",
@@ -383,7 +383,7 @@ export const pingStrings: Record<Locale, PingStrings> = {
       hopPoint: [
         "Hihi, point pour moi !",
         "Trop rapide ?",
-        "Plouf ! Dans le lac.",
+        "Faute ! Quelqu'un peut aller la chercher ?",
       ],
       longRally: ["Quel échange !", "On continue !", "J'ai mal aux bras !"],
       fast: ["Ouah, elle file maintenant !", "De plus en plus vite !"],
@@ -446,7 +446,7 @@ export const pingStrings: Record<Locale, PingStrings> = {
       start: [
         "Bereit? Ich hab die ganze Woche geübt!",
         "Auf zum Ballwechsel!",
-        "Der beste Schläger am See, das bin ich.",
+        "Der beste Schläger in der Halle, das bin ich.",
       ],
       yourPoint: [
         "Hey! Toller Schlag!",
@@ -456,7 +456,7 @@ export const pingStrings: Record<Locale, PingStrings> = {
       hopPoint: [
         "Hihi, mein Punkt!",
         "Zu schnell für dich?",
-        "Platsch! Ab in den See.",
+        "Aus! Holt den mal jemand?",
       ],
       longRally: [
         "Was für ein Ballwechsel!",
@@ -523,7 +523,7 @@ export const pingStrings: Record<Locale, PingStrings> = {
       start: [
         "Pronto? Mi sono allenato tutta la settimana!",
         "Facciamo un bello scambio!",
-        "La racchetta migliore del lago? Sono io.",
+        "La racchetta migliore del palazzetto? Sono io.",
       ],
       yourPoint: [
         "Ehi! Bel colpo!",
@@ -533,7 +533,7 @@ export const pingStrings: Record<Locale, PingStrings> = {
       hopPoint: [
         "Eh eh, punto mio!",
         "Troppo veloce per te?",
-        "Splash! Finita nel lago.",
+        "Fuori! Qualcuno la va a prendere?",
       ],
       longRally: [
         "Che scambio!",
@@ -600,7 +600,7 @@ export const pingStrings: Record<Locale, PingStrings> = {
       start: [
         "Gotowy? Trenuję cały tydzień!",
         "Pograjmy!",
-        "Najlepsza rakietka na jeziorze? To ja.",
+        "Najlepsza rakietka w hali? To ja.",
       ],
       yourPoint: [
         "Hej! Ładne uderzenie!",
@@ -610,7 +610,7 @@ export const pingStrings: Record<Locale, PingStrings> = {
       hopPoint: [
         "Hehe, mój punkt!",
         "Za szybko dla ciebie?",
-        "Plusk! Wpada do jeziora.",
+        "Aut! Niech ktoś ją przyniesie.",
       ],
       longRally: [
         "Co za wymiana!",

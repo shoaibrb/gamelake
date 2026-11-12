@@ -20,7 +20,6 @@ import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
-import { drawHopsPeek } from "../shared/hopsDraw";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import sh from "../shared/shell.module.css";
 import {
@@ -50,6 +49,7 @@ import {
 import { LiveClient, type LiveOut } from "./live";
 import { pingStrings } from "./strings";
 import s from "./pingpong.module.css";
+import { STADIUM as LOOK, drawBall as drawBallA, drawPaddle as drawPaddleA, drawTable } from "./arena";
 import { useSponsorLogoImage } from "../shared/SponsorContext";
 import { drawLogoContain } from "../shared/sponsorDraw";
 
@@ -61,8 +61,10 @@ const MX = 18;
 const MY = 26;
 const WW = W + 2 * MX;
 const WH = H + 2 * MY;
-const LIME = "#C8F53B";
-const ORANGE = "#FF8A57";
+/** the two rubbers: yours red, the other side black (its dot gets a light ring so it shows on the dark bar) */
+const RED = "#E8343F";
+const BLACK = "#20242C";
+const RIPPLE: [string, string] = [RED, "#DCE6F5"];
 
 const pick = <T,>(l: readonly T[]) => l[Math.floor(Math.random() * l.length)];
 
@@ -412,7 +414,7 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
     if (!reduced.current) {
       const p = worldToStage(x, lineY(side));
       if (p)
-        particles.current?.ripple(p.x, p.y, 26, side === 0 ? LIME : ORANGE);
+        particles.current?.ripple(p.x, p.y, 26, RIPPLE[side]);
     }
     if (humanSides().includes(side)) haptic(8);
     const now = performance.now();
@@ -740,7 +742,7 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
         f * dpr + sy,
       );
 
-      drawLakeTable(ctx, now);
+      drawTable(ctx, LOOK, now, MX, MY);
 
       // big score numbers on each half, upright
       ctx.save();
@@ -750,7 +752,7 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
         ctx.font = `800 ${Math.round(V.k * 64)}px var(--font-display, system-ui)`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillStyle = "rgba(255, 248, 234, 0.22)";
+        ctx.fillStyle = LOOK.score;
         ctx.fillText(String(sc[side]), at.x, at.y);
       }
       // sponsor logo once on each half, between the score and the net, faint enough to keep the ball easy to see
@@ -769,59 +771,23 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
         gg.teach && !onl && gm && gm.phase !== "over" ? gg.lesson : null;
       if (l) drawLesson(ctx, l, pads[0], padW[0], now);
 
-      // Hops peeks over his end of the table
-      if (gg.mode === "easy" || gg.mode === "medium" || gg.mode === "hard") {
-        // drawn upright, whichever way the table is turned
-        const at = toPx(V, pads[1], -20);
-        const eye = ball ? toPx(V, ball.x, ball.y) : null;
-        ctx.save();
-        ctx.setTransform(
-          V.k * dpr,
-          0,
-          0,
-          V.k * dpr,
-          at.x * dpr + sx,
-          at.y * dpr + sy,
-        );
-        drawHop(
-          ctx,
-          eye ? { x: (eye.x - at.x) / V.k, y: (eye.y - at.y) / V.k } : null,
-          now,
-        );
-        ctx.restore();
-      }
-
       // paddles
       for (const side of [0, 1] as Side[]) {
         gg.squash[side] = Math.max(0, gg.squash[side] - dt * 5);
-        drawPaddle(
+        drawPaddleA(
           ctx,
+          LOOK,
           side,
           pads[side],
           padW[side],
           gg.squash[side],
-          side === (onl ? gg.you : 0) ? LIME : ORANGE,
-          gg.mode === "2p",
+          side === (onl ? gg.you : 0) ? LOOK.you : LOOK.them,
         );
       }
 
       // ball
       if (ball) {
-        gg.trail.forEach((p, i) => {
-          ctx.globalAlpha = ((i + 1) / gg.trail.length) * 0.22;
-          ctx.fillStyle = "#FFF8EA";
-          ctx.beginPath();
-          ctx.arc(
-            p.x,
-            p.y,
-            R * (0.5 + (i / gg.trail.length) * 0.5),
-            0,
-            Math.PI * 2,
-          );
-          ctx.fill();
-        });
-        ctx.globalAlpha = 1;
-        drawBall(ctx, ball, rallyBall);
+        drawBallA(ctx, LOOK, ball, rallyBall, gg.trail);
       }
 
       // pops (rally counts)
@@ -1073,7 +1039,7 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
   const phone = size.w > 0 && size.w < 560;
   const land = desk && size.w >= 600;
   g.current.view.land = land;
-  const reserve = phone ? (online ? 500 : 456) : online ? 420 : 380;
+  const reserve = phone ? (online ? 500 : 456) : online ? 470 : 440;
   const avail = Math.max(260, size.avail - reserve);
   const fieldW = land
     ? Math.max(320, Math.floor(Math.min(size.w - 8, 860, (avail * WH) / WW)))
@@ -1126,13 +1092,13 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
         <>
           <Stat label={`${leftName} – ${rightName}`}>
             <span className={s.scoreLine}>
-              <span className={s.dot} style={{ background: LIME }} />
+              <span className={s.dot} style={{ background: RED }} />
               {!phone && <span className={s.name}>{leftName}</span>}
               <b>{myScore}</b>
               <span aria-hidden="true">–</span>
               <b>{theirScore}</b>
               {!phone && <span className={s.name}>{rightName}</span>}
-              <span className={s.dot} style={{ background: ORANGE }} />
+              <span className={s.dot} style={{ background: BLACK, boxShadow: "0 0 0 2px rgba(255,255,255,0.75)" }} />
             </span>
           </Stat>
           {mode !== "2p" && !phone && (
@@ -1176,7 +1142,7 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
           <OnlineBar
             table={table}
             locale={locale}
-            colors={you === 0 ? [LIME, ORANGE] : [ORANGE, LIME]}
+            colors={you === 0 ? [RED, RIPPLE[1]] : [RIPPLE[1], RED]}
             showTurn={false}
           />
         ) : phone ? undefined : (
@@ -1273,168 +1239,6 @@ function rrect(
   ctx.roundRect(x, y, w, h, r);
 }
 
-/** The lake, a few lily pads, and the table floating on it. */
-function drawLakeTable(ctx: CanvasRenderingContext2D, now: number) {
-  const grd = ctx.createLinearGradient(0, -MY, 0, H + MY);
-  grd.addColorStop(0, "#5ED3DB");
-  grd.addColorStop(0.5, "#3BBBCB");
-  grd.addColorStop(1, "#5ED3DB");
-  ctx.fillStyle = grd;
-  ctx.fillRect(-MX - 2, -MY - 2, WW + 4, WH + 4);
-  // gentle moving ripples on the water
-  ctx.strokeStyle = "rgba(255,255,255,0.18)";
-  ctx.lineWidth = 1.4;
-  ctx.lineCap = "round";
-  for (let i = 0; i < 9; i++) {
-    const y = -MY + ((i * 61 + now * 0.006) % WH);
-    const x = ((i * 97) % (W + 20)) - 10;
-    ctx.beginPath();
-    ctx.moveTo(x - 9, y);
-    ctx.quadraticCurveTo(x, y - 3, x + 9, y);
-    ctx.stroke();
-  }
-  // lily pads in the corners of the water
-  const lily = (x: number, y: number, r: number, rot: number) => {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(rot);
-    ctx.fillStyle = "#2E9B4F";
-    ctx.beginPath();
-    ctx.arc(0, 0, r, 0.35, Math.PI * 2 - 0.1);
-    ctx.lineTo(0, 0);
-    ctx.fill();
-    ctx.fillStyle = "#4DBA5E";
-    ctx.beginPath();
-    ctx.arc(-r * 0.12, -r * 0.1, r * 0.78, 0.35, Math.PI * 2 - 0.1);
-    ctx.lineTo(-r * 0.12, -r * 0.1);
-    ctx.fill();
-    ctx.restore();
-  };
-  lily(-6, -20, 15, 0.6);
-  lily(W + 8, -8, 11, 2.2);
-  lily(W + 4, H + 22, 16, 3.6);
-  lily(-8, H + 6, 11, 5.1);
-
-  // the floating table: shadow in the water, a cream rim, the blue-green top
-  ctx.fillStyle = "rgba(10, 70, 90, 0.35)";
-  rrect(ctx, 5, 7, W, H, 10);
-  ctx.fill();
-  ctx.fillStyle = "#F3E3C3";
-  rrect(ctx, -4, -4, W + 8, H + 8, 12);
-  ctx.fill();
-  const top = ctx.createLinearGradient(0, 0, W, H);
-  top.addColorStop(0, "#1B8C8A");
-  top.addColorStop(1, "#136D72");
-  ctx.fillStyle = top;
-  rrect(ctx, 0, 0, W, H, 8);
-  ctx.fill();
-  // white lines: the edge and the centre line
-  ctx.strokeStyle = "rgba(255,255,255,0.85)";
-  ctx.lineWidth = 2.5;
-  rrect(ctx, 5, 5, W - 10, H - 10, 5);
-  ctx.stroke();
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(W / 2, 5);
-  ctx.lineTo(W / 2, H - 5);
-  ctx.stroke();
-  // the net across the middle, with posts sticking out over the water
-  ctx.fillStyle = "rgba(4, 40, 48, 0.35)";
-  ctx.fillRect(-8, H / 2 + 2, W + 16, 5);
-  ctx.fillStyle = "#FFF8EA";
-  ctx.fillRect(-8, H / 2 - 3, W + 16, 5);
-  ctx.strokeStyle = "rgba(19, 109, 114, 0.45)";
-  ctx.lineWidth = 0.8;
-  for (let x = -6; x < W + 8; x += 6) {
-    ctx.beginPath();
-    ctx.moveTo(x, H / 2 - 3);
-    ctx.lineTo(x, H / 2 + 2);
-    ctx.stroke();
-  }
-  ctx.fillStyle = "#7A4A2A";
-  rrect(ctx, -12, H / 2 - 5, 6, 10, 2);
-  ctx.fill();
-  rrect(ctx, W + 6, H / 2 - 5, 6, 10, 2);
-  ctx.fill();
-}
-
-function drawPaddle(
-  ctx: CanvasRenderingContext2D,
-  side: Side,
-  x: number,
-  w: number,
-  squash: number,
-  color: string,
-  twoP: boolean,
-) {
-  const y = padY(side);
-  const sw = w * (1 + 0.1 * squash);
-  const sh2 = PT * (1 - 0.3 * squash);
-  const out = side === 0 ? 1 : -1;
-  // handle towards the player's end
-  ctx.fillStyle = "#8A5634";
-  rrect(ctx, x - 4, side === 0 ? y : y - 15, 8, 15, 3);
-  ctx.fill();
-  ctx.fillStyle = "rgba(4, 40, 48, 0.3)";
-  rrect(ctx, x - sw / 2 + 2, y - sh2 / 2 + 3 * out + 1, sw, sh2, sh2 / 2);
-  ctx.fill();
-  ctx.fillStyle = twoP && side === 1 ? ORANGE : color;
-  rrect(ctx, x - sw / 2, y - sh2 / 2, sw, sh2, sh2 / 2);
-  ctx.fill();
-  ctx.fillStyle = "rgba(255,255,255,0.45)";
-  rrect(ctx, x - sw / 2 + 4, y - sh2 / 2 + 1.5, sw - 8, 2.4, 1.2);
-  ctx.fill();
-}
-
-function drawBall(
-  ctx: CanvasRenderingContext2D,
-  b: Ball,
-  moving: boolean,
-) {
-  // a little hop over the table: the ball rises between the paddles and its shadow drifts away
-  const p = Math.min(1, Math.max(0, (b.y - lineY(1)) / (lineY(0) - lineY(1))));
-  const z = moving ? Math.sin(p * Math.PI * 2) ** 2 : 0;
-  ctx.fillStyle = "rgba(4, 40, 48, 0.32)";
-  ctx.beginPath();
-  ctx.ellipse(
-    b.x + 2 + z * 5,
-    b.y + 3 + z * 6,
-    R * 0.95,
-    R * 0.75,
-    0,
-    0,
-    Math.PI * 2,
-  );
-  ctx.fill();
-  const r = R * (1 + z * 0.16);
-  const grd = ctx.createRadialGradient(
-    b.x - r * 0.35,
-    b.y - r * 0.4,
-    r * 0.1,
-    b.x,
-    b.y,
-    r,
-  );
-  grd.addColorStop(0, "#FFFFFF");
-  grd.addColorStop(1, "#F6E7C8");
-  ctx.fillStyle = grd;
-  ctx.beginPath();
-  ctx.arc(b.x, b.y, r, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = "rgba(120, 90, 50, 0.35)";
-  ctx.lineWidth = 0.8;
-  ctx.stroke();
-}
-
-/** Hops peeking out of his shell over his end of the table (drawn around 0, 0), eyes on the ball. */
-function drawHop(
-  ctx: CanvasRenderingContext2D,
-  ball: { x: number; y: number } | null,
-  now: number,
-) {
-  drawHopsPeek(ctx, 0, 4 + Math.sin(now / 420) * 1.2, 0.85, ball);
-}
-
 function drawLesson(
   ctx: CanvasRenderingContext2D,
   l: Lesson,
@@ -1495,7 +1299,7 @@ function drawLesson(
 }
 
 
-/** Ping Pong: the arcade game on the lake, with Hops on Easy / Medium / Hard, 2 players and online play.
+/** Ping Pong: the arcade game in the Stadium look, with Hops on Easy / Medium / Hard, 2 players and online play.
  * (The realistic 3D game is its own game since 12 Nov 2026: ../tabletennis.) */
 export function PingPong({ locale }: { locale: Locale }) {
   // (a ?table= link opens online play: Classic handles it on mount)

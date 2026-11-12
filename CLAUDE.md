@@ -128,8 +128,10 @@ match over best of 3; progress `gl-tt-tour`, stars `gl-tt-stars`), `draw.ts` (pe
 (club music). Online (12 Nov): shot by shot, `live.ts` + plugin `tables/src/plugins/tabletennis.ts`: each browser plays its own end
 (the engine's `remote` flag) and sends the ball as it leaves its paddle; the other browser fast-forwards it; the table works out every
 shot's flight (`flight`), checks a return was hit where the ball really was, and scores; test with the node latency sim before shipping.
-Ping Pong (id `pingpong`, /games/ping-pong-game/, lake cover) is the arcade game only: Easy/Medium/Hard, 2 players and online
-(`src/games/pingpong/`, its `live.ts` and the tables plugin are unchanged; a `?table=` link opens online). The three ping pong
+Ping Pong (id `pingpong`, /games/ping-pong-game/) is the arcade game only: Easy/Medium/Hard, 2 players and online
+(`src/games/pingpong/`, its `live.ts` and the tables plugin are unchanged; a `?table=` link opens online). Look "Stadium" (13 Nov 2026,
+`arena.ts`): blue pro table under a spotlight on a navy arena floor, rubber-and-wood paddles drawn on the engine's pill (yours red, the other
+black), white ball with a streak; no Hops on the table. The cover is still the old lake one. The three ping pong
 guides belong to Table Tennis 3D. Tune the AI with a bot (both sides) after engine changes: a human-like player should beat Easy, about tie Medium.
 
 ## Drift Racing (12 Nov 2026)

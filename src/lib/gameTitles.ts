@@ -11,11 +11,11 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   pingpong: {
     en: {
       title: "Ping Pong Game: Play Online Free, 1 or 2 Players",
-      description: "Play ping pong free online: quick arcade rallies on the lake. Beat Hops on Easy, Medium or Hard, play a friend on one device, or play online.",
+      description: "Play ping pong free online: quick arcade rallies on a pro table. Beat Hops on Easy, Medium or Hard, play a friend on one device, or play online.",
     },
     fr: {
       title: "Ping-pong en ligne gratuit, à 1 ou 2 joueurs",
-      description: "Jouez au ping-pong gratuitement : des échanges arcade rapides sur le lac. Battez Hops en Facile, Moyen ou Difficile, jouez à deux ou en ligne.",
+      description: "Jouez au ping-pong gratuitement : des échanges arcade rapides sur une table pro. Battez Hops en Facile, Moyen ou Difficile, jouez à deux ou en ligne.",
     },
   },
   drift: {
