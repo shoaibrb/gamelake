@@ -167,11 +167,56 @@ export function rubberLine(sc: THREE.Scene, T: Track, opacity = 0.3) {
   sc.add(new THREE.Mesh(strip(T, -sw, sw, 0.006, 22, 2), mat));
 }
 
-/** A grandstand beside the track at sample i on side s (+1 / -1): stepped seat rows under a roof. */
-export function grandstand(sc: THREE.Scene, T: Track, i: number, s: number, seat: number, frame = 0x30333c, len = 60) {
+/** The middle sample of the straightest `len` metres of road between fractions `from` and `to` of the lap. */
+export function straightAt(T: Track, len: number, from: number, to: number): { i: number; bend: number } {
+  const n = T.S.length;
+  const half = Math.round(len / 2 / (T.len / n));
+  let best = Math.round(n * from);
+  let bk = 1e9;
+  for (let i = Math.round(n * from); i <= Math.round(n * to); i += 2) {
+    let k = 0;
+    for (let d = -half; d <= half; d += 2) k = Math.max(k, Math.abs(T.S[(((i + d) % n) + n) % n].k));
+    if (k < bk) {
+      bk = k;
+      best = ((i % n) + n) % n;
+    }
+  }
+  return { i: best, bend: bk };
+}
+
+/** Is (x, z) within `r` m of the road's walls? */
+export function nearRoad(T: Track, x: number, z: number, r: number): boolean {
+  for (let i = 0; i < T.S.length; i += 3) if (Math.hypot(T.S[i].x - x, T.S[i].z - z) < T.wall + r) return true;
+  return false;
+}
+
+/**
+ * A grandstand beside the track at sample i on side s (+1 / -1): stepped seat rows under a roof, set back from
+ * the wall. It is only built where its whole footprint is clear of the road (else it tries the other side, then
+ * gives up); returns a test for "is this spot inside the stand" so trees and buildings keep out of it.
+ */
+export function grandstand(sc: THREE.Scene, T: Track, i: number, s: number, seat: number, frame = 0x30333c, len = 60): (x: number, z: number, r: number) => boolean {
   const p = T.S[i];
+  const back = T.wall + 5;
+  const depth = 10.5;
+  const fits = (side: number) => {
+    for (let a = -len / 2; a <= len / 2; a += 5)
+      for (const d of [0, depth / 2, depth]) {
+        const o = side * (back + d);
+        const x = p.x + p.tx * a + p.nx * o;
+        const z = p.z + p.tz * a + p.nz * o;
+        if (nearRoad(T, x, z, 1.2)) return false;
+      }
+    return true;
+  };
+  if (!fits(s)) {
+    if (fits(-s)) s = -s;
+    else return () => false;
+  }
+  const ox = p.x + p.nx * s * back;
+  const oz = p.z + p.nz * s * back;
   const g = new THREE.Group();
-  g.position.set(p.x + p.nx * s * (T.wall + 5), 0, p.z + p.nz * s * (T.wall + 5));
+  g.position.set(ox, 0, oz);
   const frameM = new THREE.MeshStandardMaterial({ color: frame, metalness: 0.5, roughness: 0.5 });
   const seatT = canvasTex(64, 64, (c) => {
     c.fillStyle = "#" + new THREE.Color(seat).getHexString();
@@ -181,17 +226,21 @@ export function grandstand(sc: THREE.Scene, T: Track, i: number, s: number, seat
   });
   seatT.repeat.set(len / 2, 1);
   const seatM = new THREE.MeshStandardMaterial({ map: seatT, roughness: 0.7 });
-  // the rows step up and away from the track (local +x is the track's normal side; s flips it)
+  // the rows step up and away from the track (local +x is the track's side direction; s flips it)
   for (let r = 0; r < 8; r++) {
     const row = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.5, len), r % 2 ? seatM : frameM);
-    row.position.set(s * (r * 1.2), 0.6 + r * 0.7, 0);
+    row.position.set(s * (r * 1.2 + 0.6), 0.6 + r * 0.7, 0);
     g.add(row);
+    // the riser under each row, so the stand reads as solid steps
+    const riser = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.6 + r * 0.7, len), frameM);
+    riser.position.set(s * (r * 1.2 + 0.6), (0.6 + r * 0.7) / 2, 0);
+    g.add(riser);
   }
-  const back = new THREE.Mesh(new THREE.BoxGeometry(0.4, 7.5, len), frameM);
-  back.position.set(s * 9.8, 3.75, 0);
-  g.add(back);
-  const roof = new THREE.Mesh(new THREE.BoxGeometry(12, 0.3, len + 2), frameM);
-  roof.position.set(s * 4.6, 8.2, 0);
+  const backW = new THREE.Mesh(new THREE.BoxGeometry(0.4, 7.5, len), frameM);
+  backW.position.set(s * 9.8, 3.75, 0);
+  g.add(backW);
+  const roof = new THREE.Mesh(new THREE.BoxGeometry(11, 0.3, len + 2), frameM);
+  roof.position.set(s * 5, 8.2, 0);
   roof.rotation.z = s * -0.08;
   g.add(roof);
   for (let z = -len / 2; z <= len / 2; z += 12) {
@@ -199,10 +248,22 @@ export function grandstand(sc: THREE.Scene, T: Track, i: number, s: number, seat
     col.position.set(s * 9.6, 4, z);
     g.add(col);
   }
-  // the group's local x must line up with the track's side direction (nx, nz)
+  // the group's local x lines up with the track's side direction (nx, nz)
   g.rotation.y = Math.atan2(-p.nz, p.nx);
+  g.traverse((o) => {
+    if (o instanceof THREE.Mesh) {
+      o.castShadow = true;
+      o.receiveShadow = true;
+    }
+  });
   sc.add(g);
-  return g;
+  return (x, z, r) => {
+    const dx = x - ox;
+    const dz = z - oz;
+    const across = (dx * p.nx + dz * p.nz) * s;
+    const along = dx * p.tx + dz * p.tz;
+    return across > -1.5 - r && across < depth + 1 + r && Math.abs(along) < len / 2 + 1.5 + r;
+  };
 }
 
 /** Trackside boards on the inner face of a barrier: our own simple graphics (no brands). */

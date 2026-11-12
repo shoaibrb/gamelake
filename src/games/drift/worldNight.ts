@@ -4,10 +4,12 @@
  */
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { boards, canvasTex, catchFence, CYAN, grandstand, PINK, rng, rubberLine, skyDome, strip, stripPart, wallBand } from "./kit";
+import { boards, canvasTex, catchFence, CYAN, grandstand, straightAt, PINK, rng, rubberLine, skyDome, strip, stripPart, wallBand } from "./kit";
 import { KERB, type Track } from "./track";
+import type { Quality } from "./quality";
 
-export function buildNight(sc: THREE.Scene, T: Track, phone = false) {
+export function buildNight(sc: THREE.Scene, T: Track, q: Quality = 2) {
+  const phone = q < 2;
   const hw = T.hw;
   const rand = rng(11);
   // ground: dark wet concrete everywhere
@@ -36,12 +38,15 @@ export function buildNight(sc: THREE.Scene, T: Track, phone = false) {
     }
   });
   grain.repeat.set(2, 1);
-  const roadMat = new THREE.MeshPhysicalMaterial({ color: 0x4a4a56, map: grain, roughnessMap: grain, roughness: 0.66, metalness: 0, clearcoat: 0.22, clearcoatRoughness: 0.55, envMapIntensity: 0.55 });
+    // the wet sheen (clearcoat) costs a lot of pixel work: full quality only
+  const roadBase = { color: 0x4a4a56, map: grain, roughnessMap: grain, roughness: 0.66, metalness: 0, envMapIntensity: 0.55 };
+  const roadMat = q === 2 ? new THREE.MeshPhysicalMaterial({ ...roadBase, clearcoat: 0.22, clearcoatRoughness: 0.55 }) : new THREE.MeshStandardMaterial({ ...roadBase, roughness: 0.55 });
   const road = new THREE.Mesh(strip(T, -hw, hw, 0, 14), roadMat);
   road.receiveShadow = true;
   sc.add(road);
   // run-off: darker, wetter
-  const runMat = new THREE.MeshPhysicalMaterial({ color: 0x15151c, map: grain, roughness: 0.75, clearcoat: 0.12, clearcoatRoughness: 0.7, envMapIntensity: 0.35 });
+    const runBase = { color: 0x15151c, map: grain, roughness: 0.75, envMapIntensity: 0.35 };
+  const runMat = q === 2 ? new THREE.MeshPhysicalMaterial({ ...runBase, clearcoat: 0.12, clearcoatRoughness: 0.7 }) : new THREE.MeshStandardMaterial(runBase);
   for (const s of [-1, 1]) {
     const m = new THREE.Mesh(strip(T, s * (hw + KERB), s * (T.wall + 0.6), -0.01, 14), runMat);
     m.receiveShadow = true;
@@ -102,7 +107,7 @@ export function buildNight(sc: THREE.Scene, T: Track, phone = false) {
     sc.add(spill);
   }
   // catch fences above the barriers, worn rubber on the line, boards on the straights
-  for (const s of [-1, 1]) catchFence(sc, T, s * (T.wall + 0.45), 1.05, 3.6, 0x6a6f7c);
+  if (q > 0) for (const s of [-1, 1]) catchFence(sc, T, s * (T.wall + 0.45), 1.05, 3.6, 0x6a6f7c);
   rubberLine(sc, T, 0.32);
   const neonBoard = (bg: string, fg: string, word: string) => (g: CanvasRenderingContext2D) => {
     g.fillStyle = bg;
@@ -117,7 +122,8 @@ export function buildNight(sc: THREE.Scene, T: Track, phone = false) {
   for (const s of [-1, 1])
     boards(sc, T, s * (T.wall + 0.29), 34, [neonBoard("#12131c", "#ff2d6f", "GAMELAKE"), neonBoard("#0c1a22", "#3ef0ff", "DRIFT"), neonBoard("#1a0f22", "#c8a6ff", "MIDNIGHT")]);
   // a grandstand along the start straight
-  grandstand(sc, T, Math.round(T.S.length * 0.96), 1, 0x2a3a8c, 0x2a2c36, 70);
+  // on the straightest stretch near the line
+  const inStand = grandstand(sc, T, straightAt(T, 70, -0.12, 0.08).i, 1, 0x2a3a8c, 0x2a2c36, 70);
   // the night sky: deep blue fading to the city's glow at the horizon, stars and a moon
   sc.add(skyDome(0x02030a, 0x1a1636, 0x05050c));
   {
@@ -227,12 +233,13 @@ export function buildNight(sc: THREE.Scene, T: Track, phone = false) {
     });
     const clearOf = (x: number, z: number, r: number) => {
       for (let i = 0; i < T.S.length; i += 4) if (Math.hypot(T.S[i].x - x, T.S[i].z - z) < T.wall + r + 26) return false;
+      if (inStand(x, z, r)) return false;
       return true;
     };
     let made = 0;
     const towers: THREE.BufferGeometry[][] = kinds.map(() => []);
     const beacons: THREE.BufferGeometry[] = [];
-    for (let tries = 0; tries < 900 && made < 150; tries++) {
+    for (let tries = 0; tries < 900 && made < (q === 0 ? 70 : q === 1 ? 110 : 150); tries++) {
       const ang = rand() * Math.PI * 2;
       const rad = 60 + rand() * 420;
       const x = cx + Math.cos(ang) * rad;

@@ -13,9 +13,11 @@ import { speedOf, type Race } from "./engine";
 import { canvasTex, CYAN, PINK, rng } from "./kit";
 import type { Track } from "./track";
 import { buildNight } from "./worldNight";
+import type { Quality } from "./quality";
 import { buildSakura, Petals } from "./worldSakura";
 
-export type SceneOpts = { phone: boolean; reduced: boolean };
+/** `q`: graphics quality, 0 = light (slower phones) … 2 = full (see quality.ts). */
+export type SceneOpts = { phone: boolean; reduced: boolean; q: Quality };
 
 export class DriftScene {
   renderer: THREE.WebGLRenderer;
@@ -29,8 +31,15 @@ export class DriftScene {
   private smokeAt = 0;
   private fire: { s: THREE.Sprite; life: number; max: number; vy: number; size: number }[] = [];
   private fireAt = 0;
+  private glows: THREE.Sprite[][] = [];
+  /** Where each burning tyre last dropped a flame (key: car * 2 + side). */
+  private flameLast = new Map<number, { x: number; z: number }>();
   private skids: THREE.InstancedMesh;
   private skidN = 0;
+  private burn: THREE.InstancedMesh;
+  private burnN = 0;
+  private burnHeat = new Float32Array(900);
+  private burnCol = new THREE.Color();
   private sparks: THREE.LineSegments;
   private sparkP = new Float32Array(220 * 3);
   private skidLast = new Map<number, { x: number; z: number }>();
@@ -45,17 +54,25 @@ export class DriftScene {
   private petals: Petals | null = null;
   private clock = 0;
   opts: SceneOpts;
+  /** Device pixels per CSS pixel now, and the most this quality allows (the game lowers it when frames drag). */
+  ratio = 1;
+  maxRatio = 1;
 
   constructor(canvas: HTMLCanvasElement, T: Track, looks: CarLook[], opts: SceneOpts) {
     this.T = T;
     this.opts = opts;
-    const r = new THREE.WebGLRenderer({ canvas, antialias: !opts.phone, powerPreference: "high-performance" });
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, opts.phone ? 1.6 : 1.75));
+    const q = opts.q;
+    const r = new THREE.WebGLRenderer({ canvas, antialias: q === 2 && !opts.phone, powerPreference: "high-performance" });
+    // light quality draws fewer pixels (the browser scales the picture up)
+    this.maxRatio = q === 2 ? (opts.phone ? 1.6 : 1.75) : q === 1 ? 1.25 : 1;
+    this.ratio = Math.min(window.devicePixelRatio || 1, this.maxRatio);
+    r.setPixelRatio(this.ratio);
     r.toneMapping = THREE.ACESFilmicToneMapping;
     const day = T.def.id === "sakura";
     r.toneMappingExposure = day ? 0.92 : 1.05;
-    r.shadowMap.enabled = true;
-    r.shadowMap.type = THREE.PCFSoftShadowMap;
+    // shadows: soft at full quality, plain at medium, none at light (cars still get a contact shadow)
+    r.shadowMap.enabled = q > 0;
+    r.shadowMap.type = q === 2 ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
     this.renderer = r;
     const sc = this.scene;
     this.day = day;
@@ -90,8 +107,9 @@ export class DriftScene {
 
     sc.add(day ? new THREE.HemisphereLight(0xc4dcff, 0x6d6252, 1.25) : new THREE.HemisphereLight(0x8a96d8, 0x141420, 1.0));
     const sun = new THREE.DirectionalLight(day ? 0xfff0dc : 0xc8d8ff, day ? 3.1 : 1.6);
-    sun.castShadow = true;
-    sun.shadow.mapSize.set(opts.phone ? 1024 : 2048, opts.phone ? 1024 : 2048);
+    sun.castShadow = q > 0;
+    const sm = q === 2 && !opts.phone ? 2048 : 1024;
+    sun.shadow.mapSize.set(sm, sm);
     Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 160 });
     sun.shadow.bias = -0.0004;
     sc.add(sun, sun.target);
@@ -103,14 +121,31 @@ export class DriftScene {
     }
 
     if (day) {
-      buildSakura(sc, T, opts.phone);
-      if (!opts.reduced) this.petals = new Petals(sc, opts.phone ? 90 : 170);
-    }
-    else buildNight(sc, T, opts.phone);
+      buildSakura(sc, T, q);
+      if (!opts.reduced && q > 0) this.petals = new Petals(sc, q === 1 ? 90 : 170);
+    } else buildNight(sc, T, q);
+    // a soft red glow at each brake lamp, so braking reads at any distance (even without bloom)
+    const glowTex = canvasTex(64, 64, (g) => {
+      const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      gr.addColorStop(0, "rgba(255,90,90,1)");
+      gr.addColorStop(0.3, "rgba(255,30,40,.55)");
+      gr.addColorStop(1, "rgba(255,0,20,0)");
+      g.fillStyle = gr;
+      g.fillRect(0, 0, 64, 64);
+    });
     for (const lk of looks) {
       const m = buildCar(lk);
       sc.add(m.root);
       this.cars.push(m);
+      const glows: THREE.Sprite[] = [];
+      for (const at of m.lamps) {
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }));
+        sp.position.copy(at);
+        sp.scale.setScalar(0.9);
+        m.root.add(sp);
+        glows.push(sp);
+      }
+      this.glows.push(glows);
     }
 
     // skid marks: a pool of dark quads laid on the road where the rear tyres slide
@@ -122,6 +157,16 @@ export class DriftScene {
     this.skids.count = 0;
     this.skids.frustumCulled = false;
     sc.add(this.skids);
+    this.burn = new THREE.InstancedMesh(
+      new THREE.PlaneGeometry(0.22, 1).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -3 }),
+      900,
+    );
+    this.burn.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    this.burn.setColorAt(0, new THREE.Color(0, 0, 0));
+    this.burn.count = 0;
+    this.burn.frustumCulled = false;
+    sc.add(this.burn);
     // tyre smoke
     // tyre smoke: a soft cloud made of many overlapping blobs, so each puff looks billowy, not like a disc
     const prand = rng(5);
@@ -139,7 +184,7 @@ export class DriftScene {
         g.fillRect(0, 0, 128, 128);
       }
     });
-    const nSmoke = opts.phone ? 90 : 180;
+    const nSmoke = q === 0 ? 50 : q === 1 ? 90 : 180;
     for (let i = 0; i < nSmoke; i++) {
       const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puff, color: day ? 0xe4e4e6 : 0x9da3b6, transparent: true, opacity: 0, depthWrite: false, fog: true }));
       s.visible = false;
@@ -149,16 +194,29 @@ export class DriftScene {
     // sparks
     // fire trail: small additive flames dropped behind the exhausts on a long combo; they burn on the road
     // for a moment, licking upward and cooling from yellow to deep red
-    const flame = canvasTex(64, 64, (g) => {
-      const gr = g.createRadialGradient(32, 36, 0, 32, 36, 30);
-      gr.addColorStop(0, "rgba(255,250,220,1)");
-      gr.addColorStop(0.25, "rgba(255,200,80,.9)");
-      gr.addColorStop(0.6, "rgba(255,90,20,.45)");
-      gr.addColorStop(1, "rgba(160,20,0,0)");
-      g.fillStyle = gr;
-      g.fillRect(0, 0, 64, 64);
+    const flame = canvasTex(64, 128, (g) => {
+      // a flame tongue: wide, hot base narrowing to a flickering tip, soft edges (blurred layers)
+      const tongue = (w: number, h: number, a: number, col: string) => {
+        g.globalAlpha = a;
+        g.fillStyle = col;
+        g.beginPath();
+        g.moveTo(32, 124 - h);
+        g.bezierCurveTo(32 + w * 0.35, 124 - h * 0.62, 32 + w, 124 - h * 0.3, 32 + w * 0.75, 118);
+        g.quadraticCurveTo(32, 128, 32 - w * 0.75, 118);
+        g.bezierCurveTo(32 - w, 124 - h * 0.3, 32 - w * 0.35, 124 - h * 0.62, 32, 124 - h);
+        g.fill();
+      };
+      g.filter = "blur(4px)";
+      tongue(26, 118, 0.55, "#ff4a10");
+      g.filter = "blur(3px)";
+      tongue(19, 92, 0.8, "#ff9a22");
+      g.filter = "blur(2px)";
+      tongue(11, 58, 0.95, "#ffe27a");
+      tongue(6, 30, 1, "#fff8e0");
+      g.filter = "none";
+      g.globalAlpha = 1;
     });
-    for (let i = 0; i < (opts.phone ? 60 : 110); i++) {
+    for (let i = 0; i < (q === 0 ? 80 : q === 1 ? 150 : 260); i++) {
       const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: flame, color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
       sp.visible = false;
       sc.add(sp);
@@ -176,7 +234,7 @@ export class DriftScene {
     this.sparkMax = new Float32Array(NS);
     sc.add(this.sparks);
 
-    if (!opts.reduced) {
+    if (!opts.reduced && q === 2) {
       const comp = new EffectComposer(r);
       comp.addPass(new RenderPass(sc, this.cam));
       this.bloom = day
@@ -194,6 +252,16 @@ export class DriftScene {
     if (!m) return;
     m.paint.color.setHex(paint);
     m.root.visible = visible;
+  }
+
+  /** Draw at a different resolution (dynamic resolution: the game lowers it when frames run slow). */
+  setRatio(k: number) {
+    const r = Math.max(0.6, Math.min(this.maxRatio, Math.min(window.devicePixelRatio || 1, k)));
+    if (Math.abs(r - this.ratio) < 0.04) return;
+    this.ratio = r;
+    this.renderer.setPixelRatio(r);
+    const c = this.renderer.domElement;
+    this.resize(c.clientWidth, c.clientHeight);
   }
 
   resize(w: number, h: number) {
@@ -218,18 +286,32 @@ export class DriftScene {
       for (const s of m.steer) s.rotation.y = c.steer * 0.45 - c.slip * 0.4;
       const sp = speedOf(c);
       for (const w of m.wheels) w.rotation.x += (sp / m.shape.wr) * dt;
-      // brake lamps: bright when braking or sliding (drivers dab the brake into a drift), brighter with nitro
-      const want = c.boosting ? 2 : c.braking || c.drifting ? 2.4 : 0.9;
-      m.brake.emissiveIntensity += (want - m.brake.emissiveIntensity) * Math.min(1, dt * 14);
-      // fire trail on a long combo
+      // brake lamps: dim tail lights normally, bright when braking or sliding (drivers trail the brake into a
+      // drift), with a soft glow around them
+      const lit = c.braking || c.drifting ? 1 : 0;
+      const want = 0.6 + lit * 2.6 + (c.boosting ? 0.6 : 0);
+      m.brake.emissiveIntensity += (want - m.brake.emissiveIntensity) * Math.min(1, dt * 16);
+      const gl = this.glows[c.id];
+      if (gl) for (const sp of gl) sp.material.opacity = Math.max(0, (m.brake.emissiveIntensity - 0.6) / 2.6) * (this.day ? 0.55 : 0.8);
+      // on a long combo the rubber the rear tyres lay down catches fire: flames dropped along the skid marks
+      // that burn where they fell for a moment, so a long drift leaves a burning trail
       if (c.fire) {
         const fx = Math.sin(c.h);
         const fz = Math.cos(c.h);
-        const n = this.opts.phone ? 1 : 2;
-        for (let k = 0; k < n; k++) {
-          const side = (k % 2 ? 1 : -1) * 0.34;
-          this.flame(c.x - fx * (m.shape.hl + 0.1) + fz * side, c.z - fz * (m.shape.hl + 0.1) - fx * side);
+        const gap = this.opts.q === 0 ? 1.3 : this.opts.q === 1 ? 0.8 : 0.5;
+        for (const side of [-1, 1]) {
+          const wx = c.x - fx * 1.36 + fz * side * 0.82;
+          const wz = c.z - fz * 1.36 - fx * side * 0.82;
+          const key = c.id * 2 + (side > 0 ? 1 : 0);
+          const last = this.flameLast.get(key);
+          if (!last || Math.hypot(wx - last.x, wz - last.z) >= gap) {
+            this.flame(wx, wz);
+            this.flameLast.set(key, { x: wx, z: wz });
+          }
         }
+      } else {
+        this.flameLast.delete(c.id * 2);
+        this.flameLast.delete(c.id * 2 + 1);
       }
       // rubbing against another car: a few sparks where they touch
       if (c.rub > 0.08 && Math.random() < 0.6) this.scrape(c.rubX, c.rubZ, c.vx, c.vz);
@@ -242,7 +324,7 @@ export class DriftScene {
         for (const side of [-1, 1]) {
           const wx = c.x - fx * 1.36 + fz * side * 0.82;
           const wz = c.z - fz * 1.36 - fx * side * 0.82;
-          this.addSkid(c.id * 2 + (side > 0 ? 1 : 0), wx, wz);
+          this.addSkid(c.id * 2 + (side > 0 ? 1 : 0), wx, wz, c.fire);
           // thicker smoke the harder the slide and the faster the car; little on wet patches or grass
           const k = (c.surf === "slick" ? 0.45 : c.surf === "runoff" ? 0.3 : 1) * (0.5 + ang * 0.6) * Math.min(1.2, sp / 25);
           const rate = (this.opts.phone ? 0.5 : 0.85) * k;
@@ -260,6 +342,20 @@ export class DriftScene {
     }
     this.stepSmoke(dt);
     this.stepFire(dt);
+    // embers cool: glowing orange fading to nothing over a couple of seconds
+    if (this.burn.count) {
+      const fade = Math.exp(-dt * 1.3);
+      let any = false;
+      for (let k = 0; k < this.burn.count; k++) {
+        const h = this.burnHeat[k];
+        if (h <= 0.01) continue;
+        const v = h * fade;
+        this.burnHeat[k] = v;
+        this.burn.setColorAt(k, this.burnCol.setRGB(0.6 * v, 0.2 * v * v, 0.03 * v * v * v));
+        any = true;
+      }
+      if (any && this.burn.instanceColor) this.burn.instanceColor.needsUpdate = true;
+    }
     this.stepSparks(dt);
     // camera: behind the car, swinging toward where it's actually going so a drift shows the car side-on
     const c = R.cars[me];
@@ -298,7 +394,7 @@ export class DriftScene {
   }
 
   /** Continuous rubber marks: each slide frame lays a strip from the tyre's last spot to where it is now. */
-  private addSkid(key: number, x: number, z: number) {
+  private addSkid(key: number, x: number, z: number, burn = false) {
     const last = this.skidLast.get(key);
     this.skidLast.set(key, { x, z });
     if (!last) return;
@@ -316,6 +412,18 @@ export class DriftScene {
     this.skidN++;
     this.skids.count = Math.min(max, this.skidN);
     this.skids.instanceMatrix.needsUpdate = true;
+    // burning rubber: a glowing ember streak over the fresh mark, fading as it cools
+    if (burn) {
+      const bm = this.burn.instanceMatrix.count;
+      const k = this.burnN % bm;
+      this.burn.setMatrixAt(k, m4);
+      this.burnHeat[k] = 1;
+      this.burn.setColorAt(k, this.burnCol.setRGB(0.6, 0.17, 0.02));
+      this.burnN++;
+      this.burn.count = Math.min(bm, this.burnN);
+      this.burn.instanceMatrix.needsUpdate = true;
+      if (this.burn.instanceColor) this.burn.instanceColor.needsUpdate = true;
+    }
   }
 
   private puff(x: number, z: number, vx: number, vz: number, k: number) {
@@ -366,10 +474,10 @@ export class DriftScene {
     const f = this.fire[this.fireAt++ % this.fire.length];
     f.s.visible = true;
     f.life = 0;
-    f.max = 0.45 + Math.random() * 0.35;
-    f.vy = 0.6 + Math.random() * 0.8;
-    f.size = 0.55 + Math.random() * 0.35;
-    f.s.position.set(x + (Math.random() - 0.5) * 0.25, 0.25, z + (Math.random() - 0.5) * 0.25);
+    f.max = 1.0 + Math.random() * 0.6;
+    f.vy = 0;
+    f.size = 0.4 + Math.random() * 0.55;
+    f.s.position.set(x + (Math.random() - 0.5) * 0.15, 0.3, z + (Math.random() - 0.5) * 0.15);
   }
 
   private stepFire(dt: number) {
@@ -381,12 +489,14 @@ export class DriftScene {
         f.s.visible = false;
         continue;
       }
-      f.s.position.y += f.vy * dt;
-      // tall flame shape that shrinks as it burns out; colour cools from yellow-white to red
-      const sz = f.size * (1 - t * 0.6);
-      f.s.scale.set(sz * 0.8, sz * 1.4, 1);
-      f.s.material.color.setRGB(1, 1 - t * 0.55, 1 - t * 0.9);
-      f.s.material.opacity = (t < 0.1 ? t / 0.1 : 1 - t) * 0.75;
+      // a flame licking up from the burning rubber: it flares, flickers and dies down where it fell;
+      // the sprite sits on the road (its bottom at the surface) and the colour cools from yellow to red
+      const flick = 0.85 + Math.sin(f.life * 31 + f.size * 50) * 0.15;
+      const hgt = f.size * (t < 0.15 ? 0.6 + t * 4 : 1.2 - t * 0.9) * flick;
+      f.s.scale.set(f.size * (0.55 + (f.size % 0.1) * 4), hgt * 1.7, 1);
+      f.s.position.y = hgt * 0.85 + 0.02;
+      f.s.material.color.setRGB(1, 0.95 - t * 0.6, 0.6 - t * 0.6);
+      f.s.material.opacity = (t < 0.08 ? t / 0.08 : (1 - t) ** 0.8) * 0.8;
     }
   }
 

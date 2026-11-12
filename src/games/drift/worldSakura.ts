@@ -7,8 +7,9 @@
  */
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { boards, canvasTex, catchFence, grandstand, rng, rubberLine, skyDome, strip, wallBand } from "./kit";
+import { boards, canvasTex, catchFence, grandstand, straightAt, rng, rubberLine, skyDome, strip, wallBand } from "./kit";
 import { KERB, type Track } from "./track";
+import type { Quality } from "./quality";
 
 const SIGN_WORDS = ["ラーメン", "カラオケ", "寿司", "喫茶", "本屋", "居酒屋", "ホテル", "うどん", "薬局", "花屋", "焼肉", "書店", "そば", "ゲーム"];
 const SIGN_COLS: [string, string][] = [
@@ -35,7 +36,8 @@ function clean(g: THREE.BufferGeometry, keepUv = false): THREE.BufferGeometry {
   return n;
 }
 
-export function buildSakura(sc: THREE.Scene, T: Track, phone = false) {
+export function buildSakura(sc: THREE.Scene, T: Track, q: Quality = 2) {
+  const phone = q < 2;
   const hw = T.hw;
   const rand = rng(21);
   const xs = T.S.map((p) => p.x);
@@ -222,7 +224,7 @@ export function buildSakura(sc: THREE.Scene, T: Track, phone = false) {
     face.receiveShadow = true;
     sc.add(face);
     sc.add(new THREE.Mesh(strip(T, o - 0.3, o + 0.3, 1.0, 8, 2), capMat));
-    catchFence(sc, T, s * (T.wall + 0.45), 1.05, 3.4, 0x9aa0a8);
+    if (q > 0) catchFence(sc, T, s * (T.wall + 0.45), 1.05, 3.4, 0x9aa0a8);
   }
   const dayBoard = (bg: string, fg: string, word: string) => (g: CanvasRenderingContext2D) => {
     g.fillStyle = bg;
@@ -235,10 +237,10 @@ export function buildSakura(sc: THREE.Scene, T: Track, phone = false) {
   };
   for (const s of [-1, 1])
     boards(sc, T, s * (T.wall + 0.29), 36, [dayBoard("#d42a3c", "#ffffff", "GAMELAKE"), dayBoard("#ffffff", "#1b1b1b", "SAKURA CITY"), dayBoard("#1f3f8f", "#ffd21f", "ドリフト")]);
-  grandstand(sc, T, Math.round(T.S.length * 0.965), -1, 0x3a6fd0, 0xd8d8d2, 80);
+  const inStand = grandstand(sc, T, straightAt(T, 80, -0.1, 0.06).i, -1, 0x3a6fd0, 0xd8d8d2, 80);
 
   // what's kept clear: everything outside the walls by `r` metres
-  const clear = (x: number, z: number, r: number) => nearTrack(T, x, z) > T.wall + r;
+  const clear = (x: number, z: number, r: number) => nearTrack(T, x, z) > T.wall + r && !inStand(x, z, r);
 
   // cherry trees along the track, just behind the fences
   {
@@ -246,7 +248,7 @@ export function buildSakura(sc: THREE.Scene, T: Track, phone = false) {
     const trunks: THREE.BufferGeometry[] = [];
     const blossom: THREE.BufferGeometry[] = [];
     const blossom2: THREE.BufferGeometry[] = [];
-    const every = phone ? 26 : 18;
+    const every = q === 0 ? 34 : phone ? 24 : 18;
     const step = Math.round(every / (T.len / n));
     for (let i = 0; i < n; i += step) {
       for (const s of [-1, 1]) {
@@ -592,7 +594,7 @@ export function buildSakura(sc: THREE.Scene, T: Track, phone = false) {
       signGeo.push([]);
     }
     let made = 0;
-    const budget = phone ? 150 : 230;
+    const budget = q === 0 ? 90 : phone ? 150 : 230;
     for (let tries = 0; tries < 2500 && made < budget; tries++) {
       const ang = rand() * Math.PI * 2;
       const rad = 30 + rand() * 520;
@@ -602,6 +604,7 @@ export function buildSakura(sc: THREE.Scene, T: Track, phone = false) {
       const d = 10 + rand() * 16;
       const dTrack = nearTrack(T, x, z);
       if (dTrack < T.wall + Math.max(w, d) * 0.75 + 14) continue;
+      if (inStand(x, z, Math.max(w, d) * 0.75)) continue;
       // low streets near the track, towers further out
       const near = dTrack < 90;
       const h = near ? 7 + rand() * 18 : 20 + rand() * rand() * 170;

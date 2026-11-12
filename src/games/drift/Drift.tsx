@@ -6,7 +6,7 @@
  * Physics in engine.ts, the circuit in track.ts, the 3D picture in scene.ts, the cars in car.ts.
  */
 const wrapA = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
-import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
 import { chrome } from "../shared/gameStrings";
@@ -14,7 +14,7 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../shared/sfx";
-import { driftMusic, driftSfx, EngineSound } from "./audio";
+import { driftMusic, driftSfx, EngineSound, sakuraMusic } from "./audio";
 import { useEmbed } from "../shared/EmbedContext";
 import { OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
@@ -23,6 +23,7 @@ import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { DriftLiveClient, isCircuit, seatSpec, stepMine, type LiveOut } from "./live";
 import { useTableSize } from "../cards/useTableSize";
 import { bendAhead, BOT_SKILL, botInput, kmh, newRace, SPECS, speedOf, STEP, stepRace, LAPS, type Bot, type Input, type Race } from "./engine";
+import { guessQuality, saveQuality, type Quality } from "./quality";
 import { buildTrack, CIRCUIT_IDS, CIRCUITS, type CircuitId, type Track } from "./track";
 import type { CarLook } from "./car";
 import { driftStrings } from "./strings";
@@ -83,6 +84,11 @@ export function Drift({ locale }: { locale: Locale }) {
   const g = useRef({
     T: null as Track | null,
     circuit: "midnight" as CircuitId,
+    q: 2 as Quality,
+    /** Frame-time average (ms) and how long it has been slow / fast, for automatic quality. */
+    ft: 16.7,
+    slowFor: 0,
+    fastFor: 0,
     SceneCls: null as typeof import("./scene").DriftScene | null,
     R: null as Race | null,
     scene: null as import("./scene").DriftScene | null,
@@ -331,6 +337,7 @@ export function Drift({ locale }: { locale: Locale }) {
     const tch = window.matchMedia("(pointer: coarse)").matches;
     gg.touch = tch;
     setTouch(tch);
+    gg.q = guessQuality(tch);
     try {
       const pref = localStorage.getItem("gl-drift-circuit");
       if (isCircuit(pref)) {
@@ -349,7 +356,7 @@ export function Drift({ locale }: { locale: Locale }) {
         gg.SceneCls = DriftScene;
         if (off || !canvas.current || !gg.T) return;
         try {
-          gg.scene = new DriftScene(canvas.current, gg.T, soloLooks(), { phone: window.innerWidth < 640, reduced: gg.reduced });
+          gg.scene = new DriftScene(canvas.current, gg.T, soloLooks(), sceneOpts());
           // an online race already under way: colour the seats
           if (gg.mode === "online" && gg.live) {
             const n = gg.R?.cars.length ?? 8;
@@ -528,6 +535,31 @@ export function Drift({ locale }: { locale: Locale }) {
           }
         }
         sc.render();
+        // automatic quality: while racing, watch the frame time; draw fewer pixels when frames drag, and if
+        // that isn't enough step down a quality level (remembered for next time); come back up when it's smooth
+        if (gg.status === "racing" && dt > 0 && dt < 0.25) {
+          gg.ft += (dt * 1000 - gg.ft) * 0.05;
+          if (gg.ft > 21) {
+            gg.slowFor += dt;
+            gg.fastFor = 0;
+          } else if (gg.ft < 15) {
+            gg.fastFor += dt;
+            gg.slowFor = 0;
+          } else gg.slowFor = gg.fastFor = 0;
+          if (gg.slowFor > 1.5) {
+            gg.slowFor = 0;
+            gg.ft = 16.7;
+            if (sc.ratio > 0.7) sc.setRatio(sc.ratio * 0.85);
+            else if (gg.q > 0) {
+              gg.q = (gg.q - 1) as Quality;
+              saveQuality(gg.q);
+              rebuildRef.current();
+            }
+          } else if (gg.fastFor > 5 && sc.ratio < sc.maxRatio) {
+            gg.fastFor = 0;
+            sc.setRatio(sc.ratio * 1.1);
+          }
+        }
       }
       if (now - hudAt > 90) {
         hudAt = now;
@@ -541,6 +573,9 @@ export function Drift({ locale }: { locale: Locale }) {
 
   /** Change circuit: a new track and a new 3D world (the old one is thrown away), then a fresh race
    *  unless an online table is starting one. `save` remembers the pick for next time. */
+  function sceneOpts() {
+    return { phone: window.innerWidth < 640, reduced: g.current.reduced, q: g.current.q };
+  }
   const switchCircuit = (id: CircuitId, save: boolean) => {
     const gg = g.current;
     gg.circuit = id;
@@ -552,19 +587,29 @@ export function Drift({ locale }: { locale: Locale }) {
       } catch {
         /* private mode */
       }
-    if (gg.scene && gg.SceneCls && canvas.current) {
-      gg.scene.dispose();
-      gg.scene = null;
-      try {
-        gg.scene = new gg.SceneCls(canvas.current, gg.T, soloLooks(), { phone: window.innerWidth < 640, reduced: gg.reduced });
-        delete canvas.current.dataset.w;
-        gg.sceneFor = "solo";
-      } catch {
-        setFailed(true);
-      }
-    }
+    rebuildScene();
     if (save && gg.mode !== "online") begin(gg.mode);
   };
+  /** Throw the 3D world away and build it again (new circuit or new quality). */
+  function rebuildScene() {
+    const gg = g.current;
+    if (!gg.scene || !gg.SceneCls || !canvas.current || !gg.T) return;
+    gg.scene.dispose();
+    gg.scene = null;
+    try {
+      gg.scene = new gg.SceneCls(canvas.current, gg.T, soloLooks(), sceneOpts());
+      delete canvas.current.dataset.w;
+      if (gg.mode === "online" && gg.live) {
+        const n = gg.R?.cars.length ?? 8;
+        for (let k = 0; k < 8; k++) gg.scene.setCar(k, k === gg.me ? 0xff2d6f : PAINTS[k % PAINTS.length], k < n);
+        gg.sceneFor = "online";
+      } else gg.sceneFor = "solo";
+    } catch {
+      setFailed(true);
+    }
+  }
+  const rebuildRef = useRef(rebuildScene);
+  rebuildRef.current = rebuildScene;
   const switchCircuitRef = useRef(switchCircuit);
   switchCircuitRef.current = switchCircuit;
 
@@ -573,8 +618,11 @@ export function Drift({ locale }: { locale: Locale }) {
     setCount(n);
   };
 
+  // each circuit has its own soundtrack
   useEffect(() => {
-    setMusicTrack(driftMusic);
+    setMusicTrack(circuit === "sakura" ? sakuraMusic : driftMusic);
+  }, [circuit]);
+  useEffect(() => {
     const gg = g.current;
     return () => {
       setMusicTrack(null);
@@ -731,7 +779,7 @@ export function Drift({ locale }: { locale: Locale }) {
   ];
   // the mini-map: the track outline once, scaled into a 100×100 box
   const T = g.current.T;
-  const mapBox = (() => {
+  const mapBox = useMemo(() => {
     if (!T) return null;
     const xs = T.S.map((p) => p.x);
     const zs = T.S.map((p) => p.z);
@@ -740,7 +788,8 @@ export function Drift({ locale }: { locale: Locale }) {
     const span = Math.max(Math.max(...xs) - x0, Math.max(...zs) - z0) || 1;
     const k = 88 / span;
     return { k, x0, z0, d: T.S.filter((_, i) => i % 6 === 0).map((p, i) => `${i ? "L" : "M"}${(6 + (p.x - x0) * k).toFixed(1)} ${(6 + (p.z - z0) * k).toFixed(1)}`).join(" ") + "Z" };
-  })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [T, circuit]);
 
   return (
     <GameShell

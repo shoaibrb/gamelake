@@ -221,7 +221,7 @@ function wheel(r: number, rimMat: THREE.Material, caliper: THREE.Material): THRE
   }
   prof.unshift(new THREE.Vector2(ri, -w / 2 + 0.02));
   prof.push(new THREE.Vector2(ri, w / 2 - 0.02));
-  const tyre = new THREE.Mesh(new THREE.LatheGeometry(prof, 40), new THREE.MeshStandardMaterial({ color: 0x141416, roughness: 0.92 }));
+  const tyre = new THREE.Mesh(new THREE.LatheGeometry(prof, 48), new THREE.MeshStandardMaterial({ color: 0xffffff, map: tyreTex(), roughness: 0.9 }));
   tyre.rotation.z = Math.PI / 2;
   g.add(tyre);
   // the rim: a shallow dish, five twin spokes, a centre cap
@@ -257,6 +257,8 @@ export type CarLook = { body: Body; paint: number; accent?: number; caliper?: nu
 
 export type CarMesh = {
   root: THREE.Group;
+  /** Where the brake lamps are (local), for their glow. */
+  lamps: THREE.Vector3[];
   /** Front wheel pivots (steer about y) and all four wheels (spin about x). */
   steer: THREE.Object3D[];
   wheels: THREE.Object3D[];
@@ -270,12 +272,16 @@ export type CarMesh = {
 export function buildCar(look: CarLook): CarMesh {
   const S = SHAPES[look.body];
   const root = new THREE.Group();
+  // real car paint: a metallic base with fine flake (a speckled normal map) under a smooth, glossy clear coat
   const paint = new THREE.MeshPhysicalMaterial({
     color: look.paint,
-    metalness: 0.45,
-    roughness: 0.32,
+    metalness: 0.55,
+    roughness: 0.34,
+    normalMap: flakeTex(),
+    normalScale: new THREE.Vector2(0.12, 0.12),
     clearcoat: 1,
-    clearcoatRoughness: 0.05,
+    clearcoatRoughness: 0.03,
+    envMapIntensity: 1.15,
   });
   const glass = new THREE.MeshPhysicalMaterial({ color: 0x05070c, metalness: 0.3, roughness: 0.12, clearcoat: 0.6, clearcoatRoughness: 0.08, envMapIntensity: 0.45 });
   const black = new THREE.MeshStandardMaterial({ color: 0x0c0d10, roughness: 0.55, metalness: 0.2 });
@@ -283,7 +289,9 @@ export function buildCar(look: CarLook): CarMesh {
   const chrome = new THREE.MeshStandardMaterial({ color: look.rim ?? 0xd9dde4, metalness: 1, roughness: 0.18 });
   const caliper = new THREE.MeshStandardMaterial({ color: look.caliper ?? 0xffc21a, roughness: 0.4, metalness: 0.2 });
   const head = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xdff2ff, emissiveIntensity: 2.4 });
-  const brake = new THREE.MeshStandardMaterial({ color: 0x400008, emissive: 0xff1430, emissiveIntensity: 1.4 });
+  const brake = new THREE.MeshStandardMaterial({ color: 0x5a0610, emissive: 0xff1430, emissiveIntensity: 1, roughness: 0.25 });
+  const lensRed = new THREE.MeshPhysicalMaterial({ color: 0x7a0a14, roughness: 0.08, clearcoat: 1, transparent: true, opacity: 0.55 });
+  const plateM = new THREE.MeshStandardMaterial({ map: plateTex(), roughness: 0.5 });
 
   const body = new THREE.Mesh(bodyGeo(S), paint);
   body.castShadow = true;
@@ -331,12 +339,37 @@ export function buildCar(look: CarLook): CarMesh {
   }
   // tail: two slim lamps joined by a thin bar, a dark diffuser with two exhausts
   const B = section(S, -S.hl + 0.03);
-  const tail = new THREE.Mesh(new THREE.BoxGeometry(B.pw * 1.7, 0.035, 0.03), brake);
-  tail.position.set(0, B.top - 0.07, -S.hl - 0.03);
-  root.add(tail);
-  const tailBand = new THREE.Mesh(new THREE.BoxGeometry(B.pw * 1.86, 0.11, 0.02), black);
-  tailBand.position.set(0, B.top - 0.07, -S.hl - 0.015);
+  const tailY = B.top - 0.09;
+  const tailBand = new THREE.Mesh(new THREE.BoxGeometry(B.pw * 1.86, 0.13, 0.02), black);
+  tailBand.position.set(0, tailY, -S.hl - 0.015);
   root.add(tailBand);
+  // a thin light bar joining two proper lamp clusters (bright when braking: see scene.ts)
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(B.pw * 1.2, 0.025, 0.02), brake);
+  bar.position.set(0, tailY + 0.02, -S.hl - 0.03);
+  root.add(bar);
+  const lampAt: THREE.Vector3[] = [];
+  for (const sx of [-1, 1]) {
+    const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.1, 0.03), brake);
+    lamp.position.set(sx * (B.pw - 0.28), tailY, -S.hl - 0.03);
+    root.add(lamp);
+    // a clear red lens over it, and a small white reversing light at the inner end
+    const lens = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.12, 0.02), lensRed);
+    lens.position.set(sx * (B.pw - 0.28), tailY, -S.hl - 0.05);
+    root.add(lens);
+    const rev = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.05, 0.02), new THREE.MeshStandardMaterial({ color: 0xdfe3ea, roughness: 0.2, metalness: 0.3 }));
+    rev.position.set(sx * (B.pw - 0.52), tailY - 0.015, -S.hl - 0.035);
+    root.add(rev);
+    lampAt.push(new THREE.Vector3(sx * (B.pw - 0.28), tailY, -S.hl - 0.08));
+  }
+  // number plates (blank, our own design)
+  const plateR = new THREE.Mesh(new THREE.PlaneGeometry(0.52, 0.12), plateM);
+  plateR.position.set(0, B.bot + 0.2, -S.hl - 0.035);
+  plateR.rotation.y = Math.PI;
+  root.add(plateR);
+  const F2 = section(S, S.hl - 0.02);
+  const plateF = new THREE.Mesh(new THREE.PlaneGeometry(0.52, 0.12), plateM);
+  plateF.position.set(0, F2.bot + 0.12, S.hl + 0.03);
+  root.add(plateF);
   const diff = new THREE.Mesh(new THREE.BoxGeometry(B.pw * 1.5, 0.12, 0.22), black);
   diff.position.set(0, B.bot + 0.04, -S.hl + 0.1);
   root.add(diff);
@@ -345,6 +378,64 @@ export function buildCar(look: CarLook): CarMesh {
     ex.rotation.x = Math.PI / 2;
     ex.position.set(sx * 0.34, B.bot + 0.07, -S.hl + 0.01);
     root.add(ex);
+  }
+  // panel shut lines on the flanks (door front and back edges), door handles, a beltline trim
+  const shut = new THREE.MeshBasicMaterial({ color: 0x050506 });
+  for (const sx of [-1, 1]) {
+    for (const zc of [S.ws + 0.04, (S.rf + S.rb) / 2 - 0.25]) {
+      const sec = section(S, zc);
+      const pos: number[] = [];
+      const n = 8;
+      for (let k = 0; k <= n; k++) {
+        const y = lerp(sec.bot + 0.12, sec.top - 0.06, k / n);
+        // follow the flank's curve (superellipse n=6, with the tumblehome lean)
+        const cy = (y - (sec.top + sec.bot) / 2) / ((sec.top - sec.bot) / 2);
+        const cx = Math.pow(Math.max(0, 1 - Math.abs(cy) ** 6), 1 / 6);
+        const x = sec.pw * cx * (1 - 0.07 * Math.max(0, cy)) + 0.004;
+        pos.push(sx * x, y, zc - 0.006, sx * x, y, zc + 0.006);
+      }
+      const idx: number[] = [];
+      for (let k = 0; k < n; k++) idx.push(k * 2, k * 2 + 1, k * 2 + 2, k * 2 + 1, k * 2 + 3, k * 2 + 2);
+      const lg = new THREE.BufferGeometry();
+      lg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      lg.setIndex(idx);
+      const line = new THREE.Mesh(lg, shut);
+      (line.material as THREE.Material).side = THREE.DoubleSide;
+      root.add(line);
+    }
+    // door handle, flush with the flank
+    const hz = S.ws - 0.55;
+    const hs = section(S, hz);
+    const hy = hs.top - 0.16;
+    const hcy = (hy - (hs.top + hs.bot) / 2) / ((hs.top - hs.bot) / 2);
+    const hx = hs.pw * Math.pow(Math.max(0, 1 - Math.abs(hcy) ** 6), 1 / 6) * (1 - 0.07 * Math.max(0, hcy));
+    const handle = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.025, 0.16), trim);
+    handle.position.set(sx * (hx + 0.006), hy, hz);
+    root.add(handle);
+    // dark arch liners inside each wheel arch, so you never see through the body
+    for (const wz of S.wz) {
+      const liner = new THREE.Mesh(new THREE.CylinderGeometry(S.wr + 0.07, S.wr + 0.07, 0.24, 20, 1, true, 0, Math.PI), black);
+      liner.material = black;
+      liner.rotation.z = Math.PI / 2;
+      liner.rotation.y = 0;
+      liner.position.set(sx * (S.tw - 0.08), S.wr, wz);
+      root.add(liner);
+    }
+  }
+  // daytime running lights: a thin bright strip along each headlight
+  for (const sx of [-1, 1]) {
+    const drl = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.012, 0.03), head);
+    drl.position.set(sx * (H.pw - 0.26), H.top + 0.004, zH - 0.07);
+    drl.rotation.set(slope, sx * 0.18, 0);
+    root.add(drl);
+  }
+  // wipers at the base of the windscreen
+  for (const sx of [-0.25, 0.3]) {
+    const wp = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.012, 0.02), black);
+    const wsec = section(S, S.ws - 0.02);
+    wp.position.set(sx, wsec.top + 0.02, S.ws - 0.04);
+    wp.rotation.y = 0.12;
+    root.add(wp);
   }
   // mirrors
   for (const s of [-1, 1]) {
@@ -417,7 +508,7 @@ export function buildCar(look: CarLook): CarMesh {
   root.add(sh);
   // one mesh per material for the body parts (wheels, cabin and the contact shadow stay separate)
   mergeByMaterial(root, (o) => o === sh);
-  return { root, steer, wheels, brake, paint, shape: S };
+  return { root, steer, wheels, brake, paint, shape: S, lamps: lampAt };
 }
 
 /** Merge a group's plain meshes that share a material into one mesh each (far fewer draw calls). */
@@ -451,6 +542,85 @@ export function mergeByMaterial(g: THREE.Object3D, keep: (o: THREE.Object3D) => 
 }
 
 let shadowT: THREE.Texture | null = null;
+/** The tyre: rubber with circumferential grooves on the tread and raised lettering on the sidewalls
+ *  (lathe uv: u around the wheel, v across the profile from one sidewall over the tread to the other). */
+let tyreT: THREE.Texture | null = null;
+function tyreTex(): THREE.Texture {
+  if (tyreT) return tyreT;
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 64;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#1a1a1d";
+  g.fillRect(0, 0, 512, 64);
+  // tread band in the middle of the profile: grooves and sipes
+  g.fillStyle = "#121214";
+  g.fillRect(0, 22, 512, 20);
+  g.fillStyle = "#08080a";
+  for (const y of [26, 31, 36]) g.fillRect(0, y, 512, 1.6);
+  g.strokeStyle = "rgba(0,0,0,.6)";
+  g.lineWidth = 1;
+  for (let x = 0; x < 512; x += 8) {
+    g.beginPath();
+    g.moveTo(x, 22);
+    g.lineTo(x + 4, 26);
+    g.moveTo(x + 2, 37);
+    g.lineTo(x + 6, 42);
+    g.stroke();
+  }
+  // sidewall lettering: soft grey blocks on both walls
+  g.fillStyle = "rgba(120,122,128,.55)";
+  for (const y of [8, 50]) for (let x = 10; x < 512; x += 64) g.fillRect(x, y, 34, 4);
+  tyreT = new THREE.CanvasTexture(c);
+  tyreT.colorSpace = THREE.SRGBColorSpace;
+  tyreT.wrapS = THREE.RepeatWrapping;
+  return tyreT;
+}
+
+/** Fine metallic flake: a speckled normal map (tiny random tilts), tiled across the paint. */
+let flake: THREE.Texture | null = null;
+function flakeTex(): THREE.Texture {
+  if (flake) return flake;
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const g = c.getContext("2d")!;
+  const img = g.createImageData(128, 128);
+  for (let i = 0; i < 128 * 128; i++) {
+    img.data[i * 4] = 128 + (Math.random() - 0.5) * 90;
+    img.data[i * 4 + 1] = 128 + (Math.random() - 0.5) * 90;
+    img.data[i * 4 + 2] = 255;
+    img.data[i * 4 + 3] = 255;
+  }
+  g.putImageData(img, 0, 0);
+  flake = new THREE.CanvasTexture(c);
+  flake.wrapS = flake.wrapT = THREE.RepeatWrapping;
+  flake.repeat.set(6, 6);
+  return flake;
+}
+
+/** A blank number plate: white with a thin frame and a GameLake mark (no real plate numbers). */
+let plate: THREE.Texture | null = null;
+function plateTex(): THREE.Texture {
+  if (plate) return plate;
+  const c = document.createElement("canvas");
+  c.width = 256;
+  c.height = 60;
+  const g = c.getContext("2d")!;
+  g.fillStyle = "#f2f2ee";
+  g.fillRect(0, 0, 256, 60);
+  g.strokeStyle = "#20232a";
+  g.lineWidth = 5;
+  g.strokeRect(3, 3, 250, 54);
+  g.fillStyle = "#20232a";
+  g.font = "bold 34px system-ui, sans-serif";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText("GL · DRIFT", 128, 32);
+  plate = new THREE.CanvasTexture(c);
+  plate.colorSpace = THREE.SRGBColorSpace;
+  return plate;
+}
+
 function shadowTex() {
   if (shadowT) return shadowT;
   const c = document.createElement("canvas");

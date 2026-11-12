@@ -256,3 +256,75 @@ export const driftMusic: MusicTrack = {
     return len;
   },
 };
+
+/* ---------------- Sakura City: a sunny city-pop track ---------------- */
+
+// D major, the J-pop "royal road": Gmaj7 – A7 – F#m7 – Bm7, one chord a bar.
+const SAKURA_PROG = [
+  [98, [196, 246.94, 293.66, 369.99]],
+  [110, [220, 277.18, 329.63, 392]],
+  [92.5, [185, 220, 277.18, 329.63]],
+  [123.47, [246.94, 293.66, 369.99, 440]],
+] as const;
+// a pentatonic melody (D E F# A B), two bars a phrase; 0 = rest
+const SAKURA_LEAD = [
+  [880, 0, 739.99, 659.25, 739.99, 0, 587.33, 0, 659.25, 739.99, 0, 880, 987.77, 0, 880, 0],
+  [739.99, 0, 659.25, 587.33, 493.88, 0, 587.33, 0, 659.25, 0, 587.33, 493.88, 440, 0, 0, 0],
+  [987.77, 0, 880, 739.99, 880, 0, 739.99, 659.25, 739.99, 0, 880, 0, 1174.66, 0, 987.77, 0],
+  [880, 739.99, 659.25, 0, 587.33, 0, 659.25, 0, 587.33, 493.88, 0, 440, 587.33, 0, 0, 0],
+];
+// koto-like plucks: up the scale and back, in sixteenths
+const KOTO = [587.33, 659.25, 739.99, 880, 987.77, 880, 739.99, 659.25];
+
+export const sakuraMusic: MusicTrack = {
+  gain: 0.62,
+  play(a, t, out, bar, intensity) {
+    const bpm = 118 + intensity * 8;
+    const beat = 60 / bpm;
+    const len = beat * 4;
+    const [root, chord] = SAKURA_PROG[bar % SAKURA_PROG.length];
+    const d = { a, out };
+    const at = (k: number) => t + k * beat - a.currentTime;
+    const intro = bar < 2;
+    // drums: a light four-on-the-floor, clap + snare on 2 and 4, a shaker in sixteenths
+    for (let k = 0; k < 4; k++) {
+      osc({ f: 120, to: 48, dur: 0.18, type: "sine", vol: 0.24, delay: at(k) }, d);
+      if (!intro && k % 2 === 1) {
+        hiss({ dur: 0.12, f: 2200, q: 0.8, vol: 0.09, delay: at(k) }, d);
+        hiss({ dur: 0.05, f: 1400, q: 1.5, vol: 0.06, delay: at(k + 0.02) }, d);
+      }
+    }
+    for (let k = 0; k < 16; k++) hiss({ dur: 0.035, f: 7000, q: 1.2, type: "highpass", vol: k % 2 ? 0.014 : 0.024, delay: at(k / 4) }, d);
+    // funky bass: root and octave, syncopated, short and plucky
+    const bassPat = [0, 0.75, 1.5, 2, 2.5, 3.25, 3.5];
+    bassPat.forEach((p, k) => {
+      const f = k === 2 || k === 5 ? root * 2 : root;
+      osc({ f, dur: beat * 0.32, type: "sawtooth", vol: 0.09, lp: 700 + intensity * 300, delay: at(p), attack: 0.005 }, d);
+    });
+    // electric-piano chord stabs on the offbeats (soft triangle stacks)
+    for (const p of intro ? [0] : [0.5, 1.5, 2.5, 3.5]) for (const f of chord) osc({ f, dur: beat * (intro ? 3.5 : 0.45), type: "triangle", vol: 0.018, delay: at(p), attack: 0.01 }, d);
+    // a warm pad under it all
+    for (const f of chord) osc({ f: f / 2, dur: len, type: "sine", vol: 0.016, delay: at(0), attack: 0.25 }, d);
+    // koto-like plucks: a bright attack that dies fast, with a tiny upward bend
+    if (!intro && (bar % 4 < 2 || intensity < 0.45))
+      for (let k = 0; k < 16; k++) {
+        if (k % 4 === 3) continue;
+        const f = KOTO[(k + bar * 3) % KOTO.length];
+        osc({ f: f * 0.985, to: f, dur: beat * 0.5, type: "triangle", vol: 0.03, delay: at(k / 4), attack: 0.002 }, d);
+        osc({ f: f * 2, dur: beat * 0.12, type: "sine", vol: 0.008, delay: at(k / 4) }, d);
+      }
+    // the lead: in while you drift, and in the second half of every eight-bar section
+    if (intensity > 0.45 || bar % 8 >= 4) {
+      const line = SAKURA_LEAD[bar % SAKURA_LEAD.length];
+      for (let k = 0; k < 16; k++) {
+        const f = line[k];
+        if (!f) continue;
+        osc({ f, dur: beat * 0.3, type: "square", vol: 0.02, lp: 3000, delay: at(k / 4), attack: 0.004 }, d);
+        osc({ f: f * 1.004, dur: beat * 0.3, type: "triangle", vol: 0.02, delay: at(k / 4) }, d);
+      }
+    }
+    // a chime at the top of each four-bar phrase
+    if (bar % 4 === 0 && !intro) [1174.66, 1479.98, 1760].forEach((f, k) => osc({ f, dur: 0.6, type: "sine", vol: 0.012, delay: at(k * 0.12) }, d));
+    return len;
+  },
+};

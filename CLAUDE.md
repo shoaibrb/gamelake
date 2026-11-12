@@ -142,7 +142,12 @@ saved (`gl-drift-circuit`, buttons under the game); online tables carry it (opti
 arrow into a bend at speed = gentle slide (`Input.soft`, less points); the Drift button = deep slide (`Car.deep`, ×1.35 points). A drift
 too fast for the bend scrubs speed (`bendAhead`) so it doesn't end in the wall; phones' auto gas lifts for tight bends. Car contacts ease
 apart (no snapping), rubbing only makes sparks/scrape sound; brake lamps light when braking or drifting; combo ×4 (`FIRE_MULT`) leaves a
-fire trail (`Car.fire`, sent online as `dr: 2`).
+fire trail (`Car.fire`, sent online as `dr: 2`): the skid marks burn (flames dropped along the rear tyres' marks + fading ember
+streaks, `burn` InstancedMesh). Brake lamps are real clusters with a glow sprite. Quality (`quality.ts`): 0 light / 1 medium / 2 full,
+first guessed from the GPU name (Adreno <640, Mali G5x/G7x older, PowerVR, software → light; Apple → full), then the game watches
+frame time while racing: lowers the pixel ratio (`setRatio`), then a level (`gl-drift-q`, scene rebuilt). Light = no shadows/bloom/
+fences/clearcoat, fewer buildings and effects. Grandstands only on straights (`straightAt`) with their footprint clear of the road;
+trees/buildings keep out of them. Sakura City has its own city-pop track (`sakuraMusic`).
 Drifting is assisted (Nov 12): in a drift steering carves the direction of travel, the body holds a slip angle and a gentle pull follows the road
 (`off` is + to the RIGHT of travel); a drift keeps going while you steer and hold gas. Stuck (<2.5 m/s for 2.2 s) or wrong way for 3.5 s
 puts the car back on the road (`respawn`, ghost 1.6 s). Phones: the car follows the road by itself, ◀ ▶ add to it, and holding the bend's
