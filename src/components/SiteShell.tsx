@@ -137,7 +137,6 @@ export function SiteShell({
             <CouplesHeart size={16} />
             {couplesPromo[locale].link}
           </Link>
-          {hasGuides(locale) && <Link href={guidesIndexPath(locale)}>{guideStrings[locale].guides}</Link>}
           <Link href={localePath(locale, "me/")} rel="nofollow">{t.nav.myGames}</Link>
         </nav>
         <div data-app-hide>
