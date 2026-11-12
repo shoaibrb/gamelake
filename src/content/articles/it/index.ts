@@ -1,4 +1,7 @@
 import type { TranslatedArticle } from "../types";
+import t_how_to_drift from "./how-to-drift";
+import t_what_is_drifting from "./what-is-drifting";
+import t_best_drift_cars from "./best-drift-cars";
 import t_36_questions_to_fall_in_love from "./36-questions-to-fall-in-love";
 import t_5_letter_word_game_strategy from "./5-letter-word-game-strategy";
 import t_air_hockey_history from "./air-hockey-history";
@@ -398,4 +401,7 @@ export const translations: TranslatedArticle[] = [
   t_whos_most_likely_to_questions,
   t_flirty_questions_to_ask_a_girl,
   t_flirty_questions_to_ask_a_guy,
+  t_how_to_drift,
+  t_what_is_drifting,
+  t_best_drift_cars,
 ];

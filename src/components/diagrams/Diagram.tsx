@@ -39,6 +39,7 @@ import { AirHockey } from "./AirHockeyDiagram";
 import { DinoRun } from "./DinoRunDiagram";
 import { PingPong } from "./PingPongDiagram";
 import { TableTennis } from "./TableTennisDiagram";
+import { Drift } from "./DriftDiagram";
 import { Mancala } from "./MancalaDiagram";
 import { DotsBoxes } from "./DotsBoxesDiagram";
 import { Memory } from "./MemoryDiagram";
@@ -3740,6 +3741,8 @@ export function Diagram({
       return <DinoRun d={spec} alt={alt} />;
     case "pingpong":
       return <PingPong d={spec} alt={alt} />;
+    case "drift":
+      return <Drift d={spec} alt={alt} />;
     case "tabletennis":
       return <TableTennis d={spec} alt={alt} />;
     case "dotsboxes":

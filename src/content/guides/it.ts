@@ -1044,7 +1044,7 @@ const it: GuideSet = {
     },
     drift: {
       intro:
-        "Gioca a Drift Racing online gratis: otto auto, due giri del Midnight Circuit, un circuito cittadino al neon di notte, visto in 3D da dietro la tua auto. Scivola nelle curve per fare punti drift e riempire il nitro, usa il turbo sui rettilinei e stai lontano dai muri e dalle altre auto, perché ogni colpo ti costa velocità e il combo. Sfida Hops e sei rivali a Facile, Medio o Difficile, da telefono o computer.",
+        "Gioca a Drift Racing, un gioco di drift gratis online: otto auto, due giri e quattro circuiti in 3D, visti da dietro la tua auto. Corri sul Circuito di Mezzanotte, una città al neon di notte; a Città Sakura, strade al sole; nel Canyon delle Dune, un deserto al tramonto; o sul Passo del Gelo, una strada di montagna con il ghiaccio. Scegli una coupé GT, una compatta o una muscle car nel garage, scivola nelle curve per fare punti drift e riempire il nitro, usa il turbo sui rettilinei e stai lontano dai muri e dalle altre auto, perché ogni colpo ti costa velocità e il combo. Sfida Hops e sei rivali a Facile, Medio o Difficile, o fino a sette altre persone online, da telefono o computer.",
       howTo: [
         "Sul telefono l'acceleratore è automatico: sterza con i tasti freccia. Sul computer usa ↑ per accelerare, ↓ per frenare e ← → per sterzare.",
         "Tieni premuto Drift (Spazio sul computer) mentre entri in curva e continua a sterzare verso l'interno: il posteriore scivola e l'auto passa di traverso. Lascia e raddrizza per ritrovare aderenza.",
@@ -1063,6 +1063,9 @@ const it: GuideSet = {
         ["A cosa serve il nitro?", "Il nitro ti dà uno scatto di velocità. Si riempie mentre fai drift, quindi più scivoli, più turbo hai. Tocca Turbo (Maiusc) su un rettilineo; finisce dopo pochi secondi."],
         ["Cosa succede se vado a sbattere?", "Colpire un muro ti costa velocità in base alla forza dell'urto, e un colpo forte o di traverso fa girare l'auto, ti fa perdere nitro e cancella il combo di drift. Anche le auto si urtano: una spinta da dietro sposta quella davanti e un tocco sull'angolo posteriore può farla girare."],
         ["Drift Racing è gratis?", "Sì. Gioca gratis nel browser da telefono, tablet o computer, senza scaricare nulla e senza account."],
+        ["Quali circuiti e auto ci sono?", "Quattro circuiti: il Circuito di Mezzanotte, una città al neon di notte con pozzanghere in due curve; Città Sakura, strade al sole in stile Tokyo; il Canyon delle Dune, un deserto al tramonto dove la sabbia ai lati della strada ti rallenta; e il Passo del Gelo, una strada alpina all'alba con tre lastre di ghiaccio. Nel garage scegli una coupé GT, una compatta o una muscle car, ognuna con la sua velocità, accelerazione e aderenza, in otto colori."],
+        ["Posso giocare a questo gioco di drift con gli amici online?", "Sì. Scegli Online, poi Sfida un amico e manda il link, oppure Partita veloce per correre con chi sta cercando. Fino a otto piloti condividono il circuito, ognuno con l'auto scelta, e i bot di Hops occupano i posti liberi."],
+        ["Drift Racing è sbloccato?", "Gira nel browser su gamelake.com, senza download, senza installare nulla e senza account. Puoi anche salvarlo con Scarica per offline sul lettore, così funziona senza internet (le gare online richiedono comunque la connessione)."],
       ],
     },
     tabletennis: {

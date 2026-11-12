@@ -597,6 +597,7 @@ export type DiagramSpec =
   | DinoRunDiagram
   | PingPongDiagram
   | TableTennisDiagram
+  | DriftDiagram
   | MancalaDiagram
   | HeartsDiagram
   | PyramidDiagram
@@ -725,6 +726,27 @@ export type AirHockeyDiagram = {
  * Ping Pong's realistic table tennis (Neon Club). "3d" (default) is the game's own view from behind your paddle;
  * "side" shows the table from the side to compare spins. Shots are traced with the game's engine.
  */
+/**
+ * Drift Racing's circuits from above (the real track data). "map" = a whole circuit with numbered marks
+ * (s = metres from the start line); "bend" = one corner around `apex` (metres from the start line), with a
+ * dotted line and cars placed by [metres from the apex, side], side −1 = outside edge, 0 = middle,
+ * 1 = inside edge of the bend; slip = degrees the nose points into the bend; `vectors` draws where the car is
+ * going (white, dashed) and where its nose points (lime).
+ */
+export type DriftDiagram = {
+  kind: "drift";
+  circuit: "midnight" | "sakura" | "dune" | "frost";
+  view?: "map" | "bend";
+  marks?: { s: number; label: string }[];
+  apex?: number;
+  before?: number;
+  after?: number;
+  line?: [number, number][];
+  cars?: { at: number; side: number; slip: number; tone?: "you" | "rival" | "ghost"; smoke?: boolean; vectors?: boolean }[];
+  tags?: { at: number; side: number; text: string }[];
+  maxWidth?: number;
+};
+
 export type TableTennisDiagram = {
   kind: "tabletennis";
   view?: "3d" | "side";

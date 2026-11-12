@@ -1,4 +1,7 @@
 import type { TranslatedArticle } from "../types";
+import t_how_to_drift from "./how-to-drift";
+import t_what_is_drifting from "./what-is-drifting";
+import t_best_drift_cars from "./best-drift-cars";
 import neverHaveIEverQuestions from "./never-have-i-ever-questions";
 import wouldYouRatherQuestions from "./would-you-rather-questions";
 import whosMostLikelyToQuestions from "./whos-most-likely-to-questions";
@@ -407,4 +410,7 @@ export const translations: TranslatedArticle[] = [
   whosMostLikelyToQuestions,
   flirtyQuestionsToAskAGirl,
   flirtyQuestionsToAskAGuy,
+  t_how_to_drift,
+  t_what_is_drifting,
+  t_best_drift_cars,
 ];

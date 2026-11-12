@@ -1,4 +1,7 @@
 import type { TranslatedArticle } from "../types";
+import t_how_to_drift from "./how-to-drift";
+import t_what_is_drifting from "./what-is-drifting";
+import t_best_drift_cars from "./best-drift-cars";
 import t_how_to_play_burraco from "./how-to-play-burraco";
 import t_burraco_rules from "./burraco-rules";
 import t_burraco_scoring from "./burraco-scoring";
@@ -408,4 +411,7 @@ export const translations: TranslatedArticle[] = [
   t_whosMostLikelyToQuestions,
   t_flirtyQuestionsToAskAGirl,
   t_flirtyQuestionsToAskAGuy,
+  t_how_to_drift,
+  t_what_is_drifting,
+  t_best_drift_cars,
 ];

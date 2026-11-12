@@ -1045,7 +1045,7 @@ const pl: GuideSet = {
     },
     drift: {
       intro:
-        "Zagraj w Drift Racing online za darmo: osiem aut, dwa okrążenia Midnight Circuit, neonowego toru ulicznego nocą, widzianego w 3D zza twojego auta. Driftuj w zakrętach, żeby zdobywać punkty i napełniać nitro, odpalaj turbo na prostych i trzymaj się z dala od ścian i innych aut, bo każde uderzenie kosztuje cię prędkość i combo. Ścigaj się z Hopsem i sześcioma rywalami na poziomie Łatwym, Średnim lub Trudnym, na telefonie albo komputerze.",
+        "Zagraj w Drift Racing, darmową grę drift online: osiem aut, dwa okrążenia i cztery tory 3D, widziane zza twojego auta. Ścigaj się na Torze Północ, w neonowym mieście nocą, w Mieście Sakura, na słonecznych ulicach, w Kanionie Wydm, na pustyni o zachodzie słońca, albo na Mroźnej Przełęczy, górskiej drodze z lodem. Wybierz w garażu coupé GT, hatchbacka albo muscle cara, driftuj w zakrętach, żeby zdobywać punkty i napełniać nitro, odpalaj turbo na prostych i trzymaj się z dala od ścian i innych aut, bo każde uderzenie kosztuje cię prędkość i combo. Ścigaj się z Hopsem i sześcioma rywalami na poziomie Łatwym, Średnim lub Trudnym albo online z maksymalnie siedmioma innymi osobami, na telefonie albo komputerze.",
       howTo: [
         "Na telefonie gaz działa sam: skręcaj przyciskami ze strzałkami. Na komputerze ↑ to gaz, ↓ hamulec, a ← → skręt.",
         "Przytrzymaj Drift (spacja na komputerze), wchodząc w zakręt, i dalej skręcaj do środka: tył ucieka, a auto przejeżdża bokiem. Puść i wyprostuj, żeby opony znów złapały przyczepność.",
@@ -1064,6 +1064,9 @@ const pl: GuideSet = {
         ["Do czego służy nitro?", "Nitro daje nagły zastrzyk prędkości. Napełnia się podczas driftu, więc im więcej się ślizgasz, tym więcej masz turbo. Dotknij Turbo (Shift) na prostej; wyczerpuje się po kilku sekundach."],
         ["Co się dzieje, gdy się rozbiję?", "Uderzenie w ścianę kosztuje prędkość zależnie od siły uderzenia, a mocne lub skośne uderzenie obraca auto, zabiera nitro i kasuje combo driftu. Auta też się zderzają: pchnięcie od tyłu przesuwa auto z przodu, a uderzenie w tylny róg może je obrócić."],
         ["Czy Drift Racing jest darmowy?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+        ["Jakie są tory i auta?", "Cztery tory: Tor Północ, neonowe miasto nocą z kałużami w dwóch zakrętach; Miasto Sakura, słoneczne ulice w stylu Tokio; Kanion Wydm, pustynia o zachodzie słońca, gdzie piasek przy drodze cię spowalnia; i Mroźna Przełęcz, alpejska droga o świcie z trzema płatami lodu. W garażu wybierasz coupé GT, hatchbacka albo muscle cara, każde z własną prędkością, przyspieszeniem i przyczepnością, w ośmiu kolorach."],
+        ["Czy mogę grać w tę grę drift ze znajomymi online?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij link albo Szybka gra, żeby ścigać się z kimś, kto akurat szuka gry. Na torze może jechać do ośmiu kierowców, każdy wybranym autem, a wolne miejsca zajmują boty Hopsa."],
+        ["Czy Drift Racing jest odblokowany?", "Działa w przeglądarce na gamelake.com, bez pobierania, instalacji i konta. Możesz go też zapisać przyciskiem Pobierz offline w odtwarzaczu i grać bez internetu (wyścigi online nadal wymagają połączenia)."],
       ],
     },
     tabletennis: {

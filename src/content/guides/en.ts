@@ -1045,7 +1045,7 @@ const en: GuideSet = {
     },
     drift: {
       intro:
-        "Play Drift Racing free online: eight cars, two laps of Midnight Circuit, a neon street track at night, seen in 3D from behind your car. Slide through the bends to score drift points and fill your Nitro, boost on the straights, and keep off the walls and the other cars, because every hit costs you speed and your combo. Race Hops and six rivals on Easy, Medium or Hard, on your phone or computer.",
+        "Play Drift Racing, a free drift game online: eight cars, two laps and four 3D circuits, seen from behind your car. Race Midnight Circuit, a neon city at night; Sakura City, sunny streets; Dune Canyon, a desert at sunset; or Frost Pass, an alpine road with ice. Pick a GT coupé, a hatchback or a muscle car in the Garage, slide through the bends to score drift points and fill your Nitro, boost on the straights and keep off the walls and the other cars, because every hit costs you speed and your combo. Race Hops and six rivals on Easy, Medium or Hard, or up to seven other people online, on your phone or computer.",
       howTo: [
         "On a phone the gas is automatic: steer with the arrow buttons. On a computer use ↑ for gas, ↓ to brake and ← → to steer.",
         "Hold Drift (Space on a computer) as you turn into a bend and keep steering into it: the rear steps out and the car slides through. Let go and straighten up to grip again.",
@@ -1064,6 +1064,9 @@ const en: GuideSet = {
         ["What does Nitro do?", "Nitro gives you a burst of speed. It fills while you drift, so the more you slide, the more boost you have. Tap Boost (Shift) on a straight; it runs out after a few seconds."],
         ["What happens if I crash?", "Hitting a wall costs speed in proportion to how hard you hit it, and a hard or angled hit spins the car, spills some Nitro and wipes the drift combo you were building. Cars bump each other too: a push from behind shoves the car in front, and a hit on the rear corner can spin it."],
         ["Is Drift Racing free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
+        ["Which circuits and cars are there?", "Four circuits: Midnight Circuit, a neon city at night with puddles on two corners; Sakura City, sunny Tokyo-style streets; Dune Canyon, a desert at sunset where the sand beside the road slows you down; and Frost Pass, an alpine road at dawn with three ice patches. In the Garage you pick a GT coupé, a hatchback or a muscle car, each with its own speed, acceleration and grip, in eight paints."],
+        ["Can I play this drift game with friends online?", "Yes. Choose Online, then Play a friend and send the link, or Quick match to race whoever is looking. Up to eight drivers share the circuit, each in the car they picked, and Hops' bots fill any empty seats."],
+        ["Is Drift Racing unblocked?", "It runs in your browser at gamelake.com with no download, no install and no account. You can also save it with Download for offline on the player, so it keeps working with no internet (online races still need a connection)."],
       ],
     },
     tabletennis: {

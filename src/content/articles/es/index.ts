@@ -1,4 +1,7 @@
 import type { TranslatedArticle } from "../types";
+import t_how_to_drift from "./how-to-drift";
+import t_what_is_drifting from "./what-is-drifting";
+import t_best_drift_cars from "./best-drift-cars";
 import t_missionaries_and_cannibals_solution from "./missionaries-and-cannibals-solution";
 import t_card_games_for_couples from "./card-games-for-couples";
 import t_how_to_play_shut_the_box from "./how-to-play-shut-the-box";
@@ -408,4 +411,7 @@ export const translations: TranslatedArticle[] = [
   t_hs_howto,
   t_hs_words,
   t_virtualDateIdeas,
+  t_how_to_drift,
+  t_what_is_drifting,
+  t_best_drift_cars,
 ];

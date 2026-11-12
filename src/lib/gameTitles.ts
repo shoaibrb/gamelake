@@ -21,7 +21,35 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   drift: {
     en: {
       title: "Drift Games: Play Drift Racing Online Free",
-      description: "Play Drift Racing free online: slide a 3D neon street circuit, fill your Nitro and race seven rivals. Crashes cost speed. Easy, Medium and Hard, no download.",
+      description: "Play drift games free online: slide four 3D circuits from neon nights to snow, fill your Nitro and race 7 rivals or friends online. No download.",
+    },
+    es: {
+      title: "Juegos de Drift: juega a Drift Racing gratis",
+      description: "Juegos de drift gratis online: derrapa en cuatro circuitos 3D, de la ciudad de neón a la nieve, llena el nitro y gana a 7 rivales o amigos. Sin descargas.",
+    },
+    pt: {
+      title: "Jogo de Drift: jogue Drift Racing grátis online",
+      description: "Jogo de drift grátis online: faça drift em quatro circuitos 3D, da cidade neon à neve, encha o nitro e vença 7 rivais ou amigos online. Sem download.",
+    },
+    tr: {
+      title: "Drift Oyunları: Drift Yarışı ücretsiz oyna",
+      description: "Ücretsiz drift oyunu: neon şehirden karlı dağa dört 3D pistte drift at, nitronu doldur, 7 rakibi ya da arkadaşlarını online geç. İndirme yok.",
+    },
+    fr: {
+      title: "Jeux de Drift : Drift Racing gratuit en ligne",
+      description: "Jeux de drift gratuits : glissez sur quatre circuits 3D, de la ville néon à la neige, remplissez la nitro et battez 7 rivaux ou vos amis en ligne.",
+    },
+    de: {
+      title: "Drift Spiele: Drift Racing kostenlos online",
+      description: "Drift Spiele kostenlos: Drifte über vier 3D-Strecken von Neon-Stadt bis Schnee, füll dein Nitro und schlag 7 Gegner oder Freunde online. Ohne Download.",
+    },
+    pl: {
+      title: "Gry Drift: Drift Racing online za darmo",
+      description: "Darmowa gra drift online: driftuj na czterech torach 3D, od neonowego miasta po śnieg, napełniaj nitro i pokonaj 7 rywali lub znajomych. Bez pobierania.",
+    },
+    it: {
+      title: "Giochi di Drift: Drift Racing gratis online",
+      description: "Gioco di drift gratis online: scivola su quattro circuiti 3D, dalla città al neon alla neve, riempi il nitro e batti 7 rivali o amici. Senza download.",
     },
   },
   tabletennis: {
