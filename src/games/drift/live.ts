@@ -12,20 +12,20 @@
  */
 import { botInput, BOT_SKILL, collide, LAPS, newRace, SPECS, STEP, stepCar, type Bot, type Car, type Race, type Spec } from "./engine";
 import { buildTrack, CIRCUITS, type CircuitId, type Track } from "./track";
+import { CAR_BODIES, packPick, seatPick, unpackPick } from "./carPick";
 
 export const LIVE_HZ = 15;
 export const COUNT_MS = 4500;
 /** After the first car finishes, the others get this long. */
 export const CLOSE_MS = 40000;
 
-const BODY = ["gt", "hatch", "muscle"] as const;
-export const seatSpec = (k: number): Spec => SPECS[BODY[k % 3]];
-export const seatBody = (k: number) => BODY[k % 3];
+/** A seat's car until its driver sends their garage pick. */
+export const seatSpec = (k: number): Spec => SPECS[CAR_BODIES[seatPick(k).b]];
 
 /** A car as it travels (compact, rounded). */
 export type Pose = { x: number; z: number; h: number; vx: number; vz: number; w: number; sl: number; dr: 0 | 1 | 2; bo: 0 | 1; lap: number; d: number; sc: number; t: number };
-export type LiveIn = { k: "sync"; c: number } | ({ k: "p" } & Pose) | { k: "done"; time: number; sc: number };
-export type LiveSnap = { k: "s"; c?: CircuitId; now: number; ph: Ph; t0: number; end: number; cars: (Pose & { done: number | null })[]; fin: number[]; bots: boolean[] };
+export type LiveIn = { k: "sync"; c: number } | { k: "car"; v: number } | ({ k: "p" } & Pose) | { k: "done"; time: number; sc: number };
+export type LiveSnap = { k: "s"; c?: CircuitId; now: number; ph: Ph; t0: number; end: number; cars: (Pose & { done: number | null })[]; fin: number[]; bots: boolean[]; lk?: number[] };
 export type LiveOut = { k: "sync"; c: number; s: number } | LiveSnap;
 type Ph = "grid" | "race" | "over";
 
@@ -42,6 +42,8 @@ export type LiveMatch = {
   ph: Ph;
   t0: number;
   end: number;
+  /** Each seat's car (garage pick: body × 8 + paint). */
+  lk: number[];
   /** Last report (people) or the simulated car (bots), per seat. */
   cars: Car[];
   rep: number[];
@@ -65,6 +67,7 @@ export function liveInit(n: number, now: number, bots: boolean[], seed: number, 
     ph: "grid",
     t0: now + COUNT_MS,
     end: 0,
+    lk: Array.from({ length: n }, (_, k) => packPick(seatPick(k))),
     cars: R.cars,
     rep: R.cars.map(() => now),
     bots: Array.from({ length: n }, (_, k) => !!bots[k]),
@@ -83,6 +86,16 @@ export function liveInput(m: LiveMatch, seat: number, d: unknown, now: number): 
   if (m.bots[seat] || m.ph === "over") return null;
   const c = m.cars[seat];
   if (!c) return null;
+  if (msg.k === "car") {
+    // the driver's car: only before the start (it sets the car's speed, acceleration and grip)
+    const pk = unpackPick(msg.v);
+    m.lk ??= Array.from({ length: m.n }, (_, k) => packPick(seatPick(k)));
+    if (!pk || m.ph !== "grid" || m.lk[seat] === msg.v) return null;
+    m.lk[seat] = msg.v as number;
+    c.spec = SPECS[CAR_BODIES[pk.b]];
+    m.dirty = true;
+    return null;
+  }
   if (msg.k === "p") {
     if (![msg.x, msg.z, msg.h, msg.vx, msg.vz, msg.d].every(fin)) return null;
     const dt = Math.max(0.05, (now - m.rep[seat]) / 1000);
@@ -203,6 +216,7 @@ export function liveSnap(m: LiveMatch, now: number): LiveSnap {
     })),
     fin: [...m.fin],
     bots: [...m.bots],
+    lk: m.lk ? [...m.lk] : undefined,
   };
 }
 
@@ -220,8 +234,12 @@ export class DriftLiveClient {
   snapLocal = 0;
   out: LiveIn[] = [];
   sentDone = false;
-  constructor(seat: number) {
+  /** My garage pick (body × 8 + paint), sent until the table has it. */
+  look: number;
+  private lastLook = -1e9;
+  constructor(seat: number, look = 0) {
     this.seat = seat;
+    this.look = look;
   }
   serverNow(local: number) {
     return local + this.offset;
@@ -244,6 +262,11 @@ export class DriftLiveClient {
   }
   /** Syncs, and my car 15 times a second. */
   pump(local: number, c: Car) {
+    const sn = this.snap;
+    if ((!sn || (sn.ph === "grid" && sn.lk?.[this.seat] !== this.look)) && local - this.lastLook > 700) {
+      this.lastLook = local;
+      this.out.push({ k: "car", v: this.look });
+    }
     if (local - this.lastSync > (this.syncs < 5 ? 300 : 4000)) {
       this.lastSync = local;
       this.out.push({ k: "sync", c: local });

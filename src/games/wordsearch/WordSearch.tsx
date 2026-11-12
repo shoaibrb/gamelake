@@ -1,5 +1,6 @@
 "use client";
 
+import { HopHide, HopShow, useHopFold } from "../shared/HopFold";
 import { useFullFit } from "../shared/useFullFit";
 import { SceneBackdrop } from "../shared/SceneBackdrop";
 import { TeachButton } from "../shared/TeachButton";
@@ -456,6 +457,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
   // full screen: shrink the whole game to fit when it is a little taller than the screen
   const fullFitRef = useRef<HTMLDivElement>(null);
   useFullFit(fullFitRef, !!puzzle);
+  const [hopOff, toggleHop] = useHopFold();
   if (!puzzle) return <div className={ms.root} style={{ minHeight: 480 }} />;
   const size = puzzle.size;
 
@@ -794,7 +796,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
 
 
   return (
-    <div ref={fullFitRef} data-gl-fit data-gl-frame className={`${ms.root} ${s.root} ${kids ? s.kids : ""}`}>
+    <div ref={fullFitRef} data-gl-fit data-gl-frame className={`${ms.root} ${s.root} ${kids ? s.kids : ""}`} data-hop-off={hopOff || undefined}>
       <div className={ms.top}>
         <div className={ms.seg} role="group" aria-label={t.difficulty}>
           {(variant
@@ -849,6 +851,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
           ))}
         </div>
         <div className={ms.stats}>
+          <HopShow locale={locale} onClick={toggleHop} />
           <span className={ms.stat} title={t.words}>
             <svg
               width="18"
@@ -905,7 +908,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
         </div>
       </div>
 
-      <div className={`${ms.hopRow} ${s.hop}`}>
+      <div className={`${ms.hopRow} ${s.hop}`} data-hop-row>
         <Mascot mood={mood} size={phone ? 34 : 42} hat={hat} />
         <HopsBubble text={quip} more={t.moreBtn} />
         <div className={ms.playerStrip}>
@@ -918,6 +921,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
               style={{ width: `${Math.round((lvl.into / lvl.need) * 100)}%` }}
             />
           </span>
+          <HopHide locale={locale} onClick={toggleHop} />
         </div>
       </div>
 

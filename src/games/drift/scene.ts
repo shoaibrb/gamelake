@@ -15,6 +15,7 @@ import type { Track } from "./track";
 import { buildNight } from "./worldNight";
 import type { Quality } from "./quality";
 import { buildSakura, Petals } from "./worldSakura";
+import { buildDune, buildFrost, Flakes } from "./worldThemes";
 
 /** `q`: graphics quality, 0 = light (slower phones) … 2 = full (see quality.ts). */
 export type SceneOpts = { phone: boolean; reduced: boolean; q: Quality };
@@ -51,7 +52,8 @@ export class DriftScene {
   private shake = 0;
   private sun: THREE.DirectionalLight;
   private day = false;
-  private petals: Petals | null = null;
+  private sunOff: [number, number, number] = [-50, 70, 38];
+  private petals: { update(dt: number, x: number, z: number, t: number): void } | null = null;
   private clock = 0;
   opts: SceneOpts;
   /** Device pixels per CSS pixel now, and the most this quality allows (the game lowers it when frames drag). */
@@ -68,22 +70,30 @@ export class DriftScene {
     this.ratio = Math.min(window.devicePixelRatio || 1, this.maxRatio);
     r.setPixelRatio(this.ratio);
     r.toneMapping = THREE.ACESFilmicToneMapping;
-    const day = T.def.id === "sakura";
-    r.toneMappingExposure = day ? 0.92 : 1.05;
+    const id = T.def.id;
+    const day = id !== "midnight";
+    const LOOK: Record<string, { bg: number; fog: [number, number, number]; env: number; hemi: [number, number, number]; sun: [number, number]; sunOff: [number, number, number]; exp: number }> = {
+      sakura: { bg: 0x9cc4ec, fog: [0xc9dcec, 140, 760], env: 0x7fa9d6, hemi: [0xc4dcff, 0x6d6252, 1.25], sun: [0xfff0dc, 3.1], sunOff: [-50, 70, 38], exp: 0.92 },
+      dune: { bg: 0xf2b77c, fog: [0xeab684, 120, 820], env: 0xe9b27a, hemi: [0xffd9b0, 0x9a6a40, 1.2], sun: [0xffc58a, 3.6], sunOff: [-85, 38, -45], exp: 0.95 },
+      frost: { bg: 0xcfe0ee, fog: [0xdbe7f1, 90, 620], env: 0xb7d0e6, hemi: [0xdbe9ff, 0x9fb2c6, 1.35], sun: [0xfff4e6, 2.4], sunOff: [60, 52, -40], exp: 0.95 },
+    };
+    const look = LOOK[id] ?? LOOK.sakura;
+    this.sunOff = look.sunOff;
+    r.toneMappingExposure = day ? look.exp : 1.05;
     // shadows: soft at full quality, plain at medium, none at light (cars still get a contact shadow)
     r.shadowMap.enabled = q > 0;
     r.shadowMap.type = q === 2 ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
     this.renderer = r;
     const sc = this.scene;
     this.day = day;
-    sc.background = new THREE.Color(day ? 0x9cc4ec : 0x070818);
-    sc.fog = day ? new THREE.Fog(0xc9dcec, 140, 760) : new THREE.Fog(0x0a0a1e, 60, 380);
+    sc.background = new THREE.Color(day ? look.bg : 0x070818);
+    sc.fog = day ? new THREE.Fog(look.fog[0], look.fog[1], look.fog[2]) : new THREE.Fog(0x0a0a1e, 60, 380);
     this.cam = new THREE.PerspectiveCamera(62, 1, 0.2, 1600);
 
     // reflections: a room the paint and road reflect. Night: dark with neon strips and soft sky panels.
     // Day: a bright sky above, a warm sun panel and pale ground, so cars read as glossy in sunlight.
     const env = new THREE.Scene();
-    env.background = new THREE.Color(day ? 0x7fa9d6 : 0x05060f);
+    env.background = new THREE.Color(day ? look.env : 0x05060f);
     const glow = (c: number, x: number, y: number, z: number, w: number, h: number, d: number, k: number) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k) }));
       m.position.set(x, y, z);
@@ -105,8 +115,8 @@ export class DriftScene {
     sc.environment = pm.fromScene(env, 0.02).texture;
     sc.environmentIntensity = day ? 0.7 : 0.9;
 
-    sc.add(day ? new THREE.HemisphereLight(0xc4dcff, 0x6d6252, 1.25) : new THREE.HemisphereLight(0x8a96d8, 0x141420, 1.0));
-    const sun = new THREE.DirectionalLight(day ? 0xfff0dc : 0xc8d8ff, day ? 3.1 : 1.6);
+    sc.add(day ? new THREE.HemisphereLight(look.hemi[0], look.hemi[1], look.hemi[2]) : new THREE.HemisphereLight(0x8a96d8, 0x141420, 1.0));
+    const sun = new THREE.DirectionalLight(day ? look.sun[0] : 0xc8d8ff, day ? look.sun[1] : 1.6);
     sun.castShadow = q > 0;
     const sm = q === 2 && !opts.phone ? 2048 : 1024;
     sun.shadow.mapSize.set(sm, sm);
@@ -120,7 +130,11 @@ export class DriftScene {
       sc.add(rim);
     }
 
-    if (day) {
+    if (id === "dune") buildDune(sc, T, q);
+    else if (id === "frost") {
+      buildFrost(sc, T, q);
+      if (!opts.reduced && q > 0) this.petals = new Flakes(sc, q === 1 ? 160 : 320);
+    } else if (day) {
       buildSakura(sc, T, q);
       if (!opts.reduced && q > 0) this.petals = new Petals(sc, q === 1 ? 90 : 170);
     } else buildNight(sc, T, q);
@@ -133,18 +147,10 @@ export class DriftScene {
       g.fillStyle = gr;
       g.fillRect(0, 0, 64, 64);
     });
+    this.glowTex = glowTex;
     for (const lk of looks) {
-      const m = buildCar(lk);
-      sc.add(m.root);
+      const { m, glows } = this.makeCar(lk);
       this.cars.push(m);
-      const glows: THREE.Sprite[] = [];
-      for (const at of m.lamps) {
-        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }));
-        sp.position.copy(at);
-        sp.scale.setScalar(0.9);
-        m.root.add(sp);
-        glows.push(sp);
-      }
       this.glows.push(glows);
     }
 
@@ -244,6 +250,37 @@ export class DriftScene {
       comp.addPass(new OutputPass());
       this.comp = comp;
     }
+  }
+
+  private glowTex: THREE.Texture | null = null;
+  private makeCar(lk: CarLook) {
+    const m = buildCar(lk);
+    this.scene.add(m.root);
+    const glows: THREE.Sprite[] = [];
+    for (const at of m.lamps) {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }));
+      sp.position.copy(at);
+      sp.scale.setScalar(0.9);
+      m.root.add(sp);
+      glows.push(sp);
+    }
+    return { m, glows };
+  }
+  /** Swap a car for another body / paint (the garage pick, or an online driver's pick). */
+  setCarLook(k: number, lk: CarLook, visible = true) {
+    const old = this.cars[k];
+    if (!old) return;
+    const { m, glows } = this.makeCar(lk);
+    m.root.position.copy(old.root.position);
+    m.root.rotation.copy(old.root.rotation);
+    m.root.visible = visible;
+    this.scene.remove(old.root);
+    old.root.traverse((o) => {
+      const mm = o as THREE.Mesh;
+      mm.geometry?.dispose();
+    });
+    this.cars[k] = m;
+    this.glows[k] = glows;
   }
 
   /** Recolour a car and show / hide it (online tables use the first n cars, one per seat). */
@@ -363,10 +400,12 @@ export class DriftScene {
       const sp = speedOf(c);
       const vdir = sp > 3 ? Math.atan2(c.vx, c.vz) : c.h;
       const mix = Math.atan2(Math.sin(c.h) * 0.45 + Math.sin(vdir) * 0.55, Math.cos(c.h) * 0.45 + Math.cos(vdir) * 0.55);
+      // a very wide, short view (a phone on its side): sit a little higher and look lower, so the car stays in frame
+      const wide = this.cam.aspect > 2;
       const dist = this.opts.phone ? 8.2 : 7.4;
-      const hgt = this.opts.phone ? 3.3 : 2.9;
+      const hgt = (this.opts.phone ? 3.3 : 2.9) + (wide ? 0.5 : 0);
       const want = new THREE.Vector3(c.x - Math.sin(mix) * dist, hgt, c.z - Math.cos(mix) * dist);
-      const look = new THREE.Vector3(c.x + Math.sin(vdir) * 6, 1.1, c.z + Math.cos(vdir) * 6);
+      const look = new THREE.Vector3(c.x + Math.sin(vdir) * 6, wide ? 0.2 : 1.1, c.z + Math.cos(vdir) * 6);
       if (this.camPos.lengthSq() === 0) {
         this.camPos.copy(want);
         this.camLook.copy(look);
@@ -387,7 +426,7 @@ export class DriftScene {
       this.cam.fov += (fov - this.cam.fov) * Math.min(1, dt * 3);
       this.cam.updateProjectionMatrix();
       // the shadow camera follows the player
-      if (this.day) this.sun.position.set(c.x - 50, 70, c.z + 38);
+      if (this.day) this.sun.position.set(c.x + this.sunOff[0], this.sunOff[1], c.z + this.sunOff[2]);
       else this.sun.position.set(c.x - 25, 60, c.z - 18);
       this.sun.target.position.set(c.x, 0, c.z);
     }

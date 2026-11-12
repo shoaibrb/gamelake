@@ -653,3 +653,27 @@ a.endSponsor:focus-visible {
     -webkit-line-clamp: 1;
   }
 }
+
+/* full screen on a phone on its side: height is what's scarce, so the bar, the gaps and the lake's frame are thin
+   and the game gets the rest (games that size themselves measure the space that is left) */
+@media (orientation: landscape) and (max-height: 500px) {
+  :global(html.gl-full) .root {
+    gap: 4px;
+  }
+  :global(html.gl-full) .root > :first-child {
+    min-height: 46px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+  :global(html.gl-full) .root .stage {
+    padding: 4px;
+    border-width: 2px;
+    border-radius: 16px;
+  }
+  :global(html.gl-full) .hop {
+    min-height: 34px;
+  }
+  :global(html.gl-full) .root > :last-child > div:last-child {
+    top: calc(3px + env(safe-area-inset-top));
+  }
+}

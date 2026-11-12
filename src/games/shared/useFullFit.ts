@@ -30,7 +30,7 @@ export function useFullFit(ref: RefObject<HTMLElement | null>, ready = true) {
         const avail = player.clientHeight - top - pad;
         const h = el.offsetHeight;
         if (h <= avail || h <= 0) return;
-        const k = Math.max(0.6, avail / h);
+        const k = Math.max(window.matchMedia("(orientation: landscape) and (max-height: 500px)").matches ? 0.48 : 0.6, avail / h);
         el.style.transformOrigin = "50% 0";
         el.style.transform = `scale(${k})`;
         el.style.marginBottom = `${-(1 - k) * h}px`;

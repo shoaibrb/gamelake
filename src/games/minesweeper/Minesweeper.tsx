@@ -1,5 +1,6 @@
 "use client";
 
+import { HopHide, HopShow, useHopFold } from "../shared/HopFold";
 import { useFullFit } from "../shared/useFullFit";
 import { SceneBackdrop } from "../shared/SceneBackdrop";
 import { TeachButton } from "../shared/TeachButton";
@@ -802,9 +803,10 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   // full screen: shrink the whole game to fit when it is a little taller than the screen
   const fullFitRef = useRef<HTMLDivElement>(null);
   useFullFit(fullFitRef);
+  const [hopOff, toggleHop] = useHopFold();
 
   return (
-    <div ref={fullFitRef} data-gl-fit data-gl-frame className={s.root}>
+    <div ref={fullFitRef} data-gl-fit data-gl-frame className={s.root} data-hop-off={hopOff || undefined}>
       {/* ---- Top: mode + stats ---- */}
       <div className={s.top}>
         <div className={s.seg} role="group" aria-label={t.difficulty}>
@@ -847,6 +849,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
           ))}
         </div>
         <div className={s.stats}>
+          <HopShow locale={locale} onClick={toggleHop} />
           <span className={s.stat} title={t.mines}>
             <FlagIcon />
             <span className="sr-only">{t.mines}: </span>
@@ -890,7 +893,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
       </div>
 
       {/* ---- Hops + bubble + player strip ---- */}
-      <div className={s.hopRow}>
+      <div className={s.hopRow} data-hop-row>
         <Mascot mood={mood} size={40} hat={hat} />
         <HopsBubble text={quip} more={t.moreBtn} />
         <div className={s.playerStrip}>
@@ -908,6 +911,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
               🔥 {profile.streak}
             </span>
           )}
+          <HopHide locale={locale} onClick={toggleHop} />
         </div>
       </div>
 

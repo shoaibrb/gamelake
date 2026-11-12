@@ -147,7 +147,8 @@ export function stepCar(R: Race, c: Car, inp: Input, dt = STEP) {
   c.ti = loc.i;
   c.off = loc.off;
   c.surf = surfaceAt(T, loc.s, loc.off);
-  const g = GRIP[c.surf] * c.spec.grip;
+  const drag = T.def.drag?.[c.surf] ?? DRAG[c.surf];
+  const g = (T.def.grip?.[c.surf] ?? GRIP[c.surf]) * c.spec.grip;
   const stun = c.stun > 0;
   if (stun) c.stun = Math.max(0, c.stun - dt);
   const live = R.started && c.done === null;
@@ -160,13 +161,13 @@ export function stepCar(R: Race, c: Car, inp: Input, dt = STEP) {
   c.rub = Math.max(0, c.rub - dt);
   // engine, nitro, brakes, rolling drag
   c.boosting = live && inp.nitro && c.nitro > 0.02 && !stun;
-  const top = c.spec.top * (c.boosting ? 1.22 : 1) * (1 - DRAG[c.surf] * 0.6);
+  const top = c.spec.top * (c.boosting ? 1.22 : 1) * (1 - drag * 0.6);
   let acc = thr * c.spec.accel * (c.boosting ? 1.6 : 1) * Math.max(0, 1 - vl / top);
   if (vl > top) acc -= (vl - top) * 0.8;
   if (c.boosting) c.nitro = Math.max(0, c.nitro - dt * 0.28);
   c.braking = brk > 0 && vl > 1;
   if (brk > 0) acc -= brk * (vl > 0.5 ? 26 : vl > -8 ? 6 : 0);
-  acc -= vl * (0.012 + DRAG[c.surf]) + Math.sign(vl) * 0.4;
+  acc -= vl * (0.012 + drag) + Math.sign(vl) * 0.4;
   vl += acc * dt;
   // drift: the Drift button starts a slide (any speed above a jog); it holds while you keep the button, or keep
   // steering with the gas on, and lets go a moment after you straighten up

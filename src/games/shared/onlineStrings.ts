@@ -213,7 +213,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       rounds: { label: "Rounds", about: (n) => `${n} questions` },
       holes: { label: "Holes", about: (n) => `A round of ${n} holes` },
       course: { label: "Course", names: { lily: "Lily Lake", neon: "Neon City" } },
-      circuit: { label: "Circuit", names: { midnight: "Midnight Circuit", sakura: "Sakura City" } },
+      circuit: { label: "Circuit", names: { midnight: "Midnight Circuit", sakura: "Sakura City", dune: "Dune Canyon", frost: "Frost Pass" } },
       laps: { label: "Turns each", about: (n) => (n === 1 ? "Everyone draws once" : `Everyone draws ${n} times`) },
       secs: { label: "Time to draw", about: (n) => `${n} seconds per drawing` },
       words: {
@@ -319,7 +319,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       rounds: { label: "Rondas", about: (n) => `${n} preguntas` },
       holes: { label: "Hoyos", about: (n) => `Una ronda de ${n} hoyos` },
       course: { label: "Recorrido", names: { lily: "Lago de los Nenúfares", neon: "Ciudad Neón" } },
-      circuit: { label: "Circuito", names: { midnight: "Circuito Medianoche", sakura: "Ciudad Sakura" } },
+      circuit: { label: "Circuito", names: { midnight: "Circuito Medianoche", sakura: "Ciudad Sakura", dune: "Cañón de las Dunas", frost: "Paso Helado" } },
       laps: { label: "Turnos", about: (n) => (n === 1 ? "Todos dibujan una vez" : `Todos dibujan ${n} veces`) },
       secs: { label: "Tiempo para dibujar", about: (n) => `${n} segundos por dibujo` },
       words: {
@@ -425,7 +425,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       rounds: { label: "Rodadas", about: (n) => `${n} perguntas` },
       holes: { label: "Buracos", about: (n) => `Uma rodada de ${n} buracos` },
       course: { label: "Percurso", names: { lily: "Lago das Vitórias-régias", neon: "Cidade Neon" } },
-      circuit: { label: "Circuito", names: { midnight: "Circuito da Meia-Noite", sakura: "Cidade Sakura" } },
+      circuit: { label: "Circuito", names: { midnight: "Circuito da Meia-Noite", sakura: "Cidade Sakura", dune: "Cânion das Dunas", frost: "Passo Gelado" } },
       laps: { label: "Vezes", about: (n) => (n === 1 ? "Todos desenham uma vez" : `Todos desenham ${n} vezes`) },
       secs: { label: "Tempo para desenhar", about: (n) => `${n} segundos por desenho` },
       words: {
@@ -531,7 +531,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       rounds: { label: "Tur", about: (n) => `${n} soru` },
       holes: { label: "Delik", about: (n) => `${n} delikli bir tur` },
       course: { label: "Parkur", names: { lily: "Nilüfer Gölü", neon: "Neon Şehir" } },
-      circuit: { label: "Pist", names: { midnight: "Gece Yarısı Pisti", sakura: "Sakura Şehri" } },
+      circuit: { label: "Pist", names: { midnight: "Gece Yarısı Pisti", sakura: "Sakura Şehri", dune: "Kum Kanyonu", frost: "Buz Geçidi" } },
       laps: { label: "Tur", about: (n) => (n === 1 ? "Herkes bir kez çizer" : `Herkes ${n} kez çizer`) },
       secs: { label: "Çizim süresi", about: (n) => `Çizim başına ${n} saniye` },
       words: {
@@ -637,7 +637,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       rounds: { label: "Manches", about: (n) => `${n} questions` },
       holes: { label: "Trous", about: (n) => `Une partie de ${n} trous` },
       course: { label: "Parcours", names: { lily: "Lac aux Nénuphars", neon: "Ville Néon" } },
-      circuit: { label: "Circuit", names: { midnight: "Circuit de Minuit", sakura: "Sakura City" } },
+      circuit: { label: "Circuit", names: { midnight: "Circuit de Minuit", sakura: "Sakura City", dune: "Canyon des Dunes", frost: "Col du Givre" } },
       laps: { label: "Tours", about: (n) => (n === 1 ? "Chacun dessine une fois" : `Chacun dessine ${n} fois`) },
       secs: { label: "Temps pour dessiner", about: (n) => `${n} secondes par dessin` },
       words: {
@@ -743,7 +743,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       rounds: { label: "Runden", about: (n) => `${n} Fragen` },
       holes: { label: "Löcher", about: (n) => `Eine Runde mit ${n} Löchern` },
       course: { label: "Platz", names: { lily: "Seerosensee", neon: "Neonstadt" } },
-      circuit: { label: "Strecke", names: { midnight: "Mitternachtskurs", sakura: "Sakura City" } },
+      circuit: { label: "Strecke", names: { midnight: "Mitternachtskurs", sakura: "Sakura City", dune: "Dünen-Canyon", frost: "Frostpass" } },
       laps: { label: "Runden", about: (n) => (n === 1 ? "Jeder zeichnet einmal" : `Jeder zeichnet ${n}-mal`) },
       secs: { label: "Zeit zum Zeichnen", about: (n) => `${n} Sekunden pro Bild` },
       words: {
@@ -849,7 +849,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       rounds: { label: "Round", about: (n) => `${n} domande` },
       holes: { label: "Buche", about: (n) => `Un giro di ${n} buche` },
       course: { label: "Percorso", names: { lily: "Lago delle Ninfee", neon: "Città Neon" } },
-      circuit: { label: "Circuito", names: { midnight: "Circuito di Mezzanotte", sakura: "Città Sakura" } },
+      circuit: { label: "Circuito", names: { midnight: "Circuito di Mezzanotte", sakura: "Città Sakura", dune: "Canyon delle Dune", frost: "Passo del Gelo" } },
       laps: { label: "Turni", about: (n) => (n === 1 ? "Tutti disegnano una volta" : `Tutti disegnano ${n} volte`) },
       secs: { label: "Tempo per disegnare", about: (n) => `${n} secondi per disegno` },
       words: {
@@ -955,7 +955,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       rounds: { label: "Rundy", about: (n) => `Pytania: ${n}` },
       holes: { label: "Dołki", about: (n) => `Runda na ${n} dołków` },
       course: { label: "Pole", names: { lily: "Jezioro Lilii", neon: "Neonowe Miasto" } },
-      circuit: { label: "Tor", names: { midnight: "Tor Północ", sakura: "Miasto Sakura" } },
+      circuit: { label: "Tor", names: { midnight: "Tor Północ", sakura: "Miasto Sakura", dune: "Kanion Wydm", frost: "Mroźna Przełęcz" } },
       laps: { label: "Kolejki", about: (n) => (n === 1 ? "Każdy rysuje raz" : `Każdy rysuje ${n} razy`) },
       secs: { label: "Czas na rysunek", about: (n) => `${n} sekund na rysunek` },
       words: {

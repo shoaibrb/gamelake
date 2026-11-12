@@ -86,6 +86,10 @@ Air Hockey does the same in `src/games/airhockey/audio.ts` (arena loop + its own
 are shared in `src/games/shared/synth.ts`. Every other game still uses the lake music and the shared effects. Only give a game its own sound when asked.
 
 ## Full screen
+Hops' line (Hops, Teach me, level) folds away in full screen for every game (`HopFold.tsx`: hide button at the end of the line, a Hops
+button in the bar brings it back; remembered as `gl-hop-off`, folded by default on a phone on its side). Frames mark it with
+`data-hop-off` on the root and `data-hop-row` on the line (GameShell, Minesweeper, Sudoku, Word Search do). On a phone on its side the bar,
+gaps and lake frame are thin and games may shrink to 0.48 before the view scrolls.
 The shell's full screen adds `gl-full` to `<html>`. A game that sizes its own board should watch that class (MutationObserver +
 the `gl-relayout` event) and grow the board to the space left (Air Hockey: reserve = top offset + 64 px, larger size caps), so
 full screen on a phone actually makes the table bigger.
@@ -136,9 +140,14 @@ spin from where they touched) cost speed, Nitro and the combo; bots `botInput` w
 lofted body with wheel arches, glass cabin with painted roof, lights, wing, detailed wheels; `mergeByMaterial` keeps draw calls
 low), `scene.ts` (the circuit built from the same samples, neon walls, street lights, skyline merged per material, smoke, skid
 marks, sparks, chase camera), `Drift.tsx` (Easy/Medium/Hard vs 7 bots, 2 laps, phone pads ◀ ▶ Drift Boost with auto gas).
-Circuits (`CIRCUITS` in `track.ts`): Midnight Circuit (night, `worldNight.ts`) and Sakura City (sunny Tokyo-style streets, `worldSakura.ts`:
-cherry trees, red gate, expressway, poles and wires, shop signs, pagoda, mountain, falling petals); shared props in `kit.ts`. The pick is
-saved (`gl-drift-circuit`, buttons under the game); online tables carry it (option `circuit`, `LiveMatch.c`). Drift kinds: holding the
+Circuits (`CIRCUITS` in `track.ts`): Midnight Circuit (night, `worldNight.ts`), Sakura City (sunny Tokyo-style streets, `worldSakura.ts`:
+cherry trees, red gate, expressway, poles and wires, shop signs, pagoda, mountain, falling petals), Dune Canyon (golden-hour desert) and
+Frost Pass (alpine dawn, three ice patches) in `worldThemes.ts` (one shared base + scenery; scenery is sized to the room it has so it never
+crosses the walls); a circuit can override surface grip/drag (`CircuitDef.grip`/`drag`: sand run-off bogs you down, ice). Each circuit has
+its own music (`driftMusic`, `sakuraMusic`, `duneMusic`, `frostMusic`); shared props in `kit.ts`. The Garage (`Garage.tsx`) sits over the
+3D view before every race (and after one): circuit cards with the real outline, the three bodies with speed/acceleration/grip bars and
+eight paints (`carPick.ts`, saved as `gl-drift-circuit` / `gl-drift-car` = body × 8 + paint). Online tables carry the circuit (option
+`circuit`, `LiveMatch.c`) and each driver's car (`{k: "car"}` before the start → `LiveMatch.lk`, sets the seat's spec; snapshots carry `lk`). Drift kinds: holding the
 arrow into a bend at speed = gentle slide (`Input.soft`, less points); the Drift button = deep slide (`Car.deep`, ×1.35 points). A drift
 too fast for the bend scrubs speed (`bendAhead`) so it doesn't end in the wall; phones' auto gas lifts for tight bends. Car contacts ease
 apart (no snapping), rubbing only makes sparks/scrape sound; brake lamps light when braking or drifting; combo ×4 (`FIRE_MULT`) leaves a

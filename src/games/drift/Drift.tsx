@@ -14,7 +14,7 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../shared/sfx";
-import { driftMusic, driftSfx, EngineSound, sakuraMusic } from "./audio";
+import { driftMusic, driftSfx, duneMusic, EngineSound, frostMusic, sakuraMusic } from "./audio";
 import { useEmbed } from "../shared/EmbedContext";
 import { OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
@@ -24,7 +24,9 @@ import { DriftLiveClient, isCircuit, seatSpec, stepMine, type LiveOut } from "./
 import { useTableSize } from "../cards/useTableSize";
 import { bendAhead, BOT_SKILL, botInput, kmh, newRace, SPECS, speedOf, STEP, stepRace, LAPS, type Bot, type Input, type Race } from "./engine";
 import { guessQuality, saveQuality, type Quality } from "./quality";
-import { buildTrack, CIRCUIT_IDS, CIRCUITS, type CircuitId, type Track } from "./track";
+import { buildTrack, CIRCUITS, type CircuitId, type Track } from "./track";
+import { CAR_BODIES, loadPick, lookOf, packPick, savePick, seatPick, unpackPick, type CarPick } from "./carPick";
+import { Garage } from "./Garage";
 import type { CarLook } from "./car";
 import { driftStrings } from "./strings";
 import s from "./drift.module.css";
@@ -60,6 +62,7 @@ export function Drift({ locale }: { locale: Locale }) {
   const [status, setStatusState] = useState<Status>("ready");
   const [count, setCount] = useState(0);
   const [circuit, setCircuitState] = useState<CircuitId>("midnight");
+  const [carPick, setPickState] = useState<CarPick>({ b: 0, p: 0 });
   const [hud, setHud] = useState<Hud | null>(null);
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState(t.quips.start[0]);
@@ -81,9 +84,24 @@ export function Drift({ locale }: { locale: Locale }) {
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
   const size = useTableSize(wrap, true);
+  // full screen: the lake's inner height, so the road fills all the room that is left
+  const [stageH, setStageH] = useState(0);
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      const cs = getComputedStyle(el);
+      setStageH(Math.floor(el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const g = useRef({
     T: null as Track | null,
     circuit: "midnight" as CircuitId,
+    pick: { b: 0, p: 0 } as CarPick,
+    /** The online seats' cars as last drawn (from the table's snapshot). */
+    lkKey: "",
     q: 2 as Quality,
     sizeKey: "",
     sizeAt: 0,
@@ -158,10 +176,11 @@ export function Drift({ locale }: { locale: Locale }) {
         return;
       }
       if (gg.scene && gg.sceneFor !== "solo") {
-        soloLooks().forEach((lk, k) => gg.scene?.setCar(k, lk.paint, true));
+        soloLooks().forEach((lk, k) => gg.scene?.setCarLook(k, lk, true));
         gg.sceneFor = "solo";
+        gg.lkKey = "";
       }
-      const specs = Array.from({ length: 8 }, (_, i) => (i === ME ? SPECS.gt : SPECS[BODIES[i < ME ? i : i - 1]]));
+      const specs = Array.from({ length: 8 }, (_, i) => (i === ME ? SPECS[CAR_BODIES[gg.pick.b]] : SPECS[BODIES[i < ME ? i : i - 1]]));
       gg.R = newRace(gg.T, specs);
       let seed = (Date.now() >>> 0) || 7;
       const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -182,7 +201,7 @@ export function Drift({ locale }: { locale: Locale }) {
 
   const soloLooks = (): CarLook[] =>
     Array.from({ length: 8 }, (_, i) => {
-      if (i === ME) return { body: "gt", paint: 0xff2d6f, accent: 0xffffff, caliper: 0xffc21a };
+      if (i === ME) return lookOf(g.current.pick);
       const k = i < ME ? i : i - 1;
       return { body: BODIES[k], paint: PAINTS[k], caliper: 0xff2d6f };
     });
@@ -258,16 +277,17 @@ export function Drift({ locale }: { locale: Locale }) {
     const me = view.you ?? 0;
     gg.liveRound = view.round;
     gg.me = me;
-    gg.live = new DriftLiveClient(me);
+    gg.live = new DriftLiveClient(me, packPick(gg.pick));
     // the table's circuit (picked by the host)
     const want = isCircuit(view.options?.circuit) ? view.options.circuit : "midnight";
     if (want !== gg.circuit || !gg.T) switchCircuitRef.current(want, false);
-    gg.R = newRace(gg.T!, Array.from({ length: n }, (_, k) => seatSpec(k)));
+    gg.R = newRace(gg.T!, Array.from({ length: n }, (_, k) => (k === me ? SPECS[CAR_BODIES[gg.pick.b]] : seatSpec(k))));
     gg.finished = false;
     gg.acc = 0;
     gg.last = performance.now();
-    // the same eight cars: one per seat, yours in pink, the rest hidden
-    for (let k = 0; k < 8; k++) gg.scene?.setCar(k, k === me ? 0xff2d6f : PAINTS[k % PAINTS.length], k < n);
+    // the same eight cars: one per seat (each driver's own pick), the rest hidden
+    gg.lkKey = "";
+    applyLooksRef.current(undefined);
     gg.sceneFor = "online";
     setStatus("count");
     setCnt(3);
@@ -341,6 +361,9 @@ export function Drift({ locale }: { locale: Locale }) {
     setTouch(tch);
     gg.q = guessQuality(tch);
     try {
+      const pk = loadPick();
+      gg.pick = pk;
+      setPickState(pk);
       const pref = localStorage.getItem("gl-drift-circuit");
       if (isCircuit(pref)) {
         gg.circuit = pref;
@@ -361,8 +384,8 @@ export function Drift({ locale }: { locale: Locale }) {
           gg.scene = new DriftScene(canvas.current, gg.T, soloLooks(), sceneOpts());
           // an online race already under way: colour the seats
           if (gg.mode === "online" && gg.live) {
-            const n = gg.R?.cars.length ?? 8;
-            for (let k = 0; k < 8; k++) gg.scene.setCar(k, k === gg.me ? 0xff2d6f : PAINTS[k % PAINTS.length], k < n);
+            gg.lkKey = "";
+            applyLooksRef.current(gg.live.snap?.lk);
           }
         } catch {
           setFailed(true);
@@ -458,7 +481,10 @@ export function Drift({ locale }: { locale: Locale }) {
         gg.acc += dt;
         let k = 0;
         const ME = gg.me;
-        if (lc) lc.place(now, R.cars, dt);
+        if (lc) {
+          lc.place(now, R.cars, dt);
+          if (lc.snap?.lk) applyLooks(lc.snap.lk);
+        }
         while (gg.acc >= STEP && k < 12) {
           gg.acc -= STEP;
           k++;
@@ -610,8 +636,8 @@ export function Drift({ locale }: { locale: Locale }) {
       gg.scene = new gg.SceneCls(canvas.current, gg.T, soloLooks(), sceneOpts());
       delete canvas.current.dataset.w;
       if (gg.mode === "online" && gg.live) {
-        const n = gg.R?.cars.length ?? 8;
-        for (let k = 0; k < 8; k++) gg.scene.setCar(k, k === gg.me ? 0xff2d6f : PAINTS[k % PAINTS.length], k < n);
+        gg.lkKey = "";
+        applyLooks(gg.live.snap?.lk);
         gg.sceneFor = "online";
       } else gg.sceneFor = "solo";
     } catch {
@@ -623,6 +649,38 @@ export function Drift({ locale }: { locale: Locale }) {
   const switchCircuitRef = useRef(switchCircuit);
   switchCircuitRef.current = switchCircuit;
 
+  /** Online: draw each seat's car as its driver picked it (mine from my garage), hide empty seats. */
+  function applyLooks(lk: number[] | undefined) {
+    const gg = g.current;
+    if (!gg.scene) return;
+    const n = gg.R?.cars.length ?? 8;
+    const key = `${n}|${gg.me}|${packPick(gg.pick)}|${(lk ?? []).join(",")}`;
+    if (key === gg.lkKey) return;
+    const prev = gg.lkKey ? gg.lkKey.split("|")[3].split(",").map(Number) : [];
+    const first = !gg.lkKey;
+    gg.lkKey = key;
+    for (let k = 0; k < 8; k++) {
+      const pk = k === gg.me ? gg.pick : (lk && unpackPick(lk[k])) || seatPick(k);
+      if (first || k === gg.me || prev[k] !== lk?.[k]) gg.scene.setCarLook(k, lookOf(pk), k < n);
+      else gg.scene.setCar(k, lookOf(pk).paint, k < n);
+    }
+  }
+  const applyLooksRef = useRef(applyLooks);
+  applyLooksRef.current = applyLooks;
+
+  /** The garage: a new car (body or paint). Before a race it swaps your car on the grid at once. */
+  const choosePick = (part: Partial<CarPick>) => {
+    const gg = g.current;
+    const pk = { ...gg.pick, ...part };
+    gg.pick = pk;
+    setPickState(pk);
+    savePick(pk);
+    if (gg.mode !== "online" && gg.status === "ready" && gg.R) {
+      gg.R.cars[gg.me].spec = SPECS[CAR_BODIES[pk.b]];
+      gg.scene?.setCarLook(gg.me, lookOf(pk), true);
+    }
+  };
+
   const setCnt = (n: number) => {
     g.current.cnt = n;
     setCount(n);
@@ -630,7 +688,7 @@ export function Drift({ locale }: { locale: Locale }) {
 
   // each circuit has its own soundtrack
   useEffect(() => {
-    setMusicTrack(circuit === "sakura" ? sakuraMusic : driftMusic);
+    setMusicTrack(circuit === "sakura" ? sakuraMusic : circuit === "dune" ? duneMusic : circuit === "frost" ? frostMusic : driftMusic);
   }, [circuit]);
   useEffect(() => {
     const gg = g.current;
@@ -779,7 +837,7 @@ export function Drift({ locale }: { locale: Locale }) {
   const phone = size.w > 0 && size.w < 640;
   const fieldW = size.w || 360;
   const fieldH = Math.round(
-    full ? Math.max(320, size.avail - (phone ? 120 : 150)) : phone ? Math.min(fieldW * 1.32, size.avail - 170) : Math.min(fieldW * 0.5625, size.avail - 230),
+    full ? (stageH > 160 ? stageH - 2 : Math.max(320, size.avail - (phone ? 120 : 150))) : phone ? Math.min(fieldW * 1.32, size.avail - 170) : Math.min(fieldW * 0.5625, size.avail - 230),
   );
   const modes = [
     { id: "easy", label: c.easy },
@@ -830,16 +888,7 @@ export function Drift({ locale }: { locale: Locale }) {
       below={
         online ? (
           <OnlineBar table={table} locale={locale} colors={["#ff2d6f", "#3ef0ff"]} showTurn={false} />
-        ) : full ? undefined : (
-          <div className={s.circuits} role="group" aria-label={o.opt.circuit.label}>
-            <span>{o.opt.circuit.label}</span>
-            {CIRCUIT_IDS.map((id) => (
-              <button key={id} type="button" className={`${s.circuitBtn} ${id === circuit ? s.circuitOn : ""}`} aria-pressed={id === circuit} onClick={() => id !== circuit && switchCircuit(id, true)}>
-                {id === "sakura" ? "🌸" : "🌃"} {o.opt.circuit.names[id]}
-              </button>
-            ))}
-          </div>
-        )
+        ) : undefined
       }
     >
       <div ref={wrap} className={s.wrap}>
@@ -847,6 +896,8 @@ export function Drift({ locale }: { locale: Locale }) {
           className={s.field}
           style={{ height: fieldH }}
           data-phone={phone ? "" : undefined}
+          data-short={fieldH < 430 && !phone ? "" : undefined}
+          data-touch={touch ? "" : undefined}
           ref={field}
           onContextMenu={(e) => e.preventDefault()}
         >
@@ -915,9 +966,16 @@ export function Drift({ locale }: { locale: Locale }) {
           )}
           {status === "racing" && hud && hud.lap === 1 && (g.current.R?.time ?? 9) < 0.9 && <div className={s.count}>{t.go}</div>}
           {status === "ready" && !online && (
-            <button type="button" className={s.start} onClick={start}>
-              {touch ? t.tapStart : t.keyStart}
-            </button>
+            <Garage
+              t={t.garage}
+              names={o.opt.circuit.names}
+              circuit={circuit}
+              onCircuit={(id) => switchCircuit(id, true)}
+              pick={carPick}
+              onPick={choosePick}
+              onRace={start}
+              hint={touch ? "" : t.keyStart}
+            />
           )}
           {touch && (status === "racing" || status === "count") && (
             <div className={s.pads}>

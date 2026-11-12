@@ -43,6 +43,7 @@ import {
 import s from "./shell.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
 import { HopsBubble } from "./HopsBubble";
+import { HopHide, HopShow, useHopFold } from "./HopFold";
 
 export type EndCard = {
   result: "won" | "lost" | "draw";
@@ -167,6 +168,9 @@ export function GameShell(p: Props) {
 
   const [peeking, setPeeking] = useEndPeek(p.end);
 
+  // full screen: Hops' line folds away for more room
+  const [hopOff, toggleHop] = useHopFold();
+
   // full screen: the game fills the space under the bar; if it's a little taller than the screen it is
   // shrunk to fit (never stretched), so nothing scrolls
   const fitRef = useRef<HTMLDivElement>(null);
@@ -201,10 +205,12 @@ export function GameShell(p: Props) {
         const k = Math.min(canvas ? 1 : 1.4, availH / Math.max(1, fit.scrollHeight), kW);
         // a very short window (a small laptop zoomed in, a phone on its side): shrinking any further would make
         // the game too small to play, so it keeps a playable size and the page scrolls instead of cutting it off
-        const tall = k < MIN_FIT;
+        // a phone on its side is short but close to the eyes: games may shrink a little further before scrolling
+        const minFit = window.matchMedia("(orientation: landscape) and (max-height: 500px)").matches ? 0.48 : MIN_FIT;
+        const tall = k < minFit;
         html.classList.toggle("gl-tall", tall);
         const kk = tall ? Math.min(1, kW) : k;
-        fit.style.setProperty("--fit", String(Math.max(tall ? 0.5 : MIN_FIT, Math.floor(kk * 1000) / 1000)));
+        fit.style.setProperty("--fit", String(Math.max(tall ? 0.5 : minFit, Math.floor(kk * 1000) / 1000)));
       });
     };
     apply();
@@ -332,6 +338,7 @@ export function GameShell(p: Props) {
       ref={rootRef}
       data-gl-game
       className={`${ms.root} ${s.root}`}
+      data-hop-off={hopOff || undefined}
       style={
         accent
           ? ({ "--splash": accent.accent, "--splash-text": accent.accent, "--on-splash": accent.onAccent } as CSSProperties)
@@ -369,12 +376,13 @@ export function GameShell(p: Props) {
           ))}
         </div>
         <div className={ms.stats}>
+          <HopShow locale={p.locale} onClick={toggleHop} />
           <SponsorChip locale={p.locale} />
           {p.stats}
         </div>
       </div>
 
-      <div className={`${ms.hopRow} ${s.hop}`}>
+      <div className={`${ms.hopRow} ${s.hop}`} data-hop-row>
         <Mascot mood={p.mood} size={phone ? 34 : 42} hat={hat} />
         <HopsBubble text={p.quip} more={t.moreBtn} />
         <div className={ms.playerStrip}>
@@ -387,6 +395,7 @@ export function GameShell(p: Props) {
               style={{ width: `${Math.round((lvl.into / lvl.need) * 100)}%` }}
             />
           </span>
+          <HopHide locale={p.locale} onClick={toggleHop} />
         </div>
       </div>
 

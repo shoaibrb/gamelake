@@ -1,5 +1,6 @@
 "use client";
 
+import { HopHide, HopShow, useHopFold } from "../shared/HopFold";
 import { useFullFit } from "../shared/useFullFit";
 import { SceneBackdrop } from "../shared/SceneBackdrop";
 import { TeachButton } from "../shared/TeachButton";
@@ -808,9 +809,10 @@ export function Sudoku({ locale }: { locale: Locale }) {
   // full screen: shrink the whole game to fit when it is a little taller than the screen
   const fullFitRef = useRef<HTMLDivElement>(null);
   useFullFit(fullFitRef);
+  const [hopOff, toggleHop] = useHopFold();
 
   return (
-    <div ref={fullFitRef} data-gl-fit data-gl-frame className={`${ms.root} ${s.root}`}>
+    <div ref={fullFitRef} data-gl-fit data-gl-frame className={`${ms.root} ${s.root}`} data-hop-off={hopOff || undefined}>
       {/* ---- Top: mode + stats ---- */}
       <div className={ms.top}>
         <div className={ms.seg} role="group" aria-label={t.difficulty}>
@@ -853,6 +855,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
           ))}
         </div>
         <div className={ms.stats}>
+          <HopShow locale={locale} onClick={toggleHop} />
           {!race && <span className={`${ms.stat} ${s.lives}`} title={t.mistakes}>
             <span className="sr-only">{t.mistakes}: </span>
             {Array.from({ length: MAX_MISTAKES }, (_, k) => (
@@ -897,7 +900,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
       </div>
 
       {/* ---- Hops ---- */}
-      <div className={`${ms.hopRow} ${s.hop}`}>
+      <div className={`${ms.hopRow} ${s.hop}`} data-hop-row>
         <Mascot mood={mood} size={phone ? 34 : 42} hat={hat} />
         <HopsBubble text={quip} more={t.moreBtn} />
         <div className={ms.playerStrip}>
@@ -915,6 +918,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
               🔥 {profile.streak}
             </span>
           )}
+          <HopHide locale={locale} onClick={toggleHop} />
         </div>
       </div>
 

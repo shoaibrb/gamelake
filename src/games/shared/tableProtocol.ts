@@ -109,7 +109,7 @@ export const TABLE_GAMES = {
   airhockey: { kind: "live", seats: { min: 2, max: 2 } },
   tabletennis: { kind: "live", seats: { min: 2, max: 2 } },
   // up to 8 cars; Hops drives the empty seats
-  drift: { kind: "live", seats: { min: 2, max: 8 }, options: { circuit: { values: ["midnight", "sakura"], default: "midnight", tag: true } } },
+  drift: { kind: "live", seats: { min: 2, max: 8 }, options: { circuit: { values: ["midnight", "sakura", "dune", "frost"], default: "midnight", tag: true } } },
   mancala: { kind: "turn", seats: { min: 2, max: 2 } },
   // 2–4 people; bots play the hands nobody sits at
   hearts: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
