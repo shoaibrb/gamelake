@@ -27,8 +27,9 @@ client hook `useTable`, UI `Online.tsx`, strings `onlineStrings.ts`. See `tables
 Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Authored-By or other trailers.
 
 ## Look (Shoaib, 12 Nov 2026)
-No more lake/pond theme: no lakes, lily pads, eggs or animals in new games, covers, guide diagrams or art; it made the site feel
-like a swamp. Each game gets its own high-quality, polished look (like Neon Club, Sunset Arcade, Soft Midnight). Hops stays as
+No more lake/pond theme: no lakes, lily pads or eggs in new games, covers, guide diagrams or art; it made the site feel
+like a swamp. "No animals" means no Hops (or turtles/frogs) dropped into covers and games: games about real creatures are fine
+(Shoaib, 12 Nov). Each game gets its own high-quality, polished look (like Neon Club, Sunset Arcade, Soft Midnight). Hops stays as
 the mascot beside the games.
 
 ## Checklist for every new game
