@@ -85,6 +85,8 @@ export function Drift({ locale }: { locale: Locale }) {
     T: null as Track | null,
     circuit: "midnight" as CircuitId,
     q: 2 as Quality,
+    sizeKey: "",
+    sizeAt: 0,
     /** Frame-time average (ms) and how long it has been slow / fast, for automatic quality. */
     ft: 16.7,
     slowFor: 0,
@@ -505,10 +507,18 @@ export function Drift({ locale }: { locale: Locale }) {
         const cv = canvas.current;
         const w = cv.clientWidth;
         const h = cv.clientHeight;
-        const cw = Math.round(w);
-        if (cv.dataset.w !== `${cw}x${h}`) {
-          cv.dataset.w = `${cw}x${h}`;
-          sc.resize(w, h);
+        // resize the 3D view only once the size has settled: while a phone animates into full screen (or its
+        // browser bar slides) the size changes every frame, and re-allocating the buffers each frame flickers
+        const key = `${Math.round(w)}x${Math.round(h)}`;
+        if (cv.dataset.w !== key) {
+          if (gg.sizeKey !== key) {
+            gg.sizeKey = key;
+            gg.sizeAt = now;
+          }
+          if (!cv.dataset.w || now - gg.sizeAt > 160) {
+            cv.dataset.w = key;
+            sc.resize(w, h);
+          }
         }
         sc.update(R, gg.me, dt);
         // engine, tyres and the music's energy follow the player's car
@@ -820,7 +830,7 @@ export function Drift({ locale }: { locale: Locale }) {
       below={
         online ? (
           <OnlineBar table={table} locale={locale} colors={["#ff2d6f", "#3ef0ff"]} showTurn={false} />
-        ) : (
+        ) : full ? undefined : (
           <div className={s.circuits} role="group" aria-label={o.opt.circuit.label}>
             <span>{o.opt.circuit.label}</span>
             {CIRCUIT_IDS.map((id) => (
