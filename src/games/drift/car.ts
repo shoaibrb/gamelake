@@ -234,6 +234,7 @@ export type CarMesh = {
   steer: THREE.Object3D[];
   wheels: THREE.Object3D[];
   brake: THREE.MeshStandardMaterial;
+  paint: THREE.MeshPhysicalMaterial;
   /** Height of the body roll pivot. */
   shape: Shape;
 };
@@ -349,7 +350,7 @@ export function buildCar(look: CarLook): CarMesh {
   root.add(sh);
   // one mesh per material for the body parts (wheels, cabin and the contact shadow stay separate)
   mergeByMaterial(root, (o) => o === sh);
-  return { root, steer, wheels, brake, shape: S };
+  return { root, steer, wheels, brake, paint, shape: S };
 }
 
 /** Merge a group's plain meshes that share a material into one mesh each (far fewer draw calls). */

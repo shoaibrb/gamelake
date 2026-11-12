@@ -18,7 +18,7 @@ from Natural Earth admin-1, names checked in `scripts/mapquiz/pack-names.json`; 
 page language's own pack comes right after World in the chips). Both games share `src/games/shared/useTypingView.ts` for typing on phones.
 
 ## Online tables
-Online play (26 games: turn games, races, score races, real-time Ping Pong, Table Tennis 3D and Air Hockey) runs on the `gamelake-tables` Worker in
+Online play (26 games: turn games, races, score races, real-time Ping Pong, Table Tennis 3D, Air Hockey and Drift Racing) runs on the `gamelake-tables` Worker in
 `tables/` (Durable Objects, bound to Pages as TABLE and LOBBY; site side in `functions/rt/`). The same Worker's cron
 (every 15 min, `tables/wrangler.toml`) sends the daily-puzzle push reminders (`server/push.ts` → `sendDueReminders`; there is no GitHub job any more; the last run is in D1 `settings` key `push_last`). A failed send never uses up the day (`fails` column), the page re-registers its subscription on every visit (`syncPush`) and the service worker handles `pushsubscriptionchange`. Shared messages: `src/games/shared/tableProtocol.ts`;
 client hook `useTable`, UI `Online.tsx`, strings `onlineStrings.ts`. See `tables/README.md` to add a game.
@@ -137,7 +137,10 @@ lofted body with wheel arches, glass cabin with painted roof, lights, wing, deta
 low), `scene.ts` (the circuit built from the same samples, neon walls, street lights, skyline merged per material, smoke, skid
 marks, sparks, chase camera), `Drift.tsx` (Easy/Medium/Hard vs 7 bots, 2 laps, phone pads ◀ ▶ Drift Boost with auto gas).
 Cover is a render of the real scene. New circuits (desert, snow, mountain) = a new `CircuitDef` + its own scene theme; terrain
-grip/drag per surface. Online (planned): each browser runs its own car and sends it; contacts resolved on each side.
+grip/drag per surface. Online (12 Nov): `live.ts` + plugin `tables/src/plugins/drift.ts` (2–8 seats): each browser drives its own
+car (`stepMine`, bumps only itself off the others) and reports it 15×/s; others are drawn from reports moved on by their speed;
+the table keeps the start time, finish order and drives Hops' bots for empty seats/leavers with the same engine at 120 Hz
+(bumping bots off people). The scene keeps 8 car meshes; `setCar` recolours/hides them per seat. Test with the node latency sim.
 
 ## Mini Golf (Lake Course, 3D)
 Since Nov 2026 the main game is the 3D "Lake Course" (`src/games/minigolf/lake/`, three.js + clipper-lib, loaded only in the

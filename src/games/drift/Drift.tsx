@@ -13,6 +13,12 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, unlock } from "../shared/sfx";
+import { useEmbed } from "../shared/EmbedContext";
+import { OnlineBar, OnlineOverlay } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
+import { DriftLiveClient, seatSpec, stepMine, type LiveOut } from "./live";
 import { useTableSize } from "../cards/useTableSize";
 import { BOT_SKILL, botInput, kmh, newRace, SPECS, speedOf, STEP, stepRace, LAPS, type Bot, type Input, type Race } from "./engine";
 import { buildTrack, MIDNIGHT, type Track } from "./track";
@@ -20,7 +26,7 @@ import type { CarLook } from "./car";
 import { driftStrings } from "./strings";
 import s from "./drift.module.css";
 
-type Mode = "easy" | "medium" | "hard";
+type Mode = "easy" | "medium" | "hard" | "online";
 type Status = "ready" | "count" | "racing" | "over";
 type Hud = {
   place: number;
@@ -33,6 +39,7 @@ type Hud = {
   boosting: boolean;
   drifting: boolean;
   wrong: boolean;
+  total: number;
   board: { id: number; name: string; score: number }[];
   dots: { x: number; y: number; me: boolean }[];
 };
@@ -60,6 +67,9 @@ export function Drift({ locale }: { locale: Locale }) {
   const [lesson, setLesson] = useState<string | null>(null);
   const [pop, setPop] = useState<{ text: string; good: boolean; key: number } | null>(null);
   const [failed, setFailed] = useState(false);
+  const [onlineEnd, setOnlineEnd] = useState<EndCard | null>(null);
+  const o = onlineStrings[locale];
+  const embedded = !!useEmbed();
 
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -70,6 +80,7 @@ export function Drift({ locale }: { locale: Locale }) {
     T: null as Track | null,
     R: null as Race | null,
     scene: null as import("./scene").DriftScene | null,
+    sceneFor: "solo" as string,
     bots: [] as Bot[],
     mode: "medium" as Mode,
     status: "ready" as Status,
@@ -80,6 +91,9 @@ export function Drift({ locale }: { locale: Locale }) {
     last: 0,
     countAt: 0,
     place: ME + 1,
+    me: ME,
+    live: null as DriftLiveClient | null,
+    liveRound: 0,
     quipAt: 0,
     teach: false,
     coached: false,
@@ -106,11 +120,26 @@ export function Drift({ locale }: { locale: Locale }) {
       gg.finished = false;
       gg.coached = gg.teach;
       gg.place = ME + 1;
+      gg.me = ME;
+      gg.live = null;
+      gg.liveRound = 0;
+      setOnlineEnd(null);
       setMode(md);
       setEnd(null);
       setStatus("ready");
       setLesson(null);
       if (!gg.T) gg.T = buildTrack(MIDNIGHT);
+      if (md === "online") {
+        // the table starts the race; until then the grid waits behind the online screens
+        gg.R = newRace(gg.T, Array.from({ length: 8 }, (_, k) => seatSpec(k)));
+        gg.bots = [];
+        syncHud();
+        return;
+      }
+      if (gg.scene && gg.sceneFor !== "solo") {
+        soloLooks().forEach((lk, k) => gg.scene?.setCar(k, lk.paint, true));
+        gg.sceneFor = "solo";
+      }
       const specs = Array.from({ length: 8 }, (_, i) => (i === ME ? SPECS.gt : SPECS[BODIES[i < ME ? i : i - 1]]));
       gg.R = newRace(gg.T, specs);
       let seed = (Date.now() >>> 0) || 7;
@@ -130,20 +159,22 @@ export function Drift({ locale }: { locale: Locale }) {
     [say, t],
   );
 
-  const looks = (): CarLook[] =>
+  const soloLooks = (): CarLook[] =>
     Array.from({ length: 8 }, (_, i) => {
       if (i === ME) return { body: "gt", paint: 0xff2d6f, accent: 0xffffff, caliper: 0xffc21a };
       const k = i < ME ? i : i - 1;
       return { body: BODIES[k], paint: PAINTS[k], caliper: 0xff2d6f };
     });
-  const nameOf = (id: number) => (id === ME ? t.you : NAMES[id < ME ? id : id - 1]);
+  const nameOf = (id: number) => (id === g.current.me ? t.you : g.current.mode === "online" ? roundRef.current?.nameOf(id) || "—" : NAMES[id < ME ? id : id - 1]);
 
   const syncHud = () => {
     const gg = g.current;
     const R = gg.R;
     if (!R) return;
+    const ME = gg.me;
     const me = R.cars[ME];
-    const place = R.order.indexOf(ME) + 1;
+    if (gg.live) R.order = gg.live.order(me);
+    const place = (R.order.indexOf(ME) + 1) || 1;
     const T = R.T;
     const p = T.S[me.ti];
     // wrong way: driving against the track direction for a while
@@ -159,8 +190,9 @@ export function Drift({ locale }: { locale: Locale }) {
       boosting: me.boosting,
       drifting: me.drifting,
       wrong,
+      total: gg.mode === "online" ? gg.live?.snap?.cars.length ?? 8 : 8,
       board: R.order.slice(0, 4).concat(R.order.slice(0, 4).includes(ME) ? [] : [ME]).map((id) => ({ id, name: nameOf(id), score: R.cars[id].score })),
-      dots: R.cars.map((car) => ({ x: car.x, y: car.z, me: car.id === ME })),
+      dots: R.cars.slice(0, gg.mode === "online" ? gg.live?.snap?.cars.length ?? 0 : 8).map((car) => ({ x: car.x, y: car.z, me: car.id === ME })),
     });
     if (gg.status === "racing" && place < gg.place && performance.now() - gg.quipAt > 2500) say("happy", pick(t.quips.pass));
     gg.place = place;
@@ -168,13 +200,76 @@ export function Drift({ locale }: { locale: Locale }) {
   const syncRef = useRef(syncHud);
   syncRef.current = syncHud;
 
+  /* ---------- online: a live table, up to 8 cars ---------- */
+  const beginRef = useRef(begin);
+  beginRef.current = begin;
+  const table = useTable({
+    game: "drift",
+    locale,
+    onNoOpponent: () => {
+      beginRef.current("medium");
+      setTimeout(() => say("happy", o.hopSits), 80);
+    },
+    onLive: (d) => g.current.live?.onMsg(d as LiveOut, performance.now()),
+  });
+  const sendRef = useRef(table.send);
+  sendRef.current = table.send;
+  const online = mode === "online";
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "drift",
+    active: online,
+    profile,
+    setProfile,
+    setEnd: setOnlineEnd,
+    say,
+    fireworks: () => particles.current?.fireworks(),
+    narrate: false,
+  });
+  const roundRef = useRef(round);
+  roundRef.current = round;
+  const view = round.view;
+  useEffect(() => {
+    if (!online || !view || view.status !== "playing" || view.round === g.current.liveRound) return;
+    const gg = g.current;
+    const n = view.seats.length;
+    const me = view.you ?? 0;
+    gg.liveRound = view.round;
+    gg.me = me;
+    gg.live = new DriftLiveClient(me);
+    gg.R = newRace(gg.T!, Array.from({ length: n }, (_, k) => seatSpec(k)));
+    gg.finished = false;
+    gg.acc = 0;
+    gg.last = performance.now();
+    // the same eight cars: one per seat, yours in pink, the rest hidden
+    for (let k = 0; k < 8; k++) gg.scene?.setCar(k, k === me ? 0xff2d6f : PAINTS[k % PAINTS.length], k < n);
+    gg.sceneFor = "online";
+    setStatus("count");
+    setCount(3);
+    unlock();
+    say("happy", o.go);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, view?.round, view?.status]);
+  useEffect(() => {
+    if (online && view?.status === "over") setStatus("over");
+  }, [online, view?.status]);
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      beginRef.current("online");
+      void table.join(code.toUpperCase());
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const finish = (place: number) => {
     const gg = g.current;
     const R = gg.R;
-    if (!R || gg.finished) return;
+    if (!R || gg.finished || gg.mode === "online") return;
     gg.finished = true;
     setStatus("over");
-    const me = R.cars[ME];
+    const me = R.cars[gg.me];
     const won = place === 1;
     const p = profile ?? loadProfile();
     const r = recordGame(p, { won, score: me.score, difficulty: `drift-${gg.mode}`, daily: null, practice: gg.coached, secs: Math.round(R.time) });
@@ -220,13 +315,20 @@ export function Drift({ locale }: { locale: Locale }) {
     const tch = window.matchMedia("(pointer: coarse)").matches;
     gg.touch = tch;
     setTouch(tch);
-    begin("medium");
+    // a ?table= link opens online play (set up by the effect above); otherwise a race against Hops
+    if (!new URLSearchParams(window.location.search).get("table")) begin("medium");
+    else if (!gg.T) gg.T = buildTrack(MIDNIGHT);
     let off = false;
     void import("./scene")
       .then(({ DriftScene }) => {
         if (off || !canvas.current || !gg.T) return;
         try {
-          gg.scene = new DriftScene(canvas.current, gg.T, looks(), { phone: window.innerWidth < 640, reduced: gg.reduced });
+          gg.scene = new DriftScene(canvas.current, gg.T, soloLooks(), { phone: window.innerWidth < 640, reduced: gg.reduced });
+          // an online race already under way: colour the seats
+          if (gg.mode === "online" && gg.live) {
+            const n = gg.R?.cars.length ?? 8;
+            for (let k = 0; k < 8; k++) gg.scene.setCar(k, k === gg.me ? 0xff2d6f : PAINTS[k % PAINTS.length], k < n);
+          }
         } catch {
           setFailed(true);
         }
@@ -238,6 +340,17 @@ export function Drift({ locale }: { locale: Locale }) {
       gg.scene = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // test hook
+  useEffect(() => {
+    const w = window as unknown as { __GL_TEST__?: boolean; __drift?: () => unknown };
+    if (!w.__GL_TEST__) return;
+    w.__drift = () => {
+      const gg = g.current;
+      const R = gg.R;
+      return R && { status: gg.status, mode: gg.mode, me: gg.me, started: R.started, time: R.time, cars: R.cars.map((c) => [Math.round(c.x), Math.round(c.z), Math.round(c.dist)]), order: R.order, snapPh: gg.live?.snap?.ph };
+    };
   }, []);
 
   // full screen
@@ -262,7 +375,18 @@ export function Drift({ locale }: { locale: Locale }) {
       const dt = Math.min(0.05, Math.max(0, (now - (gg.last || now)) / 1000));
       gg.last = now;
       if (!R) return;
-      if (gg.status === "count") {
+      const lc = gg.mode === "online" ? gg.live : null;
+      if (lc && lc.snap && (gg.status === "count" || gg.status === "racing")) {
+        const left = Math.ceil((lc.snap.t0 - lc.serverNow(now)) / 1000);
+        if (left > 0) {
+          if (gg.status !== "count") setStatus("count");
+          setCount(Math.min(3, left));
+        } else if (gg.status !== "racing") {
+          R.started = true;
+          setStatus("racing");
+          setCount(0);
+        }
+      } else if (gg.status === "count" && gg.mode !== "online") {
         const left = 3 - Math.floor((now - gg.countAt) / 1000);
         if (left <= 0) {
           R.started = true;
@@ -273,24 +397,35 @@ export function Drift({ locale }: { locale: Locale }) {
       if (gg.status === "count" || gg.status === "racing" || gg.status === "over") {
         gg.acc += dt;
         let k = 0;
+        const ME = gg.me;
+        if (lc) lc.place(now, R.cars, dt);
         while (gg.acc >= STEP && k < 12) {
           gg.acc -= STEP;
           k++;
+          if (lc) {
+            const mine = R.cars[ME];
+            stepMine(R, ME, mine.done !== null || gg.status === "over" ? { steer: 0, throttle: 0.3, brake: 0, drift: false, nitro: false } : playerInput());
+            continue;
+          }
           const inputs: Input[] = R.cars.map((car, i) => (i === ME ? (gg.status === "over" || car.done !== null ? botInput(R, car, gg.bots[i]) : playerInput()) : botInput(R, car, gg.bots[i])));
           stepRace(R, inputs);
         }
+        if (lc) {
+          lc.pump(now, R.cars[ME]);
+          for (const d of lc.out.splice(0)) sendRef.current({ t: "live", d });
+        }
         if (R.ev.length) {
           for (const e of R.ev) {
-            if (e.t === "bank" && e.id === ME) {
+            if (e.t === "bank" && e.id === gg.me) {
               setPop({ text: `+${e.points.toLocaleString()}${e.mult > 1 ? ` ×${e.mult}` : ""}`, good: true, key: now });
               if (e.points > 1500 && now - gg.quipAt > 3000) say("happy", pick(t.quips.drift));
-            } else if (e.t === "lost" && e.id === ME) {
+            } else if (e.t === "lost" && e.id === gg.me) {
               setPop({ text: t.lost, good: false, key: now });
               haptic(30);
-            } else if ((e.t === "wall" && e.id === ME) || (e.t === "bump" && (e.a === ME || e.b === ME) && e.power > 7)) {
+            } else if ((e.t === "wall" && e.id === gg.me) || (e.t === "bump" && (e.a === gg.me || e.b === gg.me) && e.power > 7)) {
               haptic(e.t === "wall" ? [30, 20, 30] : 20);
               if (now - gg.quipAt > 2500) say("nervous", pick(t.quips.crash));
-            } else if (e.t === "finish" && e.id === ME) {
+            } else if (e.t === "finish" && e.id === gg.me) {
               finishRef.current(e.place);
             }
           }
@@ -308,7 +443,7 @@ export function Drift({ locale }: { locale: Locale }) {
           cv.dataset.w = `${cw}x${h}`;
           sc.resize(w, h);
         }
-        sc.update(R, ME, dt);
+        sc.update(R, gg.me, dt);
         sc.render();
       }
       if (now - hudAt > 90) {
@@ -332,7 +467,7 @@ export function Drift({ locale }: { locale: Locale }) {
 
   const teachTick = (R: Race) => {
     const gg = g.current;
-    const me = R.cars[ME];
+    const me = R.cars[gg.me];
     const S = R.T.S;
     const n = S.length;
     let kMax = 0;
@@ -356,6 +491,7 @@ export function Drift({ locale }: { locale: Locale }) {
   const start = () => {
     unlock();
     const gg = g.current;
+    if (gg.mode === "online") return;
     if (gg.status === "over") return begin(gg.mode);
     if (gg.status !== "ready") return;
     gg.countAt = performance.now();
@@ -441,6 +577,7 @@ export function Drift({ locale }: { locale: Locale }) {
     { id: "easy", label: c.easy },
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
+    ...onlineMode(table, embedded, "online", o.online),
   ];
   // the mini-map: the track outline once, scaled into a 100×100 box
   const T = g.current.T;
@@ -461,7 +598,11 @@ export function Drift({ locale }: { locale: Locale }) {
       scene="drift"
       modes={modes}
       mode={mode}
-      onMode={(md) => begin(md as Mode)}
+      onMode={(md) => {
+        if (online && md !== "online") table.leave();
+        if (md === "online") table.setProblem(null);
+        begin(md as Mode);
+      }}
       stats={
         <Stat label={t.cScore}>
           <b>{(hud?.score ?? 0).toLocaleString(locale)}</b>
@@ -472,21 +613,23 @@ export function Drift({ locale }: { locale: Locale }) {
       profile={profile}
       onProfile={setProfile}
       stageRef={stage}
-      end={end}
+      end={online ? onlineEnd : end}
+      overlay={online && !onlineEnd ? <OnlineOverlay table={table} locale={locale} game="drift" /> : undefined}
       help={touch ? t.help : t.helpDesk}
-      lesson={teachOn ? lesson : null}
-      teach={{ onClick: toggleTeach, on: teachOn }}
+      lesson={teachOn && !online ? lesson : null}
+      teach={online ? null : { onClick: toggleTeach, on: teachOn }}
+      below={online ? <OnlineBar table={table} locale={locale} colors={["#ff2d6f", "#3ef0ff"]} showTurn={false} /> : undefined}
     >
       <div ref={wrap} className={s.wrap}>
         <div className={s.field} style={{ height: fieldH }} data-phone={phone ? "" : undefined}>
-          <canvas ref={canvas} className={s.canvas} role="img" aria-label={hud ? `${t.cPlace} ${hud.place}/8, ${t.lap} ${hud.lap}/${LAPS}` : t.tapStart} />
+          <canvas ref={canvas} className={s.canvas} role="img" aria-label={hud ? `${t.cPlace} ${hud.place}/${hud.total}, ${t.lap} ${hud.lap}/${LAPS}` : t.tapStart} />
           {failed && <div className={s.fail}>WebGL</div>}
           {hud && (
             <div className={s.hud} aria-hidden="true">
               <div className={s.top}>
                 <div className={s.pos}>
                   <b>{hud.place}</b>
-                  <span>/8</span>
+                  <span>/{hud.total}</span>
                 </div>
                 <div className={s.lap}>
                   <small>{t.lap}</small>
@@ -511,7 +654,7 @@ export function Drift({ locale }: { locale: Locale }) {
               {!phone && (
                 <ol className={s.board}>
                   {hud.board.map((b) => (
-                    <li key={b.id} className={b.id === ME ? s.meRow : undefined}>
+                    <li key={b.id} className={b.id === g.current.me ? s.meRow : undefined}>
                       <i>{(g.current.R?.order.indexOf(b.id) ?? 0) + 1}</i>
                       {b.name}
                       <em>{b.score >= 1000 ? `${(b.score / 1000).toFixed(1)}K` : b.score}</em>
@@ -543,7 +686,7 @@ export function Drift({ locale }: { locale: Locale }) {
             </div>
           )}
           {status === "racing" && hud && hud.lap === 1 && (g.current.R?.time ?? 9) < 0.9 && <div className={s.count}>{t.go}</div>}
-          {status === "ready" && (
+          {status === "ready" && !online && (
             <button type="button" className={s.start} onClick={start}>
               {touch ? t.tapStart : t.keyStart}
             </button>

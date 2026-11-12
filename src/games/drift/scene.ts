@@ -455,6 +455,14 @@ export class DriftScene {
     }
   }
 
+  /** Recolour a car and show / hide it (online tables use the first n cars, one per seat). */
+  setCar(k: number, paint: number, visible: boolean) {
+    const m = this.cars[k];
+    if (!m) return;
+    m.paint.color.setHex(paint);
+    m.root.visible = visible;
+  }
+
   resize(w: number, h: number) {
     this.renderer.setSize(w, h, false);
     this.cam.aspect = w / Math.max(1, h);
