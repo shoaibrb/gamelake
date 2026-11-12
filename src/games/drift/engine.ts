@@ -67,6 +67,12 @@ export type Car = {
   /** Best drift (points) and the number of wall hits this race. */
   best: number;
   crashes: number;
+  /** Seconds stuck (barely moving) or driving the wrong way, the drift's grace time, and after a reset,
+   *  seconds of "ghost" (no contacts) while the car gets going again. */
+  stuck: number;
+  wrongT: number;
+  dgrace: number;
+  ghost: number;
 };
 
 export type Ev =
@@ -75,7 +81,8 @@ export type Ev =
   | { t: "bank"; id: number; points: number; mult: number }
   | { t: "lost"; id: number; points: number }
   | { t: "lap"; id: number; lap: number }
-  | { t: "finish"; id: number; place: number };
+  | { t: "finish"; id: number; place: number }
+  | { t: "reset"; id: number };
 
 export type Race = { T: Track; cars: Car[]; time: number; ev: Ev[]; order: number[]; started: boolean; finished: number };
 
@@ -98,7 +105,7 @@ export function newCar(T: Track, id: number, k: number, spec: Spec): Car {
     id, spec, x: g.x, z: g.z, h: g.h, vx: 0, vz: 0, w: 0, steer: 0,
     ti: g.i, dist: -(T.len - T.S[g.i].s), lap: 0, lastS: T.S[g.i].s, done: null, off: 0, surf: "road",
     slip: 0, drifting: false, held: 0, combo: 0, mult: 1, idle: 0, score: 0,
-    nitro: 0.25, boosting: false, stun: 0, hit: 0, best: 0, crashes: 0,
+    nitro: 0.25, boosting: false, stun: 0, hit: 0, best: 0, crashes: 0, stuck: 0, wrongT: 0, dgrace: 0, ghost: 0,
   };
 }
 
@@ -144,53 +151,87 @@ export function stepCar(R: Race, c: Car, inp: Input, dt = STEP) {
   if (brk > 0) acc -= brk * (vl > 0.5 ? 26 : vl > -8 ? 6 : 0);
   acc -= vl * (0.012 + DRAG[c.surf]) + Math.sign(vl) * 0.4;
   vl += acc * dt;
-  // drift: starts with the Drift button (handbrake) and holds while you keep the throttle on and steer into it
-  const driftOn = live && vl > 9 && (inp.drift || (c.drifting && Math.abs(c.slip) > 0.14 && thr > 0.3 && Math.abs(c.steer) > 0.15));
-  // yaw: the steering turns the car; while drifting it turns harder and keeps rotating. The slide holds itself
-  // around 30-45 degrees: past that the tyres bite harder, so a drift doesn't become a spin by itself
-  const over = Math.max(0, Math.abs(c.slip) - 0.62);
-  const grip = driftOn ? (0.9 + over * 7) * g : (c.drifting ? 2.6 : 5.2) * g;
-  const yawTarget = c.steer * clamp(vl / 7, -1, 1) * (driftOn ? 2.0 : 1.35) * (1 / (1 + Math.max(0, vl - 20) / 55));
-  c.w += (yawTarget - c.w) * Math.min(1, dt * (driftOn ? 3.2 : 7.5));
-  if (inp.drift && vl > 9 && live) vl -= 3.5 * dt; // the handbrake scrubs a little speed
-  // engine and brakes act along the old heading; the world velocity keeps its direction while the car turns
+  // drift: the Drift button starts a slide (any speed above a jog); it holds while you keep the button, or keep
+  // steering with the gas on, and lets go a moment after you straighten up
+  const wantDrift = live && (inp.drift || (c.drifting && Math.abs(c.steer) > 0.12 && thr > 0.2));
+  if (wantDrift) c.dgrace = 0.25;
+  else c.dgrace = Math.max(0, c.dgrace - dt);
+  const driftOn = live && sp > 8 && (wantDrift || (c.drifting && c.dgrace > 0));
   c.vx = fx * vl + lx * vs;
   c.vz = fz * vl + lz * vs;
-  c.h = wrapA(c.h + c.w * dt);
-  const nfx = Math.sin(c.h);
-  const nfz = Math.cos(c.h);
-  const nlx = nfz;
-  const nlz = -nfx;
-  vl = c.vx * nfx + c.vz * nfz;
-  vs = c.vx * nlx + c.vz * nlz;
-  // the tyres pull the sideways velocity away (slowly while sliding), turning some of it forward
-  const sp0 = Math.hypot(vl, vs);
-  const keep = Math.exp(-grip * dt);
-  const lost = Math.abs(vs * (1 - keep));
-  vs *= keep;
-  // the tyres turn the car's speed into the new direction, scrubbing a little (more while sliding)
-  const sp1 = Math.hypot(vl, vs) || 1;
-  const kept = Math.max(0, sp0 - lost * (driftOn ? 0.32 : 0.08));
-  vl *= kept / sp1;
-  vs *= kept / sp1;
-  c.vx = nfx * vl + nlx * vs;
-  c.vz = nfz * vl + nlz * vs;
+  let delta = 0;
+  if (driftOn) {
+    // assisted slide: the steering bends the car's path (it carves the corner), and the body settles at a
+    // comfortable angle on the side you turn, so holding a drift is about steering, not wrestling the car
+    const spd0 = Math.hypot(c.vx, c.vz);
+    let vdir = Math.atan2(c.vx, c.vz);
+    // the path bends up to ~24 m/s² sideways (a tight drift line), less on a slippery surface
+    const carve = c.steer * Math.min(1.7, (24 * g) / Math.max(6, spd0)) * clamp(spd0 / 10, 0, 1);
+    // drift assist: the slide is drawn gently along the road ahead (and away from a wall it's heading for),
+    // so a held drift follows the bend; your steering decides the angle and how tight you go
+    const ahead = T.S[(c.ti + Math.round(6 + spd0 * 0.35)) % T.S.length];
+    const roadDir = Math.atan2(ahead.tx, ahead.tz);
+    const pull = clamp(wrapA(roadDir - vdir) * 1.6 + (loc.off / T.hw) * 0.35, -1.1, 1.1); // off: + = right of travel
+    vdir += (carve + pull * 0.75) * dt;
+    delta = wrapA(c.h - vdir);
+    const side = Math.abs(c.steer) > 0.12 ? Math.sign(c.steer) : Math.sign(delta) || 1;
+    const target = side * (0.42 + 0.24 * Math.abs(c.steer));
+    c.w = carve + (target - delta) * 5.5;
+    c.h = wrapA(c.h + c.w * dt);
+    // a slide scrubs a little speed (more at a bigger angle); the gas, already applied, keeps it going
+    const spd = Math.max(0, spd0 - (1.2 + Math.abs(delta) * 3.2) * dt);
+    c.vx = Math.sin(vdir) * spd;
+    c.vz = Math.cos(vdir) * spd;
+  } else {
+    // grip: the steering turns the car, the tyres pull the sideways velocity away and carry the speed round
+    const grip = (c.drifting || c.dgrace > 0 ? 3 : 5.4) * g;
+    const yawTarget = c.steer * clamp(vl / 7, -1, 1) * 1.35 * (1 / (1 + Math.max(0, vl - 20) / 55));
+    c.w += (yawTarget - c.w) * Math.min(1, dt * 7.5);
+    c.h = wrapA(c.h + c.w * dt);
+    const nfx = Math.sin(c.h);
+    const nfz = Math.cos(c.h);
+    const nlx = nfz;
+    const nlz = -nfx;
+    vl = c.vx * nfx + c.vz * nfz;
+    vs = c.vx * nlx + c.vz * nlz;
+    const sp0 = Math.hypot(vl, vs);
+    const keep = Math.exp(-grip * dt);
+    const lost = Math.abs(vs * (1 - keep));
+    vs *= keep;
+    const sp1 = Math.hypot(vl, vs) || 1;
+    const kept = Math.max(0, sp0 - lost * 0.08);
+    vl *= kept / sp1;
+    vs *= kept / sp1;
+    c.vx = nfx * vl + nlx * vs;
+    c.vz = nfz * vl + nlz * vs;
+  }
   c.x += c.vx * dt;
   c.z += c.vz * dt;
+  const speed = Math.hypot(c.vx, c.vz);
+  // slip: + when the car slides to its left (the nose points right of where it's going)
+  c.slip = speed > 3 ? wrapA(Math.atan2(c.vx, c.vz) - c.h) : 0;
 
-  // drift scoring
-  c.slip = sp > 3 ? Math.atan2(vs, Math.max(1, vl)) : 0;
+  // drift scoring: a combo carries on from bend to bend if you're sliding again within a second and a half
   const ang = Math.abs(c.slip);
-  c.drifting = driftOn && ang > 0.2 && sp > 11;
+  c.drifting = driftOn && ang > 0.15 && speed > 8;
   if (c.drifting && live) {
     c.held += dt;
     c.idle = 0;
-    c.mult = Math.min(5, 1 + Math.floor(c.held / 1.6));
-    c.combo += ang * sp * dt * 12;
-    c.nitro = Math.min(1, c.nitro + dt * ang * 0.22);
+    c.mult = Math.min(5, 1 + Math.floor(c.held / 1.1));
+    c.combo += ang * speed * dt * 14;
+    c.nitro = Math.min(1, c.nitro + dt * ang * 0.3);
   } else if (c.combo > 0) {
     c.idle += dt;
-    if (c.idle > 0.7) bank(R, c);
+    if (c.idle > 1.5) bank(R, c);
+  }
+  // stuck against a wall, or driving the wrong way for a while: back on the track, facing the right way
+  if (live) {
+    c.ghost = Math.max(0, c.ghost - dt);
+    const p = T.S[c.ti];
+    const along = (c.vx * p.tx + c.vz * p.tz) / Math.max(1, speed);
+    c.stuck = speed < 2.5 ? c.stuck + dt : Math.max(0, c.stuck - dt * 2);
+    c.wrongT = speed > 4 && along < -0.3 ? c.wrongT + dt : Math.max(0, c.wrongT - dt * 2);
+    if (c.stuck > 2.2 || c.wrongT > 3.5) respawn(R, c);
   }
   // walls
   const wall = T.wall;
@@ -241,6 +282,31 @@ export function stepCar(R: Race, c: Car, inp: Input, dt = STEP) {
   }
 }
 
+/** Put a car back on the road at its place on the track, facing the right way, rolling, briefly a ghost. */
+export function respawn(R: Race, c: Car) {
+  const T = R.T;
+  const p = T.S[(c.ti + 4) % T.S.length];
+  const off = clamp(c.off, -T.hw + 2.5, T.hw - 2.5) * 0.5;
+  c.x = p.x + p.nx * off;
+  c.z = p.z + p.nz * off;
+  c.h = Math.atan2(p.tx, p.tz);
+  c.vx = p.tx * 10;
+  c.vz = p.tz * 10;
+  c.w = 0;
+  c.steer = 0;
+  c.stun = 0;
+  c.stuck = 0;
+  c.wrongT = 0;
+  c.drifting = false;
+  c.dgrace = 0;
+  c.ghost = 1.6;
+  if (c.combo > 0) R.ev.push({ t: "lost", id: c.id, points: Math.round(c.combo * c.mult) });
+  c.combo = 0;
+  c.mult = 1;
+  c.held = 0;
+  R.ev.push({ t: "reset", id: c.id });
+}
+
 function bank(R: Race, c: Car) {
   if (c.combo <= 0) return;
   const pts = Math.round(c.combo * c.mult);
@@ -267,6 +333,7 @@ function crash(R: Race, c: Car, power: number) {
 
 /** Car-to-car contact: two circles per car, impulse with restitution, spin from where they touched. */
 export function collide(R: Race, a: Car, b: Car) {
+  if (a.ghost > 0 || b.ghost > 0) return;
   const ca = circles(a);
   const cb = circles(b);
   for (const p of ca) for (const q of cb) {
@@ -347,49 +414,53 @@ export function stepRace(R: Race, inputs: Input[], dt = STEP) {
 
 export type BotSkill = { pace: number; line: number; react: number; drift: number; mistakes: number };
 export const BOT_SKILL: Record<"easy" | "medium" | "hard", BotSkill> = {
-  easy: { pace: 0.8, line: 0.6, react: 0.6, drift: 0.4, mistakes: 0.02 },
-  medium: { pace: 0.9, line: 0.8, react: 0.8, drift: 0.7, mistakes: 0.008 },
-  hard: { pace: 0.98, line: 0.95, react: 1, drift: 0.9, mistakes: 0.003 },
+  easy: { pace: 0.5, line: 0.45, react: 0.7, drift: 0.6, mistakes: 0.012 },
+  medium: { pace: 0.66, line: 0.75, react: 0.9, drift: 0.8, mistakes: 0.005 },
+  hard: { pace: 0.8, line: 0.95, react: 1, drift: 1, mistakes: 0.002 },
 };
 
 export type Bot = { skill: BotSkill; lane: number; wobble: number; rand: () => number };
 
-/** A bot looks ahead along the track, aims for its lane, slows for the curvature ahead and drifts the tight ones. */
+/** A bot drives like a person would: it looks ahead along the road, aims for its lane, drifts the bends
+ *  (steering by where the car is going, as you do when you watch the screen) and holds back on the straights
+ *  by its skill. */
 export function botInput(R: Race, c: Car, b: Bot): Input {
   const T = R.T;
   const S = T.S;
   const n = S.length;
   const sp = speedOf(c);
-  const look = Math.round(8 + sp * 0.55);
-  const tgt = S[(c.ti + look) % n];
-  // the racing line: hug the inside of the corner ahead
-  let kAhead = 0;
-  for (let k = 10; k < 60; k += 5) kAhead += S[(c.ti + k) % n].k;
-  kAhead /= 10;
-  const inside = clamp(kAhead * 260, -1, 1) * (T.hw - 2) * b.skill.line;
-  const off = clamp(b.lane + inside, -T.hw + 1.5, T.hw - 1.5);
+  const tgt = S[(c.ti + Math.round(10 + sp * 0.5)) % n];
+  let kMax = 0;
+  let kSum = 0;
+  for (let k = 8; k < 44; k += 4) {
+    const kk = S[(c.ti + k) % n].k;
+    kMax = Math.max(kMax, Math.abs(kk));
+    kSum += kk;
+  }
+  // the racing line: a little to the inside of the bend ahead
+  // (cutting to the inside of a drifting bend proved slower than holding a lane: the drift already tightens the line)
+  const inside = 0 * kSum;
+  const off = clamp(b.lane * (1 - Math.abs(inside) / T.hw) + inside, -T.hw + 1.5, T.hw - 1.5);
   const tx = tgt.x + tgt.nx * off;
   const tz = tgt.z + tgt.nz * off;
   const want = Math.atan2(tx - c.x, tz - c.z);
-  let err = wrapA(want - c.h);
-  if (b.rand() < b.skill.mistakes) b.wobble = (b.rand() - 0.5) * 1.2;
+  const vdir = sp > 3 ? Math.atan2(c.vx, c.vz) : c.h;
+  let err = wrapA(want - (c.drifting ? vdir : c.h));
+  if (b.rand() < b.skill.mistakes) b.wobble = (b.rand() - 0.5) * 1.4;
   b.wobble *= 0.97;
-  err += b.wobble * 0.2;
-  // target speed from the sharpest bend coming up
-  let kMax = 0;
-  for (let k = 6; k < 40 + sp; k += 4) kMax = Math.max(kMax, Math.abs(S[(c.ti + k) % n].k));
-  const vMax = Math.sqrt(13 * c.spec.grip / Math.max(kMax, 1e-3)) * b.skill.pace;
-  const target = Math.min(c.spec.top * b.skill.pace, vMax);
-  const steer = clamp(err * 2.4 * b.skill.react + c.slip * -0.6, -1, 1);
-  // drift the bends: a tap of the handbrake on the way in, then throttle through
-  const bend = kMax > 1 / 70 && sp > 18;
-  const tap = bend && !c.drifting && Math.abs(err) > 0.08 && b.rand() < b.skill.drift * 0.3;
+  err += b.wobble * 0.25;
+  const bend = kMax > 1 / 70;
+  // how fast it dares to go: its pace on the straights, less into a tight bend it won't drift
+  const drifts = b.skill.drift > 0.5 || b.lane > 0 === b.rand() < b.skill.drift;
+  // into a bend: a drift speed that depends on skill, or the grip limit if it won't drift this one
+  const vMax = bend ? (drifts ? 56 * b.skill.pace - 8 : Math.sqrt((15 * c.spec.grip) / Math.max(kMax, 1e-3))) : c.spec.top;
+  const target = Math.min(c.spec.top * (0.5 + b.skill.pace * 0.6), vMax * (0.85 + b.skill.pace * 0.2));
   return {
-    steer,
-    throttle: c.drifting ? 0.75 : sp < target ? 1 : sp < target * 1.06 ? 0.3 : 0,
-    brake: sp > target * 1.15 && !c.drifting ? 0.8 : 0,
-    drift: tap,
-    nitro: c.nitro > 0.6 && kMax < 1 / 120,
+    steer: clamp(err * 2.2 * b.skill.react, -1, 1),
+    throttle: sp < target ? 1 : sp < target * 1.05 ? 0.4 : 0,
+    brake: sp > target * 1.15 ? 0.7 : 0,
+    drift: bend && drifts && sp > 15,
+    nitro: c.nitro > 0.55 && !bend,
   };
 }
 

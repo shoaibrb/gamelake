@@ -5,6 +5,7 @@
  * Nitro, boost on the straights, and keep off the walls and other cars: hits cost speed and your combo.
  * Physics in engine.ts, the circuit in track.ts, the 3D picture in scene.ts, the cars in car.ts.
  */
+const wrapA = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -12,7 +13,8 @@ import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, unlock } from "../shared/sfx";
+import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../shared/sfx";
+import { driftMusic, driftSfx, EngineSound } from "./audio";
 import { useEmbed } from "../shared/EmbedContext";
 import { OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
@@ -73,6 +75,7 @@ export function Drift({ locale }: { locale: Locale }) {
 
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const field = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
   const size = useTableSize(wrap, true);
@@ -95,6 +98,12 @@ export function Drift({ locale }: { locale: Locale }) {
     live: null as DriftLiveClient | null,
     liveRound: 0,
     quipAt: 0,
+    engine: null as EngineSound | null,
+    lastCount: -1,
+    cnt: 0,
+    wasBoost: false,
+    lastLap: 0,
+    musicAt: 0,
     teach: false,
     coached: false,
     lessonKey: "",
@@ -246,7 +255,7 @@ export function Drift({ locale }: { locale: Locale }) {
     for (let k = 0; k < 8; k++) gg.scene?.setCar(k, k === me ? 0xff2d6f : PAINTS[k % PAINTS.length], k < n);
     gg.sceneFor = "online";
     setStatus("count");
-    setCount(3);
+    setCnt(3);
     unlock();
     say("happy", o.go);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -342,6 +351,22 @@ export function Drift({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // a long press on the thumb pads must never start a text selection, the magnifier or the system menu
+  // (a native listener: React's touch listeners are passive, so they can't cancel it)
+  useEffect(() => {
+    const el = field.current;
+    if (!el) return;
+    const stop = (e: TouchEvent) => {
+      if ((e.target as HTMLElement).closest("[data-pad]")) e.preventDefault();
+    };
+    el.addEventListener("touchstart", stop, { passive: false });
+    el.addEventListener("touchmove", stop, { passive: false });
+    return () => {
+      el.removeEventListener("touchstart", stop);
+      el.removeEventListener("touchmove", stop);
+    };
+  }, []);
+
   // test hook
   useEffect(() => {
     const w = window as unknown as { __GL_TEST__?: boolean; __drift?: () => unknown };
@@ -380,19 +405,28 @@ export function Drift({ locale }: { locale: Locale }) {
         const left = Math.ceil((lc.snap.t0 - lc.serverNow(now)) / 1000);
         if (left > 0) {
           if (gg.status !== "count") setStatus("count");
-          setCount(Math.min(3, left));
+          setCnt(Math.min(3, left));
         } else if (gg.status !== "racing") {
           R.started = true;
           setStatus("racing");
-          setCount(0);
+          setCnt(0);
         }
       } else if (gg.status === "count" && gg.mode !== "online") {
         const left = 3 - Math.floor((now - gg.countAt) / 1000);
         if (left <= 0) {
           R.started = true;
           setStatus("racing");
-          setCount(0);
-        } else setCount(left);
+          setCnt(0);
+        } else setCnt(left);
+      }
+      // countdown beeps (3, 2, 1, GO)
+      {
+        const cNow = gg.status === "count" ? gg.cnt : gg.status === "racing" ? 0 : -1;
+        if (cNow !== gg.lastCount) {
+          if (cNow > 0) driftSfx.count(false);
+          else if (cNow === 0 && gg.lastCount > 0) driftSfx.count(true);
+          gg.lastCount = cNow;
+        }
       }
       if (gg.status === "count" || gg.status === "racing" || gg.status === "over") {
         gg.acc += dt;
@@ -418,13 +452,22 @@ export function Drift({ locale }: { locale: Locale }) {
           for (const e of R.ev) {
             if (e.t === "bank" && e.id === gg.me) {
               setPop({ text: `+${e.points.toLocaleString()}${e.mult > 1 ? ` ×${e.mult}` : ""}`, good: true, key: now });
+              driftSfx.bank(e.mult);
               if (e.points > 1500 && now - gg.quipAt > 3000) say("happy", pick(t.quips.drift));
             } else if (e.t === "lost" && e.id === gg.me) {
               setPop({ text: t.lost, good: false, key: now });
+              driftSfx.lost();
               haptic(30);
             } else if ((e.t === "wall" && e.id === gg.me) || (e.t === "bump" && (e.a === gg.me || e.b === gg.me) && e.power > 7)) {
               haptic(e.t === "wall" ? [30, 20, 30] : 20);
+              if (e.t === "wall") driftSfx.wall(e.power);
+              else driftSfx.bump(e.power);
               if (now - gg.quipAt > 2500) say("nervous", pick(t.quips.crash));
+            } else if (e.t === "reset" && e.id === gg.me) {
+              driftSfx.reset();
+              haptic(20);
+            } else if (e.t === "lap" && e.id === gg.me && e.lap > 0) {
+              driftSfx.lap();
             } else if (e.t === "finish" && e.id === gg.me) {
               finishRef.current(e.place);
             }
@@ -444,6 +487,23 @@ export function Drift({ locale }: { locale: Locale }) {
           sc.resize(w, h);
         }
         sc.update(R, gg.me, dt);
+        // engine, tyres and the music's energy follow the player's car
+        const mc = R.cars[gg.me];
+        if (mc && gg.status === "ready") {
+          gg.engine?.stop();
+        } else if (mc) {
+          const sp = Math.hypot(mc.vx, mc.vz);
+          const inp = gg.status === "racing" && mc.done === null ? playerInput() : null;
+          const slide = mc.drifting ? Math.min(1, Math.abs(mc.slip) / 0.6) : Math.max(0, Math.abs(mc.slip) - 0.2) * 1.5;
+          if (!gg.engine) gg.engine = new EngineSound();
+          gg.engine.update(sp, inp ? inp.throttle : 0, sp > 6 ? slide : 0, mc.boosting, gg.status === "racing" || gg.status === "over");
+          if (mc.boosting && !gg.wasBoost) driftSfx.boost();
+          gg.wasBoost = mc.boosting;
+          if (now - gg.musicAt > 250) {
+            gg.musicAt = now;
+            setMusicIntensity(gg.status === "racing" ? Math.min(1, (mc.drifting ? 0.55 : 0.15) + (mc.boosting ? 0.4 : 0) + mc.mult * 0.06) : 0);
+          }
+        }
         sc.render();
       }
       if (now - hudAt > 90) {
@@ -456,13 +516,44 @@ export function Drift({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const setCnt = (n: number) => {
+    g.current.cnt = n;
+    setCount(n);
+  };
+
+  useEffect(() => {
+    setMusicTrack(driftMusic);
+    const gg = g.current;
+    return () => {
+      setMusicTrack(null);
+      gg.engine?.stop();
+      gg.engine = null;
+    };
+  }, []);
+
   const playerInput = (): Input => {
     const gg = g.current;
     const k = gg.keys;
     const p = gg.pads;
-    const steer = (k.left || p.left ? 1 : 0) - (k.right || p.right ? 1 : 0);
+    let steer = (k.left || p.left ? 1 : 0) - (k.right || p.right ? 1 : 0);
     const gas = gg.touch ? (k.down ? 0 : 1) : k.up ? 1 : 0;
-    return { steer, throttle: gas, brake: k.down ? 1 : 0, drift: k.drift || p.drift, nitro: k.nitro || p.nitro };
+    let drift = k.drift || p.drift;
+    // phone assist: thumbs only press on/off arrows, so the car follows the road by itself, the arrows
+    // steer on top of that, and holding a bend's arrow at speed starts a drift (no Drift button needed)
+    const R = gg.R;
+    const c = R?.cars[gg.me];
+    if (gg.touch && R && c && c.done === null) {
+      const S = R.T.S;
+      const sp = Math.hypot(c.vx, c.vz);
+      const vdir = sp > 3 ? Math.atan2(c.vx, c.vz) : c.h;
+      const ahead = S[(c.ti + Math.round(8 + sp * 0.45)) % S.length];
+      const bend = wrapA(Math.atan2(ahead.tx, ahead.tz) - vdir);
+      // steering help that follows the road (c.off: + = right of travel); the arrows add to it
+      const auto = Math.max(-1, Math.min(1, bend * 1.6 + (c.off / R.T.hw) * 0.5));
+      if (steer !== 0 && sp > 16 && Math.sign(bend) === steer && Math.abs(bend) > 0.22) drift = true;
+      steer = steer !== 0 ? Math.max(-1, Math.min(1, auto * 0.6 + steer * 0.6)) : auto;
+    }
+    return { steer, throttle: gas, brake: k.down ? 1 : 0, drift, nitro: k.nitro || p.nitro };
   };
 
   const teachTick = (R: Race) => {
@@ -498,7 +589,7 @@ export function Drift({ locale }: { locale: Locale }) {
     gg.acc = 0;
     gg.last = performance.now();
     setStatus("count");
-    setCount(3);
+    setCnt(3);
   };
   const startRef = useRef(start);
   startRef.current = start;
@@ -621,7 +712,13 @@ export function Drift({ locale }: { locale: Locale }) {
       below={online ? <OnlineBar table={table} locale={locale} colors={["#ff2d6f", "#3ef0ff"]} showTurn={false} /> : undefined}
     >
       <div ref={wrap} className={s.wrap}>
-        <div className={s.field} style={{ height: fieldH }} data-phone={phone ? "" : undefined}>
+        <div
+          className={s.field}
+          style={{ height: fieldH }}
+          data-phone={phone ? "" : undefined}
+          ref={field}
+          onContextMenu={(e) => e.preventDefault()}
+        >
           <canvas ref={canvas} className={s.canvas} role="img" aria-label={hud ? `${t.cPlace} ${hud.place}/${hud.total}, ${t.lap} ${hud.lap}/${LAPS}` : t.tapStart} />
           {failed && <div className={s.fail}>WebGL</div>}
           {hud && (
@@ -694,18 +791,18 @@ export function Drift({ locale }: { locale: Locale }) {
           {touch && (status === "racing" || status === "count") && (
             <div className={s.pads}>
               <div className={s.side}>
-                <button type="button" className={s.pad} aria-label="◀" onPointerDown={pad("left", true)} onPointerUp={pad("left", false)} onPointerCancel={pad("left", false)} onContextMenu={(e) => e.preventDefault()}>
+                <button type="button" data-pad="" className={s.pad} aria-label="◀" onPointerDown={pad("left", true)} onPointerUp={pad("left", false)} onPointerCancel={pad("left", false)} onContextMenu={(e) => e.preventDefault()}>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
                 </button>
-                <button type="button" className={s.pad} aria-label="▶" onPointerDown={pad("right", true)} onPointerUp={pad("right", false)} onPointerCancel={pad("right", false)} onContextMenu={(e) => e.preventDefault()}>
+                <button type="button" data-pad="" className={s.pad} aria-label="▶" onPointerDown={pad("right", true)} onPointerUp={pad("right", false)} onPointerCancel={pad("right", false)} onContextMenu={(e) => e.preventDefault()}>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
                 </button>
               </div>
               <div className={s.side}>
-                <button type="button" className={`${s.pad} ${s.word}`} onPointerDown={pad("drift", true)} onPointerUp={pad("drift", false)} onPointerCancel={pad("drift", false)} onContextMenu={(e) => e.preventDefault()}>
+                <button type="button" data-pad="" className={`${s.pad} ${s.word}`} onPointerDown={pad("drift", true)} onPointerUp={pad("drift", false)} onPointerCancel={pad("drift", false)} onContextMenu={(e) => e.preventDefault()}>
                   {t.drift}
                 </button>
-                <button type="button" className={`${s.pad} ${s.word} ${s.boost}`} disabled={!hud || hud.nitro < 0.05} onPointerDown={pad("nitro", true)} onPointerUp={pad("nitro", false)} onPointerCancel={pad("nitro", false)} onContextMenu={(e) => e.preventDefault()}>
+                <button type="button" data-pad="" className={`${s.pad} ${s.word} ${s.boost}`} disabled={!hud || hud.nitro < 0.05} onPointerDown={pad("nitro", true)} onPointerUp={pad("nitro", false)} onPointerCancel={pad("nitro", false)} onContextMenu={(e) => e.preventDefault()}>
                   {t.boost}
                 </button>
               </div>

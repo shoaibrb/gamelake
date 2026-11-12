@@ -41,7 +41,7 @@ const ord = {
 
 export const driftStrings: Record<Locale, DriftStrings> = {
   en: {
-    help: "Gas is automatic. Steer with ◀ ▶, hold Drift as you turn into a bend and keep steering into it to slide through. Drifting fills your Nitro: tap Boost on a straight. Walls and other cars cost you speed and your combo. Two laps, eight cars: finish first.",
+    help: "Gas is automatic and the car follows the road. Hold ◀ or ▶ into a bend to drift through it (Drift starts a slide anywhere). Drifting fills your Nitro: tap Boost on a straight. Walls and other cars cost you speed and your combo. Two laps, eight cars: finish first.",
     helpDesk: "↑ gas, ↓ brake, ← → steer. Hold Space to drift into a bend and keep steering into it; Shift fires your Nitro, which drifting fills. Walls and other cars cost you speed and your combo. Two laps, eight cars: finish first.",
     tapStart: "Tap to start",
     keyStart: "Press Enter or click to start",
@@ -81,7 +81,7 @@ export const driftStrings: Record<Locale, DriftStrings> = {
     },
   },
   es: {
-    help: "El acelerador va solo. Gira con ◀ ▶, mantén Derrape al entrar en la curva y sigue girando hacia ella para deslizarte. Derrapar llena tu nitro: pulsa Turbo en las rectas. Los muros y los demás coches te cuestan velocidad y el combo. Dos vueltas, ocho coches: llega el primero.",
+    help: "El acelerador va solo y el coche sigue la carretera. Mantén ◀ o ▶ hacia la curva para cruzarla derrapando (Derrape empieza un derrape en cualquier sitio). Derrapar llena tu nitro: pulsa Turbo en las rectas. Los muros y los demás coches te cuestan velocidad y el combo. Dos vueltas, ocho coches: llega el primero.",
     helpDesk: "↑ acelerar, ↓ frenar, ← → girar. Mantén Espacio para derrapar al entrar en la curva y sigue girando hacia ella; Mayús lanza el nitro, que se llena derrapando. Los muros y los demás coches te cuestan velocidad y el combo. Dos vueltas, ocho coches: llega el primero.",
     tapStart: "Toca para empezar",
     keyStart: "Pulsa Intro o haz clic para empezar",
@@ -121,7 +121,7 @@ export const driftStrings: Record<Locale, DriftStrings> = {
     },
   },
   pt: {
-    help: "O acelerador é automático. Vire com ◀ ▶, segure Drift ao entrar na curva e continue virando para ela para deslizar. Fazer drift enche o nitro: toque em Turbo nas retas. Muros e outros carros custam velocidade e o combo. Duas voltas, oito carros: chegue em primeiro.",
+    help: "O acelerador é automático e o carro segue a pista. Segure ◀ ou ▶ para o lado da curva para fazê-la de drift (Drift começa uma derrapagem em qualquer lugar). Fazer drift enche o nitro: toque em Turbo nas retas. Muros e outros carros custam velocidade e o combo. Duas voltas, oito carros: chegue em primeiro.",
     helpDesk: "↑ acelerar, ↓ frear, ← → virar. Segure Espaço para fazer drift ao entrar na curva e continue virando para ela; Shift solta o nitro, que enche com o drift. Muros e outros carros custam velocidade e o combo. Duas voltas, oito carros: chegue em primeiro.",
     tapStart: "Toque para começar",
     keyStart: "Aperte Enter ou clique para começar",
@@ -161,7 +161,7 @@ export const driftStrings: Record<Locale, DriftStrings> = {
     },
   },
   tr: {
-    help: "Gaz otomatik. ◀ ▶ ile direksiyonu çevir, virajı dönerken Drift'i basılı tut ve kaymak için virajın içine doğru çevirmeye devam et. Drift yapmak nitronu doldurur: düzlüklerde Turbo'ya dokun. Duvarlar ve diğer arabalar hızına ve kombona mal olur. İki tur, sekiz araba: birinci bitir.",
+    help: "Gaz otomatik ve araba yolu kendisi takip eder. Virajı drift ile geçmek için ◀ veya ▶'yi virajın yönüne basılı tut (Drift her yerde kaymayı başlatır). Drift yapmak nitronu doldurur: düzlüklerde Turbo'ya dokun. Duvarlar ve diğer arabalar hızına ve kombona mal olur. İki tur, sekiz araba: birinci bitir.",
     helpDesk: "↑ gaz, ↓ fren, ← → direksiyon. Virajı dönerken Space'i basılı tutarak drift yap ve virajın içine doğru çevirmeye devam et; Shift nitroyu ateşler, nitro drift yaptıkça dolar. Duvarlar ve diğer arabalar hızına ve kombona mal olur. İki tur, sekiz araba: birinci bitir.",
     tapStart: "Başlamak için dokun",
     keyStart: "Başlamak için Enter'a bas ya da tıkla",
@@ -201,7 +201,7 @@ export const driftStrings: Record<Locale, DriftStrings> = {
     },
   },
   fr: {
-    help: "L'accélérateur est automatique. Tournez avec ◀ ▶, maintenez Drift en entrant dans le virage et continuez à braquer vers l'intérieur pour glisser. Drifter remplit votre nitro : touchez Turbo dans les lignes droites. Les murs et les autres voitures vous coûtent de la vitesse et votre combo. Deux tours, huit voitures : finissez premier.",
+    help: "L'accélérateur est automatique et la voiture suit la route. Maintenez ◀ ou ▶ vers le virage pour le passer en drift (Drift lance une glisse n'importe où). Drifter remplit votre nitro : touchez Turbo dans les lignes droites. Les murs et les autres voitures vous coûtent de la vitesse et votre combo. Deux tours, huit voitures : finissez premier.",
     helpDesk: "↑ accélérer, ↓ freiner, ← → tourner. Maintenez Espace pour drifter en entrant dans le virage et continuez à braquer ; Maj déclenche la nitro, qui se remplit en driftant. Les murs et les autres voitures vous coûtent de la vitesse et votre combo. Deux tours, huit voitures : finissez premier.",
     tapStart: "Touchez pour commencer",
     keyStart: "Appuyez sur Entrée ou cliquez pour commencer",
@@ -241,7 +241,7 @@ export const driftStrings: Record<Locale, DriftStrings> = {
     },
   },
   de: {
-    help: "Gas gibt das Auto selbst. Lenk mit ◀ ▶, halt Drift beim Einlenken in die Kurve und lenk weiter hinein, um durchzurutschen. Driften füllt dein Nitro: tipp auf den Geraden auf Boost. Wände und andere Autos kosten dich Tempo und deine Kombo. Zwei Runden, acht Autos: komm als Erster ins Ziel.",
+    help: "Gas gibt das Auto selbst, und es folgt der Straße. Halt ◀ oder ▶ in die Kurve, um sie im Drift zu nehmen (Drift startet überall einen Slide). Driften füllt dein Nitro: tipp auf den Geraden auf Boost. Wände und andere Autos kosten dich Tempo und deine Kombo. Zwei Runden, acht Autos: komm als Erster ins Ziel.",
     helpDesk: "↑ Gas, ↓ Bremse, ← → lenken. Halt die Leertaste, um in die Kurve zu driften, und lenk weiter hinein; Umschalt zündet dein Nitro, das sich beim Driften füllt. Wände und andere Autos kosten dich Tempo und deine Kombo. Zwei Runden, acht Autos: komm als Erster ins Ziel.",
     tapStart: "Tippen zum Starten",
     keyStart: "Enter drücken oder klicken zum Starten",
@@ -281,7 +281,7 @@ export const driftStrings: Record<Locale, DriftStrings> = {
     },
   },
   it: {
-    help: "L'acceleratore è automatico. Sterza con ◀ ▶, tieni premuto Drift mentre entri in curva e continua a sterzare verso l'interno per scivolare. Il drift riempie il nitro: tocca Turbo sui rettilinei. Muri e altre auto ti costano velocità e combo. Due giri, otto auto: arriva primo.",
+    help: "L'acceleratore è automatico e l'auto segue la strada. Tieni premuto ◀ o ▶ verso la curva per farla in drift (Drift avvia una sbandata ovunque). Il drift riempie il nitro: tocca Turbo sui rettilinei. Muri e altre auto ti costano velocità e combo. Due giri, otto auto: arriva primo.",
     helpDesk: "↑ gas, ↓ freno, ← → sterzo. Tieni premuto Spazio per entrare in drift in curva e continua a sterzare verso l'interno; Maiusc accende il nitro, che si riempie col drift. Muri e altre auto ti costano velocità e combo. Due giri, otto auto: arriva primo.",
     tapStart: "Tocca per iniziare",
     keyStart: "Premi Invio o fai clic per iniziare",
@@ -321,7 +321,7 @@ export const driftStrings: Record<Locale, DriftStrings> = {
     },
   },
   pl: {
-    help: "Gaz działa sam. Skręcaj ◀ ▶, przytrzymaj Drift, wchodząc w zakręt, i dalej skręcaj do środka, żeby przejechać bokiem. Drift napełnia nitro: na prostych dotknij Turbo. Ściany i inne auta kosztują cię prędkość i combo. Dwa okrążenia, osiem aut: dojedź pierwszy.",
+    help: "Gaz działa sam, a auto trzyma się drogi. Przytrzymaj ◀ albo ▶ w stronę zakrętu, żeby przejechać go bokiem (Drift zaczyna poślizg w każdym miejscu). Drift napełnia nitro: na prostych dotknij Turbo. Ściany i inne auta kosztują cię prędkość i combo. Dwa okrążenia, osiem aut: dojedź pierwszy.",
     helpDesk: "↑ gaz, ↓ hamulec, ← → skręt. Przytrzymaj spację, żeby wejść w zakręt driftem, i dalej skręcaj do środka; Shift odpala nitro, które napełnia się podczas driftu. Ściany i inne auta kosztują cię prędkość i combo. Dwa okrążenia, osiem aut: dojedź pierwszy.",
     tapStart: "Dotknij, żeby zacząć",
     keyStart: "Naciśnij Enter albo kliknij, żeby zacząć",

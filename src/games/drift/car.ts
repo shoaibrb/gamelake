@@ -11,7 +11,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 
 export type Body = "gt" | "hatch" | "muscle";
 
-type Shape = {
+export type Shape = {
   /** Half length, half width. */
   hl: number;
   hw: number;
@@ -67,19 +67,21 @@ function loft(N: number, M: number, z: (i: number) => number, ring: (i: number, 
     const d = (i + 1) * M + ((j + 1) % M);
     idx.push(a, b, c, b, d, c);
   }
-  // caps
-  for (const [i, flip] of [[0, true], [N - 1, false]] as const) {
+  // caps: their own copies of the end rings, so the bumper faces get flat normals instead of smearing the flanks
+  for (const [i, flip] of [[0, false], [N - 1, true]] as const) {
     let cx = 0;
     let cy = 0;
     for (let j = 0; j < M; j++) {
       cx += pos[(i * M + j) * 3];
       cy += pos[(i * M + j) * 3 + 1];
     }
+    const base = pos.length / 3;
+    for (let j = 0; j < M; j++) pos.push(pos[(i * M + j) * 3], pos[(i * M + j) * 3 + 1], pos[(i * M + j) * 3 + 2]);
     const k = pos.length / 3;
     pos.push(cx / M, cy / M, pos[i * M * 3 + 2]);
     for (let j = 0; j < M; j++) {
-      const a = i * M + j;
-      const b = i * M + ((j + 1) % M);
+      const a = base + j;
+      const b = base + ((j + 1) % M);
       if (flip) idx.push(k, a, b);
       else idx.push(k, b, a);
     }
@@ -91,41 +93,66 @@ function loft(N: number, M: number, z: (i: number) => number, ring: (i: number, 
   return g;
 }
 
-/** The body shell: hood, flanks, wheel arches, rounded nose and tail. */
+/** The body's outline at a point along the car: half width, top and underside. The nose and tail are
+ *  rounded off in plan (a corner radius, not a point) and over the top edge, so the ends are real bumpers. */
+export function section(S: Shape, z: number): { pw: number; top: number; bot: number } {
+  const az = Math.abs(z);
+  const rc = 0.42; // plan corner radius at the four corners
+  const dz = az - (S.hl - rc);
+  let pw = S.hw * (1 - 0.035 * (az / S.hl) ** 2);
+  if (dz > 0) pw -= rc - Math.sqrt(Math.max(0, rc * rc - dz * dz));
+  // top line: deck at the back, belt in the middle, sloping down the bonnet to the nose
+  let top = z < 0 ? lerp(S.belt, S.deck, smooth(0, S.hl, -z)) : lerp(S.belt, S.nose, smooth(S.hl * 0.2, S.hl, z) ** 1.4);
+  // the top edge rounds over into the bumper face
+  const rv = 0.16;
+  const dv = az - (S.hl - rv);
+  if (dv > 0) top -= rv - Math.sqrt(Math.max(0, rv * rv - dv * dv));
+  // underside: ground clearance, rising a little at the very ends (approach angle), and into the wheel arches
+  let bot = S.bot + 0.06 * smooth(S.hl - 0.35, S.hl, az);
+  for (const wz of S.wz) {
+    const d = Math.abs(z - wz);
+    const r = S.wr + 0.08;
+    if (d < r) bot = Math.max(bot, S.wr * 0.98 + Math.sqrt(r * r - d * d) * 0.92);
+  }
+  bot = Math.min(bot, top - 0.14);
+  return { pw, top, bot };
+}
+
+/** How much the fender must rise above the body line at z to clear the tyre under it (smooth bell). */
+function fender(S: Shape, z: number, top: number): number {
+  let lift = 0;
+  for (const wz of S.wz) {
+    const d = Math.abs(z - wz) / (S.wr + 0.3);
+    if (d >= 1) continue;
+    const need = S.wr * 2 + 0.09 - top;
+    if (need > 0) lift = Math.max(lift, need * (0.5 + 0.5 * Math.cos(Math.PI * d)));
+  }
+  return lift;
+}
+
+/** The body shell: bonnet, flanks, wheel arches, rounded nose and tail. */
 function bodyGeo(S: Shape): THREE.BufferGeometry {
-  const N = 72;
-  const M = 40;
+  const N = 90;
+  const M = 44;
   const zs = (i: number) => {
     const u = i / (N - 1);
-    // more rings near the ends so the nose and tail round off smoothly
+    // more rings near the ends so the corners round off smoothly
     const v = 0.5 - 0.5 * Math.cos(Math.PI * u);
-    return lerp(-S.hl, S.hl, v * 0.8 + u * 0.2);
+    return lerp(-S.hl, S.hl, v * 0.7 + u * 0.3);
   };
   return loft(N, M, zs, (i, j) => {
     const z = zs(i);
-    const e = Math.abs(z) / S.hl; // 0 middle … 1 ends
-    // plan: full width in the middle, rounded at the corners
-    const endR = 0.16;
-    const over = Math.max(0, e - (1 - endR)) / endR;
-    const pw = S.hw * (1 - 0.06 * e * e) * Math.sqrt(Math.max(0.02, 1 - over * over));
-    // top line: deck at the back, belt in the middle, falling to the nose
-    let top = z < 0 ? lerp(S.belt, S.deck, smooth(0, S.hl, -z)) : lerp(S.belt, S.nose, smooth(S.hl * 0.25, S.hl, z) ** 1.3);
-    top -= 0.06 * Math.max(0, over) ** 2;
-    // bottom: ground clearance, raised into wheel arches and a little at the ends
-    let bot = S.bot + 0.12 * smooth(0.8, 1, e);
-    for (const wz of S.wz) {
-      const d = Math.abs(z - wz);
-      const r = S.wr + 0.07;
-      if (d < r) bot = Math.max(bot, S.wr * 0.95 + Math.sqrt(r * r - d * d) * 0.95);
-    }
-    bot = Math.min(bot, top - 0.12);
+    const { pw, top, bot } = section(S, z);
     const a = (j / M) * Math.PI * 2;
     const [cx, cy] = se(a, 6);
     const mid = (top + bot) / 2;
     const h = (top - bot) / 2;
     // tumblehome: the upper flank leans in a little
     const lean = 1 - 0.07 * Math.max(0, cy);
-    return [cx * pw * lean, mid + cy * h];
+    // wheel-arch fenders: the outer part of the bonnet and deck swells over each tyre
+    let y = mid + cy * h;
+    if (cy > 0) y += fender(S, z, top) * smooth(0.35, 0.8, Math.abs(cx)) * cy;
+    return [cx * pw * lean, y];
   });
 }
 
@@ -136,7 +163,7 @@ function cabinGeo(S: Shape): THREE.BufferGeometry {
   const z0 = S.rw;
   const z1 = S.ws;
   const zs = (i: number) => lerp(z0, z1, i / (N - 1));
-  const beltAt = (z: number) => (z < 0 ? lerp(S.belt, S.deck, smooth(0, S.hl, -z)) : lerp(S.belt, S.nose, smooth(S.hl * 0.25, S.hl, z) ** 1.3));
+  const beltAt = (z: number) => section(S, z).top;
   const g = loft(N, M, zs, (i, j) => {
     const z = zs(i);
     const base = beltAt(z) - 0.04;
@@ -271,32 +298,52 @@ export function buildCar(look: CarLook): CarMesh {
     sk.position.set(s * (S.hw - 0.03), S.bot + 0.05, (S.wz[0] + S.wz[1]) / 2);
     root.add(sk);
   }
-  const split = new THREE.Mesh(new THREE.BoxGeometry(S.hw * 1.5, 0.04, 0.22), black);
-  split.position.set(0, S.bot + 0.06, S.hl - 0.32);
+  // front: the bumper face is the flat end of the body, so the parts sit on it
+  const F = section(S, S.hl - 0.02);
+  const faceW = F.pw * 2;
+  const split = new THREE.Mesh(new THREE.BoxGeometry(faceW * 0.92, 0.035, 0.26), black);
+  split.position.set(0, F.bot + 0.02, S.hl - 0.08);
   root.add(split);
-  // grille / intake
-  const gr = new THREE.Mesh(new THREE.BoxGeometry(S.hw * 1.45, 0.14, 0.1), trim);
-  gr.position.set(0, S.bot + 0.16, S.hl - 0.1);
+  // lower intake: a dark mesh opening with a thin frame
+  const gr = new THREE.Mesh(new THREE.BoxGeometry(faceW * 0.62, Math.max(0.08, (F.top - F.bot) * 0.38), 0.04), black);
+  gr.position.set(0, F.bot + (F.top - F.bot) * 0.32, S.hl + 0.005);
   root.add(gr);
-  // headlights: slim angled units at the nose corners, plus a light bar
-  for (const s of [-1, 1]) {
-    const hl = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.05, 0.12), head);
-    hl.position.set(s * (S.hw * 0.62), S.nose - 0.08, S.hl - 0.16);
-    hl.rotation.y = s * 0.32;
-    hl.rotation.x = -0.25;
-    root.add(hl);
+  for (const sx of [-1, 1]) {
+    // side intakes at the corners
+    const si = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.08, 0.04), trim);
+    si.position.set(sx * faceW * 0.38, F.bot + 0.08, S.hl - 0.03);
+    root.add(si);
   }
-  // tail: full-width light bar and a dark diffuser with two exhausts
-  const tail = new THREE.Mesh(new THREE.BoxGeometry(S.hw * 1.72, 0.06, 0.05), brake);
-  tail.position.set(0, S.deck - 0.12, -S.hl + 0.03);
+  // headlights: slim units set into the bonnet's leading slope, following its angle
+  const zH = S.hl - 0.24;
+  const H = section(S, zH);
+  const H2 = section(S, zH + 0.1);
+  const slope = Math.atan2(H.top - H2.top, 0.1);
+  for (const sx of [-1, 1]) {
+    const lens = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.035, 0.16), head);
+    lens.position.set(sx * (H.pw - 0.26), H.top - 0.004, zH);
+    lens.rotation.set(slope, sx * 0.18, 0);
+    root.add(lens);
+    const housing = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.03, 0.2), black);
+    housing.position.set(sx * (H.pw - 0.26), H.top - 0.016, zH);
+    housing.rotation.copy(lens.rotation);
+    root.add(housing);
+  }
+  // tail: two slim lamps joined by a thin bar, a dark diffuser with two exhausts
+  const B = section(S, -S.hl + 0.03);
+  const tail = new THREE.Mesh(new THREE.BoxGeometry(B.pw * 1.7, 0.035, 0.03), brake);
+  tail.position.set(0, B.top - 0.07, -S.hl - 0.03);
   root.add(tail);
-  const diff = new THREE.Mesh(new THREE.BoxGeometry(S.hw * 1.5, 0.14, 0.2), black);
-  diff.position.set(0, S.bot + 0.06, -S.hl + 0.12);
+  const tailBand = new THREE.Mesh(new THREE.BoxGeometry(B.pw * 1.86, 0.11, 0.02), black);
+  tailBand.position.set(0, B.top - 0.07, -S.hl - 0.015);
+  root.add(tailBand);
+  const diff = new THREE.Mesh(new THREE.BoxGeometry(B.pw * 1.5, 0.12, 0.22), black);
+  diff.position.set(0, B.bot + 0.04, -S.hl + 0.1);
   root.add(diff);
-  for (const s of [-1, 1]) {
-    const ex = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.14, 16), chrome);
+  for (const sx of [-1, 1]) {
+    const ex = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.042, 0.12, 16, 1, true), chrome);
     ex.rotation.x = Math.PI / 2;
-    ex.position.set(s * 0.32, S.bot + 0.08, -S.hl + 0.02);
+    ex.position.set(sx * 0.34, B.bot + 0.07, -S.hl + 0.01);
     root.add(ex);
   }
   // mirrors
@@ -324,9 +371,29 @@ export function buildCar(look: CarLook): CarMesh {
   // accent stripe over the car
   if (look.accent !== undefined) {
     const am = new THREE.MeshPhysicalMaterial({ color: look.accent, roughness: 0.3, clearcoat: 1 });
-    const st = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.012, S.hl * 0.9), am);
-    st.position.set(0.18, S.belt + 0.005, S.hl * 0.52);
-    root.add(st);
+    // two stripes laid on the bonnet, following its slope down to the nose
+    for (const sx of [-0.13, 0.13]) {
+      const pos: number[] = [];
+      const z0 = S.ws + 0.08;
+      const z1 = S.hl - 0.1;
+      const n = 14;
+      for (let k = 0; k <= n; k++) {
+        const z = lerp(z0, z1, k / n);
+        const y = section(S, z).top + 0.014;
+        pos.push(sx - 0.075, y, z, sx + 0.075, y, z);
+      }
+      const idx: number[] = [];
+      for (let k = 0; k < n; k++) {
+        const a0 = k * 2;
+        idx.push(a0, a0 + 2, a0 + 1, a0 + 1, a0 + 2, a0 + 3);
+      }
+      const gg = new THREE.BufferGeometry();
+      gg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      gg.setIndex(idx);
+      gg.computeVertexNormals();
+      const st = new THREE.Mesh(gg, am);
+      root.add(st);
+    }
   }
   // wheels
   const steer: THREE.Object3D[] = [];

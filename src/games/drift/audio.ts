@@ -1,0 +1,242 @@
+/**
+ * Drift Racing's own sounds and music, synthesized (nothing to download).
+ * Effects: a running engine whose pitch follows the revs through the gears, tyre squeal that grows with
+ * the slide angle, a metal crunch off walls, a thump between cars, the nitro whoosh, a chime that climbs
+ * with the combo multiplier when a drift is banked, countdown beeps and a lap chime.
+ * Music: a night-drive synthwave track (A minor, 126–138 BPM): four-on-the-floor kick, snare on 2 and 4,
+ * sixteenth hats, a pumping offbeat bass, a rolling arpeggio, and a lead that comes in while you drift or
+ * boost (`setMusicIntensity`).
+ * Mute and the music switch are the shared ones (../shared/sfx).
+ */
+import { sfxOut, type MusicTrack } from "../shared/sfx";
+import { hiss, noiseBuffer, osc } from "../shared/synth";
+
+/* ---------------- one-shot effects ---------------- */
+
+export const driftSfx = {
+  /** Countdown: three short beeps, then a higher long one for GO. */
+  count(go: boolean) {
+    osc({ f: go ? 1318.5 : 659.25, dur: go ? 0.5 : 0.16, type: "square", vol: 0.05, lp: 3200 });
+    osc({ f: go ? 659.25 : 329.6, dur: go ? 0.5 : 0.16, type: "sine", vol: 0.06 });
+  },
+  /** Into a wall: a metal crunch, heavier the harder the hit (power in m/s). */
+  wall(power: number) {
+    const p = Math.max(0, Math.min(1, power / 25));
+    osc({ f: 120, to: 45, dur: 0.25, type: "sine", vol: 0.25 + p * 0.25 });
+    hiss({ dur: 0.18 + p * 0.25, f: 1800, q: 0.8, vol: 0.14 + p * 0.2 });
+    hiss({ dur: 0.35 + p * 0.3, f: 4200, to: 2400, q: 3, vol: 0.05 + p * 0.07, delay: 0.03 });
+    osc({ f: 830, to: 610, dur: 0.3, type: "triangle", vol: 0.03 + p * 0.04, delay: 0.02 });
+  },
+  /** Car against car: a body-panel thump. */
+  bump(power: number) {
+    const p = Math.max(0, Math.min(1, power / 20));
+    osc({ f: 150, to: 70, dur: 0.16, type: "sine", vol: 0.16 + p * 0.2 });
+    hiss({ dur: 0.1 + p * 0.1, f: 1200, q: 1, vol: 0.08 + p * 0.12 });
+  },
+  /** Nitro fires: a rising whoosh with a pop. */
+  boost() {
+    hiss({ dur: 0.7, f: 400, to: 3800, q: 0.8, vol: 0.14, attack: 0.05 });
+    osc({ f: 90, to: 180, dur: 0.4, type: "sawtooth", vol: 0.06, lp: 900 });
+  },
+  /** A drift banked: a bright chime, higher with the multiplier. */
+  bank(mult: number) {
+    const base = [523.25, 587.33, 659.25, 783.99, 880][Math.max(0, Math.min(4, mult - 1))];
+    [1, 1.25, 1.5, 2].forEach((r, k) => osc({ f: base * r, dur: 0.22, type: "triangle", vol: 0.05, delay: k * 0.045 }));
+  },
+  /** The combo was lost (hit something mid-drift). */
+  lost() {
+    osc({ f: 392, to: 196, dur: 0.35, type: "sawtooth", vol: 0.05, lp: 1400 });
+  },
+  /** Put back on the road after being stuck. */
+  reset() {
+    hiss({ dur: 0.4, f: 3000, to: 800, q: 0.7, vol: 0.07 });
+    osc({ f: 880, to: 1320, dur: 0.2, type: "sine", vol: 0.05, delay: 0.1 });
+  },
+  lap() {
+    [783.99, 1046.5].forEach((f, k) => osc({ f, dur: 0.25, type: "square", vol: 0.035, lp: 3000, delay: k * 0.12 }));
+  },
+  end(won: boolean) {
+    if (won)
+      [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, k) => {
+        osc({ f, dur: 0.24, type: "sawtooth", vol: 0.06, lp: 2600, delay: k * 0.1 });
+        osc({ f: f / 2, dur: 0.24, type: "square", vol: 0.025, lp: 1200, delay: k * 0.1 });
+      });
+    else [523.25, 415.3, 329.63].forEach((f, k) => osc({ f, dur: 0.45, type: "triangle", vol: 0.1, delay: k * 0.26 }));
+  },
+};
+
+/* ---------------- engine and tyres (continuous) ---------------- */
+
+/** Gear ratios as speed bands (m/s): the revs climb through each band, then drop on the shift. */
+const GEARS = [0, 11, 20, 29, 38, 48, 70];
+
+/** A running engine and tyre squeal for the player's car. Call `update` every frame, `stop` on unmount. */
+export class EngineSound {
+  private a: AudioContext | null = null;
+  private nodes: AudioNode[] = [];
+  private o1!: OscillatorNode;
+  private o2!: OscillatorNode;
+  private sub!: OscillatorNode;
+  private lp!: BiquadFilterNode;
+  private eng!: GainNode;
+  private sq!: BiquadFilterNode;
+  private sqGain!: GainNode;
+  private rpm = 0;
+
+  private build(a: AudioContext, out: AudioNode) {
+    this.a = a;
+    const o1 = a.createOscillator();
+    o1.type = "sawtooth";
+    const o2 = a.createOscillator();
+    o2.type = "sawtooth";
+    o2.detune.value = 9;
+    const sub = a.createOscillator();
+    sub.type = "square";
+    const lp = a.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.Q.value = 2.2;
+    const eng = a.createGain();
+    eng.gain.value = 0;
+    const subG = a.createGain();
+    subG.gain.value = 0.35;
+    o1.connect(lp);
+    o2.connect(lp);
+    sub.connect(subG).connect(lp);
+    lp.connect(eng).connect(out);
+    // tyre squeal: band-passed noise with a slow wobble
+    const n = a.createBufferSource();
+    n.buffer = noiseBuffer(a);
+    n.loop = true;
+    const sq = a.createBiquadFilter();
+    sq.type = "bandpass";
+    sq.frequency.value = 1500;
+    sq.Q.value = 9;
+    const sq2 = a.createBiquadFilter();
+    sq2.type = "bandpass";
+    sq2.frequency.value = 2650;
+    sq2.Q.value = 12;
+    const sqGain = a.createGain();
+    sqGain.gain.value = 0;
+    n.connect(sq).connect(sqGain);
+    n.connect(sq2).connect(sqGain);
+    sqGain.connect(out);
+    for (const o of [o1, o2, sub]) o.start();
+    n.start();
+    Object.assign(this, { o1, o2, sub, lp, eng, sq, sqGain });
+    this.nodes = [o1, o2, sub, lp, eng, subG, n, sq, sq2, sqGain];
+  }
+
+  /** speed m/s, throttle 0–1, slide 0–1 (how hard the tyres are sliding), boosting, racing (engine on). */
+  update(speed: number, throttle: number, slide: number, boosting: boolean, on: boolean) {
+    const s = sfxOut();
+    if (!s) {
+      if (this.a) this.stop();
+      return;
+    }
+    if (this.a !== s.a) {
+      this.stop();
+      this.build(s.a, s.out);
+    }
+    const a = this.a!;
+    const t = a.currentTime;
+    // revs: position inside the current gear band, plus a little flare under throttle or while sliding
+    let g = 1;
+    while (g < GEARS.length - 1 && speed > GEARS[g]) g++;
+    const lo = GEARS[g - 1];
+    const hi = GEARS[g];
+    const inBand = Math.max(0, Math.min(1, (speed - lo) / (hi - lo)));
+    const want = on ? 0.18 + inBand * 0.72 + throttle * 0.06 + slide * 0.12 : 0.12;
+    this.rpm += (want - this.rpm) * 0.18;
+    const f = 38 + this.rpm * 120;
+    this.o1.frequency.setTargetAtTime(f, t, 0.03);
+    this.o2.frequency.setTargetAtTime(f * 1.5, t, 0.03);
+    this.sub.frequency.setTargetAtTime(f / 2, t, 0.03);
+    this.lp.frequency.setTargetAtTime(380 + this.rpm * 1500 + throttle * 500 + (boosting ? 900 : 0), t, 0.05);
+    this.eng.gain.setTargetAtTime(on ? 0.035 + throttle * 0.03 + (boosting ? 0.02 : 0) : 0.02, t, 0.08);
+    // squeal louder and a bit higher the harder the slide
+    const sl = Math.max(0, Math.min(1, slide));
+    this.sqGain.gain.setTargetAtTime(sl > 0.08 ? 0.05 + sl * 0.11 : 0, t, 0.06);
+    this.sq.frequency.setTargetAtTime(1300 + sl * 500 + Math.sin(t * 7) * 60, t, 0.05);
+  }
+
+  stop() {
+    for (const n of this.nodes) {
+      try {
+        if (n instanceof AudioScheduledSourceNode) n.stop();
+        n.disconnect();
+      } catch {
+        /* already stopped */
+      }
+    }
+    this.nodes = [];
+    this.a = null;
+  }
+}
+
+/* ---------------- the music ---------------- */
+
+// A minor night drive: Am, F, C, G (one chord a bar), arpeggio over the chord.
+const PROG = [
+  [55, [220, 261.63, 329.63]],
+  [43.65, [174.61, 220, 261.63]],
+  [65.41, [196, 261.63, 329.63]],
+  [49, [196, 246.94, 293.66]],
+] as const;
+const LEAD = [659.25, 0, 587.33, 523.25, 0, 493.88, 523.25, 587.33, 659.25, 0, 783.99, 659.25, 0, 587.33, 523.25, 0];
+
+export const driftMusic: MusicTrack = {
+  gain: 0.55,
+  play(a, t, out, bar, intensity) {
+    const bpm = 126 + intensity * 12;
+    const beat = 60 / bpm;
+    const len = beat * 4;
+    const [root, chord] = PROG[bar % PROG.length];
+    const d = { a, out };
+    const at = (k: number) => t + k * beat - a.currentTime;
+    const intro = bar < 2;
+    for (let k = 0; k < 4; k++) {
+      // kick on every beat; snare (noise + body) on 2 and 4
+      osc({ f: 150, to: 40, dur: 0.22, type: "sine", vol: 0.34, delay: at(k) }, d);
+      if (!intro && k % 2 === 1) {
+        hiss({ dur: 0.16, f: 1900, q: 0.6, vol: 0.12, delay: at(k) }, d);
+        osc({ f: 210, to: 160, dur: 0.08, type: "triangle", vol: 0.07, delay: at(k) }, d);
+      }
+    }
+    // sixteenth hats, the offbeat one a little open
+    for (let k = 0; k < 16; k++) {
+      const open = k % 4 === 2;
+      hiss({ dur: open ? 0.09 : 0.03, f: 9000, q: 1, type: "highpass", vol: (open ? 0.04 : 0.02) + intensity * 0.012, delay: at(k / 4) }, d);
+    }
+    // pumping bass on the offbeat eighths (ducks under the kick like sidechain)
+    for (let k = 0; k < 8; k++) {
+      if (k % 2 === 0 && !intro) {
+        osc({ f: root, dur: beat * 0.18, type: "sawtooth", vol: 0.04, lp: 300, delay: at(k / 2) }, d);
+        continue;
+      }
+      osc({ f: root * (k === 7 ? 2 : 1), dur: beat * 0.44, type: "sawtooth", vol: 0.1, lp: 420 + intensity * 380, delay: at(k / 2), attack: 0.02 }, d);
+    }
+    // the arpeggio: sixteenths up and down the chord, an octave up in the second half of a phrase
+    const oct = bar % 8 >= 4 ? 2 : 1;
+    const arp = [0, 1, 2, 1];
+    for (let k = 0; k < 16; k++) {
+      const f = chord[arp[k % 4]] * oct;
+      osc({ f, dur: beat * 0.22, type: "square", vol: 0.018 + intensity * 0.008, lp: 1800 + intensity * 1400, delay: at(k / 4) }, d);
+    }
+    // a wide pad
+    for (const f of chord) {
+      osc({ f: f / 2, dur: len, type: "sawtooth", vol: 0.012, lp: 900, delay: at(0), attack: 0.3 }, d);
+      osc({ f: (f / 2) * 1.004, dur: len, type: "sawtooth", vol: 0.012, lp: 900, delay: at(0), attack: 0.3 }, d);
+    }
+    // the lead: in while you're drifting or boosting, and every other phrase
+    if (intensity > 0.45 || bar % 16 >= 12)
+      for (let k = 0; k < 16; k++) {
+        const f = LEAD[(bar * 16 + k) % LEAD.length];
+        if (!f) continue;
+        osc({ f, dur: beat * 0.24, type: "sawtooth", vol: 0.03, lp: 3200, delay: at(k / 4) }, d);
+        osc({ f: f * 1.005, dur: beat * 0.24, type: "sawtooth", vol: 0.02, lp: 3200, delay: at(k / 4) }, d);
+      }
+    // a riser into every fourth bar
+    if (bar % 4 === 3) hiss({ dur: len * 0.9, f: 600, to: 6000, q: 0.8, vol: 0.03 + intensity * 0.03, delay: at(0.3), attack: len * 0.7 }, d);
+    return len;
+  },
+};

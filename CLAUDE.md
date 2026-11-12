@@ -136,6 +136,13 @@ spin from where they touched) cost speed, Nitro and the combo; bots `botInput` w
 lofted body with wheel arches, glass cabin with painted roof, lights, wing, detailed wheels; `mergeByMaterial` keeps draw calls
 low), `scene.ts` (the circuit built from the same samples, neon walls, street lights, skyline merged per material, smoke, skid
 marks, sparks, chase camera), `Drift.tsx` (Easy/Medium/Hard vs 7 bots, 2 laps, phone pads ◀ ▶ Drift Boost with auto gas).
+Drifting is assisted (Nov 12): in a drift steering carves the direction of travel, the body holds a slip angle and a gentle pull follows the road
+(`off` is + to the RIGHT of travel); a drift keeps going while you steer and hold gas. Stuck (<2.5 m/s for 2.2 s) or wrong way for 3.5 s
+puts the car back on the road (`respawn`, ghost 1.6 s). Phones: the car follows the road by itself, ◀ ▶ add to it, and holding the bend's
+arrow at speed starts a drift; no long-press menus on the field (CSS + non-passive touch handler). Car bodies use `section()` (rounded
+bumpers, fenders over the tyres); lights and grille sit on that surface. Smoke = cloudy billboards kept off the road and faded near the
+camera, sparks = cooling streaks, skid marks = continuous strips. Keep bloom low (glare). Own sound in `audio.ts`: synthwave track
+`driftMusic` (intensity from drifting/boost), `EngineSound` (revs through gears + tyre squeal), effects `driftSfx`.
 Cover is a render of the real scene. New circuits (desert, snow, mountain) = a new `CircuitDef` + its own scene theme; terrain
 grip/drag per surface. Online (12 Nov): `live.ts` + plugin `tables/src/plugins/drift.ts` (2–8 seats): each browser drives its own
 car (`stepMine`, bumps only itself off the others) and reports it 15×/s; others are drawn from reports moved on by their speed;

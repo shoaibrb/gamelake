@@ -101,9 +101,12 @@ export class DriftScene {
   private smokeAt = 0;
   private skids: THREE.InstancedMesh;
   private skidN = 0;
-  private sparks: THREE.Points;
+  private sparks: THREE.LineSegments;
+  private sparkP = new Float32Array(220 * 3);
+  private skidLast = new Map<number, { x: number; z: number }>();
   private sparkV: Float32Array;
   private sparkLife: Float32Array;
+  private sparkMax: Float32Array;
   private camPos = new THREE.Vector3();
   private camLook = new THREE.Vector3();
   private shake = 0;
@@ -163,43 +166,54 @@ export class DriftScene {
 
     // skid marks: a pool of dark quads laid on the road where the rear tyres slide
     this.skids = new THREE.InstancedMesh(
-      new THREE.PlaneGeometry(0.28, 0.9).rotateX(-Math.PI / 2),
-      new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.32, depthWrite: false }),
-      1400,
+      new THREE.PlaneGeometry(0.26, 1).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.38, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }),
+      2400,
     );
     this.skids.count = 0;
     this.skids.frustumCulled = false;
     sc.add(this.skids);
     // tyre smoke
+    // tyre smoke: a soft cloud made of many overlapping blobs, so each puff looks billowy, not like a disc
+    const prand = rng(5);
     const puff = canvasTex(128, 128, (g) => {
-      const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-      gr.addColorStop(0, "rgba(255,255,255,.85)");
-      gr.addColorStop(0.45, "rgba(255,255,255,.35)");
-      gr.addColorStop(1, "rgba(255,255,255,0)");
-      g.fillStyle = gr;
-      g.fillRect(0, 0, 128, 128);
+      for (let i = 0; i < 26; i++) {
+        const a = prand() * Math.PI * 2;
+        const d = Math.sqrt(prand()) * 30;
+        const x = 64 + Math.cos(a) * d;
+        const y = 64 + Math.sin(a) * d;
+        const r = 16 + prand() * 22;
+        const gr = g.createRadialGradient(x, y, 0, x, y, r);
+        gr.addColorStop(0, "rgba(255,255,255,.22)");
+        gr.addColorStop(1, "rgba(255,255,255,0)");
+        g.fillStyle = gr;
+        g.fillRect(0, 0, 128, 128);
+      }
     });
-    const nSmoke = opts.phone ? 70 : 140;
+    const nSmoke = opts.phone ? 90 : 180;
     for (let i = 0; i < nSmoke; i++) {
-      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puff, color: 0xb9c0dc, transparent: true, opacity: 0, depthWrite: false }));
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puff, color: 0x9da3b6, transparent: true, opacity: 0, depthWrite: false, fog: true }));
       s.visible = false;
       sc.add(s);
       this.smoke.push({ s, life: 0, max: 1, vx: 0, vy: 0, vz: 0, grow: 1 });
     }
     // sparks
-    const NS = 160;
+    // sparks: short hot streaks (a line from where the spark is to where it was), white-yellow fading to orange
+    const NS = 220;
     const sg = new THREE.BufferGeometry();
-    sg.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(NS * 3), 3));
-    this.sparks = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffc46b, size: 0.18, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    sg.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(NS * 6), 3));
+    sg.setAttribute("color", new THREE.Float32BufferAttribute(new Float32Array(NS * 6), 3));
+    this.sparks = new THREE.LineSegments(sg, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
     this.sparks.frustumCulled = false;
     this.sparkV = new Float32Array(NS * 3);
     this.sparkLife = new Float32Array(NS);
+    this.sparkMax = new Float32Array(NS);
     sc.add(this.sparks);
 
     if (!opts.reduced) {
       const comp = new EffectComposer(r);
       comp.addPass(new RenderPass(sc, this.cam));
-      this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), opts.phone ? 0.35 : 0.45, 0.3, 0.88);
+      this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), opts.phone ? 0.24 : 0.32, 0.16, 0.94);
       comp.addPass(this.bloom);
       comp.addPass(new OutputPass());
       this.comp = comp;
@@ -309,7 +323,7 @@ export class DriftScene {
       const count = Math.ceil(n / step);
       const pole = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.14, 9, 8), new THREE.MeshStandardMaterial({ color: 0x2a2b36, metalness: 0.6, roughness: 0.4 }), count);
       const arm = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.12, 2.4), pole.material, count);
-      const lamp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.35, 0.12, 1.1), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xd8ecff, emissiveIntensity: 3 }), count);
+      const lamp = new THREE.InstancedMesh(new THREE.BoxGeometry(0.35, 0.12, 1.1), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xd8ecff, emissiveIntensity: 1.9 }), count);
       const pool = new THREE.InstancedMesh(
         new THREE.CircleGeometry(6, 24).rotateX(-Math.PI / 2),
         new THREE.MeshBasicMaterial({ map: canvasTex(64, 64, (g) => {
@@ -485,18 +499,25 @@ export class DriftScene {
       for (const s of m.steer) s.rotation.y = c.steer * 0.45 - c.slip * 0.4;
       const sp = speedOf(c);
       for (const w of m.wheels) w.rotation.x += (sp / m.shape.wr) * dt;
-      m.brake.emissiveIntensity = c.boosting ? 4 : 1.4;
+      m.brake.emissiveIntensity = c.boosting ? 1.9 : 1.05;
       // smoke and marks from the rear tyres while sliding
       const slide = c.drifting || (Math.abs(c.slip) > 0.25 && sp > 8);
       if (slide) {
         const fx = Math.sin(c.h);
         const fz = Math.cos(c.h);
+        const ang = Math.min(1, Math.abs(c.slip) / 0.6);
         for (const side of [-1, 1]) {
           const wx = c.x - fx * 1.36 + fz * side * 0.82;
           const wz = c.z - fz * 1.36 - fx * side * 0.82;
-          this.addSkid(wx, wz, Math.atan2(c.vx, c.vz));
-          if (Math.random() < (this.opts.phone ? 0.35 : 0.6)) this.puff(wx, wz, c.vx * 0.15, c.vz * 0.15, c.surf === "slick" ? 0.6 : 1);
+          this.addSkid(c.id * 2 + (side > 0 ? 1 : 0), wx, wz);
+          // thicker smoke the harder the slide and the faster the car; little on wet patches or grass
+          const k = (c.surf === "slick" ? 0.45 : c.surf === "runoff" ? 0.3 : 1) * (0.5 + ang * 0.6) * Math.min(1.2, sp / 25);
+          const rate = (this.opts.phone ? 0.5 : 0.85) * k;
+          if (Math.random() < rate) this.puff(wx, wz, c.vx * 0.25, c.vz * 0.25, k);
         }
+      } else {
+        this.skidLast.delete(c.id * 2);
+        this.skidLast.delete(c.id * 2 + 1);
       }
       if (c.hit > 0) {
         this.burst(c.x, c.z, c.hit);
@@ -539,8 +560,20 @@ export class DriftScene {
     }
   }
 
-  private addSkid(x: number, z: number, yaw: number) {
-    const m4 = new THREE.Matrix4().compose(new THREE.Vector3(x, 0.03, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw), new THREE.Vector3(1, 1, 1));
+  /** Continuous rubber marks: each slide frame lays a strip from the tyre's last spot to where it is now. */
+  private addSkid(key: number, x: number, z: number) {
+    const last = this.skidLast.get(key);
+    this.skidLast.set(key, { x, z });
+    if (!last) return;
+    const dx = x - last.x;
+    const dz = z - last.z;
+    const len = Math.hypot(dx, dz);
+    if (len < 0.05 || len > 4) return;
+    const m4 = new THREE.Matrix4().compose(
+      new THREE.Vector3((x + last.x) / 2, 0.03, (z + last.z) / 2),
+      new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.atan2(dx, dz)),
+      new THREE.Vector3(1, 1, len + 0.04),
+    );
     const max = this.skids.instanceMatrix.count;
     this.skids.setMatrixAt(this.skidN % max, m4);
     this.skidN++;
@@ -551,14 +584,15 @@ export class DriftScene {
   private puff(x: number, z: number, vx: number, vz: number, k: number) {
     const p = this.smoke[this.smokeAt++ % this.smoke.length];
     p.s.visible = true;
-    p.s.position.set(x + (Math.random() - 0.5) * 0.4, 0.35, z + (Math.random() - 0.5) * 0.4);
+    p.s.position.set(x + (Math.random() - 0.5) * 0.4, 0.3, z + (Math.random() - 0.5) * 0.4);
     p.life = 0;
-    p.max = 1.1 + Math.random() * 0.8;
-    p.vx = vx + (Math.random() - 0.5) * 1.2;
-    p.vy = 0.5 + Math.random() * 0.6;
-    p.vz = vz + (Math.random() - 0.5) * 1.2;
-    p.grow = 2.2 * k;
-    p.s.scale.setScalar(0.8);
+    p.max = 1.8 + Math.random() * 1.4;
+    p.vx = vx + (Math.random() - 0.5) * 1.6;
+    p.vy = 0.35 + Math.random() * 0.5;
+    p.vz = vz + (Math.random() - 0.5) * 1.6;
+    p.grow = 0.9 + 1.0 * k;
+    p.s.scale.setScalar(0.9);
+    p.s.material.rotation = Math.random() * Math.PI * 2;
     (p.s.material as THREE.SpriteMaterial).opacity = 0.0;
   }
 
@@ -574,41 +608,77 @@ export class DriftScene {
       p.s.position.x += p.vx * dt;
       p.s.position.y += p.vy * dt;
       p.s.position.z += p.vz * dt;
-      p.vx *= 0.97;
-      p.vz *= 0.97;
-      p.s.scale.setScalar(0.8 + t * 3.2 * p.grow);
-      (p.s.material as THREE.SpriteMaterial).opacity = Math.sin(Math.PI * Math.min(1, t * 1.3)) * 0.22;
+      // air drag slows the puff, it rises, spreads and thins out; it hangs low first like real tyre smoke
+      const drag = Math.exp(-dt * 2.2);
+      p.vx *= drag;
+      p.vz *= drag;
+      p.vy = p.vy * Math.exp(-dt * 0.6) + dt * 0.25;
+      const sc = 0.9 + Math.sqrt(t) * 3.2 * p.grow;
+      p.s.scale.setScalar(sc);
+      // keep the puff's lower edge above the asphalt (a billboard cut by the road shows a hard line)
+      if (p.s.position.y < sc * 0.42) p.s.position.y = sc * 0.42;
+      p.s.material.rotation += dt * 0.25;
+      // thin out near the camera so your own smoke never hides your car
+      const dc = p.s.position.distanceTo(this.cam.position);
+      const near = Math.min(1, Math.max(0, (dc - 3) / 6));
+      p.s.material.opacity = (t < 0.12 ? t / 0.12 : (1 - t) ** 1.6) * 0.2 * near;
     }
   }
 
   private burst(x: number, z: number, power: number) {
-    const pos = this.sparks.geometry.getAttribute("position") as THREE.BufferAttribute;
-    const n = Math.min(60, Math.round(power * 3));
+    const n = Math.min(70, Math.round(power * 3.5));
     let made = 0;
     for (let i = 0; i < this.sparkLife.length && made < n; i++) {
       if (this.sparkLife[i] > 0) continue;
-      pos.setXYZ(i, x, 0.6, z);
-      this.sparkV[i * 3] = (Math.random() - 0.5) * 12;
-      this.sparkV[i * 3 + 1] = 2 + Math.random() * 5;
-      this.sparkV[i * 3 + 2] = (Math.random() - 0.5) * 12;
-      this.sparkLife[i] = 0.5 + Math.random() * 0.4;
+      this.sparkP[i * 3] = x + (Math.random() - 0.5) * 1.2;
+      this.sparkP[i * 3 + 1] = 0.3 + Math.random() * 0.5;
+      this.sparkP[i * 3 + 2] = z + (Math.random() - 0.5) * 1.2;
+      const a = Math.random() * Math.PI * 2;
+      const v = 4 + Math.random() * 12;
+      this.sparkV[i * 3] = Math.cos(a) * v;
+      this.sparkV[i * 3 + 1] = 1 + Math.random() * 5;
+      this.sparkV[i * 3 + 2] = Math.sin(a) * v;
+      this.sparkMax[i] = this.sparkLife[i] = 0.25 + Math.random() * 0.45;
       made++;
     }
-    pos.needsUpdate = true;
   }
 
   private stepSparks(dt: number) {
     const pos = this.sparks.geometry.getAttribute("position") as THREE.BufferAttribute;
+    const col = this.sparks.geometry.getAttribute("color") as THREE.BufferAttribute;
+    const P = this.sparkP;
+    const V = this.sparkV;
     for (let i = 0; i < this.sparkLife.length; i++) {
       if (this.sparkLife[i] <= 0) {
-        pos.setY(i, -50);
+        pos.setXYZ(i * 2, 0, -50, 0);
+        pos.setXYZ(i * 2 + 1, 0, -50, 0);
         continue;
       }
       this.sparkLife[i] -= dt;
-      this.sparkV[i * 3 + 1] -= 18 * dt;
-      pos.setXYZ(i, pos.getX(i) + this.sparkV[i * 3] * dt, Math.max(0.02, pos.getY(i) + this.sparkV[i * 3 + 1] * dt), pos.getZ(i) + this.sparkV[i * 3 + 2] * dt);
+      V[i * 3 + 1] -= 16 * dt;
+      P[i * 3] += V[i * 3] * dt;
+      P[i * 3 + 1] += V[i * 3 + 1] * dt;
+      P[i * 3 + 2] += V[i * 3 + 2] * dt;
+      if (P[i * 3 + 1] < 0.02) {
+        // bounce off the asphalt, losing most of the energy
+        P[i * 3 + 1] = 0.02;
+        V[i * 3 + 1] *= -0.3;
+        V[i * 3] *= 0.6;
+        V[i * 3 + 2] *= 0.6;
+      }
+      const t = Math.max(0, this.sparkLife[i] / this.sparkMax[i]);
+      const tl = 0.035; // streak length in seconds of travel
+      pos.setXYZ(i * 2, P[i * 3], P[i * 3 + 1], P[i * 3 + 2]);
+      pos.setXYZ(i * 2 + 1, P[i * 3] - V[i * 3] * tl, P[i * 3 + 1] - V[i * 3 + 1] * tl, P[i * 3 + 2] - V[i * 3 + 2] * tl);
+      // white-hot, cooling to orange then dark red
+      const r = 1.6 * t + 0.3;
+      const gg = 1.2 * t * t + 0.1;
+      const b = 0.8 * t ** 4;
+      col.setXYZ(i * 2, r, gg, b);
+      col.setXYZ(i * 2 + 1, r * 0.4, gg * 0.25, 0);
     }
     pos.needsUpdate = true;
+    col.needsUpdate = true;
   }
 
   render() {

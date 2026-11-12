@@ -1,6 +1,14 @@
 .wrap {
   width: 100%;
 }
+.field,
+.field * {
+  /* no text selection, magnifier or Copy / Translate menu when a thumb rests on a button */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
 .field {
   position: relative;
   width: 100%;
