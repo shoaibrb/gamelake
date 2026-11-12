@@ -26,6 +26,11 @@ client hook `useTable`, UI `Online.tsx`, strings `onlineStrings.ts`. See `tables
 ## Commits
 Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Authored-By or other trailers.
 
+## Look (Shoaib, 12 Nov 2026)
+No more lake/pond theme: no lakes, lily pads, eggs or animals in new games, covers, guide diagrams or art; it made the site feel
+like a swamp. Each game gets its own high-quality, polished look (like Neon Club, Sunset Arcade, Soft Midnight). Hops stays as
+the mascot beside the games.
+
 ## Checklist for every new game
 1. Engine + component + strings (all 8 locales) in `src/games/<id>/`, framed by `src/games/shared/GameShell.tsx`.
 2. Register it: `src/lib/games.ts` (names/slugs per locale, category), `src/components/GameSwitch.tsx`,
@@ -40,7 +45,7 @@ Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Auth
    Daily content must not repeat soon: walk a shuffled list per round (see crossword/wordsearch/nonograms/jigsaw
    `dailyPuzzle`/`dailyPick`), and when changing a daily, start the new order from a future date so today's
    puzzle never changes mid-day.
-3. Cover art in the lake style showing only the game, no mascot (a new function in `scripts/covers/covers.js`; `public/covers`, 720×720 webp), add the id to `coversAvailable` (the cover is also
+3. Cover art showing only the game, no mascot, in the game's own polished look (no lake style: see Look below) (a new function in `scripts/covers/covers.js`; `public/covers`, 720×720 webp), add the id to `coversAvailable` (the cover is also
    the page's og:image and shows beside the title). Its calm backdrop: an entry in `SCENES` (`src/games/shared/scenes.ts`): the game's own gradient and one faint motif at the edges, no pictures.
    Every `<img>` needs alt text in the page's language (`coverAlt` for covers).
 4. Page guide (intro, howTo, tips, faq) in `src/content/guides/{en,es,pt,tr,fr,de,pl,it}.ts`.
