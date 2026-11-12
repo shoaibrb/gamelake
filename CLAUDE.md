@@ -131,7 +131,7 @@ shot's flight (`flight`), checks a return was hit where the ball really was, and
 Ping Pong (id `pingpong`, /games/ping-pong-game/) is the arcade game only: Easy/Medium/Hard, 2 players and online
 (`src/games/pingpong/`, its `live.ts` and the tables plugin are unchanged; a `?table=` link opens online). Look "Stadium" (13 Nov 2026,
 `arena.ts`): blue pro table under a spotlight on a navy arena floor, rubber-and-wood paddles drawn on the engine's pill (yours red, the other
-black), white ball with a streak; no Hops on the table. The cover is still the old lake one. Size: the table turns sideways on any screen ≥560 px wide (phones held
+black), white ball with a streak; no Hops on the table. Cover `pingpongStadium` in covers.js (13 Nov). Size: the table turns sideways on any screen ≥560 px wide (phones held
 sideways too; drags are read in table units), and in full screen it takes the height below the bar (watches `gl-full`, like Air Hockey);
 touch screens in full screen keep pause in the bar and drop the button row. The three ping pong
 guides belong to Table Tennis 3D. Tune the AI with a bot (both sides) after engine changes: a human-like player should beat Easy, about tie Medium.

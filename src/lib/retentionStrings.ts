@@ -95,7 +95,7 @@ export const retentionStrings: Record<Locale, RetentionStrings> = {
       hop: (name) => `You earned “${name}”!`,
       close: "Close",
       items: {
-        "first-win": ["First splash", "Win your first game"],
+        "first-win": ["First victory", "Win your first game"],
         "wins-10": ["Pond regular", "Win 10 games"],
         "wins-50": ["Lake legend", "Win 50 games"],
         "win-streak-5": ["Hot streak", "Win 5 games in a row"],
@@ -162,7 +162,7 @@ export const retentionStrings: Record<Locale, RetentionStrings> = {
       hop: (name) => `Conseguiste «${name}»!`,
       close: "Cerrar",
       items: {
-        "first-win": ["Primer chapuzón", "Gana tu primera partida"],
+        "first-win": ["Primera victoria", "Gana tu primera partida"],
         "wins-10": ["Habitual del estanque", "Gana 10 partidas"],
         "wins-50": ["Leyenda del lago", "Gana 50 partidas"],
         "win-streak-5": ["Racha imparable", "Gana 5 partidas seguidas"],
@@ -229,7 +229,7 @@ export const retentionStrings: Record<Locale, RetentionStrings> = {
       hop: (name) => `Você ganhou “${name}”!`,
       close: "Fechar",
       items: {
-        "first-win": ["Primeiro mergulho", "Vença sua primeira partida"],
+        "first-win": ["Primeira vitória", "Vença sua primeira partida"],
         "wins-10": ["Frequentador da lagoa", "Vença 10 partidas"],
         "wins-50": ["Lenda do lago", "Vença 50 partidas"],
         "win-streak-5": ["Embalado", "Vença 5 partidas seguidas"],
@@ -296,7 +296,7 @@ export const retentionStrings: Record<Locale, RetentionStrings> = {
       hop: (name) => `“${name}” senin!`,
       close: "Kapat",
       items: {
-        "first-win": ["İlk dalış", "İlk oyununu kazan"],
+        "first-win": ["İlk zafer", "İlk oyununu kazan"],
         "wins-10": ["Gölün müdavimi", "10 oyun kazan"],
         "wins-50": ["Göl efsanesi", "50 oyun kazan"],
         "win-streak-5": ["Durdurulamaz", "Art arda 5 oyun kazan"],
@@ -363,7 +363,7 @@ export const retentionStrings: Record<Locale, RetentionStrings> = {
       hop: (name) => `Vous avez gagné « ${name} » !`,
       close: "Fermer",
       items: {
-        "first-win": ["Premier plongeon", "Gagnez votre première partie"],
+        "first-win": ["Première victoire", "Gagnez votre première partie"],
         "wins-10": ["Habitué de la mare", "Gagnez 10 parties"],
         "wins-50": ["Légende du lac", "Gagnez 50 parties"],
         "win-streak-5": ["En feu", "Gagnez 5 parties d'affilée"],
@@ -430,7 +430,7 @@ export const retentionStrings: Record<Locale, RetentionStrings> = {
       hop: (name) => `Du hast „${name}“ geschafft!`,
       close: "Schließen",
       items: {
-        "first-win": ["Erster Sprung", "Gewinne dein erstes Spiel"],
+        "first-win": ["Erster Sieg", "Gewinne dein erstes Spiel"],
         "wins-10": ["Stammgast am Teich", "Gewinne 10 Spiele"],
         "wins-50": ["Legende vom See", "Gewinne 50 Spiele"],
         "win-streak-5": ["Siegesserie", "Gewinne 5 Spiele hintereinander"],
@@ -497,7 +497,7 @@ export const retentionStrings: Record<Locale, RetentionStrings> = {
       hop: (name) => `Hai ottenuto «${name}»!`,
       close: "Chiudi",
       items: {
-        "first-win": ["Primo tuffo", "Vinci la tua prima partita"],
+        "first-win": ["Prima vittoria", "Vinci la tua prima partita"],
         "wins-10": ["Habitué dello stagno", "Vinci 10 partite"],
         "wins-50": ["Leggenda del lago", "Vinci 50 partite"],
         "win-streak-5": ["Serie bollente", "Vinci 5 partite di fila"],
@@ -564,7 +564,7 @@ export const retentionStrings: Record<Locale, RetentionStrings> = {
       hop: (name) => `Zdobywasz „${name}”!`,
       close: "Zamknij",
       items: {
-        "first-win": ["Pierwszy plusk", "Wygraj swoją pierwszą grę"],
+        "first-win": ["Pierwsze zwycięstwo", "Wygraj swoją pierwszą grę"],
         "wins-10": ["Stały bywalec stawu", "Wygraj 10 gier"],
         "wins-50": ["Legenda jeziora", "Wygraj 50 gier"],
         "win-streak-5": ["Dobra passa", "Wygraj 5 gier z rzędu"],

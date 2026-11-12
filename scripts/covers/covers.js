@@ -1414,50 +1414,6 @@ function dinorun() {
   return o + `</g>`;
 }
 
-/* ---------- 26. Ping Pong: a table floating on the lake, Hops' paddle at the far end, a curving rally ---------- */
-function pingpong() {
-  const cx = 200, cy = 204, tw = 188, th = 236;
-  let o = ssh(200, 346, 160, 16, 0.55, 8);
-  // the table's reflection and ripples where it floats
-  o += `<ellipse cx="200" cy="334" rx="150" ry="18" fill="#2BB8B4" opacity=".12"/>`;
-  // ripples where the table floats
-  o += `<ellipse cx="200" cy="336" rx="136" ry="13" fill="none" stroke="#9AEAEC" stroke-width="3" opacity=".35"/>`;
-  o += pad(70, 318, 22, "#6FC653", "#3E9A3A", -0.6) + pad(336, 300, 17, "#7FD05A", "#3F8C1E", -2.2);
-  o += `<g transform="rotate(-7 ${cx} ${cy})">`;
-  const x0 = cx - tw / 2, y0 = cy - th / 2;
-  // cream rim (two-tone), then the blue-green top with a soft shade
-  o += slab(x0 - 8, y0 - 8, tw + 16, th + 16, 18, CREAM, CREAM_D, 9);
-  o += felt(`<rect x="${x0}" y="${y0}" width="${tw}" height="${th}" rx="12"/>`, { light: "#25B3AF", mid: "#178A88", dark: "#0C5C5E", spotX: 40, spotY: 30 });
-  o += `<path d="M${x0} ${y0 + th * 0.55} L${x0 + tw} ${y0 + th * 0.25} V${y0 + th - 12} q0 12 -12 12 H${x0 + 12} q-12 0 -12 -12Z" fill="#127274" opacity=".55"/>`;
-  o += `<rect x="${x0 + 9}" y="${y0 + 9}" width="${tw - 18}" height="${th - 18}" rx="6" fill="none" stroke="#fff" stroke-width="4" opacity=".9"/>`;
-  o += `<path d="M${cx} ${y0 + 9} V${y0 + th - 9}" stroke="#fff" stroke-width="2.5" opacity=".85"/>`;
-  // the net, with posts sticking out over the water
-  o += `<rect x="${x0 - 16}" y="${cy + 3}" width="${tw + 32}" height="7" rx="2" fill="#0B4E5A" opacity=".45"/>`;
-  o += `<rect x="${x0 - 16}" y="${cy - 5}" width="${tw + 32}" height="9" rx="2" fill="${CREAM}"/>`;
-  for (let x = x0 - 12; x < x0 + tw + 14; x += 8) o += `<path d="M${x} ${cy - 5} V${cy + 4}" stroke="#178A88" stroke-width="1.2" opacity=".5"/>`;
-  o += `<rect x="${x0 - 24}" y="${cy - 9}" width="10" height="17" rx="3" fill="#7A4A2A"/><rect x="${x0 + tw + 14}" y="${cy - 9}" width="10" height="17" rx="3" fill="#7A4A2A"/>`;
-  // the far end: the orange paddle
-  const hx = cx + 38, hy = y0 - 22;
-  const paddle = (x, y, w, face, side, handleUp) =>
-    `<rect x="${x - 6}" y="${handleUp ? y - 26 : y + 6}" width="12" height="26" rx="5" fill="#8A5634"/>` +
-    `<rect x="${x - w / 2}" y="${y - 7}" width="${w}" height="16" rx="8" fill="${side}"/><rect x="${x - w / 2}" y="${y - 10}" width="${w}" height="16" rx="8" fill="${face}"/>` +
-    `<rect x="${x - w / 2 + 8}" y="${y - 7}" width="${w - 16}" height="4" rx="2" fill="#fff" opacity=".5"/>`;
-  o += paddle(hx - 4, y0 + 30, 62, "#FF8A57", "#C4532A", true);
-  // the ball's curving way from your paddle towards the far corner
-  const px = cx - 46, py = y0 + th - 30;
-  o += `<path d="M${px + 10} ${py - 16} C${cx - 30} ${cy + 40} ${cx - 70} ${cy - 20} ${cx - 38} ${y0 + 70}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12" opacity=".9"/>`;
-  const bx = cx - 38, by = y0 + 70;
-  o += glowAt(bx, by, 22, "#FFF6C8", 0.55, 10);
-  o += `<path d="M${bx + 4} ${by + 14} C${bx + 8} ${by + 40} ${bx + 22} ${by + 60} ${bx + 18} ${by + 86}" stroke="#fff" stroke-width="14" stroke-linecap="round" fill="none" opacity=".12"/>`;
-  o += ssh(bx + 8, by + 16, 12, 6, 0.45, 3);
-  o += `<circle cx="${bx}" cy="${by}" r="12" fill="#E8D7B4"/><circle cx="${bx - 1}" cy="${by - 1.5}" r="10.5" fill="#fff"/><circle cx="${bx - 4}" cy="${by - 5}" r="3" fill="#fff"/>`;
-  o += ssh(px, py + 12, 36, 6, 0.45, 4) + paddle(px, py, 70, LIME, "#7FA51E", false);
-  o += sparkle(bx + 22, by - 14, 7) + sparkle(px + 44, py - 22, 5, "#FFF6C8", 0.8);
-  o += `</g>`;
-  // a little splash where the last ball went in
-  o += `<path d="M318 330 q4 -16 8 0 M330 328 q3 -12 6 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`;
-  return o;
-}
 
 /* ---------- 31. Mancala: a carved board floating on the lake, pearls dropping pit by pit into the store ---------- */
 function mancala() {
@@ -4584,6 +4540,62 @@ function tressette() {
 }
 
 
+
+/* ---------- Ping Pong, Stadium look (13 Nov 2026): the blue pro table from above under a spotlight, the ball flying past ---------- */
+function pingpongStadium() {
+  const bg = U("sb"), tp = U("st"), cone = U("sc"), rb = U("sr"), bl = U("sbl");
+  let o = `<defs><radialGradient id="${bg}" cx="50%" cy="48%" r="72%"><stop offset="0" stop-color="#1F4472"/><stop offset=".55" stop-color="#132A4C"/><stop offset="1" stop-color="#08142A"/></radialGradient>` +
+    `<linearGradient id="${tp}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3175CC"/><stop offset=".55" stop-color="#2160B4"/><stop offset="1" stop-color="#164687"/></linearGradient>` +
+    `<radialGradient id="${cone}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#BFDBFF" stop-opacity=".30"/><stop offset="1" stop-color="#BFDBFF" stop-opacity="0"/></radialGradient>` +
+    `<radialGradient id="${rb}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FF6B74"/><stop offset=".6" stop-color="#E02B38"/><stop offset="1" stop-color="#8E0F1B"/></radialGradient>` +
+    `<radialGradient id="${bl}" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#DCE3EC"/></radialGradient></defs>`;
+  o += `<rect width="400" height="400" fill="url(#${bg})"/>`;
+  // spotlight pool
+  o += `<ellipse cx="200" cy="200" rx="230" ry="210" fill="url(#${cone})"/>`;
+  const cx = 200, cy = 200, tw = 214, th = 288;
+  o += `<g transform="rotate(-8 ${cx} ${cy})">`;
+  const x0 = cx - tw / 2, y0 = cy - th / 2;
+  // shadow, apron (thickness) and top
+  o += ssh(cx + 10, cy + 16, tw * 0.56, th * 0.54, 0.55, 14);
+  o += `<rect x="${x0 - 4}" y="${y0 - 4}" width="${tw + 8}" height="${th + 14}" rx="6" fill="#0D2850"/>`;
+  o += `<rect x="${x0 - 4}" y="${y0 - 4}" width="${tw + 8}" height="${th + 8}" rx="6" fill="url(#${tp})"/>`;
+  o += `<path d="M${x0} ${y0} L${x0 + tw * 0.75} ${y0} L${x0} ${y0 + th * 0.55}Z" fill="#fff" opacity=".07"/>`;
+  o += `<rect x="${x0 + 3}" y="${y0 + 3}" width="${tw - 6}" height="${th - 6}" rx="3" fill="none" stroke="#fff" stroke-width="4.5"/>`;
+  o += `<path d="M${cx} ${y0 + 5} V${y0 + th - 5}" stroke="#fff" stroke-width="2" opacity=".95"/>`;
+  // the net: shadow, mesh, white tape, posts
+  o += `<rect x="${x0 - 14}" y="${cy + 3}" width="${tw + 28}" height="8" fill="#000" opacity=".28"/>`;
+  o += `<rect x="${x0 - 14}" y="${cy - 5}" width="${tw + 28}" height="9" fill="#0A1428" opacity=".8"/>`;
+  for (let x = x0 - 12; x < x0 + tw + 14; x += 5) o += `<path d="M${x} ${cy - 5} l2.5 9" stroke="#fff" stroke-width=".8" opacity=".22"/>`;
+  o += `<rect x="${x0 - 14}" y="${cy - 6}" width="${tw + 28}" height="3.2" fill="#fff"/>`;
+  o += `<rect x="${x0 - 24}" y="${cy - 11}" width="11" height="22" rx="3" fill="#1B1F27"/><rect x="${x0 + tw + 13}" y="${cy - 11}" width="11" height="22" rx="3" fill="#1B1F27"/>`;
+  o += `<rect x="${x0 - 22}" y="${cy - 9}" width="2.5" height="18" fill="#fff" opacity=".25"/><rect x="${x0 + tw + 15}" y="${cy - 9}" width="2.5" height="18" fill="#fff" opacity=".25"/>`;
+  // a paddle seen from above: wooden handle, wood edge, rubber face with gloss
+  const paddle = (x, y, w, face, up) =>
+    ssh(x + 5, y + 8, w * 0.52, 10, 0.45, 4) +
+    `<rect x="${x - 7}" y="${up ? y - 30 : y + 6}" width="14" height="30" rx="5" fill="#C8955E"/><rect x="${x - 7}" y="${up ? y - 20 : y + 14}" width="14" height="2.5" fill="#6B3E1B" opacity=".4"/>` +
+    `<rect x="${x - w / 2 - 2.5}" y="${y - 10.5}" width="${w + 5}" height="21" rx="10.5" fill="#C8955E"/>` +
+    `<rect x="${x - w / 2}" y="${y - 8}" width="${w}" height="16" rx="8" fill="${face}"/>` +
+    `<rect x="${x - w / 2 + 8}" y="${y - 5.5}" width="${w - 16}" height="3.5" rx="1.75" fill="#fff" opacity=".42"/>`;
+  // far end: the black paddle, just too late
+  o += paddle(cx + 52, y0 + 30, 64, "#20242C", true);
+  // the ball's path from the red paddle and the bounce mark on the far half
+  const px = cx - 30, py = y0 + th - 34;
+  const bx = cx - 62, by = y0 + 74;
+  o += `<path d="M${px - 4} ${py - 18} Q${cx - 20} ${cy + 10} ${bx + 6} ${by + 22}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11" opacity=".7"/>`;
+  o += `<ellipse cx="${cx - 44}" cy="${y0 + 110}" rx="15" ry="5" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/>`;
+  // streak + glow + ball
+  o += `<path d="M${bx + 6} ${by + 14} L${bx + 22} ${by + 64}" stroke="#fff" stroke-width="18" stroke-linecap="round" opacity=".10"/><path d="M${bx + 4} ${by + 10} L${bx + 14} ${by + 42}" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".18"/>`;
+  o += glowAt(bx, by, 26, "#DCEBFF", 0.6, 10);
+  o += ssh(bx + 12, by + 18, 12, 6, 0.4, 3);
+  o += `<circle cx="${bx}" cy="${by}" r="13" fill="url(#${bl})"/><circle cx="${bx - 4}" cy="${by - 5}" r="3.4" fill="#fff"/>`;
+  // near end: your red paddle, just swung
+  o += paddle(px, py, 76, `url(#${rb})`, false);
+  o += `<path d="M${px - 52} ${py + 2} q-10 -8 -6 -20 M${px + 50} ${py - 2} q12 -6 10 -20" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".45"/>`;
+  o += `</g>`;
+  o += sparkle(bx + 30, by - 8, 6, "#fff", 0.9);
+  return o;
+}
+
 const COVERS = {
   mapquiz,
   scopa,
@@ -4599,7 +4611,7 @@ const COVERS = {
   whackamole,
   airhockey,
   dinorun,
-  pingpong,
+  pingpong: pingpongStadium,
   tabletennis: pingpongNeon,
   mancala,
   scramble,

@@ -40,7 +40,7 @@ export const vsStrings: Record<Locale, VsStrings> = {
     twoPlayer: "2 players", youWin: "You win!", hopWins: "Hops wins!", draw: "Draw!", p1Wins: "Player 1 wins!", p2Wins: "Player 2 wins!",
     yourTurn: "Your turn", hopTurn: "Hops is thinking…", p1Turn: "Player 1's turn", p2Turn: "Player 2's turn",
     wins: "Wins", losses: "Losses", draws: "Draws", undo: "Undo",
-    winBody: "You out-smarted the turtle. Rematch?", loseBody: "Hops got you this time. Try again?", drawBody: "Neck and neck. One more?",
+    winBody: "You out-smarted Hops. Rematch?", loseBody: "Hops got you this time. Try again?", drawBody: "Neck and neck. One more?",
     hop: {
       idle: ["Your move, friend!", "Let's play!"],
       think: ["Hmm, let me think…", "Where should I go…"],
@@ -54,7 +54,7 @@ export const vsStrings: Record<Locale, VsStrings> = {
     twoPlayer: "2 jugadores", youWin: "¡Ganaste!", hopWins: "¡Gana Hops!", draw: "¡Empate!", p1Wins: "¡Gana el jugador 1!", p2Wins: "¡Gana el jugador 2!",
     yourTurn: "Tu turno", hopTurn: "Hops está pensando…", p1Turn: "Turno del jugador 1", p2Turn: "Turno del jugador 2",
     wins: "Victorias", losses: "Derrotas", draws: "Empates", undo: "Deshacer",
-    winBody: "Le ganaste a la tortuga. ¿Revancha?", loseBody: "Hops te ganó esta vez. ¿Otra?", drawBody: "Muy parejo. ¿Una más?",
+    winBody: "Le ganaste a Hops. ¿Revancha?", loseBody: "Hops te ganó esta vez. ¿Otra?", drawBody: "Muy parejo. ¿Una más?",
     hop: {
       idle: ["¡Te toca, amigo!", "¡A jugar!"],
       think: ["Mmm, déjame pensar…", "¿Dónde juego…?"],
@@ -82,7 +82,7 @@ export const vsStrings: Record<Locale, VsStrings> = {
     twoPlayer: "2 oyuncu", youWin: "Kazandın!", hopWins: "Hops kazandı!", draw: "Berabere!", p1Wins: "1. oyuncu kazandı!", p2Wins: "2. oyuncu kazandı!",
     yourTurn: "Sıra sende", hopTurn: "Hops düşünüyor…", p1Turn: "Sıra 1. oyuncuda", p2Turn: "Sıra 2. oyuncuda",
     wins: "Galibiyet", losses: "Mağlubiyet", draws: "Beraberlik", undo: "Geri al",
-    winBody: "Kaplumbağayı alt ettin. Rövanş?", loseBody: "Bu sefer Hops kazandı. Tekrar?", drawBody: "Başa baş. Bir daha?",
+    winBody: "Hops'u alt ettin. Rövanş?", loseBody: "Bu sefer Hops kazandı. Tekrar?", drawBody: "Başa baş. Bir daha?",
     hop: {
       idle: ["Sıra sende dostum!", "Hadi oynayalım!"],
       think: ["Hmm, bir düşüneyim…", "Nereye oynasam…"],
@@ -96,7 +96,7 @@ export const vsStrings: Record<Locale, VsStrings> = {
     twoPlayer: "2 joueurs", youWin: "Gagné !", hopWins: "Hops gagne !", draw: "Égalité !", p1Wins: "Le joueur 1 gagne !", p2Wins: "Le joueur 2 gagne !",
     yourTurn: "À vous", hopTurn: "Hops réfléchit…", p1Turn: "Au joueur 1", p2Turn: "Au joueur 2",
     wins: "Victoires", losses: "Défaites", draws: "Nuls", undo: "Annuler",
-    winBody: "Vous avez battu la tortue. Revanche ?", loseBody: "Hops vous a eu cette fois. On rejoue ?", drawBody: "Au coude à coude. Encore une ?",
+    winBody: "Vous avez battu Hops. Revanche ?", loseBody: "Hops vous a eu cette fois. On rejoue ?", drawBody: "Au coude à coude. Encore une ?",
     hop: {
       idle: ["À vous de jouer !", "On joue !"],
       think: ["Hmm, laissez-moi réfléchir…", "Où vais-je jouer…"],
@@ -110,7 +110,7 @@ export const vsStrings: Record<Locale, VsStrings> = {
     twoPlayer: "2 Spieler", youWin: "Gewonnen!", hopWins: "Hops gewinnt!", draw: "Unentschieden!", p1Wins: "Spieler 1 gewinnt!", p2Wins: "Spieler 2 gewinnt!",
     yourTurn: "Du bist dran", hopTurn: "Hops denkt nach…", p1Turn: "Spieler 1 ist dran", p2Turn: "Spieler 2 ist dran",
     wins: "Siege", losses: "Niederlagen", draws: "Remis", undo: "Rückgängig",
-    winBody: "Du hast die Schildkröte überlistet. Revanche?", loseBody: "Diesmal hat Hops gewonnen. Nochmal?", drawBody: "Kopf an Kopf. Noch eine?",
+    winBody: "Du hast Hops überlistet. Revanche?", loseBody: "Diesmal hat Hops gewonnen. Nochmal?", drawBody: "Kopf an Kopf. Noch eine?",
     hop: {
       idle: ["Du bist dran!", "Lass uns spielen!"],
       think: ["Hmm, lass mich überlegen…", "Wohin setze ich…"],
@@ -124,7 +124,7 @@ export const vsStrings: Record<Locale, VsStrings> = {
     twoPlayer: "2 giocatori", youWin: "Hai vinto!", hopWins: "Vince Hops!", draw: "Pareggio!", p1Wins: "Vince il giocatore 1!", p2Wins: "Vince il giocatore 2!",
     yourTurn: "Tocca a te", hopTurn: "Hops sta pensando…", p1Turn: "Turno del giocatore 1", p2Turn: "Turno del giocatore 2",
     wins: "Vittorie", losses: "Sconfitte", draws: "Pareggi", undo: "Annulla",
-    winBody: "Hai battuto la tartaruga. Rivincita?", loseBody: "Stavolta Hops ti ha battuto. Riprovi?", drawBody: "Testa a testa. Ancora una?",
+    winBody: "Hai battuto Hops. Rivincita?", loseBody: "Stavolta Hops ti ha battuto. Riprovi?", drawBody: "Testa a testa. Ancora una?",
     hop: {
       idle: ["Tocca a te, amico!", "Giochiamo!"],
       think: ["Mmm, fammi pensare…", "Dove vado…"],
@@ -138,7 +138,7 @@ export const vsStrings: Record<Locale, VsStrings> = {
     twoPlayer: "2 graczy", youWin: "Wygrywasz!", hopWins: "Hops wygrywa!", draw: "Remis!", p1Wins: "Gracz 1 wygrywa!", p2Wins: "Gracz 2 wygrywa!",
     yourTurn: "Twój ruch", hopTurn: "Hops myśli…", p1Turn: "Ruch gracza 1", p2Turn: "Ruch gracza 2",
     wins: "Wygrane", losses: "Porażki", draws: "Remisy", undo: "Cofnij",
-    winBody: "Żółw przechytrzony. Rewanż?", loseBody: "Tym razem górą Hops. Jeszcze raz?", drawBody: "Łeb w łeb. Jeszcze jedna?",
+    winBody: "Hops przechytrzony. Rewanż?", loseBody: "Tym razem górą Hops. Jeszcze raz?", drawBody: "Łeb w łeb. Jeszcze jedna?",
     hop: {
       idle: ["Twój ruch!", "Gramy!"],
       think: ["Hmm, niech pomyślę…", "Gdzie by tu pójść…"],
