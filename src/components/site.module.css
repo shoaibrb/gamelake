@@ -597,6 +597,8 @@
 /* Game card */
 .card {
   display: block;
+  height: 100%; /* fill the grid cell so cards in a row match when titles wrap */
+  box-sizing: border-box;
   background: var(--surface-raised);
   border-radius: var(--radius-lg);
   padding: var(--space-2);
