@@ -2,16 +2,11 @@ import { categoryNames, games, type Category } from "@/lib/games";
 import { getDictionary, locales, localePath, type Locale } from "@/lib/i18n";
 import { GameCard } from "./GameCard";
 import { InstallCard } from "./Pwa";
-import { DailyReminder } from "./DailyReminder";
 import { PageTracker } from "./PageTracker";
 import { siteUrl } from "@/lib/seo";
 import { hreflang } from "@/lib/i18n";
 import { SiteShell } from "./SiteShell";
-import { TodayStrip } from "./TodayStrip";
 import { JoinWithCode } from "./JoinWithCode";
-import { dailyItems } from "@/lib/dailyItems";
-import { dailyHubPath } from "@/lib/dailyRoute";
-import { DAILY_IDS } from "@/games/shared/dailies";
 import { CategoryIcon, catColors } from "./CategoryIcon";
 import { CouplesHeart } from "./CouplesHeart";
 import { couplesWords } from "@/lib/couples";
@@ -32,7 +27,6 @@ export function HomeView({ locale }: { locale: Locale }) {
     locales.map((l) => [l, localePath(l)]),
   ) as Record<Locale, string>;
   const cats: Category[] = ["puzzle", "word", "cards", "board", "arcade"];
-  const dailyCategories = new Set(DAILY_IDS.map((id) => games.find((g) => g.id === id)?.category)).size;
   // who can play each game: online tables seat up to `seats.max`; games with a same-device mode take turns on one screen
   const tables = TABLE_GAMES as Record<string, { seats: { max: number } }>;
   const items: BrowseItem[] = games.map((g) => {
@@ -83,15 +77,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           genreCat={genreCat}
           allTitle={homeStrings[locale].allGames}
           top={
-            <div id="daily" className={s.homeTop}>
-              <TodayStrip
-                locale={locale}
-                items={dailyItems(locale)}
-                allGames={games.map((g) => g.id)}
-                dailyCategories={dailyCategories}
-                hubHref={dailyHubPath(locale)}
-              />
-              <DailyReminder locale={locale} compact />
+            <div className={s.homeTop}>
               <JoinWithCode locale={locale} />
             </div>
           }
