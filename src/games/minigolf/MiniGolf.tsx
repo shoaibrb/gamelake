@@ -10,7 +10,7 @@ import { LakeParty, type PartyKind } from "./lake/LakeParty";
 
 /**
  * Mini Golf: the 3D Lake Course (solo modes and the Daily) and its party (vs Hops, or online for up to 8: the table
- * runs it). Two courses, Lily Lake and Neon City; the Daily is always on Lily Lake.
+ * runs it). Three courses, Lily Lake, Neon City and Canyon Mesas; the Daily is always on Lily Lake.
  */
 export function MiniGolf({ locale }: { locale: Locale }) {
   const [which, setWhich] = useState<{ screen: "lake" | "party"; mode: string } | null>(null);

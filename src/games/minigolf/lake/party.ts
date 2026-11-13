@@ -13,7 +13,9 @@ import {
   BALL_R,
   HZ,
   POW,
+  ballLift,
   heightAt,
+  rampLift,
   launch,
   nearest,
   stepBall,
@@ -307,7 +309,7 @@ function settle(p: Party, s: number, r: "cup" | "water" | "stop") {
       b.x = b.rest.x;
       b.y = b.rest.y;
     }
-    note(p, s, "water");
+    note(p, s, "water", roll.events.some((e) => e.e === "fall") ? "fall" : undefined);
   } else {
     b.x = roll.x;
     b.y = roll.y;
@@ -334,6 +336,8 @@ function knocks(p: Party, prev: { x: number; y: number }[]) {
       const A = p.balls[i];
       const B = p.balls[j];
       if (A.done || B.done) continue;
+      // a ball in the air flies over the others
+      if ((A.roll?.air ?? 0) > 0 || (B.roll?.air ?? 0) > 0) continue;
       const a = ballPos(A);
       const b = ballPos(B);
       let dx = b.x - a.x;
@@ -487,7 +491,7 @@ export function stepParty(p: Party) {
       const r = stepBall(h, b.roll, t);
       b.roll.k++;
       // keep the saved state small: the party doesn't need each roll's event list
-      if (b.roll.events.length > 4) b.roll.events.length = 0;
+      if (!r && b.roll.events.length > 4) b.roll.events.length = 0;
       if (b.roll.box >= 0 && !b.took) {
         b.took = true;
         b.roll.taken = true;
@@ -559,7 +563,7 @@ export function partySnap(p: Party, seat: number, evFrom = 0): PartySnap {
     b: p.balls.map((b) => {
       const q = ballPos(b);
       const f = (b.roll ? 1 : 0) | (b.done ? 2 : 0) | (b.holed ? 4 : 0) | (b.frozen > p.tick ? 8 : 0) | (b.roll?.item === "ghost" ? 16 : 0);
-      return [Math.round(q.x * 1000) / 1000, Math.round(q.y * 1000) / 1000, Math.round(heightAt(h, q.x, q.y) * 1000) / 1000, f, b.cur];
+      return [Math.round(q.x * 1000) / 1000, Math.round(q.y * 1000) / 1000, Math.round((heightAt(h, q.x, q.y) + (b.roll ? ballLift(h, b.roll) : rampLift(h, q.x, q.y))) * 1000) / 1000, f, b.cur];
     }),
     st: p.strokes,
     my: me ? { items: me.items, armed: me.armed, fog: me.fog } : null,

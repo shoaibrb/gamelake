@@ -27,6 +27,15 @@ export type LakeStrings = {
   holes: string[];
   /** The second course (Neon City): its name and hole names. */
   neon: { course: string; holes: string[] };
+  /** The third course (Canyon Mesas): its name and hole names. */
+  canyon: { course: string; holes: string[] };
+  /** Hops' line when you switch to Canyon Mesas. */
+  canyonTip: string;
+  /** The ball fell into a chasm or flew off the course. */
+  fell: string;
+  /** How to move the camera around the course (touch / mouse). */
+  pan: string;
+  panDesk: string;
   /** The course switch under the game. */
   pickCourse: string;
   /** Hops' line when you switch to Neon City. */
@@ -52,7 +61,7 @@ export type LakeStrings = {
   picked: (n: number) => string;
   loading: string;
   no3d: string;
-  teach: { tube: string; pad: string; mill: string; log: string; ice: string; hill: string };
+  teach: { tube: string; pad: string; mill: string; log: string; ice: string; hill: string; jump: string; bridge: string; moving: string };
 };
 
 const en: LakeStrings = {
@@ -88,6 +97,14 @@ const en: LakeStrings = {
   },
   pickCourse: "Course",
   neonTip: "Neon City: big open fields with spinning bars, sliding gates, speed pads and slow purple goo.",
+  canyon: {
+    course: "Canyon Mesas",
+    holes: ["Trailhead", "Twin Mesas", "Rope Bridge", "Tumbleweed Flats", "Dogleg Gulch", "Wagon Wheel", "Mesa Climb", "Dry River", "Stone Arch", "Canyon Fork", "Cactus Garden", "Mine Cart", "The Bowl", "Switchback", "Sandstorm Basin", "Two Bridges", "Boulder Run", "Sunset Mesa"],
+  },
+  canyonTip: "Canyon Mesas: huge fields on red-rock mesas, with jump ramps, drops with no rail, rope bridges, gravel, tumbleweeds and mine carts.",
+  fell: "Down the drop! Back to your last spot, plus one stroke.",
+  pan: "Drag with two fingers to move around the course.",
+  panDesk: "Right-drag or Shift-drag to move around the course.",
   help: "Drag back from your ball to aim and set the power, then let go. Drag anywhere else to turn the camera, pinch to zoom. Roll through ? boxes for items.",
   helpDesk: "Drag back from your ball to aim and set the power, then let go. Drag anywhere else to turn the camera, scroll to zoom. Arrow keys aim too, Space putts. Roll through ? boxes for items.",
   modeTip: {
@@ -124,6 +141,9 @@ const en: LakeStrings = {
     log: "Time it so it slips past the sliding log.",
     ice: "The wet planks hardly slow it: less power than you think.",
     hill: "The hill eats speed going up and gives it back coming down.",
+    jump: "Hit it firmly up the jump ramp: the ball flies over.",
+    bridge: "There's no rail round the drop: line it up with the bridge.",
+    moving: "Time it so it slips past the tumbleweeds, carts and boulders.",
   },
 };
 
@@ -160,6 +180,14 @@ const es: LakeStrings = {
   },
   pickCourse: "Recorrido",
   neonTip: "Ciudad Neón: campos grandes y abiertos con aspas que giran, puertas que se deslizan, aceleradores y un moco morado que frena.",
+  canyon: {
+    course: "Mesetas del Cañón",
+    holes: ["Inicio del sendero", "Mesetas gemelas", "Puente de cuerda", "Llanura de rodadoras", "Barranco en codo", "Rueda de carreta", "Subida a la meseta", "Río seco", "Arco de piedra", "Bifurcación del cañón", "Jardín de cactus", "Vagoneta minera", "El cuenco", "Curvas cerradas", "Cuenca de arena", "Dos puentes", "Rocas rodantes", "Meseta del atardecer"],
+  },
+  canyonTip: "Mesetas del Cañón: campos enormes sobre mesetas de roca roja, con rampas de salto, precipicios sin barandilla, puentes de cuerda, grava, rodadoras y vagonetas.",
+  fell: "¡Al precipicio! Vuelves al último sitio, con un golpe más.",
+  pan: "Arrastra con dos dedos para moverte por el recorrido.",
+  panDesk: "Arrastra con el botón derecho o con Mayús para moverte por el recorrido.",
   help: "Arrastra hacia atrás desde tu bola para apuntar y elegir la fuerza, y suelta. Arrastra en otro sitio para girar la cámara y pellizca para hacer zoom. Pasa por las cajas ? para conseguir objetos.",
   helpDesk: "Arrastra hacia atrás desde tu bola para apuntar y elegir la fuerza, y suelta. Arrastra en otro sitio para girar la cámara y usa la rueda para el zoom. También apuntas con las flechas y golpeas con Espacio. Pasa por las cajas ? para conseguir objetos.",
   modeTip: {
@@ -196,6 +224,9 @@ const es: LakeStrings = {
     log: "Calcula el momento para que pase junto al tronco que se desliza.",
     ice: "Las tablas mojadas casi no la frenan: menos fuerza de la que crees.",
     hill: "La colina le quita velocidad al subir y se la devuelve al bajar.",
+    jump: "Golpea fuerte hacia la rampa: la bola sale volando por encima.",
+    bridge: "El precipicio no tiene barandilla: apunta bien al puente.",
+    moving: "Calcula el momento para que pase entre las rodadoras, las vagonetas y las rocas.",
   },
 };
 
@@ -232,6 +263,14 @@ const pt: LakeStrings = {
   },
   pickCourse: "Percurso",
   neonTip: "Cidade Neon: campos grandes e abertos com pás girando, portões deslizantes, aceleradores e uma gosma roxa que freia.",
+  canyon: {
+    course: "Mesas do Cânion",
+    holes: ["Início da trilha", "Mesas gêmeas", "Ponte de corda", "Planície das bolas de feno", "Ravina em cotovelo", "Roda de carroça", "Subida da mesa", "Rio seco", "Arco de pedra", "Bifurcação do cânion", "Jardim de cactos", "Vagonete da mina", "A tigela", "Zigue-zague", "Bacia de areia", "Duas pontes", "Pedras rolando", "Mesa do pôr do sol"],
+  },
+  canyonTip: "Mesas do Cânion: campos enormes em mesas de rocha vermelha, com rampas de salto, precipícios sem grade, pontes de corda, cascalho, bolas de feno e vagonetes.",
+  fell: "Caiu no precipício! De volta ao último lugar, mais uma tacada.",
+  pan: "Arraste com dois dedos para andar pelo percurso.",
+  panDesk: "Arraste com o botão direito ou com Shift para andar pelo percurso.",
   help: "Arraste para trás a partir da sua bola para mirar e escolher a força, e solte. Arraste em outro lugar para girar a câmera e faça pinça para o zoom. Passe pelas caixas ? para ganhar itens.",
   helpDesk: "Arraste para trás a partir da sua bola para mirar e escolher a força, e solte. Arraste em outro lugar para girar a câmera e use a rodinha para o zoom. As setas também miram e Espaço dá a tacada. Passe pelas caixas ? para ganhar itens.",
   modeTip: {
@@ -268,6 +307,9 @@ const pt: LakeStrings = {
     log: "Acerte o tempo para passar pelo tronco que desliza.",
     ice: "As tábuas molhadas quase não a freiam: menos força do que parece.",
     hill: "O morro tira velocidade na subida e devolve na descida.",
+    jump: "Bata firme rampa acima: a bola voa por cima.",
+    bridge: "O precipício não tem grade: mire bem na ponte.",
+    moving: "Acerte o momento para passar entre as bolas de feno, os vagonetes e as pedras.",
   },
 };
 
@@ -304,6 +346,14 @@ const tr: LakeStrings = {
   },
   pickCourse: "Parkur",
   neonTip: "Neon Şehir: dönen çubuklar, kayan kapılar, hız pedleri ve topu yavaşlatan mor yapışkanla dolu geniş açık alanlar.",
+  canyon: {
+    course: "Kanyon Tepeleri",
+    holes: ["Patika Başı", "İkiz Tepeler", "Halat Köprü", "Çalı Topu Düzlüğü", "Dirsek Vadisi", "Araba Tekerleği", "Tepeye Tırmanış", "Kuru Dere", "Taş Kemer", "Kanyon Ayrımı", "Kaktüs Bahçesi", "Maden Vagonu", "Çanak", "Zikzak Yol", "Kum Havzası", "İki Köprü", "Yuvarlanan Kayalar", "Gün Batımı Tepesi"],
+  },
+  canyonTip: "Kanyon Tepeleri: kızıl kaya tepelerin üstünde dev alanlar; atlama rampaları, korkuluksuz uçurumlar, halat köprüler, çakıl, çalı topları ve maden vagonları.",
+  fell: "Uçuruma düştü! Son yerine dönüyorsun, artı bir vuruş.",
+  pan: "Parkurda gezinmek için iki parmakla sürükle.",
+  panDesk: "Parkurda gezinmek için sağ tuşla ya da Shift ile sürükle.",
   help: "Topundan geriye sürükleyerek nişan al ve gücü ayarla, sonra bırak. Kamerayı çevirmek için başka bir yeri sürükle, yakınlaştırmak için iki parmakla sıkıştır. Eşya almak için ? kutularından geç.",
   helpDesk: "Topundan geriye sürükleyerek nişan al ve gücü ayarla, sonra bırak. Kamerayı çevirmek için başka bir yeri sürükle, yakınlaştırmak için tekerleği kullan. Ok tuşlarıyla da nişan alırsın, Boşluk vurur. Eşya almak için ? kutularından geç.",
   modeTip: {
@@ -340,6 +390,9 @@ const tr: LakeStrings = {
     log: "Kayan kütüğün yanından geçecek şekilde zamanla.",
     ice: "Islak tahtalar topu neredeyse hiç yavaşlatmaz: düşündüğünden az güç.",
     hill: "Tepe çıkarken hızı alır, inerken geri verir.",
+    jump: "Rampaya sert vur: top üstünden uçar.",
+    bridge: "Uçurumun korkuluğu yok: köprüye iyi nişan al.",
+    moving: "Zamanlamayı ayarla ki top çalı toplarının, vagonların ve kayaların arasından geçsin.",
   },
 };
 
@@ -376,6 +429,14 @@ const fr: LakeStrings = {
   },
   pickCourse: "Parcours",
   neonTip: "Ville Néon : de grands terrains ouverts avec des barres qui tournent, des portes qui coulissent, des accélérateurs et une gelée violette qui freine.",
+  canyon: {
+    course: "Mesas du Canyon",
+    holes: ["Départ du sentier", "Mesas jumelles", "Pont de corde", "Plaine des virevoltants", "Ravin coudé", "Roue de chariot", "Ascension de la mesa", "Rivière à sec", "Arche de pierre", "Fourche du canyon", "Jardin de cactus", "Wagonnet de mine", "Le bol", "Lacets", "Bassin de sable", "Deux ponts", "Rochers dévalants", "Mesa du couchant"],
+  },
+  canyonTip: "Mesas du Canyon : d'immenses terrains sur des mesas de roche rouge, avec des tremplins, des ravins sans bordure, des ponts de corde, du gravier, des virevoltants et des wagonnets.",
+  fell: "Dans le ravin ! Retour au dernier endroit, plus un coup.",
+  pan: "Glisse avec deux doigts pour te déplacer sur le parcours.",
+  panDesk: "Glisse avec le clic droit ou avec Maj pour te déplacer sur le parcours.",
   help: "Tirez en arrière depuis votre balle pour viser et choisir la force, puis lâchez. Glissez ailleurs pour tourner la caméra, pincez pour zoomer. Passez dans les caisses ? pour gagner des objets.",
   helpDesk: "Tirez en arrière depuis votre balle pour viser et choisir la force, puis lâchez. Glissez ailleurs pour tourner la caméra, molette pour zoomer. Les flèches visent aussi, Espace tire. Passez dans les caisses ? pour gagner des objets.",
   modeTip: {
@@ -412,6 +473,9 @@ const fr: LakeStrings = {
     log: "Choisissez le moment pour passer à côté du tronc qui glisse.",
     ice: "Les planches mouillées la freinent à peine : moins fort que vous ne pensez.",
     hill: "La colline lui prend de la vitesse à la montée et la lui rend à la descente.",
+    jump: "Frappe franchement vers le tremplin : la balle passe par-dessus.",
+    bridge: "Le ravin n'a pas de bordure : vise bien le pont.",
+    moving: "Choisis le bon moment pour passer entre les virevoltants, les wagonnets et les rochers.",
   },
 };
 
@@ -448,6 +512,14 @@ const de: LakeStrings = {
   },
   pickCourse: "Platz",
   neonTip: "Neonstadt: große offene Felder mit drehenden Balken, Schiebetoren, Turbofeldern und lila Glibber, der bremst.",
+  canyon: {
+    course: "Canyon-Tafelberge",
+    holes: ["Pfadanfang", "Zwillings-Tafelberge", "Seilbrücke", "Steppenläufer-Ebene", "Knickschlucht", "Wagenrad", "Tafelberg-Aufstieg", "Trockenes Flussbett", "Steinbogen", "Canyon-Gabelung", "Kaktusgarten", "Grubenlore", "Die Schüssel", "Serpentinen", "Sandbecken", "Zwei Brücken", "Rollende Felsen", "Abendrot-Tafelberg"],
+  },
+  canyonTip: "Canyon-Tafelberge: riesige Felder auf roten Tafelbergen, mit Sprungschanzen, Abgründen ohne Bande, Seilbrücken, Kies, Steppenläufern und Grubenloren.",
+  fell: "Abgestürzt! Zurück zur letzten Stelle, plus ein Schlag.",
+  pan: "Zieh mit zwei Fingern, um dich über den Platz zu bewegen.",
+  panDesk: "Zieh mit der rechten Maustaste oder mit Umschalt, um dich über den Platz zu bewegen.",
   help: "Zieh von deinem Ball nach hinten, um zu zielen und die Stärke zu wählen, dann lass los. Zieh woanders, um die Kamera zu drehen, und zoome mit zwei Fingern. Roll durch ?-Kisten, um Extras zu bekommen.",
   helpDesk: "Zieh von deinem Ball nach hinten, um zu zielen und die Stärke zu wählen, dann lass los. Zieh woanders, um die Kamera zu drehen, und zoome mit dem Mausrad. Mit den Pfeiltasten zielst du auch, Leertaste puttet. Roll durch ?-Kisten, um Extras zu bekommen.",
   modeTip: {
@@ -484,6 +556,9 @@ const de: LakeStrings = {
     log: "Pass den Moment ab, damit er am rutschenden Stamm vorbeikommt.",
     ice: "Die nassen Planken bremsen kaum: weniger Kraft, als du denkst.",
     hill: "Der Hügel kostet bergauf Tempo und gibt es bergab zurück.",
+    jump: "Schlag kräftig auf die Schanze: Der Ball fliegt drüber.",
+    bridge: "Der Abgrund hat keine Bande: Ziel genau auf die Brücke.",
+    moving: "Pass den Moment ab, damit er zwischen Steppenläufern, Loren und Felsen durchrollt.",
   },
 };
 
@@ -520,6 +595,14 @@ const pl: LakeStrings = {
   },
   pickCourse: "Pole",
   neonTip: "Neonowe Miasto: duże otwarte pola z obracającymi się drągami, przesuwanymi bramkami, przyspieszaczami i fioletową mazią, która hamuje.",
+  canyon: {
+    course: "Kanionowe Płaskowyże",
+    holes: ["Początek szlaku", "Bliźniacze płaskowyże", "Most linowy", "Równina biegaczy stepowych", "Wąwóz z zakrętem", "Koło wozu", "Wspinaczka na płaskowyż", "Wyschnięta rzeka", "Kamienny łuk", "Rozwidlenie kanionu", "Ogród kaktusów", "Wagonik kopalniany", "Misa", "Serpentyny", "Piaskowa kotlina", "Dwa mosty", "Toczące się głazy", "Płaskowyż o zachodzie"],
+  },
+  canyonTip: "Kanionowe Płaskowyże: ogromne pola na płaskowyżach z czerwonej skały, ze skoczniami, przepaściami bez bandy, mostami linowymi, żwirem, biegaczami stepowymi i wagonikami.",
+  fell: "Spadła w przepaść! Wracasz na poprzednie miejsce, plus jedno uderzenie.",
+  pan: "Przeciągnij dwoma palcami, żeby poruszać się po polu.",
+  panDesk: "Przeciągnij prawym przyciskiem albo z Shiftem, żeby poruszać się po polu.",
   help: "Pociągnij do tyłu od swojej piłki, żeby wycelować i wybrać siłę, potem puść. Przeciągnij gdzie indziej, żeby obrócić kamerę, a dwoma palcami przybliż. Przetocz się przez skrzynki ?, żeby zdobyć przedmioty.",
   helpDesk: "Pociągnij do tyłu od swojej piłki, żeby wycelować i wybrać siłę, potem puść. Przeciągnij gdzie indziej, żeby obrócić kamerę, a kółkiem myszy przybliż. Strzałki też celują, Spacja uderza. Przetocz się przez skrzynki ?, żeby zdobyć przedmioty.",
   modeTip: {
@@ -556,6 +639,9 @@ const pl: LakeStrings = {
     log: "Wybierz moment, żeby minęła przesuwający się pień.",
     ice: "Mokre deski prawie jej nie hamują: mniej siły, niż myślisz.",
     hill: "Pagórek zabiera prędkość pod górę i oddaje ją w dół.",
+    jump: "Uderz mocno w stronę skoczni: piłka przeleci górą.",
+    bridge: "Przepaść nie ma bandy: celuj dokładnie w most.",
+    moving: "Wyczekaj chwilę, żeby piłka przemknęła między biegaczami, wagonikami i głazami.",
   },
 };
 
@@ -592,6 +678,14 @@ const it: LakeStrings = {
   },
   pickCourse: "Percorso",
   neonTip: "Città Neon: grandi campi aperti con barre che girano, cancelli scorrevoli, acceleratori e una gelatina viola che frena.",
+  canyon: {
+    course: "Altopiani del Canyon",
+    holes: ["Inizio del sentiero", "Altopiani gemelli", "Ponte di corda", "Piana dei cespugli rotolanti", "Gola a gomito", "Ruota di carro", "Salita all'altopiano", "Fiume secco", "Arco di pietra", "Bivio del canyon", "Giardino di cactus", "Carrello della miniera", "La conca", "Tornanti", "Bacino di sabbia", "Due ponti", "Massi rotolanti", "Altopiano al tramonto"],
+  },
+  canyonTip: "Altopiani del Canyon: campi enormi su altopiani di roccia rossa, con trampolini, burroni senza sponda, ponti di corda, ghiaia, cespugli rotolanti e carrelli.",
+  fell: "Giù nel burrone! Torni dov'eri, con un colpo in più.",
+  pan: "Trascina con due dita per muoverti sul percorso.",
+  panDesk: "Trascina col tasto destro o con Maiusc per muoverti sul percorso.",
   help: "Trascina all'indietro dalla tua pallina per mirare e scegliere la forza, poi lascia. Trascina altrove per girare la telecamera, pizzica per lo zoom. Passa nelle casse ? per prendere oggetti.",
   helpDesk: "Trascina all'indietro dalla tua pallina per mirare e scegliere la forza, poi lascia. Trascina altrove per girare la telecamera, rotellina per lo zoom. Anche le frecce mirano, Spazio tira. Passa nelle casse ? per prendere oggetti.",
   modeTip: {
@@ -628,6 +722,9 @@ const it: LakeStrings = {
     log: "Scegli il momento per passare accanto al tronco che scivola.",
     ice: "Le assi bagnate quasi non la frenano: meno forza di quanto pensi.",
     hill: "La collina toglie velocità in salita e la restituisce in discesa.",
+    jump: "Colpisci deciso verso il trampolino: la pallina vola oltre.",
+    bridge: "Il burrone non ha sponde: mira bene al ponte.",
+    moving: "Scegli il momento giusto per passare tra cespugli, carrelli e massi.",
   },
 };
 

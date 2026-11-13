@@ -61,6 +61,22 @@ export const golfSfx = {
     osc({ f: 300, to: 90, dur: 0.25, type: "sine", vol: 0.08 });
     [1200, 1600, 1000].forEach((f, k) => osc({ f, to: f * 1.6, dur: 0.06, type: "sine", vol: 0.03, delay: 0.12 + k * 0.07 }));
   },
+  /** Off a jump ramp: a rising whoosh. */
+  jump() {
+    hiss({ dur: 0.35, f: 500, to: 2400, q: 1.2, vol: 0.06 });
+    osc({ f: 300, to: 700, dur: 0.22, type: "triangle", vol: 0.05 });
+  },
+  /** Back down on the turf after a jump: a soft thud. */
+  land(s: number) {
+    const v = Math.min(1, s / 8);
+    osc({ f: 140, to: 70, dur: 0.12, type: "sine", vol: 0.08 + v * 0.06 });
+    hiss({ dur: 0.08, f: 1200, q: 0.8, vol: 0.03 });
+  },
+  /** Into a chasm: a falling whistle and a far-off clatter. */
+  fall() {
+    osc({ f: 1100, to: 220, dur: 0.6, type: "sine", vol: 0.06 });
+    [0.62, 0.7, 0.76].forEach((t, k) => osc({ f: 260 - k * 40, to: 120, dur: 0.05, type: "square", vol: 0.02, lp: 1200, delay: t }));
+  },
   box() {
     [1046.5, 1318.51, 1567.98, 2093].forEach((f, k) => osc({ f, dur: 0.12, type: "triangle", vol: 0.045, delay: k * 0.045 }));
     hiss({ dur: 0.2, f: 7000, q: 2, vol: 0.02, delay: 0.05 });

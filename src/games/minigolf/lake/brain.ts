@@ -3,7 +3,7 @@
  * putts with the real physics, keeps the ones that still work when the aim or power is a little off, and
  * picks the one that leaves the fewest strokes.
  */
-import { ANG, BALL_R, POW, dirDeg, inSand, nearest, roll, type Hole, type Roll, type Shot } from "./engine";
+import { ANG, BALL_R, POW, dirDeg, inChasm, inGravel, inSand, nearest, roll, type Hole, type Roll, type Shot } from "./engine";
 
 const CELL = 0.25;
 
@@ -24,6 +24,8 @@ export function distField(h: Hole): Field {
       const y = y0 + (r + 0.5) * CELL;
       if (nearest(h, x, y).d > -BALL_R) continue;
       if ((h.ponds ?? []).some((p) => (x - p.x) ** 2 + (y - p.y) ** 2 < (p.r + BALL_R) ** 2)) continue;
+      if (inChasm(h, x, y, BALL_R)) continue;
+      if ((h.rocks ?? []).some((p) => (x - p.x) ** 2 + (y - p.y) ** 2 < (p.r + BALL_R) ** 2)) continue;
       if (
         (h.blocks ?? []).some((bk) => {
           const [ux, uy] = dirDeg(bk.deg ?? 0);
@@ -35,6 +37,7 @@ export function distField(h: Hole): Field {
         continue;
       ok[r * w + c] = 1;
       if (inSand(h, x, y)) cost[r * w + c] = 2.5;
+      else if (inGravel(h, x, y)) cost[r * w + c] = 1.8;
     }
   const idx = (x: number, y: number) => {
     const c = Math.floor((x - x0) / CELL);
@@ -83,6 +86,13 @@ export function distField(h: Hole): Field {
     const a = idx(t.a.x, t.a.y);
     const b = idx(t.b.x, t.b.y);
     if (a >= 0 && b >= 0) tubeFrom.set(b, a);
+  }
+  // a jump carries the ball about 6 units past its lip: the landing leads back to the foot of the ramp
+  for (const j of h.jumps ?? []) {
+    const [ux, uy] = dirDeg(j.deg);
+    const a = idx(j.x - ux * j.hx, j.y - uy * j.hx);
+    const b = idx(j.x + ux * (j.hx + 6), j.y + uy * (j.hx + 6));
+    if (a >= 0 && b >= 0 && ok[b]) tubeFrom.set(b, a);
   }
   while (heap.length) {
     const i = pop();

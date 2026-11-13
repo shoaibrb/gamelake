@@ -193,6 +193,11 @@ function shift(d: Local, ox: number, oy: number, id: string): HoleDef {
     boxes: d.boxes?.map(sp),
     blocks: d.blocks?.map((b) => ({ ...b, ...sp(b) })),
     spinners: d.spinners?.map((b) => ({ ...b, ...sp(b) })),
+    rocks: d.rocks?.map((b) => ({ ...b, ...sp(b) })),
+    chasms: d.chasms?.map((b) => ({ ...b, ...sp(b) })),
+    jumps: d.jumps?.map((b) => ({ ...b, ...sp(b) })),
+    gravel: d.gravel?.map((b) => ({ ...b, ...sp(b) })),
+    arches: d.arches?.map((b) => ({ ...b, ...sp(b) })),
   };
 }
 

@@ -32,6 +32,8 @@ export const SAIL_OFF = 0.67;
 const MU = 1.75;
 const MU_SAND = 9;
 const MU_ICE = 0.45;
+/** Gravel (Canyon Mesas' dry riverbeds): slows a ball down, less than sand. */
+const MU_GRAVEL = 4.2;
 const DRAG = 0.2;
 const G = 9;
 const PAD_ACC = 26;
@@ -48,13 +50,22 @@ const TAU = 6.283185307179586;
 
 export type Kind = "felt" | "bridge" | "ice";
 /** A piece of fairway: its centre line (x, y, height), its width and what it's made of. */
-export type Piece = { pts: [number, number, number?][]; w?: number; kind?: Kind };
+export type Piece = {
+  pts: [number, number, number?][];
+  w?: number;
+  kind?: Kind;
+  /**
+   * Square-ended instead of round: each stretch is a box from point to point (as wide as `w`), and the piece's two
+   * outer ends get corners rounded this much. Big open fields use it, so their corners aren't wasted on round caps.
+   */
+  box?: number;
+};
 export type Circle = { x: number; y: number; r: number };
 export type P = { x: number; y: number };
 /** A windmill across the fairway: `deg` is the way the fairway runs through it; the sails sweep the gap. */
 export type Mill = { x: number; y: number; deg: number; span: number; gap?: number; period: number; phase?: number };
 /** A log sliding to and fro between a and b (half sizes hx, hy, axis-aligned). */
-export type Mover = { a: P; b: P; hx: number; hy: number; period: number; phase?: number };
+export type Mover = { a: P; b: P; hx: number; hy: number; period: number; phase?: number; skin?: "log" | "weed" | "cart" | "boulder" };
 /**
  * A hollow log: `a` is the open end of the way in (the log lies beyond it, heading `adeg`, so the opening faces
  * a ball rolling that way); roll into it and come out at `b`, the open end of the way out, heading `deg`.
@@ -71,6 +82,33 @@ export type Block = { x: number; y: number; hx: number; hy: number; deg?: number
  */
 export type Spinner = { x: number; y: number; len: number; period: number; arms?: number; dir?: number; phase?: number };
 export const SPIN_HW = 0.12;
+/** A solid round obstacle: a rock pillar or a cactus (no kick, unlike a bumper post). */
+export type Rock = { x: number; y: number; r: number; cactus?: boolean };
+/**
+ * A chasm: a drop in the fairway (half sizes hx along `deg`, hy across) with no rail round it. A ball that rolls
+ * into it falls (back to where it was struck, plus a stroke). `bridges` are plank strips across it (centred `at`
+ * along its length, `w` wide) where the ball can cross.
+ */
+export type Chasm = { x: number; y: number; hx: number; hy: number; deg?: number; bridges?: { at: number; w: number }[] };
+/**
+ * A jump: a kicker ramp (half sizes hx along `deg`, hy across) with its lip at the far end. A ball crossing the lip
+ * fast enough flies: no friction, no rails or obstacles, then lands (in a chasm or off the course it falls).
+ */
+export type Jump = { x: number; y: number; deg: number; hx: number; hy: number };
+/** A gravel strip (a box like a block, half sizes hx along `deg`, hy across): slow going. */
+export type Gravel = { x: number; y: number; hx: number; hy: number; deg?: number };
+/** Lip height of a jump (for the picture and the ball's height on it). */
+export const JUMP_H = 0.34;
+/** Slowest speed along a jump that takes off. */
+export const JUMP_MIN = 3.2;
+const G_AIR = 9;
+/** How high a ball flies on a jump that keeps it in the air for `T` ticks. */
+export const airPeak = (T: number) => (G_AIR * (T / HZ) ** 2) / 8;
+/** Height above the ground `j` ticks into a flight of `T` ticks (starting from the lip). */
+export const airLift = (T: number, j: number) => {
+  const u = Math.max(0, Math.min(1, j / T));
+  return JUMP_H * (1 - u) + 4 * airPeak(T) * u * (1 - u);
+};
 export const HUB_R = 0.28;
 
 export type HoleDef = {
@@ -89,6 +127,12 @@ export type HoleDef = {
   boxes?: P[];
   blocks?: Block[];
   spinners?: Spinner[];
+  rocks?: Rock[];
+  chasms?: Chasm[];
+  jumps?: Jump[];
+  gravel?: Gravel[];
+  /** Stone arches: only scenery, high over the gap between two rock pillars (the ball rolls under them). */
+  arches?: { x: number; y: number; span: number; deg?: number; rise?: number }[];
 };
 
 export type Seg = {
@@ -103,6 +147,8 @@ export type Seg = {
   ha: number;
   hb: number;
   kind: Kind;
+  /** A square-ended stretch (box pieces): corner rounding at its start and end (0 where it joins the next). */
+  box?: { ra: number; rb: number; ja: boolean; jb: boolean };
 };
 type MillC = Mill & { ux: number; uy: number; gap: number; side: number };
 type PadC = Pad & { ux: number; uy: number };
@@ -137,13 +183,26 @@ export function compile(h: HoleDef): Hole {
       const [ax, ay, ha = 0] = pc.pts[i];
       const [bx, by, hb = 0] = pc.pts[i + 1];
       const len = Math.sqrt((bx - ax) ** 2 + (by - ay) ** 2);
-      segs.push({ ax, ay, bx, by, ux: (bx - ax) / len, uy: (by - ay) / len, len, hw, ha, hb, kind: pc.kind ?? "felt" });
+      const ja = i > 0;
+      const jb = i + 2 < pc.pts.length;
+      const box = pc.box === undefined ? undefined : { ra: ja ? 0 : pc.box, rb: jb ? 0 : pc.box, ja, jb };
+      segs.push({ ax, ay, bx, by, ux: (bx - ax) / len, uy: (by - ay) / len, len, hw, ha, hb, kind: pc.kind ?? "felt", box });
     }
-    for (const [x, y] of pc.pts) {
-      minX = Math.min(minX, x - hw);
-      maxX = Math.max(maxX, x + hw);
-      minY = Math.min(minY, y - hw);
-      maxY = Math.max(maxY, y + hw);
+    for (let i = 0; i < pc.pts.length; i++) {
+      const [x, y] = pc.pts[i];
+      // a box piece's square ends don't reach past their points: only across the stretch
+      let ex = hw;
+      let ey = hw;
+      if (pc.box !== undefined && pc.pts.length > 1) {
+        const [qx, qy] = pc.pts[i > 0 ? i - 1 : 1];
+        const l = Math.hypot(x - qx, y - qy) || 1;
+        ex = (Math.abs(y - qy) / l) * hw;
+        ey = (Math.abs(x - qx) / l) * hw;
+      }
+      minX = Math.min(minX, x - ex);
+      maxX = Math.max(maxX, x + ex);
+      minY = Math.min(minY, y - ey);
+      maxY = Math.max(maxY, y + ey);
     }
   }
   const millsC = (h.mills ?? []).map((m) => {
@@ -173,10 +232,54 @@ export function nearest(h: Hole, x: number, y: number): { i: number; d: number; 
   for (let i = 0; i < h.segs.length; i++) {
     const s = h.segs[i];
     let t = (x - s.ax) * s.ux + (y - s.ay) * s.uy;
-    t = t < 0 ? 0 : t > s.len ? s.len : t;
-    const cx = s.ax + s.ux * t;
-    const cy = s.ay + s.uy * t;
-    const d = Math.sqrt((x - cx) ** 2 + (y - cy) ** 2) - s.hw;
+    let cx: number, cy: number, d: number;
+    if (s.box) {
+      // a rounded box: signed distance in its own frame; (cx, cy) is set one unit back along the way out, so
+      // (x, y) − (cx, cy) points out of the nearest edge like it does for a round piece
+      const lu = t - s.len / 2;
+      const ln = -(x - s.ax) * s.uy + (y - s.ay) * s.ux;
+      const rc = Math.min(lu < 0 ? s.box.ra : s.box.rb, s.hw);
+      // where it joins the next stretch of the same piece there is no edge: that end reaches on, and the stretch
+      // the point is really on wins a tie by a hair, so heights come from the right one
+      const join = lu < 0 ? s.box.ja : s.box.jb;
+      const past = Math.abs(lu) - s.len / 2;
+      const qx = join ? -Infinity : Math.abs(lu) - (s.len / 2 - rc);
+      const qy = Math.abs(ln) - (s.hw - rc);
+      let gu: number, gn: number;
+      if (qx > 0 && qy > 0) {
+        const l = Math.sqrt(qx * qx + qy * qy);
+        d = l - rc;
+        gu = qx / l;
+        gn = qy / l;
+      } else if (qx > qy) {
+        d = qx - rc;
+        gu = 1;
+        gn = 0;
+      } else {
+        d = qy - rc;
+        gu = 0;
+        gn = 1;
+      }
+      // a join reaches on only a little (the next stretch takes over), never on past the piece's far end
+      if (join && past > 0) {
+        if (past - 1 > d) {
+          d = past - 1;
+          gu = 1;
+          gn = 0;
+        }
+        d += past * 1e-6;
+      }
+      gu *= lu < 0 ? -1 : 1;
+      gn *= ln < 0 ? -1 : 1;
+      cx = x - (gu * s.ux - gn * s.uy);
+      cy = y - (gu * s.uy + gn * s.ux);
+      t = t < 0 ? 0 : t > s.len ? s.len : t;
+    } else {
+      t = t < 0 ? 0 : t > s.len ? s.len : t;
+      cx = s.ax + s.ux * t;
+      cy = s.ay + s.uy * t;
+      d = Math.sqrt((x - cx) ** 2 + (y - cy) ** 2) - s.hw;
+    }
     if (d < bd) {
       bd = d;
       best = i;
@@ -197,6 +300,42 @@ export function heightAt(h: Hole, x: number, y: number): number {
 export function inSand(h: Hole, x: number, y: number) {
   for (const c of h.sand ?? []) if ((x - c.x) ** 2 + (y - c.y) ** 2 < c.r * c.r) return true;
   return false;
+}
+
+/** Local coordinates of (x, y) in a box turned `deg`: along and across. */
+function local(x: number, y: number, cx: number, cy: number, deg: number): [number, number] {
+  const [ux, uy] = dirDeg(deg);
+  const rx = x - cx;
+  const ry = y - cy;
+  return [rx * ux + ry * uy, -rx * uy + ry * ux];
+}
+
+export function inGravel(h: Hole, x: number, y: number) {
+  for (const g of h.gravel ?? []) {
+    const [lu, ln] = local(x, y, g.x, g.y, g.deg ?? 0);
+    if (Math.abs(lu) < g.hx && Math.abs(ln) < g.hy) return true;
+  }
+  return false;
+}
+
+/** Over a chasm (and not on one of its bridges): the ball falls. `m` grows the chasm by a margin. */
+export function inChasm(h: Hole, x: number, y: number, m = 0) {
+  for (const c of h.chasms ?? []) {
+    const [lu, ln] = local(x, y, c.x, c.y, c.deg ?? 0);
+    if (Math.abs(lu) >= c.hx + m || Math.abs(ln) >= c.hy + m) continue;
+    if ((c.bridges ?? []).some((b) => Math.abs(lu - b.at) < b.w / 2 - m)) continue;
+    return true;
+  }
+  return false;
+}
+
+/** Extra height of the ball on a jump's ramp (0 off it): for the picture. */
+export function rampLift(h: Hole, x: number, y: number) {
+  for (const j of h.jumps ?? []) {
+    const [lu, ln] = local(x, y, j.x, j.y, j.deg);
+    if (Math.abs(lu) < j.hx && Math.abs(ln) < j.hy) return (JUMP_H * (lu + j.hx)) / (2 * j.hx);
+  }
+  return 0;
 }
 
 /** Where a windmill's sails are at a tick: `a` is the turn of sail 0 from straight down; `block` = a sail fills the gap. */
@@ -239,7 +378,7 @@ export type Shot = { a: number; p: number; t: number; item?: Item | null };
 export const validShot = (s: Shot) =>
   Number.isInteger(s.a) && s.a >= 0 && s.a < ANG && Number.isInteger(s.p) && s.p >= 1 && s.p <= POW && Number.isInteger(s.t) && s.t >= 0;
 
-export type EvKind = "rail" | "post" | "block" | "sand" | "tube" | "pad" | "lip" | "box";
+export type EvKind = "rail" | "post" | "block" | "sand" | "tube" | "pad" | "lip" | "box" | "jump" | "land" | "fall";
 export type Ev = { k: number; e: EvKind; x: number; y: number; s: number; i?: number };
 export type Roll = {
   result: "cup" | "water" | "stop";
@@ -269,12 +408,34 @@ export type BallState = B & {
   /** Index of the first ? box rolled through, or -1. */
   box: number;
   events: Ev[];
+  /** In the air off a jump: ticks left of the flight, and its length (0 = on the ground). */
+  air: number;
+  airT: number;
+  jumpCool: number;
 };
+
+/** How high a ball is above the ground under it (jump ramps and flights): for the picture. */
+export function ballLift(h: Hole, b: BallState) {
+  return b.air > 0 ? airLift(b.airT, b.airT - b.air) : rampLift(h, b.x, b.y);
+}
+
+/** The same for a recorded roll at tick k (from its jump events). */
+export function rollLift(h: Hole, r: Roll, k: number) {
+  for (let i = r.events.length - 1; i >= 0; i--) {
+    const e = r.events[i];
+    if (e.e !== "jump" || e.k > k) continue;
+    const T = e.i ?? 0;
+    if (k - e.k < T) return airLift(T, k - e.k);
+    break;
+  }
+  const kk = Math.max(0, Math.min(Math.floor(k), r.ticks));
+  return r.path ? rampLift(h, r.path[kk * 2], r.path[kk * 2 + 1]) : 0;
+}
 
 export function launch(sx: number, sy: number, shot: Shot, taken = false): BallState {
   const [dx, dy] = dirOf(shot.a);
   const sp0 = (VMAX * shot.p) / POW;
-  return { x: sx, y: sy, vx: dx * sp0, vy: dy * sp0, item: shot.item ?? null, taken, k: 0, still: 0, wasSand: false, tubeCool: 0, lastLip: -99, box: -1, events: [] };
+  return { x: sx, y: sy, vx: dx * sp0, vy: dy * sp0, item: shot.item ?? null, taken, k: 0, still: 0, wasSand: false, tubeCool: 0, lastLip: -99, box: -1, events: [], air: 0, airT: 0, jumpCool: 0 };
 }
 
 /** One tick of a rolling ball at the hole's tick `tick`: "cup", "water" or "stop" when the roll ends there. */
@@ -290,6 +451,28 @@ export function stepBall(h: Hole, b: BallState, tick: number): "cup" | "water" |
   const note = (e: EvKind, s: number, i?: number) => {
     if (events.length < 500) events.push({ k, e, x: b.x, y: b.y, s, i });
   };
+  if (b.jumpCool > 0) b.jumpCool--;
+  // flying off a jump: straight on with a little drag, over everything, then down
+  if (b.air > 0) {
+    const f = 1 - DRAG * 0.5 * DT;
+    b.vx *= f;
+    b.vy *= f;
+    b.x += b.vx * DT;
+    b.y += b.vy * DT;
+    if (--b.air > 0) return null;
+    const sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
+    // landed: off the course or into a chasm, it falls
+    if (nearest(h, b.x, b.y).d > -BALL_R * 0.5 || inChasm(h, b.x, b.y)) {
+      note("fall", sp);
+      return "water";
+    }
+    for (const c of h.ponds ?? []) if ((b.x - c.x) ** 2 + (b.y - c.y) ** 2 < c.r * c.r) return "water";
+    note("land", sp);
+    b.vx *= 0.8;
+    b.vy *= 0.8;
+    collide(h, b, tick + 1, ghost, note);
+    return null;
+  }
   const n = nearest(h, b.x, b.y);
   const seg = h.segs[n.i];
   // speed pads
@@ -302,12 +485,13 @@ export function stepBall(h: Hole, b: BallState, tick: number): "cup" | "water" |
   // rolling friction
   let sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
   const sand = inSand(h, b.x, b.y);
-  if (sand && !b.wasSand) note("sand", sp);
-  b.wasSand = sand;
+  const gravel = !sand && inGravel(h, b.x, b.y);
+  if ((sand || gravel) && !b.wasSand) note("sand", sp);
+  b.wasSand = sand || gravel;
   if (sp > 0) {
     // on a slope the rolling friction is lighter than the pull, so a ball there always rolls back down
     const sloped = seg.ha !== seg.hb && !sticky;
-    const mu = sand ? MU_SAND : seg.kind === "ice" ? MU_ICE : sloped ? MU * 0.4 : MU;
+    const mu = sand ? MU_SAND : gravel ? MU_GRAVEL : seg.kind === "ice" ? MU_ICE : sloped ? MU * 0.4 : MU;
     const ns = sp - (mu * (sticky ? 1.6 : 1) + DRAG * sp) * DT;
     const f = ns > 0 ? ns / sp : 0;
     b.vx *= f;
@@ -335,6 +519,26 @@ export function stepBall(h: Hole, b: BallState, tick: number): "cup" | "water" |
   b.y += b.vy * DT;
 
   collide(h, b, tick + 1, ghost, note);
+
+  // off the lip of a jump, fast enough: take off
+  if (b.jumpCool === 0)
+    for (const j of h.jumps ?? []) {
+      const [lu, ln] = local(b.x, b.y, j.x, j.y, j.deg);
+      if (Math.abs(ln) > j.hy || lu < j.hx - 0.4 || lu > j.hx + 0.05) continue;
+      const [ux, uy] = dirDeg(j.deg);
+      const vu = b.vx * ux + b.vy * uy;
+      if (vu < JUMP_MIN) continue;
+      const T = Math.round(Math.min(1.25, 0.1 * vu + 0.12) * HZ);
+      b.air = b.airT = T;
+      b.jumpCool = T + 30;
+      note("jump", vu, T);
+      return null;
+    }
+  // into a chasm
+  if (inChasm(h, b.x, b.y)) {
+    note("fall", sp);
+    return "water";
+  }
 
   // into a hollow log, out of the other end
   if (b.tubeCool > 0) b.tubeCool--;
@@ -484,6 +688,26 @@ function collide(h: Hole, b: B, tick: number, ghost: boolean, note: Note) {
   for (const bk of h.blocks ?? []) {
     const [ux, uy] = dirDeg(bk.deg ?? 0);
     rect(b, bk.x, bk.y, ux, uy, bk.hx, bk.hy, 0, 0, note);
+  }
+  // rocks and cacti: solid circles
+  for (const rk of h.rocks ?? []) {
+    const dx = b.x - rk.x;
+    const dy = b.y - rk.y;
+    const r = rk.r + BALL_R;
+    const d2 = dx * dx + dy * dy;
+    if (d2 < r * r && d2 > 1e-12) {
+      const d = Math.sqrt(d2);
+      const nx = dx / d;
+      const ny = dy / d;
+      b.x = rk.x + nx * r;
+      b.y = rk.y + ny * r;
+      const vn = b.vx * nx + b.vy * ny;
+      if (vn < 0) {
+        if (vn < -0.4) note("block", -vn);
+        b.vx -= (1 + E_BLOCK) * vn * nx;
+        b.vy -= (1 + E_BLOCK) * vn * ny;
+      }
+    }
   }
   // spinners: each arm is a thin bar moving with the turn (speed = turn rate × distance from the pivot)
   for (const sp of h.spinners ?? []) {

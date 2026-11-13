@@ -15,6 +15,7 @@ import {
   RAIL_H,
   HUB_R,
   SPIN_HW,
+  JUMP_H,
   dirDeg,
   heightAt,
   millAt,
@@ -22,6 +23,7 @@ import {
   nearest,
   spinAt,
   type Hole,
+  type Piece,
   type Spinner,
 } from "./engine";
 
@@ -33,6 +35,8 @@ const WATER_Y = -0.9;
 const S = 1000;
 const SKY = "#bdeefa";
 const NIGHT = "#0b1030";
+/** Canyon Mesas: a warm, hazy late-afternoon sky. */
+const DUSK = "#f3c99a";
 
 export type BallView = { x: number; y: number; color: string; visible: boolean; ring?: boolean; sunk?: number; ice?: boolean; h?: number; ghost?: boolean };
 export type AimView = { x: number; y: number; a: number; p: number; guide: Float32Array | null; guideLen: number; plain?: boolean } | null;
@@ -52,6 +56,59 @@ function offsetPiece(pts: [number, number, number?][], d: number): Poly[] {
   co.Execute(out, d * S);
   return out;
 }
+/** A box piece's outline grown to half width `d` (its rounded outer corners grow with it; joins stay square). */
+function boxPiece(pc: Piece, d: number): Poly[] {
+  const hw = (pc.w ?? 3.2) / 2;
+  const out: Poly[] = [];
+  for (let i = 0; i + 1 < pc.pts.length; i++) {
+    const [ax, ay] = pc.pts[i];
+    const [bx, by] = pc.pts[i + 1];
+    const len = Math.hypot(bx - ax, by - ay);
+    const ux = (bx - ax) / len;
+    const uy = (by - ay) / len;
+    const grow = d - hw;
+    const ra = i === 0 ? Math.min(pc.box ?? 0, hw) + grow : 0;
+    const rb = i + 2 === pc.pts.length ? Math.min(pc.box ?? 0, hw) + grow : 0;
+    const poly: Poly = [];
+    // corners in the box's frame (u along, n across), counter-clockwise from the start's right-hand corner
+    const corners: [number, number, number, number][] = [
+      [0, -d, ra, Math.PI],
+      [len, -d, rb, -Math.PI / 2],
+      [len, d, rb, 0],
+      [0, d, ra, Math.PI / 2],
+    ];
+    corners.forEach(([u0, n0, r, a0], k) => {
+      if (r <= 1e-6) {
+        poly.push({ X: Math.round((ax + ux * u0 - uy * n0) * S), Y: Math.round((ay + uy * u0 + ux * n0) * S) });
+        return;
+      }
+      const cu = u0 + (k === 0 || k === 3 ? r : -r);
+      const cn = n0 + (k < 2 ? r : -r);
+      for (let j = 0; j <= 8; j++) {
+        const a = a0 + (j / 8) * (Math.PI / 2);
+        const pu = cu + Math.cos(a) * r;
+        const pn = cn + Math.sin(a) * r;
+        poly.push({ X: Math.round((ax + ux * pu - uy * pn) * S), Y: Math.round((ay + uy * pu + ux * pn) * S) });
+      }
+    });
+    out.push(poly);
+  }
+  return out;
+}
+/** The open part of every chasm on a hole (the chasm minus its bridges), as outlines. */
+function chasmCuts(h: Hole): Poly[] {
+  const out: Poly[] = [];
+  for (const ch of h.chasms ?? []) {
+    const [ux, uy] = dirDeg(ch.deg ?? 0);
+    const at = (u: number, n: number) => ({ X: Math.round((ch.x + ux * u - uy * n) * S), Y: Math.round((ch.y + uy * u + ux * n) * S) });
+    const rect = [at(-ch.hx, -ch.hy), at(ch.hx, -ch.hy), at(ch.hx, ch.hy), at(-ch.hx, ch.hy)];
+    const strips = (ch.bridges ?? []).map((b) => [at(b.at - b.w / 2, -ch.hy - 1), at(b.at + b.w / 2, -ch.hy - 1), at(b.at + b.w / 2, ch.hy + 1), at(b.at - b.w / 2, ch.hy + 1)]);
+    for (const e of clip([rect], strips, ClipperLib.ClipType.ctDifference)) out.push(e.outer);
+  }
+  return out;
+}
+const pieceOutline = (pc: Piece, d: number) => (pc.box !== undefined ? boxPiece(pc, d) : offsetPiece(pc.pts, d));
+
 function clip(subj: Poly[], cl: Poly[], type: number): { outer: Poly; holes: Poly[] }[] {
   const c = new ClipperLib.Clipper();
   c.AddPaths(subj, ClipperLib.PolyType.ptSubject, true);
@@ -120,7 +177,7 @@ export class LakeScene {
   private sun: THREE.DirectionalLight;
   private course: Hole[];
   private mills: { m: Hole["millsC"][number]; sails: THREE.Group; hi: number; k: number }[] = [];
-  private movers: { m: NonNullable<Hole["movers"]>[number]; mesh: THREE.Object3D; h: number; hi: number; k: number }[] = [];
+  private movers: { m: NonNullable<Hole["movers"]>[number]; mesh: THREE.Object3D; h: number; hi: number; k: number; hole: Hole; roll?: THREE.Object3D }[] = [];
   private boxes: THREE.Mesh[][] = [];
   private spinners: { sp: Spinner; g: THREE.Group; hi: number; k: number }[] = [];
   private theme: Theme;
@@ -143,23 +200,42 @@ export class LakeScene {
   cam = { tx: 0, ty: 0, th: 0, yaw: Math.PI / 2, pitch: 0.72, dist: 10 };
   private camNow = { tx: 0, ty: 0, th: 0, yaw: Math.PI / 2, pitch: 0.72, dist: 10 };
   private quality: number;
+  /** Canyon Mesas' sky dome: it moves with the camera so it never comes close. */
+  private skyDome: THREE.Mesh | null = null;
+  /** How far the camera may pull back (big fields get more), and the area it may slide over. */
+  maxDist = 32;
+  private bounds = { x0: -40, x1: 40, y0: -20, y1: 400 };
 
   constructor(canvas: HTMLCanvasElement, course: Hole[], opts: { low: boolean; theme?: Theme }) {
     this.course = course;
     this.theme = opts.theme ?? "lake";
+    this.maxDist = this.theme === "canyon" ? 64 : this.theme === "neon" ? 40 : 32;
+    this.bounds = {
+      x0: Math.min(...course.map((h) => h.minX)) - 6,
+      x1: Math.max(...course.map((h) => h.maxX)) + 6,
+      y0: Math.min(...course.map((h) => h.minY)) - 6,
+      y1: Math.max(...course.map((h) => h.maxY)) + 6,
+    };
     const neon = this.theme === "neon";
-    this.floorY = neon ? -5 : WATER_Y;
+    const canyon = this.theme === "canyon";
+    this.floorY = neon ? -5 : canyon ? -9 : WATER_Y;
     this.quality = 2;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: !opts.low, powerPreference: "high-performance" });
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.camera = new THREE.PerspectiveCamera(52, 1, 0.1, 260);
+    this.camera = new THREE.PerspectiveCamera(52, 1, 0.1, canyon ? 480 : 260);
     const sc = this.scene;
-    sc.background = new THREE.Color(neon ? NIGHT : SKY);
-    sc.fog = neon ? new THREE.Fog(NIGHT, 45, 150) : new THREE.Fog(SKY, 34, 95);
-    sc.add(neon ? new THREE.HemisphereLight("#b9c8ff", "#1a1a3a", 1.6) : new THREE.HemisphereLight("#ffffff", "#2a8fb5", 1.55));
-    this.sun = neon ? new THREE.DirectionalLight("#e6eeff", 2) : new THREE.DirectionalLight("#fff4e0", 2.3);
+    sc.background = new THREE.Color(neon ? NIGHT : canyon ? DUSK : SKY);
+    sc.fog = neon ? new THREE.Fog(NIGHT, 45, 150) : canyon ? new THREE.Fog(DUSK, 80, 300) : new THREE.Fog(SKY, 34, 95);
+    sc.add(
+      neon
+        ? new THREE.HemisphereLight("#b9c8ff", "#1a1a3a", 1.6)
+        : canyon
+          ? new THREE.HemisphereLight("#fff1dc", "#a0583a", 1.35)
+          : new THREE.HemisphereLight("#ffffff", "#2a8fb5", 1.55),
+    );
+    this.sun = neon ? new THREE.DirectionalLight("#e6eeff", 2) : canyon ? new THREE.DirectionalLight("#ffe2b8", 2.4) : new THREE.DirectionalLight("#fff4e0", 2.3);
     this.sun.castShadow = true;
     const sm = opts.low ? 1024 : 2048;
     this.sun.shadow.mapSize.set(sm, sm);
@@ -170,15 +246,19 @@ export class LakeScene {
     this.buildMaterials();
     // water
     const wtex = this.mats.water as THREE.MeshStandardMaterial;
-    this.water = new THREE.Mesh(new THREE.PlaneGeometry(600, 900), wtex);
+    // the floor reaches well past both ends of the course (Canyon Mesas is long)
+    const span = Math.max(900, this.bounds.y1 - this.bounds.y0 + 700);
+    this.water = new THREE.Mesh(new THREE.PlaneGeometry(canyon ? 1000 : 600, span), wtex);
+    if (canyon) (wtex.map as THREE.Texture).repeat.set(1000 / 12, span / 12);
     this.water.rotation.x = -Math.PI / 2;
-    this.water.position.set(0, this.floorY, -250);
+    this.water.position.set(0, this.floorY, -((this.bounds.y0 + this.bounds.y1) / 2));
     this.water.receiveShadow = true;
     sc.add(this.water);
 
     course.forEach((h, i) => this.buildHole(h, i));
     this.buildWalkways();
     if (neon) this.buildSkyline();
+    else if (canyon) this.buildCanyonScenery();
     else this.buildScenery();
 
     // balls (up to 8 for later)
@@ -370,6 +450,7 @@ export class LakeScene {
     m.spin = m.red;
     m.hub = m.white;
     if (this.theme === "neon") this.neonMaterials();
+    if (this.theme === "canyon") this.canyonMaterials();
   }
 
   /** Neon City: dark surfaces with quiet grid lines, soft-glowing edges (no bloom: easy on the eyes). */
@@ -484,21 +565,32 @@ export class LakeScene {
     const baseP: Poly[] = [];
     for (const pc of h.pieces) {
       const hw = (pc.w ?? 3.2) / 2;
-      inner.push(...offsetPiece(pc.pts, hw));
-      const o = offsetPiece(pc.pts, hw + RAIL_W);
+      inner.push(...pieceOutline(pc, hw));
+      const o = pieceOutline(pc, hw + RAIL_W);
       outer.push(...o);
       if (pc.kind !== "bridge") baseP.push(...o);
     }
-    const ring = clip(outer, inner, ClipperLib.ClipType.ctDifference);
+    // chasms are cut out of the felt, the rail and the island (their bridges are left, under the planks)
+    const cuts = chasmCuts(h);
+    const ring = clip(outer, [...inner, ...cuts], ClipperLib.ClipType.ctDifference);
     const rail = new THREE.Mesh(lifted(h, ring, RAIL_H + 0.3, -0.3), this.mats.rail);
     this.add(rail);
     if (baseP.length) {
-      // the island's sides: walls from the water up to just under the green (no top, so nothing pokes through)
-      for (const e of clip(baseP, [], ClipperLib.ClipType.ctUnion)) for (const ring of [e.outer, ...e.holes]) this.add(this.wall(h, dense(ring, 0.3)));
+      // the island's sides: walls from the water up to just under the green (no top, so nothing pokes through);
+      // round a chasm they are its rock walls going down
+      for (const e of clip(baseP, cuts, cuts.length ? ClipperLib.ClipType.ctDifference : ClipperLib.ClipType.ctUnion))
+        for (const ring of [e.outer, ...e.holes]) this.add(this.wall(h, dense(ring, 0.3)));
     }
     // the playing surface: a fine grid following the heights, cut to the inside of the rails
-    // Neon City's fields are wide and mostly flat: a coarser grid keeps the build quick on phones
-    const cell = this.theme === "neon" ? 0.45 : 0.3;
+    // the wide fields of Neon City and Canyon Mesas are mostly flat: a coarser grid keeps the build quick on phones
+    const cell = this.theme === "neon" ? 0.45 : this.theme === "canyon" ? 0.5 : 0.3;
+    const nearCut = (cx: number, cy: number) =>
+      (h.chasms ?? []).some((ch) => {
+        const [ux, uy] = dirDeg(ch.deg ?? 0);
+        const lu = (cx - ch.x) * ux + (cy - ch.y) * uy;
+        const ln = -(cx - ch.x) * uy + (cy - ch.y) * ux;
+        return Math.abs(lu) < ch.hx + cell && Math.abs(ln) < ch.hy + cell;
+      });
     const groups: Record<string, number[]> = { felt: [], bridge: [], ice: [] };
     const nx = Math.ceil((h.maxX - h.minX) / cell) + 1;
     const ny = Math.ceil((h.maxY - h.minY) / cell) + 1;
@@ -512,7 +604,8 @@ export class LakeScene {
         if (n.d > cell * 0.75) continue;
         const arr = groups.felt;
         const lift = (x: number, y: number) => [x, heightAt(h, x, y), -y];
-        if (n.d < -cell * 0.75) {
+        const cut = cuts.length > 0 && nearCut(cx, cy);
+        if (n.d < -cell * 0.75 && !cut) {
           // wholly inside: one square
           const [a, b, cc, d] = [
             [x0, y0],
@@ -530,7 +623,9 @@ export class LakeScene {
           { X: Math.round((x0 + cell) * S), Y: Math.round((y0 + cell) * S) },
           { X: Math.round(x0 * S), Y: Math.round((y0 + cell) * S) },
         ];
-        for (const e of clip([sq], inner, ClipperLib.ClipType.ctIntersection)) {
+        let pieces = clip([sq], inner, ClipperLib.ClipType.ctIntersection);
+        if (cut) pieces = clip(pieces.map((e) => e.outer), cuts, ClipperLib.ClipType.ctDifference);
+        for (const e of pieces) {
           const pts = e.outer.map((q) => new THREE.Vector2(q.X / S, q.Y / S));
           if (pts.length < 3) continue;
           for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(pts, [])) {
@@ -573,9 +668,9 @@ export class LakeScene {
     }
     // planks (bridges) and wet planks (the slick dock): exact shapes on top of the grid, so their edge with the
     // green is a clean line, not grid steps. Where a green's rounded end overlaps them, the green shows.
-    const feltP = h.pieces.filter((pc) => (pc.kind ?? "felt") === "felt").flatMap((pc) => offsetPiece(pc.pts, (pc.w ?? 3.2) / 2));
+    const feltP = h.pieces.filter((pc) => (pc.kind ?? "felt") === "felt").flatMap((pc) => pieceOutline(pc, (pc.w ?? 3.2) / 2));
     for (const kind of ["bridge", "ice"] as const) {
-      const ps = h.pieces.filter((pc) => pc.kind === kind).flatMap((pc) => offsetPiece(pc.pts, (pc.w ?? 3.2) / 2));
+      const ps = h.pieces.filter((pc) => pc.kind === kind).flatMap((pc) => pieceOutline(pc, (pc.w ?? 3.2) / 2));
       if (!ps.length) continue;
       const m = new THREE.Mesh(lifted(h, clip(ps, feltP, ClipperLib.ClipType.ctDifference), 0.004, 0.004), this.mats[kind]);
       m.receiveShadow = true;
@@ -754,7 +849,10 @@ export class LakeScene {
       this.mills.push({ m, sails, hi: index, k: mk });
     }
     for (const [vk, mv] of (h.movers ?? []).entries()) {
-      const hh = heightAt(h, mv.a.x, mv.a.y);
+      if (mv.skin && mv.skin !== "log") {
+        this.canyonMover(h, index, vk, mv);
+        continue;
+      }
       const log = new THREE.Group();
       const body = new THREE.Mesh(new THREE.CylinderGeometry(mv.hy, mv.hy, mv.hx * 2, 16), this.mats.log);
       body.rotation.z = Math.PI / 2;
@@ -766,7 +864,7 @@ export class LakeScene {
         log.add(end);
       }
       this.add(log);
-      this.movers.push({ m: mv, mesh: log, h: hh + mv.hy, hi: index, k: vk });
+      this.movers.push({ m: mv, mesh: log, h: mv.hy, hi: index, k: vk, hole: h });
     }
     for (const tb of h.tubesC) {
       // the two hollow logs, exactly where the physics has them (solid, open at one end): the way in lies beyond
@@ -830,6 +928,7 @@ export class LakeScene {
       this.add(g);
       this.spinners.push({ sp, g, hi: index, k: sk });
     }
+    if (this.theme === "canyon") this.canyonHole(h, inner);
     // Neon City: a soft beam of light up from each cup, to find it across the big fields
     if (this.theme === "neon") {
       const beam = new THREE.Mesh(
@@ -926,7 +1025,9 @@ export class LakeScene {
 
   private wall(h: Hole, pts: THREE.Vector2[]): THREE.Mesh {
     const pos: number[] = [];
+    const uv: number[] = [];
     const n = pts.length;
+    let run = 0;
     for (let i = 0; i < n; i++) {
       const a = pts[i];
       const b = pts[(i + 1) % n];
@@ -934,9 +1035,15 @@ export class LakeScene {
       const hb = heightAt(h, b.x, b.y) - 0.28;
       const lo = this.floorY - 0.25;
       pos.push(a.x, lo, -a.y, b.x, lo, -b.y, b.x, hb, -b.y, a.x, lo, -a.y, b.x, hb, -b.y, a.x, ha, -a.y);
+      // the cliff's rock bands run level round the mesa
+      const u0 = run / 6;
+      run += Math.hypot(b.x - a.x, b.y - a.y);
+      const u1 = run / 6;
+      uv.push(u0, lo / 6, u1, lo / 6, u1, hb / 6, u0, lo / 6, u1, hb / 6, u0, ha / 6);
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
     g.computeVertexNormals();
     const m = new THREE.Mesh(g, this.mats.base);
     (this.mats.base as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
@@ -965,6 +1072,341 @@ export class LakeScene {
         this.add(pl);
       }
     }
+  }
+
+  /** Canyon Mesas: sunny turf on red-rock mesas, sandstone rails, a sandy canyon floor far below. */
+  private canyonMaterials() {
+    const m = this.mats;
+    const floor = canvasTex(256, 256, (g) => {
+      g.fillStyle = "#d39a62";
+      g.fillRect(0, 0, 256, 256);
+      const r = rnd(5);
+      for (let i = 0; i < 70; i++) {
+        g.fillStyle = r() < 0.5 ? "rgba(150,80,40,.18)" : "rgba(255,220,170,.16)";
+        g.beginPath();
+        g.ellipse(r() * 256, r() * 256, 10 + r() * 34, 4 + r() * 12, r() * 3, 0, 7);
+        g.fill();
+      }
+      for (let i = 0; i < 160; i++) {
+        g.fillStyle = r() < 0.5 ? "rgba(110,60,30,.35)" : "rgba(255,240,210,.3)";
+        g.fillRect(r() * 256, r() * 256, 2, 2);
+      }
+    });
+    m.water = new THREE.MeshStandardMaterial({ map: floor, roughness: 1 });
+    const turf = canvasTex(64, 64, (g) => {
+      g.fillStyle = "#79ad4f";
+      g.fillRect(0, 0, 64, 64);
+      g.fillStyle = "#86ba5a";
+      g.fillRect(0, 0, 32, 64);
+    });
+    turf.repeat.set(0.25, 0.25);
+    m.felt = new THREE.MeshStandardMaterial({ map: turf, roughness: 0.92, vertexColors: true });
+    // cliffs: level bands of red rock
+    const strata = canvasTex(64, 256, (g) => {
+      const bands = ["#b5532f", "#c4623a", "#a94a2a", "#cf7444", "#b85a33", "#9c4426", "#c86b3f", "#b0502e"];
+      let y = 0;
+      const r = rnd(9);
+      while (y < 256) {
+        const hgt = 10 + r() * 30;
+        g.fillStyle = bands[Math.floor(r() * bands.length)];
+        g.fillRect(0, y, 64, hgt);
+        g.fillStyle = "rgba(255,210,170,.12)";
+        g.fillRect(0, y, 64, 2);
+        y += hgt;
+      }
+    });
+    m.base = new THREE.MeshStandardMaterial({ map: strata, roughness: 0.95 });
+    const strataPillar = strata.clone();
+    strataPillar.repeat.set(2, 0.25);
+    strataPillar.needsUpdate = true;
+    m.pillar = new THREE.MeshStandardMaterial({ map: strataPillar, roughness: 0.95, flatShading: true });
+    m.pillarTop = new THREE.MeshStandardMaterial({ color: "#d98a55", roughness: 0.95, flatShading: true });
+    m.rail = new THREE.MeshStandardMaterial({ color: "#f0d2ab", roughness: 0.7 });
+    m.sand = new THREE.MeshStandardMaterial({ color: "#f0d29a", roughness: 1, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+    const gravel = canvasTex(128, 128, (g) => {
+      g.fillStyle = "#8a6a48";
+      g.fillRect(0, 0, 128, 128);
+      const r = rnd(3);
+      for (let i = 0; i < 220; i++) {
+        g.fillStyle = ["#a88660", "#6e5236", "#c2a27a", "#5c4430"][i % 4];
+        g.beginPath();
+        g.ellipse(r() * 128, r() * 128, 1.5 + r() * 2.5, 1 + r() * 2, r() * 3, 0, 7);
+        g.fill();
+      }
+    });
+    gravel.repeat.set(0.5, 0.5);
+    m.gravel = new THREE.MeshStandardMaterial({ map: gravel, roughness: 1, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+    m.tee = new THREE.MeshStandardMaterial({ color: "#5d9a3c", roughness: 0.95 });
+    m.post = new THREE.MeshStandardMaterial({ color: "#d4572b", roughness: 0.55 });
+    m.postRing = new THREE.MeshStandardMaterial({ color: "#f6e2c0", roughness: 0.5 });
+    m.block = new THREE.MeshStandardMaterial({ color: "#c96a3e", roughness: 0.9 });
+    m.blockTop = new THREE.MeshStandardMaterial({ color: "#f0d2ab", roughness: 0.7 });
+    m.spin = new THREE.MeshStandardMaterial({ color: "#8a5a2b", roughness: 0.85 });
+    m.hub = new THREE.MeshStandardMaterial({ color: "#4a3f38", roughness: 0.5, metalness: 0.4 });
+    m.cactus = new THREE.MeshStandardMaterial({ color: "#3f7d3a", roughness: 0.8 });
+    m.weed = new THREE.MeshStandardMaterial({ color: "#b48a52", roughness: 1, wireframe: true });
+    m.boulder = new THREE.MeshStandardMaterial({ color: "#9a4a2c", roughness: 0.95, flatShading: true });
+    m.iron = new THREE.MeshStandardMaterial({ color: "#5a5f66", roughness: 0.45, metalness: 0.6 });
+    m.ore = new THREE.MeshStandardMaterial({ color: "#d9b25a", roughness: 0.6, metalness: 0.3, flatShading: true });
+    m.lime = new THREE.MeshStandardMaterial({ color: "#c8f53b", roughness: 0.5, emissive: "#6a8a10", emissiveIntensity: 0.3 });
+  }
+
+  /** Canyon Mesas' own pieces on a hole: rocks and cacti, chasm bridges, jump ramps, gravel and stone arches. */
+  private canyonHole(h: Hole, inner: Poly[]) {
+    const m = this.mats;
+    // gravel strips: only the part inside the rails
+    for (const gv of h.gravel ?? []) {
+      const [ux, uy] = dirDeg(gv.deg ?? 0);
+      const at = (u: number, n: number) => ({ X: Math.round((gv.x + ux * u - uy * n) * S), Y: Math.round((gv.y + uy * u + ux * n) * S) });
+      const rect = [at(-gv.hx, -gv.hy), at(gv.hx, -gv.hy), at(gv.hx, gv.hy), at(-gv.hx, gv.hy)];
+      const mesh = new THREE.Mesh(lifted(h, clip([rect], inner, ClipperLib.ClipType.ctIntersection), 0.004, 0.012), m.gravel);
+      mesh.receiveShadow = true;
+      this.scene.add(mesh);
+    }
+    // rope-plank bridges over the chasms: exactly the strips the physics leaves open
+    for (const ch of h.chasms ?? []) {
+      const [ux, uy] = dirDeg(ch.deg ?? 0);
+      for (const b of ch.bridges ?? []) {
+        const cx = ch.x + ux * b.at;
+        const cy = ch.y + uy * b.at;
+        const g = new THREE.Group();
+        const len = ch.hy * 2 + 0.6;
+        const deck = new THREE.Mesh(new THREE.BoxGeometry(b.w, 0.1, len), m.bridge);
+        deck.position.y = -0.03;
+        g.add(deck);
+        // planks: dark gaps across the deck
+        for (let k = -len / 2 + 0.25; k < len / 2; k += 0.5) {
+          const gap = new THREE.Mesh(new THREE.BoxGeometry(b.w + 0.01, 0.102, 0.05), m.wood);
+          gap.position.set(0, -0.03, k);
+          g.add(gap);
+        }
+        // the beams under it
+        for (const side of [-1, 1]) {
+          const beam = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.22, len + 0.4), m.wood);
+          beam.position.set(side * (b.w / 2 - 0.12), -0.2, 0);
+          g.add(beam);
+        }
+        g.rotation.y = Math.atan2(uy, ux);
+        g.position.copy(W3(cx, cy, heightAt(h, cx, cy)));
+        this.add(g);
+      }
+    }
+    // jump ramps: a wooden wedge rising to its lip, with a lime edge on the lip
+    for (const j of h.jumps ?? []) {
+      const [ux, uy] = dirDeg(j.deg);
+      const tri = new THREE.Shape();
+      tri.moveTo(-j.hx, 0);
+      tri.lineTo(j.hx, 0);
+      tri.lineTo(j.hx, JUMP_H);
+      tri.closePath();
+      const geo = new THREE.ExtrudeGeometry(tri, { depth: j.hy * 2, bevelEnabled: false });
+      geo.translate(0, 0, -j.hy);
+      const g = new THREE.Group();
+      g.add(new THREE.Mesh(geo, m.bridge));
+      const lip = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.05, j.hy * 2), m.lime);
+      lip.position.set(j.hx - 0.04, JUMP_H + 0.02, 0);
+      g.add(lip);
+      // chevrons up the ramp
+      for (let k = 0; k < 2; k++) {
+        const u = -j.hx * 0.55 + k * j.hx * 0.7;
+        const chev = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.02, j.hy * 1.2), m.lime);
+        chev.position.set(u, ((u + j.hx) / (2 * j.hx)) * JUMP_H + 0.012, 0);
+        chev.rotation.z = Math.atan2(JUMP_H, 2 * j.hx);
+        g.add(chev);
+      }
+      g.rotation.y = Math.atan2(uy, ux);
+      g.position.copy(W3(j.x, j.y, heightAt(h, j.x, j.y)));
+      this.add(g);
+    }
+    // rock pillars (flat-topped little mesas) and cacti: their foot is exactly the physics' circle
+    for (const rk of h.rocks ?? []) {
+      const hh = heightAt(h, rk.x, rk.y);
+      if (rk.cactus) {
+        this.add(this.cactus(rk.x, rk.y, hh, rk.r / 0.42));
+        continue;
+      }
+      const tall = 1.1 + rk.r * 0.5;
+      const geo = new THREE.CylinderGeometry(rk.r * 0.82, rk.r, tall, 9, 3);
+      const pos = geo.attributes.position;
+      const rr = rnd(Math.round(rk.x * 31 + rk.y * 17));
+      // rough the sides above the foot (the foot stays the exact circle the ball bounces off)
+      for (let i = 0; i < pos.count; i++) {
+        const y = pos.getY(i);
+        if (y < -tall / 2 + 0.01) continue;
+        const k = 1 - rr() * 0.12;
+        pos.setX(i, pos.getX(i) * k);
+        pos.setZ(i, pos.getZ(i) * k);
+      }
+      geo.computeVertexNormals();
+      const pillar = new THREE.Mesh(geo, [m.pillar, m.pillarTop, m.pillarTop]);
+      pillar.position.copy(W3(rk.x, rk.y, hh + tall / 2));
+      this.add(pillar);
+    }
+    // stone arches: high over the gap between two pillars (the ball rolls under them)
+    for (const a of h.arches ?? []) {
+      const [ux, uy] = dirDeg(a.deg ?? 0);
+      const hh = heightAt(h, a.x, a.y);
+      const arc = new THREE.Mesh(new THREE.TorusGeometry(a.span / 2, 0.55, 8, 28, Math.PI), m.pillar);
+      const g = new THREE.Group();
+      arc.position.y = a.rise ?? 1.4;
+      g.add(arc);
+      g.rotation.y = Math.atan2(uy, ux);
+      g.position.copy(W3(a.x, a.y, hh));
+      this.add(g);
+    }
+  }
+
+  /** A saguaro: a trunk as wide as the physics' circle, arms high above the ball. */
+  private cactus(x: number, y: number, hh: number, s = 1): THREE.Group {
+    const g = new THREE.Group();
+    const mat = this.mats.cactus;
+    const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.4 * s, 1.5 * s, 6, 12), mat);
+    body.position.y = 1.15 * s;
+    g.add(body);
+    for (const sd of [-1, 1]) {
+      const up = new THREE.Mesh(new THREE.CapsuleGeometry(0.18 * s, 0.55 * s, 5, 10), mat);
+      up.position.set(sd * 0.62 * s, (1.45 + (sd > 0 ? 0.2 : 0)) * s, 0);
+      const out = new THREE.Mesh(new THREE.CapsuleGeometry(0.18 * s, 0.32 * s, 5, 10), mat);
+      out.rotation.z = Math.PI / 2;
+      out.position.set(sd * 0.42 * s, (1.08 + (sd > 0 ? 0.2 : 0)) * s, 0);
+      g.add(up, out);
+    }
+    g.rotation.y = (x * 7 + y * 3) % 6;
+    g.position.copy(W3(x, y, hh));
+    return g;
+  }
+
+  /** Canyon Mesas' moving things: tumbleweeds and boulders roll across, mine carts run on their rails. */
+  private canyonMover(h: Hole, index: number, k: number, mv: NonNullable<Hole["movers"]>[number]) {
+    const m = this.mats;
+    const g = new THREE.Group();
+    const spin = new THREE.Group();
+    let lift = mv.hy;
+    if (mv.skin === "weed") {
+      const r = Math.max(mv.hx, mv.hy) * 1.05;
+      for (let i = 0; i < 3; i++) {
+        const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(r * (1 - i * 0.18), 1), m.weed);
+        shell.rotation.set(i, i * 2, i * 3);
+        spin.add(shell);
+      }
+      lift = r;
+    } else if (mv.skin === "boulder") {
+      const r = Math.max(mv.hx, mv.hy);
+      const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 1), m.boulder);
+      spin.add(rock);
+      lift = r;
+    } else {
+      // a mine cart: body exactly the physics' box, on four little wheels, with ore heaped on top
+      const body = new THREE.Mesh(new THREE.BoxGeometry(mv.hx * 2, 0.5, mv.hy * 2), m.wood);
+      body.position.y = 0.33;
+      const band = new THREE.Mesh(new THREE.BoxGeometry(mv.hx * 2 + 0.02, 0.08, mv.hy * 2 + 0.02), m.iron);
+      band.position.y = 0.55;
+      const ore = new THREE.Mesh(new THREE.DodecahedronGeometry(mv.hx * 0.55, 0), m.ore);
+      ore.scale.set(1, 0.45, mv.hy / mv.hx);
+      ore.position.y = 0.62;
+      g.add(body, band, ore);
+      for (const sx of [-1, 1])
+        for (const sz of [-1, 1]) {
+          const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.06, 12), m.iron);
+          wh.rotation.x = Math.PI / 2;
+          wh.position.set(sx * (mv.hx - 0.25), 0.11, sz * (mv.hy - 0.02));
+          g.add(wh);
+        }
+      lift = 0;
+      // the rails it runs on: flat on the turf from end to end of its run
+      const dx = mv.b.x - mv.a.x;
+      const dy = mv.b.y - mv.a.y;
+      const L = Math.hypot(dx, dy) + mv.hx * 2;
+      const mx = (mv.a.x + mv.b.x) / 2;
+      const my = (mv.a.y + mv.b.y) / 2;
+      const track = new THREE.Group();
+      for (const side of [-1, 1]) {
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(L, 0.02, 0.06), m.iron);
+        rail.position.set(0, 0.012, side * (mv.hy - 0.05));
+        track.add(rail);
+      }
+      for (let u = -L / 2 + 0.3; u < L / 2; u += 0.7) {
+        const tie = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.012, mv.hy * 2 + 0.2), m.wood);
+        tie.position.set(u, 0.006, 0);
+        track.add(tie);
+      }
+      track.rotation.y = Math.atan2(dy, dx);
+      track.position.copy(W3(mx, my, heightAt(h, mx, my)));
+      this.add(track, false);
+    }
+    g.add(spin);
+    // turn it to its run (x along the run), so a rolling skin spins the right way
+    const holder = new THREE.Group();
+    holder.add(g);
+    g.rotation.y = Math.atan2(mv.b.y - mv.a.y, mv.b.x - mv.a.x);
+    this.add(holder);
+    this.movers.push({ m: mv, mesh: holder, h: lift, hi: index, k, hole: h, roll: mv.skin === "cart" ? undefined : spin });
+  }
+
+  /** Canyon Mesas' surroundings: a sandy canyon floor, big mesas far off on both sides, cacti and boulders below. */
+  private buildCanyonScenery() {
+    const r = rnd(13);
+    const minX = Math.min(...this.course.map((h) => h.minX));
+    const maxX = Math.max(...this.course.map((h) => h.maxX));
+    const y0 = this.course[0].minY - 60;
+    const y1 = this.course[this.course.length - 1].maxY + 120;
+    const mats = this.mats;
+    const free = (x: number, y: number, rad: number) =>
+      this.course.every((h) => x < h.minX - rad || x > h.maxX + rad || y < h.minY - rad || y > h.maxY + rad || nearest(h, x, y).d > rad);
+    // big mesas far off, never near the course
+    for (let y = y0; y < y1; y += 34 + r() * 26)
+      for (const side of [-1, 1]) {
+        const rad = 10 + r() * 16;
+        const x = side < 0 ? minX - 40 - rad - r() * 70 : maxX + 40 + rad + r() * 70;
+        const tall = 14 + r() * 26;
+        const geo = new THREE.CylinderGeometry(rad * (0.78 + r() * 0.1), rad, tall, 9 + Math.floor(r() * 4), 4);
+        const pos = geo.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const k = 1 - r() * 0.1;
+          pos.setX(i, pos.getX(i) * k);
+          pos.setZ(i, pos.getZ(i) * k);
+        }
+        geo.computeVertexNormals();
+        const mesa = new THREE.Mesh(geo, [mats.pillar, mats.pillarTop, mats.pillarTop]);
+        mesa.position.copy(W3(x, y + r() * 20, this.floorY + tall / 2));
+        mesa.scale.z = 0.6 + r() * 0.9;
+        mesa.rotation.y = r() * 3;
+        this.scene.add(mesa);
+      }
+    // cacti and boulders on the canyon floor between the mesas
+    for (let y = y0 + 20; y < y1 - 40; y += 7) {
+      for (let k = 0; k < 2; k++) {
+        const x = minX - 30 + r() * (maxX - minX + 60);
+        const yy = y + r() * 5;
+        if (!free(x, yy, 4)) continue;
+        if (r() < 0.4) this.scene.add(this.cactus(x, yy, this.floorY, 1.2 + r() * 1.4));
+        else {
+          const b = new THREE.Mesh(new THREE.DodecahedronGeometry(0.6 + r() * 1.4, 0), mats.boulder);
+          b.position.copy(W3(x, yy, this.floorY + 0.3));
+          b.rotation.set(r() * 3, r() * 3, r() * 3);
+          this.scene.add(b);
+        }
+      }
+    }
+    // a low warm sun and a pale sky above the haze
+    const sky = new THREE.Mesh(
+      new THREE.SphereGeometry(440, 24, 12),
+      new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        depthWrite: false,
+        fog: false,
+        uniforms: { top: { value: new THREE.Color("#6aa6d8") }, bottom: { value: new THREE.Color(DUSK) } },
+        vertexShader: "varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+        fragmentShader: "uniform vec3 top; uniform vec3 bottom; varying vec3 vP; void main(){ float t = clamp(vP.y * 2.2, 0.0, 1.0); gl_FragColor = vec4(mix(bottom, top, t), 1.0); }",
+      }),
+    );
+    sky.renderOrder = -1;
+    this.skyDome = sky;
+    this.scene.add(sky);
+    const sun = new THREE.Mesh(new THREE.CircleGeometry(16, 40), new THREE.MeshBasicMaterial({ color: "#fff2c8", fog: false }));
+    sun.position.copy(W3(160, (y0 + y1) / 2 + 300, 60));
+    sun.lookAt(W3(0, (y0 + y1) / 2, 0));
+    this.scene.add(sun);
   }
 
   private buildScenery() {
@@ -1192,9 +1634,17 @@ export class LakeScene {
 
   render(tick: number, now: number, dtMs: number) {
     for (const { m, sails } of this.mills) sails.rotation.x = millAt(m, tick).a;
-    for (const { m, mesh, h } of this.movers) {
-      const p = moverAt(m, tick);
-      mesh.position.copy(W3(p.x, p.y, h));
+    for (const mv of this.movers) {
+      const p = moverAt(mv.m, tick);
+      // the ground under it (a boulder rolls down a slope), and a rolling skin turns as it goes
+      mv.mesh.position.copy(W3(p.x, p.y, heightAt(mv.hole, p.x, p.y) + mv.h));
+      if (mv.roll) {
+        const r = Math.max(0.3, mv.m.hx);
+        const dx = mv.m.b.x - mv.m.a.x;
+        const dy = mv.m.b.y - mv.m.a.y;
+        const along = ((p.x - mv.m.a.x) * dx + (p.y - mv.m.a.y) * dy) / Math.max(1e-6, Math.hypot(dx, dy));
+        mv.roll.rotation.z = -along / r;
+      }
     }
     for (const { sp, g } of this.spinners) g.rotation.y = spinAt(sp, tick);
     for (const list of this.boxes)
@@ -1202,9 +1652,11 @@ export class LakeScene {
         b.rotation.y = now / 700;
         b.rotation.x = 0.4 + Math.sin(now / 900) * 0.15;
       }
-    const wm = (this.mats.water as THREE.MeshStandardMaterial).map!;
-    wm.offset.x = (now / 90000) % 1;
-    wm.offset.y = (now / 140000) % 1;
+    if (this.theme !== "canyon") {
+      const wm = (this.mats.water as THREE.MeshStandardMaterial).map!;
+      wm.offset.x = (now / 90000) % 1;
+      wm.offset.y = (now / 140000) % 1;
+    }
     // camera: ease towards the wanted view
     const k = 1 - Math.exp(-dtMs / 170);
     const c = this.camNow;
@@ -1219,6 +1671,7 @@ export class LakeScene {
     c.pitch += (w.pitch - c.pitch) * k;
     c.dist += (w.dist - c.dist) * k;
     this.place();
+    if (this.skyDome) this.skyDome.position.copy(this.camera.position);
     this.sun.position.copy(W3(c.tx + 12, c.ty + 6, 26));
     this.sun.target.position.copy(W3(c.tx, c.ty, 0));
     this.renderer.render(this.scene, this.camera);
@@ -1234,7 +1687,20 @@ export class LakeScene {
     this.camNow.yaw += dYaw;
     this.cam.pitch = Math.max(0.22, Math.min(1.4, this.cam.pitch + dPitch));
     this.camNow.pitch = this.cam.pitch;
-    if (dist !== undefined) this.cam.dist = this.camNow.dist = Math.max(4, Math.min(32, dist));
+    if (dist !== undefined) this.cam.dist = this.camNow.dist = Math.max(4, Math.min(this.maxDist, dist));
+    this.place();
+  }
+  /** Slide the view across the course with a finger (screen pixels; `hPx` = the view's height), staying near the course. */
+  pan(dx: number, dy: number, hPx: number) {
+    const k = (this.camNow.dist * 1.15) / Math.max(200, hPx);
+    const fx = Math.cos(this.camNow.yaw);
+    const fy = Math.sin(this.camNow.yaw);
+    // screen right is (fy, -fx) on the course; dragging moves the course with the finger
+    const mx = (-fy * dx + fx * dy) * k;
+    const my = (fx * dx + fy * dy) * k;
+    const b = this.bounds;
+    this.cam.tx = this.camNow.tx = Math.max(b.x0, Math.min(b.x1, this.camNow.tx + mx));
+    this.cam.ty = this.camNow.ty = Math.max(b.y0, Math.min(b.y1, this.camNow.ty + my));
     this.place();
   }
   private place() {

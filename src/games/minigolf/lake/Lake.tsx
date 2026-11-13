@@ -24,7 +24,7 @@ import { onlineStrings } from "../../shared/onlineStrings";
 import { useEmbed } from "../../shared/EmbedContext";
 import { golfStrings, vsParText } from "../strings";
 import { LILY_LAKE } from "./course";
-import { COURSES, COURSE_IDS, courseNames, type CourseId } from "./courses";
+import { COURSES, COURSE_ICON, COURSE_IDS, courseNames, type CourseId } from "./courses";
 import {
   ANG,
   HZ,
@@ -36,6 +36,8 @@ import {
   mulligan,
   newCard,
   playShot,
+  rampLift,
+  rollLift,
   roll,
   scoreName,
   starsFor,
@@ -104,7 +106,7 @@ function courseFor(md: LakeMode): Hole[] {
 }
 let COURSE: Hole[] = LILY_LAKE;
 /** Each course keeps its own round in progress and its own bests. */
-const saveKey = () => (CID === "neon" ? "gl-golf-neon-save" : SAVE);
+const saveKey = () => (CID === "lily" ? SAVE : `gl-golf-${CID}-save`);
 /** Easy's dotted preview: how far along the real roll it reaches. */
 const PREVIEW = 3.6;
 
@@ -139,7 +141,7 @@ function store<T>(k: string, v?: T | null): T | null {
 }
 const pick = <T,>(l: readonly T[]) => l[Math.floor(Math.random() * l.length)];
 const bestKey = (m: LakeMode) =>
-  `gl-golf-${CID === "neon" && m !== "daily" ? "neon" : "lake"}-best-${m === "daily" ? `daily-${todayKey()}` : m}`;
+  `gl-golf-${CID !== "lily" && m !== "daily" ? CID : "lake"}-best-${m === "daily" ? `daily-${todayKey()}` : m}`;
 
 /** The day's six holes: a stretch of the course, walking a shuffled order so starts don't repeat soon. */
 export function dailyHoles(day = todayKey()): number[] {
@@ -293,7 +295,7 @@ export function Lake({
   });
   const ptrs = useRef(new Map<number, { x: number; y: number }>());
   const drag = useRef<{
-    kind: "aim" | "cam";
+    kind: "aim" | "cam" | "pan";
     id: number;
     x: number;
     y: number;
@@ -301,7 +303,7 @@ export function Lake({
     bx: number;
     by: number;
   } | null>(null);
-  const pinch = useRef<{ d: number; dist: number } | null>(null);
+  const pinch = useRef<{ d: number; dist: number; mx: number; my: number } | null>(null);
 
   const say = useCallback((md: Mood, text: string) => {
     setMood(md);
@@ -337,7 +339,7 @@ export function Lake({
     if (!gg.manual) {
       sc.cam.yaw = Math.atan2(look.y - cd.y, look.x - cd.x);
       sc.cam.pitch = 0.86;
-      sc.cam.dist = 15;
+      sc.cam.dist = CID === "canyon" ? 19 : 15;
     }
     if (snap) sc.snap();
   }, []);
@@ -429,7 +431,7 @@ export function Lake({
       setBest(store<number>(bestKey(md)));
       scn.current?.trailTo(null);
       if (scn.current) loadHole(!glide);
-      say("idle", md === "daily" || sv ? pick(t.hop.start) : CID === "neon" && !g.current.tipped ? ((g.current.tipped = true), lt.neonTip) : lt.modeTip[md]);
+      say("idle", md === "daily" || sv ? pick(t.hop.start) : CID !== "lily" && !g.current.tipped ? ((g.current.tipped = true), CID === "neon" ? lt.neonTip : lt.canyonTip) : lt.modeTip[md]);
       syncHud();
       if (!sv) store(saveKey(), null);
     },
@@ -656,9 +658,11 @@ export function Lake({
     gg.card = after.card;
     if (rl.r.box >= 0 && !before.took) giveBox(rl);
     if (rl.r.result === "water") {
-      golfSfx.splash();
+      const fell = rl.r.events.some((e) => e.e === "fall");
+      if (fell) golfSfx.fall();
+      else golfSfx.splash();
       haptic([30, 30, 30]);
-      say("lost", t.hop.water);
+      say("lost", fell ? lt.fell : t.hop.water);
     }
     if (after.holed || after.pickedUp) {
       const st = after.card.strokes[after.card.strokes.length - 1];
@@ -742,7 +746,8 @@ export function Lake({
       const pwT = t.teach.power[pw];
       const ev = cnd.roll.events;
       const parts: string[] = [];
-      if (ev.some((e) => e.e === "tube")) parts.push(lt.teach.tube);
+      if (ev.some((e) => e.e === "jump")) parts.push(lt.teach.jump);
+      else if (ev.some((e) => e.e === "tube")) parts.push(lt.teach.tube);
       else if (ev.some((e) => e.e === "pad")) parts.push(lt.teach.pad);
       const firstRail = ev.find((e) => e.e === "rail");
       const firstPost = ev.find((e) => e.e === "post");
@@ -759,7 +764,8 @@ export function Lake({
         );
       } else parts.unshift(t.teach.direct(pwT));
       if (h.millsC.length) parts.push(lt.teach.mill);
-      else if (h.movers?.length) parts.push(lt.teach.log);
+      else if (h.movers?.length) parts.push(h.movers.some((m) => m.skin) ? lt.teach.moving : lt.teach.log);
+      else if (h.chasms?.length && !ev.some((e) => e.e === "jump")) parts.push(lt.teach.bridge);
       else if (h.segs.some((sg) => sg.kind === "ice")) parts.push(lt.teach.ice);
       else if (
         h.segs.some((sg) => sg.ha !== sg.hb) &&
@@ -912,6 +918,8 @@ export function Lake({
           else if (e.e === "pad") golfSfx.pad();
           else if (e.e === "sand") golfSfx.sand();
           else if (e.e === "lip") golfSfx.lip();
+          else if (e.e === "jump") golfSfx.jump();
+          else if (e.e === "land") golfSfx.land(e.s);
           else if (e.e === "box") giveBox(rl);
         }
         sc.trailTo(h, bx, by);
@@ -963,6 +971,7 @@ export function Lake({
         {
           x: bx,
           y: by,
+          h: heightAt(h, bx, by) + (rl ? rollLift(h, rl.r, Math.min(rl.k, rl.r.ticks)) : rampLift(h, bx, by)),
           color: "#ff4f7b",
           visible: !(gg.busy && gg.sunk >= 1 && !rl),
           ring: true,
@@ -1036,6 +1045,8 @@ export function Lake({
       pinch.current = {
         d: Math.hypot(a.x - b.x, a.y - b.y),
         dist: scn.current.cam.dist,
+        mx: (a.x + b.x) / 2,
+        my: (a.y + b.y) / 2,
       };
       if (drag.current?.kind === "aim") g.current.aim = null;
       drag.current = null;
@@ -1067,7 +1078,7 @@ export function Lake({
       unlock();
     } else
       drag.current = {
-        kind: "cam",
+        kind: e.pointerType === "mouse" && (e.button === 2 || e.shiftKey) ? "pan" : "cam",
         id: e.pointerId,
         x: p.x,
         y: p.y,
@@ -1086,6 +1097,12 @@ export function Lake({
       const [a, b] = [...ptrs.current.values()];
       const d = Math.hypot(a.x - b.x, a.y - b.y);
       sc.turn(0, 0, (pinch.current.dist * pinch.current.d) / Math.max(20, d));
+      // two fingers moving together slide the view round the course
+      const mx = (a.x + b.x) / 2;
+      const my = (a.y + b.y) / 2;
+      sc.pan(mx - pinch.current.mx, my - pinch.current.my, gg.h);
+      pinch.current.mx = mx;
+      pinch.current.my = my;
       gg.manual = true;
       return;
     }
@@ -1094,6 +1111,13 @@ export function Lake({
     const dx = p.x - dr.x;
     const dy = p.y - dr.y;
     dr.moved += Math.abs(dx) + Math.abs(dy);
+    if (dr.kind === "pan") {
+      sc.pan(dx, dy, gg.h);
+      gg.manual = true;
+      dr.x = p.x;
+      dr.y = p.y;
+      return;
+    }
     if (dr.kind === "cam") {
       sc.turn(-dx * 0.008, dy * 0.005);
       gg.manual = true;
@@ -1353,7 +1377,7 @@ export function Lake({
       onProfile={setProfile}
       stageRef={stage}
       end={end}
-      help={desk ? lt.helpDesk : lt.help}
+      help={desk ? `${lt.helpDesk} ${lt.panDesk}` : `${lt.help} ${lt.pan}`}
       lesson={teachOn ? (lesson?.text ?? null) : null}
       teach={{ onClick: toggleTeach, on: teachOn, disabled: !ready || !!end }}
       below={
@@ -1384,7 +1408,7 @@ export function Lake({
                     aria-pressed={id === want}
                     onClick={() => id !== want && onCourse(id)}
                   >
-                    {id === "neon" ? "🌃" : "🌊"} {courseNames(lt0, id).course}
+                    {COURSE_ICON[id]} {courseNames(lt0, id).course}
                   </button>
                 ))}
               </span>

@@ -126,6 +126,8 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
     field: null as Field | null,
     aim: null as { a: number; p: number } | null,
     manual: false,
+    /** The player slid the view away: the camera stays there until their ball moves or they come back. */
+    panned: false,
     ahead: false,
     intro: 0,
     glide: 0,
@@ -136,8 +138,8 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
     finished: false,
   });
   const ptrs = useRef(new Map<number, { x: number; y: number }>());
-  const drag = useRef<{ kind: "aim" | "cam"; id: number; x: number; y: number; moved: number; bx: number; by: number } | null>(null);
-  const pinch = useRef<{ d: number; dist: number } | null>(null);
+  const drag = useRef<{ kind: "aim" | "cam" | "pan"; id: number; x: number; y: number; moved: number; bx: number; by: number } | null>(null);
+  const pinch = useRef<{ d: number; dist: number; mx: number; my: number } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const say = useCallback((md: Mood, text: string) => {
@@ -331,7 +333,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
     if (!gg.manual) {
       sc.cam.yaw = Math.atan2(look.y - y, look.x - x);
       sc.cam.pitch = 0.86;
-      sc.cam.dist = 15;
+      sc.cam.dist = PCID === "canyon" ? 19 : 15;
     }
     if (snap) sc.snap();
   }, []);
@@ -346,6 +348,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
       gg.hole = h;
       gg.field = distField(h);
       gg.manual = false;
+      gg.panned = false;
       gg.ahead = false;
       setAhead(false);
       sc?.setBoxes(idx, false);
@@ -391,8 +394,9 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
           } else showBanner(pt.holed(who));
         } else if (e.e === "water") {
           if (mine) {
-            golfSfx.splash();
-            say("lost", t.hop.water);
+            if (e.v === "fall") golfSfx.fall();
+            else golfSfx.splash();
+            say("lost", e.v === "fall" ? lt.fell : t.hop.water);
           }
         } else if (e.e === "knock") {
           golfSfx.block();
@@ -554,10 +558,11 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
       }
       if (!gg.intro && !gg.ahead && me) {
         if (myMoving) {
+          gg.panned = false;
           sc.cam.tx += (me[0] - sc.cam.tx) * 0.08;
           sc.cam.ty += (me[1] - sc.cam.ty) * 0.08;
           sc.cam.th = me[2];
-        } else if (!myDone && !drag.current) followCam(me[0], me[1]);
+        } else if (!myDone && !drag.current && !gg.panned) followCam(me[0], me[1]);
       }
       if (gg.ahead && sn.i + 1 < sn.holes.length) {
         const nx = crs()[sn.holes[sn.i + 1]];
@@ -668,7 +673,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
     }
     if (ptrs.current.size === 2) {
       const [a, b] = [...ptrs.current.values()];
-      pinch.current = { d: Math.hypot(a.x - b.x, a.y - b.y), dist: sc.cam.dist };
+      pinch.current = { d: Math.hypot(a.x - b.x, a.y - b.y), dist: sc.cam.dist, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
       if (drag.current?.kind === "aim") g.current.aim = null;
       drag.current = null;
       return;
@@ -684,7 +689,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
     if (bs && canPutt() && Math.hypot(p.x - bs.x, p.y - bs.y) < near) {
       drag.current = { kind: "aim", id: e.pointerId, x: p.x, y: p.y, moved: 0, bx: bs.x, by: bs.y };
       unlock();
-    } else drag.current = { kind: "cam", id: e.pointerId, x: p.x, y: p.y, moved: 0, bx: 0, by: 0 };
+    } else drag.current = { kind: e.pointerType === "mouse" && (e.button === 2 || e.shiftKey) ? "pan" : "cam", id: e.pointerId, x: p.x, y: p.y, moved: 0, bx: 0, by: 0 };
   };
   const onMove = (e: RPointerEvent<HTMLDivElement>) => {
     const sc = scn.current;
@@ -695,7 +700,14 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
     if (pinch.current && ptrs.current.size >= 2) {
       const [a, b] = [...ptrs.current.values()];
       sc.turn(0, 0, (pinch.current.dist * pinch.current.d) / Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)));
+      // two fingers moving together slide the view round the course
+      const mx = (a.x + b.x) / 2;
+      const my = (a.y + b.y) / 2;
+      sc.pan(mx - pinch.current.mx, my - pinch.current.my, gg.h);
+      pinch.current.mx = mx;
+      pinch.current.my = my;
       gg.manual = true;
+      gg.panned = true;
       return;
     }
     const dr = drag.current;
@@ -703,6 +715,14 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
     const dx = p.x - dr.x;
     const dy = p.y - dr.y;
     dr.moved += Math.abs(dx) + Math.abs(dy);
+    if (dr.kind === "pan") {
+      sc.pan(dx, dy, gg.h);
+      gg.manual = true;
+      gg.panned = true;
+      dr.x = p.x;
+      dr.y = p.y;
+      return;
+    }
     if (dr.kind === "cam") {
       sc.turn(-dx * 0.008, dy * 0.005);
       gg.manual = true;
@@ -800,6 +820,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
     const gg = g.current;
     gg.ahead = false;
     gg.manual = false;
+    gg.panned = false;
     setAhead(false);
   };
 
