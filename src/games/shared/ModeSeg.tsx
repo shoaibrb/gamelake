@@ -6,19 +6,39 @@
  * as their own buttons. The menu is fixed-positioned in
  * a portal (the full-screen element when there is one), so the phone row's sideways scroll never clips it.
  */
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { createPortal } from "react-dom";
 import ms from "../minesweeper/minesweeper.module.css";
 import d from "./modeseg.module.css";
 
-export type ModeItem = { id: string; label: string; daily?: boolean; done?: boolean };
+export type ModeItem = {
+  id: string;
+  label: string;
+  daily?: boolean;
+  done?: boolean;
+};
 
 const LEVEL = /^(?:[a-z0-9]+-)?(beginner|easy|medium|normal|hard|expert)$/;
 export const isLevel = (id: string) => LEVEL.test(id);
 
 function DailyIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
       <rect x="4" y="5" width="16" height="15" rx="3" />
       <path d="M8 3 V7 M16 3 V7 M4 10 H20" />
     </svg>
@@ -51,7 +71,9 @@ export function ModeSeg({
   const levelOn = fold && levels.some((m) => m.id === mode);
 
   const [open, setOpen] = useState(false);
-  const [at, setAt] = useState<{ x: number; y: number; w: number } | null>(null);
+  const [at, setAt] = useState<{ x: number; y: number; w: number } | null>(
+    null,
+  );
   const btn = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLDivElement>(null);
 
@@ -89,11 +111,15 @@ export function ModeSeg({
   }, [open]);
 
   const moveFocus = (e: React.KeyboardEvent, i: number) => {
-    const items = menu.current?.querySelectorAll<HTMLElement>("[role=menuitemradio]");
+    const items = menu.current?.querySelectorAll<HTMLElement>(
+      "[role=menuitemradio]",
+    );
     if (!items?.length) return;
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
-      items[(i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length].focus();
+      items[
+        (i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length
+      ].focus();
     }
   };
 
@@ -130,7 +156,18 @@ export function ModeSeg({
             onClick={() => setOpen((o) => !o)}
           >
             {shown.label}
-            <svg className={d.chev} width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg
+              className={d.chev}
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
               <path d="M6 9 L12 15 L18 9" />
             </svg>
           </button>
@@ -139,40 +176,59 @@ export function ModeSeg({
       {open &&
         at &&
         createPortal(
-        <div
-          ref={menu}
-          role="menu"
-          aria-label={label}
-          className={d.menu}
-          style={{ left: at.x, top: at.y, minWidth: Math.max(at.w, 140) } as CSSProperties}
-        >
-          {levels.map((m, i) => {
-            const on = levelOn ? m.id === mode : m.id === shown.id;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                role="menuitemradio"
-                aria-checked={on}
-                className={`${d.item} ${on ? d.itemOn : ""}`}
-                onKeyDown={(e) => moveFocus(e, i)}
-                onClick={() => {
-                  setOpen(false);
-                  onMode(m.id);
-                }}
-              >
-                <span>{m.label}</span>
-                {m.done && <span className={ms.dot} aria-hidden="true" />}
-                {on && (
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M5 12.5 L10 17 L19 7" />
-                  </svg>
-                )}
-              </button>
-            );
-          })}
-        </div>,
-          document.fullscreenElement ?? document.body,
+          <div
+            ref={menu}
+            role="menu"
+            aria-label={label}
+            className={d.menu}
+            style={
+              {
+                left: at.x,
+                top: at.y,
+                minWidth: Math.max(at.w, 140),
+              } as CSSProperties
+            }
+          >
+            {levels.map((m, i) => {
+              const on = levelOn ? m.id === mode : m.id === shown.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  role="menuitemradio"
+                  aria-checked={on}
+                  className={`${d.item} ${on ? d.itemOn : ""}`}
+                  onKeyDown={(e) => moveFocus(e, i)}
+                  onClick={() => {
+                    setOpen(false);
+                    onMode(m.id);
+                  }}
+                >
+                  <span>{m.label}</span>
+                  {m.done && <span className={ms.dot} aria-hidden="true" />}
+                  {on && (
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12.5 L10 17 L19 7" />
+                    </svg>
+                  )}
+                </button>
+              );
+            })}
+          </div>,
+          document.fullscreenElement &&
+            document.fullscreenElement !== document.documentElement
+            ? document.fullscreenElement
+            : document.body,
         )}
     </div>
   );

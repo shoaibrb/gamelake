@@ -874,6 +874,8 @@ export function Sudoku({ locale }: { locale: Locale }) {
             {combo > 1 && <em className={ms.comboTag}>×{combo}</em>}
           </span>}
         </div>
+        {/* the page puts its download and full-screen buttons here, at the end of the modes row */}
+        <span data-player-tools />
       </div>
 
       {/* ---- Hops ---- */}

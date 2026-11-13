@@ -1,6 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { createPortal } from "react-dom";
 import { localePath, type Locale } from "@/lib/i18n";
 import { useAppMode } from "@/lib/appMode";
 import s from "./site.module.css";
@@ -49,6 +56,24 @@ export function PlayerFrame({
 }) {
   const [full, setFull] = useState(false);
   const [open, close] = LABEL[locale];
+  // the game's top row has a spot for these buttons (`data-player-tools`, GameShell and the own-frame games): put them
+  // there, in line with the modes and stats; games without one keep them on the player's top-right corner
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    let cur: HTMLElement | null = null;
+    const find = () => {
+      if (cur?.isConnected) return;
+      cur = box.querySelector<HTMLElement>("[data-player-tools]");
+      setSlot(cur);
+    };
+    find();
+    const mo = new MutationObserver(find);
+    mo.observe(box, { childList: true, subtree: true });
+    return () => mo.disconnect();
+  }, []);
   const app = useAppMode();
 
   const relayout = () =>
@@ -106,7 +131,8 @@ export function PlayerFrame({
   }, []);
 
   const toLibrary = () => {
-    if (document.referrer.startsWith(location.origin) && history.length > 1) history.back();
+    if (document.referrer.startsWith(location.origin) && history.length > 1)
+      history.back();
     else location.href = localePath(locale);
   };
 
@@ -125,37 +151,58 @@ export function PlayerFrame({
     };
   }, [full, exit]);
 
-  return (
-    <div className={`${s.player} ${full ? s.playerFull : ""}`} data-player>
-      <button
-        type="button"
-        className={`${s.fullBtn} ${full ? s.fullBtnOn : ""}`}
-        onClick={app ? toLibrary : full ? exit : enter}
-        aria-label={app ? LIBRARY[locale] : full ? close : open}
-        title={app ? LIBRARY[locale] : full ? close : open}
-        aria-pressed={app ? undefined : full}
+  const fullBtn = (
+    <button
+      type="button"
+      className={`${s.fullBtn} ${full ? s.fullBtnOn : ""}`}
+      onClick={app ? toLibrary : full ? exit : enter}
+      aria-label={app ? LIBRARY[locale] : full ? close : open}
+      title={app ? LIBRARY[locale] : full ? close : open}
+      aria-pressed={app ? undefined : full}
+    >
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
       >
-        <svg
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          {app ? (
-            <path d="M4 4h6.5v6.5H4z M13.5 4H20v6.5h-6.5z M4 13.5h6.5V20H4z M13.5 13.5H20V20h-6.5z" />
-          ) : full ? (
-            <path d="M9 4v5H4 M15 4v5h5 M9 20v-5H4 M15 20v-5h5" />
-          ) : (
-            <path d="M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5" />
-          )}
-        </svg>
-      </button>
-      {!full && extra}
+        {app ? (
+          <path d="M4 4h6.5v6.5H4z M13.5 4H20v6.5h-6.5z M4 13.5h6.5V20H4z M13.5 13.5H20V20h-6.5z" />
+        ) : full ? (
+          <path d="M9 4v5H4 M15 4v5h5 M9 20v-5H4 M15 20v-5h5" />
+        ) : (
+          <path d="M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5" />
+        )}
+      </svg>
+    </button>
+  );
+  const inRow = !full && !app && slot;
+
+  return (
+    <div
+      ref={boxRef}
+      className={`${s.player} ${full ? s.playerFull : ""} ${inRow ? s.playerRow : ""}`}
+      data-player
+    >
+      {inRow ? (
+        createPortal(
+          <>
+            {extra}
+            {fullBtn}
+          </>,
+          slot,
+        )
+      ) : (
+        <>
+          {fullBtn}
+          {!full && extra}
+        </>
+      )}
       {app && full && appExtra}
       {children}
     </div>

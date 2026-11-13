@@ -353,6 +353,8 @@ export function GameShell(p: Props) {
           <SponsorChip locale={p.locale} />
           {p.stats}
         </div>
+        {/* the page puts its download and full-screen buttons here, at the end of the modes row */}
+        <span data-player-tools />
       </div>
 
       <div className={`${ms.hopRow} ${s.hop}`} data-hop-row>

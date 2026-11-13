@@ -274,3 +274,27 @@ html[data-app] [data-app-hide] {
   user-select: text;
   -webkit-touch-callout: default;
 }
+
+/* a game top row's spot for the page's download and full-screen buttons (PlayerFrame), hidden while empty */
+[data-player-tools]:empty {
+  display: none;
+}
+
+/* full screen: the sound, music, download and exit buttons sit centred on the game's top bar (61 px tall, 57 on phones) */
+:root {
+  --bar-btn-top: 12px;
+}
+@media (max-width: 640px) {
+  :root {
+    --bar-btn-top: 10px;
+  }
+}
+/* games with their own frame have no bar: the buttons line up with their top row instead */
+html.gl-full:has([data-gl-frame]) {
+  --bar-btn-top: 3px;
+}
+@media (max-width: 640px) {
+  html.gl-full:has([data-gl-frame]) {
+    --bar-btn-top: 4px;
+  }
+}
