@@ -1873,6 +1873,34 @@ const it: GuideSet = {
               ]
         ]
   },
+    crazyeights: {
+      intro:
+        "Gioca a Crazy Eights gratis online, il classico gioco di carte per tutti: rispondi con lo stesso seme o lo stesso numero della carta in cima, gioca un 8 jolly per cambiare seme e resta per primo senza carte. Scegli le regole classiche, quelle Azione con pesca due, salta turno e cambio giro, oppure le versioni tedesca e polacca, Mau Mau e Makao. Sfida Hops e i suoi amici a Facile, Medio o Difficile, o fino a tre amici online.",
+      howTo: [
+        "Ognuno riceve 7 carte (6 a Mau Mau, 5 a Makao) e una carta apre la pila degli scarti.",
+        "Al tuo turno gioca una carta dello stesso seme o numero di quella in cima. Toccala, oppure tocca il mazzo per pescare se non puoi (o non vuoi) giocare.",
+        "Se la carta pescata va bene puoi giocarla subito, altrimenti il turno finisce.",
+        "I jolly cambiano il seme: l'8 in Classico e Azione, il fante a Mau Mau, l'asso a Makao. Scegli il seme dopo averlo giocato.",
+        "Carte azione: in Azione 2 = pesca due, Q = salta, A = inverte il giro; a Mau Mau 7 = pesca due e 8 = salta; a Makao i 2, i 3 e i re di cuori e picche fanno pescare, il 4 fa stare fermi e il fante chiede un numero. Rispondi a una carta che fa pescare con un'altra per passare la penalità.",
+        "Ti resta una carta? Tocca il pulsante dell'ultima carta (Mau! o Makao!) prima di giocare, o peschi di penalità. Vince chi gioca per primo l'ultima carta.",
+      ],
+      tips: [
+        "Tieni il jolly per quando sei bloccato o stai per chiudere: è la tua via d'uscita.",
+        "Cambia nel seme che hai di più, così avrai sempre mosse.",
+        "Tieni da parte una carta che fa pescare: quando ti arriva un +2 potrai passarlo invece di pescare.",
+        "Guarda quante carte hanno gli altri: colpisci chi ne ha una o due con un pesca due o un salta turno.",
+        "Liberati presto delle carte alte: sono quelle che contano se un altro chiude.",
+        "Stai imparando? Premi Insegnami: Hops ti mostra la carta da giocare e spiega perché. Le partite con aiuto sono allenamento e non contano come vittorie.",
+      ],
+      faq: [
+        ["Come si gioca a Crazy Eights?", "Rispondi alla carta in cima agli scarti con lo stesso seme o lo stesso numero. Gli 8 sono jolly: li giochi su tutto e scegli il seme successivo. Se non puoi giocare, peschi. Vince chi resta per primo senza carte."],
+        ["Crazy Eights è come Uno?", "Uno è un gioco di marca basato su Crazy Eights. Qui si gioca con un mazzo normale: scegli le regole Azione per avere pesca due, salta turno e cambio giro con lo stesso spirito."],
+        ["Quali sono le regole di Mau Mau e Makao?", "Sono le versioni tedesca e polacca. A Mau Mau il fante è jolly, il 7 fa pescare 2 al prossimo e l'8 gli fa saltare il turno. A Makao i 2, i 3 e i re di cuori e picche fanno pescare, il 4 fa stare fermi, il fante chiede un numero e l'asso cambia seme."],
+        ["Cosa succede se dimentico di dichiarare l'ultima carta?", "Peschi di penalità: 2 carte, o 5 a Makao. Tocca il pulsante prima di giocare la penultima carta."],
+        ["Posso giocare con gli amici?", "Sì. Scegli Online, poi Sfida un amico e manda il link: fino a quattro persone a un tavolo, e gli amici di Hops occupano i posti liberi. Chi ospita sceglie le regole."],
+        ["È gratis?", "Sì. Gioca gratis nel browser da telefono, tablet o computer, senza scaricare nulla e senza account."],
+      ],
+    },
     scala40: {
       intro:
         "Gioca gratis a Scala 40 contro Hops: il ramino italiano per due-quattro giocatori con due mazzi e quattro jolly. Apri con 40 punti, attacca a qualsiasi combinazione sul tavolo, cambia i jolly con la carta vera e chiudi per primo. A 101 sei fuori, quindi ogni mano conta. Premi Insegnami per vedere la mossa migliore, o gioca online con gli amici.",

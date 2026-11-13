@@ -33,6 +33,7 @@ import { mancala } from "./mancala";
 import { scramble } from "./scramble";
 import { groups } from "./groups";
 import { hearts } from "./hearts";
+import { crazyeights } from "./crazyeights";
 import { spades } from "./spades";
 import { belote } from "./belote";
 import { chinesecheckers } from "./chinesecheckers";
@@ -92,6 +93,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   scramble,
   groups,
   hearts,
+  crazyeights,
   spades,
   belote,
   chinesecheckers,

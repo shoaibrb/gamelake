@@ -13,6 +13,7 @@
  */
 
 import { coupleTableGames } from "../couples/tableMeta";
+import type { Locale } from "../../lib/i18n";
 
 export type TableKind = "turn" | "race" | "live";
 
@@ -28,6 +29,8 @@ export type OptionSpec = {
   invite?: string;
   /** The value is shown as it is (e.g. Chess "5+0") in the online bar and the invite preview. */
   tag?: boolean;
+  /** The default for tables made from a page in this language (Crazy Eights: Mau Mau in German). */
+  byLang?: Partial<Record<Locale, string>>;
 };
 /** A table's chosen options: option key → value. */
 export type TableOptions = Record<string, string>;
@@ -110,6 +113,12 @@ export const TABLE_GAMES = {
   tabletennis: { kind: "live", seats: { min: 2, max: 2 } },
   // up to 8 cars; Hops drives the empty seats
   drift: { kind: "live", seats: { min: 2, max: 8 }, options: { circuit: { values: ["midnight", "sakura", "dune", "frost"], default: "midnight", tag: true } } },
+  crazyeights: {
+    kind: "turn",
+    seats: { min: 2, max: 4 },
+    turnS: 30,
+    options: { rules: { values: ["classic", "action", "maumau", "makao"], default: "classic", tag: true, byLang: { es: "action", pt: "action", tr: "action", fr: "action", it: "action", de: "maumau", pl: "makao" } } },
+  },
   mancala: { kind: "turn", seats: { min: 2, max: 2 } },
   // 2–4 people; bots play the hands nobody sits at
   hearts: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
@@ -177,9 +186,9 @@ export const wonBy = (g: TableGame, winner: number | "draw" | null, seat: number
   typeof winner === "number" && (winner === seat || (!!metaOf(g).partners && winner % 2 === seat % 2));
 
 /** The options a table starts with: every option's default (quick match), or the invite preselection. */
-export function defaultOptions(g: TableGame, invite = false): TableOptions {
+export function defaultOptions(g: TableGame, invite = false, locale?: Locale): TableOptions {
   const o: TableOptions = {};
-  for (const [k, spec] of Object.entries(metaOf(g).options ?? {})) o[k] = (invite && spec.invite) || spec.default;
+  for (const [k, spec] of Object.entries(metaOf(g).options ?? {})) o[k] = (invite && spec.invite) || (locale && spec.byLang?.[locale]) || spec.default;
   return o;
 }
 

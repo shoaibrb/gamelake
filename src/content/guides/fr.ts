@@ -1930,6 +1930,34 @@ const fr: GuideSet = {
               ]
         ]
   },
+    crazyeights: {
+      intro:
+        "Jouez au 8 américain gratuitement en ligne, le jeu de cartes classique pour tous : posez une carte de la même couleur ou de la même valeur, jouez un 8 pour changer de couleur et soyez le premier à vider votre main. Choisissez les règles classiques, les règles Action avec +2, saut et changement de sens, ou les versions allemande et polonaise, Mau Mau et Makao. Affrontez Hops et ses amis en Facile, Moyen ou Difficile, ou jusqu'à trois amis en ligne.",
+      howTo: [
+        "Chacun reçoit 7 cartes (6 au Mau Mau, 5 au Makao) et une carte commence la défausse.",
+        "À votre tour, posez une carte de la même couleur ou de la même valeur que celle du dessus. Touchez-la, ou touchez la pioche si vous ne pouvez (ou ne voulez) pas jouer.",
+        "Si la carte piochée convient, vous pouvez la poser aussitôt ; sinon votre tour s'arrête.",
+        "Les jokers changent la couleur : le 8 en Classique et Action, le valet au Mau Mau, l'as au Makao. Choisissez la couleur après l'avoir posé.",
+        "Cartes action : en Action, 2 = +2, D = saute un tour, As = change de sens ; au Mau Mau, 7 = +2 et 8 = saute ; au Makao, les 2, les 3 et les rois de cœur et de pique font piocher, le 4 fait attendre et le valet demande une valeur. Répondez à une carte qui fait piocher par une autre pour renvoyer la pénalité.",
+        "Plus qu'une carte ? Touchez le bouton de dernière carte (Mau ! ou Makao !) avant de jouer, sinon vous piochez une pénalité. Le premier à poser sa dernière carte gagne.",
+      ],
+      tips: [
+        "Gardez votre joker pour quand vous êtes bloqué ou sur le point de finir : c'est votre sortie de secours.",
+        "Passez à la couleur que vous avez le plus, pour toujours avoir des coups.",
+        "Gardez une carte qui fait piocher : quand on vous envoie un +2, vous pourrez le renvoyer au lieu de piocher.",
+        "Surveillez le nombre de cartes des autres : frappez celui qui n'en a plus qu'une ou deux avec un +2 ou un saut.",
+        "Débarrassez-vous tôt des cartes fortes : ce sont elles qui comptent si un autre finit.",
+        "Vous débutez ? Appuyez sur Apprends-moi : Hops montre la carte à jouer et explique pourquoi. Les parties guidées comptent comme entraînement, pas comme victoires.",
+      ],
+      faq: [
+        ["Comment jouer au 8 américain ?", "Posez une carte de la même couleur ou de la même valeur que celle du dessus de la défausse. Les 8 sont des jokers : posez-les sur n'importe quoi et choisissez la couleur suivante. Si vous ne pouvez pas jouer, piochez. Le premier sans cartes gagne."],
+        ["Le 8 américain, c'est comme le Uno ?", "Le Uno est un jeu de marque inspiré du 8 américain. Ici on joue avec un jeu de 52 cartes : choisissez les règles Action pour avoir +2, sauts et changements de sens dans le même esprit."],
+        ["Quelles sont les règles du Mau Mau et du Makao ?", "Ce sont les versions allemande et polonaise. Au Mau Mau le valet est joker, le 7 fait piocher 2 au suivant et le 8 le fait sauter. Au Makao les 2, les 3 et les rois de cœur et de pique font piocher, le 4 fait attendre, le valet demande une valeur et l'as change la couleur."],
+        ["Et si j'oublie d'annoncer ma dernière carte ?", "Vous piochez une pénalité : 2 cartes, ou 5 au Makao. Touchez le bouton avant de poser votre avant-dernière carte."],
+        ["Peut-on jouer entre amis ?", "Oui. Choisissez En ligne, puis Jouer avec un ami et envoyez le lien : jusqu'à quatre personnes à une table, les amis de Hops prennent les places libres. L'hôte choisit les règles."],
+        ["C'est gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur téléphone, tablette ou ordinateur, sans téléchargement et sans compte."],
+      ],
+    },
     scala40: {
       intro:
         "Joue gratuitement au Scala 40 contre Hops : le rami italien pour deux à quatre joueurs avec deux jeux et quatre jokers. Ouvre avec 40 points, ajoute à n'importe quelle combinaison de la table, échange les jokers contre la vraie carte et ferme le premier. À 101 tu es éliminé, chaque manche compte. Appuie sur Apprends-moi pour voir le meilleur coup, ou joue en ligne entre amis.",

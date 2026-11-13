@@ -1913,6 +1913,74 @@ function hearts() {
   return o;
 }
 
+/* Crazy Eights: a violet felt table under a lamp. The wild 8 slams onto the pile (impact ring, speed lines), the suit
+ * picker pops up over it with hearts chosen, the stock waits on the left and your hand fans in from the bottom with a +2 ready */
+/** Crazy Eights' own card back (no lake): deep violet with a gold border, a diamond lattice and an 8 medallion. */
+function c8Back(x, y, w, h) {
+  const id = U("cb"), cl = U("cc");
+  let lat = "";
+  for (let i = -6; i <= 12; i++) lat += `<path d="M${f(x + i * w * 0.16)} ${f(y)} L${f(x + i * w * 0.16 + h)} ${f(y + h)} M${f(x + i * w * 0.16)} ${f(y + h)} L${f(x + i * w * 0.16 + h)} ${f(y)}" stroke="#B9A2FF" stroke-opacity=".16" stroke-width="1"/>`;
+  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B3FA8"/><stop offset="1" stop-color="#2A1A5C"/></linearGradient><clipPath id="${cl}"><rect x="${f(x + w * 0.07)}" y="${f(y + w * 0.07)}" width="${f(w * 0.86)}" height="${f(h - w * 0.14)}" rx="${f(w * 0.07)}"/></clipPath></defs>` +
+    `<rect x="${f(x)}" y="${f(y)}" width="${w}" height="${h}" rx="${f(w * 0.11)}" fill="${CREAM}" stroke="#DCCCA4" stroke-width="1.2"/>` +
+    `<rect x="${f(x + w * 0.07)}" y="${f(y + w * 0.07)}" width="${f(w * 0.86)}" height="${f(h - w * 0.14)}" rx="${f(w * 0.07)}" fill="url(#${id})"/>` +
+    `<g clip-path="url(#${cl})">${lat}</g>` +
+    `<rect x="${f(x + w * 0.12)}" y="${f(y + w * 0.12)}" width="${f(w * 0.76)}" height="${f(h - w * 0.24)}" rx="${f(w * 0.05)}" fill="none" stroke="#E2C56D" stroke-width="1.4" opacity=".8"/>` +
+    `<circle cx="${f(x + w / 2)}" cy="${f(y + h / 2)}" r="${f(w * 0.24)}" fill="#2A1A5C" stroke="#E2C56D" stroke-width="2"/>` +
+    T(x + w / 2, y + h / 2 + w * 0.01, "8", w * 0.3, "#FFC93C");
+}
+const c8Stack = (cx, cy, rot, n, w) => {
+  let b = ssh(cx, cy + w * 0.8, w * 0.8, 6, 0.4, 4);
+  for (let k = 0; k < n; k++) b += `<g transform="rotate(${rot + (k - 1) * 3} ${cx} ${cy})">${c8Back(cx - w / 2 - k * 1.5, cy - w * 0.69 - k * 2, w, w * 1.38)}</g>`;
+  return b;
+};
+
+function crazyeights() {
+  let o = fullBg([[0, "#2E2156"], [0.6, "#1A1236"], [1, "#0E0820"]]);
+  [[34, 30, 1.6], [372, 34, 1.4], [20, 380, 1.2], [384, 372, 1.5]].forEach(([x, y, r]) => { o += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".6"/>`; });
+  // the table: wood rim, violet felt, a stitched line
+  o += ssh(200, 372, 186, 16, 0.6, 10);
+  o += wood(`<ellipse cx="200" cy="212" rx="206" ry="168"/>`, { top: "#9A6638", bot: "#4C2B13", grain: 9 });
+  o += `<path d="M10 196 C22 98 112 54 200 52 C288 54 378 98 390 196" fill="none" stroke="#E8B377" stroke-width="2.5" opacity=".55"/>`;
+  o += felt(`<ellipse cx="200" cy="210" rx="188" ry="150"/>`, { light: "#7C5CC4", mid: "#4A3388", dark: "#22164A", spotX: 54, spotY: 34 });
+  o += `<ellipse cx="200" cy="210" rx="172" ry="134" fill="none" stroke="#C9B6FF" stroke-width="1.6" stroke-dasharray="5 7" opacity=".3"/>`;
+  o += spot(214, 170, 150, 110, 0.18);
+  // the stock on the left
+  o += c8Stack(96, 176, -10, 4, 50);
+  // the discard pile under the hero
+  o += ssh(236, 238, 70, 8, 0.45, 5);
+  o += `<g transform="rotate(-24 206 206)">${card(170, 166, 62, 86, "4c", true)}</g>`;
+  o += `<g transform="rotate(22 270 206)">${card(240, 164, 62, 86, "9h", true)}</g>`;
+  // impact: rings on the felt and speed lines from above
+  o += `<ellipse cx="238" cy="232" rx="78" ry="22" fill="none" stroke="${LIME}" stroke-width="3" opacity=".55"/>`;
+  o += `<ellipse cx="238" cy="232" rx="104" ry="30" fill="none" stroke="${LIME}" stroke-width="2" opacity=".25"/>`;
+  o += `<path d="M300 84 L282 116 M330 100 L304 128 M276 70 L264 104" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".28"/>`;
+  // the wild 8, lit, landing
+  o += glowAt(236, 178, 70, LIME, 0.45, 20);
+  o += `<g transform="rotate(-5 236 180)">${card(194, 120, 86, 120, "8s", true)}<rect x="190" y="116" width="94" height="128" rx="13" fill="none" stroke="${LIME}" stroke-width="3.5"/></g>`;
+  // the suit picker popping up: four chips in an arc, hearts chosen
+  const chips = [["s", 150, 92, INK, false], ["h", 194, 62, RED, true], ["d", 246, 58, RED, false], ["c", 296, 78, INK, false]];
+  for (const [k, x, y, col, on] of chips) {
+    const r = on ? 24 : 18;
+    o += ssh(x, y + r + 4, r * 0.9, 4, 0.4, 3);
+    if (on) o += glowAt(x, y, r + 10, "#FFE9B0", 0.6, 10);
+    o += `<circle cx="${x}" cy="${y + 3}" r="${r}" fill="#D9C9A3"/><circle cx="${x}" cy="${y}" r="${r}" fill="${CREAM}"/>`;
+    if (on) o += `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${LIME}" stroke-width="4"/>`;
+    const sz = r * 1.1;
+    o += `<g transform="translate(${f(x - sz / 2)} ${f(y - sz / 2)}) scale(${f(sz / 20)})"><path d="${SUIT[k]}" fill="${col}"/></g>`;
+  }
+  // your hand, fanned in from the bottom edge, a +2 ready to answer
+  o += ssh(200, 396, 150, 12, 0.55, 8);
+  ["Kd", "7c", "2h", "Qs", "5h"].forEach((c, i) => {
+    const a = (i - 2) * 12;
+    o += `<g transform="rotate(${a} 200 560)">${card(166, 300, 68, 96, c, true)}</g>`;
+  });
+  o += `<rect x="163" y="297" width="74" height="102" rx="12" fill="none" stroke="#F26B3A" stroke-width="3.5" stroke-dasharray="7 6"/>`;
+  o += glowAt(330, 300, 30, "#F26B3A", 0.5, 12);
+  o += `<circle cx="330" cy="304" r="24" fill="#B4441C"/><circle cx="330" cy="300" r="24" fill="#F26B3A"/>` + T(330, 301, "+2", 19, "#fff");
+  o += sparkle(178, 112, 9) + sparkle(318, 156, 7, "#FFF6C8", 0.85) + sparkle(64, 248, 6, "#FFF6C8", 0.8);
+  return o;
+}
+
 /* Spades: the Ace of spades slashes through a trick of hearts, a giant spade behind it */
 function spades() {
   let o = fullBg([[0, "#0E4559"], [1, "#061B26"]]);
@@ -4627,6 +4695,7 @@ const COVERS = {
   burraco,
   machiavelli,
   scala40,
+  crazyeights,
   farkle,
   okey,
   golf,

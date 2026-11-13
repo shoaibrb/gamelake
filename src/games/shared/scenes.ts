@@ -431,6 +431,16 @@ export const SCENES: Record<string, Scene> = {
       ["spade", 96, 95, 70, 14, 0.055],
     ],
   },
+  crazyeights: {
+    c: ["#3b2a52", "#2a1d3d", "#1c132a"],
+    tex: "weave",
+    rim: ["#160e22", 10],
+    marks: [
+      // a wild eight's suits drifting off two corners
+      ["heart", 4, 5, 70, -14, 0.055],
+      ["club", 96, 95, 70, 14, 0.055],
+    ],
+  },
   scala40: {
     c: ["#4a2b3b", "#33202c", "#231620"],
     tex: "weave",

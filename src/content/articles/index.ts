@@ -75,6 +75,9 @@ import airHockeyHistory from "./en/air-hockey-history";
 import howToDrift from "./en/how-to-drift";
 import whatIsDrifting from "./en/what-is-drifting";
 import bestDriftCars from "./en/best-drift-cars";
+import crazyEightsRules from "./en/crazy-eights-rules";
+import mauMauRules from "./en/mau-mau-rules";
+import makaoRules from "./en/makao-rules";
 import dinoHowToPlay from "./en/how-to-play-dinosaur-game";
 import dinoTips from "./en/dinosaur-game-high-score-tips";
 import pingPongHowToPlay from "./en/how-to-play-ping-pong";
@@ -285,6 +288,9 @@ export const articles: Article[] = [
   howToDrift,
   whatIsDrifting,
   bestDriftCars,
+  crazyEightsRules,
+  mauMauRules,
+  makaoRules,
   dinoHowToPlay,
   dinoTips,
   pingPongHowToPlay,

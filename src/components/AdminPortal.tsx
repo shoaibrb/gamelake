@@ -1840,6 +1840,7 @@ const LOGO_SPOTS: Record<string, string> = {
   scramble: "faintly behind the letters",
   groups: "faintly behind the word tiles",
   hearts: "faintly in the middle of the table",
+  crazyeights: "faintly in the middle of the table, behind the stock and the pile",
   spades: "faintly in the middle of the table",
   belote: "faintly in the middle of the table, under the trick and the turned card",
   batak: "faintly in the middle of the table",

@@ -1929,6 +1929,34 @@ const de: GuideSet = {
               ]
         ]
   },
+    crazyeights: {
+      intro:
+        "Spiel Mau Mau kostenlos online, den Kartenspiel-Klassiker für alle: Bedien die Farbe oder den Wert der obersten Karte, wünsch dir mit dem Buben eine Farbe und werd als Erster alle Karten los. Spiel nach den Mau-Mau-Regeln mit 7 zieht 2 und 8 setzt aus, nach den polnischen Makao-Regeln oder als Crazy Eights, klassisch oder mit Action-Karten. Gegen Hops und seine Freunde auf Leicht, Mittel oder Schwer oder online mit bis zu drei Freunden.",
+      howTo: [
+        "Jeder bekommt 6 Karten (7 bei Crazy Eights, 5 bei Makao), eine Karte beginnt den Ablagestapel.",
+        "Wenn du dran bist, leg eine Karte gleicher Farbe oder gleichen Werts wie die oberste. Tipp sie an oder tipp auf den Stapel zum Ziehen, wenn du nicht legen kannst (oder willst).",
+        "Passt die gezogene Karte, darfst du sie gleich legen, sonst ist dein Zug vorbei.",
+        "Joker wechseln die Farbe: bei Mau Mau der Bube, bei Crazy Eights die 8, bei Makao das Ass. Wähl die Farbe, nachdem du ihn gelegt hast.",
+        "Sonderkarten: Bei Mau Mau zieht eine 7 zwei Karten und eine 8 lässt aussetzen; bei Action ziehen 2er zwei, die Dame lässt aussetzen und das Ass dreht die Richtung; bei Makao lassen 2, 3 und die Könige Herz und Pik ziehen, die 4 aussetzen und der Bube fordert einen Wert. Wehr eine Ziehkarte mit einer weiteren ab, dann geht die Strafe weiter.",
+        "Nur noch eine Karte? Tipp vor dem Legen auf den Knopf (Mau! oder Makao!), sonst ziehst du Strafkarten. Wer zuerst die letzte Karte legt, gewinnt.",
+      ],
+      tips: [
+        "Heb deinen Buben für den Notfall oder das Ende auf: Er ist dein Ausweg.",
+        "Wünsch dir die Farbe, von der du am meisten hast, dann hast du weiter Züge.",
+        "Behalt eine 7: Wenn dir jemand eine 7 legt, gibst du die Strafe weiter, statt zu ziehen.",
+        "Achte auf die Kartenzahl der anderen: Wer nur noch ein, zwei Karten hat, bekommt deine 7 oder 8.",
+        "Werd hohe Karten früh los: Die zählen, wenn ein anderer fertig wird.",
+        "Am Lernen? Drück „Zeig's mir“: Hops zeigt dir die Karte und sagt, warum. Spiele mit Hilfe zählen als Übung, nicht als Sieg.",
+      ],
+      faq: [
+        ["Wie spielt man Mau Mau?", "Bedien die oberste Karte des Ablagestapels in Farbe oder Wert. Der Bube ist Joker: Du legst ihn auf alles (nur nicht auf einen Buben) und wünschst dir eine Farbe. Eine 7 lässt den Nächsten 2 ziehen, eine 8 lässt ihn aussetzen. Kannst du nicht legen, ziehst du. Wer zuerst keine Karten mehr hat, gewinnt."],
+        ["Ist Mau Mau dasselbe wie Uno?", "Uno ist ein Markenspiel, das auf diesen Spielen beruht. Hier spielst du mit einem normalen Blatt: Mau Mau oder die Action-Regeln haben Ziehkarten, Aussetzen und Richtungswechsel im gleichen Geist."],
+        ["Wann muss ich „Mau“ sagen?", "Wenn du nur noch eine Karte hast: Tipp vor dem Legen deiner vorletzten Karte auf „Mau!“. Vergisst du es, ziehst du 2 Strafkarten (bei Makao 5)."],
+        ["Was ist Makao?", "Die polnische Version: 2 und 3 lassen ziehen, König Herz lässt den Nächsten 5 ziehen, König Pik den Vorherigen, die 4 lässt aussetzen, der Bube fordert einen Wert von 5 bis 10 und das Ass wechselt die Farbe."],
+        ["Kann ich mit Freunden spielen?", "Ja. Wähl Online, dann Mit Freunden spielen und schick den Link: bis zu vier Leute an einem Tisch, Hops' Freunde füllen freie Plätze. Der Gastgeber wählt die Regeln."],
+        ["Ist das kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+      ],
+    },
     scala40: {
       intro:
         "Spiele Scala 40 kostenlos gegen Hops: das italienische Rommé für zwei bis vier Spieler mit zwei Blättern und vier Jokern. Eröffne mit 40 Punkten, leg an jede Reihe auf dem Tisch an, tausche Joker gegen die echte Karte und geh zuerst raus. Ab 101 bist du raus, jede Runde zählt. Tippe auf Erklär's mir für den besten Zug oder spiel online mit Freunden.",

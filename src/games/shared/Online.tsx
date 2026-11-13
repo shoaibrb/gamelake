@@ -123,7 +123,7 @@ export function OnlineOverlay({
   const [copied, setCopied] = useState<"link" | "code" | null>(null);
   const [picking, setPicking] = useState(false);
   /** Invite screen of a game with options: the host's choices so far. */
-  const [opts, setOpts] = useState<TableOptions>(() => defaultOptions(game, true));
+  const [opts, setOpts] = useState<TableOptions>(() => defaultOptions(game, true, locale));
   const [size, setSize] = useState(meta.seats.min);
   /** Typing in a friend's table code. */
   const [entering, setEntering] = useState(false);

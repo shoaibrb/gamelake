@@ -52,6 +52,7 @@ const Mancala = dynamic(() => import("@/games/mancala/Mancala").then((m) => m.Ma
 const Scramble = dynamic(() => import("@/games/scramble/Scramble").then((m) => m.Scramble));
 const Groups = dynamic(() => import("@/games/groups/Groups").then((m) => m.Groups));
 const Hearts = dynamic(() => import("@/games/hearts/Hearts").then((m) => m.Hearts));
+const CrazyEights = dynamic(() => import("@/games/crazyeights/CrazyEights").then((m) => m.CrazyEights));
 const Spades = dynamic(() => import("@/games/spades/Spades").then((m) => m.Spades));
 const Belote = dynamic(() => import("@/games/belote/Belote").then((m) => m.Belote));
 const Batak = dynamic(() => import("@/games/batak/Batak").then((m) => m.Batak));
@@ -167,6 +168,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <Scramble locale={locale} />
       ) : id === "groups" ? (
         <Groups locale={locale} />
+      ) : id === "crazyeights" ? (
+        <CrazyEights locale={locale} />
       ) : id === "hearts" ? (
         <Hearts locale={locale} />
       ) : id === "spades" ? (

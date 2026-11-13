@@ -1930,6 +1930,34 @@ const es: GuideSet = {
               ]
         ]
   },
+    crazyeights: {
+      intro:
+        "Juega a Ocho locos gratis online, el clásico juego de cartas para todos: iguala el palo o el número de la carta de arriba, juega un ocho comodín para cambiar el palo y sé el primero en quedarte sin cartas. Elige reglas clásicas, de acción con roba dos, salto y cambio de sentido, o las versiones alemana y polaca, Mau Mau y Makao. Juega contra Hops y sus amigos en Fácil, Medio o Difícil, o con hasta tres amigos en línea.",
+      howTo: [
+        "Cada jugador recibe 7 cartas (6 en Mau Mau, 5 en Makao) y una carta empieza la pila de descarte.",
+        "En tu turno juega una carta del mismo palo o número que la de arriba. Tócala, o toca el mazo para robar si no puedes (o no quieres) jugar.",
+        "Si la carta que robas encaja, puedes jugarla en el acto; si no, termina tu turno.",
+        "Los comodines cambian el palo: el 8 en Clásico y Acción, la jota en Mau Mau, el as en Makao. Elige el palo después de jugarlo.",
+        "Cartas de acción: en Acción, 2 = roba dos, Q = salta, A = cambia el sentido; en Mau Mau, 7 = roba dos y 8 = salta; en Makao, los 2, los 3 y los reyes de corazones y picas hacen robar, el 4 hace esperar y la jota pide un número. Responde a una carta de robar con otra para pasar el castigo.",
+        "¿Te quedas con una carta? Pulsa el botón de última carta (¡Mau! o ¡Makao!) antes de jugar o robarás de castigo. Gana quien juega su última carta primero.",
+      ],
+      tips: [
+        "Guarda el comodín para cuando te atasques o vayas a terminar: es tu salida.",
+        "Cambia al palo del que tienes más cartas para seguir teniendo jugadas.",
+        "Guarda una carta de robar: cuando te tiren un +2, podrás pasarlo en vez de robar.",
+        "Mira cuántas cartas tienen los demás: castiga con un roba o un salto a quien tenga una o dos.",
+        "Quítate pronto las cartas altas: son las que cuentan si otro termina.",
+        "¿Estás aprendiendo? Pulsa Enséñame: Hops te muestra qué carta jugar y por qué. Las partidas con ayuda son de práctica y no cuentan como victorias.",
+      ],
+      faq: [
+        ["¿Cómo se juega a Ocho locos?", "Iguala la carta de arriba de la pila por palo o por número. Los ochos son comodines: juégalos sobre cualquier carta y elige el siguiente palo. Si no puedes jugar, roba. Gana el primero en quedarse sin cartas."],
+        ["¿Ocho locos es lo mismo que Uno?", "Uno es un juego de marca basado en Ocho locos. Aquí se juega con una baraja normal: elige las reglas de Acción para tener roba dos, saltos y cambios de sentido con el mismo espíritu."],
+        ["¿Cuáles son las reglas de Mau Mau y Makao?", "Son las versiones alemana y polaca. En Mau Mau la jota es comodín, el 7 hace robar 2 al siguiente y el 8 le salta. En Makao los 2, los 3 y los reyes de corazones y picas hacen robar, el 4 hace esperar, la jota pide un número y el as cambia el palo."],
+        ["¿Qué pasa si no aviso de mi última carta?", "Robas de castigo: 2 cartas, o 5 en Makao. Pulsa el botón antes de jugar tu penúltima carta."],
+        ["¿Puedo jugar con amigos?", "Sí. Elige En línea y luego Jugar con un amigo y envía el enlace: hasta cuatro personas en una mesa, y los amigos de Hops ocupan los asientos libres. El anfitrión elige las reglas."],
+        ["¿Es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
+      ],
+    },
     scala40: {
       intro:
         "Juega gratis a Scala 40 contra Hops: el rummy italiano para dos a cuatro jugadores con dos barajas y cuatro jokers. Abre con 40 puntos, añade a cualquier combinación de la mesa, cambia jokers por la carta real y cierra primero. A los 101 estás fuera, así que cada mano cuenta. Pulsa Enséñame para ver la mejor jugada, o juega en línea con amigos.",

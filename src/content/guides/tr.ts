@@ -1929,6 +1929,34 @@ const tr: GuideSet = {
               ]
         ]
   },
+    crazyeights: {
+      intro:
+        "Herkes için klasik bir kart oyunu olan Çılgın Sekizler'i ücretsiz online oyna: üstteki kartın rengine ya da sayısına uy, rengi değiştirmek için joker 8'i oyna ve elini ilk bitiren ol. Klasik kuralları, 2 çektir, sıra atlat ve yön değiştir kartlı Aksiyon kurallarını ya da Alman ve Polonya sürümleri Mau Mau ile Makao'yu seç. Hops ve arkadaşlarına karşı Kolay, Orta ya da Zor seviyede ya da çevrimiçi en fazla üç arkadaşınla oyna.",
+      howTo: [
+        "Herkes 7 kart alır (Mau Mau'da 6, Makao'da 5) ve bir kart atılan kartlar destesini başlatır.",
+        "Sıran gelince üstteki kartla aynı renkte ya da aynı sayıda bir kart oyna. Karta dokun; oynayamıyorsan (ya da istemiyorsan) çekme destesine dokun.",
+        "Çektiğin kart uyuyorsa hemen oynayabilirsin; uymuyorsa sıran biter.",
+        "Jokerler rengi değiştirir: Klasik ve Aksiyon'da 8, Mau Mau'da vale, Makao'da as. Oynadıktan sonra rengi seç.",
+        "Aksiyon kartları: Aksiyon'da 2 = 2 çek, Q = sıra atla, A = yön değiştir; Mau Mau'da 7 = 2 çek, 8 = sıra atla; Makao'da 2, 3 ile kupa ve maça papazları kart çektirir, 4 bekletir, vale bir sayı ister. Bir çektirme kartına başka biriyle karşılık verip cezayı devret.",
+        "Tek kartın mı kalıyor? Oynamadan önce son kart düğmesine (Mau! ya da Makao!) dokun, yoksa ceza kartı çekersin. Son kartını ilk oynayan kazanır.",
+      ],
+      tips: [
+        "Jokerini sıkıştığında ya da bitirmek üzereyken kullan: o senin kaçış yolun.",
+        "Rengi en çok kartın olan renge çevir, böylece hamlen hep olur.",
+        "Bir çektirme kartını elinde tut: biri sana +2 attığında çekmek yerine devredebilirsin.",
+        "Diğerlerinin kart sayılarına bak: bir ya da iki kartı kalana çektirme ya da atlatma kartıyla vur.",
+        "Yüksek kartlardan erkenden kurtul: biri bitirirse sayılan onlardır.",
+        "Öğreniyor musun? Öğret'e bas: Hops oynanacak kartı gösterir ve nedenini söyler. Yardımlı oyunlar alıştırmadır, galibiyet sayılmaz.",
+      ],
+      faq: [
+        ["Çılgın Sekizler nasıl oynanır?", "Atılan kartların en üstündekine renk ya da sayı olarak uy. 8'ler jokerdir: her kartın üstüne oynayıp sonraki rengi seçersin. Oynayamazsan kart çekersin. Kartlarından ilk kurtulan kazanır."],
+        ["Çılgın Sekizler, Uno ile aynı mı?", "Uno, Çılgın Sekizler'e dayanan markalı bir oyundur. Burada normal desteyle oynarsın: 2 çektir, sıra atlat ve yön değiştir kartları için Aksiyon kurallarını seç."],
+        ["Mau Mau ve Makao'nun kuralları neler?", "Bunlar Alman ve Polonya sürümleridir. Mau Mau'da vale jokerdir, 7 sıradakine 2 kart çektirir, 8 sırasını atlatır. Makao'da 2, 3 ile kupa ve maça papazları kart çektirir, 4 bekletir, vale bir sayı ister, as rengi değiştirir."],
+        ["Son kartımı söylemeyi unutursam ne olur?", "Ceza kartı çekersin: 2 kart, Makao'da 5. Sondan bir önceki kartını oynamadan önce düğmeye dokun."],
+        ["Arkadaşlarımla oynayabilir miyim?", "Evet. Çevrimiçi'yi, sonra Arkadaşınla oyna'yı seçip bağlantıyı gönder: bir masada en fazla dört kişi, boş yerleri Hops'un arkadaşları doldurur. Kuralları masa sahibi seçer."],
+        ["Ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez."],
+      ],
+    },
     scala40: {
       intro:
         "Scala 40'ı Hops'a karşı ücretsiz çevrimiçi oyna: iki deste ve dört jokerle iki ila dört kişilik İtalyan remisi. 40 puanla aç, masadaki her pere ekle, jokerleri gerçek kartla değiştir ve ilk sen bitir. 101'de elenirsin, o yüzden her el önemli. Öğret'e bas, Hops en iyi hamleyi göstersin ya da arkadaşlarınla çevrimiçi oyna.",

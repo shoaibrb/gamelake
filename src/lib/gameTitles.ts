@@ -1324,6 +1324,40 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Graj w Burraco online za darmo: wykładaj zestawy i sekwencje, zbuduj burraco z siedmiu kart i weź stos. Solo lub w parach, stoły online.",
     },
   },
+  crazyeights: {
+    en: {
+      title: "Crazy Eights: Play the Card Game Online Free",
+      description: "Play Crazy Eights free online: match the suit or number, play wild 8s, call your last card. Classic, Action, Mau Mau and Makao rules vs Hops or friends.",
+    },
+    es: {
+      title: "Ocho locos: juego de cartas gratis online",
+      description: "Juega a Ocho locos gratis: iguala palo o número, usa los ochos comodín y avisa tu última carta. Reglas clásicas y de acción, contra Hops o con amigos.",
+    },
+    pt: {
+      title: "Oito maluco: jogo de cartas grátis online",
+      description: "Jogue Oito maluco grátis: combine naipe ou número, use os oitos coringa e avise a última carta. Regras clássicas e de ação, contra o Hops ou amigos.",
+    },
+    tr: {
+      title: "Çılgın Sekizler: kart oyunu ücretsiz oyna",
+      description: "Çılgın Sekizler'i ücretsiz oyna: renge ya da sayıya uy, joker 8'leri kullan, son kartını söyle. Klasik ve aksiyon kuralları, Hops'a ya da dostlara karşı.",
+    },
+    fr: {
+      title: "8 américain : jeu de cartes gratuit en ligne",
+      description: "Jouez au 8 américain gratuitement : même couleur ou valeur, 8 jokers, +2 et changements de sens. Annoncez votre dernière carte, contre Hops ou entre amis.",
+    },
+    de: {
+      title: "Mau Mau online spielen: kostenlos mit Regeln",
+      description: "Mau Mau kostenlos online spielen: Farbe oder Wert bedienen, Buben wünschen, 7 zieht 2, 8 setzt aus. Gegen Hops oder Freunde, mit Makao und Crazy Eights.",
+    },
+    pl: {
+      title: "Makao online: gra w karty za darmo, zasady",
+      description: "Zagraj w Makao online za darmo: karty bojowe, czwórki, żądania waleta i zmiana koloru asem. Zasady w grze, przeciw Hopsowi lub ze znajomymi.",
+    },
+    it: {
+      title: "Crazy Eights: gioco di carte gratis online",
+      description: "Gioca a Crazy Eights gratis: stesso seme o numero, 8 jolly, +2, salta turno e cambio giro. Dichiara l'ultima carta, contro Hops o con gli amici.",
+    },
+  },
   scala40: {
     en: {
       title: "Scala 40 Online: Free Italian Rummy",

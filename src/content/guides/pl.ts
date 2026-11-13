@@ -1874,6 +1874,34 @@ const pl: GuideSet = {
               ]
         ]
   },
+    crazyeights: {
+      intro:
+        "Zagraj w Makao online za darmo, klasyczną grę karcianą dla wszystkich: dokładaj karty w tym samym kolorze lub o tej samej wartości, broń się kartami bojowymi i jako pierwszy pozbądź się kart. Graj na zasadach Makao z dwójkami, trójkami, królami, czwórkami i żądaniami waleta, w niemieckie Mau Mau albo w Crazy Eights, klasycznie lub z kartami akcji. Przeciw Hopsowi i jego znajomym na poziomie Łatwym, Średnim lub Trudnym albo online z maksymalnie trzema znajomymi.",
+      howTo: [
+        "Każdy dostaje 5 kart (6 w Mau Mau, 7 w Crazy Eights), a jedna karta zaczyna stos odrzuconych.",
+        "W swoim ruchu połóż kartę w tym samym kolorze lub o tej samej wartości co karta na wierzchu. Stuknij ją albo stuknij talię, żeby dobrać, jeśli nie możesz (lub nie chcesz) zagrać.",
+        "Jeśli dobrana karta pasuje, możesz ją od razu zagrać, inaczej twój ruch się kończy.",
+        "Karty bojowe: 2 i 3 każą dobrać 2 lub 3 karty, król kier każe następnemu dobrać 5, a król pik poprzedniemu. Bronisz się kartą bojową w tym samym kolorze lub wartości, a kara rośnie i idzie dalej.",
+        "Czwórka to „czekasz”: następny traci kolejkę, chyba że położy czwórkę. Walet żąda karty od 5 do 10, a as zmienia kolor.",
+        "Zostaje ci jedna karta? Przed zagraniem stuknij „Makao!”, inaczej dobierasz 5 kart karnych. Wygrywa ten, kto pierwszy zagra ostatnią kartę.",
+      ],
+      tips: [
+        "Trzymaj kartę bojową na obronę: gdy ktoś da ci dwójkę, przekażesz karę dalej zamiast dobierać.",
+        "Żądaj waleta tylko wtedy, gdy masz co najmniej dwie żądane karty: inaczej sam utkniesz.",
+        "Asem zmieniaj kolor na ten, którego masz najwięcej.",
+        "Patrz, ile kart mają inni: uderz kartą bojową w tego, komu zostały jedna lub dwie.",
+        "Pozbywaj się wysokich kart wcześnie: liczą się, gdy ktoś inny skończy.",
+        "Uczysz się? Naciśnij Naucz mnie: Hops pokaże kartę do zagrania i wyjaśni dlaczego. Gry z pomocą to trening i nie liczą się jako wygrane.",
+      ],
+      faq: [
+        ["Jakie są zasady Makao?", "Dokładasz kartę w tym samym kolorze lub o tej samej wartości. 2 i 3 to karty bojowe (dobierz 2 lub 3), król kier każe następnemu dobrać 5, król pik poprzedniemu. 4 to czekanie, walet żąda karty od 5 do 10, as zmienia kolor. Wygrywa ten, kto pierwszy pozbędzie się kart."],
+        ["Kiedy mówi się „Makao”?", "Gdy zostaje ci jedna karta: stuknij „Makao!” przed zagraniem przedostatniej karty. Jeśli zapomnisz, dobierasz 5 kart karnych."],
+        ["Jak bronić się przed kartą bojową?", "Połóż inną kartę bojową w tym samym kolorze lub o tej samej wartości (2, 3, król kier lub pik). Kara się sumuje i przechodzi dalej. Jeśli nie masz czym, dobierasz całość."],
+        ["Czy Makao to to samo co Uno?", "Uno to markowa gra oparta na tej samej rodzinie gier. Tu grasz zwykłą talią, a Makao ma karty bojowe, czekanie i żądania w podobnym duchu."],
+        ["Czy mogę grać ze znajomymi?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij link: do czterech osób przy stole, a wolne miejsca zajmują znajomi Hopsa. Gospodarz wybiera zasady."],
+        ["Czy to za darmo?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+      ],
+    },
     scala40: {
       intro:
         "Graj w Scala 40 za darmo przeciw Hopsowi: włoski remik dla dwóch do czterech graczy z dwiema taliami i czterema jokerami. Otwórz za 40 punktów, dokładaj do każdego układu na stole, podmieniaj jokery na prawdziwe karty i skończ pierwszy. Od 101 odpadasz, więc liczy się każde rozdanie. Naciśnij Naucz mnie, a Hops pokaże najlepszy ruch, albo graj online ze znajomymi.",

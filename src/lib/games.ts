@@ -44,6 +44,7 @@ export type GameArt =
   | "scramble"
   | "groups"
   | "hearts"
+  | "crazyeights"
   | "spades"
   | "belote"
   | "pyramid"
@@ -111,6 +112,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "scramble",
   "groups",
   "hearts",
+  "crazyeights",
   "spades",
   "pyramid",
   "belote",
@@ -1068,6 +1070,23 @@ export const games: Game[] = [
       de: "Weiche Herzen und der Pik-Dame aus, mit Hops und Freunden.",
       it: "Schiva i cuori e la donna di picche con Hops e gli amici.",
       pl: "Unikaj kierów i damy pik razem z Hops i znajomymi.",
+    },
+  },
+  {
+    id: "crazyeights",
+    art: "crazyeights",
+    category: "cards",
+    name: { en: "Crazy Eights", es: "Ocho locos", pt: "Oito maluco", tr: "Çılgın Sekizler", fr: "8 américain", de: "Mau Mau", it: "Crazy Eights", pl: "Makao" },
+    slug: { en: "crazy-eights", es: "ocho-locos", pt: "oito-maluco", tr: "cilgin-sekizler", fr: "8-americain", de: "mau-mau", it: "crazy-eights", pl: "makao" },
+    blurb: {
+      en: "Match the suit or number, wild 8s, action cards and four rule sets.",
+      es: "Iguala palo o número, ochos comodín, cartas de acción y cuatro reglas.",
+      pt: "Combine naipe ou número, oitos coringa, cartas de ação e quatro regras.",
+      tr: "Renge ya da sayıya uy: joker 8'ler, aksiyon kartları ve dört kural seti.",
+      fr: "Même couleur ou valeur, 8 jokers, cartes action et quatre règles.",
+      de: "Farbe oder Wert bedienen: Mau Mau, Makao und Crazy Eights in einem.",
+      it: "Stesso seme o numero, 8 jolly, carte azione e quattro regolamenti.",
+      pl: "Kolor albo wartość: Makao, Mau Mau i Crazy Eights w jednej grze.",
     },
   },
   {

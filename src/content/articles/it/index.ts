@@ -1,4 +1,5 @@
 import type { TranslatedArticle } from "../types";
+import t_crazy_eights_rules from "./crazy-eights-rules";
 import t_how_to_drift from "./how-to-drift";
 import t_what_is_drifting from "./what-is-drifting";
 import t_best_drift_cars from "./best-drift-cars";
@@ -404,4 +405,5 @@ export const translations: TranslatedArticle[] = [
   t_how_to_drift,
   t_what_is_drifting,
   t_best_drift_cars,
+  t_crazy_eights_rules,
 ];
