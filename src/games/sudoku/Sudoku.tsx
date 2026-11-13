@@ -1370,7 +1370,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
         </button>
         
         
-        {!race && <button
+        {!race && <button data-newgame
           type="button"
           className={`${ms.newBtn} ${s.newBtn}`}
           onClick={() => begin(mode)}

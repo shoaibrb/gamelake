@@ -985,7 +985,7 @@ export function Dominoes({ locale }: { locale: Locale }) {
             <small>{x.rules}</small>
             {block ? x.blockRules : x.drawRules}
           </button>
-                    <button
+                    <button data-newgame
             type="button"
             className={sh.btn}
             onClick={() => newMatch(mode, block)}

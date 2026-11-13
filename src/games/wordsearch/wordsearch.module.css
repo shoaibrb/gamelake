@@ -379,3 +379,11 @@
 .newBtn {
   flex: 0 0 auto;
 }
+/* Hint is an icon button with its count as a badge */
+.tools > [data-tip] {
+  flex: 0 0 auto;
+  width: 50px;
+  min-height: 46px;
+  padding: 0;
+  justify-content: center;
+}

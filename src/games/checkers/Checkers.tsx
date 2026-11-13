@@ -677,7 +677,7 @@ export function Checkers({ locale }: { locale: Locale }) {
           >
             <UndoIcon />
           </button>
-                    <button type="button" className={sh.btn} onClick={() => reset(mode)}>
+                    <button data-newgame type="button" className={sh.btn} onClick={() => reset(mode)}>
             {c.newGame}
           </button>
         </div>

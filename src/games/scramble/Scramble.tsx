@@ -1,5 +1,6 @@
 "use client";
 
+import { HintIcon } from "../shared/HintIcon";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { dailyNumber } from "../minesweeper/engine";
@@ -605,8 +606,8 @@ export function Scramble({ locale }: { locale: Locale }) {
               {t.shuffle}
             </button>
             {!race && (
-              <button type="button" className={sh.btn} onClick={hint} disabled={!playing || hints <= 0}>
-                💡 {c.hintBtn} · {hints}
+              <button aria-label={`${c.hintBtn} · ${hints}`} data-tip={`${c.hintBtn} · ${hints}`} type="button" className={sh.btn} onClick={hint} disabled={!playing || hints <= 0}>
+                <HintIcon n={hints} />
               </button>
             )}
             <button type="button" className={sh.btn} onClick={skip} disabled={status !== "playing" || total - nSolved < 2}>
@@ -616,7 +617,7 @@ export function Scramble({ locale }: { locale: Locale }) {
           {race && <OnlineBar table={table} locale={locale} showTurn={false} />}
           {!race && (
             <div className={sh.controls}>
-              <button type="button" className={sh.btn} onClick={() => begin(mode)}>
+              <button data-newgame type="button" className={sh.btn} onClick={() => begin(mode)}>
                 {c.newGame}
               </button>
             </div>

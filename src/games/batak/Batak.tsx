@@ -1074,7 +1074,7 @@ export function Batak({ locale }: { locale: Locale }) {
               )}
             </span>
             {mode !== "daily" && (
-              <button type="button" className={s.ctl} onClick={() => chooseMode(mode)}>
+              <button data-newgame type="button" className={s.ctl} onClick={() => chooseMode(mode)}>
                 {t.newGame}
               </button>
             )}

@@ -415,6 +415,14 @@ html[data-app] [data-app-hide] {
     grid-row: 3 / 5;
     align-self: center;
   }
+  /* Minesweeper needs no buttons sideways: tap digs, a long press flags; the board takes the whole width */
+  html.gl-full [data-gl-frame] > [class*="minesweeper_bottom"] {
+    display: none !important;
+  }
+  /* New game waits for the end card */
+  html.gl-full [data-gl-frame] [data-newgame] {
+    display: none;
+  }
   /* Minesweeper's Dig / Flag switch takes the side column's width, the lifebuoy and New game sit under it */
   html.gl-full [data-gl-frame] > [class*="minesweeper_bottom"] > [class*="minesweeper_modeSwitch"] {
     flex: 1 1 100%;
@@ -427,4 +435,19 @@ html[data-app] [data-app-hide] {
   html.gl-full [data-gl-frame] > [class*="minesweeper_stage"] ~ :not([class*="minesweeper_footerRow"]) {
     flex-wrap: wrap;
   }
+}
+
+/* the count on an icon-only Hint button (HintIcon) */
+[data-hint-n] {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--splash);
+  color: var(--on-splash);
+  font: 800 11px/18px var(--font-sans);
+  text-align: center;
 }

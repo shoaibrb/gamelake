@@ -628,7 +628,7 @@ export function Pyramid({ locale }: { locale: Locale }) {
           <button aria-label={t.undo} data-tip={t.undo} type="button" className={sh.btn} onClick={undo} disabled={!history.length || status === "won"}>
             <UndoIcon />
           </button>
-          <button type="button" className={sh.btn} onClick={() => begin(mode)}>
+          <button data-newgame type="button" className={sh.btn} onClick={() => begin(mode)}>
             {c.newGame}
           </button>
         </div>

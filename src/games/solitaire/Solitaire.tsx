@@ -628,7 +628,7 @@ export function Solitaire({ locale, turn3 = false }: { locale: Locale; turn3?: b
               ✨ {t.autoFinish}
             </button>
           ) : (
-            <button
+            <button data-newgame
               type="button"
               className={sh.btn}
               onClick={() => begin(mode)}

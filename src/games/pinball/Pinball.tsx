@@ -1289,7 +1289,7 @@ export function Pinball({ locale }: { locale: Locale }) {
             >
               {status === "paused" ? `▶ ${t.resume}` : `❚❚ ${t.pause}`}
             </button>
-            <button
+            <button data-newgame
               type="button"
               className={`${sh.btn} ${s.ctl}`}
               onClick={() => begin(mode)}

@@ -1,5 +1,6 @@
 "use client";
 
+import { HintIcon } from "../shared/HintIcon";
 import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
@@ -798,12 +799,12 @@ export function WordLadder({ locale }: { locale: Locale }) {
               <UndoIcon />
             </button>
             {!race && (
-              <button type="button" className={sh.btn} onClick={reveal} disabled={!playing}>
-                💡 {t.reveal}
+              <button aria-label={t.reveal} data-tip={t.reveal} type="button" className={sh.btn} onClick={reveal} disabled={!playing}>
+                <HintIcon />
               </button>
             )}
             {!race && (
-              <button type="button" className={sh.btn} onClick={() => void begin(mode === "daily" ? "medium" : mode, true)}>
+              <button data-newgame type="button" className={sh.btn} onClick={() => void begin(mode === "daily" ? "medium" : mode, true)}>
                 {mode === "daily" ? t.practice : c.newGame}
               </button>
             )}

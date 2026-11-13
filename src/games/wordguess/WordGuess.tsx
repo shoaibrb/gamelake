@@ -1,5 +1,6 @@
 "use client";
 
+import { HintIcon } from "../shared/HintIcon";
 import {
   useCallback,
   useEffect,
@@ -903,16 +904,16 @@ export function WordGuess({ locale }: { locale: Locale }) {
           {!race && <div className={sh.controls}>
             
             {mode === "easy" && (
-              <button
+              <button aria-label={t.reveal} data-tip={t.reveal}
                 type="button"
                 className={sh.btn}
                 onClick={reveal}
                 disabled={!playing || flipping || hints.length > 0}
               >
-                💡 {t.reveal}
+                <HintIcon />
               </button>
             )}
-            <button
+            <button data-newgame
               type="button"
               className={sh.btn}
               onClick={() => begin(mode === "daily" ? "medium" : mode, true)}

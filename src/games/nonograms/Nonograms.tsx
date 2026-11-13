@@ -1121,7 +1121,7 @@ export function Nonograms({ locale }: { locale: Locale }) {
               </span>
               {t.autoX}
             </button>
-            {!race && <button
+            {!race && <button data-newgame
               type="button"
               className={s.btn}
               onClick={() => begin(mode, puzzle.id)}

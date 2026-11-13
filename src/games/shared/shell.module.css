@@ -759,6 +759,10 @@ a.endSponsor:focus-visible {
   :global(html.gl-full) .root > * {
     grid-column: 1 / -1;
   }
+  /* the bar keeps the first row even when Undo sits in its left end */
+  :global(html.gl-full) .root > :first-child {
+    grid-row: 1;
+  }
   :global(html.gl-full) .root > .stage {
     grid-column: 1;
     grid-row: 3;
@@ -790,6 +794,43 @@ a.endSponsor:focus-visible {
   }
   :global(html.gl-full.gl-tall) .root {
     grid-template-rows: auto auto auto auto;
+  }
+  /* like Drift: the game takes the whole width. New game waits for the end card, and a below that is only
+     Undo (+ New game) moves into the bar's empty left end instead of taking a side column */
+  :global(html.gl-full) .root :global([data-newgame]) {
+    display: none;
+  }
+  :global(html.gl-full) .root > .below:has(:global([data-tip])):not(:has(button:not(:global([data-tip])):not(:global([data-newgame])))) {
+    grid-row: 1;
+    grid-column: 1;
+    justify-self: start;
+    align-self: center;
+    z-index: 9;
+    flex-direction: row;
+    margin-left: max(12px, env(safe-area-inset-left));
+    overflow: visible;
+  }
+  :global(html.gl-full) .root:has(> .below:has(:global([data-tip])):not(:has(button:not(:global([data-tip])):not(:global([data-newgame])))))  {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :global(html.gl-full) .root > .below:has(:global([data-tip])):not(:has(button:not(:global([data-tip])):not(:global([data-newgame])))) .controls {
+    flex-direction: row;
+  }
+  :global(html.gl-full) .root > .below:has(:global([data-tip])):not(:has(button:not(:global([data-tip])):not(:global([data-newgame])))) :global([data-tip]) {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+    border-radius: 10px;
+    background: #183340;
+  }
+  /* in the bar, the tooltip opens downwards */
+  :global(html.gl-full) .root > .below:has(:global([data-tip])):not(:has(button:not(:global([data-tip])):not(:global([data-newgame])))) :global([data-tip])::after {
+    bottom: auto;
+    top: calc(100% + 8px);
+    left: 0;
+    transform: none;
   }
   /* games with an on-screen keyboard: the side column gets a real width so the keys keep their shape, and the
      keys are a little shorter so the whole keyboard fits beside the board */

@@ -1005,7 +1005,7 @@ export function Belote({ locale }: { locale: Locale }) {
               {t.hand(handNo)} · {t.to(target)}
               {m && m.litige > 0 && <> · {t.litige(m.litige).split("!")[0]}!</>}
             </span>
-            <button type="button" className={s.ctl} onClick={() => chooseMode(mode)}>
+            <button data-newgame type="button" className={s.ctl} onClick={() => chooseMode(mode)}>
               {t.newGame}
             </button>
           </div>

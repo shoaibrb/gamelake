@@ -806,7 +806,7 @@ export function Morris({ locale }: { locale: Locale }) {
               <span className={s.switch} aria-hidden="true" />
               {x.noFly}
             </button>
-            <button type="button" className={sh.btn} onClick={() => reset(mode, !noFly)}>
+            <button data-newgame type="button" className={sh.btn} onClick={() => reset(mode, !noFly)}>
               {c.newGame}
             </button>
           </div>

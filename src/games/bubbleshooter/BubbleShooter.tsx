@@ -1116,7 +1116,7 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
           <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={doSwap} disabled={!!end}>
             ⇄ {t.swap}
           </button>
-          <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={() => begin(mode, hud?.level)}>
+          <button data-newgame type="button" className={`${sh.btn} ${s.ctl}`} onClick={() => begin(mode, hud?.level)}>
             {c.newGame}
           </button>
         </div>

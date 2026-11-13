@@ -898,7 +898,7 @@ export function Hangman({ locale }: { locale: Locale }) {
           {online && <OnlineBar table={table} locale={locale} />}
           {!online && (
             <div className={sh.controls}>
-              <button type="button" className={sh.btn} onClick={() => begin(mode === "daily" ? "medium" : mode, mode !== "2p")}>
+              <button data-newgame type="button" className={sh.btn} onClick={() => begin(mode === "daily" ? "medium" : mode, mode !== "2p")}>
                 {mode === "daily" ? t.practice : c.newGame}
               </button>
             </div>

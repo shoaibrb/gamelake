@@ -1,5 +1,6 @@
 "use client";
 
+import { HintIcon } from "../shared/HintIcon";
 import { ModeSeg } from "../shared/ModeSeg";
 import { HopHide, HopShow, useHopFold } from "../shared/HopFold";
 import { useFullFit } from "../shared/useFullFit";
@@ -1306,31 +1307,15 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
         </div>
       )}
       {!race && <div className={s.tools}>
-        <button
+        <button aria-label={`${t.hintBtn} · ${t.hintsLeft(hints)}`} data-tip={`${t.hintBtn} · ${t.hintsLeft(hints)}`}
           type="button"
           className={ms.toolBtn}
           onClick={useHint}
           disabled={hints <= 0 || status !== "playing"}
         >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M9 18 h6 M10 21 h4 M12 3 a6 6 0 0 0 -3.5 10.9 c.8 .7 1.5 1.6 1.5 2.1 h4 c0 -.5 .7 -1.4 1.5 -2.1 A6 6 0 0 0 12 3 Z" />
-          </svg>
-          <span>
-            {t.hintBtn}
-            <small>{t.hintsLeft(hints)}</small>
-          </span>
+          <HintIcon n={hints} />
         </button>
-        <button
+        <button data-newgame
           type="button"
           className={`${ms.newBtn} ${s.newBtn}`}
           onClick={() => begin(mode)}

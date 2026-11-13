@@ -534,7 +534,7 @@ export function WordQuad({ locale }: { locale: Locale }) {
             })}
           </div>
           <div className={sh.controls}>
-            <button type="button" className={sh.btn} onClick={() => begin(mode === "daily" ? "four" : mode, true)}>
+            <button data-newgame type="button" className={sh.btn} onClick={() => begin(mode === "daily" ? "four" : mode, true)}>
               {mode === "daily" ? w.practice : c.newGame}
             </button>
           </div>

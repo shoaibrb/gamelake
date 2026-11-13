@@ -642,7 +642,7 @@ export function Golf({ locale }: { locale: Locale }) {
           <button aria-label={t.undo} data-tip={t.undo} type="button" className={sh.btn} onClick={undo} disabled={!history.length || status === "over" || status === "cheer" || (status === "hole" && won(state))}>
             <UndoIcon />
           </button>
-          <button type="button" className={sh.btn} onClick={() => begin(mode)}>
+          <button data-newgame type="button" className={sh.btn} onClick={() => begin(mode)}>
             {isRound ? t.newRound : c.newGame}
           </button>
         </div>

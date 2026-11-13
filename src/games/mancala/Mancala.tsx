@@ -874,7 +874,7 @@ export function Mancala({ locale }: { locale: Locale }) {
           />
         ) : (
           <div className={sh.controls}>
-                        <button
+                        <button data-newgame
               type="button"
               className={sh.btn}
               onClick={() => reset(mode)}

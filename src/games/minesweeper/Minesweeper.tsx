@@ -1297,7 +1297,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         >
           <LifeRing size={30} />
         </span>}
-        {!race && <button type="button" className={s.newBtn} onClick={() => newGame()}>
+        {!race && <button data-newgame type="button" className={s.newBtn} onClick={() => newGame()}>
           {t.newGame}
         </button>}
       </div>

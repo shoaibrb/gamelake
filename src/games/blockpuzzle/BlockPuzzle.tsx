@@ -784,7 +784,7 @@ export function BlockPuzzle({ locale }: { locale: Locale }) {
               </small>
             </button>
           )}
-          <button
+          <button data-newgame
             type="button"
             className={`${sh.btn} ${s.ctl}`}
             onClick={() => begin(mode)}

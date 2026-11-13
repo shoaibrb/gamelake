@@ -492,7 +492,7 @@ export function FreeCell({ locale }: { locale: Locale }) {
           >
             <UndoIcon />
           </button>
-                    <button type="button" className={sh.btn} onClick={() => begin(mode)}>
+                    <button data-newgame type="button" className={sh.btn} onClick={() => begin(mode)}>
             {c.newGame}
           </button>
         </div>

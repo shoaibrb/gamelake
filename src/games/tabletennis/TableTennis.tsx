@@ -832,7 +832,7 @@ export function TableTennis({ locale, start = "tt-medium" }: { locale: Locale; s
             <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={togglePause} disabled={status === "over"}>
               {status === "playing" ? `❚❚ ${t.pause}` : `▶ ${t.resume}`}
             </button>
-            <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={() => begin(mode, levelN)}>
+            <button data-newgame type="button" className={`${sh.btn} ${s.ctl}`} onClick={() => begin(mode, levelN)}>
               {c.newGame}
             </button>
           </div>

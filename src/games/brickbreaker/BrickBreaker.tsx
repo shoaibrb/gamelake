@@ -1230,7 +1230,7 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
             <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={togglePause} disabled={status === "over"}>
               {status === "playing" ? `❚❚ ${t.pause}` : `▶ ${t.resume}`}
             </button>
-            <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={() => begin(mode, g.current.levelN)}>
+            <button data-newgame type="button" className={`${sh.btn} ${s.ctl}`} onClick={() => begin(mode, g.current.levelN)}>
               {c.newGame}
             </button>
           </div>

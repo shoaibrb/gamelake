@@ -1097,7 +1097,7 @@ export function Pinochle({ locale }: { locale: Locale }) {
             <span className={s.meta}>
               {t.hand(handNo)} · {t.to(target)}
             </span>
-            <button type="button" className={s.ctl} onClick={() => chooseMode(mode)}>
+            <button data-newgame type="button" className={s.ctl} onClick={() => chooseMode(mode)}>
               {t.newGame}
             </button>
           </div>

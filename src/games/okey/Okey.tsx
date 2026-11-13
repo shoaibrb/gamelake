@@ -1201,7 +1201,7 @@ export function Okey({ locale }: { locale: Locale }) {
               <small>{x.game}</small>
               {x.pointsOf(start)}
             </button>
-            <button type="button" className={sh.btn} onClick={() => begin(mode as Level, start)}>
+            <button data-newgame type="button" className={sh.btn} onClick={() => begin(mode as Level, start)}>
               {c.newGame}
             </button>
           </div>

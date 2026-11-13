@@ -551,7 +551,7 @@ export function Groups({ locale }: { locale: Locale }) {
           {race && <OnlineBar table={table} locale={locale} showTurn={false} />}
           {!race && (
             <div className={sh.controls}>
-              <button type="button" className={sh.btn} onClick={() => begin(mode)}>
+              <button data-newgame type="button" className={sh.btn} onClick={() => begin(mode)}>
                 {c.newGame}
               </button>
             </div>

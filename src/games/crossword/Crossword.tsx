@@ -1,5 +1,6 @@
 "use client";
 
+import { HintIcon } from "../shared/HintIcon";
 import {
   useCallback,
   useEffect,
@@ -711,15 +712,15 @@ export function Crossword({ locale }: { locale: Locale }) {
             >
               ✓ {x.check}
             </button>
-            <button
+            <button aria-label={`${x.reveal} (${hints})`} data-tip={`${x.reveal} (${hints})`}
               type="button"
               className={sh.btn}
               onClick={reveal}
               disabled={hints <= 0 || status !== "playing"}
             >
-              💡 {x.reveal} ({hints})
+              <HintIcon n={hints} />
             </button>
-                        <button
+                        <button data-newgame
               type="button"
               className={sh.btn}
               onClick={() => begin(mode)}

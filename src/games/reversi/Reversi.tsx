@@ -565,7 +565,7 @@ export function Reversi({ locale }: { locale: Locale }) {
           <OnlineBar table={table} locale={locale} colors={[BLACK, WHITE]} />
         ) : (
         <div className={sh.controls}>
-                    <button type="button" className={sh.btn} onClick={() => reset(mode)}>
+                    <button data-newgame type="button" className={sh.btn} onClick={() => reset(mode)}>
             {c.newGame}
           </button>
         </div>

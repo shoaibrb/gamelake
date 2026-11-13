@@ -586,7 +586,7 @@ export function Battleship({ locale }: { locale: Locale }) {
           </div>
         ) : (
           <div className={sh.controls}>
-                        <button
+                        <button data-newgame
               type="button"
               className={sh.btn}
               onClick={() => begin(level)}

@@ -917,7 +917,7 @@ export function ChineseCheckers({ locale }: { locale: Locale }) {
           <OnlineBar table={table} locale={locale} colors={COLORS} />
         ) : (
           <div className={sh.controls}>
-            <button type="button" className={sh.btn} onClick={() => toSetup(mode)}>
+            <button data-newgame type="button" className={sh.btn} onClick={() => toSetup(mode)}>
               {c.newGame}
             </button>
             <button type="button" className={`${sh.btn} ${fast ? s.fastOn : ""}`} aria-pressed={fast} onClick={toggleFast}>

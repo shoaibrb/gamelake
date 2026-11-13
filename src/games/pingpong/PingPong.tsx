@@ -1186,7 +1186,7 @@ function Classic({ locale, start }: { locale: Locale; start: Mode }) {
             >
               {status === "playing" ? `❚❚ ${t.pause}` : `▶ ${t.resume}`}
             </button>
-            <button
+            <button data-newgame
               type="button"
               className={`${sh.btn} ${s.ctl}`}
               onClick={() => begin(mode, 0)}

@@ -480,7 +480,7 @@ export function G2048({ locale }: { locale: Locale }) {
               <UndoIcon />
             </button>
           )}
-          <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={() => begin(mode)}>
+          <button data-newgame type="button" className={`${sh.btn} ${s.ctl}`} onClick={() => begin(mode)}>
             {c.newGame}
           </button>
         </div>

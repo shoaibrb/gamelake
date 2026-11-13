@@ -422,7 +422,7 @@ export function Truco({ locale }: { locale: Locale }) {
                 </button>
               ))}
             </div>
-            <button type="button" className={sh.btn} onClick={() => reset(mode)}>
+            <button data-newgame type="button" className={sh.btn} onClick={() => reset(mode)}>
               {c.newGame}
             </button>
           </div>
