@@ -1,0 +1,63 @@
+/* The difficulty dropdown in the mode row (ModeSeg). */
+.pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.chev {
+  opacity: 0.7;
+  transition: transform 0.15s;
+}
+.pick[aria-expanded="true"] .chev {
+  transform: rotate(180deg);
+}
+.menu {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 12px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 12px 32px rgba(0, 0, 0, 0.35);
+  animation: drop 0.12s ease-out;
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  font: 600 14px var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.item span:first-child {
+  flex: 1;
+}
+.item:hover,
+.item:focus-visible {
+  background: var(--surface-sunken);
+  outline: none;
+}
+.itemOn {
+  font-weight: 800;
+}
+.itemOn svg {
+  color: var(--splash-text);
+}

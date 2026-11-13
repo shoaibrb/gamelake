@@ -1,5 +1,6 @@
 "use client";
 
+import { ModeSeg } from "../shared/ModeSeg";
 import { HopHide, HopShow, useHopFold } from "../shared/HopFold";
 import { useFullFit } from "../shared/useFullFit";
 import { SceneBackdrop } from "../shared/SceneBackdrop";
@@ -809,45 +810,21 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     <div ref={fullFitRef} data-gl-fit data-gl-frame className={s.root} data-hop-off={hopOff || undefined}>
       {/* ---- Top: mode + stats ---- */}
       <div className={s.top}>
-        <div className={s.seg} role="group" aria-label={t.difficulty}>
-          {modeList.map((m) => (
-            <button
-              key={m}
-              type="button"
-              aria-pressed={mode === m}
-              className={`${s.segBtn} ${m === "daily" ? s.segDaily : ""}`}
-              onClick={() => {
-                if (race && m !== "race") table.leave();
-                if (m === "race") table.setProblem(null);
-                newGame(m);
-              }}
-            >
-              {m === "daily" ? (
-                <>
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.6"
-                    strokeLinecap="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="4" y="5" width="16" height="15" rx="3" />
-                    <path d="M8 3 V7 M16 3 V7 M4 10 H20" />
-                  </svg>
-                  {t.daily}
-                  {dailyDone && <span className={s.dot} aria-hidden="true" />}
-                </>
-              ) : m === "race" ? (
-                o.race
-              ) : (
-                t[m]
-              )}
-            </button>
-          ))}
-        </div>
+        <ModeSeg
+          label={t.difficulty}
+          mode={mode}
+          modes={modeList.map((m) => ({
+            id: m,
+            label: m === "daily" ? t.daily : m === "race" ? o.race : t[m as "easy"],
+            daily: m === "daily",
+            done: m === "daily" && dailyDone,
+          }))}
+          onMode={(m) => {
+            if (race && m !== "race") table.leave();
+            if (m === "race") table.setProblem(null);
+            newGame(m as Mode);
+          }}
+        />
         <div className={s.stats}>
           <HopShow locale={locale} onClick={toggleHop} />
           <span className={s.stat} title={t.mines}>

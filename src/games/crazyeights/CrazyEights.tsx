@@ -832,7 +832,7 @@ export function CrazyEights({ locale }: { locale: Locale }) {
                 {model.called[d] && model.counts[d] === 1 && <span className={s.callTag}>{callLabel}</span>}
                 <span className={s.backs} aria-label={`${model.counts[d]}`}>
                   {Array.from({ length: Math.min(12, model.counts[d]) }, (_, k) => (
-                    <i key={k} className={`${cs.card} ${cs.back} ${s.c8back} ${s.mini}`} style={{ "--k": k } as CSSProperties}>
+                    <i key={k} className={`${cs.card} ${cs.back} ${s.mini}`} style={{ "--k": k } as CSSProperties}>
                       {sponsorBack ? <span className={cs.sponsorBack} style={{ backgroundImage: `url(${sponsorBack})` }} /> : <span className={cs.backArt} />}
                     </i>
                   ))}
@@ -848,12 +848,6 @@ export function CrazyEights({ locale }: { locale: Locale }) {
             {model.called[0] && model.hand.length === 1 && <span className={s.callTag}>{callLabel}</span>}
           </div>
 
-          {/* the felt the cards land on */}
-          <div
-            className={s.felt}
-            style={{ left: geo.W / 2, top: geo.topH + geo.midH / 2, width: Math.min(geo.W - 24, geo.tw * 4.6), height: geo.th * (phone ? 1.62 : 1.85) } as CSSProperties}
-            aria-hidden="true"
-          />
           {/* which way play goes */}
           <div
             className={`${s.ring} ${model.dir === -1 ? s.ringBack : ""}`}

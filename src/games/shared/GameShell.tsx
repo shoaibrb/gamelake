@@ -41,6 +41,7 @@ import {
   setMusic,
 } from "./sfx";
 import s from "./shell.module.css";
+import { ModeSeg } from "./ModeSeg";
 import { HopsBadge } from "@/components/HopsBadge";
 import { HopsBubble } from "./HopsBubble";
 import { HopHide, HopShow, useHopFold } from "./HopFold";
@@ -346,35 +347,7 @@ export function GameShell(p: Props) {
       }
     >
       <div className={ms.top}>
-        <div ref={segRef} className={ms.seg} role="group" aria-label={t.difficulty}>
-          {p.modes.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              aria-pressed={p.mode === m.id}
-              className={`${ms.segBtn} ${m.daily ? ms.segDaily : ""}`}
-              onClick={() => p.onMode(m.id)}
-            >
-              {m.daily && (
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.6"
-                  strokeLinecap="round"
-                  aria-hidden="true"
-                >
-                  <rect x="4" y="5" width="16" height="15" rx="3" />
-                  <path d="M8 3 V7 M16 3 V7 M4 10 H20" />
-                </svg>
-              )}
-              {m.label}
-              {m.done && <span className={ms.dot} aria-hidden="true" />}
-            </button>
-          ))}
-        </div>
+        <ModeSeg segRef={segRef} modes={p.modes} mode={p.mode} onMode={p.onMode} label={t.difficulty} />
         <div className={ms.stats}>
           <HopShow locale={p.locale} onClick={toggleHop} />
           <SponsorChip locale={p.locale} />

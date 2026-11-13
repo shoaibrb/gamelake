@@ -1,5 +1,6 @@
 "use client";
 
+import { ModeSeg } from "../shared/ModeSeg";
 import { HopHide, HopShow, useHopFold } from "../shared/HopFold";
 import { useFullFit } from "../shared/useFullFit";
 import { SceneBackdrop } from "../shared/SceneBackdrop";
@@ -798,8 +799,10 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
   return (
     <div ref={fullFitRef} data-gl-fit data-gl-frame className={`${ms.root} ${s.root} ${kids ? s.kids : ""}`} data-hop-off={hopOff || undefined}>
       <div className={ms.top}>
-        <div className={ms.seg} role="group" aria-label={t.difficulty}>
-          {(variant
+        <ModeSeg
+          label={t.difficulty}
+          mode={mode}
+          modes={(variant
             ? (LEVELS[variant] as Mode[])
             : ([
                 "easy",
@@ -808,48 +811,27 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
                 "daily",
                 ...onlineMode(table, embedded, "race", o.race).map((x) => x.id),
               ] as Mode[])
-          ).map((m) => (
-            <button
-              key={m}
-              type="button"
-              aria-pressed={mode === m}
-              className={`${ms.segBtn} ${m === "daily" ? ms.segDaily : ""}`}
-              onClick={() => {
-                if (race && m !== "race") table.leave();
-                if (m === "race") table.setProblem(null);
-                begin(m);
-              }}
-            >
-              {m === "daily" ? (
-                <>
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.6"
-                    strokeLinecap="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="4" y="5" width="16" height="15" rx="3" />
-                    <path d="M8 3 V7 M16 3 V7 M4 10 H20" />
-                  </svg>
-                  {t.daily}
-                  {dailyDone && <span className={ms.dot} aria-hidden="true" />}
-                </>
-              ) : m === "race" ? (
-                o.race
-              ) : m === "expert" ? (
-                EXPERT[locale]
-              ) : m === "kids1" || m === "kids2" ? (
-                KIDS_LABEL[m]
-              ) : (
-                t[m]
-              )}
-            </button>
-          ))}
-        </div>
+          ).map((m) => ({
+            id: m,
+            label:
+              m === "daily"
+                ? t.daily
+                : m === "race"
+                  ? o.race
+                  : m === "expert"
+                    ? EXPERT[locale]
+                    : m === "kids1" || m === "kids2"
+                      ? KIDS_LABEL[m]
+                      : t[m as "easy"],
+            daily: m === "daily",
+            done: m === "daily" && dailyDone,
+          }))}
+          onMode={(m) => {
+            if (race && m !== "race") table.leave();
+            if (m === "race") table.setProblem(null);
+            begin(m as Mode);
+          }}
+        />
         <div className={ms.stats}>
           <HopShow locale={locale} onClick={toggleHop} />
           <span className={ms.stat} title={t.words}>

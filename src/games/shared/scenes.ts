@@ -432,14 +432,11 @@ export const SCENES: Record<string, Scene> = {
     ],
   },
   crazyeights: {
-    c: ["#3b2a52", "#2a1d3d", "#1c132a"],
+    // the same calm navy table as Spades, with clubs in the corners
+    c: ["#1f3352", "#15233a", "#0f192a"],
     tex: "weave",
-    rim: ["#160e22", 10],
-    marks: [
-      // a wild eight's suits drifting off two corners
-      ["heart", 4, 5, 70, -14, 0.055],
-      ["club", 96, 95, 70, 14, 0.055],
-    ],
+    rim: ["#221a15", 10],
+    marks: corners("club", 74, 0.055),
   },
   scala40: {
     c: ["#4a2b3b", "#33202c", "#231620"],
