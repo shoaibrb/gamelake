@@ -513,10 +513,11 @@ a.endSponsor:focus-visible {
   z-index: 8;
   margin: 0 calc(-1 * max(var(--space-3), env(safe-area-inset-right))) 0
     calc(-1 * max(var(--space-3), env(safe-area-inset-left)));
-  /* room on the right for sound, music and exit, which sit inside the notch side (iPhone held sideways) */
-  padding: 8px calc(146px + env(safe-area-inset-right)) 8px 12px;
+  /* sound, music and exit are the bar's last items; the right padding clears the notch (iPhone held sideways) */
+  padding: 8px max(12px, env(safe-area-inset-right)) 8px 12px;
   min-height: 52px;
   flex-wrap: nowrap;
+  gap: 8px;
   background: rgba(9, 22, 28, 0.86);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -531,23 +532,38 @@ a.endSponsor:focus-visible {
 :global(html.gl-full) .stage > .fit {
   flex: none;
 }
-/* the help line under the game is hidden; sound and music move into the bar, beside the exit button */
+/* the help line under the game is hidden */
 :global(html.gl-full) .root > :last-child p {
   display: none;
 }
-:global(html.gl-full) .root > :last-child > div:last-child {
-  position: fixed;
-  top: calc(8px + env(safe-area-inset-top));
-  right: calc(54px + env(safe-area-inset-right));
-  z-index: 951;
+/* sound and music: in full screen they sit in the bar (a copy, .barAudio), so the ones under the game hide */
+.barAudio {
+  display: none;
+}
+:global(html.gl-full) .barAudio {
   display: flex;
+  flex: none;
   gap: 6px;
 }
-:global(html.gl-full) .root > :last-child > div:last-child button {
+:global(html.gl-full) .root > :last-child > div:last-child {
+  display: none;
+}
+:global(html.gl-full) .barAudio button,
+:global(html.gl-full) .root > :first-child > :global([data-player-tools]) > button {
   width: 36px;
   height: 36px;
   border-radius: 10px;
   background: #183340;
+}
+/* the end of the bar: the exit button (and the app's download button), placed here by PlayerFrame */
+:global(html.gl-full) .root > :first-child > :global([data-player-tools]) {
+  display: flex;
+  flex: none;
+  gap: 6px;
+  align-items: center;
+}
+:global(html.gl-full) .root > :first-child > :global([data-player-tools]:empty) {
+  display: none;
 }
 /* the line with Hops, Teach me and the level: one slim row in full screen */
 :global(html.gl-full) .hop {
@@ -558,26 +574,55 @@ a.endSponsor:focus-visible {
   align-items: center;
   margin-bottom: 0;
 }
-@media (max-width: 640px) {
-  :global(html.gl-full) .root > :first-child {
-    padding-right: calc(140px + env(safe-area-inset-right));
+/* a phone on its side: like a phone held upright, the bar keeps the score and buttons; modes change outside
+   full screen (the Android app keeps them, see below) */
+@media (orientation: landscape) and (max-height: 500px) {
+  :global(html.gl-full:not([data-app])) .root > :first-child > :first-child {
+    display: none;
   }
+}
+/* the modes give way first when the bar is tight (they scroll sideways); the score and buttons keep their size */
+:global(html.gl-full) .root > :first-child > :first-child {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:global(html.gl-full) .root > :first-child > :nth-child(2) {
+  margin-left: auto;
+  min-width: 0;
+}
+@media (max-width: 640px) {
   /* phones: the bar keeps the score and turn; modes are changed outside full screen */
   :global(html.gl-full) .root > :first-child > :first-child {
     display: none;
   }
-  /* the Android app is always full screen, so the modes stay: they take the top row (scrolling
-     sideways if long, clear of the sound, music, download and Back to games buttons), and the score
-     and turn wrap onto a second row */
+  /* phones: sound and music stay under the game (room for the score); the score starts the bar (no modes),
+     the exit button ends it */
+  :global(html.gl-full) .barAudio {
+    display: none;
+  }
+  :global(html.gl-full) .root > :last-child > div:last-child {
+    display: flex;
+    margin-left: auto;
+  }
+  /* phones: the score starts the bar (no modes), the buttons end it */
+  :global(html.gl-full) .root > :first-child > :nth-child(2) {
+    margin-left: 0;
+  }
+  :global(html.gl-full) .root > :first-child > :global([data-player-tools]) {
+    margin-left: auto;
+  }
+  /* the Android app is always full screen, so the modes stay: they take the whole first row (scrolling
+     sideways if long), and the score, sound and buttons share the second */
   :global(html[data-app].gl-full) .root > :first-child {
     flex-wrap: wrap;
     row-gap: 6px;
-    padding-right: 12px;
   }
   :global(html[data-app].gl-full) .root > :first-child > :first-child {
     display: flex;
-    flex: 0 0 calc(100% - 176px);
-    max-width: calc(100% - 176px);
+    flex: 0 0 100%;
+    max-width: 100%;
   }
 }
 

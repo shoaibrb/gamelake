@@ -688,18 +688,30 @@
 .fullBtn:active {
   transform: scale(0.92);
 }
+/* full screen with the buttons in the game's top bar (PlayerFrame portals them there): they flow with the bar */
+.playerBar :global([data-player-tools]) > button {
+  position: static;
+  flex: none;
+  box-shadow: none;
+}
 /* full screen: the player covers the page, scrolls inside itself if a game is tall */
 .playerFull {
   position: fixed;
   inset: 0;
   z-index: 900;
   border-radius: 0;
-  overflow-y: auto;
+  /* not a scroller unless the game needs one (gl-tall, own-frame games): on Android a scrolling layer over a
+     scaled game can flicker until the screen is touched */
+  overflow-y: hidden;
   overscroll-behavior: contain;
   /* the game's own top row becomes the thin bar along the top (see shell.module.css); the exit button sits at its end */
   padding: env(safe-area-inset-top) max(var(--space-3), env(safe-area-inset-right))
     calc(var(--space-3) + env(safe-area-inset-bottom)) max(var(--space-3), env(safe-area-inset-left));
   background: var(--surface);
+}
+:global(html.gl-tall) .playerFull,
+.playerFull:has([data-gl-frame]) {
+  overflow-y: auto;
 }
 .fullBtnOn {
   position: fixed;

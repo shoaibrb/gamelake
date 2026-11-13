@@ -867,6 +867,8 @@ export function Minesweeper({ locale }: { locale: Locale }) {
             {combo > 1 && <em className={s.comboTag}>×{combo}</em>}
           </span>}
         </div>
+        {/* full screen: PlayerFrame puts the exit button here, at the end of the top row */}
+        <span data-player-tools />
       </div>
 
       {/* ---- Hops + bubble + player strip ---- */}

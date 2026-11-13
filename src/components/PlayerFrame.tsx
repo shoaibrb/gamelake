@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { localePath, type Locale } from "@/lib/i18n";
 import { useAppMode } from "@/lib/appMode";
 import s from "./site.module.css";
@@ -125,8 +126,28 @@ export function PlayerFrame({
     };
   }, [full, exit]);
 
-  return (
-    <div className={`${s.player} ${full ? s.playerFull : ""}`} data-player>
+  // full screen: the exit button (and the app's download button) go into the game's top bar, at its end
+  // (`data-player-tools`, GameShell and the own-frame games), so they line up with it and never cover the score
+  const boxRef = useRef<HTMLDivElement>(null);
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!full || !box) {
+      setSlot(null);
+      return;
+    }
+    const find = () => {
+      const el = box.querySelector<HTMLElement>("[data-player-tools]");
+      setSlot((cur) => (cur === el ? cur : el));
+    };
+    find();
+    // a new mode can rebuild the frame (and its slot): look again when the DOM changes
+    const mo = new MutationObserver(find);
+    mo.observe(box, { childList: true, subtree: true });
+    return () => mo.disconnect();
+  }, [full]);
+
+  const fullBtn = (
       <button
         type="button"
         className={`${s.fullBtn} ${full ? s.fullBtnOn : ""}`}
@@ -155,8 +176,25 @@ export function PlayerFrame({
           )}
         </svg>
       </button>
-      {!full && extra}
-      {app && full && appExtra}
+  );
+
+  return (
+    <div ref={boxRef} className={`${s.player} ${full ? s.playerFull : ""} ${full && slot ? s.playerBar : ""}`} data-player>
+      {full && slot ? (
+        createPortal(
+          <>
+            {app && appExtra}
+            {fullBtn}
+          </>,
+          slot,
+        )
+      ) : (
+        <>
+          {fullBtn}
+          {!full && extra}
+          {app && full && appExtra}
+        </>
+      )}
       {children}
     </div>
   );

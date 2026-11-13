@@ -218,13 +218,26 @@ html.gl-full,
 html.gl-full body {
   overflow: hidden;
 }
-/* full screen, games with their own frame: keep the top row clear of the sound and exit buttons */
-html.gl-full [data-gl-frame] > :first-child {
-  padding-right: 60px;
+/* full screen, games with their own frame: the exit button (and the app's download button) end the top row */
+html.gl-full [data-gl-frame] > :first-child > [data-player-tools] {
+  display: flex;
+  flex: none;
+  gap: 6px;
+  align-items: center;
+  margin-left: auto;
 }
-/* the app adds the download button to that bar */
-html[data-app].gl-full [data-gl-frame] > :first-child {
-  padding-right: 184px;
+html.gl-full [data-gl-frame] > :first-child > [data-player-tools]:empty {
+  display: none;
+}
+html.gl-full [data-gl-frame] > :first-child > [data-player-tools] > button {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #183340;
+}
+/* no slot (a game without the shared top row): keep the row clear of the corner exit button */
+html.gl-full [data-gl-frame] > :first-child:not(:has(> [data-player-tools]:not(:empty))) {
+  padding-right: 60px;
 }
 
 /* ---- Embedded games (/embed/…) ----
