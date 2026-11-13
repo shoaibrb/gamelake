@@ -1,6 +1,7 @@
 /* Home: filters (sidebar on wide screens, a bottom sheet on phones), shelves and the filtered grid (HomeBrowser) */
 .layout {
   display: flex;
+  margin-top: var(--page-top); /* same gap under the header as every other page */
   align-items: flex-start;
   gap: 28px;
 }
