@@ -235,6 +235,65 @@ html.gl-full [data-gl-frame] > :first-child > [data-player-tools] > button {
   border-radius: 10px;
   background: #183340;
 }
+/* sound and music: under the game, and in full screen (wider screens) a copy at the end of the top row */
+[data-bar-audio] {
+  display: none;
+}
+@media all {
+  html.gl-full [data-gl-frame] > :first-child > [data-bar-audio] {
+    display: flex;
+    flex: none;
+    gap: 6px;
+    align-items: center;
+    margin-left: auto;
+  }
+  html.gl-full [data-gl-frame] > :first-child > [data-bar-audio] + [data-player-tools] {
+    margin-left: 0;
+  }
+  html.gl-full [data-gl-frame] > :first-child > [data-bar-audio] button {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #183340;
+  }
+  html.gl-full [data-gl-frame] [data-foot-audio] {
+    display: none;
+  }
+}
+/* phones in full screen, games with their own frame: one bar like the other games, the score then the buttons
+   (modes change outside full screen); a long score scrolls sideways rather than pushing the buttons down */
+@media (max-width: 640px) {
+  html.gl-full:not([data-app]) [data-gl-frame] > :first-child {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  html.gl-full:not([data-app]) [data-gl-frame] > :first-child > :first-child {
+    display: none;
+  }
+  html.gl-full [data-gl-frame] > :first-child > :nth-child(2) {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  html.gl-full [data-gl-frame] > :first-child > [data-bar-audio] {
+    gap: 4px;
+  }
+  /* their score chips tighten up so the whole score fits beside the buttons */
+  html.gl-full [data-gl-frame] > :first-child > :nth-child(2) {
+    gap: 2px;
+  }
+  html.gl-full [data-gl-frame] > :first-child > :nth-child(2) > * {
+    padding-left: 6px;
+    padding-right: 6px;
+    gap: 4px;
+  }
+  html.gl-full [data-gl-frame] > :first-child > [data-bar-audio] button,
+  html.gl-full [data-gl-frame] > :first-child > [data-player-tools] > button {
+    width: 34px;
+    height: 34px;
+  }
+}
 /* no slot (a game without the shared top row): keep the row clear of the corner exit button */
 html.gl-full [data-gl-frame] > :first-child:not(:has(> [data-player-tools]:not(:empty))) {
   padding-right: 60px;

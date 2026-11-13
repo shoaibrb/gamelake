@@ -597,21 +597,27 @@ a.endSponsor:focus-visible {
   :global(html.gl-full) .root > :first-child > :first-child {
     display: none;
   }
-  /* phones: sound and music stay under the game (room for the score); the score starts the bar (no modes),
-     the exit button ends it */
-  :global(html.gl-full) .barAudio {
-    display: none;
+  /* phones: the score starts the bar (no modes); sound, music and exit end it, a little smaller */
+  :global(html.gl-full) .root > :first-child {
+    gap: 6px;
   }
-  :global(html.gl-full) .root > :last-child > div:last-child {
-    display: flex;
-    margin-left: auto;
-  }
-  /* phones: the score starts the bar (no modes), the buttons end it */
+  /* a long score scrolls sideways inside its spot instead of running under the buttons */
   :global(html.gl-full) .root > :first-child > :nth-child(2) {
     margin-left: 0;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 4px;
   }
-  :global(html.gl-full) .root > :first-child > :global([data-player-tools]) {
+  :global(html.gl-full) .barAudio {
     margin-left: auto;
+    gap: 4px;
+  }
+  :global(html.gl-full) .barAudio button,
+  :global(html.gl-full) .root > :first-child > :global([data-player-tools]) > button {
+    width: 34px;
+    height: 34px;
   }
   /* the Android app is always full screen, so the modes stay: they take the whole first row (scrolling
      sideways if long), and the score, sound and buttons share the second */

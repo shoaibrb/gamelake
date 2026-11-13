@@ -796,6 +796,79 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
     .sort((a, b) => a.w.word.localeCompare(b.w.word, locale));
 
 
+  // sound and music: under the game, and in full screen on wider screens in the top row
+  const audio = (
+    <>
+      <button
+        type="button"
+        className={ms.icon}
+        aria-pressed={!muted}
+        aria-label={t.sound}
+        onClick={() => {
+          setMuted(!muted);
+          setMutedState(!muted);
+        }}
+      >
+        {muted ? (
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 L22 14 M22 9 L17 14" />
+          </svg>
+        ) : (
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 C18.5 10.5 18.5 13.5 17 15 M19.5 6.5 C22.5 9.5 22.5 14.5 19.5 17.5" />
+          </svg>
+        )}
+      </button>
+      <button
+        type="button"
+        className={ms.icon}
+        aria-pressed={music}
+        aria-label={t.music}
+        onClick={() => {
+          setMusic(!music);
+          setMusicState(!music);
+        }}
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 18 V6 L20 4 V16" />
+          <circle cx="6.5" cy="18" r="2.5" />
+          <circle cx="17.5" cy="16" r="2.5" />
+          {!music && <path d="M3 3 L21 21" />}
+        </svg>
+      </button>
+    </>
+  );
+
   return (
     <div ref={fullFitRef} data-gl-fit data-gl-frame className={`${ms.root} ${s.root} ${kids ? s.kids : ""}`} data-hop-off={hopOff || undefined}>
       <div className={ms.top}>
@@ -889,6 +962,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
           </span>}
         </div>
         {/* full screen: PlayerFrame puts the exit button here, at the end of the top row */}
+        <div data-bar-audio>{audio}</div>
         <span data-player-tools />
       </div>
 
@@ -1272,75 +1346,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
             ? t.dailyDone
             : t.help}
         </p>
-        <div className={ms.audio}>
-          <button
-            type="button"
-            className={ms.icon}
-            aria-pressed={!muted}
-            aria-label={t.sound}
-            onClick={() => {
-              setMuted(!muted);
-              setMutedState(!muted);
-            }}
-          >
-            {muted ? (
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 L22 14 M22 9 L17 14" />
-              </svg>
-            ) : (
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 C18.5 10.5 18.5 13.5 17 15 M19.5 6.5 C22.5 9.5 22.5 14.5 19.5 17.5" />
-              </svg>
-            )}
-          </button>
-          <button
-            type="button"
-            className={ms.icon}
-            aria-pressed={music}
-            aria-label={t.music}
-            onClick={() => {
-              setMusic(!music);
-              setMusicState(!music);
-            }}
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M9 18 V6 L20 4 V16" />
-              <circle cx="6.5" cy="18" r="2.5" />
-              <circle cx="17.5" cy="16" r="2.5" />
-              {!music && <path d="M3 3 L21 21" />}
-            </svg>
-          </button>
-        </div>
+        <div className={ms.audio} data-foot-audio>{audio}</div>
       </div>
     </div>
   );
