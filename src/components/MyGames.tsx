@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import {
   ACCOUNT_EVENT,
   ApiError,
@@ -41,7 +41,7 @@ import { PageTracker } from "./PageTracker";
 import s from "./account.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
 
-export function MyGames({ locale }: { locale: Locale }) {
+export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }) {
   const t = accountStrings[locale];
   const [profile, setProfile] = useState<Profile | null>(null);
   const [user, setUser] = useState<AccountUser | null>(null);
@@ -149,6 +149,7 @@ export function MyGames({ locale }: { locale: Locale }) {
     <div className={s.page}>
       <PageTracker page="me" locale={locale} />
       <h1 className={s.title}>{t.myGames}</h1>
+      {today}
 
       <div id="downloads" style={{ marginBottom: "var(--space-6)", scrollMarginTop: "var(--header-h)" }}>
         <OfflineDownloads locale={locale} />
