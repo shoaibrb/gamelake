@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Sayı kazandıran masa tenisi taktikleri: raketin güvenli ortası, bitirici kenar, topspin ve backspin, smaç göstergesi ve Tur rakiplerini yenmenin yolları.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "Masa tenisinde daha çok sayı kazanmanın en hızlı yolu **önce topu masada tutmak, bitirici vuruşu sonra aramaktır**. Güvenli dönüşler için raketin ortasını, topu açığa göndermek istediğinde kenarını kullan; rakibinin kapatmadığı tarafa nişan al ve her vuruştan sonra ortaya dön. **Topspin ile backspin'i** karıştır, smacı da iyi yerleştiğin bir topa sakla.",
   sections: [
@@ -18,7 +18,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "[GameLake'in masa tenisi oyununda](/tr/oyunlar/masa-tenisi-oyunu/) topun raketine nerede değdiği önemlidir. Orta, masaya rahatça düşen güvenli bir dönüştür. Kenar topu açığa gönderir; sayılar böyle kazanılır ama toplar da böyle masanın dışına gider. Zorlandığında ya da baskı altındayken ortayı, iyi yerleştiğinde kenarı kullan.",
+          text: "[GameLake'in masa tenisi oyununda](/tr/oyunlar/masa-tenisi-3d/) topun raketine nerede değdiği önemlidir. Orta, masaya rahatça düşen güvenli bir dönüştür. Kenar topu açığa gönderir; sayılar böyle kazanılır ama toplar da böyle masanın dışına gider. Zorlandığında ya da baskı altındayken ortayı, iyi yerleştiğinde kenarı kullan.",
+        },
+        {
+          type: "p",
+          text: "Kural öğrenmeden hızlı ralliler mi istiyorsun? Arcade oyunumuz [Ping Pong](/tr/oyunlar/masa-tenisi-oyunu/) ile oyna: raketini kaydır, kenarıyla topa açı ver ve Hops'a, aynı cihazda bir arkadaşına ya da online birine karşı oyna.",
         },
         {
           type: "diagram",
@@ -138,6 +142,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Her Tur galibiyeti 1 ila 3 yıldız getirir: rakibin set başına ortalama 3 ya da daha az sayı alırsa 3, 6 ya da daha az alırsa 2. Tur haritasında ulaştığın her maçı yeniden oynayıp yıldızları toplayabilirsin. Kurallar ve puanlama için [masa tenisi nasıl oynanır](/tr/rehberler/masa-tenisi-kurallari/) yazımıza bak.",
+        },
+        {
+          type: "p",
+          text: "Daha hızlı bir şey mi istiyorsun? [Ping Pong](/tr/oyunlar/masa-tenisi-oyunu/) arcade sürümü: sayılacak sekme yok, yukarıdan görünen hızlı ralliler var. Hops'a karşı kolay, orta ya da zor seviyede ya da bir arkadaşınla oyna.",
         },
       ],
     },

@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Le ping-pong est-il du tennis de table ? La réponse courte, l'origine du nom ping-pong, qui a inventé le jeu et comment il est devenu un sport olympique.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "Le ping-pong et le tennis de table sont **le même jeu**. Tennis de table est le nom officiel du sport, utilisé par la fédération internationale et aux Jeux olympiques ; ping-pong est le nom de tous les jours, qui désigne en général une partie détendue à la maison, à l'école ou au travail. Le nom **ping-pong** est né comme marque de jeux de tennis de table en Angleterre, en 1901.",
   sections: [
@@ -19,6 +19,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Les deux noms désignent deux joueurs (ou deux paires) qui se renvoient une petite balle légère par-dessus un filet sur une table, avec des raquettes. Les règles sont les mêmes : manches en 11 points, deux points d'écart, deux services chacun. Ce qui change, c'est surtout **qui en parle**.",
+        },
+        {
+          type: "p",
+          text: "Vous voulez juste des échanges rapides, sans règles à apprendre ? Jouez à [Ping-pong](/fr/jeux/jeu-de-ping-pong/), notre jeu d'arcade : faites glisser votre raquette, ouvrez l'angle avec le bord et affrontez Hops, un ami sur le même appareil ou quelqu'un en ligne.",
         },
         {
           type: "table",
@@ -121,7 +125,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Quel que soit le nom que vous lui donnez, vous pouvez jouer tout de suite dans votre navigateur : le [jeu de ping-pong de GameLake](/fr/jeux/jeu-de-ping-pong/) est du vrai tennis de table dans un club néon, vu en 3D depuis derrière votre raquette. La balle rebondit sur la table, peut toucher le filet ou sortir, et vous donnez du lift, du coupé et de l'effet latéral, puis remplissez une jauge pour smasher. Grimpez dans la Tournée face à des adversaires au style bien à eux ou affrontez Hops en Facile, Moyen ou Difficile. Le décompte est le vrai : en 11 points, 2 points d'écart, deux services chacun.",
+          text: "Quel que soit le nom que vous lui donnez, vous pouvez jouer tout de suite dans votre navigateur : le [jeu de tennis de table de GameLake](/fr/jeux/tennis-de-table/) est du vrai tennis de table dans un club néon, vu en 3D depuis derrière votre raquette. La balle rebondit sur la table, peut toucher le filet ou sortir, et vous donnez du lift, du coupé et de l'effet latéral, puis remplissez une jauge pour smasher. Grimpez dans la Tournée face à des adversaires au style bien à eux ou affrontez Hops en Facile, Moyen ou Difficile. Le décompte est le vrai : en 11 points, 2 points d'écart, deux services chacun.",
         },
         {
           type: "diagram",
@@ -139,6 +143,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Lisez les [règles du ping-pong](/fr/guides/regles-du-ping-pong/) pour le compte des points et le service, ou nos [astuces de ping-pong](/fr/guides/astuces-ping-pong/) pour gagner plus de points.",
+        },
+        {
+          type: "p",
+          text: "Envie de plus rapide ? [Ping-pong](/fr/jeux/jeu-de-ping-pong/) est la version arcade : pas de rebonds à compter, seulement des échanges rapides vus du dessus. Affrontez Hops en Facile, Moyen ou Difficile, ou jouez à deux.",
         },
       ],
     },

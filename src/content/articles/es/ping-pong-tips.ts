@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Trucos de ping pong para ganar puntos: el centro seguro de la pala, el borde para ganar, liftado y cortado, el remate y cómo ganar a cada rival de la Gira.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "La forma más rápida de ganar más puntos al ping pong es **mantener primero la bola en la mesa y buscar el golpe ganador después**. Usa el centro de la pala para devoluciones seguras y el borde solo cuando quieras mandar la bola abierta, apunta al lado que tu rival no cubre y vuelve al centro después de cada golpe. Mezcla **liftado y cortado**, y guarda el remate para una bola en la que estés bien colocado.",
   sections: [
@@ -18,7 +18,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "En el [juego de ping pong de GameLake](/es/juegos/ping-pong-online/) importa dónde toca la bola en tu pala. El centro es una devolución segura que cae tranquila en la mesa. El borde manda la bola abierta, que es como se ganan puntos, pero también como acaba fuera de la mesa. Usa el centro cuando vayas forzado o bajo presión, y el borde cuando estés bien colocado.",
+          text: "En el [juego de tenis de mesa de GameLake](/es/juegos/tenis-de-mesa/) importa dónde toca la bola en tu pala. El centro es una devolución segura que cae tranquila en la mesa. El borde manda la bola abierta, que es como se ganan puntos, pero también como acaba fuera de la mesa. Usa el centro cuando vayas forzado o bajo presión, y el borde cuando estés bien colocado.",
+        },
+        {
+          type: "p",
+          text: "¿Solo quieres peloteos rápidos, sin reglas que aprender? Juega a [Ping Pong](/es/juegos/ping-pong-online/), nuestro juego arcade: desliza la pala, abre el ángulo con el borde y juega contra Hops, con un amigo en el mismo dispositivo o con alguien online.",
         },
         {
           type: "diagram",
@@ -138,6 +142,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Cada victoria en la Gira da de 1 a 3 estrellas: 3 si tu rival hace de media 3 puntos o menos por juego, 2 si hace 6 o menos. Con el mapa de la Gira puedes repetir cualquier partido al que hayas llegado para conseguirlas. Para las reglas y la puntuación, mira [cómo jugar al ping pong](/es/guias/reglas-del-ping-pong/).",
+        },
+        {
+          type: "p",
+          text: "¿Prefieres algo más rápido? [Ping Pong](/es/juegos/ping-pong-online/) es la versión arcade: sin botes que contar, solo peloteos rápidos vistos desde arriba. Juega contra Hops en fácil, medio o difícil, o con un amigo.",
         },
       ],
     },

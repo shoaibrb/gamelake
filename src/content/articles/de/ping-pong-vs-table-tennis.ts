@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Ist Ping Pong dasselbe wie Tischtennis? Die kurze Antwort, woher der Name Ping-Pong kommt, wer das Spiel erfand und wie es olympisch wurde.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "Ping Pong und Tischtennis sind **dasselbe Spiel**. Tischtennis ist der offizielle Name des Sports, den der internationale Verband und die Olympischen Spiele verwenden; Ping Pong ist der Alltagsname und meint meist ein lockeres Spiel zu Hause, in der Schule oder bei der Arbeit. Der Name **Ping-Pong** begann 1901 in England als Markenname für Tischtennis-Sets.",
   sections: [
@@ -19,6 +19,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Beide Namen beschreiben zwei Spieler (oder zwei Paare), die mit Schlägern einen kleinen, leichten Ball über ein Netz auf einem Tisch spielen. Die Regeln sind dieselben: Sätze bis 11, zwei Punkte Vorsprung, je zwei Aufschläge. Der Unterschied liegt vor allem darin, **wer spricht**.",
+        },
+        {
+          type: "p",
+          text: "Du willst einfach schnelle Ballwechsel, ohne Regeln zu lernen? Spiel [Ping Pong](/de/spiele/ping-pong-spiel/), unser Arcade-Spiel: Schieb deinen Schläger, spiel den Ball mit dem Rand schräg und tritt gegen Hops an, zu zweit an einem Gerät oder online.",
         },
         {
           type: "table",
@@ -121,7 +125,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Egal, wie du es nennst, du kannst sofort im Browser spielen: Das [Ping-Pong-Spiel von GameLake](/de/spiele/ping-pong-spiel/) ist echtes Tischtennis in einem Neon-Club, in 3D von hinter deinem Schläger gesehen. Der Ball springt auf dem Tisch auf, kann das Netz streifen oder ins Aus gehen, und du spielst Topspin, Unterschnitt und Seitenschnitt und füllst eine Anzeige für den Schmetterball. Kletter in der Tour gegen Gegner mit eigenem Stil nach oben oder spiel gegen Hops auf Leicht, Mittel oder Schwer. Gezählt wird wie im echten Spiel: bis 11, mit 2 Punkten Vorsprung, je zwei Aufschläge.",
+          text: "Egal, wie du es nennst, du kannst sofort im Browser spielen: Das [Tischtennis-Spiel von GameLake](/de/spiele/tischtennis-spiel/) ist echtes Tischtennis in einem Neon-Club, in 3D von hinter deinem Schläger gesehen. Der Ball springt auf dem Tisch auf, kann das Netz streifen oder ins Aus gehen, und du spielst Topspin, Unterschnitt und Seitenschnitt und füllst eine Anzeige für den Schmetterball. Kletter in der Tour gegen Gegner mit eigenem Stil nach oben oder spiel gegen Hops auf Leicht, Mittel oder Schwer. Gezählt wird wie im echten Spiel: bis 11, mit 2 Punkten Vorsprung, je zwei Aufschläge.",
         },
         {
           type: "diagram",
@@ -139,6 +143,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Lies die [Ping-Pong-Regeln](/de/ratgeber/ping-pong-regeln/) für Regeln und Aufschlag oder unsere [Tischtennis-Tipps](/de/ratgeber/tischtennis-tipps/), um mehr Punkte zu gewinnen.",
+        },
+        {
+          type: "p",
+          text: "Lieber etwas Schnelleres? [Ping Pong](/de/spiele/ping-pong-spiel/) ist die Arcade-Version: keine Aufpraller zu zählen, nur schnelle Ballwechsel von oben. Spiel gegen Hops auf Leicht, Mittel oder Schwer oder zu zweit.",
         },
       ],
     },

@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Scopri come si gioca a ping pong: regole base, come funziona il punteggio a 11, chi serve e quando, come battere un servizio valido e come si gioca online.",
   published: "2026-11-08",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "Per giocare a ping pong, due giocatori si rimandano una pallina leggera sopra una rete usando le racchette. Fai punto quando l'avversario sbaglia, colpisce la rete o manda la pallina fuori dal tavolo. Una partita arriva a **11 punti, con almeno 2 di scarto**; il servizio passa all'altro giocatore **ogni due punti**, e a ogni punto una volta arrivati al 10–10.",
   sections: [
@@ -22,7 +22,11 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Un tavolo regolamentare è lungo 2,74 m e largo 1,525 m, la rete è alta 15,25 cm e la pallina ha un diametro di 40 mm. Ma non serve niente di tutto questo per fare una partitella sul tavolo della cucina, e non serve nemmeno un tavolo per allenarsi: il [gioco di Ping Pong di GameLake](/it/giochi/ping-pong/) funziona su telefono e computer.",
+          text: "Vuoi solo scambi veloci, senza regole da imparare? Gioca a [Ping Pong](/it/giochi/ping-pong/), il nostro gioco arcade: fai scorrere la racchetta, apri l'angolo con il bordo e sfida Hops, un amico sullo stesso dispositivo o qualcuno online.",
+        },
+        {
+          type: "p",
+          text: "Un tavolo regolamentare è lungo 2,74 m e largo 1,525 m, la rete è alta 15,25 cm e la pallina ha un diametro di 40 mm. Ma non serve niente di tutto questo per fare una partitella sul tavolo della cucina, e non serve nemmeno un tavolo per allenarsi: il [gioco di tennis da tavolo di GameLake](/it/giochi/tennis-da-tavolo/) funziona su telefono e computer.",
         },
       ],
     },
@@ -148,6 +152,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Sei alle prime armi? Attiva **Insegnami** e Hops ti mostra dove rimbalzerà la pallina e un anello luminoso dove mettere la racchetta, e ti spiega il centro sicuro, il bordo e gli effetti. Per vincere più punti, leggi i nostri [consigli per il ping pong](/it/guide/consigli-ping-pong/).",
+        },
+        {
+          type: "p",
+          text: "Vuoi qualcosa di più veloce? [Ping Pong](/it/giochi/ping-pong/) è la versione arcade: niente rimbalzi da contare, solo scambi veloci visti dall'alto. Sfida Hops in Facile, Medio o Difficile, oppure un amico.",
         },
       ],
     },

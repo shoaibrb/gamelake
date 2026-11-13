@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Ping pong e tênis de mesa são a mesma coisa? A resposta curta, de onde veio o nome ping-pong, quem inventou o jogo e como ele virou esporte olímpico.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "Ping pong e tênis de mesa são **o mesmo jogo**. Tênis de mesa é o nome oficial do esporte, usado pela federação internacional e nas Olimpíadas; ping pong é o nome do dia a dia e costuma indicar uma partida descontraída em casa, na escola ou no trabalho. O nome **ping-pong** começou como marca de kits de tênis de mesa na Inglaterra, em 1901.",
   sections: [
@@ -19,6 +19,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Os dois nomes descrevem dois jogadores (ou duas duplas) rebatendo uma bolinha pequena e leve por cima de uma rede, numa mesa, com raquetes. As regras são as mesmas: partidas até 11, vitória com dois de vantagem, dois saques para cada um. O que muda é principalmente **quem está falando**.",
+        },
+        {
+          type: "p",
+          text: "Só quer trocas rápidas, sem regras para aprender? Jogue [Ping Pong](/pt/jogos/jogo-de-ping-pong/), nosso jogo arcade: deslize a raquete, abra o ângulo com a borda e jogue contra o Hops, com um amigo no mesmo aparelho ou com alguém online.",
         },
         {
           type: "table",
@@ -121,7 +125,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Seja qual for o nome, dá para jogar agora mesmo no navegador: o [jogo de ping pong do GameLake](/pt/jogos/jogo-de-ping-pong/) é tênis de mesa de verdade num clube neon, visto em 3D de trás da sua raquete. A bola quica na mesa, pode bater na rede ou sair, e você usa topspin, backspin e efeito lateral, e enche um medidor para dar a cortada. Suba na Turnê contra rivais com estilos próprios ou jogue contra o Hops no Fácil, Médio ou Difícil. A pontuação é a de verdade: até 11, vencendo por 2, com dois saques para cada um.",
+          text: "Seja qual for o nome, dá para jogar agora mesmo no navegador: o [jogo de tênis de mesa do GameLake](/pt/jogos/tenis-de-mesa/) é tênis de mesa de verdade num clube neon, visto em 3D de trás da sua raquete. A bola quica na mesa, pode bater na rede ou sair, e você usa topspin, backspin e efeito lateral, e enche um medidor para dar a cortada. Suba na Turnê contra rivais com estilos próprios ou jogue contra o Hops no Fácil, Médio ou Difícil. A pontuação é a de verdade: até 11, vencendo por 2, com dois saques para cada um.",
         },
         {
           type: "diagram",
@@ -139,6 +143,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Leia [as regras do ping pong](/pt/guias/regras-do-ping-pong/) para a contagem e o saque, ou as nossas [dicas de ping pong](/pt/guias/dicas-de-ping-pong/) para começar a ganhar mais pontos.",
+        },
+        {
+          type: "p",
+          text: "Quer algo mais rápido? [Ping Pong](/pt/jogos/jogo-de-ping-pong/) é a versão arcade: sem quiques para contar, só trocas rápidas vistas de cima. Jogue contra o Hops no fácil, médio ou difícil, ou com um amigo.",
         },
       ],
     },

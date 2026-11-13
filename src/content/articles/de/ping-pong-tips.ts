@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Tischtennis-Tipps, die Punkte bringen: sichere Schlägermitte, der Rand für Gewinnschläge, Topspin und Unterschnitt, der Schmetterball und die Tour-Gegner.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "Am schnellsten machst du beim Ping Pong mehr Punkte, wenn du **den Ball zuerst auf dem Tisch hältst und erst dann den Gewinnschlag suchst**. Nimm die Schlägermitte für sichere Rückschläge und den Rand nur, wenn du den Ball weit rausspielen willst, ziel auf die Seite, die dein Gegner nicht deckt, und schieb dich nach jedem Schlag zurück in die Mitte. Misch **Topspin und Unterschnitt**, und heb dir den Schmetterball für einen Ball auf, zu dem du gut stehst.",
   sections: [
@@ -18,7 +18,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Im [Ping-Pong-Spiel von GameLake](/de/spiele/ping-pong-spiel/) zählt, wo der Ball deinen Schläger trifft. Die Mitte ist ein sicherer Rückschlag, der ruhig auf dem Tisch landet. Der Rand spielt den Ball weit raus: So machst du Punkte, aber so landen Bälle auch neben dem Tisch. Nimm die Mitte, wenn du unter Druck bist oder dich strecken musst, und den Rand, wenn du gut stehst.",
+          text: "Im [Tischtennis-Spiel von GameLake](/de/spiele/tischtennis-spiel/) zählt, wo der Ball deinen Schläger trifft. Die Mitte ist ein sicherer Rückschlag, der ruhig auf dem Tisch landet. Der Rand spielt den Ball weit raus: So machst du Punkte, aber so landen Bälle auch neben dem Tisch. Nimm die Mitte, wenn du unter Druck bist oder dich strecken musst, und den Rand, wenn du gut stehst.",
+        },
+        {
+          type: "p",
+          text: "Du willst einfach schnelle Ballwechsel, ohne Regeln zu lernen? Spiel [Ping Pong](/de/spiele/ping-pong-spiel/), unser Arcade-Spiel: Schieb deinen Schläger, spiel den Ball mit dem Rand schräg und tritt gegen Hops an, zu zweit an einem Gerät oder online.",
         },
         {
           type: "diagram",
@@ -138,6 +142,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Jeder Sieg in der Tour bringt 1 bis 3 Sterne: 3, wenn dein Gegner im Schnitt 3 Punkte oder weniger pro Satz macht, 2 bei 6 oder weniger. Auf der Tour-Karte kannst du jedes erreichte Match nochmal spielen, um sie zu holen. Regeln und Zählweise findest du unter [Ping Pong Regeln](/de/ratgeber/ping-pong-regeln/).",
+        },
+        {
+          type: "p",
+          text: "Lieber etwas Schnelleres? [Ping Pong](/de/spiele/ping-pong-spiel/) ist die Arcade-Version: keine Aufpraller zu zählen, nur schnelle Ballwechsel von oben. Spiel gegen Hops auf Leicht, Mittel oder Schwer oder zu zweit.",
         },
       ],
     },

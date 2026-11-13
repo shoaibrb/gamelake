@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Les règles du ping-pong : les bases, le compte des points en 11, qui sert et quand, comment servir dans les règles, et comment se joue le jeu en ligne.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "Au ping-pong, deux joueurs se renvoient une balle légère par-dessus un filet avec des raquettes. Vous gagnez le point quand l'adversaire rate la balle, l'envoie dans le filet ou hors de la table. Une manche se joue en **11 points, avec deux points d'écart** ; le service passe à l'autre joueur **tous les deux points**, puis à chaque point dès que le score atteint 10–10.",
   sections: [
@@ -22,7 +22,11 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Une table réglementaire mesure 2,74 m de long et 1,525 m de large (9 pieds sur 5), le filet fait 15,25 cm (6 pouces) de haut et la balle 40 mm de diamètre. Rien de tout ça n'est nécessaire pour une partie entre amis sur la table de la cuisine, et pas besoin de table du tout pour s'entraîner : le [jeu de ping-pong de GameLake](/fr/jeux/jeu-de-ping-pong/) marche sur téléphone ou ordinateur.",
+          text: "Vous voulez juste des échanges rapides, sans règles à apprendre ? Jouez à [Ping-pong](/fr/jeux/jeu-de-ping-pong/), notre jeu d'arcade : faites glisser votre raquette, ouvrez l'angle avec le bord et affrontez Hops, un ami sur le même appareil ou quelqu'un en ligne.",
+        },
+        {
+          type: "p",
+          text: "Une table réglementaire mesure 2,74 m de long et 1,525 m de large (9 pieds sur 5), le filet fait 15,25 cm (6 pouces) de haut et la balle 40 mm de diamètre. Rien de tout ça n'est nécessaire pour une partie entre amis sur la table de la cuisine, et pas besoin de table du tout pour s'entraîner : le [jeu de tennis de table de GameLake](/fr/jeux/tennis-de-table/) marche sur téléphone ou ordinateur.",
         },
       ],
     },
@@ -148,6 +152,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Vous débutez ? Activez **Apprends-moi** : Hops montre où la balle va rebondir et un anneau lumineux où placer la raquette, et explique le centre sûr, le bord et les effets. Pour gagner plus de points, lisez nos [astuces de ping-pong](/fr/guides/astuces-ping-pong/).",
+        },
+        {
+          type: "p",
+          text: "Envie de plus rapide ? [Ping-pong](/fr/jeux/jeu-de-ping-pong/) est la version arcade : pas de rebonds à compter, seulement des échanges rapides vus du dessus. Affrontez Hops en Facile, Moyen ou Difficile, ou jouez à deux.",
         },
       ],
     },

@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Astuces de ping-pong pour gagner des points : centre sûr de la raquette, bord pour conclure, lift et coupé, smash et adversaires de la Tournée.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "Le moyen le plus rapide de gagner plus de points au ping-pong, c'est de **garder d'abord la balle sur la table et de chercher le point gagnant ensuite**. Utilisez le centre de la raquette pour les renvois sûrs et le bord seulement quand vous voulez envoyer la balle large, visez le côté que l'adversaire ne couvre pas et revenez au centre après chaque coup. Variez **lift et coupé**, et gardez le smash pour une balle sur laquelle vous êtes bien placé.",
   sections: [
@@ -18,7 +18,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Dans le [jeu de ping-pong de GameLake](/fr/jeux/jeu-de-ping-pong/), l'endroit où la balle touche la raquette compte. Le centre donne un renvoi sûr qui retombe tranquillement sur la table. Le bord envoie la balle large : c'est comme ça qu'on gagne des points, mais aussi comme ça qu'elle sort de la table. Jouez le centre quand vous êtes débordé ou sous pression, et le bord quand vous êtes bien placé.",
+          text: "Dans le [jeu de tennis de table de GameLake](/fr/jeux/tennis-de-table/), l'endroit où la balle touche la raquette compte. Le centre donne un renvoi sûr qui retombe tranquillement sur la table. Le bord envoie la balle large : c'est comme ça qu'on gagne des points, mais aussi comme ça qu'elle sort de la table. Jouez le centre quand vous êtes débordé ou sous pression, et le bord quand vous êtes bien placé.",
+        },
+        {
+          type: "p",
+          text: "Vous voulez juste des échanges rapides, sans règles à apprendre ? Jouez à [Ping-pong](/fr/jeux/jeu-de-ping-pong/), notre jeu d'arcade : faites glisser votre raquette, ouvrez l'angle avec le bord et affrontez Hops, un ami sur le même appareil ou quelqu'un en ligne.",
         },
         {
           type: "diagram",
@@ -138,6 +142,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Chaque victoire dans la Tournée rapporte de 1 à 3 étoiles : 3 si l'adversaire marque en moyenne 3 points ou moins par manche, 2 pour 6 ou moins. La carte de la Tournée permet de rejouer tout match déjà atteint pour les récupérer. Pour les règles et le décompte, voyez [comment jouer au ping-pong](/fr/guides/regles-du-ping-pong/).",
+        },
+        {
+          type: "p",
+          text: "Envie de plus rapide ? [Ping-pong](/fr/jeux/jeu-de-ping-pong/) est la version arcade : pas de rebonds à compter, seulement des échanges rapides vus du dessus. Affrontez Hops en Facile, Moyen ou Difficile, ou jouez à deux.",
         },
       ],
     },

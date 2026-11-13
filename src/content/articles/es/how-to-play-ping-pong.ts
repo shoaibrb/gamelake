@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Aprende a jugar al ping pong: reglas básicas, cómo se cuenta hasta 11, a quién le toca sacar, cómo hacer un saque válido y cómo funciona el juego online.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "Para jugar al ping pong, dos jugadores se pasan una pelota ligera por encima de una red con paletas. Ganas un punto cuando tu rival falla, mete la pelota en la red o la manda fuera de la mesa. Un juego se gana a **11 puntos y con 2 de ventaja**; el saque pasa al otro jugador **cada dos puntos**, y en cada punto cuando el marcador llega a 10–10.",
   sections: [
@@ -22,7 +22,11 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Una mesa reglamentaria mide 2,74 m de largo y 1,525 m de ancho, la red mide 15,25 cm de alto y la pelota tiene 40 mm de diámetro. Aunque nada de eso hace falta para echar una partida en la mesa de la cocina, y ni siquiera necesitas una mesa para practicar: el [juego de ping pong de GameLake](/es/juegos/ping-pong-online/) funciona en el móvil y en el ordenador.",
+          text: "¿Solo quieres peloteos rápidos, sin reglas que aprender? Juega a [Ping Pong](/es/juegos/ping-pong-online/), nuestro juego arcade: desliza la pala, abre el ángulo con el borde y juega contra Hops, con un amigo en el mismo dispositivo o con alguien online.",
+        },
+        {
+          type: "p",
+          text: "Una mesa reglamentaria mide 2,74 m de largo y 1,525 m de ancho, la red mide 15,25 cm de alto y la pelota tiene 40 mm de diámetro. Aunque nada de eso hace falta para echar una partida en la mesa de la cocina, y ni siquiera necesitas una mesa para practicar: el [juego de tenis de mesa de GameLake](/es/juegos/tenis-de-mesa/) funciona en el móvil y en el ordenador.",
         },
       ],
     },
@@ -148,6 +152,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "¿Eres nuevo? Activa **Enséñame** y Hops te muestra dónde botará la bola y un anillo brillante donde poner la pala, y te explica el centro seguro, el borde y los efectos. Para ganar más puntos, lee nuestros [trucos de ping pong](/es/guias/trucos-ping-pong/).",
+        },
+        {
+          type: "p",
+          text: "¿Prefieres algo más rápido? [Ping Pong](/es/juegos/ping-pong-online/) es la versión arcade: sin botes que contar, solo peloteos rápidos vistos desde arriba. Juega contra Hops en fácil, medio o difícil, o con un amigo.",
         },
       ],
     },

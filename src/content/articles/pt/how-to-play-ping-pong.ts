@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Aprenda a jogar ping pong: as regras básicas, como funciona a contagem até 11, quem saca e quando, como sacar do jeito certo e como é o jogo online.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "Para jogar ping pong, dois jogadores rebatem uma bolinha leve de um lado para o outro por cima de uma rede, usando raquetes. Você ganha o ponto quando o adversário erra, manda a bola na rede ou para fora da mesa. Uma partida vai até **11 pontos, e é preciso vencer com 2 de vantagem**; o saque passa para o outro jogador **a cada dois pontos**, e a cada ponto quando o placar chega a 10–10.",
   sections: [
@@ -22,7 +22,11 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Uma mesa oficial tem 2,74 m de comprimento e 1,525 m de largura, a rede tem 15,25 cm de altura e a bola tem 40 mm de diâmetro. Mas você não precisa de nada disso para uma partida descontraída na mesa da cozinha, e nem precisa de mesa para treinar: o [jogo de ping pong do GameLake](/pt/jogos/jogo-de-ping-pong/) funciona no celular ou no computador.",
+          text: "Só quer trocas rápidas, sem regras para aprender? Jogue [Ping Pong](/pt/jogos/jogo-de-ping-pong/), nosso jogo arcade: deslize a raquete, abra o ângulo com a borda e jogue contra o Hops, com um amigo no mesmo aparelho ou com alguém online.",
+        },
+        {
+          type: "p",
+          text: "Uma mesa oficial tem 2,74 m de comprimento e 1,525 m de largura, a rede tem 15,25 cm de altura e a bola tem 40 mm de diâmetro. Mas você não precisa de nada disso para uma partida descontraída na mesa da cozinha, e nem precisa de mesa para treinar: o [jogo de tênis de mesa do GameLake](/pt/jogos/tenis-de-mesa/) funciona no celular ou no computador.",
         },
       ],
     },
@@ -148,6 +152,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Está começando? Ligue o **Me ensina** e o Hops mostra onde a bola vai quicar e um anel brilhante onde pôr a raquete, e explica o meio seguro, a borda e os efeitos. Para ganhar mais pontos, leia nossas [dicas de ping pong](/pt/guias/dicas-de-ping-pong/).",
+        },
+        {
+          type: "p",
+          text: "Quer algo mais rápido? [Ping Pong](/pt/jogos/jogo-de-ping-pong/) é a versão arcade: sem quiques para contar, só trocas rápidas vistas de cima. Jogue contra o Hops no fácil, médio ou difícil, ou com um amigo.",
         },
       ],
     },

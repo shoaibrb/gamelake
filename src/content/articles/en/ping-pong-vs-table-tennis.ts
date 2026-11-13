@@ -8,7 +8,7 @@ const article: Article = {
   description:
     "Is ping pong the same as table tennis? The short answer, where the name ping-pong came from, who invented the game and how it became an Olympic sport.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "Ping pong and table tennis are **the same game**. Table tennis is the official name of the sport, used by the international federation and at the Olympics; ping pong is the everyday name, and it usually means a relaxed game at home, school or work. The name **ping-pong** started as a brand name for table tennis sets in England in 1901.",
   sections: [
@@ -18,6 +18,10 @@ const article: Article = {
         {
           type: "p",
           text: "Both names describe two players (or two pairs) hitting a small, light ball over a net on a table with paddles. The rules are the same: games to 11, win by two, two serves each. What differs is mostly **who is talking**.",
+        },
+        {
+          type: "p",
+          text: "Just want quick rallies, no rules to learn? Play [Ping Pong](/games/ping-pong-game/), our arcade game: slide your paddle, angle the ball off its edge and play Hops, a friend on the same device or someone online.",
         },
         {
           type: "table",
@@ -138,6 +142,10 @@ const article: Article = {
         {
           type: "p",
           text: "Read [how to play ping pong](/guides/how-to-play-ping-pong/) for the rules and serving, or our [ping pong tips](/guides/ping-pong-tips/) to start winning more points.",
+        },
+        {
+          type: "p",
+          text: "Want something quicker? [Ping Pong](/games/ping-pong-game/) is the arcade version: no bounces to count, just fast rallies seen from above. Play Hops on Easy, Medium or Hard, or a friend.",
         },
       ],
     },

@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Wskazówki do ping ponga, które dają punkty: bezpieczny środek paletki, krawędź do kończenia, topspin i podcięcie, smecz i rywale z Turnieju.",
   published: "2026-11-08",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "Najszybszy sposób na więcej punktów w ping pongu to **najpierw utrzymać piłkę na stole, a dopiero potem szukać kończącego uderzenia**. Graj środkiem paletki, gdy chcesz bezpiecznie odbić, a krawędzią tylko wtedy, gdy chcesz posłać piłkę szeroko, celuj w stronę, której rywal nie pilnuje, i po każdym uderzeniu wracaj na środek. Mieszaj **topspin i podcięcie**, a smecz zachowaj na piłkę, do której dobrze stoisz.",
   sections: [
@@ -18,7 +18,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "W [grze w ping ponga na GameLake](/pl/gry/ping-pong/) liczy się, gdzie piłka trafi w paletkę. Środek to bezpieczne odbicie, po którym piłka spokojnie ląduje na stole. Krawędź posyła piłkę szeroko: tak zdobywa się punkty, ale też tak piłka ląduje poza stołem. Graj środkiem, gdy musisz się wyciągać albo jesteś pod presją, a krawędzią, gdy dobrze stoisz.",
+          text: "W [grze w tenisa stołowego na GameLake](/pl/gry/tenis-stolowy/) liczy się, gdzie piłka trafi w paletkę. Środek to bezpieczne odbicie, po którym piłka spokojnie ląduje na stole. Krawędź posyła piłkę szeroko: tak zdobywa się punkty, ale też tak piłka ląduje poza stołem. Graj środkiem, gdy musisz się wyciągać albo jesteś pod presją, a krawędzią, gdy dobrze stoisz.",
+        },
+        {
+          type: "p",
+          text: "Chcesz po prostu szybkich wymian, bez uczenia się zasad? Zagraj w [Ping Ponga](/pl/gry/ping-pong/), naszą grę zręcznościową: przesuwaj paletkę, kieruj piłkę krawędzią pod kątem i graj z Hopsem, ze znajomym na jednym urządzeniu albo z kimś online.",
         },
         {
           type: "diagram",
@@ -138,6 +142,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Każda wygrana w Turnieju daje od 1 do 3 gwiazdek: 3, gdy rywal zdobywa średnio 3 punkty lub mniej w secie, 2 przy 6 lub mniej. Na mapie Turnieju możesz powtórzyć każdy mecz, do którego już doszedłeś, i zebrać brakujące gwiazdki. Zasady i liczenie punktów znajdziesz w poradniku [ping pong: zasady gry](/pl/poradniki/ping-pong-zasady/).",
+        },
+        {
+          type: "p",
+          text: "Wolisz coś szybszego? [Ping Pong](/pl/gry/ping-pong/) to wersja zręcznościowa: bez liczenia odbić, same szybkie wymiany widziane z góry. Zagraj z Hopsem na poziomie łatwym, średnim lub trudnym albo ze znajomym.",
         },
       ],
     },

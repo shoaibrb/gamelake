@@ -8,7 +8,7 @@ const article: Article = {
   description:
     "Learn how to play ping pong: the basic rules, how scoring to 11 works, who serves when, how to serve legally and how the online game plays.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "To play ping pong, two players hit a light ball back and forth over a net with paddles. You win a point when your opponent misses, hits the ball into the net or off the table. A game goes to **11 points, and you must win by 2**; the serve passes to the other player **every two points**, and every point once the score reaches 10–10.",
   sections: [
@@ -18,6 +18,10 @@ const article: Article = {
         {
           type: "p",
           text: "Ping pong (the official sport is called table tennis) is played on a table split in half by a low net. Each player has a paddle, sometimes called a bat or racket, and there is one small, light ball. The aim is simple: keep hitting the ball back onto your opponent's half until they can't return it.",
+        },
+        {
+          type: "p",
+          text: "Just want quick rallies, no rules to learn? Play [Ping Pong](/games/ping-pong-game/), our arcade game: slide your paddle, angle the ball off its edge and play Hops, a friend on the same device or someone online.",
         },
         {
           type: "p",
@@ -147,6 +151,10 @@ const article: Article = {
         {
           type: "p",
           text: "New to it? Turn on **Teach me** and Hops shows where the ball will bounce and a glowing ring where to put your paddle, and explains the safe middle, the edge and spin. For ways to win more points, read our [ping pong tips](/guides/ping-pong-tips/).",
+        },
+        {
+          type: "p",
+          text: "Want something quicker? [Ping Pong](/games/ping-pong-game/) is the arcade version: no bounces to count, just fast rallies seen from above. Play Hops on Easy, Medium or Hard, or a friend.",
         },
       ],
     },

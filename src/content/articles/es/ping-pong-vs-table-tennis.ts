@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "¿Ping pong y tenis de mesa son lo mismo? Respuesta corta, de dónde viene el nombre ping-pong, quién inventó el juego y cómo llegó a los Juegos Olímpicos.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "El ping pong y el tenis de mesa son **el mismo juego**. Tenis de mesa es el nombre oficial del deporte, el que usan la federación internacional y los Juegos Olímpicos; ping pong es el nombre de todos los días, y normalmente se refiere a una partida tranquila en casa, en el colegio o en el trabajo. El nombre **ping-pong** nació como marca comercial de unos juegos de tenis de mesa en Inglaterra en 1901.",
   sections: [
@@ -19,6 +19,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Los dos nombres describen a dos jugadores (o dos parejas) que se pasan una pelota pequeña y ligera por encima de una red, sobre una mesa, con paletas. Las reglas son las mismas: juegos a 11, ganar por dos y dos saques cada uno. Lo que cambia es, sobre todo, **quién habla**.",
+        },
+        {
+          type: "p",
+          text: "¿Solo quieres peloteos rápidos, sin reglas que aprender? Juega a [Ping Pong](/es/juegos/ping-pong-online/), nuestro juego arcade: desliza la pala, abre el ángulo con el borde y juega contra Hops, con un amigo en el mismo dispositivo o con alguien online.",
         },
         {
           type: "table",
@@ -121,7 +125,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Lo llames como lo llames, puedes jugar ahora mismo en el navegador: el [juego de ping pong de GameLake](/es/juegos/ping-pong-online/) es tenis de mesa de verdad en un club de neón, visto en 3D desde detrás de tu pala. La bola bota en la mesa, puede tocar la red o irse fuera, y tú le das liftado, cortado y efecto lateral, y llenas un medidor para rematar. Sube por la Gira contra rivales con su propio estilo o juega contra Hops en Fácil, Medio o Difícil. Mantiene la puntuación real: a 11, ganando por 2, con dos saques cada uno.",
+          text: "Lo llames como lo llames, puedes jugar ahora mismo en el navegador: el [juego de tenis de mesa de GameLake](/es/juegos/tenis-de-mesa/) es tenis de mesa de verdad en un club de neón, visto en 3D desde detrás de tu pala. La bola bota en la mesa, puede tocar la red o irse fuera, y tú le das liftado, cortado y efecto lateral, y llenas un medidor para rematar. Sube por la Gira contra rivales con su propio estilo o juega contra Hops en Fácil, Medio o Difícil. Mantiene la puntuación real: a 11, ganando por 2, con dos saques cada uno.",
         },
         {
           type: "diagram",
@@ -139,6 +143,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Lee [las reglas del ping pong](/es/guias/reglas-del-ping-pong/) para la puntuación y el saque, o nuestros [trucos de ping pong](/es/guias/trucos-ping-pong/) para empezar a ganar más puntos.",
+        },
+        {
+          type: "p",
+          text: "¿Prefieres algo más rápido? [Ping Pong](/es/juegos/ping-pong-online/) es la versión arcade: sin botes que contar, solo peloteos rápidos vistos desde arriba. Juega contra Hops en fácil, medio o difícil, o con un amigo.",
         },
       ],
     },

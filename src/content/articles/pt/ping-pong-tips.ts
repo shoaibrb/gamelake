@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Dicas de ping pong que ganham pontos: o meio seguro da raquete, a borda para fechar, topspin e backspin, a cortada e como vencer cada rival da Turnê.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "O jeito mais rápido de ganhar mais pontos no ping pong é **manter a bola na mesa primeiro e buscar o ponto depois**. Use o meio da raquete para devoluções seguras e a borda só quando quiser mandar a bola aberta, mire no lado que o adversário não está cobrindo e volte para o centro depois de cada batida. Misture **topspin e backspin**, e guarde a cortada para uma bola em que você esteja bem posicionado.",
   sections: [
@@ -18,7 +18,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "No [jogo de ping pong do GameLake](/pt/jogos/jogo-de-ping-pong/) faz diferença onde a bola pega na raquete. O meio é uma devolução segura que cai tranquila na mesa. A borda manda a bola aberta, que é como se ganham pontos, mas também é assim que ela sai da mesa. Use o meio quando estiver esticado ou sob pressão, e a borda quando estiver bem posicionado.",
+          text: "No [jogo de tênis de mesa do GameLake](/pt/jogos/tenis-de-mesa/) faz diferença onde a bola pega na raquete. O meio é uma devolução segura que cai tranquila na mesa. A borda manda a bola aberta, que é como se ganham pontos, mas também é assim que ela sai da mesa. Use o meio quando estiver esticado ou sob pressão, e a borda quando estiver bem posicionado.",
+        },
+        {
+          type: "p",
+          text: "Só quer trocas rápidas, sem regras para aprender? Jogue [Ping Pong](/pt/jogos/jogo-de-ping-pong/), nosso jogo arcade: deslize a raquete, abra o ângulo com a borda e jogue contra o Hops, com um amigo no mesmo aparelho ou com alguém online.",
         },
         {
           type: "diagram",
@@ -138,6 +142,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Cada vitória na Turnê vale de 1 a 3 estrelas: 3 se o rival fizer em média 3 pontos ou menos por set, 2 se fizer 6 ou menos. O mapa da Turnê deixa você jogar de novo qualquer partida que já alcançou para conquistá-las. Para as regras e a pontuação, veja [como jogar ping pong](/pt/guias/regras-do-ping-pong/).",
+        },
+        {
+          type: "p",
+          text: "Quer algo mais rápido? [Ping Pong](/pt/jogos/jogo-de-ping-pong/) é a versão arcade: sem quiques para contar, só trocas rápidas vistas de cima. Jogue contra o Hops no fácil, médio ou difícil, ou com um amigo.",
         },
       ],
     },

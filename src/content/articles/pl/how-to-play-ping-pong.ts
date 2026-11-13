@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Jak grać w ping ponga? Podstawowe zasady, liczenie punktów do 11, zmiana serwisu, prawidłowy serwis i zasady gry online.",
   published: "2026-11-08",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "W ping ponga gra dwóch graczy, którzy za pomocą rakietek odbijają lekką piłeczkę nad siatką. Punkt zdobywasz, gdy rywal nie odbije piłki, trafi w siatkę albo poza stół. Set trwa **do 11 punktów, a trzeba wygrać różnicą dwóch**; serwis zmienia się **co dwa punkty**, a od stanu 10:10 po każdym punkcie.",
   sections: [
@@ -22,7 +22,11 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Pełnowymiarowy stół ma 2,74 m długości i 1,525 m szerokości, siatka ma 15,25 cm wysokości, a piłeczka 40 mm średnicy. Do luźnej partyjki na stole w kuchni nic z tego nie jest ci jednak potrzebne, a do ćwiczeń nie potrzebujesz nawet stołu: [ping pong na GameLake](/pl/gry/ping-pong/) działa na telefonie i na komputerze.",
+          text: "Chcesz po prostu szybkich wymian, bez uczenia się zasad? Zagraj w [Ping Ponga](/pl/gry/ping-pong/), naszą grę zręcznościową: przesuwaj paletkę, kieruj piłkę krawędzią pod kątem i graj z Hopsem, ze znajomym na jednym urządzeniu albo z kimś online.",
+        },
+        {
+          type: "p",
+          text: "Pełnowymiarowy stół ma 2,74 m długości i 1,525 m szerokości, siatka ma 15,25 cm wysokości, a piłeczka 40 mm średnicy. Do luźnej partyjki na stole w kuchni nic z tego nie jest ci jednak potrzebne, a do ćwiczeń nie potrzebujesz nawet stołu: [tenis stołowy na GameLake](/pl/gry/tenis-stolowy/) działa na telefonie i na komputerze.",
         },
       ],
     },
@@ -148,6 +152,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Dopiero zaczynasz? Włącz **Naucz mnie**, a Hops pokaże, gdzie piłka się odbije, i świecący pierścień, w który masz wstawić paletkę, a do tego wyjaśni bezpieczny środek, krawędź i rotację. Jak zdobywać więcej punktów, przeczytasz w poradniku [ping pong: jak wygrywać](/pl/poradniki/ping-pong-jak-wygrywac/).",
+        },
+        {
+          type: "p",
+          text: "Wolisz coś szybszego? [Ping Pong](/pl/gry/ping-pong/) to wersja zręcznościowa: bez liczenia odbić, same szybkie wymiany widziane z góry. Zagraj z Hopsem na poziomie łatwym, średnim lub trudnym albo ze znajomym.",
         },
       ],
     },

@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "So spielst du Ping Pong: die Grundregeln, die Zählweise bis 11, wer wann aufschlägt, wie ein gültiger Aufschlag geht und wie das Onlinespiel läuft.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "Beim Ping Pong schlagen zwei Spieler einen leichten Ball mit Schlägern über ein Netz hin und her. Du bekommst einen Punkt, wenn dein Gegner den Ball verfehlt, ihn ins Netz oder neben den Tisch schlägt. Ein Satz geht bis **11 Punkte, und du musst mit 2 Punkten Vorsprung gewinnen**; der Aufschlag wechselt **alle zwei Punkte** zum anderen Spieler und ab 10:10 nach jedem Punkt.",
   sections: [
@@ -22,7 +22,11 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Ein Tisch in voller Größe ist 2,74 m lang und 1,525 m breit, das Netz ist 15,25 cm hoch und der Ball hat 40 mm Durchmesser. Für ein lockeres Spiel auf dem Küchentisch brauchst du das alles aber nicht, und zum Üben brauchst du überhaupt keinen Tisch: Das [Ping-Pong-Spiel von GameLake](/de/spiele/ping-pong-spiel/) läuft auf Handy und Computer.",
+          text: "Du willst einfach schnelle Ballwechsel, ohne Regeln zu lernen? Spiel [Ping Pong](/de/spiele/ping-pong-spiel/), unser Arcade-Spiel: Schieb deinen Schläger, spiel den Ball mit dem Rand schräg und tritt gegen Hops an, zu zweit an einem Gerät oder online.",
+        },
+        {
+          type: "p",
+          text: "Ein Tisch in voller Größe ist 2,74 m lang und 1,525 m breit, das Netz ist 15,25 cm hoch und der Ball hat 40 mm Durchmesser. Für ein lockeres Spiel auf dem Küchentisch brauchst du das alles aber nicht, und zum Üben brauchst du überhaupt keinen Tisch: Das [Tischtennis-Spiel von GameLake](/de/spiele/tischtennis-spiel/) läuft auf Handy und Computer.",
         },
       ],
     },
@@ -148,6 +152,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Neu dabei? Schalte **Zeig's mir** ein, und Hops zeigt, wo der Ball aufspringt, und einen leuchtenden Ring, wohin dein Schläger muss, und erklärt die sichere Mitte, den Rand und den Spin. Wie du mehr Punkte machst, steht in unseren [Tischtennis-Tipps](/de/ratgeber/tischtennis-tipps/).",
+        },
+        {
+          type: "p",
+          text: "Lieber etwas Schnelleres? [Ping Pong](/de/spiele/ping-pong-spiel/) ist die Arcade-Version: keine Aufpraller zu zählen, nur schnelle Ballwechsel von oben. Spiel gegen Hops auf Leicht, Mittel oder Schwer oder zu zweit.",
         },
       ],
     },

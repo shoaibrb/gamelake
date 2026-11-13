@@ -8,7 +8,7 @@ const article: Article = {
   description:
     "Ping pong tips that win points: safe middle returns, the edge for winners, topspin and backspin, the smash meter and how to beat each Tour rival.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "The quickest way to win more ping pong points is to **keep the ball on the table first and go for winners second**. Use the middle of your paddle for safe returns and the edge only when you want to send the ball wide, aim for the side your opponent isn't covering, and slide back to the centre after every shot. Mix **topspin and backspin**, and save your smash for a ball you're well placed for.",
   sections: [
@@ -18,6 +18,10 @@ const article: Article = {
         {
           type: "p",
           text: "In the [GameLake table tennis game](/games/table-tennis-game/) the spot where the ball meets your paddle matters. The middle is a safe return that lands comfortably on the table. The edge sends the ball wide, which is how you win points, but also how balls end up off the side of the table. Use the middle when you're stretched or under pressure, and the edge when you're in position.",
+        },
+        {
+          type: "p",
+          text: "Just want quick rallies, no rules to learn? Play [Ping Pong](/games/ping-pong-game/), our arcade game: slide your paddle, angle the ball off its edge and play Hops, a friend on the same device or someone online.",
         },
         {
           type: "diagram",
@@ -137,6 +141,10 @@ const article: Article = {
         {
           type: "p",
           text: "Each Tour win earns 1 to 3 stars: 3 if your rival averages 3 points or fewer a game, 2 for 6 or fewer. The Tour map lets you replay any match you've reached to collect them. For the rules and scoring, see [how to play ping pong](/guides/how-to-play-ping-pong/).",
+        },
+        {
+          type: "p",
+          text: "Want something quicker? [Ping Pong](/games/ping-pong-game/) is the arcade version: no bounces to count, just fast rallies seen from above. Play Hops on Easy, Medium or Hard, or a friend.",
         },
       ],
     },

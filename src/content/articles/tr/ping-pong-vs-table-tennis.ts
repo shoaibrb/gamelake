@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Pinpon ile masa tenisi aynı şey mi? Kısa cevap, ping-pong adının nereden geldiği, oyunu kimin icat ettiği ve nasıl olimpik spor olduğu.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "Pinpon (ping pong) ile masa tenisi **aynı oyundur**. Masa tenisi, uluslararası federasyonun ve olimpiyatların kullandığı resmî spor adıdır; pinpon ise gündelik addır ve genellikle evde, okulda ya da işte oynanan rahat bir oyunu anlatır. **Ping-pong** adı 1901'de İngiltere'de masa tenisi takımları için bir marka adı olarak başladı.",
   sections: [
@@ -19,6 +19,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "İki ad da bir masada raketlerle küçük, hafif bir topu filenin üstünden vuran iki oyuncuyu (ya da iki çifti) anlatır. Kurallar aynıdır: 11 sayılık oyunlar, iki sayı farkla galibiyet, her oyuncuya iki servis. Farklı olan çoğunlukla **kimin konuştuğudur**.",
+        },
+        {
+          type: "p",
+          text: "Kural öğrenmeden hızlı ralliler mi istiyorsun? Arcade oyunumuz [Ping Pong](/tr/oyunlar/masa-tenisi-oyunu/) ile oyna: raketini kaydır, kenarıyla topa açı ver ve Hops'a, aynı cihazda bir arkadaşına ya da online birine karşı oyna.",
         },
         {
           type: "table",
@@ -121,7 +125,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Adına ne dersen de, şimdi tarayıcında oynayabilirsin: [GameLake'in masa tenisi oyunu](/tr/oyunlar/masa-tenisi-oyunu/), raketinin arkasından 3D görülen neon bir kulüpte gerçek masa tenisidir. Top masada seker, fileye takılabilir ya da dışarı çıkabilir; sen de topspin, backspin ve yan falso verir, smaç için bir göstergeyi doldurursun. Kendi tarzı olan rakiplere karşı Tur'da yüksel ya da Kolay, Orta veya Zor seviyede Hops'la oyna. Gerçek puanlama korunur: 2 farkla 11'e kadar, ikişer servis.",
+          text: "Adına ne dersen de, şimdi tarayıcında oynayabilirsin: [GameLake'in masa tenisi oyunu](/tr/oyunlar/masa-tenisi-3d/), raketinin arkasından 3D görülen neon bir kulüpte gerçek masa tenisidir. Top masada seker, fileye takılabilir ya da dışarı çıkabilir; sen de topspin, backspin ve yan falso verir, smaç için bir göstergeyi doldurursun. Kendi tarzı olan rakiplere karşı Tur'da yüksel ya da Kolay, Orta veya Zor seviyede Hops'la oyna. Gerçek puanlama korunur: 2 farkla 11'e kadar, ikişer servis.",
         },
         {
           type: "diagram",
@@ -139,6 +143,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Kurallar ve servis için [masa tenisi kuralları](/tr/rehberler/masa-tenisi-kurallari/) yazısını, daha çok sayı kazanmaya başlamak için de [masa tenisi taktiklerimizi](/tr/rehberler/masa-tenisi-taktikleri/) oku.",
+        },
+        {
+          type: "p",
+          text: "Daha hızlı bir şey mi istiyorsun? [Ping Pong](/tr/oyunlar/masa-tenisi-oyunu/) arcade sürümü: sayılacak sekme yok, yukarıdan görünen hızlı ralliler var. Hops'a karşı kolay, orta ya da zor seviyede ya da bir arkadaşınla oyna.",
         },
       ],
     },

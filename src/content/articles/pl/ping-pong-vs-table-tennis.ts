@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Czy ping pong to to samo co tenis stołowy? Krótka odpowiedź, skąd wzięła się nazwa ping-pong, kto wymyślił tę grę i jak została sportem olimpijskim.",
   published: "2026-11-08",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "Ping pong i tenis stołowy to **ta sama gra**. Tenis stołowy to oficjalna nazwa dyscypliny, której używają międzynarodowa federacja i igrzyska olimpijskie; ping pong to nazwa potoczna, najczęściej oznaczająca luźną grę w domu, w szkole albo w pracy. Nazwa **ping-pong** zaczęła się od marki zestawów do tenisa stołowego, sprzedawanych w Anglii w 1901 roku.",
   sections: [
@@ -19,6 +19,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Obie nazwy opisują to samo: dwoje graczy (albo dwie pary) odbija rakietkami małą, lekką piłeczkę nad siatką na stole. Zasady są takie same: gem do 11 punktów, przewaga dwóch punktów, po dwa serwy z rzędu. Różni się głównie to, **kto mówi**.",
+        },
+        {
+          type: "p",
+          text: "Chcesz po prostu szybkich wymian, bez uczenia się zasad? Zagraj w [Ping Ponga](/pl/gry/ping-pong/), naszą grę zręcznościową: przesuwaj paletkę, kieruj piłkę krawędzią pod kątem i graj z Hopsem, ze znajomym na jednym urządzeniu albo z kimś online.",
         },
         {
           type: "table",
@@ -121,7 +125,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Jakkolwiek to nazwiesz, możesz zagrać od razu w przeglądarce: [gra w ping ponga na GameLake](/pl/gry/ping-pong/) to prawdziwy tenis stołowy w neonowym klubie, widziany w 3D zza twojej paletki. Piłka odbija się od stołu, może zahaczyć o siatkę albo wyjść na aut, a ty grasz topspinem, podcięciem i rotacją boczną i napełniasz pasek, żeby zrobić smecz. Wspinaj się w Turnieju przeciw rywalom z własnym stylem albo zagraj z Hopsem na poziomie Łatwym, Średnim lub Trudnym. Punkty liczy się jak w prawdziwej grze: do 11, z przewagą 2, po dwa serwisy.",
+          text: "Jakkolwiek to nazwiesz, możesz zagrać od razu w przeglądarce: [gra w tenisa stołowego na GameLake](/pl/gry/tenis-stolowy/) to prawdziwy tenis stołowy w neonowym klubie, widziany w 3D zza twojej paletki. Piłka odbija się od stołu, może zahaczyć o siatkę albo wyjść na aut, a ty grasz topspinem, podcięciem i rotacją boczną i napełniasz pasek, żeby zrobić smecz. Wspinaj się w Turnieju przeciw rywalom z własnym stylem albo zagraj z Hopsem na poziomie Łatwym, Średnim lub Trudnym. Punkty liczy się jak w prawdziwej grze: do 11, z przewagą 2, po dwa serwisy.",
         },
         {
           type: "diagram",
@@ -139,6 +143,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Przeczytaj, [jak grać w ping ponga](/pl/poradniki/ping-pong-zasady/), żeby poznać zasady i serwowanie, albo nasze [wskazówki do ping ponga](/pl/poradniki/ping-pong-jak-wygrywac/), żeby zdobywać więcej punktów.",
+        },
+        {
+          type: "p",
+          text: "Wolisz coś szybszego? [Ping Pong](/pl/gry/ping-pong/) to wersja zręcznościowa: bez liczenia odbić, same szybkie wymiany widziane z góry. Zagraj z Hopsem na poziomie łatwym, średnim lub trudnym albo ze znajomym.",
         },
       ],
     },

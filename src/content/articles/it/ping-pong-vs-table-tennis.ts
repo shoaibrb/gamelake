@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Ping pong e tennistavolo sono la stessa cosa? La risposta breve, l'origine del nome, chi ha inventato il gioco e come è diventato sport olimpico.",
   published: "2026-11-08",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "Ping pong e tennistavolo sono **lo stesso gioco**. Tennistavolo è il nome ufficiale dello sport, usato dalla federazione internazionale e alle Olimpiadi; ping pong è il nome di tutti i giorni e di solito indica una partita rilassata a casa, a scuola o in ufficio. Il nome **ping-pong** nacque come marchio per i set da tennistavolo in Inghilterra nel 1901.",
   sections: [
@@ -19,6 +19,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Entrambi i nomi descrivono due giocatori (o due coppie) che colpiscono con le racchette una pallina piccola e leggera al di sopra di una rete, su un tavolo. Le regole sono le stesse: set ai 11 punti, vince chi ha due punti di scarto, due servizi a testa. Cambia soprattutto **chi sta parlando**.",
+        },
+        {
+          type: "p",
+          text: "Vuoi solo scambi veloci, senza regole da imparare? Gioca a [Ping Pong](/it/giochi/ping-pong/), il nostro gioco arcade: fai scorrere la racchetta, apri l'angolo con il bordo e sfida Hops, un amico sullo stesso dispositivo o qualcuno online.",
         },
         {
           type: "table",
@@ -121,7 +125,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Comunque tu lo chiami, puoi giocare subito nel browser: il [gioco di ping pong di GameLake](/it/giochi/ping-pong/) è vero tennis da tavolo in un club al neon, visto in 3D da dietro la tua racchetta. La pallina rimbalza sul tavolo, può toccare la rete o uscire, e tu dai topspin, backspin ed effetto laterale e riempi una barra per la schiacciata. Scala il Tour contro avversari con il loro stile oppure sfida Hops a Facile, Medio o Difficile. Il punteggio è quello vero: a 11, con 2 punti di vantaggio, due servizi a testa.",
+          text: "Comunque tu lo chiami, puoi giocare subito nel browser: il [gioco di tennis da tavolo di GameLake](/it/giochi/tennis-da-tavolo/) è vero tennis da tavolo in un club al neon, visto in 3D da dietro la tua racchetta. La pallina rimbalza sul tavolo, può toccare la rete o uscire, e tu dai topspin, backspin ed effetto laterale e riempi una barra per la schiacciata. Scala il Tour contro avversari con il loro stile oppure sfida Hops a Facile, Medio o Difficile. Il punteggio è quello vero: a 11, con 2 punti di vantaggio, due servizi a testa.",
         },
         {
           type: "diagram",
@@ -139,6 +143,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Leggi [come si gioca a ping pong](/it/guide/regole-ping-pong/) per le regole e il servizio, oppure i nostri [consigli per il ping pong](/it/guide/consigli-ping-pong/) per iniziare a fare più punti.",
+        },
+        {
+          type: "p",
+          text: "Vuoi qualcosa di più veloce? [Ping Pong](/it/giochi/ping-pong/) è la versione arcade: niente rimbalzi da contare, solo scambi veloci visti dall'alto. Sfida Hops in Facile, Medio o Difficile, oppure un amico.",
         },
       ],
     },

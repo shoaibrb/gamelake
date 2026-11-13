@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Masa tenisi nasıl oynanır: temel kurallar, 11 sayıya kadar puanlama, servisi kimin ne zaman attığı, kurallara uygun servis ve online oyunun işleyişi.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "Masa tenisinde (pinpon) iki oyuncu raketlerle hafif bir topu filenin üstünden karşılıklı vurur. Rakibin topu kaçırınca, fileye vurunca ya da masanın dışına atınca sayı senindir. Bir oyun **11 sayıya kadar oynanır ve 2 sayı farkla kazanılır**; servis **her iki sayıda bir** diğer oyuncuya geçer, skor 10–10 olunca da her sayıda değişir.",
   sections: [
@@ -22,7 +22,11 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Tam boy bir masa 2,74 m uzunluğunda ve 1,525 m genişliğindedir, file 15,25 cm yüksekliğindedir ve top 40 mm çapındadır. Yine de mutfak masasında keyfine bir oyun için bunların hiçbirine gerek yok; çalışmak içinse masaya bile gerek yok: [GameLake'in masa tenisi oyunu](/tr/oyunlar/masa-tenisi-oyunu/) telefonda da bilgisayarda da çalışır.",
+          text: "Kural öğrenmeden hızlı ralliler mi istiyorsun? Arcade oyunumuz [Ping Pong](/tr/oyunlar/masa-tenisi-oyunu/) ile oyna: raketini kaydır, kenarıyla topa açı ver ve Hops'a, aynı cihazda bir arkadaşına ya da online birine karşı oyna.",
+        },
+        {
+          type: "p",
+          text: "Tam boy bir masa 2,74 m uzunluğunda ve 1,525 m genişliğindedir, file 15,25 cm yüksekliğindedir ve top 40 mm çapındadır. Yine de mutfak masasında keyfine bir oyun için bunların hiçbirine gerek yok; çalışmak içinse masaya bile gerek yok: [GameLake'in masa tenisi oyunu](/tr/oyunlar/masa-tenisi-3d/) telefonda da bilgisayarda da çalışır.",
         },
       ],
     },
@@ -148,6 +152,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Yeni misin? **Öğret**'i aç; Hops topun nerede sekeceğini ve raketini koyman gereken parlayan halkayı gösterir, güvenli ortayı, kenarı ve falsoyu anlatır. Daha çok sayı kazanmak için [masa tenisi taktiklerimizi](/tr/rehberler/masa-tenisi-taktikleri/) oku.",
+        },
+        {
+          type: "p",
+          text: "Daha hızlı bir şey mi istiyorsun? [Ping Pong](/tr/oyunlar/masa-tenisi-oyunu/) arcade sürümü: sayılacak sekme yok, yukarıdan görünen hızlı ralliler var. Hops'a karşı kolay, orta ya da zor seviyede ya da bir arkadaşınla oyna.",
         },
       ],
     },

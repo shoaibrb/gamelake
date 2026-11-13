@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Consigli per vincere a ping pong: il centro sicuro della racchetta, il bordo per chiudere, topspin e backspin, la schiacciata e gli avversari del Tour.",
   published: "2026-11-08",
-  updated: "2026-11-09",
+  updated: "2026-11-13",
   answer:
     "Il modo più rapido per vincere più punti a ping pong è **tenere prima la pallina sul tavolo e cercare il colpo vincente solo dopo**. Usa il centro della racchetta per le risposte sicure e il bordo solo quando vuoi mandare la pallina larga, mira al lato che l'avversario non copre e torna al centro dopo ogni colpo. Alterna **topspin e backspin**, e tieni la schiacciata per una pallina su cui sei ben piazzato.",
   sections: [
@@ -18,7 +18,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Nel [gioco di ping pong di GameLake](/it/giochi/ping-pong/) conta dove la pallina tocca la racchetta. Il centro è una risposta sicura che ricade tranquilla sul tavolo. Il bordo manda la pallina larga: così si vincono i punti, ma è anche così che finisce fuori dal tavolo. Usa il centro quando sei in difficoltà o sotto pressione, e il bordo quando sei ben piazzato.",
+          text: "Nel [gioco di tennis da tavolo di GameLake](/it/giochi/tennis-da-tavolo/) conta dove la pallina tocca la racchetta. Il centro è una risposta sicura che ricade tranquilla sul tavolo. Il bordo manda la pallina larga: così si vincono i punti, ma è anche così che finisce fuori dal tavolo. Usa il centro quando sei in difficoltà o sotto pressione, e il bordo quando sei ben piazzato.",
+        },
+        {
+          type: "p",
+          text: "Vuoi solo scambi veloci, senza regole da imparare? Gioca a [Ping Pong](/it/giochi/ping-pong/), il nostro gioco arcade: fai scorrere la racchetta, apri l'angolo con il bordo e sfida Hops, un amico sullo stesso dispositivo o qualcuno online.",
         },
         {
           type: "diagram",
@@ -138,6 +142,10 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Ogni vittoria nel Tour vale da 1 a 3 stelle: 3 se l'avversario fa in media 3 punti o meno a set, 2 se ne fa 6 o meno. Con la mappa del Tour puoi rigiocare qualsiasi partita che hai già raggiunto per conquistarle. Per regole e punteggio, leggi [come si gioca a ping pong](/it/guide/regole-ping-pong/).",
+        },
+        {
+          type: "p",
+          text: "Vuoi qualcosa di più veloce? [Ping Pong](/it/giochi/ping-pong/) è la versione arcade: niente rimbalzi da contare, solo scambi veloci visti dall'alto. Sfida Hops in Facile, Medio o Difficile, oppure un amico.",
         },
       ],
     },
