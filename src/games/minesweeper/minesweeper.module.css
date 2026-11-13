@@ -48,11 +48,12 @@
 .top:has(> :global([data-player-tools]:not(:empty))) > .stats {
   margin-left: auto;
 }
-@media (max-width: 640px) {
-  /* phones: modes and the buttons share the first line, the stats get the second line to themselves */
-  .top:has(> :global([data-player-tools]:not(:empty))) {
-    row-gap: 8px;
-  }
+.top:has(> :global([data-player-tools]:not(:empty))) {
+  container-type: inline-size;
+  row-gap: 8px;
+}
+@container (max-width: 760px) {
+  /* a narrow game (phones, tablets, small windows): modes and the buttons share the first line, the stats get the second */
   .top:has(> :global([data-player-tools]:not(:empty))) > .seg {
     flex: 0 1 auto;
     min-width: 0;
