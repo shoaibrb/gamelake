@@ -1,4 +1,5 @@
 import type { TranslatedArticle } from "../types";
+import t_mini_golf_obstacles from "./mini-golf-obstacles";
 import t_makao_rules from "./makao-rules";
 import t_how_to_drift from "./how-to-drift";
 import t_what_is_drifting from "./what-is-drifting";
@@ -285,4 +286,5 @@ export const translations: TranslatedArticle[] = [
   t_what_is_drifting,
   t_best_drift_cars,
   t_makao_rules,
+  t_mini_golf_obstacles,
 ];

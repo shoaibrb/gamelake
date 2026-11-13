@@ -460,6 +460,8 @@ export type TrainsDiagram = {
  */
 export type LakeGolfDiagram = {
   kind: "lakegolf";
+  /** Which course (default Lily Lake). */
+  course?: "lily" | "neon" | "canyon";
   hole: number;
   /** Part of the hole to show, as [from, to] in course units up from the tee (default: all of it). */
   crop?: [number, number];

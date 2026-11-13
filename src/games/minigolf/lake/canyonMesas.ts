@@ -256,7 +256,7 @@ const LOCAL: Local[] = [
   },
   // 16 Two Bridges: two chasms right across, each with one bridge; or jump the first
   {
-    par: 4,
+    par: 3,
     tee: { x: 0, y: 0 },
     cup: { x: 5, y: 42 },
     pieces: [{ pts: [[0, -2], [0, 46]], w: 22, box: 4 }],
@@ -265,7 +265,7 @@ const LOCAL: Local[] = [
       { x: 0, y: 30, hx: 12.5, hy: 2.2, bridges: [{ at: 6, w: 3 }] },
     ],
     jumps: [{ x: 3, y: 7.6, deg: 90, hx: 1.2, hy: 1 }],
-    pads: [{ x: -6, y: 6, r: 0.9, deg: 90 }, { x: -2, y: 22, r: 0.9, deg: 0 }],
+    pads: [{ x: -6, y: 6, r: 0.9, deg: 90 }, { x: 1.4, y: 4.1, r: 0.9, deg: 75 }, { x: -2, y: 22, r: 0.9, deg: 0 }],
     rocks: [cactus(9, 22), cactus(-9, 40)],
     posts: [{ x: 0, y: 37 }],
     boxes: [{ x: -8, y: 22 }],

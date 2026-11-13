@@ -62,6 +62,7 @@ import spaceRocksHowToPlay from "./en/how-to-play-asteroid-game";
 import spaceRocksTips from "./en/asteroid-game-tips";
 import miniGolfHowToPlay from "./en/how-to-play-mini-golf";
 import miniGolfTips from "./en/mini-golf-tips";
+import miniGolfObstacles from "./en/mini-golf-obstacles";
 import brickBreakerHowToPlay from "./en/how-to-play-brick-breaker";
 import brickBreakerTips from "./en/brick-breaker-tips";
 import brickBreakerHistory from "./en/brick-breaker-history";
@@ -275,6 +276,7 @@ export const articles: Article[] = [
   spaceRocksTips,
   miniGolfHowToPlay,
   miniGolfTips,
+  miniGolfObstacles,
   brickBreakerHowToPlay,
   brickBreakerTips,
   brickBreakerHistory,
