@@ -1,5 +1,6 @@
 "use client";
 
+import { UndoIcon } from "../shared/UndoIcon";
 import {
   useCallback,
   useEffect,
@@ -973,13 +974,13 @@ export function WaterSort({ locale }: { locale: Locale }) {
                   </button>
                 )}
                 {undoLeft > 0 && history.length > 0 && (
-                  <button
+                  <button aria-label={t.undo} data-tip={t.undo}
                     type="button"
                     className={ms.play}
                     onClick={undo}
                     autoFocus
                   >
-                    ↶ {t.undo}
+                    <UndoIcon />
                   </button>
                 )}
               </div>
@@ -993,7 +994,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
         {race && <RaceStrip table={table} locale={locale} />}
         <div className={sh.controls}>
           
-          <button
+          <button aria-label={t.undo} data-tip={t.undo}
             type="button"
             className={`${sh.btn} ${s.ctl}`}
             onClick={undo}
@@ -1001,7 +1002,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
             title={t.undoLeft}
             data-act="undo"
           >
-            ↶ {t.undo}
+            <UndoIcon />
             <small className={s.badge} aria-label={t.undoLeft}>
               {undoLeft}
             </small>

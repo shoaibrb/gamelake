@@ -1,5 +1,6 @@
 "use client";
 
+import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -793,13 +794,13 @@ export function Morris({ locale }: { locale: Locale }) {
           <OnlineBar table={table} locale={locale} colors={seatColors} />
         ) : (
           <div className={`${sh.controls} ${s.controls}`}>
-            <button
+            <button aria-label={v.undo} data-tip={v.undo}
               type="button"
               className={sh.btn}
               onClick={undo}
               disabled={!(stack.length || game.s.take) || over || busy || thinking || mode === "hard"}
             >
-              ↶ {v.undo}
+              <UndoIcon />
             </button>
             <button type="button" className={`${sh.btn} ${s.flyBtn}`} aria-pressed={noFly} onClick={toggleFly}>
               <span className={s.switch} aria-hidden="true" />

@@ -1,5 +1,6 @@
 "use client";
 
+import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
@@ -475,8 +476,8 @@ export function G2048({ locale }: { locale: Locale }) {
         ) : (
         <div className={sh.controls}>
                     {CAN_UNDO[mode] && (
-            <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={undo} disabled={!prev || over}>
-              ↶ {t.undo}
+            <button aria-label={t.undo} data-tip={t.undo} type="button" className={`${sh.btn} ${s.ctl}`} onClick={undo} disabled={!prev || over}>
+              <UndoIcon />
             </button>
           )}
           <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={() => begin(mode)}>

@@ -1,5 +1,6 @@
 "use client";
 
+import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
@@ -620,8 +621,8 @@ export function RiverCrossing({ locale }: { locale: Locale }) {
       below={
         <div className={s.below}>
           <div className={sh.controls}>
-            <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={undo} disabled={!(playing || !!eaten) || !history.length} data-act="undo">
-              ↶ {t.undo}
+            <button aria-label={t.undo} data-tip={t.undo} type="button" className={`${sh.btn} ${s.ctl}`} onClick={undo} disabled={!(playing || !!eaten) || !history.length} data-act="undo">
+              <UndoIcon />
             </button>
             <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={restart} disabled={sailing || (status === "won" && mode === "daily")} data-act="restart">
               ↺ {t.restart}

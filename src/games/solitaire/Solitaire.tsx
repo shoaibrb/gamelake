@@ -1,5 +1,6 @@
 "use client";
 
+import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
@@ -609,13 +610,13 @@ export function Solitaire({ locale, turn3 = false }: { locale: Locale; turn3?: b
       help={`${t.help} ${mode === "easy" || mode === "daily" ? t.draw1 : t.draw3}.`}
       below={
         <div className={sh.controls}>
-          <button
+          <button aria-label={t.undo} data-tip={t.undo}
             type="button"
             className={sh.btn}
             onClick={undo}
             disabled={!history.length || status === "won"}
           >
-            ↶ {t.undo}
+            <UndoIcon />
           </button>
                     {canAutoFinish(state) && status !== "won" ? (
             <button

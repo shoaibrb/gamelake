@@ -1,5 +1,6 @@
 "use client";
 
+import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
@@ -638,8 +639,8 @@ export function Golf({ locale }: { locale: Locale }) {
       help={`${t.help} ${t.rule(state.wrap, state.kingStop)}.`}
       below={
         <div className={sh.controls}>
-          <button type="button" className={sh.btn} onClick={undo} disabled={!history.length || status === "over" || status === "cheer" || (status === "hole" && won(state))}>
-            ↶ {t.undo}
+          <button aria-label={t.undo} data-tip={t.undo} type="button" className={sh.btn} onClick={undo} disabled={!history.length || status === "over" || status === "cheer" || (status === "hole" && won(state))}>
+            <UndoIcon />
           </button>
           <button type="button" className={sh.btn} onClick={() => begin(mode)}>
             {isRound ? t.newRound : c.newGame}
@@ -687,8 +688,8 @@ export function Golf({ locale }: { locale: Locale }) {
                 <span className={s.holePar}>{t.holePar(par, holeSc)}</span>
                 <div className={s.holeActions}>
                   {!won(state) && history.length > 0 && (
-                    <button type="button" className={sh.btn} onClick={undo}>
-                      ↶ {t.undo}
+                    <button aria-label={t.undo} data-tip={t.undo} type="button" className={sh.btn} onClick={undo}>
+                      <UndoIcon />
                     </button>
                   )}
                   <button type="button" className={s.next} onClick={nextHole} autoFocus>

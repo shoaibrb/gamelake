@@ -1,5 +1,6 @@
 "use client";
 
+import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
@@ -483,13 +484,13 @@ export function FreeCell({ locale }: { locale: Locale }) {
       help={`${t.help} ${t.dealNo(seed)}.`}
       below={
         <div className={sh.controls}>
-          <button
+          <button aria-label={solStrings[locale].undo} data-tip={solStrings[locale].undo}
             type="button"
             className={sh.btn}
             onClick={undo}
             disabled={!history.length || status === "won"}
           >
-            ↶ {solStrings[locale].undo}
+            <UndoIcon />
           </button>
                     <button type="button" className={sh.btn} onClick={() => begin(mode)}>
             {c.newGame}

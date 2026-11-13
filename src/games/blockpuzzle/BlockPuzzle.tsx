@@ -1,5 +1,6 @@
 "use client";
 
+import { UndoIcon } from "../shared/UndoIcon";
 import {
   useCallback,
   useEffect,
@@ -754,13 +755,13 @@ export function BlockPuzzle({ locale }: { locale: Locale }) {
                 >
                   {t.finish}
                 </button>
-                <button
+                <button aria-label={t.undo} data-tip={t.undo}
                   type="button"
                   className={ms.play}
                   onClick={undo}
                   autoFocus
                 >
-                  ↶ {t.undo}
+                  <UndoIcon />
                 </button>
               </div>
               <SeeBoardButton locale={locale} onClick={() => setPeekStuck(true)} />
@@ -771,13 +772,13 @@ export function BlockPuzzle({ locale }: { locale: Locale }) {
       below={
         <div className={sh.controls}>
                     {mode === "easy" && (
-            <button
+            <button aria-label={t.undo} data-tip={t.undo}
               type="button"
               className={`${sh.btn} ${s.ctl}`}
               onClick={undo}
               disabled={!prev || undoUsed || over}
             >
-              ↶ {t.undo}
+              <UndoIcon />
               <small className={s.badge} title={t.undoLeft}>
                 {undoUsed ? 0 : 1}
               </small>

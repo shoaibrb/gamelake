@@ -35,21 +35,33 @@
   font-family: var(--font-display);
   font-size: 18px;
 }
+/* the buttons under a game (Undo, New game...): compact and centred, never stretched across the frame */
 .controls {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
 }
 .controls > * {
-  flex: 1;
+  flex: 0 1 auto;
+  min-width: 132px;
 }
 .btn {
-  min-height: 52px;
+  min-height: 44px;
+  padding: 0 20px;
   border: 0;
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--surface-sunken);
   color: var(--ink);
-  font: 700 15px var(--font-sans);
+  font: 700 14px var(--font-sans);
   cursor: pointer;
+}
+/* icon-only buttons (Undo): square, the label shows as a tooltip */
+.controls > .btn[data-tip] {
+  min-width: 44px;
+  padding: 0 12px;
+  display: inline-grid;
+  place-items: center;
 }
 .btn:disabled {
   opacity: 0.4;
@@ -727,5 +739,56 @@ a.endSponsor:focus-visible {
   }
   :global(html.gl-full) .root > :last-child > div:last-child {
     top: calc(3px + env(safe-area-inset-top));
+  }
+}
+
+/* the game's own controls under the board (Undo, New game, pads, word lists): no box of their own... */
+.below {
+  display: contents;
+}
+/* ...except on a phone held sideways in full screen: they move beside the board, so the board gets the whole
+   height and the screen's width isn't wasted on empty margins */
+@media (orientation: landscape) and (max-height: 500px) {
+  :global(html.gl-full) .root {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    column-gap: 10px;
+    row-gap: 6px;
+  }
+  :global(html.gl-full) .root > * {
+    grid-column: 1 / -1;
+  }
+  :global(html.gl-full) .root > .stage {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  :global(html.gl-full) .root > .below {
+    grid-column: 2;
+    grid-row: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 8px;
+    max-width: 42vw;
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  :global(html.gl-full) .root > .below > * {
+    margin: 0;
+  }
+  /* buttons stack in the side column */
+  :global(html.gl-full) .below .controls {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+  :global(html.gl-full) .below .controls > * {
+    min-width: 0;
+  }
+  :global(html.gl-full.gl-tall) .root {
+    grid-template-rows: auto auto auto auto;
   }
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
@@ -595,8 +596,8 @@ export function TriPeaks({ locale }: { locale: Locale }) {
       help={`${t.help} ${t.rule(state.wrap)}.`}
       below={
         <div className={sh.controls}>
-          <button type="button" className={sh.btn} onClick={undo} disabled={!history.length || status === "won"}>
-            ↶ {t.undo}
+          <button aria-label={t.undo} data-tip={t.undo} type="button" className={sh.btn} onClick={undo} disabled={!history.length || status === "won"}>
+            <UndoIcon />
           </button>
           <button type="button" className={sh.btn} onClick={() => begin(mode)}>
             {c.newGame}

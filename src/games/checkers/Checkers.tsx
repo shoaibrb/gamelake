@@ -1,5 +1,6 @@
 "use client";
 
+import { UndoIcon } from "../shared/UndoIcon";
 import {
   useCallback,
   useEffect,
@@ -666,7 +667,7 @@ export function Checkers({ locale }: { locale: Locale }) {
           <OnlineBar table={table} locale={locale} colors={seatColors} />
         ) : (
         <div className={sh.controls}>
-          <button
+          <button aria-label={v.undo} data-tip={v.undo}
             type="button"
             className={sh.btn}
             onClick={undo}
@@ -674,7 +675,7 @@ export function Checkers({ locale }: { locale: Locale }) {
               !stack.length || over || busy || thinking || mode === "hard"
             }
           >
-            ↶ {v.undo}
+            <UndoIcon />
           </button>
                     <button type="button" className={sh.btn} onClick={() => reset(mode)}>
             {c.newGame}

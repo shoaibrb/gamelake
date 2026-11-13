@@ -1,5 +1,6 @@
 "use client";
 
+import { UndoIcon } from "../shared/UndoIcon";
 import {
   useCallback,
   useEffect,
@@ -433,13 +434,13 @@ export function Mahjong({ locale }: { locale: Locale }) {
       teach={{ onClick: useTeach, disabled: status === "won" }}
       below={
         <div className={sh.controls}>
-          <button
+          <button aria-label={t.undo} data-tip={t.undo}
             type="button"
             className={sh.btn}
             onClick={undo}
             disabled={!history.length || status === "won"}
           >
-            ↶ {t.undo}
+            <UndoIcon />
           </button>
                     <button
             type="button"

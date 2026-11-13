@@ -1,5 +1,6 @@
 "use client";
 
+import { UndoIcon } from "../shared/UndoIcon";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
@@ -793,8 +794,8 @@ export function WordLadder({ locale }: { locale: Locale }) {
             })}
           </div>
           <div className={sh.controls}>
-            <button type="button" className={sh.btn} onClick={undo} disabled={!playing || !ladder.length || sending}>
-              <span aria-hidden="true">↶</span> {t.undo}
+            <button aria-label={t.undo} data-tip={t.undo} type="button" className={sh.btn} onClick={undo} disabled={!playing || !ladder.length || sending}>
+              <UndoIcon />
             </button>
             {!race && (
               <button type="button" className={sh.btn} onClick={reveal} disabled={!playing}>

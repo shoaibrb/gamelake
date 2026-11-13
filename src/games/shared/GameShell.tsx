@@ -562,7 +562,7 @@ export function GameShell(p: Props) {
         <PeekBar locale={p.locale} onBack={() => setPeeking(false)} primary={p.end.primary} />
       )}
 
-      {p.below}
+      {p.below && <div className={s.below}>{p.below}</div>}
 
       <div className={ms.footerRow}>
         <p className={ms.hint}>
