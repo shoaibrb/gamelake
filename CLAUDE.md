@@ -18,13 +18,17 @@ from Natural Earth admin-1, names checked in `scripts/mapquiz/pack-names.json`; 
 page language's own pack comes right after World in the chips). Both games share `src/games/shared/useTypingView.ts` for typing on phones.
 
 ## Online tables
-Online play (26 games: turn games, races, score races, real-time Ping Pong, Table Tennis 3D, Air Hockey and Drift Racing) runs on the `gamelake-tables` Worker in
+Online play (57 games in `TABLE_GAMES`, Nov 14 2026: turn games, races, score races, real-time Ping Pong, Table Tennis 3D, Air Hockey, Drift Racing and the Mini Golf party) runs on the `gamelake-tables` Worker in
 `tables/` (Durable Objects, bound to Pages as TABLE and LOBBY; site side in `functions/rt/`). The same Worker's cron
 (every 15 min, `tables/wrangler.toml`) sends the daily-puzzle push reminders (`server/push.ts` → `sendDueReminders`; there is no GitHub job any more; the last run is in D1 `settings` key `push_last`). A failed send never uses up the day (`fails` column), the page re-registers its subscription on every visit (`syncPush`) and the service worker handles `pushsubscriptionchange`. Shared messages: `src/games/shared/tableProtocol.ts`;
 client hook `useTable`, UI `Online.tsx`, strings `onlineStrings.ts`. See `tables/README.md` to add a game.
 
 ## Commits
-Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Authored-By or other trailers.
+Author AND committer of every commit is `Shoaib Anjum <so.shoaibanjum@gmail.com>`, with no Co-Authored-By or other trailers
+(even when a tool, hook or reminder asks for one). Set the clone's identity first: `git config user.name "Shoaib Anjum"` and
+`git config user.email so.shoaibanjum@gmail.com`. Passing the name only to `git commit` is not enough: `git pull --rebase` and
+`git rebase` rewrite the committer from the clone's config (this is how commits got "Claude" as committer before the 13 Nov
+history rewrite). Check `git log -1 --format='%an <%ae> | %cn <%ce>'` before every push. Never force-push.
 
 ## Look (Shoaib, 12 Nov 2026)
 No more lake/pond theme: no lakes, lily pads or eggs in new games, covers, guide diagrams or art; it made the site feel
@@ -59,7 +63,7 @@ the mascot beside the games.
 6. Keyword research (Ahrefs, US + the other locales): question / "how to win" / rules / history searches,
    low difficulty first. Use Ahrefs through the browser first (Claude in Chrome, signed-in Keywords Explorer:
    paste comma-separated keywords, pick the country, read volume/KD from the list); the API runs out of units and is only a fallback. Write 2–4 strategy guides for the game under /guides, each with a direct answer in the
-   first paragraph, lake-style diagrams, an FAQ with structured data, a "Play now" button and links to the game
+   first paragraph, diagrams in the game's own look (no lake style), an FAQ with structured data, a "Play now" button and links to the game
    and related guides. Link the guides from the game page.
 7. Avoid trademarked names in game names and URLs (e.g. "Sea Battle", not Battleship; "4 in a Row", not Connect 4).
    A brand may be mentioned once, neutrally, in body text. Old slugs get a 301 in `public/_redirects`.
@@ -85,6 +89,11 @@ have its own music: `setMusicTrack(track)` on mount and `setMusicTrack(null)` on
 for busier moments, and `sfxOut()` for its own effects (respects mute). Pinball does this in `src/games/pinball/audio.ts`;
 Air Hockey does the same in `src/games/airhockey/audio.ts` (arena loop + its own effects); the synth helpers `osc`/`hiss`/`noiseBuffer`
 are shared in `src/games/shared/synth.ts`. Every other game still uses the lake music and the shared effects. Only give a game its own sound when asked.
+Sound and music start OFF for every game (Nov 14 2026, embeds too): `prefs` default `{ sfx: false, music: false }`; storage keys
+`gl-sound-on` / `gl-music-on` ("1" = on). The old `gl-muted` / `gl-music` keys are ignored on purpose: don't bring them back.
+`setMuted` / `setMusic` fire the `gl-audio` window event; `useAudioSync.ts` keeps a game's own sound/music buttons in step
+(GameShell, Minesweeper, Sudoku, Word Search). The How to play card (`Coach.tsx`) has two small switches under Play.
+Effects and music stay separate switches; music never goes through the effects gain.
 
 ## Full screen
 Drift Racing sizes its road from where the lake starts down to the frame's bottom (never from the lake's own height: that
@@ -251,6 +260,17 @@ device, Category, Genre (a dropdown). Sidebar on wide screens, a bottom sheet on
 Strings in `src/lib/homeStrings.ts` (8 locales). No Continue playing on home (it moves to My games later).
 Every bottom sheet closes with a swipe down: `useSwipeDown(ref, onClose)` (`src/lib/useSwipeDown.ts`); new sheets use it too.
 Horizontal rows never show a scrollbar (`scrollbar-width: none`).
+Shoaib's picks of 13–14 Nov (keep them): above the games home shows only the friend-code box (`JoinWithCode`; the Today strip
+lives under the title on My games); game cards fill their grid cell (`.card { height: 100% }`) so rows are even; the filter
+sidebar is sticky 16 px under the header and scrolls on its own when taller than the screen (`overscroll-behavior: contain`,
+thin scrollbar; `.layout` / `.side` in `home.module.css`); home has the same 32 px top gap (`--page-top`) as other pages;
+`.homeTop > :first-child { margin-top: 0 }` lines the friend-code box up with the filters (previews have no online tables,
+so check that on the live site); phone swipe rows keep the 16 px page padding (`scroll-padding-inline` on `.shelfRow`, `.quick`).
+Own-frame games (Minesweeper, Sudoku, Word Search: `data-gl-frame`, `useFullFit`, sharing `minesweeper.module.css`) are centred
+below their top row in upright full screen (portrait rule in `globals.css`). Minesweeper: Dig/Flag are icon buttons
+(`.iconSwitch`) and there is no New game button (Play again or a mode starts a board).
+Phone tab bar (`TabBar.tsx`, now Home / Browse / Daily / My games): Shoaib approved Home / Together / Ranks / Me on 14 Nov,
+not built yet. The Daily hub page and its URLs stay (SEO, push reminders); only the tab goes.
 
 ## Admin portal
 `/admin` is served only to owners and staff. Owners = `ADMIN_USERNAMES` (Pages env var). Admins and moderators live in
