@@ -1,5 +1,6 @@
 "use client";
 
+import { useSwipeDown } from "@/lib/useSwipeDown";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -103,6 +104,7 @@ function DownloadSheet({ locale, game, ready, onClose }: { locale: Locale; game:
     if (!ready) void downloadSize(game.id, locale).then(setSize, () => setSize(null));
   }, [game.id, locale, ready]);
 
+  useSwipeDown(box, onClose);
   useEffect(() => {
     box.current?.querySelector<HTMLElement>("button")?.focus();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();

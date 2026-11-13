@@ -1,5 +1,6 @@
 "use client";
 
+import { useSwipeDown } from "@/lib/useSwipeDown";
 import { TeachButton, type TeachControl } from "./TeachButton";
 import { SponsorChip, SponsorEndBrand } from "./SponsorMark";
 import { useSponsorAccent } from "./SponsorContext";
@@ -280,6 +281,8 @@ export function GameShell(p: Props) {
 
   // the end card never scrolls: when the lake is shorter than the card, lay it over the window instead
   const endRef = useRef<HTMLDivElement>(null);
+  // the end card is a bottom sheet on phones: swiping it down shows the board (Back brings it up again)
+  useSwipeDown(endRef, () => setPeeking(true), !!p.end && !peeking);
   const [endFixed, setEndFixed] = useState(false);
   const showEnd = !!(p.end && p.profile && !peeking);
   useLayoutEffect(() => {

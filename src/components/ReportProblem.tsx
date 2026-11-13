@@ -1,5 +1,6 @@
 "use client";
 
+import { useSwipeDown } from "@/lib/useSwipeDown";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { contributeStrings } from "@/lib/contributeStrings";
 import { CONTRIBUTE_MAX } from "@/lib/contribute";
@@ -54,6 +55,7 @@ function ReportSheet({ locale, game, onClose }: { locale: Locale; game: Game; on
   const box = useRef<HTMLDivElement>(null);
   const signed = typeof window !== "undefined" && !!getAccount()?.user.claimed;
 
+  useSwipeDown(box, onClose);
   useEffect(() => {
     box.current?.querySelector<HTMLElement>("button, textarea")?.focus();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();

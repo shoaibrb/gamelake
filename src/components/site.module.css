@@ -614,6 +614,28 @@
   border-radius: var(--radius-md);
   overflow: hidden;
 }
+/* home: today's dailies, reminder and join-by-code above the game browser */
+.homeTop {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.homeTop:empty {
+  display: none;
+}
+.cardPlayers {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  background: rgba(10, 22, 28, 0.86);
+  color: #fff;
+  font: 800 12px/1.2 var(--font-sans);
+}
 .cardBadge {
   position: absolute;
   top: 8px;

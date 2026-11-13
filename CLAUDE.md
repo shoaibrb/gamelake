@@ -243,6 +243,15 @@ App mode = the Android app (Trusted Web Activity opening `/?app=android`): `src/
 screen with modes kept and a Back to games button (`PlayerFrame`); guides/info pages open in a browser tab (`AppMode.tsx`);
 language follows the phone, changeable in My games. New site-wide links or buttons: decide whether the app shows them.
 
+## Home page (Nov 13 2026)
+`HomeBrowser` (client) filters the server-rendered game cards: How many players (Solo, 2–8; a game matches when
+min ≤ n ≤ max: online seats from `TABLE_GAMES`, same-device games in `LOCAL_PLAY` in `HomeView.tsx`), Online / Same
+device, Category, Genre (a dropdown). Sidebar on wide screens, a bottom sheet on phones. Filters live in the address
+(`?players=4&online=1&cat=cards&genre=tricks`). No filters: shelves (`SHELVES`) and the All games grid (`#new`).
+Strings in `src/lib/homeStrings.ts` (8 locales). No Continue playing on home (it moves to My games later).
+Every bottom sheet closes with a swipe down: `useSwipeDown(ref, onClose)` (`src/lib/useSwipeDown.ts`); new sheets use it too.
+Horizontal rows never show a scrollbar (`scrollbar-width: none`).
+
 ## Admin portal
 `/admin` is served only to owners and staff. Owners = `ADMIN_USERNAMES` (Pages env var). Admins and moderators live in
 the D1 `staff` table with permissions (`server/staff.ts`: overview, players, scores, developers, ads, sponsors, staff);

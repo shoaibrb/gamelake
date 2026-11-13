@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
+import { useSwipeDown } from "@/lib/useSwipeDown";
 import type { Locale } from "@/lib/i18n";
 import ms from "../minesweeper/minesweeper.module.css";
 import type { Hat } from "./profile";
@@ -189,6 +190,9 @@ export function CoachHelp({
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
   }, [open, hidden, close]);
+
+  // swipe the card down to close it, like every sheet
+  useSwipeDown(card, () => close(), mounted && open && !hidden);
 
   if (!coach) return null;
 

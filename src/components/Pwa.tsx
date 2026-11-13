@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSwipeDown } from "@/lib/useSwipeDown";
+import { useEffect, useRef, useState } from "react";
 import { LogoMark } from "./LogoMark";
 import s from "./site.module.css";
 
@@ -180,9 +181,12 @@ export function InstallCard({
 }
 
 function IosSheet({ t, onClose }: { t: InstallStrings; onClose: () => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  useSwipeDown(box, onClose);
   return (
     <div className={s.sheetBackdrop} onClick={onClose}>
       <div
+        ref={box}
         className={s.sheet}
         role="dialog"
         aria-label={t.iosTitle}
