@@ -456,3 +456,20 @@
   margin-top: 0;
   margin-bottom: 0;
 }
+
+/* compact controls (Nov 13): Undo, Erase, Notes and New game sit centred at thumb size, not stretched */
+.tools {
+  justify-content: center;
+  align-items: center;
+}
+.tools .tool {
+  flex: 0 1 68px;
+  min-height: 50px;
+  border-radius: 12px;
+}
+.tools .newBtn {
+  flex: 0 0 auto;
+  min-height: 46px;
+  padding: 0 18px;
+  white-space: nowrap;
+}

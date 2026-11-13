@@ -791,4 +791,22 @@ a.endSponsor:focus-visible {
   :global(html.gl-full.gl-tall) .root {
     grid-template-rows: auto auto auto auto;
   }
+  /* games with an on-screen keyboard: the side column gets a real width so the keys keep their shape, and the
+     keys are a little shorter so the whole keyboard fits beside the board */
+  :global(html.gl-full) .root:has(> .below [class*="_kb__"]) {
+    grid-template-columns: minmax(0, 1fr) min(46vw, 430px);
+  }
+  :global(html.gl-full) .root:has(> .below [class*="_kb__"]) > .below {
+    max-width: none;
+    width: 100%;
+  }
+  :global(html.gl-full) .below [class*="_kb__"] {
+    width: 100%;
+  }
+  :global(html.gl-full) .below [class*="_kb__"] button {
+    height: 38px;
+    min-height: 0;
+    min-width: 0;
+    font-size: 15px;
+  }
 }

@@ -1368,3 +1368,51 @@
     animation: none;
   }
 }
+
+/* ======================================================================================
+   Compact controls (Nov 13): the buttons under Minesweeper, Sudoku and Word Search are sized
+   for thumbs (44-46 px), sit centred in one tidy row and never stretch across the frame.
+   ====================================================================================== */
+.bottom {
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+.modeSwitch {
+  flex: 0 1 230px;
+  padding: 3px;
+  border-radius: 14px;
+}
+.modeBtn {
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 11px;
+  font-size: 14px;
+  gap: 6px;
+}
+.ringSlot {
+  width: 46px;
+  min-height: 46px;
+  border-radius: 12px;
+}
+.newBtn {
+  flex: 0 0 auto;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  box-shadow: none;
+}
+.newBtn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+@media (max-width: 640px) {
+  .modeSwitch {
+    flex: 1 1 150px;
+  }
+  .newBtn {
+    flex: 0 0 auto;
+    padding: 0 16px;
+  }
+}

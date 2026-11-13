@@ -255,8 +255,15 @@
     min-height: 46px;
   }
 }
-@media (min-width: 641px) {
+/* a computer with a real keyboard doesn't need the on-screen one; touch screens (phones on their side, tablets) keep it */
+@media (min-width: 641px) and (pointer: fine) {
   .kb {
+    display: none;
+  }
+}
+/* a phone on its side: the clue lists give their room to the keyboard (the clue bar shows the current clue) */
+@media (orientation: landscape) and (max-height: 500px) {
+  .lists {
     display: none;
   }
 }

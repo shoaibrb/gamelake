@@ -369,3 +369,13 @@
     animation: none;
   }
 }
+
+/* compact controls (Nov 13): Hint and New game sit centred at their own size */
+.tools {
+  justify-content: center;
+  align-items: center;
+}
+.tools > :first-child,
+.newBtn {
+  flex: 0 0 auto;
+}
