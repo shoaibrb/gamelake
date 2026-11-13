@@ -537,15 +537,15 @@ a.endSponsor:focus-visible {
 }
 :global(html.gl-full) .root > :last-child > div:last-child {
   position: fixed;
-  top: calc(var(--bar-btn-top, 12px) + env(safe-area-inset-top));
+  top: var(--bar-btn-top-abs, calc(var(--bar-btn-top, 12px) + env(safe-area-inset-top)));
   right: calc(54px + env(safe-area-inset-right));
   z-index: 951;
   display: flex;
   gap: 6px;
 }
 :global(html.gl-full) .root > :last-child > div:last-child button {
-  width: 36px;
-  height: 36px;
+  width: var(--bar-btn-size, 36px);
+  height: var(--bar-btn-size, 36px);
   border-radius: 10px;
   background: #183340;
 }

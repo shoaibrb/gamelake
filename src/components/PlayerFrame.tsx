@@ -136,6 +136,52 @@ export function PlayerFrame({
     else location.href = localePath(locale);
   };
 
+  // full screen: the exit, sound, music and download buttons are fixed in the corner; centre them on the game's top
+  // row, measured, because that row's height changes with the game, the screen and the phone's orientation
+  useEffect(() => {
+    if (!full) return;
+    const root = document.documentElement;
+    let row: HTMLElement | null = null;
+    const ro = new ResizeObserver(() => place());
+    const place = () => {
+      const box = boxRef.current;
+      const next = box?.querySelector<HTMLElement>("[data-gl-game] > :first-child, [data-gl-frame] > :first-child") ?? null;
+      if (next !== row) {
+        if (row) ro.unobserve(row);
+        row = next;
+        if (row) ro.observe(row);
+      }
+      if (!row) {
+        root.style.removeProperty("--bar-btn-top-abs");
+        root.style.removeProperty("--bar-btn-size");
+        return;
+      }
+      // the row's first visible line (a phone's row can wrap onto two)
+      const first = [...row.children].find((c) => c.getBoundingClientRect().height > 0) ?? row;
+      const r = first.getBoundingClientRect();
+      if (!r.height) return;
+      // a game shrunk to fit (a phone on its side) has a short row: the buttons shrink with it (not below 28 px)
+      const size = Math.round(Math.min(36, Math.max(28, r.height + 4)));
+      const mid = r.top + r.height / 2;
+      root.style.setProperty("--bar-btn-size", `${size}px`);
+      root.style.setProperty("--bar-btn-top-abs", `${Math.max(0, Math.round(mid - size / 2))}px`);
+    };
+    place();
+    const t = window.setTimeout(place, 300);
+    window.addEventListener("resize", place);
+    window.addEventListener("orientationchange", place);
+    window.addEventListener("gl-relayout", place);
+    return () => {
+      window.clearTimeout(t);
+      ro.disconnect();
+      window.removeEventListener("resize", place);
+      window.removeEventListener("orientationchange", place);
+      window.removeEventListener("gl-relayout", place);
+      root.style.removeProperty("--bar-btn-top-abs");
+      root.style.removeProperty("--bar-btn-size");
+    };
+  }, [full]);
+
   useEffect(() => {
     if (!full) return;
     document.documentElement.classList.add("gl-full");

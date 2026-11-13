@@ -221,6 +221,9 @@ html.gl-full body {
 /* full screen, games with their own frame: keep the top row clear of the sound and exit buttons */
 html.gl-full [data-gl-frame] > :first-child {
   padding-right: 60px;
+  /* tall enough that the 36 px buttons can sit centred on it, not hanging below */
+  min-height: 44px;
+  padding-top: 2px;
 }
 /* the app adds the download button to that bar */
 html[data-app].gl-full [data-gl-frame] > :first-child {
