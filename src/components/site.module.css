@@ -622,6 +622,10 @@
   flex-direction: column;
   gap: 12px;
 }
+/* the friend-code box lines up with the filters (no extra gap of its own under the header) */
+.homeTop > * {
+  margin-top: 0;
+}
 .homeTop:empty {
   display: none;
 }
