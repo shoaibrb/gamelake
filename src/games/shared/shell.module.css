@@ -851,3 +851,27 @@ a.endSponsor:focus-visible {
     font-size: 15px;
   }
 }
+
+/* sound and music on the How to play card: both start off, a tap turns one on (and it stays on for every game) */
+.coachAudio {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.coachAudioBtn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+.coachAudioBtn[aria-pressed="true"] {
+  border-color: var(--splash);
+  background: var(--surface-sunken);
+  color: var(--splash-text);
+}

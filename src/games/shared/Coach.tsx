@@ -18,6 +18,8 @@ import type { Hat } from "./profile";
 import { useSponsorLogo } from "./SponsorContext";
 import { PRESENTED, SPONSOR_LOGO_ALT } from "./SponsorMark";
 import s from "./shell.module.css";
+import { chrome } from "./gameStrings";
+import { AUDIO_EVENT, isMusicOn, isMuted, setMusic, setMuted, sfx, unlock } from "./sfx";
 
 /** The card's content: the game's name and its three short quick-start lines (src/content/quickstart.ts). */
 export type CoachInfo = {
@@ -122,6 +124,18 @@ export function CoachHelp({
   const back = useRef<Element | null>(null);
   const titleId = useId();
   const key = coach ? `gl-coach-${coach.id}` : "";
+  // sound and music start off; the two small switches under Play turn them on (for every game)
+  const [snd, setSnd] = useState(false);
+  const [mus, setMus] = useState(false);
+  useEffect(() => {
+    const sync = () => {
+      setSnd(!isMuted());
+      setMus(isMusicOn());
+    };
+    sync();
+    window.addEventListener(AUDIO_EVENT, sync);
+    return () => window.removeEventListener(AUDIO_EVENT, sync);
+  }, []);
 
   useEffect(() => {
     setMounted(true);
@@ -241,6 +255,39 @@ export function CoachHelp({
               <button type="button" className={s.coachPlay} onClick={() => close()} autoFocus>
                 {PLAY[locale]}
               </button>
+              <div className={s.coachAudio}>
+                <button
+                  type="button"
+                  className={s.coachAudioBtn}
+                  aria-pressed={snd}
+                  aria-label={chrome(locale).sound}
+                  title={chrome(locale).sound}
+                  onClick={() => {
+                    unlock();
+                    setMuted(snd);
+                    if (!snd) sfx.flag();
+                  }}
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d={snd ? "M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 C18.5 10.5 18.5 13.5 17 15 M19.5 6.5 C22.5 9.5 22.5 14.5 19.5 17.5" : "M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 L22 14 M22 9 L17 14"} />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  className={s.coachAudioBtn}
+                  aria-pressed={mus}
+                  aria-label={chrome(locale).music}
+                  title={chrome(locale).music}
+                  onClick={() => setMusic(!mus)}
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M9 18 V6 L20 4 V16" />
+                    <circle cx="6.5" cy="18" r="2.5" />
+                    <circle cx="17.5" cy="16" r="2.5" />
+                    {!mus && <path d="M3 3 L21 21" />}
+                  </svg>
+                </button>
+              </div>
               <div className={s.coachFoot}>
                 {hasRules && (
                   <a

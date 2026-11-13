@@ -12,12 +12,14 @@ let master: GainNode | null = null;
 let unlocked = false;
 
 type Prefs = { sfx: boolean; music: boolean };
-const prefs: Prefs = { sfx: true, music: true };
+/** Sound and music both start off (14 Nov): a player turns them on from the How to play card or the game's buttons. */
+const prefs: Prefs = { sfx: false, music: false };
 
 try {
   if (typeof localStorage !== "undefined") {
-    if (localStorage.getItem("gl-muted") === "1") prefs.sfx = false;
-    if (localStorage.getItem("gl-music") === "0") prefs.music = false;
+    // new keys, so everyone starts with both off once, whatever they had under the old "on by default" keys
+    if (localStorage.getItem("gl-sound-on") === "1") prefs.sfx = true;
+    if (localStorage.getItem("gl-music-on") === "1") prefs.music = true;
   }
 } catch {
   /* storage unavailable */
@@ -67,6 +69,12 @@ function wake() {
   if (ctx && unlocked && ctx.state === "suspended") void ctx.resume().catch(() => {});
 }
 
+/** Window event after sound or music is switched, so every switch on the page (the game's, the How to play card's) redraws. */
+export const AUDIO_EVENT = "gl-audio";
+function announce() {
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(AUDIO_EVENT));
+}
+
 export function isMuted() {
   return !prefs.sfx;
 }
@@ -74,10 +82,11 @@ export function isMuted() {
 export function setMuted(value: boolean) {
   prefs.sfx = !value;
   try {
-    localStorage.setItem("gl-muted", value ? "1" : "0");
+    localStorage.setItem("gl-sound-on", value ? "0" : "1");
   } catch {
     /* storage unavailable */
   }
+  announce();
   const a = ac();
   if (a && master) {
     master.gain.cancelScheduledValues(a.currentTime);
@@ -90,7 +99,7 @@ export function isMusicOn() {
 export function setMusic(on: boolean) {
   prefs.music = on;
   try {
-    localStorage.setItem("gl-music", on ? "1" : "0");
+    localStorage.setItem("gl-music-on", on ? "1" : "0");
   } catch {
     /* storage unavailable */
   }
@@ -98,6 +107,7 @@ export function setMusic(on: boolean) {
     unlock();
     if (musicWanted) startMusic();
   } else stopMusic();
+  announce();
 }
 
 function ready(): AudioContext | null {

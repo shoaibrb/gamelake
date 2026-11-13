@@ -1,5 +1,7 @@
 "use client";
 
+import { useAudioSync } from "../shared/useAudioSync";
+
 import { ModeSeg } from "../shared/ModeSeg";
 import { HopHide, HopShow, useHopFold } from "../shared/HopFold";
 import { useFullFit } from "../shared/useFullFit";
@@ -139,6 +141,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const [newBest, setNewBest] = useState(false);
   const [muted, setMutedState] = useState(false);
   const [music, setMusicState] = useState(false);
+  useAudioSync(setMutedState, setMusicState);
   const [delays, setDelays] = useState<Record<number, number>>({});
   const [boom, setBoom] = useState<number | null>(null);
   const [shake, setShake] = useState(false);
@@ -1257,12 +1260,14 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         </div>
       )}
       <div className={s.bottom}>
-        <div className={s.modeSwitch} role="group" aria-label={t.mode}>
+        <div className={`${s.modeSwitch} ${s.iconSwitch}`} role="group" aria-label={t.mode}>
           <button
             type="button"
             aria-pressed={tapMode === "dig"}
             className={s.modeBtn}
             onClick={() => setTapMode("dig")}
+            aria-label={t.dig}
+            title={t.dig}
           >
             <svg
               width="22"
@@ -1277,16 +1282,16 @@ export function Minesweeper({ locale }: { locale: Locale }) {
             >
               <path d="M14 4 L20 10 L17 13 L11 7 Z M12.5 8.5 L4 17 L7 20 L15.5 11.5" />
             </svg>
-            {t.dig}
           </button>
           <button
             type="button"
             aria-pressed={tapMode === "flag"}
             className={s.modeBtn}
             onClick={() => setTapMode("flag")}
+            aria-label={t.flag}
+            title={t.flag}
           >
             <FlagIcon />
-            {t.flag}
           </button>
         </div>
         
@@ -1297,9 +1302,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         >
           <LifeRing size={30} />
         </span>}
-        {!race && <button data-newgame type="button" className={s.newBtn} onClick={() => newGame()}>
-          {t.newGame}
-        </button>}
+        {/* no New game button: the end card has Play again, and a mode above starts a fresh board */}
       </div>
       {race && (
         <div className={s.raceBox}>

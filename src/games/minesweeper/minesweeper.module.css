@@ -1416,3 +1416,13 @@
     padding: 0 16px;
   }
 }
+
+/* Minesweeper (14 Nov): Dig and Flag are two icon buttons, the same height as the lifebuoy beside them */
+.iconSwitch {
+  flex: 0 0 auto;
+  grid-template-columns: 46px 46px;
+}
+.iconSwitch .modeBtn {
+  min-height: 40px;
+  padding: 0;
+}

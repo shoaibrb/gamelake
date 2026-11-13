@@ -437,6 +437,20 @@ html[data-app] [data-app-hide] {
   }
 }
 
+/* a phone held upright in full screen, games with their own frame (Minesweeper, Sudoku, Word Search): the top row
+   stays at the top and the game sits in the middle of the space under it, not right under the bar */
+@media (orientation: portrait) {
+  html.gl-full [data-player] > [data-gl-frame] {
+    min-height: 100%;
+  }
+  html.gl-full [data-player] > [data-gl-frame] > :nth-child(2) {
+    margin-top: auto;
+  }
+  html.gl-full [data-player] > [data-gl-frame] > [class*="minesweeper_footerRow"] {
+    margin-bottom: auto;
+  }
+}
+
 /* the count on an icon-only Hint button (HintIcon) */
 [data-hint-n] {
   position: absolute;

@@ -1,5 +1,7 @@
 "use client";
 
+import { useAudioSync } from "../shared/useAudioSync";
+
 import { HintIcon } from "../shared/HintIcon";
 import { ModeSeg } from "../shared/ModeSeg";
 import { HopHide, HopShow, useHopFold } from "../shared/HopFold";
@@ -183,6 +185,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
   const [newBest, setNewBest] = useState(false);
   const [muted, setMutedState] = useState(false);
   const [music, setMusicState] = useState(false);
+  useAudioSync(setMutedState, setMusicState);
   const [dailyDone, setDailyDone] = useState(false);
   const [copied, setCopied] = useState(false);
   const [phone, setPhone] = useState(false);

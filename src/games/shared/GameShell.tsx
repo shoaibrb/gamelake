@@ -1,5 +1,7 @@
 "use client";
 
+import { useAudioSync } from "./useAudioSync";
+
 import { useSwipeDown } from "@/lib/useSwipeDown";
 import { TeachButton, type TeachControl } from "./TeachButton";
 import { SponsorChip, SponsorEndBrand } from "./SponsorMark";
@@ -115,6 +117,7 @@ export function GameShell(p: Props) {
   const accent = useSponsorAccent();
   const [muted, setMutedState] = useState(false);
   const [music, setMusicState] = useState(false);
+  useAudioSync(setMutedState, setMusicState);
   const [phone, setPhone] = useState(false);
   useEffect(() => {
     setMutedState(isMuted());

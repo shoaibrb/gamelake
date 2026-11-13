@@ -1,5 +1,7 @@
 "use client";
 
+import { useAudioSync } from "../shared/useAudioSync";
+
 import { ModeSeg } from "../shared/ModeSeg";
 import { HopHide, HopShow, useHopFold } from "../shared/HopFold";
 import { useFullFit } from "../shared/useFullFit";
@@ -177,6 +179,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
   const [shake, setShake] = useState(false);
   const [muted, setMutedState] = useState(false);
   const [music, setMusicState] = useState(false);
+  useAudioSync(setMutedState, setMusicState);
   const [dailyDone, setDailyDone] = useState(false);
   const [copied, setCopied] = useState(false);
   const [phone, setPhone] = useState(false);
