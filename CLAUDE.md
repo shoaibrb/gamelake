@@ -89,8 +89,8 @@ have its own music: `setMusicTrack(track)` on mount and `setMusicTrack(null)` on
 for busier moments, and `sfxOut()` for its own effects (respects mute). Pinball does this in `src/games/pinball/audio.ts`;
 Air Hockey does the same in `src/games/airhockey/audio.ts` (arena loop + its own effects); the synth helpers `osc`/`hiss`/`noiseBuffer`
 are shared in `src/games/shared/synth.ts`. Every other game still uses the lake music and the shared effects. Only give a game its own sound when asked.
-Sound and music start OFF for every game (Nov 14 2026, embeds too): `prefs` default `{ sfx: false, music: false }`; storage keys
-`gl-sound-on` / `gl-music-on` ("1" = on). The old `gl-muted` / `gl-music` keys are ignored on purpose: don't bring them back.
+Sound and music start OFF on gamelake.com (Nov 14 2026): `prefs` default `{ sfx: false, music: false }`; embeds (`/embed/<id>/`)
+start with both ON (Shoaib, 14 Nov); a stored choice wins either way. Storage keys `gl-sound-on` / `gl-music-on` ("1" = on, "0" = off). The old `gl-muted` / `gl-music` keys are ignored on purpose: don't bring them back.
 `setMuted` / `setMusic` fire the `gl-audio` window event; `useAudioSync.ts` keeps a game's own sound/music buttons in step
 (GameShell, Minesweeper, Sudoku, Word Search). The How to play card (`Coach.tsx`) has two small switches under Play.
 Effects and music stay separate switches; music never goes through the effects gain.
