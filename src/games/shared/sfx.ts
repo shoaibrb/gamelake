@@ -12,14 +12,20 @@ let master: GainNode | null = null;
 let unlocked = false;
 
 type Prefs = { sfx: boolean; music: boolean };
-/** Sound and music both start off (14 Nov): a player turns them on from the How to play card or the game's buttons. */
-const prefs: Prefs = { sfx: false, music: false };
+/**
+ * Sound and music both start off on gamelake.com (14 Nov): a player turns them on from the How to play card or the
+ * game's buttons. Embeds on other sites (/embed/<id>/) start with both on (Shoaib, 14 Nov), unless turned off there.
+ */
+const embedded = typeof window !== "undefined" && window.location.pathname.startsWith("/embed/");
+const prefs: Prefs = { sfx: embedded, music: embedded };
 
 try {
   if (typeof localStorage !== "undefined") {
     // new keys, so everyone starts with both off once, whatever they had under the old "on by default" keys
-    if (localStorage.getItem("gl-sound-on") === "1") prefs.sfx = true;
-    if (localStorage.getItem("gl-music-on") === "1") prefs.music = true;
+    const s = localStorage.getItem("gl-sound-on");
+    const m = localStorage.getItem("gl-music-on");
+    if (s !== null) prefs.sfx = s === "1";
+    if (m !== null) prefs.music = m === "1";
   }
 } catch {
   /* storage unavailable */
