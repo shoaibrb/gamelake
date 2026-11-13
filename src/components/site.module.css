@@ -663,7 +663,7 @@
 }
 @media (max-width: 640px) {
   /* the embed and full-screen buttons sit on the top edge: start the game below them */
-  .player:not(.playerFull):not(.playerRow) {
+  .player:not(.playerFull) {
     padding-top: calc(var(--space-4) + 18px);
   }
 }
@@ -688,11 +688,6 @@
 .fullBtn:active {
   transform: scale(0.92);
 }
-/* the download and full-screen buttons at the end of the game's modes row (layout in minesweeper.module.css .top) */
-.playerRow :global([data-player-tools]) > button {
-  position: static;
-  flex: none;
-}
 /* full screen: the player covers the page, scrolls inside itself if a game is tall */
 .playerFull {
   position: fixed;
@@ -708,11 +703,11 @@
 }
 .fullBtnOn {
   position: fixed;
-  top: var(--bar-btn-top-abs, calc(var(--bar-btn-top, 12px) + env(safe-area-inset-top)));
+  top: calc(8px + env(safe-area-inset-top));
   right: calc(10px + env(safe-area-inset-right));
   z-index: 950;
-  width: var(--bar-btn-size, 36px);
-  height: var(--bar-btn-size, 36px);
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
   background: #183340;
   color: var(--ink);

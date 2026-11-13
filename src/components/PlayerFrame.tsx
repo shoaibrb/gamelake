@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
-import { createPortal } from "react-dom";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { localePath, type Locale } from "@/lib/i18n";
 import { useAppMode } from "@/lib/appMode";
 import s from "./site.module.css";
@@ -56,24 +49,6 @@ export function PlayerFrame({
 }) {
   const [full, setFull] = useState(false);
   const [open, close] = LABEL[locale];
-  // the game's top row has a spot for these buttons (`data-player-tools`, GameShell and the own-frame games): put them
-  // there, in line with the modes and stats; games without one keep them on the player's top-right corner
-  const boxRef = useRef<HTMLDivElement>(null);
-  const [slot, setSlot] = useState<HTMLElement | null>(null);
-  useEffect(() => {
-    const box = boxRef.current;
-    if (!box) return;
-    let cur: HTMLElement | null = null;
-    const find = () => {
-      if (cur?.isConnected) return;
-      cur = box.querySelector<HTMLElement>("[data-player-tools]");
-      setSlot(cur);
-    };
-    find();
-    const mo = new MutationObserver(find);
-    mo.observe(box, { childList: true, subtree: true });
-    return () => mo.disconnect();
-  }, []);
   const app = useAppMode();
 
   const relayout = () =>
@@ -131,56 +106,9 @@ export function PlayerFrame({
   }, []);
 
   const toLibrary = () => {
-    if (document.referrer.startsWith(location.origin) && history.length > 1)
-      history.back();
+    if (document.referrer.startsWith(location.origin) && history.length > 1) history.back();
     else location.href = localePath(locale);
   };
-
-  // full screen: the exit, sound, music and download buttons are fixed in the corner; centre them on the game's top
-  // row, measured, because that row's height changes with the game, the screen and the phone's orientation
-  useEffect(() => {
-    if (!full) return;
-    const root = document.documentElement;
-    let row: HTMLElement | null = null;
-    const ro = new ResizeObserver(() => place());
-    const place = () => {
-      const box = boxRef.current;
-      const next = box?.querySelector<HTMLElement>("[data-gl-game] > :first-child, [data-gl-frame] > :first-child") ?? null;
-      if (next !== row) {
-        if (row) ro.unobserve(row);
-        row = next;
-        if (row) ro.observe(row);
-      }
-      if (!row) {
-        root.style.removeProperty("--bar-btn-top-abs");
-        root.style.removeProperty("--bar-btn-size");
-        return;
-      }
-      // the row's first visible line (a phone's row can wrap onto two)
-      const first = [...row.children].find((c) => c.getBoundingClientRect().height > 0) ?? row;
-      const r = first.getBoundingClientRect();
-      if (!r.height) return;
-      // a game shrunk to fit (a phone on its side) has a short row: the buttons shrink with it (not below 28 px)
-      const size = Math.round(Math.min(36, Math.max(28, r.height + 4)));
-      const mid = r.top + r.height / 2;
-      root.style.setProperty("--bar-btn-size", `${size}px`);
-      root.style.setProperty("--bar-btn-top-abs", `${Math.max(0, Math.round(mid - size / 2))}px`);
-    };
-    place();
-    const t = window.setTimeout(place, 300);
-    window.addEventListener("resize", place);
-    window.addEventListener("orientationchange", place);
-    window.addEventListener("gl-relayout", place);
-    return () => {
-      window.clearTimeout(t);
-      ro.disconnect();
-      window.removeEventListener("resize", place);
-      window.removeEventListener("orientationchange", place);
-      window.removeEventListener("gl-relayout", place);
-      root.style.removeProperty("--bar-btn-top-abs");
-      root.style.removeProperty("--bar-btn-size");
-    };
-  }, [full]);
 
   useEffect(() => {
     if (!full) return;
@@ -197,58 +125,37 @@ export function PlayerFrame({
     };
   }, [full, exit]);
 
-  const fullBtn = (
-    <button
-      type="button"
-      className={`${s.fullBtn} ${full ? s.fullBtnOn : ""}`}
-      onClick={app ? toLibrary : full ? exit : enter}
-      aria-label={app ? LIBRARY[locale] : full ? close : open}
-      title={app ? LIBRARY[locale] : full ? close : open}
-      aria-pressed={app ? undefined : full}
-    >
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        {app ? (
-          <path d="M4 4h6.5v6.5H4z M13.5 4H20v6.5h-6.5z M4 13.5h6.5V20H4z M13.5 13.5H20V20h-6.5z" />
-        ) : full ? (
-          <path d="M9 4v5H4 M15 4v5h5 M9 20v-5H4 M15 20v-5h5" />
-        ) : (
-          <path d="M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5" />
-        )}
-      </svg>
-    </button>
-  );
-  const inRow = !full && !app && slot;
-
   return (
-    <div
-      ref={boxRef}
-      className={`${s.player} ${full ? s.playerFull : ""} ${inRow ? s.playerRow : ""}`}
-      data-player
-    >
-      {inRow ? (
-        createPortal(
-          <>
-            {extra}
-            {fullBtn}
-          </>,
-          slot,
-        )
-      ) : (
-        <>
-          {fullBtn}
-          {!full && extra}
-        </>
-      )}
+    <div className={`${s.player} ${full ? s.playerFull : ""}`} data-player>
+      <button
+        type="button"
+        className={`${s.fullBtn} ${full ? s.fullBtnOn : ""}`}
+        onClick={app ? toLibrary : full ? exit : enter}
+        aria-label={app ? LIBRARY[locale] : full ? close : open}
+        title={app ? LIBRARY[locale] : full ? close : open}
+        aria-pressed={app ? undefined : full}
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          {app ? (
+            <path d="M4 4h6.5v6.5H4z M13.5 4H20v6.5h-6.5z M4 13.5h6.5V20H4z M13.5 13.5H20V20h-6.5z" />
+          ) : full ? (
+            <path d="M9 4v5H4 M15 4v5h5 M9 20v-5H4 M15 20v-5h5" />
+          ) : (
+            <path d="M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5" />
+          )}
+        </svg>
+      </button>
+      {!full && extra}
       {app && full && appExtra}
       {children}
     </div>

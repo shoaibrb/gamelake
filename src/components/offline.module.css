@@ -24,11 +24,9 @@
 /* the app's full-screen bar: beside the sound and Back to games buttons */
 .barBtn {
   position: fixed;
-  top: var(--bar-btn-top-abs, calc(var(--bar-btn-top, 12px) + env(safe-area-inset-top)));
+  top: calc(8px + env(safe-area-inset-top));
   right: calc(138px + env(safe-area-inset-right));
   z-index: 950;
-  width: var(--bar-btn-size, 36px);
-  height: var(--bar-btn-size, 36px);
   border-radius: 10px;
   background: #183340;
   box-shadow: none;

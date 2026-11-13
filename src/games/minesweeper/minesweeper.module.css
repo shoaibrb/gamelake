@@ -38,36 +38,6 @@
   color: var(--on-splash);
   font-weight: 700;
 }
-/* the page's download and full-screen buttons (PlayerFrame puts them here): last in the row, the stats beside them */
-.top > :global([data-player-tools]) {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 8px;
-}
-.top:has(> :global([data-player-tools]:not(:empty))) > .stats {
-  margin-left: auto;
-}
-.top:has(> :global([data-player-tools]:not(:empty))) {
-  container-type: inline-size;
-  row-gap: 8px;
-}
-@container (max-width: 760px) {
-  /* a narrow game (phones, tablets, small windows): modes and the buttons share the first line, the stats get the second */
-  .top:has(> :global([data-player-tools]:not(:empty))) > .seg {
-    flex: 0 1 auto;
-    min-width: 0;
-  }
-  .top > :global([data-player-tools]) {
-    order: 1;
-    margin-left: auto;
-  }
-  .top:has(> :global([data-player-tools]:not(:empty))) > .stats {
-    order: 2;
-    flex: 1 0 100%;
-    margin-left: 0;
-  }
-}
 .stats {
   display: flex;
   gap: 8px;

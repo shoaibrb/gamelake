@@ -184,9 +184,11 @@ export function GameShell(p: Props) {
     const apply = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
+        // only touch the page when something changes: this runs on every class change of <html>, so an
+        // unchanged remove/set would trigger itself again every frame
         if (!html.classList.contains("gl-full")) {
-          fit.style.removeProperty("--fit");
-          html.classList.remove("gl-tall");
+          if (fit.style.getPropertyValue("--fit")) fit.style.removeProperty("--fit");
+          if (html.classList.contains("gl-tall")) html.classList.remove("gl-tall");
           return;
         }
         const root = stage.parentElement;
@@ -209,9 +211,10 @@ export function GameShell(p: Props) {
         // a phone on its side is short but close to the eyes: games may shrink a little further before scrolling
         const minFit = window.matchMedia("(orientation: landscape) and (max-height: 500px)").matches ? 0.48 : MIN_FIT;
         const tall = k < minFit;
-        html.classList.toggle("gl-tall", tall);
+        if (html.classList.contains("gl-tall") !== tall) html.classList.toggle("gl-tall", tall);
         const kk = tall ? Math.min(1, kW) : k;
-        fit.style.setProperty("--fit", String(Math.max(tall ? 0.5 : minFit, Math.floor(kk * 1000) / 1000)));
+        const v = String(Math.max(tall ? 0.5 : minFit, Math.floor(kk * 1000) / 1000));
+        if (fit.style.getPropertyValue("--fit") !== v) fit.style.setProperty("--fit", v);
       });
     };
     apply();
@@ -353,8 +356,6 @@ export function GameShell(p: Props) {
           <SponsorChip locale={p.locale} />
           {p.stats}
         </div>
-        {/* the page puts its download and full-screen buttons here, at the end of the modes row */}
-        <span data-player-tools />
       </div>
 
       <div className={`${ms.hopRow} ${s.hop}`} data-hop-row>

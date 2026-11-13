@@ -888,8 +888,6 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
             {combo > 1 && <em className={ms.comboTag}>×{combo}</em>}
           </span>}
         </div>
-        {/* the page puts its download and full-screen buttons here, at the end of the modes row */}
-        <span data-player-tools />
       </div>
 
       <div className={`${ms.hopRow} ${s.hop}`} data-hop-row>

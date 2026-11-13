@@ -221,9 +221,6 @@ html.gl-full body {
 /* full screen, games with their own frame: keep the top row clear of the sound and exit buttons */
 html.gl-full [data-gl-frame] > :first-child {
   padding-right: 60px;
-  /* tall enough that the 36 px buttons can sit centred on it, not hanging below */
-  min-height: 44px;
-  padding-top: 2px;
 }
 /* the app adds the download button to that bar */
 html[data-app].gl-full [data-gl-frame] > :first-child {
@@ -276,28 +273,4 @@ html[data-app] [data-app-hide] {
   -webkit-user-select: text;
   user-select: text;
   -webkit-touch-callout: default;
-}
-
-/* a game top row's spot for the page's download and full-screen buttons (PlayerFrame), hidden while empty */
-[data-player-tools]:empty {
-  display: none;
-}
-
-/* full screen: the sound, music, download and exit buttons sit centred on the game's top bar (61 px tall, 57 on phones) */
-:root {
-  --bar-btn-top: 12px;
-}
-@media (max-width: 640px) {
-  :root {
-    --bar-btn-top: 10px;
-  }
-}
-/* games with their own frame have no bar: the buttons line up with their top row instead */
-html.gl-full:has([data-gl-frame]) {
-  --bar-btn-top: 3px;
-}
-@media (max-width: 640px) {
-  html.gl-full:has([data-gl-frame]) {
-    --bar-btn-top: 4px;
-  }
 }
