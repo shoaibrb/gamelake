@@ -4,7 +4,7 @@
  * and removed behind the last runner.
  */
 import * as THREE from "three";
-import { CORNER, FORK_LEFT, FORK_RIGHT, LANE_W, ROOF_W, Race, Runner, Section, headingYaw, forkBend, type Hazard, type Power, type Throw, type Tile } from "./engine";
+import { CORNER, FORK_LEFT, FORK_RIGHT, LANE_W, ROOF_W, Race, swingX, ventActive, Runner, Section, headingYaw, forkBend, type Hazard, type Power, type Throw, type Tile } from "./engine";
 import { Flock, type Aim } from "./pigeons";
 import { JOINTS, coloredModel, runnerModel } from "./model";
 
@@ -515,6 +515,33 @@ export class World {
       const net = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(1.9, 1.3, 7, 5)), new THREE.LineBasicMaterial({ color: "#efe3c8" }));
       net.position.set(0, 1.25, 0.05);
       N.add(net);
+    } else if (ob.kind === "hatch") {
+      // an open roof hatch: a dark hole in a steel frame, its lid flipped open on the far side
+      const H = turnWith(new THREE.Group()); H.position.set(x, 0, z); G.add(H);
+      const hole = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.3), this.std("#0d0b0c", 1)); hole.rotation.x = -Math.PI / 2; hole.position.y = 0.012; H.add(hole);
+      const steel = this.std("#5d646c", 0.45, 0.6), stripe = this.mat("hazard", () => new THREE.MeshStandardMaterial({ roughness: 0.6, map: canvasTex(64, 16, (g) => { g.fillStyle = "#ffcf3a"; g.fillRect(0, 0, 64, 16); g.fillStyle = "#1b1b1b"; for (let i = -1; i < 6; i++) { g.beginPath(); g.moveTo(i * 14, 16); g.lineTo(i * 14 + 7, 0); g.lineTo(i * 14 + 14, 0); g.lineTo(i * 14 + 7, 16); g.fill(); } }) }));
+      for (const [w, d, px, pz] of [[1.75, 0.14, 0, -0.72], [1.75, 0.14, 0, 0.72], [0.14, 1.3, -0.82, 0], [0.14, 1.3, 0.82, 0]] as const) this.box(H, w, 0.1, d, px === 0 ? stripe : steel, px, 0.05, pz);
+      const lid = new THREE.Group(); lid.position.set(0, 0.1, -0.72); lid.rotation.x = -1.9; H.add(lid);
+      this.box(lid, 1.5, 0.06, 1.3, steel, 0, 0, 0.65);
+      this.box(lid, 0.5, 0.05, 0.05, this.std("#2f343b", 0.4, 0.7), 0, 0.06, 1.1);
+    } else if (ob.kind === "vent") {
+      // a steam vent: a steel grate on a low box, with a plume that bursts on its beat
+      const V = turnWith(new THREE.Group()); V.position.set(x, 0, z); G.add(V);
+      this.box(V, 1.3, 0.16, 1.1, this.std("#6b7279", 0.45, 0.6), 0, 0.08, 0);
+      for (let i = -2; i <= 2; i++) this.box(V, 1.15, 0.03, 0.06, this.std("#2a2e33", 0.5, 0.5), 0, 0.17, i * 0.2, false);
+      const plume = new THREE.Group(); plume.position.y = 0.2; V.add(plume);
+      const sm = this.mat("steam", () => new THREE.MeshLambertMaterial({ color: "#f2f4f6", transparent: true, opacity: 0.55, depthWrite: false }));
+      for (let i = 0; i < 7; i++) { const b = new THREE.Mesh(this.geo.steam ?? (this.geo.steam = new THREE.IcosahedronGeometry(0.35, 1)), sm); b.position.set(Math.sin(i * 2.3) * 0.25, 0.3 + i * 0.32, Math.cos(i * 1.7) * 0.2); b.userData.k = i; plume.add(b); }
+      this.vents.push({ ob, plume });
+    } else if (ob.kind === "swing") {
+      // a sandbag on a rope from a crane far above, swinging across all three lanes
+      const S = new THREE.Group(); S.position.set(0, 0, z); G.add(S);
+      const bag = new THREE.Group(); S.add(bag);
+      const sack = new THREE.Mesh(new THREE.CapsuleGeometry(0.34, 0.5, 6, 14), this.std("#9a7a4c", 0.95)); sack.position.y = 1.25; sack.castShadow = true; bag.add(sack);
+      const tie = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.04, 6, 14), this.std("#5a4630", 0.9)); tie.rotation.x = Math.PI / 2; tie.position.y = 1.72; bag.add(tie);
+      const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 14, 6), this.std("#c8b48a", 0.9)); rope.position.y = 1.75 + 7; bag.add(rope);
+      const hook = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.035, 6, 14, Math.PI * 1.4), this.std("#3d434b", 0.4, 0.7)); hook.position.y = 1.85; bag.add(hook);
+      this.swings.push({ ob, bag });
     } else if (ob.kind === "coin") {
       const c = new THREE.Mesh(this.geo.coin ?? (this.geo.coin = new THREE.CylinderGeometry(0.27, 0.27, 0.07, 16)), this.std("#ffc43a", 0.3, 0.35, "#b87a00", 0.55));
       c.rotation.x = Math.PI / 2;
@@ -725,6 +752,24 @@ export class World {
     this.sun.position.set(p.x - 18, 34, p.z + 14);
     this.sun.target.position.set(p.x, 0, p.z);
     this.updateFlock(dt, me);
+    // steam vents puff on their beat; sandbags swing (both from the race's clock, so they match the rules)
+    this.vents = this.vents.filter((v) => v.plume.parent?.parent);
+    for (const v of this.vents) {
+      const on = ventActive(v.ob, race.t);
+      for (const b of v.plume.children) {
+        const k = b.userData.k as number;
+        const tgt = on ? 1 : 0.001;
+        b.scale.setScalar(b.scale.x + (tgt * (0.7 + k * 0.12) - b.scale.x) * Math.min(1, dt * (on ? 14 : 5)));
+        b.position.y = 0.3 + k * 0.32 + (on ? Math.sin(this.t * 6 + k) * 0.08 : 0);
+      }
+    }
+    this.swings = this.swings.filter((v) => v.bag.parent?.parent);
+    for (const v of this.swings) {
+      const sx = swingX(v.ob, race.t);
+      v.bag.position.x = sx;
+      // tilt with the swing, as if hanging from far above
+      v.bag.rotation.z = -sx * 0.06;
+    }
     this.updateThrows(dt);
     this.renderer.setSize(w, h, false);
     this.renderer.render(this.scene, this.camera);
@@ -787,6 +832,8 @@ export class World {
   }
   /** Bread bags and water balloons in the air: the thing itself on its arc and a red ring where it will land. */
   private scoutK = 0;
+  private vents: { ob: Section["obs"][number]; plume: THREE.Group }[] = [];
+  private swings: { ob: Section["obs"][number]; bag: THREE.Group }[] = [];
   private throwMeshes = new Map<Throw, { ball: THREE.Object3D; ring: THREE.Mesh }>();
   private updateThrows(dt: number) {
     void dt;
@@ -954,7 +1001,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   const T = { ...J };
   /** Joint speeds: every joint is a spring toward its pose, so bodies react, overshoot and flop (a light ragdoll). */
   const Vj = Object.fromEntries(Object.keys(J).map((k) => [k, 0])) as Record<keyof typeof J, number>;
-  let yaw = 0, lastX = r.x, fallY = 0, fallV = 0, wasFall = false, wasAir = false, landT = 0, dustT = 0;
+  let yaw = 0, lastX = r.x, fallY = 0, fallV = 0, wasFall = false, wasAir = false, landT = 0, dustT = 0, lc = 0;
   return {
     root,
     update(dt, W) {
@@ -972,7 +1019,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       if (falling && !climbing) { fallV -= 22 * dt; fallY += fallV * dt; }
       else if (climbing) { const q = (fallT - 1.35) / 0.65; fallY = 4.5 * (1 - q) * (1 - q); }
       else fallY = r.y;
-      root.position.set(p.x, fallY, p.z);
+      root.position.set(p.x, fallY - (r.trapped > 0 && r.trapKind === "hatch" ? 0.95 : 0), p.z);
       let dy = p.yaw - yaw;
       while (dy > Math.PI) dy -= Math.PI * 2;
       while (dy < -Math.PI) dy += Math.PI * 2;
@@ -998,10 +1045,18 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       // chest height, back until the elbow is behind the body, elbows bent at about 90° all the way; the chest
       // turns a little against the hips; knees track straight ahead (no waddle)
       Object.assign(T, {
-        bx: -0.1, by: runBob(u), bz: Math.max(-0.3, Math.min(0.3, -sideV * 0.05)), byaw: Math.max(-0.35, Math.min(0.35, -sideV * 0.045)), tx: -0.22, ty: (L[0] - R[0]) * 0.12,
+        bx: -0.1, by: runBob(u), bz: 0, byaw: 0, tx: -0.22, ty: (L[0] - R[0]) * 0.12,
         lL: L[0], kL: L[1], lR: R[0], kR: R[1], lzL: 0.07, lzR: -0.07,
         aL: 0.05 + R[0] * (R[0] > 0 ? 1.15 : 1.9), aR: 0.05 + L[0] * (L[0] > 0 ? 1.15 : 1.9), eL: 1.4 + Math.max(0, R[0]) * 0.35, eR: 1.4 + Math.max(0, L[0]) * 0.35, azL: 0.06, azR: -0.06,
       });
+      // changing lane: the body leans into the move from the ankles up, knees bend to push off, the chest
+      // inclines further toward the new lane, the head turns that way, and the arms open out a little for
+      // balance (eased in and out, so it flows)
+      lc += ((Math.max(-1, Math.min(1, sideV / 9))) - lc) * Math.min(1, dt * 9);
+      const la = Math.abs(lc), ls = Math.sign(lc);
+      T.bz = -ls * 0.42 * la; T.byaw = -ls * 0.22 * la; T.ty += -ls * 0.12 * la;
+      T.by -= 0.09 * la; T.kL -= 0.45 * la; T.kR -= 0.45 * la; T.lL += 0.15 * la; T.lR += 0.15 * la;
+      T.azL -= 0.32 * la + (ls > 0 ? 0.18 * la : 0); T.azR += 0.32 * la + (ls < 0 ? 0.18 * la : 0);
       if (caught || r.mob > 0) {
         // pigeons all over you: hunched over, arms flapping over your head (still shuffling on when mobbed)
         const w = Math.sin(W.t * 16);

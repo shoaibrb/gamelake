@@ -11,7 +11,12 @@ export const ROOF_W = 7.4;
 export const LANES = [-1, 0, 1] as const;
 
 export type Heading = 0 | 1 | 2 | 3; // 0 = -Z, 1 = +X, 2 = +Z, 3 = -X
-export type ObKind = "block" | "low" | "high" | "net" | "gap" | "coin" | "box" | "boost";
+export type ObKind = "block" | "low" | "high" | "net" | "gap" | "coin" | "box" | "boost" | "hatch" | "vent" | "swing";
+/** Steam vents: a burst every VENT_PERIOD seconds for VENT_ON seconds (each vent on its own beat). */
+export const VENT_PERIOD = 2.4, VENT_ON = 0.9;
+export const ventActive = (ob: { d: number }, t: number) => (t + ob.d * 0.37) % VENT_PERIOD < VENT_ON;
+/** Swinging sandbag: sideways position (m from the middle) across all three lanes. */
+export const swingX = (ob: { d: number }, t: number) => Math.sin(t * 1.9 + ob.d * 0.7) * LANE_W * 1.25;
 export type Ob = { kind: ObKind; d: number; lane: number; len?: number; plank?: boolean; taken?: boolean[]; skin?: number; item?: Power };
 /** A floor tile on a shortcut: some crumble a moment after someone steps on them (which ones changes every run). */
 export type Tile = { d: number; crumble: boolean; state: 0 | 1 | 2; at: number };
@@ -98,6 +103,8 @@ export type Runner = {
   counterT: number;
   /** Floating on a double jump (lighter gravity while it lasts). */
   floatT: number;
+  /** What a trapped runner is caught in: the laundry or an open roof hatch. */
+  trapKind: "net" | "hatch";
   /** Mobbed by pigeons after running into bread crumbs (seconds left). */
   mob: number;
   tow: number;
@@ -219,30 +226,44 @@ export class Course {
     const k = r();
     const free = (used: number[]) => lanes.filter((l) => !used.includes(l));
     const coins = (ls: number[]) => ls.forEach((l, j) => j < 1 && [0, 1.6, 3.2].forEach((o) => sec.obs.push({ kind: "coin", d: d - 6 + o, lane: l })));
-    if (!forkRoof && !noGap && k < 0.13 && sec.i > 0) {
+    if (!forkRoof && !noGap && k < 0.11 && sec.i > 0) {
       const plank = pick();
       sec.obs.push({ kind: "gap", d, lane: 0, len: 4.2, plank: true, skin: plank });
       coins([plank]);
       return;
     }
-    if (k < 0.33) {
+    if (k < 0.27) {
       const used = forkRoof ? [pick()] : [pick(), ...(r() < 0.5 ? [] : [])];
       if (!forkRoof && r() < 0.45) { const b = free(used)[Math.floor(r() * 2)]; if (b !== undefined) used.push(b); }
       used.forEach((l) => sec.obs.push({ kind: "block", d, lane: l, skin: Math.floor(r() * 3) }));
       coins(free(used));
-    } else if (k < 0.53) {
+    } else if (k < 0.41) {
       const open = pick();
       lanes.filter((l) => l !== open).forEach((l) => sec.obs.push({ kind: "high", d, lane: l }));
       coins([open]);
-    } else if (k < 0.72) {
+    } else if (k < 0.53) {
       const used = lanes.filter(() => r() < 0.7);
       if (!used.length) used.push(pick());
       used.forEach((l) => sec.obs.push({ kind: "low", d, lane: l }));
       coins(free(used));
-    } else if (k < 0.88) {
+    } else if (k < 0.62) {
       const l = pick();
       sec.obs.push({ kind: "net", d, lane: l });
       coins(free([l]));
+    } else if (k < 0.7) {
+      // an open roof hatch: run onto it and you drop in to the waist (jump it, or go round)
+      const l = pick();
+      sec.obs.push({ kind: "hatch", d, lane: l });
+      coins(free([l]));
+    } else if (k < 0.79) {
+      // steam vents puffing on a beat: jump them or time your run
+      const l = pick();
+      sec.obs.push({ kind: "vent", d, lane: l });
+      if (r() < 0.5) { const l2 = free([l])[Math.floor(r() * 2)]; if (l2 !== undefined) sec.obs.push({ kind: "vent", d: d + 0.01, lane: l2 }); }
+      coins(free([l]));
+    } else if (k < 0.87 && !forkRoof) {
+      // a sandbag swinging across the roof on a rope: slide under it, or time it
+      sec.obs.push({ kind: "swing", d, lane: 0 });
     } else {
       const l = pick();
       sec.obs.push({ kind: "box", d, lane: l, taken: [], item: POWERS[Math.floor(r() * POWERS.length)] });
@@ -299,7 +320,7 @@ export class Race {
       this.runners.push({
         id: i, name: o.names[i], color: o.colors[i], bot: i !== o.youIndex, skill: o.skills?.[i] ?? 0.6 + this.rnd() * 0.35,
         sec: 0, d: 8 - row * 3.2, lane: (i % 3) - 1, x: ((i % 3) - 1) * LANE_W, y: 0, vy: 0, slide: 0, stun: 0, fall: 0, trapped: 0,
-        wriggle: 0, turned: false, out: false, outAt: 0, speed: BASE_SPEED, coins: 0, sport: 0, power: null, shield: 0, double: 0, jumps: 0, boost: 0, stuck: 0, slip: 0, team: o.duos ? Math.floor(i / 2) : -1, launch: 0, pushing: -1, pushedBy: -1, counterT: 0, floatT: 0, mob: 0,
+        wriggle: 0, turned: false, out: false, outAt: 0, speed: BASE_SPEED, coins: 0, sport: 0, power: null, shield: 0, double: 0, jumps: 0, boost: 0, stuck: 0, slip: 0, team: o.duos ? Math.floor(i / 2) : -1, launch: 0, pushing: -1, pushedBy: -1, counterT: 0, floatT: 0, mob: 0, trapKind: "net",
         tow: 0, towWith: -1, noBump: 0, place: i + 1, bumped: 0, ev: null, hold: 0, pending: null, anim: null, push: 0, straight: false, fallFrom: null, grabbing: -1, grabbedBy: -1, grabT: 0, breakTaps: 0,
       });
     }
@@ -833,7 +854,40 @@ export class Race {
         }
         continue;
       }
+      if (ob.kind === "swing") {
+        if (!(before < ob.d && r.d >= ob.d) || ob.taken?.[r.id]) continue;
+        if (Math.abs(swingX(ob, this.t) - r.x) > 0.8 || r.slide > 0 || r.y > 1.7) continue;
+        (ob.taken ??= [])[r.id] = true;
+        if (r.shield > 0) { r.shield = 0; continue; }
+        r.d = ob.d - 0.6;
+        this.knockDown(r, 1.1);
+        r.ev = { t: this.t, text: "Hit by the sandbag!" };
+        continue;
+      }
       if (ob.lane !== r.lane || !(before < ob.d && r.d >= ob.d)) continue;
+      if (ob.kind === "vent") {
+        if (!ventActive(ob, this.t) || r.y > 0.5 || ob.taken?.[r.id]) continue;
+        (ob.taken ??= [])[r.id] = true;
+        if (r.shield > 0) { r.shield = 0; continue; }
+        r.vy = 6.5; r.y = Math.max(r.y, 0.05); r.stun = 0.55; r.speed *= 0.6; r.push = this.rnd() < 0.5 ? -1 : 1;
+        r.anim = { k: "bumped", t: this.t };
+        r.ev = { t: this.t, text: "Steam blast!" };
+        continue;
+      }
+      if (ob.kind === "hatch" || ob.kind === "net") {
+        // someone is already stuck in it: you pull them out on your way through instead of getting caught
+        const stuck = this.runners.find((o) => o !== r && o.trapped > 0 && o.sec === r.sec && o.lane === r.lane && Math.abs(o.d - ob.d) < 0.6);
+        if (stuck) { (ob.taken ??= [])[r.id] = true; if (!(r.bot && this.rnd() < 0.5 - r.skill * 0.3)) this.free(stuck, r); continue; }
+      }
+      if (ob.kind === "hatch") {
+        if (r.y > 0.3 || ob.taken?.[r.id]) continue;
+        (ob.taken ??= [])[r.id] = true;
+        if (r.shield > 0) { r.shield = 0; r.vy = 7; continue; }
+        r.trapped = 0.001; r.trapKind = "hatch"; r.wriggle = 0; r.d = ob.d; r.speed = 0; r.slide = 0;
+        r.ev = { t: this.t, text: "Fell into a roof hatch!" };
+        this.log(`${r.name} fell into a hatch`, r.color);
+        return;
+      }
       if (ob.kind === "coin") { if (!ob.taken) ob.taken = []; if (!ob.taken[r.id] && r.y < 1.6) { ob.taken[r.id] = true; r.coins++; } continue; }
       if (ob.kind === "box") { if (!ob.taken) ob.taken = []; if (!ob.taken[r.id] && !r.power) { ob.taken[r.id] = true; r.power = this.itemFor(ob, r); } continue; }
       const hit =
@@ -847,7 +901,7 @@ export class Race {
       ob.taken[r.id] = true;
       if (r.shield > 0) { r.shield = 0; this.log(`${r.name}'s shield took a hit`, r.color); continue; }
       if (ob.kind === "net") {
-        r.trapped = 0.001; r.wriggle = 0; r.d = ob.d; r.speed = 0;
+        r.trapped = 0.001; r.trapKind = "net"; r.wriggle = 0; r.d = ob.d; r.speed = 0;
         r.ev = { t: this.t, text: "Trapped in the laundry!" };
         this.log(`${r.name} is trapped`, r.color);
         return;
@@ -935,7 +989,7 @@ export class Race {
       if (holeAhead || hz) this.jump(r);
     }
     const ahead = s.obs.filter((o) => o.d > r.d && o.d - r.d < look);
-    const blocked = (lane: number) => ahead.some((o) => (o.lane === lane && (o.kind === "block" || o.kind === "net" || o.kind === "high" || o.kind === "low")));
+    const blocked = (lane: number) => ahead.some((o) => (o.lane === lane && (o.kind === "block" || o.kind === "net" || o.kind === "high" || o.kind === "low" || o.kind === "hatch")));
     const fork = s.forkA !== undefined && r.d > s.forkA - 8 && r.d < s.forkB!;
     for (const o of ahead) {
       if (o.kind === "gap") {
@@ -944,8 +998,18 @@ export class Race {
         if (dist < 2.2 + r.speed * 0.06 && this.rnd() < 0.6 + r.skill * 0.4) this.jump(r);
         continue;
       }
+      if (o.kind === "swing") {
+        const dist = o.d - r.d;
+        if (dist < 2.6 && Math.abs(swingX(o, this.t + dist / Math.max(1, r.speed)) - r.x) < 1.2 && this.rnd() < dt * (3 + r.skill * 12)) this.slide(r);
+        continue;
+      }
       if (o.lane !== r.lane) continue;
       const dist = o.d - r.d;
+      if (o.kind === "vent") {
+        if (dist < 2.4 + r.speed * 0.05 && ventActive(o, this.t + dist / Math.max(1, r.speed)) && this.rnd() < dt * (3 + r.skill * 12)) this.jump(r);
+        continue;
+      }
+      if (o.kind === "hatch" && dist < 2.4 + r.speed * 0.05 && this.rnd() < dt * (3 + r.skill * 12)) { this.jump(r); continue; }
       const react = dist < 3 + r.skill * 4 && this.rnd() < dt * (4 + r.skill * 14);
       if (!react) continue;
       if (this.rnd() > 0.55 + r.skill * 0.45) continue; // a miss
