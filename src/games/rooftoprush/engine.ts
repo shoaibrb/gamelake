@@ -235,7 +235,14 @@ export class Course {
     if (k < 0.27) {
       const used = forkRoof ? [pick()] : [pick(), ...(r() < 0.5 ? [] : [])];
       if (!forkRoof && r() < 0.45) { const b = free(used)[Math.floor(r() * 2)]; if (b !== undefined) used.push(b); }
-      used.forEach((l) => sec.obs.push({ kind: "block", d, lane: l, skin: Math.floor(r() * 3) }));
+      // skins: 0 AC unit, 1 chimney, 2 stair hut, 3 a wide stair hut over this lane and the next one (+1), 4 the
+      // second lane of that wide hut (blocks, draws nothing). Two blocks side by side are never two huts or two
+      // chimneys: neighbouring huts become one wide hut, and the second block of a pair is otherwise an AC unit
+      used.sort((a, b) => a - b);
+      const s0 = Math.floor(r() * 3);
+      if (used.length === 2 && used[1] - used[0] === 1 && (s0 === 2 || r() < 0.3)) {
+        sec.obs.push({ kind: "block", d, lane: used[0], skin: 3 }, { kind: "block", d, lane: used[1], skin: 4 });
+      } else used.forEach((l, j) => sec.obs.push({ kind: "block", d, lane: l, skin: j === 0 ? s0 : s0 === 0 ? 1 + Math.floor(r() * 2) : 0 }));
       coins(free(used));
     } else if (k < 0.41) {
       const open = pick();

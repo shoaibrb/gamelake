@@ -6,7 +6,7 @@ import * as THREE from "three";
  * a region per vertex (skin, hoodie, joggers, hair, shoes, drawstrings, laces) so each runner gets its own
  * colours, and the triangles. Built by the Blender rig script; served from /rooftop/runner.bin.
  */
-export const BONES = ["hips", "torso", "head", "aL", "eL", "aR", "eR", "lL", "kL", "lR", "kR"] as const;
+export const BONES = ["hips", "torso", "head", "aL", "eL", "aR", "eR", "lL", "kL", "lR", "kR", "fL", "fR"] as const;
 /** Joint positions of the model (metres, facing -z): the skeleton the game builds must match them. */
 export const JOINTS = {
   hips: [0, 0.99], neck: [0, 1.55], shoulder: [0.29, 1.4], elbow: [0.35, 1.2], hip: [0.126, 0.99], knee: [0.16, 0.535], ankle: [0.18, 0.175],

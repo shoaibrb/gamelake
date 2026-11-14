@@ -769,18 +769,21 @@ export class World {
         this.box(C, 1.15, 2.4, 1.15, this.std("#9c3f2c", 0.9), 0, 1.2, 0);
         this.box(C, 1.4, 0.22, 1.4, this.std("#d9cbb8", 0.8), 0, 2.5, 0);
         this.cyl(C, 0.2, 0.2, 0.5, 10, this.std("#b3593b", 0.8), -0.2, 2.85, 0);
-      } else if (ob.skin === 2) {
-        // stair hut
-        const H = turnWith(new THREE.Group()); H.position.set(x, 0, z); G.add(H);
-        this.box(H, 1.7, 2.4, 1.7, this.std("#b8664b", 0.9), 0, 1.2, 0);
-        this.box(H, 1.9, 0.16, 1.9, this.std("#3d434b", 0.5, 0.5), 0, 2.5, 0);
+      } else if (ob.skin === 2 || ob.skin === 3) {
+        // stair hut (skin 3: one wide hut over two lanes, with a big shutter across its front)
+        const wide = ob.skin === 3, W = wide ? LANE_W + 1.7 : 1.7, sw = wide ? LANE_W + 0.95 : 1.0;
+        const H = turnWith(new THREE.Group()); H.position.set(x + (wide ? LANE_W / 2 : 0), 0, z); G.add(H);
+        this.box(H, W, 2.4, 1.7, this.std("#b8664b", 0.9), 0, 1.2, 0);
+        this.box(H, W + 0.2, 0.16, 1.9, this.std("#3d434b", 0.5, 0.5), 0, 2.5, 0);
         // a roller shutter in a steel frame, with its housing box on top and a handle at the bottom
         const ss = envTex("shutter");
         const shut = this.mat("shutter", () => ss ? texMat(ss, 1.6, "#d6e2e6", THREE.FrontSide, 0.35) : new THREE.MeshStandardMaterial({ color: "#2f6f73", roughness: 0.5 }));
-        this.box(H, 1.0, 1.85, 0.05, shut, 0, 0.925, 0.87);
-        for (const o of [-0.54, 0.54]) this.box(H, 0.08, 1.95, 0.1, this.std("#3d434b", 0.5, 0.5), o, 0.975, 0.88);
-        this.box(H, 1.16, 0.2, 0.18, this.std("#3d434b", 0.5, 0.5), 0, 1.98, 0.9);
+        this.box(H, sw, 1.85, 0.05, shut, 0, 0.925, 0.87);
+        for (const o of [-(sw / 2 + 0.04), sw / 2 + 0.04]) this.box(H, 0.08, 1.95, 0.1, this.std("#3d434b", 0.5, 0.5), o, 0.975, 0.88);
+        this.box(H, sw + 0.16, 0.2, 0.18, this.std("#3d434b", 0.5, 0.5), 0, 1.98, 0.9);
         this.box(H, 0.3, 0.04, 0.05, this.std("#b9c0c7", 0.35, 0.8), 0, 0.12, 0.92);
+      } else if (ob.skin === 4) {
+        // the other half of a wide hut: drawn with its first lane
       } else turnWith(this.ac(G, x, z, 0));
     } else if (ob.kind === "low") {
       const L = turnWith(new THREE.Group()); L.position.set(x, 0, z); G.add(L);
@@ -1221,30 +1224,72 @@ const SKINS = ["#f0c29b", "#c98d63", "#8d5a3b", "#e8b48f", "#b97a55", "#f2d0b0",
 const JOGGERS = ["#2c3e66", "#4a6fa5", "#7c9cc9", "#25272d", "#585d66", "#34507e", "#5f84b8", "#1e2a44"];
 const HAIR = ["#3b2a22", "#1c1410", "#5a3220", "#2a1a12", "#7a4a26", "#141414", "#4a2d1c", "#b0703a"];
 
-/** One leg through the run cycle (u 0–1, 0 = this foot lands): [hip swing (+ forward), knee bend (− folds)]. */
-const RUN_KEYS: [number, number, number][] = [
-  [0.0, 0.52, -0.22], // contact: leg reaching forward, knee nearly straight
-  [0.14, 0.16, -0.5], // down: weight on it, knee bends to absorb
-  [0.3, -0.6, -0.18], // push-off: leg straight behind
-  [0.4, -0.52, -0.95], // flight: lifts off
-  [0.52, -0.38, -1.75], // heel kicks up toward the seat
-  [0.66, 0.15, -2.05], // passing under the body, fully folded
-  [0.8, 0.85, -1.3], // knee drives forward and high
-  [0.9, 0.82, -0.6], // shin swings out
-  [1.0, 0.52, -0.22],
-];
-function runLeg(u: number): [number, number] {
-  let i = 0;
-  while (i < RUN_KEYS.length - 2 && RUN_KEYS[i + 1][0] <= u) i++;
-  const a = RUN_KEYS[i], b = RUN_KEYS[i + 1];
-  const pa = RUN_KEYS[(i - 1 + RUN_KEYS.length - 1) % (RUN_KEYS.length - 1)], pb = RUN_KEYS[(i + 2) % (RUN_KEYS.length - 1)];
-  const t = (u - a[0]) / (b[0] - a[0]);
-  // Catmull-Rom between the keys: smooth, and it passes through every key pose
-  const cr = (p0: number, p1: number, p2: number, p3: number) => 0.5 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t);
-  return [cr(pa[1], a[1], b[1], pb[1]), cr(pa[2], a[2], b[2], pb[2])];
+/**
+ * The run as a gait, not a loop of poses: each foot lands ahead of the hip, stays planted on the roof while the
+ * body passes over it (moving back exactly as fast as the runner moves forward, so nothing slides), peels off
+ * heel first and pushes off the toes, then swings through: heel up behind, knee driven forward, shin reaching
+ * out, down onto the next step. Hip and knee come from where the ankle is (two-bone IK), the foot bone keeps the
+ * sole flat on the ground and rolls onto the toes at push-off.
+ */
+export type Gait = { s: number; D: number; Z0: number; k: number; bx: number };
+export function gaitFor(speed: number): Gait {
+  const k = Math.max(0, Math.min(1, (speed - 5) / 8));
+  // stance share of the cycle shrinks and the ground stride lengthens as the runner speeds up (jog → sprint)
+  return { s: 0.32 - 0.1 * k, D: 0.85 + 0.2 * k, Z0: 0.4, k, bx: -(0.1 + 0.09 * k) };
 }
-/** Body height through the cycle: lowest just after each landing, highest in the air between steps. */
-const runBob = (u: number) => -0.03 - 0.045 * Math.cos(((u - 0.14) % 0.5) / 0.5 * Math.PI * 2);
+/** Steps per second follow from the speed: one stance covers D metres of roof. */
+export const cycleHz = (speed: number, g: Gait) => Math.max(1.1, Math.min(3.4, (speed * g.s) / g.D));
+export const gaitBob = (u: number, g: Gait) => -0.085 - 0.035 * Math.cos((((u - g.s / 2 + 1) % 0.5) / 0.5) * Math.PI * 2);
+const LT = Math.hypot(JOINTS.knee[0] - JOINTS.hip[0], JOINTS.hip[1] - JOINTS.knee[1]);
+const LS = Math.hypot(JOINTS.ankle[0] - JOINTS.knee[0], JOINTS.knee[1] - JOINTS.ankle[1]);
+const ANK = JOINTS.ankle[1];
+const smooth = (x: number) => { const t = Math.max(0, Math.min(1, x)); return t * t * (3 - 2 * t); };
+/** Where the ankle is (forward of the hip, height above the roof) and how the foot is pitched (− = toes down). */
+function footAt(u: number, g: Gait): [number, number, number] {
+  const lift = 0.85, TF = 0.27, TD = ANK; // toe: 0.27 m ahead of the ankle, on the sole
+  /** Ankle position with the foot rolled onto its toe (toe fixed at toeF on the roof), pitched −b. */
+  const roll = (toeF: number, b: number): [number, number, number] => {
+    const c = Math.cos(-b), sn = Math.sin(-b);
+    return [toeF - (TF * c + TD * sn), -(TF * sn - TD * c), -b];
+  };
+  if (u < g.s) {
+    // planted: the sole stays put on the roof (moving back past the hip at running speed), then the heel
+    // peels up and the foot rolls over the toe, which doesn't move
+    const q = u / g.s;
+    return roll(g.Z0 - g.D * q + TF, lift * smooth((q - 0.5) / 0.5));
+  }
+  const v = (u - g.s) / (1 - g.s), k = g.k;
+  const off = roll(g.Z0 - g.D + TF, lift);
+  // just before landing the foot sweeps back at the speed of the roof under it, so it touches down without a skid
+  const sweep = (g.D * (1 - g.s)) / g.s;
+  const land = (w: number): [number, number, number] => [g.Z0 + (1 - w) * sweep, ANK + ((1 - w) / 0.06) * 0.03, 0.04 * (1 - w) / 0.06];
+  const P: [number, number, number][] = [
+    off,
+    [off[0] - 0.08, 0.48 + 0.1 * k, -0.7],
+    [-0.36, 0.58 + 0.2 * k, -0.45],
+    [0.06 + 0.06 * k, 0.52 + 0.1 * k, -0.1],
+    [g.Z0 + 0.16, 0.3, 0.12],
+    land(0.94),
+  ];
+  if (v >= 0.94) return land(v);
+  const x = (v / 0.94) * (P.length - 1), n = P.length - 1, i = Math.min(n - 1, Math.floor(x)), t = x - i;
+  const a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = i + 2 <= n ? P[i + 2] : land(1);
+  const cr = (p0: number, p1: number, p2: number, p3: number) => 0.5 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t);
+  return [cr(a[0], b[0], c[0], d[0]), cr(a[1], b[1], c[1], d[1]), cr(a[2], b[2], c[2], d[2])];
+}
+/** Hip swing, knee fold and foot pitch (bone rotations) that put this leg's ankle where footAt says. */
+export function legIK(u: number, g: Gait, by: number): [number, number, number] {
+  const [f, y, pitch] = footAt(u, g);
+  // the foot target is measured from the hip, which carries the whole body's lean
+  const hy = by + JOINTS.hips[1] * Math.cos(g.bx);
+  const dF = f, dY = hy - y;
+  const dist = Math.max(0.25, Math.min(LT + LS - 0.002, Math.hypot(dF, dY)));
+  const a = Math.atan2(dF, dY);
+  const thigh = a + Math.acos(Math.max(-1, Math.min(1, (LT * LT + dist * dist - LS * LS) / (2 * LT * dist))));
+  const knee = -(Math.PI - Math.acos(Math.max(-1, Math.min(1, (LT * LT + LS * LS - dist * dist) / (2 * LT * LS)))));
+  const lb = thigh - g.bx;
+  return [lb, knee, pitch - g.bx - lb - knee];
+}
 
 function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   const root = new THREE.Group();
@@ -1261,6 +1306,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   const aR = bone(torso, Jt.shoulder[0], Jt.shoulder[1] - Jt.hips[1]), eR = bone(aR, Jt.elbow[0] - Jt.shoulder[0], Jt.elbow[1] - Jt.shoulder[1]);
   const lL = bone(hips, -Jt.hip[0], Jt.hip[1] - Jt.hips[1]), kL = bone(lL, -(Jt.knee[0] - Jt.hip[0]), Jt.knee[1] - Jt.hip[1]);
   const lR = bone(hips, Jt.hip[0], Jt.hip[1] - Jt.hips[1]), kR = bone(lR, Jt.knee[0] - Jt.hip[0], Jt.knee[1] - Jt.hip[1]);
+  const fL = bone(kL, -(Jt.ankle[0] - Jt.knee[0]), Jt.ankle[1] - Jt.knee[1]), fR = bone(kR, Jt.ankle[0] - Jt.knee[0], Jt.ankle[1] - Jt.knee[1]);
   root.updateMatrixWorld(true);
   const base = runnerModel();
   if (base) {
@@ -1270,7 +1316,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
     mesh.castShadow = true;
     mesh.frustumCulled = false;
     body.add(mesh);
-    mesh.bind(new THREE.Skeleton([hips, torso, head, aL, eL, aR, eR, lL, kL, lR, kR]));
+    mesh.bind(new THREE.Skeleton([hips, torso, head, aL, eL, aR, eR, lL, kL, lR, kR, fL, fR]));
   }
   // shield bubble and trap net
   const bubble = new THREE.Mesh(new THREE.IcosahedronGeometry(1.15, 1), new THREE.MeshStandardMaterial({ color: "#7fe7ff", emissive: "#33c9ff", emissiveIntensity: 0.5, transparent: true, opacity: 0.22, flatShading: true, depthWrite: false }));
@@ -1304,10 +1350,11 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   let phase = r.id * 0.7;
   root.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).castShadow = true; });
   // every joint eases toward its target pose, so poses blend instead of snapping
-  const J = { bx: 0, bz: 0, by: 0, byaw: 0, tx: -0.18, ty: 0, lL: 0, lR: 0, kL: 0, kR: 0, lzL: 0, lzR: 0, aL: 0, aR: 0, eL: 1, eR: 1, azL: -0.1, azR: 0.1 };
+  const J = { bx: 0, bz: 0, by: 0, byaw: 0, tx: -0.18, ty: 0, lL: 0, lR: 0, kL: 0, kR: 0, fL: 0, fR: 0, lzL: 0, lzR: 0, aL: 0, aR: 0, eL: 1, eR: 1, azL: -0.1, azR: 0.1 };
   const T = { ...J };
   /** Joint speeds: every joint is a spring toward its pose, so bodies react, overshoot and flop (a light ragdoll). */
   const Vj = Object.fromEntries(Object.keys(J).map((k) => [k, 0])) as Record<keyof typeof J, number>;
+  let runT = 0;
   let yaw = 0, lastX = r.x, fallY = 0, fallV = 0, wasFall = false, wasAir = false, landT = 0, dustT = 0, lc = 0;
   return {
     root,
@@ -1337,7 +1384,8 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       const tAnim = r.anim ? race.t - r.anim.t : 99;
       const k = r.anim?.k;
       const moving = r.trapped <= 0 && r.speed > 0.5 && r.hold <= 0;
-      phase += dt * (moving ? 6 + r.speed * 0.72 : 0);
+      const gait = gaitFor(r.speed);
+      phase += dt * (moving ? Math.PI * 2 * cycleHz(r.speed, gait) : 0);
       const sn = Math.sin(phase);
       const sliding = r.slide > 0 && r.y <= 0.01;
       const sideV = (r.x - lastX) / Math.max(dt, 1e-3);
@@ -1347,13 +1395,14 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       // planted leg pushes back under the body, the other knee drives forward and up, the heel kicks to the
       // seat, the body dips on landing and floats in the air, the arms pump from the shoulder, elbows at 90°
       const u = (((phase / (Math.PI * 2)) % 1) + 1) % 1;
-      const L = runLeg(u), R = runLeg((u + 0.5) % 1);
+      const bob = gaitBob(u, gait);
+      const L = legIK(u, gait, bob), R = legIK((u + 0.5) % 1, gait, bob);
       // arms: each swings with the opposite leg, a full swing from the shoulder: forward until the fist is at
       // chest height, back until the elbow is behind the body, elbows bent at about 90° all the way; the chest
       // turns a little against the hips; knees track straight ahead (no waddle)
       Object.assign(T, {
-        bx: -0.1, by: runBob(u), bz: 0, byaw: 0, tx: -0.22, ty: (L[0] - R[0]) * 0.12,
-        lL: L[0], kL: L[1], lR: R[0], kR: R[1], lzL: 0.07, lzR: -0.07,
+        bx: gait.bx, by: bob, bz: 0, byaw: 0, tx: -0.2, ty: (L[0] - R[0]) * 0.12,
+        lL: L[0], kL: L[1], lR: R[0], kR: R[1], fL: L[2], fR: R[2], lzL: 0.07, lzR: -0.07,
         aL: 0.05 + R[0] * (R[0] > 0 ? 1.15 : 1.9), aR: 0.05 + L[0] * (L[0] > 0 ? 1.15 : 1.9), eL: 1.4 + Math.max(0, R[0]) * 0.35, eR: 1.4 + Math.max(0, L[0]) * 0.35, azL: 0.06, azR: -0.06,
       });
       // changing lane: the body leans into the move from the ankles up, knees bend to push off, the chest
@@ -1499,7 +1548,14 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       }
       // dust kicked up while sliding
       if (sliding && (dustT -= dt) < 0) { dustT = 0.09; W.puff(p.x + (Math.random() - 0.5) * 0.4, 0.12, p.z + (Math.random() - 0.5) * 0.4, "#cbbba5", true); }
-      if (running) for (const key of Object.keys(J) as (keyof typeof J)[]) { J[key] += (T[key] - J[key]) * Math.min(1, dt * 22); Vj[key] = 0; }
+      if (!running) { T.fL = -0.15; T.fR = -0.15; }
+      runT = running ? runT + dt : 0;
+      if (running) for (const key of Object.keys(J) as (keyof typeof J)[]) {
+        // after a moment in the stride the legs, feet and bob follow the gait exactly (any lag = sliding feet)
+        const exact = runT > 0.18 && (key[0] === "l" || key[0] === "k" || key[0] === "f" || key === "by" || key === "bx") && landT <= 0;
+        J[key] = exact ? T[key] : J[key] + (T[key] - J[key]) * Math.min(1, dt * 22);
+        Vj[key] = 0;
+      }
       else for (let it = 0; it < n; it++)
         for (const key of Object.keys(J) as (keyof typeof J)[]) {
           Vj[key] += (kS * (T[key] - J[key]) - cS * Vj[key]) * h;
@@ -1518,7 +1574,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       body.rotation.set(J.bx, J.byaw, J.bz);
       body.position.y = J.by;
       torso.rotation.set(J.tx, J.ty, 0);
-      lL.rotation.set(J.lL, 0, J.lzL); lR.rotation.set(J.lR, 0, J.lzR); kL.rotation.x = J.kL; kR.rotation.x = J.kR;
+      lL.rotation.set(J.lL, 0, J.lzL); lR.rotation.set(J.lR, 0, J.lzR); kL.rotation.x = J.kL; kR.rotation.x = J.kR; fL.rotation.x = J.fL; fR.rotation.x = J.fR;
       aL.rotation.set(J.aL, 0, J.azL); aR.rotation.set(J.aR, 0, J.azR);
       eL.rotation.x = J.eL; eR.rotation.x = J.eR;
     },
