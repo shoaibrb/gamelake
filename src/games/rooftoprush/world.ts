@@ -612,9 +612,12 @@ export class World {
   /** Speed lines in front of the camera while boosting. */
   private speedLines: THREE.Group | null = null;
   private puffs: { m: THREE.Mesh; t: number }[] = [];
-  puff(x: number, y: number, z: number, color: string) {
-    const m = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.06, 6, 24), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.9 }));
-    m.rotation.x = Math.PI / 2;
+  /** A ring of air (jumps, boosts), or a soft little cloud of dust (`dust`). */
+  puff(x: number, y: number, z: number, color: string, dust = false) {
+    const m = dust
+      ? new THREE.Mesh(this.geo.dust ?? (this.geo.dust = new THREE.IcosahedronGeometry(0.09, 1)), new THREE.MeshLambertMaterial({ color, transparent: true, opacity: 0.55, depthWrite: false }))
+      : new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.06, 6, 24), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.9 }));
+    if (!dust) m.rotation.x = Math.PI / 2;
     m.position.set(x, y, z);
     this.scene.add(m);
     this.puffs.push({ m, t: 0 });
@@ -678,8 +681,8 @@ export class World {
       if (x.m.userData.back) { x.m.position.y += (-0.15 - x.m.position.y) * Math.min(1, dt * 8); if (Math.abs(x.m.position.y + 0.15) < 0.005) x.m.userData.back = 0; }
     }
     // ring puffs (double jump)
-    for (const p of this.puffs) { p.t += dt; p.m.scale.setScalar(1 + p.t * 5); (p.m.material as THREE.MeshBasicMaterial).opacity = Math.max(0, 0.9 - p.t * 2.2); }
-    this.puffs = this.puffs.filter((p) => { if (p.t > 0.45) { this.scene.remove(p.m); return false; } return true; });
+    for (const p of this.puffs) { p.t += dt; p.m.scale.setScalar(1 + p.t * 5); p.m.position.y += dt * 0.25; (p.m.material as THREE.MeshBasicMaterial).opacity = Math.max(0, 0.9 - p.t * 2.2) * (p.m.geometry === this.geo.dust ? 0.6 : 1); }
+    this.puffs = this.puffs.filter((p) => { if (p.t > 0.45) { this.scene.remove(p.m); (p.m.material as THREE.Material).dispose(); if (p.m.geometry !== this.geo.dust) p.m.geometry.dispose(); return false; } return true; });
     // camera behind the followed runner
     const caughtView = me.out && race.t - me.outAt < 1.9;
     const mate = me.team >= 0 ? live.find((o) => o.team === me.team) : undefined;
@@ -947,11 +950,11 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   let phase = r.id * 0.7;
   root.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).castShadow = true; });
   // every joint eases toward its target pose, so poses blend instead of snapping
-  const J = { bx: 0, bz: 0, by: 0, tx: -0.18, lL: 0, lR: 0, kL: 0, kR: 0, aL: 0, aR: 0, eL: 1, eR: 1, azL: -0.1, azR: 0.1 };
+  const J = { bx: 0, bz: 0, by: 0, byaw: 0, tx: -0.18, ty: 0, lL: 0, lR: 0, kL: 0, kR: 0, lzL: 0, lzR: 0, aL: 0, aR: 0, eL: 1, eR: 1, azL: -0.1, azR: 0.1 };
   const T = { ...J };
   /** Joint speeds: every joint is a spring toward its pose, so bodies react, overshoot and flop (a light ragdoll). */
   const Vj = Object.fromEntries(Object.keys(J).map((k) => [k, 0])) as Record<keyof typeof J, number>;
-  let yaw = 0, lastX = r.x, fallY = 0, fallV = 0, wasFall = false;
+  let yaw = 0, lastX = r.x, fallY = 0, fallV = 0, wasFall = false, wasAir = false, landT = 0, dustT = 0;
   return {
     root,
     update(dt, W) {
@@ -991,10 +994,13 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       // seat, the body dips on landing and floats in the air, the arms pump from the shoulder, elbows at 90°
       const u = (((phase / (Math.PI * 2)) % 1) + 1) % 1;
       const L = runLeg(u), R = runLeg((u + 0.5) % 1);
+      // arms: each swings with the opposite leg, carried in front of the body, elbows tucked at about 100°
+      // and pumping forward and back from the shoulder (bigger swings when sprinting, see below); the chest
+      // turns a little against the hips; knees track straight ahead (no waddle)
       Object.assign(T, {
-        bx: -0.12, by: runBob(u), bz: Math.max(-0.25, Math.min(0.25, -sideV * 0.04)) + Math.sin(phase) * 0.04, tx: -0.32,
-        lL: L[0], kL: L[1], lR: R[0], kR: R[1],
-        aL: -R[0] * 1.05 - 0.05, aR: -L[0] * 1.05 - 0.05, eL: 1.55 + Math.max(0, R[0]) * 0.35, eR: 1.55 + Math.max(0, L[0]) * 0.35, azL: -0.14, azR: 0.14,
+        bx: -0.1, by: runBob(u), bz: Math.max(-0.3, Math.min(0.3, -sideV * 0.05)), byaw: Math.max(-0.35, Math.min(0.35, -sideV * 0.045)), tx: -0.22, ty: (L[0] - R[0]) * 0.12,
+        lL: L[0], kL: L[1], lR: R[0], kR: R[1], lzL: 0.07, lzR: -0.07,
+        aL: 0.35 + R[0] * 0.55, aR: 0.35 + L[0] * 0.55, eL: 1.7 - R[0] * 0.25, eR: 1.7 - L[0] * 0.25, azL: 0.16, azR: -0.16,
       });
       if (caught || r.mob > 0) {
         // pigeons all over you: hunched over, arms flapping over your head (still shuffling on when mobbed)
@@ -1033,9 +1039,11 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         const w = Math.sin(W.t * 5);
         Object.assign(T, { bx: -0.25, lL: 0.5 + w * 0.4, lR: 0.5 - w * 0.4, kL: -1.2, kR: -1.2, aL: -0.6 - w, aR: -0.6 + w, eL: 0.8, eR: 0.8 });
       } else if (r.floatT > 0 && r.y > 0.05) {
-        // double jump: springs straight up, then floats down with arms spread wide
+        // double jump: a tight tuck on the way up (a little forward roll), then opening out to float down
         const up = r.vy > 0;
-        Object.assign(T, { bx: up ? -0.15 : 0.1, tx: 0, lL: up ? 1.3 : 0.35, lR: up ? 1.0 : -0.15, kL: up ? -1.9 : -0.5, kR: up ? -1.7 : -0.3, aL: up ? -2.9 : -1.5, aR: up ? -2.9 : -1.5, eL: 0.1, eR: 0.1, azL: up ? -0.2 : -1.25, azR: up ? 0.2 : 1.25 });
+        Object.assign(T, up
+          ? { bx: -0.35, tx: -0.45, ty: 0, lL: 1.75, lR: 1.65, kL: -2.25, kR: -2.2, lzL: 0.04, lzR: -0.04, aL: 1.15, aR: 1.15, eL: 1.6, eR: 1.6, azL: 0.35, azR: -0.35 }
+          : { bx: -0.05, tx: -0.2, ty: 0, lL: 0.9, lR: 0.55, kL: -1.0, kR: -0.8, lzL: 0.08, lzR: -0.08, aL: 0.9, aR: 0.9, eL: 1.0, eR: 1.0, azL: -0.25, azR: 0.25 });
       } else if (k === "push" && tAnim < 0.5) {
         // shoving with both hands, stepping into it
         const q = Math.sin(Math.min(1, tAnim / 0.25) * Math.PI * 0.5);
@@ -1076,18 +1084,27 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         T.azR = 0.2 + (r.push < 0 ? 0.9 : 0.3) * q;
         T.aL -= 0.8 * q; T.aR -= 0.8 * q;
       } else if (sliding) {
-        // feet first slide: body leans back low, legs out straight, no running legs
-        Object.assign(T, { bx: 1.0, by: 0.12, bz: 0, tx: 0.2, lL: 1.25, lR: 1.05, kL: -0.15, kR: -0.35, aL: 0.6, aR: -0.4, eL: 0.4, eR: 0.4, azL: -0.5, azR: 0.5 });
+        // a real feet-first slide: dropping onto the hip, the lead leg out straight along the roof, the other
+        // folded under it, leaning back with the trailing hand skimming the floor and the other arm up for balance
+        const q = Math.min(1, (0.5 - r.slide) / 0.12 + 0.35);
+        Object.assign(T, {
+          bx: 1.0 * q, by: -0.42 * q, bz: 0.12, byaw: -0.2, tx: -0.38, ty: 0.18,
+          lL: 0.62, kL: -0.08, lR: 0.35, kR: -1.75, lzL: 0.1, lzR: -0.25,
+          aL: -1.45, eL: 0.25, azL: -0.45, aR: 1.05, eR: 0.7, azR: -0.35,
+        });
       } else if (r.y > 0.05) {
-        const up = r.vy > 0;
-        Object.assign(T, { bx: up ? -0.1 : 0.05, lL: 1.1, lR: 0.4, kL: -1.5, kR: -1.1, aL: up ? -2.6 : -1.6, aR: up ? -2.2 : -1.4, eL: 0.4, eR: 0.4, azL: -0.35, azR: 0.35 });
+        // a tuck: knees pulled up to the chest, arms up in front, curled forward; legs reach down to land
+        const land = r.vy < -2 && r.y < 1.0;
+        Object.assign(T, land
+          ? { bx: -0.05, tx: -0.2, ty: 0, lL: 0.75, lR: 0.35, kL: -0.7, kR: -0.55, lzL: 0.05, lzR: -0.05, aL: 0.9, aR: 0.7, eL: 1.2, eR: 1.2, azL: 0.25, azR: -0.25 }
+          : { bx: -0.08, tx: -0.38, ty: 0, lL: 1.55, lR: 1.35, kL: -2.1, kR: -2.0, lzL: 0.04, lzR: -0.04, aL: 1.05, aR: 1.0, eL: 1.45, eR: 1.4, azL: 0.3, azR: -0.3 });
       } else if (r.hold > 0) {
         Object.assign(T, { lL: 0.1, lR: -0.1, kL: -0.2, kR: -0.2, aL: 0, aR: 0 });
       }
       const boosted = r.boost > 0 || (r.lane === -1 && race.inForkGirder(r));
       if (boosted && !r.trapped && r.hold <= 0 && r.slip <= 0 && r.stuck <= 0 && !sliding && r.y <= 0.05 && k !== "down") {
         // sprinting: leaning right into it, big fast arm pumps
-        T.tx = -0.55; T.aL *= 1.5; T.aR *= 1.5; T.lL *= 1.2; T.lR *= 1.2;
+        T.tx = -0.42; T.aL = 0.3 + (T.aL - 0.35) * 2.0; T.aR = 0.3 + (T.aR - 0.35) * 2.0; T.eL = 1.5; T.eR = 1.5; T.lL *= 1.15; T.lR *= 1.15;
       }
       trail.visible = r.boost > 0 && !falling;
       if (trail.visible) trail.children.forEach((c, i) => { (c as THREE.Mesh).scale.y = 0.7 + Math.abs(Math.sin(W.t * 20 + i)) * 0.6; });
@@ -1107,6 +1124,17 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       const kS = floppy ? 70 : running ? 900 : 260, cS = 2 * Math.sqrt(kS) * (floppy ? 0.45 : 0.85);
       const n = dt > 1 / 50 ? 2 : 1, h = Math.min(dt, 1 / 30) / n;
       // running follows the cycle exactly (springs would round it off into a jog); everything else stays springy
+      // landing: knees give and the body dips for a moment, then springs back into the stride
+      const air = r.y > 0.05;
+      if (wasAir && !air && !falling) landT = 0.2;
+      wasAir = air;
+      if (landT > 0) {
+        landT -= dt;
+        const q = Math.sin(Math.max(0, landT / 0.2) * Math.PI);
+        T.by -= 0.16 * q; T.kL -= 0.7 * q; T.kR -= 0.7 * q; T.lL += 0.35 * q; T.lR += 0.35 * q; T.tx -= 0.2 * q; T.aL += 0.3 * q; T.aR += 0.3 * q;
+      }
+      // dust kicked up while sliding
+      if (sliding && (dustT -= dt) < 0) { dustT = 0.09; W.puff(p.x + (Math.random() - 0.5) * 0.4, 0.12, p.z + (Math.random() - 0.5) * 0.4, "#cbbba5", true); }
       if (running) for (const key of Object.keys(J) as (keyof typeof J)[]) { J[key] += (T[key] - J[key]) * Math.min(1, dt * 22); Vj[key] = 0; }
       else for (let it = 0; it < n; it++)
         for (const key of Object.keys(J) as (keyof typeof J)[]) {
@@ -1123,10 +1151,10 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       grabRing.visible = r.grabbedBy >= 0 || r.pushedBy >= 0;
       if (grabRing.visible) grabRing.scale.setScalar(1 + Math.abs(Math.sin(W.t * 10)) * 0.35);
       // the somersault turns more than once round: don't ease it, set it
-      body.rotation.set(J.bx, 0, J.bz);
+      body.rotation.set(J.bx, J.byaw, J.bz);
       body.position.y = J.by;
-      torso.rotation.x = J.tx;
-      lL.rotation.x = J.lL; lR.rotation.x = J.lR; kL.rotation.x = J.kL; kR.rotation.x = J.kR;
+      torso.rotation.set(J.tx, J.ty, 0);
+      lL.rotation.set(J.lL, 0, J.lzL); lR.rotation.set(J.lR, 0, J.lzR); kL.rotation.x = J.kL; kR.rotation.x = J.kR;
       aL.rotation.set(J.aL, 0, J.azL); aR.rotation.set(J.aR, 0, J.azR);
       eL.rotation.x = J.eL; eR.rotation.x = J.eR;
     },
