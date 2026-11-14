@@ -6,6 +6,7 @@ import type { Locale } from "@/lib/i18n";
 import {
   validCode,
   WAIT_FOR_PLAYER_S,
+  LONG_WAIT_S,
   type ClientMsg,
   type ServerMsg,
   type TableGame,
@@ -65,6 +66,8 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   const [joinOptions, setJoinOptions] = useState<TableOptions | null>(null);
   /** Seconds left before Hops sits in (quick match only). */
   const [waitLeft, setWaitLeft] = useState<number | null>(null);
+  /** Quick match with Hops switched off: nobody came in time; the player picks what next. */
+  const [waitedOut, setWaitedOut] = useState(false);
   /** Local clock minus server clock, so countdowns line up. */
   const skew = useRef(0);
 
@@ -110,6 +113,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   const reset = useCallback(() => {
     close();
     stopWaitTimer();
+    setWaitedOut(false);
     codeRef.current = null;
     setCode(null);
     setView(null);
@@ -181,11 +185,12 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   );
 
   const sitDown = useCallback(
-    async (path: "match" | "new", size?: number, options?: TableOptions) => {
+    async (path: "match" | "new", size?: number, options?: TableOptions, realOnly = false) => {
       setProblem(null);
+      setWaitedOut(false);
       setPhase("searching");
       try {
-        const r = await rt<{ code: string; host?: boolean }>(path, { game, locale, size, ...(options ? { options } : {}) });
+        const r = await rt<{ code: string; host?: boolean }>(path, { game, locale, size, ...(options ? { options } : {}), ...(realOnly ? { wait: LONG_WAIT_S } : {}) });
         quick.current = path === "match";
         connect(r.code);
         if (path === "new") {
@@ -194,7 +199,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
           window.history.replaceState(null, "", u.toString());
         }
         if (path === "match") {
-          let left = WAIT_FOR_PLAYER_S;
+          let left = realOnly ? LONG_WAIT_S : WAIT_FOR_PLAYER_S;
           setWaitLeft(left);
           waitTimer.current = setInterval(() => {
             left--;
@@ -202,6 +207,12 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
             if (left <= 0) {
               stopWaitTimer();
               void rt("cancel", { game, locale, code: r.code }).catch(() => null);
+              if (realOnly) {
+                // Hops is switched off: don't hand the seat to Hops, ask instead
+                setWaitLeft(null);
+                setWaitedOut(true);
+                return;
+              }
               reset();
               cb.current.onNoOpponent?.();
             }
@@ -215,7 +226,13 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     [connect, game, locale, reset, stopWaitTimer],
   );
 
-  const quickMatch = useCallback(() => sitDown("match"), [sitDown]);
+  const quickMatch = useCallback((realOnly = false) => sitDown("match", undefined, undefined, realOnly), [sitDown]);
+  /** After a real-players-only quick match found nobody: play Hops instead. */
+  const playHopsInstead = useCallback(() => {
+    setWaitedOut(false);
+    reset();
+    cb.current.onNoOpponent?.();
+  }, [reset]);
   /** A private table for friends; `size` seats for games that allow more than two, and the host's options. */
   const invite = useCallback((size?: number, options?: TableOptions) => sitDown("new", size, options), [sitDown]);
 
@@ -295,6 +312,8 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     setProblem,
     connected,
     waitLeft,
+    waitedOut,
+    playHopsInstead,
     isQuick: quick.current,
     inviteUrl,
     /** The table's code, to read out or type in instead of sending the link. */
@@ -305,7 +324,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     leave: reset,
     send,
     /** Host: start a bigger table now, with Hops in the empty seats (or the next round without waiting). */
-    start: () => send({ t: "start" }),
+    start: (fill = true) => send(fill ? { t: "start" } : { t: "start", fill: false }),
     /** Host: hand the host role to the person in `seat`. */
     makeHost: (seat: number) => send({ t: "host", seat }),
     /** Host, between games at a private table: new options for the next round. */
