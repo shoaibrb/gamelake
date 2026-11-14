@@ -5,7 +5,7 @@
  */
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { CORNER, FORK_LEFT, FORK_RIGHT, LANE_W, ROOF_W, ROLL_LEN, Race, swingX, ventActive, drumD, rollPhase, turbAngle, palletX, boardShut, Runner, Section, headingYaw, forkBend, type Hazard, type Power, type Throw, type Tile } from "./engine";
+import { CORNER, FORK_LEFT, FORK_RIGHT, LANE_W, ROOF_W, ROLL_LEN, Race, swingX, ventActive, drumD, rollPhase, turbAngle, palletX, boardAngle, PALLET_HALF, Runner, Section, headingYaw, forkBend, type Hazard, type Power, type Throw, type Tile } from "./engine";
 import { Flock, type Aim } from "./pigeons";
 import { EYES, JOINTS, coloredModel, runnerModel } from "./model";
 import { envTex } from "./assets";
@@ -334,6 +334,8 @@ export class World {
   scene = new THREE.Scene();
   camera: THREE.PerspectiveCamera;
   private sky: THREE.Mesh;
+  /** 0–1: how far the phone camera has eased out to frame both branches of a fork. */
+  private forkView = 0;
   private sun: THREE.DirectionalLight;
   private built = new Map<number, THREE.Group>();
   private mats: Record<string, THREE.Material> = {};
@@ -1021,7 +1023,7 @@ export class World {
       const wood = this.mat("palletwood", () => ws ? texMat(ws, 0.9, "#ffe9cc") : new THREE.MeshStandardMaterial({ color: "#c08a50" }));
       const slat = this.mat("crateslat", () => ws ? texMat(ws, 0.6, "#f2d2a6") : new THREE.MeshStandardMaterial({ color: "#d0a060" }));
       const steel = this.mat("cablesteel", () => ds ? texMat(ds, 0.5, "#c9ced4", THREE.FrontSide, 0.4) : new THREE.MeshStandardMaterial({ color: "#555", metalness: 0.6, roughness: 0.4 }));
-      const W = 2.5, D = 1.8;
+      const W = PALLET_HALF * 2, D = 1.8;
       // the pallet: three runners and a deck of boards
       for (const zz of [-D / 2 + 0.08, 0, D / 2 - 0.08]) this.box(load, W, 0.12, 0.14, wood, 0, 0.07, zz);
       for (let i = 0; i < 7; i++) this.box(load, 0.3, 0.04, D, wood, -W / 2 + 0.15 + i * ((W - 0.3) / 6), 0.155, 0);
@@ -1060,29 +1062,25 @@ export class World {
       rod(new THREE.Vector3(0.07, hook.y + 0.46, 0), new THREE.Vector3(0.07, hook.y + 18, 0), 0.03);
       this.pallets.push({ ob, load });
     } else if (ob.kind === "billboard") {
-      // a big billboard on a tall hinge post by the wall: it swings shut across the outer lane like a door, high
-      // enough to slide under
-      const side = Math.sign(ob.lane), hx = side * (ROOF_W / 2 - 0.4);
+      // a billboard on a tall pole rising from the street just outside the building; the board turns all the way
+      // round on an arm at the top, sweeping over the outer lane (slide under it)
+      const side = Math.sign(ob.lane), hx = side * (ROOF_W / 2 + 0.95);
       const B = new THREE.Group(); B.position.set(hx, 0, z); G.add(B);
       const post = this.std("#3d434b", 0.5, 0.5);
-      this.cyl(B, 0.12, 0.15, 3.7, 14, post, 0, 1.85, 0);
-      this.cyl(B, 0.24, 0.24, 0.14, 14, post, 0, 0.07, 0);
-      const door = new THREE.Group(); B.add(door);
-      const W = 2.7, H = 1.85, y0 = 1.15, cx = -side * (W / 2 + 0.14), cy = y0 + H / 2;
-      // steel frame around the poster, a catwalk rail under it, and lamps over it
+      this.cyl(B, 0.2, 0.28, 36.4, 14, post, 0, -32 + 18.2, 0);
+      this.cyl(B, 0.3, 0.3, 0.3, 14, post, 0, 3.55, 0);
+      const door = new THREE.Group(); door.position.y = 3.55; B.add(door);
+      // the board hangs from an arm off the turning head: it reaches from 0.3 m to 3.5 m out from the pole
+      const W = 3.2, H = 1.85, x0 = 0.3, cx = x0 + W / 2, cy = 1.15 + H / 2 - 3.55;
+      this.box(door, W + 0.3, 0.14, 0.14, post, cx - 0.15, 0, 0);
+      for (const t of [0.15, 0.85]) this.box(door, 0.06, -cy - H / 2, 0.06, post, x0 + t * W, (cy + H / 2) / 2, 0);
       this.box(door, W + 0.16, H + 0.16, 0.12, post, cx, cy, 0);
       const face = this.mat("billboard", () => new THREE.MeshStandardMaterial({ map: billboardTex(), roughness: 0.55 }));
       for (const fz of [0.065, -0.065]) {
-        const f = new THREE.Mesh(this.geo.bface2 ?? (this.geo.bface2 = new THREE.PlaneGeometry(W, H)), face);
-        f.position.set(cx, cy, fz); if (fz < 0) f.rotation.y = Math.PI; door.add(f);
+        const f = new THREE.Mesh(this.geo.bface3 ?? (this.geo.bface3 = new THREE.PlaneGeometry(W, H)), face);
+        f.position.set(cx, cy, fz); if (fz < 0) f.rotation.y = Math.PI; f.castShadow = true; door.add(f);
       }
-      this.box(door, W + 0.16, 0.08, 0.5, post, cx, y0 - 0.12, 0);
-      for (const t of [-0.32, 0, 0.32]) {
-        const lx = cx + t * W;
-        this.box(door, 0.05, 0.05, 0.45, post, lx, y0 + H + 0.12, 0.2);
-        this.box(door, 0.22, 0.08, 0.12, this.std("#ffe9a8", 0.4, 0.3, "#ffd060", 0.7), lx, y0 + H + 0.12, 0.42);
-      }
-      for (const yy of [y0 + 0.25, y0 + H - 0.25]) this.box(door, 0.18, 0.08, 0.2, post, -side * 0.12, yy, 0);
+      for (const t of [0.2, 0.5, 0.8]) for (const fz of [0.3, -0.3]) this.box(door, 0.22, 0.08, 0.12, this.std("#ffe9a8", 0.4, 0.3, "#ffd060", 0.7), x0 + t * W, cy + H / 2 + 0.12, fz);
       this.boards.push({ ob, door, side });
     } else if (ob.kind === "coin") {
       const c = new THREE.Mesh(this.geo.coin ?? (this.geo.coin = coinGeometry()), this.mat("coin", () => new THREE.MeshStandardMaterial({ color: "#ffc93f", metalness: 0.45, roughness: 0.28, emissive: "#b87800", emissiveIntensity: 0.45 })));
@@ -1313,16 +1311,35 @@ export class World {
     this.camYaw += dy * Math.min(1, dt * 3.2);
     const fx = -Math.sin(this.camYaw), fz = -Math.cos(this.camYaw);
     // caught: the camera swings round in front of you to face the flock coming over you
-    const target = caughtView ? new THREE.Vector3(p.x + fx * 6.5 - fz * 2, 5.6, p.z + fz * 6.5 + fx * 2) : new THREE.Vector3(p.x - fx * 7.2, 6.4 + follow.y * 0.3, p.z - fz * 7.2);
+    // coming up to a fork on a narrow (upright phone) screen: frame both branches so you can see where the side
+    // route goes, then settle back onto your own branch once you're well into it
+    const fs = c.sections[follow.sec], narrow = w / h < 0.95;
+    let forkK = 0;
+    if (narrow && fs.forkA !== undefined && !caughtView) {
+      const a = fs.forkA, b = fs.forkB!;
+      forkK = follow.d < a - 32 ? 0 : follow.d < a - 18 ? (follow.d - (a - 32)) / 14 : follow.d < a + 1 ? 1 : Math.max(0, 1 - (follow.d - (a + 1)) / 9);
+      if (follow.d > b) forkK = 0;
+    }
+    this.forkView += (forkK - this.forkView) * Math.min(1, dt * 2.5);
+    let lookX = p.x + fx * 13, lookZ = p.z + fz * 13, sideX = 0, sideZ = 0;
+    if (this.forkView > 0.001) {
+      const ahead = Math.min(fs.len, follow.d + 14);
+      const mine = c.pos(follow.sec, ahead, follow.lane === -1 ? -LANE_W : LANE_W * 0.5);
+      const other = c.pos(follow.sec, ahead, follow.lane === -1 ? LANE_W * 0.5 : -LANE_W);
+      const mx = (mine.x + other.x) / 2, mz = (mine.z + other.z) / 2, k = this.forkView;
+      sideX = (mx - mine.x) * k * 0.7; sideZ = (mz - mine.z) * k * 0.7;
+      lookX += sideX; lookZ += sideZ;
+    }
+    const target = caughtView ? new THREE.Vector3(p.x + fx * 6.5 - fz * 2, 5.6, p.z + fz * 6.5 + fx * 2) : new THREE.Vector3(p.x - fx * (7.2 + this.forkView * 2) + sideX * 0.2, 6.4 + follow.y * 0.3 + this.forkView * 3, p.z - fz * (7.2 + this.forkView * 2) + sideZ * 0.2);
     if (this.camPos.lengthSq() === 0) this.camPos.copy(target);
     this.camPos.lerp(target, Math.min(1, dt * (caughtView ? 3.2 : 5)));
     this.camera.position.copy(this.camPos);
     if (caughtView) this.camera.lookAt(p.x - fx * 1.5, 0.8, p.z - fz * 1.5);
-    else this.camera.lookAt(p.x + fx * 13, 0, p.z + fz * 13);
+    else this.camera.lookAt(lookX, 0, lookZ);
     this.camera.aspect = w / h;
     const fast = me.boost > 0 || (me.lane === -1 && race.inForkGirder(me) && !me.out);
     this.fovKick += ((fast ? 8 : 0) - this.fovKick) * Math.min(1, dt * 4);
-    this.camera.fov = (w / h < 0.7 ? 66 : 55) + this.fovKick;
+    this.camera.fov = (w / h < 0.7 ? 66 : 55) + this.fovKick + this.forkView * 6;
     if (!this.speedLines) {
       this.speedLines = new THREE.Group();
       for (let i = 0; i < 26; i++) {
@@ -1401,7 +1418,7 @@ export class World {
     this.pallets = this.pallets.filter((v) => v.load.parent?.parent);
     for (const v of this.pallets) { const px = palletX(v.ob, race.t); v.load.position.x = px; v.load.rotation.z = -Math.cos(race.t * 1.15 + v.ob.d * 0.9) * 0.05; }
     this.boards = this.boards.filter((v) => v.door.parent?.parent);
-    for (const v of this.boards) v.door.rotation.y = v.side * (1 - boardShut(v.ob, race.t)) * (Math.PI / 2) * -1;
+    for (const v of this.boards) { const a = boardAngle(v.ob, race.t); v.door.rotation.y = Math.atan2(Math.sin(a), -v.side * Math.cos(a)); }
     this.updateThrows(dt);
     this.renderer.setSize(w, h, false);
     this.renderer.render(this.scene, this.camera);

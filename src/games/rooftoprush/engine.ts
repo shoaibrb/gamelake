@@ -29,10 +29,14 @@ export const turbAngle = (ob: { d: number }, t: number) => t * TURB_W + ob.d * 0
 /** Is the arm across the lane (so it trips you unless you jump)? */
 export const turbAcross = (ob: { d: number; lane: number }, t: number) => Math.abs(Math.cos(turbAngle(ob, t))) > 0.62;
 /** Cargo pallet dragged across the roof by a crane: sideways position (m from the middle). */
-export const palletX = (ob: { d: number }, t: number) => Math.sin(t * 1.15 + ob.d * 0.9) * LANE_W * 1.15;
-/** Swinging billboard hinged at the roof edge beside an outer lane: 0 = open along the wall, 1 = shut across the lane. */
-export const boardShut = (ob: { d: number }, t: number) => 0.5 + 0.5 * Math.sin(t * 1.3 + ob.d * 0.8);
-export const boardBlocks = (ob: { d: number }, t: number) => boardShut(ob, t) > 0.6;
+/** Pallet: half its width, and how far it can swing so its edge stops short of the low walls. */
+export const PALLET_HALF = 1.25, PALLET_REACH = ROOF_W / 2 - 0.32 - PALLET_HALF - 0.12;
+export const palletX = (ob: { d: number }, t: number) => Math.sin(t * 1.15 + ob.d * 0.9) * PALLET_REACH;
+/** Spinning billboard: on a pole rising from the street just outside the building, the board turns all the way
+ *  round on an arm at the top, sweeping over the outer lane high enough to slide under. boardAngle: the board's
+ *  direction (cos = toward the middle of the roof, sin = along it). */
+export const boardAngle = (ob: { d: number }, t: number) => t * 1.25 + ob.d * 0.8;
+export const boardBlocks = (ob: { d: number }, t: number) => Math.cos(boardAngle(ob, t)) > 0.68;
 export type Ob = { kind: ObKind; d: number; lane: number; len?: number; plank?: boolean; taken?: boolean[]; skin?: number; item?: Power; /** rolling drums: which roll last hit each runner */ hitRoll?: Record<number, number> };
 /** A floor tile on a shortcut: some crumble a moment after someone steps on them (which ones changes every run). */
 export type Tile = { d: number; crumble: boolean; state: 0 | 1 | 2; at: number };
@@ -304,7 +308,7 @@ export class Course {
       // a crane drags a loaded pallet back and forth across the roof: jump it
       sec.obs.push({ kind: "pallet", d, lane: 0 });
     } else if (k < 0.88 && !forkRoof) {
-      // a billboard hinged at the wall swings shut across the outer lane like a door: slide under it or time it
+      // a spinning billboard on a pole outside the wall sweeps over the outer lane: slide under it or time it
       const l = r() < 0.5 ? -1 : 1;
       sec.obs.push({ kind: "billboard", d, lane: l });
       coins(free([l]));
@@ -918,7 +922,7 @@ export class Race {
       }
       if (ob.kind === "pallet") {
         if (!(before < ob.d && r.d >= ob.d) || ob.taken?.[r.id]) continue;
-        if (Math.abs(palletX(ob, this.t) - r.x) > 1.4 || r.y > 0.85) continue;
+        if (Math.abs(palletX(ob, this.t) - r.x) > PALLET_HALF + 0.15 || r.y > 0.85) continue;
         (ob.taken ??= [])[r.id] = true;
         if (r.shield > 0) { r.shield = 0; continue; }
         r.d = ob.d - 0.7; this.knockDown(r, 1.1);
