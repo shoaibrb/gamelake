@@ -1003,7 +1003,7 @@ export class LakeScene {
         for (const ring1 of [e.outer, ...e.holes]) {
           const isHole = ring1 !== e.outer;
           // the ring's own corners (straight sides stay straight), tiny sides and near-straight kinks cleaned away
-          const ring0 = ClipperLib.Clipper.CleanPolygon(ring1, 0.04 * S) as Poly;
+          const ring0 = ClipperLib.Clipper.CleanPolygon(ring1, 0.012 * S) as Poly;
           const ring: { x: number; y: number }[] = [];
           for (const q of ring0) {
             const v = { x: q.X / S, y: q.Y / S };
@@ -1038,7 +1038,8 @@ export class LakeScene {
             const q = ring[(kl + 1) % m];
             const nx = (sgn * (q.y - p.y)) / ll;
             const ny = (-sgn * (q.x - p.x)) / ll;
-            if (inside((p.x + q.x) / 2 + nx * 0.05, (p.y + q.y) / 2 + ny * 0.05)) sgn = -sgn;
+            // well clear of the edge (the cleaned ring can sit a hair inside the true outline)
+            if (ll > 0.8 && inside((p.x + q.x) / 2 + nx * 0.3, (p.y + q.y) / 2 + ny * 0.3) && !inside((p.x + q.x) / 2 - nx * 0.3, (p.y + q.y) / 2 - ny * 0.3)) sgn = -sgn;
           }
           const sideN = ring.map((p, k) => {
             const q = ring[(k + 1) % m];
@@ -1168,8 +1169,9 @@ export class LakeScene {
                   kerbUv.push(v0, 0, v1, 0, v1, 1, v0, 0, v1, 1, v0, 1);
                 }
                 if (!seam) {
-                const wa = [pa.x + pa.dx * off, pa.y + pa.dy * off];
-                const wb = [pb.x + pb.dx * off, pb.y + pb.dy * off];
+                // the rock wall stands right on the edge, where a ball below meets it (the kerb overhangs it)
+                const wa = [pa.x, pa.y];
+                const wb = [pb.x, pb.y];
                 wallPos.push(wa[0], bot, -wa[1], wb[0], bot, -wb[1], wb[0], tb, -wb[1], wa[0], bot, -wa[1], wb[0], tb, -wb[1], wa[0], ta, -wa[1]);
                 const u0 = (pa.x + pa.y) / 6;
                 const u1 = u0 + Math.hypot(pb.x - pa.x, pb.y - pa.y) / 6;
@@ -1188,27 +1190,13 @@ export class LakeScene {
                   [A, A2, B2, B],
                   [B, B2, C2, C],
                   [C, C2, D2, Dd],
+                  [Dd, D2, A2, A],
                 ])
                   railPos.push(...p1, ...p2, ...p3, ...p1, ...p3, ...p4);
                 const ru0 = railRun / 0.9;
                 railRun += Math.hypot(pb.x - pa.x, pb.y - pa.y);
                 const ru1 = railRun / 0.9;
-                for (let f = 0; f < 3; f++) railUv.push(ru0, 0, ru1, 0, ru1, 1, ru0, 0, ru1, 1, ru0, 1);
-                // where a rail run ends, close the rock between the green's edge and the wall under the rail, so no
-                // slit shows through next to a drop's wall (which stands right at the edge)
-                if (!seam && len < N)
-                  for (const [q, last] of [
-                    [pa, j === 0],
-                    [pb, j + 2 === pts.length],
-                  ] as const) {
-                    if (!last) continue;
-                    const top = q.z - 0.02;
-                    const ox = q.x + q.dx * off;
-                    const oy = q.y + q.dy * off;
-                    wallPos.push(q.x, bot, -q.y, ox, bot, -oy, ox, top, -oy, q.x, bot, -q.y, ox, top, -oy, q.x, top, -q.y);
-                    const u = (q.x + q.y) / 6;
-                    wallUv.push(u, bot / 6, u + RAIL_W / 6, bot / 6, u + RAIL_W / 6, top / 6, u, bot / 6, u + RAIL_W / 6, top / 6, u, top / 6);
-                  }
+                for (let f = 0; f < 4; f++) railUv.push(ru0, 0, ru1, 0, ru1, 1, ru0, 0, ru1, 1, ru0, 1);
                 // end caps where the rail stops
                 if (j === 0 && len < N) {
                   railPos.push(...A, ...B, ...C, ...A, ...C, ...Dd);

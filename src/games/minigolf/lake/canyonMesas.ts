@@ -181,8 +181,12 @@ const PLANS: Plan[] = [
       [1, 470, 110, 570, 160],
       [1, 30, 150, 570, 300],
       [1, 282, 112, 318, 158],
+      // the ridge between the lanes, with one gap in it
+      [2, 30, 120, 282, 150],
+      [2, 318, 120, 470, 150],
     ],
-    movers: [{ a: [250, 135], b: [350, 135], hx: 0.62, hy: 0.62, period: 280, skin: "boulder" }],
+    // the boulder rolls through the gap, out into each lane and back
+    movers: [{ a: [300, 106], b: [300, 164], hx: 0.62, hy: 0.62, period: 260, skin: "boulder" }],
     posts: [[545, 80], [545, 280], [200, 200]],
     gravel: [[380, 240, 470, 290]],
     rocks: [[150, 80, 0.45], [420, 80, 0.45]],
