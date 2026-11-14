@@ -11,7 +11,7 @@ const FILES: Record<string, [string, string | null, string | null]> = {
   crack: ["crack_base.webp", "crack_normal.webp", "crack_rough.webp"],
 };
 // Poly Haven sets (CC0), AO baked into the colour
-for (const k of ["brick", "precast", "tie", "ymetal", "rust", "dark", "gravel", "fabric", "wood", "shutter", "denim", "barrier", "plastic"]) FILES[k] = [`${k}_base.webp`, `${k}_normal.webp`, `${k}_rough.webp`];
+for (const k of ["brick", "precast", "tie", "ymetal", "rust", "dark", "gravel", "fabric", "wood", "shutter", "denim", "barrier", "plastic", "paint"]) FILES[k] = [`${k}_base.webp`, `${k}_normal.webp`, `${k}_rough.webp`];
 const sets: Record<string, Set> = {};
 let loading: Promise<void> | null = null;
 

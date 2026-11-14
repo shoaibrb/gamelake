@@ -22,12 +22,12 @@ export const swingX = (ob: { d: number }, t: number) => Math.sin(t * 1.9 + ob.d 
 export const ROLL_P = 2.6, ROLL_LEN = 15;
 export const rollPhase = (ob: { d: number }, t: number) => (((t + ob.d * 0.53) % ROLL_P) + ROLL_P) % ROLL_P / ROLL_P;
 export const drumD = (ob: { d: number }, t: number) => ob.d - 0.9 - rollPhase(ob, t) * ROLL_LEN;
-/** Turbine vent by the wall beside an outer lane: its arm at shin height sweeps across that lane once a turn.
- *  The arm points along (cos a) across the roof and (sin a) along it. */
+/** Turbine vent in the middle of the roof: its housing blocks the middle lane and a two-bladed arm at shin height
+ *  sweeps both outer lanes. The arm points along (cos a) across the roof and (sin a) along it. */
 export const TURB_W = 2.2;
 export const turbAngle = (ob: { d: number }, t: number) => t * TURB_W + ob.d * 0.61;
 /** Is the arm across the lane (so it trips you unless you jump)? */
-export const turbAcross = (ob: { d: number; lane: number }, t: number) => -Math.sign(ob.lane) * Math.cos(turbAngle(ob, t)) > 0.62;
+export const turbAcross = (ob: { d: number; lane: number }, t: number) => Math.abs(Math.cos(turbAngle(ob, t))) > 0.62;
 /** Cargo pallet dragged across the roof by a crane: sideways position (m from the middle). */
 export const palletX = (ob: { d: number }, t: number) => Math.sin(t * 1.15 + ob.d * 0.9) * LANE_W * 1.15;
 /** Swinging billboard hinged at the roof edge beside an outer lane: 0 = open along the wall, 1 = shut across the lane. */
@@ -297,15 +297,14 @@ export class Course {
       sec.obs.push({ kind: "drum", d: d + 6, lane: l });
       coins(free([l]));
     } else if (k < 0.79 && !forkRoof) {
-      // a turbine vent by the wall, its arm sweeping across the outer lane at shin height: jump it or time it
-      const l = r() < 0.5 ? -1 : 1;
-      sec.obs.push({ kind: "turbine", d, lane: l });
-      coins(free([l]));
+      // a turbine vent in the middle of the roof, its two-bladed arm sweeping both outer lanes at shin height:
+      // go round the housing and jump the arm (or time it)
+      sec.obs.push({ kind: "turbine", d, lane: 0 });
     } else if (k < 0.84 && !forkRoof) {
       // a crane drags a loaded pallet back and forth across the roof: jump it
       sec.obs.push({ kind: "pallet", d, lane: 0 });
     } else if (k < 0.88 && !forkRoof) {
-      // a billboard hinged at the wall swings shut across the outer lane like a door: time it or change lanes
+      // a billboard hinged at the wall swings shut across the outer lane like a door: slide under it or time it
       const l = r() < 0.5 ? -1 : 1;
       sec.obs.push({ kind: "billboard", d, lane: l });
       coins(free([l]));
@@ -919,7 +918,7 @@ export class Race {
       }
       if (ob.kind === "pallet") {
         if (!(before < ob.d && r.d >= ob.d) || ob.taken?.[r.id]) continue;
-        if (Math.abs(palletX(ob, this.t) - r.x) > 1.05 || r.y > 0.8) continue;
+        if (Math.abs(palletX(ob, this.t) - r.x) > 1.4 || r.y > 0.85) continue;
         (ob.taken ??= [])[r.id] = true;
         if (r.shield > 0) { r.shield = 0; continue; }
         r.d = ob.d - 0.7; this.knockDown(r, 1.1);
@@ -929,7 +928,7 @@ export class Race {
       if (ob.kind === "drum" && ob.lane === r.lane) {
         // the rolling drum (once per drum), then the tipped rack itself
         const cyc = Math.floor((this.t + ob.d * 0.53) / ROLL_P), dd = drumD(ob, this.t);
-        if (r.y < 0.7 && Math.abs(dd - r.d) < 0.55 && rollPhase(ob, this.t) > 0.04 && ob.hitRoll?.[r.id] !== cyc) {
+        if (r.y < 0.8 && Math.abs(dd - r.d) < 0.65 && rollPhase(ob, this.t) > 0.04 && ob.hitRoll?.[r.id] !== cyc) {
           (ob.hitRoll ??= {})[r.id] = cyc;
           if (r.shield > 0) { r.shield = 0; continue; }
           this.knockDown(r, 1.1);
@@ -937,25 +936,34 @@ export class Race {
           continue;
         }
       }
-      if (ob.lane !== r.lane || !(before < ob.d && r.d >= ob.d)) continue;
-      if (ob.kind === "drum") {
-        if (r.y > 1.0 || ob.taken?.[r.id]) continue;
-        (ob.taken ??= [])[r.id] = true;
-        if (r.shield > 0) { r.shield = 0; continue; }
-        r.d = ob.d - 0.7; this.knockDown(r, 1.2);
-        r.ev = { t: this.t, text: "Crashed into the drums!" };
-        continue;
-      }
-      if (ob.kind === "turbine") {
-        if (!turbAcross(ob, this.t) || r.y > 0.65 || ob.taken?.[r.id]) continue;
+      if (ob.kind === "turbine" && r.lane !== 0) {
+        if (!(before < ob.d && r.d >= ob.d) || !turbAcross(ob, this.t) || r.y > 0.65 || ob.taken?.[r.id]) continue;
         (ob.taken ??= [])[r.id] = true;
         if (r.shield > 0) { r.shield = 0; continue; }
         this.knockDown(r, 1.0);
         r.ev = { t: this.t, text: "Tripped by the turbine!" };
         continue;
       }
+      if (ob.lane !== r.lane || !(before < ob.d && r.d >= ob.d)) continue;
+      if (ob.kind === "turbine") {
+        // the housing itself
+        if (r.y > 1.3 || ob.taken?.[r.id]) continue;
+        (ob.taken ??= [])[r.id] = true;
+        if (r.shield > 0) { r.shield = 0; continue; }
+        r.d = ob.d - 0.7; this.knockDown(r, 1.2);
+        r.ev = { t: this.t, text: "Crashed into the turbine!" };
+        continue;
+      }
+      if (ob.kind === "drum") {
+        if (r.y > 1.9 || ob.taken?.[r.id]) continue;
+        (ob.taken ??= [])[r.id] = true;
+        if (r.shield > 0) { r.shield = 0; continue; }
+        r.d = ob.d - 0.8; this.knockDown(r, 1.2);
+        r.ev = { t: this.t, text: "Crashed into the drums!" };
+        continue;
+      }
       if (ob.kind === "billboard") {
-        if (!boardBlocks(ob, this.t) || ob.taken?.[r.id]) continue;
+        if (!boardBlocks(ob, this.t) || r.slide > 0 || ob.taken?.[r.id]) continue;
         (ob.taken ??= [])[r.id] = true;
         if (r.shield > 0) { r.shield = 0; continue; }
         r.d = ob.d - 0.6; this.knockDown(r, 1.2);
@@ -1086,7 +1094,7 @@ export class Race {
       if (holeAhead || hz) this.jump(r);
     }
     const ahead = s.obs.filter((o) => o.d > r.d && o.d - r.d < look);
-    const blocked = (lane: number) => ahead.some((o) => (o.lane === lane && (o.kind === "block" || o.kind === "net" || o.kind === "high" || o.kind === "low" || o.kind === "hatch" || o.kind === "drum" || o.kind === "billboard")));
+    const blocked = (lane: number) => ahead.some((o) => (o.lane === lane && (o.kind === "block" || o.kind === "net" || o.kind === "high" || o.kind === "low" || o.kind === "hatch" || o.kind === "drum" || o.kind === "turbine")));
     const fork = s.forkA !== undefined && r.d > s.forkA - 8 && r.d < s.forkB!;
     for (const o of ahead) {
       if (o.kind === "gap") {
@@ -1102,13 +1110,19 @@ export class Race {
       }
       if (o.kind === "pallet") {
         const dist = o.d - r.d;
-        if (dist < 2.3 + r.speed * 0.05 && Math.abs(palletX(o, this.t + dist / Math.max(1, r.speed)) - r.x) < 1.5 && this.rnd() < dt * (3 + r.skill * 12)) this.jump(r);
+        if (dist < 2.3 + r.speed * 0.05 && Math.abs(palletX(o, this.t + dist / Math.max(1, r.speed)) - r.x) < 1.8 && this.rnd() < dt * (3 + r.skill * 12)) this.jump(r);
+        continue;
+      }
+      if (o.kind === "turbine" && r.lane !== 0) {
+        const dist = o.d - r.d;
+        if (dist < 2.3 + r.speed * 0.05 && this.rnd() < dt * (3 + r.skill * 12)) this.jump(r);
         continue;
       }
       if (o.lane !== r.lane) continue;
       const dist = o.d - r.d;
-      if (o.kind === "turbine") {
-        if (dist < 2.3 + r.speed * 0.05 && this.rnd() < dt * (3 + r.skill * 12)) this.jump(r);
+      if (o.kind === "billboard") {
+        // shut (or shutting) when I get there: slide under it
+        if (dist < 2.6 + r.speed * 0.05 && boardBlocks(o, this.t + dist / Math.max(1, r.speed)) && this.rnd() < dt * (3 + r.skill * 12)) this.slide(r);
         continue;
       }
       if (o.kind === "drum") {
@@ -1126,7 +1140,7 @@ export class Race {
       if (this.rnd() > 0.55 + r.skill * 0.45) continue; // a miss
       if (o.kind === "low" && dist < 3.2) { this.jump(r); continue; }
       if ((o.kind === "high" || o.kind === "net") && dist < 3.2) { this.slide(r); continue; }
-      if (o.kind === "block" || o.kind === "net" || o.kind === "high" || o.kind === "low" || o.kind === "drum" || o.kind === "billboard") {
+      if (o.kind === "block" || o.kind === "net" || o.kind === "high" || o.kind === "low" || o.kind === "drum" || o.kind === "turbine") {
         const options = [r.lane - 1, r.lane + 1].filter((l) => l >= -1 && l <= 1 && !blocked(l) && !(fork && (l === -1 || r.lane === -1)));
         if (options.length) {
           const l = options[Math.floor(this.rnd() * options.length)];

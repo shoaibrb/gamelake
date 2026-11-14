@@ -268,6 +268,8 @@ function skyDome() {
   return sky;
 }
 
+/** Oil drums: barrel-sized. */
+const DRUM_R = 0.42, DRUM_H = 1.25;
 /** The billboard poster (a sponsor's artwork can replace it later). */
 function billboardTex() {
   return canvasTex(512, 372, (g) => {
@@ -977,72 +979,110 @@ export class World {
       const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 12, 6), this.std("#3d434b", 0.5, 0.5)); rope.position.y = 4.2 + 6; bag.add(rope);
       this.swings.push({ ob, bag });
     } else if (ob.kind === "drum") {
-      // a steel rack tipped over in the lane, drums spilled out of it; one keeps rolling back down the lane
+      // a big steel drum rack tipped over in the lane, drums spilled out of it; one keeps rolling back down the lane
       const R = new THREE.Group(); R.position.set(x, 0, z); G.add(R);
       const frame = this.std("#3d434b", 0.5, 0.5);
-      for (const sx of [-0.85, 0.85]) {
-        this.box(R, 0.08, 1.4, 0.08, frame, sx, 0.7, -0.3);
-        const leg = this.box(R, 0.08, 1.2, 0.08, frame, sx, 0.55, 0.35); leg.rotation.x = 0.45;
+      for (const sx of [-1.0, 1.0]) {
+        this.box(R, 0.12, 2.0, 0.12, frame, sx, 1.0, -0.55);
+        const leg = this.box(R, 0.12, 1.8, 0.12, frame, sx, 0.8, 0.25); leg.rotation.x = 0.5;
+        this.box(R, 0.12, 0.12, 1.3, frame, sx, 0.06, -0.15);
       }
-      for (const yy of [0.35, 0.95]) this.box(R, 1.8, 0.07, 0.08, frame, 0, yy, -0.3);
-      const d1 = this.drumMesh(R, 0); d1.rotation.z = Math.PI / 2; d1.position.set(0.45, 0.31, -0.55);
-      const d2 = this.drumMesh(R, 1); d2.rotation.z = Math.PI / 2; d2.position.set(-0.45, 0.31, -0.62);
-      const d3 = this.drumMesh(R, 2); d3.position.set(0.1, 0.45, -0.85);
+      for (const yy of [0.5, 1.35, 1.95]) this.box(R, 2.12, 0.1, 0.12, frame, 0, yy, -0.55);
+      const d1 = this.drumMesh(R, 0); d1.rotation.z = Math.PI / 2; d1.position.set(0.48, DRUM_R, -0.95);
+      const d2 = this.drumMesh(R, 1); d2.rotation.z = Math.PI / 2; d2.position.set(-0.5, DRUM_R, -1.0);
+      const d3 = this.drumMesh(R, 2); d3.position.set(0.15, DRUM_H / 2 + DRUM_R * 2 - 0.05, -0.98); d3.rotation.z = 0.25;
       const roll = this.drumMesh(G, 3); roll.rotation.z = Math.PI / 2;
       this.rollers.push({ ob, m: roll, x });
     } else if (ob.kind === "turbine") {
-      // a roof turbine vent by the wall: louvred cowl spinning on top, and a striped arm sweeping the lane
-      const side = Math.sign(ob.lane), px = side * (ROOF_W / 2 - 0.5);
-      const T = new THREE.Group(); T.position.set(px, 0, z); G.add(T);
+      // a big roof turbine vent in the middle: louvred cowl spinning on top, a two-bladed striped arm sweeping
+      // both outer lanes at shin height
+      const T = new THREE.Group(); T.position.set(0, 0, z); G.add(T);
       const ym = this.std("#5d646c", 0.5, 0.4);
-      this.cyl(T, 0.36, 0.42, 0.7, 18, ym, 0, 0.35, 0);
-      const cowl = new THREE.Group(); cowl.position.y = 0.95; T.add(cowl);
-      const fins = this.geo.fin ?? (this.geo.fin = new THREE.BoxGeometry(0.05, 0.45, 0.2));
-      for (let i = 0; i < 12; i++) { const f = new THREE.Mesh(fins, this.std("#b9c0c7", 0.35, 0.8)); const a = (i / 12) * Math.PI * 2; f.position.set(Math.cos(a) * 0.36, 0, Math.sin(a) * 0.36); f.rotation.y = -a + 0.5; f.castShadow = true; cowl.add(f); }
-      const dome = new THREE.Mesh(new THREE.SphereGeometry(0.4, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), this.std("#b9c0c7", 0.35, 0.8)); dome.position.y = 0.22; cowl.add(dome);
+      this.box(T, 1.5, 0.12, 1.5, this.std("#3d434b", 0.5, 0.5), 0, 0.06, 0);
+      this.cyl(T, 0.55, 0.62, 1.1, 22, ym, 0, 0.67, 0);
+      this.cyl(T, 0.66, 0.66, 0.08, 22, this.std("#3d434b", 0.5, 0.5), 0, 1.24, 0);
+      const cowl = new THREE.Group(); cowl.position.y = 1.6; T.add(cowl);
+      const fins = this.geo.fin ?? (this.geo.fin = new THREE.BoxGeometry(0.06, 0.62, 0.26));
+      const finM = this.std("#b9c0c7", 0.35, 0.8);
+      for (let i = 0; i < 16; i++) { const f = new THREE.Mesh(fins, finM); const a = (i / 16) * Math.PI * 2; f.position.set(Math.cos(a) * 0.5, 0, Math.sin(a) * 0.5); f.rotation.y = -a + 0.55; f.castShadow = true; cowl.add(f); }
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(0.56, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), finM); dome.position.y = 0.3; cowl.add(dome);
       const arm = new THREE.Group(); arm.position.y = 0.45; T.add(arm);
       const bs = envTex("barrier");
       const stripe = this.mat("turbarm", () => bs ? new THREE.MeshStandardMaterial({ map: bs.map, normalMap: bs.normal ?? null, roughness: 0.5, metalness: 0.2 }) : new THREE.MeshStandardMaterial({ color: "#e8392e" }));
-      const bar = this.box(arm, 2.05, 0.16, 0.16, stripe, 1.0, 0, 0); bar.castShadow = true;
-      this.box(arm, 0.4, 0.24, 0.24, ym, -0.35, 0, 0);
-      this.cyl(arm, 0.12, 0.12, 0.3, 12, ym, 0, 0, 0);
+      const bar = this.box(arm, ROOF_W - 1.2, 0.18, 0.18, stripe, 0, 0, 0); bar.castShadow = true;
+      for (const ex of [-1, 1]) this.box(arm, 0.14, 0.26, 0.26, this.std("#ffd23a", 0.4, 0.3, "#ffb000", 0.5), ex * (ROOF_W / 2 - 0.62), 0, 0);
+      this.cyl(arm, 0.7, 0.7, 0.22, 22, ym, 0, 0, 0);
       this.turbines.push({ ob, cowl, arm });
     } else if (ob.kind === "pallet") {
-      // a loaded pallet on four cables from a crane far above, dragged back and forth across the roof
+      // a big loaded pallet slung on four cables from a crane hook, dragged back and forth across the roof (jump it)
       const P = new THREE.Group(); P.position.set(0, 0, z); G.add(P);
       const load = new THREE.Group(); P.add(load);
-      const ws = envTex("wood");
-      const wood = this.mat("palletwood", () => ws ? texMat(ws, 1.0, "#f0dcc0") : new THREE.MeshStandardMaterial({ color: "#a8743f" }));
-      for (const zz of [-0.45, 0, 0.45]) this.box(load, 1.8, 0.1, 0.12, wood, 0, 0.1, zz);
-      for (const xx of [-0.75, -0.25, 0.25, 0.75]) this.box(load, 0.14, 0.03, 1.1, wood, xx, 0.165, 0);
-      const crate = this.mat("crate", () => ws ? texMat(ws, 0.7, "#d9b98f") : new THREE.MeshStandardMaterial({ color: "#b98a52" }));
-      this.box(load, 0.75, 0.6, 0.9, crate, -0.45, 0.48, 0);
-      this.box(load, 0.75, 0.45, 0.9, crate, 0.42, 0.4, 0.02);
-      const tarp = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.32, 0.8), this.std("#2f6fae", 0.85)); tarp.position.set(0.42, 0.79, 0); load.add(tarp);
-      const cable = this.std("#3d434b", 0.5, 0.5);
-      for (const [cx, cz] of [[-0.85, -0.5], [0.85, -0.5], [-0.85, 0.5], [0.85, 0.5]]) {
-        const c = new THREE.Mesh(this.geo.pcable ?? (this.geo.pcable = new THREE.CylinderGeometry(0.015, 0.015, 2.6, 4)), cable);
-        c.position.set(cx * 0.5, 1.4, cz * 0.5); c.rotation.set(cz * 0.3, 0, -cx * 0.36); load.add(c);
+      const ws = envTex("wood"), fs = envTex("fabric"), ds = envTex("dark");
+      const wood = this.mat("palletwood", () => ws ? texMat(ws, 0.9, "#ffe9cc") : new THREE.MeshStandardMaterial({ color: "#c08a50" }));
+      const slat = this.mat("crateslat", () => ws ? texMat(ws, 0.6, "#f2d2a6") : new THREE.MeshStandardMaterial({ color: "#d0a060" }));
+      const steel = this.mat("cablesteel", () => ds ? texMat(ds, 0.5, "#c9ced4", THREE.FrontSide, 0.4) : new THREE.MeshStandardMaterial({ color: "#555", metalness: 0.6, roughness: 0.4 }));
+      const W = 2.5, D = 1.8;
+      // the pallet: three runners and a deck of boards
+      for (const zz of [-D / 2 + 0.08, 0, D / 2 - 0.08]) this.box(load, W, 0.12, 0.14, wood, 0, 0.07, zz);
+      for (let i = 0; i < 7; i++) this.box(load, 0.3, 0.04, D, wood, -W / 2 + 0.15 + i * ((W - 0.3) / 6), 0.155, 0);
+      // two crates with slatted sides and frames
+      const crate = (cx: number, cz: number, w: number, h: number, d: number) => {
+        const C = new THREE.Group(); C.position.set(cx, 0.175, cz); load.add(C);
+        this.box(C, w - 0.04, h - 0.04, d - 0.04, this.std("#5a4028", 0.9), 0, h / 2, 0);
+        for (let k = 0; k < 4; k++) { const y = 0.05 + k * ((h - 0.1) / 3); this.box(C, w, 0.1, d, slat, 0, y + 0.05, 0); }
+        for (const ex of [-w / 2 + 0.04, w / 2 - 0.04]) for (const ez of [-d / 2 + 0.04, d / 2 - 0.04]) this.box(C, 0.09, h, 0.09, wood, ex, h / 2, ez);
+        this.box(C, w, 0.04, d, slat, 0, h - 0.02, 0);
+      };
+      crate(-0.62, 0, 1.1, 0.62, 1.5);
+      crate(0.55, -0.35, 1.05, 0.5, 0.75);
+      // a tarp-wrapped bale held down with straps
+      const tarp = this.mat("tarp", () => fs ? texMat(fs, 0.25, "#2f73c4") : new THREE.MeshStandardMaterial({ color: "#2f6fae", roughness: 0.85 }));
+      const bale = new THREE.Mesh(new THREE.CapsuleGeometry(0.3, 0.55, 6, 12), tarp); bale.rotation.x = Math.PI / 2; bale.scale.set(1.25, 1, 0.95); bale.position.set(0.55, 0.47, 0.45); bale.castShadow = true; load.add(bale);
+      for (const sz of [0.25, 0.65]) { const st = new THREE.Mesh(new THREE.TorusGeometry(0.37, 0.02, 6, 20), this.std("#ffb000", 0.6)); st.position.set(0.55, 0.47, sz); st.scale.set(1.0, 0.85, 1); load.add(st); }
+      // the sling: a cable from each corner of the pallet up to one hook, then the crane cable straight up
+      const hook = new THREE.Vector3(0, 3.4, 0);
+      const rod = (a: THREE.Vector3, b: THREE.Vector3, r: number) => {
+        const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, a.distanceTo(b), 6), steel);
+        m.position.copy(a).add(b).multiplyScalar(0.5);
+        m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+        m.castShadow = true; load.add(m);
+      };
+      for (const [cx, cz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+        const corner = new THREE.Vector3((cx * W) / 2 - cx * 0.06, 0.16, (cz * D) / 2 - cz * 0.06);
+        rod(corner, hook, 0.02);
+        const lug = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.015, 6, 10), steel); lug.position.copy(corner).add(new THREE.Vector3(0, 0.03, 0)); load.add(lug);
       }
-      this.box(load, 0.5, 0.12, 0.12, cable, 0, 2.62, 0);
-      const up = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 14, 6), cable); up.position.y = 2.68 + 7; load.add(up);
+      // the hook block, painted crane yellow
+      const ym = this.std("#ffcf3a", 0.6);
+      this.box(load, 0.34, 0.42, 0.22, ym, 0, hook.y + 0.25, 0);
+      const hk = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.03, 8, 14, Math.PI * 1.5), steel); hk.position.set(0, hook.y + 0.02, 0); load.add(hk);
+      rod(new THREE.Vector3(-0.07, hook.y + 0.46, 0), new THREE.Vector3(-0.07, hook.y + 18, 0), 0.03);
+      rod(new THREE.Vector3(0.07, hook.y + 0.46, 0), new THREE.Vector3(0.07, hook.y + 18, 0), 0.03);
       this.pallets.push({ ob, load });
     } else if (ob.kind === "billboard") {
-      // a billboard on a hinge post by the wall: it swings shut across the outer lane like a door
-      const side = Math.sign(ob.lane), hx = side * (ROOF_W / 2 - 0.3);
+      // a big billboard on a tall hinge post by the wall: it swings shut across the outer lane like a door, high
+      // enough to slide under
+      const side = Math.sign(ob.lane), hx = side * (ROOF_W / 2 - 0.4);
       const B = new THREE.Group(); B.position.set(hx, 0, z); G.add(B);
-      this.cyl(B, 0.09, 0.11, 2.5, 12, this.std("#3d434b", 0.5, 0.5), 0, 1.25, 0);
-      this.cyl(B, 0.16, 0.16, 0.1, 12, this.std("#3d434b", 0.5, 0.5), 0, 0.05, 0);
+      const post = this.std("#3d434b", 0.5, 0.5);
+      this.cyl(B, 0.12, 0.15, 3.7, 14, post, 0, 1.85, 0);
+      this.cyl(B, 0.24, 0.24, 0.14, 14, post, 0, 0.07, 0);
       const door = new THREE.Group(); B.add(door);
-      // the board runs from the hinge along -side (into the lane) when shut; open it lies against the wall
-      const W = 2.2, cx = -side * (W / 2 + 0.1);
-      this.box(door, W + 0.12, 1.75, 0.1, this.std("#3d434b", 0.5, 0.5), cx, 1.27, 0);
+      const W = 2.7, H = 1.85, y0 = 1.15, cx = -side * (W / 2 + 0.14), cy = y0 + H / 2;
+      // steel frame around the poster, a catwalk rail under it, and lamps over it
+      this.box(door, W + 0.16, H + 0.16, 0.12, post, cx, cy, 0);
       const face = this.mat("billboard", () => new THREE.MeshStandardMaterial({ map: billboardTex(), roughness: 0.55 }));
-      for (const fz of [0.056, -0.056]) {
-        const f = new THREE.Mesh(this.geo.bface ?? (this.geo.bface = new THREE.PlaneGeometry(W, 1.6)), face);
-        f.position.set(cx, 1.27, fz); if (fz < 0) f.rotation.y = Math.PI; door.add(f);
+      for (const fz of [0.065, -0.065]) {
+        const f = new THREE.Mesh(this.geo.bface2 ?? (this.geo.bface2 = new THREE.PlaneGeometry(W, H)), face);
+        f.position.set(cx, cy, fz); if (fz < 0) f.rotation.y = Math.PI; door.add(f);
       }
-      for (const yy of [0.32, 2.2]) this.box(door, 0.06, 0.06, 0.06, this.std("#ffd23a", 0.4, 0.3, "#ffb000", 0.6), cx - side * 0.9, yy, 0.09);
+      this.box(door, W + 0.16, 0.08, 0.5, post, cx, y0 - 0.12, 0);
+      for (const t of [-0.32, 0, 0.32]) {
+        const lx = cx + t * W;
+        this.box(door, 0.05, 0.05, 0.45, post, lx, y0 + H + 0.12, 0.2);
+        this.box(door, 0.22, 0.08, 0.12, this.std("#ffe9a8", 0.4, 0.3, "#ffd060", 0.7), lx, y0 + H + 0.12, 0.42);
+      }
+      for (const yy of [y0 + 0.25, y0 + H - 0.25]) this.box(door, 0.18, 0.08, 0.2, post, -side * 0.12, yy, 0);
       this.boards.push({ ob, door, side });
     } else if (ob.kind === "coin") {
       const c = new THREE.Mesh(this.geo.coin ?? (this.geo.coin = coinGeometry()), this.mat("coin", () => new THREE.MeshStandardMaterial({ color: "#ffc93f", metalness: 0.45, roughness: 0.28, emissive: "#b87800", emissiveIntensity: 0.45 })));
@@ -1347,9 +1387,9 @@ export class World {
     for (const v of this.rollers) {
       const ph = rollPhase(v.ob, race.t), dd = drumD(v.ob, race.t);
       const sc = Math.min(1, ph / 0.05, (1 - ph) / 0.05);
-      v.m.position.set(v.x, 0.31 * sc, -dd);
+      v.m.position.set(v.x, DRUM_R * sc, -dd);
       v.m.scale.setScalar(Math.max(0.01, sc));
-      v.m.rotation.set(-(ph * ROLL_LEN) / 0.31, 0, Math.PI / 2, "YXZ");
+      v.m.rotation.set(-(ph * ROLL_LEN) / DRUM_R, 0, Math.PI / 2, "YXZ");
     }
     this.turbines = this.turbines.filter((v) => v.arm.parent?.parent);
     for (const v of this.turbines) {
@@ -1430,20 +1470,25 @@ export class World {
   private turbines: { ob: Section["obs"][number]; cowl: THREE.Object3D; arm: THREE.Object3D }[] = [];
   private pallets: { ob: Section["obs"][number]; load: THREE.Object3D }[] = [];
   private boards: { ob: Section["obs"][number]; door: THREE.Object3D; side: number }[] = [];
-  /** An oil drum (standing, base at y 0): ribbed, painted or rusty, with a lid. */
+  /** An oil drum, barrel-sized (origin at its centre): ribbed, in worn paint with rust coming through (or all
+ *  rust), with lids and bungs. */
   private drumMesh(P: THREE.Object3D, k: number) {
-    const rs = envTex("rust");
-    const paints = ["#3f78c9", "#c94a3a", "#e0a020"];
-    const m = this.mat("drum" + k, () => k === 3 ? (rs ? texMat(rs, 1.0, "#ffffff", THREE.FrontSide, 0.3) : new THREE.MeshStandardMaterial({ color: "#8a5a3a" })) : new THREE.MeshStandardMaterial({ color: vivid(paints[k]), roughness: 0.45, metalness: 0.3 }));
+    const rs = envTex("rust"), ps = envTex("paint");
+    const paints = ["#3f7fe0", "#e04a3a", "#f0b020"];
+    const m = this.mat("drum" + k, () => k === 3
+      ? (rs ? texMat(rs, 0.9, "#ffffff", THREE.FrontSide, 0.3) : new THREE.MeshStandardMaterial({ color: "#8a5a3a" }))
+      : ps ? Object.assign(texMat(ps, 0.9, paints[k], THREE.FrontSide, 0.25), {}) : new THREE.MeshStandardMaterial({ color: vivid(paints[k]), roughness: 0.45, metalness: 0.3 }));
+    if (ps && k !== 3) (m as THREE.MeshStandardMaterial).normalScale.set(0.7, 0.7);
     const D = new THREE.Group(); P.add(D);
-    const body = new THREE.Group(); body.position.y = -0.45; D.add(body);
-    this.cyl(body, 0.3, 0.3, 0.9, 20, m, 0, 0.45, 0);
-    for (const ry of [0.03, 0.3, 0.6, 0.87]) this.cyl(body, 0.318, 0.318, 0.04, 20, m, 0, ry, 0);
-    for (const ly of [0.901, -0.001]) {
-      const lid = new THREE.Mesh(this.geo.drumLid ?? (this.geo.drumLid = new THREE.CircleGeometry(0.29, 20)), this.std("#2a2d31", 0.5, 0.5));
+    const body = new THREE.Group(); body.position.y = -DRUM_H / 2; D.add(body);
+    this.cyl(body, DRUM_R, DRUM_R, DRUM_H, 24, m, 0, DRUM_H / 2, 0);
+    for (const f of [0.03, 0.34, 0.66, 0.97]) this.cyl(body, DRUM_R + 0.022, DRUM_R + 0.022, 0.05, 24, m, 0, f * DRUM_H, 0);
+    const lidM = this.std("#3d434b", 0.5, 0.5);
+    for (const ly of [DRUM_H + 0.001, -0.001]) {
+      const lid = new THREE.Mesh(this.geo.drumLid ?? (this.geo.drumLid = new THREE.CircleGeometry(DRUM_R - 0.02, 24)), lidM);
       lid.rotation.x = ly > 0 ? -Math.PI / 2 : Math.PI / 2; lid.position.y = ly; body.add(lid);
     }
-    D.position.y = 0.45;
+    this.cyl(body, 0.06, 0.06, 0.04, 10, lidM, DRUM_R * 0.55, DRUM_H + 0.02, 0);
     return D;
   }
   /** Smoke from chimney pots: soft puffs that rise, swell, drift and fade, on a loop. */
