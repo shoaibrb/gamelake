@@ -20,11 +20,11 @@ function keyInput(keys: Set<string>, who: 0 | 1, twoP: boolean): Input {
   if (!twoP) {
     return {
       left: k("KeyA", "ArrowLeft"), right: k("KeyD", "ArrowRight"), up: k("KeyW", "ArrowUp", "Space"), down: k("KeyS", "ArrowDown"),
-      punch: k("KeyJ", "KeyZ"), kick: k("KeyK", "KeyX"), block: k("KeyL", "KeyC", "ShiftLeft"), special: k("KeyI", "KeyU", "KeyV"),
+      punch: k("KeyJ"), kick: k("KeyK"), launch: k("KeyU"), throw: k("KeyO"), block: k("KeyL", "ShiftLeft"), special: k("KeyI"),
     };
   }
-  if (who === 0) return { left: k("KeyA"), right: k("KeyD"), up: k("KeyW"), down: k("KeyS"), punch: k("KeyF"), kick: k("KeyG"), block: k("KeyH"), special: k("KeyT") };
-  return { left: k("ArrowLeft"), right: k("ArrowRight"), up: k("ArrowUp"), down: k("ArrowDown"), punch: k("KeyK", "Numpad1"), kick: k("KeyL", "Numpad2"), block: k("Semicolon", "Numpad3"), special: k("KeyO", "Numpad5") };
+  if (who === 0) return { left: k("KeyA"), right: k("KeyD"), up: k("KeyW", "Space"), down: k("KeyS"), punch: k("KeyF"), kick: k("KeyG"), launch: k("KeyR"), throw: k("KeyT"), block: k("KeyH"), special: k("KeyY") };
+  return { left: k("ArrowLeft"), right: k("ArrowRight"), up: k("ArrowUp"), down: k("ArrowDown"), punch: k("Numpad1", "KeyB"), kick: k("Numpad2", "KeyN"), launch: k("Numpad4", "KeyM"), throw: k("Numpad5", "Comma"), block: k("Numpad3", "Period"), special: k("Numpad6", "Slash") };
 }
 function merge(a: Input, b: Input): Input {
   const o = { ...a };
@@ -119,8 +119,10 @@ function Pad({ side, input, chiReady }: { side: "full" | "left" | "right"; input
         <div className={s.padRight}>
           {btn("special", "SPECIAL", chiReady ? s.specialOn : s.special, "Special move")}
           <div className={s.cluster}>
-            {btn("punch", "P", s.punch, "Punch")}
-            {btn("kick", "K", s.kick, "Kick")}
+            {btn("launch", "Launch", s.launch, "Launcher")}
+            {btn("punch", "Punch", s.punch, "Punch")}
+            {btn("kick", "Kick", s.kick, "Kick")}
+            {btn("throw", "Grab", s.block, "Grab and throw")}
             {btn("block", "Block", s.block, "Block")}
             {btn("up", "Jump", s.jump, "Jump")}
           </div>
@@ -132,24 +134,32 @@ function Pad({ side, input, chiReady }: { side: "full" | "left" | "right"; input
     <div className={side === "left" ? s.halfLeft : s.halfRight}>
       {joy}
       <div className={s.halfBtns}>
-        {btn("punch", "P", s.mini, "Punch")}
-        {btn("kick", "K", s.mini, "Kick")}
-        {btn("block", "B", s.mini, "Block")}
-        {btn("special", "S", chiReady ? s.miniOn : s.mini, "Special move")}
+        {btn("punch", "Pun", s.mini, "Punch")}
+        {btn("kick", "Kick", s.mini, "Kick")}
+        {btn("launch", "Lau", s.mini, "Launcher")}
+        {btn("block", "Blk", s.mini, "Block")}
+        {btn("up", "Jump", s.mini, "Jump")}
+        {btn("special", "Spc", chiReady ? s.miniOn : s.mini, "Special move")}
       </div>
     </div>
   );
 }
 
-function Moves() {
+type Keys = { punch: string; kick: string; launch: string; throw: string; block: string; special: string; jump: string; move: string };
+const KEYS_1P: Keys = { move: "A / D", jump: "W or Space", punch: "J", kick: "K", launch: "U", throw: "O", block: "S", special: "I" };
+const KEYS_TOUCH: Keys = { move: "Stick", jump: "Jump", punch: "Punch", kick: "Kick", launch: "Launch", throw: "Grab", block: "stick down", special: "Special" };
+
+function Moves({ k }: { k: Keys }) {
   return (
     <ul className={s.moves}>
-      <li><b>P, P, P</b> jab, jab, straight · then <b>K</b> spinning kick (wall bounce)</li>
-      <li><b>↑ + K</b> launcher · hold <b>↑</b> to chase · in the air <b>P, K, ↓+K</b> spike</li>
-      <li><b>↑ + P</b> uppercut (anti-air) · <b>↓ + K</b> sweep · <b>→ + P</b> dash punch</li>
-      <li><b>P + K</b> together: throw (beats block)</li>
-      <li><b>Block</b> hold to guard · tap it just before a hit to <b>parry</b></li>
-      <li><b>Special</b> when a chi bar is full: each fighter has their own</li>
+      <li><b>{k.punch}</b> mash it: jab, jab, straight, uppercut (launches them)</li>
+      <li><b>{k.kick}</b> spinning kick: finishes any string, bounces them off the wall</li>
+      <li><b>{k.launch}</b> launcher kick, then keep hitting <b>{k.punch}</b> / <b>{k.kick}</b>: you jump after them and juggle</li>
+      <li>In the air: <b>{k.punch}</b>, <b>{k.kick}</b>, and <b>{k.launch}</b> spikes them into the floor</li>
+      <li><b>{k.throw}</b> grab and throw: beats blocking</li>
+      <li><b>Hold back</b> (away from them) to block · tap back just as a hit lands to <b>parry</b></li>
+      <li><b>Crouch</b> ({k.block}) ducks high hits · crouch + back blocks low · crouch + <b>{k.punch}</b> uppercut · crouch + <b>{k.kick}</b> sweep</li>
+      <li><b>{k.special}</b> when a chi bar is full: your fighter&apos;s special</li>
     </ul>
   );
 }
@@ -231,7 +241,7 @@ export default function StickRagdoll() {
     const down = (e: KeyboardEvent) => {
       if (screen !== "play") return;
       if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"].includes(e.code)) e.preventDefault();
-      if (e.code === "Escape" || e.code === "KeyP") {
+      if (e.code === "Escape") {
         setPaused((v) => !v);
         return;
       }
@@ -416,6 +426,14 @@ export default function StickRagdoll() {
         </div>
       )}
 
+      {screen === "play" && !touch && !twoP && (
+        <div className={s.strip} aria-hidden="true">
+          {[["A D", "Move · hold back to block"], ["W", "Jump"], ["S", "Crouch"], ["J", "Punch"], ["K", "Kick"], ["U", "Launch"], ["O", "Grab"], ["I", "Special"], ["Esc", "Pause"]].map(([key, what]) => (
+            <span key={what}><kbd>{key}</kbd> {what}</span>
+          ))}
+        </div>
+      )}
+
       {screen === "play" && touch && hud && (twoP ? (
         <>
           <Pad side="left" input={t1} chiReady={hud.chi[0] >= 100} />
@@ -429,7 +447,7 @@ export default function StickRagdoll() {
         <div className={s.overlay}>
           <div className={s.card}>
             <h2 className={s.h2}>Paused</h2>
-            <Moves />
+            <Moves k={touch ? KEYS_TOUCH : KEYS_1P} />
             <div className={s.row}>
               <button type="button" className={s.go} onClick={() => setPaused(false)}>Resume</button>
               <button type="button" className={s.ghost} onClick={goMenu}>Quit</button>
@@ -459,11 +477,11 @@ export default function StickRagdoll() {
             <button type="button" className={s.link} onClick={() => setShowMoves((v) => !v)}>{showMoves ? "Hide moves" : "Moves and controls"}</button>
             {showMoves && (
               <>
-                <Moves />
+                <Moves k={touch ? KEYS_TOUCH : KEYS_1P} />
                 <p className={s.keys}>
                   {twoP
-                    ? "P1: WASD move · F punch · G kick · H block · T special. P2: arrows · K punch · L kick · ; block · O special."
-                    : "Keyboard: WASD or arrows (W / ↑ / Space jumps) · J punch · K kick · L block · I special."}
+                    ? "P1: A/D move (hold back to block) · W jump · S crouch · F punch · G kick · R launch · T grab · Y special. P2: arrows · B punch · N kick · M launch · , grab · / special (or numpad)."
+                    : "Esc pauses."}
                 </p>
               </>
             )}

@@ -211,9 +211,9 @@
 }
 .cluster {
   display: grid;
-  grid-template-columns: 66px 66px;
-  grid-template-rows: 66px 52px;
-  gap: 10px;
+  grid-template-columns: 62px 66px 66px;
+  grid-template-rows: 66px 50px;
+  gap: 8px;
 }
 .joy {
   position: relative;
@@ -236,6 +236,7 @@
 }
 .punch,
 .kick,
+.launch,
 .block,
 .jump,
 .special,
@@ -259,9 +260,14 @@
   background: rgba(255, 243, 226, 0.3);
 }
 .punch,
-.kick {
+.kick,
+.launch {
   border-radius: 9999px;
-  font-size: 24px;
+  font-size: 14px;
+}
+.launch {
+  border-color: #c77dff;
+  font-size: 12px;
 }
 .punch {
   border-color: #ffcf5a;
@@ -315,7 +321,7 @@
 }
 .halfBtns {
   display: grid;
-  grid-template-columns: 48px 48px;
+  grid-template-columns: 48px 48px 48px;
   gap: 6px;
 }
 .mini,
@@ -323,7 +329,7 @@
   width: 48px;
   height: 44px;
   border-radius: 12px;
-  font-size: 15px;
+  font-size: 11px;
 }
 .miniOn {
   background: #ffcf5a;
@@ -697,9 +703,9 @@
     font-size: 12px;
   }
   .cluster {
-    grid-template-columns: 58px 58px;
-    grid-template-rows: 58px 46px;
-    gap: 8px;
+    grid-template-columns: 56px 60px 60px;
+    grid-template-rows: 60px 44px;
+    gap: 7px;
   }
   .joy {
     width: 116px;
@@ -721,4 +727,29 @@
   .stages {
     grid-template-columns: 1fr;
   }
+}
+
+.strip {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  max-width: 94vw;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 243, 226, 0.75);
+  pointer-events: none;
+  z-index: 2;
+}
+.strip kbd {
+  font: inherit;
+  font-weight: 800;
+  color: #07040b;
+  background: rgba(255, 243, 226, 0.85);
+  border-radius: 4px;
+  padding: 1px 5px;
 }

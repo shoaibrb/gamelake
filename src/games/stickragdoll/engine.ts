@@ -35,8 +35,9 @@ export const CHARS: Char[] = [
   { name: "Juno", tag: "Small, quick, rising fang", color: "#ff7ab6", body: { h: 0.9, chest: 13, waist: 10, hip: 13, limb: 0.88, female: true, hair: "bob" }, speed: 1.14, power: 0.92, weight: 0.85, special: "rising", specialName: "Rising Fang" },
 ];
 
-export type Input = { left: boolean; right: boolean; up: boolean; down: boolean; punch: boolean; kick: boolean; block: boolean; special: boolean };
-export const NO_INPUT: Input = { left: false, right: false, up: false, down: false, punch: false, kick: false, block: false, special: false };
+/** up = jump. Every attack has its own button: punch, kick, launch, throw, special (block is held). */
+export type Input = { left: boolean; right: boolean; up: boolean; down: boolean; punch: boolean; kick: boolean; launch: boolean; throw: boolean; block: boolean; special: boolean };
+export const NO_INPUT: Input = { left: false, right: false, up: false, down: false, punch: false, kick: false, launch: false, throw: false, block: false, special: false };
 
 export type V = { x: number; y: number };
 type Pt = { x: number; y: number; px: number; py: number };
@@ -52,6 +53,8 @@ type Pose = { lean: number; dy: number; fh: [number, number]; bh: [number, numbe
 const STANCE: Pose = { lean: 0.14, dy: 7, fh: [26, -18], bh: [16, -8], ff: [21, 68], bf: [-19, 68], tilt: 0, rot: 0 };
 const JUMP: Partial<Pose> = { lean: 0.05, dy: 0, ff: [16, 46], bf: [-14, 52], fh: [24, -22], bh: [-10, -4] };
 const BLOCK: Partial<Pose> = { lean: -0.06, dy: 12, fh: [18, -30], bh: [22, -16] };
+const CROUCH: Partial<Pose> = { lean: 0.34, dy: 32, fh: [26, -8], bh: [14, 2], ff: [27, 68], bf: [-25, 68] };
+const CBLOCK: Partial<Pose> = { lean: 0.22, dy: 34, fh: [18, -24], bh: [22, -10], ff: [27, 68], bf: [-25, 68] };
 const STUN: Partial<Pose> = { lean: -0.38, dy: 9, fh: [-6, -34], bh: [-24, -8], tilt: -0.4 };
 const TUMBLE: Partial<Pose> = { lean: -0.2, dy: 0, fh: [-18, -40], bh: [-34, -6], ff: [30, 52], bf: [-18, 60], tilt: -0.5 };
 const DOWN: Partial<Pose> = { lean: 0, dy: 0, fh: [-30, 6], bh: [-24, 18], ff: [10, 62], bf: [-6, 66], rot: -1.5 };
@@ -84,46 +87,48 @@ function sample(base: Pose, keys: Key[], u: number): Pose {
 }
 
 // ---------------------------------------------------------------- moves
-type MoveId = "jab" | "jab2" | "straight" | "front" | "round" | "launch" | "upper" | "sweep" | "dash" | "airP" | "airK" | "spike";
-type ChainKey = "P" | "K" | "uP" | "uK" | "dK" | "fP";
+type MoveId = "jab" | "jab2" | "straight" | "front" | "round" | "launch" | "upper" | "sweep" | "dash" | "airP" | "airK" | "spike" | "grab";
+type ChainKey = "P" | "K" | "L" | "dK";
 type Move = {
   id: MoveId; dur: number; a0: number; a1: number; dmg: number; stun: number; kb: [number, number];
   limb: number; r: number; keys: Key[]; air?: boolean; launch?: boolean; knock?: boolean; heavy?: boolean;
   wall?: boolean; spike?: boolean; travel?: number; chain?: Partial<Record<ChainKey, MoveId>>;
-  flip?: boolean; low?: boolean; word?: string;
+  flip?: boolean; low?: boolean; high?: boolean; grab?: boolean; word?: string;
 };
 const M: Record<MoveId, Move> = {
-  jab: { id: "jab", dur: 0.25, a0: 0.07, a1: 0.13, dmg: 4, stun: 0.32, kb: [100, 0], limb: FH, r: 22,
+  jab: { id: "jab", dur: 0.25, a0: 0.07, a1: 0.13, dmg: 4, stun: 0.36, kb: [40, 0], limb: FH, r: 28, travel: 14, high: true,
     keys: [[0, {}], [0.2, { fh: [14, -20], lean: 0.1 }], [0.3, { fh: [62, -22], lean: 0.32 }], [0.52, { fh: [60, -22], lean: 0.32 }], [1, {}]],
-    chain: { P: "jab2", K: "round", uK: "launch", uP: "upper", dK: "sweep" } },
-  jab2: { id: "jab2", dur: 0.27, a0: 0.07, a1: 0.14, dmg: 5, stun: 0.34, kb: [110, 0], limb: BH, r: 22,
+    chain: { P: "jab2", K: "round", L: "launch", dK: "sweep" } },
+  jab2: { id: "jab2", dur: 0.27, a0: 0.07, a1: 0.14, dmg: 5, stun: 0.38, kb: [50, 0], limb: BH, r: 28, travel: 18, high: true,
     keys: [[0, {}], [0.18, { bh: [2, -12] }], [0.3, { bh: [64, -20], lean: 0.38, ff: [28, 68] }], [0.52, { bh: [62, -20], lean: 0.38, ff: [28, 68] }], [1, {}]],
-    chain: { P: "straight", K: "round", uK: "launch", uP: "upper", dK: "sweep" } },
-  straight: { id: "straight", dur: 0.4, a0: 0.12, a1: 0.2, dmg: 8, stun: 0.5, kb: [360, -90], limb: FH, r: 24, heavy: true, travel: 36,
+    chain: { P: "straight", K: "round", L: "launch", dK: "sweep" } },
+  straight: { id: "straight", dur: 0.4, a0: 0.12, a1: 0.2, dmg: 8, stun: 0.55, kb: [120, 0], limb: FH, r: 30, heavy: true, travel: 30, high: true,
     keys: [[0, {}], [0.24, { fh: [-2, -14], lean: 0.02, dy: 12 }], [0.34, { fh: [74, -18], lean: 0.48, ff: [38, 68], bf: [-28, 68] }], [0.56, { fh: [72, -18], lean: 0.48, ff: [38, 68], bf: [-28, 68] }], [1, {}]],
-    chain: { K: "round", uK: "launch" }, word: "SMASH" },
-  front: { id: "front", dur: 0.34, a0: 0.1, a1: 0.18, dmg: 7, stun: 0.38, kb: [260, 0], limb: FF, r: 26,
+    chain: { P: "upper", K: "round", L: "launch" }, word: "SMASH" },
+  front: { id: "front", dur: 0.34, a0: 0.1, a1: 0.18, dmg: 7, stun: 0.42, kb: [120, 0], limb: FF, r: 30, travel: 16,
     keys: [[0, {}], [0.25, { ff: [22, 38], lean: -0.04 }], [0.36, { ff: [78, 6], lean: -0.22 }], [0.56, { ff: [76, 8], lean: -0.22 }], [1, {}]],
-    chain: { K: "round", P: "jab", uK: "launch", dK: "sweep" } },
-  round: { id: "round", dur: 0.52, a0: 0.17, a1: 0.27, dmg: 11, stun: 0.6, kb: [560, -220], limb: FF, r: 30, heavy: true, wall: true, flip: true,
+    chain: { K: "round", P: "jab", L: "launch", dK: "sweep" } },
+  round: { id: "round", dur: 0.52, a0: 0.17, a1: 0.27, dmg: 11, stun: 0.6, kb: [560, -220], limb: FF, r: 36, travel: 24, high: true, heavy: true, wall: true, flip: true,
     keys: [[0, {}], [0.3, { ff: [10, 30], lean: -0.1 }], [0.38, { ff: [82, -34], lean: -0.5 }], [0.56, { ff: [78, -30], lean: -0.5 }], [1, {}]], word: "CRACK" },
-  launch: { id: "launch", dur: 0.5, a0: 0.12, a1: 0.22, dmg: 8, stun: 0.9, kb: [90, -1050], limb: FF, r: 28, launch: true,
-    keys: [[0, {}], [0.22, { ff: [14, 40], dy: 14 }], [0.34, { ff: [44, -66], lean: -0.52 }], [0.56, { ff: [40, -62], lean: -0.52 }], [1, {}]], word: "LAUNCH" },
-  upper: { id: "upper", dur: 0.44, a0: 0.1, a1: 0.2, dmg: 9, stun: 0.9, kb: [70, -940], limb: FH, r: 26, launch: true,
-    keys: [[0, {}], [0.2, { fh: [22, 12], dy: 22, lean: 0.32 }], [0.34, { fh: [36, -76], lean: -0.16, dy: -6 }], [0.58, { fh: [32, -72], lean: -0.16 }], [1, {}]] },
+  launch: { id: "launch", dur: 0.5, a0: 0.12, a1: 0.24, dmg: 8, stun: 0.9, kb: [60, -1050], limb: FF, r: 34, launch: true, travel: 34,
+    keys: [[0, {}], [0.22, { ff: [20, 40], dy: 14 }], [0.34, { ff: [70, -40], lean: -0.5 }], [0.56, { ff: [62, -50], lean: -0.52 }], [1, {}]], word: "LAUNCH" },
+  upper: { id: "upper", dur: 0.44, a0: 0.1, a1: 0.22, dmg: 9, stun: 0.9, kb: [50, -980], limb: FH, r: 32, launch: true, travel: 30,
+    keys: [[0, {}], [0.2, { fh: [26, 12], dy: 22, lean: 0.32 }], [0.34, { fh: [54, -58], lean: -0.1, dy: -6 }], [0.58, { fh: [46, -70], lean: -0.16 }], [1, {}]], word: "UPPERCUT" },
   sweep: { id: "sweep", dur: 0.5, a0: 0.14, a1: 0.24, dmg: 7, stun: 0.6, kb: [140, -260], limb: FF, r: 30, knock: true, low: true,
     keys: [[0, {}], [0.25, { dy: 30, ff: [8, 68], bf: [-30, 66], lean: 0.42 }], [0.38, { dy: 34, ff: [86, 66], lean: 0.52, bh: [-12, 22] }], [0.62, { dy: 34, ff: [84, 66], lean: 0.52 }], [1, {}]] },
   dash: { id: "dash", dur: 0.44, a0: 0.15, a1: 0.25, dmg: 8, stun: 0.5, kb: [400, -120], limb: FH, r: 26, heavy: true, travel: 210,
-    keys: [[0, {}], [0.2, { fh: [0, -12], lean: 0.6, dy: 14 }], [0.36, { fh: [76, -16], lean: 0.6, ff: [42, 68], bf: [-40, 66] }], [0.6, { fh: [74, -16], lean: 0.55 }], [1, {}]], chain: { K: "round", uK: "launch" } },
-  airP: { id: "airP", dur: 0.28, a0: 0.06, a1: 0.14, dmg: 5, stun: 0.5, kb: [130, -460], limb: FH, r: 24, air: true,
+    keys: [[0, {}], [0.2, { fh: [0, -12], lean: 0.6, dy: 14 }], [0.36, { fh: [76, -16], lean: 0.6, ff: [42, 68], bf: [-40, 66] }], [0.6, { fh: [74, -16], lean: 0.55 }], [1, {}]], chain: { K: "round", L: "launch" } },
+  grab: { id: "grab", dur: 0.42, a0: 0.07, a1: 0.18, dmg: 0, stun: 0, kb: [0, 0], limb: FH, r: 36, grab: true,
+    keys: [[0, {}], [0.3, { fh: [58, -14], bh: [52, -4], lean: 0.32, ff: [30, 68] }], [0.6, { fh: [58, -14], bh: [52, -4], lean: 0.32, ff: [30, 68] }], [1, {}]] },
+  airP: { id: "airP", dur: 0.28, a0: 0.06, a1: 0.16, dmg: 5, stun: 0.5, kb: [90, -480], limb: FH, r: 32, air: true,
     keys: [[0, JUMP], [0.24, { ...JUMP, fh: [62, -8] }], [0.52, { ...JUMP, fh: [60, -6] }], [1, JUMP]], chain: { P: "airK", K: "airK", dK: "spike" } },
-  airK: { id: "airK", dur: 0.36, a0: 0.08, a1: 0.2, dmg: 7, stun: 0.55, kb: [240, -380], limb: FF, r: 28, air: true,
-    keys: [[0, JUMP], [0.24, { ...JUMP, ff: [70, 26], bf: [-12, 40], lean: -0.22 }], [0.56, { ...JUMP, ff: [68, 26], bf: [-12, 40], lean: -0.22 }], [1, JUMP]], chain: { K: "spike", dK: "spike", P: "airP" } },
-  spike: { id: "spike", dur: 0.42, a0: 0.1, a1: 0.24, dmg: 9, stun: 0.8, kb: [160, 1050], limb: FF, r: 30, air: true, spike: true, heavy: true,
+  airK: { id: "airK", dur: 0.36, a0: 0.08, a1: 0.22, dmg: 7, stun: 0.55, kb: [140, -420], limb: FF, r: 34, air: true,
+    keys: [[0, JUMP], [0.24, { ...JUMP, ff: [70, 26], bf: [-12, 40], lean: -0.22 }], [0.56, { ...JUMP, ff: [68, 26], bf: [-12, 40], lean: -0.22 }], [1, JUMP]], chain: { K: "spike", dK: "spike", P: "spike" } },
+  spike: { id: "spike", dur: 0.42, a0: 0.1, a1: 0.26, dmg: 9, stun: 0.8, kb: [160, 1050], limb: FF, r: 36, air: true, spike: true, heavy: true,
     keys: [[0, JUMP], [0.25, { ...JUMP, ff: [44, 72], lean: 0.25, fh: [10, -40] }], [0.6, { ...JUMP, ff: [44, 72], lean: 0.25, fh: [10, -40] }], [1, JUMP]], word: "SPIKE" },
 };
 
-export type State = "idle" | "walk" | "jump" | "atk" | "stun" | "air" | "down" | "getup" | "block" | "bstun" | "throw" | "thrown" | "ko" | "win" | "lose";
+export type State = "idle" | "walk" | "crouch" | "jump" | "atk" | "stun" | "air" | "down" | "getup" | "block" | "cblock" | "bstun" | "throw" | "thrown" | "ko" | "win" | "lose";
 
 export class Fighter {
   x: number;
@@ -151,6 +156,7 @@ export class Fighter {
   comboDmg = 0;
   comboT = 0;
   blockPress = -9;
+  lowGuard = false;
   walkPh = 0;
   idlePh = 0;
   spin = 0;
@@ -225,6 +231,8 @@ export class Fighter {
       const lift2 = Math.max(0, -Math.cos(this.walkPh)) * 9;
       p = mix(STANCE, { ff: [21 + a * 14, 68 - lift1], bf: [-19 - a * 14, 68 - lift2], dy: 8 + Math.abs(a) * 2 });
     } else if (st === "jump") p = mix(STANCE, JUMP);
+    else if (st === "crouch") p = mix(STANCE, CROUCH);
+    else if (st === "cblock" || (st === "bstun" && this.lowGuard)) p = mix(STANCE, CBLOCK);
     else if (st === "block" || st === "bstun") p = mix(STANCE, BLOCK);
     else if (st === "stun") p = mix(STANCE, STUN);
     else if (st === "air" || st === "thrown") p = mix(STANCE, { ...TUMBLE, rot: this.spin });
@@ -302,7 +310,7 @@ export type Fx = {
 };
 export type Ev = "light" | "heavy" | "kick" | "whoosh" | "block" | "parry" | "launch" | "bounce" | "land" | "throw" | "ko" | "round" | "fight" | "special" | "slam" | "orb" | "jump" | "win" | "perfect";
 export type Phase = "intro" | "fight" | "ko" | "roundEnd" | "over";
-type HitSpec = { dmg: number; stun: number; kb: [number, number]; launch?: boolean; knock?: boolean; heavy?: boolean; spike?: boolean; wall?: boolean; at: V; word?: string; unblockable?: boolean; kick?: boolean };
+type HitSpec = { dmg: number; stun: number; kb: [number, number]; launch?: boolean; knock?: boolean; heavy?: boolean; spike?: boolean; wall?: boolean; at: V; word?: string; unblockable?: boolean; kick?: boolean; low?: boolean; overhead?: boolean };
 
 export class Game {
   f: [Fighter, Fighter];
@@ -429,7 +437,7 @@ export class Game {
     const [a, b] = this.f;
     for (const f of this.f) {
       const o = f === a ? b : a;
-      if ((f.state === "idle" || f.state === "walk" || f.state === "block") && f.ground) f.face = o.x >= f.x ? 1 : -1;
+      if ((f.state === "idle" || f.state === "walk" || f.state === "block" || f.state === "crouch" || f.state === "cblock") && f.ground) f.face = o.x >= f.x ? 1 : -1;
     }
   }
 
@@ -464,10 +472,12 @@ export class Game {
     const pressed = (k: keyof Input) => inp[k] && !f.prev[k];
     if (pressed("punch")) f.pressedAt.punch = this.time;
     if (pressed("kick")) f.pressedAt.kick = this.time;
-    if (pressed("block")) f.blockPress = this.time;
+    const prevBack = f.face === 1 ? f.prev.left : f.prev.right;
+    const backNow = f.face === 1 ? inp.left : inp.right;
+    if (pressed("block") || (backNow && !prevBack)) f.blockPress = this.time;
     const fwd = f.face === 1 ? inp.right : inp.left;
     const back = f.face === 1 ? inp.left : inp.right;
-    const pP = pressed("punch"), pK = pressed("kick"), pS = pressed("special"), pU = pressed("up");
+    const pP = pressed("punch"), pK = pressed("kick"), pS = pressed("special"), pU = pressed("up"), pL = pressed("launch"), pT = pressed("throw");
     f.prev = inp;
     f.st += dt;
     f.invul = Math.max(0, f.invul - dt);
@@ -484,7 +494,8 @@ export class Game {
     f.idlePh += dt;
 
     // a key pressed during a move is remembered briefly, then used if the move can chain into it
-    if (pP || pK) f.buffered = { k: (inp.up ? "u" : inp.down ? "d" : fwd ? "f" : "") + (pP ? "P" : "K"), t: 0.2 };
+    // (generous: mash and the string comes out)
+    if (pP || pK || pL) f.buffered = { k: pL ? "L" : (inp.down ? "d" : "") + (pP ? "P" : "K"), t: 0.32 };
     if (f.buffered) {
       f.buffered.t -= dt;
       if (f.buffered.t <= 0) f.buffered = null;
@@ -495,26 +506,34 @@ export class Game {
       return;
     }
 
-    const free = f.state === "idle" || f.state === "walk" || f.state === "block";
-    const throwTry = Math.abs(f.pressedAt.punch - f.pressedAt.kick) < 0.09 && (pP || pK);
+    const free = f.state === "idle" || f.state === "walk" || f.state === "block" || f.state === "crouch" || f.state === "cblock";
+    const throwTry = pT || (Math.abs(f.pressedAt.punch - f.pressedAt.kick) < 0.09 && (pP || pK));
+    // something is coming at us: holding back (or Block) guards instead of walking away
+    const threat = ((o.state === "atk" || !!o.special) && Math.abs(o.x - f.x) < 280) || this.orbs.some((ob) => ob.owner === o.idx && Math.abs(ob.x - f.x) < 320);
+    const guard = inp.block || (back && threat);
     if (free && f.ground) {
-      if (throwTry && Math.abs(o.x - f.x) < 100 * f.s && o.ground && (o.state === "idle" || o.state === "walk" || o.state === "block") && o.invul <= 0) {
-        this.doThrow(f, o);
+      if (throwTry) {
+        f.buffered = null;
+        this.start(f, M.grab);
       } else if (pS && f.chi >= 100) {
         this.startSpecial(f);
-      } else if (pU) {
+      } else if (pU && !inp.down) {
         f.state = "jump";
         f.ground = false;
         f.vy = -980;
         f.vx = (fwd ? 260 : back ? -260 : 0) * f.face * f.ch.speed;
         f.st = 0;
         this.emit("jump");
-      } else if (f.buffered && !throwTry) {
+      } else if (f.buffered) {
         const k = f.buffered.k;
         f.buffered = null;
-        const m = k === "uK" ? M.launch : k === "uP" ? M.upper : k === "dK" ? M.sweep : k === "fP" ? M.dash : k.endsWith("P") ? M.jab : M.front;
+        // crouching: punch = rising uppercut, kick = sweep
+        const m = k === "L" ? M.launch : k === "dK" ? M.sweep : k === "dP" ? M.upper : k.endsWith("P") ? M.jab : M.front;
         this.start(f, m);
-      } else if (inp.block) {
+      } else if (inp.down) {
+        f.state = guard ? "cblock" : "crouch";
+        f.vx = 0;
+      } else if (guard) {
         if (f.state !== "block") f.st = 0;
         f.state = "block";
         f.vx = 0;
@@ -528,7 +547,7 @@ export class Game {
       if (f.buffered) {
         const k = f.buffered.k;
         f.buffered = null;
-        this.start(f, k.startsWith("d") && k.endsWith("K") ? M.spike : k.endsWith("P") ? M.airP : M.airK);
+        this.start(f, k === "dK" || k === "L" ? M.spike : k.endsWith("P") ? M.airP : M.airK);
       } else if (pS && f.chi >= 100) this.startSpecial(f);
     }
 
@@ -537,22 +556,22 @@ export class Game {
       f.mt += dt;
       if (m.travel && f.mt < m.a1) f.vx = f.face * (m.travel / m.a1);
       else if (f.ground) f.vx *= 0.8;
-      // chains: once a hit has landed, the next key cancels the rest of the move
-      if (f.hitDone && f.mt > m.a1 && f.buffered && m.chain) {
+      // chains: once the strike is out (hit or miss), the next key cancels the rest of the move
+      if (f.mt > m.a1 && f.buffered && m.chain && !(m.launch && f.hitDone)) {
         const nk = f.buffered.k as ChainKey | string;
-        const next = m.chain[nk as ChainKey] ?? m.chain[(nk.endsWith("P") ? "P" : "K") as ChainKey];
+        const next = m.chain[nk as ChainKey] ?? (nk === "L" ? undefined : m.chain[(nk.endsWith("P") ? "P" : "K") as ChainKey]);
         if (next) {
           f.buffered = null;
           this.start(f, M[next]);
         }
       }
-      // jump cancel off a launcher hit: chase them into the air
-      if (f.state === "atk" && f.move === m && m.launch && f.hitDone && f.mt > m.a1 && inp.up) {
+      // after a launcher lands, any attack (or jump) chases them into the air; the buffered attack fires up there
+      if (f.state === "atk" && f.move === m && m.launch && f.hitDone && f.mt > m.a1 && (inp.up || f.buffered)) {
         f.state = "jump";
         f.move = null;
         f.ground = false;
-        f.vy = -1080;
-        f.vx = f.face * 120;
+        f.vy = -1100;
+        f.vx = Math.max(-420, Math.min(420, (o.x - f.face * 50 - f.x) * 3));
         this.emit("jump");
       }
       if (f.state === "atk" && f.move === m && f.mt >= m.dur) {
@@ -775,17 +794,30 @@ export class Game {
       const m = f.move;
       if (f.state !== "atk" || !m || f.hitDone || f.mt < m.a0 || f.mt > m.a1) continue;
       if (!this.hittable(o)) continue;
+      const ducking = o.state === "crouch" || o.state === "cblock" || (o.state === "bstun" && o.lowGuard);
+      if (m.high && ducking) continue;
       const pt = f.pts[m.limb];
+      if (m.grab) {
+        if (o.ground && o.state !== "getup" && Math.abs(o.x - f.x) < 125 * f.s) {
+          f.hitDone = true;
+          this.doThrow(f, o);
+        }
+        continue;
+      }
       if (!this.touches(pt, m.r, o)) continue;
       f.hitDone = true;
-      this.land(f, o, { dmg: m.dmg, stun: m.stun, kb: m.kb, launch: m.launch, knock: m.knock, heavy: m.heavy, spike: m.spike, wall: m.wall, at: { x: pt.x, y: pt.y }, word: m.word, kick: m.limb === FF });
+      this.land(f, o, { dmg: m.dmg, stun: m.stun, kb: m.kb, launch: m.launch, knock: m.knock, heavy: m.heavy, spike: m.spike, wall: m.wall, at: { x: pt.x, y: pt.y }, word: m.word, kick: m.limb === FF, low: m.low, overhead: m.air });
     }
   }
 
   private land(f: Fighter, o: Fighter, h: HitSpec) {
-    // block / parry: on the ground, facing the attacker
+    // block / parry: on the ground, facing the attacker, holding back (or Block); crouch-block for lows, stand for overheads
     const facing = o.face === (f.x > o.x ? 1 : -1);
-    if (!h.unblockable && facing && o.ground && (o.state === "block" || o.state === "bstun")) {
+    const holdBack = (o.face === 1 ? o.prev.left : o.prev.right) || o.prev.block;
+    const able = o.state === "block" || o.state === "cblock" || o.state === "bstun" || ((o.state === "idle" || o.state === "walk" || o.state === "crouch") && holdBack);
+    const low = o.prev.down;
+    const covered = !(h.low && !low) && !(h.overhead && low);
+    if (!h.unblockable && facing && o.ground && able && holdBack && covered) {
       if (this.time - o.blockPress < 0.15) {
         o.state = "idle";
         f.state = "stun";
@@ -804,6 +836,7 @@ export class Game {
       }
       o.hp = Math.max(1, o.hp - h.dmg * 0.12 * f.ch.power);
       o.state = "bstun";
+      o.lowGuard = low;
       o.st = 0;
       o.vx = f.face * 220;
       o.chi = Math.min(300, o.chi + 5);
@@ -907,6 +940,7 @@ export class Game {
   }
 
   private doThrow(f: Fighter, o: Fighter) {
+    f.move = null;
     f.state = "throw";
     f.st = 0;
     f.vx = 0;
@@ -1163,31 +1197,31 @@ export class Bot {
     const dist = Math.abs(op.x - me.x);
     const r = Math.random();
     if ((op.state === "atk" || op.special) && dist < 180 && me.ground && r < [0.12, 0.42, 0.68][L]) {
-      this.hold = { block: true };
+      this.hold = { ...this.back(me), down: !!op.move?.low || (op.move?.high && Math.random() < 0.3) };
       this.t = 0.3;
-      return { ...NO_INPUT, block: true };
+      return { ...NO_INPUT, ...this.hold };
     }
-    if (op.state === "air" && dist < 150 && me.ground && r < 0.45 + L * 0.15) return this.go([{ at: 0, inp: { up: true, punch: true } }, { at: 0.05, inp: {} }]);
+    if (op.state === "air" && dist < 150 && me.ground && r < 0.45 + L * 0.15) return this.go([{ at: 0, inp: { launch: true } }, { at: 0.05, inp: {} }]);
     if (me.chi >= 100 && r < [0.05, 0.14, 0.25][L] && dist < (me.ch.special === "orb" ? 800 : me.ch.special === "teleport" ? 600 : 300)) return this.go([{ at: 0, inp: { special: true } }, { at: 0.05, inp: {} }]);
     if (dist > 150) {
       if (r < 0.06 + L * 0.05 && dist < 360) return this.go([{ at: 0, inp: { up: true, ...this.fwd(me) } }, { at: 0.05, inp: this.fwd(me) }, { at: 0.28, inp: { kick: true } }, { at: 0.32, inp: {} }]);
       this.hold = this.fwd(me);
       return { ...NO_INPUT, ...this.hold };
     }
-    if (op.state === "block" && r < 0.35) return this.go([{ at: 0, inp: { punch: true, kick: true } }, { at: 0.05, inp: {} }]);
+    if (op.state === "block" && r < 0.35) return this.go([{ at: 0, inp: { throw: true } }, { at: 0.05, inp: {} }]);
     if (r < [0.45, 0.72, 0.9][L]) {
       const combos: Plan[] = [
         [{ at: 0, inp: { punch: true } }, { at: 0.18, inp: { punch: true } }, { at: 0.38, inp: { punch: true } }, { at: 0.66, inp: { kick: true } }],
-        [{ at: 0, inp: { punch: true } }, { at: 0.18, inp: { punch: true } }, { at: 0.38, inp: { up: true, kick: true } }, { at: 0.62, inp: { up: true } }, { at: 0.82, inp: { punch: true } }, { at: 1.02, inp: { kick: true } }, { at: 1.3, inp: { down: true, kick: true } }],
+        [{ at: 0, inp: { punch: true } }, { at: 0.18, inp: { punch: true } }, { at: 0.38, inp: { launch: true } }, { at: 0.7, inp: { punch: true } }, { at: 0.95, inp: { punch: true } }, { at: 1.2, inp: { kick: true } }],
         [{ at: 0, inp: { kick: true } }, { at: 0.24, inp: { kick: true } }],
         [{ at: 0, inp: { down: true, kick: true } }],
-        [{ at: 0, inp: { ...this.fwd(me), punch: true } }, { at: 0.34, inp: { kick: true } }],
+        [{ at: 0, inp: { punch: true } }, { at: 0.18, inp: { punch: true } }, { at: 0.38, inp: { punch: true } }, { at: 0.62, inp: { punch: true } }, { at: 0.95, inp: { punch: true } }, { at: 1.2, inp: { punch: true } }],
       ];
       const pick = L === 0 ? combos[Math.random() < 0.5 ? 0 : 2] : L === 1 ? combos[Math.floor(Math.random() * combos.length)] : combos[Math.random() < 0.5 ? 1 : Math.floor(Math.random() * combos.length)];
       const plan: Plan = [];
       for (const s of pick) {
         plan.push({ at: s.at * (L === 0 ? 1.3 : 1), inp: { ...s.inp } });
-        plan.push({ at: s.at * (L === 0 ? 1.3 : 1) + 0.04, inp: s.inp.up && !s.inp.punch && !s.inp.kick ? { up: true } : {} });
+        plan.push({ at: s.at * (L === 0 ? 1.3 : 1) + 0.04, inp: {} });
       }
       plan.sort((a, b) => a.at - b.at);
       return this.go(plan);
