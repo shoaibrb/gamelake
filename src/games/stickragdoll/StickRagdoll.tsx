@@ -56,7 +56,7 @@ function Portrait({ i, size, flip, anim }: { i: number; size: "s" | "l"; flip?: 
 }
 
 /** Touch controls: a stick plus buttons. `side` = one player, or half a screen each for two. */
-function Pad({ side, input, chiReady }: { side: "full" | "left" | "right"; input: MutableRefObject<Input>; chiReady: boolean }) {
+function Pad({ side, input, chiReady, deck }: { side: "full" | "left" | "right"; input: MutableRefObject<Input>; chiReady: boolean; deck?: boolean }) {
   const stick = useRef<{ id: number; x: number; y: number } | null>(null);
   const [knob, setKnob] = useState({ x: 0, y: 0 });
   const set = (k: keyof Input, v: boolean) => {
@@ -113,6 +113,25 @@ function Pad({ side, input, chiReady }: { side: "full" | "left" | "right"; input
       <div className={s.knob} style={{ transform: `translate(${knob.x}px, ${knob.y}px)` }} />
     </div>
   );
+  if (side === "full" && deck) {
+    // phones: everything lives on the ground strip under the fight; the stick also jumps (up), crouches (down) and blocks (back)
+    return (
+      <div className={s.deck}>
+        <div className={s.deckLeft}>
+          {joy}
+          <span className={s.deckHint}>up jump · back block</span>
+        </div>
+        <div className={s.deckRight}>
+          {btn("throw", "Grab", s.dBtn, "Grab, or pick up a weapon")}
+          {btn("special", "Special", chiReady ? s.dSpecialOn : s.dSpecial, "Special move")}
+          {btn("taunt", "Taunt", s.dSmall, "Taunt")}
+          {btn("launch", "Launch", `${s.dBtn} ${s.dLaunch}`, "Launcher")}
+          {btn("punch", "Punch", `${s.dBtn} ${s.dPunch}`, "Punch")}
+          {btn("kick", "Kick", `${s.dBtn} ${s.dKick}`, "Kick")}
+        </div>
+      </div>
+    );
+  }
   if (side === "full") {
     return (
       <>
@@ -214,6 +233,8 @@ export default function StickRagdoll() {
   const pausedRef = useRef(false);
   const stageRef = useRef<StageId>("dusk");
   const view = useRef({ cw: 0, ch: 0, dpr: 1 });
+  /** Phones in a one-player fight: controls on a strip under the fight instead of over it. */
+  const deckRef = useRef(false);
   const twoP = level === null;
 
   useEffect(() => {
@@ -226,6 +247,9 @@ export default function StickRagdoll() {
   useEffect(() => {
     pausedRef.current = paused;
   }, [paused]);
+  useEffect(() => {
+    deckRef.current = phone && !twoP && screen === "play";
+  }, [phone, twoP, screen]);
   useEffect(() => {
     stageRef.current = stage;
   }, [stage]);
@@ -371,7 +395,11 @@ export default function StickRagdoll() {
       const { cw, ch, dpr } = view.current;
       const c = cv.getContext("2d")!;
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
-      render(c, g, stageRef.current, cam.current, cw, ch, dt);
+      const deck = deckRef.current, port = ch > cw;
+      cam.current.minVW = deck ? (port ? 480 : 740) : 960;
+      cam.current.pad = deck ? (port ? 380 : 560) : 760;
+      cam.current.minH = deck ? 440 : 600;
+      render(c, g, stageRef.current, cam.current, cw, ch, dt, deck ? ch * (port ? 0.58 : 0.64) : ch);
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
@@ -470,7 +498,7 @@ export default function StickRagdoll() {
           <Pad side="right" input={t2} chiReady={hud.chi[1] >= hud.cost[1]} />
         </>
       ) : (
-        <Pad side="full" input={t1} chiReady={hud.chi[0] >= hud.cost[0]} />
+        <Pad side="full" input={t1} chiReady={hud.chi[0] >= hud.cost[0]} deck={phone} />
       ))}
 
       {screen === "play" && paused && (
@@ -593,7 +621,7 @@ export default function StickRagdoll() {
         </div>
       )}
 
-      {tall && screen === "play" && <div className={s.rotate}>Turn your phone sideways for the full fight</div>}
+      {tall && screen === "play" && !phone && <div className={s.rotate}>Turn your phone sideways for the full fight</div>}
     </div>
   );
 }

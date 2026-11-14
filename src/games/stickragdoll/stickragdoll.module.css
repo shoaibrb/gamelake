@@ -760,3 +760,96 @@
   margin-top: 8px; align-self: flex-end; min-width: 64px; height: 32px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.35);
   background: rgba(10,8,14,0.55); color: #fff; font: 700 12px system-ui, sans-serif; touch-action: none; user-select: none;
 }
+
+/* phones: a control strip on the ground under the fight (the fight is drawn in the top part) */
+.deck {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 36%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(14px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  background: linear-gradient(to bottom, rgba(7, 4, 11, 0) 0%, rgba(7, 4, 11, 0.45) 30%, rgba(7, 4, 11, 0.6) 100%);
+}
+.deckLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.deck .joy {
+  width: min(104px, 27vh);
+  height: min(104px, 27vh);
+}
+.deck .knob {
+  left: calc(50% - 22px);
+  top: calc(50% - 22px);
+  width: 44px;
+  height: 44px;
+}
+.deckHint {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255, 243, 226, 0.55);
+  letter-spacing: 0.04em;
+}
+.deckRight {
+  display: grid;
+  grid-template-columns: repeat(3, min(64px, 16vh));
+  grid-auto-rows: min(52px, 13vh);
+  gap: 6px 8px;
+  align-items: center;
+}
+.dBtn,
+.dSmall,
+.dSpecial,
+.dSpecialOn {
+  height: 100%;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 243, 226, 0.6);
+  background: rgba(7, 4, 11, 0.55);
+  color: #fff3e2;
+  font: 800 12px "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  padding: 0;
+  touch-action: none;
+}
+.dBtn:active,
+.dSmall:active {
+  background: rgba(255, 243, 226, 0.3);
+}
+.dLaunch { border-color: #c77dff; }
+.dPunch { border-color: #ffcf5a; }
+.dKick { border-color: #ff7a3c; }
+.dSmall {
+  height: 70%;
+  font-size: 11px;
+  opacity: 0.8;
+}
+.dSpecial { opacity: 0.45; font-size: 11px; }
+.dSpecialOn {
+  background: #ffcf5a;
+  color: #07040b;
+  border-color: #ffcf5a;
+  box-shadow: 0 0 14px #ffcf5a;
+  font-size: 11px;
+}
+@media (orientation: portrait) {
+  .deck {
+    height: 42%;
+    flex-direction: row;
+    align-items: center;
+  }
+  .deck .joy {
+    width: 120px;
+    height: 120px;
+  }
+  .deckRight {
+    grid-template-columns: repeat(3, 62px);
+    grid-auto-rows: 58px;
+    gap: 10px 8px;
+  }
+}

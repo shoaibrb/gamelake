@@ -315,15 +315,15 @@ function makeLayers(id: StageId): Layers {
 }
 
 // ---------------------------------------------------------------- camera
-export type Cam = { x: number; scale: number; ready: boolean };
+export type Cam = { x: number; scale: number; ready: boolean; /** Closest framing (world units across) and room around the fighters; phones zoom in closer. */ minVW?: number; pad?: number; /** World height that must fit above the floor (jumps); phones need less. */ minH?: number };
 export function newCam(): Cam {
   return { x: ARENA / 2, scale: 1, ready: false };
 }
 function updateCam(cam: Cam, g: Game, cw: number, ch: number) {
   const [a, b] = g.f;
   const sep = Math.abs(a.x - b.x);
-  const vw = Math.max(960, Math.min(1500, sep + 760));
-  let scale = Math.min(cw / vw, ch / 600);
+  const vw = Math.max(cam.minVW ?? 960, Math.min(1500, sep + (cam.pad ?? 760)));
+  let scale = Math.min(cw / vw, ch / (cam.minH ?? 600));
   scale *= 1 + g.zoomPunch * 0.05;
   const half = cw / scale / 2;
   let x = (a.x + b.x) / 2;
@@ -1209,6 +1209,8 @@ function drawFighterBody(c: CanvasRenderingContext2D, f: Fighter, light: V, t: n
 
 /** Friends who aren't fighting sit at the back and watch; they jump up and cheer on big hits. */
 const crowd = new WeakMap<Game, Fighter[]>();
+/** Render switches (cover renders turn the watching friends off). */
+export const RENDER = { crowd: true };
 function drawSpectators(c: CanvasRenderingContext2D, g: Game, seats: { x: number; y: number; sit: boolean }[], light: V) {
   let list = crowd.get(g);
   if (!list) {
@@ -1503,14 +1505,15 @@ type Amb = { x: number; y: number; vx: number; vy: number; r: number; rot: numbe
 let ambient: Amb[] = [];
 let ambientStage: StageId | null = null;
 
-export function render(c: CanvasRenderingContext2D, g: Game, stage: StageId, cam: Cam, cw: number, ch: number, dt: number) {
+/** `gameH`: on phones the fight sits in the top part of the screen and the controls get the ground below it. */
+export function render(c: CanvasRenderingContext2D, g: Game, stage: StageId, cam: Cam, cw: number, ch: number, dt: number, gameH = ch) {
   const P = STAGES[stage];
   const L = layerCache.get(stage) ?? makeLayers(stage);
-  updateCam(cam, g, cw, ch);
+  updateCam(cam, g, cw, gameH);
   const sc = cam.scale;
   const sh = g.shake;
   const shx = sh ? (Math.random() - 0.5) * sh : 0, shy = sh ? (Math.random() - 0.5) * sh : 0;
-  const ty = ch * 0.86 - FLOOR * sc + shy * sc;
+  const ty = gameH * 0.9 - FLOOR * sc + shy * sc;
   const worldToScreenX = (wx: number) => cw / 2 + (wx - cam.x) * sc + shx * sc;
 
   // sky
@@ -1598,7 +1601,7 @@ export function render(c: CanvasRenderingContext2D, g: Game, stage: StageId, cam
   c.scale(sc, sc);
   if (lived) {
     const seats = stage === "street" ? alleyBackline(c, g.time) : teaBackline(c, g.time);
-    drawSpectators(c, g, seats, P.light);
+    if (RENDER.crowd) drawSpectators(c, g, seats, P.light);
   }
   // arena ends: stone posts with lamps (where wall bounces happen)
   for (const wx of [WALL_L - 34, WALL_R + 34]) {
