@@ -4,7 +4,7 @@
  * and removed behind the last runner.
  */
 import * as THREE from "three";
-import { CORNER, LANE_W, ROOF_W, Race, Runner, Section, headingYaw, forkBend, type Hazard, type Power, type Tile } from "./engine";
+import { CORNER, FORK_LEFT, FORK_RIGHT, LANE_W, ROOF_W, Race, Runner, Section, headingYaw, forkBend, type Hazard, type Power, type Tile } from "./engine";
 
 const rndOf = (seed: number) => () => {
   seed = (seed * 16807) % 2147483647;
@@ -173,7 +173,11 @@ export class World {
       const [dx, dz] = [[0, -1], [1, 0], [0, 1], [-1, 0]][s.h], [rx, rz] = [[1, 0], [0, 1], [-1, 0], [0, -1]][s.h];
       const vx = wx - s.x, vz = wz - s.z;
       const d = vx * dx + vz * dz, x = vx * rx + vz * rz;
-      if (d > -pad - 1 && d < s.len + CORNER + pad && Math.abs(x) < ROOF_W / 2 + pad) return true;
+      if (d < -pad - 1 || d > s.len + CORNER + pad) continue;
+      // forks bend the roof sideways: keep their whole width clear too
+      const inFork = s.forkA !== undefined && d > s.forkA - 2 && d < s.forkB! + 2;
+      const lo = -(ROOF_W / 2 + pad + (inFork ? FORK_LEFT + 1.3 : 0)), hi = ROOF_W / 2 + pad + (inFork ? FORK_RIGHT + 1 : 0);
+      if (x > lo && x < hi) return true;
     }
     return false;
   }
@@ -254,6 +258,12 @@ export class World {
     const cm = this.slab(G, -half, half, s.len, s.len + CORNER, 4);
     void cm;
     this.parapetX(G, -half, half, s.len + CORNER - 0.16);
+    // posts where walls meet at the corner, so no notch or open end shows
+    const inner = s.turn === "R" ? half - 0.16 : -half + 0.16, outer = -inner;
+    for (const [px, pd] of [[inner, s.len + 0.16], [outer, s.len + CORNER - 0.16], [inner, s.len + CORNER - 0.16]] as const) {
+      this.box(G, 0.4, 0.78, 0.4, this.std("#a5523c", 0.9), px, 0.39, -pd);
+      this.box(G, 0.52, 0.12, 0.52, this.std("#d9cbb8", 0.8), px, 0.82, -pd);
+    }
     this.parapet(G, s.turn === "L" ? half - 0.16 : -half + 0.16, s.len, s.len + CORNER);
     this.arrow(G, s.turn, s.len + CORNER - 0.6);
     // props and obstacles
@@ -266,8 +276,9 @@ export class World {
         const x = side * (half + 1.5 + w / 2 + rnd() * 3);
         // keep every neighbour (and its water tank) off every roof the runners use, this one or the next
         const pts: [number, number][] = [];
-        for (const fx of [-0.5, 0, 0.5]) for (const fd of [0, 0.5, 1]) pts.push([x + fx * (w + 3.4), dd + fd * l]);
-        if (pts.some(([px, pd]) => this.onTrack(s.i, ...this.toWorld(s, px, pd), 0.6))) continue;
+        // its whole footprint (plus room for a water tank or cornice) on a fine grid
+        for (const fx of [-0.5, -0.25, 0, 0.25, 0.5]) for (const fd of [-0.1, 0.25, 0.5, 0.75, 1.1]) pts.push([x + fx * (w + 3.6), dd + fd * l]);
+        if (pts.some(([px, pd]) => this.onTrack(s.i, ...this.toWorld(s, px, pd), 1.2))) continue;
         const N = new THREE.Group();
         N.position.y = -drop;
         G.add(N);
@@ -357,7 +368,7 @@ export class World {
       this.strip(G, line((e) => f(e) - side * t, 0, from, to), line((e) => f(e) - side * t, h, from, to), brick, 4, 1);
       this.strip(G, line((e) => f(e) - side * (t + 0.06), h, from, to), line((e) => f(e) + side * 0.05, h, from, to), cap, 4, 1);
     };
-    parapet((e) => e.sl, -1, 0.4, A, B);
+    parapet((e) => e.sl, -1, 0.7, A, B);
     parapet((e) => e.rr, 1, 0.7, A, B);
     const wide = S.filter((e) => e.sep > 0.7);
     if (wide.length > 2) {
@@ -846,9 +857,18 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         // stuck in goo: heavy slow steps, pulling the feet up
         const w = Math.sin(W.t * 5);
         Object.assign(T, { bx: -0.25, lL: 0.5 + w * 0.4, lR: 0.5 - w * 0.4, kL: -1.2, kR: -1.2, aL: -0.6 - w, aR: -0.6 + w, eL: 0.8, eR: 0.8 });
-      } else if (k === "flip" && tAnim < 0.5) {
-        // double jump: a forward somersault
-        Object.assign(T, { bx: -(tAnim / 0.5) * Math.PI * 2, lL: 1.6, lR: 1.4, kL: -2, kR: -2, aL: 1.2, aR: 1.2, eL: 1, eR: 1 });
+      } else if (r.floatT > 0 && r.y > 0.05) {
+        // double jump: springs straight up, then floats down with arms spread wide
+        const up = r.vy > 0;
+        Object.assign(T, { bx: up ? -0.15 : 0.1, tx: 0, lL: up ? 1.3 : 0.35, lR: up ? 1.0 : -0.15, kL: up ? -1.9 : -0.5, kR: up ? -1.7 : -0.3, aL: up ? -2.9 : -1.5, aR: up ? -2.9 : -1.5, eL: 0.1, eR: 0.1, azL: up ? -0.2 : -1.25, azR: up ? 0.2 : 1.25 });
+      } else if (k === "push" && tAnim < 0.5) {
+        // shoving with both hands, stepping into it
+        const q = Math.sin(Math.min(1, tAnim / 0.25) * Math.PI * 0.5);
+        Object.assign(T, { bx: -0.3 * q, aL: 1.7 * q, aR: 1.7 * q, eL: 0.1, eR: 0.1, lL: 0.7 * q, lR: -0.4 * q, kL: -0.5 * q, azL: 0.25 * q, azR: -0.25 * q });
+      } else if (k === "elbow" && tAnim < 0.45) {
+        // counter: a sharp elbow back at the pusher
+        const q = Math.sin((tAnim / 0.45) * Math.PI);
+        Object.assign(T, { bz: 0.25 * q, tx: -0.1, aL: -1.4 * q, aR: -1.6 * q, eL: 2.2 * q, eR: 2.2 * q, azL: -0.9 * q, azR: 0.9 * q });
       } else if (k === "throw" && tAnim < 0.4) {
         // tosses the goo/ice back over the shoulder
         const q = Math.sin((tAnim / 0.4) * Math.PI);
@@ -893,7 +913,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       trail.visible = r.boost > 0 && !falling;
       if (trail.visible) trail.children.forEach((c, i) => { (c as THREE.Mesh).scale.y = 0.7 + Math.abs(Math.sin(W.t * 20 + i)) * 0.6; });
       goo.visible = r.stuck > 0;
-      if (k === "flip" && r.anim && puffed !== r.anim.t) { puffed = r.anim.t; W.puff(p.x, fallY + 0.1, p.z, "#ff7aa8"); }
+      if (k === "float" && r.anim && puffed !== r.anim.t) { puffed = r.anim.t; W.puff(p.x, fallY - 0.2, p.z, "#ff7aa8"); W.puff(p.x, fallY + 0.4, p.z, "#ffffff"); }
       // ragdoll kicks when something hits the body
       if (r.anim && kicked !== r.anim.t && ["down", "bumped", "fall", "grabbed", "launch", "slip"].includes(r.anim.k)) {
         kicked = r.anim.t;
@@ -903,7 +923,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         Vj.tx += 8 * hard;
         if (r.anim.k === "launch") W.puff(p.x, fallY + 0.1, p.z, "#c8f53b");
       }
-      const floppy = falling || r.slip > 0 || k === "down" || (k === "bumped" && tAnim < 0.6) || r.grabbedBy >= 0;
+      const floppy = falling || r.slip > 0 || k === "down" || (k === "bumped" && tAnim < 0.6) || r.grabbedBy >= 0 || r.pushedBy >= 0;
       const kS = floppy ? 70 : 260, cS = 2 * Math.sqrt(kS) * (floppy ? 0.45 : 0.85);
       const n = dt > 1 / 50 ? 2 : 1, h = Math.min(dt, 1 / 30) / n;
       for (let it = 0; it < n; it++)
@@ -912,16 +932,16 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
           J[key] += Vj[key] * h;
         }
       // auras: pink ring with double jump, gold with speed; orange ring under someone being grabbed
-      aura.visible = (r.double > 0 || r.boost > 0) && !falling;
+      aura.visible = (r.double > 0 || r.boost > 0 || r.floatT > 0) && !falling;
       if (aura.visible) {
         (aura.material as THREE.MeshBasicMaterial).color.set(r.boost > 0 ? "#ffd23a" : "#ff7aa8");
         aura.scale.setScalar(1 + Math.sin(W.t * 8) * 0.12);
         aura.position.y = 0.05 - fallY + Math.max(0, fallY) * 0;
       }
-      grabRing.visible = r.grabbedBy >= 0;
+      grabRing.visible = r.grabbedBy >= 0 || r.pushedBy >= 0;
       if (grabRing.visible) grabRing.scale.setScalar(1 + Math.abs(Math.sin(W.t * 10)) * 0.35);
       // the somersault turns more than once round: don't ease it, set it
-      body.rotation.set(k === "flip" && tAnim < 0.5 ? T.bx : J.bx, 0, J.bz);
+      body.rotation.set(J.bx, 0, J.bz);
       body.position.y = J.by;
       torso.rotation.x = J.tx;
       lL.rotation.x = J.lL; lR.rotation.x = J.lR; kL.rotation.x = J.kL; kR.rotation.x = J.kR;

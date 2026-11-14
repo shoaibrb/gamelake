@@ -5,6 +5,8 @@
  */
 
 export const LANE_W = 2.2;
+/** Seconds a pushed runner has to counter. */
+export const PUSH_WINDOW = 0.5;
 export const ROOF_W = 7.4;
 export const LANES = [-1, 0, 1] as const;
 
@@ -84,6 +86,12 @@ export type Runner = {
   /** Duos: team number (-1 in solo). Launched by a teammate: seconds of the big boost left. */
   team: number;
   launch: number;
+  /** Push: who this runner is pushing / is being pushed by, and the split second the target has to counter. */
+  pushing: number;
+  pushedBy: number;
+  counterT: number;
+  /** Floating on a double jump (lighter gravity while it lasts). */
+  floatT: number;
   tow: number;
   towWith: number;
   noBump: number;
@@ -282,7 +290,7 @@ export class Race {
       this.runners.push({
         id: i, name: o.names[i], color: o.colors[i], bot: i !== o.youIndex, skill: o.skills?.[i] ?? 0.6 + this.rnd() * 0.35,
         sec: 0, d: 8 - row * 3.2, lane: (i % 3) - 1, x: ((i % 3) - 1) * LANE_W, y: 0, vy: 0, slide: 0, stun: 0, fall: 0, trapped: 0,
-        wriggle: 0, turned: false, out: false, outAt: 0, speed: BASE_SPEED, coins: 0, sport: 0, power: null, shield: 0, double: 0, jumps: 0, boost: 0, stuck: 0, slip: 0, team: o.duos ? Math.floor(i / 2) : -1, launch: 0,
+        wriggle: 0, turned: false, out: false, outAt: 0, speed: BASE_SPEED, coins: 0, sport: 0, power: null, shield: 0, double: 0, jumps: 0, boost: 0, stuck: 0, slip: 0, team: o.duos ? Math.floor(i / 2) : -1, launch: 0, pushing: -1, pushedBy: -1, counterT: 0, floatT: 0,
         tow: 0, towWith: -1, noBump: 0, place: i + 1, bumped: 0, ev: null, hold: 0, pending: null, anim: null, push: 0, straight: false, fallFrom: null, grabbing: -1, grabbedBy: -1, grabT: 0, breakTaps: 0,
       });
     }
@@ -356,6 +364,7 @@ export class Race {
     r.speed = 0;
     r.anim = { k: "down", t: this.t, dur };
     this.releaseGrab(r);
+    if (r.pushing >= 0) { const o = this.runners[r.pushing]; o.pushedBy = -1; o.counterT = 0; r.pushing = -1; }
   }
   /** Turned while crossing the corner square straight on: carry on from here in the next section. */
   private cutCorner(r: Runner) {
@@ -388,7 +397,11 @@ export class Race {
     if (r.grabbedBy >= 0) { this.breakFree(r); return; }
     if (r.slip > 0 || r.hold > 0) return;
     if (r.y <= 0.001 && r.stun <= 0) { r.vy = 7.4; r.slide = 0; r.jumps = 1; }
-    else if (r.y > 0.05 && r.double > 0 && r.jumps < 2) { r.vy = 7.8; r.jumps = 2; r.anim = { k: "flip", t: this.t }; }
+    else if (r.y > 0.05 && r.double > 0 && r.jumps < 2) {
+      // second jump: straight up high, then a slow float down, carrying extra speed (clears what others can't)
+      r.vy = 9.6; r.jumps = 2; r.floatT = 1.0; r.boost = Math.max(r.boost, 1.4);
+      r.anim = { k: "float", t: this.t };
+    }
   }
   slide(r: Runner) {
     if (r.out || r.fall > 0) return;
@@ -424,6 +437,69 @@ export class Race {
     r.sport += 25;
     o.ev = { t: this.t, text: `${r.name} launched you!` };
     this.log(`${r.name} launched ${o.name}`, r.color);
+  }
+
+  // ---- push (and counter) ----
+  /** An opponent beside you (next lane) or just ahead of you that you can push. */
+  pushReach(r: Runner): Runner | null {
+    if (r.out || r.fall > 0 || r.trapped > 0 || r.hold > 0 || r.pushing >= 0 || r.pushedBy >= 0 || r.y > 0.3) return null;
+    let best: Runner | null = null, bd = 9;
+    for (const o of this.runners) {
+      if (o === r || o.out || o.fall > 0 || o.trapped > 0 || o.hold > 0 || o.pushedBy >= 0 || o.pushing >= 0 || o.sec !== r.sec || o.y > 0.6) continue;
+      if (r.team >= 0 && o.team === r.team) continue;
+      if (this.inForkGirder(r) && (o.lane === -1) !== (r.lane === -1)) continue;
+      const dd = o.d - r.d, dl = Math.abs(o.lane - r.lane);
+      if (dl > 1 || dd < -0.7 || dd > 1.7 || (dl === 0 && dd < 0)) continue;
+      const dist = Math.abs(dd) + dl * 0.5;
+      if (dist < bd) { bd = dist; best = o; }
+    }
+    return best;
+  }
+  /** Start a push: the target gets a split second to counter. */
+  push(r: Runner) {
+    const o = this.pushReach(r);
+    if (!o) return;
+    if (o.shield > 0) { o.shield = 0; r.stun = 0.4; this.log(`${o.name}'s shield blocked ${r.name}'s push`, o.color); return; }
+    r.pushing = o.id;
+    o.pushedBy = r.id;
+    o.counterT = PUSH_WINDOW;
+    r.anim = { k: "push", t: this.t };
+    o.ev = { t: this.t, text: `${r.name} is pushing you, counter!` };
+  }
+  /** The pushed runner reacts in time: elbows the pusher, who goes down. */
+  counter(o: Runner) {
+    if (o.pushedBy < 0 || o.counterT <= 0) return;
+    const r = this.runners[o.pushedBy];
+    o.pushedBy = -1; o.counterT = 0; r.pushing = -1;
+    o.anim = { k: "elbow", t: this.t };
+    this.knockDown(r, 1.8);
+    r.ev = { t: this.t, text: `${o.name} countered, you fell!` };
+    this.log(`${o.name} countered ${r.name}`, o.color);
+  }
+  /** Too slow to counter: shoved off balance, into an obstacle if one is right there. */
+  private pushLands(o: Runner) {
+    const r = this.runners[o.pushedBy];
+    o.pushedBy = -1; o.counterT = 0;
+    if (r) r.pushing = -1;
+    const s = this.course.sections[o.sec];
+    const fork = this.inForkGirder(o);
+    let dir: -1 | 1 = r && r.lane !== o.lane ? (o.lane > r.lane ? 1 : -1) : this.rnd() < 0.5 ? -1 : 1;
+    const ok = (l: number) => l >= -1 && l <= 1 && !(fork && (l === -1) !== (o.lane === -1));
+    if (!ok(o.lane + dir)) dir = (-dir) as -1 | 1;
+    if (ok(o.lane + dir)) o.lane += dir;
+    o.push = dir;
+    const hitAhead = s.obs.find((b) => (b.kind === "block" || b.kind === "high" || b.kind === "low") && b.lane === o.lane && b.d - o.d > 0 && b.d - o.d < 4 && !b.taken?.[o.id]);
+    if (hitAhead) {
+      (hitAhead.taken ??= [])[o.id] = true;
+      o.d = Math.min(o.d, hitAhead.d - 1.0);
+      this.knockDown(o, 1.4);
+      o.ev = { t: this.t, text: `Pushed into the ${hitAhead.kind === "low" ? "barrier" : "wall"}!` };
+    } else {
+      o.stun = 0.7; o.speed *= 0.6;
+      o.anim = { k: "bumped", t: this.t };
+      o.ev = { t: this.t, text: `${r?.name ?? "Someone"} pushed you!` };
+    }
+    if (r) this.log(`${r.name} pushed ${o.name}`, r.color);
   }
 
   // ---- grab ----
@@ -535,6 +611,13 @@ export class Race {
       else if (t.state === 2 && this.t - t.at > TILE_BACK) { t.state = 0; t.at = this.t; }
     }
     if (this.hazards.length) this.hazards = this.hazards.filter((h) => h.until > this.t);
+    for (const r of this.runners) {
+      if (r.pushedBy < 0) continue;
+      r.counterT -= dt;
+      const p = this.runners[r.pushedBy];
+      if (r.out || r.fall > 0 || p.out || p.fall > 0 || p.hold > 0) { r.pushedBy = -1; p.pushing = -1; r.counterT = 0; continue; }
+      if (r.counterT <= 0) this.pushLands(r);
+    }
     // never further than 45 m behind the last runner, so the chase is always on
     const last = Math.min(...live.map((r) => this.S(r)));
     this.chase = Math.max(this.chase, last - 60);
@@ -566,7 +649,7 @@ export class Race {
   }
 
   private move(r: Runner, dt: number) {
-    for (const k of ["stun", "slide", "shield", "double", "boost", "stuck", "slip", "tow", "noBump", "hold", "launch"] as const) r[k] = Math.max(0, r[k] - dt);
+    for (const k of ["stun", "slide", "shield", "double", "boost", "stuck", "slip", "tow", "noBump", "hold", "launch", "floatT"] as const) r[k] = Math.max(0, r[k] - dt);
     if (r.tow <= 0) r.towWith = -1;
     r.x += (r.lane * LANE_W - r.x) * Math.min(1, dt * 12);
     if (r.fall > 0) {
@@ -596,7 +679,7 @@ export class Race {
     }
     // jump arc
     if (r.y > 0 || r.vy > 0) {
-      r.vy -= 24 * dt;
+      r.vy -= (r.floatT > 0 && r.vy < 0 ? 11 : 24) * dt;
       r.y = Math.max(0, r.y + r.vy * dt);
       if (r.y === 0) { r.vy = 0; r.jumps = 0; }
     }
@@ -702,10 +785,11 @@ export class Race {
   /** Hops: looks a little ahead in its lane and dodges, with mistakes that depend on its skill. */
   private botThink(r: Runner, dt: number) {
     if (r.trapped > 0) { if (this.rnd() < dt * (2 + r.skill * 6)) this.struggle(r); return; }
+    if (r.pushedBy >= 0) { if (this.rnd() < dt * (0.6 + r.skill * 2.6)) this.counter(r); return; }
     if (r.grabbedBy >= 0) { if (this.rnd() < dt * (3 + r.skill * 6)) this.breakFree(r); return; }
     if (r.grabbing >= 0) { if (this.rnd() < dt * 0.4) this.releaseGrab(r); return; }
     if (r.fall > 0 || r.hold > 0 || r.stun > 0.3) return;
-    if (this.t > 8 && this.rnd() < dt * 0.35 * (1.1 - r.skill)) { const o = this.grabReach(r); if (o) this.grab(r); }
+    if (this.t > 8 && this.rnd() < dt * 0.6 * (1.1 - r.skill)) { const o = this.pushReach(r); if (o) this.push(r); }
     if (r.team >= 0 && this.rnd() < dt * 0.8) { const m = this.boostReach(r); if (m) this.boostMate(m === r ? r : r); }
     const s = this.course.sections[r.sec];
     if (!r.turned && r.d > s.len - 5 && this.rnd() < dt * (5 + r.skill * 12)) { if (this.rnd() < 0.02 + (1 - r.skill) * 0.08) r.turned = false; else r.turned = true; }

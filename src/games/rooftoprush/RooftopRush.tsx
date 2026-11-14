@@ -26,8 +26,15 @@ function PowerIcon({ p }: { p: Power }) {
 type Hud = {
   dist: number; place: number; of: number; coins: number; power: Power | null; target: string | null; targetTrapped: boolean;
   trapped: boolean; wriggle: number; out: boolean; flock: number; board: { name: string; color: string; out: boolean; trapped: boolean; shield: boolean; team: number }[];
-  feed: { text: string; color: string; age: number }[]; reach: string | null; mate: string | null; grabbing: string | null; grabbedBy: string | null; breakTaps: number; team: number; turn: "L" | "R" | null; ev: string | null; over: boolean; sport: number; t: number; fallen: boolean;
+  feed: { text: string; color: string; age: number }[]; reach: string | null; mate: string | null; pushedBy: string | null; counterT: number; grabbing: string | null; grabbedBy: string | null; breakTaps: number; team: number; turn: "L" | "R" | null; ev: string | null; over: boolean; sport: number; t: number; fallen: boolean;
 };
+
+/** One action key for everything you do to another runner: counter a push, boost your teammate, or push. */
+function action(r: Race, me: Runner) {
+  if (me.pushedBy >= 0) r.counter(me);
+  else if (r.boostReach(me)) r.boostMate(me);
+  else r.push(me);
+}
 
 export default function RooftopRush() {
   const [phase, setPhase] = useState<"menu" | "count" | "run" | "done">("menu");
@@ -100,7 +107,7 @@ export default function RooftopRush() {
           board: [...r.runners].sort((a, b) => a.place - b.place).map((x) => ({ name: x.name, color: x.color, out: x.out, trapped: x.trapped > 0, shield: x.shield > 0, team: x.team })),
           feed: r.feed.filter((f) => r.t - f.t < 3.5 && (!/ bumped /.test(f.text) || f.text.includes("You"))).slice(-3).map((f) => ({ text: f.text, color: f.color, age: r.t - f.t })),
           turn: !me.turned && me.d > s0.len - 16 && me.d < s0.len + 1 ? s0.turn : null,
-          reach: r.grabReach(me)?.name ?? null, mate: r.boostReach(me)?.name ?? null, team: me.team, grabbing: me.grabbing >= 0 ? r.runners[me.grabbing].name : null,
+          reach: r.pushReach(me)?.name ?? null, pushedBy: me.pushedBy >= 0 ? r.runners[me.pushedBy].name : null, counterT: me.counterT, mate: r.boostReach(me)?.name ?? null, team: me.team, grabbing: me.grabbing >= 0 ? r.runners[me.grabbing].name : null,
           grabbedBy: me.grabbedBy >= 0 ? r.runners[me.grabbedBy].name : null, breakTaps: me.breakTaps,
           ev: me.ev && r.t - me.ev.t < 1.4 ? me.ev.text : null, over: r.over, sport: me.sport, t: r.t, fallen: me.fall > 0,
         });
@@ -121,13 +128,14 @@ export default function RooftopRush() {
       if (!r || phase !== "run") return;
       const me = r.runners[0];
       const k = e.key.toLowerCase();
+      if (e.repeat) { e.preventDefault(); return; }
       if (k === "arrowleft" || k === "a") r.left(me);
       else if (k === "arrowright" || k === "d") r.right(me);
       else if (k === "arrowup" || k === "w" || k === " ") r.jump(me);
-      else if (k === "arrowdown" || k === "s") r.slide(me);
-      else if (k === "f" || k === "g") r.usePower(me, r.giveTarget(me));
-      else if (k === "e") r.usePower(me, null);
-      else if (k === "q" || k === "r") { if (r.boostReach(me)) r.boostMate(me); else r.grab(me); }
+      else if (k === "arrowdown" || k === "s" || k === "shift") r.slide(me);
+      else if (k === "q" || k === "j") action(r, me);
+      else if (k === "e" || k === "k") r.usePower(me, null);
+      else if (k === "r" || k === "l") r.usePower(me, r.giveTarget(me));
       else return;
       e.preventDefault();
     };
@@ -148,7 +156,11 @@ export default function RooftopRush() {
     if (!t0 || !r || phase !== "run") return;
     const me = r.runners[0];
     const dx = e.clientX - t0.x, dy = e.clientY - t0.y;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) { if (me.trapped > 0 || me.grabbedBy >= 0) r.jump(me); return; }
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) {
+      if (me.pushedBy >= 0) r.counter(me);
+      else if (me.trapped > 0 || me.grabbedBy >= 0) r.jump(me);
+      return;
+    }
     if (Math.abs(dx) > Math.abs(dy)) {
       if (dx < 0) r.left(me); else r.right(me);
     } else if (dy < 0) r.jump(me);
@@ -157,7 +169,7 @@ export default function RooftopRush() {
 
   const me = race.current?.runners[0];
   const give = () => { const r = race.current; if (r && me) r.usePower(me, r.giveTarget(me)); };
-  const grab = () => { const r = race.current; if (!r || !me) return; if (r.boostReach(me)) r.boostMate(me); else r.grab(me); };
+  const grab = () => { const r = race.current; if (r && me) action(r, me); };
   const self = () => { const r = race.current; if (r && me) r.usePower(me, null); };
 
   return (
@@ -210,13 +222,19 @@ export default function RooftopRush() {
               <div className={s.dots}>{[0, 1, 2, 3, 4].map((k) => <i key={k} className={k < hud.breakTaps ? s.dotOn : ""} />)}</div>
             </div>
           )}
-          {!hud.out && (hud.mate || hud.reach || hud.grabbing) && (
-            <button type="button" className={`${s.grabBtn} ${hud.grabbing ? s.grabOn : ""} ${hud.mate && !hud.grabbing ? s.boostBtn : ""}`} onClick={grab}>
-              <span>{hud.mate && !hud.grabbing ? "🚀" : "✊"}</span>
-              {hud.grabbing ? "Let go" : hud.mate ? `Boost ${hud.mate}` : `Grab ${hud.reach}`}
+          {!hud.out && hud.pushedBy && (
+            <button type="button" className={s.counterBtn} onClick={grab}>
+              COUNTER!<small>{hud.pushedBy} is pushing you · tap or Q</small>
+              <i style={{ width: `${Math.max(0, hud.counterT / 0.5) * 100}%` }} />
             </button>
           )}
-          {hud.grabbing && !hud.out && <div className={s.bigPop}>GRAB! <small>holding {hud.grabbing}</small></div>}
+          {!hud.out && !hud.pushedBy && (hud.mate || hud.reach) && (
+            <button type="button" className={`${s.grabBtn} ${hud.mate ? s.boostBtn : ""}`} onClick={grab}>
+              <span>{hud.mate ? "🚀" : "✋"}</span>
+              {hud.mate ? `Boost ${hud.mate}` : `Push ${hud.reach}`}
+              <kbd className={s.kbd}>Q</kbd>
+            </button>
+          )}
           {!hud.out && (
             <div className={`${s.flock} ${hud.flock < 12 ? s.flockNear : ""}`}><i />Pigeon flock <b>{hud.flock} m</b></div>
           )}
@@ -228,12 +246,12 @@ export default function RooftopRush() {
               </div>
               <div className={s.dockBtns}>
                 {hud.power && DROPS.includes(hud.power) ? (
-                  <button type="button" className={s.dropBtn} onClick={self}>Drop behind ⬇</button>
+                  <button type="button" className={s.dropBtn} onClick={self}>Drop behind ⬇ <kbd className={s.kbd}>E</kbd></button>
                 ) : (
                   <>
-                    <button type="button" disabled={!hud.power} onClick={self}>Me</button>
+                    <button type="button" disabled={!hud.power} onClick={self}>Me <kbd className={s.kbd}>E</kbd></button>
                     <button type="button" disabled={!hud.power || !hud.target} className={s.giveBtn} onClick={give}>
-                      {hud.targetTrapped ? `Free ${hud.target}` : hud.target ? `Give ${hud.target} ➜` : "Give ➜"}
+                      {hud.targetTrapped ? `Free ${hud.target}` : hud.target ? `Give ${hud.target}` : "Give"} <kbd className={s.kbd}>R</kbd>
                     </button>
                   </>
                 )}
@@ -263,10 +281,10 @@ export default function RooftopRush() {
           <p className={s.note}>Empty seats are played by Hops. Online play comes after the playtest.</p>
           <ul className={s.keys}>
             <li><b>Phone</b> swipe left/right to change lane and to turn at corners, up to jump, down to slide</li>
-            <li><b>Keyboard</b> ← → or A D, ↑ / W / Space to jump, ↓ / S to slide, Q = grab (or boost your teammate), E = power-up on me / drop it, F = give</li>
+            <li><b>Keyboard</b> ← → / A D move and turn · ↑ / W / Space jump · ↓ / S / Shift slide · Q push, boost or counter · E use power-up · R give it</li>
             <li><b>Power-ups</b> Speed, Shield and Double Jump: use on yourself or give. Sticky Grenade and Ice Rink: drop behind you to trip whoever follows.</li>
-            <li><b>Duos</b> you and your teammate pass through each other. Get right behind them and Boost to launch them into a long leap ahead. The last team still running wins.</li>
-            <li><b>Grab</b> get right behind or beside someone and grab them to slow them down. If they break free before you let go, you fall over.</li>
+            <li><b>Duos</b> you and your teammate pass through each other. Get right behind them and Boost to launch them into a long leap ahead. Pushes and bumps never hit your teammate (but goo and ice they drop do). The last team still running wins.</li>
+            <li><b>Push</b> next to or right behind someone, push them off balance (into an obstacle if one is there). Pushed? Counter in time and they fall instead.</li>
           </ul>
           <button type="button" className={s.go} onClick={start}>Start run</button>
         </div>
