@@ -36,6 +36,17 @@ export function play(e: Ev) {
       osc({ f: 90, to: 40, dur: 0.16, type: "sine", vol: 0.35 });
       hiss({ f: 500, to: 150, dur: 0.15, vol: 0.12, type: "lowpass" });
       break;
+    case "grab":
+      osc({ f: 160, to: 90, dur: 0.12, type: "triangle", vol: 0.3 });
+      hiss({ f: 900, to: 300, dur: 0.12, vol: 0.12 });
+      break;
+    case "tech":
+      osc({ f: 880, to: 1320, dur: 0.18, type: "triangle", vol: 0.12 });
+      hiss({ f: 3000, to: 1200, dur: 0.15, vol: 0.12 });
+      break;
+    case "roll":
+      hiss({ f: 400, to: 900, dur: 0.3, vol: 0.08, type: "lowpass" });
+      break;
     case "throw":
       hiss({ f: 400, to: 2000, dur: 0.3, vol: 0.12 });
       osc({ f: 100, to: 45, dur: 0.25, type: "sine", vol: 0.4, delay: 0.3 });

@@ -128,7 +128,7 @@ const M: Record<MoveId, Move> = {
     keys: [[0, JUMP], [0.25, { ...JUMP, ff: [44, 72], lean: 0.25, fh: [10, -40] }], [0.6, { ...JUMP, ff: [44, 72], lean: 0.25, fh: [10, -40] }], [1, JUMP]], word: "SPIKE" },
 };
 
-export type State = "idle" | "walk" | "crouch" | "jump" | "atk" | "stun" | "air" | "down" | "getup" | "block" | "cblock" | "bstun" | "throw" | "thrown" | "ko" | "win" | "lose";
+export type State = "idle" | "walk" | "crouch" | "jump" | "atk" | "stun" | "air" | "down" | "getup" | "block" | "cblock" | "bstun" | "throw" | "thrown" | "hold" | "held" | "roll" | "ko" | "win" | "lose";
 
 export class Fighter {
   x: number;
@@ -150,6 +150,11 @@ export class Fighter {
   juggles = 0;
   wallB = false;
   groundB = false;
+  otg = false;
+  throwDir = -1;
+  holdHits = 0;
+  kneeT = 0;
+  rollDir = 1;
   invul = 0;
   flash = 0;
   combo = 0;
@@ -239,6 +244,9 @@ export class Fighter {
     else if (st === "down") p = mix(STANCE, DOWN);
     else if (st === "getup") p = lerpPose(mix(STANCE, DOWN), STANCE, ease(Math.min(1, this.st / 0.32)));
     else if (st === "throw") p = mix(STANCE, THROWING);
+    else if (st === "hold") p = mix(STANCE, { lean: 0.38, dy: 12, fh: [34, 26], bh: [28, 34], ff: this.kneeT > 0 ? [36, 28] : [26, 68], bf: [-26, 68] });
+    else if (st === "held") p = mix(STANCE, { lean: 1.15, dy: 22, fh: [-6 + Math.sin(time * 30) * 8, 44], bh: [-22, 34 + Math.cos(time * 28) * 8], ff: [14, 68], bf: [-30, 68], tilt: 0.4 });
+    else if (st === "roll") p = mix(STANCE, { lean: 0.9, dy: 22, fh: [24, 26], bh: [12, 30], ff: [26, 38], bf: [12, 44], rot: (this.st / 0.42) * Math.PI * 2 * this.rollDir * this.face });
     else if (st === "win") p = mix(STANCE, { ...WIN, fh: [18, -66 + Math.sin(time * 8) * 6] });
     else if (st === "lose") p = mix(STANCE, { lean: 0.5, dy: 20, fh: [20, 30], bh: [10, 34] });
     else if (st === "atk" && this.move) p = sample(this.move.air ? mix(STANCE, JUMP) : STANCE, this.move.keys, Math.min(1, this.mt / this.move.dur));
@@ -308,7 +316,7 @@ export type Fx = {
   kind: "spark" | "ink" | "dust" | "word" | "ring" | "flash" | "speed" | "shock" | "ember";
   x: number; y: number; vx: number; vy: number; t: number; life: number; size?: number; color?: string; text?: string; rot?: number;
 };
-export type Ev = "light" | "heavy" | "kick" | "whoosh" | "block" | "parry" | "launch" | "bounce" | "land" | "throw" | "ko" | "round" | "fight" | "special" | "slam" | "orb" | "jump" | "win" | "perfect";
+export type Ev = "light" | "heavy" | "kick" | "whoosh" | "block" | "parry" | "grab" | "tech" | "roll" | "launch" | "bounce" | "land" | "throw" | "ko" | "round" | "fight" | "special" | "slam" | "orb" | "jump" | "win" | "perfect";
 export type Phase = "intro" | "fight" | "ko" | "roundEnd" | "over";
 type HitSpec = { dmg: number; stun: number; kb: [number, number]; launch?: boolean; knock?: boolean; heavy?: boolean; spike?: boolean; wall?: boolean; at: V; word?: string; unblockable?: boolean; kick?: boolean; low?: boolean; overhead?: boolean };
 
@@ -444,7 +452,7 @@ export class Game {
   /** Bodies push each other apart (no walking through), unless one is down, flying or teleporting. */
   private separate() {
     const [a, b] = this.f;
-    const skip = (f: Fighter) => f.state === "down" || f.state === "ko" || f.state === "thrown" || f.special?.kind === "teleport";
+    const skip = (f: Fighter) => f.state === "down" || f.state === "ko" || f.state === "thrown" || f.state === "hold" || f.state === "held" || f.state === "roll" || f.special?.kind === "teleport";
     if (skip(a) || skip(b)) return;
     if (Math.abs(a.y - b.y) > 90 * Math.max(a.s, b.s)) return;
     const min = 34 * ((a.s + b.s) / 2) * (0.6 + Math.max(a.ch.body.chest, b.ch.body.chest) / 40);
@@ -587,6 +595,62 @@ export class Game {
 
     if (f.special) this.stepSpecial(f, o, dt);
 
+    // headlock: the grabber can knee (punch) up to 3 times; after 0.6 s they throw toward the direction held
+    if (f.state === "hold") {
+      f.vx = 0;
+      f.kneeT = Math.max(0, f.kneeT - dt);
+      if (o.state !== "held") f.state = "idle";
+      else {
+        if (pP && f.holdHits < 3 && f.st > 0.08) {
+          f.holdHits++;
+          f.kneeT = 0.16;
+          const d = 3 * f.ch.power;
+          o.hp = Math.max(1, o.hp - d);
+          o.flash = 0.08;
+          f.combo++;
+          f.comboDmg += d;
+          f.comboT = 1.1;
+          this.freeze = 0.04;
+          this.shake = 5;
+          this.word(o.pts[HEAD].x, o.pts[HEAD].y - 30, "KNEE", "#fff3e2", 0.7);
+          this.emit("light");
+        }
+        if (f.st >= 0.6) this.release(f, o, back ? -1 : 1);
+      }
+    }
+    // held: press Grab within 0.6 s to break free
+    if (f.state === "held") {
+      f.vx = 0;
+      f.vy = 0;
+      f.ground = true;
+      f.face = (o.face === 1 ? -1 : 1);
+      f.x = o.x + o.face * 46 * o.s;
+      f.y = f.standY();
+      if (o.state !== "hold") f.state = "idle";
+      else if ((pT || ((pP || pK) && Math.abs(f.pressedAt.punch - f.pressedAt.kick) < 0.09)) && f.st < 0.6) this.tech(o, f);
+    }
+    // knocked down: hold left or right to roll that way (invincible), or lie there and get up
+    if (f.state === "down" && f.st > 0.15 && (inp.left || inp.right)) {
+      f.state = "roll";
+      f.st = 0;
+      f.rollDir = inp.right ? 1 : -1;
+      f.invul = 0.5;
+      f.otg = false;
+      this.emit("roll");
+    }
+    if (f.state === "roll") {
+      f.vx = f.rollDir * 340;
+      f.ground = true;
+      if (f.st > 0.42) {
+        f.state = "idle";
+        f.vx = 0;
+        f.juggles = 0;
+        f.wallB = false;
+        f.groundB = false;
+        f.invul = 0.12;
+      }
+    }
+
     if (f.state === "stun" || f.state === "bstun") {
       if (f.ground) f.vx *= 0.86;
       if (f.st >= (f.state === "bstun" ? 0.22 : f.hitT)) f.state = f.ground ? "idle" : "air";
@@ -598,6 +662,7 @@ export class Game {
     }
     if (f.state === "getup" && f.st > 0.34) {
       f.state = "idle";
+      f.otg = false;
       f.juggles = 0;
       f.wallB = false;
       f.groundB = false;
@@ -611,11 +676,21 @@ export class Game {
       // held by the thrower and swung over their head
       const u = f.st / 0.3;
       const a = Math.PI * u;
-      f.x = o.x + o.face * Math.cos(a) * 60;
-      f.y = o.y - 30 - Math.sin(a) * 70;
-      f.vx = -o.face * 560;
-      f.vy = -260;
-      f.spin = -o.face * a;
+      if (f.throwDir < 0) {
+        // over the shoulder, behind the thrower
+        f.x = o.x + o.face * Math.cos(a) * 60;
+        f.y = o.y - 30 - Math.sin(a) * 70;
+        f.vx = -o.face * 560;
+        f.vy = -260;
+        f.spin = -o.face * a;
+      } else {
+        // heaved forward
+        f.x = o.x + o.face * (46 + 60 * u);
+        f.y = o.y - 30 - Math.sin(a) * 50;
+        f.vx = o.face * 640;
+        f.vy = -380;
+        f.spin = o.face * a * 0.8;
+      }
       f.ground = false;
     } else {
       const g = f.state === "air" || f.state === "thrown" ? G * (1 + f.juggles * 0.1) : G;
@@ -626,7 +701,7 @@ export class Game {
     if (f.x < WALL_L || f.x > WALL_R) {
       const wall = f.x < WALL_L ? WALL_L : WALL_R;
       f.x = wall;
-      if ((f.state === "air" || f.state === "stun") && Math.abs(f.vx) > 380 && !f.wallB) {
+      if ((f.state === "air" || f.state === "stun" || (f.state === "thrown" && !held)) && Math.abs(f.vx) > 380 && !f.wallB) {
         f.wallB = true;
         f.vx = -f.vx * 0.42;
         f.vy = Math.min(f.vy, -520);
@@ -676,6 +751,7 @@ export class Game {
       }
     }
     if (f.state === "down") f.y = sy + 52 * f.s;
+    if (f.state === "roll") f.y = sy + 26 * f.s;
     if (f.state === "getup") f.y = sy + 52 * f.s * (1 - ease(Math.min(1, f.st / 0.32)));
 
     // ---- joints follow the pose (a little lag reads as weight)
@@ -783,8 +859,10 @@ export class Game {
     const pad = 8 * o.s * (0.6 + o.ch.body.chest / 30);
     return segs.some(([a, b], i) => segDist(pt, a, b) < r + (i === 0 ? 14 * o.s : pad));
   }
-  private hittable(o: Fighter) {
-    if (o.invul > 0 || o.state === "ko" || o.state === "thrown" || o.state === "down") return false;
+  private hittable(o: Fighter, low?: boolean) {
+    if (o.invul > 0 || o.state === "ko" || o.state === "thrown" || o.state === "held" || o.state === "roll" || o.state === "getup") return false;
+    // a knocked-down fighter can be swept once (no infinite ground loops)
+    if (o.state === "down") return !!low && !o.otg && o.st > 0.1;
     return true;
   }
 
@@ -793,7 +871,7 @@ export class Game {
       const o = this.f[1 - f.idx];
       const m = f.move;
       if (f.state !== "atk" || !m || f.hitDone || f.mt < m.a0 || f.mt > m.a1) continue;
-      if (!this.hittable(o)) continue;
+      if (!this.hittable(o, m.low)) continue;
       const ducking = o.state === "crouch" || o.state === "cblock" || (o.state === "bstun" && o.lowGuard);
       if (m.high && ducking) continue;
       const pt = f.pts[m.limb];
@@ -811,6 +889,7 @@ export class Game {
   }
 
   private land(f: Fighter, o: Fighter, h: HitSpec) {
+    const wasDown = o.state === "down";
     // block / parry: on the ground, facing the attacker, holding back (or Block); crouch-block for lows, stand for overheads
     const facing = o.face === (f.x > o.x ? 1 : -1);
     const holdBack = (o.face === 1 ? o.prev.left : o.prev.right) || o.prev.block;
@@ -849,7 +928,7 @@ export class Game {
     // damage, scaled down over a long combo
     f.combo = f.comboT > 0 ? f.combo + 1 : 1;
     const pr = Math.max(0.35, 1 - (f.combo - 1) * 0.08);
-    const dmg = h.dmg * f.ch.power * pr;
+    const dmg = h.dmg * f.ch.power * pr * (wasDown ? 0.6 : 1);
     f.comboDmg = (f.combo > 1 ? f.comboDmg : 0) + dmg;
     f.comboT = 1.1;
     o.hp = Math.max(0, o.hp - dmg);
@@ -866,7 +945,16 @@ export class Game {
     }
     const wt = 1 / o.ch.weight;
     const airborne = !o.ground || h.launch || o.state === "air";
-    if (airborne || h.knock) {
+    if (wasDown) {
+      // swept on the ground: popped up a little, lands down again
+      o.otg = true;
+      o.state = "air";
+      o.ground = false;
+      o.vy = -420;
+      o.vx = f.face * 140;
+      o.juggles++;
+      this.word(h.at.x, h.at.y - 30, "GROUND HIT", "#ffd38a", 0.7);
+    } else if (airborne || h.knock) {
       o.state = "air";
       o.ground = false;
       o.juggles++;
@@ -939,28 +1027,61 @@ export class Game {
     this.endRound(f.idx, "KO");
   }
 
+  /** Grab connects: headlock first (breakable for 0.6 s), the throw comes after. */
   private doThrow(f: Fighter, o: Fighter) {
     f.move = null;
-    f.state = "throw";
+    f.state = "hold";
     f.st = 0;
     f.vx = 0;
     f.buffered = null;
-    o.state = "thrown";
+    f.holdHits = 0;
+    f.kneeT = 0;
+    o.state = "held";
     o.st = 0;
     o.move = null;
     o.special = null;
+    o.vx = 0;
     o.juggles = 0;
+    this.word(o.x, o.y - 130, "HEADLOCK", "#fff3e2", 0.85);
+    this.emit("grab");
+    this.shake = 4;
+  }
+
+  private release(f: Fighter, o: Fighter, dir: number) {
+    f.state = "throw";
+    f.st = 0;
+    o.state = "thrown";
+    o.st = 0;
+    o.throwDir = dir;
     o.groundB = true;
     o.wallB = false;
     const dmg = 12 * f.ch.power;
     o.hp = Math.max(1, o.hp - dmg);
     f.chi = Math.min(300, f.chi + 20);
-    f.combo = 1;
-    f.comboDmg = dmg;
+    f.combo = f.comboT > 0 ? f.combo + 1 : 1;
+    f.comboDmg = (f.combo > 1 ? f.comboDmg : 0) + dmg;
     f.comboT = 1.1;
     this.word(o.x, o.y - 120, "THROW", "#fff3e2", 0.9);
     this.emit("throw");
     this.shake = 8;
+  }
+
+  /** Broke out of the headlock: both stagger apart. */
+  private tech(grabber: Fighter, victim: Fighter) {
+    grabber.state = "stun";
+    grabber.st = 0;
+    grabber.hitT = 0.32;
+    grabber.vx = -grabber.face * 320;
+    victim.state = "stun";
+    victim.st = 0;
+    victim.hitT = 0.22;
+    victim.vx = grabber.face * 320;
+    victim.ground = true;
+    this.word((grabber.x + victim.x) / 2, victim.y - 130, "BREAK!", "#7fe7ff", 1);
+    this.fx.push({ kind: "ring", x: (grabber.x + victim.x) / 2, y: victim.y - 40, vx: 0, vy: 0, t: 0, life: 0.35, size: 1.3, color: "#7fe7ff" });
+    this.slow = 0.4;
+    this.slowT = 0.2;
+    this.emit("tech");
   }
 
   // ---------------------------------------------------------------- specials
@@ -1193,9 +1314,23 @@ export class Bot {
     const L = this.level;
     this.t = [0.32, 0.2, 0.1][L] * (0.7 + Math.random() * 0.6);
     this.hold = {};
-    if (g.phase !== "fight" || me.state === "ko" || me.state === "down") return { ...NO_INPUT };
+    if (g.phase !== "fight" || me.state === "ko") return { ...NO_INPUT };
+    if (me.state === "down") {
+      if (Math.random() < [0.25, 0.5, 0.75][L]) {
+        this.hold = Math.random() < 0.6 ? this.back(me) : this.fwd(me);
+        this.t = 0.25;
+        return { ...NO_INPUT, ...this.hold };
+      }
+      return { ...NO_INPUT };
+    }
+    if (me.state === "held") {
+      if (Math.random() < [0.15, 0.4, 0.65][L]) return this.go([{ at: 0.1 + Math.random() * 0.3, inp: { throw: true } }, { at: 0.5, inp: {} }]);
+      return { ...NO_INPUT };
+    }
+    if (me.state === "hold") return this.go([{ at: 0.1, inp: { punch: true } }, { at: 0.15, inp: {} }, { at: 0.3, inp: { punch: true } }, { at: 0.35, inp: {} }, { at: 0.45, inp: Math.random() < 0.5 ? this.back(me) : this.fwd(me) }, { at: 0.75, inp: {} }]);
     const dist = Math.abs(op.x - me.x);
     const r = Math.random();
+    if (op.state === "down" && !op.otg && dist < 170 && me.ground && r < [0.2, 0.5, 0.8][L]) return this.go([{ at: 0, inp: { ...this.fwd(me) } }, { at: Math.max(0, (dist - 110) / 260), inp: { down: true } }, { at: Math.max(0, (dist - 110) / 260) + 0.03, inp: { down: true, kick: true } }, { at: Math.max(0, (dist - 110) / 260) + 0.08, inp: {} }]);
     if ((op.state === "atk" || op.special) && dist < 180 && me.ground && r < [0.12, 0.42, 0.68][L]) {
       this.hold = { ...this.back(me), down: !!op.move?.low || (op.move?.high && Math.random() < 0.3) };
       this.t = 0.3;

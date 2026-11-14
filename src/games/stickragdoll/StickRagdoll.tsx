@@ -156,7 +156,9 @@ function Moves({ k }: { k: Keys }) {
       <li><b>{k.kick}</b> spinning kick: finishes any string, bounces them off the wall</li>
       <li><b>{k.launch}</b> launcher kick, then keep hitting <b>{k.punch}</b> / <b>{k.kick}</b>: you jump after them and juggle</li>
       <li>In the air: <b>{k.punch}</b>, <b>{k.kick}</b>, and <b>{k.launch}</b> spikes them into the floor</li>
-      <li><b>{k.throw}</b> grab and throw: beats blocking</li>
+      <li><b>{k.throw}</b> grab: headlock, <b>{k.punch}</b> knees (up to 3), then you throw them toward the way you hold (forward or back). Grabs beat blocking</li>
+      <li>Caught in a headlock? Press <b>{k.throw}</b> within 0.6 s to <b>break free</b></li>
+      <li>Knocked down? Hold back or forward to <b>roll</b> away. Crouch + <b>{k.kick}</b> sweeps a fighter on the ground (once)</li>
       <li><b>Hold back</b> (away from them) to block · tap back just as a hit lands to <b>parry</b></li>
       <li><b>Crouch</b> ({k.block}) ducks high hits · crouch + back blocks low · crouch + <b>{k.punch}</b> uppercut · crouch + <b>{k.kick}</b> sweep</li>
       <li><b>{k.special}</b> when a chi bar is full: your fighter&apos;s special</li>
@@ -178,6 +180,7 @@ export default function StickRagdoll() {
   const [touch, setTouch] = useState(false);
   const [muted, setMutedState] = useState(true);
   const [tall, setTall] = useState(false);
+  const [phone, setPhone] = useState(false);
 
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -195,7 +198,10 @@ export default function StickRagdoll() {
 
   useEffect(() => {
     setMutedState(isMuted());
-    setTouch(!!window.matchMedia?.("(pointer: coarse)").matches || navigator.maxTouchPoints > 0);
+    const t = !!window.matchMedia?.("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
+    setTouch(t);
+    // two players on one phone is too cramped: that mode is for keyboards and tablets
+    if (t && Math.min(window.innerWidth, window.innerHeight) < 600) setPhone(true);
   }, []);
   useEffect(() => {
     pausedRef.current = paused;
@@ -466,7 +472,7 @@ export default function StickRagdoll() {
               {LEVELS.map((l, i) => (
                 <button key={l} type="button" className={level === i ? s.modeOn : s.mode} onClick={() => setLevel(i as 0 | 1 | 2)}>vs CPU · {l}</button>
               ))}
-              <button type="button" className={twoP ? s.modeOn : s.mode} onClick={() => setLevel(null)}>2 players · same device</button>
+              {!phone && <button type="button" className={twoP ? s.modeOn : s.mode} onClick={() => setLevel(null)}>{touch ? "2 players · same tablet" : "2 players · one keyboard"}</button>}
             </div>
             <div className={s.stages}>
               {(Object.keys(STAGES) as StageId[]).map((id) => (
