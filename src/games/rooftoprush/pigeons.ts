@@ -99,7 +99,11 @@ export class Flock {
       }
       if (!b.vis) { b.p.set(a.x, a.y, a.z); b.yaw = a.yaw; }
       b.vis = true;
-      b.p.x += (a.x - b.p.x) * k; b.p.y += (a.y - b.p.y) * k; b.p.z += (a.z - b.p.z) * k;
+      // fly toward the aim, but never faster than a pigeon can (no zipping across the screen)
+      let mx = (a.x - b.p.x) * k, my = (a.y - b.p.y) * k, mz = (a.z - b.p.z) * k;
+      const ml = Math.hypot(mx, my, mz), cap = 26 * dt;
+      if (ml > cap) { mx *= cap / ml; my *= cap / ml; mz *= cap / ml; }
+      b.p.x += mx; b.p.y += my; b.p.z += mz;
       let dy = a.yaw - b.yaw;
       while (dy > Math.PI) dy -= Math.PI * 2;
       while (dy < -Math.PI) dy += Math.PI * 2;

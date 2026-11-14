@@ -317,7 +317,11 @@ export class Race {
   }
   /** The chaser: a little slower than the runners at first, faster later, so rounds end in a few minutes. */
   chaseSpeed() {
-    return this.t < 15 ? BASE_SPEED * 0.6 : BASE_SPEED * (0.86 + Math.min(0.75, (this.t - 15) / 230));
+    const base = this.t < 15 ? BASE_SPEED * 0.6 : BASE_SPEED * (0.86 + Math.min(0.75, (this.t - 15) / 230));
+    // far behind everyone: fly faster to catch up (smoothly, never a jump)
+    const live = this.runners.filter((r) => !r.out);
+    const last = live.length ? Math.min(...live.map((r) => this.S(r))) : this.chase;
+    return base + Math.max(0, last - 45 - this.chase) * 0.6;
   }
 
   // ---- input ----
@@ -646,7 +650,7 @@ export class Race {
   private landThrow(th: Throw) {
     const by = this.runners[th.by];
     const crumbs = th.kind === "bread";
-    this.hazards.push({ kind: crumbs ? "crumbs" : "puddle", sec: th.sec, d: Math.max(0, th.d - 1.2), len: crumbs ? 2.4 : 2.2, lane: th.lane, until: this.t + (crumbs ? 8 : 6), by: th.by, born: this.t });
+    this.hazards.push({ kind: crumbs ? "crumbs" : "puddle", sec: th.sec, d: Math.max(0, th.d - 1.2), len: crumbs ? 2.4 : 2.2, lane: th.lane, until: this.t + (crumbs ? 5 : 6), by: th.by, born: this.t });
     for (const o of this.runners) {
       if (o.out || o.fall > 0 || o.id === th.by || o.sec !== th.sec || o.lane !== th.lane) continue;
       if (by.team >= 0 && o.team === by.team) continue;
@@ -719,7 +723,7 @@ export class Race {
     }
     // never further than 45 m behind the last runner, so the chase is always on
     const last = Math.min(...live.map((r) => this.S(r)));
-    this.chase = Math.max(this.chase, last - 60);
+    this.chase = Math.max(this.chase, last - 110);
     for (const r of this.runners) {
       if (r.out) continue;
       if (r.bot) this.botThink(r, dt);
@@ -792,7 +796,10 @@ export class Race {
       if (h.by === r.id && this.t - h.born < 1.5) continue;
       // crumbs and puddles were thrown forward: they never get your duo partner
       if ((h.kind === "crumbs" || h.kind === "puddle") && h.by !== r.id && r.team >= 0 && this.runners[h.by].team === r.team) continue;
-      if (h.kind === "crumbs" && r.mob <= 0) { if (r.shield > 0) { r.shield = 0; continue; } this.mobbed(r); continue; }
+      if (h.kind === "crumbs") {
+        if (h.by === r.id && r.mob <= 0) { if (r.shield > 0) { r.shield = 0; continue; } this.mobbed(r); }
+        continue;
+      }
       if (h.kind === "puddle" && r.slip <= 0) {
         if (r.shield > 0) { r.shield = 0; continue; }
         r.slip = 0.7; r.slide = 0; r.anim = { k: "slip", t: this.t }; r.ev = { t: this.t, text: "Splash! Slipping!" };

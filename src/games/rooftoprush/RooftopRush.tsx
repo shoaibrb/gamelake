@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { DROPS, THROWS, Race, Runner, Power } from "./engine";
 import { isMuted, isMusicOn, releaseMusic, requestMusic, setMusic, setMusicIntensity, setMusicTrack, setMuted, unlock } from "../shared/sfx";
 import { rooftopMusic, rrSfx } from "./audio";
+import { loadRunnerModel } from "./model";
 import { World } from "./world";
 import s from "./rooftoprush.module.css";
 
@@ -45,7 +46,6 @@ export default function RooftopRush() {
   const [count, setCount] = useState(3);
   const [runners, setRunners] = useState(6);
   const [duos, setDuos] = useState(false);
-  const [female, setFemale] = useState(false);
   const [hud, setHud] = useState<Hud | null>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
@@ -54,16 +54,19 @@ export default function RooftopRush() {
   const world = useRef<World | null>(null);
   const raf = useRef(0);
 
-  const start = useCallback(() => {
+  // the runner model loads while the menu is up
+  useEffect(() => { loadRunnerModel().catch(() => {}); }, []);
+  const start = useCallback(async () => {
     unlock();
+    try { await loadRunnerModel(); } catch { /* the runners are drawn without a body if it can't load */ }
     const seed = (Math.random() * 1e9) | 0;
-    const r = new Race({ seed, runners, names: NAMES.slice(0, runners), colors: COLORS.slice(0, runners), youIndex: 0, duos, youFemale: female });
+    const r = new Race({ seed, runners, names: NAMES.slice(0, runners), colors: COLORS.slice(0, runners), youIndex: 0, duos });
     race.current = r;
     world.current?.dispose();
     world.current = new World(canvas.current!, r, 0, /Mobi|Android/.test(navigator.userAgent) ? 0 : 1);
     setPhase("count");
     setCount(3);
-  }, [runners, duos, female]);
+  }, [runners, duos]);
 
   // own music while the game is open
   const [snd, setSnd] = useState({ sfx: false, music: false });
@@ -347,11 +350,6 @@ export default function RooftopRush() {
             <button type="button" className={!duos ? s.on : ""} onClick={() => setDuos(false)}>Solo</button>
             <button type="button" className={duos ? s.on : ""} onClick={() => { setDuos(true); if (runners % 2) setRunners(runners + 1); }}>Duos</button>
           </div>
-          <div className={s.label}>Your runner</div>
-          <div className={s.chips}>
-            <button type="button" className={!female ? s.on : ""} onClick={() => setFemale(false)}>Man</button>
-            <button type="button" className={female ? s.on : ""} onClick={() => setFemale(true)}>Woman</button>
-          </div>
           <div className={s.label}>Runners</div>
           <div className={s.chips}>
             {[2, 4, 6, 8].map((n) => (
@@ -367,7 +365,7 @@ export default function RooftopRush() {
           <ul className={s.keys}>
             <li><b>Phone</b> swipe left/right to change lane and to turn at corners, up to jump, down to slide</li>
             <li><b>Keyboard</b> ← → / A D move and turn · ↑ / W / Space jump · ↓ / S / Shift slide · Q push, boost or counter · E use power-up · R give it</li>
-            <li><b>Power-ups</b> Speed, Shield and Double Jump: use on yourself or give. Sticky Grenade and Ice Rink: drop behind you to trip whoever follows. Bread Bag and Water Balloon: throw at someone up ahead (a red ring shows where it lands, so they can dodge). Bread brings the pigeons down on whoever it hits; a balloon knocks them off balance. Throwing slows you down, and the crumbs or puddle stay on the roof in front of you. Boxes near the back of the race hold more throwables.</li>
+            <li><b>Power-ups</b> Speed, Shield and Double Jump: use on yourself or give. Sticky Grenade and Ice Rink: drop behind you to trip whoever follows. Bread Bag and Water Balloon: throw at someone up ahead (a red ring shows where it lands, so they can dodge). Bread brings the pigeons down on whoever it hits (and on you, if you run through your own crumbs); a balloon knocks them off balance and leaves a puddle. Throwing slows you down. Boxes near the back of the race hold more throwables.</li>
             <li><b>Duos</b> you and your teammate pass through each other. Get right behind them and Boost to launch them into a long leap ahead. Pushes and bumps never hit your teammate (but goo and ice they drop do). The last team still running wins.</li>
             <li><b>Push</b> next to or right behind someone, push them off balance (into an obstacle if one is there). Pushed? Counter in time and they fall instead.</li>
           </ul>
