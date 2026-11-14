@@ -9,7 +9,7 @@ export const stickragdoll: LivePlugin<LiveMatch> = {
     liveInit(now, Math.floor(rand() * 2147483646) + 1, isLiveStage(ctx?.options.stage) ? ctx.options.stage : "street", ctx?.options.weapons !== "off"),
   input: (s, seat, d) => liveInput(s, seat, d),
   tick: (s, now, _rand, ctx) => liveTick(s, now, ctx?.bots),
-  snap: (s) => liveSnap(s),
+  snap: (s, _seat, now) => liveSnap(s, now),
   result: (s) => liveResult(s),
   view: (s) => ({ score: s.wins, picks: s.picks }),
 };

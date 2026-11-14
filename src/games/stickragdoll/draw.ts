@@ -3,6 +3,27 @@ import { alleyAnimated, alleyBackline, alleyFloor, alleyForeground, alleyLayers,
 
 const INK = "#07040b";
 
+/** Words drawn on the canvas (shouts, speech bubbles, banners) are written in English by the engine and
+ *  translated here, so the online table can stay language-free. */
+let DICT: Record<string, string> = {};
+export function setRenderDict(d: Record<string, string>) {
+  DICT = d;
+}
+export function tr(s: string): string {
+  if (!s) return s;
+  const hit = DICT[s];
+  if (hit) return hit;
+  let m = /^ROUND (\d+)$/.exec(s);
+  if (m && DICT["ROUND {n}"]) return DICT["ROUND {n}"].replace("{n}", m[1]);
+  m = /^(.+) WINS$/.exec(s);
+  if (m && DICT["{name} WINS"]) return DICT["{name} WINS"].replace("{name}", m[1]);
+  m = /^(\d+) DAMAGE$/.exec(s);
+  if (m && DICT["{n} DAMAGE"]) return DICT["{n} DAMAGE"].replace("{n}", m[1]);
+  m = /^([A-Z]+)\?!$/.exec(s);
+  if (m && DICT[m[1]]) return DICT[m[1]] + "?!";
+  return s;
+}
+
 // ---------------------------------------------------------------- stages
 export type StageId = "dusk" | "moon" | "street" | "garden";
 type Pal = {
@@ -1388,7 +1409,7 @@ function fx(c: CanvasRenderingContext2D, g: Game) {
       drawBunny(c, e.x, e.y, e.rot ?? 1, u > 0.75 ? 1 - (u - 0.75) / 0.25 : 1);
     } else if (e.kind === "say") {
       // speech bubble above the head
-      const txt = e.text ?? "";
+      const txt = tr(e.text ?? "");
       const a = e.t < 0.1 ? e.t / 0.1 : u > 0.85 ? 1 - (u - 0.85) / 0.15 : 1;
       c.save();
       c.globalAlpha = a;
@@ -1425,9 +1446,10 @@ function fx(c: CanvasRenderingContext2D, g: Game) {
       c.lineJoin = "round";
       c.strokeStyle = INK;
       c.lineWidth = 8;
-      c.strokeText(e.text ?? "", 0, 0);
+      const wtxt = tr(e.text ?? "");
+      c.strokeText(wtxt, 0, 0);
       c.fillStyle = e.color ?? "#fff";
-      c.fillText(e.text ?? "", 0, 0);
+      c.fillText(wtxt, 0, 0);
       c.restore();
     }
   }
@@ -1820,12 +1842,12 @@ export function render(c: CanvasRenderingContext2D, g: Game, stage: StageId, cam
     const w = c.measureText(String(f.combo)).width;
     c.font = `800 ${big * 0.34}px 'Bricolage Grotesque', 'Arial Black', sans-serif`;
     c.fillStyle = f.ch.color;
-    c.strokeText("HITS", left ? w + 8 : -w - 8, 0);
-    c.fillText("HITS", left ? w + 8 : -w - 8, 0);
+    c.strokeText(tr("HITS"), left ? w + 8 : -w - 8, 0);
+    c.fillText(tr("HITS"), left ? w + 8 : -w - 8, 0);
     c.font = `700 ${big * 0.2}px Figtree, system-ui, sans-serif`;
     c.fillStyle = "#ffcf5a";
-    c.strokeText(`${Math.round(f.comboDmg)} DAMAGE`, 0, big * 0.32);
-    c.fillText(`${Math.round(f.comboDmg)} DAMAGE`, 0, big * 0.32);
+    c.strokeText(tr(`${Math.round(f.comboDmg)} DAMAGE`), 0, big * 0.32);
+    c.fillText(tr(`${Math.round(f.comboDmg)} DAMAGE`), 0, big * 0.32);
     c.restore();
   }
   // banner: ROUND 1, FIGHT!, K.O., winner
@@ -1847,20 +1869,21 @@ export function render(c: CanvasRenderingContext2D, g: Game, stage: StageId, cam
     c.shadowBlur = 30;
     c.strokeStyle = INK;
     c.lineWidth = size * 0.12;
-    c.strokeText(bn.text, 0, 0);
+    const btxt = tr(bn.text);
+    c.strokeText(btxt, 0, 0);
     c.shadowBlur = 0;
     const gr = c.createLinearGradient(0, -size / 2, 0, size / 2);
     gr.addColorStop(0, "#ffffff");
     gr.addColorStop(0.45, bn.color);
     gr.addColorStop(1, "#3a0006");
     c.fillStyle = gr;
-    c.fillText(bn.text, 0, 0);
+    c.fillText(btxt, 0, 0);
     if (bn.sub) {
       c.font = `800 ${size * 0.36}px 'Bricolage Grotesque', 'Arial Black', sans-serif`;
       c.lineWidth = 6;
-      c.strokeText(bn.sub, 0, size * 0.75);
+      c.strokeText(tr(bn.sub), 0, size * 0.75);
       c.fillStyle = "#ffd38a";
-      c.fillText(bn.sub, 0, size * 0.75);
+      c.fillText(tr(bn.sub), 0, size * 0.75);
     }
     c.restore();
   }
