@@ -21,9 +21,9 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 8, shots: [{ angle: 86, power: 88 }] },
-          alt: "Hole 8 of Canyon Mesas, Pinball Canyon, from above: a tilted apron at the bottom climbs onto a raised table where five red bumpers stand in front of the cup. A lime dotted line runs from the tee up the apron onto the table and stops beside the cup.",
-          caption: "Pinball Canyon on Canyon Mesas: putt firmly up the apron. A ball that stalls on the slope rolls all the way back to the tee.",
+          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
+          alt: "Hole 1 of Frost Peak, First Tracks, from above: a long snowy run from the tee down to the cup, with a speed pad just past the tee. A lime dotted line runs over the pad and down the run and stops beside the cup.",
+          caption: "First Tracks on Frost Peak: the run slopes down to the cup, so a putt that looks too soft picks up speed on the way.",
         },
         {
           type: "tip",
@@ -76,9 +76,9 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, shots: [{ angle: 259.9, power: 92.5, tone: "bad" }] },
-          alt: "Hole 4 of Canyon Mesas, Mine Cart Crossing, from above: a mine cart runs to and fro on a track across the lower level, with a raised deck and two ramps beside it. An orange dotted line runs from the tee across the track and is knocked off its line by the cart.",
-          caption: "Bad timing: the cart arrives just as the ball does. A second earlier or later gets it through, or the deck takes you over the track.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          alt: "Hole 4 of Canyon Mesas, Mine Cart Crossing, from above: a loading dock at the tee end with a gap in its kerb, and two mine carts running to and fro on tracks across the lower level. An orange dotted line drops off the dock, meets a cart on the track and is knocked back.",
+          caption: "Bad timing: a cart arrives just as the ball does. Watch both carts pass once, then putt into the gap.",
         },
         {
           type: "p",
@@ -96,7 +96,7 @@ const article: Article = {
         {
           type: "diagram",
           diagram: { kind: "lakegolf", course: "canyon", hole: 2 },
-          alt: "Hole 2 of Canyon Mesas, Switchback, from above: three long levels stepping down, joined by ramps at alternate ends, with a strip of brown gravel on the bottom level on the way to the cup.",
+          alt: "Hole 2 of Canyon Mesas, Switchback, from above: three long levels stepping down, with gaps in the kerbs at alternate ends, and a strip of brown gravel on the bottom level on the way to the cup.",
           caption: "Switchback: the gravel on the bottom level sits right on the line to the cup. Go round it, or putt firmly enough to roll straight through.",
         },
       ],
@@ -140,20 +140,20 @@ const article: Article = {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 99 }] },
-              alt: "Hole 6 of Canyon Mesas, Mesa Hop, from above: two mesas with a gravel canyon floor between them, and a speed pad and a jump ramp at the edge of the tee mesa. A lime line runs over the pad and the ramp, flies the gap in long dashes and lands on the far mesa.",
-              caption: "Full power through the speed pad and up the ramp: the ball flies the gap and lands on the far mesa.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 179.75, power: 90 }] },
+              alt: "Hole 6 of Canyon Mesas, Mesa Hop, from above: a canyon cuts the mesa in two, with a narrow plank bridge at the far end, and a speed pad and a jump ramp at the edge on the tee side. A lime line runs over the pad and the ramp, flies the canyon in long dashes and lands on the far side.",
+              caption: "Full power through the speed pad and up the ramp: the ball flies the canyon and lands on the far side.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 72, tone: "bad" }] },
-              alt: "The same hole. An orange line takes the ramp too slowly, falls short and ends on the gravel canyon floor below, marked with an orange ring.",
-              caption: "Too soft: the ball drops to the canyon floor and has to climb back up the ramp.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 179.75, power: 76, tone: "bad" }] },
+              alt: "The same hole. An orange line takes the ramp too slowly, falls short and drops into the canyon, marked with an orange ring.",
+              caption: "Too soft: the ball drops into the canyon, and you play again from the tee with a stroke added.",
             },
           ],
         },
         {
           type: "p",
-          text: "Speed pads in front of a jump are there to help: roll straight through them toward the ramp. If you're not sure you have the power, the long way down and back up is always there.",
+          text: "Speed pads in front of a jump are there to help: roll straight through them toward the ramp. If you're not sure you have the power, the narrow bridge across the canyon is always there.",
         },
       ],
     },
@@ -162,7 +162,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Every obstacle in this guide is on [Mini Golf](/games/mini-golf-game/) at GameLake, free in your browser. Pick **Canyon Mesas** for 9 puzzle holes on stacked red-rock mesas with ramps, drops, jumps, chasms, carts and bumpers, Neon City for spinners, or Lily Lake for windmills, hollow logs and ponds. Press **Teach me** and Hops plans a putt with the real physics and draws it on the course.",
+          text: "Every obstacle in this guide is on [Mini Golf](/games/mini-golf-game/) at GameLake, free in your browser. Pick **Canyon Mesas** for 9 puzzle holes on stacked red-rock mesas with drops, jumps, potholes, spinners, carts and bumpers, Neon City for spinners, or Lily Lake for windmills, hollow logs and ponds. Press **Teach me** and Hops plans a putt with the real physics and draws it on the course.",
         },
         {
           type: "p",

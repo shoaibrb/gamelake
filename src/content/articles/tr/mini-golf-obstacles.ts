@@ -22,9 +22,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 8, shots: [{ angle: 86, power: 88 }] },
-          alt: "Kanyon Tepeleri'nin 8. deliği Langırt Kanyonu, yukarıdan: alttaki eğik bir rampa, deliğin önünde beş kırmızı tamponun durduğu yükseltilmiş bir masaya çıkıyor. Açık yeşil noktalı bir çizgi başlangıçtan rampayı tırmanıp masaya çıkıyor ve deliğin yanında duruyor.",
-          caption: "Kanyon Tepeleri'nde Langırt Kanyonu: rampayı sert vur. Yokuşta duran top ta başlangıca kadar geri yuvarlanır.",
+          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
+          alt: "Buzlu Zirve'nin 1. deliği, İlk İzler, yukarıdan: tee'den deliğe inen uzun karlı bir pist, tee'nin hemen ötesinde bir hız pedi. Açık yeşil noktalı bir çizgi pedden geçip pistten iner ve deliğin yanında durur.",
+          caption: "Buzlu Zirve'de İlk İzler: pist deliğe doğru iner, yani zayıf görünen bir vuruş yolda hız kazanır.",
         },
         {
           type: "tip",
@@ -77,9 +77,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, shots: [{ angle: 259.9, power: 92.5, tone: "bad" }] },
-          alt: "Kanyon Tepeleri'nin 4. deliği Vagon Geçidi, yukarıdan: bir maden vagonu alt katı boydan boya geçen bir rayda gidip geliyor; yanında yükseltilmiş bir köprü ve iki rampa var. Turuncu noktalı bir çizgi başlangıçtan rayı geçiyor ve vagon onu çizgisinden atıyor.",
-          caption: "Kötü zamanlama: vagon topla aynı anda geliyor. Bir saniye önce ya da sonra vurursan geçer; ya da köprü seni rayın üstünden geçirir.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          alt: "Kanyon Tepeleri'nin 4. deliği, Vagon Geçidi, yukarıdan: tee tarafında kenar şeridinde boşluk olan bir yükleme rampası ve alt katta raylar üzerinde gidip gelen iki maden vagonu. Turuncu noktalı bir çizgi rampadan düşer, raydaki bir vagona çarpar ve geri savrulur.",
+          caption: "Kötü zamanlama: vagon top ile aynı anda gelir. İki vagonun bir kez geçişini izle, sonra boşluğa vur.",
         },
         {
           type: "p",
@@ -97,7 +97,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "lakegolf", course: "canyon", hole: 2 },
-          alt: "Kanyon Tepeleri'nin 2. deliği Zikzak Yol, yukarıdan: basamak basamak inen üç uzun kat, sırayla bir uçtan diğerine rampalarla bağlı; en alt katta deliğe giden yolda kahverengi bir çakıl şeridi var.",
+          alt: "Kanyon Tepeleri'nin 2. deliği, Zikzak Yol, yukarıdan: basamak basamak inen üç uzun kat, kenar şeritlerinde sırayla iki uçta boşluklar ve deliğe giderken alt katta kahverengi bir çakıl şeridi.",
           caption: "Zikzak Yol: alt kattaki çakıl tam deliğe giden çizgide. Etrafından dolaş ya da içinden dümdüz geçecek kadar sert vur.",
         },
       ],
@@ -141,20 +141,20 @@ const article: TranslatedArticle = {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 99 }] },
-              alt: "Kanyon Tepeleri'nin 6. deliği Tepe Atlayışı, yukarıdan: aralarında çakıllı bir kanyon tabanı olan iki tepe; başlangıç tepesinin kenarında bir hız pedi ve bir atlama rampası. Açık yeşil bir çizgi pedden ve rampadan geçiyor, boşluğu uzun kesiklerle uçarak aşıyor ve karşı tepeye iniyor.",
-              caption: "Hız pedinden tam güçle geçip rampaya: top boşluğu uçarak aşar ve karşı tepeye iner.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 179.75, power: 90 }] },
+              alt: "Kanyon Tepeleri'nin 6. deliği, Tepe Atlayışı, yukarıdan: tepeyi ikiye bölen bir kanyon, uzak uçta dar bir tahta köprü ve tee tarafındaki kenarda bir hız pedi ile bir atlama rampası. Açık yeşil bir çizgi pedden ve rampadan geçer, uzun kesiklerle kanyonu uçar ve karşı tarafa iner.",
+              caption: "Hız pedinden ve rampadan tam güç: top kanyonu uçar ve karşı tarafa iner.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 72, tone: "bad" }] },
-              alt: "Aynı delik. Turuncu bir çizgi rampaya çok yavaş giriyor, kısa düşüyor ve aşağıda çakıllı kanyon tabanında bitiyor; turuncu bir halkayla işaretli.",
-              caption: "Çok yumuşak: top kanyon tabanına düşer ve rampadan yeniden tırmanması gerekir.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 179.75, power: 76, tone: "bad" }] },
+              alt: "Aynı delik. Turuncu bir çizgi rampaya çok yavaş girer, kısa kalır ve turuncu bir halkayla işaretli olarak kanyona düşer.",
+              caption: "Çok yavaş: top kanyona düşer ve bir vuruş eklenerek tee'den yeniden oynarsın.",
             },
           ],
         },
         {
           type: "p",
-          text: "Atlamanın önündeki hız pedleri yardım için oradadır: rampaya doğru içlerinden dümdüz geç. Gücünden emin değilsen aşağı inip yeniden çıkan uzun yol her zaman orada.",
+          text: "Atlamanın önündeki hız pedleri yardım için oradadır: rampaya doğru içlerinden dümdüz geç. Gücünden emin değilsen kanyonun üstündeki dar köprü her zaman orada.",
         },
       ],
     },
@@ -163,7 +163,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Bu rehberdeki tüm engeller GameLake'in [Mini Golf](/tr/oyunlar/mini-golf/) oyununda, tarayıcında ücretsiz. **Kanyon Tepeleri**'ni seç: kat kat kızıl kaya tepelerde rampalar, düşüşler, atlamalar, uçurumlar, vagonlar ve tamponlarla dolu 9 bulmaca deliği. Dönen çubuklar için Neon Şehir'i, yel değirmenleri, içi boş kütükler ve göletler için Nilüfer Gölü'nü seç. **Öğret**'e bas, Hops gerçek fizikle bir vuruş planlayıp parkura çizsin.",
+          text: "Bu rehberdeki tüm engeller GameLake'in [Mini Golf](/tr/oyunlar/mini-golf/) oyununda, tarayıcında ücretsiz. **Kanyon Tepeleri**'ni seç: kat kat kızıl kaya tepelerde düşüşler, atlamalar, çukurlar, pervaneler, vagonlar ve tamponlarla dolu 9 bulmaca deliği. Dönen çubuklar için Neon Şehir'i, yel değirmenleri, içi boş kütükler ve göletler için Nilüfer Gölü'nü seç. **Öğret**'e bas, Hops gerçek fizikle bir vuruş planlayıp parkura çizsin.",
         },
         {
           type: "p",

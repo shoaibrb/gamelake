@@ -22,9 +22,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 8, shots: [{ angle: 86, power: 88 }] },
-          alt: "Dołek 8 Kanionowych Płaskowyżów, Kanion flipper, z góry: pochyła rampa na dole wiedzie na podwyższony stół, na którym przed dołkiem stoi pięć czerwonych odbijaczy. Jasnozielona kropkowana linia biegnie od startu w górę rampy na stół i zatrzymuje się obok dołka.",
-          caption: "Kanion flipper na Kanionowych Płaskowyżach: uderz mocno w górę rampy. Piłka, która stanie na zboczu, stoczy się aż do startu.",
+          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
+          alt: "Dołek 1 Mroźnego Szczytu, Pierwsze ślady, z góry: długa śnieżna trasa w dół od startu do dołka, z przyspieszaczem tuż za startem. Limonkowa kropkowana linia przechodzi przez przyspieszacz, zjeżdża trasą i zatrzymuje się obok dołka.",
+          caption: "Pierwsze ślady na Mroźnym Szczycie: trasa opada w stronę dołka, więc uderzenie, które wygląda na za słabe, po drodze nabiera prędkości.",
         },
         {
           type: "tip",
@@ -77,9 +77,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, shots: [{ angle: 259.9, power: 92.5, tone: "bad" }] },
-          alt: "Dołek 4 Kanionowych Płaskowyżów, Przejazd wagoników, z góry: wagonik jeździ tam i z powrotem po torach przecinających dolny poziom, obok jest podwyższony pomost i dwie rampy. Pomarańczowa kropkowana linia biegnie od startu przez tory i wagonik zbija ją z kursu.",
-          caption: "Zły moment: wagonik przyjeżdża razem z piłką. Sekundę wcześniej albo później i przejdzie, albo pomost przeprowadzi cię nad torami.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          alt: "Dołek 4 Kanionowych Płaskowyżów, Przejazd wagoników, z góry: rampa załadunkowa po stronie startu z przerwą w krawężniku i dwa wagoniki jeżdżące tam i z powrotem po torach na dolnym poziomie. Pomarańczowa kropkowana linia spada z rampy, trafia na wagonik na torze i odbija się do tyłu.",
+          caption: "Zły moment: wagonik dojeżdża razem z piłką. Popatrz, jak oba raz przejeżdżają, i uderz w przerwę.",
         },
         {
           type: "p",
@@ -97,7 +97,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "lakegolf", course: "canyon", hole: 2 },
-          alt: "Dołek 2 Kanionowych Płaskowyżów, Serpentyny, z góry: trzy długie poziomy schodzące stopniami, połączone rampami na zmianę na końcach, z pasem brązowego żwiru na dolnym poziomie po drodze do dołka.",
+          alt: "Dołek 2 Kanionowych Płaskowyżów, Serpentyny, z góry: trzy długie poziomy schodzące stopniami, z przerwami w krawężnikach na zmianę na obu końcach, i pas brązowego żwiru na dolnym poziomie w drodze do dołka.",
           caption: "Serpentyny: żwir na dolnym poziomie leży dokładnie na linii do dołka. Omiń go albo uderz na tyle mocno, żeby przejechać prosto.",
         },
       ],
@@ -141,20 +141,20 @@ const article: TranslatedArticle = {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 99 }] },
-              alt: "Dołek 6 Kanionowych Płaskowyżów, Skok z płaskowyżu, z góry: dwa płaskowyże ze żwirowym dnem kanionu między nimi, a na krawędzi płaskowyżu startowego przyspieszacz i skocznia. Jasnozielona linia przechodzi przez przyspieszacz i skocznię, przelatuje nad przerwą długimi kreskami i ląduje na płaskowyżu naprzeciwko.",
-              caption: "Pełna siła przez przyspieszacz i w górę skoczni: piłka przelatuje nad przerwą i ląduje na płaskowyżu naprzeciwko.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 179.75, power: 90 }] },
+              alt: "Dołek 6 Kanionowych Płaskowyżów, Skok z płaskowyżu, z góry: kanion przecina płaskowyż na dwie części, z wąskim mostkiem z desek na końcu, a przy krawędzi po stronie startu przyspieszacz i skocznia. Limonkowa linia przechodzi przez przyspieszacz i skocznię, przelatuje kanion długimi kreskami i ląduje po drugiej stronie.",
+              caption: "Pełna siła przez przyspieszacz i skocznię: piłka przelatuje kanion i ląduje po drugiej stronie.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 72, tone: "bad" }] },
-              alt: "Ten sam dołek. Pomarańczowa linia wjeżdża na skocznię za wolno, spada za krótko i kończy się na dole, na żwirowym dnie kanionu, oznaczona pomarańczowym pierścieniem.",
-              caption: "Za słabo: piłka spada na dno kanionu i musi znów wjechać po rampie.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 179.75, power: 76, tone: "bad" }] },
+              alt: "Ten sam dołek. Pomarańczowa linia wjeżdża na skocznię za wolno, nie doskakuje i wpada do kanionu, oznaczona pomarańczowym pierścieniem.",
+              caption: "Za słabo: piłka wpada do kanionu i grasz jeszcze raz od startu z doliczonym uderzeniem.",
             },
           ],
         },
         {
           type: "p",
-          text: "Przyspieszacze przed skocznią są po to, żeby pomóc: przejedź przez nie prosto w stronę rampy. Jeśli nie masz pewności, czy starczy siły, zawsze zostaje długa droga w dół i z powrotem w górę.",
+          text: "Przyspieszacze przed skocznią są po to, żeby pomóc: przejedź przez nie prosto w stronę rampy. Jeśli nie masz pewności, czy starczy siły, zawsze zostaje wąski mostek przez kanion.",
         },
       ],
     },
@@ -163,7 +163,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Wszystkie przeszkody z tego poradnika znajdziesz w [Minigolfie](/pl/gry/minigolf/) na GameLake, za darmo w przeglądarce. Wybierz **Kanionowe Płaskowyże**: 9 dołków-łamigłówek na piętrowych płaskowyżach z czerwonej skały z rampami, uskokami, skoczniami, przepaściami, wagonikami i odbijaczami, Neonowe Miasto z obrotowymi belkami albo Jezioro Lilii z wiatrakami, pustymi pniami i stawami. Naciśnij **Naucz mnie**, a Hops zaplanuje uderzenie z prawdziwą fizyką gry i narysuje je na polu.",
+          text: "Wszystkie przeszkody z tego poradnika znajdziesz w [Minigolfie](/pl/gry/minigolf/) na GameLake, za darmo w przeglądarce. Wybierz **Kanionowe Płaskowyże**: 9 dołków-łamigłówek na piętrowych płaskowyżach z czerwonej skały z uskokami, skoczniami, dziurami, obrotowymi belkami, wagonikami i odbijaczami, Neonowe Miasto z obrotowymi belkami albo Jezioro Lilii z wiatrakami, pustymi pniami i stawami. Naciśnij **Naucz mnie**, a Hops zaplanuje uderzenie z prawdziwą fizyką gry i narysuje je na polu.",
         },
         {
           type: "p",

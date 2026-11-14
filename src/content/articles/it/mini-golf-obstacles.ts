@@ -22,9 +22,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 8, shots: [{ angle: 86, power: 88 }] },
-          alt: "Buca 8 degli Altopiani del Canyon, Canyon flipper, vista dall'alto: una rampa inclinata in basso sale su un tavolo rialzato dove cinque respingenti rossi stanno davanti alla buca. Una linea tratteggiata verde lime parte dal tee, sale la rampa fino al tavolo e si ferma accanto alla buca.",
-          caption: "Canyon flipper sugli Altopiani del Canyon: tira deciso su per la rampa. Una pallina che si ferma sulla salita torna rotolando fino al tee.",
+          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
+          alt: "Buca 1 della Picco Gelato, Prime tracce, vista dall'alto: una lunga pista innevata che scende dalla partenza alla buca, con un acceleratore subito dopo la partenza. Una linea tratteggiata verde lime passa sull'acceleratore, scende lungo la pista e si ferma accanto alla buca.",
+          caption: "Prime tracce sulla Picco Gelato: la pista scende verso la buca, quindi un tiro che sembra troppo debole prende velocità strada facendo.",
         },
         {
           type: "tip",
@@ -77,9 +77,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, shots: [{ angle: 259.9, power: 92.5, tone: "bad" }] },
-          alt: "Buca 4 degli Altopiani del Canyon, Incrocio dei carrelli, vista dall'alto: un carrello da miniera va avanti e indietro su un binario che attraversa il livello basso, con una passerella rialzata e due rampe accanto. Una linea tratteggiata arancione parte dal tee, attraversa il binario e il carrello la manda fuori linea.",
-          caption: "Tempismo sbagliato: il carrello arriva insieme alla pallina. Un secondo prima o dopo e passa, oppure la passerella ti porta sopra il binario.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          alt: "Buca 4 degli Altopiani del Canyon, Incrocio dei carrelli, vista dall'alto: un molo di carico dal lato della partenza con un varco nel cordolo, e due carrelli da miniera che vanno avanti e indietro sui binari al livello di sotto. Una linea tratteggiata arancione cade dal molo, incontra un carrello sul binario e rimbalza indietro.",
+          caption: "Tempo sbagliato: il carrello arriva insieme alla pallina. Guarda passare entrambi una volta, poi tira nel varco.",
         },
         {
           type: "p",
@@ -97,7 +97,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "lakegolf", course: "canyon", hole: 2 },
-          alt: "Buca 2 degli Altopiani del Canyon, Tornanti, vista dall'alto: tre lunghi livelli che scendono a gradini, uniti da rampe alle estremità alterne, con una striscia di ghiaia marrone sul livello più basso lungo la strada per la buca.",
+          alt: "Buca 2 degli Altopiani del Canyon, Tornanti, vista dall'alto: tre lunghi livelli che scendono a gradini, con varchi nei cordoli alle estremità alterne, e una striscia di ghiaia marrone sul livello più basso verso la buca.",
           caption: "Tornanti: la ghiaia del livello più basso è proprio sulla linea per la buca. Girale intorno, o tira abbastanza forte da attraversarla dritta.",
         },
       ],
@@ -141,20 +141,20 @@ const article: TranslatedArticle = {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 99 }] },
-              alt: "Buca 6 degli Altopiani del Canyon, Salto della mesa, vista dall'alto: due altopiani con un fondo di canyon in ghiaia in mezzo, e un acceleratore e un trampolino sul bordo dell'altopiano del tee. Una linea verde lime passa sull'acceleratore e sul trampolino, vola sul vuoto a tratti lunghi e atterra sull'altopiano di fronte.",
-              caption: "Tutta forza sull'acceleratore e su per il trampolino: la pallina vola sul vuoto e atterra sull'altopiano di fronte.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 179.75, power: 90 }] },
+              alt: "Buca 6 degli Altopiani del Canyon, Salto della mesa, vista dall'alto: un canyon taglia l'altopiano in due, con uno stretto ponte di assi in fondo, e un acceleratore e un trampolino sul bordo dal lato della partenza. Una linea verde lime passa sull'acceleratore e sul trampolino, sorvola il canyon a lunghi tratti e atterra dall'altra parte.",
+              caption: "Piena potenza sull'acceleratore e sul trampolino: la pallina sorvola il canyon e atterra dall'altra parte.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 72, tone: "bad" }] },
-              alt: "La stessa buca. Una linea arancione prende il trampolino troppo piano, cade corta e finisce giù, sul fondo di ghiaia del canyon, segnata da un anello arancione.",
-              caption: "Troppo piano: la pallina cade sul fondo del canyon e deve risalire la rampa.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 179.75, power: 76, tone: "bad" }] },
+              alt: "La stessa buca. Una linea arancione prende il trampolino troppo piano, salta corto e cade nel canyon, segnata da un anello arancione.",
+              caption: "Troppo piano: la pallina cade nel canyon e rigiochi dalla partenza con un colpo in più.",
             },
           ],
         },
         {
           type: "p",
-          text: "Gli acceleratori davanti a un trampolino servono ad aiutarti: passaci sopra dritto verso la rampa. Se non sei sicuro di avere abbastanza forza, c'è sempre la strada lunga che scende e risale.",
+          text: "Gli acceleratori davanti a un trampolino servono ad aiutarti: passaci sopra dritto verso la rampa. Se non sei sicuro di avere abbastanza forza, c'è sempre lo stretto ponte sul canyon.",
         },
       ],
     },
@@ -163,7 +163,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Tutti gli ostacoli di questa guida sono nel [Minigolf](/it/giochi/minigolf/) di GameLake, gratis nel browser. Scegli **Altopiani del Canyon** per 9 buche rompicapo su altopiani di roccia rossa a più livelli, con rampe, salti nel vuoto, trampolini, burroni, carrelli e respingenti; Città Neon per le barre rotanti, oppure il Lago delle Ninfee per mulini, tronchi cavi e stagni. Premi **Insegnami** e Hops prepara un tiro con la vera fisica e lo disegna sul percorso.",
+          text: "Tutti gli ostacoli di questa guida sono nel [Minigolf](/it/giochi/minigolf/) di GameLake, gratis nel browser. Scegli **Altopiani del Canyon** per 9 buche rompicapo su altopiani di roccia rossa a più livelli, con salti nel vuoto, trampolini, buche nel terreno, girandole, carrelli e respingenti; Città Neon per le barre rotanti, oppure il Lago delle Ninfee per mulini, tronchi cavi e stagni. Premi **Insegnami** e Hops prepara un tiro con la vera fisica e lo disegna sul percorso.",
         },
         {
           type: "p",

@@ -22,9 +22,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 8, shots: [{ angle: 86, power: 88 }] },
-          alt: "Trou 8 des Mesas du Canyon, Canyon flipper, vu de dessus : une rampe inclinée en bas monte vers une table surélevée où cinq bumpers rouges se dressent devant le trou. Une ligne pointillée vert anis part du départ, monte la rampe jusqu'à la table et s'arrête près du trou.",
-          caption: "Canyon flipper, sur les Mesas du Canyon : jouez fermement vers le haut de la rampe. Une balle qui cale dans la pente redescend jusqu'au départ.",
+          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
+          alt: "Trou 1 du Pic Gelé, Premières traces, vu d'en haut : une longue piste enneigée qui descend du départ au trou, avec un accélérateur juste après le départ. Une ligne pointillée vert citron passe sur l'accélérateur, descend la piste et s'arrête à côté du trou.",
+          caption: "Premières traces sur le Pic Gelé : la piste descend vers le trou, alors un coup qui semble trop doux prend de la vitesse en chemin.",
         },
         {
           type: "tip",
@@ -77,9 +77,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, shots: [{ angle: 259.9, power: 92.5, tone: "bad" }] },
-          alt: "Trou 4 des Mesas du Canyon, Passage des wagonnets, vu de dessus : un wagonnet fait des allers-retours sur une voie qui traverse le niveau bas, avec une passerelle surélevée et deux rampes à côté. Une ligne pointillée orange part du départ, traverse la voie et le wagonnet la dévie.",
-          caption: "Mauvais timing : le wagonnet arrive en même temps que la balle. Une seconde plus tôt ou plus tard et ça passe, ou la passerelle vous fait passer au-dessus de la voie.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          alt: "Trou 4 des Mesas du Canyon, Passage des wagonnets, vu d'en haut : un quai de chargement côté départ avec une ouverture dans sa bordure, et deux wagonnets qui font l'aller-retour sur des rails au niveau du bas. Une ligne pointillée orange tombe du quai, rencontre un wagonnet sur la voie et repart en arrière.",
+          caption: "Mauvais moment : le wagonnet arrive en même temps que la balle. Regardez passer les deux une fois, puis jouez dans l'ouverture.",
         },
         {
           type: "p",
@@ -97,7 +97,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "lakegolf", course: "canyon", hole: 2 },
-          alt: "Trou 2 des Mesas du Canyon, Lacets, vu de dessus : trois longs niveaux qui descendent en escalier, reliés par des rampes à des bouts alternés, avec une bande de gravier brun sur le niveau du bas sur le chemin du trou.",
+          alt: "Trou 2 des Mesas du Canyon, Lacets, vu d'en haut : trois longs niveaux qui descendent en marches, avec des ouvertures dans les bordures aux extrémités alternées, et une bande de gravier brun au niveau du bas sur le chemin du trou.",
           caption: "Lacets : le gravier du niveau du bas est pile sur la ligne du trou. Contournez-le, ou jouez assez fort pour le traverser tout droit.",
         },
       ],
@@ -141,20 +141,20 @@ const article: TranslatedArticle = {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 99 }] },
-              alt: "Trou 6 des Mesas du Canyon, Saut de mesa, vu de dessus : deux mesas avec un fond de canyon en gravier entre elles, et un accélérateur et un tremplin au bord de la mesa de départ. Une ligne vert anis passe sur l'accélérateur et le tremplin, survole le vide en longs tirets et atterrit sur la mesa d'en face.",
-              caption: "Pleine puissance sur l'accélérateur et dans la rampe : la balle survole le vide et atterrit sur la mesa d'en face.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 179.75, power: 90 }] },
+              alt: "Trou 6 des Mesas du Canyon, Saut de mesa, vu d'en haut : un canyon coupe la mesa en deux, avec une étroite passerelle en planches au fond, et un accélérateur et un tremplin au bord côté départ. Une ligne vert citron passe sur l'accélérateur et le tremplin, survole le canyon en longs tirets et retombe de l'autre côté.",
+              caption: "Pleine puissance sur l'accélérateur et le tremplin : la balle survole le canyon et retombe de l'autre côté.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 72, tone: "bad" }] },
-              alt: "Le même trou. Une ligne orange prend le tremplin trop lentement, retombe trop court et finit en bas, sur le fond de gravier du canyon, marquée d'un anneau orange.",
-              caption: "Trop doux : la balle tombe au fond du canyon et doit remonter par la rampe.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 179.75, power: 76, tone: "bad" }] },
+              alt: "Le même trou. Une ligne orange prend le tremplin trop lentement, tombe court et plonge dans le canyon, marquée d'un anneau orange.",
+              caption: "Trop doux : la balle tombe dans le canyon, et vous rejouez depuis le départ avec un coup de plus.",
             },
           ],
         },
         {
           type: "p",
-          text: "Les accélérateurs devant un tremplin sont là pour aider : passez droit dessus vers la rampe. Si vous n'êtes pas sûr d'avoir la force, le long chemin qui descend puis remonte est toujours là.",
+          text: "Les accélérateurs devant un tremplin sont là pour aider : passez droit dessus vers la rampe. Si vous n'êtes pas sûr d'avoir la force, l'étroite passerelle qui traverse le canyon est toujours là.",
         },
       ],
     },
@@ -163,7 +163,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Tous les obstacles de ce guide sont dans le [Mini-golf](/fr/jeux/mini-golf/) de GameLake, gratuit dans votre navigateur. Choisissez **Mesas du Canyon** pour 9 trous casse-tête sur des mesas de roche rouge à plusieurs niveaux, avec rampes, chutes, tremplins, ravins, wagonnets et bumpers ; Ville Néon pour les barres qui tournent, ou le Lac aux Nénuphars pour les moulins, les troncs creux et les mares. Appuyez sur **Apprends-moi** et Hops prépare un coup avec la vraie physique et le dessine sur le parcours.",
+          text: "Tous les obstacles de ce guide sont dans le [Mini-golf](/fr/jeux/mini-golf/) de GameLake, gratuit dans votre navigateur. Choisissez **Mesas du Canyon** pour 9 trous casse-tête sur des mesas de roche rouge à plusieurs niveaux, avec chutes, tremplins, nids-de-poule, tourniquets, wagonnets et bumpers ; Ville Néon pour les barres qui tournent, ou le Lac aux Nénuphars pour les moulins, les troncs creux et les mares. Appuyez sur **Apprends-moi** et Hops prépare un coup avec la vraie physique et le dessine sur le parcours.",
         },
         {
           type: "p",

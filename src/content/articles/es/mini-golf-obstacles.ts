@@ -22,9 +22,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 8, shots: [{ angle: 86, power: 88 }] },
-          alt: "Hoyo 8 de Mesetas del Cañón, Cañón pinball, visto desde arriba: una rampa inclinada abajo sube a una mesa elevada donde cinco topes rojos esperan delante del hoyo. Una línea de puntos verde lima sale de la salida, sube por la rampa hasta la mesa y se para junto al hoyo.",
-          caption: "Cañón pinball en Mesetas del Cañón: golpea con firmeza rampa arriba. Una bola que se para en la cuesta vuelve rodando hasta la salida.",
+          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
+          alt: "Hoyo 1 de Pico Helado, Primeras huellas, visto desde arriba: una larga pista nevada que baja del tee al hoyo, con un acelerador justo después del tee. Una línea de puntos lima pasa por el acelerador, baja por la pista y se para junto al hoyo.",
+          caption: "Primeras huellas en Pico Helado: la pista baja hacia el hoyo, así que un golpe que parece flojo gana velocidad por el camino.",
         },
         {
           type: "tip",
@@ -77,9 +77,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, shots: [{ angle: 259.9, power: 92.5, tone: "bad" }] },
-          alt: "Hoyo 4 de Mesetas del Cañón, Cruce de vagonetas, visto desde arriba: una vagoneta va y viene por una vía que cruza el nivel bajo, con una plataforma elevada y dos rampas al lado. Una línea de puntos naranja sale de la salida, cruza la vía y la vagoneta la saca de su línea.",
-          caption: "Mal momento: la vagoneta llega a la vez que la bola. Un segundo antes o después pasa, o la plataforma te lleva por encima de la vía.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          alt: "Hoyo 4 de Mesetas del Cañón, Cruce de vagonetas, visto desde arriba: un muelle de carga en el lado del tee con un hueco en el bordillo, y dos vagonetas que van y vienen por vías en el nivel de abajo. Una línea de puntos naranja cae del muelle, choca con una vagoneta en la vía y sale rebotada hacia atrás.",
+          caption: "Mal momento: la vagoneta llega justo a la vez que la bola. Mira pasar las dos una vez y luego golpea hacia el hueco.",
         },
         {
           type: "p",
@@ -97,7 +97,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "lakegolf", course: "canyon", hole: 2 },
-          alt: "Hoyo 2 de Mesetas del Cañón, Curvas cerradas, visto desde arriba: tres niveles largos que bajan en escalera, unidos por rampas en extremos alternos, con una franja de grava marrón en el nivel de abajo camino del hoyo.",
+          alt: "Hoyo 2 de Mesetas del Cañón, Curvas cerradas, visto desde arriba: tres niveles largos que bajan en escalones, con huecos en el bordillo en extremos alternos, y una franja de grava marrón en el nivel de abajo camino del hoyo.",
           caption: "Curvas cerradas: la grava del nivel de abajo está justo en la línea al hoyo. Rodéala o golpea con fuerza para cruzarla recta.",
         },
       ],
@@ -141,20 +141,20 @@ const article: TranslatedArticle = {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 99 }] },
-              alt: "Hoyo 6 de Mesetas del Cañón, Salto de meseta, visto desde arriba: dos mesetas con un fondo de cañón de grava entre ellas, y un acelerador y una rampa de salto en el borde de la meseta de salida. Una línea verde lima pasa por el acelerador y la rampa, cruza el hueco a trazos largos y aterriza en la meseta de enfrente.",
-              caption: "Con toda la fuerza por el acelerador y rampa arriba: la bola cruza el hueco y aterriza en la meseta de enfrente.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 179.75, power: 90 }] },
+              alt: "Hoyo 6 de Mesetas del Cañón, Salto de meseta, visto desde arriba: un cañón parte la meseta en dos, con un puente estrecho de tablones al fondo, y un acelerador y una rampa de salto en el borde del lado del tee. Una línea lima pasa por el acelerador y la rampa, vuela el cañón en trazos largos y cae al otro lado.",
+              caption: "A toda potencia por el acelerador y la rampa: la bola vuela el cañón y cae al otro lado.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 72, tone: "bad" }] },
-              alt: "El mismo hoyo. Una línea naranja coge la rampa demasiado despacio, se queda corta y acaba abajo, en el fondo de grava del cañón, marcada con un aro naranja.",
-              caption: "Demasiado suave: la bola cae al fondo del cañón y tiene que volver a subir por la rampa.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 179.75, power: 76, tone: "bad" }] },
+              alt: "El mismo hoyo. Una línea naranja sube la rampa demasiado despacio, se queda corta y cae al cañón, marcada con un círculo naranja.",
+              caption: "Demasiado flojo: la bola cae al cañón y vuelves a jugar desde el tee con un golpe más.",
             },
           ],
         },
         {
           type: "p",
-          text: "Los aceleradores delante de un salto están para ayudar: pasa recto por ellos hacia la rampa. Si no estás seguro de tener fuerza, siempre puedes bajar y volver a subir por el camino largo.",
+          text: "Los aceleradores delante de un salto están para ayudar: pasa recto por ellos hacia la rampa. Si no estás seguro de tener fuerza, siempre tienes el puente estrecho que cruza el cañón.",
         },
       ],
     },
@@ -163,7 +163,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Todos los obstáculos de esta guía están en el [Minigolf](/es/juegos/minigolf/) de GameLake, gratis en tu navegador. Elige **Mesetas del Cañón** para jugar 9 hoyos de ingenio sobre mesetas de roca roja a varias alturas, con rampas, caídas, saltos, precipicios, vagonetas y topes; Ciudad Neón para las barras giratorias, o el Lago de los Nenúfares para molinos, troncos huecos y estanques. Pulsa **Enséñame** y Hops planea un golpe con la física real y lo dibuja en el campo.",
+          text: "Todos los obstáculos de esta guía están en el [Minigolf](/es/juegos/minigolf/) de GameLake, gratis en tu navegador. Elige **Mesetas del Cañón** para jugar 9 hoyos de ingenio sobre mesetas de roca roja a varias alturas, con caídas, saltos, baches, aspas, vagonetas y topes; Ciudad Neón para las barras giratorias, o el Lago de los Nenúfares para molinos, troncos huecos y estanques. Pulsa **Enséñame** y Hops planea un golpe con la física real y lo dibuja en el campo.",
         },
         {
           type: "p",

@@ -22,9 +22,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 8, shots: [{ angle: 86, power: 88 }] },
-          alt: "Bahn 8 der Canyon-Tafelberge, Flipper-Schlucht, von oben: Eine schräge Rampe unten führt auf einen erhöhten Tisch, auf dem fünf rote Bumper vor dem Loch stehen. Eine hellgrüne gepunktete Linie läuft vom Abschlag die Rampe hinauf auf den Tisch und bleibt neben dem Loch liegen.",
-          caption: "Flipper-Schlucht auf den Canyon-Tafelbergen: kräftig die Rampe hinauf putten. Ein Ball, der am Hang stehen bleibt, rollt bis zum Abschlag zurück.",
+          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
+          alt: "Bahn 1 von Frostgipfel, Erste Spuren, von oben: eine lange verschneite Piste vom Abschlag hinunter zum Loch, mit einem Turbofeld gleich hinter dem Abschlag. Eine hellgrüne gepunktete Linie läuft über das Turbofeld, die Piste hinunter und bleibt neben dem Loch liegen.",
+          caption: "Erste Spuren auf Frostgipfel: die Piste fällt zum Loch hin ab, also wird ein Putt, der zu sanft aussieht, unterwegs schneller.",
         },
         {
           type: "tip",
@@ -77,9 +77,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, shots: [{ angle: 259.9, power: 92.5, tone: "bad" }] },
-          alt: "Bahn 4 der Canyon-Tafelberge, Lorenkreuzung, von oben: Eine Grubenlore fährt auf einem Gleis quer über die untere Ebene hin und her, daneben ein erhöhter Steg und zwei Rampen. Eine orange gepunktete Linie läuft vom Abschlag über das Gleis und wird von der Lore abgelenkt.",
-          caption: "Schlechtes Timing: Die Lore kommt genau mit dem Ball an. Eine Sekunde früher oder später kommt er durch, oder der Steg bringt dich über das Gleis.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          alt: "Bahn 4 der Canyon-Tafelberge, Lorenkreuzung, von oben: eine Laderampe am Abschlag mit einer Lücke in ihrer Kante, und zwei Loren, die auf Gleisen über die untere Ebene hin und her fahren. Eine orange gepunktete Linie fällt von der Rampe, trifft auf dem Gleis eine Lore und prallt zurück.",
+          caption: "Schlechtes Timing: die Lore kommt genau mit dem Ball an. Sieh beiden Loren einmal zu und putte dann in die Lücke.",
         },
         {
           type: "p",
@@ -97,7 +97,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "lakegolf", course: "canyon", hole: 2 },
-          alt: "Bahn 2 der Canyon-Tafelberge, Serpentinen, von oben: drei lange Ebenen, die stufenweise abfallen, abwechselnd an den Enden durch Rampen verbunden, mit einem Streifen braunem Kies auf der untersten Ebene auf dem Weg zum Loch.",
+          alt: "Bahn 2 der Canyon-Tafelberge, Serpentinen, von oben: drei lange Ebenen, die stufenweise abfallen, mit Lücken in den Kanten an wechselnden Enden, und ein Streifen brauner Kies auf der unteren Ebene auf dem Weg zum Loch.",
           caption: "Serpentinen: Der Kies auf der untersten Ebene liegt genau auf der Linie zum Loch. Geh drum herum oder putte fest genug, um gerade durchzurollen.",
         },
       ],
@@ -141,20 +141,20 @@ const article: TranslatedArticle = {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 99 }] },
-              alt: "Bahn 6 der Canyon-Tafelberge, Tafelberg-Sprung, von oben: zwei Tafelberge mit einem Kies-Canyonboden dazwischen, ein Turbofeld und eine Schanze am Rand des Abschlag-Tafelbergs. Eine hellgrüne Linie läuft über Turbofeld und Schanze, überfliegt die Lücke in langen Strichen und landet auf dem Tafelberg gegenüber.",
-              caption: "Volle Kraft über das Turbofeld und die Schanze hinauf: Der Ball überfliegt die Lücke und landet auf dem Tafelberg gegenüber.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 179.75, power: 90 }] },
+              alt: "Bahn 6 der Canyon-Tafelberge, Tafelberg-Sprung, von oben: ein Canyon teilt den Tafelberg in zwei, mit einer schmalen Bretterbrücke am Ende, und ein Turbofeld und eine Sprungschanze am Rand auf der Abschlagseite. Eine hellgrüne Linie läuft über Turbofeld und Schanze, überfliegt den Canyon in langen Strichen und landet auf der anderen Seite.",
+              caption: "Volle Kraft über Turbofeld und Schanze: der Ball überfliegt den Canyon und landet auf der anderen Seite.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 72, tone: "bad" }] },
-              alt: "Dieselbe Bahn. Eine orange Linie nimmt die Schanze zu langsam, fällt zu kurz und endet unten auf dem Kies-Canyonboden, markiert mit einem orangen Ring.",
-              caption: "Zu sanft: Der Ball fällt auf den Canyonboden und muss die Rampe wieder hinauf.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 179.75, power: 76, tone: "bad" }] },
+              alt: "Dieselbe Bahn. Eine orange Linie nimmt die Schanze zu langsam, springt zu kurz und fällt in den Canyon, markiert mit einem orangen Ring.",
+              caption: "Zu sanft: der Ball fällt in den Canyon, und du spielst mit einem Schlag mehr noch einmal vom Abschlag.",
             },
           ],
         },
         {
           type: "p",
-          text: "Turbofelder vor einer Schanze sind zum Helfen da: Roll gerade hindurch auf die Rampe zu. Bist du nicht sicher, ob die Kraft reicht, gibt es immer noch den langen Weg hinunter und wieder hinauf.",
+          text: "Turbofelder vor einer Schanze sind zum Helfen da: Roll gerade hindurch auf die Rampe zu. Bist du nicht sicher, ob die Kraft reicht, gibt es immer noch die schmale Brücke über den Canyon.",
         },
       ],
     },
@@ -163,7 +163,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Alle Hindernisse aus diesem Ratgeber findest du in [Minigolf](/de/spiele/minigolf-spielen/) auf GameLake, kostenlos im Browser. Wähl die **Canyon-Tafelberge** für 9 Rätsel-Bahnen auf gestaffelten roten Tafelbergen mit Rampen, Abstürzen, Schanzen, Abgründen, Loren und Bumpern, Neonstadt für Drehbalken, oder den Seerosensee für Windmühlen, hohle Stämme und Teiche. Drück auf **Zeig's mir**, und Hops plant einen Putt mit der echten Physik und zeichnet ihn auf die Bahn.",
+          text: "Alle Hindernisse aus diesem Ratgeber findest du in [Minigolf](/de/spiele/minigolf-spielen/) auf GameLake, kostenlos im Browser. Wähl die **Canyon-Tafelberge** für 9 Rätsel-Bahnen auf gestaffelten roten Tafelbergen mit Abstürzen, Schanzen, Schlaglöchern, Drehbalken, Loren und Bumpern, Neonstadt für Drehbalken, oder den Seerosensee für Windmühlen, hohle Stämme und Teiche. Drück auf **Zeig's mir**, und Hops plant einen Putt mit der echten Physik und zeichnet ihn auf die Bahn.",
         },
         {
           type: "p",

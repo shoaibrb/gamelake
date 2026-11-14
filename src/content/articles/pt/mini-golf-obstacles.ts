@@ -22,9 +22,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 8, shots: [{ angle: 86, power: 88 }] },
-          alt: "Buraco 8 das Mesas do Cânion, Cânion pinball, visto de cima: uma rampa inclinada embaixo sobe até uma mesa elevada onde cinco batentes vermelhos ficam na frente do buraco. Uma linha pontilhada verde-limão sai do tee, sobe a rampa até a mesa e para ao lado do buraco.",
-          caption: "Cânion pinball nas Mesas do Cânion: tacada firme rampa acima. Uma bola que para na subida volta rolando até o tee.",
+          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
+          alt: "Buraco 1 do Pico Gelado, Primeiras trilhas, visto de cima: uma longa pista de neve que desce do tee até o buraco, com um acelerador logo depois do tee. Uma linha pontilhada lima passa pelo acelerador, desce a pista e para ao lado do buraco.",
+          caption: "Primeiras trilhas no Pico Gelado: a pista desce até o buraco, então uma tacada que parece fraca ganha velocidade no caminho.",
         },
         {
           type: "tip",
@@ -77,9 +77,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, shots: [{ angle: 259.9, power: 92.5, tone: "bad" }] },
-          alt: "Buraco 4 das Mesas do Cânion, Travessia das vagonetas, visto de cima: uma vagonete vai e volta num trilho que cruza o nível de baixo, com um deque elevado e duas rampas ao lado. Uma linha pontilhada laranja sai do tee, cruza o trilho e é tirada da linha pela vagonete.",
-          caption: "Hora errada: a vagonete chega junto com a bola. Um segundo antes ou depois e ela passa, ou o deque leva você por cima do trilho.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          alt: "Buraco 4 das Mesas do Cânion, Travessia das vagonetas, visto de cima: uma plataforma de carga no lado do tee com uma abertura no meio-fio, e dois vagonetes indo e voltando em trilhos no nível de baixo. Uma linha pontilhada laranja cai da plataforma, encontra um vagonete no trilho e é rebatida para trás.",
+          caption: "Momento errado: o vagonete chega junto com a bola. Veja os dois passarem uma vez e depois tacada na abertura.",
         },
         {
           type: "p",
@@ -97,7 +97,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "lakegolf", course: "canyon", hole: 2 },
-          alt: "Buraco 2 das Mesas do Cânion, Zigue-zague, visto de cima: três níveis compridos que descem em degraus, ligados por rampas em pontas alternadas, com uma faixa de cascalho marrom no nível de baixo a caminho do buraco.",
+          alt: "Buraco 2 das Mesas do Cânion, Zigue-zague, visto de cima: três níveis compridos descendo em degraus, com aberturas no meio-fio em pontas alternadas, e uma faixa de cascalho marrom no nível de baixo a caminho do buraco.",
           caption: "Zigue-zague: o cascalho do nível de baixo fica bem na linha do buraco. Contorne ou taque firme para passar reto por ele.",
         },
       ],
@@ -141,20 +141,20 @@ const article: TranslatedArticle = {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 99 }] },
-              alt: "Buraco 6 das Mesas do Cânion, Salto de mesa, visto de cima: duas mesas com um fundo de cânion de cascalho entre elas, e um acelerador e uma rampa de salto na borda da mesa do tee. Uma linha verde-limão passa pelo acelerador e pela rampa, cruza o vão em traços longos e pousa na mesa da frente.",
-              caption: "Força total pelo acelerador e rampa acima: a bola cruza o vão e pousa na mesa da frente.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 179.75, power: 90 }] },
+              alt: "Buraco 6 das Mesas do Cânion, Salto de mesa, visto de cima: um cânion corta a mesa em duas, com uma ponte estreita de tábuas no fundo, e um acelerador e uma rampa de salto na beirada do lado do tee. Uma linha lima passa pelo acelerador e pela rampa, voa o cânion em traços longos e cai do outro lado.",
+              caption: "Força total pelo acelerador e pela rampa: a bola voa o cânion e cai do outro lado.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 72, tone: "bad" }] },
-              alt: "O mesmo buraco. Uma linha laranja pega a rampa devagar demais, cai antes e termina lá embaixo, no fundo de cascalho do cânion, marcada com um anel laranja.",
-              caption: "Fraco demais: a bola cai no fundo do cânion e precisa subir a rampa de novo.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 179.75, power: 76, tone: "bad" }] },
+              alt: "O mesmo buraco. Uma linha laranja sobe a rampa devagar demais, fica curta e cai no cânion, marcada com um anel laranja.",
+              caption: "Fraco demais: a bola cai no cânion e você joga de novo do tee com uma tacada a mais.",
             },
           ],
         },
         {
           type: "p",
-          text: "Os aceleradores na frente de um salto estão lá para ajudar: passe reto por eles em direção à rampa. Se não tiver certeza de que tem força, o caminho longo descendo e subindo de novo está sempre lá.",
+          text: "Os aceleradores na frente de um salto estão lá para ajudar: passe reto por eles em direção à rampa. Se não tiver certeza de que tem força, a ponte estreita sobre o cânion está sempre lá.",
         },
       ],
     },
@@ -163,7 +163,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Todos os obstáculos deste guia estão no [Mini Golf](/pt/jogos/mini-golf/) do GameLake, grátis no navegador. Escolha **Mesas do Cânion** para 9 buracos de quebra-cabeça em mesas de rocha vermelha em vários níveis, com rampas, quedas, saltos, precipícios, vagonetes e batentes; a Cidade Neon para as barras giratórias, ou o Lago das Vitórias-régias para moinhos, troncos ocos e lagos. Toque em **Me ensina** e o Hops planeja uma tacada com a física real e desenha no campo.",
+          text: "Todos os obstáculos deste guia estão no [Mini Golf](/pt/jogos/mini-golf/) do GameLake, grátis no navegador. Escolha **Mesas do Cânion** para 9 buracos de quebra-cabeça em mesas de rocha vermelha em vários níveis, com quedas, saltos, buracos, hélices, vagonetes e batentes; a Cidade Neon para as barras giratórias, ou o Lago das Vitórias-régias para moinhos, troncos ocos e lagos. Toque em **Me ensina** e o Hops planeja uma tacada com a física real e desenha no campo.",
         },
         {
           type: "p",
