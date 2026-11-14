@@ -154,6 +154,20 @@ function grassTex(a: string, b: string, vertical = false): { map: THREE.CanvasTe
   return { map, bump };
 }
 
+/** Box UVs in world units (one texture tile per `tile` units on every face), so a texture keeps its scale on any size. */
+function worldUV(g: THREE.BoxGeometry, tile: number) {
+  const pos = g.attributes.position;
+  const nrm = g.attributes.normal;
+  const uv = g.attributes.uv;
+  for (let i = 0; i < uv.count; i++) {
+    const ax = Math.abs(nrm.getX(i));
+    const ay = Math.abs(nrm.getY(i));
+    const [u, v] = ax > 0.5 ? [pos.getZ(i), pos.getY(i)] : ay > 0.5 ? [pos.getX(i), pos.getZ(i)] : [pos.getX(i), pos.getY(i)];
+    uv.setXY(i, u / tile, v / tile);
+  }
+  uv.needsUpdate = true;
+}
+
 /** A tiny deterministic random for the scenery. */
 function rnd(seed: number) {
   let s = seed >>> 0 || 1;
@@ -796,7 +810,7 @@ export class LakeScene {
       const bump = hd.bump.clone();
       for (const t of [map, bump]) {
         t.wrapS = t.wrapT = THREE.RepeatWrapping;
-        t.repeat.set(1.2, 0.5);
+        t.repeat.set(1.2, 0.75);
         t.needsUpdate = true;
       }
       this.kerbM = new THREE.MeshStandardMaterial({ map, bumpMap: bump, bumpScale: 2, roughness: 0.95, side: THREE.DoubleSide });
@@ -1729,10 +1743,15 @@ export class LakeScene {
       const g = new THREE.Group();
       // Hedgerow Park's maze walls are clipped hedges, taller than a block
       const bh = this.theme === "garden" ? 0.75 : 0.55;
-      const body = new THREE.Mesh(new THREE.BoxGeometry(bk.hx * 2, bh, bk.hy * 2), this.mats.block);
+      const bg = new THREE.BoxGeometry(bk.hx * 2, bh, bk.hy * 2);
+      // texture by size (a long hedge repeats its leaves, never stretches them)
+      if (this.theme === "garden") worldUV(bg, 0.9);
+      const body = new THREE.Mesh(bg, this.mats.block);
       body.position.y = bh / 2;
       body.castShadow = this.theme === "garden";
-      const top = new THREE.Mesh(new THREE.BoxGeometry(bk.hx * 2 + 0.02, 0.08, bk.hy * 2 + 0.02), this.mats.blockTop);
+      const tg = new THREE.BoxGeometry(bk.hx * 2 + 0.02, 0.08, bk.hy * 2 + 0.02);
+      if (this.theme === "garden") worldUV(tg, 0.9);
+      const top = new THREE.Mesh(tg, this.mats.blockTop);
       top.position.y = bh;
       g.add(body, top);
       g.rotation.y = Math.atan2(uy, ux);
@@ -1914,9 +1933,9 @@ export class LakeScene {
     const N = 256;
     const leaves: [number, number, number, number][] = [];
     const r = rnd(31);
-    for (let k = 0; k < 2600; k++) leaves.push([r() * N, r() * N, 2 + r() * 4, r()]);
+    for (let k = 0; k < 9000; k++) leaves.push([r() * N, r() * N, 1 + r() * 2.2, r()]);
     const paint = (g: CanvasRenderingContext2D, bump: boolean) => {
-      g.fillStyle = bump ? "#606060" : "#2f6a25";
+      g.fillStyle = bump ? "#404040" : "#1f4d18";
       g.fillRect(0, 0, N, N);
       for (const [x, y, rr, v] of leaves) {
         g.fillStyle = bump ? `rgba(255,255,255,${0.25 + v * 0.5})` : v < 0.3 ? "#245a1c" : v < 0.6 ? "#3c7d2c" : v < 0.85 ? "#4f9436" : "#6aab47";

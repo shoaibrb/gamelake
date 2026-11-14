@@ -69,7 +69,7 @@ export const LAKE_DAILY_FROM = "2026-11-11";
  * From this day the Daily is on Hedgerow Park (6 of its 9 holes); before it, Lily Lake's old 18 holes as they were, so
  * a day's Daily never changes mid-day when the course is swapped.
  */
-export const GARDEN_DAILY_FROM = "2026-11-17";
+export const GARDEN_DAILY_FROM = "2026-11-16";
 const oldDaily = (day = todayKey()) => day < GARDEN_DAILY_FROM;
 const MAX_STROKES: Record<LakeMode, number> = {
   easy: 8,
