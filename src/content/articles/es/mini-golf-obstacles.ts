@@ -21,12 +21,6 @@ const article: TranslatedArticle = {
           text: "La cuesta es el obstáculo más común y el más fácil de calcular mal. Cuesta arriba la bola pierde velocidad, cuesta abajo la gana, y nunca se queda quieta en una pendiente: un golpe que se para a mitad de subida vuelve rodando hasta abajo. Un cuenco que baja hacia el hoyo hace lo contrario y lo empuja todo hacia él.",
         },
         {
-          type: "diagram",
-          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
-          alt: "Hoyo 1 de Pico Helado, Primeras huellas, visto desde arriba: una larga pista nevada que baja del tee al hoyo, con un acelerador justo después del tee. Una línea de puntos lima pasa por el acelerador, baja por la pista y se para junto al hoyo.",
-          caption: "Primeras huellas en Pico Helado: la pista baja hacia el hoyo, así que un golpe que parece flojo gana velocidad por el camino.",
-        },
-        {
           type: "tip",
           text: "Golpea más fuerte de lo que parece cuesta arriba y más suave cuesta abajo. Si una rampa sube a un terreno más alto, asegúrate de que la bola llegue arriba: si se para en la rampa, vuelve a tus pies.",
         },

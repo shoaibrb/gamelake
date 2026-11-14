@@ -21,12 +21,6 @@ const article: TranslatedArticle = {
           text: "A ladeira é o obstáculo mais comum e o mais fácil de calcular errado. Subindo, a bola perde velocidade; descendo, ganha, e ela nunca fica parada numa inclinação: uma tacada que para no meio da subida volta rolando até embaixo. Uma tigela que desce até o buraco faz o contrário e puxa tudo para ele.",
         },
         {
-          type: "diagram",
-          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
-          alt: "Buraco 1 do Pico Gelado, Primeiras trilhas, visto de cima: uma longa pista de neve que desce do tee até o buraco, com um acelerador logo depois do tee. Uma linha pontilhada lima passa pelo acelerador, desce a pista e para ao lado do buraco.",
-          caption: "Primeiras trilhas no Pico Gelado: a pista desce até o buraco, então uma tacada que parece fraca ganha velocidade no caminho.",
-        },
-        {
           type: "tip",
           text: "Bata mais forte do que parece subindo e mais fraco descendo. Se uma rampa sobe para um terreno mais alto, garanta que a bola chegue lá em cima: se ela parar na rampa, volta para os seus pés.",
         },

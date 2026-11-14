@@ -21,12 +21,6 @@ const article: TranslatedArticle = {
           text: "La pente est l'obstacle le plus courant et le plus facile à mal juger. En montée la balle perd de la vitesse, en descente elle en gagne, et elle ne s'arrête jamais sur une pente : un coup qui s'arrête à mi-montée redescend jusqu'en bas. Un bol qui descend vers le trou fait l'inverse et attire tout vers lui.",
         },
         {
-          type: "diagram",
-          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
-          alt: "Trou 1 du Pic Gelé, Premières traces, vu d'en haut : une longue piste enneigée qui descend du départ au trou, avec un accélérateur juste après le départ. Une ligne pointillée vert citron passe sur l'accélérateur, descend la piste et s'arrête à côté du trou.",
-          caption: "Premières traces sur le Pic Gelé : la piste descend vers le trou, alors un coup qui semble trop doux prend de la vitesse en chemin.",
-        },
-        {
           type: "tip",
           text: "Jouez plus fort que vous ne le pensez en montée et plus doucement en descente. Si une rampe monte vers un terrain plus haut, assurez-vous que la balle arrive en haut : si elle cale sur la rampe, elle revient à vos pieds.",
         },

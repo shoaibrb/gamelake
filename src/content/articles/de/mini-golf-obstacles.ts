@@ -21,12 +21,6 @@ const article: TranslatedArticle = {
           text: "Der Hang ist das häufigste Hindernis und am leichtesten falsch einzuschätzen. Bergauf verliert der Ball Tempo, bergab gewinnt er welches, und am Hang bleibt er nie liegen: Ein Putt, der auf halber Höhe stehen bleibt, rollt ganz zurück. Eine Schüssel, die zum Loch hin abfällt, macht das Gegenteil und zieht alles zum Loch.",
         },
         {
-          type: "diagram",
-          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
-          alt: "Bahn 1 von Frostgipfel, Erste Spuren, von oben: eine lange verschneite Piste vom Abschlag hinunter zum Loch, mit einem Turbofeld gleich hinter dem Abschlag. Eine hellgrüne gepunktete Linie läuft über das Turbofeld, die Piste hinunter und bleibt neben dem Loch liegen.",
-          caption: "Erste Spuren auf Frostgipfel: die Piste fällt zum Loch hin ab, also wird ein Putt, der zu sanft aussieht, unterwegs schneller.",
-        },
-        {
           type: "tip",
           text: "Bergauf fester schlagen, als es sich richtig anfühlt, bergab sanfter. Führt eine Rampe auf höheres Gelände, sorg dafür, dass der Ball oben ankommt: Bleibt er auf der Rampe stehen, rollt er zu deinen Füßen zurück.",
         },

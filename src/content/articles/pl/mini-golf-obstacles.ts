@@ -21,12 +21,6 @@ const article: TranslatedArticle = {
           text: "Zbocze to najczęstsza przeszkoda i najłatwiej je źle ocenić. Pod górę piłka traci prędkość, z górki ją zyskuje i nigdy nie zatrzymuje się na pochyłości: uderzenie, które stanie w połowie podjazdu, stoczy się na sam dół. Misa opadająca do dołka działa odwrotnie i ściąga wszystko do środka.",
         },
         {
-          type: "diagram",
-          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
-          alt: "Dołek 1 Mroźnego Szczytu, Pierwsze ślady, z góry: długa śnieżna trasa w dół od startu do dołka, z przyspieszaczem tuż za startem. Limonkowa kropkowana linia przechodzi przez przyspieszacz, zjeżdża trasą i zatrzymuje się obok dołka.",
-          caption: "Pierwsze ślady na Mroźnym Szczycie: trasa opada w stronę dołka, więc uderzenie, które wygląda na za słabe, po drodze nabiera prędkości.",
-        },
-        {
           type: "tip",
           text: "Pod górę uderzaj mocniej, niż ci się wydaje, a z górki delikatniej. Jeśli rampa prowadzi na wyższy teren, upewnij się, że piłka wjedzie na górę: jeśli stanie na rampie, wróci ci pod nogi.",
         },

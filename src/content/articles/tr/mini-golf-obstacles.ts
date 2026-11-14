@@ -21,12 +21,6 @@ const article: TranslatedArticle = {
           text: "Yokuş en yaygın engel ve yanlış hesaplaması en kolay olanı. Yokuş yukarı top hız kaybeder, yokuş aşağı hız kazanır ve eğimde asla durmaz: yokuşun yarısında duran bir vuruş en alta kadar geri yuvarlanır. Deliğe doğru alçalan bir çanak ise tam tersini yapar ve her şeyi deliğe çeker.",
         },
         {
-          type: "diagram",
-          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
-          alt: "Buzlu Zirve'nin 1. deliği, İlk İzler, yukarıdan: tee'den deliğe inen uzun karlı bir pist, tee'nin hemen ötesinde bir hız pedi. Açık yeşil noktalı bir çizgi pedden geçip pistten iner ve deliğin yanında durur.",
-          caption: "Buzlu Zirve'de İlk İzler: pist deliğe doğru iner, yani zayıf görünen bir vuruş yolda hız kazanır.",
-        },
-        {
           type: "tip",
           text: "Yokuş yukarı içinden geldiğinden sert, yokuş aşağı daha yumuşak vur. Bir rampa daha yüksek bir zemine çıkıyorsa topun tepeye ulaştığından emin ol: rampada duran top ayağının dibine geri gelir.",
         },

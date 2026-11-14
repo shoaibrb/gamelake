@@ -21,12 +21,6 @@ const article: TranslatedArticle = {
           text: "La pendenza è l'ostacolo più comune e il più facile da sbagliare. In salita la pallina perde velocità, in discesa ne guadagna, e non si ferma mai su un pendio: un tiro che si ferma a metà salita torna giù fino in fondo. Una conca che scende verso la buca fa il contrario e tira tutto verso di essa.",
         },
         {
-          type: "diagram",
-          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
-          alt: "Buca 1 della Picco Gelato, Prime tracce, vista dall'alto: una lunga pista innevata che scende dalla partenza alla buca, con un acceleratore subito dopo la partenza. Una linea tratteggiata verde lime passa sull'acceleratore, scende lungo la pista e si ferma accanto alla buca.",
-          caption: "Prime tracce sulla Picco Gelato: la pista scende verso la buca, quindi un tiro che sembra troppo debole prende velocità strada facendo.",
-        },
-        {
           type: "tip",
           text: "In salita tira più forte di quanto ti sembri giusto, in discesa più piano. Se una rampa sale su un terreno più alto, assicurati che la pallina arrivi in cima: se si ferma sulla rampa, torna ai tuoi piedi.",
         },

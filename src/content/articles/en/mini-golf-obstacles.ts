@@ -20,12 +20,6 @@ const article: Article = {
           text: "A slope is the most common obstacle and the easiest to misjudge. Uphill eats speed, downhill adds it, and a ball never rests on a slope: a putt that stops halfway up rolls all the way back. A bowl that slopes down into the cup does the opposite and pulls everything toward the hole.",
         },
         {
-          type: "diagram",
-          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
-          alt: "Hole 1 of Frost Peak, First Tracks, from above: a long snowy run from the tee down to the cup, with a speed pad just past the tee. A lime dotted line runs over the pad and down the run and stops beside the cup.",
-          caption: "First Tracks on Frost Peak: the run slopes down to the cup, so a putt that looks too soft picks up speed on the way.",
-        },
-        {
           type: "tip",
           text: "Putt harder than feels right going uphill and softer going downhill. If a ramp climbs onto higher ground, make sure the ball gets over the top: one that stalls on the ramp comes back to your feet.",
         },
