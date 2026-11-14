@@ -5,7 +5,7 @@
  * (offline "vs Hops" party), so it is deterministic: no Math.random, its own seeded generator (`rs`), whole
  * ticks, and everything in plain JSON so the table can save it.
  */
-import { LILY_LAKE } from "./course";
+import { HEDGEROW_PARK } from "./hedgerowPark";
 import { COURSES, isCourse, type CourseId } from "./courses";
 import { bestShot, distField, type Field } from "./brain";
 import {
@@ -27,7 +27,7 @@ import {
   type Item,
 } from "./engine";
 
-export const COURSE: Hole[] = LILY_LAKE;
+export const COURSE: Hole[] = HEDGEROW_PARK;
 /** The holes of a party's course (Lily Lake unless it says otherwise). */
 export const courseOf = (p: { c?: CourseId }): Hole[] => COURSES[isCourse(p.c) ? p.c : "lily"].holes;
 export const PARTY_MAX = 8;
@@ -40,11 +40,12 @@ export const holeSeconds = (par: number) => 45 + 15 * par;
 const FREEZE_S = 6;
 const FOG_S = 10;
 const GUST_V = 2.6;
+const TINY_S = 12;
 const E_BALL = 0.92;
 
-export type Sabotage = "freeze" | "gust" | "fog" | "swap";
+export type Sabotage = "freeze" | "gust" | "fog" | "swap" | "mud" | "tiny";
 export type PItem = Item | Sabotage;
-export const SABOTAGE: Sabotage[] = ["freeze", "gust", "fog", "swap"];
+export const SABOTAGE: Sabotage[] = ["freeze", "gust", "fog", "swap", "mud", "tiny"];
 /** Items armed for the next putt (the others are used straight away). */
 export const ARMED: PItem[] = ["ghost", "magnet", "sticky"];
 const BAG = 3;
@@ -69,6 +70,10 @@ export type PBall = {
   /** Ticks until which the ball can't be putted (Freeze) / the aim arrow is hidden (Fog). */
   frozen: number;
   fog: number;
+  /** Mud: the next putt dies quickly (it rolls as if Sticky). */
+  mud: boolean;
+  /** Tiny Cup: until this tick the cup is small for this ball. */
+  tiny: number;
   /** Bots: the tick they putt at. */
   botAt: number;
 };
@@ -185,6 +190,8 @@ function setHole(p: Party) {
       took: false,
       frozen: 0,
       fog: 0,
+      mud: false,
+      tiny: 0,
       botAt: -1,
     };
   });
@@ -197,7 +204,11 @@ export function shoot(p: Party, s: number, a: number, pw: number, item: PItem | 
   const shot = { a: Math.round(a), p: Math.round(pw), t: p.tick };
   if (!validShot(shot)) return false;
   let it: Item | null = null;
-  if (item) {
+  if (b.mud) {
+    // muddy: this putt dies quickly, whatever was armed (that item stays in the bag)
+    it = "sticky";
+    b.mud = false;
+  } else if (item) {
     const k = b.items.indexOf(item);
     if (k < 0 || !ARMED.includes(item)) return false;
     b.items.splice(k, 1);
@@ -206,6 +217,7 @@ export function shoot(p: Party, s: number, a: number, pw: number, item: PItem | 
   b.from = { x: b.x, y: b.y, cur: b.cur };
   b.cur++;
   b.roll = launch(b.x, b.y, { ...shot, item: it }, b.took, holeOf(p));
+  if (b.tiny > p.tick) b.roll.small = true;
   b.shot = true;
   b.rest = null;
   b.armed = null;
@@ -254,6 +266,15 @@ export function playItem(p: Party, s: number, item: PItem): boolean {
   } else if (item === "fog") {
     if (!rivals.length) return false;
     for (const { r } of rivals) r.fog = p.tick + FOG_S * HZ;
+  } else if (item === "mud") {
+    if (!rivals.length) return false;
+    for (const { r } of rivals) r.mud = true;
+  } else if (item === "tiny") {
+    if (!rivals.length) return false;
+    for (const { r } of rivals) {
+      r.tiny = p.tick + TINY_S * HZ;
+      if (r.roll) r.roll.small = true;
+    }
   } else if (item === "swap") {
     // swap with the still rival nearest the cup, if they're nearer than me
     if (b.roll) return false;
@@ -288,7 +309,7 @@ function grant(p: Party, s: number) {
   const b = p.balls[s];
   // the party pool has the sabotage items too
   const r = rnd(p);
-  const it: PItem = r < 0.13 ? "ghost" : r < 0.27 ? "magnet" : r < 0.37 ? "sticky" : r < 0.46 ? "mulligan" : r < 0.62 ? "freeze" : r < 0.78 ? "gust" : r < 0.9 ? "fog" : "swap";
+  const it: PItem = r < 0.12 ? "ghost" : r < 0.24 ? "magnet" : r < 0.32 ? "sticky" : r < 0.4 ? "mulligan" : r < 0.52 ? "freeze" : r < 0.64 ? "gust" : r < 0.74 ? "fog" : r < 0.83 ? "swap" : r < 0.92 ? "mud" : "tiny";
   if (b.items.length >= BAG) {
     note(p, s, "full");
     return;
@@ -560,8 +581,8 @@ export type PartySnap = {
   /** Per seat: x, y, height, flags (1 moving, 2 done, 4 holed, 8 frozen, 16 ghost ball), strokes this hole. */
   b: number[][];
   st: number[][];
-  /** My bag, armed item, fogged until. */
-  my: { items: PItem[]; armed: PItem | null; fog: number } | null;
+  /** My bag, armed item, fogged until, muddy next putt, small cup until. */
+  my: { items: PItem[]; armed: PItem | null; fog: number; mud?: boolean; tiny?: number } | null;
   ev: PEv[];
 };
 
@@ -581,7 +602,7 @@ export function partySnap(p: Party, seat: number, evFrom = 0): PartySnap {
       return [Math.round(q.x * 1000) / 1000, Math.round(q.y * 1000) / 1000, Math.round((heightAt(h, q.x, q.y) + (b.roll ? ballLift(h, b.roll) : rampLift(h, q.x, q.y))) * 1000) / 1000, f, b.cur];
     }),
     st: p.strokes,
-    my: me ? { items: me.items, armed: me.armed, fog: me.fog } : null,
+    my: me ? { items: me.items, armed: me.armed, fog: me.fog, mud: me.mud, tiny: me.tiny } : null,
     ev: p.ev.filter((e) => e.id > evFrom),
   };
 }

@@ -197,6 +197,13 @@ roll past the arrow tip), Medium (arrow with power colours), Hard (`HARD_COURSE`
 picked up after 6); same holes and pars, `scene.setCourse` swaps the timings. The old 2D game is gone (Nov 2026: its
 engine, holes, drawing, Teach me and `GolfDiagram` were deleted; `lake/dmath.ts` keeps the exact sin/cos). `MiniGolf.tsx` only
 switches between Lake and Party.
+Hedgerow Park (`hedgerowPark.ts`, 15 Nov 2026, preview branch `hedgerow`; Shoaib: "lots of hedge mazes and obstacles") replaces Lily Lake: the course
+id stays "lily" (saves `garden9`, links, online tables), theme "garden" in `scene.ts` (raised lawns on dry-stone terraces over a meadow, clipped-hedge
+borders and maze walls `hedge()`, flower beds for sand `flowerBed()`, blue sprinkler spinners, mower skin, trees/bushes/flowers `buildGardenScenery`),
+names in `lt.garden` (8 locales; `lt.course`/`lt.holes` stay Lily Lake's for its last Dailies). The Daily switches to Hedgerow Park on
+`GARDEN_DAILY_FROM` (6 of 9 holes, a shuffled walk of all 84 picks); before that day it's still Lily Lake's old holes. Guide diagrams with
+course "lily" still draw the old Lily Lake (`LILY_LAKE` in LakeGolfDiagram). Party sabotages Mud (rivals' next putt is Sticky) and Tiny
+Cup (cup ×0.55 for rivals for 12 s, `BallState.small`, `setCupScale`).
 Courses (`courses.ts`, Nov 2026): Lily Lake, Neon City (`neonCity.ts`: since 14 Nov 2026 (preview branch `neon-maze`) 9 maze holes on the same
 plans as Canyon Mesas (`place` + `walls` in canyonMesas.ts, all turns 0 so laser bars (log movers) slide along their length), saves `neon9`,
 pink/cyan glowing kerbs, no walkways; theme "neon" in `scene.ts`: night grid floor, far skyline, soft glow, no bloom), Canyon Mesas and Frost Peak (below). The pick is remembered (`coursePref.ts`, switch under the game), each course has its own

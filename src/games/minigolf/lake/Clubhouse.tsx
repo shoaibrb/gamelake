@@ -13,10 +13,10 @@ import type { LakeStrings } from "./strings";
 import s from "./lake.module.css";
 
 /** The hole on each card: one that shows what the course is about. */
-const SHOW: Record<CourseId, number> = { lily: 13, neon: 1, canyon: 1, frost: 6 };
+const SHOW: Record<CourseId, number> = { lily: 2, neon: 1, canyon: 1, frost: 6 };
 
 const LOOK: Record<CourseId, { bg: string; rail: string; edge: string; felt: string; ice: string; cut: string; dot: string }> = {
-  lily: { bg: "linear-gradient(140deg,#8fe3f5 0%,#1f8fc0 100%)", rail: "#fff1d6", edge: "#d9a46b", felt: "#5fd04f", ice: "#8fd3e6", cut: "#2bb3d6", dot: "#2f8f3a" },
+  lily: { bg: "linear-gradient(140deg,#b8e28a 0%,#3f7a2c 100%)", rail: "#2f6a25", edge: "#1f4a18", felt: "#6fcd55", ice: "#8fd3e6", cut: "#5a3d24", dot: "#d8452f" },
   neon: { bg: "linear-gradient(140deg,#2a1757 0%,#07081c 75%)", rail: "#25e6ff", edge: "#25e6ff", felt: "#1b2a5e", ice: "#3a5aa8", cut: "#07081c", dot: "#ff3db8" },
   canyon: { bg: "linear-gradient(140deg,#f0a066 0%,#9c3f22 100%)", rail: "#f0d2ab", edge: "#9c4426", felt: "#79ad4f", ice: "#8fd3e6", cut: "#5a2414", dot: "#a94a2a" },
   frost: { bg: "linear-gradient(140deg,#f2f7fc 0%,#7f97b2 100%)", rail: "#ffffff", edge: "#566476", felt: "#dceaf6", ice: "#9fd8ee", cut: "#3c4858", dot: "#2f7fb8" },

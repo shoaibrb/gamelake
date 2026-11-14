@@ -65,7 +65,7 @@ export type P = { x: number; y: number };
 /** A windmill across the fairway: `deg` is the way the fairway runs through it; the sails sweep the gap. */
 export type Mill = { x: number; y: number; deg: number; span: number; gap?: number; period: number; phase?: number };
 /** A log sliding to and fro between a and b (half sizes hx, hy, axis-aligned). */
-export type Mover = { a: P; b: P; hx: number; hy: number; period: number; phase?: number; skin?: "log" | "weed" | "cart" | "boulder" | "sled" | "snowball" };
+export type Mover = { a: P; b: P; hx: number; hy: number; period: number; phase?: number; skin?: "log" | "weed" | "cart" | "boulder" | "sled" | "snowball" | "mower" };
 /**
  * A hollow log: `a` is the open end of the way in (the log lies beyond it, heading `adeg`, so the opening faces
  * a ball rolling that way); roll into it and come out at `b`, the open end of the way out, heading `deg`.
@@ -621,6 +621,8 @@ export type BallState = B & {
   lip: number;
   /** Times it has been nudged out of a spinner's or sliding bar's sweep instead of stopping there. */
   clear: number;
+  /** Party sabotage Tiny Cup: the cup is small for this ball. */
+  small?: boolean;
 };
 
 /** How high a ball is above the ground under it (jump ramps and flights): for the picture. */
@@ -659,7 +661,7 @@ export function stepBall(h: Hole, b: BallState, tick: number): "cup" | "water" |
   const ghost = b.item === "ghost";
   const sticky = b.item === "sticky";
   const magnet = b.item === "magnet";
-  const ck = h.cupK ?? 1;
+  const ck = (h.cupK ?? 1) * (b.small ? 0.55 : 1);
   const capR = magnet ? CUP_R * 1.9 : CUP_R * ck;
   const capV = magnet ? CAPTURE * 1.5 : CAPTURE * (1 + (ck - 1) * 0.6);
   const events = b.events;

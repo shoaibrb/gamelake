@@ -1,6 +1,7 @@
 import ClipperLib from "clipper-lib";
 import type { LakeGolfDiagram } from "@/content/articles/types";
 import { COURSES } from "@/games/minigolf/lake/courses";
+import { LILY_LAKE } from "@/games/minigolf/lake/course";
 import { chasmCuts, clip, pieceOutline, type Poly } from "@/games/minigolf/lake/outline";
 import {
   SAIL_OFF,
@@ -52,7 +53,8 @@ export function LakeGolf({ d, alt }: { d: LakeGolfDiagram; alt: string }) {
   const frost = course === "frost";
   // the big-field courses share the red/grey rock surround and their own pieces
   const canyon = course === "canyon" || frost;
-  const h = COURSES[course].holes[d.hole - 1];
+  // "lily" in the guides is still Lily Lake's old 18 holes (the course id now plays Hedgerow Park)
+  const h = (course === "lily" ? LILY_LAKE : COURSES[course].holes)[d.hole - 1];
   const id = `${course}-${d.hole}`;
   const tick = d.tick ?? 0;
   const [y0, y1] = d.crop ? [h.tee.y + d.crop[0], h.tee.y + d.crop[1]] : [h.minY - RAIL - 0.6, h.maxY + RAIL + 0.6];

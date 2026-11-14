@@ -40,7 +40,7 @@ import s from "./lake.module.css";
 export type PartyKind = "hops" | "online";
 const COLORS = ["#ff4f7b", "#20c4a8", "#7c5cff", "#ffb020", "#2f8fff", "#ff7a3d", "#9bd13b", "#e05cd8"];
 const BOT_NAMES = ["Hops", "Pip", "Hoot", "Zap", "Pinch", "Dash", "Octo"];
-const ICON: Record<PItem, string> = { ghost: "👻", magnet: "🧲", sticky: "🍯", mulligan: "↩️", freeze: "❄️", gust: "🌪️", fog: "🌫️", swap: "🔀" };
+const ICON: Record<PItem, string> = { ghost: "👻", magnet: "🧲", sticky: "🍯", mulligan: "↩️", freeze: "❄️", gust: "🌪️", fog: "🌫️", swap: "🔀", mud: "🟫", tiny: "🤏" };
 const HAT: Record<string, string> = { party: "🥳", shades: "🕶️", crown: "👑", snorkel: "🤿", wizard: "🧙" };
 /** Online: draw the balls this many ticks behind the newest news, so there are two snapshots to glide between. */
 const DELAY = 12;
@@ -57,6 +57,8 @@ type Hud = {
   armed: PItem | null;
   done: boolean;
   frozen: boolean;
+  mud: boolean;
+  tiny: boolean;
   fog: boolean;
   moving: boolean;
 };
@@ -559,6 +561,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
       const myDone = (myFlags & 2) !== 0;
       const myMoving = (myFlags & 1) !== 0;
       const fogged = !!sn.my && sn.my.fog > sn.t;
+      scn.current?.setCupScale((sn.my?.tiny ?? 0) > sn.t ? 0.55 : 1);
       // camera
       if (gg.intro && now > gg.intro) {
         gg.intro = 0;
@@ -635,6 +638,8 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
           armed: sn.my?.armed ?? null,
           done: myDone,
           frozen: (myFlags & 8) !== 0,
+          mud: !!sn.my?.mud,
+          tiny: (sn.my?.tiny ?? 0) > sn.t,
           fog: fogged,
           moving: myMoving,
         });
@@ -883,7 +888,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
   const seat = g.current.seat;
   const hideField = online && table.phase !== "live";
   const holeIdx = hud ? (g.current.snap?.holes[hud.i] ?? 0) : 0;
-  const status = !hud ? "" : hud.frozen ? pt.frozen : hud.fog ? pt.fogged : hud.done && hud.ph === "play" ? pt.watching : "";
+  const status = !hud ? "" : hud.frozen ? pt.frozen : hud.fog ? pt.fogged : hud.tiny && !hud.done ? pt.tinyCup : hud.mud && !hud.done ? pt.mudded : hud.done && hud.ph === "play" ? pt.watching : "";
 
   return (
     <GameShell
@@ -998,7 +1003,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
                     type="button"
                     className={`${s.slot} ${hud.armed === it ? s.armed : ""}`}
                     onClick={() => applyItem(it)}
-                    disabled={hud.done || hud.ph !== "play" || (hud.moving && it !== "freeze" && it !== "gust" && it !== "fog")}
+                    disabled={hud.done || hud.ph !== "play" || (hud.moving && it !== "freeze" && it !== "gust" && it !== "fog" && it !== "mud" && it !== "tiny")}
                     aria-label={`${itemName(it)}${cnt > 1 ? ` ×${cnt}` : ""}: ${itemInfo(it)}`}
                     title={`${itemName(it)}: ${itemInfo(it)}`}
                   >

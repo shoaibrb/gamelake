@@ -7,7 +7,7 @@ import { ANG, BALL_R, POW, dirDeg, inChasm, inGravel, inSand, nearest, nearestAt
 
 const CELL = 0.25;
 
-export type Field = { x0: number; y0: number; w: number; h: number; d: Float64Array };
+export type Field = { x0: number; y0: number; w: number; h: number; d: Float64Array; zc?: Float64Array | null };
 
 /** Walking distance from every spot of the hole to the cup, round rails and ponds; logs (tubes) are shortcuts. */
 export function distField(h: Hole): Field {
@@ -134,7 +134,7 @@ export function distField(h: Hole): Field {
       push(tm);
     }
   }
-  return { x0, y0, w, h: ht, d };
+  return { x0, y0, w, h: ht, d, zc };
 }
 
 function nearDrop(h: Hole, x: number, y: number) {
@@ -149,10 +149,21 @@ function nearDrop(h: Hole, x: number, y: number) {
   return false;
 }
 
-export function walkAt(f: Field, x: number, y: number): number {
+export function walkAt(f: Field, x: number, y: number, z?: number): number {
   const c = Math.floor((x - f.x0) / CELL);
   const r = Math.floor((y - f.y0) / CELL);
   if (c < 0 || r < 0 || c >= f.w || r >= f.h) return Infinity;
+  // levels: a ball resting at the very edge of a step can fall in a cell of the level below; read its own level
+  if (f.zc && z !== undefined && Number.isFinite(z) && Math.abs(f.zc[r * f.w + c] - z) > 0.3) {
+    let v = Infinity;
+    for (let dr = -2; dr <= 2; dr++)
+      for (let dc = -2; dc <= 2; dc++) {
+        const cc = c + dc;
+        const rr = r + dr;
+        if (cc >= 0 && rr >= 0 && cc < f.w && rr < f.h && Math.abs(f.zc[rr * f.w + cc] - z) <= 0.3) v = Math.min(v, f.d[rr * f.w + cc] + 0.3);
+      }
+    if (Number.isFinite(v)) return v;
+  }
   let v = f.d[r * f.w + c];
   if (!Number.isFinite(v))
     // the ball rests against a rail: use the best neighbour
@@ -160,14 +171,14 @@ export function walkAt(f: Field, x: number, y: number): number {
       for (let dc = -2; dc <= 2; dc++) {
         const cc = c + dc;
         const rr = r + dr;
-        if (cc >= 0 && rr >= 0 && cc < f.w && rr < f.h) v = Math.min(v, f.d[rr * f.w + cc] + 0.3);
+        if (cc >= 0 && rr >= 0 && cc < f.w && rr < f.h && !(f.zc && z !== undefined && Number.isFinite(z) && Math.abs(f.zc[rr * f.w + cc] - z) > 0.3)) v = Math.min(v, f.d[rr * f.w + cc] + 0.3);
       }
   return v;
 }
 
 /** Strokes Hops expects from a resting spot: 1 for a short putt, more the further the walk to the cup. */
 export function strokesFrom(h: Hole, f: Field, x: number, y: number): number {
-  const walk = walkAt(f, x, y);
+  const walk = walkAt(f, x, y, h.lz ? topAt(h, x, y) : undefined);
   if (!Number.isFinite(walk)) return 6;
   // (past 45 a long way still counts a little more than a short one, so a maze's far end isn't all the same)
   return 1 + Math.min(5, walk / 9) + Math.max(0, walk - 45) / 40 + (inSand(h, x, y) ? 0.4 : 0) + (walk > 1.2 ? 0.35 : 0);

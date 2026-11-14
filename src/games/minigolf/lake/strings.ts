@@ -3,7 +3,7 @@ import type { Item } from "./engine";
 
 export type PartyStrings = {
   vsHops: string;
-  sab: Record<"freeze" | "gust" | "fog" | "swap", { name: string; info: string }>;
+  sab: Record<"freeze" | "gust" | "fog" | "swap" | "mud" | "tiny", { name: string; info: string }>;
   you: string;
   used: (who: string, item: string) => string;
   usedOn: (who: string, item: string, target: string) => string;
@@ -11,6 +11,8 @@ export type PartyStrings = {
   knocked: (who: string) => string;
   frozen: string;
   fogged: string;
+  mudded: string;
+  tinyCup: string;
   watching: string;
   holeDone: string;
   total: string;
@@ -26,6 +28,8 @@ export type LakeStrings = {
   course: string;
   holes: string[];
   /** The second course (Neon City): its name and hole names. */
+  /** Hedgerow Park (the course id stays "lily"); `course`/`holes` above are Lily Lake's, kept for its last Dailies. */
+  garden: { course: string; holes: string[] };
   neon: { course: string; holes: string[] };
   /** The third course (Canyon Mesas): its name and hole names. */
   canyon: { course: string; holes: string[] };
@@ -77,6 +81,8 @@ const en: LakeStrings = {
       gust: { name: "Gust", info: "Blows every other ball off its line" },
       fog: { name: "Fog", info: "Hides everyone else's aim arrow for a while" },
       swap: { name: "Swap", info: "Swap places with the ball nearest the cup" },
+      mud: { name: "Mud", info: "Everyone else's next putt dies in the mud" },
+      tiny: { name: "Tiny Cup", info: "The cup shrinks for everyone else for a few seconds" },
     },
     you: "You",
     used: (w, i) => `${w} used ${i}!`,
@@ -85,6 +91,8 @@ const en: LakeStrings = {
     knocked: (w) => `${w} knocked your ball!`,
     frozen: "Frozen! Wait a moment…",
     fogged: "Fog! No aim arrow for a bit",
+    mudded: "Mud! Your next putt won't roll far",
+    tinyCup: "Tiny cup! It's half size for a few seconds",
     watching: "In! Watch the others finish",
     holeDone: "Hole done",
     total: "Total",
@@ -96,6 +104,10 @@ const en: LakeStrings = {
   },
   course: "Lily Lake",
   holes: ["First Putt", "Lily Bend", "Plank Bridge", "Bumper Bend", "Little Hill", "Sand Trap", "The Windmill", "Log Tunnel", "Lily Pond", "Speed Lane", "Zig Zag", "Island Green", "Twin Mills", "Slick Dock", "The Valley", "Rolling Logs", "The Long Way", "Grand Finale"],
+  garden: {
+    course: "Hedgerow Park",
+    holes: ["First Lawn", "Windmill Gate", "Hedge Maze", "Mower Lane", "Sprinkler Square", "Rose Terrace", "Topiary Twist", "Greenhouse Run", "Grand Lawn"],
+  },
   neon: {
     course: "Neon City",
     holes: ["Launch Pad", "Grid Maze", "Step Down", "Laser Lanes", "Spin Cycle", "Pinball Drop", "Goo Maze", "Turnstile", "Skyline"],
@@ -108,7 +120,7 @@ const en: LakeStrings = {
     hint: "Drag back from the ball to putt",
     par: "{n} holes · par {p}",
     tags: {
-      lily: "Lanes over a sunny lake · windmills",
+      lily: "Garden lawns · hedge mazes and mowers",
       neon: "A city at night · mazes and lasers",
       canyon: "Stacked mesas · drops and spinners",
       frost: "Snowy peaks · ice and ski jumps",
@@ -178,6 +190,8 @@ const es: LakeStrings = {
       gust: { name: "Ráfaga", info: "Desvía todas las demás bolas" },
       fog: { name: "Niebla", info: "Oculta un rato la flecha de los demás" },
       swap: { name: "Cambio", info: "Cambia tu sitio con la bola más cercana al hoyo" },
+      mud: { name: "Barro", info: "El siguiente golpe de los demás se queda en el barro" },
+      tiny: { name: "Hoyo mini", info: "El hoyo se encoge para los demás unos segundos" },
     },
     you: "Tú",
     used: (w, i) => `¡${w} usó ${i}!`,
@@ -186,6 +200,8 @@ const es: LakeStrings = {
     knocked: (w) => `¡${w} golpeó tu bola!`,
     frozen: "¡Congelada! Espera un momento…",
     fogged: "¡Niebla! Sin flecha durante un rato",
+    mudded: "¡Barro! Tu próximo golpe no rodará mucho",
+    tinyCup: "¡Hoyo mini! Mide la mitad unos segundos",
     watching: "¡Dentro! Mira cómo terminan los demás",
     holeDone: "Hoyo terminado",
     total: "Total",
@@ -197,6 +213,10 @@ const es: LakeStrings = {
   },
   course: "Lago de los Nenúfares",
   holes: ["Primer golpe", "Curva del nenúfar", "Puente de tablas", "Curva de rebotes", "Colinita", "Trampa de arena", "El molino", "Túnel del tronco", "Estanque", "Carril rápido", "Zigzag", "Green isla", "Molinos gemelos", "Muelle resbaladizo", "El valle", "Troncos rodantes", "El camino largo", "Gran final"],
+  garden: {
+    course: "Parque de los Setos",
+    holes: ["Primer césped", "Puerta del molino", "Laberinto de setos", "Calle del cortacésped", "Plaza de aspersores", "Terraza de rosas", "Giro de topiarios", "Pasillo del invernadero", "Gran césped"],
+  },
   neon: {
     course: "Ciudad Neón",
     holes: ["Plataforma de lanzamiento", "Laberinto en cuadrícula", "Escalón abajo", "Carriles láser", "Centrifugado", "Caída pinball", "Laberinto de moco", "Torniquete", "Horizonte"],
@@ -209,7 +229,7 @@ const es: LakeStrings = {
     hint: "Arrastra hacia atrás desde la bola para golpear",
     par: "{n} hoyos · par {p}",
     tags: {
-      lily: "Calles sobre un lago soleado · molinos",
+      lily: "Jardines · laberintos de setos y cortacéspedes",
       neon: "Una ciudad de noche · laberintos y láseres",
       canyon: "Mesetas a varias alturas · caídas y aspas",
       frost: "Cumbres nevadas · hielo y trampolines",
@@ -279,6 +299,8 @@ const pt: LakeStrings = {
       gust: { name: "Rajada", info: "Tira todas as outras bolas da linha" },
       fog: { name: "Neblina", info: "Esconde por um tempo a seta dos outros" },
       swap: { name: "Troca", info: "Troque de lugar com a bola mais perto do buraco" },
+      mud: { name: "Lama", info: "A próxima tacada dos outros morre na lama" },
+      tiny: { name: "Buraco mini", info: "O buraco encolhe para os outros por alguns segundos" },
     },
     you: "Você",
     used: (w, i) => `${w} usou ${i}!`,
@@ -287,6 +309,8 @@ const pt: LakeStrings = {
     knocked: (w) => `${w} bateu na sua bola!`,
     frozen: "Congelada! Espere um pouco…",
     fogged: "Neblina! Sem seta por um tempo",
+    mudded: "Lama! Sua próxima tacada não vai rolar longe",
+    tinyCup: "Buraco mini! Está pela metade por alguns segundos",
     watching: "Dentro! Veja os outros terminarem",
     holeDone: "Buraco concluído",
     total: "Total",
@@ -298,6 +322,10 @@ const pt: LakeStrings = {
   },
   course: "Lago das Vitórias-régias",
   holes: ["Primeira tacada", "Curva da vitória-régia", "Ponte de tábuas", "Curva dos batentes", "Morrinho", "Armadilha de areia", "O moinho", "Túnel do tronco", "Lagoa", "Pista veloz", "Zigue-zague", "Green ilha", "Moinhos gêmeos", "Cais escorregadio", "O vale", "Troncos rolantes", "O caminho longo", "Grande final"],
+  garden: {
+    course: "Parque das Sebes",
+    holes: ["Primeiro gramado", "Portão do moinho", "Labirinto de sebes", "Pista do cortador", "Praça dos aspersores", "Terraço das rosas", "Curva das topiarias", "Corredor da estufa", "Grande gramado"],
+  },
   neon: {
     course: "Cidade Neon",
     holes: ["Plataforma de lançamento", "Labirinto em grade", "Degrau abaixo", "Pistas de laser", "Centrifugação", "Queda pinball", "Labirinto de gosma", "Catraca", "Horizonte"],
@@ -310,7 +338,7 @@ const pt: LakeStrings = {
     hint: "Arraste para trás a partir da bola para tacar",
     par: "{n} buracos · par {p}",
     tags: {
-      lily: "Pistas sobre um lago ensolarado · moinhos",
+      lily: "Jardins · labirintos de sebes e cortadores",
       neon: "Uma cidade à noite · labirintos e lasers",
       canyon: "Mesas em níveis · quedas e hélices",
       frost: "Picos nevados · gelo e rampas de esqui",
@@ -380,6 +408,8 @@ const tr: LakeStrings = {
       gust: { name: "Rüzgâr", info: "Diğer bütün topları yolundan saptırır" },
       fog: { name: "Sis", info: "Bir süre diğerlerinin nişan okunu gizler" },
       swap: { name: "Takas", info: "Deliğe en yakın topla yer değiştir" },
+      mud: { name: "Çamur", info: "Diğer herkesin sonraki vuruşu çamura saplanır" },
+      tiny: { name: "Minik Delik", info: "Delik birkaç saniyeliğine diğerleri için küçülür" },
     },
     you: "Sen",
     used: (w, i) => `${w} ${i} kullandı!`,
@@ -388,6 +418,8 @@ const tr: LakeStrings = {
     knocked: (w) => `${w} topuna çarptı!`,
     frozen: "Dondun! Biraz bekle…",
     fogged: "Sis! Bir süre nişan oku yok",
+    mudded: "Çamur! Sonraki vuruşun uzağa yuvarlanmaz",
+    tinyCup: "Minik delik! Birkaç saniye yarı boyutta",
     watching: "Delikte! Diğerlerinin bitirmesini izle",
     holeDone: "Delik bitti",
     total: "Toplam",
@@ -399,6 +431,10 @@ const tr: LakeStrings = {
   },
   course: "Nilüfer Gölü",
   holes: ["İlk Vuruş", "Nilüfer Virajı", "Tahta Köprü", "Tampon Virajı", "Küçük Tepe", "Kum Tuzağı", "Yel Değirmeni", "Kütük Tüneli", "Nilüfer Havuzu", "Hız Şeridi", "Zikzak", "Ada Yeşili", "İkiz Değirmen", "Kaygan İskele", "Vadi", "Yuvarlanan Kütükler", "Uzun Yol", "Büyük Final"],
+  garden: {
+    course: "Çit Parkı",
+    holes: ["İlk Çimen", "Yel Değirmeni Kapısı", "Çit Labirenti", "Çim Biçme Yolu", "Fıskiye Meydanı", "Gül Terası", "Budama Kıvrımı", "Sera Yolu", "Büyük Çimen"],
+  },
   neon: {
     course: "Neon Şehir",
     holes: ["Fırlatma Rampası", "Izgara Labirent", "Basamak İniş", "Lazer Şeritleri", "Dönme Dolap", "Langırt Düşüşü", "Yapışkan Labirent", "Turnike", "Silüet"],
@@ -411,7 +447,7 @@ const tr: LakeStrings = {
     hint: "Vurmak için toptan geriye doğru sürükle",
     par: "{n} delik · par {p}",
     tags: {
-      lily: "Güneşli gölün üstünde yollar · yel değirmenleri",
+      lily: "Bahçe çimenleri · çit labirentleri ve çim biçme makineleri",
       neon: "Gece bir şehir · labirentler ve lazerler",
       canyon: "Kat kat tepeler · düşüşler ve pervaneler",
       frost: "Karlı zirveler · buz ve kayak atlamaları",
@@ -481,6 +517,8 @@ const fr: LakeStrings = {
       gust: { name: "Rafale", info: "Dévie toutes les autres balles" },
       fog: { name: "Brouillard", info: "Cache un moment la flèche des autres" },
       swap: { name: "Échange", info: "Échangez votre place avec la balle la plus proche du trou" },
+      mud: { name: "Boue", info: "Le prochain coup des autres s'enlise dans la boue" },
+      tiny: { name: "Mini trou", info: "Le trou rétrécit pour les autres quelques secondes" },
     },
     you: "Vous",
     used: (w, i) => `${w} a utilisé ${i} !`,
@@ -489,6 +527,8 @@ const fr: LakeStrings = {
     knocked: (w) => `${w} a cogné votre balle !`,
     frozen: "Gelée ! Attendez un instant…",
     fogged: "Brouillard ! Plus de flèche un moment",
+    mudded: "Boue ! Ton prochain coup ne roulera pas loin",
+    tinyCup: "Mini trou ! Il est deux fois plus petit quelques secondes",
     watching: "Dans le trou ! Regardez les autres finir",
     holeDone: "Trou terminé",
     total: "Total",
@@ -500,6 +540,10 @@ const fr: LakeStrings = {
   },
   course: "Lac aux Nénuphars",
   holes: ["Premier putt", "Virage du nénuphar", "Pont de planches", "Virage à rebonds", "Petite colline", "Piège de sable", "Le moulin", "Tunnel du tronc", "Mare aux nénuphars", "Voie rapide", "Zigzag", "Green île", "Moulins jumeaux", "Ponton glissant", "La vallée", "Troncs roulants", "Le long chemin", "Grand final"],
+  garden: {
+    course: "Parc des Haies",
+    holes: ["Première pelouse", "Porte du moulin", "Labyrinthe de haies", "Allée des tondeuses", "Square des arroseurs", "Terrasse des roses", "Virage des topiaires", "Couloir de la serre", "Grande pelouse"],
+  },
   neon: {
     course: "Ville Néon",
     holes: ["Rampe de lancement", "Labyrinthe en grille", "Une marche plus bas", "Couloirs laser", "Essorage", "Chute flipper", "Labyrinthe gluant", "Tourniquet", "Ligne d'horizon"],
@@ -512,7 +556,7 @@ const fr: LakeStrings = {
     hint: "Tire en arrière depuis la balle pour jouer",
     par: "{n} trous · par {p}",
     tags: {
-      lily: "Pistes sur un lac ensoleillé · moulins",
+      lily: "Pelouses de jardin · labyrinthes de haies et tondeuses",
       neon: "Une ville la nuit · labyrinthes et lasers",
       canyon: "Mesas à étages · chutes et tourniquets",
       frost: "Sommets enneigés · glace et tremplins de ski",
@@ -582,6 +626,8 @@ const de: LakeStrings = {
       gust: { name: "Windstoß", info: "Bläst alle anderen Bälle von ihrer Linie" },
       fog: { name: "Nebel", info: "Versteckt eine Weile den Zielpfeil der anderen" },
       swap: { name: "Tausch", info: "Tausche den Platz mit dem Ball, der dem Loch am nächsten ist" },
+      mud: { name: "Matsch", info: "Der nächste Putt aller anderen bleibt im Matsch stecken" },
+      tiny: { name: "Mini-Loch", info: "Das Loch schrumpft für alle anderen ein paar Sekunden" },
     },
     you: "Du",
     used: (w, i) => `${w} hat ${i} benutzt!`,
@@ -590,6 +636,8 @@ const de: LakeStrings = {
     knocked: (w) => `${w} hat deinen Ball angestoßen!`,
     frozen: "Eingefroren! Warte kurz…",
     fogged: "Nebel! Eine Weile kein Zielpfeil",
+    mudded: "Matsch! Dein nächster Putt rollt nicht weit",
+    tinyCup: "Mini-Loch! Ein paar Sekunden nur halb so groß",
     watching: "Drin! Sieh zu, wie die anderen fertig werden",
     holeDone: "Loch geschafft",
     total: "Gesamt",
@@ -601,6 +649,10 @@ const de: LakeStrings = {
   },
   course: "Seerosensee",
   holes: ["Erster Putt", "Seerosenkurve", "Plankenbrücke", "Prallkurve", "Kleiner Hügel", "Sandfalle", "Die Windmühle", "Baumstammtunnel", "Seerosenteich", "Turbospur", "Zickzack", "Inselgrün", "Zwillingsmühlen", "Rutschiger Steg", "Das Tal", "Rollende Stämme", "Der lange Weg", "Großes Finale"],
+  garden: {
+    course: "Heckenpark",
+    holes: ["Erster Rasen", "Mühlentor", "Heckenlabyrinth", "Mäherbahn", "Sprinklerplatz", "Rosenterrasse", "Formschnitt-Kurve", "Gewächshausgang", "Großer Rasen"],
+  },
   neon: {
     course: "Neonstadt",
     holes: ["Startrampe", "Gitterlabyrinth", "Stufe runter", "Laserbahnen", "Schleudergang", "Flipper-Sturz", "Glibberlabyrinth", "Drehkreuz", "Skyline"],
@@ -613,7 +665,7 @@ const de: LakeStrings = {
     hint: "Zieh vom Ball nach hinten, um zu putten",
     par: "{n} Bahnen · Par {p}",
     tags: {
-      lily: "Bahnen über einem sonnigen See · Windmühlen",
+      lily: "Gartenrasen · Heckenlabyrinthe und Rasenmäher",
       neon: "Eine Stadt bei Nacht · Labyrinthe und Laser",
       canyon: "Gestaffelte Tafelberge · Abstürze und Drehbalken",
       frost: "Verschneite Gipfel · Eis und Sprungschanzen",
@@ -683,6 +735,8 @@ const pl: LakeStrings = {
       gust: { name: "Podmuch", info: "Zdmuchuje wszystkie inne piłki z toru" },
       fog: { name: "Mgła", info: "Na chwilę ukrywa strzałkę celowania innym" },
       swap: { name: "Zamiana", info: "Zamień się miejscem z piłką najbliżej dołka" },
+      mud: { name: "Błoto", info: "Następne uderzenie pozostałych grzęźnie w błocie" },
+      tiny: { name: "Mini dołek", info: "Dołek kurczy się na kilka sekund dla pozostałych" },
     },
     you: "Ty",
     used: (w, i) => `${w}: ${i}!`,
@@ -691,6 +745,8 @@ const pl: LakeStrings = {
     knocked: (w) => `${w} uderza w twoją piłkę!`,
     frozen: "Zamarzłeś! Poczekaj chwilę…",
     fogged: "Mgła! Przez chwilę bez strzałki",
+    mudded: "Błoto! Twoje następne uderzenie nie potoczy się daleko",
+    tinyCup: "Mini dołek! Przez kilka sekund jest o połowę mniejszy",
     watching: "W dołku! Patrz, jak kończą inni",
     holeDone: "Dołek skończony",
     total: "Razem",
@@ -702,6 +758,10 @@ const pl: LakeStrings = {
   },
   course: "Jezioro Lilii",
   holes: ["Pierwszy putt", "Zakręt lilii", "Mostek z desek", "Zakręt odbojników", "Mały pagórek", "Pułapka z piasku", "Wiatrak", "Tunel z pnia", "Staw z liliami", "Szybki pas", "Zygzak", "Zielona wyspa", "Bliźniacze wiatraki", "Śliski pomost", "Dolina", "Toczące się pnie", "Długa droga", "Wielki finał"],
+  garden: {
+    course: "Park Żywopłotów",
+    holes: ["Pierwszy trawnik", "Brama wiatraka", "Labirynt z żywopłotu", "Aleja kosiarek", "Plac zraszaczy", "Taras różany", "Zakręt topiarów", "Przejście przez szklarnię", "Wielki trawnik"],
+  },
   neon: {
     course: "Neonowe Miasto",
     holes: ["Wyrzutnia", "Labirynt w kratkę", "Stopień w dół", "Laserowe tory", "Wirówka", "Zjazd do flippera", "Lepki labirynt", "Bramka obrotowa", "Panorama"],
@@ -714,7 +774,7 @@ const pl: LakeStrings = {
     hint: "Przeciągnij od piłki do tyłu, żeby uderzyć",
     par: "{n} dołków · par {p}",
     tags: {
-      lily: "Tory nad słonecznym jeziorem · wiatraki",
+      lily: "Ogrodowe trawniki · labirynty z żywopłotu i kosiarki",
       neon: "Miasto nocą · labirynty i lasery",
       canyon: "Piętrowe płaskowyże · uskoki i obrotowe belki",
       frost: "Ośnieżone szczyty · lód i skocznie",
@@ -784,6 +844,8 @@ const it: LakeStrings = {
       gust: { name: "Raffica", info: "Spinge fuori linea tutte le altre palline" },
       fog: { name: "Nebbia", info: "Nasconde per un po' la freccia degli altri" },
       swap: { name: "Scambio", info: "Scambia il posto con la pallina più vicina alla buca" },
+      mud: { name: "Fango", info: "Il prossimo tiro degli altri si pianta nel fango" },
+      tiny: { name: "Buca mini", info: "La buca si rimpicciolisce per gli altri per qualche secondo" },
     },
     you: "Tu",
     used: (w, i) => `${w} ha usato ${i}!`,
@@ -792,6 +854,8 @@ const it: LakeStrings = {
     knocked: (w) => `${w} ha colpito la tua pallina!`,
     frozen: "Congelata! Aspetta un attimo…",
     fogged: "Nebbia! Niente freccia per un po'",
+    mudded: "Fango! Il tuo prossimo tiro non andrà lontano",
+    tinyCup: "Buca mini! Per qualche secondo è grande la metà",
     watching: "In buca! Guarda gli altri finire",
     holeDone: "Buca finita",
     total: "Totale",
@@ -803,6 +867,10 @@ const it: LakeStrings = {
   },
   course: "Lago delle Ninfee",
   holes: ["Primo putt", "Curva della ninfea", "Ponte di assi", "Curva dei respingenti", "Collinetta", "Trappola di sabbia", "Il mulino", "Tunnel del tronco", "Stagno delle ninfee", "Corsia veloce", "Zigzag", "Green isola", "Mulini gemelli", "Pontile scivoloso", "La valle", "Tronchi rotolanti", "La strada lunga", "Gran finale"],
+  garden: {
+    course: "Parco delle Siepi",
+    holes: ["Primo prato", "Porta del mulino", "Labirinto di siepi", "Corsia dei tosaerba", "Piazza degli irrigatori", "Terrazza delle rose", "Curva delle topiarie", "Corridoio della serra", "Grande prato"],
+  },
   neon: {
     course: "Città Neon",
     holes: ["Rampa di lancio", "Labirinto a griglia", "Un gradino più giù", "Corsie laser", "Centrifuga", "Caduta flipper", "Labirinto appiccicoso", "Tornello", "Skyline"],
@@ -815,7 +883,7 @@ const it: LakeStrings = {
     hint: "Trascina indietro dalla pallina per tirare",
     par: "{n} buche · par {p}",
     tags: {
-      lily: "Piste su un lago assolato · mulini",
+      lily: "Prati da giardino · labirinti di siepi e tosaerba",
       neon: "Una città di notte · labirinti e laser",
       canyon: "Altopiani a più livelli · salti e girandole",
       frost: "Vette innevate · ghiaccio e trampolini da sci",

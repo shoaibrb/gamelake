@@ -41,7 +41,9 @@ export type Plan = {
   chasms?: { r: [number, number, number, number]; bridge?: [number, number] }[];
   /** Spinners: [x, y, arm length (plan), ticks a turn, 1 anticlockwise / -1 clockwise]. */
   spinners?: [number, number, number, number, number][];
-  movers?: { a: Pt; b: Pt; hx: number; hy: number; period: number; skin?: "cart" | "boulder" | "weed" }[];
+  movers?: { a: Pt; b: Pt; hx: number; hy: number; period: number; skin?: "cart" | "boulder" | "weed" | "mower" }[];
+  /** Windmills: [x, y, heading of the way through (plan degrees, 90 = up the plan), half width in units, ticks a turn]. */
+  mills?: [number, number, number, number, number][];
   arches?: [number, number, number][];
   boxes?: Pt[];
   /** Maze walls: straight wall segments [x0, y0, x1, y1] (solid blocks, 12 plan units thick). */
@@ -329,6 +331,7 @@ export function place(pl: Plan, i: number, ring: Ring = RING, prefix = "c", cell
     pads: (pl.pads ?? []).map(([x, y, d]) => ({ ...at(x, y), r: 0.9, deg: deg(-d) })),
     jumps: (pl.jumps ?? []).map(([x, y, d, hx, hy]) => ({ ...at(x, y), deg: deg(-d), hx: r6(hx * K), hy: r6(hy * K) })),
     boxes: (pl.boxes ?? []).map(([x, y]) => at(x, y)),
+    mills: (pl.mills ?? []).map(([x, y, d, span, period]) => ({ ...at(x, y), deg: deg(-d), span, period })),
     spinners: (pl.spinners ?? []).map(([x, y, len, period, dir]) => ({ ...at(x, y), len: r6(len * K), period, arms: 2, dir })),
     blocks: [
       ...(pl.blocks ?? []),
