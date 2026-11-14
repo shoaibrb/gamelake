@@ -994,13 +994,13 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       // seat, the body dips on landing and floats in the air, the arms pump from the shoulder, elbows at 90°
       const u = (((phase / (Math.PI * 2)) % 1) + 1) % 1;
       const L = runLeg(u), R = runLeg((u + 0.5) % 1);
-      // arms: each swings with the opposite leg, carried in front of the body, elbows tucked at about 100°
-      // and pumping forward and back from the shoulder (bigger swings when sprinting, see below); the chest
+      // arms: each swings with the opposite leg, a full swing from the shoulder: forward until the fist is at
+      // chest height, back until the elbow is behind the body, elbows bent at about 90° all the way; the chest
       // turns a little against the hips; knees track straight ahead (no waddle)
       Object.assign(T, {
         bx: -0.1, by: runBob(u), bz: Math.max(-0.3, Math.min(0.3, -sideV * 0.05)), byaw: Math.max(-0.35, Math.min(0.35, -sideV * 0.045)), tx: -0.22, ty: (L[0] - R[0]) * 0.12,
         lL: L[0], kL: L[1], lR: R[0], kR: R[1], lzL: 0.07, lzR: -0.07,
-        aL: 0.35 + R[0] * 0.55, aR: 0.35 + L[0] * 0.55, eL: 1.7 - R[0] * 0.25, eR: 1.7 - L[0] * 0.25, azL: 0.16, azR: -0.16,
+        aL: 0.1 + R[0] * 1.15, aR: 0.1 + L[0] * 1.15, eL: 1.4 + Math.max(0, R[0]) * 0.35, eR: 1.4 + Math.max(0, L[0]) * 0.35, azL: 0.06, azR: -0.06,
       });
       if (caught || r.mob > 0) {
         // pigeons all over you: hunched over, arms flapping over your head (still shuffling on when mobbed)
@@ -1085,12 +1085,14 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         T.aL -= 0.8 * q; T.aR -= 0.8 * q;
       } else if (sliding) {
         // a real feet-first slide: dropping onto the hip, the lead leg out straight along the roof, the other
-        // folded under it, leaning back with the trailing hand skimming the floor and the other arm up for balance
+        // folded under it, leaning back
         const q = Math.min(1, (0.5 - r.slide) / 0.12 + 0.35);
         Object.assign(T, {
           bx: 1.0 * q, by: -0.42 * q, bz: 0.12, byaw: -0.2, tx: -0.38, ty: 0.18,
           lL: 0.62, kL: -0.08, lR: 0.35, kR: -1.75, lzL: 0.1, lzR: -0.25,
-          aL: -1.45, eL: 0.25, azL: -0.45, aR: 1.05, eR: 0.7, azR: -0.35,
+          // like a footballer's sliding tackle: the near arm reaches forward and down, hand toward the floor,
+          // elbow soft; the other arm out to the side for balance (nothing crosses the body)
+          aL: 0.5, eL: 0.55, azL: -0.1, aR: 0.35, eR: 0.6, azR: 0.3,
         });
       } else if (r.y > 0.05) {
         // a tuck: knees pulled up to the chest, arms up in front, curled forward; legs reach down to land
@@ -1104,7 +1106,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       const boosted = r.boost > 0 || (r.lane === -1 && race.inForkGirder(r));
       if (boosted && !r.trapped && r.hold <= 0 && r.slip <= 0 && r.stuck <= 0 && !sliding && r.y <= 0.05 && k !== "down") {
         // sprinting: leaning right into it, big fast arm pumps
-        T.tx = -0.42; T.aL = 0.3 + (T.aL - 0.35) * 2.0; T.aR = 0.3 + (T.aR - 0.35) * 2.0; T.eL = 1.5; T.eR = 1.5; T.lL *= 1.15; T.lR *= 1.15;
+        T.tx = -0.42; T.aL = 0.1 + (T.aL - 0.1) * 1.35; T.aR = 0.1 + (T.aR - 0.1) * 1.35; T.lL *= 1.15; T.lR *= 1.15;
       }
       trail.visible = r.boost > 0 && !falling;
       if (trail.visible) trail.children.forEach((c, i) => { (c as THREE.Mesh).scale.y = 0.7 + Math.abs(Math.sin(W.t * 20 + i)) * 0.6; });
