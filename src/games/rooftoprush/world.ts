@@ -446,7 +446,10 @@ export class World {
     const w = x1 - x0, l = d1 - d0;
     const nb = G !== this.secG;
     const gravel = nb ? envTex("gravel") : null;
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(w, 0.3, l), gravel ? this.mat("gravelroof", () => texMat(gravel, 3, "#ffffff")) : this.roofMat);
+    // the tiles only on top: the slab's edge is stone, like the ledge under it (roof tiles projected from above
+    // smear into streaks on a vertical face)
+    const top = gravel ? this.mat("gravelroof", () => texMat(gravel, 3, "#ffffff")) : this.roofMat, edge = this.std("#d9cbb8", 0.8);
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(w, 0.3, l), [edge, edge, top, edge, edge, edge]);
     roof.position.set((x0 + x1) / 2, -0.15, -(d0 + d1) / 2);
     roof.receiveShadow = true;
     roof.name = "roof";
@@ -716,7 +719,8 @@ export class World {
     const plain = this.roofMat;
     for (const t of s.tiles ?? []) {
       const dm = t.d + 1.2, bend = forkBend(s, dm, true), slope = forkBend(s, dm + 0.5, true) - forkBend(s, dm - 0.5, true);
-      const tile = new THREE.Mesh(this.geo.tile ?? (this.geo.tile = new THREE.BoxGeometry(2.45, 0.3, 2.38)), t.crumble ? crack : plain);
+      const tEdge = this.std("#d9cbb8", 0.8), tTop = t.crumble ? crack : plain;
+      const tile = new THREE.Mesh(this.geo.tile ?? (this.geo.tile = new THREE.BoxGeometry(2.45, 0.3, 2.38)), [tEdge, tEdge, tTop, tEdge, tEdge, tEdge]);
       tile.position.set(-LANE_W + bend, -0.15, -dm);
       tile.rotation.y = -Math.atan(slope);
       tile.receiveShadow = true;

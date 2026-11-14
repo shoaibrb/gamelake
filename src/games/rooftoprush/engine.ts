@@ -49,7 +49,7 @@ export const FLIGHT = { bread: 1.1, balloon: 0.65 } as const;
 export type Throw = { kind: "bread" | "balloon"; by: number; sec: number; d: number; lane: number; t0: number; t1: number; fromD: number; fromX: number; target: number };
 /** Power-ups you drop behind you to trip others (the rest you use on yourself or give). */
 export const DROPS: Power[] = ["sticky", "ice"];
-export type Hazard = { kind: "goo" | "ice" | "crumbs" | "puddle"; sec: number; d: number; len: number; lane: number | null; until: number; by: number; born: number };
+export type Hazard = { kind: "goo" | "ice" | "crumbs" | "puddle"; sec: number; d: number; len: number; lane: number | null; until: number; by: number; born: number; hit?: number[] };
 /** How far the two branches of a fork bend apart (m): the shortcut to the left, the safe roof to the right. */
 export const FORK_LEFT = 4.6, FORK_RIGHT = 1.7;
 /** Sideways bend of a fork branch at distance d (0 outside the fork). */
@@ -825,16 +825,20 @@ export class Race {
       if (h.by === r.id && this.t - h.born < 1.5) continue;
       // crumbs and puddles were thrown forward: they never get your duo partner
       if ((h.kind === "crumbs" || h.kind === "puddle") && h.by !== r.id && r.team >= 0 && this.runners[h.by].team === r.team) continue;
+      // only while actually crossing it, and each patch gets a runner once
+      if (!(r.d > h.d && before < h.d + h.len)) continue;
+      if (h.hit?.includes(r.id)) continue;
       if (h.kind === "crumbs") {
-        if (h.by === r.id && r.mob <= 0) { if (r.shield > 0) { r.shield = 0; continue; } this.mobbed(r); }
+        if (h.by === r.id && r.mob <= 0) { (h.hit ??= []).push(r.id); if (r.shield > 0) { r.shield = 0; continue; } this.mobbed(r); }
         continue;
       }
-      if (h.kind === "puddle" && r.slip <= 0) {
+      if (h.kind === "puddle") {
+        if (r.slip > 0) continue;
+        (h.hit ??= []).push(r.id);
         if (r.shield > 0) { r.shield = 0; continue; }
         r.slip = 0.7; r.slide = 0; r.anim = { k: "slip", t: this.t }; r.ev = { t: this.t, text: "Splash! Slipping!" };
         continue;
       }
-      if (!(r.d > h.d && before < h.d + h.len)) continue;
       if (h.kind === "goo" && r.stuck <= 0) {
         if (r.shield > 0) { r.shield = 0; continue; }
         r.stuck = 1.4; r.speed = Math.min(r.speed, 3); r.anim = { k: "stuck", t: this.t }; r.ev = { t: this.t, text: "Stuck in goo!" };
