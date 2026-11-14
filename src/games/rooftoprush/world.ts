@@ -4,7 +4,6 @@
  * and removed behind the last runner.
  */
 import * as THREE from "three";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { CORNER, FORK_LEFT, FORK_RIGHT, LANE_W, ROOF_W, Race, swingX, ventActive, Runner, Section, headingYaw, forkBend, type Hazard, type Power, type Throw, type Tile } from "./engine";
 import { Flock, type Aim } from "./pigeons";
 import { JOINTS, coloredModel, runnerModel } from "./model";
@@ -153,6 +152,39 @@ function tarTex() {
 
 const WALLS = ["#b45f45", "#c9876a", "#a97f6b", "#d8b79a", "#9c7366", "#c4a48a", "#9aa3a8", "#b8664b"];
 
+/** One window facing +z out of a wall at z = 0, as a single geometry with vertex colours (white frame, stone sill
+ *  and lintel). Only the faces that can be seen are built. `flat` = the cheap distant version (front faces only). */
+function windowGeometry(flat: boolean) {
+  const pos: number[] = [], nor: number[] = [], col: number[] = [];
+  const quad = (a: number[], b: number[], c: number[], d: number[], n: number[], k: THREE.Color) => {
+    for (const v of [a, b, c, a, c, d]) { pos.push(...v); nor.push(...n); col.push(k.r, k.g, k.b); }
+  };
+  // faces: f front, t top, b bottom, l left, r right
+  const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, faces: string, k: THREE.Color) => {
+    if (faces.includes("f")) quad([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], [0, 0, 1], k);
+    if (flat) return;
+    if (faces.includes("t")) quad([x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], [0, 1, 0], k);
+    if (faces.includes("b")) quad([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], [0, -1, 0], k);
+    if (faces.includes("l")) quad([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], [-1, 0, 0], k);
+    if (faces.includes("r")) quad([x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [1, 0, 0], k);
+  };
+  const F = new THREE.Color("#f1ece2").convertSRGBToLinear(), St = new THREE.Color("#cdbfaa").convertSRGBToLinear();
+  const d = flat ? 0.05 : 0.14;
+  box(-0.48, 0.48, 0.68, 0.77, 0, d, "ftblr", F);
+  box(-0.48, 0.48, -0.77, -0.68, 0, d, "ftlr", F);
+  box(-0.48, -0.39, -0.68, 0.68, 0, d, "flr", F);
+  box(0.39, 0.48, -0.68, 0.68, 0, d, "flr", F);
+  box(-0.025, 0.025, -0.68, 0.68, 0.03, flat ? 0.05 : 0.09, "flr", F);
+  box(-0.39, 0.39, 0.225, 0.275, 0.03, flat ? 0.05 : 0.09, "ftb", F);
+  box(-0.56, 0.56, -0.865, -0.775, 0, flat ? 0.06 : 0.24, "ftblr", St);
+  box(-0.55, 0.55, 0.78, 0.94, 0, flat ? 0.05 : 0.1, "ftblr", St);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+  g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  return g;
+}
+
 export class World {
   renderer: THREE.WebGLRenderer;
   scene = new THREE.Scene();
@@ -261,6 +293,23 @@ export class World {
     }
     return false;
   }
+  /** Footprints (world corners) of the neighbour buildings already placed, per section, so two never overlap. */
+  private foot = new Map<number, [number, number][][]>();
+  private overlapsFoot(i: number, q: [number, number][]) {
+    const sep = (a: [number, number][], b: [number, number][]) => {
+      for (const P of [a, b])
+        for (let k = 0; k < P.length; k++) {
+          const [x0, z0] = P[k], [x1, z1] = P[(k + 1) % P.length], nx = z1 - z0, nz = x0 - x1;
+          let amin = Infinity, amax = -Infinity, bmin = Infinity, bmax = -Infinity;
+          for (const [x, z] of a) { const v = x * nx + z * nz; amin = Math.min(amin, v); amax = Math.max(amax, v); }
+          for (const [x, z] of b) { const v = x * nx + z * nz; bmin = Math.min(bmin, v); bmax = Math.max(bmax, v); }
+          if (amax <= bmin || bmax <= amin) return true;
+        }
+      return false;
+    };
+    for (let k = i - 4; k <= i + 4; k++) for (const f of this.foot.get(k) ?? []) if (!sep(f, q)) return true;
+    return false;
+  }
   /** Section-local point (x across, d along) to world. */
   private toWorld(s: Section, x: number, d: number): [number, number] {
     const [dx, dz] = [[0, -1], [1, 0], [0, 1], [-1, 0]][s.h], [rx, rz] = [[1, 0], [0, 1], [-1, 0], [0, -1]][s.h];
@@ -274,57 +323,70 @@ export class World {
   /** Windows on every face of a building: real 3D frames, sills and lintels around recessed glass, every 1.6 m
    *  along and every 2.67 m down. Collected per section and drawn as a few instanced meshes. */
   private secG: THREE.Group | null = null;
-  private win: { m: THREE.Matrix4; c: THREE.Color }[] = [];
-  private windows(G: THREE.Group, x0: number, x1: number, d0: number, d1: number, floors: number) {
+  private win: { m: THREE.Matrix4; c: THREE.Color; near: boolean }[] = [];
+  private windows(G: THREE.Group, x0: number, x1: number, d0: number, d1: number, floors: number, hide = "") {
+    // the four faces as paths going round the box, each facing out; faces pressed against another building
+    // (`hide`: a = d0 end, b = d1 end, l = x0 side, r = x1 side) get none
+    if (!hide.includes("r")) this.windowsPath(G, [[x1, d0], [x1, d1]], 1, floors);
+    if (!hide.includes("l")) this.windowsPath(G, [[x0, d1], [x0, d0]], 1, floors);
+    if (!hide.includes("a")) this.windowsPath(G, [[x0, d0], [x1, d0]], 1, floors);
+    if (!hide.includes("b")) this.windowsPath(G, [[x1, d1], [x0, d1]], 1, floors);
+  }
+  /** Windows along any wall line (section-local [x, d] points), every 1.6 m, facing out on side `out`
+   *  (+1 = to the right of the direction of travel, -1 = to the left). Curved walls get them too. */
+  private windowsPath(G: THREE.Object3D, pts: [number, number][], out: 1 | -1, floors: number, faceTo?: [number, number]) {
     const off = G === this.secG ? 0 : G.position.y;
-    const rnd = rndOf(Math.floor(x0 * 7 + d0 * 13));
+    const segL: number[] = [];
+    let L = 0;
+    for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segL.push(l); L += l; }
+    const n = Math.floor((L - 0.4) / 1.6);
+    if (n < 1) return;
+    const rnd = rndOf(Math.floor(pts[0][0] * 7 + pts[0][1] * 13 + L * 3));
     const glass = [new THREE.Color("#2e4a66"), new THREE.Color("#4f7396"), new THREE.Color("#d8c9a8"), new THREE.Color("#3a5878"), new THREE.Color("#ffd28a")];
-    const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1), p = new THREE.Vector3();
-    const faces: [number, number, number, number, number][] = [
-      // [fixed coord, from, to, along-axis (0 = along z, 1 = along x), outward sign]
-      [x1, d0, d1, 0, 1], [x0, d0, d1, 0, -1], [d0, x0, x1, 1, 1], [d1, x0, x1, 1, -1],
-    ];
-    for (const [fix, a, b, ax, sg] of faces) {
-      const n = Math.floor((b - a) / 1.6);
-      if (n < 1) continue;
-      const start = a + ((b - a) - n * 1.6) / 2 + 0.8;
-      q.setFromAxisAngle(up, ax === 0 ? (sg > 0 ? Math.PI / 2 : -Math.PI / 2) : (sg > 0 ? Math.PI : 0));
-      for (let f = 0; f < floors; f++)
-        for (let i = 0; i < n; i++) {
-          const u = start + i * 1.6, y = off - 2.2 - f * 2.667;
-          if (ax === 0) p.set(fix, y, -u); else p.set(u, y, -fix);
-          const r = rnd();
-          this.win.push({ m: new THREE.Matrix4().compose(p.clone(), q, one), c: glass[r < 0.04 ? 4 : r < 0.22 ? 2 : r < 0.6 ? 0 : r < 0.85 ? 3 : 1] });
-        }
+    const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1);
+    const start = (L - n * 1.6) / 2 + 0.8;
+    let seg = 0, acc = 0;
+    for (let i = 0; i < n; i++) {
+      const u = start + i * 1.6;
+      while (seg < segL.length - 1 && acc + segL[seg] < u) { acc += segL[seg]; seg++; }
+      const k = segL[seg] ? (u - acc) / segL[seg] : 0;
+      const [ax, ad] = pts[seg], [bx, bd] = pts[seg + 1];
+      const x = ax + (bx - ax) * k, d = ad + (bd - ad) * k;
+      const tx = (bx - ax) / (segL[seg] || 1), td = (bd - ad) / (segL[seg] || 1);
+      let nx = out * td, nd = -out * tx;
+      if (faceTo && (faceTo[0] - x) * nx + (faceTo[1] - d) * nd < 0) { nx = -nx; nd = -nd; }
+      q.setFromAxisAngle(up, Math.atan2(nx, -nd));
+      for (let f = 0; f < floors; f++) {
+        const r = rnd();
+        this.win.push({ m: new THREE.Matrix4().compose(new THREE.Vector3(x, off - 2.2 - f * 2.667, -d), q, one), c: glass[r < 0.04 ? 4 : r < 0.22 ? 2 : r < 0.6 ? 0 : r < 0.85 ? 3 : 1], near: f < (off === 0 ? 2 : 1) });
+      }
     }
   }
-  /** Turn the collected windows into instanced meshes on the section. */
+  /** Turn the collected windows into instanced meshes on the section: full 3D frames on the top floors (seen up
+   *  close from the roofs), a flat frame lower down (only ever seen from a distance), one glass mesh for all. */
   private flushWindows(G: THREE.Group) {
-    const n = this.win.length;
-    this.win = this.win.slice(0, 4000);
-    if (!n) return;
-    const g = this.geo;
-    // one window, facing +z out of a wall at z = 0: frame ring, glass set back, sill and lintel
-    if (!g.winFrame) {
-      const parts = [
-        new THREE.BoxGeometry(0.96, 0.09, 0.12).translate(0, 0.725, 0.04), new THREE.BoxGeometry(0.96, 0.09, 0.12).translate(0, -0.725, 0.04),
-        new THREE.BoxGeometry(0.09, 1.54, 0.12).translate(-0.435, 0, 0.04), new THREE.BoxGeometry(0.09, 1.54, 0.12).translate(0.435, 0, 0.04),
-        new THREE.BoxGeometry(0.05, 1.38, 0.05).translate(0, 0, 0.0), new THREE.BoxGeometry(0.8, 0.05, 0.05).translate(0, 0.25, 0.0),
-      ];
-      g.winFrame = mergeGeometries(parts)!;
-      g.winGlass = new THREE.PlaneGeometry(0.82, 1.38).translate(0, 0, -0.02);
-      g.winStone = mergeGeometries([new THREE.BoxGeometry(1.12, 0.09, 0.24).translate(0, -0.82, 0.08), new THREE.BoxGeometry(1.1, 0.16, 0.08).translate(0, 0.86, 0.04)])!;
-    }
-    const frame = new THREE.InstancedMesh(g.winFrame, this.std("#f1ece2", 0.6), this.win.length);
-    const glass = new THREE.InstancedMesh(g.winGlass, this.mat("winglass", () => new THREE.MeshStandardMaterial({ roughness: 0.12, metalness: 0.35, envMapIntensity: 1.2 })), this.win.length);
-    const stone = new THREE.InstancedMesh(g.winStone, this.std("#d9cbb8", 0.8), this.win.length);
-    this.win.forEach((w, i) => { frame.setMatrixAt(i, w.m); glass.setMatrixAt(i, w.m); stone.setMatrixAt(i, w.m); glass.setColorAt(i, w.c); });
-    for (const im of [frame, glass, stone]) { im.name = "windows"; im.receiveShadow = true; G.add(im); }
+    const all = this.win.slice(0, 9000);
     this.win = [];
+    if (!all.length) return;
+    const g = this.geo;
+    if (!g.winNear) { g.winNear = windowGeometry(false); g.winFar = windowGeometry(true); g.winGlass = new THREE.PlaneGeometry(0.78, 1.36).translate(0, 0, 0.03); }
+    const frameM = this.mat("winframe", () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7 }));
+    const glassM = this.mat("winglass", () => new THREE.MeshStandardMaterial({ roughness: 0.12, metalness: 0.35, envMapIntensity: 1.2 }));
+    const near = all.filter((w) => w.near), far = all.filter((w) => !w.near);
+    const glass = new THREE.InstancedMesh(g.winGlass, glassM, all.length);
+    all.forEach((w, i) => { glass.setMatrixAt(i, w.m); glass.setColorAt(i, w.c); });
+    const meshes: THREE.InstancedMesh[] = [glass];
+    for (const [list, geo] of [[near, g.winNear], [far, g.winFar]] as const) {
+      if (!list.length) continue;
+      const im = new THREE.InstancedMesh(geo, frameM, list.length);
+      list.forEach((w, i) => im.setMatrixAt(i, w.m));
+      meshes.push(im);
+    }
+    for (const im of meshes) { im.name = "windows"; im.receiveShadow = true; im.computeBoundingSphere(); G.add(im); }
   }
 
   // ---- building the course ----
-  private slab(G: THREE.Group, x0: number, x1: number, d0: number, d1: number, wall: number) {
+  private slab(G: THREE.Group, x0: number, x1: number, d0: number, d1: number, wall: number, hide = "") {
     // roof surface (tar tiles) on top of a brick building that goes down to the street
     const w = x1 - x0, l = d1 - d0;
     const nb = G !== this.secG;
@@ -349,7 +411,7 @@ export class World {
     body.receiveShadow = true;
     body.name = "building";
     G.add(body);
-    if (brick) this.windows(G, x0, x1, d0, d1, nb ? 4 : 6);
+    if (brick) this.windows(G, x0, x1, d0, d1, nb ? 6 : 11, hide);
     // cornice
     this.box(G, w + 0.3, 0.3, l + 0.3, this.std("#d9cbb8", 0.8), (x0 + x1) / 2, -0.5, -(d0 + d1) / 2, false).name = "cornice";
   }
@@ -368,6 +430,7 @@ export class World {
     G.name = `section_${s.i}`;
     this.secG = G;
     this.win = [];
+    this.foot.delete(s.i);
     G.position.set(s.x, 0, s.z);
     G.rotation.y = headingYaw(s.h);
     const half = ROOF_W / 2;
@@ -382,14 +445,14 @@ export class World {
       const wall = Math.floor(rnd() * 8);
       if (s.forkA !== undefined && a < s.forkB! && b > s.forkA) {
         // the roof splits into two branches that bend apart over the street and meet again
-        if (s.forkA > a) { this.slab(G, -half, half, a, s.forkA, wall); this.parapet(G, -half + 0.16, a, s.forkA); this.parapet(G, half - 0.16, a, s.forkA); }
+        if (s.forkA > a) { this.slab(G, -half, half, a, s.forkA, wall, (a === 0 ? "a" : "") + "b"); this.parapet(G, -half + 0.16, a, s.forkA); this.parapet(G, half - 0.16, a, s.forkA); }
         const f0 = G.children.length;
         this.forkBranches(G, s, wall);
         for (const c of G.children.slice(f0)) if (!c.name) c.name = "fork";
-        if (s.forkB! < b) { this.slab(G, -half, half, s.forkB!, b, wall + 2); this.parapet(G, -half + 0.16, s.forkB!, b); this.parapet(G, half - 0.16, s.forkB!, b); }
+        if (s.forkB! < b) { this.slab(G, -half, half, s.forkB!, b, wall + 2, "a" + (b >= s.len ? "b" : "")); this.parapet(G, -half + 0.16, s.forkB!, b); this.parapet(G, half - 0.16, s.forkB!, b); }
         continue;
       } else {
-        this.slab(G, -half, half, a, b, wall);
+        this.slab(G, -half, half, a, b, wall, (a === 0 ? "a" : "") + (b >= s.len ? "b" : ""));
       }
       this.parapet(G, -half + 0.16, a, b);
       this.parapet(G, half - 0.16, a, b);
@@ -403,7 +466,7 @@ export class World {
       }
     }
     // corner square with walls on the outside and an arrow sign
-    const cm = this.slab(G, -half, half, s.len, s.len + CORNER, 4);
+    const cm = this.slab(G, -half, half, s.len, s.len + CORNER, 4, "a" + (s.turn === "R" ? "r" : "l"));
     void cm;
     this.parapetX(G, -half, half, s.len + CORNER - 0.16);
     // corner fillers where walls meet, so no notch or open end shows
@@ -426,6 +489,11 @@ export class World {
         const pts: [number, number][] = [];
         for (const fx of [-0.5, -0.25, 0, 0.25, 0.5]) for (const fd of [-0.1, 0.25, 0.5, 0.75, 1.1]) pts.push([x + fx * (w + 3.6), dd + fd * l]);
         if (pts.some(([px, pd]) => this.onTrack(s.i, ...this.toWorld(s, px, pd), 1.2))) continue;
+        // keep a 0.8 m street between neighbours (cornices stick out 0.15)
+        const m = 0.8, fp = [[x - w / 2 - m, dd - m], [x + w / 2 + m, dd - m], [x + w / 2 + m, dd + l + m], [x - w / 2 - m, dd + l + m]].map(([a, b]) => this.toWorld(s, a, b));
+        if (this.overlapsFoot(s.i, fp)) continue;
+        if (!this.foot.has(s.i)) this.foot.set(s.i, []);
+        this.foot.get(s.i)!.push(fp);
         const N = new THREE.Group();
         N.name = near ? "neighbour" : "neighbour_far";
         N.position.y = -drop;
@@ -532,6 +600,10 @@ export class World {
     const walls = (f: (e: E) => number, m: THREE.Material, from = A, to = B) => this.strip(G, line(f, 0, from, to), line(f, -32, from, to), m, -6.4, wallV, false);
     walls((e) => e.sl, shortWall);
     walls((e) => e.rr, safeWall);
+    if (envTex("brick")) {
+      this.windowsPath(G, S.map((e) => [e.sl, e.d] as [number, number]), -1, 11);
+      this.windowsPath(G, S.map((e) => [e.rr, e.d] as [number, number]), 1, 11);
+    }
     // parapets: the same brick wall and stone cap as the straight roofs (0.32 thick, 0.7 high, 0.44 cap)
     const parapet = (f: (e: E) => number, side: 1 | -1, from: number, to: number) => {
       const at = (o: number, y: number) => line((e) => f(e) - side * o * (side < 0 ? e.nl : e.nr), y, from, to);
@@ -567,6 +639,11 @@ export class World {
       });
       const at = (off: number, y: number) => [...ring, ring[0]].map(([x, d], i) => { const [nx, nd] = nrm[i % n]; return V(x + nx * off, y, d + nd * off); });
       this.strip(G, at(0, 0), at(0, -32), safeWall, -6.4, wallV, false, true);
+      if (envTex("brick")) {
+        // windows look into the light well, all the way round
+        const cx = ring.reduce((a, r) => a + r[0], 0) / n, cd = ring.reduce((a, r) => a + r[1], 0) / n;
+        this.windowsPath(G, [...ring, ring[0]], 1, 11, [cx, cd]);
+      }
       this.strip(G, at(0.32, 0), at(0.32, 0.7), brick, 4, 1);
       this.strip(G, at(0, 0), at(0, 0.7), brick, 4, 1);
       this.strip(G, at(0.38, 0.8), at(-0.06, 0.8), cap, 4, 1);
@@ -811,7 +888,7 @@ export class World {
     const minSec = Math.min(...live.map((r) => r.sec), ...race.runners.map((r) => (r.id === this.you ? r.sec : 999)));
     const maxSec = Math.max(...live.map((r) => r.sec));
     for (let i = Math.max(0, minSec - 1); i <= Math.min(c.sections.length - 1, maxSec + 2); i++) if (!this.built.has(i)) this.buildSection(c.sections[i]);
-    for (const [i, G] of this.built) if (i < minSec - 1) { this.scene.remove(G); this.built.delete(i); }
+    for (const [i, G] of this.built) if (i < minSec - 1) { this.scene.remove(G); this.built.delete(i); this.foot.delete(i - 6); }
     // coins and boxes picked up by the player disappear
     const me = race.runners[this.you];
     for (const s of c.sections.slice(Math.max(0, me.sec - 1), me.sec + 3))
