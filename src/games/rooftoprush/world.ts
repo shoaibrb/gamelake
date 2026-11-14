@@ -4,6 +4,7 @@
  * and removed behind the last runner.
  */
 import * as THREE from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { CORNER, FORK_LEFT, FORK_RIGHT, LANE_W, ROOF_W, Race, swingX, ventActive, Runner, Section, headingYaw, forkBend, type Hazard, type Power, type Throw, type Tile } from "./engine";
 import { Flock, type Aim } from "./pigeons";
 import { JOINTS, coloredModel, runnerModel } from "./model";
@@ -105,6 +106,39 @@ function texMat(set: NonNullable<ReturnType<typeof envTex>>, tile: number, color
   };
   return m;
 }
+/** The runners' material: vertex colours per region, with a knit cotton (colour, normal, roughness) on the hoodie
+ *  and joggers only. The knit is projected from the model's own rest pose (box-projected on the axis each face looks
+ *  along), so it sticks to the body as it bends; skin, hair and shoes stay smooth. */
+function clothMaterial(set: ReturnType<typeof envTex>, den: ReturnType<typeof envTex>) {
+  if (!set) return new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.68 });
+  const d = den ?? set;
+  const m = new THREE.MeshStandardMaterial({ vertexColors: true, map: set.map, normalMap: set.normal ?? null, roughnessMap: set.rough ?? null, roughness: 1, normalScale: new THREE.Vector2(0.9, 0.9) });
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.denMap = { value: d.map };
+    sh.uniforms.denNormal = { value: d.normal ?? set.normal };
+    sh.uniforms.denRough = { value: d.rough ?? set.rough };
+    sh.vertexShader = sh.vertexShader
+      .replace("#include <common>", "#include <common>\nattribute float region;\nvarying float vCloth;\nvarying float vDenim;")
+      .replace("#include <uv_vertex>", `#include <uv_vertex>
+        vec3 cA = abs(normal);
+        vec2 cuv = cA.y > max(cA.x, cA.z) ? position.xz : (cA.x > cA.z ? position.zy : position.xy);
+        cuv /= 0.32;
+        vMapUv = cuv; vNormalMapUv = cuv; vRoughnessMapUv = cuv;
+        vCloth = (region > 0.5 && region < 2.5) ? 1.0 : 0.0;
+        vDenim = (region > 1.5 && region < 2.5) ? 1.0 : 0.0;`);
+    sh.fragmentShader = sh.fragmentShader
+      .replace("#include <common>", "#include <common>\nvarying float vCloth;\nvarying float vDenim;\nuniform sampler2D denMap;\nuniform sampler2D denNormal;\nuniform sampler2D denRough;")
+      .replace("#include <map_fragment>", `vec3 knit = mix(texture2D(map, vMapUv).rgb * 1.12, texture2D(denMap, vMapUv).rgb * 1.05, vDenim);
+        diffuseColor.rgb *= mix(vec3(1.0), knit, vCloth);`)
+      .replace("#include <roughnessmap_fragment>", `float clothR = mix(texture2D(roughnessMap, vRoughnessMapUv).g, texture2D(denRough, vRoughnessMapUv).g, vDenim);
+        float roughnessFactor = mix(0.6, 0.55 + clothR * 0.45, vCloth);`)
+      .replace("#include <normal_fragment_maps>", `vec3 nBase = normal;
+        vec3 mapN = mix(texture2D(normalMap, vNormalMapUv).xyz, texture2D(denNormal, vNormalMapUv).xyz, vDenim) * 2.0 - 1.0;
+        mapN.xy *= normalScale;
+        normal = normalize(mix(nBase, normalize(tbn * mapN), vCloth));`);
+  };
+  return m;
+}
 /** Which plain colours become which texture set (and at what size), once the sets have loaded. */
 const TEX_FOR: Record<string, [string, number, string, number?]> = {
   "#a5523c": ["brick", 4.4, "#ffffff"], // low walls
@@ -183,6 +217,27 @@ function windowGeometry(flat: boolean) {
   g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
   g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
   return g;
+}
+
+/** A gold coin standing on its edge axis (y): a raised rim, a recessed face and a raised star on both sides. */
+function coinGeometry() {
+  // half profile from the centre of one face out over the rim and down the edge to the other face
+  const p: [number, number][] = [[0, 0.022], [0.19, 0.022], [0.205, 0.036], [0.255, 0.036], [0.27, 0.026], [0.27, -0.026], [0.255, -0.036], [0.205, -0.036], [0.19, -0.022], [0, -0.022]];
+  const body = new THREE.LatheGeometry(p.map(([r, y]) => new THREE.Vector2(r, y)), 28).toNonIndexed();
+  const star = new THREE.Shape();
+  for (let k = 0; k < 10; k++) {
+    const a = (k / 10) * Math.PI * 2 + Math.PI / 2, r = k % 2 ? 0.065 : 0.15;
+    if (k) star.lineTo(Math.cos(a) * r, Math.sin(a) * r); else star.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  const parts: THREE.BufferGeometry[] = [body];
+  for (const side of [1, -1]) {
+    const g = new THREE.ExtrudeGeometry(star, { depth: 0.012, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.006, bevelSegments: 1 });
+    g.rotateX(-Math.PI / 2 * side);
+    g.translate(0, 0.02 * side, 0);
+    parts.push(g.toNonIndexed());
+  }
+  for (const g of parts) { g.deleteAttribute("uv"); }
+  return mergeGeometries(parts)!;
 }
 
 export class World {
@@ -719,7 +774,13 @@ export class World {
         const H = turnWith(new THREE.Group()); H.position.set(x, 0, z); G.add(H);
         this.box(H, 1.7, 2.4, 1.7, this.std("#b8664b", 0.9), 0, 1.2, 0);
         this.box(H, 1.9, 0.16, 1.9, this.std("#3d434b", 0.5, 0.5), 0, 2.5, 0);
-        this.box(H, 0.9, 1.8, 0.05, this.std("#2f6f73", 0.5), 0, 0.9, 0.87);
+        // a roller shutter in a steel frame, with its housing box on top and a handle at the bottom
+        const ss = envTex("shutter");
+        const shut = this.mat("shutter", () => ss ? texMat(ss, 1.6, "#d6e2e6", THREE.FrontSide, 0.35) : new THREE.MeshStandardMaterial({ color: "#2f6f73", roughness: 0.5 }));
+        this.box(H, 1.0, 1.85, 0.05, shut, 0, 0.925, 0.87);
+        for (const o of [-0.54, 0.54]) this.box(H, 0.08, 1.95, 0.1, this.std("#3d434b", 0.5, 0.5), o, 0.975, 0.88);
+        this.box(H, 1.16, 0.2, 0.18, this.std("#3d434b", 0.5, 0.5), 0, 1.98, 0.9);
+        this.box(H, 0.3, 0.04, 0.05, this.std("#b9c0c7", 0.35, 0.8), 0, 0.12, 0.92);
       } else turnWith(this.ac(G, x, z, 0));
     } else if (ob.kind === "low") {
       const L = turnWith(new THREE.Group()); L.position.set(x, 0, z); G.add(L);
@@ -728,23 +789,38 @@ export class World {
       for (const o of [-0.85, 0.85]) this.box(L, 0.12, 0.5, 0.4, this.std("#3d434b", 0.5, 0.5), o, 0.25, 0);
     } else if (ob.kind === "high") {
       const H = turnWith(new THREE.Group()); H.position.set(x, 0, z); G.add(H);
-      const t = this.mat("stripe", () => new THREE.MeshStandardMaterial({ roughness: 0.5, map: canvasTex(256, 32, (g) => { g.fillStyle = "#fff"; g.fillRect(0, 0, 256, 32); g.fillStyle = "#e8392e"; for (let i = -1; i < 10; i++) { g.beginPath(); g.moveTo(i * 32, 32); g.lineTo(i * 32 + 16, 0); g.lineTo(i * 32 + 30, 0); g.lineTo(i * 32 + 14, 32); g.fill(); } }) }));
+      // a painted steel board, red and white stripes with rust coming through the paint
+      const bs = envTex("barrier");
+      const t = this.mat("stripe", () => bs ? new THREE.MeshStandardMaterial({ map: bs.map, normalMap: bs.normal ?? null, roughnessMap: bs.rough ?? null, roughness: 1, metalness: 0.1 }) : new THREE.MeshStandardMaterial({ roughness: 0.5, map: canvasTex(256, 32, (g) => { g.fillStyle = "#fff"; g.fillRect(0, 0, 256, 32); g.fillStyle = "#e8392e"; for (let i = -1; i < 10; i++) { g.beginPath(); g.moveTo(i * 32, 32); g.lineTo(i * 32 + 16, 0); g.lineTo(i * 32 + 30, 0); g.lineTo(i * 32 + 14, 32); g.fill(); } }) }));
       this.box(H, 2.0, 0.4, 0.12, t, 0, 1.35, 0);
       for (const o of [-0.92, 0.92]) this.cyl(H, 0.06, 0.06, 1.6, 8, this.std("#3d434b", 0.5, 0.5), o, 0.8, 0);
     } else if (ob.kind === "net") {
       const N = turnWith(new THREE.Group()); N.position.set(x, 0, z); G.add(N);
-      for (const o of [-0.95, 0.95]) this.cyl(N, 0.05, 0.05, 2.1, 6, this.std("#3d434b", 0.5, 0.5), o, 1.05, 0);
+      // a wooden drying frame: two posts on splayed feet, a top rail, the line and pegged washing
+      const ws = envTex("wood"), fs = envTex("fabric");
+      const wood = this.mat("laundrywood", () => ws ? texMat(ws, 1.1, "#ffffff") : new THREE.MeshStandardMaterial({ color: "#7a5a3c", roughness: 0.85 }));
+      for (const o of [-0.95, 0.95]) {
+        this.box(N, 0.1, 2.05, 0.1, wood, o, 1.025, 0);
+        this.box(N, 0.1, 0.08, 0.7, wood, o, 0.04, 0);
+        const brace = this.box(N, 0.06, 0.5, 0.06, wood, o, 0.28, 0.18); brace.rotation.x = -0.75;
+        const brace2 = this.box(N, 0.06, 0.5, 0.06, wood, o, 0.28, -0.18); brace2.rotation.x = 0.75;
+      }
+      this.box(N, 2.06, 0.08, 0.1, wood, 0, 2.06, 0);
+      this.cyl(N, 0.012, 0.012, 1.9, 5, this.std("#e9e4da", 0.8), 0, 1.98, 0).rotation.z = Math.PI / 2;
       const cols = ["#ff7aa8", "#ffd166", "#1fd1c1", "#ffffff"];
       for (let i = 0; i < 3; i++) {
-        const sheet = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 1.0 + (i % 2) * 0.2), this.mat("cloth" + i, () => new THREE.MeshStandardMaterial({ color: cols[i], side: THREE.DoubleSide, roughness: 0.9 })));
-        sheet.position.set(-0.65 + i * 0.65, 1.45 - (i % 2) * 0.1, 0);
-        sheet.rotation.y = (i - 1) * 0.2;
+        const h = 1.0 + (i % 2) * 0.2;
+        const sheet = new THREE.Mesh(new THREE.PlaneGeometry(0.6, h, 6, 4), this.mat("cloth" + i, () => fs ? texMat(fs, 0.14, cols[i], THREE.DoubleSide) : new THREE.MeshStandardMaterial({ color: cols[i], side: THREE.DoubleSide, roughness: 0.9 })));
+        // a little sag and ripple so it hangs like cloth, not a board
+        const pa = sheet.geometry.getAttribute("position") as THREE.BufferAttribute;
+        for (let v = 0; v < pa.count; v++) { const px = pa.getX(v), py = pa.getY(v); pa.setZ(v, Math.sin(px * 9 + i) * 0.03 + (0.5 - py / h) * 0.05 * Math.sin(px * 5)); }
+        sheet.geometry.computeVertexNormals();
+        sheet.position.set(-0.65 + i * 0.65, 1.98 - h / 2, 0);
+        sheet.rotation.y = (i - 1) * 0.15;
         sheet.castShadow = true;
         N.add(sheet);
+        for (const pg of [-0.24, 0.24]) this.box(N, 0.03, 0.08, 0.04, wood, -0.65 + i * 0.65 + pg, 1.99, 0);
       }
-      const net = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(1.9, 1.3, 7, 5)), new THREE.LineBasicMaterial({ color: "#efe3c8" }));
-      net.position.set(0, 1.25, 0.05);
-      N.add(net);
     } else if (ob.kind === "hatch") {
       // an open roof hatch: a dark hole in a steel frame, its lid flipped open on the far side
       const H = turnWith(new THREE.Group()); H.position.set(x, 0, z); G.add(H);
@@ -773,7 +849,7 @@ export class World {
       const hook = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.035, 6, 14, Math.PI * 1.4), this.std("#3d434b", 0.4, 0.7)); hook.position.y = 1.85; bag.add(hook);
       this.swings.push({ ob, bag });
     } else if (ob.kind === "coin") {
-      const c = new THREE.Mesh(this.geo.coin ?? (this.geo.coin = new THREE.CylinderGeometry(0.27, 0.27, 0.07, 16)), this.std("#ffc43a", 0.3, 0.35, "#b87a00", 0.55));
+      const c = new THREE.Mesh(this.geo.coin ?? (this.geo.coin = coinGeometry()), this.mat("coin", () => new THREE.MeshStandardMaterial({ color: "#ffc93f", metalness: 0.45, roughness: 0.28, emissive: "#b87800", emissiveIntensity: 0.45 })));
       c.rotation.x = Math.PI / 2;
       c.position.set(x, 0.85, z);
       c.castShadow = true;
@@ -1141,7 +1217,8 @@ export function drawPos(race: Race, r: Runner) {
 export type RunnerMesh = { root: THREE.Group; update: (dt: number, w: World) => void };
 
 const SKINS = ["#f0c29b", "#c98d63", "#8d5a3b", "#e8b48f", "#b97a55", "#f2d0b0", "#a8714d", "#d9a07a"];
-const JOGGERS = ["#2f3b52", "#3d5a80", "#4a4e69", "#1f2933", "#5c4033", "#2b4c3f", "#3a3f58", "#6b4f3a"];
+// denim washes: raw indigo, mid, light, black, grey, dark, stone, deep navy
+const JOGGERS = ["#2c3e66", "#4a6fa5", "#7c9cc9", "#25272d", "#585d66", "#34507e", "#5f84b8", "#1e2a44"];
 const HAIR = ["#3b2a22", "#1c1410", "#5a3220", "#2a1a12", "#7a4a26", "#141414", "#4a2d1c", "#b0703a"];
 
 /** One leg through the run cycle (u 0–1, 0 = this foot lands): [hip swing (+ forward), knee bend (− folds)]. */
@@ -1189,7 +1266,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   if (base) {
     const mesh = new THREE.SkinnedMesh(coloredModel(base, {
       skin: SKINS[r.id % SKINS.length], hoodie: r.color, joggers: JOGGERS[r.id % JOGGERS.length], hair: HAIR[r.id % HAIR.length], shoes: "#f4f4f4", laces: r.color,
-    }), w.mat("runnermodel", () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.68 })));
+    }), w.mat("runnermodel", () => clothMaterial(envTex("fabric"), envTex("denim"))));
     mesh.castShadow = true;
     mesh.frustumCulled = false;
     body.add(mesh);
