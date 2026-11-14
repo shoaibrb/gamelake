@@ -7,7 +7,7 @@ const article: TranslatedArticle = {
   title: "Consigli per il minigolf: come migliorare e vincere",
   seoTitle: "Consigli minigolf: come migliorare e vincere | GameLake",
   description:
-    "Consigli di minigolf per abbassare il punteggio: controlla la velocità, gioca di sponda, leggi i pendii, scegli il momento con mulini e ostacoli in movimento, usa bene gli oggetti e gioca sicuro vicino alle buche nel terreno.",
+    "Consigli di minigolf per abbassare il punteggio: controlla la velocità, gioca di sponda, leggi i pendii, sincronizzati coi mulini, evita le buche.",
   published: "2026-11-08",
   updated: "2026-11-15",
   answer:

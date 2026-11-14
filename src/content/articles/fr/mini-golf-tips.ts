@@ -7,7 +7,7 @@ const article: TranslatedArticle = {
   title: "Astuces de mini-golf : comment progresser et gagner",
   seoTitle: "Astuces de mini-golf pour progresser | GameLake",
   description:
-    "Des astuces de mini-golf pour baisser votre score : maîtrisez la vitesse, jouez les bandes, lisez les pentes, calez-vous sur les moulins et obstacles mobiles, utilisez bien les objets et jouez la sécurité près des nids-de-poule.",
+    "Astuces de mini-golf pour baisser votre score : maîtrisez la vitesse, jouez les bandes, lisez les pentes, calez-vous sur les moulins, évitez les trous.",
   published: "2026-11-01",
   updated: "2026-11-15",
   answer:

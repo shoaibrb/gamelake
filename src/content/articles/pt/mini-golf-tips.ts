@@ -7,7 +7,7 @@ const article: TranslatedArticle = {
   title: "Dicas de mini golf: como jogar melhor e vencer",
   seoTitle: "Dicas de mini golf: como jogar melhor e vencer | GameLake",
   description:
-    "Dicas de mini golf para baixar sua pontuação: controle a velocidade, use as tabelas, leia as ladeiras, acerte o tempo de moinhos e obstáculos móveis, use bem os itens e jogue seguro perto dos buracos.",
+    "Dicas de mini golf para baixar sua pontuação: controle a velocidade, use as tabelas, leia as ladeiras, acerte os moinhos e evite os buracos.",
   published: "2026-11-01",
   updated: "2026-11-15",
   answer:

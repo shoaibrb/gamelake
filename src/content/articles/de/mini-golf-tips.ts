@@ -7,7 +7,7 @@ const article: TranslatedArticle = {
   title: "Minigolf Tipps und Tricks: So spielst du besser",
   seoTitle: "Minigolf Tipps und Tricks: So spielst du besser | GameLake",
   description:
-    "Minigolf-Tipps, die deinen Score senken: Tempo kontrollieren, über Banden spielen, Hänge lesen, Windmühlen und bewegliche Hindernisse abpassen, Extras gut nutzen und an Schlaglöchern auf Sicherheit spielen.",
+    "Minigolf-Tipps für weniger Schläge: Tempo kontrollieren, über Banden spielen, Hänge lesen, Windmühlen abpassen und Schlaglöcher meiden.",
   published: "2026-11-01",
   updated: "2026-11-15",
   answer:

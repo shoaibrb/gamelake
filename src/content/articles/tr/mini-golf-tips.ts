@@ -7,7 +7,7 @@ const article: TranslatedArticle = {
   title: "Mini Golf Taktikleri: Daha İyi Oyna ve Kazan",
   seoTitle: "Mini Golf Taktikleri: Daha İyi Oyna ve Kazan | GameLake",
   description:
-    "Skorunu düşüren mini golf taktikleri: hızını kontrol et, kenarlardan sektir, yokuşları oku, yel değirmenleri ve hareketli engellerde zamanlamayı tuttur, eşyaları iyi kullan, çukurların yanında güvenli oyna.",
+    "Skorunu düşüren mini golf taktikleri: hızı kontrol et, kenarlardan sektir, yokuşları oku, değirmenlerde zamanlamayı tuttur, çukurlardan uzak dur.",
   published: "2026-11-01",
   updated: "2026-11-15",
   answer:

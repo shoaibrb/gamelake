@@ -6,7 +6,7 @@ const article: Article = {
   title: "Mini Golf Tips: How to Get Better and Win",
   seoTitle: "Mini Golf Tips: How to Get Better and Win | GameLake",
   description:
-    "Mini golf tips that lower your score: control your speed, bank off the rails, read slopes, time windmills and moving obstacles, use items well, play safe near potholes.",
+    "Mini golf tips that lower your score: control speed, bank off rails, read slopes, time windmills and moving obstacles, use items well, avoid potholes.",
   published: "2026-11-01",
   updated: "2026-11-15",
   answer:

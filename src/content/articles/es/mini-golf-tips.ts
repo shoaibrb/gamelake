@@ -7,7 +7,7 @@ const article: TranslatedArticle = {
   title: "Trucos de minigolf: cómo mejorar y ganar",
   seoTitle: "Trucos de minigolf: cómo mejorar y ganar | GameLake",
   description:
-    "Trucos de minigolf para bajar tu marca: controla la velocidad, rebota en las bandas, lee las pendientes, calcula molinos y obstáculos móviles, usa bien los objetos y juega seguro cerca de los baches.",
+    "Trucos de minigolf para bajar tu marca: controla la velocidad, rebota en las bandas, lee las pendientes, calcula los molinos y evita los baches.",
   published: "2026-11-01",
   updated: "2026-11-15",
   answer:
