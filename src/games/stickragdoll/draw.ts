@@ -1,573 +1,877 @@
-import { BE, BF, BH, BK, FE, FF, FH, FK, Fighter, Fx, Game, HatKind, HEAD, HIP, Item, NECK, RAFT_CX, RAFT_L, RAFT_R, RAFT_Y, SEA_Y, Stick, W, H, Weapon } from "./engine";
+import { ARENA, BE, BF, BH, BK, Char, FE, FF, FH, FK, FLOOR, Fighter, Game, HEAD, HIP, NECK, V, WALL_L, WALL_R } from "./engine";
 
-const K = "#0b0f14";
-type Shape = { d: string; fill?: string; stroke?: string; lw?: number };
-const circ = (cx: number, cy: number, r: number) => `M${cx - r} ${cy} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0 Z`;
-const rect = (x: number, y: number, w: number, h: number) => `M${x} ${y} h${w} v${h} h${-w} Z`;
+const INK = "#07040b";
 
-const HATS: Record<HatKind, Shape[]> = {
-  propeller: [
-    { d: "M-21 -8 Q -20 -30 0 -30 Q 20 -30 21 -8 Z", fill: "#e8434f", stroke: K, lw: 4 },
-    { d: "M-21 -8 Q -20 -30 0 -30 L 0 -8 Z", fill: "#f2c230", stroke: K, lw: 3 },
-    { d: rect(-2, -40, 4, 10), fill: K },
-    { d: "M-26 -42 Q -13 -50 0 -41 Q 13 -50 26 -42 Q 13 -36 0 -41 Q -13 -36 -26 -42 Z", fill: "#1fd1c1", stroke: K, lw: 3 },
-  ],
-  tophat: [
-    { d: rect(-28, -20, 56, 8), fill: "#1b1b22", stroke: K, lw: 3 },
-    { d: rect(-17, -60, 34, 42), fill: "#1b1b22", stroke: K, lw: 3 },
-    { d: rect(-17, -30, 34, 7), fill: "#e8434f" },
-  ],
-  party: [
-    { d: "M-14 -16 L 4 -62 L 16 -16 Z", fill: "#8e44c8", stroke: K, lw: 4 },
-    { d: "M-8 -30 L 12 -34 M -2 -46 L 8 -48", stroke: "#f2c230", lw: 5 },
-    { d: circ(4, -64, 6), fill: "#f2c230", stroke: K, lw: 3 },
-  ],
-  crown: [
-    { d: "M-18 -16 L -20 -40 L -9 -28 L 0 -44 L 9 -28 L 20 -40 L 18 -16 Z", fill: "#f2c230", stroke: K, lw: 4 },
-    { d: circ(0, -24, 3.5), fill: "#e8434f" },
-  ],
-  chef: [
-    { d: rect(-16, -30, 32, 14), fill: "#ffffff", stroke: K, lw: 4 },
-    { d: "M-20 -30 Q -30 -52 -12 -54 Q -6 -68 8 -60 Q 26 -62 22 -44 Q 30 -36 18 -30 Z", fill: "#ffffff", stroke: K, lw: 4 },
-  ],
-  cap: [
-    { d: "M-21 -6 Q -20 -28 0 -28 Q 20 -28 21 -6 Z", fill: "#3a5bd9", stroke: K, lw: 4 },
-    { d: "M10 -8 L 40 -6 L 38 0 L 8 -2 Z", fill: "#3a5bd9", stroke: K, lw: 4 },
-  ],
-  cowboy: [
-    { d: "M-40 -14 Q 0 -4 40 -14 Q 34 -6 0 -4 Q -34 -6 -40 -14 Z", fill: "#8a5a2b", stroke: K, lw: 4 },
-    { d: "M-18 -12 Q -20 -40 -8 -40 L 0 -34 L 8 -40 Q 20 -40 18 -12 Z", fill: "#a86f38", stroke: K, lw: 4 },
-  ],
-  viking: [
-    { d: "M-22 -4 Q -22 -32 0 -32 Q 22 -32 22 -4 Z", fill: "#9aa3ad", stroke: K, lw: 4 },
-    { d: "M-20 -18 Q -40 -22 -40 -46 Q -30 -30 -18 -28 Z", fill: "#f4ebd6", stroke: K, lw: 4 },
-    { d: "M20 -18 Q 40 -22 40 -46 Q 30 -30 18 -28 Z", fill: "#f4ebd6", stroke: K, lw: 4 },
-  ],
+// ---------------------------------------------------------------- stages
+export type StageId = "dusk" | "moon";
+type Pal = {
+  name: string; sky: string[]; orb: string; orbGlow: string; orbX: number; orbY: number; orbR: number;
+  ridges: string[]; mist: string; mistA: number; back: string; mid: string; floorTop: string; floorBot: string; edge: string;
+  light: V; prop: string; particles: "petals" | "embers";
+};
+export const STAGES: Record<StageId, Pal> = {
+  dusk: {
+    name: "Bamboo Temple", sky: ["#160c2c", "#4a2257", "#b8475a", "#ee8a52", "#f7c27c"], orb: "#ffe2a8", orbGlow: "rgba(255,190,120,", orbX: 0.62, orbY: 0.5, orbR: 130,
+    ridges: ["#b05a6c", "#7c3d62", "#4e2549"], mist: "255,214,176", mistA: 0.42, back: "#3b1c3c", mid: "#1f0f22", floorTop: "#2a1626", floorBot: "#0b0610", edge: "#ffb27a",
+    light: { x: 1, y: -0.55 }, prop: "#ff8a3c", particles: "petals",
+  },
+  moon: {
+    name: "Blood Moon Gate", sky: ["#030207", "#0e0410", "#220812", "#3d0c16", "#5e151b"], orb: "#ff5a48", orbGlow: "rgba(255,60,50,", orbX: 0.36, orbY: 0.3, orbR: 120,
+    ridges: ["#3a1016", "#250a10", "#15060b"], mist: "255,80,70", mistA: 0.16, back: "#1a0710", mid: "#0d0408", floorTop: "#1d0a0f", floorBot: "#050204", edge: "#ff4a3a",
+    light: { x: -0.55, y: -1 }, prop: "#ff7a2c", particles: "embers",
+  },
 };
 
-type Face = "angry" | "dizzy" | "derp" | "smug" | "shock" | "happy";
-const FACES: Record<Face, Shape[]> = {
-  angry: [
-    { d: circ(6, -3, 3.5), fill: K }, { d: circ(15, -3, 3.5), fill: K },
-    { d: "M1 -12 L 10 -8 M 20 -12 L 12 -8", stroke: K, lw: 3 },
-    { d: "M2 7 Q 11 16 19 6 Z", fill: K },
-  ],
-  dizzy: [
-    { d: "M-12 -8 L -4 0 M -4 -8 L -12 0 M 4 -8 L 12 0 M 12 -8 L 4 0", stroke: K, lw: 3 },
-    { d: "M-7 9 a7 5 0 1 0 14 0 a7 5 0 1 0 -14 0 Z", fill: K },
-    { d: "M0 11 Q 4 22 9 13", fill: "#e8434f", stroke: K, lw: 2 },
-  ],
-  derp: [
-    { d: circ(-7, -3, 5), fill: "#ffffff", stroke: K, lw: 2.5 }, { d: circ(-6, -2, 2), fill: K },
-    { d: circ(8, -4, 6.5), fill: "#ffffff", stroke: K, lw: 2.5 }, { d: circ(10, -6, 2.4), fill: K },
-    { d: "M-6 9 Q 2 14 10 8", stroke: K, lw: 3 },
-  ],
-  smug: [
-    { d: "M-11 -3 L -3 -3 M 4 -3 L 12 -3", stroke: K, lw: 3.5 },
-    { d: "M-6 8 Q 4 12 11 5", stroke: K, lw: 3 },
-  ],
-  shock: [
-    { d: circ(-7, -4, 3), fill: K }, { d: circ(7, -4, 3), fill: K },
-    { d: "M-5 9 a5 7 0 1 0 10 0 a5 7 0 1 0 -10 0 Z", fill: K },
-  ],
-  happy: [
-    { d: circ(-7, -4, 3.2), fill: K }, { d: circ(7, -4, 3.2), fill: K },
-    { d: "M-9 5 Q 0 15 9 5", stroke: K, lw: 3 },
-  ],
-};
+type Layers = { far: HTMLCanvasElement; mid: HTMLCanvasElement };
+const LW = 2600;
+const layerCache = new Map<StageId, Layers>();
 
-const WEAPON_SHAPES: Record<Weapon, Shape[]> = {
-  chicken: [
-    { d: "M0 0 Q 30 -14 62 -6 Q 84 -2 88 14 Q 78 28 52 22 Q 24 16 0 6 Z", fill: "#ffe27a", stroke: K, lw: 4 },
-    { d: circ(92, 2, 11), fill: "#ffe27a", stroke: K, lw: 4 },
-    { d: "M100 -2 L 114 2 L 100 7 Z", fill: "#ff8a2c", stroke: K, lw: 3 },
-    { d: "M86 -9 Q 88 -20 94 -12 Q 98 -20 100 -8", fill: "#e8434f", stroke: K, lw: 3 },
-    { d: "M89 -1 L 95 3 M 95 -1 L 89 3", stroke: K, lw: 2.5 },
-    { d: "M58 20 L 56 34 M 66 20 L 68 34", stroke: "#ff8a2c", lw: 4 },
-  ],
-  pan: [
-    { d: rect(-4, -4, 46, 8), fill: "#6b4423", stroke: K, lw: 3 },
-    { d: "M40 0 a 28 20 0 1 0 56 0 a 28 20 0 1 0 -56 0 Z", fill: "#3a3f48", stroke: K, lw: 4 },
-    { d: "M50 -6 a 14 9 0 0 1 22 -6", stroke: "#8a93a0", lw: 3 },
-  ],
-  fish: [
-    { d: "M14 0 Q 50 -26 92 -4 Q 100 0 92 6 Q 50 26 14 2 Z", fill: "#6fb7d9", stroke: K, lw: 4 },
-    { d: "M16 0 L -6 -16 L -2 0 L -6 16 Z", fill: "#4d93b8", stroke: K, lw: 3.5 },
-    { d: circ(80, -4, 3.5), fill: K },
-    { d: "M40 -6 Q 52 0 40 8 M 54 -8 Q 66 0 54 10", stroke: "#3d7ea0", lw: 2.5 },
-  ],
-  noodle: [
-    { d: "M-2 -8 L 132 -8 Q 140 -8 140 0 Q 140 8 132 8 L -2 8 Q -10 8 -10 0 Q -10 -8 -2 -8 Z", fill: "#ff7aa8", stroke: K, lw: 4 },
-    { d: "M20 -8 L 20 8 M 50 -8 L 50 8 M 80 -8 L 80 8 M 110 -8 L 110 8", stroke: "#ffd1e1", lw: 3 },
-  ],
-};
-
-const cache = new Map<string, Path2D>();
-function path(d: string) {
-  let p = cache.get(d);
-  if (!p) {
-    p = new Path2D(d);
-    cache.set(d, p);
-  }
-  return p;
+function rng(seed: number) {
+  let s = seed;
+  return () => {
+    s = (s * 16807) % 2147483647;
+    return (s - 1) / 2147483646;
+  };
 }
-function shapes(c: CanvasRenderingContext2D, list: Shape[]) {
-  c.lineJoin = "round";
-  c.lineCap = "round";
-  for (const s of list) {
-    const p = path(s.d);
-    if (s.fill) {
-      c.fillStyle = s.fill;
-      c.fill(p);
-    }
-    if (s.stroke) {
-      c.strokeStyle = s.stroke;
-      c.lineWidth = s.lw ?? 3;
-      c.stroke(p);
+
+function bamboo(c: CanvasRenderingContext2D, x: number, top: number, bottom: number, w: number, col: string, r: () => number, lean = 0) {
+  c.save();
+  c.translate(x, bottom);
+  c.rotate(lean);
+  c.fillStyle = col;
+  c.beginPath();
+  c.roundRect(-w / 2, top - bottom, w, bottom - top, w / 2);
+  c.fill();
+  for (let y = -40; y > top - bottom + 20; y -= 50 + r() * 35) c.fillRect(-w / 2 - 1.5, y, w + 3, Math.max(2, w / 4));
+  for (let k = 0; k < 2 + Math.floor(r() * 3); k++) {
+    const ly = (top - bottom) * (0.5 + r() * 0.45);
+    const d = r() < 0.5 ? -1 : 1;
+    for (let j = 0; j < 3; j++) {
+      const ln = (30 + r() * 24) * (w / 10);
+      c.save();
+      c.translate(0, ly);
+      c.rotate(d * (0.25 + j * 0.3));
+      c.beginPath();
+      c.moveTo(0, 0);
+      c.quadraticCurveTo(d * ln * 0.5, -ln * 0.22, d * ln, ln * 0.12);
+      c.quadraticCurveTo(d * ln * 0.5, ln * 0.05, 0, 0);
+      c.fill();
+      c.restore();
     }
   }
-}
-
-export function drawHat(c: CanvasRenderingContext2D, h: HatKind) {
-  shapes(c, HATS[h]);
-}
-export function drawWeapon(c: CanvasRenderingContext2D, w: Weapon) {
-  shapes(c, WEAPON_SHAPES[w]);
-}
-
-// ---------------------------------------------------------------- background (drawn once)
-let bgCanvas: HTMLCanvasElement | null = null;
-let bgScale = 0;
-export function background(scale: number) {
-  if (bgCanvas && bgScale === scale) return bgCanvas;
-  const cv = document.createElement("canvas");
-  cv.width = Math.round(W * scale);
-  cv.height = Math.round(H * scale);
-  const c = cv.getContext("2d")!;
-  c.scale(scale, scale);
-  const sky = c.createLinearGradient(0, 0, 0, 430);
-  sky.addColorStop(0, "#5db8ee");
-  sky.addColorStop(1, "#cdefff");
-  c.fillStyle = sky;
-  c.fillRect(0, 0, W, 432);
-  // sun
-  c.save();
-  c.translate(1110, 120);
-  c.fillStyle = "#ffd64a";
-  for (let k = 0; k < 12; k++) {
-    c.save();
-    c.rotate((k * Math.PI) / 6);
-    c.beginPath();
-    c.roundRect(-6, -92, 12, 28, 6);
-    c.fill();
-    c.restore();
-  }
-  shapes(c, [
-    { d: circ(0, 0, 54), fill: "#ffd64a", stroke: K, lw: 5 },
-    { d: circ(-16, -6, 5), fill: K }, { d: circ(16, -6, 5), fill: K },
-    { d: "M-18 14 Q 0 28 18 14", stroke: K, lw: 5 },
-  ]);
-  c.restore();
-  // clouds
-  for (const [x, y, s] of [[180, 120, 1.1], [560, 80, 0.8], [820, 190, 0.9]]) {
-    c.save();
-    c.translate(x, y);
-    c.scale(s, s);
-    shapes(c, [{ d: "M-80 20 Q -84 -10 -50 -12 Q -40 -44 -4 -36 Q 20 -58 50 -32 Q 86 -34 84 0 Q 96 22 70 24 Z", fill: "#ffffff", stroke: K, lw: 4 }]);
-    c.restore();
-  }
-  // island with palms (left) and a lighthouse (right) on the horizon
-  shapes(c, [{ d: "M60 432 Q 110 396 170 400 Q 230 398 270 432 Z", fill: "#f2d38a", stroke: K, lw: 4 }]);
-  for (const [x, lean] of [[140, -1], [190, 1]]) {
-    shapes(c, [
-      { d: `M${x} 404 Q ${x + lean * 6} 380 ${x + lean * 14} 352`, stroke: "#8a5a2b", lw: 6 },
-      { d: `M${x + lean * 14} 352 q -26 -6 -38 10 M ${x + lean * 14} 352 q 26 -6 38 10 M ${x + lean * 14} 352 q -14 -18 -32 -16 M ${x + lean * 14} 352 q 14 -18 32 -16`, stroke: "#2f8a52", lw: 7 },
-    ]);
-  }
-  shapes(c, [
-    { d: "M1080 432 L 1090 340 L 1112 340 L 1122 432 Z", fill: "#ffffff", stroke: K, lw: 4 },
-    { d: "M1086 372 L 1116 372 L 1118 392 L 1084 392 Z", fill: "#e8434f" },
-    { d: rect(1086, 322, 30, 18), fill: "#ffd64a", stroke: K, lw: 4 },
-    { d: "M1082 322 L 1101 304 L 1120 322 Z", fill: "#e8434f", stroke: K, lw: 4 },
-    { d: "M1060 432 Q 1101 418 1150 432 Z", fill: "#7b8794", stroke: K, lw: 3 },
-  ]);
-  // sea
-  const sea = c.createLinearGradient(0, 430, 0, H);
-  sea.addColorStop(0, "#3cc0d8");
-  sea.addColorStop(1, "#0f6a96");
-  c.fillStyle = sea;
-  c.fillRect(0, 430, W, H - 430);
-  c.strokeStyle = K;
-  c.lineWidth = 4;
-  c.beginPath();
-  c.moveTo(0, 431);
-  c.lineTo(W, 431);
-  c.stroke();
-  // a sailboat far out
-  shapes(c, [
-    { d: "M800 446 L 860 446 L 850 456 L 810 456 Z", fill: "#ffffff", stroke: K, lw: 3 },
-    { d: "M830 446 L 830 404 L 852 442 Z", fill: "#ff6b2c", stroke: K, lw: 3 },
-  ]);
-  bgCanvas = cv;
-  bgScale = scale;
-  return cv;
-}
-
-function waves(c: CanvasRenderingContext2D, t: number) {
-  c.strokeStyle = "rgba(255,255,255,0.55)";
-  c.lineWidth = 3;
-  c.lineCap = "round";
-  for (let i = 0; i < 22; i++) {
-    const row = i % 6;
-    const y = 452 + row * 42 + ((i * 37) % 17);
-    const x = ((i * 233 + t * (14 + row * 6)) % (W + 140)) - 70;
-    const w = 34 + ((i * 13) % 30);
-    c.beginPath();
-    c.moveTo(x, y);
-    c.quadraticCurveTo(x + w / 4, y - 7, x + w / 2, y);
-    c.quadraticCurveTo(x + (3 * w) / 4, y + 7, x + w, y);
-    c.stroke();
-  }
-}
-
-function seagull(c: CanvasRenderingContext2D, t: number) {
-  const x = ((t * 60) % (W + 400)) - 200;
-  const y = 210 + Math.sin(t * 0.7) * 30;
-  const f = Math.sin(t * 9) * 10;
-  c.strokeStyle = K;
-  c.lineWidth = 4;
-  c.beginPath();
-  c.moveTo(x - 20, y - f);
-  c.quadraticCurveTo(x - 10, y - 10, x, y);
-  c.quadraticCurveTo(x + 10, y - 10, x + 20, y - f);
-  c.stroke();
-}
-
-function raft(c: CanvasRenderingContext2D, g: Game) {
-  c.save();
-  c.translate(RAFT_CX, RAFT_Y + g.raftDy);
-  c.rotate(g.raftA);
-  c.translate(-RAFT_CX, -RAFT_Y);
-  c.fillStyle = "rgba(11,78,112,0.55)";
-  c.beginPath();
-  c.ellipse(RAFT_CX, 604, 340, 20, 0, 0, Math.PI * 2);
-  c.fill();
-  const logs = Math.round((RAFT_R - RAFT_L) / 62);
-  const lw = (RAFT_R - RAFT_L) / logs;
-  for (let i = 0; i < logs; i++) {
-    const x = RAFT_L + i * lw;
-    c.fillStyle = i % 2 ? "#b9824e" : "#a8723f";
-    c.strokeStyle = K;
-    c.lineWidth = 4;
-    c.beginPath();
-    c.roundRect(x, RAFT_Y, lw, 34, 12);
-    c.fill();
-    c.stroke();
-    c.strokeStyle = "#7a4e28";
-    c.lineWidth = 3;
-    c.beginPath();
-    c.moveTo(x + 12, RAFT_Y + 10);
-    c.quadraticCurveTo(x + lw / 2, RAFT_Y + 16, x + lw - 12, RAFT_Y + 10);
-    c.stroke();
-  }
-  for (const x of [RAFT_L + 22, RAFT_R - 32]) {
-    c.fillStyle = "#e9d8b4";
-    c.strokeStyle = K;
-    c.lineWidth = 3;
-    c.beginPath();
-    c.roundRect(x, RAFT_Y + 6, 10, 24, 3);
-    c.fill();
-    c.stroke();
-  }
-  // flag
-  const px = RAFT_L + 36;
-  c.fillStyle = "#6b4423";
-  c.strokeStyle = K;
-  c.lineWidth = 3;
-  c.fillRect(px, RAFT_Y - 120, 7, 122);
-  c.strokeRect(px, RAFT_Y - 120, 7, 122);
-  const w = Math.sin(g.time * 6) * 6;
-  c.fillStyle = "#c8f53b";
-  c.lineWidth = 4;
-  c.beginPath();
-  c.moveTo(px + 7, RAFT_Y - 114);
-  c.quadraticCurveTo(px + 36, RAFT_Y - 124 + w, px + 66, RAFT_Y - 108 + w);
-  c.quadraticCurveTo(px + 40, RAFT_Y - 98 - w, px + 7, RAFT_Y - 84);
-  c.closePath();
-  c.fill();
-  c.stroke();
   c.restore();
 }
 
-function seaFront(c: CanvasRenderingContext2D, t: number) {
-  c.fillStyle = "rgba(24,128,178,0.6)";
+function ridge(c: CanvasRenderingContext2D, col: string, base: number, amp: number, seed: number, mist: string, mistA: number) {
+  const r = rng(seed);
+  c.fillStyle = col;
   c.beginPath();
-  c.moveTo(0, H);
-  for (let x = 0; x <= W; x += 20) c.lineTo(x, SEA_Y + 4 + Math.sin(x / 40 + t * 2.2) * 4);
-  c.lineTo(W, H);
+  c.moveTo(0, 720);
+  let x = 0;
+  c.lineTo(0, base);
+  while (x < LW) {
+    x += 70 + r() * 110;
+    c.lineTo(x, base - r() * amp);
+  }
+  c.lineTo(LW, 720);
   c.closePath();
   c.fill();
-  c.strokeStyle = "rgba(255,255,255,0.75)";
-  c.lineWidth = 3;
-  c.beginPath();
-  for (let x = 0; x <= W; x += 20) {
-    const y = SEA_Y + 4 + Math.sin(x / 40 + t * 2.2) * 4;
-    if (x === 0) c.moveTo(x, y);
-    else c.lineTo(x, y);
+  const g = c.createLinearGradient(0, base - amp, 0, base + 120);
+  g.addColorStop(0, `rgba(${mist},0)`);
+  g.addColorStop(1, `rgba(${mist},${mistA})`);
+  c.fillStyle = g;
+  c.fillRect(0, base - amp, LW, 240);
+}
+
+function makeLayers(id: StageId): Layers {
+  const p = STAGES[id];
+  const mk = () => {
+    const cv = document.createElement("canvas");
+    cv.width = LW;
+    cv.height = 720;
+    return cv;
+  };
+  const far = mk(), mid = mk();
+  const f = far.getContext("2d")!;
+  ridge(f, p.ridges[0], 400, 90, 7, p.mist, p.mistA);
+  ridge(f, p.ridges[1], 450, 70, 19, p.mist, p.mistA);
+  if (id === "dusk") {
+    // pagodas on the ridge
+    for (const [px, py, sc] of [[520, 405, 1], [1860, 420, 0.8]]) {
+      f.fillStyle = "#3a1b3a";
+      for (let k = 0; k < 4; k++) {
+        const w = (70 - k * 14) * sc, y = py - k * 22 * sc;
+        f.beginPath();
+        f.moveTo(px - w / 2 - 10 * sc, y);
+        f.quadraticCurveTo(px, y - 10 * sc, px + w / 2 + 10 * sc, y);
+        f.lineTo(px + w / 2, y - 6 * sc);
+        f.lineTo(px - w / 2, y - 6 * sc);
+        f.fill();
+        f.fillRect(px - w / 2 + 6 * sc, y - 20 * sc, w - 12 * sc, 16 * sc);
+      }
+    }
+  } else {
+    // a great gate and broken towers on the ridge
+    f.fillStyle = "#12050a";
+    const gx = 1300, gy = 470;
+    f.fillRect(gx - 150, gy - 190, 26, 190);
+    f.fillRect(gx + 124, gy - 190, 26, 190);
+    f.beginPath();
+    f.moveTo(gx - 200, gy - 200);
+    f.quadraticCurveTo(gx, gy - 230, gx + 200, gy - 200);
+    f.lineTo(gx + 190, gy - 184);
+    f.lineTo(gx - 190, gy - 184);
+    f.fill();
+    f.fillRect(gx - 170, gy - 160, 340, 14);
+    for (const [tx, th] of [[380, 200], [520, 140], [2100, 230], [2260, 160]]) {
+      f.fillRect(tx, 470 - th, 40, th);
+      f.beginPath();
+      f.moveTo(tx - 6, 470 - th);
+      f.lineTo(tx + 20, 470 - th - 30);
+      f.lineTo(tx + 46, 470 - th);
+      f.fill();
+    }
   }
-  c.stroke();
+  ridge(f, p.ridges[2], 500, 50, 31, p.mist, p.mistA * 0.8);
+
+  const m = mid.getContext("2d")!;
+  const r = rng(id === "dusk" ? 3 : 5);
+  if (id === "dusk") {
+    for (let x = -10; x < LW + 20; x += 34) {
+      if (r() < 0.35) continue;
+      bamboo(m, x + r() * 12, 40 + r() * 200, 612, 7 + r() * 4, p.back, r, (r() - 0.5) * 0.06);
+    }
+    const g = m.createLinearGradient(0, 360, 0, 612);
+    g.addColorStop(0, `rgba(${p.mist},0)`);
+    g.addColorStop(1, `rgba(${p.mist},0.35)`);
+    m.fillStyle = g;
+    m.fillRect(0, 360, LW, 252);
+    for (let x = 30; x < LW; x += 160 + r() * 200) bamboo(m, x, -40 + r() * 100, 620, 12 + r() * 6, p.mid, r, (r() - 0.5) * 0.08);
+  } else {
+    // stone pillars with hanging chains and banners
+    for (let x = 60; x < LW; x += 220 + r() * 80) {
+      const h = 300 + r() * 160;
+      m.fillStyle = p.back;
+      m.fillRect(x, 612 - h, 34, h);
+      m.fillRect(x - 8, 612 - h, 50, 14);
+      if (r() < 0.6) {
+        m.fillStyle = "#3a0a12";
+        m.beginPath();
+        m.moveTo(x + 4, 612 - h + 20);
+        m.lineTo(x + 30, 612 - h + 20);
+        m.lineTo(x + 30, 612 - h + 140);
+        m.lineTo(x + 17, 612 - h + 124);
+        m.lineTo(x + 4, 612 - h + 140);
+        m.fill();
+      }
+      m.strokeStyle = p.mid;
+      m.lineWidth = 3;
+      m.beginPath();
+      m.moveTo(x + 34, 612 - h + 30);
+      m.quadraticCurveTo(x + 130, 612 - h + 110, x + 230, 612 - h + 40);
+      m.stroke();
+    }
+    const g = m.createLinearGradient(0, 380, 0, 612);
+    g.addColorStop(0, `rgba(${p.mist},0)`);
+    g.addColorStop(1, `rgba(${p.mist},0.22)`);
+    m.fillStyle = g;
+    m.fillRect(0, 380, LW, 232);
+  }
+  const L = { far, mid };
+  layerCache.set(id, L);
+  return L;
+}
+
+// ---------------------------------------------------------------- camera
+export type Cam = { x: number; scale: number; ready: boolean };
+export function newCam(): Cam {
+  return { x: ARENA / 2, scale: 1, ready: false };
+}
+function updateCam(cam: Cam, g: Game, cw: number, ch: number) {
+  const [a, b] = g.f;
+  const sep = Math.abs(a.x - b.x);
+  const vw = Math.max(960, Math.min(1500, sep + 760));
+  let scale = Math.min(cw / vw, ch / 600);
+  scale *= 1 + g.zoomPunch * 0.05;
+  const half = cw / scale / 2;
+  let x = (a.x + b.x) / 2;
+  x = half * 2 >= ARENA ? ARENA / 2 : Math.max(half, Math.min(ARENA - half, x));
+  if (!cam.ready) {
+    cam.x = x;
+    cam.scale = scale;
+    cam.ready = true;
+  } else {
+    cam.x += (x - cam.x) * 0.12;
+    cam.scale += (scale - cam.scale) * 0.08;
+  }
 }
 
 // ---------------------------------------------------------------- fighters
-function face(f: Fighter, g: Game): Face {
-  if (f.rag > 0 || f.wet) return "dizzy";
-  if (f.stun > 0 || f.grabbedT > 0) return "shock";
-  if (f.atk) return "angry";
-  if (f.dance > 0) return "happy";
-  if (g.state === "over") return g.winner === f.idx ? "happy" : "dizzy";
-  if (f.bal < 35) return "derp";
-  return f.stick.hat === "tophat" || f.stick.hat === "crown" ? "smug" : "happy";
+function taper(path: Path2D, a: V, b: V, w1: number, w2: number) {
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const l = Math.hypot(dx, dy) || 0.001;
+  const nx = -dy / l, ny = dx / l;
+  path.moveTo(a.x + nx * w1 / 2, a.y + ny * w1 / 2);
+  path.lineTo(b.x + nx * w2 / 2, b.y + ny * w2 / 2);
+  path.arc(b.x, b.y, w2 / 2, Math.atan2(ny, nx), Math.atan2(ny, nx) + Math.PI, true);
+  path.lineTo(a.x - nx * w1 / 2, a.y - ny * w1 / 2);
+  path.arc(a.x, a.y, w1 / 2, Math.atan2(-ny, -nx), Math.atan2(-ny, -nx) + Math.PI, true);
+  path.closePath();
 }
 
-function limb(c: CanvasRenderingContext2D, pts: { x: number; y: number }[], color: string, w: number) {
-  c.beginPath();
-  c.moveTo(pts[0].x, pts[0].y);
-  for (let i = 1; i < pts.length; i++) c.lineTo(pts[i].x, pts[i].y);
-  c.strokeStyle = K;
-  c.lineWidth = w + 7;
-  c.stroke();
-  c.strokeStyle = color;
-  c.lineWidth = w;
-  c.stroke();
+function chainPath(path: Path2D, pts: V[], w0: number, w1: number) {
+  for (let i = 0; i < pts.length - 1; i++) {
+    const u = i / (pts.length - 1);
+    const u2 = (i + 1) / (pts.length - 1);
+    taper(path, pts[i], pts[i + 1], w0 + (w1 - w0) * u, w0 + (w1 - w0) * u2);
+  }
 }
 
-export function drawFighter(c: CanvasRenderingContext2D, f: Fighter, g: Game | null, t: number) {
-  const p = f.pts;
-  const s = f.s;
-  const col = f.stick.color;
-  const lw = 7 * s;
-  c.lineCap = "round";
-  c.lineJoin = "round";
-  if (g && !f.wet && g.onRaft(p[HIP].x)) {
-    const fy = g.floorY(p[HIP].x);
-    const hgt = Math.max(0, fy - Math.max(p[BF].y, p[FF].y));
-    c.fillStyle = `rgba(0,0,0,${Math.max(0.08, 0.3 - hgt / 600)})`;
-    c.beginPath();
-    c.ellipse(p[HIP].x, fy + 2, Math.max(20, 46 * s - hgt / 8), 8, g.raftA, 0, Math.PI * 2);
-    c.fill();
+/** The fighter's silhouette as separate shapes (filled one by one so overlaps never cancel out). */
+export function bodyPath(ch: Char, p: V[], face: number, hair: V[][] | null): Path2D[] {
+  const parts: Path2D[] = [];
+  let path = new Path2D();
+  const P = () => {
+    path = new Path2D();
+    parts.push(path);
+    return path;
+  };
+  const b = ch.body;
+  const s = b.h;
+  const L = b.limb * s;
+  // legs and arms
+  taper(P(), p[HIP], p[BK], 17 * L, 12 * L);
+  taper(P(), p[BK], p[BF], 12 * L, 8.5 * L);
+  taper(P(), p[HIP], p[FK], 17 * L, 12 * L);
+  taper(P(), p[FK], p[FF], 12 * L, 8.5 * L);
+  const sleeve = b.hood ? 1.25 : 1;
+  taper(P(), p[NECK], p[BE], 12 * L * sleeve, 10 * L * sleeve);
+  taper(P(), p[BE], p[BH], 10 * L * (b.hood ? 1.15 : 1), 7.5 * L);
+  taper(P(), p[NECK], p[FE], 12 * L * sleeve, 10 * L * sleeve);
+  taper(P(), p[FE], p[FH], 10 * L * (b.hood ? 1.15 : 1), 7.5 * L);
+  for (const h of [BH, FH]) P().arc(p[h].x, p[h].y, 6.5 * L, 0, Math.PI * 2);
+  // feet point forward along the shin's direction of travel
+  for (const [k, f] of [[BK, BF], [FK, FF]] as const) {
+    const fx = p[f].x + face * 13 * s, fy = p[f].y + 2 * s;
+    P();
+    path.moveTo(p[f].x, p[f].y);
+    taper(P(), p[f], { x: fx, y: fy }, 9 * L, 7 * L);
+    void k;
   }
-  limb(c, [p[NECK], p[BE], p[BH]], col, lw);
-  limb(c, [p[HIP], p[BK], p[BF]], col, lw);
-  limb(c, [p[NECK], p[HIP]], col, lw + 1);
-  limb(c, [p[HIP], p[FK], p[FF]], col, lw);
-  if (f.weapon) {
-    const a = Math.atan2(p[FH].y - p[FE].y, p[FH].x - p[FE].x);
-    c.save();
-    c.translate(p[FH].x, p[FH].y);
-    c.rotate(a);
-    c.scale(0.8 * s, 0.8 * s);
-    drawWeapon(c, f.weapon);
-    c.restore();
+  // torso: chest, waist, hips around the spine
+  const n = p[NECK], h = p[HIP];
+  const ux = (h.x - n.x), uy = (h.y - n.y);
+  const len = Math.hypot(ux, uy) || 1;
+  let nx = -uy / len, ny = ux / len;
+  if (nx * face < 0) {
+    nx = -nx;
+    ny = -ny;
   }
-  limb(c, [p[NECK], p[FE], p[FH]], col, lw);
-  // head
-  const h = p[HEAD];
-  const tilt = Math.atan2(h.y - p[NECK].y, h.x - p[NECK].x) + Math.PI / 2;
-  const r = 22;
-  c.save();
-  c.translate(h.x, h.y);
-  c.rotate(tilt);
-  c.scale(f.face * s, s);
-  shapes(c, [
-    { d: circ(0, 0, r), fill: "#ffffff", stroke: K, lw: 5 },
-    { d: circ(0, 0, r - 5), stroke: col, lw: 4 },
-  ]);
-  shapes(c, FACES[face(f, g ?? ({ state: "play" } as Game))]);
-  if (f.hatOn) drawHat(c, f.stick.hat);
-  c.restore();
-  // dizzy stars when nearly out of balance
-  if (f.bal < 25 && f.rag <= 0 && !f.wet) {
-    for (let i = 0; i < 3; i++) {
-      const a = t * 4 + (i * Math.PI * 2) / 3;
-      star(c, h.x + Math.cos(a) * 30 * s, h.y - 34 * s + Math.sin(a) * 8, 8, "#ffd64a");
+  const at = (t: number, off: number) => ({ x: n.x + ux * t + nx * off, y: n.y + uy * t + ny * off });
+  const chestF = b.chest * s * (b.female ? 0.75 : 0.62) * (b.hood ? 1.12 : 1);
+  const chestB = b.chest * s * 0.5 * (b.hood ? 1.15 : 1);
+  const waist = b.waist * s * 0.5;
+  const hipW = b.hip * s * 0.5 * (b.hood ? 1.12 : 1);
+  const pts = [at(0, chestF * 0.55), at(0.32, chestF), at(0.7, waist), at(1.02, hipW), at(1.02, -hipW), at(0.7, -waist), at(0.3, -chestB), at(0, -chestB * 0.7)];
+  P();
+  path.moveTo(pts[0].x, pts[0].y);
+  path.quadraticCurveTo(at(0.12, chestF * 1.05).x, at(0.12, chestF * 1.05).y, pts[1].x, pts[1].y);
+  path.quadraticCurveTo(at(0.52, (chestF + waist) / 2 * (b.female ? 0.9 : 1)).x, at(0.52, (chestF + waist) / 2 * (b.female ? 0.9 : 1)).y, pts[2].x, pts[2].y);
+  path.quadraticCurveTo(at(0.88, hipW * 1.05).x, at(0.88, hipW * 1.05).y, pts[3].x, pts[3].y);
+  path.lineTo(pts[4].x, pts[4].y);
+  path.quadraticCurveTo(at(0.86, -hipW).x, at(0.86, -hipW).y, pts[5].x, pts[5].y);
+  path.quadraticCurveTo(at(0.5, -chestB * 0.9).x, at(0.5, -chestB * 0.9).y, pts[6].x, pts[6].y);
+  path.quadraticCurveTo(at(0.12, -chestB).x, at(0.12, -chestB).y, pts[7].x, pts[7].y);
+  path.closePath();
+  // neck and head
+  taper(P(), p[NECK], p[HEAD], 9 * s, 9 * s);
+  const hd = p[HEAD];
+  const hr = (b.female ? 17.5 : 18.5) * s;
+  const hx = (hd.x - n.x), hy = (hd.y - n.y);
+  const hl = Math.hypot(hx, hy) || 1;
+  const upx = hx / hl, upy = hy / hl;
+  const bkx = -face, fwx = face;
+  P();
+  path.moveTo(hd.x + hr, hd.y);
+  path.arc(hd.x, hd.y, hr, 0, Math.PI * 2);
+  // jaw/chin toward the front
+  P();
+  path.moveTo(hd.x + fwx * hr * 0.4, hd.y + hr * 0.7);
+  path.arc(hd.x + fwx * hr * 0.35, hd.y + hr * 0.45, hr * 0.5, 0, Math.PI * 2);
+  if (b.hood) {
+    P();
+    path.moveTo(hd.x + bkx * 4 * s + hr + 7 * s, hd.y - 2 * s);
+    path.arc(hd.x + bkx * 4 * s, hd.y - 2 * s, hr + 7 * s, 0, Math.PI * 2);
+    P();
+    path.moveTo(hd.x + bkx * (hr + 4) * s, hd.y);
+    path.lineTo(hd.x + bkx * (hr + 12) * s, hd.y + hr * 1.3);
+    path.lineTo(hd.x + bkx * 2, hd.y + hr * 1.2);
+    path.closePath();
+  }
+  if (b.hair === "short") {
+    P();
+    path.moveTo(hd.x + hr + 2 * s, hd.y - 2 * s);
+    path.arc(hd.x + bkx * 2 * s + upx * 2, hd.y + upy * 2, hr + 2.5 * s, 0, Math.PI * 2);
+  }
+  if (b.hair === "bob") {
+    P();
+    path.moveTo(hd.x + bkx * 5 * s + hr + 4 * s, hd.y + 2 * s);
+    path.arc(hd.x + bkx * 5 * s, hd.y + 2 * s, hr + 4 * s, 0, Math.PI * 2);
+    P();
+    path.moveTo(hd.x, hd.y - hr - 2);
+    path.quadraticCurveTo(hd.x + fwx * hr * 1.2, hd.y - hr * 0.9, hd.x + fwx * hr * 1.05, hd.y - hr * 0.1);
+    path.lineTo(hd.x, hd.y - hr * 0.4);
+    path.closePath();
+  }
+  if (b.hair === "buns") {
+    P();
+    path.moveTo(hd.x + upx * (hr + 2) + 9 * s, hd.y + upy * (hr + 2));
+    path.arc(hd.x + upx * (hr + 2) + bkx * 4, hd.y + upy * (hr + 2), 9 * s, 0, Math.PI * 2);
+    P();
+    path.moveTo(hd.x + bkx * (hr + 3) + 9 * s, hd.y - 6 * s);
+    path.arc(hd.x + bkx * (hr + 3), hd.y - 6 * s, 9 * s, 0, Math.PI * 2);
+  }
+  if (b.hair === "pony") {
+    P();
+    path.moveTo(hd.x + hr + 2, hd.y - 2);
+    path.arc(hd.x + bkx * 2, hd.y - 2, hr + 2, 0, Math.PI * 2);
+  }
+  if (b.hair === "mohawk") {
+    for (let k = 0; k < 4; k++) {
+      const a = -Math.PI / 2 + (k - 1.2) * 0.42 * -face;
+      const bx0 = hd.x + Math.cos(a - 0.18) * hr, by0 = hd.y + Math.sin(a - 0.18) * hr;
+      const bx1 = hd.x + Math.cos(a + 0.18) * hr, by1 = hd.y + Math.sin(a + 0.18) * hr;
+      const tx = hd.x + Math.cos(a) * (hr + 16 * s) + bkx * 4, ty = hd.y + Math.sin(a) * (hr + 16 * s);
+      P();
+      path.moveTo(bx0, by0);
+      path.lineTo(tx, ty);
+      path.lineTo(bx1, by1);
+      path.closePath();
     }
   }
-}
-
-function star(c: CanvasRenderingContext2D, x: number, y: number, r: number, fill: string, rot = -Math.PI / 2) {
-  c.beginPath();
-  for (let k = 0; k < 10; k++) {
-    const a = rot + (k * Math.PI) / 5;
-    const rr = k % 2 ? r * 0.45 : r;
-    c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+  if (b.beard) {
+    P();
+    path.moveTo(hd.x + fwx * hr * 0.9, hd.y + 2);
+    path.quadraticCurveTo(hd.x + fwx * hr * 1.0, hd.y + hr * 1.5, hd.x + fwx * 2, hd.y + hr * 1.35);
+    path.lineTo(hd.x + bkx * hr * 0.3, hd.y + hr * 0.6);
+    path.closePath();
   }
-  c.closePath();
-  c.fillStyle = fill;
-  c.fill();
-  c.strokeStyle = K;
-  c.lineWidth = 2.5;
-  c.stroke();
-}
-
-function burst(c: CanvasRenderingContext2D, x: number, y: number, r1: number, r2: number, n: number, fill: string) {
-  c.beginPath();
-  for (let k = 0; k < n * 2; k++) {
-    const a = (k * Math.PI) / n + 0.2;
-    const r = k % 2 ? r2 : r1;
-    c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
+  if (hair) {
+    for (const chain of hair) {
+      if (b.headband) chainPath(P(), chain, 5 * s, 2 * s);
+      else chainPath(P(), chain, 10 * s, 3.5 * s);
+    }
   }
-  c.closePath();
-  c.fillStyle = fill;
-  c.fill();
-  c.strokeStyle = K;
-  c.lineWidth = 4;
-  c.stroke();
+  return parts;
 }
 
-function item(c: CanvasRenderingContext2D, it: Item, t: number) {
-  c.save();
-  c.translate(it.x, it.y - (it.landed ? Math.abs(Math.sin(t * 4)) * 6 : 0));
-  c.rotate(it.rot);
-  if (it.landed) {
-    c.fillStyle = "rgba(255,255,255,0.35)";
+function eyes(c: CanvasRenderingContext2D, f: Fighter, alpha = 1) {
+  const p = f.pts;
+  const hd = p[HEAD];
+  const s = f.s;
+  const fw = f.face;
+  const x = hd.x + fw * 9 * s, y = hd.y - 2 * s;
+  c.globalAlpha = alpha;
+  c.strokeStyle = "#fff6ea";
+  c.fillStyle = "#fff6ea";
+  c.lineCap = "round";
+  if (f.state === "ko") {
+    c.lineWidth = 2.2;
     c.beginPath();
-    c.arc(0, -4, 44 + Math.sin(t * 6) * 4, 0, Math.PI * 2);
+    c.moveTo(x - 4, y - 4);
+    c.lineTo(x + 4, y + 4);
+    c.moveTo(x + 4, y - 4);
+    c.lineTo(x - 4, y + 4);
+    c.stroke();
+  } else if (f.state === "stun" || f.state === "air" || f.state === "thrown") {
+    c.beginPath();
+    c.arc(x, y, 3.2 * s, 0, Math.PI * 2);
     c.fill();
+  } else {
+    c.lineWidth = 3 * s;
+    c.beginPath();
+    c.moveTo(x - fw * 4 * s, y - 1);
+    c.lineTo(x + fw * 5 * s, y - 2.5 * s);
+    c.stroke();
+    if (f.ch.body.female) {
+      c.lineWidth = 1.6;
+      c.beginPath();
+      c.moveTo(x + fw * 4 * s, y - 3 * s);
+      c.lineTo(x + fw * 7 * s, y - 6 * s);
+      c.stroke();
+    }
   }
-  const len = it.w === "noodle" ? 140 : it.w === "chicken" ? 114 : 96;
-  c.scale(0.7, 0.7);
-  c.translate(-len / 2, 0);
-  drawWeapon(c, it.w);
+  c.globalAlpha = 1;
+}
+
+function drawFighter(c: CanvasRenderingContext2D, f: Fighter, light: V, t: number) {
+  const p = f.pts;
+  const col = f.ch.color;
+  // after-images
+  for (const gh of f.ghosts) {
+    c.globalAlpha = 0.35 * (1 - gh.t / 0.25);
+    c.fillStyle = col;
+    for (const part of bodyPath(f.ch, gh.pts, f.face, null)) c.fill(part);
+  }
+  c.globalAlpha = 1;
+  // trail of the striking limb
+  if (f.trail.length > 2) {
+    const tr = f.trail;
+    c.lineCap = "round";
+    for (let i = 1; i < tr.length; i++) {
+      const u = i / tr.length;
+      c.strokeStyle = col;
+      c.globalAlpha = u * 0.55;
+      c.lineWidth = 4 + u * 20;
+      c.beginPath();
+      c.moveTo(tr[i - 1].x, tr[i - 1].y);
+      c.lineTo(tr[i].x, tr[i].y);
+      c.stroke();
+      c.strokeStyle = "#fffbe8";
+      c.globalAlpha = u * 0.8;
+      c.lineWidth = 2 + u * 5;
+      c.stroke();
+    }
+    c.globalAlpha = 1;
+  }
+  const path = bodyPath(f.ch, p, f.face, f.hair);
+  c.save();
+  // spin flip (spinning kicks): squash across the hip
+  if (f.flipT >= 0) {
+    const sx = Math.cos((f.flipT / 0.2) * Math.PI * 2);
+    c.translate(p[HIP].x, 0);
+    c.scale(Math.sign(sx) * Math.max(0.15, Math.abs(sx)), 1);
+    c.translate(-p[HIP].x, 0);
+  }
+  // rim light on the side facing the stage's light
+  c.save();
+  c.translate(light.x * 3, light.y * 3);
+  c.fillStyle = col;
+  c.globalAlpha = 0.95;
+  for (const part of path) c.fill(part);
+  c.restore();
+  c.globalAlpha = 1;
+  c.fillStyle = f.flash > 0 ? "#ffffff" : INK;
+  for (const part of path) c.fill(part);
+  if (f.ch.body.headband) {
+    const hd = p[HEAD];
+    c.strokeStyle = col;
+    c.lineWidth = 4 * f.s;
+    c.beginPath();
+    c.arc(hd.x, hd.y, 18 * f.s, -Math.PI * 0.95, -Math.PI * 0.05);
+    c.stroke();
+  }
+  if (f.flash <= 0) eyes(c, f);
+  if (f.special && f.special.t < 0.3 && f.special.kind !== "teleport") {
+    c.globalAlpha = 0.25 + Math.sin(t * 40) * 0.15;
+    c.fillStyle = col;
+    for (const part of path) c.fill(part);
+    c.globalAlpha = 1;
+  }
   c.restore();
 }
 
-function fxDraw(c: CanvasRenderingContext2D, e: Fx) {
-  const u = e.t / e.life;
+/** A fighter standing in their stance, for the select screen. */
+export function drawPortrait(c: CanvasRenderingContext2D, ch: Char, w: number, h: number, t: number, flip = false) {
+  c.clearRect(0, 0, w, h);
+  const f = new Fighter(0, ch, 0);
+  f.idlePh = t;
+  f.face = flip ? -1 : 1;
+  f.x = 0;
+  f.y = FLOOR - 68 * ch.body.h;
+  const tg = f.targets(t);
+  f.pts = tg.map((p) => ({ x: p.x, y: p.y, px: p.x, py: p.y }));
+  // settle the hair
+  f.hair = f.makeHair();
+  const g = new Game(ch, ch);
+  for (let i = 0; i < 40; i++) g.stepHair(f, 1 / 60);
+  const sc = h / 230;
   c.save();
-  if (e.kind === "word") {
-    const pop = e.t < 0.08 ? 0.6 + (e.t / 0.08) * 0.6 : e.t < 0.16 ? 1.2 - ((e.t - 0.08) / 0.08) * 0.2 : 1;
-    c.globalAlpha = u > 0.75 ? 1 - (u - 0.75) / 0.25 : 1;
-    c.translate(e.x, e.y);
-    c.rotate(e.rot ?? 0);
-    c.scale(pop * (e.size ?? 1), pop * (e.size ?? 1));
-    c.font = "800 44px 'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif";
-    c.textAlign = "center";
-    c.textBaseline = "middle";
-    c.lineJoin = "round";
-    c.strokeStyle = K;
-    c.lineWidth = 9;
-    c.strokeText(e.text ?? "", 0, 0);
-    c.fillStyle = e.color ?? "#ffd64a";
-    c.fillText(e.text ?? "", 0, 0);
-  } else if (e.kind === "spark") {
-    const s = (e.size ?? 1) * (0.7 + u * 0.6);
-    c.globalAlpha = 1 - u;
-    burst(c, e.x, e.y, 46 * s, 20 * s, 9, "#ffffff");
-    burst(c, e.x, e.y, 26 * s, 12 * s, 7, "#ffd64a");
-  } else if (e.kind === "drop") {
-    c.globalAlpha = 1 - u * 0.6;
-    c.fillStyle = "#e8f8ff";
-    c.strokeStyle = "#1a7fb0";
-    c.lineWidth = 2;
-    c.beginPath();
-    c.arc(e.x, e.y, e.size ?? 5, 0, Math.PI * 2);
-    c.fill();
-    c.stroke();
-  } else if (e.kind === "ring") {
-    c.globalAlpha = 1 - u;
-    c.strokeStyle = "#ffffff";
-    c.lineWidth = 4;
-    c.beginPath();
-    c.ellipse(e.x, e.y, (30 + u * 120) * (e.size ?? 1), (6 + u * 18) * (e.size ?? 1), 0, 0, Math.PI * 2);
-    c.stroke();
-  } else if (e.kind === "hat" && e.hat) {
-    c.translate(e.x, e.y);
-    c.rotate(e.rot ?? 0);
-    drawHat(c, e.hat);
-  } else if (e.kind === "chunk" && e.text) {
-    c.globalAlpha = 1 - u * 0.5;
-    c.translate(e.x, e.y);
-    c.rotate(e.rot ?? 0);
-    c.scale(0.5, 0.5);
-    drawWeapon(c, e.text as Weapon);
-  } else if (e.kind === "feather") {
-    c.globalAlpha = 1 - u;
-    c.translate(e.x, e.y);
-    c.rotate(e.rot ?? 0);
-    shapes(c, [{ d: "M0 0 q 9 -11 18 0 q -9 11 -18 0 Z", fill: "#ffffff", stroke: K, lw: 2.5 }]);
-  } else if (e.kind === "star") {
-    c.globalAlpha = 1 - u;
-    star(c, e.x, e.y, 9, "#ffd64a", e.rot ?? 0);
-  }
+  c.translate(w / 2, h - 10 * sc);
+  c.scale(sc, sc);
+  c.translate(0, -FLOOR);
+  const gr = c.createRadialGradient(0, FLOOR - 10, 4, 0, FLOOR - 10, 70);
+  gr.addColorStop(0, ch.color + "66");
+  gr.addColorStop(1, ch.color + "00");
+  c.fillStyle = gr;
+  c.fillRect(-90, FLOOR - 40, 180, 60);
+  drawFighter(c, f, { x: 1, y: -0.6 }, t);
   c.restore();
 }
 
-/** Draws the whole scene. `scale`/`ox`/`oy` map the 1280×720 world into the canvas. */
-export function render(c: CanvasRenderingContext2D, g: Game, cw: number, ch: number, scale: number, ox: number, oy: number) {
-  // sky and sea past the world's edges (wide or tall screens)
-  const horizon = oy + 430 * scale;
-  const sky = c.createLinearGradient(0, oy, 0, horizon);
-  sky.addColorStop(0, "#5db8ee");
-  sky.addColorStop(1, "#cdefff");
-  c.fillStyle = sky;
-  c.fillRect(0, 0, cw, horizon);
-  c.fillStyle = "#0f6a96";
-  c.fillRect(0, horizon, cw, ch - horizon);
-  c.save();
+// ---------------------------------------------------------------- effects
+function fx(c: CanvasRenderingContext2D, g: Game) {
+  for (const e of g.fx) {
+    const u = e.t / e.life;
+    if (e.kind === "spark") {
+      c.strokeStyle = e.color ?? "#fff";
+      c.globalAlpha = 1 - u;
+      c.lineWidth = e.size ?? 2;
+      c.beginPath();
+      c.moveTo(e.x, e.y);
+      c.lineTo(e.x - e.vx * 0.03, e.y - e.vy * 0.03);
+      c.stroke();
+    } else if (e.kind === "ink") {
+      c.fillStyle = INK;
+      c.globalAlpha = 1 - u * 0.7;
+      c.beginPath();
+      c.ellipse(e.x, e.y, (e.size ?? 4) * (1 + u), (e.size ?? 4) * 0.7, Math.atan2(e.vy, e.vx), 0, Math.PI * 2);
+      c.fill();
+    } else if (e.kind === "dust") {
+      c.fillStyle = "rgba(200,180,170,1)";
+      c.globalAlpha = (1 - u) * 0.25;
+      c.beginPath();
+      c.arc(e.x, e.y, (e.size ?? 8) * (1 + u * 1.5), 0, Math.PI * 2);
+      c.fill();
+    } else if (e.kind === "flash") {
+      const r = 70 * (e.size ?? 1) * (0.6 + u * 0.8);
+      const gr = c.createRadialGradient(e.x, e.y, 0, e.x, e.y, r);
+      gr.addColorStop(0, "rgba(255,255,255,1)");
+      gr.addColorStop(0.3, "rgba(255,248,220,0.8)");
+      gr.addColorStop(1, (e.color ?? "#ffffff") + "00");
+      c.globalAlpha = 1 - u;
+      c.fillStyle = gr;
+      c.beginPath();
+      c.arc(e.x, e.y, r, 0, Math.PI * 2);
+      c.fill();
+      // star burst
+      c.fillStyle = "#ffffff";
+      c.beginPath();
+      const n = 9;
+      for (let k = 0; k < n * 2; k++) {
+        const a = (k * Math.PI) / n + e.x;
+        const rr = (k % 2 ? 10 : 46) * (e.size ?? 1) * (1 - u * 0.5);
+        c.lineTo(e.x + Math.cos(a) * rr, e.y + Math.sin(a) * rr);
+      }
+      c.fill();
+    } else if (e.kind === "ring") {
+      c.strokeStyle = e.color ?? "#fff";
+      c.globalAlpha = 1 - u;
+      c.lineWidth = 4 * (1 - u) + 1;
+      c.beginPath();
+      c.arc(e.x, e.y, (20 + u * 80) * (e.size ?? 1), 0, Math.PI * 2);
+      c.stroke();
+    } else if (e.kind === "shock") {
+      c.strokeStyle = e.color ?? "#fff";
+      c.globalAlpha = 1 - u;
+      c.lineWidth = 8 * (1 - u) + 2;
+      c.beginPath();
+      c.ellipse(e.x, e.y, 30 + u * 320, 8 + u * 30, 0, 0, Math.PI * 2);
+      c.stroke();
+    } else if (e.kind === "ember") {
+      c.fillStyle = e.color ?? "#ffb347";
+      c.globalAlpha = 1 - u;
+      c.beginPath();
+      c.arc(e.x, e.y, (e.size ?? 3) * (1 - u * 0.5), 0, Math.PI * 2);
+      c.fill();
+    } else if (e.kind === "speed") {
+      c.strokeStyle = "#fff8e8";
+      c.globalAlpha = (1 - u) * 0.6;
+      c.lineWidth = 3;
+      for (let k = 0; k < 16; k++) {
+        const a = (k / 16) * Math.PI * 2 + k * 0.37;
+        const r1 = 90 + u * 60, r2 = 220 + (k % 3) * 60 + u * 60;
+        c.beginPath();
+        c.moveTo(e.x + Math.cos(a) * r1, e.y + Math.sin(a) * r1);
+        c.lineTo(e.x + Math.cos(a) * r2, e.y + Math.sin(a) * r2);
+        c.stroke();
+      }
+    } else if (e.kind === "word") {
+      const pop = e.t < 0.08 ? 0.6 + (e.t / 0.08) * 0.6 : e.t < 0.16 ? 1.2 - ((e.t - 0.08) / 0.08) * 0.2 : 1;
+      c.save();
+      c.globalAlpha = u > 0.7 ? 1 - (u - 0.7) / 0.3 : 1;
+      c.translate(e.x, e.y);
+      c.rotate(e.rot ?? 0);
+      c.scale(pop * (e.size ?? 1), pop * (e.size ?? 1));
+      c.font = "800 34px 'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif";
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.lineJoin = "round";
+      c.strokeStyle = INK;
+      c.lineWidth = 8;
+      c.strokeText(e.text ?? "", 0, 0);
+      c.fillStyle = e.color ?? "#fff";
+      c.fillText(e.text ?? "", 0, 0);
+      c.restore();
+    }
+  }
+  c.globalAlpha = 1;
+  // chi orbs
+  for (const ob of g.orbs) {
+    const col = g.f[ob.owner].ch.color;
+    const gr = c.createRadialGradient(ob.x, ob.y, 0, ob.x, ob.y, 40);
+    gr.addColorStop(0, "#ffffff");
+    gr.addColorStop(0.3, col);
+    gr.addColorStop(1, col + "00");
+    c.fillStyle = gr;
+    c.beginPath();
+    c.arc(ob.x, ob.y, 40, 0, Math.PI * 2);
+    c.fill();
+  }
+}
+
+// ---------------------------------------------------------------- the whole frame
+type Amb = { x: number; y: number; vx: number; vy: number; r: number; rot: number; vr: number; pink: boolean };
+let ambient: Amb[] = [];
+let ambientStage: StageId | null = null;
+
+export function render(c: CanvasRenderingContext2D, g: Game, stage: StageId, cam: Cam, cw: number, ch: number, dt: number) {
+  const P = STAGES[stage];
+  const L = layerCache.get(stage) ?? makeLayers(stage);
+  updateCam(cam, g, cw, ch);
+  const sc = cam.scale;
   const sh = g.shake;
-  c.translate(ox + (sh ? (Math.random() - 0.5) * sh : 0) * scale, oy + (sh ? (Math.random() - 0.5) * sh : 0) * scale);
-  c.drawImage(background(scale), 0, 0, W * scale, H * scale);
-  c.scale(scale, scale);
-  waves(c, g.time);
-  seagull(c, g.time);
-  raft(c, g);
-  for (const it of g.items) item(c, it, g.time);
-  // the one not attacking is drawn first so swings land on top
-  const order = g.f[0].atk ? [g.f[1], g.f[0]] : [g.f[0], g.f[1]];
-  for (const f of order) drawFighter(c, f, g, g.time);
-  seaFront(c, g.time);
-  for (const e of g.fx) fxDraw(c, e);
-  if (g.tiltWarn > 0) {
+  const shx = sh ? (Math.random() - 0.5) * sh : 0, shy = sh ? (Math.random() - 0.5) * sh : 0;
+  const ty = ch * 0.86 - FLOOR * sc + shy * sc;
+  const worldToScreenX = (wx: number) => cw / 2 + (wx - cam.x) * sc + shx * sc;
+
+  // sky
+  const sky = c.createLinearGradient(0, 0, 0, ty + 520 * sc);
+  P.sky.forEach((col, i) => sky.addColorStop(i / (P.sky.length - 1), col));
+  c.fillStyle = sky;
+  c.fillRect(0, 0, cw, ch);
+  // sun / moon with a halo, barely moving
+  const ox = cw * P.orbX - (cam.x - ARENA / 2) * sc * 0.04;
+  const oy = ty + (420 - 420 * (1 - P.orbY)) * sc - 120 * sc;
+  const halo = c.createRadialGradient(ox, oy, 0, ox, oy, P.orbR * 3 * sc);
+  halo.addColorStop(0, P.orbGlow + "0.55)");
+  halo.addColorStop(1, P.orbGlow + "0)");
+  c.fillStyle = halo;
+  c.fillRect(0, 0, cw, ch);
+  c.fillStyle = P.orb;
+  c.beginPath();
+  c.arc(ox, oy, P.orbR * sc, 0, Math.PI * 2);
+  c.fill();
+  if (stage === "moon") {
+    c.fillStyle = "rgba(120,10,20,0.35)";
+    for (const [dx, dy, r] of [[-30, -20, 22], [26, 30, 16], [40, -40, 10], [-10, 50, 12]]) {
+      c.beginPath();
+      c.arc(ox + dx * sc, oy + dy * sc, r * sc, 0, Math.PI * 2);
+      c.fill();
+    }
+  }
+  // parallax layers (drawn in world units, scaled like the world)
+  const layer = (img: HTMLCanvasElement, f: number) => {
+    // the layer point at the screen centre moves only a fraction f of the camera's travel
+    const left = cw / 2 - (ARENA / 2 + (cam.x - ARENA / 2) * f - (ARENA / 2 - LW / 2)) * sc + shx * sc * f;
+    c.drawImage(img, left, ty, LW * sc, 720 * sc);
+  };
+  layer(L.far, 0.25);
+  layer(L.mid, 0.6);
+
+  // floor
+  const fy = ty + FLOOR * sc;
+  const fl = c.createLinearGradient(0, fy, 0, ch);
+  fl.addColorStop(0, P.floorTop);
+  fl.addColorStop(1, P.floorBot);
+  c.fillStyle = fl;
+  c.fillRect(0, fy, cw, ch - fy);
+  c.fillStyle = P.edge;
+  c.globalAlpha = 0.45;
+  c.fillRect(0, fy - 1, cw, 3 * sc);
+  c.globalAlpha = 1;
+  c.strokeStyle = "rgba(0,0,0,0.45)";
+  c.lineWidth = 2;
+  for (let wx = -400; wx < ARENA + 400; wx += 130) {
+    const x0 = worldToScreenX(wx);
+    const x1 = worldToScreenX(ARENA / 2 + (wx - ARENA / 2) * 1.9);
+    c.beginPath();
+    c.moveTo(x0, fy);
+    c.lineTo(x1, ch);
+    c.stroke();
+  }
+  for (const yy of [0.25, 0.6]) {
+    c.beginPath();
+    c.moveTo(0, fy + (ch - fy) * yy);
+    c.lineTo(cw, fy + (ch - fy) * yy);
+    c.stroke();
+  }
+  // light pooled on the stones under the sun/moon
+  const pool = c.createRadialGradient(ox, fy + 10 * sc, 0, ox, fy + 10 * sc, 360 * sc);
+  pool.addColorStop(0, P.orbGlow + "0.25)");
+  pool.addColorStop(1, P.orbGlow + "0)");
+  c.fillStyle = pool;
+  c.fillRect(0, fy, cw, ch - fy);
+
+  // world space
+  c.save();
+  c.translate(cw / 2 - cam.x * sc + shx * sc, ty);
+  c.scale(sc, sc);
+  // arena ends: stone posts with lamps (where wall bounces happen)
+  for (const wx of [WALL_L - 34, WALL_R + 34]) {
+    c.fillStyle = "#08040a";
+    c.fillRect(wx - 18, FLOOR - 230, 36, 230);
+    c.fillRect(wx - 28, FLOOR - 240, 56, 16);
+    const flick = 0.85 + Math.sin(g.time * 23 + wx) * 0.08 + Math.sin(g.time * 7) * 0.07;
+    const lg = c.createRadialGradient(wx, FLOOR - 262, 0, wx, FLOOR - 262, 90 * flick);
+    lg.addColorStop(0, P.prop + "cc");
+    lg.addColorStop(1, P.prop + "00");
+    c.fillStyle = lg;
+    c.beginPath();
+    c.arc(wx, FLOOR - 262, 90, 0, Math.PI * 2);
+    c.fill();
+    if (stage === "moon") {
+      c.fillStyle = "#ffd06a";
+      c.beginPath();
+      c.moveTo(wx - 10, FLOOR - 246);
+      c.quadraticCurveTo(wx - 12, FLOOR - 270 * flick, wx, FLOOR - 296 * flick);
+      c.quadraticCurveTo(wx + 12, FLOOR - 270 * flick, wx + 10, FLOOR - 246);
+      c.fill();
+    } else {
+      c.fillStyle = P.prop;
+      c.beginPath();
+      c.roundRect(wx - 13, FLOOR - 280, 26, 32, 8);
+      c.fill();
+    }
+  }
+  // shadows
+  for (const f of g.f) {
+    const hgt = Math.max(0, FLOOR - Math.max(f.pts[BF].y, f.pts[FF].y));
+    c.fillStyle = `rgba(0,0,0,${Math.max(0.15, 0.55 - hgt / 500)})`;
+    c.beginPath();
+    c.ellipse(f.pts[HIP].x, FLOOR + 2, Math.max(24, 52 * f.s - hgt / 10), 7, 0, 0, Math.PI * 2);
+    c.fill();
+  }
+  // attacker on top
+  const [a, b] = g.f;
+  const order = a.state === "atk" || a.special ? [b, a] : [a, b];
+  for (const f of order) drawFighter(c, f, P.light, g.time);
+  fx(c, g);
+  c.restore();
+
+  // ambient particles (screen space)
+  if (ambientStage !== stage || ambient.length === 0) {
+    ambientStage = stage;
+    ambient = Array.from({ length: 34 }, () => ({ x: Math.random(), y: Math.random(), vx: 0, vy: 0, r: 0.6 + Math.random() * 0.9, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 3, pink: Math.random() < 0.5 }));
+  }
+  for (const a2 of ambient) {
+    if (P.particles === "petals") {
+      a2.x += (-0.02 + Math.sin(g.time + a2.rot) * 0.01) * dt;
+      a2.y += 0.05 * a2.r * dt;
+    } else {
+      a2.x += Math.sin(g.time * 2 + a2.rot) * 0.01 * dt;
+      a2.y -= 0.06 * a2.r * dt;
+    }
+    a2.rot += a2.vr * dt;
+    if (a2.y > 1.05) a2.y = -0.05;
+    if (a2.y < -0.05) a2.y = 1.05;
+    if (a2.x < -0.05) a2.x = 1.05;
+    if (a2.x > 1.05) a2.x = -0.05;
+    const x = a2.x * cw, y = a2.y * ch;
+    if (P.particles === "petals") {
+      c.save();
+      c.translate(x, y);
+      c.rotate(a2.rot);
+      c.fillStyle = a2.pink ? "rgba(255,179,200,0.85)" : "rgba(43,21,48,0.9)";
+      c.beginPath();
+      c.ellipse(0, 0, 6 * a2.r * sc, 2.6 * a2.r * sc, 0, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+    } else {
+      c.fillStyle = a2.pink ? "rgba(255,120,60,0.9)" : "rgba(255,200,90,0.8)";
+      c.beginPath();
+      c.arc(x, y, 1.8 * a2.r * sc, 0, Math.PI * 2);
+      c.fill();
+    }
+  }
+  // foreground: two big dark shapes at the edges for depth
+  c.fillStyle = "rgba(4,2,6,0.9)";
+  if (stage === "dusk") {
+    const fx0 = worldToScreenX(cam.x - (cw / sc) * 0.62 - (cam.x - ARENA / 2) * 0.3);
+    const fx1 = worldToScreenX(cam.x + (cw / sc) * 0.62 - (cam.x - ARENA / 2) * 0.3);
+    for (const x of [fx0, fx1]) {
+      c.beginPath();
+      c.roundRect(x - 26 * sc, -20, 52 * sc, ch + 40, 26 * sc);
+      c.fill();
+    }
+  } else {
+    c.beginPath();
+    c.moveTo(0, ch);
+    c.lineTo(0, ch * 0.92);
+    c.quadraticCurveTo(cw * 0.15, ch * 0.88, cw * 0.3, ch);
+    c.fill();
+    c.beginPath();
+    c.moveTo(cw, ch);
+    c.lineTo(cw, ch * 0.9);
+    c.quadraticCurveTo(cw * 0.85, ch * 0.87, cw * 0.7, ch);
+    c.fill();
+  }
+  // vignette, and a dark red pulse during the knockout
+  const vg = c.createRadialGradient(cw / 2, ch * 0.5, Math.min(cw, ch) * 0.35, cw / 2, ch * 0.5, Math.max(cw, ch) * 0.75);
+  vg.addColorStop(0, "rgba(0,0,0,0)");
+  vg.addColorStop(1, "rgba(0,0,0,0.7)");
+  c.fillStyle = vg;
+  c.fillRect(0, 0, cw, ch);
+  if (g.phase === "ko" && g.phaseT < 1.2) {
+    c.fillStyle = `rgba(120,0,10,${0.35 * (1 - g.phaseT / 1.2)})`;
+    c.fillRect(0, 0, cw, ch);
+  }
+  // combo counters
+  for (const f of g.f) {
+    if (f.combo < 2 || f.comboT <= 0) continue;
+    const left = f.idx === 0;
+    const x = left ? cw * 0.06 : cw * 0.94;
+    const y = ch * 0.38;
+    const a2 = Math.min(1, f.comboT / 0.3);
+    const pop = 1 + Math.max(0, f.comboT - 0.95) * 3;
     c.save();
-    c.translate(640, 250);
-    const pulse = 1 + Math.sin(g.time * 14) * 0.05;
-    c.scale(pulse, pulse);
-    c.font = "800 40px 'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif";
-    c.textAlign = "center";
-    c.textBaseline = "middle";
+    c.globalAlpha = a2;
+    c.translate(x, y);
+    c.scale(pop, pop);
+    c.textAlign = left ? "left" : "right";
+    c.textBaseline = "alphabetic";
+    const big = Math.max(40, Math.min(96, ch * 0.14));
+    c.font = `800 ${big}px 'Bricolage Grotesque', 'Arial Black', sans-serif`;
     c.lineJoin = "round";
-    c.strokeStyle = K;
-    c.lineWidth = 9;
-    const txt = `RAFT TILTS IN ${Math.ceil(g.tiltWarn)}…`;
-    c.strokeText(txt, 0, 0);
-    c.fillStyle = "#ff6b2c";
-    c.fillText(txt, 0, 0);
+    c.strokeStyle = INK;
+    c.lineWidth = 8;
+    c.strokeText(String(f.combo), 0, 0);
+    c.fillStyle = "#fff3e2";
+    c.fillText(String(f.combo), 0, 0);
+    const w = c.measureText(String(f.combo)).width;
+    c.font = `800 ${big * 0.34}px 'Bricolage Grotesque', 'Arial Black', sans-serif`;
+    c.fillStyle = f.ch.color;
+    c.strokeText("HITS", left ? w + 8 : -w - 8, 0);
+    c.fillText("HITS", left ? w + 8 : -w - 8, 0);
+    c.font = `700 ${big * 0.2}px Figtree, system-ui, sans-serif`;
+    c.fillStyle = "#ffcf5a";
+    c.strokeText(`${Math.round(f.comboDmg)} DAMAGE`, 0, big * 0.32);
+    c.fillText(`${Math.round(f.comboDmg)} DAMAGE`, 0, big * 0.32);
     c.restore();
   }
-  c.restore();
+  // banner: ROUND 1, FIGHT!, K.O., winner
+  const bn = g.banner;
+  if (bn) {
+    const pop = bn.t < 0.12 ? 1.6 - (bn.t / 0.12) * 0.6 : 1;
+    const fade = g.phase === "fight" ? Math.max(0, 1 - bn.t / 0.8) : 1;
+    c.save();
+    c.globalAlpha = Math.min(1, bn.t / 0.06) * fade;
+    c.translate(cw / 2, ch * 0.42);
+    c.scale(pop, pop);
+    const size = Math.max(48, Math.min(150, Math.min(cw * 0.11, ch * 0.2)));
+    c.font = `800 ${size}px 'Bricolage Grotesque', 'Arial Black', sans-serif`;
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.lineJoin = "round";
+    c.shadowColor = bn.color;
+    c.shadowBlur = 30;
+    c.strokeStyle = INK;
+    c.lineWidth = size * 0.12;
+    c.strokeText(bn.text, 0, 0);
+    c.shadowBlur = 0;
+    const gr = c.createLinearGradient(0, -size / 2, 0, size / 2);
+    gr.addColorStop(0, "#ffffff");
+    gr.addColorStop(0.45, bn.color);
+    gr.addColorStop(1, "#3a0006");
+    c.fillStyle = gr;
+    c.fillText(bn.text, 0, 0);
+    if (bn.sub) {
+      c.font = `800 ${size * 0.36}px 'Bricolage Grotesque', 'Arial Black', sans-serif`;
+      c.lineWidth = 6;
+      c.strokeText(bn.sub, 0, size * 0.75);
+      c.fillStyle = "#ffd38a";
+      c.fillText(bn.sub, 0, size * 0.75);
+    }
+    c.restore();
+  }
 }
-
-/** A small standing stickman for the picker cards. */
-export function drawPreview(c: CanvasRenderingContext2D, stick: Stick, w: number, h: number, t: number) {
-  c.clearRect(0, 0, w, h);
-  const f = new Fighter(0, stick, 0);
-  f.dance = Math.max(0.0001, t);
-  const sc = h / 250;
-  c.save();
-  c.translate(w / 2, h - 14 * sc);
-  c.scale(sc, sc);
-  f.x = 0;
-  f.y = -68 * stick.size;
-  f.ground = true;
-  f.dance = t > 0 ? t : 0;
-  const pose = f.pose(t);
-  f.pts = pose.map((p) => ({ x: p.x, y: p.y, px: p.x, py: p.y }));
-  c.fillStyle = "rgba(15,106,150,0.22)";
-  c.beginPath();
-  c.ellipse(0, 2, 46, 8, 0, 0, Math.PI * 2);
-  c.fill();
-  drawFighter(c, f, null, t);
-  c.restore();
-}
-
-export { RAFT_L, RAFT_R };

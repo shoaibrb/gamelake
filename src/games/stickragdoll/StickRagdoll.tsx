@@ -1,59 +1,64 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { MutableRefObject } from "react";
 import { isMuted, setMuted, unlock } from "../shared/sfx";
 import { play } from "./audio";
-import { drawPreview, render } from "./draw";
-import { Bot, Game, H, Input, NO_INPUT, STICKS, W, WEAPONS } from "./engine";
+import { Cam, drawPortrait, newCam, render, StageId, STAGES } from "./draw";
+import { Bot, CHARS, Game, Input, NO_INPUT, STEP } from "./engine";
 import s from "./stickragdoll.module.css";
 
-type Screen = "menu" | "pick" | "play" | "over";
-type Mode = { cpu: 0 | 1 | 2 | null };
-type Hud = { names: [string, string]; colors: [string, string]; bal: [number, number]; score: [number, number]; time: number; sudden: boolean; weapons: [string | null, string | null] };
-
-const STEP = 1 / 120;
+type Screen = "menu" | "pick" | "vs" | "play" | "over";
+type Hud = { names: [string, string]; colors: [string, string]; hp: [number, number]; chi: [number, number]; wins: [number, number]; time: number; specials: [string, string] };
 const LEVELS = ["Easy", "Medium", "Hard"] as const;
 
-function blank(): Input {
-  return { ...NO_INPUT };
-}
+const blank = (): Input => ({ ...NO_INPUT });
 
-/** Keyboard: one player uses every key; two players split the keyboard. */
+/** Keyboard: one player can use either hand; two players split the keyboard. */
 function keyInput(keys: Set<string>, who: 0 | 1, twoP: boolean): Input {
   const k = (...c: string[]) => c.some((x) => keys.has(x));
   if (!twoP) {
     return {
-      left: k("KeyA", "ArrowLeft"), right: k("KeyD", "ArrowRight"), jump: k("KeyW", "ArrowUp", "Space"),
-      hit: k("KeyJ", "KeyF", "KeyZ"), grab: k("KeyK", "KeyG", "KeyX"), taunt: k("KeyT", "KeyS", "ArrowDown"),
+      left: k("KeyA", "ArrowLeft"), right: k("KeyD", "ArrowRight"), up: k("KeyW", "ArrowUp", "Space"), down: k("KeyS", "ArrowDown"),
+      punch: k("KeyJ", "KeyZ"), kick: k("KeyK", "KeyX"), block: k("KeyL", "KeyC", "ShiftLeft"), special: k("KeyI", "KeyU", "KeyV"),
     };
   }
-  if (who === 0) return { left: k("KeyA"), right: k("KeyD"), jump: k("KeyW"), hit: k("KeyF"), grab: k("KeyG"), taunt: k("KeyS") };
-  return { left: k("ArrowLeft"), right: k("ArrowRight"), jump: k("ArrowUp"), hit: k("KeyK", "Period"), grab: k("KeyL", "Slash"), taunt: k("ArrowDown") };
+  if (who === 0) return { left: k("KeyA"), right: k("KeyD"), up: k("KeyW"), down: k("KeyS"), punch: k("KeyF"), kick: k("KeyG"), block: k("KeyH"), special: k("KeyT") };
+  return { left: k("ArrowLeft"), right: k("ArrowRight"), up: k("ArrowUp"), down: k("ArrowDown"), punch: k("KeyK", "Numpad1"), kick: k("KeyL", "Numpad2"), block: k("Semicolon", "Numpad3"), special: k("KeyO", "Numpad5") };
 }
 function merge(a: Input, b: Input): Input {
-  return { left: a.left || b.left, right: a.right || b.right, jump: a.jump || b.jump, hit: a.hit || b.hit, grab: a.grab || b.grab, taunt: a.taunt || b.taunt };
+  const o = { ...a };
+  for (const key of Object.keys(b) as (keyof Input)[]) o[key] = a[key] || b[key];
+  return o;
 }
 
-function Preview({ i, big }: { i: number; big?: boolean }) {
+function Portrait({ i, size, flip, anim }: { i: number; size: "s" | "l"; flip?: boolean; anim?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const cv = ref.current;
     if (!cv) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const w = big ? 160 : 110, h = big ? 200 : 132;
+    const w = size === "l" ? 260 : 120, h = size === "l" ? 300 : 140;
     cv.width = w * dpr;
     cv.height = h * dpr;
     const c = cv.getContext("2d")!;
     c.scale(dpr, dpr);
-    drawPreview(c, STICKS[i], w, h, 0);
-  }, [i, big]);
-  return <canvas ref={ref} className={big ? s.previewBig : s.preview} aria-hidden="true" />;
+    let raf = 0;
+    const t0 = performance.now();
+    const draw = () => {
+      drawPortrait(c, CHARS[i], w, h, (performance.now() - t0) / 1000, flip);
+      if (anim) raf = requestAnimationFrame(draw);
+    };
+    draw();
+    return () => cancelAnimationFrame(raf);
+  }, [i, size, flip, anim]);
+  return <canvas ref={ref} className={size === "l" ? s.portraitL : s.portrait} aria-hidden="true" />;
 }
 
-/** Touch buttons. `side` = full layout for one player, or a compact half for two players on one phone. */
-function Pad({ side, input }: { side: "full" | "left" | "right"; input: React.MutableRefObject<Input> }) {
-  const stick = useRef<{ id: number; x: number } | null>(null);
-  const [knob, setKnob] = useState(0);
+/** Touch controls: a stick plus buttons. `side` = one player, or half a screen each for two. */
+function Pad({ side, input, chiReady }: { side: "full" | "left" | "right"; input: MutableRefObject<Input>; chiReady: boolean }) {
+  const stick = useRef<{ id: number; x: number; y: number } | null>(null);
+  const [knob, setKnob] = useState({ x: 0, y: 0 });
   const set = (k: keyof Input, v: boolean) => {
     input.current = { ...input.current, [k]: v };
   };
@@ -65,7 +70,7 @@ function Pad({ side, input }: { side: "full" | "left" | "right"; input: React.Mu
       onPointerDown={(e) => {
         e.preventDefault();
         unlock();
-        (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
+        (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
         set(k, true);
       }}
       onPointerUp={() => set(k, false)}
@@ -75,37 +80,36 @@ function Pad({ side, input }: { side: "full" | "left" | "right"; input: React.Mu
       {label}
     </button>
   );
-  const move = (dx: number) => {
-    const v = Math.max(-1, Math.min(1, dx / 40));
-    setKnob(v);
-    input.current = { ...input.current, left: v < -0.3, right: v > 0.3 };
+  const move = (dx: number, dy: number) => {
+    const l = Math.hypot(dx, dy);
+    const m = l > 42 ? 42 / l : 1;
+    setKnob({ x: dx * m, y: dy * m });
+    input.current = { ...input.current, left: dx < -16, right: dx > 16, up: dy < -30, down: dy > 26 };
+  };
+  const end = () => {
+    stick.current = null;
+    move(0, 0);
   };
   const joy = (
     <div
       className={s.joy}
       role="img"
-      aria-label="Move"
+      aria-label="Move, jump and crouch"
       onPointerDown={(e) => {
         e.preventDefault();
         unlock();
         (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
         const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
-        stick.current = { id: e.pointerId, x: r.left + r.width / 2 };
-        move(e.clientX - stick.current.x);
+        stick.current = { id: e.pointerId, x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        move(e.clientX - stick.current.x, e.clientY - stick.current.y);
       }}
       onPointerMove={(e) => {
-        if (stick.current?.id === e.pointerId) move(e.clientX - stick.current.x);
+        if (stick.current?.id === e.pointerId) move(e.clientX - stick.current.x, e.clientY - stick.current.y);
       }}
-      onPointerUp={() => {
-        stick.current = null;
-        move(0);
-      }}
-      onPointerCancel={() => {
-        stick.current = null;
-        move(0);
-      }}
+      onPointerUp={end}
+      onPointerCancel={end}
     >
-      <div className={s.knob} style={{ transform: `translateX(${knob * 34}px)` }} />
+      <div className={s.knob} style={{ transform: `translate(${knob.x}px, ${knob.y}px)` }} />
     </div>
   );
   if (side === "full") {
@@ -113,11 +117,12 @@ function Pad({ side, input }: { side: "full" | "left" | "right"; input: React.Mu
       <>
         <div className={s.padLeft}>{joy}</div>
         <div className={s.padRight}>
-          {btn("taunt", "Dance", s.small, "Silly dance")}
+          {btn("special", "SPECIAL", chiReady ? s.specialOn : s.special, "Special move")}
           <div className={s.cluster}>
-            {btn("jump", "Jump", s.round, "Jump")}
-            {btn("hit", "HIT", s.hit, "Hit")}
-            {btn("grab", "Grab", s.round, "Grab and throw")}
+            {btn("punch", "P", s.punch, "Punch")}
+            {btn("kick", "K", s.kick, "Kick")}
+            {btn("block", "Block", s.block, "Block")}
+            {btn("up", "Jump", s.jump, "Jump")}
           </div>
         </div>
       </>
@@ -127,20 +132,37 @@ function Pad({ side, input }: { side: "full" | "left" | "right"; input: React.Mu
     <div className={side === "left" ? s.halfLeft : s.halfRight}>
       {joy}
       <div className={s.halfBtns}>
-        {btn("jump", "Jump", s.mini, "Jump")}
-        {btn("hit", "HIT", s.miniHit, "Hit")}
-        {btn("grab", "Grab", s.mini, "Grab and throw")}
+        {btn("punch", "P", s.mini, "Punch")}
+        {btn("kick", "K", s.mini, "Kick")}
+        {btn("block", "B", s.mini, "Block")}
+        {btn("special", "S", chiReady ? s.miniOn : s.mini, "Special move")}
       </div>
     </div>
   );
 }
 
+function Moves() {
+  return (
+    <ul className={s.moves}>
+      <li><b>P, P, P</b> jab, jab, straight · then <b>K</b> spinning kick (wall bounce)</li>
+      <li><b>↑ + K</b> launcher · hold <b>↑</b> to chase · in the air <b>P, K, ↓+K</b> spike</li>
+      <li><b>↑ + P</b> uppercut (anti-air) · <b>↓ + K</b> sweep · <b>→ + P</b> dash punch</li>
+      <li><b>P + K</b> together: throw (beats block)</li>
+      <li><b>Block</b> hold to guard · tap it just before a hit to <b>parry</b></li>
+      <li><b>Special</b> when a chi bar is full: each fighter has their own</li>
+    </ul>
+  );
+}
+
 export default function StickRagdoll() {
   const [screen, setScreen] = useState<Screen>("menu");
-  const [mode, setMode] = useState<Mode>({ cpu: 1 });
-  const [picks, setPicks] = useState<[number, number]>([0, 1]);
+  const [level, setLevel] = useState<0 | 1 | 2 | null>(1);
+  const [stage, setStage] = useState<StageId>("dusk");
+  const [picks, setPicks] = useState<[number, number]>([0, 4]);
   const [picking, setPicking] = useState<0 | 1>(0);
+  const [hover, setHover] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [showMoves, setShowMoves] = useState(false);
   const [hud, setHud] = useState<Hud | null>(null);
   const [winner, setWinner] = useState(-1);
   const [touch, setTouch] = useState(false);
@@ -151,25 +173,45 @@ export default function StickRagdoll() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const game = useRef<Game | null>(null);
   const bot = useRef<Bot | null>(null);
+  const demo = useRef<[Bot, Bot] | null>(null);
+  const cam = useRef<Cam>(newCam());
   const keys = useRef(new Set<string>());
   const t1 = useRef<Input>(blank());
   const t2 = useRef<Input>(blank());
   const pausedRef = useRef(false);
+  const stageRef = useRef<StageId>("dusk");
   const view = useRef({ cw: 0, ch: 0, dpr: 1 });
+  const twoP = level === null;
 
   useEffect(() => {
     setMutedState(isMuted());
-    const coarse = window.matchMedia?.("(pointer: coarse)").matches;
-    setTouch(!!coarse);
+    setTouch(!!window.matchMedia?.("(pointer: coarse)").matches || navigator.maxTouchPoints > 0);
   }, []);
   useEffect(() => {
     pausedRef.current = paused;
   }, [paused]);
+  useEffect(() => {
+    stageRef.current = stage;
+  }, [stage]);
 
-  const start = useCallback((p: [number, number], m: Mode) => {
+  // two CPUs fight behind the menus
+  const startDemo = useCallback(() => {
+    const a = Math.floor(Math.random() * CHARS.length);
+    const b = (a + 1 + Math.floor(Math.random() * (CHARS.length - 1))) % CHARS.length;
+    game.current = new Game(CHARS[a], CHARS[b], 99);
+    demo.current = [new Bot(2), new Bot(2)];
+    cam.current = newCam();
+  }, []);
+  useEffect(() => {
+    startDemo();
+  }, [startDemo]);
+
+  const start = useCallback((p: [number, number], lv: 0 | 1 | 2 | null) => {
     unlock();
-    game.current = new Game(STICKS[p[0]], STICKS[p[1]]);
-    bot.current = m.cpu === null ? null : new Bot(m.cpu);
+    game.current = new Game(CHARS[p[0]], CHARS[p[1]]);
+    bot.current = lv === null ? null : new Bot(lv);
+    demo.current = null;
+    cam.current = newCam();
     t1.current = blank();
     t2.current = blank();
     keys.current.clear();
@@ -177,6 +219,12 @@ export default function StickRagdoll() {
     setPaused(false);
     setScreen("play");
   }, []);
+
+  const toVs = (p: [number, number]) => {
+    setPicks(p);
+    setScreen("vs");
+    window.setTimeout(() => start(p, level), 1700);
+  };
 
   // keyboard
   useEffect(() => {
@@ -223,7 +271,7 @@ export default function StickRagdoll() {
     return () => ro.disconnect();
   }, []);
 
-  // loop
+  // game loop
   useEffect(() => {
     let raf = 0;
     let last = performance.now();
@@ -237,76 +285,76 @@ export default function StickRagdoll() {
       if (!g || !cv) return;
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      if (screen === "play" && !pausedRef.current) {
+      const playing = screen === "play" && !pausedRef.current;
+      if (playing || demo.current) {
         acc += dt;
-        const twoP = !bot.current;
         while (acc >= STEP) {
           acc -= STEP;
-          const i1 = merge(keyInput(keys.current, 0, twoP), t1.current);
-          const i2 = bot.current ? bot.current.think(g, g.f[1], g.f[0], STEP) : merge(keyInput(keys.current, 1, true), t2.current);
-          g.step(STEP, [i1, i2]);
+          if (demo.current) {
+            g.step(STEP, [demo.current[0].think(g, g.f[0], g.f[1], STEP), demo.current[1].think(g, g.f[1], g.f[0], STEP)]);
+          } else {
+            const two = !bot.current;
+            const i1 = merge(keyInput(keys.current, 0, two), t1.current);
+            const i2 = bot.current ? bot.current.think(g, g.f[1], g.f[0], STEP) : merge(keyInput(keys.current, 1, true), t2.current);
+            g.step(STEP, [i1, i2]);
+          }
         }
-        for (const e of g.events) play(e);
-        g.events.length = 0;
-        if (g.state === "over") {
-          if (overT < 0) overT = now;
-          if (now - overT > 1800) {
-            setWinner(g.winner);
-            setScreen("over");
-            overT = -1;
+        if (demo.current) {
+          g.events.length = 0;
+          if (g.phase === "over" && g.phaseT > 2) startDemo();
+        } else {
+          for (const e of g.events) play(e);
+          g.events.length = 0;
+          if (g.phase === "over") {
+            if (overT < 0) overT = now;
+            if (now - overT > 2600) {
+              setWinner(g.winner);
+              setScreen("over");
+              overT = -1;
+            }
           }
         }
       } else last = now;
       hudT -= dt;
-      if (hudT <= 0) {
-        hudT = 0.08;
+      if (hudT <= 0 && !demo.current) {
+        hudT = 0.06;
         setHud({
-          names: [g.f[0].stick.name, g.f[1].stick.name],
-          colors: [g.f[0].stick.color, g.f[1].stick.color],
-          bal: [g.f[0].bal, g.f[1].bal],
-          score: [g.f[0].score, g.f[1].score],
-          time: Math.ceil(g.matchT),
-          sudden: g.sudden,
-          weapons: [g.f[0].weapon ? WEAPONS[g.f[0].weapon].name : null, g.f[1].weapon ? WEAPONS[g.f[1].weapon].name : null],
+          names: [g.f[0].ch.name, g.f[1].ch.name],
+          colors: [g.f[0].ch.color, g.f[1].ch.color],
+          hp: [g.f[0].hp, g.f[1].hp],
+          chi: [g.f[0].chi, g.f[1].chi],
+          wins: [g.f[0].wins, g.f[1].wins],
+          time: Math.ceil(g.timer),
+          specials: [g.f[0].ch.specialName, g.f[1].ch.specialName],
         });
       }
       const { cw, ch, dpr } = view.current;
       const c = cv.getContext("2d")!;
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
-      // the raft fills the screen: the far left/right sea and the top of the sky may be cropped
-      const scale = Math.min(cw / 980, ch / 630);
-      const ox = (cw - W * scale) / 2;
-      const spare = ch - H * scale;
-      const oy = spare >= 0 ? spare / 2 : spare;
-      render(c, g, cw, ch, scale, ox, oy);
+      render(c, g, stageRef.current, cam.current, cw, ch, dt);
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [screen]);
+  }, [screen, startDemo]);
 
-  // a calm scene behind the menus
-  useEffect(() => {
-    if (!game.current) game.current = new Game(STICKS[0], STICKS[1]);
-  }, []);
+  const goMenu = () => {
+    setScreen("menu");
+    startDemo();
+  };
 
-  const twoP = mode.cpu === null;
   const pick = (i: number) => {
     if (twoP && picking === 0) {
-      setPicks([i, picks[1] === i ? (i + 1) % STICKS.length : picks[1]]);
+      setPicks([i, picks[1] === i ? (i + 1) % CHARS.length : picks[1]]);
       setPicking(1);
       return;
     }
     if (twoP) {
-      const p: [number, number] = [picks[0], i];
-      setPicks(p);
-      start(p, mode);
+      toVs([picks[0], i]);
       return;
     }
-    let cpu = Math.floor(Math.random() * STICKS.length);
-    if (cpu === i) cpu = (cpu + 1) % STICKS.length;
-    const p: [number, number] = [i, cpu];
-    setPicks(p);
-    start(p, mode);
+    let cpu = Math.floor(Math.random() * CHARS.length);
+    if (cpu === i) cpu = (cpu + 1) % CHARS.length;
+    toVs([i, cpu]);
   };
 
   const sound = () => {
@@ -314,6 +362,8 @@ export default function StickRagdoll() {
     setMuted(!muted);
     setMutedState(!muted);
   };
+
+  const shown = CHARS[hover];
 
   return (
     <div className={s.root} ref={wrap}>
@@ -325,26 +375,30 @@ export default function StickRagdoll() {
           {[0, 1].map((i) => (
             <div key={i} className={i === 0 ? s.side : `${s.side} ${s.sideR}`}>
               <div className={s.nameRow}>
-                <span className={s.name}>{hud.names[i]}</span>
-                <span className={s.pips} aria-label={`${hud.score[i]} dunks`}>
-                  {[0, 1, 2].map((k) => (
-                    <span key={k} className={s.pip} style={{ background: k < hud.score[i] ? hud.colors[i] : "#fff" }} />
+                <span className={s.name} style={{ color: hud.colors[i] }}>{hud.names[i]}</span>
+                <span className={s.wins} aria-label={`${hud.wins[i]} rounds won`}>
+                  {[0, 1].map((k) => (
+                    <span key={k} className={s.win} style={{ background: k < hud.wins[i] ? hud.colors[i] : "transparent", borderColor: hud.colors[i] }} />
                   ))}
                 </span>
               </div>
-              <div className={s.bar} title="Balance: the lower it is, the further you fly">
-                <div className={s.fill} style={{ width: `${hud.bal[i]}%`, background: hud.colors[i], [i === 0 ? "left" : "right"]: 0 }} />
+              <div className={s.bar}>
+                <div className={s.lag} style={{ width: `${hud.hp[i]}%`, [i === 0 ? "left" : "right"]: 0 }} />
+                <div className={s.fill} style={{ width: `${hud.hp[i]}%`, [i === 0 ? "left" : "right"]: 0, background: hud.hp[i] < 25 ? "#ff3b3b" : hud.colors[i] }} />
               </div>
-              {hud.weapons[i] && <span className={s.weapon}>{hud.weapons[i]}</span>}
+              <div className={s.chiRow}>
+                <span className={s.chiLabel}>CHI</span>
+                {[0, 1, 2].map((k) => (
+                  <span key={k} className={hud.chi[i] >= (k + 1) * 100 ? `${s.chi} ${s.chiFull}` : s.chi}>
+                    <span style={{ width: `${Math.max(0, Math.min(1, hud.chi[i] / 100 - k)) * 100}%`, [i === 0 ? "left" : "right"]: 0 }} />
+                  </span>
+                ))}
+                {hud.chi[i] >= 100 && <span className={s.ready}>{hud.specials[i]}</span>}
+              </div>
             </div>
           ))}
           <div className={s.mid}>
-            <div className={s.score}>
-              <span style={{ color: "#3f7a00" }}>{hud.score[0]}</span>
-              <span>–</span>
-              <span style={{ color: "#c2410c" }}>{hud.score[1]}</span>
-            </div>
-            <span className={s.timer}>{hud.sudden ? "SUDDEN DUNK" : `FIRST TO 3 · ${Math.floor(hud.time / 60)}:${String(hud.time % 60).padStart(2, "0")}`}</span>
+            <div className={s.timer}>{hud.time}</div>
             <div className={s.tools}>
               <button type="button" className={s.icon} aria-label={paused ? "Resume" : "Pause"} onClick={() => setPaused((v) => !v)}>
                 <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round">
@@ -362,22 +416,23 @@ export default function StickRagdoll() {
         </div>
       )}
 
-      {screen === "play" && touch && (twoP ? (
+      {screen === "play" && touch && hud && (twoP ? (
         <>
-          <Pad side="left" input={t1} />
-          <Pad side="right" input={t2} />
+          <Pad side="left" input={t1} chiReady={hud.chi[0] >= 100} />
+          <Pad side="right" input={t2} chiReady={hud.chi[1] >= 100} />
         </>
       ) : (
-        <Pad side="full" input={t1} />
+        <Pad side="full" input={t1} chiReady={hud.chi[0] >= 100} />
       ))}
 
       {screen === "play" && paused && (
         <div className={s.overlay}>
           <div className={s.card}>
             <h2 className={s.h2}>Paused</h2>
+            <Moves />
             <div className={s.row}>
               <button type="button" className={s.go} onClick={() => setPaused(false)}>Resume</button>
-              <button type="button" className={s.ghost} onClick={() => setScreen("menu")}>Quit</button>
+              <button type="button" className={s.ghost} onClick={goMenu}>Quit</button>
             </div>
           </div>
         </div>
@@ -387,47 +442,80 @@ export default function StickRagdoll() {
         <div className={s.overlay}>
           <div className={s.card}>
             <span className={s.kicker}>Stickman Ragdoll</span>
-            <h1 className={s.h1}>Raft Brawl</h1>
-            <p className={s.lead}>Two floppy stickmen, one wobbly raft. Knock the other one into the sea. First to 3 dunks wins.</p>
+            <h1 className={s.title}>Ink &amp; Fury</h1>
+            <p className={s.lead}>1v1 shadow kung fu. Chain combos, launch them, juggle them, slam them. Best of three rounds.</p>
             <div className={s.modes}>
               {LEVELS.map((l, i) => (
-                <button key={l} type="button" className={mode.cpu === i ? s.modeOn : s.mode} onClick={() => setMode({ cpu: i as 0 | 1 | 2 })}>
-                  vs CPU · {l}
-                </button>
+                <button key={l} type="button" className={level === i ? s.modeOn : s.mode} onClick={() => setLevel(i as 0 | 1 | 2)}>vs CPU · {l}</button>
               ))}
-              <button type="button" className={twoP ? s.modeOn : s.mode} onClick={() => setMode({ cpu: null })}>
-                2 players · same device
-              </button>
+              <button type="button" className={twoP ? s.modeOn : s.mode} onClick={() => setLevel(null)}>2 players · same device</button>
             </div>
-            <button type="button" className={s.go} onClick={() => { unlock(); setPicking(0); setScreen("pick"); }}>
-              Pick your stick
-            </button>
-            <p className={s.keys}>
-              {twoP
-                ? "Keyboard: P1 A/D move · W jump · F hit · G grab · S dance. P2 ←/→ · ↑ jump · K hit · L grab · ↓ dance."
-                : "Keyboard: A/D or ←/→ move · W, ↑ or Space jump · J hit (kick in the air) · K grab & throw · S dance (gets balance back)."}
-            </p>
+            <div className={s.stages}>
+              {(Object.keys(STAGES) as StageId[]).map((id) => (
+                <button key={id} type="button" className={stage === id ? s.stageOn : s.stage} onClick={() => setStage(id)}>{STAGES[id].name}</button>
+              ))}
+            </div>
+            <button type="button" className={s.go} onClick={() => { unlock(); setPicking(0); setScreen("pick"); }}>Choose fighter</button>
+            <button type="button" className={s.link} onClick={() => setShowMoves((v) => !v)}>{showMoves ? "Hide moves" : "Moves and controls"}</button>
+            {showMoves && (
+              <>
+                <Moves />
+                <p className={s.keys}>
+                  {twoP
+                    ? "P1: WASD move · F punch · G kick · H block · T special. P2: arrows · K punch · L kick · ; block · O special."
+                    : "Keyboard: WASD or arrows (W / ↑ / Space jumps) · J punch · K kick · L block · I special."}
+                </p>
+              </>
+            )}
           </div>
         </div>
       )}
 
       {screen === "pick" && (
-        <div className={s.overlay}>
-          <div className={`${s.card} ${s.pickCard}`}>
+        <div className={`${s.overlay} ${s.dark}`}>
+          <div className={s.pickWrap}>
             <div className={s.pickTop}>
-              <button type="button" className={s.ghost} onClick={() => (twoP && picking === 1 ? setPicking(0) : setScreen("menu"))}>Back</button>
-              <h2 className={s.h2}>{twoP ? `Player ${picking + 1}: pick your stick` : "Pick your stick"}</h2>
-              <span className={s.chip}>{twoP ? "2 players" : `vs CPU · ${LEVELS[mode.cpu ?? 1]}`}</span>
+              <button type="button" className={s.ghostDark} onClick={() => (twoP && picking === 1 ? setPicking(0) : goMenu())}>Back</button>
+              <h2 className={s.pickTitle}>{twoP ? `Player ${picking + 1}: choose your fighter` : "Choose your fighter"}</h2>
+              <span className={s.chip}>{twoP ? "2 players" : `vs CPU · ${LEVELS[level ?? 1]}`}</span>
             </div>
-            <div className={s.grid}>
-              {STICKS.map((st, i) => (
-                <button key={st.name} type="button" className={s.pick} style={{ borderColor: twoP && picking === 1 && picks[0] === i ? STICKS[i].color : undefined }} onClick={() => pick(i)}>
-                  <Preview i={i} />
-                  <span className={s.pickName}>{st.name}</span>
-                  <span className={s.pickLine}>{st.line}</span>
-                  {twoP && picking === 1 && picks[0] === i && <span className={s.p1}>P1</span>}
-                </button>
-              ))}
+            <div className={s.pickBody}>
+              <div className={s.feature}>
+                <Portrait i={hover} size="l" anim />
+                <span className={s.fName} style={{ color: shown.color }}>{shown.name}</span>
+                <span className={s.fTag}>{shown.tag}</span>
+                <span className={s.fSpecial}>Special: {shown.specialName}</span>
+              </div>
+              <div className={s.grid}>
+                {CHARS.map((c, i) => {
+                  const p1 = twoP && picking === 1 && picks[0] === i;
+                  return (
+                    <button key={c.name} type="button" aria-label={c.name} className={hover === i ? `${s.pick} ${s.pickOn}` : s.pick} style={{ borderColor: hover === i || p1 ? c.color : undefined }}
+                      onPointerEnter={(e) => e.pointerType === "mouse" && setHover(i)} onFocus={() => !touch && setHover(i)} onClick={() => (hover === i || !touch ? pick(i) : setHover(i))}>
+                      <Portrait i={i} size="s" />
+                      <span className={s.pickName}>{c.name}</span>
+                      {p1 && <span className={s.p1}>P1</span>}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            {touch && <button type="button" className={s.go} onClick={() => pick(hover)}>Fight as {shown.name}</button>}
+          </div>
+        </div>
+      )}
+
+      {screen === "vs" && (
+        <div className={`${s.overlay} ${s.dark}`}>
+          <div className={s.vs}>
+            <div className={s.vsSide}>
+              <Portrait i={picks[0]} size="l" anim />
+              <span className={s.fName} style={{ color: CHARS[picks[0]].color }}>{CHARS[picks[0]].name}</span>
+            </div>
+            <span className={s.vsText}>VS</span>
+            <div className={s.vsSide}>
+              <Portrait i={picks[1]} size="l" flip anim />
+              <span className={s.fName} style={{ color: CHARS[picks[1]].color }}>{CHARS[picks[1]].name}</span>
             </div>
           </div>
         </div>
@@ -436,24 +524,22 @@ export default function StickRagdoll() {
       {screen === "over" && game.current && (
         <div className={s.overlay}>
           <div className={s.card}>
-            <Preview i={picks[winner === 1 ? 1 : 0]} big />
-            <h2 className={s.h1}>{game.current.f[winner === 1 ? 1 : 0].stick.name} wins!</h2>
+            <Portrait i={picks[winner === 1 ? 1 : 0]} size="l" anim />
+            <h2 className={s.title}>{CHARS[picks[winner === 1 ? 1 : 0]].name} wins</h2>
             <p className={s.lead}>
-              {game.current.f[0].score} – {game.current.f[1].score}
-              {bot.current ? (winner === 0 ? " · The sea claims another CPU." : " · Shake it off. Rematch?") : ""}
+              Rounds {game.current.f[0].wins} – {game.current.f[1].wins}
+              {bot.current ? (winner === 0 ? " · The CPU has been folded." : " · Shake it off. Run it back?") : ""}
             </p>
             <div className={s.row}>
-              <button type="button" className={s.go} onClick={() => start(picks, mode)}>Rematch</button>
-              <button type="button" className={s.ghost} onClick={() => { setPicking(0); setScreen("pick"); }}>Change sticks</button>
-              <button type="button" className={s.ghost} onClick={() => setScreen("menu")}>Menu</button>
+              <button type="button" className={s.go} onClick={() => start(picks, level)}>Rematch</button>
+              <button type="button" className={s.ghost} onClick={() => { setPicking(0); setScreen("pick"); startDemo(); }}>Change fighter</button>
+              <button type="button" className={s.ghost} onClick={goMenu}>Menu</button>
             </div>
           </div>
         </div>
       )}
 
-      {tall && screen === "play" && (
-        <div className={s.rotate}>Turn your phone sideways for a bigger raft</div>
-      )}
+      {tall && screen === "play" && <div className={s.rotate}>Turn your phone sideways for the full fight</div>}
     </div>
   );
 }

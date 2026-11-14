@@ -1,74 +1,129 @@
 /**
- * Stickman Ragdoll: two floppy stickmen on a wobbly raft at sea. Knock the other one into the
- * water ("a dunk") to score; first to 3 dunks wins. Fighters are controlled bodies whose joints
- * spring toward a pose (so they wobble); a big hit turns them into a real ragdoll (Verlet points
- * and bone lengths) until they land on the raft again or splash into the sea.
+ * Shadow stick fighter: 1v1, best of 3 rounds, health knockouts. Chains (punch, punch, straight),
+ * launchers and air juggles, wall and ground bounces, block and parry, throws, and a chi meter for each
+ * fighter's special. Poses are keyframed (hands and feet placed, knees and elbows solved by two-bone IK)
+ * and lightly smoothed; a knockout turns the fighter into a real ragdoll (Verlet joints).
+ * World units: the floor is y = FLOOR, the arena runs WALL_L..WALL_R.
  */
 
-export const W = 1280;
-export const H = 720;
-export const RAFT_L = 330;
-export const RAFT_R = 950;
-export const RAFT_Y = 560;
-export const RAFT_CX = 640;
-/** The sea's surface beside the raft: below this a fighter is in the water. */
-export const SEA_Y = 592;
-export const STAND = 68;
-const G = 2000;
+export const FLOOR = 600;
+export const ARENA = 1700;
+export const WALL_L = 70;
+export const WALL_R = ARENA - 70;
+const G = 2700;
+export const STEP = 1 / 120;
 
-export type Weapon = "chicken" | "pan" | "fish" | "noodle";
-export const WEAPONS: Record<Weapon, { dmg: number; kb: number; range: number; uses: number; word: string; name: string }> = {
-  chicken: { dmg: 10, kb: 1.75, range: 108, uses: 6, word: "BONK!", name: "Rubber chicken" },
-  pan: { dmg: 18, kb: 1.45, range: 96, uses: 4, word: "CLANG!", name: "Frying pan" },
-  fish: { dmg: 8, kb: 1.35, range: 104, uses: 8, word: "SLAP!", name: "Wet fish" },
-  noodle: { dmg: 5, kb: 1.25, range: 140, uses: 10, word: "BOING!", name: "Pool noodle" },
+export type Hair = "none" | "pony" | "long" | "buns" | "bob" | "mohawk" | "short";
+export type Body = {
+  h: number; chest: number; waist: number; hip: number; limb: number;
+  female?: boolean; hood?: boolean; hair: Hair; headband?: boolean; beard?: boolean;
 };
-const WEAPON_KEYS = Object.keys(WEAPONS) as Weapon[];
-
-export type HatKind = "propeller" | "tophat" | "party" | "crown" | "chef" | "cap" | "cowboy" | "viking";
-export type Stick = {
-  name: string;
-  hat: HatKind;
-  color: string;
-  line: string;
-  /** Body size (1 = normal). */
-  size: number;
-  speed: number;
-  /** How hard you are to knock away (1 = normal, higher = heavier). */
-  weight: number;
-  punch: number;
-  kick: number;
-  grab: number;
-  start?: Weapon;
+export type SpecialKind = "rush" | "whirl" | "slam" | "teleport" | "palm" | "orb" | "cyclone" | "rising";
+export type Char = {
+  name: string; tag: string; color: string; body: Body;
+  speed: number; power: number; weight: number; special: SpecialKind; specialName: string;
 };
 
-export const STICKS: Stick[] = [
-  { name: "Noodle", hat: "propeller", color: "#9be22e", line: "Flails so hard it counts as a combo", size: 1, speed: 1.05, weight: 0.95, punch: 1, kick: 1, grab: 1 },
-  { name: "Big Steve", hat: "tophat", color: "#ff6b2c", line: "Slow. Heavy. Very proud of his hat.", size: 1.16, speed: 0.84, weight: 1.35, punch: 1.2, kick: 1.1, grab: 1 },
-  { name: "Lil Pencil", hat: "party", color: "#1fd1c1", line: "Tiny, fast, flies very far", size: 0.84, speed: 1.22, weight: 0.72, punch: 0.9, kick: 1, grab: 0.9 },
-  { name: "Sir Pokes", hat: "crown", color: "#f2c230", line: "Long royal reach. Pokes with dignity.", size: 1, speed: 1, weight: 1, punch: 1.1, kick: 0.9, grab: 1 },
-  { name: "Chef Twig", hat: "chef", color: "#e8434f", line: "Brings his own frying pan", size: 0.96, speed: 1, weight: 0.95, punch: 0.95, kick: 1, grab: 1, start: "pan" },
-  { name: "Kevin", hat: "cap", color: "#5b8def", line: "Nobody knows why Kevin is here", size: 1, speed: 1, weight: 1, punch: 1, kick: 1, grab: 1 },
-  { name: "Yeehaw", hat: "cowboy", color: "#c98a4b", line: "Grabs from further than seems fair", size: 1.02, speed: 0.98, weight: 1.05, punch: 0.95, kick: 1, grab: 1.45 },
-  { name: "Grandma Bjorn", hat: "viking", color: "#b06ad8", line: "Flying kicks. Do not test her.", size: 0.95, speed: 0.95, weight: 1.1, punch: 1, kick: 1.45, grab: 1 },
+export const CHARS: Char[] = [
+  { name: "Kai", tag: "Hoodie up, hands fast", color: "#9be22e", body: { h: 1, chest: 15, waist: 12, hip: 13, limb: 1, hood: true, hair: "none" }, speed: 1.08, power: 1, weight: 1, special: "rush", specialName: "Dragon Rush" },
+  { name: "Vex", tag: "Spinning kicks, long ponytail", color: "#c77dff", body: { h: 1, chest: 14, waist: 9, hip: 13, limb: 0.9, female: true, hair: "pony" }, speed: 1.1, power: 0.95, weight: 0.9, special: "whirl", specialName: "Whirlwind" },
+  { name: "Brick", tag: "Big. Slow. Hits like a truck.", color: "#ff6b2c", body: { h: 1.12, chest: 24, waist: 22, hip: 18, limb: 1.35, hair: "none", beard: true }, speed: 0.84, power: 1.25, weight: 1.35, special: "slam", specialName: "Earthquake" },
+  { name: "Nyx", tag: "Hooded, vanishes behind you", color: "#1fd1c1", body: { h: 0.97, chest: 14, waist: 10, hip: 13, limb: 0.92, female: true, hood: true, hair: "none" }, speed: 1.06, power: 0.95, weight: 0.92, special: "teleport", specialName: "Shadow Step" },
+  { name: "Ronin", tag: "Headband, one perfect palm", color: "#ff3b4e", body: { h: 1.04, chest: 17, waist: 13, hip: 14, limb: 1.05, hair: "short", headband: true }, speed: 1, power: 1.08, weight: 1.05, special: "palm", specialName: "Thunder Palm" },
+  { name: "Zara", tag: "Twin buns, throws chi", color: "#ffc93c", body: { h: 0.98, chest: 14, waist: 10, hip: 14, limb: 0.92, female: true, hair: "buns" }, speed: 1.02, power: 1, weight: 0.95, special: "orb", specialName: "Chi Orb" },
+  { name: "Mako", tag: "Tall, mohawk, spins", color: "#4f8bff", body: { h: 1.1, chest: 17, waist: 13, hip: 14, limb: 1.05, hair: "mohawk" }, speed: 0.98, power: 1.05, weight: 1.08, special: "cyclone", specialName: "Cyclone" },
+  { name: "Juno", tag: "Small, quick, rising fang", color: "#ff7ab6", body: { h: 0.9, chest: 13, waist: 10, hip: 13, limb: 0.88, female: true, hair: "bob" }, speed: 1.14, power: 0.92, weight: 0.85, special: "rising", specialName: "Rising Fang" },
 ];
 
-export type Input = { left: boolean; right: boolean; jump: boolean; hit: boolean; grab: boolean; taunt: boolean };
-export const NO_INPUT: Input = { left: false, right: false, jump: false, hit: false, grab: false, taunt: false };
+export type Input = { left: boolean; right: boolean; up: boolean; down: boolean; punch: boolean; kick: boolean; block: boolean; special: boolean };
+export const NO_INPUT: Input = { left: false, right: false, up: false, down: false, punch: false, kick: false, block: false, special: false };
 
-type Pt = { x: number; y: number; px: number; py: number };
 export type V = { x: number; y: number };
+type Pt = { x: number; y: number; px: number; py: number };
 
-/** head, neck, hip, back elbow, back hand, front elbow, front hand, back knee, back foot, front knee, front foot */
 export const HEAD = 0, NECK = 1, HIP = 2, BE = 3, BH = 4, FE = 5, FH = 6, BK = 7, BF = 8, FK = 9, FF = 10;
 const BONES: [number, number, number][] = [
-  [HEAD, NECK, 26], [NECK, HIP, 58], [NECK, BE, 28], [BE, BH, 28], [NECK, FE, 28], [FE, FH, 28],
-  [HIP, BK, 34], [BK, BF, 34], [HIP, FK, 34], [FK, FF, 34],
+  [HEAD, NECK, 24], [NECK, HIP, 58], [NECK, BE, 29], [BE, BH, 29], [NECK, FE, 29], [FE, FH, 29],
+  [HIP, BK, 35], [BK, BF, 35], [HIP, FK, 35], [FK, FF, 35],
 ];
-export const LIMBS: number[][] = [[NECK, BE, BH], [HIP, BK, BF], [HEAD, NECK, HIP], [HIP, FK, FF], [NECK, FE, FH]];
 
-type AtkKind = "punch" | "swing" | "kick" | "grab";
-type Atk = { kind: AtkKind; t: number; dur: number; a0: number; a1: number; hit: boolean };
+// ---------------------------------------------------------------- poses
+type Pose = { lean: number; dy: number; fh: [number, number]; bh: [number, number]; ff: [number, number]; bf: [number, number]; tilt: number; rot: number };
+const STANCE: Pose = { lean: 0.14, dy: 7, fh: [26, -18], bh: [16, -8], ff: [21, 68], bf: [-19, 68], tilt: 0, rot: 0 };
+const JUMP: Partial<Pose> = { lean: 0.05, dy: 0, ff: [16, 46], bf: [-14, 52], fh: [24, -22], bh: [-10, -4] };
+const BLOCK: Partial<Pose> = { lean: -0.06, dy: 12, fh: [18, -30], bh: [22, -16] };
+const STUN: Partial<Pose> = { lean: -0.38, dy: 9, fh: [-6, -34], bh: [-24, -8], tilt: -0.4 };
+const TUMBLE: Partial<Pose> = { lean: -0.2, dy: 0, fh: [-18, -40], bh: [-34, -6], ff: [30, 52], bf: [-18, 60], tilt: -0.5 };
+const DOWN: Partial<Pose> = { lean: 0, dy: 0, fh: [-30, 6], bh: [-24, 18], ff: [10, 62], bf: [-6, 66], rot: -1.5 };
+const WIN: Partial<Pose> = { lean: 0.02, dy: 2, fh: [18, -66], bh: [-14, 14], ff: [18, 68], bf: [-18, 68] };
+const THROWING: Partial<Pose> = { lean: 0.2, dy: 10, fh: [44, -14], bh: [40, -2] };
+
+type Key = [number, Partial<Pose>];
+function mix(a: Pose, b: Partial<Pose>): Pose {
+  return { ...a, ...b } as Pose;
+}
+function lerpPose(a: Pose, b: Pose, u: number): Pose {
+  const l = (x: number, y: number) => x + (y - x) * u;
+  const l2 = (x: [number, number], y: [number, number]): [number, number] => [l(x[0], y[0]), l(x[1], y[1])];
+  return { lean: l(a.lean, b.lean), dy: l(a.dy, b.dy), fh: l2(a.fh, b.fh), bh: l2(a.bh, b.bh), ff: l2(a.ff, b.ff), bf: l2(a.bf, b.bf), tilt: l(a.tilt, b.tilt), rot: l(a.rot, b.rot) };
+}
+const ease = (u: number) => 1 - Math.pow(1 - u, 3);
+function sample(base: Pose, keys: Key[], u: number): Pose {
+  let prev = mix(base, keys[0][1]);
+  let pt = keys[0][0];
+  for (let i = 1; i < keys.length; i++) {
+    const next = mix(base, keys[i][1]);
+    if (u <= keys[i][0]) {
+      const k = (u - pt) / Math.max(0.0001, keys[i][0] - pt);
+      return lerpPose(prev, next, ease(Math.max(0, Math.min(1, k))));
+    }
+    prev = next;
+    pt = keys[i][0];
+  }
+  return prev;
+}
+
+// ---------------------------------------------------------------- moves
+type MoveId = "jab" | "jab2" | "straight" | "front" | "round" | "launch" | "upper" | "sweep" | "dash" | "airP" | "airK" | "spike";
+type ChainKey = "P" | "K" | "uP" | "uK" | "dK" | "fP";
+type Move = {
+  id: MoveId; dur: number; a0: number; a1: number; dmg: number; stun: number; kb: [number, number];
+  limb: number; r: number; keys: Key[]; air?: boolean; launch?: boolean; knock?: boolean; heavy?: boolean;
+  wall?: boolean; spike?: boolean; travel?: number; chain?: Partial<Record<ChainKey, MoveId>>;
+  flip?: boolean; low?: boolean; word?: string;
+};
+const M: Record<MoveId, Move> = {
+  jab: { id: "jab", dur: 0.25, a0: 0.07, a1: 0.13, dmg: 4, stun: 0.32, kb: [100, 0], limb: FH, r: 22,
+    keys: [[0, {}], [0.2, { fh: [14, -20], lean: 0.1 }], [0.3, { fh: [62, -22], lean: 0.32 }], [0.52, { fh: [60, -22], lean: 0.32 }], [1, {}]],
+    chain: { P: "jab2", K: "round", uK: "launch", uP: "upper", dK: "sweep" } },
+  jab2: { id: "jab2", dur: 0.27, a0: 0.07, a1: 0.14, dmg: 5, stun: 0.34, kb: [110, 0], limb: BH, r: 22,
+    keys: [[0, {}], [0.18, { bh: [2, -12] }], [0.3, { bh: [64, -20], lean: 0.38, ff: [28, 68] }], [0.52, { bh: [62, -20], lean: 0.38, ff: [28, 68] }], [1, {}]],
+    chain: { P: "straight", K: "round", uK: "launch", uP: "upper", dK: "sweep" } },
+  straight: { id: "straight", dur: 0.4, a0: 0.12, a1: 0.2, dmg: 8, stun: 0.5, kb: [360, -90], limb: FH, r: 24, heavy: true, travel: 36,
+    keys: [[0, {}], [0.24, { fh: [-2, -14], lean: 0.02, dy: 12 }], [0.34, { fh: [74, -18], lean: 0.48, ff: [38, 68], bf: [-28, 68] }], [0.56, { fh: [72, -18], lean: 0.48, ff: [38, 68], bf: [-28, 68] }], [1, {}]],
+    chain: { K: "round", uK: "launch" }, word: "SMASH" },
+  front: { id: "front", dur: 0.34, a0: 0.1, a1: 0.18, dmg: 7, stun: 0.38, kb: [260, 0], limb: FF, r: 26,
+    keys: [[0, {}], [0.25, { ff: [22, 38], lean: -0.04 }], [0.36, { ff: [78, 6], lean: -0.22 }], [0.56, { ff: [76, 8], lean: -0.22 }], [1, {}]],
+    chain: { K: "round", P: "jab", uK: "launch", dK: "sweep" } },
+  round: { id: "round", dur: 0.52, a0: 0.17, a1: 0.27, dmg: 11, stun: 0.6, kb: [560, -220], limb: FF, r: 30, heavy: true, wall: true, flip: true,
+    keys: [[0, {}], [0.3, { ff: [10, 30], lean: -0.1 }], [0.38, { ff: [82, -34], lean: -0.5 }], [0.56, { ff: [78, -30], lean: -0.5 }], [1, {}]], word: "CRACK" },
+  launch: { id: "launch", dur: 0.5, a0: 0.12, a1: 0.22, dmg: 8, stun: 0.9, kb: [90, -1050], limb: FF, r: 28, launch: true,
+    keys: [[0, {}], [0.22, { ff: [14, 40], dy: 14 }], [0.34, { ff: [44, -66], lean: -0.52 }], [0.56, { ff: [40, -62], lean: -0.52 }], [1, {}]], word: "LAUNCH" },
+  upper: { id: "upper", dur: 0.44, a0: 0.1, a1: 0.2, dmg: 9, stun: 0.9, kb: [70, -940], limb: FH, r: 26, launch: true,
+    keys: [[0, {}], [0.2, { fh: [22, 12], dy: 22, lean: 0.32 }], [0.34, { fh: [36, -76], lean: -0.16, dy: -6 }], [0.58, { fh: [32, -72], lean: -0.16 }], [1, {}]] },
+  sweep: { id: "sweep", dur: 0.5, a0: 0.14, a1: 0.24, dmg: 7, stun: 0.6, kb: [140, -260], limb: FF, r: 30, knock: true, low: true,
+    keys: [[0, {}], [0.25, { dy: 30, ff: [8, 68], bf: [-30, 66], lean: 0.42 }], [0.38, { dy: 34, ff: [86, 66], lean: 0.52, bh: [-12, 22] }], [0.62, { dy: 34, ff: [84, 66], lean: 0.52 }], [1, {}]] },
+  dash: { id: "dash", dur: 0.44, a0: 0.15, a1: 0.25, dmg: 8, stun: 0.5, kb: [400, -120], limb: FH, r: 26, heavy: true, travel: 210,
+    keys: [[0, {}], [0.2, { fh: [0, -12], lean: 0.6, dy: 14 }], [0.36, { fh: [76, -16], lean: 0.6, ff: [42, 68], bf: [-40, 66] }], [0.6, { fh: [74, -16], lean: 0.55 }], [1, {}]], chain: { K: "round", uK: "launch" } },
+  airP: { id: "airP", dur: 0.28, a0: 0.06, a1: 0.14, dmg: 5, stun: 0.5, kb: [130, -460], limb: FH, r: 24, air: true,
+    keys: [[0, JUMP], [0.24, { ...JUMP, fh: [62, -8] }], [0.52, { ...JUMP, fh: [60, -6] }], [1, JUMP]], chain: { P: "airK", K: "airK", dK: "spike" } },
+  airK: { id: "airK", dur: 0.36, a0: 0.08, a1: 0.2, dmg: 7, stun: 0.55, kb: [240, -380], limb: FF, r: 28, air: true,
+    keys: [[0, JUMP], [0.24, { ...JUMP, ff: [70, 26], bf: [-12, 40], lean: -0.22 }], [0.56, { ...JUMP, ff: [68, 26], bf: [-12, 40], lean: -0.22 }], [1, JUMP]], chain: { K: "spike", dK: "spike", P: "airP" } },
+  spike: { id: "spike", dur: 0.42, a0: 0.1, a1: 0.24, dmg: 9, stun: 0.8, kb: [160, 1050], limb: FF, r: 30, air: true, spike: true, heavy: true,
+    keys: [[0, JUMP], [0.25, { ...JUMP, ff: [44, 72], lean: 0.25, fh: [10, -40] }], [0.6, { ...JUMP, ff: [44, 72], lean: 0.25, fh: [10, -40] }], [1, JUMP]], word: "SPIKE" },
+};
+
+export type State = "idle" | "walk" | "jump" | "atk" | "stun" | "air" | "down" | "getup" | "block" | "bstun" | "throw" | "thrown" | "ko" | "win" | "lose";
 
 export class Fighter {
   x: number;
@@ -77,678 +132,161 @@ export class Fighter {
   vy = 0;
   face: 1 | -1;
   ground = true;
-  bal = 100;
+  hp = 100;
+  chi = 0;
+  state: State = "idle";
+  st = 0;
+  move: Move | null = null;
+  mt = 0;
+  hitCount = 0;
+  hitT = 0;
+  hitDone = false;
+  buffered: { k: string; t: number } | null = null;
+  juggles = 0;
+  wallB = false;
+  groundB = false;
+  invul = 0;
+  flash = 0;
+  combo = 0;
+  comboDmg = 0;
+  comboT = 0;
+  blockPress = -9;
+  walkPh = 0;
+  idlePh = 0;
+  spin = 0;
+  flipT = -1;
   pts: Pt[] = [];
-  rag = 0;
-  atk: Atk | null = null;
-  cd = 0;
-  stun = 0;
-  taunt = 0;
-  dance = 0;
-  weapon: Weapon | null = null;
-  uses = 0;
-  walk = 0;
-  hatOn = true;
-  wet = false;
-  score = 0;
-  grabbedT = 0;
+  hair: Pt[][] = [];
+  trail: V[] = [];
+  ghosts: { pts: V[]; t: number }[] = [];
+  special: { kind: SpecialKind; t: number; phase: number } | null = null;
   prev: Input = NO_INPUT;
-  lastHitBy = -1;
-  constructor(public idx: number, public stick: Stick, x: number) {
+  pressedAt = { punch: -9, kick: -9 };
+  wins = 0;
+  constructor(public idx: number, public ch: Char, x: number) {
     this.x = x;
-    this.y = RAFT_Y - STAND * stick.size;
     this.face = idx === 0 ? 1 : -1;
-    const tg = this.pose(0);
+    this.y = this.standY();
+    const tg = this.targets(0);
     this.pts = tg.map((p) => ({ x: p.x, y: p.y, px: p.x, py: p.y }));
-    if (stick.start) this.arm(stick.start);
+    this.hair = this.makeHair();
   }
   get s() {
-    return this.stick.size;
+    return this.ch.body.h;
   }
-  arm(w: Weapon) {
-    this.weapon = w;
-    this.uses = WEAPONS[w].uses;
+  standY() {
+    return FLOOR - 68 * this.s;
   }
   reset(x: number, face: 1 | -1) {
     this.x = x;
-    this.y = RAFT_Y - STAND * this.s - 160;
+    this.y = this.standY();
     this.vx = this.vy = 0;
     this.face = face;
-    this.ground = false;
-    this.bal = 100;
-    this.rag = 0;
-    this.atk = null;
-    this.cd = 0.3;
-    this.stun = 0;
-    this.taunt = 0;
-    this.dance = 0;
-    this.wet = false;
-    this.hatOn = true;
-    this.grabbedT = 0;
-    this.weapon = null;
-    if (this.stick.start) this.arm(this.stick.start);
-    const tg = this.pose(0);
+    this.ground = true;
+    this.hp = 100;
+    this.state = "idle";
+    this.st = 0;
+    this.move = null;
+    this.special = null;
+    this.juggles = 0;
+    this.combo = 0;
+    this.invul = 0;
+    this.flash = 0;
+    this.spin = 0;
+    this.flipT = -1;
+    this.trail = [];
+    this.ghosts = [];
+    this.prev = NO_INPUT;
+    const tg = this.targets(0);
     this.pts = tg.map((p) => ({ x: p.x, y: p.y, px: p.x, py: p.y }));
+    this.hair = this.makeHair();
+  }
+  makeHair(): Pt[][] {
+    const b = this.ch.body;
+    const h = this.pts[HEAD] ?? { x: this.x, y: this.y - 100 };
+    const chain = (n: number) => Array.from({ length: n }, (_, i) => ({ x: h.x - this.face * i * 8, y: h.y + i * 4, px: h.x - this.face * i * 8, py: h.y + i * 4 }));
+    const out: Pt[][] = [];
+    if (b.hair === "pony") out.push(chain(7));
+    if (b.hair === "long") out.push(chain(6));
+    if (b.headband) out.push(chain(6), chain(5));
+    return out;
   }
 
-  /** Where each joint wants to be this frame (the controlled pose). */
-  pose(time: number): V[] {
-    const s = this.face;
-    const k = this.s;
-    let hx = this.x;
-    const hy = this.y;
-    if (this.dance > 0) hx += Math.sin(this.dance * 15) * 9 * k;
-    const lean = Math.max(-1, Math.min(1, this.vx / 300)) * 9;
-    let neck = { x: hx + lean * k, y: hy - 58 * k };
-    const hurt = this.stun > 0 || this.grabbedT > 0;
-    if (hurt) neck = { x: neck.x - s * 14 * k, y: neck.y + 4 };
-    if (this.atk?.kind === "kick") neck = { x: neck.x - s * 14 * k, y: neck.y + 6 };
-    const bob = this.ground ? Math.abs(Math.sin(this.walk)) * 3 * Math.min(1, Math.abs(this.vx) / 120) : 0;
-    neck.y -= bob;
-    const head = { x: neck.x + s * 2 * k + (this.dance > 0 ? Math.sin(this.dance * 15 + 1) * 6 : 0), y: neck.y - 26 * k };
-    const hip = { x: hx, y: hy };
-    const at = (o: V, dx: number, dy: number) => ({ x: o.x + dx * k, y: o.y + dy * k });
-    const mid = (a: V, b: V, dx: number, dy: number) => ({ x: (a.x + b.x) / 2 + dx * k, y: (a.y + b.y) / 2 + dy * k });
+  /** Where every joint should be this frame, from the state, the move's keyframes and IK. */
+  targets(time: number): V[] {
+    const s = this.s;
+    let p: Pose = STANCE;
+    const st = this.state;
+    const b = Math.sin(this.idlePh * 5);
+    if (st === "idle") p = mix(STANCE, { dy: STANCE.dy + b * 2.5, fh: [26, -18 + b * 2], bh: [16, -8 + Math.sin(this.idlePh * 5 + 1) * 2] });
+    else if (st === "walk") {
+      const a = Math.sin(this.walkPh);
+      const lift1 = Math.max(0, Math.cos(this.walkPh)) * 9;
+      const lift2 = Math.max(0, -Math.cos(this.walkPh)) * 9;
+      p = mix(STANCE, { ff: [21 + a * 14, 68 - lift1], bf: [-19 - a * 14, 68 - lift2], dy: 8 + Math.abs(a) * 2 });
+    } else if (st === "jump") p = mix(STANCE, JUMP);
+    else if (st === "block" || st === "bstun") p = mix(STANCE, BLOCK);
+    else if (st === "stun") p = mix(STANCE, STUN);
+    else if (st === "air" || st === "thrown") p = mix(STANCE, { ...TUMBLE, rot: this.spin });
+    else if (st === "down") p = mix(STANCE, DOWN);
+    else if (st === "getup") p = lerpPose(mix(STANCE, DOWN), STANCE, ease(Math.min(1, this.st / 0.32)));
+    else if (st === "throw") p = mix(STANCE, THROWING);
+    else if (st === "win") p = mix(STANCE, { ...WIN, fh: [18, -66 + Math.sin(time * 8) * 6] });
+    else if (st === "lose") p = mix(STANCE, { lean: 0.5, dy: 20, fh: [20, 30], bh: [10, 34] });
+    else if (st === "atk" && this.move) p = sample(this.move.air ? mix(STANCE, JUMP) : STANCE, this.move.keys, Math.min(1, this.mt / this.move.dur));
+    if (this.special) p = this.specialPose(p);
 
-    // legs
-    let bf: V, ff: V, bk: V, fk: V;
-    if (this.ground) {
-      const sp = Math.min(1, Math.abs(this.vx) / 160);
-      const a = Math.sin(this.walk) * sp;
-      const lift1 = Math.max(0, Math.cos(this.walk)) * 10 * sp;
-      const lift2 = Math.max(0, -Math.cos(this.walk)) * 10 * sp;
-      bf = at(hip, -14 * s + a * 22, 68 - lift1);
-      ff = at(hip, 14 * s - a * 22, 68 - lift2);
-      if (this.dance > 0) {
-        bf = at(hip, -18 + Math.sin(this.dance * 15) * 6, 68);
-        ff = at(hip, 18 + Math.sin(this.dance * 15) * 6, 68);
-      }
-      bk = mid(hip, bf, s * 8, 0);
-      fk = mid(hip, ff, s * 9, 0);
-    } else {
-      bf = at(hip, -14 * s, 48);
-      ff = at(hip, 10 * s, 52);
-      bk = at(hip, s * 4, 26);
-      fk = at(hip, s * 18, 24);
-    }
-    // arms
-    const sw = this.ground ? Math.sin(this.walk) * Math.min(1, Math.abs(this.vx) / 160) * 10 : 0;
-    let bh = at(neck, s * 6 - sw, 42);
-    let fh = at(neck, s * 28 + sw, 8);
-    let be = mid(neck, bh, -s * 10, 4);
-    let fe = mid(neck, fh, s * 2, 10);
-    if (!this.ground) {
-      bh = at(neck, -s * 26, -16);
-      fh = at(neck, s * 30, -10);
-      be = mid(neck, bh, 0, 8);
-      fe = mid(neck, fh, 0, 8);
-    }
-    if (hurt) {
-      bh = at(neck, -s * 30, -30 + Math.sin(time * 30) * 8);
-      fh = at(neck, s * 16, -36 + Math.cos(time * 28) * 8);
-      be = mid(neck, bh, 0, 6);
-      fe = mid(neck, fh, 0, 6);
-    }
-    if (this.dance > 0) {
-      const w = Math.sin(this.dance * 15);
-      bh = at(neck, -30, -36 + w * 12);
-      fh = at(neck, 30, -36 - w * 12);
-      be = at(neck, -24, -8);
-      fe = at(neck, 24, -8);
-    }
-    const a = this.atk;
-    if (a) {
-      const u = a.t / a.dur;
-      if (a.kind === "punch") {
-        const ext = u < 0.35 ? u / 0.35 : Math.max(0, 1 - (u - 0.35) / 0.65);
-        fh = at(neck, s * (26 + 44 * ext * this.stick.punch), 6 - 4 * ext);
-        fe = mid(neck, fh, 0, 8 * (1 - ext));
-      } else if (a.kind === "swing") {
-        const ang = this.swingAngle();
-        fh = { x: neck.x + s * Math.cos(ang) * 48 * k, y: neck.y + 6 + Math.sin(ang) * 48 * k };
-        fe = mid(neck, fh, 0, 6);
-        bh = at(neck, -s * 18, 30);
-      } else if (a.kind === "kick") {
-        const ext = u < 0.2 ? u / 0.2 : u < 0.8 ? 1 : Math.max(0, 1 - (u - 0.8) / 0.2);
-        ff = at(hip, s * (14 + 52 * ext), 40 - 26 * ext);
-        fk = mid(hip, ff, s * 4, -10 * (1 - ext));
-        bf = at(hip, -s * 12, 44);
-        bk = at(hip, s * 2, 24);
-      } else if (a.kind === "grab") {
-        const ext = u < 0.4 ? u / 0.4 : 1 - (u - 0.4) / 0.6;
-        const r = 40 * this.stick.grab;
-        fh = at(neck, s * (20 + r * ext), 8);
-        bh = at(neck, s * (14 + (r - 6) * ext), 16);
-        fe = mid(neck, fh, 0, 6);
-        be = mid(neck, bh, 0, 8);
-      }
-    }
-    return [head, neck, hip, be, bh, fe, fh, bk, bf, fk, ff];
+    // local → world (local faces right; hip at (0, dy); feet relative to the controller)
+    const face = this.face;
+    const cos = Math.cos(p.rot), sin = Math.sin(p.rot);
+    const pivotY = p.dy;
+    const W = (lx: number, ly: number): V => {
+      const rx = lx * cos - (ly - pivotY) * sin;
+      const ry = lx * sin + (ly - pivotY) * cos + pivotY;
+      return { x: this.x + rx * face * s, y: this.y + ry * s };
+    };
+    const hipL = { x: 0, y: p.dy };
+    const neckL = { x: Math.sin(p.lean) * 58, y: hipL.y - Math.cos(p.lean) * 58 };
+    const headL = { x: neckL.x + Math.sin(p.lean + p.tilt) * 24, y: neckL.y - Math.cos(p.lean + p.tilt) * 24 };
+    const fhL = { x: neckL.x + p.fh[0], y: neckL.y + 10 + p.fh[1] };
+    const bhL = { x: neckL.x + p.bh[0], y: neckL.y + 10 + p.bh[1] };
+    const shoulder = { x: neckL.x, y: neckL.y + 8 };
+    const fe = ik(shoulder, fhL, 29, 29, 1);
+    const be = ik(shoulder, bhL, 29, 29, 1);
+    const fk = ik(hipL, { x: p.ff[0], y: p.ff[1] }, 35, 35, -1);
+    const bk = ik(hipL, { x: p.bf[0], y: p.bf[1] }, 35, 35, -1);
+    return [
+      W(headL.x, headL.y), W(neckL.x, neckL.y), W(hipL.x, hipL.y),
+      W(be.x, be.y), W(be.e.x, be.e.y), W(fe.x, fe.y), W(fe.e.x, fe.e.y),
+      W(bk.x, bk.y), W(bk.e.x, bk.e.y), W(fk.x, fk.y), W(fk.e.x, fk.e.y),
+    ];
   }
 
-  swingAngle() {
-    const a = this.atk!;
-    const u = a.t / a.dur;
-    if (u < 0.3) return -1.9 - u * 0.6;
-    if (u < 0.6) return -2.08 + ((u - 0.3) / 0.3) * 2.8;
-    return 0.72;
-  }
-
-  /** Where the attack lands (in world space), if it is in its active window. */
-  hitPoint(): V | null {
-    const a = this.atk;
-    if (!a || a.hit || a.t < a.a0 || a.t > a.a1) return null;
-    const p = this.pts;
-    if (a.kind === "kick") return { x: p[FF].x, y: p[FF].y };
-    if (a.kind === "swing") {
-      const r = WEAPONS[this.weapon ?? "fish"].range * 0.55;
-      const ang = this.swingAngle();
-      return { x: p[FH].x + this.face * Math.cos(ang) * r, y: p[FH].y + Math.sin(ang) * r };
+  private specialPose(p: Pose): Pose {
+    const sp = this.special!;
+    const t = sp.t;
+    switch (sp.kind) {
+      case "rush": return mix(p, t < 0.18 ? { lean: 0.1, dy: 16, fh: [0, -10] } : { lean: 0.65, dy: 12, fh: [70 + Math.sin(t * 60) * 10, -16], bh: [60 + Math.cos(t * 60) * 12, -10], ff: [44, 68], bf: [-44, 66] });
+      case "whirl": return mix(p, { ...JUMP, ff: [70, 10], bf: [-20, 44], lean: -0.3, rot: t * 22 });
+      case "slam": return mix(p, sp.phase === 0 ? { ...JUMP, fh: [10, -70], bh: [-10, -70] } : { dy: 30, lean: 0.4, fh: [30, 40], bh: [20, 40] });
+      case "teleport": return mix(p, t < 0.3 ? { lean: 0.3, dy: 18 } : { ff: [82, -32], lean: -0.5 });
+      case "palm": return mix(p, t < 0.35 ? { fh: [-14, 0], bh: [-20, 8], lean: -0.1, dy: 18 } : { fh: [80, -14], bh: [70, -6], lean: 0.55, ff: [44, 68], bf: [-34, 68] });
+      case "orb": return mix(p, t < 0.25 ? { fh: [-10, 4], bh: [-16, 10], dy: 16 } : { fh: [70, -14], bh: [66, -6], lean: 0.4 });
+      case "cyclone": return mix(p, { fh: [60, -18], bh: [-60, -18], lean: 0, dy: 6 });
+      case "rising": return mix(p, t < 0.12 ? { dy: 26, fh: [20, 14], lean: 0.3 } : { fh: [30, -80], lean: -0.2 });
     }
-    return { x: p[FH].x, y: p[FH].y };
   }
 }
 
-export type Fx = {
-  kind: "word" | "splash" | "spark" | "hat" | "feather" | "drop" | "star" | "ring" | "chunk";
-  x: number; y: number; vx: number; vy: number; t: number; life: number;
-  text?: string; color?: string; rot?: number; vr?: number; hat?: HatKind; size?: number;
-};
-export type Ev = "punch" | "kick" | "bonk" | "clang" | "slap" | "boing" | "whoosh" | "jump" | "land" | "splash" | "grab" | "throw" | "pickup" | "dunk" | "tilt" | "break" | "win" | "squeak";
-export type Item = { w: Weapon; x: number; y: number; vx: number; vy: number; landed: boolean; life: number; rot: number };
-
-export class Game {
-  f: [Fighter, Fighter];
-  items: Item[] = [];
-  fx: Fx[] = [];
-  events: Ev[] = [];
-  time = 0;
-  raftA = 0;
-  raftDy = 0;
-  tilt = 0;
-  tiltTarget = 0;
-  tiltClock = 10;
-  tiltWarn = -1;
-  itemClock = 4;
-  matchT: number;
-  state: "play" | "dunk" | "over" = "play";
-  stateT = 0;
-  winner = -1;
-  lastDunk = -1;
-  shake = 0;
-  freeze = 0;
-  target = 3;
-  sudden = false;
-  constructor(a: Stick, b: Stick, seconds = 120) {
-    this.f = [new Fighter(0, a, 520), new Fighter(1, b, 760)];
-    this.matchT = seconds;
-  }
-
-  floorY(x: number) {
-    return RAFT_Y + this.raftDy + (x - RAFT_CX) * Math.tan(this.raftA);
-  }
-  onRaft(x: number) {
-    return x >= RAFT_L && x <= RAFT_R;
-  }
-
-  emit(e: Ev) {
-    this.events.push(e);
-  }
-  word(x: number, y: number, text: string, color = "#ffd64a", size = 1) {
-    this.fx.push({ kind: "word", x, y, vx: 0, vy: -60, t: 0, life: 0.8, text, color, rot: (Math.random() - 0.5) * 0.3, size });
-  }
-
-  step(dt: number, inputs: [Input, Input]) {
-    if (this.freeze > 0) {
-      this.freeze -= dt;
-      this.stepFx(dt * 0.3);
-      return;
-    }
-    this.time += dt;
-    this.shake = Math.max(0, this.shake - dt * 40);
-
-    // raft: a constant gentle bob plus a big tilt every so often
-    if (this.state !== "over") {
-      this.tiltClock -= dt;
-      if (this.tiltClock < 3 && this.tiltWarn < 0 && this.tiltTarget === 0) {
-        this.tiltWarn = 3;
-        this.tiltDir = Math.random() < 0.5 ? -1 : 1;
-      }
-      if (this.tiltWarn > 0) {
-        this.tiltWarn -= dt;
-        if (this.tiltWarn <= 0) {
-          this.tiltWarn = -1;
-          this.tiltTarget = 0.12 * this.tiltDir;
-          this.tiltClock = 3.4;
-          this.emit("tilt");
-        }
-      } else if (this.tiltTarget !== 0 && this.tiltClock <= 0) {
-        this.tiltTarget = 0;
-        this.tiltClock = 11 + Math.random() * 5;
-      }
-    }
-    this.tilt += (this.tiltTarget - this.tilt) * Math.min(1, dt * 3);
-    this.raftA = this.tilt + 0.014 * Math.sin(this.time * 1.7);
-    this.raftDy = 4 * Math.sin(this.time * 1.3);
-
-    if (this.state === "play") {
-      this.matchT -= dt;
-      if (this.matchT <= 0 && !this.sudden) {
-        this.matchT = 0;
-        if (this.f[0].score !== this.f[1].score) this.finish(this.f[0].score > this.f[1].score ? 0 : 1);
-        else {
-          this.sudden = true;
-          this.word(640, 300, "SUDDEN DUNK!", "#ff6b2c", 1.4);
-        }
-      }
-    }
-
-    for (const f of this.f) this.stepFighter(f, this.state === "over" && f.idx !== this.winner ? NO_INPUT : inputs[f.idx], dt);
-    this.bump();
-    if (this.state !== "over") this.stepItems(dt);
-    this.hits();
-    this.stepFx(dt);
-
-    if (this.state === "play") {
-      for (const f of this.f) {
-        if (f.pts[HIP].y > SEA_Y + 26) {
-          this.dunk(f);
-          break;
-        }
-      }
-    } else if (this.state === "dunk") {
-      this.stateT -= dt;
-      if (this.stateT <= 0) this.respawn();
-    }
-  }
-  private tiltDir = 1;
-
-  /** Standing fighters push each other apart (no walking through each other). */
-  private bump() {
-    const [a, b] = this.f;
-    if (a.rag > 0 || b.rag > 0 || a.wet || b.wet) return;
-    if (Math.abs(a.y - b.y) > 70) return;
-    const dx = b.x - a.x;
-    const min = 34 * (a.s + b.s) / 2;
-    if (Math.abs(dx) >= min) return;
-    const push = (min - Math.abs(dx)) / 2;
-    const sgn = dx === 0 ? (a.face === 1 ? 1 : -1) : Math.sign(dx);
-    a.x -= sgn * push;
-    b.x += sgn * push;
-  }
-
-  private finish(w: number) {
-    this.state = "over";
-    this.winner = w;
-    this.emit("win");
-  }
-
-  private dunk(f: Fighter) {
-    const other = this.f[1 - f.idx];
-    other.score++;
-    this.lastDunk = other.idx;
-    this.splash(f.pts[HIP].x, 1.4);
-    this.word(Math.max(200, Math.min(1080, f.pts[HIP].x)), 470, "DUNK!", "#ffffff", 1.6);
-    this.emit("dunk");
-    this.shake = 14;
-    if (other.score >= this.target || this.sudden) this.finish(other.idx);
-    else {
-      this.state = "dunk";
-      this.stateT = 1.7;
-    }
-  }
-
-  private respawn() {
-    this.state = "play";
-    this.f[0].reset(520, 1);
-    this.f[1].reset(760, -1);
-    this.items = [];
-    this.itemClock = 3;
-  }
-
-  splash(x: number, big = 1) {
-    this.emit("splash");
-    for (let i = 0; i < 18 * big; i++) {
-      const a = -Math.PI / 2 + (Math.random() - 0.5) * 1.6;
-      const v = (300 + Math.random() * 420) * big;
-      this.fx.push({ kind: "drop", x: x + (Math.random() - 0.5) * 30, y: SEA_Y, vx: Math.cos(a) * v * 0.6, vy: Math.sin(a) * v, t: 0, life: 1.2, size: 4 + Math.random() * 6 });
-    }
-    this.fx.push({ kind: "ring", x, y: SEA_Y + 6, vx: 0, vy: 0, t: 0, life: 1, size: big });
-  }
-
-  private stepFighter(f: Fighter, inp: Input, dt: number) {
-    const pressed = (k: keyof Input) => inp[k] && !f.prev[k];
-    const jumpP = pressed("jump"), hitP = pressed("hit"), grabP = pressed("grab");
-    f.prev = inp;
-    f.cd -= dt;
-    f.stun = Math.max(0, f.stun - dt);
-    f.grabbedT = Math.max(0, f.grabbedT - dt);
-
-    if (f.rag > 0 || f.wet) {
-      this.ragdoll(f, dt);
-      return;
-    }
-    const sp = f.stick.speed;
-    let dir = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
-    if (f.stun > 0) dir = 0;
-    if (f.atk && f.atk.kind !== "kick") dir *= 0.3;
-    if (inp.taunt && f.ground && !f.atk && f.stun <= 0) {
-      dir = 0;
-      f.dance += dt;
-      f.taunt += dt;
-      if (f.taunt > 1.3) {
-        f.taunt = 0.5;
-        f.bal = Math.min(100, f.bal + 10);
-        this.word(f.x, f.y - 120, "+10", "#9be22e", 0.7);
-      }
-    } else {
-      f.dance = 0;
-      f.taunt = 0;
-    }
-    const want = dir * 280 * sp;
-    // while stunned a hit's push carries on (slides on the logs) instead of stopping dead
-    const acc = f.stun > 0 ? 700 : f.ground ? 2600 : 1500;
-    if (f.vx < want) f.vx = Math.min(want, f.vx + acc * dt);
-    else if (f.vx > want) f.vx = Math.max(want, f.vx - acc * dt);
-    if (dir !== 0 && !f.atk) f.face = dir > 0 ? 1 : -1;
-    if (f.ground) f.vx += Math.sin(this.raftA) * 1100 * dt;
-
-    if (jumpP && f.ground && f.stun <= 0) {
-      f.vy = -780;
-      f.ground = false;
-      this.emit("jump");
-    }
-    if (hitP && f.cd <= 0 && !f.atk && f.stun <= 0) {
-      if (!f.ground) f.atk = { kind: "kick", t: 0, dur: 0.42, a0: 0.06, a1: 0.34, hit: false };
-      else if (f.weapon) f.atk = { kind: "swing", t: 0, dur: 0.36, a0: 0.12, a1: 0.24, hit: false };
-      else f.atk = { kind: "punch", t: 0, dur: 0.24, a0: 0.05, a1: 0.14, hit: false };
-      f.cd = f.atk.dur + 0.06;
-      this.emit("whoosh");
-    }
-    if (grabP && f.cd <= 0 && !f.atk && f.ground && f.stun <= 0) {
-      f.atk = { kind: "grab", t: 0, dur: 0.34, a0: 0.07, a1: 0.18, hit: false };
-      f.cd = 0.75;
-    }
-    if (f.atk) {
-      f.atk.t += dt;
-      if (f.atk.t >= f.atk.dur) f.atk = null;
-    }
-
-    f.vy += G * dt;
-    f.x += f.vx * dt;
-    f.y += f.vy * dt;
-    const st = STAND * f.s;
-    if (this.onRaft(f.x)) {
-      const fy = this.floorY(f.x) - st;
-      if (f.ground || (f.vy >= 0 && f.y >= fy && f.y - f.vy * dt <= fy + 24)) {
-        if (!f.ground && f.vy > 300) this.emit("land");
-        f.y = fy;
-        f.vy = 0;
-        f.ground = true;
-        if (f.atk?.kind === "kick") f.atk = null;
-      }
-    } else f.ground = false;
-    if (f.ground) f.walk += Math.abs(f.vx) * dt * 0.045;
-    if (f.y > SEA_Y - 20) {
-      f.rag = 2;
-      f.wet = true;
-    }
-
-    // joints spring toward the pose: a little lag and overshoot makes them wobble
-    const tg = f.pose(this.time);
-    const p = f.pts;
-    for (let i = 0; i < p.length; i++) {
-      const q = p[i];
-      const k = i === HEAD ? 0.28 : i === HIP ? 0.9 : 0.42;
-      const d = i === HEAD ? 0.62 : 0.5;
-      const vx = (q.x - q.px) * d, vy = (q.y - q.py) * d;
-      q.px = q.x;
-      q.py = q.y;
-      q.x += vx + (tg[i].x - q.x) * k;
-      q.y += vy + (tg[i].y - q.y) * k;
-    }
-    this.solve(f, 2);
-  }
-
-  private ragdoll(f: Fighter, dt: number) {
-    const p = f.pts;
-    const inSea = (y: number) => y > SEA_Y + 4;
-    for (const q of p) {
-      const sea = inSea(q.y);
-      const damp = sea ? 0.9 : 0.995;
-      const vx = (q.x - q.px) * damp, vy = (q.y - q.py) * damp;
-      q.px = q.x;
-      q.py = q.y;
-      q.x += vx;
-      q.y += vy + (sea ? G * 0.12 : G) * dt * dt;
-      if (!sea && !f.wet && this.onRaft(q.x)) {
-        const fy = this.floorY(q.x) - 3;
-        if (q.y > fy && q.py <= fy + 14) {
-          q.y = fy;
-          q.px = q.x - (q.x - q.px) * 0.6;
-          q.py = q.y + (q.y - q.py) * 0.3;
-        }
-      }
-    }
-    this.solve(f, 5);
-    // keep the head from folding through the body too much (it reads as a stick, not spaghetti)
-    f.x = p[HIP].x;
-    f.y = p[HIP].y;
-    f.vx = (p[HIP].x - p[HIP].px) / dt;
-    f.vy = (p[HIP].y - p[HIP].py) / dt;
-    if (f.wet) return;
-    f.rag -= dt;
-    if (f.rag <= 0) {
-      const over = this.onRaft(p[HIP].x);
-      const fy = this.floorY(p[HIP].x);
-      const low = Math.max(...p.map((q) => q.y));
-      if (over && low > fy - 30 && Math.abs(f.vy) < 500) {
-        f.rag = 0;
-        f.x = p[HIP].x;
-        f.y = fy - STAND * f.s;
-        f.vx = 0;
-        f.vy = 0;
-        f.ground = true;
-        f.stun = 0.25;
-        f.bal = Math.max(f.bal, 20);
-      } else f.rag = 0.05;
-    }
-  }
-
-  private solve(f: Fighter, iters: number) {
-    const p = f.pts;
-    const k = f.s;
-    for (let n = 0; n < iters; n++) {
-      for (const [a, b, len] of BONES) {
-        const A = p[a], B = p[b];
-        const dx = B.x - A.x, dy = B.y - A.y;
-        const d = Math.hypot(dx, dy) || 0.001;
-        const diff = (d - len * k) / d / 2;
-        A.x += dx * diff;
-        A.y += dy * diff;
-        B.x -= dx * diff;
-        B.y -= dy * diff;
-      }
-    }
-  }
-
-  private launch(f: Fighter, vx: number, vy: number, time: number) {
-    f.rag = time;
-    f.atk = null;
-    f.ground = false;
-    f.dance = 0;
-    const dt = 1 / 60;
-    for (let i = 0; i < f.pts.length; i++) {
-      const q = f.pts[i];
-      const j = i === HEAD ? 1.25 : i === HIP ? 0.9 : 1 + (Math.random() - 0.5) * 0.5;
-      q.px = q.x - vx * j * dt;
-      q.py = q.y - vy * j * dt;
-    }
-    if (f.hatOn && Math.hypot(vx, vy) > 650) {
-      f.hatOn = false;
-      const h = f.pts[HEAD];
-      this.fx.push({ kind: "hat", x: h.x, y: h.y - 20, vx: vx * 0.6 + (Math.random() - 0.5) * 100, vy: vy * 0.8 - 300, t: 0, life: 2.4, rot: 0, vr: (Math.random() < 0.5 ? -1 : 1) * 12, hat: f.stick.hat });
-    }
-  }
-
-  private hits() {
-    for (const a of this.f) {
-      const b = this.f[1 - a.idx];
-      const hp = a.hitPoint();
-      if (!hp || b.wet) continue;
-      const atk = a.atk!;
-      const bp = b.pts;
-      // distance from the hit point to the body line (head to hip) and the legs
-      const dist = Math.min(segDist(hp, bp[HEAD], bp[HIP]), segDist(hp, bp[HIP], bp[FF]), segDist(hp, bp[HIP], bp[BF]));
-      const reach = atk.kind === "swing" ? 30 : atk.kind === "grab" ? 26 : 24;
-      if (dist > reach + 6 * b.s) continue;
-      atk.hit = true;
-      if (atk.kind === "grab") {
-        this.throwIt(a, b);
-        continue;
-      }
-      let dmg = 7, kb = 250, word = "POW!", ev: Ev = "punch";
-      if (atk.kind === "punch") {
-        dmg = 7 * a.stick.punch;
-        kb = 240 * a.stick.punch;
-        word = ["POW!", "BIFF!", "WHAP!"][Math.floor(Math.random() * 3)];
-      } else if (atk.kind === "kick") {
-        dmg = 12 * a.stick.kick;
-        kb = 360 * a.stick.kick;
-        word = "WHAM!";
-        ev = "kick";
-        a.vx = -a.face * 260;
-        a.vy = -380;
-      } else if (atk.kind === "swing" && a.weapon) {
-        const w = WEAPONS[a.weapon];
-        dmg = w.dmg;
-        kb = 250 * w.kb;
-        word = w.word;
-        ev = a.weapon === "chicken" ? "bonk" : a.weapon === "pan" ? "clang" : a.weapon === "fish" ? "slap" : "boing";
-        if (a.weapon === "chicken") {
-          this.emit("squeak");
-          for (let i = 0; i < 6; i++) this.fx.push({ kind: "feather", x: hp.x, y: hp.y, vx: (Math.random() - 0.5) * 300, vy: -Math.random() * 300, t: 0, life: 1.6, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 8 });
-        }
-        a.uses--;
-        if (a.uses <= 0) {
-          this.fx.push({ kind: "chunk", x: hp.x, y: hp.y, vx: a.face * 120, vy: -380, t: 0, life: 1.6, rot: 0, vr: 9, text: a.weapon });
-          this.word(a.x, a.y - 140, "It broke!", "#ffffff", 0.7);
-          a.weapon = null;
-          this.emit("break");
-        }
-      }
-      this.hurt(b, a.face, dmg, kb, a.idx);
-      this.word(hp.x, hp.y - 30, word, "#ffd64a", Math.min(1.5, 0.8 + kb / 900));
-      this.fx.push({ kind: "spark", x: hp.x, y: hp.y, vx: 0, vy: 0, t: 0, life: 0.22, size: 0.6 + kb / 600 });
-      this.emit(ev);
-    }
-  }
-
-  private hurt(b: Fighter, dir: number, dmg: number, kb: number, from: number) {
-    b.bal = Math.max(0, b.bal - dmg);
-    b.lastHitBy = from;
-    b.dance = 0;
-    b.taunt = 0;
-    const mult = (1 + (100 - b.bal) / 42) / b.stick.weight;
-    const power = kb * mult;
-    const vx = dir * power;
-    const vy = -power * 0.5 - 140;
-    if (power > 520 || b.bal <= 0 || b.rag > 0) {
-      this.launch(b, vx, vy, 0.7 + power / 1600);
-    } else {
-      b.atk = null;
-      b.stun = 0.28;
-      b.vx = vx;
-      if (power > 300) {
-        b.vy = vy * 0.55;
-        b.ground = false;
-      }
-    }
-    this.freeze = 0.045 + Math.min(0.12, power / 7000);
-    this.shake = Math.min(18, power / 70);
-    for (let i = 0; i < 3; i++) {
-      const h = b.pts[HEAD];
-      this.fx.push({ kind: "star", x: h.x, y: h.y - 26, vx: (Math.random() - 0.5) * 200, vy: -150 - Math.random() * 150, t: 0, life: 0.7, rot: 0, vr: 6 });
-    }
-  }
-
-  private throwIt(a: Fighter, b: Fighter) {
-    b.bal = Math.max(0, b.bal - 6);
-    b.lastHitBy = a.idx;
-    const mult = Math.sqrt((1 + (100 - b.bal) / 42) / b.stick.weight);
-    b.grabbedT = 0.2;
-    this.launch(b, a.face * 430 * mult, -560, 1.1);
-    this.word(b.x, b.y - 110, "YEET!", "#1fd1c1", 1.2);
-    this.emit("throw");
-    this.shake = 10;
-    this.freeze = 0.08;
-  }
-
-  private stepItems(dt: number) {
-    this.itemClock -= dt;
-    if (this.itemClock <= 0 && this.items.length < 2 && this.state === "play") {
-      this.itemClock = 6 + Math.random() * 4;
-      const w = WEAPON_KEYS[Math.floor(Math.random() * WEAPON_KEYS.length)];
-      this.items.push({ w, x: RAFT_L + 70 + Math.random() * (RAFT_R - RAFT_L - 140), y: -40, vx: 0, vy: 0, landed: false, life: 16, rot: 0 });
-    }
-    for (const it of this.items) {
-      it.life -= dt;
-      if (!it.landed) {
-        it.vy += G * 0.6 * dt;
-        it.y += it.vy * dt;
-        it.rot += dt * 4;
-        if (this.onRaft(it.x) && it.y >= this.floorY(it.x) - 10) {
-          it.y = this.floorY(it.x) - 10;
-          it.landed = true;
-          it.rot = 0;
-          this.emit("land");
-        }
-      } else {
-        it.vx += Math.sin(this.raftA) * 700 * dt;
-        it.vx *= 0.98;
-        it.x += it.vx * dt;
-        if (this.onRaft(it.x)) it.y = this.floorY(it.x) - 10;
-        else {
-          it.vy += G * dt;
-          it.y += it.vy * dt;
-          if (it.y > SEA_Y) {
-            this.splash(it.x, 0.4);
-            it.life = 0;
-          }
-        }
-      }
-      for (const f of this.f) {
-        if (it.life > 0 && it.landed && !f.weapon && f.rag <= 0 && f.ground && Math.abs(f.x - it.x) < 42) {
-          f.arm(it.w);
-          it.life = 0;
-          this.word(f.x, f.y - 130, WEAPONS[it.w].name + "!", "#ffffff", 0.7);
-          this.emit("pickup");
-        }
-      }
-    }
-    this.items = this.items.filter((i) => i.life > 0);
-  }
-
-  private stepFx(dt: number) {
-    for (const e of this.fx) {
-      e.t += dt;
-      e.x += e.vx * dt;
-      e.y += e.vy * dt;
-      if (e.kind === "drop" || e.kind === "hat" || e.kind === "chunk" || e.kind === "star") e.vy += G * 0.8 * dt;
-      if (e.kind === "feather") {
-        e.vy = Math.min(e.vy + 400 * dt, 60);
-        e.vx *= 0.97;
-      }
-      if (e.rot !== undefined && e.vr) e.rot += e.vr * dt;
-      if ((e.kind === "hat" || e.kind === "chunk") && e.y > SEA_Y + 4 && e.vy > 0) {
-        if (e.life - e.t > 0.6) this.splash(e.x, 0.3);
-        e.vy = 0;
-        e.vx *= 0.9;
-        e.life = Math.min(e.life, e.t + 0.6);
-      }
-    }
-    this.fx = this.fx.filter((e) => e.t < e.life);
-  }
+function ik(a: V, b: V, l1: number, l2: number, bend: number) {
+  const dx = b.x - a.x, dy = b.y - a.y;
+  let d = Math.hypot(dx, dy) || 0.001;
+  const ux = dx / d, uy = dy / d;
+  d = Math.min(d, l1 + l2 - 0.01);
+  const e = { x: a.x + ux * d, y: a.y + uy * d };
+  const k = (l1 * l1 - l2 * l2 + d * d) / (2 * d);
+  const h = Math.sqrt(Math.max(0, l1 * l1 - k * k));
+  return { x: a.x + ux * k - uy * h * bend, y: a.y + uy * k + ux * h * bend, e };
 }
 
 function segDist(p: V, a: V, b: V) {
@@ -758,77 +296,911 @@ function segDist(p: V, a: V, b: V) {
   return Math.hypot(p.x - (a.x + dx * t), p.y - (a.y + dy * t));
 }
 
-/** The computer player. Reaction time and how often it swings depend on the level. */
+export type Fx = {
+  kind: "spark" | "ink" | "dust" | "word" | "ring" | "flash" | "speed" | "shock" | "ember";
+  x: number; y: number; vx: number; vy: number; t: number; life: number; size?: number; color?: string; text?: string; rot?: number;
+};
+export type Ev = "light" | "heavy" | "kick" | "whoosh" | "block" | "parry" | "launch" | "bounce" | "land" | "throw" | "ko" | "round" | "fight" | "special" | "slam" | "orb" | "jump" | "win" | "perfect";
+export type Phase = "intro" | "fight" | "ko" | "roundEnd" | "over";
+type HitSpec = { dmg: number; stun: number; kb: [number, number]; launch?: boolean; knock?: boolean; heavy?: boolean; spike?: boolean; wall?: boolean; at: V; word?: string; unblockable?: boolean; kick?: boolean };
+
+export class Game {
+  f: [Fighter, Fighter];
+  fx: Fx[] = [];
+  events: Ev[] = [];
+  phase: Phase = "intro";
+  phaseT = 0;
+  round = 1;
+  timer = 60;
+  time = 0;
+  slow = 1;
+  slowT = 0;
+  freeze = 0;
+  shake = 0;
+  zoomPunch = 0;
+  banner: { text: string; sub?: string; t: number; color: string } | null = null;
+  winner = -1;
+  roundWinner = -1;
+  orbs: { x: number; y: number; vx: number; owner: number; t: number }[] = [];
+  constructor(a: Char, b: Char, public roundTime = 60) {
+    this.f = [new Fighter(0, a, ARENA / 2 - 170), new Fighter(1, b, ARENA / 2 + 170)];
+    this.startRound();
+  }
+
+  startRound() {
+    this.f[0].reset(ARENA / 2 - 170, 1);
+    this.f[1].reset(ARENA / 2 + 170, -1);
+    this.orbs = [];
+    this.phase = "intro";
+    this.phaseT = 0;
+    this.timer = this.roundTime;
+    this.banner = { text: `ROUND ${this.round}`, t: 0, color: "#ffd38a" };
+    this.emit("round");
+  }
+
+  emit(e: Ev) {
+    this.events.push(e);
+  }
+  word(x: number, y: number, text: string, color = "#fff3e2", size = 1) {
+    this.fx.push({ kind: "word", x, y, vx: 0, vy: -50, t: 0, life: 0.8, text, color, size, rot: (Math.random() - 0.5) * 0.2 });
+  }
+
+  /** One fixed step of real time; the world runs slower during hit-freeze and slow motion. */
+  step(dt: number, inputs: [Input, Input]) {
+    this.time += dt;
+    if (this.slowT > 0) this.slowT -= dt;
+    else this.slow = 1;
+    this.shake = Math.max(0, this.shake - dt * 45);
+    this.zoomPunch = Math.max(0, this.zoomPunch - dt * 2.5);
+    if (this.banner) this.banner.t += dt;
+    if (this.freeze > 0) {
+      this.freeze -= dt;
+      return;
+    }
+    const sdt = dt * this.slow;
+    this.phaseT += sdt;
+    if (this.phase === "intro") {
+      if (this.phaseT > 1.0 && this.banner?.text.startsWith("ROUND")) {
+        this.banner = { text: "FIGHT!", t: 0, color: "#ff3b3b" };
+        this.emit("fight");
+      }
+      if (this.phaseT > 1.6) {
+        this.phase = "fight";
+        this.phaseT = 0;
+      }
+    } else if (this.phase === "fight") {
+      this.timer -= sdt;
+      if (this.banner && this.banner.t > 0.8) this.banner = null;
+      if (this.timer <= 0) {
+        this.timer = 0;
+        const w = Math.abs(this.f[0].hp - this.f[1].hp) < 0.5 ? -1 : this.f[0].hp > this.f[1].hp ? 0 : 1;
+        this.endRound(w, "TIME");
+      }
+    } else if (this.phase === "ko") {
+      if (this.phaseT > 2.4) this.afterRound();
+    } else if (this.phase === "roundEnd") {
+      if (this.phaseT > 1.8) this.afterRound();
+    }
+    const live = this.phase === "fight";
+    for (const f of this.f) this.stepFighter(f, live ? inputs[f.idx] : NO_INPUT, sdt);
+    this.faceEachOther();
+    this.separate();
+    if (live) this.hits();
+    this.stepOrbs(sdt);
+    this.stepFx(sdt);
+  }
+
+  private endRound(w: number, why: "KO" | "TIME") {
+    this.roundWinner = w;
+    if (why === "KO") {
+      this.phase = "ko";
+      this.banner = { text: "K.O.", t: 0, color: "#ff2a2a" };
+      this.slow = 0.25;
+      this.slowT = 1.1;
+      this.emit("ko");
+    } else {
+      this.phase = "roundEnd";
+      this.banner = { text: "TIME", sub: w < 0 ? "DRAW" : `${this.f[w].ch.name.toUpperCase()} WINS`, t: 0, color: "#ffd38a" };
+    }
+    this.phaseT = 0;
+    if (w >= 0) this.f[w].wins++;
+  }
+
+  private afterRound() {
+    const [a, b] = this.f;
+    if (a.wins >= 2 || b.wins >= 2) {
+      this.phase = "over";
+      this.phaseT = 0;
+      this.winner = a.wins >= 2 ? 0 : 1;
+      const wf = this.f[this.winner];
+      const perfect = wf.hp >= 99.5;
+      this.banner = { text: `${wf.ch.name.toUpperCase()} WINS`, sub: perfect ? "PERFECT" : undefined, t: 0, color: wf.ch.color };
+      if (wf.state !== "ko") wf.state = "win";
+      const lf = this.f[1 - this.winner];
+      if (lf.state !== "ko") lf.state = "lose";
+      this.emit(perfect ? "perfect" : "win");
+      return;
+    }
+    this.round++;
+    this.startRound();
+  }
+
+  private faceEachOther() {
+    const [a, b] = this.f;
+    for (const f of this.f) {
+      const o = f === a ? b : a;
+      if ((f.state === "idle" || f.state === "walk" || f.state === "block") && f.ground) f.face = o.x >= f.x ? 1 : -1;
+    }
+  }
+
+  /** Bodies push each other apart (no walking through), unless one is down, flying or teleporting. */
+  private separate() {
+    const [a, b] = this.f;
+    const skip = (f: Fighter) => f.state === "down" || f.state === "ko" || f.state === "thrown" || f.special?.kind === "teleport";
+    if (skip(a) || skip(b)) return;
+    if (Math.abs(a.y - b.y) > 90 * Math.max(a.s, b.s)) return;
+    const min = 34 * ((a.s + b.s) / 2) * (0.6 + Math.max(a.ch.body.chest, b.ch.body.chest) / 40);
+    const dx = b.x - a.x;
+    if (Math.abs(dx) >= min) return;
+    const push = (min - Math.abs(dx)) / 2;
+    const sg = dx === 0 ? -a.face : Math.sign(dx);
+    a.x -= sg * push;
+    b.x += sg * push;
+    for (const f of this.f) f.x = Math.max(WALL_L, Math.min(WALL_R, f.x));
+  }
+
+  private start(f: Fighter, m: Move) {
+    f.state = "atk";
+    f.move = m;
+    f.mt = 0;
+    f.hitDone = false;
+    f.trail = [];
+    if (m.flip) f.flipT = 0;
+    this.emit("whoosh");
+  }
+
+  private stepFighter(f: Fighter, inp: Input, dt: number) {
+    const o = this.f[1 - f.idx];
+    const pressed = (k: keyof Input) => inp[k] && !f.prev[k];
+    if (pressed("punch")) f.pressedAt.punch = this.time;
+    if (pressed("kick")) f.pressedAt.kick = this.time;
+    if (pressed("block")) f.blockPress = this.time;
+    const fwd = f.face === 1 ? inp.right : inp.left;
+    const back = f.face === 1 ? inp.left : inp.right;
+    const pP = pressed("punch"), pK = pressed("kick"), pS = pressed("special"), pU = pressed("up");
+    f.prev = inp;
+    f.st += dt;
+    f.invul = Math.max(0, f.invul - dt);
+    f.flash = Math.max(0, f.flash - dt);
+    f.comboT -= dt;
+    if (f.comboT <= 0) {
+      f.combo = 0;
+      f.comboDmg = 0;
+    }
+    if (f.flipT >= 0) {
+      f.flipT += dt;
+      if (f.flipT > 0.2) f.flipT = -1;
+    }
+    f.idlePh += dt;
+
+    // a key pressed during a move is remembered briefly, then used if the move can chain into it
+    if (pP || pK) f.buffered = { k: (inp.up ? "u" : inp.down ? "d" : fwd ? "f" : "") + (pP ? "P" : "K"), t: 0.2 };
+    if (f.buffered) {
+      f.buffered.t -= dt;
+      if (f.buffered.t <= 0) f.buffered = null;
+    }
+
+    if (f.state === "ko") {
+      this.ragdoll(f, dt);
+      return;
+    }
+
+    const free = f.state === "idle" || f.state === "walk" || f.state === "block";
+    const throwTry = Math.abs(f.pressedAt.punch - f.pressedAt.kick) < 0.09 && (pP || pK);
+    if (free && f.ground) {
+      if (throwTry && Math.abs(o.x - f.x) < 100 * f.s && o.ground && (o.state === "idle" || o.state === "walk" || o.state === "block") && o.invul <= 0) {
+        this.doThrow(f, o);
+      } else if (pS && f.chi >= 100) {
+        this.startSpecial(f);
+      } else if (pU) {
+        f.state = "jump";
+        f.ground = false;
+        f.vy = -980;
+        f.vx = (fwd ? 260 : back ? -260 : 0) * f.face * f.ch.speed;
+        f.st = 0;
+        this.emit("jump");
+      } else if (f.buffered && !throwTry) {
+        const k = f.buffered.k;
+        f.buffered = null;
+        const m = k === "uK" ? M.launch : k === "uP" ? M.upper : k === "dK" ? M.sweep : k === "fP" ? M.dash : k.endsWith("P") ? M.jab : M.front;
+        this.start(f, m);
+      } else if (inp.block) {
+        if (f.state !== "block") f.st = 0;
+        f.state = "block";
+        f.vx = 0;
+      } else {
+        const dir = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
+        f.vx = dir * (dir * f.face > 0 ? 230 : 180) * f.ch.speed;
+        f.state = dir ? "walk" : "idle";
+        if (dir) f.walkPh += dt * 11 * f.ch.speed;
+      }
+    } else if (f.state === "jump" && !f.special) {
+      if (f.buffered) {
+        const k = f.buffered.k;
+        f.buffered = null;
+        this.start(f, k.startsWith("d") && k.endsWith("K") ? M.spike : k.endsWith("P") ? M.airP : M.airK);
+      } else if (pS && f.chi >= 100) this.startSpecial(f);
+    }
+
+    if (f.state === "atk" && f.move) {
+      const m = f.move;
+      f.mt += dt;
+      if (m.travel && f.mt < m.a1) f.vx = f.face * (m.travel / m.a1);
+      else if (f.ground) f.vx *= 0.8;
+      // chains: once a hit has landed, the next key cancels the rest of the move
+      if (f.hitDone && f.mt > m.a1 && f.buffered && m.chain) {
+        const nk = f.buffered.k as ChainKey | string;
+        const next = m.chain[nk as ChainKey] ?? m.chain[(nk.endsWith("P") ? "P" : "K") as ChainKey];
+        if (next) {
+          f.buffered = null;
+          this.start(f, M[next]);
+        }
+      }
+      // jump cancel off a launcher hit: chase them into the air
+      if (f.state === "atk" && f.move === m && m.launch && f.hitDone && f.mt > m.a1 && inp.up) {
+        f.state = "jump";
+        f.move = null;
+        f.ground = false;
+        f.vy = -1080;
+        f.vx = f.face * 120;
+        this.emit("jump");
+      }
+      if (f.state === "atk" && f.move === m && f.mt >= m.dur) {
+        f.move = null;
+        f.state = f.ground ? "idle" : "jump";
+      }
+      if (f.move) {
+        const tp = f.pts[m.limb];
+        f.trail.push({ x: tp.x, y: tp.y });
+        if (f.trail.length > 9) f.trail.shift();
+      }
+    } else if (f.trail.length) f.trail.shift();
+
+    if (f.special) this.stepSpecial(f, o, dt);
+
+    if (f.state === "stun" || f.state === "bstun") {
+      if (f.ground) f.vx *= 0.86;
+      if (f.st >= (f.state === "bstun" ? 0.22 : f.hitT)) f.state = f.ground ? "idle" : "air";
+    }
+    if (f.state === "down" && f.st > 0.65) {
+      f.state = "getup";
+      f.st = 0;
+      f.invul = 0.45;
+    }
+    if (f.state === "getup" && f.st > 0.34) {
+      f.state = "idle";
+      f.juggles = 0;
+      f.wallB = false;
+      f.groundB = false;
+    }
+    if (f.state === "throw" && f.st > 0.5) f.state = "idle";
+    if (f.state === "air" || (f.state === "thrown" && f.st >= 0.3)) f.spin += dt * (f.vx * f.face < 0 ? -1 : 1) * 5.5;
+
+    // ---- physics
+    const held = f.state === "thrown" && f.st < 0.3;
+    if (held) {
+      // held by the thrower and swung over their head
+      const u = f.st / 0.3;
+      const a = Math.PI * u;
+      f.x = o.x + o.face * Math.cos(a) * 60;
+      f.y = o.y - 30 - Math.sin(a) * 70;
+      f.vx = -o.face * 560;
+      f.vy = -260;
+      f.spin = -o.face * a;
+      f.ground = false;
+    } else {
+      const g = f.state === "air" || f.state === "thrown" ? G * (1 + f.juggles * 0.1) : G;
+      if (!f.ground) f.vy += g * dt;
+      f.x += f.vx * dt;
+      f.y += f.vy * dt;
+    }
+    if (f.x < WALL_L || f.x > WALL_R) {
+      const wall = f.x < WALL_L ? WALL_L : WALL_R;
+      f.x = wall;
+      if ((f.state === "air" || f.state === "stun") && Math.abs(f.vx) > 380 && !f.wallB) {
+        f.wallB = true;
+        f.vx = -f.vx * 0.42;
+        f.vy = Math.min(f.vy, -520);
+        f.ground = false;
+        f.state = "air";
+        f.st = 0;
+        this.shake = 12;
+        this.word(wall + (wall === WALL_L ? 90 : -90), f.y - 80, "WALL BOUNCE", "#ffd38a", 0.75);
+        for (let i = 0; i < 12; i++) this.fx.push({ kind: "dust", x: wall, y: f.y - 40 + Math.random() * 80, vx: (wall === WALL_L ? 1 : -1) * Math.random() * 200, vy: (Math.random() - 0.5) * 200, t: 0, life: 0.6, size: 6 + Math.random() * 8 });
+        this.emit("bounce");
+      } else if (!held) f.vx = 0;
+    }
+    const sy = f.standY();
+    if (!held && !f.ground && f.y >= sy && f.vy >= 0) {
+      f.y = sy;
+      if (f.state === "air" || f.state === "thrown") {
+        if (f.vy > 760 && !f.groundB) {
+          f.groundB = true;
+          f.vy = -620;
+          f.vx *= 0.5;
+          this.shake = 10;
+          this.dust(f.x, 14);
+          this.word(f.x, FLOOR - 60, "BOUNCE", "#ffd38a", 0.7);
+          this.emit("bounce");
+        } else {
+          f.ground = true;
+          f.vy = 0;
+          f.vx = 0;
+          f.state = "down";
+          f.st = 0;
+          f.spin = 0;
+          this.dust(f.x, 10);
+          this.emit("land");
+        }
+      } else {
+        f.ground = true;
+        f.vy = 0;
+        if (f.state === "jump") {
+          f.state = "idle";
+          f.vx = 0;
+          this.dust(f.x, 5);
+        }
+        if (f.state === "atk" && f.move?.air) {
+          f.state = "idle";
+          f.move = null;
+        }
+      }
+    }
+    if (f.state === "down") f.y = sy + 52 * f.s;
+    if (f.state === "getup") f.y = sy + 52 * f.s * (1 - ease(Math.min(1, f.st / 0.32)));
+
+    // ---- joints follow the pose (a little lag reads as weight)
+    const tg = f.targets(this.time);
+    const k = f.state === "atk" || f.special ? 0.78 : 0.5;
+    for (let i = 0; i < f.pts.length; i++) {
+      const q = f.pts[i];
+      const kk = i === HEAD ? k * 0.8 : k;
+      q.px = q.x;
+      q.py = q.y;
+      q.x += (tg[i].x - q.x) * kk;
+      q.y += (tg[i].y - q.y) * kk;
+    }
+    this.stepHair(f, dt);
+    for (const gh of f.ghosts) gh.t += dt;
+    f.ghosts = f.ghosts.filter((gh) => gh.t < 0.25);
+  }
+
+  stepHair(f: Fighter, dt: number) {
+    const h = f.pts[HEAD], n = f.pts[NECK];
+    const ux = (h.x - n.x) / 24, uy = (h.y - n.y) / 24;
+    const s = f.s;
+    const back = -f.face;
+    f.hair.forEach((chain, ci) => {
+      const anchor = f.ch.body.headband
+        ? { x: h.x + back * 15 * s, y: h.y - 4 * s + ci * 5 }
+        : { x: h.x + back * 12 * s + ux * 12, y: h.y + uy * 12 };
+      const seg = (f.ch.body.headband ? 9 : 10.5) * s;
+      for (let i = 1; i < chain.length; i++) {
+        const q = chain[i];
+        const vx = (q.x - q.px) * 0.9, vy = (q.y - q.py) * 0.9;
+        q.px = q.x;
+        q.py = q.y;
+        q.x += vx + back * 2400 * dt * dt;
+        q.y += vy + 900 * dt * dt;
+      }
+      chain[0].x = chain[0].px = anchor.x;
+      chain[0].y = chain[0].py = anchor.y;
+      for (let it = 0; it < 3; it++) {
+        for (let i = 1; i < chain.length; i++) {
+          const a = chain[i - 1], b = chain[i];
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const d = Math.hypot(dx, dy) || 0.001;
+          const diff = (d - seg) / d;
+          if (i === 1) {
+            b.x -= dx * diff;
+            b.y -= dy * diff;
+          } else {
+            a.x += dx * diff * 0.5;
+            a.y += dy * diff * 0.5;
+            b.x -= dx * diff * 0.5;
+            b.y -= dy * diff * 0.5;
+          }
+        }
+        chain[0].x = anchor.x;
+        chain[0].y = anchor.y;
+      }
+    });
+  }
+
+  private ragdoll(f: Fighter, dt: number) {
+    const p = f.pts;
+    for (const q of p) {
+      const vx = (q.x - q.px) * 0.995, vy = (q.y - q.py) * 0.995;
+      q.px = q.x;
+      q.py = q.y;
+      q.x += vx;
+      q.y += vy + G * dt * dt;
+      if (q.y > FLOOR - 3) {
+        q.y = FLOOR - 3;
+        q.px = q.x - (q.x - q.px) * 0.55;
+        q.py = q.y + Math.abs(q.y - q.py) * 0.25;
+      }
+      const lo = WALL_L - 30, hi = WALL_R + 30;
+      if (q.x < lo) {
+        q.x = lo;
+        q.px = q.x + Math.abs(q.x - q.px) * -0.4;
+      }
+      if (q.x > hi) {
+        q.x = hi;
+        q.px = q.x + Math.abs(q.x - q.px) * 0.4;
+      }
+    }
+    for (let it = 0; it < 5; it++) {
+      for (const [a, b, len] of BONES) {
+        const A = p[a], B = p[b];
+        const dx = B.x - A.x, dy = B.y - A.y;
+        const d = Math.hypot(dx, dy) || 0.001;
+        const diff = (d - len * f.s) / d / 2;
+        A.x += dx * diff;
+        A.y += dy * diff;
+        B.x -= dx * diff;
+        B.y -= dy * diff;
+      }
+    }
+    f.x = p[HIP].x;
+    f.y = p[HIP].y;
+    this.stepHair(f, dt);
+  }
+
+  // ---------------------------------------------------------------- hits
+  private touches(pt: V, r: number, o: Fighter) {
+    const p = o.pts;
+    const segs: [V, V][] = [[p[HEAD], p[NECK]], [p[NECK], p[HIP]], [p[HIP], p[FK]], [p[FK], p[FF]], [p[HIP], p[BK]], [p[BK], p[BF]]];
+    const pad = 8 * o.s * (0.6 + o.ch.body.chest / 30);
+    return segs.some(([a, b], i) => segDist(pt, a, b) < r + (i === 0 ? 14 * o.s : pad));
+  }
+  private hittable(o: Fighter) {
+    if (o.invul > 0 || o.state === "ko" || o.state === "thrown" || o.state === "down") return false;
+    return true;
+  }
+
+  private hits() {
+    for (const f of this.f) {
+      const o = this.f[1 - f.idx];
+      const m = f.move;
+      if (f.state !== "atk" || !m || f.hitDone || f.mt < m.a0 || f.mt > m.a1) continue;
+      if (!this.hittable(o)) continue;
+      const pt = f.pts[m.limb];
+      if (!this.touches(pt, m.r, o)) continue;
+      f.hitDone = true;
+      this.land(f, o, { dmg: m.dmg, stun: m.stun, kb: m.kb, launch: m.launch, knock: m.knock, heavy: m.heavy, spike: m.spike, wall: m.wall, at: { x: pt.x, y: pt.y }, word: m.word, kick: m.limb === FF });
+    }
+  }
+
+  private land(f: Fighter, o: Fighter, h: HitSpec) {
+    // block / parry: on the ground, facing the attacker
+    const facing = o.face === (f.x > o.x ? 1 : -1);
+    if (!h.unblockable && facing && o.ground && (o.state === "block" || o.state === "bstun")) {
+      if (this.time - o.blockPress < 0.15) {
+        o.state = "idle";
+        f.state = "stun";
+        f.move = null;
+        f.special = null;
+        f.st = 0;
+        f.hitT = 0.55;
+        f.vx = -f.face * 160;
+        this.slow = 0.3;
+        this.slowT = 0.35;
+        this.word(h.at.x, h.at.y - 30, "PARRY!", "#7fe7ff", 1.1);
+        this.fx.push({ kind: "ring", x: h.at.x, y: h.at.y, vx: 0, vy: 0, t: 0, life: 0.4, size: 1.4, color: "#7fe7ff" });
+        o.chi = Math.min(300, o.chi + 25);
+        this.emit("parry");
+        return;
+      }
+      o.hp = Math.max(1, o.hp - h.dmg * 0.12 * f.ch.power);
+      o.state = "bstun";
+      o.st = 0;
+      o.vx = f.face * 220;
+      o.chi = Math.min(300, o.chi + 5);
+      f.chi = Math.min(300, f.chi + 3);
+      for (let i = 0; i < 8; i++) this.fx.push({ kind: "spark", x: h.at.x, y: h.at.y, vx: (Math.random() - 0.5) * 500, vy: (Math.random() - 0.7) * 400, t: 0, life: 0.25, color: "#7fe7ff", size: 2 });
+      this.freeze = 0.04;
+      this.emit("block");
+      return;
+    }
+    // damage, scaled down over a long combo
+    f.combo = f.comboT > 0 ? f.combo + 1 : 1;
+    const pr = Math.max(0.35, 1 - (f.combo - 1) * 0.08);
+    const dmg = h.dmg * f.ch.power * pr;
+    f.comboDmg = (f.combo > 1 ? f.comboDmg : 0) + dmg;
+    f.comboT = 1.1;
+    o.hp = Math.max(0, o.hp - dmg);
+    f.chi = Math.min(300, f.chi + 6 + dmg * 1.6);
+    o.chi = Math.min(300, o.chi + 4 + dmg);
+    o.flash = 0.09;
+    o.move = null;
+    o.special = null;
+    o.st = 0;
+    o.hitT = h.stun;
+    if (o.hp <= 0) {
+      this.ko(f, o, h.at);
+      return;
+    }
+    const wt = 1 / o.ch.weight;
+    const airborne = !o.ground || h.launch || o.state === "air";
+    if (airborne || h.knock) {
+      o.state = "air";
+      o.ground = false;
+      o.juggles++;
+      o.vx = f.face * h.kb[0] * wt;
+      o.vy = h.spike ? h.kb[1] : h.launch ? h.kb[1] * Math.sqrt(wt) : Math.min(h.kb[1], -420 + o.juggles * 40);
+      if (o.juggles > 7) {
+        o.vy = -300;
+        o.vx = f.face * 650;
+      }
+      if (h.launch) {
+        this.emit("launch");
+        o.groundB = false;
+      }
+    } else {
+      o.state = "stun";
+      o.vx = f.face * h.kb[0] * wt;
+      if (h.kb[1] < -100) {
+        o.state = "air";
+        o.ground = false;
+        o.vy = h.kb[1] * 0.6;
+      }
+    }
+    if (h.wall) o.wallB = false;
+    // feel: freeze, shake, flash, sparks, ink
+    const power = Math.hypot(h.kb[0], h.kb[1]);
+    this.freeze = h.heavy || h.launch ? 0.09 : 0.05;
+    this.shake = Math.min(16, 3 + power / 70);
+    if (h.heavy || h.launch) this.zoomPunch = 1;
+    const col = f.ch.color;
+    this.fx.push({ kind: "flash", x: h.at.x, y: h.at.y, vx: 0, vy: 0, t: 0, life: 0.14, size: h.heavy ? 1.5 : 1, color: col });
+    for (let i = 0; i < (h.heavy ? 14 : 8); i++) {
+      const a = Math.random() * Math.PI * 2;
+      const v = 200 + Math.random() * 600;
+      this.fx.push({ kind: "spark", x: h.at.x, y: h.at.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, life: 0.18 + Math.random() * 0.12, color: Math.random() < 0.5 ? "#fff3d6" : col, size: 2 + Math.random() * 2 });
+    }
+    for (let i = 0; i < (h.heavy ? 10 : 5); i++) {
+      const v = 120 + Math.random() * 360;
+      const a = (f.face === 1 ? 0 : Math.PI) + (Math.random() - 0.5) * 1.4;
+      this.fx.push({ kind: "ink", x: h.at.x, y: h.at.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 100, t: 0, life: 0.5 + Math.random() * 0.3, size: 3 + Math.random() * 6 });
+    }
+    if (h.heavy || h.launch) this.fx.push({ kind: "speed", x: h.at.x, y: h.at.y, vx: 0, vy: 0, t: 0, life: 0.2 });
+    if (h.word) this.word(h.at.x, h.at.y - 40, h.word, "#fff3e2", 0.85);
+    this.emit(h.heavy || h.launch ? "heavy" : h.kick ? "kick" : "light");
+  }
+
+  private ko(f: Fighter, o: Fighter, at: V) {
+    o.state = "ko";
+    o.special = null;
+    o.move = null;
+    const v = 760 + Math.random() * 200;
+    const dt = 1 / 60;
+    for (let i = 0; i < o.pts.length; i++) {
+      const q = o.pts[i];
+      const j = i === HEAD ? 1.3 : i === HIP ? 0.9 : 1 + (Math.random() - 0.5) * 0.5;
+      q.px = q.x - f.face * v * j * dt;
+      q.py = q.y + (820 + Math.random() * 200) * j * dt;
+    }
+    this.freeze = 0.18;
+    this.shake = 22;
+    this.zoomPunch = 1.4;
+    this.fx.push({ kind: "flash", x: at.x, y: at.y, vx: 0, vy: 0, t: 0, life: 0.3, size: 2.4, color: f.ch.color });
+    for (let i = 0; i < 26; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const vv = 200 + Math.random() * 800;
+      this.fx.push({ kind: "ink", x: at.x, y: at.y, vx: Math.cos(a) * vv, vy: Math.sin(a) * vv, t: 0, life: 0.8, size: 4 + Math.random() * 8 });
+    }
+    f.move = null;
+    f.special = null;
+    if (f.state === "atk") f.state = f.ground ? "idle" : "jump";
+    this.endRound(f.idx, "KO");
+  }
+
+  private doThrow(f: Fighter, o: Fighter) {
+    f.state = "throw";
+    f.st = 0;
+    f.vx = 0;
+    f.buffered = null;
+    o.state = "thrown";
+    o.st = 0;
+    o.move = null;
+    o.special = null;
+    o.juggles = 0;
+    o.groundB = true;
+    o.wallB = false;
+    const dmg = 12 * f.ch.power;
+    o.hp = Math.max(1, o.hp - dmg);
+    f.chi = Math.min(300, f.chi + 20);
+    f.combo = 1;
+    f.comboDmg = dmg;
+    f.comboT = 1.1;
+    this.word(o.x, o.y - 120, "THROW", "#fff3e2", 0.9);
+    this.emit("throw");
+    this.shake = 8;
+  }
+
+  // ---------------------------------------------------------------- specials
+  private startSpecial(f: Fighter) {
+    f.chi -= 100;
+    f.special = { kind: f.ch.special, t: 0, phase: 0 };
+    f.state = "atk";
+    f.move = null;
+    f.hitCount = 0;
+    f.hitT = -1;
+    f.invul = 0.15;
+    f.buffered = null;
+    this.word(f.x, f.y - 150 * f.s, f.ch.specialName.toUpperCase(), f.ch.color, 1);
+    this.emit("special");
+    this.fx.push({ kind: "ring", x: f.x, y: f.y - 30, vx: 0, vy: 0, t: 0, life: 0.35, size: 1.6, color: f.ch.color });
+    this.slow = 0.5;
+    this.slowT = 0.12;
+  }
+
+  private specialHit(f: Fighter, o: Fighter, at: V, dmg: number, kb: [number, number], opts: { launch?: boolean; heavy?: boolean; wall?: boolean; unblockable?: boolean } = {}) {
+    if (!this.hittable(o)) return false;
+    this.land(f, o, { dmg, stun: 0.6, kb, at: { x: at.x, y: at.y }, ...opts });
+    return true;
+  }
+
+  private stepSpecial(f: Fighter, o: Fighter, dt: number) {
+    const sp = f.special!;
+    sp.t += dt;
+    const near = (r: number) => this.touches(f.pts[FH], r, o) || this.touches(f.pts[FF], r, o) || this.touches(f.pts[NECK], r, o);
+    const ghost = (every = 0.035) => {
+      if (Math.floor(sp.t / every) !== Math.floor((sp.t - dt) / every)) f.ghosts.push({ pts: f.pts.map((p) => ({ x: p.x, y: p.y })), t: 0 });
+    };
+    const done = () => {
+      f.special = null;
+      f.flipT = -1;
+      f.state = f.ground ? "idle" : "jump";
+    };
+    switch (sp.kind) {
+      case "rush": {
+        ghost();
+        if (sp.t > 0.18 && sp.t < 0.62) {
+          f.vx = f.face * 760 * f.ch.speed;
+          if (near(26) && sp.t - f.hitT > 0.07) {
+            f.hitT = sp.t;
+            f.hitCount++;
+            const last = f.hitCount >= 5;
+            this.specialHit(f, o, f.pts[FH], last ? 8 : 3, last ? [140, -980] : [60, -120], { launch: last, heavy: last });
+            if (last) sp.t = 0.62;
+          }
+        } else if (f.ground) f.vx *= 0.8;
+        if (sp.t > 0.8) done();
+        break;
+      }
+      case "whirl": {
+        ghost();
+        if (sp.phase === 0) {
+          f.vy = -760;
+          f.vx = f.face * 260;
+          f.ground = false;
+          sp.phase = 1;
+        }
+        if (sp.t > 0.1 && near(30) && sp.t - f.hitT > 0.12 && f.hitCount < 3) {
+          f.hitT = sp.t;
+          f.hitCount++;
+          const last = f.hitCount === 3;
+          this.specialHit(f, o, f.pts[FF], last ? 9 : 5, last ? [540, -420] : [100, -520], { heavy: last, wall: true });
+        }
+        if ((sp.t > 0.2 && f.ground) || sp.t > 1.1) done();
+        break;
+      }
+      case "slam": {
+        if (sp.phase === 0) {
+          if (sp.t <= dt * 1.5) {
+            f.vy = -900;
+            f.vx = f.face * Math.min(380, Math.abs(o.x - f.x) * 1.1);
+            f.ground = false;
+          }
+          if (sp.t > 0.25) f.vy = Math.max(f.vy, 1600);
+          if (f.ground && sp.t > 0.1) {
+            sp.phase = 1;
+            sp.t = 0;
+            this.shake = 22;
+            this.zoomPunch = 1.2;
+            this.fx.push({ kind: "shock", x: f.x, y: FLOOR, vx: 0, vy: 0, t: 0, life: 0.5, color: f.ch.color });
+            this.dust(f.x, 30);
+            this.emit("slam");
+            if (o.ground && Math.abs(o.x - f.x) < 270) this.specialHit(f, o, { x: o.x, y: FLOOR - 30 }, 14, [180, -900], { launch: true, heavy: true, unblockable: true });
+          }
+        } else if (sp.t > 0.35) done();
+        break;
+      }
+      case "teleport": {
+        if (sp.t < 0.3) {
+          ghost(0.04);
+          f.invul = 0.05;
+        }
+        if (sp.phase === 0 && sp.t >= 0.25) {
+          sp.phase = 1;
+          f.x = Math.max(WALL_L, Math.min(WALL_R, o.x - o.face * 90));
+          f.face = o.x >= f.x ? 1 : -1;
+          this.fx.push({ kind: "ring", x: f.x, y: f.y - 40, vx: 0, vy: 0, t: 0, life: 0.3, size: 1.2, color: f.ch.color });
+        }
+        if (sp.phase === 1 && sp.t > 0.34 && sp.t < 0.5 && f.hitCount === 0 && near(34)) {
+          f.hitCount = 1;
+          this.specialHit(f, o, f.pts[FF], 13, [640, -260], { heavy: true, wall: true });
+        }
+        if (sp.t > 0.7) done();
+        break;
+      }
+      case "palm": {
+        if (sp.t < 0.35) {
+          if (Math.random() < 0.6) this.fx.push({ kind: "ember", x: f.pts[FH].x + (Math.random() - 0.5) * 40, y: f.pts[FH].y + (Math.random() - 0.5) * 40, vx: 0, vy: -60, t: 0, life: 0.4, color: f.ch.color, size: 3 });
+        } else if (sp.t < 0.5) {
+          f.vx = f.face * 420;
+          if (f.hitCount === 0 && near(34)) {
+            f.hitCount = 1;
+            this.specialHit(f, o, f.pts[FH], 17, [1000, -160], { heavy: true, wall: true });
+          }
+        } else f.vx *= 0.8;
+        if (sp.t > 0.75) done();
+        break;
+      }
+      case "orb": {
+        if (sp.phase === 0 && sp.t > 0.25) {
+          sp.phase = 1;
+          this.orbs.push({ x: f.pts[FH].x + f.face * 20, y: f.pts[FH].y, vx: f.face * 760, owner: f.idx, t: 0 });
+          this.emit("orb");
+        }
+        if (sp.t > 0.55) done();
+        break;
+      }
+      case "cyclone": {
+        ghost();
+        if (sp.t < 0.75) {
+          f.vx = f.face * 240;
+          f.flipT = (sp.t * 5) % 0.2;
+          if (near(40) && sp.t - f.hitT > 0.1) {
+            f.hitT = sp.t;
+            f.hitCount++;
+            const last = f.hitCount >= 5;
+            if (!last) o.x += (f.x + f.face * 50 - o.x) * 0.4;
+            this.specialHit(f, o, f.pts[FH], last ? 8 : 3, last ? [520, -520] : [20, -180], { heavy: last });
+            if (last) sp.t = 0.75;
+          }
+        } else if (f.ground) f.vx *= 0.8;
+        if (sp.t > 0.95) done();
+        break;
+      }
+      case "rising": {
+        ghost();
+        if (sp.t > 0.12 && sp.phase === 0) {
+          sp.phase = 1;
+          f.vy = -1150;
+          f.vx = f.face * 160;
+          f.ground = false;
+        }
+        if (sp.t > 0.12 && near(32) && sp.t - f.hitT > 0.1 && f.hitCount < 3) {
+          f.hitT = sp.t;
+          f.hitCount++;
+          const last = f.hitCount === 3;
+          this.specialHit(f, o, f.pts[FH], last ? 9 : 4, last ? [200, -1000] : [40, -1100], { launch: true, heavy: last });
+        }
+        if ((sp.t > 0.3 && f.ground) || sp.t > 1.2) done();
+        break;
+      }
+    }
+  }
+
+  private stepOrbs(dt: number) {
+    for (const ob of this.orbs) {
+      ob.t += dt;
+      ob.x += ob.vx * dt;
+      const f = this.f[ob.owner], o = this.f[1 - ob.owner];
+      if (this.phase === "fight" && this.hittable(o) && this.touches({ x: ob.x, y: ob.y }, 26, o)) {
+        this.land(f, o, { dmg: 12, stun: 0.6, kb: [420, -520], at: { x: ob.x, y: ob.y }, heavy: true });
+        ob.t = 99;
+      }
+      if (Math.random() < 0.7) this.fx.push({ kind: "ember", x: ob.x - Math.sign(ob.vx) * 10, y: ob.y + (Math.random() - 0.5) * 16, vx: -ob.vx * 0.1, vy: (Math.random() - 0.5) * 60, t: 0, life: 0.35, color: f.ch.color, size: 3 });
+    }
+    this.orbs = this.orbs.filter((o) => o.t < 2.2 && o.x > WALL_L - 40 && o.x < WALL_R + 40);
+  }
+
+  dust(x: number, n: number) {
+    for (let i = 0; i < n; i++) this.fx.push({ kind: "dust", x: x + (Math.random() - 0.5) * 40, y: FLOOR - 4, vx: (Math.random() - 0.5) * 300, vy: -Math.random() * 120, t: 0, life: 0.5 + Math.random() * 0.3, size: 6 + Math.random() * 10 });
+  }
+
+  private stepFx(dt: number) {
+    for (const e of this.fx) {
+      e.t += dt;
+      e.x += e.vx * dt;
+      e.y += e.vy * dt;
+      if (e.kind === "ink") e.vy += 1400 * dt;
+      if (e.kind === "dust") {
+        e.vx *= 0.92;
+        e.vy *= 0.92;
+      }
+      if (e.kind === "spark") {
+        e.vx *= 0.9;
+        e.vy = e.vy * 0.9 + 600 * dt;
+      }
+    }
+    this.fx = this.fx.filter((e) => e.t < e.life);
+  }
+}
+
+// ---------------------------------------------------------------- computer player
+type Plan = { at: number; inp: Partial<Input> }[];
 export class Bot {
   private t = 0;
-  private hold: Input = { ...NO_INPUT };
-  private jumpT = 0;
+  private plan: Plan = [];
+  private planT = 0;
+  private hold: Partial<Input> = {};
   constructor(public level: 0 | 1 | 2) {}
+  private fwd(me: Fighter): Partial<Input> {
+    return me.face === 1 ? { right: true } : { left: true };
+  }
+  private back(me: Fighter): Partial<Input> {
+    return me.face === 1 ? { left: true } : { right: true };
+  }
   think(g: Game, me: Fighter, op: Fighter, dt: number): Input {
     this.t -= dt;
-    this.jumpT -= dt;
-    if (this.t > 0) {
-      // only presses last one frame; movement is held
-      const out = { ...this.hold };
-      this.hold.hit = false;
-      this.hold.grab = false;
-      this.hold.jump = false;
-      return out;
+    if (this.plan.length) {
+      this.planT += dt;
+      let out: Input | null = null;
+      while (this.plan.length && this.plan[0].at <= this.planT) out = { ...NO_INPUT, ...this.plan.shift()!.inp };
+      if (out) this.hold = out;
+      return { ...NO_INPUT, ...this.hold };
     }
-    const react = [0.34, 0.2, 0.1][this.level];
-    const aggro = [0.35, 0.6, 0.85][this.level];
-    this.t = react * (0.7 + Math.random() * 0.6);
-    const inp: Input = { ...NO_INPUT };
-    if (g.state === "over") {
-      inp.taunt = g.winner === me.idx;
-      this.hold = inp;
-      return inp;
+    if (this.t > 0) return { ...NO_INPUT, ...this.hold };
+    const L = this.level;
+    this.t = [0.32, 0.2, 0.1][L] * (0.7 + Math.random() * 0.6);
+    this.hold = {};
+    if (g.phase !== "fight" || me.state === "ko" || me.state === "down") return { ...NO_INPUT };
+    const dist = Math.abs(op.x - me.x);
+    const r = Math.random();
+    if ((op.state === "atk" || op.special) && dist < 180 && me.ground && r < [0.12, 0.42, 0.68][L]) {
+      this.hold = { block: true };
+      this.t = 0.3;
+      return { ...NO_INPUT, block: true };
     }
-    if (me.rag > 0 || g.state !== "play") {
-      this.hold = inp;
-      return inp;
+    if (op.state === "air" && dist < 150 && me.ground && r < 0.45 + L * 0.15) return this.go([{ at: 0, inp: { up: true, punch: true } }, { at: 0.05, inp: {} }]);
+    if (me.chi >= 100 && r < [0.05, 0.14, 0.25][L] && dist < (me.ch.special === "orb" ? 800 : me.ch.special === "teleport" ? 600 : 300)) return this.go([{ at: 0, inp: { special: true } }, { at: 0.05, inp: {} }]);
+    if (dist > 150) {
+      if (r < 0.06 + L * 0.05 && dist < 360) return this.go([{ at: 0, inp: { up: true, ...this.fwd(me) } }, { at: 0.05, inp: this.fwd(me) }, { at: 0.28, inp: { kick: true } }, { at: 0.32, inp: {} }]);
+      this.hold = this.fwd(me);
+      return { ...NO_INPUT, ...this.hold };
     }
-    const dx = op.x - me.x;
-    const dist = Math.abs(dx);
-    const toward: "left" | "right" = dx > 0 ? "right" : "left";
-    const away: "left" | "right" = dx > 0 ? "left" : "right";
-    const edgeL = RAFT_L + 46, edgeR = RAFT_R - 46;
-    const reach = me.weapon ? WEAPONS[me.weapon].range - 10 : 72 * me.stick.punch;
-    const item = g.items.find((i) => i.landed && Math.abs(i.x - me.x) < Math.abs(i.x - op.x));
-    if (me.x < edgeL) inp.right = true;
-    else if (me.x > edgeR) inp.left = true;
-    else if (!me.weapon && item && dist > 120) {
-      if (item.x > me.x + 10) inp.right = true;
-      else if (item.x < me.x - 10) inp.left = true;
-    } else if (op.rag > 0 && dist > 160) {
-      inp[toward] = true;
-    } else if (dist > reach) {
-      inp[toward] = true;
-      if (dist < 200 && this.jumpT <= 0 && Math.random() < 0.12 + this.level * 0.08) {
-        inp.jump = true;
-        this.jumpT = 1.2;
+    if (op.state === "block" && r < 0.35) return this.go([{ at: 0, inp: { punch: true, kick: true } }, { at: 0.05, inp: {} }]);
+    if (r < [0.45, 0.72, 0.9][L]) {
+      const combos: Plan[] = [
+        [{ at: 0, inp: { punch: true } }, { at: 0.18, inp: { punch: true } }, { at: 0.38, inp: { punch: true } }, { at: 0.66, inp: { kick: true } }],
+        [{ at: 0, inp: { punch: true } }, { at: 0.18, inp: { punch: true } }, { at: 0.38, inp: { up: true, kick: true } }, { at: 0.62, inp: { up: true } }, { at: 0.82, inp: { punch: true } }, { at: 1.02, inp: { kick: true } }, { at: 1.3, inp: { down: true, kick: true } }],
+        [{ at: 0, inp: { kick: true } }, { at: 0.24, inp: { kick: true } }],
+        [{ at: 0, inp: { down: true, kick: true } }],
+        [{ at: 0, inp: { ...this.fwd(me), punch: true } }, { at: 0.34, inp: { kick: true } }],
+      ];
+      const pick = L === 0 ? combos[Math.random() < 0.5 ? 0 : 2] : L === 1 ? combos[Math.floor(Math.random() * combos.length)] : combos[Math.random() < 0.5 ? 1 : Math.floor(Math.random() * combos.length)];
+      const plan: Plan = [];
+      for (const s of pick) {
+        plan.push({ at: s.at * (L === 0 ? 1.3 : 1), inp: { ...s.inp } });
+        plan.push({ at: s.at * (L === 0 ? 1.3 : 1) + 0.04, inp: s.inp.up && !s.inp.punch && !s.inp.kick ? { up: true } : {} });
       }
-    } else if (dist < 46 && op.rag <= 0) {
-      inp[away] = true;
-    } else {
-      // face them: tap toward if facing away
-      if ((dx > 0 ? 1 : -1) !== me.face) inp[toward] = true;
-      const opNearEdge = (dx > 0 && op.x > RAFT_R - 140) || (dx < 0 && op.x < RAFT_L + 140);
-      const r = Math.random();
-      if (opNearEdge && r < 0.35 + this.level * 0.1) inp.grab = true;
-      else if (r < aggro) inp.hit = true;
-      else if (op.atk && r < aggro + 0.2) inp[away] = true;
-      else if (r < aggro + 0.25 && this.jumpT <= 0) {
-        inp.jump = true;
-        this.jumpT = 1;
-      }
+      plan.sort((a, b) => a.at - b.at);
+      return this.go(plan);
     }
-    if (!me.ground && dist < 110 && Math.random() < 0.5 + this.level * 0.2) inp.hit = true;
-    if (me.bal < 40 && dist > 320 && Math.random() < 0.4) {
-      inp.left = inp.right = false;
-      inp.taunt = true;
-    }
-    this.hold = { ...inp };
-    return inp;
+    this.hold = r < 0.97 ? this.back(me) : {};
+    return { ...NO_INPUT, ...this.hold };
+  }
+  private go(plan: Plan): Input {
+    this.plan = plan.slice();
+    this.planT = 0;
+    let out: Input = { ...NO_INPUT };
+    while (this.plan.length && this.plan[0].at <= 0) out = { ...NO_INPUT, ...this.plan.shift()!.inp };
+    this.hold = out;
+    return out;
   }
 }
