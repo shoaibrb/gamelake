@@ -1,4 +1,5 @@
-import { ARENA, BE, BF, BH, BK, Char, FE, FF, FH, FK, FLOOR, Fighter, Game, HEAD, HIP, NECK, V, WALL_L, WALL_R } from "./engine";
+import { ARENA, BE, BF, BH, BK, Char, CHARS, FE, FF, FH, FK, FLOOR, Fighter, Game, HEAD, HIP, NECK, V, WALL_L, WALL_R, WEAPON, WeaponKind } from "./engine";
+import { alleyAnimated, alleyBackline, alleyFloor, alleyForeground, alleyLayers, stageEnd, teaAnimated, teaBackline, teaFloor, teaForeground, teaLayers } from "./stages";
 
 const INK = "#07040b";
 
@@ -7,7 +8,9 @@ export type StageId = "dusk" | "moon" | "street" | "garden";
 type Pal = {
   name: string; sky: string[]; orb: string; orbGlow: string; orbX: number; orbY: number; orbR: number;
   ridges: string[]; mist: string; mistA: number; back: string; mid: string; floorTop: string; floorBot: string; edge: string;
-  light: V; prop: string; particles: "petals" | "embers" | "rain" | "leaves";
+  light: V; prop: string; particles: "petals" | "embers" | "rain" | "leaves" | "motes";
+  /** Weapons only this stage drops. */
+  extra?: WeaponKind[];
 };
 export const STAGES: Record<StageId, Pal> = {
   dusk: {
@@ -16,14 +19,14 @@ export const STAGES: Record<StageId, Pal> = {
     light: { x: 1, y: -0.55 }, prop: "#ff8a3c", particles: "petals",
   },
   street: {
-    name: "Neon Street", sky: ["#04050d", "#0a0f2c", "#18194a", "#33245a", "#4f2f66"], orb: "#e6ecff", orbGlow: "rgba(150,170,255,", orbX: 0.78, orbY: 0.2, orbR: 34,
-    ridges: ["#121633", "#0d1028", "#080a1a"], mist: "120,140,255", mistA: 0.14, back: "#0d1028", mid: "#06070f", floorTop: "#15172b", floorBot: "#040409", edge: "#5ad1ff",
-    light: { x: -0.6, y: -1 }, prop: "#bfe3ff", particles: "rain",
+    name: "Back Alley", sky: ["#2b1d3f", "#6b3b5a", "#d0645a", "#f39a5b", "#ffd28a"], orb: "#fff0c8", orbGlow: "rgba(255,190,120,", orbX: 0.58, orbY: 0.58, orbR: 110,
+    ridges: ["#b05a6c", "#7c3d62", "#4e2549"], mist: "255,190,140", mistA: 0.3, back: "#3a2228", mid: "#24161b", floorTop: "#4a3a3c", floorBot: "#141012", edge: "#ffcf8a",
+    light: { x: 1, y: -0.5 }, prop: "#ffd28a", particles: "motes", extra: ["cone", "umbrella"],
   },
   garden: {
-    name: "Moon Garden", sky: ["#6fb6e6", "#9fd2ee", "#f3d6ae", "#f2ad86", "#e2876e"], orb: "#fff4cf", orbGlow: "rgba(255,225,160,", orbX: 0.7, orbY: 0.48, orbR: 88,
-    ridges: ["#9cc29a", "#76a477", "#557f58"], mist: "255,240,220", mistA: 0.45, back: "#3c6a48", mid: "#203a28", floorTop: "#5e6f46", floorBot: "#1f2a18", edge: "#fff1c8",
-    light: { x: 1, y: -0.6 }, prop: "#ffd28a", particles: "leaves",
+    name: "Tea House", sky: ["#8ec5ef", "#bfe0f5", "#f6e7cf", "#f9d9b0", "#f3c39a"], orb: "#fff6d8", orbGlow: "rgba(255,236,190,", orbX: 0.22, orbY: 0.3, orbR: 70,
+    ridges: ["#9fb9c8", "#86a6b4", "#6f8f99"], mist: "240,246,250", mistA: 0.5, back: "#3c6a48", mid: "#203a28", floorTop: "#cdbf9f", floorBot: "#8a7d62", edge: "#fff6dc",
+    light: { x: -1, y: -0.6 }, prop: "#ffcf7a", particles: "leaves", extra: ["rake"],
   },
   moon: {
     name: "Blood Moon Gate", sky: ["#030207", "#0e0410", "#220812", "#3d0c16", "#5e151b"], orb: "#ff5a48", orbGlow: "rgba(255,60,50,", orbX: 0.36, orbY: 0.3, orbR: 120,
@@ -93,7 +96,16 @@ function ridge(c: CanvasRenderingContext2D, col: string, base: number, amp: numb
   c.fillRect(0, base - amp, LW, 240);
 }
 
+/** The two lived-in stages (built in stages.ts). Not a type guard on purpose. */
+function isLived(id: StageId): boolean {
+  return id === "street" || id === "garden";
+}
 function makeLayers(id: StageId): Layers {
+  if (isLived(id)) {
+    const L = id === "street" ? alleyLayers() : teaLayers();
+    layerCache.set(id, L);
+    return L;
+  }
   const p = STAGES[id];
   const mk = () => {
     const cv = document.createElement("canvas");
@@ -580,6 +592,7 @@ export function bodyPath(ch: Char, p: V[], face: number, hair: V[][] | null, hat
 }
 
 function eyes(c: CanvasRenderingContext2D, f: Fighter, alpha = 1) {
+  if (f.coneT > 0) return;
   const p = f.pts;
   const hd = p[HEAD];
   const s = f.s;
@@ -787,6 +800,224 @@ function drawLag(c: CanvasRenderingContext2D, f: Fighter, path: Path2D[], t: num
   }
 }
 
+/** A weapon drawn pointing along +x from its grip at (0,0). */
+export function drawWeapon(c: CanvasRenderingContext2D, k: WeaponKind, x: number, y: number, ang: number, s: number, open = false, peel = false, t = 0) {
+  c.save();
+  c.translate(x, y);
+  c.rotate(ang);
+  c.scale(s, s);
+  c.lineCap = "round";
+  c.lineJoin = "round";
+  const out = (w = 2.5) => {
+    c.strokeStyle = INK;
+    c.lineWidth = w;
+    c.stroke();
+  };
+  switch (k) {
+    case "bat": {
+      c.beginPath();
+      c.moveTo(-8, -3);
+      c.lineTo(20, -4);
+      c.quadraticCurveTo(70, -9, 76, -6);
+      c.arc(76, 0, 6, -Math.PI / 2, Math.PI / 2);
+      c.quadraticCurveTo(70, 9, 20, 4);
+      c.lineTo(-8, 3);
+      c.closePath();
+      c.fillStyle = "#c98a4b";
+      c.fill();
+      out();
+      c.fillStyle = "#6b3d1d";
+      c.fillRect(-8, -3.5, 14, 7);
+      break;
+    }
+    case "pan": {
+      c.fillStyle = "#3a3f47";
+      c.beginPath();
+      c.roundRect(-6, -3, 26, 6, 3);
+      c.fill();
+      out(2);
+      c.beginPath();
+      c.ellipse(40, 0, 20, 17, 0, 0, Math.PI * 2);
+      c.fillStyle = "#2b2f36";
+      c.fill();
+      out();
+      c.fillStyle = "rgba(255,255,255,0.25)";
+      c.beginPath();
+      c.ellipse(36, -5, 9, 5, -0.5, 0, Math.PI * 2);
+      c.fill();
+      break;
+    }
+    case "nunchucks": {
+      const sw = Math.sin(t * 25) * 0.9;
+      c.fillStyle = "#8b4a2b";
+      c.beginPath();
+      c.roundRect(-4, -3.5, 26, 7, 3);
+      c.fill();
+      out(2);
+      c.strokeStyle = "#cfd6de";
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.moveTo(22, 0);
+      c.quadraticCurveTo(28, 6, 32, 0);
+      c.stroke();
+      c.save();
+      c.translate(32, 0);
+      c.rotate(sw);
+      c.fillStyle = "#8b4a2b";
+      c.beginPath();
+      c.roundRect(0, -3.5, 26, 7, 3);
+      c.fill();
+      out(2);
+      c.restore();
+      break;
+    }
+    case "chicken": {
+      c.fillStyle = "#ffd84a";
+      c.beginPath();
+      c.moveTo(-4, -2);
+      c.quadraticCurveTo(20, -6, 34, -4);
+      c.lineTo(34, 4);
+      c.quadraticCurveTo(20, 6, -4, 2);
+      c.closePath();
+      c.fill();
+      out(2);
+      c.beginPath();
+      c.ellipse(44, 0, 11, 8, 0, 0, Math.PI * 2);
+      c.fill();
+      out(2);
+      c.fillStyle = "#ff3b3b";
+      c.beginPath();
+      c.arc(46, -9, 3.5, 0, Math.PI * 2);
+      c.arc(50, -8, 3, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = "#ff9a2e";
+      c.beginPath();
+      c.moveTo(54, -1);
+      c.lineTo(61, 1);
+      c.lineTo(54, 3);
+      c.fill();
+      c.fillStyle = INK;
+      c.beginPath();
+      c.arc(47, -2, 1.6, 0, Math.PI * 2);
+      c.fill();
+      break;
+    }
+    case "chair": {
+      c.strokeStyle = "#8e98a6";
+      c.lineWidth = 4;
+      c.beginPath();
+      c.moveTo(0, 0);
+      c.lineTo(60, -6);
+      c.moveTo(4, 14);
+      c.lineTo(56, 20);
+      c.moveTo(10, -2);
+      c.lineTo(46, 24);
+      c.moveTo(46, -4);
+      c.lineTo(12, 22);
+      c.stroke();
+      c.fillStyle = "#5d6673";
+      c.beginPath();
+      c.roundRect(20, -10, 40, 9, 3);
+      c.fill();
+      out(2);
+      break;
+    }
+    case "banana": {
+      c.fillStyle = "#ffe066";
+      if (peel) {
+        for (const a of [-0.9, 0, 0.9]) {
+          c.save();
+          c.rotate(a - Math.PI / 2);
+          c.beginPath();
+          c.ellipse(0, 9, 4, 11, 0, 0, Math.PI * 2);
+          c.fill();
+          out(1.5);
+          c.restore();
+        }
+      } else {
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.quadraticCurveTo(16, 14, 34, 2);
+        c.quadraticCurveTo(18, 6, 0, -6);
+        c.closePath();
+        c.fill();
+        out(2);
+      }
+      c.fillStyle = "#5b4a1e";
+      c.fillRect(-2, -5, 4, 4);
+      break;
+    }
+    case "cone": {
+      c.fillStyle = "#ff7a1a";
+      c.beginPath();
+      c.moveTo(0, -14);
+      c.lineTo(40, -3);
+      c.lineTo(40, 3);
+      c.lineTo(0, 14);
+      c.closePath();
+      c.fill();
+      out(2);
+      c.fillStyle = "#ffffff";
+      c.fillRect(16, -9, 7, 18);
+      c.fillStyle = "#3a2a20";
+      c.fillRect(-4, -16, 4, 32);
+      break;
+    }
+    case "umbrella": {
+      c.strokeStyle = "#2a2a2e";
+      c.lineWidth = 3;
+      c.beginPath();
+      c.moveTo(-4, 0);
+      c.lineTo(66, 0);
+      c.stroke();
+      c.beginPath();
+      c.arc(-4, 6, 6, Math.PI * 1.5, Math.PI * 0.5, true);
+      c.stroke();
+      if (open) {
+        c.fillStyle = "#e5484d";
+        c.beginPath();
+        c.moveTo(66, 0);
+        c.arc(30, 0, 38, -Math.PI / 2, Math.PI / 2, false);
+        c.lineTo(66, 0);
+        c.closePath();
+        c.fill();
+        out(2);
+      } else {
+        c.fillStyle = "#e5484d";
+        c.beginPath();
+        c.moveTo(14, -5);
+        c.lineTo(62, -1);
+        c.lineTo(62, 1);
+        c.lineTo(14, 5);
+        c.closePath();
+        c.fill();
+        out(1.5);
+      }
+      break;
+    }
+    case "rake": {
+      c.strokeStyle = "#a8743f";
+      c.lineWidth = 4;
+      c.beginPath();
+      c.moveTo(-6, 0);
+      c.lineTo(76, 0);
+      c.stroke();
+      c.strokeStyle = "#6f7782";
+      c.lineWidth = 3;
+      c.beginPath();
+      c.moveTo(76, -16);
+      c.lineTo(76, 16);
+      for (let i = -14; i <= 14; i += 7) {
+        c.moveTo(76, i);
+        c.lineTo(86, i);
+      }
+      c.stroke();
+      break;
+    }
+  }
+  c.restore();
+}
+
 function drawBunny(c: CanvasRenderingContext2D, x: number, y: number, dir: number, a: number) {
   c.save();
   c.globalAlpha = a;
@@ -938,6 +1169,18 @@ function drawFighterBody(c: CanvasRenderingContext2D, f: Fighter, light: V, t: n
   if (f.state === "taunt" && f.ch.taunt === "bunny") drawHatTrick(c, f, t);
   if (f.sword) drawSword(c, f);
   if (f.special?.kind === "sword") drawLag(c, f, path, t);
+  if (f.weapon) {
+    const e = p[FE], hnd = p[FH];
+    const ang = Math.atan2(hnd.y - e.y, hnd.x - e.x);
+    const open = f.weapon.kind === "umbrella" && (f.state === "block" || f.state === "cblock" || f.state === "bstun" || (!f.ground && f.vy > 0));
+    if (open) drawWeapon(c, "umbrella", hnd.x, hnd.y, -Math.PI / 2 + f.face * 0.25, f.s, true);
+    else drawWeapon(c, f.weapon.kind, hnd.x, hnd.y, ang, f.s, false, false, t);
+  }
+  if (f.coneT > 0) {
+    const hd = p[HEAD], n = p[NECK];
+    const ang = Math.atan2(hd.y - n.y, hd.x - n.x);
+    drawWeapon(c, "cone", hd.x - Math.cos(ang) * 12 * f.s, hd.y - Math.sin(ang) * 12 * f.s, ang, f.s * 1.1);
+  }
   if (f.burger) drawBurger(c, p[FH].x + f.face * 6 * f.s, p[FH].y - 4 * f.s, f.s);
   if (f.flash <= 0) eyes(c, f);
   if (f.dizzy > 0 || f.state === "kneel" || (f.state === "thrown" && f.ragT > 0)) {
@@ -962,6 +1205,37 @@ function drawFighterBody(c: CanvasRenderingContext2D, f: Fighter, light: V, t: n
     c.globalAlpha = 1;
   }
   c.restore();
+}
+
+/** Friends who aren't fighting sit at the back and watch; they jump up and cheer on big hits. */
+const crowd = new WeakMap<Game, Fighter[]>();
+function drawSpectators(c: CanvasRenderingContext2D, g: Game, seats: { x: number; y: number; sit: boolean }[], light: V) {
+  let list = crowd.get(g);
+  if (!list) {
+    const busy = new Set(g.f.map((f) => f.ch.name));
+    const free = CHARS.slice(0, 5).filter((ch) => !busy.has(ch.name));
+    const pick = free.sort(() => Math.random() - 0.5).slice(0, seats.length);
+    list = pick.map((ch, i) => {
+      const f = new Fighter(0, ch, seats[i].x);
+      f.shrinkK = 0.6;
+      f.idlePh = Math.random() * 6;
+      return f;
+    });
+    crowd.set(g, list);
+  }
+  const cheer = g.zoomPunch > 0.35 || g.phase === "ko";
+  list.forEach((f, i) => {
+    const seat = seats[i];
+    if (!seat) return;
+    f.idlePh += 1 / 60;
+    f.face = seat.x < (g.f[0].x + g.f[1].x) / 2 ? 1 : -1;
+    f.x = seat.x;
+    f.state = cheer ? "win" : "sit";
+    f.y = cheer ? seat.y - 68 * f.s : seat.y - 56 * f.s;
+    const tg = f.targets(g.time + i);
+    f.pts = tg.map((q) => ({ x: q.x, y: q.y, px: q.x, py: q.y }));
+    drawFighter(c, f, light, g.time);
+  });
 }
 
 /** A fighter standing in their stance, for the select screen. */
@@ -1156,6 +1430,31 @@ function fx(c: CanvasRenderingContext2D, g: Game) {
     }
   }
   c.globalAlpha = 1;
+  // weapons: falling (with a shadow marking where), on the floor, flying
+  for (const it of g.items) {
+    if (it.state === "fall") {
+      const k = Math.max(0, Math.min(1, (it.y + 260) / (FLOOR + 260)));
+      c.fillStyle = `rgba(0,0,0,${0.15 + k * 0.35})`;
+      c.beginPath();
+      c.ellipse(it.x, FLOOR + 2, 14 + k * 20, 5, 0, 0, Math.PI * 2);
+      c.fill();
+    }
+    const len = WEAPON[it.kind].len;
+    const blink = it.state === "floor" && !it.peel && !it.trap && it.t > 35 ? (Math.sin(it.t * 20) > 0 ? 1 : 0.3) : 1;
+    c.globalAlpha = blink;
+    if (it.state === "floor") {
+      // glow so it reads as "pick me up"
+      if (!it.peel && !it.trap) {
+        const gl = c.createRadialGradient(it.x, FLOOR - 6, 0, it.x, FLOOR - 6, 46);
+        gl.addColorStop(0, "rgba(255,240,200,0.35)");
+        gl.addColorStop(1, "rgba(255,240,200,0)");
+        c.fillStyle = gl;
+        c.fillRect(it.x - 50, FLOOR - 50, 100, 60);
+      }
+      drawWeapon(c, it.kind, it.x - len / 2, FLOOR - (it.kind === "chair" ? 18 : 6), it.trap ? 0 : 0, 1, false, it.peel);
+    } else drawWeapon(c, it.kind, it.x, it.y, it.rot, 1, false, it.peel);
+    c.globalAlpha = 1;
+  }
   // Trickster's hat in flight
   for (const h of g.hats) {
     const col = g.f[h.owner].ch.color;
@@ -1247,6 +1546,12 @@ export function render(c: CanvasRenderingContext2D, g: Game, stage: StageId, cam
   };
   layer(L.far, 0.25);
   layer(L.mid, 0.6);
+  if (stage === "street" || stage === "garden") {
+    const left = cw / 2 - (ARENA / 2 + (cam.x - ARENA / 2) * 0.6 - (ARENA / 2 - LW / 2)) * sc + shx * sc * 0.6;
+    const toX = (lx: number) => left + lx * sc;
+    if (stage === "street") alleyAnimated(c, g.time, toX, sc, ty);
+    else teaAnimated(c, g.time, toX, sc, ty);
+  }
 
   // floor
   const fy = ty + FLOOR * sc;
@@ -1259,9 +1564,14 @@ export function render(c: CanvasRenderingContext2D, g: Game, stage: StageId, cam
   c.globalAlpha = 0.45;
   c.fillRect(0, fy - 1, cw, 3 * sc);
   c.globalAlpha = 1;
+  const lived = isLived(stage);
+  if (lived) {
+    if (stage === "street") alleyFloor(c, cw, ch, fy, sc, worldToScreenX);
+    else teaFloor(c, cw, ch, fy, sc, worldToScreenX);
+  }
   c.strokeStyle = "rgba(0,0,0,0.45)";
   c.lineWidth = 2;
-  for (let wx = -400; wx < ARENA + 400; wx += 130) {
+  if (!lived) for (let wx = -400; wx < ARENA + 400; wx += 130) {
     const x0 = worldToScreenX(wx);
     const x1 = worldToScreenX(ARENA / 2 + (wx - ARENA / 2) * 1.9);
     c.beginPath();
@@ -1269,7 +1579,7 @@ export function render(c: CanvasRenderingContext2D, g: Game, stage: StageId, cam
     c.lineTo(x1, ch);
     c.stroke();
   }
-  for (const yy of [0.25, 0.6]) {
+  if (!lived) for (const yy of [0.25, 0.6]) {
     c.beginPath();
     c.moveTo(0, fy + (ch - fy) * yy);
     c.lineTo(cw, fy + (ch - fy) * yy);
@@ -1282,22 +1592,20 @@ export function render(c: CanvasRenderingContext2D, g: Game, stage: StageId, cam
   c.fillStyle = pool;
   c.fillRect(0, fy, cw, ch - fy);
 
-  if (stage === "street") {
-    for (const [wx, col] of [[420, "#ff4fd8"], [980, "#3ff0ff"], [1380, "#ffd23f"]] as const) {
-      const x = worldToScreenX(wx);
-      const gr = c.createRadialGradient(x, fy + 30 * sc, 0, x, fy + 30 * sc, 120 * sc);
-      gr.addColorStop(0, col + "44");
-      gr.addColorStop(1, col + "00");
-      c.fillStyle = gr;
-      c.fillRect(x - 130 * sc, fy, 260 * sc, 80 * sc);
-    }
-  }
   // world space
   c.save();
   c.translate(cw / 2 - cam.x * sc + shx * sc, ty);
   c.scale(sc, sc);
+  if (lived) {
+    const seats = stage === "street" ? alleyBackline(c, g.time) : teaBackline(c, g.time);
+    drawSpectators(c, g, seats, P.light);
+  }
   // arena ends: stone posts with lamps (where wall bounces happen)
   for (const wx of [WALL_L - 34, WALL_R + 34]) {
+    if (lived) {
+      stageEnd(c, stage as "street" | "garden", wx, wx < ARENA / 2, g.time);
+      continue;
+    }
     if (stage === "street" || stage === "garden") {
       const flick = stage === "street" ? (Math.sin(g.time * 37 + wx) > 0.97 ? 0.4 : 1) : 1;
       const ly = stage === "street" ? FLOOR - 300 : FLOOR - 120;
@@ -1392,7 +1700,10 @@ export function render(c: CanvasRenderingContext2D, g: Game, stage: StageId, cam
     ambient = Array.from({ length: P.particles === "rain" ? 90 : 34 }, () => ({ x: Math.random(), y: Math.random(), vx: 0, vy: 0, r: 0.6 + Math.random() * 0.9, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 3, pink: Math.random() < 0.5 }));
   }
   for (const a2 of ambient) {
-    if (P.particles === "rain") {
+    if (P.particles === "motes") {
+      a2.x += Math.sin(g.time * 0.5 + a2.rot) * 0.004 * dt;
+      a2.y -= 0.01 * a2.r * dt;
+    } else if (P.particles === "rain") {
       a2.x -= 0.12 * dt;
       a2.y += 1.6 * a2.r * dt;
     } else if (P.particles === "petals" || P.particles === "leaves") {
@@ -1408,7 +1719,12 @@ export function render(c: CanvasRenderingContext2D, g: Game, stage: StageId, cam
     if (a2.x < -0.05) a2.x = 1.05;
     if (a2.x > 1.05) a2.x = -0.05;
     const x = a2.x * cw, y = a2.y * ch;
-    if (P.particles === "rain") {
+    if (P.particles === "motes") {
+      c.fillStyle = `rgba(255,230,180,${0.25 + 0.25 * Math.sin(g.time * 2 + a2.rot)})`;
+      c.beginPath();
+      c.arc(x, y, 1.6 * a2.r * sc, 0, Math.PI * 2);
+      c.fill();
+    } else if (P.particles === "rain") {
       c.strokeStyle = "rgba(170,200,255,0.35)";
       c.lineWidth = 1.2;
       c.beginPath();
@@ -1419,7 +1735,7 @@ export function render(c: CanvasRenderingContext2D, g: Game, stage: StageId, cam
       c.save();
       c.translate(x, y);
       c.rotate(a2.rot);
-      c.fillStyle = a2.pink ? "rgba(255,255,255,0.85)" : "rgba(80,140,70,0.85)";
+      c.fillStyle = a2.pink ? "rgba(214,70,40,0.9)" : a2.r > 1.1 ? "rgba(242,160,60,0.9)" : "rgba(232,105,47,0.9)";
       c.beginPath();
       c.ellipse(0, 0, 6 * a2.r * sc, 3 * a2.r * sc, 0, 0, Math.PI * 2);
       c.fill();
@@ -1451,12 +1767,9 @@ export function render(c: CanvasRenderingContext2D, g: Game, stage: StageId, cam
       c.fill();
     }
   } else if (stage === "garden") {
-    c.fillStyle = "rgba(14,26,16,0.92)";
-    for (const [x0, r0] of [[0, 0.16], [cw, 0.14]] as const) {
-      c.beginPath();
-      c.arc(x0, ch * 1.02, Math.min(cw, ch) * r0 * 1.4, 0, Math.PI * 2);
-      c.fill();
-    }
+    teaForeground(c, cw, ch, (cam.x - ARENA / 2) * sc * 0.3, g.time);
+  } else if (stage === "street") {
+    alleyForeground(c, cw, ch, (cam.x - ARENA / 2) * sc * 0.3, g.time);
   } else {
     c.beginPath();
     c.moveTo(0, ch);

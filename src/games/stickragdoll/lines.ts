@@ -243,13 +243,13 @@ export const REL: Record<string, Record<string, Rel>> = {
         ["Syla, can we not do this?", "Father. Fight me."],
         ["Did you eat breakfast?", "Father. Focus."],
         ["Let's just… talk it out?", "Talk with your fists, Father."],
-        ["Your mother would not like this.", "Mother told me to win."],
+        ["I'm too old for this, Syla.", "You say that every fight."],
         ["I'll go easy. Very easy.", "Don't you dare."],
       ],
-      hit: ["Sorry! Sorry, Syla!", "I didn't mean that one.", "You okay? Need water?", "Was that too hard?", "Oh no. Your mother will kill me.", "Let's take a break?", "Gentle! That was gentle!"],
-      taunt: ["HAHA! You fight just like your mother!", "HAHA! You're so serious! Like me!"],
+      hit: ["Sorry! Sorry, Syla!", "I didn't mean that one.", "You okay? Need water?", "Was that too hard?", "Oh no. Kuro's gonna make fun of me for this.", "Let's take a break?", "Gentle! That was gentle!"],
+      taunt: ["HAHA! I taught you that! …Kind of!", "HAHA! You're so serious! Like me!"],
       special: ["I'll be careful. I promise.", "Close your eyes. Just kidding. Don't."],
-      win: ["Proud of you. Now go to bed.", "Ice pack's in the freezer.", "You did great. Don't tell your mother.", "Good fight. Homework next."],
+      win: ["Proud of you. Now go to bed.", "Ice pack's in the freezer.", "You did great. Don't tell Trickster.", "Good fight. Homework next."],
       react: { oppSpecial: ["Good. Let's both just sit. Nice.", "Finally. Some peace."] },
     },
   },
@@ -349,4 +349,30 @@ export const SIDE_HIT: Record<string, string[]> = {
   Volt: ["Did you see that?! Did ANYONE see that?!", "Zap! Remember the name!", "V-O-L-T!"],
   Ronin: ["The wind told me to do that.", "Remember this name: Ronin!", "Ten thousand days of training!"],
   Juno: ["Who's the new girl now?!", "Remember me NOW?", "Small but LOUD!"],
+};
+
+/** Weapon lines: what each fighter says when they pick one up, hit with it, get hit by one, smack themselves... */
+export type WKey = "pickup" | "hit" | "hurt" | "self" | "catch" | "hat" | "zap" | "swing" | "eat";
+export const WLINES: Record<string, Partial<Record<WKey, string[]>>> = {
+  Kuro: { pickup: ["Ooh, a new prop!", "Nothing up my sleeve… except this!", "For my next trick: violence!"], hit: ["Ta-da!", "Abracadabra… BONK!"], hat: ["Wrong hat… oh well!"], hurt: ["Hey! That's not a magic wand!"], self: ["I meant to do that!"] },
+  Script: { pickup: ["Acceptable.", "Not a sword. It'll do."], swing: ["…loading swing."], hit: ["…registered.", "Hit confirmed. Eventually."], hurt: ["That didn't load on my screen!"], self: ["…lag."] },
+  Trickster: { pickup: ["Oh, this is gonna be good.", "Mine now!", "Prank level: maximum."], hit: ["Gotcha!", "Classic!"], catch: ["Return to sender!", "Nice throw. Mine now."], hurt: ["Rude! …but funny."], self: ["Nobody saw that."] },
+  Samon: { pickup: ["Is this edible? …No? Okay, violence."], eat: ["Potassium!"], hit: ["Belly-powered!"], hurt: ["Not the belly!"], self: ["Ow! My eating face!"] },
+  Syla: { pickup: ["Fine.", "If I must."], hit: ["Breathe.", "Shh."], hurt: ["Really?"], self: ["…Nobody saw that."] },
+  Volt: { pickup: ["WEAPON! I GOT A WEAPON!"], hit: ["Did ANYONE see that?!"], zap: ["Why is it always ME?!", "ZZZT… worth it!"], self: ["I'M OKAY!"] },
+  Ronin: { self: ["The nunchucks… betrayed me."] },
+  Juno: { pickup: ["It's bigger than me! PERFECT!"], self: ["That was ON PURPOSE!"] },
+};
+/** Weapon-specific lines (only with that weapon). */
+export const WLINES_FOR: Record<string, Partial<Record<string, { pickup?: string[]; hit?: string[] }>>> = {
+  Ronin: { bat: { pickup: ["This blade… is a bat. It will do."] }, chair: { hit: ["The way of the chair."] } },
+  Juno: { chair: { hit: ["Small girl, big chair!"] } },
+};
+/** When friends hit each other with a weapon: REL_W[speaker][opponent]. */
+export const REL_W: Record<string, Record<string, string[]>> = {
+  Trickster: { Syla: ["That was the chicken's fault!", "The pan slipped! Sorry!"], Script: ["Lag with THIS, noob!", "Download this chair!"], Kuro: ["Lesson four: chairs."], Samon: ["It's a banana. For your health."] },
+  Syla: { Trickster: ["Hold still. It's a pan.", "Pan. Face. Now."], Script: ["Pan, Father. Pan."], Kuro: ["Nice prop, Kuro. Mine now."], Samon: ["Put the banana down."] },
+  Script: { Trickster: ["Chair. Hat. Gone.", "Who's the noob now? Chair noob."], Kuro: ["Nothing personal. It's a bat."], Samon: ["Don't touch me. Touch this chair."], Syla: ["Sorry! The bat slipped!"] },
+  Kuro: { Trickster: ["Is this on the test?"], Script: ["Sorry buddy! The chicken made me!"], Samon: ["Hehe! Chicken boop!"], Syla: ["Ta-da! Pan!"] },
+  Samon: { Trickster: ["Can I eat this after?"], Script: ["Scripty! I brought you a pan! …Bonk!"], Kuro: ["Hehehe! Bonk, buddy!"], Syla: ["Got any snacks? No? Bonk."] },
 };

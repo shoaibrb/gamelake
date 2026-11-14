@@ -55,7 +55,7 @@ export const CHARS: Char[] = [
 export type Input = { left: boolean; right: boolean; up: boolean; down: boolean; punch: boolean; kick: boolean; launch: boolean; throw: boolean; block: boolean; special: boolean; run: boolean; taunt: boolean };
 export const NO_INPUT: Input = { left: false, right: false, up: false, down: false, punch: false, kick: false, launch: false, throw: false, block: false, special: false, run: false, taunt: false };
 
-import { draw as drawLine, drawPair, React, REL, Rel, SIDE, SIDE_HIT, STRANGER } from "./lines";
+import { draw as drawLine, drawPair, React, REL, REL_W, Rel, SIDE, SIDE_HIT, STRANGER, WKey, WLINES, WLINES_FOR } from "./lines";
 
 export type V = { x: number; y: number };
 type Pt = { x: number; y: number; px: number; py: number };
@@ -108,7 +108,7 @@ function sample(base: Pose, keys: Key[], u: number): Pose {
 type MoveId = "jab" | "jab2" | "straight" | "front" | "round" | "launch" | "upper" | "sweep" | "dash" | "airP" | "airK" | "spike" | "grab";
 type ChainKey = "P" | "K" | "L" | "dK";
 type Move = {
-  id: MoveId; dur: number; a0: number; a1: number; dmg: number; stun: number; kb: [number, number];
+  id: MoveId | "weapon"; wk?: WeaponKind; dizzy?: number; dur: number; a0: number; a1: number; dmg: number; stun: number; kb: [number, number];
   limb: number; r: number; keys: Key[]; air?: boolean; launch?: boolean; knock?: boolean; heavy?: boolean;
   wall?: boolean; spike?: boolean; travel?: number; chain?: Partial<Record<ChainKey, MoveId>>;
   flip?: boolean; low?: boolean; high?: boolean; grab?: boolean; word?: string;
@@ -184,6 +184,14 @@ export class Fighter {
   cues = 0;
   /** When they last said something (so lines don't pile up). */
   sayAt = -9;
+  /** The weapon in hand, and how many hits it has left. */
+  weapon: { kind: WeaponKind; uses: number } | null = null;
+  /** A traffic cone stuck on the head: can't see, left and right swap. */
+  coneT = 0;
+  /** Nunchucks: this swing hits yourself. */
+  selfHit = false;
+  /** Seconds holding something metal while Volt is around (lightning comes). */
+  zapT = 0;
   dizzy = 0;
   ragT = 0;
   homeX = 0;
@@ -257,6 +265,10 @@ export class Fighter {
     this.shrinkT = 0;
     this.shrinkK = 1;
     this.bopT = 0;
+    this.weapon = null;
+    this.coneT = 0;
+    this.selfHit = false;
+    this.zapT = 0;
     this.dizzy = 0;
     this.ragT = 0;
     this.running = 0;
@@ -419,6 +431,36 @@ export class Fighter {
   }
 }
 
+// ---------------------------------------------------------------- weapons
+export type WeaponKind = "bat" | "pan" | "nunchucks" | "chicken" | "chair" | "banana" | "cone" | "umbrella" | "rake";
+type Tpl = "swing" | "overhead" | "poke";
+type WMove = { tpl: Tpl; dur: number; dmg: number; stun: number; kb: [number, number]; heavy?: boolean; launch?: boolean; wall?: boolean; word: string; dizzy?: number };
+type WDef = { uses: number; len: number; metal?: boolean; P: WMove; K: WMove; thrown: { dmg: number; kb: [number, number]; word: string; heavy?: boolean; dizzy?: number } };
+export const WEAPON: Record<WeaponKind, WDef> = {
+  bat: { uses: 4, len: 74, P: { tpl: "swing", dur: 0.42, dmg: 8, stun: 0.5, kb: [520, -260], word: "WHACK" }, K: { tpl: "swing", dur: 0.66, dmg: 13, stun: 0.7, kb: [1150, -480], heavy: true, wall: true, word: "HOME RUN!" }, thrown: { dmg: 8, kb: [420, -300], word: "THUNK" } },
+  pan: { uses: 5, len: 40, metal: true, P: { tpl: "overhead", dur: 0.36, dmg: 6, stun: 0.75, kb: [60, 0], word: "BONK!", dizzy: 1.2 }, K: { tpl: "swing", dur: 0.44, dmg: 8, stun: 0.6, kb: [420, -200], word: "BONK!" }, thrown: { dmg: 7, kb: [200, -200], word: "BONK!", dizzy: 1.2 } },
+  nunchucks: { uses: 9, len: 44, metal: true, P: { tpl: "swing", dur: 0.2, dmg: 3.5, stun: 0.3, kb: [60, 0], word: "WHAP" }, K: { tpl: "overhead", dur: 0.28, dmg: 5, stun: 0.4, kb: [140, -60], word: "WHAP WHAP" }, thrown: { dmg: 5, kb: [240, -200], word: "WHAP" } },
+  chicken: { uses: 6, len: 52, P: { tpl: "swing", dur: 0.3, dmg: 1, stun: 0.4, kb: [1050, -520], word: "SQUEAK!" }, K: { tpl: "overhead", dur: 0.36, dmg: 1, stun: 0.4, kb: [700, -900], launch: true, word: "SQUEAK!" }, thrown: { dmg: 1, kb: [900, -500], word: "SQUEAK!" } },
+  chair: { uses: 1, len: 50, metal: true, P: { tpl: "overhead", dur: 0.56, dmg: 16, stun: 0.8, kb: [700, -700], heavy: true, launch: true, word: "CRASH!" }, K: { tpl: "swing", dur: 0.6, dmg: 16, stun: 0.8, kb: [1100, -500], heavy: true, wall: true, word: "CRASH!" }, thrown: { dmg: 12, kb: [600, -500], word: "CRASH!", heavy: true } },
+  banana: { uses: 1, len: 26, P: { tpl: "poke", dur: 0.3, dmg: 0, stun: 0, kb: [0, 0], word: "" }, K: { tpl: "poke", dur: 0.3, dmg: 0, stun: 0, kb: [0, 0], word: "" }, thrown: { dmg: 3, kb: [120, -120], word: "SPLAT" } },
+  cone: { uses: 1, len: 34, P: { tpl: "overhead", dur: 0.36, dmg: 3, stun: 0.5, kb: [40, 0], word: "BONK" }, K: { tpl: "overhead", dur: 0.36, dmg: 3, stun: 0.5, kb: [40, 0], word: "BONK" }, thrown: { dmg: 3, kb: [60, 0], word: "BONK" } },
+  umbrella: { uses: 6, len: 66, metal: true, P: { tpl: "poke", dur: 0.32, dmg: 5, stun: 0.45, kb: [220, 0], word: "POKE" }, K: { tpl: "swing", dur: 0.42, dmg: 7, stun: 0.5, kb: [420, -220], word: "THWAP" }, thrown: { dmg: 5, kb: [260, -160], word: "THWAP" } },
+  rake: { uses: 5, len: 84, P: { tpl: "poke", dur: 0.36, dmg: 6, stun: 0.5, kb: [300, 0], word: "POKE" }, K: { tpl: "overhead", dur: 0.48, dmg: 8, stun: 0.6, kb: [300, -300], word: "THWACK!" }, thrown: { dmg: 6, kb: [300, -200], word: "THWACK!" } },
+};
+const TPL: Record<Tpl, Key[]> = {
+  swing: [[0, {}], [0.36, { fh: [-24, -46], bh: [-30, -30], lean: -0.1 }], [0.56, { fh: [70, -14], bh: [40, -6], lean: 0.4, ff: [36, 68], bf: [-30, 68] }], [0.82, { fh: [56, 10], lean: 0.35 }], [1, {}]],
+  overhead: [[0, {}], [0.4, { fh: [0, -84], bh: [-6, -78], lean: -0.15 }], [0.58, { fh: [62, 20], bh: [52, 26], lean: 0.5, dy: 14 }], [0.86, { fh: [58, 24], lean: 0.45, dy: 14 }], [1, {}]],
+  poke: [[0, {}], [0.32, { fh: [4, -14], lean: 0 }], [0.52, { fh: [80, -16], lean: 0.45, ff: [38, 68], bf: [-30, 68] }], [0.82, { fh: [76, -16], lean: 0.45 }], [1, {}]],
+};
+function weaponMove(k: WeaponKind, heavy: boolean, lag: number): Move {
+  const w = WEAPON[k][heavy ? "K" : "P"];
+  const dur = w.dur + lag;
+  return { id: "weapon", wk: k, dur, a0: w.dur * 0.46 + lag, a1: w.dur * 0.66 + lag, dmg: w.dmg, stun: w.stun, kb: w.kb, limb: FH, r: 24, keys: TPL[w.tpl], heavy: w.heavy, launch: w.launch, wall: w.wall, word: w.word, dizzy: w.dizzy, travel: 18 };
+}
+/** A weapon lying around, falling from the sky, or flying after a throw. Banana peels and rakes on the floor are traps. */
+export type Item = { kind: WeaponKind; x: number; y: number; vx: number; vy: number; rot: number; vr: number; state: "fall" | "floor" | "fly"; owner: number; t: number; uses: number; peel?: boolean; trap?: boolean; immune?: number; catchRoll?: number };
+export const STAGE_WEAPONS: WeaponKind[] = ["bat", "pan", "nunchucks", "chicken", "chair", "banana"];
+
 function ik(a: V, b: V, l1: number, l2: number, bend: number) {
   const dx = b.x - a.x, dy = b.y - a.y;
   let d = Math.hypot(dx, dy) || 0.001;
@@ -443,7 +485,7 @@ export type Fx = {
 };
 export type Ev = "light" | "heavy" | "kick" | "whoosh" | "block" | "parry" | "grab" | "tech" | "roll" | "zap" | "launch" | "bounce" | "land" | "throw" | "ko" | "round" | "fight" | "special" | "slam" | "orb" | "jump" | "win" | "perfect";
 export type Phase = "intro" | "fight" | "ko" | "roundEnd" | "over";
-type HitSpec = { dmg: number; stun: number; kb: [number, number]; launch?: boolean; knock?: boolean; heavy?: boolean; spike?: boolean; wall?: boolean; at: V; word?: string; unblockable?: boolean; kick?: boolean; low?: boolean; overhead?: boolean };
+type HitSpec = { proj?: boolean; wk?: WeaponKind; dizzy?: number; dmg: number; stun: number; kb: [number, number]; launch?: boolean; knock?: boolean; heavy?: boolean; spike?: boolean; wall?: boolean; at: V; word?: string; unblockable?: boolean; kick?: boolean; low?: boolean; overhead?: boolean };
 
 export class Game {
   f: [Fighter, Fighter];
@@ -465,8 +507,13 @@ export class Game {
   orbs: { x: number; y: number; vx: number; owner: number; t: number }[] = [];
   hats: { x: number; y: number; vx: number; vy: number; owner: number; t: number; back: boolean; spin: number }[] = [];
   /** Lightning: a marker on the floor (t < 0), then the bolt (t ≥ 0). */
-  bolts: { x: number; t: number; owner: number; last: boolean; hit: boolean }[] = [];
+  bolts: { x: number; t: number; owner: number; last: boolean; hit: boolean; target?: number }[] = [];
   intro: [string, string] | null = null;
+  /** Weapon pickups: on/off, which ones this stage drops, the ones in play. */
+  weaponsOn = true;
+  pool: WeaponKind[] = STAGE_WEAPONS;
+  items: Item[] = [];
+  spawnT = 5;
   /** Playtest helper (?fullchi): both start every round with a full chi meter. */
   fullChi = false;
   constructor(a: Char, b: Char, public roundTime = 60, fullChi = false) {
@@ -482,6 +529,8 @@ export class Game {
     this.orbs = [];
     this.hats = [];
     this.bolts = [];
+    this.items = [];
+    this.spawnT = 3 + Math.random() * 2;
     this.phase = "intro";
     this.phaseT = 0;
     this.timer = this.roundTime;
@@ -563,6 +612,7 @@ export class Game {
     this.stepOrbs(sdt);
     this.stepHats(sdt);
     this.stepBolts(sdt);
+    this.stepItems(sdt);
     this.stepFx(sdt);
   }
 
@@ -637,6 +687,11 @@ export class Game {
 
   private stepFighter(f: Fighter, inp: Input, dt: number) {
     const o = this.f[1 - f.idx];
+    if (f.coneT > 0) {
+      f.coneT -= dt;
+      inp = { ...inp, left: inp.right, right: inp.left };
+      if (f.coneT <= 0) this.word(f.x, f.y - 130, "I CAN SEE!", "#fff3e2", 0.7);
+    }
     const pressed = (k: keyof Input) => inp[k] && !f.prev[k];
     if (pressed("punch")) f.pressedAt.punch = this.time;
     if (pressed("kick")) f.pressedAt.kick = this.time;
@@ -706,8 +761,15 @@ export class Game {
     // something is coming at us: holding back (or Block) guards instead of walking away
     const threat = ((o.state === "atk" || !!o.special) && Math.abs(o.x - f.x) < 280) || this.orbs.some((ob) => ob.owner === o.idx && Math.abs(ob.x - f.x) < 320);
     const guard = inp.block || (back && threat);
+    const near = !f.weapon && this.weaponsOn ? this.items.find((it) => it.state === "floor" && !it.peel && Math.abs(it.x - f.x) < 62 * f.s) : undefined;
     if (free && f.ground) {
-      if (throwTry) {
+      if (pT && near) {
+        f.buffered = null;
+        this.pickUp(f, near);
+      } else if (pT && f.weapon) {
+        f.buffered = null;
+        this.throwWeapon(f);
+      } else if (throwTry) {
         f.buffered = null;
         this.start(f, M.grab);
       } else if (pS && f.chi >= f.cost) {
@@ -730,8 +792,11 @@ export class Game {
         const k = f.buffered.k;
         f.buffered = null;
         // crouching: punch = rising uppercut, kick = sweep
-        const m = k === "L" ? M.launch : k === "dK" ? M.sweep : k === "dP" ? M.upper : k.endsWith("P") ? M.jab : M.front;
-        this.start(f, m);
+        if (f.weapon && (k === "P" || k === "K")) this.swing(f, k === "K");
+        else {
+          const m = k === "L" ? M.launch : k === "dK" ? M.sweep : k === "dP" ? M.upper : k.endsWith("P") ? M.jab : M.front;
+          this.start(f, m);
+        }
       } else if (inp.down) {
         f.state = guard ? "cblock" : "crouch";
         f.vx = 0;
@@ -808,6 +873,17 @@ export class Game {
     if (f.bopT > 0) f.bopT -= dt;
     if (scared && f.ground && Math.random() < dt * 0.6) this.word(f.x, f.y - 110 * f.s, ["EEP!", "NOPE", "HELP!", "MOMMY"][Math.floor(Math.random() * 4)], "#ffe9c9", 0.55);
 
+    if (f.weapon?.kind === "umbrella" && !f.ground && f.vy > 240 && (f.state === "jump" || f.state === "atk")) f.vy = 240;
+    // lightning finds metal while Volt is in the fight
+    const voltHere = this.f.some((x) => x.ch.name === "Volt");
+    if (voltHere && f.weapon && WEAPON[f.weapon.kind].metal && this.phase === "fight") {
+      f.zapT += dt;
+      if (f.zapT > 5.5) {
+        f.zapT = 0;
+        const owner = this.f.find((x) => x.ch.name === "Volt")!.idx;
+        this.bolts.push({ x: f.x, t: -0.5, owner, last: false, hit: false, target: f.idx });
+      }
+    } else f.zapT = 0;
     if (f.state === "wall") {
       f.vx = 0;
       f.x = f.wallDir < 0 ? WALL_L : WALL_R;
@@ -1131,7 +1207,28 @@ export class Game {
       if (!this.hittable(o, m.low)) continue;
       const ducking = o.state === "crouch" || o.state === "cblock" || (o.state === "bstun" && o.lowGuard);
       if (m.high && ducking) continue;
-      const pt = f.pts[m.limb];
+      let pt = f.pts[m.limb];
+      if (m.wk) {
+        const w = WEAPON[m.wk];
+        const e = f.pts[FE], hnd = f.pts[FH];
+        const l = Math.hypot(hnd.x - e.x, hnd.y - e.y) || 1;
+        pt = { x: hnd.x + ((hnd.x - e.x) / l) * w.len * f.s, y: hnd.y + ((hnd.y - e.y) / l) * w.len * f.s, px: 0, py: 0 };
+        if (f.selfHit) {
+          // nunchucks: right in your own face
+          f.selfHit = false;
+          f.hitDone = true;
+          f.hp = Math.max(1, f.hp - 3);
+          f.flash = 0.1;
+          f.state = "stun";
+          f.st = 0;
+          f.hitT = 0.6;
+          f.move = null;
+          this.word(f.pts[HEAD].x, f.pts[HEAD].y - 30, "OW! MY FACE", "#fff3e2", 0.85);
+          this.emit("light");
+          this.wsay(f, "self", 1);
+          continue;
+        }
+      }
       if (m.grab) {
         if (o.ground && o.state !== "getup" && Math.abs(o.x - f.x) < 125 * f.s) {
           f.hitDone = true;
@@ -1141,7 +1238,12 @@ export class Game {
       }
       if (!this.touches(pt, m.r, o)) continue;
       f.hitDone = true;
-      this.land(f, o, { dmg: m.dmg, stun: m.stun, kb: m.kb, launch: m.launch, knock: m.knock, heavy: m.heavy, spike: m.spike, wall: m.wall, at: { x: pt.x, y: pt.y }, word: m.word, kick: m.limb === FF, low: m.low, overhead: m.air });
+      if (m.wk === "banana") continue;
+      const landed = this.land(f, o, { wk: m.wk, dizzy: m.dizzy, dmg: m.dmg, stun: m.stun, kb: m.kb, launch: m.launch, knock: m.knock, heavy: m.heavy, spike: m.spike, wall: m.wall, at: { x: pt.x, y: pt.y }, word: m.word, kick: m.limb === FF, low: m.low, overhead: m.air });
+      if (m.wk && f.weapon) {
+        if (landed && m.wk === "cone") this.coneOn(o);
+        if (landed || m.wk === "chair") this.useUp(f);
+      }
     }
   }
 
@@ -1160,6 +1262,24 @@ export class Game {
         this.react(f, "bopped");
         this.land(o, f, { dmg: (2 * h.dmg * f.ch.power) / o.ch.power, stun: 0.7, kb: [980, -560], at: { x: (f.x + o.x) / 2, y: o.y - 20 }, heavy: true, unblockable: true, wall: true });
       } else this.word(o.x, o.y - 140, "NOT NOW", "#fff3e2", 0.7);
+      return false;
+    }
+    // a pan swung into a hit: CLANG
+    if (o.move?.wk === "pan" && o.state === "atk" && o.mt < o.move.a1 + 0.06 && !h.proj && o.face === (f.x > o.x ? 1 : -1)) {
+      this.word(h.at.x, h.at.y - 30, "CLANG!", "#cfe6ff", 1);
+      f.state = "stun";
+      f.st = 0;
+      f.hitT = 0.5;
+      f.move = null;
+      f.vx = -f.face * 200;
+      this.freeze = 0.06;
+      this.emit("parry");
+      return false;
+    }
+    // an open umbrella stops anything flying at you
+    if (h.proj && o.weapon?.kind === "umbrella" && (o.state === "block" || o.state === "cblock" || o.state === "bstun")) {
+      this.word(h.at.x, h.at.y - 30, "BLOCKED", "#cfe6ff", 0.8);
+      this.emit("block");
       return false;
     }
     const wasDown = o.state === "down";
@@ -1214,6 +1334,8 @@ export class Game {
     o.move = null;
     this.clearSpecial(o);
     if (o.state === "sit" || o.state === "kneel" || o.state === "taunt") o.state = "stun";
+    if (o.weapon && (h.heavy || h.launch || h.knock || !o.ground)) this.dropWeapon(o);
+    if (h.dizzy) o.dizzy = Math.max(o.dizzy, h.dizzy);
     o.st = 0;
     o.hitT = h.stun;
     if (o.hp <= 0) {
@@ -1275,11 +1397,14 @@ export class Game {
     if (h.heavy || h.launch) this.fx.push({ kind: "speed", x: h.at.x, y: h.at.y, vx: 0, vy: 0, t: 0, life: 0.2 });
     if (h.word) this.word(h.at.x, h.at.y - 40, h.word, "#fff3e2", 0.85);
     this.emit(h.heavy || h.launch ? "heavy" : h.kick ? "kick" : "light");
-    if (h.heavy || h.launch || h.knock || f.combo >= 3) this.hitLine(f, 0.38);
+    if (h.wk) this.weaponHitLines(f, o, h.wk);
+    else if (h.heavy || h.launch || h.knock || f.combo >= 3) this.hitLine(f, 0.38);
     return true;
   }
 
   private ko(f: Fighter, o: Fighter, at: V) {
+    this.dropWeapon(o);
+    o.coneT = 0;
     o.state = "ko";
     this.clearSpecial(o);
     o.move = null;
@@ -1309,6 +1434,7 @@ export class Game {
 
   /** Grab connects: headlock first (breakable for 0.6 s), the throw comes after. */
   private doThrow(f: Fighter, o: Fighter) {
+    this.dropWeapon(o);
     f.move = null;
     f.state = "hold";
     f.st = 0;
@@ -1447,8 +1573,21 @@ export class Game {
         this.word(f.pts[BH].x, f.pts[BH].y - 30, "POP", "#fff3e2", 0.7);
         this.emit("land");
       });
-      cue(4, 1.22, () => this.word(hd.x, hd.y - 60, "TA-DA!", f.ch.color, 1));
-      cue(8, 2.05, () => this.fx.push({ kind: "bunny", x: f.pts[FH].x, y: FLOOR, vx: f.face * 170, vy: 0, t: 0, life: 2.6, rot: f.face }));
+      // now and then the hat gives him a weapon instead of a bunny
+      cue(2048, 0.05, () => {
+        if (this.weaponsOn && !f.weapon && Math.random() < 0.3) f.cues |= 4096;
+      });
+      if (f.cues & 4096) {
+        cue(4, 1.22, () => {
+          const k = this.pool[Math.floor(Math.random() * this.pool.length)];
+          f.weapon = { kind: k, uses: WEAPON[k].uses };
+          this.word(hd.x, hd.y - 60, k.toUpperCase() + "?!", f.ch.color, 1);
+          this.wsay(f, "hat", 1);
+        });
+      } else {
+        cue(4, 1.22, () => this.word(hd.x, hd.y - 60, "TA-DA!", f.ch.color, 1));
+        cue(8, 2.05, () => this.fx.push({ kind: "bunny", x: f.pts[FH].x, y: FLOOR, vx: f.face * 170, vy: 0, t: 0, life: 2.6, rot: f.face }));
+      }
     } else if (kind === "zap") {
       if (t < 1 && Math.random() < 0.5) this.fx.push({ kind: "spark", x: f.x + (Math.random() - 0.5) * 60, y: f.y - Math.random() * 120, vx: (Math.random() - 0.5) * 300, vy: -Math.random() * 300, t: 0, life: 0.2, color: f.ch.color, size: 2 });
       cue(2, 1.0, () => {
@@ -1472,6 +1611,235 @@ export class Game {
       f.st = 0;
       f.chi = Math.min(300, f.chi + 25);
     }
+  }
+
+  // ---------------------------------------------------------------- weapons
+  /** A weapon line (chance, and not right after another line). */
+  wsay(f: Fighter, key: WKey, chance = 0.5, kind?: WeaponKind) {
+    if (Math.random() > chance || this.time - f.sayAt < 1.5) return false;
+    const spec = kind ? WLINES_FOR[f.ch.name]?.[kind]?.[key as "pickup" | "hit"] : undefined;
+    const l = spec ?? WLINES[f.ch.name]?.[key];
+    if (!l?.length) return false;
+    this.say(f, drawLine(`${f.ch.name}:w:${key}${spec ? kind : ""}`, l));
+    return true;
+  }
+  private weaponHitLines(f: Fighter, o: Fighter, k: WeaponKind) {
+    if (f.ch.name === "Trickster" && o.ch.name === "Syla" && k === "chicken" && this.time - o.sayAt > 2) {
+      this.say(o, "TRRIIICCCKKK MAAANN!!");
+      return;
+    }
+    if (o.coneT > 0 && k === "cone") {
+      this.say(o, "Who turned off the lights?!");
+      return;
+    }
+    if (this.time - f.sayAt < 2.5 || Math.random() > 0.4) {
+      if (Math.random() < 0.25) this.wsay(o, "hurt", 1);
+      return;
+    }
+    const pair = REL_W[f.ch.name]?.[o.ch.name];
+    if (pair && Math.random() < 0.6) this.say(f, drawLine(`${f.ch.name}>${o.ch.name}:w`, pair));
+    else if (!this.wsay(f, "hit", 1, k) && SIDE_HIT[f.ch.name]) this.say(f, drawLine(`${f.ch.name}:hit`, SIDE_HIT[f.ch.name]));
+  }
+  private pickUp(f: Fighter, it: Item) {
+    this.items = this.items.filter((x) => x !== it);
+    f.vx = 0;
+    this.emit("grab");
+    if (it.kind === "banana" && f.ch.name === "Samon") {
+      // Samon doesn't use bananas. He eats them. The peel is now a trap.
+      f.hp = Math.min(100, f.hp + 8);
+      this.word(f.pts[HEAD].x + f.face * 30, f.pts[HEAD].y - 30, "NOM", f.ch.color, 0.8);
+      this.wsay(f, "eat", 1);
+      this.items.push({ kind: "banana", x: f.x - f.face * 30, y: FLOOR, vx: 0, vy: 0, rot: 0, vr: 0, state: "floor", owner: f.idx, t: 0, uses: 1, peel: true, immune: 0.8 });
+      return;
+    }
+    f.weapon = { kind: it.kind, uses: it.uses };
+    it.trap = false;
+    if (!this.wsay(f, "pickup", 0.6, it.kind)) this.wsay(f, "pickup", 0.6);
+  }
+  private swing(f: Fighter, heavy: boolean) {
+    const k = f.weapon!.kind;
+    if (k === "banana") {
+      // drop the peel in front of you
+      f.weapon = null;
+      this.items.push({ kind: "banana", x: Math.max(WALL_L, Math.min(WALL_R, f.x + f.face * 46)), y: FLOOR, vx: 0, vy: 0, rot: 0, vr: 0, state: "floor", owner: f.idx, t: 0, uses: 1, peel: true, immune: 0.6 });
+      this.word(f.x + f.face * 46, FLOOR - 50, "PEEL", "#ffe066", 0.6);
+      return;
+    }
+    // Script's connection: every swing comes out a little late
+    const lag = f.ch.name === "Script" ? 0.12 : 0;
+    this.start(f, weaponMove(k, heavy, lag));
+    if (lag && Math.random() < 0.2) this.wsay(f, "swing", 1);
+    if (k === "nunchucks" && Math.random() < 0.2) f.selfHit = true;
+    if (k === "chicken") this.emit("whoosh");
+  }
+  private useUp(f: Fighter) {
+    if (!f.weapon) return;
+    f.weapon.uses--;
+    if (f.weapon.uses <= 0) {
+      const k = f.weapon.kind;
+      f.weapon = null;
+      if (k !== "cone") this.splinter(f.pts[FH].x, f.pts[FH].y, k === "chair" ? 16 : 8);
+      if (k !== "chair" && k !== "cone") this.word(f.pts[FH].x, f.pts[FH].y - 30, "BROKE", "#fff3e2", 0.6);
+    }
+  }
+  private splinter(x: number, y: number, n: number) {
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2;
+      this.fx.push({ kind: "ink", x, y, vx: Math.cos(a) * 320, vy: Math.sin(a) * 320 - 160, t: 0, life: 0.6, size: 3 + Math.random() * 4 });
+    }
+  }
+  dropWeapon(f: Fighter) {
+    if (!f.weapon) return;
+    const w = f.weapon;
+    f.weapon = null;
+    f.selfHit = false;
+    this.items.push({ kind: w.kind, x: f.pts[FH].x, y: f.pts[FH].y, vx: (Math.random() - 0.5) * 300, vy: -380, rot: 0, vr: (Math.random() - 0.5) * 16, state: "fly", owner: -1, t: 0, uses: w.uses });
+  }
+  private throwWeapon(f: Fighter) {
+    const w = f.weapon!;
+    f.weapon = null;
+    f.state = "throw";
+    f.st = 0.2;
+    f.vx = 0;
+    this.emit("whoosh");
+    this.items.push({ kind: w.kind, x: f.pts[FH].x + f.face * 10, y: f.pts[NECK].y, vx: f.face * 980, vy: -160, rot: 0, vr: f.face * 18, state: "fly", owner: f.idx, t: 0, uses: w.uses - (w.kind === "chair" ? 0 : 1) });
+  }
+  private coneOn(o: Fighter) {
+    if (o.state === "ko") return;
+    o.coneT = 3;
+    this.word(o.x, o.y - 150, "CONED!", "#ff8a1f", 1);
+  }
+  private slip(f: Fighter, it: Item) {
+    this.items = this.items.filter((x) => x !== it);
+    this.word(f.x, f.y - 110, "WHOOPS!", "#ffe066", 1);
+    this.emit("bounce");
+    f.move = null;
+    this.clearSpecial(f);
+    this.dropWeapon(f);
+    f.hp = Math.max(1, f.hp - 3);
+    f.state = "thrown";
+    f.st = 0.31;
+    f.ground = false;
+    f.vx = (f.vx >= 0 ? 1 : -1) * 320;
+    f.vy = -620;
+    f.spin = 0;
+  }
+  private stepItems(dt: number) {
+    if (this.weaponsOn && this.phase === "fight") {
+      this.spawnT -= dt;
+      if (this.spawnT <= 0) {
+        this.spawnT = 7 + Math.random() * 5;
+        if (this.items.filter((i) => !i.peel).length < 2) {
+          const k = this.pool[Math.floor(Math.random() * this.pool.length)];
+          const x = WALL_L + 140 + Math.random() * (WALL_R - WALL_L - 280);
+          this.items.push({ kind: k, x, y: -260, vx: 0, vy: 200, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 6, state: "fall", owner: -1, t: 0, uses: WEAPON[k].uses, trap: k === "rake" });
+        }
+      }
+    }
+    for (const it of this.items) {
+      it.t += dt;
+      if (it.immune) it.immune = Math.max(0, it.immune - dt);
+      if (it.state === "floor") {
+        // traps: banana peels and a rake lying teeth-up
+        if (it.peel || it.trap) {
+          for (const f of this.f) {
+            if (!f.ground || (it.immune && it.owner === f.idx) || Math.abs(f.vx) < 40 || Math.abs(f.x - it.x) > 26) continue;
+            if (f.state === "down" || f.state === "ko" || f.state === "roll" || f.state === "thrown" || f.state === "held") continue;
+            if (it.peel) this.slip(f, it);
+            else {
+              it.trap = false;
+              it.rot = 0;
+              f.hp = Math.max(1, f.hp - 4);
+              f.flash = 0.1;
+              f.state = "stun";
+              f.st = 0;
+              f.hitT = 0.7;
+              f.move = null;
+              f.vx = 0;
+              f.dizzy = 0.9;
+              this.word(f.pts[HEAD].x, f.pts[HEAD].y - 30, "THWACK!", "#fff3e2", 1);
+              this.emit("heavy");
+            }
+            break;
+          }
+        }
+        continue;
+      }
+      it.vy += 1500 * dt;
+      it.x += it.vx * dt;
+      it.y += it.vy * dt;
+      it.rot += it.vr * dt;
+      if (it.x < WALL_L || it.x > WALL_R) {
+        it.x = Math.max(WALL_L, Math.min(WALL_R, it.x));
+        it.vx *= -0.4;
+      }
+      // falling from the sky onto a head
+      if (it.state === "fall") {
+        for (const f of this.f) {
+          if (this.hittable(f) && Math.abs(f.pts[HEAD].x - it.x) < 26 && Math.abs(f.pts[HEAD].y - it.y) < 26 && it.vy > 0) {
+            f.hp = Math.max(1, f.hp - 3);
+            f.flash = 0.08;
+            f.dizzy = Math.max(f.dizzy, 0.8);
+            this.word(f.pts[HEAD].x, f.pts[HEAD].y - 30, "BONK!", "#fff3e2", 0.8);
+            this.emit("light");
+            it.vy = -300;
+            it.vx = (Math.random() - 0.5) * 200;
+            it.state = "fly";
+          }
+        }
+      }
+      if (it.state === "fly" && it.owner >= 0) {
+        const o = this.f[1 - it.owner], f = this.f[it.owner];
+        // Trickster catches it and sends it right back
+        if (o.ch.name === "Trickster" && !o.weapon && it.catchRoll === undefined && Math.abs(o.x - it.x) < 110) {
+          it.catchRoll = Math.random();
+          const ready = (o.state === "idle" || o.state === "walk" || o.state === "block") && o.ground && o.shrinkT <= 0 && o.face === (it.vx < 0 ? 1 : -1);
+          if (ready && it.catchRoll < 0.5 && it.kind !== "banana") {
+            it.t = 99;
+            o.weapon = { kind: it.kind, uses: Math.max(1, it.uses) };
+            this.word(o.pts[FH].x, o.pts[FH].y - 30, "CAUGHT!", o.ch.color, 0.9);
+            this.wsay(o, "catch", 1);
+            this.emit("grab");
+            continue;
+          }
+        }
+        if (this.phase === "fight" && this.hittable(o) && this.touches({ x: it.x, y: it.y }, 22, o)) {
+          const th = WEAPON[it.kind].thrown;
+          const landed = this.land(f, o, { proj: true, wk: it.kind, dizzy: th.dizzy, dmg: th.dmg, stun: 0.6, kb: [th.kb[0] * Math.sign(it.vx) * f.face, th.kb[1]], at: { x: it.x, y: it.y }, heavy: th.heavy, word: th.word, wall: it.kind === "bat" });
+          if (landed && it.kind === "cone") {
+            this.coneOn(o);
+            it.t = 99;
+            continue;
+          }
+          if (it.kind === "chair") {
+            this.splinter(it.x, it.y, 16);
+            it.t = 99;
+            continue;
+          }
+          it.vx = -it.vx * 0.25;
+          it.vy = -400;
+          it.owner = -1;
+          if (it.kind === "banana") it.peel = true;
+        }
+      }
+      if (it.y >= FLOOR - 6 && it.vy > 0) {
+        it.y = FLOOR - 6;
+        if (it.state === "fall") this.dust(it.x, 6);
+        if (Math.abs(it.vy) > 500 && it.state === "fly") {
+          it.vy = -it.vy * 0.3;
+          it.vx *= 0.6;
+          continue;
+        }
+        it.state = "floor";
+        it.vx = 0;
+        it.vy = 0;
+        it.owner = -1;
+        if (it.kind === "banana") it.peel = true;
+        if (it.uses <= 0) it.t = 99;
+        it.rot = it.trap ? 0 : Math.round(it.rot / Math.PI) * Math.PI;
+      }
+    }
+    this.items = this.items.filter((i) => i.t < 99 && (i.state !== "floor" || i.t < 40));
   }
 
   // ---------------------------------------------------------------- specials
@@ -1947,7 +2315,7 @@ export class Game {
       ob.x += ob.vx * dt;
       const f = this.f[ob.owner], o = this.f[1 - ob.owner];
       if (this.phase === "fight" && this.hittable(o) && this.touches({ x: ob.x, y: ob.y }, 26, o)) {
-        this.land(f, o, { dmg: 12, stun: 0.6, kb: [420, -520], at: { x: ob.x, y: ob.y }, heavy: true });
+        this.land(f, o, { proj: true, dmg: 12, stun: 0.6, kb: [420, -520], at: { x: ob.x, y: ob.y }, heavy: true });
         ob.t = 99;
       }
       if (Math.random() < 0.7) this.fx.push({ kind: "ember", x: ob.x - Math.sign(ob.vx) * 10, y: ob.y + (Math.random() - 0.5) * 16, vx: -ob.vx * 0.1, vy: (Math.random() - 0.5) * 60, t: 0, life: 0.35, color: f.ch.color, size: 3 });
@@ -1963,7 +2331,7 @@ export class Game {
       if (!h.back) {
         h.x += h.vx * dt;
         if (this.phase === "fight" && this.hittable(o) && this.touches({ x: h.x, y: h.y }, 30, o)) {
-          if (this.land(f, o, { dmg: 4, stun: 0.45, kb: [60, 0], at: { x: h.x, y: h.y } }) && o.state !== "ko") {
+          if (this.land(f, o, { proj: true, dmg: 4, stun: 0.45, kb: [60, 0], at: { x: h.x, y: h.y } }) && o.state !== "ko") {
             o.shrinkT = 5;
             o.move = null;
             this.react(o, "shrunk");
@@ -1998,8 +2366,25 @@ export class Game {
         this.emit("zap");
         this.fx.push({ kind: "bolt", x: b.x, y: FLOOR, vx: 0, vy: 0, t: 0, life: 0.28, color: f.ch.color });
         this.dust(b.x, 10);
+        if (b.target !== undefined) {
+          // lightning drawn to whoever holds metal (Volt included)
+          const t = this.f[b.target];
+          if (this.phase === "fight" && this.hittable(t) && Math.abs(t.x - b.x) < 60 * t.s) {
+            t.hp = Math.max(1, t.hp - 6);
+            t.flash = 0.2;
+            t.state = "stun";
+            t.st = 0;
+            t.hitT = 0.7;
+            t.move = null;
+            this.clearSpecial(t);
+            this.word(t.x, t.y - 120, "ZZZT!", "#ffe14a", 1);
+            this.dropWeapon(t);
+            if (t.ch.name === "Volt") this.wsay(t, "zap", 1);
+          }
+          continue;
+        }
         if (this.phase === "fight" && this.hittable(o) && Math.abs(o.x - b.x) < 58 * o.s) {
-          this.land(f, o, { dmg: b.last ? 9 : 6, stun: b.last ? 1 : 0.7, kb: b.last ? [0, -700] : [0, 0], at: { x: o.x, y: o.pts[NECK].y }, heavy: true, unblockable: true, launch: b.last, word: "ZAP" });
+          this.land(f, o, { proj: true, dmg: b.last ? 9 : 6, stun: b.last ? 1 : 0.7, kb: b.last ? [0, -700] : [0, 0], at: { x: o.x, y: o.pts[NECK].y }, heavy: true, unblockable: true, launch: b.last, word: "ZAP" });
         }
       }
     }
@@ -2089,6 +2474,17 @@ export class Bot {
     if (me.state === "hold") return this.go([{ at: 0.1, inp: { punch: true } }, { at: 0.15, inp: {} }, { at: 0.3, inp: { punch: true } }, { at: 0.35, inp: {} }, { at: 0.45, inp: Math.random() < 0.5 ? this.back(me) : this.fwd(me) }, { at: 0.75, inp: {} }]);
     const dist = Math.abs(op.x - me.x);
     const r = Math.random();
+    // weapons: walk over and grab one; throw it now and then from range
+    if (g.weaponsOn && me.ground && (me.state === "idle" || me.state === "walk" || me.state === "run" || me.state === "block" || me.state === "crouch")) {
+      const it = !me.weapon ? g.items.find((i) => i.state === "floor" && !i.peel && !i.trap && Math.abs(i.x - me.x) < 560) : undefined;
+      if (it && (dist > 120 || Math.abs(it.x - me.x) < 60) && r < [0.45, 0.7, 0.85][L]) {
+        if (Math.abs(it.x - me.x) < 50) return this.go([{ at: 0, inp: { throw: true } }, { at: 0.05, inp: {} }]);
+        this.hold = it.x > me.x ? { right: true } : { left: true };
+        this.t = 0.15;
+        return { ...NO_INPUT, ...this.hold };
+      }
+      if (me.weapon && dist > 260 && dist < 700 && r < [0.04, 0.08, 0.12][L]) return this.go([{ at: 0, inp: { throw: true } }, { at: 0.05, inp: {} }]);
+    }
     if (me.shrinkT > 0 && me.ground) {
       // too small to fight: run away (and jump over them near a wall)
       const away = op.x > me.x ? { left: true } : { right: true };

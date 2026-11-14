@@ -5,7 +5,7 @@ import type { MutableRefObject } from "react";
 import { isMuted, setMuted, unlock } from "../shared/sfx";
 import { play } from "./audio";
 import { Cam, drawPortrait, newCam, render, StageId, STAGES } from "./draw";
-import { Bot, CHARS, Game, Input, NO_INPUT, STEP } from "./engine";
+import { Bot, CHARS, Game, Input, NO_INPUT, STAGE_WEAPONS, STEP } from "./engine";
 import s from "./stickragdoll.module.css";
 
 type Screen = "menu" | "pick" | "vs" | "play" | "over";
@@ -167,6 +167,7 @@ function Moves({ k }: { k: Keys }) {
       <li><b>Double-tap</b> forward or back (or hold Shift) to <b>run</b> · run into a wall to wall-run and backflip over them</li>
       <li><b>{k.special}</b> when chi is full enough: your fighter&apos;s special (Samon&apos;s snack needs 2 bars, and hitting him while he eats gets you belly-bopped)</li>
       <li><b>{k.taunt}</b> taunt: every fighter has their own. Finish it for a little chi, but you can be hit while you show off</li>
+      <li><b>Weapons</b> drop onto the stage: stand on one and press <b>{k.throw}</b> to pick it up, <b>{k.punch}</b> / <b>{k.kick}</b> to swing, <b>{k.throw}</b> again to throw it. Watch out for banana peels</li>
       <li>Shrunk by Trickster&apos;s hat? You&apos;re too scared to fight back for 5 s: run!</li>
     </ul>
   );
@@ -181,6 +182,19 @@ export default function StickRagdoll() {
   const [hover, setHover] = useState(0);
   const [paused, setPaused] = useState(false);
   const [showMoves, setShowMoves] = useState(false);
+  const [weapons, setWeapons] = useState(true);
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("gl-stick-weapons") === "0") setWeapons(false);
+    } catch {}
+  }, []);
+  const weaponsRef = useRef(true);
+  useEffect(() => {
+    weaponsRef.current = weapons;
+    try {
+      localStorage.setItem("gl-stick-weapons", weapons ? "1" : "0");
+    } catch {}
+  }, [weapons]);
   const [hud, setHud] = useState<Hud | null>(null);
   const [winner, setWinner] = useState(-1);
   const [touch, setTouch] = useState(false);
@@ -221,6 +235,7 @@ export default function StickRagdoll() {
     const a = Math.floor(Math.random() * CHARS.length);
     const b = (a + 1 + Math.floor(Math.random() * (CHARS.length - 1))) % CHARS.length;
     game.current = new Game(CHARS[a], CHARS[b], 99);
+    game.current.pool = [...STAGE_WEAPONS, ...(STAGES[stageRef.current].extra ?? [])];
     demo.current = [new Bot(2), new Bot(2)];
     cam.current = newCam();
   }, []);
@@ -231,6 +246,8 @@ export default function StickRagdoll() {
   const start = useCallback((p: [number, number], lv: 0 | 1 | 2 | null) => {
     unlock();
     game.current = new Game(CHARS[p[0]], CHARS[p[1]], 60, new URLSearchParams(window.location.search).has("fullchi"));
+    game.current.weaponsOn = weaponsRef.current;
+    game.current.pool = [...STAGE_WEAPONS, ...(STAGES[stageRef.current].extra ?? [])];
     bot.current = lv === null ? null : new Bot(lv);
     demo.current = null;
     cam.current = newCam();
@@ -486,6 +503,7 @@ export default function StickRagdoll() {
                 <button key={id} type="button" className={stage === id ? s.stageOn : s.stage} onClick={() => setStage(id)}>{STAGES[id].name}</button>
               ))}
             </div>
+            <button type="button" className={weapons ? s.stageOn : s.stage} aria-pressed={weapons} onClick={() => setWeapons((v) => !v)}>Weapons: {weapons ? "On" : "Off"}</button>
             <button type="button" className={s.go} onClick={() => { unlock(); setPicking(0); setScreen("pick"); }}>Choose fighter</button>
             <button type="button" className={s.link} onClick={() => setShowMoves((v) => !v)}>{showMoves ? "Hide moves" : "Moves and controls"}</button>
             {showMoves && (
