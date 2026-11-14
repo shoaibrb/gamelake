@@ -65,7 +65,7 @@ export type P = { x: number; y: number };
 /** A windmill across the fairway: `deg` is the way the fairway runs through it; the sails sweep the gap. */
 export type Mill = { x: number; y: number; deg: number; span: number; gap?: number; period: number; phase?: number };
 /** A log sliding to and fro between a and b (half sizes hx, hy, axis-aligned). */
-export type Mover = { a: P; b: P; hx: number; hy: number; period: number; phase?: number; skin?: "log" | "weed" | "cart" | "boulder" };
+export type Mover = { a: P; b: P; hx: number; hy: number; period: number; phase?: number; skin?: "log" | "weed" | "cart" | "boulder" | "sled" | "snowball" };
 /**
  * A hollow log: `a` is the open end of the way in (the log lies beyond it, heading `adeg`, so the opening faces
  * a ball rolling that way); roll into it and come out at `b`, the open end of the way out, heading `deg`.
@@ -83,7 +83,14 @@ export type Block = { x: number; y: number; hx: number; hy: number; deg?: number
 export type Spinner = { x: number; y: number; len: number; period: number; arms?: number; dir?: number; phase?: number };
 export const SPIN_HW = 0.12;
 /** A solid round obstacle: a rock pillar or a cactus (no kick, unlike a bumper post). */
-export type Rock = { x: number; y: number; r: number; cactus?: boolean };
+export type Rock = {
+  x: number;
+  y: number;
+  r: number;
+  cactus?: boolean;
+  /** Only the picture (Frost Peak): a pine tree, a snowman or an ice crystal instead of a rock pillar. */
+  skin?: "pine" | "snowman" | "crystal";
+};
 /**
  * A chasm: a drop in the fairway (half sizes hx along `deg`, hy across) with no rail round it. A ball that rolls
  * into it falls (back to where it was struck, plus a stroke). `bridges` are plank strips across it (centred `at`
@@ -131,6 +138,8 @@ export type HoleDef = {
   chasms?: Chasm[];
   jumps?: Jump[];
   gravel?: Gravel[];
+  /** Ice patches (boxes like gravel): almost no friction, the ball slides a long way. */
+  ice?: Gravel[];
   /** Stone arches: only scenery, high over the gap between two rock pillars (the ball rolls under them). */
   arches?: { x: number; y: number; span: number; deg?: number; rise?: number }[];
 };
@@ -308,6 +317,14 @@ function local(x: number, y: number, cx: number, cy: number, deg: number): [numb
   const rx = x - cx;
   const ry = y - cy;
   return [rx * ux + ry * uy, -rx * uy + ry * ux];
+}
+
+export function inIce(h: Hole, x: number, y: number) {
+  for (const g of h.ice ?? []) {
+    const [lu, ln] = local(x, y, g.x, g.y, g.deg ?? 0);
+    if (Math.abs(lu) < g.hx && Math.abs(ln) < g.hy) return true;
+  }
+  return false;
 }
 
 export function inGravel(h: Hole, x: number, y: number) {
@@ -491,7 +508,7 @@ export function stepBall(h: Hole, b: BallState, tick: number): "cup" | "water" |
   if (sp > 0) {
     // on a slope the rolling friction is lighter than the pull, so a ball there always rolls back down
     const sloped = seg.ha !== seg.hb && !sticky;
-    const mu = sand ? MU_SAND : gravel ? MU_GRAVEL : seg.kind === "ice" ? MU_ICE : sloped ? MU * 0.4 : MU;
+    const mu = sand ? MU_SAND : gravel ? MU_GRAVEL : (h.ice?.length && inIce(h, b.x, b.y)) ? MU_ICE : seg.kind === "ice" ? MU_ICE : sloped ? MU * 0.4 : MU;
     const ns = sp - (mu * (sticky ? 1.6 : 1) + DRAG * sp) * DT;
     const f = ns > 0 ? ns / sp : 0;
     b.vx *= f;

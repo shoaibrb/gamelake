@@ -198,7 +198,7 @@ picked up after 6); same holes and pars, `scene.setCourse` swaps the timings. Th
 engine, holes, drawing, Teach me and `GolfDiagram` were deleted; `lake/dmath.ts` keeps the exact sin/cos). `MiniGolf.tsx` only
 switches between Lake and Party.
 Courses (`courses.ts`, Nov 2026): Lily Lake, Neon City (`neonCity.ts`: 18 big open fields, theme "neon" in `scene.ts`: night
-grid floor, far skyline, soft glow, no bloom) and Canyon Mesas (below). The pick is remembered (`coursePref.ts`, switch under the game), each course has its own
+grid floor, far skyline, soft glow, no bloom), Canyon Mesas and Frost Peak (below). The pick is remembered (`coursePref.ts`, switch under the game), each course has its own
 save and bests, the Daily is always Lily Lake, and parties/online tables carry the course (`Party.c`, table option `course`).
 Engine extras for open fields: `blocks` (solid boxes) and `spinners` (turning bars that bat the ball with their real speed;
 `spinAt`); a ball inside a moving gate is pushed off its track, and a gate's end nudges it sideways (no ping-pong against a rail).
@@ -209,7 +209,12 @@ big mesas far off, cacti; Shoaib asked for big maps, not compact ones): 18 field
 `bridges` are strips left open across them; the scene cuts them out of felt, rail and island), `jumps` (a ball crossing the lip at
 ≥ `JUMP_MIN` flies `air` ticks over everything; `airLift`/`rollLift`/`ballLift` give its height for the picture; landing off the
 course or in a chasm falls), `gravel` (slow strips), mover `skin` weed/cart/boulder, and `arches` (scenery only, overhead).
-Never put a speed pad on a slope (a ball balances on it forever). Camera: two fingers slide the view (pinch zooms), right-drag or
+Frost Peak (`frostPeak.ts`, Nov 14 2026, theme "frost": groomed-snow fairways with a corduroy stripe, icy rails, blue-grey cliffs over
+a shaded snowy valley, far peaks, falling snow; `frostMaterials` builds on `canyonMaterials`, and the big-field set-up and `canyonHole` /
+`canyonMover` serve both): adds `ice` patches (boxes with `MU_ICE`: the ball slides), rock `skin` pine/snowman/crystal (picture only),
+mover skins sled/snowball; sand is drawn as snowdrifts. Next planned: Jungle Temple.
+Never put a speed pad on a slope (a ball balances on it forever), and keep slopes steeper than about 1 in 9 (a gentler one lets a ball
+creep down at walking pace for half a minute). Camera: two fingers slide the view (pinch zooms), right-drag or
 Shift-drag with a mouse; `scene.maxDist` 64 on Canyon Mesas. Falls say `lt.fell` (party: water event `v: "fall"`).
 `layoutCourse(holes, gap, prefix)` lays any course out. Check a new course with the checker plus a fuzz of random putts
 (never outside the field, inside an obstacle or rolling 30 s). Pars come from the checker (bot with human-sized aim/power errors): re-run it after

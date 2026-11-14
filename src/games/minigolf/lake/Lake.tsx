@@ -433,7 +433,7 @@ export function Lake({
       setBest(store<number>(bestKey(md)));
       scn.current?.trailTo(null);
       if (scn.current) loadHole(!glide);
-      say("idle", md === "daily" || sv ? pick(t.hop.start) : CID !== "lily" && !g.current.tipped ? ((g.current.tipped = true), CID === "neon" ? lt.neonTip : lt.canyonTip) : lt.modeTip[md]);
+      say("idle", md === "daily" || sv ? pick(t.hop.start) : CID !== "lily" && !g.current.tipped ? ((g.current.tipped = true), CID === "neon" ? lt.neonTip : CID === "frost" ? lt.frostTip : lt.canyonTip) : lt.modeTip[md]);
       syncHud();
       if (!sv) store(saveKey(), null);
     },

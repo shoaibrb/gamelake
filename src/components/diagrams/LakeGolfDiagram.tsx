@@ -48,7 +48,9 @@ function offsets(h: Hole, d: (w: number) => number, only?: (k: string) => boolea
  */
 export function LakeGolf({ d, alt }: { d: LakeGolfDiagram; alt: string }) {
   const course = d.course ?? "lily";
-  const canyon = course === "canyon";
+  const frost = course === "frost";
+  // the big-field courses share the red/grey rock surround and their own pieces
+  const canyon = course === "canyon" || frost;
   const h = COURSES[course].holes[d.hole - 1];
   const id = `${course}-${d.hole}`;
   const tick = d.tick ?? 0;
@@ -83,9 +85,9 @@ export function LakeGolf({ d, alt }: { d: LakeGolfDiagram; alt: string }) {
       <defs>
         {canyon ? (
           <pattern id={`lg-water-${id}`} width="96" height="40" patternUnits="userSpaceOnUse">
-            <rect width="96" height="40" fill="#b5532f" />
-            <rect y="8" width="96" height="9" fill="#c4623a" />
-            <rect y="27" width="96" height="6" fill="#a94a2a" />
+            <rect width="96" height="40" fill={frost ? "#6b7c8f" : "#b5532f"} />
+            <rect y="8" width="96" height="9" fill={frost ? "#7d8ea1" : "#c4623a"} />
+            <rect y="27" width="96" height="6" fill={frost ? "#eef4fb" : "#a94a2a"} />
           </pattern>
         ) : (
           <pattern id={`lg-water-${id}`} width="48" height="24" patternUnits="userSpaceOnUse">
@@ -94,8 +96,8 @@ export function LakeGolf({ d, alt }: { d: LakeGolfDiagram; alt: string }) {
           </pattern>
         )}
         <pattern id={`lg-felt-${id}`} width="24" height="24" patternUnits="userSpaceOnUse">
-          <rect width="24" height="24" fill={canyon ? "#79ad4f" : "#5fd04f"} />
-          <rect width="12" height="24" fill={canyon ? "#86ba5a" : "#69d959"} />
+          <rect width="24" height="24" fill={frost ? "#e6f0f9" : canyon ? "#79ad4f" : "#5fd04f"} />
+          <rect width="12" height="24" fill={frost ? "#d6e5f2" : canyon ? "#86ba5a" : "#69d959"} />
         </pattern>
         <clipPath id={`lg-in-${id}`}>
           <path d={green} />
@@ -106,7 +108,7 @@ export function LakeGolf({ d, alt }: { d: LakeGolfDiagram; alt: string }) {
         </pattern>
       </defs>
       <rect width={W} height={H} fill={`url(#lg-water-${id})`} rx="14" />
-      <path d={outer} fill={canyon ? "#f0d2ab" : "#fff1d6"} stroke={canyon ? "#9c4426" : "#d9a46b"} strokeWidth="2" />
+      <path d={outer} fill={frost ? "#f7fbff" : canyon ? "#f0d2ab" : "#fff1d6"} stroke={frost ? "#566476" : canyon ? "#9c4426" : "#d9a46b"} strokeWidth="2" />
       {bridge && <path d={bridge} fill={`url(#lg-plank-${id})`} />}
       {ice && <path d={ice} fill="#8fd3e6" />}
       <path d={felt} fill={`url(#lg-felt-${id})`} />
@@ -142,6 +144,12 @@ export function LakeGolf({ d, alt }: { d: LakeGolfDiagram; alt: string }) {
       </g>
       {/* Canyon Mesas: gravel, chasms (no rail) with their bridges, jump ramps */}
       <g clipPath={`url(#lg-in-${id})`}>
+        {(h.ice ?? []).map((g, i) => (
+          <g key={`ic${i}`} transform={`translate(${X(g.x)},${Y(g.y)}) rotate(${-(g.deg ?? 0)})`}>
+            <rect x={-g.hx * S} y={-g.hy * S} width={g.hx * 2 * S} height={g.hy * 2 * S} rx="4" fill="#9fd6f2" />
+            <path d={`M${-g.hx * S * 0.6},${-g.hy * S * 0.3} l${g.hx * S * 0.5},${-g.hy * S * 0.3} M${g.hx * S * 0.05},${g.hy * S * 0.4} l${g.hx * S * 0.45},${-g.hy * S * 0.3}`} stroke="#ffffff" strokeOpacity=".7" strokeWidth="3" strokeLinecap="round" />
+          </g>
+        ))}
         {(h.gravel ?? []).map((g, i) => (
           <g key={`gv${i}`} transform={`translate(${X(g.x)},${Y(g.y)}) rotate(${-(g.deg ?? 0)})`}>
             <rect x={-g.hx * S} y={-g.hy * S} width={g.hx * 2 * S} height={g.hy * 2 * S} fill="#8a6a48" />
@@ -233,14 +241,14 @@ export function LakeGolf({ d, alt }: { d: LakeGolfDiagram; alt: string }) {
       })}
       {(h.movers ?? []).map((mv, i) => {
         const p = moverAt(mv, tick);
-        if (mv.skin === "weed" || mv.skin === "boulder")
-          return <circle key={`mv${i}`} cx={X(p.x)} cy={Y(p.y)} r={Math.max(mv.hx, mv.hy) * S} fill={mv.skin === "weed" ? "#d8b47a" : "#9a4a2c"} stroke={mv.skin === "weed" ? "#8a6232" : "#5a2412"} strokeWidth="2" strokeDasharray={mv.skin === "weed" ? "3 3" : undefined} />;
-        if (mv.skin === "cart")
+        if (mv.skin === "weed" || mv.skin === "boulder" || mv.skin === "snowball")
+          return <circle key={`mv${i}`} cx={X(p.x)} cy={Y(p.y)} r={Math.max(mv.hx, mv.hy) * S} fill={mv.skin === "weed" ? "#d8b47a" : mv.skin === "snowball" ? "#f7fbff" : "#9a4a2c"} stroke={mv.skin === "weed" ? "#8a6232" : mv.skin === "snowball" ? "#7a9cc0" : "#5a2412"} strokeWidth="2" strokeDasharray={mv.skin === "weed" ? "3 3" : undefined} />;
+        if (mv.skin === "cart" || mv.skin === "sled")
           return (
             <g key={`mv${i}`}>
               <line x1={X(Math.min(mv.a.x, mv.b.x) - mv.hx)} y1={Y(p.y)} x2={X(Math.max(mv.a.x, mv.b.x) + mv.hx)} y2={Y(p.y)} stroke="#5a5f66" strokeWidth={mv.hy * 2 * S} strokeOpacity=".25" />
               <rect x={X(p.x - mv.hx)} y={Y(p.y + mv.hy)} width={mv.hx * 2 * S} height={mv.hy * 2 * S} rx="3" fill="#7a5530" stroke="#3b2414" strokeWidth="2" />
-              <rect x={X(p.x - mv.hx * 0.6)} y={Y(p.y + mv.hy * 0.55)} width={mv.hx * 1.2 * S} height={mv.hy * 1.1 * S} rx="4" fill="#d9b25a" />
+              <rect x={X(p.x - mv.hx * 0.6)} y={Y(p.y + mv.hy * 0.55)} width={mv.hx * 1.2 * S} height={mv.hy * 1.1 * S} rx="4" fill={mv.skin === "sled" ? "#d9483b" : "#d9b25a"} />
             </g>
           );
         return <rect key={`mv${i}`} x={X(p.x - mv.hx)} y={Y(p.y + mv.hy)} width={mv.hx * 2 * S} height={mv.hy * 2 * S} rx={mv.hy * S} fill="#9a6232" stroke="#5c3818" strokeWidth="2" />;
@@ -255,14 +263,26 @@ export function LakeGolf({ d, alt }: { d: LakeGolfDiagram; alt: string }) {
           <g key={`sp${i}`}>
             {Array.from({ length: arms }, (_, k) => {
               const a = a0 + (k * Math.PI * 2) / arms;
-              return <line key={k} x1={X(sp.x)} y1={Y(sp.y)} x2={X(sp.x + Math.cos(a) * sp.len)} y2={Y(sp.y + Math.sin(a) * sp.len)} stroke={canyon ? "#8a5a2b" : "#e8414f"} strokeWidth={SPIN_HW * 2 * S + 2} strokeLinecap="round" />;
+              return <line key={k} x1={X(sp.x)} y1={Y(sp.y)} x2={X(sp.x + Math.cos(a) * sp.len)} y2={Y(sp.y + Math.sin(a) * sp.len)} stroke={frost ? "#7cc8f0" : canyon ? "#8a5a2b" : "#e8414f"} strokeWidth={SPIN_HW * 2 * S + 2} strokeLinecap="round" />;
             })}
             <circle cx={X(sp.x)} cy={Y(sp.y)} r={HUB_R * S} fill={canyon ? "#4a3f38" : "#fff"} />
           </g>
         );
       })}
       {(h.rocks ?? []).map((rk, i) =>
-        rk.cactus ? (
+        rk.skin === "pine" ? (
+          <g key={`rk${i}`} transform={`translate(${X(rk.x)},${Y(rk.y)})`}>
+            <circle cx="4" cy="5" r={rk.r * S * 1.9} fill="#1f3a52" opacity=".25" />
+            <polygon points={Array.from({ length: 16 }, (_, k) => { const a = (k / 16) * Math.PI * 2; const rr = (k % 2 ? 0.62 : 1) * rk.r * S * 1.9; return `${(Math.cos(a) * rr).toFixed(1)},${(Math.sin(a) * rr).toFixed(1)}`; }).join(" ")} fill="#2f6a4f" stroke="#1f4a36" strokeWidth="2" />
+            <circle r={rk.r * S * 0.6} fill="#f4f9ff" />
+          </g>
+        ) : rk.skin === "snowman" ? (
+          <g key={`rk${i}`} transform={`translate(${X(rk.x)},${Y(rk.y)})`}>
+            <circle r={rk.r * S} fill="#f7fbff" stroke="#9fb4c8" strokeWidth="2" />
+            <circle r={rk.r * S * 0.6} fill="#ffffff" stroke="#9fb4c8" strokeWidth="1.5" />
+            <path d={`M0,0 l${rk.r * S * 0.7},0`} stroke="#ff8a2c" strokeWidth="3" strokeLinecap="round" />
+          </g>
+        ) : rk.cactus ? (
           <g key={`rk${i}`} transform={`translate(${X(rk.x)},${Y(rk.y)})`}>
             <rect x={-rk.r * S * 2.2} y={-3} width={rk.r * S * 4.4} height="6" rx="3" fill="#3f7d3a" />
             <circle r={rk.r * S} fill="#3f7d3a" stroke="#285524" strokeWidth="2" />
@@ -271,14 +291,14 @@ export function LakeGolf({ d, alt }: { d: LakeGolfDiagram; alt: string }) {
         ) : (
           <g key={`rk${i}`}>
             <circle cx={X(rk.x) + 4} cy={Y(rk.y) + 5} r={rk.r * S} fill="#2b0f08" opacity=".35" />
-            <circle cx={X(rk.x)} cy={Y(rk.y)} r={rk.r * S} fill="#c96a3e" stroke="#7a3018" strokeWidth="2" />
-            <circle cx={X(rk.x)} cy={Y(rk.y)} r={rk.r * S * 0.62} fill="#d98a55" />
+            <circle cx={X(rk.x)} cy={Y(rk.y)} r={rk.r * S} fill={frost ? "#a8dcf5" : "#c96a3e"} stroke={frost ? "#3c86b8" : "#7a3018"} strokeWidth="2" />
+            <circle cx={X(rk.x)} cy={Y(rk.y)} r={rk.r * S * 0.62} fill={frost ? "#e6f6ff" : "#d98a55"} />
           </g>
         ),
       )}
       {(h.posts ?? []).map((p, i) => (
         <g key={`po${i}`}>
-          <circle cx={X(p.x)} cy={Y(p.y)} r={POST_R * S} fill={canyon ? "#d4572b" : "#e8414f"} />
+          <circle cx={X(p.x)} cy={Y(p.y)} r={POST_R * S} fill={frost ? "#f4f8ff" : canyon ? "#d4572b" : "#e8414f"} />
           <circle cx={X(p.x)} cy={Y(p.y)} r={POST_R * S * 0.55} fill="#fff" />
         </g>
       ))}

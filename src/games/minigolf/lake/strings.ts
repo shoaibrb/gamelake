@@ -31,6 +31,9 @@ export type LakeStrings = {
   canyon: { course: string; holes: string[] };
   /** Hops' line when you switch to Canyon Mesas. */
   canyonTip: string;
+  /** The fourth course (Frost Peak): its name and hole names, and Hops' line when you switch to it. */
+  frost: { course: string; holes: string[] };
+  frostTip: string;
   /** The ball fell into a chasm or flew off the course. */
   fell: string;
   /** How to move the camera around the course (touch / mouse). */
@@ -102,6 +105,11 @@ const en: LakeStrings = {
     holes: ["Trailhead", "Twin Mesas", "Rope Bridge", "Tumbleweed Flats", "Dogleg Gulch", "Wagon Wheel", "Mesa Climb", "Dry River", "Stone Arch", "Canyon Fork", "Cactus Garden", "Mine Cart", "The Bowl", "Switchback", "Sandstorm Basin", "Two Bridges", "Boulder Run", "Sunset Mesa"],
   },
   canyonTip: "Canyon Mesas: huge fields on red-rock mesas, with jump ramps, drops with no rail, rope bridges, gravel, tumbleweeds and mine carts.",
+  frost: {
+    course: "Frost Peak",
+    holes: ["First Tracks", "Slalom", "Crevasse", "Frozen Pond", "Moguls", "Snowflake", "Big Air", "Avalanche", "Ice Cave", "Twin Lifts", "Pine Forest", "Sled Crossing", "Ice Bowl", "Switchback", "Snowdrift Basin", "Crevasse Field", "Snowball Alley", "Summit"],
+  },
+  frostTip: "Frost Peak: huge snowy fields high on a mountain. Ice makes the ball slide, snowdrifts stop it, and ski jumps fly it over crevasses.",
   fell: "Down the drop! Back to your last spot, plus one stroke.",
   pan: "Drag with two fingers to move around the course.",
   panDesk: "Right-drag or Shift-drag to move around the course.",
@@ -185,6 +193,11 @@ const es: LakeStrings = {
     holes: ["Inicio del sendero", "Mesetas gemelas", "Puente de cuerda", "Llanura de rodadoras", "Barranco en codo", "Rueda de carreta", "Subida a la meseta", "Río seco", "Arco de piedra", "Bifurcación del cañón", "Jardín de cactus", "Vagoneta minera", "El cuenco", "Curvas cerradas", "Cuenca de arena", "Dos puentes", "Rocas rodantes", "Meseta del atardecer"],
   },
   canyonTip: "Mesetas del Cañón: campos enormes sobre mesetas de roca roja, con rampas de salto, precipicios sin barandilla, puentes de cuerda, grava, rodadoras y vagonetas.",
+  frost: {
+    course: "Pico Helado",
+    holes: ["Primeras huellas", "Eslalon", "Grieta", "Estanque helado", "Baches", "Copo de nieve", "Gran salto", "Avalancha", "Cueva de hielo", "Telesillas gemelos", "Bosque de pinos", "Cruce de trineos", "Cuenco de hielo", "Curvas cerradas", "Cuenca de ventisqueros", "Campo de grietas", "Calle de bolas de nieve", "Cumbre"],
+  },
+  frostTip: "Pico Helado: campos nevados enormes en lo alto de la montaña. El hielo hace resbalar la bola, la nieve acumulada la frena y los trampolines la hacen volar sobre las grietas.",
   fell: "¡Al precipicio! Vuelves al último sitio, con un golpe más.",
   pan: "Arrastra con dos dedos para moverte por el recorrido.",
   panDesk: "Arrastra con el botón derecho o con Mayús para moverte por el recorrido.",
@@ -268,6 +281,11 @@ const pt: LakeStrings = {
     holes: ["Início da trilha", "Mesas gêmeas", "Ponte de corda", "Planície das bolas de feno", "Ravina em cotovelo", "Roda de carroça", "Subida da mesa", "Rio seco", "Arco de pedra", "Bifurcação do cânion", "Jardim de cactos", "Vagonete da mina", "A tigela", "Zigue-zague", "Bacia de areia", "Duas pontes", "Pedras rolando", "Mesa do pôr do sol"],
   },
   canyonTip: "Mesas do Cânion: campos enormes em mesas de rocha vermelha, com rampas de salto, precipícios sem grade, pontes de corda, cascalho, bolas de feno e vagonetes.",
+  frost: {
+    course: "Pico Gelado",
+    holes: ["Primeiras trilhas", "Slalom", "Fenda", "Lago congelado", "Calombos", "Floco de neve", "Grande salto", "Avalanche", "Caverna de gelo", "Teleféricos gêmeos", "Floresta de pinheiros", "Travessia de trenós", "Tigela de gelo", "Zigue-zague", "Bacia de neve", "Campo de fendas", "Rua das bolas de neve", "Cume"],
+  },
+  frostTip: "Pico Gelado: campos de neve enormes no alto da montanha. O gelo faz a bola deslizar, os montes de neve a seguram e as rampas de esqui a fazem voar sobre as fendas.",
   fell: "Caiu no precipício! De volta ao último lugar, mais uma tacada.",
   pan: "Arraste com dois dedos para andar pelo percurso.",
   panDesk: "Arraste com o botão direito ou com Shift para andar pelo percurso.",
@@ -351,6 +369,11 @@ const tr: LakeStrings = {
     holes: ["Patika Başı", "İkiz Tepeler", "Halat Köprü", "Çalı Topu Düzlüğü", "Dirsek Vadisi", "Araba Tekerleği", "Tepeye Tırmanış", "Kuru Dere", "Taş Kemer", "Kanyon Ayrımı", "Kaktüs Bahçesi", "Maden Vagonu", "Çanak", "Zikzak Yol", "Kum Havzası", "İki Köprü", "Yuvarlanan Kayalar", "Gün Batımı Tepesi"],
   },
   canyonTip: "Kanyon Tepeleri: kızıl kaya tepelerin üstünde dev alanlar; atlama rampaları, korkuluksuz uçurumlar, halat köprüler, çakıl, çalı topları ve maden vagonları.",
+  frost: {
+    course: "Buzlu Zirve",
+    holes: ["İlk İzler", "Slalom", "Buz Yarığı", "Donmuş Gölet", "Tümsekler", "Kar Tanesi", "Büyük Atlayış", "Çığ", "Buz Mağarası", "İkiz Teleferik", "Çam Ormanı", "Kızak Geçidi", "Buz Çanağı", "Zikzak Yol", "Kar Yığını Havzası", "Yarık Tarlası", "Kartopu Sokağı", "Zirve"],
+  },
+  frostTip: "Buzlu Zirve: dağın tepesinde dev karlı alanlar. Buz topu kaydırır, kar yığınları durdurur, kayak atlamaları da onu yarıkların üstünden uçurur.",
   fell: "Uçuruma düştü! Son yerine dönüyorsun, artı bir vuruş.",
   pan: "Parkurda gezinmek için iki parmakla sürükle.",
   panDesk: "Parkurda gezinmek için sağ tuşla ya da Shift ile sürükle.",
@@ -434,6 +457,11 @@ const fr: LakeStrings = {
     holes: ["Départ du sentier", "Mesas jumelles", "Pont de corde", "Plaine des virevoltants", "Ravin coudé", "Roue de chariot", "Ascension de la mesa", "Rivière à sec", "Arche de pierre", "Fourche du canyon", "Jardin de cactus", "Wagonnet de mine", "Le bol", "Lacets", "Bassin de sable", "Deux ponts", "Rochers dévalants", "Mesa du couchant"],
   },
   canyonTip: "Mesas du Canyon : d'immenses terrains sur des mesas de roche rouge, avec des tremplins, des ravins sans bordure, des ponts de corde, du gravier, des virevoltants et des wagonnets.",
+  frost: {
+    course: "Pic Gelé",
+    holes: ["Premières traces", "Slalom", "Crevasse", "Mare gelée", "Bosses", "Flocon", "Grand saut", "Avalanche", "Grotte de glace", "Télésièges jumeaux", "Forêt de pins", "Passage des luges", "Bol de glace", "Lacets", "Bassin de congères", "Champ de crevasses", "Allée des boules de neige", "Sommet"],
+  },
+  frostTip: "Pic Gelé : d'immenses terrains enneigés en haut de la montagne. La glace fait glisser la balle, les congères l'arrêtent et les tremplins la font voler au-dessus des crevasses.",
   fell: "Dans le ravin ! Retour au dernier endroit, plus un coup.",
   pan: "Glisse avec deux doigts pour te déplacer sur le parcours.",
   panDesk: "Glisse avec le clic droit ou avec Maj pour te déplacer sur le parcours.",
@@ -517,6 +545,11 @@ const de: LakeStrings = {
     holes: ["Pfadanfang", "Zwillings-Tafelberge", "Seilbrücke", "Steppenläufer-Ebene", "Knickschlucht", "Wagenrad", "Tafelberg-Aufstieg", "Trockenes Flussbett", "Steinbogen", "Canyon-Gabelung", "Kaktusgarten", "Grubenlore", "Die Schüssel", "Serpentinen", "Sandbecken", "Zwei Brücken", "Rollende Felsen", "Abendrot-Tafelberg"],
   },
   canyonTip: "Canyon-Tafelberge: riesige Felder auf roten Tafelbergen, mit Sprungschanzen, Abgründen ohne Bande, Seilbrücken, Kies, Steppenläufern und Grubenloren.",
+  frost: {
+    course: "Frostgipfel",
+    holes: ["Erste Spuren", "Slalom", "Gletscherspalte", "Gefrorener Teich", "Buckelpiste", "Schneeflocke", "Großer Sprung", "Lawine", "Eishöhle", "Doppellift", "Kiefernwald", "Schlittenkreuzung", "Eisschüssel", "Serpentinen", "Schneeverwehungen", "Spaltenfeld", "Schneeball-Gasse", "Gipfel"],
+  },
+  frostTip: "Frostgipfel: riesige verschneite Felder hoch oben am Berg. Auf Eis rutscht der Ball, Schneeverwehungen bremsen ihn, und Schanzen lassen ihn über Gletscherspalten fliegen.",
   fell: "Abgestürzt! Zurück zur letzten Stelle, plus ein Schlag.",
   pan: "Zieh mit zwei Fingern, um dich über den Platz zu bewegen.",
   panDesk: "Zieh mit der rechten Maustaste oder mit Umschalt, um dich über den Platz zu bewegen.",
@@ -600,6 +633,11 @@ const pl: LakeStrings = {
     holes: ["Początek szlaku", "Bliźniacze płaskowyże", "Most linowy", "Równina biegaczy stepowych", "Wąwóz z zakrętem", "Koło wozu", "Wspinaczka na płaskowyż", "Wyschnięta rzeka", "Kamienny łuk", "Rozwidlenie kanionu", "Ogród kaktusów", "Wagonik kopalniany", "Misa", "Serpentyny", "Piaskowa kotlina", "Dwa mosty", "Toczące się głazy", "Płaskowyż o zachodzie"],
   },
   canyonTip: "Kanionowe Płaskowyże: ogromne pola na płaskowyżach z czerwonej skały, ze skoczniami, przepaściami bez bandy, mostami linowymi, żwirem, biegaczami stepowymi i wagonikami.",
+  frost: {
+    course: "Mroźny Szczyt",
+    holes: ["Pierwsze ślady", "Slalom", "Szczelina", "Zamarznięty staw", "Muldy", "Płatek śniegu", "Wielki skok", "Lawina", "Lodowa jaskinia", "Bliźniacze wyciągi", "Sosnowy las", "Przejazd sanek", "Lodowa misa", "Serpentyny", "Kotlina zasp", "Pole szczelin", "Aleja śnieżek", "Szczyt"],
+  },
+  frostTip: "Mroźny Szczyt: ogromne ośnieżone pola wysoko w górach. Na lodzie piłka się ślizga, zaspy ją zatrzymują, a skocznie przerzucają ją nad szczelinami.",
   fell: "Spadła w przepaść! Wracasz na poprzednie miejsce, plus jedno uderzenie.",
   pan: "Przeciągnij dwoma palcami, żeby poruszać się po polu.",
   panDesk: "Przeciągnij prawym przyciskiem albo z Shiftem, żeby poruszać się po polu.",
@@ -683,6 +721,11 @@ const it: LakeStrings = {
     holes: ["Inizio del sentiero", "Altopiani gemelli", "Ponte di corda", "Piana dei cespugli rotolanti", "Gola a gomito", "Ruota di carro", "Salita all'altopiano", "Fiume secco", "Arco di pietra", "Bivio del canyon", "Giardino di cactus", "Carrello della miniera", "La conca", "Tornanti", "Bacino di sabbia", "Due ponti", "Massi rotolanti", "Altopiano al tramonto"],
   },
   canyonTip: "Altopiani del Canyon: campi enormi su altopiani di roccia rossa, con trampolini, burroni senza sponda, ponti di corda, ghiaia, cespugli rotolanti e carrelli.",
+  frost: {
+    course: "Picco Gelato",
+    holes: ["Prime tracce", "Slalom", "Crepaccio", "Stagno ghiacciato", "Gobbe", "Fiocco di neve", "Grande salto", "Valanga", "Grotta di ghiaccio", "Seggiovie gemelle", "Pineta", "Passaggio slitte", "Conca di ghiaccio", "Tornanti", "Conca dei cumuli di neve", "Campo di crepacci", "Viale delle palle di neve", "Vetta"],
+  },
+  frostTip: "Picco Gelato: campi innevati enormi in cima alla montagna. Il ghiaccio fa scivolare la pallina, i cumuli di neve la fermano e i trampolini la fanno volare sopra i crepacci.",
   fell: "Giù nel burrone! Torni dov'eri, con un colpo in più.",
   pan: "Trascina con due dita per muoverti sul percorso.",
   panDesk: "Trascina col tasto destro o con Maiusc per muoverti sul percorso.",

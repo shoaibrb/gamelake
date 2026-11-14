@@ -37,6 +37,8 @@ const SKY = "#bdeefa";
 const NIGHT = "#0b1030";
 /** Canyon Mesas: a warm, hazy late-afternoon sky. */
 const DUSK = "#f3c99a";
+/** Frost Peak: a cold, bright mountain sky. */
+const ALPINE = "#d6e7f5";
 
 export type BallView = {
   x: number;
@@ -154,6 +156,8 @@ export class LakeScene {
   private quality: number;
   /** Canyon Mesas' sky dome: it moves with the camera so it never comes close. */
   private skyDome: THREE.Mesh | null = null;
+  /** Frost Peak's falling snow: a cloud of flakes that follows the camera. */
+  private snow: { pts: THREE.Points; v: Float32Array } | null = null;
   /** How far the camera may pull back (big fields get more), and the area it may slide over. */
   maxDist = 32;
   private bounds = { x0: -40, x1: 40, y0: -20, y1: 400 };
@@ -161,7 +165,7 @@ export class LakeScene {
   constructor(canvas: HTMLCanvasElement, course: Hole[], opts: { low: boolean; theme?: Theme }) {
     this.course = course;
     this.theme = opts.theme ?? "lake";
-    this.maxDist = this.theme === "canyon" ? 64 : this.theme === "neon" ? 40 : 32;
+    this.maxDist = this.theme === "canyon" || this.theme === "frost" ? 64 : this.theme === "neon" ? 40 : 32;
     this.bounds = {
       x0: Math.min(...course.map((h) => h.minX)) - 6,
       x1: Math.max(...course.map((h) => h.maxX)) + 6,
@@ -169,7 +173,9 @@ export class LakeScene {
       y1: Math.max(...course.map((h) => h.maxY)) + 6,
     };
     const neon = this.theme === "neon";
-    const canyon = this.theme === "canyon";
+    const frost = this.theme === "frost";
+    // Canyon Mesas and Frost Peak share the big-field set-up (a floor far below, long views); their looks differ
+    const canyon = this.theme === "canyon" || frost;
     this.floorY = neon ? -5 : canyon ? -9 : WATER_Y;
     this.quality = 2;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: !opts.low, powerPreference: "high-performance" });
@@ -178,16 +184,18 @@ export class LakeScene {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.camera = new THREE.PerspectiveCamera(52, 1, 0.1, canyon ? 480 : 260);
     const sc = this.scene;
-    sc.background = new THREE.Color(neon ? NIGHT : canyon ? DUSK : SKY);
-    sc.fog = neon ? new THREE.Fog(NIGHT, 45, 150) : canyon ? new THREE.Fog(DUSK, 80, 300) : new THREE.Fog(SKY, 34, 95);
+    sc.background = new THREE.Color(neon ? NIGHT : frost ? ALPINE : canyon ? DUSK : SKY);
+    sc.fog = neon ? new THREE.Fog(NIGHT, 45, 150) : frost ? new THREE.Fog(ALPINE, 70, 280) : canyon ? new THREE.Fog(DUSK, 80, 300) : new THREE.Fog(SKY, 34, 95);
     sc.add(
       neon
         ? new THREE.HemisphereLight("#b9c8ff", "#1a1a3a", 1.6)
-        : canyon
-          ? new THREE.HemisphereLight("#fff1dc", "#a0583a", 1.35)
+        : frost
+          ? new THREE.HemisphereLight("#ffffff", "#7a9cc0", 1.45)
+          : canyon
+            ? new THREE.HemisphereLight("#fff1dc", "#a0583a", 1.35)
           : new THREE.HemisphereLight("#ffffff", "#2a8fb5", 1.55),
     );
-    this.sun = neon ? new THREE.DirectionalLight("#e6eeff", 2) : canyon ? new THREE.DirectionalLight("#ffe2b8", 2.4) : new THREE.DirectionalLight("#fff4e0", 2.3);
+    this.sun = neon ? new THREE.DirectionalLight("#e6eeff", 2) : frost ? new THREE.DirectionalLight("#fff6ee", 2.1) : canyon ? new THREE.DirectionalLight("#ffe2b8", 2.4) : new THREE.DirectionalLight("#fff4e0", 2.3);
     this.sun.castShadow = true;
     const sm = opts.low ? 1024 : 2048;
     this.sun.shadow.mapSize.set(sm, sm);
@@ -210,6 +218,7 @@ export class LakeScene {
     course.forEach((h, i) => this.buildHole(h, i));
     this.buildWalkways();
     if (neon) this.buildSkyline();
+    else if (frost) this.buildFrostScenery();
     else if (canyon) this.buildCanyonScenery();
     else this.buildScenery();
 
@@ -406,6 +415,7 @@ export class LakeScene {
     m.hub = m.white;
     if (this.theme === "neon") this.neonMaterials();
     if (this.theme === "canyon") this.canyonMaterials();
+    if (this.theme === "frost") this.frostMaterials();
   }
 
   /** Neon City: dark surfaces with quiet grid lines, soft-glowing edges (no bloom: easy on the eyes). */
@@ -540,7 +550,7 @@ export class LakeScene {
     }
     // the playing surface: a fine grid following the heights, cut to the inside of the rails
     // the wide fields of Neon City and Canyon Mesas are mostly flat: a coarser grid keeps the build quick on phones
-    const cell = this.theme === "neon" ? 0.45 : this.theme === "canyon" ? 0.5 : 0.3;
+    const cell = this.theme === "neon" ? 0.45 : this.theme === "canyon" || this.theme === "frost" ? 0.5 : 0.3;
     const nearCut = (cx: number, cy: number) =>
       (h.chasms ?? []).some((ch) => {
         const [ux, uy] = dirDeg(ch.deg ?? 0);
@@ -886,7 +896,7 @@ export class LakeScene {
       this.add(g);
       this.spinners.push({ sp, g, hi: index, k: sk });
     }
-    if (this.theme === "canyon") this.canyonHole(h, inner);
+    if (this.theme === "canyon" || this.theme === "frost") this.canyonHole(h, inner);
     // Neon City: a soft beam of light up from each cup, to find it across the big fields
     if (this.theme === "neon") {
       const beam = new THREE.Mesh(
@@ -1121,6 +1131,15 @@ export class LakeScene {
       mesh.receiveShadow = true;
       this.scene.add(mesh);
     }
+    // ice patches: glossy sheets, only the part inside the rails
+    for (const gv of h.ice ?? []) {
+      const [ux, uy] = dirDeg(gv.deg ?? 0);
+      const at = (u: number, n: number) => ({ X: Math.round((gv.x + ux * u - uy * n) * S), Y: Math.round((gv.y + uy * u + ux * n) * S) });
+      const rect = [at(-gv.hx, -gv.hy), at(gv.hx, -gv.hy), at(gv.hx, gv.hy), at(-gv.hx, gv.hy)];
+      const mesh = new THREE.Mesh(lifted(h, clip([rect], inner, ClipperLib.ClipType.ctIntersection), 0.004, 0.012), m.icePatch ?? m.gravel);
+      mesh.receiveShadow = true;
+      this.scene.add(mesh);
+    }
     // rope-plank bridges over the chasms: exactly the strips the physics leaves open
     for (const ch of h.chasms ?? []) {
       const [ux, uy] = dirDeg(ch.deg ?? 0);
@@ -1181,6 +1200,10 @@ export class LakeScene {
       const hh = heightAt(h, rk.x, rk.y);
       if (rk.cactus) {
         this.add(this.cactus(rk.x, rk.y, hh, rk.r / 0.42));
+        continue;
+      }
+      if (rk.skin === "pine" || rk.skin === "snowman") {
+        this.add(rk.skin === "pine" ? this.pine(rk.x, rk.y, hh, rk.r) : this.snowman(rk.x, rk.y, hh, rk.r));
         continue;
       }
       const tall = 1.1 + rk.r * 0.5;
@@ -1248,11 +1271,35 @@ export class LakeScene {
         spin.add(shell);
       }
       lift = r;
-    } else if (mv.skin === "boulder") {
+    } else if (mv.skin === "boulder" || mv.skin === "snowball") {
       const r = Math.max(mv.hx, mv.hy);
-      const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 1), m.boulder);
+      const rock = new THREE.Mesh(mv.skin === "snowball" ? new THREE.IcosahedronGeometry(r, 2) : new THREE.DodecahedronGeometry(r, 1), mv.skin === "snowball" ? m.snowball : m.boulder);
       spin.add(rock);
       lift = r;
+    } else if (mv.skin === "sled") {
+      // a wooden sled: its deck is exactly the physics' box, on two curled runners
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(mv.hx * 2, 0.1, mv.hy * 2), m.wood);
+      deck.position.y = 0.3;
+      g.add(deck);
+      for (let k = -2; k <= 2; k++) {
+        const slat = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.102, mv.hy * 2 + 0.01), m.sledRed);
+        slat.position.set((k * mv.hx) / 2.6, 0.3, 0);
+        g.add(slat);
+      }
+      for (const sz of [-1, 1]) {
+        const run = new THREE.Mesh(new THREE.BoxGeometry(mv.hx * 2 + 0.1, 0.05, 0.06), m.iron);
+        run.position.set(0, 0.04, sz * (mv.hy - 0.08));
+        const curl = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.03, 6, 12, Math.PI), m.iron);
+        curl.position.set(mv.hx + 0.05, 0.2, sz * (mv.hy - 0.08));
+        curl.rotation.z = -Math.PI / 2;
+        for (const sx of [-0.6, 0.6]) {
+          const leg = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.26, 0.05), m.iron);
+          leg.position.set(sx * mv.hx, 0.17, sz * (mv.hy - 0.08));
+          g.add(leg);
+        }
+        g.add(run, curl);
+      }
+      lift = 0;
     } else {
       // a mine cart: body exactly the physics' box, on four little wheels, with ore heaped on top
       const body = new THREE.Mesh(new THREE.BoxGeometry(mv.hx * 2, 0.5, mv.hy * 2), m.wood);
@@ -1298,7 +1345,7 @@ export class LakeScene {
     holder.add(g);
     g.rotation.y = Math.atan2(mv.b.y - mv.a.y, mv.b.x - mv.a.x);
     this.add(holder);
-    this.movers.push({ m: mv, mesh: holder, h: lift, hi: index, k, hole: h, roll: mv.skin === "cart" ? undefined : spin });
+    this.movers.push({ m: mv, mesh: holder, h: lift, hi: index, k, hole: h, roll: mv.skin === "cart" || mv.skin === "sled" ? undefined : spin });
   }
 
   /** Canyon Mesas' surroundings: a sandy canyon floor, big mesas far off on both sides, cacti and boulders below. */
@@ -1365,6 +1412,221 @@ export class LakeScene {
     sun.position.copy(W3(160, (y0 + y1) / 2 + 300, 60));
     sun.lookAt(W3(0, (y0 + y1) / 2, 0));
     this.scene.add(sun);
+  }
+
+  /** Frost Peak: groomed snow fairways with a corduroy stripe, icy rails, blue-grey rock cliffs, snowy valley below. */
+  private frostMaterials() {
+    this.canyonMaterials();
+    const m = this.mats;
+    const floor = canvasTex(256, 256, (g) => {
+      // the valley far below lies in blue shade, so the sunlit fairways stand out against it
+      g.fillStyle = "#a9bfd6";
+      g.fillRect(0, 0, 256, 256);
+      const r = rnd(7);
+      for (let i = 0; i < 60; i++) {
+        g.fillStyle = r() < 0.6 ? "rgba(80,110,150,.18)" : "rgba(235,243,252,.35)";
+        g.beginPath();
+        g.ellipse(r() * 256, r() * 256, 12 + r() * 40, 4 + r() * 12, r() * 3, 0, 7);
+        g.fill();
+      }
+    });
+    m.water = new THREE.MeshStandardMaterial({ map: floor, roughness: 1 });
+    const corduroy = canvasTex(64, 64, (g) => {
+      g.fillStyle = "#e6f0f9";
+      g.fillRect(0, 0, 64, 64);
+      g.fillStyle = "#d6e5f2";
+      g.fillRect(0, 0, 32, 64);
+      g.fillStyle = "rgba(255,255,255,.55)";
+      for (let x = 0; x < 64; x += 4) g.fillRect(x, 0, 1, 64);
+    });
+    corduroy.repeat.set(0.25, 0.25);
+    m.felt = new THREE.MeshStandardMaterial({ map: corduroy, roughness: 0.85, vertexColors: true });
+    const strata = canvasTex(64, 256, (g) => {
+      const bands = ["#6b7c8f", "#7d8ea1", "#5d6d80", "#8a9bad", "#71839a", "#566476"];
+      let y = 0;
+      const r = rnd(4);
+      while (y < 256) {
+        const hgt = 10 + r() * 30;
+        g.fillStyle = bands[Math.floor(r() * bands.length)];
+        g.fillRect(0, y, 64, hgt);
+        g.fillStyle = "rgba(255,255,255,.35)";
+        g.fillRect(0, y, 64, 3);
+        y += hgt;
+      }
+    });
+    m.base = new THREE.MeshStandardMaterial({ map: strata, roughness: 0.95 });
+    m.rail = new THREE.MeshStandardMaterial({ color: "#f7fbff", roughness: 0.55 });
+    m.sand = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 1, emissive: "#ffffff", emissiveIntensity: 0.08, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+    m.icePatch = new THREE.MeshStandardMaterial({
+      color: "#9fd6f2",
+      roughness: 0.08,
+      metalness: 0.15,
+      transparent: true,
+      opacity: 0.85,
+      polygonOffset: true,
+      polygonOffsetFactor: -4,
+      polygonOffsetUnits: -4,
+    });
+    m.pillar = new THREE.MeshStandardMaterial({ color: "#a8dcf5", roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.88, flatShading: true });
+    m.pillarTop = new THREE.MeshStandardMaterial({ color: "#e6f6ff", roughness: 0.2, flatShading: true });
+    m.post = new THREE.MeshStandardMaterial({ color: "#f4f8ff", roughness: 0.6 });
+    m.postRing = new THREE.MeshStandardMaterial({ color: "#2f8fd6", roughness: 0.4 });
+    m.block = new THREE.MeshStandardMaterial({ color: "#f2f7fc", roughness: 0.9 });
+    m.blockTop = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.8 });
+    m.spin = new THREE.MeshStandardMaterial({ color: "#7cc8f0", roughness: 0.2, metalness: 0.2, emissive: "#2a6f9a", emissiveIntensity: 0.25 });
+    m.hub = new THREE.MeshStandardMaterial({ color: "#e6f6ff", roughness: 0.3 });
+    m.tee = new THREE.MeshStandardMaterial({ color: "#2f8fd6", roughness: 0.8 });
+    m.snowball = new THREE.MeshStandardMaterial({ color: "#f7fbff", roughness: 0.9 });
+    m.sledRed = new THREE.MeshStandardMaterial({ color: "#d9483b", roughness: 0.6 });
+    m.pine = new THREE.MeshStandardMaterial({ color: "#2f6a4f", roughness: 0.85, flatShading: true });
+    m.pineSnow = new THREE.MeshStandardMaterial({ color: "#f4f9ff", roughness: 0.9, flatShading: true });
+    m.trunk = new THREE.MeshStandardMaterial({ color: "#6b4a2e", roughness: 0.9 });
+    m.carrot = new THREE.MeshStandardMaterial({ color: "#ff8a2c", roughness: 0.6 });
+    m.coal = new THREE.MeshStandardMaterial({ color: "#26303a", roughness: 0.6 });
+  }
+
+  /** A snowy pine: its trunk is the physics' circle at the foot; the branches spread above the ball. */
+  private pine(x: number, y: number, hh: number, r: number, s = 1): THREE.Group {
+    const g = new THREE.Group();
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.75, r, 0.7 * s, 10), this.mats.trunk);
+    trunk.position.y = 0.35 * s;
+    g.add(trunk);
+    for (let k = 0; k < 3; k++) {
+      const rad = (1.25 - k * 0.32) * s;
+      const tier = new THREE.Mesh(new THREE.ConeGeometry(rad, 1.1 * s, 8), this.mats.pine);
+      tier.position.y = (1.05 + k * 0.62) * s;
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(rad * 0.62, 0.45 * s, 8), this.mats.pineSnow);
+      cap.position.y = tier.position.y + 0.38 * s;
+      g.add(tier, cap);
+    }
+    g.rotation.y = (x * 5 + y * 3) % 6;
+    g.position.copy(W3(x, y, hh));
+    return g;
+  }
+
+  /** A snowman: the bottom ball is the physics' circle. */
+  private snowman(x: number, y: number, hh: number, r: number): THREE.Group {
+    const g = new THREE.Group();
+    const m = this.mats;
+    const b1 = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 12), m.snowball);
+    b1.position.y = r * 0.85;
+    const b2 = new THREE.Mesh(new THREE.SphereGeometry(r * 0.7, 16, 10), m.snowball);
+    b2.position.y = r * 1.95;
+    const b3 = new THREE.Mesh(new THREE.SphereGeometry(r * 0.5, 16, 10), m.snowball);
+    b3.position.y = r * 2.75;
+    const nose = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.3, 8), m.carrot);
+    nose.rotation.z = -Math.PI / 2;
+    nose.position.set(r * 0.55, r * 2.75, 0);
+    g.add(b1, b2, b3, nose);
+    for (const sz of [-1, 1]) {
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 6), m.coal);
+      eye.position.set(r * 0.42, r * 2.9, sz * r * 0.18);
+      g.add(eye);
+    }
+    for (let k = 0; k < 3; k++) {
+      const btn = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), m.coal);
+      btn.position.set(r * 0.68, r * (1.75 + k * 0.22), 0);
+      g.add(btn);
+    }
+    g.rotation.y = -Math.PI / 2 + ((x * 3) % 1.2) - 0.6;
+    g.position.copy(W3(x, y, hh));
+    return g;
+  }
+
+  /** Frost Peak's surroundings: a snowy valley far below, big white peaks all round, pines, and falling snow. */
+  private buildFrostScenery() {
+    const r = rnd(21);
+    const minX = Math.min(...this.course.map((h) => h.minX));
+    const maxX = Math.max(...this.course.map((h) => h.maxX));
+    const y0 = this.course[0].minY - 60;
+    const y1 = this.course[this.course.length - 1].maxY + 120;
+    const rockMat = new THREE.MeshStandardMaterial({ color: "#7d8ea1", roughness: 0.95, flatShading: true });
+    const capMat = new THREE.MeshStandardMaterial({ color: "#f8fbff", roughness: 0.9, flatShading: true });
+    const free = (x: number, y: number, rad: number) =>
+      this.course.every((h) => x < h.minX - rad || x > h.maxX + rad || y < h.minY - rad || y > h.maxY + rad || nearest(h, x, y).d > rad);
+    // peaks far off, never near the course: a rock cone with a snow cap
+    for (let y = y0; y < y1; y += 40 + r() * 30)
+      for (const side of [-1, 1]) {
+        const rad = 18 + r() * 22;
+        const x = side < 0 ? minX - 50 - rad - r() * 80 : maxX + 50 + rad + r() * 80;
+        const tall = 35 + r() * 45;
+        const g = new THREE.Group();
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(rad, tall, 7 + Math.floor(r() * 3), 3), rockMat);
+        cone.position.y = tall / 2;
+        const cap = new THREE.Mesh(new THREE.ConeGeometry(rad * 0.42, tall * 0.42, 7), capMat);
+        cap.position.y = tall - tall * 0.21 + 0.2;
+        g.add(cone, cap);
+        g.rotation.y = r() * 3;
+        g.position.copy(W3(x, y + r() * 20, this.floorY));
+        this.scene.add(g);
+      }
+    // pines on the valley floor
+    for (let y = y0 + 20; y < y1 - 40; y += 8)
+      for (let k = 0; k < 2; k++) {
+        const x = minX - 30 + r() * (maxX - minX + 60);
+        const yy = y + r() * 5;
+        if (!free(x, yy, 4)) continue;
+        this.scene.add(this.pine(x, yy, this.floorY, 0.5, 1.2 + r() * 1.2));
+      }
+    // the sky: deep blue overhead to pale at the horizon
+    const sky = new THREE.Mesh(
+      new THREE.SphereGeometry(440, 24, 12),
+      new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        depthWrite: false,
+        fog: false,
+        uniforms: { top: { value: new THREE.Color("#3f86c9") }, bottom: { value: new THREE.Color(ALPINE) } },
+        vertexShader: "varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+        fragmentShader: "uniform vec3 top; uniform vec3 bottom; varying vec3 vP; void main(){ float t = clamp(vP.y * 2.0, 0.0, 1.0); gl_FragColor = vec4(mix(bottom, top, t), 1.0); }",
+      }),
+    );
+    sky.renderOrder = -1;
+    this.skyDome = sky;
+    this.scene.add(sky);
+    // falling snow round the camera
+    const N = this.quality > 0 ? 700 : 300;
+    const pos = new Float32Array(N * 3);
+    const v = new Float32Array(N);
+    for (let i = 0; i < N; i++) {
+      pos[i * 3] = (r() - 0.5) * 60;
+      pos[i * 3 + 1] = r() * 30;
+      pos[i * 3 + 2] = (r() - 0.5) * 60;
+      v[i] = 0.6 + r() * 0.8;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    const flake = canvasTex(
+      32,
+      32,
+      (c) => {
+        const gr = c.createRadialGradient(16, 16, 0, 16, 16, 16);
+        gr.addColorStop(0, "rgba(255,255,255,1)");
+        gr.addColorStop(1, "rgba(255,255,255,0)");
+        c.fillStyle = gr;
+        c.fillRect(0, 0, 32, 32);
+      },
+      false,
+    );
+    this.disposables.push(flake);
+    const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.16, map: flake, transparent: true, depthWrite: false, opacity: 0.9 }));
+    pts.frustumCulled = false;
+    this.scene.add(pts);
+    this.snow = { pts, v };
+  }
+
+  private stepSnow(dt: number) {
+    const sn = this.snow!;
+    const pos = sn.pts.geometry.attributes.position as THREE.BufferAttribute;
+    const a = pos.array as Float32Array;
+    const t = performance.now() / 1000;
+    for (let i = 0; i < sn.v.length; i++) {
+      a[i * 3 + 1] -= sn.v[i] * dt;
+      a[i * 3] += Math.sin(t * 0.7 + i) * 0.15 * dt;
+      if (a[i * 3 + 1] < -2) a[i * 3 + 1] += 32;
+    }
+    pos.needsUpdate = true;
+    // the cloud stays round where the camera looks
+    sn.pts.position.set(this.camNow.tx, 0, -this.camNow.ty);
   }
 
   private buildScenery() {
@@ -1549,6 +1811,7 @@ export class LakeScene {
     if (!this.fx) return;
     dt = Math.min(0.05, Math.max(0, dt));
     const f = this.fx;
+    if (this.snow) this.stepSnow(dt);
     for (const st of this.ballFx) if (st) st.trail = Math.max(0, st.trail - dt);
     for (const pf of this.postFx) {
       pf.cool = Math.max(0, pf.cool - dt);
@@ -1801,7 +2064,7 @@ export class LakeScene {
         b.rotation.y = now / 700;
         b.rotation.x = 0.4 + Math.sin(now / 900) * 0.15;
       }
-    if (this.theme !== "canyon") {
+    if (this.theme !== "canyon" && this.theme !== "frost") {
       const wm = (this.mats.water as THREE.MeshStandardMaterial).map!;
       wm.offset.x = (now / 90000) % 1;
       wm.offset.y = (now / 140000) % 1;

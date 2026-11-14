@@ -411,11 +411,15 @@
 /* the course switch under the game */
 .courses {
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100%;
   gap: 4px;
   padding: 3px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.07);
 }
+
 .courseBtn {
   border: 0;
   border-radius: 999px;
@@ -437,4 +441,14 @@
 }
 .courseOn:hover {
   color: #102a33;
+}
+/* four courses on a phone: smaller chips, and two rows if they still don't fit */
+@media (max-width: 480px) {
+  .courses {
+    border-radius: 18px;
+  }
+  .courseBtn {
+    padding: 6px 9px;
+    font-size: 12px;
+  }
 }
