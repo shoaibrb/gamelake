@@ -68,6 +68,8 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   const [waitLeft, setWaitLeft] = useState<number | null>(null);
   /** Quick match with Hops switched off: nobody came in time; the player picks what next. */
   const [waitedOut, setWaitedOut] = useState(false);
+  /** Quick match with Hops on found nobody: Hops takes the seat (shown for a moment, then the game starts vs Hops). */
+  const [hopsTook, setHopsTook] = useState(false);
   /** Local clock minus server clock, so countdowns line up. */
   const skew = useRef(0);
 
@@ -213,8 +215,14 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
                 setWaitedOut(true);
                 return;
               }
-              reset();
-              cb.current.onNoOpponent?.();
+              // say so before the game starts against Hops, so it doesn't look like nothing happened
+              setWaitLeft(null);
+              setHopsTook(true);
+              setTimeout(() => {
+                setHopsTook(false);
+                reset();
+                cb.current.onNoOpponent?.();
+              }, 2200);
             }
           }, 1000);
         }
@@ -313,6 +321,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     connected,
     waitLeft,
     waitedOut,
+    hopsTook,
     playHopsInstead,
     isQuick: quick.current,
     inviteUrl,

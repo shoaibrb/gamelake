@@ -13,6 +13,8 @@ export type OnlineStrings = {
   looking: string;
   lookingBody: (s: number) => string;
   hopSits: string;
+  /** Quick match found nobody and Hops is taking the seat. */
+  hopsTookTitle: string;
   inviteTitle: string;
   inviteBody: string;
   copy: string;
@@ -146,6 +148,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Looking for a player…",
     lookingBody: (s) => `If nobody turns up in ${s}s, Hops takes the seat.`,
     hopSits: "Nobody's free right now, so I'll take the seat!",
+    hopsTookTitle: "Hops is taking the seat",
     inviteTitle: "Invite a friend",
     inviteBody: "Send them the link, or tell them the code. The game starts as soon as they join.",
     copy: "Copy link",
@@ -263,6 +266,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Buscando un jugador…",
     lookingBody: (s) => `Si nadie aparece en ${s} s, Hops ocupa el asiento.`,
     hopSits: "¡Ahora no hay nadie libre, así que juego yo!",
+    hopsTookTitle: "Hops ocupa el asiento",
     inviteTitle: "Invita a un amigo",
     inviteBody: "Envíale el enlace o dile el código. La partida empieza en cuanto se una.",
     copy: "Copiar enlace",
@@ -380,6 +384,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Procurando um jogador…",
     lookingBody: (s) => `Se ninguém aparecer em ${s} s, o Hops assume o lugar.`,
     hopSits: "Ninguém está livre agora, então eu jogo!",
+    hopsTookTitle: "O Hops vai ocupar o lugar",
     inviteTitle: "Convide um amigo",
     inviteBody: "Envie o link ou diga o código. A partida começa assim que ele entrar.",
     copy: "Copiar link",
@@ -497,6 +502,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Oyuncu aranıyor…",
     lookingBody: (s) => `${s} saniye içinde kimse gelmezse yerine Hops oturur.`,
     hopSits: "Şu an kimse boşta değil, ben oynuyorum!",
+    hopsTookTitle: "Koltuğa Hops oturuyor",
     inviteTitle: "Arkadaşını davet et",
     inviteBody: "Bağlantıyı gönder ya da kodu söyle. Katıldığı anda oyun başlar.",
     copy: "Bağlantıyı kopyala",
@@ -614,6 +620,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Recherche d'un joueur…",
     lookingBody: (s) => `Si personne n'arrive dans ${s} s, Hops prend la place.`,
     hopSits: "Personne n'est libre pour l'instant, alors je joue !",
+    hopsTookTitle: "Hops prend la place",
     inviteTitle: "Invitez un ami",
     inviteBody: "Envoyez-lui le lien ou donnez-lui le code. La partie commence dès qu'il vous rejoint.",
     copy: "Copier le lien",
@@ -731,6 +738,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Suche einen Mitspieler…",
     lookingBody: (s) => `Wenn in ${s} s niemand kommt, übernimmt Hops den Platz.`,
     hopSits: "Gerade ist niemand frei, also spiele ich!",
+    hopsTookTitle: "Hops übernimmt den Platz",
     inviteTitle: "Freund einladen",
     inviteBody: "Schick den Link oder sag den Code. Das Spiel startet, sobald dein Freund beitritt.",
     copy: "Link kopieren",
@@ -848,6 +856,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Cerco un giocatore…",
     lookingBody: (s) => `Se nessuno arriva entro ${s} s, Hops prende il posto.`,
     hopSits: "Non c’è nessuno libero adesso, mi siedo io!",
+    hopsTookTitle: "Hops prende il posto",
     inviteTitle: "Invita un amico",
     inviteBody: "Mandagli il link o digli il codice. La partita parte appena entra.",
     copy: "Copia link",
@@ -965,6 +974,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Szukam gracza…",
     lookingBody: (s) => `Jeśli nikt się nie pojawi w ciągu ${s} s, Hops zajmie miejsce.`,
     hopSits: "Nikogo nie ma, więc siadam do stołu!",
+    hopsTookTitle: "Hops zajmuje miejsce",
     inviteTitle: "Zaproś znajomego",
     inviteBody: "Wyślij znajomemu link albo podaj kod. Gra zacznie się, gdy tylko dołączy.",
     copy: "Kopiuj link",
