@@ -117,7 +117,7 @@ export type Runner = {
   /** Lane to step into once a crash is over. */
   pending: number | null;
   /** What the body is doing, for the animation: 'crash' | 'trip' | 'bumped' | 'fall' and when it started. */
-  anim: { k: string; t: number; dur?: number } | null;
+  anim: { k: string; t: number; dur?: number; side?: number } | null;
   /** Sideways push from a bump (-1/1) for the stagger. */
   push: number;
   /** Missed the turn: running straight on across the corner square towards the wall. */
@@ -504,7 +504,8 @@ export class Race {
     r.pushing = o.id;
     o.pushedBy = r.id;
     o.counterT = PUSH_WINDOW;
-    r.anim = { k: "push", t: this.t };
+    // side: which way the hands go (−1 left lane, +1 right lane, 0 the runner straight ahead)
+    r.anim = { k: "push", t: this.t, side: Math.sign(o.lane - r.lane) };
     o.ev = { t: this.t, text: `${r.name} is pushing you, counter!` };
   }
   /** The pushed runner reacts in time: elbows the pusher, who goes down. */

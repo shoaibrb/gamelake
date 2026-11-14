@@ -1235,7 +1235,7 @@ export type Gait = { s: number; D: number; Z0: number; k: number; bx: number };
 export function gaitFor(speed: number): Gait {
   const k = Math.max(0, Math.min(1, (speed - 5) / 8));
   // stance share of the cycle shrinks and the ground stride lengthens as the runner speeds up (jog → sprint)
-  return { s: 0.32 - 0.1 * k, D: 0.85 + 0.2 * k, Z0: 0.4, k, bx: -(0.1 + 0.09 * k) };
+  return { s: 0.32 - 0.1 * k, D: 0.85 + 0.2 * k, Z0: 0.4, k, bx: -(0.17 + 0.1 * k) };
 }
 /** Steps per second follow from the speed: one stance covers D metres of roof. */
 export const cycleHz = (speed: number, g: Gait) => Math.max(1.1, Math.min(3.4, (speed * g.s) / g.D));
@@ -1244,6 +1244,18 @@ const LT = Math.hypot(JOINTS.knee[0] - JOINTS.hip[0], JOINTS.hip[1] - JOINTS.kne
 const LS = Math.hypot(JOINTS.ankle[0] - JOINTS.knee[0], JOINTS.knee[1] - JOINTS.ankle[1]);
 const ANK = JOINTS.ankle[1];
 const smooth = (x: number) => { const t = Math.max(0, Math.min(1, x)); return t * t * (3 - 2 * t); };
+/** Getting up off your back: key poses (body lean bx / height by, chest tx, legs, arms) and how long it takes. */
+type Pose = Record<"bx" | "by" | "byaw" | "tx" | "lL" | "lR" | "kL" | "kR" | "aL" | "aR" | "eL" | "eR" | "azL" | "azR", number>;
+const GETUP = 0.85;
+const STAND: Pose = { bx: -0.1, by: 0, byaw: 0, tx: -0.2, lL: 0, lR: 0, kL: -0.1, kR: -0.1, aL: 0, aR: 0, eL: 0.6, eR: 0.6, azL: -0.1, azR: 0.1 };
+const LIE: Pose = { bx: 1.45, by: 0.2, byaw: 0, tx: 0.1, lL: 0.35, lR: 0.15, kL: -0.3, kR: -0.2, aL: -1.9, aR: -1.6, eL: 0.3, eR: 0.3, azL: -0.9, azR: 0.9 };
+// sitting up: hips on the roof, knees bent with the feet flat, chest curled forward, hands pushing behind
+const SIT: Pose = { bx: 0.35, by: -0.78, byaw: 0, tx: -0.55, lL: 1.1, lR: 1.15, kL: -1.7, kR: -1.6, aL: -0.9, aR: -0.85, eL: 0.2, eR: 0.2, azL: -0.3, azR: 0.3 };
+// turned onto the left knee (shin flat behind), right foot planted in front, right hand on the knee, left on the roof
+const KNEEL: Pose = { bx: -0.25, by: -0.41, byaw: 0.35, tx: -0.35, lL: 0.25, lR: 1.45, kL: -1.75, kR: -1.6, aL: 0.45, aR: 0.9, eL: 0.3, eR: 1.0, azL: -0.2, azR: 0.1 };
+// pushing up through the front leg, already leaning into the run
+const RISE: Pose = { bx: -0.22, by: -0.12, byaw: 0.08, tx: -0.3, lL: 0.45, lR: 0.85, kL: -0.9, kR: -0.8, aL: 0.4, aR: -0.3, eL: 1.2, eR: 1.2, azL: -0.1, azR: 0.1 };
+const blendPose = (a: Pose, b: Pose, t: number) => Object.fromEntries((Object.keys(a) as (keyof Pose)[]).map((k) => [k, a[k] + (b[k] - a[k]) * t])) as Pose;
 /** Where the ankle is (forward of the hip, height above the roof) and how the foot is pitched (− = toes down). */
 function footAt(u: number, g: Gait): [number, number, number] {
   const lift = 0.85, TF = 0.27, TD = ANK; // toe: 0.27 m ahead of the ankle, on the sole
@@ -1401,7 +1413,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       // chest height, back until the elbow is behind the body, elbows bent at about 90° all the way; the chest
       // turns a little against the hips; knees track straight ahead (no waddle)
       Object.assign(T, {
-        bx: gait.bx, by: bob, bz: 0, byaw: 0, tx: -0.2, ty: (L[0] - R[0]) * 0.12,
+        bx: gait.bx, by: bob, bz: 0, byaw: 0, tx: -0.27 - 0.05 * gait.k, ty: (L[0] - R[0]) * 0.12,
         lL: L[0], kL: L[1], lR: R[0], kR: R[1], fL: L[2], fR: R[2], lzL: 0.07, lzR: -0.07,
         aL: 0.05 + R[0] * (R[0] > 0 ? 1.15 : 1.9), aR: 0.05 + L[0] * (L[0] > 0 ? 1.15 : 1.9), eL: 1.4 + Math.max(0, R[0]) * 0.35, eR: 1.4 + Math.max(0, L[0]) * 0.35, azL: 0.06, azR: -0.06,
       });
@@ -1431,16 +1443,17 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         const w = Math.sin(W.t * 16);
         Object.assign(T, { bx: -0.3 - fallT * 1.4, bz: 0.25 * w, tx: 0, lL: 0.9 + w * 0.5, lR: -0.5 - w * 0.5, kL: -0.9, kR: -0.5, aL: -2.7 + w * 0.6, aR: -2.4 - w * 0.6, eL: 0.2, eR: 0.2, azL: -0.7, azR: 0.7 });
       } else if (k === "down" && tAnim < (r.anim?.dur ?? 1.2)) {
-        // knocked flat on the back, lies there a moment, then gets up
-        const dur = r.anim?.dur ?? 1.2;
-        const fallQ = Math.min(1, tAnim / 0.32), upQ = Math.max(0, (tAnim - (dur - 0.55)) / 0.55);
-        const q = fallQ * (1 - upQ);
-        const kneel = upQ > 0 && upQ < 1 ? Math.sin(upQ * Math.PI) : 0;
-        Object.assign(T, {
-          bx: 1.45 * q - 0.5 * kneel, by: 0.2 * q - 0.15 * kneel, bz: 0, tx: 0.1 * q,
-          lL: 0.35 * q + 1.2 * kneel, lR: 0.15 * q + 0.2 * kneel, kL: -0.3 * q - 1.6 * kneel, kR: -0.2 * q - 0.6 * kneel,
-          aL: -1.9 * q + 1.0 * kneel, aR: -1.6 * q + 0.8 * kneel, eL: 0.3, eR: 0.3, azL: -0.9 * q, azR: 0.9 * q,
-        });
+        // knocked flat on the back; then gets up the way a person does in the same time: sits up with the knees
+        // bent and the hands pushing behind, turns onto one knee with a hand on the other knee, and rises
+        const dur = r.anim?.dur ?? 1.2, up0 = dur - GETUP;
+        if (tAnim < up0) {
+          const q = Math.min(1, tAnim / 0.32);
+          Object.assign(T, blendPose(STAND, LIE, smooth(q)));
+        } else {
+          const g = (tAnim - up0) / GETUP;
+          const P = g < 0.35 ? blendPose(LIE, SIT, smooth(g / 0.35)) : g < 0.65 ? blendPose(SIT, KNEEL, smooth((g - 0.35) / 0.3)) : blendPose(KNEEL, RISE, smooth((g - 0.65) / 0.35));
+          Object.assign(T, P);
+        }
       } else if (r.slip > 0) {
         // on ice: arms windmilling, wobbling, feet skating apart
         const w = W.t * 13;
@@ -1456,9 +1469,33 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
           ? { bx: -0.35, tx: -0.45, ty: 0, lL: 1.75, lR: 1.65, kL: -2.25, kR: -2.2, lzL: 0.04, lzR: -0.04, aL: 1.15, aR: 1.15, eL: 1.6, eR: 1.6, azL: 0.35, azR: -0.35 }
           : { bx: -0.05, tx: -0.2, ty: 0, lL: 0.9, lR: 0.55, kL: -1.0, kR: -0.8, lzL: 0.08, lzR: -0.08, aL: 0.9, aR: 0.9, eL: 1.0, eR: 1.0, azL: -0.25, azR: 0.25 });
       } else if (k === "push" && tAnim < 0.5) {
-        // shoving with both hands, stepping into it
-        const q = Math.sin(Math.min(1, tAnim / 0.25) * Math.PI * 0.5);
-        Object.assign(T, { bx: -0.3 * q, aL: 1.7 * q, aR: 1.7 * q, eL: 0.1, eR: 0.1, lL: 0.7 * q, lR: -0.4 * q, kL: -0.5 * q, azL: 0.25 * q, azR: -0.25 * q });
+        // a quick gather (hands pulled in), then both hands thrust out at the other runner and the body goes with
+        // them: beside you = arms reach out to that side, the chest turns and tilts into it; ahead = arms straight
+        // out in front, leaning forward into the shove. The legs keep running.
+        const side = r.anim?.side ?? 0;
+        const gather = smooth(tAnim / 0.1) * (1 - smooth((tAnim - 0.1) / 0.08));
+        const q = smooth((tAnim - 0.1) / 0.1) * (1 - smooth((tAnim - 0.36) / 0.14));
+        // arm swings are measured from the leaning chest: add the lean back so "straight out" is level with the roof
+        if (side === 0) {
+          const bx = T.bx - 0.3 * q, tx = -0.27 - 0.3 * q + 0.1 * gather, lev = 1.55 - (bx + tx) * q;
+          Object.assign(T, {
+            bx, tx, ty: 0,
+            aL: 0.5 * gather + lev * q, aR: 0.5 * gather + lev * q, eL: 1.7 * gather + 0.06 * q, eR: 1.7 * gather + 0.06 * q,
+            azL: 0.12 * q, azR: -0.12 * q,
+          });
+        } else {
+          // side +1 = to the right (+x): the near arm goes straight out to that side, the far arm sweeps across the
+          // chest to push too; the upper body tilts and turns into the shove
+          const bx = T.bx - 0.05 * q, tx = -0.27 - 0.08 * q, lev = -(bx + tx) * q;
+          const nearA = 0.3 * gather + (0.25 + lev) * q, nearZ = 0.35 * gather + 1.4 * q;
+          const farA = 0.6 * gather + (1.3 + lev) * q, farZ = 0.7 * q;
+          Object.assign(T, {
+            bx, tx, bz: -0.38 * q * side, ty: -0.5 * q * side,
+            aR: side > 0 ? nearA : farA, azR: side > 0 ? nearZ : -farZ,
+            aL: side > 0 ? farA : nearA, azL: side > 0 ? farZ : -nearZ,
+            eL: 1.4 * gather + 0.1 * q, eR: 1.4 * gather + 0.1 * q,
+          });
+        }
       } else if (k === "elbow" && tAnim < 0.45) {
         // counter: a sharp elbow back at the pusher
         const q = Math.sin((tAnim / 0.45) * Math.PI);
@@ -1532,7 +1569,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         Vj.tx += 8 * hard;
         if (r.anim.k === "launch") W.puff(p.x, fallY + 0.1, p.z, "#c8f53b");
       }
-      const floppy = falling || r.slip > 0 || k === "down" || (k === "bumped" && tAnim < 0.6) || r.grabbedBy >= 0 || r.pushedBy >= 0;
+      const floppy = falling || r.slip > 0 || (k === "down" && tAnim < (r.anim?.dur ?? 1.2) - GETUP) || (k === "bumped" && tAnim < 0.6) || r.grabbedBy >= 0 || r.pushedBy >= 0;
       const running = moving && !floppy && r.y <= 0.05 && !sliding && !r.anim?.k?.match(/push|elbow|lob|throw|shove/);
       const kS = floppy ? 70 : running ? 900 : 260, cS = 2 * Math.sqrt(kS) * (floppy ? 0.45 : 0.85);
       const n = dt > 1 / 50 ? 2 : 1, h = Math.min(dt, 1 / 30) / n;
