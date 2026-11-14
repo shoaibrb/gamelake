@@ -13,7 +13,7 @@ const POWER_ICON: Record<Power, string> = { shield: "🛡️", spring: "🦘", t
 type Hud = {
   dist: number; place: number; of: number; coins: number; power: Power | null; target: string | null; targetTrapped: boolean;
   trapped: boolean; wriggle: number; out: boolean; flock: number; board: { name: string; color: string; out: boolean; trapped: boolean; shield: boolean }[];
-  feed: { text: string; color: string; age: number }[]; turn: "L" | "R" | null; ev: string | null; over: boolean; sport: number; t: number; fallen: boolean;
+  feed: { text: string; color: string; age: number }[]; reach: string | null; grabbing: string | null; grabbedBy: string | null; breakTaps: number; turn: "L" | "R" | null; ev: string | null; over: boolean; sport: number; t: number; fallen: boolean;
 };
 
 export default function RooftopRush() {
@@ -86,6 +86,8 @@ export default function RooftopRush() {
           board: [...r.runners].sort((a, b) => a.place - b.place).map((x) => ({ name: x.name, color: x.color, out: x.out, trapped: x.trapped > 0, shield: x.shield > 0 })),
           feed: r.feed.filter((f) => r.t - f.t < 3.5 && (!/ bumped /.test(f.text) || f.text.includes("You"))).slice(-3).map((f) => ({ text: f.text, color: f.color, age: r.t - f.t })),
           turn: !me.turned && me.d > s0.len - 16 && me.d < s0.len + 1 ? s0.turn : null,
+          reach: r.grabReach(me)?.name ?? null, grabbing: me.grabbing >= 0 ? r.runners[me.grabbing].name : null,
+          grabbedBy: me.grabbedBy >= 0 ? r.runners[me.grabbedBy].name : null, breakTaps: me.breakTaps,
           ev: me.ev && r.t - me.ev.t < 1.4 ? me.ev.text : null, over: r.over, sport: me.sport, t: r.t, fallen: me.fall > 0,
         });
         if ((me.out || r.over) && phase === "run") setTimeout(() => setPhase("done"), me.out && !r.over ? 1400 : 600);
@@ -111,6 +113,7 @@ export default function RooftopRush() {
       else if (k === "arrowdown" || k === "s") r.slide(me);
       else if (k === "e" || k === "g") r.usePower(me, r.giveTarget(me));
       else if (k === "q" || k === "f") r.usePower(me, null);
+      else if (k === "r" || k === "shift") r.grab(me);
       else return;
       e.preventDefault();
     };
@@ -131,7 +134,7 @@ export default function RooftopRush() {
     if (!t0 || !r || phase !== "run") return;
     const me = r.runners[0];
     const dx = e.clientX - t0.x, dy = e.clientY - t0.y;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) { if (me.trapped > 0) r.jump(me); return; }
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) { if (me.trapped > 0 || me.grabbedBy >= 0) r.jump(me); return; }
     if (Math.abs(dx) > Math.abs(dy)) {
       if (dx < 0) r.left(me); else r.right(me);
     } else if (dy < 0) r.jump(me);
@@ -140,6 +143,7 @@ export default function RooftopRush() {
 
   const me = race.current?.runners[0];
   const give = () => { const r = race.current; if (r && me) r.usePower(me, r.giveTarget(me)); };
+  const grab = () => { const r = race.current; if (r && me) r.grab(me); };
   const self = () => { const r = race.current; if (r && me) r.usePower(me, null); };
 
   return (
@@ -184,6 +188,18 @@ export default function RooftopRush() {
               <div className={s.dots}>{[0, 1, 2, 3, 4, 5].map((k) => <i key={k} className={k < hud.wriggle ? s.dotOn : ""} />)}</div>
             </div>
           )}
+          {hud.grabbedBy && !hud.out && (
+            <div className={s.trapBox}>
+              <b>{hud.grabbedBy} grabbed you!</b>
+              <span>Tap or swipe fast to break free. Break free in time and {hud.grabbedBy} falls over.</span>
+              <div className={s.dots}>{[0, 1, 2, 3, 4].map((k) => <i key={k} className={k < hud.breakTaps ? s.dotOn : ""} />)}</div>
+            </div>
+          )}
+          {!hud.out && (hud.reach || hud.grabbing) && (
+            <button type="button" className={`${s.grabBtn} ${hud.grabbing ? s.grabOn : ""}`} onClick={grab}>
+              <span>✊</span>{hud.grabbing ? "Let go" : `Grab ${hud.reach}`}
+            </button>
+          )}
           {!hud.out && (
             <div className={`${s.flock} ${hud.flock < 12 ? s.flockNear : ""}`}><i />Pigeon flock <b>{hud.flock} m</b></div>
           )}
@@ -219,7 +235,8 @@ export default function RooftopRush() {
           <p className={s.note}>Empty seats are played by Hops. Online play comes after the playtest.</p>
           <ul className={s.keys}>
             <li><b>Phone</b> swipe left/right to change lane and to turn at corners, up to jump, down to slide</li>
-            <li><b>Keyboard</b> ← → or A D, ↑ / W / Space to jump, ↓ / S to slide, Q = power-up on me, E = give</li>
+            <li><b>Keyboard</b> ← → or A D, ↑ / W / Space to jump, ↓ / S to slide, R = grab, Q = power-up on me, E = give</li>
+            <li><b>Grab</b> get right behind or beside someone and grab them to slow them down. If they break free before you let go, you fall over.</li>
           </ul>
           <button type="button" className={s.go} onClick={start}>Start run</button>
         </div>

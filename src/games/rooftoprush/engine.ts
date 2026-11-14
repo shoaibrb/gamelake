@@ -67,9 +67,18 @@ export type Runner = {
   /** Lane to step into once a crash is over. */
   pending: number | null;
   /** What the body is doing, for the animation: 'crash' | 'trip' | 'bumped' | 'fall' and when it started. */
-  anim: { k: string; t: number } | null;
+  anim: { k: string; t: number; dur?: number } | null;
   /** Sideways push from a bump (-1/1) for the stagger. */
   push: number;
+  /** Missed the turn: running straight on across the corner square towards the wall. */
+  straight: boolean;
+  /** Where a runner fell from (for the fall picture), while falling. */
+  fallFrom: { sec: number; d: number; x: number } | null;
+  /** Grab: who this runner is holding (-1 none), who holds them, time left, break-free taps. */
+  grabbing: number;
+  grabbedBy: number;
+  grabT: number;
+  breakTaps: number;
   /** Last thing that happened to this runner (for the feed). */
   ev: { t: number; text: string } | null;
 };
@@ -188,11 +197,11 @@ export class Course {
   }
   /** World position of a point on the course: section, distance into it (corner included) and lane offset.
    *  Through the corner square the path is a quarter circle, so turns are smooth. */
-  pos(secI: number, d: number, x: number): { x: number; z: number; yaw: number } {
+  pos(secI: number, d: number, x: number, straight = false): { x: number; z: number; yaw: number } {
     const s = this.sections[secI];
     const [dx, dz] = DIR[s.h], [rx, rz] = RIGHT[s.h];
     const yaw0 = headingYaw(s.h);
-    if (d <= s.len) return { x: s.x + dx * d + rx * x, z: s.z + dz * d + rz * x, yaw: yaw0 };
+    if (d <= s.len || straight) return { x: s.x + dx * d + rx * x, z: s.z + dz * d + rz * x, yaw: yaw0 };
     const R = CORNER / 2;
     const th = (Math.min(d - s.len, CORNER) / CORNER) * (Math.PI / 2);
     const ex = s.x + dx * s.len, ez = s.z + dz * s.len;
@@ -227,7 +236,7 @@ export class Race {
         id: i, name: o.names[i], color: o.colors[i], bot: i !== o.youIndex, skill: o.skills?.[i] ?? 0.6 + this.rnd() * 0.35,
         sec: 0, d: 8 - row * 3.2, lane: (i % 3) - 1, x: ((i % 3) - 1) * LANE_W, y: 0, vy: 0, slide: 0, stun: 0, fall: 0, trapped: 0,
         wriggle: 0, turned: false, out: false, outAt: 0, speed: BASE_SPEED, coins: 0, sport: 0, power: null, shield: 0, spring: 0,
-        tow: 0, towWith: -1, noBump: 0, place: i + 1, bumped: 0, ev: null, hold: 0, pending: null, anim: null, push: 0,
+        tow: 0, towWith: -1, noBump: 0, place: i + 1, bumped: 0, ev: null, hold: 0, pending: null, anim: null, push: 0, straight: false, fallFrom: null, grabbing: -1, grabbedBy: -1, grabT: 0, breakTaps: 0,
       });
     }
   }
@@ -255,7 +264,13 @@ export class Race {
     if (r.trapped > 0) { this.struggle(r); return; }
     const s = this.course.sections[r.sec];
     const want: "L" | "R" = dir < 0 ? "L" : "R";
-    if (!r.turned && r.d > s.len - 16 && r.d < s.len + 0.8 && s.turn === want) { r.turned = true; return; }
+    if (r.grabbedBy >= 0) { this.breakFree(r); return; }
+    if (!r.turned && r.d > s.len - 16 && s.turn === want && r.hold <= 0) {
+      r.turned = true;
+      // already past the start of the curve: turn on the spot into the next section
+      if (r.straight || r.d > s.len) this.cutCorner(r);
+      return;
+    }
     const nl = r.lane + dir;
     if (nl < -1 || nl > 1) return;
     // in a fork the girder and the roof are cut off from each other
@@ -286,8 +301,33 @@ export class Race {
     o.ev = { t: this.t, text: `Bumped by ${by.name}` };
     this.log(`${by.name} bumped ${o.name}`, by.color);
   }
+  /** Down on the ground for `dur` seconds (falls, lies there, gets back up). */
+  private knockDown(r: Runner, dur: number) {
+    r.hold = dur;
+    r.stun = dur + 0.2;
+    r.speed = 0;
+    r.anim = { k: "down", t: this.t, dur };
+    this.releaseGrab(r);
+  }
+  /** Turned while crossing the corner square straight on: carry on from here in the next section. */
+  private cutCorner(r: Runner) {
+    const s = this.course.sections[r.sec];
+    const p = this.course.pos(r.sec, Math.max(r.d, s.len), r.x, true);
+    this.course.ensure(this.S(r) + 50);
+    const n = this.course.sections[r.sec + 1];
+    const [ndx, ndz] = DIR[n.h], [nrx, nrz] = RIGHT[n.h];
+    const vx = p.x - n.x, vz = p.z - n.z;
+    r.sec++;
+    r.d = vx * ndx + vz * ndz;
+    r.x = vx * nrx + vz * nrz;
+    r.lane = Math.max(-1, Math.min(1, Math.round(r.x / LANE_W)));
+    r.straight = false;
+    r.turned = false;
+  }
   private dropOff(r: Runner, why: string) {
-    r.fall = 1.8;
+    this.releaseGrab(r);
+    r.fallFrom = { sec: r.sec, d: r.d, x: r.x };
+    r.fall = 2.0;
     r.anim = { k: "fall", t: this.t };
     r.y = 0;
     r.ev = { t: this.t, text: why };
@@ -296,13 +336,59 @@ export class Race {
   jump(r: Runner) {
     if (r.out || r.fall > 0) return;
     if (r.trapped > 0) { this.struggle(r); return; }
+    if (r.grabbedBy >= 0) { this.breakFree(r); return; }
     if (r.y <= 0.001 && r.stun <= 0) { r.vy = r.spring > 0 ? 9.5 : 7.4; r.slide = 0; }
   }
   slide(r: Runner) {
     if (r.out || r.fall > 0) return;
     if (r.trapped > 0) { this.struggle(r); return; }
+    if (r.grabbedBy >= 0) { this.breakFree(r); return; }
     if (r.y > 0) r.vy = Math.min(r.vy, -10);
     r.slide = 0.75;
+  }
+  // ---- grab ----
+  /** Who is close enough to grab: level with you (just ahead, or beside you in the next lane). */
+  grabReach(r: Runner): Runner | null {
+    if (r.out || r.fall > 0 || r.trapped > 0 || r.hold > 0 || r.grabbing >= 0 || r.grabbedBy >= 0 || r.y > 0.3) return null;
+    let best: Runner | null = null, bd = 9;
+    for (const o of this.runners) {
+      if (o === r || o.out || o.fall > 0 || o.trapped > 0 || o.grabbedBy >= 0 || o.grabbing >= 0 || o.sec !== r.sec || o.y > 0.6) continue;
+      const dd = o.d - r.d, dl = Math.abs(o.lane - r.lane);
+      if (dl > 1 || dd < -0.4 || dd > 1.6) continue;
+      const dist = Math.abs(dd) + dl;
+      if (dist < bd) { bd = dist; best = o; }
+    }
+    return best;
+  }
+  grab(r: Runner) {
+    if (r.grabbing >= 0) { this.releaseGrab(r); return; }
+    const o = this.grabReach(r);
+    if (!o) return;
+    if (o.shield > 0) { o.shield = 0; this.log(`${o.name}'s shield shook off ${r.name}`, o.color); return; }
+    r.grabbing = o.id;
+    o.grabbedBy = r.id;
+    r.grabT = 2.6;
+    o.breakTaps = 0;
+    r.lane = o.lane;
+    r.anim = { k: "grab", t: this.t };
+    o.anim = { k: "grabbed", t: this.t };
+    o.ev = { t: this.t, text: `${r.name} grabbed you!` };
+    this.log(`${r.name} grabbed ${o.name}`, r.color);
+  }
+  /** The grabber lets go (time up, or on purpose): no harm done. */
+  releaseGrab(r: Runner) {
+    if (r.grabbing >= 0) { const o = this.runners[r.grabbing]; o.grabbedBy = -1; o.breakTaps = 0; r.grabbing = -1; }
+    if (r.grabbedBy >= 0) { const g = this.runners[r.grabbedBy]; g.grabbing = -1; r.grabbedBy = -1; r.breakTaps = 0; }
+  }
+  private breakFree(r: Runner) {
+    if (++r.breakTaps < 5) return;
+    const g = this.runners[r.grabbedBy];
+    this.releaseGrab(r);
+    // broke free before being let go: the grabber goes down
+    this.knockDown(g, 2.2);
+    g.ev = { t: this.t, text: `${r.name} broke free, you fell!` };
+    r.speed = Math.max(r.speed, this.runSpeed());
+    this.log(`${r.name} broke free from ${g.name}`, r.color);
   }
   private struggle(r: Runner) {
     r.wriggle++;
@@ -389,15 +475,29 @@ export class Race {
     r.x += (r.lane * LANE_W - r.x) * Math.min(1, dt * 12);
     if (r.fall > 0) {
       r.fall -= dt;
-      if (r.fall <= 0) { r.stun = 0.4; r.y = 0; r.vy = 0; if (this.inForkGirder(r) && r.lane === -1) r.lane = 0; }
+      if (r.fall <= 0) { r.stun = 0.4; r.y = 0; r.vy = 0; r.fallFrom = null; if (this.inForkGirder(r) && r.lane === -1) { r.lane = 0; r.x = 0; } }
       return;
     }
     if (r.trapped > 0) { r.trapped += dt; return; }
     const target = this.runSpeed() * (r.tow > 0 ? 1.2 : 1) * (this.onBoost(r) ? 1.18 : 1);
     if (r.hold > 0) r.speed = 0;
-    else if (r.stun > 0) r.speed = Math.max(r.speed - 30 * dt, 3);
-    if (r.hold <= 0 && r.pending !== null) { r.lane = r.pending; r.pending = null; }
-    else r.speed += (target - r.speed) * Math.min(1, dt * 2.2);
+    else {
+      if (r.pending !== null) { r.lane = r.pending; r.pending = null; }
+      if (r.stun > 0) r.speed = Math.max(r.speed - 30 * dt, 3);
+      else r.speed += (target * (r.grabbedBy >= 0 ? 0.55 : 1) - r.speed) * Math.min(1, dt * 2.2);
+    }
+    // holding someone: you're pulled along just behind them, both slowed
+    if (r.grabbing >= 0) {
+      const o = this.runners[r.grabbing];
+      r.grabT -= dt;
+      if (r.grabT <= 0 || o.out || o.fall > 0 || o.trapped > 0 || o.sec !== r.sec || r.hold > 0) this.releaseGrab(r);
+      else {
+        r.lane = o.lane;
+        r.speed = o.speed;
+        r.d = Math.max(r.d, o.d - 0.75);
+        if (r.d > o.d - 0.7) r.d = o.d - 0.75;
+      }
+    }
     // jump arc
     if (r.y > 0 || r.vy > 0) {
       r.vy -= 24 * dt;
@@ -439,12 +539,9 @@ export class Race {
         return;
       }
       if (ob.kind === "block" || ob.kind === "high") {
-        // ran into it: knocked back and stopped behind it, then step round it
-        r.d = ob.d - 0.7;
-        r.hold = ob.kind === "block" ? 0.75 : 0.55;
-        r.stun = r.hold + 0.25;
-        r.speed = 0;
-        r.anim = { k: "crash", t: this.t };
+        // ran into it: knocked flat on your back just short of it, then up and round it
+        r.d = ob.d - 1.0;
+        this.knockDown(r, ob.kind === "block" ? 1.3 : 1.1);
         if (ob.kind === "block") {
           const freeL = [r.lane - 1, r.lane + 1].filter((l) => l >= -1 && l <= 1 && !s.obs.some((o) => o.kind === "block" && o.lane === l && Math.abs(o.d - ob.d) < 1));
           r.pending = freeL.length ? freeL[Math.floor(this.rnd() * freeL.length)] : null;
@@ -458,15 +555,19 @@ export class Race {
       return;
     }
     // corner
-    if (!r.turned && r.d >= s.len + 0.8) {
-      // ran straight into the wall at the corner
-      r.d = s.len + 0.2;
-      r.hold = 0.8;
-      r.stun = 1.0;
-      r.speed = 0;
-      r.turned = true;
-      r.anim = { k: "crash", t: this.t };
-      r.ev = { t: this.t, text: `Missed the turn, go ${s.turn === "L" ? "left" : "right"}!` };
+    if (!r.turned && r.d > s.len) r.straight = true;
+    if (r.straight) {
+      // still haven't turned: running straight across the corner square into the wall
+      if (r.hold <= 0 && r.d >= s.len + CORNER - 1.1) {
+        r.d = s.len + CORNER - 1.1;
+        this.knockDown(r, 1.3);
+        r.ev = { t: this.t, text: `Missed the turn, go ${s.turn === "L" ? "left" : "right"}!` };
+        // bots and players both get up facing the right way
+        r.turned = true;
+        r.pending = null;
+      }
+      if (r.turned && r.hold <= 0) this.cutCorner(r);
+      return;
     }
     if (r.d >= s.len + CORNER) {
       r.d -= s.len + CORNER;
@@ -484,7 +585,10 @@ export class Race {
   /** Hops: looks a little ahead in its lane and dodges, with mistakes that depend on its skill. */
   private botThink(r: Runner, dt: number) {
     if (r.trapped > 0) { if (this.rnd() < dt * (2 + r.skill * 6)) this.struggle(r); return; }
+    if (r.grabbedBy >= 0) { if (this.rnd() < dt * (3 + r.skill * 6)) this.breakFree(r); return; }
+    if (r.grabbing >= 0) { if (this.rnd() < dt * 0.4) this.releaseGrab(r); return; }
     if (r.fall > 0 || r.hold > 0 || r.stun > 0.3) return;
+    if (this.t > 8 && this.rnd() < dt * 0.35 * (1.1 - r.skill)) { const o = this.grabReach(r); if (o) this.grab(r); }
     const s = this.course.sections[r.sec];
     if (!r.turned && r.d > s.len - 5 && this.rnd() < dt * (5 + r.skill * 12)) { if (this.rnd() < 0.02 + (1 - r.skill) * 0.08) r.turned = false; else r.turned = true; }
     if (r.power && this.rnd() < dt * 0.15) {

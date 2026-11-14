@@ -164,6 +164,24 @@ export class World {
     return o;
   }
 
+  /** Is this ground point on (or within `pad` m of) any roof the runners use near section i? */
+  private onTrack(i: number, wx: number, wz: number, pad: number) {
+    const secs = this.race.course.sections;
+    for (let k = Math.max(0, i - 2); k <= Math.min(secs.length - 1, i + 3); k++) {
+      const s = secs[k];
+      const [dx, dz] = [[0, -1], [1, 0], [0, 1], [-1, 0]][s.h], [rx, rz] = [[1, 0], [0, 1], [-1, 0], [0, -1]][s.h];
+      const vx = wx - s.x, vz = wz - s.z;
+      const d = vx * dx + vz * dz, x = vx * rx + vz * rz;
+      if (d > -pad - 1 && d < s.len + CORNER + pad && Math.abs(x) < ROOF_W / 2 + pad) return true;
+    }
+    return false;
+  }
+  /** Section-local point (x across, d along) to world. */
+  private toWorld(s: Section, x: number, d: number): [number, number] {
+    const [dx, dz] = [[0, -1], [1, 0], [0, 1], [-1, 0]][s.h], [rx, rz] = [[1, 0], [0, 1], [-1, 0], [0, -1]][s.h];
+    return [s.x + rx * x + dx * d, s.z + rz * x + dz * d];
+  }
+
   // ---- building the course ----
   private slab(G: THREE.Group, x0: number, x1: number, d0: number, d1: number, wall: number) {
     // roof surface (tar tiles) on top of a brick building that goes down to the street
@@ -227,8 +245,7 @@ export class World {
         G.children[G.children.length - 3].position.y -= 9;
         G.children[G.children.length - 1].position.y -= 9;
         // signs at the fork
-        this.sign(G, -LANE_W, s.forkA - 3.5, "SHORTCUT", "#d9452f");
-        this.sign(G, LANE_W * 0.5, s.forkA - 3.5, "SAFE", "#1d8f7a");
+        this.gantry(G, s.forkA - 5);
       } else {
         this.slab(G, -half, half, a, b, wall);
       }
@@ -257,6 +274,10 @@ export class World {
         if (s.forkA !== undefined && side < 0 && dd > s.forkA - 4 && dd < s.forkB!) continue;
         const w = 6 + rnd() * 6, l = 7 + rnd() * 5, drop = 2 + rnd() * 9;
         const x = side * (half + 1.5 + w / 2 + rnd() * 3);
+        // keep every neighbour (and its water tank) off every roof the runners use, this one or the next
+        const pts: [number, number][] = [];
+        for (const fx of [-0.5, 0, 0.5]) for (const fd of [0, 0.5, 1]) pts.push([x + fx * (w + 3.4), dd + fd * l]);
+        if (pts.some(([px, pd]) => this.onTrack(s.i, ...this.toWorld(s, px, pd), 0.6))) continue;
         const N = new THREE.Group();
         N.position.y = -drop;
         G.add(N);
@@ -279,6 +300,26 @@ export class World {
     p.position.set(x, 2.5, -d);
     G.add(p);
     for (const o of [-0.95, 0.95]) this.cyl(G, 0.05, 0.05, 2.5, 6, this.std("#3d434b", 0.5, 0.5), x + o, 1.25, -d - 0.02);
+  }
+  /** Overhead gantry before a fork: posts on the walls, signs high over the lanes (you run under them). */
+  private gantry(G: THREE.Group, d: number) {
+    const half = ROOF_W / 2, steel = this.std("#3d434b", 0.45, 0.6);
+    for (const x of [-half + 0.16, half - 0.16]) this.cyl(G, 0.09, 0.09, 3.9, 8, steel, x, 1.95, -d);
+    this.box(G, ROOF_W, 0.16, 0.16, steel, 0, 3.85, -d);
+    const board = (x: number, text: string, color: string, arrow: string) => {
+      const t = canvasTex(320, 112, (g) => {
+        g.fillStyle = color; g.fillRect(0, 0, 320, 112);
+        g.strokeStyle = "#fff"; g.lineWidth = 6; g.strokeRect(6, 6, 308, 100);
+        g.fillStyle = "#fff"; g.font = "800 38px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillText(`${arrow}  ${text}`, 160, 58);
+      });
+      const p = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.95, 0.08), [this.std("#222"), this.std("#222"), this.std("#222"), this.std("#222"), new THREE.MeshStandardMaterial({ map: t, emissive: "#ffffff", emissiveMap: t, emissiveIntensity: 0.25 }), this.std("#222")]);
+      p.position.set(x, 3.3, -d + 0.1);
+      p.castShadow = true;
+      G.add(p);
+    };
+    board(-LANE_W, "SHORTCUT", "#d9452f", "↖");
+    board(LANE_W * 0.55, "SAFE", "#1d8f7a", "↑");
   }
   private arrow(G: THREE.Group, turn: "L" | "R", d: number) {
     const t = canvasTex(256, 128, (g) => {
@@ -397,7 +438,9 @@ export class World {
     for (const m of this.runnerMeshes) m.update(dt, this);
     // camera behind the followed runner
     const follow = me.out ? live.sort((a, b) => race.S(b) - race.S(a))[0] ?? me : me;
-    const p = c.pos(follow.sec, follow.d, follow.x * 0.5);
+    const p0 = drawPos(race, follow);
+    const pc = c.pos(follow.sec, follow.d, follow.x * 0.5, follow.straight);
+    const p = follow.fall > 0 ? { ...p0, yaw: this.camYaw } : pc;
     let dy = p.yaw - this.camYaw;
     while (dy > Math.PI) dy -= Math.PI * 2;
     while (dy < -Math.PI) dy += Math.PI * 2;
@@ -436,13 +479,19 @@ export class World {
   }
   /** Screen position of a runner's head, for its name tag. */
   project(r: Runner, w: number, h: number): [number, number, boolean] {
-    const p = this.race.course.pos(r.sec, r.d, r.x);
+    const p = drawPos(this.race, r);
     const v = new THREE.Vector3(p.x, 2.5 + r.y, p.z).project(this.camera);
     return [((v.x + 1) / 2) * w, ((1 - v.y) / 2) * h, v.z < 1 && v.z > -1];
   }
   dispose() {
     this.renderer.dispose();
   }
+}
+
+/** Where a runner is drawn: falling ones stay where they fell until they climb back up. */
+export function drawPos(race: Race, r: Runner) {
+  if (r.fall > 0 && r.fallFrom && 2.0 - r.fall < 1.0) return race.course.pos(r.fallFrom.sec, r.fallFrom.d + (2.0 - r.fall) * 3, r.fallFrom.x);
+  return race.course.pos(r.sec, r.d, r.x, r.straight);
 }
 
 export type RunnerMesh = { root: THREE.Group; update: (dt: number, w: World) => void };
@@ -504,13 +553,17 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
     update(dt, W) {
       const race = W.race;
       const falling = r.fall > 0;
-      if (falling && !wasFall) { fallV = 0; fallY = r.y; }
+      if (falling && !wasFall) { fallV = 2.5; fallY = r.y; }
       wasFall = falling;
-      const fallT = falling ? 2.4 - r.fall : 0;
-      root.visible = !r.out && (!falling || fallT < 0.9);
+      const fallT = falling ? 2.0 - r.fall : 0;
+      // falling: drop out of sight (0–1 s), then climb back up over the edge (1.35–2 s)
+      const climbing = falling && fallT >= 1.35;
+      root.visible = !r.out && (!falling || fallT < 1.0 || climbing);
       if (!root.visible) return;
-      const p = race.course.pos(r.sec, r.d, r.x);
-      if (falling) { fallV -= 22 * dt; fallY += fallV * dt; } else fallY = r.y;
+      const p = drawPos(race, r);
+      if (falling && !climbing) { fallV -= 22 * dt; fallY += fallV * dt; }
+      else if (climbing) { const q = (fallT - 1.35) / 0.65; fallY = -1.9 * (1 - q) * (1 - q) + Math.sin(q * Math.PI) * 0.5; }
+      else fallY = r.y;
       root.position.set(p.x, fallY, p.z);
       let dy = p.yaw - yaw;
       while (dy > Math.PI) dy -= Math.PI * 2;
@@ -536,12 +589,32 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       if (r.trapped > 0) {
         const w = Math.sin(W.t * 18);
         Object.assign(T, { bx: 0, bz: w * 0.08, tx: -0.1, lL: 0.25 + w * 0.2, lR: -0.2 - w * 0.2, kL: -0.4, kR: -0.4, aL: -2.6 + w * 0.4, aR: -2.6 - w * 0.4, eL: 0.3, eR: 0.3, azL: -0.3, azR: 0.3 });
+      } else if (climbing) {
+        // hauling back up over the edge: arms up and over, one knee up
+        const q = (fallT - 1.35) / 0.65;
+        Object.assign(T, { bx: -0.5 * (1 - q), lL: 1.4 * (1 - q), lR: 0.2, kL: -1.6 * (1 - q), kR: -0.6, aL: 2.4 * (1 - q) - 0.3, aR: 2.4 * (1 - q) - 0.3, eL: 0.6, eR: 0.6 });
       } else if (falling) {
-        Object.assign(T, { bx: -0.4 - fallT * 2, bz: 0.3, tx: 0, lL: 0.8, lR: -0.6, kL: -0.8, kR: -0.4, aL: -2.8, aR: -2.4, eL: 0.2, eR: 0.2, azL: -0.6, azR: 0.6 });
-      } else if (k === "crash" && tAnim < 0.75) {
-        // knocked back: head snaps back, arms fly up, then recovers
-        const q = Math.min(1, tAnim / 0.12) * (1 - Math.max(0, tAnim - 0.45) / 0.3);
-        Object.assign(T, { bx: 0.55 * q, by: -0.18 * q, bz: 0, tx: 0.25 * q, lL: 0.5 * q, lR: 0.1, kL: -0.6 * q, kR: -0.5 * q, aL: -2.2 * q, aR: -1.8 * q, eL: 0.3, eR: 0.3, azL: -0.5 * q, azR: 0.5 * q });
+        // tumbling down: arms and legs flailing
+        const w = Math.sin(W.t * 16);
+        Object.assign(T, { bx: -0.3 - fallT * 1.4, bz: 0.25 * w, tx: 0, lL: 0.9 + w * 0.5, lR: -0.5 - w * 0.5, kL: -0.9, kR: -0.5, aL: -2.7 + w * 0.6, aR: -2.4 - w * 0.6, eL: 0.2, eR: 0.2, azL: -0.7, azR: 0.7 });
+      } else if (k === "down" && tAnim < (r.anim?.dur ?? 1.2)) {
+        // knocked flat on the back, lies there a moment, then gets up
+        const dur = r.anim?.dur ?? 1.2;
+        const fallQ = Math.min(1, tAnim / 0.32), upQ = Math.max(0, (tAnim - (dur - 0.55)) / 0.55);
+        const q = fallQ * (1 - upQ);
+        const kneel = upQ > 0 && upQ < 1 ? Math.sin(upQ * Math.PI) : 0;
+        Object.assign(T, {
+          bx: 1.45 * q - 0.5 * kneel, by: -0.78 * q - 0.3 * kneel, bz: 0, tx: 0.1 * q,
+          lL: 0.35 * q + 1.2 * kneel, lR: 0.15 * q + 0.2 * kneel, kL: -0.3 * q - 1.6 * kneel, kR: -0.2 * q - 0.6 * kneel,
+          aL: -1.9 * q + 1.0 * kneel, aR: -1.6 * q + 0.8 * kneel, eL: 0.3, eR: 0.3, azL: -0.9 * q, azR: 0.9 * q,
+        });
+      } else if (r.grabbing >= 0) {
+        // holding someone's backpack: arms straight out, leaning back and dragging the feet
+        Object.assign(T, { bx: 0.28, tx: 0.1, lL: 0.55 + sn * 0.2, lR: -0.15 - sn * 0.2, kL: -0.5, kR: -0.3, aL: 1.55, aR: 1.45, eL: 0.15, eR: 0.15, azL: 0.1, azR: -0.1 });
+      } else if (r.grabbedBy >= 0) {
+        // being held back: straining forward, arms swinging back to shake free
+        const w = Math.sin(W.t * 20);
+        Object.assign(T, { bx: -0.38, tx: -0.35, lL: sn * 1.1, lR: -sn * 1.1, aL: -1.1 + w * 0.5, aR: -1.1 - w * 0.5, eL: 0.6, eR: 0.6, bz: w * 0.08 });
       } else if (k === "trip" && tAnim < 0.5) {
         const q = Math.sin((tAnim / 0.5) * Math.PI);
         Object.assign(T, { bx: -0.55 * q, tx: -0.4 * q, aL: 1.6 * q, aR: 1.4 * q, eL: 0.4, eR: 0.4 });
