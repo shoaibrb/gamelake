@@ -1000,7 +1000,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       Object.assign(T, {
         bx: -0.1, by: runBob(u), bz: Math.max(-0.3, Math.min(0.3, -sideV * 0.05)), byaw: Math.max(-0.35, Math.min(0.35, -sideV * 0.045)), tx: -0.22, ty: (L[0] - R[0]) * 0.12,
         lL: L[0], kL: L[1], lR: R[0], kR: R[1], lzL: 0.07, lzR: -0.07,
-        aL: 0.1 + R[0] * 1.15, aR: 0.1 + L[0] * 1.15, eL: 1.4 + Math.max(0, R[0]) * 0.35, eR: 1.4 + Math.max(0, L[0]) * 0.35, azL: 0.06, azR: -0.06,
+        aL: 0.05 + R[0] * (R[0] > 0 ? 1.15 : 1.9), aR: 0.05 + L[0] * (L[0] > 0 ? 1.15 : 1.9), eL: 1.4 + Math.max(0, R[0]) * 0.35, eR: 1.4 + Math.max(0, L[0]) * 0.35, azL: 0.06, azR: -0.06,
       });
       if (caught || r.mob > 0) {
         // pigeons all over you: hunched over, arms flapping over your head (still shuffling on when mobbed)
