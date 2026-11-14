@@ -52,7 +52,7 @@ const PLANS: Plan[] = [
     tee: [70, 170],
     cup: [500, 172],
     tiers: [
-      [1, 250, 30, 580, 312],
+      [1, 250, 30, 580, 317],
       [2, 20, 60, 270, 280],
     ],
     ramps: [
@@ -70,9 +70,10 @@ const PLANS: Plan[] = [
     tee: [110, 70],
     cup: [480, 272],
     tiers: [
+      // each lower level reaches well under the one above (so its edge is never in reach of a ball dropping down)
       [2, 80, 30, 520, 112],
-      [1, 80, 110, 520, 212],
-      [0, 80, 210, 520, 312],
+      [1, 80, 94, 520, 212],
+      [0, 80, 194, 520, 312],
     ],
     ramps: [
       { pts: [[505, 72, 2], [578, 72, 2]], w: 46 },
@@ -152,7 +153,7 @@ const PLANS: Plan[] = [
     tee: [70, 170],
     cup: [510, 172],
     tiers: [
-      [0, 230, 30, 370, 332],
+      [0, 230, 30, 370, 333],
       [1, 20, 40, 250, 300],
       [1, 350, 40, 580, 300],
     ],
@@ -205,7 +206,7 @@ const PLANS: Plan[] = [
     tee: [455, 195],
     cup: [300, 170],
     tiers: [
-      [0, 20, 20, 580, 320],
+      [0, 20, 20, 580, 321],
       [1, 90, 60, 510, 282],
       [2, 200, 110, 400, 232],
     ],
@@ -320,7 +321,7 @@ function place(pl: Plan, i: number): HoleDef {
     pieces,
     drops: (pl.drops ?? []).map(([x0, y0, x1, y1]) => ({ a: at(x0, y0), b: at(x1, y1) })),
     posts: (pl.posts ?? []).map(([x, y]) => at(x, y)),
-    rocks: (pl.rocks ?? []).map(([x, y, r]) => ({ ...at(x, y), r })),
+    rocks: [...(pl.rocks ?? []), ...(pl.arches ?? []).flatMap(([x, y, span]): [number, number, number][] => [[x - span / 2, y, 0.55], [x + span / 2, y, 0.55]])].map(([x, y, r]) => ({ ...at(x, y), r })),
     sand: (pl.sand ?? []).map(([x, y, r]) => ({ ...at(x, y), r: r6(r * K) })),
     gravel: (pl.gravel ?? []).map(rect),
     pads: (pl.pads ?? []).map(([x, y, d]) => ({ ...at(x, y), r: 0.9, deg: deg(-d) })),
@@ -328,7 +329,8 @@ function place(pl: Plan, i: number): HoleDef {
     boxes: (pl.boxes ?? []).map(([x, y]) => at(x, y)),
     blocks: (pl.blocks ?? []).map(([x, y, hx, hy, d]) => ({ ...at(x, y), hx: r6(hx * K), hy: r6(hy * K), deg: deg(-d) })),
     movers: (pl.movers ?? []).map((m) => ({ a: at(...m.a), b: at(...m.b), hx: swap ? m.hy : m.hx, hy: swap ? m.hx : m.hy, period: m.period, skin: m.skin })),
-    arches: (pl.arches ?? []).map(([x, y, span]) => ({ ...at(x, y), span: r6(span * K), deg: deg(0) })),
+    // an arch stands on two rock pillars (solid, the ball bounces off them) and spans the gap between them
+    arches: (pl.arches ?? []).map(([x, y, span]) => ({ ...at(x, y), span: r6(span * K), deg: deg(0), rise: 1.25 })),
   };
   if (pl.chasms) {
     const [x0, y0, x1, y1] = pl.chasms.r;

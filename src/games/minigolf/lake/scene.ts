@@ -813,7 +813,6 @@ export class LakeScene {
       const at = (u: number, n: number) => ({ X: Math.round((d.a.x + ux * u - uy * n) * S), Y: Math.round((d.a.y + uy * u + ux * n) * S) });
       return [at(-0.05, -w), at(l + 0.05, -w), at(l + 0.05, w), at(-0.05, w)];
     });
-    const rampInner = inn(ramps);
     const allInner = inn(h.pieces);
     const hs = h.segs.flatMap((q) => [q.ha, q.hb]);
     const lo = Math.min(...hs);
@@ -906,6 +905,55 @@ export class LakeScene {
       m.receiveShadow = true;
       this.scene.add(m);
     };
+    // where a ramp's height is between lo and hi: strips across its sloped stretches (and whole flat stretches)
+    const TOL = 0.15;
+    const band = (pc: Piece, lo: number, hi: number): Poly[] => {
+      const out: Poly[] = [];
+      const hw = (pc.w ?? 3.2) / 2 + RAIL_W + 0.2;
+      for (let i = 0; i + 1 < pc.pts.length; i++) {
+        const [ax, ay, ha = 0] = pc.pts[i];
+        const [bx, by, hb = 0] = pc.pts[i + 1];
+        const L = Math.hypot(bx - ax, by - ay) || 1;
+        let t0: number, t1: number;
+        if (Math.abs(hb - ha) < 1e-9) {
+          if (ha < lo - TOL || ha > hi + TOL) continue;
+          t0 = -0.6;
+          t1 = L + 0.6;
+        } else {
+          const ta = ((lo - TOL - ha) / (hb - ha)) * L;
+          const tb = ((hi + TOL - ha) / (hb - ha)) * L;
+          t0 = Math.max(-0.6, Math.min(ta, tb));
+          t1 = Math.min(L + 0.6, Math.max(ta, tb));
+          if (t1 <= t0) continue;
+        }
+        const ux = (bx - ax) / L;
+        const uy = (by - ay) / L;
+        const at = (u: number, v: number) => ({ X: Math.round((ax + ux * u - uy * v) * S), Y: Math.round((ay + uy * u + ux * v) * S) });
+        out.push([at(t0, -hw), at(t1, -hw), at(t1, hw), at(t0, hw)]);
+      }
+      return out;
+    };
+    const zr = (pc: Piece) => {
+      const zs = pc.pts.map((q) => q[2] ?? 0);
+      return [Math.min(...zs), Math.max(...zs)];
+    };
+    // what a level or ramp joins without a rail: the parts of its neighbours at the same height there
+    const joinsOf = (self: Piece[], z: [number, number], selfBand: (lo: number, hi: number) => Poly[]): Poly[] => {
+      const out: Poly[] = [];
+      for (const g of flat) {
+        if (g.pcs === self) continue;
+        if (g.z < z[0] - TOL || g.z > z[1] + TOL) continue;
+        out.push(...clip(inn(g.pcs), selfBand(g.z, g.z), ClipperLib.ClipType.ctIntersection).map((e) => e.outer));
+      }
+      for (const q of ramps) {
+        if (self.length === 1 && self[0] === q) continue;
+        const [qlo, qhi] = zr(q);
+        if (qhi < z[0] - TOL || qlo > z[1] + TOL) continue;
+        const zone = clip(band(q, z[0], z[1]), selfBand(qlo, qhi), ClipperLib.ClipType.ctIntersection).map((e) => e.outer);
+        if (zone.length) out.push(...clip(pieceOutline(q, (q.w ?? 3.2) / 2), zone, ClipperLib.ClipType.ctIntersection).map((e) => e.outer));
+      }
+      return out;
+    };
     for (const g of flat) {
       const hf = () => g.z;
       const inner = inn(g.pcs);
@@ -913,7 +961,8 @@ export class LakeScene {
       // the green, less its chasms
       feltMesh(clip(inner, cuts, ClipperLib.ClipType.ctDifference), hf, 4);
       // the rail: round the level, open where a ramp comes in and on its drop edges
-      const ring = clip(outerU, [...inner, ...rampInner, ...cuts, ...dropZones], ClipperLib.ClipType.ctDifference);
+      const whole = (lo: number, hi: number): Poly[] => (lo - TOL <= g.z && g.z <= hi + TOL ? outerU : []);
+      const ring = clip(outerU, [...inner, ...joinsOf(g.pcs, [g.z, g.z], whole), ...cuts, ...dropZones], ClipperLib.ClipType.ctDifference);
       this.add(new THREE.Mesh(extrude(ring, RAIL_H + 0.3, -0.3, hf), this.mats.rail));
       // the cliffs under it
       for (const e of clip(outerU, cuts, ClipperLib.ClipType.ctDifference)) for (const r of [e.outer, ...e.holes]) cliff(r, hf);
@@ -923,24 +972,8 @@ export class LakeScene {
       const hw = (pc.w ?? 3.2) / 2;
       const inner = pieceOutline(pc, hw);
       const outer = pieceOutline(pc, hw + RAIL_W);
-      // the rail is open only at the ramp's two mouths (where it meets a level or ramp at the same height): a box
-      // across each end; along its sides it keeps its rail and its rock wall even where it lies over a lower level
-      const mouth = (k: number, toward: number) => {
-        const [x, y] = pc.pts[k];
-        const [qx, qy] = pc.pts[toward];
-        const l = Math.hypot(qx - x, qy - y) || 1;
-        const ux = (qx - x) / l;
-        const uy = (qy - y) / l;
-        const a0 = -(RAIL_W + 1.2);
-        const a1 = 0.75;
-        const n = hw + RAIL_W + 0.05;
-        const at = (u: number, v: number) => ({ X: Math.round((x + ux * u - uy * v) * S), Y: Math.round((y + uy * u + ux * v) * S) });
-        return [at(a0, -n), at(a1, -n), at(a1, n), at(a0, n)];
-      };
-      const zEnd = (k: number) => pc.pts[k][2] ?? 0;
-      const joins = flat.filter((f) => f.z === zEnd(0) || f.z === zEnd(pc.pts.length - 1)).flatMap((f) => inn(f.pcs));
-      const others = ramps.filter((o) => o !== pc).flatMap((o) => pieceOutline(o, (o.w ?? 3.2) / 2));
-      const mouths = clip([mouth(0, 1), mouth(pc.pts.length - 1, pc.pts.length - 2)], [...joins, ...others], ClipperLib.ClipType.ctIntersection).map((e) => e.outer);
+      // the rail is open only where a level or ramp at the same height meets it (as the physics has it)
+      const mouths = joinsOf([pc], zr(pc) as [number, number], (lo, hi) => band(pc, lo, hi));
       feltMesh(clip(inner, [], ClipperLib.ClipType.ctUnion), hf, 0.5, this.rampMat());
       // white chevrons up the sloped stretches, pointing uphill, so a ramp reads as a ramp from any angle
       for (let i = 0; i + 1 < pc.pts.length; i++) {
