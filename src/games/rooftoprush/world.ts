@@ -258,11 +258,12 @@ export class World {
     const cm = this.slab(G, -half, half, s.len, s.len + CORNER, 4);
     void cm;
     this.parapetX(G, -half, half, s.len + CORNER - 0.16);
-    // posts where walls meet at the corner, so no notch or open end shows
+    // corner fillers where walls meet, so no notch or open end shows
     const inner = s.turn === "R" ? half - 0.16 : -half + 0.16, outer = -inner;
     for (const [px, pd] of [[inner, s.len + 0.16], [outer, s.len + CORNER - 0.16], [inner, s.len + CORNER - 0.16]] as const) {
-      this.box(G, 0.4, 0.78, 0.4, this.std("#a5523c", 0.9), px, 0.39, -pd);
-      this.box(G, 0.52, 0.12, 0.52, this.std("#d9cbb8", 0.8), px, 0.82, -pd);
+      // exactly the parapet's size, so it fills the corner flush instead of standing up like a pillar
+      this.box(G, 0.32, 0.7, 0.32, this.std("#a5523c", 0.9), px, 0.35, -pd);
+      this.box(G, 0.44, 0.1, 0.44, this.std("#d9cbb8", 0.8), px, 0.75, -pd);
     }
     this.parapet(G, s.turn === "L" ? half - 0.16 : -half + 0.16, s.len, s.len + CORNER);
     this.arrow(G, s.turn, s.len + CORNER - 0.6);
@@ -349,12 +350,16 @@ export class World {
     const open = S.filter((e) => e.sep >= OPEN);
     const p0 = open.length > 2 ? open[0].d : B + 1, p1 = open.length > 2 ? open[open.length - 1].d : B + 1;
     const line = (f: (e: E) => number, y: number, from = A, to = B) => S.filter((e) => e.d >= from - 0.01 && e.d <= to + 0.01).map((e) => V(f(e), y, e.d));
-    const inMid = (e: E) => e.d < p0 || e.d > p1;
     const mid = (e: E) => (e.sr + e.rl) / 2;
-    // roofs: where the branches still touch they meet in the middle, so there is no seam or wedge
-    this.strip(G, line((e) => (inMid(e) ? mid(e) : e.rl), 0), line((e) => e.rr, 0), roofM, 4, 4, false);
+    // roofs: where the branches overlap they meet in the middle; where they have parted but the light well hasn't
+    // opened yet (and again after it closes), the space between them is roofed over, edge to edge with no seams
+    this.strip(G, line((e) => Math.max(e.rl, mid(e)), 0), line((e) => e.rr, 0), roofM, 4, 4, false);
+    if (p0 < B) {
+      this.strip(G, line((e) => e.sr, 0, A, p0), line((e) => Math.max(e.rl, e.sr), 0, A, p0), roofM, 4, 4, false);
+      this.strip(G, line((e) => e.sr, 0, p1, B), line((e) => Math.max(e.rl, e.sr), 0, p1, B), roofM, 4, 4, false);
+    }
     const t0 = s.tiles?.[0]?.d ?? B, t1 = s.tiles?.length ? s.tiles[s.tiles.length - 1].d + 2.4 : B;
-    const shortIn = (e: E) => (inMid(e) ? mid(e) : e.sr);
+    const shortIn = (e: E) => Math.min(e.sr, mid(e));
     this.strip(G, line((e) => e.sl, 0, A, t0), line(shortIn, 0, A, t0), roofM, 4, 4, false);
     this.strip(G, line((e) => e.sl, 0, t1, B), line(shortIn, 0, t1, B), roofM, 4, 4, false);
     // building walls down to the street: outer edges always, inner edges and the two end walls around the light well
@@ -373,25 +378,34 @@ export class World {
     parapet((e) => e.sl, -1, A, B);
     parapet((e) => e.rr, 1, A, B);
     if (p0 < B) {
-      walls((e) => e.sr, shortWall, p0, p1);
-      walls((e) => e.rl, safeWall, p0, p1);
-      // inner parapets face away from each other: the shortcut's on its right edge, the safe roof's on its left
-      const pIn = (f: (e: E) => number, side: 1 | -1) => {
-        const at = (o: number, y: number) => line((e) => f(e) - side * o, y, p0, p1);
-        this.strip(G, at(0.32, 0), at(0.32, 0.7), brick, 4, 1);
-        this.strip(G, at(0, 0), at(0, 0.7), brick, 4, 1);
-        this.strip(G, at(0.38, 0.8), at(-0.06, 0.8), cap, 4, 1);
-        this.strip(G, at(0.38, 0.7), at(0.38, 0.8), cap, 4, 1, false);
-      };
-      pIn((e) => e.sr, 1);
-      pIn((e) => e.rl, -1);
-      // end walls of the light well: a straight wall with a cap across the gap and the facade below it
-      for (const e of [S.find((q) => q.d >= p0)!, [...S].reverse().find((q) => q.d <= p1)!]) {
-        const w = e.rl - e.sr, cx = (e.sr + e.rl) / 2, front = e.d === p0 ? 1 : -1;
-        this.box(G, w, 0.7, 0.32, this.std("#a5523c", 0.9), cx, 0.35, -(e.d + front * 0.16));
-        this.box(G, w + 0.1, 0.1, 0.44, this.std("#d9cbb8", 0.8), cx, 0.75, -(e.d + front * 0.16));
-        this.strip(G, [V(e.sr, 0, e.d), V(e.rl, 0, e.d)], [V(e.sr, -32, e.d), V(e.rl, -32, e.d)], safeWall, 6.4, 5.2, false);
-      }
+      // the light well is one closed loop (along the shortcut's edge, across, back along the safe roof's edge,
+      // across): its facade and its parapet are each a single ribbon, so the corners are mitred and nothing overlaps
+      const ring: [number, number][] = [
+        ...S.filter((e) => e.d >= p0 - 0.01 && e.d <= p1 + 0.01).map((e) => [e.sr, e.d] as [number, number]),
+        ...S.filter((e) => e.d >= p0 - 0.01 && e.d <= p1 + 0.01).reverse().map((e) => [e.rl, e.d] as [number, number]),
+      ];
+      const n = ring.length;
+      let area = 0;
+      for (let i = 0; i < n; i++) { const [x0, d0] = ring[i], [x1, d1] = ring[(i + 1) % n]; area += x0 * d1 - x1 * d0; }
+      const o = area > 0 ? 1 : -1;
+      // outward (away from the well, onto the roof) mitred normals
+      const nrm = ring.map((_, i) => {
+        const [xa, da] = ring[(i + n - 1) % n], [xb, db] = ring[i], [xc, dc] = ring[(i + 1) % n];
+        const e1 = Math.hypot(xb - xa, db - da) || 1, e2 = Math.hypot(xc - xb, dc - db) || 1;
+        const n1: [number, number] = [((db - da) / e1) * o, (-(xb - xa) / e1) * o], n2: [number, number] = [((dc - db) / e2) * o, (-(xc - xb) / e2) * o];
+        let mx = n1[0] + n2[0], md = n1[1] + n2[1];
+        const ml = Math.hypot(mx, md) || 1;
+        mx /= ml; md /= ml;
+        const k = Math.min(2.5, 1 / Math.max(0.4, mx * n1[0] + md * n1[1]));
+        return [mx * k, md * k] as [number, number];
+      });
+      const at = (off: number, y: number) => [...ring, ring[0]].map(([x, d], i) => { const [nx, nd] = nrm[i % n]; return V(x + nx * off, y, d + nd * off); });
+      this.strip(G, at(0, 0), at(0, -32), safeWall, 6.4, 5.2, false);
+      this.strip(G, at(0.32, 0), at(0.32, 0.7), brick, 4, 1);
+      this.strip(G, at(0, 0), at(0, 0.7), brick, 4, 1);
+      this.strip(G, at(0.38, 0.8), at(-0.06, 0.8), cap, 4, 1);
+      this.strip(G, at(0.38, 0.7), at(0.38, 0.8), cap, 4, 1, false);
+      this.strip(G, at(-0.06, 0.7), at(-0.06, 0.8), cap, 4, 1, false);
       // dark shaft under the shortcut tiles (what you see through a hole)
       this.strip(G, line((e) => e.sl, -5, t0, t1), line((e) => e.sr, -5, t0, t1), this.std("#1d1719", 1), 4, 4, false);
     }
