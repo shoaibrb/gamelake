@@ -268,6 +268,46 @@ function skyDome() {
   return sky;
 }
 
+/** The street grid: one texture tile is a 32 m city block corner with the roads crossing (centred at 16 m),
+ *  dashed centre lines, zebra crossings, kerbs and paved pavements, the block's courtyard in between. */
+const STREET_M = 32;
+function streetTex() {
+  return canvasTex(1024, 1024, (g) => {
+    const px = 1024 / 32, r = rndOf(41);
+    // courtyard / block paving
+    g.fillStyle = "#8f8a82"; g.fillRect(0, 0, 1024, 1024);
+    for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${r() > 0.5 ? "255,255,255" : "0,0,0"},${r() * 0.07})`; g.fillRect(r() * 1024, r() * 1024, 2 + r() * 4, 2 + r() * 4); }
+    const road = (vertical: boolean) => {
+      const a = (16 - 5) * px, b = (16 + 5) * px, s0 = (16 - 7.5) * px, s1 = (16 + 7.5) * px;
+      // pavement with joints
+      g.fillStyle = "#b9b2a6";
+      if (vertical) g.fillRect(s0, 0, s1 - s0, 1024); else g.fillRect(0, s0, 1024, s1 - s0);
+      g.strokeStyle = "rgba(0,0,0,0.15)"; g.lineWidth = 2;
+      for (let t = 0; t < 1024; t += px * 1.5) { g.beginPath(); if (vertical) { g.moveTo(s0, t); g.lineTo(s1, t); } else { g.moveTo(t, s0); g.lineTo(t, s1); } g.stroke(); }
+      // asphalt
+      g.fillStyle = "#3c3e42";
+      if (vertical) g.fillRect(a, 0, b - a, 1024); else g.fillRect(0, a, 1024, b - a);
+      for (let i = 0; i < 4000; i++) { g.fillStyle = `rgba(255,255,255,${r() * 0.06})`; const t = r() * 1024, u = a + r() * (b - a); if (vertical) g.fillRect(u, t, 2, 2); else g.fillRect(t, u, 2, 2); }
+      // kerbs
+      g.fillStyle = "#d8d2c6";
+      for (const k of [a - 5, b]) { if (vertical) g.fillRect(k, 0, 5, 1024); else g.fillRect(0, k, 1024, 5); }
+    };
+    road(true); road(false);
+    // junction: plain asphalt, then lane markings stopping short of it, and zebra crossings
+    const a = (16 - 5) * px, b = (16 + 5) * px;
+    g.fillStyle = "#3c3e42"; g.fillRect(a, a, b - a, b - a);
+    g.fillStyle = "#e8e4d8";
+    for (let t = 0; t < 1024; t += px * 4) {
+      if (t + px * 2 > a - px * 4 && t < b + px * 4) continue;
+      g.fillRect(512 - 3, t, 6, px * 2); g.fillRect(t, 512 - 3, px * 2, 6);
+    }
+    for (let k = 0; k < 8; k++) {
+      const u = a + px * 0.6 + k * px * 1.15;
+      g.fillRect(u, a - px * 3.4, px * 0.6, px * 2.6); g.fillRect(u, b + px * 0.8, px * 0.6, px * 2.6);
+      g.fillRect(a - px * 3.4, u, px * 2.6, px * 0.6); g.fillRect(b + px * 0.8, u, px * 2.6, px * 0.6);
+    }
+  });
+}
 /** Oil drums: barrel-sized. */
 const DRUM_R = 0.42, DRUM_H = 1.25;
 /** The billboard poster (a sponsor's artwork can replace it later). */
@@ -634,11 +674,13 @@ export class World {
     for (const ob of s.obs) this.obstacle(G, s, ob);
     // scenery: lower neighbour buildings either side (if one would touch a roof the runners use, try it smaller
     // and further out before giving up), and a row of bigger blocks further away so neither side is ever empty
-    const place = (dd: number, side: number, near: boolean) => {
+    // ring 0 = right beside the track, 1–3 = rows of blocks further out, so the city fills the view to the haze
+    const place = (dd: number, side: number, ring: number) => {
+      const near = ring === 0;
       for (let attempt = 0; attempt < 4; attempt++) {
         const w = (near ? 6 + rnd() * 6 : 10 + rnd() * 8) * (1 - attempt * 0.15), l = (near ? 7 + rnd() * 5 : 10 + rnd() * 6) * (1 - attempt * 0.12);
-        const drop = near ? 2 + rnd() * 9 : 6 + rnd() * 12;
-        const x = side * (half + (near ? 1.5 : 25) + w / 2 + rnd() * 3 + attempt * 5);
+        const drop = near ? 2 + rnd() * 9 : ring === 1 ? 6 + rnd() * 12 : -4 + rnd() * 18;
+        const x = side * (half + [1.5, 25, 46, 68][ring] + w / 2 + rnd() * 3 + attempt * 5);
         const pts: [number, number][] = [];
         for (const fx of [-0.5, -0.25, 0, 0.25, 0.5]) for (const fd of [-0.1, 0.25, 0.5, 0.75, 1.1]) pts.push([x + fx * (w + 3.6), dd + fd * l]);
         if (pts.some(([px, pd]) => this.onTrack(s.i, ...this.toWorld(s, px, pd), 1.2))) continue;
@@ -652,6 +694,7 @@ export class World {
         N.position.y = -drop;
         G.add(N);
         this.slab(N, x - w / 2, x + w / 2, dd, dd + l, Math.floor(rnd() * 8));
+        if (ring >= 2) return;
         if (near && drop > 7 && rnd() < 0.35) this.tank(N, x, -(dd + l / 2));
         else if (rnd() < 0.5) this.ac(N, x + (rnd() - 0.5) * 2, -(dd + l / 2), 0);
         return;
@@ -660,14 +703,14 @@ export class World {
     for (let dd = -4; dd < s.len + CORNER; dd += 9 + rnd() * 6)
       for (const side of [-1, 1]) {
         if (s.forkA !== undefined && side < 0 && dd > s.forkA - 4 && dd < s.forkB!) continue;
-        place(dd, side, true);
+        place(dd, side, 0);
       }
-    for (let dd = -6; dd < s.len + CORNER; dd += 13 + rnd() * 5) for (const side of [-1, 1]) place(dd, side, false);
+    for (const ring of [1, 2, 3]) for (let dd = -10; dd < s.len + CORNER + 6; dd += 13 + rnd() * 5) for (const side of [-1, 1]) place(dd, side, ring);
+    this.streetLife(G, s, rnd);
     // the street far below (so a gap in the buildings shows a street, not the sky)
     // wide enough for the far row of buildings and long enough to overlap the next section round the corner, so
     // every building stands on the ground and no edge of it ever shows
-    const gs = envTex("gravel");
-    const street = this.mat("street", () => gs ? texMat(gs, 4, "#6d6862") : new THREE.MeshStandardMaterial({ color: "#55504d", roughness: 0.95 }));
+    const street = this.mat("street", () => texMat({ map: Object.assign(streetTex(), { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, anisotropy: 8 }) } as NonNullable<ReturnType<typeof envTex>>, STREET_M, "#ffffff"));
     const ground = this.box(G, 260, 0.2, s.len + CORNER + 140, street, 0, -32.2 - (s.i % 4) * 0.03, -(s.len + CORNER) / 2, false);
     ground.renderOrder = -1;
     this.flushWindows(G);
@@ -1491,6 +1534,54 @@ export class World {
   private scoutK = 0;
   private vents: { ob: Section["obs"][number]; plume: THREE.Group }[] = [];
   private swings: { ob: Section["obs"][number]; bag: THREE.Group }[] = [];
+  /** Down in the streets: cars parked along the kerbs and driving the roads, street trees and lamp posts, all on
+   *  the same 32 m road grid the street texture draws (in world space, so it lines up across sections). */
+  private streetLife(G: THREE.Group, s: Section, rnd: () => number) {
+    const [dx, dz] = [[0, -1], [1, 0], [0, 1], [-1, 0]][s.h], [rx, rz] = [[1, 0], [0, 1], [-1, 0], [0, -1]][s.h];
+    const local = (wx: number, wz: number) => { const vx = wx - s.x, vz = wz - s.z; return [vx * rx + vz * rz, vx * dx + vz * dz] as const; };
+    const [cx, cz] = this.toWorld(s, 0, (s.len + CORNER) / 2);
+    const Y = -32.1, paints = ["#d23b30", "#f2f2f2", "#2f63c4", "#1f2329", "#f2c230", "#7a8590", "#2e8f5a", "#e8742a"].map((c) => vivid(c));
+    const g = this.geo;
+    if (!g.carAll) {
+      // one car as a single geometry: body white (tinted per car), glass and tyres dark
+      const part = (geo: THREE.BufferGeometry, col: string) => {
+        const n = geo.toNonIndexed(); n.deleteAttribute("uv");
+        const c = new THREE.Color(col), arr = new Float32Array(n.getAttribute("position").count * 3);
+        for (let i = 0; i < arr.length; i += 3) { arr[i] = c.r; arr[i + 1] = c.g; arr[i + 2] = c.b; }
+        n.setAttribute("color", new THREE.BufferAttribute(arr, 3));
+        return n;
+      };
+      const parts = [part(new THREE.BoxGeometry(1.8, 0.65, 4.2).translate(0, 0.55, 0), "#ffffff"), part(new THREE.BoxGeometry(1.6, 0.55, 2.1).translate(0, 1.12, 0.15), "#ffffff"), part(new THREE.BoxGeometry(1.64, 0.42, 1.9).translate(0, 1.12, 0.15), "#1d2733"), part(new THREE.BoxGeometry(1.84, 0.12, 0.08).translate(0, 0.62, -2.1), "#fff4c8")];
+      for (const [tx, tz] of [[-0.8, 1.35], [0.8, 1.35], [-0.8, -1.35], [0.8, -1.35]]) parts.push(part(new THREE.CylinderGeometry(0.33, 0.33, 0.25, 10).rotateZ(Math.PI / 2).translate(tx, 0.33, tz), "#16181b"));
+      g.carAll = mergeGeometries(parts)!;
+      g.trunk = new THREE.CylinderGeometry(0.12, 0.16, 2.2, 6).translate(0, 1.1, 0);
+      g.crown = new THREE.IcosahedronGeometry(1.5, 1).scale(1, 1.15, 1).translate(0, 3.2, 0);
+      g.pole = new THREE.CylinderGeometry(0.07, 0.09, 4.2, 6).translate(0, 2.1, 0);
+      g.lampHead = new THREE.BoxGeometry(0.5, 0.12, 0.25).translate(0, 4.2, 0);
+    }
+    const cars: [THREE.Matrix4, THREE.Color][] = [], trees: THREE.Matrix4[] = [], lamps: THREE.Matrix4[] = [];
+    const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1);
+    const at = (wx: number, wz: number, yaw = 0) => { const [x, d] = local(wx, wz); q.setFromAxisAngle(up, yaw); return new THREE.Matrix4().compose(new THREE.Vector3(x, Y, -d), q, one); };
+    const turn = s.h % 2 ? Math.PI / 2 : 0;
+    const G0 = Math.floor((cx - 120) / 32), G1 = Math.ceil((cx + 120) / 32), H0 = Math.floor((cz - 120) / 32), H1 = Math.ceil((cz + 120) / 32);
+    for (let i = G0; i <= G1; i++) for (let j = H0; j <= H1; j++) {
+      if (rnd() < 0.45) cars.push([at(i * 32 + 16 + (rnd() < 0.5 ? -3.4 : 3.4), j * 32 + 4 + rnd() * 20, turn + (rnd() < 0.5 ? 0 : Math.PI)), paints[Math.floor(rnd() * 8)]]);
+      if (rnd() < 0.45) cars.push([at(i * 32 + 4 + rnd() * 20, j * 32 + 16 + (rnd() < 0.5 ? -3.4 : 3.4), turn + Math.PI / 2 + (rnd() < 0.5 ? 0 : Math.PI)), paints[Math.floor(rnd() * 8)]]);
+      // trees and lamps on the pavements at the block corners
+      for (const [ox, oz] of [[9.2, 9.2], [22.8, 22.8], [9.2, 22.8]]) (rnd() < 0.6 ? trees : lamps).push(at(i * 32 + ox, j * 32 + oz));
+    }
+    const inst = (geo: THREE.BufferGeometry, m: THREE.Material, list: THREE.Matrix4[], cols?: THREE.Color[]) => {
+      if (!list.length) return;
+      const im = new THREE.InstancedMesh(geo, m, list.length);
+      list.forEach((mx, k) => { im.setMatrixAt(k, mx); if (cols) im.setColorAt(k, cols[k]); });
+      im.name = "street"; im.computeBoundingSphere(); G.add(im);
+    };
+    inst(g.carAll, this.mat("cars", () => new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0.45, roughness: 0.35 })), cars.map((c) => c[0]), cars.map((c) => c[1]));
+    inst(g.trunk, this.std("#5a4030", 0.9), trees);
+    inst(g.crown, this.mat("leaf", () => new THREE.MeshStandardMaterial({ color: vivid("#4f8f3a"), roughness: 0.9, flatShading: true })), trees);
+    inst(g.pole, this.std("#3d434b", 0.5, 0.5), lamps);
+    inst(g.lampHead, this.std("#ffe9a8", 0.4, 0.3, "#ffd060", 0.5), lamps);
+  }
   private rollers: { ob: Section["obs"][number]; m: THREE.Object3D; x: number }[] = [];
   private turbines: { ob: Section["obs"][number]; cowl: THREE.Object3D; arm: THREE.Object3D }[] = [];
   private pallets: { ob: Section["obs"][number]; load: THREE.Object3D }[] = [];
