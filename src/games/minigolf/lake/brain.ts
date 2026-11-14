@@ -120,7 +120,7 @@ export function distField(h: Hole): Field {
         if (zc) {
           // the ball goes from j to i: on the level (or up and down a ramp), or down off a drop
           const dz = zc[j] - zc[i];
-          if (Math.abs(dz) > 0.2 && !(dz > 0 && nearDrop(h, x0 + (c + cc + 1) * 0.5 * CELL, y0 + (r + rr + 1) * 0.5 * CELL))) continue;
+          if (Math.abs(dz) > 0.1 && !(dz > 0 && nearDrop(h, x0 + (c + cc + 1) * 0.5 * CELL, y0 + (r + rr + 1) * 0.5 * CELL))) continue;
         }
         const nd = d[i] + (dr && dc ? 1.414 : 1) * CELL * cost[j];
         if (nd < d[j]) {

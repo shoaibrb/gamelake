@@ -22,6 +22,7 @@ import {
   millAt,
   moverAt,
   nearest,
+  nearestAt,
   spinAt,
   type Hole,
   type Piece,
@@ -961,14 +962,14 @@ export class LakeScene {
     // ramp) and at each spot look at what's just beyond it. The same height there: no edge (a join). Higher: the
     // other surface's rock wall is the boundary (no rail here). Lower or nothing: a rail (unless it's a drop line)
     // and a rock wall down to the floor. Spots of this surface hidden under a higher one draw nothing.
-    type Sheet = { polys: { outer: Poly; holes: Poly[] }[]; hf: (x: number, y: number) => number };
+    type Sheet = { polys: { outer: Poly; holes: Poly[] }[]; hf: (x: number, y: number) => number; flat: boolean };
     const sheets: Sheet[] = [];
     for (const g of flat) {
       const hf = () => g.z;
       const inner = inn(g.pcs);
       // the green, less its chasms
       feltMesh(clip(inner, cuts, ClipperLib.ClipType.ctDifference), hf, 4);
-      sheets.push({ polys: uni(inner), hf });
+      sheets.push({ polys: uni(inner), hf, flat: true });
       // a chasm's rock walls (no rail round a chasm)
       for (const e of clip(clip(inner, [], ClipperLib.ClipType.ctUnion).map((q) => q.outer), cuts, ClipperLib.ClipType.ctIntersection))
         for (const r of [e.outer, ...e.holes]) cliff(r, hf);
@@ -980,7 +981,7 @@ export class LakeScene {
       // where it lies inside a level or ramp it joins, that surface is drawn (no two greens fighting there)
       const mouths = joinsOf([pc], zr(pc) as [number, number], (lo, hi) => band(pc, lo, hi));
       feltMesh(clip(inner, mouths, ClipperLib.ClipType.ctDifference), hf, 0.5, this.rampMat());
-      sheets.push({ polys: uni(inner), hf });
+      sheets.push({ polys: uni(inner), hf, flat: false });
       // white chevrons up the sloped stretches, pointing uphill, so a ramp reads as a ramp from any angle
       for (let i = 0; i + 1 < pc.pts.length; i++) {
         const [ax, ay, ha = 0] = pc.pts[i];
@@ -1017,91 +1018,187 @@ export class LakeScene {
     const wallUv: number[] = [];
     const bot = this.floorY - 0.25;
     const LT = 0.2;
+    const kerbPos: number[] = [];
+    const kerbUv: number[] = [];
+    let kerbRun = 0;
     for (const sh of sheets) {
       const inside = (x: number, y: number) =>
         sh.polys.some((e) => ClipperLib.Clipper.PointInPolygon({ X: Math.round(x * S), Y: Math.round(y * S) }, e.outer) !== 0 && !e.holes.some((ho) => ClipperLib.Clipper.PointInPolygon({ X: Math.round(x * S), Y: Math.round(y * S) }, ho) === 1));
       for (const e of sh.polys)
-        for (const ring of [e.outer, ...e.holes]) {
-          const pts = dense(ring, 0.12);
-          const n = pts.length;
-          if (n < 3) continue;
-          // outward normals, smoothed over neighbours
-          const raw = pts.map((p, k) => {
-            const a = pts[(k - 1 + n) % n];
-            const b = pts[(k + 1) % n];
-            let nx = b.y - a.y;
-            let ny = -(b.x - a.x);
-            const l = Math.hypot(nx, ny) || 1;
-            nx /= l;
-            ny /= l;
-            if (inside(p.x + nx * 0.05, p.y + ny * 0.05)) {
+        for (const ring0 of [e.outer, ...e.holes]) {
+          // the ring's own corners (straight sides stay straight), short sides merged away
+          const ring: { x: number; y: number }[] = [];
+          for (const q of ring0) {
+            const v = { x: q.X / S, y: q.Y / S };
+            const l = ring[ring.length - 1];
+            if (!l || Math.hypot(v.x - l.x, v.y - l.y) > 0.03) ring.push(v);
+          }
+          if (ring.length > 2 && Math.hypot(ring[0].x - ring[ring.length - 1].x, ring[0].y - ring[ring.length - 1].y) < 0.03) ring.pop();
+          const m = ring.length;
+          if (m < 3) continue;
+          // one outward normal per side
+          const sideN = ring.map((p, k) => {
+            const q = ring[(k + 1) % m];
+            const L = Math.hypot(q.x - p.x, q.y - p.y) || 1;
+            let nx = (q.y - p.y) / L;
+            let ny = -(q.x - p.x) / L;
+            const mx = (p.x + q.x) / 2;
+            const my = (p.y + q.y) / 2;
+            if (inside(mx + nx * 0.05, my + ny * 0.05)) {
               nx = -nx;
               ny = -ny;
             }
             return [nx, ny];
           });
-          const nrm = raw.map((_, k) => {
-            const a = raw[(k - 1 + n) % n];
-            const b = raw[k];
-            const c = raw[(k + 1) % n];
-            const x = a[0] + b[0] * 2 + c[0];
-            const y = a[1] + b[1] * 2 + c[1];
-            const l = Math.hypot(x, y) || 1;
-            return [x / l, y / l];
-          });
-          // what each spot of the edge is: 0 nothing, 1 rail + wall, 2 wall only (a drop)
-          const kind = pts.map((p, k) => {
-            const [nx, ny] = nrm[k];
-            const z = sh.hf(p.x, p.y);
-            if (topAt(h, p.x - nx * 0.06, p.y - ny * 0.06) > z + LT) return 0;
-            const zo = topAt(h, p.x + nx * 0.25, p.y + ny * 0.25);
-            if (zo > z - LT) return 0;
-            return nearDrop(p.x, p.y) ? 2 : 1;
-          });
-          for (let k = 0; k < n; k++) {
-            const k2 = (k + 1) % n;
-            const ka = kind[k];
-            const kb = kind[k2];
-            if (!ka || !kb) continue;
-            const pa = pts[k];
-            const pb = pts[k2];
-            const za = sh.hf(pa.x, pa.y);
-            const zb = sh.hf(pb.x, pb.y);
-            const [ax, ay] = nrm[k];
-            const [bx, by] = nrm[k2];
-            const rail = ka === 1 && kb === 1;
-            // the rock wall: under the rail's outer edge where there's a rail, else right at the green's edge
-            const oa = rail ? RAIL_W : 0;
-            const ob = rail ? RAIL_W : 0;
-            const ta = za - (rail ? 0.28 : 0.02);
-            const tb = zb - (rail ? 0.28 : 0.02);
-            const wa = [pa.x + ax * oa, pa.y + ay * oa];
-            const wb = [pb.x + bx * ob, pb.y + by * ob];
-            wallPos.push(wa[0], bot, -wa[1], wb[0], bot, -wb[1], wb[0], tb, -wb[1], wa[0], bot, -wa[1], wb[0], tb, -wb[1], wa[0], ta, -wa[1]);
-            const u0 = (pa.x + pa.y) / 6;
-            const u1 = u0 + Math.hypot(pb.x - pa.x, pb.y - pa.y) / 6;
-            wallUv.push(u0, bot / 6, u1, bot / 6, u1, tb / 6, u0, bot / 6, u1, tb / 6, u0, ta / 6);
-            if (!rail) continue;
-            // the rail: inner face, top, outer face
-            const A = [pa.x, za - 0.3, -pa.y];
-            const B = [pa.x, za + RAIL_H, -pa.y];
-            const C = [pa.x + ax * RAIL_W, za + RAIL_H, -(pa.y + ay * RAIL_W)];
-            const Dd = [pa.x + ax * RAIL_W, za - 0.3, -(pa.y + ay * RAIL_W)];
-            const A2 = [pb.x, zb - 0.3, -pb.y];
-            const B2 = [pb.x, zb + RAIL_H, -pb.y];
-            const C2 = [pb.x + bx * RAIL_W, zb + RAIL_H, -(pb.y + by * RAIL_W)];
-            const D2 = [pb.x + bx * RAIL_W, zb - 0.3, -(pb.y + by * RAIL_W)];
-            for (const [p1, p2, p3, p4] of [
-              [A, A2, B2, B],
-              [B, B2, C2, C],
-              [C, C2, D2, Dd],
-            ])
-              railPos.push(...p1, ...p2, ...p3, ...p1, ...p3, ...p4);
-            // end caps where the rail stops
-            const prev = kind[(k - 1 + n) % n];
-            const next = kind[(k2 + 1) % n];
-            if (prev !== 1) railPos.push(...A, ...B, ...C, ...A, ...C, ...Dd);
-            if (next !== 1) railPos.push(...A2, ...D2, ...C2, ...A2, ...C2, ...B2);
+          // spots along the edge, about every 0.1, each knowing its side
+          type Spot = { x: number; y: number; side: number; corner: boolean; kind: number };
+          const spots: Spot[] = [];
+          for (let k = 0; k < m; k++) {
+            const p = ring[k];
+            const q = ring[(k + 1) % m];
+            const L = Math.hypot(q.x - p.x, q.y - p.y);
+            const n = Math.max(1, Math.ceil(L / 0.1));
+            for (let j = 0; j < n; j++) spots.push({ x: p.x + ((q.x - p.x) * j) / n, y: p.y + ((q.y - p.y) * j) / n, side: k, corner: j === 0, kind: 0 });
+          }
+          const N = spots.length;
+          // what each spot is: 0 nothing, 1 rail + wall, 2 wall only (a drop line)
+          for (const sp of spots) {
+            const [nx, ny] = sideN[sp.side];
+            // judged a little along the side, never right on a corner
+            const z = sh.hf(sp.x, sp.y);
+            if (topAt(h, sp.x - nx * 0.06, sp.y - ny * 0.06) > z + 0.02) continue;
+            const zo = topAt(h, sp.x + nx * 0.25, sp.y + ny * 0.25);
+            if (zo > z - LT) {
+              if (zo > z + LT) continue;
+              // about the same height beyond: open only where the next surface overlaps this one (a real join).
+              // Two surfaces that merely touch side by side are a wall to the ball: one thin rail on the line
+              // (drawn by the lower one, or the level when they're level)
+              if (nearestAt(h, sp.x + nx * 0.05, sp.y + ny * 0.05, zo).d < -BALL_R) continue;
+              if (zo > z + 1e-3 || (Math.abs(zo - z) <= 1e-3 && !sh.flat)) continue;
+              sp.kind = 3;
+              continue;
+            }
+            sp.kind = nearDrop(sp.x, sp.y) ? 2 : 1;
+          }
+          // no flicker: a run shorter than about half a unit takes its neighbours' kind
+          for (let pass = 0; pass < 3; pass++) {
+            let i0 = 0;
+            while (i0 < N && spots[i0].kind === spots[(i0 - 1 + N) % N].kind) i0++;
+            if (i0 >= N) break;
+            const runs: [number, number][] = [];
+            let st = i0;
+            for (let c = 1; c <= N; c++) {
+              const i = (i0 + c) % N;
+              if (c === N || spots[i].kind !== spots[st % N].kind) {
+                runs.push([st, c - (st - i0)]);
+                st = i0 + c;
+              }
+            }
+            let changed = false;
+            for (let r = 0; r < runs.length; r++) {
+              const [s0, len] = runs[r];
+              if (len >= 5 || runs.length < 2) continue;
+              const before = spots[(s0 - 1 + N) % N].kind;
+              const after = spots[(s0 + len) % N].kind;
+              const to = before === after ? before : Math.max(before, after);
+              if (to === spots[s0 % N].kind) continue;
+              for (let c = 0; c < len; c++) spots[(s0 + c) % N].kind = to;
+              changed = true;
+            }
+            if (!changed) break;
+          }
+          // the offset direction at each spot: the side's normal, mitred at corners
+          const dirAt = (i: number): [number, number, number] => {
+            const sp = spots[i];
+            const b = sideN[sp.side];
+            if (!sp.corner) return [b[0], b[1], 1];
+            const a = sideN[(sp.side - 1 + m) % m];
+            let x = a[0] + b[0];
+            let y = a[1] + b[1];
+            const l = Math.hypot(x, y);
+            if (l < 1e-3) return [b[0], b[1], 1];
+            x /= l;
+            y /= l;
+            const c = Math.max(0.5, x * b[0] + y * b[1]);
+            return [x, y, 1 / c];
+          };
+          // walk each run of edge: straight pieces between corners (and every unit along long sides, for the height)
+          let i0 = 0;
+          while (i0 < N && spots[i0].kind === spots[(i0 - 1 + N) % N].kind) i0++;
+          if (i0 >= N) i0 = 0;
+          let c = 0;
+          while (c < N) {
+            const k0 = spots[(i0 + c) % N].kind;
+            let len = 1;
+            while (c + len < N && spots[(i0 + c + len) % N].kind === k0) len++;
+            if (k0) {
+              const idx: number[] = [];
+              let lastPick = -99;
+              for (let j = 0; j <= len; j++) {
+                const ii = (i0 + c + j) % N;
+                if (j === 0 || j === len || spots[ii].corner || j - lastPick >= 10) {
+                  idx.push(ii);
+                  lastPick = j;
+                }
+              }
+              const rail = k0 === 1 || k0 === 3;
+              const seam = k0 === 3;
+              const off = rail ? RAIL_W : 0;
+              // a seam's rail is thin and sits on the line itself (the ball meets it there from either side)
+              const rIn = seam ? -0.07 : 0;
+              const rOut = seam ? 0.07 : RAIL_W;
+              const pts = idx.map((ii, j) => {
+                const sp = spots[ii];
+                // a run's ends sit square on their own side, corners inside it are mitred
+                const [dx, dy, sc] = j === 0 || j === idx.length - 1 ? [...sideN[j === 0 ? sp.side : spots[(ii - 1 + N) % N].side], 1] : dirAt(ii);
+                return { x: sp.x, y: sp.y, z: sh.hf(sp.x, sp.y), dx: dx * sc, dy: dy * sc };
+              });
+              for (let j = 0; j + 1 < pts.length; j++) {
+                const pa = pts[j];
+                const pb = pts[j + 1];
+                const ta = pa.z - (rail ? 0.28 : 0.02);
+                const tb = pb.z - (rail ? 0.28 : 0.02);
+                if (k0 === 2) {
+                  // a drop line gets a striped kerb along its lip, so the open edge reads as meant
+                  const ka = [pa.x - pa.dx * 0.2, pa.y - pa.dy * 0.2];
+                  const kb = [pb.x - pb.dx * 0.2, pb.y - pb.dy * 0.2];
+                  const v0 = kerbRun / 0.9;
+                  kerbRun += Math.hypot(pb.x - pa.x, pb.y - pa.y);
+                  const v1 = kerbRun / 0.9;
+                  const za2 = pa.z + 0.02;
+                  const zb2 = pb.z + 0.02;
+                  kerbPos.push(pa.x, za2, -pa.y, pb.x, zb2, -pb.y, kb[0], zb2, -kb[1], pa.x, za2, -pa.y, kb[0], zb2, -kb[1], ka[0], za2, -ka[1]);
+                  kerbUv.push(v0, 0, v1, 0, v1, 1, v0, 0, v1, 1, v0, 1);
+                }
+                if (!seam) {
+                const wa = [pa.x + pa.dx * off, pa.y + pa.dy * off];
+                const wb = [pb.x + pb.dx * off, pb.y + pb.dy * off];
+                wallPos.push(wa[0], bot, -wa[1], wb[0], bot, -wb[1], wb[0], tb, -wb[1], wa[0], bot, -wa[1], wb[0], tb, -wb[1], wa[0], ta, -wa[1]);
+                const u0 = (pa.x + pa.y) / 6;
+                const u1 = u0 + Math.hypot(pb.x - pa.x, pb.y - pa.y) / 6;
+                wallUv.push(u0, bot / 6, u1, bot / 6, u1, tb / 6, u0, bot / 6, u1, tb / 6, u0, ta / 6);
+                }
+                if (!rail) continue;
+                const A = [pa.x + pa.dx * rIn, pa.z - 0.3, -(pa.y + pa.dy * rIn)];
+                const B = [pa.x + pa.dx * rIn, pa.z + RAIL_H, -(pa.y + pa.dy * rIn)];
+                const C = [pa.x + pa.dx * rOut, pa.z + RAIL_H, -(pa.y + pa.dy * rOut)];
+                const Dd = [pa.x + pa.dx * rOut, pa.z - 0.3, -(pa.y + pa.dy * rOut)];
+                const A2 = [pb.x + pb.dx * rIn, pb.z - 0.3, -(pb.y + pb.dy * rIn)];
+                const B2 = [pb.x + pb.dx * rIn, pb.z + RAIL_H, -(pb.y + pb.dy * rIn)];
+                const C2 = [pb.x + pb.dx * rOut, pb.z + RAIL_H, -(pb.y + pb.dy * rOut)];
+                const D2 = [pb.x + pb.dx * rOut, pb.z - 0.3, -(pb.y + pb.dy * rOut)];
+                for (const [p1, p2, p3, p4] of [
+                  [A, A2, B2, B],
+                  [B, B2, C2, C],
+                  [C, C2, D2, Dd],
+                ])
+                  railPos.push(...p1, ...p2, ...p3, ...p1, ...p3, ...p4);
+                // end caps where the rail stops
+                if (j === 0 && len < N) railPos.push(...A, ...B, ...C, ...A, ...C, ...Dd);
+                if (j + 2 === pts.length && len < N) railPos.push(...A2, ...D2, ...C2, ...A2, ...C2, ...B2);
+              }
+            }
+            c += len;
           }
         }
     }
@@ -1111,6 +1208,26 @@ export class LakeScene {
       g.computeVertexNormals();
       const m = new THREE.Mesh(g, this.railLv());
       m.castShadow = true;
+      m.receiveShadow = true;
+      this.scene.add(m);
+    }
+    if (kerbPos.length) {
+      const cv = document.createElement("canvas");
+      cv.width = 64;
+      cv.height = 8;
+      const cx = cv.getContext("2d")!;
+      cx.fillStyle = "#f4efe6";
+      cx.fillRect(0, 0, 64, 8);
+      cx.fillStyle = "#d8452f";
+      cx.fillRect(0, 0, 32, 8);
+      const tex = new THREE.CanvasTexture(cv);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(kerbPos, 3));
+      g.setAttribute("uv", new THREE.Float32BufferAttribute(kerbUv, 2));
+      g.computeVertexNormals();
+      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.7, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 }));
       m.receiveShadow = true;
       this.scene.add(m);
     }
