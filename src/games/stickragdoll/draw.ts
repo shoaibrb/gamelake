@@ -3,17 +3,27 @@ import { ARENA, BE, BF, BH, BK, Char, FE, FF, FH, FK, FLOOR, Fighter, Game, HEAD
 const INK = "#07040b";
 
 // ---------------------------------------------------------------- stages
-export type StageId = "dusk" | "moon";
+export type StageId = "dusk" | "moon" | "street" | "garden";
 type Pal = {
   name: string; sky: string[]; orb: string; orbGlow: string; orbX: number; orbY: number; orbR: number;
   ridges: string[]; mist: string; mistA: number; back: string; mid: string; floorTop: string; floorBot: string; edge: string;
-  light: V; prop: string; particles: "petals" | "embers";
+  light: V; prop: string; particles: "petals" | "embers" | "rain" | "leaves";
 };
 export const STAGES: Record<StageId, Pal> = {
   dusk: {
     name: "Bamboo Temple", sky: ["#160c2c", "#4a2257", "#b8475a", "#ee8a52", "#f7c27c"], orb: "#ffe2a8", orbGlow: "rgba(255,190,120,", orbX: 0.62, orbY: 0.5, orbR: 130,
     ridges: ["#b05a6c", "#7c3d62", "#4e2549"], mist: "255,214,176", mistA: 0.42, back: "#3b1c3c", mid: "#1f0f22", floorTop: "#2a1626", floorBot: "#0b0610", edge: "#ffb27a",
     light: { x: 1, y: -0.55 }, prop: "#ff8a3c", particles: "petals",
+  },
+  street: {
+    name: "Neon Street", sky: ["#04050d", "#0a0f2c", "#18194a", "#33245a", "#4f2f66"], orb: "#e6ecff", orbGlow: "rgba(150,170,255,", orbX: 0.78, orbY: 0.2, orbR: 34,
+    ridges: ["#121633", "#0d1028", "#080a1a"], mist: "120,140,255", mistA: 0.14, back: "#0d1028", mid: "#06070f", floorTop: "#15172b", floorBot: "#040409", edge: "#5ad1ff",
+    light: { x: -0.6, y: -1 }, prop: "#bfe3ff", particles: "rain",
+  },
+  garden: {
+    name: "Moon Garden", sky: ["#6fb6e6", "#9fd2ee", "#f3d6ae", "#f2ad86", "#e2876e"], orb: "#fff4cf", orbGlow: "rgba(255,225,160,", orbX: 0.7, orbY: 0.48, orbR: 88,
+    ridges: ["#9cc29a", "#76a477", "#557f58"], mist: "255,240,220", mistA: 0.45, back: "#3c6a48", mid: "#203a28", floorTop: "#5e6f46", floorBot: "#1f2a18", edge: "#fff1c8",
+    light: { x: 1, y: -0.6 }, prop: "#ffd28a", particles: "leaves",
   },
   moon: {
     name: "Blood Moon Gate", sky: ["#030207", "#0e0410", "#220812", "#3d0c16", "#5e151b"], orb: "#ff5a48", orbGlow: "rgba(255,60,50,", orbX: 0.36, orbY: 0.3, orbR: 120,
@@ -93,9 +103,37 @@ function makeLayers(id: StageId): Layers {
   };
   const far = mk(), mid = mk();
   const f = far.getContext("2d")!;
-  ridge(f, p.ridges[0], 400, 90, 7, p.mist, p.mistA);
-  ridge(f, p.ridges[1], 450, 70, 19, p.mist, p.mistA);
-  if (id === "dusk") {
+  if (id === "street") {
+    const r = rng(11);
+    for (const [col, base, hmin, hmax, wmin] of [["#141a3c", 470, 120, 300, 50], ["#0e1230", 520, 90, 240, 70]] as const) {
+      for (let x = 0; x < LW; ) {
+        const w = wmin + r() * 70, h = hmin + r() * (hmax - hmin);
+        f.fillStyle = col;
+        f.fillRect(x, base - h, w, h + 200);
+        if (r() < 0.3) f.fillRect(x + w / 2 - 1, base - h - 30, 2, 30);
+        for (let wy = base - h + 12; wy < base - 10; wy += 16) {
+          for (let wx = x + 8; wx < x + w - 8; wx += 12) {
+            if (r() < 0.32) {
+              f.fillStyle = r() < 0.7 ? "rgba(255,210,122,0.75)" : "rgba(127,211,255,0.7)";
+              f.fillRect(wx, wy, 5, 7);
+            }
+          }
+        }
+        x += w + 4 + r() * 10;
+      }
+    }
+    const g0 = f.createLinearGradient(0, 380, 0, 612);
+    g0.addColorStop(0, `rgba(${p.mist},0)`);
+    g0.addColorStop(1, `rgba(${p.mist},0.18)`);
+    f.fillStyle = g0;
+    f.fillRect(0, 380, LW, 232);
+  } else {
+    ridge(f, p.ridges[0], 400, 90, 7, p.mist, p.mistA);
+    ridge(f, p.ridges[1], 450, 70, 19, p.mist, p.mistA);
+  }
+  if (id === "street" || id === "garden") {
+    // (drawn above)
+  } else if (id === "dusk") {
     // pagodas on the ridge
     for (const [px, py, sc] of [[520, 405, 1], [1860, 420, 0.8]]) {
       f.fillStyle = "#3a1b3a";
@@ -132,11 +170,93 @@ function makeLayers(id: StageId): Layers {
       f.fill();
     }
   }
-  ridge(f, p.ridges[2], 500, 50, 31, p.mist, p.mistA * 0.8);
+  if (id !== "street") ridge(f, p.ridges[2], 500, 50, 31, p.mist, p.mistA * 0.8);
 
   const m = mid.getContext("2d")!;
   const r = rng(id === "dusk" ? 3 : 5);
-  if (id === "dusk") {
+  if (id === "street") {
+    // close buildings with neon signs, fire escapes and wires
+    const signs = ["NOODLES", "24H", "ARCADE", "HOTEL", "KARAOKE", "BAR", "DOJO"];
+    const neon = ["#ff4fd8", "#3ff0ff", "#ffd23f", "#7cff6b", "#ff6b3d"];
+    let k = 0;
+    for (let x = -20; x < LW; ) {
+      const w = 160 + r() * 140, h = 280 + r() * 200;
+      m.fillStyle = p.mid;
+      m.fillRect(x, 612 - h, w, h);
+      m.fillStyle = "#0d0f20";
+      for (let wy = 612 - h + 30; wy < 560; wy += 46) for (let wx = x + 18; wx < x + w - 30; wx += 44) m.fillRect(wx, wy, 22, 28);
+      m.strokeStyle = "#141734";
+      m.lineWidth = 3;
+      for (let fy = 612 - h + 80; fy < 540; fy += 70) {
+        m.strokeRect(x + 20, fy, 60, 4);
+        m.beginPath();
+        m.moveTo(x + 22, fy);
+        m.lineTo(x + 78, fy - 66);
+        m.stroke();
+      }
+      if (r() < 0.85) {
+        const txt = signs[k++ % signs.length];
+        const col = neon[Math.floor(r() * neon.length)];
+        const sx = x + w * 0.35, sy = 612 - h + 60 + r() * 120;
+        m.font = "800 30px 'Arial Black', system-ui, sans-serif";
+        const tw = m.measureText(txt).width;
+        m.shadowColor = col;
+        m.shadowBlur = 18;
+        m.strokeStyle = col;
+        m.lineWidth = 3;
+        m.strokeRect(sx - 10, sy - 30, tw + 20, 42);
+        m.fillStyle = col;
+        m.fillText(txt, sx, sy);
+        m.shadowBlur = 0;
+      }
+      x += w + 30 + r() * 40;
+    }
+    m.strokeStyle = "#05060c";
+    m.lineWidth = 2;
+    for (let x = 0; x < LW; x += 260) {
+      m.beginPath();
+      m.moveTo(x, 300);
+      m.quadraticCurveTo(x + 130, 360, x + 260, 300);
+      m.stroke();
+    }
+  } else if (id === "garden") {
+    // trees with round crowns, clipped hedges with flowers, a moon gate in the wall
+    m.fillStyle = "#4a6b4a";
+    m.fillRect(0, 520, LW, 92);
+    m.fillStyle = "#3f5d40";
+    for (let x = 0; x < LW; x += 48) m.fillRect(x, 520, 46, 6);
+    m.fillStyle = "#c9b98f";
+    m.beginPath();
+    m.arc(1300, 560, 70, Math.PI, 0);
+    m.fill();
+    m.fillStyle = "#24402c";
+    m.beginPath();
+    m.arc(1300, 560, 56, Math.PI, 0);
+    m.fill();
+    for (let x = 30; x < LW; x += 180 + r() * 160) {
+      const h = 200 + r() * 160;
+      m.fillStyle = "#2b2016";
+      m.fillRect(x - 6, 612 - h, 12, h);
+      m.fillStyle = r() < 0.4 ? "#c98aa8" : p.back;
+      for (let i = 0; i < 6; i++) {
+        m.beginPath();
+        m.arc(x + (r() - 0.5) * 120, 612 - h - 10 + (r() - 0.5) * 70, 40 + r() * 30, 0, Math.PI * 2);
+        m.fill();
+      }
+    }
+    for (let x = -30; x < LW; x += 120 + r() * 60) {
+      m.fillStyle = p.mid;
+      m.beginPath();
+      m.roundRect(x, 560, 110, 60, 26);
+      m.fill();
+      for (let i = 0; i < 8; i++) {
+        m.fillStyle = ["#ffd1e1", "#fff3c4", "#ff9fb8", "#ffffff"][Math.floor(r() * 4)];
+        m.beginPath();
+        m.arc(x + 10 + r() * 90, 566 + r() * 24, 3.5, 0, Math.PI * 2);
+        m.fill();
+      }
+    }
+  } else if (id === "dusk") {
     for (let x = -10; x < LW + 20; x += 34) {
       if (r() < 0.35) continue;
       bamboo(m, x + r() * 12, 40 + r() * 200, 612, 7 + r() * 4, p.back, r, (r() - 0.5) * 0.06);
@@ -228,7 +348,7 @@ function chainPath(path: Path2D, pts: V[], w0: number, w1: number) {
 }
 
 /** The fighter's silhouette as separate shapes (filled one by one so overlaps never cancel out). */
-export function bodyPath(ch: Char, p: V[], face: number, hair: V[][] | null): Path2D[] {
+export function bodyPath(ch: Char, p: V[], face: number, hair: V[][] | null, hatOn = true): Path2D[] {
   const parts: Path2D[] = [];
   let path = new Path2D();
   const P = () => {
@@ -331,6 +451,23 @@ export function bodyPath(ch: Char, p: V[], face: number, hair: V[][] | null): Pa
     path.moveTo(hd.x + bkx * (hr + 3) + 9 * s, hd.y - 6 * s);
     path.arc(hd.x + bkx * (hr + 3), hd.y - 6 * s, 9 * s, 0, Math.PI * 2);
   }
+  if (b.hair === "topknot") {
+    P();
+    const kx = hd.x + upx * (hr + 4) - face * 5 * s, ky = hd.y + upy * (hr + 4);
+    path.moveTo(kx + 8 * s, ky);
+    path.arc(kx, ky, 8 * s, 0, Math.PI * 2);
+    taper(P(), { x: kx, y: ky }, { x: kx - face * 14 * s, y: ky + 6 * s }, 7 * s, 3 * s);
+  }
+  if (b.tophat && hatOn) {
+    // a top hat sitting on the head, tilted with it
+    const rx = -upy, ry = upx;
+    const L2 = (a: number, b2: number) => ({ x: hd.x + rx * a * s + upx * (hr - 3 + b2 * s), y: hd.y + ry * a * s + upy * (hr - 3 + b2 * s) });
+    P();
+    const pts2 = [L2(-27, 0), L2(27, 0), L2(27, 7), L2(17, 7), L2(16, 44), L2(-16, 44), L2(-17, 7), L2(-27, 7)];
+    path.moveTo(pts2[0].x, pts2[0].y);
+    for (const q of pts2.slice(1)) path.lineTo(q.x, q.y);
+    path.closePath();
+  }
   if (b.hair === "pony") {
     P();
     path.moveTo(hd.x + hr + 2, hd.y - 2);
@@ -383,7 +520,21 @@ function eyes(c: CanvasRenderingContext2D, f: Fighter, alpha = 1) {
     c.moveTo(x + 4, y - 4);
     c.lineTo(x - 4, y + 4);
     c.stroke();
-  } else if (f.state === "stun" || f.state === "air" || f.state === "thrown") {
+  } else if (f.state === "thrown" || f.state === "kneel" || f.dizzy > 0 || (f.state === "down" && f.dizzy > 0)) {
+    // dizzy spirals
+    c.lineWidth = 1.6;
+    for (const dx of [0, -fw * 9 * s]) {
+      c.beginPath();
+      for (let a = 0; a < Math.PI * 4; a += 0.4) {
+        const rr = 0.8 + a * 0.55 * s;
+        const ang = a + performance.now() / 120;
+        const px = x + dx + Math.cos(ang) * rr, py = y + Math.sin(ang) * rr;
+        if (a === 0) c.moveTo(px, py);
+        else c.lineTo(px, py);
+      }
+      c.stroke();
+    }
+  } else if (f.state === "stun" || f.state === "air" || f.state === "sit") {
     c.beginPath();
     c.arc(x, y, 3.2 * s, 0, Math.PI * 2);
     c.fill();
@@ -405,6 +556,66 @@ function eyes(c: CanvasRenderingContext2D, f: Fighter, alpha = 1) {
 }
 
 function drawFighter(c: CanvasRenderingContext2D, f: Fighter, light: V, t: number) {
+  if (f.alpha <= 0.01) return;
+  c.save();
+  c.globalAlpha = f.alpha;
+  if (f.clipFloor) {
+    c.beginPath();
+    c.rect(-5000, -5000, 10000, 5000 + FLOOR + 2);
+    c.clip();
+  }
+  drawFighterBody(c, f, light, t);
+  c.restore();
+}
+
+function drawSword(c: CanvasRenderingContext2D, f: Fighter) {
+  const p = f.pts;
+  const dx = p[FH].x - p[FE].x, dy = p[FH].y - p[FE].y;
+  const l = Math.hypot(dx, dy) || 1;
+  const ux = dx / l, uy = dy / l;
+  const h = p[FH], s = f.s;
+  const tipX = h.x + ux * 92 * s, tipY = h.y + uy * 92 * s;
+  c.lineCap = "round";
+  c.strokeStyle = "#16161c";
+  c.lineWidth = 6 * s;
+  c.beginPath();
+  c.moveTo(h.x - ux * 14 * s, h.y - uy * 14 * s);
+  c.lineTo(h.x + ux * 8 * s, h.y + uy * 8 * s);
+  c.stroke();
+  c.strokeStyle = f.ch.color;
+  c.globalAlpha *= 0.5;
+  c.lineWidth = 9 * s;
+  c.beginPath();
+  c.moveTo(h.x + ux * 10 * s, h.y + uy * 10 * s);
+  c.lineTo(tipX, tipY);
+  c.stroke();
+  c.globalAlpha /= 0.5;
+  c.strokeStyle = "#eef3f8";
+  c.lineWidth = 3.5 * s;
+  c.stroke();
+}
+
+function drawBurger(c: CanvasRenderingContext2D, x: number, y: number, s: number, rot = 0) {
+  c.save();
+  c.translate(x, y);
+  c.rotate(rot);
+  c.scale(s, s);
+  c.fillStyle = "#e0a54f";
+  c.beginPath();
+  c.arc(0, -3, 13, Math.PI, 0);
+  c.fill();
+  c.fillStyle = "#6fcf4a";
+  c.fillRect(-14, -3, 28, 3);
+  c.fillStyle = "#5a2e16";
+  c.fillRect(-13, 0, 26, 6);
+  c.fillStyle = "#e0a54f";
+  c.beginPath();
+  c.roundRect(-13, 6, 26, 6, 3);
+  c.fill();
+  c.restore();
+}
+
+function drawFighterBody(c: CanvasRenderingContext2D, f: Fighter, light: V, t: number) {
   const p = f.pts;
   const col = f.ch.color;
   // after-images
@@ -434,7 +645,7 @@ function drawFighter(c: CanvasRenderingContext2D, f: Fighter, light: V, t: numbe
     }
     c.globalAlpha = 1;
   }
-  const path = bodyPath(f.ch, p, f.face, f.hair);
+  const path = bodyPath(f.ch, p, f.face, f.hair, f.hatOn);
   c.save();
   // spin flip (spinning kicks): squash across the hip
   if (f.flipT >= 0) {
@@ -461,8 +672,38 @@ function drawFighter(c: CanvasRenderingContext2D, f: Fighter, light: V, t: numbe
     c.arc(hd.x, hd.y, 18 * f.s, -Math.PI * 0.95, -Math.PI * 0.05);
     c.stroke();
   }
+  if (f.ch.body.tophat && f.hatOn) {
+    // band on the hat in the fighter's colour
+    const hd = p[HEAD], n = p[NECK];
+    const ux = (hd.x - n.x) / 24, uy = (hd.y - n.y) / 24;
+    const l = Math.hypot(ux, uy) || 1;
+    const upx = ux / l, upy = uy / l, rx = -upy, ry = upx, s2 = f.s, hr = 18.5 * s2;
+    c.strokeStyle = col;
+    c.lineWidth = 4 * s2;
+    c.beginPath();
+    c.moveTo(hd.x + rx * -16 * s2 + upx * (hr + 9 * s2), hd.y + ry * -16 * s2 + upy * (hr + 9 * s2));
+    c.lineTo(hd.x + rx * 16 * s2 + upx * (hr + 9 * s2), hd.y + ry * 16 * s2 + upy * (hr + 9 * s2));
+    c.stroke();
+  }
+  if (f.sword) drawSword(c, f);
+  if (f.burger) drawBurger(c, p[FH].x + f.face * 6 * f.s, p[FH].y - 4 * f.s, f.s);
   if (f.flash <= 0) eyes(c, f);
-  if (f.special && f.special.t < 0.3 && f.special.kind !== "teleport") {
+  if (f.dizzy > 0 || f.state === "kneel" || (f.state === "thrown" && f.ragT > 0)) {
+    const hd = p[HEAD];
+    for (let i = 0; i < 3; i++) {
+      const a = t * 5 + (i * Math.PI * 2) / 3;
+      const sx = hd.x + Math.cos(a) * 26 * f.s, sy = hd.y - 28 * f.s + Math.sin(a) * 7;
+      c.fillStyle = "#ffd64a";
+      c.beginPath();
+      for (let k = 0; k < 10; k++) {
+        const aa = -Math.PI / 2 + (k * Math.PI) / 5;
+        const rr = k % 2 ? 2.6 : 6;
+        c.lineTo(sx + Math.cos(aa) * rr, sy + Math.sin(aa) * rr);
+      }
+      c.fill();
+    }
+  }
+  if (f.special && f.special.t < 0.3 && f.special.kind !== "teleport" && f.special.kind !== "vanish") {
     c.globalAlpha = 0.25 + Math.sin(t * 40) * 0.15;
     c.fillStyle = col;
     for (const part of path) c.fill(part);
@@ -576,6 +817,45 @@ function fx(c: CanvasRenderingContext2D, g: Game) {
         c.lineTo(e.x + Math.cos(a) * r2, e.y + Math.sin(a) * r2);
         c.stroke();
       }
+    } else if (e.kind === "slash") {
+      const a = 1 - u;
+      c.globalAlpha = a;
+      c.strokeStyle = e.color ?? "#fff";
+      c.lineWidth = 16 * a;
+      c.lineCap = "round";
+      c.beginPath();
+      c.moveTo(e.x, e.y);
+      c.lineTo(e.vx, e.y);
+      c.stroke();
+      c.strokeStyle = "#ffffff";
+      c.lineWidth = 3;
+      c.stroke();
+    } else if (e.kind === "bolt") {
+      const a = 1 - u;
+      const pts: V[] = [];
+      let x = e.x;
+      for (let y = FLOOR - 900; y <= FLOOR; y += 60) {
+        pts.push({ x, y });
+        x = e.x + (Math.sin(y * 0.37 + e.t * 90) * 26) * (1 - (y - FLOOR + 900) / 1100);
+      }
+      pts.push({ x: e.x, y: FLOOR });
+      for (const [w, col] of [[22, e.color ?? "#38bdf8"], [6, "#ffffff"]] as const) {
+        c.globalAlpha = a * (w > 10 ? 0.5 : 1);
+        c.strokeStyle = col;
+        c.lineWidth = w;
+        c.lineJoin = "round";
+        c.beginPath();
+        pts.forEach((q, i) => (i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y)));
+        c.stroke();
+      }
+      c.globalAlpha = a * 0.6;
+      c.fillStyle = e.color ?? "#38bdf8";
+      c.beginPath();
+      c.ellipse(e.x, FLOOR, 70, 14, 0, 0, Math.PI * 2);
+      c.fill();
+    } else if (e.kind === "burger") {
+      c.globalAlpha = 1 - Math.max(0, u - 0.7) / 0.3;
+      drawBurger(c, e.x, e.y, 1, e.rot ?? 0);
     } else if (e.kind === "word") {
       const pop = e.t < 0.08 ? 0.6 + (e.t / 0.08) * 0.6 : e.t < 0.16 ? 1.2 - ((e.t - 0.08) / 0.08) * 0.2 : 1;
       c.save();
@@ -596,6 +876,35 @@ function fx(c: CanvasRenderingContext2D, g: Game) {
     }
   }
   c.globalAlpha = 1;
+  // Trickster's hat in flight
+  for (const h of g.hats) {
+    const col = g.f[h.owner].ch.color;
+    c.save();
+    c.translate(h.x, h.y);
+    c.rotate(h.spin);
+    c.fillStyle = col;
+    c.fillRect(-29, -2, 58, 11);
+    c.fillRect(-19, -46, 38, 48);
+    c.fillStyle = INK;
+    c.fillRect(-27, 0, 54, 7);
+    c.fillRect(-17, -44, 34, 46);
+    c.fillStyle = col;
+    c.fillRect(-17, -14, 34, 5);
+    c.restore();
+  }
+  // where lightning is about to fall
+  for (const b of g.bolts) {
+    if (b.t >= 0) continue;
+    const col = g.f[b.owner].ch.color;
+    const k = 1 + b.t / 0.28;
+    c.globalAlpha = 0.4 + 0.4 * Math.sin(g.time * 40);
+    c.strokeStyle = col;
+    c.lineWidth = 3;
+    c.beginPath();
+    c.ellipse(b.x, FLOOR, 60 * (1.4 - k * 0.4), 12, 0, 0, Math.PI * 2);
+    c.stroke();
+    c.globalAlpha = 1;
+  }
   // chi orbs
   for (const ob of g.orbs) {
     const col = g.f[ob.owner].ch.color;
@@ -693,12 +1002,70 @@ export function render(c: CanvasRenderingContext2D, g: Game, stage: StageId, cam
   c.fillStyle = pool;
   c.fillRect(0, fy, cw, ch - fy);
 
+  if (stage === "street") {
+    for (const [wx, col] of [[420, "#ff4fd8"], [980, "#3ff0ff"], [1380, "#ffd23f"]] as const) {
+      const x = worldToScreenX(wx);
+      const gr = c.createRadialGradient(x, fy + 30 * sc, 0, x, fy + 30 * sc, 120 * sc);
+      gr.addColorStop(0, col + "44");
+      gr.addColorStop(1, col + "00");
+      c.fillStyle = gr;
+      c.fillRect(x - 130 * sc, fy, 260 * sc, 80 * sc);
+    }
+  }
   // world space
   c.save();
   c.translate(cw / 2 - cam.x * sc + shx * sc, ty);
   c.scale(sc, sc);
   // arena ends: stone posts with lamps (where wall bounces happen)
   for (const wx of [WALL_L - 34, WALL_R + 34]) {
+    if (stage === "street" || stage === "garden") {
+      const flick = stage === "street" ? (Math.sin(g.time * 37 + wx) > 0.97 ? 0.4 : 1) : 1;
+      const ly = stage === "street" ? FLOOR - 300 : FLOOR - 120;
+      const lg = c.createRadialGradient(wx, ly, 0, wx, ly, stage === "street" ? 140 : 80);
+      lg.addColorStop(0, P.prop + (stage === "street" ? "aa" : "cc"));
+      lg.addColorStop(1, P.prop + "00");
+      c.globalAlpha = flick;
+      c.fillStyle = lg;
+      c.beginPath();
+      c.arc(wx, ly, stage === "street" ? 140 : 80, 0, Math.PI * 2);
+      c.fill();
+      c.globalAlpha = 1;
+      c.fillStyle = "#07070d";
+      if (stage === "street") {
+        c.fillRect(wx - 6, FLOOR - 300, 12, 300);
+        c.beginPath();
+        c.roundRect(wx - 30, FLOOR - 312, 60, 14, 6);
+        c.fill();
+        c.fillStyle = P.prop;
+        c.globalAlpha = flick;
+        c.fillRect(wx - 24, FLOOR - 299, 48, 5);
+        c.globalAlpha = 0.12 * flick;
+        c.beginPath();
+        c.moveTo(wx - 24, FLOOR - 296);
+        c.lineTo(wx + 24, FLOOR - 296);
+        c.lineTo(wx + 110, FLOOR);
+        c.lineTo(wx - 110, FLOOR);
+        c.closePath();
+        c.fill();
+        c.globalAlpha = 1;
+      } else {
+        // stone lantern
+        c.fillRect(wx - 10, FLOOR - 90, 20, 90);
+        c.fillRect(wx - 28, FLOOR - 104, 56, 14);
+        c.fillStyle = "#ffd28a";
+        c.fillRect(wx - 16, FLOOR - 140, 32, 36);
+        c.fillStyle = "#07070d";
+        c.fillRect(wx - 16, FLOOR - 140, 6, 36);
+        c.fillRect(wx + 10, FLOOR - 140, 6, 36);
+        c.beginPath();
+        c.moveTo(wx - 40, FLOOR - 140);
+        c.lineTo(wx, FLOOR - 172);
+        c.lineTo(wx + 40, FLOOR - 140);
+        c.closePath();
+        c.fill();
+      }
+      continue;
+    }
     c.fillStyle = "#08040a";
     c.fillRect(wx - 18, FLOOR - 230, 36, 230);
     c.fillRect(wx - 28, FLOOR - 240, 56, 16);
@@ -742,10 +1109,13 @@ export function render(c: CanvasRenderingContext2D, g: Game, stage: StageId, cam
   // ambient particles (screen space)
   if (ambientStage !== stage || ambient.length === 0) {
     ambientStage = stage;
-    ambient = Array.from({ length: 34 }, () => ({ x: Math.random(), y: Math.random(), vx: 0, vy: 0, r: 0.6 + Math.random() * 0.9, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 3, pink: Math.random() < 0.5 }));
+    ambient = Array.from({ length: P.particles === "rain" ? 90 : 34 }, () => ({ x: Math.random(), y: Math.random(), vx: 0, vy: 0, r: 0.6 + Math.random() * 0.9, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 3, pink: Math.random() < 0.5 }));
   }
   for (const a2 of ambient) {
-    if (P.particles === "petals") {
+    if (P.particles === "rain") {
+      a2.x -= 0.12 * dt;
+      a2.y += 1.6 * a2.r * dt;
+    } else if (P.particles === "petals" || P.particles === "leaves") {
       a2.x += (-0.02 + Math.sin(g.time + a2.rot) * 0.01) * dt;
       a2.y += 0.05 * a2.r * dt;
     } else {
@@ -758,7 +1128,23 @@ export function render(c: CanvasRenderingContext2D, g: Game, stage: StageId, cam
     if (a2.x < -0.05) a2.x = 1.05;
     if (a2.x > 1.05) a2.x = -0.05;
     const x = a2.x * cw, y = a2.y * ch;
-    if (P.particles === "petals") {
+    if (P.particles === "rain") {
+      c.strokeStyle = "rgba(170,200,255,0.35)";
+      c.lineWidth = 1.2;
+      c.beginPath();
+      c.moveTo(x, y);
+      c.lineTo(x - 4 * sc, y + 22 * a2.r * sc);
+      c.stroke();
+    } else if (P.particles === "leaves") {
+      c.save();
+      c.translate(x, y);
+      c.rotate(a2.rot);
+      c.fillStyle = a2.pink ? "rgba(255,255,255,0.85)" : "rgba(80,140,70,0.85)";
+      c.beginPath();
+      c.ellipse(0, 0, 6 * a2.r * sc, 3 * a2.r * sc, 0, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+    } else if (P.particles === "petals") {
       c.save();
       c.translate(x, y);
       c.rotate(a2.rot);
@@ -782,6 +1168,13 @@ export function render(c: CanvasRenderingContext2D, g: Game, stage: StageId, cam
     for (const x of [fx0, fx1]) {
       c.beginPath();
       c.roundRect(x - 26 * sc, -20, 52 * sc, ch + 40, 26 * sc);
+      c.fill();
+    }
+  } else if (stage === "garden") {
+    c.fillStyle = "rgba(14,26,16,0.92)";
+    for (const [x0, r0] of [[0, 0.16], [cw, 0.14]] as const) {
+      c.beginPath();
+      c.arc(x0, ch * 1.02, Math.min(cw, ch) * r0 * 1.4, 0, Math.PI * 2);
       c.fill();
     }
   } else {

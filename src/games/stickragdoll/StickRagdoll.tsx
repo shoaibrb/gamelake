@@ -9,7 +9,7 @@ import { Bot, CHARS, Game, Input, NO_INPUT, STEP } from "./engine";
 import s from "./stickragdoll.module.css";
 
 type Screen = "menu" | "pick" | "vs" | "play" | "over";
-type Hud = { names: [string, string]; colors: [string, string]; hp: [number, number]; chi: [number, number]; wins: [number, number]; time: number; specials: [string, string] };
+type Hud = { names: [string, string]; colors: [string, string]; hp: [number, number]; chi: [number, number]; wins: [number, number]; time: number; specials: [string, string]; cost: [number, number] };
 const LEVELS = ["Easy", "Medium", "Hard"] as const;
 
 const blank = (): Input => ({ ...NO_INPUT });
@@ -20,11 +20,11 @@ function keyInput(keys: Set<string>, who: 0 | 1, twoP: boolean): Input {
   if (!twoP) {
     return {
       left: k("KeyA", "ArrowLeft"), right: k("KeyD", "ArrowRight"), up: k("KeyW", "ArrowUp", "Space"), down: k("KeyS", "ArrowDown"),
-      punch: k("KeyJ"), kick: k("KeyK"), launch: k("KeyU"), throw: k("KeyO"), block: k("KeyL", "ShiftLeft"), special: k("KeyI"),
+      punch: k("KeyJ"), kick: k("KeyK"), launch: k("KeyU"), throw: k("KeyO"), block: k("KeyL"), special: k("KeyI"), run: k("ShiftLeft", "ShiftRight"),
     };
   }
-  if (who === 0) return { left: k("KeyA"), right: k("KeyD"), up: k("KeyW", "Space"), down: k("KeyS"), punch: k("KeyF"), kick: k("KeyG"), launch: k("KeyR"), throw: k("KeyT"), block: k("KeyH"), special: k("KeyY") };
-  return { left: k("ArrowLeft"), right: k("ArrowRight"), up: k("ArrowUp"), down: k("ArrowDown"), punch: k("Numpad1", "KeyB"), kick: k("Numpad2", "KeyN"), launch: k("Numpad4", "KeyM"), throw: k("Numpad5", "Comma"), block: k("Numpad3", "Period"), special: k("Numpad6", "Slash") };
+  if (who === 0) return { left: k("KeyA"), right: k("KeyD"), up: k("KeyW", "Space"), down: k("KeyS"), punch: k("KeyF"), kick: k("KeyG"), launch: k("KeyR"), throw: k("KeyT"), block: k("KeyH"), special: k("KeyY"), run: k("ShiftLeft") };
+  return { left: k("ArrowLeft"), right: k("ArrowRight"), up: k("ArrowUp"), down: k("ArrowDown"), punch: k("Numpad1", "KeyB"), kick: k("Numpad2", "KeyN"), launch: k("Numpad4", "KeyM"), throw: k("Numpad5", "Comma"), block: k("Numpad3", "Period"), special: k("Numpad6", "Slash"), run: k("ShiftRight", "Numpad0") };
 }
 function merge(a: Input, b: Input): Input {
   const o = { ...a };
@@ -84,7 +84,8 @@ function Pad({ side, input, chiReady }: { side: "full" | "left" | "right"; input
     const l = Math.hypot(dx, dy);
     const m = l > 42 ? 42 / l : 1;
     setKnob({ x: dx * m, y: dy * m });
-    input.current = { ...input.current, left: dx < -16, right: dx > 16, up: dy < -30, down: dy > 26 };
+    // pushed all the way to the side = run
+    input.current = { ...input.current, left: dx < -16, right: dx > 16, up: dy < -30, down: dy > 26, run: Math.abs(dx) > 40 && Math.abs(dy) < 30 };
   };
   const end = () => {
     stick.current = null;
@@ -161,7 +162,8 @@ function Moves({ k }: { k: Keys }) {
       <li>Knocked down? Hold back or forward to <b>roll</b> away. Crouch + <b>{k.kick}</b> sweeps a fighter on the ground (once)</li>
       <li><b>Hold back</b> (away from them) to block · tap back just as a hit lands to <b>parry</b></li>
       <li><b>Crouch</b> ({k.block}) ducks high hits · crouch + back blocks low · crouch + <b>{k.punch}</b> uppercut · crouch + <b>{k.kick}</b> sweep</li>
-      <li><b>{k.special}</b> when a chi bar is full: your fighter&apos;s special</li>
+      <li><b>Double-tap</b> forward or back (or hold Shift) to <b>run</b> · run into a wall to wall-run and backflip over them</li>
+      <li><b>{k.special}</b> when chi is full enough: your fighter&apos;s special (Samon&apos;s snack needs 2 bars)</li>
     </ul>
   );
 }
@@ -224,7 +226,7 @@ export default function StickRagdoll() {
 
   const start = useCallback((p: [number, number], lv: 0 | 1 | 2 | null) => {
     unlock();
-    game.current = new Game(CHARS[p[0]], CHARS[p[1]]);
+    game.current = new Game(CHARS[p[0]], CHARS[p[1]], 60, new URLSearchParams(window.location.search).has("fullchi"));
     bot.current = lv === null ? null : new Bot(lv);
     demo.current = null;
     cam.current = newCam();
@@ -342,6 +344,7 @@ export default function StickRagdoll() {
           wins: [g.f[0].wins, g.f[1].wins],
           time: Math.ceil(g.timer),
           specials: [g.f[0].ch.specialName, g.f[1].ch.specialName],
+          cost: [g.f[0].cost, g.f[1].cost],
         });
       }
       const { cw, ch, dpr } = view.current;
@@ -409,7 +412,7 @@ export default function StickRagdoll() {
                     <span style={{ width: `${Math.max(0, Math.min(1, hud.chi[i] / 100 - k)) * 100}%`, [i === 0 ? "left" : "right"]: 0 }} />
                   </span>
                 ))}
-                {hud.chi[i] >= 100 && <span className={s.ready}>{hud.specials[i]}</span>}
+                {hud.chi[i] >= hud.cost[i] && <span className={s.ready}>{hud.specials[i]}</span>}
               </div>
             </div>
           ))}
@@ -434,7 +437,7 @@ export default function StickRagdoll() {
 
       {screen === "play" && !touch && !twoP && (
         <div className={s.strip} aria-hidden="true">
-          {[["A D", "Move · hold back to block"], ["W", "Jump"], ["S", "Crouch"], ["J", "Punch"], ["K", "Kick"], ["U", "Launch"], ["O", "Grab"], ["I", "Special"], ["Esc", "Pause"]].map(([key, what]) => (
+          {[["A D", "Move · hold back to block"], ["A A / D D", "Run"], ["W", "Jump"], ["S", "Crouch"], ["J", "Punch"], ["K", "Kick"], ["U", "Launch"], ["O", "Grab"], ["I", "Special"], ["Esc", "Pause"]].map(([key, what]) => (
             <span key={what}><kbd>{key}</kbd> {what}</span>
           ))}
         </div>
@@ -442,11 +445,11 @@ export default function StickRagdoll() {
 
       {screen === "play" && touch && hud && (twoP ? (
         <>
-          <Pad side="left" input={t1} chiReady={hud.chi[0] >= 100} />
-          <Pad side="right" input={t2} chiReady={hud.chi[1] >= 100} />
+          <Pad side="left" input={t1} chiReady={hud.chi[0] >= hud.cost[0]} />
+          <Pad side="right" input={t2} chiReady={hud.chi[1] >= hud.cost[1]} />
         </>
       ) : (
-        <Pad side="full" input={t1} chiReady={hud.chi[0] >= 100} />
+        <Pad side="full" input={t1} chiReady={hud.chi[0] >= hud.cost[0]} />
       ))}
 
       {screen === "play" && paused && (

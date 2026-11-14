@@ -36,6 +36,10 @@ export function play(e: Ev) {
       osc({ f: 90, to: 40, dur: 0.16, type: "sine", vol: 0.35 });
       hiss({ f: 500, to: 150, dur: 0.15, vol: 0.12, type: "lowpass" });
       break;
+    case "zap":
+      hiss({ f: 6000, to: 800, dur: 0.35, vol: 0.3, q: 0.5 });
+      osc({ f: 90, to: 40, dur: 0.4, type: "sawtooth", vol: 0.18, lp: 900 });
+      break;
     case "grab":
       osc({ f: 160, to: 90, dur: 0.12, type: "triangle", vol: 0.3 });
       hiss({ f: 900, to: 300, dur: 0.12, vol: 0.12 });

@@ -587,7 +587,7 @@
 .grid {
   flex: 1 1 480px;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 10px;
   align-content: center;
 }
@@ -721,7 +721,7 @@
     flex-basis: 100%;
   }
   .grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .modes,
   .stages {

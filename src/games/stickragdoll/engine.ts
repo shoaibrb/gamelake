@@ -13,21 +13,28 @@ export const WALL_R = ARENA - 70;
 const G = 2700;
 export const STEP = 1 / 120;
 
-export type Hair = "none" | "pony" | "long" | "buns" | "bob" | "mohawk" | "short";
+export type Hair = "none" | "pony" | "long" | "buns" | "bob" | "mohawk" | "short" | "topknot";
 export type Body = {
   h: number; chest: number; waist: number; hip: number; limb: number;
-  female?: boolean; hood?: boolean; hair: Hair; headband?: boolean; beard?: boolean;
+  female?: boolean; hood?: boolean; hair: Hair; headband?: boolean; beard?: boolean; tophat?: boolean;
 };
-export type SpecialKind = "rush" | "whirl" | "slam" | "teleport" | "palm" | "orb" | "cyclone" | "rising";
+export type SpecialKind = "rush" | "whirl" | "slam" | "teleport" | "palm" | "orb" | "cyclone" | "rising" | "vanish" | "sword" | "hat" | "snack" | "zen" | "volt";
 export type Char = {
   name: string; tag: string; color: string; body: Body;
   speed: number; power: number; weight: number; special: SpecialKind; specialName: string;
+  /** Chi a special costs (100 = one bar). */
+  cost?: number;
 };
 
 export const CHARS: Char[] = [
+  { name: "Kuro", tag: "Now you see him. Now you're hit.", color: "#8b7bff", body: { h: 1.04, chest: 15, waist: 11, hip: 13, limb: 0.95, hair: "short" }, speed: 1.04, power: 1, weight: 0.98, special: "vanish", specialName: "Vanishing Act" },
+  { name: "Script", tag: "One draw. One cut. You kneel.", color: "#e9eef5", body: { h: 1.02, chest: 16, waist: 12, hip: 13, limb: 1, hair: "topknot" }, speed: 1.02, power: 1.05, weight: 1, special: "sword", specialName: "Iai Dash" },
+  { name: "Trickster", tag: "His hat shrinks you. Run.", color: "#ffb703", body: { h: 0.98, chest: 14, waist: 11, hip: 13, limb: 0.92, hair: "short", tophat: true }, speed: 1.08, power: 0.95, weight: 0.92, special: "hat", specialName: "Hat Trick" },
+  { name: "Samon", tag: "Hoodie up. Snacks heal everything.", color: "#ff8c42", body: { h: 1.05, chest: 21, waist: 20, hip: 17, limb: 1.2, hood: true, hair: "none" }, speed: 0.92, power: 1.12, weight: 1.2, special: "snack", specialName: "Snack Break", cost: 200 },
+  { name: "Syla", tag: "Sits. Breathes. You wait.", color: "#53e0b5", body: { h: 0.97, chest: 14, waist: 10, hip: 14, limb: 0.9, female: true, hair: "long" }, speed: 1.04, power: 0.96, weight: 0.94, special: "zen", specialName: "Inner Peace" },
+  { name: "Volt", tag: "Calls lightning. Keep moving.", color: "#38bdf8", body: { h: 1, chest: 16, waist: 12, hip: 13, limb: 1, hair: "mohawk" }, speed: 1.06, power: 1, weight: 1, special: "volt", specialName: "Thunder Call" },
   { name: "Kai", tag: "Hoodie up, hands fast", color: "#9be22e", body: { h: 1, chest: 15, waist: 12, hip: 13, limb: 1, hood: true, hair: "none" }, speed: 1.08, power: 1, weight: 1, special: "rush", specialName: "Dragon Rush" },
   { name: "Vex", tag: "Spinning kicks, long ponytail", color: "#c77dff", body: { h: 1, chest: 14, waist: 9, hip: 13, limb: 0.9, female: true, hair: "pony" }, speed: 1.1, power: 0.95, weight: 0.9, special: "whirl", specialName: "Whirlwind" },
-  { name: "Brick", tag: "Big. Slow. Hits like a truck.", color: "#ff6b2c", body: { h: 1.12, chest: 24, waist: 22, hip: 18, limb: 1.35, hair: "none", beard: true }, speed: 0.84, power: 1.25, weight: 1.35, special: "slam", specialName: "Earthquake" },
   { name: "Nyx", tag: "Hooded, vanishes behind you", color: "#1fd1c1", body: { h: 0.97, chest: 14, waist: 10, hip: 13, limb: 0.92, female: true, hood: true, hair: "none" }, speed: 1.06, power: 0.95, weight: 0.92, special: "teleport", specialName: "Shadow Step" },
   { name: "Ronin", tag: "Headband, one perfect palm", color: "#ff3b4e", body: { h: 1.04, chest: 17, waist: 13, hip: 14, limb: 1.05, hair: "short", headband: true }, speed: 1, power: 1.08, weight: 1.05, special: "palm", specialName: "Thunder Palm" },
   { name: "Zara", tag: "Twin buns, throws chi", color: "#ffc93c", body: { h: 0.98, chest: 14, waist: 10, hip: 14, limb: 0.92, female: true, hair: "buns" }, speed: 1.02, power: 1, weight: 0.95, special: "orb", specialName: "Chi Orb" },
@@ -35,9 +42,9 @@ export const CHARS: Char[] = [
   { name: "Juno", tag: "Small, quick, rising fang", color: "#ff7ab6", body: { h: 0.9, chest: 13, waist: 10, hip: 13, limb: 0.88, female: true, hair: "bob" }, speed: 1.14, power: 0.92, weight: 0.85, special: "rising", specialName: "Rising Fang" },
 ];
 
-/** up = jump. Every attack has its own button: punch, kick, launch, throw, special (block is held). */
-export type Input = { left: boolean; right: boolean; up: boolean; down: boolean; punch: boolean; kick: boolean; launch: boolean; throw: boolean; block: boolean; special: boolean };
-export const NO_INPUT: Input = { left: false, right: false, up: false, down: false, punch: false, kick: false, launch: false, throw: false, block: false, special: false };
+/** up = jump. Every attack has its own button: punch, kick, launch, throw, special (block is held); run = hold to run. */
+export type Input = { left: boolean; right: boolean; up: boolean; down: boolean; punch: boolean; kick: boolean; launch: boolean; throw: boolean; block: boolean; special: boolean; run: boolean };
+export const NO_INPUT: Input = { left: false, right: false, up: false, down: false, punch: false, kick: false, launch: false, throw: false, block: false, special: false, run: false };
 
 export type V = { x: number; y: number };
 type Pt = { x: number; y: number; px: number; py: number };
@@ -128,7 +135,7 @@ const M: Record<MoveId, Move> = {
     keys: [[0, JUMP], [0.25, { ...JUMP, ff: [44, 72], lean: 0.25, fh: [10, -40] }], [0.6, { ...JUMP, ff: [44, 72], lean: 0.25, fh: [10, -40] }], [1, JUMP]], word: "SPIKE" },
 };
 
-export type State = "idle" | "walk" | "crouch" | "jump" | "atk" | "stun" | "air" | "down" | "getup" | "block" | "cblock" | "bstun" | "throw" | "thrown" | "hold" | "held" | "roll" | "ko" | "win" | "lose";
+export type State = "idle" | "walk" | "crouch" | "jump" | "atk" | "stun" | "air" | "down" | "getup" | "block" | "cblock" | "bstun" | "throw" | "thrown" | "hold" | "held" | "roll" | "run" | "wall" | "kneel" | "sit" | "ko" | "win" | "lose";
 
 export class Fighter {
   x: number;
@@ -151,6 +158,23 @@ export class Fighter {
   wallB = false;
   groundB = false;
   otg = false;
+  /** 1 = visible; Kuro fades out. */
+  alpha = 1;
+  /** Drawn only above the floor (rising out of the ground). */
+  clipFloor = false;
+  sword = false;
+  burger = false;
+  hatOn = true;
+  shrinkT = 0;
+  shrinkK = 1;
+  dizzy = 0;
+  ragT = 0;
+  homeX = 0;
+  running = 0;
+  tap = { dir: 0, t: -9 };
+  airSpin = 0;
+  wallDir = 1;
+  healFrom = 0;
   throwDir = -1;
   holdHits = 0;
   kneeT = 0;
@@ -183,7 +207,10 @@ export class Fighter {
     this.hair = this.makeHair();
   }
   get s() {
-    return this.ch.body.h;
+    return this.ch.body.h * this.shrinkK;
+  }
+  get cost() {
+    return this.ch.cost ?? 100;
   }
   standY() {
     return FLOOR - 68 * this.s;
@@ -205,6 +232,18 @@ export class Fighter {
     this.flash = 0;
     this.spin = 0;
     this.flipT = -1;
+    this.alpha = 1;
+    this.clipFloor = false;
+    this.sword = false;
+    this.burger = false;
+    this.hatOn = true;
+    this.shrinkT = 0;
+    this.shrinkK = 1;
+    this.dizzy = 0;
+    this.ragT = 0;
+    this.running = 0;
+    this.airSpin = 0;
+    this.otg = false;
     this.trail = [];
     this.ghosts = [];
     this.prev = NO_INPUT;
@@ -235,7 +274,7 @@ export class Fighter {
       const lift1 = Math.max(0, Math.cos(this.walkPh)) * 9;
       const lift2 = Math.max(0, -Math.cos(this.walkPh)) * 9;
       p = mix(STANCE, { ff: [21 + a * 14, 68 - lift1], bf: [-19 - a * 14, 68 - lift2], dy: 8 + Math.abs(a) * 2 });
-    } else if (st === "jump") p = mix(STANCE, JUMP);
+    } else if (st === "jump") p = mix(STANCE, { ...JUMP, rot: this.airSpin > 0 ? -this.airSpin : 0 });
     else if (st === "crouch") p = mix(STANCE, CROUCH);
     else if (st === "cblock" || (st === "bstun" && this.lowGuard)) p = mix(STANCE, CBLOCK);
     else if (st === "block" || st === "bstun") p = mix(STANCE, BLOCK);
@@ -246,6 +285,12 @@ export class Fighter {
     else if (st === "throw") p = mix(STANCE, THROWING);
     else if (st === "hold") p = mix(STANCE, { lean: 0.38, dy: 12, fh: [34, 26], bh: [28, 34], ff: this.kneeT > 0 ? [36, 28] : [26, 68], bf: [-26, 68] });
     else if (st === "held") p = mix(STANCE, { lean: 1.15, dy: 22, fh: [-6 + Math.sin(time * 30) * 8, 44], bh: [-22, 34 + Math.cos(time * 28) * 8], ff: [14, 68], bf: [-30, 68], tilt: 0.4 });
+    else if (st === "run") {
+      const a = Math.sin(this.walkPh);
+      p = mix(STANCE, { lean: 0.42, dy: 10, ff: [26 + a * 26, 68 - Math.max(0, Math.cos(this.walkPh)) * 16], bf: [-24 - a * 26, 68 - Math.max(0, -Math.cos(this.walkPh)) * 16], fh: [10 - a * 24, 4], bh: [-6 + a * 24, 6] });
+    } else if (st === "wall") p = mix(STANCE, { lean: -0.2, dy: 0, ff: [40, 20 + Math.sin(this.st * 40) * 10], bf: [30, 50 - Math.sin(this.st * 40) * 10], fh: [-20, -20], bh: [-30, 0] });
+    else if (st === "kneel") p = lerpPose(mix(STANCE, STUN), mix(STANCE, { lean: 0.75, dy: 40, ff: [26, 68], bf: [-28, 66], fh: [8, 46], bh: [-4, 50], tilt: 0.5 }), ease(Math.min(1, this.st / 0.9)));
+    else if (st === "sit") p = mix(STANCE, { lean: 0.05, dy: 52, ff: [-6, 66], bf: [14, 66], fh: [26, 44 + Math.sin(time * 9) * 4], bh: [18, 48], tilt: 0.25 + Math.sin(time * 2) * 0.1 });
     else if (st === "roll") p = mix(STANCE, { lean: 0.9, dy: 22, fh: [24, 26], bh: [12, 30], ff: [26, 38], bf: [12, 44], rot: (this.st / 0.42) * Math.PI * 2 * this.rollDir * this.face });
     else if (st === "win") p = mix(STANCE, { ...WIN, fh: [18, -66 + Math.sin(time * 8) * 6] });
     else if (st === "lose") p = mix(STANCE, { lean: 0.5, dy: 20, fh: [20, 30], bh: [10, 34] });
@@ -290,6 +335,18 @@ export class Fighter {
       case "orb": return mix(p, t < 0.25 ? { fh: [-10, 4], bh: [-16, 10], dy: 16 } : { fh: [70, -14], bh: [66, -6], lean: 0.4 });
       case "cyclone": return mix(p, { fh: [60, -18], bh: [-60, -18], lean: 0, dy: 6 });
       case "rising": return mix(p, t < 0.12 ? { dy: 26, fh: [20, 14], lean: 0.3 } : { fh: [30, -80], lean: -0.2 });
+      case "vanish":
+        if (sp.phase === 2) return mix(p, { ff: [82, -24], lean: -0.45 });
+        if (sp.phase === 3) return mix(p, { ...JUMP, ff: [44, 72], lean: 0.25, fh: [10, -40] });
+        if (sp.phase === 4) return mix(p, { fh: [36, -78], lean: -0.15, dy: -4 });
+        return p;
+      case "sword":
+        if (sp.phase === 0) return mix(p, { lean: 0.3, dy: 22, fh: [6, 26], bh: [2, 24], ff: [34, 68], bf: [-34, 68] });
+        return mix(p, { lean: 0.55, dy: 26, fh: [74, -6], bh: [-40, 10], ff: [46, 68], bf: [-48, 66] });
+      case "hat": return mix(p, t < 0.2 ? { fh: [-20, -40], lean: -0.1 } : { fh: [70, -20], lean: 0.35 });
+      case "snack": return mix(p, { fh: [14, -34 + Math.sin(t * 22) * 3], bh: [10, -26], lean: 0.02, dy: 6 });
+      case "zen": return mix(p, { lean: 0, dy: 52, ff: [-6, 66], bf: [14, 66], fh: [26, 44], bh: [20, 46], tilt: 0 });
+      case "volt": return mix(p, t < 0.3 ? { fh: [10, -50], lean: -0.05 } : { fh: [6, -86], bh: [-30, -20], lean: -0.1 });
     }
   }
 }
@@ -313,10 +370,10 @@ function segDist(p: V, a: V, b: V) {
 }
 
 export type Fx = {
-  kind: "spark" | "ink" | "dust" | "word" | "ring" | "flash" | "speed" | "shock" | "ember";
+  kind: "spark" | "ink" | "dust" | "word" | "ring" | "flash" | "speed" | "shock" | "ember" | "slash" | "bolt" | "burger";
   x: number; y: number; vx: number; vy: number; t: number; life: number; size?: number; color?: string; text?: string; rot?: number;
 };
-export type Ev = "light" | "heavy" | "kick" | "whoosh" | "block" | "parry" | "grab" | "tech" | "roll" | "launch" | "bounce" | "land" | "throw" | "ko" | "round" | "fight" | "special" | "slam" | "orb" | "jump" | "win" | "perfect";
+export type Ev = "light" | "heavy" | "kick" | "whoosh" | "block" | "parry" | "grab" | "tech" | "roll" | "zap" | "launch" | "bounce" | "land" | "throw" | "ko" | "round" | "fight" | "special" | "slam" | "orb" | "jump" | "win" | "perfect";
 export type Phase = "intro" | "fight" | "ko" | "roundEnd" | "over";
 type HitSpec = { dmg: number; stun: number; kb: [number, number]; launch?: boolean; knock?: boolean; heavy?: boolean; spike?: boolean; wall?: boolean; at: V; word?: string; unblockable?: boolean; kick?: boolean; low?: boolean; overhead?: boolean };
 
@@ -338,7 +395,13 @@ export class Game {
   winner = -1;
   roundWinner = -1;
   orbs: { x: number; y: number; vx: number; owner: number; t: number }[] = [];
-  constructor(a: Char, b: Char, public roundTime = 60) {
+  hats: { x: number; y: number; vx: number; vy: number; owner: number; t: number; back: boolean; spin: number }[] = [];
+  /** Lightning: a marker on the floor (t < 0), then the bolt (t ≥ 0). */
+  bolts: { x: number; t: number; owner: number; last: boolean; hit: boolean }[] = [];
+  /** Playtest helper (?fullchi): both start every round with a full chi meter. */
+  fullChi = false;
+  constructor(a: Char, b: Char, public roundTime = 60, fullChi = false) {
+    this.fullChi = fullChi;
     this.f = [new Fighter(0, a, ARENA / 2 - 170), new Fighter(1, b, ARENA / 2 + 170)];
     this.startRound();
   }
@@ -346,7 +409,10 @@ export class Game {
   startRound() {
     this.f[0].reset(ARENA / 2 - 170, 1);
     this.f[1].reset(ARENA / 2 + 170, -1);
+    if (this.fullChi) this.f[0].chi = this.f[1].chi = 300;
     this.orbs = [];
+    this.hats = [];
+    this.bolts = [];
     this.phase = "intro";
     this.phaseT = 0;
     this.timer = this.roundTime;
@@ -403,6 +469,8 @@ export class Game {
     this.separate();
     if (live) this.hits();
     this.stepOrbs(sdt);
+    this.stepHats(sdt);
+    this.stepBolts(sdt);
     this.stepFx(sdt);
   }
 
@@ -452,7 +520,7 @@ export class Game {
   /** Bodies push each other apart (no walking through), unless one is down, flying or teleporting. */
   private separate() {
     const [a, b] = this.f;
-    const skip = (f: Fighter) => f.state === "down" || f.state === "ko" || f.state === "thrown" || f.state === "hold" || f.state === "held" || f.state === "roll" || f.special?.kind === "teleport";
+    const skip = (f: Fighter) => f.state === "down" || f.state === "ko" || f.state === "thrown" || f.state === "hold" || f.state === "held" || f.state === "roll" || f.state === "sit" || f.special?.kind === "teleport" || f.special?.kind === "vanish" || f.special?.kind === "sword";
     if (skip(a) || skip(b)) return;
     if (Math.abs(a.y - b.y) > 90 * Math.max(a.s, b.s)) return;
     const min = 34 * ((a.s + b.s) / 2) * (0.6 + Math.max(a.ch.body.chest, b.ch.body.chest) / 40);
@@ -486,6 +554,14 @@ export class Game {
     const fwd = f.face === 1 ? inp.right : inp.left;
     const back = f.face === 1 ? inp.left : inp.right;
     const pP = pressed("punch"), pK = pressed("kick"), pS = pressed("special"), pU = pressed("up"), pL = pressed("launch"), pT = pressed("throw");
+    for (const d of [-1, 1]) {
+      if (pressed(d < 0 ? "left" : "right")) {
+        if (f.tap.dir === d && this.time - f.tap.t < 0.28) f.running = d;
+        f.tap = { dir: d, t: this.time };
+      }
+    }
+    if (f.running && !(f.running < 0 ? inp.left : inp.right)) f.running = 0;
+    if (inp.run && (inp.left || inp.right)) f.running = inp.right ? 1 : -1;
     f.prev = inp;
     f.st += dt;
     f.invul = Math.max(0, f.invul - dt);
@@ -513,8 +589,25 @@ export class Game {
       this.ragdoll(f, dt);
       return;
     }
+    if (f.state === "thrown" && f.ragT > 0) {
+      this.ragdoll(f, dt);
+      f.ragT -= dt;
+      const settled = f.pts.every((q) => Math.abs(q.y - q.py) < 2) && f.pts[HIP].y > FLOOR - 50;
+      if ((f.ragT <= 0 && f.pts[HIP].y > FLOOR - 60) || (settled && f.ragT < 0.6)) {
+        f.ragT = 0;
+        f.state = "down";
+        f.st = 0;
+        f.ground = true;
+        f.vx = f.vy = 0;
+        f.spin = 0;
+        f.x = Math.max(WALL_L, Math.min(WALL_R, f.pts[HIP].x));
+        f.y = f.standY() + 52 * f.s;
+        f.dizzy = 1.4;
+      }
+      return;
+    }
 
-    const free = f.state === "idle" || f.state === "walk" || f.state === "block" || f.state === "crouch" || f.state === "cblock";
+    const free = f.state === "idle" || f.state === "walk" || f.state === "run" || f.state === "block" || f.state === "crouch" || f.state === "cblock";
     const throwTry = pT || (Math.abs(f.pressedAt.punch - f.pressedAt.kick) < 0.09 && (pP || pK));
     // something is coming at us: holding back (or Block) guards instead of walking away
     const threat = ((o.state === "atk" || !!o.special) && Math.abs(o.x - f.x) < 280) || this.orbs.some((ob) => ob.owner === o.idx && Math.abs(ob.x - f.x) < 320);
@@ -523,8 +616,8 @@ export class Game {
       if (throwTry) {
         f.buffered = null;
         this.start(f, M.grab);
-      } else if (pS && f.chi >= 100) {
-        this.startSpecial(f);
+      } else if (pS && f.chi >= f.cost) {
+        this.startSpecial(f, o);
       } else if (pU && !inp.down) {
         f.state = "jump";
         f.ground = false;
@@ -545,9 +638,25 @@ export class Game {
         if (f.state !== "block") f.st = 0;
         f.state = "block";
         f.vx = 0;
+      } else if (f.running) {
+        // running: into a wall it becomes a wall run and a backflip
+        const d = f.running;
+        f.face = d === 1 ? 1 : -1;
+        f.vx = d * 560 * f.ch.speed * (f.shrinkT > 0 ? 1.15 : 1);
+        f.state = "run";
+        f.walkPh += dt * 17;
+        if ((d < 0 && f.x <= WALL_L + 2) || (d > 0 && f.x >= WALL_R - 2)) {
+          f.state = "wall";
+          f.st = 0;
+          f.wallDir = d;
+          f.ground = false;
+          f.vy = -900;
+          f.vx = 0;
+          f.running = 0;
+        }
       } else {
         const dir = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
-        f.vx = dir * (dir * f.face > 0 ? 230 : 180) * f.ch.speed;
+        f.vx = dir * (dir * f.face > 0 ? 230 : 180) * f.ch.speed * (f.shrinkT > 0 ? 1.15 : 1);
         f.state = dir ? "walk" : "idle";
         if (dir) f.walkPh += dt * 11 * f.ch.speed;
       }
@@ -556,7 +665,7 @@ export class Game {
         const k = f.buffered.k;
         f.buffered = null;
         this.start(f, k === "dK" || k === "L" ? M.spike : k.endsWith("P") ? M.airP : M.airK);
-      } else if (pS && f.chi >= 100) this.startSpecial(f);
+      } else if (pS && f.chi >= f.cost) this.startSpecial(f, o);
     }
 
     if (f.state === "atk" && f.move) {
@@ -594,6 +703,35 @@ export class Game {
     } else if (f.trail.length) f.trail.shift();
 
     if (f.special) this.stepSpecial(f, o, dt);
+
+    if (f.state === "wall") {
+      f.vx = 0;
+      f.x = f.wallDir < 0 ? WALL_L : WALL_R;
+      if (f.st > 0.24) {
+        f.state = "jump";
+        f.face = f.wallDir < 0 ? 1 : -1;
+        f.vy = -1200;
+        f.vx = -f.wallDir * 430;
+        f.airSpin = 0.001;
+        f.st = 0;
+        this.word(f.x - f.wallDir * 40, f.y - 120, "FLIP!", f.ch.color, 0.7);
+        this.emit("jump");
+      }
+    }
+    if (f.airSpin > 0) {
+      f.airSpin += dt * 10;
+      if (f.airSpin >= Math.PI * 2 || f.state !== "jump") f.airSpin = 0;
+    }
+    if (f.shrinkT > 0) {
+      f.shrinkT -= dt;
+      if (f.shrinkT <= 0) this.word(f.x, f.y - 120, "BACK TO SIZE", f.ch.color, 0.7);
+    }
+    f.shrinkK += ((f.shrinkT > 0 ? 0.55 : 1) - f.shrinkK) * Math.min(1, dt * 6);
+    f.dizzy = Math.max(0, f.dizzy - dt);
+    if (f.state === "kneel" && f.st > 1.1) {
+      f.state = "down";
+      f.st = 0;
+    }
 
     // headlock: the grabber can knee (punch) up to 3 times; after 0.6 s they throw toward the direction held
     if (f.state === "hold") {
@@ -671,6 +809,17 @@ export class Game {
     if (f.state === "air" || (f.state === "thrown" && f.st >= 0.3)) f.spin += dt * (f.vx * f.face < 0 ? -1 : 1) * 5.5;
 
     // ---- physics
+    if (f.state === "thrown" && f.st >= 0.3 && f.ragT <= 0) {
+      // let go: from here the thrown fighter flops as a ragdoll
+      f.ragT = 1.3;
+      for (const q of f.pts) {
+        q.px = q.x - f.vx / 120 * (0.8 + Math.random() * 0.4);
+        q.py = q.y - f.vy / 120 * (0.8 + Math.random() * 0.4);
+      }
+      f.pts[HEAD].px -= f.vx / 120 * 0.5;
+      this.word(f.x, f.y - 120, "WHEEE", "#fff3e2", 0.7);
+      return;
+    }
     const held = f.state === "thrown" && f.st < 0.3;
     if (held) {
       // held by the thrower and swung over their head
@@ -749,6 +898,10 @@ export class Game {
           f.move = null;
         }
       }
+    }
+    if (f.ground && !f.clipFloor && f.state !== "down" && f.state !== "getup" && f.state !== "roll" && f.state !== "thrown") {
+      f.y = sy;
+      if (f.vy > 0) f.vy = 0;
     }
     if (f.state === "down") f.y = sy + 52 * f.s;
     if (f.state === "roll") f.y = sy + 26 * f.s;
@@ -928,7 +1081,13 @@ export class Game {
     // damage, scaled down over a long combo
     f.combo = f.comboT > 0 ? f.combo + 1 : 1;
     const pr = Math.max(0.35, 1 - (f.combo - 1) * 0.08);
-    const dmg = h.dmg * f.ch.power * pr * (wasDown ? 0.6 : 1);
+    if (o.special?.kind === "snack" && o.burger) {
+      this.word(o.x, o.y - 140, "MY BURGER!", "#ff8c42", 0.9);
+      this.fx.push({ kind: "burger", x: o.pts[FH].x, y: o.pts[FH].y, vx: f.face * 220, vy: -420, t: 0, life: 1.2, rot: 0 });
+    }
+    if (f.shrinkT > 0) h = { ...h, kb: [h.kb[0] * 0.5, h.kb[1] * 0.6], launch: false, heavy: false };
+    if (o.shrinkT > 0) h = { ...h, kb: [h.kb[0] * 1.3, h.kb[1] * 1.15] };
+    const dmg = h.dmg * f.ch.power * pr * (wasDown ? 0.6 : 1) * (f.shrinkT > 0 ? 0.35 : 1);
     f.comboDmg = (f.combo > 1 ? f.comboDmg : 0) + dmg;
     f.comboT = 1.1;
     o.hp = Math.max(0, o.hp - dmg);
@@ -936,7 +1095,8 @@ export class Game {
     o.chi = Math.min(300, o.chi + 4 + dmg);
     o.flash = 0.09;
     o.move = null;
-    o.special = null;
+    this.clearSpecial(o);
+    if (o.state === "sit" || o.state === "kneel") o.state = "stun";
     o.st = 0;
     o.hitT = h.stun;
     if (o.hp <= 0) {
@@ -1002,8 +1162,9 @@ export class Game {
 
   private ko(f: Fighter, o: Fighter, at: V) {
     o.state = "ko";
-    o.special = null;
+    this.clearSpecial(o);
     o.move = null;
+    o.ragT = 0;
     const v = 760 + Math.random() * 200;
     const dt = 1 / 60;
     for (let i = 0; i < o.pts.length; i++) {
@@ -1022,7 +1183,7 @@ export class Game {
       this.fx.push({ kind: "ink", x: at.x, y: at.y, vx: Math.cos(a) * vv, vy: Math.sin(a) * vv, t: 0, life: 0.8, size: 4 + Math.random() * 8 });
     }
     f.move = null;
-    f.special = null;
+    this.clearSpecial(f);
     if (f.state === "atk") f.state = f.ground ? "idle" : "jump";
     this.endRound(f.idx, "KO");
   }
@@ -1085,8 +1246,8 @@ export class Game {
   }
 
   // ---------------------------------------------------------------- specials
-  private startSpecial(f: Fighter) {
-    f.chi -= 100;
+  private startSpecial(f: Fighter, o: Fighter) {
+    f.chi -= f.cost;
     f.special = { kind: f.ch.special, t: 0, phase: 0 };
     f.state = "atk";
     f.move = null;
@@ -1094,16 +1255,37 @@ export class Game {
     f.hitT = -1;
     f.invul = 0.15;
     f.buffered = null;
+    f.running = 0;
+    f.homeX = f.x;
+    f.healFrom = f.hp;
     this.word(f.x, f.y - 150 * f.s, f.ch.specialName.toUpperCase(), f.ch.color, 1);
     this.emit("special");
     this.fx.push({ kind: "ring", x: f.x, y: f.y - 30, vx: 0, vy: 0, t: 0, life: 0.35, size: 1.6, color: f.ch.color });
     this.slow = 0.5;
     this.slowT = 0.12;
+    if (f.ch.special === "zen" && o.ground && o.state !== "ko" && o.state !== "down" && o.state !== "thrown" && o.state !== "held") {
+      // both sit: the other one has to wait it out
+      o.state = "sit";
+      o.st = 0;
+      o.vx = 0;
+      o.move = null;
+      this.clearSpecial(o);
+      this.word(o.x, o.y - 140, "SIT.", "#53e0b5", 0.9);
+    }
   }
 
-  private specialHit(f: Fighter, o: Fighter, at: V, dmg: number, kb: [number, number], opts: { launch?: boolean; heavy?: boolean; wall?: boolean; unblockable?: boolean } = {}) {
+  private clearSpecial(f: Fighter) {
+    f.special = null;
+    f.alpha = 1;
+    f.clipFloor = false;
+    f.sword = false;
+    f.burger = false;
+    f.flipT = -1;
+  }
+
+  private specialHit(f: Fighter, o: Fighter, at: V, dmg: number, kb: [number, number], opts: { launch?: boolean; heavy?: boolean; wall?: boolean; unblockable?: boolean; stun?: number; word?: string } = {}) {
     if (!this.hittable(o)) return false;
-    this.land(f, o, { dmg, stun: 0.6, kb, at: { x: at.x, y: at.y }, ...opts });
+    this.land(f, o, { dmg, stun: opts.stun ?? 0.6, kb, at: { x: at.x, y: at.y }, ...opts });
     return true;
   }
 
@@ -1115,9 +1297,12 @@ export class Game {
       if (Math.floor(sp.t / every) !== Math.floor((sp.t - dt) / every)) f.ghosts.push({ pts: f.pts.map((p) => ({ x: p.x, y: p.y })), t: 0 });
     };
     const done = () => {
-      f.special = null;
-      f.flipT = -1;
+      this.clearSpecial(f);
       f.state = f.ground ? "idle" : "jump";
+    };
+    const fade = (a: number, b: number, out: boolean) => {
+      const u = Math.max(0, Math.min(1, (sp.t - a) / (b - a)));
+      f.alpha = out ? 1 - u : u;
     };
     switch (sp.kind) {
       case "rush": {
@@ -1180,7 +1365,7 @@ export class Game {
         }
         if (sp.phase === 0 && sp.t >= 0.25) {
           sp.phase = 1;
-          f.x = Math.max(WALL_L, Math.min(WALL_R, o.x - o.face * 90));
+          f.x = Math.max(WALL_L, Math.min(WALL_R, o.x - o.face * 90 * o.s));
           f.face = o.x >= f.x ? 1 : -1;
           this.fx.push({ kind: "ring", x: f.x, y: f.y - 40, vx: 0, vy: 0, t: 0, life: 0.3, size: 1.2, color: f.ch.color });
         }
@@ -1230,6 +1415,189 @@ export class Game {
         if (sp.t > 0.95) done();
         break;
       }
+      case "vanish": {
+        // fade out → behind them, kick → fade → above them, axe kick → fade → out of the floor under them, launch → home
+        f.invul = 0.05;
+        const t = sp.t;
+        const behind = () => Math.max(WALL_L, Math.min(WALL_R, o.x - o.face * 72 * o.s));
+        if (sp.phase === 0) {
+          fade(0, 0.14, true);
+          if (t >= 0.14) {
+            sp.phase = 2;
+            f.x = behind();
+            f.y = f.standY();
+            f.ground = true;
+            f.face = o.x >= f.x ? 1 : -1;
+            f.alpha = 1;
+            f.hitCount = 0;
+            this.fx.push({ kind: "ring", x: f.x, y: f.y - 40, vx: 0, vy: 0, t: 0, life: 0.3, size: 1, color: f.ch.color });
+          }
+        } else if (sp.phase === 2) {
+          f.vx = 0;
+          if (t > 0.16 && t < 0.32 && f.hitCount === 0 && near(40)) {
+            f.hitCount = 1;
+            this.specialHit(f, o, f.pts[FF], 6, [30, 0], { unblockable: true, stun: 1 });
+          }
+          if (t > 0.32) fade(0.32, 0.44, true);
+          if (t >= 0.44) {
+            sp.phase = 3;
+            f.x = Math.max(WALL_L, Math.min(WALL_R, o.x - o.face * 20));
+            f.y = o.y - 230 * o.s;
+            f.ground = false;
+            f.vy = 150;
+            f.vx = 0;
+            f.face = o.x >= f.x ? 1 : -1;
+            f.alpha = 1;
+            this.fx.push({ kind: "ring", x: f.x, y: f.y - 40, vx: 0, vy: 0, t: 0, life: 0.3, size: 1, color: f.ch.color });
+          }
+        } else if (sp.phase === 3) {
+          if (t > 0.46 && t < 0.66 && f.hitCount === 1 && near(44)) {
+            f.hitCount = 2;
+            this.specialHit(f, o, f.pts[FF], 6, [0, 0], { unblockable: true, stun: 1, word: "FROM ABOVE" });
+          }
+          if (t > 0.64) fade(0.64, 0.76, true);
+          if (t >= 0.76) {
+            sp.phase = 4;
+            f.x = o.x;
+            f.face = (o.face === 1 ? -1 : 1);
+            f.ground = true;
+            f.vy = 0;
+            f.clipFloor = true;
+            f.alpha = 1;
+            this.dust(f.x, 16);
+          }
+        } else if (sp.phase === 4) {
+          const u = Math.min(1, (t - 0.76) / 0.12);
+          f.y = f.standY() + 120 * f.s * (1 - u);
+          f.vx = 0;
+          if (t > 0.82 && t < 0.98 && f.hitCount < 3 && near(46)) {
+            f.hitCount = 3;
+            this.specialHit(f, o, f.pts[FH], 8, [20, -1120], { unblockable: true, launch: true, heavy: true, word: "FROM BELOW" });
+          }
+          if (t > 0.92) f.clipFloor = false;
+          if (t > 0.98) fade(0.98, 1.1, true);
+          if (t >= 1.1) {
+            sp.phase = 5;
+            f.x = f.homeX;
+            f.y = f.standY();
+            f.ground = true;
+            f.clipFloor = false;
+          }
+        } else if (sp.phase === 5) {
+          fade(1.1, 1.24, false);
+          if (t >= 1.26) done();
+        }
+        break;
+      }
+      case "sword": {
+        // draw, dash through to the far side, the cut lands a beat later and they sink to their knees
+        f.sword = true;
+        const t = sp.t;
+        if (sp.phase === 0 && t >= 0.4) {
+          sp.phase = 1;
+          f.homeX = f.x;
+          const target = Math.max(WALL_L, Math.min(WALL_R, o.x + f.face * 250));
+          f.hitT = target;
+          f.hitCount = 0;
+          this.emit("whoosh");
+        }
+        if (sp.phase === 1) {
+          f.invul = 0.05;
+          const u = Math.min(1, (t - 0.4) / 0.12);
+          const from = f.homeX, to = f.hitT;
+          f.x = from + (to - from) * u;
+          f.vx = 0;
+          ghost(0.02);
+          const crossed = (o.x - from) * (o.x - f.x) <= 0;
+          if (crossed && f.hitCount === 0 && this.hittable(o) && Math.abs(o.y - f.y) < 120) f.hitCount = 1;
+          if (u >= 1) {
+            sp.phase = 2;
+            this.fx.push({ kind: "slash", x: from, y: f.pts[NECK].y + 20, vx: to, vy: 0, t: 0, life: 0.7, color: f.ch.color });
+            if (f.hitCount === 1) {
+              this.slow = 0.35;
+              this.slowT = 0.8;
+              o.state = "stun";
+              o.st = 0;
+              o.hitT = 2;
+              o.vx = 0;
+            }
+          }
+        }
+        if (sp.phase === 2 && t >= 0.95) {
+          sp.phase = 3;
+          f.sword = false;
+          this.emit("slam");
+          if (f.hitCount === 1 && o.state !== "ko") {
+            const dmg = 18 * f.ch.power * (f.shrinkT > 0 ? 0.35 : 1);
+            o.hp = Math.max(0, o.hp - dmg);
+            o.flash = 0.12;
+            f.combo = 1;
+            f.comboDmg = dmg;
+            f.comboT = 1.2;
+            f.chi = Math.min(300, f.chi + 20);
+            this.word(o.x, o.y - 130, "...CUT", "#e9eef5", 1);
+            for (let i = 0; i < 14; i++) {
+              const a = Math.random() * Math.PI * 2;
+              this.fx.push({ kind: "ink", x: o.pts[NECK].x, y: o.pts[NECK].y + 20, vx: Math.cos(a) * 300, vy: Math.sin(a) * 300 - 100, t: 0, life: 0.7, size: 3 + Math.random() * 5 });
+            }
+            if (o.hp <= 0) this.ko(f, o, { x: o.x, y: o.y - 40 });
+            else {
+              o.state = "kneel";
+              o.st = 0;
+              o.vx = 0;
+            }
+          }
+        }
+        if (sp.phase >= 1) f.sword = sp.phase < 3;
+        if (t > 1.1) done();
+        break;
+      }
+      case "hat": {
+        if (sp.phase === 0 && sp.t >= 0.22) {
+          sp.phase = 1;
+          f.hatOn = false;
+          const hd = f.pts[HEAD];
+          this.hats.push({ x: hd.x + f.face * 30, y: hd.y - 10, vx: f.face * 720, vy: 0, owner: f.idx, t: 0, back: false, spin: 0 });
+          this.emit("orb");
+        }
+        if (sp.t > 0.45) done();
+        break;
+      }
+      case "snack": {
+        if (sp.t > 0.2) f.burger = true;
+        if (sp.t > 0.3 && sp.t < 1.7) {
+          f.hp = Math.min(100, f.hp + ((100 - f.healFrom) * dt) / 1.4);
+          if (Math.floor(sp.t / 0.35) !== Math.floor((sp.t - dt) / 0.35)) {
+            this.word(f.pts[HEAD].x + f.face * 30, f.pts[HEAD].y - 30, "NOM", "#ffcf5a", 0.7);
+            for (let i = 0; i < 4; i++) this.fx.push({ kind: "ember", x: f.pts[FH].x, y: f.pts[FH].y, vx: (Math.random() - 0.5) * 120, vy: Math.random() * 120, t: 0, life: 0.4, color: "#e0a54f", size: 2.5 });
+            this.emit("land");
+          }
+        }
+        if (sp.t >= 1.75) {
+          this.word(f.x, f.y - 150, "FULL!", "#9be22e", 0.9);
+          done();
+        }
+        break;
+      }
+      case "zen": {
+        f.invul = 0.05;
+        f.vx = 0;
+        if (sp.t > 0.3 && sp.t < 2.3) f.hp = Math.min(100, f.hp + (15 * dt) / 2);
+        if (Math.floor(sp.t / 0.5) !== Math.floor((sp.t - dt) / 0.5)) this.fx.push({ kind: "ring", x: f.x, y: f.y + 20, vx: 0, vy: 0, t: 0, life: 0.9, size: 1.6, color: f.ch.color });
+        if (sp.t >= 2.4) {
+          if (o.state === "sit") o.state = "idle";
+          done();
+        }
+        break;
+      }
+      case "volt": {
+        // three bolts, each aimed where they stand a moment before it falls: keep moving
+        for (const [k, at] of [[0, 0.3], [1, 0.62], [2, 0.94]] as const) {
+          if (sp.t >= at && sp.t - dt < at) this.bolts.push({ x: o.x, t: -0.28, owner: f.idx, last: k === 2, hit: false });
+        }
+        if (sp.t > 1.3) done();
+        break;
+      }
       case "rising": {
         ghost();
         if (sp.t > 0.12 && sp.phase === 0) {
@@ -1264,6 +1632,54 @@ export class Game {
     this.orbs = this.orbs.filter((o) => o.t < 2.2 && o.x > WALL_L - 40 && o.x < WALL_R + 40);
   }
 
+  private stepHats(dt: number) {
+    for (const h of this.hats) {
+      h.t += dt;
+      h.spin += dt * 18;
+      const f = this.f[h.owner], o = this.f[1 - h.owner];
+      if (!h.back) {
+        h.x += h.vx * dt;
+        if (this.phase === "fight" && this.hittable(o) && this.touches({ x: h.x, y: h.y }, 30, o)) {
+          this.land(f, o, { dmg: 4, stun: 0.45, kb: [60, 0], at: { x: h.x, y: h.y } });
+          o.shrinkT = 5;
+          this.word(o.x, o.y - 150, "TINY!", "#ffb703", 1.1);
+          this.fx.push({ kind: "ring", x: o.x, y: o.y - 40, vx: 0, vy: 0, t: 0, life: 0.5, size: 1.6, color: "#ffb703" });
+          h.back = true;
+        }
+        if (h.t > 0.85 || h.x < WALL_L - 20 || h.x > WALL_R + 20) h.back = true;
+      } else {
+        const hd = f.pts[HEAD];
+        const dx = hd.x - h.x, dy = hd.y - 20 - h.y;
+        const d = Math.hypot(dx, dy) || 1;
+        h.x += (dx / d) * 820 * dt;
+        h.y += (dy / d) * 820 * dt;
+        if (d < 30 || h.t > 3) {
+          h.t = 99;
+          f.hatOn = true;
+        }
+      }
+    }
+    this.hats = this.hats.filter((h) => h.t < 99);
+  }
+
+  private stepBolts(dt: number) {
+    for (const b of this.bolts) {
+      b.t += dt;
+      if (b.t >= 0 && !b.hit) {
+        b.hit = true;
+        const f = this.f[b.owner], o = this.f[1 - b.owner];
+        this.shake = 12;
+        this.emit("zap");
+        this.fx.push({ kind: "bolt", x: b.x, y: FLOOR, vx: 0, vy: 0, t: 0, life: 0.28, color: f.ch.color });
+        this.dust(b.x, 10);
+        if (this.phase === "fight" && this.hittable(o) && Math.abs(o.x - b.x) < 58 * o.s) {
+          this.land(f, o, { dmg: b.last ? 9 : 6, stun: b.last ? 1 : 0.7, kb: b.last ? [0, -700] : [0, 0], at: { x: o.x, y: o.pts[NECK].y }, heavy: true, unblockable: true, launch: b.last, word: "ZAP" });
+        }
+      }
+    }
+    this.bolts = this.bolts.filter((b) => b.t < 0.4);
+  }
+
   dust(x: number, n: number) {
     for (let i = 0; i < n; i++) this.fx.push({ kind: "dust", x: x + (Math.random() - 0.5) * 40, y: FLOOR - 4, vx: (Math.random() - 0.5) * 300, vy: -Math.random() * 120, t: 0, life: 0.5 + Math.random() * 0.3, size: 6 + Math.random() * 10 });
   }
@@ -1273,7 +1689,15 @@ export class Game {
       e.t += dt;
       e.x += e.vx * dt;
       e.y += e.vy * dt;
-      if (e.kind === "ink") e.vy += 1400 * dt;
+      if (e.kind === "ink" || e.kind === "burger") e.vy += 1400 * dt;
+      if (e.kind === "burger") {
+        e.rot = (e.rot ?? 0) + dt * 8;
+        if (e.y > FLOOR - 6) {
+          e.y = FLOOR - 6;
+          e.vy = 0;
+          e.vx *= 0.8;
+        }
+      }
       if (e.kind === "dust") {
         e.vx *= 0.92;
         e.vy *= 0.92;
@@ -1337,7 +1761,10 @@ export class Bot {
       return { ...NO_INPUT, ...this.hold };
     }
     if (op.state === "air" && dist < 150 && me.ground && r < 0.45 + L * 0.15) return this.go([{ at: 0, inp: { launch: true } }, { at: 0.05, inp: {} }]);
-    if (me.chi >= 100 && r < [0.05, 0.14, 0.25][L] && dist < (me.ch.special === "orb" ? 800 : me.ch.special === "teleport" ? 600 : 300)) return this.go([{ at: 0, inp: { special: true } }, { at: 0.05, inp: {} }]);
+    const range: Partial<Record<SpecialKind, number>> = { orb: 800, teleport: 600, vanish: 700, sword: 520, hat: 800, volt: 900, zen: 2000, snack: 2000 };
+    const wantSnack = me.ch.special !== "snack" || me.hp < 55;
+    if (me.chi >= me.cost && wantSnack && r < [0.05, 0.14, 0.25][L] && dist < (range[me.ch.special] ?? 300)) return this.go([{ at: 0, inp: { special: true } }, { at: 0.05, inp: {} }]);
+    if (dist > 500 && r < 0.08 + L * 0.05) return this.go([{ at: 0, inp: this.fwd(me) }, { at: 0.05, inp: {} }, { at: 0.1, inp: this.fwd(me) }, { at: 0.6, inp: {} }]);
     if (dist > 150) {
       if (r < 0.06 + L * 0.05 && dist < 360) return this.go([{ at: 0, inp: { up: true, ...this.fwd(me) } }, { at: 0.05, inp: this.fwd(me) }, { at: 0.28, inp: { kick: true } }, { at: 0.32, inp: {} }]);
       this.hold = this.fwd(me);
