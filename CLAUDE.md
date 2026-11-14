@@ -225,7 +225,9 @@ Events `drop`, `bounce`. Saves/bests use the key `canyon9` (the old 18-hole save
 `bridges` are strips left open across them; the scene cuts them out of felt, rail and island), `jumps` (a ball crossing the lip at
 ≥ `JUMP_MIN` flies `air` ticks over everything; `airLift`/`rollLift`/`ballLift` give its height for the picture; landing off the
 course or in a chasm falls), `gravel` (slow strips), mover `skin` weed/cart/boulder, and `arches` (scenery only, overhead).
-Frost Peak (`frostPeak.ts`, Nov 14 2026, theme "frost": groomed-snow fairways with a corduroy stripe, icy rails, blue-grey cliffs over
+Frost Peak reworked 15 Nov 2026 (preview branch `frost9`; Shoaib: "snowballs as obstacles and walking snowmen"): 9 holes on the same plans
+(`place`, all turns 0), saves `frost9`, blue-and-white kerbs, plan `ice` sheets, mover skins `snowball` (rolls) and `snowman` (walks and waddles,
+faces its way: movers' update in scene.ts). The old 18 fields below are history. Frost Peak (`frostPeak.ts`, Nov 14 2026, theme "frost": groomed-snow fairways with a corduroy stripe, icy rails, blue-grey cliffs over
 a shaded snowy valley, far peaks, falling snow; `frostMaterials` builds on `canyonMaterials`, and the big-field set-up and `canyonHole` /
 `canyonMover` serve both): adds `ice` patches (boxes with `MU_ICE`: the ball slides), rock `skin` pine/snowman/crystal (picture only),
 mover skins sled/snowball; sand is drawn as snowdrifts. Next planned: Jungle Temple.

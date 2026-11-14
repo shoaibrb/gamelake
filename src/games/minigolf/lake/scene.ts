@@ -819,9 +819,11 @@ export class LakeScene {
     }
     // Neon City: hot pink and cyan light strips; elsewhere red and white
     const neon = this.theme === "neon";
-    cx.fillStyle = neon ? "#2be4ff" : "#f4efe6";
+    // (Frost Peak: icy blue and white)
+    const frost = this.theme === "frost";
+    cx.fillStyle = neon ? "#2be4ff" : frost ? "#ffffff" : "#f4efe6";
     cx.fillRect(0, 0, 64, 8);
-    cx.fillStyle = neon ? "#ff3fb4" : "#d8452f";
+    cx.fillStyle = neon ? "#ff3fb4" : frost ? "#3d8fd6" : "#d8452f";
     cx.fillRect(0, 0, 32, 8);
     const tex = new THREE.CanvasTexture(cv);
     tex.wrapS = THREE.RepeatWrapping;
@@ -1348,7 +1350,7 @@ export class LakeScene {
       const garden = this.theme === "garden";
       cx.fillStyle = this.theme === "neon" ? "#2be4ff" : garden ? "#d6cfbd" : "#f4efe6";
       cx.fillRect(0, 0, 64, 8);
-      cx.fillStyle = this.theme === "neon" ? "#ff3fb4" : garden ? "#bdb5a1" : "#d8452f";
+      cx.fillStyle = this.theme === "neon" ? "#ff3fb4" : garden ? "#bdb5a1" : this.theme === "frost" ? "#3d8fd6" : "#d8452f";
       cx.fillRect(0, 0, garden ? 30 : 32, 8);
       const tex = new THREE.CanvasTexture(cv);
       tex.wrapS = THREE.RepeatWrapping;
@@ -2278,6 +2280,17 @@ export class LakeScene {
       const rock = new THREE.Mesh(mv.skin === "snowball" ? new THREE.IcosahedronGeometry(r, 2) : new THREE.DodecahedronGeometry(r, 1), mv.skin === "snowball" ? m.snowball : m.boulder);
       spin.add(rock);
       lift = r;
+    } else if (mv.skin === "snowman") {
+      // a snowman that walks to and fro on its run (it waddles as it goes: see the movers' update)
+      const r = Math.max(mv.hx, mv.hy) * 0.95;
+      const sm = this.snowman(0, 0, 0, r);
+      sm.position.set(0, 0, 0);
+      sm.rotation.y = 0;
+      sm.traverse((o) => {
+        if ((o as THREE.Mesh).isMesh) o.castShadow = true;
+      });
+      g.add(sm);
+      lift = 0;
     } else if (mv.skin === "mower") {
       // a push mower: a red deck exactly the physics' box, a grass box at the back, wheels and a handle
       const red = new THREE.MeshStandardMaterial({ color: "#d8452f", roughness: 0.45, metalness: 0.2 });
@@ -2386,7 +2399,7 @@ export class LakeScene {
     holder.add(g);
     g.rotation.y = Math.atan2(mv.b.y - mv.a.y, mv.b.x - mv.a.x);
     this.add(holder);
-    this.movers.push({ m: orig, mesh: holder, h: lift, hi: index, k, hole: h, roll: mv.skin === "cart" || mv.skin === "sled" || mv.skin === "mower" ? undefined : spin });
+    this.movers.push({ m: orig, mesh: holder, h: lift, hi: index, k, hole: h, roll: mv.skin === "cart" || mv.skin === "sled" || mv.skin === "mower" || mv.skin === "snowman" ? undefined : spin });
   }
 
   /** Canyon Mesas' surroundings: a sandy canyon floor, big mesas far off on both sides, cacti and boulders below. */
@@ -3279,6 +3292,17 @@ export class LakeScene {
       const p = moverAt(mv.m, tick);
       // the ground under it (a boulder rolls down a slope), and a rolling skin turns as it goes
       mv.mesh.position.copy(W3(p.x, p.y, heightAt(mv.hole, p.x, p.y) + mv.h));
+      if (mv.m.skin === "snowman") {
+        // waddle, bob, and face the way it's walking
+        const q = moverAt(mv.m, tick + 2);
+        const dx = mv.m.b.x - mv.m.a.x;
+        const dy = mv.m.b.y - mv.m.a.y;
+        const fwd = (q.x - p.x) * dx + (q.y - p.y) * dy >= 0;
+        const g0 = mv.mesh.children[0];
+        g0.rotation.y = Math.atan2(dy, dx) + (fwd ? 0 : Math.PI);
+        g0.rotation.x = Math.sin(tick * 0.16) * 0.13;
+        mv.mesh.position.y += Math.abs(Math.sin(tick * 0.16)) * 0.06;
+      }
       if (mv.roll) {
         const r = Math.max(0.3, mv.m.hx);
         const dx = mv.m.b.x - mv.m.a.x;

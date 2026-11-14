@@ -116,7 +116,7 @@ function courseFor(md: LakeMode): Hole[] {
 let COURSE: Hole[] = LILY_LAKE;
 /** Each course keeps its own round in progress and its own bests. */
 /** Storage name of a course: Canyon Mesas was rebuilt as 9 puzzle holes (Nov 2026), so its saves and bests start fresh. */
-const ckey = () => (CID === "canyon" ? "canyon9" : CID === "neon" ? "neon9" : CID === "lily" ? "garden9" : CID);
+const ckey = () => (CID === "canyon" ? "canyon9" : CID === "neon" ? "neon9" : CID === "lily" ? "garden9" : CID === "frost" ? "frost9" : CID);
 /** (Lily Lake's old save stays under its old key: Hedgerow Park starts fresh, like the other reworked courses.) */
 const saveKey = () => `gl-golf-${ckey()}-save`;
 /** The glow round the ball while an item is on for the putt. */

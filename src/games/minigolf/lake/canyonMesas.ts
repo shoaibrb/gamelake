@@ -41,7 +41,9 @@ export type Plan = {
   chasms?: { r: [number, number, number, number]; bridge?: [number, number] }[];
   /** Spinners: [x, y, arm length (plan), ticks a turn, 1 anticlockwise / -1 clockwise]. */
   spinners?: [number, number, number, number, number][];
-  movers?: { a: Pt; b: Pt; hx: number; hy: number; period: number; skin?: "cart" | "boulder" | "weed" | "mower" }[];
+  movers?: { a: Pt; b: Pt; hx: number; hy: number; period: number; skin?: "cart" | "boulder" | "weed" | "mower" | "snowball" | "snowman" }[];
+  /** Ice sheets: [x0, y0, x1, y1] (the ball slides across them). */
+  ice?: [number, number, number, number][];
   /** Windmills: [x, y, heading of the way through (plan degrees, 90 = up the plan), half width in units, ticks a turn]. */
   mills?: [number, number, number, number, number][];
   arches?: [number, number, number][];
@@ -328,6 +330,7 @@ export function place(pl: Plan, i: number, ring: Ring = RING, prefix = "c", cell
     rocks: [...(pl.rocks ?? []), ...(pl.arches ?? []).flatMap(([x, y, span]): [number, number, number][] => [[x - span / 2, y, 0.55], [x + span / 2, y, 0.55]])].map(([x, y, r]) => ({ ...at(x, y), r })),
     sand: (pl.sand ?? []).map(([x, y, r]) => ({ ...at(x, y), r: r6(r * K) })),
     gravel: (pl.gravel ?? []).map(rect),
+    ice: (pl.ice ?? []).map(rect),
     pads: (pl.pads ?? []).map(([x, y, d]) => ({ ...at(x, y), r: 0.9, deg: deg(-d) })),
     jumps: (pl.jumps ?? []).map(([x, y, d, hx, hy]) => ({ ...at(x, y), deg: deg(-d), hx: r6(hx * K), hy: r6(hy * K) })),
     boxes: (pl.boxes ?? []).map(([x, y]) => at(x, y)),
