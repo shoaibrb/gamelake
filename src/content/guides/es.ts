@@ -1047,6 +1047,32 @@ const es: GuideSet = {
         ["¿Este juego de ping pong es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
       ],
     },
+    stickragdoll: {
+      intro:
+        "Juega a Ragdoll Ruckus, un juego de peleas de stickman ragdoll gratis online: ocho luchadores de palo blanditos, cada uno con su personalidad, su burla y un Especial loco, se pegan en cuatro escenarios. Encadena puñetazos y patadas, lanza al rival por los aires y sigue pegando, agarra y lanza, y coge las armas que caen, desde un bate hasta un pollo de goma. Gana a un rival en Fácil, Medio o Difícil, o pelea online con un amigo o con quien esté buscando.",
+      howTo: [
+        "Elige luchador, escenario y si caen armas. Cada pelea es al mejor de 3 rondas: gana una ronda por K.O. o con más vida cuando se acabe el tiempo.",
+        "Muévete a los lados, salta y agáchate. Mantén atrás (lejos del rival) para cubrirte; toca atrás justo cuando llega un golpe para desviarlo. Agachado y atrás cubres las patadas bajas. Toca dos veces una dirección para correr.",
+        "Puñetazo una y otra vez hace jab, jab, directo y gancho; la Patada cierra la serie con una patada giratoria que lo hace rebotar en la pared; Lanzar lo manda arriba para saltar tras él y seguir pegando en el aire.",
+        "Agarrar hace una llave: rodillazo y luego lanzamiento. Los agarres atraviesan la guardia. Si te agarran, pulsa Agarrar rápido para soltarte. ¿En el suelo? Mantén una dirección para rodar.",
+        "El medidor de chi se llena peleando. Cuando brille, pulsa Especial. Si las armas están activadas, caen al escenario: ponte encima y pulsa Agarrar para cogerla, Puño o Patada para golpear y Agarrar otra vez para lanzarla.",
+      ],
+      tips: [
+        "Cúbrete y castiga. Casi todas las series acaban en un golpe fuerte que se ve venir: cúbrelo o desvíalo y contesta antes de que se recupere.",
+        "Agarra al que no deja de cubrirse. El agarre atraviesa la guardia y el lanzamiento lo manda hacia donde mirabas.",
+        "Aprende el Especial de tu luchador. El Pico de Lag de Script se congela, se teletransporta y el corte llega tarde; el Truco del Sombrero de Trickster te encoge y no puedes atacar; Samon come para curarse, pero si le pegas mientras come te devuelve un barrigazo de daño doble; la Paz Interior de Syla te obliga a sentarte mientras ella se cura.",
+        "Las armas se gastan tras unos golpes y la silla se rompe al primero. Lanza el arma cuando esté a punto de acabarse y cuidado con las cáscaras de plátano.",
+        "¿Aprendiendo? Pulsa Enséñame: Hops te avisa de cuándo cubrirte, barrer, agarrar o usar el Especial. Las peleas con ayuda son práctica y no cuentan para la clasificación.",
+      ],
+      faq: [
+        ["¿Cómo se juega a un juego de peleas de stickman ragdoll?", "Muévete, salta y agáchate, cúbrete manteniendo la dirección contraria al rival y ataca con Puño, Patada, Lanzar y Agarrar. Los golpes se encadenan en combos y los muñecos de palo salen volando, rebotan en las paredes y ruedan. Gana 2 rondas para ganar la pelea."],
+        ["¿Quiénes son los luchadores?", "Ocho: Script, serio y siempre con lag; Trickster, el bromista del sombrero de copa; Syla, a la que nada le altera; Samon, que siempre tiene hambre; Kuro, el mago; y tres recién llegados, Volt, Ronin y Juno. Todos se conocen (menos los nuevos), así que hablan mientras pelean."],
+        ["¿Qué armas hay?", "Un bate, una sartén, nunchakus, un pollo de goma, una silla plegable, un plátano, un cono, un paraguas y un rastrillo, según el escenario. Cada una golpea a su manera y se gasta tras unos golpes; también se pueden lanzar."],
+        ["¿Puedo jugar a Ragdoll Ruckus online con un amigo?", "Sí. Elige En línea y luego Jugar con un amigo y envía el enlace, o Partida rápida para pelear contra el siguiente que esté buscando. Cada uno elige luchador; el escenario y las armas vienen de la mesa."],
+        ["¿Se puede jugar en el móvil?", "Sí. En el móvil tienes un panel de control debajo de la pelea: un joystick para moverte, saltar, agacharte y cubrirte, y botones de Puño, Patada, Lanzar, Agarrar, Especial y Burla, así los pulgares nunca tapan a los luchadores. En el ordenador: A y D para moverte, W saltar, S agacharte, J puñetazo, K patada, U lanzar, O agarrar, I especial y E burla."],
+        ["¿Ragdoll Ruckus es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
+      ],
+    },
     drift: {
       intro:
         "Juega a Drift Racing, un juego de drift gratis online: ocho coches, dos vueltas y cuatro circuitos 3D, vistos desde detrás de tu coche. Corre en Circuito Medianoche, una ciudad de neón por la noche; Ciudad Sakura, calles al sol; Cañón de las Dunas, un desierto al atardecer; o Paso Helado, una carretera de montaña con hielo. Elige un cupé GT, un compacto o un muscle car en el garaje, derrapa en las curvas para sumar puntos y llenar el nitro, usa el turbo en las rectas y no te acerques a los muros ni a los demás coches, porque cada golpe te cuesta velocidad y el combo. Compite contra Hops y seis rivales en Fácil, Medio o Difícil, o contra hasta siete personas más en línea, desde el móvil o el ordenador.",

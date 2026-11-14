@@ -1045,6 +1045,32 @@ const pl: GuideSet = {
         ["Czy ta gra w ping ponga jest darmowa?", "Tak. Grasz za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
       ],
     },
+    stickragdoll: {
+      intro:
+        "Zagraj w Ragdoll Ruckus, darmową bijatykę stickman ragdoll online: ośmiu wiotkich patyczaków, każdy z własnym charakterem, własną drwiną i szalonym ciosem specjalnym, leje się na czterech arenach. Łącz ciosy z kopnięciami, wyrzucaj rywala w górę i bij go dalej w powietrzu, chwytaj i rzucaj, i łap bronie, które spadają, od kija bejsbolowego po gumowego kurczaka. Pokonaj rywala na poziomie Łatwym, Średnim lub Trudnym albo zmierz się online z kumplem lub kimś losowym.",
+      howTo: [
+        "Wybierz wojownika, arenę i czy mają spadać bronie. Każda walka toczy się do 2 wygranych rund: wygrywasz rundę nokautem albo mając więcej życia, gdy skończy się czas.",
+        "Ruszaj się w lewo i w prawo, skacz i kucaj. Trzymaj w tył (od przeciwnika), by blokować; stuknij w tył dokładnie w chwili ciosu, by go sparować. Kucając w tył blokujesz niskie kopnięcia. Stuknij dwa razy w kierunek, by biec.",
+        "Cios kilka razy daje: prosty, prosty, mocny prosty, podbródkowy; Kop kończy serię kopnięciem z obrotu, po którym rywal odbija się od ściany; Wyrzut podrzuca go w górę, a ty skaczesz za nim i bijesz dalej w powietrzu.",
+        "Chwyt to duszenie: kolano, a potem rzut. Chwyty przechodzą przez blok. Złapali cię? Szybko naciśnij Chwyt, by się wyrwać. Leżysz? Trzymaj kierunek, by odturlać się.",
+        "Pasek chi napełnia się w walce. Gdy świeci, naciśnij Specjalny. Gdy bronie są włączone, spadają na arenę: stań na broni i naciśnij Chwyt, by ją podnieść, Cios lub Kop, by nią uderzyć, i znowu Chwyt, by nią rzucić.",
+      ],
+      tips: [
+        "Blokuj i karz. Prawie każda seria kończy się mocnym ciosem, który widać z daleka: zablokuj go lub sparuj i oddaj, zanim rywal się pozbiera.",
+        "Chwyć tego, kto tylko się blokuje. Chwyt przechodzi przez gardę, a rzut posyła rywala tam, gdzie patrzyłeś.",
+        "Poznaj cios specjalny swojego wojownika. Skok Lagu Scripta zamarza, teleportuje się i cięcie dochodzi z opóźnieniem; Sztuczka z Kapeluszem Trickstera cię zmniejsza i nie możesz atakować; Samon je, by się leczyć, ale kto go uderzy przy jedzeniu, dostaje brzuchem za podwójne obrażenia; Wewnętrzny Spokój Syli sadza cię na ziemi, a ona się leczy.",
+        "Bronie zużywają się po kilku uderzeniach, a krzesło łamie się przy pierwszym. Rzuć broń, gdy jest prawie zużyta, i uważaj na skórki od banana.",
+        "Uczysz się? Naciśnij Naucz mnie: Hops podpowiada, kiedy blokować, podcinać, chwytać i użyć ciosu specjalnego. Walki z podpowiedziami to trening i nie trafiają do rankingu.",
+      ],
+      faq: [
+        ["Jak grać w bijatyki stickman ragdoll?", "Ruszaj się, skacz i kucaj, blokuj, trzymając kierunek od przeciwnika, i atakuj Ciosem, Kopem, Wyrzutem i Chwytem. Ciosy łączą się w komba, a patyczaki latają, odbijają się od ścian i koziołkują. Wygraj 2 rundy, by wygrać walkę."],
+        ["Kim są wojownicy?", "Jest ich ośmiu: Script, poważny i wiecznie z lagiem; Trickster, psotnik w cylindrze; Syla, której nic nie rusza; Samon, wiecznie głodny; Kuro, magik; i trójka nowych, którzy właśnie się pojawili: Volt, Ronin i Juno. Wszyscy się znają (poza nowymi), więc gadają w trakcie walki."],
+        ["Jakie są bronie?", "W zależności od areny: kij bejsbolowy, patelnia, nunczaku, gumowy kurczak, składane krzesło, banan, pachołek, parasol i grabie. Każda bije inaczej i zużywa się po kilku uderzeniach; można nimi też rzucać."],
+        ["Czy mogę zagrać w Ragdoll Ruckus online z kumplem?", "Tak. Wybierz Online, potem Zagraj ze znajomym i wyślij link albo Szybka gra, by walczyć z kolejną osobą, która szuka gry. Każdy wybiera swojego wojownika; arena i bronie pochodzą z ustawień stołu."],
+        ["Czy da się grać na telefonie?", "Tak. Na telefonie pod walką jest panel sterowania: drążek do chodzenia, skakania, kucania i blokowania oraz przyciski Cios, Kop, Wyrzut, Chwyt, Specjalny i Drwina, więc kciuki nigdy nie zasłaniają wojowników. Na komputerze: A i D ruch, W skok, S kucnięcie, J cios, K kopnięcie, U wyrzut, O chwyt, I specjalny i E drwina."],
+        ["Czy Ragdoll Ruckus jest darmowy?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+      ],
+    },
     drift: {
       intro:
         "Zagraj w Drift Racing, darmową grę drift online: osiem aut, dwa okrążenia i cztery tory 3D, widziane zza twojego auta. Ścigaj się na Torze Północ, w neonowym mieście nocą, w Mieście Sakura, na słonecznych ulicach, w Kanionie Wydm, na pustyni o zachodzie słońca, albo na Mroźnej Przełęczy, górskiej drodze z lodem. Wybierz w garażu coupé GT, hatchbacka albo muscle cara, driftuj w zakrętach, żeby zdobywać punkty i napełniać nitro, odpalaj turbo na prostych i trzymaj się z dala od ścian i innych aut, bo każde uderzenie kosztuje cię prędkość i combo. Ścigaj się z Hopsem i sześcioma rywalami na poziomie Łatwym, Średnim lub Trudnym albo online z maksymalnie siedmioma innymi osobami, na telefonie albo komputerze.",

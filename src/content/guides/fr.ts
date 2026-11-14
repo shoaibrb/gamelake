@@ -1046,6 +1046,32 @@ const fr: GuideSet = {
         ["Ce jeu de ping-pong est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
       ],
     },
+    stickragdoll: {
+      intro:
+        "Jouez à Ragdoll Ruckus, un jeu de combat de stickman ragdoll gratuit en ligne : huit combattants bâtons tout mous, chacun avec sa personnalité, sa provocation et une Spéciale délirante, se tapent dessus sur quatre décors. Enchaînez coups de poing et coups de pied, envoyez l'adversaire en l'air et continuez de frapper, saisissez et projetez, et ramassez les armes qui tombent, de la batte de baseball au poulet en caoutchouc. Battez un rival en Facile, Moyen ou Difficile, ou affrontez un ami ou un inconnu en ligne.",
+      howTo: [
+        "Choisissez votre combattant, un décor et si les armes tombent. Chaque combat se joue en 3 rounds gagnants à 2 : gagnez un round par K.-O. ou avec plus de vie à la fin du temps.",
+        "Déplacez-vous, sautez et accroupissez-vous. Maintenez en arrière (loin de l'adversaire) pour parer ; touchez arrière pile au moment du coup pour le dévier. Accroupi et en arrière, vous bloquez les coups de pied bas. Touchez deux fois une direction pour courir.",
+        "Poing plusieurs fois : jab, jab, direct, uppercut ; Pied termine l'enchaînement par un coup de pied retourné qui le fait rebondir sur le mur ; Projeter l'envoie en l'air pour sauter après lui et continuer en jonglant.",
+        "Saisir fait une clé : coup de genou, puis projection. Les saisies passent la garde. Pris ? Appuyez vite sur Saisir pour vous libérer. Au sol ? Maintenez une direction pour rouler.",
+        "La jauge de chi se remplit en combattant. Quand elle brille, appuyez sur Spécial. Si les armes sont activées, elles tombent sur le décor : placez-vous dessus et appuyez sur Saisir pour la prendre, Poing ou Pied pour frapper et Saisir à nouveau pour la lancer.",
+      ],
+      tips: [
+        "Parez, puis punissez. Presque tous les enchaînements finissent par un gros coup qu'on voit venir : parez-le ou déviez-le, puis répliquez avant qu'il se remette.",
+        "Saisissez celui qui ne fait que parer. La saisie traverse la garde et la projection l'envoie du côté où vous regardiez.",
+        "Apprenez la Spéciale de votre combattant. Le Pic de Lag de Script se fige, se téléporte et le coup arrive en retard ; le Tour du Chapeau de Trickster vous rétrécit et vous ne pouvez plus attaquer ; Samon mange pour se soigner, mais le frapper en plein goûter vous vaut un coup de bidon à dégâts doubles ; la Paix Intérieure de Syla vous fait asseoir pendant qu'elle se soigne.",
+        "Les armes s'usent après quelques coups et la chaise casse au premier. Lancez l'arme quand elle est presque usée, et attention aux peaux de banane.",
+        "Vous débutez ? Appuyez sur Apprends-moi : Hops vous dit quand parer, balayer, saisir ou lancer votre Spéciale. Les combats coachés sont de l'entraînement et ne comptent pas au classement.",
+      ],
+      faq: [
+        ["Comment jouer à un jeu de combat de stickman ragdoll ?", "Déplacez-vous, sautez et accroupissez-vous, parez en maintenant la direction opposée à l'adversaire et attaquez avec Poing, Pied, Projeter et Saisir. Les coups s'enchaînent en combos et les bonshommes bâtons volent, rebondissent sur les murs et roulent. Gagnez 2 rounds pour remporter le combat."],
+        ["Qui sont les combattants ?", "Huit : Script, sérieux et toujours en lag ; Trickster, le farceur au haut-de-forme ; Syla, que rien ne dérange ; Samon, qui a toujours faim ; Kuro, le magicien ; et trois nouveaux venus, Volt, Ronin et Juno. Ils se connaissent tous (sauf les nouveaux), alors ils discutent en se battant."],
+        ["Quelles armes y a-t-il ?", "Une batte de baseball, une poêle, des nunchakus, un poulet en caoutchouc, une chaise pliante, une banane, un cône, un parapluie et un râteau, selon le décor. Chacune frappe à sa façon et s'use après quelques coups ; on peut aussi les lancer."],
+        ["Peut-on jouer à Ragdoll Ruckus en ligne avec un ami ?", "Oui. Choisissez En ligne, puis Jouer avec un ami et envoyez le lien, ou Partie rapide pour affronter la prochaine personne qui cherche. Chacun choisit son combattant ; le décor et les armes viennent des réglages de la table."],
+        ["Peut-on jouer sur téléphone ?", "Oui. Sur téléphone, un panneau de commandes s'affiche sous le combat : un stick pour bouger, sauter, s'accroupir et parer, et des boutons Poing, Pied, Projeter, Saisir, Spécial et Provoc, pour que vos pouces ne cachent jamais les combattants. Sur ordinateur : A et D pour bouger, W sauter, S s'accroupir, J poing, K pied, U projeter, O saisir, I spécial et E provocation."],
+        ["Ragdoll Ruckus est-il gratuit ?", "Oui. Jouez gratuitement dans votre navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
+      ],
+    },
     drift: {
       intro:
         "Jouez à Drift Racing, un jeu de drift gratuit en ligne : huit voitures, deux tours et quatre circuits en 3D, vus depuis derrière votre voiture. Courez sur le Circuit de Minuit, une ville néon la nuit ; Sakura City, des rues ensoleillées ; le Canyon des Dunes, un désert au coucher du soleil ; ou le Col du Givre, une route de montagne verglacée. Choisissez un coupé GT, une citadine ou une muscle car au garage, glissez dans les virages pour marquer des points de drift et remplir la nitro, boostez dans les lignes droites et évitez les murs et les autres voitures, car chaque choc vous coûte de la vitesse et votre combo. Affrontez Hops et six rivaux en Facile, Moyen ou Difficile, ou jusqu'à sept autres joueurs en ligne, sur téléphone ou ordinateur.",

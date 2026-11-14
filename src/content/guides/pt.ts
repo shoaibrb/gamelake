@@ -1046,6 +1046,32 @@ const pt: GuideSet = {
         ["Este jogo de ping pong é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
       ],
     },
+    stickragdoll: {
+      intro:
+        "Jogue Ragdoll Ruckus, um jogo de luta de stickman ragdoll grátis online: oito lutadores de palito molengas, cada um com sua personalidade, sua provocação e um Especial maluco, brigam em quatro cenários. Encadeie socos e chutes, lance o rival pro alto e continue batendo, agarre e arremesse, e pegue as armas que caem, de um taco de beisebol a uma galinha de borracha. Vença um rival no Fácil, Médio ou Difícil, ou lute online com um amigo ou com quem estiver procurando.",
+      howTo: [
+        "Escolha o lutador, o cenário e se caem armas. Cada luta é melhor de 3 rounds: vença o round por nocaute ou com mais vida quando o tempo acabar.",
+        "Ande para os lados, pule e agache. Segure para trás (longe do rival) para defender; toque para trás bem na hora do golpe para aparar. Agachado e para trás você defende chutes baixos. Toque duas vezes numa direção para correr.",
+        "Soco várias vezes faz jab, jab, direto e gancho; o Chute fecha a sequência com um chute giratório que faz o rival quicar na parede; Lançar joga o rival pro alto para você pular atrás e continuar batendo no ar.",
+        "Agarrar dá uma gravata: joelhada e depois arremesso. Agarrões passam pela defesa. Se te agarrarem, aperte Agarrar rápido para escapar. Caiu? Segure uma direção para rolar.",
+        "O medidor de chi enche enquanto você luta. Quando brilhar, aperte Especial. Com as armas ligadas, elas caem no cenário: fique em cima e aperte Agarrar para pegar, Soco ou Chute para golpear e Agarrar de novo para arremessar.",
+      ],
+      tips: [
+        "Defenda e castigue. Quase toda sequência termina num golpe forte que dá pra ver chegando: defenda ou apare e revide antes de o rival se recuperar.",
+        "Agarre quem só fica defendendo. O agarrão passa pela defesa e o arremesso joga o rival para onde você estava virado.",
+        "Conheça o Especial do seu lutador. O Pico de Lag do Script congela, teleporta e o corte chega atrasado; o Truque do Chapéu do Trickster te encolhe e você não pode atacar; o Samon come para se curar, mas quem bate nele no meio do lanche leva uma barrigada de dano em dobro; a Paz Interior da Syla te faz sentar enquanto ela se cura.",
+        "As armas se gastam depois de alguns golpes e a cadeira quebra no primeiro. Arremesse a arma quando ela estiver acabando e cuidado com as cascas de banana.",
+        "Aprendendo? Aperte Me ensina: o Hops avisa quando defender, dar rasteira, agarrar ou usar o Especial. Lutas com ajuda são treino e não entram no ranking.",
+      ],
+      faq: [
+        ["Como se joga um jogo de luta de stickman ragdoll?", "Ande, pule e agache, defenda segurando para o lado oposto ao rival e ataque com Soco, Chute, Lançar e Agarrar. Os golpes viram combos e os bonecos de palito voam, quicam nas paredes e rolam. Vença 2 rounds para ganhar a luta."],
+        ["Quem são os lutadores?", "Oito: Script, sério e sempre com lag; Trickster, o brincalhão de cartola; Syla, que não se abala com nada; Samon, que está sempre com fome; Kuro, o mágico; e três novatos que acabaram de chegar, Volt, Ronin e Juno. Todos se conhecem (menos os novatos), então conversam enquanto lutam."],
+        ["Quais armas existem?", "Um taco de beisebol, uma frigideira, nunchaku, uma galinha de borracha, uma cadeira dobrável, uma banana, um cone, um guarda-chuva e um ancinho, dependendo do cenário. Cada uma golpeia de um jeito e se gasta depois de alguns golpes; também dá para arremessar."],
+        ["Posso jogar Ragdoll Ruckus online com um amigo?", "Sim. Escolha Online, depois Jogar com um amigo e mande o link, ou Partida rápida para lutar com a próxima pessoa que estiver procurando. Cada um escolhe seu lutador; o cenário e as armas vêm da mesa."],
+        ["Dá para jogar no celular?", "Sim. No celular você tem um painel de controles embaixo da luta: um direcional para andar, pular, agachar e defender, e botões de Soco, Chute, Lançar, Agarrar, Especial e Provocar, assim os dedos nunca cobrem os lutadores. No computador: A e D para andar, W pula, S agacha, J soco, K chute, U lançar, O agarrar, I especial e E provocar."],
+        ["Ragdoll Ruckus é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
+      ],
+    },
     drift: {
       intro:
         "Jogue Drift Racing, um jogo de drift grátis online: oito carros, duas voltas e quatro circuitos 3D, vistos de trás do seu carro. Corra no Circuito da Meia-Noite, uma cidade neon à noite; na Cidade Sakura, ruas ensolaradas; no Cânion das Dunas, um deserto ao pôr do sol; ou no Passo Gelado, uma estrada de montanha com gelo. Escolha um cupê GT, um hatch ou um muscle car na garagem, faça drift nas curvas para somar pontos e encher o nitro, use o turbo nas retas e fique longe dos muros e dos outros carros, porque cada batida custa velocidade e o combo. Corra contra o Hops e seis rivais no Fácil, Médio ou Difícil, ou contra até sete pessoas online, no celular ou no computador.",
