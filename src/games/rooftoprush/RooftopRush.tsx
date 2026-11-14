@@ -56,8 +56,10 @@ export default function RooftopRush() {
       const r = race.current, w = world.current, el = wrap.current;
       if (!r || !w || !el) return;
       if (phase === "run") {
-        acc += dt;
-        while (acc >= 1 / 60) { r.step(1 / 60); acc -= 1 / 60; }
+        // step the run with the frame's own time (in slices of at most 1/60 s), so motion matches the display
+        let left = dt;
+        while (left > 1e-4) { const h = Math.min(1 / 60, left); r.step(h); left -= h; }
+        void acc;
       }
       const W = el.clientWidth, H = el.clientHeight;
       w.update(phase === "run" ? dt : 0.001, W, H);
@@ -84,7 +86,7 @@ export default function RooftopRush() {
           flock: Math.max(0, Math.round(r.S(me) - r.chase)),
           board: [...r.runners].sort((a, b) => a.place - b.place).map((x) => ({ name: x.name, color: x.color, out: x.out, trapped: x.trapped > 0, shield: x.shield > 0 })),
           feed: r.feed.filter((f) => r.t - f.t < 3.5 && (!/ bumped /.test(f.text) || f.text.includes("You"))).slice(-3).map((f) => ({ text: f.text, color: f.color, age: r.t - f.t })),
-          turn: !me.turned && me.d > s0.len - 22 && me.d < s0.len + 4 ? s0.turn : null,
+          turn: !me.turned && me.d > s0.len - 16 && me.d < s0.len + 1 ? s0.turn : null,
           ev: me.ev && r.t - me.ev.t < 1.4 ? me.ev.text : null, over: r.over, sport: me.sport, t: r.t, fallen: me.fall > 0,
         });
         if ((me.out || r.over) && phase === "run") setTimeout(() => setPhase("done"), me.out && !r.over ? 1400 : 600);

@@ -62,6 +62,14 @@ export type Runner = {
   noBump: number;
   place: number;
   bumped: number;
+  /** Stopped after running into something (seconds). */
+  hold: number;
+  /** Lane to step into once a crash is over. */
+  pending: number | null;
+  /** What the body is doing, for the animation: 'crash' | 'trip' | 'bumped' | 'fall' and when it started. */
+  anim: { k: string; t: number } | null;
+  /** Sideways push from a bump (-1/1) for the stagger. */
+  push: number;
   /** Last thing that happened to this runner (for the feed). */
   ev: { t: number; text: string } | null;
 };
@@ -178,19 +186,23 @@ export class Course {
       sec.obs.push({ kind: "box", d, lane: l, taken: [] });
     }
   }
-  /** World position of a point on the course: section, distance into it (corner included) and lane offset. */
+  /** World position of a point on the course: section, distance into it (corner included) and lane offset.
+   *  Through the corner square the path is a quarter circle, so turns are smooth. */
   pos(secI: number, d: number, x: number): { x: number; z: number; yaw: number } {
     const s = this.sections[secI];
     const [dx, dz] = DIR[s.h], [rx, rz] = RIGHT[s.h];
-    if (d <= s.len + CORNER / 2) {
-      return { x: s.x + dx * d + rx * x, z: s.z + dz * d + rz * x, yaw: headingYaw(s.h) };
-    }
-    // second half of the corner: already on the next heading
-    const nh = ((s.h + (s.turn === "R" ? 1 : 3)) % 4) as Heading;
-    const [ndx, ndz] = DIR[nh], [nrx, nrz] = RIGHT[nh];
-    const cx = s.x + dx * (s.len + CORNER / 2), cz = s.z + dz * (s.len + CORNER / 2);
-    const t = d - (s.len + CORNER / 2);
-    return { x: cx + ndx * t + nrx * x, z: cz + ndz * t + nrz * x, yaw: headingYaw(nh) };
+    const yaw0 = headingYaw(s.h);
+    if (d <= s.len) return { x: s.x + dx * d + rx * x, z: s.z + dz * d + rz * x, yaw: yaw0 };
+    const R = CORNER / 2;
+    const th = (Math.min(d - s.len, CORNER) / CORNER) * (Math.PI / 2);
+    const ex = s.x + dx * s.len, ez = s.z + dz * s.len;
+    const sg = s.turn === "R" ? 1 : -1;
+    // centre of the turn, then the point on the arc and the lane offset along the turning "right"
+    const cx = ex + rx * R * sg, cz = ez + rz * R * sg;
+    const px = cx - rx * R * sg * Math.cos(th) + dx * R * Math.sin(th);
+    const pz = cz - rz * R * sg * Math.cos(th) + dz * R * Math.sin(th);
+    const lx = rx * Math.cos(th) - dx * Math.sin(th) * sg, lz = rz * Math.cos(th) - dz * Math.sin(th) * sg;
+    return { x: px + lx * x, z: pz + lz * x, yaw: yaw0 - th * sg };
   }
 }
 export const headingYaw = (h: Heading) => [0, -Math.PI / 2, Math.PI, Math.PI / 2][h];
@@ -215,7 +227,7 @@ export class Race {
         id: i, name: o.names[i], color: o.colors[i], bot: i !== o.youIndex, skill: o.skills?.[i] ?? 0.6 + this.rnd() * 0.35,
         sec: 0, d: 8 - row * 3.2, lane: (i % 3) - 1, x: ((i % 3) - 1) * LANE_W, y: 0, vy: 0, slide: 0, stun: 0, fall: 0, trapped: 0,
         wriggle: 0, turned: false, out: false, outAt: 0, speed: BASE_SPEED, coins: 0, sport: 0, power: null, shield: 0, spring: 0,
-        tow: 0, towWith: -1, noBump: 0, place: i + 1, bumped: 0, ev: null,
+        tow: 0, towWith: -1, noBump: 0, place: i + 1, bumped: 0, ev: null, hold: 0, pending: null, anim: null, push: 0,
       });
     }
   }
@@ -243,7 +255,7 @@ export class Race {
     if (r.trapped > 0) { this.struggle(r); return; }
     const s = this.course.sections[r.sec];
     const want: "L" | "R" = dir < 0 ? "L" : "R";
-    if (!r.turned && r.d > s.len - 12 && r.d < s.len + CORNER * 0.5 && s.turn === want) { r.turned = true; return; }
+    if (!r.turned && r.d > s.len - 16 && r.d < s.len + 0.8 && s.turn === want) { r.turned = true; return; }
     const nl = r.lane + dir;
     if (nl < -1 || nl > 1) return;
     // in a fork the girder and the roof are cut off from each other
@@ -269,11 +281,14 @@ export class Race {
     if (push >= -1 && push <= 1) o.lane = push;
     o.stun = Math.max(o.stun, 0.55);
     o.bumped = this.t;
+    o.push = dir;
+    o.anim = { k: "bumped", t: this.t };
     o.ev = { t: this.t, text: `Bumped by ${by.name}` };
     this.log(`${by.name} bumped ${o.name}`, by.color);
   }
   private dropOff(r: Runner, why: string) {
     r.fall = 1.8;
+    r.anim = { k: "fall", t: this.t };
     r.y = 0;
     r.ev = { t: this.t, text: why };
     this.log(`${r.name} ${why}`, r.color);
@@ -369,7 +384,7 @@ export class Race {
   }
 
   private move(r: Runner, dt: number) {
-    for (const k of ["stun", "slide", "shield", "spring", "tow", "noBump"] as const) r[k] = Math.max(0, r[k] - dt);
+    for (const k of ["stun", "slide", "shield", "spring", "tow", "noBump", "hold"] as const) r[k] = Math.max(0, r[k] - dt);
     if (r.tow <= 0) r.towWith = -1;
     r.x += (r.lane * LANE_W - r.x) * Math.min(1, dt * 12);
     if (r.fall > 0) {
@@ -379,7 +394,9 @@ export class Race {
     }
     if (r.trapped > 0) { r.trapped += dt; return; }
     const target = this.runSpeed() * (r.tow > 0 ? 1.2 : 1) * (this.onBoost(r) ? 1.18 : 1);
-    if (r.stun > 0) r.speed = Math.max(r.speed - 30 * dt, 3);
+    if (r.hold > 0) r.speed = 0;
+    else if (r.stun > 0) r.speed = Math.max(r.speed - 30 * dt, 3);
+    if (r.hold <= 0 && r.pending !== null) { r.lane = r.pending; r.pending = null; }
     else r.speed += (target - r.speed) * Math.min(1, dt * 2.2);
     // jump arc
     if (r.y > 0 || r.vy > 0) {
@@ -421,22 +438,34 @@ export class Race {
         this.log(`${r.name} is trapped`, r.color);
         return;
       }
-      r.stun = ob.kind === "block" ? 0.9 : 0.6;
-      r.speed *= ob.kind === "block" ? 0.35 : 0.6;
-      if (ob.kind === "block") {
-        // knocked aside into a free lane next to the block
-        const freeL = [r.lane - 1, r.lane + 1].filter((l) => l >= -1 && l <= 1 && !s.obs.some((o) => o.kind === "block" && o.lane === l && Math.abs(o.d - ob.d) < 1));
-        if (freeL.length) r.lane = freeL[0];
+      if (ob.kind === "block" || ob.kind === "high") {
+        // ran into it: knocked back and stopped behind it, then step round it
+        r.d = ob.d - 0.7;
+        r.hold = ob.kind === "block" ? 0.75 : 0.55;
+        r.stun = r.hold + 0.25;
+        r.speed = 0;
+        r.anim = { k: "crash", t: this.t };
+        if (ob.kind === "block") {
+          const freeL = [r.lane - 1, r.lane + 1].filter((l) => l >= -1 && l <= 1 && !s.obs.some((o) => o.kind === "block" && o.lane === l && Math.abs(o.d - ob.d) < 1));
+          r.pending = freeL.length ? freeL[Math.floor(this.rnd() * freeL.length)] : null;
+        }
+      } else {
+        r.stun = 0.5;
+        r.speed *= 0.6;
+        r.anim = { k: "trip", t: this.t };
       }
-      r.ev = { t: this.t, text: ob.kind === "block" ? "Crashed!" : "Tripped!" };
+      r.ev = { t: this.t, text: ob.kind === "low" ? "Tripped!" : "Crashed!" };
+      return;
     }
     // corner
-    if (!r.turned && r.d >= s.len + CORNER * 0.5) {
-      // ran into the wall at the corner
-      r.d = s.len + CORNER * 0.5 - 0.2;
-      r.stun = 1.2;
-      r.speed = 2;
+    if (!r.turned && r.d >= s.len + 0.8) {
+      // ran straight into the wall at the corner
+      r.d = s.len + 0.2;
+      r.hold = 0.8;
+      r.stun = 1.0;
+      r.speed = 0;
       r.turned = true;
+      r.anim = { k: "crash", t: this.t };
       r.ev = { t: this.t, text: `Missed the turn, go ${s.turn === "L" ? "left" : "right"}!` };
     }
     if (r.d >= s.len + CORNER) {
@@ -455,9 +484,9 @@ export class Race {
   /** Hops: looks a little ahead in its lane and dodges, with mistakes that depend on its skill. */
   private botThink(r: Runner, dt: number) {
     if (r.trapped > 0) { if (this.rnd() < dt * (2 + r.skill * 6)) this.struggle(r); return; }
-    if (r.fall > 0 || r.stun > 0.3) return;
+    if (r.fall > 0 || r.hold > 0 || r.stun > 0.3) return;
     const s = this.course.sections[r.sec];
-    if (!r.turned && r.d > s.len - 6 && this.rnd() < dt * (3 + r.skill * 10)) { if (this.rnd() < 0.02 + (1 - r.skill) * 0.08) r.turned = false; else r.turned = true; }
+    if (!r.turned && r.d > s.len - 5 && this.rnd() < dt * (5 + r.skill * 12)) { if (this.rnd() < 0.02 + (1 - r.skill) * 0.08) r.turned = false; else r.turned = true; }
     if (r.power && this.rnd() < dt * 0.15) {
       const t = this.giveTarget(r);
       this.usePower(r, t && (t.trapped > 0 || this.rnd() < 0.35 + r.skill * 0.2) ? t : null);

@@ -104,7 +104,7 @@ export class World {
 
   constructor(public canvas: HTMLCanvasElement, public race: Race, public you: number, quality: number) {
     const r = new THREE.WebGLRenderer({ canvas, antialias: quality > 0, alpha: true, powerPreference: "high-performance" });
-    r.setPixelRatio(Math.min(window.devicePixelRatio, quality > 0 ? 2 : 1.25));
+    r.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     r.shadowMap.enabled = quality > 0;
     r.shadowMap.type = THREE.PCFSoftShadowMap;
     r.outputColorSpace = THREE.SRGBColorSpace;
@@ -397,15 +397,15 @@ export class World {
     for (const m of this.runnerMeshes) m.update(dt, this);
     // camera behind the followed runner
     const follow = me.out ? live.sort((a, b) => race.S(b) - race.S(a))[0] ?? me : me;
-    const p = c.pos(follow.sec, follow.d, follow.x * 0.6);
+    const p = c.pos(follow.sec, follow.d, follow.x * 0.5);
     let dy = p.yaw - this.camYaw;
     while (dy > Math.PI) dy -= Math.PI * 2;
     while (dy < -Math.PI) dy += Math.PI * 2;
-    this.camYaw += dy * Math.min(1, dt * 5);
+    this.camYaw += dy * Math.min(1, dt * 3.2);
     const fx = -Math.sin(this.camYaw), fz = -Math.cos(this.camYaw);
     const target = new THREE.Vector3(p.x - fx * 7.2, 6.4 + follow.y * 0.3, p.z - fz * 7.2);
     if (this.camPos.lengthSq() === 0) this.camPos.copy(target);
-    this.camPos.lerp(target, Math.min(1, dt * 8));
+    this.camPos.lerp(target, Math.min(1, dt * 5));
     this.camera.position.copy(this.camPos);
     this.camera.lookAt(p.x + fx * 13, 0, p.z + fz * 13);
     this.camera.aspect = w / h;
@@ -495,44 +495,80 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   root.add(net);
   let phase = r.id * 0.7;
   root.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).castShadow = true; });
+  // every joint eases toward its target pose, so poses blend instead of snapping
+  const J = { bx: 0, bz: 0, by: 0, tx: -0.18, lL: 0, lR: 0, kL: 0, kR: 0, aL: 0, aR: 0, eL: 1, eR: 1, azL: -0.1, azR: 0.1 };
+  const T = { ...J };
+  let yaw = 0, lastX = r.x, fallY = 0, fallV = 0, wasFall = false;
   return {
     root,
     update(dt, W) {
       const race = W.race;
-      root.visible = !r.out && r.fall <= 0;
+      const falling = r.fall > 0;
+      if (falling && !wasFall) { fallV = 0; fallY = r.y; }
+      wasFall = falling;
+      const fallT = falling ? 2.4 - r.fall : 0;
+      root.visible = !r.out && (!falling || fallT < 0.9);
       if (!root.visible) return;
       const p = race.course.pos(r.sec, r.d, r.x);
-      root.position.set(p.x, r.y, p.z);
-      let dy = p.yaw - root.rotation.y;
+      if (falling) { fallV -= 22 * dt; fallY += fallV * dt; } else fallY = r.y;
+      root.position.set(p.x, fallY, p.z);
+      let dy = p.yaw - yaw;
       while (dy > Math.PI) dy -= Math.PI * 2;
       while (dy < -Math.PI) dy += Math.PI * 2;
-      root.rotation.y += dy * Math.min(1, dt * 10);
+      yaw += dy * Math.min(1, dt * 14);
+      root.rotation.y = yaw;
       bubble.visible = r.shield > 0;
       net.visible = r.trapped > 0;
-      const moving = r.trapped <= 0 && r.speed > 0.5;
-      phase += dt * (moving ? r.speed * 0.95 : 6);
-      const s = Math.sin(phase);
+      const tAnim = r.anim ? race.t - r.anim.t : 99;
+      const k = r.anim?.k;
+      const moving = r.trapped <= 0 && r.speed > 0.5 && r.hold <= 0;
+      phase += dt * (moving ? r.speed * 0.95 : 0);
+      const sn = Math.sin(phase);
       const sliding = r.slide > 0 && r.y <= 0.01;
-      body.rotation.x = sliding ? 1.1 : r.stun > 0 ? 0.35 : 0;
-      body.position.y = sliding ? 0.45 : 0;
-      body.rotation.z = r.stun > 0 ? Math.sin(W.t * 20) * 0.12 : 0;
-      torso.rotation.x = -0.18;
+      const sideV = (r.x - lastX) / Math.max(dt, 1e-3);
+      lastX = r.x;
+      // defaults: running
+      Object.assign(T, {
+        bx: 0, by: 0, bz: Math.max(-0.25, Math.min(0.25, -sideV * 0.04)), tx: -0.2,
+        lL: sn * 0.9, lR: -sn * 0.9, kL: -(Math.max(0, -sn) * 1.4 + 0.15), kR: -(Math.max(0, sn) * 1.4 + 0.15),
+        aL: -sn * 0.9, aR: sn * 0.9, eL: 1.0, eR: 1.0, azL: -0.1, azR: 0.1,
+      });
       if (r.trapped > 0) {
-        aL.rotation.set(-2.6 + Math.sin(W.t * 18) * 0.4, 0, -0.3); aR.rotation.set(-2.6 - Math.sin(W.t * 18) * 0.4, 0, 0.3);
-        lL.rotation.x = 0.2; lR.rotation.x = -0.2; kL.rotation.x = kR.rotation.x = -0.3; eL.rotation.x = eR.rotation.x = 0.3;
-        return;
+        const w = Math.sin(W.t * 18);
+        Object.assign(T, { bx: 0, bz: w * 0.08, tx: -0.1, lL: 0.25 + w * 0.2, lR: -0.2 - w * 0.2, kL: -0.4, kR: -0.4, aL: -2.6 + w * 0.4, aR: -2.6 - w * 0.4, eL: 0.3, eR: 0.3, azL: -0.3, azR: 0.3 });
+      } else if (falling) {
+        Object.assign(T, { bx: -0.4 - fallT * 2, bz: 0.3, tx: 0, lL: 0.8, lR: -0.6, kL: -0.8, kR: -0.4, aL: -2.8, aR: -2.4, eL: 0.2, eR: 0.2, azL: -0.6, azR: 0.6 });
+      } else if (k === "crash" && tAnim < 0.75) {
+        // knocked back: head snaps back, arms fly up, then recovers
+        const q = Math.min(1, tAnim / 0.12) * (1 - Math.max(0, tAnim - 0.45) / 0.3);
+        Object.assign(T, { bx: 0.55 * q, by: -0.18 * q, bz: 0, tx: 0.25 * q, lL: 0.5 * q, lR: 0.1, kL: -0.6 * q, kR: -0.5 * q, aL: -2.2 * q, aR: -1.8 * q, eL: 0.3, eR: 0.3, azL: -0.5 * q, azR: 0.5 * q });
+      } else if (k === "trip" && tAnim < 0.5) {
+        const q = Math.sin((tAnim / 0.5) * Math.PI);
+        Object.assign(T, { bx: -0.55 * q, tx: -0.4 * q, aL: 1.6 * q, aR: 1.4 * q, eL: 0.4, eR: 0.4 });
+      } else if (k === "bumped" && tAnim < 0.55) {
+        const q = Math.sin((tAnim / 0.55) * Math.PI);
+        T.bz = -r.push * 0.45 * q;
+        T.azL = -0.2 - (r.push > 0 ? 0.9 : 0.3) * q;
+        T.azR = 0.2 + (r.push < 0 ? 0.9 : 0.3) * q;
+        T.aL -= 0.8 * q; T.aR -= 0.8 * q;
+      } else if (sliding) {
+        // feet first slide: body leans back low, legs out straight, no running legs
+        Object.assign(T, { bx: 1.15, by: -0.5, bz: 0, tx: 0.15, lL: 1.35, lR: 1.15, kL: -0.15, kR: -0.35, aL: 0.6, aR: -0.4, eL: 0.4, eR: 0.4, azL: -0.5, azR: 0.5 });
+      } else if (r.y > 0.05) {
+        const up = r.vy > 0;
+        Object.assign(T, { bx: up ? -0.1 : 0.05, lL: 1.1, lR: 0.4, kL: -1.5, kR: -1.1, aL: up ? -2.6 : -1.6, aR: up ? -2.2 : -1.4, eL: 0.4, eR: 0.4, azL: -0.35, azR: 0.35 });
+      } else if (r.hold > 0) {
+        Object.assign(T, { lL: 0.1, lR: -0.1, kL: -0.2, kR: -0.2, aL: 0, aR: 0 });
       }
-      if (r.y > 0.05) {
-        // tucked jump
-        lL.rotation.x = 1.2; lR.rotation.x = 0.5; kL.rotation.x = kR.rotation.x = -1.6;
-        aL.rotation.x = 2.6; aR.rotation.x = 2.6; eL.rotation.x = eR.rotation.x = 0.3;
-        return;
-      }
-      lL.rotation.x = s * 0.9; lR.rotation.x = -s * 0.9;
-      kL.rotation.x = -(Math.max(0, -s) * 1.4 + 0.15); kR.rotation.x = -(Math.max(0, s) * 1.4 + 0.15);
-      aL.rotation.x = -s * 0.9; aR.rotation.x = s * 0.9;
-      eL.rotation.x = eR.rotation.x = 1.0;
-      aL.rotation.z = -0.1; aR.rotation.z = 0.1;
+      const rate = Math.min(1, dt * (r.trapped > 0 || sliding || r.y > 0.05 ? 16 : 22));
+      for (const key of Object.keys(J) as (keyof typeof J)[]) J[key] += (T[key] - J[key]) * rate;
+      body.rotation.set(J.bx, 0, J.bz);
+      body.position.y = J.by;
+      torso.rotation.x = J.tx;
+      lL.rotation.x = J.lL; lR.rotation.x = J.lR; kL.rotation.x = J.kL; kR.rotation.x = J.kR;
+      aL.rotation.set(J.aL, 0, J.azL); aR.rotation.set(J.aR, 0, J.azR);
+      eL.rotation.x = J.eL; eR.rotation.x = J.eR;
     },
+
   };
 }
