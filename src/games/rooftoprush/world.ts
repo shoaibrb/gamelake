@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { CORNER, FORK_LEFT, FORK_RIGHT, LANE_W, ROOF_W, Race, swingX, ventActive, Runner, Section, headingYaw, forkBend, type Hazard, type Power, type Throw, type Tile } from "./engine";
 import { Flock, type Aim } from "./pigeons";
 import { JOINTS, coloredModel, runnerModel } from "./model";
+import { envTex } from "./assets";
 
 const rndOf = (seed: number) => () => {
   seed = (seed * 16807) % 2147483647;
@@ -61,11 +62,11 @@ function facadeTex(wall: string, seed: number) {
   }, [1, 1]);
 }
 
-/** Roof paving (artist's PBR set in /rooftop: colour, normal, roughness), mapped from world X/Z so the tiles run
- *  on across every roof piece with no seams. Until the pictures load it uses the drawn tar texture. */
+/** Roof paving and the cracked shortcut tiles (the artist's PBR sets), mapped from world X/Z so the tiles run on
+ *  across every roof piece with no seams. Without the pictures it uses the drawn texture it's given. */
 const ROOF_TILE_M = 3.2;
-function roofMaterial(fallback: THREE.Texture) {
-  const m = new THREE.MeshStandardMaterial({ map: fallback, roughness: 0.9, side: THREE.DoubleSide });
+function groundMaterial(set: ReturnType<typeof envTex>, fallback: THREE.Texture) {
+  const m = new THREE.MeshStandardMaterial({ map: set?.map ?? fallback, normalMap: set?.normal ?? null, roughnessMap: set?.rough ?? null, roughness: set ? 1 : 0.9, side: THREE.DoubleSide });
   m.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader.replace("#include <uv_vertex>", `#include <uv_vertex>
       vec2 wuv = (modelMatrix * vec4(position, 1.0)).xz / ${ROOF_TILE_M.toFixed(2)};
@@ -79,21 +80,12 @@ function roofMaterial(fallback: THREE.Texture) {
         vRoughnessMapUv = wuv;
       #endif`);
   };
-  const L = new THREE.TextureLoader();
-  const load = (f: string, srgb: boolean) => new Promise<THREE.Texture>((ok, no) => L.load(`/rooftop/${f}`, (t) => {
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.anisotropy = 4;
-    if (srgb) t.colorSpace = THREE.SRGBColorSpace;
-    ok(t);
-  }, undefined, no));
-  Promise.all([load("roof_base.webp", true), load("roof_normal.webp", false), load("roof_rough.webp", false)])
-    .then(([c, n, r]) => {
-      m.map = c; m.normalMap = n; m.roughnessMap = r; m.roughness = 1; m.normalScale.set(1, 1);
-      m.needsUpdate = true;
-    })
-    .catch(() => { /* keep the drawn tar */ });
   return m;
 }
+/** The artist's brick wall with windows: one repeat is 6.4 × 6.4 m (two floors of four windows), five repeats
+ *  down the 32 m wall. Buildings get a slight tint each so a street isn't all one colour. */
+const WALL_TILE = 6.4;
+const WALL_TINTS = ["#ffffff", "#f3d9c8", "#e6ece9", "#ffe6c2", "#d9cfc4", "#f5c9b8", "#e9e0d2", "#cfd8dc"];
 
 function tarTex() {
   const r = rndOf(5);
@@ -165,7 +157,7 @@ export class World {
     this.sun = sun;
     this.facades = WALLS.map((w, i) => facadeTex(w, i + 3));
     this.tar = tarTex();
-    this.roofMat = roofMaterial(this.tar);
+    this.roofMat = groundMaterial(envTex("roof"), this.tar);
     // the pigeon flock that chases everyone
     this.flock = new Flock(World.BIRDS);
     this.scene.add(this.flock.group);
@@ -229,6 +221,17 @@ export class World {
     return [s.x + rx * x + dx * d, s.z + rz * x + dz * d];
   }
 
+  /** A wall material from the artist's brick-and-windows set (cached per repeat count and tint). */
+  private wallMat(ru: number, rv: number, k: number, strip = false) {
+    const key = `wall:${ru}:${rv}:${k % WALL_TINTS.length}:${strip}`;
+    return this.mat(key, () => {
+      const set = envTex("wall")!;
+      const map = set.map.clone(); map.repeat.set(ru, rv); map.needsUpdate = true;
+      const rough = set.rough?.clone(); if (rough) { rough.repeat.set(ru, rv); rough.needsUpdate = true; }
+      return new THREE.MeshStandardMaterial({ map, roughnessMap: rough ?? null, roughness: 1, color: WALL_TINTS[k % WALL_TINTS.length], side: strip ? THREE.DoubleSide : THREE.FrontSide });
+    });
+  }
+
   // ---- building the course ----
   private slab(G: THREE.Group, x0: number, x1: number, d0: number, d1: number, wall: number) {
     // roof surface (tar tiles) on top of a brick building that goes down to the street
@@ -239,7 +242,9 @@ export class World {
     roof.name = "roof";
     G.add(roof);
     // a whole number of window tiles along every face (never a window cut in half at a corner)
+    const art = envTex("wall");
     const face = (len: number) => {
+      if (art) return this.wallMat(Math.max(1, Math.round(len / WALL_TILE)), 32 / WALL_TILE, wall);
       const t = this.facades[wall % this.facades.length].clone();
       t.needsUpdate = true;
       t.repeat.set(Math.max(1, Math.round(len / 6.4)), 6);
@@ -381,6 +386,7 @@ export class World {
   private forkBranches(G: THREE.Group, s: Section, wall: number) {
     const A = s.forkA!, B = s.forkB!;
     const fac = (k: number) => {
+      if (envTex("wall")) return this.wallMat(1, 1, k, true);
       const t = this.facades[k % this.facades.length].clone();
       t.needsUpdate = true;
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
@@ -422,7 +428,8 @@ export class World {
     this.strip(G, line((e) => e.sl, 0, A, t0), line(shortIn, 0, A, t0), roofM, 4, 4, false);
     this.strip(G, line((e) => e.sl, 0, t1, B), line(shortIn, 0, t1, B), roofM, 4, 4, false);
     // building walls down to the street: outer edges always, inner edges and the two end walls around the light well
-    const walls = (f: (e: E) => number, m: THREE.Material, from = A, to = B) => this.strip(G, line(f, 0, from, to), line(f, -32, from, to), m, -6.4, 32 / 6, false);
+    const wallV = envTex("wall") ? WALL_TILE : 32 / 6;
+    const walls = (f: (e: E) => number, m: THREE.Material, from = A, to = B) => this.strip(G, line(f, 0, from, to), line(f, -32, from, to), m, -6.4, wallV, false);
     walls((e) => e.sl, shortWall);
     walls((e) => e.rr, safeWall);
     // parapets: the same brick wall and stone cap as the straight roofs (0.32 thick, 0.7 high, 0.44 cap)
@@ -459,7 +466,7 @@ export class World {
         return [mx * k, md * k] as [number, number];
       });
       const at = (off: number, y: number) => [...ring, ring[0]].map(([x, d], i) => { const [nx, nd] = nrm[i % n]; return V(x + nx * off, y, d + nd * off); });
-      this.strip(G, at(0, 0), at(0, -32), safeWall, -6.4, 32 / 6, false);
+      this.strip(G, at(0, 0), at(0, -32), safeWall, -6.4, wallV, false);
       this.strip(G, at(0.32, 0), at(0.32, 0.7), brick, 4, 1);
       this.strip(G, at(0, 0), at(0, 0.7), brick, 4, 1);
       this.strip(G, at(0.38, 0.8), at(-0.06, 0.8), cap, 4, 1);
@@ -469,11 +476,11 @@ export class World {
       this.strip(G, line((e) => e.sl, -5, t0, t1), line((e) => e.sr, -5, t0, t1), this.std("#1d1719", 1), 4, 4, false);
     }
     // loose tiles on the shortcut (separate pieces so they can crack, fall and slide back)
-    const crack = this.mat("crack", () => new THREE.MeshStandardMaterial({ roughness: 0.9, map: canvasTex(128, 128, (g) => {
+    const crack = this.mat("crack", () => groundMaterial(envTex("crack"), canvasTex(128, 128, (g) => {
       g.fillStyle = "#8d837b"; g.fillRect(0, 0, 128, 128);
       g.strokeStyle = "#3b322c"; g.lineWidth = 3;
       g.beginPath(); g.moveTo(10, 20); g.lineTo(50, 60); g.lineTo(40, 110); g.moveTo(50, 60); g.lineTo(110, 70); g.lineTo(120, 30); g.stroke();
-    }) }));
+    })));
     const plain = this.roofMat;
     for (const t of s.tiles ?? []) {
       const dm = t.d + 1.2, bend = forkBend(s, dm, true), slope = forkBend(s, dm + 0.5, true) - forkBend(s, dm - 0.5, true);

@@ -5,6 +5,7 @@ import { DROPS, THROWS, Race, Runner, Power } from "./engine";
 import { isMuted, isMusicOn, releaseMusic, requestMusic, setMusic, setMusicIntensity, setMusicTrack, setMuted, unlock } from "../shared/sfx";
 import { rooftopMusic, rrSfx } from "./audio";
 import { loadRunnerModel } from "./model";
+import { loadEnvTextures } from "./assets";
 import { World } from "./world";
 import s from "./rooftoprush.module.css";
 
@@ -55,10 +56,10 @@ export default function RooftopRush() {
   const raf = useRef(0);
 
   // the runner model loads while the menu is up
-  useEffect(() => { loadRunnerModel().catch(() => {}); }, []);
+  useEffect(() => { loadRunnerModel().catch(() => {}); loadEnvTextures(); }, []);
   const start = useCallback(async () => {
     unlock();
-    try { await loadRunnerModel(); } catch { /* the runners are drawn without a body if it can't load */ }
+    try { await Promise.all([loadRunnerModel(), loadEnvTextures()]); } catch { /* drawn without what failed to load */ }
     const seed = (Math.random() * 1e9) | 0;
     const r = new Race({ seed, runners, names: NAMES.slice(0, runners), colors: COLORS.slice(0, runners), youIndex: 0, duos });
     race.current = r;
