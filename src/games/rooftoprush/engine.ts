@@ -11,13 +11,29 @@ export const ROOF_W = 7.4;
 export const LANES = [-1, 0, 1] as const;
 
 export type Heading = 0 | 1 | 2 | 3; // 0 = -Z, 1 = +X, 2 = +Z, 3 = -X
-export type ObKind = "block" | "low" | "high" | "net" | "gap" | "coin" | "box" | "boost" | "hatch" | "vent" | "swing";
+export type ObKind = "block" | "low" | "high" | "net" | "gap" | "coin" | "box" | "boost" | "hatch" | "vent" | "swing" | "drum" | "turbine" | "pallet" | "billboard";
 /** Steam vents: a burst every VENT_PERIOD seconds for VENT_ON seconds (each vent on its own beat). */
 export const VENT_PERIOD = 2.4, VENT_ON = 0.9;
 export const ventActive = (ob: { d: number }, t: number) => (t + ob.d * 0.37) % VENT_PERIOD < VENT_ON;
 /** Swinging wrecking ball: sideways position (m from the middle) across all three lanes. */
 export const swingX = (ob: { d: number }, t: number) => Math.sin(t * 1.9 + ob.d * 0.7) * LANE_W * 1.25;
-export type Ob = { kind: ObKind; d: number; lane: number; len?: number; plank?: boolean; taken?: boolean[]; skin?: number; item?: Power };
+/** Rolling drums: a tipped-over rack in a lane keeps sending a drum rolling back down that lane toward the runners
+ *  (ROLL_LEN metres every ROLL_P seconds). Where that drum is now (distance into the section): */
+export const ROLL_P = 2.6, ROLL_LEN = 15;
+export const rollPhase = (ob: { d: number }, t: number) => (((t + ob.d * 0.53) % ROLL_P) + ROLL_P) % ROLL_P / ROLL_P;
+export const drumD = (ob: { d: number }, t: number) => ob.d - 0.9 - rollPhase(ob, t) * ROLL_LEN;
+/** Turbine vent by the wall beside an outer lane: its arm at shin height sweeps across that lane once a turn.
+ *  The arm points along (cos a) across the roof and (sin a) along it. */
+export const TURB_W = 2.2;
+export const turbAngle = (ob: { d: number }, t: number) => t * TURB_W + ob.d * 0.61;
+/** Is the arm across the lane (so it trips you unless you jump)? */
+export const turbAcross = (ob: { d: number; lane: number }, t: number) => -Math.sign(ob.lane) * Math.cos(turbAngle(ob, t)) > 0.62;
+/** Cargo pallet dragged across the roof by a crane: sideways position (m from the middle). */
+export const palletX = (ob: { d: number }, t: number) => Math.sin(t * 1.15 + ob.d * 0.9) * LANE_W * 1.15;
+/** Swinging billboard hinged at the roof edge beside an outer lane: 0 = open along the wall, 1 = shut across the lane. */
+export const boardShut = (ob: { d: number }, t: number) => 0.5 + 0.5 * Math.sin(t * 1.3 + ob.d * 0.8);
+export const boardBlocks = (ob: { d: number }, t: number) => boardShut(ob, t) > 0.6;
+export type Ob = { kind: ObKind; d: number; lane: number; len?: number; plank?: boolean; taken?: boolean[]; skin?: number; item?: Power; /** rolling drums: which roll last hit each runner */ hitRoll?: Record<number, number> };
 /** A floor tile on a shortcut: some crumble a moment after someone steps on them (which ones changes every run). */
 export type Tile = { d: number; crumble: boolean; state: 0 | 1 | 2; at: number };
 /** Seconds before a fallen tile slides back into place. */
@@ -232,7 +248,7 @@ export class Course {
       coins([plank]);
       return;
     }
-    if (k < 0.27) {
+    if (k < 0.24) {
       const used = forkRoof ? [pick()] : [pick(), ...(r() < 0.5 ? [] : [])];
       if (!forkRoof && r() < 0.45) { const b = free(used)[Math.floor(r() * 2)]; if (b !== undefined) used.push(b); }
       // skins: 0 AC unit, 1 chimney, 2 stair hut, 3 a wide stair hut over this lane and the next one (+1), 4 the
@@ -243,41 +259,56 @@ export class Course {
       if (used.length === 2 && used[1] - used[0] === 1 && (s0 === 2 || r() < 0.3)) {
         sec.obs.push({ kind: "block", d, lane: used[0], skin: 3 }, { kind: "block", d, lane: used[1], skin: 4 });
       } else used.forEach((l, j) => {
-        // skin 5: a stack of oil drums, in place of about half the AC units (picked from the spot, so the course's
-        // random sequence is unchanged)
-        let sk = j === 0 ? s0 : s0 === 0 ? 1 + Math.floor(r() * 2) : 0;
-        if (sk === 0 && (Math.floor(d) + l + sec.i) % 2 === 0) sk = 5;
+        const sk = j === 0 ? s0 : s0 === 0 ? 1 + Math.floor(r() * 2) : 0;
         sec.obs.push({ kind: "block", d, lane: l, skin: sk });
       });
       coins(free(used));
-    } else if (k < 0.41) {
+    } else if (k < 0.34) {
       const open = pick();
       lanes.filter((l) => l !== open).forEach((l) => sec.obs.push({ kind: "high", d, lane: l }));
       coins([open]);
-    } else if (k < 0.53) {
+    } else if (k < 0.44) {
       const used = lanes.filter(() => r() < 0.7);
       if (!used.length) used.push(pick());
       // skin 1: a pile of garbage bags instead of the pipe barrier (about half of them, picked from the spot)
       used.forEach((l) => sec.obs.push({ kind: "low", d, lane: l, skin: (Math.floor(d * 3) + l + sec.i) % 2 }));
       coins(free(used));
-    } else if (k < 0.62) {
+    } else if (k < 0.51) {
       const l = pick();
       sec.obs.push({ kind: "net", d, lane: l });
       coins(free([l]));
-    } else if (k < 0.7) {
+    } else if (k < 0.57) {
       // an open roof hatch: run onto it and you drop in to the waist (jump it, or go round)
       const l = pick();
       sec.obs.push({ kind: "hatch", d, lane: l });
       coins(free([l]));
-    } else if (k < 0.79) {
+    } else if (k < 0.64) {
       // steam vents puffing on a beat: jump them or time your run
       const l = pick();
       sec.obs.push({ kind: "vent", d, lane: l });
       if (r() < 0.5) { const l2 = free([l])[Math.floor(r() * 2)]; if (l2 !== undefined) sec.obs.push({ kind: "vent", d: d + 0.01, lane: l2 }); }
       coins(free([l]));
-    } else if (k < 0.87 && !forkRoof) {
+    } else if (k < 0.69 && !forkRoof) {
       // a wrecking ball swinging across the roof on a chain: slide under it, or time it
       sec.obs.push({ kind: "swing", d, lane: 0 });
+    } else if (k < 0.74 && !forkRoof) {
+      // a rack of drums tipped over in one lane, rolling drums back down it: leave the lane or jump the drums
+      const l = pick();
+      sec.obs.push({ kind: "drum", d: d + 6, lane: l });
+      coins(free([l]));
+    } else if (k < 0.79 && !forkRoof) {
+      // a turbine vent by the wall, its arm sweeping across the outer lane at shin height: jump it or time it
+      const l = r() < 0.5 ? -1 : 1;
+      sec.obs.push({ kind: "turbine", d, lane: l });
+      coins(free([l]));
+    } else if (k < 0.84 && !forkRoof) {
+      // a crane drags a loaded pallet back and forth across the roof: jump it
+      sec.obs.push({ kind: "pallet", d, lane: 0 });
+    } else if (k < 0.88 && !forkRoof) {
+      // a billboard hinged at the wall swings shut across the outer lane like a door: time it or change lanes
+      const l = r() < 0.5 ? -1 : 1;
+      sec.obs.push({ kind: "billboard", d, lane: l });
+      coins(free([l]));
     } else {
       const l = pick();
       sec.obs.push({ kind: "box", d, lane: l, taken: [], item: POWERS[Math.floor(r() * POWERS.length)] });
@@ -886,7 +917,51 @@ export class Race {
         r.ev = { t: this.t, text: "Hit by the wrecking ball!" };
         continue;
       }
+      if (ob.kind === "pallet") {
+        if (!(before < ob.d && r.d >= ob.d) || ob.taken?.[r.id]) continue;
+        if (Math.abs(palletX(ob, this.t) - r.x) > 1.05 || r.y > 0.8) continue;
+        (ob.taken ??= [])[r.id] = true;
+        if (r.shield > 0) { r.shield = 0; continue; }
+        r.d = ob.d - 0.7; this.knockDown(r, 1.1);
+        r.ev = { t: this.t, text: "Flattened by the pallet!" };
+        continue;
+      }
+      if (ob.kind === "drum" && ob.lane === r.lane) {
+        // the rolling drum (once per drum), then the tipped rack itself
+        const cyc = Math.floor((this.t + ob.d * 0.53) / ROLL_P), dd = drumD(ob, this.t);
+        if (r.y < 0.7 && Math.abs(dd - r.d) < 0.55 && rollPhase(ob, this.t) > 0.04 && ob.hitRoll?.[r.id] !== cyc) {
+          (ob.hitRoll ??= {})[r.id] = cyc;
+          if (r.shield > 0) { r.shield = 0; continue; }
+          this.knockDown(r, 1.1);
+          r.ev = { t: this.t, text: "Bowled over by a drum!" };
+          continue;
+        }
+      }
       if (ob.lane !== r.lane || !(before < ob.d && r.d >= ob.d)) continue;
+      if (ob.kind === "drum") {
+        if (r.y > 1.0 || ob.taken?.[r.id]) continue;
+        (ob.taken ??= [])[r.id] = true;
+        if (r.shield > 0) { r.shield = 0; continue; }
+        r.d = ob.d - 0.7; this.knockDown(r, 1.2);
+        r.ev = { t: this.t, text: "Crashed into the drums!" };
+        continue;
+      }
+      if (ob.kind === "turbine") {
+        if (!turbAcross(ob, this.t) || r.y > 0.65 || ob.taken?.[r.id]) continue;
+        (ob.taken ??= [])[r.id] = true;
+        if (r.shield > 0) { r.shield = 0; continue; }
+        this.knockDown(r, 1.0);
+        r.ev = { t: this.t, text: "Tripped by the turbine!" };
+        continue;
+      }
+      if (ob.kind === "billboard") {
+        if (!boardBlocks(ob, this.t) || ob.taken?.[r.id]) continue;
+        (ob.taken ??= [])[r.id] = true;
+        if (r.shield > 0) { r.shield = 0; continue; }
+        r.d = ob.d - 0.6; this.knockDown(r, 1.2);
+        r.ev = { t: this.t, text: "Smacked by the billboard!" };
+        continue;
+      }
       if (ob.kind === "vent") {
         if (!ventActive(ob, this.t) || r.y > 0.5 || ob.taken?.[r.id]) continue;
         (ob.taken ??= [])[r.id] = true;
@@ -1011,7 +1086,7 @@ export class Race {
       if (holeAhead || hz) this.jump(r);
     }
     const ahead = s.obs.filter((o) => o.d > r.d && o.d - r.d < look);
-    const blocked = (lane: number) => ahead.some((o) => (o.lane === lane && (o.kind === "block" || o.kind === "net" || o.kind === "high" || o.kind === "low" || o.kind === "hatch")));
+    const blocked = (lane: number) => ahead.some((o) => (o.lane === lane && (o.kind === "block" || o.kind === "net" || o.kind === "high" || o.kind === "low" || o.kind === "hatch" || o.kind === "drum" || o.kind === "billboard")));
     const fork = s.forkA !== undefined && r.d > s.forkA - 8 && r.d < s.forkB!;
     for (const o of ahead) {
       if (o.kind === "gap") {
@@ -1025,8 +1100,22 @@ export class Race {
         if (dist < 2.6 && Math.abs(swingX(o, this.t + dist / Math.max(1, r.speed)) - r.x) < 1.2 && this.rnd() < dt * (3 + r.skill * 12)) this.slide(r);
         continue;
       }
+      if (o.kind === "pallet") {
+        const dist = o.d - r.d;
+        if (dist < 2.3 + r.speed * 0.05 && Math.abs(palletX(o, this.t + dist / Math.max(1, r.speed)) - r.x) < 1.5 && this.rnd() < dt * (3 + r.skill * 12)) this.jump(r);
+        continue;
+      }
       if (o.lane !== r.lane) continue;
       const dist = o.d - r.d;
+      if (o.kind === "turbine") {
+        if (dist < 2.3 + r.speed * 0.05 && this.rnd() < dt * (3 + r.skill * 12)) this.jump(r);
+        continue;
+      }
+      if (o.kind === "drum") {
+        // a drum rolling at me: jump it; the rack: get out of the lane
+        const dd = drumD(o, this.t) - r.d;
+        if (dd > 0 && dd < 2.4 + r.speed * 0.06 && this.rnd() < dt * (3 + r.skill * 12)) this.jump(r);
+      }
       if (o.kind === "vent") {
         if (dist < 2.4 + r.speed * 0.05 && ventActive(o, this.t + dist / Math.max(1, r.speed)) && this.rnd() < dt * (3 + r.skill * 12)) this.jump(r);
         continue;
@@ -1037,7 +1126,7 @@ export class Race {
       if (this.rnd() > 0.55 + r.skill * 0.45) continue; // a miss
       if (o.kind === "low" && dist < 3.2) { this.jump(r); continue; }
       if ((o.kind === "high" || o.kind === "net") && dist < 3.2) { this.slide(r); continue; }
-      if (o.kind === "block" || o.kind === "net" || o.kind === "high" || o.kind === "low") {
+      if (o.kind === "block" || o.kind === "net" || o.kind === "high" || o.kind === "low" || o.kind === "drum" || o.kind === "billboard") {
         const options = [r.lane - 1, r.lane + 1].filter((l) => l >= -1 && l <= 1 && !blocked(l) && !(fork && (l === -1 || r.lane === -1)));
         if (options.length) {
           const l = options[Math.floor(this.rnd() * options.length)];
