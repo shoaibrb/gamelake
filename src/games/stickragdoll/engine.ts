@@ -33,11 +33,11 @@ export type Char = {
 };
 
 export const CHARS: Char[] = [
-  { name: "Kuro", trait: "Prankster", tag: "Now you see him. Now you're hit.", color: "#4f9dff", body: { h: 1.04, chest: 15, waist: 11, hip: 13, limb: 0.95, hair: "short" }, speed: 1.04, power: 1, weight: 0.98, special: "vanish", specialName: "Vanishing Act", taunt: "bunny",
+  { name: "Kuro", trait: "Magician", tag: "Now you see him. Now you're hit.", color: "#4f9dff", body: { h: 1.04, chest: 15, waist: 11, hip: 13, limb: 0.95, hair: "short" }, speed: 1.04, power: 1, weight: 0.98, special: "vanish", specialName: "Vanishing Act", taunt: "bunny",
     lines: { intro: ["Pick a card. Any card.", "Watch closely. Closer.", "Nothing up my sleeves!"], taunt: ["Is this your bunny?", "For my next trick..."], win: ["And now... you vanish!", "Ta-da! Tip your magician."] } },
   { name: "Script", trait: "Serious", tag: "One draw. One cut. No jokes.", color: "#e9eef5", body: { h: 1.04, chest: 19, waist: 14, hip: 14, limb: 1.1, hair: "short", hoodie: true, sweats: true }, speed: 1.02, power: 1.06, weight: 1.04, special: "sword", specialName: "Iai Dash", taunt: "laugh",
     lines: { intro: ["...", "Focus.", "I do not joke."], taunt: ["HAHAHA! I can't!", "I'm serious! HAHA!"], win: ["That was not funny. ...ok a little.", "Discipline."] } },
-  { name: "Trickster", trait: "Ego", tag: "His hat shrinks you. Run.", color: "#ff8a1f", body: { h: 0.98, chest: 14, waist: 11, hip: 13, limb: 0.92, hair: "short", tophat: true }, speed: 1.08, power: 0.95, weight: 0.92, special: "hat", specialName: "Hat Trick", taunt: "beckon",
+  { name: "Trickster", trait: "Prankster", tag: "His hat shrinks you. Run.", color: "#ff8a1f", body: { h: 0.98, chest: 14, waist: 11, hip: 13, limb: 0.92, hair: "short", tophat: true }, speed: 1.08, power: 0.95, weight: 0.92, special: "hat", specialName: "Hat Trick", taunt: "beckon",
     lines: { intro: ["Try not to be amazed.", "Autographs after.", "You came to see ME, right?"], taunt: ["Come here. I'll wait.", "C'mon, I'm right here."], win: ["Obviously.", "Say it. I'm the best.", "Another win for the legend."] } },
   { name: "Samon", trait: "Hungry", tag: "Hit him while he eats. Go on.", color: "#7bd94a", body: { h: 1.03, chest: 24, waist: 34, hip: 21, limb: 1.32, hood: true, hair: "none", belly: 1 }, speed: 0.88, power: 1.12, weight: 1.3, special: "snack", specialName: "Snack Break", cost: 200, taunt: "burp",
     lines: { intro: ["Is this gonna take long? I'm hungry.", "Not fat. Fully loaded.", "Smells like snacks in here."], taunt: ["Excuse me. Not sorry.", "That one tasted like onions."], win: ["Winner winner, burger dinner!", "Now where's the buffet?"] } },
@@ -54,6 +54,8 @@ export const CHARS: Char[] = [
 /** up = jump. Every attack has its own button: punch, kick, launch, throw, special (block is held); run = hold to run. */
 export type Input = { left: boolean; right: boolean; up: boolean; down: boolean; punch: boolean; kick: boolean; launch: boolean; throw: boolean; block: boolean; special: boolean; run: boolean; taunt: boolean };
 export const NO_INPUT: Input = { left: false, right: false, up: false, down: false, punch: false, kick: false, launch: false, throw: false, block: false, special: false, run: false, taunt: false };
+
+import { draw as drawLine, drawPair, React, REL, Rel } from "./lines";
 
 export type V = { x: number; y: number };
 type Pt = { x: number; y: number; px: number; py: number };
@@ -180,6 +182,8 @@ export class Fighter {
   bopT = 0;
   /** Taunt lines/words already said this taunt (bit per cue). */
   cues = 0;
+  /** When they last said something (so lines don't pile up). */
+  sayAt = -9;
   dizzy = 0;
   ragT = 0;
   homeX = 0;
@@ -462,6 +466,7 @@ export class Game {
   hats: { x: number; y: number; vx: number; vy: number; owner: number; t: number; back: boolean; spin: number }[] = [];
   /** Lightning: a marker on the floor (t < 0), then the bolt (t ≥ 0). */
   bolts: { x: number; t: number; owner: number; last: boolean; hit: boolean }[] = [];
+  intro: [string, string] | null = null;
   /** Playtest helper (?fullchi): both start every round with a full chi meter. */
   fullChi = false;
   constructor(a: Char, b: Char, public roundTime = 60, fullChi = false) {
@@ -509,8 +514,18 @@ export class Game {
     if (this.phase === "intro") {
       // round 1: both say their line before FIGHT!
       const talk = this.round === 1 ? 1.1 : 0;
-      if (talk && crossed(0.1)) this.say(this.f[0], this.pick(this.f[0].ch.lines.intro), 1.25);
-      if (talk && crossed(1.0)) this.say(this.f[1], this.pick(this.f[1].ch.lines.intro), 1.25);
+      if (talk && crossed(0.1)) {
+        // two who know each other have a little exchange; strangers say their own line
+        const r = this.rel(this.f[0]);
+        if (r) {
+          this.intro = drawPair(`${this.f[0].ch.name}>${this.f[1].ch.name}:open`, r.open);
+          this.say(this.f[0], this.intro[0], 1.25);
+        } else {
+          this.intro = null;
+          this.say(this.f[0], drawLine(`${this.f[0].ch.name}:intro`, this.f[0].ch.lines.intro), 1.25);
+        }
+      }
+      if (talk && crossed(1.0)) this.say(this.f[1], this.intro ? this.intro[1] : drawLine(`${this.f[1].ch.name}:intro`, this.f[1].ch.lines.intro), 1.25);
       if (this.phaseT > 1.0 + talk && this.banner?.text.startsWith("ROUND")) {
         this.banner = { text: "FIGHT!", t: 0, color: "#ff3b3b" };
         this.emit("fight");
@@ -528,10 +543,10 @@ export class Game {
         this.endRound(w, "TIME");
       }
     } else if (this.phase === "ko") {
-      if (crossed(0.7) && this.roundWinner >= 0) this.sayLine(this.f[this.roundWinner], "win");
+      if (crossed(0.7) && this.roundWinner >= 0) this.talk(this.f[this.roundWinner], "win");
       if (this.phaseT > 2.6) this.afterRound();
     } else if (this.phase === "roundEnd") {
-      if (crossed(0.3) && this.roundWinner >= 0) this.sayLine(this.f[this.roundWinner], "win");
+      if (crossed(0.3) && this.roundWinner >= 0) this.talk(this.f[this.roundWinner], "win");
       if (this.phaseT > 2.2) this.afterRound();
     }
     const live = this.phase === "fight";
@@ -1135,6 +1150,8 @@ export class Game {
         f.move = null;
         this.clearSpecial(f);
         if (f.state === "taunt") f.state = "idle";
+        this.react(o, "bop");
+        this.react(f, "bopped");
         this.land(o, f, { dmg: (2 * h.dmg * f.ch.power) / o.ch.power, stun: 0.7, kb: [980, -560], at: { x: (f.x + o.x) / 2, y: o.y - 20 }, heavy: true, unblockable: true, wall: true });
       } else this.word(o.x, o.y - 140, "NOT NOW", "#fff3e2", 0.7);
       return false;
@@ -1252,6 +1269,7 @@ export class Game {
     if (h.heavy || h.launch) this.fx.push({ kind: "speed", x: h.at.x, y: h.at.y, vx: 0, vy: 0, t: 0, life: 0.2 });
     if (h.word) this.word(h.at.x, h.at.y - 40, h.word, "#fff3e2", 0.85);
     this.emit(h.heavy || h.launch ? "heavy" : h.kick ? "kick" : "light");
+    if (h.heavy || h.launch || h.knock || f.combo >= 3) this.hitLine(f, 0.38);
     return true;
   }
 
@@ -1309,6 +1327,7 @@ export class Game {
     o.state = "thrown";
     o.st = 0;
     o.throwDir = dir;
+    if (!this.react(o, "thrown")) this.hitLine(f, 0.5);
     o.groundB = true;
     o.wallB = false;
     const dmg = 12 * f.ch.power;
@@ -1342,6 +1361,7 @@ export class Game {
 
   /** A speech bubble over a fighter's head. */
   say(f: Fighter, text: string, life = 1.7) {
+    f.sayAt = this.time;
     this.fx = this.fx.filter((e) => !(e.kind === "say" && e.owner === f.idx));
     this.fx.push({ kind: "say", x: f.x, y: f.y, vx: 0, vy: 0, t: 0, life, text, owner: f.idx, color: f.ch.color });
   }
@@ -1350,6 +1370,33 @@ export class Game {
   }
   sayLine(f: Fighter, which: keyof Lines) {
     this.say(f, this.pick(f.ch.lines[which]));
+  }
+  /** Last win line said by each side (the end screen shows it). */
+  winLine: [string, string] = ["", ""];
+  private rel(f: Fighter): Rel | undefined {
+    return REL[f.ch.name]?.[this.f[1 - f.idx].ch.name];
+  }
+  /** A line for this matchup if the two know each other; generic lines otherwise (intro/taunt/win only). */
+  talk(f: Fighter, cat: "hit" | "taunt" | "special" | "win") {
+    const r = this.rel(f);
+    const key = `${f.ch.name}>${this.f[1 - f.idx].ch.name}:${cat}`;
+    let text: string | null = null;
+    if (r && r[cat].length) text = drawLine(key, r[cat]);
+    else if (cat === "taunt" || cat === "win") text = drawLine(`${f.ch.name}:${cat}`, f.ch.lines[cat]);
+    if (!text) return false;
+    this.say(f, text);
+    if (cat === "win") this.winLine[f.idx] = text;
+    return true;
+  }
+  /** f reacts to something (being shrunk, thrown, the other's special...). */
+  react(f: Fighter, kind: React) {
+    const l = this.rel(f)?.react?.[kind];
+    if (!l?.length) return false;
+    this.say(f, drawLine(`${f.ch.name}>${this.f[1 - f.idx].ch.name}:${kind}`, l));
+    return true;
+  }
+  private hitLine(f: Fighter, chance: number) {
+    if (this.phase === "fight" && this.time - f.sayAt > 3 && Math.random() < chance) this.talk(f, "hit");
   }
 
   private stepTaunt(f: Fighter) {
@@ -1363,7 +1410,8 @@ export class Game {
     };
     f.vx = 0;
     const hd = f.pts[HEAD];
-    cue(1, 0.05, () => this.sayLine(f, "taunt"));
+    cue(1, 0.05, () => this.talk(f, "taunt"));
+    cue(1024, kind === "bunny" ? 1.3 : 0.9, () => this.react(this.f[1 - f.idx], "oppTaunt"));
     if (kind === "laugh") {
       cue(2, 0.35, () => this.word(hd.x, hd.y - 40, "HA", "#fff3e2", 0.7));
       cue(4, 0.8, () => this.word(hd.x + 20, hd.y - 50, "HAHA", "#fff3e2", 0.8));
@@ -1426,6 +1474,10 @@ export class Game {
     f.homeX = f.x;
     f.healFrom = f.hp;
     this.word(f.x, f.y - 150 * f.s, f.ch.specialName.toUpperCase(), f.ch.color, 1);
+    // either they say something about it, or the other one reacts
+    if (!(Math.random() < 0.5 && this.react(o, "oppSpecial"))) {
+      if (!(this.rel(f) && this.talk(f, "special"))) this.react(o, "oppSpecial");
+    }
     this.emit("special");
     this.fx.push({ kind: "ring", x: f.x, y: f.y - 30, vx: 0, vy: 0, t: 0, life: 0.35, size: 1.6, color: f.ch.color });
     this.slow = 0.5;
@@ -1898,6 +1950,7 @@ export class Game {
           if (this.land(f, o, { dmg: 4, stun: 0.45, kb: [60, 0], at: { x: h.x, y: h.y } }) && o.state !== "ko") {
             o.shrinkT = 5;
             o.move = null;
+            this.react(o, "shrunk");
             this.word(o.x, o.y - 150, "TINY!", f.ch.color, 1.1);
             this.fx.push({ kind: "ring", x: o.x, y: o.y - 40, vx: 0, vy: 0, t: 0, life: 0.5, size: 1.6, color: f.ch.color });
           }

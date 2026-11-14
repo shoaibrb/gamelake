@@ -561,7 +561,7 @@ export default function StickRagdoll() {
           <div className={s.card}>
             <Portrait i={picks[winner === 1 ? 1 : 0]} size="l" anim />
             <h2 className={s.title}>{CHARS[picks[winner === 1 ? 1 : 0]].name} wins</h2>
-            <p className={s.fQuote}>&ldquo;{CHARS[picks[winner === 1 ? 1 : 0]].lines.win[0]}&rdquo;</p>
+            <p className={s.fQuote}>&ldquo;{game.current.winLine[winner === 1 ? 1 : 0] || CHARS[picks[winner === 1 ? 1 : 0]].lines.win[0]}&rdquo;</p>
             <p className={s.lead}>
               Rounds {game.current.f[0].wins} – {game.current.f[1].wins}
               {bot.current ? (winner === 0 ? " · The CPU has been folded." : " · Shake it off. Run it back?") : ""}
