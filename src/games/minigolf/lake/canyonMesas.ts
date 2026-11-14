@@ -1,8 +1,9 @@
 /**
- * Canyon Mesas: 9 puzzle holes on stacked red-rock mesas (Nov 2026). Every hole has levels joined by ramps and
- * drops, a safe way round and a risky shortcut, and walls and bumpers to bank off. The holes ring a central summit
- * (hole 9 on top), each cup a few steps from the next tee, and the round drops from the rim to the canyon floor and
- * climbs back up to the summit.
+ * Canyon Mesas: 9 puzzle holes on stacked red-rock mesas (Nov 2026, reworked 14 Nov: Shoaib, "geometric shapes, no
+ * slopes, motion obstacles like Putt Party"). Every level is a plain rectangle with square corners, so the striped
+ * kerbs run straight and enclose it; levels only step DOWN (a gap in a step's kerb is a drop line the ball rolls off),
+ * and the play comes from spinners, carts and boulders on rails, potholes (chasms) and bumpers. The holes ring a
+ * central summit (hole 9).
  *
  * Holes are drawn on a 600 × 340 plan (x right, y down, as in the approved plans), 0.06 units to a plan unit, then
  * turned and placed on the ring with a base height. Levels are 1.5 units apart. Pars come from the checker (scripts
@@ -37,7 +38,9 @@ type Plan = {
   gravel?: [number, number, number, number][];
   pads?: [number, number, number][];
   jumps?: [number, number, number, number, number][];
-  chasms?: { r: [number, number, number, number]; bridge?: [number, number] };
+  chasms?: { r: [number, number, number, number]; bridge?: [number, number] }[];
+  /** Spinners: [x, y, arm length (plan), ticks a turn, 1 anticlockwise / -1 clockwise]. */
+  spinners?: [number, number, number, number, number][];
   movers?: { a: Pt; b: Pt; hx: number; hy: number; period: number; skin?: "cart" | "boulder" | "weed" }[];
   arches?: [number, number, number][];
   boxes?: Pt[];
@@ -46,84 +49,79 @@ type Plan = {
 };
 
 const PLANS: Plan[] = [
-  // 1 Trailhead: a wall with a gap between the rim and the mesa below; the safe way is the ramp round the side
+  // 1 Trailhead: off the top step through the gap in its kerb, past the spinner to the cup
   {
     par: 2,
     tee: [70, 170],
-    cup: [500, 172],
+    cup: [490, 170],
     tiers: [
-      [1, 250, 30, 580, 317],
-      [2, 20, 60, 270, 262],
+      [1, 20, 30, 300, 312],
+      [0, 282, 30, 580, 312],
     ],
-    ramps: [
-      { pts: [[130, 255, 2], [130, 296, 2]], w: 34 },
-      { pts: [[147, 279, 2], [290, 279, 1]], w: 34 },
-    ],
-    drops: [[270, 150, 270, 205]],
-    sand: [[430, 100, 30]],
-    posts: [[400, 232]],
-    boxes: [[330, 120]],
+    drops: [[300, 115, 300, 225]],
+    spinners: [[395, 170, 62, 330, 1]],
+    sand: [[500, 75, 28]],
+    posts: [[200, 90], [200, 250]],
+    boxes: [[150, 270]],
   },
-  // 2 Switchback: three levels joined by U-turn ramps, with a chute through each wall
+  // 2 Switchback: three steps down, a gap in each kerb at opposite ends; the middle gaps are shorter but guarded
   {
     par: 3,
-    tee: [110, 70],
-    cup: [480, 272],
+    tee: [80, 70],
+    cup: [480, 262],
     tiers: [
-      // each lower level reaches well under the one above (so its edge is never in reach of a ball dropping down)
-      [2, 68, 30, 532, 112],
-      [1, 68, 94, 532, 212],
-      [0, 68, 194, 532, 312],
-    ],
-    ramps: [
-      { pts: [[505, 72, 2], [578, 72, 2]], w: 46 },
-      { pts: [[555, 95, 2], [555, 149, 1]], w: 46 },
-      { pts: [[578, 172, 1], [505, 172, 1]], w: 46 },
-      { pts: [[95, 172, 1], [22, 172, 1]], w: 46 },
-      { pts: [[45, 195, 1], [45, 249, 0]], w: 46 },
-      { pts: [[22, 272, 0], [95, 272, 0]], w: 46 },
+      [2, 20, 30, 580, 112],
+      [1, 20, 94, 580, 212],
+      [0, 20, 194, 580, 312],
     ],
     drops: [
-      [290, 112, 326, 112],
-      [410, 212, 446, 212],
+      [480, 112, 560, 112],
+      [280, 112, 330, 112],
+      [40, 212, 120, 212],
+      [400, 212, 450, 212],
     ],
-    posts: [[200, 165], [380, 165]],
+    movers: [{ a: [370, 186], b: [480, 186], hx: 0.9, hy: 0.45, period: 240, skin: "cart" }],
+    spinners: [[305, 150, 40, 300, -1]],
     gravel: [[150, 245, 240, 290]],
-    boxes: [[300, 280]],
+    boxes: [[200, 150]],
   },
-  // 3 Twin Arches: round the top under the arches, or straight over the plank bridge across the chasm
+  // 3 Twin Arches: across the plank bridge over the big pothole, or round it past the small ones
   {
     par: 3,
     tee: [70, 172],
     cup: [520, 174],
     tiers: [[1, 20, 30, 580, 312]],
-    chasms: { r: [200, 105, 400, 245], bridge: [174, 26] },
+    chasms: [
+      { r: [200, 105, 400, 245], bridge: [174, 26] },
+      { r: [120, 40, 160, 80] },
+      { r: [440, 262, 480, 302] },
+      { r: [440, 40, 480, 80] },
+      { r: [120, 262, 160, 302] },
+    ],
     arches: [[255, 72, 70], [355, 72, 70]],
-    posts: [[460, 80], [470, 262], [440, 128]],
-    sand: [[130, 270, 30]],
+    spinners: [[460, 174, 44, 280, 1]],
+    sand: [[300, 285, 22]],
     boxes: [[300, 60]],
   },
-  // 4 Mine Cart Crossing: up over the deck, or time a straight putt between the carts
+  // 4 Mine Cart Crossing: drop off the loading dock and time your putt between the two carts
   {
     par: 3,
-    tee: [60, 240],
-    cup: [510, 232],
+    tee: [80, 170],
+    cup: [520, 172],
     tiers: [
-      [1, 20, 140, 580, 312],
-      [2, 116, 30, 464, 150],
+      [1, 20, 30, 190, 312],
+      [0, 172, 30, 580, 312],
     ],
-    ramps: [
-      { pts: [[90, 198, 1], [90, 98, 2]], w: 52 },
-      { pts: [[64, 75, 2], [140, 75, 2]], w: 46 },
-      { pts: [[430, 75, 2], [516, 75, 2]], w: 46 },
-      { pts: [[490, 98, 2], [490, 198, 1]], w: 52 },
+    drops: [[190, 120, 190, 222]],
+    movers: [
+      { a: [300, 52], b: [300, 290], hx: 0.85, hy: 1.3, period: 300, skin: "cart" },
+      { a: [420, 290], b: [420, 52], hx: 0.85, hy: 1.3, period: 260, skin: "cart" },
     ],
-    movers: [{ a: [320, 182], b: [320, 296], hx: 0.85, hy: 1.3, period: 300, skin: "cart" }],
-    posts: [[200, 282]],
-    gravel: [[380, 262, 460, 296]],
-    boxes: [[285, 75]],
+    posts: [[240, 60], [240, 282]],
+    gravel: [[470, 260, 560, 300]],
+    boxes: [[360, 170]],
   },
-  // 5 The Bowl: a sunken pit with a ring of bumpers round the cup; the gap in the ring faces away from the tee
+  // 5 The Bowl: a sunken pit with a ring of stone round the cup; the gap in the ring faces away from the tee
   {
     par: 3,
     tee: [80, 170],
@@ -141,39 +139,29 @@ const PLANS: Plan[] = [
       [218, 58, 218, 282],
       [442, 58, 442, 282],
     ],
-    // an eight-sided stone ring round the cup, open on the side away from the tee
     blocks: [[375, 127, 25, 6, 135], [330, 108, 25, 6, 0], [285, 127, 25, 6, 45], [266, 172, 25, 6, 90], [285, 217, 25, 6, 135], [330, 236, 25, 6, 0], [375, 217, 25, 6, 45]],
     posts: [[250, 95], [250, 249], [425, 95], [425, 249]],
     sand: [[110, 282, 26]],
     boxes: [[500, 100]],
   },
-  // 6 Mesa Hop: hit the pad and the jump to fly the gap, or go down and across the canyon floor and back up
+  // 6 Mesa Hop: fly the canyon off the pad and the jump, or take the narrow bridge past the spinner
   {
-    par: 3,
-    tee: [70, 170],
-    cup: [510, 172],
-    tiers: [
-      [0, 230, 30, 370, 315],
-      [1, 20, 40, 250, 285],
-      [1, 350, 40, 580, 285],
-    ],
-    ramps: [
-      { pts: [[115, 280, 1], [115, 315, 1]], w: 30 },
-      { pts: [[130, 300, 1], [270, 300, 0]], w: 30 },
-      { pts: [[330, 300, 0], [470, 300, 1]], w: 30 },
-      { pts: [[485, 315, 1], [485, 280, 1]], w: 30 },
-    ],
-    pads: [[160, 172, 0]],
-    jumps: [[232, 172, 0, 18, 24]],
-    gravel: [[255, 110, 345, 280]],
-    sand: [[500, 100, 26]],
+    par: 2,
+    tee: [70, 150],
+    cup: [510, 150],
+    tiers: [[1, 20, 30, 580, 300]],
+    chasms: [{ r: [250, 30, 350, 300], bridge: [262, 30] }],
+    pads: [[160, 150, 0]],
+    jumps: [[232, 150, 0, 18, 24]],
+    spinners: [[405, 262, 46, 300, -1]],
+    sand: [[500, 75, 26]],
     posts: [[470, 215]],
-    boxes: [[300, 70]],
+    boxes: [[130, 262]],
   },
   // 7 Rattlesnake Pass: out along the top lane and back along the bottom one, banking off the corner bumper, or
-  // through the gap in the wall when the boulder rolls clear
+  // through the gap in the ridge when the boulder rolls clear
   {
-    par: 3,
+    par: 4,
     tee: [70, 80],
     cup: [90, 245],
     tiers: [
@@ -192,39 +180,44 @@ const PLANS: Plan[] = [
     rocks: [[150, 80, 0.45], [420, 80, 0.45]],
     boxes: [[400, 200]],
   },
-  // 8 Pinball Canyon: up the tilted apron onto the table, where a cluster of bumpers guards the cup
+  // 8 Pinball Canyon: drop off the apron onto the table, where bumpers and two spinners guard the cup
   {
     par: 2,
-    tee: [300, 296],
+    tee: [300, 290],
     cup: [300, 55],
-    tiers: [[1.6, 90, 20, 510, 215]],
-    slopes: [{ pts: [[300, 322, 0], [300, 211, 1.6]], w: 420 }],
-    posts: [[270, 150], [330, 150], [300, 112], [245, 196], [355, 196]],
-    sand: [[160, 270, 26]],
-    boxes: [[150, 120]],
+    tiers: [
+      [1, 90, 232, 510, 322],
+      [0, 90, 20, 510, 250],
+    ],
+    drops: [[230, 232, 370, 232]],
+    spinners: [
+      [195, 120, 46, 280, 1],
+      [405, 120, 46, 280, -1],
+    ],
+    posts: [[300, 140], [255, 185], [345, 185], [300, 100]],
+    sand: [[140, 290, 24]],
+    boxes: [[460, 290]],
   },
-  // 9 Summit: from the middle level up to the cup on top, the long way round the back, or along the narrow ledge ramp
-  // with no rail on its outer side (fall off and you're back on the middle level); the canyon floor rings it all
+  // 9 Summit: off the summit through the gap in its kerb, round the middle step to the next gap, past the slider
+  // to the cup on the canyon floor
   {
     par: 3,
-    tee: [455, 195],
-    cup: [300, 170],
+    tee: [250, 170],
+    cup: [130, 306],
     tiers: [
-      [0, 20, 20, 580, 321],
-      [1, 90, 60, 525, 282],
+      [0, 20, 20, 580, 330],
+      [1, 90, 60, 510, 282],
       [2, 200, 110, 400, 232],
     ],
-    ramps: [
-      { pts: [[380, 301, 0], [528, 301, 1]], w: 40 },
-      { pts: [[545, 317, 1], [545, 150, 1]], w: 40 },
-      { pts: [[470, 92, 1], [318, 92, 2]], w: 36 },
-      { pts: [[300, 74, 2], [300, 118, 2]], w: 36 },
-      { pts: [[480, 244, 1], [318, 244, 2]], w: 24 },
-      { pts: [[300, 256, 2], [300, 224, 2]], w: 36 },
+    drops: [
+      [400, 130, 400, 212],
+      [370, 282, 500, 282],
     ],
-    drops: [[480, 256, 318, 256]],
+    spinners: [[455, 170, 40, 300, 1]],
+    // a boulder rolling up and down the floor beside the summit, across the way to the cup
+    movers: [{ a: [255, 287], b: [255, 325], hx: 0.55, hy: 0.55, period: 200, skin: "boulder" }],
     posts: [[150, 120], [120, 200]],
-    sand: [[150, 220, 26]],
+    sand: [[300, 255, 18]],
     boxes: [[300, 40]],
   },
 ];
@@ -266,7 +259,7 @@ function place(pl: Plan, i: number): HoleDef {
   const box = (x0: number, y0: number, x1: number, y1: number, hz: number): Piece => {
     const wide = x1 - x0 >= y1 - y0;
     const [p, q] = wide ? [at(x0, (y0 + y1) / 2), at(x1, (y0 + y1) / 2)] : [at((x0 + x1) / 2, y0), at((x0 + x1) / 2, y1)];
-    return { pts: [[p.x, p.y, hz], [q.x, q.y, hz]], w: r6((wide ? y1 - y0 : x1 - x0) * K), box: 0.5 };
+    return { pts: [[p.x, p.y, hz], [q.x, q.y, hz]], w: r6((wide ? y1 - y0 : x1 - x0) * K), box: 0.02 };
   };
   const pieces: Piece[] = [
     ...pl.tiers.map(([lv, x0, y0, x1, y1]) => box(x0, y0, x1, y1, Number.isInteger(lv) ? z(lv) : r6(rg.base + lv))),
@@ -330,26 +323,25 @@ function place(pl: Plan, i: number): HoleDef {
     pads: (pl.pads ?? []).map(([x, y, d]) => ({ ...at(x, y), r: 0.9, deg: deg(-d) })),
     jumps: (pl.jumps ?? []).map(([x, y, d, hx, hy]) => ({ ...at(x, y), deg: deg(-d), hx: r6(hx * K), hy: r6(hy * K) })),
     boxes: (pl.boxes ?? []).map(([x, y]) => at(x, y)),
+    spinners: (pl.spinners ?? []).map(([x, y, len, period, dir]) => ({ ...at(x, y), len: r6(len * K), period, arms: 2, dir })),
     blocks: (pl.blocks ?? []).map(([x, y, hx, hy, d]) => ({ ...at(x, y), hx: r6(hx * K), hy: r6(hy * K), deg: deg(-d) })),
     movers: (pl.movers ?? []).map((m) => ({ a: at(...m.a), b: at(...m.b), hx: swap ? m.hy : m.hx, hy: swap ? m.hx : m.hy, period: m.period, skin: m.skin })),
     // an arch stands on two rock pillars (solid, the ball bounces off them) and spans the gap between them
     arches: (pl.arches ?? []).map(([x, y, span]) => ({ ...at(x, y), span: r6(span * K), deg: deg(0), rise: 1.25 })),
   };
   if (pl.chasms) {
-    const [x0, y0, x1, y1] = pl.chasms.r;
-    const c = at((x0 + x1) / 2, (y0 + y1) / 2);
-    // the chasm's length runs down the plan (its bridge goes across it, left to right on the plan)
-    const br = pl.chasms.bridge;
-    def.chasms = [
-      {
+    // each pothole's length runs down the plan (a bridge goes across it, left to right on the plan)
+    def.chasms = pl.chasms.map(({ r: [x0, y0, x1, y1], bridge: br }) => {
+      const c = at((x0 + x1) / 2, (y0 + y1) / 2);
+      return {
         x: c.x,
         y: c.y,
         hx: r6(((y1 - y0) * K) / 2),
         hy: r6(((x1 - x0) * K) / 2),
         deg: deg(90),
         bridges: br ? [{ at: r6((br[0] - (y0 + y1) / 2) * K), w: r6(br[1] * K) }] : [],
-      },
-    ];
+      };
+    });
   }
   return def;
 }

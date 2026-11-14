@@ -954,7 +954,7 @@ export class LakeScene {
     // ramp) and at each spot look at what's just beyond it. The same height there: no edge (a join). Higher: the
     // other surface's rock wall is the boundary (no rail here). Lower or nothing: a rail (unless it's a drop line)
     // and a rock wall down to the floor. Spots of this surface hidden under a higher one draw nothing.
-    type Sheet = { polys: { outer: Poly; holes: Poly[] }[]; hf: (x: number, y: number) => number; flat: boolean; band?: number };
+    type Sheet = { polys: { outer: Poly; holes: Poly[] }[]; hf: (x: number, y: number) => number; flat: boolean; band?: number; lo?: number; hi?: number };
     const sheets: Sheet[] = [];
     for (const g of flat) {
       const hf = () => g.z;
@@ -988,7 +988,7 @@ export class LakeScene {
         if (b < lo - TOL || a > hi + TOL) continue;
         parts.push(...clip(pieceOutline(pc, (pc.w ?? 3.2) / 2), band(pc, lo, hi), ClipperLib.ClipType.ctIntersection).map((e) => e.outer));
       }
-      sheets.push({ polys: uni(parts), hf: () => zf, flat: true, band: hi + TOL + 0.01 });
+      sheets.push({ polys: uni(parts), hf: () => zf, flat: true, band: hi + TOL + 0.01, lo, hi });
     });
     const nearDrop = (x: number, y: number) =>
       (h.drops ?? []).some((d) => {
@@ -1012,6 +1012,9 @@ export class LakeScene {
     const kerbPos: number[] = [];
     const kerbUv: number[] = [];
     let kerbRun = 0;
+    const inPolys = (polys: { outer: Poly; holes: Poly[] }[], x: number, y: number) =>
+      polys.some((e) => ClipperLib.Clipper.PointInPolygon({ X: Math.round(x * S), Y: Math.round(y * S) }, e.outer) !== 0 && !e.holes.some((ho) => ClipperLib.Clipper.PointInPolygon({ X: Math.round(x * S), Y: Math.round(y * S) }, ho) === 1));
+    const inLevel = (z: number, x: number, y: number) => sheets.some((q) => q.band !== undefined && z >= q.lo! && z < q.hi! && inPolys(q.polys, x, y));
     for (const sh of sheets) {
       const inside = (x: number, y: number) =>
         sh.polys.some((e) => ClipperLib.Clipper.PointInPolygon({ X: Math.round(x * S), Y: Math.round(y * S) }, e.outer) !== 0 && !e.holes.some((ho) => ClipperLib.Clipper.PointInPolygon({ X: Math.round(x * S), Y: Math.round(y * S) }, ho) === 1));
@@ -1095,7 +1098,9 @@ export class LakeScene {
               sp.kind = 3;
               continue;
             }
-            if (!lvl) continue;
+            // a surface's own edge over a lower one inside its level's outline (a ramp hugging a mesa, merged into
+            // one outline there): the level outline has no edge here, so this surface draws it
+            if (!lvl && !inLevel(z, sp.x + nx * 0.25, sp.y + ny * 0.25)) continue;
             sp.kind = nearDrop(sp.x, sp.y) ? 2 : 1;
             // another surface close beyond a narrow gap (a mesa corner beside a ramp): the kerb only reaches halfway,
             // so the two kerbs meet without running through each other

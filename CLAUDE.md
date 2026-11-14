@@ -202,7 +202,7 @@ grid floor, far skyline, soft glow, no bloom), Canyon Mesas and Frost Peak (belo
 save and bests, the Daily is always Lily Lake, and parties/online tables carry the course (`Party.c`, table option `course`).
 Engine extras for open fields: `blocks` (solid boxes) and `spinners` (turning bars that bat the ball with their real speed;
 `spinAt`); a ball inside a moving gate is pushed off its track, and a gate's end nudges it sideways (no ping-pong against a rail).
-Canyon Mesas (`canyonMesas.ts`, rebuilt 14 Nov 2026 as 9 puzzle holes, Shoaib: "like Putt Party: 9 per map at most, quality over
+Canyon Mesas reworked again 14 Nov 2026 (Shoaib: "geometric shapes, no slopes, motion obstacles like Putt Party"): every level is a plain rectangle with square corners (tier `box` 0.02), no ramps or slopes; levels only step DOWN through drop gaps in a step's kerb; the play is spinners (plan `spinners`), carts and boulders on runs, potholes (plan `chasms` is a list) and bumpers. A mover whose run is along world y must be round (boulder): carts are drawn long along their run but the physics box is axis-aligned. Canyon Mesas (`canyonMesas.ts`, rebuilt 14 Nov 2026 as 9 puzzle holes, Shoaib: "like Putt Party: 9 per map at most, quality over
 quantity, holes that play like puzzles"): holes drawn on a 600 × 340 plan (the approved design canvas), 0.06 units a plan unit, turned and
 placed in a ring round the central Summit (`RING`, `CELL` 40) with a base height each, levels 1.5 apart. Every hole has levels joined by
 ramps (straight stretches; a turn is a flat stretch meeting the slope; `OV` makes a stretch reach into what it meets at the same height),

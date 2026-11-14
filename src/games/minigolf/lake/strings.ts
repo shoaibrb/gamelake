@@ -110,7 +110,7 @@ const en: LakeStrings = {
     tags: {
       lily: "Lanes over a sunny lake · windmills",
       neon: "A city at night · lasers and spinners",
-      canyon: "Stacked mesas · ramps and drops",
+      canyon: "Stacked mesas · drops and spinners",
       frost: "Snowy peaks · ice and ski jumps",
     },
   },
@@ -119,7 +119,7 @@ const en: LakeStrings = {
     course: "Canyon Mesas",
     holes: ["Trailhead", "Switchback", "Twin Arches", "Mine Cart Crossing", "The Bowl", "Mesa Hop", "Rattlesnake Pass", "Pinball Canyon", "Summit"],
   },
-  canyonTip: "Canyon Mesas: 9 puzzle holes on stacked red-rock mesas. Ramps and drops join the levels, and every hole has a safe way round and a risky shortcut.",
+  canyonTip: "Canyon Mesas: 9 puzzle holes stepping down red-rock mesas. Roll off the gaps in the kerbs, time your putt past spinners, carts and boulders, and keep out of the potholes.",
   frost: {
     course: "Frost Peak",
     holes: ["First Tracks", "Slalom", "Crevasse", "Frozen Pond", "Moguls", "Snowflake", "Big Air", "Avalanche", "Ice Cave", "Twin Lifts", "Pine Forest", "Sled Crossing", "Ice Bowl", "Switchback", "Snowdrift Basin", "Crevasse Field", "Snowball Alley", "Summit"],
@@ -211,7 +211,7 @@ const es: LakeStrings = {
     tags: {
       lily: "Calles sobre un lago soleado · molinos",
       neon: "Una ciudad de noche · láseres y aspas",
-      canyon: "Mesetas a varias alturas · rampas y caídas",
+      canyon: "Mesetas a varias alturas · caídas y aspas",
       frost: "Cumbres nevadas · hielo y trampolines",
     },
   },
@@ -220,7 +220,7 @@ const es: LakeStrings = {
     course: "Mesetas del Cañón",
     holes: ["Inicio del sendero", "Curvas cerradas", "Arcos gemelos", "Cruce de vagonetas", "El cuenco", "Salto de meseta", "Paso de la serpiente", "Cañón pinball", "La cumbre"],
   },
-  canyonTip: "Mesetas del Cañón: 9 hoyos de ingenio sobre mesetas de roca roja a distintas alturas. Rampas y caídas unen los niveles, y cada hoyo tiene un camino seguro y un atajo arriesgado.",
+  canyonTip: "Mesetas del Cañón: 9 hoyos de ingenio que bajan por mesetas de roca roja. Déjate caer por los huecos del bordillo, calcula el golpe entre aspas, vagonetas y rocas, y evita los baches.",
   frost: {
     course: "Pico Helado",
     holes: ["Primeras huellas", "Eslalon", "Grieta", "Estanque helado", "Baches", "Copo de nieve", "Gran salto", "Avalancha", "Cueva de hielo", "Telesillas gemelos", "Bosque de pinos", "Cruce de trineos", "Cuenco de hielo", "Curvas cerradas", "Cuenca de ventisqueros", "Campo de grietas", "Calle de bolas de nieve", "Cumbre"],
@@ -312,7 +312,7 @@ const pt: LakeStrings = {
     tags: {
       lily: "Pistas sobre um lago ensolarado · moinhos",
       neon: "Uma cidade à noite · lasers e pás",
-      canyon: "Mesas em níveis · rampas e quedas",
+      canyon: "Mesas em níveis · quedas e hélices",
       frost: "Picos nevados · gelo e rampas de esqui",
     },
   },
@@ -321,7 +321,7 @@ const pt: LakeStrings = {
     course: "Mesas do Cânion",
     holes: ["Início da trilha", "Zigue-zague", "Arcos gêmeos", "Travessia das vagonetas", "A tigela", "Salto de mesa", "Passo da cascavel", "Cânion pinball", "O cume"],
   },
-  canyonTip: "Mesas do Cânion: 9 buracos de quebra-cabeça em mesas de rocha vermelha em vários níveis. Rampas e quedas ligam os níveis, e cada buraco tem um caminho seguro e um atalho arriscado.",
+  canyonTip: "Mesas do Cânion: 9 buracos de quebra-cabeça descendo mesas de rocha vermelha. Caia pelas aberturas do meio-fio, acerte o tempo entre hélices, vagonetes e pedras, e fuja dos buracos.",
   frost: {
     course: "Pico Gelado",
     holes: ["Primeiras trilhas", "Slalom", "Fenda", "Lago congelado", "Calombos", "Floco de neve", "Grande salto", "Avalanche", "Caverna de gelo", "Teleféricos gêmeos", "Floresta de pinheiros", "Travessia de trenós", "Tigela de gelo", "Zigue-zague", "Bacia de neve", "Campo de fendas", "Rua das bolas de neve", "Cume"],
@@ -413,7 +413,7 @@ const tr: LakeStrings = {
     tags: {
       lily: "Güneşli gölün üstünde yollar · yel değirmenleri",
       neon: "Gece bir şehir · lazerler ve dönen kollar",
-      canyon: "Kat kat tepeler · rampalar ve düşüşler",
+      canyon: "Kat kat tepeler · düşüşler ve pervaneler",
       frost: "Karlı zirveler · buz ve kayak atlamaları",
     },
   },
@@ -422,7 +422,7 @@ const tr: LakeStrings = {
     course: "Kanyon Tepeleri",
     holes: ["Patika Başı", "Zikzak Yol", "İkiz Kemerler", "Vagon Geçidi", "Çanak", "Tepe Atlayışı", "Çıngıraklı Geçit", "Langırt Kanyonu", "Zirve"],
   },
-  canyonTip: "Kanyon Tepeleri: kat kat kızıl kaya tepelerde 9 bulmaca deliği. Rampalar ve düşüşler katları birleştirir; her delikte güvenli bir yol ve riskli bir kestirme var.",
+  canyonTip: "Kanyon Tepeleri: kızıl kaya tepelerden aşağı inen 9 bulmaca deliği. Kenar şeridindeki boşluklardan aşağı yuvarlan, pervaneler, vagonlar ve kayalar arasından zamanlamanı tuttur, çukurlardan uzak dur.",
   frost: {
     course: "Buzlu Zirve",
     holes: ["İlk İzler", "Slalom", "Buz Yarığı", "Donmuş Gölet", "Tümsekler", "Kar Tanesi", "Büyük Atlayış", "Çığ", "Buz Mağarası", "İkiz Teleferik", "Çam Ormanı", "Kızak Geçidi", "Buz Çanağı", "Zikzak Yol", "Kar Yığını Havzası", "Yarık Tarlası", "Kartopu Sokağı", "Zirve"],
@@ -514,7 +514,7 @@ const fr: LakeStrings = {
     tags: {
       lily: "Pistes sur un lac ensoleillé · moulins",
       neon: "Une ville la nuit · lasers et tourniquets",
-      canyon: "Mesas à étages · rampes et chutes",
+      canyon: "Mesas à étages · chutes et tourniquets",
       frost: "Sommets enneigés · glace et tremplins de ski",
     },
   },
@@ -523,7 +523,7 @@ const fr: LakeStrings = {
     course: "Mesas du Canyon",
     holes: ["Départ du sentier", "Lacets", "Arches jumelles", "Passage des wagonnets", "Le bol", "Saut de mesa", "Col du serpent", "Canyon flipper", "Le sommet"],
   },
-  canyonTip: "Mesas du Canyon : 9 trous casse-tête sur des mesas de roche rouge à plusieurs niveaux. Rampes et chutes relient les niveaux, et chaque trou a un chemin sûr et un raccourci risqué.",
+  canyonTip: "Mesas du Canyon : 9 trous casse-tête qui descendent des mesas de roche rouge. Laisse-toi tomber par les trous de la bordure, passe au bon moment entre tourniquets, wagonnets et rochers, et évite les nids-de-poule.",
   frost: {
     course: "Pic Gelé",
     holes: ["Premières traces", "Slalom", "Crevasse", "Mare gelée", "Bosses", "Flocon", "Grand saut", "Avalanche", "Grotte de glace", "Télésièges jumeaux", "Forêt de pins", "Passage des luges", "Bol de glace", "Lacets", "Bassin de congères", "Champ de crevasses", "Allée des boules de neige", "Sommet"],
@@ -615,7 +615,7 @@ const de: LakeStrings = {
     tags: {
       lily: "Bahnen über einem sonnigen See · Windmühlen",
       neon: "Eine Stadt bei Nacht · Laser und Drehkreuze",
-      canyon: "Gestaffelte Tafelberge · Rampen und Abstürze",
+      canyon: "Gestaffelte Tafelberge · Abstürze und Drehbalken",
       frost: "Verschneite Gipfel · Eis und Sprungschanzen",
     },
   },
@@ -624,7 +624,7 @@ const de: LakeStrings = {
     course: "Canyon-Tafelberge",
     holes: ["Pfadanfang", "Serpentinen", "Zwillingsbögen", "Lorenkreuzung", "Die Schüssel", "Tafelberg-Sprung", "Klapperschlangenpass", "Flipper-Schlucht", "Gipfel"],
   },
-  canyonTip: "Canyon-Tafelberge: 9 Rätsel-Bahnen auf gestaffelten roten Tafelbergen. Rampen und Abstürze verbinden die Ebenen, und jede Bahn hat einen sicheren Weg und eine riskante Abkürzung.",
+  canyonTip: "Canyon-Tafelberge: 9 Rätsel-Bahnen, die rote Tafelberge hinabführen. Roll durch die Lücken in der Kante nach unten, pass den richtigen Moment zwischen Drehbalken, Loren und Felsbrocken ab und meide die Schlaglöcher.",
   frost: {
     course: "Frostgipfel",
     holes: ["Erste Spuren", "Slalom", "Gletscherspalte", "Gefrorener Teich", "Buckelpiste", "Schneeflocke", "Großer Sprung", "Lawine", "Eishöhle", "Doppellift", "Kiefernwald", "Schlittenkreuzung", "Eisschüssel", "Serpentinen", "Schneeverwehungen", "Spaltenfeld", "Schneeball-Gasse", "Gipfel"],
@@ -716,7 +716,7 @@ const pl: LakeStrings = {
     tags: {
       lily: "Tory nad słonecznym jeziorem · wiatraki",
       neon: "Miasto nocą · lasery i drągi",
-      canyon: "Piętrowe płaskowyże · rampy i uskoki",
+      canyon: "Piętrowe płaskowyże · uskoki i obrotowe belki",
       frost: "Ośnieżone szczyty · lód i skocznie",
     },
   },
@@ -725,7 +725,7 @@ const pl: LakeStrings = {
     course: "Kanionowe Płaskowyże",
     holes: ["Początek szlaku", "Serpentyny", "Bliźniacze łuki", "Przejazd wagoników", "Misa", "Skok z płaskowyżu", "Przełęcz grzechotnika", "Kanion flipper", "Szczyt"],
   },
-  canyonTip: "Kanionowe Płaskowyże: 9 dołków-łamigłówek na piętrowych płaskowyżach z czerwonej skały. Rampy i uskoki łączą poziomy, a każdy dołek ma bezpieczną drogę i ryzykowny skrót.",
+  canyonTip: "Kanionowe Płaskowyże: 9 dołków-łamigłówek schodzących w dół płaskowyżów z czerwonej skały. Stocz się przez przerwy w krawężniku, wyczuj moment między obrotowymi belkami, wagonikami i głazami i omijaj dziury.",
   frost: {
     course: "Mroźny Szczyt",
     holes: ["Pierwsze ślady", "Slalom", "Szczelina", "Zamarznięty staw", "Muldy", "Płatek śniegu", "Wielki skok", "Lawina", "Lodowa jaskinia", "Bliźniacze wyciągi", "Sosnowy las", "Przejazd sanek", "Lodowa misa", "Serpentyny", "Kotlina zasp", "Pole szczelin", "Aleja śnieżek", "Szczyt"],
@@ -817,7 +817,7 @@ const it: LakeStrings = {
     tags: {
       lily: "Piste su un lago assolato · mulini",
       neon: "Una città di notte · laser e barre rotanti",
-      canyon: "Altopiani a più livelli · rampe e salti",
+      canyon: "Altopiani a più livelli · salti e girandole",
       frost: "Vette innevate · ghiaccio e trampolini da sci",
     },
   },
@@ -826,7 +826,7 @@ const it: LakeStrings = {
     course: "Altopiani del Canyon",
     holes: ["Inizio del sentiero", "Tornanti", "Archi gemelli", "Incrocio dei carrelli", "La conca", "Salto della mesa", "Passo del serpente", "Canyon flipper", "La vetta"],
   },
-  canyonTip: "Altopiani del Canyon: 9 buche rompicapo su altopiani di roccia rossa a più livelli. Rampe e salti collegano i livelli, e ogni buca ha una strada sicura e una scorciatoia rischiosa.",
+  canyonTip: "Altopiani del Canyon: 9 buche rompicapo che scendono da altopiani di roccia rossa. Lasciati cadere dai varchi nel cordolo, scegli il momento giusto tra girandole, carrelli e massi, e stai lontano dalle buche.",
   frost: {
     course: "Picco Gelato",
     holes: ["Prime tracce", "Slalom", "Crepaccio", "Stagno ghiacciato", "Gobbe", "Fiocco di neve", "Grande salto", "Valanga", "Grotta di ghiaccio", "Seggiovie gemelle", "Pineta", "Passaggio slitte", "Conca di ghiaccio", "Tornanti", "Conca dei cumuli di neve", "Campo di crepacci", "Viale delle palle di neve", "Vetta"],
