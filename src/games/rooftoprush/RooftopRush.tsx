@@ -239,23 +239,21 @@ export default function RooftopRush() {
             <div className={`${s.flock} ${hud.flock < 12 ? s.flockNear : ""}`}><i />Pigeon flock <b>{hud.flock} m</b></div>
           )}
           {!hud.out && (
-            <div className={s.dock}>
-              <div className={s.dockTop}>
-                <span className={s.icon}>{hud.power ? <PowerIcon p={hud.power} /> : "?"}</span>
-                <span><small>POWER-UP</small><b>{hud.power ? POWER_NAME[hud.power] : "Run through a power-up"}</b></span>
-              </div>
-              <div className={s.dockBtns}>
-                {hud.power && DROPS.includes(hud.power) ? (
-                  <button type="button" className={s.dropBtn} onClick={self}>Drop behind ⬇ <kbd className={s.kbd}>E</kbd></button>
-                ) : (
-                  <>
-                    <button type="button" disabled={!hud.power} onClick={self}>Me <kbd className={s.kbd}>E</kbd></button>
-                    <button type="button" disabled={!hud.power || !hud.target} className={s.giveBtn} onClick={give}>
-                      {hud.targetTrapped ? `Free ${hud.target}` : hud.target ? `Give ${hud.target}` : "Give"} <kbd className={s.kbd}>R</kbd>
-                    </button>
-                  </>
-                )}
-              </div>
+            <div className={s.pw}>
+              {hud.power && DROPS.includes(hud.power) && (
+                <button type="button" key={"d" + hud.power} className={`${s.pwChip} ${s.pwDrop}`} onClick={self}>Drop ⬇ <kbd className={s.kbd}>E</kbd></button>
+              )}
+              {hud.power && !DROPS.includes(hud.power) && hud.target && (
+                <button type="button" key={"g" + hud.power} className={`${s.pwChip} ${s.pwGive}`} onClick={give}>
+                  {hud.targetTrapped ? `Free ${hud.target}` : `Give ${hud.target}`} <kbd className={s.kbd}>R</kbd>
+                </button>
+              )}
+              {hud.power && !DROPS.includes(hud.power) && (
+                <button type="button" key={"u" + hud.power} className={s.pwChip} onClick={self}>Use <kbd className={s.kbd}>E</kbd></button>
+              )}
+              <span className={`${s.pwSlot} ${hud.power ? s.pwFull : ""}`} title={hud.power ? POWER_NAME[hud.power] : "Run through a power-up"}>
+                {hud.power ? <PowerIcon p={hud.power} /> : "?"}
+              </span>
             </div>
           )}
         </>

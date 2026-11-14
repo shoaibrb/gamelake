@@ -592,6 +592,9 @@ export class Race {
   giveTarget(r: Runner): Runner | null {
     const me = this.S(r);
     const live = this.runners.filter((o) => o !== r && !o.out);
+    // Duos: your teammate gets it while they're within reach
+    const mate = r.team >= 0 ? live.find((o) => o.team === r.team && Math.abs(this.S(o) - me) < 40) : undefined;
+    if (mate) return mate;
     const trapped = live.filter((o) => o.trapped > 0 && Math.abs(this.S(o) - me) < 40).sort((a, b) => Math.abs(this.S(a) - me) - Math.abs(this.S(b) - me));
     if (trapped[0]) return trapped[0];
     const near = live.filter((o) => Math.abs(this.S(o) - me) < 35).sort((a, b) => Math.abs(this.S(a) - me) - Math.abs(this.S(b) - me));

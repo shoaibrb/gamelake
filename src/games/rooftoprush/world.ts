@@ -331,50 +331,69 @@ export class World {
     const brick = this.mat("pbrick", () => new THREE.MeshStandardMaterial({ color: "#a5523c", roughness: 0.9, side: THREE.DoubleSide }));
     const cap = this.mat("pcap", () => new THREE.MeshStandardMaterial({ color: "#d9cbb8", roughness: 0.8, side: THREE.DoubleSide }));
     const V = (x: number, y: number, d: number) => new THREE.Vector3(x, y, -d);
-    // sample both branches
-    type E = { d: number; sl: number; sr: number; rl: number; rr: number; sep: number; nl: [number, number]; nr: [number, number] };
+    // Both branches are sampled every 0.5 m. Widths are measured square to each branch (x offsets × n), so the
+    // outer edges start exactly on the main roof's edges (±ROOF_W/2) and every branch keeps its full width in the bend.
+    const half = ROOF_W / 2;
+    type E = { d: number; sl: number; sr: number; rl: number; rr: number; sep: number; nl: number; nr: number };
     const S: E[] = [];
     for (let d = A; d <= B + 0.001; d += 0.5) {
       const bl = forkBend(s, d, true), br = forkBend(s, d, false);
-      const tl = (forkBend(s, d + 0.25, true) - forkBend(s, d - 0.25, true)) / 0.5, tr = (forkBend(s, d + 0.25, false) - forkBend(s, d - 0.25, false)) / 0.5;
-      const nl = Math.hypot(1, tl), nr = Math.hypot(1, tr);
-      const cs = -LANE_W + bl, cr = LANE_W * 0.55 + br;
-      let sr = cs + 1.25 / nl, rl = cr - 2.45 / nr;
-      const sep = rl - sr;
-      if (sep < 0.15) { const m = (sr + rl) / 2; sr = m; rl = m; }
-      S.push({ d, sl: cs - 1.25 / nl, sr, rl, rr: cr + 2.45 / nr, sep, nl: [1 / nl, tl / nl], nr: [1 / nr, tr / nr] });
+      const nl = Math.hypot(1, (forkBend(s, d + 0.25, true) - forkBend(s, d - 0.25, true)) / 0.5);
+      const nr = Math.hypot(1, (forkBend(s, d + 0.25, false) - forkBend(s, d - 0.25, false)) / 0.5);
+      const cs = -LANE_W + bl, cr = LANE_W / 2 + br;
+      S.push({ d, sl: cs - (half - LANE_W) * nl, sr: cs + 1.25 * nl, rl: cr - (LANE_W / 2 + 1.65) * nr, rr: cr + (half - LANE_W / 2) * nr, sep: 0, nl, nr });
     }
+    for (const e of S) e.sep = e.rl - e.sr;
+    // the light well between the branches opens once they are a metre apart; before that the roof is one piece
+    const OPEN = 1;
+    const open = S.filter((e) => e.sep >= OPEN);
+    const p0 = open.length > 2 ? open[0].d : B + 1, p1 = open.length > 2 ? open[open.length - 1].d : B + 1;
     const line = (f: (e: E) => number, y: number, from = A, to = B) => S.filter((e) => e.d >= from - 0.01 && e.d <= to + 0.01).map((e) => V(f(e), y, e.d));
-    // safe roof surface and the shortcut's solid floor before/after its loose tiles
-    this.strip(G, line((e) => e.rl, 0), line((e) => e.rr, 0), roofM, 4, 4, false);
+    const inMid = (e: E) => e.d < p0 || e.d > p1;
+    const mid = (e: E) => (e.sr + e.rl) / 2;
+    // roofs: where the branches still touch they meet in the middle, so there is no seam or wedge
+    this.strip(G, line((e) => (inMid(e) ? mid(e) : e.rl), 0), line((e) => e.rr, 0), roofM, 4, 4, false);
     const t0 = s.tiles?.[0]?.d ?? B, t1 = s.tiles?.length ? s.tiles[s.tiles.length - 1].d + 2.4 : B;
-    this.strip(G, line((e) => e.sl, 0, A, t0), line((e) => e.sr, 0, A, t0), roofM, 4, 4, false);
-    this.strip(G, line((e) => e.sl, 0, t1, B), line((e) => e.sr, 0, t1, B), roofM, 4, 4, false);
-    // building walls down to the street: outer edges always, inner edges where the branches have parted
-    const walls = (f: (e: E) => number, m: THREE.Material, from = A, to = B) => this.strip(G, line(f, 0.7, from, to), line(f, -32, from, to), m, 6.4, 5.2, false);
+    const shortIn = (e: E) => (inMid(e) ? mid(e) : e.sr);
+    this.strip(G, line((e) => e.sl, 0, A, t0), line(shortIn, 0, A, t0), roofM, 4, 4, false);
+    this.strip(G, line((e) => e.sl, 0, t1, B), line(shortIn, 0, t1, B), roofM, 4, 4, false);
+    // building walls down to the street: outer edges always, inner edges and the two end walls around the light well
+    const walls = (f: (e: E) => number, m: THREE.Material, from = A, to = B) => this.strip(G, line(f, 0, from, to), line(f, -32, from, to), m, 6.4, 5.2, false);
     walls((e) => e.sl, shortWall);
     walls((e) => e.rr, safeWall);
-    const parted = S.filter((e) => e.sep > 0.05);
-    if (parted.length > 2) {
-      const p0 = parted[0].d, p1 = parted[parted.length - 1].d;
+    // parapets: the same brick wall and stone cap as the straight roofs (0.32 thick, 0.7 high, 0.44 cap)
+    const parapet = (f: (e: E) => number, side: 1 | -1, from: number, to: number) => {
+      const at = (o: number, y: number) => line((e) => f(e) - side * o * (side < 0 ? e.nl : e.nr), y, from, to);
+      this.strip(G, at(0.32, 0), at(0.32, 0.7), brick, 4, 1);
+      this.strip(G, at(0, 0), at(0, 0.7), brick, 4, 1);
+      this.strip(G, at(0.38, 0.8), at(-0.06, 0.8), cap, 4, 1);
+      this.strip(G, at(0.38, 0.7), at(0.38, 0.8), cap, 4, 1, false);
+      this.strip(G, at(-0.06, 0.7), at(-0.06, 0.8), cap, 4, 1, false);
+    };
+    parapet((e) => e.sl, -1, A, B);
+    parapet((e) => e.rr, 1, A, B);
+    if (p0 < B) {
       walls((e) => e.sr, shortWall, p0, p1);
       walls((e) => e.rl, safeWall, p0, p1);
+      // inner parapets face away from each other: the shortcut's on its right edge, the safe roof's on its left
+      const pIn = (f: (e: E) => number, side: 1 | -1) => {
+        const at = (o: number, y: number) => line((e) => f(e) - side * o, y, p0, p1);
+        this.strip(G, at(0.32, 0), at(0.32, 0.7), brick, 4, 1);
+        this.strip(G, at(0, 0), at(0, 0.7), brick, 4, 1);
+        this.strip(G, at(0.38, 0.8), at(-0.06, 0.8), cap, 4, 1);
+        this.strip(G, at(0.38, 0.7), at(0.38, 0.8), cap, 4, 1, false);
+      };
+      pIn((e) => e.sr, 1);
+      pIn((e) => e.rl, -1);
+      // end walls of the light well: a straight wall with a cap across the gap and the facade below it
+      for (const e of [S.find((q) => q.d >= p0)!, [...S].reverse().find((q) => q.d <= p1)!]) {
+        const w = e.rl - e.sr, cx = (e.sr + e.rl) / 2, front = e.d === p0 ? 1 : -1;
+        this.box(G, w, 0.7, 0.32, this.std("#a5523c", 0.9), cx, 0.35, -(e.d + front * 0.16));
+        this.box(G, w + 0.1, 0.1, 0.44, this.std("#d9cbb8", 0.8), cx, 0.75, -(e.d + front * 0.16));
+        this.strip(G, [V(e.sr, 0, e.d), V(e.rl, 0, e.d)], [V(e.sr, -32, e.d), V(e.rl, -32, e.d)], safeWall, 6.4, 5.2, false);
+      }
       // dark shaft under the shortcut tiles (what you see through a hole)
       this.strip(G, line((e) => e.sl, -5, t0, t1), line((e) => e.sr, -5, t0, t1), this.std("#1d1719", 1), 4, 4, false);
-    }
-    // parapets: brick wall with a stone cap, inward from the edge
-    const parapet = (f: (e: E) => number, side: 1 | -1, h: number, from: number, to: number) => {
-      const t = 0.3;
-      this.strip(G, line((e) => f(e) - side * t, 0, from, to), line((e) => f(e) - side * t, h, from, to), brick, 4, 1);
-      this.strip(G, line((e) => f(e) - side * (t + 0.06), h, from, to), line((e) => f(e) + side * 0.05, h, from, to), cap, 4, 1);
-    };
-    parapet((e) => e.sl, -1, 0.7, A, B);
-    parapet((e) => e.rr, 1, 0.7, A, B);
-    const wide = S.filter((e) => e.sep > 0.7);
-    if (wide.length > 2) {
-      const w0 = wide[0].d, w1 = wide[wide.length - 1].d;
-      parapet((e) => e.sr, 1, 0.4, w0, w1);
-      parapet((e) => e.rl, -1, 0.7, w0, w1);
     }
     // loose tiles on the shortcut (separate pieces so they can crack, fall and slide back)
     const crack = this.mat("crack", () => new THREE.MeshStandardMaterial({ roughness: 0.9, map: canvasTex(128, 128, (g) => {
@@ -464,31 +483,37 @@ export class World {
   }
   private obstacle(G: THREE.Group, s: Section, ob: Section["obs"][number]) {
     const x = ob.lane * LANE_W + forkBend(s, ob.d, ob.lane === -1), z = -ob.d;
+    // on a fork branch the obstacle turns with the bend, so its ends never poke into the branch's walls
+    const turnWith = (o: THREE.Object3D) => {
+      const sl = forkBend(s, ob.d + 0.5, ob.lane === -1) - forkBend(s, ob.d - 0.5, ob.lane === -1);
+      if (sl) o.rotation.y = -Math.atan(sl);
+      return o;
+    };
     if (ob.kind === "block") {
       if (ob.skin === 1) {
-        const C = new THREE.Group(); C.position.set(x, 0, z); G.add(C);
+        const C = turnWith(new THREE.Group()); C.position.set(x, 0, z); G.add(C);
         this.box(C, 1.15, 2.4, 1.15, this.std("#9c3f2c", 0.9), 0, 1.2, 0);
         this.box(C, 1.4, 0.22, 1.4, this.std("#d9cbb8", 0.8), 0, 2.5, 0);
         this.cyl(C, 0.2, 0.2, 0.5, 10, this.std("#b3593b", 0.8), -0.2, 2.85, 0);
       } else if (ob.skin === 2) {
         // stair hut
-        const H = new THREE.Group(); H.position.set(x, 0, z); G.add(H);
+        const H = turnWith(new THREE.Group()); H.position.set(x, 0, z); G.add(H);
         this.box(H, 1.7, 2.4, 1.7, this.std("#b8664b", 0.9), 0, 1.2, 0);
         this.box(H, 1.9, 0.16, 1.9, this.std("#3d434b", 0.5, 0.5), 0, 2.5, 0);
         this.box(H, 0.9, 1.8, 0.05, this.std("#2f6f73", 0.5), 0, 0.9, 0.87);
-      } else this.ac(G, x, z, 0);
+      } else turnWith(this.ac(G, x, z, 0));
     } else if (ob.kind === "low") {
-      const L = new THREE.Group(); L.position.set(x, 0, z); G.add(L);
+      const L = turnWith(new THREE.Group()); L.position.set(x, 0, z); G.add(L);
       for (let k = -1; k <= 1; k++) this.cyl(L, 0.09, 0.09, 1.9, 10, this.std("#b9c0c7", 0.35, 0.8), 0, 0.22 + (k + 1) * 0.0, 0).rotation.z = Math.PI / 2;
       this.box(L, 1.9, 0.18, 0.18, this.std("#ffcf3a", 0.6), 0, 0.42, 0);
       for (const o of [-0.85, 0.85]) this.box(L, 0.12, 0.5, 0.4, this.std("#3d434b", 0.5, 0.5), o, 0.25, 0);
     } else if (ob.kind === "high") {
-      const H = new THREE.Group(); H.position.set(x, 0, z); G.add(H);
+      const H = turnWith(new THREE.Group()); H.position.set(x, 0, z); G.add(H);
       const t = this.mat("stripe", () => new THREE.MeshStandardMaterial({ roughness: 0.5, map: canvasTex(256, 32, (g) => { g.fillStyle = "#fff"; g.fillRect(0, 0, 256, 32); g.fillStyle = "#e8392e"; for (let i = -1; i < 10; i++) { g.beginPath(); g.moveTo(i * 32, 32); g.lineTo(i * 32 + 16, 0); g.lineTo(i * 32 + 30, 0); g.lineTo(i * 32 + 14, 32); g.fill(); } }) }));
       this.box(H, 2.0, 0.4, 0.12, t, 0, 1.35, 0);
       for (const o of [-0.92, 0.92]) this.cyl(H, 0.06, 0.06, 1.6, 8, this.std("#3d434b", 0.5, 0.5), o, 0.8, 0);
     } else if (ob.kind === "net") {
-      const N = new THREE.Group(); N.position.set(x, 0, z); G.add(N);
+      const N = turnWith(new THREE.Group()); N.position.set(x, 0, z); G.add(N);
       for (const o of [-0.95, 0.95]) this.cyl(N, 0.05, 0.05, 2.1, 6, this.std("#3d434b", 0.5, 0.5), o, 1.05, 0);
       const cols = ["#ff7aa8", "#ffd166", "#1fd1c1", "#ffffff"];
       for (let i = 0; i < 3; i++) {

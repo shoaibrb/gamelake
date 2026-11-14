@@ -62,7 +62,7 @@
 .stats div { padding: 10px; border-radius: 14px; background: #10303d; display: flex; flex-direction: column; }
 .stats b { font-size: 20px; }
 .stats small { color: #9fb3bd; font-size: 11px; font-weight: 700; }
-.grabBtn { position: absolute; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 168px); display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px 0 12px; border: 0; border-radius: 23px; background: #ff6b2c; color: #fff; font-weight: 900; font-size: 15px; box-shadow: 0 6px 16px rgba(0, 0, 0, .35); animation: pop .25s ease-out; }
+.grabBtn { position: absolute; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 82px); display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 18px 0 12px; border: 0; border-radius: 23px; background: #ff6b2c; color: #fff; font-weight: 900; font-size: 15px; box-shadow: 0 6px 16px rgba(0, 0, 0, .35); animation: pop .25s ease-out; }
 .grabBtn span { font-size: 20px; }
 .grabOn { background: #20414f; border: 2px solid #ff6b2c; }
 @keyframes pop { from { transform: scale(.7); opacity: 0; } }
@@ -79,3 +79,11 @@
 .counterBtn small { font: 800 12px var(--font-body, system-ui); opacity: .95; }
 .counterBtn i { position: absolute; left: 0; bottom: 0; height: 6px; background: #fff; }
 @keyframes shake { 50% { transform: translateX(calc(-50% + 4px)); } }
+
+/* power-up: a small slot; when you hold one, Use and Give (or Drop) pop out beside it */
+.pw { position: absolute; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 14px); display: flex; align-items: center; gap: 8px; }
+.pwSlot { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: rgba(10, 31, 43, .75); border: 2px dashed rgba(255, 255, 255, .3); color: #9fb3bd; font-weight: 900; font-size: 20px; flex: none; }
+.pwFull { background: #1d5470; border: 2px solid #c8f53b; box-shadow: 0 0 0 4px rgba(200, 245, 59, .18); animation: pop .25s ease-out; }
+.pwChip { height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #20414f; color: #fff; font-weight: 900; font-size: 14px; white-space: nowrap; box-shadow: 0 6px 16px rgba(0, 0, 0, .35); animation: pop .25s ease-out; }
+.pwGive { background: #c8f53b; color: #0a1f2b; max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+.pwDrop { background: #ff6b2c; }
