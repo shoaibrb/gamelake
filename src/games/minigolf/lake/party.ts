@@ -97,8 +97,10 @@ export type Party = {
   rs: number;
   ev: PEv[];
   evId: number;
-  /** Which course (Lily Lake or Neon City). */
+  /** Which course. */
   c: CourseId;
+  /** The tick a bot last planned a putt: one plan per 8 ticks (a table step), so two bots never stall the same step. */
+  plan?: number;
 };
 
 /* ---------------- helpers ---------------- */
@@ -517,7 +519,8 @@ export function stepParty(p: Party) {
     const h = holeOf(p);
     for (let s = 0; s < p.n; s++) {
       const b = p.balls[s];
-      if (p.bots[s] && !b.done && !b.roll && b.frozen <= t && b.botAt >= 0 && t >= b.botAt) {
+      if (p.bots[s] && !b.done && !b.roll && b.frozen <= t && b.botAt >= 0 && t >= b.botAt && t - (p.plan ?? -99) >= 8) {
+        p.plan = t;
         b.botAt = -1;
         botTurn(p, s);
       }

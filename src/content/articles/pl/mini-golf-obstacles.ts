@@ -153,7 +153,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Wypróbuj je wszystkie na Kanionowych Płaskowyżach",
+      heading: "Wypróbuj je wszystkie na czterech polach GameLake",
       blocks: [
         {
           type: "p",

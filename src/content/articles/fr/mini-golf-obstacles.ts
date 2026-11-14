@@ -153,7 +153,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Essayez-les tous sur les Mesas du Canyon",
+      heading: "Essayez-les tous sur les quatre parcours de GameLake",
       blocks: [
         {
           type: "p",

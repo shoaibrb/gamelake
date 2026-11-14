@@ -153,7 +153,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Provali tutti sugli Altopiani del Canyon",
+      heading: "Provali tutti sui quattro percorsi di GameLake",
       blocks: [
         {
           type: "p",

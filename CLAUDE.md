@@ -239,9 +239,13 @@ Shift-drag with a mouse; `scene.maxDist` 64 on Canyon Mesas. Falls say `lt.fell`
 Revamp done 15 Nov 2026: all four courses are 9 holes (online tables no longer offer 18 holes; the `holes` option was dropped), the
 cover is `minigolfCourses` (the four greens round the cup, two balls knocking together), guide diagrams use course "garden" for Hedgerow
 Park (and draw neon/garden/frost in their own colours), and the three mini golf articles, page meta and blurbs describe the four courses.
+Frost Peak pars [2,3,3,3,4,3,3,3,4] (par 28); Igloo Hill's plateau is a raw 0.9 high (gentler climb). Party bots plan at most one putt per 8 ticks
+(`Party.plan`) and search fewer putts on holes with many surface pieces (`h.segs.length`), so a table step stays under ~300 ms (Canyon ~200).
 Course picker (14 Nov 2026, like Drift's garage): `Clubhouse.tsx` over the field before a round (cards with a real hole drawn from the
 pieces, levels shaded, tag line and "{n} holes · par {p}"; picking a card swaps the course behind it), reopened by the "Courses" button
-under the game; not for the Daily or a `?table=` link. Each course has its own music (`courseMusic` in `audio.ts`).
+under the game; not for the Daily or a `?table=` link. Each course has its own music (`courseMusic` in `audio.ts`: Hedgerow Park
+`gardenGolfMusic` (harp, wooden flute, birds), Neon City `neonGolfMusic`, Canyon Mesas `canyonGolfMusic`, Frost Peak `frostGolfMusic`; the old
+steel-drum `golfMusic` is only a fallback).
 Look (14 Nov 2026, Shoaib: "not just a basic white ring expanding"): mushroom bumpers that squash, lean and flash with sparks out of the
 struck side (`postFx`, `spray`, `glints`), soft shockwave rings in the thing's colour, raked sand bunkers / snowdrift mounds (`addTrap`),
 3D pebbles on gravel (`addPebbles`), Canyon Mesas borders are low red-and-white striped kerbs (`kerbMat`, Shoaib's pick 14 Nov: no tall rails, no arrows on slopes; drawn straight per outline side from the physics, a thin kerb on a seam where two surfaces only touch, a flat striped lip on drop edges), ice with cracks, a frosted rim and a sliding glint, a dimpled ball that rolls and squashes on landing,

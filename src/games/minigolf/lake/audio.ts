@@ -240,5 +240,47 @@ export const frostGolfMusic: MusicTrack = {
   },
 };
 
+// Hedgerow Park: a sunny garden afternoon: a plucked harp over a soft bass, a wooden flute tune and a bird now and then
+const GARDEN_PROG: [number, number[]][] = [
+  [N(-26), [N(-2), N(2), N(5)]], // G
+  [N(-29), [N(-5), N(-1), N(2)]], // Em
+  [N(-33), [N(-9), N(-5), N(-2)]], // C
+  [N(-31), [N(-7), N(-3), N(0)]], // D
+];
+// the flute tune: G major pentatonic, one phrase per two bars
+const GARDEN_TUNE = [N(10), N(12), N(14), N(12), N(10), N(7), N(5), N(7), N(10), N(14), N(17), N(14), N(12), N(10), N(7), N(10)];
+export const gardenGolfMusic: MusicTrack = {
+  gain: 0.55,
+  play(a, t, out, bar, intensity) {
+    const beat = 60 / (84 + intensity * 6);
+    const len = beat * 4;
+    const [root, chord] = GARDEN_PROG[bar % GARDEN_PROG.length];
+    const d = { a, out };
+    const at = (k: number) => Math.max(0, t + k * beat - a.currentTime);
+    // a soft round bass on 1 and 3
+    osc({ f: root, dur: beat * 1.7, type: "sine", vol: 0.08, attack: 0.03, lp: 450, delay: at(0) }, d);
+    osc({ f: root * 1.5, dur: beat * 1.5, type: "sine", vol: 0.05, attack: 0.03, lp: 450, delay: at(2) }, d);
+    // harp: a rising arpeggio in eighths, each note plucked and left to ring
+    for (let k = 0; k < 8; k++) {
+      const f = chord[k % 3] * (k >= 3 && k < 6 ? 2 : 1) * (k === 6 ? 2 : 1);
+      osc({ f, dur: 0.9, type: "triangle", vol: 0.016, attack: 0.006, lp: 2800, delay: at(k / 2) }, d);
+    }
+    // the flute: two notes a beat on the even bars of a phrase pair (more when it's busy), a breathy sine with a slow swell
+    if (bar % 4 < 2 || intensity > 0.5)
+      for (let k = 0; k < 4; k++) {
+        const f = GARDEN_TUNE[((bar % 2) * 8 + k * 2) % GARDEN_TUNE.length];
+        osc({ f, dur: beat * 0.95, type: "sine", vol: 0.02, attack: 0.07, lp: 3000, delay: at(k) }, d);
+        osc({ f: f * 2, dur: beat * 0.6, type: "sine", vol: 0.003, attack: 0.07, delay: at(k) }, d);
+      }
+    // a bird: two quick chirps every few bars
+    if (bar % 3 === 2) {
+      const c = 2600 + (bar % 5) * 180;
+      osc({ f: c, to: c * 1.45, dur: 0.07, type: "sine", vol: 0.008, attack: 0.005, delay: at(2.5) }, d);
+      osc({ f: c * 1.1, to: c * 1.6, dur: 0.06, type: "sine", vol: 0.007, attack: 0.005, delay: at(2.5) + 0.11 }, d);
+    }
+    return len;
+  },
+};
+
 /** The music for each course. */
-export const courseMusic = (c: CourseId): MusicTrack => (c === "neon" ? neonGolfMusic : c === "canyon" ? canyonGolfMusic : c === "frost" ? frostGolfMusic : golfMusic);
+export const courseMusic = (c: CourseId): MusicTrack => (c === "neon" ? neonGolfMusic : c === "canyon" ? canyonGolfMusic : c === "frost" ? frostGolfMusic : c === "lily" ? gardenGolfMusic : golfMusic);

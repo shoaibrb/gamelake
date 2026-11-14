@@ -152,7 +152,7 @@ const article: Article = {
       ],
     },
     {
-      heading: "Try them all on Canyon Mesas",
+      heading: "Try them all on GameLake's four courses",
       blocks: [
         {
           type: "p",

@@ -153,7 +153,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Pruébalos todos en Mesetas del Cañón",
+      heading: "Pruébalos todos en los cuatro recorridos de GameLake",
       blocks: [
         {
           type: "p",

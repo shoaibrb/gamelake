@@ -153,7 +153,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Probier sie alle auf den Canyon-Tafelbergen aus",
+      heading: "Probier sie alle auf den vier Plätzen von GameLake aus",
       blocks: [
         {
           type: "p",

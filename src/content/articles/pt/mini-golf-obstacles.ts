@@ -153,7 +153,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Experimente todos nas Mesas do Cânion",
+      heading: "Experimente todos nos quatro percursos do GameLake",
       blocks: [
         {
           type: "p",

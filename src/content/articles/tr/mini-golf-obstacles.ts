@@ -153,7 +153,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Hepsini Kanyon Tepeleri'nde dene",
+      heading: "Hepsini GameLake'in dört parkurunda dene",
       blocks: [
         {
           type: "p",
