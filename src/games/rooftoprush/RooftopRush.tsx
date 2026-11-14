@@ -106,7 +106,7 @@ export default function RooftopRush() {
       if (me.anim && me.anim.t !== prev.anim) {
         const k = me.anim.k;
         if (k === "down") rrSfx.crash();
-        else if (k === "bumped" || k === "trip") rrSfx.push();
+        else if (k === "bumped" || k === "trip" || k === "shoved") rrSfx.push();
         else if (k === "push") rrSfx.push();
         else if (k === "elbow") rrSfx.counter();
         else if (k === "slip") rrSfx.slip();

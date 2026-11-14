@@ -525,6 +525,7 @@ export class Race {
     if (r) r.pushing = -1;
     const s = this.course.sections[o.sec];
     const fork = this.inForkGirder(o);
+    const fromSide = !!r && r.lane !== o.lane;
     let dir: -1 | 1 = r && r.lane !== o.lane ? (o.lane > r.lane ? 1 : -1) : this.rnd() < 0.5 ? -1 : 1;
     const ok = (l: number) => l >= -1 && l <= 1 && !(fork && (l === -1) !== (o.lane === -1));
     if (!ok(o.lane + dir)) dir = (-dir) as -1 | 1;
@@ -538,7 +539,8 @@ export class Race {
       o.ev = { t: this.t, text: `Pushed into the ${hitAhead.kind === "low" ? "barrier" : "wall"}!` };
     } else {
       o.stun = 0.7; o.speed *= 0.6;
-      o.anim = { k: "bumped", t: this.t };
+      // a ragdoll stagger: thrown toward the side you were pushed to (or pitched forward from behind)
+      o.anim = { k: "shoved", t: this.t, side: fromSide ? dir : 0 };
       o.ev = { t: this.t, text: `${r?.name ?? "Someone"} pushed you!` };
     }
     if (r) this.log(`${r.name} pushed ${o.name}`, r.color);

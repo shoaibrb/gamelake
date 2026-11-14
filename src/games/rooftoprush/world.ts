@@ -66,8 +66,15 @@ function facadeTex(wall: string, seed: number) {
 /** Roof paving and the cracked shortcut tiles (the artist's PBR sets), mapped from world X/Z so the tiles run on
  *  across every roof piece with no seams. Without the pictures it uses the drawn texture it's given. */
 const ROOF_TILE_M = 3.2;
+/** The look is "a bit smoothed": textures are pre-softened in /rooftop, bumps kept gentle, plain colours livelier. */
+const SOFT_BUMP = 0.35;
+function vivid(c: string) {
+  const k = new THREE.Color(c), hsl = { h: 0, s: 0, l: 0 };
+  k.getHSL(hsl);
+  return k.setHSL(hsl.h, Math.min(1, hsl.s * 1.3), Math.min(0.92, hsl.l * 1.06));
+}
 function groundMaterial(set: ReturnType<typeof envTex>, fallback: THREE.Texture) {
-  const m = new THREE.MeshStandardMaterial({ map: set?.map ?? fallback, normalMap: set?.normal ?? null, roughnessMap: set?.rough ?? null, roughness: set ? 1 : 0.9, side: THREE.DoubleSide });
+  const m = new THREE.MeshStandardMaterial({ map: set?.map ?? fallback, normalMap: set?.normal ?? null, roughnessMap: set?.rough ?? null, roughness: set ? 1 : 0.9, side: THREE.DoubleSide, normalScale: new THREE.Vector2(SOFT_BUMP, SOFT_BUMP) });
   m.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader.replace("#include <uv_vertex>", `#include <uv_vertex>
       vec2 wuv = (modelMatrix * vec4(position, 1.0)).xz / ${ROOF_TILE_M.toFixed(2)};
@@ -86,7 +93,7 @@ function groundMaterial(set: ReturnType<typeof envTex>, fallback: THREE.Texture)
 /** A PBR set mapped by world position and facing (each face takes the two world axes it lies along), so any
  *  box, cylinder or ribbon gets the texture at real size with no UVs needed. `tile` = metres per repeat. */
 function texMat(set: NonNullable<ReturnType<typeof envTex>>, tile: number, color: THREE.ColorRepresentation = "#ffffff", side: THREE.Side = THREE.FrontSide, metal = 0) {
-  const m = new THREE.MeshStandardMaterial({ map: set.map, normalMap: set.normal ?? null, roughnessMap: set.rough ?? null, roughness: 1, metalness: metal, color, side });
+  const m = new THREE.MeshStandardMaterial({ map: set.map, normalMap: set.normal ?? null, roughnessMap: set.rough ?? null, roughness: 1, metalness: metal, color, side, normalScale: new THREE.Vector2(SOFT_BUMP, SOFT_BUMP) });
   m.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader.replace("#include <uv_vertex>", `#include <uv_vertex>
       vec3 bpN = normalize(mat3(modelMatrix) * normal);
@@ -112,7 +119,7 @@ function texMat(set: NonNullable<ReturnType<typeof envTex>>, tile: number, color
 function clothMaterial(set: ReturnType<typeof envTex>, den: ReturnType<typeof envTex>) {
   if (!set) return new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.68 });
   const d = den ?? set;
-  const m = new THREE.MeshStandardMaterial({ vertexColors: true, map: set.map, normalMap: set.normal ?? null, roughnessMap: set.rough ?? null, roughness: 1, normalScale: new THREE.Vector2(0.9, 0.9) });
+  const m = new THREE.MeshStandardMaterial({ vertexColors: true, map: set.map, normalMap: set.normal ?? null, roughnessMap: set.rough ?? null, roughness: 1, normalScale: new THREE.Vector2(0.4, 0.4) });
   m.onBeforeCompile = (sh) => {
     sh.uniforms.denMap = { value: d.map };
     sh.uniforms.denNormal = { value: d.normal ?? set.normal };
@@ -269,12 +276,12 @@ export class World {
     r.shadowMap.type = THREE.PCFSoftShadowMap;
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping;
-    r.toneMappingExposure = 1.05;
+    r.toneMappingExposure = 1.08;
     this.renderer = r;
     this.camera = new THREE.PerspectiveCamera(62, 1, 0.1, 420);
     this.scene.fog = new THREE.Fog("#cfe0ee", 70, 260);
-    this.scene.add(new THREE.HemisphereLight("#eaf3ff", "#7a6a5e", 1.25));
-    const sun = new THREE.DirectionalLight("#fff0d8", 2.6);
+    this.scene.add(new THREE.HemisphereLight("#eaf3ff", "#7a6a5e", 1.69));
+    const sun = new THREE.DirectionalLight("#fff0d8", 2.4);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
     Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 120 });
@@ -305,7 +312,7 @@ export class World {
       if (BRIGHT[c]) m.color.multiplyScalar(BRIGHT[c]);
       return m;
     });
-    return this.mat(`s${c}${rough}${metal}${emissive}${ei}`, () => new THREE.MeshStandardMaterial({ color: c, roughness: rough, metalness: metal, ...(emissive ? { emissive, emissiveIntensity: ei } : {}) }));
+    return this.mat(`s${c}${rough}${metal}${emissive}${ei}`, () => new THREE.MeshStandardMaterial({ color: vivid(c), roughness: rough, metalness: metal, ...(emissive ? { emissive, emissiveIntensity: ei } : {}) }));
   }
   box(p: THREE.Object3D, w: number, h: number, d: number, m: THREE.Material, x: number, y: number, z: number, shadow = true) {
     const k = `b${w}|${h}|${d}`;
@@ -772,7 +779,15 @@ export class World {
         const C = turnWith(new THREE.Group()); C.position.set(x, 0, z); G.add(C);
         this.box(C, 1.15, 2.4, 1.15, this.std("#9c3f2c", 0.9), 0, 1.2, 0);
         this.box(C, 1.4, 0.22, 1.4, this.std("#d9cbb8", 0.8), 0, 2.5, 0);
-        this.cyl(C, 0.2, 0.2, 0.5, 10, this.std("#b3593b", 0.8), -0.2, 2.85, 0);
+        // two clay chimney pots, each with a dark open flue, and smoke curling out of one
+        const clay = this.std("#b4643c", 0.75), soot = this.std("#1c1614", 1);
+        for (const [px, h] of [[-0.25, 0.55], [0.25, 0.42]] as const) {
+          this.cyl(C, 0.17, 0.21, h, 14, clay, px, 2.61 + h / 2, 0);
+          this.cyl(C, 0.2, 0.2, 0.06, 14, clay, px, 2.61 + h - 0.03, 0);
+          const hole = new THREE.Mesh(this.geo.flue ?? (this.geo.flue = new THREE.CircleGeometry(0.13, 14)), soot);
+          hole.rotation.x = -Math.PI / 2; hole.position.set(px, 2.61 + h + 0.001, 0); C.add(hole);
+        }
+        this.smoke(C, -0.25, 3.17, 0);
       } else if (ob.skin === 2 || ob.skin === 3) {
         // stair hut (skin 3: one wide hut over two lanes, with a big shutter across its front)
         const wide = ob.skin === 3, W = wide ? LANE_W + 1.7 : 1.7, sw = wide ? LANE_W + 0.95 : 1.0;
@@ -798,7 +813,7 @@ export class World {
       const H = turnWith(new THREE.Group()); H.position.set(x, 0, z); G.add(H);
       // a painted steel board, red and white stripes with rust coming through the paint
       const bs = envTex("barrier");
-      const t = this.mat("stripe", () => bs ? new THREE.MeshStandardMaterial({ map: bs.map, normalMap: bs.normal ?? null, roughnessMap: bs.rough ?? null, roughness: 1, metalness: 0.1 }) : new THREE.MeshStandardMaterial({ roughness: 0.5, map: canvasTex(256, 32, (g) => { g.fillStyle = "#fff"; g.fillRect(0, 0, 256, 32); g.fillStyle = "#e8392e"; for (let i = -1; i < 10; i++) { g.beginPath(); g.moveTo(i * 32, 32); g.lineTo(i * 32 + 16, 0); g.lineTo(i * 32 + 30, 0); g.lineTo(i * 32 + 14, 32); g.fill(); } }) }));
+      const t = this.mat("stripe", () => bs ? new THREE.MeshStandardMaterial({ map: bs.map, normalMap: bs.normal ?? null, roughnessMap: bs.rough ?? null, roughness: 1, metalness: 0.1, normalScale: new THREE.Vector2(SOFT_BUMP, SOFT_BUMP) }) : new THREE.MeshStandardMaterial({ roughness: 0.5, map: canvasTex(256, 32, (g) => { g.fillStyle = "#fff"; g.fillRect(0, 0, 256, 32); g.fillStyle = "#e8392e"; for (let i = -1; i < 10; i++) { g.beginPath(); g.moveTo(i * 32, 32); g.lineTo(i * 32 + 16, 0); g.lineTo(i * 32 + 30, 0); g.lineTo(i * 32 + 14, 32); g.fill(); } }) }));
       this.box(H, 2.0, 0.4, 0.12, t, 0, 1.35, 0);
       for (const o of [-0.92, 0.92]) this.cyl(H, 0.06, 0.06, 1.6, 8, this.std("#3d434b", 0.5, 0.5), o, 0.8, 0);
     } else if (ob.kind === "net") {
@@ -817,11 +832,12 @@ export class World {
       const cols = ["#ff7aa8", "#ffd166", "#1fd1c1", "#ffffff"];
       for (let i = 0; i < 3; i++) {
         const h = 1.0 + (i % 2) * 0.2;
-        const sheet = new THREE.Mesh(new THREE.PlaneGeometry(0.6, h, 6, 4), this.mat("cloth" + i, () => fs ? texMat(fs, 0.14, cols[i], THREE.DoubleSide) : new THREE.MeshStandardMaterial({ color: cols[i], side: THREE.DoubleSide, roughness: 0.9 })));
+        const sheet = new THREE.Mesh(new THREE.PlaneGeometry(0.6, h, 6, 6), this.mat("cloth" + i, () => fs ? texMat(fs, 0.14, cols[i], THREE.DoubleSide) : new THREE.MeshStandardMaterial({ color: cols[i], side: THREE.DoubleSide, roughness: 0.9 })));
         // a little sag and ripple so it hangs like cloth, not a board
         const pa = sheet.geometry.getAttribute("position") as THREE.BufferAttribute;
         for (let v = 0; v < pa.count; v++) { const px = pa.getX(v), py = pa.getY(v); pa.setZ(v, Math.sin(px * 9 + i) * 0.03 + (0.5 - py / h) * 0.05 * Math.sin(px * 5)); }
         sheet.geometry.computeVertexNormals();
+        this.sheets.push({ m: sheet, base: Float32Array.from(pa.array as Float32Array), h, ph: i * 1.7 + ob.d });
         sheet.position.set(-0.65 + i * 0.65, 1.98 - h / 2, 0);
         sheet.rotation.y = (i - 1) * 0.15;
         sheet.castShadow = true;
@@ -923,21 +939,68 @@ export class World {
   private hazardMesh(h: Hazard) {
     const G = new THREE.Group();
     if (h.kind === "goo") {
-      const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), new THREE.MeshStandardMaterial({ color: "#5ed12f", emissive: "#2e7d12", emissiveIntensity: 0.3, roughness: 0.15, metalness: 0.1 }));
+      // sticky goo: the edge oozes in and out, the surface glistens, bubbles swell up and pop
+      const gm = new THREE.MeshStandardMaterial({ color: "#5ed12f", emissive: "#2e7d12", emissiveIntensity: 0.3, roughness: 0.12, metalness: 0.1 });
+      const m = new THREE.Mesh(new THREE.CircleGeometry(1, 48), gm);
       m.rotation.x = -Math.PI / 2; m.scale.set(1.0, h.len / 2 + 0.2, 1); m.position.y = 0.03;
       G.add(m);
-      for (let i = 0; i < 7; i++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.08 + (i % 3) * 0.04, 1), m.material); b.position.set(Math.sin(i * 2.1) * 0.7, 0.05, Math.cos(i * 1.7) * 0.6); G.add(b); }
+      const pa = m.geometry.getAttribute("position") as THREE.BufferAttribute, base = Float32Array.from(pa.array as Float32Array);
+      const bubbles: THREE.Mesh[] = [];
+      for (let i = 0; i < 7; i++) {
+        const bb = new THREE.Mesh(new THREE.SphereGeometry(0.1 + (i % 3) * 0.04, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), gm);
+        bb.position.set(Math.sin(i * 2.1) * 0.6, 0.03, Math.cos(i * 1.7) * 0.5 * (h.len / 2));
+        G.add(bb); bubbles.push(bb);
+      }
+      G.userData.anim = (t: number) => {
+        for (let v = 1; v < pa.count; v++) {
+          const x = base[v * 3], y = base[v * 3 + 1], a = Math.atan2(y, x);
+          const k = 1 + 0.07 * Math.sin(a * 3 + t * 1.6) + 0.05 * Math.sin(a * 5 - t * 2.3);
+          pa.setXY(v, x * k, y * k);
+        }
+        pa.needsUpdate = true;
+        gm.emissiveIntensity = 0.3 + 0.08 * Math.sin(t * 2.5);
+        bubbles.forEach((bb, i) => {
+          const q = (t * 0.7 + i * 0.37) % 1, sc = q < 0.85 ? 0.3 + q : Math.max(0.01, (1 - q) * 6);
+          bb.scale.set(sc, sc * (0.8 + 0.4 * q), sc);
+        });
+      };
     } else if (h.kind === "crumbs") {
       const cm = this.mat("crumb", () => new THREE.MeshStandardMaterial({ color: "#d9a65a", roughness: 0.8, flatShading: true }));
       for (let i = 0; i < 26; i++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.04 + (i % 3) * 0.02, 0), cm); b.position.set(Math.sin(i * 2.7) * 0.75, 0.04, Math.cos(i * 1.9) * h.len * 0.45); G.add(b); }
       const torn = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.12, 8), new THREE.MeshStandardMaterial({ color: "#c9a06a", roughness: 0.9, flatShading: true }));
       torn.position.set(0.3, 0.06, 0.2); torn.rotation.z = 1.4; G.add(torn);
     } else if (h.kind === "puddle") {
-      const m = new THREE.Mesh(new THREE.CircleGeometry(1, 24), new THREE.MeshStandardMaterial({ color: "#7cc8ff", emissive: "#3a8fd6", emissiveIntensity: 0.2, roughness: 0.02, metalness: 0.4, transparent: true, opacity: 0.75 }));
+      // water: the surface sways and glints, rings ripple out from where drops land
+      const wm = new THREE.MeshStandardMaterial({ color: "#7cc8ff", emissive: "#3a8fd6", emissiveIntensity: 0.2, roughness: 0.02, metalness: 0.4, transparent: true, opacity: 0.75 });
+      const m = new THREE.Mesh(new THREE.CircleGeometry(1, 40), wm);
       m.rotation.x = -Math.PI / 2; m.scale.set(0.95, h.len / 2, 1); m.position.y = 0.03;
       G.add(m);
+      const pa = m.geometry.getAttribute("position") as THREE.BufferAttribute, base = Float32Array.from(pa.array as Float32Array);
       const rub = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.03, 6, 12), new THREE.MeshStandardMaterial({ color: "#3fb6ff", roughness: 0.3 }));
       rub.rotation.x = Math.PI / 2; rub.position.set(-0.3, 0.04, 0.2); G.add(rub);
+      const rings: THREE.Mesh[] = [];
+      for (let i = 0; i < 4; i++) {
+        const rg = new THREE.Mesh(new THREE.RingGeometry(0.8, 1, 28), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0, depthWrite: false }));
+        rg.rotation.x = -Math.PI / 2; rg.position.y = 0.04; G.add(rg); rings.push(rg);
+      }
+      const glint = new THREE.Mesh(new THREE.CircleGeometry(0.12, 12), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.6, depthWrite: false }));
+      glint.rotation.x = -Math.PI / 2; glint.position.y = 0.042; glint.scale.set(2.2, 0.6, 1); G.add(glint);
+      G.userData.anim = (t: number) => {
+        for (let v = 1; v < pa.count; v++) {
+          const x = base[v * 3], y = base[v * 3 + 1], a = Math.atan2(y, x);
+          const k = 1 + 0.035 * Math.sin(a * 4 + t * 2.2);
+          pa.setXY(v, x * k, y * k);
+        }
+        pa.needsUpdate = true;
+        wm.emissiveIntensity = 0.2 + 0.07 * Math.sin(t * 3.1);
+        rings.forEach((rg, i) => {
+          const q = (t * 0.8 + i * 0.25) % 1, n = Math.floor(t * 0.8 + i * 0.25) * 7 + i;
+          rg.position.x = Math.sin(n * 1.9) * 0.45; rg.position.z = Math.cos(n * 2.7) * (h.len / 2) * 0.5;
+          rg.scale.setScalar(0.06 + q * 0.42);
+          (rg.material as THREE.MeshBasicMaterial).opacity = 0.9 * (1 - q);
+        });
+        glint.position.x = Math.sin(t * 0.9) * 0.35; glint.position.z = Math.cos(t * 0.7) * (h.len / 2) * 0.35;
+      };
     } else {
       // ice: the whole roof, or a single lane on a fork branch
       const w = h.lane === null ? ROOF_W - 0.8 : LANE_W - 0.15;
@@ -1007,6 +1070,7 @@ export class World {
       const fade = Math.min(1, (h.until - race.t) / 2);
       m.scale.setScalar(Math.min(1, (race.t - h.born) * 4) * fade + 0.001);
       for (const ch of m.children) if (ch.userData.tw !== undefined) ch.visible = Math.sin(this.t * 8 + ch.userData.tw) > 0.3;
+      m.userData.anim?.(this.t);
     }
     for (const [h, m] of this.hazardMeshes) if (!race.hazards.includes(h)) { this.scene.remove(m); this.hazardMeshes.delete(h); }
     // crumbling tiles: shake, then drop away
@@ -1066,6 +1130,26 @@ export class World {
     this.sun.target.position.set(p.x, 0, p.z);
     this.updateFlock(dt, me);
     // steam vents puff on their beat; sandbags swing (both from the race's clock, so they match the rules)
+    // chimney smoke and laundry in the breeze (only what's still in the scene)
+    this.smokes = this.smokes.filter((k) => k.s.parent?.parent?.parent);
+    for (const k of this.smokes) {
+      const q = (this.t * 0.32 + k.ph) % 1;
+      k.s.position.y = k.y0 + q * 2.6;
+      k.s.position.x = -0.25 + Math.sin(q * 5 + k.ph * 9) * 0.12 + q * q * 0.9;
+      k.s.scale.setScalar(0.35 + q * 1.5);
+      (k.s.material as THREE.SpriteMaterial).opacity = Math.min(1, q * 6) * (1 - q) * 0.55;
+    }
+    this.sheets = this.sheets.filter((k) => k.m.parent?.parent?.parent);
+    for (const k of this.sheets) {
+      const pa = k.m.geometry.getAttribute("position") as THREE.BufferAttribute, b = k.base;
+      for (let v = 0; v < pa.count; v++) {
+        const x = b[v * 3], y = b[v * 3 + 1], free = Math.max(0, (k.h / 2 - y) / k.h); // 0 at the line, 1 at the bottom
+        pa.setZ(v, b[v * 3 + 2] + free * (0.09 * Math.sin(this.t * 3.1 + k.ph + x * 6 - y * 2.5) + 0.05 * Math.sin(this.t * 5.3 + k.ph * 2 + x * 11)));
+        pa.setX(v, x + free * free * 0.03 * Math.sin(this.t * 2.2 + k.ph));
+      }
+      pa.needsUpdate = true;
+      k.m.geometry.computeVertexNormals();
+    }
     this.vents = this.vents.filter((v) => v.plume.parent?.parent);
     for (const v of this.vents) {
       const on = ventActive(v.ob, race.t);
@@ -1147,6 +1231,25 @@ export class World {
   private scoutK = 0;
   private vents: { ob: Section["obs"][number]; plume: THREE.Group }[] = [];
   private swings: { ob: Section["obs"][number]; bag: THREE.Group }[] = [];
+  /** Smoke from chimney pots: soft puffs that rise, swell, drift and fade, on a loop. */
+  private smokes: { s: THREE.Sprite; ph: number; y0: number }[] = [];
+  private smoke(P: THREE.Object3D, x: number, y: number, z: number) {
+    const tex = this.geo.smokeTex as unknown as THREE.Texture ?? null;
+    const t = tex ?? canvasTex(64, 64, (g) => {
+      const r = g.createRadialGradient(32, 32, 2, 32, 32, 31);
+      r.addColorStop(0, "rgba(255,255,255,0.9)"); r.addColorStop(0.5, "rgba(255,255,255,0.45)"); r.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+    });
+    (this.geo as Record<string, unknown>).smokeTex = t;
+    for (let i = 0; i < 6; i++) {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, color: "#d8d4cf", transparent: true, depthWrite: false, opacity: 0 }));
+      sp.position.set(x, y, z);
+      P.add(sp);
+      this.smokes.push({ s: sp, ph: i / 6 + Math.random() * 0.05, y0: y });
+    }
+  }
+  /** Laundry that moves in the breeze: every sheet's vertices ripple, more at the free bottom edge. */
+  private sheets: { m: THREE.Mesh; base: Float32Array; h: number; ph: number }[] = [];
   private throwMeshes = new Map<Throw, { ball: THREE.Object3D; ring: THREE.Mesh }>();
   private updateThrows(dt: number) {
     void dt;
@@ -1529,6 +1632,20 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       } else if (k === "trip" && tAnim < 0.5) {
         const q = Math.sin((tAnim / 0.5) * Math.PI);
         Object.assign(T, { bx: -0.55 * q, tx: -0.4 * q, aL: 1.6 * q, aR: 1.4 * q, eL: 0.4, eR: 0.4 });
+      } else if (k === "shoved" && tAnim < 0.75) {
+        // ragdoll stagger: the body is thrown toward the push, head and arms whip the other way and flail, the
+        // legs scramble to catch the fall (a crossed step), then it all springs back into the run
+        const sd = r.anim?.side ?? 0, q = Math.sin(Math.min(1, tAnim / 0.75) * Math.PI), w = Math.sin(tAnim * 22);
+        if (sd) Object.assign(T, {
+          bz: -0.55 * sd * q, byaw: -0.35 * sd * q, by: -0.1 * q, tx: -0.1, ty: 0.3 * sd * q,
+          lL: 0.35 * q + w * 0.4 * q, lR: -0.2 * q - w * 0.4 * q, lzL: 0.07 + (sd > 0 ? 0.45 : -0.15) * q, lzR: -0.07 + (sd > 0 ? 0.15 : -0.45) * q, kL: -0.7 * q, kR: -0.5 * q,
+          aL: -1.2 * q + w * 0.6, aR: -1.0 * q - w * 0.6, azL: -1.3 * q, azR: 1.3 * q, eL: 0.4, eR: 0.4,
+        });
+        else Object.assign(T, {
+          bx: -0.42 * q, by: -0.1 * q, tx: -0.25 * q, bz: w * 0.08,
+          lL: 1.1 * q + w * 0.5 * q, lR: -0.6 * q - w * 0.5 * q, kL: -1.0 * q, kR: -0.4 * q,
+          aL: 2.2 * q + w * 0.5, aR: 1.6 * q - w * 0.5, azL: -0.6 * q, azR: 0.6 * q, eL: 0.3, eR: 0.3,
+        });
       } else if (k === "bumped" && tAnim < 0.55) {
         const q = Math.sin((tAnim / 0.55) * Math.PI);
         T.bz = -r.push * 0.45 * q;
@@ -1565,15 +1682,16 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       goo.visible = r.stuck > 0;
       if (k === "float" && r.anim && puffed !== r.anim.t) { puffed = r.anim.t; W.puff(p.x, fallY - 0.2, p.z, "#ff7aa8"); W.puff(p.x, fallY + 0.4, p.z, "#ffffff"); }
       // ragdoll kicks when something hits the body
-      if (r.anim && kicked !== r.anim.t && ["down", "bumped", "fall", "grabbed", "launch", "slip"].includes(r.anim.k)) {
+      if (r.anim && kicked !== r.anim.t && ["down", "bumped", "shoved", "fall", "grabbed", "launch", "slip"].includes(r.anim.k)) {
         kicked = r.anim.t;
-        const hard = r.anim.k === "down" || r.anim.k === "fall" ? 1 : 0.6;
+        const hard = r.anim.k === "down" || r.anim.k === "fall" || r.anim.k === "shoved" ? 1 : 0.6;
         for (const key of ["aL", "aR", "lL", "lR", "eL", "eR", "azL", "azR"] as const) Vj[key] += (Math.random() - 0.5) * 30 * hard;
-        Vj.bz += (r.anim.k === "bumped" ? -r.push : Math.random() - 0.5) * 12 * hard;
+        Vj.bz += (r.anim.k === "bumped" ? -r.push : r.anim.k === "shoved" ? -(r.anim.side ?? 0) * 1.6 : Math.random() - 0.5) * 12 * hard;
+        if (r.anim.k === "shoved") { Vj.byaw -= (r.anim.side ?? 0) * 10; Vj.bx -= r.anim.side ? 0 : 14; }
         Vj.tx += 8 * hard;
         if (r.anim.k === "launch") W.puff(p.x, fallY + 0.1, p.z, "#c8f53b");
       }
-      const floppy = falling || r.slip > 0 || (k === "down" && tAnim < (r.anim?.dur ?? 1.2) - GETUP) || (k === "bumped" && tAnim < 0.6) || r.grabbedBy >= 0 || r.pushedBy >= 0;
+      const floppy = falling || r.slip > 0 || (k === "down" && tAnim < (r.anim?.dur ?? 1.2) - GETUP) || (k === "bumped" && tAnim < 0.6) || (k === "shoved" && tAnim < 0.7) || r.grabbedBy >= 0 || r.pushedBy >= 0;
       const running = moving && !floppy && r.y <= 0.05 && !sliding && !r.anim?.k?.match(/push|elbow|lob|throw|shove/);
       const kS = floppy ? 70 : running ? 900 : 260, cS = 2 * Math.sqrt(kS) * (floppy ? 0.45 : 0.85);
       const n = dt > 1 / 50 ? 2 : 1, h = Math.min(dt, 1 / 30) / n;
