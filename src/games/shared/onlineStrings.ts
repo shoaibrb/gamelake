@@ -13,6 +13,8 @@ export type OnlineStrings = {
   looking: string;
   lookingBody: (s: number) => string;
   hopSits: string;
+  /** Quick match found nobody and Hops is taking the seat. */
+  hopsTookTitle: string;
   inviteTitle: string;
   inviteBody: string;
   copy: string;
@@ -66,6 +68,19 @@ export type OnlineStrings = {
   startNow: string;
   /** Games where Hops doesn't take empty seats (Hopsketch): start with whoever is here. */
   startNowPlain: string;
+  /** The "Hops fills empty seats" switch on the online card. */
+  hopsFill: string;
+  hopsFillOn: string;
+  hopsFillOff: string;
+  /** Quick match with Hops off: how long we keep looking. */
+  lookingReal: (s: number) => string;
+  nobodyYet: string;
+  nobodyYetBody: string;
+  keepLooking: string;
+  playHopsInstead: string;
+  /** Host of a bigger table with Hops off. */
+  startWith: (n: number) => string;
+  letHopsFill: string;
   /** A friend who joined a bigger table, waiting for the host to start. */
   joinedTitle: string;
   joinedBody: (host: string) => string;
@@ -133,6 +148,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Looking for a player…",
     lookingBody: (s) => `If nobody turns up in ${s}s, Hops takes the seat.`,
     hopSits: "Nobody's free right now, so I'll take the seat!",
+    hopsTookTitle: "Hops is taking the seat",
     inviteTitle: "Invite a friend",
     inviteBody: "Send them the link, or tell them the code. The game starts as soon as they join.",
     copy: "Copy link",
@@ -180,6 +196,16 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     atTable: (n, of) => `${n} of ${of} at the table`,
     startNow: "Start now with Hops",
     startNowPlain: "Start now",
+    hopsFill: "Hops fills empty seats",
+    hopsFillOn: "On: start fast, Hops plays any free seat",
+    hopsFillOff: "Off: real players only",
+    lookingReal: (s) => `Real players only. We'll keep looking for ${s}s.`,
+    nobodyYet: "Nobody yet",
+    nobodyYetBody: "No one else is looking right now. Keep looking, or play Hops instead?",
+    keepLooking: "Keep looking",
+    playHopsInstead: "Play Hops instead",
+    startWith: (n) => `Start with ${n} players`,
+    letHopsFill: "Let Hops fill the empty seats",
     joinedTitle: "You're in!",
     joinedBody: (h) => `Waiting for ${h} to start. More friends can still join with the code.`,
     hop: "Hops",
@@ -240,6 +266,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Buscando un jugador…",
     lookingBody: (s) => `Si nadie aparece en ${s} s, Hops ocupa el asiento.`,
     hopSits: "¡Ahora no hay nadie libre, así que juego yo!",
+    hopsTookTitle: "Hops ocupa el asiento",
     inviteTitle: "Invita a un amigo",
     inviteBody: "Envíale el enlace o dile el código. La partida empieza en cuanto se una.",
     copy: "Copiar enlace",
@@ -287,6 +314,16 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     atTable: (n, of) => `${n} de ${of} en la mesa`,
     startNow: "Empezar ya con Hops",
     startNowPlain: "Empezar ya",
+    hopsFill: "Hops ocupa los asientos libres",
+    hopsFillOn: "Sí: empiezas rápido, Hops juega en los asientos libres",
+    hopsFillOff: "No: solo jugadores reales",
+    lookingReal: (s) => `Solo jugadores reales. Seguimos buscando ${s} s.`,
+    nobodyYet: "Nadie todavía",
+    nobodyYetBody: "Ahora mismo no hay nadie más buscando. ¿Sigues buscando o juegas con Hops?",
+    keepLooking: "Seguir buscando",
+    playHopsInstead: "Jugar con Hops",
+    startWith: (n) => `Empezar con ${n} jugadores`,
+    letHopsFill: "Que Hops ocupe los asientos libres",
     joinedTitle: "¡Ya estás dentro!",
     joinedBody: (h) => `Esperando a que ${h} empiece. Más amigos pueden unirse con el código.`,
     hop: "Hops",
@@ -347,6 +384,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Procurando um jogador…",
     lookingBody: (s) => `Se ninguém aparecer em ${s} s, o Hops assume o lugar.`,
     hopSits: "Ninguém está livre agora, então eu jogo!",
+    hopsTookTitle: "O Hops vai ocupar o lugar",
     inviteTitle: "Convide um amigo",
     inviteBody: "Envie o link ou diga o código. A partida começa assim que ele entrar.",
     copy: "Copiar link",
@@ -394,6 +432,16 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     atTable: (n, of) => `${n} de ${of} na mesa`,
     startNow: "Começar já com o Hops",
     startNowPlain: "Começar já",
+    hopsFill: "Hops ocupa os lugares vagos",
+    hopsFillOn: "Ligado: começa rápido, Hops joga nos lugares vagos",
+    hopsFillOff: "Desligado: só jogadores reais",
+    lookingReal: (s) => `Só jogadores reais. Continuamos procurando por ${s} s.`,
+    nobodyYet: "Ninguém ainda",
+    nobodyYetBody: "Ninguém mais está procurando agora. Continuar procurando ou jogar com o Hops?",
+    keepLooking: "Continuar procurando",
+    playHopsInstead: "Jogar com o Hops",
+    startWith: (n) => `Começar com ${n} jogadores`,
+    letHopsFill: "Deixar o Hops ocupar os lugares vagos",
     joinedTitle: "Você entrou!",
     joinedBody: (h) => `Esperando ${h} começar. Mais amigos ainda podem entrar com o código.`,
     hop: "Hops",
@@ -454,6 +502,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Oyuncu aranıyor…",
     lookingBody: (s) => `${s} saniye içinde kimse gelmezse yerine Hops oturur.`,
     hopSits: "Şu an kimse boşta değil, ben oynuyorum!",
+    hopsTookTitle: "Koltuğa Hops oturuyor",
     inviteTitle: "Arkadaşını davet et",
     inviteBody: "Bağlantıyı gönder ya da kodu söyle. Katıldığı anda oyun başlar.",
     copy: "Bağlantıyı kopyala",
@@ -501,6 +550,16 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     atTable: (n, of) => `Masada ${of} kişiden ${n}`,
     startNow: "Hops ile hemen başla",
     startNowPlain: "Hemen başla",
+    hopsFill: "Boş koltuklara Hops otursun",
+    hopsFillOn: "Açık: hızlı başla, boş koltukta Hops oynar",
+    hopsFillOff: "Kapalı: sadece gerçek oyuncular",
+    lookingReal: (s) => `Sadece gerçek oyuncular. ${s} sn daha arıyoruz.`,
+    nobodyYet: "Henüz kimse yok",
+    nobodyYetBody: "Şu an başka arayan yok. Aramaya devam mı, yoksa Hops'la mı oynarsın?",
+    keepLooking: "Aramaya devam et",
+    playHopsInstead: "Hops'la oyna",
+    startWith: (n) => `${n} oyuncuyla başla`,
+    letHopsFill: "Boş koltuklara Hops otursun",
     joinedTitle: "Masadasın!",
     joinedBody: (h) => `${h} oyunu başlatmayı bekliyor. Başka arkadaşlar da kodla katılabilir.`,
     hop: "Hops",
@@ -561,6 +620,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Recherche d'un joueur…",
     lookingBody: (s) => `Si personne n'arrive dans ${s} s, Hops prend la place.`,
     hopSits: "Personne n'est libre pour l'instant, alors je joue !",
+    hopsTookTitle: "Hops prend la place",
     inviteTitle: "Invitez un ami",
     inviteBody: "Envoyez-lui le lien ou donnez-lui le code. La partie commence dès qu'il vous rejoint.",
     copy: "Copier le lien",
@@ -608,6 +668,16 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     atTable: (n, of) => `${n} sur ${of} à la table`,
     startNow: "Commencer avec Hops",
     startNowPlain: "Commencer",
+    hopsFill: "Hops prend les places libres",
+    hopsFillOn: "Activé : départ rapide, Hops joue aux places libres",
+    hopsFillOff: "Désactivé : seulement de vrais joueurs",
+    lookingReal: (s) => `Seulement de vrais joueurs. On cherche encore ${s} s.`,
+    nobodyYet: "Personne pour l'instant",
+    nobodyYetBody: "Personne d'autre ne cherche en ce moment. Continuer à chercher ou jouer contre Hops ?",
+    keepLooking: "Continuer à chercher",
+    playHopsInstead: "Jouer contre Hops",
+    startWith: (n) => `Commencer à ${n} joueurs`,
+    letHopsFill: "Laisser Hops prendre les places libres",
     joinedTitle: "Vous êtes à la table !",
     joinedBody: (h) => `En attente que ${h} lance la partie. D'autres amis peuvent encore rejoindre avec le code.`,
     hop: "Hops",
@@ -668,6 +738,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Suche einen Mitspieler…",
     lookingBody: (s) => `Wenn in ${s} s niemand kommt, übernimmt Hops den Platz.`,
     hopSits: "Gerade ist niemand frei, also spiele ich!",
+    hopsTookTitle: "Hops übernimmt den Platz",
     inviteTitle: "Freund einladen",
     inviteBody: "Schick den Link oder sag den Code. Das Spiel startet, sobald dein Freund beitritt.",
     copy: "Link kopieren",
@@ -715,6 +786,16 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     atTable: (n, of) => `${n} von ${of} am Tisch`,
     startNow: "Jetzt mit Hops starten",
     startNowPlain: "Jetzt starten",
+    hopsFill: "Hops besetzt freie Plätze",
+    hopsFillOn: "An: schnell loslegen, Hops spielt auf freien Plätzen",
+    hopsFillOff: "Aus: nur echte Spieler",
+    lookingReal: (s) => `Nur echte Spieler. Wir suchen noch ${s} s.`,
+    nobodyYet: "Noch niemand da",
+    nobodyYetBody: "Gerade sucht sonst niemand. Weitersuchen oder gegen Hops spielen?",
+    keepLooking: "Weitersuchen",
+    playHopsInstead: "Gegen Hops spielen",
+    startWith: (n) => `Mit ${n} Spielern starten`,
+    letHopsFill: "Hops auf die freien Plätze lassen",
     joinedTitle: "Du bist dabei!",
     joinedBody: (h) => `Warte, bis ${h} startet. Weitere Freunde können noch mit dem Code beitreten.`,
     hop: "Hops",
@@ -775,6 +856,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Cerco un giocatore…",
     lookingBody: (s) => `Se nessuno arriva entro ${s} s, Hops prende il posto.`,
     hopSits: "Non c’è nessuno libero adesso, mi siedo io!",
+    hopsTookTitle: "Hops prende il posto",
     inviteTitle: "Invita un amico",
     inviteBody: "Mandagli il link o digli il codice. La partita parte appena entra.",
     copy: "Copia link",
@@ -822,6 +904,16 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     atTable: (n, of) => `${n} su ${of} al tavolo`,
     startNow: "Inizia subito con Hops",
     startNowPlain: "Inizia ora",
+    hopsFill: "Hops occupa i posti liberi",
+    hopsFillOn: "Sì: si parte subito, Hops gioca nei posti liberi",
+    hopsFillOff: "No: solo giocatori veri",
+    lookingReal: (s) => `Solo giocatori veri. Continuiamo a cercare per ${s} s.`,
+    nobodyYet: "Ancora nessuno",
+    nobodyYetBody: "Al momento nessun altro sta cercando. Continui a cercare o giochi con Hops?",
+    keepLooking: "Continua a cercare",
+    playHopsInstead: "Gioca con Hops",
+    startWith: (n) => `Inizia in ${n}`,
+    letHopsFill: "Fai occupare i posti liberi a Hops",
     joinedTitle: "Sei dentro!",
     joinedBody: (h) => `In attesa che ${h} inizi. Altri amici possono ancora entrare con il codice.`,
     hop: "Hops",
@@ -882,6 +974,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Szukam gracza…",
     lookingBody: (s) => `Jeśli nikt się nie pojawi w ciągu ${s} s, Hops zajmie miejsce.`,
     hopSits: "Nikogo nie ma, więc siadam do stołu!",
+    hopsTookTitle: "Hops zajmuje miejsce",
     inviteTitle: "Zaproś znajomego",
     inviteBody: "Wyślij znajomemu link albo podaj kod. Gra zacznie się, gdy tylko dołączy.",
     copy: "Kopiuj link",
@@ -929,6 +1022,16 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     atTable: (n, of) => `${n} z ${of} przy stole`,
     startNow: "Zacznij teraz z Hopsem",
     startNowPlain: "Zacznij teraz",
+    hopsFill: "Hops zajmuje wolne miejsca",
+    hopsFillOn: "Wł.: szybki start, Hops gra na wolnych miejscach",
+    hopsFillOff: "Wył.: tylko prawdziwi gracze",
+    lookingReal: (s) => `Tylko prawdziwi gracze. Szukamy jeszcze ${s} s.`,
+    nobodyYet: "Jeszcze nikogo",
+    nobodyYetBody: "Teraz nikt inny nie szuka gry. Szukasz dalej czy grasz z Hopsem?",
+    keepLooking: "Szukaj dalej",
+    playHopsInstead: "Graj z Hopsem",
+    startWith: (n) => `Zacznij w ${n} osób`,
+    letHopsFill: "Niech Hops zajmie wolne miejsca",
     joinedTitle: "Jesteś przy stole!",
     joinedBody: (h) => `Czekamy, aż ${h} zacznie. Inni znajomi mogą jeszcze dołączyć z kodem.`,
     hop: "Hops",
