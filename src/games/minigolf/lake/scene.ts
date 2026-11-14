@@ -106,6 +106,52 @@ function canvasTex(w: number, hgt: number, draw: (g: CanvasRenderingContext2D) =
   return t;
 }
 
+/**
+ * Grass: two mown stripes with blades, grain and soft clumps, and a matching bump map so it catches the light.
+ * `vertical`: stripes run across the texture's x (Lily Lake) instead of its y.
+ */
+function grassTex(a: string, b: string, vertical = false): { map: THREE.CanvasTexture; bump: THREE.CanvasTexture } {
+  const N = 512;
+  const r = rnd(1234);
+  const blades: [number, number, number, number, number][] = [];
+  for (let k = 0; k < 9000; k++) blades.push([r() * N, r() * N, (r() - 0.5) * 0.9, 3 + r() * 6, r()]);
+  const clumps: [number, number, number, number][] = [];
+  for (let k = 0; k < 60; k++) clumps.push([r() * N, r() * N, 20 + r() * 60, r()]);
+  const paint = (g: CanvasRenderingContext2D, bump: boolean) => {
+    g.fillStyle = bump ? "#808080" : a;
+    g.fillRect(0, 0, N, N);
+    if (!bump) {
+      g.fillStyle = b;
+      if (vertical) g.fillRect(0, 0, N, N / 2);
+      else g.fillRect(0, 0, N / 2, N);
+    }
+    // soft clumps of lighter and darker turf, wrapped so the tile repeats without a seam
+    for (const [x, y, rad, v] of clumps)
+      for (const [dx, dy] of [[0, 0], [N, 0], [-N, 0], [0, N], [0, -N]]) {
+        const gr = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, rad);
+        const c = bump ? (v < 0.5 ? "rgba(0,0,0,.08)" : "rgba(255,255,255,.08)") : v < 0.5 ? "rgba(20,60,10,.10)" : "rgba(255,255,200,.08)";
+        gr.addColorStop(0, c);
+        gr.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = gr;
+        g.fillRect(x + dx - rad, y + dy - rad, rad * 2, rad * 2);
+      }
+    // blades: short strokes leaning a little, light ones and dark ones
+    g.lineCap = "round";
+    for (const [x, y, lean, len, v] of blades) {
+      g.strokeStyle = bump ? (v < 0.5 ? "rgba(40,40,40,.5)" : "rgba(230,230,230,.6)") : v < 0.33 ? "rgba(25,70,15,.28)" : v < 0.66 ? "rgba(210,245,150,.22)" : "rgba(120,170,60,.25)";
+      g.lineWidth = bump ? 1.4 : 1.1;
+      g.beginPath();
+      g.moveTo(x, y);
+      g.lineTo(x + lean * len, y - len);
+      g.stroke();
+    }
+  };
+  const map = canvasTex(N, N, (g) => paint(g, false));
+  const bump = canvasTex(N, N, (g) => paint(g, true));
+  bump.colorSpace = THREE.NoColorSpace;
+  return { map, bump };
+}
+
 /** A tiny deterministic random for the scenery. */
 function rnd(seed: number) {
   let s = seed >>> 0 || 1;
@@ -338,14 +384,11 @@ export class LakeScene {
     });
     water.repeat.set(70, 105);
     m.water = new THREE.MeshStandardMaterial({ map: water, roughness: 0.35, metalness: 0.05 });
-    const felt = canvasTex(64, 64, (g) => {
-      g.fillStyle = "#5fd04f";
-      g.fillRect(0, 0, 64, 64);
-      g.fillStyle = "#69d959";
-      g.fillRect(0, 0, 64, 32);
-    });
-    felt.repeat.set(0.45, 0.45);
-    m.felt = new THREE.MeshStandardMaterial({ map: felt, roughness: 0.92, vertexColors: true });
+    const felt = grassTex("#5fd04f", "#69d959", true);
+    felt.map.repeat.set(0.45, 0.45);
+    felt.bump.repeat.copy(felt.map.repeat);
+    this.disposables.push(felt.map, felt.bump);
+    m.felt = new THREE.MeshStandardMaterial({ map: felt.map, bumpMap: felt.bump, bumpScale: 1.2, roughness: 0.92, vertexColors: true });
     const plank = canvasTex(64, 64, (g) => {
       g.fillStyle = "#c98a4f";
       g.fillRect(0, 0, 64, 64);
@@ -833,14 +876,31 @@ export class LakeScene {
     }
     for (const pc of ramps) {
       const hf = rampH(pc);
-      const inner = pieceOutline(pc, (pc.w ?? 3.2) / 2);
-      const outer = pieceOutline(pc, (pc.w ?? 3.2) / 2 + RAIL_W);
-      const ends = flat.filter((f) => f.z === (pc.pts[0][2] ?? 0) || f.z === (pc.pts[pc.pts.length - 1][2] ?? 0)).flatMap((f) => inn(f.pcs));
+      const hw = (pc.w ?? 3.2) / 2;
+      const inner = pieceOutline(pc, hw);
+      const outer = pieceOutline(pc, hw + RAIL_W);
+      // the rail is open only at the ramp's two mouths (where it meets a level or ramp at the same height): a box
+      // across each end; along its sides it keeps its rail and its rock wall even where it lies over a lower level
+      const mouth = (k: number, toward: number) => {
+        const [x, y] = pc.pts[k];
+        const [qx, qy] = pc.pts[toward];
+        const l = Math.hypot(qx - x, qy - y) || 1;
+        const ux = (qx - x) / l;
+        const uy = (qy - y) / l;
+        const a0 = -(RAIL_W + 1.2);
+        const a1 = 0.75;
+        const n = hw + RAIL_W + 0.05;
+        const at = (u: number, v: number) => ({ X: Math.round((x + ux * u - uy * v) * S), Y: Math.round((y + uy * u + ux * v) * S) });
+        return [at(a0, -n), at(a1, -n), at(a1, n), at(a0, n)];
+      };
+      const zEnd = (k: number) => pc.pts[k][2] ?? 0;
+      const joins = flat.filter((f) => f.z === zEnd(0) || f.z === zEnd(pc.pts.length - 1)).flatMap((f) => inn(f.pcs));
+      const others = ramps.filter((o) => o !== pc).flatMap((o) => pieceOutline(o, (o.w ?? 3.2) / 2));
+      const mouths = clip([mouth(0, 1), mouth(pc.pts.length - 1, pc.pts.length - 2)], [...joins, ...others], ClipperLib.ClipType.ctIntersection).map((e) => e.outer);
       feltMesh(clip(inner, [], ClipperLib.ClipType.ctUnion), hf, 0.5);
-      const ring = clip(outer, [...inner, ...ends, ...dropZones], ClipperLib.ClipType.ctDifference);
+      const ring = clip(outer, [...inner, ...mouths, ...dropZones], ClipperLib.ClipType.ctDifference);
       this.add(new THREE.Mesh(extrude(ring, RAIL_H + 0.3, -0.3, hf), this.mats.rail));
-      for (const e of clip(clip(outer, inn(flat.flatMap((f) => f.pcs)), ClipperLib.ClipType.ctDifference).map((q) => q.outer), [], ClipperLib.ClipType.ctUnion))
-        cliff(e.outer, hf);
+      for (const e of clip(outer, [], ClipperLib.ClipType.ctUnion)) cliff(e.outer, hf);
     }
     return allInner;
   }
@@ -1404,14 +1464,11 @@ export class LakeScene {
       }
     });
     m.water = new THREE.MeshStandardMaterial({ map: floor, roughness: 1 });
-    const turf = canvasTex(64, 64, (g) => {
-      g.fillStyle = "#79ad4f";
-      g.fillRect(0, 0, 64, 64);
-      g.fillStyle = "#86ba5a";
-      g.fillRect(0, 0, 32, 64);
-    });
-    turf.repeat.set(0.25, 0.25);
-    m.felt = new THREE.MeshStandardMaterial({ map: turf, roughness: 0.92, vertexColors: true });
+    const turf = grassTex("#79ad4f", "#86ba5a");
+    turf.map.repeat.set(0.25, 0.25);
+    turf.bump.repeat.copy(turf.map.repeat);
+    this.disposables.push(turf.map, turf.bump);
+    m.felt = new THREE.MeshStandardMaterial({ map: turf.map, bumpMap: turf.bump, bumpScale: 1.2, roughness: 0.92, vertexColors: true });
     // cliffs: level bands of red rock
     const strata = canvasTex(64, 256, (g) => {
       const bands = ["#b5532f", "#c4623a", "#a94a2a", "#cf7444", "#b85a33", "#9c4426", "#c86b3f", "#b0502e"];
