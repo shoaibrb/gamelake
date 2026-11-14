@@ -87,3 +87,10 @@
 .pwChip { height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: #20414f; color: #fff; font-weight: 900; font-size: 14px; white-space: nowrap; box-shadow: 0 6px 16px rgba(0, 0, 0, .35); animation: pop .25s ease-out; }
 .pwGive { background: #c8f53b; color: #0a1f2b; max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
 .pwDrop { background: #ff6b2c; }
+
+.pwThrow { background: #3fb6ff; color: #04223a; max-width: 170px; overflow: hidden; text-overflow: ellipsis; }
+.incoming { position: absolute; left: 50%; top: 30%; transform: translateX(-50%); padding: 10px 18px; border-radius: 16px; background: #ff3b3b; color: #fff; font-weight: 900; font-size: 18px; box-shadow: 0 8px 24px rgba(255, 59, 59, .45); animation: pulse3 .25s infinite alternate; pointer-events: none; white-space: nowrap; }
+@keyframes pulse3 { to { transform: translateX(-50%) scale(1.08); } }
+.watch { position: absolute; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 14px); display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 10px 10px 16px; border-radius: 20px; background: rgba(10, 31, 43, .92); border: 2px solid #ff6b2c; color: #fff; font-weight: 800; }
+.watch small { display: block; font-size: 10px; letter-spacing: .6px; color: #ffb08a; }
+.watch button { height: 40px; padding: 0 18px; border: 0; border-radius: 20px; background: #c8f53b; color: #0a1f2b; font-weight: 900; }

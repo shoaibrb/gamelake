@@ -34,11 +34,17 @@ export type Section = {
   tiles?: Tile[];
 };
 
-export type Power = "speed" | "shield" | "sticky" | "ice" | "double";
-export const POWERS: Power[] = ["speed", "shield", "sticky", "ice", "double"];
+export type Power = "speed" | "shield" | "sticky" | "ice" | "double" | "bread" | "balloon";
+export const POWERS: Power[] = ["speed", "shield", "sticky", "ice", "double", "bread", "balloon"];
+/** Thrown forward at someone ahead (never at your duo partner). */
+export const THROWS: Power[] = ["bread", "balloon"];
+/** Seconds a thrown bread bag / water balloon is in the air (the target's warning). */
+export const FLIGHT = { bread: 1.1, balloon: 0.65 } as const;
+/** Something in the air: lands at (sec, d, lane) at time t1. */
+export type Throw = { kind: "bread" | "balloon"; by: number; sec: number; d: number; lane: number; t0: number; t1: number; fromD: number; fromX: number; target: number };
 /** Power-ups you drop behind you to trip others (the rest you use on yourself or give). */
 export const DROPS: Power[] = ["sticky", "ice"];
-export type Hazard = { kind: "goo" | "ice"; sec: number; d: number; len: number; lane: number | null; until: number; by: number; born: number };
+export type Hazard = { kind: "goo" | "ice" | "crumbs" | "puddle"; sec: number; d: number; len: number; lane: number | null; until: number; by: number; born: number };
 /** How far the two branches of a fork bend apart (m): the shortcut to the left, the safe roof to the right. */
 export const FORK_LEFT = 4.6, FORK_RIGHT = 1.7;
 /** Sideways bend of a fork branch at distance d (0 outside the fork). */
@@ -92,6 +98,8 @@ export type Runner = {
   counterT: number;
   /** Floating on a double jump (lighter gravity while it lasts). */
   floatT: number;
+  /** Mobbed by pigeons after running into bread crumbs (seconds left). */
+  mob: number;
   tow: number;
   towWith: number;
   noBump: number;
@@ -281,6 +289,7 @@ export class Race {
   over = false;
   feed: Feed[] = [];
   hazards: Hazard[] = [];
+  throws: Throw[] = [];
   private rnd: () => number;
   constructor(public o: RaceOpts) {
     this.course = new Course(o.seed);
@@ -290,7 +299,7 @@ export class Race {
       this.runners.push({
         id: i, name: o.names[i], color: o.colors[i], bot: i !== o.youIndex, skill: o.skills?.[i] ?? 0.6 + this.rnd() * 0.35,
         sec: 0, d: 8 - row * 3.2, lane: (i % 3) - 1, x: ((i % 3) - 1) * LANE_W, y: 0, vy: 0, slide: 0, stun: 0, fall: 0, trapped: 0,
-        wriggle: 0, turned: false, out: false, outAt: 0, speed: BASE_SPEED, coins: 0, sport: 0, power: null, shield: 0, double: 0, jumps: 0, boost: 0, stuck: 0, slip: 0, team: o.duos ? Math.floor(i / 2) : -1, launch: 0, pushing: -1, pushedBy: -1, counterT: 0, floatT: 0,
+        wriggle: 0, turned: false, out: false, outAt: 0, speed: BASE_SPEED, coins: 0, sport: 0, power: null, shield: 0, double: 0, jumps: 0, boost: 0, stuck: 0, slip: 0, team: o.duos ? Math.floor(i / 2) : -1, launch: 0, pushing: -1, pushedBy: -1, counterT: 0, floatT: 0, mob: 0,
         tow: 0, towWith: -1, noBump: 0, place: i + 1, bumped: 0, ev: null, hold: 0, pending: null, anim: null, push: 0, straight: false, fallFrom: null, grabbing: -1, grabbedBy: -1, grabT: 0, breakTaps: 0,
       });
     }
@@ -571,6 +580,7 @@ export class Race {
     if (!p || r.out) return;
     r.power = null;
     if (DROPS.includes(p)) { this.drop(r, p); return; }
+    if (THROWS.includes(p)) { this.throwIt(r, p as "bread" | "balloon"); return; }
     if (target && target.trapped > 0) { this.free(target, r); return; }
     const to = target ?? r;
     if (p === "shield") to.shield = 12;
@@ -587,6 +597,77 @@ export class Race {
     this.hazards.push({ kind: goo ? "goo" : "ice", sec: r.sec, d: Math.max(0, r.d - (goo ? 2.2 : 3.5)), len: goo ? 1.8 : 4.5, lane: goo ? r.lane : null, until: this.t + 25, by: r.id, born: this.t });
     r.anim = { k: "throw", t: this.t };
     this.log(`${r.name} dropped ${goo ? "sticky goo" : "an ice patch"}`, r.color);
+  }
+  /** Which item a box gives this runner: the front of the race gets shields and traps to drop, the back (and
+   *  anyone the flock is closing in on) gets the throwables. Each box is fixed per place band, the same for everyone. */
+  itemFor(ob: Ob, r: Runner): Power {
+    const live = this.runners.filter((o) => !o.out);
+    const frac = live.length > 1 ? (r.place - 1) / (live.length - 1) : 0;
+    const near = this.S(r) - this.chase < 22;
+    const table: Power[] = near || frac >= 0.6 ? ["bread", "balloon", "speed", "double", "bread", "balloon", "shield"]
+      : frac <= 0.25 ? ["shield", "sticky", "ice", "speed", "double"]
+      : POWERS;
+    const h = Math.abs(Math.floor(ob.d * 7 + ob.lane * 13 + POWERS.indexOf(ob.item ?? "shield") * 31));
+    return table[h % table.length];
+  }
+  /** Who a throw would land on right now (null: it lands on the empty roof ahead of you). */
+  throwTarget(r: Runner, p: Power): Runner | null {
+    let best: Runner | null = null, bd = p === "bread" ? 26 : 24;
+    for (const o of this.runners) {
+      if (o === r || o.out || o.fall > 0 || o.sec !== r.sec || (r.team >= 0 && o.team === r.team)) continue;
+      const dd = o.d - r.d;
+      if (dd < (p === "bread" ? 5 : 2) || dd > bd) continue;
+      if (p === "balloon" && o.lane !== r.lane) continue;
+      best = o; bd = dd;
+    }
+    return best;
+  }
+  /** Lob a bread bag (lands where the target will be, in their lane) or throw a water balloon (straight down
+   *  your lane). Both take a moment in the air, so the target can see it coming and dodge, and both leave
+   *  something on the roof ahead of you (crumbs that bring the pigeons, a puddle you slip in). */
+  private throwIt(r: Runner, p: "bread" | "balloon") {
+    const s = this.course.sections[r.sec];
+    const tgt = this.throwTarget(r, p);
+    const fl = FLIGHT[p];
+    const d = Math.min(s.len - 0.5, tgt ? tgt.d + tgt.speed * fl : r.d + (p === "bread" ? 12 : 14));
+    const lane = p === "bread" && tgt ? tgt.lane : r.lane;
+    this.throws.push({ kind: p, by: r.id, sec: r.sec, d, lane, t0: this.t, t1: this.t + fl, fromD: r.d, fromX: r.x, target: tgt?.id ?? -1 });
+    // the wind-up costs you speed (a water balloon more: you stop to aim)
+    r.speed *= p === "balloon" ? 0.55 : 0.8;
+    r.anim = { k: "lob", t: this.t };
+    this.log(`${r.name} threw ${p === "bread" ? "a bread bag" : "a water balloon"}${tgt ? ` at ${tgt.name}` : ""}`, r.color);
+  }
+  private landThrow(th: Throw) {
+    const by = this.runners[th.by];
+    const crumbs = th.kind === "bread";
+    this.hazards.push({ kind: crumbs ? "crumbs" : "puddle", sec: th.sec, d: Math.max(0, th.d - 1.2), len: crumbs ? 2.4 : 2.2, lane: th.lane, until: this.t + (crumbs ? 8 : 6), by: th.by, born: this.t });
+    for (const o of this.runners) {
+      if (o.out || o.fall > 0 || o.id === th.by || o.sec !== th.sec || o.lane !== th.lane) continue;
+      if (by.team >= 0 && o.team === by.team) continue;
+      if (Math.abs(o.d - th.d) > (crumbs ? 1.7 : 1.5) || o.y > (crumbs ? 1.2 : 1.5)) continue;
+      if (o.shield > 0) { o.shield = 0; this.log(`${o.name}'s shield blocked it`, o.color); continue; }
+      if (crumbs) { this.mobbed(o); by.sport += 20; this.log(`${by.name}'s bread bag got ${o.name}`, by.color); continue; }
+      by.sport += 20;
+      this.log(`${by.name}'s water balloon hit ${o.name}`, by.color);
+      const s = this.course.sections[o.sec];
+      const hitAhead = s.obs.find((b) => (b.kind === "block" || b.kind === "high" || b.kind === "low") && b.lane === o.lane && b.d - o.d > 0 && b.d - o.d < 4 && !b.taken?.[o.id]);
+      if (hitAhead) {
+        (hitAhead.taken ??= [])[o.id] = true;
+        o.d = Math.min(o.d, hitAhead.d - 1.0);
+        this.knockDown(o, 1.3);
+        o.ev = { t: this.t, text: "Water balloon! Into the wall!" };
+      } else {
+        o.stun = 0.75; o.speed *= 0.55; o.push = this.rnd() < 0.5 ? -1 : 1;
+        o.anim = { k: "bumped", t: this.t };
+        o.ev = { t: this.t, text: "Splash! Water balloon!" };
+      }
+    }
+  }
+  /** Pigeons mob you for a moment (bread crumbs): slowed right down, arms over your head. */
+  private mobbed(o: Runner) {
+    o.mob = 1.6; o.speed = Math.min(o.speed, 5); o.slide = 0;
+    o.anim = { k: "mob", t: this.t };
+    o.ev = { t: this.t, text: "Pigeons! Bread crumbs!" };
   }
   /** Who a Give goes to: someone trapped nearby first, else the nearest runner ahead, else behind. */
   giveTarget(r: Runner): Runner | null {
@@ -614,6 +695,10 @@ export class Race {
       else if (t.state === 2 && this.t - t.at > TILE_BACK) { t.state = 0; t.at = this.t; }
     }
     if (this.hazards.length) this.hazards = this.hazards.filter((h) => h.until > this.t);
+    if (this.throws.length) {
+      for (const th of this.throws) if (th.t1 <= this.t) this.landThrow(th);
+      this.throws = this.throws.filter((th) => th.t1 > this.t);
+    }
     for (const r of this.runners) {
       if (r.pushedBy < 0) continue;
       r.counterT -= dt;
@@ -652,7 +737,7 @@ export class Race {
   }
 
   private move(r: Runner, dt: number) {
-    for (const k of ["stun", "slide", "shield", "double", "boost", "stuck", "slip", "tow", "noBump", "hold", "launch", "floatT"] as const) r[k] = Math.max(0, r[k] - dt);
+    for (const k of ["stun", "slide", "shield", "double", "boost", "stuck", "slip", "tow", "noBump", "hold", "launch", "floatT", "mob"] as const) r[k] = Math.max(0, r[k] - dt);
     if (r.tow <= 0) r.towWith = -1;
     r.x += (r.lane * LANE_W - r.x) * Math.min(1, dt * 12);
     if (r.fall > 0) {
@@ -661,7 +746,7 @@ export class Race {
       return;
     }
     if (r.trapped > 0) { r.trapped += dt; return; }
-    const target = r.stuck > 0 ? 3.2 : this.runSpeed() * (r.tow > 0 ? 1.2 : 1) * (this.onBoost(r) ? 1.18 : 1) * (r.boost > 0 ? 1.35 : 1) * (r.launch > 0 ? 1.6 : 1);
+    const target = r.stuck > 0 ? 3.2 : this.runSpeed() * (r.tow > 0 ? 1.2 : 1) * (this.onBoost(r) ? 1.18 : 1) * (r.boost > 0 ? 1.35 : 1) * (r.launch > 0 ? 1.6 : 1) * (r.mob > 0 ? 0.5 : 1);
     if (r.hold > 0) r.speed = 0;
     else {
       if (r.pending !== null) { r.lane = r.pending; r.pending = null; }
@@ -694,6 +779,14 @@ export class Race {
     for (const h of this.hazards) {
       if (h.sec !== r.sec || (h.lane !== null && h.lane !== r.lane) || r.y > 0.3) continue;
       if (h.by === r.id && this.t - h.born < 1.5) continue;
+      // crumbs and puddles were thrown forward: they never get your duo partner
+      if ((h.kind === "crumbs" || h.kind === "puddle") && h.by !== r.id && r.team >= 0 && this.runners[h.by].team === r.team) continue;
+      if (h.kind === "crumbs" && r.mob <= 0) { if (r.shield > 0) { r.shield = 0; continue; } this.mobbed(r); continue; }
+      if (h.kind === "puddle" && r.slip <= 0) {
+        if (r.shield > 0) { r.shield = 0; continue; }
+        r.slip = 0.7; r.slide = 0; r.anim = { k: "slip", t: this.t }; r.ev = { t: this.t, text: "Splash! Slipping!" };
+        continue;
+      }
       if (!(r.d > h.d && before < h.d + h.len)) continue;
       if (h.kind === "goo" && r.stuck <= 0) {
         if (r.shield > 0) { r.shield = 0; continue; }
@@ -724,7 +817,7 @@ export class Race {
       }
       if (ob.lane !== r.lane || !(before < ob.d && r.d >= ob.d)) continue;
       if (ob.kind === "coin") { if (!ob.taken) ob.taken = []; if (!ob.taken[r.id] && r.y < 1.6) { ob.taken[r.id] = true; r.coins++; } continue; }
-      if (ob.kind === "box") { if (!ob.taken) ob.taken = []; if (!ob.taken[r.id] && !r.power) { ob.taken[r.id] = true; r.power = ob.item ?? POWERS[Math.floor(this.rnd() * POWERS.length)]; } continue; }
+      if (ob.kind === "box") { if (!ob.taken) ob.taken = []; if (!ob.taken[r.id] && !r.power) { ob.taken[r.id] = true; r.power = this.itemFor(ob, r); } continue; }
       const hit =
         ob.kind === "block" ? r.y < 1.25 :
         ob.kind === "low" ? r.y < 0.55 :
@@ -801,9 +894,19 @@ export class Race {
         // drop it when someone is close behind
         const behind = this.runners.some((o) => o !== r && !o.out && o.sec === r.sec && r.d - o.d > 2 && r.d - o.d < 14);
         if (behind || this.rnd() < dt * 0.3) this.usePower(r, null);
+      } else if (THROWS.includes(r.power)) {
+        if (this.throwTarget(r, r.power) && this.rnd() < 0.5 + r.skill * 0.5) this.usePower(r, null);
       } else {
         const t = this.giveTarget(r);
         this.usePower(r, t && (t.trapped > 0 || (r.power === "shield" && this.rnd() < 0.3 + r.skill * 0.2)) ? t : null);
+      }
+    }
+    // something thrown is landing on me: step aside
+    for (const th of this.throws) {
+      if (th.sec !== r.sec || th.lane !== r.lane || th.by === r.id) continue;
+      if (Math.abs(th.d - (r.d + r.speed * (th.t1 - this.t))) < 2.2 && this.rnd() < dt * (0.8 + r.skill * 4)) {
+        if (r.lane < 1 && this.rnd() < 0.5) this.right(r); else if (r.lane > -1) this.left(r); else this.right(r);
+        break;
       }
     }
     const look = 5 + r.skill * 8;

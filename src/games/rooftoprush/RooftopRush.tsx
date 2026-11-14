@@ -1,14 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DROPS, Race, Runner, Power } from "./engine";
+import { DROPS, THROWS, Race, Runner, Power } from "./engine";
+import { isMuted, isMusicOn, releaseMusic, requestMusic, setMusic, setMusicIntensity, setMusicTrack, setMuted, unlock } from "../shared/sfx";
+import { rooftopMusic, rrSfx } from "./audio";
 import { World } from "./world";
 import s from "./rooftoprush.module.css";
 
 const COLORS = ["#c8f53b", "#ff6b2c", "#9b6dd6", "#1fd1c1", "#ff7aa8", "#ffd166", "#5b8def", "#ef476f"];
 const NAMES = ["You", "Maya", "Leo", "Ana", "Kai", "Zed", "Rio", "Ivy"];
-const POWER_NAME: Record<Power, string> = { speed: "Speed Boost", shield: "Bubble Shield", sticky: "Sticky Grenade", ice: "Ice Rink", double: "Double Jump" };
-const POWER_COLOR: Record<Power, string> = { speed: "#ffd23a", shield: "#5fe3ff", sticky: "#5ed12f", ice: "#bfefff", double: "#ff7aa8" };
+const POWER_NAME: Record<Power, string> = { speed: "Speed Boost", shield: "Bubble Shield", sticky: "Sticky Grenade", ice: "Ice Rink", double: "Double Jump", bread: "Bread Bag", balloon: "Water Balloon" };
+const POWER_COLOR: Record<Power, string> = { speed: "#ffd23a", shield: "#5fe3ff", sticky: "#5ed12f", ice: "#bfefff", double: "#ff7aa8", bread: "#e0a54f", balloon: "#3fb6ff" };
 /** The same icons the power-ups have on the roofs, flat for the dock. */
 function PowerIcon({ p }: { p: Power }) {
   const c = POWER_COLOR[p];
@@ -18,6 +20,8 @@ function PowerIcon({ p }: { p: Power }) {
       {p === "shield" && <path d="M0 -19 L15 -13 L14 -2 C12 9 6 15 0 19 C-6 15 -12 9 -14 -2 L-15 -13 Z" fill={c} stroke="#fff" strokeWidth="2" />}
       {p === "double" && <g fill="none" stroke={c} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"><path d="M-12 -2 L0 -13 L12 -2" /><path d="M-12 11 L0 0 L12 11" /></g>}
       {p === "sticky" && <g><circle r="13" fill={c} /><circle cx="-5" cy="-5" r="3.5" fill="#b8f58a" /><circle cx="6" cy="4" r="2.5" fill="#b8f58a" /><circle cx="0" cy="-17" r="4" fill="none" stroke="#d0d4d8" strokeWidth="2" /></g>}
+      {p === "bread" && <g><path d="M-11 -6 L11 -6 L13 17 L-13 17 Z" fill="#c9a06a" stroke="#7a5a30" strokeWidth="1.5" /><path d="M-11 -6 L-5 -14 L5 -14 L11 -6" fill="#b48a55" /><rect x="-2" y="-21" width="16" height="9" rx="4.5" transform="rotate(-25 6 -16)" fill={c} /></g>}
+      {p === "balloon" && <g><ellipse cx="0" cy="-3" rx="13" ry="15" fill={c} /><path d="M-3 12 L3 12 L0 16 Z" fill={c} /><circle cx="-5" cy="-9" r="3.5" fill="#fff" opacity=".8" /><path d="M0 16 Q4 19 0 22" stroke="#9fb3bd" strokeWidth="1.5" fill="none" /></g>}
       {p === "ice" && <g><rect x="-13" y="-13" width="26" height="26" rx="5" fill={c} /><g stroke="#3aa7d8" strokeWidth="2.4" strokeLinecap="round"><path d="M0 -9 V9 M-8 -4.5 L8 4.5 M-8 4.5 L8 -4.5" /></g></g>}
     </svg>
   );
@@ -26,7 +30,7 @@ function PowerIcon({ p }: { p: Power }) {
 type Hud = {
   dist: number; place: number; of: number; coins: number; power: Power | null; target: string | null; targetTrapped: boolean;
   trapped: boolean; wriggle: number; out: boolean; flock: number; board: { name: string; color: string; out: boolean; trapped: boolean; shield: boolean; team: number }[];
-  feed: { text: string; color: string; age: number }[]; reach: string | null; mate: string | null; pushedBy: string | null; counterT: number; grabbing: string | null; grabbedBy: string | null; breakTaps: number; team: number; turn: "L" | "R" | null; ev: string | null; over: boolean; sport: number; t: number; fallen: boolean;
+  feed: { text: string; color: string; age: number }[]; throwAt: string | null; incoming: boolean; watching: string | null; reach: string | null; mate: string | null; pushedBy: string | null; counterT: number; grabbing: string | null; grabbedBy: string | null; breakTaps: number; team: number; turn: "L" | "R" | null; ev: string | null; over: boolean; sport: number; t: number; fallen: boolean;
 };
 
 /** One action key for everything you do to another runner: counter a push, boost your teammate, or push. */
@@ -50,6 +54,7 @@ export default function RooftopRush() {
   const raf = useRef(0);
 
   const start = useCallback(() => {
+    unlock();
     const seed = (Math.random() * 1e9) | 0;
     const r = new Race({ seed, runners, names: NAMES.slice(0, runners), colors: COLORS.slice(0, runners), youIndex: 0, duos });
     race.current = r;
@@ -59,10 +64,20 @@ export default function RooftopRush() {
     setCount(3);
   }, [runners, duos]);
 
+  // own music while the game is open
+  const [snd, setSnd] = useState({ sfx: false, music: false });
+  useEffect(() => {
+    setSnd({ sfx: !isMuted(), music: isMusicOn() });
+    setMusicTrack(rooftopMusic);
+    requestMusic();
+    return () => { setMusicTrack(null); releaseMusic(); };
+  }, []);
+
   // countdown
   useEffect(() => {
     if (phase !== "count") return;
-    if (count <= 0) { setPhase("run"); return; }
+    if (count <= 0) { rrSfx.go(); setPhase("run"); return; }
+    rrSfx.count();
     const id = setTimeout(() => setCount((c) => c - 1), 750);
     return () => clearTimeout(id);
   }, [phase, count]);
@@ -71,6 +86,46 @@ export default function RooftopRush() {
   useEffect(() => {
     if (phase !== "count" && phase !== "run" && phase !== "done") return;
     let last = performance.now(), hudAt = 0;
+    // sound effects from what changed since the last frame (yours, plus throws landing near you and the flock)
+    const prev = { y: 0, coins: 0, power: null as Power | null, anim: -1, fall: 0, trapped: 0, out: false, slide: 0, floatT: 0, mob: 0, throws: [] as Race["throws"] };
+    let flapAt = 0, ended = false;
+    const sounds = (r: Race) => {
+      const me = r.runners[0];
+      if (me.y > 0.02 && prev.y <= 0.02 && me.fall <= 0) rrSfx.jump();
+      if (me.floatT > 0.9 && prev.floatT <= 0) rrSfx.doubleJump();
+      if (me.y <= 0.001 && prev.y > 0.4 && me.fall <= 0) rrSfx.land();
+      if (me.slide > 0.4 && prev.slide <= 0) rrSfx.slide();
+      if (me.coins > prev.coins) rrSfx.coin();
+      if (me.power && !prev.power) rrSfx.pickup();
+      if (!me.power && prev.power) rrSfx.use(prev.power);
+      if (me.anim && me.anim.t !== prev.anim) {
+        const k = me.anim.k;
+        if (k === "down") rrSfx.crash();
+        else if (k === "bumped" || k === "trip") rrSfx.push();
+        else if (k === "push") rrSfx.push();
+        else if (k === "elbow") rrSfx.counter();
+        else if (k === "slip") rrSfx.slip();
+        else if (k === "stuck") rrSfx.goo();
+        else if (k === "shove") rrSfx.boostMate();
+        else if (k === "launch") rrSfx.boostMate();
+      }
+      if (me.mob > 0 && prev.mob <= 0) rrSfx.crumbs();
+      if (me.fall > 0 && prev.fall <= 0) rrSfx.fall();
+      if (me.trapped > 0 && prev.trapped <= 0) rrSfx.trapped();
+      if (me.trapped <= 0 && prev.trapped > 0 && !me.out) rrSfx.freed();
+      if (me.out && !prev.out) rrSfx.caught();
+      for (const th of prev.throws) {
+        if (r.throws.includes(th)) continue;
+        const dist = Math.abs(r.course.sections[th.sec].start + th.d - r.S(me));
+        if (dist < 40) (th.kind === "balloon" ? rrSfx.splash : rrSfx.crumbs)(Math.max(0.2, 1 - dist / 40));
+      }
+      // the flock: wing flaps and coos, busier and louder the closer it is
+      const gap = r.S(me) - r.chase;
+      const near = me.out ? 0 : Math.max(0, Math.min(1, 1 - gap / 28));
+      if (near > 0 && r.t > flapAt) { rrSfx.flap(0.25 + near * 0.75); if (Math.random() < 0.08 + near * 0.12) rrSfx.coo(0.3 + near * 0.6); flapAt = r.t + 0.32 - near * 0.24; }
+      setMusicIntensity(me.out ? 0.3 : Math.max(0, Math.min(1, 1 - gap / 40)));
+      Object.assign(prev, { y: me.y, coins: me.coins, power: me.power, anim: me.anim?.t ?? -1, fall: me.fall, trapped: me.trapped, out: me.out, slide: me.slide, floatT: me.floatT, mob: me.mob, throws: [...r.throws] });
+    };
     const loop = (now: number) => {
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
@@ -81,6 +136,7 @@ export default function RooftopRush() {
         let left = dt;
         while (left > 1e-4) { const h = Math.min(1 / 60, left); r.step(h); left -= h; }
       }
+      if (phase === "run") sounds(r);
       const W = el.clientWidth, H = el.clientHeight;
       w.update(phase === "run" ? dt : 0.001, W, H);
       // name tags
@@ -105,13 +161,21 @@ export default function RooftopRush() {
           target: tgt?.name ?? null, targetTrapped: !!tgt && tgt.trapped > 0, trapped: me.trapped > 0, wriggle: me.wriggle, out: me.out,
           flock: Math.max(0, Math.round(r.S(me) - r.chase)),
           board: [...r.runners].sort((a, b) => a.place - b.place).map((x) => ({ name: x.name, color: x.color, out: x.out, trapped: x.trapped > 0, shield: x.shield > 0, team: x.team })),
-          feed: r.feed.filter((f) => r.t - f.t < 3.5 && (!/ bumped /.test(f.text) || f.text.includes("You"))).slice(-3).map((f) => ({ text: f.text, color: f.color, age: r.t - f.t })),
+          feed: r.feed.filter((f) => r.t - f.t < 3.5 && (!/ bumped /.test(f.text) || f.text.includes("You"))).slice(-3).map((f) => ({ text: f.text.replace(/^You was /, "You were ").replace(/^You is /, "You are "), color: f.color, age: r.t - f.t })),
           turn: !me.turned && me.d > s0.len - 16 && me.d < s0.len + 1 ? s0.turn : null,
+          throwAt: me.power && THROWS.includes(me.power) ? r.throwTarget(me, me.power)?.name ?? null : null,
+          incoming: r.throws.some((th) => th.by !== 0 && th.sec === me.sec && th.lane === me.lane && Math.abs(th.d - (me.d + me.speed * (th.t1 - r.t))) < 2.2),
+          watching: me.out && !r.over && r.t - me.outAt > 1.9 ? (r.runners.find((o) => !o.out && me.team >= 0 && o.team === me.team) ?? [...r.runners].filter((o) => !o.out).sort((a, b) => r.S(b) - r.S(a))[0])?.name ?? null : null,
           reach: r.pushReach(me)?.name ?? null, pushedBy: me.pushedBy >= 0 ? r.runners[me.pushedBy].name : null, counterT: me.counterT, mate: r.boostReach(me)?.name ?? null, team: me.team, grabbing: me.grabbing >= 0 ? r.runners[me.grabbing].name : null,
           grabbedBy: me.grabbedBy >= 0 ? r.runners[me.grabbedBy].name : null, breakTaps: me.breakTaps,
           ev: me.ev && r.t - me.ev.t < 1.4 ? me.ev.text : null, over: r.over, sport: me.sport, t: r.t, fallen: me.fall > 0,
         });
-        if ((me.out || r.over) && phase === "run") setTimeout(() => setPhase("done"), me.out && !r.over ? 1400 : 600);
+        if (r.over && phase === "run" && !ended) {
+          ended = true;
+          setTimeout(() => setPhase("done"), 900);
+          const won = me.place === 1 || (me.team >= 0 && r.runners.some((x) => !x.out && x.team === me.team));
+          (won ? rrSfx.win : rrSfx.lose)();
+        }
       }
       raf.current = requestAnimationFrame(loop);
     };
@@ -206,6 +270,13 @@ export default function RooftopRush() {
               <div key={i + f.text} className={s.toast} style={{ opacity: Math.min(1, 3.5 - f.age) }}><i style={{ background: f.color }} />{f.text}</div>
             ))}
           </div>
+          {hud.incoming && !hud.out && <div className={s.incoming}>Incoming! Change lane</div>}
+          {hud.out && hud.watching && (
+            <div className={s.watch}>
+              <span><small>CAUGHT BY THE FLOCK</small>Watching {hud.watching}</span>
+              <button type="button" onClick={() => setPhase("done")}>Results</button>
+            </div>
+          )}
           {hud.turn && !hud.out && <div className={s.turn}>{hud.turn === "L" ? "⬅ Turn left" : "Turn right ➡"}</div>}
           {hud.ev && !hud.trapped && !hud.out && <div className={s.ev}>{hud.ev}</div>}
           {hud.trapped && !hud.out && (
@@ -243,12 +314,17 @@ export default function RooftopRush() {
               {hud.power && DROPS.includes(hud.power) && (
                 <button type="button" key={"d" + hud.power} className={`${s.pwChip} ${s.pwDrop}`} onClick={self}>Drop ⬇ <kbd className={s.kbd}>E</kbd></button>
               )}
-              {hud.power && !DROPS.includes(hud.power) && hud.target && (
+              {hud.power && THROWS.includes(hud.power) && (
+                <button type="button" key={"t" + hud.power} className={`${s.pwChip} ${s.pwThrow}`} onClick={self}>
+                  {hud.throwAt ? `Throw at ${hud.throwAt}` : "Throw ahead"} <kbd className={s.kbd}>E</kbd>
+                </button>
+              )}
+              {hud.power && !DROPS.includes(hud.power) && !THROWS.includes(hud.power) && hud.target && (
                 <button type="button" key={"g" + hud.power} className={`${s.pwChip} ${s.pwGive}`} onClick={give}>
                   {hud.targetTrapped ? `Free ${hud.target}` : `Give ${hud.target}`} <kbd className={s.kbd}>R</kbd>
                 </button>
               )}
-              {hud.power && !DROPS.includes(hud.power) && (
+              {hud.power && !DROPS.includes(hud.power) && !THROWS.includes(hud.power) && (
                 <button type="button" key={"u" + hud.power} className={s.pwChip} onClick={self}>Use <kbd className={s.kbd}>E</kbd></button>
               )}
               <span className={`${s.pwSlot} ${hud.power ? s.pwFull : ""}`} title={hud.power ? POWER_NAME[hud.power] : "Run through a power-up"}>
@@ -276,11 +352,16 @@ export default function RooftopRush() {
               <button type="button" key={n} className={runners === n ? s.on : ""} onClick={() => setRunners(n)}>{n}</button>
             ))}
           </div>
+          <div className={s.label}>Sound</div>
+          <div className={s.chips}>
+            <button type="button" className={snd.sfx ? s.on : ""} onClick={() => { unlock(); setMuted(snd.sfx); setSnd({ ...snd, sfx: !snd.sfx }); }}>Effects {snd.sfx ? "on" : "off"}</button>
+            <button type="button" className={snd.music ? s.on : ""} onClick={() => { unlock(); setMusic(!snd.music); setSnd({ ...snd, music: !snd.music }); }}>Music {snd.music ? "on" : "off"}</button>
+          </div>
           <p className={s.note}>Empty seats are played by Hops. Online play comes after the playtest.</p>
           <ul className={s.keys}>
             <li><b>Phone</b> swipe left/right to change lane and to turn at corners, up to jump, down to slide</li>
             <li><b>Keyboard</b> ← → / A D move and turn · ↑ / W / Space jump · ↓ / S / Shift slide · Q push, boost or counter · E use power-up · R give it</li>
-            <li><b>Power-ups</b> Speed, Shield and Double Jump: use on yourself or give. Sticky Grenade and Ice Rink: drop behind you to trip whoever follows.</li>
+            <li><b>Power-ups</b> Speed, Shield and Double Jump: use on yourself or give. Sticky Grenade and Ice Rink: drop behind you to trip whoever follows. Bread Bag and Water Balloon: throw at someone up ahead (a red ring shows where it lands, so they can dodge). Bread brings the pigeons down on whoever it hits; a balloon knocks them off balance. Throwing slows you down, and the crumbs or puddle stay on the roof in front of you. Boxes near the back of the race hold more throwables.</li>
             <li><b>Duos</b> you and your teammate pass through each other. Get right behind them and Boost to launch them into a long leap ahead. Pushes and bumps never hit your teammate (but goo and ice they drop do). The last team still running wins.</li>
             <li><b>Push</b> next to or right behind someone, push them off balance (into an obstacle if one is there). Pushed? Counter in time and they fall instead.</li>
           </ul>
