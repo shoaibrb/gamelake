@@ -753,6 +753,15 @@
   color: var(--ink);
   box-shadow: none;
 }
+/* upright, the bar gets a little room under the status bar (the clock and the island) instead of touching it */
+@media (orientation: portrait) {
+  .playerFull {
+    padding-top: calc(env(safe-area-inset-top) + 8px);
+  }
+  .fullBtnOn {
+    top: calc(16px + env(safe-area-inset-top));
+  }
+}
 .stage {
   position: relative;
   aspect-ratio: 16 / 10;

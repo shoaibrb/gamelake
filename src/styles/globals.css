@@ -443,8 +443,10 @@ html[data-app] [data-app-hide] {
   html.gl-full [data-player] > [data-gl-frame] {
     min-height: 100%;
   }
-  html.gl-full [data-player] > [data-gl-frame] > :nth-child(2) {
-    margin-top: auto;
+  /* the free space goes above and below the game in equal parts (Hops' line may be folded away, so the space
+     hangs off the top row rather than off whatever comes after it) */
+  html.gl-full [data-player] > [data-gl-frame] > :first-child {
+    margin-bottom: auto;
   }
   html.gl-full [data-player] > [data-gl-frame] > [class*="minesweeper_footerRow"] {
     margin-bottom: auto;
