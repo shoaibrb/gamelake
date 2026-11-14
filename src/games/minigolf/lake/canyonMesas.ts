@@ -31,8 +31,6 @@ export type Plan = {
   ramps?: { pts: [number, number, number][]; w: number }[];
   /** A sloped table: centre line [x, y, height in units], plan width. */
   slopes?: { pts: [number, number, number][]; w: number }[];
-  /** Rolling ground: one straight, square-cornered field whose centre line rises and falls ([x, y, height in units]). */
-  hills?: { pts: [number, number, number][]; w: number }[];
   drops?: [number, number, number, number][];
   posts?: Pt[];
   rocks?: [number, number, number][];
@@ -313,14 +311,6 @@ export function place(pl: Plan, i: number, ring: Ring = RING, prefix = "c", cell
       };
       return { pts: [pt(ax, ay, ha), pt(bx, by, hb), pt(bx + ux, by + uy, hb)], w: r6(sl.w * K), box: 0.5 };
     }),
-    ...(pl.hills ?? []).map((hl) => ({
-      pts: hl.pts.map(([x, y, hz]): [number, number, number] => {
-        const q = at(x, y);
-        return [q.x, q.y, r6(rg.base + hz)];
-      }),
-      w: r6(hl.w * K),
-      box: 0.02,
-    })),
   ];
   const rect = ([x0, y0, x1, y1]: [number, number, number, number]) => {
     const c = at((x0 + x1) / 2, (y0 + y1) / 2);
