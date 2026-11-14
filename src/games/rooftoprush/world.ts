@@ -202,6 +202,7 @@ export class World {
     const roof = new THREE.Mesh(new THREE.BoxGeometry(w, 0.3, l), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.92 }));
     roof.position.set((x0 + x1) / 2, -0.15, -(d0 + d1) / 2);
     roof.receiveShadow = true;
+    roof.name = "roof";
     G.add(roof);
     // a whole number of window tiles along every face (never a window cut in half at a corner)
     const face = (len: number) => {
@@ -214,22 +215,24 @@ export class World {
     const body = new THREE.Mesh(new THREE.BoxGeometry(w, 32, l), [fm, fm, this.std("#6b5048"), this.std("#6b5048"), fe, fe]);
     body.position.set((x0 + x1) / 2, -16.3, -(d0 + d1) / 2);
     body.receiveShadow = true;
+    body.name = "building";
     G.add(body);
     // cornice
-    this.box(G, w + 0.3, 0.3, l + 0.3, this.std("#d9cbb8", 0.8), (x0 + x1) / 2, -0.5, -(d0 + d1) / 2, false);
+    this.box(G, w + 0.3, 0.3, l + 0.3, this.std("#d9cbb8", 0.8), (x0 + x1) / 2, -0.5, -(d0 + d1) / 2, false).name = "cornice";
   }
   private parapet(G: THREE.Group, x: number, d0: number, d1: number) {
     const l = d1 - d0;
-    this.box(G, 0.32, 0.7, l, this.std("#a5523c", 0.9), x, 0.35, -(d0 + d1) / 2);
-    this.box(G, 0.44, 0.1, l + 0.1, this.std("#d9cbb8", 0.8), x, 0.75, -(d0 + d1) / 2);
+    this.box(G, 0.32, 0.7, l, this.std("#a5523c", 0.9), x, 0.35, -(d0 + d1) / 2).name = "parapet";
+    this.box(G, 0.44, 0.1, l + 0.1, this.std("#d9cbb8", 0.8), x, 0.75, -(d0 + d1) / 2).name = "parapet_cap";
   }
   private parapetX(G: THREE.Group, x0: number, x1: number, d: number) {
-    this.box(G, x1 - x0, 0.7, 0.32, this.std("#a5523c", 0.9), (x0 + x1) / 2, 0.35, -d);
-    this.box(G, x1 - x0 + 0.1, 0.1, 0.44, this.std("#d9cbb8", 0.8), (x0 + x1) / 2, 0.75, -d);
+    this.box(G, x1 - x0, 0.7, 0.32, this.std("#a5523c", 0.9), (x0 + x1) / 2, 0.35, -d).name = "parapet";
+    this.box(G, x1 - x0 + 0.1, 0.1, 0.44, this.std("#d9cbb8", 0.8), (x0 + x1) / 2, 0.75, -d).name = "parapet_cap";
   }
 
   buildSection(s: Section) {
     const G = new THREE.Group();
+    G.name = `section_${s.i}`;
     G.position.set(s.x, 0, s.z);
     G.rotation.y = headingYaw(s.h);
     const half = ROOF_W / 2;
@@ -245,7 +248,9 @@ export class World {
       if (s.forkA !== undefined && a < s.forkB! && b > s.forkA) {
         // the roof splits into two branches that bend apart over the street and meet again
         if (s.forkA > a) { this.slab(G, -half, half, a, s.forkA, wall); this.parapet(G, -half + 0.16, a, s.forkA); this.parapet(G, half - 0.16, a, s.forkA); }
+        const f0 = G.children.length;
         this.forkBranches(G, s, wall);
+        for (const c of G.children.slice(f0)) if (!c.name) c.name = "fork";
         if (s.forkB! < b) { this.slab(G, -half, half, s.forkB!, b, wall + 2); this.parapet(G, -half + 0.16, s.forkB!, b); this.parapet(G, half - 0.16, s.forkB!, b); }
         continue;
       } else {
@@ -287,6 +292,7 @@ export class World {
         for (const fx of [-0.5, -0.25, 0, 0.25, 0.5]) for (const fd of [-0.1, 0.25, 0.5, 0.75, 1.1]) pts.push([x + fx * (w + 3.6), dd + fd * l]);
         if (pts.some(([px, pd]) => this.onTrack(s.i, ...this.toWorld(s, px, pd), 1.2))) continue;
         const N = new THREE.Group();
+        N.name = near ? "neighbour" : "neighbour_far";
         N.position.y = -drop;
         G.add(N);
         this.slab(N, x - w / 2, x + w / 2, dd, dd + l, Math.floor(rnd() * 8));
@@ -453,6 +459,7 @@ export class World {
 
   private tank(G: THREE.Object3D, x: number, z: number) {
     const T = new THREE.Group();
+    T.name = "water_tank";
     T.position.set(x, 0, z);
     G.add(T);
     this.cyl(T, 1.4, 1.4, 2.6, 18, this.std("#8a5a3a", 0.8), 0, 4, 0);
@@ -462,6 +469,7 @@ export class World {
   }
   private ac(G: THREE.Object3D, x: number, z: number, y: number) {
     const A = new THREE.Group();
+    A.name = "ac_unit";
     A.position.set(x, y, z);
     G.add(A);
     this.box(A, 1.7, 1.05, 1.3, this.std("#b9c0c7", 0.35, 0.7), 0, 0.6, 0);
@@ -471,6 +479,11 @@ export class World {
     return A;
   }
   private obstacle(G: THREE.Group, s: Section, ob: Section["obs"][number]) {
+    const n0 = G.children.length;
+    this.obstacleMesh(G, s, ob);
+    for (const c of G.children.slice(n0)) if (!c.name) c.name = `obstacle_${ob.kind}${ob.kind === "block" ? "_" + ["ac", "chimney", "stair_hut"][ob.skin ?? 0] : ""}`;
+  }
+  private obstacleMesh(G: THREE.Group, s: Section, ob: Section["obs"][number]) {
     const x = ob.lane * LANE_W + forkBend(s, ob.d, ob.lane === -1), z = -ob.d;
     // on a fork branch the obstacle turns with the bend, so its ends never poke into the branch's walls
     const turnWith = (o: THREE.Object3D) => {
