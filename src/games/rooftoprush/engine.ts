@@ -13,6 +13,8 @@ export type ObKind = "block" | "low" | "high" | "net" | "gap" | "coin" | "box" |
 export type Ob = { kind: ObKind; d: number; lane: number; len?: number; plank?: boolean; taken?: boolean[]; skin?: number; item?: Power };
 /** A floor tile on a shortcut: some crumble a moment after someone steps on them (which ones changes every run). */
 export type Tile = { d: number; crumble: boolean; state: 0 | 1 | 2; at: number };
+/** Seconds before a fallen tile slides back into place. */
+export const TILE_BACK = 2.6;
 export type Section = {
   i: number;
   x: number;
@@ -79,6 +81,9 @@ export type Runner = {
   boost: number;
   stuck: number;
   slip: number;
+  /** Duos: team number (-1 in solo). Launched by a teammate: seconds of the big boost left. */
+  team: number;
+  launch: number;
   tow: number;
   towWith: number;
   noBump: number;
@@ -164,7 +169,11 @@ export class Course {
       sec.forkB = len - 14;
       // the shortcut's floor: a tile every 2.4 m, about a third of them crumble (different ones every run)
       sec.tiles = [];
-      for (let td = sec.forkA + 6; td < sec.forkB - 6; td += 2.4) sec.tiles.push({ d: td, crumble: r() < 0.32, state: 0, at: 0 });
+      for (let td = sec.forkA + 6; td < sec.forkB - 6; td += 2.4) {
+        const prev = sec.tiles[sec.tiles.length - 1];
+        // never two loose tiles in a row, so one jump always clears a hole
+        sec.tiles.push({ d: td, crumble: !prev?.crumble && r() < 0.4, state: 0, at: 0 });
+      }
     }
     let d = i === 0 ? 26 : 12;
     while (d < len - 12) {
@@ -253,7 +262,7 @@ export class Course {
 }
 export const headingYaw = (h: Heading) => [0, -Math.PI / 2, Math.PI, Math.PI / 2][h];
 
-export type RaceOpts = { seed: number; runners: number; names: string[]; colors: string[]; youIndex: number; skills?: number[] };
+export type RaceOpts = { seed: number; runners: number; names: string[]; colors: string[]; youIndex: number; skills?: number[]; duos?: boolean };
 export type Feed = { t: number; text: string; color: string };
 
 export class Race {
@@ -273,7 +282,7 @@ export class Race {
       this.runners.push({
         id: i, name: o.names[i], color: o.colors[i], bot: i !== o.youIndex, skill: o.skills?.[i] ?? 0.6 + this.rnd() * 0.35,
         sec: 0, d: 8 - row * 3.2, lane: (i % 3) - 1, x: ((i % 3) - 1) * LANE_W, y: 0, vy: 0, slide: 0, stun: 0, fall: 0, trapped: 0,
-        wriggle: 0, turned: false, out: false, outAt: 0, speed: BASE_SPEED, coins: 0, sport: 0, power: null, shield: 0, double: 0, jumps: 0, boost: 0, stuck: 0, slip: 0,
+        wriggle: 0, turned: false, out: false, outAt: 0, speed: BASE_SPEED, coins: 0, sport: 0, power: null, shield: 0, double: 0, jumps: 0, boost: 0, stuck: 0, slip: 0, team: o.duos ? Math.floor(i / 2) : -1, launch: 0,
         tow: 0, towWith: -1, noBump: 0, place: i + 1, bumped: 0, ev: null, hold: 0, pending: null, anim: null, push: 0, straight: false, fallFrom: null, grabbing: -1, grabbedBy: -1, grabT: 0, breakTaps: 0,
       });
     }
@@ -320,6 +329,7 @@ export class Race {
     for (const o of this.runners) {
       if (o === r || o.out || o.fall > 0 || o.sec !== r.sec || o.lane !== nl || Math.abs(o.d - r.d) > 1.1) continue;
       if (o.noBump > 0 && o.towWith === r.id) continue;
+      if (r.team >= 0 && o.team === r.team) continue; // teammates pass by each other
       this.bump(r, o, dir);
     }
     r.lane = nl;
@@ -388,6 +398,34 @@ export class Race {
     if (r.slip > 0 || r.hold > 0) return;
     r.slide = 0.5;
   }
+  // ---- duos: boost your teammate ----
+  /** Your teammate just ahead of you (same or next lane, both on the ground): you can launch them. */
+  boostReach(r: Runner): Runner | null {
+    if (r.team < 0 || r.out || r.fall > 0 || r.trapped > 0 || r.hold > 0 || r.y > 0.3 || r.grabbedBy >= 0 || r.grabbing >= 0) return null;
+    for (const o of this.runners) {
+      if (o === r || o.team !== r.team || o.out || o.fall > 0 || o.trapped > 0 || o.sec !== r.sec || o.y > 0.3 || o.launch > 0) continue;
+      const dd = o.d - r.d;
+      if (dd > -0.2 && dd < 3.2 && Math.abs(o.lane - r.lane) <= 1) return o;
+    }
+    return null;
+  }
+  /** A two-handed shove that throws your teammate into a long, fast leap. */
+  boostMate(r: Runner) {
+    const o = this.boostReach(r);
+    if (!o) return;
+    o.vy = 9.2;
+    o.y = Math.max(o.y, 0.01);
+    o.jumps = 2;
+    o.launch = 1.6;
+    o.speed = Math.max(o.speed, this.runSpeed() * 1.5);
+    o.anim = { k: "launch", t: this.t };
+    r.anim = { k: "shove", t: this.t };
+    r.speed *= 0.85;
+    r.sport += 25;
+    o.ev = { t: this.t, text: `${r.name} launched you!` };
+    this.log(`${r.name} launched ${o.name}`, r.color);
+  }
+
   // ---- grab ----
   /** Who is close enough to grab: level with you (just ahead, or beside you in the next lane). */
   grabReach(r: Runner): Runner | null {
@@ -398,6 +436,7 @@ export class Race {
       const dd = o.d - r.d, dl = Math.abs(o.lane - r.lane);
       if (dl > 1 || dd < -0.4 || dd > 1.6) continue;
       if (this.inForkGirder(r) && (o.lane === -1) !== (r.lane === -1)) continue;
+      if (r.team >= 0 && o.team === r.team) continue;
       const dist = Math.abs(dd) + dl;
       if (dist < bd) { bd = dist; best = o; }
     }
@@ -491,7 +530,10 @@ export class Race {
     const lead = Math.max(...live.map((r) => this.S(r)));
     this.course.ensure(lead);
     this.chase += this.chaseSpeed() * dt;
-    for (const s of this.course.sections) if (s.tiles) for (const t of s.tiles) if (t.state === 1 && this.t - t.at > 0.22) t.state = 2;
+    for (const s of this.course.sections) if (s.tiles) for (const t of s.tiles) {
+      if (t.state === 1 && this.t - t.at > 0.22) { t.state = 2; t.at = this.t; }
+      else if (t.state === 2 && this.t - t.at > TILE_BACK) { t.state = 0; t.at = this.t; }
+    }
     if (this.hazards.length) this.hazards = this.hazards.filter((h) => h.until > this.t);
     // never further than 45 m behind the last runner, so the chase is always on
     const last = Math.min(...live.map((r) => this.S(r)));
@@ -519,11 +561,12 @@ export class Race {
     order.forEach((r, i) => (r.place = i + 1));
     const outs = this.runners.filter((r) => r.out).sort((a, b) => b.outAt - a.outAt);
     outs.forEach((r, i) => (r.place = order.length + i + 1));
-    if (order.length <= 1) this.over = true;
+    const teams = new Set(order.map((x) => (x.team >= 0 ? x.team : 100 + x.id)));
+    if (order.length <= 1 || teams.size <= 1) this.over = true;
   }
 
   private move(r: Runner, dt: number) {
-    for (const k of ["stun", "slide", "shield", "double", "boost", "stuck", "slip", "tow", "noBump", "hold"] as const) r[k] = Math.max(0, r[k] - dt);
+    for (const k of ["stun", "slide", "shield", "double", "boost", "stuck", "slip", "tow", "noBump", "hold", "launch"] as const) r[k] = Math.max(0, r[k] - dt);
     if (r.tow <= 0) r.towWith = -1;
     r.x += (r.lane * LANE_W - r.x) * Math.min(1, dt * 12);
     if (r.fall > 0) {
@@ -532,7 +575,7 @@ export class Race {
       return;
     }
     if (r.trapped > 0) { r.trapped += dt; return; }
-    const target = r.stuck > 0 ? 3.2 : this.runSpeed() * (r.tow > 0 ? 1.2 : 1) * (this.onBoost(r) ? 1.18 : 1) * (r.boost > 0 ? 1.35 : 1);
+    const target = r.stuck > 0 ? 3.2 : this.runSpeed() * (r.tow > 0 ? 1.2 : 1) * (this.onBoost(r) ? 1.18 : 1) * (r.boost > 0 ? 1.35 : 1) * (r.launch > 0 ? 1.6 : 1);
     if (r.hold > 0) r.speed = 0;
     else {
       if (r.pending !== null) { r.lane = r.pending; r.pending = null; }
@@ -579,7 +622,7 @@ export class Race {
     if (s.tiles && r.lane === -1 && this.inForkGirder(r) && r.y < 0.2) {
       const tile = s.tiles.find((t) => r.d >= t.d && r.d < t.d + 2.4);
       if (tile) {
-        if (tile.state === 2) { this.dropOff(r, "fell through the floor", tile.d + 2.4 + 1.2); return; }
+        if (tile.state === 2) { const last = s.tiles[s.tiles.length - 1]; this.dropOff(r, "fell through the floor", last.d + 2.4 + 1); return; }
         if (tile.crumble && tile.state === 0) { tile.state = 1; tile.at = this.t; }
       }
     }
@@ -663,6 +706,7 @@ export class Race {
     if (r.grabbing >= 0) { if (this.rnd() < dt * 0.4) this.releaseGrab(r); return; }
     if (r.fall > 0 || r.hold > 0 || r.stun > 0.3) return;
     if (this.t > 8 && this.rnd() < dt * 0.35 * (1.1 - r.skill)) { const o = this.grabReach(r); if (o) this.grab(r); }
+    if (r.team >= 0 && this.rnd() < dt * 0.8) { const m = this.boostReach(r); if (m) this.boostMate(m === r ? r : r); }
     const s = this.course.sections[r.sec];
     if (!r.turned && r.d > s.len - 5 && this.rnd() < dt * (5 + r.skill * 12)) { if (this.rnd() < 0.02 + (1 - r.skill) * 0.08) r.turned = false; else r.turned = true; }
     if (r.power && this.rnd() < dt * 0.25) {

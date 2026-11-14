@@ -67,3 +67,9 @@
 .grabOn { background: #20414f; border: 2px solid #ff6b2c; }
 @keyframes pop { from { transform: scale(.7); opacity: 0; } }
 .dockBtns .dropBtn { flex: 1; background: #ff6b2c; color: #fff; }
+.boostBtn { background: #c8f53b; color: #0a1f2b; }
+.bigPop { position: absolute; top: 30%; left: 50%; transform: translateX(-50%); padding: 10px 22px; border-radius: 16px; background: #ff6b2c; color: #fff; font-family: var(--font-display, system-ui); font-weight: 900; font-size: 28px; letter-spacing: 1px; pointer-events: none; animation: popIn .25s ease-out; box-shadow: 0 8px 24px rgba(0,0,0,.35); display: flex; flex-direction: column; align-items: center; }
+.bigPop small { font-size: 12px; letter-spacing: 0; font-weight: 800; opacity: .9; }
+@keyframes popIn { from { transform: translateX(-50%) scale(1.6); opacity: 0; } }
+.teamTag { font-style: normal; font-size: 9.5px; font-weight: 900; background: #20414f; color: #cfe0e6; border-radius: 4px; padding: 0 4px; }
+.teamMine { background: #c8f53b; color: #0a1f2b; }

@@ -280,69 +280,107 @@ export class World {
     this.built.set(s.i, G);
   }
 
-  /** Fork: a wide safe roof bending right and a narrow shortcut of loose tiles bending left, both built in
-   *  2 m pieces that follow the bend (the engine shifts runners by the same `forkBend`). */
-  private forkBranches(G: THREE.Group, s: Section, wall: number) {
-    const A = s.forkA!, B = s.forkB!, step = 2;
-    const fm = (k: number) => {
-      const ft = this.facades[k % this.facades.length].clone();
-      ft.needsUpdate = true;
-      ft.repeat.set(0.4, 32 / 5.2);
-      return new THREE.MeshStandardMaterial({ map: ft, roughness: 0.85 });
-    };
-    const safeWall = fm(wall + 1), shortWall = fm(wall + 3), roofM = new THREE.MeshStandardMaterial({ map: this.tar, roughness: 0.92 });
-    const rail = this.std("#d9cbb8", 0.8), brick = this.std("#a5523c", 0.9);
-    for (let d = A; d < B; d += step) {
-      const l = Math.min(step, B - d), dm = d + l / 2;
-      for (const left of [false, true]) {
-        const bend = forkBend(s, dm, left), slope = (forkBend(s, dm + 0.5, left) - forkBend(s, dm - 0.5, left)) / 1;
-        const cx = (left ? -LANE_W : LANE_W * 0.5) + bend, w = left ? 2.5 : 4.9;
-        const P = new THREE.Group();
-        P.position.set(cx, 0, -dm);
-        P.rotation.y = -Math.atan(slope);
-        G.add(P);
-        const body = new THREE.Mesh(new THREE.BoxGeometry(w, 32, l + 0.25), left ? shortWall : safeWall);
-        body.position.y = -16.3;
-        body.receiveShadow = true;
-        P.add(body);
-        if (!left) {
-          const roof = new THREE.Mesh(new THREE.BoxGeometry(w, 0.3, l + 0.25), roofM);
-          roof.position.y = -0.15;
-          roof.receiveShadow = true;
-          P.add(roof);
-        }
-        for (const e of [-1, 1]) {
-          this.box(P, 0.26, left ? 0.35 : 0.7, l + 0.25, brick, e * (w / 2 - 0.13), left ? 0.17 : 0.35, 0);
-          this.box(P, 0.36, 0.08, l + 0.3, rail, e * (w / 2 - 0.13), left ? 0.38 : 0.74, 0);
-        }
-      }
+  /** A smooth strip between two lines of points (roofs, walls, parapet tops), UVs along its length. */
+  private strip(G: THREE.Object3D, a: THREE.Vector3[], b: THREE.Vector3[], m: THREE.Material, uLen: number, vLen: number, shadow = true) {
+    const pos: number[] = [], uv: number[] = [], idx: number[] = [];
+    let run = 0;
+    for (let i = 0; i < a.length; i++) {
+      if (i) run += a[i].distanceTo(a[i - 1]);
+      const span = a[i].distanceTo(b[i]);
+      pos.push(a[i].x, a[i].y, a[i].z, b[i].x, b[i].y, b[i].z);
+      uv.push(run / uLen, 0, run / uLen, span / vLen);
+      if (i) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); }
     }
-    // the shortcut's floor: one tile per 2.4 m; the ones that crumble have cracks you can spot
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    const mesh = new THREE.Mesh(g, m);
+    mesh.receiveShadow = true;
+    mesh.castShadow = shadow;
+    G.add(mesh);
+    return mesh;
+  }
+
+  /** Fork: a wide safe roof bending right and a narrow shortcut of loose tiles bending left. Built as smooth
+   *  curved strips (roof, walls, parapets) that follow the same `forkBend` the engine moves runners by; where the
+   *  two branches still touch they share one edge, so nothing overlaps. */
+  private forkBranches(G: THREE.Group, s: Section, wall: number) {
+    const A = s.forkA!, B = s.forkB!;
+    const fac = (k: number) => {
+      const t = this.facades[k % this.facades.length].clone();
+      t.needsUpdate = true;
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      return new THREE.MeshStandardMaterial({ map: t, roughness: 0.85, side: THREE.DoubleSide });
+    };
+    const safeWall = fac(wall + 1), shortWall = fac(wall + 3);
+    const tar = this.tar.clone(); tar.needsUpdate = true; tar.wrapS = tar.wrapT = THREE.RepeatWrapping;
+    const roofM = new THREE.MeshStandardMaterial({ map: tar, roughness: 0.92, side: THREE.DoubleSide });
+    const brick = this.mat("pbrick", () => new THREE.MeshStandardMaterial({ color: "#a5523c", roughness: 0.9, side: THREE.DoubleSide }));
+    const cap = this.mat("pcap", () => new THREE.MeshStandardMaterial({ color: "#d9cbb8", roughness: 0.8, side: THREE.DoubleSide }));
+    const V = (x: number, y: number, d: number) => new THREE.Vector3(x, y, -d);
+    // sample both branches
+    type E = { d: number; sl: number; sr: number; rl: number; rr: number; sep: number; nl: [number, number]; nr: [number, number] };
+    const S: E[] = [];
+    for (let d = A; d <= B + 0.001; d += 0.5) {
+      const bl = forkBend(s, d, true), br = forkBend(s, d, false);
+      const tl = (forkBend(s, d + 0.25, true) - forkBend(s, d - 0.25, true)) / 0.5, tr = (forkBend(s, d + 0.25, false) - forkBend(s, d - 0.25, false)) / 0.5;
+      const nl = Math.hypot(1, tl), nr = Math.hypot(1, tr);
+      const cs = -LANE_W + bl, cr = LANE_W * 0.55 + br;
+      let sr = cs + 1.25 / nl, rl = cr - 2.45 / nr;
+      const sep = rl - sr;
+      if (sep < 0.15) { const m = (sr + rl) / 2; sr = m; rl = m; }
+      S.push({ d, sl: cs - 1.25 / nl, sr, rl, rr: cr + 2.45 / nr, sep, nl: [1 / nl, tl / nl], nr: [1 / nr, tr / nr] });
+    }
+    const line = (f: (e: E) => number, y: number, from = A, to = B) => S.filter((e) => e.d >= from - 0.01 && e.d <= to + 0.01).map((e) => V(f(e), y, e.d));
+    // safe roof surface and the shortcut's solid floor before/after its loose tiles
+    this.strip(G, line((e) => e.rl, 0), line((e) => e.rr, 0), roofM, 4, 4, false);
+    const t0 = s.tiles?.[0]?.d ?? B, t1 = s.tiles?.length ? s.tiles[s.tiles.length - 1].d + 2.4 : B;
+    this.strip(G, line((e) => e.sl, 0, A, t0), line((e) => e.sr, 0, A, t0), roofM, 4, 4, false);
+    this.strip(G, line((e) => e.sl, 0, t1, B), line((e) => e.sr, 0, t1, B), roofM, 4, 4, false);
+    // building walls down to the street: outer edges always, inner edges where the branches have parted
+    const walls = (f: (e: E) => number, m: THREE.Material, from = A, to = B) => this.strip(G, line(f, 0.7, from, to), line(f, -32, from, to), m, 6.4, 5.2, false);
+    walls((e) => e.sl, shortWall);
+    walls((e) => e.rr, safeWall);
+    const parted = S.filter((e) => e.sep > 0.05);
+    if (parted.length > 2) {
+      const p0 = parted[0].d, p1 = parted[parted.length - 1].d;
+      walls((e) => e.sr, shortWall, p0, p1);
+      walls((e) => e.rl, safeWall, p0, p1);
+      // dark shaft under the shortcut tiles (what you see through a hole)
+      this.strip(G, line((e) => e.sl, -5, t0, t1), line((e) => e.sr, -5, t0, t1), this.std("#1d1719", 1), 4, 4, false);
+    }
+    // parapets: brick wall with a stone cap, inward from the edge
+    const parapet = (f: (e: E) => number, side: 1 | -1, h: number, from: number, to: number) => {
+      const t = 0.3;
+      this.strip(G, line((e) => f(e) - side * t, 0, from, to), line((e) => f(e) - side * t, h, from, to), brick, 4, 1);
+      this.strip(G, line((e) => f(e) - side * (t + 0.06), h, from, to), line((e) => f(e) + side * 0.05, h, from, to), cap, 4, 1);
+    };
+    parapet((e) => e.sl, -1, 0.4, A, B);
+    parapet((e) => e.rr, 1, 0.7, A, B);
+    const wide = S.filter((e) => e.sep > 0.7);
+    if (wide.length > 2) {
+      const w0 = wide[0].d, w1 = wide[wide.length - 1].d;
+      parapet((e) => e.sr, 1, 0.4, w0, w1);
+      parapet((e) => e.rl, -1, 0.7, w0, w1);
+    }
+    // loose tiles on the shortcut (separate pieces so they can crack, fall and slide back)
+    const crack = this.mat("crack", () => new THREE.MeshStandardMaterial({ roughness: 0.9, map: canvasTex(128, 128, (g) => {
+      g.fillStyle = "#8d837b"; g.fillRect(0, 0, 128, 128);
+      g.strokeStyle = "#3b322c"; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(10, 20); g.lineTo(50, 60); g.lineTo(40, 110); g.moveTo(50, 60); g.lineTo(110, 70); g.lineTo(120, 30); g.stroke();
+    }) }));
+    const plain = this.mat("tileplain", () => new THREE.MeshStandardMaterial({ map: this.tar, roughness: 0.92 }));
     for (const t of s.tiles ?? []) {
       const dm = t.d + 1.2, bend = forkBend(s, dm, true), slope = forkBend(s, dm + 0.5, true) - forkBend(s, dm - 0.5, true);
-      const crack = this.mat("crack", () => new THREE.MeshStandardMaterial({ roughness: 0.9, map: canvasTex(128, 128, (g) => {
-        g.fillStyle = "#8d837b"; g.fillRect(0, 0, 128, 128);
-        g.strokeStyle = "#3b322c"; g.lineWidth = 3;
-        g.beginPath(); g.moveTo(10, 20); g.lineTo(50, 60); g.lineTo(40, 110); g.moveTo(50, 60); g.lineTo(110, 70); g.lineTo(120, 30); g.stroke();
-      }) }));
-      const tile = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.3, 2.3), t.crumble ? crack : roofM);
+      const tile = new THREE.Mesh(this.geo.tile ?? (this.geo.tile = new THREE.BoxGeometry(2.45, 0.3, 2.38)), t.crumble ? crack : plain);
       tile.position.set(-LANE_W + bend, -0.15, -dm);
       tile.rotation.y = -Math.atan(slope);
       tile.receiveShadow = true;
       tile.castShadow = true;
       G.add(tile);
       this.tiles.push({ t, m: tile, y: 0 });
-    }
-    // gaps between tiles before and after the tiled stretch: plain floor
-    for (const [d0, d1] of [[A, (s.tiles?.[0]?.d ?? A + 6)], [(s.tiles?.length ? s.tiles[s.tiles.length - 1].d + 2.4 : B - 6), B]] as const) {
-      for (let d = d0; d < d1; d += 1) {
-        const dm = d + 0.5, bend = forkBend(s, dm, true);
-        const f = new THREE.Mesh(this.geo.floorPiece ?? (this.geo.floorPiece = new THREE.BoxGeometry(2.1, 0.3, 1.1)), roofM);
-        f.position.set(-LANE_W + bend, -0.15, -dm);
-        f.rotation.y = -Math.atan(forkBend(s, dm + 0.5, true) - forkBend(s, dm - 0.5, true));
-        f.receiveShadow = true;
-        G.add(f);
-      }
     }
     // street far below between the branches
     this.box(G, 18, 0.2, B - A, this.std("#4a4648", 0.95), -1, -30, -(A + B) / 2, false);
@@ -579,6 +617,11 @@ export class World {
     for (const x of this.tiles) {
       if (x.t.state === 1) { x.m.position.y = -0.15 + Math.sin(this.t * 60) * 0.03; x.m.rotation.z = Math.sin(this.t * 47) * 0.03; }
       if (x.t.state === 2) { x.y += dt * 9; x.m.position.y = -0.15 - x.y * x.y * 0.4; x.m.rotation.x += dt * 2; x.m.visible = x.y < 4; }
+      if (x.t.state === 0 && x.y > 0) {
+        // the tile slides back into place
+        x.y = 0; x.m.visible = true; x.m.rotation.x = 0; x.m.position.y = -0.4; x.m.userData.back = 1;
+      }
+      if (x.m.userData.back) { x.m.position.y += (-0.15 - x.m.position.y) * Math.min(1, dt * 8); if (Math.abs(x.m.position.y + 0.15) < 0.005) x.m.userData.back = 0; }
     }
     // ring puffs (double jump)
     for (const p of this.puffs) { p.t += dt; p.m.scale.setScalar(1 + p.t * 5); (p.m.material as THREE.MeshBasicMaterial).opacity = Math.max(0, 0.9 - p.t * 2.2); }
@@ -718,12 +761,22 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
     trail.add(st);
   }
   root.add(trail);
-  let puffed = -1;
+  const aura = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.05, 8, 32), new THREE.MeshBasicMaterial({ color: "#ff7aa8", transparent: true, opacity: 0.8 }));
+  aura.rotation.x = Math.PI / 2;
+  aura.position.y = 0.05;
+  root.add(aura);
+  const grabRing = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.07, 8, 32), new THREE.MeshBasicMaterial({ color: "#ff6b2c", transparent: true, opacity: 0.9 }));
+  grabRing.rotation.x = Math.PI / 2;
+  grabRing.position.y = 0.06;
+  root.add(grabRing);
+  let puffed = -1, kicked = -1;
   let phase = r.id * 0.7;
   root.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).castShadow = true; });
   // every joint eases toward its target pose, so poses blend instead of snapping
   const J = { bx: 0, bz: 0, by: 0, tx: -0.18, lL: 0, lR: 0, kL: 0, kR: 0, aL: 0, aR: 0, eL: 1, eR: 1, azL: -0.1, azR: 0.1 };
   const T = { ...J };
+  /** Joint speeds: every joint is a spring toward its pose, so bodies react, overshoot and flop (a light ragdoll). */
+  const Vj = Object.fromEntries(Object.keys(J).map((k) => [k, 0])) as Record<keyof typeof J, number>;
   let yaw = 0, lastX = r.x, fallY = 0, fallV = 0, wasFall = false;
   return {
     root,
@@ -781,7 +834,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         const q = fallQ * (1 - upQ);
         const kneel = upQ > 0 && upQ < 1 ? Math.sin(upQ * Math.PI) : 0;
         Object.assign(T, {
-          bx: 1.45 * q - 0.5 * kneel, by: -0.78 * q - 0.3 * kneel, bz: 0, tx: 0.1 * q,
+          bx: 1.45 * q - 0.5 * kneel, by: 0.2 * q - 0.15 * kneel, bz: 0, tx: 0.1 * q,
           lL: 0.35 * q + 1.2 * kneel, lR: 0.15 * q + 0.2 * kneel, kL: -0.3 * q - 1.6 * kneel, kR: -0.2 * q - 0.6 * kneel,
           aL: -1.9 * q + 1.0 * kneel, aR: -1.6 * q + 0.8 * kneel, eL: 0.3, eR: 0.3, azL: -0.9 * q, azR: 0.9 * q,
         });
@@ -800,13 +853,20 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         // tosses the goo/ice back over the shoulder
         const q = Math.sin((tAnim / 0.4) * Math.PI);
         T.aR = -2.8 * q; T.eR = 0.2; T.tx = 0.1 * q;
+      } else if (r.launch > 0 && r.y > 0.05) {
+        // launched by a teammate: flying flat out, arms forward like a superhero
+        Object.assign(T, { bx: -1.15, by: 0.2, tx: -0.2, lL: -0.25, lR: -0.1, kL: -0.2, kR: -0.4, aL: 2.5, aR: 2.5, eL: 0.05, eR: 0.05, azL: 0.15, azR: -0.15 });
+      } else if (k === "shove" && tAnim < 0.45) {
+        // two-handed shove to launch a teammate
+        const q = Math.sin((tAnim / 0.45) * Math.PI);
+        Object.assign(T, { bx: -0.35 * q, by: -0.2 * q, aL: 1.6 * q, aR: 1.6 * q, eL: 0.1, eR: 0.1, lL: 0.6 * q, lR: -0.5 * q, kL: -0.8 * q, kR: -0.3 });
       } else if (r.grabbing >= 0) {
         // holding someone's backpack: arms straight out, leaning back and dragging the feet
-        Object.assign(T, { bx: 0.28, tx: 0.1, lL: 0.55 + sn * 0.2, lR: -0.15 - sn * 0.2, kL: -0.5, kR: -0.3, aL: 1.55, aR: 1.45, eL: 0.15, eR: 0.15, azL: 0.1, azR: -0.1 });
+        Object.assign(T, { bx: 0.5, by: -0.1, tx: 0.15, lL: 0.9 + sn * 0.15, lR: -0.1 - sn * 0.15, kL: -0.6, kR: -0.4, aL: 1.65, aR: 1.6, eL: 0.05, eR: 0.05, azL: 0.18, azR: -0.18 });
       } else if (r.grabbedBy >= 0) {
         // being held back: straining forward, arms swinging back to shake free
         const w = Math.sin(W.t * 20);
-        Object.assign(T, { bx: -0.38, tx: -0.35, lL: sn * 1.1, lR: -sn * 1.1, aL: -1.1 + w * 0.5, aR: -1.1 - w * 0.5, eL: 0.6, eR: 0.6, bz: w * 0.08 });
+        Object.assign(T, { bx: -0.55, tx: -0.4, lL: sn * 1.3, lR: -sn * 1.3, aL: -1.6 + w * 0.7, aR: -1.6 - w * 0.7, eL: 0.6, eR: 0.6, bz: w * 0.14 });
       } else if (k === "trip" && tAnim < 0.5) {
         const q = Math.sin((tAnim / 0.5) * Math.PI);
         Object.assign(T, { bx: -0.55 * q, tx: -0.4 * q, aL: 1.6 * q, aR: 1.4 * q, eL: 0.4, eR: 0.4 });
@@ -818,7 +878,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         T.aL -= 0.8 * q; T.aR -= 0.8 * q;
       } else if (sliding) {
         // feet first slide: body leans back low, legs out straight, no running legs
-        Object.assign(T, { bx: 1.15, by: -0.5, bz: 0, tx: 0.15, lL: 1.35, lR: 1.15, kL: -0.15, kR: -0.35, aL: 0.6, aR: -0.4, eL: 0.4, eR: 0.4, azL: -0.5, azR: 0.5 });
+        Object.assign(T, { bx: 1.0, by: 0.12, bz: 0, tx: 0.2, lL: 1.25, lR: 1.05, kL: -0.15, kR: -0.35, aL: 0.6, aR: -0.4, eL: 0.4, eR: 0.4, azL: -0.5, azR: 0.5 });
       } else if (r.y > 0.05) {
         const up = r.vy > 0;
         Object.assign(T, { bx: up ? -0.1 : 0.05, lL: 1.1, lR: 0.4, kL: -1.5, kR: -1.1, aL: up ? -2.6 : -1.6, aR: up ? -2.2 : -1.4, eL: 0.4, eR: 0.4, azL: -0.35, azR: 0.35 });
@@ -834,8 +894,32 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       if (trail.visible) trail.children.forEach((c, i) => { (c as THREE.Mesh).scale.y = 0.7 + Math.abs(Math.sin(W.t * 20 + i)) * 0.6; });
       goo.visible = r.stuck > 0;
       if (k === "flip" && r.anim && puffed !== r.anim.t) { puffed = r.anim.t; W.puff(p.x, fallY + 0.1, p.z, "#ff7aa8"); }
-      const rate = Math.min(1, dt * (r.trapped > 0 || sliding || r.y > 0.05 ? 16 : 22));
-      for (const key of Object.keys(J) as (keyof typeof J)[]) J[key] += (T[key] - J[key]) * rate;
+      // ragdoll kicks when something hits the body
+      if (r.anim && kicked !== r.anim.t && ["down", "bumped", "fall", "grabbed", "launch", "slip"].includes(r.anim.k)) {
+        kicked = r.anim.t;
+        const hard = r.anim.k === "down" || r.anim.k === "fall" ? 1 : 0.6;
+        for (const key of ["aL", "aR", "lL", "lR", "eL", "eR", "azL", "azR"] as const) Vj[key] += (Math.random() - 0.5) * 30 * hard;
+        Vj.bz += (r.anim.k === "bumped" ? -r.push : Math.random() - 0.5) * 12 * hard;
+        Vj.tx += 8 * hard;
+        if (r.anim.k === "launch") W.puff(p.x, fallY + 0.1, p.z, "#c8f53b");
+      }
+      const floppy = falling || r.slip > 0 || k === "down" || (k === "bumped" && tAnim < 0.6) || r.grabbedBy >= 0;
+      const kS = floppy ? 70 : 260, cS = 2 * Math.sqrt(kS) * (floppy ? 0.45 : 0.85);
+      const n = dt > 1 / 50 ? 2 : 1, h = Math.min(dt, 1 / 30) / n;
+      for (let it = 0; it < n; it++)
+        for (const key of Object.keys(J) as (keyof typeof J)[]) {
+          Vj[key] += (kS * (T[key] - J[key]) - cS * Vj[key]) * h;
+          J[key] += Vj[key] * h;
+        }
+      // auras: pink ring with double jump, gold with speed; orange ring under someone being grabbed
+      aura.visible = (r.double > 0 || r.boost > 0) && !falling;
+      if (aura.visible) {
+        (aura.material as THREE.MeshBasicMaterial).color.set(r.boost > 0 ? "#ffd23a" : "#ff7aa8");
+        aura.scale.setScalar(1 + Math.sin(W.t * 8) * 0.12);
+        aura.position.y = 0.05 - fallY + Math.max(0, fallY) * 0;
+      }
+      grabRing.visible = r.grabbedBy >= 0;
+      if (grabRing.visible) grabRing.scale.setScalar(1 + Math.abs(Math.sin(W.t * 10)) * 0.35);
       // the somersault turns more than once round: don't ease it, set it
       body.rotation.set(k === "flip" && tAnim < 0.5 ? T.bx : J.bx, 0, J.bz);
       body.position.y = J.by;
