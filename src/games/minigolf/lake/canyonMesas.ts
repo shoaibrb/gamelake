@@ -241,13 +241,13 @@ const RING: Ring = [
 const CELL = 40;
 
 /** A plan turned and placed on its ring cell (`prefix` + number is the hole's id). */
-export function place(pl: Plan, i: number, ring: Ring = RING, prefix = "c"): HoleDef {
+export function place(pl: Plan, i: number, ring: Ring = RING, prefix = "c", cell: [number, number] = [CELL, CELL]): HoleDef {
   const rg = ring[i];
   const a = (-rg.turn * Math.PI) / 180;
   const ca = Math.round(Math.cos(a) * 1e6) / 1e6;
   const sa = Math.round(Math.sin(a) * 1e6) / 1e6;
-  const cx = (rg.c - 1) * CELL;
-  const cy = (1 - rg.r) * CELL + 80;
+  const cx = (rg.c - 1) * cell[0];
+  const cy = (1 - rg.r) * cell[1] + 80;
   const r6 = (v: number) => Math.round(v * 1e4) / 1e4;
   const at = (px: number, py: number): P => {
     const lx = (px - 300) * K;
