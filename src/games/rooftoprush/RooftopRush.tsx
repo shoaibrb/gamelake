@@ -1,0 +1,243 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Race, Runner, Power } from "./engine";
+import { World } from "./world";
+import s from "./rooftoprush.module.css";
+
+const COLORS = ["#c8f53b", "#ff6b2c", "#9b6dd6", "#1fd1c1", "#ff7aa8", "#ffd166", "#5b8def", "#ef476f"];
+const NAMES = ["You", "Maya", "Leo", "Ana", "Kai", "Zed", "Rio", "Ivy"];
+const POWER_NAME: Record<Power, string> = { shield: "Bubble Shield", spring: "Spring Shoes", tow: "Tow Rope" };
+const POWER_ICON: Record<Power, string> = { shield: "🛡️", spring: "🦘", tow: "🪢" };
+
+type Hud = {
+  dist: number; place: number; of: number; coins: number; power: Power | null; target: string | null; targetTrapped: boolean;
+  trapped: boolean; wriggle: number; out: boolean; flock: number; board: { name: string; color: string; out: boolean; trapped: boolean; shield: boolean }[];
+  feed: { text: string; color: string; age: number }[]; turn: "L" | "R" | null; ev: string | null; over: boolean; sport: number; t: number; fallen: boolean;
+};
+
+export default function RooftopRush() {
+  const [phase, setPhase] = useState<"menu" | "count" | "run" | "done">("menu");
+  const [count, setCount] = useState(3);
+  const [runners, setRunners] = useState(6);
+  const [hud, setHud] = useState<Hud | null>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
+  const tags = useRef<HTMLDivElement>(null);
+  const race = useRef<Race | null>(null);
+  const world = useRef<World | null>(null);
+  const raf = useRef(0);
+
+  const start = useCallback(() => {
+    const seed = (Math.random() * 1e9) | 0;
+    const r = new Race({ seed, runners, names: NAMES.slice(0, runners), colors: COLORS.slice(0, runners), youIndex: 0 });
+    race.current = r;
+    world.current?.dispose();
+    world.current = new World(canvas.current!, r, 0, /Mobi|Android/.test(navigator.userAgent) ? 0 : 1);
+    setPhase("count");
+    setCount(3);
+  }, [runners]);
+
+  // countdown
+  useEffect(() => {
+    if (phase !== "count") return;
+    if (count <= 0) { setPhase("run"); return; }
+    const id = setTimeout(() => setCount((c) => c - 1), 750);
+    return () => clearTimeout(id);
+  }, [phase, count]);
+
+  // main loop
+  useEffect(() => {
+    if (phase !== "count" && phase !== "run" && phase !== "done") return;
+    let last = performance.now(), acc = 0, hudAt = 0;
+    const loop = (now: number) => {
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      const r = race.current, w = world.current, el = wrap.current;
+      if (!r || !w || !el) return;
+      if (phase === "run") {
+        acc += dt;
+        while (acc >= 1 / 60) { r.step(1 / 60); acc -= 1 / 60; }
+      }
+      const W = el.clientWidth, H = el.clientHeight;
+      w.update(phase === "run" ? dt : 0.001, W, H);
+      // name tags
+      const box = tags.current;
+      if (box) {
+        r.runners.forEach((rn, i) => {
+          const t = box.children[i] as HTMLElement | undefined;
+          if (!t) return;
+          const [x, y, ok] = w.project(rn, W, H);
+          const show = ok && !rn.out && rn.fall <= 0 && y > 40 && y < H;
+          t.style.display = show ? "flex" : "none";
+          if (show) t.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
+        });
+      }
+      if (now - hudAt > 120) {
+        hudAt = now;
+        const me = r.runners[0];
+        const s0 = r.course.sections[me.sec];
+        const tgt = r.giveTarget(me);
+        setHud({
+          dist: Math.max(0, Math.round(r.S(me))), place: me.place, of: r.runners.length, coins: me.coins, power: me.power,
+          target: tgt?.name ?? null, targetTrapped: !!tgt && tgt.trapped > 0, trapped: me.trapped > 0, wriggle: me.wriggle, out: me.out,
+          flock: Math.max(0, Math.round(r.S(me) - r.chase)),
+          board: [...r.runners].sort((a, b) => a.place - b.place).map((x) => ({ name: x.name, color: x.color, out: x.out, trapped: x.trapped > 0, shield: x.shield > 0 })),
+          feed: r.feed.filter((f) => r.t - f.t < 3.5 && (!/ bumped /.test(f.text) || f.text.includes("You"))).slice(-3).map((f) => ({ text: f.text, color: f.color, age: r.t - f.t })),
+          turn: !me.turned && me.d > s0.len - 22 && me.d < s0.len + 4 ? s0.turn : null,
+          ev: me.ev && r.t - me.ev.t < 1.4 ? me.ev.text : null, over: r.over, sport: me.sport, t: r.t, fallen: me.fall > 0,
+        });
+        if ((me.out || r.over) && phase === "run") setTimeout(() => setPhase("done"), me.out && !r.over ? 1400 : 600);
+      }
+      raf.current = requestAnimationFrame(loop);
+    };
+    raf.current = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf.current);
+  }, [phase]);
+
+  useEffect(() => () => world.current?.dispose(), []);
+
+  // keyboard
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      const r = race.current;
+      if (!r || phase !== "run") return;
+      const me = r.runners[0];
+      const k = e.key.toLowerCase();
+      if (k === "arrowleft" || k === "a") r.left(me);
+      else if (k === "arrowright" || k === "d") r.right(me);
+      else if (k === "arrowup" || k === "w" || k === " ") r.jump(me);
+      else if (k === "arrowdown" || k === "s") r.slide(me);
+      else if (k === "e" || k === "g") r.usePower(me, r.giveTarget(me));
+      else if (k === "q" || k === "f") r.usePower(me, null);
+      else return;
+      e.preventDefault();
+    };
+    window.addEventListener("keydown", on);
+    return () => window.removeEventListener("keydown", on);
+  }, [phase]);
+
+  // swipes
+  const touch = useRef<{ x: number; y: number; t: number } | null>(null);
+  const down = (e: React.PointerEvent) => {
+    if ((e.target as HTMLElement).closest("button")) return;
+    touch.current = { x: e.clientX, y: e.clientY, t: performance.now() };
+  };
+  const up = (e: React.PointerEvent) => {
+    const t0 = touch.current;
+    touch.current = null;
+    const r = race.current;
+    if (!t0 || !r || phase !== "run") return;
+    const me = r.runners[0];
+    const dx = e.clientX - t0.x, dy = e.clientY - t0.y;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) { if (me.trapped > 0) r.jump(me); return; }
+    if (Math.abs(dx) > Math.abs(dy)) (dx < 0 ? r.left(me) : r.right(me));
+    else (dy < 0 ? r.jump(me) : r.slide(me));
+  };
+
+  const me = race.current?.runners[0];
+  const give = () => { const r = race.current; if (r && me) r.usePower(me, r.giveTarget(me)); };
+  const self = () => { const r = race.current; if (r && me) r.usePower(me, null); };
+
+  return (
+    <div className={s.wrap} ref={wrap} onPointerDown={down} onPointerUp={up}>
+      <div className={s.sky} />
+      <canvas ref={canvas} className={s.canvas} />
+      <div ref={tags} className={s.tags}>
+        {race.current?.runners.map((r: Runner) => (
+          <div key={r.id} className={`${s.tag} ${r.id === 0 ? s.tagMe : ""}`} style={{ borderColor: r.color }}>
+            <i style={{ background: r.color }} />
+            {r.name}
+          </div>
+        ))}
+      </div>
+
+      {hud && phase !== "menu" && (
+        <>
+          <div className={s.top}>
+            <div className={s.pill}><small>RUN</small><b>{hud.dist.toLocaleString("en")}</b><small> m</small></div>
+            <div className={s.pill}><b className={s.lime}>{ord(hud.place)}</b><small> of {hud.of}</small></div>
+            <div className={s.pill}><span className={s.coin} /><b>{hud.coins}</b></div>
+          </div>
+          <div className={s.board}>
+            {hud.board.map((b, i) => (
+              <div key={b.name} className={`${s.row} ${b.out ? s.rowOut : ""} ${b.name === "You" ? s.rowMe : ""}`}>
+                <span className={s.n}>{i + 1}</span><i style={{ background: b.color }} />{b.name}
+                {b.trapped && <em className={s.trap}>#</em>}{b.shield && <em className={s.sh} />}
+              </div>
+            ))}
+          </div>
+          <div className={s.feed}>
+            {hud.feed.map((f, i) => (
+              <div key={i + f.text} className={s.toast} style={{ opacity: Math.min(1, 3.5 - f.age) }}><i style={{ background: f.color }} />{f.text}</div>
+            ))}
+          </div>
+          {hud.turn && !hud.out && <div className={s.turn}>{hud.turn === "L" ? "⬅ Turn left" : "Turn right ➡"}</div>}
+          {hud.ev && !hud.trapped && !hud.out && <div className={s.ev}>{hud.ev}</div>}
+          {hud.trapped && !hud.out && (
+            <div className={s.trapBox}>
+              <b>Trapped!</b>
+              <span>Tap or swipe fast to wriggle free, or wait for a friend</span>
+              <div className={s.dots}>{[0, 1, 2, 3, 4, 5].map((k) => <i key={k} className={k < hud.wriggle ? s.dotOn : ""} />)}</div>
+            </div>
+          )}
+          {!hud.out && (
+            <div className={`${s.flock} ${hud.flock < 12 ? s.flockNear : ""}`}><i />Pigeon flock <b>{hud.flock} m</b></div>
+          )}
+          {!hud.out && (
+            <div className={s.dock}>
+              <div className={s.dockTop}>
+                <span className={s.icon}>{hud.power ? POWER_ICON[hud.power] : "?"}</span>
+                <span><small>POWER-UP</small><b>{hud.power ? POWER_NAME[hud.power] : "Grab a lime box"}</b></span>
+              </div>
+              <div className={s.dockBtns}>
+                <button type="button" disabled={!hud.power} onClick={self}>Me</button>
+                <button type="button" disabled={!hud.power || !hud.target} className={s.giveBtn} onClick={give}>
+                  {hud.targetTrapped ? `Free ${hud.target}` : hud.target ? `Give ${hud.target} ➜` : "Give ➜"}
+                </button>
+              </div>
+            </div>
+          )}
+        </>
+      )}
+
+      {phase === "count" && <div className={s.count}>{count || "Run!"}</div>}
+
+      {phase === "menu" && (
+        <div className={s.card}>
+          <h1>Rooftop Rush <small>playtest</small></h1>
+          <p>Run the rooftops, dodge, jump and slide. Bump others aside, free friends caught in the laundry, and keep ahead of the pigeon flock. Last runner standing wins.</p>
+          <div className={s.label}>Runners</div>
+          <div className={s.chips}>
+            {[2, 4, 6, 8].map((n) => (
+              <button type="button" key={n} className={runners === n ? s.on : ""} onClick={() => setRunners(n)}>{n}</button>
+            ))}
+          </div>
+          <p className={s.note}>Empty seats are played by Hops. Online play comes after the playtest.</p>
+          <ul className={s.keys}>
+            <li><b>Phone</b> swipe left/right to change lane and to turn at corners, up to jump, down to slide</li>
+            <li><b>Keyboard</b> ← → or A D, ↑ / W / Space to jump, ↓ / S to slide, Q = power-up on me, E = give</li>
+          </ul>
+          <button type="button" className={s.go} onClick={start}>Start run</button>
+        </div>
+      )}
+
+      {phase === "done" && hud && (
+        <div className={s.card}>
+          <h1>{hud.place === 1 ? "You win! 👑" : hud.out ? "Caught by the flock" : "Run over"}</h1>
+          <div className={s.stats}>
+            <div><b>{ord(hud.place)}</b><small>place</small></div>
+            <div><b>{hud.dist.toLocaleString("en")} m</b><small>distance</small></div>
+            <div><b>{hud.coins}</b><small>coins</small></div>
+            <div><b>{hud.sport}</b><small>good sport</small></div>
+          </div>
+          <p className={s.note}>Round time {Math.floor(hud.t / 60)}:{String(Math.floor(hud.t % 60)).padStart(2, "0")}</p>
+          <button type="button" className={s.go} onClick={start}>Run again</button>
+          <button type="button" className={s.ghost} onClick={() => setPhase("menu")}>Change runners</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+const ord = (n: number) => n + (n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd" : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th");

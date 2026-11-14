@@ -1,0 +1,506 @@
+/**
+ * Rooftop Rush: the run itself, with no drawing. A course of rooftop sections (straights that end in a
+ * corner you must turn at, gaps, forks), runners on three lanes, obstacles, traps, bumps, power-ups and
+ * the chaser that catches whoever falls behind. Seeded, so every runner sees the same course.
+ */
+
+export const LANE_W = 2.2;
+export const ROOF_W = 7.4;
+export const LANES = [-1, 0, 1] as const;
+
+export type Heading = 0 | 1 | 2 | 3; // 0 = -Z, 1 = +X, 2 = +Z, 3 = -X
+export type ObKind = "block" | "low" | "high" | "net" | "gap" | "coin" | "box" | "boost";
+export type Ob = { kind: ObKind; d: number; lane: number; len?: number; plank?: boolean; taken?: boolean[]; skin?: number };
+export type Section = {
+  i: number;
+  x: number;
+  z: number;
+  h: Heading;
+  len: number;
+  /** Turn at the end of the section (the corner square follows it). */
+  turn: "L" | "R";
+  /** Course distance where the section starts. */
+  start: number;
+  obs: Ob[];
+  /** Fork: from forkA to forkB the left lane is a steel girder over the drop, cut off from the others. */
+  forkA?: number;
+  forkB?: number;
+};
+
+export type Power = "shield" | "spring" | "tow";
+export const POWERS: Power[] = ["shield", "spring", "tow"];
+
+export type Runner = {
+  id: number;
+  name: string;
+  color: string;
+  bot: boolean;
+  skill: number;
+  sec: number;
+  d: number;
+  lane: number;
+  x: number;
+  y: number;
+  vy: number;
+  slide: number;
+  stun: number;
+  /** Seconds left before a runner who fell climbs back on. */
+  fall: number;
+  trapped: number;
+  wriggle: number;
+  turned: boolean;
+  out: boolean;
+  outAt: number;
+  speed: number;
+  coins: number;
+  sport: number;
+  power: Power | null;
+  shield: number;
+  spring: number;
+  tow: number;
+  towWith: number;
+  noBump: number;
+  place: number;
+  bumped: number;
+  /** Last thing that happened to this runner (for the feed). */
+  ev: { t: number; text: string } | null;
+};
+
+export const CORNER = ROOF_W;
+export const BASE_SPEED = 11;
+
+function mulberry(seed: number) {
+  let a = seed | 0;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export const DIR: Record<Heading, [number, number]> = { 0: [0, -1], 1: [1, 0], 2: [0, 1], 3: [-1, 0] };
+/** The runner's right-hand side for a heading. */
+export const RIGHT: Record<Heading, [number, number]> = { 0: [1, 0], 1: [0, 1], 2: [-1, 0], 3: [0, -1] };
+
+export class Course {
+  sections: Section[] = [];
+  private rnd: () => number;
+  constructor(public seed: number) {
+    this.rnd = mulberry(seed);
+    for (let i = 0; i < 6; i++) this.add();
+  }
+  /** Make sure the course reaches at least this far. */
+  ensure(dist: number) {
+    while (this.sections.length < 3 || this.endOf(this.sections.length - 1) < dist + 260) this.add();
+  }
+  endOf(i: number) {
+    const s = this.sections[i];
+    return s.start + s.len + CORNER;
+  }
+  private add() {
+    const r = this.rnd;
+    const prev = this.sections[this.sections.length - 1];
+    let x = 0, z = 0, h: Heading = 0, start = 0;
+    if (prev) {
+      const [dx, dz] = DIR[prev.h];
+      const cx = prev.x + dx * (prev.len + CORNER / 2), cz = prev.z + dz * (prev.len + CORNER / 2);
+      h = ((prev.h + (prev.turn === "R" ? 1 : 3)) % 4) as Heading;
+      const [nx, nz] = DIR[h];
+      x = cx + nx * (CORNER / 2);
+      z = cz + nz * (CORNER / 2);
+      start = prev.start + prev.len + CORNER;
+    }
+    const i = this.sections.length;
+    const len = i === 0 ? 70 : 64 + Math.floor(r() * 4) * 12;
+    // never turn the same way three times running (the course would loop back on itself)
+    const last2 = this.sections.slice(-2).map((s) => s.turn).join("");
+    let turn: "L" | "R" = r() < 0.5 ? "L" : "R";
+    if (last2 === "LL") turn = "R";
+    if (last2 === "RR") turn = "L";
+    const sec: Section = { i, x, z, h, len, turn, start, obs: [] };
+    const fork = i > 0 && i % 3 === 2;
+    if (fork) {
+      sec.forkA = 16;
+      sec.forkB = len - 14;
+    }
+    let d = i === 0 ? 26 : 12;
+    while (d < len - 10) {
+      const inFork = fork && d > sec.forkA! - 4 && d < sec.forkB! + 2;
+      if (inFork) {
+        // the girder: coins and a boost strip; the roof: obstacles every 11 m
+        if (d < sec.forkB! - 6) {
+          this.pattern(sec, d, true);
+          sec.obs.push({ kind: "coin", d: d + 2, lane: -1 }, { kind: "coin", d: d + 4, lane: -1 }, { kind: "coin", d: d + 6, lane: -1 });
+        }
+        d += 11;
+        continue;
+      }
+      this.pattern(sec, d, false);
+      d += 12 + Math.floor(r() * 5);
+    }
+    if (fork) sec.obs.push({ kind: "boost", d: sec.forkA! + 2, lane: -1, len: sec.forkB! - sec.forkA! - 4 });
+    this.sections.push(sec);
+  }
+  private pattern(sec: Section, d: number, forkRoof: boolean) {
+    const r = this.rnd;
+    const lanes = forkRoof ? [0, 1] : [-1, 0, 1];
+    const pick = () => lanes[Math.floor(r() * lanes.length)];
+    const k = r();
+    const free = (used: number[]) => lanes.filter((l) => !used.includes(l));
+    const coins = (ls: number[]) => ls.forEach((l, j) => j < 1 && [0, 1.6, 3.2].forEach((o) => sec.obs.push({ kind: "coin", d: d - 6 + o, lane: l })));
+    if (!forkRoof && k < 0.13 && sec.i > 0) {
+      const plank = pick();
+      sec.obs.push({ kind: "gap", d, lane: 0, len: 4.2, plank: true, skin: plank });
+      coins([plank]);
+      return;
+    }
+    if (k < 0.33) {
+      const used = forkRoof ? [pick()] : [pick(), ...(r() < 0.5 ? [] : [])];
+      if (!forkRoof && r() < 0.45) { const b = free(used)[Math.floor(r() * 2)]; if (b !== undefined) used.push(b); }
+      used.forEach((l) => sec.obs.push({ kind: "block", d, lane: l, skin: Math.floor(r() * 3) }));
+      coins(free(used));
+    } else if (k < 0.53) {
+      const open = pick();
+      lanes.filter((l) => l !== open).forEach((l) => sec.obs.push({ kind: "high", d, lane: l }));
+      coins([open]);
+    } else if (k < 0.72) {
+      const used = lanes.filter(() => r() < 0.7);
+      if (!used.length) used.push(pick());
+      used.forEach((l) => sec.obs.push({ kind: "low", d, lane: l }));
+      coins(free(used));
+    } else if (k < 0.88) {
+      const l = pick();
+      sec.obs.push({ kind: "net", d, lane: l });
+      coins(free([l]));
+    } else {
+      const l = pick();
+      sec.obs.push({ kind: "box", d, lane: l, taken: [] });
+    }
+  }
+  /** World position of a point on the course: section, distance into it (corner included) and lane offset. */
+  pos(secI: number, d: number, x: number): { x: number; z: number; yaw: number } {
+    const s = this.sections[secI];
+    const [dx, dz] = DIR[s.h], [rx, rz] = RIGHT[s.h];
+    if (d <= s.len + CORNER / 2) {
+      return { x: s.x + dx * d + rx * x, z: s.z + dz * d + rz * x, yaw: headingYaw(s.h) };
+    }
+    // second half of the corner: already on the next heading
+    const nh = ((s.h + (s.turn === "R" ? 1 : 3)) % 4) as Heading;
+    const [ndx, ndz] = DIR[nh], [nrx, nrz] = RIGHT[nh];
+    const cx = s.x + dx * (s.len + CORNER / 2), cz = s.z + dz * (s.len + CORNER / 2);
+    const t = d - (s.len + CORNER / 2);
+    return { x: cx + ndx * t + nrx * x, z: cz + ndz * t + nrz * x, yaw: headingYaw(nh) };
+  }
+}
+export const headingYaw = (h: Heading) => [0, -Math.PI / 2, Math.PI, Math.PI / 2][h];
+
+export type RaceOpts = { seed: number; runners: number; names: string[]; colors: string[]; youIndex: number; skills?: number[] };
+export type Feed = { t: number; text: string; color: string };
+
+export class Race {
+  course: Course;
+  runners: Runner[] = [];
+  t = 0;
+  chase = -40;
+  over = false;
+  feed: Feed[] = [];
+  private rnd: () => number;
+  constructor(public o: RaceOpts) {
+    this.course = new Course(o.seed);
+    this.rnd = mulberry(o.seed ^ 0x9e37);
+    for (let i = 0; i < o.runners; i++) {
+      const row = Math.floor(i / 3);
+      this.runners.push({
+        id: i, name: o.names[i], color: o.colors[i], bot: i !== o.youIndex, skill: o.skills?.[i] ?? 0.6 + this.rnd() * 0.35,
+        sec: 0, d: 8 - row * 3.2, lane: (i % 3) - 1, x: ((i % 3) - 1) * LANE_W, y: 0, vy: 0, slide: 0, stun: 0, fall: 0, trapped: 0,
+        wriggle: 0, turned: false, out: false, outAt: 0, speed: BASE_SPEED, coins: 0, sport: 0, power: null, shield: 0, spring: 0,
+        tow: 0, towWith: -1, noBump: 0, place: i + 1, bumped: 0, ev: null,
+      });
+    }
+  }
+  S(r: Runner) {
+    return this.course.sections[r.sec].start + r.d;
+  }
+  private log(text: string, color: string) {
+    this.feed.push({ t: this.t, text, color });
+    if (this.feed.length > 6) this.feed.shift();
+  }
+  /** Speed the course runs at now (slowly rising). */
+  runSpeed() {
+    return BASE_SPEED + Math.min(4, this.t * 0.02);
+  }
+  /** The chaser: a little slower than the runners at first, faster later, so rounds end in a few minutes. */
+  chaseSpeed() {
+    return this.t < 15 ? BASE_SPEED * 0.6 : BASE_SPEED * (0.86 + Math.min(0.75, (this.t - 15) / 230));
+  }
+
+  // ---- input ----
+  left(r: Runner) { this.side(r, -1); }
+  right(r: Runner) { this.side(r, 1); }
+  private side(r: Runner, dir: -1 | 1) {
+    if (r.out || r.fall > 0) return;
+    if (r.trapped > 0) { this.struggle(r); return; }
+    const s = this.course.sections[r.sec];
+    const want: "L" | "R" = dir < 0 ? "L" : "R";
+    if (!r.turned && r.d > s.len - 12 && r.d < s.len + CORNER * 0.5 && s.turn === want) { r.turned = true; return; }
+    const nl = r.lane + dir;
+    if (nl < -1 || nl > 1) return;
+    // in a fork the girder and the roof are cut off from each other
+    if (s.forkA !== undefined && r.d > s.forkA && r.d < s.forkB! && (r.lane === -1 || nl === -1)) {
+      if (r.lane === -1) { this.dropOff(r, "stepped off the girder"); }
+      return;
+    }
+    // bump: someone already in that lane, level with you
+    for (const o of this.runners) {
+      if (o === r || o.out || o.fall > 0 || o.sec !== r.sec || o.lane !== nl || Math.abs(o.d - r.d) > 1.1) continue;
+      if (o.noBump > 0 && o.towWith === r.id) continue;
+      this.bump(r, o, dir);
+    }
+    r.lane = nl;
+  }
+  private bump(by: Runner, o: Runner, dir: -1 | 1) {
+    by.speed *= 0.93;
+    if (o.shield > 0) { o.shield = 0; by.stun = Math.max(by.stun, 0.5); this.log(`${o.name}'s shield bounced ${by.name}`, o.color); return; }
+    const s = this.course.sections[o.sec];
+    const onGirder = s.forkA !== undefined && o.d > s.forkA && o.d < s.forkB! && o.lane === -1;
+    const push = o.lane + dir;
+    if (onGirder || (s.forkA !== undefined && o.d > s.forkA && o.d < s.forkB! && push === -1)) { this.dropOff(o, `knocked off by ${by.name}`); return; }
+    if (push >= -1 && push <= 1) o.lane = push;
+    o.stun = Math.max(o.stun, 0.55);
+    o.bumped = this.t;
+    o.ev = { t: this.t, text: `Bumped by ${by.name}` };
+    this.log(`${by.name} bumped ${o.name}`, by.color);
+  }
+  private dropOff(r: Runner, why: string) {
+    r.fall = 1.8;
+    r.y = 0;
+    r.ev = { t: this.t, text: why };
+    this.log(`${r.name} ${why}`, r.color);
+  }
+  jump(r: Runner) {
+    if (r.out || r.fall > 0) return;
+    if (r.trapped > 0) { this.struggle(r); return; }
+    if (r.y <= 0.001 && r.stun <= 0) { r.vy = r.spring > 0 ? 9.5 : 7.4; r.slide = 0; }
+  }
+  slide(r: Runner) {
+    if (r.out || r.fall > 0) return;
+    if (r.trapped > 0) { this.struggle(r); return; }
+    if (r.y > 0) r.vy = Math.min(r.vy, -10);
+    r.slide = 0.75;
+  }
+  private struggle(r: Runner) {
+    r.wriggle++;
+    if (r.wriggle >= 6) this.free(r, null);
+  }
+  free(r: Runner, by: Runner | null) {
+    r.trapped = 0;
+    r.wriggle = 0;
+    r.stun = 0.2;
+    r.noBump = 5;
+    if (by) {
+      by.sport += 25;
+      by.speed *= 0.96;
+      by.tow = 1.2; r.tow = 1.2;
+      r.towWith = by.id;
+      this.log(`${by.name} freed ${r.name}`, by.color);
+    } else this.log(`${r.name} wriggled free`, r.color);
+  }
+  /** Use the power-up on yourself (target null) or give it to someone. */
+  usePower(r: Runner, target: Runner | null) {
+    const p = r.power;
+    if (!p || r.out) return;
+    const to = target ?? r;
+    if (target && target.trapped > 0) { r.power = null; this.free(target, r); return; }
+    if (p === "shield") to.shield = 12;
+    if (p === "spring") to.spring = 7;
+    if (p === "tow") { to.tow = 4; r.tow = 4; to.towWith = r.id; }
+    r.power = null;
+    if (target && target !== r) {
+      r.sport += 25;
+      this.log(`${r.name} gave ${target.name} ${p === "shield" ? "a shield" : p === "spring" ? "spring shoes" : "a tow"}`, r.color);
+    }
+  }
+  /** Who a Give goes to: someone trapped nearby first, else the nearest runner ahead, else behind. */
+  giveTarget(r: Runner): Runner | null {
+    const me = this.S(r);
+    const live = this.runners.filter((o) => o !== r && !o.out);
+    const trapped = live.filter((o) => o.trapped > 0 && Math.abs(this.S(o) - me) < 40).sort((a, b) => Math.abs(this.S(a) - me) - Math.abs(this.S(b) - me));
+    if (trapped[0]) return trapped[0];
+    const near = live.filter((o) => Math.abs(this.S(o) - me) < 35).sort((a, b) => Math.abs(this.S(a) - me) - Math.abs(this.S(b) - me));
+    return near[0] ?? null;
+  }
+
+  // ---- step ----
+  step(dt: number) {
+    if (this.over) return;
+    this.t += dt;
+    const live = this.runners.filter((r) => !r.out);
+    const lead = Math.max(...live.map((r) => this.S(r)));
+    this.course.ensure(lead);
+    this.chase += this.chaseSpeed() * dt;
+    // never further than 45 m behind the last runner, so the chase is always on
+    const last = Math.min(...live.map((r) => this.S(r)));
+    this.chase = Math.max(this.chase, last - 60);
+    for (const r of this.runners) {
+      if (r.out) continue;
+      if (r.bot) this.botThink(r, dt);
+      this.move(r, dt);
+      if (this.S(r) < this.chase) {
+        r.out = true;
+        r.outAt = this.t;
+        r.trapped = 0;
+        this.log(`${r.name} was caught by the flock`, r.color);
+      }
+    }
+    // free a trapped runner by running through them
+    for (const r of this.runners) {
+      if (r.out || r.trapped <= 0) continue;
+      for (const o of this.runners) {
+        if (o === r || o.out || o.trapped > 0 || o.fall > 0 || o.sec !== r.sec || o.lane !== r.lane) continue;
+        if (Math.abs(o.d - r.d) < 1.0 && !(o.bot && this.rnd() < 0.5 - o.skill * 0.3)) { this.free(r, o); break; }
+      }
+    }
+    const order = this.runners.filter((r) => !r.out).sort((a, b) => this.S(b) - this.S(a));
+    order.forEach((r, i) => (r.place = i + 1));
+    const outs = this.runners.filter((r) => r.out).sort((a, b) => b.outAt - a.outAt);
+    outs.forEach((r, i) => (r.place = order.length + i + 1));
+    if (order.length <= 1) this.over = true;
+  }
+
+  private move(r: Runner, dt: number) {
+    for (const k of ["stun", "slide", "shield", "spring", "tow", "noBump"] as const) r[k] = Math.max(0, r[k] - dt);
+    if (r.tow <= 0) r.towWith = -1;
+    r.x += (r.lane * LANE_W - r.x) * Math.min(1, dt * 12);
+    if (r.fall > 0) {
+      r.fall -= dt;
+      if (r.fall <= 0) { r.stun = 0.4; r.y = 0; r.vy = 0; if (this.inForkGirder(r) && r.lane === -1) r.lane = 0; }
+      return;
+    }
+    if (r.trapped > 0) { r.trapped += dt; return; }
+    const target = this.runSpeed() * (r.tow > 0 ? 1.2 : 1) * (this.onBoost(r) ? 1.18 : 1);
+    if (r.stun > 0) r.speed = Math.max(r.speed - 30 * dt, 3);
+    else r.speed += (target - r.speed) * Math.min(1, dt * 2.2);
+    // jump arc
+    if (r.y > 0 || r.vy > 0) {
+      r.vy -= 24 * dt;
+      r.y = Math.max(0, r.y + r.vy * dt);
+      if (r.y === 0) r.vy = 0;
+    }
+    const before = r.d;
+    r.d += r.speed * dt;
+    const s = this.course.sections[r.sec];
+    this.course.ensure(this.S(r));
+    // obstacles crossed this step
+    for (const ob of s.obs) {
+      if (ob.kind === "gap") {
+        if (r.d > ob.d && before < ob.d + (ob.len ?? 4) && r.y < 0.25 && !(ob.plank && r.lane === ob.skin)) {
+          if (r.shield > 0) { r.shield = 0; r.vy = 8; continue; }
+          r.d = ob.d + (ob.len ?? 4) + 0.5;
+          this.dropOff(r, "fell down the gap");
+          return;
+        }
+        continue;
+      }
+      if (ob.lane !== r.lane || !(before < ob.d && r.d >= ob.d)) continue;
+      if (ob.kind === "coin") { if (!ob.taken) ob.taken = []; if (!ob.taken[r.id] && r.y < 1.6) { ob.taken[r.id] = true; r.coins++; } continue; }
+      if (ob.kind === "box") { if (!ob.taken) ob.taken = []; if (!ob.taken[r.id] && !r.power) { ob.taken[r.id] = true; r.power = POWERS[Math.floor(this.rnd() * POWERS.length)]; } continue; }
+      const hit =
+        ob.kind === "block" ? r.y < (r.spring > 0 ? 1.0 : 1.25) :
+        ob.kind === "low" ? r.y < 0.55 :
+        ob.kind === "high" ? r.slide <= 0 :
+        ob.kind === "net" ? r.slide <= 0 : false;
+      if (!hit) continue;
+      if (!ob.taken) ob.taken = [];
+      if (ob.taken[r.id]) continue;
+      ob.taken[r.id] = true;
+      if (r.shield > 0) { r.shield = 0; this.log(`${r.name}'s shield took a hit`, r.color); continue; }
+      if (ob.kind === "net") {
+        r.trapped = 0.001; r.wriggle = 0; r.d = ob.d; r.speed = 0;
+        r.ev = { t: this.t, text: "Trapped in the laundry!" };
+        this.log(`${r.name} is trapped`, r.color);
+        return;
+      }
+      r.stun = ob.kind === "block" ? 0.9 : 0.6;
+      r.speed *= ob.kind === "block" ? 0.35 : 0.6;
+      if (ob.kind === "block") {
+        // knocked aside into a free lane next to the block
+        const freeL = [r.lane - 1, r.lane + 1].filter((l) => l >= -1 && l <= 1 && !s.obs.some((o) => o.kind === "block" && o.lane === l && Math.abs(o.d - ob.d) < 1));
+        if (freeL.length) r.lane = freeL[0];
+      }
+      r.ev = { t: this.t, text: ob.kind === "block" ? "Crashed!" : "Tripped!" };
+    }
+    // corner
+    if (!r.turned && r.d >= s.len + CORNER * 0.5) {
+      // ran into the wall at the corner
+      r.d = s.len + CORNER * 0.5 - 0.2;
+      r.stun = 1.2;
+      r.speed = 2;
+      r.turned = true;
+      r.ev = { t: this.t, text: `Missed the turn, go ${s.turn === "L" ? "left" : "right"}!` };
+    }
+    if (r.d >= s.len + CORNER) {
+      r.d -= s.len + CORNER;
+      r.sec++;
+      r.turned = false;
+    }
+  }
+  inForkGirder(r: Runner) {
+    const s = this.course.sections[r.sec];
+    return s.forkA !== undefined && r.d > s.forkA && r.d < s.forkB!;
+  }
+  private onBoost(r: Runner) {
+    return r.lane === -1 && this.inForkGirder(r);
+  }
+  /** Hops: looks a little ahead in its lane and dodges, with mistakes that depend on its skill. */
+  private botThink(r: Runner, dt: number) {
+    if (r.trapped > 0) { if (this.rnd() < dt * (2 + r.skill * 6)) this.struggle(r); return; }
+    if (r.fall > 0 || r.stun > 0.3) return;
+    const s = this.course.sections[r.sec];
+    if (!r.turned && r.d > s.len - 6 && this.rnd() < dt * (3 + r.skill * 10)) { if (this.rnd() < 0.02 + (1 - r.skill) * 0.08) r.turned = false; else r.turned = true; }
+    if (r.power && this.rnd() < dt * 0.15) {
+      const t = this.giveTarget(r);
+      this.usePower(r, t && (t.trapped > 0 || this.rnd() < 0.35 + r.skill * 0.2) ? t : null);
+    }
+    const look = 5 + r.skill * 8;
+    const ahead = s.obs.filter((o) => o.d > r.d && o.d - r.d < look);
+    const blocked = (lane: number) => ahead.some((o) => (o.lane === lane && (o.kind === "block" || o.kind === "net" || o.kind === "high" || o.kind === "low")));
+    const fork = s.forkA !== undefined && r.d > s.forkA - 8 && r.d < s.forkB!;
+    for (const o of ahead) {
+      if (o.kind === "gap") {
+        if (o.plank && o.skin === r.lane) continue;
+        const dist = o.d - r.d;
+        if (dist < 2.2 + r.speed * 0.06 && this.rnd() < 0.6 + r.skill * 0.4) this.jump(r);
+        continue;
+      }
+      if (o.lane !== r.lane) continue;
+      const dist = o.d - r.d;
+      const react = dist < 3 + r.skill * 4 && this.rnd() < dt * (4 + r.skill * 14);
+      if (!react) continue;
+      if (this.rnd() > 0.55 + r.skill * 0.45) continue; // a miss
+      if (o.kind === "low" && dist < 3.2) { this.jump(r); continue; }
+      if ((o.kind === "high" || o.kind === "net") && dist < 3.2) { this.slide(r); continue; }
+      if (o.kind === "block" || o.kind === "net" || o.kind === "high" || o.kind === "low") {
+        const options = [r.lane - 1, r.lane + 1].filter((l) => l >= -1 && l <= 1 && !blocked(l) && !(fork && (l === -1 || r.lane === -1)));
+        if (options.length) {
+          const l = options[Math.floor(this.rnd() * options.length)];
+          if (l < r.lane) this.left(r); else this.right(r);
+        }
+      }
+    }
+    // pick up coins / power boxes nearby, and sometimes bump a neighbour on purpose
+    if (this.rnd() < dt * 0.6) {
+      const want = ahead.find((o) => (o.kind === "box" && !r.power) || o.kind === "coin");
+      if (want && want.lane !== r.lane && !blocked(want.lane) && !(fork && (want.lane === -1 || r.lane === -1))) want.lane < r.lane ? this.left(r) : this.right(r);
+    }
+    if (this.t > 6 && this.rnd() < dt * 0.2 * (1.2 - r.skill)) {
+      const n = this.runners.find((o) => o !== r && !o.out && o.sec === r.sec && Math.abs(o.d - r.d) < 0.9 && Math.abs(o.lane - r.lane) === 1);
+      if (n && !(fork && (n.lane === -1 || r.lane === -1))) n.lane < r.lane ? this.left(r) : this.right(r);
+    }
+    // at a fork: some go for the girder
+    if (s.forkA !== undefined && r.d > s.forkA - 9 && r.d < s.forkA - 2 && this.rnd() < dt * 2) {
+      if (r.id % 2 === 0 && r.lane !== -1) this.left(r);
+      if (r.id % 2 === 1 && r.lane === -1) this.right(r);
+    }
+  }
+}
