@@ -9,12 +9,13 @@ type Set = { map: THREE.Texture; normal?: THREE.Texture; rough?: THREE.Texture }
 const FILES: Record<string, [string, string | null, string | null]> = {
   roof: ["roof_base.webp", "roof_normal.webp", "roof_rough.webp"],
   crack: ["crack_base.webp", "crack_normal.webp", "crack_rough.webp"],
-  wall: ["wall1_base.webp", null, "wall1_rough.webp"],
 };
+// Poly Haven sets (CC0), AO baked into the colour
+for (const k of ["brick", "precast", "tie", "ymetal", "rust", "dark", "gravel"]) FILES[k] = [`${k}_base.webp`, `${k}_normal.webp`, `${k}_rough.webp`];
 const sets: Record<string, Set> = {};
 let loading: Promise<void> | null = null;
 
-export function envTex(name: keyof typeof FILES): Set | null {
+export function envTex(name: string): Set | null {
   return sets[name] ?? null;
 }
 

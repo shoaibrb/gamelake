@@ -4,6 +4,7 @@
  * and removed behind the last runner.
  */
 import * as THREE from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { CORNER, FORK_LEFT, FORK_RIGHT, LANE_W, ROOF_W, Race, swingX, ventActive, Runner, Section, headingYaw, forkBend, type Hazard, type Power, type Throw, type Tile } from "./engine";
 import { Flock, type Aim } from "./pigeons";
 import { JOINTS, coloredModel, runnerModel } from "./model";
@@ -82,9 +83,48 @@ function groundMaterial(set: ReturnType<typeof envTex>, fallback: THREE.Texture)
   };
   return m;
 }
+/** A PBR set mapped by world position and facing (each face takes the two world axes it lies along), so any
+ *  box, cylinder or ribbon gets the texture at real size with no UVs needed. `tile` = metres per repeat. */
+function texMat(set: NonNullable<ReturnType<typeof envTex>>, tile: number, color: THREE.ColorRepresentation = "#ffffff", side: THREE.Side = THREE.FrontSide, metal = 0) {
+  const m = new THREE.MeshStandardMaterial({ map: set.map, normalMap: set.normal ?? null, roughnessMap: set.rough ?? null, roughness: 1, metalness: metal, color, side });
+  m.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader.replace("#include <uv_vertex>", `#include <uv_vertex>
+      vec3 bpN = normalize(mat3(modelMatrix) * normal);
+      vec3 bpP = (modelMatrix * vec4(position, 1.0)).xyz;
+      vec3 bpA = abs(bpN);
+      vec2 wuv = bpA.y > max(bpA.x, bpA.z) ? bpP.xz : (bpA.x > bpA.z ? vec2(bpP.z * sign(bpN.x), bpP.y) : vec2(-bpP.x * sign(bpN.z), bpP.y));
+      wuv /= ${tile.toFixed(3)};
+      #ifdef USE_MAP
+        vMapUv = wuv;
+      #endif
+      #ifdef USE_NORMALMAP
+        vNormalMapUv = wuv;
+      #endif
+      #ifdef USE_ROUGHNESSMAP
+        vRoughnessMapUv = wuv;
+      #endif`);
+  };
+  return m;
+}
+/** Which plain colours become which texture set (and at what size), once the sets have loaded. */
+const TEX_FOR: Record<string, [string, number, string, number?]> = {
+  "#a5523c": ["brick", 4.4, "#ffffff"], // low walls
+  "#9c3f2c": ["brick", 4.4, "#d9c4bc"], // chimneys
+  "#b3593b": ["brick", 4.4, "#f2d8cc"],
+  "#d9cbb8": ["precast", 2.4, "#ffffff"], // caps, ledges, sills
+  "#b8664b": ["tie", 3.2, "#f3ebe2"], // stair huts
+  "#3d434b": ["dark", 1.6, "#ffffff", 0.3], // frames, legs, rims
+  "#b9c0c7": ["dark", 1.6, "#ffffff", 0.3], // AC units (brightened below)
+  "#6b7279": ["dark", 1.6, "#ffffff", 0.3], // vent boxes
+  "#5d646c": ["ymetal", 1.4, "#ffffff", 0.2], // hatch frame and lid
+  "#ffcf3a": ["ymetal", 1.4, "#ffffff", 0.2], // barrier bars
+  "#8a5a3a": ["rust", 2.2, "#ffffff", 0.3], // water tank
+  "#5d3b30": ["rust", 2.2, "#a08070", 0.3], // tank roof
+};
+const BRIGHT: Record<string, number> = { "#b9c0c7": 2.4, "#6b7279": 1.6 };
+
 /** The artist's brick wall with windows: one repeat is 6.4 × 6.4 m (two floors of four windows), five repeats
  *  down the 32 m wall. Buildings get a slight tint each so a street isn't all one colour. */
-const WALL_TILE = 6.4;
 const WALL_TINTS = ["#ffffff", "#f3d9c8", "#e6ece9", "#ffe6c2", "#d9cfc4", "#f5c9b8", "#e9e0d2", "#cfd8dc"];
 
 function tarTex() {
@@ -172,6 +212,12 @@ export class World {
     return this.mats[key] ?? (this.mats[key] = make());
   }
   std(c: string, rough = 0.8, metal = 0, emissive?: string, ei = 0) {
+    const t = TEX_FOR[c], set = t && envTex(t[0]);
+    if (t && set && !emissive) return this.mat(`t${c}`, () => {
+      const m = texMat(set, t[1], t[2], THREE.FrontSide, t[3] ?? 0);
+      if (BRIGHT[c]) m.color.multiplyScalar(BRIGHT[c]);
+      return m;
+    });
     return this.mat(`s${c}${rough}${metal}${emissive}${ei}`, () => new THREE.MeshStandardMaterial({ color: c, roughness: rough, metalness: metal, ...(emissive ? { emissive, emissiveIntensity: ei } : {}) }));
   }
   box(p: THREE.Object3D, w: number, h: number, d: number, m: THREE.Material, x: number, y: number, z: number, shadow = true) {
@@ -221,30 +267,77 @@ export class World {
     return [s.x + rx * x + dx * d, s.z + rz * x + dz * d];
   }
 
-  /** A wall material from the artist's brick-and-windows set (cached per repeat count and tint). */
-  private wallMat(ru: number, rv: number, k: number, strip = false) {
-    const key = `wall:${ru}:${rv}:${k % WALL_TINTS.length}:${strip}`;
-    return this.mat(key, () => {
-      const set = envTex("wall")!;
-      const map = set.map.clone(); map.repeat.set(ru, rv); map.needsUpdate = true;
-      const rough = set.rough?.clone(); if (rough) { rough.repeat.set(ru, rv); rough.needsUpdate = true; }
-      return new THREE.MeshStandardMaterial({ map, roughnessMap: rough ?? null, roughness: 1, color: WALL_TINTS[k % WALL_TINTS.length], side: strip ? THREE.DoubleSide : THREE.FrontSide });
-    });
+  /** Brick for building walls (a slight tint per building so a street isn't one colour). */
+  private brickWall(k: number, double = false) {
+    return this.mat(`brickwall:${k % WALL_TINTS.length}:${double}`, () => texMat(envTex("brick")!, 4.4, WALL_TINTS[k % WALL_TINTS.length], double ? THREE.DoubleSide : THREE.FrontSide));
+  }
+  /** Windows on every face of a building: real 3D frames, sills and lintels around recessed glass, every 1.6 m
+   *  along and every 2.67 m down. Collected per section and drawn as a few instanced meshes. */
+  private secG: THREE.Group | null = null;
+  private win: { m: THREE.Matrix4; c: THREE.Color }[] = [];
+  private windows(G: THREE.Group, x0: number, x1: number, d0: number, d1: number, floors: number) {
+    const off = G === this.secG ? 0 : G.position.y;
+    const rnd = rndOf(Math.floor(x0 * 7 + d0 * 13));
+    const glass = [new THREE.Color("#2e4a66"), new THREE.Color("#4f7396"), new THREE.Color("#d8c9a8"), new THREE.Color("#3a5878"), new THREE.Color("#ffd28a")];
+    const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1), p = new THREE.Vector3();
+    const faces: [number, number, number, number, number][] = [
+      // [fixed coord, from, to, along-axis (0 = along z, 1 = along x), outward sign]
+      [x1, d0, d1, 0, 1], [x0, d0, d1, 0, -1], [d0, x0, x1, 1, 1], [d1, x0, x1, 1, -1],
+    ];
+    for (const [fix, a, b, ax, sg] of faces) {
+      const n = Math.floor((b - a) / 1.6);
+      if (n < 1) continue;
+      const start = a + ((b - a) - n * 1.6) / 2 + 0.8;
+      q.setFromAxisAngle(up, ax === 0 ? (sg > 0 ? Math.PI / 2 : -Math.PI / 2) : (sg > 0 ? Math.PI : 0));
+      for (let f = 0; f < floors; f++)
+        for (let i = 0; i < n; i++) {
+          const u = start + i * 1.6, y = off - 2.2 - f * 2.667;
+          if (ax === 0) p.set(fix, y, -u); else p.set(u, y, -fix);
+          const r = rnd();
+          this.win.push({ m: new THREE.Matrix4().compose(p.clone(), q, one), c: glass[r < 0.04 ? 4 : r < 0.22 ? 2 : r < 0.6 ? 0 : r < 0.85 ? 3 : 1] });
+        }
+    }
+  }
+  /** Turn the collected windows into instanced meshes on the section. */
+  private flushWindows(G: THREE.Group) {
+    const n = this.win.length;
+    this.win = this.win.slice(0, 4000);
+    if (!n) return;
+    const g = this.geo;
+    // one window, facing +z out of a wall at z = 0: frame ring, glass set back, sill and lintel
+    if (!g.winFrame) {
+      const parts = [
+        new THREE.BoxGeometry(0.96, 0.09, 0.12).translate(0, 0.725, 0.04), new THREE.BoxGeometry(0.96, 0.09, 0.12).translate(0, -0.725, 0.04),
+        new THREE.BoxGeometry(0.09, 1.54, 0.12).translate(-0.435, 0, 0.04), new THREE.BoxGeometry(0.09, 1.54, 0.12).translate(0.435, 0, 0.04),
+        new THREE.BoxGeometry(0.05, 1.38, 0.05).translate(0, 0, 0.0), new THREE.BoxGeometry(0.8, 0.05, 0.05).translate(0, 0.25, 0.0),
+      ];
+      g.winFrame = mergeGeometries(parts)!;
+      g.winGlass = new THREE.PlaneGeometry(0.82, 1.38).translate(0, 0, -0.02);
+      g.winStone = mergeGeometries([new THREE.BoxGeometry(1.12, 0.09, 0.24).translate(0, -0.82, 0.08), new THREE.BoxGeometry(1.1, 0.16, 0.08).translate(0, 0.86, 0.04)])!;
+    }
+    const frame = new THREE.InstancedMesh(g.winFrame, this.std("#f1ece2", 0.6), this.win.length);
+    const glass = new THREE.InstancedMesh(g.winGlass, this.mat("winglass", () => new THREE.MeshStandardMaterial({ roughness: 0.12, metalness: 0.35, envMapIntensity: 1.2 })), this.win.length);
+    const stone = new THREE.InstancedMesh(g.winStone, this.std("#d9cbb8", 0.8), this.win.length);
+    this.win.forEach((w, i) => { frame.setMatrixAt(i, w.m); glass.setMatrixAt(i, w.m); stone.setMatrixAt(i, w.m); glass.setColorAt(i, w.c); });
+    for (const im of [frame, glass, stone]) { im.name = "windows"; im.receiveShadow = true; G.add(im); }
+    this.win = [];
   }
 
   // ---- building the course ----
   private slab(G: THREE.Group, x0: number, x1: number, d0: number, d1: number, wall: number) {
     // roof surface (tar tiles) on top of a brick building that goes down to the street
     const w = x1 - x0, l = d1 - d0;
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(w, 0.3, l), this.roofMat);
+    const nb = G !== this.secG;
+    const gravel = nb ? envTex("gravel") : null;
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(w, 0.3, l), gravel ? this.mat("gravelroof", () => texMat(gravel, 3, "#ffffff")) : this.roofMat);
     roof.position.set((x0 + x1) / 2, -0.15, -(d0 + d1) / 2);
     roof.receiveShadow = true;
     roof.name = "roof";
     G.add(roof);
     // a whole number of window tiles along every face (never a window cut in half at a corner)
-    const art = envTex("wall");
+    const brick = envTex("brick");
     const face = (len: number) => {
-      if (art) return this.wallMat(Math.max(1, Math.round(len / WALL_TILE)), 32 / WALL_TILE, wall);
+      if (brick) return this.brickWall(wall);
       const t = this.facades[wall % this.facades.length].clone();
       t.needsUpdate = true;
       t.repeat.set(Math.max(1, Math.round(len / 6.4)), 6);
@@ -256,6 +349,7 @@ export class World {
     body.receiveShadow = true;
     body.name = "building";
     G.add(body);
+    if (brick) this.windows(G, x0, x1, d0, d1, nb ? 4 : 6);
     // cornice
     this.box(G, w + 0.3, 0.3, l + 0.3, this.std("#d9cbb8", 0.8), (x0 + x1) / 2, -0.5, -(d0 + d1) / 2, false).name = "cornice";
   }
@@ -272,6 +366,8 @@ export class World {
   buildSection(s: Section) {
     const G = new THREE.Group();
     G.name = `section_${s.i}`;
+    this.secG = G;
+    this.win = [];
     G.position.set(s.x, 0, s.z);
     G.rotation.y = headingYaw(s.h);
     const half = ROOF_W / 2;
@@ -348,12 +444,13 @@ export class World {
     for (let dd = -6; dd < s.len + CORNER; dd += 13 + rnd() * 5) for (const side of [-1, 1]) place(dd, side, false);
     // the street far below (so a gap in the buildings shows a street, not the sky)
     this.box(G, ROOF_W + 70, 0.2, s.len + CORNER + 16, this.std("#55504d", 0.95), 0, -32.2, -(s.len + CORNER) / 2, false);
+    this.flushWindows(G);
     this.scene.add(G);
     this.built.set(s.i, G);
   }
 
   /** A smooth strip between two lines of points (roofs, walls, parapet tops), UVs along its length. */
-  private strip(G: THREE.Object3D, a: THREE.Vector3[], b: THREE.Vector3[], m: THREE.Material, uLen: number, vLen: number, shadow = true) {
+  private strip(G: THREE.Object3D, a: THREE.Vector3[], b: THREE.Vector3[], m: THREE.Material, uLen: number, vLen: number, shadow = true, flat = false) {
     const pos: number[] = [], uv: number[] = [], idx: number[] = [];
     if (uLen < 0) {
       let total = 0;
@@ -372,8 +469,10 @@ export class World {
     g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
     g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
     g.setIndex(idx);
-    g.computeVertexNormals();
-    const mesh = new THREE.Mesh(g, m);
+    // flat: every face keeps its own normal (sharp corners, e.g. the light well), so textures mapped by facing don't smear
+    const gg = flat ? g.toNonIndexed() : g;
+    gg.computeVertexNormals();
+    const mesh = new THREE.Mesh(gg, m);
     mesh.receiveShadow = true;
     mesh.castShadow = shadow;
     G.add(mesh);
@@ -386,7 +485,7 @@ export class World {
   private forkBranches(G: THREE.Group, s: Section, wall: number) {
     const A = s.forkA!, B = s.forkB!;
     const fac = (k: number) => {
-      if (envTex("wall")) return this.wallMat(1, 1, k, true);
+      if (envTex("brick")) return this.brickWall(k, true);
       const t = this.facades[k % this.facades.length].clone();
       t.needsUpdate = true;
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
@@ -394,8 +493,9 @@ export class World {
     };
     const safeWall = fac(wall + 1), shortWall = fac(wall + 3);
     const roofM = this.roofMat;
-    const brick = this.mat("pbrick", () => new THREE.MeshStandardMaterial({ color: "#a5523c", roughness: 0.9, side: THREE.DoubleSide }));
-    const cap = this.mat("pcap", () => new THREE.MeshStandardMaterial({ color: "#d9cbb8", roughness: 0.8, side: THREE.DoubleSide }));
+    const bs = envTex("brick"), ps = envTex("precast");
+    const brick = this.mat("pbrick", () => bs ? texMat(bs, 4.4, "#ffffff", THREE.DoubleSide) : new THREE.MeshStandardMaterial({ color: "#a5523c", roughness: 0.9, side: THREE.DoubleSide }));
+    const cap = this.mat("pcap", () => ps ? texMat(ps, 2.4, "#ffffff", THREE.DoubleSide) : new THREE.MeshStandardMaterial({ color: "#d9cbb8", roughness: 0.8, side: THREE.DoubleSide }));
     const V = (x: number, y: number, d: number) => new THREE.Vector3(x, y, -d);
     // Both branches are sampled every 0.5 m. Widths are measured square to each branch (x offsets × n), so the
     // outer edges start exactly on the main roof's edges (±ROOF_W/2) and every branch keeps its full width in the bend.
@@ -428,7 +528,7 @@ export class World {
     this.strip(G, line((e) => e.sl, 0, A, t0), line(shortIn, 0, A, t0), roofM, 4, 4, false);
     this.strip(G, line((e) => e.sl, 0, t1, B), line(shortIn, 0, t1, B), roofM, 4, 4, false);
     // building walls down to the street: outer edges always, inner edges and the two end walls around the light well
-    const wallV = envTex("wall") ? WALL_TILE : 32 / 6;
+    const wallV = 32 / 6;
     const walls = (f: (e: E) => number, m: THREE.Material, from = A, to = B) => this.strip(G, line(f, 0, from, to), line(f, -32, from, to), m, -6.4, wallV, false);
     walls((e) => e.sl, shortWall);
     walls((e) => e.rr, safeWall);
@@ -466,7 +566,7 @@ export class World {
         return [mx * k, md * k] as [number, number];
       });
       const at = (off: number, y: number) => [...ring, ring[0]].map(([x, d], i) => { const [nx, nd] = nrm[i % n]; return V(x + nx * off, y, d + nd * off); });
-      this.strip(G, at(0, 0), at(0, -32), safeWall, -6.4, wallV, false);
+      this.strip(G, at(0, 0), at(0, -32), safeWall, -6.4, wallV, false, true);
       this.strip(G, at(0.32, 0), at(0.32, 0.7), brick, 4, 1);
       this.strip(G, at(0, 0), at(0, 0.7), brick, 4, 1);
       this.strip(G, at(0.38, 0.8), at(-0.06, 0.8), cap, 4, 1);
