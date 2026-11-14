@@ -61,6 +61,40 @@ function facadeTex(wall: string, seed: number) {
   }, [1, 1]);
 }
 
+/** Roof paving (artist's PBR set in /rooftop: colour, normal, roughness), mapped from world X/Z so the tiles run
+ *  on across every roof piece with no seams. Until the pictures load it uses the drawn tar texture. */
+const ROOF_TILE_M = 3.2;
+function roofMaterial(fallback: THREE.Texture) {
+  const m = new THREE.MeshStandardMaterial({ map: fallback, roughness: 0.9, side: THREE.DoubleSide });
+  m.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader.replace("#include <uv_vertex>", `#include <uv_vertex>
+      vec2 wuv = (modelMatrix * vec4(position, 1.0)).xz / ${ROOF_TILE_M.toFixed(2)};
+      #ifdef USE_MAP
+        vMapUv = wuv;
+      #endif
+      #ifdef USE_NORMALMAP
+        vNormalMapUv = wuv;
+      #endif
+      #ifdef USE_ROUGHNESSMAP
+        vRoughnessMapUv = wuv;
+      #endif`);
+  };
+  const L = new THREE.TextureLoader();
+  const load = (f: string, srgb: boolean) => new Promise<THREE.Texture>((ok, no) => L.load(`/rooftop/${f}`, (t) => {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.anisotropy = 4;
+    if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+    ok(t);
+  }, undefined, no));
+  Promise.all([load("roof_base.webp", true), load("roof_normal.webp", false), load("roof_rough.webp", false)])
+    .then(([c, n, r]) => {
+      m.map = c; m.normalMap = n; m.roughnessMap = r; m.roughness = 1; m.normalScale.set(1, 1);
+      m.needsUpdate = true;
+    })
+    .catch(() => { /* keep the drawn tar */ });
+  return m;
+}
+
 function tarTex() {
   const r = rndOf(5);
   return canvasTex(512, 512, (g) => {
@@ -99,6 +133,8 @@ export class World {
   private tar: THREE.Texture;
   runnerMeshes: RunnerMesh[] = [];
   private flock: Flock;
+  /** The roof surface: one shared material, its tiles laid out in world space so every roof, fork and tile lines up. */
+  private roofMat: THREE.MeshStandardMaterial;
   /** Pigeons in the flock (main swarm, scouts that close in on you, swarms over caught and mobbed runners). */
   static BIRDS = 52;
   private camYaw = 0;
@@ -129,6 +165,7 @@ export class World {
     this.sun = sun;
     this.facades = WALLS.map((w, i) => facadeTex(w, i + 3));
     this.tar = tarTex();
+    this.roofMat = roofMaterial(this.tar);
     // the pigeon flock that chases everyone
     this.flock = new Flock(World.BIRDS);
     this.scene.add(this.flock.group);
@@ -196,10 +233,7 @@ export class World {
   private slab(G: THREE.Group, x0: number, x1: number, d0: number, d1: number, wall: number) {
     // roof surface (tar tiles) on top of a brick building that goes down to the street
     const w = x1 - x0, l = d1 - d0;
-    const tex = this.tar.clone();
-    tex.needsUpdate = true;
-    tex.repeat.set(w / 4, l / 4);
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(w, 0.3, l), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.92 }));
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(w, 0.3, l), this.roofMat);
     roof.position.set((x0 + x1) / 2, -0.15, -(d0 + d1) / 2);
     roof.receiveShadow = true;
     roof.name = "roof";
@@ -353,8 +387,7 @@ export class World {
       return new THREE.MeshStandardMaterial({ map: t, roughness: 0.85, side: THREE.DoubleSide });
     };
     const safeWall = fac(wall + 1), shortWall = fac(wall + 3);
-    const tar = this.tar.clone(); tar.needsUpdate = true; tar.wrapS = tar.wrapT = THREE.RepeatWrapping;
-    const roofM = new THREE.MeshStandardMaterial({ map: tar, roughness: 0.92, side: THREE.DoubleSide });
+    const roofM = this.roofMat;
     const brick = this.mat("pbrick", () => new THREE.MeshStandardMaterial({ color: "#a5523c", roughness: 0.9, side: THREE.DoubleSide }));
     const cap = this.mat("pcap", () => new THREE.MeshStandardMaterial({ color: "#d9cbb8", roughness: 0.8, side: THREE.DoubleSide }));
     const V = (x: number, y: number, d: number) => new THREE.Vector3(x, y, -d);
@@ -441,7 +474,7 @@ export class World {
       g.strokeStyle = "#3b322c"; g.lineWidth = 3;
       g.beginPath(); g.moveTo(10, 20); g.lineTo(50, 60); g.lineTo(40, 110); g.moveTo(50, 60); g.lineTo(110, 70); g.lineTo(120, 30); g.stroke();
     }) }));
-    const plain = this.mat("tileplain", () => new THREE.MeshStandardMaterial({ map: this.tar, roughness: 0.92 }));
+    const plain = this.roofMat;
     for (const t of s.tiles ?? []) {
       const dm = t.d + 1.2, bend = forkBend(s, dm, true), slope = forkBend(s, dm + 0.5, true) - forkBend(s, dm - 0.5, true);
       const tile = new THREE.Mesh(this.geo.tile ?? (this.geo.tile = new THREE.BoxGeometry(2.45, 0.3, 2.38)), t.crumble ? crack : plain);
