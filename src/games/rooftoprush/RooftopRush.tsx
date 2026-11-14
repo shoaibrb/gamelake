@@ -49,7 +49,7 @@ export default function RooftopRush() {
   // main loop
   useEffect(() => {
     if (phase !== "count" && phase !== "run" && phase !== "done") return;
-    let last = performance.now(), acc = 0, hudAt = 0;
+    let last = performance.now(), hudAt = 0;
     const loop = (now: number) => {
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
@@ -59,7 +59,6 @@ export default function RooftopRush() {
         // step the run with the frame's own time (in slices of at most 1/60 s), so motion matches the display
         let left = dt;
         while (left > 1e-4) { const h = Math.min(1 / 60, left); r.step(h); left -= h; }
-        void acc;
       }
       const W = el.clientWidth, H = el.clientHeight;
       w.update(phase === "run" ? dt : 0.001, W, H);
@@ -133,8 +132,10 @@ export default function RooftopRush() {
     const me = r.runners[0];
     const dx = e.clientX - t0.x, dy = e.clientY - t0.y;
     if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) { if (me.trapped > 0) r.jump(me); return; }
-    if (Math.abs(dx) > Math.abs(dy)) (dx < 0 ? r.left(me) : r.right(me));
-    else (dy < 0 ? r.jump(me) : r.slide(me));
+    if (Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) r.left(me); else r.right(me);
+    } else if (dy < 0) r.jump(me);
+    else r.slide(me);
   };
 
   const me = race.current?.runners[0];

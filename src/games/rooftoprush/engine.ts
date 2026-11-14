@@ -520,11 +520,15 @@ export class Race {
     // pick up coins / power boxes nearby, and sometimes bump a neighbour on purpose
     if (this.rnd() < dt * 0.6) {
       const want = ahead.find((o) => (o.kind === "box" && !r.power) || o.kind === "coin");
-      if (want && want.lane !== r.lane && !blocked(want.lane) && !(fork && (want.lane === -1 || r.lane === -1))) want.lane < r.lane ? this.left(r) : this.right(r);
+      if (want && want.lane !== r.lane && !blocked(want.lane) && !(fork && (want.lane === -1 || r.lane === -1))) {
+        if (want.lane < r.lane) this.left(r); else this.right(r);
+      }
     }
     if (this.t > 6 && this.rnd() < dt * 0.2 * (1.2 - r.skill)) {
       const n = this.runners.find((o) => o !== r && !o.out && o.sec === r.sec && Math.abs(o.d - r.d) < 0.9 && Math.abs(o.lane - r.lane) === 1);
-      if (n && !(fork && (n.lane === -1 || r.lane === -1))) n.lane < r.lane ? this.left(r) : this.right(r);
+      if (n && !(fork && (n.lane === -1 || r.lane === -1))) {
+        if (n.lane < r.lane) this.left(r); else this.right(r);
+      }
     }
     // at a fork: some go for the girder
     if (s.forkA !== undefined && r.d > s.forkA - 9 && r.d < s.forkA - 2 && this.rnd() < dt * 2) {
