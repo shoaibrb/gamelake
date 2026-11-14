@@ -57,9 +57,9 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "neon", hole: 3 },
-          alt: "Hole 3 of Neon City from above: a long green lane with a red spinner bar turning across the middle and three bumpers between it and the cup.",
-          caption: "Neon City: the bar sweeps across the lane. Watch it turn once, then putt so the ball reaches it just after the bar passes.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 8 },
+          alt: "Hole 8 of Neon City, Turnstile, from above: two walls cross the field, each with a doorway in the middle where a spinner bar turns, and bumpers either side. The cup is past the second wall.",
+          caption: "Turnstile on Neon City: a bar turns in each doorway. Watch it go round once, then putt so the ball reaches the door just after an arm passes.",
         },
         {
           type: "p",

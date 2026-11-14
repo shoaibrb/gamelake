@@ -58,9 +58,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "neon", hole: 3 },
-          alt: "Neon Şehir'in 3. deliği, yukarıdan: ortasında dönen kırmızı bir çubuk ve onunla delik arasında üç tampon olan uzun yeşil bir yol.",
-          caption: "Neon Şehir: çubuk yolu süpürüyor. Bir tur dönüşünü izle, sonra top çubuk geçtikten hemen sonra varacak şekilde vur.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 8 },
+          alt: "Neon Şehir'in 8. deliği, Turnike, yukarıdan: alanı iki duvar kesiyor, her birinin ortasında dönen bir kolun olduğu bir kapı ve yanlarda tamponlar var. Delik ikinci duvarın ötesinde.",
+          caption: "Neon Şehir'de Turnike: her kapıda bir kol dönüyor. Bir tur dönüşünü izle, sonra top kapıya bir kol geçtikten hemen sonra varacak şekilde vur.",
         },
         {
           type: "p",

@@ -58,9 +58,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "neon", hole: 3 },
-          alt: "Bahn 3 von Neonstadt von oben: eine lange grüne Bahn mit einem roten Drehbalken in der Mitte und drei Bumpern zwischen ihm und dem Loch.",
-          caption: "Neonstadt: Der Balken fegt über die Bahn. Schau ihm eine Runde zu und putte so, dass der Ball kurz nach dem Balken ankommt.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 8 },
+          alt: "Bahn 8 von Neonstadt, Drehkreuz, von oben: zwei Wände queren das Feld, jede mit einer Tür in der Mitte, in der sich ein Drehbalken dreht, und Bumpern an den Seiten. Das Loch liegt hinter der zweiten Wand.",
+          caption: "Drehkreuz in Neonstadt: in jeder Tür dreht sich ein Balken. Schau ihm eine Runde zu und putte so, dass der Ball kurz nach einem Arm an der Tür ankommt.",
         },
         {
           type: "p",

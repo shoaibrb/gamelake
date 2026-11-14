@@ -58,9 +58,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "neon", hole: 3 },
-          alt: "Hoyo 3 de Ciudad Neón visto desde arriba: una calle verde y larga con una barra giratoria roja en medio y tres topes entre ella y el hoyo.",
-          caption: "Ciudad Neón: la barra barre la calle. Mírala girar una vez y golpea para que la bola llegue justo después de que pase.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 8 },
+          alt: "Hoyo 8 de Ciudad Neón, Torniquete, visto desde arriba: dos muros cruzan el campo, cada uno con una puerta en medio donde gira un aspa, y topes a los lados. El hoyo está pasado el segundo muro.",
+          caption: "Torniquete en Ciudad Neón: un aspa gira en cada puerta. Mírala dar una vuelta y golpea para que la bola llegue a la puerta justo después de que pase un brazo.",
         },
         {
           type: "p",

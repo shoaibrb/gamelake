@@ -58,9 +58,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "neon", hole: 3 },
-          alt: "Dołek 3 Neonowego Miasta z góry: długi zielony tor z czerwoną obrotową belką pośrodku i trzema odbijaczami między nią a dołkiem.",
-          caption: "Neonowe Miasto: belka zamiata tor. Popatrz, jak obraca się raz, i uderz tak, żeby piłka dotarła tuż po jej przejściu.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 8 },
+          alt: "Dołek 8 Neonowego Miasta, Bramka obrotowa, z góry: dwie ściany przecinają pole, każda z przejściem pośrodku, w którym obraca się belka, i odbijaczami po bokach. Dołek jest za drugą ścianą.",
+          caption: "Bramka obrotowa w Neonowym Mieście: w każdym przejściu obraca się belka. Popatrz, jak robi jeden obrót, i uderz tak, żeby piłka dotarła do przejścia tuż po ramieniu.",
         },
         {
           type: "p",

@@ -58,9 +58,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "neon", hole: 3 },
-          alt: "Buca 3 di Città Neon vista dall'alto: una lunga corsia verde con una barra rotante rossa al centro e tre respingenti tra lei e la buca.",
-          caption: "Città Neon: la barra spazza la corsia. Guardala girare una volta, poi tira in modo che la pallina arrivi subito dopo il suo passaggio.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 8 },
+          alt: "Buca 8 di Città Neon, Tornello, vista dall'alto: due muri attraversano il campo, ognuno con una porta al centro dove gira una barra, e respingenti ai lati. La buca è oltre il secondo muro.",
+          caption: "Tornello in Città Neon: in ogni porta gira una barra. Guardala fare un giro, poi tira in modo che la pallina arrivi alla porta subito dopo il passaggio di un braccio.",
         },
         {
           type: "p",

@@ -58,9 +58,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "neon", hole: 3 },
-          alt: "Buraco 3 da Cidade Neon visto de cima: uma pista verde e comprida com uma barra giratória vermelha no meio e três batentes entre ela e o buraco.",
-          caption: "Cidade Neon: a barra varre a pista. Veja ela girar uma vez e taque para a bola chegar logo depois que a barra passar.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 8 },
+          alt: "Buraco 8 da Cidade Neon, Catraca, visto de cima: duas paredes cruzam o campo, cada uma com uma porta no meio onde gira uma pá, e batentes dos lados. O buraco fica depois da segunda parede.",
+          caption: "Catraca na Cidade Neon: uma pá gira em cada porta. Veja ela dar uma volta e taque para a bola chegar à porta logo depois que um braço passar.",
         },
         {
           type: "p",

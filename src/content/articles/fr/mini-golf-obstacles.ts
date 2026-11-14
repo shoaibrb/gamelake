@@ -58,9 +58,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "neon", hole: 3 },
-          alt: "Trou 3 de Ville Néon vu de dessus : une longue piste verte avec une barre rouge qui tourne au milieu et trois bumpers entre elle et le trou.",
-          caption: "Ville Néon : la barre balaie la piste. Regardez-la tourner une fois, puis jouez pour que la balle arrive juste après son passage.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 8 },
+          alt: "Trou 8 de Ville Néon, Tourniquet, vu de dessus : deux murs traversent le terrain, chacun avec une porte au milieu où tourne une barre, et des bumpers de chaque côté. Le trou est après le second mur.",
+          caption: "Tourniquet sur Ville Néon : une barre tourne dans chaque porte. Regardez-la faire un tour, puis jouez pour que la balle arrive à la porte juste après le passage d'un bras.",
         },
         {
           type: "p",
