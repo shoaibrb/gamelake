@@ -19,7 +19,7 @@ export const ventActive = (ob: { d: number }, t: number) => (t + ob.d * 0.37) % 
 export const swingX = (ob: { d: number }, t: number) => Math.sin(t * 1.9 + ob.d * 0.7) * LANE_W * 1.25;
 /** Rolling drums: a tipped-over rack in a lane keeps sending a drum rolling back down that lane toward the runners
  *  (ROLL_LEN metres every ROLL_P seconds). Where that drum is now (distance into the section): */
-export const ROLL_P = 2.6, ROLL_LEN = 15;
+export const ROLL_P = 3.4, ROLL_LEN = 15;
 export const rollPhase = (ob: { d: number }, t: number) => (((t + ob.d * 0.53) % ROLL_P) + ROLL_P) % ROLL_P / ROLL_P;
 export const drumD = (ob: { d: number }, t: number) => ob.d - 0.9 - rollPhase(ob, t) * ROLL_LEN;
 /** Turbine vent in the middle of the roof: its housing blocks the middle lane and a two-bladed arm at shin height
@@ -1128,7 +1128,7 @@ export class Race {
       if (o.kind === "drum") {
         // a drum rolling at me: jump it; the rack: get out of the lane
         const dd = drumD(o, this.t) - r.d;
-        if (dd > 0 && dd < 2.4 + r.speed * 0.06 && this.rnd() < dt * (3 + r.skill * 12)) this.jump(r);
+        if (dd > 0 && dd < 3.2 + r.speed * 0.09 && this.rnd() < dt * (5 + r.skill * 16)) this.jump(r);
       }
       if (o.kind === "vent") {
         if (dist < 2.4 + r.speed * 0.05 && ventActive(o, this.t + dist / Math.max(1, r.speed)) && this.rnd() < dt * (3 + r.skill * 12)) this.jump(r);
