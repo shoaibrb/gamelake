@@ -22,9 +22,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 13, crop: [-2, 36], shots: [{ angle: 94, power: 88 }] },
-          alt: "Bahn 13 der Canyon-Tafelberge, Die Schüssel, von oben: ein breites grünes Feld mit Sandstein-Banden, Pfeile zeigen, dass der Boden zur Mitte hin abfällt, links der Mitte steht eine runde Felssäule und um das Loch herum kleine rote Bumper. Eine limettengrüne Punktlinie führt vom Abschlag unten über ein Turbofeld, links an dem Felsen vorbei und in einem Bogen ins Loch.",
-          caption: "Die Schüssel auf den Canyon-Tafelbergen: Das Feld fällt zum Loch hin ab, der Ball muss nur die Mulde erreichen.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 8, shots: [{ angle: 86, power: 88 }] },
+          alt: "Bahn 8 der Canyon-Tafelberge, Flipper-Schlucht, von oben: Eine schräge Rampe unten führt auf einen erhöhten Tisch, auf dem fünf rote Bumper vor dem Loch stehen. Eine hellgrüne gepunktete Linie läuft vom Abschlag die Rampe hinauf auf den Tisch und bleibt neben dem Loch liegen.",
+          caption: "Flipper-Schlucht auf den Canyon-Tafelbergen: kräftig die Rampe hinauf putten. Ein Ball, der am Hang stehen bleibt, rollt bis zum Abschlag zurück.",
         },
         {
           type: "tip",
@@ -58,9 +58,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 6, crop: [12, 44] },
-          alt: "Bahn 6 der Canyon-Tafelberge, Wagenrad, von oben: Ein hölzernes Rad mit vier Speichen dreht sich mitten auf dem Feld vor dem Loch, mit einem Felsen auf jeder Seite und vier kleinen roten Bumpern.",
-          caption: "Wagenrad: Vier Speichen drehen sich vor dem Loch. Schau eine Umdrehung zu und putte dann so, dass der Ball das Rad kurz nach einer Speiche erreicht.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 3 },
+          alt: "Bahn 3 von Neonstadt von oben: eine lange grüne Bahn mit einem roten Drehbalken in der Mitte und drei Bumpern zwischen ihm und dem Loch.",
+          caption: "Neonstadt: Der Balken fegt über die Bahn. Schau ihm eine Runde zu und putte so, dass der Ball kurz nach dem Balken ankommt.",
         },
         {
           type: "p",
@@ -77,9 +77,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 12, crop: [-2, 32], tick: 515, shots: [{ angle: 89, power: 86, tick: 0, tone: "bad" }] },
-          alt: "Bahn 12 der Canyon-Tafelberge, Grubenlore, von oben: Zwei Loren auf Schienen überqueren das Feld von Seite zu Seite. Eine orange Punktlinie führt vom Abschlag gerade nach oben und trifft die hintere Lore genau in dem Moment, in dem sie die Linie kreuzt.",
-          caption: "Falsches Timing: Die zweite Lore kommt genau mit dem Ball an. Eine Sekunde früher oder später schlagen, und er kommt durch.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, shots: [{ angle: 259.9, power: 92.5, tone: "bad" }] },
+          alt: "Bahn 4 der Canyon-Tafelberge, Lorenkreuzung, von oben: Eine Grubenlore fährt auf einem Gleis quer über die untere Ebene hin und her, daneben ein erhöhter Steg und zwei Rampen. Eine orange gepunktete Linie läuft vom Abschlag über das Gleis und wird von der Lore abgelenkt.",
+          caption: "Schlechtes Timing: Die Lore kommt genau mit dem Ball an. Eine Sekunde früher oder später kommt er durch, oder der Steg bringt dich über das Gleis.",
         },
         {
           type: "p",
@@ -96,9 +96,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 8, crop: [-2, 30], shots: [{ angle: 86, power: 100 }] },
-          alt: "Bahn 8 der Canyon-Tafelberge, Trockenes Flussbett, von oben: Zwei braune Kiesstreifen ziehen sich schräg über das grüne Feld. Eine limettengrüne Punktlinie führt vom Abschlag über eine kleine Holzschanze, fliegt über den ersten Kiesstreifen und landet auf dem Rasen dahinter.",
-          caption: "Trockenes Flussbett: Die Schanze nahe dem Abschlag lässt einen Putt mit voller Kraft glatt über das erste Kiesbett fliegen.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 2 },
+          alt: "Bahn 2 der Canyon-Tafelberge, Serpentinen, von oben: drei lange Ebenen, die stufenweise abfallen, abwechselnd an den Enden durch Rampen verbunden, mit einem Streifen braunem Kies auf der untersten Ebene auf dem Weg zum Loch.",
+          caption: "Serpentinen: Der Kies auf der untersten Ebene liegt genau auf der Linie zum Loch. Geh drum herum oder putte fest genug, um gerade durchzurollen.",
         },
       ],
     },
@@ -107,20 +107,20 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Gefahren sind die einzigen Hindernisse, die einen Schlag kosten. Bei [Minigolf](/de/spiele/minigolf-spielen/) auf GameLake kommt ein Ball aus dem Teich oder einem Abgrund dorthin zurück, wo du geschlagen hast, plus ein Schlag. Die Abgründe auf den Canyon-Tafelbergen haben keine Bande, ein Ball, der von der Linie abkommt, fällt einfach hinein.",
+          text: "Gefahren sind die einzigen Hindernisse, die einen Schlag kosten. Bei [Minigolf](/de/spiele/minigolf-spielen/) auf GameLake kommt ein Ball aus dem Teich oder einem Abgrund dorthin zurück, wo du geschlagen hast, plus ein Schlag. Die Abgründe auf den Canyon-Tafelbergen haben keine Bande, ein Ball, der von der Linie abkommt, fällt einfach hinein. Ein Absturz auf eine tiefere Ebene ist etwas anderes: Er kostet nichts, und du spielst dort weiter, wo der Ball liegt, mal eine Abkürzung, mal ein langer Umweg.",
         },
         {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 3, crop: [8, 34], shots: [{ from: [-2, 12], angle: 90, power: 100 }] },
-              alt: "Bahn 3 der Canyon-Tafelberge, Seilbrücke, von oben: Ein dunkler Abgrund zieht sich über das Feld, darüber eine Plankenbrücke, am rechten Ende ein Durchgang aus Rasen und davor eine Schanze. Eine limettengrüne Punktlinie führt gerade über die Brücke und hält auf dem Rasen dahinter.",
-              caption: "Gerade über die Mitte der Brücke: sicher.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 3, shots: [{ angle: 1, power: 100 }] },
+              alt: "Bahn 3 der Canyon-Tafelberge, Zwillingsbögen, von oben: ein dunkler Abgrund mitten auf der Bahn mit einer Plankenbrücke darüber. Eine hellgrüne gepunktete Linie läuft vom Abschlag gerade über die Brücke und bleibt auf dem Rasen dahinter liegen.",
+              caption: "Gerade durch die Mitte der Brücke: sicher.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 3, crop: [8, 34], shots: [{ from: [-2, 12], angle: 84, power: 100, tone: "bad" }] },
-              alt: "Dieselbe Bahn. Eine orange Punktlinie startet an derselben Stelle etwas nach rechts, verfehlt die Brücke seitlich und endet im Abgrund, wo ein oranger Ring den Ball markiert.",
-              caption: "Ein paar Grad daneben: Der Ball verfehlt die Planken und stürzt ab.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 3, shots: [{ angle: 5, power: 100, tone: "bad" }] },
+              alt: "Dieselbe Bahn. Eine orange gepunktete Linie startet ein paar Grad daneben, verfehlt die Planken und endet im Abgrund, wo ein oranger Ring den Ball markiert.",
+              caption: "Ein paar Grad daneben: Der Ball verfehlt die Planken und fällt.",
             },
           ],
         },
@@ -135,26 +135,26 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Eine Sprungschanze wirft einen schnellen Ball in die Luft, über Abgründe, Wände und langsamen Boden. Ein langsamer Ball rollt einfach drüber, also ist eine Schanze eine Kraftprobe: zu sanft, und der Ball landet zu kurz, vielleicht genau im Abgrund, den du überfliegen wolltest; zu fest, und er kann über die Landestelle hinausfliegen.",
+          text: "Eine Sprungschanze wirft einen schnellen Ball in die Luft, über Lücken, Wände und langsamen Boden. Ein langsamer Ball rollt einfach drüber, also ist eine Schanze eine Kraftprobe: zu sanft, und der Ball landet zu kurz, vielleicht auf einer tieferen Ebene weit vom Loch; zu fest, und er kann über die Landestelle hinausfliegen.",
         },
         {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 16, crop: [-2, 34], shots: [{ angle: 77, power: 92 }] },
-              alt: "Bahn 16 der Canyon-Tafelberge, Zwei Brücken, von oben: Zwei dunkle Abgründe ziehen sich über das Feld, jeder mit einer Plankenbrücke, und nahe dem Abschlag steht eine Schanze mit einem Turbofeld davor. Eine limettengrüne Punktlinie führt über das Turbofeld, die Schanze hinauf, fliegt über den ersten Abgrund und rollt weiter über die zweite Brücke.",
-              caption: "Kräftig übers Turbofeld und die Schanze hinauf: Der Ball überfliegt den ersten Abgrund und rollt weiter über die zweite Brücke.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 99 }] },
+              alt: "Bahn 6 der Canyon-Tafelberge, Tafelberg-Sprung, von oben: zwei Tafelberge mit einem Kies-Canyonboden dazwischen, ein Turbofeld und eine Schanze am Rand des Abschlag-Tafelbergs. Eine hellgrüne Linie läuft über Turbofeld und Schanze, überfliegt die Lücke in langen Strichen und landet auf dem Tafelberg gegenüber.",
+              caption: "Volle Kraft über das Turbofeld und die Schanze hinauf: Der Ball überfliegt die Lücke und landet auf dem Tafelberg gegenüber.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 16, crop: [-2, 34], shots: [{ angle: 73, power: 60, tone: "bad" }] },
-              alt: "Dieselbe Bahn. Eine orange Punktlinie nimmt die Schanze zu langsam und endet im ersten Abgrund, markiert mit einem orangen Ring.",
-              caption: "Zu sanft: Der Ball hebt ab, landet aber im Abgrund.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 72, tone: "bad" }] },
+              alt: "Dieselbe Bahn. Eine orange Linie nimmt die Schanze zu langsam, fällt zu kurz und endet unten auf dem Kies-Canyonboden, markiert mit einem orangen Ring.",
+              caption: "Zu sanft: Der Ball fällt auf den Canyonboden und muss die Rampe wieder hinauf.",
             },
           ],
         },
         {
           type: "p",
-          text: "Turbofelder vor einer Schanze sind zum Helfen da: Roll gerade hindurch auf die Rampe zu. Bist du nicht sicher, ob die Kraft reicht, gibt es immer noch die Brücke.",
+          text: "Turbofelder vor einer Schanze sind zum Helfen da: Roll gerade hindurch auf die Rampe zu. Bist du nicht sicher, ob die Kraft reicht, gibt es immer noch den langen Weg hinunter und wieder hinauf.",
         },
       ],
     },
@@ -163,7 +163,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Alle Hindernisse aus diesem Ratgeber findest du in [Minigolf](/de/spiele/minigolf-spielen/) auf GameLake, kostenlos im Browser. Wähl unter dem Spiel die **Canyon-Tafelberge** für 18 große Bahnen auf roten Tafelbergen mit Schanzen, Abgründen, Seilbrücken, Loren und Felsen, oder den Seerosensee für Windmühlen, hohle Stämme und Teiche. Drück auf **Zeig's mir**, und Hops plant einen Putt mit der echten Physik und zeichnet ihn auf die Bahn.",
+          text: "Alle Hindernisse aus diesem Ratgeber findest du in [Minigolf](/de/spiele/minigolf-spielen/) auf GameLake, kostenlos im Browser. Wähl die **Canyon-Tafelberge** für 9 Rätsel-Bahnen auf gestaffelten roten Tafelbergen mit Rampen, Abstürzen, Schanzen, Abgründen, Loren und Bumpern, Neonstadt für Drehbalken, oder den Seerosensee für Windmühlen, hohle Stämme und Teiche. Drück auf **Zeig's mir**, und Hops plant einen Putt mit der echten Physik und zeichnet ihn auf die Bahn.",
         },
         {
           type: "p",
@@ -187,7 +187,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Was passiert, wenn der Ball von der Bahn fällt?",
-      "Bei den meisten Minigolfplätzen kostet ein Ball im Wasser oder neben der Bahn einen Schlag, und du spielst von dort weiter, wo du geschlagen hast. Auf den Canyon-Tafelbergen von GameLake passiert genau das auch, wenn der Ball in einen Abgrund fällt.",
+      "Bei den meisten Minigolfplätzen kostet ein Ball im Wasser oder neben der Bahn einen Schlag, und du spielst von dort weiter, wo du geschlagen hast. Auf den Canyon-Tafelbergen von GameLake ist das in einem Abgrund genauso, aber ein Absturz über eine Kante auf eine tiefere Ebene kostet nichts: Du spielst dort weiter, wo der Ball liegt.",
     ],
     [
       "Wie benutzt man beim Minigolf eine Sprungschanze?",

@@ -22,9 +22,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 13, crop: [-2, 36], shots: [{ angle: 94, power: 88 }] },
-          alt: "Buca 13 degli Altopiani del Canyon, La conca, vista dall'alto: un campo verde e largo con sponde di arenaria, frecce che mostrano il terreno che scende verso il centro, un pilastro di roccia rotondo a sinistra del centro e piccoli respingenti rossi intorno alla buca. Una linea tratteggiata verde lime parte dalla partenza in basso, passa su un acceleratore, va a sinistra della roccia e curva fino alla buca.",
-          caption: "La conca degli Altopiani del Canyon: il campo scende verso la buca, basta che la pallina arrivi nell'avvallamento.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 8, shots: [{ angle: 86, power: 88 }] },
+          alt: "Buca 8 degli Altopiani del Canyon, Canyon flipper, vista dall'alto: una rampa inclinata in basso sale su un tavolo rialzato dove cinque respingenti rossi stanno davanti alla buca. Una linea tratteggiata verde lime parte dal tee, sale la rampa fino al tavolo e si ferma accanto alla buca.",
+          caption: "Canyon flipper sugli Altopiani del Canyon: tira deciso su per la rampa. Una pallina che si ferma sulla salita torna rotolando fino al tee.",
         },
         {
           type: "tip",
@@ -58,9 +58,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 6, crop: [12, 44] },
-          alt: "Buca 6 degli Altopiani del Canyon, Ruota di carro, vista dall'alto: una ruota di legno a quattro raggi gira in mezzo al campo davanti alla buca, con una roccia per lato e quattro piccoli respingenti rossi.",
-          caption: "Ruota di carro: quattro raggi girano davanti alla buca. Guarda un giro, poi tira in modo che la pallina arrivi alla ruota subito dopo il passaggio di un raggio.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 3 },
+          alt: "Buca 3 di Città Neon vista dall'alto: una lunga corsia verde con una barra rotante rossa al centro e tre respingenti tra lei e la buca.",
+          caption: "Città Neon: la barra spazza la corsia. Guardala girare una volta, poi tira in modo che la pallina arrivi subito dopo il suo passaggio.",
         },
         {
           type: "p",
@@ -77,9 +77,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 12, crop: [-2, 32], tick: 515, shots: [{ angle: 89, power: 86, tick: 0, tone: "bad" }] },
-          alt: "Buca 12 degli Altopiani del Canyon, Carrello della miniera, vista dall'alto: due carrelli su binari attraversano il campo da un lato all'altro. Una linea tratteggiata arancione sale dritta dalla partenza e incontra il carrello in fondo proprio mentre attraversa la linea.",
-          caption: "Tempo sbagliato: il secondo carrello arriva insieme alla pallina. Tirare un secondo prima o dopo la fa passare.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, shots: [{ angle: 259.9, power: 92.5, tone: "bad" }] },
+          alt: "Buca 4 degli Altopiani del Canyon, Incrocio dei carrelli, vista dall'alto: un carrello da miniera va avanti e indietro su un binario che attraversa il livello basso, con una passerella rialzata e due rampe accanto. Una linea tratteggiata arancione parte dal tee, attraversa il binario e il carrello la manda fuori linea.",
+          caption: "Tempismo sbagliato: il carrello arriva insieme alla pallina. Un secondo prima o dopo e passa, oppure la passerella ti porta sopra il binario.",
         },
         {
           type: "p",
@@ -96,9 +96,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 8, crop: [-2, 30], shots: [{ angle: 86, power: 100 }] },
-          alt: "Buca 8 degli Altopiani del Canyon, Fiume secco, vista dall'alto: due strisce di ghiaia marrone attraversano in diagonale il campo verde. Una linea tratteggiata verde lime parte dalla partenza, sale su un piccolo trampolino di legno e vola sopra la prima striscia di ghiaia, atterrando sul prato oltre.",
-          caption: "Fiume secco: il trampolino vicino alla partenza fa volare un tiro a piena forza pulito sopra il primo letto di ghiaia.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 2 },
+          alt: "Buca 2 degli Altopiani del Canyon, Tornanti, vista dall'alto: tre lunghi livelli che scendono a gradini, uniti da rampe alle estremità alterne, con una striscia di ghiaia marrone sul livello più basso lungo la strada per la buca.",
+          caption: "Tornanti: la ghiaia del livello più basso è proprio sulla linea per la buca. Girale intorno, o tira abbastanza forte da attraversarla dritta.",
         },
       ],
     },
@@ -107,20 +107,20 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "I pericoli sono gli unici ostacoli che costano un colpo. Nel [Minigolf](/it/giochi/minigolf/) di GameLake, una pallina finita in uno stagno o in un burrone torna dove avevi tirato, con un colpo in più. I burroni degli Altopiani del Canyon non hanno sponde, quindi una pallina che esce dalla linea semplicemente cade.",
+          text: "I pericoli sono gli unici ostacoli che costano un colpo. Nel [Minigolf](/it/giochi/minigolf/) di GameLake, una pallina finita in uno stagno o in un burrone torna dove avevi tirato, con un colpo in più. I burroni degli Altopiani del Canyon non hanno sponde, quindi una pallina che esce dalla linea semplicemente cade. Cadere su un livello più basso è diverso: non c'è penalità e continui a giocare da dove atterra la pallina, che può essere una scorciatoia o un lungo giro.",
         },
         {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 3, crop: [8, 34], shots: [{ from: [-2, 12], angle: 90, power: 100 }] },
-              alt: "Buca 3 degli Altopiani del Canyon, Ponte di corda, vista dall'alto: un burrone scuro attraversa il campo con sopra un ponte di assi, un passaggio di prato all'estremità destra e un trampolino prima. Una linea tratteggiata verde lime sale dritta sul ponte e si ferma sul prato dall'altra parte.",
-              caption: "Dritto in mezzo al ponte: al sicuro.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 3, shots: [{ angle: 1, power: 100 }] },
+              alt: "Buca 3 degli Altopiani del Canyon, Archi gemelli, vista dall'alto: un burrone scuro in mezzo al campo con un ponte di assi sopra. Una linea tratteggiata verde lime va dritta dal tee sul ponte e si ferma sul prato dall'altra parte.",
+              caption: "Dritto al centro del ponte: sicuro.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 3, crop: [8, 34], shots: [{ from: [-2, 12], angle: 84, power: 100, tone: "bad" }] },
-              alt: "La stessa buca. Una linea tratteggiata arancione parte dallo stesso punto un po' verso destra, manca il lato del ponte e finisce nel burrone, dove un anello arancione segna la pallina.",
-              caption: "Qualche grado di troppo: la pallina manca le assi e cade.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 3, shots: [{ angle: 5, power: 100, tone: "bad" }] },
+              alt: "La stessa buca. Una linea tratteggiata arancione parte dal tee di qualche grado fuori, manca le assi e finisce nel burrone, dove un anello arancione segna la pallina.",
+              caption: "Qualche grado fuori: la pallina manca le assi e cade.",
             },
           ],
         },
@@ -135,26 +135,26 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Un trampolino lancia in aria una pallina veloce, sopra cadute, muri e terreno lento. Una pallina lenta ci passa sopra rotolando, quindi il trampolino è una prova di forza: troppo piano e la pallina atterra corta, magari proprio nel burrone che volevi saltare; troppo forte e può superare il punto di atterraggio.",
+          text: "Un trampolino lancia in aria una pallina veloce, sopra vuoti, muri e terreno lento. Una pallina lenta ci passa sopra rotolando, quindi il trampolino è una prova di forza: troppo piano e la pallina atterra corta, magari su un livello più basso lontano dalla buca; troppo forte e può superare il punto di atterraggio.",
         },
         {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 16, crop: [-2, 34], shots: [{ angle: 77, power: 92 }] },
-              alt: "Buca 16 degli Altopiani del Canyon, Due ponti, vista dall'alto: due burroni scuri attraversano il campo, ognuno con un ponte di assi, e vicino alla partenza c'è un trampolino con un acceleratore davanti. Una linea tratteggiata verde lime passa sull'acceleratore, sale sul trampolino, vola sopra il primo burrone e continua a rotolare sul secondo ponte.",
-              caption: "Deciso sull'acceleratore e su per il trampolino: la pallina supera il primo burrone e prosegue sul secondo ponte.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 99 }] },
+              alt: "Buca 6 degli Altopiani del Canyon, Salto della mesa, vista dall'alto: due altopiani con un fondo di canyon in ghiaia in mezzo, e un acceleratore e un trampolino sul bordo dell'altopiano del tee. Una linea verde lime passa sull'acceleratore e sul trampolino, vola sul vuoto a tratti lunghi e atterra sull'altopiano di fronte.",
+              caption: "Tutta forza sull'acceleratore e su per il trampolino: la pallina vola sul vuoto e atterra sull'altopiano di fronte.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 16, crop: [-2, 34], shots: [{ angle: 73, power: 60, tone: "bad" }] },
-              alt: "La stessa buca. Una linea tratteggiata arancione prende il trampolino troppo lenta e finisce nel primo burrone, segnata da un anello arancione.",
-              caption: "Troppo piano: la pallina decolla, ma atterra nel burrone.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 72, tone: "bad" }] },
+              alt: "La stessa buca. Una linea arancione prende il trampolino troppo piano, cade corta e finisce giù, sul fondo di ghiaia del canyon, segnata da un anello arancione.",
+              caption: "Troppo piano: la pallina cade sul fondo del canyon e deve risalire la rampa.",
             },
           ],
         },
         {
           type: "p",
-          text: "Gli acceleratori davanti a un trampolino servono ad aiutarti: passaci sopra dritto verso la rampa. Se non sei sicuro di avere abbastanza forza, il ponte è sempre lì.",
+          text: "Gli acceleratori davanti a un trampolino servono ad aiutarti: passaci sopra dritto verso la rampa. Se non sei sicuro di avere abbastanza forza, c'è sempre la strada lunga che scende e risale.",
         },
       ],
     },
@@ -163,7 +163,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Tutti gli ostacoli di questa guida sono nel [Minigolf](/it/giochi/minigolf/) di GameLake, gratis nel browser. Scegli **Altopiani del Canyon** sotto il gioco per 18 grandi buche su altopiani di roccia rossa con trampolini, burroni, ponti di corda, carrelli e massi, oppure il Lago delle Ninfee per mulini, tronchi cavi e stagni. Premi **Insegnami** e Hops prepara un tiro con la vera fisica e lo disegna sul percorso.",
+          text: "Tutti gli ostacoli di questa guida sono nel [Minigolf](/it/giochi/minigolf/) di GameLake, gratis nel browser. Scegli **Altopiani del Canyon** per 9 buche rompicapo su altopiani di roccia rossa a più livelli, con rampe, salti nel vuoto, trampolini, burroni, carrelli e respingenti; Città Neon per le barre rotanti, oppure il Lago delle Ninfee per mulini, tronchi cavi e stagni. Premi **Insegnami** e Hops prepara un tiro con la vera fisica e lo disegna sul percorso.",
         },
         {
           type: "p",
@@ -187,7 +187,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Cosa succede se la pallina esce dal percorso?",
-      "Nella maggior parte dei minigolf, una pallina in acqua o fuori dal percorso costa un colpo e si rigioca da dove si è tirato. Sugli Altopiani del Canyon di GameLake succede lo stesso quando la pallina cade in un burrone.",
+      "Nella maggior parte dei minigolf, una pallina in acqua o fuori dal percorso costa un colpo e si rigioca da dove si è tirato. Sugli Altopiani del Canyon di GameLake succede lo stesso in un burrone, ma cadere da un bordo su un livello più basso non costa nulla: continui da dove atterra la pallina.",
     ],
     [
       "Come si usa un trampolino nel minigolf?",

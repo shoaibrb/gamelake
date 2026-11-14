@@ -22,9 +22,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 13, crop: [-2, 36], shots: [{ angle: 94, power: 88 }] },
-          alt: "Dołek 13 na Kanionowych Płaskowyżach, Misa, z góry: szerokie zielone pole z bandami z piaskowca, strzałki pokazują, że teren opada do środka, na lewo od środka stoi okrągły skalny słup, a wokół dołka są małe czerwone odbijacze. Limonkowa kropkowana linia biegnie od startu na dole przez przyspieszacz, po lewej stronie skały i skręca do dołka.",
-          caption: "Misa na Kanionowych Płaskowyżach: pole opada do dołka, więc wystarczy, że piłka dotrze do zagłębienia.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 8, shots: [{ angle: 86, power: 88 }] },
+          alt: "Dołek 8 Kanionowych Płaskowyżów, Kanion flipper, z góry: pochyła rampa na dole wiedzie na podwyższony stół, na którym przed dołkiem stoi pięć czerwonych odbijaczy. Jasnozielona kropkowana linia biegnie od startu w górę rampy na stół i zatrzymuje się obok dołka.",
+          caption: "Kanion flipper na Kanionowych Płaskowyżach: uderz mocno w górę rampy. Piłka, która stanie na zboczu, stoczy się aż do startu.",
         },
         {
           type: "tip",
@@ -58,9 +58,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 6, crop: [12, 44] },
-          alt: "Dołek 6 na Kanionowych Płaskowyżach, Koło wozu, z góry: drewniane koło z czterema szprychami obraca się na środku pola przed dołkiem, po obu stronach stoi skała, są też cztery małe czerwone odbijacze.",
-          caption: "Koło wozu: cztery szprychy obracają się przed dołkiem. Popatrz na jeden obrót, a potem uderz tak, żeby piłka dotarła do koła tuż po przejściu szprychy.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 3 },
+          alt: "Dołek 3 Neonowego Miasta z góry: długi zielony tor z czerwoną obrotową belką pośrodku i trzema odbijaczami między nią a dołkiem.",
+          caption: "Neonowe Miasto: belka zamiata tor. Popatrz, jak obraca się raz, i uderz tak, żeby piłka dotarła tuż po jej przejściu.",
         },
         {
           type: "p",
@@ -77,9 +77,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 12, crop: [-2, 32], tick: 515, shots: [{ angle: 89, power: 86, tick: 0, tone: "bad" }] },
-          alt: "Dołek 12 na Kanionowych Płaskowyżach, Wagonik kopalniany, z góry: dwa wagoniki na torach przejeżdżają przez pole z boku na bok. Pomarańczowa kropkowana linia biegnie prosto w górę od startu i spotyka dalszy wagonik dokładnie wtedy, gdy przecina linię.",
-          caption: "Zły moment: drugi wagonik dojeżdża razem z piłką. Uderzenie sekundę wcześniej albo później ją przepuści.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, shots: [{ angle: 259.9, power: 92.5, tone: "bad" }] },
+          alt: "Dołek 4 Kanionowych Płaskowyżów, Przejazd wagoników, z góry: wagonik jeździ tam i z powrotem po torach przecinających dolny poziom, obok jest podwyższony pomost i dwie rampy. Pomarańczowa kropkowana linia biegnie od startu przez tory i wagonik zbija ją z kursu.",
+          caption: "Zły moment: wagonik przyjeżdża razem z piłką. Sekundę wcześniej albo później i przejdzie, albo pomost przeprowadzi cię nad torami.",
         },
         {
           type: "p",
@@ -96,9 +96,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 8, crop: [-2, 30], shots: [{ angle: 86, power: 100 }] },
-          alt: "Dołek 8 na Kanionowych Płaskowyżach, Wyschnięta rzeka, z góry: dwa pasy brązowego żwiru przecinają zielone pole po skosie. Limonkowa kropkowana linia biegnie od startu na małą drewnianą skocznię, przelatuje nad pierwszym pasem żwiru i ląduje na trawie za nim.",
-          caption: "Wyschnięta rzeka: skocznia przy starcie przerzuca uderzenie z pełną siłą czysto nad pierwszym korytem żwiru.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 2 },
+          alt: "Dołek 2 Kanionowych Płaskowyżów, Serpentyny, z góry: trzy długie poziomy schodzące stopniami, połączone rampami na zmianę na końcach, z pasem brązowego żwiru na dolnym poziomie po drodze do dołka.",
+          caption: "Serpentyny: żwir na dolnym poziomie leży dokładnie na linii do dołka. Omiń go albo uderz na tyle mocno, żeby przejechać prosto.",
         },
       ],
     },
@@ -107,20 +107,20 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Pułapki to jedyne przeszkody, które kosztują uderzenie. W [Minigolfie](/pl/gry/minigolf/) na GameLake piłka, która wpadnie do stawu albo w przepaść, wraca tam, skąd uderzałeś, plus jedno uderzenie. Przepaście na Kanionowych Płaskowyżach nie mają bandy, więc piłka, która zboczy z linii, po prostu spada.",
+          text: "Pułapki to jedyne przeszkody, które kosztują uderzenie. W [Minigolfie](/pl/gry/minigolf/) na GameLake piłka, która wpadnie do stawu albo w przepaść, wraca tam, skąd uderzałeś, plus jedno uderzenie. Przepaście na Kanionowych Płaskowyżach nie mają bandy, więc piłka, która zboczy z linii, po prostu spada. Spadek na niższy poziom to co innego: nie ma kary, a grasz dalej tam, gdzie wyląduje piłka, co bywa skrótem albo długą drogą dookoła.",
         },
         {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 3, crop: [8, 34], shots: [{ from: [-2, 12], angle: 90, power: 100 }] },
-              alt: "Dołek 3 na Kanionowych Płaskowyżach, Most linowy, z góry: ciemna przepaść przecina pole, nad nią most z desek, na prawym końcu przejście po trawie, a przed nią skocznia. Limonkowa kropkowana linia biegnie prosto przez most i zatrzymuje się na trawie po drugiej stronie.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 3, shots: [{ angle: 1, power: 100 }] },
+              alt: "Dołek 3 Kanionowych Płaskowyżów, Bliźniacze łuki, z góry: ciemna przepaść pośrodku pola z mostem z desek nad nią. Jasnozielona kropkowana linia biegnie prosto od startu przez most i zatrzymuje się na trawie po drugiej stronie.",
               caption: "Prosto środkiem mostu: bezpiecznie.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 3, crop: [8, 34], shots: [{ from: [-2, 12], angle: 84, power: 100, tone: "bad" }] },
-              alt: "Ten sam dołek. Pomarańczowa kropkowana linia rusza z tego samego miejsca trochę w prawo, mija bok mostu i kończy się w przepaści, gdzie pomarańczowe kółko oznacza piłkę.",
-              caption: "Kilka stopni obok: piłka mija deski i spada.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 3, shots: [{ angle: 5, power: 100, tone: "bad" }] },
+              alt: "Ten sam dołek. Pomarańczowa kropkowana linia wychodzi od startu o kilka stopni w bok, mija deski i kończy się w przepaści, gdzie pomarańczowy pierścień oznacza piłkę.",
+              caption: "Kilka stopni w bok: piłka mija deski i spada.",
             },
           ],
         },
@@ -135,26 +135,26 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Skocznia wyrzuca szybką piłkę w powietrze, nad spadkami, ścianami i wolnym podłożem. Wolna piłka po prostu po niej przejeżdża, więc skocznia to sprawdzian siły: za słabo i piłka wyląduje za krótko, może w tej samej przepaści, nad którą chciałeś przelecieć; za mocno i może przelecieć miejsce lądowania.",
+          text: "Skocznia wyrzuca szybką piłkę w powietrze, nad przerwami, ścianami i wolnym podłożem. Wolna piłka po prostu po niej przejeżdża, więc skocznia to sprawdzian siły: za słabo i piłka wyląduje za krótko, może na niższym poziomie daleko od dołka; za mocno i może przelecieć miejsce lądowania.",
         },
         {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 16, crop: [-2, 34], shots: [{ angle: 77, power: 92 }] },
-              alt: "Dołek 16 na Kanionowych Płaskowyżach, Dwa mosty, z góry: dwie ciemne przepaście przecinają pole, każda z jednym mostem z desek, a blisko startu stoi skocznia z przyspieszaczem przed nią. Limonkowa kropkowana linia biegnie przez przyspieszacz, wjeżdża na skocznię, przelatuje nad pierwszą przepaścią i toczy się dalej przez drugi most.",
-              caption: "Zdecydowanie przez przyspieszacz i na skocznię: piłka przelatuje nad pierwszą przepaścią i toczy się dalej przez drugi most.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 99 }] },
+              alt: "Dołek 6 Kanionowych Płaskowyżów, Skok z płaskowyżu, z góry: dwa płaskowyże ze żwirowym dnem kanionu między nimi, a na krawędzi płaskowyżu startowego przyspieszacz i skocznia. Jasnozielona linia przechodzi przez przyspieszacz i skocznię, przelatuje nad przerwą długimi kreskami i ląduje na płaskowyżu naprzeciwko.",
+              caption: "Pełna siła przez przyspieszacz i w górę skoczni: piłka przelatuje nad przerwą i ląduje na płaskowyżu naprzeciwko.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 16, crop: [-2, 34], shots: [{ angle: 73, power: 60, tone: "bad" }] },
-              alt: "Ten sam dołek. Pomarańczowa kropkowana linia wjeżdża na skocznię za wolno i kończy się w pierwszej przepaści, oznaczona pomarańczowym kółkiem.",
-              caption: "Za słabo: piłka odlatuje, ale ląduje w przepaści.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 72, tone: "bad" }] },
+              alt: "Ten sam dołek. Pomarańczowa linia wjeżdża na skocznię za wolno, spada za krótko i kończy się na dole, na żwirowym dnie kanionu, oznaczona pomarańczowym pierścieniem.",
+              caption: "Za słabo: piłka spada na dno kanionu i musi znów wjechać po rampie.",
             },
           ],
         },
         {
           type: "p",
-          text: "Przyspieszacze przed skocznią są po to, żeby pomóc: przejedź przez nie prosto w stronę rampy. Jeśli nie masz pewności, czy starczy siły, zawsze zostaje most.",
+          text: "Przyspieszacze przed skocznią są po to, żeby pomóc: przejedź przez nie prosto w stronę rampy. Jeśli nie masz pewności, czy starczy siły, zawsze zostaje długa droga w dół i z powrotem w górę.",
         },
       ],
     },
@@ -163,7 +163,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Wszystkie przeszkody z tego poradnika znajdziesz w [Minigolfie](/pl/gry/minigolf/) na GameLake, za darmo w przeglądarce. Wybierz pod grą **Kanionowe Płaskowyże**: 18 dużych dołków na płaskowyżach z czerwonej skały ze skoczniami, przepaściami, mostami linowymi, wagonikami i głazami, albo Jezioro Lilii z wiatrakami, pustymi pniami i stawami. Naciśnij **Naucz mnie**, a Hops zaplanuje uderzenie z prawdziwą fizyką gry i narysuje je na polu.",
+          text: "Wszystkie przeszkody z tego poradnika znajdziesz w [Minigolfie](/pl/gry/minigolf/) na GameLake, za darmo w przeglądarce. Wybierz **Kanionowe Płaskowyże**: 9 dołków-łamigłówek na piętrowych płaskowyżach z czerwonej skały z rampami, uskokami, skoczniami, przepaściami, wagonikami i odbijaczami, Neonowe Miasto z obrotowymi belkami albo Jezioro Lilii z wiatrakami, pustymi pniami i stawami. Naciśnij **Naucz mnie**, a Hops zaplanuje uderzenie z prawdziwą fizyką gry i narysuje je na polu.",
         },
         {
           type: "p",
@@ -187,7 +187,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Co się dzieje, gdy piłka wypadnie z pola?",
-      "W większości minigolfów piłka w wodzie albo poza polem kosztuje jedno uderzenie i grasz ponownie z miejsca, z którego uderzałeś. Na Kanionowych Płaskowyżach w GameLake tak samo jest, gdy piłka wpadnie w przepaść.",
+      "W większości minigolfów piłka w wodzie albo poza polem kosztuje jedno uderzenie i grasz ponownie z miejsca, z którego uderzałeś. Na Kanionowych Płaskowyżach w GameLake tak samo jest w przepaści, ale spadek z krawędzi na niższy poziom nic nie kosztuje: grasz dalej tam, gdzie wyląduje piłka.",
     ],
     [
       "Jak korzystać ze skoczni w minigolfie?",

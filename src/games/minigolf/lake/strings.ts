@@ -41,7 +41,7 @@ export type LakeStrings = {
   panDesk: string;
   /** The course switch under the game. */
   pickCourse: string;
-  /** The course picker shown over the game before a round. `par` has {p} for the course's total par. */
+  /** The course picker shown over the game before a round. `par` has {n} for the number of holes and {p} for the course's total par. */
   club: { head: string; play: string; change: string; hint: string; par: string; tags: { lily: string; neon: string; canyon: string; frost: string } };
   /** Hops' line when you switch to Neon City. */
   neonTip: string;
@@ -106,20 +106,20 @@ const en: LakeStrings = {
     play: "Play",
     change: "Courses",
     hint: "Drag back from the ball to putt",
-    par: "18 holes · par {p}",
+    par: "{n} holes · par {p}",
     tags: {
       lily: "Lanes over a sunny lake · windmills",
       neon: "A city at night · lasers and spinners",
-      canyon: "Red-rock mesas · jumps and chasms",
+      canyon: "Stacked mesas · ramps and drops",
       frost: "Snowy peaks · ice and ski jumps",
     },
   },
   neonTip: "Neon City: big open fields with spinning bars, sliding gates, speed pads and slow purple goo.",
   canyon: {
     course: "Canyon Mesas",
-    holes: ["Trailhead", "Twin Mesas", "Rope Bridge", "Tumbleweed Flats", "Dogleg Gulch", "Wagon Wheel", "Mesa Climb", "Dry River", "Stone Arch", "Canyon Fork", "Cactus Garden", "Mine Cart", "The Bowl", "Switchback", "Sandstorm Basin", "Two Bridges", "Boulder Run", "Sunset Mesa"],
+    holes: ["Trailhead", "Switchback", "Twin Arches", "Mine Cart Crossing", "The Bowl", "Mesa Hop", "Rattlesnake Pass", "Pinball Canyon", "Summit"],
   },
-  canyonTip: "Canyon Mesas: huge fields on red-rock mesas, with jump ramps, drops with no rail, rope bridges, gravel, tumbleweeds and mine carts.",
+  canyonTip: "Canyon Mesas: 9 puzzle holes on stacked red-rock mesas. Ramps and drops join the levels, and every hole has a safe way round and a risky shortcut.",
   frost: {
     course: "Frost Peak",
     holes: ["First Tracks", "Slalom", "Crevasse", "Frozen Pond", "Moguls", "Snowflake", "Big Air", "Avalanche", "Ice Cave", "Twin Lifts", "Pine Forest", "Sled Crossing", "Ice Bowl", "Switchback", "Snowdrift Basin", "Crevasse Field", "Snowball Alley", "Summit"],
@@ -207,20 +207,20 @@ const es: LakeStrings = {
     play: "Jugar",
     change: "Recorridos",
     hint: "Arrastra hacia atrás desde la bola para golpear",
-    par: "18 hoyos · par {p}",
+    par: "{n} hoyos · par {p}",
     tags: {
       lily: "Calles sobre un lago soleado · molinos",
       neon: "Una ciudad de noche · láseres y aspas",
-      canyon: "Mesetas de roca roja · saltos y precipicios",
+      canyon: "Mesetas a varias alturas · rampas y caídas",
       frost: "Cumbres nevadas · hielo y trampolines",
     },
   },
   neonTip: "Ciudad Neón: campos grandes y abiertos con aspas que giran, puertas que se deslizan, aceleradores y un moco morado que frena.",
   canyon: {
     course: "Mesetas del Cañón",
-    holes: ["Inicio del sendero", "Mesetas gemelas", "Puente de cuerda", "Llanura de rodadoras", "Barranco en codo", "Rueda de carreta", "Subida a la meseta", "Río seco", "Arco de piedra", "Bifurcación del cañón", "Jardín de cactus", "Vagoneta minera", "El cuenco", "Curvas cerradas", "Cuenca de arena", "Dos puentes", "Rocas rodantes", "Meseta del atardecer"],
+    holes: ["Inicio del sendero", "Curvas cerradas", "Arcos gemelos", "Cruce de vagonetas", "El cuenco", "Salto de meseta", "Paso de la serpiente", "Cañón pinball", "La cumbre"],
   },
-  canyonTip: "Mesetas del Cañón: campos enormes sobre mesetas de roca roja, con rampas de salto, precipicios sin barandilla, puentes de cuerda, grava, rodadoras y vagonetas.",
+  canyonTip: "Mesetas del Cañón: 9 hoyos de ingenio sobre mesetas de roca roja a distintas alturas. Rampas y caídas unen los niveles, y cada hoyo tiene un camino seguro y un atajo arriesgado.",
   frost: {
     course: "Pico Helado",
     holes: ["Primeras huellas", "Eslalon", "Grieta", "Estanque helado", "Baches", "Copo de nieve", "Gran salto", "Avalancha", "Cueva de hielo", "Telesillas gemelos", "Bosque de pinos", "Cruce de trineos", "Cuenco de hielo", "Curvas cerradas", "Cuenca de ventisqueros", "Campo de grietas", "Calle de bolas de nieve", "Cumbre"],
@@ -308,20 +308,20 @@ const pt: LakeStrings = {
     play: "Jogar",
     change: "Percursos",
     hint: "Arraste para trás a partir da bola para tacar",
-    par: "18 buracos · par {p}",
+    par: "{n} buracos · par {p}",
     tags: {
       lily: "Pistas sobre um lago ensolarado · moinhos",
       neon: "Uma cidade à noite · lasers e pás",
-      canyon: "Mesas de rocha vermelha · saltos e precipícios",
+      canyon: "Mesas em níveis · rampas e quedas",
       frost: "Picos nevados · gelo e rampas de esqui",
     },
   },
   neonTip: "Cidade Neon: campos grandes e abertos com pás girando, portões deslizantes, aceleradores e uma gosma roxa que freia.",
   canyon: {
     course: "Mesas do Cânion",
-    holes: ["Início da trilha", "Mesas gêmeas", "Ponte de corda", "Planície das bolas de feno", "Ravina em cotovelo", "Roda de carroça", "Subida da mesa", "Rio seco", "Arco de pedra", "Bifurcação do cânion", "Jardim de cactos", "Vagonete da mina", "A tigela", "Zigue-zague", "Bacia de areia", "Duas pontes", "Pedras rolando", "Mesa do pôr do sol"],
+    holes: ["Início da trilha", "Zigue-zague", "Arcos gêmeos", "Travessia das vagonetas", "A tigela", "Salto de mesa", "Passo da cascavel", "Cânion pinball", "O cume"],
   },
-  canyonTip: "Mesas do Cânion: campos enormes em mesas de rocha vermelha, com rampas de salto, precipícios sem grade, pontes de corda, cascalho, bolas de feno e vagonetes.",
+  canyonTip: "Mesas do Cânion: 9 buracos de quebra-cabeça em mesas de rocha vermelha em vários níveis. Rampas e quedas ligam os níveis, e cada buraco tem um caminho seguro e um atalho arriscado.",
   frost: {
     course: "Pico Gelado",
     holes: ["Primeiras trilhas", "Slalom", "Fenda", "Lago congelado", "Calombos", "Floco de neve", "Grande salto", "Avalanche", "Caverna de gelo", "Teleféricos gêmeos", "Floresta de pinheiros", "Travessia de trenós", "Tigela de gelo", "Zigue-zague", "Bacia de neve", "Campo de fendas", "Rua das bolas de neve", "Cume"],
@@ -409,20 +409,20 @@ const tr: LakeStrings = {
     play: "Oyna",
     change: "Parkurlar",
     hint: "Vurmak için toptan geriye doğru sürükle",
-    par: "18 delik · par {p}",
+    par: "{n} delik · par {p}",
     tags: {
       lily: "Güneşli gölün üstünde yollar · yel değirmenleri",
       neon: "Gece bir şehir · lazerler ve dönen kollar",
-      canyon: "Kızıl kaya tepeler · atlamalar ve uçurumlar",
+      canyon: "Kat kat tepeler · rampalar ve düşüşler",
       frost: "Karlı zirveler · buz ve kayak atlamaları",
     },
   },
   neonTip: "Neon Şehir: dönen çubuklar, kayan kapılar, hız pedleri ve topu yavaşlatan mor yapışkanla dolu geniş açık alanlar.",
   canyon: {
     course: "Kanyon Tepeleri",
-    holes: ["Patika Başı", "İkiz Tepeler", "Halat Köprü", "Çalı Topu Düzlüğü", "Dirsek Vadisi", "Araba Tekerleği", "Tepeye Tırmanış", "Kuru Dere", "Taş Kemer", "Kanyon Ayrımı", "Kaktüs Bahçesi", "Maden Vagonu", "Çanak", "Zikzak Yol", "Kum Havzası", "İki Köprü", "Yuvarlanan Kayalar", "Gün Batımı Tepesi"],
+    holes: ["Patika Başı", "Zikzak Yol", "İkiz Kemerler", "Vagon Geçidi", "Çanak", "Tepe Atlayışı", "Çıngıraklı Geçit", "Langırt Kanyonu", "Zirve"],
   },
-  canyonTip: "Kanyon Tepeleri: kızıl kaya tepelerin üstünde dev alanlar; atlama rampaları, korkuluksuz uçurumlar, halat köprüler, çakıl, çalı topları ve maden vagonları.",
+  canyonTip: "Kanyon Tepeleri: kat kat kızıl kaya tepelerde 9 bulmaca deliği. Rampalar ve düşüşler katları birleştirir; her delikte güvenli bir yol ve riskli bir kestirme var.",
   frost: {
     course: "Buzlu Zirve",
     holes: ["İlk İzler", "Slalom", "Buz Yarığı", "Donmuş Gölet", "Tümsekler", "Kar Tanesi", "Büyük Atlayış", "Çığ", "Buz Mağarası", "İkiz Teleferik", "Çam Ormanı", "Kızak Geçidi", "Buz Çanağı", "Zikzak Yol", "Kar Yığını Havzası", "Yarık Tarlası", "Kartopu Sokağı", "Zirve"],
@@ -510,20 +510,20 @@ const fr: LakeStrings = {
     play: "Jouer",
     change: "Parcours",
     hint: "Tire en arrière depuis la balle pour jouer",
-    par: "18 trous · par {p}",
+    par: "{n} trous · par {p}",
     tags: {
       lily: "Pistes sur un lac ensoleillé · moulins",
       neon: "Une ville la nuit · lasers et tourniquets",
-      canyon: "Mesas de roche rouge · tremplins et ravins",
+      canyon: "Mesas à étages · rampes et chutes",
       frost: "Sommets enneigés · glace et tremplins de ski",
     },
   },
   neonTip: "Ville Néon : de grands terrains ouverts avec des barres qui tournent, des portes qui coulissent, des accélérateurs et une gelée violette qui freine.",
   canyon: {
     course: "Mesas du Canyon",
-    holes: ["Départ du sentier", "Mesas jumelles", "Pont de corde", "Plaine des virevoltants", "Ravin coudé", "Roue de chariot", "Ascension de la mesa", "Rivière à sec", "Arche de pierre", "Fourche du canyon", "Jardin de cactus", "Wagonnet de mine", "Le bol", "Lacets", "Bassin de sable", "Deux ponts", "Rochers dévalants", "Mesa du couchant"],
+    holes: ["Départ du sentier", "Lacets", "Arches jumelles", "Passage des wagonnets", "Le bol", "Saut de mesa", "Col du serpent", "Canyon flipper", "Le sommet"],
   },
-  canyonTip: "Mesas du Canyon : d'immenses terrains sur des mesas de roche rouge, avec des tremplins, des ravins sans bordure, des ponts de corde, du gravier, des virevoltants et des wagonnets.",
+  canyonTip: "Mesas du Canyon : 9 trous casse-tête sur des mesas de roche rouge à plusieurs niveaux. Rampes et chutes relient les niveaux, et chaque trou a un chemin sûr et un raccourci risqué.",
   frost: {
     course: "Pic Gelé",
     holes: ["Premières traces", "Slalom", "Crevasse", "Mare gelée", "Bosses", "Flocon", "Grand saut", "Avalanche", "Grotte de glace", "Télésièges jumeaux", "Forêt de pins", "Passage des luges", "Bol de glace", "Lacets", "Bassin de congères", "Champ de crevasses", "Allée des boules de neige", "Sommet"],
@@ -611,20 +611,20 @@ const de: LakeStrings = {
     play: "Spielen",
     change: "Plätze",
     hint: "Zieh vom Ball nach hinten, um zu putten",
-    par: "18 Bahnen · Par {p}",
+    par: "{n} Bahnen · Par {p}",
     tags: {
       lily: "Bahnen über einem sonnigen See · Windmühlen",
       neon: "Eine Stadt bei Nacht · Laser und Drehkreuze",
-      canyon: "Rote Tafelberge · Schanzen und Abgründe",
+      canyon: "Gestaffelte Tafelberge · Rampen und Abstürze",
       frost: "Verschneite Gipfel · Eis und Sprungschanzen",
     },
   },
   neonTip: "Neonstadt: große offene Felder mit drehenden Balken, Schiebetoren, Turbofeldern und lila Glibber, der bremst.",
   canyon: {
     course: "Canyon-Tafelberge",
-    holes: ["Pfadanfang", "Zwillings-Tafelberge", "Seilbrücke", "Steppenläufer-Ebene", "Knickschlucht", "Wagenrad", "Tafelberg-Aufstieg", "Trockenes Flussbett", "Steinbogen", "Canyon-Gabelung", "Kaktusgarten", "Grubenlore", "Die Schüssel", "Serpentinen", "Sandbecken", "Zwei Brücken", "Rollende Felsen", "Abendrot-Tafelberg"],
+    holes: ["Pfadanfang", "Serpentinen", "Zwillingsbögen", "Lorenkreuzung", "Die Schüssel", "Tafelberg-Sprung", "Klapperschlangenpass", "Flipper-Schlucht", "Gipfel"],
   },
-  canyonTip: "Canyon-Tafelberge: riesige Felder auf roten Tafelbergen, mit Sprungschanzen, Abgründen ohne Bande, Seilbrücken, Kies, Steppenläufern und Grubenloren.",
+  canyonTip: "Canyon-Tafelberge: 9 Rätsel-Bahnen auf gestaffelten roten Tafelbergen. Rampen und Abstürze verbinden die Ebenen, und jede Bahn hat einen sicheren Weg und eine riskante Abkürzung.",
   frost: {
     course: "Frostgipfel",
     holes: ["Erste Spuren", "Slalom", "Gletscherspalte", "Gefrorener Teich", "Buckelpiste", "Schneeflocke", "Großer Sprung", "Lawine", "Eishöhle", "Doppellift", "Kiefernwald", "Schlittenkreuzung", "Eisschüssel", "Serpentinen", "Schneeverwehungen", "Spaltenfeld", "Schneeball-Gasse", "Gipfel"],
@@ -712,20 +712,20 @@ const pl: LakeStrings = {
     play: "Graj",
     change: "Pola",
     hint: "Przeciągnij od piłki do tyłu, żeby uderzyć",
-    par: "18 dołków · par {p}",
+    par: "{n} dołków · par {p}",
     tags: {
       lily: "Tory nad słonecznym jeziorem · wiatraki",
       neon: "Miasto nocą · lasery i drągi",
-      canyon: "Czerwone płaskowyże · skocznie i przepaście",
+      canyon: "Piętrowe płaskowyże · rampy i uskoki",
       frost: "Ośnieżone szczyty · lód i skocznie",
     },
   },
   neonTip: "Neonowe Miasto: duże otwarte pola z obracającymi się drągami, przesuwanymi bramkami, przyspieszaczami i fioletową mazią, która hamuje.",
   canyon: {
     course: "Kanionowe Płaskowyże",
-    holes: ["Początek szlaku", "Bliźniacze płaskowyże", "Most linowy", "Równina biegaczy stepowych", "Wąwóz z zakrętem", "Koło wozu", "Wspinaczka na płaskowyż", "Wyschnięta rzeka", "Kamienny łuk", "Rozwidlenie kanionu", "Ogród kaktusów", "Wagonik kopalniany", "Misa", "Serpentyny", "Piaskowa kotlina", "Dwa mosty", "Toczące się głazy", "Płaskowyż o zachodzie"],
+    holes: ["Początek szlaku", "Serpentyny", "Bliźniacze łuki", "Przejazd wagoników", "Misa", "Skok z płaskowyżu", "Przełęcz grzechotnika", "Kanion flipper", "Szczyt"],
   },
-  canyonTip: "Kanionowe Płaskowyże: ogromne pola na płaskowyżach z czerwonej skały, ze skoczniami, przepaściami bez bandy, mostami linowymi, żwirem, biegaczami stepowymi i wagonikami.",
+  canyonTip: "Kanionowe Płaskowyże: 9 dołków-łamigłówek na piętrowych płaskowyżach z czerwonej skały. Rampy i uskoki łączą poziomy, a każdy dołek ma bezpieczną drogę i ryzykowny skrót.",
   frost: {
     course: "Mroźny Szczyt",
     holes: ["Pierwsze ślady", "Slalom", "Szczelina", "Zamarznięty staw", "Muldy", "Płatek śniegu", "Wielki skok", "Lawina", "Lodowa jaskinia", "Bliźniacze wyciągi", "Sosnowy las", "Przejazd sanek", "Lodowa misa", "Serpentyny", "Kotlina zasp", "Pole szczelin", "Aleja śnieżek", "Szczyt"],
@@ -813,20 +813,20 @@ const it: LakeStrings = {
     play: "Gioca",
     change: "Percorsi",
     hint: "Trascina indietro dalla pallina per tirare",
-    par: "18 buche · par {p}",
+    par: "{n} buche · par {p}",
     tags: {
       lily: "Piste su un lago assolato · mulini",
       neon: "Una città di notte · laser e barre rotanti",
-      canyon: "Altopiani di roccia rossa · trampolini e burroni",
+      canyon: "Altopiani a più livelli · rampe e salti",
       frost: "Vette innevate · ghiaccio e trampolini da sci",
     },
   },
   neonTip: "Città Neon: grandi campi aperti con barre che girano, cancelli scorrevoli, acceleratori e una gelatina viola che frena.",
   canyon: {
     course: "Altopiani del Canyon",
-    holes: ["Inizio del sentiero", "Altopiani gemelli", "Ponte di corda", "Piana dei cespugli rotolanti", "Gola a gomito", "Ruota di carro", "Salita all'altopiano", "Fiume secco", "Arco di pietra", "Bivio del canyon", "Giardino di cactus", "Carrello della miniera", "La conca", "Tornanti", "Bacino di sabbia", "Due ponti", "Massi rotolanti", "Altopiano al tramonto"],
+    holes: ["Inizio del sentiero", "Tornanti", "Archi gemelli", "Incrocio dei carrelli", "La conca", "Salto della mesa", "Passo del serpente", "Canyon flipper", "La vetta"],
   },
-  canyonTip: "Altopiani del Canyon: campi enormi su altopiani di roccia rossa, con trampolini, burroni senza sponda, ponti di corda, ghiaia, cespugli rotolanti e carrelli.",
+  canyonTip: "Altopiani del Canyon: 9 buche rompicapo su altopiani di roccia rossa a più livelli. Rampe e salti collegano i livelli, e ogni buca ha una strada sicura e una scorciatoia rischiosa.",
   frost: {
     course: "Picco Gelato",
     holes: ["Prime tracce", "Slalom", "Crepaccio", "Stagno ghiacciato", "Gobbe", "Fiocco di neve", "Grande salto", "Valanga", "Grotta di ghiaccio", "Seggiovie gemelle", "Pineta", "Passaggio slitte", "Conca di ghiaccio", "Tornanti", "Conca dei cumuli di neve", "Campo di crepacci", "Viale delle palle di neve", "Vetta"],

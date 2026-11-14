@@ -231,6 +231,8 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
       gg.seat = 0;
       gg.names = ["", ...BOT_NAMES.slice(0, n - 1)];
       gg.hats = Array(n).fill("none");
+      // a 9-hole course (Canyon Mesas) has no back nine
+      holes = Math.min(holes, COURSES[course].holes.length);
       gg.sim = newParty(n, Array.from({ length: holes }, (_, i) => i), (Date.now() >>> 3) & 0x7fffffff, [false, true, true, true], course);
       gg.t0 = performance.now();
       gg.snap = null;
@@ -387,6 +389,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
         if (e.e === "shot" && !mine) golfSfx.putt(Math.min(1, Number(e.v) / POW) * 0.6);
         else if (e.e === "cup") {
           golfSfx.cup(mine ? Math.max(0, (gg.hole?.par ?? 3) - Number(e.v)) : 0, mine && e.v === 1);
+          if (gg.hole) scn.current?.celebrate(gg.hole.cup.x, gg.hole.cup.y, heightAt(gg.hole, gg.hole.cup.x, gg.hole.cup.y), mine);
           if (mine) {
             const par = gg.hole?.par ?? 3;
             const st = Number(e.v);
@@ -473,7 +476,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
             hats: res.newHats,
             leveled: res.leveledUp,
             primary: { label: c.playAgain, onClick: () => startHops(sn.holes.length) },
-            secondary: { label: sn.holes.length === 9 ? lt.full : lt.front, onClick: () => startHops(sn.holes.length === 9 ? 18 : 9) },
+            secondary: COURSES[course].holes.length > 9 ? { label: sn.holes.length === 9 ? lt.full : lt.front, onClick: () => startHops(sn.holes.length === 9 ? 18 : 9) } : undefined,
           }),
         1200,
       );

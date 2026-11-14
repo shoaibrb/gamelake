@@ -22,9 +22,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 13, crop: [-2, 36], shots: [{ angle: 94, power: 88 }] },
-          alt: "Buraco 13 das Mesas do Cânion, A tigela, visto de cima: um campo verde e largo com bordas de arenito, setas mostrando o chão descendo para o centro, um pilar de rocha redondo à esquerda do centro e pequenos bate-bates vermelhos em volta do buraco. Uma linha pontilhada verde-limão sai do tee embaixo, passa por um acelerador, vai pela esquerda da rocha e faz a curva até o buraco.",
-          caption: "A tigela das Mesas do Cânion: o campo desce até o buraco, então basta a bola chegar ao fundo.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 8, shots: [{ angle: 86, power: 88 }] },
+          alt: "Buraco 8 das Mesas do Cânion, Cânion pinball, visto de cima: uma rampa inclinada embaixo sobe até uma mesa elevada onde cinco batentes vermelhos ficam na frente do buraco. Uma linha pontilhada verde-limão sai do tee, sobe a rampa até a mesa e para ao lado do buraco.",
+          caption: "Cânion pinball nas Mesas do Cânion: tacada firme rampa acima. Uma bola que para na subida volta rolando até o tee.",
         },
         {
           type: "tip",
@@ -58,9 +58,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 6, crop: [12, 44] },
-          alt: "Buraco 6 das Mesas do Cânion, Roda de carroça, visto de cima: uma roda de madeira de quatro raios gira no meio do campo na frente do buraco, com uma rocha de cada lado e quatro pequenos bate-bates vermelhos.",
-          caption: "Roda de carroça: quatro raios giram na frente do buraco. Veja uma volta e bata para a bola chegar à roda logo depois que um raio passar.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 3 },
+          alt: "Buraco 3 da Cidade Neon visto de cima: uma pista verde e comprida com uma barra giratória vermelha no meio e três batentes entre ela e o buraco.",
+          caption: "Cidade Neon: a barra varre a pista. Veja ela girar uma vez e taque para a bola chegar logo depois que a barra passar.",
         },
         {
           type: "p",
@@ -77,9 +77,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 12, crop: [-2, 32], tick: 515, shots: [{ angle: 89, power: 86, tick: 0, tone: "bad" }] },
-          alt: "Buraco 12 das Mesas do Cânion, Vagonete da mina, visto de cima: dois vagonetes sobre trilhos atravessam o campo de um lado ao outro. Uma linha pontilhada laranja sobe reta do tee e encontra o vagonete do fundo bem quando ele cruza a linha.",
-          caption: "Hora errada: o segundo vagonete chega junto com a bola. Bater um segundo antes ou depois deixa a bola passar.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, shots: [{ angle: 259.9, power: 92.5, tone: "bad" }] },
+          alt: "Buraco 4 das Mesas do Cânion, Travessia das vagonetas, visto de cima: uma vagonete vai e volta num trilho que cruza o nível de baixo, com um deque elevado e duas rampas ao lado. Uma linha pontilhada laranja sai do tee, cruza o trilho e é tirada da linha pela vagonete.",
+          caption: "Hora errada: a vagonete chega junto com a bola. Um segundo antes ou depois e ela passa, ou o deque leva você por cima do trilho.",
         },
         {
           type: "p",
@@ -96,9 +96,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 8, crop: [-2, 30], shots: [{ angle: 86, power: 100 }] },
-          alt: "Buraco 8 das Mesas do Cânion, Rio seco, visto de cima: duas faixas de cascalho marrom cruzam o campo verde na diagonal. Uma linha pontilhada verde-limão sai do tee, sobe uma pequena rampa de salto de madeira e voa por cima da primeira faixa de cascalho, caindo na grama do outro lado.",
-          caption: "Rio seco: a rampa de salto perto do tee faz uma tacada com força total voar limpa por cima do primeiro leito de cascalho.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 2 },
+          alt: "Buraco 2 das Mesas do Cânion, Zigue-zague, visto de cima: três níveis compridos que descem em degraus, ligados por rampas em pontas alternadas, com uma faixa de cascalho marrom no nível de baixo a caminho do buraco.",
+          caption: "Zigue-zague: o cascalho do nível de baixo fica bem na linha do buraco. Contorne ou taque firme para passar reto por ele.",
         },
       ],
     },
@@ -107,20 +107,20 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Os perigos são os únicos obstáculos que custam uma tacada. No [Mini Golf](/pt/jogos/mini-golf/) do GameLake, uma bola que cai num lago ou num precipício volta para onde você tacou, mais uma tacada. Os precipícios das Mesas do Cânion não têm grade, então uma bola que sai da linha simplesmente cai.",
+          text: "Os perigos são os únicos obstáculos que custam uma tacada. No [Mini Golf](/pt/jogos/mini-golf/) do GameLake, uma bola que cai num lago ou num precipício volta para onde você tacou, mais uma tacada. Os precipícios das Mesas do Cânion não têm grade, então uma bola que sai da linha simplesmente cai. Cair para um nível mais baixo é diferente: não tem penalidade, e você continua jogando de onde a bola parar, o que pode ser um atalho ou um caminho longo.",
         },
         {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 3, crop: [8, 34], shots: [{ from: [-2, 12], angle: 90, power: 100 }] },
-              alt: "Buraco 3 das Mesas do Cânion, Ponte de corda, visto de cima: um precipício escuro cruza o campo com uma ponte de tábuas por cima, uma passagem de grama na ponta da direita e uma rampa de salto antes dele. Uma linha pontilhada verde-limão sobe reta pela ponte e para na grama do outro lado.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 3, shots: [{ angle: 1, power: 100 }] },
+              alt: "Buraco 3 das Mesas do Cânion, Arcos gêmeos, visto de cima: um precipício escuro no meio do campo com uma ponte de tábuas por cima. Uma linha pontilhada verde-limão vai reto do tee pela ponte e para na grama do outro lado.",
               caption: "Reto pelo meio da ponte: seguro.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 3, crop: [8, 34], shots: [{ from: [-2, 12], angle: 84, power: 100, tone: "bad" }] },
-              alt: "O mesmo buraco. Uma linha pontilhada laranja sai do mesmo lugar um pouco para a direita, escapa pela lateral da ponte e termina no precipício, onde um círculo laranja marca a bola.",
-              caption: "Alguns graus fora: a bola sai das tábuas e cai.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 3, shots: [{ angle: 5, power: 100, tone: "bad" }] },
+              alt: "O mesmo buraco. Uma linha pontilhada laranja sai do tee alguns graus desviada, erra as tábuas e termina no precipício, onde um anel laranja marca a bola.",
+              caption: "Alguns graus fora: a bola erra as tábuas e cai.",
             },
           ],
         },
@@ -135,26 +135,26 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Uma rampa de salto joga uma bola rápida no ar, por cima de quedas, paredes e chão lento. Uma bola lenta só passa por cima dela, então o salto é um teste de força: fraco demais e a bola cai antes, talvez no mesmo precipício que você queria pular; forte demais e ela pode passar do ponto de pouso.",
+          text: "Uma rampa de salto joga uma bola rápida no ar, por cima de vãos, paredes e chão lento. Uma bola lenta só passa por cima dela, então o salto é um teste de força: fraco demais e a bola cai antes, talvez num nível mais baixo longe do buraco; forte demais e ela pode passar do ponto de pouso.",
         },
         {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 16, crop: [-2, 34], shots: [{ angle: 77, power: 92 }] },
-              alt: "Buraco 16 das Mesas do Cânion, Duas pontes, visto de cima: dois precipícios escuros cruzam o campo, cada um com uma ponte de tábuas, e perto do tee há uma rampa de salto com um acelerador na frente. Uma linha pontilhada verde-limão passa pelo acelerador, sobe a rampa, voa sobre o primeiro precipício e segue rolando pela segunda ponte.",
-              caption: "Firme pelo acelerador e rampa acima: a bola passa o primeiro precipício e segue pela segunda ponte.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 99 }] },
+              alt: "Buraco 6 das Mesas do Cânion, Salto de mesa, visto de cima: duas mesas com um fundo de cânion de cascalho entre elas, e um acelerador e uma rampa de salto na borda da mesa do tee. Uma linha verde-limão passa pelo acelerador e pela rampa, cruza o vão em traços longos e pousa na mesa da frente.",
+              caption: "Força total pelo acelerador e rampa acima: a bola cruza o vão e pousa na mesa da frente.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 16, crop: [-2, 34], shots: [{ angle: 73, power: 60, tone: "bad" }] },
-              alt: "O mesmo buraco. Uma linha pontilhada laranja pega a rampa devagar demais e termina no primeiro precipício, marcada com um círculo laranja.",
-              caption: "Fraco demais: a bola decola, mas cai no precipício.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 72, tone: "bad" }] },
+              alt: "O mesmo buraco. Uma linha laranja pega a rampa devagar demais, cai antes e termina lá embaixo, no fundo de cascalho do cânion, marcada com um anel laranja.",
+              caption: "Fraco demais: a bola cai no fundo do cânion e precisa subir a rampa de novo.",
             },
           ],
         },
         {
           type: "p",
-          text: "Os aceleradores na frente de um salto estão lá para ajudar: passe reto por eles em direção à rampa. Se não tiver certeza de que tem força, a ponte está sempre lá.",
+          text: "Os aceleradores na frente de um salto estão lá para ajudar: passe reto por eles em direção à rampa. Se não tiver certeza de que tem força, o caminho longo descendo e subindo de novo está sempre lá.",
         },
       ],
     },
@@ -163,7 +163,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Todos os obstáculos deste guia estão no [Mini Golf](/pt/jogos/mini-golf/) do GameLake, grátis no navegador. Escolha **Mesas do Cânion** embaixo do jogo para 18 buracos grandes em mesas de rocha vermelha com saltos, precipícios, pontes de corda, vagonetes e pedras, ou o Lago das Vitórias-régias para moinhos, troncos ocos e lagos. Toque em **Me ensina** e o Hops planeja uma tacada com a física real e desenha no campo.",
+          text: "Todos os obstáculos deste guia estão no [Mini Golf](/pt/jogos/mini-golf/) do GameLake, grátis no navegador. Escolha **Mesas do Cânion** para 9 buracos de quebra-cabeça em mesas de rocha vermelha em vários níveis, com rampas, quedas, saltos, precipícios, vagonetes e batentes; a Cidade Neon para as barras giratórias, ou o Lago das Vitórias-régias para moinhos, troncos ocos e lagos. Toque em **Me ensina** e o Hops planeja uma tacada com a física real e desenha no campo.",
         },
         {
           type: "p",
@@ -187,7 +187,7 @@ const article: TranslatedArticle = {
     ],
     [
       "O que acontece se a bola sair do campo?",
-      "Na maioria dos mini golfs, uma bola na água ou fora do campo custa uma tacada e você joga de novo de onde tacou. Nas Mesas do Cânion do GameLake, é isso também que acontece quando a bola cai num precipício.",
+      "Na maioria dos mini golfs, uma bola na água ou fora do campo custa uma tacada e você joga de novo de onde tacou. Nas Mesas do Cânion do GameLake é isso também que acontece num precipício, mas cair de uma borda para um nível mais baixo não custa nada: você continua de onde a bola parar.",
     ],
     [
       "Como usar uma rampa de salto no mini golf?",

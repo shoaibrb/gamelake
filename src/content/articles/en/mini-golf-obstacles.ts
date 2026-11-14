@@ -21,9 +21,9 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 13, crop: [-2, 36], shots: [{ angle: 94, power: 88 }] },
-          alt: "Hole 13 of Canyon Mesas, The Bowl, from above: a wide green field with sandstone rails, chevrons showing the ground sloping down toward the middle, a round rock pillar left of centre and small red bumpers round the cup. A lime dotted line runs from the tee at the bottom, past a speed pad, to the left of the rock and curves into the cup.",
-          caption: "The Bowl on Canyon Mesas: the field slopes down into the cup, so a putt that just reaches the dip finishes the job.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 8, shots: [{ angle: 86, power: 88 }] },
+          alt: "Hole 8 of Canyon Mesas, Pinball Canyon, from above: a tilted apron at the bottom climbs onto a raised table where five red bumpers stand in front of the cup. A lime dotted line runs from the tee up the apron onto the table and stops beside the cup.",
+          caption: "Pinball Canyon on Canyon Mesas: putt firmly up the apron. A ball that stalls on the slope rolls all the way back to the tee.",
         },
         {
           type: "tip",
@@ -57,9 +57,9 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 6, crop: [12, 44] },
-          alt: "Hole 6 of Canyon Mesas, Wagon Wheel, from above: a four-spoked wooden wheel turns in the middle of the field in front of the cup, with a rock on each side and four small red bumpers.",
-          caption: "Wagon Wheel: four spokes turn in front of the cup. Watch one turn, then putt so the ball reaches the wheel just after a spoke passes.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 3 },
+          alt: "Hole 3 of Neon City from above: a long green lane with a red spinner bar turning across the middle and three bumpers between it and the cup.",
+          caption: "Neon City: the bar sweeps across the lane. Watch it turn once, then putt so the ball reaches it just after the bar passes.",
         },
         {
           type: "p",
@@ -76,9 +76,9 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 12, crop: [-2, 32], tick: 515, shots: [{ angle: 89, power: 86, tick: 0, tone: "bad" }] },
-          alt: "Hole 12 of Canyon Mesas, Mine Cart, from above: two mine carts on rails cross the field from side to side. An orange dotted line runs straight up from the tee and meets the far cart just as it rolls across the line.",
-          caption: "Bad timing: the second cart arrives just as the ball does. Putting a second earlier or later gets it through.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, shots: [{ angle: 259.9, power: 92.5, tone: "bad" }] },
+          alt: "Hole 4 of Canyon Mesas, Mine Cart Crossing, from above: a mine cart runs to and fro on a track across the lower level, with a raised deck and two ramps beside it. An orange dotted line runs from the tee across the track and is knocked off its line by the cart.",
+          caption: "Bad timing: the cart arrives just as the ball does. A second earlier or later gets it through, or the deck takes you over the track.",
         },
         {
           type: "p",
@@ -95,9 +95,9 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 8, crop: [-2, 30], shots: [{ angle: 86, power: 100 }] },
-          alt: "Hole 8 of Canyon Mesas, Dry River, from above: two strips of brown gravel cross the green field at an angle. A lime dotted line goes from the tee up a small wooden jump ramp and over the first gravel strip, landing on the turf beyond it.",
-          caption: "Dry River: the jump ramp near the tee flies a full-power putt clean over the first riverbed of gravel.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 2 },
+          alt: "Hole 2 of Canyon Mesas, Switchback, from above: three long levels stepping down, joined by ramps at alternate ends, with a strip of brown gravel on the bottom level on the way to the cup.",
+          caption: "Switchback: the gravel on the bottom level sits right on the line to the cup. Go round it, or putt firmly enough to roll straight through.",
         },
       ],
     },
@@ -106,19 +106,19 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Hazards are the only obstacles that cost you a stroke. In GameLake's [Mini Golf](/games/mini-golf-game/), a ball in a pond or down a chasm goes back to where you putted from, plus one stroke. Chasms on Canyon Mesas have no rail round them, so a ball that drifts off line simply falls in.",
+          text: "Hazards are the only obstacles that cost you a stroke. In GameLake's [Mini Golf](/games/mini-golf-game/), a ball in a pond or down a chasm goes back to where you putted from, plus one stroke. Chasms on Canyon Mesas have no rail round them, so a ball that drifts off line simply falls in. A drop to a lower level is different: there's no penalty, and you play on from wherever the ball lands, which can be a shortcut or a long way round.",
         },
         {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 3, crop: [8, 34], shots: [{ from: [-2, 12], angle: 90, power: 100 }] },
-              alt: "Hole 3 of Canyon Mesas, Rope Bridge, from above: a dark chasm crosses the field with a plank bridge over it, a gap of turf at the right-hand end and a jump ramp before it. A lime dotted line runs straight up over the bridge and stops on the turf beyond.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 3, shots: [{ angle: 1, power: 100 }] },
+              alt: "Hole 3 of Canyon Mesas, Twin Arches, from above: a dark chasm in the middle of the field with a plank bridge across it. A lime dotted line runs straight from the tee over the bridge and stops on the turf beyond.",
               caption: "Straight down the middle of the bridge: safe.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 3, crop: [8, 34], shots: [{ from: [-2, 12], angle: 84, power: 100, tone: "bad" }] },
-              alt: "The same hole. An orange dotted line leaves the same spot a little to the right, misses the side of the bridge and ends in the chasm, where an orange ring marks the ball.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 3, shots: [{ angle: 5, power: 100, tone: "bad" }] },
+              alt: "The same hole. An orange dotted line leaves the tee a few degrees off, misses the planks and ends in the chasm, where an orange ring marks the ball.",
               caption: "A few degrees off: the ball misses the planks and falls.",
             },
           ],
@@ -134,26 +134,26 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "A jump ramp throws a fast ball into the air, over drops, walls and slow ground. A slow ball just rolls over it, so a jump is a power test: too soft and the ball lands short, maybe in the very chasm you meant to fly over; too hard and it can carry past the landing spot.",
+          text: "A jump ramp throws a fast ball into the air, over gaps, walls and slow ground. A slow ball just rolls over it, so a jump is a power test: too soft and the ball lands short, maybe on a lower level far from the cup; too hard and it can carry past the landing spot.",
         },
         {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 16, crop: [-2, 34], shots: [{ angle: 77, power: 92 }] },
-              alt: "Hole 16 of Canyon Mesas, Two Bridges, from above: two dark chasms cross the field, each with one plank bridge, and a jump ramp with a speed pad in front of it near the tee. A lime dotted line runs over the speed pad, up the ramp, flies across the first chasm and rolls on over the second bridge.",
-              caption: "Firm through the speed pad and up the ramp: the ball clears the first chasm and rolls on over the second bridge.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 99 }] },
+              alt: "Hole 6 of Canyon Mesas, Mesa Hop, from above: two mesas with a gravel canyon floor between them, and a speed pad and a jump ramp at the edge of the tee mesa. A lime line runs over the pad and the ramp, flies the gap in long dashes and lands on the far mesa.",
+              caption: "Full power through the speed pad and up the ramp: the ball flies the gap and lands on the far mesa.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 16, crop: [-2, 34], shots: [{ angle: 73, power: 60, tone: "bad" }] },
-              alt: "The same hole. An orange dotted line takes the ramp too slowly and ends in the first chasm, marked with an orange ring.",
-              caption: "Too soft: the ball takes off, but lands in the chasm.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 177.75, power: 72, tone: "bad" }] },
+              alt: "The same hole. An orange line takes the ramp too slowly, falls short and ends on the gravel canyon floor below, marked with an orange ring.",
+              caption: "Too soft: the ball drops to the canyon floor and has to climb back up the ramp.",
             },
           ],
         },
         {
           type: "p",
-          text: "Speed pads in front of a jump are there to help: roll straight through them toward the ramp. If you're not sure you have the power, the bridge is always there.",
+          text: "Speed pads in front of a jump are there to help: roll straight through them toward the ramp. If you're not sure you have the power, the long way down and back up is always there.",
         },
       ],
     },
@@ -162,7 +162,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Every obstacle in this guide is on [Mini Golf](/games/mini-golf-game/) at GameLake, free in your browser. Pick **Canyon Mesas** under the game for 18 big holes on red-rock mesas with jumps, chasms, rope bridges, carts and boulders, or Lily Lake for windmills, hollow logs and ponds. Press **Teach me** and Hops plans a putt with the real physics and draws it on the course.",
+          text: "Every obstacle in this guide is on [Mini Golf](/games/mini-golf-game/) at GameLake, free in your browser. Pick **Canyon Mesas** for 9 puzzle holes on stacked red-rock mesas with ramps, drops, jumps, chasms, carts and bumpers, Neon City for spinners, or Lily Lake for windmills, hollow logs and ponds. Press **Teach me** and Hops plans a putt with the real physics and draws it on the course.",
         },
         {
           type: "p",
@@ -186,7 +186,7 @@ const article: Article = {
     ],
     [
       "What happens if the ball falls off the course?",
-      "In most mini golf, a ball in water or off the course costs one stroke and you play again from where you putted. On GameLake's Canyon Mesas that's also what happens when the ball falls into a chasm.",
+      "In most mini golf, a ball in water or off the course costs one stroke and you play again from where you putted. On GameLake's Canyon Mesas that's also what happens in a chasm, but rolling off a drop onto a lower level costs nothing: you play on from where the ball lands.",
     ],
     [
       "How do you use a jump ramp in mini golf?",

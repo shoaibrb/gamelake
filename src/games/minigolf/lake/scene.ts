@@ -23,6 +23,7 @@ import {
   nearest,
   spinAt,
   type Hole,
+  type Piece,
   type Spinner,
 } from "./engine";
 
@@ -128,8 +129,17 @@ export class LakeScene {
     p: { x: number; y: number; z: number; vx: number; vy: number; vz: number; life: number; max: number; r: number; g: number; b: number }[];
     rings: { m: THREE.Mesh; t: number; max: number; r0: number; r1: number }[];
     aura: THREE.Sprite[];
+    glints: { s: THREE.Sprite; t: number; max: number; vx: number; vy: number; vz: number }[];
   };
-  private postFx: { g: THREE.Group; x: number; y: number; hi: number; pulse: number; cool: number }[] = [];
+  /** Bumpers: the springy part, its cap (it flashes), where it stands, and the last hit (time since, from which side). */
+  private postFx: { g: THREE.Group; cap: THREE.MeshStandardMaterial; x: number; y: number; hi: number; pulse: number; cool: number; nx: number; ny: number }[] = [];
+  /** Bumper cap colour, and the colours of a bumper's sparks, per course look. */
+  private get bumperCap() {
+    return this.theme === "neon" ? "#25e6ff" : this.theme === "frost" ? "#7fd0ff" : this.theme === "canyon" ? "#ffb347" : "#ffd23c";
+  }
+  private get bumperSparks() {
+    return this.theme === "neon" ? ["#25e6ff", "#ffffff", "#ff3db8"] : this.theme === "frost" ? ["#ffffff", "#9fe0ff", "#2f8fd6"] : this.theme === "canyon" ? ["#ffe14d", "#ff8a3d", "#ffffff"] : ["#ffe14d", "#ff6b5c", "#ffffff"];
+  }
   private ballFx: { x: number; y: number; z: number; pads: Set<number>; trail: number; col: THREE.Color }[] = [];
   private fxHole: Hole | null = null;
   private boxSeen: boolean[][] = [];
@@ -139,6 +149,8 @@ export class LakeScene {
   private floorY: number;
   private water: THREE.Mesh;
   private ballMeshes: { ball: THREE.Mesh; ring: THREE.Mesh; ice: THREE.Mesh }[] = [];
+  /** Per ball: where it was drawn last frame (to roll it) and how it was moving up/down (to squash it on a landing). */
+  private ballRoll: { x: number; y: number; h: number; dh: number; squash: number; t: number }[] = [];
   private trail: THREE.Line;
   private trailPts: THREE.Vector3[] = [];
   private aimDots: THREE.InstancedMesh;
@@ -222,9 +234,25 @@ export class LakeScene {
     else if (canyon) this.buildCanyonScenery();
     else this.buildScenery();
 
-    // balls (up to 8 for later)
+    // balls (up to 8): dimpled, with a seam line so you can see them roll
+    const dimples = canvasTex(256, 128, (c) => {
+      c.fillStyle = "#ffffff";
+      c.fillRect(0, 0, 256, 128);
+      const r = rnd(77);
+      for (let k = 0; k < 900; k++) {
+        const x = r() * 256;
+        const y = 6 + r() * 116;
+        c.fillStyle = `rgba(150,160,175,${0.18 + r() * 0.16})`;
+        c.beginPath();
+        c.arc(x, y, 1.6 + r() * 1.2, 0, Math.PI * 2);
+        c.fill();
+      }
+      c.fillStyle = "rgba(60,70,90,.55)";
+      c.fillRect(0, 62, 256, 4);
+    });
+    this.disposables.push(dimples);
     for (let i = 0; i < 8; i++) {
-      const ball = new THREE.Mesh(new THREE.SphereGeometry(BALL_R, 24, 16), new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.25 }));
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(BALL_R, 28, 18), new THREE.MeshStandardMaterial({ color: "#ffffff", map: dimples, roughness: 0.3 }));
       ball.castShadow = true;
       ball.visible = false;
       const ring = new THREE.Mesh(new THREE.RingGeometry(BALL_R + 0.06, BALL_R + 0.17, 32), new THREE.MeshBasicMaterial({ color: "#ff4f7b", transparent: true, opacity: 0.9, depthWrite: false }));
@@ -526,8 +554,305 @@ export class LakeScene {
     return o;
   }
 
+  /**
+   * A sand trap (a raked bunker with a raised lip and a shaded rim) or, on Frost Peak, a snowdrift (a soft mound that
+   * sparkles). A fan of rings round its centre, each vertex lifted by the course under it, cut to the rails.
+   */
+  private addTrap(h: Hole, cx: number, cy: number, r: number, inner: Poly[]) {
+    const snow = this.theme === "frost";
+    const R = 7;
+    const A = 56;
+    const pos: number[] = [];
+    const uv: number[] = [];
+    const col: number[] = [];
+    const idx: number[] = [];
+    const base = heightAt(h, cx, cy);
+    // keep only the part inside the rails: a vertex outside is pulled in to the edge
+    const inside = (x: number, y: number) => {
+      const n = nearest(h, x, y);
+      return n.d < -0.05 && Math.abs(heightAt(h, x, y) - base) < 0.3;
+    };
+    for (let i = 0; i <= R; i++) {
+      const u = i / R;
+      for (let k = 0; k <= A; k++) {
+        const a = (k / A) * Math.PI * 2;
+        let rr = u * r;
+        let x = cx + Math.cos(a) * rr;
+        let y = cy + Math.sin(a) * rr;
+        for (let g = 0; g < 8 && !inside(x, y); g++) {
+          rr *= 0.85;
+          x = cx + Math.cos(a) * rr;
+          y = cy + Math.sin(a) * rr;
+        }
+        // a drift rises in a soft dome; a bunker has a little lip at its rim and dips inside it
+        const lift = snow ? 0.22 * Math.pow(Math.max(0, 1 - u * u), 0.8) + 0.012 : u > 0.86 ? 0.035 * Math.sin(((u - 0.86) / 0.14) * Math.PI) + 0.012 : 0.012 - 0.03 * (1 - u) * (1 - u) + 0.02;
+        pos.push(x, heightAt(h, x, y) + lift, -y);
+        uv.push(k / A, u);
+        // shade: a bunker is darker just inside its lip (its shadow), a drift is brighter on top
+        const v = snow ? 0.88 + 0.12 * (1 - u) : u > 0.86 ? 0.82 : u > 0.7 ? 0.86 + (0.86 - u) * 0.5 : 1;
+        col.push(v, v, v);
+      }
+    }
+    for (let i = 0; i < R; i++)
+      for (let k = 0; k < A; k++) {
+        const a = i * (A + 1) + k;
+        const b = a + A + 1;
+        idx.push(a, b, a + 1, a + 1, b, b + 1);
+      }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+    g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    const m = new THREE.Mesh(g, snow ? this.trapMats().snow : this.trapMats().sand);
+    m.receiveShadow = true;
+    m.castShadow = snow;
+    this.scene.add(m);
+    void inner;
+  }
+  /** The ice glint texture: it slides along each frame. */
+  private iceSheen: THREE.Texture | null = null;
+  private trapCache: { sand: THREE.Material; snow: THREE.Material } | null = null;
+  private trapMats() {
+    if (this.trapCache) return this.trapCache;
+    // rake lines round the bunker (the texture's u runs round it), with grain
+    const rake = canvasTex(512, 64, (c) => {
+      const base = this.theme === "canyon" ? "#efcf96" : "#f3d899";
+      c.fillStyle = base;
+      c.fillRect(0, 0, 512, 64);
+      const r = rnd(5);
+      for (let k = 0; k < 2600; k++) {
+        c.fillStyle = r() < 0.5 ? "rgba(255,255,255,.22)" : "rgba(150,110,60,.18)";
+        c.fillRect(r() * 512, r() * 64, 1.4, 1.4);
+      }
+      c.strokeStyle = "rgba(160,120,70,.28)";
+      c.lineWidth = 1.6;
+      for (let y = 5; y < 50; y += 5.5) {
+        c.beginPath();
+        for (let x = 0; x <= 512; x += 8) c.lineTo(x, y + Math.sin(x / 31 + y) * 0.9);
+        c.stroke();
+      }
+    });
+    rake.wrapS = THREE.RepeatWrapping;
+    rake.repeat.set(4, 1);
+    const sparkle = canvasTex(256, 64, (c) => {
+      c.fillStyle = "#ffffff";
+      c.fillRect(0, 0, 256, 64);
+      const r = rnd(9);
+      for (let k = 0; k < 700; k++) {
+        c.fillStyle = r() < 0.7 ? "rgba(170,205,235,.35)" : "rgba(120,190,255,.8)";
+        c.fillRect(r() * 256, r() * 64, 1.2, 1.2);
+      }
+    });
+    sparkle.repeat.set(5, 2);
+    this.disposables.push(rake, sparkle);
+    this.trapCache = {
+      sand: new THREE.MeshStandardMaterial({ map: rake, roughness: 1, vertexColors: true, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }),
+      snow: new THREE.MeshStandardMaterial({ map: sparkle, roughness: 0.75, vertexColors: true, emissive: "#ffffff", emissiveIntensity: 0.06, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }),
+    };
+    this.disposables.push(this.trapCache.sand, this.trapCache.snow);
+    return this.trapCache;
+  }
+
+  /** Gravel you can see: a scatter of pebbles over a strip (deterministic, one instanced mesh per strip). */
+  private addPebbles(h: Hole, gv: { x: number; y: number; hx: number; hy: number; deg?: number }) {
+    const [ux, uy] = dirDeg(gv.deg ?? 0);
+    const n = Math.min(700, Math.round(gv.hx * gv.hy * 4 * 14));
+    const geo = new THREE.IcosahedronGeometry(0.055, 0);
+    const mesh = new THREE.InstancedMesh(geo, this.pebbleMat(), n);
+    const r = rnd(Math.round(gv.x * 131 + gv.y * 977) + 3);
+    const base = heightAt(h, gv.x, gv.y);
+    const m4 = new THREE.Matrix4();
+    const q = new THREE.Quaternion();
+    const e = new THREE.Euler();
+    const tones = this.theme === "frost" ? ["#8c97a6", "#a9b3c0", "#6f7a88", "#c7ced8"] : ["#a8957a", "#c6b498", "#8a7660", "#d8c8ac"];
+    const c = new THREE.Color();
+    let k = 0;
+    for (let i = 0; i < n * 2 && k < n; i++) {
+      const lu = (r() * 2 - 1) * (gv.hx - 0.05);
+      const ln = (r() * 2 - 1) * (gv.hy - 0.05);
+      const x = gv.x + ux * lu - uy * ln;
+      const y = gv.y + uy * lu + ux * ln;
+      if (nearest(h, x, y).d > -0.06 || Math.abs(heightAt(h, x, y) - base) > 0.3) continue;
+      const sc = 0.6 + r() * 0.9;
+      e.set(r() * 3, r() * 6, r() * 3);
+      q.setFromEuler(e);
+      m4.compose(W3(x, y, heightAt(h, x, y) + 0.018), q, new THREE.Vector3(sc, sc * 0.55, sc * (0.8 + r() * 0.4)));
+      mesh.setMatrixAt(k, m4);
+      mesh.setColorAt(k, c.set(tones[Math.floor(r() * tones.length)]));
+      k++;
+    }
+    mesh.count = k;
+    mesh.receiveShadow = true;
+    this.scene.add(mesh);
+  }
+  private pebbleCache: THREE.Material | null = null;
+  private pebbleMat() {
+    if (!this.pebbleCache) {
+      this.pebbleCache = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.85, flatShading: true });
+      this.disposables.push(this.pebbleCache);
+    }
+    return this.pebbleCache;
+  }
+
+  /**
+   * A hole with levels: each level (the flat pieces at one height) is its own mesa with a rail round it (none on its
+   * drop edges) and cliffs down to the floor; each ramp is a sloped strip with rails up its sides. Returns the
+   * outlines of all the pieces (for patches that must stay inside the rails).
+   */
+  private buildLevels(h: Hole): Poly[] {
+    const D = 0.28;
+    type Grp = { z: number; pcs: Piece[] };
+    const flat: Grp[] = [];
+    const ramps: Piece[] = [];
+    for (const pc of h.pieces) {
+      const zs = pc.pts.map((q) => q[2] ?? 0);
+      if (zs.every((z) => z === zs[0])) {
+        const g = flat.find((f) => f.z === zs[0]);
+        if (g) g.pcs.push(pc);
+        else flat.push({ z: zs[0], pcs: [pc] });
+      } else ramps.push(pc);
+    }
+    const inn = (pcs: Piece[], grow = 0) => pcs.flatMap((pc) => pieceOutline(pc, (pc.w ?? 3.2) / 2 + grow));
+    const uni = (ps: Poly[]) => clip(ps, [], ClipperLib.ClipType.ctUnion);
+    const cuts = chasmCuts(h);
+    // drop edges: a strip either side of each drop line where the rail is left out
+    const dropZones: Poly[] = (h.drops ?? []).map((d) => {
+      const l = Math.hypot(d.b.x - d.a.x, d.b.y - d.a.y) || 1;
+      const ux = (d.b.x - d.a.x) / l;
+      const uy = (d.b.y - d.a.y) / l;
+      const w = RAIL_W + 0.25;
+      const at = (u: number, n: number) => ({ X: Math.round((d.a.x + ux * u - uy * n) * S), Y: Math.round((d.a.y + uy * u + ux * n) * S) });
+      return [at(-0.05, -w), at(l + 0.05, -w), at(l + 0.05, w), at(-0.05, w)];
+    });
+    const rampInner = inn(ramps);
+    const allInner = inn(h.pieces);
+    const hs = h.segs.flatMap((q) => [q.ha, q.hb]);
+    const lo = Math.min(...hs);
+    const span = Math.max(...hs) - lo || 1;
+    const shade = (z: number) => 0.8 + 0.24 * ((z - lo) / span);
+    // the height of a ramp at a point: along its own centre line
+    const rampH = (pc: Piece) => (x: number, y: number) => {
+      let best = Infinity;
+      let hz = 0;
+      for (let i = 0; i + 1 < pc.pts.length; i++) {
+        const [ax, ay, ha = 0] = pc.pts[i];
+        const [bx, by, hb = 0] = pc.pts[i + 1];
+        const L = Math.hypot(bx - ax, by - ay) || 1;
+        let t = ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / (L * L);
+        t = t < 0 ? 0 : t > 1 ? 1 : t;
+        const d = Math.hypot(ax + (bx - ax) * t - x, ay + (by - ay) * t - y);
+        if (d < best) {
+          best = d;
+          hz = ha + (hb - ha) * t;
+        }
+      }
+      return hz;
+    };
+    const extrude = (polys: { outer: Poly; holes: Poly[] }[], depth: number, base: number, hf: (x: number, y: number) => number) => {
+      const shapes = polys.map((e) => {
+        const sh = new THREE.Shape(dense(e.outer));
+        for (const ho of e.holes) sh.holes.push(new THREE.Path(dense(ho)));
+        return sh;
+      });
+      const g = new THREE.ExtrudeGeometry(shapes, { depth, bevelEnabled: false, curveSegments: 4 });
+      g.rotateX(-Math.PI / 2);
+      const pos = g.attributes.position as THREE.BufferAttribute;
+      for (let i = 0; i < pos.count; i++) pos.setY(i, pos.getY(i) + base + hf(pos.getX(i), -pos.getZ(i)));
+      g.computeVertexNormals();
+      return g;
+    };
+    const cliff = (ring: Poly, hf: (x: number, y: number) => number) => {
+      const pts = dense(ring, 0.3);
+      const pos: number[] = [];
+      const uv: number[] = [];
+      const bot = this.floorY - 0.25;
+      let run = 0;
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i];
+        const b = pts[(i + 1) % pts.length];
+        const ha = hf(a.x, a.y) - D;
+        const hb = hf(b.x, b.y) - D;
+        pos.push(a.x, bot, -a.y, b.x, bot, -b.y, b.x, hb, -b.y, a.x, bot, -a.y, b.x, hb, -b.y, a.x, ha, -a.y);
+        const u0 = run / 6;
+        run += Math.hypot(b.x - a.x, b.y - a.y);
+        const u1 = run / 6;
+        uv.push(u0, bot / 6, u1, bot / 6, u1, hb / 6, u0, bot / 6, u1, hb / 6, u0, ha / 6);
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+      g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+      g.computeVertexNormals();
+      (this.mats.base as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
+      this.add(new THREE.Mesh(g, this.mats.base));
+    };
+    const feltMesh = (polys: { outer: Poly; holes: Poly[] }[], hf: (x: number, y: number) => number, step: number) => {
+      // triangulate, then split long triangles so a ramp's surface can bend with its height
+      const pos: number[] = [];
+      for (const e of polys) {
+        const outer = dense(e.outer, step);
+        const holes = e.holes.map((ho) => dense(ho, step));
+        const all = [...outer, ...holes.flat()];
+        for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(outer, holes)) {
+          const [a, b, c] = [all[i], all[j], all[k]];
+          const ccw = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x) > 0;
+          const tri = ccw ? [a, b, c] : [a, c, b];
+          for (const q of tri) pos.push(q.x, hf(q.x, q.y), -q.y);
+        }
+      }
+      const g = new THREE.BufferGeometry();
+      const P = new Float32Array(pos);
+      g.setAttribute("position", new THREE.BufferAttribute(P, 3));
+      const uv = new Float32Array((P.length / 3) * 2);
+      const col = new Float32Array(P.length);
+      for (let i = 0; i < P.length / 3; i++) {
+        uv[i * 2] = P[i * 3];
+        uv[i * 2 + 1] = -P[i * 3 + 2];
+        const v = shade(P[i * 3 + 1]);
+        col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = v;
+      }
+      g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+      g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+      g.computeVertexNormals();
+      const m = new THREE.Mesh(g, this.mats.felt);
+      m.receiveShadow = true;
+      this.scene.add(m);
+    };
+    for (const g of flat) {
+      const hf = () => g.z;
+      const inner = inn(g.pcs);
+      const outerU = uni(inn(g.pcs, RAIL_W)).flatMap((e) => [e.outer, ...e.holes]);
+      // the green, less its chasms
+      feltMesh(clip(inner, cuts, ClipperLib.ClipType.ctDifference), hf, 4);
+      // the rail: round the level, open where a ramp comes in and on its drop edges
+      const ring = clip(outerU, [...inner, ...rampInner, ...cuts, ...dropZones], ClipperLib.ClipType.ctDifference);
+      this.add(new THREE.Mesh(extrude(ring, RAIL_H + 0.3, -0.3, hf), this.mats.rail));
+      // the cliffs under it
+      for (const e of clip(outerU, cuts, ClipperLib.ClipType.ctDifference)) for (const r of [e.outer, ...e.holes]) cliff(r, hf);
+    }
+    for (const pc of ramps) {
+      const hf = rampH(pc);
+      const inner = pieceOutline(pc, (pc.w ?? 3.2) / 2);
+      const outer = pieceOutline(pc, (pc.w ?? 3.2) / 2 + RAIL_W);
+      const ends = flat.filter((f) => f.z === (pc.pts[0][2] ?? 0) || f.z === (pc.pts[pc.pts.length - 1][2] ?? 0)).flatMap((f) => inn(f.pcs));
+      feltMesh(clip(inner, [], ClipperLib.ClipType.ctUnion), hf, 0.5);
+      const ring = clip(outer, [...inner, ...ends, ...dropZones], ClipperLib.ClipType.ctDifference);
+      this.add(new THREE.Mesh(extrude(ring, RAIL_H + 0.3, -0.3, hf), this.mats.rail));
+      for (const e of clip(clip(outer, inn(flat.flatMap((f) => f.pcs)), ClipperLib.ClipType.ctDifference).map((q) => q.outer), [], ClipperLib.ClipType.ctUnion))
+        cliff(e.outer, hf);
+    }
+    return allInner;
+  }
+
   private buildHole(h: Hole, index: number) {
     const inner: Poly[] = [];
+    if (h.levels) inner.push(...this.buildLevels(h));
+    else this.buildFlat(h, inner);
+    this.buildHoleRest(h, index, inner);
+  }
+
+  private buildFlat(h: Hole, inner: Poly[]) {
     const outer: Poly[] = [];
     const baseP: Poly[] = [];
     for (const pc of h.pieces) {
@@ -633,6 +958,9 @@ export class LakeScene {
       mesh.receiveShadow = true;
       this.scene.add(mesh);
     }
+  }
+
+  private buildHoleRest(h: Hole, index: number, inner: Poly[]) {
     // planks (bridges) and wet planks (the slick dock): exact shapes on top of the grid, so their edge with the
     // green is a clean line, not grid steps. Where a green's rounded end overlaps them, the green shows.
     const feltP = h.pieces.filter((pc) => (pc.kind ?? "felt") === "felt").flatMap((pc) => pieceOutline(pc, (pc.w ?? 3.2) / 2));
@@ -693,17 +1021,30 @@ export class LakeScene {
     const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.6), new THREE.MeshStandardMaterial({ map: flagT, side: THREE.DoubleSide }));
     flag.position.copy(W3(h.cup.x + 0.48, h.cup.y, ch + 1.9));
     this.add(flag);
-    // posts
+    // bumpers: a dark foot, a glossy body with a rubber band round it where the ball strikes, and a domed cap
+    // that lights up when hit (its own material, so each one flashes on its own)
     for (const p of h.posts ?? []) {
       const g = new THREE.Group();
-      const a = new THREE.Mesh(new THREE.CylinderGeometry(POST_R, POST_R, 0.5, 20), this.mats.post);
-      a.position.y = 0.25;
-      const b = new THREE.Mesh(new THREE.CylinderGeometry(POST_R + 0.01, POST_R + 0.01, 0.12, 20), this.mats.postRing);
-      b.position.y = 0.3;
-      g.add(a, b);
+      const body = new THREE.Group();
+      const foot = new THREE.Mesh(new THREE.CylinderGeometry(POST_R * 1.08, POST_R * 1.22, 0.07, 24), this.mats.bumperFoot ?? this.mats.wood);
+      foot.position.y = 0.035;
+      const a = new THREE.Mesh(new THREE.CylinderGeometry(POST_R * 0.96, POST_R, 0.34, 24), this.mats.post);
+      a.position.y = 0.24;
+      const band = new THREE.Mesh(new THREE.TorusGeometry(POST_R + 0.012, 0.045, 10, 28), this.mats.postRing);
+      band.rotation.x = Math.PI / 2;
+      band.position.y = 0.2;
+      const capMat = new THREE.MeshStandardMaterial({ color: this.bumperCap, emissive: this.bumperCap, emissiveIntensity: 0.25, roughness: 0.25, metalness: 0.1 });
+      this.disposables.push(capMat);
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(POST_R * 0.98, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), capMat);
+      cap.scale.y = 0.5;
+      cap.position.y = 0.41;
+      const pip = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 8), this.mats.white);
+      pip.position.y = 0.55;
+      body.add(a, band, cap, pip);
+      g.add(foot, body);
       g.position.copy(W3(p.x, p.y, heightAt(h, p.x, p.y)));
       this.add(g);
-      this.postFx.push({ g, x: p.x, y: p.y, hi: index, pulse: 0, cool: 0 });
+      this.postFx.push({ g: body, cap: capMat, x: p.x, y: p.y, hi: index, pulse: 0, cool: 0, nx: 0, ny: 0 });
     }
     // sand and ponds: only the part inside the rails (a trap on a corner never spills over the rail)
     const disc = (x: number, y: number, r: number): Poly => {
@@ -713,9 +1054,11 @@ export class LakeScene {
     };
     const inside = (x: number, y: number, r: number) => clip([disc(x, y, r)], inner, ClipperLib.ClipType.ctIntersection);
     for (const c of h.sand ?? []) {
-      const m = new THREE.Mesh(lifted(h, inside(c.x, c.y, c.r), 0.004, 0.01), this.mats.sand);
-      m.receiveShadow = true;
-      this.scene.add(m);
+      if (this.theme === "neon") {
+        const m = new THREE.Mesh(lifted(h, inside(c.x, c.y, c.r), 0.004, 0.01), this.mats.sand);
+        m.receiveShadow = true;
+        this.scene.add(m);
+      } else this.addTrap(h, c.x, c.y, c.r, inner);
     }
     for (const c of h.ponds ?? []) {
       const rim = new THREE.Mesh(lifted(h, inside(c.x, c.y, c.r + 0.12), 0.004, 0.011), this.mats.pondRim);
@@ -1130,13 +1473,19 @@ export class LakeScene {
       const mesh = new THREE.Mesh(lifted(h, clip([rect], inner, ClipperLib.ClipType.ctIntersection), 0.004, 0.012), m.gravel);
       mesh.receiveShadow = true;
       this.scene.add(mesh);
+      this.addPebbles(h, gv);
     }
     // ice patches: glossy sheets, only the part inside the rails
     for (const gv of h.ice ?? []) {
       const [ux, uy] = dirDeg(gv.deg ?? 0);
       const at = (u: number, n: number) => ({ X: Math.round((gv.x + ux * u - uy * n) * S), Y: Math.round((gv.y + uy * u + ux * n) * S) });
       const rect = [at(-gv.hx, -gv.hy), at(gv.hx, -gv.hy), at(gv.hx, gv.hy), at(-gv.hx, gv.hy)];
-      const mesh = new THREE.Mesh(lifted(h, clip([rect], inner, ClipperLib.ClipType.ctIntersection), 0.004, 0.012), m.icePatch ?? m.gravel);
+      const iceP = clip([rect], inner, ClipperLib.ClipType.ctIntersection);
+      // a frosted rim round the sheet, so it reads as ice set into the snow
+      const rimMat = m.iceRim ?? (m.iceRim = new THREE.MeshStandardMaterial({ color: "#f4fbff", roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
+      const grownRect = [at(-gv.hx - 0.12, -gv.hy - 0.12), at(gv.hx + 0.12, -gv.hy - 0.12), at(gv.hx + 0.12, gv.hy + 0.12), at(-gv.hx - 0.12, gv.hy + 0.12)];
+      this.scene.add(new THREE.Mesh(lifted(h, clip(clip([grownRect], inner, ClipperLib.ClipType.ctIntersection).map((e) => e.outer), [rect], ClipperLib.ClipType.ctDifference), 0.004, 0.016), rimMat));
+      const mesh = new THREE.Mesh(lifted(h, iceP, 0.004, 0.012), m.icePatch ?? m.gravel);
       mesh.receiveShadow = true;
       this.scene.add(mesh);
     }
@@ -1457,12 +1806,63 @@ export class LakeScene {
     m.base = new THREE.MeshStandardMaterial({ map: strata, roughness: 0.95 });
     m.rail = new THREE.MeshStandardMaterial({ color: "#f7fbff", roughness: 0.55 });
     m.sand = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 1, emissive: "#ffffff", emissiveIntensity: 0.08, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
-    m.icePatch = new THREE.MeshStandardMaterial({
-      color: "#9fd6f2",
-      roughness: 0.08,
-      metalness: 0.15,
+    // ice: clear blue with white cracks and frost at the edges, a clear-coat shine and a glint that slides across it
+    const cracks = canvasTex(256, 256, (c) => {
+      const gr = c.createLinearGradient(0, 0, 256, 256);
+      gr.addColorStop(0, "#a9dcf3");
+      gr.addColorStop(0.5, "#8fcdec");
+      gr.addColorStop(1, "#b6e3f6");
+      c.fillStyle = gr;
+      c.fillRect(0, 0, 256, 256);
+      const r = rnd(41);
+      for (let k = 0; k < 14; k++) {
+        let x = r() * 256;
+        let y = r() * 256;
+        c.strokeStyle = `rgba(255,255,255,${0.35 + r() * 0.4})`;
+        c.lineWidth = 0.8 + r() * 1.2;
+        c.beginPath();
+        c.moveTo(x, y);
+        let a = r() * Math.PI * 2;
+        for (let j = 0; j < 6; j++) {
+          a += (r() - 0.5) * 1.4;
+          x += Math.cos(a) * (10 + r() * 22);
+          y += Math.sin(a) * (10 + r() * 22);
+          c.lineTo(x, y);
+        }
+        c.stroke();
+      }
+      for (let k = 0; k < 500; k++) {
+        c.fillStyle = `rgba(255,255,255,${r() * 0.25})`;
+        c.fillRect(r() * 256, r() * 256, 1.5, 1.5);
+      }
+    });
+    cracks.repeat.set(0.25, 0.25);
+    const sheen = canvasTex(256, 16, (c) => {
+      const gr = c.createLinearGradient(0, 0, 256, 0);
+      gr.addColorStop(0, "#000000");
+      gr.addColorStop(0.44, "#000000");
+      gr.addColorStop(0.5, "#5f7f90");
+      gr.addColorStop(0.56, "#000000");
+      gr.addColorStop(1, "#000000");
+      c.fillStyle = gr;
+      c.fillRect(0, 0, 256, 16);
+    });
+    sheen.repeat.set(0.08, 0.08);
+    sheen.rotation = 0.7;
+    this.disposables.push(cracks, sheen);
+    this.iceSheen = sheen;
+    m.icePatch = new THREE.MeshPhysicalMaterial({
+      color: "#ffffff",
+      map: cracks,
+      emissive: "#ffffff",
+      emissiveMap: sheen,
+      emissiveIntensity: 1,
+      roughness: 0.06,
+      metalness: 0.05,
+      clearcoat: 1,
+      clearcoatRoughness: 0.04,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.92,
       polygonOffset: true,
       polygonOffsetFactor: -4,
       polygonOffsetUnits: -4,
@@ -1708,14 +2108,61 @@ export class LakeScene {
     pts.renderOrder = 15;
     this.scene.add(pts);
     const rings: { m: THREE.Mesh; t: number; max: number; r0: number; r1: number }[] = [];
+    // a shockwave: a soft band that's brightest at its leading edge and fades inwards
+    const wave = canvasTex(
+      128,
+      128,
+      (c) => {
+        const gr = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+        gr.addColorStop(0, "rgba(255,255,255,0)");
+        gr.addColorStop(0.55, "rgba(255,255,255,0.05)");
+        gr.addColorStop(0.86, "rgba(255,255,255,0.55)");
+        gr.addColorStop(0.94, "rgba(255,255,255,1)");
+        gr.addColorStop(1, "rgba(255,255,255,0)");
+        c.fillStyle = gr;
+        c.fillRect(0, 0, 128, 128);
+      },
+      false,
+    );
+    this.disposables.push(wave);
     for (let i = 0; i < 10; i++) {
-      const rg = new THREE.RingGeometry(0.72, 1, 40);
+      const rg = new THREE.PlaneGeometry(2, 2);
       rg.rotateX(-Math.PI / 2);
-      const m = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+      const m = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({ map: wave, color: "#ffffff", transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
       m.visible = false;
       m.renderOrder = 14;
       this.scene.add(m);
       rings.push({ m, t: 0, max: 0, r0: 0, r1: 0 });
+    }
+    const glints: { s: THREE.Sprite; t: number; max: number; vx: number; vy: number; vz: number }[] = [];
+    const star = canvasTex(
+      64,
+      64,
+      (c) => {
+        const gr = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+        gr.addColorStop(0, "rgba(255,255,255,1)");
+        gr.addColorStop(0.2, "rgba(255,255,255,.55)");
+        gr.addColorStop(1, "rgba(255,255,255,0)");
+        c.fillStyle = gr;
+        c.fillRect(0, 0, 64, 64);
+        c.fillStyle = "rgba(255,255,255,.9)";
+        c.beginPath();
+        for (let k = 0; k < 8; k++) {
+          const a = (k / 8) * Math.PI * 2;
+          const r = k % 2 ? 6 : 31;
+          c.lineTo(32 + Math.cos(a) * r, 32 + Math.sin(a) * r);
+        }
+        c.fill();
+      },
+      false,
+    );
+    this.disposables.push(star);
+    for (let i = 0; i < 14; i++) {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: star, color: "#ffffff", transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+      sp.visible = false;
+      sp.renderOrder = 16;
+      this.scene.add(sp);
+      glints.push({ s: sp, t: 0, max: 0, vx: 0, vy: 0, vz: 0 });
     }
     const aura: THREE.Sprite[] = [];
     for (let i = 0; i < 8; i++) {
@@ -1725,7 +2172,7 @@ export class LakeScene {
       this.scene.add(sp);
       aura.push(sp);
     }
-    this.fx = { pts, pos, col, p: [], rings, aura };
+    this.fx = { pts, pos, col, p: [], rings, aura, glints };
   }
 
   /** A burst of sparks at a spot on the course (game x, y and a height), in the given colours. */
@@ -1740,6 +2187,42 @@ export class LakeScene {
       const life = 0.45 + Math.random() * 0.35;
       this.fx.p.push({ x, y, z: h + 0.12, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vz: 1.2 + Math.random() * 2.2, life, max: life, r: c.r, g: c.g, b: c.b });
     }
+  }
+  /** Sparks thrown mostly one way (nx, ny), spread over ±`spread` radians, rising as they go. */
+  spray(x: number, y: number, h: number, nx: number, ny: number, colors: string[], n: number, speed: number, spread: number) {
+    if (!this.fx) return;
+    const c = new THREE.Color();
+    const a0 = Math.atan2(ny, nx);
+    for (let i = 0; i < n; i++) {
+      if (this.fx.p.length >= 360) this.fx.p.shift();
+      const a = a0 + (Math.random() * 2 - 1) * spread;
+      const v = speed * (0.45 + Math.random() * 0.75);
+      c.set(colors[i % colors.length]);
+      const life = 0.35 + Math.random() * 0.45;
+      this.fx.p.push({ x, y, z: h, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vz: 0.8 + Math.random() * 2.6, life, max: life, r: c.r, g: c.g, b: c.b });
+    }
+  }
+  /** A few big star glints that pop out of a spot and fade. */
+  glints(x: number, y: number, h: number, color: string, n: number) {
+    if (!this.fx) return;
+    for (let i = 0; i < n; i++) {
+      const g = this.fx.glints.reduce((a, b) => (a.t <= 0 ? a : b.t <= 0 ? b : a.t < b.t ? a : b));
+      const a = Math.random() * Math.PI * 2;
+      g.t = g.max = 0.35 + Math.random() * 0.25;
+      g.vx = Math.cos(a) * 1.4;
+      g.vy = Math.sin(a) * 1.4;
+      g.vz = 1.5 + Math.random();
+      g.s.position.copy(W3(x, y, h));
+      (g.s.material as THREE.SpriteMaterial).color.set(color);
+      g.s.visible = true;
+    }
+  }
+  /** Holed: a fountain of confetti out of the cup and a few star glints (more for a good score). */
+  celebrate(x: number, y: number, h: number, big: boolean) {
+    const cols = ["#ffe14d", "#ff5c8a", "#c8f53b", "#25e6ff", "#ffffff", "#ff8a3d"];
+    for (let k = 0; k < (big ? 3 : 1); k++) this.burst(x, y, h + 0.1, cols, big ? 34 : 20, 2.2 + k * 0.8);
+    this.glints(x, y, h + 0.4, "#fff3b0", big ? 7 : 3);
+    this.ringAt(x, y, h, "#ffe14d", 0.25, big ? 2.4 : 1.4, 0.55);
   }
   /** A ring on the ground that grows and fades. */
   ringAt(x: number, y: number, h: number, color: string, r0: number, r1: number, secs = 0.4) {
@@ -1794,12 +2277,19 @@ export class LakeScene {
     // bumpers on this hole: a ball touching one makes it pulse and flash
     for (const pf of this.postFx) {
       if (this.course[pf.hi] !== hole || pf.cool > 0 || moved < 0.004) continue;
-      if (Math.hypot(b.x - pf.x, b.y - pf.y) < POST_R + BALL_R + 0.06) {
+      const dd = Math.hypot(b.x - pf.x, b.y - pf.y);
+      if (dd < POST_R + BALL_R + 0.06 && Math.abs(h - heightAt(hole, pf.x, pf.y)) < 0.5) {
         pf.pulse = 1;
         pf.cool = 0.25;
+        pf.nx = (b.x - pf.x) / (dd || 1);
+        pf.ny = (b.y - pf.y) / (dd || 1);
         const ph = heightAt(hole, pf.x, pf.y);
-        this.burst(pf.x, pf.y, ph + 0.3, ["#ffffff", this.theme === "neon" ? "#25e6ff" : "#ff8a5c", "#ffe14d"], 18, 3);
-        this.ringAt(pf.x, pf.y, ph, "#ffffff", POST_R, POST_R * 4, 0.45);
+        // sparks fly out of the side the ball struck, a few big glints, and a soft shockwave in the bumper's colour
+        const sx = pf.x + pf.nx * POST_R;
+        const sy = pf.y + pf.ny * POST_R;
+        this.spray(sx, sy, ph + 0.22, pf.nx, pf.ny, this.bumperSparks, 26, 4.2, 1.1);
+        this.glints(sx, sy, ph + 0.3, this.bumperCap, 4);
+        this.ringAt(pf.x, pf.y, ph, this.bumperCap, POST_R * 0.9, POST_R * 5, 0.5);
       }
     }
     st.x = b.x;
@@ -1812,14 +2302,38 @@ export class LakeScene {
     dt = Math.min(0.05, Math.max(0, dt));
     const f = this.fx;
     if (this.snow) this.stepSnow(dt);
+    if (this.iceSheen) this.iceSheen.offset.x = (this.iceSheen.offset.x + dt * 0.035) % 1;
     for (const st of this.ballFx) if (st) st.trail = Math.max(0, st.trail - dt);
     for (const pf of this.postFx) {
       pf.cool = Math.max(0, pf.cool - dt);
       if (pf.pulse > 0) {
-        pf.pulse = Math.max(0, pf.pulse - dt * 5);
-        const k = 1 + Math.sin(pf.pulse * Math.PI) * 0.28;
-        pf.g.scale.set(k, 1 + (k - 1) * 0.5, k);
+        pf.pulse = Math.max(0, pf.pulse - dt * 1.6);
+        // a damped spring: squashes, overshoots and settles, leaning away from where it was struck
+        const t = (1 - pf.pulse) / 1.6;
+        const w = Math.exp(-7 * t) * Math.sin(t * 30);
+        pf.g.scale.set(1 + 0.22 * w, 1 - 0.3 * w, 1 + 0.22 * w);
+        pf.g.rotation.set(pf.ny * 0.22 * w, 0, pf.nx * 0.22 * w);
+        pf.cap.emissiveIntensity = 0.25 + 3.2 * Math.max(0, pf.pulse - 0.45) * 1.8;
+        if (pf.pulse === 0) {
+          pf.g.scale.set(1, 1, 1);
+          pf.g.rotation.set(0, 0, 0);
+          pf.cap.emissiveIntensity = 0.25;
+        }
       }
+    }
+    // big glints: shrink and fade
+    for (const gl of f.glints) {
+      if (gl.t <= 0) continue;
+      gl.t -= dt;
+      const u = Math.max(0, gl.t) / gl.max;
+      gl.s.position.x += gl.vx * dt;
+      gl.s.position.y += gl.vz * dt;
+      gl.s.position.z -= gl.vy * dt;
+      gl.vz -= 4 * dt;
+      const k = 0.15 + 0.5 * u;
+      gl.s.scale.set(k, k, k);
+      (gl.s.material as THREE.SpriteMaterial).opacity = u;
+      if (gl.t <= 0) gl.s.visible = false;
     }
     for (const r of f.rings) {
       if (r.t <= 0) continue;
@@ -1827,7 +2341,7 @@ export class LakeScene {
       const u = 1 - Math.max(0, r.t) / r.max;
       const s = r.r0 + (r.r1 - r.r0) * (1 - (1 - u) * (1 - u));
       r.m.scale.set(s, 1, s);
-      (r.m.material as THREE.MeshBasicMaterial).opacity = 0.85 * (1 - u);
+      (r.m.material as THREE.MeshBasicMaterial).opacity = 0.95 * (1 - u) * (1 - u * 0.3);
       if (r.t <= 0) r.m.visible = false;
     }
     let n = 0;
@@ -1889,7 +2403,29 @@ export class LakeScene {
         mat.needsUpdate = true;
       }
       bm.ball.castShadow = !b.ghost;
-      bm.ball.position.copy(W3(b.x, b.y, h + BALL_R - (b.sunk ?? 0) * 0.4));
+      // roll it: turn about the axis across its way by the distance it went; squash it when it lands hard
+      let rs = this.ballRoll[i];
+      if (!rs) rs = this.ballRoll[i] = { x: b.x, y: b.y, h, dh: 0, squash: 0, t: performance.now() };
+      const dx = b.x - rs.x;
+      const dy = b.y - rs.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 1e-5 && dist < 2) bm.ball.rotateOnWorldAxis(new THREE.Vector3(-dy / dist, 0, -dx / dist), dist / BALL_R);
+      const dh = h - rs.h;
+      const now = performance.now();
+      const fdt = Math.min(0.1, (now - rs.t) / 1000);
+      if (rs.dh < -0.035 && dh >= -0.002 && !b.sunk) {
+        rs.squash = Math.min(1, -rs.dh * 9);
+        this.burst(b.x, b.y, h, this.theme === "frost" ? ["#ffffff", "#dbeefb"] : this.theme === "neon" ? ["#25e6ff", "#ffffff"] : ["#e8c39e", "#f6e2c0", "#c9a77a"], 10, 1.4);
+      }
+      rs.squash = Math.max(0, rs.squash - fdt * 5);
+      const sq = rs.squash * Math.cos((1 - rs.squash) * 6);
+      bm.ball.scale.set(1 + 0.22 * sq, 1 - 0.3 * sq, 1 + 0.22 * sq);
+      rs.x = b.x;
+      rs.y = b.y;
+      rs.dh = dh;
+      rs.h = h;
+      rs.t = now;
+      bm.ball.position.copy(W3(b.x, b.y, h + BALL_R * (1 - 0.3 * sq) - (b.sunk ?? 0) * 0.4));
       this.ballEffects(hole, i, b, h);
       bm.ring.visible = !!b.ring && !b.sunk;
       (bm.ring.material as THREE.MeshBasicMaterial).color.set(b.color);

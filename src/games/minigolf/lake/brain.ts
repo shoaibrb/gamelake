@@ -3,7 +3,7 @@
  * putts with the real physics, keeps the ones that still work when the aim or power is a little off, and
  * picks the one that leaves the fewest strokes.
  */
-import { ANG, BALL_R, POW, dirDeg, inChasm, inGravel, inSand, nearest, roll, type Hole, type Roll, type Shot } from "./engine";
+import { ANG, BALL_R, POW, dirDeg, inChasm, inGravel, inSand, nearest, nearestAt, roll, topAt, type Hole, type Roll, type Shot } from "./engine";
 
 const CELL = 0.25;
 
@@ -18,13 +18,21 @@ export function distField(h: Hole): Field {
   const n = w * ht;
   const ok = new Uint8Array(n);
   const cost = new Float64Array(n).fill(1);
+  // levels: the height of each spot (the top surface), so cliffs block the walk and drops only lead down
+  const zc = h.lz ? new Float64Array(n) : null;
   for (let r = 0; r < ht; r++)
     for (let c = 0; c < w; c++) {
       const x = x0 + (c + 0.5) * CELL;
       const y = y0 + (r + 0.5) * CELL;
-      if (nearest(h, x, y).d > -BALL_R) continue;
+      let lz: number | undefined;
+      if (zc) {
+        lz = topAt(h, x, y);
+        if (lz === -Infinity) continue;
+        zc[r * w + c] = lz;
+        if (nearestAt(h, x, y, lz).d > -BALL_R && !nearDrop(h, x, y)) continue;
+      } else if (nearest(h, x, y).d > -BALL_R) continue;
       if ((h.ponds ?? []).some((p) => (x - p.x) ** 2 + (y - p.y) ** 2 < (p.r + BALL_R) ** 2)) continue;
-      if (inChasm(h, x, y, BALL_R)) continue;
+      if (inChasm(h, x, y, BALL_R, lz)) continue;
       if ((h.rocks ?? []).some((p) => (x - p.x) ** 2 + (y - p.y) ** 2 < (p.r + BALL_R) ** 2)) continue;
       if (
         (h.blocks ?? []).some((bk) => {
@@ -36,8 +44,8 @@ export function distField(h: Hole): Field {
       )
         continue;
       ok[r * w + c] = 1;
-      if (inSand(h, x, y)) cost[r * w + c] = 2.5;
-      else if (inGravel(h, x, y)) cost[r * w + c] = 1.8;
+      if (inSand(h, x, y, lz)) cost[r * w + c] = 2.5;
+      else if (inGravel(h, x, y, lz)) cost[r * w + c] = 1.8;
     }
   const idx = (x: number, y: number) => {
     const c = Math.floor((x - x0) / CELL);
@@ -109,6 +117,11 @@ export function distField(h: Hole): Field {
         const j = rr * w + cc;
         if (!ok[j]) continue;
         if (dr && dc && (!ok[r * w + cc] || !ok[rr * w + c])) continue;
+        if (zc) {
+          // the ball goes from j to i: on the level (or up and down a ramp), or down off a drop
+          const dz = zc[j] - zc[i];
+          if (Math.abs(dz) > 0.2 && !(dz > 0 && nearDrop(h, x0 + (c + cc + 1) * 0.5 * CELL, y0 + (r + rr + 1) * 0.5 * CELL))) continue;
+        }
         const nd = d[i] + (dr && dc ? 1.414 : 1) * CELL * cost[j];
         if (nd < d[j]) {
           d[j] = nd;
@@ -122,6 +135,18 @@ export function distField(h: Hole): Field {
     }
   }
   return { x0, y0, w, h: ht, d };
+}
+
+function nearDrop(h: Hole, x: number, y: number) {
+  for (const d of h.drops ?? []) {
+    const ex = d.b.x - d.a.x;
+    const ey = d.b.y - d.a.y;
+    const l2 = ex * ex + ey * ey || 1;
+    let t = ((x - d.a.x) * ex + (y - d.a.y) * ey) / l2;
+    t = t < 0 ? 0 : t > 1 ? 1 : t;
+    if ((d.a.x + ex * t - x) ** 2 + (d.a.y + ey * t - y) ** 2 < 0.6 * 0.6) return true;
+  }
+  return false;
 }
 
 export function walkAt(f: Field, x: number, y: number): number {

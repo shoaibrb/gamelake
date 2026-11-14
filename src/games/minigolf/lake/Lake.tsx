@@ -107,7 +107,9 @@ function courseFor(md: LakeMode): Hole[] {
 }
 let COURSE: Hole[] = LILY_LAKE;
 /** Each course keeps its own round in progress and its own bests. */
-const saveKey = () => (CID === "lily" ? SAVE : `gl-golf-${CID}-save`);
+/** Storage name of a course: Canyon Mesas was rebuilt as 9 puzzle holes (Nov 2026), so its saves and bests start fresh. */
+const ckey = () => (CID === "canyon" ? "canyon9" : CID);
+const saveKey = () => (CID === "lily" ? SAVE : `gl-golf-${ckey()}-save`);
 /** The glow round the ball while an item is on for the putt. */
 const ITEM_AURA: Record<string, string> = { ghost: "#b9a8ff", magnet: "#ff6b6b", sticky: "#c8f53b" };
 /** Easy's dotted preview: how far along the real roll it reaches. */
@@ -144,7 +146,7 @@ function store<T>(k: string, v?: T | null): T | null {
 }
 const pick = <T,>(l: readonly T[]) => l[Math.floor(Math.random() * l.length)];
 const bestKey = (m: LakeMode) =>
-  `gl-golf-${CID !== "lily" && m !== "daily" ? CID : "lake"}-best-${m === "daily" ? `daily-${todayKey()}` : m}`;
+  `gl-golf-${CID !== "lily" && m !== "daily" ? ckey() : "lake"}-best-${m === "daily" ? `daily-${todayKey()}` : m}`;
 
 /** The day's six holes: a stretch of the course, walking a shuffled order so starts don't repeat soon. */
 export function dailyHoles(day = todayKey()): number[] {
@@ -469,6 +471,7 @@ export function Lake({
         : sv &&
             sv.card &&
             sv.card.i < sv.card.holes.length &&
+            sv.card.holes.every((i) => i < courseFor(sv.mode).length) &&
             (sv.mode !== "daily" || sv.day === todayKey())
           ? { md: sv.mode, sv }
           : { md: start };
@@ -550,7 +553,7 @@ export function Lake({
       store(`gl-minigolf-daily-${daily}`, 1);
       setDailyDone(true);
     }
-    const backNine = gg.mode === "easy" && cd.holes[cd.holes.length - 1] === 8;
+    const backNine = gg.mode === "easy" && COURSE.length > 9 && cd.holes[cd.holes.length - 1] === 8;
     // a best counts for rounds from hole 1 (the back 9 on its own isn't the same round)
     const fromStart = cd.holes[0] === 0 || gg.mode === "daily";
     const prev = store<number>(bestKey(gg.mode));
@@ -679,6 +682,7 @@ export function Lake({
       if (after.holed) {
         const nm = scoreName(st, h.par);
         golfSfx.cup(Math.max(0, h.par - st), st === 1);
+        scn.current?.celebrate(h.cup.x, h.cup.y, heightAt(h, h.cup.x, h.cup.y), st <= h.par);
         haptic(st <= h.par ? [10, 30, 10] : 12);
         if (st <= h.par)
           particles.current?.burst(
@@ -924,7 +928,13 @@ export function Lake({
             haptic(6);
           } else if (e.e === "tube") golfSfx.tube();
           else if (e.e === "pad") golfSfx.pad();
-          else if (e.e === "sand") golfSfx.sand();
+          else if (e.e === "sand") {
+            golfSfx.sand();
+            // a spray of sand (snow on Frost Peak) as the ball ploughs in
+            const frosty = COURSES[CID].theme === "frost";
+            sc.burst(e.x, e.y, heightAt(h, e.x, e.y) + 0.05, frosty ? ["#ffffff", "#dbeefb"] : ["#f3d899", "#e2bd7a", "#fff1d0"], 14, Math.min(2.6, 0.8 + e.s * 0.4));
+          } else if (e.e === "drop") golfSfx.jump();
+          else if (e.e === "bounce") golfSfx.land(e.s * 0.6);
           else if (e.e === "lip") golfSfx.lip();
           else if (e.e === "jump") {
             golfSfx.jump();
@@ -1401,7 +1411,9 @@ export function Lake({
           <div className={s.below}>
             <span className={s.course}>
               ⛳ {lt.course} ·{" "}
-              {mode === "easy"
+              {COURSE.length <= 9 && mode !== "daily"
+                ? lt.club.par.replace("{n}", String(COURSE.length)).replace(/ · .*/, "")
+                : mode === "easy"
                 ? cd && cd.holes[0] === 9
                   ? "10–18"
                   : lt.front

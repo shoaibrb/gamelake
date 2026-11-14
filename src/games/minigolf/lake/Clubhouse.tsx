@@ -13,7 +13,7 @@ import type { LakeStrings } from "./strings";
 import s from "./lake.module.css";
 
 /** The hole on each card: one that shows what the course is about. */
-const SHOW: Record<CourseId, number> = { lily: 13, neon: 10, canyon: 15, frost: 6 };
+const SHOW: Record<CourseId, number> = { lily: 13, neon: 10, canyon: 1, frost: 6 };
 
 const LOOK: Record<CourseId, { bg: string; rail: string; edge: string; felt: string; ice: string; cut: string; dot: string }> = {
   lily: { bg: "linear-gradient(140deg,#8fe3f5 0%,#1f8fc0 100%)", rail: "#fff1d6", edge: "#d9a46b", felt: "#5fd04f", ice: "#8fd3e6", cut: "#2bb3d6", dot: "#2f8f3a" },
@@ -24,9 +24,9 @@ const LOOK: Record<CourseId, { bg: string; rail: string; edge: string; felt: str
 
 const RAIL = 0.38;
 
-function union(h: Hole, grow: number, only?: (k: string) => boolean): Poly[] {
+function union(h: Hole, grow: number, only?: (k: string) => boolean, pieces = h.pieces): Poly[] {
   const all: Poly[] = [];
-  for (const pc of h.pieces) {
+  for (const pc of pieces) {
     if (only && !only(pc.kind ?? "felt")) continue;
     all.push(...pieceOutline(pc, (pc.w ?? 3.2) / 2 + grow));
   }
@@ -37,7 +37,7 @@ function union(h: Hole, grow: number, only?: (k: string) => boolean): Poly[] {
   return res;
 }
 
-type Thumb = { rail: string; felt: string; ice: string; cuts: string; boxes: { d: string; k: string }[]; bars: { d: string; k: string }[]; marks: { x: number; y: number; r: number; k: string }[]; cup: [number, number]; tee: [number, number]; k: number };
+type Thumb = { tiers: { rail: string; felt: string; shade: number }[]; rail: string; felt: string; ice: string; cuts: string; boxes: { d: string; k: string }[]; bars: { d: string; k: string }[]; marks: { x: number; y: number; r: number; k: string }[]; cup: [number, number]; tee: [number, number]; k: number };
 
 /** The hole turned on its side (tee on the left), fitted into a 160 × 100 box. */
 function thumb(h: Hole): Thumb {
@@ -104,7 +104,25 @@ function thumb(h: Hole): Thumb {
   for (const m of h.mills ?? []) add(m.x, m.y, 0.5, "mill");
   for (const sp of h.spinners ?? []) add(sp.x, sp.y, 0.35, "hub");
   for (const b of h.boxes ?? []) add(b.x, b.y, 0.45, "box");
+  // levels: each height drawn on its own, lowest first, higher ones lighter with a shadow under them
+  const tiers: Thumb["tiers"] = [];
+  if (h.levels) {
+    const groups: { z: number; pcs: typeof h.pieces }[] = [];
+    for (const pc of h.pieces) {
+      const zs = pc.pts.map((q) => q[2] ?? 0);
+      const flat = zs.every((z) => z === zs[0]);
+      const z = flat ? zs[0] : Math.max(...zs) - 0.01;
+      const g = flat ? groups.find((q) => q.z === z) : undefined;
+      if (g) g.pcs.push(pc);
+      else groups.push({ z, pcs: [pc] });
+    }
+    groups.sort((a, b) => a.z - b.z);
+    const lo = groups[0].z;
+    const span = groups[groups.length - 1].z - lo || 1;
+    for (const g of groups) tiers.push({ rail: path(union(h, RAIL, undefined, g.pcs)), felt: path(union(h, 0, undefined, g.pcs)), shade: 0.3 * ((g.z - lo) / span) });
+  }
   return {
+    tiers,
     rail: path(union(h, RAIL)),
     felt: path(union(h, 0, (q) => q !== "ice")),
     ice: path(union(h, 0, (q) => q === "ice")),
@@ -169,8 +187,21 @@ export function Clubhouse({ lt, course, onCourse, onPlay }: { lt: LakeStrings; c
               >
                 <span className={s.cThumb} style={{ background: L.bg }} aria-hidden="true">
                   <svg viewBox="0 0 160 100">
-                    <path d={g.rail} fill={L.rail} stroke={L.edge} strokeWidth={id === "neon" ? 1.2 : 0.8} />
-                    <path d={g.felt} fill={L.felt} />
+                    {g.tiers.length ? (
+                      g.tiers.map((tr, i) => (
+                        <g key={i}>
+                          <path d={tr.rail} fill="#000000" opacity=".25" transform="translate(1.6,2.2)" />
+                          <path d={tr.rail} fill={L.rail} stroke={L.edge} strokeWidth="0.8" />
+                          <path d={tr.felt} fill={L.felt} />
+                          <path d={tr.felt} fill="#ffffff" opacity={tr.shade} />
+                        </g>
+                      ))
+                    ) : (
+                      <>
+                        <path d={g.rail} fill={L.rail} stroke={L.edge} strokeWidth={id === "neon" ? 1.2 : 0.8} />
+                        <path d={g.felt} fill={L.felt} />
+                      </>
+                    )}
                     {g.ice && <path d={g.ice} fill={L.ice} />}
                     {g.cuts && <path d={g.cuts} fill={L.cut} />}
                     {g.boxes.map((b, i) => (
@@ -203,7 +234,7 @@ export function Clubhouse({ lt, course, onCourse, onPlay }: { lt: LakeStrings; c
                   {COURSE_ICON[id]} {name}
                 </b>
                 <small>{t.tags[id]}</small>
-                <small className={s.cPar}>{t.par.replace("{p}", String(par))}</small>
+                <small className={s.cPar}>{t.par.replace("{n}", String(COURSES[id].holes.length)).replace("{p}", String(par))}</small>
               </button>
             );
           })}

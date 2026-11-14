@@ -202,8 +202,16 @@ grid floor, far skyline, soft glow, no bloom), Canyon Mesas and Frost Peak (belo
 save and bests, the Daily is always Lily Lake, and parties/online tables carry the course (`Party.c`, table option `course`).
 Engine extras for open fields: `blocks` (solid boxes) and `spinners` (turning bars that bat the ball with their real speed;
 `spinAt`); a ball inside a moving gate is pushed off its track, and a gate's end nudges it sideways (no ping-pong against a rail).
-Canyon Mesas (`canyonMesas.ts`, Nov 14 2026, theme "canyon": turf on red-rock mesas with strata cliffs down to a sandy canyon floor,
-big mesas far off, cacti; Shoaib asked for big maps, not compact ones): 18 fields about 20–24 wide × 40–50 long. Engine extras it uses:
+Canyon Mesas (`canyonMesas.ts`, rebuilt 14 Nov 2026 as 9 puzzle holes, Shoaib: "like Putt Party: 9 per map at most, quality over
+quantity, holes that play like puzzles"): holes drawn on a 600 × 340 plan (the approved design canvas), 0.06 units a plan unit, turned and
+placed in a ring round the central Summit (`RING`, `CELL` 40) with a base height each, levels 1.5 apart. Every hole has levels joined by
+ramps (straight stretches; a turn is a flat stretch meeting the slope; `OV` makes a stretch reach into what it meets at the same height),
+drops, a safe way and a risky shortcut. Never leave a sliver narrower than a ball between a rail and a cliff (balls wedge there).
+Engine **levels** (`HoleDef.levels`, `drops`): the ball has a height `z`; it rolls only on pieces near its height (`nearestAt`, `supportAt`
+picks the highest), higher pieces are cliffs (`cliffs`), `topAt` is the top surface (heightAt uses it), a box piece's reach past a join
+(`ext`) never counts as height or cliff. Off a drop line or a jump the ball flies for real (`flyStep`: gravity `G_FALL`, bounces `E_GROUND`,
+lands on whatever is below; below `lz.floor` = out, a stroke back); everything on the hole works only at its own height (`lz`, `reach`).
+Events `drop`, `bounce`. Saves/bests use the key `canyon9` (the old 18-hole saves are left alone). The old 18 fields used:
 `box` pieces (square-ended stretches with rounded outer corners, `Piece.box`; keep a box piece straight, its joins have no edge),
 `rocks` (solid circles: rock pillars or `cactus`), `chasms` (no rail: roll or land in one and it's a stroke back, like water;
 `bridges` are strips left open across them; the scene cuts them out of felt, rail and island), `jumps` (a ball crossing the lip at
@@ -216,6 +224,13 @@ mover skins sled/snowball; sand is drawn as snowdrifts. Next planned: Jungle Tem
 Never put a speed pad on a slope (a ball balances on it forever), and keep slopes steeper than about 1 in 9 (a gentler one lets a ball
 creep down at walking pace for half a minute). Camera: two fingers slide the view (pinch zooms), right-drag or
 Shift-drag with a mouse; `scene.maxDist` 64 on Canyon Mesas. Falls say `lt.fell` (party: water event `v: "fall"`).
+Course picker (14 Nov 2026, like Drift's garage): `Clubhouse.tsx` over the field before a round (cards with a real hole drawn from the
+pieces, levels shaded, tag line and "{n} holes · par {p}"; picking a card swaps the course behind it), reopened by the "Courses" button
+under the game; not for the Daily or a `?table=` link. Each course has its own music (`courseMusic` in `audio.ts`).
+Look (14 Nov 2026, Shoaib: "not just a basic white ring expanding"): mushroom bumpers that squash, lean and flash with sparks out of the
+struck side (`postFx`, `spray`, `glints`), soft shockwave rings in the thing's colour, raked sand bunkers / snowdrift mounds (`addTrap`),
+3D pebbles on gravel (`addPebbles`), ice with cracks, a frosted rim and a sliding glint, a dimpled ball that rolls and squashes on landing,
+confetti out of the cup (`celebrate`). A 9-hole course has no back nine (solo, Party vs Hops and online tables cap at its length).
 `layoutCourse(holes, gap, prefix)` lays any course out. Check a new course with the checker plus a fuzz of random putts
 (never outside the field, inside an obstacle or rolling 30 s). Pars come from the checker (bot with human-sized aim/power errors): re-run it after
 changing a hole. Guide diagrams: `kind: "lakegolf"` (`LakeGolfDiagram.tsx`, rolled with the real engine).

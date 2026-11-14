@@ -18,6 +18,8 @@ import {
   rampLift,
   launch,
   nearest,
+  nearestAt,
+  topAt,
   stepBall,
   validShot,
   type BallState,
@@ -118,7 +120,14 @@ export function teeSpot(h: Hole, k: number, n: number) {
   const col = k % 4;
   const x = h.tee.x + (col - (inRow - 1) / 2) * 0.48;
   const y = h.tee.y - row * 0.5;
-  return nearest(h, x, y).d < -BALL_R - 0.05 ? { x, y } : { x: h.tee.x, y: h.tee.y };
+  return onGreen(h, x, y, h.tee.x, h.tee.y, 0.05) ? { x, y } : { x: h.tee.x, y: h.tee.y };
+}
+
+/** A ball can sit at (x, y): on the green, and (levels) on the same level as (fx, fy). */
+function onGreen(h: Hole, x: number, y: number, fx: number, fy: number, m = 0) {
+  if (!h.lz) return nearest(h, x, y).d < -BALL_R - m;
+  const z = topAt(h, fx, fy);
+  return Math.abs(topAt(h, x, y) - z) < 0.05 && nearestAt(h, x, y, z).d < -BALL_R - m;
 }
 
 const fields = new Map<string, Field>();
@@ -196,7 +205,7 @@ export function shoot(p: Party, s: number, a: number, pw: number, item: PItem | 
   }
   b.from = { x: b.x, y: b.y, cur: b.cur };
   b.cur++;
-  b.roll = launch(b.x, b.y, { ...shot, item: it }, b.took);
+  b.roll = launch(b.x, b.y, { ...shot, item: it }, b.took, holeOf(p));
   b.shot = true;
   b.rest = null;
   b.armed = null;
@@ -235,7 +244,7 @@ export function playItem(p: Party, s: number, item: PItem): boolean {
     const gy = Math.sin(ang) * GUST_V;
     for (const { r } of rivals) {
       if (r.frozen > p.tick) continue;
-      if (!r.roll) wake(r);
+      if (!r.roll) wake(r, holeOf(p));
       r.roll!.vx += gx;
       r.roll!.vy += gy;
     }
@@ -267,8 +276,8 @@ export function playItem(p: Party, s: number, item: PItem): boolean {
 }
 
 /** A still ball starts moving (knocked or blown): no stroke, and water puts it back where it was. */
-function wake(b: PBall) {
-  b.roll = launch(b.x, b.y, { a: 0, p: 1, t: 0 }, b.took);
+function wake(b: PBall, h: Hole) {
+  b.roll = launch(b.x, b.y, { a: 0, p: 1, t: 0 }, b.took, h);
   b.roll.vx = 0;
   b.roll.vy = 0;
   b.shot = false;
@@ -336,8 +345,14 @@ function knocks(p: Party, prev: { x: number; y: number }[]) {
       const A = p.balls[i];
       const B = p.balls[j];
       if (A.done || B.done) continue;
-      // a ball in the air flies over the others
+      // a ball in the air flies over the others; on a hole with levels, balls only meet on the same level
       if ((A.roll?.air ?? 0) > 0 || (B.roll?.air ?? 0) > 0) continue;
+      if (h.lz) {
+        if (A.roll?.fly || B.roll?.fly) continue;
+        const za = A.roll ? A.roll.z : topAt(h, A.x, A.y);
+        const zb = B.roll ? B.roll.z : topAt(h, B.x, B.y);
+        if (Math.abs(za - zb) > 0.3) continue;
+      }
       const a = ballPos(A);
       const b = ballPos(B);
       let dx = b.x - a.x;
@@ -354,8 +369,8 @@ function knocks(p: Party, prev: { x: number; y: number }[]) {
         const ux = dx / d;
         const uy = dy / d;
         const gap = min - d + 0.002;
-        const okA = A.frozen <= p.tick && nearest(h, A.x - ux * gap, A.y - uy * gap).d < -BALL_R;
-        const okB = B.frozen <= p.tick && nearest(h, B.x + ux * gap, B.y + uy * gap).d < -BALL_R;
+        const okA = A.frozen <= p.tick && onGreen(h, A.x - ux * gap, A.y - uy * gap, A.x, A.y);
+        const okB = B.frozen <= p.tick && onGreen(h, B.x + ux * gap, B.y + uy * gap, B.x, B.y);
         const sa = okA && okB ? 0.5 : okA ? 1 : 0;
         const sb = okA && okB ? 0.5 : okB ? 1 : 0;
         A.x -= ux * gap * sa;
@@ -403,8 +418,8 @@ function knocks(p: Party, prev: { x: number; y: number }[]) {
       const fa = A.frozen > p.tick;
       const fb = B.frozen > p.tick;
       if (fa && fb) continue;
-      if (!fa && !A.roll) wake(A);
-      if (!fb && !B.roll) wake(B);
+      if (!fa && !A.roll) wake(A, h);
+      if (!fb && !B.roll) wake(B, h);
       // where they touch, then pulled apart; a frozen ball doesn't move
       const push = Math.max(0, min - d);
       const ka = fa ? 0 : fb ? 1 : 0.5;
