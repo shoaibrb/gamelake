@@ -482,7 +482,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
         1200,
       );
     },
-    [profile, say, pt, t, c, lt, startHops],
+    [profile, say, pt, t, c, lt, startHops, course],
   );
 
   /* ---------------- the frame loop ---------------- */
