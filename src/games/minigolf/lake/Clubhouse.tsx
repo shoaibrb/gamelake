@@ -13,7 +13,7 @@ import type { LakeStrings } from "./strings";
 import s from "./lake.module.css";
 
 /** The hole on each card: one that shows what the course is about. */
-const SHOW: Record<CourseId, number> = { lily: 13, neon: 10, canyon: 1, frost: 6 };
+const SHOW: Record<CourseId, number> = { lily: 13, neon: 1, canyon: 1, frost: 6 };
 
 const LOOK: Record<CourseId, { bg: string; rail: string; edge: string; felt: string; ice: string; cut: string; dot: string }> = {
   lily: { bg: "linear-gradient(140deg,#8fe3f5 0%,#1f8fc0 100%)", rail: "#fff1d6", edge: "#d9a46b", felt: "#5fd04f", ice: "#8fd3e6", cut: "#2bb3d6", dot: "#2f8f3a" },

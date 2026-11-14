@@ -169,7 +169,8 @@ export function walkAt(f: Field, x: number, y: number): number {
 export function strokesFrom(h: Hole, f: Field, x: number, y: number): number {
   const walk = walkAt(f, x, y);
   if (!Number.isFinite(walk)) return 6;
-  return 1 + Math.min(5, walk / 9) + (inSand(h, x, y) ? 0.4 : 0) + (walk > 1.2 ? 0.35 : 0);
+  // (past 45 a long way still counts a little more than a short one, so a maze's far end isn't all the same)
+  return 1 + Math.min(5, walk / 9) + Math.max(0, walk - 45) / 40 + (inSand(h, x, y) ? 0.4 : 0) + (walk > 1.2 ? 0.35 : 0);
 }
 
 export type Candidate = Shot & { value: number; cupRate: number; waterRate: number; roll: Roll };

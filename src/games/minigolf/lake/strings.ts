@@ -98,7 +98,7 @@ const en: LakeStrings = {
   holes: ["First Putt", "Lily Bend", "Plank Bridge", "Bumper Bend", "Little Hill", "Sand Trap", "The Windmill", "Log Tunnel", "Lily Pond", "Speed Lane", "Zig Zag", "Island Green", "Twin Mills", "Slick Dock", "The Valley", "Rolling Logs", "The Long Way", "Grand Finale"],
   neon: {
     course: "Neon City",
-    holes: ["Launch Pad", "Pinball Plaza", "First Spin", "Goo Corner", "Block Party", "Up the Ramp", "Twin Spinners", "Neon Mill", "Moon Bowl", "Laser Gates", "Split Decision", "Bumper Field", "Glide Lane", "Sky Bridge", "Turbine", "Night Market", "Gravity Well", "Grand Neon"],
+    holes: ["Launch Pad", "Grid Maze", "Step Down", "Laser Lanes", "Spin Cycle", "Pinball Drop", "Goo Maze", "Turnstile", "Skyline"],
   },
   pickCourse: "Course",
   club: {
@@ -109,12 +109,12 @@ const en: LakeStrings = {
     par: "{n} holes · par {p}",
     tags: {
       lily: "Lanes over a sunny lake · windmills",
-      neon: "A city at night · lasers and spinners",
+      neon: "A city at night · mazes and lasers",
       canyon: "Stacked mesas · drops and spinners",
       frost: "Snowy peaks · ice and ski jumps",
     },
   },
-  neonTip: "Neon City: big open fields with spinning bars, sliding gates, speed pads and slow purple goo.",
+  neonTip: "Neon City: 9 maze holes floating over a midnight city. Find the way through the walls, time the laser bars and spinners, and drop off the gaps in the kerbs.",
   canyon: {
     course: "Canyon Mesas",
     holes: ["Trailhead", "Switchback", "Twin Arches", "Mine Cart Crossing", "The Bowl", "Mesa Hop", "Rattlesnake Pass", "Pinball Canyon", "Summit"],
@@ -199,7 +199,7 @@ const es: LakeStrings = {
   holes: ["Primer golpe", "Curva del nenúfar", "Puente de tablas", "Curva de rebotes", "Colinita", "Trampa de arena", "El molino", "Túnel del tronco", "Estanque", "Carril rápido", "Zigzag", "Green isla", "Molinos gemelos", "Muelle resbaladizo", "El valle", "Troncos rodantes", "El camino largo", "Gran final"],
   neon: {
     course: "Ciudad Neón",
-    holes: ["Plataforma de lanzamiento", "Plaza pinball", "Primer giro", "Esquina pegajosa", "Fiesta de bloques", "Rampa arriba", "Aspas gemelas", "Molino de neón", "Cuenco lunar", "Puertas láser", "Decisión dividida", "Campo de topes", "Carril planeador", "Puente del cielo", "Turbina", "Mercado nocturno", "Pozo de gravedad", "Gran neón"],
+    holes: ["Plataforma de lanzamiento", "Laberinto en cuadrícula", "Escalón abajo", "Carriles láser", "Centrifugado", "Caída pinball", "Laberinto de moco", "Torniquete", "Horizonte"],
   },
   pickCourse: "Recorrido",
   club: {
@@ -210,12 +210,12 @@ const es: LakeStrings = {
     par: "{n} hoyos · par {p}",
     tags: {
       lily: "Calles sobre un lago soleado · molinos",
-      neon: "Una ciudad de noche · láseres y aspas",
+      neon: "Una ciudad de noche · laberintos y láseres",
       canyon: "Mesetas a varias alturas · caídas y aspas",
       frost: "Cumbres nevadas · hielo y trampolines",
     },
   },
-  neonTip: "Ciudad Neón: campos grandes y abiertos con aspas que giran, puertas que se deslizan, aceleradores y un moco morado que frena.",
+  neonTip: "Ciudad Neón: 9 hoyos laberinto flotando sobre una ciudad a medianoche. Encuentra el camino entre los muros, calcula el paso de los láseres y las aspas, y déjate caer por los huecos del bordillo.",
   canyon: {
     course: "Mesetas del Cañón",
     holes: ["Inicio del sendero", "Curvas cerradas", "Arcos gemelos", "Cruce de vagonetas", "El cuenco", "Salto de meseta", "Paso de la serpiente", "Cañón pinball", "La cumbre"],
@@ -300,7 +300,7 @@ const pt: LakeStrings = {
   holes: ["Primeira tacada", "Curva da vitória-régia", "Ponte de tábuas", "Curva dos batentes", "Morrinho", "Armadilha de areia", "O moinho", "Túnel do tronco", "Lagoa", "Pista veloz", "Zigue-zague", "Green ilha", "Moinhos gêmeos", "Cais escorregadio", "O vale", "Troncos rolantes", "O caminho longo", "Grande final"],
   neon: {
     course: "Cidade Neon",
-    holes: ["Plataforma de lançamento", "Praça pinball", "Primeiro giro", "Esquina grudenta", "Festa dos blocos", "Rampa acima", "Pás gêmeas", "Moinho neon", "Tigela lunar", "Portões laser", "Decisão dividida", "Campo de batentes", "Pista deslizante", "Ponte do céu", "Turbina", "Mercado noturno", "Poço de gravidade", "Grande neon"],
+    holes: ["Plataforma de lançamento", "Labirinto em grade", "Degrau abaixo", "Pistas de laser", "Centrifugação", "Queda pinball", "Labirinto de gosma", "Catraca", "Horizonte"],
   },
   pickCourse: "Percurso",
   club: {
@@ -311,12 +311,12 @@ const pt: LakeStrings = {
     par: "{n} buracos · par {p}",
     tags: {
       lily: "Pistas sobre um lago ensolarado · moinhos",
-      neon: "Uma cidade à noite · lasers e pás",
+      neon: "Uma cidade à noite · labirintos e lasers",
       canyon: "Mesas em níveis · quedas e hélices",
       frost: "Picos nevados · gelo e rampas de esqui",
     },
   },
-  neonTip: "Cidade Neon: campos grandes e abertos com pás girando, portões deslizantes, aceleradores e uma gosma roxa que freia.",
+  neonTip: "Cidade Neon: 9 buracos labirinto flutuando sobre uma cidade à meia-noite. Ache o caminho entre as paredes, acerte o tempo dos lasers e das pás, e caia pelas aberturas do meio-fio.",
   canyon: {
     course: "Mesas do Cânion",
     holes: ["Início da trilha", "Zigue-zague", "Arcos gêmeos", "Travessia das vagonetas", "A tigela", "Salto de mesa", "Passo da cascavel", "Cânion pinball", "O cume"],
@@ -401,7 +401,7 @@ const tr: LakeStrings = {
   holes: ["İlk Vuruş", "Nilüfer Virajı", "Tahta Köprü", "Tampon Virajı", "Küçük Tepe", "Kum Tuzağı", "Yel Değirmeni", "Kütük Tüneli", "Nilüfer Havuzu", "Hız Şeridi", "Zikzak", "Ada Yeşili", "İkiz Değirmen", "Kaygan İskele", "Vadi", "Yuvarlanan Kütükler", "Uzun Yol", "Büyük Final"],
   neon: {
     course: "Neon Şehir",
-    holes: ["Fırlatma Rampası", "Langırt Meydanı", "İlk Dönüş", "Yapışkan Köşe", "Blok Partisi", "Rampa Yukarı", "İkiz Pervaneler", "Neon Değirmen", "Ay Çanağı", "Lazer Kapılar", "Yol Ayrımı", "Tampon Tarlası", "Kayma Şeridi", "Gökyüzü Köprüsü", "Türbin", "Gece Pazarı", "Çekim Kuyusu", "Büyük Neon"],
+    holes: ["Fırlatma Rampası", "Izgara Labirent", "Basamak İniş", "Lazer Şeritleri", "Dönme Dolap", "Langırt Düşüşü", "Yapışkan Labirent", "Turnike", "Silüet"],
   },
   pickCourse: "Parkur",
   club: {
@@ -412,12 +412,12 @@ const tr: LakeStrings = {
     par: "{n} delik · par {p}",
     tags: {
       lily: "Güneşli gölün üstünde yollar · yel değirmenleri",
-      neon: "Gece bir şehir · lazerler ve dönen kollar",
+      neon: "Gece bir şehir · labirentler ve lazerler",
       canyon: "Kat kat tepeler · düşüşler ve pervaneler",
       frost: "Karlı zirveler · buz ve kayak atlamaları",
     },
   },
-  neonTip: "Neon Şehir: dönen çubuklar, kayan kapılar, hız pedleri ve topu yavaşlatan mor yapışkanla dolu geniş açık alanlar.",
+  neonTip: "Neon Şehir: gece yarısı bir şehrin üstünde süzülen 9 labirent deliği. Duvarların arasından yolu bul, lazerlerin ve dönen kolların zamanlamasını tuttur, kenar şeridindeki boşluklardan aşağı in.",
   canyon: {
     course: "Kanyon Tepeleri",
     holes: ["Patika Başı", "Zikzak Yol", "İkiz Kemerler", "Vagon Geçidi", "Çanak", "Tepe Atlayışı", "Çıngıraklı Geçit", "Langırt Kanyonu", "Zirve"],
@@ -502,7 +502,7 @@ const fr: LakeStrings = {
   holes: ["Premier putt", "Virage du nénuphar", "Pont de planches", "Virage à rebonds", "Petite colline", "Piège de sable", "Le moulin", "Tunnel du tronc", "Mare aux nénuphars", "Voie rapide", "Zigzag", "Green île", "Moulins jumeaux", "Ponton glissant", "La vallée", "Troncs roulants", "Le long chemin", "Grand final"],
   neon: {
     course: "Ville Néon",
-    holes: ["Rampe de lancement", "Place flipper", "Premier tour", "Coin gluant", "Fête des blocs", "Montée de la rampe", "Hélices jumelles", "Moulin néon", "Bol lunaire", "Portes laser", "Choix décisif", "Champ de butoirs", "Piste glissée", "Pont céleste", "Turbine", "Marché de nuit", "Puits de gravité", "Grand final néon"],
+    holes: ["Rampe de lancement", "Labyrinthe en grille", "Une marche plus bas", "Couloirs laser", "Essorage", "Chute flipper", "Labyrinthe gluant", "Tourniquet", "Ligne d'horizon"],
   },
   pickCourse: "Parcours",
   club: {
@@ -513,12 +513,12 @@ const fr: LakeStrings = {
     par: "{n} trous · par {p}",
     tags: {
       lily: "Pistes sur un lac ensoleillé · moulins",
-      neon: "Une ville la nuit · lasers et tourniquets",
+      neon: "Une ville la nuit · labyrinthes et lasers",
       canyon: "Mesas à étages · chutes et tourniquets",
       frost: "Sommets enneigés · glace et tremplins de ski",
     },
   },
-  neonTip: "Ville Néon : de grands terrains ouverts avec des barres qui tournent, des portes qui coulissent, des accélérateurs et une gelée violette qui freine.",
+  neonTip: "Ville Néon : 9 trous labyrinthes qui flottent au-dessus d'une ville à minuit. Trouve le chemin entre les murs, passe au bon moment entre lasers et tourniquets, et laisse-toi tomber par les trous de la bordure.",
   canyon: {
     course: "Mesas du Canyon",
     holes: ["Départ du sentier", "Lacets", "Arches jumelles", "Passage des wagonnets", "Le bol", "Saut de mesa", "Col du serpent", "Canyon flipper", "Le sommet"],
@@ -603,7 +603,7 @@ const de: LakeStrings = {
   holes: ["Erster Putt", "Seerosenkurve", "Plankenbrücke", "Prallkurve", "Kleiner Hügel", "Sandfalle", "Die Windmühle", "Baumstammtunnel", "Seerosenteich", "Turbospur", "Zickzack", "Inselgrün", "Zwillingsmühlen", "Rutschiger Steg", "Das Tal", "Rollende Stämme", "Der lange Weg", "Großes Finale"],
   neon: {
     course: "Neonstadt",
-    holes: ["Startrampe", "Flipperplatz", "Erste Drehung", "Klebrige Ecke", "Blockparty", "Die Rampe hoch", "Doppelrotor", "Neonmühle", "Mondschüssel", "Lasertore", "Weggabelung", "Prallfeld", "Gleitbahn", "Himmelsbrücke", "Turbine", "Nachtmarkt", "Schwerkraftmulde", "Großes Neonfinale"],
+    holes: ["Startrampe", "Gitterlabyrinth", "Stufe runter", "Laserbahnen", "Schleudergang", "Flipper-Sturz", "Glibberlabyrinth", "Drehkreuz", "Skyline"],
   },
   pickCourse: "Platz",
   club: {
@@ -614,12 +614,12 @@ const de: LakeStrings = {
     par: "{n} Bahnen · Par {p}",
     tags: {
       lily: "Bahnen über einem sonnigen See · Windmühlen",
-      neon: "Eine Stadt bei Nacht · Laser und Drehkreuze",
+      neon: "Eine Stadt bei Nacht · Labyrinthe und Laser",
       canyon: "Gestaffelte Tafelberge · Abstürze und Drehbalken",
       frost: "Verschneite Gipfel · Eis und Sprungschanzen",
     },
   },
-  neonTip: "Neonstadt: große offene Felder mit drehenden Balken, Schiebetoren, Turbofeldern und lila Glibber, der bremst.",
+  neonTip: "Neonstadt: 9 Labyrinth-Bahnen, die über einer Stadt um Mitternacht schweben. Finde den Weg durch die Wände, pass den richtigen Moment bei Laserbalken und Drehbalken ab und roll durch die Lücken in der Kante nach unten.",
   canyon: {
     course: "Canyon-Tafelberge",
     holes: ["Pfadanfang", "Serpentinen", "Zwillingsbögen", "Lorenkreuzung", "Die Schüssel", "Tafelberg-Sprung", "Klapperschlangenpass", "Flipper-Schlucht", "Gipfel"],
@@ -704,7 +704,7 @@ const pl: LakeStrings = {
   holes: ["Pierwszy putt", "Zakręt lilii", "Mostek z desek", "Zakręt odbojników", "Mały pagórek", "Pułapka z piasku", "Wiatrak", "Tunel z pnia", "Staw z liliami", "Szybki pas", "Zygzak", "Zielona wyspa", "Bliźniacze wiatraki", "Śliski pomost", "Dolina", "Toczące się pnie", "Długa droga", "Wielki finał"],
   neon: {
     course: "Neonowe Miasto",
-    holes: ["Wyrzutnia", "Plac flippera", "Pierwszy obrót", "Lepki zakręt", "Impreza bloków", "Pod rampę", "Bliźniacze śmigła", "Neonowy wiatrak", "Księżycowa misa", "Bramki laserowe", "Rozwidlenie", "Pole odbojników", "Pas ślizgowy", "Podniebny most", "Turbina", "Nocny targ", "Studnia grawitacji", "Wielki neon"],
+    holes: ["Wyrzutnia", "Labirynt w kratkę", "Stopień w dół", "Laserowe tory", "Wirówka", "Zjazd do flippera", "Lepki labirynt", "Bramka obrotowa", "Panorama"],
   },
   pickCourse: "Pole",
   club: {
@@ -715,12 +715,12 @@ const pl: LakeStrings = {
     par: "{n} dołków · par {p}",
     tags: {
       lily: "Tory nad słonecznym jeziorem · wiatraki",
-      neon: "Miasto nocą · lasery i drągi",
+      neon: "Miasto nocą · labirynty i lasery",
       canyon: "Piętrowe płaskowyże · uskoki i obrotowe belki",
       frost: "Ośnieżone szczyty · lód i skocznie",
     },
   },
-  neonTip: "Neonowe Miasto: duże otwarte pola z obracającymi się drągami, przesuwanymi bramkami, przyspieszaczami i fioletową mazią, która hamuje.",
+  neonTip: "Neonowe Miasto: 9 dołków-labiryntów unoszących się nad miastem o północy. Znajdź drogę między ścianami, wyczuj moment przy laserach i obrotowych drągach i stocz się przez przerwy w krawężniku.",
   canyon: {
     course: "Kanionowe Płaskowyże",
     holes: ["Początek szlaku", "Serpentyny", "Bliźniacze łuki", "Przejazd wagoników", "Misa", "Skok z płaskowyżu", "Przełęcz grzechotnika", "Kanion flipper", "Szczyt"],
@@ -805,7 +805,7 @@ const it: LakeStrings = {
   holes: ["Primo putt", "Curva della ninfea", "Ponte di assi", "Curva dei respingenti", "Collinetta", "Trappola di sabbia", "Il mulino", "Tunnel del tronco", "Stagno delle ninfee", "Corsia veloce", "Zigzag", "Green isola", "Mulini gemelli", "Pontile scivoloso", "La valle", "Tronchi rotolanti", "La strada lunga", "Gran finale"],
   neon: {
     course: "Città Neon",
-    holes: ["Rampa di lancio", "Piazza flipper", "Primo giro", "Angolo appiccicoso", "Festa dei blocchi", "Su per la rampa", "Pale gemelle", "Mulino al neon", "Conca lunare", "Cancelli laser", "Bivio", "Campo di respingenti", "Corsia scivolosa", "Ponte nel cielo", "Turbina", "Mercato notturno", "Pozzo gravitazionale", "Gran finale al neon"],
+    holes: ["Rampa di lancio", "Labirinto a griglia", "Un gradino più giù", "Corsie laser", "Centrifuga", "Caduta flipper", "Labirinto appiccicoso", "Tornello", "Skyline"],
   },
   pickCourse: "Percorso",
   club: {
@@ -816,12 +816,12 @@ const it: LakeStrings = {
     par: "{n} buche · par {p}",
     tags: {
       lily: "Piste su un lago assolato · mulini",
-      neon: "Una città di notte · laser e barre rotanti",
+      neon: "Una città di notte · labirinti e laser",
       canyon: "Altopiani a più livelli · salti e girandole",
       frost: "Vette innevate · ghiaccio e trampolini da sci",
     },
   },
-  neonTip: "Città Neon: grandi campi aperti con barre che girano, cancelli scorrevoli, acceleratori e una gelatina viola che frena.",
+  neonTip: "Città Neon: 9 buche labirinto sospese sopra una città a mezzanotte. Trova la strada tra i muri, scegli il momento giusto tra laser e barre rotanti, e lasciati cadere dai varchi nel cordolo.",
   canyon: {
     course: "Altopiani del Canyon",
     holes: ["Inizio del sentiero", "Tornanti", "Archi gemelli", "Incrocio dei carrelli", "La conca", "Salto della mesa", "Passo del serpente", "Canyon flipper", "La vetta"],

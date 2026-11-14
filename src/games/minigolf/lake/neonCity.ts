@@ -1,273 +1,185 @@
 /**
- * Neon City: the second course. 18 big open fields floating over a midnight grid, with a city skyline far away.
- * Where Lily Lake is narrow lanes, here every hole is a wide platform with several ways to the cup: bumpers,
- * blocks, speed pads, slow goo (sand in the engine), spinners, windmills and sliding gates. Same engine, same rules.
- * Pars come from the checker (scripts outside the repo, using brain.ts).
+ * Neon City (Midnight): 9 maze holes floating over a midnight grid, with a city skyline far away (reworked 14 Nov 2026,
+ * Shoaib: "keep it geometric and straight, add mazes"). Same plans and rules as Canyon Mesas (`place` in
+ * canyonMesas.ts): every level is a plain rectangle with square corners and straight kerbs, levels only step down
+ * through gaps in a step's kerb, and the walls inside are maze walls. The play comes from the maze plus spinners,
+ * sliding laser bars, speed pads, slow goo (sand in the engine) and bumpers. Pars come from the checker (scripts
+ * outside the repo, using brain.ts).
  */
-import { layoutCourse, type Local } from "./course";
-import type { Hole } from "./engine";
+import { compile, type Hole } from "./engine";
+import { place, type Plan, type Ring } from "./canyonMesas";
 
-const R = (deg: number) => (deg * Math.PI) / 180;
-const r3 = (v: number) => Math.round(v * 1000) / 1000;
-
-const LOCAL: Local[] = [
-  // 1 Launch Pad: one wide plaza, a triangle of bumpers to go round, a speed pad on the right
+const PLANS: Plan[] = [
+  // 1 Launch Pad: round the two walls, through the speed pad, past the spinner
   {
-    par: 2,
-    tee: { x: 0, y: 0 },
-    cup: { x: 0, y: 22 },
-    pieces: [{ pts: [[0, -1.5], [0, 24]], w: 9 }],
-    blocks: [{ x: 0, y: 9.5, hx: 2.4, hy: 0.3 }],
-    posts: [{ x: -1.7, y: 17.6 }, { x: 1.7, y: 17.6 }, { x: 0, y: 19.4 }],
-    pads: [{ x: 3, y: 3, r: 0.9, deg: 90 }],
-    boxes: [{ x: -3, y: 4.5 }],
-  },
-  // 2 Pinball Plaza: a field of bumpers between you and the cup
-  {
-    par: 2,
-    tee: { x: 0, y: 0 },
-    cup: { x: 0, y: 18.6 },
-    pieces: [{ pts: [[0, -1.5], [0, 20]], w: 12 }],
-    posts: [
-      { x: -3.5, y: 6 },
-      { x: 0, y: 6 },
-      { x: 3.5, y: 6 },
-      { x: -1.75, y: 9.5 },
-      { x: 1.75, y: 9.5 },
-      { x: -3.5, y: 13 },
-      { x: 0, y: 13 },
-      { x: 3.5, y: 13 },
-      { x: -2, y: 16.4 },
-      { x: 2, y: 16.4 },
+    par: 3,
+    tee: [70, 170],
+    cup: [520, 170],
+    tiers: [[1, 20, 30, 580, 312]],
+    walls: [
+      [200, 30, 200, 205],
+      [380, 135, 380, 312],
     ],
-    pads: [{ x: -4.6, y: 2, r: 0.8, deg: 90 }],
-    boxes: [{ x: 4.6, y: 16 }],
+    spinners: [[465, 250, 40, 300, 1]],
+    pads: [[110, 260, 0]],
+    boxes: [[300, 85]],
   },
-  // 3 First Spin: a turning bar in the middle; go past it, or round it on the side lanes
+  // 2 Grid Maze: three walls with doors that don't line up; over the top past the spinner or under it past the laser bar
   {
-    par: 2,
-    tee: { x: 0, y: 0 },
-    cup: { x: -2, y: 21.5 },
-    pieces: [{ pts: [[0, -1.5], [0, 23]], w: 10 }],
-    spinners: [{ x: 0, y: 10, len: 2.8, period: 300, arms: 2 }],
-    posts: [{ x: -3.6, y: 15 }, { x: 3.6, y: 15 }, { x: 0, y: 18.6 }],
-  },
-  // 4 Goo Corner: an L with slow goo on the inside of the turn and a speed pad on the outside
-  {
-    par: 2,
-    tee: { x: 0, y: 0 },
-    cup: { x: 11, y: 14 },
-    pieces: [{ pts: [[0, -1.5], [0, 14], [12.5, 14]], w: 8 }],
-    sand: [{ x: 3.1, y: 10.9, r: 1.7 }, { x: 7.5, y: 11.6, r: 1.1 }],
-    pads: [{ x: -2.3, y: 6, r: 0.9, deg: 90 }, { x: 1.5, y: 16.2, r: 0.9, deg: 0 }],
-    posts: [{ x: 7.4, y: 15.8 }],
-    boxes: [{ x: 5.5, y: 12.4 }],
-  },
-  // 5 Block Party: three walls with gaps that don't line up
-  {
-    par: 2,
-    tee: { x: 0, y: 0 },
-    cup: { x: 0, y: 20 },
-    pieces: [{ pts: [[0, -1.5], [0, 22]], w: 14 }],
-    blocks: [
-      { x: -3, y: 6, hx: 4, hy: 0.3 },
-      { x: 5.8, y: 6, hx: 1.2, hy: 0.3 },
-      { x: 3, y: 12, hx: 4, hy: 0.3 },
-      { x: -5.8, y: 12, hx: 1.2, hy: 0.3 },
-      { x: 0, y: 16.8, hx: 2, hy: 0.3 },
+    par: 4,
+    tee: [60, 170],
+    cup: [540, 170],
+    tiers: [[1, 20, 30, 580, 312]],
+    walls: [
+      [150, 30, 150, 135],
+      [150, 205, 150, 312],
+      [300, 95, 300, 245],
+      [450, 30, 450, 135],
+      [450, 205, 450, 312],
     ],
-    posts: [{ x: -4, y: 19 }, { x: 4, y: 19 }],
-    pads: [{ x: 2.8, y: 3, r: 0.8, deg: 90 }],
-    sand: [{ x: -3.2, y: 15, r: 1.4 }],
-    boxes: [{ x: -5, y: 9 }],
+    spinners: [[375, 62, 28, 280, 1]],
+    movers: [{ a: [375, 255], b: [375, 292], hx: 1.1, hy: 0.3, period: 200 }],
+    posts: [[225, 170]],
+    boxes: [[520, 280]],
   },
-  // 6 Up the Ramp: a wide slope up to a high plaza; pads help, goo waits at the bottom
+  // 3 Step Down: a little maze on the top step, a gap in its kerb, and a spinner guarding the cup below
   {
-    par: 2,
-    tee: { x: 0, y: 0 },
-    cup: { x: 2, y: 24 },
-    pieces: [{ pts: [[0, -1.5, 0], [0, 7, 0], [0, 15, 1.4], [0, 26, 1.4]], w: 10 }],
-    pads: [{ x: -2.7, y: 4.5, r: 0.9, deg: 90 }, { x: 2.7, y: 4.5, r: 0.9, deg: 90 }],
-    sand: [{ x: 0, y: 4.6, r: 1.3 }],
-    posts: [{ x: -2.5, y: 19 }, { x: 2.5, y: 20.5 }, { x: 0, y: 22.4 }],
-  },
-  // 7 Twin Spinners: two bars turning opposite ways down a wide field
-  {
-    par: 2,
-    tee: { x: 0, y: 0 },
-    cup: { x: 0, y: 20 },
-    pieces: [{ pts: [[0, -1.5], [0, 22]], w: 12 }],
-    spinners: [
-      { x: -2.8, y: 8, len: 2.6, period: 280, arms: 2 },
-      { x: 2.8, y: 14, len: 2.6, period: 280, arms: 2, dir: -1, phase: 70 },
+    par: 4,
+    tee: [60, 270],
+    cup: [530, 170],
+    tiers: [
+      [1, 20, 30, 330, 312],
+      [0, 312, 30, 580, 312],
     ],
-    sand: [{ x: 4, y: 5, r: 1.3 }],
-    boxes: [{ x: -4.6, y: 15 }],
-  },
-  // 8 Neon Mill: two plazas joined through a windmill, or a slow bypass lane on the left
-  {
-    par: 2,
-    tee: { x: 0, y: 0 },
-    cup: { x: 2, y: 19 },
-    pieces: [
-      { pts: [[0, -1.5], [0, 7]], w: 11 },
-      { pts: [[0, 7], [0, 13]], w: 3.2 },
-      { pts: [[0, 13], [0, 22]], w: 11 },
-      { pts: [[-4, 5.5], [-6.6, 10], [-4, 14.5]], w: 2.4 },
+    walls: [
+      [120, 30, 120, 220],
+      [230, 120, 230, 312],
     ],
-    mills: [{ x: 0, y: 10, deg: 90, span: 1.9, period: 300 }],
-    sand: [{ x: -6.4, y: 10, r: 1 }],
-    posts: [{ x: -2.5, y: 18 }, { x: 4.5, y: 16 }],
+    drops: [[330, 135, 330, 205]],
+    spinners: [[445, 170, 48, 300, -1]],
+    posts: [[400, 70], [400, 270]],
+    boxes: [[175, 75]],
   },
-  // 9 Moon Bowl: a round bowl, everything rolls down to the cup in the middle
+  // 4 Laser Lanes: out along the top lane and back along the bottom one, timing the laser bar in each; bank off the
+  // bumper at the turn
   {
-    par: 2,
-    tee: { x: 0, y: 0 },
-    cup: { x: 0, y: 15.8 },
-    pieces: [
-      { pts: [[0, -1.5, 0.7], [0, 8.4, 0.7]], w: 6 },
-      ...Array.from({ length: 12 }, (_, k) => {
-        const a = R(k * 30);
-        return {
-          pts: [
-            [0, 13, 0],
-            [r3(Math.cos(a) * 4.6), r3(13 + Math.sin(a) * 4.6), 0.7],
-          ] as [number, number, number][],
-          w: 3.4,
-        };
-      }),
-    ],
-    posts: [{ x: -4, y: 16.5 }, { x: 4, y: 16.5 }, { x: -4.5, y: 11 }, { x: 4.5, y: 11 }, { x: 0, y: 17.6 }],
-  },
-  // 10 Laser Gates: three gates slide across the lane; time your putt through the gaps
-  {
-    par: 2,
-    tee: { x: 0, y: 0 },
-    cup: { x: 0, y: 22 },
-    pieces: [{ pts: [[0, -1.5], [0, 24]], w: 10 }],
+    par: 4,
+    tee: [60, 100],
+    cup: [60, 245],
+    tiers: [[1, 20, 30, 580, 312]],
+    walls: [[20, 170, 500, 170]],
     movers: [
-      { a: { x: -2.9, y: 6 }, b: { x: 2.9, y: 6 }, hx: 1.4, hy: 0.25, period: 240 },
-      { a: { x: 2.9, y: 12 }, b: { x: -2.9, y: 12 }, hx: 1.4, hy: 0.25, period: 200 },
-      { a: { x: -2.9, y: 18 }, b: { x: 2.9, y: 18 }, hx: 1.4, hy: 0.25, period: 260, phase: 60 },
+      { a: [300, 50], b: [300, 150], hx: 1.2, hy: 0.3, period: 210 },
+      { a: [250, 292], b: [250, 190], hx: 1.2, hy: 0.3, period: 240 },
     ],
-    boxes: [{ x: 3.5, y: 9 }],
+    pads: [[420, 245, 180]],
+    posts: [[540, 120]],
+    boxes: [[150, 100]],
   },
-  // 11 Split Decision: left is short but through a four-arm spinner; right is long with speed pads
-  {
-    par: 2,
-    tee: { x: 0, y: 0 },
-    cup: { x: 0, y: 24 },
-    pieces: [
-      { pts: [[0, -1.5], [0, 6]], w: 8 },
-      { pts: [[0, 6], [-5.5, 13.5], [-2, 21]], w: 5 },
-      { pts: [[0, 6], [6, 12], [7, 19], [2.5, 23.5]], w: 5 },
-      { pts: [[-2, 21], [0, 24], [2.5, 23.5]], w: 7 },
-    ],
-    spinners: [{ x: -4.6, y: 14.2, len: 1.9, period: 260, arms: 4 }],
-    pads: [{ x: 6.2, y: 13, r: 0.9, deg: 85 }, { x: 6.8, y: 18, r: 0.9, deg: 110 }],
-    boxes: [{ x: 7.6, y: 16 }],
-  },
-  // 12 Pyramid Field: a wide field packed with bumpers
+  // 5 Spin Cycle: the cup sits in a walled room; the side door has a spinner just inside, the top door is narrow
   {
     par: 3,
-    tee: { x: 0, y: 0 },
-    cup: { x: 0, y: 24.5 },
-    pieces: [{ pts: [[0, -1.5], [0, 26]], w: 14 }],
-    posts: [
-      ...[-4.5, -1.5, 1.5, 4.5].flatMap((x) => [{ x, y: 6 }, { x, y: 14 }]),
-      ...[-6, -3, 0, 3, 6].flatMap((x) => [{ x, y: 10 }, { x, y: 18 }]),
-      { x: -2.2, y: 22 },
-      { x: 2.2, y: 22 },
+    tee: [60, 170],
+    cup: [330, 170],
+    tiers: [[1, 20, 30, 580, 312]],
+    walls: [
+      [200, 90, 345, 90],
+      [385, 90, 420, 90],
+      [200, 250, 420, 250],
+      [200, 90, 200, 145],
+      [200, 195, 200, 250],
+      [420, 90, 420, 250],
     ],
-    pads: [{ x: -5.5, y: 2.5, r: 0.8, deg: 90 }],
+    spinners: [[250, 170, 32, 260, 1]],
+    posts: [[120, 70], [120, 270], [500, 170]],
+    sand: [[500, 280, 20]],
+    boxes: [[500, 60]],
   },
-  // 13 Glide Lane: a wide S with pads along it and goo on the outside of the bends
-  {
-    par: 2,
-    tee: { x: 0, y: 0 },
-    cup: { x: 1, y: 27 },
-    pieces: [{ pts: [[0, -1.5], [0, 8], [8, 14], [8, 22], [0, 28.5]], w: 7 }],
-    pads: [
-      { x: 0, y: 4, r: 0.9, deg: 90 },
-      { x: 5, y: 12, r: 0.9, deg: 37 },
-      { x: 8, y: 18, r: 0.9, deg: 90 },
-    ],
-    sand: [{ x: 9.6, y: 12.6, r: 1.4 }, { x: 9.2, y: 24, r: 1.3 }],
-    boxes: [{ x: -1.5, y: 9 }],
-  },
-  // 14 Sky Bridge: two platforms; a thin glass bridge straight across, or the wide way round
-  {
-    par: 2,
-    tee: { x: 0, y: 0 },
-    cup: { x: -2, y: 21 },
-    pieces: [
-      { pts: [[0, -1.5], [0, 6]], w: 10 },
-      { pts: [[0, 6], [0, 15]], w: 1.8, kind: "bridge" },
-      { pts: [[0, 15], [0, 23]], w: 10 },
-      { pts: [[4, 5], [9, 10], [4, 16]], w: 2.6 },
-    ],
-    sand: [{ x: 8.8, y: 10, r: 1.1 }],
-    posts: [{ x: 2, y: 19 }],
-  },
-  // 15 Turbine: a big three-arm turbine guards the cup; slip past it or ride the side lanes
-  {
-    par: 2,
-    tee: { x: 0, y: 0 },
-    cup: { x: 0, y: 23.5 },
-    pieces: [{ pts: [[0, -1.5], [0, 25]], w: 13 }],
-    spinners: [{ x: 0, y: 17.4, len: 3.4, period: 420, arms: 3 }],
-    sand: [{ x: 0, y: 6, r: 1.3 }],
-    pads: [{ x: -4.8, y: 4, r: 0.9, deg: 90 }, { x: 4.8, y: 4, r: 0.9, deg: 90 }],
-  },
-  // 16 Night Market: stalls to weave between and a gate sliding in front of the cup
+  // 6 Pinball Drop: two gaps in the top step's kerb onto a lower floor full of bumpers
   {
     par: 3,
-    tee: { x: 0, y: 0 },
-    cup: { x: 0, y: 23 },
-    pieces: [{ pts: [[0, -1.5], [0, 25]], w: 14 }],
-    blocks: [
-      { x: -4, y: 7, hx: 1.6, hy: 1 },
-      { x: 4, y: 7, hx: 1.6, hy: 1 },
-      { x: 0, y: 12, hx: 1.6, hy: 1 },
-      { x: -4.5, y: 17, hx: 1.6, hy: 1 },
-      { x: 4.5, y: 17, hx: 1.6, hy: 1 },
+    tee: [300, 80],
+    cup: [300, 278],
+    tiers: [
+      [1, 20, 30, 580, 140],
+      [0, 20, 122, 580, 312],
     ],
-    movers: [{ a: { x: -3, y: 20.4 }, b: { x: 3, y: 20.4 }, hx: 1.2, hy: 0.25, period: 220 }],
-    sand: [{ x: 0, y: 16, r: 1.2 }],
-    boxes: [{ x: 0, y: 7 }],
+    drops: [
+      [90, 140, 195, 140],
+      [405, 140, 510, 140],
+    ],
+    posts: [[200, 200], [300, 205], [400, 200], [250, 245], [350, 245]],
+    pads: [[60, 85, -90], [540, 85, -90]],
+    boxes: [[480, 270]],
   },
-  // 17 Gravity Well: a long slope down into a funnel; bumpers at the mouth
+  // 7 Goo Maze: the long way round the walls, or the short cut through the goo in the door
   {
-    par: 2,
-    tee: { x: 0, y: 0 },
-    cup: { x: 0, y: 18 },
-    pieces: [
-      { pts: [[0, -1.5, 1.6], [0, 8, 1.6], [0, 16, 0]], w: 12 },
-      { pts: [[0, 16, 0], [0, 19.5, 0]], w: 7 },
+    par: 4,
+    tee: [70, 80],
+    cup: [520, 250],
+    tiers: [[1, 20, 30, 580, 312]],
+    walls: [
+      [180, 30, 180, 120],
+      [180, 165, 180, 240],
+      [360, 100, 360, 312],
     ],
-    posts: [{ x: -3, y: 11 }, { x: 3, y: 11 }, { x: 0, y: 13.4 }, { x: -2.6, y: 16 }, { x: 2.6, y: 16 }],
+    sand: [[180, 142, 24]],
+    pads: [[270, 280, 0]],
+    spinners: [[460, 120, 40, 300, -1]],
+    boxes: [[270, 70]],
   },
-  // 18 Grand Neon: a huge last plaza through a windmill, with spinners, bumpers, pads and goo
+  // 8 Turnstile: straight down through two doors, each with a turnstile spinning in it, or round the ends
   {
     par: 3,
-    tee: { x: 0, y: 0 },
-    cup: { x: 0, y: 28.5 },
-    pieces: [
-      { pts: [[0, -1.5], [0, 10]], w: 14 },
-      { pts: [[0, 10], [0, 14]], w: 3.2 },
-      { pts: [[0, 14], [0, 30]], w: 16 },
+    tee: [300, 60],
+    cup: [300, 280],
+    tiers: [[1, 20, 30, 580, 312]],
+    walls: [
+      [60, 120, 270, 120],
+      [330, 120, 540, 120],
+      [20, 220, 270, 220],
+      [330, 220, 580, 220],
     ],
-    mills: [{ x: 0, y: 12, deg: 90, span: 1.9, period: 300 }],
     spinners: [
-      { x: -4, y: 20, len: 2.5, period: 260, arms: 2 },
-      { x: 4, y: 24, len: 2.5, period: 260, arms: 2, dir: -1 },
+      [300, 120, 26, 260, 1],
+      [300, 220, 26, 240, -1],
     ],
-    posts: [{ x: -3, y: 5 }, { x: 3, y: 5 }, { x: -5.5, y: 27 }, { x: 5.5, y: 27 }, { x: 0, y: 25.4 }],
-    pads: [{ x: 5.5, y: 3, r: 0.9, deg: 100 }],
-    sand: [{ x: -5, y: 16.5, r: 1.5 }, { x: 5, y: 17.5, r: 1.4 }],
-    blocks: [{ x: 0, y: 20, hx: 1.2, hy: 0.3 }],
-    boxes: [{ x: -5.5, y: 6 }],
+    posts: [[150, 170], [450, 170]],
+    boxes: [[500, 60]],
+  },
+  // 9 Skyline: down three steps: a maze on the top, a spinner on the middle, a laser bar on the bottom
+  {
+    par: 4,
+    tee: [60, 60],
+    cup: [520, 70],
+    tiers: [
+      [2, 20, 30, 220, 312],
+      [1, 202, 30, 420, 312],
+      [0, 402, 30, 580, 312],
+    ],
+    walls: [[120, 30, 120, 225]],
+    drops: [
+      [220, 235, 220, 300],
+      [420, 230, 420, 300],
+    ],
+    spinners: [[310, 170, 44, 300, 1]],
+    movers: [{ a: [490, 130], b: [490, 210], hx: 1.4, hy: 0.3, period: 220 }],
+    boxes: [[60, 270]],
   },
 ];
 
-export const NEON_CITY: Hole[] = layoutCourse(LOCAL, 7, "n");
+/** Every hole flat on its own cell of a 3 × 3 grid, none turned (the laser bars slide along their own length). */
+const RING: Ring = [
+  { c: 0, r: 0, turn: 0, base: 0 },
+  { c: 1, r: 0, turn: 0, base: 0 },
+  { c: 2, r: 0, turn: 0, base: 0 },
+  { c: 2, r: 1, turn: 0, base: 0 },
+  { c: 2, r: 2, turn: 0, base: 0 },
+  { c: 1, r: 2, turn: 0, base: 0 },
+  { c: 0, r: 2, turn: 0, base: 0 },
+  { c: 0, r: 1, turn: 0, base: 0 },
+  { c: 1, r: 1, turn: 0, base: 1.5 },
+];
+
+export const NEON_PLANS = PLANS;
+export const NEON_CITY: Hole[] = PLANS.map((pl, i) => compile(place(pl, i, RING, "n")));

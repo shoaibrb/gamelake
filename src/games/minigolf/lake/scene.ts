@@ -277,7 +277,7 @@ export class LakeScene {
 
     course.forEach((h, i) => this.buildHole(h, i));
     // plank walkways between holes only over Lily Lake's water (on the mesas and peaks they led nowhere useful)
-    if (!canyon) this.buildWalkways();
+    if (!canyon && this.theme !== "neon") this.buildWalkways();
     if (neon) this.buildSkyline();
     else if (frost) this.buildFrostScenery();
     else if (canyon) this.buildCanyonScenery();
@@ -746,21 +746,27 @@ export class LakeScene {
   }
   private rampCache: { turf: THREE.Material } | null = null;
   private kerbM?: THREE.Material;
+  private kerbTheme?: string;
   private kerbMat() {
-    if (this.kerbM) return this.kerbM;
+    if (this.kerbM && this.kerbTheme === this.theme) return this.kerbM;
+    this.kerbTheme = this.theme;
     const cv = document.createElement("canvas");
     cv.width = 64;
     cv.height = 8;
     const cx = cv.getContext("2d")!;
-    cx.fillStyle = "#f4efe6";
+    // Neon City: hot pink and cyan light strips; elsewhere red and white
+    const neon = this.theme === "neon";
+    cx.fillStyle = neon ? "#2be4ff" : "#f4efe6";
     cx.fillRect(0, 0, 64, 8);
-    cx.fillStyle = "#d8452f";
+    cx.fillStyle = neon ? "#ff3fb4" : "#d8452f";
     cx.fillRect(0, 0, 32, 8);
     const tex = new THREE.CanvasTexture(cv);
     tex.wrapS = THREE.RepeatWrapping;
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 8;
-    this.kerbM = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, side: THREE.DoubleSide });
+    this.kerbM = new THREE.MeshStandardMaterial(
+      neon ? { map: tex, emissiveMap: tex, emissive: "#ffffff", emissiveIntensity: 0.85, roughness: 0.4, side: THREE.DoubleSide } : { map: tex, roughness: 0.55, side: THREE.DoubleSide },
+    );
     this.disposables.push(tex, this.kerbM);
     return this.kerbM;
   }
@@ -1275,9 +1281,9 @@ export class LakeScene {
       cv.width = 64;
       cv.height = 8;
       const cx = cv.getContext("2d")!;
-      cx.fillStyle = "#f4efe6";
+      cx.fillStyle = this.theme === "neon" ? "#2be4ff" : "#f4efe6";
       cx.fillRect(0, 0, 64, 8);
-      cx.fillStyle = "#d8452f";
+      cx.fillStyle = this.theme === "neon" ? "#ff3fb4" : "#d8452f";
       cx.fillRect(0, 0, 32, 8);
       const tex = new THREE.CanvasTexture(cv);
       tex.wrapS = THREE.RepeatWrapping;
