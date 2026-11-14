@@ -18,6 +18,7 @@ import {
   JUMP_H,
   dirDeg,
   heightAt,
+  topAt,
   millAt,
   moverAt,
   nearest,
@@ -731,6 +732,17 @@ export class LakeScene {
     mesh.receiveShadow = true;
     this.scene.add(mesh);
   }
+  private railLvCache: THREE.Material | null = null;
+  /** The rail material for rails built edge by edge (seen from both sides). */
+  private railLv() {
+    if (!this.railLvCache) {
+      const m = (this.mats.rail as THREE.MeshStandardMaterial).clone();
+      m.side = THREE.DoubleSide;
+      this.railLvCache = m;
+      this.disposables.push(m);
+    }
+    return this.railLvCache;
+  }
   private rampCache: { turf: THREE.Material; chev: THREE.Material; geo: Map<number, THREE.BufferGeometry> } | null = null;
   private rampParts() {
     if (!this.rampCache) {
@@ -804,15 +816,6 @@ export class LakeScene {
     const inn = (pcs: Piece[], grow = 0) => pcs.flatMap((pc) => pieceOutline(pc, (pc.w ?? 3.2) / 2 + grow));
     const uni = (ps: Poly[]) => clip(ps, [], ClipperLib.ClipType.ctUnion);
     const cuts = chasmCuts(h);
-    // drop edges: a strip either side of each drop line where the rail is left out
-    const dropZones: Poly[] = (h.drops ?? []).map((d) => {
-      const l = Math.hypot(d.b.x - d.a.x, d.b.y - d.a.y) || 1;
-      const ux = (d.b.x - d.a.x) / l;
-      const uy = (d.b.y - d.a.y) / l;
-      const w = RAIL_W + 0.25;
-      const at = (u: number, n: number) => ({ X: Math.round((d.a.x + ux * u - uy * n) * S), Y: Math.round((d.a.y + uy * u + ux * n) * S) });
-      return [at(-0.05, -w), at(l + 0.05, -w), at(l + 0.05, w), at(-0.05, w)];
-    });
     const allInner = inn(h.pieces);
     const hs = h.segs.flatMap((q) => [q.ha, q.hb]);
     const lo = Math.min(...hs);
@@ -954,27 +957,30 @@ export class LakeScene {
       }
       return out;
     };
+    // Rails and rock walls come from the physics itself: walk round the edge of every surface (each level, each
+    // ramp) and at each spot look at what's just beyond it. The same height there: no edge (a join). Higher: the
+    // other surface's rock wall is the boundary (no rail here). Lower or nothing: a rail (unless it's a drop line)
+    // and a rock wall down to the floor. Spots of this surface hidden under a higher one draw nothing.
+    type Sheet = { polys: { outer: Poly; holes: Poly[] }[]; hf: (x: number, y: number) => number };
+    const sheets: Sheet[] = [];
     for (const g of flat) {
       const hf = () => g.z;
       const inner = inn(g.pcs);
-      const outerU = uni(inn(g.pcs, RAIL_W)).flatMap((e) => [e.outer, ...e.holes]);
       // the green, less its chasms
       feltMesh(clip(inner, cuts, ClipperLib.ClipType.ctDifference), hf, 4);
-      // the rail: round the level, open where a ramp comes in and on its drop edges
-      const whole = (lo: number, hi: number): Poly[] => (lo - TOL <= g.z && g.z <= hi + TOL ? outerU : []);
-      const ring = clip(outerU, [...inner, ...joinsOf(g.pcs, [g.z, g.z], whole), ...cuts, ...dropZones], ClipperLib.ClipType.ctDifference);
-      this.add(new THREE.Mesh(extrude(ring, RAIL_H + 0.3, -0.3, hf), this.mats.rail));
-      // the cliffs under it
-      for (const e of clip(outerU, cuts, ClipperLib.ClipType.ctDifference)) for (const r of [e.outer, ...e.holes]) cliff(r, hf);
+      sheets.push({ polys: uni(inner), hf });
+      // a chasm's rock walls (no rail round a chasm)
+      for (const e of clip(clip(inner, [], ClipperLib.ClipType.ctUnion).map((q) => q.outer), cuts, ClipperLib.ClipType.ctIntersection))
+        for (const r of [e.outer, ...e.holes]) cliff(r, hf);
     }
     for (const pc of ramps) {
       const hf = rampH(pc);
       const hw = (pc.w ?? 3.2) / 2;
       const inner = pieceOutline(pc, hw);
-      const outer = pieceOutline(pc, hw + RAIL_W);
-      // the rail is open only where a level or ramp at the same height meets it (as the physics has it)
+      // where it lies inside a level or ramp it joins, that surface is drawn (no two greens fighting there)
       const mouths = joinsOf([pc], zr(pc) as [number, number], (lo, hi) => band(pc, lo, hi));
-      feltMesh(clip(inner, [], ClipperLib.ClipType.ctUnion), hf, 0.5, this.rampMat());
+      feltMesh(clip(inner, mouths, ClipperLib.ClipType.ctDifference), hf, 0.5, this.rampMat());
+      sheets.push({ polys: uni(inner), hf });
       // white chevrons up the sloped stretches, pointing uphill, so a ramp reads as a ramp from any angle
       for (let i = 0; i + 1 < pc.pts.length; i++) {
         const [ax, ay, ha = 0] = pc.pts[i];
@@ -996,10 +1002,130 @@ export class LakeScene {
           this.scene.add(m);
         }
       }
-      const ring = clip(outer, [...inner, ...mouths, ...dropZones], ClipperLib.ClipType.ctDifference);
-      this.add(new THREE.Mesh(extrude(ring, RAIL_H + 0.3, -0.3, hf), this.mats.rail));
-      for (const e of clip(outer, [], ClipperLib.ClipType.ctUnion)) cliff(e.outer, hf);
     }
+    const nearDrop = (x: number, y: number) =>
+      (h.drops ?? []).some((d) => {
+        const ex = d.b.x - d.a.x;
+        const ey = d.b.y - d.a.y;
+        const l2 = ex * ex + ey * ey || 1;
+        let t = ((x - d.a.x) * ex + (y - d.a.y) * ey) / l2;
+        t = t < 0 ? 0 : t > 1 ? 1 : t;
+        return (d.a.x + ex * t - x) ** 2 + (d.a.y + ey * t - y) ** 2 < 0.45 * 0.45;
+      });
+    const railPos: number[] = [];
+    const wallPos: number[] = [];
+    const wallUv: number[] = [];
+    const bot = this.floorY - 0.25;
+    const LT = 0.2;
+    for (const sh of sheets) {
+      const inside = (x: number, y: number) =>
+        sh.polys.some((e) => ClipperLib.Clipper.PointInPolygon({ X: Math.round(x * S), Y: Math.round(y * S) }, e.outer) !== 0 && !e.holes.some((ho) => ClipperLib.Clipper.PointInPolygon({ X: Math.round(x * S), Y: Math.round(y * S) }, ho) === 1));
+      for (const e of sh.polys)
+        for (const ring of [e.outer, ...e.holes]) {
+          const pts = dense(ring, 0.12);
+          const n = pts.length;
+          if (n < 3) continue;
+          // outward normals, smoothed over neighbours
+          const raw = pts.map((p, k) => {
+            const a = pts[(k - 1 + n) % n];
+            const b = pts[(k + 1) % n];
+            let nx = b.y - a.y;
+            let ny = -(b.x - a.x);
+            const l = Math.hypot(nx, ny) || 1;
+            nx /= l;
+            ny /= l;
+            if (inside(p.x + nx * 0.05, p.y + ny * 0.05)) {
+              nx = -nx;
+              ny = -ny;
+            }
+            return [nx, ny];
+          });
+          const nrm = raw.map((_, k) => {
+            const a = raw[(k - 1 + n) % n];
+            const b = raw[k];
+            const c = raw[(k + 1) % n];
+            const x = a[0] + b[0] * 2 + c[0];
+            const y = a[1] + b[1] * 2 + c[1];
+            const l = Math.hypot(x, y) || 1;
+            return [x / l, y / l];
+          });
+          // what each spot of the edge is: 0 nothing, 1 rail + wall, 2 wall only (a drop)
+          const kind = pts.map((p, k) => {
+            const [nx, ny] = nrm[k];
+            const z = sh.hf(p.x, p.y);
+            if (topAt(h, p.x - nx * 0.06, p.y - ny * 0.06) > z + LT) return 0;
+            const zo = topAt(h, p.x + nx * 0.25, p.y + ny * 0.25);
+            if (zo > z - LT) return 0;
+            return nearDrop(p.x, p.y) ? 2 : 1;
+          });
+          for (let k = 0; k < n; k++) {
+            const k2 = (k + 1) % n;
+            const ka = kind[k];
+            const kb = kind[k2];
+            if (!ka || !kb) continue;
+            const pa = pts[k];
+            const pb = pts[k2];
+            const za = sh.hf(pa.x, pa.y);
+            const zb = sh.hf(pb.x, pb.y);
+            const [ax, ay] = nrm[k];
+            const [bx, by] = nrm[k2];
+            const rail = ka === 1 && kb === 1;
+            // the rock wall: under the rail's outer edge where there's a rail, else right at the green's edge
+            const oa = rail ? RAIL_W : 0;
+            const ob = rail ? RAIL_W : 0;
+            const ta = za - (rail ? 0.28 : 0.02);
+            const tb = zb - (rail ? 0.28 : 0.02);
+            const wa = [pa.x + ax * oa, pa.y + ay * oa];
+            const wb = [pb.x + bx * ob, pb.y + by * ob];
+            wallPos.push(wa[0], bot, -wa[1], wb[0], bot, -wb[1], wb[0], tb, -wb[1], wa[0], bot, -wa[1], wb[0], tb, -wb[1], wa[0], ta, -wa[1]);
+            const u0 = (pa.x + pa.y) / 6;
+            const u1 = u0 + Math.hypot(pb.x - pa.x, pb.y - pa.y) / 6;
+            wallUv.push(u0, bot / 6, u1, bot / 6, u1, tb / 6, u0, bot / 6, u1, tb / 6, u0, ta / 6);
+            if (!rail) continue;
+            // the rail: inner face, top, outer face
+            const A = [pa.x, za - 0.3, -pa.y];
+            const B = [pa.x, za + RAIL_H, -pa.y];
+            const C = [pa.x + ax * RAIL_W, za + RAIL_H, -(pa.y + ay * RAIL_W)];
+            const Dd = [pa.x + ax * RAIL_W, za - 0.3, -(pa.y + ay * RAIL_W)];
+            const A2 = [pb.x, zb - 0.3, -pb.y];
+            const B2 = [pb.x, zb + RAIL_H, -pb.y];
+            const C2 = [pb.x + bx * RAIL_W, zb + RAIL_H, -(pb.y + by * RAIL_W)];
+            const D2 = [pb.x + bx * RAIL_W, zb - 0.3, -(pb.y + by * RAIL_W)];
+            for (const [p1, p2, p3, p4] of [
+              [A, A2, B2, B],
+              [B, B2, C2, C],
+              [C, C2, D2, Dd],
+            ])
+              railPos.push(...p1, ...p2, ...p3, ...p1, ...p3, ...p4);
+            // end caps where the rail stops
+            const prev = kind[(k - 1 + n) % n];
+            const next = kind[(k2 + 1) % n];
+            if (prev !== 1) railPos.push(...A, ...B, ...C, ...A, ...C, ...Dd);
+            if (next !== 1) railPos.push(...A2, ...D2, ...C2, ...A2, ...C2, ...B2);
+          }
+        }
+    }
+    if (railPos.length) {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(railPos, 3));
+      g.computeVertexNormals();
+      const m = new THREE.Mesh(g, this.railLv());
+      m.castShadow = true;
+      m.receiveShadow = true;
+      this.scene.add(m);
+    }
+    if (wallPos.length) {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(wallPos, 3));
+      g.setAttribute("uv", new THREE.Float32BufferAttribute(wallUv, 2));
+      g.computeVertexNormals();
+      (this.mats.base as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
+      const m = new THREE.Mesh(g, this.mats.base);
+      m.receiveShadow = true;
+      this.scene.add(m);
+    }
+    void cliff;
+    void extrude;
     return allInner;
   }
 
