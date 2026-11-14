@@ -2395,6 +2395,15 @@ export class Game {
     for (let i = 0; i < n; i++) this.fx.push({ kind: "dust", x: x + (Math.random() - 0.5) * 40, y: FLOOR - 4, vx: (Math.random() - 0.5) * 300, vy: -Math.random() * 120, t: 0, life: 0.5 + Math.random() * 0.3, size: 6 + Math.random() * 10 });
   }
 
+  /** Online screens don't run the fight: they only animate what the table sent (effects, hair, shake). */
+  animate(dt: number) {
+    this.shake = Math.max(0, this.shake - dt * 45);
+    this.zoomPunch = Math.max(0, this.zoomPunch - dt * 2.5);
+    if (this.banner) this.banner.t += dt;
+    this.stepFx(dt);
+    for (const f of this.f) this.stepHair(f, dt);
+  }
+
   private stepFx(dt: number) {
     for (const e of this.fx) {
       e.t += dt;
