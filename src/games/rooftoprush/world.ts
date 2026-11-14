@@ -167,8 +167,12 @@ export class World {
 
   /** Is this ground point on (or within `pad` m of) any roof the runners use near section i? */
   private onTrack(i: number, wx: number, wz: number, pad: number) {
-    const secs = this.race.course.sections;
-    for (let k = Math.max(0, i - 2); k <= Math.min(secs.length - 1, i + 3); k++) {
+    const course = this.race.course;
+    // the sections after this one may not exist yet: make them now (the course is seeded, so this changes nothing
+    // about the run), otherwise a neighbour or its water tank could end up under a roof laid down later
+    while (course.sections.length < i + 5) course.ensure(course.endOf(course.sections.length - 1));
+    const secs = course.sections;
+    for (let k = Math.max(0, i - 3); k <= Math.min(secs.length - 1, i + 4); k++) {
       const s = secs[k];
       const [dx, dz] = [[0, -1], [1, 0], [0, 1], [-1, 0]][s.h], [rx, rz] = [[1, 0], [0, 1], [-1, 0], [0, -1]][s.h];
       const vx = wx - s.x, vz = wz - s.z;
@@ -238,7 +242,6 @@ export class World {
         if (s.forkA > a) { this.slab(G, -half, half, a, s.forkA, wall); this.parapet(G, -half + 0.16, a, s.forkA); this.parapet(G, half - 0.16, a, s.forkA); }
         this.forkBranches(G, s, wall);
         if (s.forkB! < b) { this.slab(G, -half, half, s.forkB!, b, wall + 2); this.parapet(G, -half + 0.16, s.forkB!, b); this.parapet(G, half - 0.16, s.forkB!, b); }
-        this.gantry(G, s.forkA - 5);
         continue;
       } else {
         this.slab(G, -half, half, a, b, wall);
@@ -431,37 +434,6 @@ export class World {
   }
   private tiles: { t: Tile; m: THREE.Mesh; y: number }[] = [];
 
-  private sign(G: THREE.Group, x: number, d: number, text: string, color: string) {
-    const t = canvasTex(256, 96, (g) => {
-      g.fillStyle = color; g.fillRect(0, 0, 256, 96);
-      g.strokeStyle = "#fff"; g.lineWidth = 6; g.strokeRect(6, 6, 244, 84);
-      g.fillStyle = "#fff"; g.font = "800 40px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, 128, 50);
-    });
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.82), new THREE.MeshStandardMaterial({ map: t, emissive: "#ffffff", emissiveMap: t, emissiveIntensity: 0.25 }));
-    p.position.set(x, 2.5, -d);
-    G.add(p);
-    for (const o of [-0.95, 0.95]) this.cyl(G, 0.05, 0.05, 2.5, 6, this.std("#3d434b", 0.5, 0.5), x + o, 1.25, -d - 0.02);
-  }
-  /** Overhead gantry before a fork: posts on the walls, signs high over the lanes (you run under them). */
-  private gantry(G: THREE.Group, d: number) {
-    const half = ROOF_W / 2, steel = this.std("#3d434b", 0.45, 0.6);
-    for (const x of [-half + 0.16, half - 0.16]) this.cyl(G, 0.09, 0.09, 3.9, 8, steel, x, 1.95, -d);
-    this.box(G, ROOF_W, 0.16, 0.16, steel, 0, 3.85, -d);
-    const board = (x: number, text: string, color: string, arrow: string) => {
-      const t = canvasTex(320, 112, (g) => {
-        g.fillStyle = color; g.fillRect(0, 0, 320, 112);
-        g.strokeStyle = "#fff"; g.lineWidth = 6; g.strokeRect(6, 6, 308, 100);
-        g.fillStyle = "#fff"; g.font = "800 38px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
-        g.fillText(`${arrow}  ${text}`, 160, 58);
-      });
-      const p = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.95, 0.08), [this.std("#222"), this.std("#222"), this.std("#222"), this.std("#222"), new THREE.MeshStandardMaterial({ map: t, emissive: "#ffffff", emissiveMap: t, emissiveIntensity: 0.25 }), this.std("#222")]);
-      p.position.set(x, 3.3, -d + 0.1);
-      p.castShadow = true;
-      G.add(p);
-    };
-    board(-LANE_W, "SHORTCUT", "#d9452f", "↖");
-    board(LANE_W * 0.55, "SAFE", "#1d8f7a", "↑");
-  }
   private arrow(G: THREE.Group, turn: "L" | "R", d: number) {
     const t = canvasTex(256, 128, (g) => {
       g.fillStyle = "#ffcf3a"; g.fillRect(0, 0, 256, 128);
