@@ -587,7 +587,7 @@
 .grid {
   flex: 1 1 480px;
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   align-content: center;
 }
@@ -721,7 +721,7 @@
     flex-basis: 100%;
   }
   .grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .modes,
   .stages {
@@ -752,4 +752,11 @@
   background: rgba(255, 243, 226, 0.85);
   border-radius: 4px;
   padding: 1px 5px;
+}
+
+.fTrait { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+.fQuote { font-size: 14px; font-style: italic; color: #d9cfc4; max-width: 260px; text-align: center; margin: 2px auto 0; }
+.taunt {
+  margin-top: 8px; align-self: flex-end; min-width: 64px; height: 32px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(10,8,14,0.55); color: #fff; font: 700 12px system-ui, sans-serif; touch-action: none; user-select: none;
 }

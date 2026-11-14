@@ -348,7 +348,7 @@ function chainPath(path: Path2D, pts: V[], w0: number, w1: number) {
 }
 
 /** The fighter's silhouette as separate shapes (filled one by one so overlaps never cancel out). */
-export function bodyPath(ch: Char, p: V[], face: number, hair: V[][] | null, hatOn = true): Path2D[] {
+export function bodyPath(ch: Char, p: V[], face: number, hair: V[][] | null, hatOn = true, k = 1, bellyK = 1): Path2D[] {
   const parts: Path2D[] = [];
   let path = new Path2D();
   const P = () => {
@@ -357,18 +357,28 @@ export function bodyPath(ch: Char, p: V[], face: number, hair: V[][] | null, hat
     return path;
   };
   const b = ch.body;
-  const s = b.h;
+  const s = b.h * k;
   const L = b.limb * s;
-  // legs and arms
-  taper(P(), p[HIP], p[BK], 17 * L, 12 * L);
-  taper(P(), p[BK], p[BF], 12 * L, 8.5 * L);
-  taper(P(), p[HIP], p[FK], 17 * L, 12 * L);
-  taper(P(), p[FK], p[FF], 12 * L, 8.5 * L);
-  const sleeve = b.hood ? 1.25 : 1;
+  const clothed = b.hood || b.hoodie;
+  // legs (sweatpants: baggy, gathered at a cuff above the foot) and arms
+  if (b.sweats) {
+    for (const [hp, kn, ft] of [[HIP, BK, BF], [HIP, FK, FF]] as const) {
+      taper(P(), p[hp], p[kn], 21 * L, 17 * L);
+      const cx = p[kn].x + (p[ft].x - p[kn].x) * 0.82, cy = p[kn].y + (p[ft].y - p[kn].y) * 0.82;
+      taper(P(), p[kn], { x: cx, y: cy }, 17 * L, 14 * L);
+      taper(P(), { x: cx, y: cy }, p[ft], 9 * L, 8 * L);
+    }
+  } else {
+    taper(P(), p[HIP], p[BK], 17 * L, 12 * L);
+    taper(P(), p[BK], p[BF], 12 * L, 8.5 * L);
+    taper(P(), p[HIP], p[FK], 17 * L, 12 * L);
+    taper(P(), p[FK], p[FF], 12 * L, 8.5 * L);
+  }
+  const sleeve = clothed ? 1.25 : 1;
   taper(P(), p[NECK], p[BE], 12 * L * sleeve, 10 * L * sleeve);
-  taper(P(), p[BE], p[BH], 10 * L * (b.hood ? 1.15 : 1), 7.5 * L);
+  taper(P(), p[BE], p[BH], 10 * L * (clothed ? 1.15 : 1), 7.5 * L * (b.hoodie ? 1.2 : 1));
   taper(P(), p[NECK], p[FE], 12 * L * sleeve, 10 * L * sleeve);
-  taper(P(), p[FE], p[FH], 10 * L * (b.hood ? 1.15 : 1), 7.5 * L);
+  taper(P(), p[FE], p[FH], 10 * L * (clothed ? 1.15 : 1), 7.5 * L * (b.hoodie ? 1.2 : 1));
   for (const h of [BH, FH]) P().arc(p[h].x, p[h].y, 6.5 * L, 0, Math.PI * 2);
   // feet point forward along the shin's direction of travel
   for (const [k, f] of [[BK, BF], [FK, FF]] as const) {
@@ -388,10 +398,10 @@ export function bodyPath(ch: Char, p: V[], face: number, hair: V[][] | null, hat
     ny = -ny;
   }
   const at = (t: number, off: number) => ({ x: n.x + ux * t + nx * off, y: n.y + uy * t + ny * off });
-  const chestF = b.chest * s * (b.female ? 0.75 : 0.62) * (b.hood ? 1.12 : 1);
-  const chestB = b.chest * s * 0.5 * (b.hood ? 1.15 : 1);
-  const waist = b.waist * s * 0.5;
-  const hipW = b.hip * s * 0.5 * (b.hood ? 1.12 : 1);
+  const chestF = b.chest * s * (b.female ? 0.62 : 0.62) * (clothed ? 1.12 : 1);
+  const chestB = b.chest * s * 0.5 * (clothed ? 1.15 : 1);
+  const waist = b.waist * s * 0.5 * (b.hoodie ? 1.25 : 1);
+  const hipW = b.hip * s * 0.5 * (clothed ? 1.12 : 1);
   const pts = [at(0, chestF * 0.55), at(0.32, chestF), at(0.7, waist), at(1.02, hipW), at(1.02, -hipW), at(0.7, -waist), at(0.3, -chestB), at(0, -chestB * 0.7)];
   P();
   path.moveTo(pts[0].x, pts[0].y);
@@ -403,10 +413,58 @@ export function bodyPath(ch: Char, p: V[], face: number, hair: V[][] | null, hat
   path.quadraticCurveTo(at(0.5, -chestB * 0.9).x, at(0.5, -chestB * 0.9).y, pts[6].x, pts[6].y);
   path.quadraticCurveTo(at(0.12, -chestB).x, at(0.12, -chestB).y, pts[7].x, pts[7].y);
   path.closePath();
+  if (b.female) {
+    // bust
+    P();
+    const bc = at(0.3, chestF * 0.78);
+    path.moveTo(bc.x + 8.5 * s, bc.y);
+    path.arc(bc.x, bc.y, 8.5 * s, 0, Math.PI * 2);
+  }
+  if (b.belly) {
+    // a big round belly out front (pulses on a belly bop)
+    P();
+    const bw = b.waist * s * 0.82 * b.belly * bellyK;
+    const bc = at(0.74, b.waist * s * 0.55 * bellyK);
+    path.moveTo(bc.x + bw, bc.y);
+    path.ellipse(bc.x, bc.y, bw, bw * 0.92, 0, 0, Math.PI * 2);
+    // a little sag over the belt, and chubby back
+    const bb = at(0.55, -chestB * 0.5);
+    path.moveTo(bb.x + chestB * 0.95, bb.y);
+    path.arc(bb.x, bb.y, chestB * 0.95, 0, Math.PI * 2);
+  }
+  if (b.hoodie) {
+    // hood lying down on the shoulders, and the hoodie's hem over the waistband
+    P();
+    const hc = at(0.06, -chestB * 0.55);
+    path.moveTo(hc.x + 13 * s, hc.y);
+    path.ellipse(hc.x, hc.y, 13 * s, 10 * s, 0, 0, Math.PI * 2);
+    P();
+    const h0 = at(0.88, hipW * 1.12), h1 = at(0.98, hipW * 1.12), h2 = at(0.98, -hipW * 1.12), h3 = at(0.88, -hipW * 1.12);
+    path.moveTo(h0.x, h0.y);
+    path.lineTo(h1.x, h1.y);
+    path.lineTo(h2.x, h2.y);
+    path.lineTo(h3.x, h3.y);
+    path.closePath();
+  }
+  if (b.skirt) {
+    // short wrap skirt flaring out over the thighs
+    P();
+    const k0 = at(0.86, hipW * 0.95), k1 = at(0.86, -hipW * 0.95);
+    const thighF = { x: (p[HIP].x + p[FK].x) / 2, y: (p[HIP].y + p[FK].y) / 2 };
+    const thighB = { x: (p[HIP].x + p[BK].x) / 2, y: (p[HIP].y + p[BK].y) / 2 };
+    const lo = Math.max(thighF.y, thighB.y) + 6 * s;
+    const fx = (thighF.x - p[HIP].x) * face > (thighB.x - p[HIP].x) * face ? thighF.x : thighB.x;
+    const bx = fx === thighF.x ? thighB.x : thighF.x;
+    path.moveTo(k0.x, k0.y);
+    path.lineTo(fx + face * 13 * s, lo);
+    path.quadraticCurveTo((fx + bx) / 2, lo + 5 * s, bx - face * 13 * s, lo);
+    path.lineTo(k1.x, k1.y);
+    path.closePath();
+  }
   // neck and head
   taper(P(), p[NECK], p[HEAD], 9 * s, 9 * s);
   const hd = p[HEAD];
-  const hr = (b.female ? 17.5 : 18.5) * s;
+  const hr = (b.female ? 17.5 : 18.5) * s * (b.belly ? 1.08 : 1);
   const hx = (hd.x - n.x), hy = (hd.y - n.y);
   const hl = Math.hypot(hx, hy) || 1;
   const upx = hx / hl, upy = hy / hl;
@@ -417,7 +475,7 @@ export function bodyPath(ch: Char, p: V[], face: number, hair: V[][] | null, hat
   // jaw/chin toward the front
   P();
   path.moveTo(hd.x + fwx * hr * 0.4, hd.y + hr * 0.7);
-  path.arc(hd.x + fwx * hr * 0.35, hd.y + hr * 0.45, hr * 0.5, 0, Math.PI * 2);
+  path.arc(hd.x + fwx * hr * 0.35, hd.y + hr * 0.45, hr * (b.belly ? 0.66 : 0.5), 0, Math.PI * 2);
   if (b.hood) {
     P();
     path.moveTo(hd.x + bkx * 4 * s + hr + 7 * s, hd.y - 2 * s);
@@ -468,6 +526,24 @@ export function bodyPath(ch: Char, p: V[], face: number, hair: V[][] | null, hat
     for (const q of pts2.slice(1)) path.lineTo(q.x, q.y);
     path.closePath();
   }
+  if (b.hair === "long") {
+    // full hair: a cap over the scalp, bangs to the front, falling behind
+    P();
+    path.moveTo(hd.x + hr + 3 * s, hd.y - 2 * s);
+    path.arc(hd.x + bkx * 3 * s, hd.y - 2 * s, hr + 3 * s, 0, Math.PI * 2);
+    P();
+    path.moveTo(hd.x + bkx * 4 * s, hd.y - hr - 3 * s);
+    path.quadraticCurveTo(hd.x + fwx * hr * 1.25, hd.y - hr * 0.95, hd.x + fwx * hr * 1.08, hd.y + hr * 0.05);
+    path.lineTo(hd.x + fwx * hr * 0.2, hd.y - hr * 0.45);
+    path.closePath();
+    P();
+    // long hair falling down the back, past the shoulders, with a little sway
+    const sw = Math.sin(performance.now() / 380) * 2 * s;
+    path.moveTo(hd.x + bkx * (hr + 3 * s), hd.y - 4 * s);
+    path.quadraticCurveTo(hd.x + bkx * (hr + 12 * s) + sw, hd.y + hr * 1.6, hd.x + bkx * (hr + 4 * s) + sw, hd.y + hr * 3.1);
+    path.quadraticCurveTo(hd.x + bkx * (hr * 0.4) + sw, hd.y + hr * 3.0, hd.x + bkx * 2 * s, hd.y + hr * 0.9);
+    path.closePath();
+  }
   if (b.hair === "pony") {
     P();
     path.moveTo(hd.x + hr + 2, hd.y - 2);
@@ -496,6 +572,7 @@ export function bodyPath(ch: Char, p: V[], face: number, hair: V[][] | null, hat
   if (hair) {
     for (const chain of hair) {
       if (b.headband) chainPath(P(), chain, 5 * s, 2 * s);
+      else if (b.hair === "long") chainPath(P(), chain, 15 * s, 6 * s);
       else chainPath(P(), chain, 10 * s, 3.5 * s);
     }
   }
@@ -512,7 +589,43 @@ function eyes(c: CanvasRenderingContext2D, f: Fighter, alpha = 1) {
   c.strokeStyle = "#fff6ea";
   c.fillStyle = "#fff6ea";
   c.lineCap = "round";
-  if (f.state === "ko") {
+  const taunt = f.state === "taunt" ? f.ch.taunt : null;
+  if (f.shrinkT > 0 && f.state !== "ko") {
+    // scared: big white eyes, tiny shaking pupils, a sweat drop
+    const j = Math.sin(performance.now() / 18) * 0.8;
+    for (const dx of [0, -fw * 9 * s]) {
+      c.fillStyle = "#fff6ea";
+      c.beginPath();
+      c.ellipse(x + dx, y - 1, 4.4 * s + 1.5, 5.4 * s + 1.5, 0, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = INK;
+      c.beginPath();
+      c.arc(x + dx + fw * 1 + j, y - 1, 1.3, 0, Math.PI * 2);
+      c.fill();
+    }
+    c.fillStyle = "#8fd3ff";
+    c.beginPath();
+    const sx = hd.x - fw * 14 * s, sy = hd.y - 16 * s + ((performance.now() / 6) % 10);
+    c.moveTo(sx, sy - 6);
+    c.quadraticCurveTo(sx + 4, sy + 1, sx, sy + 3);
+    c.quadraticCurveTo(sx - 4, sy + 1, sx, sy - 6);
+    c.fill();
+  } else if (taunt === "laugh" || taunt === "stop" || taunt === "crack" && f.st > 1.15) {
+    // squeezed shut: ^ ^ laughing, a calm closed line for Syla, wincing for Ronin
+    c.lineWidth = 2.2;
+    for (const dx of [0, -fw * 9 * s]) {
+      c.beginPath();
+      if (taunt === "stop") {
+        c.moveTo(x + dx - 4 * s, y);
+        c.quadraticCurveTo(x + dx, y + 3 * s, x + dx + 4 * s, y);
+      } else {
+        c.moveTo(x + dx - 4 * s, y + 2 * s);
+        c.lineTo(x + dx, y - 3 * s);
+        c.lineTo(x + dx + 4 * s, y + 2 * s);
+      }
+      c.stroke();
+    }
+  } else if (f.state === "ko" || (taunt === "zap" && f.st > 1.0)) {
     c.lineWidth = 2.2;
     c.beginPath();
     c.moveTo(x - 4, y - 4);
@@ -595,6 +708,81 @@ function drawSword(c: CanvasRenderingContext2D, f: Fighter) {
   c.stroke();
 }
 
+/** Kuro's taunt: a top hat out of nowhere (his back pocket...), then a bunny out of the hat. */
+function drawHatTrick(c: CanvasRenderingContext2D, f: Fighter, t: number) {
+  const st = f.st, s = f.s, p = f.pts;
+  if (st < 0.45 || st > 2.05) return;
+  const hb = p[BH];
+  // the hat, upside down, held by the brim
+  c.save();
+  c.translate(hb.x + f.face * 4 * s, hb.y + 2 * s);
+  c.fillStyle = INK;
+  c.strokeStyle = f.ch.color;
+  c.lineWidth = 2;
+  c.beginPath();
+  c.rect(-15 * s, 0, 30 * s, 34 * s);
+  c.moveTo(-23 * s, 0);
+  c.rect(-23 * s, -5 * s, 46 * s, 6 * s);
+  c.fill();
+  c.stroke();
+  c.restore();
+  if (st < 1.15) return;
+  // the bunny, held up by the ears
+  const hf = p[FH];
+  const bx = hf.x, by = hf.y + 6 * s;
+  const wig = Math.sin(t * 14) * 0.15;
+  c.save();
+  c.translate(bx, by);
+  c.rotate(wig);
+  c.fillStyle = "#f5f1ea";
+  c.beginPath();
+  c.ellipse(-4 * s, -6 * s, 3 * s, 10 * s, -0.2, 0, Math.PI * 2);
+  c.ellipse(4 * s, -6 * s, 3 * s, 10 * s, 0.2, 0, Math.PI * 2);
+  c.fill();
+  c.beginPath();
+  c.arc(0, 8 * s, 8 * s, 0, Math.PI * 2);
+  c.fill();
+  c.beginPath();
+  c.ellipse(0, 24 * s, 10 * s, 12 * s, 0, 0, Math.PI * 2);
+  c.fill();
+  c.fillStyle = INK;
+  c.beginPath();
+  c.arc(-3 * s, 7 * s, 1.3 * s, 0, Math.PI * 2);
+  c.arc(3 * s, 7 * s, 1.3 * s, 0, Math.PI * 2);
+  c.fill();
+  c.fillStyle = "#ff9fb8";
+  c.beginPath();
+  c.arc(0, 11 * s, 1.5 * s, 0, Math.PI * 2);
+  c.fill();
+  c.restore();
+}
+
+function drawBunny(c: CanvasRenderingContext2D, x: number, y: number, dir: number, a: number) {
+  c.save();
+  c.globalAlpha = a;
+  c.translate(x, y);
+  c.scale(dir, 1);
+  c.fillStyle = "#f5f1ea";
+  c.beginPath();
+  c.ellipse(0, -12, 13, 10, 0, 0, Math.PI * 2);
+  c.fill();
+  c.beginPath();
+  c.arc(11, -22, 7, 0, Math.PI * 2);
+  c.fill();
+  c.beginPath();
+  c.ellipse(9, -36, 2.6, 9, -0.3, 0, Math.PI * 2);
+  c.ellipse(14, -35, 2.6, 9, 0.2, 0, Math.PI * 2);
+  c.fill();
+  c.beginPath();
+  c.arc(-13, -14, 4, 0, Math.PI * 2);
+  c.fill();
+  c.fillStyle = INK;
+  c.beginPath();
+  c.arc(14, -23, 1.4, 0, Math.PI * 2);
+  c.fill();
+  c.restore();
+}
+
 function drawBurger(c: CanvasRenderingContext2D, x: number, y: number, s: number, rot = 0) {
   c.save();
   c.translate(x, y);
@@ -622,7 +810,7 @@ function drawFighterBody(c: CanvasRenderingContext2D, f: Fighter, light: V, t: n
   for (const gh of f.ghosts) {
     c.globalAlpha = 0.35 * (1 - gh.t / 0.25);
     c.fillStyle = col;
-    for (const part of bodyPath(f.ch, gh.pts, f.face, null)) c.fill(part);
+    for (const part of bodyPath(f.ch, gh.pts, f.face, null, true, f.shrinkK)) c.fill(part);
   }
   c.globalAlpha = 1;
   // trail of the striking limb
@@ -645,8 +833,10 @@ function drawFighterBody(c: CanvasRenderingContext2D, f: Fighter, light: V, t: n
     }
     c.globalAlpha = 1;
   }
-  const path = bodyPath(f.ch, p, f.face, f.hair, f.hatOn);
+  const bellyK = f.bopT > 0 ? 1 + Math.sin((f.bopT / 0.32) * Math.PI) * 0.45 : f.state === "taunt" && f.ch.taunt === "burp" && f.st > 1.2 && f.st < 1.6 ? 1.15 : 1;
+  const path = bodyPath(f.ch, p, f.face, f.hair, f.hatOn, f.shrinkK, bellyK);
   c.save();
+  if (f.shrinkT > 0) c.translate(Math.sin(t * 90) * 1.2, 0);
   // spin flip (spinning kicks): squash across the hip
   if (f.flipT >= 0) {
     const sx = Math.cos((f.flipT / 0.2) * Math.PI * 2);
@@ -685,6 +875,37 @@ function drawFighterBody(c: CanvasRenderingContext2D, f: Fighter, light: V, t: n
     c.lineTo(hd.x + rx * 16 * s2 + upx * (hr + 9 * s2), hd.y + ry * 16 * s2 + upy * (hr + 9 * s2));
     c.stroke();
   }
+  if (f.ch.body.hoodie) {
+    // drawstrings in the fighter's colour
+    const n = p[NECK], h = p[HIP];
+    c.strokeStyle = col;
+    c.lineWidth = 2 * f.s;
+    c.lineCap = "round";
+    for (const off of [5, 10]) {
+      const ox = n.x + f.face * off * f.s, oy = n.y + 4 * f.s;
+      c.beginPath();
+      c.moveTo(ox, oy);
+      c.lineTo(ox + (h.x - n.x) * 0.3, oy + (h.y - n.y) * 0.3);
+      c.stroke();
+    }
+  }
+  if (f.ch.body.flower) {
+    // a flower behind the ear
+    const hd = p[HEAD];
+    const fx0 = hd.x - f.face * 12 * f.s, fy0 = hd.y - 14 * f.s;
+    c.fillStyle = col;
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI * 2 + 0.3;
+      c.beginPath();
+      c.arc(fx0 + Math.cos(a) * 4.5 * f.s, fy0 + Math.sin(a) * 4.5 * f.s, 3.4 * f.s, 0, Math.PI * 2);
+      c.fill();
+    }
+    c.fillStyle = "#fff1a8";
+    c.beginPath();
+    c.arc(fx0, fy0, 2.4 * f.s, 0, Math.PI * 2);
+    c.fill();
+  }
+  if (f.state === "taunt" && f.ch.taunt === "bunny") drawHatTrick(c, f, t);
   if (f.sword) drawSword(c, f);
   if (f.burger) drawBurger(c, p[FH].x + f.face * 6 * f.s, p[FH].y - 4 * f.s, f.s);
   if (f.flash <= 0) eyes(c, f);
@@ -759,8 +980,8 @@ function fx(c: CanvasRenderingContext2D, g: Game) {
       c.ellipse(e.x, e.y, (e.size ?? 4) * (1 + u), (e.size ?? 4) * 0.7, Math.atan2(e.vy, e.vx), 0, Math.PI * 2);
       c.fill();
     } else if (e.kind === "dust") {
-      c.fillStyle = "rgba(200,180,170,1)";
-      c.globalAlpha = (1 - u) * 0.25;
+      c.fillStyle = e.color ?? "rgba(200,180,170,1)";
+      c.globalAlpha = (1 - u) * (e.color ? 0.45 : 0.25);
       c.beginPath();
       c.arc(e.x, e.y, (e.size ?? 8) * (1 + u * 1.5), 0, Math.PI * 2);
       c.fill();
@@ -856,6 +1077,34 @@ function fx(c: CanvasRenderingContext2D, g: Game) {
     } else if (e.kind === "burger") {
       c.globalAlpha = 1 - Math.max(0, u - 0.7) / 0.3;
       drawBurger(c, e.x, e.y, 1, e.rot ?? 0);
+    } else if (e.kind === "bunny") {
+      drawBunny(c, e.x, e.y, e.rot ?? 1, u > 0.75 ? 1 - (u - 0.75) / 0.25 : 1);
+    } else if (e.kind === "say") {
+      // speech bubble above the head
+      const txt = e.text ?? "";
+      const a = e.t < 0.1 ? e.t / 0.1 : u > 0.85 ? 1 - (u - 0.85) / 0.15 : 1;
+      c.save();
+      c.globalAlpha = a;
+      c.font = "700 19px 'Bricolage Grotesque', system-ui, sans-serif";
+      const w = Math.min(340, c.measureText(txt).width + 26);
+      const bx = Math.max(WALL_L - 40, Math.min(WALL_R + 40 - w, e.x - w / 2)), by = e.y - 92;
+      c.fillStyle = "#fff8ee";
+      c.strokeStyle = e.color ?? "#fff";
+      c.lineWidth = 3;
+      c.beginPath();
+      c.roundRect(bx, by - 18, w, 36, 14);
+      c.moveTo(e.x - 8, by + 17);
+      c.lineTo(e.x, by + 30);
+      c.lineTo(e.x + 8, by + 17);
+      c.fill();
+      c.stroke();
+      c.fillStyle = "#fff8ee";
+      c.fillRect(e.x - 7, by + 14, 14, 4);
+      c.fillStyle = INK;
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.fillText(txt, bx + w / 2, by + 1, w - 14);
+      c.restore();
     } else if (e.kind === "word") {
       const pop = e.t < 0.08 ? 0.6 + (e.t / 0.08) * 0.6 : e.t < 0.16 ? 1.2 - ((e.t - 0.08) / 0.08) * 0.2 : 1;
       c.save();
@@ -1239,7 +1488,8 @@ export function render(c: CanvasRenderingContext2D, g: Game, stage: StageId, cam
     const fade = g.phase === "fight" ? Math.max(0, 1 - bn.t / 0.8) : 1;
     c.save();
     c.globalAlpha = Math.min(1, bn.t / 0.06) * fade;
-    c.translate(cw / 2, ch * 0.42);
+    // high enough to leave the speech bubbles over the fighters readable
+    c.translate(cw / 2, ch * 0.24);
     c.scale(pop, pop);
     const size = Math.max(48, Math.min(150, Math.min(cw * 0.11, ch * 0.2)));
     c.font = `800 ${size}px 'Bricolage Grotesque', 'Arial Black', sans-serif`;

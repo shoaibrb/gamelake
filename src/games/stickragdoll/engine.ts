@@ -17,34 +17,43 @@ export type Hair = "none" | "pony" | "long" | "buns" | "bob" | "mohawk" | "short
 export type Body = {
   h: number; chest: number; waist: number; hip: number; limb: number;
   female?: boolean; hood?: boolean; hair: Hair; headband?: boolean; beard?: boolean; tophat?: boolean;
+  /** Hoodie with the hood down, sweatpants with cuffs, a round belly (0–1), a short wrap skirt, a flower in the hair. */
+  hoodie?: boolean; sweats?: boolean; belly?: number; skirt?: boolean; flower?: boolean;
 };
+export type TauntKind = "laugh" | "beckon" | "stop" | "burp" | "bunny" | "zap" | "crack" | "tiptoe";
+export const TAUNT_DUR: Record<TauntKind, number> = { laugh: 2.2, beckon: 1.6, stop: 1.6, burp: 2.0, bunny: 2.3, zap: 1.9, crack: 2.0, tiptoe: 1.6 };
+export type Lines = { intro: string[]; taunt: string[]; win: string[] };
 export type SpecialKind = "rush" | "whirl" | "slam" | "teleport" | "palm" | "orb" | "cyclone" | "rising" | "vanish" | "sword" | "hat" | "snack" | "zen" | "volt";
 export type Char = {
   name: string; tag: string; color: string; body: Body;
   speed: number; power: number; weight: number; special: SpecialKind; specialName: string;
   /** Chi a special costs (100 = one bar). */
   cost?: number;
+  trait: string; taunt: TauntKind; lines: Lines;
 };
 
 export const CHARS: Char[] = [
-  { name: "Kuro", tag: "Now you see him. Now you're hit.", color: "#8b7bff", body: { h: 1.04, chest: 15, waist: 11, hip: 13, limb: 0.95, hair: "short" }, speed: 1.04, power: 1, weight: 0.98, special: "vanish", specialName: "Vanishing Act" },
-  { name: "Script", tag: "One draw. One cut. You kneel.", color: "#e9eef5", body: { h: 1.02, chest: 16, waist: 12, hip: 13, limb: 1, hair: "topknot" }, speed: 1.02, power: 1.05, weight: 1, special: "sword", specialName: "Iai Dash" },
-  { name: "Trickster", tag: "His hat shrinks you. Run.", color: "#ffb703", body: { h: 0.98, chest: 14, waist: 11, hip: 13, limb: 0.92, hair: "short", tophat: true }, speed: 1.08, power: 0.95, weight: 0.92, special: "hat", specialName: "Hat Trick" },
-  { name: "Samon", tag: "Hoodie up. Snacks heal everything.", color: "#ff8c42", body: { h: 1.05, chest: 21, waist: 20, hip: 17, limb: 1.2, hood: true, hair: "none" }, speed: 0.92, power: 1.12, weight: 1.2, special: "snack", specialName: "Snack Break", cost: 200 },
-  { name: "Syla", tag: "Sits. Breathes. You wait.", color: "#53e0b5", body: { h: 0.97, chest: 14, waist: 10, hip: 14, limb: 0.9, female: true, hair: "long" }, speed: 1.04, power: 0.96, weight: 0.94, special: "zen", specialName: "Inner Peace" },
-  { name: "Volt", tag: "Calls lightning. Keep moving.", color: "#38bdf8", body: { h: 1, chest: 16, waist: 12, hip: 13, limb: 1, hair: "mohawk" }, speed: 1.06, power: 1, weight: 1, special: "volt", specialName: "Thunder Call" },
-  { name: "Kai", tag: "Hoodie up, hands fast", color: "#9be22e", body: { h: 1, chest: 15, waist: 12, hip: 13, limb: 1, hood: true, hair: "none" }, speed: 1.08, power: 1, weight: 1, special: "rush", specialName: "Dragon Rush" },
-  { name: "Vex", tag: "Spinning kicks, long ponytail", color: "#c77dff", body: { h: 1, chest: 14, waist: 9, hip: 13, limb: 0.9, female: true, hair: "pony" }, speed: 1.1, power: 0.95, weight: 0.9, special: "whirl", specialName: "Whirlwind" },
-  { name: "Nyx", tag: "Hooded, vanishes behind you", color: "#1fd1c1", body: { h: 0.97, chest: 14, waist: 10, hip: 13, limb: 0.92, female: true, hood: true, hair: "none" }, speed: 1.06, power: 0.95, weight: 0.92, special: "teleport", specialName: "Shadow Step" },
-  { name: "Ronin", tag: "Headband, one perfect palm", color: "#ff3b4e", body: { h: 1.04, chest: 17, waist: 13, hip: 14, limb: 1.05, hair: "short", headband: true }, speed: 1, power: 1.08, weight: 1.05, special: "palm", specialName: "Thunder Palm" },
-  { name: "Zara", tag: "Twin buns, throws chi", color: "#ffc93c", body: { h: 0.98, chest: 14, waist: 10, hip: 14, limb: 0.92, female: true, hair: "buns" }, speed: 1.02, power: 1, weight: 0.95, special: "orb", specialName: "Chi Orb" },
-  { name: "Mako", tag: "Tall, mohawk, spins", color: "#4f8bff", body: { h: 1.1, chest: 17, waist: 13, hip: 14, limb: 1.05, hair: "mohawk" }, speed: 0.98, power: 1.05, weight: 1.08, special: "cyclone", specialName: "Cyclone" },
-  { name: "Juno", tag: "Small, quick, rising fang", color: "#ff7ab6", body: { h: 0.9, chest: 13, waist: 10, hip: 13, limb: 0.88, female: true, hair: "bob" }, speed: 1.14, power: 0.92, weight: 0.85, special: "rising", specialName: "Rising Fang" },
+  { name: "Kuro", trait: "Prankster", tag: "Now you see him. Now you're hit.", color: "#4f9dff", body: { h: 1.04, chest: 15, waist: 11, hip: 13, limb: 0.95, hair: "short" }, speed: 1.04, power: 1, weight: 0.98, special: "vanish", specialName: "Vanishing Act", taunt: "bunny",
+    lines: { intro: ["Pick a card. Any card.", "Watch closely. Closer.", "Nothing up my sleeves!"], taunt: ["Is this your bunny?", "For my next trick..."], win: ["And now... you vanish!", "Ta-da! Tip your magician."] } },
+  { name: "Script", trait: "Serious", tag: "One draw. One cut. No jokes.", color: "#e9eef5", body: { h: 1.04, chest: 19, waist: 14, hip: 14, limb: 1.1, hair: "short", hoodie: true, sweats: true }, speed: 1.02, power: 1.06, weight: 1.04, special: "sword", specialName: "Iai Dash", taunt: "laugh",
+    lines: { intro: ["...", "Focus.", "I do not joke."], taunt: ["HAHAHA! I can't!", "I'm serious! HAHA!"], win: ["That was not funny. ...ok a little.", "Discipline."] } },
+  { name: "Trickster", trait: "Ego", tag: "His hat shrinks you. Run.", color: "#ff8a1f", body: { h: 0.98, chest: 14, waist: 11, hip: 13, limb: 0.92, hair: "short", tophat: true }, speed: 1.08, power: 0.95, weight: 0.92, special: "hat", specialName: "Hat Trick", taunt: "beckon",
+    lines: { intro: ["Try not to be amazed.", "Autographs after.", "You came to see ME, right?"], taunt: ["Come here. I'll wait.", "C'mon, I'm right here."], win: ["Obviously.", "Say it. I'm the best.", "Another win for the legend."] } },
+  { name: "Samon", trait: "Hungry", tag: "Hit him while he eats. Go on.", color: "#7bd94a", body: { h: 1.03, chest: 24, waist: 34, hip: 21, limb: 1.32, hood: true, hair: "none", belly: 1 }, speed: 0.88, power: 1.12, weight: 1.3, special: "snack", specialName: "Snack Break", cost: 200, taunt: "burp",
+    lines: { intro: ["Is this gonna take long? I'm hungry.", "Not fat. Fully loaded.", "Smells like snacks in here."], taunt: ["Excuse me. Not sorry.", "That one tasted like onions."], win: ["Winner winner, burger dinner!", "Now where's the buffet?"] } },
+  { name: "Syla", trait: "Unbothered", tag: "Sits. Breathes. You wait.", color: "#ff6fb5", body: { h: 0.98, chest: 15, waist: 9, hip: 16, limb: 0.86, female: true, hair: "long", skirt: true, flower: true }, speed: 1.04, power: 0.96, weight: 0.94, special: "zen", specialName: "Inner Peace", taunt: "stop",
+    lines: { intro: ["Breathe in. Lose.", "I'm not in the mood.", "Let's keep this short."], taunt: ["Talk to the hand.", "Not today."], win: ["Namaste. Bye.", "Don't make it weird."] } },
+  { name: "Volt", trait: "Hyper", tag: "Calls lightning. Keep moving.", color: "#ffe14a", body: { h: 1, chest: 16, waist: 12, hip: 13, limb: 1, hair: "mohawk" }, speed: 1.06, power: 1, weight: 1, special: "volt", specialName: "Thunder Call", taunt: "zap",
+    lines: { intro: ["I had SIX energy drinks!", "Feeling ZAPPY today!", "Let's get CHARGED!"], taunt: ["Too much power! Ow.", "I'm fine. Totally fine."], win: ["SHOCKING, right?", "Fully charged, baby!"] } },
+  { name: "Ronin", trait: "Dramatic", tag: "Headband, one perfect palm", color: "#ff3b4e", body: { h: 1.04, chest: 17, waist: 13, hip: 14, limb: 1.05, hair: "short", headband: true }, speed: 1, power: 1.08, weight: 1.05, special: "palm", specialName: "Thunder Palm", taunt: "crack",
+    lines: { intro: ["The wind whispers your defeat.", "I trained ten thousand days.", "Honor... and snacks."], taunt: ["...my back.", "I'm okay. Don't look."], win: ["The wind was right.", "Honor is restored. Ow."] } },
+  { name: "Juno", trait: "Feisty", tag: "Small, quick, rising fang", color: "#b98cff", body: { h: 0.9, chest: 13, waist: 10, hip: 13, limb: 0.88, female: true, hair: "bob" }, speed: 1.14, power: 0.92, weight: 0.85, special: "rising", specialName: "Rising Fang", taunt: "tiptoe",
+    lines: { intro: ["I'm not short, you're tall!", "Look down. Lower. Hi!", "Small. Fast. Angry."], taunt: ["See? Tall!", "I'm basically a giant."], win: ["Who's short now?!", "Size is just a number!"] } },
 ];
 
 /** up = jump. Every attack has its own button: punch, kick, launch, throw, special (block is held); run = hold to run. */
-export type Input = { left: boolean; right: boolean; up: boolean; down: boolean; punch: boolean; kick: boolean; launch: boolean; throw: boolean; block: boolean; special: boolean; run: boolean };
-export const NO_INPUT: Input = { left: false, right: false, up: false, down: false, punch: false, kick: false, launch: false, throw: false, block: false, special: false, run: false };
+export type Input = { left: boolean; right: boolean; up: boolean; down: boolean; punch: boolean; kick: boolean; launch: boolean; throw: boolean; block: boolean; special: boolean; run: boolean; taunt: boolean };
+export const NO_INPUT: Input = { left: false, right: false, up: false, down: false, punch: false, kick: false, launch: false, throw: false, block: false, special: false, run: false, taunt: false };
 
 export type V = { x: number; y: number };
 type Pt = { x: number; y: number; px: number; py: number };
@@ -135,7 +144,7 @@ const M: Record<MoveId, Move> = {
     keys: [[0, JUMP], [0.25, { ...JUMP, ff: [44, 72], lean: 0.25, fh: [10, -40] }], [0.6, { ...JUMP, ff: [44, 72], lean: 0.25, fh: [10, -40] }], [1, JUMP]], word: "SPIKE" },
 };
 
-export type State = "idle" | "walk" | "crouch" | "jump" | "atk" | "stun" | "air" | "down" | "getup" | "block" | "cblock" | "bstun" | "throw" | "thrown" | "hold" | "held" | "roll" | "run" | "wall" | "kneel" | "sit" | "ko" | "win" | "lose";
+export type State = "idle" | "walk" | "crouch" | "jump" | "atk" | "stun" | "air" | "down" | "getup" | "block" | "cblock" | "bstun" | "throw" | "thrown" | "hold" | "held" | "roll" | "run" | "wall" | "kneel" | "sit" | "taunt" | "ko" | "win" | "lose";
 
 export class Fighter {
   x: number;
@@ -167,6 +176,10 @@ export class Fighter {
   hatOn = true;
   shrinkT = 0;
   shrinkK = 1;
+  /** Samon's belly bop (pose + belly pulse). */
+  bopT = 0;
+  /** Taunt lines/words already said this taunt (bit per cue). */
+  cues = 0;
   dizzy = 0;
   ragT = 0;
   homeX = 0;
@@ -239,6 +252,7 @@ export class Fighter {
     this.hatOn = true;
     this.shrinkT = 0;
     this.shrinkK = 1;
+    this.bopT = 0;
     this.dizzy = 0;
     this.ragT = 0;
     this.running = 0;
@@ -257,7 +271,6 @@ export class Fighter {
     const chain = (n: number) => Array.from({ length: n }, (_, i) => ({ x: h.x - this.face * i * 8, y: h.y + i * 4, px: h.x - this.face * i * 8, py: h.y + i * 4 }));
     const out: Pt[][] = [];
     if (b.hair === "pony") out.push(chain(7));
-    if (b.hair === "long") out.push(chain(6));
     if (b.headband) out.push(chain(6), chain(5));
     return out;
   }
@@ -295,7 +308,9 @@ export class Fighter {
     else if (st === "win") p = mix(STANCE, { ...WIN, fh: [18, -66 + Math.sin(time * 8) * 6] });
     else if (st === "lose") p = mix(STANCE, { lean: 0.5, dy: 20, fh: [20, 30], bh: [10, 34] });
     else if (st === "atk" && this.move) p = sample(this.move.air ? mix(STANCE, JUMP) : STANCE, this.move.keys, Math.min(1, this.mt / this.move.dur));
+    else if (st === "taunt") p = this.tauntPose(time);
     if (this.special) p = this.specialPose(p);
+    if (this.bopT > 0) p = mix(p, { lean: -0.42, dy: 10, fh: [-20, -6], bh: [-30, 0], ff: [30, 68], bf: [-28, 68] });
 
     // local → world (local faces right; hip at (0, dy); feet relative to the controller)
     const face = this.face;
@@ -323,6 +338,52 @@ export class Fighter {
     ];
   }
 
+  private tauntPose(time: number): Pose {
+    const t = this.st;
+    const kind = this.ch.taunt;
+    const dur = TAUNT_DUR[kind];
+    const w = Math.min(1, ease(Math.min(1, t / 0.2)), ease(Math.min(1, Math.max(0, dur - t) / 0.25)));
+    let q: Partial<Pose> = {};
+    const sn = Math.sin;
+    switch (kind) {
+      case "laugh": // flat on his back, rolling around laughing, legs kicking
+        q = { lean: 0, dy: 50, rot: -1.38 + sn(t * 11) * 0.22, ff: [34 + sn(t * 17) * 14, 40], bf: [16 - sn(t * 17) * 14, 50], fh: [18, 44 + sn(t * 22) * 4], bh: [6, 48], tilt: -0.3 + sn(t * 22) * 0.15 };
+        break;
+      case "beckon": // chin up, hand on hip, "come here" with the other hand
+        q = { lean: -0.12, tilt: -0.28, fh: [42 - Math.max(0, sn(t * 11)) * 16, -20 - Math.max(0, sn(t * 11)) * 6], bh: [-8, 30], ff: [16, 68], bf: [-14, 68] };
+        break;
+      case "stop": // palm out, head turned away
+        q = { lean: -0.08, tilt: -0.5, fh: [50, -34], bh: [-4, 28], dy: 6 };
+        break;
+      case "burp":
+        q = t < 1.2
+          ? { lean: -0.12, dy: 8, fh: [30 + Math.cos(t * 9) * 8, 34 + sn(t * 9) * 7], bh: [10, 30], tilt: -0.1 }
+          : { lean: -0.34, dy: 10, fh: [30, 26], bh: [8, 32], tilt: -0.45 + sn(t * 40) * 0.05 };
+        break;
+      case "bunny": // reaches behind... pulls a hat out... then a bunny out of the hat
+        if (t < 0.45) q = { lean: 0.32, dy: 14, bh: [-34, 52], fh: [24, -6], tilt: 0.3 };
+        else if (t < 0.85) q = { lean: 0.05, dy: 8, bh: [22, 14], fh: [26, -6] };
+        else if (t < 1.2) q = { lean: 0.12, dy: 10, bh: [22, 14], fh: [22, 6 + sn(t * 30) * 3] };
+        else q = { lean: -0.08, dy: 6, bh: [22, 14], fh: [24, -58], tilt: -0.15 };
+        break;
+      case "zap":
+        q = t < 1.0
+          ? { lean: -0.05, dy: 14 + sn(t * 50) * 1.5, fh: [30, -40], bh: [-26, -38] }
+          : { lean: 0, dy: 4, fh: [40, 8 + sn(t * 70) * 6], bh: [-38, 10 - sn(t * 70) * 6], ff: [26, 68], bf: [-24, 68], tilt: sn(t * 60) * 0.1 };
+        break;
+      case "crack":
+        q = t < 1.15
+          ? { lean: -0.1, dy: 10, fh: [10 + (t / 1.15) * 40, -10 - (t / 1.15) * 44], bh: [-40, -10], ff: [16, 36], bf: [-6, 68] }
+          : { lean: 0.62, dy: 16, fh: [24, 30], bh: [-16, 46], ff: [20, 68], bf: [-20, 68], tilt: 0.2 };
+        break;
+      case "tiptoe":
+        q = { dy: -6 + Math.abs(sn(t * 10)) * -4, lean: -0.04, fh: [10, -72], bh: [-6, -66], ff: [12, 64], bf: [-10, 64], tilt: -0.2 };
+        break;
+    }
+    void time;
+    return lerpPose(STANCE, mix(STANCE, q), w);
+  }
+
   private specialPose(p: Pose): Pose {
     const sp = this.special!;
     const t = sp.t;
@@ -336,9 +397,12 @@ export class Fighter {
       case "cyclone": return mix(p, { fh: [60, -18], bh: [-60, -18], lean: 0, dy: 6 });
       case "rising": return mix(p, t < 0.12 ? { dy: 26, fh: [20, 14], lean: 0.3 } : { fh: [30, -80], lean: -0.2 });
       case "vanish":
-        if (sp.phase === 2) return mix(p, { ff: [82, -24], lean: -0.45 });
-        if (sp.phase === 3) return mix(p, { ...JUMP, ff: [44, 72], lean: 0.25, fh: [10, -40] });
-        if (sp.phase === 4) return mix(p, { fh: [36, -78], lean: -0.15, dy: -4 });
+        // 1 tap on the shoulder · 2 boot · 3 bouncing on the head · 4 whack-a-mole · 5 bow
+        if (sp.phase === 1) return mix(p, { fh: [46, -26 + Math.sin(t * 40) * 4], bh: [-10, 20], lean: 0.05 });
+        if (sp.phase === 2) return mix(p, t < 0.6 ? { ff: [-34, 46], lean: 0.25, fh: [20, -24], bh: [-24, -6] } : { ff: [78, 6], lean: -0.42, fh: [-10, -20], bh: [-30, 0] });
+        if (sp.phase === 3) return t < 1.3 ? mix(p, { ...JUMP, ff: [6, 72], bf: [-6, 72], fh: [24, -56 + Math.sin(t * 30) * 10], bh: [-24, -52 - Math.sin(t * 30) * 10], lean: 0 }) : mix(p, { ...JUMP, ff: t < 1.38 ? [40, -30] : [44, 66], lean: 0.25, fh: [10, -40] });
+        if (sp.phase === 4) return t < 1.95 ? mix(p, { fh: [22, -34], bh: [-14, -34], lean: 0, dy: 4 }) : mix(p, { fh: [36, -78], lean: -0.15, dy: -4 });
+        if (sp.phase === 5) return mix(p, { lean: 0.78, dy: 14, fh: [4, 30], bh: [-52, -8], tilt: 0.3 });
         return p;
       case "sword":
         if (sp.phase === 0) return mix(p, { lean: 0.3, dy: 22, fh: [6, 26], bh: [2, 24], ff: [34, 68], bf: [-34, 68] });
@@ -370,8 +434,8 @@ function segDist(p: V, a: V, b: V) {
 }
 
 export type Fx = {
-  kind: "spark" | "ink" | "dust" | "word" | "ring" | "flash" | "speed" | "shock" | "ember" | "slash" | "bolt" | "burger";
-  x: number; y: number; vx: number; vy: number; t: number; life: number; size?: number; color?: string; text?: string; rot?: number;
+  kind: "spark" | "ink" | "dust" | "word" | "ring" | "flash" | "speed" | "shock" | "ember" | "slash" | "bolt" | "burger" | "say" | "bunny";
+  x: number; y: number; vx: number; vy: number; t: number; life: number; size?: number; color?: string; text?: string; rot?: number; owner?: number;
 };
 export type Ev = "light" | "heavy" | "kick" | "whoosh" | "block" | "parry" | "grab" | "tech" | "roll" | "zap" | "launch" | "bounce" | "land" | "throw" | "ko" | "round" | "fight" | "special" | "slam" | "orb" | "jump" | "win" | "perfect";
 export type Phase = "intro" | "fight" | "ko" | "roundEnd" | "over";
@@ -441,12 +505,17 @@ export class Game {
     }
     const sdt = dt * this.slow;
     this.phaseT += sdt;
+    const crossed = (k: number) => this.phaseT >= k && this.phaseT - sdt < k;
     if (this.phase === "intro") {
-      if (this.phaseT > 1.0 && this.banner?.text.startsWith("ROUND")) {
+      // round 1: both say their line before FIGHT!
+      const talk = this.round === 1 ? 1.1 : 0;
+      if (talk && crossed(0.1)) this.say(this.f[0], this.pick(this.f[0].ch.lines.intro), 1.25);
+      if (talk && crossed(1.0)) this.say(this.f[1], this.pick(this.f[1].ch.lines.intro), 1.25);
+      if (this.phaseT > 1.0 + talk && this.banner?.text.startsWith("ROUND")) {
         this.banner = { text: "FIGHT!", t: 0, color: "#ff3b3b" };
         this.emit("fight");
       }
-      if (this.phaseT > 1.6) {
+      if (this.phaseT > 1.6 + talk) {
         this.phase = "fight";
         this.phaseT = 0;
       }
@@ -459,9 +528,11 @@ export class Game {
         this.endRound(w, "TIME");
       }
     } else if (this.phase === "ko") {
-      if (this.phaseT > 2.4) this.afterRound();
+      if (crossed(0.7) && this.roundWinner >= 0) this.sayLine(this.f[this.roundWinner], "win");
+      if (this.phaseT > 2.6) this.afterRound();
     } else if (this.phase === "roundEnd") {
-      if (this.phaseT > 1.8) this.afterRound();
+      if (crossed(0.3) && this.roundWinner >= 0) this.sayLine(this.f[this.roundWinner], "win");
+      if (this.phaseT > 2.2) this.afterRound();
     }
     const live = this.phase === "fight";
     for (const f of this.f) this.stepFighter(f, live ? inputs[f.idx] : NO_INPUT, sdt);
@@ -553,7 +624,9 @@ export class Game {
     if (pressed("block") || (backNow && !prevBack)) f.blockPress = this.time;
     const fwd = f.face === 1 ? inp.right : inp.left;
     const back = f.face === 1 ? inp.left : inp.right;
-    const pP = pressed("punch"), pK = pressed("kick"), pS = pressed("special"), pU = pressed("up"), pL = pressed("launch"), pT = pressed("throw");
+    // shrunk by the hat: too scared to fight back, only run (and jump, block)
+    const scared = f.shrinkT > 0;
+    const pP = !scared && pressed("punch"), pK = !scared && pressed("kick"), pS = !scared && pressed("special"), pU = pressed("up"), pL = !scared && pressed("launch"), pT = !scared && pressed("throw"), pTa = !scared && pressed("taunt");
     for (const d of [-1, 1]) {
       if (pressed(d < 0 ? "left" : "right")) {
         if (f.tap.dir === d && this.time - f.tap.t < 0.28) f.running = d;
@@ -608,7 +681,7 @@ export class Game {
     }
 
     const free = f.state === "idle" || f.state === "walk" || f.state === "run" || f.state === "block" || f.state === "crouch" || f.state === "cblock";
-    const throwTry = pT || (Math.abs(f.pressedAt.punch - f.pressedAt.kick) < 0.09 && (pP || pK));
+    const throwTry = pT || (!scared && Math.abs(f.pressedAt.punch - f.pressedAt.kick) < 0.09 && (pP || pK));
     // something is coming at us: holding back (or Block) guards instead of walking away
     const threat = ((o.state === "atk" || !!o.special) && Math.abs(o.x - f.x) < 280) || this.orbs.some((ob) => ob.owner === o.idx && Math.abs(ob.x - f.x) < 320);
     const guard = inp.block || (back && threat);
@@ -618,6 +691,13 @@ export class Game {
         this.start(f, M.grab);
       } else if (pS && f.chi >= f.cost) {
         this.startSpecial(f, o);
+      } else if (pTa) {
+        f.state = "taunt";
+        f.st = 0;
+        f.vx = 0;
+        f.cues = 0;
+        f.running = 0;
+        f.buffered = null;
       } else if (pU && !inp.down) {
         f.state = "jump";
         f.ground = false;
@@ -703,6 +783,9 @@ export class Game {
     } else if (f.trail.length) f.trail.shift();
 
     if (f.special) this.stepSpecial(f, o, dt);
+    if (f.state === "taunt") this.stepTaunt(f);
+    if (f.bopT > 0) f.bopT -= dt;
+    if (scared && f.ground && Math.random() < dt * 0.6) this.word(f.x, f.y - 110 * f.s, ["EEP!", "NOPE", "HELP!", "MOMMY"][Math.floor(Math.random() * 4)], "#ffe9c9", 0.55);
 
     if (f.state === "wall") {
       f.vx = 0;
@@ -1041,7 +1124,21 @@ export class Game {
     }
   }
 
-  private land(f: Fighter, o: Fighter, h: HitSpec) {
+  private land(f: Fighter, o: Fighter, h: HitSpec): boolean {
+    // Samon eating: close hits get belly-bopped back for double damage, anything from afar just bounces off
+    if (o.special?.kind === "snack" && o.special.t > 0.15) {
+      if (Math.abs(f.x - o.x) < 260 && Math.abs(f.y - o.y) < 160 && f.state !== "ko") {
+        o.face = f.x >= o.x ? 1 : -1;
+        o.bopT = 0.32;
+        this.word(o.x + o.face * 30, o.y - 150, "BELLY BOP!", o.ch.color, 1.1);
+        this.fx.push({ kind: "ring", x: o.x + o.face * 30, y: o.y - 10, vx: 0, vy: 0, t: 0, life: 0.4, size: 1.8, color: o.ch.color });
+        f.move = null;
+        this.clearSpecial(f);
+        if (f.state === "taunt") f.state = "idle";
+        this.land(o, f, { dmg: (2 * h.dmg * f.ch.power) / o.ch.power, stun: 0.7, kb: [980, -560], at: { x: (f.x + o.x) / 2, y: o.y - 20 }, heavy: true, unblockable: true, wall: true });
+      } else this.word(o.x, o.y - 140, "NOT NOW", "#fff3e2", 0.7);
+      return false;
+    }
     const wasDown = o.state === "down";
     // block / parry: on the ground, facing the attacker, holding back (or Block); crouch-block for lows, stand for overheads
     const facing = o.face === (f.x > o.x ? 1 : -1);
@@ -1064,7 +1161,7 @@ export class Game {
         this.fx.push({ kind: "ring", x: h.at.x, y: h.at.y, vx: 0, vy: 0, t: 0, life: 0.4, size: 1.4, color: "#7fe7ff" });
         o.chi = Math.min(300, o.chi + 25);
         this.emit("parry");
-        return;
+        return false;
       }
       o.hp = Math.max(1, o.hp - h.dmg * 0.12 * f.ch.power);
       o.state = "bstun";
@@ -1076,15 +1173,12 @@ export class Game {
       for (let i = 0; i < 8; i++) this.fx.push({ kind: "spark", x: h.at.x, y: h.at.y, vx: (Math.random() - 0.5) * 500, vy: (Math.random() - 0.7) * 400, t: 0, life: 0.25, color: "#7fe7ff", size: 2 });
       this.freeze = 0.04;
       this.emit("block");
-      return;
+      return false;
     }
     // damage, scaled down over a long combo
     f.combo = f.comboT > 0 ? f.combo + 1 : 1;
     const pr = Math.max(0.35, 1 - (f.combo - 1) * 0.08);
-    if (o.special?.kind === "snack" && o.burger) {
-      this.word(o.x, o.y - 140, "MY BURGER!", "#ff8c42", 0.9);
-      this.fx.push({ kind: "burger", x: o.pts[FH].x, y: o.pts[FH].y, vx: f.face * 220, vy: -420, t: 0, life: 1.2, rot: 0 });
-    }
+    if (o.state === "taunt") this.word(o.x, o.y - 140, "RUDE!", "#fff3e2", 0.8);
     if (f.shrinkT > 0) h = { ...h, kb: [h.kb[0] * 0.5, h.kb[1] * 0.6], launch: false, heavy: false };
     if (o.shrinkT > 0) h = { ...h, kb: [h.kb[0] * 1.3, h.kb[1] * 1.15] };
     const dmg = h.dmg * f.ch.power * pr * (wasDown ? 0.6 : 1) * (f.shrinkT > 0 ? 0.35 : 1);
@@ -1096,12 +1190,12 @@ export class Game {
     o.flash = 0.09;
     o.move = null;
     this.clearSpecial(o);
-    if (o.state === "sit" || o.state === "kneel") o.state = "stun";
+    if (o.state === "sit" || o.state === "kneel" || o.state === "taunt") o.state = "stun";
     o.st = 0;
     o.hitT = h.stun;
     if (o.hp <= 0) {
       this.ko(f, o, h.at);
-      return;
+      return true;
     }
     const wt = 1 / o.ch.weight;
     const airborne = !o.ground || h.launch || o.state === "air";
@@ -1158,6 +1252,7 @@ export class Game {
     if (h.heavy || h.launch) this.fx.push({ kind: "speed", x: h.at.x, y: h.at.y, vx: 0, vy: 0, t: 0, life: 0.2 });
     if (h.word) this.word(h.at.x, h.at.y - 40, h.word, "#fff3e2", 0.85);
     this.emit(h.heavy || h.launch ? "heavy" : h.kick ? "kick" : "light");
+    return true;
   }
 
   private ko(f: Fighter, o: Fighter, at: V) {
@@ -1245,6 +1340,78 @@ export class Game {
     this.emit("tech");
   }
 
+  /** A speech bubble over a fighter's head. */
+  say(f: Fighter, text: string, life = 1.7) {
+    this.fx = this.fx.filter((e) => !(e.kind === "say" && e.owner === f.idx));
+    this.fx.push({ kind: "say", x: f.x, y: f.y, vx: 0, vy: 0, t: 0, life, text, owner: f.idx, color: f.ch.color });
+  }
+  pick(l: string[]) {
+    return l[Math.floor(Math.random() * l.length)];
+  }
+  sayLine(f: Fighter, which: keyof Lines) {
+    this.say(f, this.pick(f.ch.lines[which]));
+  }
+
+  private stepTaunt(f: Fighter) {
+    const t = f.st;
+    const kind = f.ch.taunt;
+    const cue = (bit: number, at: number, fn: () => void) => {
+      if (t >= at && !(f.cues & bit)) {
+        f.cues |= bit;
+        fn();
+      }
+    };
+    f.vx = 0;
+    const hd = f.pts[HEAD];
+    cue(1, 0.05, () => this.sayLine(f, "taunt"));
+    if (kind === "laugh") {
+      cue(2, 0.35, () => this.word(hd.x, hd.y - 40, "HA", "#fff3e2", 0.7));
+      cue(4, 0.8, () => this.word(hd.x + 20, hd.y - 50, "HAHA", "#fff3e2", 0.8));
+      cue(8, 1.3, () => this.word(hd.x - 10, hd.y - 50, "HAHAHA", "#fff3e2", 0.9));
+    } else if (kind === "beckon") {
+      cue(2, 0.4, () => this.word(f.pts[FH].x, f.pts[FH].y - 40, "C'MON", f.ch.color, 0.7));
+    } else if (kind === "stop") {
+      cue(2, 0.3, () => this.fx.push({ kind: "ring", x: f.pts[FH].x, y: f.pts[FH].y, vx: 0, vy: 0, t: 0, life: 0.35, size: 0.7, color: f.ch.color }));
+    } else if (kind === "burp") {
+      cue(2, 0.5, () => this.word(f.pts[FH].x, f.pts[FH].y - 20, "*rub rub*", "#fff3e2", 0.6));
+      cue(4, 1.25, () => {
+        this.word(hd.x + f.face * 40, hd.y - 30, "BUURRRP!", f.ch.color, 1.3);
+        this.shake = 8;
+        for (let i = 0; i < 8; i++) this.fx.push({ kind: "dust", x: hd.x + f.face * 24, y: hd.y + 6, vx: f.face * (120 + Math.random() * 200), vy: (Math.random() - 0.6) * 120, t: 0, life: 0.8, size: 10 + Math.random() * 10, color: "#9be26a" });
+        this.emit("slam");
+      });
+    } else if (kind === "bunny") {
+      cue(2, 0.45, () => {
+        this.word(f.pts[BH].x, f.pts[BH].y - 30, "POP", "#fff3e2", 0.7);
+        this.emit("land");
+      });
+      cue(4, 1.22, () => this.word(hd.x, hd.y - 60, "TA-DA!", f.ch.color, 1));
+      cue(8, 2.05, () => this.fx.push({ kind: "bunny", x: f.pts[FH].x, y: FLOOR, vx: f.face * 170, vy: 0, t: 0, life: 2.6, rot: f.face }));
+    } else if (kind === "zap") {
+      if (t < 1 && Math.random() < 0.5) this.fx.push({ kind: "spark", x: f.x + (Math.random() - 0.5) * 60, y: f.y - Math.random() * 120, vx: (Math.random() - 0.5) * 300, vy: -Math.random() * 300, t: 0, life: 0.2, color: f.ch.color, size: 2 });
+      cue(2, 1.0, () => {
+        this.word(hd.x, hd.y - 50, "BZZT!", f.ch.color, 1.2);
+        f.flash = 0.25;
+        this.fx.push({ kind: "bolt", x: f.x, y: 0, vx: 0, vy: 0, t: 0, life: 0.3, color: f.ch.color });
+        this.emit("zap");
+      });
+      cue(4, 1.45, () => this.word(hd.x, hd.y - 40, "...ow", "#fff3e2", 0.7));
+    } else if (kind === "crack") {
+      cue(2, 0.2, () => this.word(hd.x, hd.y - 50, "HAAAA...", "#fff3e2", 0.7));
+      cue(4, 1.2, () => {
+        this.word(f.pts[HIP].x, f.pts[HIP].y - 30, "CRACK!", f.ch.color, 1.1);
+        this.emit("heavy");
+      });
+    } else if (kind === "tiptoe") {
+      cue(2, 0.3, () => this.word(hd.x, hd.y - 60, "TALL!", f.ch.color, 0.9));
+    }
+    if (t >= TAUNT_DUR[kind]) {
+      f.state = "idle";
+      f.st = 0;
+      f.chi = Math.min(300, f.chi + 25);
+    }
+  }
+
   // ---------------------------------------------------------------- specials
   private startSpecial(f: Fighter, o: Fighter) {
     f.chi -= f.cost;
@@ -1285,8 +1452,7 @@ export class Game {
 
   private specialHit(f: Fighter, o: Fighter, at: V, dmg: number, kb: [number, number], opts: { launch?: boolean; heavy?: boolean; wall?: boolean; unblockable?: boolean; stun?: number; word?: string } = {}) {
     if (!this.hittable(o)) return false;
-    this.land(f, o, { dmg, stun: opts.stun ?? 0.6, kb, at: { x: at.x, y: at.y }, ...opts });
-    return true;
+    return this.land(f, o, { dmg, stun: opts.stun ?? 0.6, kb, at: { x: at.x, y: at.y }, ...opts });
   }
 
   private stepSpecial(f: Fighter, o: Fighter, dt: number) {
@@ -1416,76 +1582,164 @@ export class Game {
         break;
       }
       case "vanish": {
-        // fade out → behind them, kick → fade → above them, axe kick → fade → out of the floor under them, launch → home
+        // a magician's prank: vanish → tap them on the shoulder → they turn, nobody there → boot from behind →
+        // bounce on their head twice → axe kick → pop out of the floor here, there... and right under them → bow
         f.invul = 0.05;
         const t = sp.t;
         const behind = () => Math.max(WALL_L, Math.min(WALL_R, o.x - o.face * 72 * o.s));
+        const hold = () => {
+          // they stand there confused until the launch
+          if (o.state === "stun" || o.state === "idle" || o.state === "walk" || o.state === "block") {
+            o.state = "stun";
+            o.st = 0;
+            o.hitT = 1;
+            o.vx = 0;
+          }
+        };
+        const show = (x: number, y: number) => {
+          f.x = x;
+          f.y = y;
+          f.alpha = 1;
+          this.fx.push({ kind: "ring", x: f.x, y: f.y - 40, vx: 0, vy: 0, t: 0, life: 0.3, size: 1, color: f.ch.color });
+          this.emit("whoosh");
+        };
+        const at = (k: number) => t >= k && t - dt < k;
         if (sp.phase === 0) {
           fade(0, 0.14, true);
           if (t >= 0.14) {
-            sp.phase = 2;
-            f.x = behind();
-            f.y = f.standY();
+            if (!this.hittable(o) || !o.ground) {
+              sp.phase = 5;
+              f.x = f.homeX;
+              return;
+            }
+            sp.phase = 1;
             f.ground = true;
+            show(behind(), f.standY());
             f.face = o.x >= f.x ? 1 : -1;
-            f.alpha = 1;
             f.hitCount = 0;
-            this.fx.push({ kind: "ring", x: f.x, y: f.y - 40, vx: 0, vy: 0, t: 0, life: 0.3, size: 1, color: f.ch.color });
+          }
+        } else if (sp.phase === 1) {
+          f.vx = 0;
+          if (at(0.24)) {
+            o.move = null;
+            this.clearSpecial(o);
+            o.state = "stun";
+            this.word(o.pts[HEAD].x, o.pts[HEAD].y - 40, "?", "#fff3e2", 1);
+            this.emit("land");
+          }
+          if (t > 0.24) hold();
+          if (t > 0.34) fade(0.34, 0.42, true);
+          if (at(0.44)) {
+            o.face = o.face === 1 ? -1 : 1; // turns around... nobody
+            this.word(o.pts[HEAD].x, o.pts[HEAD].y - 40, "??", "#fff3e2", 1);
+          }
+          if (t >= 0.52) {
+            sp.phase = 2;
+            show(behind(), f.standY());
+            f.face = o.x >= f.x ? 1 : -1;
           }
         } else if (sp.phase === 2) {
-          f.vx = 0;
-          if (t > 0.16 && t < 0.32 && f.hitCount === 0 && near(40)) {
+          hold();
+          if (t > 0.6 && t < 0.74 && f.hitCount === 0 && near(46)) {
             f.hitCount = 1;
-            this.specialHit(f, o, f.pts[FF], 6, [30, 0], { unblockable: true, stun: 1 });
+            this.specialHit(f, o, f.pts[FF], 5, [40, 0], { unblockable: true, stun: 1, word: "BOOT!" });
+            o.face = o.face === 1 ? -1 : 1;
           }
-          if (t > 0.32) fade(0.32, 0.44, true);
-          if (t >= 0.44) {
+          if (t > 0.76) fade(0.76, 0.84, true);
+          if (t >= 0.86) {
             sp.phase = 3;
-            f.x = Math.max(WALL_L, Math.min(WALL_R, o.x - o.face * 20));
-            f.y = o.y - 230 * o.s;
             f.ground = false;
-            f.vy = 150;
+            f.vy = 0;
             f.vx = 0;
-            f.face = o.x >= f.x ? 1 : -1;
-            f.alpha = 1;
-            this.fx.push({ kind: "ring", x: f.x, y: f.y - 40, vx: 0, vy: 0, t: 0, life: 0.3, size: 1, color: f.ch.color });
+            show(o.x, o.pts[HEAD].y - 20 * o.s - 68 * f.s - 120);
+            f.face = o.face === 1 ? -1 : 1;
           }
         } else if (sp.phase === 3) {
-          if (t > 0.46 && t < 0.66 && f.hitCount === 1 && near(44)) {
-            f.hitCount = 2;
-            this.specialHit(f, o, f.pts[FF], 6, [0, 0], { unblockable: true, stun: 1, word: "FROM ABOVE" });
+          hold();
+          // three hops on their head (two BOINGs), then the axe kick
+          const top = o.pts[HEAD].y - 20 * o.s - 68 * f.s;
+          const k = (t - 0.86) / 0.6;
+          f.x += (o.x - f.x) * Math.min(1, dt * 12);
+          f.vy = 0;
+          f.y = top - 110 * Math.abs(Math.sin(Math.min(1, k) * Math.PI * 3)) - (k < 0.12 ? (0.12 - k) * 400 : 0);
+          for (const [i, kk] of [[1, 1 / 3], [2, 2 / 3]] as const) {
+            if (f.hitCount === i && k >= kk) {
+              f.hitCount = i + 1;
+              this.specialHit(f, o, { x: o.x, y: o.pts[HEAD].y - 10 }, 2, [0, 0], { unblockable: true, stun: 1, word: "BOING" });
+              this.emit("bounce");
+            }
           }
-          if (t > 0.64) fade(0.64, 0.76, true);
-          if (t >= 0.76) {
+          if (k >= 1 && f.hitCount === 3) {
+            f.hitCount = 4;
+            this.specialHit(f, o, { x: o.x, y: o.pts[HEAD].y }, 6, [0, 0], { unblockable: true, stun: 1, heavy: true, word: "FROM ABOVE" });
+          }
+          if (t > 1.48) fade(1.48, 1.56, true);
+          if (t >= 1.58) {
             sp.phase = 4;
-            f.x = o.x;
-            f.face = (o.face === 1 ? -1 : 1);
             f.ground = true;
             f.vy = 0;
             f.clipFloor = true;
             f.alpha = 1;
-            this.dust(f.x, 16);
           }
         } else if (sp.phase === 4) {
-          const u = Math.min(1, (t - 0.76) / 0.12);
-          f.y = f.standY() + 120 * f.s * (1 - u);
+          // whack-a-mole: his head pops up on one side, the other, then right under them
           f.vx = 0;
-          if (t > 0.82 && t < 0.98 && f.hitCount < 3 && near(46)) {
-            f.hitCount = 3;
-            this.specialHit(f, o, f.pts[FH], 8, [20, -1120], { unblockable: true, launch: true, heavy: true, word: "FROM BELOW" });
-          }
-          if (t > 0.92) f.clipFloor = false;
-          if (t > 0.98) fade(0.98, 1.1, true);
-          if (t >= 1.1) {
-            sp.phase = 5;
-            f.x = f.homeX;
-            f.y = f.standY();
-            f.ground = true;
-            f.clipFloor = false;
+          f.clipFloor = true;
+          const peek = (t0: number, x: number, word: string) => {
+            if (t < t0 || t >= t0 + 0.2) return false;
+            if (at(t0)) {
+              this.dust(x, 8);
+              this.word(x, FLOOR - 110, word, f.ch.color, 0.8);
+              o.face = x >= o.x ? 1 : -1;
+            }
+            f.x = x;
+            f.face = o.x >= x ? 1 : -1;
+            f.y = f.standY() + f.s * (130 - 62 * Math.sin((Math.PI * (t - t0)) / 0.2));
+            return true;
+          };
+          if (t < 1.98) {
+            hold();
+            const lx = Math.max(WALL_L, o.x - 130), rx = Math.min(WALL_R, o.x + 130);
+            if (!peek(1.6, lx, "PEEK") && !peek(1.8, rx, "A-")) f.y = f.standY() + 150 * f.s;
+          } else {
+            if (at(1.98)) {
+              f.x = o.x;
+              f.face = o.face === 1 ? -1 : 1;
+              this.dust(f.x, 16);
+            }
+            const u = Math.min(1, (t - 1.98) / 0.12);
+            f.y = f.standY() + 120 * f.s * (1 - u);
+            if (t > 2.02 && t < 2.16 && f.hitCount < 5 && near(46)) {
+              f.hitCount = 5;
+              this.specialHit(f, o, f.pts[FH], 8, [20, -1120], { unblockable: true, launch: true, heavy: true, word: "BOO!" });
+            }
+            if (t > 2.12) f.clipFloor = false;
+            if (t > 2.16) fade(2.16, 2.26, true);
+            if (t >= 2.28) {
+              sp.phase = 5;
+              f.x = f.homeX;
+              f.y = f.standY();
+              f.clipFloor = false;
+            }
           }
         } else if (sp.phase === 5) {
-          fade(1.1, 1.24, false);
-          if (t >= 1.26) done();
+          // back where he started, takes a bow
+          f.ground = true;
+          f.y = f.standY();
+          f.vx = 0;
+          f.x = f.homeX;
+          f.clipFloor = false;
+          if (f.alpha < 1) f.alpha = Math.min(1, f.alpha + dt * 8);
+          if (f.cues === 0) {
+            f.cues = 1;
+            sp.t = Math.max(sp.t, 2.3);
+            this.word(f.x, f.y - 150 * f.s, "TA-DA!", f.ch.color, 1);
+            this.fx.push({ kind: "ring", x: f.x, y: f.y - 40, vx: 0, vy: 0, t: 0, life: 0.35, size: 1.2, color: f.ch.color });
+          }
+          if (sp.t >= 2.75) {
+            f.cues = 0;
+            done();
+          }
         }
         break;
       }
@@ -1564,6 +1818,7 @@ export class Game {
         break;
       }
       case "snack": {
+        f.vx = 0;
         if (sp.t > 0.2) f.burger = true;
         if (sp.t > 0.3 && sp.t < 1.7) {
           f.hp = Math.min(100, f.hp + ((100 - f.healFrom) * dt) / 1.4);
@@ -1574,7 +1829,7 @@ export class Game {
           }
         }
         if (sp.t >= 1.75) {
-          this.word(f.x, f.y - 150, "FULL!", "#9be22e", 0.9);
+          this.word(f.x, f.y - 150, "FULL!", f.ch.color, 0.9);
           done();
         }
         break;
@@ -1640,10 +1895,12 @@ export class Game {
       if (!h.back) {
         h.x += h.vx * dt;
         if (this.phase === "fight" && this.hittable(o) && this.touches({ x: h.x, y: h.y }, 30, o)) {
-          this.land(f, o, { dmg: 4, stun: 0.45, kb: [60, 0], at: { x: h.x, y: h.y } });
-          o.shrinkT = 5;
-          this.word(o.x, o.y - 150, "TINY!", "#ffb703", 1.1);
-          this.fx.push({ kind: "ring", x: o.x, y: o.y - 40, vx: 0, vy: 0, t: 0, life: 0.5, size: 1.6, color: "#ffb703" });
+          if (this.land(f, o, { dmg: 4, stun: 0.45, kb: [60, 0], at: { x: h.x, y: h.y } }) && o.state !== "ko") {
+            o.shrinkT = 5;
+            o.move = null;
+            this.word(o.x, o.y - 150, "TINY!", f.ch.color, 1.1);
+            this.fx.push({ kind: "ring", x: o.x, y: o.y - 40, vx: 0, vy: 0, t: 0, life: 0.5, size: 1.6, color: f.ch.color });
+          }
           h.back = true;
         }
         if (h.t > 0.85 || h.x < WALL_L - 20 || h.x > WALL_R + 20) h.back = true;
@@ -1697,6 +1954,15 @@ export class Game {
           e.vy = 0;
           e.vx *= 0.8;
         }
+      }
+      if (e.kind === "bunny") {
+        // hops away along the floor
+        e.y = FLOOR - Math.abs(Math.sin(e.t * 7)) * 40;
+      }
+      if (e.kind === "say" && e.owner !== undefined) {
+        const o = this.f[e.owner];
+        e.x = o.pts[HEAD].x;
+        e.y = o.pts[HEAD].y;
       }
       if (e.kind === "dust") {
         e.vx *= 0.92;
@@ -1754,6 +2020,15 @@ export class Bot {
     if (me.state === "hold") return this.go([{ at: 0.1, inp: { punch: true } }, { at: 0.15, inp: {} }, { at: 0.3, inp: { punch: true } }, { at: 0.35, inp: {} }, { at: 0.45, inp: Math.random() < 0.5 ? this.back(me) : this.fwd(me) }, { at: 0.75, inp: {} }]);
     const dist = Math.abs(op.x - me.x);
     const r = Math.random();
+    if (me.shrinkT > 0 && me.ground) {
+      // too small to fight: run away (and jump over them near a wall)
+      const away = op.x > me.x ? { left: true } : { right: true };
+      const cornered = me.x < WALL_L + 120 || me.x > WALL_R - 120;
+      this.t = 0.25;
+      this.hold = cornered && dist < 220 ? { up: true, ...(op.x > me.x ? { right: true } : { left: true }) } : { ...away, run: true };
+      return { ...NO_INPUT, ...this.hold };
+    }
+    if ((op.state === "down" || op.state === "kneel" || op.shrinkT > 0) && dist > 260 && me.ground && r < 0.08) return this.go([{ at: 0, inp: { taunt: true } }, { at: 0.05, inp: {} }]);
     if (op.state === "down" && !op.otg && dist < 170 && me.ground && r < [0.2, 0.5, 0.8][L]) return this.go([{ at: 0, inp: { ...this.fwd(me) } }, { at: Math.max(0, (dist - 110) / 260), inp: { down: true } }, { at: Math.max(0, (dist - 110) / 260) + 0.03, inp: { down: true, kick: true } }, { at: Math.max(0, (dist - 110) / 260) + 0.08, inp: {} }]);
     if ((op.state === "atk" || op.special) && dist < 180 && me.ground && r < [0.12, 0.42, 0.68][L]) {
       this.hold = { ...this.back(me), down: !!op.move?.low || (op.move?.high && Math.random() < 0.3) };
