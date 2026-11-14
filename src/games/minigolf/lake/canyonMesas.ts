@@ -200,10 +200,10 @@ const PLANS: Plan[] = [
     sand: [[140, 290, 24]],
     boxes: [[460, 290]],
   },
-  // 9 Summit: off the summit through the gap in its kerb, round the middle step to the next gap, past the slider
-  // to the cup on the canyon floor
+  // 9 Summit: off the summit through the gap in its kerb, past the spinner and round under the summit to the next gap,
+  // then past the boulder to the cup on the canyon floor
   {
-    par: 3,
+    par: 4,
     tee: [250, 170],
     cup: [130, 306],
     tiers: [
@@ -212,12 +212,12 @@ const PLANS: Plan[] = [
       [2, 200, 110, 400, 232],
     ],
     drops: [
-      [400, 130, 400, 212],
-      [370, 282, 500, 282],
+      [200, 118, 200, 224],
+      [230, 282, 380, 282],
     ],
-    spinners: [[455, 170, 40, 300, 1]],
+    spinners: [[120, 120, 30, 280, 1]],
     // a boulder rolling up and down the floor beside the summit, across the way to the cup
-    movers: [{ a: [255, 287], b: [255, 325], hx: 0.55, hy: 0.55, period: 200, skin: "boulder" }],
+    movers: [{ a: [200, 287], b: [200, 325], hx: 0.55, hy: 0.55, period: 280, skin: "boulder" }],
     posts: [[150, 120], [120, 200]],
     sand: [[300, 255, 18]],
     boxes: [[300, 40]],
@@ -230,15 +230,17 @@ const RING: Ring = [
   { c: 0, r: 0, turn: 0, base: 1 },
   { c: 1, r: 0, turn: 0, base: 0 },
   { c: 2, r: 0, turn: 0, base: 0 },
-  { c: 2, r: 1, turn: 90, base: 0 },
-  { c: 2, r: 2, turn: 90, base: 0 },
+  { c: 2, r: 1, turn: 0, base: 0 },
+  { c: 2, r: 2, turn: 0, base: 0 },
   { c: 1, r: 2, turn: 180, base: 0 },
   { c: 0, r: 2, turn: 180, base: 0 },
   { c: 0, r: 1, turn: 0, base: 0.5 },
-  { c: 1, r: 1, turn: 90, base: 1.5 },
+  { c: 1, r: 1, turn: 0, base: 1.5 },
 ];
 /** Distance between ring cells (a plan is 36 × 20.4). */
 const CELL = 40;
+/** Canyon Mesas packs its holes close together (Shoaib, 14 Nov 2026): every hole lies the same way, a short gap apart. */
+const CANYON_CELL: [number, number] = [37.5, 21.5];
 
 /** A plan turned and placed on its ring cell (`prefix` + number is the hole's id). */
 export function place(pl: Plan, i: number, ring: Ring = RING, prefix = "c", cell: [number, number] = [CELL, CELL]): HoleDef {
@@ -359,4 +361,4 @@ export function place(pl: Plan, i: number, ring: Ring = RING, prefix = "c", cell
 
 /** The plan headings above are in plan degrees (0 = right, 90 = up the plan). */
 export const CANYON_PLANS = PLANS;
-export const CANYON_MESAS: Hole[] = PLANS.map((pl, i) => compile(place(pl, i)));
+export const CANYON_MESAS: Hole[] = PLANS.map((pl, i) => compile(place(pl, i, RING, "c", CANYON_CELL)));

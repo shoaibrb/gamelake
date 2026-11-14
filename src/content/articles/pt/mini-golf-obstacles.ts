@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 342, power: 95, tone: "bad", tick: 0 }] },
           alt: "Buraco 4 das Mesas do Cânion, Travessia das vagonetas, visto de cima: uma plataforma de carga no lado do tee com uma abertura no meio-fio, e dois vagonetes indo e voltando em trilhos no nível de baixo. Uma linha pontilhada laranja cai da plataforma, encontra um vagonete no trilho e é rebatida para trás.",
           caption: "Momento errado: o vagonete chega junto com a bola. Veja os dois passarem uma vez e depois tacada na abertura.",
         },

@@ -192,7 +192,10 @@ function value(h: Hole, f: Field, x: number, y: number, a: number, p: number, t:
     else if (r.result === "water") {
       water++;
       sum += 1 + strokesFrom(h, f, x, y);
-    } else sum += strokesFrom(h, f, r.x, r.y);
+    } else
+      // a putt that goes nowhere leaves the same awkward spot (a ball pinned against a kerb beside a gap would
+      // otherwise tap forever rather than risk the gap)
+      sum += strokesFrom(h, f, r.x, r.y) + ((r.x - x) ** 2 + (r.y - y) ** 2 < 0.16 ? 0.6 : 0);
   }
   return { v: sum / offs.length, cup: cup / offs.length, water: water / offs.length };
 }

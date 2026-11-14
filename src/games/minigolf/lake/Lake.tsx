@@ -929,9 +929,13 @@ export function Lake({
         const k = Math.min(rl.k, rl.r.ticks);
         const kk = Math.floor(k);
         const path = rl.r.path!;
-        bx = path[kk * 2];
-        by = path[kk * 2 + 1];
-        gg.tick = rl.shot.t + k;
+        // the path's point k is where the ball is after the tick shot.t + k - 1 (the things it met were where they
+        // were then): draw the ball between points and the course one tick behind, so nothing seems to pass through it
+        const fr = kk < rl.r.ticks ? k - kk : 0;
+        const k2 = Math.min(kk + 1, rl.r.ticks);
+        bx = path[kk * 2] + (path[k2 * 2] - path[kk * 2]) * fr;
+        by = path[kk * 2 + 1] + (path[k2 * 2 + 1] - path[kk * 2 + 1]) * fr;
+        gg.tick = rl.shot.t + Math.max(0, k - 1);
         while (rl.ev < rl.r.events.length && rl.r.events[rl.ev].k <= k) {
           const e = rl.r.events[rl.ev++];
           if (e.e === "rail") golfSfx.rail(e.s);

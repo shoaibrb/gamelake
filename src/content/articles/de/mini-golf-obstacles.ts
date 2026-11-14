@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 342, power: 95, tone: "bad", tick: 0 }] },
           alt: "Bahn 4 der Canyon-Tafelberge, Lorenkreuzung, von oben: eine Laderampe am Abschlag mit einer Lücke in ihrer Kante, und zwei Loren, die auf Gleisen über die untere Ebene hin und her fahren. Eine orange gepunktete Linie fällt von der Rampe, trifft auf dem Gleis eine Lore und prallt zurück.",
           caption: "Schlechtes Timing: die Lore kommt genau mit dem Ball an. Sieh beiden Loren einmal zu und putte dann in die Lücke.",
         },

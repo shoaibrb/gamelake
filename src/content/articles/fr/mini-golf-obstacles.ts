@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 342, power: 95, tone: "bad", tick: 0 }] },
           alt: "Trou 4 des Mesas du Canyon, Passage des wagonnets, vu d'en haut : un quai de chargement côté départ avec une ouverture dans sa bordure, et deux wagonnets qui font l'aller-retour sur des rails au niveau du bas. Une ligne pointillée orange tombe du quai, rencontre un wagonnet sur la voie et repart en arrière.",
           caption: "Mauvais moment : le wagonnet arrive en même temps que la balle. Regardez passer les deux une fois, puis jouez dans l'ouverture.",
         },

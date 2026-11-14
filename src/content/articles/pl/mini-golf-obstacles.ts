@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 342, power: 95, tone: "bad", tick: 0 }] },
           alt: "Dołek 4 Kanionowych Płaskowyżów, Przejazd wagoników, z góry: rampa załadunkowa po stronie startu z przerwą w krawężniku i dwa wagoniki jeżdżące tam i z powrotem po torach na dolnym poziomie. Pomarańczowa kropkowana linia spada z rampy, trafia na wagonik na torze i odbija się do tyłu.",
           caption: "Zły moment: wagonik dojeżdża razem z piłką. Popatrz, jak oba raz przejeżdżają, i uderz w przerwę.",
         },

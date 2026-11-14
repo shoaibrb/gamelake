@@ -76,7 +76,7 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 342, power: 95, tone: "bad", tick: 0 }] },
           alt: "Hole 4 of Canyon Mesas, Mine Cart Crossing, from above: a loading dock at the tee end with a gap in its kerb, and two mine carts running to and fro on tracks across the lower level. An orange dotted line drops off the dock, meets a cart on the track and is knocked back.",
           caption: "Bad timing: a cart arrives just as the ball does. Watch both carts pass once, then putt into the gap.",
         },

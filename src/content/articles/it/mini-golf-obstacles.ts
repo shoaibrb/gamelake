@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 342, power: 95, tone: "bad", tick: 0 }] },
           alt: "Buca 4 degli Altopiani del Canyon, Incrocio dei carrelli, vista dall'alto: un molo di carico dal lato della partenza con un varco nel cordolo, e due carrelli da miniera che vanno avanti e indietro sui binari al livello di sotto. Una linea tratteggiata arancione cade dal molo, incontra un carrello sul binario e rimbalza indietro.",
           caption: "Tempo sbagliato: il carrello arriva insieme alla pallina. Guarda passare entrambi una volta, poi tira nel varco.",
         },

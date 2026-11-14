@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 342, power: 95, tone: "bad", tick: 0 }] },
           alt: "Hoyo 4 de Mesetas del Cañón, Cruce de vagonetas, visto desde arriba: un muelle de carga en el lado del tee con un hueco en el bordillo, y dos vagonetas que van y vienen por vías en el nivel de abajo. Una línea de puntos naranja cae del muelle, choca con una vagoneta en la vía y sale rebotada hacia atrás.",
           caption: "Mal momento: la vagoneta llega justo a la vez que la bola. Mira pasar las dos una vez y luego golpea hacia el hueco.",
         },

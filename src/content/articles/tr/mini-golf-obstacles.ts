@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 342, power: 95, tone: "bad", tick: 0 }] },
           alt: "Kanyon Tepeleri'nin 4. deliği, Vagon Geçidi, yukarıdan: tee tarafında kenar şeridinde boşluk olan bir yükleme rampası ve alt katta raylar üzerinde gidip gelen iki maden vagonu. Turuncu noktalı bir çizgi rampadan düşer, raydaki bir vagona çarpar ve geri savrulur.",
           caption: "Kötü zamanlama: vagon top ile aynı anda gelir. İki vagonun bir kez geçişini izle, sonra boşluğa vur.",
         },

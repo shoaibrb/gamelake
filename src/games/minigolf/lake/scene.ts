@@ -2074,6 +2074,10 @@ export class LakeScene {
     const m = this.mats;
     const g = new THREE.Group();
     const spin = new THREE.Group();
+    // the physics box is square to the map: its half length along the run and half width across it
+    const alongX = Math.abs(mv.b.x - mv.a.x) >= Math.abs(mv.b.y - mv.a.y);
+    const orig = mv;
+    mv = { ...mv, hx: alongX ? mv.hx : mv.hy, hy: alongX ? mv.hy : mv.hx };
     let lift = mv.hy;
     if (mv.skin === "weed") {
       const r = Math.max(mv.hx, mv.hy) * 1.05;
@@ -2157,7 +2161,7 @@ export class LakeScene {
     holder.add(g);
     g.rotation.y = Math.atan2(mv.b.y - mv.a.y, mv.b.x - mv.a.x);
     this.add(holder);
-    this.movers.push({ m: mv, mesh: holder, h: lift, hi: index, k, hole: h, roll: mv.skin === "cart" || mv.skin === "sled" ? undefined : spin });
+    this.movers.push({ m: orig, mesh: holder, h: lift, hi: index, k, hole: h, roll: mv.skin === "cart" || mv.skin === "sled" ? undefined : spin });
   }
 
   /** Canyon Mesas' surroundings: a sandy canyon floor, big mesas far off on both sides, cacti and boulders below. */
