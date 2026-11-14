@@ -848,6 +848,8 @@ export class LakeScene {
     return this.rampCache;
   }
   private rampMat() {
+    // Frost Peak: the hills are the same groomed snow as the flats
+    if (this.theme === "frost") return this.mats.felt;
     return this.rampParts().turf;
   }
   private pebbleCache: THREE.Material | null = null;
