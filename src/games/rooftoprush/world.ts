@@ -896,8 +896,8 @@ export class World {
       // a pile of black garbage bags, knotted at the top (jump it)
       const L = turnWith(new THREE.Group()); L.position.set(x, 0, z); G.add(L);
       const ps = envTex("plastic");
-      const plastic = this.mat("binbag", () => ps ? Object.assign(texMat(ps, 0.55, "#2c3036"), {}) : new THREE.MeshStandardMaterial({ color: "#23262b", roughness: 0.32, metalness: 0.05 }));
-      if (ps) (plastic as THREE.MeshStandardMaterial).normalScale.set(1.1, 1.1);
+      const plastic = this.mat("binbag", () => ps ? texMat(ps, 0.45, "#3d434c", THREE.FrontSide, 0.1) : new THREE.MeshStandardMaterial({ color: "#23262b", roughness: 0.32, metalness: 0.05 }));
+      if (ps) (plastic as THREE.MeshStandardMaterial).normalScale.set(1.6, 1.6);
       const spots: [number, number, number, number][] = [[-0.55, 0.32, 0.05, 0.42], [0.1, 0.33, -0.08, 0.44], [0.62, 0.3, 0.1, 0.38], [-0.2, 0.62, 0.05, 0.32], [0.35, 0.6, 0.0, 0.3]];
       spots.forEach(([bx, by, bz, rr], i) => {
         const bagM = new THREE.Mesh(this.geo["binbag" + i] ?? (this.geo["binbag" + i] = binBagGeometry(rr, i)), plastic);
@@ -1303,7 +1303,10 @@ export class World {
     const mate = me.team >= 0 ? live.find((o) => o.team === me.team) : undefined;
     const follow = me.out && !caughtView ? mate ?? live.sort((a, b) => race.S(b) - race.S(a))[0] ?? me : me;
     const p0 = drawPos(race, follow);
-    const pc = c.pos(follow.sec, follow.d, follow.x * 0.5, follow.straight);
+    // the camera sits half way between the middle of the roof and the runner; on a fork's left branch that point
+    // must still be on the left branch (half of x would land on the right branch's side of the split)
+    const onLeft = c.sections[follow.sec].forkA !== undefined && follow.lane === -1 && race.inForkGirder(follow);
+    const pc = c.pos(follow.sec, follow.d, onLeft ? follow.x : follow.x * 0.5, follow.straight);
     const p = follow.fall > 0 ? { ...p0, yaw: this.camYaw } : pc;
     let dy = p.yaw - this.camYaw;
     while (dy > Math.PI) dy -= Math.PI * 2;
