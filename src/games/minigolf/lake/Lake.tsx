@@ -33,6 +33,8 @@ import {
   angOf,
   heightAt,
   holePoints,
+  nearest,
+  topAt,
   mulberry,
   mulligan,
   newCard,
@@ -429,6 +431,16 @@ export function Lake({
       scn.current?.setCourse(COURSE);
       gg.guideKey = "";
       const holes = hs ?? holesFor(md);
+      if (sv) {
+        // a saved ball that isn't on its hole any more (the course was redrawn since): back to that hole's tee
+        const c = sv.card;
+        const h = COURSE[c.holes[c.i]];
+        if (h && !(h.lz ? topAt(h, c.x, c.y) > -Infinity : nearest(h, c.x, c.y).d < 0)) {
+          c.x = h.tee.x;
+          c.y = h.tee.y;
+          c.prev = null;
+        }
+      }
       gg.card = sv
         ? sv.card
         : newCard(
