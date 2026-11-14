@@ -664,7 +664,12 @@ export class World {
       }
     for (let dd = -6; dd < s.len + CORNER; dd += 13 + rnd() * 5) for (const side of [-1, 1]) place(dd, side, false);
     // the street far below (so a gap in the buildings shows a street, not the sky)
-    this.box(G, ROOF_W + 70, 0.2, s.len + CORNER + 16, this.std("#55504d", 0.95), 0, -32.2, -(s.len + CORNER) / 2, false);
+    // wide enough for the far row of buildings and long enough to overlap the next section round the corner, so
+    // every building stands on the ground and no edge of it ever shows
+    const gs = envTex("gravel");
+    const street = this.mat("street", () => gs ? texMat(gs, 4, "#6d6862") : new THREE.MeshStandardMaterial({ color: "#55504d", roughness: 0.95 }));
+    const ground = this.box(G, 260, 0.2, s.len + CORNER + 140, street, 0, -32.2 - (s.i % 4) * 0.03, -(s.len + CORNER) / 2, false);
+    ground.renderOrder = -1;
     this.flushWindows(G);
     this.scene.add(G);
     this.built.set(s.i, G);
