@@ -35,8 +35,8 @@ export type Char = {
 export const CHARS: Char[] = [
   { name: "Kuro", trait: "Magician", tag: "Now you see him. Now you're hit.", color: "#4f9dff", body: { h: 1.04, chest: 15, waist: 11, hip: 13, limb: 0.95, hair: "short" }, speed: 1.04, power: 1, weight: 0.98, special: "vanish", specialName: "Vanishing Act", taunt: "bunny",
     lines: { intro: ["Pick a card. Any card.", "Watch closely. Closer.", "Nothing up my sleeves!"], taunt: ["Is this your bunny?", "For my next trick..."], win: ["And now... you vanish!", "Ta-da! Tip your magician."] } },
-  { name: "Script", trait: "Serious", tag: "One draw. One cut. No jokes.", color: "#e9eef5", body: { h: 1.04, chest: 19, waist: 14, hip: 14, limb: 1.1, hair: "short", hoodie: true, sweats: true }, speed: 1.02, power: 1.06, weight: 1.04, special: "sword", specialName: "Iai Dash", taunt: "laugh",
-    lines: { intro: ["...", "Focus.", "I do not joke."], taunt: ["HAHAHA! I can't!", "I'm serious! HAHA!"], win: ["That was not funny. ...ok a little.", "Discipline."] } },
+  { name: "Script", trait: "Serious", tag: "Freezes. Teleports. The cut lands late.", color: "#e9eef5", body: { h: 1.04, chest: 19, waist: 14, hip: 14, limb: 1.1, hair: "short", hoodie: true, sweats: true }, speed: 1.02, power: 1.06, weight: 1.04, special: "sword", specialName: "Lag Spike", taunt: "laugh",
+    lines: { intro: ["…", "Focus.", "I do not joke.", "Connection stable. Let's go."], taunt: ["HAHAHA! I can't!", "I'm serious! HAHA!"], win: ["That was not funny. …ok a little.", "Discipline.", "Zero lag. Pure skill."] } },
   { name: "Trickster", trait: "Prankster", tag: "His hat shrinks you. Run.", color: "#ff8a1f", body: { h: 0.98, chest: 14, waist: 11, hip: 13, limb: 0.92, hair: "short", tophat: true }, speed: 1.08, power: 0.95, weight: 0.92, special: "hat", specialName: "Hat Trick", taunt: "beckon",
     lines: { intro: ["Try not to be amazed.", "Autographs after.", "You came to see ME, right?"], taunt: ["Come here. I'll wait.", "C'mon, I'm right here."], win: ["Obviously.", "Say it. I'm the best.", "Another win for the legend."] } },
   { name: "Samon", trait: "Hungry", tag: "Hit him while he eats. Go on.", color: "#7bd94a", body: { h: 1.03, chest: 24, waist: 34, hip: 21, limb: 1.32, hood: true, hair: "none", belly: 1 }, speed: 0.88, power: 1.12, weight: 1.3, special: "snack", specialName: "Snack Break", cost: 200, taunt: "burp",
@@ -44,18 +44,18 @@ export const CHARS: Char[] = [
   { name: "Syla", trait: "Unbothered", tag: "Sits. Breathes. You wait.", color: "#ff6fb5", body: { h: 0.98, chest: 15, waist: 9, hip: 16, limb: 0.86, female: true, hair: "long", skirt: true, flower: true }, speed: 1.04, power: 0.96, weight: 0.94, special: "zen", specialName: "Inner Peace", taunt: "stop",
     lines: { intro: ["Breathe in. Lose.", "I'm not in the mood.", "Let's keep this short."], taunt: ["Talk to the hand.", "Not today."], win: ["Namaste. Bye.", "Don't make it weird."] } },
   { name: "Volt", trait: "Hyper", tag: "Calls lightning. Keep moving.", color: "#ffe14a", body: { h: 1, chest: 16, waist: 12, hip: 13, limb: 1, hair: "mohawk" }, speed: 1.06, power: 1, weight: 1, special: "volt", specialName: "Thunder Call", taunt: "zap",
-    lines: { intro: ["I had SIX energy drinks!", "Feeling ZAPPY today!", "Let's get CHARGED!"], taunt: ["Too much power! Ow.", "I'm fine. Totally fine."], win: ["SHOCKING, right?", "Fully charged, baby!"] } },
+    lines: { intro: ["Hi! I'm Volt! Remember me? No? VOLT!", "Has anyone seen my energy drink?", "I'm new! Be my friend?", "VOLT! Like lightning! …anyone?"], taunt: ["Too much power! Ow.", "I'm fine. Totally fine."], win: ["I WON! Somebody film this!", "Write my name down! VOLT!", "Autographs! Form a line!", "Remember me NOW?!"] } },
   { name: "Ronin", trait: "Dramatic", tag: "Headband, one perfect palm", color: "#ff3b4e", body: { h: 1.04, chest: 17, waist: 13, hip: 14, limb: 1.05, hair: "short", headband: true }, speed: 1, power: 1.08, weight: 1.05, special: "palm", specialName: "Thunder Palm", taunt: "crack",
-    lines: { intro: ["The wind whispers your defeat.", "I trained ten thousand days.", "Honor... and snacks."], taunt: ["...my back.", "I'm okay. Don't look."], win: ["The wind was right.", "Honor is restored. Ow."] } },
+    lines: { intro: ["I am Ronin. Wanderer. Warrior. Hello.", "You do not know me. Few do.", "My name… is Ronin. Write it down.", "I come from the mountains. Well, the suburbs."], taunt: ["…my back.", "I'm okay. Don't look."], win: ["Bow before Ronin! …anyone?", "Tell the mountains I won.", "A legend is born. Today. Me.", "Spread the word. RONIN."] } },
   { name: "Juno", trait: "Feisty", tag: "Small, quick, rising fang", color: "#b98cff", body: { h: 0.9, chest: 13, waist: 10, hip: 13, limb: 0.88, female: true, hair: "bob" }, speed: 1.14, power: 0.92, weight: 0.85, special: "rising", specialName: "Rising Fang", taunt: "tiptoe",
-    lines: { intro: ["I'm not short, you're tall!", "Look down. Lower. Hi!", "Small. Fast. Angry."], taunt: ["See? Tall!", "I'm basically a giant."], win: ["Who's short now?!", "Size is just a number!"] } },
+    lines: { intro: ["Down here! Hi! I'm Juno!", "You don't know me? You will.", "I'm Juno. Don't call me tiny.", "I'm new. And I'm angry."], taunt: ["See? Tall!", "I'm basically a giant."], win: ["J-U-N-O! Remember it!", "Who's tiny NOW?!", "Put me on a poster!", "New girl wins! Deal with it!"] } },
 ];
 
 /** up = jump. Every attack has its own button: punch, kick, launch, throw, special (block is held); run = hold to run. */
 export type Input = { left: boolean; right: boolean; up: boolean; down: boolean; punch: boolean; kick: boolean; launch: boolean; throw: boolean; block: boolean; special: boolean; run: boolean; taunt: boolean };
 export const NO_INPUT: Input = { left: false, right: false, up: false, down: false, punch: false, kick: false, launch: false, throw: false, block: false, special: false, run: false, taunt: false };
 
-import { draw as drawLine, drawPair, React, REL, Rel } from "./lines";
+import { draw as drawLine, drawPair, React, REL, Rel, SIDE, SIDE_HIT, STRANGER } from "./lines";
 
 export type V = { x: number; y: number };
 type Pt = { x: number; y: number; px: number; py: number };
@@ -521,8 +521,14 @@ export class Game {
           this.intro = drawPair(`${this.f[0].ch.name}>${this.f[1].ch.name}:open`, r.open);
           this.say(this.f[0], this.intro[0], 1.25);
         } else {
-          this.intro = null;
-          this.say(this.f[0], drawLine(`${this.f[0].ch.name}:intro`, this.f[0].ch.lines.intro), 1.25);
+          // a main fighter meeting a side character: "who are you?" / the side character introduces themselves and gets brushed off
+          const [a, b] = this.f;
+          const sa = STRANGER[a.ch.name], sb = STRANGER[b.ch.name];
+          const intro = (f: Fighter) => drawLine(`${f.ch.name}:intro`, f.ch.lines.intro);
+          if (sa && SIDE.has(b.ch.name)) this.intro = [drawLine(`${a.ch.name}:open`, sa.open), intro(b)];
+          else if (sb && SIDE.has(a.ch.name)) this.intro = [intro(a), drawLine(`${b.ch.name}:reply`, sb.reply)];
+          else this.intro = [intro(a), intro(b)];
+          this.say(a, this.intro[0], 1.25);
         }
       }
       if (talk && crossed(1.0)) this.say(this.f[1], this.intro ? this.intro[1] : drawLine(`${this.f[1].ch.name}:intro`, this.f[1].ch.lines.intro), 1.25);
@@ -1381,7 +1387,15 @@ export class Game {
     const r = this.rel(f);
     const key = `${f.ch.name}>${this.f[1 - f.idx].ch.name}:${cat}`;
     let text: string | null = null;
+    const o = this.f[1 - f.idx];
+    const st = STRANGER[f.ch.name];
     if (r && r[cat].length) text = drawLine(key, r[cat]);
+    else if (st && SIDE.has(o.ch.name) && (cat === "hit" || cat === "win") && st[cat].length) {
+      // they barely notice side characters: only the odd remark mid-fight
+      if (cat === "hit" && Math.random() > 0.3) return false;
+      text = drawLine(key, st[cat]);
+    }
+    else if (cat === "hit" && SIDE_HIT[f.ch.name]) text = drawLine(`${f.ch.name}:hit`, SIDE_HIT[f.ch.name]);
     else if (cat === "taunt" || cat === "win") text = drawLine(`${f.ch.name}:${cat}`, f.ch.lines[cat]);
     if (!text) return false;
     this.say(f, text);
@@ -1473,7 +1487,7 @@ export class Game {
     f.running = 0;
     f.homeX = f.x;
     f.healFrom = f.hp;
-    this.word(f.x, f.y - 150 * f.s, f.ch.specialName.toUpperCase(), f.ch.color, 1);
+    this.word(f.x, f.y - 200 * f.s, f.ch.specialName.toUpperCase(), f.ch.color, 1);
     // either they say something about it, or the other one reacts
     if (!(Math.random() < 0.5 && this.react(o, "oppSpecial"))) {
       if (!(this.rel(f) && this.talk(f, "special"))) this.react(o, "oppSpecial");
@@ -1799,6 +1813,8 @@ export class Game {
         // draw, dash through to the far side, the cut lands a beat later and they sink to their knees
         f.sword = true;
         const t = sp.t;
+        // Script's connection: he freezes and buffers, then lags across to the far side
+        if (sp.phase === 0 && t >= 0.1 && t - dt < 0.1) this.word(f.x - f.face * 110 * f.s, f.y - 95 * f.s, "BUFFERING…", "#9fd8ff", 0.6);
         if (sp.phase === 0 && t >= 0.4) {
           sp.phase = 1;
           f.homeX = f.x;

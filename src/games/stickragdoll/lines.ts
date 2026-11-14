@@ -13,17 +13,17 @@ export const REL: Record<string, Record<string, Rel>> = {
     Syla: {
       open: [
         ["Hey, Syla! …We're not actually fighting, right?", "Oh, we're fighting."],
-        ["Before we start: you look great today.", "Nice try."],
+        ["Before we start: nice flower.", "Nice try."],
         ["Can we talk about this instead?", "We ARE talking. With fists."],
-        ["I made reservations for after this!", "Cancel them."],
+        ["I got pizza for after!", "Cancel it."],
         ["Is this about the thing? I can explain the thing.", "Which thing? There are SO many things."],
         ["Go easy, okay? I just ironed this hat.", "Hats don't need ironing, Trickster."],
       ],
-      hit: ["Wait, I can explain!", "Sorry! Sorry! Reflex!", "That was the hat's fault!", "I didn't mean it! Sorry!", "Ow— not you, me. Sorry!", "I'll make it up to you!", "That one slipped, I swear!", "Flowers! I'll buy you flowers!"],
+      hit: ["Wait, I can explain!", "Sorry! Sorry! Reflex!", "That was the hat's fault!", "I didn't mean it! Sorry!", "Ow— not you, me. Sorry!", "I'll make it up to you!", "That one slipped, I swear!", "I'll fix the sink! Promise!"],
       taunt: ["C'mon, Syla… no? Okay. Sorry.", "Come here… actually, take your time.", "I'm waiting! …nicely."],
       special: ["It's just a tiny hat! Don't be mad!", "It wears off! Promise!"],
       win: ["I'm so sorry. Dinner's on me. Forever.", "I won? …Can I take it back?", "Please don't be mad. Please.", "Ice cream? Ice cream fixes this."],
-      react: { oppSpecial: ["…yes, dear.", "Sitting. I'm sitting."] },
+      react: { oppSpecial: ["Okay, okay. Sitting.", "Sitting. I'm sitting."] },
     },
     // he keeps trying to teach Kuro
     Kuro: {
@@ -40,20 +40,21 @@ export const REL: Record<string, Record<string, Rel>> = {
       win: ["Homework: everything.", "Class dismissed. You failed.", "Same time tomorrow. Bring a notebook.", "Teaching is hard."],
       react: { oppSpecial: ["That's not in the lesson plan!", "Where did you even LEARN that?"], oppTaunt: ["Put the rabbit away. Class is in session."] },
     },
-    // pure trash talk
+    // pure trash talk; Script lags
     Script: {
       open: [
+        ["Ready to lose again, noob?", "Ready to cry again, hat boy?"],
+        ["Hey noob. Still on dial-up?", "Still in clown school?"],
+        ["Is your internet working today?", "It's… loading."],
         ["Nice sweatpants. Laundry day every day?", "Nice hat. Hiding a bald spot?"],
-        ["Look who crawled out of bed.", "Look who still thinks he's funny."],
-        ["Ready to lose again, grandpa?", "Ready to cry again, hat boy?"],
         ["Did your hoodie come with a warranty?", "Did your face?"],
         ["I've seen scarier laundry.", "I've seen smarter hats."],
       ],
-      hit: ["Too slow, old man!", "Is that sword just for show?", "Sit down, sweatpants.", "Nap time, grandpa!", "Pockets can't save you!", "Hood up, cry it out.", "That was free. Next one costs."],
-      taunt: ["Come here, sweatpants.", "I'll wait. Grandpa needs time.", "Right here. Swing slower."],
-      special: ["Get small, stay small.", "Let's see you swing that sword NOW."],
-      win: ["Get a new hoodie. And a new life.", "Another one for the hat!", "Go home, sweatpants.", "Tell your hoodie I said bye."],
-      react: { oppSpecial: ["Oh, here we go.", "Put the butter knife away."] },
+      hit: ["Get rekt, noob!", "Lag? Or just bad?", "Too slow! Buffering?", "Uninstall, noob!", "Check your ping!", "Sit down, sweatpants.", "Hood up, cry it out.", "That was free. Next one costs."],
+      taunt: ["Come here, noob.", "I'll wait. Your Wi-Fi needs time.", "Right here. Try to load in."],
+      special: ["Get small, stay small.", "Let's see you lag out of THIS."],
+      win: ["GG EZ, noob.", "New hoodie. New Wi-Fi. New life.", "Another one for the hat!", "Go home, noob. Restart your router."],
+      react: { oppSpecial: ["Oh great, he's lagging again.", "That's not skill, that's lag!"] },
     },
     // disappointed
     Samon: {
@@ -91,6 +92,7 @@ export const REL: Record<string, Record<string, Rel>> = {
       open: [
         ["Don't go easy on me, Father.", "I'll… go medium."],
         ["Father. Ready?", "Never. But okay."],
+        ["Father, your Wi-Fi again?", "It's fine. It's… loading."],
         ["Show me what you've got, Father.", "I've got a sore back."],
         ["No holding back this time.", "I'll hold back a little."],
         ["I've been training.", "That's what I'm afraid of."],
@@ -149,6 +151,7 @@ export const REL: Record<string, Record<string, Rel>> = {
     Script: {
       open: [
         ["Script! Want to see a trick?", "No. …Okay, one."],
+        ["Script! Did you lag again?", "…What? Sorry, I lagged."],
         ["Script! I missed you!", "We had lunch an hour ago."],
         ["Guess which hand!", "Neither. I know you."],
         ["You look serious. Smile!", "This IS my smile."],
@@ -193,17 +196,17 @@ export const REL: Record<string, Record<string, Rel>> = {
   Script: {
     Trickster: {
       open: [
-        ["You again.", "Me again. Try to keep up, grandpa."],
+        ["You again.", "Me again. Hi, noob."],
+        ["My ping is fine today.", "Said no noob ever."],
+        ["Your jokes are bad.", "Your Wi-Fi is worse."],
+        ["Let's make this quick.", "Quick? With YOUR connection?"],
         ["Take off the hat. It's embarrassing.", "Take off the sweatpants. Wait, no, don't."],
-        ["I've been waiting for this.", "Waiting? At your age? Careful."],
-        ["Your jokes are bad.", "Your hoodie is worse."],
-        ["Let's make this quick.", "Like your hairline?"],
       ],
-      hit: ["Shut up.", "Your hat is ugly.", "That's for existing.", "Quiet.", "That's for the hat.", "Still talking?", "Get out of my sight."],
-      taunt: ["HAHA! Your FACE!", "HAHAHA! That HAT!", "HAHA! You call that a fight?"],
-      special: ["Hold still. It's quicker.", "One cut. Then silence."],
-      win: ["Stay down. Forever.", "Finally. Quiet.", "Burn the hat.", "Don't come back."],
-      react: { shrunk: ["Give me my size back. NOW.", "This is not funny."], oppTaunt: ["Stop waving at me."] },
+      hit: ["Shut up.", "Who's the noob now?", "Lag THIS.", "Your hat is ugly.", "That's for existing.", "That's for the hat.", "Still talking?"],
+      taunt: ["HAHA! Your FACE!", "HAHAHA! That HAT!", "HAHA! Did YOU lag?"],
+      special: ["Hold still. I'm lagging.", "Wait for it… buffering."],
+      win: ["Who's the noob now?", "GG. Not EZ. But GG.", "Stay down. Forever.", "Burn the hat."],
+      react: { shrunk: ["Give me my size back. NOW.", "Is this lag? Tell me this is lag."], oppTaunt: ["Stop waving at me."] },
     },
     Kuro: {
       open: [
@@ -272,6 +275,7 @@ export const REL: Record<string, Record<string, Rel>> = {
         ["Your hoodie… is it soft? Can I touch it?", "No."],
         ["I had a dream about you.", "Stop talking."],
         ["Hey Scripty. Hungry?", "Not anymore."],
+        ["Scripty! I unplugged your router for you!", "WHY."],
       ],
       hit: ["Hehe. Gotcha, Scripty.", "Your hoodie is sooo soft…", "Hug attack!", "You smell so nice up close.", "Scripty, wait!", "Hehehe. Warm."],
       taunt: ["That one was for you, Scripty.", "Smelled that? Hehe."],
@@ -295,7 +299,7 @@ export const REL: Record<string, Record<string, Rel>> = {
     },
     Syla: {
       open: [
-        ["Syla, you have snacks in that skirt?", "No. Breathe."],
+        ["Syla, got snacks in those pockets?", "No. Breathe."],
         ["Are you gonna finish that?", "Finish what?"],
         ["Syla! Share your lunch?", "I ate. Months ago."],
         ["You smell like tea. Got cookies?", "No cookies."],
@@ -329,3 +333,20 @@ export function drawPair(key: string, list: [string, string][]): [string, string
   const a = draw(key, firsts);
   return list[firsts.indexOf(a)];
 }
+
+/** Volt, Ronin and Juno are side characters: the main five don't know them and barely care. */
+export const SIDE = new Set(["Volt", "Ronin", "Juno"]);
+export type Stranger = { open: string[]; reply: string[]; hit: string[]; win: string[] };
+export const STRANGER: Record<string, Stranger> = {
+  Kuro: { open: ["Who are you? Wanna see a trick?"], reply: ["Cool, cool. Pick a card.", "Nice to meet you, uh… whatever your name is."], hit: ["Sorry, new guy!"], win: ["Ta-da! Who were you again?"] },
+  Script: { open: ["Who are you?"], reply: ["…Who?", "Don't care."], hit: ["Next."], win: ["Next."] },
+  Trickster: { open: ["Do I know you? No? Good."], reply: ["Cool story. Anyway.", "Nobody asked, newbie."], hit: ["Sorry, what was your name?"], win: ["Who was that? Nobody? Thought so."] },
+  Samon: { open: ["Hi stranger! Got snacks?"], reply: ["Cool! You got snacks?"], hit: [], win: ["Who cares who you are, let's eat!"] },
+  Syla: { open: ["Have we met?"], reply: ["Okay. Breathe.", "Mm-hm."], hit: [], win: ["Nice meeting you. Bye."] },
+};
+/** What the side characters shout when they land something big (they want to be remembered). */
+export const SIDE_HIT: Record<string, string[]> = {
+  Volt: ["Did you see that?! Did ANYONE see that?!", "Zap! Remember the name!", "V-O-L-T!"],
+  Ronin: ["The wind told me to do that.", "Remember this name: Ronin!", "Ten thousand days of training!"],
+  Juno: ["Who's the new girl now?!", "Remember me NOW?", "Small but LOUD!"],
+};

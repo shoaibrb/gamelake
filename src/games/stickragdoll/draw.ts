@@ -757,6 +757,36 @@ function drawHatTrick(c: CanvasRenderingContext2D, f: Fighter, t: number) {
   c.restore();
 }
 
+/** Lag Spike: a loading spinner while Script buffers, colour-split glitch copies while he skips across. */
+function drawLag(c: CanvasRenderingContext2D, f: Fighter, path: Path2D[], t: number) {
+  const sp = f.special!;
+  const hd = f.pts[HEAD];
+  if (sp.phase === 0) {
+    const cx = hd.x, cy = hd.y - 46 * f.s;
+    c.lineCap = "round";
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 + Math.floor(t * 12) * (Math.PI / 4);
+      c.strokeStyle = `rgba(255,255,255,${0.15 + (i / 8) * 0.85})`;
+      c.lineWidth = 3;
+      c.beginPath();
+      c.moveTo(cx + Math.cos(a) * 6, cy + Math.sin(a) * 6);
+      c.lineTo(cx + Math.cos(a) * 11, cy + Math.sin(a) * 11);
+      c.stroke();
+    }
+  }
+  if (sp.phase >= 1 && sp.t < 0.7) {
+    const j = (Math.random() - 0.5) * 14;
+    for (const [col, dx] of [["#00e5ff", -6 + j], ["#ff2bd6", 6 - j]] as const) {
+      c.save();
+      c.globalAlpha = 0.35;
+      c.translate(dx, (Math.random() - 0.5) * 4);
+      c.fillStyle = col;
+      for (const part of path) c.fill(part);
+      c.restore();
+    }
+  }
+}
+
 function drawBunny(c: CanvasRenderingContext2D, x: number, y: number, dir: number, a: number) {
   c.save();
   c.globalAlpha = a;
@@ -907,6 +937,7 @@ function drawFighterBody(c: CanvasRenderingContext2D, f: Fighter, light: V, t: n
   }
   if (f.state === "taunt" && f.ch.taunt === "bunny") drawHatTrick(c, f, t);
   if (f.sword) drawSword(c, f);
+  if (f.special?.kind === "sword") drawLag(c, f, path, t);
   if (f.burger) drawBurger(c, p[FH].x + f.face * 6 * f.s, p[FH].y - 4 * f.s, f.s);
   if (f.flash <= 0) eyes(c, f);
   if (f.dizzy > 0 || f.state === "kneel" || (f.state === "thrown" && f.ragT > 0)) {
