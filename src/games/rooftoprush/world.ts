@@ -4,7 +4,7 @@
  * and removed behind the last runner.
  */
 import * as THREE from "three";
-import { CORNER, LANE_W, ROOF_W, Race, Runner, Section, headingYaw } from "./engine";
+import { CORNER, LANE_W, ROOF_W, Race, Runner, Section, headingYaw, forkBend, type Hazard, type Power, type Tile } from "./engine";
 
 const rndOf = (seed: number) => () => {
   seed = (seed * 16807) % 2147483647;
@@ -98,6 +98,7 @@ export class World {
   runnerMeshes: RunnerMesh[] = [];
   private flock: THREE.InstancedMesh;
   private camYaw = 0;
+  private fovKick = 0;
   private camPos = new THREE.Vector3();
   private coinMeshes = new Map<string, THREE.Object3D>();
   t = 0;
@@ -229,23 +230,12 @@ export class World {
     for (const [a, b] of cuts) {
       const wall = Math.floor(rnd() * 8);
       if (s.forkA !== undefined && a < s.forkB! && b > s.forkA) {
-        // roof splits: right part continues, left lane becomes a girder over the drop
-        if (s.forkA > a) this.slab(G, -half, half, a, s.forkA, wall);
-        this.slab(G, -LANE_W / 2 - 0.15, half, Math.max(a, s.forkA), Math.min(b, s.forkB!), wall + 1);
-        if (s.forkB! < b) this.slab(G, -half, half, s.forkB!, b, wall + 2);
-        this.parapet(G, -LANE_W / 2 - 0.05, Math.max(a, s.forkA) + 0.4, Math.min(b, s.forkB!) - 0.4);
-        const gl = s.forkB! - s.forkA;
-        const steel = this.std("#c8402c", 0.55, 0.35);
-        this.box(G, 1.15, 0.14, gl, steel, -LANE_W, -0.07, -(s.forkA + s.forkB!) / 2);
-        this.box(G, 0.12, 0.7, gl, steel, -LANE_W, -0.5, -(s.forkA + s.forkB!) / 2);
-        this.box(G, 0.8, 0.1, gl, steel, -LANE_W, -0.88, -(s.forkA + s.forkB!) / 2);
-        // little city block under the girder so the drop reads
-        this.slab(G, -half - 6, -half - 1, s.forkA + 3, s.forkB! - 3, wall + 3);
-        G.children[G.children.length - 2].position.y -= 9;
-        G.children[G.children.length - 3].position.y -= 9;
-        G.children[G.children.length - 1].position.y -= 9;
-        // signs at the fork
+        // the roof splits into two branches that bend apart over the street and meet again
+        if (s.forkA > a) { this.slab(G, -half, half, a, s.forkA, wall); this.parapet(G, -half + 0.16, a, s.forkA); this.parapet(G, half - 0.16, a, s.forkA); }
+        this.forkBranches(G, s, wall);
+        if (s.forkB! < b) { this.slab(G, -half, half, s.forkB!, b, wall + 2); this.parapet(G, -half + 0.16, s.forkB!, b); this.parapet(G, half - 0.16, s.forkB!, b); }
         this.gantry(G, s.forkA - 5);
+        continue;
       } else {
         this.slab(G, -half, half, a, b, wall);
       }
@@ -289,6 +279,75 @@ export class World {
     this.scene.add(G);
     this.built.set(s.i, G);
   }
+
+  /** Fork: a wide safe roof bending right and a narrow shortcut of loose tiles bending left, both built in
+   *  2 m pieces that follow the bend (the engine shifts runners by the same `forkBend`). */
+  private forkBranches(G: THREE.Group, s: Section, wall: number) {
+    const A = s.forkA!, B = s.forkB!, step = 2;
+    const fm = (k: number) => {
+      const ft = this.facades[k % this.facades.length].clone();
+      ft.needsUpdate = true;
+      ft.repeat.set(0.4, 32 / 5.2);
+      return new THREE.MeshStandardMaterial({ map: ft, roughness: 0.85 });
+    };
+    const safeWall = fm(wall + 1), shortWall = fm(wall + 3), roofM = new THREE.MeshStandardMaterial({ map: this.tar, roughness: 0.92 });
+    const rail = this.std("#d9cbb8", 0.8), brick = this.std("#a5523c", 0.9);
+    for (let d = A; d < B; d += step) {
+      const l = Math.min(step, B - d), dm = d + l / 2;
+      for (const left of [false, true]) {
+        const bend = forkBend(s, dm, left), slope = (forkBend(s, dm + 0.5, left) - forkBend(s, dm - 0.5, left)) / 1;
+        const cx = (left ? -LANE_W : LANE_W * 0.5) + bend, w = left ? 2.5 : 4.9;
+        const P = new THREE.Group();
+        P.position.set(cx, 0, -dm);
+        P.rotation.y = -Math.atan(slope);
+        G.add(P);
+        const body = new THREE.Mesh(new THREE.BoxGeometry(w, 32, l + 0.25), left ? shortWall : safeWall);
+        body.position.y = -16.3;
+        body.receiveShadow = true;
+        P.add(body);
+        if (!left) {
+          const roof = new THREE.Mesh(new THREE.BoxGeometry(w, 0.3, l + 0.25), roofM);
+          roof.position.y = -0.15;
+          roof.receiveShadow = true;
+          P.add(roof);
+        }
+        for (const e of [-1, 1]) {
+          this.box(P, 0.26, left ? 0.35 : 0.7, l + 0.25, brick, e * (w / 2 - 0.13), left ? 0.17 : 0.35, 0);
+          this.box(P, 0.36, 0.08, l + 0.3, rail, e * (w / 2 - 0.13), left ? 0.38 : 0.74, 0);
+        }
+      }
+    }
+    // the shortcut's floor: one tile per 2.4 m; the ones that crumble have cracks you can spot
+    for (const t of s.tiles ?? []) {
+      const dm = t.d + 1.2, bend = forkBend(s, dm, true), slope = forkBend(s, dm + 0.5, true) - forkBend(s, dm - 0.5, true);
+      const crack = this.mat("crack", () => new THREE.MeshStandardMaterial({ roughness: 0.9, map: canvasTex(128, 128, (g) => {
+        g.fillStyle = "#8d837b"; g.fillRect(0, 0, 128, 128);
+        g.strokeStyle = "#3b322c"; g.lineWidth = 3;
+        g.beginPath(); g.moveTo(10, 20); g.lineTo(50, 60); g.lineTo(40, 110); g.moveTo(50, 60); g.lineTo(110, 70); g.lineTo(120, 30); g.stroke();
+      }) }));
+      const tile = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.3, 2.3), t.crumble ? crack : roofM);
+      tile.position.set(-LANE_W + bend, -0.15, -dm);
+      tile.rotation.y = -Math.atan(slope);
+      tile.receiveShadow = true;
+      tile.castShadow = true;
+      G.add(tile);
+      this.tiles.push({ t, m: tile, y: 0 });
+    }
+    // gaps between tiles before and after the tiled stretch: plain floor
+    for (const [d0, d1] of [[A, (s.tiles?.[0]?.d ?? A + 6)], [(s.tiles?.length ? s.tiles[s.tiles.length - 1].d + 2.4 : B - 6), B]] as const) {
+      for (let d = d0; d < d1; d += 1) {
+        const dm = d + 0.5, bend = forkBend(s, dm, true);
+        const f = new THREE.Mesh(this.geo.floorPiece ?? (this.geo.floorPiece = new THREE.BoxGeometry(2.1, 0.3, 1.1)), roofM);
+        f.position.set(-LANE_W + bend, -0.15, -dm);
+        f.rotation.y = -Math.atan(forkBend(s, dm + 0.5, true) - forkBend(s, dm - 0.5, true));
+        f.receiveShadow = true;
+        G.add(f);
+      }
+    }
+    // street far below between the branches
+    this.box(G, 18, 0.2, B - A, this.std("#4a4648", 0.95), -1, -30, -(A + B) / 2, false);
+  }
+  private tiles: { t: Tile; m: THREE.Mesh; y: number }[] = [];
 
   private sign(G: THREE.Group, x: number, d: number, text: string, color: string) {
     const t = canvasTex(256, 96, (g) => {
@@ -355,7 +414,7 @@ export class World {
     return A;
   }
   private obstacle(G: THREE.Group, s: Section, ob: Section["obs"][number]) {
-    const x = ob.lane * LANE_W, z = -ob.d;
+    const x = ob.lane * LANE_W + forkBend(s, ob.d, ob.lane === -1), z = -ob.d;
     if (ob.kind === "block") {
       if (ob.skin === 1) {
         const C = new THREE.Group(); C.position.set(x, 0, z); G.add(C);
@@ -365,9 +424,9 @@ export class World {
       } else if (ob.skin === 2) {
         // stair hut
         const H = new THREE.Group(); H.position.set(x, 0, z); G.add(H);
-        this.box(H, 1.9, 2.4, 1.9, this.std("#b8664b", 0.9), 0, 1.2, 0);
-        this.box(H, 2.15, 0.16, 2.15, this.std("#3d434b", 0.5, 0.5), 0, 2.5, 0);
-        this.box(H, 0.9, 1.8, 0.05, this.std("#2f6f73", 0.5), 0, 0.9, 0.97);
+        this.box(H, 1.7, 2.4, 1.7, this.std("#b8664b", 0.9), 0, 1.2, 0);
+        this.box(H, 1.9, 0.16, 1.9, this.std("#3d434b", 0.5, 0.5), 0, 2.5, 0);
+        this.box(H, 0.9, 1.8, 0.05, this.std("#2f6f73", 0.5), 0, 0.9, 0.87);
       } else this.ac(G, x, z, 0);
     } else if (ob.kind === "low") {
       const L = new THREE.Group(); L.position.set(x, 0, z); G.add(L);
@@ -377,11 +436,11 @@ export class World {
     } else if (ob.kind === "high") {
       const H = new THREE.Group(); H.position.set(x, 0, z); G.add(H);
       const t = this.mat("stripe", () => new THREE.MeshStandardMaterial({ roughness: 0.5, map: canvasTex(256, 32, (g) => { g.fillStyle = "#fff"; g.fillRect(0, 0, 256, 32); g.fillStyle = "#e8392e"; for (let i = -1; i < 10; i++) { g.beginPath(); g.moveTo(i * 32, 32); g.lineTo(i * 32 + 16, 0); g.lineTo(i * 32 + 30, 0); g.lineTo(i * 32 + 14, 32); g.fill(); } }) }));
-      this.box(H, 2.2, 0.4, 0.12, t, 0, 1.35, 0);
-      for (const o of [-1.0, 1.0]) this.cyl(H, 0.06, 0.06, 1.6, 8, this.std("#3d434b", 0.5, 0.5), o, 0.8, 0);
+      this.box(H, 2.0, 0.4, 0.12, t, 0, 1.35, 0);
+      for (const o of [-0.92, 0.92]) this.cyl(H, 0.06, 0.06, 1.6, 8, this.std("#3d434b", 0.5, 0.5), o, 0.8, 0);
     } else if (ob.kind === "net") {
       const N = new THREE.Group(); N.position.set(x, 0, z); G.add(N);
-      for (const o of [-1.05, 1.05]) this.cyl(N, 0.05, 0.05, 2.1, 6, this.std("#3d434b", 0.5, 0.5), o, 1.05, 0);
+      for (const o of [-0.95, 0.95]) this.cyl(N, 0.05, 0.05, 2.1, 6, this.std("#3d434b", 0.5, 0.5), o, 1.05, 0);
       const cols = ["#ff7aa8", "#ffd166", "#1fd1c1", "#ffffff"];
       for (let i = 0; i < 3; i++) {
         const sheet = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 1.0 + (i % 2) * 0.2), this.mat("cloth" + i, () => new THREE.MeshStandardMaterial({ color: cols[i], side: THREE.DoubleSide, roughness: 0.9 })));
@@ -390,7 +449,7 @@ export class World {
         sheet.castShadow = true;
         N.add(sheet);
       }
-      const net = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(2.1, 1.3, 7, 5)), new THREE.LineBasicMaterial({ color: "#efe3c8" }));
+      const net = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(1.9, 1.3, 7, 5)), new THREE.LineBasicMaterial({ color: "#efe3c8" }));
       net.position.set(0, 1.25, 0.05);
       N.add(net);
     } else if (ob.kind === "coin") {
@@ -401,8 +460,8 @@ export class World {
       G.add(c);
       this.coinMeshes.set(`${s.i}:${ob.d}:${ob.lane}`, c);
     } else if (ob.kind === "box") {
-      const b = new THREE.Mesh(this.geo.pbox ?? (this.geo.pbox = new THREE.BoxGeometry(0.75, 0.75, 0.75)), this.std("#c8f53b", 0.35, 0, "#8fbf00", 0.6));
-      b.position.set(x, 1.1, z);
+      const b = this.itemMesh(ob.item ?? "shield");
+      b.position.set(x, 1.15, z);
       b.userData.spin = true;
       G.add(b);
       this.coinMeshes.set(`${s.i}:${ob.d}:${ob.lane}`, b);
@@ -410,10 +469,77 @@ export class World {
       for (let dd = 0; dd < (ob.len ?? 10); dd += 2.4) {
         const a = new THREE.Mesh(this.geo.chev ?? (this.geo.chev = new THREE.PlaneGeometry(0.7, 0.5)), this.mat("chev", () => new THREE.MeshStandardMaterial({ color: "#ffef5a", emissive: "#ffb000", emissiveIntensity: 0.8, transparent: true, opacity: 0.85 })));
         a.rotation.x = -Math.PI / 2;
-        a.position.set(-LANE_W, 0.02, -(ob.d + dd));
+        a.position.set(-LANE_W + forkBend(s, ob.d + dd, true), 0.03, -(ob.d + dd));
         G.add(a);
       }
     }
+  }
+
+  /** Each power-up floats as its own icon (with a glow ring), so you can tell what you're running for. */
+  itemMesh(p: Power) {
+    const G = new THREE.Group();
+    const glow = (c: string) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.55, roughness: 0.35 });
+    const ext = (pts: number[][], depth: number, c: string) => {
+      const sh = new THREE.Shape(pts.map(([a, b]) => new THREE.Vector2(a, b)));
+      const g = new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 2 });
+      g.center();
+      const m = new THREE.Mesh(g, glow(c));
+      m.castShadow = true;
+      return m;
+    };
+    if (p === "speed") G.add(ext([[0.08, 0.42], [-0.22, -0.02], [-0.02, -0.02], [-0.12, -0.42], [0.24, 0.06], [0.03, 0.06]], 0.12, "#ffd23a"));
+    if (p === "shield") G.add(ext([[0, 0.38], [0.3, 0.26], [0.28, -0.05], [0, -0.36], [-0.28, -0.05], [-0.3, 0.26]], 0.12, "#5fe3ff"));
+    if (p === "double") {
+      const a = ext([[-0.28, 0], [0, 0.22], [0.28, 0], [0.18, 0], [0, 0.12], [-0.18, 0]], 0.12, "#ff7aa8");
+      const b2 = a.clone(); a.position.y = 0.12; b2.position.y = -0.14; G.add(a, b2);
+    }
+    if (p === "sticky") {
+      const ball = new THREE.Mesh(new THREE.IcosahedronGeometry(0.26, 2), glow("#5ed12f"));
+      ball.castShadow = true;
+      G.add(ball);
+      for (let i = 0; i < 6; i++) { const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(0.07, 1), glow("#9cf05a")); blob.position.setFromSphericalCoords(0.27, (i * 1.3) % 3, i * 1.9); G.add(blob); }
+      const pin = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.02, 6, 12), this.std("#d0d4d8", 0.3, 0.8)); pin.position.y = 0.3; G.add(pin);
+    }
+    if (p === "ice") {
+      const cube = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.46, 0.46), new THREE.MeshStandardMaterial({ color: "#bfefff", emissive: "#6fd3ff", emissiveIntensity: 0.4, roughness: 0.05, transparent: true, opacity: 0.85 }));
+      cube.rotation.set(0.5, 0.6, 0.2);
+      G.add(cube);
+      const flake = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.42), new THREE.MeshBasicMaterial({ transparent: true, map: canvasTex(64, 64, (g) => { g.strokeStyle = "#fff"; g.lineWidth = 5; g.translate(32, 32); for (let i = 0; i < 3; i++) { g.rotate(Math.PI / 3); g.beginPath(); g.moveTo(-26, 0); g.lineTo(26, 0); g.stroke(); } }) }));
+      flake.position.z = 0.24; G.add(flake);
+    }
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.025, 6, 32), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.55 }));
+    ring.rotation.x = Math.PI / 2;
+    ring.position.y = -0.55;
+    G.add(ring);
+    return G;
+  }
+  private hazardMeshes = new Map<Hazard, THREE.Object3D>();
+  private hazardMesh(h: Hazard) {
+    const G = new THREE.Group();
+    if (h.kind === "goo") {
+      const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), new THREE.MeshStandardMaterial({ color: "#5ed12f", emissive: "#2e7d12", emissiveIntensity: 0.3, roughness: 0.15, metalness: 0.1 }));
+      m.rotation.x = -Math.PI / 2; m.scale.set(1.0, h.len / 2 + 0.2, 1); m.position.y = 0.03;
+      G.add(m);
+      for (let i = 0; i < 7; i++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.08 + (i % 3) * 0.04, 1), m.material); b.position.set(Math.sin(i * 2.1) * 0.7, 0.05, Math.cos(i * 1.7) * 0.6); G.add(b); }
+    } else {
+      const w = ROOF_W - 0.8;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h.len), new THREE.MeshStandardMaterial({ color: "#cdf3ff", emissive: "#8fdfff", emissiveIntensity: 0.25, roughness: 0.02, metalness: 0.3, transparent: true, opacity: 0.85 }));
+      m.rotation.x = -Math.PI / 2; m.position.y = 0.035;
+      G.add(m);
+      for (let i = 0; i < 14; i++) { const sp = new THREE.Mesh(new THREE.OctahedronGeometry(0.07), new THREE.MeshBasicMaterial({ color: "#ffffff" })); sp.position.set((Math.sin(i * 7.1) * w) / 2.2, 0.12, Math.cos(i * 3.3) * h.len * 0.4); sp.userData.tw = i; G.add(sp); }
+    }
+    this.scene.add(G);
+    return G;
+  }
+  /** Speed lines in front of the camera while boosting. */
+  private speedLines: THREE.Group | null = null;
+  private puffs: { m: THREE.Mesh; t: number }[] = [];
+  puff(x: number, y: number, z: number, color: string) {
+    const m = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.06, 6, 24), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.9 }));
+    m.rotation.x = Math.PI / 2;
+    m.position.set(x, y, z);
+    this.scene.add(m);
+    this.puffs.push({ m, t: 0 });
   }
 
   // ---- per frame ----
@@ -436,6 +562,27 @@ export class World {
         if (ob.kind === "coin") m.rotation.z = this.t * 3; else m.rotation.y = this.t * 2;
       }
     for (const m of this.runnerMeshes) m.update(dt, this);
+    // goo and ice patches
+    for (const h of race.hazards) {
+      let m = this.hazardMeshes.get(h);
+      if (!m) { m = this.hazardMesh(h); this.hazardMeshes.set(h, m); }
+      const p = c.pos(h.sec, h.d + h.len / 2, h.lane === null ? 0 : h.lane * LANE_W);
+      m.position.set(p.x, 0, p.z);
+      m.rotation.y = p.yaw;
+      const fade = Math.min(1, (h.until - race.t) / 2);
+      m.scale.setScalar(Math.min(1, (race.t - h.born) * 4) * fade + 0.001);
+      for (const ch of m.children) if (ch.userData.tw !== undefined) ch.visible = Math.sin(this.t * 8 + ch.userData.tw) > 0.3;
+    }
+    for (const [h, m] of this.hazardMeshes) if (!race.hazards.includes(h)) { this.scene.remove(m); this.hazardMeshes.delete(h); }
+    // crumbling tiles: shake, then drop away
+    this.tiles = this.tiles.filter((x) => x.m.parent);
+    for (const x of this.tiles) {
+      if (x.t.state === 1) { x.m.position.y = -0.15 + Math.sin(this.t * 60) * 0.03; x.m.rotation.z = Math.sin(this.t * 47) * 0.03; }
+      if (x.t.state === 2) { x.y += dt * 9; x.m.position.y = -0.15 - x.y * x.y * 0.4; x.m.rotation.x += dt * 2; x.m.visible = x.y < 4; }
+    }
+    // ring puffs (double jump)
+    for (const p of this.puffs) { p.t += dt; p.m.scale.setScalar(1 + p.t * 5); (p.m.material as THREE.MeshBasicMaterial).opacity = Math.max(0, 0.9 - p.t * 2.2); }
+    this.puffs = this.puffs.filter((p) => { if (p.t > 0.45) { this.scene.remove(p.m); return false; } return true; });
     // camera behind the followed runner
     const follow = me.out ? live.sort((a, b) => race.S(b) - race.S(a))[0] ?? me : me;
     const p0 = drawPos(race, follow);
@@ -452,7 +599,24 @@ export class World {
     this.camera.position.copy(this.camPos);
     this.camera.lookAt(p.x + fx * 13, 0, p.z + fz * 13);
     this.camera.aspect = w / h;
-    this.camera.fov = w / h < 0.7 ? 66 : 55;
+    const fast = me.boost > 0 || (me.lane === -1 && race.inForkGirder(me) && !me.out);
+    this.fovKick += ((fast ? 8 : 0) - this.fovKick) * Math.min(1, dt * 4);
+    this.camera.fov = (w / h < 0.7 ? 66 : 55) + this.fovKick;
+    if (!this.speedLines) {
+      this.speedLines = new THREE.Group();
+      for (let i = 0; i < 26; i++) {
+        const l = new THREE.Mesh(new THREE.PlaneGeometry(0.012, 0.5), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.28, depthTest: false }));
+        const a = (i / 26) * Math.PI * 2;
+        l.position.set(Math.cos(a) * (1.35 + (i % 3) * 0.2), Math.sin(a) * (2.0 + (i % 4) * 0.15), -2.5);
+        l.rotation.z = a + Math.PI / 2;
+        l.userData.a = a;
+        this.speedLines.add(l);
+      }
+      this.camera.add(this.speedLines);
+      this.scene.add(this.camera);
+    }
+    this.speedLines.visible = this.fovKick > 2;
+    if (this.speedLines.visible) for (const l of this.speedLines.children) { l.position.z = -2.5 + ((this.t * 6 + l.userData.a) % 1.6); (l as THREE.Mesh).scale.y = 0.6 + this.fovKick / 8; }
     this.camera.updateProjectionMatrix();
     this.sun.position.set(p.x - 18, 34, p.z + 14);
     this.sun.target.position.set(p.x, 0, p.z);
@@ -490,7 +654,7 @@ export class World {
 
 /** Where a runner is drawn: falling ones stay where they fell until they climb back up. */
 export function drawPos(race: Race, r: Runner) {
-  if (r.fall > 0 && r.fallFrom && 2.0 - r.fall < 1.0) return race.course.pos(r.fallFrom.sec, r.fallFrom.d + (2.0 - r.fall) * 3, r.fallFrom.x);
+  if (r.fall > 0 && r.fallFrom && 2.0 - r.fall < 1.0) return race.course.pos(r.fallFrom.sec, r.fallFrom.d, r.fallFrom.x);
   return race.course.pos(r.sec, r.d, r.x, r.straight);
 }
 
@@ -542,6 +706,19 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   net.position.y = 1.0;
   net.scale.set(0.85, 1.05, 0.85);
   root.add(net);
+  const gooM = new THREE.MeshStandardMaterial({ color: "#5ed12f", roughness: 0.15, emissive: "#2e7d12", emissiveIntensity: 0.3 });
+  const goo = new THREE.Group();
+  for (const sx of [-0.14, 0.14]) for (let k = 0; k < 3; k++) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.1 + k * 0.03, 1), gooM); b.position.set(sx + (k - 1) * 0.06, 0.08 + k * 0.05, (k - 1) * 0.08); goo.add(b); }
+  root.add(goo);
+  const trail = new THREE.Group();
+  for (let k = 0; k < 4; k++) {
+    const st = new THREE.Mesh(new THREE.PlaneGeometry(0.08, 2.4), new THREE.MeshBasicMaterial({ color: k % 2 ? "#ffd23a" : "#ffffff", transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide }));
+    st.rotation.x = Math.PI / 2;
+    st.position.set(-0.3 + k * 0.2, 0.6 + (k % 2) * 0.6, 1.5);
+    trail.add(st);
+  }
+  root.add(trail);
+  let puffed = -1;
   let phase = r.id * 0.7;
   root.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).castShadow = true; });
   // every joint eases toward its target pose, so poses blend instead of snapping
@@ -556,13 +733,13 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       if (falling && !wasFall) { fallV = 2.5; fallY = r.y; }
       wasFall = falling;
       const fallT = falling ? 2.0 - r.fall : 0;
-      // falling: drop out of sight (0–1 s), then climb back up over the edge (1.35–2 s)
+      // falling: tumble down out of sight (0–1 s), then drop back in from above and land (1.35–2 s)
       const climbing = falling && fallT >= 1.35;
       root.visible = !r.out && (!falling || fallT < 1.0 || climbing);
       if (!root.visible) return;
       const p = drawPos(race, r);
       if (falling && !climbing) { fallV -= 22 * dt; fallY += fallV * dt; }
-      else if (climbing) { const q = (fallT - 1.35) / 0.65; fallY = -1.9 * (1 - q) * (1 - q) + Math.sin(q * Math.PI) * 0.5; }
+      else if (climbing) { const q = (fallT - 1.35) / 0.65; fallY = 4.5 * (1 - q) * (1 - q); }
       else fallY = r.y;
       root.position.set(p.x, fallY, p.z);
       let dy = p.yaw - yaw;
@@ -590,9 +767,9 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         const w = Math.sin(W.t * 18);
         Object.assign(T, { bx: 0, bz: w * 0.08, tx: -0.1, lL: 0.25 + w * 0.2, lR: -0.2 - w * 0.2, kL: -0.4, kR: -0.4, aL: -2.6 + w * 0.4, aR: -2.6 - w * 0.4, eL: 0.3, eR: 0.3, azL: -0.3, azR: 0.3 });
       } else if (climbing) {
-        // hauling back up over the edge: arms up and over, one knee up
+        // dropping back in: arms up for balance, knees bending for the landing
         const q = (fallT - 1.35) / 0.65;
-        Object.assign(T, { bx: -0.5 * (1 - q), lL: 1.4 * (1 - q), lR: 0.2, kL: -1.6 * (1 - q), kR: -0.6, aL: 2.4 * (1 - q) - 0.3, aR: 2.4 * (1 - q) - 0.3, eL: 0.6, eR: 0.6 });
+        Object.assign(T, { bx: 0, by: q > 0.85 ? -0.25 : 0, lL: 0.4, lR: 0.2, kL: -0.5 - q * 0.6, kR: -0.4 - q * 0.6, aL: -2.2 + q, aR: -2.0 + q, eL: 0.4, eR: 0.4, azL: -0.6, azR: 0.6 });
       } else if (falling) {
         // tumbling down: arms and legs flailing
         const w = Math.sin(W.t * 16);
@@ -608,6 +785,21 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
           lL: 0.35 * q + 1.2 * kneel, lR: 0.15 * q + 0.2 * kneel, kL: -0.3 * q - 1.6 * kneel, kR: -0.2 * q - 0.6 * kneel,
           aL: -1.9 * q + 1.0 * kneel, aR: -1.6 * q + 0.8 * kneel, eL: 0.3, eR: 0.3, azL: -0.9 * q, azR: 0.9 * q,
         });
+      } else if (r.slip > 0) {
+        // on ice: arms windmilling, wobbling, feet skating apart
+        const w = W.t * 13;
+        Object.assign(T, { bx: Math.sin(W.t * 9) * 0.2, bz: Math.sin(W.t * 7) * 0.3, tx: 0, lL: 0.3, lR: -0.3, kL: -0.2, kR: -0.2, aL: Math.sin(w) * 2.5, aR: Math.sin(w + Math.PI) * 2.5, eL: 0.2, eR: 0.2, azL: -0.9, azR: 0.9 });
+      } else if (r.stuck > 0) {
+        // stuck in goo: heavy slow steps, pulling the feet up
+        const w = Math.sin(W.t * 5);
+        Object.assign(T, { bx: -0.25, lL: 0.5 + w * 0.4, lR: 0.5 - w * 0.4, kL: -1.2, kR: -1.2, aL: -0.6 - w, aR: -0.6 + w, eL: 0.8, eR: 0.8 });
+      } else if (k === "flip" && tAnim < 0.5) {
+        // double jump: a forward somersault
+        Object.assign(T, { bx: -(tAnim / 0.5) * Math.PI * 2, lL: 1.6, lR: 1.4, kL: -2, kR: -2, aL: 1.2, aR: 1.2, eL: 1, eR: 1 });
+      } else if (k === "throw" && tAnim < 0.4) {
+        // tosses the goo/ice back over the shoulder
+        const q = Math.sin((tAnim / 0.4) * Math.PI);
+        T.aR = -2.8 * q; T.eR = 0.2; T.tx = 0.1 * q;
       } else if (r.grabbing >= 0) {
         // holding someone's backpack: arms straight out, leaning back and dragging the feet
         Object.assign(T, { bx: 0.28, tx: 0.1, lL: 0.55 + sn * 0.2, lR: -0.15 - sn * 0.2, kL: -0.5, kR: -0.3, aL: 1.55, aR: 1.45, eL: 0.15, eR: 0.15, azL: 0.1, azR: -0.1 });
@@ -633,9 +825,19 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       } else if (r.hold > 0) {
         Object.assign(T, { lL: 0.1, lR: -0.1, kL: -0.2, kR: -0.2, aL: 0, aR: 0 });
       }
+      const boosted = r.boost > 0 || (r.lane === -1 && race.inForkGirder(r));
+      if (boosted && !r.trapped && r.hold <= 0 && r.slip <= 0 && r.stuck <= 0 && !sliding && r.y <= 0.05 && k !== "down") {
+        // sprinting: leaning right into it, big fast arm pumps
+        T.tx = -0.55; T.aL *= 1.5; T.aR *= 1.5; T.lL *= 1.2; T.lR *= 1.2;
+      }
+      trail.visible = r.boost > 0 && !falling;
+      if (trail.visible) trail.children.forEach((c, i) => { (c as THREE.Mesh).scale.y = 0.7 + Math.abs(Math.sin(W.t * 20 + i)) * 0.6; });
+      goo.visible = r.stuck > 0;
+      if (k === "flip" && r.anim && puffed !== r.anim.t) { puffed = r.anim.t; W.puff(p.x, fallY + 0.1, p.z, "#ff7aa8"); }
       const rate = Math.min(1, dt * (r.trapped > 0 || sliding || r.y > 0.05 ? 16 : 22));
       for (const key of Object.keys(J) as (keyof typeof J)[]) J[key] += (T[key] - J[key]) * rate;
-      body.rotation.set(J.bx, 0, J.bz);
+      // the somersault turns more than once round: don't ease it, set it
+      body.rotation.set(k === "flip" && tAnim < 0.5 ? T.bx : J.bx, 0, J.bz);
       body.position.y = J.by;
       torso.rotation.x = J.tx;
       lL.rotation.x = J.lL; lR.rotation.x = J.lR; kL.rotation.x = J.kL; kR.rotation.x = J.kR;

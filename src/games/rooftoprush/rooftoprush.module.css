@@ -66,3 +66,4 @@
 .grabBtn span { font-size: 20px; }
 .grabOn { background: #20414f; border: 2px solid #ff6b2c; }
 @keyframes pop { from { transform: scale(.7); opacity: 0; } }
+.dockBtns .dropBtn { flex: 1; background: #ff6b2c; color: #fff; }

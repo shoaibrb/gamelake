@@ -1,14 +1,27 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Race, Runner, Power } from "./engine";
+import { DROPS, Race, Runner, Power } from "./engine";
 import { World } from "./world";
 import s from "./rooftoprush.module.css";
 
 const COLORS = ["#c8f53b", "#ff6b2c", "#9b6dd6", "#1fd1c1", "#ff7aa8", "#ffd166", "#5b8def", "#ef476f"];
 const NAMES = ["You", "Maya", "Leo", "Ana", "Kai", "Zed", "Rio", "Ivy"];
-const POWER_NAME: Record<Power, string> = { shield: "Bubble Shield", spring: "Spring Shoes", tow: "Tow Rope" };
-const POWER_ICON: Record<Power, string> = { shield: "🛡️", spring: "🦘", tow: "🪢" };
+const POWER_NAME: Record<Power, string> = { speed: "Speed Boost", shield: "Bubble Shield", sticky: "Sticky Grenade", ice: "Ice Rink", double: "Double Jump" };
+const POWER_COLOR: Record<Power, string> = { speed: "#ffd23a", shield: "#5fe3ff", sticky: "#5ed12f", ice: "#bfefff", double: "#ff7aa8" };
+/** The same icons the power-ups have on the roofs, flat for the dock. */
+function PowerIcon({ p }: { p: Power }) {
+  const c = POWER_COLOR[p];
+  return (
+    <svg viewBox="-24 -24 48 48" width="30" height="30" aria-hidden="true">
+      {p === "speed" && <path d="M4 -20 L-11 1 L-1 1 L-6 20 L12 -3 L2 -3 Z" fill={c} stroke="#7a5200" strokeWidth="1.5" strokeLinejoin="round" />}
+      {p === "shield" && <path d="M0 -19 L15 -13 L14 -2 C12 9 6 15 0 19 C-6 15 -12 9 -14 -2 L-15 -13 Z" fill={c} stroke="#fff" strokeWidth="2" />}
+      {p === "double" && <g fill="none" stroke={c} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"><path d="M-12 -2 L0 -13 L12 -2" /><path d="M-12 11 L0 0 L12 11" /></g>}
+      {p === "sticky" && <g><circle r="13" fill={c} /><circle cx="-5" cy="-5" r="3.5" fill="#b8f58a" /><circle cx="6" cy="4" r="2.5" fill="#b8f58a" /><circle cx="0" cy="-17" r="4" fill="none" stroke="#d0d4d8" strokeWidth="2" /></g>}
+      {p === "ice" && <g><rect x="-13" y="-13" width="26" height="26" rx="5" fill={c} /><g stroke="#3aa7d8" strokeWidth="2.4" strokeLinecap="round"><path d="M0 -9 V9 M-8 -4.5 L8 4.5 M-8 4.5 L8 -4.5" /></g></g>}
+    </svg>
+  );
+}
 
 type Hud = {
   dist: number; place: number; of: number; coins: number; power: Power | null; target: string | null; targetTrapped: boolean;
@@ -206,14 +219,20 @@ export default function RooftopRush() {
           {!hud.out && (
             <div className={s.dock}>
               <div className={s.dockTop}>
-                <span className={s.icon}>{hud.power ? POWER_ICON[hud.power] : "?"}</span>
-                <span><small>POWER-UP</small><b>{hud.power ? POWER_NAME[hud.power] : "Grab a lime box"}</b></span>
+                <span className={s.icon}>{hud.power ? <PowerIcon p={hud.power} /> : "?"}</span>
+                <span><small>POWER-UP</small><b>{hud.power ? POWER_NAME[hud.power] : "Run through a power-up"}</b></span>
               </div>
               <div className={s.dockBtns}>
-                <button type="button" disabled={!hud.power} onClick={self}>Me</button>
-                <button type="button" disabled={!hud.power || !hud.target} className={s.giveBtn} onClick={give}>
-                  {hud.targetTrapped ? `Free ${hud.target}` : hud.target ? `Give ${hud.target} ➜` : "Give ➜"}
-                </button>
+                {hud.power && DROPS.includes(hud.power) ? (
+                  <button type="button" className={s.dropBtn} onClick={self}>Drop behind ⬇</button>
+                ) : (
+                  <>
+                    <button type="button" disabled={!hud.power} onClick={self}>Me</button>
+                    <button type="button" disabled={!hud.power || !hud.target} className={s.giveBtn} onClick={give}>
+                      {hud.targetTrapped ? `Free ${hud.target}` : hud.target ? `Give ${hud.target} ➜` : "Give ➜"}
+                    </button>
+                  </>
+                )}
               </div>
             </div>
           )}
@@ -236,6 +255,7 @@ export default function RooftopRush() {
           <ul className={s.keys}>
             <li><b>Phone</b> swipe left/right to change lane and to turn at corners, up to jump, down to slide</li>
             <li><b>Keyboard</b> ← → or A D, ↑ / W / Space to jump, ↓ / S to slide, R = grab, Q = power-up on me, E = give</li>
+            <li><b>Power-ups</b> Speed, Shield and Double Jump: use on yourself or give. Sticky Grenade and Ice Rink: drop behind you to trip whoever follows.</li>
             <li><b>Grab</b> get right behind or beside someone and grab them to slow them down. If they break free before you let go, you fall over.</li>
           </ul>
           <button type="button" className={s.go} onClick={start}>Start run</button>
