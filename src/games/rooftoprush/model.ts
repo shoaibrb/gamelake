@@ -11,7 +11,9 @@ export const BONES = ["hips", "torso", "head", "aL", "eL", "aR", "eR", "lL", "kL
 export const JOINTS = {
   hips: [0, 0.99], neck: [0, 1.55], shoulder: [0.29, 1.4], elbow: [0.35, 1.2], hip: [0.126, 0.99], knee: [0.16, 0.535], ankle: [0.18, 0.175],
 } as const;
-export const REGION = { skin: 0, hoodie: 1, joggers: 2, hair: 3, shoes: 4, cord: 5, laces: 6 } as const;
+export const REGION = { skin: 0, hoodie: 1, joggers: 2, hair: 3, shoes: 4, cord: 5, laces: 6, mask: 7 } as const;
+/** Where the eyes sit on the model (just under the fringe, above the mask). */
+export const EYES = { x: 0.055, y: 1.792, z: -0.112 } as const;
 
 let geo: THREE.BufferGeometry | null = null;
 let loading: Promise<THREE.BufferGeometry> | null = null;
@@ -57,7 +59,7 @@ export function loadRunnerModel(): Promise<THREE.BufferGeometry> {
 export function coloredModel(base: THREE.BufferGeometry, c: { skin: string; hoodie: string; joggers: string; hair: string; shoes: string; laces: string }) {
   const g = base.clone();
   const reg = base.getAttribute("region") as THREE.BufferAttribute;
-  const cols = [c.skin, c.hoodie, c.joggers, c.hair, c.shoes, "#f2f2f2", c.laces].map((s) => new THREE.Color(s));
+  const cols = [c.skin, c.hoodie, c.joggers, c.hair, c.shoes, "#f2f2f2", c.laces, "#1b1d22"].map((s) => new THREE.Color(s));
   const out = new Float32Array(reg.count * 3);
   for (let i = 0; i < reg.count; i++) { const k = cols[reg.getX(i)]; out[i * 3] = k.r; out[i * 3 + 1] = k.g; out[i * 3 + 2] = k.b; }
   g.setAttribute("color", new THREE.BufferAttribute(out, 3));

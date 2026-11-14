@@ -15,7 +15,7 @@ export type ObKind = "block" | "low" | "high" | "net" | "gap" | "coin" | "box" |
 /** Steam vents: a burst every VENT_PERIOD seconds for VENT_ON seconds (each vent on its own beat). */
 export const VENT_PERIOD = 2.4, VENT_ON = 0.9;
 export const ventActive = (ob: { d: number }, t: number) => (t + ob.d * 0.37) % VENT_PERIOD < VENT_ON;
-/** Swinging sandbag: sideways position (m from the middle) across all three lanes. */
+/** Swinging wrecking ball: sideways position (m from the middle) across all three lanes. */
 export const swingX = (ob: { d: number }, t: number) => Math.sin(t * 1.9 + ob.d * 0.7) * LANE_W * 1.25;
 export type Ob = { kind: ObKind; d: number; lane: number; len?: number; plank?: boolean; taken?: boolean[]; skin?: number; item?: Power };
 /** A floor tile on a shortcut: some crumble a moment after someone steps on them (which ones changes every run). */
@@ -242,7 +242,13 @@ export class Course {
       const s0 = Math.floor(r() * 3);
       if (used.length === 2 && used[1] - used[0] === 1 && (s0 === 2 || r() < 0.3)) {
         sec.obs.push({ kind: "block", d, lane: used[0], skin: 3 }, { kind: "block", d, lane: used[1], skin: 4 });
-      } else used.forEach((l, j) => sec.obs.push({ kind: "block", d, lane: l, skin: j === 0 ? s0 : s0 === 0 ? 1 + Math.floor(r() * 2) : 0 }));
+      } else used.forEach((l, j) => {
+        // skin 5: a stack of oil drums, in place of about half the AC units (picked from the spot, so the course's
+        // random sequence is unchanged)
+        let sk = j === 0 ? s0 : s0 === 0 ? 1 + Math.floor(r() * 2) : 0;
+        if (sk === 0 && (Math.floor(d) + l + sec.i) % 2 === 0) sk = 5;
+        sec.obs.push({ kind: "block", d, lane: l, skin: sk });
+      });
       coins(free(used));
     } else if (k < 0.41) {
       const open = pick();
@@ -251,7 +257,8 @@ export class Course {
     } else if (k < 0.53) {
       const used = lanes.filter(() => r() < 0.7);
       if (!used.length) used.push(pick());
-      used.forEach((l) => sec.obs.push({ kind: "low", d, lane: l }));
+      // skin 1: a pile of garbage bags instead of the pipe barrier (about half of them, picked from the spot)
+      used.forEach((l) => sec.obs.push({ kind: "low", d, lane: l, skin: (Math.floor(d * 3) + l + sec.i) % 2 }));
       coins(free(used));
     } else if (k < 0.62) {
       const l = pick();
@@ -269,7 +276,7 @@ export class Course {
       if (r() < 0.5) { const l2 = free([l])[Math.floor(r() * 2)]; if (l2 !== undefined) sec.obs.push({ kind: "vent", d: d + 0.01, lane: l2 }); }
       coins(free([l]));
     } else if (k < 0.87 && !forkRoof) {
-      // a sandbag swinging across the roof on a rope: slide under it, or time it
+      // a wrecking ball swinging across the roof on a chain: slide under it, or time it
       sec.obs.push({ kind: "swing", d, lane: 0 });
     } else {
       const l = pick();
@@ -854,7 +861,8 @@ export class Race {
     if (s.tiles && r.lane === -1 && this.inForkGirder(r) && r.y < 0.2) {
       const tile = s.tiles.find((t) => r.d >= t.d && r.d < t.d + 2.4);
       if (tile) {
-        if (tile.state === 2) { const last = s.tiles[s.tiles.length - 1]; this.dropOff(r, "fell through the floor", last.d + 2.4 + 1); return; }
+        // through the floor: back up on the safe branch at the same distance (never further on: falling must cost)
+        if (tile.state === 2) { this.dropOff(r, "fell through the floor", r.d); r.lane = 0; r.pending = null; r.x = 0; return; }
         if (tile.crumble && tile.state === 0) { tile.state = 1; tile.at = this.t; }
       }
     }
@@ -875,7 +883,7 @@ export class Race {
         if (r.shield > 0) { r.shield = 0; continue; }
         r.d = ob.d - 0.6;
         this.knockDown(r, 1.1);
-        r.ev = { t: this.t, text: "Hit by the sandbag!" };
+        r.ev = { t: this.t, text: "Hit by the wrecking ball!" };
         continue;
       }
       if (ob.lane !== r.lane || !(before < ob.d && r.d >= ob.d)) continue;

@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { CORNER, FORK_LEFT, FORK_RIGHT, LANE_W, ROOF_W, Race, swingX, ventActive, Runner, Section, headingYaw, forkBend, type Hazard, type Power, type Throw, type Tile } from "./engine";
 import { Flock, type Aim } from "./pigeons";
-import { JOINTS, coloredModel, runnerModel } from "./model";
+import { EYES, JOINTS, coloredModel, runnerModel } from "./model";
 import { envTex } from "./assets";
 
 const rndOf = (seed: number) => () => {
@@ -226,6 +226,28 @@ function windowGeometry(flat: boolean) {
   return g;
 }
 
+/** A tied garbage bag: a squashed lumpy sphere with creases, pinched into a knot on top. */
+function binBagGeometry(r: number, seed: number) {
+  const g = new THREE.SphereGeometry(r, 20, 14);
+  const p = g.getAttribute("position") as THREE.BufferAttribute, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    const a = Math.atan2(v.z, v.x), h = v.y / r;
+    // creases running down from the knot, lumps, flattened where it sits, gathered at the top
+    let k = 1 + 0.07 * Math.sin(a * 7 + seed) * (1 - Math.abs(h)) + 0.05 * Math.sin(a * 3 - h * 4 + seed * 2);
+    if (h > 0.45) k *= 1 - (h - 0.45) * 1.25;
+    v.set(v.x * k, (h < -0.4 ? -0.4 * r + (v.y + 0.4 * r) * 0.35 : v.y) * 0.82, v.z * k);
+    p.setXYZ(i, v.x, v.y, v.z);
+  }
+  g.computeVertexNormals();
+  // the knot: a short gathered neck and two little flaps
+  const top = r * 0.82 * 0.45;
+  const neck = new THREE.CylinderGeometry(r * 0.07, r * 0.13, r * 0.18, 8).translate(0, top + r * 0.07, 0);
+  const ear1 = new THREE.SphereGeometry(r * 0.1, 8, 6).scale(1.4, 0.6, 0.8).translate(r * 0.09, top + r * 0.17, 0);
+  const ear2 = new THREE.SphereGeometry(r * 0.1, 8, 6).scale(1.4, 0.6, 0.8).translate(-r * 0.09, top + r * 0.18, 0.01);
+  return mergeGeometries([g.toNonIndexed(), neck.toNonIndexed(), ear1.toNonIndexed(), ear2.toNonIndexed()].map((x) => { x.deleteAttribute("uv"); return x; }))!;
+}
+
 /** A gold coin standing on its edge axis (y): a raised rim, a recessed face and a raised star on both sides. */
 function coinGeometry() {
   // half profile from the centre of one face out over the rim and down the edge to the other face
@@ -254,7 +276,7 @@ export class World {
   private sun: THREE.DirectionalLight;
   private built = new Map<number, THREE.Group>();
   private mats: Record<string, THREE.Material> = {};
-  private geo: Record<string, THREE.BufferGeometry> = {};
+  geo: Record<string, THREE.BufferGeometry> = {};
   private facades: THREE.Texture[];
   private tar: THREE.Texture;
   runnerMeshes: RunnerMesh[] = [];
@@ -527,7 +549,8 @@ export class World {
       const l = g.len ?? 4;
       this.box(G, ROOF_W + 8, 0.2, l, this.std("#4a4648", 0.95), 0, -30, -(g.d + l / 2), false);
       if (g.plank) {
-        this.box(G, 0.8, 0.12, l + 1.2, this.std("#a8743f", 0.75), (g.skin ?? 0) * LANE_W, 0.02, -(g.d + l / 2));
+        const ws = envTex("wood");
+        this.box(G, 0.8, 0.12, l + 1.2, ws ? this.mat("plank", () => texMat(ws, 1.4, "#e8d2b4")) : this.std("#a8743f", 0.75), (g.skin ?? 0) * LANE_W, 0.02, -(g.d + l / 2));
       }
     }
     // corner square with walls on the outside and an arrow sign
@@ -801,9 +824,36 @@ export class World {
         for (const o of [-(sw / 2 + 0.04), sw / 2 + 0.04]) this.box(H, 0.08, 1.95, 0.1, this.std("#3d434b", 0.5, 0.5), o, 0.975, 0.88);
         this.box(H, sw + 0.16, 0.2, 0.18, this.std("#3d434b", 0.5, 0.5), 0, 1.98, 0.9);
         this.box(H, 0.3, 0.04, 0.05, this.std("#b9c0c7", 0.35, 0.8), 0, 0.12, 0.92);
+      } else if (ob.skin === 5) {
+        // oil drums: three standing, one lying across the top, in worn paint and rust
+        const C = turnWith(new THREE.Group()); C.position.set(x, 0, z); G.add(C);
+        const rs = envTex("rust");
+        const paints = ["#3f78c9", "#c94a3a", "#3c8f5a"];
+        const drumM = (k: number) => this.mat("drum" + k, () => k === 3 ? (rs ? texMat(rs, 1.2, "#ffffff", THREE.FrontSide, 0.3) : this.std("#8a5a3a")) : new THREE.MeshStandardMaterial({ color: vivid(paints[k]), roughness: 0.45, metalness: 0.3 }));
+        const drum = (P: THREE.Object3D, m: THREE.Material, px: number, py: number, pz: number) => {
+          const D = new THREE.Group(); D.position.set(px, py, pz); P.add(D);
+          this.cyl(D, 0.3, 0.3, 0.9, 20, m, 0, 0.45, 0);
+          for (const ry of [0.06, 0.3, 0.6, 0.84]) this.cyl(D, 0.315, 0.315, 0.035, 20, m, 0, ry, 0);
+          const lid = new THREE.Mesh(this.geo.drumLid ?? (this.geo.drumLid = new THREE.CircleGeometry(0.28, 20)), this.std("#2a2d31", 0.5, 0.5));
+          lid.rotation.x = -Math.PI / 2; lid.position.y = 0.901; D.add(lid);
+          return D;
+        };
+        drum(C, drumM(0), -0.33, 0, 0.12);
+        drum(C, drumM(3), 0.33, 0, 0.1);
+        drum(C, drumM(1), 0, 0, -0.32);
+        const top = drum(C, drumM(2), 0, 1.22, 0); top.rotation.z = Math.PI / 2; top.position.x = 0.45;
       } else if (ob.skin === 4) {
         // the other half of a wide hut: drawn with its first lane
       } else turnWith(this.ac(G, x, z, 0));
+    } else if (ob.kind === "low" && ob.skin === 1) {
+      // a pile of black garbage bags, knotted at the top (jump it)
+      const L = turnWith(new THREE.Group()); L.position.set(x, 0, z); G.add(L);
+      const plastic = this.mat("binbag", () => new THREE.MeshStandardMaterial({ color: "#23262b", roughness: 0.32, metalness: 0.05 }));
+      const spots: [number, number, number, number][] = [[-0.55, 0.32, 0.05, 0.42], [0.1, 0.33, -0.08, 0.44], [0.62, 0.3, 0.1, 0.38], [-0.2, 0.62, 0.05, 0.32], [0.35, 0.6, 0.0, 0.3]];
+      spots.forEach(([bx, by, bz, rr], i) => {
+        const bagM = new THREE.Mesh(this.geo["binbag" + i] ?? (this.geo["binbag" + i] = binBagGeometry(rr, i)), plastic);
+        bagM.position.set(bx, by, bz); bagM.rotation.y = i * 1.3; bagM.castShadow = true; L.add(bagM);
+      });
     } else if (ob.kind === "low") {
       const L = turnWith(new THREE.Group()); L.position.set(x, 0, z); G.add(L);
       for (let k = -1; k <= 1; k++) this.cyl(L, 0.09, 0.09, 1.9, 10, this.std("#b9c0c7", 0.35, 0.8), 0, 0.22 + (k + 1) * 0.0, 0).rotation.z = Math.PI / 2;
@@ -863,13 +913,22 @@ export class World {
       for (let i = 0; i < 7; i++) { const b = new THREE.Mesh(this.geo.steam ?? (this.geo.steam = new THREE.IcosahedronGeometry(0.35, 1)), sm); b.position.set(Math.sin(i * 2.3) * 0.25, 0.3 + i * 0.32, Math.cos(i * 1.7) * 0.2); b.userData.k = i; plume.add(b); }
       this.vents.push({ ob, plume });
     } else if (ob.kind === "swing") {
-      // a sandbag on a rope from a crane far above, swinging across all three lanes
+      // a wrecking ball on a chain from a crane far above, swinging across all three lanes (slide under it)
       const S = new THREE.Group(); S.position.set(0, 0, z); G.add(S);
       const bag = new THREE.Group(); S.add(bag);
-      const sack = new THREE.Mesh(new THREE.CapsuleGeometry(0.34, 0.5, 6, 14), this.std("#9a7a4c", 0.95)); sack.position.y = 1.25; sack.castShadow = true; bag.add(sack);
-      const tie = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.04, 6, 14), this.std("#5a4630", 0.9)); tie.rotation.x = Math.PI / 2; tie.position.y = 1.72; bag.add(tie);
-      const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 14, 6), this.std("#c8b48a", 0.9)); rope.position.y = 1.75 + 7; bag.add(rope);
-      const hook = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.035, 6, 14, Math.PI * 1.4), this.std("#3d434b", 0.4, 0.7)); hook.position.y = 1.85; bag.add(hook);
+      const ds = envTex("dark"), rs = envTex("rust");
+      const steel = this.mat("wball", () => ds ? texMat(ds, 0.9, "#8a9099", THREE.FrontSide, 0.55) : new THREE.MeshStandardMaterial({ color: "#3a3f46", metalness: 0.6, roughness: 0.4 }));
+      const rusty = this.mat("wchain", () => rs ? texMat(rs, 0.6, "#c8b4a4", THREE.FrontSide, 0.5) : new THREE.MeshStandardMaterial({ color: "#6b4a34", metalness: 0.5, roughness: 0.6 }));
+      const ball = new THREE.Mesh(this.geo.wball ?? (this.geo.wball = new THREE.SphereGeometry(0.5, 28, 20)), steel); ball.position.y = 1.15; ball.castShadow = true; bag.add(ball);
+      // the welded collar and shackle on top
+      this.cyl(bag, 0.16, 0.22, 0.14, 16, steel, 0, 1.66, 0);
+      const shackle = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.03, 8, 16, Math.PI), rusty); shackle.position.y = 1.73; bag.add(shackle);
+      // chain links up to the cable
+      const link = this.geo.wlink ?? (this.geo.wlink = new THREE.TorusGeometry(0.07, 0.022, 6, 12));
+      for (let i = 0; i < 16; i++) {
+        const lk = new THREE.Mesh(link, rusty); lk.scale.set(0.75, 1.25, 1); lk.position.y = 1.86 + i * 0.15; lk.rotation.y = (i % 2) * Math.PI / 2; bag.add(lk);
+      }
+      const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 12, 6), this.std("#3d434b", 0.5, 0.5)); rope.position.y = 4.2 + 6; bag.add(rope);
       this.swings.push({ ob, bag });
     } else if (ob.kind === "coin") {
       const c = new THREE.Mesh(this.geo.coin ?? (this.geo.coin = coinGeometry()), this.mat("coin", () => new THREE.MeshStandardMaterial({ color: "#ffc93f", metalness: 0.45, roughness: 0.28, emissive: "#b87800", emissiveIntensity: 0.45 })));
@@ -1129,7 +1188,7 @@ export class World {
     this.sun.position.set(p.x - 18, 34, p.z + 14);
     this.sun.target.position.set(p.x, 0, p.z);
     this.updateFlock(dt, me);
-    // steam vents puff on their beat; sandbags swing (both from the race's clock, so they match the rules)
+    // steam vents puff on their beat; wrecking balls swing (both from the race's clock, so they match the rules)
     // chimney smoke and laundry in the breeze (only what's still in the scene)
     this.smokes = this.smokes.filter((k) => k.s.parent?.parent?.parent);
     for (const k of this.smokes) {
@@ -1436,6 +1495,20 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
     mesh.frustumCulled = false;
     body.add(mesh);
     mesh.bind(new THREE.Skeleton([hips, torso, head, aL, eL, aR, eR, lL, kL, lR, kR, fL, fR]));
+    // eyes above the mask: white, a dark iris looking ahead and a tiny glint
+    const white = w.mat("eyewhite", () => new THREE.MeshStandardMaterial({ color: "#f7f4ee", roughness: 0.35 }));
+    const iris = w.mat("eyeiris", () => new THREE.MeshStandardMaterial({ color: "#2a1d16", roughness: 0.2 }));
+    const glint = w.mat("eyeglint", () => new THREE.MeshBasicMaterial({ color: "#ffffff" }));
+    for (const sx of [-1, 1]) {
+      const e = new THREE.Mesh(w.geo.eye ?? (w.geo.eye = new THREE.SphereGeometry(0.021, 14, 10)), white);
+      e.scale.set(1, 1.18, 0.7);
+      e.position.set(sx * EYES.x, EYES.y - Jt.neck[1], EYES.z);
+      const ir = new THREE.Mesh(w.geo.iris ?? (w.geo.iris = new THREE.SphereGeometry(0.013, 12, 8)), iris);
+      ir.position.set(0, -0.002, -0.017); e.add(ir);
+      const gl = new THREE.Mesh(w.geo.glint ?? (w.geo.glint = new THREE.SphereGeometry(0.0045, 6, 4)), glint);
+      gl.position.set(0.005, 0.006, -0.026); e.add(gl);
+      head.add(e);
+    }
   }
   // shield bubble and trap net
   const bubble = new THREE.Mesh(new THREE.IcosahedronGeometry(1.15, 1), new THREE.MeshStandardMaterial({ color: "#7fe7ff", emissive: "#33c9ff", emissiveIntensity: 0.5, transparent: true, opacity: 0.22, flatShading: true, depthWrite: false }));
