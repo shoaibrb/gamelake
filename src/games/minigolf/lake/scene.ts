@@ -1010,7 +1010,7 @@ export class LakeScene {
         const l2 = ex * ex + ey * ey || 1;
         let t = ((x - d.a.x) * ex + (y - d.a.y) * ey) / l2;
         t = t < 0 ? 0 : t > 1 ? 1 : t;
-        return (d.a.x + ex * t - x) ** 2 + (d.a.y + ey * t - y) ** 2 < 0.45 * 0.45;
+        return (d.a.x + ex * t - x) ** 2 + (d.a.y + ey * t - y) ** 2 < 0.35 * 0.35;
       });
     const railPos: number[] = [];
     const wallPos: number[] = [];
