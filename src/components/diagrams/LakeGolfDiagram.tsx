@@ -168,7 +168,7 @@ export function LakeGolf({ d, alt }: { d: LakeGolfDiagram; alt: string }) {
       {h.padsC.map((p, i) => (
         <g key={`pd${i}`} transform={`translate(${X(p.x)},${Y(p.y)}) rotate(${(Math.atan2(-p.uy, p.ux) * 180) / Math.PI})`}>
           <circle r={p.r * S} fill="#ffb020" />
-          <path d="M-8,-8 L2,0 L-8,8 M2,-8 L12,0 L2,8" stroke="#fff" strokeWidth="3.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M-10,-8 L0,0 L-10,8 M0,-8 L10,0 L0,8" stroke="#fff" strokeWidth="3.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
         </g>
       ))}
       {(h.boxes ?? []).map((q, i) => (

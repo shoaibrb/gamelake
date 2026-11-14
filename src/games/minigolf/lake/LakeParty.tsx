@@ -64,6 +64,8 @@ type Hud = {
 /** The course on screen: the one picked for a party vs Hops, or the online table's. */
 let PCID: CourseId = "lily";
 const crs = () => COURSES[PCID].holes;
+/** The glow round a ball while an item is on for its putt. */
+const ITEM_AURA: Record<string, string> = { ghost: "#b9a8ff", magnet: "#ff6b6b", sticky: "#c8f53b" };
 
 export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale: Locale; start: PartyKind; onSwitch: (mode: string) => void; course?: CourseId }) {
   const c = chrome(locale);
@@ -400,6 +402,8 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
           }
         } else if (e.e === "knock") {
           golfSfx.block();
+          const kb = gg.snap?.b[e.s];
+          if (kb && scn.current) scn.current.burst(kb[0], kb[1], kb[2], ["#ffffff", "#ffe14d"], 10, 2.2);
           if (e.to === gg.seat && !mine) showBanner(pt.knocked(who));
         } else if (e.e === "box" && mine) {
           golfSfx.box();
@@ -586,6 +590,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
           visible: (q[3] & 4) === 0,
           ice: (q[3] & 8) !== 0,
           ghost: (q[3] & 16) !== 0,
+          aura: (q[3] & 16) !== 0 ? "#b9a8ff" : k === gg.seat && sn.my?.armed ? (ITEM_AURA[sn.my.armed] ?? null) : null,
         })),
       );
       setMusicIntensity(sn.ph === "play" ? 0.4 : 0.15);

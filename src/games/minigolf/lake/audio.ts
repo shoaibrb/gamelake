@@ -3,8 +3,8 @@
  * Effects: a wooden "tock" for the putt (fuller with power), soft thunks off the rails, a springy boing for
  * the bumpers, a hollow log bloop, a zip for the speed pads, a sandy puff, a splash, a sparkly ? box, the
  * cup's plop with a little marimba run (bigger for birdies and aces), a lip-out rattle and a rewind for the
- * Mulligan. The music is a sunny island loop: marimba and plucked-string chords, a round bass, a shaker and
- * a steel-drum melody now and then. Mute and the music switch are the shared ones (../../shared/sfx).
+ * Mulligan. The music is a calm loop with soft onsets and no percussion: warm chords, a round bass, a marimba
+ * arpeggio and a steel-drum melody now and then. Mute and the music switch are the shared ones (../../shared/sfx).
  */
 import { type MusicTrack } from "../../shared/sfx";
 import { hiss, osc } from "../../shared/synth";
@@ -120,33 +120,34 @@ const TUNE = [880, 783.99, 698.46, 783.99, 880, 1046.5, 880, 698.46, 587.33, 698
 export const golfMusic: MusicTrack = {
   gain: 0.5,
   play(a, t, out, bar, intensity) {
-    const bpm = 96 + intensity * 8;
+    const bpm = 92 + intensity * 6;
     const beat = 60 / bpm;
     const len = beat * 4;
     const [root, chord] = PROG[bar % PROG.length];
     const d = { a, out };
-    const at = (k: number) => t + k * beat - a.currentTime;
-    // round bass: root on 1, fifth on the "and" of 2, root on 3
-    osc({ f: root, dur: beat * 0.9, type: "sine", vol: 0.11, delay: at(0) }, d);
-    osc({ f: root * 1.5, dur: beat * 0.45, type: "sine", vol: 0.07, delay: at(1.5) }, d);
-    osc({ f: root, dur: beat * 0.9, type: "sine", vol: 0.09, delay: at(2) }, d);
-    osc({ f: root * 2, dur: beat * 0.4, type: "triangle", vol: 0.04, delay: at(3.5) }, d);
-    // plucked-string chords on the off-beats (a calypso strum)
-    for (const k of [0.5, 1.5, 2, 2.5, 3.5])
-      chord.forEach((f, i) => osc({ f, dur: beat * 0.32, type: "triangle", vol: 0.016, lp: 2200, delay: at(k) + i * 0.012 }, d));
-    // marimba arpeggio
+    const at = (k: number) => Math.max(0, t + k * beat - a.currentTime);
+    // Every note fades in (no hard edges, so no clicks or pops on any speaker) and there's no percussion:
+    // a soft round bass, warm chords, a marimba arpeggio and the steel-drum tune now and then.
+    osc({ f: root, dur: beat * 1.8, type: "sine", vol: 0.085, attack: 0.03, lp: 500, delay: at(0) }, d);
+    osc({ f: root * 1.5, dur: beat * 0.9, type: "sine", vol: 0.05, attack: 0.03, lp: 500, delay: at(2) }, d);
+    osc({ f: root, dur: beat * 0.9, type: "sine", vol: 0.06, attack: 0.03, lp: 500, delay: at(3) }, d);
+    // chords: two soft swells a bar
+    for (const k of [0, 2])
+      chord.forEach((f, i) => osc({ f, dur: beat * 1.9, type: "triangle", vol: 0.012, attack: 0.08, lp: 1500, delay: at(k) + i * 0.02 }, d));
+    // marimba arpeggio: gentle onsets, no bright overtone
     for (let k = 0; k < 8; k++) {
       const f = chord[[0, 1, 2, 1, 2, 1, 0, 2][k]] * (k % 4 === 3 ? 2 : 1);
-      mallet(f, 0.022, at(k / 2), d);
+      osc({ f, dur: 0.38, type: "sine", vol: 0.018, attack: 0.012, delay: at(k / 2) }, d);
     }
-    // shaker: sixteenths, accented on the beat
-    for (let k = 0; k < 16; k++) hiss({ dur: 0.025, f: 8000, q: 1, type: "highpass", vol: k % 4 === 0 ? 0.012 : 0.006, delay: at(k / 4) }, d);
-    // a soft kick and a woodblock
-    for (const k of [0, 2]) osc({ f: 110, to: 55, dur: 0.12, type: "sine", vol: 0.07, delay: at(k) }, d);
-    for (const k of [1, 3]) osc({ f: 1600, dur: 0.035, type: "triangle", vol: 0.018, delay: at(k + 0.75) }, d);
     // the steel-drum tune every other phrase (and more often when it's busy)
     if (intensity > 0.5 || bar % 8 >= 4)
-      for (let k = 0; k < 4; k++) pan(TUNE[((bar % 4) * 4 + k) % TUNE.length], 0.03 + intensity * 0.01, at(k), d);
+      for (let k = 0; k < 4; k++) {
+        const f = TUNE[((bar % 4) * 4 + k) % TUNE.length];
+        const v = 0.024 + intensity * 0.008;
+        osc({ f, dur: 0.55, type: "sine", vol: v, attack: 0.012, delay: at(k) }, d);
+        osc({ f: f * 2.01, dur: 0.35, type: "sine", vol: v * 0.35, attack: 0.012, delay: at(k) }, d);
+      }
     return len;
   },
 };
+

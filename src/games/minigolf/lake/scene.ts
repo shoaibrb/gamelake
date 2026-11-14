@@ -38,7 +38,19 @@ const NIGHT = "#0b1030";
 /** Canyon Mesas: a warm, hazy late-afternoon sky. */
 const DUSK = "#f3c99a";
 
-export type BallView = { x: number; y: number; color: string; visible: boolean; ring?: boolean; sunk?: number; ice?: boolean; h?: number; ghost?: boolean };
+export type BallView = {
+  x: number;
+  y: number;
+  color: string;
+  visible: boolean;
+  ring?: boolean;
+  sunk?: number;
+  ice?: boolean;
+  h?: number;
+  ghost?: boolean;
+  /** A glow round the ball while an item works on this putt (its colour). */
+  aura?: string | null;
+};
 export type AimView = { x: number; y: number; a: number; p: number; guide: Float32Array | null; guideLen: number; plain?: boolean } | null;
 
 
@@ -106,6 +118,19 @@ export class LakeScene {
   private mills: { m: Hole["millsC"][number]; sails: THREE.Group; hi: number; k: number }[] = [];
   private movers: { m: NonNullable<Hole["movers"]>[number]; mesh: THREE.Object3D; h: number; hi: number; k: number; hole: Hole; roll?: THREE.Object3D }[] = [];
   private boxes: THREE.Mesh[][] = [];
+  /** Effects: sparks (one Points cloud), expanding rings, bumper pulses and boost trails. */
+  private fx!: {
+    pts: THREE.Points;
+    pos: Float32Array;
+    col: Float32Array;
+    p: { x: number; y: number; z: number; vx: number; vy: number; vz: number; life: number; max: number; r: number; g: number; b: number }[];
+    rings: { m: THREE.Mesh; t: number; max: number; r0: number; r1: number }[];
+    aura: THREE.Sprite[];
+  };
+  private postFx: { g: THREE.Group; x: number; y: number; hi: number; pulse: number; cool: number }[] = [];
+  private ballFx: { x: number; y: number; z: number; pads: Set<number>; trail: number; col: THREE.Color }[] = [];
+  private fxHole: Hole | null = null;
+  private boxSeen: boolean[][] = [];
   private spinners: { sp: Spinner; g: THREE.Group; hi: number; k: number }[] = [];
   private theme: Theme;
   /** Where the islands' sides reach down to: the water, or the grid far below on Neon City. */
@@ -205,6 +230,7 @@ export class LakeScene {
     this.trail = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.55 }));
     this.trail.frustumCulled = false;
     sc.add(this.trail);
+    this.buildFx();
     this.aimDots = new THREE.InstancedMesh(
       new THREE.SphereGeometry(0.1, 10, 8),
       new THREE.MeshBasicMaterial({ color: "#ffffff", depthTest: false, transparent: true, opacity: 0.9 }),
@@ -334,6 +360,8 @@ export class LakeScene {
         g.arc(64, 64, 62, 0, 7);
         g.fill();
         g.fillStyle = "#fff";
+        // the two chevrons together are centred on the pad
+        g.translate(11, 0);
         for (const o of [-26, 6]) {
           g.beginPath();
           g.moveTo(34 + o + 20, 34);
@@ -440,6 +468,8 @@ export class LakeScene {
         g.arc(64, 64, 58, 0, 7);
         g.stroke();
         g.fillStyle = "#ffd23c";
+        // the two chevrons together are centred on the pad
+        g.translate(11, 0);
         for (const o of [-26, 6]) {
           g.beginPath();
           g.moveTo(54 + o, 34);
@@ -663,6 +693,7 @@ export class LakeScene {
       g.add(a, b);
       g.position.copy(W3(p.x, p.y, heightAt(h, p.x, p.y)));
       this.add(g);
+      this.postFx.push({ g, x: p.x, y: p.y, hi: index, pulse: 0, cool: 0 });
     }
     // sand and ponds: only the part inside the rails (a trap on a corner never spills over the rail)
     const disc = (x: number, y: number, r: number): Poly => {
@@ -1387,6 +1418,183 @@ export class LakeScene {
 
   /* ---------------- per frame ---------------- */
 
+  /* ---------------- effects ---------------- */
+  private buildFx() {
+    const N = 360;
+    const pos = new Float32Array(N * 3);
+    const col = new Float32Array(N * 3);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+    const dot = canvasTex(
+      64,
+      64,
+      (c) => {
+        const gr = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+        gr.addColorStop(0, "rgba(255,255,255,1)");
+        gr.addColorStop(0.35, "rgba(255,255,255,.8)");
+        gr.addColorStop(1, "rgba(255,255,255,0)");
+        c.fillStyle = gr;
+        c.fillRect(0, 0, 64, 64);
+      },
+      false,
+    );
+    this.disposables.push(dot);
+    const mat = new THREE.PointsMaterial({ size: 0.36, map: dot, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true, fog: false });
+    const pts = new THREE.Points(g, mat);
+    pts.frustumCulled = false;
+    pts.renderOrder = 15;
+    this.scene.add(pts);
+    const rings: { m: THREE.Mesh; t: number; max: number; r0: number; r1: number }[] = [];
+    for (let i = 0; i < 10; i++) {
+      const rg = new THREE.RingGeometry(0.72, 1, 40);
+      rg.rotateX(-Math.PI / 2);
+      const m = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+      m.visible = false;
+      m.renderOrder = 14;
+      this.scene.add(m);
+      rings.push({ m, t: 0, max: 0, r0: 0, r1: 0 });
+    }
+    const aura: THREE.Sprite[] = [];
+    for (let i = 0; i < 8; i++) {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: "#ffffff", transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
+      sp.scale.set(0.9, 0.9, 0.9);
+      sp.visible = false;
+      this.scene.add(sp);
+      aura.push(sp);
+    }
+    this.fx = { pts, pos, col, p: [], rings, aura };
+  }
+
+  /** A burst of sparks at a spot on the course (game x, y and a height), in the given colours. */
+  burst(x: number, y: number, h: number, colors: string[], n = 16, speed = 2.6) {
+    if (!this.fx) return;
+    const c = new THREE.Color();
+    for (let i = 0; i < n; i++) {
+      if (this.fx.p.length >= 360) this.fx.p.shift();
+      const a = (i / n) * Math.PI * 2 + Math.random() * 0.4;
+      const v = speed * (0.55 + Math.random() * 0.6);
+      c.set(colors[i % colors.length]);
+      const life = 0.45 + Math.random() * 0.35;
+      this.fx.p.push({ x, y, z: h + 0.12, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vz: 1.2 + Math.random() * 2.2, life, max: life, r: c.r, g: c.g, b: c.b });
+    }
+  }
+  /** A ring on the ground that grows and fades. */
+  ringAt(x: number, y: number, h: number, color: string, r0: number, r1: number, secs = 0.4) {
+    if (!this.fx) return;
+    const r = this.fx.rings.reduce((a, b) => (a.t <= 0 ? a : b.t <= 0 ? b : a.t < b.t ? b : a));
+    r.t = r.max = secs;
+    r.r0 = r0;
+    r.r1 = r1;
+    r.m.position.copy(W3(x, y, h + 0.03));
+    (r.m.material as THREE.MeshBasicMaterial).color.set(color);
+    r.m.visible = true;
+  }
+
+  /** Per ball each frame: an item's glow, a burst and a trail off speed pads, and a flash off bumpers. */
+  private ballEffects(hole: Hole, i: number, b: BallView, h: number) {
+    if (!this.fx) return;
+    if (this.fxHole !== hole) {
+      this.fxHole = hole;
+      this.ballFx = [];
+    }
+    const au = this.fx.aura[i];
+    if (au) {
+      au.visible = !!b.aura && !b.sunk;
+      if (au.visible) {
+        (au.material as THREE.SpriteMaterial).color.set(b.aura!);
+        au.position.copy(W3(b.x, b.y, h + BALL_R));
+        const k = 0.75 + Math.sin(performance.now() / 120) * 0.08;
+        au.scale.set(k, k, k);
+      }
+    }
+    let st = this.ballFx[i];
+    if (!st) st = this.ballFx[i] = { x: b.x, y: b.y, z: h, pads: new Set(), trail: 0, col: new THREE.Color("#ffb020") };
+    const moved = Math.hypot(b.x - st.x, b.y - st.y);
+    // speed pads: entering one fires a burst, a ring and a trail behind the ball
+    hole.padsC.forEach((p, k) => {
+      const inside = (b.x - p.x) ** 2 + (b.y - p.y) ** 2 < p.r * p.r;
+      if (inside && !st.pads.has(k) && moved > 0.001) {
+        const pc = this.theme === "neon" ? "#ffd23c" : "#ffb020";
+        this.burst(b.x, b.y, h, [pc, "#ffffff", "#c8f53b"], 24, 2.8);
+        this.ringAt(p.x, p.y, heightAt(hole, p.x, p.y), pc, p.r * 0.6, p.r * 2.4, 0.6);
+        st.trail = 0.9;
+        st.col.set(pc);
+      }
+      if (inside) st.pads.add(k);
+      else st.pads.delete(k);
+    });
+    // a fast ball leaves sparks behind it while the boost lasts
+    if (st.trail > 0 && moved > 0.02 && this.fx.p.length < 360) {
+      const life = 0.45;
+      this.fx.p.push({ x: b.x, y: b.y, z: h + 0.12, vx: (st.x - b.x) * 20, vy: (st.y - b.y) * 20, vz: 0.4, life, max: life, r: st.col.r, g: st.col.g, b: st.col.b });
+    }
+    // bumpers on this hole: a ball touching one makes it pulse and flash
+    for (const pf of this.postFx) {
+      if (this.course[pf.hi] !== hole || pf.cool > 0 || moved < 0.004) continue;
+      if (Math.hypot(b.x - pf.x, b.y - pf.y) < POST_R + BALL_R + 0.06) {
+        pf.pulse = 1;
+        pf.cool = 0.25;
+        const ph = heightAt(hole, pf.x, pf.y);
+        this.burst(pf.x, pf.y, ph + 0.3, ["#ffffff", this.theme === "neon" ? "#25e6ff" : "#ff8a5c", "#ffe14d"], 18, 3);
+        this.ringAt(pf.x, pf.y, ph, "#ffffff", POST_R, POST_R * 4, 0.45);
+      }
+    }
+    st.x = b.x;
+    st.y = b.y;
+    st.z = h;
+  }
+
+  private stepFx(dt: number) {
+    if (!this.fx) return;
+    dt = Math.min(0.05, Math.max(0, dt));
+    const f = this.fx;
+    for (const st of this.ballFx) if (st) st.trail = Math.max(0, st.trail - dt);
+    for (const pf of this.postFx) {
+      pf.cool = Math.max(0, pf.cool - dt);
+      if (pf.pulse > 0) {
+        pf.pulse = Math.max(0, pf.pulse - dt * 5);
+        const k = 1 + Math.sin(pf.pulse * Math.PI) * 0.28;
+        pf.g.scale.set(k, 1 + (k - 1) * 0.5, k);
+      }
+    }
+    for (const r of f.rings) {
+      if (r.t <= 0) continue;
+      r.t -= dt;
+      const u = 1 - Math.max(0, r.t) / r.max;
+      const s = r.r0 + (r.r1 - r.r0) * (1 - (1 - u) * (1 - u));
+      r.m.scale.set(s, 1, s);
+      (r.m.material as THREE.MeshBasicMaterial).opacity = 0.85 * (1 - u);
+      if (r.t <= 0) r.m.visible = false;
+    }
+    let n = 0;
+    const keep: typeof f.p = [];
+    for (const q of f.p) {
+      q.life -= dt;
+      if (q.life <= 0) continue;
+      q.vz -= 7 * dt;
+      q.x += q.vx * dt;
+      q.y += q.vy * dt;
+      q.z = Math.max(q.z + q.vz * dt, -20);
+      q.vx *= 1 - 2.5 * dt;
+      q.vy *= 1 - 2.5 * dt;
+      keep.push(q);
+      const k = q.life / q.max;
+      f.pos[n * 3] = q.x;
+      f.pos[n * 3 + 1] = q.z;
+      f.pos[n * 3 + 2] = -q.y;
+      f.col[n * 3] = q.r * k;
+      f.col[n * 3 + 1] = q.g * k;
+      f.col[n * 3 + 2] = q.b * k;
+      n++;
+    }
+    f.p = keep;
+    const g = f.pts.geometry;
+    g.setDrawRange(0, n);
+    (g.attributes.position as THREE.BufferAttribute).needsUpdate = true;
+    (g.attributes.color as THREE.BufferAttribute).needsUpdate = true;
+  }
+
   setSize(w: number, h: number, dpr: number) {
     this.renderer.setPixelRatio(Math.min(dpr, this.quality));
     this.renderer.setSize(w, h, false);
@@ -1399,6 +1607,7 @@ export class LakeScene {
       const b = balls[i];
       if (!b || !b.visible) {
         bm.ball.visible = bm.ring.visible = bm.ice.visible = false;
+        if (this.fx?.aura[i]) this.fx.aura[i].visible = false;
         return;
       }
       const h = b.h ?? heightAt(hole, b.x, b.y);
@@ -1418,6 +1627,7 @@ export class LakeScene {
       }
       bm.ball.castShadow = !b.ghost;
       bm.ball.position.copy(W3(b.x, b.y, h + BALL_R - (b.sunk ?? 0) * 0.4));
+      this.ballEffects(hole, i, b, h);
       bm.ring.visible = !!b.ring && !b.sunk;
       (bm.ring.material as THREE.MeshBasicMaterial).color.set(b.color);
       bm.ring.position.copy(W3(b.x, b.y, h + 0.035));
@@ -1521,7 +1731,18 @@ export class LakeScene {
   }
 
   setBoxes(hole: number, taken: boolean) {
-    this.boxes.forEach((list, i) => list.forEach((b) => (b.visible = !(i === hole && taken) && i >= hole)));
+    this.boxes.forEach((list, i) =>
+      list.forEach((b, k) => {
+        const vis = !(i === hole && taken) && i >= hole;
+        // a ? box taken on the hole being played pops in a burst of colour
+        if (b.visible && !vis && i === hole && taken) {
+          this.burst(b.position.x, -b.position.z, b.position.y, ["#ffe14d", "#ff7a3d", "#c8f53b", "#25e6ff"], 26, 3.2);
+          this.ringAt(b.position.x, -b.position.z, b.position.y - 0.6, "#ffd23c", 0.3, 1.6, 0.5);
+        }
+        b.visible = vis;
+        (this.boxSeen[i] ??= [])[k] = vis;
+      }),
+    );
   }
 
   setBillboard(hole: Hole | null, img: HTMLImageElement | HTMLCanvasElement | null) {
@@ -1574,6 +1795,7 @@ export class LakeScene {
       }
     }
     for (const { sp, g } of this.spinners) g.rotation.y = spinAt(sp, tick);
+    this.stepFx(dtMs / 1000);
     for (const list of this.boxes)
       for (const b of list) {
         b.rotation.y = now / 700;

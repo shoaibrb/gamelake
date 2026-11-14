@@ -107,6 +107,8 @@ function courseFor(md: LakeMode): Hole[] {
 let COURSE: Hole[] = LILY_LAKE;
 /** Each course keeps its own round in progress and its own bests. */
 const saveKey = () => (CID === "lily" ? SAVE : `gl-golf-${CID}-save`);
+/** The glow round the ball while an item is on for the putt. */
+const ITEM_AURA: Record<string, string> = { ghost: "#b9a8ff", magnet: "#ff6b6b", sticky: "#c8f53b" };
 /** Easy's dotted preview: how far along the real roll it reaches. */
 const PREVIEW = 3.6;
 
@@ -918,8 +920,14 @@ export function Lake({
           else if (e.e === "pad") golfSfx.pad();
           else if (e.e === "sand") golfSfx.sand();
           else if (e.e === "lip") golfSfx.lip();
-          else if (e.e === "jump") golfSfx.jump();
-          else if (e.e === "land") golfSfx.land(e.s);
+          else if (e.e === "jump") {
+            golfSfx.jump();
+            sc.burst(e.x, e.y, heightAt(h, e.x, e.y) + 0.3, ["#c8f53b", "#ffffff"], 10, 1.6);
+          } else if (e.e === "land") {
+            golfSfx.land(e.s);
+            sc.burst(e.x, e.y, heightAt(h, e.x, e.y), ["#e8c39e", "#f6e2c0"], 14, 2);
+            sc.ringAt(e.x, e.y, heightAt(h, e.x, e.y), "#f6e2c0", 0.2, 1.4, 0.4);
+          }
           else if (e.e === "box") giveBox(rl);
         }
         sc.trailTo(h, bx, by);
@@ -977,6 +985,7 @@ export function Lake({
           ring: true,
           sunk: gg.sunk,
           ghost: !!rl && rl.shot.item === "ghost",
+          aura: ITEM_AURA[(rl ? rl.shot.item : gg.armed) ?? ""] ?? null,
         },
       ]);
       sc.render(gg.tick, now, now < gg.glide ? dt * 0.3 : dt);
