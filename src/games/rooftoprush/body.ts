@@ -20,7 +20,6 @@ export type Joints = {
 };
 /** Bone order used by skinIndex: hips, torso, head, upper arm L, forearm L, upper arm R, forearm R, thigh L, shin L, thigh R, shin R. */
 export const BONES = ["hips", "torso", "head", "aL", "eL", "aR", "eR", "lL", "kL", "lR", "kR"] as const;
-const BONE_UPPER_L = 3, BONE_UPPER_R = 5;
 /** Regions: 0 skin, 1 shirt, 2 trousers. */
 type Part = { a: THREE.Vector3; b: THREE.Vector3; r: number; r2: number; m: number; ix: number; iy: number; iz: number; bx: number; by: number; bz: number; l2: number; bone: number; region: number };
 
@@ -36,11 +35,14 @@ function capsule(px: number, py: number, pz: number, q: Part) {
   return (Math.sqrt(dx * dx + dy * dy + dz * dz) - (q.r + (q.r2 - q.r) * h)) * q.m;
 }
 
-let cache: { geo: THREE.BufferGeometry; key: string } | null = null;
+const cache = new Map<string, THREE.BufferGeometry>();
 
-export function bodyGeometry(j: Joints): THREE.BufferGeometry {
-  const key = JSON.stringify(j);
-  if (cache && cache.key === key) return cache.geo;
+/** The body in a hoodie and joggers. `female`: narrower shoulders, a slimmer waist, wider hips. */
+export function bodyGeometry(j: Joints, female = false): THREE.BufferGeometry {
+  const key = JSON.stringify(j) + female;
+  const hit = cache.get(key);
+  if (hit) return hit;
+  const F = female;
   const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
   const one = V(1, 1, 1);
   const P = (a: THREE.Vector3, b: THREE.Vector3, r: number, bone: number, region: number, s = one, r2 = r): Part => {
@@ -50,31 +52,31 @@ export function bodyGeometry(j: Joints): THREE.BufferGeometry {
   const lerp = (a: THREE.Vector3, b: THREE.Vector3, t: number) => a.clone().lerp(b, t);
   const hy = j.hips.y, sy = j.shoulderL.y;
   const parts: Part[] = [
-    /* 0 pelvis */ P(V(-0.12, hy - 0.02, 0), V(0.12, hy - 0.02, 0), 0.15, 0, 2, V(1, 1, 0.84)),
-    /* 1 waist */ P(V(0, hy + 0.06, 0), V(0, hy + 0.3, 0), 0.19, 1, 1, V(1.1, 1, 0.8)),
-    /* 2 chest */ P(V(0, hy + 0.3, 0), V(0, sy - 0.15, 0), 0.21, 1, 1, V(1.14, 1, 0.8)),
-    /* 3 shoulders */ P(V(-0.19, sy - 0.05, 0), V(0.19, sy - 0.05, 0), 0.12, 1, 1, V(1, 1, 0.86)),
-    /* 4 neck */ P(V(0, sy, 0.01), V(0, j.head.y - 0.17, 0.01), 0.07, 2, 0),
-    /* 5 head */ P(j.head, j.head, 0.245, 2, 0, V(0.97, 1.04, 1)),
-    /* 6 nose */ P(V(0, j.head.y - 0.03, -0.235), V(0, j.head.y - 0.03, -0.235), 0.035, 2, 0),
+    /* 0 pelvis */ P(V(F ? -0.135 : -0.12, hy - 0.02, 0), V(F ? 0.135 : 0.12, hy - 0.02, 0), F ? 0.158 : 0.15, 0, 2, V(1, 1, 0.84)),
+    /* 1 waist (hoodie) */ P(V(0, hy + 0.02, 0), V(0, hy + 0.3, 0), F ? 0.18 : 0.205, 1, 1, V(F ? 1.02 : 1.1, 1, 0.82)),
+    /* 2 chest */ P(V(0, hy + 0.3, 0), V(0, sy - 0.15, 0), 0.215, 1, 1, V(F ? 1.04 : 1.16, 1, 0.82)),
+    /* 3 shoulders */ P(V(F ? -0.16 : -0.2, sy - 0.05, 0), V(F ? 0.16 : 0.2, sy - 0.05, 0), F ? 0.115 : 0.125, 1, 1, V(1, 1, 0.86)),
+    /* 4 neck */ P(V(0, sy, 0.01), V(0, j.head.y - 0.13, 0.01), F ? 0.06 : 0.068, 2, 0),
+    /* 5 head */ P(j.head, j.head, F ? 0.193 : 0.2, 2, 0, V(0.95, 1.06, 1)),
+    /* 6 nose */ P(V(0, j.head.y - 0.025, -0.192), V(0, j.head.y - 0.025, -0.192), 0.028, 2, 0),
   ];
   const groups: { ids: number[]; k: number }[] = [{ ids: [0, 1, 2, 3, 4], k: 0.08 }, { ids: [4, 5, 6], k: 0.04 }];
   for (const [S, E, H, ba, be] of [[j.shoulderL, j.elbowL, j.handL, 3, 4], [j.shoulderR, j.elbowR, j.handR, 5, 6]] as const) {
     const i = parts.length;
     const dir = H.clone().sub(E).normalize();
     parts.push(
-      P(S, lerp(S, E, 0.55), 0.088, ba, 1, one, 0.082), // short sleeve
-      P(lerp(S, E, 0.5), E, 0.066, ba, 0, one, 0.06), // upper arm
-      P(E, H, 0.058, be, 0, one, 0.05), // forearm
-      P(H.clone().addScaledVector(dir, 0.04), H.clone().addScaledVector(dir, 0.06), 0.062, be, 0, V(1, 1, 0.75)), // hand
+      P(S, lerp(S, E, 0.55), 0.085, ba, 1, one, 0.078), // hoodie sleeve: upper arm
+      P(lerp(S, E, 0.5), E, 0.078, ba, 1, one, 0.072), // to the elbow
+      P(E, H, 0.07, be, 1, one, 0.062), // forearm, to the wrist
+      P(H.clone().addScaledVector(dir, 0.045), H.clone().addScaledVector(dir, 0.065), F ? 0.052 : 0.056, be, 0, V(1, 1, 0.72)), // hand
     );
     groups.push({ ids: [3, i, i + 1, i + 2, i + 3], k: 0.05 });
   }
   for (const [Hp, K, A, bl, bk] of [[j.hipL, j.kneeL, j.ankleL, 7, 8], [j.hipR, j.kneeR, j.ankleR, 9, 10]] as const) {
     const i = parts.length;
     parts.push(
-      P(Hp.clone().add(V(0, 0.04, 0)), K, 0.105, bl, 2, one, 0.085), // thigh
-      P(K, A, 0.083, bk, 2, one, 0.072), // shin (trousers to the ankle)
+      P(Hp.clone().add(V(0, 0.04, 0)), K, F ? 0.1 : 0.105, bl, 2, one, 0.082), // thigh (joggers)
+      P(K, A, 0.08, bk, 2, one, 0.068), // shin, to the ankle cuff
     );
     groups.push({ ids: [0, i, i + 1], k: 0.05 });
   }
@@ -150,15 +152,9 @@ export function bodyGeometry(j: Joints): THREE.BufferGeometry {
     sdf(vx, vy, vz);
     let best = 0;
     for (let k = 1; k < parts.length; k++) if (dist[k] < dist[best]) best = k;
-    // clean lines between clothes and skin: the shirt ends at the waist line and halfway down the upper arm
+    // clean line between the hoodie and the joggers: the hoodie's hem, just below the waist
     const pb = parts[best];
-    if (best <= 3) region[i] = vy > hy + 0.065 ? 1 : 2;
-    else if (pb.region !== 2 && pb.bone !== 2 && (pb.bone === BONE_UPPER_L || pb.bone === BONE_UPPER_R)) {
-      const S = pb.bone === BONE_UPPER_L ? j.shoulderL : j.shoulderR, E = pb.bone === BONE_UPPER_L ? j.elbowL : j.elbowR;
-      const ex = E.x - S.x, ey = E.y - S.y, ez = E.z - S.z;
-      const t = ((vx - S.x) * ex + (vy - S.y) * ey + (vz - S.z) * ez) / (ex * ex + ey * ey + ez * ez);
-      region[i] = t < 0.5 ? 1 : 0;
-    } else region[i] = pb.region;
+    region[i] = best <= 3 ? (vy > hy - 0.02 ? 1 : 2) : pb.region;
     const w = new Array(BONES.length).fill(0);
     for (let k = 0; k < parts.length; k++) w[parts[k].bone] += Math.exp(-(dist[k] - dist[best]) / 0.03);
     const top = w.map((v, b) => [v, b]).sort((a, b) => b[0] - a[0]).slice(0, 4);
@@ -181,7 +177,7 @@ export function bodyGeometry(j: Joints): THREE.BufferGeometry {
   geo.setAttribute("region", new THREE.BufferAttribute(region, 1));
   geo.setIndex(idx);
   geo.computeBoundingSphere();
-  cache = { geo, key };
+  cache.set(key, geo);
   return geo;
 }
 

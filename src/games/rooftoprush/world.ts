@@ -203,16 +203,20 @@ export class World {
     roof.position.set((x0 + x1) / 2, -0.15, -(d0 + d1) / 2);
     roof.receiveShadow = true;
     G.add(roof);
-    const ft = this.facades[wall % this.facades.length].clone();
-    ft.needsUpdate = true;
-    ft.repeat.set(Math.max(1, l / 6.4), 32 / 5.2);
-    const fm = new THREE.MeshStandardMaterial({ map: ft, roughness: 0.85 });
-    const body = new THREE.Mesh(new THREE.BoxGeometry(w, 32, l), [fm, fm, this.std("#6b5048"), this.std("#6b5048"), fm, fm]);
+    // a whole number of window tiles along every face (never a window cut in half at a corner)
+    const face = (len: number) => {
+      const t = this.facades[wall % this.facades.length].clone();
+      t.needsUpdate = true;
+      t.repeat.set(Math.max(1, Math.round(len / 6.4)), 6);
+      return new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 });
+    };
+    const fm = face(l), fe = face(w);
+    const body = new THREE.Mesh(new THREE.BoxGeometry(w, 32, l), [fm, fm, this.std("#6b5048"), this.std("#6b5048"), fe, fe]);
     body.position.set((x0 + x1) / 2, -16.3, -(d0 + d1) / 2);
     body.receiveShadow = true;
     G.add(body);
     // cornice
-    this.box(G, w + 0.3, 0.35, l + 0.02, this.std("#d9cbb8", 0.8), (x0 + x1) / 2, -0.9, -(d0 + d1) / 2, false);
+    this.box(G, w + 0.3, 0.3, l + 0.3, this.std("#d9cbb8", 0.8), (x0 + x1) / 2, -0.5, -(d0 + d1) / 2, false);
   }
   private parapet(G: THREE.Group, x: number, d0: number, d1: number) {
     const l = d1 - d0;
@@ -273,25 +277,33 @@ export class World {
     this.arrow(G, s.turn, s.len + CORNER - 0.6);
     // props and obstacles
     for (const ob of s.obs) this.obstacle(G, s, ob);
-    // scenery: lower neighbour buildings either side
-    for (let dd = -4; dd < s.len + CORNER; dd += 9 + rnd() * 6) {
-      for (const side of [-1, 1]) {
-        if (s.forkA !== undefined && side < 0 && dd > s.forkA - 4 && dd < s.forkB!) continue;
-        const w = 6 + rnd() * 6, l = 7 + rnd() * 5, drop = 2 + rnd() * 9;
-        const x = side * (half + 1.5 + w / 2 + rnd() * 3);
-        // keep every neighbour (and its water tank) off every roof the runners use, this one or the next
+    // scenery: lower neighbour buildings either side (if one would touch a roof the runners use, try it smaller
+    // and further out before giving up), and a row of bigger blocks further away so neither side is ever empty
+    const place = (dd: number, side: number, near: boolean) => {
+      for (let attempt = 0; attempt < 4; attempt++) {
+        const w = (near ? 6 + rnd() * 6 : 10 + rnd() * 8) * (1 - attempt * 0.15), l = (near ? 7 + rnd() * 5 : 10 + rnd() * 6) * (1 - attempt * 0.12);
+        const drop = near ? 2 + rnd() * 9 : 6 + rnd() * 12;
+        const x = side * (half + (near ? 1.5 : 25) + w / 2 + rnd() * 3 + attempt * 5);
         const pts: [number, number][] = [];
-        // its whole footprint (plus room for a water tank or cornice) on a fine grid
         for (const fx of [-0.5, -0.25, 0, 0.25, 0.5]) for (const fd of [-0.1, 0.25, 0.5, 0.75, 1.1]) pts.push([x + fx * (w + 3.6), dd + fd * l]);
         if (pts.some(([px, pd]) => this.onTrack(s.i, ...this.toWorld(s, px, pd), 1.2))) continue;
         const N = new THREE.Group();
         N.position.y = -drop;
         G.add(N);
         this.slab(N, x - w / 2, x + w / 2, dd, dd + l, Math.floor(rnd() * 8));
-        if (rnd() < 0.35) this.tank(N, x, -(dd + l / 2));
+        if (near && drop > 7 && rnd() < 0.35) this.tank(N, x, -(dd + l / 2));
         else if (rnd() < 0.5) this.ac(N, x + (rnd() - 0.5) * 2, -(dd + l / 2), 0);
+        return;
       }
-    }
+    };
+    for (let dd = -4; dd < s.len + CORNER; dd += 9 + rnd() * 6)
+      for (const side of [-1, 1]) {
+        if (s.forkA !== undefined && side < 0 && dd > s.forkA - 4 && dd < s.forkB!) continue;
+        place(dd, side, true);
+      }
+    for (let dd = -6; dd < s.len + CORNER; dd += 13 + rnd() * 5) for (const side of [-1, 1]) place(dd, side, false);
+    // the street far below (so a gap in the buildings shows a street, not the sky)
+    this.box(G, ROOF_W + 70, 0.2, s.len + CORNER + 16, this.std("#55504d", 0.95), 0, -32.2, -(s.len + CORNER) / 2, false);
     this.scene.add(G);
     this.built.set(s.i, G);
   }
@@ -299,6 +311,11 @@ export class World {
   /** A smooth strip between two lines of points (roofs, walls, parapet tops), UVs along its length. */
   private strip(G: THREE.Object3D, a: THREE.Vector3[], b: THREE.Vector3[], m: THREE.Material, uLen: number, vLen: number, shadow = true) {
     const pos: number[] = [], uv: number[] = [], idx: number[] = [];
+    if (uLen < 0) {
+      let total = 0;
+      for (let i = 1; i < a.length; i++) total += a[i].distanceTo(a[i - 1]);
+      uLen = total / Math.max(1, Math.round(total / -uLen));
+    }
     let run = 0;
     for (let i = 0; i < a.length; i++) {
       if (i) run += a[i].distanceTo(a[i - 1]);
@@ -367,7 +384,7 @@ export class World {
     this.strip(G, line((e) => e.sl, 0, A, t0), line(shortIn, 0, A, t0), roofM, 4, 4, false);
     this.strip(G, line((e) => e.sl, 0, t1, B), line(shortIn, 0, t1, B), roofM, 4, 4, false);
     // building walls down to the street: outer edges always, inner edges and the two end walls around the light well
-    const walls = (f: (e: E) => number, m: THREE.Material, from = A, to = B) => this.strip(G, line(f, 0, from, to), line(f, -32, from, to), m, 6.4, 5.2, false);
+    const walls = (f: (e: E) => number, m: THREE.Material, from = A, to = B) => this.strip(G, line(f, 0, from, to), line(f, -32, from, to), m, -6.4, 32 / 6, false);
     walls((e) => e.sl, shortWall);
     walls((e) => e.rr, safeWall);
     // parapets: the same brick wall and stone cap as the straight roofs (0.32 thick, 0.7 high, 0.44 cap)
@@ -404,7 +421,7 @@ export class World {
         return [mx * k, md * k] as [number, number];
       });
       const at = (off: number, y: number) => [...ring, ring[0]].map(([x, d], i) => { const [nx, nd] = nrm[i % n]; return V(x + nx * off, y, d + nd * off); });
-      this.strip(G, at(0, 0), at(0, -32), safeWall, 6.4, 5.2, false);
+      this.strip(G, at(0, 0), at(0, -32), safeWall, -6.4, 32 / 6, false);
       this.strip(G, at(0.32, 0), at(0.32, 0.7), brick, 4, 1);
       this.strip(G, at(0, 0), at(0, 0.7), brick, 4, 1);
       this.strip(G, at(0.38, 0.8), at(-0.06, 0.8), cap, 4, 1);
@@ -597,7 +614,8 @@ export class World {
       const rub = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.03, 6, 12), new THREE.MeshStandardMaterial({ color: "#3fb6ff", roughness: 0.3 }));
       rub.rotation.x = Math.PI / 2; rub.position.set(-0.3, 0.04, 0.2); G.add(rub);
     } else {
-      const w = ROOF_W - 0.8;
+      // ice: the whole roof, or a single lane on a fork branch
+      const w = h.lane === null ? ROOF_W - 0.8 : LANE_W - 0.15;
       const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h.len), new THREE.MeshStandardMaterial({ color: "#cdf3ff", emissive: "#8fdfff", emissiveIntensity: 0.25, roughness: 0.02, metalness: 0.3, transparent: true, opacity: 0.85 }));
       m.rotation.x = -Math.PI / 2; m.position.y = 0.035;
       G.add(m);
@@ -851,7 +869,35 @@ export function drawPos(race: Race, r: Runner) {
 export type RunnerMesh = { root: THREE.Group; update: (dt: number, w: World) => void };
 
 const SKINS = ["#f0c29b", "#c98d63", "#8d5a3b", "#e8b48f", "#b97a55", "#f2d0b0", "#a8714d", "#d9a07a"];
-const HATS = ["cap", "beanie", "band", "buns"] as const;
+/** Who is drawn as a woman (by runner number): Maya, Ana, Kai, Ivy. "You" can pick (RaceOpts.youFemale). */
+export const FEMALE = new Set([1, 3, 4, 7]);
+const HAIR_M = ["short", "cap", "beanie", "short"] as const;
+const HAIR_F = ["ponytail", "bun", "beanie", "ponytail"] as const;
+
+/** One leg through the run cycle (u 0–1, 0 = this foot lands): [hip swing (+ forward), knee bend (− folds)]. */
+const RUN_KEYS: [number, number, number][] = [
+  [0.0, 0.52, -0.22], // contact: leg reaching forward, knee nearly straight
+  [0.14, 0.16, -0.5], // down: weight on it, knee bends to absorb
+  [0.3, -0.6, -0.18], // push-off: leg straight behind
+  [0.4, -0.52, -0.95], // flight: lifts off
+  [0.52, -0.38, -1.75], // heel kicks up toward the seat
+  [0.66, 0.15, -2.05], // passing under the body, fully folded
+  [0.8, 0.85, -1.3], // knee drives forward and high
+  [0.9, 0.82, -0.6], // shin swings out
+  [1.0, 0.52, -0.22],
+];
+function runLeg(u: number): [number, number] {
+  let i = 0;
+  while (i < RUN_KEYS.length - 2 && RUN_KEYS[i + 1][0] <= u) i++;
+  const a = RUN_KEYS[i], b = RUN_KEYS[i + 1];
+  const pa = RUN_KEYS[(i - 1 + RUN_KEYS.length - 1) % (RUN_KEYS.length - 1)], pb = RUN_KEYS[(i + 2) % (RUN_KEYS.length - 1)];
+  const t = (u - a[0]) / (b[0] - a[0]);
+  // Catmull-Rom between the keys: smooth, and it passes through every key pose
+  const cr = (p0: number, p1: number, p2: number, p3: number) => 0.5 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t);
+  return [cr(pa[1], a[1], b[1], pb[1]), cr(pa[2], a[2], b[2], pb[2])];
+}
+/** Body height through the cycle: lowest just after each landing, highest in the air between steps. */
+const runBob = (u: number) => -0.03 - 0.045 * Math.cos(((u - 0.14) % 0.5) / 0.5 * Math.PI * 2);
 
 function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   const root = new THREE.Group();
@@ -861,7 +907,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   const bone = (parent: THREE.Object3D, x: number, y: number, z = 0) => { const b = new THREE.Bone(); b.position.set(x, y, z); parent.add(b); return b; };
   const hips = bone(body, 0, 0.95);
   const torso = bone(hips, 0, 0);
-  const head = bone(torso, 0, 1.01);
+  const head = bone(torso, 0, 0.92);
   const aL = bone(torso, -0.31, 0.62), eL = bone(aL, 0, -0.32);
   const aR = bone(torso, 0.31, 0.62), eR = bone(aR, 0, -0.32);
   const lL = bone(hips, -0.13, -0.06), kL = bone(lL, 0, -0.44);
@@ -870,10 +916,11 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   aL.rotation.z = -0.45; aR.rotation.z = 0.45;
   root.updateMatrixWorld(true);
   const at = (o: THREE.Object3D, y = 0) => o.localToWorld(new THREE.Vector3(0, y, 0));
+  const female = r.id === 0 ? !!w.race.o.youFemale : FEMALE.has(r.id);
   const geo = bodyGeometry({
     hips: at(hips), head: at(head), shoulderL: at(aL), shoulderR: at(aR), elbowL: at(eL), elbowR: at(eR), handL: at(eL, -0.3), handR: at(eR, -0.3),
     hipL: at(lL), hipR: at(lR), kneeL: at(kL), kneeR: at(kR), ankleL: at(kL, -0.41), ankleR: at(kR, -0.41),
-  });
+  }, female);
   const skinC = SKINS[r.id % SKINS.length];
   const pantsC = ["#2f3b52", "#3d5a80", "#4a4e69", "#1f2933", "#5c4033", "#2b4c3f", "#3a3f58", "#6b4f3a"][r.id % 8];
   const mesh = new THREE.SkinnedMesh(coloredBody(geo, skinC, r.color, pantsC), w.mat("skinbody", () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62 })));
@@ -882,53 +929,57 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   body.add(mesh);
   mesh.bind(new THREE.Skeleton([hips, torso, head, aL, eL, aR, eR, lL, kL, lR, kR]));
   aL.rotation.z = 0; aR.rotation.z = 0;
-  const skin = w.std(skinC, 0.55);
+  const hoodC = new THREE.Color(r.color);
+  const hoodDark = w.std(hoodC.clone().multiplyScalar(0.78).getStyle(), 0.75);
   const hairC = ["#3b2a22", "#1c1410", "#5a3220", "#2a1a12", "#7a4a26", "#141414", "#4a2d1c", "#b0703a"][r.id % 8];
   const hair = w.std(hairC, 0.7);
-  // face: eyes with a highlight, brows
+  // the face and hair, sized to the head (adult proportions: a smaller head than before)
+  const face = new THREE.Group(); face.scale.setScalar(female ? 0.79 : 0.82); head.add(face);
   for (const sx of [-1, 1]) {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.034, 12, 10), w.std("#1b1b1f", 0.3)); eye.scale.set(0.85, 1.15, 0.6); eye.position.set(sx * 0.085, 0.02, -0.236); head.add(eye);
-    const hl = new THREE.Mesh(new THREE.SphereGeometry(0.011, 8, 6), w.std("#ffffff", 0.2)); hl.position.set(sx * 0.085 - 0.008, 0.033, -0.256); head.add(hl);
-    const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.012, 0.045, 3, 6), hair); brow.rotation.z = Math.PI / 2 + sx * 0.12; brow.position.set(sx * 0.085, 0.085, -0.236); head.add(brow);
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.03, 12, 10), w.std("#1b1b1f", 0.3)); eye.scale.set(0.85, 1.15, 0.6); eye.position.set(sx * 0.085, 0.02, -0.236); face.add(eye);
+    const hl = new THREE.Mesh(new THREE.SphereGeometry(0.01, 8, 6), w.std("#ffffff", 0.2)); hl.position.set(sx * 0.085 - 0.008, 0.033, -0.254); face.add(hl);
+    const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.011, 0.05, 3, 6), hair); brow.rotation.z = Math.PI / 2 + sx * (female ? 0.2 : 0.08); brow.position.set(sx * 0.087, 0.088, -0.234); face.add(brow);
+    if (female) { const lash = new THREE.Mesh(new THREE.CapsuleGeometry(0.006, 0.03, 3, 6), w.std("#1b1b1f", 0.4)); lash.rotation.z = Math.PI / 2 - sx * 0.35; lash.position.set(sx * 0.11, 0.045, -0.236); face.add(lash); }
   }
-  // hair: a cap over the top and back of the head, clear of the skin (no flicker where they meet)
-  const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.262, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.51), hair);
-  hairCap.rotation.x = 0.56; hairCap.position.set(0, 0.012, 0.01); hairCap.castShadow = true; head.add(hairCap);
-  // headwear sits on the hair with a gap, so the two never fight for the same pixels
-  const hat = HATS[r.id % 4];
-  const hatm = w.std(["#1d5470", "#ffd166", "#ff6b2c", "#ffffff", "#ef476f"][r.id % 5], 0.55);
-  if (hat === "cap") {
-    const c = new THREE.Mesh(new THREE.SphereGeometry(0.285, 28, 14, 0, Math.PI * 2, 0, Math.PI * 0.5), hatm); c.position.y = 0.03; c.scale.y = 0.85; head.add(c);
-    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.025, 20, 1, false, -Math.PI / 2, Math.PI), hatm); brim.position.set(0, 0.045, -0.2); brim.scale.set(1.1, 1, 1.0); brim.rotation.x = -0.12; head.add(brim);
-    const btn = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), hatm); btn.position.y = 0.275; head.add(btn);
+  const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.007, 6, 12, Math.PI), w.std("#7a3a32", 0.5)); mouth.rotation.z = Math.PI; mouth.position.set(0, -0.085, -0.236); face.add(mouth);
+  const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.262, 32, 20, 0, Math.PI * 2, 0, Math.PI * (female ? 0.56 : 0.51)), hair);
+  hairCap.rotation.x = female ? 0.45 : 0.56; hairCap.position.set(0, 0.012, 0.01); hairCap.castShadow = true; face.add(hairCap);
+  const style = (female ? HAIR_F : HAIR_M)[r.id % 4];
+  const hatm = w.std(["#1d5470", "#ffd166", "#ff6b2c", "#ffffff", "#ef476f", "#2b2d42", "#06d6a0", "#8338ec"][r.id % 8], 0.55);
+  if (style === "short") { const q = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 8), hair); q.position.set(0.05, 0.2, -0.17); q.scale.set(1.4, 0.55, 0.9); face.add(q); }
+  if (style === "cap") {
+    const c = new THREE.Mesh(new THREE.SphereGeometry(0.285, 28, 14, 0, Math.PI * 2, 0, Math.PI * 0.5), hatm); c.position.y = 0.03; c.scale.y = 0.85; face.add(c);
+    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.025, 20, 1, false, -Math.PI / 2, Math.PI), hatm); brim.position.set(0, 0.045, -0.2); brim.scale.set(1.1, 1, 1.0); brim.rotation.x = -0.12; face.add(brim);
   }
-  if (hat === "beanie") {
-    const c = new THREE.Mesh(new THREE.SphereGeometry(0.29, 28, 14, 0, Math.PI * 2, 0, Math.PI * 0.52), hatm); c.position.y = 0.02; head.add(c);
-    const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.278, 0.045, 10, 32), hatm); cuff.rotation.x = Math.PI / 2; cuff.position.y = 0.03; head.add(cuff);
-    const pom = new THREE.Mesh(new THREE.IcosahedronGeometry(0.075, 2), w.std("#ffffff", 0.9)); pom.position.y = 0.33; head.add(pom);
+  if (style === "beanie") {
+    const c = new THREE.Mesh(new THREE.SphereGeometry(0.29, 28, 14, 0, Math.PI * 2, 0, Math.PI * 0.52), hatm); c.position.y = 0.02; face.add(c);
+    const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.278, 0.045, 10, 32), hatm); cuff.rotation.x = Math.PI / 2; cuff.position.y = 0.03; face.add(cuff);
   }
-  if (hat === "band") { const b = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.032, 10, 32), hatm); b.rotation.x = Math.PI / 2 - 0.25; b.position.set(0, 0.07, 0.01); head.add(b); }
-  if (hat === "buns") for (const s of [-1, 1]) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.105, 16, 12), hair); b.position.set(s * 0.17, 0.24, 0.03); head.add(b); }
-  // clothes: a collar, a belt, the backpack with straps, trainers
-  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.028, 8, 20), w.std(new THREE.Color(r.color).multiplyScalar(0.8).getStyle(), 0.6));
-  collar.rotation.x = Math.PI / 2; collar.position.set(0, 0.63, 0.005); torso.add(collar);
-  const belt = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.024, 6, 28), w.std("#2a2522", 0.5)); belt.rotation.x = Math.PI / 2; belt.scale.set(1.12, 0.8, 1); belt.position.y = 0.065; hips.add(belt);
-  const packc = w.std(["#1d5470", "#ffd166", "#ffcf5a", "#0e6f78", "#ffffff", "#ef476f", "#ff6b2c", "#7fe7ff"][r.id % 8], 0.5);
-  const pack = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.2, 8, 16), packc); pack.position.set(0, 0.4, 0.24); pack.scale.set(1.2, 1, 0.62); pack.castShadow = true; torso.add(pack);
-  const pocket = new THREE.Mesh(new THREE.CapsuleGeometry(0.08, 0.06, 6, 12), packc); pocket.position.set(0, 0.3, 0.335); pocket.scale.set(1.3, 1, 0.5); torso.add(pocket);
+  let tail: THREE.Mesh | null = null;
+  if (style === "ponytail") {
+    const tie = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), hatm); tie.position.set(0, 0.1, 0.26); face.add(tie);
+    tail = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.26, 6, 12), hair); tail.geometry.translate(0, -0.17, 0); tail.position.set(0, 0.1, 0.27); tail.rotation.x = 0.35; face.add(tail);
+  }
+  if (style === "bun") { const b = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), hair); b.position.set(0, 0.25, 0.12); face.add(b); }
+  // hoodie: the hood lying on the back of the neck, drawstrings, a kangaroo pocket, ribbed cuffs and hem
+  const hood = new THREE.Mesh(new THREE.SphereGeometry(0.17, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.62), hoodDark);
+  hood.rotation.x = 2.0; hood.position.set(0, 0.55, 0.15); hood.scale.set(female ? 0.95 : 1.05, 0.62, 0.62); hood.castShadow = true; torso.add(hood);
+  const hoodRim = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.03, 8, 20), hoodDark); hoodRim.rotation.x = Math.PI / 2 - 0.25; hoodRim.position.set(0, 0.63, 0.0); hoodRim.scale.set(female ? 1.0 : 1.12, 1, 1); torso.add(hoodRim);
   for (const sx of [-1, 1]) {
-    const strap = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.022, 6, 16, Math.PI * 0.95), w.std("#2a2522", 0.6));
-    strap.rotation.set(0, Math.PI / 2, Math.PI * 0.53); strap.position.set(sx * 0.13, 0.5, 0.03); strap.scale.set(1, 1.05, 0.9); torso.add(strap);
+    const cord = new THREE.Mesh(new THREE.CapsuleGeometry(0.008, 0.14, 3, 6), w.std("#f2f2f2", 0.6)); cord.position.set(sx * 0.045, 0.52, -0.175); cord.rotation.x = -0.15; torso.add(cord);
   }
-  // sleeve cuffs where the shirt ends on the upper arm
-  for (const a of [aL, aR]) {
-    const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.02, 8, 18), collar.material); cuff.rotation.x = Math.PI / 2; cuff.position.y = -0.16; a.add(cuff);
+  const pocket = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 0.16, 6, 12), hoodDark); pocket.rotation.z = Math.PI / 2; pocket.position.set(0, 0.17, -0.168); pocket.scale.set(1, 1, 0.28); torso.add(pocket);
+  const hem = new THREE.Mesh(new THREE.TorusGeometry(female ? 0.178 : 0.2, 0.026, 8, 30), hoodDark); hem.rotation.x = Math.PI / 2; hem.scale.set(female ? 1.03 : 1.1, 0.82, 1); hem.position.y = 0.0; torso.add(hem);
+  for (const e of [eL, eR]) { const cf = new THREE.Mesh(new THREE.TorusGeometry(0.062, 0.02, 8, 18), hoodDark); cf.rotation.x = Math.PI / 2; cf.position.y = -0.27; e.add(cf); }
+  // joggers: ribbed ankle cuffs, then trainers
+  const pantsDark = w.std(new THREE.Color(pantsC).multiplyScalar(0.75).getStyle(), 0.8);
+  for (const k of [kL, kR]) {
+    const ac = new THREE.Mesh(new THREE.TorusGeometry(0.066, 0.022, 8, 18), pantsDark); ac.rotation.x = Math.PI / 2; ac.position.y = -0.37; k.add(ac);
   }
   for (const k of [kL, kR]) {
     const shoe = new THREE.Mesh(new THREE.CapsuleGeometry(0.08, 0.17, 6, 14), w.std("#f4f4f4", 0.55)); shoe.rotation.x = Math.PI / 2; shoe.position.set(0, -0.43, -0.06); shoe.scale.set(1.1, 1, 0.78); shoe.castShadow = true; k.add(shoe);
     const sole = new THREE.Mesh(new THREE.CapsuleGeometry(0.083, 0.17, 4, 12), w.std(r.color, 0.6)); sole.rotation.x = Math.PI / 2; sole.position.set(0, -0.475, -0.06); sole.scale.set(1.12, 1, 0.3); k.add(sole);
   }
-  void skin;
   // shield bubble and trap net
   const bubble = new THREE.Mesh(new THREE.IcosahedronGeometry(1.15, 1), new THREE.MeshStandardMaterial({ color: "#7fe7ff", emissive: "#33c9ff", emissiveIntensity: 0.5, transparent: true, opacity: 0.22, flatShading: true, depthWrite: false }));
   bubble.position.y = 1.05;
@@ -990,7 +1041,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       yaw += dy * Math.min(1, dt * 14);
       root.rotation.y = yaw;
       bubble.visible = r.shield > 0;
-      net.visible = r.trapped > 0;
+      net.visible = false; // the laundry itself shows the trap; the runner just wriggles
       const tAnim = r.anim ? race.t - r.anim.t : 99;
       const k = r.anim?.k;
       const moving = r.trapped <= 0 && r.speed > 0.5 && r.hold <= 0;
@@ -1000,14 +1051,15 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       const sideV = (r.x - lastX) / Math.max(dt, 1e-3);
       lastX = r.x;
       // defaults: running
-      // a real run, not a walk: both feet off the ground mid-stride (the body bobs twice a cycle), leaning in,
-      // the knee of the swinging leg folds right up, elbows bent at 90° and pumping
-      const cs = Math.cos(phase);
+      // the run cycle, from key poses (contact, down, push-off, flight) like a hand-animated sprint: the
+      // planted leg pushes back under the body, the other knee drives forward and up, the heel kicks to the
+      // seat, the body dips on landing and floats in the air, the arms pump from the shoulder, elbows at 90°
+      const u = (((phase / (Math.PI * 2)) % 1) + 1) % 1;
+      const L = runLeg(u), R = runLeg((u + 0.5) % 1);
       Object.assign(T, {
-        bx: -0.1, by: 0.07 * Math.abs(cs) - 0.04, bz: Math.max(-0.25, Math.min(0.25, -sideV * 0.04)), tx: -0.3,
-        lL: sn * 1.05 + 0.15, lR: -sn * 1.05 + 0.15,
-        kL: -(0.25 + Math.max(0, cs) * 1.9), kR: -(0.25 + Math.max(0, -cs) * 1.9),
-        aL: -sn * 1.1, aR: sn * 1.1, eL: 1.45 + Math.max(0, -sn) * 0.4, eR: 1.45 + Math.max(0, sn) * 0.4, azL: -0.12, azR: 0.12,
+        bx: -0.12, by: runBob(u), bz: Math.max(-0.25, Math.min(0.25, -sideV * 0.04)) + Math.sin(phase) * 0.04, tx: -0.32,
+        lL: L[0], kL: L[1], lR: R[0], kR: R[1],
+        aL: -R[0] * 1.05 - 0.05, aR: -L[0] * 1.05 - 0.05, eL: 1.55 + Math.max(0, R[0]) * 0.35, eR: 1.55 + Math.max(0, L[0]) * 0.35, azL: -0.14, azR: 0.14,
       });
       if (caught || r.mob > 0) {
         // pigeons all over you: hunched over, arms flapping over your head (still shuffling on when mobbed)
@@ -1119,7 +1171,9 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       const running = moving && !floppy && r.y <= 0.05 && !sliding && !r.anim?.k?.match(/push|elbow|lob|throw|shove/);
       const kS = floppy ? 70 : running ? 900 : 260, cS = 2 * Math.sqrt(kS) * (floppy ? 0.45 : 0.85);
       const n = dt > 1 / 50 ? 2 : 1, h = Math.min(dt, 1 / 30) / n;
-      for (let it = 0; it < n; it++)
+      // running follows the cycle exactly (springs would round it off into a jog); everything else stays springy
+      if (running) for (const key of Object.keys(J) as (keyof typeof J)[]) { J[key] += (T[key] - J[key]) * Math.min(1, dt * 22); Vj[key] = 0; }
+      else for (let it = 0; it < n; it++)
         for (const key of Object.keys(J) as (keyof typeof J)[]) {
           Vj[key] += (kS * (T[key] - J[key]) - cS * Vj[key]) * h;
           J[key] += Vj[key] * h;
@@ -1134,6 +1188,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       grabRing.visible = r.grabbedBy >= 0 || r.pushedBy >= 0;
       if (grabRing.visible) grabRing.scale.setScalar(1 + Math.abs(Math.sin(W.t * 10)) * 0.35);
       // the somersault turns more than once round: don't ease it, set it
+      if (tail) tail.rotation.x = 0.35 + (moving ? 0.35 + Math.sin(phase * 2) * 0.22 : 0);
       body.rotation.set(J.bx, 0, J.bz);
       body.position.y = J.by;
       torso.rotation.x = J.tx;

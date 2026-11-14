@@ -278,7 +278,7 @@ export class Course {
 }
 export const headingYaw = (h: Heading) => [0, -Math.PI / 2, Math.PI, Math.PI / 2][h];
 
-export type RaceOpts = { seed: number; runners: number; names: string[]; colors: string[]; youIndex: number; skills?: number[]; duos?: boolean };
+export type RaceOpts = { seed: number; runners: number; names: string[]; colors: string[]; youIndex: number; skills?: number[]; duos?: boolean; youFemale?: boolean };
 export type Feed = { t: number; text: string; color: string };
 
 export class Race {
@@ -594,7 +594,13 @@ export class Race {
   /** Sticky goo (your lane) or an ice patch (all lanes) dropped just behind you. */
   private drop(r: Runner, p: Power) {
     const goo = p === "sticky";
-    this.hazards.push({ kind: goo ? "goo" : "ice", sec: r.sec, d: Math.max(0, r.d - (goo ? 2.2 : 3.5)), len: goo ? 1.8 : 4.5, lane: goo ? r.lane : null, until: this.t + 25, by: r.id, born: this.t });
+    const s = this.course.sections[r.sec];
+    const d = Math.max(0, Math.min(s.len - (goo ? 1.8 : 4.5), r.d - (goo ? 2.2 : 3.5)));
+    const h = { kind: (goo ? "goo" : "ice") as Hazard["kind"], sec: r.sec, d, len: goo ? 1.8 : 4.5, lane: goo ? r.lane : null, until: this.t + 25, by: r.id, born: this.t };
+    // on a fork the two roofs are apart: ice covers only the roof you're on (each of its lanes), never the gap or the other branch
+    if (!goo && s.forkA !== undefined && d + h.len > s.forkA - 1 && d < s.forkB! + 1) {
+      for (const l of r.lane === -1 ? [-1] : [0, 1]) this.hazards.push({ ...h, lane: l });
+    } else this.hazards.push(h);
     r.anim = { k: "throw", t: this.t };
     this.log(`${r.name} dropped ${goo ? "sticky goo" : "an ice patch"}`, r.color);
   }

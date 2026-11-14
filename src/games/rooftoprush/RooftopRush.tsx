@@ -45,6 +45,7 @@ export default function RooftopRush() {
   const [count, setCount] = useState(3);
   const [runners, setRunners] = useState(6);
   const [duos, setDuos] = useState(false);
+  const [female, setFemale] = useState(false);
   const [hud, setHud] = useState<Hud | null>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
@@ -56,13 +57,13 @@ export default function RooftopRush() {
   const start = useCallback(() => {
     unlock();
     const seed = (Math.random() * 1e9) | 0;
-    const r = new Race({ seed, runners, names: NAMES.slice(0, runners), colors: COLORS.slice(0, runners), youIndex: 0, duos });
+    const r = new Race({ seed, runners, names: NAMES.slice(0, runners), colors: COLORS.slice(0, runners), youIndex: 0, duos, youFemale: female });
     race.current = r;
     world.current?.dispose();
     world.current = new World(canvas.current!, r, 0, /Mobi|Android/.test(navigator.userAgent) ? 0 : 1);
     setPhase("count");
     setCount(3);
-  }, [runners, duos]);
+  }, [runners, duos, female]);
 
   // own music while the game is open
   const [snd, setSnd] = useState({ sfx: false, music: false });
@@ -345,6 +346,11 @@ export default function RooftopRush() {
           <div className={s.chips}>
             <button type="button" className={!duos ? s.on : ""} onClick={() => setDuos(false)}>Solo</button>
             <button type="button" className={duos ? s.on : ""} onClick={() => { setDuos(true); if (runners % 2) setRunners(runners + 1); }}>Duos</button>
+          </div>
+          <div className={s.label}>Your runner</div>
+          <div className={s.chips}>
+            <button type="button" className={!female ? s.on : ""} onClick={() => setFemale(false)}>Man</button>
+            <button type="button" className={female ? s.on : ""} onClick={() => setFemale(true)}>Woman</button>
           </div>
           <div className={s.label}>Runners</div>
           <div className={s.chips}>
