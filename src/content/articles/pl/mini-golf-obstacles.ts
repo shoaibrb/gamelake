@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Przeszkody w minigolfie i sposoby na nie: zbocza, odbijacze, wiatraki, obrotowe drągi, wagoniki, piasek, żwir, woda, przepaście, mosty i skocznie.",
   published: "2026-11-14",
-  updated: "2026-11-14",
+  updated: "2026-11-15",
   answer:
     "Przeszkody w minigolfie dzielą się na kilka rodzin: **zbocza i rampy**, które przyspieszają albo hamują piłkę, **odbijacze i ściany**, od których się odbija, **rzeczy, które się obracają**, jak wiatraki i drągi, **rzeczy, które się ruszają**, jak pnie i wagoniki, **wolne podłoże**, jak piasek i żwir, oraz **pułapki**, jak woda i przepaście, które kosztują uderzenie. Na każdą jest prosty sposób: najpierw przyjrzyj się przeszkodzie, potem dobierz siłę.",
   sections: [
@@ -101,7 +101,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Pułapki to jedyne przeszkody, które kosztują uderzenie. W [Minigolfie](/pl/gry/minigolf/) na GameLake piłka, która wpadnie do stawu albo w przepaść, wraca tam, skąd uderzałeś, plus jedno uderzenie. Przepaście na Kanionowych Płaskowyżach nie mają bandy, więc piłka, która zboczy z linii, po prostu spada. Spadek na niższy poziom to co innego: nie ma kary, a grasz dalej tam, gdzie wyląduje piłka, co bywa skrótem albo długą drogą dookoła.",
+          text: "Pułapki to jedyne przeszkody, które kosztują uderzenie. W [Minigolfie](/pl/gry/minigolf/) na GameLake piłka, która wpadnie do dziury albo spadnie z pola, wraca tam, skąd uderzałeś, plus jedno uderzenie. Przepaście na Kanionowych Płaskowyżach nie mają bandy, więc piłka, która zboczy z linii, po prostu spada. Spadek na niższy poziom to co innego: nie ma kary, a grasz dalej tam, gdzie wyląduje piłka, co bywa skrótem albo długą drogą dookoła.",
         },
         {
           type: "diagrams",
@@ -157,7 +157,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Wszystkie przeszkody z tego poradnika znajdziesz w [Minigolfie](/pl/gry/minigolf/) na GameLake, za darmo w przeglądarce. Wybierz **Kanionowe Płaskowyże**: 9 dołków-łamigłówek na piętrowych płaskowyżach z czerwonej skały z uskokami, skoczniami, dziurami, obrotowymi belkami, wagonikami i odbijaczami, Neonowe Miasto z obrotowymi belkami albo Jezioro Lilii z wiatrakami, pustymi pniami i stawami. Naciśnij **Naucz mnie**, a Hops zaplanuje uderzenie z prawdziwą fizyką gry i narysuje je na polu.",
+          text: "Wszystkie przeszkody z tego poradnika znajdziesz w [Minigolfie](/pl/gry/minigolf/) na GameLake, za darmo w przeglądarce, na czterech polach 3D po 9 dołków. Wybierz **Kanionowe Płaskowyże**: dołki-łamigłówki na piętrowych płaskowyżach z czerwonej skały z uskokami, skoczniami, dziurami, obrotowymi belkami, wagonikami i odbijaczami, **Neonowe Miasto** z labiryntami, obrotowymi belkami i belkami laserowymi, **Park Żywopłotów** z labiryntami z żywopłotu, wiatrakami i kosiarkami albo **Mroźny Szczyt** ze zboczami, lodem, śnieżkami i bałwanami. Naciśnij **Naucz mnie**, a Hops zaplanuje uderzenie z prawdziwą fizyką gry i narysuje je na polu.",
         },
         {
           type: "p",

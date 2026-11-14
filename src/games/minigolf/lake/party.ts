@@ -480,7 +480,9 @@ function botTurn(p: Party, s: number) {
     b.botAt = p.tick + Math.round(0.8 * HZ);
     return;
   }
-  const c = bestShot(h, fieldOf(p, hIdx), b.x, b.y, p.tick, { angles: 48, powers: 9, jitter: 7, tries: 1 });
+  // hilly holes (many surface pieces) roll slower: search fewer putts so the table never stalls long on a bot's turn
+  const n = h.segs.length;
+  const c = bestShot(h, fieldOf(p, hIdx), b.x, b.y, p.tick, { angles: n > 12 ? 28 : n > 6 ? 36 : 48, powers: n > 12 ? 7 : n > 6 ? 8 : 9, jitter: 7, tries: 1 });
   const sk = p.skill[s];
   const a = (c.a + Math.round((rnd(p) * 2 - 1) * sk.aim) + ANG) % ANG;
   const pw = Math.max(1, Math.min(POW, Math.round(c.p * (1 + (rnd(p) * 2 - 1) * sk.pow))));

@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Les règles du mini-golf simplement : comment jouer, ce qu'est le par, comment compter les points, l'eau, la limite de coups, birdie, bogey et trou en un.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-15",
   answer:
     "Au mini-golf, il faut amener la balle du départ jusqu'au trou en un minimum de coups. Chaque trou a un **par**, le nombre de coups dont un bon joueur a besoin (souvent 2 ou 3). Comptez chaque coup, ajoutez **un coup de pénalité** si la balle tombe dans l'eau, et après tous les trous, **le total le plus bas gagne**.",
   sections: [
@@ -36,10 +36,10 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 3, shots: [{ angle: 90, power: 87 }] },
-          alt: "Le trou 3 du parcours Lac aux Nénuphars vu du dessus : deux greens ronds bordés de crème, reliés par un étroit pont de planches au-dessus de l'eau bleue, avec une caisse ? orange sur le pont. Le départ est en bas et le trou au drapeau rouge en haut. Une ligne pointillée vert citron part tout droit de la balle sur le départ, traverse le pont et entre dans le trou.",
+          diagram: { kind: "lakegolf", course: "garden", hole: 2, shots: [{ angle: 89, power: 78 }] },
+          alt: "Trou 2 du Parc des Haies, Porte du moulin, vu du dessus : une pelouse rayée coupée au milieu par une haie avec une porte de moulin rouge en son centre, des massifs de fleurs roses de chaque côté du trou et quelques butoirs. Le départ est en bas et le trou avec le drapeau rouge en haut. Une ligne pointillée vert citron va tout droit de la balle au départ, passe la porte et entre dans le trou.",
           caption:
-            "Trou 3, Pont de planches : départ en bas, trou en haut. Un putt droit avec la bonne force traverse le pont (et la caisse ?) pour un trou en un.",
+            "Trou 2, Porte du moulin : départ en bas, trou en haut. Un putt droit avec la bonne force passe la porte pendant qu'elle est ouverte : trou en un.",
         },
       ],
     },
@@ -70,7 +70,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Sur GameLake, chaque par a été fixé par un programme qui joue le trou avec la vraie physique du jeu : le par est le plus petit nombre de coups avec des putts qui marchent encore quand la visée ou la force sont un peu à côté, pas un coup de chance sur mille. Les 9 premiers trous du Lac aux Nénuphars font par 19, les 18 trous par 42.",
+          text: "Sur GameLake, chaque par a été fixé par un vérificateur qui joue le trou avec la vraie physique du jeu : le par est le plus petit nombre de coups avec des putts qui marchent encore quand la visée ou la force sont un peu à côté, pas un coup de chance sur mille. Les 9 trous du Parc des Haies font par 29.",
         },
       ],
     },
@@ -84,13 +84,9 @@ const article: TranslatedArticle = {
         {
           type: "table",
           head: ["Trou", "1", "2", "3", "4", "5", "6", "7", "8", "9", "Total"],
-          rows: [
-            ["Par", "2", "2", "2", "3", "2", "2", "2", "2", "2", "19"],
-            ["Ana", "2", "3", "1", "3", "2", "2", "2", "2", "3", "20"],
-            ["Ben", "3", "2", "2", "4", "1", "3", "2", "2", "2", "21"],
-          ],
+          rows: [["Par", "3", "2", "4", "3", "3", "3", "4", "3", "4", "29"], ["Ana", "3", "2", "4", "3", "3", "2", "4", "3", "5", "29"], ["Ben", "4", "1", "4", "3", "4", "3", "5", "3", "4", "31"]],
           caption:
-            "Une carte remplie pour les 9 premiers trous du Lac aux Nénuphars. Ana gagne avec 20, un au-dessus du par, malgré le trou en un de Ben au trou 5.",
+            "Une carte remplie pour le Parc des Haies. Ana gagne avec 29, pile le par, alors que Ben a fait un trou en un au trou 2.",
         },
         {
           type: "p",
@@ -107,24 +103,17 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "lakegolf",
-            hole: 9,
-            shots: [
-              { angle: 87, power: 88 },
-              { angle: 84, power: 80, tone: "bad" },
-            ],
-          },
-          alt: "Le trou 9 du Lac aux Nénuphars vu du dessus : un large green avec trois mares rondes et une caisse ? à gauche. Deux lignes pointillées partent du départ. La vert citron passe entre les mares jusqu'au trou en haut. L'orange part un peu plus à droite et finit dans la mare du milieu, marquée d'un anneau orange.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 3, shots: [{ angle: 0, power: 95 }, { angle: 3, power: 90, tone: "bad" }] },
+          alt: "Trou 3 des Mesas du Canyon, Arches jumelles, vu du dessus : un large green avec un grand nid-de-poule sombre au milieu, une passerelle en planches par-dessus, de petits nids-de-poule dans les coins et un tourniquet devant le trou à droite. Deux lignes pointillées partent du départ à gauche. La vert citron suit la passerelle et s'arrête de l'autre côté. L'orange part un peu plus haut, glisse du bord de la passerelle et finit dans le nid-de-poule, marquée d'un anneau orange.",
           caption:
-            "Trou 9, Mare aux nénuphars. Le putt vert passe entre les mares et tombe. Visé un poil plus à droite, l'orange finit dans l'eau : c'est le putt plus un coup de pénalité, à rejouer depuis le départ.",
+            "Trou 3, Arches jumelles. Le putt vert citron reste sur la passerelle. Visé quelques degrés à côté, l'orange tombe dans le nid-de-poule, qui compte comme l'eau : le putt plus un coup de pénalité, rejoué depuis l'endroit où vous avez putté.",
         },
         {
           type: "ul",
           items: [
             "**Eau :** +1 coup, rejouez depuis l'endroit où vous avez tiré.",
             "**Limite de coups :** la plupart des parcours fixent un maximum par trou, souvent 6. Sur GameLake, Hops ramasse la balle après 8 coups en Facile, Moyen et au Quotidien, et après 6 en Difficile, et c'est ce nombre qui compte pour le trou.",
-            "**Obstacles mobiles :** si une pale de moulin ou un tronc qui glisse renvoie votre balle, pas de pénalité. Vous la rejouez là où elle s'arrête.",
+            "**Obstacles mobiles :** si un moulin, un tourniquet, une tondeuse ou une boule de neige pousse votre balle, il n'y a pas de pénalité. Vous jouez simplement d'où elle s'arrête.",
           ],
         },
       ],
@@ -147,29 +136,29 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Le [Mini-golf](/fr/jeux/mini-golf/) de GameLake est un parcours en 3D appelé **Lac aux Nénuphars** : 18 trous à la suite au-dessus d'un lac, sur des greens, des ponts de bois et des pontons. Quand vous rentrez la balle, le trou suivant est juste là et la caméra glisse jusqu'à lui. Chaque nouveau trou commence par une vue d'ensemble, puis la caméra descend jusqu'à votre balle. Les règles sont les mêmes : le moins de coups gagne, l'eau coûte un coup et chaque trou a un par.",
+          text: "Le [Mini-golf](/fr/jeux/mini-golf/) de GameLake est en 3D et compte quatre parcours de 9 trous : le **Parc des Haies** (pelouses de jardin et labyrinthes de haies), **Ville Néon** (labyrinthes au-dessus d'une ville la nuit), les **Mesas du Canyon** (trous casse-tête en roche rouge qui descendent par marches) et le **Pic Gelé** (collines enneigées). Choisissez-en un avec le bouton Parcours sous le jeu. Quand la balle tombe, la caméra glisse vers le trou suivant ; chaque trou s'ouvre sur une vue d'ensemble, puis la caméra descend jusqu'à votre balle. Les règles sont les mêmes : le moins de coups gagne, les nids-de-poule et les chutes coûtent un coup, et chaque trou a son par.",
         },
         {
           type: "ul",
           items: [
             "**Jouer :** tirez en arrière depuis votre balle, comme un lance-pierre. Plus vous tirez, plus le putt est fort ; lâchez pour jouer. Sur ordinateur, les flèches visent et règlent la force, et Espace tire.",
             "**Caméra :** glissez n'importe où ailleurs pour tourner la caméra, et pincez (ou utilisez la molette) pour zoomer. 🔭 regarde plus loin, vers le trou suivant, et ⟲ ramène la caméra sur votre balle.",
-            "**Facile**, ce sont les 9 premiers trous (1 à 9), et à la fin vous pouvez continuer avec les trous 10 à 18. **Moyen**, les 18 trous. **Difficile**, les 18 trous, et la balle est ramassée après 6 coups au lieu de 8. En Facile, des points montrent aussi où la balle va rouler et les trous l'attirent de plus loin. En Facile et Moyen, la couleur de la flèche indique la force (vert pour un petit coup, jaune moyen, rouge à fond) ; en Difficile elle est blanche, et les moulins et rondins vont plus vite.",
-            "**Quotidien :** six trous à la suite du parcours, les mêmes pour tout le monde chaque jour, pour comparer les scores.",
-            "**Fête :** choisissez En ligne et partagez le lien pour jouer le même trou avec jusqu'à 8 joueurs à la fois, avec un temps par trou (Hops prend les places libres), ou Fête avec Hops pour le même jeu hors ligne. Les balles se cognent et les boîtes ? ajoutent des coups bas : Gel, Rafale, Brouillard et Échange.",
+            "**Facile, Moyen et Difficile** se jouent sur les 9 trous. En Facile, des points montrent où la balle va rouler et les trous l'attirent de plus loin. En Facile et en Moyen, la couleur de la flèche indique la force (vert doux, jaune moyen, rouge à fond) ; en Difficile elle est blanche, les moulins et obstacles mobiles vont plus vite et la balle est ramassée après 6 coups au lieu de 8.",
+            "**Quotidien :** six trous du Parc des Haies, les mêmes pour tout le monde chaque jour, pour comparer les scores.",
+            "**Partie :** choisissez En ligne et partagez le lien pour jouer le même trou à 8 maximum en même temps sur n'importe quel parcours, avec un chrono à chaque trou (Hops prend les places libres), ou Partie contre Hops pour jouer la même chose hors ligne. Les balles se cognent et les caisses ? ajoutent des sabotages : Gel, Rafale, Brouillard, Échange, Boue et Mini trou.",
             "**Apprends-moi :** Hops prépare un putt avec la vraie physique, trace la ligne sur le parcours et l'explique. Les parties où Apprends-moi a aidé comptent comme entraînement.",
           ],
         },
         {
           type: "p",
-          text: "Les trous amènent une idée à la fois : d'abord des ponts et des virages, puis des butoirs, des collines, du sable, un moulin, un tronc creux, des mares, des accélérateurs qui font monter la balle, deux moulins décalés, des planches mouillées qui glissent et des troncs qui coulissent. Certains trous ont une **caisse ?** : passez dedans pour gagner un objet (votre sac en contient trois). La **Balle fantôme** traverse butoirs, moulins et troncs pendant un putt, le **Trou aimant** attire la balle de plus loin, la **Balle collante** ignore les pentes et s'arrête plus vite, et le **Mulligan** vous laisse rejouer votre dernier putt. Touchez un objet pour l'activer pour le putt suivant.",
+          text: "Chaque parcours a ses pièges : labyrinthes de haies, portes de moulin, tondeuses et massifs de fleurs au Parc des Haies ; barres qui tournent, barres laser qui coulissent, accélérateurs et gelée lente à Ville Néon ; chutes d'une marche, tremplins, nids-de-poule, wagonnets et rochers qui dévalent aux Mesas du Canyon ; pentes, glace, congères, boules de neige qui roulent et bonshommes de neige qui marchent au Pic Gelé. Certains trous ont une **caisse ?** : passez dedans pour gagner un objet (votre sac en contient trois). La **Balle fantôme** traverse butoirs, moulins et obstacles mobiles pendant un putt, le **Trou aimant** attire la balle de plus loin, la **Balle collante** s'arrête plus tôt, et le **Mulligan** vous laisse rejouer votre dernier putt. Touchez un objet pour l'activer pour le putt suivant.",
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 8, shots: [{ angle: 104, power: 85 }] },
-          alt: "Le trou 8 du Lac aux Nénuphars vu du dessus : un green en U avec de l'eau au milieu, le départ en bas de la branche gauche et le trou en bas de la branche droite. Une courte piste à gauche se termine par l'entrée sombre d'un tronc creux. Une ligne pointillée vert citron va du départ au tronc, un arc pointillé montre le passage à l'intérieur, et la balle ressort par le tronc de sortie sur la branche droite, puis roule jusqu'à un anneau vert juste au-dessus du trou.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 180, power: 82 }] },
+          alt: "Trou 6 des Mesas du Canyon, Saut de mesa, vu du dessus : un green coupé en deux par un canyon profond, avec une passerelle étroite en haut et un tremplin au milieu tourné vers l'autre rive. Le départ est à droite avec un accélérateur devant, le trou à gauche. Une ligne pointillée vert citron passe l'accélérateur et le tremplin, franchit le canyon en l'air et roule jusqu'au trou.",
           caption:
-            "Trou 8, Tunnel du tronc. Au lieu de faire tout le tour du U, un putt à pleine puissance dans le tronc creux de gauche fait ressortir la balle de l'autre côté, à une petite touche du trou.",
+            "Trou 6, Saut de mesa. Plutôt que la passerelle étroite, un putt appuyé sur l'accélérateur et le tremplin survole le canyon et roule dans le trou.",
         },
         {
           type: "p",
@@ -185,7 +174,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Qu'est-ce que le par au mini-golf ?",
-      "Le par est le nombre de coups dont un bon joueur devrait avoir besoin sur un trou, souvent 2 ou 3 au mini-golf. Un coup sous le par, c'est un birdie ; un au-dessus, un bogey. Sur le Lac aux Nénuphars de GameLake, les 9 premiers trous font par 19 et les 18 trous par 42.",
+      "Le par est le nombre de coups dont un bon joueur devrait avoir besoin pour un trou, en général de 2 à 4 au mini-golf. Un sous le par est un birdie, un au-dessus un bogey. Sur le Parc des Haies de GameLake, les 9 trous font par 29.",
     ],
     [
       "Y a-t-il un nombre maximum de coups au mini-golf ?",
@@ -201,7 +190,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Combien de trous a un parcours de mini-golf ?",
-      "La plupart des parcours ont 18 trous, les plus petits 9. Le Lac aux Nénuphars de GameLake en a 18 : Facile joue les 9 premiers, Moyen et Difficile les 18, et le Quotidien, c'est six trous à la suite.",
+      "La plupart des parcours ont 18 trous, les plus petits 9. GameLake propose quatre parcours 3D de 9 trous (Parc des Haies, Ville Néon, Mesas du Canyon et Pic Gelé), et le Quotidien enchaîne six trous.",
     ],
   ],
   related: [

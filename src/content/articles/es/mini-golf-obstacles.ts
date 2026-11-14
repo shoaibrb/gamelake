@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Todos los obstáculos de minigolf y cómo pasarlos: cuestas, topes, molinos, aspas, vagonetas, arena, grava, agua, precipicios, puentes y saltos.",
   published: "2026-11-14",
-  updated: "2026-11-14",
+  updated: "2026-11-15",
   answer:
     "Los obstáculos de minigolf se agrupan en pocas familias: **cuestas y rampas** que aceleran o frenan la bola, **topes y paredes** que la hacen rebotar, **cosas que giran** como molinos y aspas, **cosas que se mueven** como troncos y vagonetas, **suelo lento** como arena y grava, y **peligros** como el agua y los precipicios, que cuestan un golpe. Cada uno tiene una respuesta sencilla: obsérvalo primero y luego elige la fuerza.",
   sections: [
@@ -101,7 +101,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Los peligros son los únicos obstáculos que cuestan un golpe. En el [Minigolf](/es/juegos/minigolf/) de GameLake, una bola que cae a un estanque o a un precipicio vuelve a donde golpeaste, con un golpe más. Los precipicios de Mesetas del Cañón no tienen barandilla, así que una bola que se desvía simplemente cae. Caer a un nivel más bajo es distinto: no hay penalización y sigues jugando desde donde cae la bola, que puede ser un atajo o un camino largo.",
+          text: "Los peligros son los únicos obstáculos que cuestan un golpe. En el [Minigolf](/es/juegos/minigolf/) de GameLake, una bola que cae a un bache o fuera del recorrido vuelve a donde golpeaste, con un golpe más. Los precipicios de Mesetas del Cañón no tienen barandilla, así que una bola que se desvía simplemente cae. Caer a un nivel más bajo es distinto: no hay penalización y sigues jugando desde donde cae la bola, que puede ser un atajo o un camino largo.",
         },
         {
           type: "diagrams",
@@ -157,7 +157,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Todos los obstáculos de esta guía están en el [Minigolf](/es/juegos/minigolf/) de GameLake, gratis en tu navegador. Elige **Mesetas del Cañón** para jugar 9 hoyos de ingenio sobre mesetas de roca roja a varias alturas, con caídas, saltos, baches, aspas, vagonetas y topes; Ciudad Neón para las barras giratorias, o el Lago de los Nenúfares para molinos, troncos huecos y estanques. Pulsa **Enséñame** y Hops planea un golpe con la física real y lo dibuja en el campo.",
+          text: "Todos los obstáculos de esta guía están en el [Minigolf](/es/juegos/minigolf/) de GameLake, gratis en tu navegador, repartidos en cuatro recorridos en 3D de 9 hoyos. Elige **Mesetas del Cañón** para hoyos de ingenio en mesetas de roca roja con caídas, saltos, baches, aspas, vagonetas y topes, **Ciudad Neón** para laberintos con aspas y barras láser, el **Parque de los Setos** para laberintos de setos, molinos y cortacéspedes, o **Pico Helado** para pendientes, hielo, bolas de nieve y muñecos de nieve. Pulsa **Enséñame** y Hops planea un golpe con la física real y lo dibuja en el recorrido.",
         },
         {
           type: "p",

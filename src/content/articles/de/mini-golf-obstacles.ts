@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Alle Minigolf-Hindernisse und wie du sie schaffst: Hänge, Bumper, Windmühlen, Drehkreuze, Loren, Sand, Kies, Wasser, Abgründe, Brücken und Schanzen.",
   published: "2026-11-14",
-  updated: "2026-11-14",
+  updated: "2026-11-15",
   answer:
     "Minigolf-Hindernisse lassen sich in wenige Gruppen teilen: **Hänge und Rampen**, die den Ball schneller oder langsamer machen, **Bumper und Wände**, an denen er abprallt, **Drehendes** wie Windmühlen und Drehkreuze, **Bewegliches** wie rutschende Stämme und Loren, **langsamer Boden** wie Sand und Kies, und **Gefahren** wie Wasser und Abgründe, die einen Schlag kosten. Für jedes gibt es eine einfache Antwort: erst beobachten, dann die Kraft wählen.",
   sections: [
@@ -101,7 +101,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Gefahren sind die einzigen Hindernisse, die einen Schlag kosten. Bei [Minigolf](/de/spiele/minigolf-spielen/) auf GameLake kommt ein Ball aus dem Teich oder einem Abgrund dorthin zurück, wo du geschlagen hast, plus ein Schlag. Die Abgründe auf den Canyon-Tafelbergen haben keine Bande, ein Ball, der von der Linie abkommt, fällt einfach hinein. Ein Absturz auf eine tiefere Ebene ist etwas anderes: Er kostet nichts, und du spielst dort weiter, wo der Ball liegt, mal eine Abkürzung, mal ein langer Umweg.",
+          text: "Gefahren sind die einzigen Hindernisse, die einen Schlag kosten. Bei [Minigolf](/de/spiele/minigolf-spielen/) auf GameLake kommt ein Ball, der in ein Schlagloch oder von der Bahn fällt, dorthin zurück, wo du geschlagen hast, plus ein Schlag. Die Abgründe auf den Canyon-Tafelbergen haben keine Bande, ein Ball, der von der Linie abkommt, fällt einfach hinein. Ein Absturz auf eine tiefere Ebene ist etwas anderes: Er kostet nichts, und du spielst dort weiter, wo der Ball liegt, mal eine Abkürzung, mal ein langer Umweg.",
         },
         {
           type: "diagrams",
@@ -157,7 +157,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Alle Hindernisse aus diesem Ratgeber findest du in [Minigolf](/de/spiele/minigolf-spielen/) auf GameLake, kostenlos im Browser. Wähl die **Canyon-Tafelberge** für 9 Rätsel-Bahnen auf gestaffelten roten Tafelbergen mit Abstürzen, Schanzen, Schlaglöchern, Drehbalken, Loren und Bumpern, Neonstadt für Drehbalken, oder den Seerosensee für Windmühlen, hohle Stämme und Teiche. Drück auf **Zeig's mir**, und Hops plant einen Putt mit der echten Physik und zeichnet ihn auf die Bahn.",
+          text: "Alle Hindernisse aus diesem Ratgeber findest du in [Minigolf](/de/spiele/minigolf-spielen/) auf GameLake, kostenlos im Browser, auf vier 3D-Plätzen mit je 9 Bahnen. Wähl die **Canyon-Tafelberge** für Rätsel-Bahnen auf gestaffelten roten Tafelbergen mit Abstürzen, Schanzen, Schlaglöchern, Drehbalken, Loren und Bumpern, **Neonstadt** für Labyrinthe mit Drehbalken und Laserbalken, den **Heckenpark** für Heckenlabyrinthe, Windmühlen und Rasenmäher oder den **Frostgipfel** für Hänge, Eis, Schneebälle und Schneemänner. Drück auf **Zeig's mir**, und Hops plant einen Putt mit der echten Physik und zeichnet ihn auf die Bahn.",
         },
         {
           type: "p",

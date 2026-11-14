@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Todos os obstáculos de mini golf e como vencê-los: rampas, bate-bate, moinhos, pás, vagonetes, areia, cascalho, água, precipícios, pontes e saltos.",
   published: "2026-11-14",
-  updated: "2026-11-14",
+  updated: "2026-11-15",
   answer:
     "Os obstáculos de mini golf se dividem em poucas famílias: **ladeiras e rampas** que aceleram ou freiam a bola, **bate-bates e paredes** que a fazem quicar, **coisas que giram** como moinhos e pás, **coisas que se movem** como troncos e vagonetes, **chão lento** como areia e cascalho, e **perigos** como água e precipícios, que custam uma tacada. Cada um tem uma resposta simples: observe primeiro e depois escolha a força.",
   sections: [
@@ -101,7 +101,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Os perigos são os únicos obstáculos que custam uma tacada. No [Mini Golf](/pt/jogos/mini-golf/) do GameLake, uma bola que cai num lago ou num precipício volta para onde você tacou, mais uma tacada. Os precipícios das Mesas do Cânion não têm grade, então uma bola que sai da linha simplesmente cai. Cair para um nível mais baixo é diferente: não tem penalidade, e você continua jogando de onde a bola parar, o que pode ser um atalho ou um caminho longo.",
+          text: "Os perigos são os únicos obstáculos que custam uma tacada. No [Mini Golf](/pt/jogos/mini-golf/) do GameLake, uma bola que cai num buraco ou para fora do percurso volta para onde você tacou, mais uma tacada. Os precipícios das Mesas do Cânion não têm grade, então uma bola que sai da linha simplesmente cai. Cair para um nível mais baixo é diferente: não tem penalidade, e você continua jogando de onde a bola parar, o que pode ser um atalho ou um caminho longo.",
         },
         {
           type: "diagrams",
@@ -157,7 +157,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Todos os obstáculos deste guia estão no [Mini Golf](/pt/jogos/mini-golf/) do GameLake, grátis no navegador. Escolha **Mesas do Cânion** para 9 buracos de quebra-cabeça em mesas de rocha vermelha em vários níveis, com quedas, saltos, buracos, hélices, vagonetes e batentes; a Cidade Neon para as barras giratórias, ou o Lago das Vitórias-régias para moinhos, troncos ocos e lagos. Toque em **Me ensina** e o Hops planeja uma tacada com a física real e desenha no campo.",
+          text: "Todos os obstáculos deste guia estão no [Mini Golf](/pt/jogos/mini-golf/) do GameLake, grátis no navegador, em quatro percursos 3D de 9 buracos. Escolha as **Mesas do Cânion** para buracos de quebra-cabeça em mesas de rocha vermelha com quedas, saltos, buracos, hélices, vagonetes e batentes, a **Cidade Neon** para labirintos com hélices e barras laser, o **Parque das Sebes** para labirintos de sebes, moinhos e cortadores de grama, ou o **Pico Gelado** para ladeiras, gelo, bolas de neve e bonecos de neve. Toque em **Me ensina** e o Hops planeja uma tacada com a física real e a desenha no percurso.",
         },
         {
           type: "p",

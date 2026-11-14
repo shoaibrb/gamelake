@@ -8,7 +8,7 @@ const article: Article = {
   description:
     "Every kind of mini golf obstacle and how to get past it: slopes, bumpers, windmills, spinners, moving carts, sand, gravel, water, chasms, bridges, jumps.",
   published: "2026-11-14",
-  updated: "2026-11-14",
+  updated: "2026-11-15",
   answer:
     "Mini golf obstacles come in a few families: **slopes and ramps** that speed the ball up or slow it down, **bumpers and walls** that bounce it, **turning things** like windmills and spinners, **moving things** like sliding logs and carts, **slow ground** like sand and gravel, and **hazards** like water and drops that cost a stroke. Each one has a simple answer: read it first, then pick your speed.",
   sections: [
@@ -100,7 +100,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Hazards are the only obstacles that cost you a stroke. In GameLake's [Mini Golf](/games/mini-golf-game/), a ball in a pond or down a chasm goes back to where you putted from, plus one stroke. Chasms on Canyon Mesas have no rail round them, so a ball that drifts off line simply falls in. A drop to a lower level is different: there's no penalty, and you play on from wherever the ball lands, which can be a shortcut or a long way round.",
+          text: "Hazards are the only obstacles that cost you a stroke. In GameLake's [Mini Golf](/games/mini-golf-game/), a ball down a pothole or off the edge of the course goes back to where you putted from, plus one stroke. Chasms on Canyon Mesas have no rail round them, so a ball that drifts off line simply falls in. A drop to a lower level is different: there's no penalty, and you play on from wherever the ball lands, which can be a shortcut or a long way round.",
         },
         {
           type: "diagrams",
@@ -156,7 +156,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Every obstacle in this guide is on [Mini Golf](/games/mini-golf-game/) at GameLake, free in your browser. Pick **Canyon Mesas** for 9 puzzle holes on stacked red-rock mesas with drops, jumps, potholes, spinners, carts and bumpers, Neon City for spinners, or Lily Lake for windmills, hollow logs and ponds. Press **Teach me** and Hops plans a putt with the real physics and draws it on the course.",
+          text: "Every obstacle in this guide is on [Mini Golf](/games/mini-golf-game/) at GameLake, free in your browser, across four 3D courses of 9 holes. Pick **Canyon Mesas** for puzzle holes on stacked red-rock mesas with drops, jumps, potholes, spinners, carts and bumpers, **Neon City** for mazes with spinners and laser bars, **Hedgerow Park** for hedge mazes, windmills and mowers, or **Frost Peak** for slopes, ice, snowballs and snowmen. Press **Teach me** and Hops plans a putt with the real physics and draws it on the course.",
         },
         {
           type: "p",

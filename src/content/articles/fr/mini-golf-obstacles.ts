@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Tous les obstacles de mini-golf et comment les passer : pentes, bumpers, moulins, tourniquets, wagonnets, sable, gravier, eau, ravins, ponts et tremplins.",
   published: "2026-11-14",
-  updated: "2026-11-14",
+  updated: "2026-11-15",
   answer:
     "Les obstacles de mini-golf se rangent en quelques familles : les **pentes et rampes** qui accélèrent ou freinent la balle, les **bumpers et murs** qui la font rebondir, ce qui **tourne** comme les moulins et les tourniquets, ce qui **bouge** comme les troncs et les wagonnets, le **sol lent** comme le sable et le gravier, et les **dangers** comme l'eau et les ravins, qui coûtent un coup. Chacun a une réponse simple : observez d'abord, puis choisissez votre force.",
   sections: [
@@ -101,7 +101,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Les dangers sont les seuls obstacles qui coûtent un coup. Dans le [Mini-golf](/fr/jeux/mini-golf/) de GameLake, une balle tombée dans une mare ou dans un ravin revient là où vous avez joué, avec un coup de plus. Les ravins des Mesas du Canyon n'ont pas de bordure : une balle qui dévie tombe tout simplement. Tomber sur un niveau plus bas, c'est différent : pas de pénalité, vous rejouez là où la balle s'arrête, ce qui peut être un raccourci ou un long détour.",
+          text: "Les dangers sont les seuls obstacles qui coûtent un coup. Dans le [Mini-golf](/fr/jeux/mini-golf/) de GameLake, une balle tombée dans un nid-de-poule ou hors du parcours revient là où vous avez joué, avec un coup de plus. Les ravins des Mesas du Canyon n'ont pas de bordure : une balle qui dévie tombe tout simplement. Tomber sur un niveau plus bas, c'est différent : pas de pénalité, vous rejouez là où la balle s'arrête, ce qui peut être un raccourci ou un long détour.",
         },
         {
           type: "diagrams",
@@ -157,7 +157,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Tous les obstacles de ce guide sont dans le [Mini-golf](/fr/jeux/mini-golf/) de GameLake, gratuit dans votre navigateur. Choisissez **Mesas du Canyon** pour 9 trous casse-tête sur des mesas de roche rouge à plusieurs niveaux, avec chutes, tremplins, nids-de-poule, tourniquets, wagonnets et bumpers ; Ville Néon pour les barres qui tournent, ou le Lac aux Nénuphars pour les moulins, les troncs creux et les mares. Appuyez sur **Apprends-moi** et Hops prépare un coup avec la vraie physique et le dessine sur le parcours.",
+          text: "Tous les obstacles de ce guide sont dans le [Mini-golf](/fr/jeux/mini-golf/) de GameLake, gratuit dans votre navigateur, sur quatre parcours 3D de 9 trous. Choisissez les **Mesas du Canyon** pour des trous casse-tête sur des mesas de roche rouge avec chutes, tremplins, nids-de-poule, tourniquets, wagonnets et butoirs, **Ville Néon** pour des labyrinthes avec tourniquets et barres laser, le **Parc des Haies** pour des labyrinthes de haies, des moulins et des tondeuses, ou le **Pic Gelé** pour les pentes, la glace, les boules de neige et les bonshommes de neige. Appuyez sur **Apprends-moi** et Hops prépare un coup avec la vraie physique et le dessine sur le parcours.",
         },
         {
           type: "p",

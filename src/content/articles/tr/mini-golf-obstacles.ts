@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Tüm mini golf engelleri ve nasıl geçileceği: rampalar, tamponlar, yel değirmenleri, dönen kollar, vagonlar, kum, çakıl, su, uçurum, köprü ve atlamalar.",
   published: "2026-11-14",
-  updated: "2026-11-14",
+  updated: "2026-11-15",
   answer:
     "Mini golf engelleri birkaç gruba ayrılır: topu hızlandıran ya da yavaşlatan **yokuşlar ve rampalar**, topu sektiren **tamponlar ve duvarlar**, yel değirmenleri ve dönen kollar gibi **dönen şeyler**, kayan kütükler ve vagonlar gibi **hareket eden şeyler**, kum ve çakıl gibi **yavaş zemin**, ve bir vuruşa mal olan su ve uçurum gibi **tehlikeler**. Her birinin basit bir cevabı var: önce engeli izle, sonra gücünü seç.",
   sections: [
@@ -101,7 +101,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Tehlikeler, vuruşa mal olan tek engellerdir. GameLake'in [Mini Golf](/tr/oyunlar/mini-golf/) oyununda gölete ya da uçuruma düşen top vurduğun yere döner, artı bir vuruş. Kanyon Tepeleri'ndeki uçurumların korkuluğu yoktur, yani çizgiden kayan top düpedüz düşer. Alt kata düşmek farklıdır: ceza yoktur, top nereye düşerse oradan oynamaya devam edersin; bu bazen kestirme, bazen uzun bir yoldur.",
+          text: "Tehlikeler, vuruşa mal olan tek engellerdir. GameLake'in [Mini Golf](/tr/oyunlar/mini-golf/) oyununda çukura düşen ya da parkurdan çıkan top vurduğun yere döner, artı bir vuruş. Kanyon Tepeleri'ndeki uçurumların korkuluğu yoktur, yani çizgiden kayan top düpedüz düşer. Alt kata düşmek farklıdır: ceza yoktur, top nereye düşerse oradan oynamaya devam edersin; bu bazen kestirme, bazen uzun bir yoldur.",
         },
         {
           type: "diagrams",
@@ -157,7 +157,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Bu rehberdeki tüm engeller GameLake'in [Mini Golf](/tr/oyunlar/mini-golf/) oyununda, tarayıcında ücretsiz. **Kanyon Tepeleri**'ni seç: kat kat kızıl kaya tepelerde düşüşler, atlamalar, çukurlar, pervaneler, vagonlar ve tamponlarla dolu 9 bulmaca deliği. Dönen çubuklar için Neon Şehir'i, yel değirmenleri, içi boş kütükler ve göletler için Nilüfer Gölü'nü seç. **Öğret**'e bas, Hops gerçek fizikle bir vuruş planlayıp parkura çizsin.",
+          text: "Bu rehberdeki tüm engeller GameLake'in [Mini Golf](/tr/oyunlar/mini-golf/) oyununda, tarayıcında ücretsiz, 9 delikli dört 3D parkurda. Düşüşler, atlamalar, çukurlar, pervaneler, vagonlar ve tamponlarla kat kat kızıl kaya tepelerdeki bulmaca delikleri için **Kanyon Tepeleri**'ni, pervaneli ve lazer çubuklu labirentler için **Neon Şehir**'i, çit labirentleri, yel değirmenleri ve çim biçme makineleri için **Çit Parkı**'nı, yokuşlar, buz, kartopları ve kardan adamlar için **Buzlu Zirve**'yi seç. **Öğret**'e bas, Hops gerçek fizikle bir vuruş planlayıp parkura çizsin.",
         },
         {
           type: "p",

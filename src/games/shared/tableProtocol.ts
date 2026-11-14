@@ -101,7 +101,7 @@ export const TABLE_GAMES = {
   minigolf: {
     kind: "live",
     seats: { min: 2, max: 8 },
-    options: { holes: { values: ["9", "18"], default: "9", tag: true }, course: { values: ["lily", "neon", "canyon", "frost"], default: "lily", tag: true } },
+    options: { course: { values: ["lily", "neon", "canyon", "frost"], default: "lily", tag: true } },
   },
   brickbreaker: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 150 },
   pinball: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },

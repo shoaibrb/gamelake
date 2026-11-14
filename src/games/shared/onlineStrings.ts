@@ -121,7 +121,7 @@ export type OnlineStrings = {
     /** This or That: the question pack and the number of rounds */
     pack: { label: string; names: Record<string, string> };
     rounds: { label: string; about: (n: number) => string };
-    /** Mini Golf party: 9 or 18 holes */
+    /** Mini Golf party: holes in a round (old tables could pick 9 or 18) */
     holes: { label: string; about: (n: number) => string };
     /** Mini Golf party: which course */
     course: { label: string; names: Record<string, string> };
@@ -240,7 +240,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Pack", names: { mix: "Mix", everyday: "Everyday", date: "Date night", travel: "Travel", food: "Food", dreams: "Dreams", ...couplePackNames("en") } },
       rounds: { label: "Rounds", about: (n) => `${n} questions` },
       holes: { label: "Holes", about: (n) => `A round of ${n} holes` },
-      course: { label: "Course", names: { lily: "Lily Lake", neon: "Neon City", canyon: "Canyon Mesas", frost: "Frost Peak" } },
+      course: { label: "Course", names: { lily: "Hedgerow Park", neon: "Neon City", canyon: "Canyon Mesas", frost: "Frost Peak" } },
       circuit: { label: "Circuit", names: { midnight: "Midnight Circuit", sakura: "Sakura City", dune: "Dune Canyon", frost: "Frost Pass" } },
       rules: { label: "Rules", names: { classic: "Classic", action: "Action", maumau: "Mau Mau", makao: "Makao" } },
       laps: { label: "Turns each", about: (n) => (n === 1 ? "Everyone draws once" : `Everyone draws ${n} times`) },
@@ -358,7 +358,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Pack", names: { mix: "Mezcla", everyday: "Del día a día", date: "Noche de cita", travel: "Viajes", food: "Comida", dreams: "Sueños", ...couplePackNames("es") } },
       rounds: { label: "Rondas", about: (n) => `${n} preguntas` },
       holes: { label: "Hoyos", about: (n) => `Una ronda de ${n} hoyos` },
-      course: { label: "Recorrido", names: { lily: "Lago de los Nenúfares", neon: "Ciudad Neón", canyon: "Mesetas del Cañón", frost: "Pico Helado" } },
+      course: { label: "Recorrido", names: { lily: "Parque de los Setos", neon: "Ciudad Neón", canyon: "Mesetas del Cañón", frost: "Pico Helado" } },
       circuit: { label: "Circuito", names: { midnight: "Circuito Medianoche", sakura: "Ciudad Sakura", dune: "Cañón de las Dunas", frost: "Paso Helado" } },
       rules: { label: "Reglas", names: { classic: "Clásico", action: "Acción", maumau: "Mau Mau", makao: "Makao" } },
       laps: { label: "Turnos", about: (n) => (n === 1 ? "Todos dibujan una vez" : `Todos dibujan ${n} veces`) },
@@ -476,7 +476,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Pacote", names: { mix: "Mistura", everyday: "Dia a dia", date: "Noite a dois", travel: "Viagens", food: "Comida", dreams: "Sonhos", ...couplePackNames("pt") } },
       rounds: { label: "Rodadas", about: (n) => `${n} perguntas` },
       holes: { label: "Buracos", about: (n) => `Uma rodada de ${n} buracos` },
-      course: { label: "Percurso", names: { lily: "Lago das Vitórias-régias", neon: "Cidade Neon", canyon: "Mesas do Cânion", frost: "Pico Gelado" } },
+      course: { label: "Percurso", names: { lily: "Parque das Sebes", neon: "Cidade Neon", canyon: "Mesas do Cânion", frost: "Pico Gelado" } },
       circuit: { label: "Circuito", names: { midnight: "Circuito da Meia-Noite", sakura: "Cidade Sakura", dune: "Cânion das Dunas", frost: "Passo Gelado" } },
       rules: { label: "Regras", names: { classic: "Clássico", action: "Ação", maumau: "Mau Mau", makao: "Makao" } },
       laps: { label: "Vezes", about: (n) => (n === 1 ? "Todos desenham uma vez" : `Todos desenham ${n} vezes`) },
@@ -594,7 +594,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Paket", names: { mix: "Karışık", everyday: "Günlük", date: "Buluşma gecesi", travel: "Seyahat", food: "Yemek", dreams: "Hayaller", ...couplePackNames("tr") } },
       rounds: { label: "Tur", about: (n) => `${n} soru` },
       holes: { label: "Delik", about: (n) => `${n} delikli bir tur` },
-      course: { label: "Parkur", names: { lily: "Nilüfer Gölü", neon: "Neon Şehir", canyon: "Kanyon Tepeleri", frost: "Buzlu Zirve" } },
+      course: { label: "Parkur", names: { lily: "Çit Parkı", neon: "Neon Şehir", canyon: "Kanyon Tepeleri", frost: "Buzlu Zirve" } },
       circuit: { label: "Pist", names: { midnight: "Gece Yarısı Pisti", sakura: "Sakura Şehri", dune: "Kum Kanyonu", frost: "Buz Geçidi" } },
       rules: { label: "Kurallar", names: { classic: "Klasik", action: "Aksiyon", maumau: "Mau Mau", makao: "Makao" } },
       laps: { label: "Tur", about: (n) => (n === 1 ? "Herkes bir kez çizer" : `Herkes ${n} kez çizer`) },
@@ -712,7 +712,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Pack", names: { mix: "Mélange", everyday: "Au quotidien", date: "Soirée en amoureux", travel: "Voyage", food: "Gourmandise", dreams: "Rêves", ...couplePackNames("fr") } },
       rounds: { label: "Manches", about: (n) => `${n} questions` },
       holes: { label: "Trous", about: (n) => `Une partie de ${n} trous` },
-      course: { label: "Parcours", names: { lily: "Lac aux Nénuphars", neon: "Ville Néon", canyon: "Mesas du Canyon", frost: "Pic Gelé" } },
+      course: { label: "Parcours", names: { lily: "Parc des Haies", neon: "Ville Néon", canyon: "Mesas du Canyon", frost: "Pic Gelé" } },
       circuit: { label: "Circuit", names: { midnight: "Circuit de Minuit", sakura: "Sakura City", dune: "Canyon des Dunes", frost: "Col du Givre" } },
       rules: { label: "Règles", names: { classic: "Classique", action: "Action", maumau: "Mau Mau", makao: "Makao" } },
       laps: { label: "Tours", about: (n) => (n === 1 ? "Chacun dessine une fois" : `Chacun dessine ${n} fois`) },
@@ -830,7 +830,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Paket", names: { mix: "Mix", everyday: "Alltag", date: "Date-Abend", travel: "Reisen", food: "Essen", dreams: "Träume", ...couplePackNames("de") } },
       rounds: { label: "Runden", about: (n) => `${n} Fragen` },
       holes: { label: "Löcher", about: (n) => `Eine Runde mit ${n} Löchern` },
-      course: { label: "Platz", names: { lily: "Seerosensee", neon: "Neonstadt", canyon: "Canyon-Tafelberge", frost: "Frostgipfel" } },
+      course: { label: "Platz", names: { lily: "Heckenpark", neon: "Neonstadt", canyon: "Canyon-Tafelberge", frost: "Frostgipfel" } },
       circuit: { label: "Strecke", names: { midnight: "Mitternachtskurs", sakura: "Sakura City", dune: "Dünen-Canyon", frost: "Frostpass" } },
       rules: { label: "Regeln", names: { classic: "Klassisch", action: "Action", maumau: "Mau Mau", makao: "Makao" } },
       laps: { label: "Runden", about: (n) => (n === 1 ? "Jeder zeichnet einmal" : `Jeder zeichnet ${n}-mal`) },
@@ -948,7 +948,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Pacchetto", names: { mix: "Misto", everyday: "Di tutti i giorni", date: "Serata romantica", travel: "Viaggi", food: "Cibo", dreams: "Sogni", ...couplePackNames("it") } },
       rounds: { label: "Round", about: (n) => `${n} domande` },
       holes: { label: "Buche", about: (n) => `Un giro di ${n} buche` },
-      course: { label: "Percorso", names: { lily: "Lago delle Ninfee", neon: "Città Neon", canyon: "Altopiani del Canyon", frost: "Picco Gelato" } },
+      course: { label: "Percorso", names: { lily: "Parco delle Siepi", neon: "Città Neon", canyon: "Altopiani del Canyon", frost: "Picco Gelato" } },
       circuit: { label: "Circuito", names: { midnight: "Circuito di Mezzanotte", sakura: "Città Sakura", dune: "Canyon delle Dune", frost: "Passo del Gelo" } },
       rules: { label: "Regole", names: { classic: "Classico", action: "Azione", maumau: "Mau Mau", makao: "Makao" } },
       laps: { label: "Turni", about: (n) => (n === 1 ? "Tutti disegnano una volta" : `Tutti disegnano ${n} volte`) },
@@ -1066,7 +1066,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Zestaw", names: { mix: "Mix", everyday: "Na co dzień", date: "Randka", travel: "Podróże", food: "Jedzenie", dreams: "Marzenia", ...couplePackNames("pl") } },
       rounds: { label: "Rundy", about: (n) => `Pytania: ${n}` },
       holes: { label: "Dołki", about: (n) => `Runda na ${n} dołków` },
-      course: { label: "Pole", names: { lily: "Jezioro Lilii", neon: "Neonowe Miasto", canyon: "Kanionowe Płaskowyże", frost: "Mroźny Szczyt" } },
+      course: { label: "Pole", names: { lily: "Park Żywopłotów", neon: "Neonowe Miasto", canyon: "Kanionowe Płaskowyże", frost: "Mroźny Szczyt" } },
       circuit: { label: "Tor", names: { midnight: "Tor Północ", sakura: "Miasto Sakura", dune: "Kanion Wydm", frost: "Mroźna Przełęcz" } },
       rules: { label: "Zasady", names: { classic: "Klasyczne", action: "Akcja", maumau: "Mau Mau", makao: "Makao" } },
       laps: { label: "Kolejki", about: (n) => (n === 1 ? "Każdy rysuje raz" : `Każdy rysuje ${n} razy`) },

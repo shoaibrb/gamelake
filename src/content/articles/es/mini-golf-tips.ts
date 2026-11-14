@@ -7,11 +7,11 @@ const article: TranslatedArticle = {
   title: "Trucos de minigolf: cómo mejorar y ganar",
   seoTitle: "Trucos de minigolf: cómo mejorar y ganar | GameLake",
   description:
-    "Trucos de minigolf para bajar tu resultado: controla la fuerza, rebota en los bordes, lee las cuestas, calcula molinos y troncos y usa bien los objetos.",
+    "Trucos de minigolf para bajar tu marca: controla la velocidad, rebota en las bandas, lee las pendientes, calcula molinos y obstáculos móviles, usa bien los objetos y juega seguro cerca de los baches.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-15",
   answer:
-    "Para mejorar en el minigolf, controla antes que nada la **fuerza**: una bola que llega despacio entra, una rápida toca el borde del hoyo y pasa de largo. Usa los **bordes** para rebotar la bola (sale casi con el mismo ángulo con el que llega), lee las **cuestas** antes de golpear, calcula el **momento** de los molinos y los troncos que se deslizan y juega **seguro** lejos del agua. Dos golpes siempre son mejor que un chapuzón.",
+    "Para mejorar en minigolf, controla la **velocidad** antes que nada: una bola que llega suave entra, una rápida toca el borde y se pasa. Usa las **bandas** para rebotar (la bola sale de la banda con más o menos el mismo ángulo con el que llega), lee las **pendientes** antes de golpear, **calcula** el paso de molinos y obstáculos móviles y juega **seguro** lejos de baches y bordes abiertos. Dos golpes son mejor que una penalización.",
   sections: [
     {
       heading: "1. Primero la fuerza, después la puntería",
@@ -24,13 +24,13 @@ const article: TranslatedArticle = {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 82 }] },
-              alt: "El hoyo 1 del Lago de los Nenúfares desde arriba: una pista verde recta con bordes crema sobre el agua azul, la salida abajo y el hoyo con bandera roja cerca de arriba. Una línea de puntos lima sube recta desde la salida hasta el hoyo.",
+              diagram: { kind: "lakegolf", course: "garden", hole: 2, shots: [{ angle: 89, power: 78 }] },
+              alt: "Hoyo 2 del Parque de los Setos, Puerta del molino, visto desde arriba: un césped a rayas con un seto en el centro y una puerta de molino en él, el tee abajo y el hoyo con la bandera roja arriba. Una línea de puntos lima va del tee, recta por la puerta, hasta el hoyo.",
               caption: "Llegando despacio: la bola entra.",
             },
             {
-              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 96, tone: "bad" }] },
-              alt: "El mismo hoyo. Una línea de puntos naranja sube recta por encima del hoyo y se para más allá, cerca del borde de arriba, donde un anillo naranja marca la bola.",
+              diagram: { kind: "lakegolf", course: "garden", hole: 2, shots: [{ angle: 90, power: 95, tone: "bad" }] },
+              alt: "El mismo hoyo. Una línea de puntos naranja sube recta por la puerta, pasa por encima del hoyo y se para justo detrás, donde un círculo naranja marca la bola.",
               caption: "Un poco más fuerte por la misma línea: toca el borde del hoyo y pasa de largo.",
             },
           ],
@@ -50,10 +50,10 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 15, shots: [{ angle: 80, power: 77 }] },
-          alt: "El hoyo 15 del Lago de los Nenúfares desde arriba: una pista estrecha que sale de la salida y se abre en un green redondo con forma de flor, con galones que muestran cuestas que bajan hasta una hondonada donde está el hoyo, y una mancha de arena en el pétalo del fondo. Una línea de puntos lima sale hacia la derecha, roza el borde derecho justo antes de que la pista se ensanche y se curva de vuelta hasta el hoyo.",
+          diagram: { kind: "lakegolf", course: "garden", hole: 4, shots: [{ angle: 7.375, power: 64.9 }] },
+          alt: "Hoyo 4 del Parque de los Setos, Calle del cortacésped, visto desde arriba: un césped cruzado por dos setos, cada uno con un hueco en el centro, y cortacéspedes que suben y bajan. Una línea de puntos lima sale del tee a la izquierda, rebota en zigzag en los bordes de abajo y de arriba del césped, esquiva los cortacéspedes y acaba en el hoyo a la derecha.",
           caption:
-            "Hoyo 15, El valle: apunta por el lado derecho. La bola roza el borde derecho justo antes de que la pista se abra, y la bajada hacia la hondonada la lleva al hoyo.",
+            "Hoyo 4, Calle del cortacésped: en vez de cruzar entre los cortacéspedes de frente, este golpe rebota en zigzag en los bordes del césped y entra en el hoyo.",
         },
         {
           type: "tip",
@@ -66,30 +66,23 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Las colinas tiran de la bola cuesta abajo todo el tiempo que está en ellas, y en el Lago de los Nenúfares una bola nunca se queda quieta en una cuesta: si se para a media subida, vuelve rodando. Cuesta arriba hace falta más fuerza de la que crees y cuesta abajo mucha menos. Una colina le quita velocidad al subir y se la devuelve al bajar, así que calcula la fuerza para todo el recorrido, no solo para la primera subida.",
+          text: "Las colinas tiran de la bola cuesta abajo todo el tiempo que está en ellas, y una bola nunca se queda quieta en una pendiente: si se para a media subida, vuelve a bajar. Subir pide más fuerza de la que crees y bajar mucha menos. Una colina quita velocidad al subir y la devuelve al bajar, así que calcula la fuerza para todo el recorrido, no solo para la primera subida. Pico Helado está lleno de colinas.",
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "lakegolf",
-            hole: 5,
-            shots: [
-              { angle: 90, power: 82 },
-              { angle: 90, power: 60, tone: "bad" },
-            ],
-          },
-          alt: "El hoyo 5 del Lago de los Nenúfares desde arriba: una pista recta con una loma en el medio, marcada con galones que apuntan cuesta arriba a ambos lados. Una línea de puntos lima va desde la salida, pasa la loma y entra en el hoyo de arriba. Una línea de puntos naranja por la misma línea acaba con un anillo al pie de la loma, justo antes de la primera cuesta.",
+          diagram: { kind: "lakegolf", course: "frost", hole: 5, shots: [{ angle: 5, power: 100 }, { angle: 5, power: 90, tone: "bad" }] },
+          alt: "Hoyo 5 de Pico Helado, Colina del iglú, visto desde arriba: un campo nevado bajo con topes, una larga pendiente hasta una meseta con un anillo de iglú alrededor del hoyo, con la puerta hacia el tee, y una bola de nieve que cruza la meseta. Una línea de puntos lima sube la pendiente y se para en la meseta delante del iglú. Una naranja en la misma línea se queda sin fuerza en la pendiente y vuelve a bajar, acabando en un círculo naranja.",
           caption:
-            "Hoyo 5, Colinita. El golpe lima lleva velocidad de sobra para pasar la loma y entrar. El naranja es demasiado flojo: sube, se para y vuelve rodando hasta abajo.",
+            "Hoyo 5, Colina del iglú. El golpe lima lleva velocidad suficiente para subir. El naranja es un poco flojo: sube, se para y vuelve a bajar.",
         },
         {
           type: "p",
-          text: "Los aceleradores (las placas naranjas con flechas) empujan la bola hacia donde apuntan las flechas, y en el hoyo 10 la suben hasta un green elevado. Las tablas mojadas del hoyo 14, Muelle resbaladizo, casi no frenan la bola: golpea mucho más suave de lo que parece. Y la arena para la bola enseguida, así que busca una línea que la rodee.",
+          text: "Los aceleradores (las placas naranjas con flechas) empujan la bola hacia donde apuntan. El hielo de Pico Helado apenas frena la bola, así que golpea mucho más suave de lo que parece. La arena, los parterres, la nieve acumulada y el moco morado de Ciudad Neón paran la bola enseguida, así que busca una línea que los rodee.",
         },
       ],
     },
     {
-      heading: "4. Calcula el momento de los molinos y los troncos",
+      heading: "4. Calcula el momento de molinos, aspas y obstáculos móviles",
       blocks: [
         {
           type: "p",
@@ -99,29 +92,29 @@ const article: TranslatedArticle = {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", hole: 7, tick: 126, shots: [{ angle: 90, power: 92, tick: 0 }] },
-              alt: "El hoyo 7 del Lago de los Nenúfares desde arriba: una pista recta con el cuerpo rojo de un molino cruzado en el medio y un hueco abierto en el centro. Una línea de puntos lima va recta desde la salida, pasa por el hueco y entra en el hoyo.",
+              diagram: { kind: "lakegolf", course: "garden", hole: 2, tick: 90, shots: [{ angle: 89, power: 78, tick: 0 }] },
+              alt: "Hoyo 2 del Parque de los Setos visto desde arriba: un seto en el centro con una puerta de molino abierta. Una línea de puntos lima va del tee, recta por la puerta, hasta el hoyo.",
               caption: "En el momento justo: las aspas están arriba cuando la bola llega al hueco, y sigue hasta el hoyo.",
             },
             {
-              diagram: { kind: "lakegolf", hole: 7, tick: 277, shots: [{ angle: 90, power: 92, tick: 150, tone: "bad" }] },
-              alt: "El mismo molino, ahora con un aspa blanca tapando el hueco. Una línea de puntos naranja sube desde la salida hasta el aspa y vuelve bajando por la pista, acabando en un anillo naranja a un tercio de la subida.",
-              caption: "El mismo golpe, un poco más de un segundo después: un aspa está abajo cuando llega y la devuelve.",
+              diagram: { kind: "lakegolf", course: "garden", hole: 2, tick: 293, shots: [{ angle: 89, power: 78, tick: 200, tone: "bad" }] },
+              alt: "La misma puerta de molino, ahora cerrada. Una línea de puntos naranja sube del tee hasta la puerta y vuelve a bajar por el césped, acabando en un círculo naranja un poco por encima del tee.",
+              caption: "El mismo golpe un momento después: las aspas están abajo cuando llega y la devuelven.",
             },
           ],
         },
         {
           type: "p",
-          text: "El hoyo 13, Molinos gemelos, tiene dos molinos que giran desacompasados: pasa el primero limpio y luego calcula el segundo desde donde se pare la bola. En el hoyo 16, Troncos rodantes, dos troncos cruzan la pista: mira uno ir y volver, y golpea para que la bola pase justo después de que el tronco se haya apartado. Que te devuelvan la bola no tiene penalización, solo cuenta el golpe.",
+          text: "Las aspas giran a velocidad constante, y los cortacéspedes, vagonetas, barras láser, bolas de nieve y muñecos de nieve van y vienen por un recorrido fijo: mira cómo pasa uno de ida y vuelta y golpea para que la bola cruce justo después de que se haya ido. Un golpe de rebote no tiene penalización, solo cuenta el tiro.",
         },
       ],
     },
     {
-      heading: "5. Juega seguro cerca del agua",
+      heading: "5. Juega seguro cerca de baches y bordes",
       blocks: [
         {
           type: "p",
-          text: "Un estanque te cuesta el golpe y uno de penalización, y vuelves a jugar desde el mismo sitio. Cuando la línea al hoyo pasa cerca de un estanque, suele ser mejor jugar al lado seguro del green y hacer dos que jugártela a uno. En los puentes estrechos lo que cuenta es la puntería, así que tómate un momento para alinear bien el arrastre antes de soltar.",
+          text: "Un bache te cuesta el golpe y uno de penalización, y vuelves a jugar desde el mismo sitio; lo mismo si la bola sale volando del recorrido. Cuando la línea al hoyo pasa cerca de un bache o de un borde abierto, suele ser mejor golpear hacia el lado seguro y hacer dos que arriesgarse a uno. Los puentes estrechos son cuestión de puntería, así que alinea bien el tiro antes de soltar. Los huecos en el bordillo de un escalón son otra cosa: bajar por uno al nivel de abajo no cuesta nada y suele ser el atajo.",
         },
       ],
     },
@@ -135,10 +128,10 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Bola fantasma:** atraviesa topes, molinos y troncos durante un golpe. Guárdala para Molinos gemelos, Troncos rodantes o el molino del último hoyo, donde te ahorra calcular el momento.",
+            "**Bola fantasma:** atraviesa topes, molinos y obstáculos móviles durante un golpe. Guárdala para Puerta del molino, Calle del cortacésped o un hoyo lleno de bolas de nieve, donde te olvidas del momento justo.",
             "**Hoyo imán:** el hoyo atrae la bola desde más lejos. Ideal en golpes largos que si no solo podrías dejar cerca.",
-            "**Bola pegajosa:** las cuestas no la mueven y se para antes. Úsala en El valle o El camino largo, donde una bola que se pasa vuelve cuesta abajo.",
-            "**Mulligan:** repite tu último golpe. Guárdalo para el golpe que cayó al agua o se fue muy lejos.",
+            "**Bola pegajosa:** se para antes. Úsala en el hielo de Pico Helado o en un golpe cuesta abajo, donde una bola que corre demasiado se pasa o se escapa.",
+            "**Mulligan:** repite tu último golpe. Guárdalo para el golpe que cayó en un bache o se pasó mucho.",
           ],
         },
       ],
@@ -148,7 +141,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Cada hoyo empieza con una vista del hoyo entero: aprovecha esos segundos para ver los estanques, las cuestas y la mejor línea. Luego arrastra en cualquier sitio lejos de tu bola para girar la cámara, y pellizca o usa la rueda para acercarte a un hueco estrecho. Pulsa 🔭 para mirar adelante y ⟲ para volver a tu bola. Ver una curva de lado a menudo te descubre un rebote que no verías desde detrás de la bola.",
+          text: "Cada hoyo empieza con una vista completa: aprovecha esos segundos para ver los baches, los huecos en los bordillos, las pendientes y la mejor línea. Luego arrastra lejos de tu bola para girar la cámara y pellizca o usa la rueda para acercarte a un hueco estrecho. Pulsa 🔭 para mirar más adelante en el recorrido y ⟲ para volver a tu bola. Ver una curva de lado suele mostrar un rebote que no verías desde detrás de la bola.",
         },
       ],
     },
@@ -158,10 +151,10 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Elige tus hoyos.** Los hoyos en uno son realistas en hoyos cortos y rectos como Primer golpe, Puente de tablas y Colinita. En hoyos con estanques o molinos, juega al par.",
+            "**Elige tus hoyos.** Los hoyos en uno son realistas en hoyos con una línea clara, como Puerta del molino con la puerta abierta o Salto de meseta por la rampa. En hoyos llenos de obstáculos móviles, juega a por el par.",
             "**Primero la línea,** luego la fuerza. Imagina la bola parándose un poco más allá del hoyo.",
-            "**Usa los bordes.** Un solo rebote en el borde puede convertir un dos en un uno, como en El valle.",
-            "**Repite lo que funcionó.** El Lago de los Nenúfares es igual cada vez que lo juegas, así que recuerda el golpe que entró la última vez.",
+            "**Usa las bandas.** Un rebote en una banda o un seto puede convertir un dos en un uno, como en Calle del cortacésped.",
+            "**Repite lo que funcionó.** Cada recorrido es igual cada vez que lo juegas, así que recuerda el golpe que entró la última vez (y cuándo lo diste).",
           ],
         },
       ],
@@ -175,7 +168,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Empieza en Fácil, los 9 primeros hoyos, sube luego a Medio y Difícil, y prueba el Diario para comparar tu resultado con el de todos los demás. ¿Eres nuevo? Empieza por las [reglas del minigolf](/es/guias/reglas-del-minigolf/).",
+          text: "Empieza en Fácil, luego sube a Medio y Difícil, prueba los cuatro recorridos y juega el Diario para comparar tu marca con la de todos. ¿Eres nuevo? Empieza por las [reglas del minigolf](/es/guias/reglas-del-minigolf/).",
         },
       ],
     },
@@ -199,7 +192,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Hay que golpear fuerte en el minigolf?",
-      "Normalmente no. Los golpes fuertes sirven cuesta arriba, para salir de la arena o en rebotes largos, pero una bola demasiado rápida pasa de largo el hoyo y puede acabar en el agua.",
+      "Normalmente no. Los golpes firmes sirven cuesta arriba, para salir de la arena o para rebotes largos, pero una bola demasiado rápida se pasa del hoyo y puede caer en un bache o salir volando por un borde.",
     ],
   ],
   related: ["how-to-play-mini-golf", "bubble-shooter-tips", "how-to-win-2048"],

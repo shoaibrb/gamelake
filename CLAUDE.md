@@ -229,13 +229,16 @@ Frost Peak reworked 15 Nov 2026 (preview branch `frost9`; Shoaib: "snowballs as 
 (`place`, all turns 0), saves `frost9`, blue-and-white kerbs, plan `ice` sheets, mover skins `snowball` (rolls) and `snowman` (walks and waddles,
 faces its way: movers' update in scene.ts). Then "more hilly instead of mazes": no maze walls; hills are plan `ramps` exactly as wide as the
 flats they join (straight, so the kerb runs on unbroken; frost ramps use the flats' snow), levels may be raw heights (0.6, 0.9). Never put a
-mover in a dip (a ball rests there and gets knocked forever: the checker's "long" count) or along a slope (a mover keeps one height). The old 18 fields below are history. Frost Peak (`frostPeak.ts`, Nov 14 2026, theme "frost": groomed-snow fairways with a corduroy stripe, icy rails, blue-grey cliffs over
+mover in a dip or at the foot of a slope (a ball rests there and gets knocked forever: the checker's "long" count) or along a slope (a mover keeps one height). The old 18 fields below are history. Frost Peak (`frostPeak.ts`, Nov 14 2026, theme "frost": groomed-snow fairways with a corduroy stripe, icy rails, blue-grey cliffs over
 a shaded snowy valley, far peaks, falling snow; `frostMaterials` builds on `canyonMaterials`, and the big-field set-up and `canyonHole` /
 `canyonMover` serve both): adds `ice` patches (boxes with `MU_ICE`: the ball slides), rock `skin` pine/snowman/crystal (picture only),
 mover skins sled/snowball; sand is drawn as snowdrifts. Next planned: Jungle Temple.
 Never put a speed pad on a slope (a ball balances on it forever), and keep slopes steeper than about 1 in 9 (a gentler one lets a ball
 creep down at walking pace for half a minute). Camera: two fingers slide the view (pinch zooms), right-drag or
 Shift-drag with a mouse; `scene.maxDist` 64 on Canyon Mesas. Falls say `lt.fell` (party: water event `v: "fall"`).
+Revamp done 15 Nov 2026: all four courses are 9 holes (online tables no longer offer 18 holes; the `holes` option was dropped), the
+cover is `minigolfCourses` (the four greens round the cup, two balls knocking together), guide diagrams use course "garden" for Hedgerow
+Park (and draw neon/garden/frost in their own colours), and the three mini golf articles, page meta and blurbs describe the four courses.
 Course picker (14 Nov 2026, like Drift's garage): `Clubhouse.tsx` over the field before a round (cards with a real hole drawn from the
 pieces, levels shaded, tag line and "{n} holes · par {p}"; picking a card swaps the course behind it), reopened by the "Courses" button
 under the game; not for the Daily or a `?table=` link. Each course has its own music (`courseMusic` in `audio.ts`).

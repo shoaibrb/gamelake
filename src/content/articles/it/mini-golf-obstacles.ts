@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Gli ostacoli del minigolf e come superarli: pendenze, respingenti, mulini, barre rotanti, carrelli, sabbia, ghiaia, acqua, burroni, ponti e trampolini.",
   published: "2026-11-14",
-  updated: "2026-11-14",
+  updated: "2026-11-15",
   answer:
     "Gli ostacoli del minigolf si dividono in poche famiglie: **pendenze e rampe** che accelerano o frenano la pallina, **respingenti e muri** che la fanno rimbalzare, **cose che girano** come mulini e barre rotanti, **cose che si muovono** come tronchi e carrelli, **terreno lento** come sabbia e ghiaia, e **pericoli** come acqua e burroni, che costano un colpo. Ognuno ha una risposta semplice: prima osservalo, poi scegli la forza.",
   sections: [
@@ -101,7 +101,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "I pericoli sono gli unici ostacoli che costano un colpo. Nel [Minigolf](/it/giochi/minigolf/) di GameLake, una pallina finita in uno stagno o in un burrone torna dove avevi tirato, con un colpo in più. I burroni degli Altopiani del Canyon non hanno sponde, quindi una pallina che esce dalla linea semplicemente cade. Cadere su un livello più basso è diverso: non c'è penalità e continui a giocare da dove atterra la pallina, che può essere una scorciatoia o un lungo giro.",
+          text: "I pericoli sono gli unici ostacoli che costano un colpo. Nel [Minigolf](/it/giochi/minigolf/) di GameLake, una pallina finita in una buca nel terreno o fuori dal percorso torna dove avevi tirato, con un colpo in più. I burroni degli Altopiani del Canyon non hanno sponde, quindi una pallina che esce dalla linea semplicemente cade. Cadere su un livello più basso è diverso: non c'è penalità e continui a giocare da dove atterra la pallina, che può essere una scorciatoia o un lungo giro.",
         },
         {
           type: "diagrams",
@@ -157,7 +157,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Tutti gli ostacoli di questa guida sono nel [Minigolf](/it/giochi/minigolf/) di GameLake, gratis nel browser. Scegli **Altopiani del Canyon** per 9 buche rompicapo su altopiani di roccia rossa a più livelli, con salti nel vuoto, trampolini, buche nel terreno, girandole, carrelli e respingenti; Città Neon per le barre rotanti, oppure il Lago delle Ninfee per mulini, tronchi cavi e stagni. Premi **Insegnami** e Hops prepara un tiro con la vera fisica e lo disegna sul percorso.",
+          text: "Tutti gli ostacoli di questa guida sono nel [Minigolf](/it/giochi/minigolf/) di GameLake, gratis nel browser, su quattro percorsi 3D da 9 buche. Scegli gli **Altopiani del Canyon** per buche rompicapo su altopiani di roccia rossa con salti nel vuoto, trampolini, buche nel terreno, girandole, carrelli e respingenti, **Città Neon** per labirinti con girandole e barre laser, il **Parco delle Siepi** per labirinti di siepi, mulini e tosaerba, oppure **Picco Gelato** per pendii, ghiaccio, palle di neve e pupazzi di neve. Premi **Insegnami** e Hops prepara un tiro con la vera fisica e lo disegna sul percorso.",
         },
         {
           type: "p",
