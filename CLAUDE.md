@@ -278,8 +278,24 @@ so check that on the live site); phone swipe rows keep the 16 px page padding (`
 Own-frame games (Minesweeper, Sudoku, Word Search: `data-gl-frame`, `useFullFit`, sharing `minesweeper.module.css`) are centred
 below their top row in upright full screen (portrait rule in `globals.css`). Minesweeper: Dig/Flag are icon buttons
 (`.iconSwitch`) and there is no New game button (Play again or a mode starts a board).
-Phone tab bar (`TabBar.tsx`, now Home / Browse / Daily / My games): Shoaib approved Home / Together / Ranks / Me on 14 Nov,
-not built yet. The Daily hub page and its URLs stay (SEO, push reminders); only the tab goes.
+Phone tab bar (`TabBar.tsx`, 14 Nov 2026): Home / Daily / Leaderboard / Me. Browse went (it was only home's #new). The approved
+plan is Home / Together / Leaderboard / Me: Together replaces Daily once its page is mocked up and approved. The Daily hub page and
+its URLs stay (SEO, push reminders) and stay reachable from Me's Today strip.
+
+## Me and Leaderboard (Nov 14 2026)
+Me (`/me/`, `MyGames.tsx`, heading "Your games"): hello + streak week + dailies left, the Today strip, Jump back in (`gl-recent`
+with best score/wins), Up next (level, closest badge, this week's rank), Your collection (played of all games + untried picks from
+the category played most), Downloads, and a "Keep your progress safe" bar for guests. Settings (sound, music, language, daily
+reminder, Hops' hats, nickname, export progress, account) live in a sheet behind the gear (`SettingsSheet.tsx`). Strings in
+`src/lib/meStrings.ts` (8 locales). Sheets use `Sheet.tsx` (bottom sheet on phones, centred card ≥720 px, swipe down, Escape).
+Leaderboard (`/leaderboard/`, `LeaderboardPage.tsx`, noindex like Me): Everyone (points = XP, This week / All time), Games (each
+game's board, `Leaderboard` with `bare`), Daily (`fixedMode="daily"`), Countries; Your best spots; Badges.
+Only people with an account show on any leaderboard (Shoaib, 14 Nov: `ON_BOARDS` in the API); guests get the sign-up sheet
+(`SignUpSheet.tsx`, username + password, no email) on Me and Leaderboard, "Not now" holds for the browser session
+(`useSignupPrompt`, sessionStorage `gl-signup-later`). API `ranks?board=players|countries&period=week|all`: total XP in
+`users.xp` (filled once from saved profiles), weekly points in `xp_weeks` (base at the week's start, Monday UTC; a jump over
+`WEEK_JUMP` in one save, e.g. a sign-in merging devices, moves the base instead of counting). The hidden country (content rule)
+has no row or flag (`HIDDEN_COUNTRIES`, `shownCountry`). Flags are `/flags/<cc>.svg`.
 
 ## Admin portal
 `/admin` is served only to owners and staff. Owners = `ADMIN_USERNAMES` (Pages env var). Admins and moderators live in

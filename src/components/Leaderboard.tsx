@@ -1,15 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { meStrings } from "@/lib/meStrings";
 import {
   ACCOUNT_EVENT,
   SCORE_EVENT,
+  getAccount,
   leaderboard,
   vsGames,
   type Board,
 } from "@/lib/account";
 import { accountStrings, hatEmoji } from "@/lib/accountStrings";
-import type { Locale } from "@/lib/i18n";
+import { localePath, type Locale } from "@/lib/i18n";
 import { todayKey } from "@/games/minesweeper/engine";
 import { isTableGame } from "@/games/shared/tableProtocol";
 import s from "./account.module.css";
@@ -20,9 +23,15 @@ type Period = "today" | "week" | "all";
 export function Leaderboard({
   locale,
   game,
+  fixedMode,
+  bare,
 }: {
   locale: Locale;
   game: string;
+  /** Only this board (the Leaderboard page's Daily tab): no mode or period buttons. */
+  fixedMode?: string;
+  /** No heading (the Leaderboard page has its own). */
+  bare?: boolean;
 }) {
   const t = accountStrings[locale];
   const vs = (vsGames as readonly string[]).includes(game);
@@ -31,7 +40,8 @@ export function Leaderboard({
     ...(vs ? (["easy", "medium", "hard"] as const) : (["easy", "medium", "hard", "daily"] as const)),
     ...(isTableGame(game) ? (["online"] as const) : []),
   ];
-  const [mode, setMode] = useState<string>(vs ? "hard" : "medium");
+  const [mode, setMode] = useState<string>(fixedMode ?? (vs ? "hard" : "medium"));
+  const guest = !getAccount()?.user.claimed;
   const [period, setPeriod] = useState<Period>("week");
   const [board, setBoard] = useState<Board | null>(null);
   const [state, setState] = useState<"loading" | "ok" | "offline">("loading");
@@ -59,10 +69,10 @@ export function Leaderboard({
   const meOnBoard = board?.rows.some((r) => r.me);
 
   return (
-    <section className={s.board} aria-labelledby="lb-title">
+    <section className={s.board} aria-labelledby={bare ? undefined : "lb-title"}>
       <div className={s.boardHead}>
-        <h2 id="lb-title">🏆 {t.leaderboard}</h2>
-        <div className={s.pills} role="group" aria-label={t.leaderboard}>
+        {!bare && <h2 id="lb-title">🏆 {t.leaderboard}</h2>}
+        {!fixedMode && <div className={s.pills} role="group" aria-label={t.leaderboard}>
           {modes.map((m) => (
             <button
               key={m}
@@ -74,9 +84,9 @@ export function Leaderboard({
               {t[m]}
             </button>
           ))}
-        </div>
+        </div>}
       </div>
-      {mode !== "daily" && (
+      {mode !== "daily" && !fixedMode && (
         <div className={s.periods} role="group">
           {(["today", "week", "all"] as Period[]).map((p) => (
             <button
@@ -128,6 +138,10 @@ export function Leaderboard({
               {t.you}: <b>#{board.me.rank}</b> ·{" "}
               {board.me.value.toLocaleString(locale)} {unit(board.me.value)}
             </>
+          ) : guest ? (
+            <Link href={localePath(locale, "me/")} rel="nofollow">
+              {meStrings[locale].guestCardBody}
+            </Link>
           ) : (
             t.notRanked
           )}

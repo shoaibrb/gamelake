@@ -39,19 +39,6 @@ export function TabBar({ locale }: { locale: Locale }) {
       icon: <path d="M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4 Z" />,
     },
     {
-      href: `${home}#new`,
-      label: t.tabs.browse,
-      active: false,
-      icon: (
-        <>
-          <rect x="4" y="4" width="7" height="7" rx="2" />
-          <rect x="13" y="4" width="7" height="7" rx="2" />
-          <rect x="4" y="13" width="7" height="7" rx="2" />
-          <rect x="13" y="13" width="7" height="7" rx="2" />
-        </>
-      ),
-    },
-    {
       href: dailyHubPath(locale),
       label: t.tabs.daily,
       active: path.replace(/\/$/, "").endsWith(`/${dailySegment[locale]}`),
@@ -63,13 +50,24 @@ export function TabBar({ locale }: { locale: Locale }) {
       ),
     },
     {
+      href: localePath(locale, "leaderboard/"),
+      label: t.tabs.leaderboard,
+      active: path.replace(/\/$/, "").endsWith("/leaderboard"),
+      nofollow: true,
+      icon: <path d="M7 4h10v5a5 5 0 0 1-10 0z M7 6H4v1a3 3 0 0 0 3 3 M17 6h3v1a3 3 0 0 1-3 3 M12 14v3 M8 20h8 M9.5 17h5v3h-5z" />,
+    },
+    {
       href: localePath(locale, "me/"),
-      label: t.tabs.myGames,
+      label: t.tabs.me,
       active: path.replace(/\/$/, "").endsWith("/me"),
       // the profile page is private (robots.txt keeps crawlers out): don't send them there
       nofollow: true,
       icon: (
-        <path d="M12 20 C5 15 3 12 3 8.5 C3 6 5 4 7.5 4 C9.5 4 11 5 12 6.5 C13 5 14.5 4 16.5 4 C19 4 21 6 21 8.5 C21 12 19 15 12 20 Z" />
+        <>
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="10" r="3" />
+          <path d="M6.5 18.2c1.3-2.1 3.2-3.2 5.5-3.2s4.2 1.1 5.5 3.2" />
+        </>
       ),
     },
   ];

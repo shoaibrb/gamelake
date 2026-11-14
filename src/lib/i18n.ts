@@ -77,7 +77,7 @@ export type Dictionary = {
     /** Label before the footer's line of popular games. */
     popular: string;
   };
-  tabs: { home: string; browse: string; daily: string; myGames: string };
+  tabs: { home: string; browse: string; daily: string; myGames: string; leaderboard: string; me: string };
   install: {
     title: string;
     body: string;
@@ -115,7 +115,7 @@ const en: Dictionary = {
   howToPlay: "How to play",
   backToGames: "Back to games",
   footer: { about: "About", developers: "For developers", privacy: "Privacy", terms: "Terms", contact: "Contact", operated: "Operated by Escenders", cats: { board: "Board games", cards: "Card games", puzzle: "Puzzles", word: "Word games", arcade: "Arcade", couples: "Couples games" }, popular: "Popular" },
-  tabs: { home: "Home", browse: "Browse", daily: "Daily", myGames: "My games" },
+  tabs: { home: "Home", browse: "Browse", daily: "Daily", myGames: "My games", leaderboard: "Leaderboard", me: "Me" },
   install: {
     title: "Add GameLake to your home screen.",
     body: "Opens like an app, no store needed.",
@@ -153,7 +153,7 @@ const es: Dictionary = {
   howToPlay: "Cómo jugar",
   backToGames: "Volver a los juegos",
   footer: { about: "Acerca de", developers: "Desarrolladores", privacy: "Privacidad", terms: "Términos", contact: "Contacto", operated: "Gestionado por Escenders", cats: { board: "Juegos de mesa", cards: "Juegos de cartas", puzzle: "Puzzles", word: "Juegos de palabras", arcade: "Arcade", couples: "Juegos para parejas" }, popular: "Populares" },
-  tabs: { home: "Inicio", browse: "Explorar", daily: "Diarios", myGames: "Mis juegos" },
+  tabs: { home: "Inicio", browse: "Explorar", daily: "Diarios", myGames: "Mis juegos", leaderboard: "Clasificación", me: "Perfil" },
   install: {
     title: "Añade GameLake a tu pantalla de inicio.",
     body: "Se abre como una app, sin tienda.",
@@ -191,7 +191,7 @@ const pt: Dictionary = {
   howToPlay: "Como jogar",
   backToGames: "Voltar aos jogos",
   footer: { about: "Sobre", developers: "Para desenvolvedores", privacy: "Privacidade", terms: "Termos", contact: "Contato", operated: "Operado pela Escenders", cats: { board: "Jogos de tabuleiro", cards: "Jogos de cartas", puzzle: "Quebra-cabeças", word: "Jogos de palavras", arcade: "Arcade", couples: "Jogos para casais" }, popular: "Populares" },
-  tabs: { home: "Início", browse: "Explorar", daily: "Diários", myGames: "Meus jogos" },
+  tabs: { home: "Início", browse: "Explorar", daily: "Diários", myGames: "Meus jogos", leaderboard: "Ranking", me: "Perfil" },
   install: {
     title: "Adicione o GameLake à tela inicial.",
     body: "Abre como um app, sem loja.",
@@ -229,7 +229,7 @@ const tr: Dictionary = {
   howToPlay: "Nasıl oynanır",
   backToGames: "Oyunlara dön",
   footer: { about: "Hakkında", developers: "Geliştiriciler", privacy: "Gizlilik", terms: "Koşullar", contact: "İletişim", operated: "Escenders tarafından işletilir", cats: { board: "Masa oyunları", cards: "Kart oyunları", puzzle: "Zeka oyunları", word: "Kelime oyunları", arcade: "Arcade", couples: "Çiftler için oyunlar" }, popular: "Popüler" },
-  tabs: { home: "Ana sayfa", browse: "Keşfet", daily: "Günlük", myGames: "Oyunlarım" },
+  tabs: { home: "Ana sayfa", browse: "Keşfet", daily: "Günlük", myGames: "Oyunlarım", leaderboard: "Sıralama", me: "Profil" },
   install: {
     title: "GameLake'i ana ekranına ekle.",
     body: "Uygulama gibi açılır, mağaza gerekmez.",
@@ -267,7 +267,7 @@ const fr: Dictionary = {
   howToPlay: "Comment jouer",
   backToGames: "Retour aux jeux",
   footer: { about: "À propos", developers: "Développeurs", privacy: "Confidentialité", terms: "Conditions", contact: "Contact", operated: "Exploité par Escenders", cats: { board: "Jeux de société", cards: "Jeux de cartes", puzzle: "Jeux de réflexion", word: "Jeux de mots", arcade: "Arcade", couples: "Jeux pour couples" }, popular: "Populaires" },
-  tabs: { home: "Accueil", browse: "Explorer", daily: "Du jour", myGames: "Mes jeux" },
+  tabs: { home: "Accueil", browse: "Explorer", daily: "Du jour", myGames: "Mes jeux", leaderboard: "Classement", me: "Profil" },
   install: {
     title: "Ajoutez GameLake à votre écran d'accueil.",
     body: "S'ouvre comme une app, sans store.",
@@ -305,7 +305,7 @@ const de: Dictionary = {
   howToPlay: "So wird gespielt",
   backToGames: "Zurück zu den Spielen",
   footer: { about: "Über uns", developers: "Für Entwickler", privacy: "Datenschutz", terms: "Nutzungsbedingungen", contact: "Kontakt", operated: "Betrieben von Escenders", cats: { board: "Brettspiele", cards: "Kartenspiele", puzzle: "Denkspiele", word: "Wortspiele", arcade: "Arcade", couples: "Spiele für Paare" }, popular: "Beliebt" },
-  tabs: { home: "Start", browse: "Entdecken", daily: "Täglich", myGames: "Meine Spiele" },
+  tabs: { home: "Start", browse: "Entdecken", daily: "Täglich", myGames: "Meine Spiele", leaderboard: "Bestenliste", me: "Profil" },
   install: {
     title: "GameLake auf den Startbildschirm legen.",
     body: "Öffnet sich wie eine App, ohne Store.",
@@ -343,7 +343,7 @@ const pl: Dictionary = {
   howToPlay: "Jak grać",
   backToGames: "Wróć do gier",
   footer: { about: "O nas", developers: "Dla deweloperów", privacy: "Prywatność", terms: "Regulamin", contact: "Kontakt", operated: "Prowadzone przez Escenders", cats: { board: "Gry planszowe", cards: "Gry karciane", puzzle: "Gry logiczne", word: "Gry słowne", arcade: "Gry zręcznościowe", couples: "Gry dla par" }, popular: "Popularne" },
-  tabs: { home: "Start", browse: "Przeglądaj", daily: "Codziennie", myGames: "Moje gry" },
+  tabs: { home: "Start", browse: "Przeglądaj", daily: "Codziennie", myGames: "Moje gry", leaderboard: "Ranking", me: "Profil" },
   install: {
     title: "Dodaj GameLake do ekranu głównego.",
     body: "Otwiera się jak aplikacja, bez sklepu.",
@@ -381,7 +381,7 @@ const it: Dictionary = {
   howToPlay: "Come si gioca",
   backToGames: "Torna ai giochi",
   footer: { about: "Chi siamo", developers: "Per sviluppatori", privacy: "Privacy", terms: "Termini", contact: "Contatti", operated: "Gestito da Escenders", cats: { board: "Giochi da tavolo", cards: "Giochi di carte", puzzle: "Giochi di logica", word: "Giochi di parole", arcade: "Giochi arcade", couples: "Giochi per coppie" }, popular: "Popolari" },
-  tabs: { home: "Home", browse: "Sfoglia", daily: "Ogni giorno", myGames: "I miei giochi" },
+  tabs: { home: "Home", browse: "Sfoglia", daily: "Ogni giorno", myGames: "I miei giochi", leaderboard: "Classifica", me: "Profilo" },
   install: {
     title: "Aggiungi GameLake alla schermata Home.",
     body: "Si apre come un'app, senza passare dallo store.",

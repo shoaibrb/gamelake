@@ -94,6 +94,15 @@ const SCHEMA = [
     updated_at INTEGER NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS scores_time ON scores(created_at)`,
+  // Site-wide leaderboard: each player's XP at the start of a week (base) and now (xp). Points this week = xp - base.
+  `CREATE TABLE IF NOT EXISTS xp_weeks (
+    user_id TEXT NOT NULL,
+    week TEXT NOT NULL,
+    base INTEGER NOT NULL,
+    xp INTEGER NOT NULL,
+    PRIMARY KEY (user_id, week)
+  )`,
+  `CREATE INDEX IF NOT EXISTS xp_weeks_week ON xp_weeks(week)`,
   // Anonymous daily counters: no user, no IP, nothing personal.
   `CREATE TABLE IF NOT EXISTS counters (
     day TEXT NOT NULL,
@@ -165,7 +174,7 @@ const PUSH_SCHEMA = `CREATE TABLE IF NOT EXISTS push_subs (
   )`;
 
 const EVENT_KINDS = new Set(["view", "start", "finish"]);
-const PAGES = new Set(["home", "me", "cat-board", "cat-cards", "cat-puzzle", "cat-word", "cat-arcade", "battleship", "solitaire", "spider", "freecell", "mahjong", "2048", "minesweeper", "sudoku", "wordsearch", "crossword", "snake", "tictactoe", "connect4", "chess", "bubbleshooter", "blockpuzzle", "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "dominoes", "spacerocks", "minigolf", "brickbreaker", "pinball", "whackamole", "airhockey", "dinorun", "pingpong", "tabletennis", "drift", "mancala", "scramble", "groups", "hearts", "crazyeights", "spades", "pyramid", "belote", "chinesecheckers", "batak", "farkle", "okey", "wordladder", "rivercrossing", "golf", "tripeaks", "backgammon", "hangman", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "burraco", "scala40", "machiavelli", "briscola", "scopa", "tressette", "thisorthat", "drawtogether", "hopsketch", "datenight", "deepquestions", "fallinlove", "firstdate", "flirty", "hottakes", "knowme", "longdistance", "memories", "mostlikely", "neverhaveiever", "redgreen", "truthordare", "wouldyourather", "lovelanguage", "daily", "couples", "guide", "guides", "legal", "contribute", "developers"]);
+const PAGES = new Set(["home", "me", "leaderboard", "cat-board", "cat-cards", "cat-puzzle", "cat-word", "cat-arcade", "battleship", "solitaire", "spider", "freecell", "mahjong", "2048", "minesweeper", "sudoku", "wordsearch", "crossword", "snake", "tictactoe", "connect4", "chess", "bubbleshooter", "blockpuzzle", "checkers", "jigsaw", "wordguess", "wordquad", "flags", "mapquiz", "reversi", "ludo", "watersort", "nonograms", "dominoes", "spacerocks", "minigolf", "brickbreaker", "pinball", "whackamole", "airhockey", "dinorun", "pingpong", "tabletennis", "drift", "mancala", "scramble", "groups", "hearts", "crazyeights", "spades", "pyramid", "belote", "chinesecheckers", "batak", "farkle", "okey", "wordladder", "rivercrossing", "golf", "tripeaks", "backgammon", "hangman", "yatzy", "dotsandboxes", "cribbage", "memory", "pinochle", "shutthebox", "morris", "truco", "burraco", "scala40", "machiavelli", "briscola", "scopa", "tressette", "thisorthat", "drawtogether", "hopsketch", "datenight", "deepquestions", "fallinlove", "firstdate", "flirty", "hottakes", "knowme", "longdistance", "memories", "mostlikely", "neverhaveiever", "redgreen", "truthordare", "wouldyourather", "lovelanguage", "daily", "couples", "guide", "guides", "legal", "contribute", "developers"]);
 const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it"]);
 
 /** Columns added after launch; each is applied once and ignored if present. */
@@ -252,6 +261,20 @@ const bearer = (req: Request) => (req.headers.get("authorization") ?? "").replac
 
 const now = () => Math.floor(Date.now() / 1000);
 const utcDay = (t = Date.now()) => new Date(t).toISOString().slice(0, 10);
+/** Monday (UTC) of the week holding t: the site-wide leaderboard's week. */
+const weekKey = (t = Date.now()) => {
+  const d = new Date(t);
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
+};
+/** A jump bigger than this in one save (a sign-in merging another device, a tampered profile) doesn't count as points this week. */
+const WEEK_JUMP = 10_000;
+/** Only people with an account show on leaderboards (Shoaib, 14 Nov 2026); guests are invited to sign up. */
+const ON_BOARDS = "username IS NOT NULL AND banned = 0";
+const ON_BOARDS_U = "u.username IS NOT NULL AND u.banned = 0";
+/** Content rule (9 Nov 2026): that country's name or flag is never shown, so it has no row or flag on the boards. */
+const HIDDEN_COUNTRIES = "'IL'";
+const shownCountry = (c: string | null) => (c && c !== "IL" ? c : null);
 
 function json(
   data: unknown,
@@ -422,7 +445,7 @@ const publicUser = (u: User) => ({
 
 function profileColumns(
   profile: unknown,
-): { hat: string; level: number; text: string } | null {
+): { hat: string; level: number; xp: number; text: string } | null {
   if (!profile || typeof profile !== "object") return null;
   const text = JSON.stringify(profile);
   if (text.length > 8_000) return null;
@@ -434,12 +457,13 @@ function profileColumns(
     typeof p.xp === "number" && Number.isFinite(p.xp)
       ? Math.max(0, Math.min(p.xp, 10_000_000))
       : 0;
+  const total = Math.floor(xp);
   let level = 1;
   while (xp >= 150 + (level - 1) * 90) {
     xp -= 150 + (level - 1) * 90;
     level++;
   }
-  return { hat, level, text };
+  return { hat, level, xp: total, text };
 }
 
 export const onRequest: PagesFunction<Env> = async (ctx) => {
@@ -454,6 +478,15 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       } catch {
         /* already applied */
       }
+    }
+    try {
+      // total XP as its own column for the site-wide leaderboard; filled once from the saved profiles
+      await db.prepare(`ALTER TABLE users ADD COLUMN xp INTEGER NOT NULL DEFAULT 0`).run();
+      await db
+        .prepare(`UPDATE users SET xp = MIN(10000000, MAX(0, CAST(COALESCE(json_extract(profile, '$.xp'), 0) AS INTEGER))) WHERE profile IS NOT NULL`)
+        .run();
+    } catch {
+      /* already there */
     }
     await migrateEmbedSites(db);
     await migrateCounters(db).catch(() => {});
@@ -552,6 +585,54 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       );
     }
 
+    // ---- site-wide leaderboards: points (XP) by player or by country --------
+    if (path === "ranks" && method === "GET") {
+      const board = url.searchParams.get("board") === "countries" ? "countries" : "players";
+      const week = url.searchParams.get("period") !== "all";
+      const wk = weekKey();
+      // value per player: points this week, or total XP
+      const src = week
+        ? `SELECT u.id, u.name, u.hat, u.level, u.country, (w.xp - w.base) AS v FROM xp_weeks w JOIN users u ON u.id = w.user_id WHERE w.week = ? AND ${ON_BOARDS_U} AND w.xp > w.base`
+        : `SELECT u.id, u.name, u.hat, u.level, u.country, u.xp AS v FROM users u WHERE ${ON_BOARDS_U} AND u.xp > 0`;
+      const args = week ? [wk] : [];
+      const me = await currentUser(db, req);
+      const reset = Date.parse(`${wk}T00:00:00Z`) + 7 * 86_400_000;
+      if (board === "countries") {
+        const rows = await db
+          .prepare(`SELECT country, SUM(v) AS v, COUNT(*) AS n FROM (${src}) WHERE country IS NOT NULL AND country NOT IN (${HIDDEN_COUNTRIES}) GROUP BY country ORDER BY v DESC LIMIT 30`)
+          .bind(...args)
+          .all<{ country: string; v: number; n: number }>();
+        const mine = me ? shownCountry((await db.prepare("SELECT country FROM users WHERE id = ?").bind(me.id).first<{ country: string | null }>())?.country ?? null) : null;
+        return json({
+          rows: (rows.results ?? []).map((r, i) => ({ rank: i + 1, country: r.country, value: r.v, players: r.n, me: r.country === mine })),
+          country: mine,
+          reset: week ? reset : null,
+        });
+      }
+      const top = await db
+        .prepare(`SELECT * FROM (${src}) ORDER BY v DESC, id ASC LIMIT 20`)
+        .bind(...args)
+        .all<{ id: string; name: string; hat: string; level: number; country: string | null; v: number }>();
+      let mine: { rank: number; value: number; level: number; country: string | null; next: { name: string; value: number } | null } | null = null;
+      if (me?.username) {
+        const my = await db.prepare(`SELECT * FROM (${src}) WHERE id = ?`).bind(...args, me.id).first<{ v: number; level: number; country: string | null }>();
+        if (my) {
+          const above = await db.prepare(`SELECT COUNT(*) AS n FROM (${src}) WHERE v > ?`).bind(...args, my.v).first<{ n: number }>();
+          const next = await db
+            .prepare(`SELECT name, v FROM (${src}) WHERE v > ? ORDER BY v ASC LIMIT 1`)
+            .bind(...args, my.v)
+            .first<{ name: string; v: number }>();
+          mine = { rank: (above?.n ?? 0) + 1, value: my.v, level: my.level, country: shownCountry(my.country), next: next ? { name: next.name, value: next.v } : null };
+        }
+      }
+      return json({
+        rows: (top.results ?? []).map((r, i) => ({ rank: i + 1, name: r.name, hat: r.hat, level: r.level, country: shownCountry(r.country), value: r.v, me: r.id === me?.id })),
+        me: mine,
+        claimed: !!me?.username,
+        reset: week ? reset : null,
+      });
+    }
+
     // ---- public leaderboard ------------------------------------------------
     if (path === "leaderboard" && method === "GET") {
       const game = url.searchParams.get("game") ?? "";
@@ -575,7 +656,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
         args.push(now() - 7 * 86_400);
       }
       if (vs) where += " AND won = 1";
-      where += " AND user_id NOT IN (SELECT id FROM users WHERE banned = 1)";
+      where += ` AND user_id IN (SELECT id FROM users WHERE ${ON_BOARDS})`;
       const top = await db
         .prepare(
           `SELECT b.user_id, b.v, u.name, u.hat, u.level FROM (SELECT user_id, ${agg} AS v, MIN(created_at) AS t FROM scores WHERE ${where} GROUP BY user_id) b
@@ -591,7 +672,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
         }>();
       const me = await currentUser(db, req);
       let mine: { rank: number; value: number } | null = null;
-      if (me) {
+      if (me?.username) {
         const my = await db
           .prepare(
             `SELECT ${agg} AS v FROM scores WHERE ${where} AND user_id = ?`,
@@ -925,12 +1006,24 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       const b = await body<{ profile: unknown }>(req);
       const cols = profileColumns(b.profile);
       if (!cols) return fail(400, "bad_profile");
-      await db
-        .prepare(
-          "UPDATE users SET profile = ?, profile_at = ?, hat = ?, level = ?, seen_at = ?, country = COALESCE(?, country) WHERE id = ?",
-        )
-        .bind(cols.text, now(), cols.hat, cols.level, now(), playerCountry(req), user.id)
-        .run();
+      const old = (await db.prepare("SELECT xp FROM users WHERE id = ?").bind(user.id).first<{ xp: number }>())?.xp ?? 0;
+      const jump = cols.xp - old;
+      await db.batch([
+        db
+          .prepare(
+            "UPDATE users SET profile = ?, profile_at = ?, hat = ?, level = ?, xp = ?, seen_at = ?, country = COALESCE(?, country) WHERE id = ?",
+          )
+          .bind(cols.text, now(), cols.hat, cols.level, cols.xp, now(), playerCountry(req), user.id),
+        // this week's points: a normal gain counts; a big jump or a drop moves the base instead
+        db
+          .prepare(
+            `INSERT INTO xp_weeks (user_id, week, base, xp) VALUES (?, ?, ?, ?)
+             ON CONFLICT (user_id, week) DO UPDATE SET
+               base = xp_weeks.base + CASE WHEN excluded.xp < xp_weeks.xp OR excluded.xp - xp_weeks.xp > ${WEEK_JUMP} THEN excluded.xp - xp_weeks.xp ELSE 0 END,
+               xp = excluded.xp`,
+          )
+          .bind(user.id, weekKey(), jump >= 0 && jump <= WEEK_JUMP ? old : cols.xp, cols.xp),
+      ]);
       return json({ ok: true, hat: cols.hat, level: cols.level });
     }
 

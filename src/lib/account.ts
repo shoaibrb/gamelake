@@ -401,3 +401,28 @@ export type History = {
   totals: { game: string; played: number; won: number; best: number }[];
 };
 export const history = () => api<History>("history");
+
+export type RankRow = {
+  rank: number;
+  name: string;
+  hat: string;
+  level: number;
+  country: string | null;
+  value: number;
+  me: boolean;
+};
+/** Site-wide board: points (XP) this week or all time, people with an account only. */
+export type Ranks = {
+  rows: RankRow[];
+  me: { rank: number; value: number; level: number; country: string | null; next: { name: string; value: number } | null } | null;
+  claimed: boolean;
+  /** When this week's board starts over (ms), null for all time. */
+  reset: number | null;
+};
+export type CountryRanks = {
+  rows: { rank: number; country: string; value: number; players: number; me: boolean }[];
+  country: string | null;
+  reset: number | null;
+};
+export const ranks = (period: "week" | "all") => api<Ranks>(`ranks?board=players&period=${period}`);
+export const countryRanks = (period: "week" | "all") => api<CountryRanks>(`ranks?board=countries&period=${period}`);

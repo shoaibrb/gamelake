@@ -1,368 +1,305 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
-import {
-  ACCOUNT_EVENT,
-  ApiError,
-  SCORE_EVENT,
-  claim,
-  deleteAccount,
-  ensureSession,
-  getAccount,
-  history,
-  login,
-  logout,
-  refreshMe,
-  rename,
-  type AccountUser,
-  type History,
-} from "@/lib/account";
-import { accountStrings, hatEmoji } from "@/lib/accountStrings";
-import { games } from "@/lib/games";
-import { localePath, type Locale } from "@/lib/i18n";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { SCORE_EVENT, history, ranks, vsGames, type History, type Ranks } from "@/lib/account";
+import { meStrings } from "@/lib/meStrings";
+import { retentionStrings } from "@/lib/retentionStrings";
+import { coverAlt, games, type Game } from "@/lib/games";
+import { hreflang, localePath, type Locale } from "@/lib/i18n";
+import { useRecent } from "@/lib/recent";
+import { useAccount, useSignupPrompt } from "@/lib/useAccount";
 import { Mascot } from "@/games/shared/Mascot";
-import { ACH_EVENT } from "@/games/shared/achievements";
-import {
-  levelFromXp,
-  loadProfile,
-  loadProfileForDailies,
-  saveProfile,
-  type Hat,
-  type Profile,
-} from "@/games/shared/profile";
+import { ACH_EVENT, ACHIEVEMENTS, progressOf } from "@/games/shared/achievements";
+import { DAILY_IDS, currentStreak, isDailyDone, lastDays, todayKey } from "@/games/shared/dailies";
+import { achCtx, levelFromXp, loadProfile, loadProfileForDailies, type Profile } from "@/games/shared/profile";
 import { gameHref } from "./GameCard";
+import { GameArt } from "./GameArt";
 import { OfflineDownloads } from "./Offline";
-import { AppLanguage } from "./AppMode";
-import { DailyReminder } from "./DailyReminder";
-import { WallSwitch } from "./WallSwitch";
-import { AchievementsGrid } from "./AchievementsGrid";
 import { PageTracker } from "./PageTracker";
-import s from "./account.module.css";
-import { HopsBadge } from "@/components/HopsBadge";
+import { SettingsSheet } from "./SettingsSheet";
+import { SignUpSheet } from "./SignUpSheet";
+import m from "./me.module.css";
+
+/** Shown to someone who hasn't played anything yet. */
+const STARTERS = ["solitaire", "2048", "wordguess", "chess", "minigolf", "sudoku"];
+const byId = (id: string) => games.find((g) => g.id === id);
+const isVs = (id: string) => (vsGames as readonly string[]).includes(id);
+
+export function GearIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3" />
+      <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
+    </svg>
+  );
+}
+
+function Shelf({ title, link, children }: { title: string; link?: ReactNode; children: ReactNode }) {
+  return (
+    <section className={m.section}>
+      <div className={m.sh}>
+        <h2>{title}</h2>
+        {link}
+      </div>
+      {children}
+    </section>
+  );
+}
 
 export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }) {
-  const t = accountStrings[locale];
+  const t = meStrings[locale];
+  const ach = retentionStrings[locale].ach;
+  const fmt = (v: number) => v.toLocaleString(hreflang[locale]);
+  const { user, online, sync } = useAccount();
+  const prompt = useSignupPrompt(user, online);
+  const [settings, setSettings] = useState(false);
   const [profile, setProfile] = useState<Profile | null>(null);
-  const [user, setUser] = useState<AccountUser | null>(null);
-  const [online, setOnline] = useState<boolean | null>(null);
   const [hist, setHist] = useState<History | null>(null);
-  const [name, setName] = useState("");
-  const [nameMsg, setNameMsg] = useState("");
-  const [form, setForm] = useState<"claim" | "login">("claim");
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [err, setErr] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [board, setBoard] = useState<Ranks | null>(null);
+  const recent = useRecent();
+  const lbHref = localePath(locale, "leaderboard/");
 
-  const errText = (e: unknown) =>
-    t.errors[e instanceof ApiError ? e.code : "default"] ?? t.errors.default;
-
-  const sync = useCallback(async () => {
+  useEffect(() => {
     setProfile(loadProfileForDailies());
-    const acc = getAccount() ?? (await ensureSession());
-    if (!acc) {
-      setOnline(false);
-      return;
-    }
-    setOnline(true);
-    setUser(acc.user);
-    setName(acc.user.name);
-    try {
-      const u = await refreshMe();
-      if (u) {
-        setUser(u);
-        setName(u.name);
-      }
+    const load = () => {
       setProfile(loadProfile());
-      setHist(await history());
-    } catch {
-      /* show what we have */
-    }
-  }, []);
-
-  useEffect(() => {
-    void sync();
-    const onScore = () =>
-      void history()
-        .then(setHist)
-        .catch(() => {});
-    window.addEventListener(SCORE_EVENT, onScore);
-    return () => window.removeEventListener(SCORE_EVENT, onScore);
-  }, [sync]);
-
-  useEffect(() => {
-    const onAch = () => setProfile(loadProfile());
-    window.addEventListener(ACH_EVENT, onAch);
-    return () => window.removeEventListener(ACH_EVENT, onAch);
-  }, []);
-
-  useEffect(() => {
-    const onAcc = () => {
-      const a = getAccount();
-      if (a) setUser(a.user);
+      void history().then(setHist).catch(() => {});
     };
-    window.addEventListener(ACCOUNT_EVENT, onAcc);
-    return () => window.removeEventListener(ACCOUNT_EVENT, onAcc);
+    window.addEventListener(SCORE_EVENT, load);
+    window.addEventListener(ACH_EVENT, load);
+    return () => {
+      window.removeEventListener(SCORE_EVENT, load);
+      window.removeEventListener(ACH_EVENT, load);
+    };
   }, []);
-
-  const saveName = async (e: FormEvent) => {
-    e.preventDefault();
-    try {
-      await rename(name);
-      setNameMsg(t.saved);
-    } catch (x) {
-      setNameMsg(
-        x instanceof ApiError && x.code === "bad_name" ? t.badName : errText(x),
-      );
-    }
-  };
-
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
-    setBusy(true);
-    setErr("");
-    try {
-      if (form === "claim") await claim(username, password);
-      else await login(username, password);
-      setPassword("");
-      await sync();
-    } catch (x) {
-      setErr(errText(x));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const pickHat = (h: Hat) => {
-    if (!profile) return;
-    const p = { ...profile, hat: h };
-    saveProfile(p);
-    setProfile(p);
-  };
+  useEffect(() => {
+    if (!online) return;
+    setProfile(loadProfile());
+    void history().then(setHist).catch(() => {});
+    if (user?.claimed) void ranks("week").then(setBoard).catch(() => {});
+    else setBoard(null);
+  }, [online, user?.claimed]);
 
   const lv = profile ? levelFromXp(profile.xp) : null;
-  const gameName = (id: string) =>
-    games.find((g) => g.id === id)?.name[locale] ?? id;
+  const day = todayKey();
+  const left = profile ? DAILY_IDS.filter((id) => !isDailyDone(profile, id, day)).length : DAILY_IDS.length;
+  const streak = profile ? currentStreak(profile, day) : 0;
+  const week = useMemo(() => lastDays(7, day), [day]);
+  const dayLetter = (key: string) => {
+    const [y, mo, d] = key.split("-").map(Number);
+    return new Intl.DateTimeFormat(hreflang[locale], { weekday: "narrow" }).format(new Date(y, mo - 1, d));
+  };
+
+  // games to jump back into: recently played, with the best result next to each
+  const totals = new Map((hist?.totals ?? []).map((x) => [x.game, x]));
+  const jump = (recent.length ? recent : STARTERS).map(byId).filter((g): g is Game => !!g).slice(0, 8);
+  const resultLine = (g: Game) => {
+    const x = totals.get(g.id);
+    if (!x) return null;
+    if (isVs(g.id)) return x.won ? t.wins(x.won) : null;
+    return x.best ? t.best(fmt(x.best)) : null;
+  };
+
+  // the badge closest to unlocking
+  const nextBadge = useMemo(() => {
+    if (!profile) return null;
+    const ctx = achCtx(profile);
+    return (
+      ACHIEVEMENTS.map((a) => ({ a, pr: progressOf(a, ctx) }))
+        .filter((x) => !x.pr.done)
+        .sort((x, y) => y.pr.n / y.pr.of - x.pr.n / x.pr.of)[0] ?? null
+    );
+  }, [profile]);
+
+  // collection: what's played, and a few untried games from the category played most
+  const played = new Set(profile?.played ?? []);
+  const catCount = new Map<string, number>();
+  for (const id of played) {
+    const c = byId(id)?.category;
+    if (c) catCount.set(c, (catCount.get(c) ?? 0) + 1);
+  }
+  const topCat = [...catCount.entries()].sort((x, y) => y[1] - x[1])[0]?.[0];
+  const untried = games.filter((g) => !played.has(g.id) && (!topCat || g.category === topCat)).slice(0, 3);
+  const untriedAll = untried.length ? untried : games.filter((g) => !played.has(g.id)).slice(0, 3);
+
+  const guest = online && user && !user.claimed;
 
   return (
-    <div className={s.page}>
+    <div className={m.page}>
       <PageTracker page="me" locale={locale} />
-      <h1 className={s.title}>{t.myGames}</h1>
+      <div className={m.titleRow}>
+        <h1 className={m.title}>{t.title}</h1>
+        <button type="button" className={m.iconBtn} onClick={() => setSettings(true)} aria-label={t.settings} title={t.settings}>
+          <GearIcon />
+        </button>
+      </div>
+
+      {/* hello, streak and level */}
+      <section className={m.hero}>
+        <Mascot mood="happy" size={72} hat={profile?.hat ?? "none"} />
+        <div className={m.heroText}>
+          <p className={m.heroSay}>
+            {t.hello(user?.name ?? "…")} {streak ? t.streak(streak) : t.noStreak}
+          </p>
+          <p className={m.muted}>{left ? t.dailiesLeft(left) : t.dailiesDone}</p>
+          <ol className={m.week} aria-hidden="true">
+            {week.map((k) => {
+              const done = !!profile?.dailyDays?.[k];
+              return (
+                <li key={k} className={done ? m.dayOn : k === day ? m.dayNow : undefined}>
+                  {dayLetter(k)}
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+
       {today}
 
-      <div id="downloads" style={{ marginBottom: "var(--space-6)", scrollMarginTop: "var(--header-h)" }}>
-        <OfflineDownloads locale={locale} />
-      </div>
-      <AppLanguage locale={locale} />
+      <Shelf title={recent.length ? t.jumpBack : t.startHere}>
+        <div className={m.row}>
+          {jump.map((g) => {
+            const line = resultLine(g);
+            return (
+              <Link key={g.id} href={gameHref(locale, g)} className={m.tile}>
+                <span className={m.tileArt}>
+                  <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
+                </span>
+                <span className={m.tileName}>{g.name[locale]}</span>
+                <span className={m.tileMeta}>
+                  {line ? (
+                    <>
+                      {line} · <b>{t.beatIt}</b>
+                    </>
+                  ) : (
+                    <b>{t.play} ›</b>
+                  )}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </Shelf>
 
-      <div className={s.grid}>
-        {/* Hops and progress */}
-        <section className={s.card}>
-          <div className={s.hero}>
-            <Mascot mood="happy" size={120} hat={profile?.hat ?? "none"} />
-            <div>
-              <p className={s.big}>{user?.name ?? "…"}</p>
-              {lv && (
-                <>
-                  <p className={s.muted}>
-                    {t.level} {lv.level} · {profile?.xp.toLocaleString(locale)}{" "}
-                    {t.xp}
-                  </p>
-                  <div className={s.bar} aria-hidden="true">
-                    <span
-                      style={{
-                        width: `${Math.round((lv.into / lv.need) * 100)}%`,
-                      }}
-                    />
-                  </div>
-                </>
-              )}
+      <Shelf
+        title={t.upNext}
+        link={
+          <Link href={lbHref} className={m.more}>
+            {t.leaderboard} ›
+          </Link>
+        }
+      >
+        <div className={m.grid2}>
+          {lv && (
+            <div className={`${m.box} ${m.wide}`}>
+              <span className={m.lv}>{lv.level}</span>
+              <div style={{ flex: 1 }}>
+                <p className={m.k}>{t.toLevel(fmt(lv.need - lv.into), lv.level + 1)}</p>
+                <div className={m.bar}>
+                  <i style={{ width: `${Math.round((lv.into / lv.need) * 100)}%` }} />
+                </div>
+              </div>
             </div>
+          )}
+          <div className={m.box}>
+            <span className={m.boxIcon} aria-hidden="true">
+              {nextBadge?.a.icon ?? "🏅"}
+            </span>
+            <p className={m.k}>{nextBadge ? t.almostThere : ach.title}</p>
+            <p className={m.v}>{nextBadge ? (ach.items[nextBadge.a.id]?.[0] ?? nextBadge.a.id) : t.allBadges}</p>
+            {nextBadge && (
+              <>
+                <p className={m.small}>{ach.items[nextBadge.a.id]?.[1]}</p>
+                <div className={m.bar}>
+                  <i style={{ width: `${Math.round((nextBadge.pr.n / nextBadge.pr.of) * 100)}%`, background: "var(--ripple)" }} />
+                </div>
+              </>
+            )}
           </div>
-          {profile && (
+          <Link href={lbHref} className={m.box}>
+            <span className={m.boxIcon} aria-hidden="true">
+              🏆
+            </span>
+            <p className={m.k}>{t.thisWeek}</p>
+            {board?.me ? (
+              <>
+                <p className={m.v}>{t.rankLine(board.me.rank)}</p>
+                <p className={m.small}>{board.me.next ? t.toPass(fmt(board.me.next.value - board.me.value + 1), board.me.next.name) : t.topSpot}</p>
+              </>
+            ) : (
+              <>
+                <p className={m.v}>{t.playToRank}</p>
+                <p className={m.small}>{guest ? t.guestCardBody : t.getRanked}</p>
+              </>
+            )}
+          </Link>
+        </div>
+      </Shelf>
+
+      <Shelf
+        title={t.collection}
+        link={
+          <Link href={`${localePath(locale)}#new`} className={m.more}>
+            {t.allGames} ›
+          </Link>
+        }
+      >
+        <div className={m.box}>
+          <p className={m.count}>
+            <b>{played.size}</b> {t.triedOf(games.length)}
+          </p>
+          <div className={m.dots} aria-hidden="true">
+            {games.map((g) => (
+              <i key={g.id} className={played.has(g.id) ? m.dotOn : undefined} />
+            ))}
+          </div>
+          {untriedAll.length > 0 && (
             <>
-              <h3 className={s.h3}>{t.hats}</h3>
-              <div className={s.hats}>
-                {profile.hats.map((h) => (
-                  <button
-                    key={h}
-                    type="button"
-                    className={s.hatBtn}
-                    aria-pressed={profile.hat === h}
-                    onClick={() => pickHat(h)}
-                    aria-label={h}
-                  >
-                    {hatEmoji[h] || <HopsBadge size={24} />}
-                  </button>
+              <p className={m.k}>{t.notTried}</p>
+              <div className={m.mini}>
+                {untriedAll.map((g) => (
+                  <Link key={g.id} href={gameHref(locale, g)} className={m.miniCard}>
+                    <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
+                    <span>{g.name[locale]}</span>
+                  </Link>
                 ))}
               </div>
             </>
           )}
-          <div className={s.inline}>
-            <DailyReminder locale={locale} />
-          </div>
-          {online && (
-            <form className={s.inline} onSubmit={saveName}>
-              <label htmlFor="nick">{t.nickname}</label>
-              <div className={s.inlineRow}>
-                <input
-                  id="nick"
-                  value={name}
-                  maxLength={20}
-                  onChange={(e) => (setName(e.target.value), setNameMsg(""))}
-                />
-                <button type="submit" className={s.btn}>
-                  {t.save}
-                </button>
-              </div>
-              {nameMsg && <p className={s.msg}>{nameMsg}</p>}
-            </form>
-          )}
-        </section>
+        </div>
+      </Shelf>
 
-        {/* Account */}
-        <section className={s.card}>
-          {online === false ? (
-            <p className={s.note}>{t.offline}</p>
-          ) : user?.claimed ? (
-            <>
-              <p className={s.muted}>{t.signedInAs}</p>
-              <p className={s.big}>@{user.username}</p>
-              <WallSwitch locale={locale} />
-              <div className={s.actions}>
-                <button
-                  type="button"
-                  className={s.btnGhost}
-                  onClick={() =>
-                    void logout().then(
-                      () => (setUser(null), setHist(null), sync()),
-                    )
-                  }
-                >
-                  {t.signOut}
-                </button>
-                <button
-                  type="button"
-                  className={s.btnDanger}
-                  onClick={() => {
-                    if (window.confirm(t.confirmDelete))
-                      void deleteAccount().then(
-                        () => (setUser(null), setHist(null), sync()),
-                      );
-                  }}
-                >
-                  {t.deleteAccount}
-                </button>
-              </div>
-            </>
-          ) : (
-            <>
-              <h2 className={s.h2}>
-                {form === "claim" ? t.guestTitle : t.signIn}
-              </h2>
-              {form === "claim" && <p className={s.muted}>{t.guestBody}</p>}
-              <form className={s.form} onSubmit={submit}>
-                <label>
-                  {t.username}
-                  <input
-                    autoComplete="username"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    placeholder={t.usernameHint}
-                    required
-                  />
-                </label>
-                <label>
-                  {t.password}
-                  <input
-                    type="password"
-                    autoComplete={
-                      form === "claim" ? "new-password" : "current-password"
-                    }
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder={form === "claim" ? t.passwordHint : ""}
-                    required
-                  />
-                </label>
-                {err && <p className={s.err}>{err}</p>}
-                <button type="submit" className={s.btn} disabled={busy}>
-                  {form === "claim" ? t.createAccount : t.signIn}
-                </button>
-              </form>
-              <p className={s.switch}>
-                {form === "claim" ? t.haveAccount : t.newHere}{" "}
-                <button
-                  type="button"
-                  onClick={() => (
-                    setForm(form === "claim" ? "login" : "claim"),
-                    setErr("")
-                  )}
-                >
-                  {form === "claim" ? t.signIn : t.createAccount}
-                </button>
-              </p>
-            </>
-          )}
-        </section>
+      <div id="downloads" className={m.section} style={{ scrollMarginTop: "var(--header-h)" }}>
+        <OfflineDownloads locale={locale} />
       </div>
 
-      <AchievementsGrid locale={locale} profile={profile} />
+      {guest && (
+        <button type="button" className={m.keepSafe} onClick={prompt.show}>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--splash)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+          <span className={m.keepText}>
+            <b>{t.keepSafe}</b>
+            {t.keepSafeBody}
+          </span>
+          <span className={m.btn}>{t.save}</span>
+        </button>
+      )}
 
-      {/* Stats */}
-      <section className={s.card}>
-        <h2 className={s.h2}>{t.recent}</h2>
-        {!hist?.recent.length ? (
-          <p className={s.note}>
-            {t.noGames}{" "}
-            <Link href={localePath(locale)} className={s.link}>
-              {t.playSomething} →
-            </Link>
-          </p>
-        ) : (
-          <>
-            <div className={s.totals}>
-              {hist.totals.map((g) => {
-                const game = games.find((x) => x.id === g.game);
-                return (
-                  <Link
-                    key={g.game}
-                    href={game ? gameHref(locale, game) : localePath(locale)}
-                    className={s.total}
-                  >
-                    <b>{gameName(g.game)}</b>
-                    <span>
-                      {t.played} {g.played} · {t.won} {g.won}
-                    </span>
-                    <span>
-                      {t.best} {g.best.toLocaleString(locale)}
-                    </span>
-                  </Link>
-                );
-              })}
-            </div>
-            <ol className={s.rows}>
-              {hist.recent.slice(0, 12).map((r, i) => (
-                <li key={i} className={`${s.row} ${s.histRow}`}>
-                  <span className={s.hat}>{r.won ? "✅" : "💧"}</span>
-                  <span className={s.name}>
-                    {gameName(r.game)}{" "}
-                    <em>· {t[r.mode as "easy"] ?? r.mode}</em>
-                  </span>
-                  <span className={s.lvl}>
-                    {new Date(r.at * 1000).toLocaleDateString(locale, {
-                      month: "short",
-                      day: "numeric",
-                    })}
-                  </span>
-                  <b className={s.value}>{r.score.toLocaleString(locale)}</b>
-                </li>
-              ))}
-            </ol>
-          </>
-        )}
-      </section>
+      <SettingsSheet
+        locale={locale}
+        open={settings}
+        onClose={() => setSettings(false)}
+        user={user}
+        profile={profile}
+        onProfile={setProfile}
+        onSignUp={() => (setSettings(false), prompt.show())}
+        onAccountChange={() => (setSettings(false), void sync())}
+      />
+      <SignUpSheet locale={locale} open={prompt.open} onClose={prompt.later} onDone={() => (prompt.close(), void sync())} />
     </div>
   );
 }
