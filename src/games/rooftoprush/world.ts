@@ -6,6 +6,7 @@
 import * as THREE from "three";
 import { CORNER, FORK_LEFT, FORK_RIGHT, LANE_W, ROOF_W, Race, Runner, Section, headingYaw, forkBend, type Hazard, type Power, type Throw, type Tile } from "./engine";
 import { Flock, type Aim } from "./pigeons";
+import { bodyGeometry, coloredBody } from "./body";
 
 const rndOf = (seed: number) => () => {
   seed = (seed * 16807) % 2147483647;
@@ -856,41 +857,78 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   const root = new THREE.Group();
   const body = new THREE.Group();
   root.add(body);
-  const shirt = w.std(r.color, 0.65), pants = w.std("#2f3b52", 0.7), skin = w.std(SKINS[r.id % SKINS.length], 0.55);
-  const hair = w.std(["#3b2a22", "#1c1410", "#5a3220", "#2a1a12"][r.id % 4], 0.6);
-  const hips = new THREE.Group(); hips.position.y = 0.95; body.add(hips);
-  const hipM = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.16, 6, 14), pants); hipM.rotation.z = Math.PI / 2; hipM.scale.z = 0.85; hips.add(hipM);
-  const torso = new THREE.Group(); hips.add(torso);
-  const tm = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.21, 0.62, 10), shirt); tm.position.y = 0.36; tm.scale.z = 0.8; tm.castShadow = true; torso.add(tm);
-  const sh = new THREE.Mesh(new THREE.CapsuleGeometry(0.12, 0.3, 6, 14), shirt); sh.rotation.z = Math.PI / 2; sh.position.y = 0.64; sh.scale.z = 0.95; torso.add(sh);
-  const packc = w.std(["#1d5470", "#ffd166", "#ffcf5a", "#0e6f78", "#ffffff", "#ef476f", "#ff6b2c", "#7fe7ff"][r.id % 8], 0.5);
-  const pack = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.2, 6, 14), packc); pack.position.set(0, 0.42, 0.22); pack.scale.set(1.2, 1, 0.65); torso.add(pack);
-  const head = new THREE.Group(); head.position.y = 1.0; torso.add(head);
-  head.scale.setScalar(1.12);
-  const hm = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 18), skin); hm.castShadow = true; head.add(hm);
-  const hr = new THREE.Mesh(new THREE.SphereGeometry(0.232, 24, 18), hair); hr.position.set(0, 0.05, 0.03); hr.scale.set(1, 0.95, 1); head.add(hr);
+  // the skeleton: the same joints the poses below move (bones instead of plain groups, so one skinned body follows them)
+  const bone = (parent: THREE.Object3D, x: number, y: number, z = 0) => { const b = new THREE.Bone(); b.position.set(x, y, z); parent.add(b); return b; };
+  const hips = bone(body, 0, 0.95);
+  const torso = bone(hips, 0, 0);
+  const head = bone(torso, 0, 1.01);
+  const aL = bone(torso, -0.31, 0.62), eL = bone(aL, 0, -0.32);
+  const aR = bone(torso, 0.31, 0.62), eR = bone(aR, 0, -0.32);
+  const lL = bone(hips, -0.13, -0.06), kL = bone(lL, 0, -0.44);
+  const lR = bone(hips, 0.13, -0.06), kR = bone(lR, 0, -0.44);
+  // bind pose: arms out a little (so they stay apart from the body in the model)
+  aL.rotation.z = -0.45; aR.rotation.z = 0.45;
+  root.updateMatrixWorld(true);
+  const at = (o: THREE.Object3D, y = 0) => o.localToWorld(new THREE.Vector3(0, y, 0));
+  const geo = bodyGeometry({
+    hips: at(hips), head: at(head), shoulderL: at(aL), shoulderR: at(aR), elbowL: at(eL), elbowR: at(eR), handL: at(eL, -0.3), handR: at(eR, -0.3),
+    hipL: at(lL), hipR: at(lR), kneeL: at(kL), kneeR: at(kR), ankleL: at(kL, -0.41), ankleR: at(kR, -0.41),
+  });
+  const skinC = SKINS[r.id % SKINS.length];
+  const pantsC = ["#2f3b52", "#3d5a80", "#4a4e69", "#1f2933", "#5c4033", "#2b4c3f", "#3a3f58", "#6b4f3a"][r.id % 8];
+  const mesh = new THREE.SkinnedMesh(coloredBody(geo, skinC, r.color, pantsC), w.mat("skinbody", () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62 })));
+  mesh.castShadow = true;
+  mesh.frustumCulled = false;
+  body.add(mesh);
+  mesh.bind(new THREE.Skeleton([hips, torso, head, aL, eL, aR, eR, lL, kL, lR, kR]));
+  aL.rotation.z = 0; aR.rotation.z = 0;
+  const skin = w.std(skinC, 0.55);
+  const hairC = ["#3b2a22", "#1c1410", "#5a3220", "#2a1a12", "#7a4a26", "#141414", "#4a2d1c", "#b0703a"][r.id % 8];
+  const hair = w.std(hairC, 0.7);
+  // face: eyes with a highlight, brows
+  for (const sx of [-1, 1]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.034, 12, 10), w.std("#1b1b1f", 0.3)); eye.scale.set(0.85, 1.15, 0.6); eye.position.set(sx * 0.085, 0.02, -0.236); head.add(eye);
+    const hl = new THREE.Mesh(new THREE.SphereGeometry(0.011, 8, 6), w.std("#ffffff", 0.2)); hl.position.set(sx * 0.085 - 0.008, 0.033, -0.256); head.add(hl);
+    const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.012, 0.045, 3, 6), hair); brow.rotation.z = Math.PI / 2 + sx * 0.12; brow.position.set(sx * 0.085, 0.085, -0.236); head.add(brow);
+  }
+  // hair: a cap over the top and back of the head, clear of the skin (no flicker where they meet)
+  const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.262, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.51), hair);
+  hairCap.rotation.x = 0.56; hairCap.position.set(0, 0.012, 0.01); hairCap.castShadow = true; head.add(hairCap);
+  // headwear sits on the hair with a gap, so the two never fight for the same pixels
   const hat = HATS[r.id % 4];
-  const hatm = w.std(["#1d5470", "#ffd166", "#ffcf5a", "#ffffff", "#ef476f"][r.id % 5], 0.55);
-  if (hat === "cap") { const c = new THREE.Mesh(new THREE.SphereGeometry(0.245, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), hatm); c.position.y = 0.05; head.add(c); w.box(head, 0.3, 0.04, 0.26, hatm, 0, 0.06, 0.26); }
-  if (hat === "beanie") { const c = new THREE.Mesh(new THREE.SphereGeometry(0.25, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), hatm); c.position.y = 0.03; head.add(c); const p = new THREE.Mesh(new THREE.IcosahedronGeometry(0.08, 1), w.std("#ffffff")); p.position.y = 0.32; head.add(p); }
-  if (hat === "band") { const b = new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.035, 6, 16), hatm); b.rotation.x = Math.PI / 2; b.position.y = 0.08; head.add(b); }
-  if (hat === "buns") for (const s of [-1, 1]) { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.1, 1), hair); b.position.set(s * 0.16, 0.24, 0.02); head.add(b); }
-  const limb = (parent: THREE.Object3D, x: number, y: number, len: number, th: number, m1: THREE.Material, m2: THREE.Material, foot: boolean) => {
-    const a = new THREE.Group(); a.position.set(x, y, 0); parent.add(a);
-    const up = new THREE.Mesh(new THREE.CapsuleGeometry(th / 2, len - th / 2, 4, 12), m1); up.position.y = -len / 2; up.castShadow = true; a.add(up);
-    const b = new THREE.Group(); b.position.y = -len; a.add(b);
-    const lo = new THREE.Mesh(new THREE.CapsuleGeometry(th * 0.45, len * 0.95 - th * 0.45, 4, 12), m2); lo.position.y = -len * 0.47; lo.castShadow = true; b.add(lo);
-    if (foot) {
-      // trainers: a rounded shoe with a white sole
-      const shoe = new THREE.Mesh(new THREE.CapsuleGeometry(0.085, 0.18, 4, 12), w.std("#f4f4f4", 0.6)); shoe.rotation.x = Math.PI / 2; shoe.position.set(0, -len * 0.98, -0.07); shoe.scale.set(1.05, 1, 0.75); shoe.castShadow = true; b.add(shoe);
-    }
-    else { const hnd = new THREE.Mesh(new THREE.IcosahedronGeometry(0.075, 1), skin); hnd.position.y = -len; b.add(hnd); }
-    return [a, b] as const;
-  };
-  const [aL, eL] = limb(torso, -0.31, 0.62, 0.32, 0.13, shirt, skin, false);
-  const [aR, eR] = limb(torso, 0.31, 0.62, 0.32, 0.13, shirt, skin, false);
-  const [lL, kL] = limb(hips, -0.12, -0.06, 0.44, 0.17, pants, pants, true);
-  const [lR, kR] = limb(hips, 0.12, -0.06, 0.44, 0.17, pants, pants, true);
+  const hatm = w.std(["#1d5470", "#ffd166", "#ff6b2c", "#ffffff", "#ef476f"][r.id % 5], 0.55);
+  if (hat === "cap") {
+    const c = new THREE.Mesh(new THREE.SphereGeometry(0.285, 28, 14, 0, Math.PI * 2, 0, Math.PI * 0.5), hatm); c.position.y = 0.03; c.scale.y = 0.85; head.add(c);
+    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.025, 20, 1, false, -Math.PI / 2, Math.PI), hatm); brim.position.set(0, 0.045, -0.2); brim.scale.set(1.1, 1, 1.0); brim.rotation.x = -0.12; head.add(brim);
+    const btn = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6), hatm); btn.position.y = 0.275; head.add(btn);
+  }
+  if (hat === "beanie") {
+    const c = new THREE.Mesh(new THREE.SphereGeometry(0.29, 28, 14, 0, Math.PI * 2, 0, Math.PI * 0.52), hatm); c.position.y = 0.02; head.add(c);
+    const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.278, 0.045, 10, 32), hatm); cuff.rotation.x = Math.PI / 2; cuff.position.y = 0.03; head.add(cuff);
+    const pom = new THREE.Mesh(new THREE.IcosahedronGeometry(0.075, 2), w.std("#ffffff", 0.9)); pom.position.y = 0.33; head.add(pom);
+  }
+  if (hat === "band") { const b = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.032, 10, 32), hatm); b.rotation.x = Math.PI / 2 - 0.25; b.position.set(0, 0.07, 0.01); head.add(b); }
+  if (hat === "buns") for (const s of [-1, 1]) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.105, 16, 12), hair); b.position.set(s * 0.17, 0.24, 0.03); head.add(b); }
+  // clothes: a collar, a belt, the backpack with straps, trainers
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.028, 8, 20), w.std(new THREE.Color(r.color).multiplyScalar(0.8).getStyle(), 0.6));
+  collar.rotation.x = Math.PI / 2; collar.position.set(0, 0.63, 0.005); torso.add(collar);
+  const belt = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.024, 6, 28), w.std("#2a2522", 0.5)); belt.rotation.x = Math.PI / 2; belt.scale.set(1.12, 0.8, 1); belt.position.y = 0.065; hips.add(belt);
+  const packc = w.std(["#1d5470", "#ffd166", "#ffcf5a", "#0e6f78", "#ffffff", "#ef476f", "#ff6b2c", "#7fe7ff"][r.id % 8], 0.5);
+  const pack = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.2, 8, 16), packc); pack.position.set(0, 0.4, 0.24); pack.scale.set(1.2, 1, 0.62); pack.castShadow = true; torso.add(pack);
+  const pocket = new THREE.Mesh(new THREE.CapsuleGeometry(0.08, 0.06, 6, 12), packc); pocket.position.set(0, 0.3, 0.335); pocket.scale.set(1.3, 1, 0.5); torso.add(pocket);
+  for (const sx of [-1, 1]) {
+    const strap = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.022, 6, 16, Math.PI * 0.95), w.std("#2a2522", 0.6));
+    strap.rotation.set(0, Math.PI / 2, Math.PI * 0.53); strap.position.set(sx * 0.13, 0.5, 0.03); strap.scale.set(1, 1.05, 0.9); torso.add(strap);
+  }
+  // sleeve cuffs where the shirt ends on the upper arm
+  for (const a of [aL, aR]) {
+    const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.02, 8, 18), collar.material); cuff.rotation.x = Math.PI / 2; cuff.position.y = -0.16; a.add(cuff);
+  }
+  for (const k of [kL, kR]) {
+    const shoe = new THREE.Mesh(new THREE.CapsuleGeometry(0.08, 0.17, 6, 14), w.std("#f4f4f4", 0.55)); shoe.rotation.x = Math.PI / 2; shoe.position.set(0, -0.43, -0.06); shoe.scale.set(1.1, 1, 0.78); shoe.castShadow = true; k.add(shoe);
+    const sole = new THREE.Mesh(new THREE.CapsuleGeometry(0.083, 0.17, 4, 12), w.std(r.color, 0.6)); sole.rotation.x = Math.PI / 2; sole.position.set(0, -0.475, -0.06); sole.scale.set(1.12, 1, 0.3); k.add(sole);
+  }
+  void skin;
   // shield bubble and trap net
   const bubble = new THREE.Mesh(new THREE.IcosahedronGeometry(1.15, 1), new THREE.MeshStandardMaterial({ color: "#7fe7ff", emissive: "#33c9ff", emissiveIntensity: 0.5, transparent: true, opacity: 0.22, flatShading: true, depthWrite: false }));
   bubble.position.y = 1.05;

@@ -665,7 +665,7 @@ export class Race {
   }
   /** Pigeons mob you for a moment (bread crumbs): slowed right down, arms over your head. */
   private mobbed(o: Runner) {
-    o.mob = 1.6; o.speed = Math.min(o.speed, 5); o.slide = 0;
+    o.mob = 1.4; o.speed = Math.min(o.speed, 6); o.slide = 0;
     o.anim = { k: "mob", t: this.t };
     o.ev = { t: this.t, text: "Pigeons! Bread crumbs!" };
   }
@@ -696,7 +696,12 @@ export class Race {
     }
     if (this.hazards.length) this.hazards = this.hazards.filter((h) => h.until > this.t);
     if (this.throws.length) {
-      for (const th of this.throws) if (th.t1 <= this.t) this.landThrow(th);
+      for (const th of this.throws) {
+        // it homes in on the target's distance (they can't outrun it), but not their lane: step aside to dodge
+        const tg = th.target >= 0 ? this.runners[th.target] : null;
+        if (tg && !tg.out && tg.sec === th.sec) th.d = Math.min(this.course.sections[th.sec].len - 0.5, tg.d + tg.speed * Math.max(0, th.t1 - this.t));
+        if (th.t1 <= this.t) this.landThrow(th);
+      }
       this.throws = this.throws.filter((th) => th.t1 > this.t);
     }
     for (const r of this.runners) {
@@ -746,7 +751,7 @@ export class Race {
       return;
     }
     if (r.trapped > 0) { r.trapped += dt; return; }
-    const target = r.stuck > 0 ? 3.2 : this.runSpeed() * (r.tow > 0 ? 1.2 : 1) * (this.onBoost(r) ? 1.18 : 1) * (r.boost > 0 ? 1.35 : 1) * (r.launch > 0 ? 1.6 : 1) * (r.mob > 0 ? 0.5 : 1);
+    const target = r.stuck > 0 ? 3.2 : this.runSpeed() * (r.tow > 0 ? 1.2 : 1) * (this.onBoost(r) ? 1.18 : 1) * (r.boost > 0 ? 1.35 : 1) * (r.launch > 0 ? 1.6 : 1) * (r.mob > 0 ? 0.6 : 1);
     if (r.hold > 0) r.speed = 0;
     else {
       if (r.pending !== null) { r.lane = r.pending; r.pending = null; }
@@ -904,7 +909,7 @@ export class Race {
     // something thrown is landing on me: step aside
     for (const th of this.throws) {
       if (th.sec !== r.sec || th.lane !== r.lane || th.by === r.id) continue;
-      if (Math.abs(th.d - (r.d + r.speed * (th.t1 - this.t))) < 2.2 && this.rnd() < dt * (0.8 + r.skill * 4)) {
+      if (this.t - th.t0 > 0.35 && Math.abs(th.d - (r.d + r.speed * (th.t1 - this.t))) < 2.2 && this.rnd() < dt * (0.4 + r.skill * 1.1)) {
         if (r.lane < 1 && this.rnd() < 0.5) this.right(r); else if (r.lane > -1) this.left(r); else this.right(r);
         break;
       }
