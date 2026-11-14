@@ -452,3 +452,153 @@
     font-size: 12px;
   }
 }
+
+/* the clubhouse: pick a course, over the 3D view before a round */
+.club {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  cursor: default;
+  container-type: inline-size;
+  background: linear-gradient(180deg, rgba(8, 20, 26, 0.88), rgba(8, 20, 26, 0.6) 55%, rgba(8, 20, 26, 0.88));
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  color: #eef7f9;
+}
+.cInner {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 14px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 100%;
+}
+.cHead {
+  margin: 2px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  font-weight: 800;
+}
+.cCourses {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.cCourse {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  padding: 6px 6px 8px;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.cCourse:hover {
+  background: rgba(255, 255, 255, 0.11);
+}
+.cOn.cCourse {
+  border-color: #c8f53b;
+  background: rgba(200, 245, 59, 0.13);
+  box-shadow: 0 0 0 3px rgba(200, 245, 59, 0.18);
+}
+.cThumb {
+  display: block;
+  border-radius: 9px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+.cThumb svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cCourse b {
+  font-size: 13.5px;
+  line-height: 1.15;
+  padding: 2px 2px 0;
+}
+.cCourse small {
+  font-size: 11px;
+  opacity: 0.75;
+  padding: 0 2px;
+  line-height: 1.25;
+}
+.cCourse .cPar {
+  opacity: 1;
+  font-weight: 800;
+  color: #c8f53b;
+}
+.cPlay {
+  position: sticky;
+  bottom: 4px;
+  z-index: 2;
+  margin-top: auto;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 11px 48px 9px;
+  border-radius: 999px;
+  border: 0;
+  background: #c8f53b;
+  color: #102a33;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(200, 245, 59, 0.3);
+}
+.cPlay small {
+  font-size: 10.5px;
+  font-weight: 700;
+  opacity: 0.7;
+}
+@container (max-width: 560px) {
+  .cCourses {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cInner {
+    padding: 10px 10px 12px;
+    gap: 7px;
+  }
+  .cThumb {
+    aspect-ratio: 16 / 8;
+  }
+  .cCourse b {
+    font-size: 12.5px;
+  }
+  .cCourse small {
+    font-size: 10.5px;
+  }
+}
+/* the course button under the game: opens the clubhouse */
+.courseOpen {
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  color: #102a33;
+  background: #c8f53b;
+  cursor: pointer;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cCourse {
+    transition: none;
+  }
+}

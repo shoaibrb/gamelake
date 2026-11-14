@@ -16,7 +16,7 @@ import { useEmbed } from "../../shared/EmbedContext";
 import { onlineMode, useOnlineRound } from "../../shared/useOnlineRound";
 import { useTable } from "../../shared/useTable";
 import { golfStrings, vsParText } from "../strings";
-import { golfMusic, golfSfx } from "./audio";
+import { courseMusic, golfSfx } from "./audio";
 import { bestShot, distField, type Field } from "./brain";
 import { ANG, HZ, POW, angOf, heightAt, type Hole } from "./engine";
 import { lookPoint } from "./Lake";
@@ -275,7 +275,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
-    setMusicTrack(golfMusic);
+    setMusicTrack(courseMusic(PCID));
     return () => setMusicTrack(null);
   }, []);
   useEffect(() => {
@@ -533,6 +533,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
       const want = isCourse(sn.c) ? sn.c : "lily";
       if (want !== PCID && canvas.current) {
         PCID = want;
+        setMusicTrack(courseMusic(PCID));
         sc.dispose();
         const low = (navigator.hardwareConcurrency ?? 8) <= 3;
         scn.current = new LakeScene(canvas.current, crs(), { low, theme: COURSES[PCID].theme });

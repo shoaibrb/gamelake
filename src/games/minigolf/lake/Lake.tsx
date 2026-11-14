@@ -17,14 +17,15 @@ import type { Mood } from "../../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../../shared/profile";
 import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../../shared/sfx";
-import { golfMusic, golfSfx } from "./audio";
+import { courseMusic, golfSfx } from "./audio";
 import { takeDailyLink } from "../../shared/dailies";
 import { useSponsorLogoImage } from "../../shared/SponsorContext";
 import { onlineStrings } from "../../shared/onlineStrings";
 import { useEmbed } from "../../shared/EmbedContext";
 import { golfStrings, vsParText } from "../strings";
 import { LILY_LAKE } from "./course";
-import { COURSES, COURSE_ICON, COURSE_IDS, courseNames, type CourseId } from "./courses";
+import { COURSES, COURSE_ICON, courseNames, type CourseId } from "./courses";
+import { Clubhouse } from "./Clubhouse";
 import {
   ANG,
   HZ,
@@ -207,6 +208,8 @@ export function Lake({
   course = "lily",
   want = course,
   onCourse,
+  club = false,
+  onClub,
 }: {
   locale: Locale;
   start: LakeMode;
@@ -215,6 +218,9 @@ export function Lake({
   course?: CourseId;
   want?: CourseId;
   onCourse?: (c: CourseId) => void;
+  /** The clubhouse (course picker) is open over the field; `onClub(false)` closes it (Play), `onClub(true)` opens it. */
+  club?: boolean;
+  onClub?: (open: boolean) => void;
 }) {
   CID = course;
   const c = chrome(locale);
@@ -442,7 +448,7 @@ export function Lake({
 
   // its own island music while the course is open
   useEffect(() => {
-    setMusicTrack(golfMusic);
+    setMusicTrack(courseMusic(CID));
     return () => setMusicTrack(null);
   }, []);
 
@@ -1344,6 +1350,7 @@ export function Lake({
       modes={modes}
       mode={mode}
       onMode={(m) => {
+        onClub?.(false);
         // the Daily is played on Lily Lake, the rest on the course picked: a different course rebuilds the page
         if ((m === "easy" || m === "medium" || m === "hard" || m === "daily") && (m === "daily" ? "lily" : want) !== course) {
           onSwitch(m);
@@ -1407,20 +1414,10 @@ export function Lake({
                 🏆 {c.best}: <b>{best}</b>
               </span>
             )}
-            {onCourse && (
-              <span className={s.courses} role="group" aria-label={lt.pickCourse}>
-                {COURSE_IDS.map((id) => (
-                  <button
-                    key={id}
-                    type="button"
-                    className={`${s.courseBtn} ${id === want ? s.courseOn : ""}`}
-                    aria-pressed={id === want}
-                    onClick={() => id !== want && onCourse(id)}
-                  >
-                    {COURSE_ICON[id]} {courseNames(lt0, id).course}
-                  </button>
-                ))}
-              </span>
+            {onCourse && onClub && mode !== "daily" && (
+              <button type="button" className={s.courseOpen} onClick={() => onClub(true)} aria-label={`${lt.pickCourse}: ${courseNames(lt0, want).course}`}>
+                {COURSE_ICON[want]} {courseNames(lt0, want).course} · {lt.club.change}
+              </button>
             )}
           </div>
         )
@@ -1451,6 +1448,7 @@ export function Lake({
             }
           />
           {!ready && !no3d && <div className={s.loading}>{lt.loading}</div>}
+          {club && onCourse && onClub && mode !== "daily" && <Clubhouse lt={lt0} course={want} onCourse={onCourse} onPlay={() => onClub(false)} />}
           {no3d && (
             <div className={s.loading}>
               <p>{lt.no3d}</p>
