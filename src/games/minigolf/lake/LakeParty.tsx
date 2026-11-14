@@ -124,6 +124,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
     snap: null as PartySnap | null,
     lastEv: 0,
     holeAt: -1,
+    sinkAt: [] as number[],
     hole: null as Hole | null,
     field: null as Field | null,
     aim: null as { a: number; p: number } | null,
@@ -582,6 +583,16 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
       if (gg.aim && !myMoving && !myDone && sn.ph === "play" && !fogged && me)
         sc.setAim(h, { x: me[0], y: me[1], a: (gg.aim.a / ANG) * Math.PI * 2, p: gg.aim.p, guide: null, guideLen: 0 });
       else sc.setAim(h, null);
+      // when each ball went in (from the first snapshot that shows it holed), for its drop into the cup
+      const sinkOf = (k: number) => {
+        const holed = (balls[k][3] & 4) !== 0;
+        if (!holed) {
+          gg.sinkAt[k] = 0;
+          return 0;
+        }
+        if (!gg.sinkAt[k]) gg.sinkAt[k] = now;
+        return Math.min(1, (now - gg.sinkAt[k]) / 420);
+      };
       sc.setBalls(
         h,
         balls.map((q, k) => ({
@@ -589,9 +600,10 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
           y: q[1],
           h: q[2],
           color: COLORS[k % COLORS.length],
-          // a holed ball is in the cup: not drawn
-          ring: true,
-          visible: (q[3] & 4) === 0,
+          // a holed ball drops into the cup, then isn't drawn
+          ring: (q[3] & 4) === 0,
+          visible: (q[3] & 4) === 0 || sinkOf(k) < 1,
+          sunk: (q[3] & 4) === 0 ? 0 : sinkOf(k),
           ice: (q[3] & 8) !== 0,
           ghost: (q[3] & 16) !== 0,
           aura: (q[3] & 16) !== 0 ? "#b9a8ff" : k === gg.seat && sn.my?.armed ? (ITEM_AURA[sn.my.armed] ?? null) : null,

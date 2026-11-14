@@ -274,7 +274,8 @@ export class LakeScene {
     sc.add(this.water);
 
     course.forEach((h, i) => this.buildHole(h, i));
-    this.buildWalkways();
+    // plank walkways between holes only over Lily Lake's water (on the mesas and peaks they led nowhere useful)
+    if (!canyon) this.buildWalkways();
     if (neon) this.buildSkyline();
     else if (frost) this.buildFrostScenery();
     else if (canyon) this.buildCanyonScenery();
@@ -730,6 +731,49 @@ export class LakeScene {
     mesh.receiveShadow = true;
     this.scene.add(mesh);
   }
+  private rampCache: { turf: THREE.Material; chev: THREE.Material; geo: Map<number, THREE.BufferGeometry> } | null = null;
+  private rampParts() {
+    if (!this.rampCache) {
+      // ramps: a warmer, lighter turf than the levels round them
+      const t = grassTex(this.theme === "frost" ? "#eef5fb" : "#9cc85c", this.theme === "frost" ? "#dfeaf4" : "#a9d36a");
+      t.map.repeat.set(0.25, 0.25);
+      t.bump.repeat.copy(t.map.repeat);
+      const turf = new THREE.MeshStandardMaterial({ map: t.map, bumpMap: t.bump, bumpScale: 1.2, roughness: 0.9, vertexColors: true });
+      const chev = new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 });
+      this.disposables.push(t.map, t.bump, turf, chev);
+      this.rampCache = { turf, chev, geo: new Map() };
+    }
+    return this.rampCache;
+  }
+  private rampMat() {
+    return this.rampParts().turf;
+  }
+  private chevronMat() {
+    return this.rampParts().chev;
+  }
+  /** A flat chevron (pointing +x in its own frame) half `w` wide, lying in the ground plane. */
+  private chevronGeo(w: number) {
+    const key = Math.round(w * 100);
+    const c = this.rampParts().geo;
+    let g = c.get(key);
+    if (!g) {
+      const sh = new THREE.Shape();
+      const d = w * 0.55;
+      const th = 0.16;
+      sh.moveTo(-d, -w);
+      sh.lineTo(-d + th, -w);
+      sh.lineTo(th, 0);
+      sh.lineTo(-d + th, w);
+      sh.lineTo(-d, w);
+      sh.lineTo(0, 0);
+      sh.closePath();
+      g = new THREE.ShapeGeometry(sh);
+      g.rotateX(-Math.PI / 2);
+      c.set(key, g);
+      this.disposables.push(g);
+    }
+    return g;
+  }
   private pebbleCache: THREE.Material | null = null;
   private pebbleMat() {
     if (!this.pebbleCache) {
@@ -830,7 +874,7 @@ export class LakeScene {
       (this.mats.base as THREE.MeshStandardMaterial).side = THREE.DoubleSide;
       this.add(new THREE.Mesh(g, this.mats.base));
     };
-    const feltMesh = (polys: { outer: Poly; holes: Poly[] }[], hf: (x: number, y: number) => number, step: number) => {
+    const feltMesh = (polys: { outer: Poly; holes: Poly[] }[], hf: (x: number, y: number) => number, step: number, mat: THREE.Material = this.mats.felt) => {
       // triangulate, then split long triangles so a ramp's surface can bend with its height
       const pos: number[] = [];
       for (const e of polys) {
@@ -858,7 +902,7 @@ export class LakeScene {
       g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
       g.setAttribute("color", new THREE.BufferAttribute(col, 3));
       g.computeVertexNormals();
-      const m = new THREE.Mesh(g, this.mats.felt);
+      const m = new THREE.Mesh(g, mat);
       m.receiveShadow = true;
       this.scene.add(m);
     };
@@ -897,7 +941,28 @@ export class LakeScene {
       const joins = flat.filter((f) => f.z === zEnd(0) || f.z === zEnd(pc.pts.length - 1)).flatMap((f) => inn(f.pcs));
       const others = ramps.filter((o) => o !== pc).flatMap((o) => pieceOutline(o, (o.w ?? 3.2) / 2));
       const mouths = clip([mouth(0, 1), mouth(pc.pts.length - 1, pc.pts.length - 2)], [...joins, ...others], ClipperLib.ClipType.ctIntersection).map((e) => e.outer);
-      feltMesh(clip(inner, [], ClipperLib.ClipType.ctUnion), hf, 0.5);
+      feltMesh(clip(inner, [], ClipperLib.ClipType.ctUnion), hf, 0.5, this.rampMat());
+      // white chevrons up the sloped stretches, pointing uphill, so a ramp reads as a ramp from any angle
+      for (let i = 0; i + 1 < pc.pts.length; i++) {
+        const [ax, ay, ha = 0] = pc.pts[i];
+        const [bx, by, hb = 0] = pc.pts[i + 1];
+        if (ha === hb) continue;
+        const L = Math.hypot(bx - ax, by - ay);
+        const up = hb > ha ? 1 : -1;
+        const ux = ((bx - ax) / L) * up;
+        const uy = ((by - ay) / L) * up;
+        for (let t = 0.9; t < L - 0.5; t += 1.5) {
+          const cx = ax + ((bx - ax) * t) / L;
+          const cy = ay + ((by - ay) * t) / L;
+          const m = new THREE.Mesh(this.chevronGeo(Math.min(hw * 0.9, 1)), this.chevronMat());
+          m.position.copy(W3(cx, cy, hf(cx, cy) + 0.02));
+          m.rotation.y = Math.atan2(uy, ux);
+          // tilt it to lie on the slope
+          const grade = (Math.abs(hb - ha) / L) * up;
+          m.rotateZ(Math.atan(grade) * up);
+          this.scene.add(m);
+        }
+      }
       const ring = clip(outer, [...inner, ...mouths, ...dropZones], ClipperLib.ClipType.ctDifference);
       this.add(new THREE.Mesh(extrude(ring, RAIL_H + 0.3, -0.3, hf), this.mats.rail));
       for (const e of clip(outer, [], ClipperLib.ClipType.ctUnion)) cliff(e.outer, hf);
@@ -2482,7 +2547,9 @@ export class LakeScene {
       rs.dh = dh;
       rs.h = h;
       rs.t = now;
-      bm.ball.position.copy(W3(b.x, b.y, h + BALL_R * (1 - 0.3 * sq) - (b.sunk ?? 0) * 0.4));
+      // into the cup: it drops in, faster as it goes
+      const sk = b.sunk ?? 0;
+      bm.ball.position.copy(W3(b.x, b.y, h + BALL_R * (1 - 0.3 * sq) - sk * sk * 0.5));
       this.ballEffects(hole, i, b, h);
       bm.ring.visible = !!b.ring && !b.sunk;
       (bm.ring.material as THREE.MeshBasicMaterial).color.set(b.color);

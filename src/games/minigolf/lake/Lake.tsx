@@ -678,7 +678,8 @@ export function Lake({
     if (after.holed || after.pickedUp) {
       const st = after.card.strokes[after.card.strokes.length - 1];
       gg.busy = true;
-      gg.sunk = after.holed ? 1 : 0;
+      // holed: the ball drops into the cup (sunk runs 0 → 1, then it's gone)
+      gg.sunk = after.holed ? 0.001 : 0;
       if (after.holed) {
         const nm = scoreName(st, h.par);
         golfSfx.cup(Math.max(0, h.par - st), st === 1);
@@ -990,7 +991,7 @@ export function Lake({
         sc.setAim(h, { x: gg.card.x, y: gg.card.y, a: r, p: aim.p, guide, guideLen: PREVIEW, plain: gg.mode === "hard" });
       } else sc.setAim(h, null);
       setMusicIntensity(rl ? 0.6 : gg.busy ? 0.8 : 0.15);
-      gg.sunk = gg.sunk > 0 ? Math.min(1, gg.sunk + dt / 300) : 0;
+      gg.sunk = gg.sunk > 0 ? Math.min(1, gg.sunk + dt / 420) : 0;
       sc.setBalls(h, [
         {
           x: bx,
