@@ -744,7 +744,25 @@ export class LakeScene {
     }
     return this.railLvCache;
   }
-  private rampCache: { turf: THREE.Material; chev: THREE.Material; geo: Map<number, THREE.BufferGeometry> } | null = null;
+  private rampCache: { turf: THREE.Material } | null = null;
+  private kerbM?: THREE.Material;
+  private kerbMat() {
+    if (this.kerbM) return this.kerbM;
+    const cv = document.createElement("canvas");
+    cv.width = 64;
+    cv.height = 8;
+    const cx = cv.getContext("2d")!;
+    cx.fillStyle = "#f4efe6";
+    cx.fillRect(0, 0, 64, 8);
+    cx.fillStyle = "#d8452f";
+    cx.fillRect(0, 0, 32, 8);
+    const tex = new THREE.CanvasTexture(cv);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    this.kerbM = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, side: THREE.DoubleSide });
+    this.disposables.push(tex, this.kerbM);
+    return this.kerbM;
+  }
   private rampParts() {
     if (!this.rampCache) {
       // ramps: a warmer, lighter turf than the levels round them
@@ -752,40 +770,13 @@ export class LakeScene {
       t.map.repeat.set(0.25, 0.25);
       t.bump.repeat.copy(t.map.repeat);
       const turf = new THREE.MeshStandardMaterial({ map: t.map, bumpMap: t.bump, bumpScale: 1.2, roughness: 0.9, vertexColors: true });
-      const chev = new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.6, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 });
-      this.disposables.push(t.map, t.bump, turf, chev);
-      this.rampCache = { turf, chev, geo: new Map() };
+      this.disposables.push(t.map, t.bump, turf);
+      this.rampCache = { turf };
     }
     return this.rampCache;
   }
   private rampMat() {
     return this.rampParts().turf;
-  }
-  private chevronMat() {
-    return this.rampParts().chev;
-  }
-  /** A flat chevron (pointing +x in its own frame) half `w` wide, lying in the ground plane. */
-  private chevronGeo(w: number) {
-    const key = Math.round(w * 100);
-    const c = this.rampParts().geo;
-    let g = c.get(key);
-    if (!g) {
-      const sh = new THREE.Shape();
-      const d = w * 0.55;
-      const th = 0.16;
-      sh.moveTo(-d, -w);
-      sh.lineTo(-d + th, -w);
-      sh.lineTo(th, 0);
-      sh.lineTo(-d + th, w);
-      sh.lineTo(-d, w);
-      sh.lineTo(0, 0);
-      sh.closePath();
-      g = new THREE.ShapeGeometry(sh);
-      g.rotateX(-Math.PI / 2);
-      c.set(key, g);
-      this.disposables.push(g);
-    }
-    return g;
   }
   private pebbleCache: THREE.Material | null = null;
   private pebbleMat() {
@@ -982,27 +973,6 @@ export class LakeScene {
       const mouths = joinsOf([pc], zr(pc) as [number, number], (lo, hi) => band(pc, lo, hi));
       feltMesh(clip(inner, mouths, ClipperLib.ClipType.ctDifference), hf, 0.5, this.rampMat());
       sheets.push({ polys: uni(inner), hf, flat: false });
-      // white chevrons up the sloped stretches, pointing uphill, so a ramp reads as a ramp from any angle
-      for (let i = 0; i + 1 < pc.pts.length; i++) {
-        const [ax, ay, ha = 0] = pc.pts[i];
-        const [bx, by, hb = 0] = pc.pts[i + 1];
-        if (ha === hb) continue;
-        const L = Math.hypot(bx - ax, by - ay);
-        const up = hb > ha ? 1 : -1;
-        const ux = ((bx - ax) / L) * up;
-        const uy = ((by - ay) / L) * up;
-        for (let t = 0.9; t < L - 0.5; t += 1.5) {
-          const cx = ax + ((bx - ax) * t) / L;
-          const cy = ay + ((by - ay) * t) / L;
-          const m = new THREE.Mesh(this.chevronGeo(Math.min(hw * 0.9, 1)), this.chevronMat());
-          m.position.copy(W3(cx, cy, hf(cx, cy) + 0.02));
-          m.rotation.y = Math.atan2(uy, ux);
-          // tilt it to lie on the slope
-          const grade = (Math.abs(hb - ha) / L) * up;
-          m.rotateZ(Math.atan(grade) * up);
-          this.scene.add(m);
-        }
-      }
     }
     const nearDrop = (x: number, y: number) =>
       (h.drops ?? []).some((d) => {
@@ -1014,6 +984,11 @@ export class LakeScene {
         return (d.a.x + ex * t - x) ** 2 + (d.a.y + ey * t - y) ** 2 < 0.35 * 0.35;
       });
     const railPos: number[] = [];
+    const railUv: number[] = [];
+    let railRun = 0;
+    // levels holes have low red-and-white striped kerbs for borders (Shoaib, 14 Nov 2026), not tall rails
+    const KERB = true;
+    const RH = KERB ? 0.15 : RAIL_H;
     const wallPos: number[] = [];
     const wallUv: number[] = [];
     const bot = this.floorY - 0.25;
@@ -1025,8 +1000,10 @@ export class LakeScene {
       const inside = (x: number, y: number) =>
         sh.polys.some((e) => ClipperLib.Clipper.PointInPolygon({ X: Math.round(x * S), Y: Math.round(y * S) }, e.outer) !== 0 && !e.holes.some((ho) => ClipperLib.Clipper.PointInPolygon({ X: Math.round(x * S), Y: Math.round(y * S) }, ho) === 1));
       for (const e of sh.polys)
-        for (const ring0 of [e.outer, ...e.holes]) {
-          // the ring's own corners (straight sides stay straight), short sides merged away
+        for (const ring1 of [e.outer, ...e.holes]) {
+          const isHole = ring1 !== e.outer;
+          // the ring's own corners (straight sides stay straight), tiny sides and near-straight kinks cleaned away
+          const ring0 = ClipperLib.Clipper.CleanPolygon(ring1, 0.04 * S) as Poly;
           const ring: { x: number; y: number }[] = [];
           for (const q of ring0) {
             const v = { x: q.X / S, y: q.Y / S };
@@ -1036,19 +1013,37 @@ export class LakeScene {
           if (ring.length > 2 && Math.hypot(ring[0].x - ring[ring.length - 1].x, ring[0].y - ring[ring.length - 1].y) < 0.03) ring.pop();
           const m = ring.length;
           if (m < 3) continue;
-          // one outward normal per side
+          // one outward normal per side, from the ring's turning direction (never a guess per side, so a short side
+          // in a tight corner can't flip and throw a spike)
+          let area = 0;
+          for (let k = 0; k < m; k++) {
+            const p = ring[k];
+            const q = ring[(k + 1) % m];
+            area += p.x * q.y - q.x * p.y;
+          }
+          // right of travel is outside for an anticlockwise outline (a hole's ring has the surface outside it);
+          // checked once on the ring's longest side
+          let sgn = (area > 0) !== isHole ? 1 : -1;
+          {
+            let kl = 0;
+            let ll = 0;
+            for (let k = 0; k < m; k++) {
+              const l = Math.hypot(ring[(k + 1) % m].x - ring[k].x, ring[(k + 1) % m].y - ring[k].y);
+              if (l > ll) {
+                ll = l;
+                kl = k;
+              }
+            }
+            const p = ring[kl];
+            const q = ring[(kl + 1) % m];
+            const nx = (sgn * (q.y - p.y)) / ll;
+            const ny = (-sgn * (q.x - p.x)) / ll;
+            if (inside((p.x + q.x) / 2 + nx * 0.05, (p.y + q.y) / 2 + ny * 0.05)) sgn = -sgn;
+          }
           const sideN = ring.map((p, k) => {
             const q = ring[(k + 1) % m];
             const L = Math.hypot(q.x - p.x, q.y - p.y) || 1;
-            let nx = (q.y - p.y) / L;
-            let ny = -(q.x - p.x) / L;
-            const mx = (p.x + q.x) / 2;
-            const my = (p.y + q.y) / 2;
-            if (inside(mx + nx * 0.05, my + ny * 0.05)) {
-              nx = -nx;
-              ny = -ny;
-            }
-            return [nx, ny];
+            return [(sgn * (q.y - p.y)) / L, (-sgn * (q.x - p.x)) / L];
           });
           // spots along the edge, about every 0.1, each knowing its side
           type Spot = { x: number; y: number; side: number; corner: boolean; kind: number };
@@ -1097,9 +1092,11 @@ export class LakeScene {
             let changed = false;
             for (let r = 0; r < runs.length; r++) {
               const [s0, len] = runs[r];
-              if (len >= 5 || runs.length < 2) continue;
+              if (len >= 12 || runs.length < 2) continue;
               const before = spots[(s0 - 1 + N) % N].kind;
               const after = spots[(s0 + len) % N].kind;
+              // a stub of rail or wall on its own (nothing either side) must be at least about a unit long
+              if (len >= 5 && !(before === 0 && after === 0)) continue;
               const to = before === after ? before : Math.max(before, after);
               if (to === spots[s0 % N].kind) continue;
               for (let c = 0; c < len; c++) spots[(s0 + c) % N].kind = to;
@@ -1143,10 +1140,10 @@ export class LakeScene {
               }
               const rail = k0 === 1 || k0 === 3;
               const seam = k0 === 3;
-              const off = rail ? RAIL_W : 0;
+              const off = rail ? (KERB ? 0.3 : RAIL_W) : 0;
               // a seam's rail is thin and sits on the line itself (the ball meets it there from either side)
               const rIn = seam ? -0.07 : 0;
-              const rOut = seam ? 0.07 : RAIL_W;
+              const rOut = seam ? 0.07 : off;
               const pts = idx.map((ii, j) => {
                 const sp = spots[ii];
                 // a run's ends sit square on their own side, corners inside it are mitred
@@ -1180,12 +1177,12 @@ export class LakeScene {
                 }
                 if (!rail) continue;
                 const A = [pa.x + pa.dx * rIn, pa.z - 0.3, -(pa.y + pa.dy * rIn)];
-                const B = [pa.x + pa.dx * rIn, pa.z + RAIL_H, -(pa.y + pa.dy * rIn)];
-                const C = [pa.x + pa.dx * rOut, pa.z + RAIL_H, -(pa.y + pa.dy * rOut)];
+                const B = [pa.x + pa.dx * rIn, pa.z + RH, -(pa.y + pa.dy * rIn)];
+                const C = [pa.x + pa.dx * rOut, pa.z + RH, -(pa.y + pa.dy * rOut)];
                 const Dd = [pa.x + pa.dx * rOut, pa.z - 0.3, -(pa.y + pa.dy * rOut)];
                 const A2 = [pb.x + pb.dx * rIn, pb.z - 0.3, -(pb.y + pb.dy * rIn)];
-                const B2 = [pb.x + pb.dx * rIn, pb.z + RAIL_H, -(pb.y + pb.dy * rIn)];
-                const C2 = [pb.x + pb.dx * rOut, pb.z + RAIL_H, -(pb.y + pb.dy * rOut)];
+                const B2 = [pb.x + pb.dx * rIn, pb.z + RH, -(pb.y + pb.dy * rIn)];
+                const C2 = [pb.x + pb.dx * rOut, pb.z + RH, -(pb.y + pb.dy * rOut)];
                 const D2 = [pb.x + pb.dx * rOut, pb.z - 0.3, -(pb.y + pb.dy * rOut)];
                 for (const [p1, p2, p3, p4] of [
                   [A, A2, B2, B],
@@ -1193,9 +1190,34 @@ export class LakeScene {
                   [C, C2, D2, Dd],
                 ])
                   railPos.push(...p1, ...p2, ...p3, ...p1, ...p3, ...p4);
+                const ru0 = railRun / 0.9;
+                railRun += Math.hypot(pb.x - pa.x, pb.y - pa.y);
+                const ru1 = railRun / 0.9;
+                for (let f = 0; f < 3; f++) railUv.push(ru0, 0, ru1, 0, ru1, 1, ru0, 0, ru1, 1, ru0, 1);
+                // where a rail run ends, close the rock between the green's edge and the wall under the rail, so no
+                // slit shows through next to a drop's wall (which stands right at the edge)
+                if (!seam && len < N)
+                  for (const [q, last] of [
+                    [pa, j === 0],
+                    [pb, j + 2 === pts.length],
+                  ] as const) {
+                    if (!last) continue;
+                    const top = q.z - 0.02;
+                    const ox = q.x + q.dx * off;
+                    const oy = q.y + q.dy * off;
+                    wallPos.push(q.x, bot, -q.y, ox, bot, -oy, ox, top, -oy, q.x, bot, -q.y, ox, top, -oy, q.x, top, -q.y);
+                    const u = (q.x + q.y) / 6;
+                    wallUv.push(u, bot / 6, u + RAIL_W / 6, bot / 6, u + RAIL_W / 6, top / 6, u, bot / 6, u + RAIL_W / 6, top / 6, u, top / 6);
+                  }
                 // end caps where the rail stops
-                if (j === 0 && len < N) railPos.push(...A, ...B, ...C, ...A, ...C, ...Dd);
-                if (j + 2 === pts.length && len < N) railPos.push(...A2, ...D2, ...C2, ...A2, ...C2, ...B2);
+                if (j === 0 && len < N) {
+                  railPos.push(...A, ...B, ...C, ...A, ...C, ...Dd);
+                  railUv.push(ru0, 0, ru0, 1, ru0, 1, ru0, 0, ru0, 1, ru0, 0);
+                }
+                if (j + 2 === pts.length && len < N) {
+                  railPos.push(...A2, ...D2, ...C2, ...A2, ...C2, ...B2);
+                  railUv.push(ru1, 0, ru1, 0, ru1, 1, ru1, 0, ru1, 1, ru1, 1);
+                }
               }
             }
             c += len;
@@ -1205,8 +1227,9 @@ export class LakeScene {
     if (railPos.length) {
       const g = new THREE.BufferGeometry();
       g.setAttribute("position", new THREE.Float32BufferAttribute(railPos, 3));
+      g.setAttribute("uv", new THREE.Float32BufferAttribute(railUv, 2));
       g.computeVertexNormals();
-      const m = new THREE.Mesh(g, this.railLv());
+      const m = new THREE.Mesh(g, KERB ? this.kerbMat() : this.railLv());
       m.castShadow = true;
       m.receiveShadow = true;
       this.scene.add(m);

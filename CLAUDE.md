@@ -229,7 +229,7 @@ pieces, levels shaded, tag line and "{n} holes · par {p}"; picking a card swaps
 under the game; not for the Daily or a `?table=` link. Each course has its own music (`courseMusic` in `audio.ts`).
 Look (14 Nov 2026, Shoaib: "not just a basic white ring expanding"): mushroom bumpers that squash, lean and flash with sparks out of the
 struck side (`postFx`, `spray`, `glints`), soft shockwave rings in the thing's colour, raked sand bunkers / snowdrift mounds (`addTrap`),
-3D pebbles on gravel (`addPebbles`), ice with cracks, a frosted rim and a sliding glint, a dimpled ball that rolls and squashes on landing,
+3D pebbles on gravel (`addPebbles`), Canyon Mesas borders are low red-and-white striped kerbs (`kerbMat`, Shoaib's pick 14 Nov: no tall rails, no arrows on slopes; drawn straight per outline side from the physics, a thin kerb on a seam where two surfaces only touch, a flat striped lip on drop edges), ice with cracks, a frosted rim and a sliding glint, a dimpled ball that rolls and squashes on landing,
 confetti out of the cup (`celebrate`). A 9-hole course has no back nine (solo, Party vs Hops and online tables cap at its length).
 `layoutCourse(holes, gap, prefix)` lays any course out. Check a new course with the checker plus a fuzz of random putts
 (never outside the field, inside an obstacle or rolling 30 s). Pars come from the checker (bot with human-sized aim/power errors): re-run it after
