@@ -759,6 +759,7 @@ export class LakeScene {
     const tex = new THREE.CanvasTexture(cv);
     tex.wrapS = THREE.RepeatWrapping;
     tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
     this.kerbM = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.55, side: THREE.DoubleSide });
     this.disposables.push(tex, this.kerbM);
     return this.kerbM;
@@ -953,7 +954,7 @@ export class LakeScene {
     // ramp) and at each spot look at what's just beyond it. The same height there: no edge (a join). Higher: the
     // other surface's rock wall is the boundary (no rail here). Lower or nothing: a rail (unless it's a drop line)
     // and a rock wall down to the floor. Spots of this surface hidden under a higher one draw nothing.
-    type Sheet = { polys: { outer: Poly; holes: Poly[] }[]; hf: (x: number, y: number) => number; flat: boolean };
+    type Sheet = { polys: { outer: Poly; holes: Poly[] }[]; hf: (x: number, y: number) => number; flat: boolean; band?: number };
     const sheets: Sheet[] = [];
     for (const g of flat) {
       const hf = () => g.z;
@@ -974,6 +975,21 @@ export class LakeScene {
       feltMesh(clip(inner, mouths, ClipperLib.ClipType.ctDifference), hf, 0.5, this.rampMat());
       sheets.push({ polys: uni(inner), hf, flat: false });
     }
+    // Kerbs come from one outline per level: the level plus every part of a ramp near its height, merged, so a kerb
+    // running past a ramp's foot, a turn or a mesa corner is one continuous line, never two pieces meeting with a
+    // step. (Each surface's own outline only adds the thin seam rails where two of them merely touch.)
+    const lvz = [...new Set(flat.map((g) => g.z))].sort((a, b) => a - b);
+    lvz.forEach((zf, i) => {
+      const lo = i ? (lvz[i - 1] + zf) / 2 : -1e3;
+      const hi = i + 1 < lvz.length ? (zf + lvz[i + 1]) / 2 : 1e3;
+      const parts: Poly[] = inn(flat.filter((g) => g.z === zf).flatMap((g) => g.pcs));
+      for (const pc of ramps) {
+        const [a, b] = zr(pc);
+        if (b < lo - TOL || a > hi + TOL) continue;
+        parts.push(...clip(pieceOutline(pc, (pc.w ?? 3.2) / 2), band(pc, lo, hi), ClipperLib.ClipType.ctIntersection).map((e) => e.outer));
+      }
+      sheets.push({ polys: uni(parts), hf: () => zf, flat: true, band: hi + TOL + 0.01 });
+    });
     const nearDrop = (x: number, y: number) =>
       (h.drops ?? []).some((d) => {
         const ex = d.b.x - d.a.x;
@@ -1047,24 +1063,29 @@ export class LakeScene {
             return [(sgn * (q.y - p.y)) / L, (-sgn * (q.x - p.x)) / L];
           });
           // spots along the edge, about every 0.1, each knowing its side
-          type Spot = { x: number; y: number; side: number; corner: boolean; kind: number };
+          type Spot = { x: number; y: number; z: number; w: number; side: number; corner: boolean; kind: number };
           const spots: Spot[] = [];
           for (let k = 0; k < m; k++) {
             const p = ring[k];
             const q = ring[(k + 1) % m];
             const L = Math.hypot(q.x - p.x, q.y - p.y);
             const n = Math.max(1, Math.ceil(L / 0.1));
-            for (let j = 0; j < n; j++) spots.push({ x: p.x + ((q.x - p.x) * j) / n, y: p.y + ((q.y - p.y) * j) / n, side: k, corner: j === 0, kind: 0 });
+            for (let j = 0; j < n; j++) spots.push({ x: p.x + ((q.x - p.x) * j) / n, y: p.y + ((q.y - p.y) * j) / n, z: 0, w: 0.3, side: k, corner: j === 0, kind: 0 });
           }
           const N = spots.length;
           // what each spot is: 0 nothing, 1 rail + wall, 2 wall only (a drop line)
           for (const sp of spots) {
             const [nx, ny] = sideN[sp.side];
             // judged a little along the side, never right on a corner
-            const z = sh.hf(sp.x, sp.y);
-            if (topAt(h, sp.x - nx * 0.06, sp.y - ny * 0.06) > z + 0.02) continue;
+            const lvl = sh.band !== undefined;
+            const zi = topAt(h, sp.x - nx * 0.06, sp.y - ny * 0.06);
+            const z = lvl ? topAt(h, sp.x - nx * 0.06, sp.y - ny * 0.06, sh.band) : sh.hf(sp.x, sp.y);
+            sp.z = z;
+            if (z === -Infinity || zi > z + 0.02) continue;
             const zo = topAt(h, sp.x + nx * 0.25, sp.y + ny * 0.25);
             if (zo > z - LT) {
+              // (seams are the surfaces' own outlines' job; the level outlines draw everything else)
+              if (lvl) continue;
               if (zo > z + LT) continue;
               // about the same height beyond: open only where the next surface overlaps this one (a real join).
               // Two surfaces that merely touch side by side are a wall to the ball: one thin rail on the line
@@ -1074,7 +1095,15 @@ export class LakeScene {
               sp.kind = 3;
               continue;
             }
+            if (!lvl) continue;
             sp.kind = nearDrop(sp.x, sp.y) ? 2 : 1;
+            // another surface close beyond a narrow gap (a mesa corner beside a ramp): the kerb only reaches halfway,
+            // so the two kerbs meet without running through each other
+            for (let d = 0.3; d <= 0.62; d += 0.08)
+              if (topAt(h, sp.x + nx * d, sp.y + ny * d) > z - LT) {
+                sp.w = Math.max(0.08, d / 2 - 0.02);
+                break;
+              }
           }
           // no flicker: a run shorter than about half a unit takes its neighbours' kind
           for (let pass = 0; pass < 3; pass++) {
@@ -1096,14 +1125,24 @@ export class LakeScene {
               if (len >= 12 || runs.length < 2) continue;
               const before = spots[(s0 - 1 + N) % N].kind;
               const after = spots[(s0 + len) % N].kind;
-              // a stub of rail or wall on its own (nothing either side) must be at least about a unit long
-              if (len >= 5 && !(before === 0 && after === 0)) continue;
-              const to = before === after ? before : Math.max(before, after);
+              // a stub shorter than about a unit takes the kind of its longer neighbour (no hooks round corners)
+              const lb = runs[(r - 1 + runs.length) % runs.length][1];
+              const la = runs[(r + 1) % runs.length][1];
+              const to = before === after ? before : lb >= la ? before : after;
               if (to === spots[s0 % N].kind) continue;
               for (let c = 0; c < len; c++) spots[(s0 + c) % N].kind = to;
               changed = true;
             }
             if (!changed) break;
+          }
+          // kerb widths change gently along the edge (no twisted pieces where a gap narrows)
+          {
+            const w0 = spots.map((q) => q.w);
+            for (let i = 0; i < N; i++) {
+              let w = w0[i];
+              for (let d = -4; d <= 4; d++) w = Math.min(w, w0[(i + d + N) % N] + Math.abs(d) * 0.03);
+              spots[i].w = w;
+            }
           }
           // the offset direction at each spot: the side's normal, mitred at corners
           const dirAt = (i: number): [number, number, number] => {
@@ -1117,7 +1156,7 @@ export class LakeScene {
             if (l < 1e-3) return [b[0], b[1], 1];
             x /= l;
             y /= l;
-            const c = Math.max(0.5, x * b[0] + y * b[1]);
+            const c = Math.max(0.7, x * b[0] + y * b[1]);
             return [x, y, 1 / c];
           };
           // walk each run of edge: straight pieces between corners (and every unit along long sides, for the height)
@@ -1149,13 +1188,15 @@ export class LakeScene {
                 const sp = spots[ii];
                 // a run's ends sit square on their own side, corners inside it are mitred
                 const [dx, dy, sc] = j === 0 || j === idx.length - 1 ? [...sideN[j === 0 ? sp.side : spots[(ii - 1 + N) % N].side], 1] : dirAt(ii);
-                return { x: sp.x, y: sp.y, z: sh.hf(sp.x, sp.y), dx: dx * sc, dy: dy * sc };
+                // a run's far end is the next run's first spot: it keeps this run's height
+                const zz = j === idx.length - 1 && len < N ? spots[(ii - 1 + N) % N].z : Number.isFinite(sp.z) ? sp.z : spots[(ii - 1 + N) % N].z;
+                return { x: sp.x, y: sp.y, z: zz, w: sp.w, dx: dx * sc, dy: dy * sc };
               });
               for (let j = 0; j + 1 < pts.length; j++) {
                 const pa = pts[j];
                 const pb = pts[j + 1];
-                const ta = pa.z - (rail ? 0.28 : 0.02);
-                const tb = pb.z - (rail ? 0.28 : 0.02);
+                const ta = pa.z - (rail ? 0.3 : 0.02);
+                const tb = pb.z - (rail ? 0.3 : 0.02);
                 if (k0 === 2) {
                   // a drop line gets a striped kerb along its lip, so the open edge reads as meant
                   const ka = [pa.x - pa.dx * 0.2, pa.y - pa.dy * 0.2];
@@ -1180,12 +1221,14 @@ export class LakeScene {
                 if (!rail) continue;
                 const A = [pa.x + pa.dx * rIn, pa.z - 0.3, -(pa.y + pa.dy * rIn)];
                 const B = [pa.x + pa.dx * rIn, pa.z + RH, -(pa.y + pa.dy * rIn)];
-                const C = [pa.x + pa.dx * rOut, pa.z + RH, -(pa.y + pa.dy * rOut)];
-                const Dd = [pa.x + pa.dx * rOut, pa.z - 0.3, -(pa.y + pa.dy * rOut)];
+                const ra = seam ? rOut : Math.min(rOut, pa.w);
+                const rb = seam ? rOut : Math.min(rOut, pb.w);
+                const C = [pa.x + pa.dx * ra, pa.z + RH, -(pa.y + pa.dy * ra)];
+                const Dd = [pa.x + pa.dx * ra, pa.z - 0.3, -(pa.y + pa.dy * ra)];
                 const A2 = [pb.x + pb.dx * rIn, pb.z - 0.3, -(pb.y + pb.dy * rIn)];
                 const B2 = [pb.x + pb.dx * rIn, pb.z + RH, -(pb.y + pb.dy * rIn)];
-                const C2 = [pb.x + pb.dx * rOut, pb.z + RH, -(pb.y + pb.dy * rOut)];
-                const D2 = [pb.x + pb.dx * rOut, pb.z - 0.3, -(pb.y + pb.dy * rOut)];
+                const C2 = [pb.x + pb.dx * rb, pb.z + RH, -(pb.y + pb.dy * rb)];
+                const D2 = [pb.x + pb.dx * rb, pb.z - 0.3, -(pb.y + pb.dy * rb)];
                 for (const [p1, p2, p3, p4] of [
                   [A, A2, B2, B],
                   [B, B2, C2, C],

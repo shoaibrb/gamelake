@@ -1318,6 +1318,14 @@ export function Lake({
         sc.cam.dist = 17;
         sc.snap();
       },
+      at: (x: number, y: number, z: number) => {
+        const sc = scn.current;
+        if (!sc) return;
+        sc.cam.tx = x;
+        sc.cam.ty = y;
+        sc.cam.th = z;
+        sc.snap();
+      },
       ball: () => ballScreen(),
       info: () => ({
         build: (window as unknown as { __lakeBuildMs?: number }).__lakeBuildMs,
