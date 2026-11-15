@@ -517,7 +517,7 @@ export function Ruckus({ locale }: { locale: Locale }) {
     const quote = tr(game.winLine[won ? 0 : 1] || "");
     setEnd({
       result,
-      title: won ? v.youWin : v.hopWins,
+      title: won ? v.youWin : t.beats(CHARS[gg.picks[1]].name),
       body: gg.coached ? t.teach.practice : quote ? `${CHARS[gg.picks[won ? 0 : 1]].name}: “${quote}”` : won ? v.winBody : v.loseBody,
       cells: [
         { label: t.rounds, value: `${game.f[0].wins}–${game.f[1].wins}` },

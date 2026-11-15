@@ -17,6 +17,8 @@ export type RuckusStrings = {
   rounds: string;
   bestCombo: string;
   pause: string;
+  /** End card title when the CPU or the other player wins: the winner's fighter name. */
+  beats: (name: string) => string;
   resume: string;
   paused: string;
   keys: [string, string][];
@@ -57,6 +59,7 @@ const en: RuckusStrings = {
   rounds: "Rounds",
   bestCombo: "Best combo",
   pause: "Pause",
+  beats: (n) => `${n} wins!`,
   resume: "Resume",
   paused: "Paused",
   keys: [["A D", "Move · hold back to block"], ["A A / D D", "Run"], ["W", "Jump"], ["S", "Crouch"], ["J", "Punch"], ["K", "Kick"], ["U", "Launch"], ["O", "Grab · weapon"], ["I", "Special"], ["E", "Taunt"], ["Esc", "Pause"]],
@@ -112,6 +115,7 @@ const es: RuckusStrings = {
   rounds: "Rondas",
   bestCombo: "Mejor combo",
   pause: "Pausa",
+  beats: (n) => `¡Gana ${n}!`,
   resume: "Seguir",
   paused: "En pausa",
   keys: [["A D", "Moverse · atrás para cubrirse"], ["A A / D D", "Correr"], ["W", "Saltar"], ["S", "Agacharse"], ["J", "Puñetazo"], ["K", "Patada"], ["U", "Lanzar"], ["O", "Agarrar · arma"], ["I", "Especial"], ["E", "Burla"], ["Esc", "Pausa"]],
@@ -167,6 +171,7 @@ const pt: RuckusStrings = {
   rounds: "Rodadas",
   bestCombo: "Melhor combo",
   pause: "Pausar",
+  beats: (n) => `${n} venceu!`,
   resume: "Continuar",
   paused: "Pausado",
   keys: [["A D", "Mover · segure para trás para defender"], ["A A / D D", "Correr"], ["W", "Pular"], ["S", "Agachar"], ["J", "Soco"], ["K", "Chute"], ["U", "Lançar"], ["O", "Agarrar · arma"], ["I", "Especial"], ["E", "Provocar"], ["Esc", "Pausar"]],
@@ -222,6 +227,7 @@ const tr: RuckusStrings = {
   rounds: "Raunt",
   bestCombo: "En iyi kombo",
   pause: "Duraklat",
+  beats: (n) => `${n} kazandı!`,
   resume: "Devam",
   paused: "Duraklatıldı",
   keys: [["A D", "Hareket · korunmak için geri"], ["A A / D D", "Koş"], ["W", "Zıpla"], ["S", "Eğil"], ["J", "Yumruk"], ["K", "Tekme"], ["U", "Fırlat"], ["O", "Tut · silah"], ["I", "Özel"], ["E", "Dalga geç"], ["Esc", "Duraklat"]],
@@ -277,6 +283,7 @@ const fr: RuckusStrings = {
   rounds: "Manches",
   bestCombo: "Meilleur combo",
   pause: "Pause",
+  beats: (n) => `${n} gagne !`,
   resume: "Reprendre",
   paused: "En pause",
   keys: [["A D", "Bouger · reculer pour bloquer"], ["A A / D D", "Courir"], ["W", "Sauter"], ["S", "S'accroupir"], ["J", "Poing"], ["K", "Pied"], ["U", "Projeter"], ["O", "Saisir · arme"], ["I", "Spécial"], ["E", "Provoquer"], ["Esc", "Pause"]],
@@ -332,6 +339,7 @@ const de: RuckusStrings = {
   rounds: "Runden",
   bestCombo: "Beste Kombo",
   pause: "Pause",
+  beats: (n) => `${n} gewinnt!`,
   resume: "Weiter",
   paused: "Pausiert",
   keys: [["A D", "Laufen · zurück halten blockt"], ["A A / D D", "Rennen"], ["W", "Springen"], ["S", "Ducken"], ["J", "Schlag"], ["K", "Tritt"], ["U", "Hochwurf"], ["O", "Greifen · Waffe"], ["I", "Spezial"], ["E", "Spott"], ["Esc", "Pause"]],
@@ -387,6 +395,7 @@ const it: RuckusStrings = {
   rounds: "Round",
   bestCombo: "Combo migliore",
   pause: "Pausa",
+  beats: (n) => `Vince ${n}!`,
   resume: "Riprendi",
   paused: "In pausa",
   keys: [["A D", "Muoviti · indietro per parare"], ["A A / D D", "Corri"], ["W", "Salta"], ["S", "Abbassati"], ["J", "Pugno"], ["K", "Calcio"], ["U", "Lancia"], ["O", "Afferra · arma"], ["I", "Speciale"], ["E", "Provoca"], ["Esc", "Pausa"]],
@@ -442,6 +451,7 @@ const pl: RuckusStrings = {
   rounds: "Rundy",
   bestCombo: "Najlepsze combo",
   pause: "Pauza",
+  beats: (n) => `Wygrywa ${n}!`,
   resume: "Wznów",
   paused: "Pauza",
   keys: [["A D", "Ruch · do tyłu, by blokować"], ["A A / D D", "Bieg"], ["W", "Skok"], ["S", "Kucnięcie"], ["J", "Cios"], ["K", "Kopnięcie"], ["U", "Wyrzut"], ["O", "Chwyt · broń"], ["I", "Specjalny"], ["E", "Prowokacja"], ["Esc", "Pauza"]],
