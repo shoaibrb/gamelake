@@ -95,6 +95,8 @@ type Props = {
   together?: boolean;
   /** The game fills the frame edge to edge (no inner margin): for games that draw their own full scene. */
   edge?: boolean;
+  /** The game draws its own menu (app mode): keep the How to play card closed. */
+  noCoach?: boolean;
 };
 
 /** The notch and home-bar space (top + bottom) that the full-screen root leaves free, measured with a probe. */
@@ -192,7 +194,11 @@ export function GameShell(p: Props) {
       raf = requestAnimationFrame(() => {
         // only touch the page when something changes: this runs on every class change of <html>, so an
         // unchanged remove/set would trigger itself again every frame
-        if (!html.classList.contains("gl-full")) {
+        // a game that takes the whole screen itself (Ragdoll Ruckus in the app: `data-gl-whole`) is never scaled:
+        // a transform here would also pin its fixed layer to this box instead of the screen
+        const whole = !!fit.querySelector("[data-gl-whole]");
+        if (fit.style.transform !== (whole ? "none" : "")) fit.style.transform = whole ? "none" : "";
+        if (whole || !html.classList.contains("gl-full")) {
           if (fit.style.getPropertyValue("--fit")) fit.style.removeProperty("--fit");
           if (html.classList.contains("gl-tall")) html.classList.remove("gl-tall");
           return;
@@ -574,7 +580,7 @@ export function GameShell(p: Props) {
 
       <div className={ms.footerRow}>
         <p className={ms.hint}>
-          <CoachHelp coach={p.coach} hat={hat} hidden={!!p.end} />
+          <CoachHelp coach={p.coach} hat={hat} hidden={!!p.end || !!p.noCoach} />
           {p.help}
         </p>
         <div className={ms.audio}>{audio}</div>

@@ -2,13 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { MutableRefObject } from "react";
-import type { Locale } from "@/lib/i18n";
+import { localePath, type Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../shared/sfx";
+import { haptic, isMusicOn, isMuted, setMusic, setMusicIntensity, setMusicTrack, setMuted, unlock } from "../shared/sfx";
+import { useAudioSync } from "../shared/useAudioSync";
 import { finishVs, readTally } from "../shared/vs";
 import { useTableSize } from "../cards/useTableSize";
 import { useEmbed } from "../shared/EmbedContext";
@@ -172,6 +173,13 @@ export function Ruckus({ locale }: { locale: Locale }) {
   const [teachOn, setTeachOn] = useState(false);
   const [lesson, setLesson] = useState<string | null>(null);
   const [showMoves, setShowMoves] = useState(false);
+  // app mode: in the phone app (or the installed web app) the game takes the whole screen with its own menu
+  const [arcade, setArcade] = useState(false);
+  const [menu, setMenu] = useState(true);
+  const [vp, setVp] = useState({ w: 0, h: 0 });
+  const [muted, setMutedState] = useState(false);
+  const [musicOn, setMusicState] = useState(false);
+  useAudioSync(setMutedState, setMusicState);
   const [livePick, setLivePick] = useState<{ left: number; mine: number; theirs: boolean } | null>(null);
 
   const wrap = useRef<HTMLDivElement>(null);
@@ -351,6 +359,8 @@ export function Ruckus({ locale }: { locale: Locale }) {
     setProfile(loadProfile());
     const tc = !!window.matchMedia?.("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
     setTouch(tc);
+    setMutedState(isMuted());
+    setMusicState(isMusicOn());
     try {
       if (localStorage.getItem("gl-stick-weapons") === "0") {
         setWeapons(false);
@@ -577,6 +587,50 @@ export function Ruckus({ locale }: { locale: Locale }) {
     } else setLesson(null);
   };
 
+  /* ---------- app mode: the whole screen, its own menu ---------- */
+  useEffect(() => {
+    const html = document.documentElement;
+    const check = () => {
+      const app = !!html.dataset.app || !!window.matchMedia?.("(display-mode: standalone)").matches || !!window.matchMedia?.("(display-mode: fullscreen)").matches;
+      const w = window.visualViewport?.width ?? window.innerWidth, h = window.visualViewport?.height ?? window.innerHeight;
+      const phoneSized = Math.min(w, h) < 700 && (!!window.matchMedia?.("(pointer: coarse)").matches || navigator.maxTouchPoints > 0);
+      setArcade(app && phoneSized);
+      setVp({ w: Math.round(w), h: Math.round(h) });
+    };
+    check();
+    window.addEventListener("resize", check);
+    window.visualViewport?.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("resize", check);
+      window.visualViewport?.removeEventListener("resize", check);
+    };
+  }, []);
+  useEffect(() => {
+    if (!arcade) return;
+    const h = document.documentElement;
+    const b = document.body;
+    const keep = [h.style.overflow, b.style.overflow, b.style.overscrollBehavior];
+    h.classList.add("gl-arcade");
+    h.style.overflow = "hidden";
+    b.style.overflow = "hidden";
+    b.style.overscrollBehavior = "none";
+    return () => {
+      h.classList.remove("gl-arcade");
+      [h.style.overflow, b.style.overflow, b.style.overscrollBehavior] = keep;
+    };
+  }, [arcade]);
+  const toMenu = () => {
+    if (g.current.mode === "online") {
+      table.leave();
+      begin("medium");
+    } else begin(g.current.mode);
+    setMenu(true);
+  };
+  const toLibrary = () => {
+    if (document.referrer.startsWith(location.origin) && history.length > 1) history.back();
+    else location.href = localePath(locale);
+  };
+
   /* ---------- music: each stage has its own track ---------- */
   useEffect(() => {
     setMusicTrack(STAGE_MUSIC[stage]);
@@ -670,6 +724,8 @@ export function Ruckus({ locale }: { locale: Locale }) {
       gg.cam.minVW = deck ? (port ? 350 : 700) : 820;
       gg.cam.pad = deck ? (port ? 290 : 520) : 640;
       gg.cam.minH = deck ? (port ? 440 : 360) : 600;
+      // behind the fighter pick and the title screen the scene plays without its words
+      if (gg.status === "pick" && game.banner) game.banner = null;
       render(ctx, game, gg.stage, gg.cam, cw, ch, dt, deck ? ch - deckPx(cw, ch) : ch);
     };
     raf = requestAnimationFrame(frame);
@@ -683,11 +739,11 @@ export function Ruckus({ locale }: { locale: Locale }) {
     const el = wrap.current;
     if (el) setPageTop(el.getBoundingClientRect().top + window.scrollY);
   }, [size.w, size.avail, full]);
-  const fieldW = size.w || 360;
-  const fieldH = Math.round(
+  const fieldW = arcade && vp.w ? vp.w : size.w || 360;
+  const fieldH = arcade && vp.h ? vp.h : Math.round(
     full ? (roomH > 0 ? Math.max(220, roomH) : Math.max(320, size.avail - (phone ? 120 : 150))) : phone ? Math.max(fieldW * 1.15, Math.min(fieldW * 1.6, size.avail - (pageTop > 0 ? pageTop + 84 : 160))) : Math.min(fieldW * 0.5625, size.avail - 200),
   );
-  const deck = touch && (phone || fieldH < 460);
+  const deck = touch && (phone || fieldH < 460 || arcade);
   g.current.deck = deck;
   const modes = [
     { id: "easy", label: c.easy },
@@ -703,6 +759,7 @@ export function Ruckus({ locale }: { locale: Locale }) {
     <GameShell
       locale={locale}
       edge
+      noCoach={arcade}
       scene="stickragdoll"
       modes={modes}
       mode={mode}
@@ -741,7 +798,7 @@ export function Ruckus({ locale }: { locale: Locale }) {
       }
     >
       <div ref={wrap} className={s.wrap}>
-        <div className={s.field} style={{ height: fieldH, ["--deck-h" as string]: `${deckPx(fieldW, fieldH)}px` }} ref={field} data-deck={deck && status === "fight" ? "" : undefined} onContextMenu={(e) => e.preventDefault()}>
+        <div className={arcade ? `${s.field} ${s.arcade}` : s.field} style={{ height: fieldH, ["--deck-h" as string]: `${deckPx(fieldW, fieldH)}px` }} ref={field} data-gl-whole={arcade ? "" : undefined} data-deck={deck && status === "fight" ? "" : undefined} onContextMenu={(e) => e.preventDefault()}>
           <canvas ref={canvas} className={s.canvas} role="img" aria-label={mineHud ? `${mineHud.names[0]} ${Math.round(mineHud.hp[0])} – ${mineHud.names[1]} ${Math.round(mineHud.hp[1])}` : t.pick} />
 
           {(status === "fight" || status === "over") && mineHud && (
@@ -793,8 +850,132 @@ export function Ruckus({ locale }: { locale: Locale }) {
             </div>
           )}
 
-          {status === "pick" && !tableWaiting && (
+          {arcade && menu && status === "pick" && !online && (
+            <div className={s.appTitle}>
+              <h1 className={s.logo}>
+                <span>RAGDOLL</span>
+                <span>RUCKUS</span>
+              </h1>
+              <div className={s.titleBtns}>
+                <button
+                  type="button"
+                  className={s.go}
+                  onClick={() => {
+                    unlock();
+                    setMenu(false);
+                  }}
+                >
+                  {t.app.play}
+                </button>
+                <div className={s.opts} role="group" aria-label={t.app.difficulty}>
+                  {(["easy", "medium", "hard"] as const).map((md) => (
+                    <button key={md} type="button" className={mode === md ? s.chipOn : s.chip} aria-pressed={mode === md} onClick={() => begin(md)}>
+                      {c[md]}
+                    </button>
+                  ))}
+                </div>
+                {table.available !== false && (
+                  <button
+                    type="button"
+                    className={s.ghostBtn}
+                    onClick={() => {
+                      unlock();
+                      table.setProblem(null);
+                      begin("online");
+                      setMenu(false);
+                    }}
+                  >
+                    {t.app.online}
+                  </button>
+                )}
+                <button type="button" className={s.link} onClick={() => setShowMoves(true)}>
+                  {t.movesTitle}
+                </button>
+              </div>
+              {showMoves && (
+                <div className={s.movesCard} role="dialog" aria-label={t.movesTitle}>
+                  <ul className={s.moves}>
+                    {t.moves.map((mv) => (
+                      <li key={mv}>{mv}</li>
+                    ))}
+                  </ul>
+                  <button type="button" className={s.go} onClick={() => setShowMoves(false)}>
+                    OK
+                  </button>
+                </div>
+              )}
+              <div className={s.titleBar}>
+                <button type="button" className={s.roundBtn} aria-pressed={!muted} aria-label={t.app.sound} onClick={() => setMuted(!muted)}>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+                    {muted ? <path d="M17 9l5 6M22 9l-5 6" /> : <path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12" />}
+                  </svg>
+                </button>
+                <button type="button" className={s.roundBtn} aria-pressed={musicOn} aria-label={t.app.music} onClick={() => setMusic(!musicOn)}>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M9 18V5l11-2v13" />
+                    <circle cx="6.5" cy="18" r="2.5" fill="currentColor" />
+                    <circle cx="17.5" cy="16" r="2.5" fill="currentColor" />
+                    {!musicOn && <path d="M3 3l18 18" />}
+                  </svg>
+                </button>
+                <button type="button" className={s.backBtn} onClick={toLibrary}>
+                  ‹ {t.app.back}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {arcade && online && !onlineEnd && status === "pick" && !livePick && (
+            <div className={s.arcadeOverlay}>
+              <OnlineOverlay table={table} locale={locale} game="stickragdoll" />
+              <button type="button" className={s.backBtn} onClick={toMenu}>
+                ‹ {t.app.menu}
+              </button>
+            </div>
+          )}
+
+          {arcade && (online ? onlineEnd : end) && (() => {
+            const e = (online ? onlineEnd : end)!;
+            return (
+              <div className={s.arcadeEnd} role="dialog" aria-label={e.title}>
+                <div className={s.endCard}>
+                  <h2 className={e.result === "won" ? `${s.endTitle} ${s.endWon}` : s.endTitle}>{e.title}</h2>
+                  {e.body && <p className={s.endBody}>{e.body}</p>}
+                  <div className={s.endCells}>
+                    {e.cells.map((cl) => (
+                      <div key={cl.label} className={s.endCell}>
+                        <span>{cl.label}</span>
+                        <b>{cl.value}</b>
+                      </div>
+                    ))}
+                  </div>
+                  {e.xp > 0 && <p className={s.endXp}>+{e.xp} XP</p>}
+                  <div className={s.endBtns}>
+                    <button type="button" className={s.go} onClick={e.primary.onClick}>
+                      {e.primary.label}
+                    </button>
+                    {e.secondary && (
+                      <button type="button" className={s.ghostBtn} onClick={e.secondary.onClick}>
+                        {e.secondary.label}
+                      </button>
+                    )}
+                    <button type="button" className={s.ghostBtn} onClick={toMenu}>
+                      {t.app.menu}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
+
+          {status === "pick" && !tableWaiting && !(arcade && (menu || (online && !livePick))) && (
             <div className={s.pickWrap}>
+              {arcade && (
+                <button type="button" className={`${s.backBtn} ${s.pickBack}`} onClick={toMenu}>
+                  ‹ {t.app.menu}
+                </button>
+              )}
               <div className={s.pickBody}>
                 <div className={s.feature}>
                   <Portrait i={hover} big anim />
@@ -900,6 +1081,21 @@ export function Ruckus({ locale }: { locale: Locale }) {
               >
                 {t.resume}
               </button>
+              {arcade && (
+                <>
+                  <div className={s.titleBar}>
+                    <button type="button" className={s.roundBtn} aria-pressed={!muted} aria-label={t.app.sound} onClick={() => setMuted(!muted)}>
+                      {t.app.sound}: {muted ? t.off : t.on}
+                    </button>
+                    <button type="button" className={s.roundBtn} aria-pressed={musicOn} aria-label={t.app.music} onClick={() => setMusic(!musicOn)}>
+                      {t.app.music}: {musicOn ? t.on : t.off}
+                    </button>
+                  </div>
+                  <button type="button" className={s.ghostBtn} onClick={toMenu}>
+                    {t.app.menu}
+                  </button>
+                </>
+              )}
             </div>
           )}
 
