@@ -146,3 +146,55 @@
 .sponsorCredit a {
   color: var(--splash-text);
 }
+
+/* Full screen: the table fills the lake and Ghost / Edges / Picture shrink to a slim rail of icons beside it
+   (under it on an upright phone), so no room goes to big buttons or captions */
+.wrapFull {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0;
+  margin-inline: 0;
+  width: 100%;
+}
+.wrapFull .table {
+  margin: 0;
+}
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: none;
+}
+.railBtn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ink);
+  font: 700 19px/1 var(--font-sans);
+  cursor: pointer;
+}
+.railBtn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.railBtn:focus-visible {
+  outline: 3px solid var(--splash);
+  outline-offset: 2px;
+}
+.railOn {
+  box-shadow: inset 0 0 0 2px var(--splash);
+  color: var(--splash-text);
+}
+.wrapRow {
+  flex-direction: column;
+  gap: 6px;
+}
+.wrapRow .rail {
+  flex-direction: row;
+}

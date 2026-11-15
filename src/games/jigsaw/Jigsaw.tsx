@@ -114,6 +114,9 @@ async function sponsorPicsNow(embedded: boolean, day: string | null): Promise<{ 
 }
 
 /** `xmas`: the Christmas Jigsaw page (classic Christmas paintings, own save, no Daily, no sponsor pictures). */
+/** Width (or height, on an upright phone) of the icon rail in full screen. */
+const RAIL = 44;
+
 export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolean }) {
   const SAVE = xmas ? SAVE_XMAS : SAVE_MAIN;
   const pool = xmas ? xmasPictures : pictures;
@@ -157,6 +160,16 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
   const particles = useRef<ParticlesHandle>(null);
   const table = useRef<Table | null>(null);
   const size = useTableSize(wrap, ready);
+  /** Full screen: the controls become a slim rail of icons beside (or under) the table, which takes all the room left. */
+  const [full, setFull] = useState(false);
+  useEffect(() => {
+    const html = document.documentElement;
+    const read = () => setFull(html.classList.contains("gl-full"));
+    read();
+    const mo = new MutationObserver(read);
+    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
+    return () => mo.disconnect();
+  }, []);
   const sizeRef = useRef(size);
   sizeRef.current = size;
   const cur = useRef<{
@@ -178,10 +191,20 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
     const { w, avail } = sizeRef.current;
     if (!tb || !w) return;
     const phone = w < 560;
+    // full screen: the table takes exactly the lake's inside (wrap → shell fit → lake), less the icon rail
+    const stg = document.documentElement.classList.contains("gl-full") ? wrap.current?.parentElement?.parentElement : null;
+    if (stg && !document.documentElement.classList.contains("gl-tall")) {
+      const cs = getComputedStyle(stg);
+      const h = stg.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      if (h > 200) {
+        // upright phone: the rail is a row under the table; otherwise a column beside it
+        if (phone) tb.resize(w, Math.max(300, h - RAIL - 6), true);
+        else tb.resize(w - RAIL - 8, h - 2, false);
+        return;
+      }
+    }
     // leave room for the site bar, the mode buttons, Hops and the buttons under the lake
-    // (a phone in full screen only keeps the shell's bar, Hops' line and the buttons under the table)
-    const full = document.documentElement.classList.contains("gl-full");
-    const maxH = Math.max(phone ? 360 : 420, avail - (phone ? (full ? 250 : 385) : 250));
+    const maxH = Math.max(phone ? 360 : 420, avail - (phone ? 385 : 250));
     tb.resize(w, maxH, phone);
   }, []);
 
@@ -584,7 +607,22 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
 
   useEffect(() => {
     fit();
-  }, [size, fit]);
+  }, [size, fit, full]);
+  // in full screen the lake's height changes when Hops' line folds or the phone turns: follow it
+  useEffect(() => {
+    const stg = full ? wrap.current?.parentElement?.parentElement : null;
+    if (!stg) return;
+    let raf = 0;
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(fit);
+    });
+    ro.observe(stg);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
+  }, [full, fit]);
 
   useEffect(() => {
     if (status !== "playing" || race) return;
@@ -708,6 +746,49 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
   /** Race: the pieces stay out of reach (and out of sight) until the countdown is over. */
   const hideBoard = race && (counting || tbl.phase !== "live" || view?.status === "waiting");
 
+  /** Ghost / Edges / Picture: buttons under the table, or a slim rail of icons in full screen. */
+  const tools = (rail: boolean) => (
+    <div className={rail ? s.rail : `${sh.controls} ${s.controls}`}>
+      {aids && (
+        <button
+          type="button"
+          className={rail ? `${s.railBtn} ${ghost ? s.railOn : ""}` : `${sh.btn} ${ghost ? s.on : ""}`}
+          aria-pressed={ghost}
+          aria-label={rail ? t.ghost : undefined}
+          title={rail ? t.ghost : undefined}
+          onClick={toggleGhost}
+        >
+          <span className={rail ? undefined : s.ico}>👻{rail ? "" : " "}</span>
+          {!rail && t.ghost}
+        </button>
+      )}
+      {aids && (
+        <button
+          type="button"
+          className={rail ? `${s.railBtn} ${edges ? s.railOn : ""}` : `${sh.btn} ${edges ? s.on : ""}`}
+          aria-pressed={edges}
+          aria-label={rail ? t.edges : undefined}
+          title={rail ? t.edges : undefined}
+          onClick={toggleEdges}
+        >
+          {rail ? <EdgeIcon /> : <span className={s.ico}>▢ </span>}
+          {!rail && t.edges}
+        </button>
+      )}
+      {mode !== "daily" && !race && (
+        <button
+          type="button"
+          className={rail ? s.railBtn : `${sh.btn} ${s.pic}`}
+          onClick={() => setPicker(true)}
+          aria-label={t.picture}
+          title={rail ? [t.picture, xmasCaption(pic.id, locale) ?? ("title" in pic ? (pic as SponsorPic).title : null)].filter(Boolean).join(" · ") : t.picture}
+        >
+          🖼{!rail && <span className={s.lbl}> {t.picture}</span>}
+        </button>
+      )}
+    </div>
+  );
+
   return (
     <GameShell
       locale={locale}
@@ -808,10 +889,10 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
         )
       }
       below={
-        <>
+        full && !race ? undefined : <>
         {race && <RaceStrip table={tbl} locale={locale} />}
-        {!race && xmasCaption(pic.id, locale) && <p className={s.sponsorCredit}>🎨 {xmasCaption(pic.id, locale)}</p>}
-        {!race && "title" in pic && (
+        {!race && !full && xmasCaption(pic.id, locale) && <p className={s.sponsorCredit}>🎨 {xmasCaption(pic.id, locale)}</p>}
+        {!race && !full && "title" in pic && (
           <p className={s.sponsorCredit}>
             {(pic as SponsorPic).url ? (
               <a href={(pic as SponsorPic).url} target="_blank" rel="sponsored noopener">
@@ -822,47 +903,12 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
             )}
           </p>
         )}
-        <div className={`${sh.controls} ${s.controls}`}>
-          
-          {aids && (
-            <button
-              type="button"
-              className={`${sh.btn} ${ghost ? s.on : ""}`}
-              aria-pressed={ghost}
-              onClick={toggleGhost}
-            >
-              <span className={s.ico}>👻 </span>
-              {t.ghost}
-            </button>
-          )}
-          {aids && (
-            <button
-              type="button"
-              className={`${sh.btn} ${edges ? s.on : ""}`}
-              aria-pressed={edges}
-              onClick={toggleEdges}
-            >
-              <span className={s.ico}>▢ </span>
-              {t.edges}
-            </button>
-          )}
-          {mode !== "daily" && !race && (
-            <button
-              type="button"
-              className={`${sh.btn} ${s.pic}`}
-              onClick={() => setPicker(true)}
-              aria-label={t.picture}
-              title={t.picture}
-            >
-              🖼<span className={s.lbl}> {t.picture}</span>
-            </button>
-          )}
-        </div>
+        {!full && tools(false)}
         {race && <OnlineBar table={tbl} locale={locale} showTurn={false} />}
         </>
       }
     >
-      <div ref={wrap} className={s.wrap}>
+      <div ref={wrap} className={`${s.wrap} ${full && !race ? `${s.wrapFull} ${size.w < 560 ? s.wrapRow : ""}` : ""}`}>
         <canvas
           ref={canvas}
           className={s.table}
@@ -879,12 +925,20 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
           onKeyDown={onKey}
         />
         {!ready && <div className={s.loading} />}
+        {full && !race && tools(true)}
       </div>
       {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
   );
 }
+
+/** Rail icon for Edges only: a frame of four edge pieces. */
+const EdgeIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+    <rect x="4" y="4" width="16" height="16" rx="2" />
+  </svg>
+);
 
 const PieceIcon = () => (
   <svg
