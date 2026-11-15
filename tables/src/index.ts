@@ -872,6 +872,8 @@ export class Lobby extends DurableObject<Env> {
       if (waiting && waiting.code === b.code) await this.ctx.storage.delete("w");
       return json({ ok: true });
     }
+    // Together › People looking now
+    if (url.pathname === "/peek") return json({ waiting: !!(waiting && fresh) });
     return json({ error: "not_found" }, 404);
   }
 

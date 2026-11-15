@@ -10,15 +10,20 @@
  *   POST /rt/match  {game,locale,wait?} → { code, host }  quick match (wait: seconds to keep looking, Hops off)
  *   POST /rt/cancel {game,locale,code}               stop waiting in quick match
  *   GET  /rt/info/<code>          → { game, locale, open }
+ *   GET  /rt/looking?locale=      → { games }   games with someone waiting in quick match (cached 5 s)
+ *   POST /rt/ping   {kind,code,to,many?}          rematch pop-up (or "can't play now" back)
+ *   GET  /rt/inbox  (WebSocket)                   your rematch pop-ups
  *   GET  /rt/table/<code>  (WebSocket, subprotocols "gl" + session token)
  */
 import type { Lobby, Table } from "../../tables/src/index";
-import { checkOptions, isTableGame, metaOf, newCode, validCode, LONG_WAIT_S, WAIT_FOR_PLAYER_S, type TableGame } from "../../src/games/shared/tableProtocol";
+import { checkOptions, isTableGame, metaOf, newCode, validCode, TABLE_GAMES, type TableGame } from "../../src/games/shared/tableProtocol";
 
 interface Env {
   DB?: D1Database;
   TABLE?: DurableObjectNamespace<Table>;
   LOBBY?: DurableObjectNamespace<Lobby>;
+  /** Quick-match queues per game (Pages env var, default 1). Raise it only when one game's queue gets very busy. */
+  LOBBY_SHARDS?: string;
 }
 
 type Me = { id: string; name: string; hat: string; level: number; banned: number };
@@ -38,31 +43,32 @@ async function sha256(text: string) {
   return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
+/**
+ * Who a session token belongs to. Every table, inbox and quick-match connect asks this, so answers are kept
+ * in this server's memory for 30 s (a name, frame or ban reaches the tables within half a minute).
+ */
+const meCache = new Map<string, { at: number; me: Me | null }>();
+const ME_TTL = 30_000;
 async function me(db: D1Database, token: string | null): Promise<Me | null> {
   if (!token || !/^[A-Za-z0-9_-]{20,100}$/.test(token)) return null;
-  return (
+  const key = await sha256(token);
+  const now = Date.now();
+  const hit = meCache.get(key);
+  if (hit && now - hit.at < ME_TTL) return hit.me;
+  const found =
     (await db
-      .prepare(
-        "SELECT u.id, u.name, u.hat, u.level, u.banned FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?",
-      )
-      .bind(await sha256(token))
-      .first<Me>()) ?? null
-  );
+      .prepare("SELECT u.id, u.name, u.hat, u.level, u.banned FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?")
+      .bind(key)
+      .first<Me>()) ?? null;
+  if (meCache.size > 20_000) meCache.clear();
+  meCache.set(key, { at: now, me: found });
+  return found;
 }
 
-/** Quick match pairs players by game; a crossword race also needs the same language. */
-const lobbyName = (game: TableGame, locale: string) => (metaOf(game).byLocale ? `${game}:${locale}` : game);
-
-/** Who is waiting in a quick-match lobby right now (Together › People looking now). One row per lobby. */
-const LOOKING_SCHEMA = `CREATE TABLE IF NOT EXISTS looking (lobby TEXT PRIMARY KEY, game TEXT NOT NULL, locale TEXT NOT NULL, until INTEGER NOT NULL)`;
-let lookingReady = false;
-async function looking(db: D1Database) {
-  if (!lookingReady) {
-    await db.prepare(LOOKING_SCHEMA).run();
-    lookingReady = true;
-  }
-  return db;
-}
+/** Quick match pairs players by game; a crossword race also needs the same language. Shard 0 keeps the old name. */
+const lobbyName = (game: TableGame, locale: string, shard = 0) =>
+  `${metaOf(game).byLocale ? `${game}:${locale}` : game}${shard ? `#${shard}` : ""}`;
+const shardsOf = (env: Env) => Math.max(1, Math.min(16, Math.floor(Number(env.LOBBY_SHARDS) || 1)));
 
 export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
   const url = new URL(req.url);
@@ -116,16 +122,34 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     return json(await r.json());
   }
 
-  // games with someone waiting in quick match now; a crossword-style race only in the page's language
+  // games with someone waiting in quick match now (only Quick match presses; private invite tables never show);
+  // a crossword-style race only in the page's language. Read from the queues themselves and kept 5 s per data centre,
+  // so a busy Together page costs one look round the queues every 5 s, not one per visitor.
   if (path === "looking" && req.method === "GET") {
-    const loc = url.searchParams.get("locale") ?? "";
-    const db = await looking(env.DB);
-    const rows = await db
-      .prepare("SELECT game, locale FROM looking WHERE until > ?")
-      .bind(Date.now())
-      .all<{ game: string; locale: string }>();
-    const games = [...new Set((rows.results ?? []).filter((r) => isTableGame(r.game) && (!metaOf(r.game).byLocale || r.locale === loc)).map((r) => r.game))];
-    return new Response(JSON.stringify({ games }), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
+    const loc = LOCALES.has(url.searchParams.get("locale") ?? "") ? url.searchParams.get("locale")! : "en";
+    const cacheKey = new Request(`${url.origin}/rt/looking?locale=${loc}&v=1`);
+    const cache = (caches as unknown as { default: Cache }).default;
+    const hit = await cache.match(cacheKey).catch(() => undefined);
+    if (hit) return hit;
+    const n = shardsOf(env);
+    const ids = Object.keys(TABLE_GAMES).filter(isTableGame).filter((g) => !metaOf(g).friendsOnly);
+    // every queue of every game at once
+    const pairs = ids.flatMap((g) => Array.from({ length: n }, (_, k) => [g, k] as const));
+    const waiting = await Promise.all(
+      pairs.map(([g, k]) =>
+        env.LOBBY!.get(env.LOBBY!.idFromName(lobbyName(g, loc, k)))
+          .fetch("https://lobby/peek")
+          .then((x) => x.json() as Promise<{ waiting?: boolean }>)
+          .then((x) => (x.waiting ? g : null))
+          .catch(() => null),
+      ),
+    );
+    const found = [...new Set(waiting)];
+    const res = new Response(JSON.stringify({ games: found.filter(Boolean) }), {
+      headers: { "content-type": "application/json", "cache-control": "public, max-age=5" },
+    });
+    await cache.put(cacheKey, res.clone()).catch(() => null);
+    return res;
   }
 
   const info = /^info\/([A-Z0-9]{6})$/.exec(path);
@@ -177,16 +201,23 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
   if (!isTableGame(game) || !LOCALES.has(locale)) return json({ error: "bad_game" }, 400);
 
   const create = async (size?: number, invite?: { options: unknown }) => {
-    const code = newCode();
-    const r = await tableStub(code).fetch("https://table/init", {
-      method: "POST",
-      body: JSON.stringify({ code, game, locale, size, ...(invite ? { invite: true, options: invite.options } : {}) }),
-    });
-    // the table server didn't take it (e.g. a new game the server hasn't been updated for yet):
-    // say "unavailable" now instead of handing out a code that is already closed
-    return r.ok ? code : null;
+    // a code still in use by an open table is never handed out again: draw another (1 in ~9,000 at 100k open tables)
+    for (let tries = 0; tries < 5; tries++) {
+      const code = newCode();
+      const r = await tableStub(code).fetch("https://table/init", {
+        method: "POST",
+        body: JSON.stringify({ code, game, locale, size, ...(invite ? { invite: true, options: invite.options } : {}) }),
+      });
+      // the table server didn't take it (e.g. a new game the server hasn't been updated for yet):
+      // say "unavailable" now instead of handing out a code that is already closed
+      if (!r.ok) return null;
+      const out = (await r.json().catch(() => ({}))) as { existed?: boolean };
+      if (!out.existed) return code;
+    }
+    return null;
   };
-  const lobby = env.LOBBY.get(env.LOBBY.idFromName(lobbyName(game, locale)));
+  const shards = shardsOf(env);
+  const lobbyAt = (k: number) => env.LOBBY!.get(env.LOBBY!.idFromName(lobbyName(game, locale, k)));
 
   if (path === "new") {
     if (b.options !== undefined && !checkOptions(game, b.options)) return json({ error: "bad_options" }, 400);
@@ -195,38 +226,25 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
   }
   if (path === "match") {
     if (metaOf(game).friendsOnly) return json({ error: "friends_only" }, 400);
-    // ask first without making a table, so most matches don't create one that's thrown away
-    const first = await lobby.fetch("https://lobby/match", { method: "POST", body: JSON.stringify({ uid: user.id }) });
-    if (first.ok) {
-      await (await looking(env.DB)).prepare("DELETE FROM looking WHERE lobby = ?").bind(lobbyName(game, locale)).run().catch(() => null);
-      return json(await first.json());
+    // With several queues per game (LOBBY_SHARDS), start at a random one and look round all of them for someone
+    // waiting, so nobody is missed; only then wait in the first one. Ask first without making a table, so most
+    // matches don't create one that's thrown away.
+    const start = Math.floor(Math.random() * shards);
+    for (let k = 0; k < shards; k++) {
+      const first = await lobbyAt((start + k) % shards).fetch("https://lobby/match", { method: "POST", body: JSON.stringify({ uid: user.id }) });
+      if (first.ok) return json(await first.json());
     }
     const fresh = await create();
     if (!fresh) return json({ error: "tables_offline" }, 503);
-    const r = await lobby.fetch("https://lobby/match", {
+    const r = await lobbyAt(start).fetch("https://lobby/match", {
       method: "POST",
       body: JSON.stringify({ uid: user.id, fresh, wait: Number(b.wait) || undefined }),
     });
-    const out = (await r.json()) as { code?: string; host?: boolean };
-    // list the wait on Together while it lasts (the lobby gives up a couple of seconds after `wait`)
-    try {
-      const db = await looking(env.DB);
-      const name = lobbyName(game, locale);
-      if (out.host) {
-        const wait = Math.max(WAIT_FOR_PLAYER_S, Math.min(LONG_WAIT_S, Math.floor(Number(b.wait) || WAIT_FOR_PLAYER_S)));
-        await db
-          .prepare("INSERT INTO looking (lobby, game, locale, until) VALUES (?, ?, ?, ?) ON CONFLICT(lobby) DO UPDATE SET until = excluded.until")
-          .bind(name, game, locale, Date.now() + wait * 1000)
-          .run();
-      } else await db.prepare("DELETE FROM looking WHERE lobby = ?").bind(name).run();
-    } catch {
-      /* the list is only a hint */
-    }
-    return json(out, r.status);
+    return json(await r.json(), r.status);
   }
   if (path === "cancel") {
-    await lobby.fetch("https://lobby/cancel", { method: "POST", body: JSON.stringify({ code: b.code }) });
-    await (await looking(env.DB)).prepare("DELETE FROM looking WHERE lobby = ?").bind(lobbyName(game, locale)).run().catch(() => null);
+    // the queue only drops the wait if it holds this code, so asking every queue is safe
+    await Promise.all(Array.from({ length: shards }, (_, k) => lobbyAt(k).fetch("https://lobby/cancel", { method: "POST", body: JSON.stringify({ code: b.code }) })));
     return json({ ok: true });
   }
   return json({ error: "not_found" }, 404);

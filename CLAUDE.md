@@ -22,6 +22,10 @@ Online play (57 games in `TABLE_GAMES`, Nov 14 2026: turn games, races, score ra
 `tables/` (Durable Objects, bound to Pages as TABLE and LOBBY; site side in `functions/rt/`). The same Worker's cron
 (every 15 min, `tables/wrangler.toml`) sends the daily-puzzle push reminders (`server/push.ts` → `sendDueReminders`; there is no GitHub job any more; the last run is in D1 `settings` key `push_last`). A failed send never uses up the day (`fails` column), the page re-registers its subscription on every visit (`syncPush`) and the service worker handles `pushsubscriptionchange`. Shared messages: `src/games/shared/tableProtocol.ts`;
 client hook `useTable`, UI `Online.tsx`, strings `onlineStrings.ts`. See `tables/README.md` to add a game.
+Scale (16 Nov 2026, for ~200k players): a new table never takes a code still in use (`create` in `functions/rt` draws again when
+`/init` answers `existed`); sessions are cached 30 s in memory (`meCache`); quick match can run several queues per game
+(Pages env var `LOBBY_SHARDS`, default 1; shard 0 keeps the old lobby name, a request looks round all queues before waiting in a
+random one, cancel asks them all). Raise `LOBBY_SHARDS` only when one game's queue gets very busy (hundreds of presses a second).
 
 ## Commits
 Author AND committer of every commit is `Shoaib Anjum <so.shoaibanjum@gmail.com>`, with no Co-Authored-By or other trailers
@@ -327,8 +331,8 @@ mockup). The Daily hub page and its URLs stay (SEO, push reminders) and stay rea
 `/together/` (`Together.tsx`, `TogetherView.tsx`, strings `togetherStrings.ts`, noindex like Me): the friend-code box (also still on
 Home), Invite friends (a sheet of every online game → the game's invite step) and Same device (home with `?local=1`), Play again
 (the browser's recent tables with people, `recentTables.ts` → `gl-tables`, written by `useTable` from live views; Rematch / Invite
-again open the invite step with the same seat count), People looking now (games with someone waiting in quick match: D1 `looking`,
-written by `/rt/match` and `/rt/cancel`, read by `GET /rt/looking?locale=`; hidden when nobody waits) and every online game.
+again open the invite step with the same seat count), People looking now (games with someone waiting after a Quick match press, never private invites: `GET /rt/looking?locale=`
+asks every quick-match queue's `/peek` at once and is cached 5 s per data centre; hidden when nobody waits) and every online game.
 Links into a game use `?play=online|match|invite[&seats=n]` (`playLink.ts`): GameShell switches to Online once that mode appears,
 the online card starts the step, the How to play card stays closed. Games with their own frame just open.
 Rematch pop-ups: seats carry the person's user id (`SeatInfo.id`), kept in `gl-tables`. Rematch / Invite again on Together saves who
