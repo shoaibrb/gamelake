@@ -51,7 +51,7 @@ export function noteTable(v: TableView) {
 
 /** Together › Rematch: who to ask once the new table exists (read by useTable when it creates the table). */
 export const REMATCH_KEY = "gl-rematch";
-export type RematchAsk = { game: string; to: string[]; names: string[]; at: number };
+export type RematchAsk = { game: string; to: string[]; names: string[]; hats?: string[]; at: number };
 
 export function askRematch(a: Omit<RematchAsk, "at">) {
   try {

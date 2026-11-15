@@ -191,6 +191,21 @@ export function OnlineOverlay({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, table.available]);
+  // Together › Rematch: the waiting card is about the people asked; the link is a backup, opened by hand or
+  // by itself when nobody has come after 30 s
+  const [showLink, setShowLink] = useState(false);
+  const [noAnswer, setNoAnswer] = useState(false);
+  const askedKey = table.asked?.map((x) => x.name).join(",") ?? "";
+  useEffect(() => {
+    setShowLink(false);
+    setNoAnswer(false);
+    if (!askedKey || phase !== "waiting") return;
+    const id = setTimeout(() => {
+      setNoAnswer(true);
+      setShowLink(true);
+    }, 30_000);
+    return () => clearTimeout(id);
+  }, [askedKey, phase]);
   if (phase === "live") return null;
   if (!netOnline && phase === "idle")
     return (
@@ -415,11 +430,14 @@ export function OnlineOverlay({
   const isHost = view ? hostOf(view) === view.you : false;
   const shownOptions = hasOptions ? (view?.options ?? (phase === "joining" ? table.joinOptions : null)) : null;
   const big = !!view && view.size > 2;
+  /** our own new table after Rematch on Together, with the people asked */
+  const rematch = !!friend && !!table.asked?.length && (!view || hostOf(view) === view.you);
+  const tg = togetherStrings[locale];
 
   return (
     <div className={`${ms.end} ${o.onBoard}${look ? ` ${look}` : ""}`} role="dialog" aria-label={friend ? t.inviteTitle : t.looking}>
       <div className={`${ms.card} ${o.card}`} data-ol="card">
-        {!look && (
+        {!look && !rematch && (
           <span className={friend ? o.cardMascot : undefined}>
             <Mascot mood="think" size={72} />
           </span>
@@ -427,9 +445,34 @@ export function OnlineOverlay({
         {friend ? (
           <>
             {/* a friend who joined a bigger table: they're in, and the host starts the game */}
-            <h2 className={o.title} data-ol="title">{big && view && !isHost ? t.joinedTitle : t.inviteTitle}</h2>
-            <p className={ms.endBody}>{big && view && !isHost ? t.joinedBody(view.seats[hostOf(view)]?.name ?? t.host) : t.inviteBody}</p>
-            {table.code ? (
+            {rematch ? (
+              <>
+                <span className={o.askedFaces} aria-hidden="true">
+                  {table.asked!.map((x) => {
+                    const fl = parseFlair(x.hat);
+                    return <FramedAvatar key={x.name} name={x.name} frame={fl.frame} avatar={fl.avatar} size="lg" />;
+                  })}
+                </span>
+                <h2 className={o.title} data-ol="title">{tg.waitingFor(table.asked!.map((x) => x.name).join(", "))}</h2>
+                <p className={ms.endBody}>{tg.requestSent}</p>
+                {noAnswer && (
+                  <p className={o.asked} role="status">
+                    {tg.notByLake}
+                  </p>
+                )}
+                {!showLink && (
+                  <button type="button" className={o.linkToggle} onClick={() => setShowLink(true)}>
+                    {tg.sendLink}
+                  </button>
+                )}
+              </>
+            ) : (
+              <>
+                <h2 className={o.title} data-ol="title">{big && view && !isHost ? t.joinedTitle : t.inviteTitle}</h2>
+                <p className={ms.endBody}>{big && view && !isHost ? t.joinedBody(view.seats[hostOf(view)]?.name ?? t.host) : t.inviteBody}</p>
+              </>
+            )}
+            {(!rematch || showLink) && (table.code ? (
               <div className={o.codeBox} data-ol="code">
                 <span className={o.codeText}>
                   <small>{t.codeLabel}</small>
@@ -447,24 +490,23 @@ export function OnlineOverlay({
                 aria-label={t.inviteTitle}
                 onFocus={(e) => e.currentTarget.select()}
               />
+            ))}
+            {(!rematch || showLink) && (
+              <div className={ms.endActions}>
+                <button type="button" className={ms.ghost} onClick={() => void copy()} data-ol="ghost">
+                  {copied === "link" ? t.copied : t.copy}
+                </button>
+                <button type="button" className={ms.play} onClick={() => void share()} data-ol="go">
+                  {t.share}
+                </button>
+              </div>
             )}
-            <div className={ms.endActions}>
-              <button type="button" className={ms.ghost} onClick={() => void copy()} data-ol="ghost">
-                {copied === "link" ? t.copied : t.copy}
-              </button>
-              <button type="button" className={ms.play} onClick={() => void share()} data-ol="go">
-                {t.share}
-              </button>
-            </div>
             {shownOptions && <OptionPills game={game} t={t} value={shownOptions} onPick={null} />}
-            {table.asked && table.asked.length > 0 && (
-              <p className={o.asked} role="status">
-                {togetherStrings[locale].sent(table.asked.join(", "))}
+            {!(rematch && !big) && (
+              <p className={o.waiting} data-ol="waiting">
+                <span className={o.dots} aria-hidden="true" /> {big ? t.atTable(seated, view!.size) : t.waitingFriend}
               </p>
             )}
-            <p className={o.waiting} data-ol="waiting">
-              <span className={o.dots} aria-hidden="true" /> {big ? t.atTable(seated, view!.size) : t.waitingFriend}
-            </p>
             {big && view && (
               <ul className={o.seated} aria-label={t.atTable(seated, view.size)}>
                 {view.seats.map((p, i) =>

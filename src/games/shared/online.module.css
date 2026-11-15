@@ -790,3 +790,19 @@
   font-size: 13px;
   line-height: 1.4;
 }
+.askedFaces {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 4px 0 12px;
+}
+.linkToggle {
+  margin-top: 12px;
+  border: 0;
+  background: none;
+  color: var(--splash-text);
+  font: 700 14px var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

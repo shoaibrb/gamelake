@@ -22,6 +22,11 @@ export type TogetherStrings = {
   close: string;
   /** shown to the one who asked, while the table waits */
   sent: (names: string) => string;
+  waitingFor: (names: string) => string;
+  requestSent: string;
+  sendLink: string;
+  /** nobody answered for 30 s (Shoaib's wording) */
+  notByLake: string;
   /** the pop-up on the other people's screens */
   wantsRematch: (name: string) => string;
   invitesYou: (name: string) => string;
@@ -52,6 +57,10 @@ export const togetherStrings: Record<Locale, TogetherStrings> = {
     pickGame: "Pick a game",
     close: "Close",
     sent: (n) => `Rematch request sent to ${n}. It pops up on their screen if they have GameLake open.`,
+    waitingFor: (n) => `Waiting for ${n}…`,
+    requestSent: "Rematch request sent.",
+    sendLink: "Not seeing it? Send them the link",
+    notByLake: "Looks like they may not be by the lake…",
     wantsRematch: (n) => `${n} wants a rematch`,
     invitesYou: (n) => `${n} invites you to play`,
     join: "Join",
@@ -79,6 +88,10 @@ export const togetherStrings: Record<Locale, TogetherStrings> = {
     pickGame: "Elige un juego",
     close: "Cerrar",
     sent: (n) => `Petición de revancha enviada a ${n}. Le aparecerá en pantalla si tiene GameLake abierto.`,
+    waitingFor: (n) => `Esperando a ${n}…`,
+    requestSent: "Petición de revancha enviada.",
+    sendLink: "¿No le llega? Envíale el enlace",
+    notByLake: "Parece que no hay nadie por el lago…",
     wantsRematch: (n) => `${n} quiere la revancha`,
     invitesYou: (n) => `${n} te invita a jugar`,
     join: "Unirme",
@@ -106,6 +119,10 @@ export const togetherStrings: Record<Locale, TogetherStrings> = {
     pickGame: "Escolha um jogo",
     close: "Fechar",
     sent: (n) => `Pedido de revanche enviado para ${n}. Aparece na tela se o GameLake estiver aberto.`,
+    waitingFor: (n) => `Esperando ${n}…`,
+    requestSent: "Pedido de revanche enviado.",
+    sendLink: "Não apareceu? Envie o link",
+    notByLake: "Parece que não tem ninguém no lago…",
     wantsRematch: (n) => `${n} quer uma revanche`,
     invitesYou: (n) => `${n} convida você para jogar`,
     join: "Entrar",
@@ -133,6 +150,10 @@ export const togetherStrings: Record<Locale, TogetherStrings> = {
     pickGame: "Bir oyun seç",
     close: "Kapat",
     sent: (n) => `Rövanş isteği ${n} kişisine gönderildi. GameLake açıksa ekranında belirir.`,
+    waitingFor: (n) => `${n} bekleniyor…`,
+    requestSent: "Rövanş isteği gönderildi.",
+    sendLink: "Görmedi mi? Bağlantıyı gönder",
+    notByLake: "Görünüşe göre gölün başında kimse yok…",
     wantsRematch: (n) => `${n} rövanş istiyor`,
     invitesYou: (n) => `${n} seni oyuna çağırıyor`,
     join: "Katıl",
@@ -160,6 +181,10 @@ export const togetherStrings: Record<Locale, TogetherStrings> = {
     pickGame: "Choisissez un jeu",
     close: "Fermer",
     sent: (n) => `Demande de revanche envoyée à ${n}. Elle s'affiche sur son écran si GameLake est ouvert.`,
+    waitingFor: (n) => `En attente de ${n}…`,
+    requestSent: "Demande de revanche envoyée.",
+    sendLink: "Rien ne s'affiche ? Envoyez le lien",
+    notByLake: "On dirait qu'il n'y a personne au bord du lac…",
     wantsRematch: (n) => `${n} veut une revanche`,
     invitesYou: (n) => `${n} vous invite à jouer`,
     join: "Rejoindre",
@@ -187,6 +212,10 @@ export const togetherStrings: Record<Locale, TogetherStrings> = {
     pickGame: "Spiel wählen",
     close: "Schließen",
     sent: (n) => `Revanche-Anfrage an ${n} geschickt. Sie erscheint auf dem Bildschirm, wenn GameLake offen ist.`,
+    waitingFor: (n) => `Warte auf ${n}…`,
+    requestSent: "Revanche-Anfrage geschickt.",
+    sendLink: "Kommt nicht an? Schick den Link",
+    notByLake: "Sieht aus, als wäre gerade niemand am See…",
     wantsRematch: (n) => `${n} will eine Revanche`,
     invitesYou: (n) => `${n} lädt dich zum Spielen ein`,
     join: "Beitreten",
@@ -214,6 +243,10 @@ export const togetherStrings: Record<Locale, TogetherStrings> = {
     pickGame: "Wybierz grę",
     close: "Zamknij",
     sent: (n) => `Prośba o rewanż wysłana do: ${n}. Pojawi się na ekranie, jeśli GameLake jest otwarte.`,
+    waitingFor: (n) => `Czekamy na: ${n}…`,
+    requestSent: "Prośba o rewanż wysłana.",
+    sendLink: "Nie widać jej? Wyślij link",
+    notByLake: "Wygląda na to, że nikogo nie ma nad jeziorem…",
     wantsRematch: (n) => `${n} chce rewanżu`,
     invitesYou: (n) => `${n} zaprasza cię do gry`,
     join: "Dołącz",
@@ -241,6 +274,10 @@ export const togetherStrings: Record<Locale, TogetherStrings> = {
     pickGame: "Scegli un gioco",
     close: "Chiudi",
     sent: (n) => `Richiesta di rivincita inviata a ${n}. Comparirà sullo schermo se GameLake è aperto.`,
+    waitingFor: (n) => `In attesa di ${n}…`,
+    requestSent: "Richiesta di rivincita inviata.",
+    sendLink: "Non arriva? Manda il link",
+    notByLake: "Sembra che non ci sia nessuno al lago…",
     wantsRematch: (n) => `${n} vuole la rivincita`,
     invitesYou: (n) => `${n} ti invita a giocare`,
     join: "Entra",

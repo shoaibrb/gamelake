@@ -119,7 +119,7 @@ export function Together({ locale }: { locale: Locale }) {
                     onClick={() => {
                       // the new table pops up on their screens once it's open (useTable sends it)
                       const people = r.others.filter((o) => o.id);
-                      if (people.length) askRematch({ game: r.game, to: people.map((o) => o.id!), names: people.map((o) => o.name) });
+                      if (people.length) askRematch({ game: r.game, to: people.map((o) => o.id!), names: people.map((o) => o.name), hats: people.map((o) => o.hat) });
                     }}
                   >
                     {one ? t.rematch : t.inviteAgain}

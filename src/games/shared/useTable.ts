@@ -72,7 +72,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   /** Quick match with Hops on found nobody: Hops takes the seat (shown for a moment, then the game starts vs Hops). */
   const [hopsTook, setHopsTook] = useState(false);
   /** Together › Rematch: the people a pop-up went to for this table (shown while waiting for them). */
-  const [asked, setAsked] = useState<string[] | null>(null);
+  const [asked, setAsked] = useState<{ name: string; hat: string }[] | null>(null);
   /** Local clock minus server clock, so countdowns line up. */
   const skew = useRef(0);
 
@@ -203,7 +203,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
         if (path === "new") {
           const ask = takeRematch(game);
           if (ask) {
-            setAsked(ask.names);
+            setAsked(ask.names.map((name, i) => ({ name, hat: ask.hats?.[i] ?? "" })));
             void rt("ping", { kind: "rematch", code: r.code, to: ask.to, many: ask.to.length > 1 }).catch(() => setAsked(null));
           }
           const u = new URL(window.location.href);

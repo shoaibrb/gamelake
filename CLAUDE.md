@@ -333,7 +333,9 @@ Links into a game use `?play=online|match|invite[&seats=n]` (`playLink.ts`): Gam
 the online card starts the step, the How to play card stays closed. Games with their own frame just open.
 Rematch pop-ups: seats carry the person's user id (`SeatInfo.id`), kept in `gl-tables`. Rematch / Invite again on Together saves who
 to ask (`askRematch`, sessionStorage `gl-rematch`); when the game opens the new table `useTable` posts `/rt/ping` (kind "rematch") and
-the waiting card says who was asked (`table.asked`). Every page (`RematchInbox` in SiteShell, only for people who played others in the
+the waiting card is about them (`table.asked`: their avatars, "Waiting for {name}…", "Rematch request sent."), with the code
+and Share behind "Not seeing it? Send them the link"; after 30 s with nobody in it says "Looks like they may not be by the lake…"
+(Shoaib's wording) and opens the link part by itself. Fresh invites keep the plain invite card. Every page (`RematchInbox` in SiteShell, only for people who played others in the
 last 14 days) keeps a hibernated socket `/rt/inbox` to their inbox, which is the Lobby class under the name `inbox:<uid>` (no new
 binding): notes go to open tabs, or wait 10 min for the next visit. The pop-up (`RematchPopup`, loaded only when a note arrives) has
 Join (→ `/t/<code>`) and Not now (sends "declined" back: "{name} can't play right now"). Same sender + table pops up once per 15 s.
