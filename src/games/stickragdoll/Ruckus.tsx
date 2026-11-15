@@ -411,13 +411,10 @@ export function Ruckus({ locale }: { locale: Locale }) {
         setFull(html.classList.contains("gl-full"));
         const el = stageEl.current;
         if (!el || !html.classList.contains("gl-full")) return setRoomH(0);
+        // in full screen the shell gives the frame all the room that's left (flex 1 1 0, content doesn't change it),
+        // so the frame's own height is the room for the field
         const cs = getComputedStyle(el);
-        const top = el.getBoundingClientRect().top + parseFloat(cs.borderTopWidth) + parseFloat(cs.paddingTop);
-        const below = parseFloat(cs.paddingBottom) + parseFloat(cs.borderBottomWidth) + 2;
-        const vh = window.visualViewport?.height ?? window.innerHeight;
-        const root = el.parentElement;
-        const bottom = root && !html.classList.contains("gl-tall") ? Math.min(vh, root.getBoundingClientRect().bottom) : vh - 14;
-        const h = Math.floor(bottom - top - below);
+        const h = Math.floor(el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 1);
         setRoomH((cur) => (Math.abs(cur - h) < 3 ? cur : h));
       });
     };
