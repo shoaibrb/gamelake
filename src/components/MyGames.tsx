@@ -12,7 +12,10 @@ import { useAccount, useSignupPrompt } from "@/lib/useAccount";
 import { Mascot } from "@/games/shared/Mascot";
 import { ACH_EVENT, ACHIEVEMENTS, progressOf } from "@/games/shared/achievements";
 import { DAILY_IDS, currentStreak, isDailyDone, lastDays, todayKey } from "@/games/shared/dailies";
-import { REWARDS_EVENT, achCtx, loadProfile, loadProfileForDailies, type Profile } from "@/games/shared/profile";
+import { REWARDS_EVENT, achCtx, equippedOf, levelFromXp, loadProfile, loadProfileForDailies, type Profile } from "@/games/shared/profile";
+import { ownedCount } from "@/lib/rewards";
+import { FramedAvatar } from "./Flair";
+import rwc from "./rewards.module.css";
 import { gameHref } from "./GameCard";
 import { GameArt } from "./GameArt";
 import { OfflineDownloads } from "./Offline";
@@ -57,9 +60,31 @@ export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }
   const { user, online, sync } = useAccount();
   const prompt = useSignupPrompt(user, online);
   const [settings, setSettings] = useState(false);
-  const [rewards, setRewards] = useState(false);
+  const [rewards, setRewardsOpen] = useState(false);
+
   const [profile, setProfile] = useState<Profile | null>(null);
-  const [hist, setHist] = useState<History | null>(null);
+  // rewards unlocked since the sheet was last opened (the dot on the Rewards button)
+  const [seen, setSeen] = useState<number | null>(null);
+  useEffect(() => {
+    try {
+      setSeen(Number(localStorage.getItem("gl-rewards-seen") ?? "0") || 0);
+    } catch {
+      setSeen(0);
+    }
+  }, []);
+  const owned = profile ? ownedCount({ level: levelFromXp(profile.xp).level, ach: profile.ach }) : 0;
+  const fresh = seen === null ? 0 : Math.max(0, owned - seen);
+  const setRewards = (open: boolean) => {
+    setRewardsOpen(open);
+    if (open) {
+      setSeen(owned);
+      try {
+        localStorage.setItem("gl-rewards-seen", String(owned));
+      } catch {
+        /* storage unavailable */
+      }
+    } else if (location.hash === "#rewards") window.history.replaceState(null, "", location.pathname + location.search);
+  };  const [hist, setHist] = useState<History | null>(null);
   const [board, setBoard] = useState<Ranks | null>(null);
   const recent = useRecent();
   const lbHref = localePath(locale, "leaderboard/");
@@ -74,12 +99,15 @@ export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }
     window.addEventListener(SCORE_EVENT, load);
     window.addEventListener(ACH_EVENT, load);
     window.addEventListener(REWARDS_EVENT, mine);
-    // a link to /me/#rewards opens the sheet (the end card's "See all rewards")
-    if (location.hash === "#rewards") setRewards(true);
+    // a link to /me/#rewards opens the sheet (the end card's "See all rewards", the Today strip's chip)
+    const hash = () => location.hash === "#rewards" && setRewards(true);
+    hash();
+    window.addEventListener("hashchange", hash);
     return () => {
       window.removeEventListener(SCORE_EVENT, load);
       window.removeEventListener(ACH_EVENT, load);
       window.removeEventListener(REWARDS_EVENT, mine);
+      window.removeEventListener("hashchange", hash);
     };
   }, []);
   useEffect(() => {
@@ -138,6 +166,15 @@ export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }
       <PageTracker page="me" locale={locale} />
       <div className={m.titleRow}>
         <h1 className={m.title}>{t.title}</h1>
+        {profile && (
+          <button type="button" className={rwc.rwBtn} onClick={() => setRewards(true)}>
+            <span className={rwc.rwGift} aria-hidden="true">
+              🎁
+            </span>
+            {rewardsStrings[locale].title}
+            {fresh > 0 && <span className={rwc.rwDot}>{fresh}</span>}
+          </button>
+        )}
         <button type="button" className={m.iconBtn} onClick={() => setSettings(true)} aria-label={t.settings} title={t.settings}>
           <GearIcon />
         </button>
@@ -145,7 +182,11 @@ export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }
 
       {/* hello, streak and level */}
       <section className={m.hero}>
-        <Mascot mood="happy" size={72} hat={seasonHat()} />
+        {profile && equippedOf(profile).avatar !== "letter" ? (
+          <FramedAvatar name={user?.name ?? ""} frame={equippedOf(profile).frame} avatar={equippedOf(profile).avatar} size="xl" />
+        ) : (
+          <Mascot mood="happy" size={72} hat={seasonHat()} />
+        )}
         <div className={m.heroText}>
           <p className={m.heroSay}>
             {t.hello(user?.name ?? "…")} {streak ? t.streak(streak) : t.noStreak}
