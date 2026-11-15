@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { localePath, type Locale } from "@/lib/i18n";
-import { coverAlt, games, type Game } from "@/lib/games";
+import { categoryNames, coverAlt, games, type Game } from "@/lib/games";
 import { togetherStrings } from "@/lib/togetherStrings";
 import { parseFlair } from "@/lib/rewards";
-import { isTableGame, TABLE_GAMES } from "@/games/shared/tableProtocol";
+import { isTableGame, metaOf, TABLE_GAMES } from "@/games/shared/tableProtocol";
 import { askRematch, recentTables, type RecentTable } from "@/games/shared/recentTables";
 import { FramedAvatar, nameClass } from "./Flair";
 import { gameHref } from "./GameCard";
@@ -20,6 +20,9 @@ import t2 from "./together.module.css";
  * The games that have online tables, in the order the table server lists them (the classic two-player games
  * first), with "2048" (a number key, which JavaScript lists first) and the couples games moved to the end.
  */
+/** What a new player sees before they have favourites. */
+const STARTERS = ["connect4", "chess", "minigolf", "hearts", "hopsketch", "airhockey"];
+
 const rank = (g: Game) => (g.category === "couples" ? 2 : /^\d+$/.test(g.id) ? 1 : 0);
 const onlineGames = (): Game[] =>
   Object.keys(TABLE_GAMES)
@@ -72,6 +75,67 @@ export function Together({ locale }: { locale: Locale }) {
   }, [locale]);
 
   const href = (g: Game, play: string) => `${gameHref(locale, g)}?play=${play}`;
+
+  // "2 players · turns" under each game
+  const metaOf_ = (id: string) => {
+    if (!isTableGame(id)) return "";
+    const m = metaOf(id);
+    return `${t.players(m.seats.min, m.seats.max)} · ${m.kind === "turn" ? t.turns : m.kind === "race" ? t.race : t.live}`;
+  };
+
+  // favourites: online games from your recent tables (counted) and recently played games, best first
+  const [favs, setFavs] = useState<{ g: Game; tables: number }[]>([]);
+  useEffect(() => {
+    const score = new Map<string, { s: number; tables: number }>();
+    for (const r of recentTables()) {
+      const x = score.get(r.game) ?? { s: 0, tables: 0 };
+      score.set(r.game, { s: x.s + 3, tables: x.tables + 1 });
+    }
+    try {
+      const rec = JSON.parse(localStorage.getItem("gl-recent") ?? "[]") as string[];
+      rec.forEach((id, i) => {
+        if (!isTableGame(id)) return;
+        const x = score.get(id) ?? { s: 0, tables: 0 };
+        score.set(id, { ...x, s: x.s + (8 - i) / 4 });
+      });
+    } catch {
+      /* no history */
+    }
+    setFavs(
+      [...score.entries()]
+        .map(([id, v]) => ({ g: list.find((x) => x.id === id), ...v }))
+        .filter((x): x is { g: Game; s: number; tables: number } => !!x.g)
+        .sort((a, b) => b.s - a.s)
+        .slice(0, 5)
+        .map(({ g, tables }) => ({ g, tables })),
+    );
+  }, [list]);
+  const starters = useMemo(() => STARTERS.map((id) => list.find((g) => g.id === id)).filter((g): g is Game => !!g), [list]);
+
+  // the Invite friends sheet: search + chips
+  const [query, setQuery] = useState("");
+  const [chip, setChip] = useState("all");
+  const chips = useMemo(() => {
+    const cats = [...new Set(list.map((g) => g.category))];
+    return [
+      { id: "all", label: t.all },
+      { id: "two", label: t.twoPlayers },
+      { id: "more", label: t.morePlayers },
+      ...cats.map((c) => ({ id: `c:${c}`, label: categoryNames[c][locale] })),
+    ];
+  }, [list, locale, t]);
+  const shown = useMemo(() => {
+    const q = query.trim().toLocaleLowerCase(locale);
+    return list.filter((g) => {
+      if (q && !g.name[locale].toLocaleLowerCase(locale).includes(q) && !g.name.en.toLowerCase().includes(q)) return false;
+      if (!isTableGame(g.id)) return false;
+      const m = metaOf(g.id);
+      if (chip === "two") return m.seats.min <= 2;
+      if (chip === "more") return m.seats.max >= 3;
+      if (chip.startsWith("c:")) return g.category === chip.slice(2);
+      return true;
+    });
+  }, [list, query, chip, locale]);
 
   return (
     <div className={t2.page}>
@@ -154,31 +218,82 @@ export function Together({ locale }: { locale: Locale }) {
         </section>
       )}
 
-      <section className={t2.sec} aria-labelledby="tg-online">
-        <h2 id="tg-online" className={t2.h2}>{t.online}</h2>
-        <div className={t2.grid}>
-          {list.map((g) => (
-            <a key={g.id} className={t2.card} href={href(g, "online")} rel="nofollow">
-              <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
-              <span>
-                <b>{g.name[locale]}</b>
-              </span>
-            </a>
-          ))}
-        </div>
-      </section>
+      {/* your favourite online games with a one-tap Invite; new players get a few good ones to start with */}
+      {favs.length > 0 ? (
+        <section className={t2.sec} aria-labelledby="tg-favs">
+          <h2 id="tg-favs" className={t2.h2}>{t.favourites}</h2>
+          <ul className={t2.list}>
+            {favs.map(({ g, tables }) => (
+              <li key={g.id} className={t2.lrow}>
+                <a className={t2.lmain} href={href(g, "online")} rel="nofollow">
+                  <span className={t2.thumb}>
+                    <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
+                  </span>
+                  <span className={t2.rowText}>
+                    <b>{g.name[locale]}</b>
+                    <small>{tables > 0 ? t.playedOnline(tables) : t.playedLately}</small>
+                  </span>
+                </a>
+                <a className={t2.rowHot} href={href(g, "invite")} rel="nofollow">
+                  {t.inviteBtn}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : (
+        <section className={t2.sec} aria-labelledby="tg-start">
+          <h2 id="tg-start" className={t2.h2}>{t.starters}</h2>
+          <div className={t2.tiles}>
+            {starters.map((g) => (
+              <a key={g.id} className={t2.card} href={href(g, "online")} rel="nofollow">
+                <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
+                <span>
+                  <b>{g.name[locale]}</b>
+                  <small className={t2.meta}>{metaOf_(g.id)}</small>
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       <Sheet open={picking} onClose={() => setPicking(false)} title={t.pickGame} closeLabel={t.close}>
-        <div className={t2.pick}>
-          {list.map((g) => (
-            <a key={g.id} className={t2.card} href={href(g, "invite")} rel="nofollow">
-              <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
-              <span>
-                <b>{g.name[locale]}</b>
-              </span>
-            </a>
-          ))}
+        <div className={t2.pickTop}>
+          <input
+            className={t2.search}
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t.search}
+            aria-label={t.search}
+            enterKeyHint="search"
+          />
+          <div className={t2.chips} role="radiogroup" aria-label={t.pickGame}>
+            {chips.map((c) => (
+              <button key={c.id} type="button" role="radio" aria-checked={chip === c.id} className={chip === c.id ? t2.chipOn : t2.chip} onClick={() => setChip(c.id)}>
+                {c.label}
+              </button>
+            ))}
+          </div>
         </div>
+        <ul className={t2.list}>
+          {shown.map((g) => (
+            <li key={g.id}>
+              <a className={t2.lrow} href={href(g, "invite")} rel="nofollow">
+                <span className={t2.thumb}>
+                  <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
+                </span>
+                <span className={t2.rowText}>
+                  <b>{g.name[locale]}</b>
+                  <small>{metaOf_(g.id)}</small>
+                </span>
+                {looking.includes(g.id) ? <span className={t2.waiting}>{t.waiting}</span> : <span className={t2.chev} aria-hidden="true">›</span>}
+              </a>
+            </li>
+          ))}
+          {shown.length === 0 && <li className={t2.none}>{t.noMatch}</li>}
+        </ul>
       </Sheet>
     </div>
   );
