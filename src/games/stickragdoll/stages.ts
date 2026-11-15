@@ -543,43 +543,52 @@ export function alleyFloor(c: Ctx, cw: number, ch: number, fy: number, sc: numbe
   }
 }
 
-/** Foreground framing: a fire-escape railing across the top, a hydrant and bike wheel at the edges. */
-export function alleyForeground(c: Ctx, cw: number, ch: number, shift: number, t: number) {
+/** Foreground: a fire-escape railing across the top, hydrants and parked bikes standing in front of the fight.
+ * `fx` places a world x in the foreground plane (fixed in the world, sliding a little faster than the floor). */
+export function alleyForeground(c: Ctx, cw: number, ch: number, fx: (wx: number) => number, t: number) {
   void t;
   c.fillStyle = "rgba(8,4,8,0.94)";
   c.strokeStyle = "rgba(8,4,8,0.94)";
   // railing across the very top
   c.fillRect(0, 0, cw, ch * 0.025);
   c.lineWidth = Math.max(3, ch * 0.008);
-  for (let x = -shift % 40; x < cw; x += Math.max(26, cw * 0.03)) {
+  const step = Math.max(26, cw * 0.03);
+  for (let x = (((fx(0) % step) + step) % step) - step; x < cw; x += step) {
     c.beginPath();
     c.moveTo(x, 0);
     c.lineTo(x, ch * 0.06);
     c.stroke();
   }
   c.fillRect(0, ch * 0.06, cw, ch * 0.012);
-  // hydrant bottom left
-  const hx = cw * 0.05 - shift * 0.4, hy = ch;
-  c.beginPath();
-  c.roundRect(hx - ch * 0.05, hy - ch * 0.17, ch * 0.1, ch * 0.2, ch * 0.03);
-  c.fill();
-  c.beginPath();
-  c.arc(hx, hy - ch * 0.17, ch * 0.05, Math.PI, 0);
-  c.fill();
-  c.fillRect(hx - ch * 0.08, hy - ch * 0.12, ch * 0.16, ch * 0.03);
-  // bike wheel bottom right
-  const bx = cw * 0.96 - shift * 0.4;
-  c.lineWidth = ch * 0.014;
-  c.beginPath();
-  c.arc(bx, ch * 1.02, ch * 0.13, 0, Math.PI * 2);
-  c.stroke();
-  c.lineWidth = 1.5;
-  for (let k = 0; k < 10; k++) {
-    const a = (k / 10) * Math.PI * 2;
+  const seen = (x: number) => x > -ch * 0.3 && x < cw + ch * 0.3;
+  // hydrants
+  for (const wx of [250, 1180]) {
+    const hx = fx(wx), hy = ch;
+    if (!seen(hx)) continue;
     c.beginPath();
-    c.moveTo(bx, ch * 1.02);
-    c.lineTo(bx + Math.cos(a) * ch * 0.13, ch * 1.02 + Math.sin(a) * ch * 0.13);
+    c.roundRect(hx - ch * 0.05, hy - ch * 0.17, ch * 0.1, ch * 0.2, ch * 0.03);
+    c.fill();
+    c.beginPath();
+    c.arc(hx, hy - ch * 0.17, ch * 0.05, Math.PI, 0);
+    c.fill();
+    c.fillRect(hx - ch * 0.08, hy - ch * 0.12, ch * 0.16, ch * 0.03);
+  }
+  // bike wheels
+  for (const wx of [720, 1560]) {
+    const bx = fx(wx);
+    if (!seen(bx)) continue;
+    c.lineWidth = ch * 0.014;
+    c.beginPath();
+    c.arc(bx, ch * 1.02, ch * 0.13, 0, Math.PI * 2);
     c.stroke();
+    c.lineWidth = 1.5;
+    for (let k = 0; k < 10; k++) {
+      const a = (k / 10) * Math.PI * 2;
+      c.beginPath();
+      c.moveTo(bx, ch * 1.02);
+      c.lineTo(bx + Math.cos(a) * ch * 0.13, ch * 1.02 + Math.sin(a) * ch * 0.13);
+      c.stroke();
+    }
   }
 }
 
@@ -987,13 +996,14 @@ export function teaFloor(c: Ctx, cw: number, ch: number, fy: number, sc: number,
   }
 }
 
-/** Foreground framing: a maple branch reaching in from the top right, a dark shrub bottom left, sun rays. */
-export function teaForeground(c: Ctx, cw: number, ch: number, shift: number, t: number) {
-  // sun rays from the top left
+/** Foreground: sun rays, maple branches reaching in from above and dark shrubs standing in front of the fight.
+ * `fx` places a world x in the foreground plane (fixed in the world, sliding a little faster than the floor). */
+export function teaForeground(c: Ctx, cw: number, ch: number, fx: (wx: number) => number, t: number) {
+  // sun rays from the top left (light, not objects: they stay put on screen)
   c.save();
   c.globalCompositeOperation = "lighter";
   for (let k = 0; k < 5; k++) {
-    const x = cw * (0.05 + k * 0.12) - shift * 0.1;
+    const x = cw * (0.05 + k * 0.12);
     const g = c.createLinearGradient(x, 0, x + cw * 0.35, ch);
     g.addColorStop(0, "rgba(255,240,200,0.08)");
     g.addColorStop(1, "rgba(255,240,200,0)");
@@ -1007,43 +1017,50 @@ export function teaForeground(c: Ctx, cw: number, ch: number, shift: number, t: 
     c.fill();
   }
   c.restore();
-  // maple branch top right
-  const bx = cw * 1.02 - shift * 0.5;
-  c.strokeStyle = "rgba(40,24,18,0.95)";
-  c.lineWidth = ch * 0.022;
-  c.lineCap = "round";
-  c.beginPath();
-  c.moveTo(bx, ch * 0.02);
-  c.quadraticCurveTo(bx - cw * 0.12, ch * 0.06, bx - cw * 0.24, ch * 0.03);
-  c.stroke();
-  c.lineWidth = ch * 0.01;
-  c.beginPath();
-  c.moveTo(bx - cw * 0.1, ch * 0.05);
-  c.lineTo(bx - cw * 0.15, ch * 0.12);
-  c.stroke();
-  const cols = ["rgba(200,52,32,0.95)", "rgba(226,96,40,0.95)", "rgba(242,150,58,0.95)"];
-  const r = rng(9);
-  for (let i = 0; i < 40; i++) {
-    const u = r();
-    const x = bx - cw * 0.26 * u + (r() - 0.5) * cw * 0.05;
-    const y = ch * (0.03 + r() * 0.12) + Math.sin(t * 1.5 + i) * 2;
-    c.fillStyle = cols[i % 3];
+  const reach = ch * 0.45;
+  // maple branches from above, reaching left
+  for (const [wx, seed] of [[640, 9], [1560, 4]]) {
+    const bx = fx(wx);
+    if (bx < -ch * 0.1 || bx - reach > cw + ch * 0.1) continue;
+    c.strokeStyle = "rgba(40,24,18,0.95)";
+    c.lineWidth = ch * 0.022;
+    c.lineCap = "round";
     c.beginPath();
-    for (let k = 0; k < 5; k++) {
-      const a = -Math.PI / 2 + (k * Math.PI * 2) / 5;
-      c.lineTo(x + Math.cos(a) * ch * 0.022, y + Math.sin(a) * ch * 0.022);
-      const a2 = a + Math.PI / 5;
-      c.lineTo(x + Math.cos(a2) * ch * 0.009, y + Math.sin(a2) * ch * 0.009);
+    c.moveTo(bx, ch * 0.02);
+    c.quadraticCurveTo(bx - reach * 0.5, ch * 0.06, bx - reach, ch * 0.03);
+    c.stroke();
+    c.lineWidth = ch * 0.01;
+    c.beginPath();
+    c.moveTo(bx - reach * 0.42, ch * 0.05);
+    c.lineTo(bx - reach * 0.62, ch * 0.12);
+    c.stroke();
+    const cols = ["rgba(200,52,32,0.95)", "rgba(226,96,40,0.95)", "rgba(242,150,58,0.95)"];
+    const r = rng(seed);
+    for (let i = 0; i < 40; i++) {
+      const u = r();
+      const x = bx - reach * 1.08 * u + (r() - 0.5) * reach * 0.2;
+      const y = ch * (0.03 + r() * 0.12) + Math.sin(t * 1.5 + i) * 2;
+      c.fillStyle = cols[i % 3];
+      c.beginPath();
+      for (let k = 0; k < 5; k++) {
+        const a = -Math.PI / 2 + (k * Math.PI * 2) / 5;
+        c.lineTo(x + Math.cos(a) * ch * 0.022, y + Math.sin(a) * ch * 0.022);
+        const a2 = a + Math.PI / 5;
+        c.lineTo(x + Math.cos(a2) * ch * 0.009, y + Math.sin(a2) * ch * 0.009);
+      }
+      c.fill();
     }
-    c.fill();
   }
-  // shrub bottom left
+  // shrubs on the ground in front
   c.fillStyle = "rgba(20,34,22,0.95)";
-  const sx = -shift * 0.5;
-  for (const [dx, dy, rr] of [[0.02, 1.0, 0.14], [0.1, 1.04, 0.12], [0.16, 1.08, 0.1]]) {
-    c.beginPath();
-    c.arc(sx + cw * dx, ch * dy, ch * rr, 0, Math.PI * 2);
-    c.fill();
+  for (const wx of [140, 1020, 1640]) {
+    const sx = fx(wx);
+    if (sx < -ch * 0.5 || sx > cw + ch * 0.2) continue;
+    for (const [dx, dy, rr] of [[0, 1.0, 0.14], [0.13, 1.04, 0.12], [0.23, 1.08, 0.1]]) {
+      c.beginPath();
+      c.arc(sx + ch * dx, ch * dy, ch * rr, 0, Math.PI * 2);
+      c.fill();
+    }
   }
 }
 

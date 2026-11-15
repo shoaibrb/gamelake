@@ -2,7 +2,7 @@
 const KEYS: string[] = [
 "Hey, Syla! …We're not actually fighting, right?",
 "Oh, we're fighting.",
-"Before we start: nice flower.",
+"Before we start: nice shoes.",
 "Nice try.",
 "Can we talk about this instead?",
 "We ARE talking. With fists.",

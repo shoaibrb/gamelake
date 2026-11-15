@@ -13,7 +13,7 @@ export const REL: Record<string, Record<string, Rel>> = {
     Syla: {
       open: [
         ["Hey, Syla! …We're not actually fighting, right?", "Oh, we're fighting."],
-        ["Before we start: nice flower.", "Nice try."],
+        ["Before we start: nice shoes.", "Nice try."],
         ["Can we talk about this instead?", "We ARE talking. With fists."],
         ["I got pizza for after!", "Cancel it."],
         ["Is this about the thing? I can explain the thing.", "Which thing? There are SO many things."],

@@ -1,7 +1,7 @@
 /** Ragdoll Ruckus canvas text (es), in the same order as keys.ts. */
 const L: string[] = ["¡Hola, Syla! …No vamos a pelear de verdad, ¿no?",
 "Oh, sí que vamos a pelear.",
-"Antes de empezar: bonita flor.",
+"Antes de empezar: bonitos zapatos.",
 "Buen intento.",
 "¿Y si lo hablamos?",
 "ESTAMOS hablando. Con los puños.",

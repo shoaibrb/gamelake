@@ -1,7 +1,7 @@
 /** Ragdoll Ruckus canvas text (tr), in the same order as keys.ts. */
 const L: string[] = ["Selam Syla! …Gerçekten dövüşmüyoruz, değil mi?",
 "Ah, dövüşüyoruz.",
-"Başlamadan önce: çiçeğin güzelmiş.",
+"Başlamadan önce: ayakkabıların güzelmiş.",
 "İyi denemeydi.",
 "Bunun yerine konuşsak?",
 "Konuşuyoruz ZATEN. Yumruklarla.",

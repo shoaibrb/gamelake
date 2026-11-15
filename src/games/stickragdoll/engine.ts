@@ -41,7 +41,7 @@ export const CHARS: Char[] = [
     lines: { intro: ["Try not to be amazed.", "Autographs after.", "You came to see ME, right?"], taunt: ["Come here. I'll wait.", "C'mon, I'm right here."], win: ["Obviously.", "Say it. I'm the best.", "Another win for the legend."] } },
   { name: "Samon", trait: "Hungry", tag: "Hit him while he eats. Go on.", color: "#7bd94a", body: { h: 1.03, chest: 24, waist: 34, hip: 21, limb: 1.32, hood: true, hair: "none", belly: 1 }, speed: 0.88, power: 1.12, weight: 1.3, special: "snack", specialName: "Snack Break", cost: 200, taunt: "burp",
     lines: { intro: ["Is this gonna take long? I'm hungry.", "Not fat. Fully loaded.", "Smells like snacks in here."], taunt: ["Excuse me. Not sorry.", "That one tasted like onions."], win: ["Winner winner, burger dinner!", "Now where's the buffet?"] } },
-  { name: "Syla", trait: "Unbothered", tag: "Sits. Breathes. You wait.", color: "#ff6fb5", body: { h: 0.98, chest: 15, waist: 9, hip: 16, limb: 0.86, female: true, hair: "long", skirt: true, flower: true }, speed: 1.04, power: 0.96, weight: 0.94, special: "zen", specialName: "Inner Peace", taunt: "stop",
+  { name: "Syla", trait: "Unbothered", tag: "Sits. Breathes. You wait.", color: "#2fd9c4", body: { h: 0.98, chest: 15, waist: 9, hip: 16, limb: 0.86, female: true, hair: "long", skirt: true }, speed: 1.04, power: 0.96, weight: 0.94, special: "zen", specialName: "Inner Peace", taunt: "stop",
     lines: { intro: ["Breathe in. Lose.", "I'm not in the mood.", "Let's keep this short."], taunt: ["Talk to the hand.", "Not today."], win: ["Namaste. Bye.", "Don't make it weird."] } },
   { name: "Volt", trait: "Hyper", tag: "Calls lightning. Keep moving.", color: "#ffe14a", body: { h: 1, chest: 16, waist: 12, hip: 13, limb: 1, hair: "mohawk" }, speed: 1.06, power: 1, weight: 1, special: "volt", specialName: "Thunder Call", taunt: "zap",
     lines: { intro: ["Hi! I'm Volt! Remember me? No? VOLT!", "Has anyone seen my energy drink?", "I'm new! Be my friend?", "VOLT! Like lightning! …anyone?"], taunt: ["Too much power! Ow.", "I'm fine. Totally fine."], win: ["I WON! Somebody film this!", "Write my name down! VOLT!", "Autographs! Form a line!", "Remember me NOW?!"] } },
@@ -53,6 +53,7 @@ export const CHARS: Char[] = [
 
 /** up = jump. Every attack has its own button: punch, kick, launch, throw, special (block is held); run = hold to run. */
 export type Input = { left: boolean; right: boolean; up: boolean; down: boolean; punch: boolean; kick: boolean; launch: boolean; throw: boolean; block: boolean; special: boolean; run: boolean; taunt: boolean };
+const PRESS_KEYS = ["punch", "kick", "launch", "throw", "special", "taunt", "up"] as const;
 export const NO_INPUT: Input = { left: false, right: false, up: false, down: false, punch: false, kick: false, launch: false, throw: false, block: false, special: false, run: false, taunt: false };
 
 import { draw as drawLine, drawPair, React, REL, REL_W, Rel, SIDE, SIDE_HIT, STRANGER, WKey, WLINES, WLINES_FOR } from "./lines";
@@ -210,6 +211,8 @@ export class Fighter {
   comboDmg = 0;
   comboT = 0;
   blockPress = -9;
+  /** When Special was last pressed with enough chi: a press during a move or a hit is kept for a moment and used as soon as the fighter is free. */
+  specialAt = -9;
   lowGuard = false;
   walkPh = 0;
   idlePh = 0;
@@ -251,6 +254,7 @@ export class Fighter {
     this.st = 0;
     this.move = null;
     this.special = null;
+    this.specialAt = -9;
     this.juggles = 0;
     this.combo = 0;
     this.invul = 0;
@@ -499,6 +503,8 @@ export class Game {
   slow = 1;
   slowT = 0;
   freeze = 0;
+  /** Buttons pressed during the hit-freeze, used on the next step. */
+  pend: [Partial<Input>, Partial<Input>] = [{}, {}];
   shake = 0;
   zoomPunch = 0;
   banner: { text: string; sub?: string; t: number; color: string } | null = null;
@@ -555,8 +561,16 @@ export class Game {
     if (this.banner) this.banner.t += dt;
     if (this.freeze > 0) {
       this.freeze -= dt;
+      // a button tapped during the hit-freeze still counts once the world moves again
+      for (const i of [0, 1]) for (const k of PRESS_KEYS) if (inputs[i][k] && !this.f[i].prev[k]) this.pend[i][k] = true;
       return;
     }
+    for (const i of [0, 1])
+      if (Object.keys(this.pend[i]).length) {
+        inputs = [...inputs] as [Input, Input];
+        inputs[i] = { ...inputs[i], ...this.pend[i] };
+        this.pend[i] = {};
+      }
     const sdt = dt * this.slow;
     this.phaseT += sdt;
     const crossed = (k: number) => this.phaseT >= k && this.phaseT - sdt < k;
@@ -757,6 +771,8 @@ export class Game {
     }
 
     const free = f.state === "idle" || f.state === "walk" || f.state === "run" || f.state === "block" || f.state === "crouch" || f.state === "cblock";
+    if (pS && f.chi >= f.cost) f.specialAt = this.time;
+    const wantS = !scared && f.chi >= f.cost && this.time - f.specialAt < 0.45;
     const throwTry = pT || (!scared && Math.abs(f.pressedAt.punch - f.pressedAt.kick) < 0.09 && (pP || pK));
     // something is coming at us: holding back (or Block) guards instead of walking away
     const threat = ((o.state === "atk" || !!o.special) && Math.abs(o.x - f.x) < 280) || this.orbs.some((ob) => ob.owner === o.idx && Math.abs(ob.x - f.x) < 320);
@@ -772,7 +788,7 @@ export class Game {
       } else if (throwTry) {
         f.buffered = null;
         this.start(f, M.grab);
-      } else if (pS && f.chi >= f.cost) {
+      } else if (wantS) {
         this.startSpecial(f, o);
       } else if (pTa) {
         f.state = "taunt";
@@ -831,7 +847,7 @@ export class Game {
         const k = f.buffered.k;
         f.buffered = null;
         this.start(f, k === "dK" || k === "L" ? M.spike : k.endsWith("P") ? M.airP : M.airK);
-      } else if (pS && f.chi >= f.cost) this.startSpecial(f, o);
+      } else if (wantS) this.startSpecial(f, o);
     }
 
     if (f.state === "atk" && f.move) {
@@ -1844,6 +1860,7 @@ export class Game {
 
   // ---------------------------------------------------------------- specials
   private startSpecial(f: Fighter, o: Fighter) {
+    f.specialAt = -9;
     f.chi -= f.cost;
     f.special = { kind: f.ch.special, t: 0, phase: 0 };
     f.state = "atk";

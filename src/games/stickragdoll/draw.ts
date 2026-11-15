@@ -1781,31 +1781,33 @@ export function render(c: CanvasRenderingContext2D, g: Game, stage: StageId, cam
       c.fill();
     }
   }
-  // foreground: two big dark shapes at the edges for depth
+  // foreground: dark shapes standing in a plane in front of the fighters. They belong to the world (fixed
+  // places along the arena) and slide past a little faster than the floor, so walking past them gives depth.
+  const FG = 1.35;
+  const fgX = (wx: number) => cw / 2 + (wx - cam.x) * sc * FG + shx * sc;
   c.fillStyle = "rgba(4,2,6,0.9)";
   if (stage === "dusk") {
-    const fx0 = worldToScreenX(cam.x - (cw / sc) * 0.62 - (cam.x - ARENA / 2) * 0.3);
-    const fx1 = worldToScreenX(cam.x + (cw / sc) * 0.62 - (cam.x - ARENA / 2) * 0.3);
-    for (const x of [fx0, fx1]) {
+    for (const wx of [170, 880, 1560]) {
+      const x = fgX(wx);
+      if (x < -60 * sc || x > cw + 60 * sc) continue;
       c.beginPath();
       c.roundRect(x - 26 * sc, -20, 52 * sc, ch + 40, 26 * sc);
       c.fill();
     }
   } else if (stage === "garden") {
-    teaForeground(c, cw, ch, (cam.x - ARENA / 2) * sc * 0.3, g.time);
+    teaForeground(c, cw, ch, fgX, g.time);
   } else if (stage === "street") {
-    alleyForeground(c, cw, ch, (cam.x - ARENA / 2) * sc * 0.3, g.time);
+    alleyForeground(c, cw, ch, fgX, g.time);
   } else {
-    c.beginPath();
-    c.moveTo(0, ch);
-    c.lineTo(0, ch * 0.92);
-    c.quadraticCurveTo(cw * 0.15, ch * 0.88, cw * 0.3, ch);
-    c.fill();
-    c.beginPath();
-    c.moveTo(cw, ch);
-    c.lineTo(cw, ch * 0.9);
-    c.quadraticCurveTo(cw * 0.85, ch * 0.87, cw * 0.7, ch);
-    c.fill();
+    for (const [wx, dir] of [[260, 1], [1440, -1]] as const) {
+      const x = fgX(wx), w = ch * 0.48;
+      if (x + w < 0 || x - w > cw) continue;
+      c.beginPath();
+      c.moveTo(x - w * 0.6, ch);
+      c.lineTo(x - w * 0.6, ch * 0.92);
+      c.quadraticCurveTo(x - w * 0.1 * dir, ch * 0.86, x + w * 0.6, ch);
+      c.fill();
+    }
   }
   // vignette, and a dark red pulse during the knockout
   const vg = c.createRadialGradient(cw / 2, ch * 0.5, Math.min(cw, ch) * 0.35, cw / 2, ch * 0.5, Math.max(cw, ch) * 0.75);
@@ -1857,10 +1859,15 @@ export function render(c: CanvasRenderingContext2D, g: Game, stage: StageId, cam
     const fade = g.phase === "fight" ? Math.max(0, 1 - bn.t / 0.8) : 1;
     c.save();
     c.globalAlpha = Math.min(1, bn.t / 0.06) * fade;
-    // high enough to leave the speech bubbles over the fighters readable
-    c.translate(cw / 2, ch * 0.24);
+    const btxt = tr(bn.text);
+    let size = Math.max(40, Math.min(150, Math.min(cw * 0.11, ch * 0.2)));
+    c.font = `800 ${size}px 'Bricolage Grotesque', 'Arial Black', sans-serif`;
+    // long words ("SYLA GEWINNT") shrink to fit the width
+    const tw = c.measureText(btxt).width * 1.12;
+    if (tw > cw * 0.9) size = Math.max(26, (size * cw * 0.9) / tw);
+    // below the health and chi bars (about 100 px tall), high enough to leave the speech bubbles readable
+    c.translate(cw / 2, Math.max(ch * 0.24, 104 + size * 0.55));
     c.scale(pop, pop);
-    const size = Math.max(48, Math.min(150, Math.min(cw * 0.11, ch * 0.2)));
     c.font = `800 ${size}px 'Bricolage Grotesque', 'Arial Black', sans-serif`;
     c.textAlign = "center";
     c.textBaseline = "middle";
@@ -1869,7 +1876,6 @@ export function render(c: CanvasRenderingContext2D, g: Game, stage: StageId, cam
     c.shadowBlur = 30;
     c.strokeStyle = INK;
     c.lineWidth = size * 0.12;
-    const btxt = tr(bn.text);
     c.strokeText(btxt, 0, 0);
     c.shadowBlur = 0;
     const gr = c.createLinearGradient(0, -size / 2, 0, size / 2);
