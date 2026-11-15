@@ -47,6 +47,7 @@ import s from "./shell.module.css";
 import { ModeSeg } from "./ModeSeg";
 import { HopsBadge } from "@/components/HopsBadge";
 import { HopsBubble } from "./HopsBubble";
+import { RewardUnlock, newRewards } from "./RewardUnlock";
 import { HopHide, HopShow, useHopFold } from "./HopFold";
 
 export type EndCard = {
@@ -546,6 +547,7 @@ export function GameShell(p: Props) {
                   </span>
                 ))}
               </div>
+              <RewardUnlock key={p.end.title} locale={p.locale} items={newRewards(p.profile?.xp ?? 0, p.end.xp, roundAch)} />
               {goal && <p className={ms.nextHat}>{t.nextHat(goal)}</p>}
               <div className={ms.endActions}>
                 <ShareButton

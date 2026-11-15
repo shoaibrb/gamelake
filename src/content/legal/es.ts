@@ -16,7 +16,7 @@ const es: LegalSet = {
       {
         heading: "Te presentamos a Hops",
         body: [
-          "Hops es la tortuga que vive en el lago. Te anima, suda cuando estás cerca de un pez globo, juega contra ti en los juegos de mesa y colecciona sombreros a medida que subes de nivel.",
+          "Hops es la tortuga que vive en el lago. Te anima, suda cuando estás cerca de un pez globo, juega contra ti en los juegos de mesa y se disfraza en las fiestas.",
         ],
       },
       {
@@ -60,16 +60,16 @@ const es: LegalSet = {
       {
         heading: "Qué se guarda en tu dispositivo",
         body: [
-          "Para que los juegos funcionen, guardamos algunas cosas en el almacenamiento local de tu navegador: tu progreso y tus partidas guardadas, ajustes como el sonido, tu nivel, tu XP y los sombreros de Hops y, cuando terminas una partida, una clave de sesión aleatoria que vincula este dispositivo con tu jugador invitado o tu cuenta.",
+          "Para que los juegos funcionen, guardamos algunas cosas en el almacenamiento local de tu navegador: tu progreso y tus partidas guardadas, ajustes como el sonido, tu nivel, tu XP y los premios que usas y, cuando terminas una partida, una clave de sesión aleatoria que vincula este dispositivo con tu jugador invitado o tu cuenta.",
           "Esto se queda en tu dispositivo. Puedes eliminarlo en cualquier momento borrando los datos de este sitio en tu navegador.",
         ],
       },
       {
         heading: "Qué se guarda en nuestros servidores",
         body: [
-          "Perfil de jugador: un ID de jugador aleatorio, tu apodo (uno aleatorio como \"Ripple902\" hasta que lo cambies), tu nivel, el sombrero elegido y tu progreso en los juegos, para poder restaurarlo en otro dispositivo. También guardamos un país aproximado (un código de dos letras de Cloudflare, nunca tu IP ni tu ciudad), que ve nuestro equipo junto a tu perfil.",
+          "Perfil de jugador: un ID de jugador aleatorio, tu apodo (uno aleatorio como \"Ripple902\" hasta que lo cambies), tu nivel, los premios que usas y tu progreso en los juegos, para poder restaurarlo en otro dispositivo. También guardamos un país aproximado (un código de dos letras de Cloudflare, nunca tu IP ni tu ciudad), que ve nuestro equipo junto a tu perfil.",
           "Cuenta (solo si creas una): tu nombre de usuario y una contraseña cifrada de forma segura mediante hash. Nunca guardamos tu contraseña en sí y no pedimos ninguna dirección de correo electrónico.",
-          "Puntuaciones: el juego, el modo, la puntuación, si ganaste y cuándo jugaste, para que funcionen las clasificaciones y tu historial. Tu apodo, tu sombrero y tu nivel se muestran públicamente en las clasificaciones.",
+          "Puntuaciones: el juego, el modo, la puntuación, si ganaste y cuándo jugaste, para que funcionen las clasificaciones y tu historial. Tu apodo, tu nivel, tu marco y tu título se muestran públicamente en las clasificaciones.",
           "Recuentos de uso anónimos: cada día contamos cuántas veces se abren las páginas y cuántas partidas se empiezan y se terminan, por idioma y tipo de dispositivo (teléfono, tableta o computadora). Estos recuentos no están vinculados a ti, a tu dispositivo ni a tu dirección IP. Para distinguir visitantes de páginas vistas, cada visita recibe además un código diario: un código de un solo sentido creado a partir de tu dirección IP y tu tipo de navegador, mezclados con una clave aleatoria que cambia cada día y luego se borra. Nunca guardamos la dirección IP; el código no permite identificarte, cambia de un día a otro y se borra a los 35 días.",
           "Registros de seguridad: para evitar que alguien intente adivinar contraseñas o saturar el sitio, registramos brevemente la dirección IP usada en los intentos de inicio de sesión, de registro y de creación de invitados. Estos registros se eliminan pasadas 24 horas.",
         ],

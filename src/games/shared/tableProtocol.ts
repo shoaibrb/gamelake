@@ -266,7 +266,9 @@ export const AWAY_S = 30;
 /** Seconds of countdown before a race starts. */
 export const COUNTDOWN_S = 3;
 /** How many preset emotes there are (labels live in onlineStrings). */
-export const EMOTES = 6;
+export const EMOTES = 10;
+/** Level a player needs for each emote: the first six are free, the last four unlock with levels (rewards, 15 Nov 2026). */
+export const EMOTE_LEVELS = [0, 0, 0, 0, 0, 0, 5, 8, 12, 16];
 
 export type SeatInfo = {
   name: string;

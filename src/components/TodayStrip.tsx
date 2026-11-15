@@ -5,7 +5,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { retentionStrings } from "@/lib/retentionStrings";
-import { ACHIEVEMENTS, HAT_TOTAL, progressOf } from "@/games/shared/achievements";
+import { ACHIEVEMENTS, progressOf } from "@/games/shared/achievements";
+import { REWARDS, ownedCount } from "@/lib/rewards";
+import { rewardsStrings } from "@/lib/rewardsStrings";
 import { levelFromXp } from "@/games/shared/level";
 import type { Profile } from "@/games/shared/profile";
 import { ALL_DAILIES, DAILY_IDS, bitOf, countBits, currentStreak, legacyDone, todayKey } from "@/games/shared/dailies";
@@ -13,7 +15,10 @@ import type { DailyItem } from "@/lib/dailyItems";
 import { Ring } from "./Ring";
 import s from "./retention.module.css";
 
-type Snap = { done: number; streak: number; next: DailyItem | null; ach: number; level: number; hats: number };
+/** Rewards that can be earned (not the starters). */
+const REWARD_TOTAL = REWARDS.filter((r) => !("start" in r.unlock)).length;
+
+type Snap = { done: number; streak: number; next: DailyItem | null; ach: number; level: number; owned: number };
 
 /** Read straight from storage: the home page stays light (no account or game code). */
 function snapshot(items: DailyItem[], allGames: string[], dailyCategories: number): Snap {
@@ -41,7 +46,7 @@ function snapshot(items: DailyItem[], allGames: string[], dailyCategories: numbe
     next: items.find((it) => !(mask & bitOf(it.id))) ?? null,
     ach: ACHIEVEMENTS.filter((a) => progressOf(a, ctx).done).length,
     level,
-    hats: p.hats.filter((h) => h !== "none").length,
+    owned: ownedCount({ level, ach: p.ach }),
   };
 }
 
@@ -114,7 +119,7 @@ export function TodayStrip({
         <p className={s.stripChips}>
           <span>🏅 {snap ? t.achievements(snap.ach, ACHIEVEMENTS.length) : nbsp}</span>
           <span>⭐ {snap ? t.level(snap.level) : nbsp}</span>
-          <span>🎩 {snap ? t.hats(snap.hats, HAT_TOTAL) : nbsp}</span>
+          <span>🎁 {snap ? `${rewardsStrings[locale].title} ${snap.owned}/${REWARD_TOTAL}` : nbsp}</span>
         </p>
       </div>
     </section>

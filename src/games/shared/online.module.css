@@ -739,3 +739,8 @@
   background: var(--on-splash);
   opacity: 1;
 }
+/* emotes that unlock with levels (rewards, 15 Nov 2026) */
+.emoteLocked {
+  opacity: 0.45;
+  cursor: default;
+}

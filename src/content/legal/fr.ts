@@ -16,7 +16,7 @@ const fr: LegalSet = {
       {
         heading: "Voici Hops",
         body: [
-          "Hops est la tortue qui vit sur le lac. Il vous encourage, transpire quand vous approchez d'un poisson-globe, joue contre vous aux jeux de société et collectionne des chapeaux à mesure que vous montez de niveau.",
+          "Hops est la tortue qui vit sur le lac. Il vous encourage, transpire quand vous approchez d'un poisson-globe, joue contre vous aux jeux de société et se déguise pour les fêtes.",
         ],
       },
       {
@@ -60,16 +60,16 @@ const fr: LegalSet = {
       {
         heading: "Ce qui est enregistré sur votre appareil",
         body: [
-          "Pour que les jeux fonctionnent, nous conservons quelques éléments dans le stockage local de votre navigateur : votre progression et vos parties sauvegardées, vos réglages comme le son, votre niveau, vos XP et les chapeaux de Hops, ainsi que, une fois que vous avez terminé une partie, une clé de session aléatoire qui relie cet appareil à votre joueur invité ou à votre compte.",
+          "Pour que les jeux fonctionnent, nous conservons quelques éléments dans le stockage local de votre navigateur : votre progression et vos parties sauvegardées, vos réglages comme le son, votre niveau, vos XP et les récompenses que vous utilisez, ainsi que, une fois que vous avez terminé une partie, une clé de session aléatoire qui relie cet appareil à votre joueur invité ou à votre compte.",
           "Ces données restent sur votre appareil. Vous pouvez les supprimer à tout moment en effaçant les données de ce site dans votre navigateur.",
         ],
       },
       {
         heading: "Ce qui est enregistré sur nos serveurs",
         body: [
-          "Profil de joueur : un identifiant de joueur aléatoire, votre pseudo (un pseudo aléatoire comme « Ripple902 » tant que vous ne le changez pas), votre niveau, le chapeau choisi et votre progression, afin de pouvoir les restaurer sur un autre appareil. Nous conservons aussi un pays approximatif (un code à deux lettres fourni par Cloudflare, jamais votre IP ni votre ville), que notre équipe voit à côté de votre profil.",
+          "Profil de joueur : un identifiant de joueur aléatoire, votre pseudo (un pseudo aléatoire comme « Ripple902 » tant que vous ne le changez pas), votre niveau, les récompenses que vous utilisez et votre progression, afin de pouvoir les restaurer sur un autre appareil. Nous conservons aussi un pays approximatif (un code à deux lettres fourni par Cloudflare, jamais votre IP ni votre ville), que notre équipe voit à côté de votre profil.",
           "Compte (uniquement si vous en créez un) : votre nom d'utilisateur et un mot de passe haché de manière sécurisée. Nous n'enregistrons jamais votre mot de passe lui-même, et nous ne demandons pas d'adresse e-mail.",
-          "Scores : le jeu, le mode, le score, si vous avez gagné et quand vous avez joué, pour que les classements et votre historique fonctionnent. Votre pseudo, votre chapeau et votre niveau sont affichés publiquement dans les classements.",
+          "Scores : le jeu, le mode, le score, si vous avez gagné et quand vous avez joué, pour que les classements et votre historique fonctionnent. Votre pseudo, votre niveau, votre cadre et votre titre sont affichés publiquement dans les classements.",
           "Statistiques d'utilisation anonymes : chaque jour, nous comptons combien de fois les pages sont ouvertes et combien de parties sont commencées et terminées, par langue et par type d'appareil (téléphone, tablette ou ordinateur). Ces comptages ne sont liés ni à vous, ni à votre appareil, ni à votre adresse IP. Pour distinguer les visiteurs des pages vues, chaque visite reçoit aussi un code visiteur du jour : un code à sens unique calculé à partir de votre adresse IP et de votre type de navigateur, mélangés à une clé aléatoire qui change chaque jour puis est supprimée. Nous ne conservons jamais l'adresse IP ; le code ne permet pas de vous identifier, change d'un jour à l'autre et est supprimé au bout de 35 jours.",
           "Journaux de sécurité : pour empêcher que des personnes devinent des mots de passe ou saturent le site, nous enregistrons brièvement l'adresse IP utilisée lors des tentatives de connexion, d'inscription et de création de joueur invité. Ces journaux sont supprimés au bout de 24 heures.",
         ],

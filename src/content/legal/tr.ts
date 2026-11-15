@@ -16,7 +16,7 @@ const tr: LegalSet = {
       {
         heading: "Hops ile tanış",
         body: [
-          "Hops, gölde yaşayan kaplumbağa. Seni destekler, bir balon balığına yaklaştığında terler, masa oyunlarında sana karşı oynar ve sen seviye atladıkça şapka toplar.",
+          "Hops, gölde yaşayan kaplumbağa. Seni destekler, bir balon balığına yaklaştığında terler, masa oyunlarında sana karşı oynar ve bayramlarda kılık değiştirir.",
         ],
       },
       {
@@ -60,16 +60,16 @@ const tr: LegalSet = {
       {
         heading: "Cihazınızda neler saklanır",
         body: [
-          "Oyunların çalışması için tarayıcınızın yerel depolama alanında birkaç şey tutarız: oyun ilerlemeniz ve kayıtlı oyunlarınız, ses gibi ayarlar, seviyeniz, XP'niz ve Hops'un şapkaları ve bir oyunu bitirdiğinizde bu cihazı misafir oyuncunuza veya hesabınıza bağlayan rastgele bir oturum anahtarı.",
+          "Oyunların çalışması için tarayıcınızın yerel depolama alanında birkaç şey tutarız: oyun ilerlemeniz ve kayıtlı oyunlarınız, ses gibi ayarlar, seviyeniz, XP'niz ve kullandığınız ödüller ve bir oyunu bitirdiğinizde bu cihazı misafir oyuncunuza veya hesabınıza bağlayan rastgele bir oturum anahtarı.",
           "Bunlar cihazınızda kalır. Tarayıcınızda bu sitenin verilerini temizleyerek istediğiniz zaman kaldırabilirsiniz.",
         ],
       },
       {
         heading: "Sunucularımızda neler saklanır",
         body: [
-          "Oyuncu profili: başka bir cihazda geri yüklenebilmesi için rastgele bir oyuncu kimliği, takma adınız (siz değiştirene kadar \"Ripple902\" gibi rastgele bir ad), seviyeniz, seçtiğiniz şapka ve oyun ilerlemeniz. Ayrıca yaklaşık bir ülke bilgisini (Cloudflare'den iki harfli bir kod; asla IP adresiniz veya şehriniz değil) saklarız; ekibimiz bunu profilinizin yanında görür.",
+          "Oyuncu profili: başka bir cihazda geri yüklenebilmesi için rastgele bir oyuncu kimliği, takma adınız (siz değiştirene kadar \"Ripple902\" gibi rastgele bir ad), seviyeniz, kullandığınız ödüller ve oyun ilerlemeniz. Ayrıca yaklaşık bir ülke bilgisini (Cloudflare'den iki harfli bir kod; asla IP adresiniz veya şehriniz değil) saklarız; ekibimiz bunu profilinizin yanında görür.",
           "Hesap (yalnızca oluşturursanız): kullanıcı adınız ve güvenli şekilde hash'lenmiş şifreniz. Şifrenizin kendisini asla saklamayız ve e-posta adresi istemeyiz.",
-          "Skorlar: liderlik tablolarının ve geçmişinizin çalışması için oyun, mod, skor, kazanıp kazanmadığınız ve ne zaman oynadığınız. Takma adınız, şapkanız ve seviyeniz liderlik tablolarında herkese açık olarak gösterilir.",
+          "Skorlar: liderlik tablolarının ve geçmişinizin çalışması için oyun, mod, skor, kazanıp kazanmadığınız ve ne zaman oynadığınız. Takma adınız, seviyeniz, çerçeveniz ve unvanınız liderlik tablolarında herkese açık olarak gösterilir.",
           "Anonim kullanım sayıları: her gün sayfaların kaç kez açıldığını ve oyunların kaç kez başlatılıp bitirildiğini dile ve cihaz türüne (telefon, tablet veya masaüstü) göre sayarız. Bu sayılar size, cihazınıza veya IP adresinize bağlı değildir. Ziyaretçileri sayfa görüntülemelerinden ayırmak için her ziyarete ayrıca günlük bir ziyaretçi kodu verilir: IP adresiniz ve tarayıcı türünüz, her gün değişen ve sonra silinen rastgele bir anahtarla karıştırılarak oluşturulan tek yönlü bir kod. IP adresini asla saklamayız; kod sizi tanımlamaya yaramaz, günden güne değişir ve 35 gün sonra silinir.",
           "Güvenlik kayıtları: şifre tahmin edilmesini veya sitenin isteklerle boğulmasını önlemek için giriş, kayıt ve misafir oluşturma denemelerinde kullanılan IP adresini kısa süreliğine kaydederiz. Bu kayıtlar 24 saat sonra silinir.",
         ],

@@ -169,7 +169,7 @@
 
 /* back: lake water, lily pads and a lotus inside a gold frame */
 .back {
-  background: #fff8ea url("/cards/back.svg") center / 100% 100% no-repeat;
+  background: #fff8ea var(--gl-card-back, url("/cards/back.svg")) center / 100% 100% no-repeat;
   border: 0;
 }
 .backArt {

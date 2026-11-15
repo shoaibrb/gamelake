@@ -1,7 +1,9 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import { useEffect, useState } from "react";
 import type { Hat } from "./profile";
+import { seasonHat } from "./seasonHat";
 import s from "./mascot.module.css";
 
 export type Mood = "idle" | "think" | "nervous" | "happy" | "win" | "lost";
@@ -36,7 +38,12 @@ export function Mascot({
   size?: number;
   hat?: Hat;
 }) {
-  const shown: Hat = mood === "win" ? "party" : hat;
+  // players no longer pick hats (15 Nov 2026): Hops wears the party hat when you win, otherwise the season's
+  // (set after mount so the static page and the browser agree). The `hat` prop is kept for old callers.
+  void hat;
+  const [season, setSeason] = useState<Hat>("none");
+  useEffect(() => setSeason(seasonHat()), []);
+  const shown: Hat = mood === "win" ? "party" : season;
   const h = HEAD[mood];
   return (
     <div
@@ -146,6 +153,20 @@ function HatArt({
             strokeLinecap="round"
             opacity=".6"
           />
+        </g>
+      )}
+      {hat === "santa" && (
+        <g>
+          <path
+            d="M14 54 C18 30 34 10 60 8 C74 7 84 14 88 22 C80 18 72 18 68 22 C76 32 82 44 86 54 Z"
+            fill="#E8343F"
+            stroke="#9E1621"
+            strokeWidth="2.5"
+            strokeLinejoin="round"
+          />
+          <path d="M30 30 C40 20 52 16 62 16" stroke="#FF6F78" strokeWidth="4" strokeLinecap="round" fill="none" opacity=".7" />
+          <rect x="8" y="50" width="84" height="16" rx="8" fill="#FFFFFF" stroke="#D6DEE6" strokeWidth="2" />
+          <circle cx="88" cy="22" r="8" fill="#FFFFFF" stroke="#D6DEE6" strokeWidth="2" />
         </g>
       )}
       {hat === "crown" && (

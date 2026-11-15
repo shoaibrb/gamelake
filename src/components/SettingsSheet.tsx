@@ -2,15 +2,14 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { ApiError, deleteAccount, logout, rename, type AccountUser } from "@/lib/account";
-import { accountStrings, hatEmoji } from "@/lib/accountStrings";
+import { accountStrings } from "@/lib/accountStrings";
 import { meStrings } from "@/lib/meStrings";
 import { localeNames, localePath, locales, type Locale } from "@/lib/i18n";
 import { rememberAppLanguage, useAppMode } from "@/lib/appMode";
 import { AUDIO_EVENT, isMuted, isMusicOn, setMusic, setMuted } from "@/games/shared/sfx";
-import { saveProfile, type Hat, type Profile } from "@/games/shared/profile";
+import { type Profile } from "@/games/shared/profile";
 import { DailyReminder } from "./DailyReminder";
 import { WallSwitch } from "./WallSwitch";
-import { HopsBadge } from "./HopsBadge";
 import { Sheet } from "./Sheet";
 import m from "./me.module.css";
 
@@ -22,7 +21,7 @@ function Switch({ on, onChange, label }: { on: boolean; onChange: (v: boolean) =
   );
 }
 
-/** Everything that used to fill My games: sound, language, reminder, Hops' hat, nickname, export and the account. */
+/** Everything that used to fill My games: sound, language, reminder, nickname, export and the account. */
 export function SettingsSheet({
   locale,
   open,
@@ -68,12 +67,6 @@ export function SettingsSheet({
     }
   };
 
-  const pickHat = (h: Hat) => {
-    if (!profile) return;
-    const p = { ...profile, hat: h };
-    saveProfile(p);
-    onProfile(p);
-  };
 
   const exportProgress = () => {
     const data: Record<string, unknown> = { app: "gamelake", exported: new Date().toISOString() };
@@ -127,19 +120,6 @@ export function SettingsSheet({
           <DailyReminder locale={locale} compact />
         </div>
       </div>
-
-      {profile && profile.hats.length > 1 && (
-        <div className={m.group}>
-          <h3 className={m.groupTitle}>{a.hats}</h3>
-          <div className={m.hats}>
-            {profile.hats.map((h) => (
-              <button key={h} type="button" className={m.hatBtn} aria-pressed={profile.hat === h} onClick={() => pickHat(h)} aria-label={h}>
-                {hatEmoji[h] || <HopsBadge size={24} />}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
 
       {user && (
         <form className={m.group} onSubmit={saveName}>

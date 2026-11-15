@@ -1,0 +1,117 @@
+"use client";
+
+import { useState } from "react";
+import type { Locale } from "@/lib/i18n";
+import { REWARDS, levelTrack, owns, type Reward, type RewardKind } from "@/lib/rewards";
+import { rewardName, rewardsStrings } from "@/lib/rewardsStrings";
+import { retentionStrings } from "@/lib/retentionStrings";
+import { equip, equippedOf, levelFromXp, type Profile } from "@/games/shared/profile";
+import { RewardSwatch, nameColour } from "./Flair";
+import { Sheet } from "./Sheet";
+import { meStrings } from "@/lib/meStrings";
+import me from "./me.module.css";
+import rw from "./rewards.module.css";
+
+const m = { ...me, ...rw };
+
+const KINDS: RewardKind[] = ["back", "ball", "frame", "title"];
+
+/** Me → Rewards: the level track and everything you can wear, by kind. Tap one you own to use it. */
+export function RewardsSheet({
+  locale,
+  open,
+  onClose,
+  profile,
+  name,
+  onProfile,
+}: {
+  locale: Locale;
+  open: boolean;
+  onClose: () => void;
+  profile: Profile | null;
+  name: string;
+  onProfile: (p: Profile) => void;
+}) {
+  const t = rewardsStrings[locale];
+  const badges = retentionStrings[locale].ach.items;
+  const [kind, setKind] = useState<RewardKind>("back");
+  if (!profile) return null;
+  const lv = levelFromXp(profile.xp);
+  const e = { level: lv.level, ach: profile.ach };
+  const eq = equippedOf(profile);
+  const items = REWARDS.filter((r) => r.kind === kind);
+  const how = (r: Reward) => ("level" in r.unlock ? t.level(r.unlock.level) : "ach" in r.unlock ? t.earn(badges[r.unlock.ach]?.[0] ?? r.unlock.ach) : "");
+
+  return (
+    <Sheet open={open} onClose={onClose} title={t.title} closeLabel={meStrings[locale].close}>
+      <div className={m.rwHead}>
+        <RewardTrack locale={locale} profile={profile} name={name} />
+      </div>
+      <div className={m.chips} role="tablist">
+        {KINDS.map((k) => (
+          <button key={k} type="button" role="tab" className={m.chip} aria-pressed={kind === k} onClick={() => setKind(k)}>
+            {t.tabs[k]}
+          </button>
+        ))}
+      </div>
+      <p className={m.small}>{t.kindNote[kind]}</p>
+      <ul className={kind === "title" ? m.rwList : m.rwGrid}>
+        {items.map((r) => {
+          const have = owns(r, e);
+          const on = eq[kind] === r.id;
+          const label = rewardName(t, kind, r.id, badges);
+          return (
+            <li key={r.id}>
+              <button
+                type="button"
+                className={`${m.rwItem} ${on ? m.rwOn : ""} ${have ? "" : m.rwLocked}`}
+                disabled={!have}
+                aria-pressed={on}
+                onClick={() => onProfile(equip(kind, r.id))}
+              >
+                {on && <span className={m.rwTag}>{t.on}</span>}
+                <span className={m.rwArt}>
+                  <RewardSwatch r={r} name={name} />
+                </span>
+                <span className={m.rwName} style={kind === "title" && have ? { color: nameColour(eq.frame) } : undefined}>
+                  {label}
+                </span>
+                {!have && <span className={m.rwHow}>🔒{kind === "title" ? "" : ` ${how(r)}`}</span>}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </Sheet>
+  );
+}
+
+/** Level bar and the next five rewards that come with levels (Me and the Rewards sheet). */
+export function RewardTrack({ locale, profile, name }: { locale: Locale; profile: Profile; name: string }) {
+  const t = rewardsStrings[locale];
+  const lv = levelFromXp(profile.xp);
+  const next = levelTrack(lv.level, 5);
+  return (
+    <div className={m.rwTrackBox}>
+      <div className={m.rwTrackTop}>
+        <b>{t.level(lv.level)}</b>
+        <span>{t.toLevel((lv.need - lv.into).toLocaleString(), lv.level + 1)}</span>
+      </div>
+      <div className={m.bar}>
+        <i style={{ width: `${Math.round((lv.into / lv.need) * 100)}%` }} />
+      </div>
+      {next.length > 0 && (
+        <ol className={m.rwTrack}>
+          {next.map((r, i) => (
+            <li key={`${r.kind}-${r.id}`} className={i === 0 ? m.rwNext : undefined}>
+              <span className={m.rwTrackArt}>
+                <RewardSwatch r={r} name={name} size={0.62} />
+              </span>
+              <span>{"level" in r.unlock ? t.level(r.unlock.level) : ""}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  );
+}

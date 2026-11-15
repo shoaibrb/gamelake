@@ -12,12 +12,15 @@ import { useAccount, useSignupPrompt } from "@/lib/useAccount";
 import { Mascot } from "@/games/shared/Mascot";
 import { ACH_EVENT, ACHIEVEMENTS, progressOf } from "@/games/shared/achievements";
 import { DAILY_IDS, currentStreak, isDailyDone, lastDays, todayKey } from "@/games/shared/dailies";
-import { achCtx, levelFromXp, loadProfile, loadProfileForDailies, type Profile } from "@/games/shared/profile";
+import { REWARDS_EVENT, achCtx, loadProfile, loadProfileForDailies, type Profile } from "@/games/shared/profile";
 import { gameHref } from "./GameCard";
 import { GameArt } from "./GameArt";
 import { OfflineDownloads } from "./Offline";
 import { PageTracker } from "./PageTracker";
 import { SettingsSheet } from "./SettingsSheet";
+import { RewardTrack, RewardsSheet } from "./Rewards";
+import { rewardsStrings } from "@/lib/rewardsStrings";
+import { seasonHat } from "@/games/shared/seasonHat";
 import { SignUpSheet } from "./SignUpSheet";
 import m from "./me.module.css";
 
@@ -54,6 +57,7 @@ export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }
   const { user, online, sync } = useAccount();
   const prompt = useSignupPrompt(user, online);
   const [settings, setSettings] = useState(false);
+  const [rewards, setRewards] = useState(false);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [hist, setHist] = useState<History | null>(null);
   const [board, setBoard] = useState<Ranks | null>(null);
@@ -66,11 +70,16 @@ export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }
       setProfile(loadProfile());
       void history().then(setHist).catch(() => {});
     };
+    const mine = () => setProfile(loadProfile());
     window.addEventListener(SCORE_EVENT, load);
     window.addEventListener(ACH_EVENT, load);
+    window.addEventListener(REWARDS_EVENT, mine);
+    // a link to /me/#rewards opens the sheet (the end card's "See all rewards")
+    if (location.hash === "#rewards") setRewards(true);
     return () => {
       window.removeEventListener(SCORE_EVENT, load);
       window.removeEventListener(ACH_EVENT, load);
+      window.removeEventListener(REWARDS_EVENT, mine);
     };
   }, []);
   useEffect(() => {
@@ -81,7 +90,6 @@ export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }
     else setBoard(null);
   }, [online, user?.claimed]);
 
-  const lv = profile ? levelFromXp(profile.xp) : null;
   const day = todayKey();
   const left = profile ? DAILY_IDS.filter((id) => !isDailyDone(profile, id, day)).length : DAILY_IDS.length;
   const streak = profile ? currentStreak(profile, day) : 0;
@@ -137,7 +145,7 @@ export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }
 
       {/* hello, streak and level */}
       <section className={m.hero}>
-        <Mascot mood="happy" size={72} hat={profile?.hat ?? "none"} />
+        <Mascot mood="happy" size={72} hat={seasonHat()} />
         <div className={m.heroText}>
           <p className={m.heroSay}>
             {t.hello(user?.name ?? "…")} {streak ? t.streak(streak) : t.noStreak}
@@ -192,17 +200,6 @@ export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }
         }
       >
         <div className={m.grid2}>
-          {lv && (
-            <div className={`${m.box} ${m.wide}`}>
-              <span className={m.lv}>{lv.level}</span>
-              <div style={{ flex: 1 }}>
-                <p className={m.k}>{t.toLevel(fmt(lv.need - lv.into), lv.level + 1)}</p>
-                <div className={m.bar}>
-                  <i style={{ width: `${Math.round((lv.into / lv.need) * 100)}%` }} />
-                </div>
-              </div>
-            </div>
-          )}
           <div className={m.box}>
             <span className={m.boxIcon} aria-hidden="true">
               {nextBadge?.a.icon ?? "🏅"}
@@ -237,6 +234,22 @@ export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }
           </Link>
         </div>
       </Shelf>
+
+      {profile && (
+        <Shelf
+          title={rewardsStrings[locale].title}
+          link={
+            <button type="button" className={m.more} onClick={() => setRewards(true)}>
+              {rewardsStrings[locale].open} ›
+            </button>
+          }
+        >
+          <RewardTrack locale={locale} profile={profile} name={user?.name ?? ""} />
+          <button type="button" className={`${m.btnGhost} ${m.rwOpen}`} onClick={() => setRewards(true)}>
+            🎁 {rewardsStrings[locale].open}
+          </button>
+        </Shelf>
+      )}
 
       <Shelf
         title={t.collection}
@@ -298,6 +311,14 @@ export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }
         onProfile={setProfile}
         onSignUp={() => (setSettings(false), prompt.show())}
         onAccountChange={() => (setSettings(false), void sync())}
+      />
+      <RewardsSheet
+        locale={locale}
+        open={rewards}
+        onClose={() => setRewards(false)}
+        profile={profile}
+        name={user?.name ?? ""}
+        onProfile={setProfile}
       />
       <SignUpSheet locale={locale} open={prompt.open} onClose={prompt.later} onDone={() => (prompt.close(), void sync())} />
     </div>

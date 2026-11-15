@@ -11,12 +11,12 @@ import {
   vsGames,
   type Board,
 } from "@/lib/account";
-import { accountStrings, hatEmoji } from "@/lib/accountStrings";
+import { accountStrings } from "@/lib/accountStrings";
+import { FramedAvatar, frameOf, nameColour } from "./Flair";
 import { localePath, type Locale } from "@/lib/i18n";
 import { todayKey } from "@/games/minesweeper/engine";
 import { isTableGame } from "@/games/shared/tableProtocol";
 import s from "./account.module.css";
-import { HopsBadge } from "@/components/HopsBadge";
 
 type Period = "today" | "week" | "all";
 
@@ -114,10 +114,8 @@ export function Leaderboard({
               <span className={s.rank}>
                 {r.rank <= 3 ? ["🥇", "🥈", "🥉"][r.rank - 1] : r.rank}
               </span>
-              <span className={s.hat} aria-hidden="true">
-                {hatEmoji[r.hat] || <HopsBadge size={18} />}
-              </span>
-              <span className={s.name}>
+              <FramedAvatar name={r.name} frame={frameOf(r.hat)} size="sm" />
+              <span className={s.name} style={{ color: nameColour(frameOf(r.hat)) }}>
                 {r.name}
                 {r.me && <em> · {t.you}</em>}
               </span>

@@ -291,6 +291,8 @@ export function mergeProfiles(a: Profile, b: Partial<Profile> | null): Profile {
   );
   if (b.hat && m.hats.includes(b.hat as Hat) && a.hat === "none")
     m.hat = b.hat as Hat;
+  // rewards worn: this device's choice, or the account's when this device has none
+  if (!a.eq && b.eq) m.eq = { ...b.eq };
   m.bestScore = { ...(b.bestScore ?? {}) };
   for (const [k, v] of Object.entries(a.bestScore ?? {}))
     m.bestScore[k] = Math.max(v, m.bestScore[k] ?? 0);
@@ -405,7 +407,10 @@ export const history = () => api<History>("history");
 export type RankRow = {
   rank: number;
   name: string;
+  /** What they wear on the boards: "frame~title" (src/lib/rewards.ts parseFlair). */
   hat: string;
+  /** Top 3 last week: gold frame and crown this week. */
+  crown?: boolean;
   level: number;
   country: string | null;
   value: number;

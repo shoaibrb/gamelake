@@ -16,7 +16,7 @@ const it: LegalSet = {
       {
         heading: "Ti presentiamo Hops",
         body: [
-          "Hops è la tartaruga che vive sul lago. Fa il tifo per te, suda freddo quando ti avvicini a un pesce palla, ti sfida nei giochi da tavolo e colleziona cappelli mentre sali di livello.",
+          "Hops è la tartaruga che vive sul lago. Fa il tifo per te, suda freddo quando ti avvicini a un pesce palla, ti sfida nei giochi da tavolo e si traveste durante le feste.",
         ],
       },
       {
@@ -60,16 +60,16 @@ const it: LegalSet = {
       {
         heading: "Cosa viene salvato sul tuo dispositivo",
         body: [
-          "Per far funzionare i giochi, conserviamo alcune cose nella memoria locale del tuo browser: i progressi e le partite salvate, le impostazioni come l’audio, il tuo livello, gli XP e i cappelli di Hops e, dopo aver finito una partita, una chiave di sessione casuale che collega questo dispositivo al tuo giocatore ospite o al tuo account.",
+          "Per far funzionare i giochi, conserviamo alcune cose nella memoria locale del tuo browser: i progressi e le partite salvate, le impostazioni come l’audio, il tuo livello, gli XP e i premi che usi e, dopo aver finito una partita, una chiave di sessione casuale che collega questo dispositivo al tuo giocatore ospite o al tuo account.",
           "Tutto questo resta sul tuo dispositivo. Puoi rimuoverlo in qualsiasi momento cancellando i dati di questo sito nel browser.",
         ],
       },
       {
         heading: "Cosa viene salvato sui nostri server",
         body: [
-          "Profilo del giocatore: un ID giocatore casuale, il tuo soprannome (uno casuale come «Ripple902» finché non lo cambi), il tuo livello, il cappello scelto e i progressi di gioco, così da poterli ripristinare su un altro dispositivo. Conserviamo anche un paese approssimativo (un codice di due lettere fornito da Cloudflare, mai il tuo indirizzo IP né la tua città), mostrato al nostro team accanto al tuo profilo.",
+          "Profilo del giocatore: un ID giocatore casuale, il tuo soprannome (uno casuale come «Ripple902» finché non lo cambi), il tuo livello, i premi che usi e i progressi di gioco, così da poterli ripristinare su un altro dispositivo. Conserviamo anche un paese approssimativo (un codice di due lettere fornito da Cloudflare, mai il tuo indirizzo IP né la tua città), mostrato al nostro team accanto al tuo profilo.",
           "Account (solo se ne crei uno): il tuo nome utente e una password protetta da hash. Non conserviamo mai la password in chiaro e non chiediamo un indirizzo email.",
-          "Punteggi: il gioco, la modalità, il punteggio, se hai vinto e quando hai giocato, in modo che classifiche e cronologia funzionino. Il tuo soprannome, il cappello e il livello sono visibili pubblicamente nelle classifiche.",
+          "Punteggi: il gioco, la modalità, il punteggio, se hai vinto e quando hai giocato, in modo che classifiche e cronologia funzionino. Il tuo soprannome, il livello, la cornice e il titolo sono visibili pubblicamente nelle classifiche.",
           "Conteggi di utilizzo anonimi: ogni giorno contiamo quante volte vengono aperte le pagine e quante partite vengono iniziate e concluse, per lingua e tipo di dispositivo (telefono, tablet o computer). Questi conteggi non sono collegati a te, al tuo dispositivo né al tuo indirizzo IP. Per distinguere i visitatori dalle visualizzazioni di pagina, ogni visita riceve anche un codice visitatore giornaliero: un codice a senso unico ricavato dal tuo indirizzo IP e dal tipo di browser, mescolati con una chiave casuale che cambia ogni giorno e poi viene eliminata. Non conserviamo mai l’indirizzo IP; il codice non può essere ricondotto a te, è diverso ogni giorno e viene eliminato dopo 35 giorni.",
           "Registri di sicurezza: per impedire che qualcuno indovini le password o inondi il sito di richieste, registriamo per breve tempo l’indirizzo IP usato nei tentativi di accesso, di registrazione e di creazione di profili ospite. Questi registri vengono eliminati dopo 24 ore.",
         ],

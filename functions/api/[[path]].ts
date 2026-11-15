@@ -12,6 +12,7 @@ import { EMBED_BLOCKS_SCHEMA, embedBlocks, findBlock, invalidateEmbedBlocks } fr
 import { VISITOR_SCHEMA, visitorId } from "../../server/visitors";
 import { ANALYTICS_MIGRATIONS, ANALYTICS_SCHEMA, analytics, countryOf, migrateCounters, recordEvent } from "../../server/analytics";
 import { cleanLook } from "../../src/lib/sponsorLook";
+import { cleanEquip, flairCode } from "../../src/lib/rewards";
 import { MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanLabel, cleanLink, deleteArt, isGameId, parseImage, publicSponsors, readSponsors, saveArt, serveArt, writeSponsors } from "../../server/sponsors";
 import { CONTRIBUTION_KINDS, CONTRIBUTION_SCHEMA, CONTRIBUTION_STATUSES, deviceSummary } from "../../server/contributions";
 import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, ownerNames, permFor, staffFor, type Staff } from "../../server/staff";
@@ -449,9 +450,7 @@ function profileColumns(
   if (!profile || typeof profile !== "object") return null;
   const text = JSON.stringify(profile);
   if (text.length > 8_000) return null;
-  const p = profile as { hat?: unknown; xp?: unknown };
-  const hat =
-    typeof p.hat === "string" && /^[a-z]{2,12}$/.test(p.hat) ? p.hat : "none";
+  const p = profile as { xp?: unknown; ach?: unknown; eq?: unknown };
   // same curve as the client: 150 + 90 per level
   let xp =
     typeof p.xp === "number" && Number.isFinite(p.xp)
@@ -463,6 +462,10 @@ function profileColumns(
     xp -= 150 + (level - 1) * 90;
     level++;
   }
+  // the `hat` column now holds what others see of you: "frame~title" (src/lib/rewards.ts), only rewards you own
+  const ach = p.ach && typeof p.ach === "object" ? (p.ach as Record<string, unknown>) : {};
+  const eq = p.eq && typeof p.eq === "object" ? (p.eq as Record<string, string>) : null;
+  const hat = flairCode(cleanEquip(eq, { level, ach }));
   return { hat, level, xp: total, text };
 }
 
@@ -625,8 +628,18 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
           mine = { rank: (above?.n ?? 0) + 1, value: my.v, level: my.level, country: shownCountry(my.country), next: next ? { name: next.name, value: next.v } : null };
         }
       }
+      // last week's top 3 wear the crown (gold frame) this week
+      const lastWk = weekKey(Date.now() - 7 * 86_400_000);
+      const crowned = new Set(
+        ((
+          await db
+            .prepare(`SELECT w.user_id AS id FROM xp_weeks w JOIN users u ON u.id = w.user_id WHERE w.week = ? AND ${ON_BOARDS_U} AND w.xp > w.base ORDER BY (w.xp - w.base) DESC, w.user_id ASC LIMIT 3`)
+            .bind(lastWk)
+            .all<{ id: string }>()
+        ).results ?? []).map((r) => r.id),
+      );
       return json({
-        rows: (top.results ?? []).map((r, i) => ({ rank: i + 1, name: r.name, hat: r.hat, level: r.level, country: shownCountry(r.country), value: r.v, me: r.id === me?.id })),
+        rows: (top.results ?? []).map((r, i) => ({ rank: i + 1, name: r.name, hat: r.hat, crown: crowned.has(r.id), level: r.level, country: shownCountry(r.country), value: r.v, me: r.id === me?.id })),
         me: mine,
         claimed: !!me?.username,
         reset: week ? reset : null,

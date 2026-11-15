@@ -16,7 +16,7 @@ const de: LegalSet = {
       {
         heading: "Das ist Hops",
         body: [
-          "Hops ist die Schildkröte, die am See wohnt. Er feuert dich an, kommt ins Schwitzen, wenn du einem Kugelfisch nahe bist, spielt in Brettspielen gegen dich und sammelt Hüte, während du im Level aufsteigst.",
+          "Hops ist die Schildkröte, die am See wohnt. Er feuert dich an, kommt ins Schwitzen, wenn du einem Kugelfisch nahe bist, spielt in Brettspielen gegen dich und verkleidet sich an Feiertagen.",
         ],
       },
       {
@@ -60,16 +60,16 @@ const de: LegalSet = {
       {
         heading: "Was auf deinem Gerät gespeichert wird",
         body: [
-          "Damit die Spiele funktionieren, speichern wir einige Dinge im lokalen Speicher (Local Storage) deines Browsers: deinen Spielfortschritt und gespeicherte Spiele, Einstellungen wie den Ton, dein Level, deine XP und Hops' Hüte sowie, sobald du ein Spiel beendet hast, einen zufälligen Sitzungsschlüssel, der dieses Gerät mit deinem Gastspieler oder deinem Konto verknüpft.",
+          "Damit die Spiele funktionieren, speichern wir einige Dinge im lokalen Speicher (Local Storage) deines Browsers: deinen Spielfortschritt und gespeicherte Spiele, Einstellungen wie den Ton, dein Level, deine XP und die Belohnungen, die du nutzt, sowie, sobald du ein Spiel beendet hast, einen zufälligen Sitzungsschlüssel, der dieses Gerät mit deinem Gastspieler oder deinem Konto verknüpft.",
           "Diese Daten bleiben auf deinem Gerät. Du kannst sie jederzeit entfernen, indem du die Daten dieser Website in deinem Browser löschst.",
         ],
       },
       {
         heading: "Was auf unseren Servern gespeichert wird",
         body: [
-          "Spielerprofil: eine zufällige Spieler-ID, dein Spitzname (ein zufälliger wie \"Ripple902\", bis du ihn änderst), dein Level, dein gewählter Hut und dein Spielfortschritt, damit er auf einem anderen Gerät wiederhergestellt werden kann. Außerdem speichern wir ein ungefähres Land (ein zweibuchstabiger Code von Cloudflare, nie deine IP-Adresse oder Stadt), das unser Team neben deinem Profil sieht.",
+          "Spielerprofil: eine zufällige Spieler-ID, dein Spitzname (ein zufälliger wie \"Ripple902\", bis du ihn änderst), dein Level, die Belohnungen, die du nutzt, und dein Spielfortschritt, damit er auf einem anderen Gerät wiederhergestellt werden kann. Außerdem speichern wir ein ungefähres Land (ein zweibuchstabiger Code von Cloudflare, nie deine IP-Adresse oder Stadt), das unser Team neben deinem Profil sieht.",
           "Konto (nur wenn du eines erstellst): dein Benutzername und ein sicher gehashtes Passwort. Wir speichern niemals dein Passwort selbst, und wir fragen nicht nach einer E-Mail-Adresse.",
-          "Punkte: das Spiel, der Modus, die Punktzahl, ob du gewonnen hast und wann du gespielt hast, damit die Bestenlisten und dein Verlauf funktionieren. Dein Spitzname, dein Hut und dein Level werden in den Bestenlisten öffentlich angezeigt.",
+          "Punkte: das Spiel, der Modus, die Punktzahl, ob du gewonnen hast und wann du gespielt hast, damit die Bestenlisten und dein Verlauf funktionieren. Dein Spitzname, dein Level, dein Rahmen und dein Titel werden in den Bestenlisten öffentlich angezeigt.",
           "Anonyme Nutzungszahlen: Jeden Tag zählen wir, wie oft Seiten aufgerufen und Spiele gestartet und beendet werden, nach Sprache und Geräteart (Handy, Tablet oder Desktop). Diese Zahlen sind nicht mit dir, deinem Gerät oder deiner IP-Adresse verknüpft. Um Besucher von Seitenaufrufen zu unterscheiden, bekommt jeder Besuch zusätzlich einen Tages-Besuchercode: einen Einweg-Code aus deiner IP-Adresse und deinem Browsertyp, gemischt mit einem Zufallsschlüssel, der sich jeden Tag ändert und danach gelöscht wird. Die IP-Adresse speichern wir nie; der Code lässt keinen Rückschluss auf dich zu, ist jeden Tag ein anderer und wird nach 35 Tagen gelöscht.",
           "Sicherheitsprotokolle: Um zu verhindern, dass jemand Passwörter errät oder die Website mit Anfragen überflutet, speichern wir kurzzeitig die IP-Adresse, die für Anmelde-, Registrierungs- und Gasterstellungsversuche verwendet wird. Diese Protokolle werden nach 24 Stunden gelöscht.",
         ],
