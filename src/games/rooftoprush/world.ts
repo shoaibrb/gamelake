@@ -745,13 +745,17 @@ export class World {
       this.box(G, ROOF_W + 8, 0.2, l, this.std("#4a4648", 0.95), 0, -30, -(g.d + l / 2), false);
       if (g.plank) {
         const ws = envTex("wood");
-        const run = Math.hypot(l + 1.2, yb - ya);
-        const pl = this.box(G, 0.8, 0.12, run, ws ? this.mat("plank", () => texMat(ws, 1.4, "#e8d2b4")) : this.std("#a8743f", 0.75), (g.skin ?? 0) * LANE_W, (ya + yb) / 2 + 0.02, -(g.d + l / 2));
-        pl.rotation.x = Math.atan2(yb - ya, l + 1.2);
+        // flat ends resting on each roof, and the ramp exactly across the gap (the same line the runners follow)
+        const pm = ws ? this.mat("plank", () => texMat(ws, 1.4, "#e8d2b4")) : this.std("#a8743f", 0.75), px = (g.skin ?? 0) * LANE_W;
+        this.box(G, 0.8, 0.12, 0.7, pm, px, ya + 0.06, -(g.d - 0.35));
+        this.box(G, 0.8, 0.12, 0.7, pm, px, yb + 0.06, -(g.d + l + 0.35));
+        const run = Math.hypot(l, yb - ya);
+        const pl = this.box(G, 0.8, 0.12, run + 0.1, pm, px, (ya + yb) / 2 + 0.06, -(g.d + l / 2));
+        pl.rotation.x = Math.atan2(yb - ya, l);
         // cleats across it, so it reads as a ramp
         if (Math.abs(yb - ya) > 0.3) for (let k = 1; k < run / 0.6; k++) {
-          const t = k * 0.6 / run, cy = ya + (yb - ya) * t, cd = g.d - 0.6 + (l + 1.2) * t;
-          this.box(G, 0.8, 0.05, 0.06, this.std("#7a5a3c", 0.8), (g.skin ?? 0) * LANE_W, cy + 0.09, -cd, false);
+          const t = (k * 0.6) / run;
+          this.box(G, 0.8, 0.05, 0.06, this.std("#7a5a3c", 0.8), px, ya + (yb - ya) * t + 0.14, -(g.d + l * t), false);
         }
       }
     }
