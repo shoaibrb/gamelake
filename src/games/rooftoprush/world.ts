@@ -70,6 +70,16 @@ function facadeTex(wall: string, seed: number) {
 const ROOF_TILE_M = 3.2;
 /** The look is "a bit smoothed": textures are pre-softened in /rooftop, bumps kept gentle, plain colours livelier. */
 const SOFT_BUMP = 0.35;
+/** Lite drawing: no bump or shine map (the runners' cloth shader samples its own maps, so it keeps them). */
+function liteMat(m: THREE.Material, key: string) {
+  if (key === "runnermodel") return;
+  const s = m as THREE.MeshStandardMaterial;
+  if (!s.isMeshStandardMaterial || (!s.normalMap && !s.roughnessMap)) return;
+  s.normalMap = null;
+  s.roughnessMap = null;
+  s.roughness = Math.max(s.roughness, 0.85);
+  s.needsUpdate = true;
+}
 /** The sun's direction (towards it) and the two axes across its shadow map. */
 const SUN_DIR = new THREE.Vector3(-18, 34, 14).normalize();
 const SUN_R = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), SUN_DIR).normalize();
@@ -271,14 +281,14 @@ function windowGeometry(flat: boolean) {
 function skyDome() {
   const m = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: { t: { value: 0 }, sunDir: { value: new THREE.Vector3(-18, 34, 14).normalize() } },
+    uniforms: { t: { value: 0 }, sunDir: { value: new THREE.Vector3(-18, 34, 14).normalize() }, oct: { value: 5 } },
     vertexShader: `varying vec3 vDir; void main() { vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position.z = gl_Position.w * 0.9999; }`,
     fragmentShader: `
-      uniform float t; uniform vec3 sunDir; varying vec3 vDir;
+      uniform float t; uniform vec3 sunDir; uniform int oct; varying vec3 vDir;
       float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
         return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
-      float fbm(vec2 p) { float v = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { v += a * noise(p); p = p * 2.03 + 11.7; a *= 0.5; } return v; }
+      float fbm(vec2 p) { float v = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { if (i >= oct) break; v += a * noise(p); p = p * 2.03 + 11.7; a *= 0.5; } return v; }
       void main() {
         vec3 d = normalize(vDir);
         float h = max(d.y, 0.0);
@@ -624,7 +634,30 @@ export class World {
   }
 
   mat(key: string, make: () => THREE.Material) {
-    return this.mats[key] ?? (this.mats[key] = make());
+    const m = this.mats[key] ?? (this.mats[key] = make());
+    if (this.lite) liteMat(m, key);
+    return m;
+  }
+  /**
+   * Lite drawing for slow phones (switched on by the frame-rate watch once the resolution is already down at 1×):
+   * world surfaces drop their bump and shine maps (colour textures stay), the sky's clouds use 2 noise layers
+   * instead of 5, and the view ends sooner in the fog. Done once; every material recompiles once.
+   */
+  lite = false;
+  goLite() {
+    if (this.lite) return;
+    this.lite = true;
+    this.scene.traverse((o) => {
+      const mm = (o as THREE.Mesh).material;
+      if (!mm) return;
+      for (const m of Array.isArray(mm) ? mm : [mm]) liteMat(m, Object.keys(this.mats).find((k) => this.mats[k] === m) ?? "");
+    });
+    liteMat(this.roofMat, "roof");
+    ((this.sky.material as THREE.ShaderMaterial).uniforms.oct.value = 2);
+    const fog = this.scene.fog as THREE.Fog;
+    fog.near = 50; fog.far = 170;
+    this.camera.far = 190;
+    this.camera.updateProjectionMatrix();
   }
   std(c: string, rough = 0.8, metal = 0, emissive?: string, ei = 0) {
     const t = TEX_FOR[c], set = t && envTex(t[0]);
@@ -1806,6 +1839,8 @@ export class World {
     this.fastFor = this.frameMs < 15.5 ? this.fastFor + dt : 0;
     const pr0 = this.renderer.getPixelRatio();
     if (this.slowFor > 1 && pr0 > 1.01) { this.renderer.setPixelRatio(Math.max(1, pr0 - 0.15)); this.slowFor = 0; this.fastFor = 0; }
+    else if (this.slowFor > 1.5 && !this.lite) { this.goLite(); this.slowFor = -1; this.fastFor = 0; }
+    else if (this.slowFor > 2 && this.lite && pr0 > 0.8) { this.renderer.setPixelRatio(Math.max(0.8, pr0 - 0.1)); this.slowFor = 0; this.fastFor = 0; }
     else if (this.fastFor > 8 && pr0 < this.maxRatio - 0.01) { this.renderer.setPixelRatio(Math.min(this.maxRatio, pr0 + 0.15)); this.fastFor = 0; }
     const pr = this.renderer.getPixelRatio();
     if (w !== this.sizeW || h !== this.sizeH || pr !== this.sizeR) { this.sizeW = w; this.sizeH = h; this.sizeR = pr; this.renderer.setSize(w, h, false); }
