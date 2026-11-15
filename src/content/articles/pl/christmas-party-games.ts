@@ -60,7 +60,7 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "**Świąteczne anagramy.** 30 łamigłówek z odpowiedziami: [świąteczne anagramy](/guides/christmas-word-scramble/).",
+            "**Świąteczne anagramy.** 30 łamigłówek z odpowiedziami: [świąteczne anagramy](/pl/poradniki/swiateczne-anagramy-z-odpowiedziami/).",
             "**Rodzinny turniej.** Wybierzcie klasykę (domino, chińczyk, gra w karty) i grajcie systemem pucharowym o mały puchar dla zwycięzcy."
           ]
         }

@@ -120,7 +120,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Si diventa più veloci con la pratica, perché cominci a riconoscere gli schemi di lettere senza pensarci. Un puzzle al giorno è l'abitudine più facile: gli [Anagrammi di GameLake](/it/giochi/anagrammi/) hanno un tema nuovo per tutti ogni giorno. Per allenarti a tema, prova anche i nostri anagrammi di [Natale](/guides/christmas-word-scramble/), del [Ringraziamento](/guides/thanksgiving-word-scramble/) e di [Halloween](/guides/halloween-word-scramble/), con le soluzioni.",
+          text: "Si diventa più veloci con la pratica, perché cominci a riconoscere gli schemi di lettere senza pensarci. Un puzzle al giorno è l'abitudine più facile: gli [Anagrammi di GameLake](/it/giochi/anagrammi/) hanno un tema nuovo per tutti ogni giorno. Per allenarti a tema, prova anche i nostri anagrammi di [Natale](/it/guide/anagrammi-di-natale-con-soluzioni/), del [Ringraziamento](/guides/thanksgiving-word-scramble/) e di [Halloween](/guides/halloween-word-scramble/), con le soluzioni.",
         },
       ],
     },

@@ -257,7 +257,7 @@ export function ChristmasView({ locale }: { locale: Locale }) {
                   </Link>
                 )}
               </div>
-              <Countdown to={countdownTo(locale)} label={w.xm.sleeps} merry={w.xm.merry} />
+              <Countdown to={countdownTo(locale)} label={w.xm.sleeps} merry={w.xm.merry} labelNy={w.xm.sleepsNy} hny={w.xm.hny} />
             </div>
             <div className={x.tree}>
               <TreeArt />

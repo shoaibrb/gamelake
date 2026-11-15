@@ -1,4 +1,5 @@
 import type { TranslatedArticle } from "../types";
+import t_christmas_word_scramble from "./christmas-word-scramble";
 import t_christmas_party_games from "./christmas-party-games";
 import t_christmas_riddles_with_answers from "./christmas-riddles-with-answers";
 import t_christmas_trivia_questions from "./christmas-trivia-questions";
@@ -224,6 +225,7 @@ export const translations: TranslatedArticle[] = [
   t_how_to_do_a_jigsaw_puzzle,
   t_5_letter_word_game_strategy,
   t_how_to_play_word_ladder,
+  t_christmas_word_scramble,
   t_how_to_unscramble_words,
   t_how_to_play_dots_and_boxes,
   t_how_to_play_nine_mens_morris,

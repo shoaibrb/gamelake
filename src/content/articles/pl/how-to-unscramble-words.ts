@@ -120,7 +120,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Rozwiązywanie anagramów idzie szybciej z wprawą, bo zaczynasz rozpoznawać wzory liter bez zastanowienia. Najłatwiejszy nawyk to codzienna łamigłówka: w [Anagramach na GameLake](/pl/gry/anagramy/) każdego dnia czeka nowy temat dla wszystkich. Na sezonowy trening wypróbuj nasze anagramy [świąteczne](/guides/christmas-word-scramble/), [na Dzień Dziękczynienia](/guides/thanksgiving-word-scramble/) i [na Halloween](/guides/halloween-word-scramble/), razem z odpowiedziami.",
+          text: "Rozwiązywanie anagramów idzie szybciej z wprawą, bo zaczynasz rozpoznawać wzory liter bez zastanowienia. Najłatwiejszy nawyk to codzienna łamigłówka: w [Anagramach na GameLake](/pl/gry/anagramy/) każdego dnia czeka nowy temat dla wszystkich. Na sezonowy trening wypróbuj nasze anagramy [świąteczne](/pl/poradniki/swiateczne-anagramy-z-odpowiedziami/), [na Dzień Dziękczynienia](/guides/thanksgiving-word-scramble/) i [na Halloween](/guides/halloween-word-scramble/), razem z odpowiedziami.",
         },
       ],
     },
