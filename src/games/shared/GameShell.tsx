@@ -99,6 +99,8 @@ type Props = {
   noCoach?: boolean;
   /** A class on the frame that restyles its cards and buttons (the game's own colours through the theme tokens). */
   look?: string;
+  /** The game picks its mode on its own screen (Ragdoll Ruckus' title menu): no mode switch in the top bar. */
+  hideModes?: boolean;
 };
 
 /** The notch and home-bar space (top + bottom) that the full-screen root leaves free, measured with a probe. */
@@ -439,7 +441,7 @@ export function GameShell(p: Props) {
       }
     >
       <div className={ms.top}>
-        <ModeSeg segRef={segRef} modes={p.modes} mode={p.mode} onMode={p.onMode} label={t.difficulty} />
+        {p.hideModes ? <div ref={segRef} /> : <ModeSeg segRef={segRef} modes={p.modes} mode={p.mode} onMode={p.onMode} label={t.difficulty} />}
         <div className={ms.stats}>
           <HopShow locale={p.locale} onClick={toggleHop} />
           <SponsorChip locale={p.locale} />
