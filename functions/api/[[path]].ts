@@ -211,6 +211,7 @@ const SCORE_GAMES = new Set([
   "minigolf",
   "brickbreaker",
   "drift",
+  "rooftop",
   "pinball",
   "whackamole",
   "fireworks",

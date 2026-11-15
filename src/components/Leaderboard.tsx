@@ -21,6 +21,9 @@ import s from "./account.module.css";
 
 type Period = "today" | "week" | "all";
 
+/** Score games with no Daily mode (no empty Daily tab). Rooftop Scramble's Easy/Medium/Hard are 2-4, 6 and 8 runners. */
+const NO_DAILY = new Set(["rooftop"]);
+
 export function Leaderboard({
   locale,
   game,
@@ -38,7 +41,7 @@ export function Leaderboard({
   const vs = (vsGames as readonly string[]).includes(game);
   // games with online tables get an "Online" board: wins against other people, recorded by the table server
   const modes = [
-    ...(vs ? (["easy", "medium", "hard"] as const) : (["easy", "medium", "hard", "daily"] as const)),
+    ...(vs || NO_DAILY.has(game) ? (["easy", "medium", "hard"] as const) : (["easy", "medium", "hard", "daily"] as const)),
     ...(isTableGame(game) ? (["online"] as const) : []),
   ];
   const [mode, setMode] = useState<string>(fixedMode ?? (vs ? "hard" : "medium"));
