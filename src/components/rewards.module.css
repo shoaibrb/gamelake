@@ -971,3 +971,7 @@
 .big_x { background: radial-gradient(circle at 50% 38%, #5a1424 0, var(--surface) 62%); }
 .big_x .bigRays { background: repeating-conic-gradient(rgba(255, 107, 122, 0.1) 0 10deg, transparent 10deg 20deg); }
 .big_x .bigKicker { color: #ffb3bd; }
+.rwArt .titleTag {
+  white-space: normal;
+  text-align: center;
+}

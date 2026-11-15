@@ -381,6 +381,16 @@ Me has a 🎁 Rewards button by the gear with a count of unlocks since the sheet
 opens the sheet (Today strip chip, end card). Epic/legendary unlocks open a full-screen moment over the end card (portal, Escape
 closes). All of it stops under prefers-reduced-motion.
 
+## Limited-time events (16 Nov 2026)
+`src/lib/events.ts` (`EVENTS`: id, from/to day keys, milestones, card colours) + `src/lib/eventStrings.ts` (8 locales). During an event
+every day with one of the 8 hub dailies (`DAILY_IDS`) counts: `markDaily` adds it to `Profile.ev[id]` (merged across devices like the
+rest of the progress). Prizes are catalogue entries with `unlock: { event, days }` and `limited: <event id>`; once earned they stay.
+First event: Holiday Event 2026 (1–31 Dec): 3 days Candy Cane frame (`cane`), 7 Holiday Hero title (`holiday-hero`), 12 Flurry avatar,
+20 Ginger avatar (Shoaib approved 16 Nov). UI: `EventCard.tsx` on Me and the Daily hub (only while the event runs), a ❄ tab in the
+Rewards sheet (while it runs, or later if you own its prizes), the limited full-screen unlock (end card via `recentEventUnlocks`, or on Me
+for prizes not yet celebrated in this browser, `gl-ev-seen`). A new event = an `EVENTS` entry, its prizes (+ names, + avatar art) and
+its strings. The server checks event prizes with the same day counts.
+
 ## Look: navy (15 Nov 2026)
 Site surfaces are navy (`--surface #0d1420`, `--surface-raised #152031`; Shoaib picked it from the rewards mockup). Embeds keep the
 old teal tokens (`html[data-embed]` block in globals.css) until Shoaib says otherwise.

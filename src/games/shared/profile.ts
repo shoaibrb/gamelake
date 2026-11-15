@@ -172,6 +172,31 @@ function eventRewardsOwned(p: Profile): string[] {
   const e = { level: levelFromXp(p.xp).level, ach: p.ach, ev: p.ev };
   return REWARDS.filter((r) => "event" in r.unlock && owns(r, e)).map((r) => `${r.kind}:${r.id}`);
 }
+/** Event prizes this browser has already celebrated ("kind:id"), so each gets its big moment once. */
+const EV_SEEN = "gl-ev-seen";
+export function eventSeen(): string[] {
+  try {
+    return JSON.parse(localStorage.getItem(EV_SEEN) ?? "[]") as string[];
+  } catch {
+    return [];
+  }
+}
+export function markEventSeen(rs: Reward[]) {
+  try {
+    localStorage.setItem(EV_SEEN, JSON.stringify(Array.from(new Set([...eventSeen(), ...rs.map((r) => `${r.kind}:${r.id}`)]))));
+  } catch {
+    /* storage unavailable */
+  }
+}
+/** Event prizes owned but not celebrated yet (a daily counted on another page or device). */
+export function uncelebratedEventPrizes(p: Profile): Reward[] {
+  const seen = eventSeen();
+  return eventRewardsOwned(p)
+    .filter((k) => !seen.includes(k))
+    .map((k) => REWARDS.find((r) => `${r.kind}:${r.id}` === k))
+    .filter((r): r is Reward => !!r);
+}
+
 /** Event rewards the last finished game unlocked (read by the end card for a couple of minutes). */
 let lastEventUnlocks: { at: number; ids: string[] } | null = null;
 export function recentEventUnlocks(): Reward[] {

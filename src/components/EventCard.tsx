@@ -4,10 +4,11 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { localePath, type Locale } from "@/lib/i18n";
 import { daysLeft, eventDays, eventOn } from "@/lib/events";
 import { eventStrings } from "@/lib/eventStrings";
-import { REWARDS, owns } from "@/lib/rewards";
+import { REWARDS, owns, type Reward } from "@/lib/rewards";
+import { RewardUnlock } from "@/games/shared/RewardUnlock";
 import { dailyHubPath } from "@/lib/dailyRoute";
 import { todayKey } from "@/games/shared/dailies";
-import { REWARDS_EVENT, levelFromXp, loadProfile, type Profile } from "@/games/shared/profile";
+import { REWARDS_EVENT, equippedOf, levelFromXp, loadProfile, uncelebratedEventPrizes, type Profile } from "@/games/shared/profile";
 import { ACH_EVENT } from "@/games/shared/achievements";
 import { RewardSwatch } from "./Flair";
 import { rewardName, rewardsStrings } from "@/lib/rewardsStrings";
@@ -24,6 +25,12 @@ const FLAKES = Array.from({ length: 14 }, (_, i) => ({ left: (i * 37) % 100, dur
 export function EventCard({ locale, onRewards, compact }: { locale: Locale; onRewards?: () => void; compact?: boolean }) {
   const [p, setP] = useState<Profile | null>(null);
   const [today, setToday] = useState<string | null>(null);
+  // prizes earned since this browser last celebrated them (e.g. the day counted on the Daily hub or another device)
+  const [fresh, setFresh] = useState<Reward[]>([]);
+  useEffect(() => {
+    const prof = loadProfile();
+    setFresh(uncelebratedEventPrizes(prof));
+  }, []);
   useEffect(() => {
     const load = () => (setP(loadProfile()), setToday(todayKey()));
     load();
@@ -80,7 +87,7 @@ export function EventCard({ locale, onRewards, compact }: { locale: Locale; onRe
           return (
             <div key={`${x.kind}-${x.id}`} className={`${r.evMs} ${have ? r.evMsDone : ""}`} style={{ left: `${(need / goal) * 100}%` }}>
               <span className={r.evMsArt} title={rewardName(rs, x.kind, x.id, badges)}>
-                {x.kind === "title" ? <span aria-hidden="true">🏷️</span> : <RewardSwatch r={x} name="★" size={0.62} />}
+                {x.kind === "title" ? <span aria-hidden="true">🎄</span> : <RewardSwatch r={x} name="★" avatar={equippedOf(p).avatar} size={0.62} />}
               </span>
               <small>
                 {t.days(need)}
@@ -100,6 +107,8 @@ export function EventCard({ locale, onRewards, compact }: { locale: Locale; onRe
           ))}
         </ol>
       )}
+
+      {fresh.length > 0 && <RewardUnlock locale={locale} items={fresh} />}
 
       <div className={r.evActs}>
         {todayDone ? (

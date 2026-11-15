@@ -8,7 +8,7 @@ import { eventStrings } from "@/lib/eventStrings";
 import { retentionStrings } from "@/lib/retentionStrings";
 import { localePath, type Locale } from "@/lib/i18n";
 import { RewardSwatch } from "@/components/Flair";
-import { equip, equippedOf, levelFromXp, loadProfile, recentEventUnlocks } from "./profile";
+import { equip, equippedOf, levelFromXp, loadProfile, markEventSeen, recentEventUnlocks } from "./profile";
 import r from "@/components/rewards.module.css";
 
 /** Rewards a finished game just unlocked: by the level it reached, or by the badges it earned. Wearables first. */
@@ -29,6 +29,11 @@ export function RewardUnlock({ locale, items, name }: { locale: Locale; items: R
   // epic and legendary unlocks get the whole screen first (once), then the small card stays on the end card
   const big = !!first && (tierOf(first) === "e" || tierOf(first) === "l" || !!first.limited);
   const [show, setShow] = useState(big);
+  // event prizes get their big moment once (here or on Me)
+  useEffect(() => {
+    const ev = items.filter((x) => x.limited);
+    if (ev.length) markEventSeen(ev);
+  }, [items]);
   useEffect(() => {
     if (!show) return;
     const key = (e: KeyboardEvent) => e.key === "Escape" && setShow(false);
@@ -60,7 +65,7 @@ export function RewardUnlock({ locale, items, name }: { locale: Locale; items: R
                 {t.tabs[first.kind]} · {why}
               </p>
               <div className={r.bigArt}>
-                <RewardSwatch r={first} name={name ?? ""} size={2} />
+                <RewardSwatch r={first} name={name || "★"} avatar={equippedOf(loadProfile()).avatar} size={2} />
                 <span className={r.bigStar} style={{ top: "-6%", left: "-4%" }}>✦</span>
                 <span className={r.bigStar} style={{ top: "22%", right: "-12%", animationDelay: ".5s" }}>✦</span>
                 <span className={r.bigStar} style={{ bottom: "-4%", left: "8%", animationDelay: "1s" }}>✦</span>
@@ -83,7 +88,7 @@ export function RewardUnlock({ locale, items, name }: { locale: Locale; items: R
     {overlay}
     <div className={r.unlock}>
       <span className={r.unlockArt}>
-        <RewardSwatch r={first} name={name ?? "?"} />
+        <RewardSwatch r={first} name={name || "★"} avatar={equippedOf(loadProfile()).avatar} />
       </span>
       <span className={r.unlockText}>
         <small>{t.newUnlock}</small>
