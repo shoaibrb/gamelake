@@ -99,6 +99,9 @@ export interface LivePlugin<S = unknown> {
   /** Ticks a second; 0 = no clock: the table steps the game only when a message comes in, and an idle
    *  table costs nothing (a snap of null then sends nothing to that seat). */
   hz: number;
+  /** Clocked games: also step and send right away when a player's message comes in (at most every
+   *  `instant` ms), so a button press doesn't wait for the next tick. */
+  instant?: number;
   /** Clockless games: when the table should next wake the game (save what's waiting, a timer running out;
    *  epoch ms, 0 = now), or null. */
   flushAt?(s: S): number | null;

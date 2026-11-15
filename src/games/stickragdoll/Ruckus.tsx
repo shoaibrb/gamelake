@@ -670,8 +670,9 @@ export function Ruckus({ locale }: { locale: Locale }) {
       if (gg.mode === "online" && lc?.g) {
         // online: the table runs the fight; this screen shows it and sends my buttons
         game = lc.g;
-        lc.frame(dt);
-        if (gg.status === "fight") lc.send(merge(keyInput(gg.keys), padRef.current), now, (d) => sendRef.current({ t: "live", d }));
+        const mineIn = gg.status === "fight" ? merge(keyInput(gg.keys), padRef.current) : NO_INPUT;
+        if (gg.status === "fight") lc.send(mineIn, now, (d) => sendRef.current({ t: "live", d }));
+        lc.frame(dt, mineIn);
         for (const e of game.events) play(e);
         game.events.length = 0;
       } else if (game && (gg.demo || (gg.status === "fight" && !gg.paused))) {
