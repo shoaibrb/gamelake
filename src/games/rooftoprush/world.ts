@@ -473,7 +473,7 @@ function binBagGeometry(r: number, seed: number) {
 function coinGeometry() {
   // half profile from the centre of one face out over the rim and down the edge to the other face
   const p: [number, number][] = [[0, 0.022], [0.19, 0.022], [0.205, 0.036], [0.255, 0.036], [0.27, 0.026], [0.27, -0.026], [0.255, -0.036], [0.205, -0.036], [0.19, -0.022], [0, -0.022]];
-  const body = new THREE.LatheGeometry(p.map(([r, y]) => new THREE.Vector2(r, y)), 28).toNonIndexed();
+  const body = new THREE.LatheGeometry(p.map(([r, y]) => new THREE.Vector2(r, y)), 16).toNonIndexed();
   const star = new THREE.Shape();
   for (let k = 0; k < 10; k++) {
     const a = (k / 10) * Math.PI * 2 + Math.PI / 2, r = k % 2 ? 0.065 : 0.15;
@@ -597,7 +597,8 @@ export class World {
     const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
     // phones: 2× on full quality (iPhones), 1.5× on light; the frame-time watch below can step down, never under 1×
     const phone = matchMedia("(pointer: coarse)").matches;
-    this.maxRatio = Math.min(window.devicePixelRatio, phone ? (quality > 0 ? 2 : 1.5) : 2);
+    this.maxRatio = Math.min(window.devicePixelRatio, phone ? (quality > 0 ? 2 : 1.25) : 2);
+    this.startLite = phone && quality === 0;
     r.setPixelRatio(this.maxRatio);
     r.shadowMap.enabled = quality > 0;
     r.shadowMap.type = phoneish() ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
@@ -644,6 +645,7 @@ export class World {
    * instead of 5, and the view ends sooner in the fog. Done once; every material recompiles once.
    */
   lite = false;
+  private startLite = false;
   goLite() {
     if (this.lite) return;
     this.lite = true;
@@ -653,6 +655,14 @@ export class World {
       for (const m of Array.isArray(mm) ? mm : [mm]) liteMat(m, Object.keys(this.mats).find((k) => this.mats[k] === m) ?? "");
     });
     liteMat(this.roofMat, "roof");
+    // windows already built: detailed frames become plain ones, plain ones (lower floors) go
+    const g = this.geo;
+    this.scene.traverse((o) => {
+      const im = o as THREE.InstancedMesh;
+      if (!im.isInstancedMesh || im.name !== "windows") return;
+      if (im.geometry === g.winNear) im.geometry = g.winFar;
+      else if (im.geometry === g.winFar) im.visible = false;
+    });
     ((this.sky.material as THREE.ShaderMaterial).uniforms.oct.value = 2);
     const fog = this.scene.fog as THREE.Fog;
     fog.near = 50; fog.far = 170;
@@ -794,7 +804,8 @@ export class World {
     const glass = new THREE.InstancedMesh(g.winGlass, glassM, all.length);
     all.forEach((w, i) => { glass.setMatrixAt(i, w.m); glass.setColorAt(i, w.c); });
     const meshes: THREE.InstancedMesh[] = [glass];
-    for (const [list, geo] of [[near, g.winNear], [far, g.winFar]] as const) {
+    // lite: the upper floors get the plain frame, the lower floors only their glass (windows are most of the triangles)
+    for (const [list, geo] of (this.lite ? [[near, g.winFar]] : [[near, g.winNear], [far, g.winFar]]) as [typeof near, THREE.BufferGeometry][]) {
       if (!list.length) continue;
       const im = new THREE.InstancedMesh(geo, frameM, list.length);
       list.forEach((w, i) => im.setMatrixAt(i, w.m));
@@ -1623,6 +1634,7 @@ export class World {
 
   // ---- per frame ----
   update(dt: number, w: number, h: number) {
+    if (this.startLite) { this.startLite = false; this.goLite(); }
     this.t += dt;
     const race = this.race, c = race.course;
     const live = race.runners.filter((r) => !r.out);

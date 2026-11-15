@@ -4,6 +4,7 @@
  * counters that recordGame and "Teach me" update.
  */
 import type { Profile } from "./profile";
+import { COLLECTOR_GOAL, ownedCount } from "@/lib/rewards";
 
 export type AchCtx = {
   p: Profile;
@@ -42,7 +43,8 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: "teach-10", icon: "🎓", goal: 10, value: (c) => n(c, "teach") },
   { id: "level-5", icon: "⭐", goal: 5, value: (c) => c.level },
   { id: "level-10", icon: "🌠", goal: 10, value: (c) => c.level },
-  { id: "hats-5", icon: "🎩", goal: 5, value: (c) => c.p.hats.filter((h) => h !== "none").length },
+  // id kept from the hats days (saved badges); since 15 Nov 2026 it is "Collector": unlock 10 rewards
+  { id: "hats-5", icon: "🎁", goal: COLLECTOR_GOAL, value: (c) => ownedCount({ level: c.level, ach: c.p.ach }) },
 ];
 
 /** Goals that depend on the site (number of games / daily categories). */
@@ -74,5 +76,3 @@ export function unlockAchievements(c: AchCtx, day: string): string[] {
 
 export const ACH_EVENT = "gl-achievement";
 
-/** Hats Hops can earn (not counting "none"). */
-export const HAT_TOTAL = 5;

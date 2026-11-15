@@ -28,7 +28,7 @@
   right: calc(138px + env(safe-area-inset-right));
   z-index: 950;
   border-radius: 10px;
-  background: #183340;
+  background: #1a283e;
   box-shadow: none;
 }
 .cornerBtn:hover {

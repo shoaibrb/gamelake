@@ -24,7 +24,9 @@ import { useAccount, useSignupPrompt } from "@/lib/useAccount";
 import { useRecent } from "@/lib/recent";
 import { ACH_EVENT, ACHIEVEMENTS, progressOf } from "@/games/shared/achievements";
 import { DAILY_IDS, todayKey } from "@/games/shared/dailies";
-import { achCtx, loadProfile, type Profile } from "@/games/shared/profile";
+import { REWARDS_EVENT, achCtx, equippedOf, loadProfile, type Profile } from "@/games/shared/profile";
+import { flairCode, parseFlair } from "@/lib/rewards";
+import { FramedAvatar, frameOf, nameColour } from "./Flair";
 import { gameHref } from "./GameCard";
 import { GameArt } from "./GameArt";
 import { Leaderboard } from "./Leaderboard";
@@ -32,13 +34,13 @@ import { AchievementsGrid } from "./AchievementsGrid";
 import { PageTracker } from "./PageTracker";
 import { SignUpSheet } from "./SignUpSheet";
 import m from "./me.module.css";
+import rw from "./rewards.module.css";
 
 type Tab = "everyone" | "games" | "daily" | "countries";
 type Period = "week" | "all";
 
 const ON_BOARDS = new Set<string>([...scoreGames, ...vsGames]);
 const DAILY_BOARDS = DAILY_IDS.filter((id) => (scoreGames as readonly string[]).includes(id) && !(vsGames as readonly string[]).includes(id));
-const AV_COLOURS = ["#ffd65a", "#1fd1c1", "#ffb8c9", "#a7c4ff", "#ff9f7a", "#c8f53b", "#d6b4ff"];
 
 function Flag({ cc, name }: { cc: string | null; name?: string }) {
   if (!cc) return null;
@@ -46,15 +48,6 @@ function Flag({ cc, name }: { cc: string | null; name?: string }) {
   return <img className={m.flag} src={`/flags/${cc.toLowerCase()}.svg`} alt={name ?? ""} width={18} height={13} loading="lazy" />;
 }
 
-function Avatar({ name, big }: { name: string; big?: boolean }) {
-  let h = 0;
-  for (const c of name) h = (h * 31 + c.charCodeAt(0)) | 0;
-  return (
-    <span className={big ? m.avBig : m.av} style={{ background: AV_COLOURS[Math.abs(h) % AV_COLOURS.length] }} aria-hidden="true">
-      {name.slice(0, 1).toUpperCase()}
-    </span>
-  );
-}
 
 export function LeaderboardPage({ locale }: { locale: Locale }) {
   const t = meStrings[locale];
@@ -114,7 +107,11 @@ export function LeaderboardPage({ locale }: { locale: Locale }) {
     const p = () => setProfile(loadProfile());
     p();
     window.addEventListener(ACH_EVENT, p);
-    return () => window.removeEventListener(ACH_EVENT, p);
+    window.addEventListener(REWARDS_EVENT, p);
+    return () => {
+      window.removeEventListener(ACH_EVENT, p);
+      window.removeEventListener(REWARDS_EVENT, p);
+    };
   }, []);
   useEffect(() => {
     if (online) void history().then(setHist).catch(() => {});
@@ -149,6 +146,18 @@ export function LeaderboardPage({ locale }: { locale: Locale }) {
   }, [hist, user?.claimed]);
 
   const ctx = profile ? achCtx(profile) : null;
+  // your own flair comes from this device (the board catches up on the next sync)
+  const myFlair = profile ? flairCode(equippedOf(profile)) : "";
+  const flairOf = (r: { hat: string; me: boolean }) => (r.me && myFlair ? myFlair : r.hat);
+  const titleTag = (code: string, frame: string) => {
+    const id = parseFlair(code).title;
+    if (id === "none") return null;
+    return (
+      <span className={rw.titleTag} style={{ ["--tc" as string]: nameColour(frame) }}>
+        {ach.items[id]?.[0] ?? id}
+      </span>
+    );
+  };
   const badgeRows = ACHIEVEMENTS.map((x) => ({ a: x, pr: ctx ? progressOf(x, ctx) : null }));
   const got = badgeRows.filter((r) => r.pr?.done).length;
   const next = badgeRows.filter((r) => r.pr && !r.pr.done).sort((x, y) => y.pr!.n / y.pr!.of - x.pr!.n / x.pr!.of)[0];
@@ -233,16 +242,19 @@ export function LeaderboardPage({ locale }: { locale: Locale }) {
                 {[1, 0, 2].map((i) => {
                   const r = rows[i];
                   if (!r) return <li key={i} aria-hidden="true" />;
+                  const fl = flairOf(r);
+                  const fr = frameOf(fl, r.crown);
                   return (
                     <li key={i} className={`${i === 0 ? m.first : ""} ${r.me ? m.podMe : ""}`}>
                       <span className={m.medal} data-n={r.rank}>
                         {r.rank}
                       </span>
                       <span className={m.podAv}>
-                        <Avatar name={r.name} big />
+                        <FramedAvatar name={r.name} frame={fr} size={i === 0 ? "xl" : "lg"} />
                         <Flag cc={r.country} name={r.country ? country(r.country) : undefined} />
                       </span>
-                      <b>{r.name}</b>
+                      <b style={{ color: nameColour(fr) }}>{r.name}</b>
+                      {titleTag(fl, fr)}
                       <span>
                         {fmt(r.value)} {t.pts}
                       </span>
@@ -252,19 +264,24 @@ export function LeaderboardPage({ locale }: { locale: Locale }) {
               </ol>
               {rows.length > 3 && (
                 <ol className={m.table} start={4}>
-                  {rows.slice(3).map((r) => (
-                    <li key={r.rank} className={r.me ? m.trMe : undefined}>
-                      <span className={m.trN}>{r.rank}</span>
-                      <Avatar name={r.name} />
-                      <span className={m.trName}>
-                        {r.me ? a.you : r.name}
-                        <small>
-                          <Flag cc={r.country} name={r.country ? country(r.country) : undefined} /> {a.level} {r.level}
-                        </small>
-                      </span>
-                      <b>{fmt(r.value)}</b>
-                    </li>
-                  ))}
+                  {rows.slice(3).map((r) => {
+                    const fl = flairOf(r);
+                    const fr = frameOf(fl, r.crown);
+                    return (
+                      <li key={r.rank} className={r.me ? m.trMe : undefined}>
+                        <span className={m.trN}>{r.rank}</span>
+                        <FramedAvatar name={r.name} frame={fr} />
+                        <span className={m.trName}>
+                          <span style={{ color: nameColour(fr) }}>{r.me ? a.you : r.name}</span>
+                          <small>
+                            <Flag cc={r.country} name={r.country ? country(r.country) : undefined} /> {a.level} {r.level}
+                          </small>
+                          {titleTag(fl, fr)}
+                        </span>
+                        <b>{fmt(r.value)}</b>
+                      </li>
+                    );
+                  })}
                   {board?.me && !meIn && (
                     <>
                       <li className={m.gap} aria-hidden="true">
@@ -272,12 +289,13 @@ export function LeaderboardPage({ locale }: { locale: Locale }) {
                       </li>
                       <li className={m.trMe}>
                         <span className={m.trN}>{board.me.rank}</span>
-                        <Avatar name={user?.name ?? "?"} />
+                        <FramedAvatar name={user?.name ?? "?"} frame={frameOf(myFlair)} />
                         <span className={m.trName}>
                           {a.you}
                           <small>
                             <Flag cc={board.me.country} /> {a.level} {board.me.level}
                           </small>
+                          {titleTag(myFlair, frameOf(myFlair))}
                         </span>
                         <b>{fmt(board.me.value)}</b>
                       </li>

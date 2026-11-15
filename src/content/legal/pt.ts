@@ -16,7 +16,7 @@ const pt: LegalSet = {
       {
         heading: "Conheça o Hops",
         body: [
-          "O Hops é a tartaruga que mora no lago. Ele torce por você, fica suando quando você está perto de um baiacu, joga contra você nos jogos de tabuleiro e coleciona chapéus conforme você sobe de nível.",
+          "O Hops é a tartaruga que mora no lago. Ele torce por você, fica suando quando você está perto de um baiacu, joga contra você nos jogos de tabuleiro e se fantasia nas datas comemorativas.",
         ],
       },
       {
@@ -60,16 +60,16 @@ const pt: LegalSet = {
       {
         heading: "O que fica armazenado no seu dispositivo",
         body: [
-          "Para os jogos funcionarem, guardamos algumas coisas no armazenamento local do seu navegador: seu progresso e seus jogos salvos, configurações como o som, seu nível, XP e os chapéus do Hops e, depois que você termina uma partida, uma chave de sessão aleatória que vincula este dispositivo ao seu jogador convidado ou à sua conta.",
+          "Para os jogos funcionarem, guardamos algumas coisas no armazenamento local do seu navegador: seu progresso e seus jogos salvos, configurações como o som, seu nível, XP e os prêmios que você usa e, depois que você termina uma partida, uma chave de sessão aleatória que vincula este dispositivo ao seu jogador convidado ou à sua conta.",
           "Essas informações ficam no seu dispositivo. Você pode removê-las a qualquer momento limpando os dados deste site no seu navegador.",
         ],
       },
       {
         heading: "O que fica armazenado nos nossos servidores",
         body: [
-          "Perfil de jogador: um ID de jogador aleatório, seu apelido (um aleatório como \"Ripple902\" até você mudar), seu nível, o chapéu escolhido e o progresso nos jogos, para que tudo possa ser restaurado em outro dispositivo. Também guardamos um país aproximado (um código de duas letras da Cloudflare, nunca o seu IP nem a cidade), que a nossa equipa vê junto ao seu perfil.",
+          "Perfil de jogador: um ID de jogador aleatório, seu apelido (um aleatório como \"Ripple902\" até você mudar), seu nível, os prêmios que você usa e o progresso nos jogos, para que tudo possa ser restaurado em outro dispositivo. Também guardamos um país aproximado (um código de duas letras da Cloudflare, nunca o seu IP nem a cidade), que a nossa equipa vê junto ao seu perfil.",
           "Conta (só se você criar uma): seu nome de usuário e uma senha protegida por hash seguro. Nunca armazenamos a sua senha em si, e não pedimos endereço de e-mail.",
-          "Pontuações: o jogo, o modo, a pontuação, se você venceu e quando jogou, para que os rankings e o seu histórico funcionem. Seu apelido, chapéu e nível aparecem publicamente nos rankings.",
+          "Pontuações: o jogo, o modo, a pontuação, se você venceu e quando jogou, para que os rankings e o seu histórico funcionem. Seu apelido, nível, moldura e título aparecem publicamente nos rankings.",
           "Contagens de uso anônimas: todo dia contamos quantas vezes as páginas são abertas e os jogos são iniciados e terminados, por idioma e tipo de dispositivo (celular, tablet ou computador). Essas contagens não são vinculadas a você, ao seu dispositivo nem ao seu endereço IP. Para distinguir visitantes de páginas vistas, cada visita também recebe um código diário: um código de mão única criado a partir do seu endereço IP e do tipo de navegador, misturados com uma chave aleatória que muda todo dia e depois é apagada. Nunca guardamos o endereço IP; o código não permite identificar você, muda de um dia para o outro e é apagado após 35 dias.",
           "Registros de segurança: para impedir que alguém tente adivinhar senhas ou sobrecarregar o site, registramos por um curto período o endereço IP usado nas tentativas de login, cadastro e criação de convidado. Esses registros são apagados após 24 horas.",
         ],

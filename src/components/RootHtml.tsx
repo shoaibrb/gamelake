@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { hreflang, type Locale } from "@/lib/i18n";
 import { appModeScript } from "@/lib/appModeScript";
 import { seasonScript } from "@/lib/christmas";
+import { rewardsScript } from "@/lib/rewards";
 import "@/styles/globals.css";
 
 const fontsHref =
@@ -37,6 +38,8 @@ export function RootHtml({
         <script dangerouslySetInnerHTML={{ __html: appModeScript }} />
         {/* Christmas header link from 1 Dec (src/lib/christmas.ts) */}
         <script dangerouslySetInnerHTML={{ __html: seasonScript }} />
+        {/* Your card back (Me → Rewards), before the cards paint (src/lib/rewards.ts) */}
+        <script dangerouslySetInnerHTML={{ __html: rewardsScript }} />
         {/* If a page open from before a new release can't load one of its files,
             reload once into the new release instead of showing an error. */}
         <script

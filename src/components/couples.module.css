@@ -64,7 +64,7 @@
 /* Couples page colours: dusk plum with rose accents (matches the couples covers), brand lime for the buttons. */
 .wrap {
   --cp-accent: #c8f53b;
-  --cp-on: #0a1f2b;
+  --cp-on: #0f1826;
   --cp-edge: #7fa200;
   --cp-rose: #ffb8c9;
   --cp-rose-on: #2a1530;
@@ -192,7 +192,7 @@
   box-sizing: border-box;
   padding: 10px 14px;
   border-radius: 14px;
-  background: rgba(10, 31, 43, 0.55);
+  background: rgba(8, 13, 22, 0.55);
   font-size: 14px;
   line-height: 20px;
 }

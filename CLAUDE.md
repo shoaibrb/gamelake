@@ -361,3 +361,19 @@ without asking.
 daily and monthly visitor ids (`visitor_days`, `visitor_months`; salts in `server/visitors.ts`). No cookies, no stored
 IPs (country comes from Cloudflare per request). "Active player" = visitor who started a game. Don't count people from
 the `users` table (guests duplicate across devices).
+
+## Rewards (15 Nov 2026, replacing Hops' hats)
+`src/lib/rewards.ts` is the catalogue (card backs, Mini Golf balls, avatar frames, titles = badge names) with unlock rules (level or a
+badge); what a player owns is worked out from level + `ach`, only what they wear is saved (`Profile.eq`). It stays free of browser code:
+`functions/api` imports it and stores what others see as "frame~title" in the users table's old `hat` column (checked against the
+rules). Last week's top 3 get the gold crown frame on `ranks` (`crown`). Names in `src/lib/rewardsStrings.ts` (8 locales). Me has a
+Rewards shelf + sheet (`Rewards.tsx`), avatars with frames are `FramedAvatar` (`Flair.tsx`, styles `rewards.module.css`), the end card
+shows a new unlock (`games/shared/RewardUnlock.tsx`). Card backs are `public/cards/backs/<id>.svg`, applied before paint as
+`--gl-card-back` (not on embeds); card CSS reads `var(--gl-card-back, url("/cards/back.svg"))`. Mini Golf: `scene.skinBalls(seat, look)`.
+Online: seat plates show frame/title; emotes 7–10 need a level (`EMOTE_LEVELS`, checked on the table). Hats are no longer earned:
+Hops wears the party hat on a win and a seasonal one (`seasonHat.ts`, Santa hat in December). The "hats-5" badge id is now Collector
+(10 rewards). Add rewards by adding catalogue entries (+ names in 8 locales, + art for backs/balls).
+
+## Look: navy (15 Nov 2026)
+Site surfaces are navy (`--surface #0d1420`, `--surface-raised #152031`; Shoaib picked it from the rewards mockup). Embeds keep the
+old teal tokens (`html[data-embed]` block in globals.css) until Shoaib says otherwise.

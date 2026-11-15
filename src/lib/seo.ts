@@ -13,7 +13,7 @@ export const textViewport: Viewport = {
   maximumScale: 5,
   userScalable: true,
   viewportFit: "cover",
-  themeColor: "#0A1F2B",
+  themeColor: "#0D1420",
 };
 
 /**
@@ -27,7 +27,7 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   viewportFit: "cover",
-  themeColor: "#0A1F2B",
+  themeColor: "#0D1420",
 };
 
 /** Titles past 60 characters get cut off in search results: those lose the " | GameLake" tail (Google adds the site name itself). */

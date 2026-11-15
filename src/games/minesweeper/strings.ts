@@ -147,7 +147,7 @@ const en: MsStrings = {
   xpGained: (n) => `+${n} XP`,
   levelUp: (n) => `Level ${n}!`,
   newHat: "New hat for Hops!",
-  nextHat: (g) => `Next hat: ${g}`,
+  nextHat: (g) => `Next reward: ${g}`,
   share: "Share",
   copied: "Copied!",
   shareText: (n, diff, time, score, streak) =>
@@ -249,7 +249,7 @@ const es: MsStrings = {
   xpGained: (n) => `+${n} XP`,
   levelUp: (n) => `¡Nivel ${n}!`,
   newHat: "¡Sombrero nuevo para Hops!",
-  nextHat: (g) => `Siguiente sombrero: ${g}`,
+  nextHat: (g) => `Próximo premio: ${g}`,
   share: "Compartir",
   copied: "¡Copiado!",
   shareText: (n, diff, time, score, streak) =>
@@ -347,7 +347,7 @@ const pt: MsStrings = {
   xpGained: (n) => `+${n} XP`,
   levelUp: (n) => `Nível ${n}!`,
   newHat: "Chapéu novo para o Hops!",
-  nextHat: (g) => `Próximo chapéu: ${g}`,
+  nextHat: (g) => `Próximo prêmio: ${g}`,
   share: "Compartilhar",
   copied: "Copiado!",
   shareText: (n, diff, time, score, streak) =>
@@ -445,7 +445,7 @@ const tr: MsStrings = {
   xpGained: (n) => `+${n} XP`,
   levelUp: (n) => `Seviye ${n}!`,
   newHat: "Hops'a yeni şapka!",
-  nextHat: (g) => `Sıradaki şapka: ${g}`,
+  nextHat: (g) => `Sıradaki ödül: ${g}`,
   share: "Paylaş",
   copied: "Kopyalandı!",
   shareText: (n, diff, time, score, streak) =>
@@ -546,7 +546,7 @@ const fr: MsStrings = {
   xpGained: (n) => `+${n} XP`,
   levelUp: (n) => `Niveau ${n} !`,
   newHat: "Nouveau chapeau pour Hops !",
-  nextHat: (g) => `Prochain chapeau : ${g}`,
+  nextHat: (g) => `Prochaine récompense : ${g}`,
   share: "Partager",
   copied: "Copié !",
   shareText: (n, diff, time, score, streak) =>
@@ -651,7 +651,7 @@ const de: MsStrings = {
   xpGained: (n) => `+${n} XP`,
   levelUp: (n) => `Level ${n}!`,
   newHat: "Neuer Hut für Hops!",
-  nextHat: (g) => `Nächster Hut: ${g}`,
+  nextHat: (g) => `Nächste Belohnung: ${g}`,
   share: "Teilen",
   copied: "Kopiert!",
   shareText: (n, diff, time, score, streak) =>
@@ -755,7 +755,7 @@ const pl: MsStrings = {
   xpGained: (n) => `+${n} XP`,
   levelUp: (n) => `Poziom ${n}!`,
   newHat: "Nowy dodatek dla Hopsa!",
-  nextHat: (g) => `Następny: ${g}`,
+  nextHat: (g) => `Następna nagroda: ${g}`,
   share: "Udostępnij",
   copied: "Skopiowano!",
   shareText: (n, diff, time, score, streak) =>
@@ -857,7 +857,7 @@ const it: MsStrings = {
   xpGained: (n) => `+${n} XP`,
   levelUp: (n) => `Livello ${n}!`,
   newHat: "Nuovo cappello per Hops!",
-  nextHat: (g) => `Prossimo cappello: ${g}`,
+  nextHat: (g) => `Prossimo premio: ${g}`,
   share: "Condividi",
   copied: "Copiato!",
   shareText: (n, diff, time, score, streak) =>

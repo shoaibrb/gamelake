@@ -2883,6 +2883,21 @@ export class LakeScene {
   }
 
   /** A burst of sparks at a spot on the course (game x, y and a height), in the given colours. */
+  /** Every ball plain white except yours (`mine`), which gets your look from Me → Rewards. */
+  skinBalls(mine: number, look: { color: string; glow?: string } | undefined) {
+    for (let i = 0; i < this.ballMeshes.length; i++) this.setBallSkin(i, i === mine ? look : { color: "#ffffff" });
+  }
+
+  /** A player's ball look (Me → Rewards, src/lib/rewards.ts BALL_LOOK): colour and an optional glow. */
+  setBallSkin(i: number, look: { color: string; glow?: string } | undefined) {
+    const bm = this.ballMeshes[i];
+    if (!bm || !look) return;
+    const mat = bm.ball.material as THREE.MeshStandardMaterial;
+    mat.color.set(look.color);
+    mat.emissive.set(look.glow ?? "#000000");
+    mat.emissiveIntensity = look.glow ? 0.9 : 1;
+  }
+
   burst(x: number, y: number, h: number, colors: string[], n = 16, speed = 2.6) {
     if (!this.fx) return;
     const c = new THREE.Color();

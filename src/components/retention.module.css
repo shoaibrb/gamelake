@@ -481,7 +481,7 @@
   flex: none;
   border-radius: 10px;
   overflow: hidden;
-  background: rgba(10, 31, 43, 0.15);
+  background: rgba(8, 13, 22, 0.15);
 }
 .stripNextCover img {
   display: block;
@@ -792,7 +792,7 @@
   gap: 10px;
   padding: 10px 10px 10px 14px;
   border-radius: 14px;
-  background: #16303b;
+  background: #1b2a3f;
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.08),
     0 12px 30px rgba(0, 0, 0, 0.4);
@@ -819,7 +819,7 @@
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: #1f3e4b;
+  background: #1f314b;
   font-size: 18px;
 }
 @media (max-width: 640px) {

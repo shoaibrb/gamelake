@@ -1158,7 +1158,7 @@
 /* every card on the lake (end cards, lobby, round summaries): calmer surface, no sticker look */
 .card {
   border-radius: 18px;
-  background: var(--card-bg, #16303b);
+  background: var(--card-bg, #1b2a3f);
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.08),
     0 24px 60px rgba(0, 0, 0, 0.45);
@@ -1215,7 +1215,7 @@
   align-items: flex-start;
   padding: 8px 12px;
   border-radius: 12px;
-  background: #0f2530;
+  background: #111b2a;
   min-width: 0;
 }
 .endGrid small {

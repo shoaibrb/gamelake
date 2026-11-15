@@ -58,7 +58,7 @@
   width: 38px;
   height: 38px;
   border-radius: var(--radius-full);
-  background: rgba(10, 31, 43, 0.14);
+  background: rgba(8, 13, 22, 0.14);
   font-size: 20px;
 }
 .link {
@@ -738,4 +738,9 @@
   transform: translateX(18px);
   background: var(--on-splash);
   opacity: 1;
+}
+/* emotes that unlock with levels (rewards, 15 Nov 2026) */
+.emoteLocked {
+  opacity: 0.45;
+  cursor: default;
 }

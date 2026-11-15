@@ -13,6 +13,7 @@ import {
   validCode,
   WAIT_FOR_PLAYER_S,
   LONG_WAIT_S,
+  EMOTE_LEVELS,
   type TableGame,
   type TableOptions,
   type TableView,
@@ -20,6 +21,9 @@ import {
 import type { TableApi } from "./useTable";
 import o from "./online.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
+import { FRAME_LOOK, parseFlair } from "@/lib/rewards";
+import { rewardsStrings } from "@/lib/rewardsStrings";
+import { retentionStrings } from "@/lib/retentionStrings";
 import { useOnline } from "@/lib/offline";
 import { offlineStrings } from "@/lib/offlineStrings";
 import { OfflineOnlineNotice } from "@/components/Offline";
@@ -524,6 +528,7 @@ export function OnlineBar({
   showTurn?: boolean;
 }) {
   const t = onlineStrings[locale];
+  const achNames = retentionStrings[locale].ach.items;
   const v = table.view;
   useTick(!!v && v.status === "playing", 500);
   /** The host's list of people to hand the role to is open. */
@@ -562,22 +567,27 @@ export function OnlineBar({
 
   const chip = (i: number) => {
     const p = v.seats[i];
+    // what the player wears (Me → Rewards): a ring of their frame round the seat disc, name colour and title
+    const fl = p && !p.bot ? parseFlair(p.hat) : null;
+    const look = fl ? FRAME_LOOK[fl.frame] : undefined;
+    const ring = look ? { boxShadow: `0 0 0 2px var(--surface-raised), 0 0 0 4px ${look.name}` } : undefined;
+    const title = fl && fl.title !== "none" ? (achNames[fl.title]?.[0] ?? "") : "";
     const active = showTurn && v.status === "playing" && v.turn === i;
     const right = two && i !== v.you;
     return (
       <div key={i} className={`${o.player} ${right ? o.right : ""} ${active ? o.active : ""}`}>
-        {!right && <span className={`${o.disc} ${p && !p.here && !p.bot ? o.gone : ""}`} style={{ background: colors[i % colors.length] }} aria-hidden="true" />}
+        {!right && <span className={`${o.disc} ${p && !p.here && !p.bot ? o.gone : ""}`} style={{ background: colors[i % colors.length], ...ring }} aria-hidden="true" />}
         {right && active && left !== null && <span className={`${o.clock} ${left <= 10 ? o.hurry : ""}`}>{t.secs(left)}</span>}
         <span className={o.who}>
           <span className={o.nameLine}>
-            <b>{i === v.you ? t.you : p?.bot ? t.hop : (p?.name ?? "…")}</b>
+            <b style={look ? { color: look.name } : undefined}>{i === v.you ? t.you : p?.bot ? t.hop : (p?.name ?? "…")}</b>
             {hostMatters && i === host && <span className={o.hostTag}>{t.host}</span>}
           </span>
-          <small>{p?.bot ? <HopsBadge size={14} /> : `Lv ${p?.level ?? 1}`}</small>
+          <small>{p?.bot ? <HopsBadge size={14} /> : title ? `${title} · Lv ${p?.level ?? 1}` : `Lv ${p?.level ?? 1}`}</small>
         </span>
         {!right && active && left !== null && <span className={`${o.clock} ${left <= 10 ? o.hurry : ""}`}>{t.secs(left)}</span>}
         {two && !right && null}
-        {right && <span className={`${o.disc} ${p && !p.here && !p.bot ? o.gone : ""}`} style={{ background: colors[i % colors.length] }} aria-hidden="true" />}
+        {right && <span className={`${o.disc} ${p && !p.here && !p.bot ? o.gone : ""}`} style={{ background: colors[i % colors.length], ...ring }} aria-hidden="true" />}
         {!two && <span className={o.chipScore}>{v.score[i]}</span>}
       </div>
     );
@@ -639,11 +649,23 @@ export function OnlineBar({
         </div>
       )}
       <div className={o.emotes} role="group" aria-label="Emotes">
-        {t.emotes.map((e, i) => (
-          <button key={i} type="button" className={o.emote} onClick={() => table.send({ t: "emote", id: i })}>
-            {e}
-          </button>
-        ))}
+        {t.emotes.map((e, i) => {
+          // the last few unlock with levels (Me → Rewards); the table checks the level too
+          const need = EMOTE_LEVELS[i] ?? 0;
+          const locked = (v.seats[v.you]?.level ?? 1) < need;
+          return (
+            <button
+              key={i}
+              type="button"
+              className={`${o.emote} ${locked ? o.emoteLocked : ""}`}
+              disabled={locked}
+              title={locked ? rewardsStrings[locale].level(need) : undefined}
+              onClick={() => table.send({ t: "emote", id: i })}
+            >
+              {locked ? `🔒 ${e.split(" ")[0]} · ${need}` : e}
+            </button>
+          );
+        })}
       </div>
       <button type="button" className={o.leave} onClick={table.leave}>
         {t.leave}

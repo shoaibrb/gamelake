@@ -2171,7 +2171,7 @@ function LookPart({ gameId, tag, hasLogo, v, onSaved }: { gameId: string; tag: s
         label="Second table colour (optional)"
         hint="The board fades from the table colour into this one. Left empty, the table is one flat colour."
         value={to}
-        fallback={tableFrom ?? "#16303b"}
+        fallback={tableFrom ?? "#1b2a3f"}
         onChange={setTo}
       />
       {tableFrom && (

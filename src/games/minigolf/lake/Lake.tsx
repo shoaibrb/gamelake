@@ -1,5 +1,6 @@
 "use client";
 
+import { myBall } from "./myBall";
 import {
   useCallback,
   useEffect,
@@ -519,6 +520,7 @@ export function Lake({
         const t0 = performance.now();
         scn.current = new LakeScene(canvas.current, COURSE, { low, theme: COURSES[CID].theme });
         scn.current.setCourse(COURSE);
+        scn.current.skinBalls(0, myBall());
         (window as unknown as { __lakeBuildMs?: number }).__lakeBuildMs =
           Math.round(performance.now() - t0);
         loadHole(true);

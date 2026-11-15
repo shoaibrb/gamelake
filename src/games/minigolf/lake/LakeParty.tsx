@@ -1,5 +1,6 @@
 "use client";
 
+import { myBall as myBallLook } from "./myBall";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../../cards/useTableSize";
@@ -204,6 +205,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
     const gg = g.current;
     gg.liveRound = view.round;
     gg.seat = view.you;
+    scn.current?.skinBalls(view.you, myBallLook());
     gg.names = view.seats.map((st) => (st ? (st.bot ? "Hops" : st.name) : "Hops"));
     gg.hats = view.seats.map((st) => (st && !st.bot ? st.hat : "none"));
     gg.buf = [];
@@ -230,6 +232,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
       if (gg.kind === "online") table.leave();
       gg.kind = "hops";
       setKind("hops");
+      scn.current?.skinBalls(0, myBallLook());
       const n = 4;
       gg.seat = 0;
       gg.names = ["", ...BOT_NAMES.slice(0, n - 1)];
@@ -266,6 +269,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
         const low = (navigator.hardwareConcurrency ?? 8) <= 3;
         PCID = start === "online" ? "lily" : course;
         scn.current = new LakeScene(canvas.current, crs(), { low, theme: COURSES[PCID].theme });
+        scn.current.skinBalls(g.current.seat, myBallLook());
         setReady(true);
       } catch {
         setNo3d(true);
@@ -543,6 +547,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
         sc.dispose();
         const low = (navigator.hardwareConcurrency ?? 8) <= 3;
         scn.current = new LakeScene(canvas.current, crs(), { low, theme: COURSES[PCID].theme });
+        scn.current.skinBalls(gg.seat, myBallLook());
         scn.current.setSize(gg.w, gg.h, window.devicePixelRatio || 1);
         setShown(PCID);
         gg.holeAt = -1;

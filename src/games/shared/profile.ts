@@ -7,11 +7,15 @@ import { afterGame, pushProfileSoon } from "@/lib/account";
 import { games } from "@/lib/games";
 import { ACH_EVENT, unlockAchievements, type AchCtx } from "./achievements";
 import { levelFromXp, xpForLevel } from "./level";
+import { applyCardBack, cleanEquip, levelTrack, type Equipped, type RewardKind } from "@/lib/rewards";
+import { rewardsStrings } from "@/lib/rewardsStrings";
+import type { Locale } from "@/lib/i18n";
 import { DAILY_IDS, absorbLegacy, countsAsDaily, markDaily, splitDifficulty, todayKey } from "./dailies";
 
 export { levelFromXp, xpForLevel };
 
-export type Hat = "none" | "party" | "shades" | "crown" | "snorkel" | "wizard";
+/** Hops' hats. Since 15 Nov 2026 players no longer earn them: Hops wears the party hat when you win and a seasonal one (seasonHat.ts). */
+export type Hat = "none" | "party" | "shades" | "crown" | "snorkel" | "wizard" | "santa";
 
 export type Profile = {
   /** Stable anonymous ID for this device, so progress can be attached to an account later. */
@@ -41,6 +45,8 @@ export type Profile = {
   counts: Record<string, number>;
   /** Unlocked achievements: id → day key. */
   ach: Record<string, string>;
+  /** Rewards you wear (src/lib/rewards.ts); what you own comes from your level and badges. */
+  eq?: Partial<Equipped>;
 };
 
 const KEY = "gl-profile";
@@ -155,6 +161,22 @@ export function saveProfile(p: Profile) {
 }
 
 
+export const REWARDS_EVENT = "gl-rewards";
+
+/** What this profile wears, limited to what it owns. */
+export const equippedOf = (p: Profile): Equipped => cleanEquip(p.eq, { level: levelFromXp(p.xp).level, ach: p.ach });
+
+/** Put on a reward (Me → Rewards, the end card's "Use it now"). Returns the updated profile. */
+export function equip(kind: RewardKind, id: string): Profile {
+  const p = loadProfile();
+  p.eq = { ...equippedOf(p), [kind]: id };
+  p.eq = equippedOf(p);
+  saveProfile(p);
+  if (kind === "back") applyCardBack(p.eq.back ?? "classic");
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent(REWARDS_EVENT));
+  return p;
+}
+
 type GoalKind = "wins" | "daily" | "level";
 
 /** Milestone wording per language; {n}/{of} are filled in. */
@@ -201,12 +223,16 @@ const togetherText: Record<string, (n: number, of: number) => string> = {
   pl: (n, of) => (of === 1 ? "Skończcie razem pierwszą grę" : `Rozegrajcie razem gry: ${of} (${n}/${of})`),
 };
 
+/**
+ * The end cards' "next" line (was the next hat; since 15 Nov 2026 the next reward that comes with a level):
+ * "Ruby Crest (Level 5)". The `together` flag is kept for old callers.
+ */
 export function nextHatGoal(p: Profile, locale = "en", together = false): string | null {
-  const r = hatRules.find((x) => !p.hats.includes(x.hat));
-  if (!r) return null;
-  const [kind, n, of] = r.goal(p);
-  if (together && kind === "wins") return (togetherText[locale] ?? togetherText.en)(n, of);
-  return (goalText[locale] ?? goalText.en)[kind](n, of);
+  void together;
+  const r = levelTrack(levelFromXp(p.xp).level, 1)[0];
+  if (!r || !("level" in r.unlock)) return null;
+  const t = rewardsStrings[(locale in rewardsStrings ? locale : "en") as Locale];
+  return `${t.names[r.id] ?? r.id} (${t.level(r.unlock.level)})`;
 }
 
 export type GameResult = {
@@ -268,8 +294,8 @@ export function recordGame(p: Profile, r: GameResult): { xpGained: number; newHa
   }
   // the shared daily record and streak (one-attempt dailies count even when lost)
   if (r.daily && countsAsDaily(game, r.won)) markDaily(p, game, r.daily, categoryOf(game));
-  const newHats = unlockHats(p);
-  if (newHats.length && p.hat === "none") p.hat = newHats[0];
+  // hats aren't earned any more (15 Nov 2026, rewards instead): the end cards' hat news stays empty
+  const newHats: Hat[] = [];
   const newAchievements = checkAchievements(p);
   saveProfile(p);
   afterGame(r.difficulty, r);
@@ -280,7 +306,6 @@ export function recordGame(p: Profile, r: GameResult): { xpGained: number; newHa
 export function loadProfileForDailies(): Profile {
   const p = loadProfile();
   if (absorbLegacy(p, categoryOf)) {
-    unlockHats(p);
     checkAchievements(p);
     saveProfile(p);
   }

@@ -13,6 +13,7 @@ import {
   COUNTDOWN_S,
   defaultOptions,
   EMOTES,
+  EMOTE_LEVELS,
   isTableGame,
   metaOf,
   TURN_S,
@@ -579,6 +580,8 @@ export class Table extends DurableObject<Env> {
       case "emote": {
         const id = Math.floor(Number(m.id));
         if (!(id >= 0 && id < EMOTES)) return;
+        // the last emotes unlock with levels (rewards)
+        if ((s.seats[seat]?.level ?? 1) < (EMOTE_LEVELS[id] ?? 0)) return;
         const uid = this.ctx.getTags(ws)[0];
         if (Date.now() - (this.lastEmote.get(uid) ?? 0) < 1500) return;
         this.lastEmote.set(uid, Date.now());

@@ -16,7 +16,7 @@ const en: LegalSet = {
       {
         heading: "Meet Hops",
         body: [
-          "Hops is the turtle who lives on the lake. He cheers you on, sweats when you're near a pufferfish, plays against you in board games, and collects hats as you level up.",
+          "Hops is the turtle who lives on the lake. He cheers you on, sweats when you're near a pufferfish, plays against you in board games, and dresses up for the holidays.",
         ],
       },
       {
@@ -60,16 +60,16 @@ const en: LegalSet = {
       {
         heading: "What is stored on your device",
         body: [
-          "To make the games work, we keep a few things in your browser's local storage: your game progress and saved games, settings such as sound, your level, XP and Hops' hats, and, once you've finished a game, a random session key that links this device to your guest player or account.",
+          "To make the games work, we keep a few things in your browser's local storage: your game progress and saved games, settings such as sound, your level, XP and the rewards you use, and, once you've finished a game, a random session key that links this device to your guest player or account.",
           "This stays on your device. You can remove it at any time by clearing this site's data in your browser.",
         ],
       },
       {
         heading: "What is stored on our servers",
         body: [
-          "Player profile: a random player ID, your nickname (a random one like \"Ripple902\" until you change it), your level, chosen hat and game progress, so it can be restored on another device. We also keep an approximate country (a two-letter code from Cloudflare, never your IP address or city), shown to our team next to your profile.",
+          "Player profile: a random player ID, your nickname (a random one like \"Ripple902\" until you change it), your level, the rewards you use and game progress, so it can be restored on another device. We also keep an approximate country (a two-letter code from Cloudflare, never your IP address or city), shown to our team next to your profile.",
           "Account (only if you create one): your username and a securely hashed password. We never store your password itself, and we don't ask for an email address.",
-          "Scores: the game, mode, score, whether you won and when you played, so leaderboards and your history work. Your nickname, hat and level are shown publicly on leaderboards.",
+          "Scores: the game, mode, score, whether you won and when you played, so leaderboards and your history work. Your nickname, level, frame and title are shown publicly on leaderboards.",
           "Anonymous usage counts: each day we count how many times pages are opened and games are started and finished, by language and type of device (phone, tablet or desktop). These counts are not linked to you, your device or your IP address. To tell visitors apart from page views, each visit also gets a daily visitor code: a one-way code made from your IP address and browser type mixed with a random key that changes every day and is then deleted. We never store the IP address; the code can't be traced back to you, is different every day and is deleted after 35 days.",
           "Security records: to stop people guessing passwords or flooding the site, we briefly record the IP address used for sign-in, sign-up and guest-creation attempts. These records are deleted after 24 hours.",
         ],

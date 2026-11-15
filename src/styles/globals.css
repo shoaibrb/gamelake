@@ -1,21 +1,21 @@
 /* GameLake brand tokens — see the GameLake design system. Lake (dark) is the default theme. */
 :root {
-  /* the calm evening palette (Nov 2026): softer slate-teal grounds, lime kept for the one main action */
-  --surface: #0c1b22;
-  --surface-raised: #142c37;
-  --surface-sunken: #0a161c;
-  --line: #1f3a45;
-  --ink: #e9efec;
-  --ink-muted: #9fb3af;
+  /* navy night palette (Shoaib, 15 Nov 2026, from the rewards mockup): deep navy grounds, lime kept for the one main action */
+  --surface: #0d1420;
+  --surface-raised: #152031;
+  --surface-sunken: #0a0f19;
+  --line: #26364d;
+  --ink: #eef3fa;
+  --ink-muted: #8fa1b8;
   --splash: #c8f53b;
-  --on-splash: #0a1f2b;
+  --on-splash: #0f1826;
   --splash-text: #c8f53b;
   --splash-press: #7fa200;
   --ripple: #1fd1c1;
-  --on-ripple: #0a1f2b;
+  --on-ripple: #0f1826;
   --buoy: #ff6b2c;
-  --on-buoy: #0a1f2b;
-  --deep: #1d5470;
+  --on-buoy: #0f1826;
+  --deep: #294164;
   --ink-on-deep: #eef6ee;
 
   --font-display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
@@ -233,7 +233,7 @@ html.gl-full [data-gl-frame] > :first-child > [data-player-tools] > button {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: #183340;
+  background: #1a283e;
 }
 /* sound and music: under the game, and in full screen (wider screens) a copy at the end of the top row */
 [data-bar-audio] {
@@ -254,7 +254,7 @@ html.gl-full [data-gl-frame] > :first-child > [data-player-tools] > button {
     width: 36px;
     height: 36px;
     border-radius: 10px;
-    background: #183340;
+    background: #1a283e;
   }
   html.gl-full [data-gl-frame] [data-foot-audio] {
     display: none;
@@ -302,13 +302,23 @@ html.gl-full [data-gl-frame] > :first-child:not(:has(> [data-player-tools]:not(:
 /* ---- Embedded games (/embed/…) ----
    Set before first paint by the embed page's inline script. Light theme swaps the lake tokens;
    the background option paints (or clears) the page around the game. */
+/* Embeds keep the old lake colours until Shoaib decides (navy site look, 15 Nov 2026) */
+html[data-embed]:not([data-embed-theme="light"]) {
+  --surface: #0c1b22;
+  --surface-raised: #142c37;
+  --surface-sunken: #0a161c;
+  --line: #1f3a45;
+  --ink: #e9efec;
+  --ink-muted: #9fb3af;
+  --deep: #1d5470;
+}
 html[data-embed-theme="light"] {
   --surface: #f3f7f2;
   --surface-raised: #ffffff;
   --surface-sunken: #e1ebe7;
   --line: #c6d7da;
-  --ink: #0a1f2b;
-  --ink-muted: #4a6670;
+  --ink: #0f1826;
+  --ink-muted: #4a5970;
   --splash-text: #4c6a00;
   --card-pop: 0 6px 0 #c9d8d3;
   color-scheme: light;
@@ -360,7 +370,7 @@ html[data-app] [data-app-hide] {
   transform: translateX(-50%);
   padding: 5px 9px;
   border-radius: 8px;
-  background: #0a161c;
+  background: #0a0f19;
   color: #fff;
   font: 700 12.5px/1.2 var(--font-sans);
   white-space: nowrap;

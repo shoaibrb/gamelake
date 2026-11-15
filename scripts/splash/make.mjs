@@ -21,14 +21,14 @@ const page = (w, h) => {
   const f = Math.min(w / 390, 1.7); // everything is drawn for a 390-wide phone, then scaled
   return `<!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:B;font-weight:800;src:url(data:font/woff2;base64,${font}) format("woff2")}
-*{box-sizing:border-box}html,body{margin:0;width:${w}px;height:${h}px;background:#0A1F2B;overflow:hidden}
-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${20 * f}px;color:#EEF6EE;font-family:B,system-ui,sans-serif;position:relative}
+*{box-sizing:border-box}html,body{margin:0;width:${w}px;height:${h}px;background:#0D1420;overflow:hidden}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${20 * f}px;color:#EEF3FA;font-family:B,system-ui,sans-serif;position:relative}
 svg{position:absolute;left:0;bottom:0;width:${w}px;height:${300 * f}px}
 img{width:${120 * f}px;height:${120 * f}px;border-radius:${30 * f}px;box-shadow:0 ${8 * f}px 0 #7FA200}
 .n{font-weight:800;font-size:${44 * f}px;line-height:1;letter-spacing:-0.03em}
-.t{font-weight:800;font-size:${16 * f}px;line-height:1.5;color:#9DB7BF;letter-spacing:0.01em}
+.t{font-weight:800;font-size:${16 * f}px;line-height:1.5;color:#8FA1B8;letter-spacing:0.01em}
 </style>
-<svg viewBox="0 0 390 300" preserveAspectRatio="none" fill="none"><g stroke="#1E4456" stroke-width="2">
+<svg viewBox="0 0 390 300" preserveAspectRatio="none" fill="none"><g stroke="#223552" stroke-width="2">
 <path d="M-10 120 C60 80 130 160 195 120 S330 80 400 120"/><path d="M-10 170 C60 130 130 210 195 170 S330 130 400 170" opacity=".7"/><path d="M-10 220 C60 180 130 260 195 220 S330 180 400 220" opacity=".45"/></g></svg>
 <img src="${logo}" alt=""><div class="n">gamelake</div><div class="t">Come play by the lake.</div>`;
 };
