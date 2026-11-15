@@ -102,6 +102,7 @@ export class Table extends DurableObject<Env> {
   private lastEmote = new Map<string, number>();
   /** Live games: the game clock, running while a round is on. */
   private liveTimer: ReturnType<typeof setInterval> | null = null;
+  private lastLiveStep = 0;
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -191,6 +192,7 @@ export class Table extends DurableObject<Env> {
   private liveStep(s: State) {
     const plug = this.livePlugin(s);
     const now = Date.now();
+    this.lastLiveStep = now;
     const changed = plug.tick(s.g, now, rand, this.ctxOf(s));
     for (const ws of this.ctx.getWebSockets()) {
       const seat = s.seats.findIndex((p) => p?.uid === this.ctx.getTags(ws)[0]);
@@ -484,8 +486,9 @@ export class Table extends DurableObject<Env> {
         const plug = this.livePlugin(s);
         const reply = plug.input(s.g, seat, m.d, Date.now());
         if (reply) send({ t: "live", d: reply });
-        // a game without a clock answers everyone at once
+        // a game without a clock answers everyone at once; a clocked one may answer a press straight away
         if (!plug.hz) this.liveStep(s);
+        else if (plug.instant && Date.now() - this.lastLiveStep >= plug.instant) this.liveStep(s);
         return;
       }
       case "move": {

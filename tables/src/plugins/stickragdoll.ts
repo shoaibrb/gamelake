@@ -5,6 +5,7 @@ import type { LivePlugin } from "./types";
 export const stickragdoll: LivePlugin<LiveMatch> = {
   kind: "live",
   hz: LIVE_HZ,
+  instant: 6,
   init: (_n, rand, _round, now, ctx) =>
     liveInit(now, Math.floor(rand() * 2147483646) + 1, isLiveStage(ctx?.options.stage) ? ctx.options.stage : "street", ctx?.options.weapons !== "off"),
   input: (s, seat, d) => liveInput(s, seat, d),
