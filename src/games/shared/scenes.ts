@@ -538,6 +538,29 @@ export const SCENES: Record<string, Scene> = {
       ["bingoball", 96, 94, 90, 20],
     ],
   },
+  /* Christmas Solitaire / Christmas Mahjong pages: pine felt and a deep red cloth, snow in the corners */
+  "solitaire-christmas": {
+    c: ["#1d5a3f", "#133f2d", "#0b291e"],
+    tex: "weave",
+    rim: ["#3a1a12", 10],
+    blobs: [[50, -8, 360, "rgba(255, 211, 107, 0.12)"], [92, 100, 260, "rgba(233, 75, 75, 0.1)"]],
+    a: 0.08,
+    marks: [
+      ["snow", 4, 6, 90, -10],
+      ["snow", 96, 6, 70, 14],
+      ["snow", 4, 94, 70, 10],
+      ["snow", 96, 94, 100, -14],
+    ],
+  },
+  "mahjong-christmas": {
+    c: ["#5c1622", "#3f0f18", "#290a10"],
+    blobs: [[50, -8, 380, "rgba(255, 211, 107, 0.14)"], [10, 100, 260, "rgba(46, 154, 99, 0.12)"]],
+    a: 0.08,
+    marks: [
+      ["snow", 4, 6, 90, -10],
+      ["snow", 96, 94, 110, 20],
+    ],
+  },
   xmasquiz: {
     c: ["#16352d", "#11282a", "#0c1f24"],
     blobs: [[50, -8, 360, "rgba(233, 75, 75, 0.12)"], [90, 100, 280, "rgba(255, 211, 107, 0.07)"]],

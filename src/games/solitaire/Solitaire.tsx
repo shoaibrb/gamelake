@@ -39,6 +39,7 @@ import {
 import seeds from "./seeds.json";
 import { solStrings, type SolStrings } from "./strings";
 import s from "./solitaire.module.css";
+import cs from "../cards/cards.module.css";
 import { takeDailyLink } from "../shared/dailies";
 
 type Mode = "easy" | "medium" | "hard" | "daily";
@@ -132,9 +133,10 @@ function pickSeed(mode: Mode): number {
  * `turn3`: the "Klondike Solitaire Turn 3" page. Only the draw-3 deals (Medium and Hard), with its
  * own saved game so a draw-1 game from the main page never opens here (and the other way round).
  */
-export function Solitaire({ locale, turn3 = false }: { locale: Locale; turn3?: boolean }) {
+/** `xmas`: the Christmas Solitaire page (pine felt, Christmas card backs, own save, no Daily). */
+export function Solitaire({ locale, turn3 = false, xmas = false }: { locale: Locale; turn3?: boolean; xmas?: boolean }) {
   const c = chrome(locale);
-  const SAVE = turn3 ? "gl-sol-save-t3" : SAVE_MAIN;
+  const SAVE = turn3 ? "gl-sol-save-t3" : xmas ? "gl-sol-save-xmas" : SAVE_MAIN;
   const t = solStrings[locale];
   const [mode, setMode] = useState<Mode>("easy");
   const [seed, setSeed] = useState(0);
@@ -198,7 +200,7 @@ export function Solitaire({ locale, turn3 = false }: { locale: Locale; turn3?: b
       p.dailyLast === todayKey() && !!store(`gl-sol-daily-${todayKey()}`),
     );
     const sv = store<Save>(SAVE);
-    const deep = turn3 ? false : takeDailyLink();
+    const deep = turn3 || xmas ? false : takeDailyLink();
     if (turn3) {
       if (sv && (sv.mode === "medium" || sv.mode === "hard")) {
         setMode(sv.mode);
@@ -576,13 +578,14 @@ export function Solitaire({ locale, turn3 = false }: { locale: Locale; turn3?: b
         { id: "easy", label: c.easy },
         { id: "medium", label: c.medium },
         { id: "hard", label: c.hard },
-        { id: "daily", label: c.daily, daily: true, done: dailyDone },
+        ...(xmas ? [] : [{ id: "daily", label: c.daily, daily: true, done: dailyDone }]),
       ];
 
   return (
     <GameShell
       locale={locale}
       scene="solitaire"
+      sceneGame={xmas ? "solitaire-christmas" : undefined}
       modes={modes}
       mode={mode}
       onMode={(m) => begin(m as Mode)}
@@ -652,7 +655,7 @@ export function Solitaire({ locale, turn3 = false }: { locale: Locale; turn3?: b
             onTap={onTap}
             onDrop={onDrop}
             hint={hintCards}
-           
+            className={xmas ? cs.xmasBacks : undefined}
             ariaLabel="Solitaire"
           />
         )}

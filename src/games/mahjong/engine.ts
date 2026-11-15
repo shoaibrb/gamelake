@@ -39,6 +39,27 @@ export const LAYOUTS: Record<Difficulty, Slot[]> = {
   ],
 };
 
+/** Rows centred in an 8-wide board, one width per row from `y0` down: the Christmas tree layouts. */
+function rows(z: number, y0: number, widths: number[]): Slot[] {
+  return widths.flatMap((w, i) => rect(z, (8 - w) / 2, y0 + i, w, 1));
+}
+
+/** Christmas Mahjong: the tiles stacked as a Christmas tree (layers get narrower towards the top). */
+export const XMAS_LAYOUTS: Record<Difficulty, Slot[]> = {
+  // 42 + 18 + 4 = 64
+  easy: [...rows(0, 0, [2, 4, 4, 6, 6, 8, 8, 2, 2]), ...rows(1, 1, [2, 2, 4, 4, 6]), ...rows(2, 3, [2, 2])],
+  // 50 + 24 + 8 + 2 = 84
+  medium: [...rows(0, 0, [2, 4, 4, 6, 6, 8, 8, 8, 2, 2]), ...rows(1, 1, [2, 2, 4, 4, 6, 6]), ...rows(2, 3, [2, 2, 4]), ...rows(3, 4, [2])],
+  // 56 + 34 + 16 + 6 + 2 = 114 slots over 5 layers (112 tiles after the even trim)
+  hard: [
+    ...rows(0, 0, [2, 4, 6, 6, 8, 8, 8, 8, 2, 2]),
+    ...rows(1, 1, [2, 4, 4, 6, 6, 6, 6]),
+    ...rows(2, 2, [2, 2, 4, 4, 4]),
+    ...rows(3, 3, [2, 2, 2]),
+    ...rows(4, 4, [2]),
+  ],
+};
+
 const at = (slots: Slot[], alive: boolean[]) => {
   const m = new Map<string, number>();
   slots.forEach((s, i) => alive[i] && m.set(`${s.x},${s.y},${s.z}`, i));
@@ -101,8 +122,7 @@ function fillSolvable(
   return kinds;
 }
 
-export function deal(d: Difficulty, seed: number): State {
-  const slots = LAYOUTS[d];
+export function deal(d: Difficulty, seed: number, slots: Slot[] = LAYOUTS[d]): State {
   const rand = mulberry32(seed);
   for (let tries = 0; tries < 50; tries++) {
     const kinds = fillSolvable(

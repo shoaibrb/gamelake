@@ -4407,6 +4407,48 @@ function bingoCallerN() {
   return o;
 }
 
+/* ---------- Christmas Solitaire (variant page): three cards fanned on pine felt, the gift-wrapped back, holly ---------- */
+function solitaireXmasN() {
+  let o = bgFill("#1E5A45", "#0A2A24", { light: "#FFE7A8", lo: 0.26, lx: 50, ly: 20, vig: 0.34 }) + CSHADOW;
+  const r = rng(2412);
+  for (let i = 0; i < 40; i++) o += `<circle cx="${f(r() * 400)}" cy="${f(r() * 400)}" r="${f(1 + r() * 2.2)}" fill="#fff" opacity="${f(0.2 + r() * 0.5)}"/>`;
+  // the Christmas card back, tilted behind
+  const bx = 70, by = 96, bw = 120, bh = 168;
+  o += `<g transform="rotate(-18 ${bx + bw / 2} ${by + bh / 2})"><rect x="${bx + 3}" y="${by + 7}" width="${bw}" height="${bh}" rx="12" fill="#000" opacity=".35" filter="url(#cshadow)"/>` +
+    `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="12" fill="#FFF8EA"/><rect x="${bx + 8}" y="${by + 8}" width="${bw - 16}" height="${bh - 16}" rx="8" fill="#C72F3E"/>` +
+    `<rect x="${bx + bw / 2 - 6}" y="${by + 8}" width="12" height="${bh - 16}" fill="#FFD36B"/><rect x="${bx + 8}" y="${by + bh / 2 - 6}" width="${bw - 16}" height="12" fill="#FFD36B"/>` +
+    `<circle cx="${bx + bw / 2}" cy="${by + bh / 2}" r="20" fill="#2E9A63" stroke="#FFF8EA" stroke-width="3"/>` +
+    `<path d="M${bx + bw / 2} ${by + bh / 2 - 12} l3.6 8 8.6 .4 -6.6 5.6 2.2 8.4 -7.8-4.6 -7.8 4.6 2.2-8.4 -6.6-5.6 8.6-.4z" fill="#FFD36B"/></g>`;
+  o += cardR(150, 110, 120, 168, "Ah", -4) + cardR(212, 128, 120, 168, "Ks", 12);
+  o += `<g transform="translate(330 330) rotate(160)"><path d="M0 0c-18-6-30 4-34 16 10-2 18 2 22 10 4-12 10-20 12-26z" fill="#2E8B57"/><path d="M0 0c18-6 30 4 34 16-10-2-18 2-22 10-4-12-10-20-12-26z" fill="#247548"/><circle cx="-4" cy="4" r="7" fill="#E23B4B"/><circle cx="6" cy="6" r="7" fill="#C72F3E"/></g>`;
+  o += sparkle(56, 60, 10, "#FFD36B") + sparkle(350, 70, 8, "#FFF6C8", 0.9) + sparkle(44, 340, 7, "#FFFFFF", 0.8);
+  return o;
+}
+
+/* ---------- Christmas Mahjong (variant page): tiles stacked as a Christmas tree with a gold star on top ---------- */
+function mahjongXmasN() {
+  let o = bgFill("#8A1F2C", "#2A0A10", { light: "#FFD9A0", lo: 0.32, lx: 50, ly: 20, vig: 0.36 });
+  const r = rng(1225);
+  for (let i = 0; i < 44; i++) o += `<circle cx="${f(r() * 400)}" cy="${f(r() * 400)}" r="${f(1 + r() * 2.2)}" fill="#fff" opacity="${f(0.2 + r() * 0.5)}"/>`;
+  const w = 46, h = 60, g = 4;
+  const faces = [{ n: 1, i: "leaf" }, { n: 3, i: "lotus" }, { n: 2, i: "leaf" }, { wind: 1 }, { n: 5, i: "fish" }, { n: 7, i: "lotus" }, { flake: 1 }, { n: 4, i: "leaf" }, { n: 9, i: "fish" }, { n: 6, i: "lotus" }];
+  o += ssh(200, 372, 130, 12, 0.5, 10);
+  let k = 0;
+  const rowsW = [1, 2, 3, 4];
+  rowsW.forEach((n, ri) => {
+    const y = 96 + ri * (h - 6);
+    const x0 = 200 - (n * w + (n - 1) * g) / 2 - 3;
+    for (let c = 0; c < n; c++) o += mjTile(x0 + c * (w + g), y, w, h, faces[k++ % faces.length]);
+  });
+  // trunk tiles
+  o += mjTile(200 - w / 2 - 3, 96 + 4 * (h - 6), w, h, { n: 8, i: "fish" });
+  // the star on top
+  o += glowAt(200, 70, 50, "#FFD36B", 0.55, 16);
+  o += `<path d="M200 36 L210 60 L236 62 L216 79 L222 104 L200 90 L178 104 L184 79 L164 62 L190 60Z" fill="#FFD36B" stroke="#FFF3C4" stroke-width="3" stroke-linejoin="round"/>`;
+  o += sparkle(60, 70, 10, "#FFD36B") + sparkle(340, 110, 8, "#FFF6C8", 0.9) + sparkle(330, 320, 7, "#FFFFFF", 0.8);
+  return o;
+}
+
 /* ---------- Christmas Bingo (variant page): the bingo card in Christmas colours, a red ball, snowflake free space ---------- */
 function bingoXmasN() {
   let o = bgFill("#1E5A45", "#0A2A24", { light: "#FFE7A8", lo: 0.24, lx: 60, ly: 24, vig: 0.36 });
@@ -5043,6 +5085,8 @@ const COVERS = {
   "xmasquiz-movies": xmasMoviesN,
   "xmasquiz-riddles": xmasRiddlesN,
   "bingo-caller": bingoCallerN,
+  "solitaire-christmas": solitaireXmasN,
+  "mahjong-christmas": mahjongXmasN,
   rivercrossing,
   ...(window.COUPLE_COVERS || {}),
 };

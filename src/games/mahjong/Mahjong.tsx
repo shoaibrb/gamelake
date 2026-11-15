@@ -38,6 +38,7 @@ import {
   teach,
   type Difficulty,
   type State,
+  XMAS_LAYOUTS,
 } from "./engine";
 import { mjStrings } from "./strings";
 import { TileFace, tileName } from "./Tile";
@@ -52,7 +53,8 @@ const PAR: Record<Mode, number> = {
   hard: 380,
   daily: 260,
 };
-const SAVE = "gl-mj-save";
+const SAVE_MAIN = "gl-mj-save";
+const SAVE_XMAS = "gl-mj-save-xmas";
 
 type Save = {
   mode: Mode;
@@ -80,7 +82,9 @@ function store<T>(k: string, v?: T | null): T | null {
   return null;
 }
 
-export function Mahjong({ locale }: { locale: Locale }) {
+/** `xmas`: the Christmas Mahjong page (tiles stacked as a Christmas tree, red cloth, own save, no Daily). */
+export function Mahjong({ locale, xmas = false }: { locale: Locale; xmas?: boolean }) {
+  const SAVE = xmas ? SAVE_XMAS : SAVE_MAIN;
   const c = chrome(locale);
   const t = mjStrings[locale];
   const [mode, setMode] = useState<Mode>("easy");
@@ -122,7 +126,7 @@ export function Mahjong({ locale }: { locale: Locale }) {
           : Math.floor(Math.random() * 2 ** 31);
       day.current = m === "daily" ? todayKey() : null;
       setMode(m);
-      setState(deal(d, seed));
+      setState(deal(d, seed, xmas ? XMAS_LAYOUTS[d] : undefined));
       setHistory([]);
       setSel(null);
       setHintPair(null);
@@ -135,7 +139,7 @@ export function Mahjong({ locale }: { locale: Locale }) {
       setEnd(null);
       say("idle", m === "daily" ? c.dailyTitle(dailyNumber()) : t.hop.start);
     },
-    [c, t.hop.start, say],
+    [c, t.hop.start, say, xmas],
   );
 
   useEffect(() => {
@@ -143,7 +147,7 @@ export function Mahjong({ locale }: { locale: Locale }) {
     setProfile(p);
     setDailyDone(!!store(`gl-mj-daily-${todayKey()}`));
     const sv = store<Save>(SAVE);
-    const deep = takeDailyLink();
+    const deep = xmas ? false : takeDailyLink();
     if (sv && (!deep || sv.mode === "daily") && (sv.mode !== "daily" || sv.day === todayKey())) {
       setMode(sv.mode);
       day.current = sv.day;
@@ -398,13 +402,14 @@ export function Mahjong({ locale }: { locale: Locale }) {
     { id: "easy", label: c.easy },
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
-    { id: "daily", label: c.daily, daily: true, done: dailyDone },
+    ...(xmas ? [] : [{ id: "daily", label: c.daily, daily: true, done: dailyDone }]),
   ];
 
   return (
     <GameShell
       locale={locale}
       scene="mahjong"
+      sceneGame={xmas ? "mahjong-christmas" : undefined}
       modes={modes}
       mode={mode}
       onMode={(m) => begin(m as Mode)}
@@ -453,7 +458,7 @@ export function Mahjong({ locale }: { locale: Locale }) {
         </div>
       }
     >
-      <div ref={wrap} className={s.wrap}>
+      <div ref={wrap} className={`${s.wrap} ${xmas ? s.xmas : ""}`}>
         {size.w > 0 && (
           <div
             className={s.board}
@@ -470,6 +475,12 @@ export function Mahjong({ locale }: { locale: Locale }) {
           >
             {/* the sponsor's logo sits under the tiles and shows as the middle clears */}
             <SponsorBoardMark locale={locale} size={0.5} opacity={0.55} />
+            {xmas && (
+              // the star on top of the tree (picture only)
+              <svg className={s.treeStar} viewBox="0 0 40 40" aria-hidden="true" style={{ width: geo.tw * 1.3, left: geo.width / 2 - geo.tw * 0.65 - geo.dz * 2, top: -geo.tw * 1.05 }}>
+                <path d="M20 2 L25 14 L38 15 L28 24 L31 37 L20 30 L9 37 L12 24 L2 15 L15 14Z" fill="#FFD36B" stroke="#FFF3C4" strokeWidth="2" strokeLinejoin="round" />
+              </svg>
+            )}
             {state.slots.map((p, i) => {
               const k = state.kinds[i];
               const gone = k === null;

@@ -43,7 +43,9 @@ export type VariantId =
   | "bingo-christmas"
   | "bingo-caller"
   | "scramble-christmas"
-  | "hopsketch-christmas";
+  | "hopsketch-christmas"
+  | "solitaire-christmas"
+  | "mahjong-christmas";
 
 export type Variant = {
   id: VariantId;
@@ -2164,13 +2166,149 @@ export const variants: Variant[] = [
         "description": "Darmowa świąteczna gra w rysowanie: jedna osoba rysuje świąteczne słowa, reszta zgaduje. Online z rodziną albo na jednym telefonie. 2–8 graczy."
       }
     }
+  },
+  {
+    "id": "solitaire-christmas",
+    "parent": "solitaire",
+    "name": {
+      "en": "Christmas Solitaire",
+      "es": "Solitario de Navidad",
+      "pt": "Paciência de Natal",
+      "tr": "Yılbaşı Solitaire",
+      "fr": "Solitaire de Noël",
+      "de": "Weihnachts-Solitär",
+      "it": "Solitario di Natale",
+      "pl": "Pasjans świąteczny"
+    },
+    "slug": {
+      "en": "christmas-solitaire",
+      "es": "solitario-de-navidad",
+      "pt": "paciencia-de-natal",
+      "tr": "yilbasi-solitaire",
+      "fr": "solitaire-de-noel",
+      "de": "weihnachts-solitaer",
+      "it": "solitario-di-natale",
+      "pl": "pasjans-swiateczny"
+    },
+    "blurb": {
+      "en": "Klondike on a snowy pine table with gift-wrapped card backs. Easy, Medium and Hard.",
+      "es": "Solitario clásico en una mesa navideña con dorsos envueltos para regalo. Fácil, medio y difícil.",
+      "pt": "Paciência clássica numa mesa de Natal com versos embrulhados para presente. Fácil, médio e difícil.",
+      "tr": "Karlı yılbaşı masasında, hediye paketi arkalıklı kartlarla klasik Klondike. Kolay, orta ve zor.",
+      "fr": "Le Klondike sur une table de Noël, avec des dos de cartes emballés comme des cadeaux. Facile, moyen et difficile.",
+      "de": "Klondike auf einem weihnachtlichen Tisch mit Kartenrücken im Geschenkpapier. Leicht, mittel und schwer.",
+      "it": "Il solitario Klondike su un tavolo di Natale, con dorsi incartati come regali. Facile, medio e difficile.",
+      "pl": "Klasyczny pasjans na świątecznym stole, z rewersami jak zapakowane prezenty. Łatwy, średni i trudny."
+    },
+    "seo": {
+      "en": {
+        "title": "Christmas Solitaire: Free Klondike Card Game",
+        "description": "Play Christmas Solitaire free online: classic Klondike on a snowy pine table with gift-wrapped card backs. Easy, Medium and Hard, no download."
+      },
+      "es": {
+        "title": "Solitario de Navidad gratis online",
+        "description": "Juega gratis al solitario de Navidad: el Klondike de siempre en una mesa navideña con dorsos envueltos para regalo. Fácil, medio y difícil."
+      },
+      "pt": {
+        "title": "Paciência de Natal grátis online",
+        "description": "Jogue grátis a Paciência de Natal: a paciência clássica numa mesa natalina com versos embrulhados para presente. Fácil, médio e difícil."
+      },
+      "tr": {
+        "title": "Yılbaşı Solitaire: ücretsiz kart oyunu",
+        "description": "Yılbaşı Solitaire'i ücretsiz oyna: karlı bir yılbaşı masasında, hediye paketi arkalıklı kartlarla klasik Klondike. Kolay, orta ve zor."
+      },
+      "fr": {
+        "title": "Solitaire de Noël gratuit en ligne",
+        "description": "Jouez gratuitement au Solitaire de Noël : le Klondike classique sur une table de Noël, avec des dos de cartes emballés comme des cadeaux."
+      },
+      "de": {
+        "title": "Weihnachts-Solitär kostenlos spielen",
+        "description": "Weihnachts-Solitär kostenlos online: das klassische Klondike auf einem weihnachtlichen Tisch mit Kartenrücken im Geschenkpapier."
+      },
+      "it": {
+        "title": "Solitario di Natale gratis online",
+        "description": "Gioca gratis al Solitario di Natale: il Klondike classico su un tavolo natalizio, con i dorsi delle carte incartati come regali. Facile, medio e difficile."
+      },
+      "pl": {
+        "title": "Pasjans świąteczny online za darmo",
+        "description": "Zagraj za darmo w pasjans świąteczny: klasyczny Klondike na świątecznym stole, z rewersami kart jak zapakowane prezenty. Trzy poziomy."
+      }
+    }
+  },
+  {
+    "id": "mahjong-christmas",
+    "parent": "mahjong",
+    "name": {
+      "en": "Christmas Mahjong",
+      "es": "Mahjong de Navidad",
+      "pt": "Mahjong de Natal",
+      "tr": "Yılbaşı Mahjong",
+      "fr": "Mahjong de Noël",
+      "de": "Weihnachts-Mahjong",
+      "it": "Mahjong di Natale",
+      "pl": "Mahjong świąteczny"
+    },
+    "slug": {
+      "en": "christmas-mahjong",
+      "es": "mahjong-de-navidad",
+      "pt": "mahjong-de-natal",
+      "tr": "yilbasi-mahjong",
+      "fr": "mahjong-de-noel",
+      "de": "weihnachts-mahjong",
+      "it": "mahjong-di-natale",
+      "pl": "mahjong-swiateczny"
+    },
+    "blurb": {
+      "en": "Mahjong solitaire stacked as a Christmas tree, with a star on top. Clear it pair by pair.",
+      "es": "Mahjong solitario apilado en forma de árbol de Navidad, con estrella en la punta.",
+      "pt": "Mahjong solitário empilhado em forma de árvore de Natal, com estrela no topo.",
+      "tr": "Yılbaşı ağacı gibi dizilmiş, tepesinde yıldızlı mahjong solitaire.",
+      "fr": "Le mahjong solitaire empilé en sapin de Noël, avec une étoile au sommet.",
+      "de": "Mahjong-Solitär als Weihnachtsbaum gestapelt, mit Stern auf der Spitze.",
+      "it": "Mahjong solitario impilato come un albero di Natale, con la stella in cima.",
+      "pl": "Mahjong solitaire ułożony w choinkę, z gwiazdą na czubku."
+    },
+    "seo": {
+      "en": {
+        "title": "Christmas Mahjong: Free Christmas Tree Puzzle",
+        "description": "Play Christmas Mahjong free online: mahjong solitaire tiles stacked as a Christmas tree with a star on top. Match pairs in Easy, Medium and Hard."
+      },
+      "es": {
+        "title": "Mahjong de Navidad gratis online",
+        "description": "Juega gratis al Mahjong de Navidad: fichas de mahjong solitario apiladas como un árbol de Navidad con estrella. Empareja en fácil, medio y difícil."
+      },
+      "pt": {
+        "title": "Mahjong de Natal grátis online",
+        "description": "Jogue grátis o Mahjong de Natal: peças de mahjong solitário empilhadas como uma árvore de Natal com estrela. Forme pares no fácil, médio e difícil."
+      },
+      "tr": {
+        "title": "Yılbaşı Mahjong: ücretsiz oyna",
+        "description": "Yılbaşı Mahjong'u ücretsiz oyna: tepesinde yıldız olan bir yılbaşı ağacı gibi dizilmiş taşlar. Kolay, orta ve zor seviyede eşleri bul."
+      },
+      "fr": {
+        "title": "Mahjong de Noël gratuit en ligne",
+        "description": "Jouez gratuitement au Mahjong de Noël : des tuiles de mahjong solitaire empilées en sapin de Noël avec une étoile. Facile, moyen et difficile."
+      },
+      "de": {
+        "title": "Weihnachts-Mahjong kostenlos spielen",
+        "description": "Weihnachts-Mahjong kostenlos online: Mahjong-Steine als Weihnachtsbaum gestapelt, mit Stern auf der Spitze. Paare finden in leicht, mittel, schwer."
+      },
+      "it": {
+        "title": "Mahjong di Natale gratis online",
+        "description": "Gioca gratis al Mahjong di Natale: tessere di mahjong solitario impilate come un albero di Natale con la stella. Coppie in facile, medio e difficile."
+      },
+      "pl": {
+        "title": "Mahjong świąteczny online za darmo",
+        "description": "Zagraj za darmo w mahjong świąteczny: kamienie ułożone w choinkę z gwiazdą na czubku. Szukaj par na poziomie łatwym, średnim i trudnym."
+      }
+    }
   }
 ];
 
 const byId = new Map(variants.map((v) => [v.id, v]));
 
 /** Variation pages with their own cover (/covers/<variant id>.webp, drawn in scripts/covers). */
-const variantCovers = new Set<string>(["wordsearch-christmas", "bingo-christmas", "scramble-christmas", "hopsketch-christmas", "xmasquiz-emoji", "xmasquiz-movies", "xmasquiz-riddles", "bingo-caller"]);
+const variantCovers = new Set<string>(["wordsearch-christmas", "bingo-christmas", "scramble-christmas", "hopsketch-christmas", "xmasquiz-emoji", "xmasquiz-movies", "xmasquiz-riddles", "bingo-caller", "solitaire-christmas", "mahjong-christmas"]);
 export const variantCoverUrl = (v?: Variant) => (v && variantCovers.has(v.id) ? `/covers/${v.id}.webp` : null);
 
 export function variantById(id: string): Variant | undefined {

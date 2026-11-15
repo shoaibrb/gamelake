@@ -8,6 +8,44 @@ import type { Guide } from "./types";
  */
 export const variantGuides: Record<Locale, Record<string, Guide>> = {
   en: {
+    "solitaire-christmas": {
+      intro:
+        "Christmas Solitaire is classic Klondike solitaire dressed for the holidays: a pine-green felt table with snow in the corners and card backs wrapped like presents. Build the four foundations from Ace to King, free, with no download. Easy turns one card at a time, Medium and Hard turn three.",
+      howTo: [
+        "Move cards onto the columns in alternating colours, counting down from King to Ace.",
+        "Tap the stock to turn cards; move Aces to the foundations and build each suit up to King.",
+        "Clear every card to the foundations to win. Undo is always there.",
+      ],
+      tips: [
+        "Turn over face-down cards first: they hide the cards you need.",
+        "Only fill an empty column with a King you can use.",
+        "Stuck? Teach me shows a good next move.",
+      ],
+      faq: [
+        ["Is Christmas Solitaire the same as normal solitaire?", "Yes, the rules are classic Klondike. Only the table and the card backs are Christmas-themed."],
+        ["Is it free?", "Yes, free in the browser on phone, tablet and computer, with no account."],
+        ["Is there a Christmas card game for the family?", "Try Christmas Bingo or the Christmas Quiz: everyone plays at once, on one phone or online."],
+      ],
+    },
+    "mahjong-christmas": {
+      intro:
+        "Christmas Mahjong is mahjong solitaire with the tiles stacked as a Christmas tree, a gold star on top and red tile sides on a deep red cloth. Match pairs of free tiles until the tree is bare. Every deal can be cleared, it's free and there's nothing to download.",
+      howTo: [
+        "Tap two identical tiles that are free: nothing on top, and an open side to the left or right.",
+        "Any two flowers match, and so do any two seasons.",
+        "Clear the whole tree to win. Out of moves? Shuffle mixes the tiles left.",
+      ],
+      tips: [
+        "Work from the top of the tree down: the upper layers free the most tiles.",
+        "When three of a kind are free, take the pair that frees another tile.",
+        "Easy dims tiles you can't take yet; Teach me shows a good pair.",
+      ],
+      faq: [
+        ["Is Christmas Mahjong the same as normal mahjong solitaire?", "Yes, the rules are the same. The tiles are stacked as a Christmas tree in three sizes, on a Christmas table."],
+        ["Can every board be solved?", "Yes. Every deal is built backwards from an empty board, so it can always be cleared."],
+        ["Is it free?", "Yes, free in the browser on phone, tablet and computer, with no account."],
+      ],
+    },
     "hopsketch-christmas": {
       intro:
         "A free Christmas drawing game: one person draws a Christmas word (a reindeer, a snow globe, Santa stuck in the chimney) and everyone else races to guess it. Christmas charades with a pen instead of acting. Play online, each on your own phone, or pass one phone round the table. 2 to 8 players.",
@@ -292,6 +330,44 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   es: {
+    "solitaire-christmas": {
+      intro:
+        "El Solitario de Navidad es el Klondike de siempre vestido de fiesta: una mesa verde pino con nieve en las esquinas y dorsos de cartas envueltos como regalos. Sube los cuatro palos del As al Rey, gratis y sin descargas. Fácil saca una carta cada vez; medio y difícil, tres.",
+      howTo: [
+        "Coloca cartas en las columnas alternando colores, del Rey al As.",
+        "Toca el mazo para sacar cartas; lleva los Ases a las bases y sube cada palo hasta el Rey.",
+        "Gana llevando todas las cartas a las bases. Siempre puedes deshacer.",
+      ],
+      tips: [
+        "Destapa primero las cartas boca abajo: esconden las que necesitas.",
+        "Llena una columna vacía solo con un Rey que te sirva.",
+        "¿Atascado? Enséñame muestra una buena jugada.",
+      ],
+      faq: [
+        ["¿Es igual que el solitario normal?", "Sí, las reglas son las del Klondike clásico. Solo la mesa y los dorsos son navideños."],
+        ["¿Es gratis?", "Sí, gratis en el navegador del móvil, la tableta o el ordenador, sin cuenta."],
+        ["¿Hay un juego de cartas navideño para la familia?", "Prueba el Bingo de Navidad o el Quiz de Navidad: juegan todos a la vez, en un móvil u online."],
+      ],
+    },
+    "mahjong-christmas": {
+      intro:
+        "El Mahjong de Navidad es mahjong solitario con las fichas apiladas como un árbol de Navidad, una estrella dorada en la punta y laterales rojos sobre un mantel rojo. Empareja fichas libres hasta dejar el árbol vacío. Todas las partidas tienen solución, es gratis y no hay que descargar nada.",
+      howTo: [
+        "Toca dos fichas iguales que estén libres: nada encima y un lado abierto a la izquierda o la derecha.",
+        "Dos flores cualesquiera se emparejan, y también dos estaciones.",
+        "Vacía el árbol para ganar. ¿Sin jugadas? Mezclar reparte las fichas que quedan.",
+      ],
+      tips: [
+        "Trabaja de arriba abajo: las capas altas liberan más fichas.",
+        "Si hay tres iguales libres, quita la pareja que libere otra ficha.",
+        "Fácil oscurece las fichas que aún no puedes coger; Enséñame muestra una buena pareja.",
+      ],
+      faq: [
+        ["¿Es igual que el mahjong solitario normal?", "Sí, las reglas son las mismas. Las fichas forman un árbol de Navidad en tres tamaños, sobre una mesa navideña."],
+        ["¿Se pueden resolver todas las partidas?", "Sí. Cada partida se crea al revés desde un tablero vacío, así que siempre tiene solución."],
+        ["¿Es gratis?", "Sí, gratis en el navegador del móvil, la tableta o el ordenador, sin cuenta."],
+      ],
+    },
     "hopsketch-christmas": {
       intro:
         "Un juego gratis de dibujar de Navidad: uno dibuja una palabra navideña (un reno, una bola de nieve, Papá Noel en la chimenea) y los demás corren a adivinarla. Es como la mímica de Navidad, pero con lápiz. Juega online, cada uno en su móvil, o pasando un móvil por la mesa. De 2 a 8 jugadores.",
@@ -576,6 +652,44 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   pt: {
+    "solitaire-christmas": {
+      intro:
+        "A Paciência de Natal é o Klondike de sempre com roupa de festa: uma mesa verde-pinheiro com neve nos cantos e versos das cartas embrulhados como presentes. Monte os quatro naipes do Ás ao Rei, grátis e sem download. O fácil vira uma carta por vez; médio e difícil, três.",
+      howTo: [
+        "Coloque cartas nas colunas alternando cores, do Rei ao Ás.",
+        "Toque no monte para virar cartas; leve os Ases às fundações e suba cada naipe até o Rei.",
+        "Vença levando todas as cartas às fundações. Dá para desfazer sempre.",
+      ],
+      tips: [
+        "Vire primeiro as cartas viradas para baixo: elas escondem as que você precisa.",
+        "Só ocupe uma coluna vazia com um Rei que sirva.",
+        "Travou? Me ensine mostra uma boa jogada.",
+      ],
+      faq: [
+        ["É igual à paciência normal?", "Sim, as regras são do Klondike clássico. Só a mesa e os versos são de Natal."],
+        ["É grátis?", "Sim, grátis no navegador do celular, do tablet ou do computador, sem conta."],
+        ["Tem um jogo de Natal para a família?", "Experimente o Bingo de Natal ou o Quiz de Natal: todos jogam ao mesmo tempo, num celular ou online."],
+      ],
+    },
+    "mahjong-christmas": {
+      intro:
+        "O Mahjong de Natal é mahjong solitário com as peças empilhadas como uma árvore de Natal, uma estrela dourada no topo e laterais vermelhas sobre uma toalha vermelha. Forme pares de peças livres até a árvore ficar vazia. Toda partida tem solução, é grátis e não precisa baixar nada.",
+      howTo: [
+        "Toque em duas peças iguais que estejam livres: nada em cima e um lado aberto à esquerda ou à direita.",
+        "Quaisquer duas flores formam par, assim como quaisquer duas estações.",
+        "Esvazie a árvore para vencer. Sem jogadas? Embaralhar mistura as peças que sobraram.",
+      ],
+      tips: [
+        "Trabalhe de cima para baixo: as camadas altas liberam mais peças.",
+        "Com três iguais livres, tire o par que libera outra peça.",
+        "O fácil escurece as peças que ainda não dá para pegar; Me ensine mostra um bom par.",
+      ],
+      faq: [
+        ["É igual ao mahjong solitário normal?", "Sim, as regras são as mesmas. As peças formam uma árvore de Natal em três tamanhos, numa mesa natalina."],
+        ["Toda partida tem solução?", "Sim. Cada partida é montada de trás para frente a partir de um tabuleiro vazio, então sempre dá para resolver."],
+        ["É grátis?", "Sim, grátis no navegador do celular, do tablet ou do computador, sem conta."],
+      ],
+    },
     "hopsketch-christmas": {
       intro:
         "Um jogo grátis de desenhar de Natal: um desenha uma palavra de Natal (uma rena, um globo de neve, o Papai Noel na chaminé) e os outros correm para adivinhar. É como mímica de Natal, mas com lápis. Jogue online, cada um no seu celular, ou passando um celular pela mesa. De 2 a 8 jogadores.",
@@ -860,6 +974,44 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   tr: {
+    "solitaire-christmas": {
+      intro:
+        "Yılbaşı Solitaire, bayram kıyafeti giymiş klasik Klondike: köşelerinde kar olan çam yeşili bir masa ve hediye paketi gibi sarılmış kart arkaları. Dört temeli Astan Papaza kadar diz; ücretsiz, indirme yok. Kolay seviye tek kart, orta ve zor seviye üç kart çeker.",
+      howTo: [
+        "Kartları sütunlara renkleri değiştirerek, Papazdan Asa doğru diz.",
+        "Kart çekmek için desteye dokun; Asları temellere taşı ve her rengi Papaza kadar yükselt.",
+        "Bütün kartları temellere taşıyınca kazanırsın. Geri alma her zaman var.",
+      ],
+      tips: [
+        "Önce kapalı kartları aç: ihtiyacın olan kartları saklarlar.",
+        "Boş bir sütunu sadece işine yarayacak bir Papazla doldur.",
+        "Takıldın mı? Öğret iyi bir hamle gösterir.",
+      ],
+      faq: [
+        ["Normal solitaire ile aynı mı?", "Evet, kurallar klasik Klondike. Sadece masa ve kart arkaları yılbaşı temalı."],
+        ["Ücretsiz mi?", "Evet, telefon, tablet ve bilgisayarda tarayıcıda ücretsiz; hesap gerekmez."],
+        ["Aile için bir yılbaşı oyunu var mı?", "Yılbaşı Tombalası'nı ya da Yılbaşı Bilgi Yarışması'nı dene: herkes aynı anda, tek telefonda ya da çevrimiçi oynar."],
+      ],
+    },
+    "mahjong-christmas": {
+      intro:
+        "Yılbaşı Mahjong, taşları bir yılbaşı ağacı gibi dizilmiş, tepesinde altın bir yıldız ve koyu kırmızı örtü üzerinde kırmızı yanlı taşlarla oynanan bir mahjong solitaire. Ağaç boşalana kadar serbest taşları eşleştir. Her dağıtım çözülebilir, ücretsiz ve indirme yok.",
+      howTo: [
+        "Serbest olan iki aynı taşa dokun: üstünde taş yok ve sağ ya da sol yanı açık.",
+        "Herhangi iki çiçek ve herhangi iki mevsim birbiriyle eşleşir.",
+        "Bütün ağacı temizleyince kazanırsın. Hamle kalmadı mı? Karıştır kalan taşları karıştırır.",
+      ],
+      tips: [
+        "Ağacın tepesinden aşağı doğru çalış: üst katlar en çok taşı serbest bırakır.",
+        "Üç aynı taş serbestse, başka bir taşı açan çifti al.",
+        "Kolay seviye henüz alınamayan taşları soluk gösterir; Öğret iyi bir çift gösterir.",
+      ],
+      faq: [
+        ["Normal mahjong solitaire ile aynı mı?", "Evet, kurallar aynı. Taşlar üç boyda bir yılbaşı ağacı gibi, yılbaşı masasında dizili."],
+        ["Her tahta çözülebilir mi?", "Evet. Her dağıtım boş bir tahtadan geriye doğru kurulur, bu yüzden her zaman çözülür."],
+        ["Ücretsiz mi?", "Evet, telefon, tablet ve bilgisayarda tarayıcıda ücretsiz; hesap gerekmez."],
+      ],
+    },
     "hopsketch-christmas": {
       intro:
         "Ücretsiz bir yılbaşı çizim oyunu: biri yılbaşına ait bir kelimeyi çizer (bir geyik, bir kar küresi, bacada sıkışan Noel Baba), diğerleri bilmek için yarışır. Kalemle oynanan bir yılbaşı pandomimi gibi. Herkes kendi telefonundan çevrimiçi ya da tek telefonu sofrada dolaştırarak oynayın. 2–8 oyuncu.",
@@ -1144,6 +1296,44 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   fr: {
+    "solitaire-christmas": {
+      intro:
+        "Le Solitaire de Noël, c'est le Klondike classique en tenue de fête : une table vert sapin avec de la neige dans les coins et des dos de cartes emballés comme des cadeaux. Montez les quatre familles de l'As au Roi, gratuitement et sans téléchargement. Facile retourne une carte à la fois, moyen et difficile trois.",
+      howTo: [
+        "Placez les cartes sur les colonnes en alternant les couleurs, du Roi à l'As.",
+        "Touchez la pioche pour retourner des cartes ; posez les As sur les fondations et montez chaque famille jusqu'au Roi.",
+        "Gagnez en envoyant toutes les cartes sur les fondations. Annuler est toujours possible.",
+      ],
+      tips: [
+        "Retournez d'abord les cartes face cachée : elles cachent celles qu'il vous faut.",
+        "Ne remplissez une colonne vide qu'avec un Roi utile.",
+        "Bloqué ? Apprends-moi montre un bon coup.",
+      ],
+      faq: [
+        ["Est-ce le même jeu que le solitaire normal ?", "Oui, les règles sont celles du Klondike classique. Seuls la table et les dos des cartes sont aux couleurs de Noël."],
+        ["Est-ce gratuit ?", "Oui, gratuit dans le navigateur sur téléphone, tablette et ordinateur, sans compte."],
+        ["Y a-t-il un jeu de Noël pour toute la famille ?", "Essayez le Loto de Noël ou le Quiz de Noël : tout le monde joue en même temps, sur un téléphone ou en ligne."],
+      ],
+    },
+    "mahjong-christmas": {
+      intro:
+        "Le Mahjong de Noël, c'est le mahjong solitaire avec les tuiles empilées en sapin de Noël, une étoile dorée au sommet et des tranches rouges sur une nappe rouge. Associez les tuiles libres par paires jusqu'à ce que le sapin soit vide. Chaque partie peut être gagnée, c'est gratuit et rien à télécharger.",
+      howTo: [
+        "Touchez deux tuiles identiques libres : rien dessus et un côté libre à gauche ou à droite.",
+        "Deux fleurs quelconques vont ensemble, de même que deux saisons.",
+        "Videz tout le sapin pour gagner. Plus de coups ? Mélanger rebat les tuiles restantes.",
+      ],
+      tips: [
+        "Travaillez du haut du sapin vers le bas : les étages supérieurs libèrent le plus de tuiles.",
+        "Quand trois tuiles identiques sont libres, prenez la paire qui en libère une autre.",
+        "Facile assombrit les tuiles qu'on ne peut pas encore prendre ; Apprends-moi montre une bonne paire.",
+      ],
+      faq: [
+        ["Est-ce le même jeu que le mahjong solitaire normal ?", "Oui, les règles sont identiques. Les tuiles forment un sapin de Noël en trois tailles, sur une table de Noël."],
+        ["Toutes les parties peuvent-elles être gagnées ?", "Oui. Chaque partie est construite à l'envers à partir d'un plateau vide, elle a donc toujours une solution."],
+        ["Est-ce gratuit ?", "Oui, gratuit dans le navigateur sur téléphone, tablette et ordinateur, sans compte."],
+      ],
+    },
     "hopsketch-christmas": {
       intro:
         "Un jeu de dessin de Noël gratuit : quelqu'un dessine un mot de Noël (un renne, une boule à neige, le Père Noël coincé dans la cheminée) et les autres se dépêchent de deviner. Des mimes de Noël, mais avec un crayon. En ligne, chacun sur son téléphone, ou en se passant un téléphone à table. De 2 à 8 joueurs.",
@@ -1433,6 +1623,44 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   de: {
+    "solitaire-christmas": {
+      intro:
+        "Weihnachts-Solitär ist das klassische Klondike im Festtagskleid: ein tannengrüner Tisch mit Schnee in den Ecken und Kartenrücken wie eingepackte Geschenke. Leg die vier Farben vom Ass bis zum König ab, kostenlos und ohne Download. Leicht zieht eine Karte, mittel und schwer ziehen drei.",
+      howTo: [
+        "Leg Karten abwechselnd rot und schwarz auf die Reihen, vom König abwärts bis zum Ass.",
+        "Tippe auf den Stapel, um Karten aufzudecken; leg Asse auf die Ablagen und baue jede Farbe bis zum König auf.",
+        "Wenn alle Karten auf den Ablagen liegen, hast du gewonnen. Rückgängig geht immer.",
+      ],
+      tips: [
+        "Deck zuerst verdeckte Karten auf: Sie verstecken die Karten, die du brauchst.",
+        "Füll eine leere Reihe nur mit einem König, der dir hilft.",
+        "Festgefahren? Zeig's mir schlägt einen guten Zug vor.",
+      ],
+      faq: [
+        ["Ist es dasselbe wie normales Solitär?", "Ja, die Regeln sind klassisches Klondike. Nur der Tisch und die Kartenrücken sind weihnachtlich."],
+        ["Ist es kostenlos?", "Ja, kostenlos im Browser auf Handy, Tablet und Computer, ohne Konto."],
+        ["Gibt es ein Weihnachtsspiel für die ganze Familie?", "Probier Weihnachtsbingo oder das Weihnachtsquiz: Alle spielen gleichzeitig, an einem Handy oder online."],
+      ],
+    },
+    "mahjong-christmas": {
+      intro:
+        "Weihnachts-Mahjong ist Mahjong-Solitär mit Steinen, die als Weihnachtsbaum gestapelt sind, mit goldenem Stern auf der Spitze und roten Steinkanten auf einem tiefroten Tuch. Räume freie Paare ab, bis der Baum leer ist. Jedes Spiel ist lösbar, kostenlos und ohne Download.",
+      howTo: [
+        "Tippe zwei gleiche Steine an, die frei sind: nichts darauf und links oder rechts eine offene Seite.",
+        "Zwei beliebige Blumen passen zusammen, ebenso zwei beliebige Jahreszeiten.",
+        "Räum den ganzen Baum ab, um zu gewinnen. Keine Züge mehr? Mischen verteilt die restlichen Steine neu.",
+      ],
+      tips: [
+        "Arbeite dich von der Baumspitze nach unten: Die oberen Lagen geben die meisten Steine frei.",
+        "Sind drei gleiche Steine frei, nimm das Paar, das einen weiteren Stein freigibt.",
+        "Leicht dunkelt Steine ab, die du noch nicht nehmen kannst; Zeig's mir zeigt ein gutes Paar.",
+      ],
+      faq: [
+        ["Ist es dasselbe wie normales Mahjong-Solitär?", "Ja, die Regeln sind gleich. Die Steine bilden einen Weihnachtsbaum in drei Größen auf einem Weihnachtstisch."],
+        ["Ist jedes Spiel lösbar?", "Ja. Jedes Spiel wird rückwärts von einem leeren Brett aufgebaut, darum geht es immer auf."],
+        ["Ist es kostenlos?", "Ja, kostenlos im Browser auf Handy, Tablet und Computer, ohne Konto."],
+      ],
+    },
     "hopsketch-christmas": {
       intro:
         "Ein kostenloses Weihnachts-Zeichenspiel: Einer zeichnet ein Weihnachtswort (ein Rentier, eine Schneekugel, den Weihnachtsmann im Kamin), alle anderen raten um die Wette. Wie Pantomime zu Weihnachten, nur mit Stift. Online, jeder am eigenen Handy, oder reihum an einem Handy am Tisch. 2 bis 8 Spieler.",
@@ -1717,6 +1945,44 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   it: {
+    "solitaire-christmas": {
+      intro:
+        "Il Solitario di Natale è il classico Klondike vestito a festa: un tavolo verde abete con la neve negli angoli e i dorsi delle carte incartati come regali. Costruisci i quattro semi dall'Asso al Re, gratis e senza download. Facile gira una carta alla volta, medio e difficile tre.",
+      howTo: [
+        "Metti le carte sulle colonne alternando i colori, dal Re all'Asso.",
+        "Tocca il mazzo per girare le carte; porta gli Assi sulle basi e fai salire ogni seme fino al Re.",
+        "Vinci portando tutte le carte sulle basi. Puoi sempre annullare.",
+      ],
+      tips: [
+        "Scopri prima le carte coperte: nascondono quelle che ti servono.",
+        "Riempi una colonna vuota solo con un Re che ti serve.",
+        "Bloccato? Insegnami mostra una buona mossa.",
+      ],
+      faq: [
+        ["È uguale al solitario normale?", "Sì, le regole sono quelle del Klondike classico. Solo il tavolo e i dorsi sono natalizi."],
+        ["È gratis?", "Sì, gratis nel browser su telefono, tablet e computer, senza account."],
+        ["C'è un gioco di Natale per tutta la famiglia?", "Prova la Tombola di Natale o il Quiz di Natale: giocano tutti insieme, su un telefono o online."],
+      ],
+    },
+    "mahjong-christmas": {
+      intro:
+        "Il Mahjong di Natale è il mahjong solitario con le tessere impilate come un albero di Natale, una stella dorata in cima e i lati rossi su una tovaglia rossa. Abbina le tessere libere a coppie finché l'albero è vuoto. Ogni partita si può risolvere, è gratis e non c'è niente da scaricare.",
+      howTo: [
+        "Tocca due tessere uguali libere: niente sopra e un lato aperto a sinistra o a destra.",
+        "Due fiori qualsiasi si abbinano, e così due stagioni qualsiasi.",
+        "Svuota tutto l'albero per vincere. Niente mosse? Mescola rimescola le tessere rimaste.",
+      ],
+      tips: [
+        "Lavora dalla cima dell'albero verso il basso: gli strati alti liberano più tessere.",
+        "Se tre tessere uguali sono libere, prendi la coppia che ne libera un'altra.",
+        "Facile scurisce le tessere che non puoi ancora prendere; Insegnami mostra una buona coppia.",
+      ],
+      faq: [
+        ["È uguale al mahjong solitario normale?", "Sì, le regole sono le stesse. Le tessere formano un albero di Natale in tre misure, su un tavolo natalizio."],
+        ["Ogni partita si può risolvere?", "Sì. Ogni partita è costruita al contrario partendo da un tavolo vuoto, quindi ha sempre una soluzione."],
+        ["È gratis?", "Sì, gratis nel browser su telefono, tablet e computer, senza account."],
+      ],
+    },
     "hopsketch-christmas": {
       intro:
         "Un gioco di disegno di Natale gratis: uno disegna una parola di Natale (una renna, una palla di neve, Babbo Natale incastrato nel camino) e gli altri fanno a gara per indovinarla. Come il mimo di Natale, ma con la matita. Online, ognuno dal suo telefono, oppure passando un telefono a tavola. Da 2 a 8 giocatori.",
@@ -2001,6 +2267,44 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   pl: {
+    "solitaire-christmas": {
+      intro:
+        "Pasjans świąteczny to klasyczny Klondike w odświętnym wydaniu: zielony jak choinka stół ze śniegiem w rogach i rewersy kart zapakowane jak prezenty. Ułóż cztery kolory od asa do króla, za darmo i bez pobierania. Łatwy odkrywa po jednej karcie, średni i trudny po trzy.",
+      howTo: [
+        "Układaj karty w kolumnach na przemian kolorami, od króla do asa.",
+        "Dotknij talii, żeby odkryć karty; przenoś asy na stosy końcowe i buduj każdy kolor aż do króla.",
+        "Wygrywasz, gdy wszystkie karty trafią na stosy końcowe. Cofanie jest zawsze dostępne.",
+      ],
+      tips: [
+        "Najpierw odkrywaj zakryte karty: chowają te, których potrzebujesz.",
+        "Pustą kolumnę zajmuj tylko królem, który się przyda.",
+        "Utknąłeś? Naucz mnie pokaże dobry ruch.",
+      ],
+      faq: [
+        ["Czy to ten sam pasjans co zwykle?", "Tak, zasady to klasyczny Klondike. Tylko stół i rewersy są świąteczne."],
+        ["Czy jest darmowy?", "Tak, za darmo w przeglądarce na telefonie, tablecie i komputerze, bez konta."],
+        ["Czy jest świąteczna gra dla całej rodziny?", "Spróbuj bingo świątecznego albo quizu świątecznego: wszyscy grają naraz, na jednym telefonie lub online."],
+      ],
+    },
+    "mahjong-christmas": {
+      intro:
+        "Mahjong świąteczny to mahjong solitaire z kamieniami ułożonymi w choinkę, ze złotą gwiazdą na czubku i czerwonymi bokami kamieni na ciemnoczerwonym obrusie. Zdejmuj pary wolnych kamieni, aż choinka będzie pusta. Każde rozdanie da się ukończyć, gra jest darmowa i nic nie trzeba pobierać.",
+      howTo: [
+        "Dotknij dwóch takich samych wolnych kamieni: nic na nich nie leży, a lewy lub prawy bok jest wolny.",
+        "Dowolne dwa kwiaty pasują do siebie, tak samo dowolne dwie pory roku.",
+        "Wyczyść całą choinkę, żeby wygrać. Brak ruchów? Tasuj miesza pozostałe kamienie.",
+      ],
+      tips: [
+        "Pracuj od czubka choinki w dół: górne warstwy uwalniają najwięcej kamieni.",
+        "Gdy wolne są trzy takie same kamienie, weź parę, która uwolni kolejny.",
+        "Poziom łatwy przyciemnia kamienie, których jeszcze nie możesz wziąć; Naucz mnie pokazuje dobrą parę.",
+      ],
+      faq: [
+        ["Czy to ten sam mahjong solitaire co zwykle?", "Tak, zasady są takie same. Kamienie tworzą choinkę w trzech rozmiarach, na świątecznym stole."],
+        ["Czy każde rozdanie da się ukończyć?", "Tak. Każde rozdanie jest budowane od końca z pustej planszy, więc zawsze ma rozwiązanie."],
+        ["Czy jest darmowy?", "Tak, za darmo w przeglądarce na telefonie, tablecie i komputerze, bez konta."],
+      ],
+    },
     "hopsketch-christmas": {
       intro:
         "Darmowa świąteczna gra w rysowanie: jedna osoba rysuje świąteczne słowo (renifera, śnieżną kulę, Mikołaja w kominie), a reszta ściga się, kto pierwszy zgadnie. Jak świąteczne kalambury, tylko z ołówkiem. Grajcie online, każdy na swoim telefonie, albo podawajcie sobie jeden telefon przy stole. Od 2 do 8 graczy.",

@@ -68,6 +68,8 @@ export type EndCard = {
 type Props = {
   locale: Locale;
   scene: string;
+  /** The backdrop's own scene id, when a page needs a different one from its game (Christmas Solitaire). */
+  sceneGame?: string;
   modes: { id: string; label: string; daily?: boolean; done?: boolean }[];
   mode: string;
   onMode: (id: string) => void;
@@ -477,7 +479,7 @@ export function GameShell(p: Props) {
         className={`${ms.stage} ${s.stage} ${p.edge ? s.stageEdge : ""} ${p.shake ? ms.shake : ""}`}
       >
         <div className={ms.water} aria-hidden="true">
-          <SceneBackdrop scene={p.scene} />
+          <SceneBackdrop scene={p.scene} game={p.sceneGame} />
         </div>
         {p.progress !== undefined && (
           <div className={ms.progress} aria-hidden="true">

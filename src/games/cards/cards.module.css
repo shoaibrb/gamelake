@@ -267,3 +267,8 @@
     scale: none;
   }
 }
+
+/* Christmas card backs (the Christmas Solitaire page) */
+.xmasBacks .back {
+  background-image: url("/cards/back-xmas.svg");
+}

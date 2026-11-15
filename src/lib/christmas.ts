@@ -54,10 +54,10 @@ type GroupId = "together" | "puzzles" | "cosy";
 export const christmasGroups: { id: GroupId; ids: string[] }[] = [
   { id: "together", ids: ["xmasquiz", "bingo-christmas", "hopsketch-christmas", "xmasquiz-emoji", "bingo-caller", "xmasquiz-movies"] },
   { id: "puzzles", ids: ["wordsearch-christmas", "xmasquiz-riddles", "scramble-christmas", "jigsaw", "crossword", "memory"] },
-  { id: "cosy", ids: ["minigolf", "solitaire", "mahjong", "drift", "chess", "ludo"] },
+  { id: "cosy", ids: ["minigolf", "solitaire-christmas", "mahjong-christmas", "drift", "chess", "ludo"] },
 ];
 /** The tree's ornaments (labels in `xm.orn`, same order). */
-export const ORNAMENTS = ["xmasquiz", "bingo-christmas", "wordsearch-christmas", "hopsketch-christmas", "minigolf", "solitaire"];
+export const ORNAMENTS = ["xmasquiz", "bingo-christmas", "wordsearch-christmas", "hopsketch-christmas", "minigolf", "solitaire-christmas"];
 /** The countdown's day: Christmas, or New Year's Day for the Turkish yılbaşı page. */
 export const countdownTo = (l: Locale): [number, number] => (l === "tr" ? [0, 1] : [11, 25]);
 export const christmasEntries = (ids: string[]) => ids.map(entry).filter((e): e is XEntry => !!e);

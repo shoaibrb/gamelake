@@ -113,13 +113,13 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
       ) : id === "dominoes" ? (
         <Dominoes locale={locale} />
       ) : id === "solitaire" ? (
-        <Solitaire locale={locale} turn3={v === "solitaire-turn-3"} />
+        <Solitaire locale={locale} turn3={v === "solitaire-turn-3"} xmas={v === "solitaire-christmas"} />
       ) : id === "spider" ? (
         <Spider locale={locale} suits={v === "spider-4-suits" ? 4 : v === "spider-1-suit" ? 1 : undefined} />
       ) : id === "freecell" ? (
         <FreeCell locale={locale} />
       ) : id === "mahjong" ? (
-        <Mahjong locale={locale} />
+        <Mahjong locale={locale} xmas={v === "mahjong-christmas"} />
       ) : id === "jigsaw" ? (
         <Jigsaw locale={locale} />
       ) : id === "2048" ? (
