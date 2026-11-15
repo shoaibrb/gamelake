@@ -1,4 +1,7 @@
 import type { TranslatedArticle } from "../types";
+import t_christmas_party_games from "./christmas-party-games";
+import t_christmas_riddles_with_answers from "./christmas-riddles-with-answers";
+import t_christmas_trivia_questions from "./christmas-trivia-questions";
 import t_mini_golf_obstacles from "./mini-golf-obstacles";
 import t_crazy_eights_rules from "./crazy-eights-rules";
 import t_how_to_drift from "./how-to-drift";
@@ -208,6 +211,9 @@ import t_flirty_questions_to_ask_a_guy from "./flirty-questions-to-ask-a-guy";
 
 /** Italian guides, written for the Italian market (slugs from the Italian searches). */
 export const translations: TranslatedArticle[] = [
+  t_christmas_party_games,
+  t_christmas_riddles_with_answers,
+  t_christmas_trivia_questions,
   t_36_questions_to_fall_in_love,
   t_5_letter_word_game_strategy,
   t_air_hockey_history,

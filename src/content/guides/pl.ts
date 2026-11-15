@@ -380,6 +380,52 @@ const pl: GuideSet = {
         ["A jeśli często wybieramy co innego?", "To dobry znak, nie zły. Różne wybory są najciekawsze: każdy z nich to drobiazg, który właśnie odkryliście o sobie nawzajem."],
       ],
     },
+    bingo: {
+      intro:
+        "Graj w bingo za darmo online: bingo na 90 kul (kupony z trzema rzędami) albo amerykańskie bingo na 75 kul (karta 5 × 5 z wolnym polem). Hops losuje liczby, ty je zaznaczasz i jako pierwszy wołasz przy każdej nagrodzie: linia, dwie linie, pełna karta. Graj z Hopsem i jego przyjaciółmi, online z maksymalnie 8 osobami albo losuj kule do gry w domu i drukuj karty. Bez pieniędzy i bez rejestracji.",
+      howTo: [
+        "Wybierz 90 lub 75 kul, jedną lub dwie karty i tempo, i zacznij.",
+        "Hops losuje kulę co kilka sekund. Jeśli liczba jest na twojej karcie, dotknij jej, by zaznaczyć (albo włącz Zaznaczaj samo).",
+        "Bieżąca nagroda jest podświetlona: linia, dwie linie, pełna karta. Uzupełnij ją i dotknij dużego przycisku przed innymi.",
+        "Tryb Losowanie służy do bingo w domu: losuj kule, pokaż tablicę na telewizorze, czytaj liczby na głos i wydrukuj sześć kart.",
+      ],
+      tips: [
+        "Weź dwie karty, gdy już szybko zaznaczasz.",
+        "Naucz mnie pokazuje przeoczone liczby i to, czego jeszcze brakuje.",
+        "Pilnuj rzędu z najmniejszą liczbą brakujących liczb.",
+        "Przyjaciele Hopsa wołają chwilę po wygranej: kto szybki, ten wygrywa.",
+      ],
+      faq: [
+        ["Jak grać w bingo?", "Każdy ma kartę z liczbami. Kule losuje się po jednej, a każdy zaznacza liczby ze swojej karty. Kto pierwszy uzupełni bieżącą nagrodę (linię lub pełną kartę), woła bingo i wygrywa."],
+        ["Czym różni się bingo na 75 i na 90 kul?", "Bingo na 75 kul to gra amerykańska: karta 5 × 5 pod literami B I N G O z wolnym polem. Bingo na 90 kul to wersja europejska z kuponami 3 × 9 i nagrodami za linię, dwie linie i pełną kartę."],
+        ["Czy można grać w bingo online ze znajomymi?", "Tak. Wybierz Online i Zagraj ze znajomym, a potem wyślij link. Gra do 8 osób; stół losuje liczby i sprawdza każdą wygraną."],
+        ["Czy mogę użyć tego do losowania w domu?", "Tak. Tryb Losowanie losuje kule, pokazuje wszystkie liczby na tablicy, czyta je na głos i drukuje karty."],
+        ["Czy gra się na pieniądze?", "Nie. To tylko zabawa: za darmo, bez pieniędzy, bez zakładów i bez rejestracji."],
+      ],
+    },
+    xmasquiz: {
+      intro:
+        "Zagraj za darmo w quiz świąteczny: 130 pytań o święta w pięciu zestawach (tradycje świąteczne, filmy świąteczne, piosenki świąteczne, zagadki i quiz emoji), z czterema odpowiedziami i zegarem, który daje punkty bonusowe. Graj solo, podawajcie sobie telefon przy stole w trybie Impreza, rozwiązuj codziennie pięć pytań dnia albo graj online z maksymalnie 8 znajomymi, którzy odpowiadają jednocześnie. Każda odpowiedź ma ciekawostkę, bez rejestracji i pobierania.",
+      howTo: [
+        "Wybierz zestaw: quiz świąteczny, filmy, piosenki, zagadki, emoji albo mieszankę, oraz 10, 15 lub 20 pytań.",
+        "Przeczytaj pytanie i dotknij jednej z czterech odpowiedzi, zanim skończy się pasek czasu. Dobra odpowiedź to 100 punktów i do 100 więcej za szybkość.",
+        "Po każdym pytaniu widzisz dobrą odpowiedź i ciekawostkę. Dotknij Następne pytanie.",
+        "Tryb Impreza: od 2 do 6 osób gra po kolei na jednym telefonie, każdy ma swoje pytania. Online: wszyscy odpowiadają na to samo pytanie naraz, a pierwsze dobre odpowiedzi dostają dodatkowe punkty.",
+      ],
+      tips: [
+        "Przeczytaj wszystkie cztery odpowiedzi, zanim dotkniesz: złe często są bardzo podobne.",
+        "W quizie emoji czytaj emoji na głos: zwykle układają się po kolei w tytuł.",
+        "Zagadki opisują coś, co widać w święta: wyobraź sobie pokój w Wigilię.",
+        "Utknąłeś? Naucz mnie pokaże odpowiedź i jej historię (pytania dnia rozwiązujesz sam).",
+      ],
+      faq: [
+        ["Jakie pytania nadają się do quizu świątecznego?", "Dobry quiz świąteczny łączy tradycje (gdzie narodziła się choinka: w Niemczech), filmy (dokąd leci rodzina w filmie Kevin sam w domu: do Paryża), piosenki i zagadki. Tu jest ich 130 w pięciu zestawach, każde z ciekawostką."],
+        ["Jak grać z rodziną?", "Wybierz Impreza, od 2 do 6 graczy, i podawajcie sobie telefon. Każdy odpowiada na swoje pytanie, wygrywa ten, kto ma najwięcej punktów. Albo grajcie Online, każdy na swoim telefonie."],
+        ["Czy można grać razem online?", "Tak. Wybierz Online i Zagraj ze znajomym, wyślij link: dołączyć może do 8 osób. Wszyscy dostają to samo pytanie naraz, każdy w swoim języku."],
+        ["Czy codziennie jest nowy quiz świąteczny?", "Tak. Pytania dnia to pięć nowych pytań każdego dnia, takich samych dla wszystkich, więc możecie porównać wyniki."],
+        ["Czy to jest darmowe?", "Tak. Działa za darmo w przeglądarce na telefonie, tablecie i komputerze, bez konta i pobierania."],
+      ],
+    },
     hopsketch: {
       intro:
         "Zagraj za darmo w Hopsketch, grę w zgadywanie rysunków dla 2–8 graczy: w każdej turze jedna osoba wybiera hasło i je rysuje, a reszta ściga się, by je wpisać. Litery trafione na właściwym miejscu wypełniają twoje kratki, a kto pierwszy wpisze całe hasło, wygrywa turę. Online znajomi dołączają przez link ze swoich telefonów lub komputerów; na jednym urządzeniu podajecie je sobie. Czas, podpowiedzi liter i nagrody na koniec: świetna gra na imprezę, bez rejestracji i pobierania.",

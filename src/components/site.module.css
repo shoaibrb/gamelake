@@ -79,8 +79,31 @@
 .nav .navCouples:hover {
   background: #ffc9d6;
 }
+/* the same pill in Christmas red while the season is on */
+.nav .navXmas {
+  background: #e94b4b;
+  color: #fff;
+}
+.nav .navXmas:hover {
+  background: #f06363;
+}
+/* Christmas pill and menu tile: shown from 1 Dec by <html data-xmas> (seasonScript), the couples pill steps aside */
+.nav .xmasOnly,
+.menuCats .xmasOnly {
+  display: none;
+}
+:global(html[data-xmas]) .nav .xmasOnly {
+  display: inline-flex;
+}
+:global(html[data-xmas]) .menuCats .xmasOnly {
+  display: flex;
+}
+:global(html[data-xmas]) .nav .xmasOff {
+  display: none;
+}
 @media (max-width: 1100px) {
-  .nav .navCouples {
+  .nav .navCouples,
+  :global(html[data-xmas]) .nav .xmasOnly {
     display: none;
   }
 }

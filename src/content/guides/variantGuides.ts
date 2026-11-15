@@ -8,6 +8,116 @@ import type { Guide } from "./types";
  */
 export const variantGuides: Record<Locale, Record<string, Guide>> = {
   en: {
+    "bingo-christmas": {
+      intro:
+        "Christmas bingo, free: play online with family wherever they are, play Hops and his friends, or open the Caller to run a Christmas bingo game at home with printable cards. Pick 75-ball (US) or 90-ball (UK) bingo, dab the numbers and shout first for each prize.",
+      howTo: [
+        "Pick 75 or 90 balls and how fast the balls come.",
+        "Dab the numbers on your card as they're called, then claim each prize first: a line, then the full card (90 balls: one line, two lines, full house).",
+        "For a game round the table, choose Caller, print six Christmas cards and show the board on the TV.",
+      ],
+      tips: [
+        "Have the youngest player press Next ball in Caller mode: it's their favourite job.",
+        "Small prizes for each line keep everyone playing until the full house.",
+      ],
+      faq: [
+        ["How do you play Christmas bingo?", "Like normal bingo: each player has a card, numbers are drawn one by one, and the first to complete a line or the full card wins that prize. Here it's in Christmas colours, online or at home."],
+        ["Can I print Christmas bingo cards?", "Yes. In Caller mode, tap Print 6 cards for a sheet of fresh cards, and call the game from your phone, tablet or TV."],
+      ],
+    },
+    "bingo-caller": {
+      intro:
+        "A free online bingo caller: draw the balls one by one, see every number called on a board, have each call read aloud and print cards for the players. Works for 75-ball (US) and 90-ball (UK, tombola, loto) bingo, on a phone, tablet, laptop or TV.",
+      howTo: [
+        "Pick 75 or 90 balls.",
+        "Tap Next ball for each call, or switch on Auto call and choose the speed.",
+        "Check a winner's card against the board, where every called number is lit. New game resets the balls.",
+      ],
+      tips: [
+        "Cast the screen to a TV so everyone sees the board.",
+        "Turn on Read aloud and let the caller play along too.",
+      ],
+      faq: [
+        ["What is a bingo caller?", "The person (or tool) that draws the numbers and announces them. This one draws them at random, shows the board and reads every call aloud."],
+        ["Can I print bingo cards for free?", "Yes. Tap Print 6 cards for a printable sheet; print it again for more, each card is different."],
+      ],
+    },
+    "wordsearch-christmas": {
+      intro:
+        "A free Christmas word search to play online: find Christmas words like Santa, sleigh, reindeer, tinsel and mince pie hidden across, down and diagonally. Four Christmas word lists (Christmas, winter wonderland, Christmas food and Santa's workshop), three sizes from Easy to Hard and a new grid every game, so there's nothing to print.",
+      howTo: [
+        "Pick Easy, Medium or Hard. Each grid hides 8 to 14 Christmas words from one theme.",
+        "Slide across a word, or tap its first and last letter. Words run across, down, diagonally and, on Hard, backwards.",
+        "Find every word on the list to finish. Faster finds keep your combo going and score more.",
+      ],
+      tips: [
+        "Scan for rare letters first: the Z in BLIZZARD or the double L in BELLS stand out.",
+        "Long words like MISTLETOE are easiest to spot early, before the grid fills with highlights.",
+        "Stuck? A hint lights up the first letter of a word you haven't found.",
+      ],
+      faq: [
+        ["Is there a printable Christmas word search?", "This one is played on screen and makes a new grid every time, so you never run out. On a phone, tablet or computer, it's free and needs no printing."],
+        ["Is it good for kids?", "Easy uses short Christmas words on a smaller grid, which suits younger players; Hard is a real challenge for grown-ups."],
+        ["What Christmas words are in it?", "Christmas (Santa, sleigh, angel, star), winter (snowman, icicle, mittens), Christmas food (eggnog, pudding, chestnuts) and Santa's workshop (toys, ribbon, Rudolph)."],
+      ],
+    },
+    "xmasquiz-movies": {
+      intro:
+        "Christmas movie trivia with answers: 24 questions on the Christmas films everyone watches, from Home Alone and Elf to The Polar Express, Klaus, Die Hard and The Muppet Christmas Carol. Four answers each, a clock for bonus points, and a family Party mode or online play for up to 8.",
+      howTo: [
+        "Tap one of the four answers before the time bar runs out: right answers score 100, plus up to 100 for speed.",
+        "After each question you see the right answer, often with a fun fact.",
+        "Play solo, take turns round one phone in Party mode, or choose Online for up to 8 people answering at once.",
+      ],
+      tips: [
+        "Read all four answers before you tap.",
+        "Say it out loud: talking it through jogs the memory.",
+        "Want a mix? The main Christmas Quiz page has every pack.",
+      ],
+      faq: [
+        ["What are good Christmas movie trivia questions?", "Where Kevin's family flies in Home Alone (Paris), who plays Buddy in Elf (Will Ferrell) and what Jesper's job is in Klaus (postman) are all in this quiz, with 21 more."],
+        ["Can we play together?", "Yes: Party mode passes one phone round the table, and Online lets up to 8 people play from their own phones with a link."],
+        ["Is it free?", "Yes, free in the browser on any phone, tablet or computer, with no account and no download."],
+      ],
+    },
+    "xmasquiz-riddles": {
+      intro:
+        "Christmas riddles with answers: 25 'What am I?' riddles about the things you see at Christmas, from the tree and the stocking to the snowman, the chimney and the Advent calendar. Each has four answers to pick from, so they work for kids and grown-ups alike.",
+      howTo: [
+        "Tap one of the four answers before the time bar runs out: right answers score 100, plus up to 100 for speed.",
+        "After each question you see the right answer, often with a fun fact.",
+        "Play solo, take turns round one phone in Party mode, or choose Online for up to 8 people answering at once.",
+      ],
+      tips: [
+        "Read all four answers before you tap.",
+        "Say it out loud: talking it through jogs the memory.",
+        "Want a mix? The main Christmas Quiz page has every pack.",
+      ],
+      faq: [
+        ["What are some Christmas riddles for kids?", "'I have a carrot for a nose and coal for eyes; I disappear when the sun comes out' (a snowman) is a favourite. This page has 25, each with four answers."],
+        ["Can we play together?", "Yes: Party mode passes one phone round the table, and Online lets up to 8 people play from their own phones with a link."],
+        ["Is it free?", "Yes, free in the browser on any phone, tablet or computer, with no account and no download."],
+      ],
+    },
+    "xmasquiz-emoji": {
+      intro:
+        "A Christmas emoji quiz: guess the Christmas film or song from three or four emojis, like a house, a boy and a plane for Home Alone. 15 puzzles with four answers each, playable solo, round one phone or online with up to 8.",
+      howTo: [
+        "Tap one of the four answers before the time bar runs out: right answers score 100, plus up to 100 for speed.",
+        "After each question you see the right answer, often with a fun fact.",
+        "Play solo, take turns round one phone in Party mode, or choose Online for up to 8 people answering at once.",
+      ],
+      tips: [
+        "Read all four answers before you tap.",
+        "Say it out loud: talking it through jogs the memory.",
+        "Want a mix? The main Christmas Quiz page has every pack.",
+      ],
+      faq: [
+        ["What is a Christmas emoji quiz?", "You see a few emojis and guess the Christmas film or song they stand for. 🔔🔔🛷 is Jingle Bells; 🏠👦🧳✈️ is Home Alone."],
+        ["Can we play together?", "Yes: Party mode passes one phone round the table, and Online lets up to 8 people play from their own phones with a link."],
+        ["Is it free?", "Yes, free in the browser on any phone, tablet or computer, with no account and no download."],
+      ],
+    },
     "solitaire-turn-3": {
       intro:
         "Klondike Solitaire turn 3 is classic Solitaire where the deck turns over three cards at a time and only the top one can be played. It's the traditional way to play and a real step up from turn 1. Every deal here has been checked by a solver, so every game you start can be won.",
@@ -144,6 +254,116 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   es: {
+    "bingo-christmas": {
+      intro:
+        "Bingo de Navidad gratis: juega online con la familia esté donde esté, contra Hops y sus amigos, o abre Cantar para un bingo navideño en casa con cartones para imprimir. Elige 90 o 75 bolas, marca los números y canta primero cada premio.",
+      howTo: [
+        "Elige 90 o 75 bolas y la velocidad.",
+        "Marca los números según salen y canta primero cada premio: línea, doble línea y bingo.",
+        "Para jugar en la mesa, elige Cantar, imprime seis cartones navideños y muestra el tablero en la tele.",
+      ],
+      tips: [
+        "Deja que el más pequeño pulse Siguiente bola: le encanta.",
+        "Pequeños premios por línea mantienen a todos jugando hasta el bingo.",
+      ],
+      faq: [
+        ["¿Cómo se juega al bingo de Navidad?", "Como el bingo de siempre: cada uno con su cartón, se sacan bolas y gana quien completa primero línea o cartón. Aquí con colores navideños, online o en casa."],
+        ["¿Puedo imprimir cartones de bingo navideños?", "Sí. En Cantar, toca Imprimir 6 cartones y canta la partida desde el móvil, la tableta o la tele."],
+      ],
+    },
+    "bingo-caller": {
+      intro:
+        "Cantor de bingo online gratis: saca las bolas una a una, ve todos los números en el tablero, escucha cada número en voz alta e imprime cartones. Sirve para bingo de 90 bolas (el de España) y de 75 bolas, en móvil, tableta, portátil o tele.",
+      howTo: [
+        "Elige 90 o 75 bolas.",
+        "Toca Siguiente bola en cada número o activa Automático y la velocidad.",
+        "Comprueba el cartón ganador con el tablero, donde se iluminan los números que han salido. Nueva partida reinicia las bolas.",
+      ],
+      tips: [
+        "Proyecta la pantalla en la tele para que todos vean el tablero.",
+        "Activa Leer en voz alta y así el cantor también juega.",
+      ],
+      faq: [
+        ["¿Qué es un cantor de bingo?", "Quien saca y anuncia los números. Este los saca al azar, los muestra en el tablero y los lee en voz alta."],
+        ["¿Puedo imprimir cartones gratis?", "Sí. Toca Imprimir 6 cartones; repítelo para más, cada cartón es distinto."],
+      ],
+    },
+    "wordsearch-christmas": {
+      intro:
+        "Una sopa de letras de Navidad gratis para jugar online: encuentra palabras navideñas como belén, reno, villancico, turrón y espumillón en horizontal, vertical y diagonal. Cuatro listas (Navidad, invierno, comida navideña y taller de juguetes), tres tamaños de Fácil a Difícil y un tablero nuevo en cada partida, sin imprimir nada.",
+      howTo: [
+        "Elige Fácil, Medio o Difícil. Cada tablero esconde de 8 a 14 palabras de un tema navideño.",
+        "Desliza el dedo por una palabra o toca su primera y última letra. Van en horizontal, vertical, diagonal y, en Difícil, al revés.",
+        "Encuentra todas las palabras de la lista. Cuanto más rápido, más larga la racha y más puntos.",
+      ],
+      tips: [
+        "Busca primero las letras raras: la Ñ de MUÑECO o la doble L de VILLANCICO destacan.",
+        "Las palabras largas como ESPUMILLON se ven mejor al principio.",
+        "¿Atascado? Una pista ilumina la primera letra de una palabra que te falta.",
+      ],
+      faq: [
+        ["¿Hay sopa de letras de Navidad para imprimir?", "Esta se juega en pantalla y crea un tablero nuevo cada vez, así que nunca se acaba. Es gratis en móvil, tableta u ordenador, sin imprimir."],
+        ["¿Sirve para niños?", "Fácil usa palabras cortas en un tablero pequeño, ideal para los peques; Difícil es un reto para adultos."],
+        ["¿Qué palabras navideñas tiene?", "Navidad (belén, reyes, estrella), invierno (nieve, bufanda, patines), comida navideña (turrón, polvorón, roscón) y el taller de juguetes."],
+      ],
+    },
+    "xmasquiz-movies": {
+      intro:
+        "Preguntas de películas de Navidad con respuesta: 24 preguntas sobre las películas navideñas que todos vemos, de Solo en casa y Elf a Polar Express, Klaus o Jungla de cristal. Cuatro respuestas, reloj con puntos extra, modo Fiesta en familia u online hasta 8.",
+      howTo: [
+        "Toca una de las cuatro respuestas antes de que acabe el tiempo: acertar da 100 puntos y hasta 100 más por rapidez.",
+        "Tras cada pregunta ves la respuesta correcta, a menudo con un dato curioso.",
+        "Juega solo, por turnos en un móvil en modo Fiesta, o en línea con hasta 8 personas a la vez.",
+      ],
+      tips: [
+        "Lee las cuatro respuestas antes de tocar.",
+        "Dilo en voz alta: ayuda a recordar.",
+        "¿Quieres de todo? La página principal del Quiz de Navidad tiene todos los temas.",
+      ],
+      faq: [
+        ["¿Qué preguntas de películas navideñas son buenas?", "A dónde vuela la familia de Kevin en Solo en casa (París), quién interpreta a Buddy en Elf (Will Ferrell) o el oficio de Jesper en Klaus (cartero): todas están aquí, con 21 más."],
+        ["¿Podemos jugar juntos?", "Sí: el modo Fiesta pasa un móvil por la mesa y en línea pueden jugar hasta 8 personas desde su móvil con un enlace."],
+        ["¿Es gratis?", "Sí, gratis en el navegador de cualquier móvil, tableta u ordenador, sin cuenta ni descargas."],
+      ],
+    },
+    "xmasquiz-riddles": {
+      intro:
+        "Adivinanzas de Navidad con respuesta: 25 adivinanzas de «¿Qué soy?» sobre lo que ves en Navidad, del árbol y el calcetín al muñeco de nieve, la chimenea y el calendario de Adviento. Cuatro respuestas para elegir, ideales para niños y mayores.",
+      howTo: [
+        "Toca una de las cuatro respuestas antes de que acabe el tiempo: acertar da 100 puntos y hasta 100 más por rapidez.",
+        "Tras cada pregunta ves la respuesta correcta, a menudo con un dato curioso.",
+        "Juega solo, por turnos en un móvil en modo Fiesta, o en línea con hasta 8 personas a la vez.",
+      ],
+      tips: [
+        "Lee las cuatro respuestas antes de tocar.",
+        "Dilo en voz alta: ayuda a recordar.",
+        "¿Quieres de todo? La página principal del Quiz de Navidad tiene todos los temas.",
+      ],
+      faq: [
+        ["¿Qué adivinanzas de Navidad hay para niños?", "«Tengo una zanahoria por nariz y carbón por ojos, y desaparezco cuando sale el sol» (un muñeco de nieve) es de las favoritas. Aquí hay 25, con cuatro respuestas."],
+        ["¿Podemos jugar juntos?", "Sí: el modo Fiesta pasa un móvil por la mesa y en línea pueden jugar hasta 8 personas desde su móvil con un enlace."],
+        ["¿Es gratis?", "Sí, gratis en el navegador de cualquier móvil, tableta u ordenador, sin cuenta ni descargas."],
+      ],
+    },
+    "xmasquiz-emoji": {
+      intro:
+        "Un quiz de emojis navideño: adivina la película o canción de Navidad con tres o cuatro emojis, como una casa, un niño y un avión para Solo en casa. 15 retos con cuatro respuestas, solo, pasando el móvil u online hasta 8.",
+      howTo: [
+        "Toca una de las cuatro respuestas antes de que acabe el tiempo: acertar da 100 puntos y hasta 100 más por rapidez.",
+        "Tras cada pregunta ves la respuesta correcta, a menudo con un dato curioso.",
+        "Juega solo, por turnos en un móvil en modo Fiesta, o en línea con hasta 8 personas a la vez.",
+      ],
+      tips: [
+        "Lee las cuatro respuestas antes de tocar.",
+        "Dilo en voz alta: ayuda a recordar.",
+        "¿Quieres de todo? La página principal del Quiz de Navidad tiene todos los temas.",
+      ],
+      faq: [
+        ["¿Qué es un quiz de emojis navideño?", "Ves unos emojis y adivinas la película o canción de Navidad que representan. 🔔🔔🛷 es Jingle Bells; 🏠👦🧳✈️ es Solo en casa."],
+        ["¿Podemos jugar juntos?", "Sí: el modo Fiesta pasa un móvil por la mesa y en línea pueden jugar hasta 8 personas desde su móvil con un enlace."],
+        ["¿Es gratis?", "Sí, gratis en el navegador de cualquier móvil, tableta u ordenador, sin cuenta ni descargas."],
+      ],
+    },
     "solitaire-turn-3": {
       intro:
         "El solitario de 3 cartas es el Klondike clásico en el que el mazo levanta tres cartas a la vez y solo se puede jugar la de arriba. Es la forma tradicional de jugar y un buen salto respecto al de 1 carta. Todas las manos de esta página las ha comprobado un programa, así que todas tienen solución.",
@@ -280,6 +500,116 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   pt: {
+    "bingo-christmas": {
+      intro:
+        "Bingo de Natal grátis: jogue online com a família onde ela estiver, contra o Hops e os amigos dele, ou abra o Sorteador para um bingo de Natal em casa com cartelas para imprimir. Escolha 75 ou 90 bolas, marque os números e grite primeiro cada prêmio.",
+      howTo: [
+        "Escolha 75 ou 90 bolas e a velocidade.",
+        "Marque os números conforme saem e grite primeiro cada prêmio: linha e depois cartela cheia.",
+        "Para jogar à mesa, escolha Cantar, imprima seis cartelas de Natal e mostre o painel na TV.",
+      ],
+      tips: [
+        "Deixe o mais novo apertar Próxima bola: é a tarefa favorita dele.",
+        "Prêmios pequenos por linha mantêm todos no jogo até a cartela cheia.",
+      ],
+      faq: [
+        ["Como jogar bingo de Natal?", "Como o bingo de sempre: cada um com sua cartela, as bolas saem uma a uma e vence quem completar primeiro a linha ou a cartela. Aqui com cores de Natal, online ou em casa."],
+        ["Posso imprimir cartelas de bingo de Natal?", "Sim. No modo Cantar, toque em Imprimir 6 cartelas e conduza o jogo pelo celular, tablet ou TV."],
+      ],
+    },
+    "bingo-caller": {
+      intro:
+        "Sorteador de bingo online grátis: sorteie as bolas uma a uma, veja todos os números no painel, ouça cada número em voz alta e imprima cartelas. Serve para bingo de 75 bolas (o do Brasil) e de 90 bolas, no celular, tablet, notebook ou TV.",
+      howTo: [
+        "Escolha 75 ou 90 bolas.",
+        "Toque em Próxima bola a cada número ou ligue o Automático e a velocidade.",
+        "Confira a cartela vencedora no painel, onde os números sorteados ficam acesos. Novo jogo recomeça.",
+      ],
+      tips: [
+        "Espelhe a tela na TV para todos verem o painel.",
+        "Ligue Ler em voz alta para quem sorteia jogar também.",
+      ],
+      faq: [
+        ["O que é um sorteador de bingo?", "É quem (ou o que) sorteia e anuncia os números. Este sorteia ao acaso, mostra o painel e lê cada número em voz alta."],
+        ["Posso imprimir cartelas grátis?", "Sim. Toque em Imprimir 6 cartelas; repita para mais, cada cartela é diferente."],
+      ],
+    },
+    "wordsearch-christmas": {
+      intro:
+        "Um caça-palavras de Natal grátis para jogar online: ache palavras de Natal como rena, presépio, panetone, guirlanda e rabanada na horizontal, na vertical e na diagonal. Quatro listas (Natal, inverno, ceia de Natal e oficina do Noel), três tamanhos do Fácil ao Difícil e uma grade nova a cada jogo, sem precisar imprimir.",
+      howTo: [
+        "Escolha Fácil, Médio ou Difícil. Cada grade esconde de 8 a 14 palavras de um tema de Natal.",
+        "Deslize o dedo sobre a palavra ou toque na primeira e na última letra. Elas vão na horizontal, vertical, diagonal e, no Difícil, de trás para frente.",
+        "Ache todas as palavras da lista. Quanto mais rápido, maior a sequência e mais pontos.",
+      ],
+      tips: [
+        "Procure primeiro letras raras: o Ç de LAÇO ou o LH de BACALHAU se destacam.",
+        "Palavras longas como GUIRLANDA são mais fáceis de ver no começo.",
+        "Travou? Uma dica acende a primeira letra de uma palavra que falta.",
+      ],
+      faq: [
+        ["Tem caça-palavras de Natal para imprimir?", "Este é jogado na tela e cria uma grade nova a cada vez, então nunca acaba. É grátis no celular, tablet ou computador, sem imprimir."],
+        ["Serve para crianças?", "O Fácil usa palavras curtas numa grade menor, ótimo para os pequenos; o Difícil é um desafio para adultos."],
+        ["Quais palavras de Natal tem?", "Natal (rena, sino, presépio), inverno (neve, cachecol, lareira), ceia (panetone, rabanada, peru) e a oficina do Noel."],
+      ],
+    },
+    "xmasquiz-movies": {
+      intro:
+        "Perguntas sobre filmes de Natal com resposta: 24 perguntas sobre os filmes de Natal que todo mundo vê, de Esqueceram de Mim e O Expresso Polar a Klaus e Duro de Matar. Quatro respostas, relógio com pontos extras, modo Festa ou online com até 8.",
+      howTo: [
+        "Toque numa das quatro respostas antes que o tempo acabe: acertar vale 100 pontos e até mais 100 pela rapidez.",
+        "Depois de cada pergunta aparece a resposta certa, muitas vezes com uma curiosidade.",
+        "Jogue sozinho, revezando um celular no modo Festa, ou Online com até 8 pessoas ao mesmo tempo.",
+      ],
+      tips: [
+        "Leia as quatro respostas antes de tocar.",
+        "Fale em voz alta: ajuda a lembrar.",
+        "Quer de tudo um pouco? A página principal do Quiz de Natal tem todos os temas.",
+      ],
+      faq: [
+        ["Quais são boas perguntas sobre filmes de Natal?", "Para onde voa a família de Kevin em Esqueceram de Mim (Paris), quem faz o Buddy em Um Duende em Nova York (Will Ferrell) e a profissão de Jesper em Klaus (carteiro): todas estão aqui, com mais 21."],
+        ["Dá para jogar junto?", "Sim: o modo Festa passa um celular pela mesa, e no Online até 8 pessoas jogam do próprio celular com um link."],
+        ["É grátis?", "Sim, grátis no navegador de qualquer celular, tablet ou computador, sem conta nem download."],
+      ],
+    },
+    "xmasquiz-riddles": {
+      intro:
+        "Charadas de Natal com resposta: 25 charadas do tipo «O que sou eu?» sobre o que se vê no Natal, da árvore e da meia ao boneco de neve, à chaminé e ao calendário do Advento. Quatro respostas para escolher, para crianças e adultos.",
+      howTo: [
+        "Toque numa das quatro respostas antes que o tempo acabe: acertar vale 100 pontos e até mais 100 pela rapidez.",
+        "Depois de cada pergunta aparece a resposta certa, muitas vezes com uma curiosidade.",
+        "Jogue sozinho, revezando um celular no modo Festa, ou Online com até 8 pessoas ao mesmo tempo.",
+      ],
+      tips: [
+        "Leia as quatro respostas antes de tocar.",
+        "Fale em voz alta: ajuda a lembrar.",
+        "Quer de tudo um pouco? A página principal do Quiz de Natal tem todos os temas.",
+      ],
+      faq: [
+        ["Quais charadas de Natal servem para crianças?", "«Tenho cenoura no nariz e carvão nos olhos, e sumo quando o sol aparece» (um boneco de neve) é uma das favoritas. Aqui são 25, cada uma com quatro respostas."],
+        ["Dá para jogar junto?", "Sim: o modo Festa passa um celular pela mesa, e no Online até 8 pessoas jogam do próprio celular com um link."],
+        ["É grátis?", "Sim, grátis no navegador de qualquer celular, tablet ou computador, sem conta nem download."],
+      ],
+    },
+    "xmasquiz-emoji": {
+      intro:
+        "Um quiz de emojis de Natal: adivinhe o filme ou a música de Natal por três ou quatro emojis, como uma casa, um menino e um avião para Esqueceram de Mim. 15 desafios com quatro respostas, sozinho, passando o celular ou online com até 8.",
+      howTo: [
+        "Toque numa das quatro respostas antes que o tempo acabe: acertar vale 100 pontos e até mais 100 pela rapidez.",
+        "Depois de cada pergunta aparece a resposta certa, muitas vezes com uma curiosidade.",
+        "Jogue sozinho, revezando um celular no modo Festa, ou Online com até 8 pessoas ao mesmo tempo.",
+      ],
+      tips: [
+        "Leia as quatro respostas antes de tocar.",
+        "Fale em voz alta: ajuda a lembrar.",
+        "Quer de tudo um pouco? A página principal do Quiz de Natal tem todos os temas.",
+      ],
+      faq: [
+        ["O que é um quiz de emojis de Natal?", "Você vê alguns emojis e adivinha o filme ou a música de Natal. 🔔🔔🛷 é Jingle Bells; 🏠👦🧳✈️ é Esqueceram de Mim."],
+        ["Dá para jogar junto?", "Sim: o modo Festa passa um celular pela mesa, e no Online até 8 pessoas jogam do próprio celular com um link."],
+        ["É grátis?", "Sim, grátis no navegador de qualquer celular, tablet ou computador, sem conta nem download."],
+      ],
+    },
     "solitaire-turn-3": {
       intro:
         "A Paciência 3 cartas é o Klondike clássico em que o monte vira três cartas por vez e só a de cima pode ser jogada. É o jeito tradicional de jogar e um passo acima da versão de 1 carta. Todas as mãos desta página foram conferidas por um programa, então toda partida tem solução.",
@@ -416,6 +746,116 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   tr: {
+    "bingo-christmas": {
+      intro:
+        "Ücretsiz yılbaşı tombalası: ailenle nerede olursanız olun çevrimiçi oyna, Hops ve arkadaşlarına karşı oyna ya da Torba'yı açıp evde yazdırılabilir kartlarla yılbaşı tombalası çek. 90 ya da 75 top seç, sayıları işaretle ve her ödülü ilk sen bağır.",
+      howTo: [
+        "90 ya da 75 top ve hızı seç.",
+        "Çekilen sayıları işaretle, her ödülü ilk sen al: 1. çinko, 2. çinko ve tombala.",
+        "Sofrada oynamak için Torba'yı seç, altı kart yazdır ve tabloyu TV'de göster.",
+      ],
+      tips: [
+        "Torbayı en küçüğe çektir: en sevdiği iş olur.",
+        "Her çinkoya küçük bir hediye herkesi tombalaya kadar oyunda tutar.",
+      ],
+      faq: [
+        ["Yılbaşı tombalası nasıl oynanır?", "Her oyuncunun bir kartı olur, torbadan sayılar tek tek çekilir; bir sırayı ilk tamamlayan çinko, tüm kartı ilk dolduran tombala yapar."],
+        ["Tombala kartı yazdırabilir miyim?", "Evet. Torba modunda 6 kart yazdır'a dokun ve oyunu telefondan, tabletten ya da TV'den çek."],
+      ],
+    },
+    "bingo-caller": {
+      intro:
+        "Ücretsiz online tombala torbası: topları tek tek çek, çıkan her sayıyı tabloda gör, sayıları sesli okut ve kartları yazdır. 90 toplu tombala ve 75 toplu bingo için; telefonda, tablette, bilgisayarda ya da TV'de.",
+      howTo: [
+        "90 ya da 75 top seç.",
+        "Her sayı için Sonraki top'a dokun ya da Otomatik çek'i aç ve hızı seç.",
+        "Kazanan kartı, çekilen sayıların yandığı tabloyla kontrol et. Yeni oyun torbayı sıfırlar.",
+      ],
+      tips: [
+        "Ekranı TV'ye yansıt, herkes tabloyu görsün.",
+        "Sesli oku'yu aç, torbayı çeken de oynasın.",
+      ],
+      faq: [
+        ["Tombala torbası ne işe yarar?", "Sayıları rastgele çeker, tabloda gösterir ve sesli okur; evde, ofiste ya da sınıfta tombala için."],
+        ["Kart yazdırmak ücretsiz mi?", "Evet. 6 kart yazdır'a dokun; daha fazlası için tekrarla, her kart farklıdır."],
+      ],
+    },
+    "wordsearch-christmas": {
+      intro:
+        "Çevrimiçi oynanan ücretsiz yılbaşı kelime avı: Noel Baba, kızak, geyik, kestane ve hediye gibi kelimeleri yatay, dikey ve çapraz bul. Dört liste (yılbaşı, kış, yılbaşı sofrası ve oyuncak atölyesi), Kolay'dan Zor'a üç boyut ve her oyunda yeni bir tablo; yazdırmaya gerek yok.",
+      howTo: [
+        "Kolay, Orta ya da Zor'u seç. Her tabloda bir temadan 8–14 kelime saklı.",
+        "Parmağını kelimenin üstünden kaydır ya da ilk ve son harfine dokun. Kelimeler yatay, dikey, çapraz ve Zor'da tersten gider.",
+        "Listedeki her kelimeyi bul. Ne kadar hızlı bulursan seri o kadar uzar, puan o kadar artar.",
+      ],
+      tips: [
+        "Önce nadir harflere bak: ŞÖMİNE'deki Ş ve Ö hemen göze çarpar.",
+        "KARDANADAM gibi uzun kelimeler başta daha kolay görünür.",
+        "Takıldın mı? İpucu, bulmadığın bir kelimenin ilk harfini yakar.",
+      ],
+      faq: [
+        ["Yazdırılabilir yılbaşı kelime avı var mı?", "Bu ekranda oynanır ve her seferinde yeni bir tablo üretir, yani hiç bitmez. Telefonda, tablette ve bilgisayarda ücretsizdir."],
+        ["Çocuklar için uygun mu?", "Kolay, küçük bir tabloda kısa kelimeler kullanır; Zor büyükler için gerçek bir meydan okumadır."],
+        ["Hangi kelimeler var?", "Yılbaşı (Noel Baba, çam, yıldız), kış (kar, atkı, paten), yılbaşı sofrası (hindi, kestane, mandalina) ve oyuncak atölyesi."],
+      ],
+    },
+    "xmasquiz-movies": {
+      intro:
+        "Cevaplı Noel filmleri soruları: Evde Tek Başına ve Elf'ten Kutup Ekspresi, Klaus ve Zor Ölüm'e, herkesin izlediği Noel filmleri üzerine 24 soru. Dört cevap, ek puan veren saat, aileyle Parti modu ya da 8 kişiye kadar çevrimiçi.",
+      howTo: [
+        "Süre bitmeden dört cevaptan birine dokun: doğru cevap 100 puan, hıza göre 100 puana kadar ek.",
+        "Her sorudan sonra doğru cevabı, çoğu zaman ilginç bir bilgiyle görürsün.",
+        "Tek başına oyna, Parti modunda telefonu dolaştır ya da 8 kişiye kadar Çevrimiçi oyna.",
+      ],
+      tips: [
+        "Dokunmadan önce dört cevabı da oku.",
+        "Sesli düşün: hatırlamaya yardım eder.",
+        "Karışık mı istersin? Ana Yılbaşı Bilgi Yarışması sayfasında tüm paketler var.",
+      ],
+      faq: [
+        ["İyi Noel filmi soruları neler?", "Evde Tek Başına'da ailenin nereye uçtuğu (Paris), Elf'te Buddy'yi kimin oynadığı (Will Ferrell) ve Klaus'ta Jesper'ın mesleği (postacı) bu yarışmada; 21 soru daha var."],
+        ["Birlikte oynayabilir miyiz?", "Evet: Parti modunda telefon sofrada dolaşır, Çevrimiçi'de 8 kişiye kadar herkes kendi telefonundan bağlantıyla katılır."],
+        ["Ücretsiz mi?", "Evet, her telefon, tablet ve bilgisayarda tarayıcıda ücretsiz; hesap ve indirme yok."],
+      ],
+    },
+    "xmasquiz-riddles": {
+      intro:
+        "Cevaplı kış ve yılbaşı bilmeceleri: ağaçtan çoraba, kardan adamdan bacaya ve advent takvimine, yılbaşında gördüğün şeyler üzerine 25 'Ben neyim?' bilmecesi. Dört cevaptan birini seç; çocuklar ve büyükler için.",
+      howTo: [
+        "Süre bitmeden dört cevaptan birine dokun: doğru cevap 100 puan, hıza göre 100 puana kadar ek.",
+        "Her sorudan sonra doğru cevabı, çoğu zaman ilginç bir bilgiyle görürsün.",
+        "Tek başına oyna, Parti modunda telefonu dolaştır ya da 8 kişiye kadar Çevrimiçi oyna.",
+      ],
+      tips: [
+        "Dokunmadan önce dört cevabı da oku.",
+        "Sesli düşün: hatırlamaya yardım eder.",
+        "Karışık mı istersin? Ana Yılbaşı Bilgi Yarışması sayfasında tüm paketler var.",
+      ],
+      faq: [
+        ["Çocuklar için kış bilmeceleri neler?", "'Burnum havuç, gözlerim kömür; güneş çıkınca kaybolurum' (kardan adam) en sevilenlerden. Burada dört cevaplı 25 bilmece var."],
+        ["Birlikte oynayabilir miyiz?", "Evet: Parti modunda telefon sofrada dolaşır, Çevrimiçi'de 8 kişiye kadar herkes kendi telefonundan bağlantıyla katılır."],
+        ["Ücretsiz mi?", "Evet, her telefon, tablet ve bilgisayarda tarayıcıda ücretsiz; hesap ve indirme yok."],
+      ],
+    },
+    "xmasquiz-emoji": {
+      intro:
+        "Yılbaşı emoji yarışması: üç dört emojiden Noel filmini ya da şarkısını tahmin et; ev, çocuk ve uçak Evde Tek Başına gibi. Dört cevaplı 15 bulmaca; tek başına, telefonu dolaştırarak ya da 8 kişiye kadar çevrimiçi.",
+      howTo: [
+        "Süre bitmeden dört cevaptan birine dokun: doğru cevap 100 puan, hıza göre 100 puana kadar ek.",
+        "Her sorudan sonra doğru cevabı, çoğu zaman ilginç bir bilgiyle görürsün.",
+        "Tek başına oyna, Parti modunda telefonu dolaştır ya da 8 kişiye kadar Çevrimiçi oyna.",
+      ],
+      tips: [
+        "Dokunmadan önce dört cevabı da oku.",
+        "Sesli düşün: hatırlamaya yardım eder.",
+        "Karışık mı istersin? Ana Yılbaşı Bilgi Yarışması sayfasında tüm paketler var.",
+      ],
+      faq: [
+        ["Emoji yarışması nedir?", "Birkaç emoji görür ve hangi Noel filmi ya da şarkısı olduğunu tahmin edersin. 🔔🔔🛷 Jingle Bells'tir; 🏠👦🧳✈️ Evde Tek Başına'dır."],
+        ["Birlikte oynayabilir miyiz?", "Evet: Parti modunda telefon sofrada dolaşır, Çevrimiçi'de 8 kişiye kadar herkes kendi telefonundan bağlantıyla katılır."],
+        ["Ücretsiz mi?", "Evet, her telefon, tablet ve bilgisayarda tarayıcıda ücretsiz; hesap ve indirme yok."],
+      ],
+    },
     "solitaire-turn-3": {
       intro:
         "Solitaire 3 kart, desteden aynı anda üç kartın açıldığı ve yalnızca en üsttekinin oynanabildiği klasik Klondike'tır. Geleneksel oynanış budur ve tek kartlı sürüme göre gerçek bir adım yukarıdır. Bu sayfadaki her el bir çözücüyle kontrol edildi, yani başladığın her oyun kazanılabilir.",
@@ -552,6 +992,116 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   fr: {
+    "bingo-christmas": {
+      intro:
+        "Loto de Noël gratuit : jouez en ligne en famille où que vous soyez, contre Hops et ses amis, ou ouvrez le Tirage pour un loto de Noël à la maison avec des cartons à imprimer. Choisissez 90 ou 75 boules, marquez les numéros et criez le premier à chaque gain.",
+      howTo: [
+        "Choisissez 90 ou 75 boules et la vitesse.",
+        "Marquez les numéros tirés et criez le premier chaque gain : quine, double quine, carton plein.",
+        "Pour jouer à table, choisissez Tirage, imprimez six cartons de Noël et affichez le tableau sur la télé.",
+      ],
+      tips: [
+        "Laissez le plus jeune toucher Boule suivante : c'est son rôle préféré.",
+        "De petits lots pour chaque quine gardent tout le monde en jeu jusqu'au carton plein.",
+      ],
+      faq: [
+        ["Comment jouer au loto de Noël ?", "Comme un loto classique : chacun son carton, on tire les boules une à une et le premier à faire une quine ou carton plein gagne. Ici aux couleurs de Noël, en ligne ou à la maison."],
+        ["Peut-on imprimer des cartons de loto de Noël ?", "Oui. En mode Tirage, touchez Imprimer 6 cartons et animez la partie depuis le téléphone, la tablette ou la télé."],
+      ],
+    },
+    "bingo-caller": {
+      intro:
+        "Tirage de loto en ligne gratuit : tirez les boules une à une, voyez tous les numéros sortis sur le tableau, faites lire chaque numéro à voix haute et imprimez des cartons. Pour le loto à 90 boules et le bingo à 75, sur téléphone, tablette, ordinateur ou télé.",
+      howTo: [
+        "Choisissez 90 ou 75 boules.",
+        "Touchez Boule suivante à chaque tirage, ou activez Tirage auto et la vitesse.",
+        "Vérifiez le carton gagnant sur le tableau où les numéros sortis sont allumés. Nouvelle partie remet les boules.",
+      ],
+      tips: [
+        "Affichez l'écran sur la télé pour que tous voient le tableau.",
+        "Activez Lire à voix haute pour que l'animateur joue aussi.",
+      ],
+      faq: [
+        ["À quoi sert un tirage de loto en ligne ?", "Il tire les numéros au hasard, les affiche sur un tableau et les annonce à voix haute, pour un loto en famille, en classe ou en association."],
+        ["Les cartons sont-ils gratuits ?", "Oui. Touchez Imprimer 6 cartons ; recommencez pour en avoir plus, chaque carton est différent."],
+      ],
+    },
+    "wordsearch-christmas": {
+      intro:
+        "Des mots mêlés de Noël gratuits en ligne : trouvez des mots de Noël comme traîneau, renne, bûche, guirlande et réveillon cachés à l'horizontale, à la verticale et en diagonale. Quatre listes (Noël, hiver, repas de Noël et atelier du Père Noël), trois tailles de Facile à Difficile et une nouvelle grille à chaque partie, sans rien imprimer.",
+      howTo: [
+        "Choisissez Facile, Moyen ou Difficile. Chaque grille cache 8 à 14 mots d'un thème de Noël.",
+        "Glissez sur un mot, ou touchez sa première et sa dernière lettre. Les mots vont à l'horizontale, à la verticale, en diagonale et, en Difficile, à l'envers.",
+        "Trouvez tous les mots de la liste. Plus vous êtes rapide, plus la série dure et plus vous marquez.",
+      ],
+      tips: [
+        "Cherchez d'abord les lettres rares : le Q de PAQUET ou le double S de CHAUSSETTE ressortent.",
+        "Les mots longs comme GUIRLANDE se repèrent mieux au début.",
+        "Bloqué ? Un indice allume la première lettre d'un mot manquant.",
+      ],
+      faq: [
+        ["Existe-t-il des mots mêlés de Noël à imprimer ?", "Ceux-ci se jouent à l'écran et une nouvelle grille est créée à chaque fois, donc on n'en manque jamais. Gratuit sur téléphone, tablette et ordinateur."],
+        ["Est-ce adapté aux enfants ?", "Facile utilise des mots courts sur une petite grille, parfait pour les enfants ; Difficile est un vrai défi pour les adultes."],
+        ["Quels mots de Noël y trouve-t-on ?", "Noël (sapin, étoile, lutin), l'hiver (neige, écharpe, luge), le repas de Noël (bûche, dinde, papillote) et l'atelier du Père Noël."],
+      ],
+    },
+    "xmasquiz-movies": {
+      intro:
+        "Quiz films de Noël avec réponses : 24 questions sur les films de Noël que tout le monde regarde, de Maman, j'ai raté l'avion et Elfe au Pôle Express, Klaus ou Piège de cristal. Quatre réponses, un chrono pour les bonus, mode Soirée en famille ou en ligne jusqu'à 8.",
+      howTo: [
+        "Touchez l'une des quatre réponses avant la fin du chrono : 100 points par bonne réponse, plus jusqu'à 100 pour la vitesse.",
+        "Après chaque question, la bonne réponse s'affiche, souvent avec une anecdote.",
+        "Jouez en solo, à tour de rôle sur un téléphone en mode Soirée, ou En ligne jusqu'à 8 en même temps.",
+      ],
+      tips: [
+        "Lisez les quatre réponses avant de toucher.",
+        "Dites-le à voix haute : ça aide la mémoire.",
+        "Envie de tout ? La page principale du Quiz de Noël a tous les thèmes.",
+      ],
+      faq: [
+        ["Quelles sont de bonnes questions sur les films de Noël ?", "Où s'envole la famille de Kevin dans Maman, j'ai raté l'avion (Paris), qui joue Buddy dans Elfe (Will Ferrell), le métier de Jesper dans Klaus (facteur) : elles sont toutes ici, avec 21 autres."],
+        ["Peut-on jouer ensemble ?", "Oui : le mode Soirée fait passer un téléphone autour de la table, et En ligne jusqu'à 8 personnes jouent depuis leur téléphone avec un lien."],
+        ["Est-ce gratuit ?", "Oui, gratuit dans le navigateur de tout téléphone, tablette ou ordinateur, sans compte ni téléchargement."],
+      ],
+    },
+    "xmasquiz-riddles": {
+      intro:
+        "Devinettes de Noël avec réponses : 25 devinettes « Qui suis-je ? » sur ce qu'on voit à Noël, du sapin et de la chaussette au bonhomme de neige, à la cheminée et au calendrier de l'Avent. Quatre réponses au choix, pour petits et grands.",
+      howTo: [
+        "Touchez l'une des quatre réponses avant la fin du chrono : 100 points par bonne réponse, plus jusqu'à 100 pour la vitesse.",
+        "Après chaque question, la bonne réponse s'affiche, souvent avec une anecdote.",
+        "Jouez en solo, à tour de rôle sur un téléphone en mode Soirée, ou En ligne jusqu'à 8 en même temps.",
+      ],
+      tips: [
+        "Lisez les quatre réponses avant de toucher.",
+        "Dites-le à voix haute : ça aide la mémoire.",
+        "Envie de tout ? La page principale du Quiz de Noël a tous les thèmes.",
+      ],
+      faq: [
+        ["Quelles devinettes de Noël pour les enfants ?", "« J'ai une carotte pour nez, du charbon pour yeux, et je disparais quand le soleil revient » (un bonhomme de neige) est une favorite. Il y en a 25 ici, à quatre réponses."],
+        ["Peut-on jouer ensemble ?", "Oui : le mode Soirée fait passer un téléphone autour de la table, et En ligne jusqu'à 8 personnes jouent depuis leur téléphone avec un lien."],
+        ["Est-ce gratuit ?", "Oui, gratuit dans le navigateur de tout téléphone, tablette ou ordinateur, sans compte ni téléchargement."],
+      ],
+    },
+    "xmasquiz-emoji": {
+      intro:
+        "Un quiz emoji de Noël : devinez le film ou la chanson de Noël à partir de trois ou quatre emojis, comme une maison, un garçon et un avion pour Maman, j'ai raté l'avion. 15 énigmes à quatre réponses, en solo, à plusieurs sur un téléphone ou en ligne jusqu'à 8.",
+      howTo: [
+        "Touchez l'une des quatre réponses avant la fin du chrono : 100 points par bonne réponse, plus jusqu'à 100 pour la vitesse.",
+        "Après chaque question, la bonne réponse s'affiche, souvent avec une anecdote.",
+        "Jouez en solo, à tour de rôle sur un téléphone en mode Soirée, ou En ligne jusqu'à 8 en même temps.",
+      ],
+      tips: [
+        "Lisez les quatre réponses avant de toucher.",
+        "Dites-le à voix haute : ça aide la mémoire.",
+        "Envie de tout ? La page principale du Quiz de Noël a tous les thèmes.",
+      ],
+      faq: [
+        ["Qu'est-ce qu'un quiz emoji de Noël ?", "On voit quelques emojis et on devine le film ou la chanson de Noël. 🔔🔔🛷, c'est Jingle Bells ; 🏠👦🧳✈️, c'est Maman, j'ai raté l'avion."],
+        ["Peut-on jouer ensemble ?", "Oui : le mode Soirée fait passer un téléphone autour de la table, et En ligne jusqu'à 8 personnes jouent depuis leur téléphone avec un lien."],
+        ["Est-ce gratuit ?", "Oui, gratuit dans le navigateur de tout téléphone, tablette ou ordinateur, sans compte ni téléchargement."],
+      ],
+    },
     "solitaire-turn-3": {
       intro:
         "Le solitaire 3 cartes, c'est le Klondike classique où la pioche retourne trois cartes à la fois et où seule celle du dessus se joue. C'est la façon traditionnelle de jouer, et un vrai cran au-dessus du tirage par une. Chaque donne de cette page a été vérifiée par un solveur : toutes les parties sont gagnables.",
@@ -688,6 +1238,116 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   de: {
+    "bingo-christmas": {
+      intro:
+        "Weihnachtsbingo kostenlos: online mit der Familie spielen, egal wo sie ist, gegen Hops und seine Freunde antreten oder die Ziehung für ein Weihnachtsbingo zu Hause öffnen und Karten ausdrucken. Wähl 90 oder 75 Kugeln, markiere die Zahlen und ruf bei jedem Gewinn als Erster.",
+      howTo: [
+        "Wähle 90 oder 75 Kugeln und das Tempo.",
+        "Markiere die gezogenen Zahlen und hol dir jeden Gewinn zuerst: eine Reihe, zwei Reihen, volle Karte.",
+        "Für den Familientisch wähle Ziehen, druck sechs Weihnachtskarten und zeig die Tafel auf dem Fernseher.",
+      ],
+      tips: [
+        "Lass das jüngste Kind auf Nächste Kugel tippen: Das macht es am liebsten.",
+        "Kleine Preise für jede Reihe halten alle bis zur vollen Karte im Spiel.",
+      ],
+      faq: [
+        ["Wie spielt man Weihnachtsbingo?", "Wie normales Bingo: Jeder hat eine Karte, die Kugeln werden einzeln gezogen, und wer zuerst eine Reihe oder die volle Karte hat, gewinnt. Hier in Weihnachtsfarben, online oder zu Hause."],
+        ["Kann ich Weihnachtsbingo-Karten ausdrucken?", "Ja. Tippe im Modus Ziehen auf 6 Karten drucken und leite das Spiel am Handy, Tablet oder Fernseher."],
+      ],
+    },
+    "bingo-caller": {
+      intro:
+        "Kostenlose Bingo-Ziehung online: Kugeln einzeln ziehen, alle gezogenen Zahlen auf einer Tafel sehen, jede Zahl vorlesen lassen und Karten ausdrucken. Für Bingo mit 90 und 75 Kugeln, auf Handy, Tablet, Laptop oder Fernseher.",
+      howTo: [
+        "Wähle 90 oder 75 Kugeln.",
+        "Tippe für jede Zahl auf Nächste Kugel oder schalte Automatisch und das Tempo ein.",
+        "Prüfe die Gewinnerkarte an der Tafel, auf der alle gezogenen Zahlen leuchten. Neues Spiel setzt alles zurück.",
+      ],
+      tips: [
+        "Spiegle den Bildschirm auf den Fernseher, damit alle die Tafel sehen.",
+        "Schalte Vorlesen ein, dann spielt auch, wer zieht, mit.",
+      ],
+      faq: [
+        ["Was macht eine Bingo-Ziehung?", "Sie zieht die Zahlen zufällig, zeigt sie auf einer Tafel und liest sie vor, für Bingo zu Hause, in der Schule oder im Verein."],
+        ["Sind die Karten kostenlos?", "Ja. Tippe auf 6 Karten drucken; für mehr einfach wiederholen, jede Karte ist anders."],
+      ],
+    },
+    "wordsearch-christmas": {
+      intro:
+        "Ein kostenloses Weihnachts-Suchsel zum Spielen online: Finde Weihnachtswörter wie Christkind, Schlitten, Lametta, Lebkuchen und Stollen waagerecht, senkrecht und diagonal. Vier Wortlisten (Weihnachten, Winter, Weihnachtsessen und Wichtelwerkstatt), drei Größen von Leicht bis Schwer und in jedem Spiel ein neues Gitter, ganz ohne Ausdrucken.",
+      howTo: [
+        "Wähle Leicht, Mittel oder Schwer. Jedes Gitter versteckt 8 bis 14 Wörter eines Weihnachtsthemas.",
+        "Fahr über ein Wort oder tippe auf seinen ersten und letzten Buchstaben. Die Wörter laufen waagerecht, senkrecht, diagonal und auf Schwer auch rückwärts.",
+        "Finde alle Wörter der Liste. Je schneller, desto länger die Serie und desto mehr Punkte.",
+      ],
+      tips: [
+        "Such zuerst seltene Buchstaben: das Ü in GLÜHWEIN oder das Z in ZIMTSTERN fallen auf.",
+        "Lange Wörter wie CHRISTKIND sieht man am Anfang am leichtesten.",
+        "Festgefahren? Ein Tipp lässt den ersten Buchstaben eines fehlenden Wortes leuchten.",
+      ],
+      faq: [
+        ["Gibt es ein Weihnachts-Suchsel zum Ausdrucken?", "Dieses wird am Bildschirm gespielt und erzeugt jedes Mal ein neues Gitter, es geht also nie aus. Kostenlos auf Handy, Tablet und Computer."],
+        ["Ist es für Kinder geeignet?", "Leicht nutzt kurze Wörter auf einem kleinen Gitter, ideal für Kinder; Schwer ist eine echte Herausforderung für Erwachsene."],
+        ["Welche Wörter sind dabei?", "Weihnachten (Engel, Krippe, Stern), Winter (Schnee, Schal, Rodeln), Weihnachtsessen (Stollen, Lebkuchen, Gans) und die Wichtelwerkstatt."],
+      ],
+    },
+    "xmasquiz-movies": {
+      intro:
+        "Weihnachtsfilme-Quiz mit Antworten: 24 Fragen zu den Weihnachtsfilmen, die alle kennen, von Kevin – Allein zu Haus und Buddy über den Polarexpress bis Klaus und Stirb langsam. Vier Antworten, eine Uhr für Bonuspunkte, Party-Modus oder online mit bis zu 8.",
+      howTo: [
+        "Tippe vor Ablauf der Zeit auf eine der vier Antworten: Richtig gibt 100 Punkte, plus bis zu 100 fürs Tempo.",
+        "Nach jeder Frage siehst du die richtige Antwort, oft mit einem Fakt.",
+        "Spiel allein, reihum an einem Handy im Party-Modus oder Online mit bis zu 8 Leuten gleichzeitig.",
+      ],
+      tips: [
+        "Lies alle vier Antworten, bevor du tippst.",
+        "Sag es laut: Das hilft dem Gedächtnis.",
+        "Lust auf alles? Die Hauptseite des Weihnachtsquiz hat alle Pakete.",
+      ],
+      faq: [
+        ["Welche Fragen eignen sich für ein Weihnachtsfilme-Quiz?", "Wohin Kevins Familie fliegt (Paris), wer Buddy spielt (Will Ferrell) und welchen Beruf Jesper in Klaus hat (Postbote): Alles ist hier dabei, mit 21 weiteren Fragen."],
+        ["Können wir zusammen spielen?", "Ja: Im Party-Modus geht ein Handy reihum, und Online spielen bis zu 8 Leute mit einem Link vom eigenen Handy."],
+        ["Ist es kostenlos?", "Ja, kostenlos im Browser auf jedem Handy, Tablet oder Computer, ohne Konto und ohne Download."],
+      ],
+    },
+    "xmasquiz-riddles": {
+      intro:
+        "Weihnachtsrätsel mit Lösungen: 25 „Was bin ich?“-Rätsel über Dinge, die man an Weihnachten sieht, vom Tannenbaum und Strumpf bis zum Schneemann, Schornstein und Adventskalender. Je vier Antworten zur Auswahl, für Kinder und Erwachsene.",
+      howTo: [
+        "Tippe vor Ablauf der Zeit auf eine der vier Antworten: Richtig gibt 100 Punkte, plus bis zu 100 fürs Tempo.",
+        "Nach jeder Frage siehst du die richtige Antwort, oft mit einem Fakt.",
+        "Spiel allein, reihum an einem Handy im Party-Modus oder Online mit bis zu 8 Leuten gleichzeitig.",
+      ],
+      tips: [
+        "Lies alle vier Antworten, bevor du tippst.",
+        "Sag es laut: Das hilft dem Gedächtnis.",
+        "Lust auf alles? Die Hauptseite des Weihnachtsquiz hat alle Pakete.",
+      ],
+      faq: [
+        ["Welche Weihnachtsrätsel gibt es für Kinder?", "„Ich habe eine Karottennase und Kohleaugen und verschwinde, wenn die Sonne kommt“ (ein Schneemann) ist ein Liebling. Hier gibt es 25, je mit vier Antworten."],
+        ["Können wir zusammen spielen?", "Ja: Im Party-Modus geht ein Handy reihum, und Online spielen bis zu 8 Leute mit einem Link vom eigenen Handy."],
+        ["Ist es kostenlos?", "Ja, kostenlos im Browser auf jedem Handy, Tablet oder Computer, ohne Konto und ohne Download."],
+      ],
+    },
+    "xmasquiz-emoji": {
+      intro:
+        "Ein Weihnachts-Emoji-Quiz: Errate den Weihnachtsfilm oder das Lied aus drei oder vier Emojis, etwa Haus, Junge und Flugzeug für Kevin – Allein zu Haus. 15 Rätsel mit vier Antworten, allein, reihum am Handy oder online mit bis zu 8.",
+      howTo: [
+        "Tippe vor Ablauf der Zeit auf eine der vier Antworten: Richtig gibt 100 Punkte, plus bis zu 100 fürs Tempo.",
+        "Nach jeder Frage siehst du die richtige Antwort, oft mit einem Fakt.",
+        "Spiel allein, reihum an einem Handy im Party-Modus oder Online mit bis zu 8 Leuten gleichzeitig.",
+      ],
+      tips: [
+        "Lies alle vier Antworten, bevor du tippst.",
+        "Sag es laut: Das hilft dem Gedächtnis.",
+        "Lust auf alles? Die Hauptseite des Weihnachtsquiz hat alle Pakete.",
+      ],
+      faq: [
+        ["Was ist ein Weihnachts-Emoji-Quiz?", "Du siehst ein paar Emojis und errätst den Weihnachtsfilm oder das Lied dahinter. 🔔🔔🛷 ist Jingle Bells; 🏠👦🧳✈️ ist Kevin – Allein zu Haus."],
+        ["Können wir zusammen spielen?", "Ja: Im Party-Modus geht ein Handy reihum, und Online spielen bis zu 8 Leute mit einem Link vom eigenen Handy."],
+        ["Ist es kostenlos?", "Ja, kostenlos im Browser auf jedem Handy, Tablet oder Computer, ohne Konto und ohne Download."],
+      ],
+    },
     "solitaire-turn-3": {
       intro:
         "Solitär mit 3 Karten ist klassisches Klondike, bei dem der Stapel drei Karten auf einmal aufdeckt und nur die oberste gespielt werden darf. So wird traditionell gespielt, und es ist ein echter Schritt über die Variante mit einer Karte. Jedes Spiel auf dieser Seite hat ein Löser geprüft: Jedes Spiel, das du startest, ist lösbar.",
@@ -824,6 +1484,116 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   it: {
+    "bingo-christmas": {
+      intro:
+        "Tombola di Natale gratis: gioca online con la famiglia ovunque sia, contro Hops e i suoi amici, oppure apri il Tabellone per la tombola di Natale in casa con le cartelle da stampare. Scegli 90 o 75 numeri, segna i numeri e grida per primo ogni premio.",
+      howTo: [
+        "Scegli 90 o 75 numeri e la velocità.",
+        "Segna i numeri estratti e prendi per primo ogni premio: cinquina, doppia cinquina e tombola.",
+        "Per giocare a tavola scegli Tabellone, stampa sei cartelle di Natale e mostra il tabellone sulla TV.",
+      ],
+      tips: [
+        "Fai premere Prossimo numero al più piccolo: è il suo compito preferito.",
+        "Piccoli premi per ogni cinquina tengono tutti in gioco fino alla tombola.",
+      ],
+      faq: [
+        ["Come si gioca alla tombola di Natale?", "Come la tombola di sempre: ognuno con la sua cartella, si estraggono i numeri e vince chi fa per primo cinquina o tombola. Qui con i colori del Natale, online o a casa."],
+        ["Posso stampare le cartelle della tombola?", "Sì. Nel Tabellone tocca Stampa 6 cartelle e guida la partita da telefono, tablet o TV."],
+      ],
+    },
+    "bingo-caller": {
+      intro:
+        "Tabellone della tombola online gratis: estrai i numeri uno alla volta, vedi tutti i numeri usciti sul tabellone, falli leggere ad alta voce e stampa le cartelle. Per la tombola con 90 numeri e il bingo a 75, su telefono, tablet, portatile o TV.",
+      howTo: [
+        "Scegli 90 o 75 numeri.",
+        "Tocca Prossimo numero a ogni estrazione, oppure attiva l'estrazione automatica e la velocità.",
+        "Controlla la cartella vincente sul tabellone, dove i numeri usciti sono accesi. Nuova partita riparte da capo.",
+      ],
+      tips: [
+        "Proietta lo schermo sulla TV così tutti vedono il tabellone.",
+        "Attiva Leggi ad alta voce e anche chi estrae può giocare.",
+      ],
+      faq: [
+        ["A cosa serve il tabellone online?", "Estrae i numeri a caso, li mostra sul tabellone e li legge ad alta voce, per la tombola di Natale in famiglia, a scuola o in oratorio."],
+        ["Le cartelle sono gratis?", "Sì. Tocca Stampa 6 cartelle; ripeti per averne altre, ognuna è diversa."],
+      ],
+    },
+    "wordsearch-christmas": {
+      intro:
+        "Un cerca parole di Natale gratis da giocare online: trova parole natalizie come presepe, renna, panettone, zampogna e befana in orizzontale, verticale e diagonale. Quattro liste (Natale, inverno, cenone di Natale e laboratorio dei giocattoli), tre misure da Facile a Difficile e una griglia nuova a ogni partita, senza stampare.",
+      howTo: [
+        "Scegli Facile, Medio o Difficile. Ogni griglia nasconde da 8 a 14 parole di un tema natalizio.",
+        "Scorri su una parola o tocca la prima e l'ultima lettera. Le parole vanno in orizzontale, verticale, diagonale e, in Difficile, al contrario.",
+        "Trova tutte le parole dell'elenco. Più sei veloce, più dura la serie e più punti fai.",
+      ],
+      tips: [
+        "Cerca prima le lettere rare: la Z di ZAMPOGNA o la doppia C di GHIACCIO saltano all'occhio.",
+        "Le parole lunghe come LENTICCHIE si vedono meglio all'inizio.",
+        "Bloccato? Un aiuto illumina la prima lettera di una parola mancante.",
+      ],
+      faq: [
+        ["C'è un cerca parole di Natale da stampare?", "Questo si gioca sullo schermo e crea una griglia nuova ogni volta, quindi non finisce mai. Gratis su telefono, tablet e computer."],
+        ["Va bene per i bambini?", "Facile usa parole corte su una griglia piccola, ideale per i più piccoli; Difficile è una vera sfida per gli adulti."],
+        ["Quali parole di Natale ci sono?", "Natale (presepe, stella, befana), inverno (neve, sciarpa, slittino), cenone (panettone, cotechino, lenticchie) e il laboratorio dei giocattoli."],
+      ],
+    },
+    "xmasquiz-movies": {
+      intro:
+        "Quiz sui film di Natale con risposte: 24 domande sui film di Natale che guardano tutti, da Mamma, ho perso l'aereo ed Elf a Polar Express, Klaus e Trappola di cristallo. Quattro risposte, un timer per i bonus, modalità Festa o online fino a 8.",
+      howTo: [
+        "Tocca una delle quattro risposte prima che scada il tempo: la risposta giusta vale 100 punti, più fino a 100 per la velocità.",
+        "Dopo ogni domanda vedi la risposta giusta, spesso con una curiosità.",
+        "Gioca da solo, a turno su un telefono in modalità Festa, oppure Online fino a 8 persone insieme.",
+      ],
+      tips: [
+        "Leggi tutte e quattro le risposte prima di toccare.",
+        "Dillo ad alta voce: aiuta la memoria.",
+        "Vuoi un po' di tutto? La pagina principale del Quiz di Natale ha tutti i temi.",
+      ],
+      faq: [
+        ["Quali sono belle domande sui film di Natale?", "Dove vola la famiglia di Kevin in Mamma, ho perso l'aereo (Parigi), chi interpreta Buddy in Elf (Will Ferrell) e che lavoro fa Jesper in Klaus (il postino): sono tutte qui, con altre 21."],
+        ["Possiamo giocare insieme?", "Sì: la modalità Festa fa girare un telefono intorno al tavolo, e Online fino a 8 persone giocano dal proprio telefono con un link."],
+        ["È gratis?", "Sì, gratis nel browser di qualsiasi telefono, tablet o computer, senza account né download."],
+      ],
+    },
+    "xmasquiz-riddles": {
+      intro:
+        "Indovinelli di Natale con risposte: 25 indovinelli «Chi sono?» sulle cose che si vedono a Natale, dall'albero e la calza al pupazzo di neve, il camino e il calendario dell'Avvento. Quattro risposte tra cui scegliere, per grandi e piccoli.",
+      howTo: [
+        "Tocca una delle quattro risposte prima che scada il tempo: la risposta giusta vale 100 punti, più fino a 100 per la velocità.",
+        "Dopo ogni domanda vedi la risposta giusta, spesso con una curiosità.",
+        "Gioca da solo, a turno su un telefono in modalità Festa, oppure Online fino a 8 persone insieme.",
+      ],
+      tips: [
+        "Leggi tutte e quattro le risposte prima di toccare.",
+        "Dillo ad alta voce: aiuta la memoria.",
+        "Vuoi un po' di tutto? La pagina principale del Quiz di Natale ha tutti i temi.",
+      ],
+      faq: [
+        ["Quali indovinelli di Natale per bambini?", "«Ho una carota per naso e il carbone per occhi, e sparisco quando esce il sole» (un pupazzo di neve) è uno dei preferiti. Qui ce ne sono 25, con quattro risposte."],
+        ["Possiamo giocare insieme?", "Sì: la modalità Festa fa girare un telefono intorno al tavolo, e Online fino a 8 persone giocano dal proprio telefono con un link."],
+        ["È gratis?", "Sì, gratis nel browser di qualsiasi telefono, tablet o computer, senza account né download."],
+      ],
+    },
+    "xmasquiz-emoji": {
+      intro:
+        "Un quiz con le emoji di Natale: indovina il film o la canzone di Natale da tre o quattro emoji, come una casa, un bambino e un aereo per Mamma, ho perso l'aereo. 15 enigmi con quattro risposte, da solo, passandovi il telefono o online fino a 8.",
+      howTo: [
+        "Tocca una delle quattro risposte prima che scada il tempo: la risposta giusta vale 100 punti, più fino a 100 per la velocità.",
+        "Dopo ogni domanda vedi la risposta giusta, spesso con una curiosità.",
+        "Gioca da solo, a turno su un telefono in modalità Festa, oppure Online fino a 8 persone insieme.",
+      ],
+      tips: [
+        "Leggi tutte e quattro le risposte prima di toccare.",
+        "Dillo ad alta voce: aiuta la memoria.",
+        "Vuoi un po' di tutto? La pagina principale del Quiz di Natale ha tutti i temi.",
+      ],
+      faq: [
+        ["Cos'è un quiz con le emoji di Natale?", "Vedi alcune emoji e indovini il film o la canzone di Natale. 🔔🔔🛷 è Jingle Bells; 🏠👦🧳✈️ è Mamma, ho perso l'aereo."],
+        ["Possiamo giocare insieme?", "Sì: la modalità Festa fa girare un telefono intorno al tavolo, e Online fino a 8 persone giocano dal proprio telefono con un link."],
+        ["È gratis?", "Sì, gratis nel browser di qualsiasi telefono, tablet o computer, senza account né download."],
+      ],
+    },
     "solitaire-turn-3": {
       intro:
         "Il Solitario Klondike a 3 carte è il Solitario classico in cui il mazzo si gira tre carte alla volta e si può giocare solo quella in cima. È il modo tradizionale di giocare e un bel salto rispetto alla versione a 1 carta. Ogni distribuzione è stata controllata da un risolutore, quindi ogni partita che avvii si può vincere.",
@@ -960,6 +1730,116 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   pl: {
+    "bingo-christmas": {
+      intro:
+        "Bingo świąteczne za darmo: graj online z rodziną, gdziekolwiek jest, z Hopsem i jego przyjaciółmi albo otwórz Losowanie i poprowadź świąteczne bingo w domu z kartami do druku. Wybierz 90 lub 75 kul, zaznaczaj liczby i jako pierwszy wołaj przy każdej nagrodzie.",
+      howTo: [
+        "Wybierz 90 lub 75 kul i tempo.",
+        "Zaznaczaj wylosowane liczby i zgarniaj nagrody jako pierwszy: linia, dwie linie, pełna karta.",
+        "Do gry przy stole wybierz Losowanie, wydrukuj sześć świątecznych kart i pokaż tablicę na telewizorze.",
+      ],
+      tips: [
+        "Niech najmłodszy naciska Następna kula: to jego ulubione zadanie.",
+        "Drobne nagrody za każdą linię trzymają wszystkich w grze do pełnej karty.",
+      ],
+      faq: [
+        ["Jak grać w bingo świąteczne?", "Jak w zwykłe bingo: każdy ma kartę, kule losuje się po jednej, a kto pierwszy ma linię lub pełną kartę, wygrywa. Tu w świątecznych kolorach, online albo w domu."],
+        ["Czy mogę wydrukować świąteczne karty do bingo?", "Tak. W trybie Losowanie dotknij Wydrukuj 6 kart i prowadź grę z telefonu, tabletu albo telewizora."],
+      ],
+    },
+    "bingo-caller": {
+      intro:
+        "Darmowe losowanie bingo online: losuj kule po jednej, oglądaj wszystkie wylosowane liczby na tablicy, słuchaj ich na głos i drukuj karty. Do bingo na 90 i 75 kul, na telefonie, tablecie, laptopie albo telewizorze.",
+      howTo: [
+        "Wybierz 90 lub 75 kul.",
+        "Dotykaj Następna kula przy każdej liczbie albo włącz Losuj samo i wybierz tempo.",
+        "Sprawdź kartę zwycięzcy na tablicy, gdzie świecą wylosowane liczby. Nowa gra zaczyna od nowa.",
+      ],
+      tips: [
+        "Wyświetl ekran na telewizorze, żeby wszyscy widzieli tablicę.",
+        "Włącz Czytaj na głos, a prowadzący też może grać.",
+      ],
+      faq: [
+        ["Do czego służy losowanie bingo?", "Losuje liczby, pokazuje je na tablicy i czyta na głos: do bingo w domu, w klasie albo na imprezie."],
+        ["Czy karty są darmowe?", "Tak. Dotknij Wydrukuj 6 kart; powtórz, by mieć więcej, każda karta jest inna."],
+      ],
+    },
+    "wordsearch-christmas": {
+      intro:
+        "Darmowa wykreślanka świąteczna online: znajdź świąteczne słowa, takie jak choinka, opłatek, renifer, pierogi i kolęda, ukryte poziomo, pionowo i po skosie. Cztery listy (Boże Narodzenie, zima, wigilijny stół i pracownia Mikołaja), trzy rozmiary od łatwej do trudnej i nowa plansza w każdej grze, bez drukowania.",
+      howTo: [
+        "Wybierz poziom łatwy, średni albo trudny. Każda plansza ukrywa od 8 do 14 słów z jednego tematu.",
+        "Przesuń palcem po słowie albo dotknij pierwszej i ostatniej litery. Słowa biegną poziomo, pionowo, po skosie, a na trudnym także od tyłu.",
+        "Znajdź wszystkie słowa z listy. Im szybciej, tym dłuższa seria i więcej punktów.",
+      ],
+      tips: [
+        "Najpierw szukaj rzadkich liter: Ł w BAŁWAN czy Ś w ŚLEDŹ od razu rzucają się w oczy.",
+        "Długie słowa, jak MANDARYNKA, najłatwiej dostrzec na początku.",
+        "Utknąłeś? Podpowiedź podświetli pierwszą literę brakującego słowa.",
+      ],
+      faq: [
+        ["Czy jest wykreślanka świąteczna do druku?", "Ta działa na ekranie i za każdym razem tworzy nową planszę, więc nigdy się nie kończy. Za darmo na telefonie, tablecie i komputerze."],
+        ["Czy nadaje się dla dzieci?", "Poziom łatwy ma krótkie słowa na małej planszy, idealne dla dzieci; trudny to prawdziwe wyzwanie dla dorosłych."],
+        ["Jakie świąteczne słowa w niej są?", "Boże Narodzenie (choinka, opłatek, szopka), zima (śnieg, sanki, łyżwy), wigilijny stół (barszcz, pierogi, karp) i pracownia Mikołaja."],
+      ],
+    },
+    "xmasquiz-movies": {
+      intro:
+        "Quiz o filmach świątecznych z odpowiedziami: 24 pytania o świąteczne filmy, które oglądają wszyscy, od Kevina samego w domu i Elfa po Ekspres polarny, Klausa i Szklaną pułapkę. Cztery odpowiedzi, zegar z punktami bonusowymi, tryb Impreza albo online do 8 osób.",
+      howTo: [
+        "Dotknij jednej z czterech odpowiedzi, zanim skończy się czas: dobra odpowiedź to 100 punktów i do 100 więcej za szybkość.",
+        "Po każdym pytaniu widzisz dobrą odpowiedź, często z ciekawostką.",
+        "Graj solo, po kolei na jednym telefonie w trybie Impreza albo Online do 8 osób naraz.",
+      ],
+      tips: [
+        "Przeczytaj wszystkie cztery odpowiedzi, zanim dotkniesz.",
+        "Mów na głos: to pomaga przypomnieć sobie.",
+        "Chcesz wszystkiego po trochu? Główna strona quizu świątecznego ma wszystkie zestawy.",
+      ],
+      faq: [
+        ["Jakie są dobre pytania o filmy świąteczne?", "Dokąd leci rodzina Kevina (do Paryża), kto gra Buddy'ego w filmie Elf (Will Ferrell) i kim z zawodu jest Jesper w Klausie (listonoszem): wszystko jest tutaj, razem z 21 innymi pytaniami."],
+        ["Czy możemy grać razem?", "Tak: w trybie Impreza telefon krąży przy stole, a Online gra do 8 osób na własnych telefonach przez link."],
+        ["Czy to jest darmowe?", "Tak, za darmo w przeglądarce na każdym telefonie, tablecie i komputerze, bez konta i pobierania."],
+      ],
+    },
+    "xmasquiz-riddles": {
+      intro:
+        "Zagadki świąteczne z odpowiedziami: 25 zagadek „Kim jestem?” o rzeczach, które widać w święta, od choinki i skarpety po bałwana, komin i kalendarz adwentowy. Cztery odpowiedzi do wyboru, dla dzieci i dorosłych.",
+      howTo: [
+        "Dotknij jednej z czterech odpowiedzi, zanim skończy się czas: dobra odpowiedź to 100 punktów i do 100 więcej za szybkość.",
+        "Po każdym pytaniu widzisz dobrą odpowiedź, często z ciekawostką.",
+        "Graj solo, po kolei na jednym telefonie w trybie Impreza albo Online do 8 osób naraz.",
+      ],
+      tips: [
+        "Przeczytaj wszystkie cztery odpowiedzi, zanim dotkniesz.",
+        "Mów na głos: to pomaga przypomnieć sobie.",
+        "Chcesz wszystkiego po trochu? Główna strona quizu świątecznego ma wszystkie zestawy.",
+      ],
+      faq: [
+        ["Jakie zagadki świąteczne dla dzieci?", "„Mam nos z marchewki i oczy z węgla, a znikam, gdy wyjdzie słońce” (bałwan) to jedna z ulubionych. Tu jest ich 25, każda z czterema odpowiedziami."],
+        ["Czy możemy grać razem?", "Tak: w trybie Impreza telefon krąży przy stole, a Online gra do 8 osób na własnych telefonach przez link."],
+        ["Czy to jest darmowe?", "Tak, za darmo w przeglądarce na każdym telefonie, tablecie i komputerze, bez konta i pobierania."],
+      ],
+    },
+    "xmasquiz-emoji": {
+      intro:
+        "Świąteczny quiz emoji: zgadnij świąteczny film lub piosenkę z trzech, czterech emoji, np. dom, chłopiec i samolot to Kevin sam w domu. 15 zagadek z czterema odpowiedziami, solo, z jednym telefonem albo online do 8 osób.",
+      howTo: [
+        "Dotknij jednej z czterech odpowiedzi, zanim skończy się czas: dobra odpowiedź to 100 punktów i do 100 więcej za szybkość.",
+        "Po każdym pytaniu widzisz dobrą odpowiedź, często z ciekawostką.",
+        "Graj solo, po kolei na jednym telefonie w trybie Impreza albo Online do 8 osób naraz.",
+      ],
+      tips: [
+        "Przeczytaj wszystkie cztery odpowiedzi, zanim dotkniesz.",
+        "Mów na głos: to pomaga przypomnieć sobie.",
+        "Chcesz wszystkiego po trochu? Główna strona quizu świątecznego ma wszystkie zestawy.",
+      ],
+      faq: [
+        ["Czym jest świąteczny quiz emoji?", "Widzisz kilka emoji i zgadujesz, jaki to świąteczny film lub piosenka. 🔔🔔🛷 to Jingle Bells; 🏠👦🧳✈️ to Kevin sam w domu."],
+        ["Czy możemy grać razem?", "Tak: w trybie Impreza telefon krąży przy stole, a Online gra do 8 osób na własnych telefonach przez link."],
+        ["Czy to jest darmowe?", "Tak, za darmo w przeglądarce na każdym telefonie, tablecie i komputerze, bez konta i pobierania."],
+      ],
+    },
     "solitaire-turn-3": {
       intro:
         "Pasjans Klondike z dobieraniem po trzy karty to klasyczny pasjans, w którym talia odkrywa trzy karty naraz, a zagrać można tylko wierzchnią. To tradycyjny sposób gry i spory skok trudności po wersji z jedną kartą. Każde rozdanie sprawdził solver, więc każdą grę da się wygrać.",

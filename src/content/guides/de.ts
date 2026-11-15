@@ -380,6 +380,52 @@ const de: GuideSet = {
         ["Was, wenn wir oft Verschiedenes wählen?", "Das ist ein gutes Zeichen, kein schlechtes. Unterschiedliche Wahlen sind der spannendste Teil: Jede ist eine Kleinigkeit, die ihr gerade übereinander erfahren habt."],
       ],
     },
+    bingo: {
+      intro:
+        "Spiel Bingo kostenlos online: Bingo mit 90 Kugeln (Scheine mit drei Reihen) oder US-Bingo mit 75 Kugeln (5 × 5-Karte mit freiem Feld). Hops zieht die Zahlen, du markierst sie und rufst bei jedem Gewinn als Erster: eine Reihe, zwei Reihen, volle Karte. Spiel gegen Hops und seine Freunde, online mit bis zu 8 Leuten oder zieh die Kugeln für ein Bingo zu Hause und druck Karten aus. Ohne Geld und ohne Anmeldung.",
+      howTo: [
+        "Wähle 90 oder 75 Kugeln, eine oder zwei Karten und das Tempo, dann geht's los.",
+        "Hops zieht alle paar Sekunden eine Kugel. Steht die Zahl auf deiner Karte, tippe sie an (oder schalte Automatisch markieren ein).",
+        "Der aktuelle Gewinn leuchtet: erst eine Reihe, dann zwei Reihen, dann die volle Karte. Mach ihn voll und tippe vor allen anderen auf den großen Knopf.",
+        "Der Modus Ziehen ist für Bingo zu Hause: Kugeln ziehen, Tafel auf dem Fernseher zeigen, Zahlen vorlesen lassen und sechs Karten drucken.",
+      ],
+      tips: [
+        "Nimm zwei Karten, sobald du schnell markierst.",
+        "Zeig's mir zeigt verpasste Zahlen und was dir noch fehlt.",
+        "Achte auf die Reihe mit den wenigsten offenen Zahlen.",
+        "Hops' Freunde rufen einen Moment nach dem Gewinn: Wer schnell ist, gewinnt.",
+      ],
+      faq: [
+        ["Wie spielt man Bingo?", "Jeder hat eine Karte mit Zahlen. Die Kugeln werden einzeln gezogen, und jeder markiert seine Zahlen. Wer zuerst den aktuellen Gewinn (eine Reihe oder die volle Karte) hat, ruft Bingo und gewinnt."],
+        ["Was ist der Unterschied zwischen 75er und 90er Bingo?", "75er Bingo spielt man in den USA auf einer 5 × 5-Karte unter B I N G O mit freiem Feld. 90er Bingo ist das europäische Spiel mit Scheinen aus 3 Reihen und 9 Spalten und Gewinnen für eine Reihe, zwei Reihen und die volle Karte."],
+        ["Kann ich mit Freunden online Bingo spielen?", "Ja. Wähle Online und Mit Freunden spielen und schick den Link. Bis zu 8 Leute spielen; der Tisch zieht die Zahlen und prüft jeden Gewinn."],
+        ["Kann ich es als Bingo-Ziehgerät nutzen?", "Ja. Der Modus Ziehen zieht die Kugeln, zeigt alle gezogenen Zahlen, liest sie vor und druckt Karten für Bingo zu Hause oder in der Schule."],
+        ["Geht es um echtes Geld?", "Nein. Es ist nur zum Spaß: kostenlos, ohne Geld, ohne Wetten und ohne Anmeldung."],
+      ],
+    },
+    xmasquiz: {
+      intro:
+        "Spiel das Weihnachtsquiz kostenlos online: 130 Weihnachtsfragen in fünf Paketen (Weihnachtsbräuche, Weihnachtsfilme, Weihnachtslieder, Weihnachtsrätsel und ein Emoji-Quiz), jeweils mit vier Antworten und einer Uhr für Bonuspunkte. Spiel allein, reich im Party-Modus ein Handy am Familientisch herum, löse jeden Tag die fünf Tagesfragen oder spiel online mit bis zu 8 Freunden, die alle gleichzeitig antworten. Zu jeder Antwort gibt es einen spannenden Fakt, ohne Anmeldung und Download.",
+      howTo: [
+        "Wähle ein Paket: Weihnachtsquiz, Filme, Lieder, Rätsel, Emoji oder Mix, und 10, 15 oder 20 Fragen.",
+        "Lies die Frage und tippe auf eine der vier Antworten, bevor der Zeitbalken abläuft. Richtig gibt 100 Punkte, plus bis zu 100 fürs Tempo.",
+        "Nach jeder Frage siehst du die richtige Antwort und einen Fakt. Tippe auf Nächste Frage.",
+        "Party-Modus: 2 bis 6 Leute spielen reihum an einem Handy, jeder mit eigenen Fragen. Online: Alle beantworten dieselbe Frage gleichzeitig, die ersten richtigen Antworten bekommen Extrapunkte.",
+      ],
+      tips: [
+        "Lies alle vier Antworten, bevor du tippst: Die falschen sind oft knapp daneben.",
+        "Beim Emoji-Quiz die Emojis laut lesen: Meist ergeben sie der Reihe nach den Titel.",
+        "Die Rätsel beschreiben etwas, das man an Weihnachten sieht: Stell dir das Wohnzimmer am Heiligabend vor.",
+        "Festgefahren? Zeig's mir verrät die Antwort samt Geschichte (das Tagesquiz löst du allein).",
+      ],
+      faq: [
+        ["Welche Fragen eignen sich für ein Weihnachtsquiz?", "Ein gutes Weihnachtsquiz mischt Bräuche (wo der Weihnachtsbaum entstand: Deutschland), Filme (wohin die Familie in Kevin – Allein zu Haus fliegt: Paris), Lieder und Rätsel. Hier gibt es 130 Fragen in fünf Paketen, jede mit einem Fakt."],
+        ["Wie spielt man mit der Familie?", "Wähle Party, 2 bis 6 Spieler, und gebt das Handy herum. Jeder beantwortet seine Frage, die meisten Punkte gewinnen. Oder spielt Online, jeder am eigenen Handy."],
+        ["Kann man zusammen online spielen?", "Ja. Wähle Online und Mit Freunden spielen, schick den Link: Bis zu 8 Leute können mitmachen. Alle bekommen dieselbe Frage gleichzeitig, jeder in seiner Sprache."],
+        ["Gibt es jeden Tag ein neues Weihnachtsquiz?", "Ja. Das Tagesquiz hat jeden Tag fünf neue Fragen, für alle gleich, damit ihr eure Punkte vergleichen könnt."],
+        ["Ist es kostenlos?", "Ja. Kostenlos im Browser auf Handy, Tablet und Computer, ohne Konto und ohne Download."],
+      ],
+    },
     hopsketch: {
       intro:
         "Spiel Hopsketch kostenlos, ein Zeichen-Ratespiel für 2 bis 8 Spieler: In jeder Runde wählt eine Person ein Wort und zeichnet es, alle anderen versuchen, es als Erste zu schreiben. Richtig platzierte Buchstaben füllen deine Lücken, und wer zuerst das ganze Wort schreibt, gewinnt die Runde. Online kommen Freunde per Link vom eigenen Handy oder Computer dazu; auf einem Gerät gebt ihr es herum. Timer, Buchstabentipps und Auszeichnungen am Ende machen es zum perfekten Partyspiel, ohne Anmeldung und Download.",

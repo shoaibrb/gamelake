@@ -471,3 +471,12 @@
     animation: none;
   }
 }
+
+/* the Occasion dropdown when one is picked, and the link to its collection page above the results */
+.select.selectOn {
+  box-shadow: inset 0 0 0 2px #e94b4b;
+}
+.hubLink {
+  color: var(--splash);
+  font-weight: 700;
+}

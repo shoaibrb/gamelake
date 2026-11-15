@@ -2,6 +2,7 @@ import { splashLinks } from "@/lib/splash";
 import type { ReactNode } from "react";
 import { hreflang, type Locale } from "@/lib/i18n";
 import { appModeScript } from "@/lib/appModeScript";
+import { seasonScript } from "@/lib/christmas";
 import "@/styles/globals.css";
 
 const fontsHref =
@@ -34,6 +35,8 @@ export function RootHtml({
         <meta name="mobile-web-app-capable" content="yes" />
         {/* The Android app: mark <html data-app> before anything paints (src/lib/appMode.ts). */}
         <script dangerouslySetInnerHTML={{ __html: appModeScript }} />
+        {/* Christmas header link from 1 Dec (src/lib/christmas.ts) */}
+        <script dangerouslySetInnerHTML={{ __html: seasonScript }} />
         {/* If a page open from before a new release can't load one of its files,
             reload once into the new release instead of showing an error. */}
         <script

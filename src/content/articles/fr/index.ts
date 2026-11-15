@@ -1,4 +1,7 @@
 import type { TranslatedArticle } from "../types";
+import t_christmas_party_games from "./christmas-party-games";
+import t_christmas_riddles_with_answers from "./christmas-riddles-with-answers";
+import t_christmas_trivia_questions from "./christmas-trivia-questions";
 import t_mini_golf_obstacles from "./mini-golf-obstacles";
 import t_crazy_eights_rules from "./crazy-eights-rules";
 import t_how_to_drift from "./how-to-drift";
@@ -215,6 +218,9 @@ import t_flirtyQuestionsToAskAGirl from "./flirty-questions-to-ask-a-girl";
 import t_flirtyQuestionsToAskAGuy from "./flirty-questions-to-ask-a-guy";
 
 export const translations: TranslatedArticle[] = [
+  t_christmas_party_games,
+  t_christmas_riddles_with_answers,
+  t_christmas_trivia_questions,
   t_how_to_play_shut_the_box,
   n5LetterWordGameStrategy,
   bestStartingWords,

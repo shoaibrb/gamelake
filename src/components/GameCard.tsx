@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { categoryNames, gamesSegment, type Game, coverAlt, playtestLabel } from "@/lib/games";
 import { localePath, type Locale } from "@/lib/i18n";
+import { variantCoverUrl, variantHref, type Variant } from "@/lib/variants";
 import { GameArt } from "./GameArt";
 import s from "./site.module.css";
 
@@ -13,17 +14,25 @@ export function GameCard({
   locale,
   badge,
   players,
+  variant,
 }: {
   game: Game;
   locale: Locale;
+  /** show one of the game's variation pages (own name, link and cover when it has one) */
+  variant?: Variant;
   badge?: string;
   /** "1–8": how many can play, shown on the cover (home page) */
   players?: string;
 }) {
   return (
-    <Link href={gameHref(locale, game)} className={s.card}>
+    <Link href={variant ? variantHref(locale, variant) : gameHref(locale, game)} className={s.card}>
       <div className={s.thumb}>
-        <GameArt art={game.art} alt={coverAlt(locale, game.name[locale])} />
+        {variantCoverUrl(variant) ? (
+          // eslint-disable-next-line @next/next/no-img-element -- static export
+          <img src={variantCoverUrl(variant)!} alt={coverAlt(locale, variant!.name[locale])} width={720} height={720} loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} />
+        ) : (
+          <GameArt art={game.art} alt={coverAlt(locale, (variant ?? game).name[locale])} />
+        )}
         {(badge ?? (game.playtest ? playtestLabel[locale] : undefined)) && <span className={s.cardBadge}>{badge ?? playtestLabel[locale]}</span>}
         {players && (
           <span className={s.cardPlayers}>
@@ -37,7 +46,7 @@ export function GameCard({
           </span>
         )}
       </div>
-      <p className={s.cardTitle}>{game.name[locale]}</p>
+      <p className={s.cardTitle}>{(variant ?? game).name[locale]}</p>
       <p className={s.cardMeta}>{categoryNames[game.category][locale]}</p>
     </Link>
   );

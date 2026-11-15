@@ -380,11 +380,57 @@ const es: GuideSet = {
         ["¿Y si elegimos cosas distintas muy a menudo?", "Es buena señal, no mala. Las elecciones distintas son lo más interesante: cada una es algo pequeño que acaban de descubrir el uno del otro."],
       ],
     },
+    bingo: {
+      intro:
+        "Juega al bingo gratis online: elige bingo de 90 bolas (el de España, con cartones de tres filas) o de 75 bolas (el americano, con cartón 5 × 5 y casilla libre). Hops canta los números, tú los marcas y cantas el primero cada premio: línea, doble línea y bingo. Juega contra Hops y sus amigos, online con hasta 8 personas o usa el cantor para una partida en casa con cartones para imprimir. Sin dinero ni registro.",
+      howTo: [
+        "Elige 90 o 75 bolas, uno o dos cartones y la velocidad, y empieza.",
+        "Hops canta una bola cada pocos segundos. Si el número está en tu cartón, tócalo para marcarlo (o activa Marcar solo).",
+        "El premio en juego está iluminado: primero línea, luego doble línea y bingo. Complétalo y toca el botón grande antes que nadie.",
+        "El modo Cantar es para el bingo en casa: saca las bolas, muestra el tablero en la tele, lee los números en voz alta e imprime seis cartones.",
+      ],
+      tips: [
+        "Juega con dos cartones cuando ya marques rápido.",
+        "Enséñame ilumina los números que se te pasaron y lo que te falta.",
+        "En 90 bolas, vigila la fila con menos números pendientes: es tu mejor opción para la línea.",
+        "Los amigos de Hops cantan un momento después de ganar, así que si eres rápido, el premio es tuyo.",
+      ],
+      faq: [
+        ["¿Cómo se juega al bingo?", "Cada jugador tiene un cartón con números. Se sacan bolas una a una y cada uno marca los números de su cartón. Quien primero completa el premio en juego (línea o cartón completo) canta y gana."],
+        ["¿Qué diferencia hay entre bingo de 75 y de 90 bolas?", "El de 75 se juega en EE. UU. con un cartón 5 × 5 bajo las letras B I N G O y casilla libre. El de 90 es el de España y Europa, con cartones de 3 filas y 9 columnas y premios de línea, doble línea y bingo."],
+        ["¿Puedo jugar al bingo online con amigos?", "Sí. Elige En línea y Jugar con un amigo, y envía el enlace. Juegan hasta 8 personas; la mesa canta los números y comprueba cada premio."],
+        ["¿Sirve como cantor de bingo?", "Sí. El modo Cantar saca las bolas, muestra los números en un tablero, los lee en voz alta e imprime cartones para jugar en casa o en clase."],
+        ["¿Es bingo con dinero?", "No. Es solo para divertirse: gratis, sin dinero, sin apuestas y sin registro."],
+      ],
+    },
+    xmasquiz: {
+      intro:
+        "Juega gratis al Quiz de Navidad: 130 preguntas de Navidad en cinco temas (trivial navideño, películas de Navidad, canciones de Navidad, adivinanzas y un quiz de emojis), con cuatro respuestas y un reloj que da puntos extra. Juega solo, pasa el móvil por la mesa en modo Fiesta, haz las cinco preguntas del Diario cada día o juega online con hasta 8 amigos que responden a la vez. Cada respuesta trae un dato curioso, sin registro ni descargas.",
+      howTo: [
+        "Elige un tema: trivial navideño, películas, canciones, adivinanzas, emojis o mezcla, y 10, 15 o 20 preguntas.",
+        "Lee la pregunta y toca una de las cuatro respuestas antes de que se acabe la barra de tiempo. Acertar da 100 puntos y hasta 100 más por rapidez.",
+        "Tras cada pregunta ves la respuesta correcta y un dato curioso. Toca Siguiente pregunta para seguir.",
+        "Modo Fiesta: de 2 a 6 personas por turnos en un móvil, cada una con sus preguntas. Online: todos responden la misma pregunta a la vez y los primeros en acertar ganan puntos extra.",
+      ],
+      tips: [
+        "Lee las cuatro respuestas antes de tocar: las falsas suelen parecerse mucho.",
+        "En el quiz de emojis, di los emojis en voz alta: suelen formar el título en orden.",
+        "Las adivinanzas describen algo que ves en Navidad: imagina el salón la mañana del 25.",
+        "¿Atascado? Enséñame muestra la respuesta y su historia (el Diario es solo tuyo).",
+      ],
+      faq: [
+        ["¿Qué preguntas de Navidad son buenas para un quiz?", "Un buen trivial navideño mezcla tradiciones (dónde nació el árbol de Navidad: Alemania), películas (a dónde vuela la familia de Solo en casa: París), canciones y adivinanzas. Aquí hay 130 en cinco temas, cada una con un dato curioso."],
+        ["¿Cómo se juega en familia?", "Elige Fiesta, de 2 a 6 jugadores, y pasaos el móvil. Cada uno responde su pregunta y gana quien más puntos tenga. O jugad en línea, cada uno en su móvil."],
+        ["¿Se puede jugar online juntos?", "Sí. Elige En línea y Jugar con un amigo, envía el enlace y entran hasta 8 personas. Todos reciben la misma pregunta a la vez, cada uno en su idioma."],
+        ["¿Hay un quiz de Navidad nuevo cada día?", "Sí. El Diario trae cinco preguntas nuevas cada día, iguales para todos, para comparar puntuaciones."],
+        ["¿Es gratis?", "Sí. Es gratis en el navegador del móvil, la tableta o el ordenador, sin cuenta ni descargas."],
+      ],
+    },
     hopsketch: {
       intro:
         "Juega gratis a Hopsketch, un juego de adivinar dibujos para 2 a 8 jugadores: en cada turno una persona elige una palabra y la dibuja, y los demás compiten por escribirla. Las letras que aciertas en su sitio rellenan tus huecos, y quien escriba antes la palabra entera gana el turno. Online, tus amigos entran con un enlace desde su móvil u ordenador; en un solo dispositivo, se lo van pasando. Temporizador, pistas de letras y premios al final: un juego de fiesta perfecto, sin registro ni descargas.",
       howTo: [
-        "Elige Online y Jugar con un amigo, decide cuántos jugadores, turnos y segundos, y envía el enlace. El anfitrión empieza cuando estén todos (o jueguen en el Mismo dispositivo y se lo pasen).",
+        "Elige En línea y Jugar con un amigo, decide cuántos jugadores, turnos y segundos, y envía el enlace. El anfitrión empieza cuando estén todos (o jueguen en el Mismo dispositivo y se lo pasen).",
         "En tu turno, elige una de tres palabras: fácil, media o difícil. Las difíciles dan más puntos.",
         "Dibújala antes de que se acabe el tiempo. ¡Sin letras ni números! Tienes lápiz, rotulador, relleno, goma, colores y tres tamaños.",
         "Los demás escriben sus respuestas. Las letras en su sitio rellenan tus huecos y suman unos puntos; quien escriba antes la palabra entera gana el turno. Las respuestas falladas las ve todo el mundo, y Hops te avisa en privado cuando estás cerca.",

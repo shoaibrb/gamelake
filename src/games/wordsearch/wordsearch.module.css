@@ -387,3 +387,45 @@
   padding: 0;
   justify-content: center;
 }
+
+/* Christmas Word Search (variant page): a cream card with red letters on a pine-green slab, holly in the corners */
+.xmas .slab {
+  background:
+    radial-gradient(120% 50% at 50% 0%, rgba(255, 211, 107, 0.22), transparent 60%),
+    linear-gradient(160deg, #1f5a45 0%, #153f33 60%, #0f2f27 100%);
+  box-shadow:
+    0 6px 0 #0a211b,
+    0 12px 18px rgba(2, 16, 22, 0.5),
+    inset 0 1px 0 rgba(255, 230, 180, 0.25);
+}
+.xmas .slab::before,
+.xmas .slab::after {
+  position: absolute;
+  z-index: 3;
+  font-size: clamp(20px, 5vw, 30px);
+  line-height: 1;
+  pointer-events: none;
+}
+.xmas .slab::before {
+  content: "🎄";
+  left: -8px;
+  top: -12px;
+}
+.xmas .slab::after {
+  content: "🎁";
+  right: -8px;
+  bottom: -12px;
+}
+.xmas .cell {
+  color: #8a1f2c;
+}
+.xmas .cell::before {
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 45%),
+    linear-gradient(160deg, #fffaf0 0%, #f6ead4 60%, #e7d4b0 100%);
+  box-shadow: inset 0 -2px 0 rgba(120, 80, 30, 0.3);
+}
+.xmas .themeTag span {
+  background: #8a1f2c;
+  color: #ffd36b;
+}

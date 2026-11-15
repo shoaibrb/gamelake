@@ -305,6 +305,9 @@ language follows the phone, changeable in My games. New site-wide links or butto
 min ≤ n ≤ max: online seats from `TABLE_GAMES`, same-device games in `LOCAL_PLAY` in `HomeView.tsx`), Online / Same
 device, Category, Genre (a dropdown). Sidebar on wide screens, a bottom sheet on phones. Filters live in the address
 (`?players=4&online=1&cat=cards&genre=tricks`). No filters: shelves (`SHELVES`) and the All games grid (`#new`).
+Occasion dropdown last, under Genre (Shoaib, 15 Nov: not at the top; `?occasion=christmas`): festivals live in `src/lib/occasions.ts` (`OCCASIONS`: emoji, 8 names, games or
+variation pages, yearly `window` when it's "now" and listed first, optional hub page); variation pages show in the grid only while their
+occasion is picked. A new festival (Halloween, Lunar New Year, Eid, Diwali …) is one entry there.
 Strings in `src/lib/homeStrings.ts` (8 locales). No Continue playing on home (it moves to My games later).
 Every bottom sheet closes with a swipe down: `useSwipeDown(ref, onClose)` (`src/lib/useSwipeDown.ts`); new sheets use it too.
 Horizontal rows never show a scrollbar (`scrollbar-width: none`).

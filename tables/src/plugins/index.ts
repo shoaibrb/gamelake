@@ -62,6 +62,8 @@ import { machiavelli } from "./machiavelli";
 import { shutthebox } from "./shutthebox";
 import { drawtogether } from "./drawtogether";
 import { hopsketch } from "./hopsketch";
+import { xmasquiz } from "./xmasquiz";
+import { bingo } from "./bingo";
 
 export const PLUGINS: Record<TableGame, Plugin> = {
   connect4,
@@ -125,4 +127,6 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   shutthebox,
   drawtogether,
   hopsketch,
+  xmasquiz,
+  bingo,
 };

@@ -35,7 +35,13 @@ export type VariantId =
   | "mapquiz-it-regions"
   | "mapquiz-pl-voivodeships"
   | "flags-capitals"
-  | "flags-capitals-europe";
+  | "flags-capitals-europe"
+  | "wordsearch-christmas"
+  | "xmasquiz-movies"
+  | "xmasquiz-riddles"
+  | "xmasquiz-emoji"
+  | "bingo-christmas"
+  | "bingo-caller";
 
 export type Variant = {
   id: VariantId;
@@ -1613,9 +1619,421 @@ export const variants: Variant[] = [
       },
     },
   },
+  {
+    id: "wordsearch-christmas",
+    parent: "wordsearch",
+    name: {
+      en: "Christmas Word Search",
+      es: "Sopa de letras de Navidad",
+      pt: "Caça-palavras de Natal",
+      tr: "Yılbaşı Kelime Avı",
+      fr: "Mots mêlés de Noël",
+      de: "Weihnachts-Suchsel",
+      it: "Cerca parole di Natale",
+      pl: "Wykreślanka świąteczna",
+    },
+    slug: {
+      en: "christmas-word-search",
+      es: "sopa-de-letras-de-navidad",
+      pt: "caca-palavras-de-natal",
+      tr: "yilbasi-kelime-avi",
+      fr: "mots-meles-noel",
+      de: "weihnachts-suchsel",
+      it: "cerca-parole-natale",
+      pl: "wykreslanka-swiateczna",
+    },
+    blurb: {
+      en: "Find Santa, the sleigh and the mince pies: Christmas, winter, food and workshop word lists.",
+      es: "Encuentra al reno, el turrón y los villancicos: listas de Navidad, invierno, comida y juguetes.",
+      pt: "Ache a rena, o panetone e o presépio: listas de Natal, inverno, ceia e brinquedos.",
+      tr: "Noel Baba'yı, kızağı ve kestaneyi bul: yılbaşı, kış, sofra ve oyuncak listeleri.",
+      fr: "Trouvez le traîneau, la bûche et le sapin : listes de Noël, d'hiver, du réveillon et de jouets.",
+      de: "Finde Christkind, Stollen und Schlitten: Wörter zu Weihnachten, Winter, Essen und Wichtelwerkstatt.",
+      it: "Trova la slitta, il panettone e il presepe: parole di Natale, inverno, cenone e giocattoli.",
+      pl: "Znajdź choinkę, karpia i sanie: słowa o świętach, zimie, Wigilii i zabawkach.",
+    },
+    seo: {
+      en: {
+        title: "Christmas Word Search: Free Online Puzzles",
+        description: "Free Christmas word search online: find Santa, reindeer, snowmen and Christmas food in Easy, Medium and Hard grids. New puzzle every game. No printing.",
+      },
+      es: {
+        title: "Sopa de letras de Navidad gratis online",
+        description: "Sopa de letras de Navidad gratis: encuentra renos, turrones y villancicos en tableros fácil, medio y difícil. Un tablero nuevo cada partida.",
+      },
+      pt: {
+        title: "Caça-palavras de Natal online grátis",
+        description: "Caça-palavras de Natal grátis: ache renas, panetones e presépios em grades fácil, médio e difícil. Uma grade nova a cada jogo, sem imprimir.",
+      },
+      tr: {
+        title: "Yılbaşı Kelime Avı: ücretsiz oyna",
+        description: "Ücretsiz yılbaşı kelime avı: Noel Baba, kar, kestane ve hediyeleri kolay, orta ve zor tablolarda bul. Her oyunda yeni bir tablo.",
+      },
+      fr: {
+        title: "Mots mêlés de Noël gratuits en ligne",
+        description: "Mots mêlés de Noël gratuits : trouvez le traîneau, la bûche et les lutins en grilles facile, moyen et difficile. Une nouvelle grille à chaque partie.",
+      },
+      de: {
+        title: "Weihnachts-Suchsel kostenlos online",
+        description: "Kostenloses Weihnachts-Suchsel: Finde Christkind, Lebkuchen und Schlitten in leichten, mittleren und schweren Gittern. Jedes Spiel ein neues Rätsel.",
+      },
+      it: {
+        title: "Cerca parole di Natale gratis online",
+        description: "Cerca parole di Natale gratis: trova renne, panettone e presepe in griglie facili, medie e difficili. Una griglia nuova a ogni partita.",
+      },
+      pl: {
+        title: "Wykreślanka świąteczna online za darmo",
+        description: "Darmowa wykreślanka świąteczna: znajdź choinkę, karpia i renifera na planszach łatwej, średniej i trudnej. Nowa plansza w każdej grze.",
+      },
+    },
+  },
+  {
+    id: "xmasquiz-movies",
+    parent: "xmasquiz",
+    name: {
+      en: "Christmas Movie Trivia",
+      es: "Quiz de películas de Navidad",
+      pt: "Quiz de filmes de Natal",
+      tr: "Noel Filmleri Yarışması",
+      fr: "Quiz films de Noël",
+      de: "Weihnachtsfilme-Quiz",
+      it: "Quiz film di Natale",
+      pl: "Quiz o filmach świątecznych",
+    },
+    slug: {
+      en: "christmas-movie-trivia",
+      es: "preguntas-peliculas-de-navidad",
+      pt: "quiz-filmes-de-natal",
+      tr: "noel-filmleri-yarismasi",
+      fr: "quiz-films-de-noel",
+      de: "weihnachtsfilme-quiz",
+      it: "quiz-film-di-natale",
+      pl: "quiz-filmy-swiateczne",
+    },
+    blurb: {
+      en: "Home Alone, Elf, The Polar Express and more: how well do you know your Christmas films?",
+      es: "Solo en casa, Elf, Polar Express y más: ¿cuánto sabes de películas navideñas?",
+      pt: "Esqueceram de Mim, O Expresso Polar e mais: quanto você sabe de filmes de Natal?",
+      tr: "Evde Tek Başına, Kutup Ekspresi ve fazlası: Noel filmlerini ne kadar biliyorsun?",
+      fr: "Maman, j'ai raté l'avion, Le Pôle Express et d'autres : connaissez-vous vos films de Noël ?",
+      de: "Kevin, Polarexpress und mehr: Wie gut kennst du deine Weihnachtsfilme?",
+      it: "Mamma, ho perso l'aereo, Polar Express e altri: quanto conosci i film di Natale?",
+      pl: "Kevin sam w domu, Ekspres polarny i inne: jak dobrze znasz świąteczne filmy?",
+    },
+    seo: {
+      en: {
+        title: "Christmas Movie Trivia: Free Online Quiz",
+        description: "Christmas movie trivia questions with answers: Home Alone, Elf, The Grinch, Die Hard and more. Play the free quiz solo, with family or online.",
+      },
+      es: {
+        title: "Preguntas de películas de Navidad: quiz",
+        description: "Preguntas de películas de Navidad con respuestas: Solo en casa, Elf, El Grinch y más. Juega gratis solo, en familia u online.",
+      },
+      pt: {
+        title: "Quiz de filmes de Natal: perguntas grátis",
+        description: "Perguntas sobre filmes de Natal com respostas: Esqueceram de Mim, O Grinch, Duro de Matar e mais. Jogue grátis sozinho, em família ou online.",
+      },
+      tr: {
+        title: "Noel Filmleri Bilgi Yarışması: ücretsiz",
+        description: "Noel filmleri soruları ve cevapları: Evde Tek Başına, Grinç, Zor Ölüm ve fazlası. Ücretsiz yarışmayı tek başına, aileyle ya da çevrimiçi oyna.",
+      },
+      fr: {
+        title: "Quiz films de Noël : questions et réponses",
+        description: "Quiz sur les films de Noël avec réponses : Maman, j'ai raté l'avion, Le Grinch, Piège de cristal… Gratuit, en solo, en famille ou en ligne.",
+      },
+      de: {
+        title: "Weihnachtsfilme-Quiz: Fragen und Antworten",
+        description: "Quiz zu Weihnachtsfilmen mit Antworten: Kevin – Allein zu Haus, Der Grinch, Stirb langsam und mehr. Kostenlos allein, mit Familie oder online.",
+      },
+      it: {
+        title: "Quiz film di Natale: domande e risposte",
+        description: "Quiz sui film di Natale con risposte: Mamma, ho perso l'aereo, Il Grinch, Trappola di cristallo e altri. Gratis da solo, in famiglia o online.",
+      },
+      pl: {
+        title: "Quiz o filmach świątecznych: pytania online",
+        description: "Quiz o filmach świątecznych z odpowiedziami: Kevin sam w domu, Grinch, Szklana pułapka i inne. Za darmo solo, z rodziną albo online.",
+      },
+    },
+  },
+  {
+    id: "xmasquiz-riddles",
+    parent: "xmasquiz",
+    name: {
+      en: "Christmas Riddles",
+      es: "Adivinanzas de Navidad",
+      pt: "Charadas de Natal",
+      tr: "Kış Bilmeceleri",
+      fr: "Devinettes de Noël",
+      de: "Weihnachtsrätsel",
+      it: "Indovinelli di Natale",
+      pl: "Zagadki świąteczne",
+    },
+    slug: {
+      en: "christmas-riddles",
+      es: "adivinanzas-de-navidad",
+      pt: "charadas-de-natal",
+      tr: "kis-bilmeceleri",
+      fr: "devinettes-de-noel",
+      de: "weihnachtsraetsel",
+      it: "indovinelli-di-natale",
+      pl: "zagadki-swiateczne",
+    },
+    blurb: {
+      en: "25 'What am I?' Christmas riddles with four answers each, for kids and grown-ups.",
+      es: "25 adivinanzas navideñas de «¿Qué soy?» con cuatro respuestas, para niños y mayores.",
+      pt: "25 charadas de Natal do tipo «O que sou eu?» com quatro respostas, para crianças e adultos.",
+      tr: "Dört cevaplı 25 'Ben neyim?' kış bilmecesi, çocuklar ve büyükler için.",
+      fr: "25 devinettes de Noël « Qui suis-je ? » à quatre réponses, pour petits et grands.",
+      de: "25 Weihnachtsrätsel „Was bin ich?“ mit je vier Antworten, für Kinder und Erwachsene.",
+      it: "25 indovinelli di Natale «Chi sono?» con quattro risposte, per grandi e piccoli.",
+      pl: "25 świątecznych zagadek „Kim jestem?” z czterema odpowiedziami, dla dzieci i dorosłych.",
+    },
+    seo: {
+      en: {
+        title: "Christmas Riddles with Answers: Play Free",
+        description: "Christmas riddles with answers for kids and adults: 25 'What am I?' riddles about trees, snowmen and stockings. Play solo, as a family or online.",
+      },
+      es: {
+        title: "Adivinanzas de Navidad con respuesta",
+        description: "Adivinanzas de Navidad con respuesta para niños y adultos: 25 «¿Qué soy?» sobre árboles, muñecos de nieve y calcetines. Juega gratis.",
+      },
+      pt: {
+        title: "Charadas de Natal com resposta: jogue grátis",
+        description: "Charadas de Natal com resposta para crianças e adultos: 25 «O que sou eu?» sobre árvores, bonecos de neve e meias. Jogue grátis.",
+      },
+      tr: {
+        title: "Kış ve Yılbaşı Bilmeceleri: cevaplı",
+        description: "Çocuklar ve büyükler için cevaplı kış ve yılbaşı bilmeceleri: ağaç, kardan adam ve çorap üzerine 25 'Ben neyim?'. Ücretsiz oyna.",
+      },
+      fr: {
+        title: "Devinettes de Noël avec réponses",
+        description: "Devinettes de Noël avec réponses pour enfants et adultes : 25 « Qui suis-je ? » sur le sapin, le bonhomme de neige et la chaussette. Gratuit.",
+      },
+      de: {
+        title: "Weihnachtsrätsel mit Lösungen: gratis",
+        description: "Weihnachtsrätsel mit Lösungen für Kinder und Erwachsene: 25 „Was bin ich?“ über Tannenbaum, Schneemann und Strumpf. Kostenlos spielen.",
+      },
+      it: {
+        title: "Indovinelli di Natale con risposte",
+        description: "Indovinelli di Natale con risposte per bambini e adulti: 25 «Chi sono?» su albero, pupazzo di neve e calza. Gioca gratis da solo o in famiglia.",
+      },
+      pl: {
+        title: "Zagadki świąteczne z odpowiedziami",
+        description: "Zagadki świąteczne z odpowiedziami dla dzieci i dorosłych: 25 „Kim jestem?” o choince, bałwanie i skarpecie. Graj za darmo.",
+      },
+    },
+  },
+  {
+    id: "xmasquiz-emoji",
+    parent: "xmasquiz",
+    name: {
+      en: "Christmas Emoji Quiz",
+      es: "Quiz de emojis navideño",
+      pt: "Quiz de emojis de Natal",
+      tr: "Yılbaşı Emoji Yarışması",
+      fr: "Quiz emoji de Noël",
+      de: "Weihnachts-Emoji-Quiz",
+      it: "Quiz emoji di Natale",
+      pl: "Świąteczny quiz emoji",
+    },
+    slug: {
+      en: "christmas-emoji-quiz",
+      es: "quiz-emojis-navidad",
+      pt: "quiz-emoji-natal",
+      tr: "yilbasi-emoji-yarismasi",
+      fr: "quiz-emoji-noel",
+      de: "weihnachts-emoji-quiz",
+      it: "quiz-emoji-natale",
+      pl: "swiateczny-quiz-emoji",
+    },
+    blurb: {
+      en: "Guess the Christmas film or song from a few emojis.",
+      es: "Adivina la película o canción navideña con unos pocos emojis.",
+      pt: "Adivinhe o filme ou a música de Natal por alguns emojis.",
+      tr: "Birkaç emojiden Noel filmini ya da şarkısını tahmin et.",
+      fr: "Devinez le film ou la chanson de Noël à partir de quelques emojis.",
+      de: "Errate den Weihnachtsfilm oder das Lied aus ein paar Emojis.",
+      it: "Indovina il film o la canzone di Natale da poche emoji.",
+      pl: "Zgadnij świąteczny film lub piosenkę z kilku emoji.",
+    },
+    seo: {
+      en: {
+        title: "Christmas Emoji Quiz: Guess the Film or Song",
+        description: "Christmas emoji quiz with answers: guess the Christmas movie or song from a few emojis. Free to play solo, with family or online.",
+      },
+      es: {
+        title: "Quiz de emojis de Navidad: adivina el título",
+        description: "Quiz de emojis navideño con respuestas: adivina la película o canción de Navidad por sus emojis. Gratis, solo, en familia u online.",
+      },
+      pt: {
+        title: "Quiz de emojis de Natal: adivinhe o título",
+        description: "Quiz de emojis de Natal com respostas: adivinhe o filme ou a música de Natal pelos emojis. Grátis, sozinho, em família ou online.",
+      },
+      tr: {
+        title: "Yılbaşı Emoji Yarışması: filmi bul",
+        description: "Cevaplı yılbaşı emoji yarışması: Noel filmini ya da şarkısını emojilerden tahmin et. Ücretsiz, tek başına, aileyle ya da çevrimiçi.",
+      },
+      fr: {
+        title: "Quiz emoji de Noël : devinez le titre",
+        description: "Quiz emoji de Noël avec réponses : devinez le film ou la chanson de Noël à partir des emojis. Gratuit, en solo, en famille ou en ligne.",
+      },
+      de: {
+        title: "Weihnachts-Emoji-Quiz: Film oder Lied raten",
+        description: "Weihnachts-Emoji-Quiz mit Lösungen: Errate den Weihnachtsfilm oder das Lied aus Emojis. Kostenlos allein, mit der Familie oder online.",
+      },
+      it: {
+        title: "Quiz emoji di Natale: indovina il titolo",
+        description: "Quiz emoji di Natale con risposte: indovina il film o la canzone di Natale dalle emoji. Gratis da solo, in famiglia o online.",
+      },
+      pl: {
+        title: "Świąteczny quiz emoji: zgadnij tytuł",
+        description: "Świąteczny quiz emoji z odpowiedziami: zgadnij film lub piosenkę po emoji. Za darmo solo, z rodziną albo online.",
+      },
+    },
+  },
+  {
+    id: "bingo-christmas",
+    parent: "bingo",
+    name: {
+      en: "Christmas Bingo",
+      es: "Bingo de Navidad",
+      pt: "Bingo de Natal",
+      tr: "Yılbaşı Tombalası",
+      fr: "Loto de Noël",
+      de: "Weihnachtsbingo",
+      it: "Tombola di Natale",
+      pl: "Bingo świąteczne",
+    },
+    slug: {
+      en: "christmas-bingo",
+      es: "bingo-de-navidad",
+      pt: "bingo-de-natal",
+      tr: "yilbasi-tombalasi",
+      fr: "loto-de-noel",
+      de: "weihnachtsbingo",
+      it: "tombola-di-natale",
+      pl: "bingo-swiateczne",
+    },
+    blurb: {
+      en: "Bingo in Christmas colours: play online with family, or call a game at home with printable Christmas bingo cards.",
+      es: "Bingo con colores navideños: juega online en familia o canta una partida en casa con cartones navideños para imprimir.",
+      pt: "Bingo com cores de Natal: jogue online em família ou faça o sorteio em casa com cartelas de Natal para imprimir.",
+      tr: "Yılbaşı renklerinde tombala: aileyle çevrimiçi oyna ya da evde yazdırılabilir kartlarla torbayı çek.",
+      fr: "Le loto aux couleurs de Noël : en ligne en famille, ou un tirage à la maison avec des cartons de Noël à imprimer.",
+      de: "Bingo in Weihnachtsfarben: online mit der Familie oder zu Hause mit Weihnachtsbingo-Karten zum Ausdrucken.",
+      it: "La tombola con i colori del Natale: online con la famiglia o con il tabellone in casa e le cartelle da stampare.",
+      pl: "Bingo w świątecznych kolorach: online z rodziną albo losowanie w domu z kartami do druku.",
+    },
+    seo: {
+      en: {
+        title: "Christmas Bingo: Free Online and Printable",
+        description: "Free Christmas bingo: play online with family or friends, or call a game at home with printable Christmas bingo cards. 75 or 90 balls, no sign-up.",
+      },
+      es: {
+        title: "Bingo de Navidad: online y para imprimir",
+        description: "Bingo navideño gratis: juega online con la familia o canta en casa con cartones de Navidad para imprimir. 90 o 75 bolas, sin registro.",
+      },
+      pt: {
+        title: "Bingo de Natal: online e para imprimir",
+        description: "Bingo de Natal grátis: jogue online com a família ou faça o sorteio em casa com cartelas de Natal para imprimir. 75 ou 90 bolas, sem cadastro.",
+      },
+      tr: {
+        title: "Yılbaşı Tombalası: online ve yazdırılabilir",
+        description: "Ücretsiz yılbaşı tombalası: aileyle çevrimiçi oyna ya da evde torbayı çekip tombala kartlarını yazdır. 90 top, üyelik yok.",
+      },
+      fr: {
+        title: "Loto de Noël : en ligne et à imprimer",
+        description: "Loto de Noël gratuit : jouez en ligne en famille ou faites le tirage à la maison avec des cartons de Noël à imprimer. 90 ou 75 boules.",
+      },
+      de: {
+        title: "Weihnachtsbingo: online und zum Ausdrucken",
+        description: "Kostenloses Weihnachtsbingo: online mit Familie und Freunden spielen oder zu Hause mit Weihnachtsbingo-Karten zum Ausdrucken ziehen.",
+      },
+      it: {
+        title: "Tombola di Natale online e da stampare",
+        description: "Tombola di Natale gratis: gioca online con la famiglia o fai il tabellone in casa con le cartelle da stampare. 90 numeri, senza registrazione.",
+      },
+      pl: {
+        title: "Bingo świąteczne online i do druku",
+        description: "Darmowe bingo świąteczne: graj online z rodziną albo losuj w domu i wydrukuj świąteczne karty do bingo. 90 lub 75 kul, bez rejestracji.",
+      },
+    },
+  },
+  {
+    id: "bingo-caller",
+    parent: "bingo",
+    name: {
+      en: "Bingo Caller",
+      es: "Cantor de bingo",
+      pt: "Sorteador de bingo",
+      tr: "Tombala Torbası",
+      fr: "Tirage du loto",
+      de: "Bingo-Ziehung",
+      it: "Tabellone tombola",
+      pl: "Losowanie bingo",
+    },
+    slug: {
+      en: "bingo-caller",
+      es: "cantor-de-bingo",
+      pt: "sorteador-de-bingo",
+      tr: "tombala-torbasi",
+      fr: "tirage-loto",
+      de: "bingo-ziehung",
+      it: "tabellone-tombola",
+      pl: "losowanie-bingo",
+    },
+    blurb: {
+      en: "Draw the balls, show the board on a TV, read the numbers aloud and print cards for a game at home.",
+      es: "Saca las bolas, muestra el tablero en la tele, lee los números en voz alta e imprime cartones.",
+      pt: "Sorteie as bolas, mostre o painel na TV, leia os números em voz alta e imprima cartelas.",
+      tr: "Topları çek, tabloyu TV'de göster, sayıları sesli okut ve kartları yazdır.",
+      fr: "Tirez les boules, affichez le tableau sur la télé, lisez les numéros et imprimez des cartons.",
+      de: "Kugeln ziehen, Tafel auf dem Fernseher zeigen, Zahlen vorlesen und Karten drucken.",
+      it: "Estrai i numeri, mostra il tabellone sulla TV, leggili ad alta voce e stampa le cartelle.",
+      pl: "Losuj kule, pokaż tablicę na telewizorze, czytaj liczby na głos i drukuj karty.",
+    },
+    seo: {
+      en: {
+        title: "Bingo Caller: Free Online Number Generator",
+        description: "Free online bingo caller: draw 75 or 90 balls, show every number on a board, read calls aloud and print bingo cards. For family, class and parties.",
+      },
+      es: {
+        title: "Cantor de bingo online gratis",
+        description: "Cantor de bingo gratis: saca 90 o 75 bolas, muestra cada número en el tablero, léelos en voz alta e imprime cartones. Para casa, clase y fiestas.",
+      },
+      pt: {
+        title: "Sorteador de bingo online grátis",
+        description: "Sorteador de bingo grátis: sorteie 75 ou 90 bolas, veja os números no painel, ouça em voz alta e imprima cartelas. Para casa, escola e festas.",
+      },
+      tr: {
+        title: "Tombala torbası: online sayı çekme",
+        description: "Ücretsiz online tombala torbası: 90 top çek, her sayıyı tabloda göster, sesli okut ve kart yazdır. Ev, sınıf ve yılbaşı partileri için.",
+      },
+      fr: {
+        title: "Tirage du loto en ligne gratuit",
+        description: "Tirage de loto gratuit : tirez 90 ou 75 boules, affichez chaque numéro sur le tableau, faites-les lire et imprimez des cartons. Pour la famille.",
+      },
+      de: {
+        title: "Bingo-Ziehung online: Zahlen ziehen",
+        description: "Kostenlose Bingo-Ziehung: 90 oder 75 Kugeln ziehen, jede Zahl auf der Tafel zeigen, vorlesen lassen und Karten drucken. Für Familie und Schule.",
+      },
+      it: {
+        title: "Tabellone tombola online gratis",
+        description: "Tabellone della tombola gratis: estrai i 90 numeri, vedili sul tabellone, falli leggere ad alta voce e stampa le cartelle. Per Natale in famiglia.",
+      },
+      pl: {
+        title: "Losowanie bingo online za darmo",
+        description: "Darmowe losowanie bingo: losuj 90 lub 75 kul, pokaż każdą liczbę na tablicy, czytaj je na głos i drukuj karty. Dla rodziny, klasy i imprez.",
+      },
+    },
+  },
 ];
 
 const byId = new Map(variants.map((v) => [v.id, v]));
+
+/** Variation pages with their own cover (/covers/<variant id>.webp, drawn in scripts/covers). */
+const variantCovers = new Set<string>(["wordsearch-christmas", "bingo-christmas"]);
+export const variantCoverUrl = (v?: Variant) => (v && variantCovers.has(v.id) ? `/covers/${v.id}.webp` : null);
 
 export function variantById(id: string): Variant | undefined {
   return byId.get(id as VariantId);
@@ -1661,6 +2079,8 @@ export function validateVariants(): void {
  */
 const guidePlays: Record<string, VariantId> = {
   "word-search-for-kids": "wordsearch-kids",
+  "christmas-riddles-with-answers": "xmasquiz-riddles",
+  "christmas-party-games": "bingo-christmas",
 };
 
 export function variantForGuide(source: string): Variant | undefined {

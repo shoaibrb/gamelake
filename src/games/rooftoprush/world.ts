@@ -1668,10 +1668,13 @@ export class World {
     // the roof height under the runner (eased, so drops and climbs glide)
     const ease = (k: number) => 1 - Math.exp(-k * dt);
     this.camY += (p0.y - this.camY) * ease(4);
-    let dy = p.yaw - this.camYaw;
+    // a turn pressed before the corner: the camera starts swinging that way at once, so the press shows
+    const fsec = c.sections[follow.sec];
+    const preTurn = follow.turned && !follow.straight && follow.d <= fsec.len && fsec.turn && follow.fall <= 0 ? (fsec.turn === "R" ? -0.3 : 0.3) : 0;
+    let dy = p.yaw + preTurn - this.camYaw;
     while (dy > Math.PI) dy -= Math.PI * 2;
     while (dy < -Math.PI) dy += Math.PI * 2;
-    this.camYaw += dy * ease(3.2);
+    this.camYaw += dy * ease(4.6);
     const fx = -Math.sin(this.camYaw), fz = -Math.cos(this.camYaw);
     // caught: the camera swings round in front of you to face the flock coming over you
     // coming up to a fork on a narrow (upright phone) screen: frame both branches so you can see where the side
@@ -2319,6 +2322,14 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       T.bz = -ls * 0.42 * la; T.byaw = -ls * 0.22 * la; T.ty += -ls * 0.12 * la;
       T.by -= 0.09 * la; T.kL -= 0.45 * la; T.kR -= 0.45 * la; T.lL += 0.15 * la; T.lR += 0.15 * la;
       T.azL -= 0.32 * la + (ls > 0 ? 0.18 * la : 0); T.azR += 0.32 * la + (ls < 0 ? 0.18 * la : 0);
+      // turn pressed before the corner: the body and head swing that way at once (the path bends at the corner)
+      {
+        const sc = W.race.course.sections[r.sec];
+        if (r.turned && !r.straight && r.d <= sc.len && sc.turn) {
+          const sg = sc.turn === "R" ? 1 : -1;
+          T.byaw -= sg * 0.38; T.ty -= sg * 0.28; T.bz -= sg * 0.1;
+        }
+      }
       if (caught || r.mob > 0) {
         // pigeons all over you: hunched over, arms flapping over your head (still shuffling on when mobbed)
         const w = Math.sin(W.t * 16);

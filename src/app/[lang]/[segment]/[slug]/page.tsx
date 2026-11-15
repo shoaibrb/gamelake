@@ -1,3 +1,4 @@
+import { variantImage } from "@/lib/variantImage";
 import { notFound } from "next/navigation";
 import { ArticleView } from "@/components/ArticleView";
 import { GameView, gameAlternates } from "@/components/GameView";
@@ -79,7 +80,7 @@ export async function generateMetadata({ params }: { params: Params }) {
       title: `${variant.seo[lang].title} | GameLake`,
       description: variant.seo[lang].description,
       alternates: variantAlternates(variant),
-      image: coverImage(parentOf(variant), lang),
+      image: variantImage(variant, coverImage(parentOf(variant), lang), lang),
     });
   }
   const { lang, game } = found;

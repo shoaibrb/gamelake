@@ -380,6 +380,52 @@ const tr: GuideSet = {
         ["Sık sık farklı şeyler seçersek ne olur?", "Bu kötü değil, iyi bir işaret. Farklı seçimler en ilginç kısımdır: her biri birbiriniz hakkında yeni öğrendiğiniz küçük bir şeydir."],
       ],
     },
+    bingo: {
+      intro:
+        "Ücretsiz online tombala oyna: 90 toplu klasik tombala (3 sıralı kartlar) ya da 75 toplu Amerikan bingosu. Hops torbadan sayıları çeker, sen kartındakileri işaretler ve her ödülü ilk sen bağırırsın: 1. çinko, 2. çinko ve tombala. Hops ve arkadaşlarına karşı oyna, 8 kişiye kadar çevrimiçi oyna ya da yılbaşında evde oynamak için torbayı burada çekip kartları yazdır. Para yok, üyelik yok.",
+      howTo: [
+        "90 ya da 75 top, bir veya iki kart ve hızı seç, başla.",
+        "Hops birkaç saniyede bir top çeker. Sayı kartındaysa işaretlemek için dokun (ya da Otomatik işaretle'yi aç).",
+        "Sıradaki ödül yanar: önce 1. çinko, sonra 2. çinko ve tombala. Tamamlayınca büyük düğmeye herkesten önce dokun.",
+        "Torba modu evdeki tombala için: topları çek, tabloyu TV'de göster, sayıları sesli okut ve altı kart yazdır.",
+      ],
+      tips: [
+        "Hızlandıkça iki kartla oyna.",
+        "Öğret, kaçırdığın sayıları ve ödül için eksik olanları gösterir.",
+        "En az sayısı kalan sıraya odaklan: çinko için en iyi şansın o.",
+        "Hops'un arkadaşları kazandıktan bir an sonra bağırır; hızlıysan ödül senin.",
+      ],
+      faq: [
+        ["Tombala nasıl oynanır?", "Herkesin sayılı bir kartı vardır. Torbadan sayılar tek tek çekilir, herkes kartındakileri işaretler. Bir sırayı ilk tamamlayan çinko, kartın tamamını ilk dolduran tombala yapar."],
+        ["Çinko ve tombala ne demek?", "Çinko, kartın bir sırasındaki beş sayının hepsinin çıkmasıdır; ilk çinko ve ikinci çinko ayrı ödüllerdir. Tombala ise karttaki 15 sayının hepsinin çıkmasıdır."],
+        ["Arkadaşlarla çevrimiçi tombala oynanabilir mi?", "Evet. Çevrimiçi ve Arkadaşınla oyna'yı seç, bağlantıyı gönder. 8 kişiye kadar oynanır; masa sayıları çeker ve her ödülü kontrol eder."],
+        ["Yılbaşında evde kullanabilir miyim?", "Evet. Torba modu sayıları çeker, tabloda gösterir, sesli okur ve kart yazdırır; evde ya da ofiste yılbaşı tombalası için idealdir."],
+        ["Parayla mı oynanıyor?", "Hayır. Tamamen eğlence için: ücretsiz, parasız, bahissiz ve üyeliksiz."],
+      ],
+    },
+    xmasquiz: {
+      intro:
+        "Yılbaşı Bilgi Yarışması'nı ücretsiz oyna: beş pakette 130 soru (Noel ve yılbaşı gelenekleri, Noel filmleri, Noel şarkıları, kış bilmeceleri ve emoji yarışması), her soruda dört cevap ve ek puan veren bir saat. Tek başına oyna, Parti modunda telefonu sofrada dolaştır, her gün Günlük beş soruyu çöz ya da aynı anda cevaplayan 8 arkadaşınla çevrimiçi oyna. Her cevapla birlikte ilginç bir bilgi gelir; üyelik ve indirme yok.",
+      howTo: [
+        "Bir paket seç: Noel ve yılbaşı, filmler, şarkılar, bilmeceler, emoji ya da karışık; 10, 15 veya 20 soru.",
+        "Soruyu oku ve süre çubuğu bitmeden dört cevaptan birine dokun. Doğru cevap 100 puan, hıza göre 100 puana kadar ek puan.",
+        "Her sorudan sonra doğru cevabı ve ilginç bir bilgiyi görürsün. Devam etmek için Sonraki soru'ya dokun.",
+        "Parti modu: 2–6 kişi tek telefonda sırayla oynar, herkesin kendi soruları vardır. Çevrimiçi: herkes aynı soruyu aynı anda cevaplar, ilk doğru bilenler ek puan alır.",
+      ],
+      tips: [
+        "Dokunmadan önce dört cevabı da oku: yanlışlar çoğu zaman çok benzer.",
+        "Emoji yarışmasında emojileri sesli oku: genelde adı sırayla anlatırlar.",
+        "Bilmeceler yılbaşında gördüğün bir şeyi anlatır: yılbaşı sabahı salonu düşün.",
+        "Takıldın mı? Öğret düğmesi doğru cevabı ve hikâyesini gösterir (Günlük'te yoksun).",
+      ],
+      faq: [
+        ["Yılbaşı için iyi bilgi yarışması soruları neler?", "İyi bir yarışma gelenekleri (Noel ağacı nerede başladı: Almanya), filmleri (Evde Tek Başına'da aile nereye uçar: Paris), şarkıları ve bilmeceleri karıştırır. Burada beş pakette 130 soru var, her birinde ilginç bir bilgi."],
+        ["Aileyle nasıl oynanır?", "Parti'yi seç, 2–6 oyuncu belirle ve telefonu dolaştırın. Herkes kendi sorusunu cevaplar, en çok puanı alan kazanır. Ya da herkes kendi telefonundan Çevrimiçi oynasın."],
+        ["Birlikte çevrimiçi oynanabilir mi?", "Evet. Çevrimiçi ve Arkadaşınla oyna'yı seç, bağlantıyı gönder; 8 kişiye kadar katılabilir. Herkes aynı soruyu aynı anda, kendi dilinde görür."],
+        ["Her gün yeni soru var mı?", "Evet. Günlük her gün herkese aynı beş yeni soruyu sorar; puanları karşılaştırabilirsiniz."],
+        ["Ücretsiz mi?", "Evet. Telefon, tablet ve bilgisayarda tarayıcıda ücretsiz; hesap ve indirme gerekmez."],
+      ],
+    },
     hopsketch: {
       intro:
         "2 ila 8 oyunculu ücretsiz resim tahmin oyunu Hopsketch'i oyna: her turda biri bir kelime seçip çizer, diğerleri onu yazmak için yarışır. Doğru yerde bildiğin harfler boşluklarını doldurur, kelimenin tamamını ilk yazan turu kazanır. Çevrimiçi arkadaşlar kendi telefon ya da bilgisayarından bir bağlantıyla katılır; tek cihazda cihazı elden ele verirsiniz. Süre, harf ipuçları ve sonda ödüller; üyelik ve indirme gerektirmeyen harika bir parti oyunu.",

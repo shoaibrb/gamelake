@@ -76,6 +76,8 @@ export type GameArt =
   | "thisorthat"
   | "drawtogether"
   | "hopsketch"
+  | "xmasquiz"
+  | "bingo"
   | "redgreen"
   | "wouldyourather"
   | "knowme"
@@ -147,6 +149,8 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "thisorthat",
   "drawtogether",
   "hopsketch",
+  "xmasquiz",
+  "bingo",
   ...coupleIds,
 ]);
 
@@ -743,6 +747,43 @@ export const games: Game[] = [
       de: "Zeichnen und Raten mit bis zu 8 Freunden: Einer zeichnet, alle anderen raten um die Wette.",
       it: "Disegna e indovina con fino a 8 amici: uno disegna, gli altri fanno a gara a indovinare la parola.",
       pl: "Kalambury z nawet 8 znajomymi: jedna osoba rysuje, a reszta ściga się, kto pierwszy zgadnie hasło.",
+    },
+  },
+  {
+    id: "xmasquiz",
+    art: "xmasquiz",
+    category: "word",
+    daily: true,
+    original: true,
+    name: { en: "Christmas Quiz", es: "Quiz de Navidad", pt: "Quiz de Natal", tr: "Yılbaşı Bilgi Yarışması", fr: "Quiz de Noël", de: "Weihnachtsquiz", it: "Quiz di Natale", pl: "Quiz świąteczny" },
+    slug: { en: "christmas-quiz", es: "quiz-de-navidad", pt: "quiz-de-natal", tr: "yilbasi-bilgi-yarismasi", fr: "quiz-de-noel", de: "weihnachtsquiz", it: "quiz-di-natale", pl: "quiz-swiateczny" },
+    blurb: {
+      en: "Christmas trivia, movies, songs, riddles and emoji: play solo, pass the phone round the table or online with up to 8.",
+      es: "Trivial navideño, películas, canciones, adivinanzas y emojis: solo, pasando el móvil o online con hasta 8.",
+      pt: "Perguntas de Natal, filmes, músicas, charadas e emojis: sozinho, passando o celular ou online com até 8.",
+      tr: "Noel ve yılbaşı soruları, filmler, şarkılar, bilmeceler ve emojiler: tek başına, telefonu dolaştırarak ya da 8 kişiye kadar çevrimiçi.",
+      fr: "Quiz de Noël : traditions, films, chansons, devinettes et emojis, en solo, en se passant le téléphone ou en ligne jusqu'à 8.",
+      de: "Weihnachtsquiz mit Fragen zu Bräuchen, Filmen, Liedern, Rätseln und Emojis: allein, reihum am Handy oder online mit bis zu 8.",
+      it: "Quiz di Natale su tradizioni, film, canzoni, indovinelli ed emoji: da solo, passandovi il telefono o online fino a 8.",
+      pl: "Quiz świąteczny: tradycje, filmy, piosenki, zagadki i emoji. Solo, podając sobie telefon albo online do 8 osób.",
+    },
+  },
+  {
+    id: "bingo",
+    art: "bingo",
+    category: "board",
+    original: true,
+    name: { en: "Bingo", es: "Bingo", pt: "Bingo", tr: "Tombala", fr: "Loto", de: "Bingo", it: "Tombola", pl: "Bingo" },
+    slug: { en: "bingo", es: "bingo", pt: "bingo", tr: "tombala", fr: "loto", de: "bingo", it: "tombola", pl: "bingo" },
+    blurb: {
+      en: "75-ball or 90-ball bingo: play Hops and friends, call a game at home with printable cards, or play online with up to 8.",
+      es: "Bingo de 75 o 90 bolas: juega contra Hops, canta una partida en casa con cartones para imprimir u online con hasta 8.",
+      pt: "Bingo de 75 ou 90 bolas: jogue contra o Hops, cante uma partida em casa com cartelas para imprimir ou online com até 8.",
+      tr: "90 ya da 75 toplu tombala: Hops'a karşı oyna, evde kartları yazdırıp torbayı çek ya da 8 kişiye kadar çevrimiçi oyna.",
+      fr: "Loto à 90 ou 75 boules : jouez contre Hops, animez une partie à la maison avec des cartons à imprimer, ou en ligne jusqu'à 8.",
+      de: "Bingo mit 90 oder 75 Kugeln: gegen Hops spielen, zu Hause mit Karten zum Ausdrucken ziehen oder online mit bis zu 8.",
+      it: "Tombola online gratis con 90 numeri (o bingo a 75): gioca contro Hops, fai il tabellone a casa con cartelle da stampare o online fino a 8.",
+      pl: "Bingo na 90 lub 75 kul: graj z Hopsem, poprowadź losowanie w domu z kartami do druku albo graj online do 8 osób.",
     },
   },
   {

@@ -380,6 +380,52 @@ const fr: GuideSet = {
         ["Et si nous choisissons souvent des choses différentes ?", "C'est bon signe, pas mauvais. Les choix différents sont le plus intéressant : chacun est une petite chose que vous venez de découvrir l'un sur l'autre."],
       ],
     },
+    bingo: {
+      intro:
+        "Jouez au loto gratuitement en ligne : loto à 90 boules (cartons de 3 lignes, le loto traditionnel) ou bingo américain à 75 boules. Hops tire les numéros, vous les marquez et criez le premier pour chaque gain : quine, double quine et carton plein. Jouez contre Hops et ses amis, en ligne jusqu'à 8, ou utilisez le tirage pour un loto en famille avec des cartons à imprimer. Sans argent ni inscription.",
+      howTo: [
+        "Choisissez 90 ou 75 boules, un ou deux cartons et la vitesse, puis commencez.",
+        "Hops tire une boule toutes les quelques secondes. Si le numéro est sur votre carton, touchez-le pour le marquer (ou activez Marquer tout seul).",
+        "Le gain en jeu est allumé : quine, puis double quine, puis carton plein. Complétez-le et touchez le gros bouton avant les autres.",
+        "Le mode Tirage sert au loto à la maison : tirez les boules, affichez le tableau sur la télé, lisez les numéros à voix haute et imprimez six cartons.",
+      ],
+      tips: [
+        "Passez à deux cartons quand vous marquez vite.",
+        "Apprends-moi allume les numéros oubliés et montre ce qu'il vous manque.",
+        "Surveillez la ligne qui a le moins de numéros restants : c'est votre meilleure chance de quine.",
+        "Les amis de Hops crient un instant après avoir gagné : rapide, le gain est à vous.",
+      ],
+      faq: [
+        ["Comment jouer au loto ?", "Chaque joueur a un carton de numéros. On tire les boules une à une et chacun marque les numéros de son carton. Le premier à compléter le gain en jeu (une ligne, deux lignes ou tout le carton) le crie et gagne."],
+        ["Qu'est-ce qu'une quine ?", "Une quine, c'est une ligne complète de 5 numéros sur le carton. La double quine, ce sont deux lignes, et le carton plein, les trois lignes."],
+        ["Peut-on jouer au loto en ligne entre amis ?", "Oui. Choisissez En ligne puis Jouer avec un ami et envoyez le lien. Jusqu'à 8 joueurs ; la table tire les numéros et vérifie chaque gain."],
+        ["Peut-on l'utiliser pour un loto en famille ?", "Oui. Le mode Tirage tire les boules, affiche les numéros sur un tableau, les lit à voix haute et imprime des cartons."],
+        ["Faut-il payer ?", "Non. C'est pour le plaisir : gratuit, sans argent, sans pari et sans inscription."],
+      ],
+    },
+    xmasquiz: {
+      intro:
+        "Jouez gratuitement au Quiz de Noël : 130 questions de Noël en cinq thèmes (traditions de Noël, films de Noël, chansons de Noël, devinettes et quiz emoji), avec quatre réponses et un chrono qui donne des points bonus. Jouez en solo, passez le téléphone autour de la table en mode Soirée, faites les cinq questions du jour chaque jour ou jouez en ligne jusqu'à 8 amis qui répondent en même temps. Chaque réponse est suivie d'une anecdote, sans inscription ni téléchargement.",
+      howTo: [
+        "Choisissez un thème : quiz de Noël, films, chansons, devinettes, emoji ou mélange, et 10, 15 ou 20 questions.",
+        "Lisez la question et touchez l'une des quatre réponses avant la fin du chrono. Une bonne réponse vaut 100 points, plus jusqu'à 100 pour la vitesse.",
+        "Après chaque question s'affichent la bonne réponse et une anecdote. Touchez Question suivante pour continuer.",
+        "Mode Soirée : de 2 à 6 personnes jouent à tour de rôle sur un téléphone, chacun ses questions. En ligne : tout le monde répond à la même question en même temps, les premières bonnes réponses gagnent des points en plus.",
+      ],
+      tips: [
+        "Lisez les quatre réponses avant de toucher : les mauvaises se ressemblent souvent.",
+        "Au quiz emoji, lisez les emojis à voix haute : ils forment souvent le titre dans l'ordre.",
+        "Les devinettes décrivent quelque chose qu'on voit à Noël : imaginez le salon le matin du 25.",
+        "Bloqué ? Apprends-moi montre la réponse et son histoire (le quiz du jour se joue seul).",
+      ],
+      faq: [
+        ["Quelles sont de bonnes questions pour un quiz de Noël ?", "Un bon quiz de Noël mélange traditions (où est né le sapin de Noël : en Allemagne), films (où s'envole la famille dans Maman, j'ai raté l'avion : Paris), chansons et devinettes. Il y en a 130 ici en cinq thèmes, chacune avec une anecdote."],
+        ["Comment jouer en famille ?", "Choisissez Soirée, de 2 à 6 joueurs, et passez-vous le téléphone. Chacun répond à sa question, le meilleur score gagne. Ou jouez En ligne, chacun sur son téléphone."],
+        ["Peut-on jouer en ligne ensemble ?", "Oui. Choisissez En ligne puis Jouer avec un ami, envoyez le lien : jusqu'à 8 personnes peuvent rejoindre. Tout le monde reçoit la même question en même temps, dans sa langue."],
+        ["Y a-t-il un nouveau quiz chaque jour ?", "Oui. Le quiz du jour propose cinq nouvelles questions chaque jour, les mêmes pour tous, pour comparer vos scores."],
+        ["Est-ce gratuit ?", "Oui. C'est gratuit dans le navigateur sur téléphone, tablette et ordinateur, sans compte ni téléchargement."],
+      ],
+    },
     hopsketch: {
       intro:
         "Jouez gratuitement à Hopsketch, un jeu de dessin à deviner pour 2 à 8 joueurs : à chaque tour, une personne choisit un mot et le dessine, et les autres font la course pour le taper. Les lettres bien placées remplissent vos cases, et le premier à taper le mot entier gagne le tour. En ligne, les amis rejoignent avec un lien depuis leur téléphone ou ordinateur ; sur un seul appareil, on se le passe. Chrono, indices de lettres et récompenses à la fin : un super jeu de soirée, sans inscription ni téléchargement.",

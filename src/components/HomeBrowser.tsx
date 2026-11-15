@@ -21,11 +21,21 @@ export type BrowseItem = {
   max: number;
   online: boolean;
   local: boolean;
+  /** occasions it belongs to (src/lib/occasions.ts) */
+  occ: string[];
+  /** a variation page: shown only while one of its occasions is picked */
+  only?: boolean;
   card: ReactNode;
 };
+export type BrowseOccasion = { id: string; label: string; window: [string, string]; hub?: string; order: string[] };
+/** the occasion's yearly stretch (MM-DD, may run over New Year) holds today */
+function inSeason([a, b]: [string, string], d = new Date()): boolean {
+  const k = `${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  return a <= b ? k >= a && k <= b : k >= a || k <= b;
+}
 type Cat = { id: Category; name: string; color: string; icon: ReactNode };
-type F = { players: number | null; online: boolean; local: boolean; cat: Category | null; genre: string | null };
-const EMPTY: F = { players: null, online: false, local: false, cat: null, genre: null };
+type F = { occ: string | null; players: number | null; online: boolean; local: boolean; cat: Category | null; genre: string | null };
+const EMPTY: F = { occ: null, players: null, online: false, local: false, cat: null, genre: null };
 
 const SHELVES: { key: "friends" | "cards" | "two" | "solo" | "couples"; ids: string[]; to: Partial<F> }[] = [
   { key: "friends", ids: ["drift", "minigolf", "hopsketch", "hangman", "chinesecheckers", "ludo", "crazyeights", "memory"], to: { players: 3, online: true } },
@@ -35,12 +45,14 @@ const SHELVES: { key: "friends" | "cards" | "two" | "solo" | "couples"; ids: str
   { key: "couples", ids: ["thisorthat", "wouldyourather", "truthordare", "deepquestions", "neverhaveiever", "mostlikely", "drawtogether", "knowme"], to: { cat: "couples" } },
 ];
 
-function readUrl(cats: Cat[], genres: Record<string, string>): F {
+function readUrl(cats: Cat[], genres: Record<string, string>, occs: BrowseOccasion[]): F {
   const q = new URLSearchParams(window.location.search);
+  const occ = q.get("occasion");
   const n = Number(q.get("players"));
   const cat = q.get("cat") as Category | null;
   const genre = q.get("genre");
   return {
+    occ: occ && occs.some((o) => o.id === occ) ? occ : null,
     players: n >= 1 && n <= 8 ? Math.round(n) : null,
     online: q.get("online") === "1",
     local: q.get("local") === "1",
@@ -50,7 +62,8 @@ function readUrl(cats: Cat[], genres: Record<string, string>): F {
 }
 function writeUrl(f: F) {
   const q = new URLSearchParams(window.location.search);
-  for (const k of ["players", "online", "local", "cat", "genre"]) q.delete(k);
+  for (const k of ["occasion", "players", "online", "local", "cat", "genre"]) q.delete(k);
+  if (f.occ) q.set("occasion", f.occ);
   if (f.players) q.set("players", String(f.players));
   if (f.online) q.set("online", "1");
   if (f.local) q.set("local", "1");
@@ -88,6 +101,7 @@ export function HomeBrowser({
   cats,
   genres,
   genreCat,
+  occasions,
   top,
   allTitle,
 }: {
@@ -96,6 +110,7 @@ export function HomeBrowser({
   cats: Cat[];
   genres: Record<string, string>;
   genreCat: Record<string, Category>;
+  occasions: BrowseOccasion[];
   top: ReactNode;
   allTitle: string;
 }) {
@@ -106,11 +121,16 @@ export function HomeBrowser({
   const resultsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setF(readUrl(cats, genres));
-    const pop = () => setF(readUrl(cats, genres));
+    setF(readUrl(cats, genres, occasions));
+    const pop = () => setF(readUrl(cats, genres, occasions));
     window.addEventListener("popstate", pop);
     return () => window.removeEventListener("popstate", pop);
-  }, [cats, genres]);
+  }, [cats, genres, occasions]);
+  // occasions on today come first, marked with a dot (the visitor's date, after load)
+  const [now, setNow] = useState<Set<string>>(new Set());
+  useEffect(() => setNow(new Set(occasions.filter((o) => inSeason(o.window)).map((o) => o.id))), [occasions]);
+  const occList = [...occasions].sort((a, b) => Number(now.has(b.id)) - Number(now.has(a.id)));
+  const occ = occasions.find((o) => o.id === f.occ);
 
   const update = useCallback((next: F, scroll = false) => {
     setF(next);
@@ -135,6 +155,7 @@ export function HomeBrowser({
   // a game passes the filters; `skip` leaves one filter out (to count what picking it would give)
   const pass = useCallback(
     (g: BrowseItem, skip?: keyof F) =>
+      (skip === "occ" || (f.occ ? g.occ.includes(f.occ) : !g.only)) &&
       (skip === "players" || !f.players || (g.min <= f.players && f.players <= g.max)) &&
       (skip === "online" || !f.online || g.online) &&
       (skip === "local" || !f.local || g.local) &&
@@ -142,22 +163,30 @@ export function HomeBrowser({
       (skip === "genre" || !f.genre || g.genre === f.genre),
     [f],
   );
-  const list = useMemo(() => items.filter((g) => pass(g)), [items, pass]);
-  const filtered = !!(f.players || f.online || f.local || f.cat || f.genre);
+  const list = useMemo(() => {
+    const out = items.filter((g) => pass(g));
+    // an occasion's own picks first, in its order (Christmas Quiz before Chess)
+    const order = occasions.find((o) => o.id === f.occ)?.order;
+    if (order) out.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+    return out;
+  }, [items, pass, occasions, f.occ]);
+  const filtered = !!(f.occ || f.players || f.online || f.local || f.cat || f.genre);
   const byId = useMemo(() => new Map(items.map((g) => [g.id, g])), [items]);
+  const games = useMemo(() => items.filter((g) => !g.only), [items]);
   const genreList = Object.keys(genres).filter((g) => !f.cat || genreCat[g] === f.cat);
   const count = (fn: (g: BrowseItem) => boolean, skip: keyof F) => items.filter((g) => pass(g, skip) && fn(g)).length;
 
   const toggle = <K extends keyof F>(k: K, v: F[K]) => update({ ...f, [k]: f[k] === v ? EMPTY[k] : v }, false);
 
   const chips: { label: string; drop: () => void }[] = [];
+  if (occ) chips.push({ label: occ.label, drop: () => update({ ...f, occ: null }) });
   if (f.players) chips.push({ label: f.players === 1 ? t.solo : t.nPlayers(f.players), drop: () => update({ ...f, players: null }) });
   if (f.online) chips.push({ label: t.online, drop: () => update({ ...f, online: false }) });
   if (f.local) chips.push({ label: t.local, drop: () => update({ ...f, local: false }) });
   if (f.cat) chips.push({ label: cats.find((c) => c.id === f.cat)?.name ?? f.cat, drop: () => update({ ...f, cat: null, genre: null }) });
   if (f.genre) chips.push({ label: genres[f.genre], drop: () => update({ ...f, genre: null }) });
 
-  const title = f.players === 1 ? t.titleSolo : f.players ? t.titlePlayers(f.players) : t.titleAll;
+  const title = f.players === 1 ? t.titleSolo : f.players ? t.titlePlayers(f.players) : occ ? occ.label : t.titleAll;
 
   /* the filter controls, shared by the sidebar and the phone sheet */
   const controls = (p: string) => (
@@ -225,6 +254,25 @@ export function HomeBrowser({
           {Chevron}
         </div>
       </section>
+      {occasions.length > 0 && (
+        <section className={h.block}>
+          <label htmlFor={`${p}-occ`} className={h.blockTitle}>
+            {t.occasion}
+          </label>
+          <div className={h.selectWrap}>
+            <select id={`${p}-occ`} className={`${h.select} ${f.occ ? h.selectOn : ""}`} value={f.occ ?? ""} onChange={(e) => update({ ...f, occ: e.target.value || null })}>
+              <option value="">{t.anyOccasion}</option>
+              {occList.map((o) => (
+                <option key={o.id} value={o.id}>
+                  {o.label}
+                  {now.has(o.id) ? ` · ${t.now}` : ""} ({count((x) => x.occ.includes(o.id), "occ")})
+                </option>
+              ))}
+            </select>
+            {Chevron}
+          </div>
+        </section>
+      )}
     </>
   );
 
@@ -270,7 +318,17 @@ export function HomeBrowser({
           <section className={h.results} aria-live="polite">
             <div className={h.resultsHead}>
               <h2 className={h.title}>{title}</h2>
-              <p className={h.sub}>{t.count(list.length)}</p>
+              <p className={h.sub}>
+                {t.count(list.length)}
+                {occ?.hub && (
+                  <>
+                    {" · "}
+                    <a href={occ.hub} className={h.hubLink}>
+                      {t.occasionPage}
+                    </a>
+                  </>
+                )}
+              </p>
             </div>
             <div className={h.chips}>
               {chips.map((c) => (
@@ -330,7 +388,7 @@ export function HomeBrowser({
                 </h2>
               </div>
               <div className={h.grid}>
-                {items.map((g) => (
+                {games.map((g) => (
                   <div key={g.id} className={h.cell}>
                     {g.card}
                   </div>
@@ -366,7 +424,7 @@ export function HomeBrowser({
                   requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
                 }}
               >
-                {t.show(filtered ? list.length : items.length)}
+                {t.show(filtered ? list.length : games.length)}
               </button>
             </div>
           </div>

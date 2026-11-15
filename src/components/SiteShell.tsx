@@ -24,6 +24,7 @@ import { HeaderMenu } from "./HeaderMenu";
 import { CouplesHeart } from "./CouplesHeart";
 import { LangFlag } from "./LangFlag";
 import { couplesAll, couplesPath, couplesPromo, couplesWords } from "@/lib/couples";
+import { christmasAll, christmasPath, christmasSeason, christmasWords } from "@/lib/christmas";
 import { CategoryIcon, catColors } from "./CategoryIcon";
 import { categoryPath, categoryWords, gamesIn } from "@/lib/categories";
 import s from "./site.module.css";
@@ -107,6 +108,17 @@ export function SiteShell({
         <nav className={s.nav} aria-label="Main">
           <HeaderMenu summary={t.search.games}>
             <div className={s.menuCats}>
+              {christmasSeason() && (
+                <Link href={christmasPath(locale)} className={`${s.menuCat} ${s.menuCouples} ${s.xmasOnly}`}>
+                  <span className={s.menuCatIcon} style={{ background: "#e94b4b", color: "#fff" }} aria-hidden="true">
+                    🎄
+                  </span>
+                  <span>
+                    {christmasWords[locale].nav}
+                    <small>{christmasWords[locale].count(christmasAll().length)}</small>
+                  </span>
+                </Link>
+              )}
               <Link href={couplesPath(locale)} className={`${s.menuCat} ${s.menuCouples}`}>
                 <span className={s.menuCatIcon} style={{ background: "#ffb8c9", color: "#2a1530" }}>
                   <CouplesHeart />
@@ -133,7 +145,13 @@ export function SiteShell({
             </div>
           </HeaderMenu>
           <Link href={dailyHubPath(locale)}>{t.nav.daily}</Link>
-          <Link href={couplesPath(locale)} className={s.navCouples}>
+          {christmasSeason() && (
+            <Link href={christmasPath(locale)} className={`${s.navCouples} ${s.navXmas} ${s.xmasOnly}`}>
+              <span aria-hidden="true">🎄</span>
+              {christmasWords[locale].link}
+            </Link>
+          )}
+          <Link href={couplesPath(locale)} className={`${s.navCouples} ${s.xmasOff}`}>
             <CouplesHeart size={16} />
             {couplesPromo[locale].link}
           </Link>
@@ -160,6 +178,7 @@ export function SiteShell({
               ))}
               <Link href={dailyHubPath(locale)}>{t.nav.daily}</Link>
               <Link href={couplesPath(locale)}>{couplesWords[locale].nav}</Link>
+              <Link href={christmasPath(locale)}>{christmasWords[locale].nav}</Link>
               {hasGuides(locale) && <Link href={guidesIndexPath(locale)}>{guideStrings[locale].guides}</Link>}
             </nav>
           </div>

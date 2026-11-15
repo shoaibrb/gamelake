@@ -170,6 +170,74 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Rysujcie razem jeden obraz na dwóch telefonach, na żywo: pióro, marker, kredka, tęcza i stemple, płynnie na każdym telefonie, darmowy link. Bez rejestracji.",
     },
   },
+  bingo: {
+    en: {
+      title: "Bingo Game: Play Free Online Bingo with Friends",
+      description: "Free bingo game online: 75-ball or 90-ball, against Hops or with up to 8 friends. Bingo caller with printable cards for family games. No money, no sign-up.",
+    },
+    es: {
+      title: "Bingo online gratis: juega con amigos",
+      description: "Bingo gratis online de 90 o 75 bolas: contra Hops o con hasta 8 amigos. Incluye cantor de bingo y cartones para imprimir. Sin dinero ni registro.",
+    },
+    pt: {
+      title: "Bingo online grátis: jogue com amigos",
+      description: "Bingo grátis online de 75 ou 90 bolas: contra o Hops ou com até 8 amigos. Com sorteador e cartelas para imprimir. Sem dinheiro e sem cadastro.",
+    },
+    tr: {
+      title: "Tombala oyna: online tombala ücretsiz",
+      description: "Ücretsiz online tombala: 90 top, Hops'a karşı ya da 8 arkadaşınla. Evde oynamak için torba çekme ve yazdırılabilir tombala kartları. Para yok.",
+    },
+    fr: {
+      title: "Loto en ligne gratuit : jouez entre amis",
+      description: "Loto gratuit en ligne à 90 boules (ou bingo 75) : contre Hops ou jusqu'à 8 amis. Tirage pour la maison et cartons à imprimer. Sans argent ni compte.",
+    },
+    de: {
+      title: "Bingo online kostenlos: mit Freunden spielen",
+      description: "Kostenloses Bingo online mit 90 oder 75 Kugeln: gegen Hops oder mit bis zu 8 Freunden. Ziehung für zu Hause und Karten zum Ausdrucken. Ohne Geld.",
+    },
+    it: {
+      title: "Tombola online gratis: gioca con gli amici",
+      description: "Tombola online gratis con 90 numeri: contro Hops o con fino a 8 amici. Tabellone per la tombola in famiglia e cartelle da stampare. Senza soldi.",
+    },
+    pl: {
+      title: "Bingo online za darmo: zagraj ze znajomymi",
+      description: "Darmowe bingo online na 90 lub 75 kul: z Hopsem albo z maksymalnie 8 znajomymi. Losowanie do gry w domu i karty do druku. Bez pieniędzy.",
+    },
+  },
+  xmasquiz: {
+    en: {
+      title: "Christmas Quiz: 130 Christmas Trivia Questions",
+      description: "Free Christmas quiz online: 130 Christmas trivia questions on traditions, movies, songs, riddles and emoji. Play solo, with family on one phone or online.",
+    },
+    es: {
+      title: "Quiz de Navidad: trivial navideño online gratis",
+      description: "Quiz de Navidad gratis: 130 preguntas de Navidad sobre tradiciones, películas, canciones, adivinanzas y emojis. Solo, en familia u online.",
+    },
+    pt: {
+      title: "Quiz de Natal: perguntas de Natal online grátis",
+      description: "Quiz de Natal grátis: 130 perguntas de Natal sobre tradições, filmes, músicas, charadas e emojis. Sozinho, em família num celular ou online.",
+    },
+    tr: {
+      title: "Yılbaşı Bilgi Yarışması: ücretsiz yılbaşı oyunu",
+      description: "Ücretsiz yılbaşı bilgi yarışması: gelenekler, filmler, şarkılar, bilmeceler ve emojilerle 130 soru. Tek başına, aileyle ya da çevrimiçi oyna.",
+    },
+    fr: {
+      title: "Quiz de Noël : 130 questions de Noël gratuites",
+      description: "Quiz de Noël gratuit en ligne : 130 questions sur les traditions, films, chansons, devinettes et emojis. En solo, en famille ou en ligne.",
+    },
+    de: {
+      title: "Weihnachtsquiz: 130 Fragen kostenlos online",
+      description: "Kostenloses Weihnachtsquiz mit 130 Fragen zu Bräuchen, Filmen, Liedern, Weihnachtsrätseln und Emojis. Allein, mit der Familie oder online.",
+    },
+    it: {
+      title: "Quiz di Natale: 130 domande di Natale gratis",
+      description: "Quiz di Natale gratis online: 130 domande su tradizioni, film, canzoni, indovinelli ed emoji. Da solo, in famiglia su un telefono o online.",
+    },
+    pl: {
+      title: "Quiz świąteczny: 130 pytań o święta za darmo",
+      description: "Darmowy quiz świąteczny online: 130 pytań o tradycje, filmy, piosenki, zagadki i emoji. Graj solo, z rodziną na jednym telefonie lub online.",
+    },
+  },
   hopsketch: {
     en: {
       title: "Hopsketch: Guess the Drawing Online with Friends",

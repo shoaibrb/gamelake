@@ -13,6 +13,10 @@ export type HomeStrings = {
   category: string;
   genre: string;
   allGenres: string;
+  occasion: string;
+  anyOccasion: string;
+  now: string;
+  occasionPage: string;
   clearAll: string;
   clear: string;
   show: (n: number) => string;
@@ -50,6 +54,10 @@ export const homeStrings: Record<Locale, HomeStrings> = {
     category: "Category",
     genre: "Genre",
     allGenres: "All genres",
+    occasion: "Occasion",
+    anyOccasion: "Any occasion",
+    now: "now",
+    occasionPage: "See the whole page",
     clearAll: "Clear all",
     clear: "Clear",
     show: (n) => `Show ${n} ${n === 1 ? "game" : "games"}`,
@@ -85,6 +93,10 @@ export const homeStrings: Record<Locale, HomeStrings> = {
     category: "Categoría",
     genre: "Género",
     allGenres: "Todos los géneros",
+    occasion: "Ocasión",
+    anyOccasion: "Cualquier ocasión",
+    now: "ahora",
+    occasionPage: "Ver la página completa",
     clearAll: "Quitar todo",
     clear: "Quitar",
     show: (n) => `Ver ${n} ${n === 1 ? "juego" : "juegos"}`,
@@ -120,6 +132,10 @@ export const homeStrings: Record<Locale, HomeStrings> = {
     category: "Categoria",
     genre: "Gênero",
     allGenres: "Todos os gêneros",
+    occasion: "Ocasião",
+    anyOccasion: "Qualquer ocasião",
+    now: "agora",
+    occasionPage: "Ver a página completa",
     clearAll: "Limpar tudo",
     clear: "Limpar",
     show: (n) => `Ver ${n} ${n === 1 ? "jogo" : "jogos"}`,
@@ -155,6 +171,10 @@ export const homeStrings: Record<Locale, HomeStrings> = {
     category: "Kategori",
     genre: "Tür",
     allGenres: "Tüm türler",
+    occasion: "Özel gün",
+    anyOccasion: "Tüm özel günler",
+    now: "şimdi",
+    occasionPage: "Sayfanın tamamı",
     clearAll: "Tümünü temizle",
     clear: "Temizle",
     show: (n) => `${n} oyunu göster`,
@@ -190,6 +210,10 @@ export const homeStrings: Record<Locale, HomeStrings> = {
     category: "Catégorie",
     genre: "Genre",
     allGenres: "Tous les genres",
+    occasion: "Occasion",
+    anyOccasion: "Toutes les occasions",
+    now: "en ce moment",
+    occasionPage: "Voir toute la page",
     clearAll: "Tout effacer",
     clear: "Effacer",
     show: (n) => `Voir ${n} ${n === 1 ? "jeu" : "jeux"}`,
@@ -225,6 +249,10 @@ export const homeStrings: Record<Locale, HomeStrings> = {
     category: "Kategorie",
     genre: "Genre",
     allGenres: "Alle Genres",
+    occasion: "Anlass",
+    anyOccasion: "Jeder Anlass",
+    now: "jetzt",
+    occasionPage: "Zur ganzen Seite",
     clearAll: "Alle entfernen",
     clear: "Entfernen",
     show: (n) => `${n} ${n === 1 ? "Spiel" : "Spiele"} zeigen`,
@@ -260,6 +288,10 @@ export const homeStrings: Record<Locale, HomeStrings> = {
     category: "Categoria",
     genre: "Genere",
     allGenres: "Tutti i generi",
+    occasion: "Occasione",
+    anyOccasion: "Tutte le occasioni",
+    now: "ora",
+    occasionPage: "Vedi la pagina intera",
     clearAll: "Togli tutto",
     clear: "Togli",
     show: (n) => `Mostra ${n} ${n === 1 ? "gioco" : "giochi"}`,
@@ -295,6 +327,10 @@ export const homeStrings: Record<Locale, HomeStrings> = {
     category: "Kategoria",
     genre: "Gatunek",
     allGenres: "Wszystkie gatunki",
+    occasion: "Okazja",
+    anyOccasion: "Każda okazja",
+    now: "teraz",
+    occasionPage: "Zobacz całą stronę",
     clearAll: "Wyczyść wszystko",
     clear: "Wyczyść",
     show: (n) => `Pokaż gry (${n})`,
