@@ -453,7 +453,6 @@ export default function RooftopRush() {
       {phase === "menu" && !shop && !inParty && (
         <div className={s.card}>
           <h1>Rooftop Scramble <span className={s.badge}>Playtest</span></h1>
-          <p>Run the rooftops, dodge, jump and slide. Bump others aside, free friends caught in the laundry, and keep ahead of the pigeon flock. Last runner standing wins.</p>
           <div className={s.label}>Mode</div>
           <div className={s.chips}>
             <button type="button" className={!duos ? s.on : ""} onClick={() => setDuos(false)}>Solo</button>
@@ -471,13 +470,6 @@ export default function RooftopRush() {
             <button type="button" className={snd.music ? s.on : ""} onClick={() => { unlock(); setMusic(!snd.music); setSnd({ ...snd, music: !snd.music }); }}>Music {snd.music ? "on" : "off"}</button>
           </div>
           <p className={s.note}>Empty seats are played by Hops. Play with friends makes a party of up to 8: share the link, pick seats, race together.</p>
-          <ul className={s.keys}>
-            <li><b>Phone</b> swipe left/right to change lane and to turn at corners, up to jump, down to slide</li>
-            <li><b>Keyboard</b> ← → / A D move and turn · ↑ / W / Space jump · ↓ / S / Shift slide · Q push, boost or counter · E use power-up · R give it</li>
-            <li><b>Power-ups</b> Speed, Shield and Double Jump: use on yourself or give. Sticky Grenade and Ice Rink: drop behind you to trip whoever follows. Bread Bag and Water Balloon: throw at someone up ahead (a red ring shows where it lands, so they can dodge). Bread brings the pigeons down on whoever it hits (and on you, if you run through your own crumbs); a balloon knocks them off balance and leaves a puddle. Throwing slows you down. Boxes near the back of the race hold more throwables.</li>
-            <li><b>Duos</b> you and your teammate pass through each other. Get right behind them and Boost to launch them into a long leap ahead. Pushes and bumps never hit your teammate (but goo and ice they drop do). The last team still running wins.</li>
-            <li><b>Push</b> next to or right behind someone, push them off balance (into an obstacle if one is there). Pushed? Counter in time and they fall instead.</li>
-          </ul>
           <button type="button" className={s.go} onClick={start}>Start run</button>
           {table.available && (
             <>

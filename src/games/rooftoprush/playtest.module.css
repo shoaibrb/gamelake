@@ -1,0 +1,44 @@
+/* The playtest page's game box: a landscape frame on computers, almost the whole screen on phones,
+   and all the room under the bar in full screen. */
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: min(78vh, 720px);
+  min-height: 420px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0a1f2b;
+}
+@media (max-width: 640px) {
+  .stage {
+    aspect-ratio: auto;
+    height: calc(100svh - 250px);
+    max-height: none;
+    min-height: 440px;
+  }
+}
+:global(html.gl-full) .stage {
+  aspect-ratio: auto;
+  height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 28px);
+  max-height: none;
+  min-height: 0;
+  border-radius: 10px;
+}
+.badge {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 10px;
+  padding: 4px 10px 3px;
+  border-radius: 999px;
+  background: #ff8a3d;
+  color: #1a1205;
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  line-height: 1.2;
+  position: relative;
+  top: -4px;
+}
