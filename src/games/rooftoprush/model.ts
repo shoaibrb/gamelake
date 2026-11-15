@@ -73,5 +73,10 @@ export function coloredModel(base: THREE.BufferGeometry, c: { skin: string; hood
   const out = new Float32Array(reg.count * 3);
   for (let i = 0; i < reg.count; i++) { const k = cols[reg.getX(i)]; out[i * 3] = k.r; out[i * 3 + 1] = k.g; out[i * 3 + 2] = k.b; }
   g.setAttribute("color", new THREE.BufferAttribute(out, 3));
+  // the skin colour on every vertex too: the bandana covers the face down to the chin and hangs as a point in front;
+  // the rest of the neck (same region in the model) shows skin, cut in the shader
+  const sk = cols[0], tone = new Float32Array(reg.count * 3);
+  for (let i = 0; i < reg.count; i++) { tone[i * 3] = sk.r; tone[i * 3 + 1] = sk.g; tone[i * 3 + 2] = sk.b; }
+  g.setAttribute("skinTone", new THREE.BufferAttribute(tone, 3));
   return g;
 }
