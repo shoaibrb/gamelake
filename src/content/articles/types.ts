@@ -600,6 +600,7 @@ export type DiagramSpec =
   | PingPongDiagram
   | TableTennisDiagram
   | DriftDiagram
+  | RooftopDiagram
   | RuckusDiagram
   | MancalaDiagram
   | HeartsDiagram
@@ -763,6 +764,26 @@ export type RuckusDiagram = {
   stage?: "dusk" | "street" | "garden" | "moon";
   panels: RuckusPanel[];
   cols?: number;
+  maxWidth?: number;
+};
+
+export type RooftopDiagram = {
+  kind: "rooftop";
+  /** Metres of roof shown, running up the page (default 40). */
+  len?: number;
+  /** A corner at the top: the road turns this way. */
+  turn?: "L" | "R";
+  /** With a corner: shade this many metres of the run-up, where a swipe counts as the turn. */
+  window?: number;
+  /** What's on the roof: d = metres up from the bottom, lane −1 / 0 / 1 (gaps span the roof; len for gaps/patches). */
+  things?: { k: "low" | "high" | "net" | "block" | "gap" | "plank" | "zip" | "box" | "coin" | "crumbs" | "ice" | "goo"; lane?: -1 | 0 | 1; d: number; len?: number }[];
+  runners?: { lane: number; d: number; tone?: "you" | "mate" | "rival"; jump?: boolean; slide?: boolean; label?: string }[];
+  /** The way to run: [lane (may be in between), d] points, drawn dashed lime. */
+  path?: [number, number][];
+  arrows?: { from: [number, number]; to: [number, number]; tone?: "you" | "mate" | "rival" }[];
+  /** The pigeon flock at this d (drawn across the roof). */
+  flock?: number;
+  tags?: { lane: number; d: number; text: string }[];
   maxWidth?: number;
 };
 

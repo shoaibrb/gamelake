@@ -8,6 +8,42 @@ import type { Guide } from "./types";
  */
 export const variantGuides: Record<Locale, Record<string, Guide>> = {
   en: {
+    "bingo-newyear": {
+      intro:
+        "New Year's Eve bingo, free: play online with friends who can't be there, or run the party game at home with the caller on the TV and printable bingo cards. Gold balls and midnight-blue cards, 75 or 90 balls, and up to 8 players online.",
+      howTo: [
+        "Play against Hops and friends on one device, or choose Online and send the link (up to 8 players).",
+        "Mark the numbers as they're called; on Easy the game marks them for you.",
+        "Call Bingo when you complete a line (or a full card on 90 balls). For the party, use the Caller on the TV and print 6 cards.",
+      ],
+      tips: [
+        "For a party, put the Caller on the biggest screen and let the voice read the numbers.",
+        "Small prizes for a line, two lines and a full house keep everyone playing to the end.",
+        "Play a quick round at 11:45 so the winner is crowned just before midnight.",
+      ],
+      faq: [
+        ["Is New Year's Eve bingo free?", "Yes. It's free in your browser with no money, no sign-up and no download."],
+        ["Can I print New Year bingo cards?", "Yes. Open the Caller and choose Print to get 6 bingo cards ready for the party."],
+      ],
+    },
+    "wordsearch-newyear": {
+      intro:
+        "New Year's word search puzzles, free in your browser: find the countdown, the confetti, the fireworks and the party food. Four word lists (New Year's Eve, fireworks, new beginnings and party food), Easy, Medium and Hard grids and a new puzzle every game.",
+      howTo: [
+        "Pick Easy, Medium or Hard: bigger grids hide more words in more directions.",
+        "Drag across the letters of a word from the list (or tap its first and last letter).",
+        "Find every word to finish the puzzle; Hint shows where a word starts.",
+      ],
+      tips: [
+        "Look for the rare letters first: a Z, an X or a double letter stands out.",
+        "Long words like COUNTDOWN are easier to spot than short ones.",
+        "On Hard, words also run backwards and diagonally: scan in every direction.",
+      ],
+      faq: [
+        ["Is the New Year word search free?", "Yes. It's free in your browser on phone, tablet or computer, with no download and no printing."],
+        ["Is it good for kids?", "Yes. Easy has a small grid with words that only run across and down."],
+      ],
+    },
     "crossword-christmas": {
       intro:
         "Free Christmas crosswords with clues about Santa, reindeer, carols, mistletoe and Christmas dinner. Every round builds a new grid from more than 40 Christmas words, so you can play again and again. Pick Easy, Medium or Hard, tap a square and type; there's nothing to download.",
@@ -368,6 +404,42 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   es: {
+    "bingo-newyear": {
+      intro:
+        "Bingo de Año Nuevo gratis: juega online con quien no puede venir o monta el juego en casa con el cantor en la tele y cartones para imprimir. Bolas doradas y cartones azul medianoche, 90 o 75 bolas y hasta 8 jugadores online.",
+      howTo: [
+        "Juega contra Hops y amigos en un dispositivo o elige Online y envía el enlace (hasta 8 jugadores).",
+        "Marca los números según salen; en fácil se marcan solos.",
+        "Canta línea o bingo al completar. Para la fiesta, pon el cantor en la tele e imprime 6 cartones.",
+      ],
+      tips: [
+        "En la fiesta, pon el cantor en la pantalla más grande y deja que la voz cante los números.",
+        "Pequeños premios por línea y bingo mantienen a todos jugando hasta el final.",
+        "Juega una ronda rápida a las 23:45 para coronar al ganador antes de las campanadas.",
+      ],
+      faq: [
+        ["¿El bingo de Año Nuevo es gratis?", "Sí. Es gratis en el navegador, sin dinero, sin registro ni descargas."],
+        ["¿Puedo imprimir cartones?", "Sí. Abre el cantor y elige Imprimir para tener 6 cartones listos para la fiesta."],
+      ],
+    },
+    "wordsearch-newyear": {
+      intro:
+        "Sopas de letras de Año Nuevo gratis en el navegador: encuentra las campanadas, el confeti, los fuegos artificiales y la cena. Cuatro listas (Nochevieja, fuegos, año nuevo y cena), tableros fácil, medio y difícil y uno nuevo en cada partida.",
+      howTo: [
+        "Elige fácil, medio o difícil: los tableros grandes esconden más palabras en más direcciones.",
+        "Arrastra sobre las letras de una palabra de la lista (o toca la primera y la última).",
+        "Encuentra todas para terminar; Pista muestra dónde empieza una palabra.",
+      ],
+      tips: [
+        "Busca primero las letras raras: una Ñ, una Z o una letra doble destacan.",
+        "Las palabras largas como CAMPANADAS se ven antes que las cortas.",
+        "En difícil, las palabras también van al revés y en diagonal.",
+      ],
+      faq: [
+        ["¿La sopa de letras de Año Nuevo es gratis?", "Sí. Es gratis en el navegador del móvil, la tablet o el ordenador, sin descargas ni imprimir."],
+        ["¿Sirve para niños?", "Sí. Fácil tiene un tablero pequeño con palabras solo en horizontal y vertical."],
+      ],
+    },
     "crossword-christmas": {
       intro:
         "Crucigramas de Navidad gratis con pistas sobre renos, villancicos, Reyes Magos, turrón y Nochebuena. Cada ronda arma una cuadrícula nueva con más de 40 palabras navideñas, así que puedes jugar una y otra vez. Elige fácil, medio o difícil, toca una casilla y escribe; no hay nada que descargar.",
@@ -728,6 +800,42 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   pt: {
+    "bingo-newyear": {
+      intro:
+        "Bingo de Ano-Novo grátis: jogue online com quem não pode vir ou faça a brincadeira em casa com o sorteador na TV e cartelas para imprimir. Bolas douradas e cartelas azul-meia-noite, 75 ou 90 bolas e até 8 jogadores online.",
+      howTo: [
+        "Jogue contra o Hops e amigos num aparelho ou escolha Online e mande o link (até 8 jogadores).",
+        "Marque os números conforme saem; no fácil eles são marcados sozinhos.",
+        "Grite bingo ao completar. Para a festa, coloque o sorteador na TV e imprima 6 cartelas.",
+      ],
+      tips: [
+        "Na festa, coloque o sorteador na maior tela e deixe a voz cantar os números.",
+        "Pequenos prêmios por linha e cartela cheia mantêm todo mundo jogando até o fim.",
+        "Jogue uma rodada rápida às 23h45 para coroar o vencedor antes da virada.",
+      ],
+      faq: [
+        ["O bingo de Ano-Novo é grátis?", "Sim. É grátis no navegador, sem dinheiro, sem cadastro e sem download."],
+        ["Dá para imprimir cartelas?", "Sim. Abra o sorteador e escolha Imprimir para ter 6 cartelas prontas para a festa."],
+      ],
+    },
+    "wordsearch-newyear": {
+      intro:
+        "Caça-palavras de Ano-Novo grátis no navegador: ache a virada, o confete, os fogos e a ceia. Quatro listas (Réveillon, fogos, Ano-Novo e ceia), grades fácil, médio e difícil e uma nova a cada jogo.",
+      howTo: [
+        "Escolha fácil, médio ou difícil: grades maiores escondem mais palavras em mais direções.",
+        "Arraste sobre as letras de uma palavra da lista (ou toque na primeira e na última).",
+        "Ache todas para terminar; Dica mostra onde uma palavra começa.",
+      ],
+      tips: [
+        "Procure primeiro as letras raras: um Ç, um Z ou uma letra dupla chamam atenção.",
+        "Palavras longas como MEIANOITE aparecem antes das curtas.",
+        "No difícil, as palavras também vão de trás para frente e na diagonal.",
+      ],
+      faq: [
+        ["O caça-palavras de Ano-Novo é grátis?", "Sim. É grátis no navegador do celular, tablet ou computador, sem download e sem imprimir."],
+        ["Serve para crianças?", "Sim. O fácil tem uma grade pequena com palavras só na horizontal e na vertical."],
+      ],
+    },
     "crossword-christmas": {
       intro:
         "Cruzadinhas de Natal grátis com dicas sobre renas, presépio, panetone, ceia e Papai Noel. Cada rodada monta uma grade nova com mais de 40 palavras de Natal, então dá para jogar de novo e de novo. Escolha fácil, médio ou difícil, toque num quadrado e digite; não precisa baixar nada.",
@@ -1088,6 +1196,42 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   tr: {
+    "bingo-newyear": {
+      intro:
+        "Ücretsiz yeni yıl tombalası: gelemeyen arkadaşlarla çevrimiçi oyna ya da evde çekilişi televizyona yansıtıp yazdırılabilir kartlarla oyna. Altın toplar ve gece mavisi kartlar, 90 top ve çevrimiçi 8 oyuncuya kadar.",
+      howTo: [
+        "Tek cihazda Hops ve arkadaşlarına karşı oyna ya da Çevrimiçi'yi seçip bağlantıyı gönder (8 oyuncuya kadar).",
+        "Çekilen sayıları işaretle; kolayda sayılar kendiliğinden işaretlenir.",
+        "Çinko ya da tombala olunca söyle. Parti için çekilişi televizyona aç ve 6 kart yazdır.",
+      ],
+      tips: [
+        "Partide çekilişi en büyük ekrana aç, sayıları ses okusun.",
+        "Çinko ve tombala için küçük ödüller herkesi sonuna kadar oyunda tutar.",
+        "23.45'te hızlı bir tur oyna, kazanan gece yarısından hemen önce belli olsun.",
+      ],
+      faq: [
+        ["Yeni yıl tombalası ücretsiz mi?", "Evet. Tarayıcıda ücretsiz; para, üyelik ya da indirme yok."],
+        ["Kartları yazdırabilir miyim?", "Evet. Çekilişi aç ve Yazdır'ı seç: parti için 6 kart hazır."],
+      ],
+    },
+    "wordsearch-newyear": {
+      intro:
+        "Tarayıcıda ücretsiz yeni yıl kelime avı: geri sayımı, konfetiyi, havai fişekleri ve sofrayı bul. Dört liste (yılbaşı gecesi, havai fişek, yeni yıl ve sofra), kolay, orta ve zor tablolar ve her oyunda yenisi.",
+      howTo: [
+        "Kolay, orta ya da zor seç: büyük tablolar daha çok kelimeyi daha çok yönde saklar.",
+        "Listedeki bir kelimenin harflerinin üzerinden sürükle (ya da ilk ve son harfe dokun).",
+        "Bitirmek için hepsini bul; İpucu bir kelimenin nerede başladığını gösterir.",
+      ],
+      tips: [
+        "Önce nadir harfleri ara: bir Ğ, bir Ş ya da çift harf göze çarpar.",
+        "GECEYARISI gibi uzun kelimeler kısa olanlardan önce görünür.",
+        "Zor'da kelimeler tersten ve çapraz da gider.",
+      ],
+      faq: [
+        ["Yeni yıl kelime avı ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcıda ücretsiz; indirme ya da yazdırma yok."],
+        ["Çocuklar için uygun mu?", "Evet. Kolay seviyede kelimeler sadece yatay ve dikey giden küçük bir tablo var."],
+      ],
+    },
     "crossword-christmas": {
       intro:
         "Kızak, hediye, kestane, kardan adam ve yılbaşı gecesi üzerine ipuçlarıyla ücretsiz yılbaşı bulmacaları. Her tur 40'tan fazla kış ve yılbaşı kelimesinden yeni bir bulmaca kurar, yani tekrar tekrar oynayabilirsin. Kolay, orta ya da zor seç, bir kareye dokun ve yaz; indirecek bir şey yok.",
@@ -1448,6 +1592,42 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   fr: {
+    "bingo-newyear": {
+      intro:
+        "Loto du Nouvel An gratuit : jouez en ligne avec ceux qui ne peuvent pas venir, ou organisez le tirage au réveillon avec l'annonce sur la télé et des cartons à imprimer. Boules dorées et cartons bleu nuit, 90 ou 75 boules et jusqu'à 8 joueurs en ligne.",
+      howTo: [
+        "Jouez contre Hops et des amis sur un appareil, ou choisissez En ligne et envoyez le lien (jusqu'à 8 joueurs).",
+        "Cochez les numéros au fil du tirage ; en facile ils se cochent tout seuls.",
+        "Criez quine ou carton plein. Pour la fête, mettez le tirage sur la télé et imprimez 6 cartons.",
+      ],
+      tips: [
+        "En soirée, affichez le tirage sur le plus grand écran et laissez la voix annoncer les numéros.",
+        "De petits lots pour la quine et le carton plein gardent tout le monde dans le jeu.",
+        "Lancez une partie rapide à 23 h 45 pour couronner le gagnant juste avant minuit.",
+      ],
+      faq: [
+        ["Le loto du Nouvel An est-il gratuit ?", "Oui. Gratuit dans le navigateur, sans argent, sans inscription ni téléchargement."],
+        ["Peut-on imprimer des cartons ?", "Oui. Ouvrez le tirage et choisissez Imprimer : 6 cartons prêts pour la fête."],
+      ],
+    },
+    "wordsearch-newyear": {
+      intro:
+        "Mots mêlés du Nouvel An gratuits dans le navigateur : trouvez minuit, les cotillons, le feu d'artifice et le repas. Quatre listes (réveillon, feu d'artifice, nouvelle année et repas), grilles facile, moyenne et difficile, et une nouvelle à chaque partie.",
+      howTo: [
+        "Choisissez facile, moyen ou difficile : les grandes grilles cachent plus de mots dans plus de directions.",
+        "Glissez sur les lettres d'un mot de la liste (ou touchez la première et la dernière).",
+        "Trouvez-les tous pour finir ; Indice montre où un mot commence.",
+      ],
+      tips: [
+        "Cherchez d'abord les lettres rares : un Z, un X ou une lettre double se repère vite.",
+        "Les mots longs comme COTILLONS se voient avant les courts.",
+        "En difficile, les mots vont aussi à l'envers et en diagonale.",
+      ],
+      faq: [
+        ["Les mots mêlés du Nouvel An sont-ils gratuits ?", "Oui. Gratuits dans le navigateur, sur mobile, tablette ou ordinateur, sans téléchargement ni impression."],
+        ["Est-ce adapté aux enfants ?", "Oui. Facile a une petite grille avec des mots seulement à l'horizontale et à la verticale."],
+      ],
+    },
     "crossword-christmas": {
       intro:
         "Mots croisés de Noël gratuits avec des définitions sur les rennes, la crèche, la bûche, le réveillon et le père Noël. Chaque partie construit une nouvelle grille avec plus de 40 mots de Noël, pour rejouer encore et encore. Choisissez facile, moyen ou difficile, touchez une case et tapez ; rien à télécharger.",
@@ -1813,6 +1993,42 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   de: {
+    "bingo-newyear": {
+      intro:
+        "Kostenloses Silvester-Bingo: online mit Freunden, die nicht kommen können, oder auf der Party mit der Ziehung auf dem Fernseher und Bingokarten zum Ausdrucken. Goldene Kugeln und mitternachtsblaue Karten, 75 oder 90 Kugeln und bis zu 8 Spieler online.",
+      howTo: [
+        "Spiel gegen Hops und Freunde an einem Gerät oder wähle Online und schick den Link (bis zu 8 Spieler).",
+        "Markiere die gezogenen Zahlen; bei leicht passiert das automatisch.",
+        "Ruf Bingo, wenn eine Reihe voll ist. Für die Party: Ziehung auf den Fernseher und 6 Karten ausdrucken.",
+      ],
+      tips: [
+        "Auf der Party die Ziehung auf den größten Bildschirm legen und die Stimme die Zahlen ansagen lassen.",
+        "Kleine Preise für Reihe und volle Karte halten alle bis zum Schluss im Spiel.",
+        "Spielt um 23:45 eine schnelle Runde, damit der Sieger kurz vor Mitternacht feststeht.",
+      ],
+      faq: [
+        ["Ist Silvester-Bingo kostenlos?", "Ja. Es ist kostenlos im Browser, ohne Geld, ohne Anmeldung und ohne Download."],
+        ["Kann ich Bingokarten ausdrucken?", "Ja. Öffne die Ziehung und wähle Drucken: 6 Karten für die Party."],
+      ],
+    },
+    "wordsearch-newyear": {
+      intro:
+        "Kostenlose Silvester-Suchsel im Browser: finde Countdown, Konfetti, Raketen und das Buffet. Vier Wortlisten (Silvester, Feuerwerk, neues Jahr und Buffet), leichte, mittlere und schwere Gitter und jedes Spiel ein neues Rätsel.",
+      howTo: [
+        "Wähle leicht, mittel oder schwer: Größere Gitter verstecken mehr Wörter in mehr Richtungen.",
+        "Zieh über die Buchstaben eines Worts aus der Liste (oder tipp den ersten und letzten Buchstaben an).",
+        "Finde alle, um das Rätsel zu lösen; Tipp zeigt, wo ein Wort beginnt.",
+      ],
+      tips: [
+        "Such zuerst seltene Buchstaben: ein Ü, ein Z oder ein Doppelbuchstabe fällt auf.",
+        "Lange Wörter wie COUNTDOWN findest du schneller als kurze.",
+        "Bei schwer laufen Wörter auch rückwärts und diagonal.",
+      ],
+      faq: [
+        ["Ist das Silvester-Suchsel kostenlos?", "Ja. Es ist kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Ausdrucken."],
+        ["Ist es für Kinder geeignet?", "Ja. Leicht hat ein kleines Gitter mit Wörtern nur waagerecht und senkrecht."],
+      ],
+    },
     "crossword-christmas": {
       intro:
         "Kostenlose Weihnachts-Kreuzworträtsel mit Fragen zu Rentier, Krippe, Lebkuchen, Glühwein und Heiligabend. Jede Runde baut aus über 40 Weihnachtswörtern ein neues Gitter, du kannst also immer wieder spielen. Wähle leicht, mittel oder schwer, tippe auf ein Feld und schreib los; nichts herunterzuladen.",
@@ -2173,6 +2389,42 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   it: {
+    "bingo-newyear": {
+      intro:
+        "Tombola di Capodanno gratis: online con chi non può esserci o al veglione con il tabellone sulla TV e le cartelle da stampare. Palline dorate e cartelle blu notte, 90 numeri e fino a 8 giocatori online.",
+      howTo: [
+        "Gioca contro Hops e gli amici su un dispositivo o scegli Online e manda il link (fino a 8 giocatori).",
+        "Segna i numeri estratti; in facile si segnano da soli.",
+        "Grida ambo, terno, cinquina o tombola. Per la festa, metti il tabellone sulla TV e stampa 6 cartelle.",
+      ],
+      tips: [
+        "Al veglione metti il tabellone sullo schermo più grande e lascia che la voce chiami i numeri.",
+        "Piccoli premi per ambo, terno e tombola tengono tutti in gioco fino alla fine.",
+        "Fate una partita veloce alle 23:45 per incoronare il vincitore prima del brindisi.",
+      ],
+      faq: [
+        ["La tombola di Capodanno è gratis?", "Sì. È gratis nel browser, senza soldi, registrazione o download."],
+        ["Posso stampare le cartelle?", "Sì. Apri il tabellone e scegli Stampa: 6 cartelle pronte per la festa."],
+      ],
+    },
+    "wordsearch-newyear": {
+      intro:
+        "Cerca parole di Capodanno gratis nel browser: trova la mezzanotte, i coriandoli, i fuochi d'artificio e il cenone. Quattro liste (Capodanno, fuochi, anno nuovo e cenone), griglie facili, medie e difficili e una nuova a ogni partita.",
+      howTo: [
+        "Scegli facile, medio o difficile: le griglie grandi nascondono più parole in più direzioni.",
+        "Trascina sulle lettere di una parola della lista (o tocca la prima e l'ultima).",
+        "Trovale tutte per finire; Suggerimento mostra dove inizia una parola.",
+      ],
+      tips: [
+        "Cerca prima le lettere rare: una Z, una Q o una doppia saltano all'occhio.",
+        "Le parole lunghe come MEZZANOTTE si trovano prima di quelle corte.",
+        "In difficile le parole vanno anche al contrario e in diagonale.",
+      ],
+      faq: [
+        ["Il cerca parole di Capodanno è gratis?", "Sì. È gratis nel browser di telefono, tablet o computer, senza download e senza stampare."],
+        ["Va bene per i bambini?", "Sì. Facile ha una griglia piccola con parole solo in orizzontale e verticale."],
+      ],
+    },
     "crossword-christmas": {
       intro:
         "Cruciverba di Natale gratis con definizioni su renne, presepe, panettone, Befana e cenone della Vigilia. Ogni partita costruisce una griglia nuova con più di 40 parole natalizie, così puoi giocare ancora e ancora. Scegli facile, medio o difficile, tocca una casella e scrivi; niente da scaricare.",
@@ -2533,6 +2785,42 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   pl: {
+    "bingo-newyear": {
+      intro:
+        "Darmowe bingo sylwestrowe: graj online z tymi, którzy nie dotrą, albo zrób zabawę w domu z losowaniem na telewizorze i kartami do druku. Złote kule i granatowe karty, 75 lub 90 kul i do 8 graczy online.",
+      howTo: [
+        "Graj z Hopsem i znajomymi na jednym urządzeniu albo wybierz Online i wyślij link (do 8 graczy).",
+        "Zaznaczaj wylosowane liczby; na łatwym zaznaczają się same.",
+        "Krzyknij bingo, gdy masz linię. Na imprezę: losowanie na telewizor i 6 kart do druku.",
+      ],
+      tips: [
+        "Na imprezie puść losowanie na największym ekranie i niech głos czyta liczby.",
+        "Drobne nagrody za linię i pełną kartę trzymają wszystkich w grze do końca.",
+        "Zagrajcie szybką rundę o 23:45, żeby zwycięzca był znany tuż przed północą.",
+      ],
+      faq: [
+        ["Czy bingo sylwestrowe jest darmowe?", "Tak. Jest darmowe w przeglądarce, bez pieniędzy, rejestracji i pobierania."],
+        ["Mogę wydrukować karty?", "Tak. Otwórz losowanie i wybierz Drukuj: 6 kart gotowych na imprezę."],
+      ],
+    },
+    "wordsearch-newyear": {
+      intro:
+        "Darmowa wykreślanka sylwestrowa w przeglądarce: znajdź odliczanie, konfetti, fajerwerki i potrawy. Cztery listy (sylwester, fajerwerki, Nowy Rok i stół), diagramy łatwe, średnie i trudne, a w każdej grze nowy.",
+      howTo: [
+        "Wybierz łatwy, średni albo trudny: większe diagramy chowają więcej słów w więcej kierunków.",
+        "Przeciągnij po literach słowa z listy (albo dotknij pierwszej i ostatniej litery).",
+        "Znajdź wszystkie, żeby skończyć; Podpowiedź pokazuje, gdzie zaczyna się słowo.",
+      ],
+      tips: [
+        "Najpierw szukaj rzadkich liter: Ź, Ż albo podwójna litera rzucają się w oczy.",
+        "Długie słowa jak ODLICZANIE widać szybciej niż krótkie.",
+        "Na trudnym słowa biegną też wspak i po skosie.",
+      ],
+      faq: [
+        ["Czy wykreślanka sylwestrowa jest darmowa?", "Tak. Jest darmowa w przeglądarce na telefonie, tablecie i komputerze, bez pobierania i drukowania."],
+        ["Czy nadaje się dla dzieci?", "Tak. Łatwy ma mały diagram ze słowami tylko poziomo i pionowo."],
+      ],
+    },
     "crossword-christmas": {
       intro:
         "Darmowe świąteczne krzyżówki z hasłami o reniferach, opłatku, kolędach, Wigilii i Mikołaju. Każda runda układa nową krzyżówkę z ponad 40 świątecznych słów, więc możesz grać wiele razy. Wybierz łatwą, średnią albo trudną, dotknij pola i pisz; nic nie trzeba pobierać.",

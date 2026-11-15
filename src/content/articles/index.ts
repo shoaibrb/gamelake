@@ -75,6 +75,8 @@ import airHockeyTips from "./en/air-hockey-tips";
 import airHockeyHistory from "./en/air-hockey-history";
 import howToDrift from "./en/how-to-drift";
 import ragdollFightTips from "./en/ragdoll-fight-tips";
+import howToPlayRooftop from "./en/how-to-play-rooftop-scramble";
+import parkourRaceTips from "./en/parkour-race-tips";
 import whatIsAParry from "./en/what-is-a-parry";
 import whatIsRagdollPhysics from "./en/what-is-ragdoll-physics";
 import whatIsDrifting from "./en/what-is-drifting";
@@ -105,6 +107,9 @@ import scrambleChristmas from "./en/christmas-word-scramble";
 import xmasTrivia from "./en/christmas-trivia-questions";
 import xmasRiddles from "./en/christmas-riddles-with-answers";
 import xmasParty from "./en/christmas-party-games";
+import nyParty from "./en/new-years-eve-party-games";
+import nyTrivia from "./en/new-year-trivia-questions";
+import nyTraditions from "./en/new-years-eve-traditions-around-the-world";
 import scrambleThanksgiving from "./en/thanksgiving-word-scramble";
 import scrambleHalloween from "./en/halloween-word-scramble";
 import scrambleHowTo from "./en/how-to-unscramble-words";
@@ -297,6 +302,8 @@ export const articles: Article[] = [
   whatIsDrifting,
   bestDriftCars,
   ragdollFightTips,
+  howToPlayRooftop,
+  parkourRaceTips,
   whatIsAParry,
   whatIsRagdollPhysics,
   crazyEightsRules,
@@ -326,6 +333,9 @@ export const articles: Article[] = [
   xmasTrivia,
   xmasRiddles,
   xmasParty,
+  nyParty,
+  nyTrivia,
+  nyTraditions,
   scrambleThanksgiving,
   scrambleHalloween,
   groupsHowToPlay,

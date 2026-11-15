@@ -463,6 +463,16 @@ const QUICK: Record<string, Quick> = {
     it: ["Trascina verso il basso e rilascia per lanciare la pallina.", "Tocca la metà sinistra o destra per azionare quella paletta.", "Evita che la pallina scivoli oltre le palette."],
     pl: ["Pociągnij w dół i puść, by wystrzelić kulę.", "Dotknij lewej lub prawej połowy, by użyć flippera.", "Nie pozwól, by kula wpadła pod flippery."],
   },
+  fireworks: {
+    en: ["Tap the sky to launch a rocket.", "Burst it on a ring's glowing edge to chain.", "Chains fill the Big one; the last 10 seconds score double."],
+    es: ["Toca el cielo para lanzar un cohete.", "Haz que explote en el borde de un anillo para encadenar.", "Las cadenas llenan el Gran cohete; los últimos 10 s valen doble."],
+    pt: ["Toque no céu para lançar um foguete.", "Estoure na borda de um anel para encadear.", "As correntes enchem o Foguetão; os últimos 10 s valem em dobro."],
+    tr: ["Roket atmak için gökyüzüne dokun.", "Zincir için halkanın parlayan kenarında patlat.", "Zincirler Büyük Roket'i doldurur; son 10 saniye çift puan."],
+    fr: ["Touchez le ciel pour lancer une fusée.", "Faites-la éclater sur le bord d'un anneau pour enchaîner.", "Les chaînes remplissent la Grosse fusée ; les 10 dernières s comptent double."],
+    de: ["Tipp in den Himmel, um eine Rakete zu starten.", "Lass sie auf dem Rand eines Rings platzen für eine Kette.", "Ketten füllen den Kracher; die letzten 10 s zählen doppelt."],
+    it: ["Tocca il cielo per lanciare un razzo.", "Fallo esplodere sul bordo di un anello per fare catena.", "Le catene riempiono il Botto; gli ultimi 10 s valgono doppio."],
+    pl: ["Dotknij nieba, żeby wystrzelić rakietę.", "Wybuch na brzegu kręgu robi łańcuch.", "Łańcuchy ładują Petardę; ostatnie 10 s liczy się podwójnie."],
+  },
   whackamole: {
     en: ["Tap the moles while they're out of their holes.", "Golden moles are worth more, but hide faster.", "Leave the sleepy turtle alone: it costs points."],
     es: ["Toca los topos mientras están fuera del agujero.", "Los topos dorados valen más, pero se esconden antes.", "Deja en paz a la tortuga dormilona: resta puntos."],
@@ -512,6 +522,16 @@ const QUICK: Record<string, Quick> = {
     de: ["Lenk mit ◀ ▶ (← → am Computer); am Handy gibt das Auto selbst Gas.", "Lenk mit Tempo in die Kurve, um zu rutschen; Drift (Leertaste) bringt mehr Punkte.", "Boost auf den Geraden, meide die Wände und fahr als Erster zwei Runden."],
     it: ["Sterza con ◀ ▶ (← → sul computer); sul telefono accelera da solo.", "Sterza in curva con velocità per scivolare; Drift (Spazio) vale più punti.", "Usa il turbo sui rettilinei, evita i muri e chiudi per primo i due giri."],
     pl: ["Skręcaj ◀ ▶ (← → na komputerze); na telefonie gaz działa sam.", "Skręć w zakręt z prędkością, żeby wpaść w poślizg; Drift (spacja) daje więcej punktów.", "Odpalaj turbo na prostych, unikaj ścian i przejedź dwa okrążenia pierwszy."],
+  },
+  rooftop: {
+    en: ["Swipe ◀ ▶ to change lane and to turn at corners; up jumps, down slides.", "Dodge the barriers, gaps and washing lines, and grab power-ups.", "Stay ahead of the pigeon flock: the last runner still going wins."],
+    es: ["Desliza ◀ ▶ para cambiar de carril y girar en las esquinas; arriba saltas, abajo te deslizas.", "Esquiva vallas, huecos y ropa tendida, y coge potenciadores.", "Que no te alcance la bandada: gana el último que siga corriendo."],
+    pt: ["Deslize ◀ ▶ para trocar de faixa e virar nas esquinas; para cima pula, para baixo desliza.", "Desvie das barreiras, vãos e varais, e pegue poderes.", "Fique à frente do bando de pombos: vence o último que continuar correndo."],
+    tr: ["Şerit değiştirmek ve köşede dönmek için ◀ ▶ kaydır; yukarı zıplar, aşağı kayar.", "Bariyerlerden, boşluklardan ve çamaşır iplerinden kaç, güçlendirmeleri topla.", "Güvercin sürüsünün önünde kal: hâlâ koşan son koşucu kazanır."],
+    fr: ["Glisse ◀ ▶ pour changer de couloir et tourner aux angles ; en haut tu sautes, en bas tu glisses.", "Évite barrières, vides et cordes à linge, et ramasse les bonus.", "Garde ton avance sur les pigeons : le dernier encore en course gagne."],
+    de: ["Wisch ◀ ▶, um die Spur zu wechseln und an Ecken abzubiegen; hoch springt, runter rutscht.", "Weich Absperrungen, Lücken und Wäscheleinen aus und schnapp dir Power-ups.", "Bleib vor dem Taubenschwarm: Wer zuletzt noch läuft, gewinnt."],
+    it: ["Scorri ◀ ▶ per cambiare corsia e girare agli angoli; su salti, giù scivoli.", "Evita barriere, vuoti e fili del bucato, e prendi i potenziamenti.", "Resta davanti allo stormo: vince l'ultimo ancora in corsa."],
+    pl: ["Przesuwaj ◀ ▶, żeby zmieniać tor i skręcać na rogach; w górę skok, w dół ślizg.", "Omijaj barierki, przepaści i sznury z praniem, zbieraj wzmocnienia.", "Uciekaj przed stadem gołębi: wygrywa ostatni, który wciąż biegnie."],
   },
   stickragdoll: {
     en: ["Pick a fighter. Move, jump and hold back to block.", "Punch, kick and launch for combos; grab to throw or pick up weapons.", "Use your Special when the meter glows. Win 2 rounds."],

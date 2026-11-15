@@ -984,6 +984,31 @@ const en: GuideSet = {
         ["Can I play pinball online against someone?", "Yes. Choose Race to play a 3-minute score race: you both get the same table and the same luck, and the higher score when the clock stops wins. Send a link to play a friend."],
       ],
     },
+    fireworks: {
+      intro:
+        "Fireworks Countdown is a free fireworks game: tap the night sky over the city to launch rockets, burst them on the glowing rings of earlier fireworks to build chains, and save up the Big one for a sky full of rings. Every show ends with a 10-second countdown finale, and Midnight mode counts down to New Year's midnight in your own time zone, so you can play it right up to the fireworks. No download, on phone or computer.",
+      howTo: [
+        "Tap (or click) anywhere in the sky. A rocket flies up from the rooftops and bursts where you tapped.",
+        "Every burst leaves a glowing ring that widens and fades. Burst the next rocket on a ring's edge while it still glows to make a chain: each link scores more, up to ×10.",
+        "A burst that misses every ring scores a little and starts a new chain. You can have three rockets in the air at once.",
+        "Chains fill the Big one meter. When it's full, press Big one (or Space): a giant gold shell that links every glowing ring at once.",
+        "The last 10 seconds are the finale: a big countdown on the sky, every rocket turns gold and scores double. Easy, Medium and Hard are one-minute shows; Midnight counts down to the real New Year on 31 December (and is a practice minute the rest of the year).",
+      ],
+      tips: [
+        "Aim a little outside the ring, not at it: the rocket takes half a second to get there and the ring keeps widening.",
+        "Keep one chain going rather than tapping everywhere. A chain of 10 makes every burst worth ten times a lone one.",
+        "Fire the Big one when the sky is full of fresh rings: it scores for every ring it swallows.",
+        "Save some rings for the finale: chains in the last 10 seconds score double.",
+        "Stuck? Turn on Teach me: Hops draws a lime ring where the best target's edge will be when your rocket arrives. Coached shows are practice and don't set a best score.",
+      ],
+      faq: [
+        ["How do you play Fireworks Countdown?", "Tap the sky to launch rockets. Each burst leaves a ring; bursting the next rocket on a ring's glowing edge builds a chain worth more points. Chains fill the Big one, and every show ends with a 10-second countdown finale."],
+        ["Does it count down to New Year?", "Yes. Pick Midnight on 31 December and the show runs until midnight in your own time zone, with the last 10 seconds as a big on-screen countdown. On other days Midnight is a one-minute practice countdown."],
+        ["Can I put it on the TV for a party?", "Yes. Open it full screen on a laptop connected to the TV, or cast your phone: the finale's numbers are big enough to read across the room."],
+        ["Is the fireworks game free?", "Yes. It's free in your browser on phone, tablet or computer, with no download and no account."],
+        ["What changes on Easy, Medium and Hard?", "The rings: on Easy they last longer, grow wider and have a thicker edge to hit. On Hard they fade faster and the edge is thin, so chains take real timing."],
+      ],
+    },
     whackamole: {
       intro:
         "Whack-a-Mole is the classic tap-the-mole game, set on a sunny lake shore: moles pop out of their mud holes and you bonk them with a soft toy mallet before they duck back down. Golden moles are worth extra, the sleepy turtle costs points, and every round lasts 60 seconds. Play free on your phone or computer, take the Daily round, or race a friend online.",
@@ -1119,15 +1144,16 @@ const en: GuideSet = {
     },
     rooftop: {
       intro:
-        "Rooftop Scramble is a rooftop racing game for up to 8 players: run across the roofs, dodge, jump and slide past obstacles, bump rivals aside and stay ahead of the pigeon flock. Play solo against Hops, or in Duos where teammates launch each other ahead. Make a party, share the link and race your friends online. The game is still in its playtest, so tell us what you think.",
+        "Rooftop Scramble is a free parkour game you play in your browser: an endless runner race across the city rooftops for up to 8 players. Change lanes, jump the barriers and gaps, slide under the washing lines, turn at every corner and stay ahead of the pigeon flock that chases the back of the race. Play solo against Hops, team up in Duos where partners launch each other ahead, or make a party and race your friends online.",
       howTo: [
-        "On a phone swipe left or right to change lane and to turn at corners, up to jump and down to slide. On a computer use ← → (A D) to move and turn, ↑ / W / Space to jump and ↓ / S / Shift to slide.",
-        "Q pushes the runner next to you or just ahead off balance (boosts your teammate in Duos, or counters a push). E uses your power-up and R gives it to someone else.",
-        "Power-ups: Speed, Shield and Double Jump help you; Sticky Grenade and Ice Rink trip whoever follows; Bread Bag and Water Balloon are thrown at someone ahead (a red ring shows where it lands).",
-        "The pigeon flock chases the back of the race. Fall too far behind and it catches you. The last runner (or team) still running wins.",
-        "To play with friends tap Play with friends, then Invite friends to share the link. Everyone taps a seat (side-by-side seats are a team in Duos), and the host presses Start the race. Hops fills the empty seats.",
+        "On a phone swipe left or right to change lane, up to jump and down to slide. On a computer use ← → (A D) to move, ↑ / W / Space to jump and ↓ / S / Shift to slide.",
+        "Every roof ends in a corner. Swipe (or press) toward the turn as you run up to it: the arrow turns green when the turn has counted, and you come out of the corner in the same lane you went in. Miss it and you run into the wall.",
+        "Q pushes the runner next to you or just ahead off balance (in Duos it launches your teammate instead, and it counters a push aimed at you). E uses your power-up and R gives it to someone else.",
+        "Power-ups: Speed Boost, Bubble Shield and Double Jump help you; Sticky Grenade and Ice Rink trip whoever follows; Bread Bag and Water Balloon are thrown at someone ahead (a red ring shows where they land).",
+        "The pigeon flock chases the back of the race and speeds up over time. Fall too far behind and it catches you. The last runner (or team) still running wins. To race friends, tap Play with friends, share the invite, everyone taps a seat and the host starts the race; Hops fills the empty seats.",
       ],
       tips: [
+        "Swipe for the turn a second or so before the corner. You can still change lane on the run-up: the swipe toward the turn moves you a lane and counts as the turn too.",
         "Bread brings the pigeons down on whoever it hits, and on you if you run through your own crumbs.",
         "In Duos get right behind your teammate and press Q to launch them into a long leap ahead.",
         "Pushed? Press Q in time to counter and your rival falls instead.",
@@ -1135,8 +1161,9 @@ const en: GuideSet = {
       ],
       faq: [
         ["How many people can play Rooftop Scramble together?", "Up to 8 in one party, online. Empty seats are run by Hops, so you can start with just two people."],
-        ["What is Duos?", "Teams of two: you and your teammate pass through each other, your pushes never hit them, and you can boost each other ahead. The last team still running wins."],
-        ["Why does it say Playtest?", "The game is new and still being tested. Things may change as we fix bugs and add more."],
+        ["What is Duos?", "Teams of two: you and your teammate pass through each other, your pushes never hit them, and you can launch each other ahead. The last team still running wins."],
+        ["Can I play Rooftop Scramble on a phone?", "Yes. It is made for swiping: left and right to change lane and turn, up to jump, down to slide, with buttons for pushes and power-ups. It also plays with a keyboard on a computer."],
+        ["Is Rooftop Scramble free?", "Yes. Play free in your browser with no download and no account. Coins from your runs buy hoodies, shoes and trails in Looks."],
       ],
     },
     drift: {

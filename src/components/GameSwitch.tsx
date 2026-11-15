@@ -42,6 +42,7 @@ const SpaceRocks = dynamic(() => import("@/games/spacerocks/SpaceRocks").then((m
 const MiniGolf = dynamic(() => import("@/games/minigolf/MiniGolf").then((m) => m.MiniGolf));
 const BrickBreaker = dynamic(() => import("@/games/brickbreaker/BrickBreaker").then((m) => m.BrickBreaker));
 const Pinball = dynamic(() => import("@/games/pinball/Pinball").then((m) => m.Pinball));
+const Fireworks = dynamic(() => import("@/games/fireworks/Fireworks").then((m) => m.Fireworks));
 const WhackAMole = dynamic(() => import("@/games/whackamole/WhackAMole").then((m) => m.WhackAMole));
 const AirHockey = dynamic(() => import("@/games/airhockey/AirHockey").then((m) => m.AirHockey));
 const DinoRun = dynamic(() => import("@/games/dinorun/DinoRun").then((m) => m.DinoRun));
@@ -97,7 +98,7 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
       ) : id === "sudoku" ? (
         <Sudoku locale={locale} />
       ) : id === "wordsearch" ? (
-        <WordSearch locale={locale} variant={v === "wordsearch-hard" ? "hard" : v === "wordsearch-kids" ? "kids" : v === "wordsearch-christmas" ? "xmas" : undefined} />
+        <WordSearch locale={locale} variant={v === "wordsearch-hard" ? "hard" : v === "wordsearch-kids" ? "kids" : v === "wordsearch-christmas" ? "xmas" : v === "wordsearch-newyear" ? "ny" : undefined} />
       ) : id === "tictactoe" ? (
         <TicTacToe locale={locale} />
       ) : id === "connect4" ? (
@@ -140,6 +141,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <Ludo locale={locale} />
       ) : id === "crossword" ? (
         <Crossword locale={locale} xmas={v === "crossword-christmas"} />
+      ) : id === "fireworks" ? (
+        <Fireworks locale={locale} />
       ) : id === "whackamole" ? (
         <WhackAMole locale={locale} />
       ) : id === "wordguess" ? (
@@ -165,7 +168,7 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
       ) : id === "drift" ? (
         <Drift locale={locale} />
       ) : id === "rooftop" ? (
-        <Rooftop />
+        <Rooftop locale={locale} />
       ) : id === "stickragdoll" ? (
         <Ruckus locale={locale} />
       ) : id === "tabletennis" ? (
@@ -199,7 +202,7 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
       ) : id === "hopsketch" ? (
         <Hopsketch locale={locale} xmas={v === "hopsketch-christmas"} />
       ) : id === "bingo" ? (
-        <Bingo locale={locale} xmas={v === "bingo-christmas"} startCaller={v === "bingo-caller"} />
+        <Bingo locale={locale} xmas={v === "bingo-christmas"} ny={v === "bingo-newyear"} startCaller={v === "bingo-caller"} />
       ) : id === "xmasquiz" ? (
         <XmasQuiz locale={locale} pack={v === "xmasquiz-movies" ? "movies" : v === "xmasquiz-riddles" ? "riddles" : v === "xmasquiz-emoji" ? "emoji" : undefined} />
       ) : id === "shutthebox" ? (

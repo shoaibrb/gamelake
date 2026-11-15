@@ -8,6 +8,8 @@ import t_how_to_drift from "./how-to-drift";
 import t_what_is_drifting from "./what-is-drifting";
 import t_best_drift_cars from "./best-drift-cars";
 import t_ragdoll_fight_tips from "./ragdoll-fight-tips";
+import t_how_to_play_rooftop_scramble from "./how-to-play-rooftop-scramble";
+import t_parkour_race_tips from "./parkour-race-tips";
 import t_what_is_a_parry from "./what-is-a-parry";
 import t_what_is_ragdoll_physics from "./what-is-ragdoll-physics";
 import neverHaveIEverQuestions from "./never-have-i-ever-questions";
@@ -211,6 +213,9 @@ import t_questionsToAskYourBoyfriend from "./questions-to-ask-your-boyfriend";
 import t_questionsToAskYourCrush from "./questions-to-ask-your-crush";
 import t_questionsToAskYourGirlfriend from "./questions-to-ask-your-girlfriend";
 import t_relationshipQuestionsForCouples from "./relationship-questions-for-couples";
+import t_new_years_eve_party_games from "./new-years-eve-party-games";
+import t_new_year_trivia_questions from "./new-year-trivia-questions";
+import t_new_years_eve_traditions_around_the_world from "./new-years-eve-traditions-around-the-world";
 
 /**
  * Guides translated into this language, in any order (pages list them in the English order).
@@ -218,6 +223,9 @@ import t_relationshipQuestionsForCouples from "./relationship-questions-for-coup
  */
 export const translations: TranslatedArticle[] = [
   t_christmas_party_games,
+  t_new_years_eve_traditions_around_the_world,
+  t_new_year_trivia_questions,
+  t_new_years_eve_party_games,
   t_christmas_riddles_with_answers,
   t_christmas_trivia_questions,
   t_truco_strategy,
@@ -425,6 +433,8 @@ export const translations: TranslatedArticle[] = [
   t_what_is_drifting,
   t_best_drift_cars,
   t_ragdoll_fight_tips,
+  t_how_to_play_rooftop_scramble,
+  t_parkour_race_tips,
   t_what_is_a_parry,
   t_what_is_ragdoll_physics,
   t_crazy_eights_rules,

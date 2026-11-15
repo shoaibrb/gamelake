@@ -472,9 +472,12 @@ export class Race {
     const edge = (dir < 0 && r.lane === -1) || (dir > 0 && r.lane === 1);
     if (!r.turned && r.d > s.len - (edge ? 40 : this.turnWindow(r)) && s.turn === want && r.hold <= 0) {
       r.turned = true;
-      // already in the corner square past your lane of the new road: turn on the spot now
-      if (r.d >= this.turnAt(r, s)) this.cutCorner(r);
-      return;
+      // at the corner (within about 0.3 s of your swing point) or past it: turn right now, like Temple Run, and cut
+      // the corner on the diagonal into your own lane of the new road. Earlier swipes are held until the swing point.
+      if (r.d >= this.turnAt(r, s) - Math.max(3, r.speed * 0.3)) { this.cutCorner(r, true); return; }
+      // still on the run-up with room that way: the swipe ALSO moves you a lane (the corner only goes that way, so
+      // counting it as the turn is never wrong); in the lane on the turning side it's just the turn
+      if (edge || r.d > s.len) return;
     }
     const nl = r.lane + dir;
     if (nl < -1 || nl > 1) return;
@@ -516,9 +519,10 @@ export class Race {
     if (r.pushing >= 0) { const o = this.runners[r.pushing]; o.pushedBy = -1; o.counterT = 0; r.pushing = -1; }
   }
   /** Turned while crossing the corner square straight on: carry on from here in the next section. */
-  private cutCorner(r: Runner) {
+  private cutCorner(r: Runner, now = false) {
     const s = this.course.sections[r.sec];
-    const p = this.course.pos(r.sec, Math.max(r.d, s.len), r.x, true);
+    // turning the moment you swipe, even a step before the square: swing where you stand (no jump forward)
+    const p = this.course.pos(r.sec, now ? r.d : Math.max(r.d, s.len), r.x, true);
     this.course.ensure(this.S(r) + 50);
     const n = this.course.sections[r.sec + 1];
     const [ndx, ndz] = DIR[n.h], [nrx, nrz] = RIGHT[n.h];

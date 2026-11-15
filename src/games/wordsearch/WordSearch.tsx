@@ -63,6 +63,7 @@ import {
 import { wsStrings, wsTeach } from "./strings";
 import { kidsPic, kidsThemes, smallGridThemes } from "./kidsThemes";
 import { xmasThemes } from "./xmasThemes";
+import { nyThemes } from "./nyThemes";
 import s from "./wordsearch.module.css";
 import { isDailyDone, takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
@@ -95,8 +96,8 @@ const PAR: Record<Difficulty, number> = { easy: 90, medium: 180, hard: 300, expe
  * The variation pages: "hard" (Hard Word Search: Hard and Expert) and "kids" (Word Search for
  * Kids: 6 × 6 and 8 × 8 with pictures). Each keeps its own saved game; no Daily or race there.
  */
-export type WsVariant = "hard" | "kids" | "xmas";
-const LEVELS: Record<WsVariant, Difficulty[]> = { hard: ["hard", "expert"], kids: ["kids1", "kids2"], xmas: ["easy", "medium", "hard"] };
+export type WsVariant = "hard" | "kids" | "xmas" | "ny";
+const LEVELS: Record<WsVariant, Difficulty[]> = { hard: ["hard", "expert"], kids: ["kids1", "kids2"], xmas: ["easy", "medium", "hard"], ny: ["easy", "medium", "hard"] };
 /** Names of the levels only the variation pages have. */
 const EXPERT: Record<Locale, string> = { en: "Expert", es: "Experto", pt: "Expert", tr: "Uzman", fr: "Expert", de: "Experte", it: "Esperto", pl: "Ekspert" };
 const KIDS_LABEL: Record<"kids1" | "kids2", string> = { kids1: "6 × 6", kids2: "8 × 8" };
@@ -252,6 +253,8 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
               ? generate(locale, m, Math.random, undefined, kidsThemes[locale])
               : variant === "xmas"
                 ? generate(locale, m, Math.random, undefined, xmasThemes[locale])
+                : variant === "ny"
+                  ? generate(locale, m, Math.random, undefined, nyThemes[locale])
                 : generate(locale, m);
       day.current = m === "daily" ? todayKey() : null;
       setMode(m);
@@ -877,7 +880,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
   );
 
   return (
-    <div ref={fullFitRef} data-gl-fit data-gl-frame className={`${ms.root} ${s.root} ${kids ? s.kids : ""} ${variant === "xmas" ? s.xmas : ""}`} data-hop-off={hopOff || undefined}>
+    <div ref={fullFitRef} data-gl-fit data-gl-frame className={`${ms.root} ${s.root} ${kids ? s.kids : ""} ${variant === "xmas" ? s.xmas : variant === "ny" ? s.ny : ""}`} data-hop-off={hopOff || undefined}>
       <div className={ms.top}>
         <ModeSeg
           label={t.difficulty}

@@ -70,6 +70,11 @@
 .xmas .card { background: #fffaf0; box-shadow: 0 5px 0 #d8c39a; }
 .xmas .head span { color: #1f6b4a; }
 .xmas .board span.out { background: #1f6b4a; }
+/* New Year Bingo: gold dabs and balls on cream cards, midnight-violet headings */
+.ny { --dab: #c99a1e; --ball: #e2b23a; --ball-d: #2a2466; }
+.ny .card { background: #fff8e1; box-shadow: 0 5px 0 #d9bf7a; }
+.ny .head span { color: #2a2466; }
+.ny .board span.out { background: #2a2466; }
 
 @media (max-width: 420px) {
   .ball { width: 80px; height: 80px; }

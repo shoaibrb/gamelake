@@ -985,6 +985,31 @@ const de: GuideSet = {
         ["Kann ich online gegen jemanden flippern?", "Ja. Wähle Wettlauf für ein 3-Minuten-Punkterennen: ihr bekommt denselben Tisch und dasselbe Glück, und wer mehr Punkte hat, wenn die Zeit um ist, gewinnt. Schick einen Link, um mit Freunden zu spielen."],
       ],
     },
+    fireworks: {
+      intro:
+        "Feuerwerk-Countdown ist ein kostenloses Feuerwerk-Spiel: Tipp in den Nachthimmel über der Stadt, um Raketen zu starten, lass sie auf den leuchtenden Ringen früherer Raketen platzen, um Ketten zu bilden, und heb dir den Kracher für einen Himmel voller Ringe auf. Jede Show endet mit einem 10-Sekunden-Countdown, und der Modus Mitternacht zählt bis Mitternacht an Silvester in deiner Zeitzone herunter, damit du bis zum Jahreswechsel spielen kannst. Ohne Download, am Handy oder Computer.",
+      howTo: [
+        "Tipp (oder klick) irgendwo in den Himmel. Eine Rakete steigt von den Dächern auf und platzt dort, wo du getippt hast.",
+        "Jede Explosion hinterlässt einen leuchtenden Ring, der größer wird und verblasst. Lass die nächste Rakete auf dem Rand eines noch leuchtenden Rings platzen, um eine Kette zu bilden: Jedes Glied zählt mehr, bis ×10.",
+        "Eine Explosion außerhalb aller Ringe bringt wenig und startet eine neue Kette. Bis zu drei Raketen können gleichzeitig in der Luft sein.",
+        "Ketten füllen den Kracher. Ist er voll, drück Kracher (oder die Leertaste): eine riesige goldene Bombe, die alle leuchtenden Ringe auf einmal verbindet.",
+        "Die letzten 10 Sekunden sind das Finale: ein großer Countdown am Himmel, jede Rakete wird golden und zählt doppelt. Leicht, Mittel und Schwer dauern eine Minute; Mitternacht zählt am 31. Dezember bis zum echten Neujahr (sonst ist es eine Probe-Minute).",
+      ],
+      tips: [
+        "Ziel etwas außerhalb des Rings, nicht auf ihn: Die Rakete braucht eine halbe Sekunde, und der Ring wächst weiter.",
+        "Halte eine Kette am Laufen, statt überall hinzutippen. Eine Kette von 10 macht jede Explosion zehnmal so viel wert.",
+        "Zünde den Kracher, wenn der Himmel voller frischer Ringe ist: Er punktet für jeden Ring, den er schluckt.",
+        "Heb dir Ringe fürs Finale auf: Ketten in den letzten 10 Sekunden zählen doppelt.",
+        "Hängst du fest? Schalte Zeig's mir ein: Hops zeichnet einen hellgrünen Ring dorthin, wo der Rand des besten Ziels sein wird, wenn deine Rakete ankommt. Runden mit Hilfe sind Übung.",
+      ],
+      faq: [
+        ["Wie spielt man Feuerwerk-Countdown?", "Tipp in den Himmel, um Raketen zu starten. Jede Explosion hinterlässt einen Ring; lässt du die nächste Rakete auf seinem leuchtenden Rand platzen, entsteht eine Kette mit mehr Punkten. Ketten füllen den Kracher, und jede Show endet mit einem 10-Sekunden-Countdown."],
+        ["Gibt es einen Silvester-Countdown?", "Ja. Wähle an Silvester Mitternacht: Das Spiel läuft bis Mitternacht in deiner Zeitzone, die letzten 10 Sekunden zählen groß auf dem Bildschirm herunter. An anderen Tagen ist es ein einminütiger Probe-Countdown."],
+        ["Kann ich es auf der Party auf den Fernseher bringen?", "Ja. Öffne es im Vollbild auf einem Laptop am Fernseher oder spiegle dein Handy: Die Zahlen im Finale sind quer durchs Zimmer lesbar."],
+        ["Ist das Spiel kostenlos?", "Ja. Es ist kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+        ["Was ändert sich bei Leicht, Mittel und Schwer?", "Die Ringe: Bei Leicht halten sie länger, werden größer und haben einen breiteren Rand. Bei Schwer verblassen sie schneller und der Rand ist schmal, Ketten brauchen echtes Timing."],
+      ],
+    },
     whackamole: {
       intro:
         "Hau den Maulwurf ist das klassische Maulwurf-Spiel am sonnigen Seeufer: Die Maulwürfe schauen aus ihren Erdlöchern, und du haust sie mit einem weichen Spielzeughammer, bevor sie wieder abtauchen. Goldene Maulwürfe zählen mehr, die schlafende Schildkröte kostet Punkte, und jede Runde dauert 60 Sekunden. Spiel kostenlos am Handy oder PC, nimm die Tagesrunde oder lauf online ein Wettrennen mit einem Freund.",
@@ -1116,6 +1141,30 @@ const de: GuideSet = {
         ["Kann ich Ragdoll Ruckus online mit einem Freund spielen?", "Ja. Wähl Online spielen im Startbildschirm, dann Mit Freunden spielen und schick den Link, oder Schnelles Spiel, um gegen den Nächsten zu kämpfen, der sucht. Jeder wählt seinen Kämpfer; Schauplatz und Waffen kommen aus den Einstellungen des Tischs."],
         ["Kann ich am Handy spielen?", "Ja. Am Handy gibt es unter dem Kampf ein Bedienfeld: einen Stick zum Laufen, Springen, Ducken und Blocken und Tasten für Schlag, Tritt, Hoch, Greifen, Spezial und Spott, damit deine Daumen die Kämpfer nie verdecken. Am Computer: A und D laufen, W springen, S ducken, J Schlag, K Tritt, U Hoch, O Greifen, I Spezial und E Spott."],
         ["Ist Ragdoll Ruckus kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+      ],
+    },
+    rooftop: {
+      intro:
+        "Rooftop Scramble ist ein kostenloses Parkour-Spiel im Browser: ein Endless-Runner-Rennen über die Dächer der Stadt für bis zu 8 Spieler. Wechsle die Spur, spring über Absperrungen und Lücken, rutsch unter Wäscheleinen durch, bieg an jeder Ecke ab und bleib vor dem Taubenschwarm, der das Ende des Felds jagt. Spiel allein gegen Hops, im Team bei Duos, wo sich Partner gegenseitig nach vorn schleudern, oder mach eine Party auf und lauf online gegen deine Freunde.",
+      howTo: [
+        "Am Handy wischst du nach links oder rechts, um die Spur zu wechseln, nach oben zum Springen und nach unten zum Rutschen. Am Computer nimmst du ← → (A D) zum Bewegen, ↑ / W / Leertaste zum Springen und ↓ / S / Umschalt zum Rutschen.",
+        "Jedes Dach endet an einer Ecke. Wisch (oder drück) beim Anlauf in Richtung der Kurve: Der Pfeil wird grün, sobald die Kurve zählt, und du kommst auf derselben Spur aus der Ecke, auf der du hineingelaufen bist. Verpasst du sie, läufst du gegen die Wand.",
+        "Q bringt den Läufer neben dir oder direkt vor dir aus dem Gleichgewicht (bei Duos schleudert es deinen Partner nach vorn und kontert einen Schubser gegen dich). E benutzt dein Power-up, R gibt es jemand anderem.",
+        "Power-ups: Speed-Boost, Blasenschild und Doppelsprung helfen dir; Klebegranate und Eisbahn bringen Verfolger zu Fall; Brottüte und Wasserbombe wirfst du auf jemanden vor dir (ein roter Ring zeigt, wo sie landen).",
+        "Der Taubenschwarm jagt das Ende des Felds und wird mit der Zeit schneller. Fällst du zu weit zurück, erwischt er dich. Wer (oder welches Team) zuletzt noch läuft, gewinnt. Für Rennen mit Freunden tippst du auf Mit Freunden spielen, teilst die Einladung, alle tippen auf einen Platz und der Gastgeber startet; Hops besetzt die freien Plätze.",
+      ],
+      tips: [
+        "Wisch für die Kurve etwa eine Sekunde vor der Ecke. Beim Anlauf kannst du trotzdem die Spur wechseln: Ein Wisch in Richtung Kurve bringt dich eine Spur weiter und zählt zugleich als Kurve.",
+        "Brot lockt die Tauben auf den, den es trifft, und auf dich, wenn du durch deine eigenen Krümel läufst.",
+        "Stell dich bei Duos direkt hinter deinen Partner und drück Q, um ihn mit einem weiten Satz nach vorn zu schleudern.",
+        "Geschubst? Drück rechtzeitig Q zum Kontern, dann fällt dein Gegner.",
+        "Kisten am Ende des Felds enthalten mehr Wurfsachen, hinten zu liegen ist also nicht das Aus.",
+      ],
+      faq: [
+        ["Wie viele Leute können Rooftop Scramble zusammen spielen?", "Bis zu 8 in einer Party, online. Freie Plätze übernimmt Hops, ihr könnt also schon zu zweit loslegen."],
+        ["Was ist Duos?", "Zweierteams: Du und dein Partner lauft durcheinander hindurch, deine Schubser treffen ihn nie und ihr könnt euch gegenseitig nach vorn schleudern. Das letzte Team, das noch läuft, gewinnt."],
+        ["Kann ich Rooftop Scramble am Handy spielen?", "Ja. Es ist zum Wischen gemacht: links und rechts zum Spurwechsel und Abbiegen, hoch zum Springen, runter zum Rutschen, dazu Tasten für Schubser und Power-ups. Am Computer spielst du mit der Tastatur."],
+        ["Ist Rooftop Scramble kostenlos?", "Ja. Spiel kostenlos im Browser, ohne Download und ohne Konto. Mit den Münzen aus deinen Läufen kaufst du unter Looks Hoodies, Schuhe und Spuren."],
       ],
     },
     drift: {

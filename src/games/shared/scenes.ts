@@ -953,6 +953,16 @@ export const SCENES: Record<string, Scene> = {
       ["bumper", 98, 12, 60, 0, 0.04],
     ],
   },
+  /* Fireworks Countdown: a violet-navy night with gold and pink glows, sparks at the edges */
+  fireworks: {
+    c: ["#1d1e52", "#141a3e", "#0d1420"],
+    blobs: [[20, -6, 320, "rgba(255, 211, 107, 0.12)"], [86, 104, 300, "rgba(255, 95, 162, 0.1)"]],
+    a: 0.08,
+    marks: [
+      ["spark", 4, 6, 80, -10],
+      ["stars", 96, 94, 100, 0],
+    ],
+  },
   whackamole: {
     c: ["#2f3a26", "#20281a", "#181e13"],
     marks: [

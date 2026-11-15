@@ -985,6 +985,31 @@ const tr: GuideSet = {
         ["Pinball'u çevrim içi biriyle oynayabilir miyim?", "Evet. 3 dakikalık puan yarışı için Yarış'ı seç: ikiniz de aynı masayı ve aynı şansı alırsınız, süre bitince yüksek puan kazanır. Bir arkadaşınla oynamak için bağlantı gönder."],
       ],
     },
+    fireworks: {
+      intro:
+        "Havai Fişek ücretsiz bir oyun: roket atmak için şehrin üstündeki gece gökyüzüne dokun, önceki havai fişeklerin parlayan halkalarında patlatarak zincir kur ve gökyüzü halkalarla dolunca Büyük Roket'i ateşle. Her gösteri 10 saniyelik bir geri sayım finaliyle biter; Gece yarısı modu kendi saat diliminde yılbaşı gece yarısına geri sayar, böylece tam yeni yıla kadar oynarsın. İndirme yok, telefonda ya da bilgisayarda.",
+      howTo: [
+        "Gökyüzünde istediğin yere dokun (ya da tıkla). Çatılardan bir roket kalkar ve dokunduğun yerde patlar.",
+        "Her patlama büyüyüp sönen parlak bir halka bırakır. Halka hâlâ parlarken bir sonraki roketi kenarında patlatırsan zincir kurarsın: her halka daha çok değerlidir, ×10'a kadar.",
+        "Hiçbir halkaya denk gelmeyen patlama az puan verir ve yeni zincir başlatır. Havada aynı anda üç roket olabilir.",
+        "Zincirler Büyük Roket göstergesini doldurur. Dolunca Büyük Roket'e (ya da Boşluk'a) bas: tüm parlayan halkaları bir anda bağlayan dev altın bir fişek.",
+        "Son 10 saniye final: gökyüzünde büyük bir geri sayım, her roket altın olur ve çift puan getirir. Kolay, Orta ve Zor bir dakikalık gösterilerdir; Gece yarısı 31 Aralık'ta gerçek yılbaşına sayar (yılın geri kalanında bir dakikalık prova).",
+      ],
+      tips: [
+        "Halkanın tam üstüne değil, biraz dışına nişan al: roket yarım saniyede varır ve halka büyümeye devam eder.",
+        "Her yere dokunmak yerine tek bir zinciri sürdür. 10'lu zincir her patlamayı tek patlamanın on katı yapar.",
+        "Büyük Roket'i gökyüzü yeni halkalarla doluyken ateşle: yuttuğu her halka için puan verir.",
+        "Final için halka sakla: son 10 saniyedeki zincirler çift puan.",
+        "Takıldın mı? Öğret'i aç: Hops, roketin vardığında en iyi hedefin kenarının olacağı yere yeşil bir halka çizer. Yardımlı oyunlar alıştırmadır.",
+      ],
+      faq: [
+        ["Havai Fişek nasıl oynanır?", "Roket atmak için gökyüzüne dokun. Her patlama bir halka bırakır; bir sonraki roketi halkanın parlayan kenarında patlatmak daha çok puanlı bir zincir kurar. Zincirler Büyük Roket'i doldurur ve her gösteri 10 saniyelik geri sayımla biter."],
+        ["Yılbaşına geri sayıyor mu?", "Evet. 31 Aralık'ta Gece yarısı'nı seç; oyun kendi saat dilimindeki gece yarısına kadar sürer ve son 10 saniye ekranda büyük rakamlarla sayılır. Diğer günlerde bir dakikalık prova geri sayımdır."],
+        ["Partide televizyona yansıtabilir miyim?", "Evet. Televizyona bağlı bir dizüstünde tam ekran aç ya da telefonunu yansıt: finaldeki rakamlar odanın öbür ucundan okunur."],
+        ["Ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayardaki tarayıcıda ücretsiz; indirme ya da hesap yok."],
+        ["Kolay, Orta ve Zor arasında ne değişir?", "Halkalar: Kolay'da daha uzun sürer, daha çok büyür ve kenarı daha kalındır. Zor'da daha çabuk söner ve kenar incedir, zincir için iyi zamanlama gerekir."],
+      ],
+    },
     whackamole: {
       intro:
         "Köstebek Vurma, güneşli bir göl kıyısında oynanan klasik köstebek oyunu: köstebekler çamur deliklerinden çıkar, sen de onlar saklanmadan oyuncak tokmağınla vurursun. Altın köstebekler daha çok puan verir, uykucu kaplumbağa puan kaybettirir ve her tur 60 saniye sürer. Telefonda ya da bilgisayarda ücretsiz oyna, günlük turu dene ya da bir arkadaşınla online yarış.",
@@ -1116,6 +1141,30 @@ const tr: GuideSet = {
         ["Ragdoll Ruckus'ı bir arkadaşımla çevrim içi oynayabilir miyim?", "Evet. Başlık ekranında Çevrimiçi oyna'yı, sonra Arkadaşınla oyna'yı seç ve bağlantıyı gönder ya da arayan bir sonraki kişiyle dövüşmek için Hızlı eşleşme'yi seç. Herkes kendi dövüşçüsünü seçer; sahne ve silahlar masanın ayarlarından gelir."],
         ["Telefonda oynanır mı?", "Evet. Telefonda dövüşün altında bir kontrol paneli var: hareket, zıplama, eğilme ve blok için bir çubuk, Yumruk, Tekme, Fırlat, Tut, Özel ve Dalga düğmeleri; böylece parmakların dövüşçüleri kapatmaz. Bilgisayarda: A ve D hareket, W zıpla, S eğil, J yumruk, K tekme, U fırlat, O tut, I özel, E dalga."],
         ["Ragdoll Ruckus ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcında ücretsiz oyna; indirme ve hesap gerekmez."],
+      ],
+    },
+    rooftop: {
+      intro:
+        "Rooftop Scramble tarayıcıda oynanan ücretsiz bir parkur oyunu: 8 oyuncuya kadar şehir çatılarında sonsuz koşu yarışı. Şerit değiştir, bariyerlerin ve boşlukların üstünden zıpla, çamaşır iplerinin altından kay, her köşede dön ve yarışın sonundakileri kovalayan güvercin sürüsünün önünde kal. Hops'a karşı tek başına oyna, ortakların birbirini ileri fırlattığı İkili modda takım ol ya da bir parti kurup arkadaşlarınla çevrimiçi yarış.",
+      howTo: [
+        "Telefonda şerit değiştirmek için sola ya da sağa, zıplamak için yukarı, kaymak için aşağı kaydır. Bilgisayarda hareket için ← → (A D), zıplamak için ↑ / W / Boşluk, kaymak için ↓ / S / Shift kullan.",
+        "Her çatı bir köşede biter. Köşeye yaklaşırken dönüş yönüne kaydır (ya da bas): dönüş sayıldığında ok yeşile döner ve köşeden girdiğin şeritten çıkarsın. Dönmezsen duvara çarparsın.",
+        "Q yanındaki ya da hemen önündeki koşucunun dengesini bozar (İkili'de takım arkadaşını ileri fırlatır, sana gelen itişe de karşılık verir). E güçlendirmeni kullanır, R onu başkasına verir.",
+        "Güçlendirmeler: Hız Takviyesi, Baloncuk Kalkanı ve Çift Zıplama sana yardım eder; Yapışkan Bomba ve Buz Pisti arkandan geleni düşürür; Ekmek Torbası ve Su Balonu öndeki birine atılır (kırmızı halka nereye düşeceğini gösterir).",
+        "Güvercin sürüsü yarışın sonunu kovalar ve zamanla hızlanır. Çok geride kalırsan seni yakalar. Hâlâ koşan son koşucu (ya da takım) kazanır. Arkadaşlarla yarışmak için Arkadaşlarla oyna'ya dokun, daveti paylaş, herkes bir yere dokunsun ve kurucu yarışı başlatsın; boş yerlerde Hops koşar.",
+      ],
+      tips: [
+        "Dönüş için köşeden bir saniye kadar önce kaydır. Yaklaşırken hâlâ şerit değiştirebilirsin: dönüş yönüne kaydırmak seni bir şerit kaydırır ve dönüş olarak da sayılır.",
+        "Ekmek, isabet ettiği kişinin üstüne güvercinleri çeker; kendi kırıntılarından geçersen senin de üstüne.",
+        "İkili'de takım arkadaşının hemen arkasına geç ve Q'ya basıp onu uzun bir sıçrayışla ileri fırlat.",
+        "İtildin mi? Zamanında Q'ya bas, karşılık ver ve rakibin düşsün.",
+        "Yarışın sonundaki kutularda daha çok atılacak eşya var, yani geride kalmak son değil.",
+      ],
+      faq: [
+        ["Rooftop Scramble'ı kaç kişi birlikte oynayabilir?", "Bir partide çevrimiçi 8 kişiye kadar. Boş yerlerde Hops koşar, yani iki kişiyle başlayabilirsiniz."],
+        ["İkili nedir?", "İki kişilik takımlar: sen ve takım arkadaşın birbirinizin içinden geçersiniz, itişlerin ona dokunmaz ve birbirinizi ileri fırlatabilirsiniz. Hâlâ koşan son takım kazanır."],
+        ["Rooftop Scramble telefonda oynanır mı?", "Evet. Kaydırmak için yapıldı: şerit değiştirip dönmek için sola ve sağa, zıplamak için yukarı, kaymak için aşağı; itmek ve güçlendirmeler için düğmeler var. Bilgisayarda klavyeyle de oynanır."],
+        ["Rooftop Scramble ücretsiz mi?", "Evet. İndirme ve hesap olmadan tarayıcında ücretsiz oyna. Koşulardan kazandığın altınlarla Görünüm'de kapüşonlu, ayakkabı ve iz alırsın."],
       ],
     },
     drift: {

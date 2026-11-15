@@ -39,6 +39,7 @@ export type GameArt =
   | "brickbreaker"
   | "pinball"
   | "whackamole"
+  | "fireworks"
   | "airhockey"
   | "dinorun"
   | "pingpong"
@@ -112,6 +113,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "brickbreaker",
   "pinball",
   "whackamole",
+  "fireworks",
   "airhockey",
   "dinorun",
   "pingpong",
@@ -1002,6 +1004,15 @@ export const games: Game[] = [
     },
   },
   {
+    id: "fireworks",
+    art: "fireworks",
+    category: "arcade",
+    original: true,
+    name: {"en": "Fireworks Countdown", "es": "Fuegos artificiales", "pt": "Fogos de Artifício", "tr": "Havai Fişek", "fr": "Feux d'artifice", "de": "Feuerwerk-Countdown", "it": "Fuochi d'artificio", "pl": "Fajerwerki"},
+    slug: {"en": "fireworks-countdown", "es": "fuegos-artificiales", "pt": "fogos-de-artificio", "tr": "havai-fisek-oyunu", "fr": "feux-d-artifice", "de": "feuerwerk-countdown", "it": "fuochi-d-artificio", "pl": "fajerwerki"},
+    blurb: {"en": "Launch rockets, chain bursts on the glowing rings and count down to midnight.", "es": "Lanza cohetes, encadena explosiones en los anillos y cuenta hasta medianoche.", "pt": "Lance foguetes, encadeie estouros nos anéis e conte até a meia-noite.", "tr": "Roket at, halkalarda patlamaları zincirle ve gece yarısına geri say.", "fr": "Lancez des fusées, enchaînez les éclats sur les anneaux et comptez jusqu'à minuit.", "de": "Raketen starten, Explosionen auf den Ringen verketten, bis Mitternacht zählen.", "it": "Lancia razzi, concatena esplosioni sugli anelli e conta fino a mezzanotte.", "pl": "Odpalaj rakiety, łącz wybuchy na kręgach i odliczaj do północy."},
+  },
+  {
     id: "airhockey",
     art: "airhockey",
     category: "arcade",
@@ -1074,7 +1085,6 @@ export const games: Game[] = [
     id: "rooftop",
     art: "rooftop",
     category: "arcade",
-    playtest: true,
     embeddable: false,
     name: { en: "Rooftop Scramble", es: "Rooftop Scramble", pt: "Rooftop Scramble", tr: "Rooftop Scramble", fr: "Rooftop Scramble", de: "Rooftop Scramble", it: "Rooftop Scramble", pl: "Rooftop Scramble" },
     slug: { en: "rooftop-scramble", es: "rooftop-scramble", pt: "rooftop-scramble", tr: "rooftop-scramble", fr: "rooftop-scramble", de: "rooftop-scramble", it: "rooftop-scramble", pl: "rooftop-scramble" },

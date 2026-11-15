@@ -985,6 +985,31 @@ const fr: GuideSet = {
         ["Peut-on jouer au flipper en ligne contre quelqu'un ?", "Oui. Choisissez Course pour une course aux points de 3 minutes : vous avez la même table et la même chance, et le meilleur score l'emporte. Envoyez un lien pour jouer avec un ami."],
       ],
     },
+    fireworks: {
+      intro:
+        "Feux d'artifice est un jeu gratuit : touchez le ciel nocturne au-dessus de la ville pour lancer des fusées, faites-les éclater sur les anneaux lumineux des précédentes pour enchaîner, et gardez la Grosse fusée pour un ciel rempli d'anneaux. Chaque spectacle finit par un compte à rebours de 10 secondes, et le mode Minuit compte jusqu'au minuit du Nouvel An dans votre fuseau horaire : jouez jusqu'aux douze coups. Sans téléchargement, sur mobile ou ordinateur.",
+      howTo: [
+        "Touchez (ou cliquez) n'importe où dans le ciel. Une fusée part des toits et éclate à l'endroit touché.",
+        "Chaque éclat laisse un anneau lumineux qui s'élargit puis s'éteint. Faites éclater la fusée suivante sur le bord d'un anneau encore lumineux pour enchaîner : chaque maillon rapporte plus, jusqu'à ×10.",
+        "Un éclat hors de tout anneau rapporte peu et lance une nouvelle chaîne. Trois fusées peuvent être en l'air en même temps.",
+        "Les chaînes remplissent la Grosse fusée. Une fois pleine, appuyez sur Grosse fusée (ou Espace) : une bombe dorée géante qui relie tous les anneaux d'un coup.",
+        "Les 10 dernières secondes sont le bouquet final : un grand compte à rebours dans le ciel, toutes les fusées deviennent dorées et comptent double. Facile, Moyen et Difficile durent une minute ; Minuit compte jusqu'au vrai Nouvel An le 31 décembre (le reste de l'année, c'est une minute d'entraînement).",
+      ],
+      tips: [
+        "Visez un peu à l'extérieur de l'anneau : la fusée met une demi-seconde et l'anneau continue de grandir.",
+        "Gardez une seule chaîne plutôt que de toucher partout. Une chaîne de 10 rend chaque éclat dix fois plus payant.",
+        "Lancez la Grosse fusée quand le ciel est plein d'anneaux neufs : elle marque pour chaque anneau avalé.",
+        "Gardez des anneaux pour le final : les chaînes des 10 dernières secondes comptent double.",
+        "Bloqué ? Activez Apprends-moi : Hops dessine un anneau vert là où sera le bord de la meilleure cible à l'arrivée de la fusée. Les parties guidées sont de l'entraînement.",
+      ],
+      faq: [
+        ["Comment jouer à Feux d'artifice ?", "Touchez le ciel pour lancer des fusées. Chaque éclat laisse un anneau ; faire éclater la fusée suivante sur son bord lumineux crée une chaîne qui rapporte plus. Les chaînes remplissent la Grosse fusée et chaque spectacle finit par un compte à rebours de 10 secondes."],
+        ["Y a-t-il un compte à rebours du Nouvel An ?", "Oui. Choisissez Minuit le 31 décembre : le jeu dure jusqu'à minuit dans votre fuseau horaire, avec les 10 dernières secondes en grand. Les autres jours, c'est un compte à rebours d'entraînement d'une minute."],
+        ["Peut-on l'afficher sur la télé pendant la fête ?", "Oui. Ouvrez-le en plein écran sur un ordinateur relié à la télé ou diffusez votre téléphone : les chiffres du final se lisent de loin."],
+        ["Est-ce gratuit ?", "Oui. C'est gratuit dans le navigateur, sur mobile, tablette ou ordinateur, sans téléchargement ni compte."],
+        ["Qu'est-ce qui change entre Facile, Moyen et Difficile ?", "Les anneaux : en Facile ils durent plus longtemps, grandissent plus et leur bord est plus épais. En Difficile ils s'éteignent plus vite et le bord est fin : enchaîner demande du timing."],
+      ],
+    },
     whackamole: {
       intro:
         "Tape-taupe, c'est le jeu de la taupe classique, sur la rive ensoleillée d'un lac : les taupes sortent de leurs trous de boue et vous les tapez avec un maillet en mousse avant qu'elles ne replongent. Les taupes dorées rapportent plus, la tortue qui dort fait perdre des points et chaque manche dure 60 secondes. Jouez gratuitement sur mobile ou ordinateur, tentez la manche du jour ou faites la course en ligne avec un ami.",
@@ -1116,6 +1141,30 @@ const fr: GuideSet = {
         ["Peut-on jouer à Ragdoll Ruckus en ligne avec un ami ?", "Oui. Choisissez Jouer en ligne sur l'écran titre, puis Jouer avec un ami et envoyez le lien, ou Partie rapide pour affronter la prochaine personne qui cherche. Chacun choisit son combattant ; le décor et les armes viennent des réglages de la table."],
         ["Peut-on jouer sur téléphone ?", "Oui. Sur téléphone, un panneau de commandes s'affiche sous le combat : un stick pour bouger, sauter, s'accroupir et parer, et des boutons Poing, Pied, Projeter, Saisir, Spécial et Provoc, pour que vos pouces ne cachent jamais les combattants. Sur ordinateur : A et D pour bouger, W sauter, S s'accroupir, J poing, K pied, U projeter, O saisir, I spécial et E provocation."],
         ["Ragdoll Ruckus est-il gratuit ?", "Oui. Jouez gratuitement dans votre navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
+      ],
+    },
+    rooftop: {
+      intro:
+        "Rooftop Scramble est un jeu de parkour gratuit dans le navigateur : une course sans fin sur les toits de la ville, jusqu'à 8 joueurs. Change de couloir, saute les barrières et les vides, glisse sous les cordes à linge, tourne à chaque angle et garde une longueur d'avance sur la nuée de pigeons qui chasse les derniers. Joue en solo contre Hops, en Duos où les coéquipiers se propulsent l'un l'autre, ou crée un groupe et fais la course en ligne avec tes amis.",
+      howTo: [
+        "Sur téléphone, glisse à gauche ou à droite pour changer de couloir, vers le haut pour sauter et vers le bas pour glisser. Sur ordinateur, utilise ← → (A D) pour te déplacer, ↑ / W / Espace pour sauter et ↓ / S / Maj pour glisser.",
+        "Chaque toit se termine par un angle. Glisse (ou appuie) vers le virage en arrivant : la flèche passe au vert quand le virage est pris en compte, et tu ressors de l'angle dans le couloir où tu es entré. Rate-le et tu fonces dans le mur.",
+        "Q déséquilibre le coureur à côté de toi ou juste devant (en Duos, ça propulse ton coéquipier, et ça contre une poussée contre toi). E utilise ton bonus et R le donne à quelqu'un d'autre.",
+        "Bonus : Turbo, Bouclier bulle et Double saut t'aident ; Grenade gluante et Patinoire font tomber ceux qui suivent ; Sac de pain et Ballon d'eau se lancent sur quelqu'un devant (un anneau rouge montre où ils tombent).",
+        "La nuée de pigeons chasse l'arrière de la course et accélère avec le temps. Trop loin derrière, elle te rattrape. Le dernier coureur (ou la dernière équipe) encore en course gagne. Pour jouer entre amis, touche Jouer avec des amis, partage l'invitation, chacun touche une place et l'hôte lance la course ; Hops prend les places libres.",
+      ],
+      tips: [
+        "Glisse pour le virage une seconde avant l'angle. Tu peux encore changer de couloir en arrivant : glisser vers le virage te décale d'un couloir et compte aussi comme virage.",
+        "Le pain attire les pigeons sur celui qu'il touche, et sur toi si tu passes dans tes propres miettes.",
+        "En Duos, colle-toi derrière ton coéquipier et appuie sur Q pour le propulser dans un grand bond en avant.",
+        "Poussé ? Appuie sur Q à temps pour contrer et c'est ton rival qui tombe.",
+        "Les caisses à l'arrière de la course contiennent plus d'objets à lancer, alors être derrière n'est pas la fin.",
+      ],
+      faq: [
+        ["Combien de personnes peuvent jouer ensemble à Rooftop Scramble ?", "Jusqu'à 8 dans un groupe, en ligne. Hops court aux places libres, donc vous pouvez commencer à deux."],
+        ["C'est quoi, Duos ?", "Des équipes de deux : ton coéquipier et toi passez l'un à travers l'autre, tes poussées ne le touchent jamais et vous pouvez vous propulser en avant. La dernière équipe encore en course gagne."],
+        ["Peut-on jouer à Rooftop Scramble sur téléphone ?", "Oui. Le jeu est fait pour les glissements : gauche et droite pour changer de couloir et tourner, haut pour sauter, bas pour glisser, avec des boutons pour pousser et utiliser les bonus. Sur ordinateur, il se joue au clavier."],
+        ["Rooftop Scramble est-il gratuit ?", "Oui. Joue gratuitement dans ton navigateur, sans téléchargement ni compte. Les pièces de tes courses achètent sweats, baskets et traînées dans Looks."],
       ],
     },
     drift: {

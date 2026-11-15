@@ -984,6 +984,31 @@ const pl: GuideSet = {
         ["Czy mogę zagrać we flippera online z kimś innym?", "Tak. Wybierz Wyścig, żeby zagrać 3-minutowy wyścig na punkty: oboje dostajecie ten sam stół i to samo szczęście, a wygrywa wyższy wynik, gdy skończy się czas. Wyślij link, żeby zagrać ze znajomym."],
       ],
     },
+    fireworks: {
+      intro:
+        "Fajerwerki to darmowa gra: dotykaj nocnego nieba nad miastem, żeby odpalać rakiety, niech wybuchają na świecących kręgach poprzednich, a zbudujesz łańcuchy, i oszczędzaj Petardę na niebo pełne kręgów. Każdy pokaz kończy się 10-sekundowym odliczaniem, a tryb Północ odlicza do sylwestrowej północy w twojej strefie czasowej, więc grasz aż do Nowego Roku. Bez pobierania, na telefonie lub komputerze.",
+      howTo: [
+        "Dotknij (albo kliknij) dowolne miejsce nieba. Z dachów startuje rakieta i wybucha tam, gdzie dotknąłeś.",
+        "Każdy wybuch zostawia świecący krąg, który rośnie i gaśnie. Niech następna rakieta wybuchnie na brzegu kręgu, póki świeci, a zrobisz łańcuch: każde ogniwo daje więcej, aż do ×10.",
+        "Wybuch poza wszystkimi kręgami daje mało punktów i zaczyna nowy łańcuch. W powietrzu mogą być naraz trzy rakiety.",
+        "Łańcuchy ładują Petardę. Gdy jest pełna, naciśnij Petarda (albo Spację): ogromna złota bomba łączy naraz wszystkie świecące kręgi.",
+        "Ostatnie 10 sekund to finał: wielkie odliczanie na niebie, każda rakieta jest złota i daje podwójne punkty. Łatwy, Średni i Trudny trwają minutę; Północ odlicza 31 grudnia do prawdziwego Nowego Roku (przez resztę roku to minuta próbna).",
+      ],
+      tips: [
+        "Celuj trochę poza krąg, nie w niego: rakieta leci pół sekundy, a krąg dalej rośnie.",
+        "Trzymaj jeden łańcuch zamiast stukać wszędzie. Łańcuch 10 sprawia, że każdy wybuch jest wart dziesięć razy więcej.",
+        "Odpal Petardę, gdy niebo jest pełne świeżych kręgów: punktuje za każdy krąg, który połknie.",
+        "Zostaw kręgi na finał: łańcuchy w ostatnich 10 sekundach liczą się podwójnie.",
+        "Utknąłeś? Włącz Naucz mnie: Hops rysuje zielony krąg tam, gdzie będzie brzeg najlepszego celu, gdy doleci twoja rakieta. Gry z pomocą to trening.",
+      ],
+      faq: [
+        ["Jak grać w Fajerwerki?", "Dotykaj nieba, żeby odpalać rakiety. Każdy wybuch zostawia krąg; gdy następna rakieta wybuchnie na jego świecącym brzegu, powstaje łańcuch wart więcej punktów. Łańcuchy ładują Petardę, a każdy pokaz kończy się 10-sekundowym odliczaniem."],
+        ["Czy jest odliczanie do Nowego Roku?", "Tak. Wybierz Północ w sylwestra: gra trwa do północy w twojej strefie czasowej, a ostatnie 10 sekund odlicza wielkimi cyframi. W inne dni to minutowe odliczanie próbne."],
+        ["Mogę puścić to na telewizorze na imprezie?", "Tak. Otwórz na pełnym ekranie na laptopie podłączonym do telewizora albo przesyłaj ekran telefonu: cyfry finału widać z drugiego końca pokoju."],
+        ["Czy gra jest darmowa?", "Tak. Jest darmowa w przeglądarce na telefonie, tablecie i komputerze, bez pobierania i bez konta."],
+        ["Czym różnią się Łatwy, Średni i Trudny?", "Kręgami: na Łatwym trwają dłużej, rosną bardziej i mają szerszy brzeg. Na Trudnym gasną szybciej, a brzeg jest wąski, więc łańcuchy wymagają wyczucia."],
+      ],
+    },
     whackamole: {
       intro:
         "Zagraj w Uderz kreta online za darmo: to klasyczna gra, w której stukasz w krety, tym razem na słonecznym brzegu jeziora. Krety wyskakują z błotnistych norek, a ty walisz je miękkim zabawkowym młotkiem, zanim znowu się schowają. Złote krety dają więcej punktów, śpiący żółw je odbiera, a każda runda trwa 60 sekund. Graj za darmo na telefonie lub komputerze, spróbuj rundy dnia albo ścigaj się ze znajomym online.",
@@ -1115,6 +1140,30 @@ const pl: GuideSet = {
         ["Czy mogę zagrać w Ragdoll Ruckus online z kumplem?", "Tak. Wybierz Graj online na ekranie tytułowym, potem Zagraj ze znajomym i wyślij link albo Szybka gra, by walczyć z kolejną osobą, która szuka gry. Każdy wybiera swojego wojownika; arena i bronie pochodzą z ustawień stołu."],
         ["Czy da się grać na telefonie?", "Tak. Na telefonie pod walką jest panel sterowania: drążek do chodzenia, skakania, kucania i blokowania oraz przyciski Cios, Kop, Wyrzut, Chwyt, Specjalny i Drwina, więc kciuki nigdy nie zasłaniają wojowników. Na komputerze: A i D ruch, W skok, S kucnięcie, J cios, K kopnięcie, U wyrzut, O chwyt, I specjalny i E drwina."],
         ["Czy Ragdoll Ruckus jest darmowy?", "Tak. Graj za darmo w przeglądarce na telefonie, tablecie lub komputerze, bez pobierania i bez konta."],
+      ],
+    },
+    rooftop: {
+      intro:
+        "Rooftop Scramble to darmowa gra parkour w przeglądarce: niekończący się wyścig po dachach miasta dla maksymalnie 8 graczy. Zmieniaj tory, przeskakuj barierki i przepaści, prześlizguj się pod sznurami z praniem, skręcaj na każdym rogu i nie daj się dogonić stadu gołębi, które goni ostatnich. Graj solo przeciwko Hopsowi, w Duetach, gdzie partnerzy wybijają się nawzajem do przodu, albo załóż drużynę i ścigaj się online ze znajomymi.",
+      howTo: [
+        "Na telefonie przesuń palcem w lewo lub w prawo, żeby zmienić tor, w górę, żeby skoczyć, i w dół, żeby się prześlizgnąć. Na komputerze używaj ← → (A D) do ruchu, ↑ / W / spacji do skoku i ↓ / S / Shift do ślizgu.",
+        "Każdy dach kończy się rogiem. Dobiegając, przesuń palcem (albo naciśnij) w stronę zakrętu: strzałka robi się zielona, kiedy skręt się liczy, a z rogu wybiegasz tym samym torem, którym wbiegłeś. Przegapisz go i wpadasz na ścianę.",
+        "Q wytrąca z równowagi biegacza obok ciebie albo tuż przed tobą (w Duetach wybija do przodu twojego partnera i kontruje pchnięcie w twoją stronę). E używa wzmocnienia, a R oddaje je komuś innemu.",
+        "Wzmocnienia: Przyspieszenie, Tarcza bańka i Podwójny skok pomagają tobie; Lepki granat i Lodowisko przewracają tych, którzy biegną za tobą; Torbą chleba i Balonem z wodą rzucasz w kogoś przed sobą (czerwony krąg pokazuje, gdzie spadną).",
+        "Stado gołębi goni koniec stawki i z czasem przyspiesza. Zostaniesz za daleko w tyle, to cię dopadnie. Wygrywa ostatni biegacz (albo drużyna), który wciąż biegnie. Żeby ścigać się ze znajomymi, dotknij Graj ze znajomymi, udostępnij zaproszenie, każdy dotyka swojego miejsca, a gospodarz startuje wyścig; wolne miejsca zajmuje Hops.",
+      ],
+      tips: [
+        "Przesuń palcem do skrętu jakąś sekundę przed rogiem. Na dobiegu nadal możesz zmienić tor: przesunięcie w stronę zakrętu przenosi cię o tor i od razu liczy się jako skręt.",
+        "Chleb ściąga gołębie na tego, kogo trafi, i na ciebie, jeśli przebiegniesz przez własne okruchy.",
+        "W Duetach stań tuż za partnerem i naciśnij Q, żeby wybić go w długi skok do przodu.",
+        "Ktoś cię pcha? Naciśnij Q na czas, żeby skontrować, a przewróci się rywal.",
+        "Skrzynki na końcu stawki mają więcej rzeczy do rzucania, więc bycie z tyłu to jeszcze nie koniec.",
+      ],
+      faq: [
+        ["Ile osób może grać razem w Rooftop Scramble?", "Do 8 w jednej drużynie, online. Wolne miejsca zajmuje Hops, więc możecie zacząć we dwoje."],
+        ["Czym są Duety?", "To drużyny dwuosobowe: ty i partner przenikacie przez siebie, twoje pchnięcia nigdy go nie trafiają i możecie wybijać się nawzajem do przodu. Wygrywa ostatnia drużyna, która wciąż biegnie."],
+        ["Czy w Rooftop Scramble można grać na telefonie?", "Tak. Gra jest zrobiona pod przesuwanie palcem: w lewo i w prawo, żeby zmieniać tor i skręcać, w górę do skoku, w dół do ślizgu, a do pchania i wzmocnień są przyciski. Na komputerze grasz klawiaturą."],
+        ["Czy Rooftop Scramble jest darmowe?", "Tak. Graj za darmo w przeglądarce, bez pobierania i bez konta. Za monety z biegów kupisz bluzy, buty i smugi w zakładce Wygląd."],
       ],
     },
     drift: {

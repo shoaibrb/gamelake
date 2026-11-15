@@ -986,6 +986,31 @@ const es: GuideSet = {
         ["¿Puedo jugar al pinball online contra alguien?", "Sí. Elige Carrera para una carrera de puntos de 3 minutos: los dos tienen la misma mesa y la misma suerte, y gana la puntuación más alta. Envía un enlace para jugar con un amigo."],
       ],
     },
+    fireworks: {
+      intro:
+        "Fuegos artificiales es un juego gratis: toca el cielo nocturno sobre la ciudad para lanzar cohetes, haz que exploten en los anillos brillantes de los anteriores para encadenar y guarda el Gran cohete para un cielo lleno de anillos. Cada espectáculo termina con una cuenta regresiva de 10 segundos, y el modo Medianoche cuenta hasta la medianoche de Año Nuevo en tu zona horaria, para jugar hasta las campanadas. Sin descargas, en móvil u ordenador.",
+      howTo: [
+        "Toca (o haz clic) en cualquier parte del cielo. Un cohete sale de los tejados y explota donde tocaste.",
+        "Cada explosión deja un anillo brillante que crece y se apaga. Haz que el siguiente cohete explote en el borde de un anillo mientras brilla para encadenar: cada eslabón vale más, hasta ×10.",
+        "Una explosión fuera de todos los anillos suma poco y empieza una cadena nueva. Puedes tener tres cohetes en el aire a la vez.",
+        "Las cadenas llenan el Gran cohete. Cuando esté lleno, pulsa Gran cohete (o Espacio): un proyectil dorado gigante que une todos los anillos a la vez.",
+        "Los últimos 10 segundos son el final: una gran cuenta regresiva en el cielo, todos los cohetes son dorados y valen el doble. Fácil, Medio y Difícil duran un minuto; Medianoche cuenta hasta el Año Nuevo real el 31 de diciembre (el resto del año es un minuto de práctica).",
+      ],
+      tips: [
+        "Apunta un poco por fuera del anillo, no a él: el cohete tarda medio segundo y el anillo sigue creciendo.",
+        "Mantén una cadena en vez de tocar por todas partes. Una cadena de 10 hace que cada explosión valga diez veces más.",
+        "Lanza el Gran cohete cuando el cielo esté lleno de anillos nuevos: suma por cada anillo que atrapa.",
+        "Guarda anillos para el final: las cadenas de los últimos 10 segundos valen doble.",
+        "¿Atascado? Activa Enséñame: Hops dibuja un anillo lima donde estará el borde del mejor objetivo cuando llegue tu cohete. Las partidas con ayuda son de práctica.",
+      ],
+      faq: [
+        ["¿Cómo se juega a Fuegos artificiales?", "Toca el cielo para lanzar cohetes. Cada explosión deja un anillo; si el siguiente cohete explota en su borde brillante, encadenas y sumas más. Las cadenas llenan el Gran cohete y cada espectáculo termina con una cuenta regresiva de 10 segundos."],
+        ["¿Hace la cuenta regresiva para Año Nuevo?", "Sí. Elige Medianoche el 31 de diciembre y el juego dura hasta la medianoche de tu zona horaria, con los últimos 10 segundos en grande. Otros días es una cuenta regresiva de práctica de un minuto."],
+        ["¿Puedo ponerlo en la tele para la fiesta?", "Sí. Ábrelo a pantalla completa en un portátil conectado a la tele o comparte la pantalla del móvil: los números del final se leen desde el sofá."],
+        ["¿Es gratis?", "Sí. Es gratis en el navegador del móvil, la tablet o el ordenador, sin descargas ni cuenta."],
+        ["¿Qué cambia entre Fácil, Medio y Difícil?", "Los anillos: en Fácil duran más, crecen más y tienen un borde más ancho. En Difícil se apagan antes y el borde es fino, así que encadenar exige buen tiempo."],
+      ],
+    },
     whackamole: {
       intro:
         "Golpea al topo es el clásico juego de whack a mole en la orilla soleada de un lago: los topos salen de sus agujeros de barro y tienes que darles con un mazo de juguete antes de que se escondan. Los topos dorados valen más, la tortuga dormilona resta puntos y cada ronda dura 60 segundos. Juega gratis en el móvil o el ordenador, prueba la ronda diaria o echa una carrera online con un amigo.",
@@ -1117,6 +1142,30 @@ const es: GuideSet = {
         ["¿Puedo jugar a Ragdoll Ruckus online con un amigo?", "Sí. Elige Jugar en línea en la pantalla de inicio y luego Jugar con un amigo y envía el enlace, o Partida rápida para pelear contra el siguiente que esté buscando. Cada uno elige luchador; el escenario y las armas vienen de la mesa."],
         ["¿Se puede jugar en el móvil?", "Sí. En el móvil tienes un panel de control debajo de la pelea: un joystick para moverte, saltar, agacharte y cubrirte, y botones de Puño, Patada, Lanzar, Agarrar, Especial y Burla, así los pulgares nunca tapan a los luchadores. En el ordenador: A y D para moverte, W saltar, S agacharte, J puñetazo, K patada, U lanzar, O agarrar, I especial y E burla."],
         ["¿Ragdoll Ruckus es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
+      ],
+    },
+    rooftop: {
+      intro:
+        "Rooftop Scramble es un juego de parkour gratis para el navegador: una carrera sin fin por los tejados de la ciudad para hasta 8 jugadores. Cambia de carril, salta vallas y huecos, deslízate bajo la ropa tendida, gira en cada esquina y no dejes que te alcance la bandada de palomas que persigue a los últimos. Juega solo contra Hops, en Dúos, donde los compañeros se impulsan entre sí, o crea un grupo y echa una carrera online con tus amigos.",
+      howTo: [
+        "En el móvil desliza a la izquierda o a la derecha para cambiar de carril, hacia arriba para saltar y hacia abajo para deslizarte. En el ordenador usa ← → (A D) para moverte, ↑ / W / Espacio para saltar y ↓ / S / Mayús para deslizarte.",
+        "Cada tejado acaba en una esquina. Desliza (o pulsa) hacia el giro al acercarte: la flecha se pone verde cuando el giro cuenta y sales de la esquina por el mismo carril por el que entraste. Si no giras, te comes la pared.",
+        "Q desequilibra al corredor que tienes al lado o justo delante (en Dúos impulsa a tu compañero y también sirve para contraatacar un empujón). E usa tu potenciador y R se lo da a otro.",
+        "Potenciadores: Turbo, Escudo burbuja y Doble salto te ayudan; Granada pegajosa y Pista de hielo hacen tropezar a quien viene detrás; Bolsa de pan y Globo de agua se lanzan a alguien que va delante (un anillo rojo marca dónde caen).",
+        "La bandada de palomas persigue a los últimos y cada vez va más rápido. Si te quedas muy atrás, te atrapa. Gana el último corredor (o equipo) que siga corriendo. Para jugar con amigos, toca Jugar con amigos, comparte la invitación, cada uno toca un sitio y el anfitrión empieza la carrera; Hops ocupa los sitios libres.",
+      ],
+      tips: [
+        "Desliza para girar un segundo antes de la esquina. Aún puedes cambiar de carril al acercarte: deslizar hacia el giro te mueve un carril y además cuenta como giro.",
+        "El pan atrae a las palomas sobre quien lo recibe, y sobre ti si pasas por tus propias migas.",
+        "En Dúos ponte justo detrás de tu compañero y pulsa Q para lanzarlo en un gran salto hacia delante.",
+        "¿Te empujan? Pulsa Q a tiempo para contraatacar y el que cae es tu rival.",
+        "Las cajas del final de la carrera traen más objetos para lanzar, así que ir atrás no es el fin.",
+      ],
+      faq: [
+        ["¿Cuántas personas pueden jugar juntas a Rooftop Scramble?", "Hasta 8 en un grupo, online. Hops corre en los sitios libres, así que podéis empezar solo dos."],
+        ["¿Qué es Dúos?", "Equipos de dos: tú y tu compañero os atravesáis, tus empujones nunca le afectan y podéis impulsaros hacia delante. Gana el último equipo que siga corriendo."],
+        ["¿Puedo jugar a Rooftop Scramble en el móvil?", "Sí. Está hecho para deslizar: izquierda y derecha para cambiar de carril y girar, arriba para saltar y abajo para deslizarte, con botones para empujar y usar potenciadores. En el ordenador se juega con el teclado."],
+        ["¿Rooftop Scramble es gratis?", "Sí. Juega gratis en el navegador, sin descargas ni cuenta. Con las monedas de tus carreras compras sudaderas, zapatillas y estelas en Estilos."],
       ],
     },
     drift: {
