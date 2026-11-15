@@ -470,7 +470,7 @@ export default function RooftopRush() {
             <button type="button" className={snd.sfx ? s.on : ""} onClick={() => { unlock(); setMuted(snd.sfx); setSnd({ ...snd, sfx: !snd.sfx }); }}>Effects {snd.sfx ? "on" : "off"}</button>
             <button type="button" className={snd.music ? s.on : ""} onClick={() => { unlock(); setMusic(!snd.music); setSnd({ ...snd, music: !snd.music }); }}>Music {snd.music ? "on" : "off"}</button>
           </div>
-          <p className={s.note}>Empty seats are played by Hops. Online play comes after the playtest.</p>
+          <p className={s.note}>Empty seats are played by Hops. Play with friends makes a party of up to 8: share the link, pick seats, race together.</p>
           <ul className={s.keys}>
             <li><b>Phone</b> swipe left/right to change lane and to turn at corners, up to jump, down to slide</li>
             <li><b>Keyboard</b> ← → / A D move and turn · ↑ / W / Space jump · ↓ / S / Shift slide · Q push, boost or counter · E use power-up · R give it</li>
