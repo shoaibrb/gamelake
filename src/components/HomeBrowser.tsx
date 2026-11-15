@@ -191,25 +191,6 @@ export function HomeBrowser({
   /* the filter controls, shared by the sidebar and the phone sheet */
   const controls = (p: string) => (
     <>
-      {occasions.length > 0 && (
-        <section className={h.block}>
-          <label htmlFor={`${p}-occ`} className={h.blockTitle}>
-            {t.occasion}
-          </label>
-          <div className={h.selectWrap}>
-            <select id={`${p}-occ`} className={`${h.select} ${f.occ ? h.selectOn : ""}`} value={f.occ ?? ""} onChange={(e) => update({ ...f, occ: e.target.value || null })}>
-              <option value="">{t.anyOccasion}</option>
-              {occList.map((o) => (
-                <option key={o.id} value={o.id}>
-                  {o.label}
-                  {now.has(o.id) ? ` · ${t.now}` : ""} ({count((x) => x.occ.includes(o.id), "occ")})
-                </option>
-              ))}
-            </select>
-            {Chevron}
-          </div>
-        </section>
-      )}
       <section className={h.block} aria-labelledby={`${p}-players`}>
         <h2 id={`${p}-players`} className={h.blockTitle}>
           {t.players}
@@ -273,6 +254,25 @@ export function HomeBrowser({
           {Chevron}
         </div>
       </section>
+      {occasions.length > 0 && (
+        <section className={h.block}>
+          <label htmlFor={`${p}-occ`} className={h.blockTitle}>
+            {t.occasion}
+          </label>
+          <div className={h.selectWrap}>
+            <select id={`${p}-occ`} className={`${h.select} ${f.occ ? h.selectOn : ""}`} value={f.occ ?? ""} onChange={(e) => update({ ...f, occ: e.target.value || null })}>
+              <option value="">{t.anyOccasion}</option>
+              {occList.map((o) => (
+                <option key={o.id} value={o.id}>
+                  {o.label}
+                  {now.has(o.id) ? ` · ${t.now}` : ""} ({count((x) => x.occ.includes(o.id), "occ")})
+                </option>
+              ))}
+            </select>
+            {Chevron}
+          </div>
+        </section>
+      )}
     </>
   );
 
