@@ -26,6 +26,7 @@ import { ACH_EVENT, ACHIEVEMENTS, progressOf } from "@/games/shared/achievements
 import { DAILY_IDS, todayKey } from "@/games/shared/dailies";
 import { REWARDS_EVENT, achCtx, equippedOf, loadProfile, type Profile } from "@/games/shared/profile";
 import { flairCode, parseFlair } from "@/lib/rewards";
+import { titleName } from "@/lib/rewardsStrings";
 import { FramedAvatar, frameOf, nameClass, nameColour, titleClass } from "./Flair";
 import { gameHref } from "./GameCard";
 import { GameArt } from "./GameArt";
@@ -153,7 +154,7 @@ export function LeaderboardPage({ locale }: { locale: Locale }) {
     const id = parseFlair(code).title;
     if (id === "none") return null;
     return (
-      <span className={titleClass(id)}>{ach.items[id]?.[0] ?? id}</span>
+      <span className={titleClass(id)}>{titleName(locale, id, ach.items)}</span>
     );
   };
   const badgeRows = ACHIEVEMENTS.map((x) => ({ a: x, pr: ctx ? progressOf(x, ctx) : null }));

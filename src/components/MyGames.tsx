@@ -15,6 +15,7 @@ import { DAILY_IDS, currentStreak, isDailyDone, lastDays, todayKey } from "@/gam
 import { REWARDS_EVENT, achCtx, equippedOf, levelFromXp, loadProfile, loadProfileForDailies, type Profile } from "@/games/shared/profile";
 import { ownedCount } from "@/lib/rewards";
 import { FramedAvatar } from "./Flair";
+import { EventCard } from "./EventCard";
 import rwc from "./rewards.module.css";
 import { gameHref } from "./GameCard";
 import { GameArt } from "./GameArt";
@@ -72,7 +73,7 @@ export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }
       setSeen(0);
     }
   }, []);
-  const owned = profile ? ownedCount({ level: levelFromXp(profile.xp).level, ach: profile.ach }) : 0;
+  const owned = profile ? ownedCount({ level: levelFromXp(profile.xp).level, ach: profile.ach, ev: profile.ev }) : 0;
   const fresh = seen === null ? 0 : Math.max(0, owned - seen);
   const setRewards = (open: boolean) => {
     setRewardsOpen(open);
@@ -179,6 +180,9 @@ export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }
           <GearIcon />
         </button>
       </div>
+
+      {/* a limited-time event (Holiday Event 2026: December) */}
+      <EventCard locale={locale} onRewards={() => setRewards(true)} />
 
       {/* hello, streak and level */}
       <section className={m.hero}>

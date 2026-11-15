@@ -44,6 +44,7 @@ const en: RewardsStrings = {
   lastWeek: "#1 last week",
   noTitle: "No title",
   names: {
+    cane: "Candy Cane", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Holiday Hero",
     letter: "Letter", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
     classic: "Classic", felt: "Felt Green", ruby: "Ruby Crest", vinyl: "Vinyl", starry: "Starry Night", prism: "Prism",
     white: "Classic white", sunny: "Sunny", candy: "Candy", mint: "Mint", neon: "Neon", galaxy: "Galaxy",
@@ -73,6 +74,7 @@ const es: RewardsStrings = {
   lastWeek: "N.º 1 la semana pasada",
   noTitle: "Sin título",
   names: {
+    cane: "Bastón de caramelo", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Héroe navideño",
     letter: "Letra", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
     classic: "Clásico", felt: "Tapete verde", ruby: "Escudo rubí", vinyl: "Vinilo", starry: "Noche estrellada", prism: "Prisma",
     white: "Blanca clásica", sunny: "Sol", candy: "Caramelo", mint: "Menta", neon: "Neón", galaxy: "Galaxia",
@@ -102,6 +104,7 @@ const pt: RewardsStrings = {
   lastWeek: "Nº 1 na semana passada",
   noTitle: "Sem título",
   names: {
+    cane: "Bengala doce", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Herói das festas",
     letter: "Letra", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
     classic: "Clássico", felt: "Feltro verde", ruby: "Brasão rubi", vinyl: "Vinil", starry: "Noite estrelada", prism: "Prisma",
     white: "Branca clássica", sunny: "Sol", candy: "Doce", mint: "Menta", neon: "Neon", galaxy: "Galáxia",
@@ -131,6 +134,7 @@ const tr: RewardsStrings = {
   lastWeek: "Geçen hafta 1.",
   noTitle: "Unvan yok",
   names: {
+    cane: "Şeker kamış", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Yılbaşı kahramanı",
     letter: "Harf", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
     classic: "Klasik", felt: "Yeşil çuha", ruby: "Yakut arma", vinyl: "Plak", starry: "Yıldızlı gece", prism: "Prizma",
     white: "Klasik beyaz", sunny: "Güneş", candy: "Şeker", mint: "Nane", neon: "Neon", galaxy: "Galaksi",
@@ -160,6 +164,7 @@ const fr: RewardsStrings = {
   lastWeek: "N° 1 la semaine dernière",
   noTitle: "Sans titre",
   names: {
+    cane: "Sucre d'orge", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Héros des fêtes",
     letter: "Lettre", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
     classic: "Classique", felt: "Tapis vert", ruby: "Blason rubis", vinyl: "Vinyle", starry: "Nuit étoilée", prism: "Prisme",
     white: "Blanche classique", sunny: "Soleil", candy: "Bonbon", mint: "Menthe", neon: "Néon", galaxy: "Galaxie",
@@ -189,6 +194,7 @@ const de: RewardsStrings = {
   lastWeek: "Platz 1 letzte Woche",
   noTitle: "Kein Titel",
   names: {
+    cane: "Zuckerstange", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Feiertagsheld",
     letter: "Buchstabe", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
     classic: "Klassisch", felt: "Grüner Filz", ruby: "Rubinwappen", vinyl: "Vinyl", starry: "Sternennacht", prism: "Prisma",
     white: "Klassisch weiß", sunny: "Sonne", candy: "Bonbon", mint: "Minze", neon: "Neon", galaxy: "Galaxie",
@@ -218,6 +224,7 @@ const pl: RewardsStrings = {
   lastWeek: "Nr 1 w zeszłym tygodniu",
   noTitle: "Bez tytułu",
   names: {
+    cane: "Laska cukrowa", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Świąteczny bohater",
     letter: "Litera", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
     classic: "Klasyczny", felt: "Zielone sukno", ruby: "Rubinowy herb", vinyl: "Winyl", starry: "Gwiaździsta noc", prism: "Pryzmat",
     white: "Klasyczna biała", sunny: "Słoneczna", candy: "Cukierek", mint: "Miętowa", neon: "Neon", galaxy: "Galaktyka",
@@ -247,6 +254,7 @@ const it: RewardsStrings = {
   lastWeek: "N. 1 la settimana scorsa",
   noTitle: "Nessun titolo",
   names: {
+    cane: "Bastoncino di zucchero", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Eroe delle feste",
     letter: "Lettera", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
     classic: "Classico", felt: "Panno verde", ruby: "Stemma rubino", vinyl: "Vinile", starry: "Notte stellata", prism: "Prisma",
     white: "Bianca classica", sunny: "Sole", candy: "Caramella", mint: "Menta", neon: "Neon", galaxy: "Galassia",
@@ -262,7 +270,12 @@ export const rewardsStrings: Record<Locale, RewardsStrings> = { en, es, pt, tr, 
 
 /** The display name of a reward: titles use the badge names (passed in), the rest come from `names`. */
 export function rewardName(s: RewardsStrings, kind: RewardKind, id: string, badges: Record<string, [string, string]>): string {
-  if (kind === "title") return id === "none" ? s.noTitle : (badges[id]?.[0] ?? id);
+  if (kind === "title") return id === "none" ? s.noTitle : (badges[id]?.[0] ?? s.names[id] ?? id);
   if (kind === "back" && id === "none") return s.names.classic;
   return s.names[id] ?? id;
+}
+
+/** A title's name for boards and seats: a badge name, or an event title's own name. */
+export function titleName(locale: Locale, id: string, badges: Record<string, [string, string]>): string {
+  return badges[id]?.[0] ?? rewardsStrings[locale].names[id] ?? id;
 }
