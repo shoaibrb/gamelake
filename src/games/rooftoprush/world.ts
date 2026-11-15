@@ -5,7 +5,7 @@
  */
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { CORNER, FORK_LEFT, FORK_RIGHT, LANE_W, ROOF_W, ROLL_LEN, Race, swingX, ventActive, drumD, rollPhase, turbAngle, palletX, boardAngle, PALLET_HALF, Runner, Section, headingYaw, forkBend, shortLane, type Hazard, type Power, type Throw, type Tile } from "./engine";
+import { CORNER, FORK_LEFT, FORK_RIGHT, LANE_W, ROOF_W, ROLL_LEN, Race, swingX, ventActive, drumD, rollPhase, turbAngle, palletX, boardAngle, PALLET_HALF, Runner, Section, headingYaw, forkBend, shortLane, roofY, type Hazard, type Power, type Throw, type Tile } from "./engine";
 import { Flock, type Aim } from "./pigeons";
 import { EYES, JOINTS, coloredModel, runnerModel } from "./model";
 import { envTex } from "./assets";
@@ -447,6 +447,9 @@ export class World {
   private sky: THREE.Mesh;
   /** 0–1: how far the phone camera has eased out to frame both branches of a fork. */
   private forkView = 0;
+  /** How far the track building being built reaches down to the street (32 m from a roof at height 0). */
+  private deep = 32;
+  private camY = 0;
   private maxRatio = 1;
   /** Smoothed frame time; if it stays slow the pixel ratio steps down (never back up within a run). */
   private frameMs = 16;
@@ -603,7 +606,8 @@ export class World {
   /** Windows along any wall line (section-local [x, d] points), every 1.6 m, facing out on side `out`
    *  (+1 = to the right of the direction of travel, -1 = to the left). Curved walls get them too. */
   private windowsPath(G: THREE.Object3D, pts: [number, number][], out: 1 | -1, floors: number, faceTo?: [number, number]) {
-    const off = G === this.secG ? 0 : G.position.y;
+    let off = 0;
+    for (let o: THREE.Object3D | null = G; o && o !== this.secG; o = o.parent) off += o.position.y;
     const segL: number[] = [];
     let L = 0;
     for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segL.push(l); L += l; }
@@ -657,7 +661,7 @@ export class World {
   private slab(G: THREE.Group, x0: number, x1: number, d0: number, d1: number, wall: number, hide = "") {
     // roof surface (tar tiles) on top of a brick building that goes down to the street
     const w = x1 - x0, l = d1 - d0;
-    const nb = G !== this.secG;
+    const nb = !!G.userData.nb;
     const gravel = nb ? envTex("gravel") : null;
     // the tiles only on top: the slab's edge is stone, like the ledge under it (roof tiles projected from above
     // smear into streaks on a vertical face)
@@ -677,8 +681,9 @@ export class World {
       return new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 });
     };
     const fm = face(l), fe = face(w);
-    const body = new THREE.Mesh(new THREE.BoxGeometry(w, 32, l), [fm, fm, this.std("#6b5048"), this.std("#6b5048"), fe, fe]);
-    body.position.set((x0 + x1) / 2, -16.3, -(d0 + d1) / 2);
+    const depth = this.deep;
+    const body = new THREE.Mesh(new THREE.BoxGeometry(w, depth, l), [fm, fm, this.std("#6b5048"), this.std("#6b5048"), fe, fe]);
+    body.position.set((x0 + x1) / 2, -0.3 - depth / 2, -(d0 + d1) / 2);
     body.receiveShadow = true;
     body.name = "building";
     G.add(body);
@@ -713,8 +718,13 @@ export class World {
     let d = 0;
     for (const g of gaps) { cuts.push([d, g.d]); d = g.d + (g.len ?? 4); }
     cuts.push([d, s.len]);
+    const G0 = G;
     for (const [a, b] of cuts) {
       const wall = Math.floor(rnd() * 8);
+      // each stretch between gaps is its own building at its own height
+      const hy = roofY(s, a);
+      const G = new THREE.Group(); G.position.y = hy; G0.add(G);
+      this.deep = 32.2 + hy;
       if (s.forkA !== undefined && a < s.forkB! && b > s.forkA) {
         // the roof splits into two branches that bend apart over the street and meet again
         if (s.forkA > a) { this.slab(G, -half, half, a, s.forkA, wall, (a === 0 ? "a" : "") + "b"); this.parapet(G, -half + 0.16, a, s.forkA); this.parapet(G, half - 0.16, a, s.forkA); }
@@ -729,15 +739,27 @@ export class World {
       this.parapet(G, -half + 0.16, a, b);
       this.parapet(G, half - 0.16, a, b);
     }
-    // gaps: street far below, planks
+    // gaps: street far below, planks (sloping from one roof down or up to the next)
     for (const g of gaps) {
-      const l = g.len ?? 4;
+      const l = g.len ?? 4, ya = roofY(s, g.d), yb = ya + (g.rise ?? 0);
       this.box(G, ROOF_W + 8, 0.2, l, this.std("#4a4648", 0.95), 0, -30, -(g.d + l / 2), false);
       if (g.plank) {
         const ws = envTex("wood");
-        this.box(G, 0.8, 0.12, l + 1.2, ws ? this.mat("plank", () => texMat(ws, 1.4, "#e8d2b4")) : this.std("#a8743f", 0.75), (g.skin ?? 0) * LANE_W, 0.02, -(g.d + l / 2));
+        const run = Math.hypot(l + 1.2, yb - ya);
+        const pl = this.box(G, 0.8, 0.12, run, ws ? this.mat("plank", () => texMat(ws, 1.4, "#e8d2b4")) : this.std("#a8743f", 0.75), (g.skin ?? 0) * LANE_W, (ya + yb) / 2 + 0.02, -(g.d + l / 2));
+        pl.rotation.x = Math.atan2(yb - ya, l + 1.2);
+        // cleats across it, so it reads as a ramp
+        if (Math.abs(yb - ya) > 0.3) for (let k = 1; k < run / 0.6; k++) {
+          const t = k * 0.6 / run, cy = ya + (yb - ya) * t, cd = g.d - 0.6 + (l + 1.2) * t;
+          this.box(G, 0.8, 0.05, 0.06, this.std("#7a5a3c", 0.8), (g.skin ?? 0) * LANE_W, cy + 0.09, -cd, false);
+        }
       }
     }
+    // the corner square at the section's end height
+    const GC = new THREE.Group(); GC.position.y = roofY(s, s.len); G.add(GC);
+    {
+    const G = GC;
+    this.deep = 32.2 + GC.position.y;
     // corner square with walls on the outside and an arrow sign
     const cm = this.slab(G, -half, half, s.len, s.len + CORNER, 4, "a" + (s.turn === "R" ? "r" : "l"));
     void cm;
@@ -750,6 +772,8 @@ export class World {
       this.box(G, 0.44, 0.1, 0.44, this.std("#d9cbb8", 0.8), px, 0.75, -pd);
     }
     this.parapet(G, s.turn === "L" ? half - 0.16 : -half + 0.16, s.len, s.len + CORNER);
+    }
+    this.deep = 32;
     // props and obstacles
     for (const ob of s.obs) this.obstacle(G, s, ob);
     // scenery: lower neighbour buildings either side (if one would touch a roof the runners use, try it smaller
@@ -771,7 +795,9 @@ export class World {
         this.foot.get(s.i)!.push(fp);
         const N = new THREE.Group();
         N.name = near ? "neighbour" : "neighbour_far";
-        N.position.y = -drop;
+        // neighbours stand lower than the track roof beside them (wherever that roof is in its ups and downs)
+        N.position.y = (ring === 0 ? roofY(s, Math.max(0, Math.min(s.len, dd + l / 2))) : 0) - drop;
+        N.userData.nb = true;
         G.add(N);
         this.slab(N, x - w / 2, x + w / 2, dd, dd + l, Math.floor(rnd() * 8));
         if (ring >= 2) return;
@@ -892,7 +918,7 @@ export class World {
     this.strip(G, line((e) => e.sl, 0, t1, B), line(shortIn, 0, t1, B), roofM, 4, 4, false);
     // building walls down to the street: outer edges always, inner edges and the two end walls around the light well
     const wallV = 32 / 6;
-    const walls = (f: (e: E) => number, m: THREE.Material, from = A, to = B) => this.strip(G, line(f, 0, from, to), line(f, -32, from, to), m, -6.4, wallV, false);
+    const walls = (f: (e: E) => number, m: THREE.Material, from = A, to = B) => this.strip(G, line(f, 0, from, to), line(f, -this.deep, from, to), m, -6.4, wallV, false);
     walls((e) => e.sl, shortWall);
     walls((e) => e.rr, safeWall);
     if (envTex("brick")) {
@@ -933,7 +959,7 @@ export class World {
         return [mx * k, md * k] as [number, number];
       });
       const at = (off: number, y: number) => [...ring, ring[0]].map(([x, d], i) => { const [nx, nd] = nrm[i % n]; return V(x + nx * off, y, d + nd * off); });
-      this.strip(G, at(0, 0), at(0, -32), safeWall, -6.4, wallV, false, true);
+      this.strip(G, at(0, 0), at(0, -this.deep), safeWall, -6.4, wallV, false, true);
       if (envTex("brick")) {
         // windows look into the light well, all the way round
         const cx = ring.reduce((a, r) => a + r[0], 0) / n, cd = ring.reduce((a, r) => a + r[1], 0) / n;
@@ -998,8 +1024,11 @@ export class World {
     return A;
   }
   private obstacle(G: THREE.Group, s: Section, ob: Section["obs"][number]) {
-    const n0 = G.children.length;
+    const n0 = G.children.length, r0 = this.rollers.length;
     this.obstacleMesh(G, s, ob);
+    // everything stands on its own roof's height (the obstacle's spot); a rolling drum keeps that as its base
+    const oy = ob.kind === "gap" ? 0 : roofY(s, ob.d);
+    if (oy) { for (const c of G.children.slice(n0)) c.position.y += oy; for (const v of this.rollers.slice(r0)) v.y = oy; }
     for (const c of G.children.slice(n0)) if (!c.name) c.name = `obstacle_${ob.kind}${ob.kind === "block" ? "_" + ["ac", "chimney", "stair_hut"][ob.skin ?? 0] : ""}`;
   }
   private obstacleMesh(G: THREE.Group, s: Section, ob: Section["obs"][number]) {
@@ -1216,7 +1245,7 @@ export class World {
       const side = Math.sign(ob.lane), hx = side * (ROOF_W / 2 + 0.95);
       const B = new THREE.Group(); B.position.set(hx, 0, z); G.add(B);
       const post = this.std("#3d434b", 0.5, 0.5);
-      this.cyl(B, 0.2, 0.28, 36.4, 14, post, 0, -32 + 18.2, 0);
+      this.cyl(B, 0.2, 0.28, 42.4, 14, post, 0, -38 + 21.2, 0);
       this.cyl(B, 0.3, 0.3, 0.3, 14, post, 0, 3.55, 0);
       const door = new THREE.Group(); door.position.y = 3.55; B.add(door);
       // the board hangs from an arm off the turning head: it reaches from 0.3 m to 3.5 m out from the pole
@@ -1425,7 +1454,7 @@ export class World {
       let m = this.hazardMeshes.get(h);
       if (!m) { m = this.hazardMesh(h); this.hazardMeshes.set(h, m); }
       const p = c.pos(h.sec, h.d + h.len / 2, h.lane === null ? 0 : h.lane * LANE_W);
-      m.position.set(p.x, 0, p.z);
+      m.position.set(p.x, p.y, p.z);
       m.rotation.y = p.yaw;
       const fade = Math.min(1, (h.until - race.t) / 2);
       m.scale.setScalar(Math.min(1, (race.t - h.born) * 4) * fade + 0.001);
@@ -1457,6 +1486,8 @@ export class World {
     const onLeft = c.sections[follow.sec].forkA !== undefined && race.onShort(follow) && race.inForkGirder(follow);
     const pc = c.pos(follow.sec, follow.d, onLeft ? follow.x : follow.x * 0.5, follow.straight);
     const p = follow.fall > 0 ? { ...p0, yaw: this.camYaw } : pc;
+    // the roof height under the runner (eased, so drops and climbs glide)
+    this.camY += (p0.y - this.camY) * Math.min(1, dt * 4);
     let dy = p.yaw - this.camYaw;
     while (dy > Math.PI) dy -= Math.PI * 2;
     while (dy < -Math.PI) dy += Math.PI * 2;
@@ -1483,12 +1514,12 @@ export class World {
       sideX = (mx - mine.x) * k * 0.7; sideZ = (mz - mine.z) * k * 0.7;
       lookX += sideX; lookZ += sideZ;
     }
-    const target = caughtView ? new THREE.Vector3(p.x + fx * 6.5 - fz * 2, 5.6, p.z + fz * 6.5 + fx * 2) : new THREE.Vector3(p.x - fx * (7.2 + this.forkView * 2) + sideX * 0.2, 6.4 + follow.y * 0.3 + this.forkView * 3, p.z - fz * (7.2 + this.forkView * 2) + sideZ * 0.2);
+    const target = caughtView ? new THREE.Vector3(p.x + fx * 6.5 - fz * 2, this.camY + 5.6, p.z + fz * 6.5 + fx * 2) : new THREE.Vector3(p.x - fx * (7.2 + this.forkView * 2) + sideX * 0.2, this.camY + 6.4 + follow.y * 0.3 + this.forkView * 3, p.z - fz * (7.2 + this.forkView * 2) + sideZ * 0.2);
     if (this.camPos.lengthSq() === 0) this.camPos.copy(target);
     this.camPos.lerp(target, Math.min(1, dt * (caughtView ? 3.2 : 5)));
     this.camera.position.copy(this.camPos);
-    if (caughtView) this.camera.lookAt(p.x - fx * 1.5, 0.8, p.z - fz * 1.5);
-    else this.camera.lookAt(lookX, 0, lookZ);
+    if (caughtView) this.camera.lookAt(p.x - fx * 1.5, this.camY + 0.8, p.z - fz * 1.5);
+    else this.camera.lookAt(lookX, this.camY, lookZ);
     this.camera.aspect = w / h;
     const fast = me.boost > 0 || (race.onShort(me) && race.inForkGirder(me) && !me.out);
     this.fovKick += ((fast ? 8 : 0) - this.fovKick) * Math.min(1, dt * 4);
@@ -1557,7 +1588,7 @@ export class World {
     for (const v of this.rollers) {
       const ph = rollPhase(v.ob, race.t), dd = drumD(v.ob, race.t);
       const sc = Math.min(1, ph / 0.05, (1 - ph) / 0.05);
-      v.m.position.set(v.x, DRUM_R * sc, -dd);
+      v.m.position.set(v.x, (v.y ?? 0) + DRUM_R * sc, -dd);
       v.m.scale.setScalar(Math.max(0.01, sc));
       v.m.rotation.set(-(ph * ROLL_LEN) / DRUM_R, 0, Math.PI / 2, "YXZ");
     }
@@ -1602,16 +1633,16 @@ export class World {
       const cnt = r.out ? 14 : 8;
       for (let j = 0; j < cnt && next >= 0; j++, next--) {
         const a = this.t * (1.8 + (j % 3) * 0.45) + j * 2.4, rad = 0.55 + (j % 4) * 0.3;
-        aims[next] = { x: p.x + Math.cos(a) * rad, y: 0.5 + ((j * 0.37) % 1.8) + Math.sin(this.t * 3 + j) * 0.2 + r.y, z: p.z + Math.sin(a) * rad, yaw: -a };
+        aims[next] = { x: p.x + Math.cos(a) * rad, y: p.y + 0.5 + ((j * 0.37) % 1.8) + Math.sin(this.t * 3 + j) * 0.2 + r.y, z: p.z + Math.sin(a) * rad, yaw: -a };
       }
-      if (Math.random() < dt * 7) bursts.push(new THREE.Vector3(p.x, 1.2 + r.y, p.z));
+      if (Math.random() < dt * 7) bursts.push(new THREE.Vector3(p.x, p.y + 1.2 + r.y, p.z));
     }
     // pigeons pecking at bread crumbs on the roof
     for (const h of race.hazards) {
       if (h.kind !== "crumbs" || Math.abs(c.sections[h.sec].start + h.d - race.S(me)) > 60) continue;
       for (let j = 0; j < 3 && next >= 0; j++, next--) {
         const p = c.pos(h.sec, h.d + h.len * (0.2 + 0.3 * j), (h.lane ?? 0) * LANE_W + (j - 1) * 0.45);
-        aims[next] = { x: p.x, y: 0, z: p.z, yaw: this.t * 0.7 + j * 2.1, perch: true };
+        aims[next] = { x: p.x, y: p.y, z: p.z, yaw: this.t * 0.7 + j * 2.1, perch: true };
       }
     }
     // the main flock streams along the course behind its front (the chase line); when it is close to you,
@@ -1625,12 +1656,12 @@ export class World {
       const h1 = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1, h2 = Math.abs(Math.sin(i * 78.233) * 12543.21) % 1;
       const back = Math.pow(h1, 1.4) * 14, x = ((i % 7) - 3) * 0.95 + Math.sin(this.t * 0.7 + i) * 0.5;
       const fp = this.posAtS(race.chase - back + Math.sin(this.t * 1.1 + i) * 0.6, x);
-      const main: Aim = { x: fp.x, y: 0.9 + h2 * 2.6 + Math.sin(this.t * 2.3 + i * 1.7) * 0.25, z: fp.z, yaw: fp.yaw };
+      const main: Aim = { x: fp.x, y: fp.y + 0.9 + h2 * 2.6 + Math.sin(this.t * 2.3 + i * 1.7) * 0.25, z: fp.z, yaw: fp.yaw };
       // the leading birds peel off one by one to sweep past your shoulders as the flock closes in
       const wgt = i < 10 ? Math.max(0, Math.min(1, this.scoutK * 10 - i)) : 0;
       if (wgt > 0) {
         const side = i % 2 ? 1 : -1, ahead = -1.5 + h1 * 4 + Math.sin(this.t * 1.3 + i) * 0.8, out = side * (1.1 + h2 * 1.3);
-        const sx = pm.x + mfx * ahead + mfz * -out, sy = 1.3 + h2 * 1.5 + Math.sin(this.t * 2.5 + i) * 0.25, sz = pm.z + mfz * ahead + mfx * out;
+        const sx = pm.x + mfx * ahead + mfz * -out, sy = pm.y + 1.3 + h2 * 1.5 + Math.sin(this.t * 2.5 + i) * 0.25, sz = pm.z + mfz * ahead + mfx * out;
         main.x += (sx - main.x) * wgt; main.y += (sy - main.y) * wgt; main.z += (sz - main.z) * wgt;
         if (wgt > 0.5) main.yaw = pm.yaw + side * 0.25;
       }
@@ -1690,7 +1721,7 @@ export class World {
     inst(g.pole, this.std("#3d434b", 0.5, 0.5), lamps);
     inst(g.lampHead, this.std("#ffe9a8", 0.4, 0.3, "#ffd060", 0.5), lamps);
   }
-  private rollers: { ob: Section["obs"][number]; m: THREE.Object3D; x: number }[] = [];
+  private rollers: { ob: Section["obs"][number]; m: THREE.Object3D; x: number; y?: number }[] = [];
   private turbines: { ob: Section["obs"][number]; cowl: THREE.Object3D; arm: THREE.Object3D }[] = [];
   private pallets: { ob: Section["obs"][number]; load: THREE.Object3D }[] = [];
   private boards: { ob: Section["obs"][number]; door: THREE.Object3D; side: number }[] = [];
@@ -1751,9 +1782,9 @@ export class World {
       const q = Math.min(1, (race.t - th.t0) / (th.t1 - th.t0));
       const a = c.pos(th.sec, th.fromD, th.fromX), b = c.pos(th.sec, th.d, th.lane * LANE_W);
       const peak = th.kind === "bread" ? 3.6 : 1.4;
-      m.ball.position.set(a.x + (b.x - a.x) * q, 1.4 + (0.2 - 1.4) * q + peak * 4 * q * (1 - q), a.z + (b.z - a.z) * q);
+      m.ball.position.set(a.x + (b.x - a.x) * q, a.y + (b.y - a.y) * q + 1.4 + (0.2 - 1.4) * q + peak * 4 * q * (1 - q), a.z + (b.z - a.z) * q);
       m.ball.rotation.set(this.t * 7, this.t * 5, 0);
-      m.ring.position.set(b.x, 0.05, b.z);
+      m.ring.position.set(b.x, b.y + 0.05, b.z);
       m.ring.scale.setScalar(1.25 - q * 0.45 + Math.sin(this.t * 18) * 0.05);
       (m.ring.material as THREE.MeshBasicMaterial).opacity = 0.45 + q * 0.45;
     }
@@ -1761,8 +1792,8 @@ export class World {
       if (race.throws.includes(th)) continue;
       // landed: a splash of water, or a puff of crumbs
       const b = c.pos(th.sec, th.d, th.lane * LANE_W);
-      if (th.kind === "balloon") { this.puff(b.x, 0.25, b.z, "#5fc8ff"); this.puff(b.x, 0.6, b.z, "#ffffff"); }
-      else this.puff(b.x, 0.2, b.z, "#e8c27a");
+      if (th.kind === "balloon") { this.puff(b.x, b.y + 0.25, b.z, "#5fc8ff"); this.puff(b.x, b.y + 0.6, b.z, "#ffffff"); }
+      else this.puff(b.x, b.y + 0.2, b.z, "#e8c27a");
       this.scene.remove(m.ball, m.ring);
       this.throwMeshes.delete(th);
     }
@@ -1794,7 +1825,7 @@ export class World {
   /** Screen position of a runner's head, for its name tag. */
   project(r: Runner, w: number, h: number): [number, number, boolean] {
     const p = drawPos(this.race, r);
-    const v = new THREE.Vector3(p.x, 2.5 + r.y, p.z).project(this.camera);
+    const v = new THREE.Vector3(p.x, p.y + 2.5 + r.y, p.z).project(this.camera);
     return [((v.x + 1) / 2) * w, ((1 - v.y) / 2) * h, v.z < 1 && v.z > -1];
   }
   dispose() {
@@ -1990,7 +2021,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       if (falling && !climbing) { fallV -= 22 * dt; fallY += fallV * dt; }
       else if (climbing) { const q = (fallT - 1.35) / 0.65; fallY = 4.5 * (1 - q) * (1 - q); }
       else fallY = r.y;
-      root.position.set(p.x, fallY - (r.trapped > 0 && r.trapKind === "hatch" ? 0.95 : 0), p.z);
+      root.position.set(p.x, p.y + fallY - (r.trapped > 0 && r.trapKind === "hatch" ? 0.95 : 0), p.z);
       let dy = p.yaw - yaw;
       while (dy > Math.PI) dy -= Math.PI * 2;
       while (dy < -Math.PI) dy += Math.PI * 2;
@@ -2178,7 +2209,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       trail.visible = r.boost > 0 && !falling;
       if (trail.visible) trail.children.forEach((c, i) => { (c as THREE.Mesh).scale.y = 0.7 + Math.abs(Math.sin(W.t * 20 + i)) * 0.6; });
       goo.visible = r.stuck > 0;
-      if (k === "float" && r.anim && puffed !== r.anim.t) { puffed = r.anim.t; W.puff(p.x, fallY - 0.2, p.z, "#ff7aa8"); W.puff(p.x, fallY + 0.4, p.z, "#ffffff"); }
+      if (k === "float" && r.anim && puffed !== r.anim.t) { puffed = r.anim.t; W.puff(p.x, p.y + fallY - 0.2, p.z, "#ff7aa8"); W.puff(p.x, p.y + fallY + 0.4, p.z, "#ffffff"); }
       // ragdoll kicks when something hits the body
       if (r.anim && kicked !== r.anim.t && ["down", "bumped", "shoved", "fall", "grabbed", "launch", "slip"].includes(r.anim.k)) {
         kicked = r.anim.t;
@@ -2187,7 +2218,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         Vj.bz += (r.anim.k === "bumped" ? -r.push : r.anim.k === "shoved" ? -(r.anim.side ?? 0) * 1.6 : Math.random() - 0.5) * 12 * hard;
         if (r.anim.k === "shoved") { Vj.byaw -= (r.anim.side ?? 0) * 10; Vj.bx -= r.anim.side ? 0 : 14; }
         Vj.tx += 8 * hard;
-        if (r.anim.k === "launch") W.puff(p.x, fallY + 0.1, p.z, "#c8f53b");
+        if (r.anim.k === "launch") W.puff(p.x, p.y + fallY + 0.1, p.z, "#c8f53b");
       }
       const floppy = falling || r.slip > 0 || (k === "down" && tAnim < (r.anim?.dur ?? 1.2) - GETUP) || (k === "bumped" && tAnim < 0.6) || (k === "shoved" && tAnim < 0.7) || r.grabbedBy >= 0 || r.pushedBy >= 0;
       const running = moving && !floppy && r.y <= 0.05 && !sliding && !r.anim?.k?.match(/push|elbow|lob|throw|shove/);
@@ -2204,7 +2235,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         T.by -= 0.16 * q; T.kL -= 0.7 * q; T.kR -= 0.7 * q; T.lL += 0.35 * q; T.lR += 0.35 * q; T.tx -= 0.2 * q; T.aL += 0.3 * q; T.aR += 0.3 * q;
       }
       // dust kicked up while sliding
-      if (sliding && (dustT -= dt) < 0) { dustT = 0.09; W.puff(p.x + (Math.random() - 0.5) * 0.4, 0.12, p.z + (Math.random() - 0.5) * 0.4, "#cbbba5", true); }
+      if (sliding && (dustT -= dt) < 0) { dustT = 0.09; W.puff(p.x + (Math.random() - 0.5) * 0.4, p.y + 0.12, p.z + (Math.random() - 0.5) * 0.4, "#cbbba5", true); }
       if (!running) { T.fL = -0.15; T.fR = -0.15; }
       runT = running ? runT + dt : 0;
       if (running) for (const key of Object.keys(J) as (keyof typeof J)[]) {

@@ -37,7 +37,7 @@ export const palletX = (ob: { d: number }, t: number) => Math.sin(t * 1.15 + ob.
  *  direction (cos = toward the middle of the roof, sin = along it). */
 export const boardAngle = (ob: { d: number }, t: number) => t * 1.25 + ob.d * 0.8;
 export const boardBlocks = (ob: { d: number }, t: number) => Math.cos(boardAngle(ob, t)) > 0.68;
-export type Ob = { kind: ObKind; d: number; lane: number; len?: number; plank?: boolean; taken?: boolean[]; skin?: number; item?: Power; /** rolling drums: which roll last hit each runner */ hitRoll?: Record<number, number> };
+export type Ob = { kind: ObKind; d: number; lane: number; len?: number; plank?: boolean; /** gap: how much higher (+) or lower (−) the roof after it is */ rise?: number; taken?: boolean[]; skin?: number; item?: Power; /** rolling drums: which roll last hit each runner */ hitRoll?: Record<number, number> };
 /** A floor tile on a shortcut: some crumble a moment after someone steps on them (which ones changes every run). */
 export type Tile = { d: number; crumble: boolean; state: 0 | 1 | 2; at: number };
 /** Seconds before a fallen tile slides back into place. */
@@ -58,6 +58,8 @@ export type Section = {
   forkB?: number;
   /** Which side the shortcut branches off to (−1 left, +1 right); the safe roof bends the other way. */
   forkSide?: -1 | 1;
+  /** Roof height at the start of the section (m); it changes only across gaps (each gap's `rise`). */
+  y0?: number;
   tiles?: Tile[];
 };
 
@@ -75,6 +77,24 @@ export type Hazard = { kind: "goo" | "ice" | "crumbs" | "puddle"; sec: number; d
 /** How far the two branches of a fork bend apart (m): the shortcut out to its side, the safe roof the other way.
  *  (Named for the original left-hand fork; right-hand forks mirror it.) */
 export const FORK_LEFT = 4.6, FORK_RIGHT = 1.7;
+/** Roof height at distance d into a section (the corner square keeps the end height). Inside a gap this is the
+ *  roof before it. */
+export function roofY(s: { y0?: number; obs: Ob[] }, d: number) {
+  let y = s.y0 ?? 0;
+  for (const o of s.obs) if (o.kind === "gap" && o.rise && d >= o.d + (o.len ?? 4)) y += o.rise;
+  return y;
+}
+/** What a runner stands on at d in lane `lane`: the roof, a plank sloping across a gap, or (over a gap) the lower
+ *  of the two roofs, which is what you fall toward. */
+export function groundY(s: { y0?: number; obs: Ob[] }, d: number, lane: number) {
+  for (const o of s.obs) {
+    if (o.kind !== "gap" || d < o.d || d >= o.d + (o.len ?? 4)) continue;
+    const a = roofY(s, o.d), b = a + (o.rise ?? 0);
+    if (o.plank && lane === o.skin) return a + (b - a) * ((d - o.d) / (o.len ?? 4));
+    return Math.min(a, b);
+  }
+  return roofY(s, d);
+}
 /** The shortcut's lane in a fork section (−1 or +1). */
 export const shortLane = (s: { forkSide?: -1 | 1 }) => s.forkSide ?? -1;
 /** Sideways bend of a fork branch at distance d (0 outside the fork); `short` = the shortcut branch. */
@@ -211,7 +231,7 @@ export class Course {
     let turn: "L" | "R" = r() < 0.5 ? "L" : "R";
     if (last2 === "LL") turn = "R";
     if (last2 === "RR") turn = "L";
-    const sec: Section = { i, x, z, h, len, turn, start, obs: [] };
+    const sec: Section = { i, x, z, h, len, turn, start, obs: [], y0: prev ? roofY(prev, prev.len + CORNER) : 0 };
     const fork = i > 0 && i % 2 === 1;
     if (fork) {
       sec.forkA = 26;
@@ -257,7 +277,13 @@ export class Course {
     const coins = (ls: number[]) => ls.forEach((l, j) => j < 1 && [0, 1.6, 3.2].forEach((o) => sec.obs.push({ kind: "coin", d: d - 6 + o, lane: l })));
     if (!forkRoof && !noGap && k < 0.11 && sec.i > 0) {
       const plank = pick();
-      sec.obs.push({ kind: "gap", d, lane: 0, len: 4.2, plank: true, skin: plank });
+      // the next building is higher or lower: roofs alternate up and down, 1–4 m (small steps and big drops mixed),
+      // never drifting more than 4.5 m from the start. Taken from a hash of the spot, not the random stream.
+      const cur = roofY(sec, d), hsh = Math.abs(Math.sin(sec.i * 12.9898 + d * 78.233) * 43758.5453) % 1;
+      const mag = hsh < 0.5 ? 1 + hsh * 2 : 2.5 + (hsh - 0.5) * 3;
+      const up = cur > 0.3 ? false : cur < -0.3 ? true : (sec.i + Math.floor(d)) % 2 === 0;
+      const rise = Math.max(-4.5 - cur, Math.min(4.5 - cur, up ? mag : -mag));
+      sec.obs.push({ kind: "gap", d, lane: 0, len: 4.2 + Math.abs(rise) * 0.6, plank: true, skin: plank, rise });
       coins([plank]);
       return;
     }
@@ -328,7 +354,11 @@ export class Course {
   }
   /** World position of a point on the course: section, distance into it (corner included) and lane offset.
    *  Through the corner square the path is a quarter circle, so turns are smooth. */
-  pos(secI: number, d: number, x: number, straight = false): { x: number; z: number; yaw: number } {
+  pos(secI: number, d: number, x: number, straight = false): { x: number; z: number; yaw: number; y: number } {
+    const s = this.sections[secI];
+    return { ...this.pos2(secI, d, x, straight), y: groundY(s, Math.min(d, s.len + CORNER), Math.max(-1, Math.min(1, Math.round(x / LANE_W)))) };
+  }
+  private pos2(secI: number, d: number, x: number, straight = false): { x: number; z: number; yaw: number } {
     const s = this.sections[secI];
     const [dx, dz] = DIR[s.h], [rx, rz] = RIGHT[s.h];
     const yaw0 = headingYaw(s.h);
@@ -870,8 +900,21 @@ export class Race {
       if (r.y === 0) { r.vy = 0; r.jumps = 0; }
     }
     const before = r.d;
+    const gb = groundY(this.course.sections[r.sec], r.d, r.lane);
     r.d += r.speed * dt;
     const s = this.course.sections[r.sec];
+    // the roof under you changed height: step up a plank, drop off a higher roof (you're in the air and fall),
+    // or run into the face of a higher building (you fall down the gap)
+    {
+      const ga = groundY(s, r.d, r.lane), ny = r.y + (gb - ga);
+      if (ny < 0) {
+        if (ny < -0.6) {
+          const g = s.obs.find((o) => o.kind === "gap" && before < o.d + (o.len ?? 4) + 0.5 && r.d >= o.d + (o.len ?? 4) - 0.5);
+          if (r.shield > 0) { r.shield = 0; r.y = 0; r.vy = 6; }
+          else { r.speed *= 0.5; this.dropOff(r, "hit the wall", g ? g.d + (g.len ?? 4) + 0.5 : r.d); return; }
+        } else r.y = 0;
+      } else r.y = ny;
+    }
     this.course.ensure(this.S(r));
     // goo and ice patches dropped by other runners
     for (const h of this.hazards) {
@@ -914,7 +957,7 @@ export class Race {
     // obstacles crossed this step
     for (const ob of s.obs) {
       if (ob.kind === "gap") {
-        if (r.d > ob.d && before < ob.d + (ob.len ?? 4) && r.y < 0.25 && !(ob.plank && r.lane === ob.skin)) {
+        if (r.d > ob.d && r.d < ob.d + (ob.len ?? 4) && r.y < 0.25 && !(ob.plank && r.lane === ob.skin)) {
           if (r.shield > 0) { r.shield = 0; r.vy = 8; continue; }
           this.dropOff(r, "fell down the gap", ob.d + (ob.len ?? 4) + 0.5);
           return;
@@ -1119,6 +1162,10 @@ export class Race {
       if (o.kind === "gap") {
         if (o.plank && o.skin === r.lane) continue;
         const dist = o.d - r.d;
+        // a step up too high to jump: get onto the plank
+        if ((o.rise ?? 0) > 0.9 && o.plank && o.skin !== undefined) {
+          if (r.skill > 0.25 || this.rnd() < 0.5) { if (o.skin < r.lane) this.left(r); else this.right(r); continue; }
+        }
         if (dist < 2.2 + r.speed * 0.06 && this.rnd() < 0.6 + r.skill * 0.4) this.jump(r);
         continue;
       }
