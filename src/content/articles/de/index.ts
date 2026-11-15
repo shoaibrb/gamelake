@@ -4,6 +4,9 @@ import t_mau_mau_rules from "./mau-mau-rules";
 import t_how_to_drift from "./how-to-drift";
 import t_what_is_drifting from "./what-is-drifting";
 import t_best_drift_cars from "./best-drift-cars";
+import t_ragdoll_fight_tips from "./ragdoll-fight-tips";
+import t_what_is_a_parry from "./what-is-a-parry";
+import t_what_is_ragdoll_physics from "./what-is-ragdoll-physics";
 import t_how_to_play_burraco from "./how-to-play-burraco";
 import t_burraco_rules from "./burraco-rules";
 import t_burraco_scoring from "./burraco-scoring";
@@ -415,6 +418,9 @@ export const translations: TranslatedArticle[] = [
   t_how_to_drift,
   t_what_is_drifting,
   t_best_drift_cars,
+  t_ragdoll_fight_tips,
+  t_what_is_a_parry,
+  t_what_is_ragdoll_physics,
   t_mau_mau_rules,
   t_mini_golf_obstacles,
 ];

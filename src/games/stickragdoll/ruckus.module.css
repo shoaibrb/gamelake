@@ -1048,7 +1048,7 @@
   position: static;
   transform: none;
   margin: 8px auto 0;
-  color: var(--ink-2, rgba(0, 0, 0, 0.65));
+  color: var(--ink-muted);
 }
 /* touch controls over a big field (tablets) */
 .pads {
@@ -1072,6 +1072,18 @@
 @container (orientation: portrait) {
   .field .deck {
     height: 42%;
+    padding-left: max(10px, env(safe-area-inset-left));
+    padding-right: max(10px, env(safe-area-inset-right));
+  }
+  /* narrow fields (a phone held upright, not in full screen): everything scales with the field's width */
+  .field .deck .joy {
+    width: min(120px, 30cqw);
+    height: min(120px, 30cqw);
+  }
+  .field .deckRight {
+    grid-template-columns: repeat(3, min(62px, 17cqw));
+    grid-auto-rows: min(58px, 15cqw);
+    gap: 10px min(8px, 2cqw);
   }
   .field .pickBody {
     flex-direction: column;

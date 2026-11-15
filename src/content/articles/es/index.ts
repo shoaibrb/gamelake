@@ -4,6 +4,9 @@ import t_crazy_eights_rules from "./crazy-eights-rules";
 import t_how_to_drift from "./how-to-drift";
 import t_what_is_drifting from "./what-is-drifting";
 import t_best_drift_cars from "./best-drift-cars";
+import t_ragdoll_fight_tips from "./ragdoll-fight-tips";
+import t_what_is_a_parry from "./what-is-a-parry";
+import t_what_is_ragdoll_physics from "./what-is-ragdoll-physics";
 import t_missionaries_and_cannibals_solution from "./missionaries-and-cannibals-solution";
 import t_card_games_for_couples from "./card-games-for-couples";
 import t_how_to_play_shut_the_box from "./how-to-play-shut-the-box";
@@ -416,6 +419,9 @@ export const translations: TranslatedArticle[] = [
   t_how_to_drift,
   t_what_is_drifting,
   t_best_drift_cars,
+  t_ragdoll_fight_tips,
+  t_what_is_a_parry,
+  t_what_is_ragdoll_physics,
   t_crazy_eights_rules,
   t_mini_golf_obstacles,
 ];
