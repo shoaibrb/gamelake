@@ -19,10 +19,11 @@ import {
   type TableView,
 } from "./tableProtocol";
 import type { TableApi } from "./useTable";
+import { takePlayLink } from "./playLink";
 import o from "./online.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
 import { FRAME_LOOK, parseFlair } from "@/lib/rewards";
-import { nameClass } from "@/components/Flair";
+import { FramedAvatar, nameClass } from "@/components/Flair";
 import { rewardsStrings, titleName } from "@/lib/rewardsStrings";
 import { retentionStrings } from "@/lib/retentionStrings";
 import { useOnline } from "@/lib/offline";
@@ -176,6 +177,19 @@ export function OnlineOverlay({
   const realOnly = peopleOnly || realOnlySaved;
   const netOnline = useOnline();
   const { phase, problem, view } = table;
+  // opened from Together (?play=match / invite): start that step at once
+  useEffect(() => {
+    if (phase !== "idle" || table.available !== true) return;
+    const link = takePlayLink();
+    if (!link) return;
+    if (link.kind === "match" && !meta.friendsOnly) void table.quickMatch(realOnly);
+    else if (link.kind === "invite") {
+      if (link.seats && sizesOf(game).includes(link.seats)) setSize(link.seats);
+      if (meta.seats.max > meta.seats.min || (!!meta.options && Object.keys(meta.options).length > 0)) setPicking(true);
+      else void table.invite();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, table.available]);
   if (phase === "live") return null;
   if (!netOnline && phase === "idle")
     return (
@@ -575,9 +589,20 @@ export function OnlineBar({
     const title = fl && fl.title !== "none" ? titleName(locale, fl.title, achNames) : "";
     const active = showTurn && v.status === "playing" && v.turn === i;
     const right = two && i !== v.you;
+    const gone = p && !p.here && !p.bot ? o.gone : "";
+    // people show their avatar in their frame, with their piece colour as a dot; Hops and empty seats the plain disc
+    const face =
+      fl && p ? (
+        <span className={`${o.face} ${gone}`} aria-hidden="true">
+          <FramedAvatar name={p.name} frame={fl.frame} avatar={fl.avatar} size="sm" />
+          <i className={o.faceDot} style={{ background: colors[i % colors.length] }} />
+        </span>
+      ) : (
+        <span className={`${o.disc} ${gone}`} style={{ background: colors[i % colors.length], ...ring }} aria-hidden="true" />
+      );
     return (
       <div key={i} className={`${o.player} ${right ? o.right : ""} ${active ? o.active : ""}`}>
-        {!right && <span className={`${o.disc} ${p && !p.here && !p.bot ? o.gone : ""}`} style={{ background: colors[i % colors.length], ...ring }} aria-hidden="true" />}
+        {!right && face}
         {right && active && left !== null && <span className={`${o.clock} ${left <= 10 ? o.hurry : ""}`}>{t.secs(left)}</span>}
         <span className={o.who}>
           <span className={o.nameLine}>
@@ -591,7 +616,7 @@ export function OnlineBar({
         </span>
         {!right && active && left !== null && <span className={`${o.clock} ${left <= 10 ? o.hurry : ""}`}>{t.secs(left)}</span>}
         {two && !right && null}
-        {right && <span className={`${o.disc} ${p && !p.here && !p.bot ? o.gone : ""}`} style={{ background: colors[i % colors.length], ...ring }} aria-hidden="true" />}
+        {right && face}
         {!two && <span className={o.chipScore}>{v.score[i]}</span>}
       </div>
     );

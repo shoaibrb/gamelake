@@ -302,7 +302,7 @@ export class Table extends DurableObject<Env> {
       s.seats[seat] = {
         uid,
         name: (req.headers.get("x-name") ?? "Player").slice(0, 24),
-        hat: (req.headers.get("x-hat") ?? "none").slice(0, 24),
+        hat: (req.headers.get("x-hat") ?? "none").slice(0, 64),
         level: Number(req.headers.get("x-level")) || 1,
         awaySince: null,
       };

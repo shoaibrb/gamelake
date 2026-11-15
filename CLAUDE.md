@@ -320,9 +320,19 @@ so check that on the live site); phone swipe rows keep the 16 px page padding (`
 Own-frame games (Minesweeper, Sudoku, Word Search: `data-gl-frame`, `useFullFit`, sharing `minesweeper.module.css`) are centred
 below their top row in upright full screen (portrait rule in `globals.css`). Minesweeper: Dig/Flag are icon buttons
 (`.iconSwitch`) and there is no New game button (Play again or a mode starts a board).
-Phone tab bar (`TabBar.tsx`, 14 Nov 2026): Home / Daily / Leaderboard / Me. Browse went (it was only home's #new). The approved
-plan is Home / Together / Leaderboard / Me: Together replaces Daily once its page is mocked up and approved. The Daily hub page and
-its URLs stay (SEO, push reminders) and stay reachable from Me's Today strip.
+Phone tab bar (`TabBar.tsx`): Home / Together / Leaderboard / Me (Together replaced Daily on 16 Nov 2026, Shoaib approved the
+mockup). The Daily hub page and its URLs stay (SEO, push reminders) and stay reachable from Me's Today strip.
+
+## Together (16 Nov 2026)
+`/together/` (`Together.tsx`, `TogetherView.tsx`, strings `togetherStrings.ts`, noindex like Me): the friend-code box (also still on
+Home), Invite friends (a sheet of every online game → the game's invite step) and Same device (home with `?local=1`), Play again
+(the browser's recent tables with people, `recentTables.ts` → `gl-tables`, written by `useTable` from live views; Rematch / Invite
+again open the invite step with the same seat count), People looking now (games with someone waiting in quick match: D1 `looking`,
+written by `/rt/match` and `/rt/cancel`, read by `GET /rt/looking?locale=`; hidden when nobody waits) and every online game.
+Links into a game use `?play=online|match|invite[&seats=n]` (`playLink.ts`): GameShell switches to Online once that mode appears,
+the online card starts the step, the How to play card stays closed. Games with their own frame just open.
+Online seats show each person's avatar in their frame with their piece colour as a dot (`.face` in online.module.css); the turn clock
+sits on the chip's top edge. The table keeps flair codes up to 64 characters (`x-hat`; 24 cut "frame~title~avatar").
 
 ## Me and Leaderboard (Nov 14 2026)
 Me (`/me/`, `MyGames.tsx`, heading "Your games"): hello + streak week + dailies left, the Today strip, Jump back in (`gl-recent`

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
-import { dailyHubPath, dailySegment } from "@/lib/dailyRoute";
 import s from "./site.module.css";
 
 /** Phone-only bottom navigation, like a native app's tab bar. */
@@ -39,13 +38,15 @@ export function TabBar({ locale }: { locale: Locale }) {
       icon: <path d="M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4 Z" />,
     },
     {
-      href: dailyHubPath(locale),
-      label: t.tabs.daily,
-      active: path.replace(/\/$/, "").endsWith(`/${dailySegment[locale]}`),
+      href: localePath(locale, "together/"),
+      label: t.tabs.together,
+      active: path.replace(/\/$/, "").endsWith("/together"),
       icon: (
         <>
-          <rect x="4" y="5" width="16" height="15" rx="3" />
-          <path d="M8 3 V7 M16 3 V7 M4 10 H20" />
+          <circle cx="9" cy="8.5" r="3.2" />
+          <path d="M3 19.5c.8-3.2 3.1-5 6-5s5.2 1.8 6 5" />
+          <circle cx="16.5" cy="9" r="2.6" />
+          <path d="M15.6 14.6c2.6-.3 4.6 1.3 5.4 4.4" />
         </>
       ),
     },

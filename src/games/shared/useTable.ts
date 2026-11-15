@@ -13,6 +13,7 @@ import {
   type TableOptions,
   type TableView,
 } from "./tableProtocol";
+import { noteTable } from "./recentTables";
 
 /**
  * idle: not at a table · searching: asking the lobby · waiting: seated, nobody opposite yet
@@ -160,6 +161,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
         if (m.t === "state") {
           skew.current = Date.now() - m.view.now;
           setView(m.view);
+          if (m.view.status !== "waiting") noteTable(m.view);
           if (m.view.status !== "waiting") {
             stopWaitTimer();
             setPhase("live");

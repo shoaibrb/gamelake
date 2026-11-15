@@ -13,7 +13,7 @@
  *   GET  /rt/table/<code>  (WebSocket, subprotocols "gl" + session token)
  */
 import type { Lobby, Table } from "../../tables/src/index";
-import { checkOptions, isTableGame, metaOf, newCode, validCode, type TableGame } from "../../src/games/shared/tableProtocol";
+import { checkOptions, isTableGame, metaOf, newCode, validCode, LONG_WAIT_S, WAIT_FOR_PLAYER_S, type TableGame } from "../../src/games/shared/tableProtocol";
 
 interface Env {
   DB?: D1Database;
@@ -52,6 +52,17 @@ async function me(db: D1Database, token: string | null): Promise<Me | null> {
 
 /** Quick match pairs players by game; a crossword race also needs the same language. */
 const lobbyName = (game: TableGame, locale: string) => (metaOf(game).byLocale ? `${game}:${locale}` : game);
+
+/** Who is waiting in a quick-match lobby right now (Together › People looking now). One row per lobby. */
+const LOOKING_SCHEMA = `CREATE TABLE IF NOT EXISTS looking (lobby TEXT PRIMARY KEY, game TEXT NOT NULL, locale TEXT NOT NULL, until INTEGER NOT NULL)`;
+let lookingReady = false;
+async function looking(db: D1Database) {
+  if (!lookingReady) {
+    await db.prepare(LOOKING_SCHEMA).run();
+    lookingReady = true;
+  }
+  return db;
+}
 
 export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
   const url = new URL(req.url);
@@ -93,6 +104,18 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     const stub = hints.includes(hint) ? env.TABLE.get(id, { locationHint: hint as DurableObjectLocationHint }) : env.TABLE.get(id);
     const r = await stub.fetch("https://table/where");
     return json(await r.json());
+  }
+
+  // games with someone waiting in quick match now; a crossword-style race only in the page's language
+  if (path === "looking" && req.method === "GET") {
+    const loc = url.searchParams.get("locale") ?? "";
+    const db = await looking(env.DB);
+    const rows = await db
+      .prepare("SELECT game, locale FROM looking WHERE until > ?")
+      .bind(Date.now())
+      .all<{ game: string; locale: string }>();
+    const games = [...new Set((rows.results ?? []).filter((r) => isTableGame(r.game) && (!metaOf(r.game).byLocale || r.locale === loc)).map((r) => r.game))];
+    return new Response(JSON.stringify({ games }), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
   }
 
   const info = /^info\/([A-Z0-9]{6})$/.exec(path);
@@ -138,17 +161,36 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     if (metaOf(game).friendsOnly) return json({ error: "friends_only" }, 400);
     // ask first without making a table, so most matches don't create one that's thrown away
     const first = await lobby.fetch("https://lobby/match", { method: "POST", body: JSON.stringify({ uid: user.id }) });
-    if (first.ok) return json(await first.json());
+    if (first.ok) {
+      await (await looking(env.DB)).prepare("DELETE FROM looking WHERE lobby = ?").bind(lobbyName(game, locale)).run().catch(() => null);
+      return json(await first.json());
+    }
     const fresh = await create();
     if (!fresh) return json({ error: "tables_offline" }, 503);
     const r = await lobby.fetch("https://lobby/match", {
       method: "POST",
       body: JSON.stringify({ uid: user.id, fresh, wait: Number(b.wait) || undefined }),
     });
-    return json(await r.json(), r.status);
+    const out = (await r.json()) as { code?: string; host?: boolean };
+    // list the wait on Together while it lasts (the lobby gives up a couple of seconds after `wait`)
+    try {
+      const db = await looking(env.DB);
+      const name = lobbyName(game, locale);
+      if (out.host) {
+        const wait = Math.max(WAIT_FOR_PLAYER_S, Math.min(LONG_WAIT_S, Math.floor(Number(b.wait) || WAIT_FOR_PLAYER_S)));
+        await db
+          .prepare("INSERT INTO looking (lobby, game, locale, until) VALUES (?, ?, ?, ?) ON CONFLICT(lobby) DO UPDATE SET until = excluded.until")
+          .bind(name, game, locale, Date.now() + wait * 1000)
+          .run();
+      } else await db.prepare("DELETE FROM looking WHERE lobby = ?").bind(name).run();
+    } catch {
+      /* the list is only a hint */
+    }
+    return json(out, r.status);
   }
   if (path === "cancel") {
     await lobby.fetch("https://lobby/cancel", { method: "POST", body: JSON.stringify({ code: b.code }) });
+    await (await looking(env.DB)).prepare("DELETE FROM looking WHERE lobby = ?").bind(lobbyName(game, locale)).run().catch(() => null);
     return json({ ok: true });
   }
   return json({ error: "not_found" }, 404);

@@ -1,5 +1,6 @@
 "use client";
 
+import { peekPlayLink } from "./playLink";
 import {
   createContext,
   useCallback,
@@ -141,7 +142,8 @@ export function CoachHelp({
     setMounted(true);
     if (!key) return;
     try {
-      if (!localStorage.getItem(key)) setOpen(true);
+      // a Together link (?play=…) goes straight to the online card
+      if (!localStorage.getItem(key) && !peekPlayLink()) setOpen(true);
     } catch {
       /* storage unavailable */
     }
