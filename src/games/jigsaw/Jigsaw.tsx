@@ -179,7 +179,9 @@ export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolea
     if (!tb || !w) return;
     const phone = w < 560;
     // leave room for the site bar, the mode buttons, Hops and the buttons under the lake
-    const maxH = Math.max(phone ? 360 : 420, avail - (phone ? 385 : 250));
+    // (a phone in full screen only keeps the shell's bar, Hops' line and the buttons under the table)
+    const full = document.documentElement.classList.contains("gl-full");
+    const maxH = Math.max(phone ? 360 : 420, avail - (phone ? (full ? 250 : 385) : 250));
     tb.resize(w, maxH, phone);
   }, []);
 

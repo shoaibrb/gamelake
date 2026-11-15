@@ -245,12 +245,12 @@ export class Table {
     if (!this.p) return;
     const { cols, rows } = this.p.cut;
     const ra = (this.p.aspect * rows) / cols; // cell width / height
-    // pieces wait in the tray at a handy size (big enough to grab), whatever the board's scale
-    const trayPiece = phone ? 76 : 92;
     const fit = (ch: number, side: boolean, want: number) => {
       const cw = ch * ra;
       const k = Math.min(cw, ch);
       const m = TAB * k;
+      // pieces wait in the tray at a handy size (big enough to grab); a tray beside a big board grows with it
+      const trayPiece = phone ? 80 : !side ? 92 : Math.min(120, Math.max(92, 0.55 * (Math.max(cw, ch) + 2 * m)));
       const ts = Math.min(1, trayPiece / Math.max(cw + 2 * m, ch + 2 * m));
       const slotW = (cw + 2 * m) * ts + GAP;
       const slotH = (ch + 2 * m) * ts + GAP;
@@ -259,7 +259,8 @@ export class Table {
       if (!side) {
         const lines = want;
         const H = bh + 2 * m + 10 + lines * slotH + 2 * TRAY_PAD;
-        const ok = bw + 2 * m + 8 <= W && H <= Hmax;
+        // the board's outer edges are flat, so it may run almost to the sides (tabs only stick out inside)
+        const ok = bw + 8 <= W && H <= Hmax;
         return { ok, H, lines, slotW, slotH, bw, bh, m, cw, ts };
       }
       const trayW = W - bw - 2 * m - 24;
@@ -270,7 +271,8 @@ export class Table {
     };
     const best = (side: boolean, want: number) => {
       let lo = 8;
-      let hi = 150;
+      // no fixed cap: on a big screen (or full screen) the board takes all the room it's given
+      let hi = 1200;
       if (!fit(lo, side, want).ok) return 0;
       for (let k = 0; k < 24; k++) {
         const mid = (lo + hi) / 2;

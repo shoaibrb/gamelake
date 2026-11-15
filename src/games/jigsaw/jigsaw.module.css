@@ -103,8 +103,11 @@
 }
 
 @media (max-width: 640px) {
+  /* every pixel counts on a phone: run into the frame's own padding */
   .wrap {
     padding: 4px 0 2px;
+    margin-inline: -6px;
+    width: calc(100% + 12px);
   }
   .controls {
     gap: 6px;
