@@ -25,20 +25,3 @@
   min-height: 0;
   border-radius: 10px;
 }
-.badge {
-  display: inline-block;
-  vertical-align: middle;
-  margin-left: 10px;
-  padding: 4px 10px 3px;
-  border-radius: 999px;
-  background: #ff8a3d;
-  color: #1a1205;
-  font-family: system-ui, sans-serif;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  line-height: 1.2;
-  position: relative;
-  top: -4px;
-}

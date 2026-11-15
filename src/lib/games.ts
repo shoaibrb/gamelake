@@ -4,6 +4,7 @@ import { coupleGames, coupleIds } from "./coupleGames";
 export type GameArt =
   | "drift"
   | "stickragdoll"
+  | "rooftop"
   | "tabletennis"
   | "crossword"
   | "sudoku"
@@ -103,7 +104,9 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "minigolf",
   "tabletennis",
   "drift",
+  "rooftop",
   "stickragdoll",
+  "rooftop",
   "brickbreaker",
   "pinball",
   "whackamole",
@@ -202,6 +205,12 @@ export type Game = {
   embeddable?: boolean;
   /** Contributed games: the maker's name and link, shown on the game page and in the About page credits. */
   credit?: { name: string; url?: string };
+  /** Still being play-tested: a "Playtest" badge on its card and page title (strings in `playtestLabel`). */
+  playtest?: true;
+};
+
+export const playtestLabel: Record<Locale, string> = {
+  en: "Playtest", es: "En pruebas", pt: "Em teste", tr: "Test", fr: "En test", de: "Testphase", it: "In prova", pl: "Testy",
 };
 
 /**
@@ -1018,6 +1027,25 @@ export const games: Game[] = [
       de: "Drifte über vier 3D-Strecken, von Neon-Nächten bis Schnee, und schlag sieben Gegner.",
       it: "Fai drift su quattro circuiti 3D, dalle notti al neon alla neve, e batti sette rivali.",
       pl: "Driftuj na czterech torach 3D, od neonowych nocy po śnieg, i pokonaj siedmiu rywali.",
+    },
+  },
+  {
+    id: "rooftop",
+    art: "rooftop",
+    category: "arcade",
+    playtest: true,
+    embeddable: false,
+    name: { en: "Rooftop Scramble", es: "Rooftop Scramble", pt: "Rooftop Scramble", tr: "Rooftop Scramble", fr: "Rooftop Scramble", de: "Rooftop Scramble", it: "Rooftop Scramble", pl: "Rooftop Scramble" },
+    slug: { en: "rooftop-scramble", es: "rooftop-scramble", pt: "rooftop-scramble", tr: "rooftop-scramble", fr: "rooftop-scramble", de: "rooftop-scramble", it: "rooftop-scramble", pl: "rooftop-scramble" },
+    blurb: {
+      en: "Race across the rooftops with up to 8 friends and stay ahead of the pigeon flock.",
+      es: "Corre por los tejados con hasta 8 amigos y escapa de la bandada de palomas.",
+      pt: "Corra pelos telhados com até 8 amigos e fuja do bando de pombos.",
+      tr: "8 arkadaşınla çatılarda yarış ve güvercin sürüsünden kaç.",
+      fr: "Cours sur les toits avec jusqu'à 8 amis et garde une longueur d'avance sur les pigeons.",
+      de: "Renn mit bis zu 8 Freunden über die Dächer und bleib vor dem Taubenschwarm.",
+      it: "Corri sui tetti con fino a 8 amici e resta davanti allo stormo di piccioni.",
+      pl: "Ścigaj się po dachach z maksymalnie 8 znajomymi i uciekaj przed stadem gołębi.",
     },
   },
   {
