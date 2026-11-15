@@ -1115,13 +1115,15 @@ export function optionText(t: OnlineStrings, key: string, value: string): { pill
   if (key === "course") return { pill: t.opt.course.names[value] ?? value, about: "" };
   if (key === "circuit") return { pill: t.opt.circuit.names[value] ?? value, about: "" };
   if (key === "rules") return { pill: t.opt.rules.names[value] ?? value, about: "" };
+  if (key === "stage") return { pill: t.opt.stage.names[value] ?? value, about: "" };
+  if (key === "weapons") return { pill: t.opt.weapons.names[value] ?? value, about: "" };
   if (key === "laps") return { pill: value, about: t.opt.laps.about(Number(value)) };
   if (key === "secs") return { pill: `${value}s`, about: t.opt.secs.about(Number(value)) };
   return { pill: value, about: "" };
 }
 /** An option's name ("Time", "Words"). */
 export const optionLabel = (t: OnlineStrings, key: string) =>
-  key === "tc" ? t.opt.tc.label : key === "words" ? t.opt.words.label : key === "points" ? t.opt.points.label : key === "pack" ? t.opt.pack.label : key === "rounds" ? t.opt.rounds.label : key === "holes" ? t.opt.holes.label : key === "course" ? t.opt.course.label : key === "circuit" ? t.opt.circuit.label : key === "rules" ? t.opt.rules.label : key === "laps" ? t.opt.laps.label : key === "secs" ? t.opt.secs.label : key;
+  key === "tc" ? t.opt.tc.label : key === "words" ? t.opt.words.label : key === "points" ? t.opt.points.label : key === "pack" ? t.opt.pack.label : key === "rounds" ? t.opt.rounds.label : key === "holes" ? t.opt.holes.label : key === "course" ? t.opt.course.label : key === "circuit" ? t.opt.circuit.label : key === "rules" ? t.opt.rules.label : key === "stage" ? t.opt.stage.label : key === "weapons" ? t.opt.weapons.label : key === "laps" ? t.opt.laps.label : key === "secs" ? t.opt.secs.label : key;
 
 export function fmtTime(ms: number): string {
   const s = Math.max(0, Math.round(ms / 1000));
