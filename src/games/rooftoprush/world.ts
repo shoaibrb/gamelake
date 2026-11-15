@@ -524,7 +524,6 @@ export class World {
   private camSide = 0;
   private camSideV = 0;
   private camSideFor = -1;
-  private camRoll = 0;
   private camDip = 0;
   private camWasAir = false;
   private camSlide = 0;
@@ -1717,7 +1716,7 @@ export class World {
     // the camera sits half way between the middle of the roof and the runner; on a fork's left branch that point
     // must still be on the left branch (half of x would land on the right branch's side of the split)
     const onLeft = c.sections[follow.sec].forkA !== undefined && race.onShort(follow) && race.inForkGirder(follow);
-    // sideways the camera follows most of the way (85%), a beat behind; it banks a little into the move
+    // sideways the camera follows most of the way (85%), a beat behind, staying level
     const sideTarget = onLeft ? follow.x : follow.x * 0.85;
     if (this.camSideFor !== follow.id) { this.camSideFor = follow.id; this.camSide = sideTarget; this.camSideV = 0; }
     const prevSide = this.camSide;
@@ -1758,26 +1757,23 @@ export class World {
       lookX += sideX; lookZ += sideZ;
     }
     // a closer, lower chase camera (the ground rushes by, so speed reads), riding the jump arc, dipping on landing
-    // and low in a slide, with a light bob in step with the run
+    // and low in a slide
     const grounded = follow.y <= 0.001 && follow.fall <= 0;
     if (this.camWasAir && grounded) this.camDip = 0.32;
     this.camWasAir = follow.y > 0.05;
     this.camDip *= Math.exp(-7 * dt);
     this.camSlide += ((follow.slide > 0 && grounded ? 1 : 0) - this.camSlide) * ease(10);
-    const bob = grounded && follow.slide <= 0 ? Math.sin(follow.d * 1.3) * 0.035 * Math.min(1, follow.speed / 9) : 0;
-    const back = 5.8 + this.forkView * 3, up = 4.6 + follow.y * 0.55 - this.camDip - this.camSlide * 0.55 + bob + this.forkView * 4.2;
+    const back = 5.8 + this.forkView * 3, up = 4.6 + follow.y * 0.55 - this.camDip - this.camSlide * 0.55 + this.forkView * 4.2;
     const target = caughtView ? new THREE.Vector3(p.x + fx * 6.5 - fz * 2, this.camY + 5.6, p.z + fz * 6.5 + fx * 2) : new THREE.Vector3(p.x - fx * back + sideX * 0.2, this.camY + up, p.z - fz * back + sideZ * 0.2);
     // the look point glides too (it used to snap with every sideways move while the camera eased)
     const look = caughtView ? this.tmpV.set(p.x - fx * 1.5, this.camY + 0.8, p.z - fz * 1.5) : this.tmpV.set(lookX - fx, this.camY + 0.7 + follow.y * 0.3 - this.camSlide * 0.25, lookZ - fz);
     if (this.camPos.lengthSq() === 0) { this.camPos.copy(target); this.camLook.copy(look); }
     // tight follow (the sideways ease is already done above), so the runner holds its place on screen
     this.camPos.lerp(target, ease(caughtView ? 3.2 : 14));
-    this.camLook.lerp(look, ease(caughtView ? 4 : 12));
+    this.camLook.lerp(look, ease(caughtView ? 4 : 14)); // same rate as the camera: a lane change slides the view, never turns it
     this.camera.position.copy(this.camPos);
     this.camera.lookAt(this.camLook);
-    // bank into a lane change (a couple of degrees, back to level as it settles)
-    this.camRoll += ((caughtView ? 0 : Math.max(-0.05, Math.min(0.05, -this.camSideV * 0.009))) - this.camRoll) * ease(9);
-    this.camera.rotateZ(this.camRoll);
+    // (no banking and no bob: the horizon always stays level; a tilting view made players motion sick)
     this.camera.aspect = w / h;
     const fast = me.boost > 0 || (race.onShort(me) && race.inForkGirder(me) && !me.out);
     this.fovKick += ((fast ? 8 : 0) - this.fovKick) * ease(4);
