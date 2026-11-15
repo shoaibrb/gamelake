@@ -38,7 +38,7 @@ function PowerIcon({ p }: { p: Power }) {
 type Hud = {
   dist: number; place: number; of: number; coins: number; power: Power | null; target: string | null; targetTrapped: boolean;
   trapped: boolean; wriggle: number; out: boolean; flock: number; board: { name: string; color: string; out: boolean; trapped: boolean; shield: boolean; team: number }[];
-  feed: { text: string; color: string; age: number }[]; throwAt: string | null; incoming: boolean; watching: string | null; reach: string | null; mate: string | null; pushedBy: string | null; counterT: number; grabbing: string | null; grabbedBy: string | null; breakTaps: number; team: number; turn: "L" | "R" | null; ev: string | null; over: boolean; sport: number; t: number; fallen: boolean;
+  feed: { text: string; color: string; age: number }[]; throwAt: string | null; incoming: boolean; watching: string | null; reach: string | null; mate: string | null; pushedBy: string | null; counterT: number; grabbing: string | null; grabbedBy: string | null; breakTaps: number; team: number; turn: "L" | "R" | null; turnSet: boolean; ev: string | null; over: boolean; sport: number; t: number; fallen: boolean;
 };
 
 export default function RooftopRush() {
@@ -103,11 +103,13 @@ export default function RooftopRush() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   /** Do something: at once on your screen; online it also goes to the table. */
+  const hudNow = useRef(false);
   const act = (a: Act) => {
     const r = race.current;
     if (!r) return;
     if (client.current) client.current.act(a);
     else applyAct(r, r.runners[meIx.current], a);
+    hudNow.current = true; // show the turn confirmation (and anything else the move changed) on the next frame
   };
 
   // the runner model loads while the menu is up
@@ -339,8 +341,8 @@ export default function RooftopRush() {
         fpsN++; fpsWorst = Math.max(fpsWorst, dt * 1000);
         if (now - fpsAt > 1000) { fpsEl.current.textContent = `${Math.round((fpsN * 1000) / (now - fpsAt))} fps · worst ${Math.round(fpsWorst)} ms · ${w.pixelRatio().toFixed(2)}×${w.lite ? " · lite" : ""}`; fpsN = 0; fpsWorst = 0; fpsAt = now; }
       }
-      if (now - hudAt > 120) {
-        hudAt = now;
+      if (now - hudAt > 120 || hudNow.current) {
+        hudAt = now; hudNow.current = false;
         const me = r.runners[meIx.current];
         const s0 = r.course.sections[me.sec];
         const tgt = r.giveTarget(me);
@@ -355,7 +357,8 @@ export default function RooftopRush() {
           flock,
           board: [...r.runners].sort((a, b) => a.place - b.place).map((x) => ({ name: x.name, color: x.color, out: x.out, trapped: x.trapped > 0, shield: x.shield > 0, team: x.team })),
           feed: r.feed.filter((f) => r.t - f.t < 3.5 && (!/ bumped /.test(f.text) || f.text.includes("You"))).slice(-3).map((f) => ({ text: f.text.replace(/^You was /, "You were ").replace(/^You is /, "You are "), color: f.color, age: r.t - f.t })),
-          turn: !me.turned && me.d > s0.len - r.turnWindow(me) && me.d < s0.len + 1 ? s0.turn : null,
+          turn: (!me.turned && me.d > s0.len - r.turnWindow(me) && me.d < s0.len + 1) || (me.turned && me.fall <= 0 && me.hold <= 0 && me.d > s0.len - r.turnWindow(me) - 40) ? s0.turn : null,
+          turnSet: me.turned && me.hold <= 0,
           throwAt: me.power && THROWS.includes(me.power) ? r.throwTarget(me, me.power)?.name ?? null : null,
           incoming: r.throws.some((th) => th.by !== meIx.current && th.sec === me.sec && th.lane === me.lane && Math.abs(th.d - (me.d + me.speed * (th.t1 - r.t))) < 2.2),
           watching: me.out && !r.over && r.t - me.outAt > 1.9 ? (r.runners.find((o) => !o.out && me.team >= 0 && o.team === me.team) ?? [...r.runners].filter((o) => !o.out).sort((a, b) => r.S(b) - r.S(a))[0])?.name ?? null : null,
@@ -535,7 +538,7 @@ export default function RooftopRush() {
               <button type="button" onClick={() => setPhase("done")}>Results</button>
             </div>
           )}
-          {hud.turn && !hud.out && <div className={s.turn}>{hud.turn === "L" ? "⬅ Turn left" : "Turn right ➡"}</div>}
+          {hud.turn && !hud.out && <div className={`${s.turn} ${hud.turnSet ? s.turnSet : ""}`}>{hud.turnSet ? (hud.turn === "L" ? "⬅ Turning ✓" : "✓ Turning ➡") : hud.turn === "L" ? "⬅ Turn left" : "Turn right ➡"}</div>}
           {hud.ev && !hud.trapped && !hud.out && <div className={s.ev}>{hud.ev}</div>}
           {hud.trapped && !hud.out && (
             <div className={s.trapBox}>
