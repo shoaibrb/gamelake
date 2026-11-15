@@ -25,7 +25,7 @@ import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import sh from "../shared/shell.module.css";
-import { keyboards, normalizeKey } from "./clues";
+import { keyboards, normalizeKey, xmasClues } from "./clues";
 import {
   dailyPuzzle,
   generate,
@@ -70,7 +70,8 @@ function fromRace(r: RacePuzzle): Puzzle {
 const HINTS = 3;
 const MULT: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 4 };
 const PAR: Record<Difficulty, number> = { easy: 90, medium: 200, hard: 360 };
-const SAVE = "gl-cw-save";
+const SAVE_MAIN = "gl-cw-save";
+const SAVE_XMAS = "gl-cw-save-xmas";
 
 type Save = {
   mode: Mode;
@@ -100,7 +101,10 @@ function store<T>(k: string, v?: T | null): T | null {
   return null;
 }
 
-export function Crossword({ locale }: { locale: Locale }) {
+/** `xmas`: the Christmas Crossword page (Christmas words and clues, own save and bests, no Daily or race). */
+export function Crossword({ locale, xmas = false }: { locale: Locale; xmas?: boolean }) {
+  const SAVE = xmas ? SAVE_XMAS : SAVE_MAIN;
+  const pool = xmas ? xmasClues[locale] : undefined;
   const c = chrome(locale);
   const x = extra.crossword[locale];
   const hop = msStrings[locale].hop;
@@ -174,7 +178,7 @@ export function Crossword({ locale }: { locale: Locale }) {
         say("idle", o.raceIntro);
         return;
       }
-      const p = m === "daily" ? dailyPuzzle(locale) : generate(locale, m);
+      const p = m === "daily" ? dailyPuzzle(locale) : generate(locale, m, Math.random, pool);
       day.current = m === "daily" ? todayKey() : null;
       setMode(m);
       setPuzzle(p);
@@ -202,7 +206,7 @@ export function Crossword({ locale }: { locale: Locale }) {
     const sv = store<Save>(SAVE);
     const deep = takeDailyLink();
     const code = new URLSearchParams(window.location.search).get("table");
-    if (code) {
+    if (code && !xmas) {
       setPuzzle(generate(locale, "medium"));
       begin("race");
       void table.join(code.toUpperCase());
@@ -210,7 +214,7 @@ export function Crossword({ locale }: { locale: Locale }) {
     }
     if (
       sv &&
-      (!deep || sv.mode === "daily") &&
+      (!deep || sv.mode === "daily" || xmas) &&
       sv.locale === locale &&
       (sv.mode !== "daily" || sv.day === todayKey())
     ) {
@@ -223,7 +227,7 @@ export function Crossword({ locale }: { locale: Locale }) {
       setHints(sv.hints);
       setCursor(sv.puzzle.entries[0].cells[0]);
       setDir(sv.puzzle.entries[0].dir);
-    } else begin(deep ? "daily" : "easy");
+    } else begin(deep && !xmas ? "daily" : "easy");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -344,7 +348,7 @@ export function Crossword({ locale }: { locale: Locale }) {
         : revealed.size <= 2 && time <= PAR[diff] * 2
           ? 2
           : 1;
-    const key = `gl-cw-best-${mode === "daily" ? `daily-${todayKey()}` : mode}`;
+    const key = `gl-cw-best-${mode === "daily" ? `daily-${todayKey()}` : xmas ? `xmas-${mode}` : mode}`;
     const prev = store<number>(key);
     const newBest = prev === null || time < prev;
     if (newBest) store(key, time);
@@ -586,8 +590,9 @@ export function Crossword({ locale }: { locale: Locale }) {
     { id: "easy", label: c.easy },
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
-    { id: "daily", label: c.daily, daily: true, done: dailyDone },
-    ...onlineMode(table, embedded, "race", o.race),
+    ...(xmas
+      ? []
+      : [{ id: "daily", label: c.daily, daily: true, done: dailyDone }, ...onlineMode(table, embedded, "race", o.race)]),
   ];
   const hideGrid = race && (counting || table.phase !== "live");
 
@@ -595,6 +600,7 @@ export function Crossword({ locale }: { locale: Locale }) {
     <GameShell
       locale={locale}
       scene="crossword"
+      sceneGame={xmas ? "crossword-christmas" : undefined}
       modes={modes}
       mode={mode}
       onMode={(m) => {
@@ -761,7 +767,7 @@ export function Crossword({ locale }: { locale: Locale }) {
         </div>
       }
     >
-      <div className={s.wrap} style={hideGrid ? { filter: "blur(10px)" } : undefined} aria-hidden={hideGrid || undefined}>
+      <div className={`${s.wrap} ${xmas ? s.xmas : ""}`} style={hideGrid ? { filter: "blur(10px)" } : undefined} aria-hidden={hideGrid || undefined}>
         <div
           className={s.board}
           style={

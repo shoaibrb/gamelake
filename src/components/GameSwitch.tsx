@@ -139,7 +139,7 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
       ) : id === "ludo" ? (
         <Ludo locale={locale} />
       ) : id === "crossword" ? (
-        <Crossword locale={locale} />
+        <Crossword locale={locale} xmas={v === "crossword-christmas"} />
       ) : id === "whackamole" ? (
         <WhackAMole locale={locale} />
       ) : id === "wordguess" ? (

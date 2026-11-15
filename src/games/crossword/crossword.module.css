@@ -267,3 +267,25 @@
     display: none;
   }
 }
+
+/* Christmas Crossword: the word you're on glows candy-cane red, the cursor is a deep red bauble with a gold ring */
+.xmas .inWord {
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 50%),
+    linear-gradient(160deg, #ffe1dc 0%, #f6b9b1 100%);
+}
+.xmas .cursor {
+  background: linear-gradient(160deg, #c8323f 0%, #8a1f2c 100%);
+}
+.xmas .cursor:not(.teach) {
+  box-shadow:
+    0 3px 0 #4f0f17,
+    0 0 0 3px #ffd36b,
+    0 0 14px rgba(255, 211, 107, 0.5);
+}
+.xmas .num {
+  color: #b0435a;
+}
+.xmas .cursor .num {
+  color: #ffffff;
+}

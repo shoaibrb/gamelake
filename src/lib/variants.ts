@@ -46,7 +46,8 @@ export type VariantId =
   | "hopsketch-christmas"
   | "solitaire-christmas"
   | "mahjong-christmas"
-  | "jigsaw-christmas";
+  | "jigsaw-christmas"
+  | "crossword-christmas";
 
 export type Variant = {
   id: VariantId;
@@ -2371,13 +2372,81 @@ export const variants: Variant[] = [
         "description": "Darmowe puzzle świąteczne online: osiem klasycznych obrazów zimowych i świątecznych, od Bruegla po jarmark w Wiedniu. Od łatwych do trudnych."
       }
     }
+  },
+  {
+    "id": "crossword-christmas",
+    "parent": "crossword",
+    "name": {
+      "en": "Christmas Crossword",
+      "es": "Crucigrama de Navidad",
+      "pt": "Cruzadinha de Natal",
+      "tr": "Yılbaşı Bulmacası",
+      "fr": "Mots croisés de Noël",
+      "de": "Weihnachts-Kreuzworträtsel",
+      "it": "Cruciverba di Natale",
+      "pl": "Świąteczna krzyżówka"
+    },
+    "slug": {
+      "en": "christmas-crossword",
+      "es": "crucigrama-de-navidad",
+      "pt": "cruzadinha-de-natal",
+      "tr": "yilbasi-bulmacasi",
+      "fr": "mots-croises-de-noel",
+      "de": "weihnachts-kreuzwortraetsel",
+      "it": "cruciverba-di-natale",
+      "pl": "swiateczna-krzyzowka"
+    },
+    "blurb": {
+      "en": "Free Christmas crosswords: reindeer, carols, mistletoe and more, a new grid every round.",
+      "es": "Crucigramas de Navidad gratis: renos, villancicos, turrón y más, con una cuadrícula nueva en cada ronda.",
+      "pt": "Cruzadinhas de Natal grátis: renas, presépio, panetone e mais, com uma grade nova a cada rodada.",
+      "tr": "Ücretsiz yılbaşı bulmacaları: kızak, hediye, kestane ve dahası, her turda yeni bir bulmaca.",
+      "fr": "Mots croisés de Noël gratuits : rennes, crèche, bûche et plus, une nouvelle grille à chaque partie.",
+      "de": "Kostenlose Weihnachts-Kreuzworträtsel: Rentier, Krippe, Lebkuchen und mehr, jede Runde ein neues Gitter.",
+      "it": "Cruciverba di Natale gratis: renne, presepe, panettone e altro, una griglia nuova a ogni partita.",
+      "pl": "Darmowe świąteczne krzyżówki: renifer, opłatek, kolęda i więcej, w każdej rundzie nowa krzyżówka."
+    },
+    "seo": {
+      "en": {
+        "title": "Christmas Crossword: Free Online Puzzles",
+        "description": "Free Christmas crossword puzzles online: Santa, reindeer, carols and mistletoe clues in a new grid every round. Easy to Hard, no sign-up, no download."
+      },
+      "es": {
+        "title": "Crucigrama de Navidad gratis online",
+        "description": "Crucigramas de Navidad gratis online: pistas de renos, villancicos, turrón y Reyes Magos en una cuadrícula nueva cada ronda. De fácil a difícil."
+      },
+      "pt": {
+        "title": "Cruzadinha de Natal online grátis",
+        "description": "Cruzadinhas de Natal grátis online: dicas de renas, presépio, panetone e ceia numa grade nova a cada rodada. Do fácil ao difícil, sem cadastro."
+      },
+      "tr": {
+        "title": "Yılbaşı Bulmacası: ücretsiz online",
+        "description": "Ücretsiz online yılbaşı bulmacaları: kızak, hediye, kestane ve kış ipuçlarıyla her turda yeni bir bulmaca. Kolaydan zora, üyelik yok."
+      },
+      "fr": {
+        "title": "Mots croisés de Noël gratuits en ligne",
+        "description": "Mots croisés de Noël gratuits en ligne : rennes, crèche, bûche et chants de Noël dans une nouvelle grille à chaque partie. Du facile au difficile."
+      },
+      "de": {
+        "title": "Weihnachts-Kreuzworträtsel kostenlos",
+        "description": "Kostenlose Weihnachts-Kreuzworträtsel online: Rentier, Krippe, Lebkuchen und Glühwein in einem neuen Gitter jede Runde. Leicht bis schwer."
+      },
+      "it": {
+        "title": "Cruciverba di Natale gratis online",
+        "description": "Cruciverba di Natale gratis online: renne, presepe, panettone e Befana in una griglia nuova a ogni partita. Da facile a difficile, senza registrazione."
+      },
+      "pl": {
+        "title": "Świąteczna krzyżówka online za darmo",
+        "description": "Darmowe świąteczne krzyżówki online: renifer, opłatek, kolęda i Wigilia w nowej krzyżówce w każdej rundzie. Od łatwych do trudnych, bez rejestracji."
+      }
+    }
   }
 ];
 
 const byId = new Map(variants.map((v) => [v.id, v]));
 
 /** Variation pages with their own cover (/covers/<variant id>.webp, drawn in scripts/covers). */
-const variantCovers = new Set<string>(["wordsearch-christmas", "bingo-christmas", "scramble-christmas", "hopsketch-christmas", "xmasquiz-emoji", "xmasquiz-movies", "xmasquiz-riddles", "bingo-caller", "solitaire-christmas", "mahjong-christmas", "jigsaw-christmas"]);
+const variantCovers = new Set<string>(["wordsearch-christmas", "bingo-christmas", "scramble-christmas", "hopsketch-christmas", "xmasquiz-emoji", "xmasquiz-movies", "xmasquiz-riddles", "bingo-caller", "solitaire-christmas", "mahjong-christmas", "jigsaw-christmas", "crossword-christmas"]);
 export const variantCoverUrl = (v?: Variant) => (v && variantCovers.has(v.id) ? `/covers/${v.id}.webp` : null);
 
 export function variantById(id: string): Variant | undefined {

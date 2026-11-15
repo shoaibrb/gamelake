@@ -4263,6 +4263,41 @@ function wordsearchXmasN() {
   return o;
 }
 
+/* ---------- Christmas Crossword (variant page): a cream grid with SANTA, STAR, NOEL and ANGEL on a pine night, holly and a candy-cane pencil ---------- */
+function crosswordXmasN() {
+  let o = bgFill("#1E5A45", "#0A2A24", { light: "#FFE7A8", lo: 0.26, lx: 60, ly: 16, vig: 0.34 });
+  const rnd = rng(2412);
+  for (let i = 0; i < 40; i++) o += `<circle cx="${f(rnd() * 400)}" cy="${f(rnd() * 400)}" r="${f(1 + rnd() * 2.2)}" fill="#fff" opacity="${f(0.2 + rnd() * 0.5)}"/>`;
+  o += glowAt(200, 190, 150, "#FFD36B", 0.16, 30);
+  const s = 52, N = 5, x0 = 200 - (s * N) / 2, y0 = 84;
+  const grid = ["SANTA", "T#O#N", "A#E#G", "R#L#E", "####L"];
+  const nums = { "0,0": 1, "2,0": 2, "4,0": 3 };
+  const typed = new Set(["4,3", "4,4"]);
+  o += ssh(200, 384, 160, 14, 0.4, 10);
+  o += `<g transform="rotate(-6 200 220)">`;
+  o += slab(x0 - 20, y0 - 20, s * N + 40, s * N + 40, 20, "#FFFAF0", "#D8C39A", 9);
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const ch = grid[r][c], x = x0 + c * s, y = y0 + r * s;
+    if (ch === "#") { o += `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="#174A3A"/>`; continue; }
+    const on = c === 4;
+    o += `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${on ? (r === 3 ? "#FFD36B" : "#FFE3E0") : "#FFFDF6"}"/>`;
+    if (nums[`${c},${r}`]) o += `<text x="${x + 4}" y="${y + 13}" font-family="Bric" font-weight="800" font-size="11" fill="#B0435A">${nums[`${c},${r}`]}</text>`;
+    if (!typed.has(`${c},${r}`)) o += T(x + s / 2, y + s / 2 + 4, ch, 28, "#8A1F2C");
+  }
+  for (let i = 0; i <= N; i++) o += `<path d="M${x0 + i * s} ${y0} V${y0 + N * s} M${x0} ${y0 + i * s} H${x0 + N * s}" stroke="#5A1A24" stroke-width="${i % N === 0 ? 3 : 1.6}"/>`;
+  o += `<rect x="${x0 + 4 * s + s / 2 - 2}" y="${y0 + 3 * s + 12}" width="4" height="${s - 24}" rx="2" fill="#8A1F2C"/>`;
+  o += `</g>`;
+  // a candy-cane pencil leaning on the grid
+  o += `<g transform="rotate(32 330 300)">` + ssh(336, 392, 30, 6, 0.3, 5) +
+    `<rect x="318" y="210" width="24" height="150" rx="5" fill="#FFFFFF"/>` +
+    [0, 1, 2, 3, 4, 5, 6].map((k) => `<path d="M318 ${222 + k * 20} l24 -10 v9 l-24 10z" fill="#D7263D"/>`).join("") +
+    `<path d="M318 360 L330 392 L342 360Z" fill="#F2D3A0"/><path d="M326 382 L330 392 L334 382Z" fill="#3B2A20"/><rect x="318" y="204" width="24" height="12" rx="4" fill="#E0B54A"/></g>`;
+  // holly top left, a little star top right
+  o += `<g transform="translate(56 56) rotate(-20)"><path d="M0 0c-18-6-30 4-34 16 10-2 18 2 22 10 4-12 10-20 12-26z" fill="#2E8B57"/><path d="M0 0c18-6 30 4 34 16-10-2-18 2-22 10-4-12-10-20-12-26z" fill="#247548"/><circle cx="-4" cy="4" r="7" fill="#E23B4B"/><circle cx="6" cy="6" r="7" fill="#C72F3E"/></g>`;
+  o += sparkle(360, 48, 11, "#FFD36B") + sparkle(46, 352, 8, "#FFFFFF", 0.9) + sparkle(372, 170, 6, "#FFF6C8", 0.9);
+  return o;
+}
+
 /* ---------- Christmas Word Scramble (variant page): baubles with letters dropping into cream slots spelling SLEIGH ---------- */
 function scrambleXmasN() {
   let o = bgFill("#1E5A45", "#0A2A24", { light: "#FFE7A8", lo: 0.26, lx: 50, ly: 18, vig: 0.34 });
@@ -5087,6 +5122,7 @@ const COVERS = {
   "bingo-caller": bingoCallerN,
   "solitaire-christmas": solitaireXmasN,
   "mahjong-christmas": mahjongXmasN,
+  "crossword-christmas": crosswordXmasN,
   rivercrossing,
   ...(window.COUPLE_COVERS || {}),
 };

@@ -561,6 +561,16 @@ export const SCENES: Record<string, Scene> = {
       ["snow", 96, 94, 110, 20],
     ],
   },
+  /* Christmas Crossword: a dark pine night with a warm glow, a grid in one corner and snow in the other */
+  "crossword-christmas": {
+    c: ["#173a30", "#112b25", "#0b1f1b"],
+    blobs: [[50, -8, 360, "rgba(255, 211, 107, 0.12)"], [92, 100, 260, "rgba(233, 75, 75, 0.1)"]],
+    a: 0.08,
+    marks: [
+      ["xword", 3, 4, 110, -8],
+      ["snow", 96, 94, 110, 20],
+    ],
+  },
   xmasquiz: {
     c: ["#16352d", "#11282a", "#0c1f24"],
     blobs: [[50, -8, 360, "rgba(233, 75, 75, 0.12)"], [90, 100, 280, "rgba(255, 211, 107, 0.07)"]],

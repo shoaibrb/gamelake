@@ -8,6 +8,25 @@ import type { Guide } from "./types";
  */
 export const variantGuides: Record<Locale, Record<string, Guide>> = {
   en: {
+    "crossword-christmas": {
+      intro:
+        "Free Christmas crosswords with clues about Santa, reindeer, carols, mistletoe and Christmas dinner. Every round builds a new grid from more than 40 Christmas words, so you can play again and again. Pick Easy, Medium or Hard, tap a square and type; there's nothing to download.",
+      howTo: [
+        "Pick Easy (5 words), Medium (8) or Hard (12).",
+        "Tap a square to choose a word and read its clue; tap again to switch between across and down.",
+        "Type the answer. Finish every word to solve the crossword; Hint shows one letter if you're stuck.",
+      ],
+      tips: [
+        "Start with the short words: three- and four-letter answers like ELF or EVE give you letters for the long ones.",
+        "Fill-in-the-blank clues (Jingle ___) are usually the quickest.",
+        "Teach me points to the clue that's easiest to crack right now.",
+      ],
+      faq: [
+        ["Is the Christmas crossword free?", "Yes. It's free in your browser, with no sign-up and no download, on phones and computers."],
+        ["Is it good for kids?", "Yes. Easy has five short words and the clues are family-friendly, so it works for kids and grown-ups together."],
+        ["Do I get a new crossword each time?", "Yes. Every round picks words from the Christmas list and builds a fresh grid."],
+      ],
+    },
     "jigsaw-christmas": {
       intro:
         "Free Christmas jigsaw puzzles made from eight classic paintings: Bruegel's Hunters in the Snow, a Vienna Christmas market, Carl Larsson's Christmas Eve, skaters in Central Park, Silent Night and more. Pick a painting, choose Easy, Medium or Hard, and drag the pieces into place. The title and painter show under the puzzle, and there's nothing to download.",
@@ -349,6 +368,25 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   es: {
+    "crossword-christmas": {
+      intro:
+        "Crucigramas de Navidad gratis con pistas sobre renos, villancicos, Reyes Magos, turrón y Nochebuena. Cada ronda arma una cuadrícula nueva con más de 40 palabras navideñas, así que puedes jugar una y otra vez. Elige fácil, medio o difícil, toca una casilla y escribe; no hay nada que descargar.",
+      howTo: [
+        "Elige fácil (5 palabras), medio (8) o difícil (12).",
+        "Toca una casilla para elegir una palabra y leer su pista; tócala otra vez para cambiar entre horizontal y vertical.",
+        "Escribe la respuesta. Completa todas las palabras para resolverlo; Pista muestra una letra si te atascas.",
+      ],
+      tips: [
+        "Empieza por las palabras cortas: ORO o RENO te dan letras para las largas.",
+        "Las pistas con hueco (Muñeco de ___) suelen ser las más rápidas.",
+        "Enséñame señala la pista más fácil de resolver en ese momento.",
+      ],
+      faq: [
+        ["¿El crucigrama de Navidad es gratis?", "Sí. Es gratis en el navegador, sin registro ni descargas, en móvil y ordenador."],
+        ["¿Sirve para niños?", "Sí. Fácil tiene cinco palabras cortas y las pistas son para toda la familia."],
+        ["¿Sale un crucigrama nuevo cada vez?", "Sí. Cada ronda elige palabras de la lista navideña y arma una cuadrícula nueva."],
+      ],
+    },
     "jigsaw-christmas": {
       intro:
         "Puzzles de Navidad gratis con ocho cuadros clásicos: Los cazadores en la nieve de Bruegel, un mercado navideño en Viena, la Nochebuena de Carl Larsson, patinadores en Central Park, Noche de paz y más. Elige un cuadro y un nivel (fácil, medio o difícil) y arrastra las piezas. El título y el pintor aparecen bajo el puzzle; no hay nada que descargar.",
@@ -690,6 +728,25 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   pt: {
+    "crossword-christmas": {
+      intro:
+        "Cruzadinhas de Natal grátis com dicas sobre renas, presépio, panetone, ceia e Papai Noel. Cada rodada monta uma grade nova com mais de 40 palavras de Natal, então dá para jogar de novo e de novo. Escolha fácil, médio ou difícil, toque num quadrado e digite; não precisa baixar nada.",
+      howTo: [
+        "Escolha fácil (5 palavras), médio (8) ou difícil (12).",
+        "Toque num quadrado para escolher uma palavra e ler a dica; toque de novo para trocar entre horizontal e vertical.",
+        "Digite a resposta. Complete todas as palavras para resolver; Dica mostra uma letra se você travar.",
+      ],
+      tips: [
+        "Comece pelas palavras curtas: SINO ou PERU dão letras para as longas.",
+        "Dicas com lacuna (Boneco de ___) costumam ser as mais rápidas.",
+        "Me ensina aponta a dica mais fácil de resolver naquele momento.",
+      ],
+      faq: [
+        ["A cruzadinha de Natal é grátis?", "Sim. É grátis no navegador, sem cadastro nem download, no celular e no computador."],
+        ["Serve para crianças?", "Sim. O fácil tem cinco palavras curtas e as dicas são para toda a família."],
+        ["Sai uma cruzadinha nova a cada vez?", "Sim. Cada rodada escolhe palavras da lista de Natal e monta uma grade nova."],
+      ],
+    },
     "jigsaw-christmas": {
       intro:
         "Quebra-cabeças de Natal grátis com oito pinturas clássicas: Caçadores na neve de Bruegel, uma feira de Natal em Viena, a Véspera de Natal de Carl Larsson, patinadores no Central Park, Noite feliz e mais. Escolha uma pintura e um nível (fácil, médio ou difícil) e arraste as peças. O título e o pintor aparecem embaixo; não precisa baixar nada.",
@@ -1031,6 +1088,25 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   tr: {
+    "crossword-christmas": {
+      intro:
+        "Kızak, hediye, kestane, kardan adam ve yılbaşı gecesi üzerine ipuçlarıyla ücretsiz yılbaşı bulmacaları. Her tur 40'tan fazla kış ve yılbaşı kelimesinden yeni bir bulmaca kurar, yani tekrar tekrar oynayabilirsin. Kolay, orta ya da zor seç, bir kareye dokun ve yaz; indirecek bir şey yok.",
+      howTo: [
+        "Kolay (5 kelime), orta (8) ya da zor (12) seç.",
+        "Bir kelime seçmek ve ipucunu okumak için bir kareye dokun; yatay ile dikey arasında geçmek için tekrar dokun.",
+        "Cevabı yaz. Bulmacayı çözmek için tüm kelimeleri tamamla; takılırsan İpucu bir harf gösterir.",
+      ],
+      tips: [
+        "Kısa kelimelerle başla: KAR ya da MUM uzun kelimeler için harf verir.",
+        "Boşluklu ipuçları (Ren ___) genelde en hızlısıdır.",
+        "Öğret düğmesi, o an çözmesi en kolay ipucunu gösterir.",
+      ],
+      faq: [
+        ["Yılbaşı bulmacası ücretsiz mi?", "Evet. Tarayıcıda ücretsiz; üyelik ya da indirme yok, telefonda ve bilgisayarda çalışır."],
+        ["Çocuklar için uygun mu?", "Evet. Kolay seviyede beş kısa kelime var ve ipuçları tüm aile için."],
+        ["Her seferinde yeni bulmaca çıkar mı?", "Evet. Her tur listeden kelimeler seçip yeni bir bulmaca kurar."],
+      ],
+    },
     "jigsaw-christmas": {
       intro:
         "Sekiz klasik tablodan ücretsiz yılbaşı yapbozları: Bruegel'in Karda Avcılar'ı, Viyana'da bir Noel pazarı, Carl Larsson'un Noel Arifesi, Central Park'ta patenciler, Sessiz Gece ve dahası. Bir tablo ve seviye seç (kolay, orta, zor), parçaları yerine sürükle. Tablonun adı ve ressamı yapbozun altında görünür; indirme yok.",
@@ -1372,6 +1448,25 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   fr: {
+    "crossword-christmas": {
+      intro:
+        "Mots croisés de Noël gratuits avec des définitions sur les rennes, la crèche, la bûche, le réveillon et le père Noël. Chaque partie construit une nouvelle grille avec plus de 40 mots de Noël, pour rejouer encore et encore. Choisissez facile, moyen ou difficile, touchez une case et tapez ; rien à télécharger.",
+      howTo: [
+        "Choisissez facile (5 mots), moyen (8) ou difficile (12).",
+        "Touchez une case pour choisir un mot et lire sa définition ; touchez-la encore pour passer de horizontal à vertical.",
+        "Tapez la réponse. Complétez tous les mots pour finir la grille ; Indice montre une lettre si vous bloquez.",
+      ],
+      tips: [
+        "Commencez par les mots courts : GUI ou HOUX donnent des lettres pour les longs.",
+        "Les définitions à trou (Bonhomme de ___) sont souvent les plus rapides.",
+        "Apprends-moi montre la définition la plus facile à trouver à ce moment.",
+      ],
+      faq: [
+        ["Les mots croisés de Noël sont-ils gratuits ?", "Oui. Ils sont gratuits dans le navigateur, sans inscription ni téléchargement, sur mobile et ordinateur."],
+        ["Est-ce adapté aux enfants ?", "Oui. Facile compte cinq mots courts et les définitions conviennent à toute la famille."],
+        ["Ai-je une nouvelle grille à chaque fois ?", "Oui. Chaque partie choisit des mots dans la liste de Noël et construit une grille neuve."],
+      ],
+    },
     "jigsaw-christmas": {
       intro:
         "Des puzzles de Noël gratuits à partir de huit tableaux classiques : Les Chasseurs dans la neige de Bruegel, un marché de Noël à Vienne, le Réveillon de Carl Larsson, des patineurs à Central Park, Douce nuit et d'autres. Choisissez un tableau et un niveau (facile, moyen, difficile), puis glissez les pièces. Le titre et le peintre s'affichent sous le puzzle ; rien à télécharger.",
@@ -1718,6 +1813,25 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   de: {
+    "crossword-christmas": {
+      intro:
+        "Kostenlose Weihnachts-Kreuzworträtsel mit Fragen zu Rentier, Krippe, Lebkuchen, Glühwein und Heiligabend. Jede Runde baut aus über 40 Weihnachtswörtern ein neues Gitter, du kannst also immer wieder spielen. Wähle leicht, mittel oder schwer, tippe auf ein Feld und schreib los; nichts herunterzuladen.",
+      howTo: [
+        "Wähle leicht (5 Wörter), mittel (8) oder schwer (12).",
+        "Tippe auf ein Feld, um ein Wort und seine Frage zu wählen; nochmal tippen wechselt zwischen waagerecht und senkrecht.",
+        "Schreib die Lösung. Löse alle Wörter, um das Rätsel zu schaffen; Tipp zeigt einen Buchstaben, wenn du feststeckst.",
+      ],
+      tips: [
+        "Fang mit den kurzen Wörtern an: GANS oder ZIMT liefern Buchstaben für die langen.",
+        "Lückenfragen (Die Heiligen Drei ___) gehen meist am schnellsten.",
+        "Zeig's mir zeigt die Frage, die gerade am leichtesten zu lösen ist.",
+      ],
+      faq: [
+        ["Ist das Weihnachts-Kreuzworträtsel kostenlos?", "Ja. Es ist kostenlos im Browser, ohne Anmeldung und ohne Download, auf Handy und Computer."],
+        ["Ist es für Kinder geeignet?", "Ja. Leicht hat fünf kurze Wörter und die Fragen passen für die ganze Familie."],
+        ["Gibt es jedes Mal ein neues Rätsel?", "Ja. Jede Runde wählt Wörter aus der Weihnachtsliste und baut ein neues Gitter."],
+      ],
+    },
     "jigsaw-christmas": {
       intro:
         "Kostenlose Weihnachtspuzzle aus acht klassischen Gemälden: Bruegels Jäger im Schnee, ein Wiener Christkindlmarkt, Carl Larssons Heiligabend, Eisläufer im Central Park, Stille Nacht und mehr. Wähle ein Bild und eine Stufe (leicht, mittel, schwer) und zieh die Teile an ihren Platz. Titel und Maler stehen unter dem Puzzle; nichts zum Herunterladen.",
@@ -2059,6 +2173,25 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   it: {
+    "crossword-christmas": {
+      intro:
+        "Cruciverba di Natale gratis con definizioni su renne, presepe, panettone, Befana e cenone della Vigilia. Ogni partita costruisce una griglia nuova con più di 40 parole natalizie, così puoi giocare ancora e ancora. Scegli facile, medio o difficile, tocca una casella e scrivi; niente da scaricare.",
+      howTo: [
+        "Scegli facile (5 parole), medio (8) o difficile (12).",
+        "Tocca una casella per scegliere una parola e leggerne la definizione; toccala di nuovo per passare da orizzontale a verticale.",
+        "Scrivi la risposta. Completa tutte le parole per risolvere il cruciverba; Suggerimento mostra una lettera se ti blocchi.",
+      ],
+      tips: [
+        "Parti dalle parole corte: NEVE o MAGI ti danno lettere per quelle lunghe.",
+        "Le definizioni con lo spazio (Pupazzo di ___) sono di solito le più veloci.",
+        "Insegnami indica la definizione più facile da risolvere in quel momento.",
+      ],
+      faq: [
+        ["Il cruciverba di Natale è gratis?", "Sì. È gratis nel browser, senza registrazione né download, su telefono e computer."],
+        ["Va bene per i bambini?", "Sì. Facile ha cinque parole corte e le definizioni sono adatte a tutta la famiglia."],
+        ["Ogni volta c'è un cruciverba nuovo?", "Sì. Ogni partita sceglie parole dalla lista di Natale e costruisce una griglia nuova."],
+      ],
+    },
     "jigsaw-christmas": {
       intro:
         "Puzzle di Natale gratis da otto dipinti classici: i Cacciatori nella neve di Bruegel, un mercatino di Natale a Vienna, la Vigilia di Carl Larsson, pattinatori a Central Park, Notte silenziosa e altri. Scegli un dipinto e un livello (facile, medio, difficile) e trascina i pezzi al loro posto. Titolo e pittore compaiono sotto il puzzle; niente da scaricare.",
@@ -2400,6 +2533,25 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   pl: {
+    "crossword-christmas": {
+      intro:
+        "Darmowe świąteczne krzyżówki z hasłami o reniferach, opłatku, kolędach, Wigilii i Mikołaju. Każda runda układa nową krzyżówkę z ponad 40 świątecznych słów, więc możesz grać wiele razy. Wybierz łatwą, średnią albo trudną, dotknij pola i pisz; nic nie trzeba pobierać.",
+      howTo: [
+        "Wybierz łatwą (5 słów), średnią (8) albo trudną (12).",
+        "Dotknij pola, żeby wybrać słowo i przeczytać hasło; dotknij jeszcze raz, żeby przełączyć poziomo i pionowo.",
+        "Wpisz odpowiedź. Uzupełnij wszystkie słowa, żeby rozwiązać krzyżówkę; Podpowiedź pokaże jedną literę, gdy utkniesz.",
+      ],
+      tips: [
+        "Zacznij od krótkich słów: KARP albo ZIMA dają litery do długich.",
+        "Hasła z luką (Kompot ___ suszu) zwykle idą najszybciej.",
+        "Naucz mnie wskaże hasło, które teraz najłatwiej rozwiązać.",
+      ],
+      faq: [
+        ["Czy świąteczna krzyżówka jest darmowa?", "Tak. Jest darmowa w przeglądarce, bez rejestracji i pobierania, na telefonie i komputerze."],
+        ["Czy nadaje się dla dzieci?", "Tak. Łatwa ma pięć krótkich słów, a hasła są dla całej rodziny."],
+        ["Czy za każdym razem jest nowa krzyżówka?", "Tak. Każda runda wybiera słowa ze świątecznej listy i układa nową krzyżówkę."],
+      ],
+    },
     "jigsaw-christmas": {
       intro:
         "Darmowe puzzle świąteczne z ośmiu klasycznych obrazów: Myśliwi na śniegu Bruegla, jarmark świąteczny w Wiedniu, Wigilia Carla Larssona, łyżwiarze w Central Parku, Cicha noc i inne. Wybierz obraz i poziom (łatwy, średni, trudny) i przeciągaj elementy na miejsce. Tytuł i malarz są pod puzzlami; nic nie trzeba pobierać.",

@@ -7,6 +7,7 @@ import it from "./bank/it";
 import pl from "./bank/pl";
 import pt from "./bank/pt";
 import tr from "./bank/tr";
+import { xmasBank } from "./xmasBank";
 
 /**
  * Word → clue, written the way the grid shows them (uppercase, accents dropped
@@ -378,26 +379,34 @@ export function normalizeKey(ch: string, locale: Locale): string {
 
 const banks: Record<Locale, string> = { en, es, pt, tr, fr, de, pl, it };
 
+/** Parses a "WORD|clue" bank and keeps only words of 3–11 letters typed with that language's keyboard (first clue wins). */
+function wordList(l: Locale, base: [string, string][], bank: string): [string, string][] {
+  const allowed = new Set(keyboards[l].join(""));
+  const seen = new Set<string>();
+  const out: [string, string][] = [];
+  const extra = bank
+    .split("\n")
+    .map((line) => line.split("|"))
+    .filter((x): x is [string, string] => x.length === 2 && !!x[0] && !!x[1])
+    .map(([w, c]) => [w.trim(), c.trim()] as [string, string]);
+  for (const [w, c] of [...base, ...extra]) {
+    const L = Array.from(w);
+    if (L.length < 3 || L.length > 11 || !L.every((ch) => allowed.has(ch)) || seen.has(w)) continue;
+    seen.add(w);
+    out.push([w, c]);
+  }
+  return out;
+}
+
 /**
  * Every word with its clue: the core list plus the language's bank (bank/<locale>.ts), keeping only
  * words of 3–11 letters typed with that language's keyboard, first clue wins for a repeated word.
  */
 export const clues: Record<Locale, [string, string][]> = Object.fromEntries(
-  (Object.keys(core) as Locale[]).map((l) => {
-    const allowed = new Set(keyboards[l].join(""));
-    const seen = new Set<string>();
-    const out: [string, string][] = [];
-    const extra = banks[l]
-      .split("\n")
-      .map((line) => line.split("|"))
-      .filter((x): x is [string, string] => x.length === 2 && !!x[0] && !!x[1])
-      .map(([w, c]) => [w.trim(), c.trim()] as [string, string]);
-    for (const [w, c] of [...core[l], ...extra]) {
-      const L = Array.from(w);
-      if (L.length < 3 || L.length > 11 || !L.every((ch) => allowed.has(ch)) || seen.has(w)) continue;
-      seen.add(w);
-      out.push([w, c]);
-    }
-    return [l, out];
-  }),
+  (Object.keys(core) as Locale[]).map((l) => [l, wordList(l, core[l], banks[l])]),
+) as Record<Locale, [string, string][]>;
+
+/** The Christmas Crossword's words (xmasBank.ts), filtered the same way. */
+export const xmasClues: Record<Locale, [string, string][]> = Object.fromEntries(
+  (Object.keys(core) as Locale[]).map((l) => [l, wordList(l, [], xmasBank[l])]),
 ) as Record<Locale, [string, string][]>;
