@@ -2,11 +2,11 @@ import type { TranslatedArticle } from "../types";
 
 const article: TranslatedArticle = {
   "source": "endless-runner-games",
-  "slug": "sonsuz-kosu-oyunlari",
+  "slug": "kosu-oyunlari",
   "game": "rooftop",
-  "title": "Sonsuz koşu oyunları: nedir ve ücretsiz nerede oynanır",
-  "seoTitle": "Sonsuz koşu oyunları: nedir, nerede oynanır | GameLake",
-  "description": "Sonsuz koşu (endless runner) oyunu nedir, tür nereden geldi, çeşitleri neler ve tarayıcıda tek başına ya da arkadaşlarla ücretsiz oynanacak oyunlar.",
+  "title": "Koşu oyunları: sonsuz koşu (endless runner) nedir ve nerede oynanır",
+  "seoTitle": "Koşu oyunları: sonsuz koşu nedir, nerede oynanır | GameLake",
+  "description": "Koşu oyunları: sonsuz koşu (endless runner) nedir, nereden geldi, çeşitleri neler ve tarayıcıda ücretsiz hangileri oynanır.",
   "answer": "**Sonsuz koşu** (endless runner) oyununda karakterin kendi kendine ileri koşar ve hiçbir bitiş çizgisine varmaz: sen sadece önüne çıkandan kaçmak için yön değiştirir, zıplar ve kayarsın; koşu çarpana ya da yakalanana kadar sürer. GameLake'te iki tanesini tarayıcıda ücretsiz oynayabilirsin: 8 oyuncuya kadar üç şeritli bir parkur yarışı olan [Rooftop Scramble](/tr/oyunlar/rooftop-scramble/) ve tek tuşla zıplayıp eğildiğin [Dinozor Oyunu](/tr/oyunlar/dinozor-oyunu/).",
   "published": "2026-11-16",
   "updated": "2026-11-16",
