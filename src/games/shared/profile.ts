@@ -7,7 +7,8 @@ import { afterGame, pushProfileSoon } from "@/lib/account";
 import { games } from "@/lib/games";
 import { ACH_EVENT, unlockAchievements, type AchCtx } from "./achievements";
 import { levelFromXp, xpForLevel } from "./level";
-import { applyCardBack, cleanEquip, levelTrack, type Equipped, type RewardKind } from "@/lib/rewards";
+import { mergeEventDays, type EventDays } from "@/lib/events";
+import { REWARDS, applyCardBack, cleanEquip, levelTrack, owns, type Equipped, type Reward, type RewardKind } from "@/lib/rewards";
 import { rewardsStrings } from "@/lib/rewardsStrings";
 import type { Locale } from "@/lib/i18n";
 import { DAILY_IDS, absorbLegacy, countsAsDaily, markDaily, splitDifficulty, todayKey } from "./dailies";
@@ -47,6 +48,8 @@ export type Profile = {
   ach: Record<string, string>;
   /** Rewards you wear (src/lib/rewards.ts); what you own comes from your level and badges. */
   eq?: Partial<Equipped>;
+  /** Limited-time events: event id → days you finished a daily during it (src/lib/events.ts). */
+  ev?: EventDays;
 };
 
 const KEY = "gl-profile";
@@ -115,6 +118,7 @@ export function absorbProgress(p: Profile, o: Partial<Profile> | null) {
   p.played = Array.from(new Set([...(p.played ?? []), ...(o.played ?? [])]));
   p.dailyCats = Array.from(new Set([...(p.dailyCats ?? []), ...(o.dailyCats ?? [])]));
   p.perfectDays = Math.max(p.perfectDays ?? 0, Number(o.perfectDays) || 0);
+  if (o.ev || p.ev) p.ev = mergeEventDays(p.ev, o.ev);
   p.hats = Array.from(new Set<Hat>([...(p.hats ?? []), ...((o.hats ?? []) as Hat[])]));
   if ((o.dailyLast ?? "") > (p.dailyLast ?? "")) {
     p.dailyLast = o.dailyLast ?? null;
@@ -163,8 +167,20 @@ export function saveProfile(p: Profile) {
 
 export const REWARDS_EVENT = "gl-rewards";
 
+/** Event rewards this profile owns ("kind:id"). */
+function eventRewardsOwned(p: Profile): string[] {
+  const e = { level: levelFromXp(p.xp).level, ach: p.ach, ev: p.ev };
+  return REWARDS.filter((r) => "event" in r.unlock && owns(r, e)).map((r) => `${r.kind}:${r.id}`);
+}
+/** Event rewards the last finished game unlocked (read by the end card for a couple of minutes). */
+let lastEventUnlocks: { at: number; ids: string[] } | null = null;
+export function recentEventUnlocks(): Reward[] {
+  if (!lastEventUnlocks || Date.now() - lastEventUnlocks.at > 120_000) return [];
+  return lastEventUnlocks.ids.map((k) => REWARDS.find((r) => `${r.kind}:${r.id}` === k)).filter((r): r is Reward => !!r);
+}
+
 /** What this profile wears, limited to what it owns. */
-export const equippedOf = (p: Profile): Equipped => cleanEquip(p.eq, { level: levelFromXp(p.xp).level, ach: p.ach });
+export const equippedOf = (p: Profile): Equipped => cleanEquip(p.eq, { level: levelFromXp(p.xp).level, ach: p.ach, ev: p.ev });
 
 /** Put on a reward (Me → Rewards, the end card's "Use it now"). Returns the updated profile. */
 export function equip(kind: RewardKind, id: string): Profile {
@@ -293,7 +309,10 @@ export function recordGame(p: Profile, r: GameResult): { xpGained: number; newHa
     p.streak = 0;
   }
   // the shared daily record and streak (one-attempt dailies count even when lost)
+  const evBefore = eventRewardsOwned(p);
   if (r.daily && countsAsDaily(game, r.won)) markDaily(p, game, r.daily, categoryOf(game));
+  const evNew = eventRewardsOwned(p).filter((id) => !evBefore.includes(id));
+  if (evNew.length) lastEventUnlocks = { at: Date.now(), ids: evNew };
   // hats aren't earned any more (15 Nov 2026, rewards instead): the end cards' hat news stays empty
   const newHats: Hat[] = [];
   const newAchievements = checkAchievements(p);

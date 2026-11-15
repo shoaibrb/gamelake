@@ -46,7 +46,7 @@ function snapshot(items: DailyItem[], allGames: string[], dailyCategories: numbe
     next: items.find((it) => !(mask & bitOf(it.id))) ?? null,
     ach: ACHIEVEMENTS.filter((a) => progressOf(a, ctx).done).length,
     level,
-    owned: ownedCount({ level, ach: p.ach }),
+    owned: ownedCount({ level, ach: p.ach, ev: p.ev }),
   };
 }
 

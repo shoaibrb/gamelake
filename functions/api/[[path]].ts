@@ -450,7 +450,7 @@ function profileColumns(
   if (!profile || typeof profile !== "object") return null;
   const text = JSON.stringify(profile);
   if (text.length > 8_000) return null;
-  const p = profile as { xp?: unknown; ach?: unknown; eq?: unknown };
+  const p = profile as { xp?: unknown; ach?: unknown; eq?: unknown; ev?: unknown };
   // same curve as the client: 150 + 90 per level
   let xp =
     typeof p.xp === "number" && Number.isFinite(p.xp)
@@ -465,7 +465,8 @@ function profileColumns(
   // the `hat` column now holds what others see of you: "frame~title" (src/lib/rewards.ts), only rewards you own
   const ach = p.ach && typeof p.ach === "object" ? (p.ach as Record<string, unknown>) : {};
   const eq = p.eq && typeof p.eq === "object" ? (p.eq as Record<string, string>) : null;
-  const hat = flairCode(cleanEquip(eq, { level, ach }));
+  const ev = p.ev && typeof p.ev === "object" ? (p.ev as Record<string, string[]>) : null;
+  const hat = flairCode(cleanEquip(eq, { level, ach, ev }));
   return { hat, level, xp: total, text };
 }
 

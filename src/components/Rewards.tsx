@@ -3,7 +3,10 @@
 import { useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { REWARDS, levelTrack, owns, tierOf, type Reward, type RewardKind } from "@/lib/rewards";
-import { rewardName, rewardsStrings } from "@/lib/rewardsStrings";
+import { EVENTS, eventDays, eventOn } from "@/lib/events";
+import { eventStrings } from "@/lib/eventStrings";
+import { todayKey } from "@/games/shared/dailies";
+import { rewardName, rewardsStrings, titleName } from "@/lib/rewardsStrings";
 import { retentionStrings } from "@/lib/retentionStrings";
 import { equip, equippedOf, levelFromXp, type Profile } from "@/games/shared/profile";
 import { FramedAvatar, RewardSwatch, nameClass, nameColour, titleClass } from "./Flair";
@@ -34,13 +37,30 @@ export function RewardsSheet({
 }) {
   const t = rewardsStrings[locale];
   const badges = retentionStrings[locale].ach.items;
-  const [kind, setKind] = useState<RewardKind>("avatar");
+  // the running event (or the last one whose prizes you own) gets its own tab, first
+  const today = todayKey();
+  const live = eventOn(today);
+  const ownedEvent = profile
+    ? EVENTS.find((ev) => REWARDS.some((r) => r.limited === ev.id && owns(r, { level: levelFromXp(profile.xp).level, ach: profile.ach, ev: profile.ev })))
+    : undefined;
+  const evt = live ?? ownedEvent;
+  const es = evt ? eventStrings[evt.id]?.[locale] : undefined;
+  const [kindState, setKind] = useState<RewardKind | "event" | null>(null);
   if (!profile) return null;
+  const kind: RewardKind | "event" = kindState ?? (live && es ? "event" : "avatar");
   const lv = levelFromXp(profile.xp);
-  const e = { level: lv.level, ach: profile.ach };
+  const e = { level: lv.level, ach: profile.ach, ev: profile.ev };
   const eq = equippedOf(profile);
-  const items = REWARDS.filter((r) => r.kind === kind);
-  const how = (r: Reward) => ("level" in r.unlock ? t.level(r.unlock.level) : "ach" in r.unlock ? t.earn(badges[r.unlock.ach]?.[0] ?? r.unlock.ach) : "");
+  const items = kind === "event" ? REWARDS.filter((r) => r.limited === evt?.id) : REWARDS.filter((r) => r.kind === kind && !(r.limited && !owns(r, e)));
+  const evDays = evt ? eventDays(profile.ev, evt.id) : 0;
+  const how = (r: Reward) =>
+    "level" in r.unlock
+      ? t.level(r.unlock.level)
+      : "ach" in r.unlock
+        ? t.earn(badges[r.unlock.ach]?.[0] ?? r.unlock.ach)
+        : "event" in r.unlock && es
+          ? `${es.days(r.unlock.days)} · ${es.toGo(Math.max(0, r.unlock.days - evDays))}`
+          : "";
 
   return (
     <Sheet open={open} onClose={onClose} title={t.title} closeLabel={meStrings[locale].close}>
@@ -51,7 +71,7 @@ export function RewardsSheet({
           <b className={nameClass(eq.frame)} style={{ color: nameColour(eq.frame) }}>
             {name || "…"}
           </b>
-          {eq.title !== "none" && <span className={titleClass(eq.title)}>{badges[eq.title]?.[0] ?? eq.title}</span>}
+          {eq.title !== "none" && <span className={titleClass(eq.title)}>{titleName(locale, eq.title, badges)}</span>}
           <small>{t.seenAs}</small>
         </span>
       </div>
@@ -59,18 +79,23 @@ export function RewardsSheet({
         <RewardTrack locale={locale} profile={profile} name={name} />
       </div>
       <div className={m.chips} role="tablist">
+        {evt && es && (
+          <button type="button" role="tab" className={`${m.chip} ${m.evChip}`} aria-pressed={kind === "event"} onClick={() => setKind("event")}>
+            ❄ {es.tab}
+          </button>
+        )}
         {KINDS.map((k) => (
           <button key={k} type="button" role="tab" className={m.chip} aria-pressed={kind === k} onClick={() => setKind(k)}>
             {t.tabs[k]}
           </button>
         ))}
       </div>
-      <p className={m.small}>{t.kindNote[kind]}</p>
+      <p className={m.small}>{kind === "event" ? es?.note : t.kindNote[kind]}</p>
       <ul className={kind === "title" ? m.rwList : m.rwGrid}>
         {items.map((r) => {
           const have = owns(r, e);
-          const on = eq[kind] === r.id;
-          const label = rewardName(t, kind, r.id, badges);
+          const on = eq[r.kind] === r.id;
+          const label = rewardName(t, r.kind, r.id, badges);
           return (
             <li key={r.id}>
               <button
@@ -78,18 +103,23 @@ export function RewardsSheet({
                 className={`${m.rwItem} ${on ? m.rwOn : ""} ${have ? "" : m.rwLocked}`}
                 disabled={!have}
                 aria-pressed={on}
-                onClick={() => onProfile(equip(kind, r.id))}
+                onClick={() => onProfile(equip(r.kind, r.id))}
               >
                 {on && <span className={m.rwTag}>{t.on}</span>}
+                {r.limited && es && <span className={m.limitedTag}>{es.limited}</span>}
                 <span className={m.rwArt}>
-                  <RewardSwatch r={r} name={name} avatar={eq.avatar} />
+                  {r.kind === "title" && kind === "event" ? (
+                    <span className={titleClass(r.id)}>{label}</span>
+                  ) : (
+                    <RewardSwatch r={r} name={name} avatar={eq.avatar} />
+                  )}
                 </span>
                 <span className={m.rwName} style={kind === "title" && have ? { color: nameColour(eq.frame) } : undefined}>
-                  {label}
+                  {r.kind === "title" && kind === "event" ? t.tabs.title : label}
                 </span>
                 {!have && <span className={m.rwHow}>🔒{kind === "title" ? "" : ` ${how(r)}`}</span>}
                 {have && !("start" in r.unlock) && kind !== "title" && (
-                  <span className={`${m.rar} ${m[`rar_${tierOf(r)}`]}`}>{t.tiers[tierOf(r)]}</span>
+                  <span className={`${m.rar} ${m[`rar_${r.limited ? "x" : tierOf(r)}`]}`}>{r.limited && es ? es.name : t.tiers[tierOf(r)]}</span>
                 )}
               </button>
             </li>

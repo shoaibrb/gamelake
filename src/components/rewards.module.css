@@ -707,3 +707,267 @@
     font-size: 18px;
   }
 }
+
+/* Holiday Event 2026: candy-cane frame, festive names and titles, LIMITED tag */
+.fxCane {
+  background: none;
+}
+.fxCane::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#e8343f 0 15deg, #fff 15deg 30deg);
+  animation: spin 6s linear infinite;
+}
+.fxCane::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--fs) * -0.1);
+  z-index: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 calc(var(--fs) * 0.28) calc(var(--fs) * 0.04) rgba(255, 107, 122, 0.5);
+}
+.favTree {
+  position: absolute;
+  z-index: 4;
+  right: calc(var(--fs) * -0.12);
+  bottom: calc(var(--fs) * -0.1);
+  font-size: calc(var(--fs) * 0.32);
+  line-height: 1;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
+}
+.nmXmas {
+  background: linear-gradient(90deg, #ff6b7a, #fff, #7ee0a0, #fff, #ff6b7a);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: slide 4s linear infinite;
+}
+.tt_x {
+  background: linear-gradient(90deg, rgba(232, 52, 63, 0.22), rgba(46, 139, 87, 0.22));
+  color: #ffd6db;
+  box-shadow: inset 0 0 0 1px rgba(255, 143, 154, 0.45);
+}
+.tt_x::before {
+  content: "🎄 ";
+}
+.tt_x::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: sweep 2.8s ease-in-out infinite;
+}
+.limitedTag {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #e8343f;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.rar_x { background: linear-gradient(90deg, rgba(232, 52, 63, 0.25), rgba(46, 139, 87, 0.25)); color: #ffd6db; }
+@media (prefers-reduced-motion: reduce) {
+  .fxCane::before, .nmXmas, .tt_x::after { animation: none !important; }
+}
+.evChip {
+  background: linear-gradient(90deg, #a3202e, #1f6b44) !important;
+  color: #fff !important;
+}
+
+/* the event card (EventCard.tsx) */
+.ev {
+  position: relative;
+  margin: 0 0 var(--space-4);
+  padding: 16px 14px 14px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(160deg, var(--ev-from) 0%, var(--ev-via) 45%, var(--ev-to) 100%);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ev-accent) 35%, transparent);
+  color: #fff;
+}
+.evSnow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.evSnow i {
+  position: absolute;
+  top: -14px;
+  color: #fff;
+  font-style: normal;
+  opacity: 0.55;
+  animation: evFall linear infinite;
+}
+@keyframes evFall {
+  to { transform: translate(24px, 720px); }
+}
+.evTop {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.evKicker {
+  color: var(--ev-accent);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.evEnds {
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.evTitle {
+  position: relative;
+  margin: 6px 0 2px;
+  font: 900 20px/1.2 var(--font-display);
+}
+.evSub {
+  position: relative;
+  margin: 0;
+  color: #e2d6e2;
+  font-size: 13px;
+}
+.evTrack {
+  position: relative;
+  height: 86px;
+  margin: 18px 28px 4px 22px;
+}
+.evRail,
+.evFill {
+  position: absolute;
+  left: 0;
+  top: 24px;
+  height: 8px;
+  border-radius: 99px;
+}
+.evRail {
+  right: 0;
+  background: rgba(255, 255, 255, 0.12);
+}
+.evFill {
+  background: repeating-linear-gradient(135deg, #e8343f 0 8px, #fff 8px 16px);
+  background-size: 22.6px 22.6px;
+  animation: evBarber 1s linear infinite;
+}
+@keyframes evBarber {
+  to { background-position: 22.6px 0; }
+}
+.evMs {
+  position: absolute;
+  top: 0;
+  width: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transform: translateX(-50%);
+  text-align: center;
+}
+.evMsArt {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #1b2a3f;
+  box-shadow: 0 0 0 3px var(--ev-via);
+  font-size: 22px;
+  filter: grayscale(0.7) brightness(0.7);
+}
+.evMsDone .evMsArt {
+  box-shadow: 0 0 0 3px #7ee0a0;
+  filter: none;
+}
+.evMs small {
+  color: #e2d6e2;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.evMsDone small {
+  color: #7ee0a0;
+}
+.evCal {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.evCal li {
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #a99bb0;
+  font-size: 11px;
+  font-weight: 800;
+}
+.evCal li.evOn {
+  background: #2e8b57;
+  color: #fff;
+}
+.evCal li.evNow {
+  box-shadow: inset 0 0 0 2px var(--splash);
+  color: #fff;
+}
+.evCal li.evMissed {
+  opacity: 0.5;
+}
+.evActs {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.evCta,
+.evGhost,
+.evDone {
+  flex: 1;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.evCta { background: var(--splash); color: var(--on-splash); }
+.evGhost { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.evDone { background: rgba(126, 224, 160, 0.15); color: #7ee0a0; cursor: default; }
+.evCta:focus-visible, .evGhost:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.evCompact .evTrack { margin-bottom: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .evSnow { display: none; }
+  .evFill { animation: none; }
+}
+.big_x { background: radial-gradient(circle at 50% 38%, #5a1424 0, var(--surface) 62%); }
+.big_x .bigRays { background: repeating-conic-gradient(rgba(255, 107, 122, 0.1) 0 10deg, transparent 10deg 20deg); }
+.big_x .bigKicker { color: #ffb3bd; }

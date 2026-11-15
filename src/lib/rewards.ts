@@ -17,7 +17,9 @@ export type RewardKind = "avatar" | "frame" | "title" | "back" | "ball";
 /** How rare a reward is: it sets the label and, for frames, names and titles, how much it moves and shines. */
 export type Tier = "c" | "r" | "e" | "l";
 
-export type Unlock = { level: number } | { ach: string } | { start: true };
+import { eventDays, type EventDays } from "./events";
+
+export type Unlock = { level: number } | { ach: string } | { start: true } | { event: string; days: number };
 
 export type Reward = {
   id: string;
@@ -25,6 +27,8 @@ export type Reward = {
   unlock: Unlock;
   /** Common by default. */
   tier?: Tier;
+  /** A limited-time event's reward (src/lib/events.ts): its id. Shown with a LIMITED tag. */
+  limited?: string;
 };
 
 export type Equipped = { avatar: string; frame: string; title: string; back: string; ball: string };
@@ -56,6 +60,9 @@ export const REWARDS: Reward[] = [
   { id: "dragon", kind: "avatar", unlock: { level: 16 }, tier: "e" },
   { id: "octo", kind: "avatar", unlock: { level: 22 }, tier: "l" },
   { id: "alien", kind: "avatar", unlock: { ach: "streak-30" }, tier: "l" },
+  // Holiday Event 2026 (1–31 Dec): days with a daily played
+  { id: "flurry", kind: "avatar", unlock: { event: "holiday2026", days: 12 }, tier: "e", limited: "holiday2026" },
+  { id: "ginger", kind: "avatar", unlock: { event: "holiday2026", days: 20 }, tier: "l", limited: "holiday2026" },
 
   { id: "classic", kind: "back", unlock: { start: true } },
   { id: "felt", kind: "back", unlock: { level: 2 } },
@@ -78,9 +85,11 @@ export const REWARDS: Reward[] = [
   { id: "sky", kind: "frame", unlock: { level: 9 }, tier: "r" },
   { id: "violet", kind: "frame", unlock: { level: 13 }, tier: "e" },
   { id: "aurora", kind: "frame", unlock: { level: 20 }, tier: "l" },
+  { id: "cane", kind: "frame", unlock: { event: "holiday2026", days: 3 }, tier: "e", limited: "holiday2026" },
 
   { id: "none", kind: "title", unlock: { start: true } },
   ...TITLE_ACH.map((a): Reward => ({ id: a, kind: "title", unlock: { ach: a }, tier: TITLE_TIER[a] ?? "c" })),
+  { id: "holiday-hero", kind: "title", unlock: { event: "holiday2026", days: 7 }, tier: "e", limited: "holiday2026" },
 ];
 
 export const tierOf = (r: Reward | undefined): Tier => r?.tier ?? "c";
@@ -93,6 +102,7 @@ export const FRAME_LOOK: Record<string, { ring: string; name: string; glow?: boo
   sky: { ring: "#6cc8ff", name: "#7fd0ff", glow: true },
   violet: { ring: "#b48cff", name: "#c3a3ff", glow: true },
   aurora: { ring: "conic-gradient(#c8f53b, #6cc8ff, #b48cff, #ff8fb1, #ffcf4a, #c8f53b)", name: "#a8f0d8", glow: true },
+  cane: { ring: "repeating-conic-gradient(#e8343f 0 15deg, #ffffff 15deg 30deg)", name: "#ffd6db", glow: true },
   crown: { ring: "#ffcf4a", name: "#ffcf4a", glow: true },
 };
 
@@ -109,12 +119,13 @@ export const BALL_LOOK: Record<string, { color: string; glow?: string }> = {
 /** Card backs are pictures in public/cards/backs/ ("classic" is the old back). */
 export const backUrl = (id: string) => (id === "classic" || !REWARDS.some((r) => r.kind === "back" && r.id === id) ? "/cards/back.svg" : `/cards/backs/${id}.svg`);
 
-export type Earned = { level: number; ach: Record<string, unknown> | null | undefined };
+export type Earned = { level: number; ach: Record<string, unknown> | null | undefined; ev?: EventDays | null };
 
 export function owns(r: Reward, e: Earned): boolean {
   const u = r.unlock;
   if ("start" in u) return true;
   if ("level" in u) return e.level >= u.level;
+  if ("event" in u) return eventDays(e.ev, u.event) >= u.days;
   return !!e.ach?.[u.ach];
 }
 
@@ -156,7 +167,7 @@ export function parseFlair(code: string | null | undefined): { frame: string; ti
   const [f, t, a] = (code ?? "").split("~");
   return {
     frame: f && FRAME_LOOK[f] ? f : "none",
-    title: t && (TITLE_ACH as readonly string[]).includes(t) ? t : "none",
+    title: t && REWARDS.some((r) => r.kind === "title" && r.id === t) ? t : "none",
     avatar: a && REWARDS.some((r) => r.kind === "avatar" && r.id === a) ? a : "letter",
   };
 }

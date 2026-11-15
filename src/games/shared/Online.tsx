@@ -23,7 +23,7 @@ import o from "./online.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
 import { FRAME_LOOK, parseFlair } from "@/lib/rewards";
 import { nameClass } from "@/components/Flair";
-import { rewardsStrings } from "@/lib/rewardsStrings";
+import { rewardsStrings, titleName } from "@/lib/rewardsStrings";
 import { retentionStrings } from "@/lib/retentionStrings";
 import { useOnline } from "@/lib/offline";
 import { offlineStrings } from "@/lib/offlineStrings";
@@ -572,7 +572,7 @@ export function OnlineBar({
     const fl = p && !p.bot ? parseFlair(p.hat) : null;
     const look = fl ? FRAME_LOOK[fl.frame] : undefined;
     const ring = look ? { boxShadow: `0 0 0 2px var(--surface-raised), 0 0 0 4px ${look.name}` } : undefined;
-    const title = fl && fl.title !== "none" ? (achNames[fl.title]?.[0] ?? "") : "";
+    const title = fl && fl.title !== "none" ? titleName(locale, fl.title, achNames) : "";
     const active = showTurn && v.status === "playing" && v.turn === i;
     const right = two && i !== v.you;
     return (

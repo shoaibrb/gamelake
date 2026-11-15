@@ -14,7 +14,7 @@ export function frameOf(code: string | null | undefined, crown?: boolean): strin
 }
 
 /** How a frame behaves on screen: plain ring, breathing glow, fire, orbiting sparkles, rainbow, gold. */
-const FRAME_FX: Record<string, string> = { sky: "fxRare", ember: "fxEmber", violet: "fxOrbit", aurora: "fxAurora", crown: "fxCrown" };
+const FRAME_FX: Record<string, string> = { sky: "fxRare", ember: "fxEmber", violet: "fxOrbit", aurora: "fxAurora", crown: "fxCrown", cane: "fxCane" };
 
 /** The tier a frame gives the name and title next to it. */
 export const frameTier = (frame: string): Tier | "gold" => (frame === "crown" ? "gold" : tierOf(rewardOf("frame", frame)));
@@ -62,6 +62,7 @@ export function FramedAvatar({
         </>
       )}
       {frame === "crown" && <span className={m.favCrown}>👑</span>}
+      {frame === "cane" && <span className={m.favTree}>🎄</span>}
     </span>
   );
 }
@@ -71,12 +72,16 @@ export const nameColour = (frame: string) => FRAME_LOOK[frame]?.name;
 
 /** Class for a name in its frame's tier: legendary rainbow, gold shine, epic glow. */
 export function nameClass(frame: string): string {
+  if (frame === "cane") return m.nmXmas;
   const t = frameTier(frame);
   return t === "l" ? m.nmLeg : t === "gold" ? m.nmGold : t === "e" ? m.nmEpic : "";
 }
 
 /** Class for a title tag by the title's own tier. */
-export const titleClass = (id: string) => `${m.titleTag} ${m[`tt_${tierOf(rewardOf("title", id))}`]}`;
+export const titleClass = (id: string) => {
+  const r = rewardOf("title", id);
+  return `${m.titleTag} ${r?.limited ? m.tt_x : m[`tt_${tierOf(r)}`]}`;
+};
 
 /** A small picture of a reward: the card back, the ball, the avatar, the frame on your avatar, or the title's badge icon. */
 export function RewardSwatch({ r, name, avatar, size = 1 }: { r: Reward; name: string; avatar?: string; size?: number }) {
@@ -95,7 +100,7 @@ export function RewardSwatch({ r, name, avatar, size = 1 }: { r: Reward; name: s
   const big = size > 1.5 ? "xxl" : size > 1 ? "xl" : size < 0.8 ? "sm" : "lg";
   if (r.kind === "avatar") return <FramedAvatar name={name} frame="none" avatar={r.id} size={big} />;
   if (r.kind === "frame") return <FramedAvatar name={name} frame={r.id} avatar={avatar} size={big} />;
-  return <span className={m.rwTitleIcon}>{ACHIEVEMENTS.find((a) => a.id === r.id)?.icon ?? "🏷️"}</span>;
+  return <span className={m.rwTitleIcon}>{ACHIEVEMENTS.find((a) => a.id === r.id)?.icon ?? (r.limited ? "🎄" : "🏷️")}</span>;
 }
 
 /** All avatars, for code that lists them. */

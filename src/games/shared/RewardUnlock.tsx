@@ -4,18 +4,20 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { REWARDS, tierOf, unlockedBetween, type Reward } from "@/lib/rewards";
 import { rewardName, rewardsStrings } from "@/lib/rewardsStrings";
+import { eventStrings } from "@/lib/eventStrings";
 import { retentionStrings } from "@/lib/retentionStrings";
 import { localePath, type Locale } from "@/lib/i18n";
 import { RewardSwatch } from "@/components/Flair";
-import { equip, equippedOf, levelFromXp, loadProfile } from "./profile";
+import { equip, equippedOf, levelFromXp, loadProfile, recentEventUnlocks } from "./profile";
 import r from "@/components/rewards.module.css";
 
 /** Rewards a finished game just unlocked: by the level it reached, or by the badges it earned. Wearables first. */
 export function newRewards(xpNow: number, xpGained: number, badges: string[]): Reward[] {
   const before = levelFromXp(Math.max(0, xpNow - xpGained)).level;
   const now = levelFromXp(xpNow).level;
-  const got = [...unlockedBetween(before, now), ...REWARDS.filter((x) => "ach" in x.unlock && badges.includes(x.unlock.ach))];
-  return got.sort((a, b) => Number(a.kind === "title") - Number(b.kind === "title"));
+  const got = [...recentEventUnlocks(), ...unlockedBetween(before, now), ...REWARDS.filter((x) => "ach" in x.unlock && badges.includes(x.unlock.ach))];
+  // limited (event) prizes first, then wearables, titles last
+  return got.sort((a, b) => Number(!a.limited) - Number(!b.limited) || Number(a.kind === "title") - Number(b.kind === "title"));
 }
 
 /** The end card's unlock: the new reward big, with "Use it now" (and a link to all rewards when there are more). */
@@ -25,7 +27,7 @@ export function RewardUnlock({ locale, items, name }: { locale: Locale; items: R
   const [used, setUsed] = useState(false);
   const first = items[0];
   // epic and legendary unlocks get the whole screen first (once), then the small card stays on the end card
-  const big = !!first && (tierOf(first) === "e" || tierOf(first) === "l");
+  const big = !!first && (tierOf(first) === "e" || tierOf(first) === "l" || !!first.limited);
   const [show, setShow] = useState(big);
   useEffect(() => {
     if (!show) return;
@@ -37,16 +39,22 @@ export function RewardUnlock({ locale, items, name }: { locale: Locale; items: R
   const wearing = used || equippedOf(loadProfile())[first.kind] === first.id;
   const use = () => (equip(first.kind, first.id), setUsed(true));
   const tier = tierOf(first);
-  const why = "level" in first.unlock ? t.unlockedAt(first.unlock.level) : "ach" in first.unlock ? t.earn(badges[first.unlock.ach]?.[0] ?? "") : "";
+  const es = first.limited ? eventStrings[first.limited]?.[locale] : undefined;
+  const why =
+    "level" in first.unlock
+      ? t.unlockedAt(first.unlock.level)
+      : "ach" in first.unlock
+        ? t.earn(badges[first.unlock.ach]?.[0] ?? "")
+        : "event" in first.unlock && es
+          ? `${es.name} · ${es.days(first.unlock.days)}`
+          : "";
   const overlay =
     show && typeof document !== "undefined"
       ? createPortal(
-          <div className={`${r.bigUnlock} ${r[`big_${tier}`]}`} role="dialog" aria-modal="true" aria-label={t.newUnlock}>
+          <div className={`${r.bigUnlock} ${r[`big_${es ? "x" : tier}`]}`} role="dialog" aria-modal="true" aria-label={t.newUnlock}>
             <div className={r.bigRays} aria-hidden="true" />
             <div className={r.bigBody}>
-              <p className={r.bigKicker}>
-                {t.newUnlock} · {t.tiers[tier]}
-              </p>
+              <p className={r.bigKicker}>{es ? `${es.limited} · ${es.name}` : `${t.newUnlock} · ${t.tiers[tier]}`}</p>
               <h2 className={r.bigName}>{rewardName(t, first.kind, first.id, badges)}</h2>
               <p className={r.bigWhy}>
                 {t.tabs[first.kind]} · {why}
