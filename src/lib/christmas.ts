@@ -21,13 +21,18 @@ export const christmasSegment: Record<Locale, string> = {
 export const christmasPath = (l: Locale) => localePath(l, `${christmasSegment[l]}/`);
 export const christmasAlternates = Object.fromEntries(locales.map((l) => [l, christmasPath(l)])) as Record<Locale, string>;
 
-/** The header link and Games-menu tile show until this day (build date, Europe-ish midnight is fine). */
-export const SEASON_START = "2026-11-15";
+/**
+ * The page is up and in the footer all year. The red header pill and the Games-menu tile switch on in the
+ * visitor's browser from NAV_START (too early before December), by `seasonScript` marking <html data-xmas>.
+ * Builds before SEASON_END render them (hidden until then); builds after it leave them out.
+ */
+export const NAV_START = "2026-12-01";
 export const SEASON_END = "2027-01-07";
 export function christmasSeason(d = new Date()): boolean {
-  const k = d.toISOString().slice(0, 10);
-  return k >= SEASON_START && k < SEASON_END;
+  return d.toISOString().slice(0, 10) < SEASON_END;
 }
+/** Inline <head> script: the visitor's own date decides, so the header turns on without a new build. */
+export const seasonScript = `(function(){try{var n=new Date(),k=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2);if((k>="${NAV_START}"&&k<"${SEASON_END}")||/[?&]xmas=1/.test(location.search))document.documentElement.dataset.xmas="1"}catch(e){}})();`;
 
 /** An entry is a game or one of its variation pages. */
 export type XEntry = { game: Game; variant?: Variant; name: Record<Locale, string> };
@@ -51,6 +56,10 @@ export const christmasGroups: { id: GroupId; ids: string[] }[] = [
   { id: "puzzles", ids: ["wordsearch-christmas", "xmasquiz-riddles", "jigsaw", "crossword", "scramble", "memory"] },
   { id: "cosy", ids: ["minigolf", "solitaire", "mahjong", "drift", "chess", "ludo"] },
 ];
+/** The tree's ornaments (labels in `xm.orn`, same order). */
+export const ORNAMENTS = ["xmasquiz", "bingo-christmas", "wordsearch-christmas", "hopsketch", "minigolf", "solitaire"];
+/** The countdown's day: Christmas, or New Year's Day for the Turkish yılbaşı page. */
+export const countdownTo = (l: Locale): [number, number] => (l === "tr" ? [0, 1] : [11, 25]);
 export const christmasEntries = (ids: string[]) => ids.map(entry).filter((e): e is XEntry => !!e);
 export const christmasAll = () => christmasEntries(christmasGroups.flatMap((g) => g.ids));
 
@@ -62,6 +71,8 @@ type Words = {
   h1: string;
   intro: string;
   cta: string;
+  /** the hub's Christmas look: hero, countdown, advent calendar, tree ornaments, gift tags, Santa letter */
+  xm: { kicker: string; cta2: string; sleeps: string; merry: string; advent: string; adventText: string; adventSoon: string; open: string; orn: string[]; tags: Record<string, string>; dear: string };
   groups: Record<GroupId, { title: string; text: string }>;
   faqH2: string;
   faq: [string, string][];
@@ -79,6 +90,7 @@ export const christmasWords: Record<Locale, Words> = {
     h1: "Christmas games",
     intro: "Free **Christmas games** for the whole family: a Christmas quiz with 130 questions, **Christmas bingo** with printable cards, a drawing game, Christmas word search and riddles. Play on one phone round the table or **online with family** far away. No sign-up, no download.",
     cta: "Start the Christmas Quiz",
+    xm: {"kicker": "Free · No sign-up", "cta2": "Play Christmas Bingo", "sleeps": "Sleeps till Christmas", "merry": "Merry Christmas!", "advent": "Advent calendar", "adventText": "A door a day until Christmas Eve, with five new Christmas questions behind each one.", "adventSoon": "The first door opens on 1 December. Want a head start? Today's quiz is ready.", "open": "Open", "orn": ["Quiz", "Bingo", "Word Search", "Drawing", "Mini Golf", "Solitaire"], "tags": {"xmasquiz": "2–8 online", "bingo-christmas": "Printable", "hopsketch": "2–8 online", "bingo-caller": "For the TV", "xmasquiz-emoji": "Emoji", "xmasquiz-movies": "Films"}, "dear": "Dear Santa,"},
     groups: {
       together: { title: "Christmas party games", text: "For the family table or a video call: everyone plays at once, online or on one phone." },
       puzzles: { title: "Christmas puzzles and word games", text: "Quiet games for the cosy hours: Christmas words, riddles and pictures." },
@@ -103,6 +115,7 @@ export const christmasWords: Record<Locale, Words> = {
     h1: "Juegos de Navidad",
     intro: "**Juegos navideños** gratis para toda la familia: un quiz de Navidad con 130 preguntas, **bingo de Navidad** con cartones para imprimir, un juego de dibujar, sopa de letras y adivinanzas navideñas. Juega pasando el móvil por la mesa u **online con la familia** que está lejos. Sin registro ni descargas.",
     cta: "Empezar el quiz de Navidad",
+    xm: {"kicker": "Gratis · Sin registro", "cta2": "Jugar al bingo de Navidad", "sleeps": "Días para Navidad", "merry": "¡Feliz Navidad!", "advent": "Calendario de Adviento", "adventText": "Una puerta cada día hasta Nochebuena, con cinco preguntas navideñas nuevas detrás de cada una.", "adventSoon": "La primera puerta se abre el 1 de diciembre. ¿Quieres adelantarte? El quiz de hoy ya está listo.", "open": "Abrir", "orn": ["Quiz", "Bingo", "Sopa de letras", "Dibujar", "Minigolf", "Solitario"], "tags": {"xmasquiz": "2–8 online", "bingo-christmas": "Para imprimir", "hopsketch": "2–8 online", "bingo-caller": "Para la tele", "xmasquiz-emoji": "Emoji", "xmasquiz-movies": "Películas"}, "dear": "Querido Papá Noel:"},
     groups: {
       together: { title: "Juegos de Navidad en grupo", text: "Para la mesa o una videollamada: juegan todos a la vez, online o en un móvil." },
       puzzles: { title: "Pasatiempos navideños", text: "Juegos tranquilos para las tardes de invierno: palabras, adivinanzas e imágenes de Navidad." },
@@ -127,6 +140,7 @@ export const christmasWords: Record<Locale, Words> = {
     h1: "Jogos e brincadeiras de Natal",
     intro: "**Brincadeiras de Natal** grátis para a família toda: um quiz de Natal com 130 perguntas, **bingo de Natal** com cartelas para imprimir, um jogo de desenhar, caça-palavras e charadas de Natal. Jogue passando o celular pela mesa ou **online com a família** que está longe. Sem cadastro e sem download.",
     cta: "Começar o quiz de Natal",
+    xm: {"kicker": "Grátis · Sem cadastro", "cta2": "Jogar bingo de Natal", "sleeps": "Dias até o Natal", "merry": "Feliz Natal!", "advent": "Calendário do Advento", "adventText": "Uma porta por dia até a véspera de Natal, com cinco perguntas novas de Natal atrás de cada uma.", "adventSoon": "A primeira porta abre em 1º de dezembro. Quer começar antes? O quiz de hoje já está pronto.", "open": "Abrir", "orn": ["Quiz", "Bingo", "Caça-palavras", "Desenho", "Minigolfe", "Paciência"], "tags": {"xmasquiz": "2–8 online", "bingo-christmas": "Para imprimir", "hopsketch": "2–8 online", "bingo-caller": "Para a TV", "xmasquiz-emoji": "Emoji", "xmasquiz-movies": "Filmes"}, "dear": "Querido Papai Noel,"},
     groups: {
       together: { title: "Brincadeiras de Natal em grupo", text: "Para a ceia ou uma chamada de vídeo: todos jogam juntos, online ou num celular." },
       puzzles: { title: "Passatempos de Natal", text: "Jogos tranquilos para as tardes de fim de ano: palavras, charadas e imagens de Natal." },
@@ -151,6 +165,7 @@ export const christmasWords: Record<Locale, Words> = {
     h1: "Yılbaşı oyunları",
     intro: "Tüm aile için ücretsiz **yılbaşı oyunları**: 130 soruluk bilgi yarışması, yazdırılabilir kartlarla **yılbaşı tombalası**, çiz ve tahmin et, kelime avı ve kış bilmeceleri. Telefonu sofrada dolaştırarak ya da uzaktaki aileyle **çevrimiçi** oyna. Üyelik ve indirme yok.",
     cta: "Yarışmayı başlat",
+    xm: {"kicker": "Ücretsiz · Üyelik yok", "cta2": "Tombala oyna", "sleeps": "Yılbaşına kalan gün", "merry": "Mutlu yıllar!", "advent": "Aralık takvimi", "adventText": "24 Aralık'a kadar her gün bir kapı, her kapının ardında beş yeni kış sorusu.", "adventSoon": "İlk kapı 1 Aralık'ta açılıyor. Beklemek istemiyor musun? Bugünün yarışması hazır.", "open": "Aç", "orn": ["Yarışma", "Tombala", "Kelime avı", "Çizim", "Mini golf", "Solitaire"], "tags": {"xmasquiz": "2–8 çevrimiçi", "bingo-christmas": "Yazdırılabilir", "hopsketch": "2–8 çevrimiçi", "bingo-caller": "TV için", "xmasquiz-emoji": "Emoji", "xmasquiz-movies": "Filmler"}, "dear": "Sevgili Noel Baba,"},
     groups: {
       together: { title: "Yılbaşı parti oyunları", text: "Sofra ya da görüntülü arama için: herkes aynı anda oynar, çevrimiçi ya da tek telefonda." },
       puzzles: { title: "Yılbaşı bulmacaları", text: "Kış akşamları için sakin oyunlar: kelimeler, bilmeceler ve resimler." },
@@ -175,6 +190,7 @@ export const christmasWords: Record<Locale, Words> = {
     h1: "Jeux de Noël",
     intro: "Des **jeux de Noël** gratuits pour toute la famille : un quiz de Noël de 130 questions, un **loto de Noël** avec cartons à imprimer, un jeu de dessin, des mots mêlés et des devinettes de Noël. Jouez en vous passant le téléphone à table ou **en ligne en famille** à distance. Sans inscription ni téléchargement.",
     cta: "Lancer le quiz de Noël",
+    xm: {"kicker": "Gratuit · Sans inscription", "cta2": "Jouer au loto de Noël", "sleeps": "Jours avant Noël", "merry": "Joyeux Noël !", "advent": "Calendrier de l'Avent", "adventText": "Une porte par jour jusqu'au réveillon, avec cinq nouvelles questions de Noël derrière chacune.", "adventSoon": "La première porte s'ouvre le 1er décembre. Envie de commencer ? Le quiz du jour est prêt.", "open": "Ouvrir", "orn": ["Quiz", "Loto", "Mots mêlés", "Dessin", "Mini-golf", "Solitaire"], "tags": {"xmasquiz": "2–8 en ligne", "bingo-christmas": "À imprimer", "hopsketch": "2–8 en ligne", "bingo-caller": "Pour la télé", "xmasquiz-emoji": "Emoji", "xmasquiz-movies": "Films"}, "dear": "Cher Père Noël,"},
     groups: {
       together: { title: "Jeux de soirée de Noël", text: "Pour la table du réveillon ou un appel vidéo : tout le monde joue en même temps." },
       puzzles: { title: "Casse-tête et jeux de mots de Noël", text: "Des jeux calmes pour les après-midi d'hiver : mots, devinettes et images de Noël." },
@@ -199,6 +215,7 @@ export const christmasWords: Record<Locale, Words> = {
     h1: "Weihnachtsspiele",
     intro: "Kostenlose **Weihnachtsspiele** für die ganze Familie: ein Weihnachtsquiz mit 130 Fragen, **Weihnachtsbingo** mit Karten zum Ausdrucken, ein Zeichenspiel, ein Weihnachts-Suchsel und Weihnachtsrätsel. Spielt reihum an einem Handy am Tisch oder **online mit der Familie** in der Ferne. Ohne Anmeldung, ohne Download.",
     cta: "Weihnachtsquiz starten",
+    xm: {"kicker": "Kostenlos · Ohne Anmeldung", "cta2": "Weihnachtsbingo spielen", "sleeps": "Tage bis Weihnachten", "merry": "Frohe Weihnachten!", "advent": "Adventskalender", "adventText": "Jeden Tag ein Türchen bis Heiligabend, hinter jedem fünf neue Weihnachtsfragen.", "adventSoon": "Das erste Türchen geht am 1. Dezember auf. Schon jetzt loslegen? Das Quiz von heute wartet.", "open": "Öffnen", "orn": ["Quiz", "Bingo", "Suchsel", "Zeichnen", "Minigolf", "Solitär"], "tags": {"xmasquiz": "2–8 online", "bingo-christmas": "Zum Ausdrucken", "hopsketch": "2–8 online", "bingo-caller": "Für den Fernseher", "xmasquiz-emoji": "Emoji", "xmasquiz-movies": "Filme"}, "dear": "Lieber Weihnachtsmann,"},
     groups: {
       together: { title: "Weihnachtsspiele für die Familie", text: "Für den Familientisch oder einen Videoanruf: Alle spielen gleichzeitig, online oder an einem Handy." },
       puzzles: { title: "Weihnachtsrätsel und Wortspiele", text: "Ruhige Spiele für gemütliche Stunden: Weihnachtswörter, Rätsel und Bilder." },
@@ -223,6 +240,7 @@ export const christmasWords: Record<Locale, Words> = {
     h1: "Giochi di Natale",
     intro: "**Giochi di Natale** gratis per tutta la famiglia: la **tombola di Natale** con le cartelle da stampare, un quiz di Natale con 130 domande, un gioco di disegno, il cerca parole e gli indovinelli di Natale. Giocate passandovi il telefono a tavola oppure **online con la famiglia** lontana. Senza registrazione né download.",
     cta: "Inizia il quiz di Natale",
+    xm: {"kicker": "Gratis · Senza registrazione", "cta2": "Gioca a tombola", "sleeps": "Giorni a Natale", "merry": "Buon Natale!", "advent": "Calendario dell'Avvento", "adventText": "Una porta al giorno fino alla Vigilia, con cinque nuove domande di Natale dietro ognuna.", "adventSoon": "La prima porta si apre il 1° dicembre. Vuoi iniziare prima? Il quiz di oggi è pronto.", "open": "Apri", "orn": ["Quiz", "Tombola", "Cerca parole", "Disegno", "Minigolf", "Solitario"], "tags": {"xmasquiz": "2–8 online", "bingo-christmas": "Da stampare", "hopsketch": "2–8 online", "bingo-caller": "Per la TV", "xmasquiz-emoji": "Emoji", "xmasquiz-movies": "Film"}, "dear": "Caro Babbo Natale,"},
     groups: {
       together: { title: "Giochi da fare a Natale in compagnia", text: "Per la tavolata o una videochiamata: tutti giocano insieme, online o su un telefono." },
       puzzles: { title: "Passatempi di Natale", text: "Giochi tranquilli per i pomeriggi d'inverno: parole, indovinelli e immagini di Natale." },
@@ -247,6 +265,7 @@ export const christmasWords: Record<Locale, Words> = {
     h1: "Gry świąteczne",
     intro: "Darmowe **gry świąteczne** dla całej rodziny: quiz świąteczny ze 130 pytaniami, **bingo świąteczne** z kartami do druku, gra w rysowanie, wykreślanka i zagadki świąteczne. Grajcie, podając sobie telefon przy stole, albo **online z rodziną** daleko. Bez rejestracji i pobierania.",
     cta: "Zacznij quiz świąteczny",
+    xm: {"kicker": "Za darmo · Bez rejestracji", "cta2": "Zagraj w bingo", "sleeps": "Dni do świąt", "merry": "Wesołych Świąt!", "advent": "Kalendarz adwentowy", "adventText": "Jedno okienko dziennie aż do Wigilii, za każdym pięć nowych świątecznych pytań.", "adventSoon": "Pierwsze okienko otwiera się 1 grudnia. Chcesz zacząć wcześniej? Dzisiejszy quiz już czeka.", "open": "Otwórz", "orn": ["Quiz", "Bingo", "Wykreślanka", "Rysowanie", "Minigolf", "Pasjans"], "tags": {"xmasquiz": "2–8 online", "bingo-christmas": "Do druku", "hopsketch": "2–8 online", "bingo-caller": "Na telewizor", "xmasquiz-emoji": "Emoji", "xmasquiz-movies": "Filmy"}, "dear": "Drogi Mikołaju,"},
     groups: {
       together: { title: "Zabawy świąteczne w grupie", text: "Na wigilijny stół albo rozmowę wideo: wszyscy grają naraz, online albo na jednym telefonie." },
       puzzles: { title: "Świąteczne łamigłówki", text: "Spokojne gry na zimowe popołudnia: słowa, zagadki i obrazki." },
