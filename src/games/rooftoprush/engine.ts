@@ -11,7 +11,7 @@ export const ROOF_W = 7.4;
 export const LANES = [-1, 0, 1] as const;
 
 export type Heading = 0 | 1 | 2 | 3; // 0 = -Z, 1 = +X, 2 = +Z, 3 = -X
-export type ObKind = "block" | "low" | "high" | "net" | "gap" | "coin" | "box" | "boost" | "hatch" | "vent" | "swing" | "drum" | "turbine" | "pallet" | "billboard";
+export type ObKind = "block" | "low" | "high" | "net" | "gap" | "coin" | "box" | "boost" | "hatch" | "vent" | "swing" | "drum" | "turbine" | "pallet" | "billboard" | "skylight";
 /** Steam vents: a burst every VENT_PERIOD seconds for VENT_ON seconds (each vent on its own beat). */
 export const VENT_PERIOD = 2.4, VENT_ON = 0.9;
 export const ventActive = (ob: { d: number }, t: number) => (t + ob.d * 0.37) % VENT_PERIOD < VENT_ON;
@@ -37,7 +37,7 @@ export const palletX = (ob: { d: number }, t: number) => Math.sin(t * 1.15 + ob.
  *  direction (cos = toward the middle of the roof, sin = along it). */
 export const boardAngle = (ob: { d: number }, t: number) => t * 1.25 + ob.d * 0.8;
 export const boardBlocks = (ob: { d: number }, t: number) => Math.cos(boardAngle(ob, t)) > 0.68;
-export type Ob = { kind: ObKind; d: number; lane: number; len?: number; plank?: boolean; /** gap: how much higher (+) or lower (−) the roof after it is */ rise?: number; taken?: boolean[]; skin?: number; item?: Power; /** rolling drums: which roll last hit each runner */ hitRoll?: Record<number, number> };
+export type Ob = { kind: ObKind; d: number; lane: number; len?: number; plank?: boolean; /** gap: how much higher (+) or lower (−) the roof after it is */ rise?: number; /** gap: a wide one crossed on ziplines in the outer lanes */ zip?: boolean; taken?: boolean[]; skin?: number; item?: Power; /** rolling drums: which roll last hit each runner */ hitRoll?: Record<number, number> };
 /** A floor tile on a shortcut: some crumble a moment after someone steps on them (which ones changes every run). */
 export type Tile = { d: number; crumble: boolean; state: 0 | 1 | 2; at: number };
 /** Seconds before a fallen tile slides back into place. */
@@ -90,11 +90,15 @@ export function groundY(s: { y0?: number; obs: Ob[] }, d: number, lane: number) 
   for (const o of s.obs) {
     if (o.kind !== "gap" || d < o.d || d >= o.d + (o.len ?? 4)) continue;
     const a = roofY(s, o.d), b = a + (o.rise ?? 0);
-    if (o.plank && lane === o.skin) return a + (b - a) * ((d - o.d) / (o.len ?? 4));
+    if ((o.plank && lane === o.skin) || (o.zip && lane !== 0)) return a + (b - a) * ((d - o.d) / (o.len ?? 4));
     return Math.min(a, b);
   }
   return roofY(s, d);
 }
+/** Is there a gap at d (so no skylight goes right after it)? */
+const s0Gap = (s: { obs: Ob[] }, d: number) => s.obs.some((o) => o.kind === "gap" && o.d >= d - 1 && o.d <= d + 1);
+/** The zip gap a runner at d is over, if any. */
+export const zipAt = (s: { obs: Ob[] }, d: number) => s.obs.find((o) => o.kind === "gap" && o.zip && d >= o.d && d < o.d + (o.len ?? 4));
 /** The shortcut's lane in a fork section (−1 or +1). */
 export const shortLane = (s: { forkSide?: -1 | 1 }) => s.forkSide ?? -1;
 /** Sideways bend of a fork branch at distance d (0 outside the fork); `short` = the shortcut branch. */
@@ -121,6 +125,9 @@ export type Runner = {
   vy: number;
   slide: number;
   stun: number;
+  /** Climbing a drainpipe up a step: seconds left, and the height being climbed. */
+  climb?: number;
+  climbH?: number;
   /** Seconds left before a runner who fell climbs back on. */
   fall: number;
   trapped: number;
@@ -262,7 +269,20 @@ export class Course {
       }
       // no gap right before a fork or the corner
       const nearFork = fork && d > sec.forkA! - 26 && d < sec.forkA!;
+      // now and then a wide gap (16–22 m) down to a lower roof, crossed on ziplines in the outer lanes
+      const hz = Math.abs(Math.sin(sec.i * 31.7 + d * 11.3) * 9631.17) % 1;
+      const zl = 16 + Math.floor(hz * 1000) % 7;
+      const cur = roofY(sec, d);
+      if (sec.i > 0 && hz < 0.16 && !nearFork && cur > -2 && d + zl < len - 24 && (!fork || d + zl < sec.forkA! - 26)) {
+        const rise = -Math.min(4.5 + cur, 2 + (hz * 37 % 1) * 1.5);
+        sec.obs.push({ kind: "gap", d, lane: 0, len: zl, zip: true, rise });
+        d += zl + 12;
+        continue;
+      }
       this.pattern(sec, d, false, nearFork || d > len - 20);
+      // a glass skylight in a lane between obstacles: slide over it for speed, run on it and you slip
+      const hs = Math.abs(Math.sin(sec.i * 7.31 + d * 3.77) * 4517.3) % 1;
+      if (hs < 0.14 && d + 12 < len - 14 && !nearFork && !s0Gap(sec, d)) sec.obs.push({ kind: "skylight", d: d + 6, lane: Math.floor(hs * 100) % 3 - 1, len: 5 });
       d += 12 + Math.floor(r() * 5);
     }
     if (fork) sec.obs.push({ kind: "boost", d: sec.forkA! + 4, lane: shortLane(sec), len: sec.forkB! - sec.forkA! - 8 });
@@ -442,6 +462,7 @@ export class Race {
     const want: "L" | "R" = dir < 0 ? "L" : "R";
     if (r.grabbedBy >= 0) { this.breakFree(r); return; }
     if (r.slip > 0) return; // sliding on ice: no steering
+    if (this.zipping(r) || (r.climb ?? 0) > 0) return; // hanging on a zipline or climbing
     if (!r.turned && r.d > s.len - 16 && s.turn === want && r.hold <= 0) {
       r.turned = true;
       // already past the start of the curve: turn on the spot into the next section
@@ -513,7 +534,7 @@ export class Race {
     this.log(`${r.name} ${why}`, r.color);
   }
   jump(r: Runner) {
-    if (r.out || r.fall > 0) return;
+    if (r.out || r.fall > 0 || this.zipping(r) || (r.climb ?? 0) > 0) return;
     if (r.trapped > 0) { this.struggle(r); return; }
     if (r.grabbedBy >= 0) { this.breakFree(r); return; }
     if (r.slip > 0 || r.hold > 0) return;
@@ -525,7 +546,7 @@ export class Race {
     }
   }
   slide(r: Runner) {
-    if (r.out || r.fall > 0) return;
+    if (r.out || r.fall > 0 || this.zipping(r) || (r.climb ?? 0) > 0) return;
     if (r.trapped > 0) { this.struggle(r); return; }
     if (r.grabbedBy >= 0) { this.breakFree(r); return; }
     if (r.y > 0) r.vy = Math.min(r.vy, -10);
@@ -604,6 +625,8 @@ export class Race {
     o.pushedBy = -1; o.counterT = 0;
     if (r) r.pushing = -1;
     const s = this.course.sections[o.sec];
+    const zg = zipAt(s, o.d);
+    if (zg && o.lane !== 0) { this.dropOff(o, `knocked off the zipline${r ? " by " + r.name : ""}`, zg.d + (zg.len ?? 4) + 0.5); return; }
     const fork = this.inForkGirder(o);
     const fromSide = !!r && r.lane !== o.lane;
     let dir: -1 | 1 = r && r.lane !== o.lane ? (o.lane > r.lane ? 1 : -1) : this.rnd() < 0.5 ? -1 : 1;
@@ -901,6 +924,13 @@ export class Race {
     }
     const before = r.d;
     const gb = groundY(this.course.sections[r.sec], r.d, r.lane);
+    if ((r.climb ?? 0) > 0) {
+      // climbing the drainpipe: stays at the wall until up
+      r.climb = (r.climb ?? 0) - dt;
+      if (r.climb <= 0) { r.climb = 0; r.speed = Math.max(r.speed, 6.5); }
+      return;
+    }
+    if (this.zipping(r)) r.speed = Math.max(r.speed, 16);
     r.d += r.speed * dt;
     const s = this.course.sections[r.sec];
     // the roof under you changed height: step up a plank, drop off a higher roof (you're in the air and fall),
@@ -910,6 +940,13 @@ export class Race {
       if (ny < 0) {
         if (ny < -0.6) {
           const g = s.obs.find((o) => o.kind === "gap" && before < o.d + (o.len ?? 4) + 0.5 && r.d >= o.d + (o.len ?? 4) - 0.5);
+          if (-ny <= 2.3 && g) {
+            // a wall up to about 2 m: grab the drainpipe and climb up
+            r.d = g.d + (g.len ?? 4) + 0.15; r.y = 0; r.vy = 0; r.climbH = -ny; r.climb = 0.35 + 0.18 * -ny; r.speed = 4;
+            r.anim = { k: "climb", t: this.t };
+            r.ev = { t: this.t, text: "Climb!" };
+            return;
+          }
           if (r.shield > 0) { r.shield = 0; r.y = 0; r.vy = 6; }
           else { r.speed *= 0.5; this.dropOff(r, "hit the wall", g ? g.d + (g.len ?? 4) + 0.5 : r.d); return; }
         } else r.y = 0;
@@ -957,7 +994,7 @@ export class Race {
     // obstacles crossed this step
     for (const ob of s.obs) {
       if (ob.kind === "gap") {
-        if (r.d > ob.d && r.d < ob.d + (ob.len ?? 4) && r.y < 0.25 && !(ob.plank && r.lane === ob.skin)) {
+        if (r.d > ob.d && r.d < ob.d + (ob.len ?? 4) && r.y < 0.25 && !(ob.plank && r.lane === ob.skin) && !(ob.zip && r.lane !== 0)) {
           if (r.shield > 0) { r.shield = 0; r.vy = 8; continue; }
           this.dropOff(r, "fell down the gap", ob.d + (ob.len ?? 4) + 0.5);
           return;
@@ -972,6 +1009,13 @@ export class Race {
         r.d = ob.d - 0.6;
         this.knockDown(r, 1.1);
         r.ev = { t: this.t, text: "Hit by the wrecking ball!" };
+        continue;
+      }
+      if (ob.kind === "skylight") {
+        if (ob.lane !== r.lane || !(before < ob.d && r.d >= ob.d) || r.y > 0.3 || ob.taken?.[r.id]) continue;
+        (ob.taken ??= [])[r.id] = true;
+        if (r.slide > 0) { r.boost = Math.max(r.boost, 1.3); r.ev = { t: this.t, text: "Glass slide!" }; r.anim = { k: "glass", t: this.t }; }
+        else if (r.shield <= 0) { r.slip = 0.6; r.slide = 0; r.anim = { k: "slip", t: this.t }; r.ev = { t: this.t, text: "Slipped on the glass!" }; }
         continue;
       }
       if (ob.kind === "pallet") {
@@ -1113,6 +1157,10 @@ export class Race {
   private onBoost(r: Runner) {
     return this.onShort(r) && this.inForkGirder(r);
   }
+  /** Hanging on a zipline right now? */
+  zipping(r: Runner) {
+    return !r.out && r.fall <= 0 && r.lane !== 0 && !!zipAt(this.course.sections[r.sec], r.d);
+  }
   /** Is this runner in the shortcut's lane of the fork in its section? */
   onShort(r: Runner) {
     return r.lane === shortLane(this.course.sections[r.sec]);
@@ -1159,6 +1207,15 @@ export class Race {
     const blocked = (lane: number) => ahead.some((o) => (o.lane === lane && (o.kind === "block" || o.kind === "net" || o.kind === "high" || o.kind === "low" || o.kind === "hatch" || o.kind === "drum" || o.kind === "turbine")));
     const fork = s.forkA !== undefined && r.d > s.forkA - 8 && r.d < s.forkB!;
     for (const o of ahead) {
+      if (o.kind === "gap" && o.zip) {
+        // zipline: be in an outer lane by the edge (never jump it)
+        if (r.lane === 0 && o.d - r.d < 16) { if (!blocked(-1) && (r.id % 2 === 0 || blocked(1))) this.left(r); else this.right(r); }
+        continue;
+      }
+      if (o.kind === "skylight") {
+        if (o.lane === r.lane && o.d - r.d < 2.5 + r.speed * 0.05 && o.d > r.d && this.rnd() < dt * (3 + r.skill * 10)) this.slide(r);
+        continue;
+      }
       if (o.kind === "gap") {
         if (o.plank && o.skin === r.lane) continue;
         const dist = o.d - r.d;

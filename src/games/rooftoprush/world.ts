@@ -759,6 +759,50 @@ export class World {
         }
       }
     }
+    // ziplines over the wide gaps: a steel mast on each roof, a cable per outer lane with a trolley handle
+    for (const g of gaps) {
+      if (!g.zip) continue;
+      const l = g.len ?? 4, ya = roofY(s, g.d), yb = ya + (g.rise ?? 0), H = 2.55;
+      const steel = this.std("#3d434b", 0.5, 0.5), yel = this.std("#ffcf3a", 0.6);
+      const cableM = this.mat("zipcable", () => new THREE.MeshStandardMaterial({ color: "#2a2d31", metalness: 0.7, roughness: 0.35 }));
+      const rod = (a: THREE.Vector3, b: THREE.Vector3, r0: number, m: THREE.Material) => {
+        const mm = new THREE.Mesh(new THREE.CylinderGeometry(r0, r0, a.distanceTo(b), 6), m);
+        mm.position.copy(a).add(b).multiplyScalar(0.5);
+        mm.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+        G.add(mm); return mm;
+      };
+      for (const [dd, yy] of [[g.d - 1.4, ya], [g.d + l + 1.4, yb]] as const) {
+        // a gantry across the roof: two masts and a beam the cables hang from
+        for (const sx of [-1, 1]) {
+          this.cyl(G, 0.1, 0.13, H + 0.6, 10, yel, sx * (LANE_W + 0.9), yy + (H + 0.6) / 2, -dd);
+          this.box(G, 0.5, 0.1, 0.5, steel, sx * (LANE_W + 0.9), yy + 0.05, -dd);
+        }
+        this.box(G, LANE_W * 2 + 2.1, 0.16, 0.16, yel, 0, yy + H + 0.55, -dd);
+        for (const sx of [-1, 1]) {
+          this.box(G, 0.08, 0.5, 0.08, steel, sx * LANE_W, yy + H + 0.3, -dd);
+          // diagonal stays down to the roof so it looks braced
+          rod(new THREE.Vector3(sx * (LANE_W + 0.9), yy + H + 0.4, -dd), new THREE.Vector3(sx * (LANE_W + 0.9), yy, -(dd + (dd < g.d ? -1.6 : 1.6))), 0.03, steel);
+        }
+      }
+      for (const sx of [-1, 1]) {
+        rod(new THREE.Vector3(sx * LANE_W, ya + H, -(g.d - 1.4)), new THREE.Vector3(sx * LANE_W, yb + H, -(g.d + l + 1.4)), 0.025, cableM);
+        // the trolley handle waiting at the start
+        this.box(G, 0.5, 0.06, 0.06, yel, sx * LANE_W, ya + H - 0.42, -(g.d - 0.6));
+        this.box(G, 0.05, 0.4, 0.05, steel, sx * LANE_W, ya + H - 0.2, -(g.d - 0.6));
+      }
+    }
+    // drainpipes up the face of a higher building you can climb (steps up to about 2 m)
+    for (const g of gaps) {
+      if (g.zip || !g.rise || g.rise <= 0.6 || g.rise > 2.3) continue;
+      const l = g.len ?? 4, ya = roofY(s, g.d), yb = ya + g.rise;
+      const pipe = this.std("#5d646c", 0.45, 0.5);
+      for (const lx of [-1, 0, 1]) {
+        if (g.plank && lx === g.skin) continue;
+        this.cyl(G, 0.07, 0.07, yb - ya + 6, 10, pipe, lx * LANE_W + 0.5, yb - (yb - ya + 6) / 2, -(g.d + l + 0.1));
+        for (let k = 0; k < 4; k++) this.box(G, 0.22, 0.05, 0.1, pipe, lx * LANE_W + 0.5, yb - 0.4 - k * 1.2, -(g.d + l + 0.06));
+        this.cyl(G, 0.09, 0.07, 0.25, 10, pipe, lx * LANE_W + 0.5, yb + 0.05, -(g.d + l + 0.1));
+      }
+    }
     // the corner square at the section's end height
     const GC = new THREE.Group(); GC.position.y = roofY(s, s.len); G.add(GC);
     {
@@ -1278,6 +1322,18 @@ export class World {
       b.userData.spin = true;
       G.add(b);
       this.coinMeshes.set(`${s.i}:${ob.d}:${ob.lane}`, b);
+    } else if (ob.kind === "skylight") {
+      // a glass skylight set into the roof: steel frame, panes on a shallow pitch, slick to step on
+      const L = ob.len ?? 5, K = new THREE.Group(); K.position.set(x, 0, z); G.add(K);
+      const frame = this.std("#3d434b", 0.45, 0.6);
+      const glass = this.mat("skyglass", () => new THREE.MeshStandardMaterial({ color: "#9fd8ff", metalness: 0.6, roughness: 0.05, transparent: true, opacity: 0.7, emissive: "#3c7fb3", emissiveIntensity: 0.2 }));
+      this.box(K, 2.0, 0.12, L, frame, 0, 0.06, -L / 2);
+      for (const sx of [-1, 1]) {
+        const pane = this.box(K, 0.92, 0.04, L - 0.2, glass, sx * 0.47, 0.2, -L / 2, false);
+        pane.rotation.z = sx * -0.12;
+      }
+      this.box(K, 0.08, 0.1, L, frame, 0, 0.27, -L / 2);
+      for (let k = 0; k <= Math.floor(L / 1.2); k++) this.box(K, 2.0, 0.06, 0.06, frame, 0, 0.21, -k * 1.2);
     } else if (ob.kind === "boost") {
       for (let dd = 0; dd < (ob.len ?? 10); dd += 2.4) {
         const a = new THREE.Mesh(this.geo.chev ?? (this.geo.chev = new THREE.PlaneGeometry(0.7, 0.5)), this.mat("chev", () => new THREE.MeshStandardMaterial({ color: "#ffef5a", emissive: "#ffb000", emissiveIntensity: 0.8, transparent: true, opacity: 0.85 })));
@@ -2025,7 +2081,9 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       if (falling && !climbing) { fallV -= 22 * dt; fallY += fallV * dt; }
       else if (climbing) { const q = (fallT - 1.35) / 0.65; fallY = 4.5 * (1 - q) * (1 - q); }
       else fallY = r.y;
-      root.position.set(p.x, p.y + fallY - (r.trapped > 0 && r.trapKind === "hatch" ? 0.95 : 0), p.z);
+      // climbing: from the foot of the step up to the roof edge
+      const climbY = (r.climb ?? 0) > 0 ? -(r.climbH ?? 0) * Math.min(1, (r.climb ?? 0) / (0.35 + 0.18 * (r.climbH ?? 0))) : 0;
+      root.position.set(p.x, p.y + fallY + climbY - (r.trapped > 0 && r.trapKind === "hatch" ? 0.95 : 0), p.z);
       let dy = p.yaw - yaw;
       while (dy > Math.PI) dy -= Math.PI * 2;
       while (dy < -Math.PI) dy += Math.PI * 2;
@@ -2151,6 +2209,14 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       } else if (r.launch > 0 && r.y > 0.05) {
         // launched by a teammate: flying flat out, arms forward like a superhero
         Object.assign(T, { bx: -1.15, by: 0.2, tx: -0.2, lL: -0.25, lR: -0.1, kL: -0.2, kR: -0.4, aL: 2.5, aR: 2.5, eL: 0.05, eR: 0.05, azL: 0.15, azR: -0.15 });
+      } else if (race.zipping(r)) {
+        // hanging from the zipline trolley: arms straight up, knees tucked a little, legs swinging with the ride
+        const w = Math.sin(W.t * 3.1) * 0.12;
+        Object.assign(T, { bx: 0.05 + w, by: 0.35, bz: 0, byaw: 0, tx: 0.05, ty: 0, lL: 0.55 + w, lR: 0.35 + w, kL: -0.9, kR: -0.7, fL: -0.3, fR: -0.3, aL: 3.0, aR: 3.0, eL: 0.05, eR: 0.05, azL: 0.12, azR: -0.12 });
+      } else if ((r.climb ?? 0) > 0) {
+        // up the drainpipe: hand over hand, knees driving up, body pressed to the wall
+        const c = Math.sin(W.t * 16);
+        Object.assign(T, { bx: -0.15, by: 0, tx: -0.1, lL: 1.1 + c * 0.5, lR: 1.1 - c * 0.5, kL: -1.4, kR: -1.4, aL: 2.6 + c * 0.4, aR: 2.6 - c * 0.4, eL: 0.6, eR: 0.6, azL: 0.2, azR: -0.2 });
       } else if (k === "shove" && tAnim < 0.45) {
         // two-handed shove to launch a teammate
         const q = Math.sin((tAnim / 0.45) * Math.PI);
