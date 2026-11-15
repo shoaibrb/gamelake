@@ -9,9 +9,11 @@
  * The engine itself lives in memory next to the table (a class can't be saved); what's saved is small: the
  * picks, the stage, the round wins. If the table restarts mid-fight, the fight carries on from those.
  */
-import { Bot, CHARS, Game, NO_INPUT, STAGE_WEAPONS, STEP, type Ev, type Fx, type Input, type Item, type State, type WeaponKind } from "./engine";
+import { Bot, CHARS, Game, NO_INPUT, STAGE_WEAPONS, STEP, WALL_L, WALL_R, type Ev, type Fx, type Input, type Item, type State, type WeaponKind } from "./engine";
 
 export const LIVE_HZ = 30;
+/** Seconds the fight keeps running after the final knockout before the match ends (same as the solo game). */
+const OVER_HOLD = 2.6;
 /** Time to pick a fighter before the table picks for you. */
 export const PICK_MS = 15000;
 export const LIVE_STAGES = ["dusk", "moon", "street", "garden"] as const;
@@ -44,12 +46,18 @@ export type LiveMatch = {
 };
 export type LiveIn = { k: "pick"; c: number } | { k: "i"; b: number };
 
-type Runtime = { g: Game | null; inp: number[]; latch: number[]; bots: (Bot | null)[]; fx: Fx[]; ev: Ev[]; seenFx: Set<Fx>; wins: number[] };
+type Runtime = {
+  g: Game | null; inp: number[]; latch: number[]; bots: (Bot | null)[]; fx: Fx[]; ev: Ev[]; seenFx: Set<Fx>; wins: number[];
+  /** a button changed since the last step: the next tick takes a step even if it's early (the table answers presses at once) */
+  urgent: boolean;
+  /** the snapshot already built for this moment: every seat gets the same one (with the same effects and sounds) */
+  snapAt: number; snap: LiveSnap | null;
+};
 const RT = new Map<string, Runtime>();
 const rt = (m: LiveMatch): Runtime => {
   let r = RT.get(m.id);
   if (!r) {
-    r = { g: null, inp: [0, 0], latch: [0, 0], bots: [null, null], fx: [], ev: [], seenFx: new Set(), wins: [...m.wins] };
+    r = { g: null, inp: [0, 0], latch: [0, 0], bots: [null, null], fx: [], ev: [], seenFx: new Set(), wins: [...m.wins], urgent: false, snapAt: -1, snap: null };
     RT.set(m.id, r);
   }
   return r;
@@ -88,6 +96,7 @@ export function liveInput(m: LiveMatch, seat: number, d: unknown): null {
     const b = msg.b & 0xfff;
     // a quick tap (press and release between two steps) still counts once
     r.latch[seat] |= b & ~r.inp[seat];
+    if (b !== r.inp[seat]) r.urgent = true;
     r.inp[seat] = b;
   }
   return null;
@@ -96,6 +105,7 @@ export function liveInput(m: LiveMatch, seat: number, d: unknown): null {
 /** Advance the fight to `now`. Returns true when something worth saving happened (a pick, a round, the end). */
 export function liveTick(m: LiveMatch, now: number, bots: boolean[] = []): boolean {
   const r = rt(m);
+  r.snap = null;
   let changed = false;
   for (let k = 0; k < 2; k++) {
     if (bots[k] && !r.bots[k]) r.bots[k] = new Bot(1);
@@ -115,7 +125,10 @@ export function liveTick(m: LiveMatch, now: number, bots: boolean[] = []): boole
   if (m.ph === "over") return false;
   if (!r.g) begin(m, r, now);
   const g = r.g!;
-  const steps = Math.min(30, Math.floor((now - m.simT) / (STEP * 1000)));
+  // a fresh press: take at least one step now, even a few ms early (the clock catches up on the next tick)
+  let steps = Math.min(30, Math.floor((now - m.simT) / (STEP * 1000)));
+  if (r.urgent && steps === 0 && m.simT - now < STEP * 1000) steps = 1;
+  r.urgent = false;
   for (let s = 0; s < steps; s++) {
     const inputs = [0, 1].map((k) => {
       const bot = r.bots[k];
@@ -131,7 +144,8 @@ export function liveTick(m: LiveMatch, now: number, bots: boolean[] = []): boole
       m.wins = [g.f[0].wins, g.f[1].wins];
       changed = true;
     }
-    if (g.phase === "over" && m.win === null) {
+    // the last knockout plays out first (the ragdoll falls, the winner poses), as it does against the computer
+    if (g.phase === "over" && m.win === null && g.phaseT >= OVER_HOLD) {
       m.win = g.winner;
       m.ph = "over";
       changed = true;
@@ -139,7 +153,8 @@ export function liveTick(m: LiveMatch, now: number, bots: boolean[] = []): boole
     }
   }
   m.simT += steps * STEP * 1000;
-  if (now - m.simT > 1000) m.simT = now; // fell far behind (a hiccup): don't fast-forward the fight
+  if (now - m.simT > 1000) m.simT = now;
+  else if (m.simT > now + STEP * 1000) m.simT = now; // fell far behind (a hiccup): don't fast-forward the fight
   // effects that appeared since the last snapshot
   for (const e of g.fx) {
     if (r.seenFx.has(e)) continue;
@@ -165,17 +180,21 @@ export type FSnap = {
   wp: [WeaponKind, number] | null; sp: [string, number, number] | null; cb: number; cbd: number; cbt: number; ml: number; flip: number; g: 0 | 1;
 };
 export type LiveSnap = {
-  k: "s"; ph: LiveMatch["ph"]; /** ms left to pick */ left: number; picks: number[]; stage: LiveStage; weapons: boolean;
+  k: "s"; /** which match (a rematch is a new one) */ id?: string; ph: LiveMatch["ph"]; /** ms left to pick */ left: number; picks: number[]; stage: LiveStage; weapons: boolean;
   g?: {
     ph: Game["phase"]; pt: number; tm: number; rd: number; bn: Game["banner"]; win: number; rw: number; zp: number; sh: number; sl: number;
     f: FSnap[]; it: Item[]; hats: Game["hats"]; bolts: Game["bolts"]; orbs: Game["orbs"]; wl: [string, string]; time: number;
   };
   fx: Fx[]; ev: Ev[];
+  /** both seats' buttons as the table last had them (the screen times how long its presses take to arrive) */
+  in?: number[];
 };
 
 export function liveSnap(m: LiveMatch, now: number): LiveSnap {
   const r = RT.get(m.id);
-  const out: LiveSnap = { k: "s", ph: m.ph, left: Math.max(0, m.until - now), picks: m.picks, stage: m.stage, weapons: m.weapons, fx: [], ev: [] };
+  // both seats are sent the same moment: build it once, or the second seat would get no effects or sounds
+  if (r && r.snapAt === now && r.snap) return r.snap;
+  const out: LiveSnap = { k: "s", id: m.id, ph: m.ph, left: Math.max(0, m.until - now), picks: m.picks, stage: m.stage, weapons: m.weapons, fx: [], ev: [] };
   const g = r?.g;
   if (!r || !g) return out;
   out.fx = r.fx.map((e) => ({ ...e, x: q(e.x), y: q(e.y), vx: q(e.vx), vy: q(e.vy) }));
@@ -193,8 +212,11 @@ export function liveSnap(m: LiveMatch, now: number): LiveSnap {
     it: g.items.map((i) => ({ ...i, x: q(i.x), y: q(i.y), rot: q(i.rot) })),
     hats: g.hats, bolts: g.bolts, orbs: g.orbs, wl: g.winLine, time: q(g.time),
   };
+  out.in = [...r.inp];
   r.fx = [];
   r.ev = [];
+  r.snapAt = now;
+  r.snap = out;
   return out;
 }
 
@@ -211,12 +233,35 @@ export class RuckusLiveClient {
   private lastBits = -1;
   private lastSend = 0;
   private target: number[][] = [[], []];
+  /** Round trip from a press leaving this screen to a snapshot that has it (ms, smoothed). */
+  lat = 180;
+  private pending: { b: number; t: number }[] = [];
+  /** My own fighter, drawn ahead of the table by where my held buttons will have walked it (prediction). */
+  private hist: { t: number; v: number }[] = [];
+  private off = 0;
+  private serverX = [0, 0];
+  /** The match this screen shows (from the first snapshot); a snapshot of another match means a new one began. */
+  id: string | null = null;
   constructor(me: number) {
     this.me = me;
   }
   onMsg(d: LiveSnap) {
     if (!d || d.k !== "s") return;
+    if (d.id) {
+      if (this.id && d.id !== this.id) return;
+      this.id = d.id;
+    }
     this.snap = d;
+    // how long my presses take to come back: the first snapshot carrying a button state I sent
+    if (d.in && this.pending.length) {
+      const mine = d.in[this.me], now = performance.now();
+      const i = this.pending.findIndex((p) => p.b === mine);
+      if (i >= 0) {
+        const ms = now - this.pending[i].t;
+        if (ms > 0 && ms < 3000) this.lat += (ms - this.lat) * 0.25;
+        this.pending.splice(0, i + 1);
+      }
+    }
     const s = d.g;
     if (!s) return;
     if (!this.g && d.picks[0] >= 0 && d.picks[1] >= 0) {
@@ -246,6 +291,7 @@ export class RuckusLiveClient {
       const f = g.f[k];
       const jump = Math.abs(fs.x - f.x) > 200;
       f.x = fs.x ?? 0;
+      this.serverX[k] = f.x;
       f.y = fs.y ?? 0;
       f.vy = fs.vy ?? 0;
       f.face = fs.fc === 1 ? 1 : -1;
@@ -282,18 +328,22 @@ export class RuckusLiveClient {
     for (const e of d.ev) g.events.push(e);
   }
   /** Each frame: glide the bodies toward the latest pose, animate effects and hair. */
-  frame(dt: number) {
+  frame(dt: number, inp: Input = NO_INPUT) {
     const g = this.g;
     if (!g) return;
-    const k = Math.min(1, dt * 22);
+    this.predict(g, inp);
+    // glide quickly toward the latest pose (snapshots come 30 times a second)
+    const k = Math.min(1, dt * 40);
     g.f.forEach((f, i) => {
       const t = this.target[i];
       if (!t?.length) return;
+      const dx = i === this.me ? this.off : 0;
+      if (dx) f.x = this.serverX[i] + dx;
       for (let j = 0; j < 11; j++) {
         const pt = f.pts[j];
         pt.px = pt.x;
         pt.py = pt.y;
-        pt.x += (t[j * 2] - pt.x) * k;
+        pt.x += (t[j * 2] + dx - pt.x) * k;
         pt.y += (t[j * 2 + 1] - pt.y) * k;
       }
       // the striking limb's trail
@@ -305,10 +355,43 @@ export class RuckusLiveClient {
     });
     g.animate(dt);
   }
+  /**
+   * Walking and running show at once on my own screen: the table's position is a round trip old, so my fighter
+   * is drawn ahead by how far my held buttons walked it in that time. Anything else (hit, attacking, in the air,
+   * grabbed) and the lead melts away to where the table has me.
+   */
+  private predict(g: Game, inp: Input) {
+    const now = performance.now(), me = g.f[this.me], them = g.f[1 - this.me];
+    const free = g.phase === "fight" && (me.state === "idle" || me.state === "walk" || me.state === "run");
+    const dir = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
+    let v = 0;
+    if (free && dir && !inp.down && !inp.block) v = (inp.run ? 560 : dir * me.face > 0 ? 230 : 180) * dir * me.ch.speed * (me.shrinkT > 0 ? 1.15 : 1);
+    if (!free) this.hist = [];
+    else this.hist.push({ t: now, v });
+    const from = now - this.lat;
+    while (this.hist.length && this.hist[0].t < from) this.hist.shift();
+    let want = 0;
+    for (let i = 1; i < this.hist.length; i++) want += this.hist[i - 1].v * ((this.hist[i].t - this.hist[i - 1].t) / 1000);
+    // never past the walls, and never through the other fighter
+    const x = this.serverX[this.me], ox = this.serverX[1 - this.me];
+    want = Math.max(WALL_L - x, Math.min(WALL_R - x, want));
+    const gap = 46;
+    if (them.state !== "down" && them.state !== "ko") {
+      if (x < ox) want = Math.min(want, Math.max(0, ox - gap - x));
+      else want = Math.max(want, Math.min(0, ox + gap - x));
+    }
+    // ease toward the lead (no jumps when a snapshot lands)
+    this.off += (want - this.off) * (free ? 0.5 : 0.25);
+    if (Math.abs(this.off) < 0.5 && !want) this.off = 0;
+  }
   /** My buttons: sent when they change, and every 150 ms anyway (a lost message can't stick a button). */
   send(inp: Input, now: number, send: (d: LiveIn) => void) {
     const b = packInput(inp);
     if (b === this.lastBits && now - this.lastSend < 150) return;
+    if (b !== this.lastBits) {
+      this.pending.push({ b, t: performance.now() });
+      if (this.pending.length > 20) this.pending.shift();
+    }
     this.lastBits = b;
     this.lastSend = now;
     send({ k: "i", b });

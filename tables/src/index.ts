@@ -102,6 +102,7 @@ export class Table extends DurableObject<Env> {
   private lastEmote = new Map<string, number>();
   /** Live games: the game clock, running while a round is on. */
   private liveTimer: ReturnType<typeof setInterval> | null = null;
+  private lastLiveStep = 0;
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -191,6 +192,7 @@ export class Table extends DurableObject<Env> {
   private liveStep(s: State) {
     const plug = this.livePlugin(s);
     const now = Date.now();
+    this.lastLiveStep = now;
     const changed = plug.tick(s.g, now, rand, this.ctxOf(s));
     for (const ws of this.ctx.getWebSockets()) {
       const seat = s.seats.findIndex((p) => p?.uid === this.ctx.getTags(ws)[0]);
@@ -218,6 +220,11 @@ export class Table extends DurableObject<Env> {
 
   async fetch(req: Request): Promise<Response> {
     const url = new URL(req.url);
+    // where this table runs (the placement probe, /rt/probe): the data centre's code, from Cloudflare's trace
+    if (url.pathname === "/where") {
+      const t = await fetch("https://www.cloudflare.com/cdn-cgi/trace").then((r) => r.text()).catch(() => "");
+      return json({ colo: /colo=(\w+)/.exec(t)?.[1] ?? "?" });
+    }
     if (url.pathname === "/init" && req.method === "POST") {
       const b = (await req.json()) as { code: string; game: string; locale: Locale; size?: number; options?: unknown; invite?: boolean };
       if (!isTableGame(b.game)) return json({ error: "bad_game" }, 400);
@@ -479,8 +486,9 @@ export class Table extends DurableObject<Env> {
         const plug = this.livePlugin(s);
         const reply = plug.input(s.g, seat, m.d, Date.now());
         if (reply) send({ t: "live", d: reply });
-        // a game without a clock answers everyone at once
+        // a game without a clock answers everyone at once; a clocked one may answer a press straight away
         if (!plug.hz) this.liveStep(s);
+        else if (plug.instant && Date.now() - this.lastLiveStep >= plug.instant) this.liveStep(s);
         return;
       }
       case "move": {

@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { CORNER, FORK_LEFT, FORK_RIGHT, LANE_W, ROOF_W, ROLL_LEN, Race, swingX, ventActive, drumD, rollPhase, turbAngle, palletX, boardAngle, PALLET_HALF, Runner, Section, headingYaw, forkBend, shortLane, roofY, type Hazard, type Power, type Throw, type Tile } from "./engine";
 import { Flock, type Aim } from "./pigeons";
-import { EYES, JOINTS, coloredModel, runnerModel } from "./model";
+import { EYES, JOINTS, bandanaFor, coloredModel, runnerModel } from "./model";
 import { envTex } from "./assets";
 
 const rndOf = (seed: number) => () => {
@@ -15,6 +15,8 @@ const rndOf = (seed: number) => () => {
   return (seed - 1) / 2147483646;
 };
 
+/** Touch screens (phones, tablets): lighter shadows. */
+const phoneish = () => typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches;
 function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, repeat?: [number, number]) {
   const c = document.createElement("canvas");
   c.width = w;
@@ -68,6 +70,15 @@ function facadeTex(wall: string, seed: number) {
 const ROOF_TILE_M = 3.2;
 /** The look is "a bit smoothed": textures are pre-softened in /rooftop, bumps kept gentle, plain colours livelier. */
 const SOFT_BUMP = 0.35;
+/** The sun's direction (towards it) and the two axes across its shadow map. */
+const SUN_DIR = new THREE.Vector3(-18, 34, 14).normalize();
+const SUN_R = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), SUN_DIR).normalize();
+const SUN_U = new THREE.Vector3().crossVectors(SUN_DIR, SUN_R).normalize();
+/** Fine bump detail (pores, grain) fades out with distance: far away it only turns into flickering specks. */
+function fadeBumps(sh: { fragmentShader: string }) {
+  sh.fragmentShader = sh.fragmentShader.replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+    normal = normalize(mix(nonPerturbedNormal, normal, 1.0 - 0.85 * smoothstep(7.0, 28.0, length(vViewPosition))));`);
+}
 function vivid(c: string) {
   const k = new THREE.Color(c), hsl = { h: 0, s: 0, l: 0 };
   k.getHSL(hsl);
@@ -76,6 +87,7 @@ function vivid(c: string) {
 function groundMaterial(set: ReturnType<typeof envTex>, fallback: THREE.Texture) {
   const m = new THREE.MeshStandardMaterial({ map: set?.map ?? fallback, normalMap: set?.normal ?? null, roughnessMap: set?.rough ?? null, roughness: set ? 1 : 0.9, side: THREE.DoubleSide, normalScale: new THREE.Vector2(SOFT_BUMP, SOFT_BUMP) });
   m.onBeforeCompile = (sh) => {
+    fadeBumps(sh);
     sh.vertexShader = sh.vertexShader.replace("#include <uv_vertex>", `#include <uv_vertex>
       vec2 wuv = (modelMatrix * vec4(position, 1.0)).xz / ${ROOF_TILE_M.toFixed(2)};
       #ifdef USE_MAP
@@ -95,6 +107,7 @@ function groundMaterial(set: ReturnType<typeof envTex>, fallback: THREE.Texture)
 function texMat(set: NonNullable<ReturnType<typeof envTex>>, tile: number, color: THREE.ColorRepresentation = "#ffffff", side: THREE.Side = THREE.FrontSide, metal = 0) {
   const m = new THREE.MeshStandardMaterial({ map: set.map, normalMap: set.normal ?? null, roughnessMap: set.rough ?? null, roughness: 1, metalness: metal, color, side, normalScale: new THREE.Vector2(SOFT_BUMP, SOFT_BUMP) });
   m.onBeforeCompile = (sh) => {
+    fadeBumps(sh);
     sh.vertexShader = sh.vertexShader.replace("#include <uv_vertex>", `#include <uv_vertex>
       vec3 bpN = normalize(mat3(modelMatrix) * normal);
       vec3 bpP = (modelMatrix * vec4(position, 1.0)).xyz;
@@ -125,24 +138,51 @@ function clothMaterial(set: ReturnType<typeof envTex>, den: ReturnType<typeof en
     sh.uniforms.denNormal = { value: d.normal ?? set.normal };
     sh.uniforms.denRough = { value: d.rough ?? set.rough };
     sh.vertexShader = sh.vertexShader
-      .replace("#include <common>", "#include <common>\nattribute float region;\nvarying float vCloth;\nvarying float vDenim;")
+      .replace("#include <common>", "#include <common>\nattribute float region;\nvarying float vCloth;\nvarying float vDenim;\nvarying float vMask;\nvarying vec3 vRest;\nattribute vec3 skinTone;\nvarying vec3 vSkinTone;")
+      .replace("#include <begin_vertex>", `#include <begin_vertex>
+        // a slightly thicker neck: the neck part of the model (below the chin, y < 1.69 in the rest pose) widened
+        // round its own axis, easing back to the true size at the chin
+        if (region > 6.5 && position.y < 1.69) {
+          float nk = 1.0 + 0.18 * (1.0 - smoothstep(1.665, 1.69, position.y));
+          transformed.x *= nk;
+          transformed.z = 0.015 + (transformed.z - 0.015) * nk;
+        }`)
       .replace("#include <uv_vertex>", `#include <uv_vertex>
         vec3 cA = abs(normal);
         vec2 cuv = cA.y > max(cA.x, cA.z) ? position.xz : (cA.x > cA.z ? position.zy : position.xy);
         cuv /= 0.32;
         vMapUv = cuv; vNormalMapUv = cuv; vRoughnessMapUv = cuv;
-        vCloth = (region > 0.5 && region < 2.5) ? 1.0 : 0.0;
+        vMask = (region > 6.5) ? 1.0 : 0.0;
+        vRest = position;
+        vSkinTone = skinTone;
+        vCloth = ((region > 0.5 && region < 2.5) || region > 6.5) ? 1.0 : 0.0;
         vDenim = (region > 1.5 && region < 2.5) ? 1.0 : 0.0;`);
     sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying float vCloth;\nvarying float vDenim;\nuniform sampler2D denMap;\nuniform sampler2D denNormal;\nuniform sampler2D denRough;")
-      .replace("#include <map_fragment>", `vec3 knit = mix(texture2D(map, vMapUv).rgb * 1.12, texture2D(denMap, vMapUv).rgb * 1.05, vDenim);
+      .replace("#include <common>", "#include <common>\nvarying float vCloth;\nvarying float vDenim;\nvarying float vMask;\nvarying vec3 vRest;\nvarying vec3 vSkinTone;\nuniform sampler2D denMap;\nuniform sampler2D denNormal;\nuniform sampler2D denRough;")
+      .replace("#include <map_fragment>", `float skinOnly = 0.0;
+        vec3 knit = mix(texture2D(map, vMapUv).rgb * 1.12, texture2D(denMap, vMapUv).rgb * 1.05, vDenim);
         diffuseColor.rgb *= mix(vec3(1.0), knit, vCloth);`)
+      .replace("#include <color_fragment>", `#include <color_fragment>
+        if (vMask > 0.5) {
+          // bandana print on the rest-pose face: a grid of white dots with small four-point stars between
+          vec2 q = vec2(vRest.x, vRest.y) / 0.05;
+          vec2 g = fract(q) - 0.5, g2 = fract(q + 0.5) - 0.5;
+          float dotP = 1.0 - smoothstep(0.17, 0.22, length(g));
+          float star = 1.0 - smoothstep(0.1, 0.14, min(abs(g2.x) + abs(g2.y) * 2.6, abs(g2.y) + abs(g2.x) * 2.6));
+          float print = max(dotP, star);
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.97, 0.95, 0.9), print);
+          // below the chin (y 1.685 in the rest pose) only the hanging point in front is bandana; the rest is neck
+          float under = 1.0 - smoothstep(1.675, 1.69, vRest.y);
+          float tri = smoothstep(-0.004, 0.004, (vRest.y - 1.605) * 0.95 - abs(vRest.x)) * (1.0 - smoothstep(-0.02, 0.01, vRest.z));
+          skinOnly = under * (1.0 - tri);
+          diffuseColor.rgb = mix(diffuseColor.rgb, vSkinTone, skinOnly);
+        }`)
       .replace("#include <roughnessmap_fragment>", `float clothR = mix(texture2D(roughnessMap, vRoughnessMapUv).g, texture2D(denRough, vRoughnessMapUv).g, vDenim);
-        float roughnessFactor = mix(0.6, 0.55 + clothR * 0.45, vCloth);`)
+        float roughnessFactor = mix(0.6, 0.55 + clothR * 0.45, vCloth * (1.0 - skinOnly));`)
       .replace("#include <normal_fragment_maps>", `vec3 nBase = normal;
         vec3 mapN = mix(texture2D(normalMap, vNormalMapUv).xyz, texture2D(denNormal, vNormalMapUv).xyz, vDenim) * 2.0 - 1.0;
         mapN.xy *= normalScale;
-        normal = normalize(mix(nBase, normalize(tbn * mapN), vCloth));`);
+        normal = normalize(mix(nBase, normalize(tbn * mapN), vCloth * (1.0 - skinOnly)));`);
   };
   return m;
 }
@@ -469,6 +509,8 @@ export class World {
   private camYaw = 0;
   private fovKick = 0;
   private camPos = new THREE.Vector3();
+  private camLook = new THREE.Vector3();
+  private tmpV = new THREE.Vector3();
   private coinMeshes = new Map<string, THREE.Object3D>();
   t = 0;
 
@@ -533,6 +575,10 @@ export class World {
     if (this.speedLines) this.speedLines.visible = false;
   }
   private showCam = false;
+  private sizeW = 0;
+  private sizeH = 0;
+  private sizeR = 0;
+  private warmed = false;
   private showPos = new THREE.Vector3();
   constructor(public canvas: HTMLCanvasElement, public race: Race, public you: number, quality: number, look?: { shoes: string; trail: string[] }) {
     if (look) this.look = look;
@@ -543,7 +589,8 @@ export class World {
     this.maxRatio = Math.min(window.devicePixelRatio, phone ? (quality > 0 ? 2 : 1.5) : 2);
     r.setPixelRatio(this.maxRatio);
     r.shadowMap.enabled = quality > 0;
-    r.shadowMap.type = THREE.PCFSoftShadowMap;
+    r.shadowMap.type = phoneish() ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+    // (plain PCF on phones, softened with a radius below: smooth edges without the soft filter's cost)
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping;
     r.toneMappingExposure = 1.08;
@@ -555,7 +602,8 @@ export class World {
     this.scene.add(new THREE.HemisphereLight("#eaf3ff", "#7a6a5e", 1.69));
     const sun = new THREE.DirectionalLight("#fff0d8", 2.4);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.mapSize.setScalar(2048);
+    if (phoneish()) sun.shadow.radius = 2.5;
     Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 120 });
     sun.shadow.bias = -0.0005;
     sun.shadow.normalBias = 0.03;
@@ -1546,7 +1594,14 @@ export class World {
     const live = race.runners.filter((r) => !r.out);
     const minSec = Math.min(...live.map((r) => r.sec), ...race.runners.map((r) => (r.id === this.you ? r.sec : 999)));
     const maxSec = Math.max(...live.map((r) => r.sec));
-    for (let i = Math.max(0, minSec - 1); i <= Math.min(c.sections.length - 1, maxSec + 2); i++) if (!this.built.has(i)) this.buildSection(c.sections[i]);
+    // build what's needed now at once (start, respawns); further ahead only one section per frame, so a ~30 ms build
+    // never piles up with another in the same frame
+    let ahead = 0;
+    for (let i = Math.max(0, minSec - 1); i <= Math.min(c.sections.length - 1, maxSec + 3); i++) {
+      if (this.built.has(i)) continue;
+      if (i > maxSec + 1 && ahead++ > 0) break;
+      this.buildSection(c.sections[i]);
+    }
     for (const [i, G] of this.built) if (i < minSec - 1) { this.scene.remove(G); G.traverse((o) => { if (o.userData.merged) (o as THREE.Mesh).geometry.dispose(); }); this.built.delete(i); this.foot.delete(i - 6); }
     // coins and boxes picked up by the player disappear
     const me = race.runners[this.you];
@@ -1611,11 +1666,15 @@ export class World {
     const pc = c.pos(follow.sec, follow.d, onLeft ? follow.x : follow.x * 0.5, follow.straight);
     const p = follow.fall > 0 ? { ...p0, yaw: this.camYaw } : pc;
     // the roof height under the runner (eased, so drops and climbs glide)
-    this.camY += (p0.y - this.camY) * Math.min(1, dt * 4);
-    let dy = p.yaw - this.camYaw;
+    const ease = (k: number) => 1 - Math.exp(-k * dt);
+    this.camY += (p0.y - this.camY) * ease(4);
+    // a turn pressed before the corner: the camera starts swinging that way at once, so the press shows
+    const fsec = c.sections[follow.sec];
+    const preTurn = follow.turned && !follow.straight && follow.d <= fsec.len && fsec.turn && follow.fall <= 0 ? (fsec.turn === "R" ? -0.3 : 0.3) : 0;
+    let dy = p.yaw + preTurn - this.camYaw;
     while (dy > Math.PI) dy -= Math.PI * 2;
     while (dy < -Math.PI) dy += Math.PI * 2;
-    this.camYaw += dy * Math.min(1, dt * 3.2);
+    this.camYaw += dy * ease(4.6);
     const fx = -Math.sin(this.camYaw), fz = -Math.cos(this.camYaw);
     // caught: the camera swings round in front of you to face the flock coming over you
     // coming up to a fork on a narrow (upright phone) screen: frame both branches so you can see where the side
@@ -1627,7 +1686,7 @@ export class World {
       forkK = follow.d < a - 32 ? 0 : follow.d < a - 18 ? (follow.d - (a - 32)) / 14 : follow.d < a + 1 ? 1 : Math.max(0, 1 - (follow.d - (a + 1)) / 9);
       if (follow.d > b) forkK = 0;
     }
-    this.forkView += (forkK - this.forkView) * Math.min(1, dt * 2.5);
+    this.forkView += (forkK - this.forkView) * ease(2.5);
     let lookX = p.x + fx * 13, lookZ = p.z + fz * 13, sideX = 0, sideZ = 0;
     if (this.forkView > 0.001) {
       const ahead = Math.min(fs.len, follow.d + 14);
@@ -1639,14 +1698,17 @@ export class World {
       lookX += sideX; lookZ += sideZ;
     }
     const target = caughtView ? new THREE.Vector3(p.x + fx * 6.5 - fz * 2, this.camY + 5.6, p.z + fz * 6.5 + fx * 2) : new THREE.Vector3(p.x - fx * (7.2 + this.forkView * 2) + sideX * 0.2, this.camY + 6.4 + follow.y * 0.3 + this.forkView * 3, p.z - fz * (7.2 + this.forkView * 2) + sideZ * 0.2);
-    if (this.camPos.lengthSq() === 0) this.camPos.copy(target);
-    this.camPos.lerp(target, Math.min(1, dt * (caughtView ? 3.2 : 5)));
+    // the camera and the point it looks at both glide (the look point used to snap with every sideways move,
+    // which made the view twitch while the camera body eased)
+    const look = caughtView ? this.tmpV.set(p.x - fx * 1.5, this.camY + 0.8, p.z - fz * 1.5) : this.tmpV.set(lookX, this.camY, lookZ);
+    if (this.camPos.lengthSq() === 0) { this.camPos.copy(target); this.camLook.copy(look); }
+    this.camPos.lerp(target, ease(caughtView ? 3.2 : 5));
+    this.camLook.lerp(look, ease(caughtView ? 4 : 7));
     this.camera.position.copy(this.camPos);
-    if (caughtView) this.camera.lookAt(p.x - fx * 1.5, this.camY + 0.8, p.z - fz * 1.5);
-    else this.camera.lookAt(lookX, this.camY, lookZ);
+    this.camera.lookAt(this.camLook);
     this.camera.aspect = w / h;
     const fast = me.boost > 0 || (race.onShort(me) && race.inForkGirder(me) && !me.out);
-    this.fovKick += ((fast ? 8 : 0) - this.fovKick) * Math.min(1, dt * 4);
+    this.fovKick += ((fast ? 8 : 0) - this.fovKick) * ease(4);
     this.camera.fov = (w / h < 0.7 ? 66 : 55) + this.fovKick + this.forkView * 6;
     if (!this.speedLines) {
       this.speedLines = new THREE.Group();
@@ -1664,10 +1726,17 @@ export class World {
     this.speedLines.visible = this.fovKick > 2;
     if (this.speedLines.visible) for (const l of this.speedLines.children) { l.position.z = -2.5 + ((this.t * 6 + l.userData.a) % 1.6); (l as THREE.Mesh).scale.y = 0.6 + this.fovKick / 8; }
     this.camera.updateProjectionMatrix();
-    this.sun.position.set(p.x - 18, 34, p.z + 14);
+    // the sun's shadow box follows the runner in whole shadow-map texels, so shadow edges don't crawl as you move
+    {
+      const L = SUN_DIR, tex = 60 / 2048;
+      const a = p.x * SUN_R.x + p.z * SUN_R.z, b = p.x * SUN_U.x + p.z * SUN_U.z;
+      const da = Math.round(a / tex) * tex - a, db = Math.round(b / tex) * tex - b;
+      const cx = p.x + SUN_R.x * da + SUN_U.x * db, cy = SUN_U.y * db, cz = p.z + SUN_R.z * da + SUN_U.z * db;
+      this.sun.position.set(cx + L.x * 46, cy + L.y * 46, cz + L.z * 46);
+      this.sun.target.position.set(cx, cy, cz);
+    }
     this.sky.position.copy(this.camera.position);
     (this.sky.material as THREE.ShaderMaterial).uniforms.t.value = this.t;
-    this.sun.target.position.set(p.x, 0, p.z);
     if (this.show) this.showCamera(dt, w, h);
     else { this.showCam = false; this.flock.group.visible = true; this.updateFlock(dt, me); }
     // steam vents puff on their beat; wrecking balls swing (both from the race's clock, so they match the rules)
@@ -1735,8 +1804,12 @@ export class World {
       this.renderer.setPixelRatio(Math.max(1, this.renderer.getPixelRatio() - 0.25));
       this.slowFor = 0;
     }
-    this.renderer.setSize(w, h, false);
+    const pr = this.renderer.getPixelRatio();
+    if (w !== this.sizeW || h !== this.sizeH || pr !== this.sizeR) { this.sizeW = w; this.sizeH = h; this.sizeR = pr; this.renderer.setSize(w, h, false); }
     this.renderer.render(this.scene, this.camera);
+    // the first frames: compile every shader in the scene now (during the countdown) rather than the moment each
+    // kind of object first comes into view
+    if (!this.warmed && this.built.size >= 3) { this.warmed = true; try { this.renderer.compile(this.scene, this.camera); } catch { /* not supported */ } }
   }
   /** A point on the course at course distance S (any section), x across. */
   private posAtS(S: number, x: number) {
@@ -2086,6 +2159,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   const base = runnerModel();
   const paint = (hoodie: string) => coloredModel(base!, {
     skin: SKINS[r.id % SKINS.length], hoodie, joggers: JOGGERS[r.id % JOGGERS.length], hair: HAIR[r.id % HAIR.length], shoes: r.id === w.you ? w.look.shoes : "#f4f4f4", laces: r.id === w.you && w.look.shoes !== "#f4f4f4" ? "#f4f4f4" : hoodie,
+    mask: bandanaFor(r.id, hoodie),
   });
   const paintKey = () => r.color + (r.id === w.you ? w.look.shoes : "");
   let painted = paintKey();
@@ -2248,6 +2322,14 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       T.bz = -ls * 0.42 * la; T.byaw = -ls * 0.22 * la; T.ty += -ls * 0.12 * la;
       T.by -= 0.09 * la; T.kL -= 0.45 * la; T.kR -= 0.45 * la; T.lL += 0.15 * la; T.lR += 0.15 * la;
       T.azL -= 0.32 * la + (ls > 0 ? 0.18 * la : 0); T.azR += 0.32 * la + (ls < 0 ? 0.18 * la : 0);
+      // turn pressed before the corner: the body and head swing that way at once (the path bends at the corner)
+      {
+        const sc = W.race.course.sections[r.sec];
+        if (r.turned && !r.straight && r.d <= sc.len && sc.turn) {
+          const sg = sc.turn === "R" ? 1 : -1;
+          T.byaw -= sg * 0.38; T.ty -= sg * 0.28; T.bz -= sg * 0.1;
+        }
+      }
       if (caught || r.mob > 0) {
         // pigeons all over you: hunched over, arms flapping over your head (still shuffling on when mobbed)
         const w = Math.sin(W.t * 16);

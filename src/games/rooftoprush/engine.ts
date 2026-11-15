@@ -169,6 +169,8 @@ export type Runner = {
   hold: number;
   /** Lane to step into once a crash is over. */
   pending: number | null;
+  /** A jump pressed just before landing (or while finishing a stumble): done the moment you can, if within this time. */
+  jumpBuf?: number;
   /** What the body is doing, for the animation: 'crash' | 'trip' | 'bumped' | 'fall' and when it started. */
   anim: { k: string; t: number; dur?: number; side?: number } | null;
   /** Sideways push from a bump (-1/1) for the stagger. */
@@ -540,12 +542,14 @@ export class Race {
     if (r.trapped > 0) { this.struggle(r); return; }
     if (r.grabbedBy >= 0) { this.breakFree(r); return; }
     if (r.slip > 0 || r.hold > 0) return;
-    if (r.y <= 0.001 && r.stun <= 0) { r.vy = 7.4; r.slide = 0; r.jumps = 1; }
+    if (r.y <= 0.001 && r.stun <= 0) { r.vy = 7.4; r.slide = 0; r.jumps = 1; r.jumpBuf = 0; }
     else if (r.y > 0.05 && r.double > 0 && r.jumps < 2) {
       // second jump: straight up high, then a slow float down, carrying extra speed (clears what others can't)
       r.vy = 9.6; r.jumps = 2; r.floatT = 1.0; r.boost = Math.max(r.boost, 1.4);
       r.anim = { k: "float", t: this.t };
     }
+    // pressed a moment too early (still coming down, or just finishing a stumble): jump as soon as you can
+    else if (r.y > 0.001 || r.stun < 0.25) r.jumpBuf = 0.18;
   }
   slide(r: Runner) {
     if (r.out || r.fall > 0 || this.zipping(r) || (r.climb ?? 0) > 0) return;
@@ -893,6 +897,10 @@ export class Race {
     for (const k of ["stun", "slide", "shield", "double", "boost", "stuck", "slip", "tow", "noBump", "hold", "launch", "floatT", "mob"] as const) r[k] = Math.max(0, r[k] - dt);
     if (r.tow <= 0) r.towWith = -1;
     r.x += (r.lane * LANE_W - r.x) * Math.min(1, dt * 12);
+    if ((r.jumpBuf ?? 0) > 0) {
+      r.jumpBuf = Math.max(0, (r.jumpBuf ?? 0) - dt);
+      if (r.y <= 0.001 && r.stun <= 0 && r.hold <= 0 && r.slip <= 0 && r.fall <= 0 && r.trapped <= 0) this.jump(r);
+    }
     if (r.fall > 0) {
       r.fall -= dt;
       if (r.fall <= 0) { r.stun = 0.4; r.y = 0; r.vy = 0; r.fallFrom = null; }

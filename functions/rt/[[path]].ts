@@ -84,6 +84,17 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     return tableStub(ws[1]).fetch("https://table/ws", { headers });
   }
 
+  // placement probe: which data centre a table would run in with a location hint, and how far it is
+  // (the browser times the round trip). Each hint has one empty probe table; it stores nothing.
+  if (path === "probe" && req.method === "GET") {
+    const hint = url.searchParams.get("hint") ?? "";
+    const hints = ["wnam", "enam", "sam", "weur", "eeur", "apac", "oc", "afr", "me"];
+    const id = env.TABLE.idFromName(`probe-${hints.includes(hint) ? hint : "none"}`);
+    const stub = hints.includes(hint) ? env.TABLE.get(id, { locationHint: hint as DurableObjectLocationHint }) : env.TABLE.get(id);
+    const r = await stub.fetch("https://table/where");
+    return json(await r.json());
+  }
+
   const info = /^info\/([A-Z0-9]{6})$/.exec(path);
   if (info && req.method === "GET") {
     if (!validCode(info[1])) return json({ error: "bad_code" }, 400);
