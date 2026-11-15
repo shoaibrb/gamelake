@@ -156,16 +156,24 @@
   margin: 26px 0 18px;
   font: 800 clamp(40px, calc(80vw / var(--len, 9)), 116px) / 0.95 var(--font-display);
   letter-spacing: -0.04em;
-  color: #fff;
-  text-shadow: 0 6px 0 #8a1f2c, 0 14px 40px rgba(0, 0, 0, 0.5);
+  color: #f0434f;
+  text-shadow: 0 6px 0 #7a1420, 0 14px 40px rgba(0, 0, 0, 0.5);
   text-wrap: balance;
 }
-.cap {
+/* snow settled on the letters: the same words in white, kept to the top of each line with a wavy lower edge,
+   bulging a little above the letters (text-shadow) */
+.snowText {
   position: absolute;
-  left: -6px;
-  top: -0.22em;
-  width: min(100%, 4.6em);
-  height: 0.36em;
+  inset: 0;
+  color: #fff;
+  pointer-events: none;
+  text-shadow: 0 -0.04em 0 #fff, 0.025em -0.03em 0 #fff, -0.025em -0.03em 0 #fff, 0 0.018em 0 #c9dcf0;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 95' preserveAspectRatio='none'%3E%3Cpath d='M0 0H200V31C186 39 172 27 158 34S128 41 112 31 82 26 68 35 36 40 22 30 6 30 0 33Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 95' preserveAspectRatio='none'%3E%3Cpath d='M0 0H200V31C186 39 172 27 158 34S128 41 112 31 82 26 68 35 36 40 22 30 6 30 0 33Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 1.7em 0.95em;
+  mask-size: 1.7em 0.95em;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
 }
 .lead {
   max-width: 580px;
@@ -263,6 +271,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  overflow: visible; /* the star's glow spills past the top */
 }
 .star {
   transform-box: fill-box;
@@ -569,16 +578,20 @@
 
 /* ---------- guides as gift labels ---------- */
 .guides {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 14px 18px;
   margin: 24px 0 0;
   padding: 0;
   list-style: none;
 }
 .guides a {
-  display: block;
-  padding: 12px 18px 12px 26px;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 14px 18px 14px 28px;
   border-radius: 6px 14px 14px 6px;
   background: #fff8ec;
   color: #173039;
@@ -759,6 +772,9 @@
   .gifts {
     grid-template-columns: repeat(2, 1fr);
     gap: 30px 14px;
+  }
+  .guides {
+    grid-template-columns: 1fr;
   }
   .tag {
     font-size: 10.5px;

@@ -40,15 +40,6 @@ function Lights() {
   );
 }
 
-function SnowCap() {
-  return (
-    <svg className={x.cap} viewBox="0 0 520 40" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M6 30 C30 6 70 10 92 22 C110 4 150 6 176 20 C196 8 236 2 262 18 C290 4 330 10 352 22 C376 8 420 6 446 20 C470 10 500 14 512 28 L512 40 L6 40Z" fill="#fff" />
-      <path d="M6 30 C30 6 70 10 92 22 C110 4 150 6 176 20 C196 8 236 2 262 18 C290 4 330 10 352 22 C376 8 420 6 446 20 C470 10 500 14 512 28" fill="none" stroke="#d6e6f5" strokeWidth="3" />
-    </svg>
-  );
-}
-
 function TreeArt() {
   return (
     <svg viewBox="0 0 600 680" aria-hidden="true">
@@ -246,8 +237,10 @@ export function ChristmasView({ locale }: { locale: Locale }) {
                 <span>{w.xm.kicker}</span>
               </p>
               <h1 id="xm-title" className={x.title} style={{ ["--len" as string]: Math.max(...w.h1.split(" ").map((p) => p.length)) }}>
-                <SnowCap />
                 {w.h1}
+                <span className={x.snowText} aria-hidden="true">
+                  {w.h1}
+                </span>
               </h1>
               <p className={x.lead}>
                 <Rich text={w.intro} />
