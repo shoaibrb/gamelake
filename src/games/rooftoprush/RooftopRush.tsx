@@ -391,22 +391,25 @@ export default function RooftopRush() {
   }, [phase]);
 
   // swipes
-  const touch = useRef<{ x: number; y: number; t: number; swiped?: boolean } | null>(null);
+  const touch = useRef<{ x: number; y: number; t: number; swiped?: boolean; done?: Act[] } | null>(null);
   const down = (e: React.PointerEvent) => {
     if ((e.target as HTMLElement).closest("button")) return;
     touch.current = { x: e.clientX, y: e.clientY, t: performance.now() };
   };
-  // a swipe counts the moment the finger has moved far enough (not when it lifts); a second swipe in the same
-  // touch starts from where the first one fired. A touch that never moved far is a tap.
-  const SWIPE = 20;
+  // a swipe counts the moment the finger has moved far enough (not when it lifts). One touch moves you one lane:
+  // carrying on, or drifting back, does nothing more (lift and swipe again for the next lane); an up/down in the
+  // same touch (left, then up to jump) still counts. A touch that never moved far is a tap.
+  const SWIPE = 22;
   const move = (e: React.PointerEvent) => {
     const t0 = touch.current;
     if (!t0 || phase !== "run" || !race.current) return;
     const dx = e.clientX - t0.x, dy = e.clientY - t0.y;
     if (Math.max(Math.abs(dx), Math.abs(dy)) < SWIPE) return;
-    if (Math.abs(dx) > Math.abs(dy)) act(dx < 0 ? "L" : "R");
-    else act(dy < 0 ? "J" : "S");
-    touch.current = { x: e.clientX, y: e.clientY, t: performance.now(), swiped: true };
+    const a: Act = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "L" : "R") : dy < 0 ? "J" : "S";
+    // per touch: one sideways move and one up/down move at most (a finger drifting back must not undo the lane change)
+    const side = a === "L" || a === "R";
+    if (!t0.done?.some((d) => (d === "L" || d === "R") === side)) act(a);
+    touch.current = { x: e.clientX, y: e.clientY, t: performance.now(), swiped: true, done: [...(t0.done ?? []), a] };
   };
   const up = () => {
     const t0 = touch.current;
