@@ -93,6 +93,8 @@ type Props = {
   teach?: TeachControl | null;
   /** Couples games: nobody wins, so goals and the shared result are worded for two people playing together. */
   together?: boolean;
+  /** The game fills the frame edge to edge (no inner margin): for games that draw their own full scene. */
+  edge?: boolean;
 };
 
 /** The notch and home-bar space (top + bottom) that the full-screen root leaves free, measured with a probe. */
@@ -460,7 +462,7 @@ export function GameShell(p: Props) {
       <div
         ref={p.stageRef}
         data-gl-stage
-        className={`${ms.stage} ${s.stage} ${p.shake ? ms.shake : ""}`}
+        className={`${ms.stage} ${s.stage} ${p.edge ? s.stageEdge : ""} ${p.shake ? ms.shake : ""}`}
       >
         <div className={ms.water} aria-hidden="true">
           <SceneBackdrop scene={p.scene} />

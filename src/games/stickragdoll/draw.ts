@@ -1,4 +1,4 @@
-import { ARENA, BE, BF, BH, BK, Char, CHARS, FE, FF, FH, FK, FLOOR, Fighter, Game, HEAD, HIP, NECK, V, WALL_L, WALL_R, WEAPON, WeaponKind } from "./engine";
+import { ARENA, BE, BF, BH, BK, Char, CHARS, FE, FF, FH, FK, FLOOR, Fighter, Game, HEAD, HIP, NECK, TAUNT_DUR, V, WALL_L, WALL_R, WEAPON, WeaponKind } from "./engine";
 import { alleyAnimated, alleyBackline, alleyFloor, alleyForeground, alleyLayers, stageEnd, teaAnimated, teaBackline, teaFloor, teaForeground, teaLayers } from "./stages";
 
 const INK = "#07040b";
@@ -1228,10 +1228,42 @@ function drawFighterBody(c: CanvasRenderingContext2D, f: Fighter, light: V, t: n
   c.restore();
 }
 
-/** Friends who aren't fighting sit at the back and watch; they jump up and cheer on big hits. */
-const crowd = new WeakMap<Game, Fighter[]>();
+/** Friends who aren't fighting sit at the back. They don't just watch: they get up and do their own taunt,
+ * Samon eats, someone waves, two of them chat, someone nods off. On big hits everyone jumps up and cheers. */
+type Act = "watch" | "taunt" | "snack" | "wave" | "chat" | "doze";
+type Fan = { f: Fighter; act: Act; t: number; dur: number };
+const crowd = new WeakMap<Game, Fan[]>();
 /** Render switches (cover renders turn the watching friends off). */
 export const RENDER = { crowd: true };
+function nextAct(fan: Fan, others: Fan[]): void {
+  const name = fan.f.ch.name;
+  const pool: Act[] = ["watch", "watch", "taunt", "wave", "doze"];
+  if (name === "Samon") pool.push("snack", "snack");
+  if (others.length) pool.push("chat");
+  fan.act = pool[Math.floor(Math.random() * pool.length)];
+  fan.t = 0;
+  fan.dur = fan.act === "taunt" ? TAUNT_DUR_OF(fan.f) : fan.act === "watch" ? 3 + Math.random() * 4 : 3 + Math.random() * 3;
+  // a chat needs someone to talk to: they turn to each other
+  if (fan.act === "chat") {
+    const o = others[0];
+    if (o.act === "watch" || o.act === "doze") {
+      o.act = "chat";
+      o.t = 0;
+      o.dur = fan.dur;
+    }
+  }
+}
+const TAUNT_DUR_OF = (f: Fighter) => TAUNT_DUR[f.ch.taunt];
+
+/** Moves the near hand (and its elbow) to a point, for small gestures on top of the sitting pose. */
+function handTo(f: Fighter, x: number, y: number) {
+  const n = f.pts[NECK];
+  f.pts[FH].x = x;
+  f.pts[FH].y = y;
+  f.pts[FE].x = (n.x + x) / 2 + f.face * 6 * f.s;
+  f.pts[FE].y = (n.y + y) / 2 + 10 * f.s;
+}
+
 function drawSpectators(c: CanvasRenderingContext2D, g: Game, seats: { x: number; y: number; sit: boolean }[], light: V) {
   let list = crowd.get(g);
   if (!list) {
@@ -1242,22 +1274,58 @@ function drawSpectators(c: CanvasRenderingContext2D, g: Game, seats: { x: number
       const f = new Fighter(0, ch, seats[i].x);
       f.shrinkK = 0.6;
       f.idlePh = Math.random() * 6;
-      return f;
+      return { f, act: "watch" as Act, t: 0, dur: 2 + Math.random() * 4 };
     });
     crowd.set(g, list);
   }
+  const all = list;
   const cheer = g.zoomPunch > 0.35 || g.phase === "ko";
-  list.forEach((f, i) => {
+  const mid = (g.f[0].x + g.f[1].x) / 2;
+  all.forEach((fan, i) => {
     const seat = seats[i];
     if (!seat) return;
+    const f = fan.f;
+    fan.t += 1 / 60;
+    if (fan.t > fan.dur) nextAct(fan, all.filter((o) => o !== fan));
     f.idlePh += 1 / 60;
-    f.face = seat.x < (g.f[0].x + g.f[1].x) / 2 ? 1 : -1;
     f.x = seat.x;
-    f.state = cheer ? "win" : "sit";
-    f.y = cheer ? seat.y - 68 * f.s : seat.y - 56 * f.s;
+    const other = all.find((o, k) => o !== fan && seats[k]);
+    const chatting = fan.act === "chat" && other;
+    f.face = chatting ? (seats[all.indexOf(other!)].x > seat.x ? 1 : -1) : seat.x < mid ? 1 : -1;
+    const standing = cheer || fan.act === "taunt";
+    f.state = cheer ? "win" : fan.act === "taunt" ? "taunt" : "sit";
+    f.st = fan.t;
+    f.burger = !cheer && fan.act === "snack";
+    f.y = standing ? seat.y - 68 * f.s : seat.y - 56 * f.s;
     const tg = f.targets(g.time + i);
     f.pts = tg.map((q) => ({ x: q.x, y: q.y, px: q.x, py: q.y }));
+    if (!cheer) {
+      const h = f.pts[HEAD], n = f.pts[NECK], s = f.s, t = fan.t;
+      if (fan.act === "wave") handTo(f, h.x + f.face * 16 * s + Math.sin(t * 9) * 10 * s, h.y - 34 * s);
+      else if (fan.act === "snack") {
+        // a bite every second or so
+        const k = Math.max(0, Math.sin(t * 3.4));
+        handTo(f, n.x + f.face * (30 - k * 18) * s, n.y + (26 - k * 30) * s);
+      } else if (fan.act === "chat") handTo(f, n.x + f.face * (26 + Math.sin(t * 6) * 6) * s, n.y + (4 + Math.sin(t * 4.3) * 8) * s);
+      else if (fan.act === "doze") {
+        h.x += f.face * 7 * s;
+        h.y += 8 * s;
+      }
+    }
     drawFighter(c, f, light, g.time);
+    if (!cheer && fan.act === "doze" && fan.t > 0.8) {
+      // little z's drifting up
+      c.save();
+      c.fillStyle = "rgba(255,243,226,0.75)";
+      c.textAlign = "center";
+      for (let k = 0; k < 3; k++) {
+        const u = (fan.t * 0.5 + k / 3) % 1;
+        c.globalAlpha = Math.sin(u * Math.PI) * 0.8;
+        c.font = `800 ${Math.round((10 + u * 8) * f.s * 2.2)}px 'Bricolage Grotesque', system-ui, sans-serif`;
+        c.fillText("z", f.pts[HEAD].x + f.face * (14 + u * 18) * f.s, f.pts[HEAD].y - (16 + u * 40) * f.s);
+      }
+      c.restore();
+    }
   });
 }
 

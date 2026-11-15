@@ -3,6 +3,11 @@
 .stage {
   /* hooks for the phone layout */
 }
+/* edge to edge: the game draws its own scene, so no inner margin (Ragdoll Ruckus) */
+.stage.stageEdge {
+  padding: 0;
+  border-width: 0;
+}
 .stage {
   display: grid;
   /* one column that never grows past the frame: a wide board must shrink to fit, not push the frame wider */

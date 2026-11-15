@@ -862,7 +862,7 @@
   position: relative;
   width: 100%;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 18px;
   background: #07040b;
   color: #fff3e2;
   font-family: Figtree, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -1067,11 +1067,11 @@
   pointer-events: auto;
 }
 .field .deck {
-  height: 36%;
+  height: var(--deck-h, 36%);
 }
 @container (orientation: portrait) {
   .field .deck {
-    height: 42%;
+    height: var(--deck-h, 42%);
     padding-left: max(10px, env(safe-area-inset-left));
     padding-right: max(10px, env(safe-area-inset-right));
   }

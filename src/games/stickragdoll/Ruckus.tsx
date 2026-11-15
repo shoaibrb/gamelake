@@ -69,6 +69,11 @@ function Portrait({ i, big, anim, flip }: { i: number; big?: boolean; anim?: boo
 }
 
 /** Touch controls. On phones they sit on the ground strip under the fight (`deck`); bigger screens get the overlay. */
+/** Height of the phone control deck under the fight: a share of the field, capped so tall screens give the fight the rest. */
+function deckPx(w: number, h: number) {
+  return h > w ? Math.min(h * 0.42, 290) : Math.min(h * 0.36, 190);
+}
+
 function Pad({ input, chiReady, deck, t }: { input: MutableRefObject<Input>; chiReady: boolean; deck: boolean; t: (typeof ruckusStrings)["en"]["deck"] }) {
   const stick = useRef<{ id: number; x: number; y: number } | null>(null);
   const [knob, setKnob] = useState({ x: 0, y: 0 });
@@ -396,6 +401,7 @@ export function Ruckus({ locale }: { locale: Locale }) {
 
   // full screen: the shell adds gl-full; the fight takes the room under the top bar
   const [roomH, setRoomH] = useState(0);
+  const [pageTop, setPageTop] = useState(0);
   useEffect(() => {
     const html = document.documentElement;
     let raf = 0;
@@ -664,10 +670,10 @@ export function Ruckus({ locale }: { locale: Locale }) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const deck = gg.deck && gg.status === "fight";
       const port = ch > cw;
-      gg.cam.minVW = deck ? (port ? 480 : 740) : 960;
-      gg.cam.pad = deck ? (port ? 380 : 560) : 760;
-      gg.cam.minH = deck ? 440 : 600;
-      render(ctx, game, gg.stage, gg.cam, cw, ch, dt, deck ? ch * (port ? 0.58 : 0.64) : ch);
+      gg.cam.minVW = deck ? (port ? 350 : 700) : 820;
+      gg.cam.pad = deck ? (port ? 290 : 520) : 640;
+      gg.cam.minH = deck ? (port ? 440 : 360) : 600;
+      render(ctx, game, gg.stage, gg.cam, cw, ch, dt, deck ? ch - deckPx(cw, ch) : ch);
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
@@ -676,9 +682,13 @@ export function Ruckus({ locale }: { locale: Locale }) {
 
   /* ---------- layout ---------- */
   const phone = size.w > 0 && size.w < 640;
+  useEffect(() => {
+    const el = wrap.current;
+    if (el) setPageTop(el.getBoundingClientRect().top + window.scrollY);
+  }, [size.w, size.avail, full]);
   const fieldW = size.w || 360;
   const fieldH = Math.round(
-    full ? (roomH > 0 ? Math.max(220, roomH) : Math.max(320, size.avail - (phone ? 120 : 150))) : phone ? Math.min(fieldW * 1.32, size.avail - 170) : Math.min(fieldW * 0.5625, size.avail - 230),
+    full ? (roomH > 0 ? Math.max(220, roomH) : Math.max(320, size.avail - (phone ? 120 : 150))) : phone ? Math.max(fieldW * 1.15, Math.min(fieldW * 1.6, size.avail - (pageTop > 0 ? pageTop + 84 : 160))) : Math.min(fieldW * 0.5625, size.avail - 200),
   );
   const deck = touch && (phone || fieldH < 460);
   g.current.deck = deck;
@@ -695,6 +705,7 @@ export function Ruckus({ locale }: { locale: Locale }) {
   return (
     <GameShell
       locale={locale}
+      edge
       scene="stickragdoll"
       modes={modes}
       mode={mode}
@@ -733,7 +744,7 @@ export function Ruckus({ locale }: { locale: Locale }) {
       }
     >
       <div ref={wrap} className={s.wrap}>
-        <div className={s.field} style={{ height: fieldH }} ref={field} data-deck={deck && status === "fight" ? "" : undefined} onContextMenu={(e) => e.preventDefault()}>
+        <div className={s.field} style={{ height: fieldH, ["--deck-h" as string]: `${deckPx(fieldW, fieldH)}px` }} ref={field} data-deck={deck && status === "fight" ? "" : undefined} onContextMenu={(e) => e.preventDefault()}>
           <canvas ref={canvas} className={s.canvas} role="img" aria-label={mineHud ? `${mineHud.names[0]} ${Math.round(mineHud.hp[0])} – ${mineHud.names[1]} ${Math.round(mineHud.hp[1])}` : t.pick} />
 
           {(status === "fight" || status === "over") && mineHud && (
