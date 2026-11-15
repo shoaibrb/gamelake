@@ -590,3 +590,45 @@
 .narrow .teamLbl {
   font-size: 10px;
 }
+
+/* the party code: a pill you tap to copy */
+.codePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 14px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(200, 245, 59, 0.55);
+  background: rgba(10, 31, 43, 0.78);
+  backdrop-filter: blur(8px);
+  color: #c8f53b;
+  cursor: pointer;
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-tap-highlight-color: transparent;
+}
+.codePill:hover {
+  border-color: #c8f53b;
+  background: rgba(10, 31, 43, 0.9);
+}
+.codePill:active {
+  transform: scale(0.97);
+}
+.codePill b {
+  font: 900 22px/1 var(--font-display, system-ui);
+  letter-spacing: 0.12em;
+  color: #c8f53b;
+}
+.codeLbl {
+  display: flex;
+  flex-direction: column;
+  font: 800 10px/1.1 var(--font-body, system-ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #b9cbd3;
+  min-width: 46px;
+  text-align: left;
+}
+.narrow .codePill b {
+  font-size: 19px;
+}

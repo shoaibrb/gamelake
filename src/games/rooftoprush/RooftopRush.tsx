@@ -81,6 +81,7 @@ export default function RooftopRush() {
   const stage = useRef<World | null>(null);
   const [narrow, setNarrow] = useState(false);
   const [joinOpen, setJoinOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [tab, setTab] = useState<LookKind>("hoodie");
   const [pick, setPick] = useState<string | null>(null);
   const spin = useRef(0);
@@ -677,7 +678,14 @@ export default function RooftopRush() {
                     <span key={"tm" + k} ref={(el) => { teamLbls.current[k] = el; }} className={m.teamLbl} style={{ color: TEAM_COLORS[k] }}>TEAM {k + 1}</span>
                   ))}
                   <div className={m.lobbyTop}>
-                    <div className={m.partyName}>Party<small>CODE</small><em>{showCode(v.code)}</em></div>
+                    <button type="button" className={m.codePill} aria-label={`Copy party code ${showCode(v.code)}`}
+                      onClick={() => { void navigator.clipboard?.writeText(showCode(v.code)).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1600); }).catch(() => {}); }}>
+                      <span className={m.codeLbl}>{copied ? "Copied!" : "Party code"}</span>
+                      <b>{showCode(v.code)}</b>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        {copied ? <path d="M5 12.5l4.5 4.5L19 7.5" /> : <><rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15" /></>}
+                      </svg>
+                    </button>
                     <div className={m.lobbyRight}>
                       <div className={m.seg}>
                         {(["duos", "solo"] as const).map((md) => (
