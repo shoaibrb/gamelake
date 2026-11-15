@@ -467,7 +467,10 @@ export class Race {
     if (r.grabbedBy >= 0) { this.breakFree(r); return; }
     if (r.slip > 0) return; // sliding on ice: no steering
     if (this.zipping(r) || (r.climb ?? 0) > 0) return; // hanging on a zipline or climbing
-    if (!r.turned && r.d > s.len - 16 && s.turn === want && r.hold <= 0) {
+    // the turn window: about 1.7 s of running before the corner (at least 16 m); in the lane on the turning side a
+    // swipe that way can't be a lane change, so there it counts from 40 m out
+    const edge = (dir < 0 && r.lane === -1) || (dir > 0 && r.lane === 1);
+    if (!r.turned && r.d > s.len - (edge ? 40 : this.turnWindow(r)) && s.turn === want && r.hold <= 0) {
       r.turned = true;
       // already in the corner square past your lane of the new road: turn on the spot now
       if (r.d >= this.turnAt(r, s)) this.cutCorner(r);
@@ -1160,6 +1163,10 @@ export class Race {
       r.sec++;
       r.turned = false;
     }
+  }
+  /** How far before a corner a swipe that way counts as the turn (about 1.7 s of running, at least 16 m). */
+  turnWindow(r: Runner) {
+    return Math.max(16, r.speed * 1.7);
   }
   /** How far along the section a turning runner swings round: where their lane of the next road crosses the corner square. */
   turnAt(r: Runner, s: Section) {
