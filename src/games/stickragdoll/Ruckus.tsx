@@ -788,7 +788,7 @@ export function Ruckus({ locale }: { locale: Locale }) {
       onProfile={setProfile}
       stageRef={stageEl}
       end={arcade ? null : online ? onlineEnd : end}
-      overlay={online && !onlineEnd && !arcade ? <OnlineOverlay table={table} locale={locale} game="stickragdoll" /> : undefined}
+      overlay={online && !onlineEnd && !arcade ? <OnlineOverlay table={table} locale={locale} game="stickragdoll" look={s.poster} peopleOnly heading={t.app.onlineTitle} /> : undefined}
       help={touch ? t.helpTouch : t.help}
       lesson={teachOn && !online ? lesson : null}
       teach={null}
@@ -935,7 +935,7 @@ export function Ruckus({ locale }: { locale: Locale }) {
 
           {arcade && online && !onlineEnd && status === "pick" && !livePick && (
             <div className={s.arcadeOverlay}>
-              <OnlineOverlay table={table} locale={locale} game="stickragdoll" />
+              <OnlineOverlay table={table} locale={locale} game="stickragdoll" look={s.poster} peopleOnly heading={t.app.onlineTitle} />
               <button type="button" className={s.backBtn} onClick={toMenu}>
                 ‹ {t.app.menu}
               </button>

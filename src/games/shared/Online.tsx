@@ -81,7 +81,7 @@ export function OptionPills({
           );
         return (
           <div key={key} className={o.optGroup} role="radiogroup" aria-label={optionLabel(t, key)}>
-            <span className={o.optName}>{optionLabel(t, key)}</span>
+            <span className={o.optName} data-ol="optname">{optionLabel(t, key)}</span>
             <div className={o.pills}>
               {spec.values.map((v) => (
                 <button
@@ -90,6 +90,7 @@ export function OptionPills({
                   role="radio"
                   aria-checked={v === cur}
                   className={`${o.pill} ${v === cur ? o.pillOn : ""}`}
+                  data-ol="pill"
                   onClick={() => onPick(key, v)}
                 >
                   {optionText(t, key, v).pill}
@@ -119,6 +120,9 @@ export function OnlineOverlay({
   game,
   intro: gameIntro,
   noHops = false,
+  look,
+  peopleOnly = false,
+  heading,
 }: {
   table: TableApi;
   locale: Locale;
@@ -126,6 +130,12 @@ export function OnlineOverlay({
   intro?: string;
   /** Hops doesn't sit in for missing players in this game (the start button says so). */
   noHops?: boolean;
+  /** A class that restyles the lobby in the game's own look (its parts carry `data-ol`); Hops isn't shown. */
+  look?: string;
+  /** A straight 1v1 between people (Ragdoll Ruckus): quick match only ever finds a real player, no Hops switch. */
+  peopleOnly?: boolean;
+  /** The game's own heading for the first screen. */
+  heading?: string;
 }) {
   const t = onlineStrings[locale];
   const meta = metaOf(game);
@@ -139,7 +149,7 @@ export function OnlineOverlay({
   const [typed, setTyped] = useState("");
   const [badCode, setBadCode] = useState(false);
   /** "Hops fills empty seats" switch (on by default), remembered on this device. */
-  const [realOnly, setRealOnly] = useState(() => {
+  const [realOnlySaved, setRealOnly] = useState(() => {
     try {
       return localStorage.getItem(HOPS_FILL_KEY) === "0";
     } catch {
@@ -155,37 +165,38 @@ export function OnlineOverlay({
       }
       return !v;
     });
+  const realOnly = peopleOnly || realOnlySaved;
   const netOnline = useOnline();
   const { phase, problem, view } = table;
   if (phase === "live") return null;
   if (!netOnline && phase === "idle")
     return (
-      <div className={`${ms.end} ${o.onBoard}`} role="dialog" aria-label={offlineStrings[locale].onlineTitle}>
-        <div className={`${ms.card} ${o.card}`}>
+      <div className={`${ms.end} ${o.onBoard}${look ? ` ${look}` : ""}`} role="dialog" aria-label={offlineStrings[locale].onlineTitle}>
+        <div className={`${ms.card} ${o.card}`} data-ol="card">
           <OfflineOnlineNotice locale={locale} onBack={closeOnline} />
         </div>
       </div>
     );
   const race = meta.kind === "race";
-  const title = race ? t.pickRaceTitle : t.pickTitle;
+  const title = heading ?? (race ? t.pickRaceTitle : t.pickTitle);
   const intro = race ? (meta.race === "score" ? t.scoreRace(Math.round((meta.duration ?? 180) / 60)) : t.raceIntro) : (gameIntro ?? null);
   const hasOptions = !!meta.options && Object.keys(meta.options).length > 0;
 
   if (phase === "idle")
     return (
-      <div className={`${ms.end} ${o.onBoard}`} role="dialog" aria-label={title}>
-        <div className={`${ms.card} ${o.card}`}>
-          <button type="button" className={o.close} onClick={closeOnline} aria-label={t.close}>
+      <div className={`${ms.end} ${o.onBoard}${look ? ` ${look}` : ""}`} role="dialog" aria-label={title}>
+        <div className={`${ms.card} ${o.card}`} data-ol="card">
+          <button type="button" className={o.close} onClick={closeOnline} aria-label={t.close} data-ol="close">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
           </button>
-          {!entering && (
+          {!entering && !look && (
             <span className={o.cardMascot}>
               <Mascot mood="happy" size={72} />
             </span>
           )}
-          <h2 className={o.title}>{picking ? (hasOptions ? t.playFriend : t.seatsTitle) : entering ? t.codeTitle : title}</h2>
+          <h2 className={o.title} data-ol="title">{picking ? (hasOptions ? t.playFriend : t.seatsTitle) : entering ? t.codeTitle : title}</h2>
           {!picking && !entering && intro && <p className={ms.endBody}>{intro}</p>}
           {(problem || badCode) && (
             <p className={o.problem} role="alert">
@@ -222,6 +233,7 @@ export function OnlineOverlay({
             >
               <input
                 className={o.codeInput}
+                data-ol="input"
                 value={typed}
                 onChange={(e) => {
                   setBadCode(false);
@@ -240,12 +252,12 @@ export function OnlineOverlay({
                 autoFocus
               />
               <p className={o.codeHelp}>{t.codeHelp}</p>
-              <button type="submit" className={`${ms.play} ${o.codeJoin}`} disabled={cleanCode(typed).length !== 6}>
+              <button type="submit" className={`${ms.play} ${o.codeJoin}`} data-ol="go" disabled={cleanCode(typed).length !== 6}>
                 {t.join}
               </button>
               <button
                 type="button"
-                className={o.cancel}
+                className={o.cancel} data-ol="cancel"
                 onClick={() => {
                   setEntering(false);
                   setBadCode(false);
@@ -259,7 +271,7 @@ export function OnlineOverlay({
             <>
               {sizesOf(game).length > 1 && (
                 <div className={o.optGroup} role="radiogroup" aria-label={t.seatsTitle}>
-                  <span className={o.optName}>{t.seatsTitle}</span>
+                  <span className={o.optName} data-ol="optname">{t.seatsTitle}</span>
                   <div className={o.pills}>
                     {sizesOf(game).map((n) => (
                       <button
@@ -279,12 +291,12 @@ export function OnlineOverlay({
               <OptionPills game={game} t={t} value={opts} onPick={(k, v) => setOpts((x) => ({ ...x, [k]: v }))} />
               <button
                 type="button"
-                className={`${ms.play} ${o.create}`}
+                className={`${ms.play} ${o.create}`} data-ol="go"
                 onClick={() => void table.invite(sizesOf(game).length > 1 ? size : undefined, opts)}
               >
                 {t.createTable}
               </button>
-              <button type="button" className={o.cancel} onClick={() => setPicking(false)}>
+              <button type="button" className={o.cancel} data-ol="cancel" onClick={() => setPicking(false)}>
                 {t.cancel}
               </button>
             </>
@@ -297,15 +309,15 @@ export function OnlineOverlay({
                   </button>
                 ))}
               </div>
-              <button type="button" className={o.cancel} onClick={() => setPicking(false)}>
+              <button type="button" className={o.cancel} data-ol="cancel" onClick={() => setPicking(false)}>
                 {t.cancel}
               </button>
             </>
           ) : (
             <>
               {!meta.friendsOnly && (
-                <button type="button" className={`${o.choice} ${o.choicePrimary}`} onClick={() => void table.quickMatch(realOnly)}>
-                  <span className={o.choiceIcon} aria-hidden="true">⚡</span>
+                <button type="button" className={`${o.choice} ${o.choicePrimary}`} data-ol="choice" data-hot="" onClick={() => void table.quickMatch(realOnly)}>
+                  <span className={o.choiceIcon} aria-hidden="true" data-ol="ico">⚡</span>
                   <span>
                     <b>{t.quickMatch}</b>
                     <small>{t.quickMatchBody}</small>
@@ -314,10 +326,10 @@ export function OnlineOverlay({
               )}
               <button
                 type="button"
-                className={`${o.choice} ${meta.friendsOnly ? o.choicePrimary : ""}`}
+                className={`${o.choice} ${meta.friendsOnly ? o.choicePrimary : ""}`} data-ol="choice"
                 onClick={() => (meta.seats.max > meta.seats.min || hasOptions ? setPicking(true) : void table.invite())}
               >
-                <span className={o.choiceIcon} aria-hidden="true">🔗</span>
+                <span className={o.choiceIcon} aria-hidden="true" data-ol="ico">🔗</span>
                 <span>
                   <b>{t.playFriend}</b>
                   <small>{t.playFriendBody}</small>
@@ -326,20 +338,21 @@ export function OnlineOverlay({
               <button
                 type="button"
                 className={o.choice}
+                data-ol="choice"
                 onClick={() => {
                   table.setProblem(null);
                   setEntering(true);
                 }}
               >
-                <span className={o.choiceIcon} aria-hidden="true">#</span>
+                <span className={o.choiceIcon} aria-hidden="true" data-ol="ico">#</span>
                 <span>
                   <b>{t.haveCode}</b>
                   <small>{t.haveCodeBody}</small>
                 </span>
               </button>
-              {!noHops && (
+              {!noHops && !peopleOnly && (
                 <button type="button" role="switch" aria-checked={!realOnly} className={o.hopsSwitch} onClick={flipHops}>
-                  <span className={o.choiceIcon} aria-hidden="true"><HopsBadge size={22} /></span>
+                  <span className={o.choiceIcon} aria-hidden="true" data-ol="ico"><HopsBadge size={22} /></span>
                   <span>
                     <b>{t.hopsFill}</b>
                     <small>{realOnly ? t.hopsFillOff : t.hopsFillOn}</small>
@@ -381,23 +394,25 @@ export function OnlineOverlay({
   const big = !!view && view.size > 2;
 
   return (
-    <div className={`${ms.end} ${o.onBoard}`} role="dialog" aria-label={friend ? t.inviteTitle : t.looking}>
-      <div className={`${ms.card} ${o.card}`}>
-        <span className={friend ? o.cardMascot : undefined}>
-          <Mascot mood="think" size={72} />
-        </span>
+    <div className={`${ms.end} ${o.onBoard}${look ? ` ${look}` : ""}`} role="dialog" aria-label={friend ? t.inviteTitle : t.looking}>
+      <div className={`${ms.card} ${o.card}`} data-ol="card">
+        {!look && (
+          <span className={friend ? o.cardMascot : undefined}>
+            <Mascot mood="think" size={72} />
+          </span>
+        )}
         {friend ? (
           <>
             {/* a friend who joined a bigger table: they're in, and the host starts the game */}
-            <h2 className={o.title}>{big && view && !isHost ? t.joinedTitle : t.inviteTitle}</h2>
+            <h2 className={o.title} data-ol="title">{big && view && !isHost ? t.joinedTitle : t.inviteTitle}</h2>
             <p className={ms.endBody}>{big && view && !isHost ? t.joinedBody(view.seats[hostOf(view)]?.name ?? t.host) : t.inviteBody}</p>
             {table.code ? (
-              <div className={o.codeBox}>
+              <div className={o.codeBox} data-ol="code">
                 <span className={o.codeText}>
                   <small>{t.codeLabel}</small>
                   <b aria-label={table.code.split("").join(" ")}>{showCode(table.code)}</b>
                 </span>
-                <button type="button" className={o.codeCopy} onClick={() => void copy("code")}>
+                <button type="button" className={o.codeCopy} onClick={() => void copy("code")} data-ol="ghost">
                   {copied === "code" ? t.copied : t.copyCode}
                 </button>
               </div>
@@ -411,15 +426,15 @@ export function OnlineOverlay({
               />
             )}
             <div className={ms.endActions}>
-              <button type="button" className={ms.ghost} onClick={() => void copy()}>
+              <button type="button" className={ms.ghost} onClick={() => void copy()} data-ol="ghost">
                 {copied === "link" ? t.copied : t.copy}
               </button>
-              <button type="button" className={ms.play} onClick={() => void share()}>
+              <button type="button" className={ms.play} onClick={() => void share()} data-ol="go">
                 {t.share}
               </button>
             </div>
             {shownOptions && <OptionPills game={game} t={t} value={shownOptions} onPick={null} />}
-            <p className={o.waiting}>
+            <p className={o.waiting} data-ol="waiting">
               <span className={o.dots} aria-hidden="true" /> {big ? t.atTable(seated, view!.size) : t.waitingFriend}
             </p>
             {big && view && (
@@ -435,16 +450,16 @@ export function OnlineOverlay({
               </ul>
             )}
             {big && isHost && seated >= 2 && realOnly && !noHops && canSeat(game, seated) && (
-              <button type="button" className={`${o.choice} ${o.choicePrimary}`} onClick={() => table.start(false)}>
-                <span className={o.choiceIcon} aria-hidden="true">▶</span>
+              <button type="button" className={`${o.choice} ${o.choicePrimary}`} data-ol="choice" data-hot="" onClick={() => table.start(false)}>
+                <span className={o.choiceIcon} aria-hidden="true" data-ol="ico">▶</span>
                 <span>
                   <b>{t.startWith(seated)}</b>
                 </span>
               </button>
             )}
             {big && isHost && seated >= 2 && (
-              <button type="button" className={o.choice} onClick={() => table.start()}>
-                <span className={o.choiceIcon} aria-hidden="true"><HopsBadge size={22} /></span>
+              <button type="button" className={o.choice} data-ol="choice" onClick={() => table.start()}>
+                <span className={o.choiceIcon} aria-hidden="true" data-ol="ico"><HopsBadge size={22} /></span>
                 <span>
                   <b>{noHops ? t.startNowPlain : realOnly ? t.letHopsFill : t.startNow}</b>
                 </span>
@@ -453,7 +468,7 @@ export function OnlineOverlay({
           </>
         ) : (
           <>
-            <h2 className={o.title}>{table.hopsTook ? t.hopsTookTitle : table.waitedOut ? t.nobodyYet : phase === "joining" ? t.joining : t.looking}</h2>
+            <h2 className={o.title} data-ol="title">{table.hopsTook ? t.hopsTookTitle : table.waitedOut ? t.nobodyYet : phase === "joining" ? t.joining : t.looking}</h2>
             {table.hopsTook && (
               <p className={ms.endBody}>
                 <HopsBadge size={22} /> {t.hopSits}
@@ -462,14 +477,14 @@ export function OnlineOverlay({
             {table.waitedOut && (
               <>
                 <p className={ms.endBody}>{t.nobodyYetBody}</p>
-                <button type="button" className={`${o.choice} ${o.choicePrimary}`} onClick={() => void table.quickMatch(true)}>
-                  <span className={o.choiceIcon} aria-hidden="true">⚡</span>
+                <button type="button" className={`${o.choice} ${o.choicePrimary}`} data-ol="choice" data-hot="" onClick={() => void table.quickMatch(true)}>
+                  <span className={o.choiceIcon} aria-hidden="true" data-ol="ico">⚡</span>
                   <span><b>{t.keepLooking}</b></span>
                 </button>
-                <button type="button" className={o.choice} onClick={table.playHopsInstead}>
-                  <span className={o.choiceIcon} aria-hidden="true"><HopsBadge size={22} /></span>
+                {!peopleOnly && <button type="button" className={o.choice} data-ol="choice" onClick={table.playHopsInstead}>
+                  <span className={o.choiceIcon} aria-hidden="true" data-ol="ico"><HopsBadge size={22} /></span>
                   <span><b>{t.playHopsInstead}</b></span>
-                </button>
+                </button>}
               </>
             )}
             {shownOptions && <OptionPills game={game} t={t} value={shownOptions} onPick={null} />}
@@ -484,7 +499,7 @@ export function OnlineOverlay({
             )}
           </>
         )}
-        <button type="button" className={o.cancel} onClick={table.leave}>
+        <button type="button" className={o.cancel} data-ol="cancel" onClick={table.leave}>
           {t.cancel}
         </button>
       </div>
@@ -594,7 +609,7 @@ export function OnlineBar({
       {hasOptions && v.status === "playing" && tags.length > 0 && <OptionPills game={v.game} t={t} value={opts} onPick={null} />}
       {hasOptions && v.status === "over" && v.invite && (
         <div className={o.settings}>
-          <span className={o.optName}>{t.settings}</span>
+          <span className={o.optName} data-ol="optname">{t.settings}</span>
           <OptionPills game={v.game} t={t} value={opts} onPick={isHost ? (k, val) => table.setOptions({ [k]: val }) : null} />
         </div>
       )}

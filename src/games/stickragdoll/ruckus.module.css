@@ -1486,3 +1486,115 @@
     transform: translate(-50%, -6px);
   }
 }
+
+/* ===== the online lobby in the game's own look ("Fight poster", Shoaib's pick 15 Nov) ===== */
+.poster {
+  background: rgba(7, 4, 11, 0.55);
+}
+.poster :global([data-ol="card"]) {
+  position: relative;
+  padding: 26px 22px 20px;
+  border-radius: 6px;
+  background: linear-gradient(165deg, #3a0d17 0%, #1a0b1f 55%, #0e0712 100%);
+  border: 2px solid #ff4a3a;
+  box-shadow: 0 0 30px rgba(255, 74, 58, 0.35), 0 30px 60px rgba(0, 0, 0, 0.6);
+  clip-path: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+  color: #fff3e2;
+  animation: none;
+}
+.poster :global([data-ol="title"]) {
+  font: 800 clamp(28px, 4.4vw, 36px) / 0.98 "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  text-transform: uppercase;
+  text-align: center;
+  background: linear-gradient(180deg, #ffffff, #ff8a3c 55%, #a3140e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 #000);
+  transform: rotate(-2deg);
+  margin: 6px 0 12px;
+}
+.poster :global([data-ol="close"]) {
+  background: transparent;
+  color: #ff8a6a;
+}
+.poster :global([data-ol="choice"]) {
+  transform: skewX(-10deg);
+  background: linear-gradient(90deg, rgba(255, 243, 226, 0.09), rgba(255, 243, 226, 0.02));
+  border: 0;
+  border-left: 5px solid #ffcf5a;
+  border-radius: 2px;
+  color: #fff3e2;
+  box-shadow: none;
+}
+.poster :global([data-ol="choice"]) > * {
+  transform: skewX(10deg);
+}
+.poster :global([data-ol="choice"]:hover) {
+  background: linear-gradient(90deg, rgba(255, 207, 90, 0.16), rgba(255, 243, 226, 0.03));
+}
+.poster :global([data-ol="choice"][data-hot]) {
+  background: linear-gradient(90deg, #e8352a, #ff7a3c);
+  border-left-color: #ffffff;
+  color: #ffffff;
+}
+.poster :global([data-ol="choice"]) b {
+  font-family: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.poster :global([data-ol="choice"]) small {
+  color: rgba(255, 243, 226, 0.8);
+}
+.poster :global([data-ol="ico"]) {
+  background: #120a16;
+  color: #ffcf5a;
+  border: 1.5px solid #ffcf5a;
+}
+.poster :global([data-ol="go"]) {
+  background: linear-gradient(180deg, #ff5a45, #c4170f);
+  color: #ffffff;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 0 #6a0a06;
+}
+.poster :global([data-ol="ghost"]) {
+  background: rgba(255, 243, 226, 0.08);
+  color: #fff3e2;
+  border: 1.5px solid rgba(255, 207, 90, 0.5);
+  border-radius: 4px;
+}
+.poster :global([data-ol="cancel"]) {
+  color: rgba(255, 243, 226, 0.7);
+}
+.poster :global([data-ol="code"]) {
+  background: #120a16;
+  border: 1.5px dashed rgba(255, 207, 90, 0.5);
+  border-radius: 4px;
+}
+.poster :global([data-ol="input"]) {
+  background: #120a16;
+  border: 2px solid #ffcf5a;
+  border-radius: 4px;
+  color: #fff3e2;
+}
+.poster :global([data-ol="optname"]) {
+  color: #ffcf5a;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.poster :global([data-ol="pill"]) {
+  border-radius: 3px;
+  background: rgba(255, 243, 226, 0.08);
+  color: #fff3e2;
+  border: 1px solid rgba(255, 243, 226, 0.18);
+}
+.poster :global([data-ol="pill"][aria-checked="true"]) {
+  background: linear-gradient(90deg, #e8352a, #ff7a3c);
+  border-color: transparent;
+  color: #ffffff;
+}
+.poster :global([data-ol="waiting"]) {
+  color: rgba(255, 243, 226, 0.8);
+}
