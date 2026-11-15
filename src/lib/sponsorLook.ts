@@ -16,7 +16,7 @@ export type SponsorLook = {
 };
 
 /** The raised card colour accents sit on; an accent needs at least ACCENT_MIN contrast against it. */
-export const ACCENT_BASE = "#16303b";
+export const ACCENT_BASE = "#1b2a3f";
 export const ACCENT_MIN = 3;
 /** Text colours on an accent: whichever reads better. */
 export const ON_ACCENT_DARK = "#10202a";

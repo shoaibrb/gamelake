@@ -10,7 +10,7 @@
   box-sizing: border-box;
   border-radius: 9px;
   background: #183340;
-  color: #e9efec;
+  color: #eef3fa;
   font: 600 12px var(--font-sans);
   line-height: 1;
   text-decoration: none;
@@ -47,7 +47,7 @@ a.chip:focus-visible {
 .endLine {
   max-width: 100%;
   font: 500 13px var(--font-sans);
-  color: #e9efec;
+  color: #eef3fa;
   text-align: center;
   overflow-wrap: anywhere;
 }
@@ -57,7 +57,7 @@ a.chip:focus-visible {
   min-height: 44px;
   padding: 0 12px;
   font: 600 13px var(--font-sans);
-  color: #e9efec;
+  color: #eef3fa;
   text-decoration: underline;
   text-underline-offset: 3px;
 }

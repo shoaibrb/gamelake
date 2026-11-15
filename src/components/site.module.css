@@ -240,7 +240,7 @@
   padding: 0 18px;
   border-radius: 12px;
   background: #c8f53b;
-  color: #0a1f2b;
+  color: #0f1826;
   font-weight: 700;
   text-decoration: none;
   box-shadow: 0 4px 0 #7fa200;
@@ -661,7 +661,7 @@
   gap: 4px;
   padding: 3px 8px;
   border-radius: 10px;
-  background: rgba(10, 22, 28, 0.86);
+  background: rgba(8, 13, 22, 0.86);
   color: #fff;
   font: 800 12px/1.2 var(--font-sans);
 }
@@ -772,7 +772,7 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: #183340;
+  background: #1a283e;
   color: var(--ink);
   box-shadow: none;
 }
