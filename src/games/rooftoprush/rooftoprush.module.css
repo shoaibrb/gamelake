@@ -1,4 +1,4 @@
-.wrap { position: fixed; inset: 0; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; font-family: var(--font-body, system-ui, sans-serif); color: #fff; background: #0a1f2b; }
+.wrap { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; font-family: var(--font-body, system-ui, sans-serif); color: #fff; background: #0a1f2b; }
 .sky { position: absolute; inset: 0; background: linear-gradient(#6fa8dc 0%, #a9cbe8 45%, #e6eef3 70%, #cfe0ee 100%); }
 .canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .tags { position: absolute; inset: 0; pointer-events: none; }
