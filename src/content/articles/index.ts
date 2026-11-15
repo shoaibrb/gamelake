@@ -77,6 +77,8 @@ import howToDrift from "./en/how-to-drift";
 import ragdollFightTips from "./en/ragdoll-fight-tips";
 import howToPlayRooftop from "./en/how-to-play-rooftop-scramble";
 import parkourRaceTips from "./en/parkour-race-tips";
+import endlessRunnerGames from "./en/endless-runner-games";
+import playRooftopWithFriends from "./en/play-rooftop-scramble-with-friends";
 import whatIsAParry from "./en/what-is-a-parry";
 import whatIsRagdollPhysics from "./en/what-is-ragdoll-physics";
 import whatIsDrifting from "./en/what-is-drifting";
@@ -304,6 +306,8 @@ export const articles: Article[] = [
   ragdollFightTips,
   howToPlayRooftop,
   parkourRaceTips,
+  endlessRunnerGames,
+  playRooftopWithFriends,
   whatIsAParry,
   whatIsRagdollPhysics,
   crazyEightsRules,
