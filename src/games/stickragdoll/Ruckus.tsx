@@ -681,8 +681,12 @@ export function Ruckus({ locale }: { locale: Locale }) {
       const gg = g.current;
       const cv = canvas.current;
       if (!cv) return;
-      const dt = Math.min(0.05, (now - last) / 1000);
+      let dt = Math.min(0.05, (now - last) / 1000);
       last = now;
+      // screens that refresh about as often as the fight steps (120 Hz MacBooks): a frame that comes a hair early or
+      // late would take 0 steps and the next 2 (a stutter), so a frame within 1 ms of whole steps counts as exactly that
+      const whole = Math.round(dt / STEP);
+      if (whole >= 1 && Math.abs(dt - whole * STEP) < 0.001) dt = whole * STEP;
       let game = gg.game;
       const lc = gg.live;
       // online, the screen only ever shows the table's fight: never the menu's demo or an old fight against the computer
