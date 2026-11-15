@@ -95,6 +95,16 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     return tableStub(ws[1]).fetch("https://table/ws", { headers });
   }
 
+  // your inbox: every open GameLake tab of someone who played people lately keeps this socket, for rematch requests
+  if (path === "inbox") {
+    if (req.headers.get("upgrade") !== "websocket") return json({ error: "expected_websocket" }, 426);
+    const protos = (req.headers.get("sec-websocket-protocol") ?? "").split(",").map((x) => x.trim());
+    if (protos[0] !== "gl") return json({ error: "bad_protocol" }, 400);
+    const user = await me(env.DB, protos[1] ?? null);
+    if (!user || user.banned) return json({ error: "no_session" }, 401);
+    return env.LOBBY.get(env.LOBBY.idFromName(`inbox:${user.id}`)).fetch("https://lobby/inbox", { headers: { upgrade: "websocket" } });
+  }
+
   // placement probe: which data centre a table would run in with a location hint, and how far it is
   // (the browser times the round trip). Each hint has one empty probe table; it stores nothing.
   if (path === "probe" && req.method === "GET") {
@@ -130,6 +140,32 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
   const user = await me(env.DB, auth?.[1] ?? null);
   if (!user) return json({ error: "no_session" }, 401);
   if (user.banned) return json({ error: "banned" }, 403);
+
+  // Together › Rematch: pop up an invite to a table you just opened on the screens of the people you played;
+  // "Not now" sends a short note back to the one who asked
+  if (path === "ping") {
+    const p = (await req.json().catch(() => ({}))) as { kind?: string; code?: string; to?: unknown; many?: boolean };
+    const to = Array.isArray(p.to) ? [...new Set(p.to.filter((x): x is string => typeof x === "string" && /^[A-Za-z0-9-]{8,64}$/.test(x)))].slice(0, 7) : [];
+    const code = String(p.code ?? "");
+    if (!to.length || !validCode(code) || (p.kind !== "rematch" && p.kind !== "declined")) return json({ error: "bad_ping" }, 400);
+    const r = await tableStub(code).fetch("https://table/info");
+    const info = (await r.json().catch(() => ({}))) as { ok?: boolean; game?: string };
+    if (p.kind === "rematch" && (!info.ok || !info.game)) return json({ error: "gone" }, 404);
+    const from = { id: user.id, name: user.name, hat: user.hat };
+    const d = p.kind === "rematch" ? { t: "rematch", code, game: info.game, many: !!p.many, from, at: Date.now() } : { t: "declined", code, from, at: Date.now() };
+    const out = await Promise.all(
+      to
+        .filter((id) => id !== user.id)
+        .map((id) =>
+          env.LOBBY!.get(env.LOBBY!.idFromName(`inbox:${id}`))
+            .fetch("https://lobby/push", { method: "POST", body: JSON.stringify({ d, from: user.id, key: `${p.kind}:${code}`, ttl: p.kind === "rematch" ? 10 * 60_000 : 2 * 60_000 }) })
+            .then((x) => x.json() as Promise<{ live?: boolean }>)
+            .catch(() => ({ live: false })),
+        ),
+    );
+    return json({ ok: true, live: out.filter((x) => x.live).length });
+  }
+
   let b: { game?: string; locale?: string; code?: string; size?: number; options?: unknown; wait?: number };
   try {
     b = await req.json();

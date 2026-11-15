@@ -781,7 +781,7 @@ export class Table extends DurableObject<Env> {
 
   private view(s: State, you: number): TableView {
     const seat = (p: Player | null): SeatInfo | null =>
-      p ? { name: p.name, hat: p.hat, level: p.level, here: !p.awaySince && !p.gone, ...(p.bot ? { bot: true } : {}), ...(p.missed && !p.bot ? { missed: p.missed } : {}) } : null;
+      p ? { ...(p.bot || p.uid.startsWith("hop-") ? {} : { id: p.uid }), name: p.name, hat: p.hat, level: p.level, here: !p.awaySince && !p.gone, ...(p.bot ? { bot: true } : {}), ...(p.missed && !p.bot ? { missed: p.missed } : {}) } : null;
     const meta = metaOf(s.game);
     const v: TableView = {
       code: s.code,
@@ -844,9 +844,16 @@ export class Table extends DurableObject<Env> {
 }
 
 /** Quick match: hands the next player the table someone is already waiting at, or a fresh one. */
+/** A message for someone's inbox (a rematch request, or "can't play now" back to the sender). */
+type InboxNote = { d: Record<string, unknown>; until: number };
+
 export class Lobby extends DurableObject<Env> {
   async fetch(req: Request): Promise<Response> {
     const url = new URL(req.url);
+    // The same class also runs each person's inbox ("inbox:<uid>"): their open GameLake tabs keep a socket here
+    // (hibernated, so idle ones cost nothing) and rematch requests are pushed to it, or kept a while if no tab is open.
+    if (url.pathname === "/inbox") return this.openInbox();
+    if (url.pathname === "/push") return this.push(req);
     const b = (await req.json().catch(() => ({}))) as { uid?: string; code?: string; fresh?: string; wait?: number };
     const waiting = await this.ctx.storage.get<{ code: string; uid: string; at: number; wait?: number }>("w");
     // someone who switched Hops off waits longer before giving up
@@ -866,6 +873,57 @@ export class Lobby extends DurableObject<Env> {
       return json({ ok: true });
     }
     return json({ error: "not_found" }, 404);
+  }
+
+  private async openInbox(): Promise<Response> {
+    const pair = new WebSocketPair();
+    const [client, server] = [pair[0], pair[1]];
+    this.ctx.acceptWebSocket(server, ["inbox"]);
+    // the page pings now and then so networks don't drop an idle socket; answered without waking this object
+    this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping", "pong"));
+    const now = Date.now();
+    const kept = ((await this.ctx.storage.get<InboxNote[]>("p")) ?? []).filter((n) => n.until > now);
+    for (const n of kept) server.send(JSON.stringify(n.d));
+    if (kept.length) await this.ctx.storage.delete("p");
+    return new Response(null, { status: 101, webSocket: client, headers: { "sec-websocket-protocol": "gl" } });
+  }
+
+  private async push(req: Request): Promise<Response> {
+    const b = (await req.json().catch(() => ({}))) as { d?: Record<string, unknown>; ttl?: number; from?: string; key?: string };
+    if (!b.d || !b.from) return json({ error: "bad" }, 400);
+    const now = Date.now();
+    // one note per sender and table: tapping Rematch twice doesn't pop up twice
+    const seen = (await this.ctx.storage.get<Record<string, number>>("r")) ?? {};
+    const key = `${b.from}|${b.key ?? ""}`;
+    if (seen[key] && now - seen[key] < 15_000) return json({ ok: true, again: true });
+    for (const k of Object.keys(seen)) if (now - seen[k] > 60_000) delete seen[k];
+    seen[key] = now;
+    await this.ctx.storage.put("r", seen);
+    const socks = this.ctx.getWebSockets("inbox");
+    const text = JSON.stringify(b.d);
+    let sent = 0;
+    for (const ws of socks) {
+      try {
+        ws.send(text);
+        sent++;
+      } catch {
+        /* that tab is gone */
+      }
+    }
+    if (!sent) {
+      const kept = ((await this.ctx.storage.get<InboxNote[]>("p")) ?? []).filter((n) => n.until > now);
+      kept.push({ d: b.d, until: now + Math.min(15 * 60_000, Math.max(30_000, Number(b.ttl) || 10 * 60_000)) });
+      await this.ctx.storage.put("p", kept.slice(-5));
+    }
+    return json({ ok: true, live: sent > 0 });
+  }
+
+  async webSocketClose(ws: WebSocket, code: number) {
+    try {
+      ws.close(code === 1005 ? 1000 : code, "bye");
+    } catch {
+      /* already closed */
+    }
   }
 }
 

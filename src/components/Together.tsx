@@ -7,7 +7,7 @@ import { coverAlt, games, type Game } from "@/lib/games";
 import { togetherStrings } from "@/lib/togetherStrings";
 import { parseFlair } from "@/lib/rewards";
 import { isTableGame, TABLE_GAMES } from "@/games/shared/tableProtocol";
-import { recentTables, type RecentTable } from "@/games/shared/recentTables";
+import { askRematch, recentTables, type RecentTable } from "@/games/shared/recentTables";
 import { FramedAvatar, nameClass } from "./Flair";
 import { gameHref } from "./GameCard";
 import { GameArt } from "./GameArt";
@@ -112,7 +112,16 @@ export function Together({ locale }: { locale: Locale }) {
                     <b className={one && fl.frame !== "none" ? nameClass(fl.frame) : undefined}>{names}</b>
                     <small>{[g.name[locale], result, ago(locale, r.at)].filter(Boolean).join(" · ")}</small>
                   </span>
-                  <a className={one ? t2.rowHot : t2.rowBtn} href={`${href(g, "invite")}${r.size > 2 ? `&seats=${r.size}` : ""}`} rel="nofollow">
+                  <a
+                    className={one ? t2.rowHot : t2.rowBtn}
+                    href={`${href(g, "invite")}${r.size > 2 ? `&seats=${r.size}` : ""}`}
+                    rel="nofollow"
+                    onClick={() => {
+                      // the new table pops up on their screens once it's open (useTable sends it)
+                      const people = r.others.filter((o) => o.id);
+                      if (people.length) askRematch({ game: r.game, to: people.map((o) => o.id!), names: people.map((o) => o.name) });
+                    }}
+                  >
                     {one ? t.rematch : t.inviteAgain}
                   </a>
                 </li>

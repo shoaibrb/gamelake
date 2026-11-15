@@ -779,3 +779,14 @@
   opacity: 0.45;
   cursor: default;
 }
+
+/* Together › Rematch: "request sent to …" on the waiting card */
+.asked {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--splash) 14%, transparent);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.4;
+}

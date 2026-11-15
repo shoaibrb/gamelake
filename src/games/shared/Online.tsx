@@ -20,6 +20,7 @@ import {
 } from "./tableProtocol";
 import type { TableApi } from "./useTable";
 import { takePlayLink } from "./playLink";
+import { togetherStrings } from "@/lib/togetherStrings";
 import o from "./online.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
 import { FRAME_LOOK, parseFlair } from "@/lib/rewards";
@@ -456,6 +457,11 @@ export function OnlineOverlay({
               </button>
             </div>
             {shownOptions && <OptionPills game={game} t={t} value={shownOptions} onPick={null} />}
+            {table.asked && table.asked.length > 0 && (
+              <p className={o.asked} role="status">
+                {togetherStrings[locale].sent(table.asked.join(", "))}
+              </p>
+            )}
             <p className={o.waiting} data-ol="waiting">
               <span className={o.dots} aria-hidden="true" /> {big ? t.atTable(seated, view!.size) : t.waitingFriend}
             </p>

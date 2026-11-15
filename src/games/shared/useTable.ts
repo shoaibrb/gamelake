@@ -13,7 +13,7 @@ import {
   type TableOptions,
   type TableView,
 } from "./tableProtocol";
-import { noteTable } from "./recentTables";
+import { noteTable, takeRematch } from "./recentTables";
 
 /**
  * idle: not at a table · searching: asking the lobby · waiting: seated, nobody opposite yet
@@ -71,6 +71,8 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   const [waitedOut, setWaitedOut] = useState(false);
   /** Quick match with Hops on found nobody: Hops takes the seat (shown for a moment, then the game starts vs Hops). */
   const [hopsTook, setHopsTook] = useState(false);
+  /** Together › Rematch: the people a pop-up went to for this table (shown while waiting for them). */
+  const [asked, setAsked] = useState<string[] | null>(null);
   /** Local clock minus server clock, so countdowns line up. */
   const skew = useRef(0);
 
@@ -120,6 +122,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     codeRef.current = null;
     setCode(null);
     setView(null);
+    setAsked(null);
     setPhase("idle");
     setConnected(true);
     // drop ?table= from the address so a refresh doesn't rejoin
@@ -198,6 +201,11 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
         quick.current = path === "match";
         connect(r.code);
         if (path === "new") {
+          const ask = takeRematch(game);
+          if (ask) {
+            setAsked(ask.names);
+            void rt("ping", { kind: "rematch", code: r.code, to: ask.to, many: ask.to.length > 1 }).catch(() => setAsked(null));
+          }
           const u = new URL(window.location.href);
           u.searchParams.set("table", r.code);
           window.history.replaceState(null, "", u.toString());
@@ -327,6 +335,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     playHopsInstead,
     isQuick: quick.current,
     inviteUrl,
+    asked,
     /** The table's code, to read out or type in instead of sending the link. */
     code,
     quickMatch,

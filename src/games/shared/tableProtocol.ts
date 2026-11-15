@@ -271,6 +271,8 @@ export const EMOTES = 10;
 export const EMOTE_LEVELS = [0, 0, 0, 0, 0, 0, 5, 8, 12, 16];
 
 export type SeatInfo = {
+  /** The person's user id (people only), so Together can send them a rematch request. */
+  id?: string;
   name: string;
   hat: string;
   level: number;

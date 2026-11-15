@@ -11,6 +11,7 @@ import { guideStrings } from "@/lib/guideStrings";
 import { guidesIndexPath, hasGuides } from "@/lib/guides";
 import { InstallCard, ServiceWorker } from "./Pwa";
 import { TabBar } from "./TabBar";
+import { RematchInbox } from "./RematchInbox";
 import { OfflineWatcher } from "./Offline";
 import { AppLinks } from "./AppMode";
 import { HeaderSearch } from "./HeaderSearch";
@@ -237,6 +238,7 @@ export function SiteShell({
         </div>
       </footer>
       <AchievementToast locale={locale} />
+      <RematchInbox locale={locale} />
       <ConsentBanner locale={locale} />
       <TabBar locale={locale} />
     </>

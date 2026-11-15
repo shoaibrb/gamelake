@@ -331,6 +331,12 @@ again open the invite step with the same seat count), People looking now (games 
 written by `/rt/match` and `/rt/cancel`, read by `GET /rt/looking?locale=`; hidden when nobody waits) and every online game.
 Links into a game use `?play=online|match|invite[&seats=n]` (`playLink.ts`): GameShell switches to Online once that mode appears,
 the online card starts the step, the How to play card stays closed. Games with their own frame just open.
+Rematch pop-ups: seats carry the person's user id (`SeatInfo.id`), kept in `gl-tables`. Rematch / Invite again on Together saves who
+to ask (`askRematch`, sessionStorage `gl-rematch`); when the game opens the new table `useTable` posts `/rt/ping` (kind "rematch") and
+the waiting card says who was asked (`table.asked`). Every page (`RematchInbox` in SiteShell, only for people who played others in the
+last 14 days) keeps a hibernated socket `/rt/inbox` to their inbox, which is the Lobby class under the name `inbox:<uid>` (no new
+binding): notes go to open tabs, or wait 10 min for the next visit. The pop-up (`RematchPopup`, loaded only when a note arrives) has
+Join (→ `/t/<code>`) and Not now (sends "declined" back: "{name} can't play right now"). Same sender + table pops up once per 15 s.
 Online seats show each person's avatar in their frame with their piece colour as a dot (`.face` in online.module.css); the turn clock
 sits on the chip's top edge. The table keeps flair codes up to 64 characters (`x-hat`; 24 cut "frame~title~avatar").
 

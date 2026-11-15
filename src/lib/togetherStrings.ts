@@ -20,6 +20,14 @@ export type TogetherStrings = {
   online: string;
   pickGame: string;
   close: string;
+  /** shown to the one who asked, while the table waits */
+  sent: (names: string) => string;
+  /** the pop-up on the other people's screens */
+  wantsRematch: (name: string) => string;
+  invitesYou: (name: string) => string;
+  join: string;
+  later: string;
+  declined: (name: string) => string;
 };
 
 export const togetherStrings: Record<Locale, TogetherStrings> = {
@@ -43,6 +51,12 @@ export const togetherStrings: Record<Locale, TogetherStrings> = {
     online: "Games to play online",
     pickGame: "Pick a game",
     close: "Close",
+    sent: (n) => `Rematch request sent to ${n}. It pops up on their screen if they have GameLake open.`,
+    wantsRematch: (n) => `${n} wants a rematch`,
+    invitesYou: (n) => `${n} invites you to play`,
+    join: "Join",
+    later: "Not now",
+    declined: (n) => `${n} can't play right now.`,
   },
   es: {
     title: "Juntos",
@@ -64,6 +78,12 @@ export const togetherStrings: Record<Locale, TogetherStrings> = {
     online: "Juegos para jugar en línea",
     pickGame: "Elige un juego",
     close: "Cerrar",
+    sent: (n) => `Petición de revancha enviada a ${n}. Le aparecerá en pantalla si tiene GameLake abierto.`,
+    wantsRematch: (n) => `${n} quiere la revancha`,
+    invitesYou: (n) => `${n} te invita a jugar`,
+    join: "Unirme",
+    later: "Ahora no",
+    declined: (n) => `${n} no puede jugar ahora.`,
   },
   pt: {
     title: "Juntos",
@@ -85,6 +105,12 @@ export const togetherStrings: Record<Locale, TogetherStrings> = {
     online: "Jogos para jogar online",
     pickGame: "Escolha um jogo",
     close: "Fechar",
+    sent: (n) => `Pedido de revanche enviado para ${n}. Aparece na tela se o GameLake estiver aberto.`,
+    wantsRematch: (n) => `${n} quer uma revanche`,
+    invitesYou: (n) => `${n} convida você para jogar`,
+    join: "Entrar",
+    later: "Agora não",
+    declined: (n) => `${n} não pode jogar agora.`,
   },
   tr: {
     title: "Birlikte",
@@ -106,6 +132,12 @@ export const togetherStrings: Record<Locale, TogetherStrings> = {
     online: "Çevrimiçi oynanan oyunlar",
     pickGame: "Bir oyun seç",
     close: "Kapat",
+    sent: (n) => `Rövanş isteği ${n} kişisine gönderildi. GameLake açıksa ekranında belirir.`,
+    wantsRematch: (n) => `${n} rövanş istiyor`,
+    invitesYou: (n) => `${n} seni oyuna çağırıyor`,
+    join: "Katıl",
+    later: "Şimdi değil",
+    declined: (n) => `${n} şu an oynayamıyor.`,
   },
   fr: {
     title: "Ensemble",
@@ -127,6 +159,12 @@ export const togetherStrings: Record<Locale, TogetherStrings> = {
     online: "Jeux à jouer en ligne",
     pickGame: "Choisissez un jeu",
     close: "Fermer",
+    sent: (n) => `Demande de revanche envoyée à ${n}. Elle s'affiche sur son écran si GameLake est ouvert.`,
+    wantsRematch: (n) => `${n} veut une revanche`,
+    invitesYou: (n) => `${n} vous invite à jouer`,
+    join: "Rejoindre",
+    later: "Pas maintenant",
+    declined: (n) => `${n} ne peut pas jouer pour le moment.`,
   },
   de: {
     title: "Zusammen",
@@ -148,6 +186,12 @@ export const togetherStrings: Record<Locale, TogetherStrings> = {
     online: "Spiele für online",
     pickGame: "Spiel wählen",
     close: "Schließen",
+    sent: (n) => `Revanche-Anfrage an ${n} geschickt. Sie erscheint auf dem Bildschirm, wenn GameLake offen ist.`,
+    wantsRematch: (n) => `${n} will eine Revanche`,
+    invitesYou: (n) => `${n} lädt dich zum Spielen ein`,
+    join: "Beitreten",
+    later: "Nicht jetzt",
+    declined: (n) => `${n} kann gerade nicht spielen.`,
   },
   pl: {
     title: "Razem",
@@ -169,6 +213,12 @@ export const togetherStrings: Record<Locale, TogetherStrings> = {
     online: "Gry do grania online",
     pickGame: "Wybierz grę",
     close: "Zamknij",
+    sent: (n) => `Prośba o rewanż wysłana do: ${n}. Pojawi się na ekranie, jeśli GameLake jest otwarte.`,
+    wantsRematch: (n) => `${n} chce rewanżu`,
+    invitesYou: (n) => `${n} zaprasza cię do gry`,
+    join: "Dołącz",
+    later: "Nie teraz",
+    declined: (n) => `${n} nie może teraz grać.`,
   },
   it: {
     title: "Insieme",
@@ -190,5 +240,11 @@ export const togetherStrings: Record<Locale, TogetherStrings> = {
     online: "Giochi da fare online",
     pickGame: "Scegli un gioco",
     close: "Chiudi",
+    sent: (n) => `Richiesta di rivincita inviata a ${n}. Comparirà sullo schermo se GameLake è aperto.`,
+    wantsRematch: (n) => `${n} vuole la rivincita`,
+    invitesYou: (n) => `${n} ti invita a giocare`,
+    join: "Entra",
+    later: "Non ora",
+    declined: (n) => `${n} non può giocare adesso.`,
   },
 };
