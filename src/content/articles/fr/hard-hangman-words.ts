@@ -5,11 +5,11 @@ const article: TranslatedArticle = {
   slug: "mots-difficiles-pendu",
   game: "hangman",
   title: "Mots difficiles pour le pendu (et pourquoi ils marchent)",
-  seoTitle: "Mots difficiles pour le pendu | GameLake",
+  seoTitle: "Mots difficiles au pendu : les plus durs | GameLake",
   description: "Les mots les plus durs à trouver au pendu : courts, avec des lettres rares comme J, K, Z ou X, sans E ni A, plus les pièges et pourquoi ils déroutent.",
   published: "2026-11-06",
   updated: "2026-11-06",
-  answer: "Les mots les plus difficiles au pendu sont **courts, avec des lettres rares et sans les voyelles habituelles**, comme **JAZZ, QUIZ, LYNX, KIWI et JUDO**. Les mots longs sont plus faciles, car chaque bonne lettre remplit beaucoup de cases. Choisissez des mots avec **J, Q, X, Z, K, W ou Y**, **sans E ni A** (les deux premières lettres que presque tout le monde propose en français) ou qui **finissent de façon inhabituelle** (SPHINX, FJORD), et votre adversaire épuisera vite ses erreurs.",
+  answer: "Les mots les plus durs au pendu sont **courts, avec des lettres rares et sans les voyelles habituelles**, comme **JAZZ, QUIZ, LYNX, KIWI et JUDO**. Les mots longs sont plus faciles, car chaque bonne lettre remplit beaucoup de cases. Choisissez des mots avec **J, Q, X, Z, K, W ou Y**, **sans E ni A** (les deux premières lettres que presque tout le monde propose en français) ou qui **finissent de façon inhabituelle** (SPHINX, FJORD), et votre adversaire épuisera vite ses erreurs.",
   sections: [
     {
       heading: "Pourquoi certains mots sont si durs",

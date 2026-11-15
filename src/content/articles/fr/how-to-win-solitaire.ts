@@ -163,7 +163,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Commencez en Facile (tirer 1) pour vous exercer à ces idées, puis essayez Moyen et Difficile (tirer 3), ou la donne Quotidien, la même pour tout le monde ce jour-là, avec son propre classement.",
+          text: "Commencez en Facile (tirer 1) pour vous exercer à ces idées, puis essayez Moyen et Difficile (tirer 3), ou la donne Quotidien, la même pour tout le monde ce jour-là, avec son propre classement. Pour vous entraîner au tirage par trois, jouez directement au [solitaire 3 cartes gratuit](/fr/jeux/solitaire-3-cartes/), où chaque donne est gagnable.",
         },
       ],
     },

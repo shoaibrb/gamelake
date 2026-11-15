@@ -6,14 +6,14 @@ const article: TranslatedArticle = {
   source: "how-to-set-up-backgammon",
   slug: "backgammon-aufstellung",
   game: "backgammon",
-  title: "Backgammon Aufstellung: So stellst du die Steine auf",
-  seoTitle: "Backgammon Aufstellung: Steine richtig setzen | GameLake",
+  title: "Backgammon Aufbau: So stellst du die Steine richtig auf",
+  seoTitle: "Backgammon Aufbau und Aufstellung der Steine | GameLake",
   description:
-    "Backgammon Aufstellung in vier Schritten: 2 Steine auf Zunge 24, 5 auf Zunge 13, 3 auf Zunge 8 und 5 auf Zunge 6, mit Bild und Merkhilfe.",
+    "Backgammon Aufbau in vier Schritten: 2 Steine auf Zunge 24, 5 auf Zunge 13, 3 auf Zunge 8 und 5 auf Zunge 6, mit Bild und Merkhilfe.",
   published: "2026-11-05",
   updated: "2026-11-05",
   answer:
-    "Für die Backgammon-Aufstellung stellt jeder Spieler seine **15 Steine** so auf, von der eigenen Seite aus gezählt: **2 auf Zunge 24, 5 auf Zunge 13, 3 auf Zunge 8 und 5 auf Zunge 6**. Die Steine deines Gegners stehen spiegelbildlich dazu. Dein **Heimfeld** (Zungen 1 bis 6) liegt rechts von dir, wenn du gegen den Uhrzeigersinn ziehst, und die beiden Farben ziehen in entgegengesetzte Richtungen.",
+    "Für den Backgammon-Aufbau (die Aufstellung) stellt jeder Spieler seine **15 Steine** so auf, von der eigenen Seite aus gezählt: **2 auf Zunge 24, 5 auf Zunge 13, 3 auf Zunge 8 und 5 auf Zunge 6**. Die Steine deines Gegners stehen spiegelbildlich dazu. Dein **Heimfeld** (Zungen 1 bis 6) liegt rechts von dir, wenn du gegen den Uhrzeigersinn ziehst, und die beiden Farben ziehen in entgegengesetzte Richtungen.",
   sections: [
     {
       heading: "Die Startaufstellung auf einen Blick",

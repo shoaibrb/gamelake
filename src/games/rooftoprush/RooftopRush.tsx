@@ -91,6 +91,10 @@ export default function RooftopRush() {
   /** What the room shows this frame (kept in a ref so the loop reads the latest without restarting). */
   const showRef = useRef({ mode: "menu" as "menu" | "shop" | "lobby", seats: [] as boolean[], teams: true, you: 0, hoodie: "#c8f53b", look: { shoes: "#f4f4f4", trail: [] as string[] } });
   const sendRef = useRef(table.send);
+  const distEl = useRef<HTMLElement | null>(null);
+  const flockEl = useRef<HTMLElement | null>(null);
+  const fpsEl = useRef<HTMLDivElement | null>(null);
+  const [showFps] = useState(() => typeof window !== "undefined" && /[?&]fps=1/.test(window.location.search));
   sendRef.current = table.send;
   // an invite link (?table=CODE) opens the party
   useEffect(() => {
@@ -227,7 +231,7 @@ export default function RooftopRush() {
   // main loop
   useEffect(() => {
     if (phase !== "count" && phase !== "run" && phase !== "done") return;
-    let last = performance.now(), hudAt = 0;
+    let last = performance.now(), hudAt = 0, hudKey = "", fpsN = 0, fpsWorst = 0, fpsAt = performance.now();
     // sound effects from what changed since the last frame (yours, plus throws landing near you and the flock)
     let zipT = 0, plankT = 0, envT = 0, wasZip = false, wasClimb = false;
     const prev = { y: 0, coins: 0, power: null as Power | null, anim: -1, fall: 0, trapped: 0, out: false, slide: 0, floatT: 0, mob: 0, throws: [] as Race["throws"] };
@@ -330,15 +334,25 @@ export default function RooftopRush() {
           if (show) t.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
         });
       }
+      // frame counter (?fps=1): frames per second and the worst frame in the last second
+      if (fpsEl.current) {
+        fpsN++; fpsWorst = Math.max(fpsWorst, dt * 1000);
+        if (now - fpsAt > 1000) { fpsEl.current.textContent = `${Math.round((fpsN * 1000) / (now - fpsAt))} fps · worst ${Math.round(fpsWorst)} ms · ${w.pixelRatio().toFixed(2)}×`; fpsN = 0; fpsWorst = 0; fpsAt = now; }
+      }
       if (now - hudAt > 120) {
         hudAt = now;
         const me = r.runners[meIx.current];
         const s0 = r.course.sections[me.sec];
         const tgt = r.giveTarget(me);
-        setHud({
-          dist: Math.max(0, Math.round(r.S(me))), place: me.place, of: r.runners.length, coins: me.coins, power: me.power,
+        const dist = Math.max(0, Math.round(r.S(me))), flock = Math.max(0, Math.round(r.S(me) - r.chase));
+        // the numbers that tick every moment go straight into the page; the whole screen only redraws when
+        // something it shows has changed (a redraw 8× a second made phones drop frames)
+        if (distEl.current) distEl.current.textContent = dist.toLocaleString("en");
+        if (flockEl.current) flockEl.current.textContent = `${flock} m`;
+        const next = {
+          dist, place: me.place, of: r.runners.length, coins: me.coins, power: me.power,
           target: tgt?.name ?? null, targetTrapped: !!tgt && tgt.trapped > 0, trapped: me.trapped > 0, wriggle: me.wriggle, out: me.out,
-          flock: Math.max(0, Math.round(r.S(me) - r.chase)),
+          flock,
           board: [...r.runners].sort((a, b) => a.place - b.place).map((x) => ({ name: x.name, color: x.color, out: x.out, trapped: x.trapped > 0, shield: x.shield > 0, team: x.team })),
           feed: r.feed.filter((f) => r.t - f.t < 3.5 && (!/ bumped /.test(f.text) || f.text.includes("You"))).slice(-3).map((f) => ({ text: f.text.replace(/^You was /, "You were ").replace(/^You is /, "You are "), color: f.color, age: r.t - f.t })),
           turn: !me.turned && me.d > s0.len - 16 && me.d < s0.len + 1 ? s0.turn : null,
@@ -348,7 +362,9 @@ export default function RooftopRush() {
           reach: r.pushReach(me)?.name ?? null, pushedBy: me.pushedBy >= 0 ? r.runners[me.pushedBy].name : null, counterT: me.counterT, mate: r.boostReach(me)?.name ?? null, team: me.team, grabbing: me.grabbing >= 0 ? r.runners[me.grabbing].name : null,
           grabbedBy: me.grabbedBy >= 0 ? r.runners[me.grabbedBy].name : null, breakTaps: me.breakTaps,
           ev: me.ev && r.t - me.ev.t < 1.4 ? me.ev.text : null, over: r.over, sport: me.sport, t: r.t, fallen: me.fall > 0,
-        });
+        };
+        const key = JSON.stringify({ ...next, dist: 0, flock: next.flock < 12, t: 0, counterT: Math.round(next.counterT * 10), feed: next.feed.map((f) => [f.text, Math.round(f.age * 2)]) });
+        if (key !== hudKey || r.over) { hudKey = key; setHud({ ...next, dist, flock }); }
         if (r.over && phase === "run" && !ended) {
           ended = true;
           // the coins you picked up go into your wallet for the Looks shop
@@ -470,6 +486,7 @@ export default function RooftopRush() {
       onPointerMove={(e) => { if (shop && e.buttons === 1 && !(e.target as HTMLElement).closest("button, input")) spin.current += e.movementX * 0.012; else move(e); }}>
       <div className={s.sky} />
       <canvas ref={canvas} className={s.canvas} />
+      {showFps && <div ref={fpsEl} style={{ position: "absolute", left: "50%", top: "calc(env(safe-area-inset-top) + 64px)", transform: "translateX(-50%)", zIndex: 20, padding: "4px 10px", borderRadius: 8, background: "rgba(0,0,0,.65)", color: "#c8f53b", font: "700 12px/1.2 ui-monospace, monospace", pointerEvents: "none" }}>…</div>}
       <div ref={tags} className={s.tags} style={phase === "menu" ? { display: "none" } : undefined}>
         {race.current?.runners.map((r: Runner) => (
           <div key={r.id} className={`${s.tag} ${r.id === meIx.current ? s.tagMe : ""}`} style={{ borderColor: r.color }}>
@@ -482,7 +499,7 @@ export default function RooftopRush() {
       {hud && phase !== "menu" && (
         <>
           <div className={s.top}>
-            <div className={s.pill}><small>RUN</small><b>{hud.dist.toLocaleString("en")}</b><small> m</small></div>
+            <div className={s.pill}><small>RUN</small><b ref={distEl}>{hud.dist.toLocaleString("en")}</b><small> m</small></div>
             <div className={s.pill}><b className={s.lime}>{ord(hud.place)}</b><small> of {hud.of}</small></div>
             <div className={s.pill}><span className={s.coin} /><b>{hud.coins}</b></div>
             <span className={`${m.slot} ${m.hudSlot}`} data-player-tools />
@@ -538,7 +555,7 @@ export default function RooftopRush() {
             </button>
           )}
           {!hud.out && (
-            <div className={`${s.flock} ${hud.flock < 12 ? s.flockNear : ""}`}><i />Pigeon flock <b>{hud.flock} m</b></div>
+            <div className={`${s.flock} ${hud.flock < 12 ? s.flockNear : ""}`}><i />Pigeon flock <b ref={flockEl}>{hud.flock} m</b></div>
           )}
           {!hud.out && (
             <div className={s.pw}>

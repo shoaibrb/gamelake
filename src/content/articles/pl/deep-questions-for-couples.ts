@@ -186,7 +186,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Badacze od dawna sprawdzają, jak stopniowe dzielenie się osobistymi sprawami pomaga ludziom poczuć bliskość. W głośnym badaniu z 1997 roku psycholog Arthur Aron i współpracownicy poprosili pary obcych sobie osób o odpowiedzi na 36 pytań, które stopniowo stawały się coraz bardziej osobiste, a po wszystkim pary mówiły, że czują się sobie bliższe. To nie znaczy, że jakakolwiek lista pytań stworzy miłość. Sugeruje jednak, że odpowiadanie na zmianę, słuchanie i otwieranie się coraz bardziej to dobry sposób na zbliżenie, a właśnie tak mają działać te karty."
+          "text": "Badacze od dawna sprawdzają, jak stopniowe dzielenie się osobistymi sprawami pomaga ludziom poczuć bliskość. W głośnym badaniu z 1997 roku psycholog Arthur Aron i współpracownicy poprosili pary obcych sobie osób o odpowiedzi na 36 pytań, które stopniowo stawały się coraz bardziej osobiste, a po wszystkim pary mówiły, że czują się sobie bliższe. To nie znaczy, że jakakolwiek lista pytań stworzy miłość. Sugeruje jednak, że odpowiadanie na zmianę, słuchanie i otwieranie się coraz bardziej to dobry sposób na zbliżenie, a właśnie tak mają działać te karty. Na wcześniejszy etap znajomości lepiej pasują [pytania do crusha](/pl/poradniki/pytania-do-crusha/)."
         }
       ]
     },

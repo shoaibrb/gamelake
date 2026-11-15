@@ -123,7 +123,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Envie d'éviter le mélange ? GameLake distribue pour vous, en tirer 1 en Facile et en Quotidien, en tirer 3 en Moyen et en Difficile, et chaque donne est vérifiée par un solveur pour pouvoir être gagnée. Quand vous serez prêt pour la stratégie, lisez [comment gagner au solitaire](/fr/guides/comment-gagner-au-solitaire/).",
+          text: "Envie d'éviter le mélange ? GameLake distribue pour vous, en tirer 1 en Facile et en Quotidien, en tirer 3 en Moyen et en Difficile, et chaque donne est vérifiée par un solveur pour pouvoir être gagnée. Quand vous serez prêt pour la stratégie, lisez [comment gagner au solitaire](/fr/guides/comment-gagner-au-solitaire/). Le [solitaire 3 cartes](/fr/jeux/solitaire-3-cartes/) a aussi sa propre page, uniquement avec des donnes en tirage par trois.",
         },
       ],
     },

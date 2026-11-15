@@ -494,6 +494,7 @@ export class World {
   /** Smoothed frame time; if it stays slow the pixel ratio steps down (never back up within a run). */
   private frameMs = 16;
   private slowFor = 0;
+  private fastFor = 0;
   private sun: THREE.DirectionalLight;
   private built = new Map<number, THREE.Group>();
   private mats: Record<string, THREE.Material> = {};
@@ -1798,12 +1799,14 @@ export class World {
     this.boards = this.boards.filter((v) => v.door.parent?.parent);
     for (const v of this.boards) { const a = boardAngle(v.ob, race.t); v.door.rotation.y = Math.atan2(Math.sin(a), -v.side * Math.cos(a)); }
     this.updateThrows(dt);
-    this.frameMs += (dt * 1000 - this.frameMs) * 0.05;
-    this.slowFor = this.frameMs > 24 ? this.slowFor + dt : 0;
-    if (this.slowFor > 2 && this.renderer.getPixelRatio() > 1.05) {
-      this.renderer.setPixelRatio(Math.max(1, this.renderer.getPixelRatio() - 0.25));
-      this.slowFor = 0;
-    }
+    // hold a steady frame rate: when frames start dropping (average over ~18 ms, i.e. under ~55 fps) for a second,
+    // draw at a slightly lower resolution (never under 1×); after a long smooth spell, step back up
+    this.frameMs += (dt * 1000 - this.frameMs) * 0.08;
+    this.slowFor = this.frameMs > 18.5 ? this.slowFor + dt : 0;
+    this.fastFor = this.frameMs < 15.5 ? this.fastFor + dt : 0;
+    const pr0 = this.renderer.getPixelRatio();
+    if (this.slowFor > 1 && pr0 > 1.01) { this.renderer.setPixelRatio(Math.max(1, pr0 - 0.15)); this.slowFor = 0; this.fastFor = 0; }
+    else if (this.fastFor > 8 && pr0 < this.maxRatio - 0.01) { this.renderer.setPixelRatio(Math.min(this.maxRatio, pr0 + 0.15)); this.fastFor = 0; }
     const pr = this.renderer.getPixelRatio();
     if (w !== this.sizeW || h !== this.sizeH || pr !== this.sizeR) { this.sizeW = w; this.sizeH = h; this.sizeR = pr; this.renderer.setSize(w, h, false); }
     this.renderer.render(this.scene, this.camera);
@@ -1811,6 +1814,8 @@ export class World {
     // kind of object first comes into view
     if (!this.warmed && this.built.size >= 3) { this.warmed = true; try { this.renderer.compile(this.scene, this.camera); } catch { /* not supported */ } }
   }
+  /** The drawing resolution right now (device pixels per CSS pixel). */
+  pixelRatio() { return this.renderer.getPixelRatio(); }
   /** A point on the course at course distance S (any section), x across. */
   private posAtS(S: number, x: number) {
     const c = this.race.course, secs = c.sections;
@@ -2322,12 +2327,12 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       T.bz = -ls * 0.42 * la; T.byaw = -ls * 0.22 * la; T.ty += -ls * 0.12 * la;
       T.by -= 0.09 * la; T.kL -= 0.45 * la; T.kR -= 0.45 * la; T.lL += 0.15 * la; T.lR += 0.15 * la;
       T.azL -= 0.32 * la + (ls > 0 ? 0.18 * la : 0); T.azR += 0.32 * la + (ls < 0 ? 0.18 * la : 0);
-      // turn pressed before the corner: the body and head swing that way at once (the path bends at the corner)
+      // turn pressed before the corner: a glance that way (shoulders and head); the path bends at the corner
       {
         const sc = W.race.course.sections[r.sec];
         if (r.turned && !r.straight && r.d <= sc.len && sc.turn) {
           const sg = sc.turn === "R" ? 1 : -1;
-          T.byaw -= sg * 0.38; T.ty -= sg * 0.28; T.bz -= sg * 0.1;
+          T.ty -= sg * 0.16; T.byaw -= sg * 0.05;
         }
       }
       if (caught || r.mob > 0) {

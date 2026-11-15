@@ -5,9 +5,9 @@ const article: TranslatedArticle = {
   slug: "questions-ceci-ou-cela-couple",
   game: "thisorthat",
   title: "Questions Ceci ou Cela pour couples : comment jouer (et ce qu'elles révèlent)",
-  seoTitle: "Questions Ceci ou Cela pour couples, en ligne | GameLake",
+  seoTitle: "Ceci ou cela : le jeu de questions pour couple | GameLake",
   description:
-    "Questions Ceci ou Cela pour couples : trois façons de jouer, ce que les réponses révèlent et comment jouer gratuitement en ligne, même à distance.",
+    "Le jeu Ceci ou Cela en couple : trois façons de jouer, ce que les réponses révèlent et comment jouer gratuitement en ligne, même à distance.",
   published: "2026-11-07",
   updated: "2026-11-07",
   answer:

@@ -130,7 +130,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Ay yıldız çoğu zaman nüfusunun büyük kısmı Müslüman olan bir ülkeyi gösterir: **Türkiye** (kırmızı üzerinde beyaz), **Tunus** (beyaz bir dairenin içinde), **Pakistan** (gönder tarafında beyaz bant), **Cezayir** (yeşil ve beyaz yarılar), **Malezya** (şeritlerle) ve **Azerbaycan** (mavi, kırmızı, yeşil)."
+          "text": "Ay yıldız çoğu zaman nüfusunun büyük kısmı Müslüman olan bir ülkeyi gösterir: **Türkiye** (kırmızı üzerinde beyaz), **Tunus** (beyaz bir dairenin içinde), **Pakistan** (gönder tarafında beyaz bant), **Cezayir** (yeşil ve beyaz yarılar), **Malezya** (şeritlerle) ve **Azerbaycan** (mavi, kırmızı, yeşil). En çok karıştırılan çiftler için [birbirine benzeyen bayraklar ve kırmızı beyaz bayraklar](/tr/rehberler/birbirine-benzeyen-bayraklar/) rehberine bak."
         }
       ]
     },

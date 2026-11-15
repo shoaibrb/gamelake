@@ -108,8 +108,8 @@ export const variants: Variant[] = [
         description: "Klondike Solitaire'i üçer kart çekerek ücretsiz online oyna. Her el çözülebilir, geri alma ve Hops'tan ipuçları var. Telefonda ya da bilgisayarda.",
       },
       fr: {
-        title: "Solitaire 3 cartes : jouer gratuitement",
-        description: "Jouez au solitaire 3 cartes (Klondike, tirage par trois) gratuitement en ligne. Chaque donne est gagnable, avec annulation et conseils de Hops.",
+        title: "Solitaire 3 cartes gratuit : jouer en ligne",
+        description: "Jouez au solitaire 3 cartes gratuit en ligne (Klondike tirage par trois, ou triple solitaire). Chaque donne est gagnable, sans inscription.",
       },
       de: {
         title: "Solitär 3 Karten: kostenlos online spielen",

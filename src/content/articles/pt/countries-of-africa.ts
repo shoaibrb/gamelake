@@ -394,7 +394,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "**África do Sul, Namíbia, Botsuana, Lesoto e Essuatíni.** O Lesoto é totalmente cercado pela África do Sul, e Essuatíni fica entre a África do Sul e Moçambique. Os dois são pequenos, então dê zoom para tocar neles."
+          "text": "**África do Sul, Namíbia, Botsuana, Lesoto e Essuatíni.** O Lesoto é totalmente cercado pela África do Sul, e Essuatíni fica entre a África do Sul e Moçambique. Os dois são pequenos, então dê zoom para tocar neles. Quer outra região? Veja os [países da América Central](/pt/guias/paises-da-america-central/): são só 7."
         }
       ]
     },
