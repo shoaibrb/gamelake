@@ -70,6 +70,15 @@ function facadeTex(wall: string, seed: number) {
 const ROOF_TILE_M = 3.2;
 /** The look is "a bit smoothed": textures are pre-softened in /rooftop, bumps kept gentle, plain colours livelier. */
 const SOFT_BUMP = 0.35;
+/** The sun's direction (towards it) and the two axes across its shadow map. */
+const SUN_DIR = new THREE.Vector3(-18, 34, 14).normalize();
+const SUN_R = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), SUN_DIR).normalize();
+const SUN_U = new THREE.Vector3().crossVectors(SUN_DIR, SUN_R).normalize();
+/** Fine bump detail (pores, grain) fades out with distance: far away it only turns into flickering specks. */
+function fadeBumps(sh: { fragmentShader: string }) {
+  sh.fragmentShader = sh.fragmentShader.replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+    normal = normalize(mix(nonPerturbedNormal, normal, 1.0 - 0.85 * smoothstep(7.0, 28.0, length(vViewPosition))));`);
+}
 function vivid(c: string) {
   const k = new THREE.Color(c), hsl = { h: 0, s: 0, l: 0 };
   k.getHSL(hsl);
@@ -78,6 +87,7 @@ function vivid(c: string) {
 function groundMaterial(set: ReturnType<typeof envTex>, fallback: THREE.Texture) {
   const m = new THREE.MeshStandardMaterial({ map: set?.map ?? fallback, normalMap: set?.normal ?? null, roughnessMap: set?.rough ?? null, roughness: set ? 1 : 0.9, side: THREE.DoubleSide, normalScale: new THREE.Vector2(SOFT_BUMP, SOFT_BUMP) });
   m.onBeforeCompile = (sh) => {
+    fadeBumps(sh);
     sh.vertexShader = sh.vertexShader.replace("#include <uv_vertex>", `#include <uv_vertex>
       vec2 wuv = (modelMatrix * vec4(position, 1.0)).xz / ${ROOF_TILE_M.toFixed(2)};
       #ifdef USE_MAP
@@ -97,6 +107,7 @@ function groundMaterial(set: ReturnType<typeof envTex>, fallback: THREE.Texture)
 function texMat(set: NonNullable<ReturnType<typeof envTex>>, tile: number, color: THREE.ColorRepresentation = "#ffffff", side: THREE.Side = THREE.FrontSide, metal = 0) {
   const m = new THREE.MeshStandardMaterial({ map: set.map, normalMap: set.normal ?? null, roughnessMap: set.rough ?? null, roughness: 1, metalness: metal, color, side, normalScale: new THREE.Vector2(SOFT_BUMP, SOFT_BUMP) });
   m.onBeforeCompile = (sh) => {
+    fadeBumps(sh);
     sh.vertexShader = sh.vertexShader.replace("#include <uv_vertex>", `#include <uv_vertex>
       vec3 bpN = normalize(mat3(modelMatrix) * normal);
       vec3 bpP = (modelMatrix * vec4(position, 1.0)).xyz;
@@ -498,6 +509,8 @@ export class World {
   private camYaw = 0;
   private fovKick = 0;
   private camPos = new THREE.Vector3();
+  private camLook = new THREE.Vector3();
+  private tmpV = new THREE.Vector3();
   private coinMeshes = new Map<string, THREE.Object3D>();
   t = 0;
 
@@ -577,6 +590,7 @@ export class World {
     r.setPixelRatio(this.maxRatio);
     r.shadowMap.enabled = quality > 0;
     r.shadowMap.type = phoneish() ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+    // (plain PCF on phones, softened with a radius below: smooth edges without the soft filter's cost)
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping;
     r.toneMappingExposure = 1.08;
@@ -588,7 +602,8 @@ export class World {
     this.scene.add(new THREE.HemisphereLight("#eaf3ff", "#7a6a5e", 1.69));
     const sun = new THREE.DirectionalLight("#fff0d8", 2.4);
     sun.castShadow = true;
-    sun.shadow.mapSize.setScalar(phoneish() ? 1024 : 2048);
+    sun.shadow.mapSize.setScalar(2048);
+    if (phoneish()) sun.shadow.radius = 2.5;
     Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 120 });
     sun.shadow.bias = -0.0005;
     sun.shadow.normalBias = 0.03;
@@ -1651,11 +1666,12 @@ export class World {
     const pc = c.pos(follow.sec, follow.d, onLeft ? follow.x : follow.x * 0.5, follow.straight);
     const p = follow.fall > 0 ? { ...p0, yaw: this.camYaw } : pc;
     // the roof height under the runner (eased, so drops and climbs glide)
-    this.camY += (p0.y - this.camY) * Math.min(1, dt * 4);
+    const ease = (k: number) => 1 - Math.exp(-k * dt);
+    this.camY += (p0.y - this.camY) * ease(4);
     let dy = p.yaw - this.camYaw;
     while (dy > Math.PI) dy -= Math.PI * 2;
     while (dy < -Math.PI) dy += Math.PI * 2;
-    this.camYaw += dy * Math.min(1, dt * 3.2);
+    this.camYaw += dy * ease(3.2);
     const fx = -Math.sin(this.camYaw), fz = -Math.cos(this.camYaw);
     // caught: the camera swings round in front of you to face the flock coming over you
     // coming up to a fork on a narrow (upright phone) screen: frame both branches so you can see where the side
@@ -1667,7 +1683,7 @@ export class World {
       forkK = follow.d < a - 32 ? 0 : follow.d < a - 18 ? (follow.d - (a - 32)) / 14 : follow.d < a + 1 ? 1 : Math.max(0, 1 - (follow.d - (a + 1)) / 9);
       if (follow.d > b) forkK = 0;
     }
-    this.forkView += (forkK - this.forkView) * Math.min(1, dt * 2.5);
+    this.forkView += (forkK - this.forkView) * ease(2.5);
     let lookX = p.x + fx * 13, lookZ = p.z + fz * 13, sideX = 0, sideZ = 0;
     if (this.forkView > 0.001) {
       const ahead = Math.min(fs.len, follow.d + 14);
@@ -1679,14 +1695,17 @@ export class World {
       lookX += sideX; lookZ += sideZ;
     }
     const target = caughtView ? new THREE.Vector3(p.x + fx * 6.5 - fz * 2, this.camY + 5.6, p.z + fz * 6.5 + fx * 2) : new THREE.Vector3(p.x - fx * (7.2 + this.forkView * 2) + sideX * 0.2, this.camY + 6.4 + follow.y * 0.3 + this.forkView * 3, p.z - fz * (7.2 + this.forkView * 2) + sideZ * 0.2);
-    if (this.camPos.lengthSq() === 0) this.camPos.copy(target);
-    this.camPos.lerp(target, Math.min(1, dt * (caughtView ? 3.2 : 5)));
+    // the camera and the point it looks at both glide (the look point used to snap with every sideways move,
+    // which made the view twitch while the camera body eased)
+    const look = caughtView ? this.tmpV.set(p.x - fx * 1.5, this.camY + 0.8, p.z - fz * 1.5) : this.tmpV.set(lookX, this.camY, lookZ);
+    if (this.camPos.lengthSq() === 0) { this.camPos.copy(target); this.camLook.copy(look); }
+    this.camPos.lerp(target, ease(caughtView ? 3.2 : 5));
+    this.camLook.lerp(look, ease(caughtView ? 4 : 7));
     this.camera.position.copy(this.camPos);
-    if (caughtView) this.camera.lookAt(p.x - fx * 1.5, this.camY + 0.8, p.z - fz * 1.5);
-    else this.camera.lookAt(lookX, this.camY, lookZ);
+    this.camera.lookAt(this.camLook);
     this.camera.aspect = w / h;
     const fast = me.boost > 0 || (race.onShort(me) && race.inForkGirder(me) && !me.out);
-    this.fovKick += ((fast ? 8 : 0) - this.fovKick) * Math.min(1, dt * 4);
+    this.fovKick += ((fast ? 8 : 0) - this.fovKick) * ease(4);
     this.camera.fov = (w / h < 0.7 ? 66 : 55) + this.fovKick + this.forkView * 6;
     if (!this.speedLines) {
       this.speedLines = new THREE.Group();
@@ -1704,10 +1723,17 @@ export class World {
     this.speedLines.visible = this.fovKick > 2;
     if (this.speedLines.visible) for (const l of this.speedLines.children) { l.position.z = -2.5 + ((this.t * 6 + l.userData.a) % 1.6); (l as THREE.Mesh).scale.y = 0.6 + this.fovKick / 8; }
     this.camera.updateProjectionMatrix();
-    this.sun.position.set(p.x - 18, 34, p.z + 14);
+    // the sun's shadow box follows the runner in whole shadow-map texels, so shadow edges don't crawl as you move
+    {
+      const L = SUN_DIR, tex = 60 / 2048;
+      const a = p.x * SUN_R.x + p.z * SUN_R.z, b = p.x * SUN_U.x + p.z * SUN_U.z;
+      const da = Math.round(a / tex) * tex - a, db = Math.round(b / tex) * tex - b;
+      const cx = p.x + SUN_R.x * da + SUN_U.x * db, cy = SUN_U.y * db, cz = p.z + SUN_R.z * da + SUN_U.z * db;
+      this.sun.position.set(cx + L.x * 46, cy + L.y * 46, cz + L.z * 46);
+      this.sun.target.position.set(cx, cy, cz);
+    }
     this.sky.position.copy(this.camera.position);
     (this.sky.material as THREE.ShaderMaterial).uniforms.t.value = this.t;
-    this.sun.target.position.set(p.x, 0, p.z);
     if (this.show) this.showCamera(dt, w, h);
     else { this.showCam = false; this.flock.group.visible = true; this.updateFlock(dt, me); }
     // steam vents puff on their beat; wrecking balls swing (both from the race's clock, so they match the rules)
