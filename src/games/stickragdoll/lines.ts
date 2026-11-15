@@ -314,6 +314,99 @@ export const REL: Record<string, Record<string, Rel>> = {
   },
 };
 
+/** Mirror matches: what a fighter says to their own double (REL[name][name]). */
+export const MIRROR: Record<string, Rel> = {
+  Kuro: {
+    open: [
+      ["Hey! That's MY trick!", "Pick a card. Any card."],
+      ["Is this a mirror?", "Only if you blink first."],
+      ["Two magicians, one stage.", "And only one rabbit."],
+    ],
+    hit: ["Ta-da! Copy THAT.", "Wrong rabbit!", "Your card was the seven of OUCH."],
+    taunt: ["I do it better.", "Watch closely. Closer."],
+    special: ["Now you see me…", "Two can play the vanishing game."],
+    win: ["The real Kuro takes a bow.", "Nice try, copycat.", "Ta-da! And the fake one vanishes."],
+  },
+  Script: {
+    open: [
+      ["…Who's the copy?", "…You. You're lagging."],
+      ["Same hoodie. Same lag.", "Mine loads faster."],
+      ["Fighting myself. Finally a real opponent.", "…Agreed."],
+    ],
+    hit: ["…Mirror noob.", "Check your ping. It's mine.", "Desync detected."],
+    taunt: ["…Loading a better me.", "Two of us. Still one noob."],
+    special: ["…Lag spike. Mine's worse.", "Copy this. If it loads."],
+    win: ["…GG. Me.", "The original never lags.", "Uninstalling the copy."],
+  },
+  Trickster: {
+    open: [
+      ["Nice hat. Where'd you steal it?", "Same place you did."],
+      ["Only one of us can be the funny one.", "Then it's me. Obviously."],
+      ["Is that a whoopee cushion?", "It's YOUR whoopee cushion."],
+    ],
+    hit: ["Prank'd by yourself!", "I saw that coming. I'm you.", "Hat check!"],
+    taunt: ["Come here, me.", "My hat's taller."],
+    special: ["Two hats! Double tiny!", "Shrink, copycat!"],
+    win: ["The original prankster!", "Who was that? Me? Nah.", "Only one hat fits this head."],
+  },
+  Samon: {
+    open: [
+      ["Hey! You've got my snacks!", "These are MY snacks."],
+      ["Two of us… that means half the food.", "Not if I eat faster."],
+      ["Truce? We could share lunch.", "…Winner gets the dessert."],
+    ],
+    hit: ["Hands off my lunch!", "Belly versus belly!", "Mine's bigger. Hehe."],
+    taunt: ["Smell that? My cookies.", "Who ate the last sandwich? Me. Both of me."],
+    special: ["Snack break! Get your own!", "This one's mine. Probably."],
+    win: ["Double dessert for me!", "Good game, me! Now we eat.", "All the snacks are mine. Both of them."],
+  },
+  Syla: {
+    open: [
+      ["Hm. A reflection.", "Hm. A worse one."],
+      ["Breathe in.", "Breathe out. Then I hit you."],
+      ["Only one of us is calm.", "Mm-hm. Me."],
+    ],
+    hit: ["Center yourself.", "Peace. Then pain.", "You flinched. I didn't."],
+    taunt: ["Sit with it.", "I'm calmer than you."],
+    special: ["Two can sit.", "Breathe. Win."],
+    win: ["Only one inner peace.", "Namaste. Bye.", "Calm wins. Mine."],
+  },
+  Volt: {
+    open: [
+      ["Finally! Someone as fast as me!", "Faster! Watch!"],
+      ["Everybody remember: I'm the REAL Volt!", "No, ME! V-O-L-T!"],
+      ["Is my hair that cool?!", "Cooler! Zap!"],
+    ],
+    hit: ["Did you see THAT, other me?!", "Double zap!", "Remember THIS name!"],
+    taunt: ["Faster than you! And you!", "Who's got the better mohawk?!"],
+    special: ["Thunder for TWO!", "My lightning's brighter!"],
+    win: ["The ORIGINAL Volt!", "Everybody saw that, right?!", "V-O-L-T! The real one!"],
+  },
+  Ronin: {
+    open: [
+      ["We meet… myself.", "Destiny is a mirror."],
+      ["Only one headband may remain.", "Then let the wind decide."],
+      ["I trained ten thousand days for this.", "I trained ten thousand and ONE."],
+    ],
+    hit: ["The wind chose me.", "A perfect palm. Mine.", "Your stance betrays you. Our stance."],
+    taunt: ["Behold. The original pose.", "A ronin needs no twin."],
+    special: ["Thunder Palm… times two.", "Feel the storm, reflection."],
+    win: ["Only one Ronin walks away.", "The wind has spoken. Twice.", "Remember this name: Ronin. The real one."],
+  },
+  Juno: {
+    open: [
+      ["Hey! Copycat!", "YOU'RE the copycat!"],
+      ["Small and loud. Times two!", "Louder! Way louder!"],
+      ["Nobody's taller than me here!", "…That's fair."],
+    ],
+    hit: ["Who's the new girl NOW?!", "Rising fang! The real one!", "Small but faster!"],
+    taunt: ["I'm the cute one!", "Copy THIS dance!"],
+    special: ["Fang versus fang!", "Higher than you!"],
+    win: ["Only one Juno! ME!", "Remember me NOW?", "The original is the best!"],
+  },
+};
+for (const k of Object.keys(MIRROR)) (REL[k] ??= {})[k] = MIRROR[k];
+
 /** Lines come out of a shuffled bag so the same one doesn't repeat until the others have been said. */
 const bags = new Map<string, number[]>();
 export function draw(key: string, list: string[]): string {
