@@ -280,7 +280,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "tip",
-          "text": "Naciśnij **Naucz mnie** w [Ragdoll Ruckus](/pl/gry/gra-stickman-walka/), a Hops podpowie, kiedy blokować, a kiedy podciąć albo chwycić."
+          "text": "Włącz **Wskazówki trenera** w [Ragdoll Ruckus](/pl/gry/gra-stickman-walka/), a podpowiedź w walce powie, kiedy blokować, a kiedy podciąć albo chwycić."
         }
       ]
     }

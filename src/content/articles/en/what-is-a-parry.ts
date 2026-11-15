@@ -279,7 +279,7 @@ const article: Article = {
         },
         {
           "type": "tip",
-          "text": "Press **Teach me** in [Ragdoll Ruckus](/games/stickman-ragdoll/) and Hops calls out when to block and when to sweep or grab."
+          "text": "Switch on **Coach tips** in [Ragdoll Ruckus](/games/stickman-ragdoll/) and a tip on the fight tells you when to block and when to sweep or grab."
         }
       ]
     }

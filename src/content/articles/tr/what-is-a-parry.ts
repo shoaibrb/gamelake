@@ -280,7 +280,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "tip",
-          "text": "[Ragdoll Ruckus](/tr/oyunlar/stickman-dovus-oyunu/) oyununda **Öğret**'e bas; Hops ne zaman blok, ne zaman çelme ya da tutuş yapacağını söyler."
+          "text": "[Ragdoll Ruckus](/tr/oyunlar/stickman-dovus-oyunu/) oyununda **Koç ipuçları**'nı aç; dövüşteki ipucu ne zaman blok, ne zaman çelme ya da tutuş yapacağını söyler."
         }
       ]
     }

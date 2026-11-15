@@ -280,7 +280,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "tip",
-          "text": "Appuyez sur **Apprends-moi** dans [Ragdoll Ruckus](/fr/jeux/jeu-de-combat-stickman/) : Hops vous dit quand parer et quand balayer ou saisir."
+          "text": "Activez les **Conseils du coach** dans [Ragdoll Ruckus](/fr/jeux/jeu-de-combat-stickman/) : un conseil sur le combat vous dit quand parer et quand balayer ou saisir."
         }
       ]
     }

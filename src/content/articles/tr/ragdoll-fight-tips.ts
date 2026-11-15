@@ -527,7 +527,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "**Öğret** ile çalış: Hops ne zaman blok, çelme, tutuş ya da Özel yapacağını söyler. Sonra [Ragdoll Ruckus oyna](/tr/oyunlar/stickman-dovus-oyunu/): Kolay, Orta ya da Zor'da veya bir arkadaşınla çevrimiçi."
+          "text": "**Koç ipuçları** açıkken çalış: dövüşteki ipucu ne zaman blok, çelme, tutuş ya da Özel yapacağını söyler. Sonra [Ragdoll Ruckus oyna](/tr/oyunlar/stickman-dovus-oyunu/): Kolay, Orta ya da Zor'da veya bir arkadaşınla çevrimiçi."
         }
       ]
     }

@@ -527,7 +527,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Treine com **Me ensina**: o Hops avisa quando defender, dar rasteira, agarrar ou usar o Especial. Depois [jogue Ragdoll Ruckus](/pt/jogos/jogo-de-luta-stickman/) no Fácil, Médio ou Difícil, ou lute online com um amigo."
+          "text": "Treine com **Dicas do treinador** ligadas: um aviso na luta diz quando defender, dar rasteira, agarrar ou usar o Especial. Depois [jogue Ragdoll Ruckus](/pt/jogos/jogo-de-luta-stickman/) no Fácil, Médio ou Difícil, ou lute online com um amigo."
         }
       ]
     }

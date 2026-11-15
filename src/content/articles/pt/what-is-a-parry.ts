@@ -280,7 +280,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "tip",
-          "text": "Aperte **Me ensina** em [Ragdoll Ruckus](/pt/jogos/jogo-de-luta-stickman/) e o Hops avisa quando defender e quando dar rasteira ou agarrar."
+          "text": "Ligue **Dicas do treinador** em [Ragdoll Ruckus](/pt/jogos/jogo-de-luta-stickman/) e um aviso na luta diz quando defender e quando dar rasteira ou agarrar."
         }
       ]
     }

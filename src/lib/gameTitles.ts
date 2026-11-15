@@ -55,7 +55,35 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   stickragdoll: {
     en: {
       title: "Ragdoll Ruckus: Stickman Ragdoll Fighting Game",
-      description: "Play a stickman ragdoll fighting game free online: 8 floppy fighters, weapons, wild specials and 4 stages. Beat Hops or duel a friend online. No download.",
+      description: "Play a stickman ragdoll fighting game free online: 8 floppy fighters, weapons, wild specials and 4 stages. Beat the computer or duel a friend online.",
+    },
+    es: {
+      title: "Ragdoll Ruckus: juego de peleas de stickman",
+      description: "Juego de peleas de stickman ragdoll gratis online: 8 luchadores blanditos, armas, especiales locos y 4 escenarios. Contra la máquina o un amigo online.",
+    },
+    pt: {
+      title: "Ragdoll Ruckus: jogo de luta de stickman",
+      description: "Jogo de luta de stickman ragdoll grátis online: 8 lutadores molengas, armas, especiais malucos e 4 cenários. Contra o computador ou um amigo online.",
+    },
+    tr: {
+      title: "Ragdoll Ruckus: Stickman Dövüş Oyunu",
+      description: "Ücretsiz online stickman ragdoll dövüş oyunu: 8 yumuşak dövüşçü, silahlar, çılgın özel hareketler ve 4 sahne. Bilgisayara ya da arkadaşına karşı oyna.",
+    },
+    fr: {
+      title: "Ragdoll Ruckus : jeu de combat de stickman",
+      description: "Jeu de combat de stickman ragdoll gratuit en ligne : 8 combattants tout mous, des armes, des Spéciales folles et 4 décors. Contre l'ordi ou en ligne.",
+    },
+    de: {
+      title: "Ragdoll Ruckus: Stickman-Kampfspiel online",
+      description: "Kostenloses Stickman-Ragdoll-Kampfspiel online: 8 wabbelige Kämpfer, Waffen, verrückte Spezialangriffe und 4 Schauplätze. Gegen den Computer oder online.",
+    },
+    it: {
+      title: "Ragdoll Ruckus: gioco di combattimento stickman",
+      description: "Gioco di combattimento con stickman ragdoll gratis online: 8 lottatori molli, armi, Speciali pazzesche e 4 scenari. Contro il computer o un amico online.",
+    },
+    pl: {
+      title: "Ragdoll Ruckus: bijatyka stickman online",
+      description: "Darmowa bijatyka stickman ragdoll online: 8 wiotkich wojowników, bronie, szalone ciosy specjalne i 4 areny. Walcz z komputerem albo ze znajomym online.",
     },
   },
   tabletennis: {

@@ -527,7 +527,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Entraînez-vous avec **Apprends-moi** : Hops vous dit quand parer, balayer, saisir ou lancer la Spéciale. Ensuite, [jouez à Ragdoll Ruckus](/fr/jeux/jeu-de-combat-stickman/) en Facile, Moyen ou Difficile, ou affrontez un ami en ligne."
+          "text": "Entraînez-vous avec les **Conseils du coach** : un conseil sur le combat vous dit quand parer, balayer, saisir ou lancer la Spéciale. Ensuite, [jouez à Ragdoll Ruckus](/fr/jeux/jeu-de-combat-stickman/) en Facile, Moyen ou Difficile, ou affrontez un ami en ligne."
         }
       ]
     }

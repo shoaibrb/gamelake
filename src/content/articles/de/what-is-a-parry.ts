@@ -280,7 +280,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "tip",
-          "text": "Drück in [Ragdoll Ruckus](/de/spiele/stickman-kampfspiel/) auf **Zeig's mir**, und Hops sagt dir, wann du blocken und wann du fegen oder greifen sollst."
+          "text": "Schalte in [Ragdoll Ruckus](/de/spiele/stickman-kampfspiel/) die **Trainer-Tipps** ein, und ein Tipp im Kampf sagt dir, wann du blocken und wann du fegen oder greifen sollst."
         }
       ]
     }

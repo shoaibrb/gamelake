@@ -527,7 +527,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Ćwicz z **Naucz mnie**: Hops podpowiada, kiedy blokować, podcinać, chwytać i użyć ciosu specjalnego. Potem [zagraj w Ragdoll Ruckus](/pl/gry/gra-stickman-walka/) na poziomie Łatwym, Średnim lub Trudnym albo walcz online z kumplem."
+          "text": "Ćwicz z włączonymi **Wskazówkami trenera**: podpowiedź w walce mówi, kiedy blokować, podcinać, chwytać i użyć ciosu specjalnego. Potem [zagraj w Ragdoll Ruckus](/pl/gry/gra-stickman-walka/) na poziomie Łatwym, Średnim lub Trudnym albo walcz online z kumplem."
         }
       ]
     }

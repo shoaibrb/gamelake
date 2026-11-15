@@ -527,7 +527,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Practica con **Enséñame**: Hops te avisa de cuándo cubrirte, barrer, agarrar o usar el Especial. Luego [juega a Ragdoll Ruckus](/es/juegos/juego-de-pelea-stickman/) en Fácil, Medio o Difícil, o pelea online con un amigo."
+          "text": "Practica con **Consejos del entrenador** activados: un aviso en la pelea te dice cuándo cubrirte, barrer, agarrar o usar el Especial. Luego [juega a Ragdoll Ruckus](/es/juegos/juego-de-pelea-stickman/) en Fácil, Medio o Difícil, o pelea online con un amigo."
         }
       ]
     }

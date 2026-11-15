@@ -527,7 +527,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Üb mit **Zeig's mir**: Hops sagt dir, wann du blocken, fegen, greifen oder dein Spezial einsetzen sollst. Dann [spiel Ragdoll Ruckus](/de/spiele/stickman-kampfspiel/) auf Leicht, Mittel oder Schwer oder kämpf online gegen Freunde."
+          "text": "Üb mit **Trainer-Tipps**: Ein Tipp im Kampf sagt dir, wann du blocken, fegen, greifen oder dein Spezial einsetzen sollst. Dann [spiel Ragdoll Ruckus](/de/spiele/stickman-kampfspiel/) auf Leicht, Mittel oder Schwer oder kämpf online gegen Freunde."
         }
       ]
     }

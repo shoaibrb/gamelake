@@ -527,7 +527,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Allenati con **Insegnami**: Hops ti dice quando parare, fare lo sgambetto, afferrare o usare la Speciale. Poi [gioca a Ragdoll Ruckus](/it/giochi/gioco-di-combattimento-stickman/) in Facile, Medio o Difficile, o sfida un amico online."
+          "text": "Allenati con i **Consigli del coach**: un consiglio sul combattimento ti dice quando parare, fare lo sgambetto, afferrare o usare la Speciale. Poi [gioca a Ragdoll Ruckus](/it/giochi/gioco-di-combattimento-stickman/) in Facile, Medio o Difficile, o sfida un amico online."
         }
       ]
     }

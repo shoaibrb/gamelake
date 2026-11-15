@@ -280,7 +280,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "tip",
-          "text": "Pulsa **Enséñame** en [Ragdoll Ruckus](/es/juegos/juego-de-pelea-stickman/) y Hops te avisa de cuándo cubrirte y cuándo barrer o agarrar."
+          "text": "Activa **Consejos del entrenador** en [Ragdoll Ruckus](/es/juegos/juego-de-pelea-stickman/) y un aviso en la pelea te dice cuándo cubrirte y cuándo barrer o agarrar."
         }
       ]
     }

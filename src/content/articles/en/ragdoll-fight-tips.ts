@@ -526,7 +526,7 @@ const article: Article = {
         },
         {
           "type": "p",
-          "text": "Practise with **Teach me**: Hops tells you when to block, sweep, grab or use your Special. Then [play Ragdoll Ruckus](/games/stickman-ragdoll/) on Easy, Medium or Hard, or fight a friend online."
+          "text": "Practise with **Coach tips** on: a tip on the fight tells you when to block, sweep, grab or use your Special. Then [play Ragdoll Ruckus](/games/stickman-ragdoll/) on Easy, Medium or Hard, or fight a friend online."
         }
       ]
     }

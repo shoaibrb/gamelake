@@ -280,7 +280,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "tip",
-          "text": "Premi **Insegnami** in [Ragdoll Ruckus](/it/giochi/gioco-di-combattimento-stickman/) e Hops ti dice quando parare e quando fare lo sgambetto o afferrare."
+          "text": "Attiva i **Consigli del coach** in [Ragdoll Ruckus](/it/giochi/gioco-di-combattimento-stickman/) e un consiglio sul combattimento ti dice quando parare e quando fare lo sgambetto o afferrare."
         }
       ]
     }
