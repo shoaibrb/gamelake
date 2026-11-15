@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { categoryNames, gamesSegment, type Game, coverAlt } from "@/lib/games";
+import { categoryNames, gamesSegment, type Game, coverAlt, playtestLabel } from "@/lib/games";
 import { localePath, type Locale } from "@/lib/i18n";
 import { GameArt } from "./GameArt";
 import s from "./site.module.css";
@@ -24,7 +24,7 @@ export function GameCard({
     <Link href={gameHref(locale, game)} className={s.card}>
       <div className={s.thumb}>
         <GameArt art={game.art} alt={coverAlt(locale, game.name[locale])} />
-        {badge && <span className={s.cardBadge}>{badge}</span>}
+        {(badge ?? (game.playtest ? playtestLabel[locale] : undefined)) && <span className={s.cardBadge}>{badge ?? playtestLabel[locale]}</span>}
         {players && (
           <span className={s.cardPlayers}>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">

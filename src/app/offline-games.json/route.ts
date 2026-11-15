@@ -10,6 +10,7 @@ const EXTRA_FOLDERS: Record<string, string[]> = {
   jigsaw: ["/jigsaw/"],
   thisorthat: ["/tot/"],
   flags: ["/flags/"],
+  rooftop: ["/rooftop/"],
 };
 
 /**

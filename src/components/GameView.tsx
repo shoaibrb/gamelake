@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SponsorButton } from "./SponsorButton";
-import { categoryNames, games, gamesSegment, type Game, coverImage, coverAlt } from "@/lib/games";
+import { categoryNames, games, gamesSegment, type Game, coverImage, coverAlt, playtestLabel } from "@/lib/games";
 import { getDictionary, locales, localePath, type Locale } from "@/lib/i18n";
 import { GameArt } from "./GameArt";
 import { GameBody } from "./GameBody";
@@ -191,7 +191,10 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
                 />
               )}
               <div className={s.titleRow}>
-                <h1 className={s.gameTitle}>{name}</h1>
+                <h1 className={s.gameTitle}>
+                  {name}
+                  {game.playtest && <span className={s.playtestBadge}>{playtestLabel[locale]}</span>}
+                </h1>
               </div>
               <p className={s.muted}>
                 <Link href={categoryPath(locale, game.category)} className={s.catLink}>

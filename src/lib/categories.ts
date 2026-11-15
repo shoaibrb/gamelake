@@ -306,7 +306,7 @@ export const GENRES: Genre[] = [
     name: { en: "Arcade classics", es: "Clásicos arcade", pt: "Clássicos de arcade", tr: "Klasik arcade oyunları", fr: "Classiques d'arcade", de: "Arcade-Klassiker", it: "Classici arcade", pl: "Klasyki zręcznościowe" } },
   { id: "sports", category: "arcade", games: ["minigolf", "airhockey", "pingpong", "tabletennis"],
     name: { en: "Sports games", es: "Juegos de deportes", pt: "Jogos de esporte", tr: "Spor oyunları", fr: "Jeux de sport", de: "Sportspiele", it: "Giochi sportivi", pl: "Gry sportowe" } },
-  { id: "racing", category: "arcade", games: ["drift"],
+  { id: "racing", category: "arcade", games: ["drift", "rooftop"],
     name: { en: "Racing games", es: "Juegos de carreras", pt: "Jogos de corrida", tr: "Yarış oyunları", fr: "Jeux de course", de: "Rennspiele", it: "Giochi di corse", pl: "Gry wyścigowe" } },
   { id: "fighting", category: "arcade", games: ["stickragdoll"],
     name: { en: "Fighting games", es: "Juegos de peleas", pt: "Jogos de luta", tr: "Dövüş oyunları", fr: "Jeux de combat", de: "Kampfspiele", it: "Giochi di combattimento", pl: "Gry bijatyki" } },

@@ -47,6 +47,7 @@ const AirHockey = dynamic(() => import("@/games/airhockey/AirHockey").then((m) =
 const DinoRun = dynamic(() => import("@/games/dinorun/DinoRun").then((m) => m.DinoRun));
 const PingPong = dynamic(() => import("@/games/pingpong/PingPong").then((m) => m.PingPong));
 const Drift = dynamic(() => import("@/games/drift/Drift").then((m) => m.Drift), { ssr: false });
+const Rooftop = dynamic(() => import("@/games/rooftoprush/Playtest").then((m) => m.RooftopRushPlaytest), { ssr: false });
 const Ruckus = dynamic(() => import("@/games/stickragdoll/Ruckus").then((m) => m.Ruckus), { ssr: false });
 const TableTennis = dynamic(() => import("@/games/tabletennis/TableTennis").then((m) => m.TableTennis));
 const Mancala = dynamic(() => import("@/games/mancala/Mancala").then((m) => m.Mancala));
@@ -161,6 +162,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <PingPong locale={locale} />
       ) : id === "drift" ? (
         <Drift locale={locale} />
+      ) : id === "rooftop" ? (
+        <Rooftop />
       ) : id === "stickragdoll" ? (
         <Ruckus locale={locale} />
       ) : id === "tabletennis" ? (

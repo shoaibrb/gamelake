@@ -1071,6 +1071,28 @@ const en: GuideSet = {
         ["Is Ragdoll Ruckus free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
       ],
     },
+    rooftop: {
+      intro:
+        "Rooftop Scramble is a rooftop racing game for up to 8 players: run across the roofs, dodge, jump and slide past obstacles, bump rivals aside and stay ahead of the pigeon flock. Play solo against Hops, or in Duos where teammates launch each other ahead. Make a party, share the link and race your friends online. The game is still in its playtest, so tell us what you think.",
+      howTo: [
+        "On a phone swipe left or right to change lane and to turn at corners, up to jump and down to slide. On a computer use ← → (A D) to move and turn, ↑ / W / Space to jump and ↓ / S / Shift to slide.",
+        "Q pushes the runner next to you or just ahead off balance (boosts your teammate in Duos, or counters a push). E uses your power-up and R gives it to someone else.",
+        "Power-ups: Speed, Shield and Double Jump help you; Sticky Grenade and Ice Rink trip whoever follows; Bread Bag and Water Balloon are thrown at someone ahead (a red ring shows where it lands).",
+        "The pigeon flock chases the back of the race. Fall too far behind and it catches you. The last runner (or team) still running wins.",
+        "To play with friends tap Play with friends, then Invite friends to share the link. Everyone taps a seat (side-by-side seats are a team in Duos), and the host presses Start the race. Hops fills the empty seats.",
+      ],
+      tips: [
+        "Bread brings the pigeons down on whoever it hits, and on you if you run through your own crumbs.",
+        "In Duos get right behind your teammate and press Q to launch them into a long leap ahead.",
+        "Pushed? Press Q in time to counter and your rival falls instead.",
+        "Boxes near the back of the race hold more throwables, so falling behind isn't the end.",
+      ],
+      faq: [
+        ["How many people can play Rooftop Scramble together?", "Up to 8 in one party, online. Empty seats are run by Hops, so you can start with just two people."],
+        ["What is Duos?", "Teams of two: you and your teammate pass through each other, your pushes never hit them, and you can boost each other ahead. The last team still running wins."],
+        ["Why does it say Playtest?", "The game is new and still being tested. Things may change as we fix bugs and add more."],
+      ],
+    },
     drift: {
       intro:
         "Play Drift Racing, a free drift game online: eight cars, two laps and four 3D circuits, seen from behind your car. Race Midnight Circuit, a neon city at night; Sakura City, sunny streets; Dune Canyon, a desert at sunset; or Frost Pass, an alpine road with ice. Pick a GT coupé, a hatchback or a muscle car in the Garage, slide through the bends to score drift points and fill your Nitro, boost on the straights and keep off the walls and the other cars, because every hit costs you speed and your combo. Race Hops and six rivals on Easy, Medium or Hard, or up to seven other people online, on your phone or computer.",
