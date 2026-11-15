@@ -219,7 +219,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Hops'un üç seviyesi de farklı oynar. **Kolay**'da rastgele ateş eder ama vurduğu gemileri bitirir; **Orta**'da dama tahtası deseniyle avlanır; **Zor**'da gemilerinin en büyük olasılıkla nereye sığdığını hesaplar.",
+          text: "Hops'un üç seviyesi de farklı oynar. **Kolay**'da rastgele ateş eder ama vurduğu gemileri bitirir; **Orta**'da dama tahtası deseniyle avlanır; **Zor**'da gemilerinin en büyük olasılıkla nereye sığdığını hesaplar. Hops'u yenmek için [Amiral Battı taktikleri](/tr/rehberler/amiral-batti-taktikleri/) rehberinde nereye ateş edeceğini ve gemilerini nereye saklayacağını anlattık.",
         },
       ],
     },

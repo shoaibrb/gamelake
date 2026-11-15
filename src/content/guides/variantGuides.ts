@@ -1104,7 +1104,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
     "solitaire-turn-3": {
       intro:
-        "Le solitaire 3 cartes, c'est le Klondike classique où la pioche retourne trois cartes à la fois et où seule celle du dessus se joue. C'est la façon traditionnelle de jouer, et un vrai cran au-dessus du tirage par une. Chaque donne de cette page a été vérifiée par un solveur : toutes les parties sont gagnables.",
+        "Le solitaire 3 cartes, c'est le Klondike classique où la pioche retourne trois cartes à la fois et où seule celle du dessus se joue. C'est la façon traditionnelle de jouer, et un vrai cran au-dessus du tirage par une. Jouez gratuitement, sans inscription ni téléchargement, sur téléphone ou ordinateur : chaque donne de cette page a été vérifiée par un solveur, toutes les parties sont gagnables.",
       howTo: [
         "Montez les 52 cartes sur les quatre fondations en haut, de l'As au Roi, couleur par couleur.",
         "Sur les sept colonnes, descendez en alternant les couleurs (un 9 rouge sur un 10 noir). Une suite de cartes visibles se déplace d'un bloc, et seul un Roi peut occuper une colonne vide.",
@@ -1117,12 +1117,17 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         "Avant de retourner la pioche, jouez tous les coups utiles sur la table. Une carte libérée dans une colonne peut accueillir la carte du talon qu'il vous faut.",
         "Ne videz une colonne que si un Roi est prêt à s'y installer.",
         "N'envoyez pas les petites cartes aux fondations trop vite : un 3 ou un 4 sur la table est parfois la seule place pour une carte du talon de l'autre couleur.",
+        "Retournez en priorité les cartes cachées des colonnes les plus longues : c'est là que dorment le plus de cartes bloquées.",
+        "Avec deux Rois au choix pour une colonne vide, prenez celui qui libère le plus de cartes, ou celui dont la Dame de l'autre couleur est déjà visible.",
       ],
       faq: [
         ["Qu'est-ce que le solitaire 3 cartes ?", "C'est le Klondike joué avec un tirage par trois : chaque touche sur la pioche retourne trois cartes, et seule celle du dessus est jouable. On dit aussi solitaire tirage 3."],
         ["Est-ce plus difficile que le tirage par une ?", "Oui. À chaque passage, vous n'atteignez qu'une carte sur trois, donc il faut bien plus planifier. Ici, chaque donne en tirage par trois a été résolue par un ordinateur avant de vous être proposée."],
         ["Combien de fois peut-on repasser la pioche ?", "Autant que vous voulez. Quand la pioche est vide, touchez son emplacement pour retourner le talon."],
         ["Où jouer au tirage par une ?", "Sur la page principale du Solitaire : Facile et la partie du jour retournent une carte à la fois."],
+        ["Le solitaire 3 cartes est-il gratuit ?", "Oui, entièrement gratuit et sans inscription. Il se joue dans le navigateur d'un téléphone, d'une tablette ou d'un ordinateur, sans rien télécharger."],
+        ["Qu'est-ce que le triple solitaire ?", "Certains sites appellent ainsi le solitaire 3 cartes, parce que la pioche retourne trois cartes à la fois. Les règles sont celles du Klondike : quatre fondations, sept colonnes et des suites en couleurs alternées."],
+        ["Toutes les parties de solitaire 3 cartes sont-elles gagnables ?", "Pas dans un jeu mélangé au hasard : certaines donnes en tirage par trois sont impossibles. Ici, chaque donne est d'abord résolue par un ordinateur, donc une solution existe toujours."],
       ],
     },
     "spider-4-suits": {

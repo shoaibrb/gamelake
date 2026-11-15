@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Tente tocar nos 12 sem errar no [quiz dos países da América do Sul](/pt/jogos/paises-da-america-do-sul-quiz/), depois passe para o Difícil e escreva cada nome. Quando ficar fácil, parta para o [quiz dos países da África](/pt/jogos/paises-da-africa-quiz/), com seus 54 países."
+          "text": "Tente tocar nos 12 sem errar no [quiz dos países da América do Sul](/pt/jogos/paises-da-america-do-sul-quiz/), depois passe para o Difícil e escreva cada nome. Quando ficar fácil, parta para o [quiz dos países da África](/pt/jogos/paises-da-africa-quiz/), com seus 54 países. Depois, siga para o norte com os [países da América Central](/pt/guias/paises-da-america-central/) e do Caribe."
         }
       ]
     }

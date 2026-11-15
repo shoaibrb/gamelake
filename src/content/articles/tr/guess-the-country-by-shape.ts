@@ -69,7 +69,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "**Bana öğret** önce kıtayı, sonra ülke adının Türkçe ilk harfini, en son da bayrağı verir. Bunları bu sırayla ve yalnızca takıldığında kullan."
+          "text": "**Bana öğret** önce kıtayı, sonra ülke adının Türkçe ilk harfini, en son da bayrağı verir. Bunları bu sırayla ve yalnızca takıldığında kullan. Bayrakları da öğrenmek istersen [kırmızı beyaz bayraklar ve birbirine benzeyen bayraklar](/tr/rehberler/birbirine-benzeyen-bayraklar/) rehberiyle başla."
         }
       ]
     }

@@ -227,7 +227,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Prêt pour la suite ? [Comment gagner au solitaire](/fr/guides/comment-gagner-au-solitaire/) propose dix stratégies, du choix du bon Roi au moment de retenir des cartes avant les fondations. Envie d'un jeu de cartes plus difficile ? Essayez [le Spider Solitaire](/fr/guides/regles-spider-solitaire/) ou [le FreeCell](/fr/guides/regles-freecell/).",
+          text: "Prêt pour la suite ? [Comment gagner au solitaire](/fr/guides/comment-gagner-au-solitaire/) propose dix stratégies, du choix du bon Roi au moment de retenir des cartes avant les fondations. Envie d'un jeu de cartes plus difficile ? Essayez [le Spider Solitaire](/fr/guides/regles-spider-solitaire/) ou [le FreeCell](/fr/guides/regles-freecell/). Pour la version traditionnelle, jouez au [solitaire 3 cartes](/fr/jeux/solitaire-3-cartes/) : la pioche retourne trois cartes à la fois.",
         },
       ],
     },

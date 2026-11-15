@@ -194,7 +194,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Działa tak samo na jednej kanapie i w różnych strefach czasowych, więc świetnie sprawdzi się dla par na odległość. Więcej pomysłów znajdziesz w poradniku [jak dobrze znasz swojego partnera](/pl/poradniki/jak-dobrze-znasz-swojego-partnera/), w naszym przewodniku po [grach karcianych dla par](/pl/poradniki/gry-karciane-dla-par/) i we wszystkich [grach dla par](/pl/gry-dla-par/)."
+          "text": "Działa tak samo na jednej kanapie i w różnych strefach czasowych, więc świetnie sprawdzi się dla par na odległość. Więcej pomysłów znajdziesz w poradniku [jak dobrze znasz swojego partnera](/pl/poradniki/jak-dobrze-znasz-swojego-partnera/), w naszym przewodniku po [grach karcianych dla par](/pl/poradniki/gry-karciane-dla-par/) i we wszystkich [grach dla par](/pl/gry-dla-par/). Jeśli dopiero kogoś poznajesz, zacznij od lżejszych [pytań do crusha](/pl/poradniki/pytania-do-crusha/)."
         }
       ]
     }

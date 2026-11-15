@@ -69,7 +69,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "O **Me ensina** dá o continente, depois a primeira letra do nome e depois a bandeira. Use nessa ordem e só quando empacar."
+          "text": "O **Me ensina** dá o continente, depois a primeira letra do nome e depois a bandeira. Use nessa ordem e só quando empacar. Para treinar uma região de cada vez, comece pelos [países da América Central](/pt/guias/paises-da-america-central/)."
         }
       ]
     }
