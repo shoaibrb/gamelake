@@ -1,0 +1,56 @@
+/**
+ * Rooftop Rush looks: hoodie colours, shoe colours and trails, bought with the coins you collect on runs.
+ * Everything is kept in this browser (localStorage): the wallet, what you own, and what you're wearing.
+ */
+export type LookKind = "hoodie" | "shoes" | "trail";
+export type LookItem = { id: string; kind: LookKind; name: string; price: number; color: string; colors?: string[] };
+
+export const LOOKS: LookItem[] = [
+  { id: "h-lime", kind: "hoodie", name: "Lime", price: 0, color: "#c8f53b" },
+  { id: "h-sky", kind: "hoodie", name: "Sky", price: 120, color: "#5bc8ff" },
+  { id: "h-tangerine", kind: "hoodie", name: "Tangerine", price: 120, color: "#ff8a2c" },
+  { id: "h-grape", kind: "hoodie", name: "Grape", price: 160, color: "#8b5cf6" },
+  { id: "h-rose", kind: "hoodie", name: "Rose", price: 160, color: "#ff5c8a" },
+  { id: "h-mint", kind: "hoodie", name: "Mint", price: 200, color: "#4be3b0" },
+  { id: "h-snow", kind: "hoodie", name: "Snow", price: 250, color: "#f4f6f8" },
+  { id: "h-ink", kind: "hoodie", name: "Ink", price: 300, color: "#23262d" },
+  { id: "h-gold", kind: "hoodie", name: "Gold", price: 600, color: "#f2c230" },
+  { id: "s-white", kind: "shoes", name: "Classic white", price: 0, color: "#f4f4f4" },
+  { id: "s-black", kind: "shoes", name: "Black", price: 80, color: "#1c1d21" },
+  { id: "s-red", kind: "shoes", name: "Red", price: 120, color: "#e23b30" },
+  { id: "s-blue", kind: "shoes", name: "Blue", price: 120, color: "#2f6fe0" },
+  { id: "s-neon", kind: "shoes", name: "Neon", price: 200, color: "#b6ff2e" },
+  { id: "s-gold", kind: "shoes", name: "Gold", price: 450, color: "#f2c230" },
+  { id: "t-none", kind: "trail", name: "No trail", price: 0, color: "transparent" },
+  { id: "t-dust", kind: "trail", name: "Chalk dust", price: 150, color: "#ffffff" },
+  { id: "t-sparks", kind: "trail", name: "Sparks", price: 300, color: "#ffd23a" },
+  { id: "t-bubbles", kind: "trail", name: "Bubbles", price: 300, color: "#7cd2ff" },
+  { id: "t-hearts", kind: "trail", name: "Pink puffs", price: 350, color: "#ff7aa8" },
+  { id: "t-rainbow", kind: "trail", name: "Rainbow", price: 800, color: "#ff6b6b", colors: ["#ff6b6b", "#ffb84d", "#ffe14d", "#5be37a", "#4dc3ff", "#9b6dff"] },
+];
+
+export type Look = { hoodie: string; shoes: string; trail: string };
+const K_WALLET = "gl-rooftop-coins", K_OWNED = "gl-rooftop-owned", K_LOOK = "gl-rooftop-look";
+const DEFAULT: Look = { hoodie: "h-lime", shoes: "s-white", trail: "t-none" };
+
+const read = <T,>(k: string, d: T): T => { try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : d; } catch { return d; } };
+const write = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage off */ } };
+
+export const wallet = () => read<number>(K_WALLET, 0);
+export const addCoins = (n: number) => { const w = wallet() + Math.max(0, Math.floor(n)); write(K_WALLET, w); return w; };
+export const owned = () => new Set(read<string[]>(K_OWNED, []).concat(LOOKS.filter((l) => l.price === 0).map((l) => l.id)));
+export const currentLook = (): Look => ({ ...DEFAULT, ...read<Partial<Look>>(K_LOOK, {}) });
+export const item = (id: string) => LOOKS.find((l) => l.id === id) ?? LOOKS[0];
+
+/** Buy (if you can afford it and don't own it yet) and wear. Returns false if you can't afford it. */
+export function buyOrWear(id: string): boolean {
+  const it = item(id), have = owned();
+  if (!have.has(id)) {
+    const w = wallet();
+    if (w < it.price) return false;
+    write(K_WALLET, w - it.price);
+    write(K_OWNED, [...have, id]);
+  }
+  write(K_LOOK, { ...currentLook(), [it.kind]: id });
+  return true;
+}

@@ -472,7 +472,10 @@ export class World {
   private coinMeshes = new Map<string, THREE.Object3D>();
   t = 0;
 
-  constructor(public canvas: HTMLCanvasElement, public race: Race, public you: number, quality: number) {
+  /** Your own shoe colour and trail (from the Looks shop). */
+  look: { shoes: string; trail: string[] } = { shoes: "#f4f4f4", trail: [] };
+  constructor(public canvas: HTMLCanvasElement, public race: Race, public you: number, quality: number, look?: { shoes: string; trail: string[] }) {
+    if (look) this.look = look;
     const r = new THREE.WebGLRenderer({ canvas, antialias: quality > 0, alpha: true, powerPreference: "high-performance" });
     // phones: at most 1.5× pixels (2–3× costs more than it shows); the frame-time watch below can go lower
     const phone = matchMedia("(pointer: coarse)").matches;
@@ -2005,7 +2008,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   const base = runnerModel();
   if (base) {
     const mesh = new THREE.SkinnedMesh(coloredModel(base, {
-      skin: SKINS[r.id % SKINS.length], hoodie: r.color, joggers: JOGGERS[r.id % JOGGERS.length], hair: HAIR[r.id % HAIR.length], shoes: "#f4f4f4", laces: r.color,
+      skin: SKINS[r.id % SKINS.length], hoodie: r.color, joggers: JOGGERS[r.id % JOGGERS.length], hair: HAIR[r.id % HAIR.length], shoes: r.id === w.you ? w.look.shoes : "#f4f4f4", laces: r.id === w.you && w.look.shoes !== "#f4f4f4" ? "#f4f4f4" : r.color,
     }), w.mat("runnermodel", () => clothMaterial(envTex("fabric"), envTex("denim"))));
     mesh.castShadow = true;
     mesh.frustumCulled = false;
@@ -2063,7 +2066,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   /** Joint speeds: every joint is a spring toward its pose, so bodies react, overshoot and flop (a light ragdoll). */
   const Vj = Object.fromEntries(Object.keys(J).map((k) => [k, 0])) as Record<keyof typeof J, number>;
   let runT = 0;
-  let yaw = 0, lastX = r.x, fallY = 0, fallV = 0, wasFall = false, wasAir = false, landT = 0, dustT = 0, lc = 0;
+  let yaw = 0, lastX = r.x, fallY = 0, fallV = 0, wasFall = false, wasAir = false, landT = 0, dustT = 0, trailT = 0, lc = 0;
   return {
     root,
     update(dt, W) {
@@ -2305,6 +2308,12 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         T.by -= 0.16 * q; T.kL -= 0.7 * q; T.kR -= 0.7 * q; T.lL += 0.35 * q; T.lR += 0.35 * q; T.tx -= 0.2 * q; T.aL += 0.3 * q; T.aR += 0.3 * q;
       }
       // dust kicked up while sliding
+      // your trail: little puffs left behind your feet while you run
+      if (r.id === W.you && W.look.trail.length && !r.out && r.fall <= 0 && (trailT -= dt) < 0) {
+        trailT = 0.05;
+        const tc = W.look.trail[Math.floor(W.t * 8) % W.look.trail.length];
+        W.puff(p.x + (Math.random() - 0.5) * 0.35, p.y + fallY + 0.15 + Math.random() * 0.3, p.z + (Math.random() - 0.5) * 0.35, tc, true);
+      }
       if (sliding && (dustT -= dt) < 0) { dustT = 0.09; W.puff(p.x + (Math.random() - 0.5) * 0.4, p.y + 0.12, p.z + (Math.random() - 0.5) * 0.4, "#cbbba5", true); }
       if (!running) { T.fL = -0.15; T.fR = -0.15; }
       runT = running ? runT + dt : 0;

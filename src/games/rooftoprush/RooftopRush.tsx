@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DROPS, THROWS, Race, Runner, Power } from "./engine";
 import { isMuted, isMusicOn, releaseMusic, requestMusic, setMusic, setMusicIntensity, setMusicTrack, setMuted, unlock } from "../shared/sfx";
+import { LOOKS, addCoins, buyOrWear, currentLook, item, owned, wallet } from "./looks";
 import { rooftopMusic, rrSfx } from "./audio";
 import { loadRunnerModel } from "./model";
 import { loadEnvTextures } from "./assets";
@@ -48,6 +49,10 @@ export default function RooftopRush() {
   const [runners, setRunners] = useState(6);
   const [duos, setDuos] = useState(false);
   const [hud, setHud] = useState<Hud | null>(null);
+  const [shop, setShop] = useState(false);
+  const [lookV, setLookV] = useState(0); // bumps to re-read the wallet and look after a purchase
+  const [coinsNow, setCoinsNow] = useState(0);
+  useEffect(() => { setCoinsNow(wallet()); }, [lookV]);
   const canvas = useRef<HTMLCanvasElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const tags = useRef<HTMLDivElement>(null);
@@ -61,10 +66,16 @@ export default function RooftopRush() {
     unlock();
     try { await Promise.all([loadRunnerModel(), loadEnvTextures()]); } catch { /* drawn without what failed to load */ }
     const seed = (Math.random() * 1e9) | 0;
-    const r = new Race({ seed, runners, names: NAMES.slice(0, runners), colors: COLORS.slice(0, runners), youIndex: 0, duos });
+    const lk = currentLook(), mine = item(lk.hoodie).color;
+    // your hoodie colour from the shop; a bot that would wear the same colour gets yours instead
+    // (and one wearing a colour close to yours swaps to lime, so you always stand out)
+    const near = (a: string, b: string) => { const p = (h: string) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)); const x = p(a), y = p(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]) < 90; };
+    const cols = COLORS.slice(0, runners).map((c, i) => (i === 0 ? mine : near(c, mine) ? (near(COLORS[0], mine) ? "#5b8def" : COLORS[0]) : c));
+    const r = new Race({ seed, runners, names: NAMES.slice(0, runners), colors: cols, youIndex: 0, duos });
     race.current = r;
     world.current?.dispose();
-    world.current = new World(canvas.current!, r, 0, /Mobi|Android/.test(navigator.userAgent) ? 0 : 1);
+    const tr = item(lk.trail);
+    world.current = new World(canvas.current!, r, 0, /Mobi|Android/.test(navigator.userAgent) ? 0 : 1, { shoes: item(lk.shoes).color, trail: tr.kind === "trail" && tr.id !== "t-none" ? tr.colors ?? [tr.color] : [] });
     setPhase("count");
     setCount(3);
   }, [runners, duos]);
@@ -204,6 +215,9 @@ export default function RooftopRush() {
         });
         if (r.over && phase === "run" && !ended) {
           ended = true;
+          // the coins you picked up go into your wallet for the Looks shop
+          addCoins(me.coins);
+          setLookV((v) => v + 1);
           setTimeout(() => setPhase("done"), 900);
           const won = me.place === 1 || (me.team >= 0 && r.runners.some((x) => !x.out && x.team === me.team));
           (won ? rrSfx.win : rrSfx.lose)();
@@ -369,7 +383,7 @@ export default function RooftopRush() {
 
       {phase === "count" && <div className={s.count}>{count || "Run!"}</div>}
 
-      {phase === "menu" && (
+      {phase === "menu" && !shop && (
         <div className={s.card}>
           <h1>Rooftop Rush <small>playtest</small></h1>
           <p>Run the rooftops, dodge, jump and slide. Bump others aside, free friends caught in the laundry, and keep ahead of the pigeon flock. Last runner standing wins.</p>
@@ -398,10 +412,40 @@ export default function RooftopRush() {
             <li><b>Push</b> next to or right behind someone, push them off balance (into an obstacle if one is there). Pushed? Counter in time and they fall instead.</li>
           </ul>
           <button type="button" className={s.go} onClick={start}>Start run</button>
+          <button type="button" className={s.ghost} onClick={() => setShop(true)}>Looks · {coinsNow} coins</button>
         </div>
       )}
 
-      {phase === "done" && hud && (
+      {shop && (phase === "menu" || phase === "done") && (
+        <div className={s.card}>
+          <h1>Looks <small>{coinsNow} coins</small></h1>
+          {(["hoodie", "shoes", "trail"] as const).map((kind) => {
+            const have = owned(), lk = currentLook();
+            return (
+              <div key={kind + lookV}>
+                <div className={s.label}>{kind === "hoodie" ? "Hoodie" : kind === "shoes" ? "Shoes" : "Trail"}</div>
+                <div className={s.looks}>
+                  {LOOKS.filter((l) => l.kind === kind).map((l) => {
+                    const on = lk[kind] === l.id, got = have.has(l.id), afford = coinsNow >= l.price;
+                    return (
+                      <button type="button" key={l.id} className={`${s.look} ${on ? s.on : ""}`} disabled={!got && !afford}
+                        onClick={() => { if (buyOrWear(l.id)) { rrSfx.pickup(); setLookV((v) => v + 1); } }}>
+                        <span className={s.swatch} style={{ background: l.colors ? `linear-gradient(90deg, ${l.colors.join(",")})` : l.color, borderStyle: l.id === "t-none" ? "dashed" : "solid" }} />
+                        <span>{l.name}</span>
+                        <small>{on ? "Wearing" : got ? "Wear" : `${l.price} coins`}</small>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+          <p className={s.note}>Collect coins on your runs to unlock more.</p>
+          <button type="button" className={s.go} onClick={() => setShop(false)}>Done</button>
+        </div>
+      )}
+
+      {phase === "done" && hud && !shop && (
         <div className={s.card}>
           <h1>{hud.place === 1 || (race.current?.over && hud.team >= 0 && race.current.runners.some((x) => !x.out && x.team === hud.team)) ? "You win! 👑" : hud.out ? "Caught by the flock" : "Run over"}</h1>
           <div className={s.stats}>
@@ -413,6 +457,7 @@ export default function RooftopRush() {
           <p className={s.note}>Round time {Math.floor(hud.t / 60)}:{String(Math.floor(hud.t % 60)).padStart(2, "0")}</p>
           <button type="button" className={s.go} onClick={start}>Run again</button>
           <button type="button" className={s.ghost} onClick={() => setPhase("menu")}>Change runners</button>
+          <button type="button" className={s.ghost} onClick={() => setShop(true)}>Looks · {coinsNow} coins</button>
         </div>
       )}
     </div>
