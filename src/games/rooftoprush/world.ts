@@ -2167,8 +2167,8 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         // double jump: a tight tuck on the way up (a little forward roll), then opening out to float down
         const up = r.vy > 0;
         Object.assign(T, up
-          ? { bx: -0.35, tx: -0.45, ty: 0, lL: 1.75, lR: 1.65, kL: -2.25, kR: -2.2, lzL: 0.04, lzR: -0.04, aL: 1.15, aR: 1.15, eL: 1.6, eR: 1.6, azL: 0.35, azR: -0.35 }
-          : { bx: -0.05, tx: -0.2, ty: 0, lL: 0.9, lR: 0.55, kL: -1.0, kR: -0.8, lzL: 0.08, lzR: -0.08, aL: 0.9, aR: 0.9, eL: 1.0, eR: 1.0, azL: -0.25, azR: 0.25 });
+          ? { bx: -0.35, tx: -0.4, ty: 0, lL: 1.75, lR: 1.65, kL: -2.25, kR: -2.2, lzL: 0.04, lzR: -0.04, aL: 0.3, aR: 0.3, eL: 0.15, eR: 0.15, azL: -1.45, azR: 1.45 }
+          : { bx: -0.05, tx: -0.2, ty: 0, lL: 0.9, lR: 0.55, kL: -1.0, kR: -0.8, lzL: 0.08, lzR: -0.08, aL: 0.3, aR: 0.3, eL: 0.2, eR: 0.2, azL: -1.3 - Math.sin(W.t * 7) * 0.15, azR: 1.3 + Math.sin(W.t * 7) * 0.15 });
       } else if (k === "push" && tAnim < 0.5) {
         // a quick gather (hands pulled in), then both hands thrust out at the other runner and the body goes with
         // them: beside you = arms reach out to that side, the chest turns and tilts into it; ahead = arms straight
@@ -2266,11 +2266,12 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
           aL: 0.5, eL: 0.55, azL: -0.1, aR: 0.35, eR: 0.6, azR: 0.3,
         });
       } else if (r.y > 0.05) {
-        // a tuck: knees pulled up to the chest, arms up in front, curled forward; legs reach down to land
-        const land = r.vy < -2 && r.y < 1.0;
+        // in the air the arms spread out to the sides like wings (a little forward of the shoulders, never behind),
+        // elbows nearly straight and a slow gentle flap; knees pulled up, legs reaching down to land
+        const land = r.vy < -2 && r.y < 1.0, fl = Math.sin(W.t * 6) * 0.08;
         Object.assign(T, land
-          ? { bx: -0.05, tx: -0.2, ty: 0, lL: 0.75, lR: 0.35, kL: -0.7, kR: -0.55, lzL: 0.05, lzR: -0.05, aL: 0.9, aR: 0.7, eL: 1.2, eR: 1.2, azL: 0.25, azR: -0.25 }
-          : { bx: -0.08, tx: -0.38, ty: 0, lL: 1.55, lR: 1.35, kL: -2.1, kR: -2.0, lzL: 0.04, lzR: -0.04, aL: 1.05, aR: 1.0, eL: 1.45, eR: 1.4, azL: 0.3, azR: -0.3 });
+          ? { bx: -0.05, tx: -0.2, ty: 0, lL: 0.75, lR: 0.35, kL: -0.7, kR: -0.55, lzL: 0.05, lzR: -0.05, aL: 0.3, aR: 0.3, eL: 0.25, eR: 0.25, azL: -1.15 - fl, azR: 1.15 + fl }
+          : { bx: -0.08, tx: -0.3, ty: 0, lL: 1.55, lR: 1.35, kL: -2.1, kR: -2.0, lzL: 0.04, lzR: -0.04, aL: 0.25, aR: 0.25, eL: 0.15, eR: 0.15, azL: -1.4 - fl, azR: 1.4 + fl });
       } else if (r.hold > 0) {
         Object.assign(T, { lL: 0.1, lR: -0.1, kL: -0.2, kR: -0.2, aL: 0, aR: 0 });
       }
