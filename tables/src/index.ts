@@ -154,7 +154,7 @@ export class Table extends DurableObject<Env> {
 
   /** What a turn game is told about the table. */
   private ctxOf(s: State): TableCtx {
-    return { bots: s.seats.map((p) => !!p?.bot), rand, host: s.host, options: s.options, locale: s.locale };
+    return { bots: s.seats.map((p) => !!p?.bot), rand, host: s.host, options: s.options, locale: s.locale, names: s.seats.map((p) => p?.name ?? "Hops") };
   }
 
   private turnPlugin(s: State) {
@@ -385,7 +385,7 @@ export class Table extends DurableObject<Env> {
     const plug = metaOf(s.game).kind === "turn" ? this.turnPlugin(s) : null;
     const pts = plug?.points && s.g !== null ? plug.points(s.g) : null;
     if (pts) s.score = s.score.map((n, i) => n + Math.max(0, Math.floor(Number(pts[i]) || 0)));
-    else if (winner !== "draw") s.score.forEach((_, i) => wonBy(s.game, winner, i) && s.score[i]++);
+    else if (winner !== "draw") s.score.forEach((_, i) => wonBy(s.game, winner, i, s.options) && s.score[i]++);
     this.record(s, winner);
   }
 
@@ -402,7 +402,7 @@ export class Table extends DurableObject<Env> {
     const at = Math.floor(Date.now() / 1000);
     const day = new Date().toISOString().slice(0, 10);
     const rows = people.map(({ p, i }) => {
-      const won = wonBy(s.game, winner, i) ? 1 : 0;
+      const won = wonBy(s.game, winner, i, s.options) ? 1 : 0;
       const score = won ? 300 : winner === "draw" ? 80 : 0;
       return db
         .prepare(
@@ -584,6 +584,27 @@ export class Table extends DurableObject<Env> {
         if (humans.length && humans.every((i) => s.rematch[i]) && (s.size > 2 || humans.length === 2)) this.start(s);
         break;
       }
+      case "seat": {
+        // party tables, before a round: sit somewhere else (an empty seat, or Hops' seat from the last round)
+        if (!meta.pickSeats || (s.status !== "waiting" && s.status !== "over")) return;
+        const to = Math.floor(Number(m.seat));
+        if (!(to >= 0 && to < s.size) || to === seat) return;
+        const there = s.seats[to];
+        if (there && !there.bot && !there.uid.startsWith("hop-")) return;
+        this.moveSeats(s, (i) => (i === seat ? to : i === to ? seat : i));
+        break;
+      }
+      case "shuffle": {
+        // the host mixes everyone up (and with them the teams)
+        if (!meta.pickSeats || seat !== s.host || (s.status !== "waiting" && s.status !== "over")) return;
+        const order = s.seats.map((_, i) => i);
+        for (let i = order.length - 1; i > 0; i--) {
+          const j = Math.floor(rand() * (i + 1));
+          [order[i], order[j]] = [order[j], order[i]];
+        }
+        this.moveSeats(s, (i) => order[i]);
+        break;
+      }
       case "leave": {
         this.leave(s, seat);
         ws.close(1000, "left");
@@ -594,6 +615,21 @@ export class Table extends DurableObject<Env> {
     }
     await this.save();
     this.broadcast();
+  }
+
+  /** Everyone at seat i moves to seat to(i) (a permutation), with the host role, scores and rematch votes. */
+  private moveSeats(s: State, to: (i: number) => number) {
+    const seats = new Array(s.size).fill(null) as State["seats"];
+    const score = new Array(s.size).fill(0), rematch = new Array(s.size).fill(false);
+    for (let i = 0; i < s.size; i++) {
+      seats[to(i)] = s.seats[i];
+      score[to(i)] = s.score[i];
+      rematch[to(i)] = s.rematch[i];
+    }
+    if (s.host >= 0) s.host = to(s.host);
+    s.seats = seats;
+    s.score = score;
+    s.rematch = rematch;
   }
 
   /** Score race over: best score wins. */

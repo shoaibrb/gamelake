@@ -18,6 +18,8 @@ export type TableCtx = {
   /** The table's options (see GameMeta.options). */
   options: TableOptions;
   locale: Locale;
+  /** The players' names, per seat ("Hops" for his seats). */
+  names?: string[];
 };
 
 /** Players take turns on one shared game. */
