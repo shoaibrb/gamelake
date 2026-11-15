@@ -880,3 +880,21 @@ a.endSponsor:focus-visible {
   background: var(--surface-sunken);
   color: var(--splash-text);
 }
+
+/* a game with no mode switch and no stats (Ragdoll Ruckus): no empty bar above Hops' line on the page; the line keeps
+   clear of the player's corner buttons (download, full screen). Full screen keeps the bar (it holds the exit button). */
+.topSlim {
+  display: none;
+}
+:global(html.gl-full) .topSlim {
+  display: flex;
+}
+.hopSlim {
+  padding-right: 104px;
+}
+:global(html.gl-full) .hopSlim {
+  padding-right: 0;
+}
+.hopSlim > :last-child {
+  margin-bottom: 0;
+}

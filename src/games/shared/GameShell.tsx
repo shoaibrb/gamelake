@@ -101,6 +101,8 @@ type Props = {
   look?: string;
   /** The game picks its mode on its own screen (Ragdoll Ruckus' title menu): no mode switch in the top bar. */
   hideModes?: boolean;
+  /** The game has its own sound and music switches: none under the game. */
+  noAudio?: boolean;
 };
 
 /** The notch and home-bar space (top + bottom) that the full-screen root leaves free, measured with a probe. */
@@ -440,7 +442,7 @@ export function GameShell(p: Props) {
           : undefined
       }
     >
-      <div className={ms.top}>
+      <div className={p.hideModes && !p.stats ? `${ms.top} ${s.topSlim}` : ms.top}>
         {p.hideModes ? <div ref={segRef} /> : <ModeSeg segRef={segRef} modes={p.modes} mode={p.mode} onMode={p.onMode} label={t.difficulty} />}
         <div className={ms.stats}>
           <HopShow locale={p.locale} onClick={toggleHop} />
@@ -452,7 +454,7 @@ export function GameShell(p: Props) {
         <span data-player-tools />
       </div>
 
-      <div className={`${ms.hopRow} ${s.hop}`} data-hop-row>
+      <div className={`${ms.hopRow} ${s.hop}${p.hideModes && !p.stats ? ` ${s.hopSlim}` : ""}`} data-hop-row>
         <Mascot mood={p.mood} size={phone ? 34 : 42} hat={hat} />
         <HopsBubble text={p.quip} more={t.moreBtn} />
         <div className={ms.playerStrip}>
@@ -587,7 +589,7 @@ export function GameShell(p: Props) {
           <CoachHelp coach={p.coach} hat={hat} hidden={!!p.end || !!p.noCoach} />
           {p.help}
         </p>
-        <div className={ms.audio}>{audio}</div>
+        {!p.noAudio && <div className={ms.audio}>{audio}</div>}
       </div>
     </div>
   );

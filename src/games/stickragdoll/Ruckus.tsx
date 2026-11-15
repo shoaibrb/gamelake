@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { MutableRefObject } from "react";
 import { localePath, type Locale } from "@/lib/i18n";
-import { GameShell, Stat, type EndCard } from "../shared/GameShell";
+import { GameShell, type EndCard } from "../shared/GameShell";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -771,6 +771,8 @@ export function Ruckus({ locale }: { locale: Locale }) {
       edge
       noCoach
       hideModes
+      noAudio
+      stats={null}
       look={s.look}
       scene="stickragdoll"
       modes={modes}
@@ -780,11 +782,6 @@ export function Ruckus({ locale }: { locale: Locale }) {
         if (md === "online") table.setProblem(null);
         begin(md as Mode);
       }}
-      stats={
-        <Stat label={t.rounds}>
-          <b>{mineHud ? `${mineHud.wins[0]}–${mineHud.wins[1]}` : "0–0"}</b>
-        </Stat>
-      }
       mood={mood}
       quip={quip}
       profile={profile}
