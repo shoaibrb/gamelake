@@ -974,7 +974,7 @@ export function Ruckus({ locale }: { locale: Locale }) {
             );
           })()}
 
-          {status === "pick" && !tableWaiting && !menu && !(arcade && online && !livePick) && (
+          {status === "pick" && !tableWaiting && !(menu && !online) && !(arcade && online && !livePick) && (
             <div className={s.pickWrap}>
               <button type="button" className={`${s.backBtn} ${s.pickBack}`} onClick={toMenu}>
                 ‹ {t.app.menu}
