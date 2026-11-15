@@ -128,6 +128,14 @@ function clothMaterial(set: ReturnType<typeof envTex>, den: ReturnType<typeof en
     sh.uniforms.denRough = { value: d.rough ?? set.rough };
     sh.vertexShader = sh.vertexShader
       .replace("#include <common>", "#include <common>\nattribute float region;\nvarying float vCloth;\nvarying float vDenim;\nvarying float vMask;\nvarying vec3 vRest;\nattribute vec3 skinTone;\nvarying vec3 vSkinTone;")
+      .replace("#include <begin_vertex>", `#include <begin_vertex>
+        // a slightly thicker neck: the neck part of the model (below the chin, y < 1.69 in the rest pose) widened
+        // round its own axis, easing back to the true size at the chin
+        if (region > 6.5 && position.y < 1.69) {
+          float nk = 1.0 + 0.18 * (1.0 - smoothstep(1.665, 1.69, position.y));
+          transformed.x *= nk;
+          transformed.z = 0.015 + (transformed.z - 0.015) * nk;
+        }`)
       .replace("#include <uv_vertex>", `#include <uv_vertex>
         vec3 cA = abs(normal);
         vec2 cuv = cA.y > max(cA.x, cA.z) ? position.xz : (cA.x > cA.z ? position.zy : position.xy);
