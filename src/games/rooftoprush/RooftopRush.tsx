@@ -15,6 +15,9 @@ import { cleanCode, showCode, validCode } from "../shared/tableProtocol";
 import { applyAct, makeRace, RoofClient, type Act, type LiveOut, type LiveSnap } from "./live";
 import s from "./rooftoprush.module.css";
 import { roofStrings, say } from "./strings";
+import { loadProfile, recordGame } from "../shared/profile";
+import { useSponsorLogoImage } from "../shared/SponsorContext";
+import { SponsorEndBrand } from "../shared/SponsorMark";
 import type { Locale } from "@/lib/i18n";
 
 const COLORS = ["#c8f53b", "#ff6b2c", "#9b6dd6", "#1fd1c1", "#ff7aa8", "#ffd166", "#5b8def", "#ef476f"];
@@ -107,6 +110,11 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   /** Do something: at once on your screen; online it also goes to the table. */
+  // the game's sponsor (gamelake.com only): its logo goes on the spinning billboards and the end card
+  const sponsorImg = useSponsorLogoImage();
+  const sponsorRef = useRef<HTMLImageElement | null>(null);
+  sponsorRef.current = sponsorImg;
+  useEffect(() => { world.current?.setSponsor(sponsorImg); }, [sponsorImg]);
   const hudNow = useRef(false);
   const act = (a: Act) => {
     const r = race.current;
@@ -134,6 +142,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
     setOnline(false);
     world.current?.dispose();
     world.current = new World(canvas.current!, r, 0, quality(), lookOf(lk));
+    world.current.setSponsor(sponsorRef.current);
     setPhase("count");
     setCount(3);
   }, [runners, duos]);
@@ -155,6 +164,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
     meIx.current = seat;
     world.current?.dispose();
     world.current = new World(canvas.current!, r, seat, quality(), lookOf(lk));
+    world.current.setSponsor(sponsorRef.current);
     unlock();
     setOnline(true);
     setShop(false);
@@ -171,6 +181,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
       race.current = r;
       client.current = null;
       const w = new World(canvas.current, r, 0, quality(), lookOf(currentLook()));
+      w.setSponsor(sponsorRef.current);
       stage.current = w;
       world.current = w;
     }
@@ -380,6 +391,12 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
           setTimeout(() => setPhase("done"), 900);
           const won = me.place === 1 || (me.team >= 0 && r.runners.some((x) => !x.out && x.team === me.team));
           (won ? rrSfx.win : rrSfx.lose)();
+          // your profile: XP, wins, best distance (the leaderboard), Me's "Jump back in", badges and rewards.
+          // Boards by the size of the race: 2-4 runners Easy, 6 Medium, 8 Hard. Online rounds are recorded by the table.
+          if (!client.current) {
+            const n = r.runners.length, mode = n >= 8 ? "hard" : n >= 6 ? "medium" : "easy";
+            try { recordGame(loadProfile(), { won, score: Math.round(r.S(me)), difficulty: `rooftop-${mode}`, daily: null, secs: Math.round(r.t) }); } catch { /* storage off */ }
+          }
         }
       }
       raf.current = requestAnimationFrame(loop);
@@ -786,6 +803,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
             </>
           )}
           <button type="button" className={s.ghost} onClick={() => { setPick(null); setShop(true); setPhase("menu"); }}>{t.looksCoins(coinsNow)}</button>
+          <SponsorEndBrand locale={locale} />
         </div>
       )}
     </div>

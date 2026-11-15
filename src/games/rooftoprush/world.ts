@@ -431,8 +431,19 @@ function streetTex() {
 }
 /** Oil drums: barrel-sized. */
 const DRUM_R = 0.42, DRUM_H = 1.25;
-/** The billboard poster (a sponsor's artwork can replace it later). */
-function billboardTex() {
+/** The billboard poster: GameLake's own, or the game's sponsor logo on a clean white board (set by World.setSponsor). */
+function billboardTex(logo?: HTMLImageElement | null) {
+  if (logo && logo.naturalWidth > 0) {
+    return canvasTex(512, 372, (g) => {
+      const gr = g.createLinearGradient(0, 0, 0, 372);
+      gr.addColorStop(0, "#ffffff"); gr.addColorStop(1, "#e9edf3");
+      g.fillStyle = gr; g.fillRect(0, 0, 512, 372);
+      // the logo fitted inside the board with a margin, keeping its shape
+      const k = Math.min(420 / logo.naturalWidth, 280 / logo.naturalHeight);
+      const w = logo.naturalWidth * k, h = logo.naturalHeight * k;
+      g.drawImage(logo, (512 - w) / 2, (372 - h) / 2, w, h);
+    });
+  }
   return canvasTex(512, 372, (g) => {
     const gr = g.createLinearGradient(0, 0, 512, 372);
     gr.addColorStop(0, "#ff7a3d"); gr.addColorStop(0.55, "#ff3d7f"); gr.addColorStop(1, "#7a3dff");
@@ -642,6 +653,18 @@ export class World {
     });
   }
 
+  /** The game's sponsor logo (gamelake.com only): shown on the spinning billboards. */
+  sponsorLogo: HTMLImageElement | null = null;
+  setSponsor(logo: HTMLImageElement | null) {
+    if (logo === this.sponsorLogo) return;
+    this.sponsorLogo = logo;
+    const m = this.mats.billboard as THREE.MeshStandardMaterial | undefined;
+    if (!m) return; // no billboard built yet: it picks the logo up when it is
+    const old = m.map;
+    m.map = billboardTex(logo);
+    m.needsUpdate = true;
+    old?.dispose();
+  }
   mat(key: string, make: () => THREE.Material) {
     const m = this.mats[key] ?? (this.mats[key] = make());
     if (this.lite) liteMat(m, key);
@@ -1466,7 +1489,7 @@ export class World {
       this.box(door, W + 0.3, 0.14, 0.14, post, cx - 0.15, 0, 0);
       for (const t of [0.15, 0.85]) this.box(door, 0.06, -cy - H / 2, 0.06, post, x0 + t * W, (cy + H / 2) / 2, 0);
       this.box(door, W + 0.16, H + 0.16, 0.12, post, cx, cy, 0);
-      const face = this.mat("billboard", () => new THREE.MeshStandardMaterial({ map: billboardTex(), roughness: 0.55 }));
+      const face = this.mat("billboard", () => new THREE.MeshStandardMaterial({ map: billboardTex(this.sponsorLogo), roughness: 0.55 }));
       for (const fz of [0.065, -0.065]) {
         const f = new THREE.Mesh(this.geo.bface3 ?? (this.geo.bface3 = new THREE.PlaneGeometry(W, H)), face);
         f.position.set(cx, cy, fz); if (fz < 0) f.rotation.y = Math.PI; f.castShadow = true; door.add(f);
