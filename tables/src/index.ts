@@ -218,6 +218,11 @@ export class Table extends DurableObject<Env> {
 
   async fetch(req: Request): Promise<Response> {
     const url = new URL(req.url);
+    // where this table runs (the placement probe, /rt/probe): the data centre's code, from Cloudflare's trace
+    if (url.pathname === "/where") {
+      const t = await fetch("https://www.cloudflare.com/cdn-cgi/trace").then((r) => r.text()).catch(() => "");
+      return json({ colo: /colo=(\w+)/.exec(t)?.[1] ?? "?" });
+    }
     if (url.pathname === "/init" && req.method === "POST") {
       const b = (await req.json()) as { code: string; game: string; locale: Locale; size?: number; options?: unknown; invite?: boolean };
       if (!isTableGame(b.game)) return json({ error: "bad_game" }, 400);
