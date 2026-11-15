@@ -119,7 +119,7 @@ export function RewardTrack({ locale, profile, name }: { locale: Locale; profile
           {next.map((r, i) => (
             <li key={`${r.kind}-${r.id}`} className={i === 0 ? m.rwNext : undefined}>
               <span className={m.rwTrackArt}>
-                <RewardSwatch r={r} name={name} size={0.62} />
+                <RewardSwatch r={r} name={name} avatar={equippedOf(profile).avatar} size={0.62} />
               </span>
               <span>{"level" in r.unlock ? t.level(r.unlock.level) : ""}</span>
             </li>

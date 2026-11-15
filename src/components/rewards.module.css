@@ -136,17 +136,16 @@
 .favCrown {
   position: absolute;
   z-index: 4;
-  top: calc(var(--fs) * -0.36);
-  left: 50%;
-  margin-left: calc(var(--fs) * -0.2);
+  top: calc(var(--fs) * -0.26);
+  left: calc(var(--fs) * -0.2);
   font-size: calc(var(--fs) * 0.4);
   line-height: 1;
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.45));
   animation: crown 2s ease-in-out infinite;
 }
 @keyframes crown {
-  0%, 100% { transform: translateY(0) rotate(-8deg); }
-  50% { transform: translateY(-3px) rotate(6deg); }
+  0%, 100% { transform: translateY(0) rotate(-26deg); }
+  50% { transform: translateY(-3px) rotate(-14deg); }
 }
 @keyframes spin {
   to { transform: rotate(360deg); }
@@ -210,17 +209,17 @@
 }
 
 /* the avatars' own motion (src/lib/avatarArt.ts) */
-:global(.gla-blink) { animation: glaBlink 4s infinite; transform-origin: center 46%; transform-box: fill-box; }
-:global(.gla-bob) { animation: glaBob 2.4s ease-in-out infinite; }
-:global(.gla-squish) { animation: glaSquish 1.8s ease-in-out infinite; transform-origin: 50% 92%; }
-:global(.gla-ant) { animation: glaAnt 1s steps(2) infinite; }
-:global(.gla-float) { animation: glaFloat 3s ease-in-out infinite; }
-:global(.gla-wig) { animation: glaWig 1.4s ease-in-out infinite; transform-origin: 50% 0; transform-box: fill-box; }
-:global(.gla-wig2) { animation: glaWig 1.4s ease-in-out -0.7s infinite; transform-origin: 50% 0; transform-box: fill-box; }
-:global(.gla-glint) { animation: glaGlint 3s ease-in-out infinite; }
-:global(.gla-puff) { animation: glaPuff 2.6s ease-out infinite; transform-origin: center; transform-box: fill-box; }
-:global(.gla-ear) { animation: glaEar 3.5s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
-:global(.gla-look) { animation: glaLook 5s ease-in-out infinite; }
+.favArt :global(.gla-blink) { animation: glaBlink 4s infinite; transform-origin: center 46%; transform-box: fill-box; }
+.favArt :global(.gla-bob) { animation: glaBob 2.4s ease-in-out infinite; }
+.favArt :global(.gla-squish) { animation: glaSquish 1.8s ease-in-out infinite; transform-origin: 50% 92%; }
+.favArt :global(.gla-ant) { animation: glaAnt 1s steps(2) infinite; }
+.favArt :global(.gla-float) { animation: glaFloat 3s ease-in-out infinite; }
+.favArt :global(.gla-wig) { animation: glaWig 1.4s ease-in-out infinite; transform-origin: 50% 0; transform-box: fill-box; }
+.favArt :global(.gla-wig2) { animation: glaWig 1.4s ease-in-out -0.7s infinite; transform-origin: 50% 0; transform-box: fill-box; }
+.favArt :global(.gla-glint) { animation: glaGlint 3s ease-in-out infinite; }
+.favArt :global(.gla-puff) { animation: glaPuff 2.6s ease-out infinite; transform-origin: center; transform-box: fill-box; }
+.favArt :global(.gla-ear) { animation: glaEar 3.5s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+.favArt :global(.gla-look) { animation: glaLook 5s ease-in-out infinite; }
 @keyframes glaBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
 @keyframes glaBob { 50% { transform: translateY(-2.5px); } }
 @keyframes glaSquish { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.06, 0.92); } }
@@ -696,4 +695,15 @@
 .bigArt .rwBall {
   width: 110px !important;
   height: 110px !important;
+}
+
+@media (max-width: 420px) {
+  .rwBtn {
+    gap: 5px;
+    padding: 0 10px 0 8px;
+    font-size: 13px;
+  }
+  .rwGift {
+    font-size: 18px;
+  }
 }
