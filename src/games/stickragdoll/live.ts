@@ -180,7 +180,7 @@ export type FSnap = {
   wp: [WeaponKind, number] | null; sp: [string, number, number] | null; cb: number; cbd: number; cbt: number; ml: number; flip: number; g: 0 | 1;
 };
 export type LiveSnap = {
-  k: "s"; ph: LiveMatch["ph"]; /** ms left to pick */ left: number; picks: number[]; stage: LiveStage; weapons: boolean;
+  k: "s"; /** which match (a rematch is a new one) */ id?: string; ph: LiveMatch["ph"]; /** ms left to pick */ left: number; picks: number[]; stage: LiveStage; weapons: boolean;
   g?: {
     ph: Game["phase"]; pt: number; tm: number; rd: number; bn: Game["banner"]; win: number; rw: number; zp: number; sh: number; sl: number;
     f: FSnap[]; it: Item[]; hats: Game["hats"]; bolts: Game["bolts"]; orbs: Game["orbs"]; wl: [string, string]; time: number;
@@ -194,7 +194,7 @@ export function liveSnap(m: LiveMatch, now: number): LiveSnap {
   const r = RT.get(m.id);
   // both seats are sent the same moment: build it once, or the second seat would get no effects or sounds
   if (r && r.snapAt === now && r.snap) return r.snap;
-  const out: LiveSnap = { k: "s", ph: m.ph, left: Math.max(0, m.until - now), picks: m.picks, stage: m.stage, weapons: m.weapons, fx: [], ev: [] };
+  const out: LiveSnap = { k: "s", id: m.id, ph: m.ph, left: Math.max(0, m.until - now), picks: m.picks, stage: m.stage, weapons: m.weapons, fx: [], ev: [] };
   const g = r?.g;
   if (!r || !g) return out;
   out.fx = r.fx.map((e) => ({ ...e, x: q(e.x), y: q(e.y), vx: q(e.vx), vy: q(e.vy) }));
@@ -240,11 +240,17 @@ export class RuckusLiveClient {
   private hist: { t: number; v: number }[] = [];
   private off = 0;
   private serverX = [0, 0];
+  /** The match this screen shows (from the first snapshot); a snapshot of another match means a new one began. */
+  id: string | null = null;
   constructor(me: number) {
     this.me = me;
   }
   onMsg(d: LiveSnap) {
     if (!d || d.k !== "s") return;
+    if (d.id) {
+      if (this.id && d.id !== this.id) return;
+      this.id = d.id;
+    }
     this.snap = d;
     // how long my presses take to come back: the first snapshot carrying a button state I sent
     if (d.in && this.pending.length) {

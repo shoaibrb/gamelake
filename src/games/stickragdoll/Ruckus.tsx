@@ -305,9 +305,25 @@ export function Ruckus({ locale }: { locale: Locale }) {
       setTimeout(() => say("happy", o.hopSits), 80);
     },
     onLive: (d) => {
-      const lc = g.current.live;
+      const sn0 = d as LiveSnap;
+      const gg = g.current;
+      // follow the table itself: a snapshot of a match this screen isn't showing (a rematch whose notice is
+      // late or was missed) starts showing that match
+      if (gg.mode === "online" && sn0?.k === "s" && sn0.id && (!gg.live || (gg.live.id && gg.live.id !== sn0.id))) {
+        const vw = viewRef.current;
+        if (vw && vw.status === "playing") {
+          gg.liveRound = vw.round;
+          gg.live = new RuckusLiveClient(vw.you === 1 ? 1 : 0);
+          gg.demo = null;
+          gg.cam = newCam();
+          setOnlineEnd(null);
+          setStatus("pick");
+          setLivePick(sn0.ph === "pick" ? { left: Math.ceil(sn0.left / 1000), mine: -1, theirs: false } : null);
+        }
+      }
+      const lc = gg.live;
       if (!lc) return;
-      lc.onMsg(d as LiveSnap);
+      lc.onMsg(sn0);
       const sn = lc.snap;
       if (sn && sn.ph === "pick") setLivePick((cur) => ({ left: Math.ceil(sn.left / 1000), mine: cur?.mine ?? -1, theirs: sn.picks[1 - lc.me] >= 0 }));
       else if (sn && sn.ph !== "pick" && g.current.status === "pick") {
@@ -333,6 +349,8 @@ export function Ruckus({ locale }: { locale: Locale }) {
     narrate: false,
   });
   const view = round.view;
+  const viewRef = useRef(view);
+  viewRef.current = view;
   useEffect(() => {
     if (!online || !view || view.status !== "playing" || view.round === g.current.liveRound) return;
     const gg = g.current;
@@ -667,6 +685,8 @@ export function Ruckus({ locale }: { locale: Locale }) {
       last = now;
       let game = gg.game;
       const lc = gg.live;
+      // online, the screen only ever shows the table's fight: never the menu's demo or an old fight against the computer
+      if (gg.mode === "online" && !lc?.g) return;
       if (gg.mode === "online" && lc?.g) {
         // online: the table runs the fight; this screen shows it and sends my buttons
         game = lc.g;
@@ -831,7 +851,16 @@ export function Ruckus({ locale }: { locale: Locale }) {
                   <div className={s.chiRow}>
                     <span className={s.chiLabel}>{t.chi}</span>
                     {[0, 1, 2].map((k) => (
-                      <span key={k} className={mineHud.chi[i] >= (k + 1) * 100 ? `${s.chi} ${s.chiFull}` : s.chi}>
+                      <span
+                        key={k}
+                        className={[
+                          s.chi,
+                          // a full bar only glows once the special can be used (Samon's snack needs two)
+                          mineHud.chi[i] >= (k + 1) * 100 && mineHud.chi[i] >= mineHud.cost[i] ? s.chiFull : "",
+                          // a special that costs more than one bar: its bars are marked as one
+                          mineHud.cost[i] > 100 && k < mineHud.cost[i] / 100 && mineHud.chi[i] < mineHud.cost[i] ? s.chiNeed : "",
+                        ].join(" ")}
+                      >
                         <span style={{ width: `${Math.max(0, Math.min(1, mineHud.chi[i] / 100 - k)) * 100}%`, [i === 0 ? "left" : "right"]: 0 }} />
                       </span>
                     ))}
