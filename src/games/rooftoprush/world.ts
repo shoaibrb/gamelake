@@ -1728,7 +1728,10 @@ export class World {
     this.camY += (p0.y - this.camY) * ease(4);
     // a turn pressed before the corner: the camera starts swinging that way at once, so the press shows
     const fsec = c.sections[follow.sec];
-    const preTurn = follow.turned && fsec.turn && follow.fall <= 0 && follow.hold <= 0 ? (fsec.turn === "R" ? -0.3 : 0.3) : 0;
+    // it leans further into the turn the closer you get to the swing point, so the view is already going round
+    const toSwing = fsec.turn ? W_turnAt(this.race, follow, fsec) - follow.d : 99;
+    const preK = 0.3 + 0.35 * Math.max(0, Math.min(1, 1 - toSwing / 8));
+    const preTurn = follow.turned && fsec.turn && follow.fall <= 0 && follow.hold <= 0 ? (fsec.turn === "R" ? -preK : preK) : 0;
     let dy = p.yaw + preTurn - this.camYaw;
     while (dy > Math.PI) dy -= Math.PI * 2;
     while (dy < -Math.PI) dy += Math.PI * 2;
@@ -2109,6 +2112,7 @@ export class World {
   }
 }
 
+const W_turnAt = (race: Race, r: Runner, s: Section) => race.turnAt(r, s);
 /** Where a runner is drawn: falling ones stay where they fell until they climb back up. */
 export function drawPos(race: Race, r: Runner) {
   if (r.fall > 0 && r.fallFrom && 2.0 - r.fall < 1.0) return race.course.pos(r.fallFrom.sec, r.fallFrom.d, r.fallFrom.x);
