@@ -39,7 +39,9 @@ export type VariantId =
   | "wordsearch-christmas"
   | "xmasquiz-movies"
   | "xmasquiz-riddles"
-  | "xmasquiz-emoji";
+  | "xmasquiz-emoji"
+  | "bingo-christmas"
+  | "bingo-caller";
 
 export type Variant = {
   id: VariantId;
@@ -1886,6 +1888,142 @@ export const variants: Variant[] = [
       pl: {
         title: "Świąteczny quiz emoji: zgadnij tytuł",
         description: "Świąteczny quiz emoji z odpowiedziami: zgadnij film lub piosenkę po emoji. Za darmo solo, z rodziną albo online.",
+      },
+    },
+  },
+  {
+    id: "bingo-christmas",
+    parent: "bingo",
+    name: {
+      en: "Christmas Bingo",
+      es: "Bingo de Navidad",
+      pt: "Bingo de Natal",
+      tr: "Yılbaşı Tombalası",
+      fr: "Loto de Noël",
+      de: "Weihnachtsbingo",
+      it: "Tombola di Natale",
+      pl: "Bingo świąteczne",
+    },
+    slug: {
+      en: "christmas-bingo",
+      es: "bingo-de-navidad",
+      pt: "bingo-de-natal",
+      tr: "yilbasi-tombalasi",
+      fr: "loto-de-noel",
+      de: "weihnachtsbingo",
+      it: "tombola-di-natale",
+      pl: "bingo-swiateczne",
+    },
+    blurb: {
+      en: "Bingo in Christmas colours: play online with family, or call a game at home with printable Christmas bingo cards.",
+      es: "Bingo con colores navideños: juega online en familia o canta una partida en casa con cartones navideños para imprimir.",
+      pt: "Bingo com cores de Natal: jogue online em família ou faça o sorteio em casa com cartelas de Natal para imprimir.",
+      tr: "Yılbaşı renklerinde tombala: aileyle çevrimiçi oyna ya da evde yazdırılabilir kartlarla torbayı çek.",
+      fr: "Le loto aux couleurs de Noël : en ligne en famille, ou un tirage à la maison avec des cartons de Noël à imprimer.",
+      de: "Bingo in Weihnachtsfarben: online mit der Familie oder zu Hause mit Weihnachtsbingo-Karten zum Ausdrucken.",
+      it: "La tombola con i colori del Natale: online con la famiglia o con il tabellone in casa e le cartelle da stampare.",
+      pl: "Bingo w świątecznych kolorach: online z rodziną albo losowanie w domu z kartami do druku.",
+    },
+    seo: {
+      en: {
+        title: "Christmas Bingo: Free Online and Printable",
+        description: "Free Christmas bingo: play online with family or friends, or call a game at home with printable Christmas bingo cards. 75 or 90 balls, no sign-up.",
+      },
+      es: {
+        title: "Bingo de Navidad: online y para imprimir",
+        description: "Bingo navideño gratis: juega online con la familia o canta en casa con cartones de Navidad para imprimir. 90 o 75 bolas, sin registro.",
+      },
+      pt: {
+        title: "Bingo de Natal: online e para imprimir",
+        description: "Bingo de Natal grátis: jogue online com a família ou faça o sorteio em casa com cartelas de Natal para imprimir. 75 ou 90 bolas, sem cadastro.",
+      },
+      tr: {
+        title: "Yılbaşı Tombalası: online ve yazdırılabilir",
+        description: "Ücretsiz yılbaşı tombalası: aileyle çevrimiçi oyna ya da evde torbayı çekip tombala kartlarını yazdır. 90 top, üyelik yok.",
+      },
+      fr: {
+        title: "Loto de Noël : en ligne et à imprimer",
+        description: "Loto de Noël gratuit : jouez en ligne en famille ou faites le tirage à la maison avec des cartons de Noël à imprimer. 90 ou 75 boules.",
+      },
+      de: {
+        title: "Weihnachtsbingo: online und zum Ausdrucken",
+        description: "Kostenloses Weihnachtsbingo: online mit Familie und Freunden spielen oder zu Hause mit Weihnachtsbingo-Karten zum Ausdrucken ziehen.",
+      },
+      it: {
+        title: "Tombola di Natale online e da stampare",
+        description: "Tombola di Natale gratis: gioca online con la famiglia o fai il tabellone in casa con le cartelle da stampare. 90 numeri, senza registrazione.",
+      },
+      pl: {
+        title: "Bingo świąteczne online i do druku",
+        description: "Darmowe bingo świąteczne: graj online z rodziną albo losuj w domu i wydrukuj świąteczne karty do bingo. 90 lub 75 kul, bez rejestracji.",
+      },
+    },
+  },
+  {
+    id: "bingo-caller",
+    parent: "bingo",
+    name: {
+      en: "Bingo Caller",
+      es: "Cantor de bingo",
+      pt: "Sorteador de bingo",
+      tr: "Tombala Torbası",
+      fr: "Tirage du loto",
+      de: "Bingo-Ziehung",
+      it: "Tabellone tombola",
+      pl: "Losowanie bingo",
+    },
+    slug: {
+      en: "bingo-caller",
+      es: "cantor-de-bingo",
+      pt: "sorteador-de-bingo",
+      tr: "tombala-torbasi",
+      fr: "tirage-loto",
+      de: "bingo-ziehung",
+      it: "tabellone-tombola",
+      pl: "losowanie-bingo",
+    },
+    blurb: {
+      en: "Draw the balls, show the board on a TV, read the numbers aloud and print cards for a game at home.",
+      es: "Saca las bolas, muestra el tablero en la tele, lee los números en voz alta e imprime cartones.",
+      pt: "Sorteie as bolas, mostre o painel na TV, leia os números em voz alta e imprima cartelas.",
+      tr: "Topları çek, tabloyu TV'de göster, sayıları sesli okut ve kartları yazdır.",
+      fr: "Tirez les boules, affichez le tableau sur la télé, lisez les numéros et imprimez des cartons.",
+      de: "Kugeln ziehen, Tafel auf dem Fernseher zeigen, Zahlen vorlesen und Karten drucken.",
+      it: "Estrai i numeri, mostra il tabellone sulla TV, leggili ad alta voce e stampa le cartelle.",
+      pl: "Losuj kule, pokaż tablicę na telewizorze, czytaj liczby na głos i drukuj karty.",
+    },
+    seo: {
+      en: {
+        title: "Bingo Caller: Free Online Number Generator",
+        description: "Free online bingo caller: draw 75 or 90 balls, show every number on a board, read calls aloud and print bingo cards. For family, class and parties.",
+      },
+      es: {
+        title: "Cantor de bingo online gratis",
+        description: "Cantor de bingo gratis: saca 90 o 75 bolas, muestra cada número en el tablero, léelos en voz alta e imprime cartones. Para casa, clase y fiestas.",
+      },
+      pt: {
+        title: "Sorteador de bingo online grátis",
+        description: "Sorteador de bingo grátis: sorteie 75 ou 90 bolas, veja os números no painel, ouça em voz alta e imprima cartelas. Para casa, escola e festas.",
+      },
+      tr: {
+        title: "Tombala torbası: online sayı çekme",
+        description: "Ücretsiz online tombala torbası: 90 top çek, her sayıyı tabloda göster, sesli okut ve kart yazdır. Ev, sınıf ve yılbaşı partileri için.",
+      },
+      fr: {
+        title: "Tirage du loto en ligne gratuit",
+        description: "Tirage de loto gratuit : tirez 90 ou 75 boules, affichez chaque numéro sur le tableau, faites-les lire et imprimez des cartons. Pour la famille.",
+      },
+      de: {
+        title: "Bingo-Ziehung online: Zahlen ziehen",
+        description: "Kostenlose Bingo-Ziehung: 90 oder 75 Kugeln ziehen, jede Zahl auf der Tafel zeigen, vorlesen lassen und Karten drucken. Für Familie und Schule.",
+      },
+      it: {
+        title: "Tabellone tombola online gratis",
+        description: "Tabellone della tombola gratis: estrai i 90 numeri, vedili sul tabellone, falli leggere ad alta voce e stampa le cartelle. Per Natale in famiglia.",
+      },
+      pl: {
+        title: "Losowanie bingo online za darmo",
+        description: "Darmowe losowanie bingo: losuj 90 lub 75 kul, pokaż każdą liczbę na tablicy, czytaj je na głos i drukuj karty. Dla rodziny, klasy i imprez.",
       },
     },
   },

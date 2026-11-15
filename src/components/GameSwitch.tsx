@@ -77,6 +77,7 @@ const WordLadder = dynamic(() => import("@/games/wordladder/WordLadder").then((m
 const RiverCrossing = dynamic(() => import("@/games/rivercrossing/RiverCrossing").then((m) => m.RiverCrossing));
 const Hangman = dynamic(() => import("@/games/hangman/Hangman").then((m) => m.Hangman));
 const Memory = dynamic(() => import("@/games/memory/Memory").then((m) => m.Memory));
+const Bingo = dynamic(() => import("@/games/bingo/Bingo").then((m) => m.Bingo));
 const XmasQuiz = dynamic(() => import("@/games/xmasquiz/XmasQuiz").then((m) => m.XmasQuiz));
 const ThisOrThat = dynamic(() => import("@/games/thisorthat/ThisOrThat").then((m) => m.ThisOrThat));
 const DrawTogether = dynamic(() => import("@/games/drawtogether/DrawTogether").then((m) => m.DrawTogether));
@@ -197,6 +198,8 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <DrawTogether locale={locale} />
       ) : id === "hopsketch" ? (
         <Hopsketch locale={locale} />
+      ) : id === "bingo" ? (
+        <Bingo locale={locale} xmas={v === "bingo-christmas"} startCaller={v === "bingo-caller"} />
       ) : id === "xmasquiz" ? (
         <XmasQuiz locale={locale} pack={v === "xmasquiz-movies" ? "movies" : v === "xmasquiz-riddles" ? "riddles" : v === "xmasquiz-emoji" ? "emoji" : undefined} />
       ) : id === "shutthebox" ? (

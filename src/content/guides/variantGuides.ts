@@ -8,6 +8,40 @@ import type { Guide } from "./types";
  */
 export const variantGuides: Record<Locale, Record<string, Guide>> = {
   en: {
+    "bingo-christmas": {
+      intro:
+        "Christmas bingo, free: play online with family wherever they are, play Hops and his friends, or open the Caller to run a Christmas bingo game at home with printable cards. Pick 75-ball (US) or 90-ball (UK) bingo, dab the numbers and shout first for each prize.",
+      howTo: [
+        "Pick 75 or 90 balls and how fast the balls come.",
+        "Dab the numbers on your card as they're called, then claim each prize first: a line, then the full card (90 balls: one line, two lines, full house).",
+        "For a game round the table, choose Caller, print six Christmas cards and show the board on the TV.",
+      ],
+      tips: [
+        "Have the youngest player press Next ball in Caller mode: it's their favourite job.",
+        "Small prizes for each line keep everyone playing until the full house.",
+      ],
+      faq: [
+        ["How do you play Christmas bingo?", "Like normal bingo: each player has a card, numbers are drawn one by one, and the first to complete a line or the full card wins that prize. Here it's in Christmas colours, online or at home."],
+        ["Can I print Christmas bingo cards?", "Yes. In Caller mode, tap Print 6 cards for a sheet of fresh cards, and call the game from your phone, tablet or TV."],
+      ],
+    },
+    "bingo-caller": {
+      intro:
+        "A free online bingo caller: draw the balls one by one, see every number called on a board, have each call read aloud and print cards for the players. Works for 75-ball (US) and 90-ball (UK, tombola, loto) bingo, on a phone, tablet, laptop or TV.",
+      howTo: [
+        "Pick 75 or 90 balls.",
+        "Tap Next ball for each call, or switch on Auto call and choose the speed.",
+        "Check a winner's card against the board, where every called number is lit. New game resets the balls.",
+      ],
+      tips: [
+        "Cast the screen to a TV so everyone sees the board.",
+        "Turn on Read aloud and let the caller play along too.",
+      ],
+      faq: [
+        ["What is a bingo caller?", "The person (or tool) that draws the numbers and announces them. This one draws them at random, shows the board and reads every call aloud."],
+        ["Can I print bingo cards for free?", "Yes. Tap Print 6 cards for a printable sheet; print it again for more, each card is different."],
+      ],
+    },
     "wordsearch-christmas": {
       intro:
         "A free Christmas word search to play online: find Christmas words like Santa, sleigh, reindeer, tinsel and mince pie hidden across, down and diagonally. Four Christmas word lists (Christmas, winter wonderland, Christmas food and Santa's workshop), three sizes from Easy to Hard and a new grid every game, so there's nothing to print.",
@@ -220,6 +254,40 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   es: {
+    "bingo-christmas": {
+      intro:
+        "Bingo de Navidad gratis: juega online con la familia esté donde esté, contra Hops y sus amigos, o abre Cantar para un bingo navideño en casa con cartones para imprimir. Elige 90 o 75 bolas, marca los números y canta primero cada premio.",
+      howTo: [
+        "Elige 90 o 75 bolas y la velocidad.",
+        "Marca los números según salen y canta primero cada premio: línea, doble línea y bingo.",
+        "Para jugar en la mesa, elige Cantar, imprime seis cartones navideños y muestra el tablero en la tele.",
+      ],
+      tips: [
+        "Deja que el más pequeño pulse Siguiente bola: le encanta.",
+        "Pequeños premios por línea mantienen a todos jugando hasta el bingo.",
+      ],
+      faq: [
+        ["¿Cómo se juega al bingo de Navidad?", "Como el bingo de siempre: cada uno con su cartón, se sacan bolas y gana quien completa primero línea o cartón. Aquí con colores navideños, online o en casa."],
+        ["¿Puedo imprimir cartones de bingo navideños?", "Sí. En Cantar, toca Imprimir 6 cartones y canta la partida desde el móvil, la tableta o la tele."],
+      ],
+    },
+    "bingo-caller": {
+      intro:
+        "Cantor de bingo online gratis: saca las bolas una a una, ve todos los números en el tablero, escucha cada número en voz alta e imprime cartones. Sirve para bingo de 90 bolas (el de España) y de 75 bolas, en móvil, tableta, portátil o tele.",
+      howTo: [
+        "Elige 90 o 75 bolas.",
+        "Toca Siguiente bola en cada número o activa Automático y la velocidad.",
+        "Comprueba el cartón ganador con el tablero, donde se iluminan los números que han salido. Nueva partida reinicia las bolas.",
+      ],
+      tips: [
+        "Proyecta la pantalla en la tele para que todos vean el tablero.",
+        "Activa Leer en voz alta y así el cantor también juega.",
+      ],
+      faq: [
+        ["¿Qué es un cantor de bingo?", "Quien saca y anuncia los números. Este los saca al azar, los muestra en el tablero y los lee en voz alta."],
+        ["¿Puedo imprimir cartones gratis?", "Sí. Toca Imprimir 6 cartones; repítelo para más, cada cartón es distinto."],
+      ],
+    },
     "wordsearch-christmas": {
       intro:
         "Una sopa de letras de Navidad gratis para jugar online: encuentra palabras navideñas como belén, reno, villancico, turrón y espumillón en horizontal, vertical y diagonal. Cuatro listas (Navidad, invierno, comida navideña y taller de juguetes), tres tamaños de Fácil a Difícil y un tablero nuevo en cada partida, sin imprimir nada.",
@@ -432,6 +500,40 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   pt: {
+    "bingo-christmas": {
+      intro:
+        "Bingo de Natal grátis: jogue online com a família onde ela estiver, contra o Hops e os amigos dele, ou abra o Sorteador para um bingo de Natal em casa com cartelas para imprimir. Escolha 75 ou 90 bolas, marque os números e grite primeiro cada prêmio.",
+      howTo: [
+        "Escolha 75 ou 90 bolas e a velocidade.",
+        "Marque os números conforme saem e grite primeiro cada prêmio: linha e depois cartela cheia.",
+        "Para jogar à mesa, escolha Cantar, imprima seis cartelas de Natal e mostre o painel na TV.",
+      ],
+      tips: [
+        "Deixe o mais novo apertar Próxima bola: é a tarefa favorita dele.",
+        "Prêmios pequenos por linha mantêm todos no jogo até a cartela cheia.",
+      ],
+      faq: [
+        ["Como jogar bingo de Natal?", "Como o bingo de sempre: cada um com sua cartela, as bolas saem uma a uma e vence quem completar primeiro a linha ou a cartela. Aqui com cores de Natal, online ou em casa."],
+        ["Posso imprimir cartelas de bingo de Natal?", "Sim. No modo Cantar, toque em Imprimir 6 cartelas e conduza o jogo pelo celular, tablet ou TV."],
+      ],
+    },
+    "bingo-caller": {
+      intro:
+        "Sorteador de bingo online grátis: sorteie as bolas uma a uma, veja todos os números no painel, ouça cada número em voz alta e imprima cartelas. Serve para bingo de 75 bolas (o do Brasil) e de 90 bolas, no celular, tablet, notebook ou TV.",
+      howTo: [
+        "Escolha 75 ou 90 bolas.",
+        "Toque em Próxima bola a cada número ou ligue o Automático e a velocidade.",
+        "Confira a cartela vencedora no painel, onde os números sorteados ficam acesos. Novo jogo recomeça.",
+      ],
+      tips: [
+        "Espelhe a tela na TV para todos verem o painel.",
+        "Ligue Ler em voz alta para quem sorteia jogar também.",
+      ],
+      faq: [
+        ["O que é um sorteador de bingo?", "É quem (ou o que) sorteia e anuncia os números. Este sorteia ao acaso, mostra o painel e lê cada número em voz alta."],
+        ["Posso imprimir cartelas grátis?", "Sim. Toque em Imprimir 6 cartelas; repita para mais, cada cartela é diferente."],
+      ],
+    },
     "wordsearch-christmas": {
       intro:
         "Um caça-palavras de Natal grátis para jogar online: ache palavras de Natal como rena, presépio, panetone, guirlanda e rabanada na horizontal, na vertical e na diagonal. Quatro listas (Natal, inverno, ceia de Natal e oficina do Noel), três tamanhos do Fácil ao Difícil e uma grade nova a cada jogo, sem precisar imprimir.",
@@ -644,6 +746,40 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   tr: {
+    "bingo-christmas": {
+      intro:
+        "Ücretsiz yılbaşı tombalası: ailenle nerede olursanız olun çevrimiçi oyna, Hops ve arkadaşlarına karşı oyna ya da Torba'yı açıp evde yazdırılabilir kartlarla yılbaşı tombalası çek. 90 ya da 75 top seç, sayıları işaretle ve her ödülü ilk sen bağır.",
+      howTo: [
+        "90 ya da 75 top ve hızı seç.",
+        "Çekilen sayıları işaretle, her ödülü ilk sen al: 1. çinko, 2. çinko ve tombala.",
+        "Sofrada oynamak için Torba'yı seç, altı kart yazdır ve tabloyu TV'de göster.",
+      ],
+      tips: [
+        "Torbayı en küçüğe çektir: en sevdiği iş olur.",
+        "Her çinkoya küçük bir hediye herkesi tombalaya kadar oyunda tutar.",
+      ],
+      faq: [
+        ["Yılbaşı tombalası nasıl oynanır?", "Her oyuncunun bir kartı olur, torbadan sayılar tek tek çekilir; bir sırayı ilk tamamlayan çinko, tüm kartı ilk dolduran tombala yapar."],
+        ["Tombala kartı yazdırabilir miyim?", "Evet. Torba modunda 6 kart yazdır'a dokun ve oyunu telefondan, tabletten ya da TV'den çek."],
+      ],
+    },
+    "bingo-caller": {
+      intro:
+        "Ücretsiz online tombala torbası: topları tek tek çek, çıkan her sayıyı tabloda gör, sayıları sesli okut ve kartları yazdır. 90 toplu tombala ve 75 toplu bingo için; telefonda, tablette, bilgisayarda ya da TV'de.",
+      howTo: [
+        "90 ya da 75 top seç.",
+        "Her sayı için Sonraki top'a dokun ya da Otomatik çek'i aç ve hızı seç.",
+        "Kazanan kartı, çekilen sayıların yandığı tabloyla kontrol et. Yeni oyun torbayı sıfırlar.",
+      ],
+      tips: [
+        "Ekranı TV'ye yansıt, herkes tabloyu görsün.",
+        "Sesli oku'yu aç, torbayı çeken de oynasın.",
+      ],
+      faq: [
+        ["Tombala torbası ne işe yarar?", "Sayıları rastgele çeker, tabloda gösterir ve sesli okur; evde, ofiste ya da sınıfta tombala için."],
+        ["Kart yazdırmak ücretsiz mi?", "Evet. 6 kart yazdır'a dokun; daha fazlası için tekrarla, her kart farklıdır."],
+      ],
+    },
     "wordsearch-christmas": {
       intro:
         "Çevrimiçi oynanan ücretsiz yılbaşı kelime avı: Noel Baba, kızak, geyik, kestane ve hediye gibi kelimeleri yatay, dikey ve çapraz bul. Dört liste (yılbaşı, kış, yılbaşı sofrası ve oyuncak atölyesi), Kolay'dan Zor'a üç boyut ve her oyunda yeni bir tablo; yazdırmaya gerek yok.",
@@ -856,6 +992,40 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   fr: {
+    "bingo-christmas": {
+      intro:
+        "Loto de Noël gratuit : jouez en ligne en famille où que vous soyez, contre Hops et ses amis, ou ouvrez le Tirage pour un loto de Noël à la maison avec des cartons à imprimer. Choisissez 90 ou 75 boules, marquez les numéros et criez le premier à chaque gain.",
+      howTo: [
+        "Choisissez 90 ou 75 boules et la vitesse.",
+        "Marquez les numéros tirés et criez le premier chaque gain : quine, double quine, carton plein.",
+        "Pour jouer à table, choisissez Tirage, imprimez six cartons de Noël et affichez le tableau sur la télé.",
+      ],
+      tips: [
+        "Laissez le plus jeune toucher Boule suivante : c'est son rôle préféré.",
+        "De petits lots pour chaque quine gardent tout le monde en jeu jusqu'au carton plein.",
+      ],
+      faq: [
+        ["Comment jouer au loto de Noël ?", "Comme un loto classique : chacun son carton, on tire les boules une à une et le premier à faire une quine ou carton plein gagne. Ici aux couleurs de Noël, en ligne ou à la maison."],
+        ["Peut-on imprimer des cartons de loto de Noël ?", "Oui. En mode Tirage, touchez Imprimer 6 cartons et animez la partie depuis le téléphone, la tablette ou la télé."],
+      ],
+    },
+    "bingo-caller": {
+      intro:
+        "Tirage de loto en ligne gratuit : tirez les boules une à une, voyez tous les numéros sortis sur le tableau, faites lire chaque numéro à voix haute et imprimez des cartons. Pour le loto à 90 boules et le bingo à 75, sur téléphone, tablette, ordinateur ou télé.",
+      howTo: [
+        "Choisissez 90 ou 75 boules.",
+        "Touchez Boule suivante à chaque tirage, ou activez Tirage auto et la vitesse.",
+        "Vérifiez le carton gagnant sur le tableau où les numéros sortis sont allumés. Nouvelle partie remet les boules.",
+      ],
+      tips: [
+        "Affichez l'écran sur la télé pour que tous voient le tableau.",
+        "Activez Lire à voix haute pour que l'animateur joue aussi.",
+      ],
+      faq: [
+        ["À quoi sert un tirage de loto en ligne ?", "Il tire les numéros au hasard, les affiche sur un tableau et les annonce à voix haute, pour un loto en famille, en classe ou en association."],
+        ["Les cartons sont-ils gratuits ?", "Oui. Touchez Imprimer 6 cartons ; recommencez pour en avoir plus, chaque carton est différent."],
+      ],
+    },
     "wordsearch-christmas": {
       intro:
         "Des mots mêlés de Noël gratuits en ligne : trouvez des mots de Noël comme traîneau, renne, bûche, guirlande et réveillon cachés à l'horizontale, à la verticale et en diagonale. Quatre listes (Noël, hiver, repas de Noël et atelier du Père Noël), trois tailles de Facile à Difficile et une nouvelle grille à chaque partie, sans rien imprimer.",
@@ -1068,6 +1238,40 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   de: {
+    "bingo-christmas": {
+      intro:
+        "Weihnachtsbingo kostenlos: online mit der Familie spielen, egal wo sie ist, gegen Hops und seine Freunde antreten oder die Ziehung für ein Weihnachtsbingo zu Hause öffnen und Karten ausdrucken. Wähl 90 oder 75 Kugeln, markiere die Zahlen und ruf bei jedem Gewinn als Erster.",
+      howTo: [
+        "Wähle 90 oder 75 Kugeln und das Tempo.",
+        "Markiere die gezogenen Zahlen und hol dir jeden Gewinn zuerst: eine Reihe, zwei Reihen, volle Karte.",
+        "Für den Familientisch wähle Ziehen, druck sechs Weihnachtskarten und zeig die Tafel auf dem Fernseher.",
+      ],
+      tips: [
+        "Lass das jüngste Kind auf Nächste Kugel tippen: Das macht es am liebsten.",
+        "Kleine Preise für jede Reihe halten alle bis zur vollen Karte im Spiel.",
+      ],
+      faq: [
+        ["Wie spielt man Weihnachtsbingo?", "Wie normales Bingo: Jeder hat eine Karte, die Kugeln werden einzeln gezogen, und wer zuerst eine Reihe oder die volle Karte hat, gewinnt. Hier in Weihnachtsfarben, online oder zu Hause."],
+        ["Kann ich Weihnachtsbingo-Karten ausdrucken?", "Ja. Tippe im Modus Ziehen auf 6 Karten drucken und leite das Spiel am Handy, Tablet oder Fernseher."],
+      ],
+    },
+    "bingo-caller": {
+      intro:
+        "Kostenlose Bingo-Ziehung online: Kugeln einzeln ziehen, alle gezogenen Zahlen auf einer Tafel sehen, jede Zahl vorlesen lassen und Karten ausdrucken. Für Bingo mit 90 und 75 Kugeln, auf Handy, Tablet, Laptop oder Fernseher.",
+      howTo: [
+        "Wähle 90 oder 75 Kugeln.",
+        "Tippe für jede Zahl auf Nächste Kugel oder schalte Automatisch und das Tempo ein.",
+        "Prüfe die Gewinnerkarte an der Tafel, auf der alle gezogenen Zahlen leuchten. Neues Spiel setzt alles zurück.",
+      ],
+      tips: [
+        "Spiegle den Bildschirm auf den Fernseher, damit alle die Tafel sehen.",
+        "Schalte Vorlesen ein, dann spielt auch, wer zieht, mit.",
+      ],
+      faq: [
+        ["Was macht eine Bingo-Ziehung?", "Sie zieht die Zahlen zufällig, zeigt sie auf einer Tafel und liest sie vor, für Bingo zu Hause, in der Schule oder im Verein."],
+        ["Sind die Karten kostenlos?", "Ja. Tippe auf 6 Karten drucken; für mehr einfach wiederholen, jede Karte ist anders."],
+      ],
+    },
     "wordsearch-christmas": {
       intro:
         "Ein kostenloses Weihnachts-Suchsel zum Spielen online: Finde Weihnachtswörter wie Christkind, Schlitten, Lametta, Lebkuchen und Stollen waagerecht, senkrecht und diagonal. Vier Wortlisten (Weihnachten, Winter, Weihnachtsessen und Wichtelwerkstatt), drei Größen von Leicht bis Schwer und in jedem Spiel ein neues Gitter, ganz ohne Ausdrucken.",
@@ -1280,6 +1484,40 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   it: {
+    "bingo-christmas": {
+      intro:
+        "Tombola di Natale gratis: gioca online con la famiglia ovunque sia, contro Hops e i suoi amici, oppure apri il Tabellone per la tombola di Natale in casa con le cartelle da stampare. Scegli 90 o 75 numeri, segna i numeri e grida per primo ogni premio.",
+      howTo: [
+        "Scegli 90 o 75 numeri e la velocità.",
+        "Segna i numeri estratti e prendi per primo ogni premio: cinquina, doppia cinquina e tombola.",
+        "Per giocare a tavola scegli Tabellone, stampa sei cartelle di Natale e mostra il tabellone sulla TV.",
+      ],
+      tips: [
+        "Fai premere Prossimo numero al più piccolo: è il suo compito preferito.",
+        "Piccoli premi per ogni cinquina tengono tutti in gioco fino alla tombola.",
+      ],
+      faq: [
+        ["Come si gioca alla tombola di Natale?", "Come la tombola di sempre: ognuno con la sua cartella, si estraggono i numeri e vince chi fa per primo cinquina o tombola. Qui con i colori del Natale, online o a casa."],
+        ["Posso stampare le cartelle della tombola?", "Sì. Nel Tabellone tocca Stampa 6 cartelle e guida la partita da telefono, tablet o TV."],
+      ],
+    },
+    "bingo-caller": {
+      intro:
+        "Tabellone della tombola online gratis: estrai i numeri uno alla volta, vedi tutti i numeri usciti sul tabellone, falli leggere ad alta voce e stampa le cartelle. Per la tombola con 90 numeri e il bingo a 75, su telefono, tablet, portatile o TV.",
+      howTo: [
+        "Scegli 90 o 75 numeri.",
+        "Tocca Prossimo numero a ogni estrazione, oppure attiva l'estrazione automatica e la velocità.",
+        "Controlla la cartella vincente sul tabellone, dove i numeri usciti sono accesi. Nuova partita riparte da capo.",
+      ],
+      tips: [
+        "Proietta lo schermo sulla TV così tutti vedono il tabellone.",
+        "Attiva Leggi ad alta voce e anche chi estrae può giocare.",
+      ],
+      faq: [
+        ["A cosa serve il tabellone online?", "Estrae i numeri a caso, li mostra sul tabellone e li legge ad alta voce, per la tombola di Natale in famiglia, a scuola o in oratorio."],
+        ["Le cartelle sono gratis?", "Sì. Tocca Stampa 6 cartelle; ripeti per averne altre, ognuna è diversa."],
+      ],
+    },
     "wordsearch-christmas": {
       intro:
         "Un cerca parole di Natale gratis da giocare online: trova parole natalizie come presepe, renna, panettone, zampogna e befana in orizzontale, verticale e diagonale. Quattro liste (Natale, inverno, cenone di Natale e laboratorio dei giocattoli), tre misure da Facile a Difficile e una griglia nuova a ogni partita, senza stampare.",
@@ -1492,6 +1730,40 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   pl: {
+    "bingo-christmas": {
+      intro:
+        "Bingo świąteczne za darmo: graj online z rodziną, gdziekolwiek jest, z Hopsem i jego przyjaciółmi albo otwórz Losowanie i poprowadź świąteczne bingo w domu z kartami do druku. Wybierz 90 lub 75 kul, zaznaczaj liczby i jako pierwszy wołaj przy każdej nagrodzie.",
+      howTo: [
+        "Wybierz 90 lub 75 kul i tempo.",
+        "Zaznaczaj wylosowane liczby i zgarniaj nagrody jako pierwszy: linia, dwie linie, pełna karta.",
+        "Do gry przy stole wybierz Losowanie, wydrukuj sześć świątecznych kart i pokaż tablicę na telewizorze.",
+      ],
+      tips: [
+        "Niech najmłodszy naciska Następna kula: to jego ulubione zadanie.",
+        "Drobne nagrody za każdą linię trzymają wszystkich w grze do pełnej karty.",
+      ],
+      faq: [
+        ["Jak grać w bingo świąteczne?", "Jak w zwykłe bingo: każdy ma kartę, kule losuje się po jednej, a kto pierwszy ma linię lub pełną kartę, wygrywa. Tu w świątecznych kolorach, online albo w domu."],
+        ["Czy mogę wydrukować świąteczne karty do bingo?", "Tak. W trybie Losowanie dotknij Wydrukuj 6 kart i prowadź grę z telefonu, tabletu albo telewizora."],
+      ],
+    },
+    "bingo-caller": {
+      intro:
+        "Darmowe losowanie bingo online: losuj kule po jednej, oglądaj wszystkie wylosowane liczby na tablicy, słuchaj ich na głos i drukuj karty. Do bingo na 90 i 75 kul, na telefonie, tablecie, laptopie albo telewizorze.",
+      howTo: [
+        "Wybierz 90 lub 75 kul.",
+        "Dotykaj Następna kula przy każdej liczbie albo włącz Losuj samo i wybierz tempo.",
+        "Sprawdź kartę zwycięzcy na tablicy, gdzie świecą wylosowane liczby. Nowa gra zaczyna od nowa.",
+      ],
+      tips: [
+        "Wyświetl ekran na telewizorze, żeby wszyscy widzieli tablicę.",
+        "Włącz Czytaj na głos, a prowadzący też może grać.",
+      ],
+      faq: [
+        ["Do czego służy losowanie bingo?", "Losuje liczby, pokazuje je na tablicy i czyta na głos: do bingo w domu, w klasie albo na imprezie."],
+        ["Czy karty są darmowe?", "Tak. Dotknij Wydrukuj 6 kart; powtórz, by mieć więcej, każda karta jest inna."],
+      ],
+    },
     "wordsearch-christmas": {
       intro:
         "Darmowa wykreślanka świąteczna online: znajdź świąteczne słowa, takie jak choinka, opłatek, renifer, pierogi i kolęda, ukryte poziomo, pionowo i po skosie. Cztery listy (Boże Narodzenie, zima, wigilijny stół i pracownia Mikołaja), trzy rozmiary od łatwej do trudnej i nowa plansza w każdej grze, bez drukowania.",

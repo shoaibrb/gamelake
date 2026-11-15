@@ -380,6 +380,29 @@ const pt: GuideSet = {
         ["E se a gente escolher coisas diferentes muitas vezes?", "É um bom sinal, não um ruim. Escolhas diferentes são a parte mais interessante: cada uma é uma coisinha que vocês acabaram de descobrir um do outro."],
       ],
     },
+    bingo: {
+      intro:
+        "Jogue bingo grátis online: escolha o bingo de 75 bolas (o do Brasil, cartela 5 × 5 com casa livre) ou o de 90 bolas (cartela de 3 linhas). O Hops canta os números, você marca e grita primeiro cada prêmio: linha e depois cartela cheia. Jogue contra o Hops e os amigos dele, online com até 8 pessoas ou use o sorteador para um bingo em casa com cartelas para imprimir. Sem dinheiro e sem cadastro.",
+      howTo: [
+        "Escolha 75 ou 90 bolas, uma ou duas cartelas e a velocidade, e comece.",
+        "O Hops canta uma bola a cada poucos segundos. Se o número estiver na sua cartela, toque para marcar (ou ligue Marcar sozinho).",
+        "O prêmio da vez fica aceso: primeiro linha, depois cartela cheia. Complete e toque no botão grande antes de todos.",
+        "O modo Cantar é para bingo em casa: sorteie as bolas, mostre o painel na TV, leia em voz alta e imprima seis cartelas.",
+      ],
+      tips: [
+        "Jogue com duas cartelas quando estiver rápido.",
+        "Me ensina acende os números que você deixou passar e mostra o que falta.",
+        "Fique de olho na linha com menos números faltando.",
+        "Os amigos do Hops gritam um instante depois de ganhar: quem é rápido leva.",
+      ],
+      faq: [
+        ["Como se joga bingo?", "Cada um tem uma cartela com números. As bolas saem uma a uma e todos marcam os números da sua cartela. Quem completar primeiro o prêmio da vez (linha ou cartela cheia) grita bingo e ganha."],
+        ["Qual a diferença entre bingo de 75 e de 90 bolas?", "O de 75, comum no Brasil e nos EUA, usa cartela 5 × 5 com as letras B I N G O e casa livre no meio. O de 90 usa cartelas de 3 linhas e 9 colunas, com prêmios de linha, duas linhas e cartela cheia."],
+        ["Dá para jogar bingo online com amigos?", "Sim. Escolha Online e Jogar com um amigo, e mande o link. Até 8 pessoas jogam; a mesa sorteia e confere cada prêmio."],
+        ["Serve como sorteador de bingo?", "Sim. O modo Cantar sorteia as bolas, mostra os números num painel, lê em voz alta e imprime cartelas para jogar em casa ou na escola."],
+        ["É bingo a dinheiro?", "Não. É só diversão: grátis, sem dinheiro, sem apostas e sem cadastro."],
+      ],
+    },
     xmasquiz: {
       intro:
         "Jogue grátis o Quiz de Natal: 130 perguntas de Natal em cinco temas (perguntas de Natal, filmes de Natal, músicas de Natal, charadas e um quiz de emojis), com quatro respostas e um relógio que dá pontos extras. Jogue sozinho, passe o celular pela mesa no modo Festa, faça as cinco perguntas do Diário todo dia ou jogue online com até 8 amigos respondendo ao mesmo tempo. Cada resposta traz uma curiosidade, sem cadastro nem download.",

@@ -4202,6 +4202,38 @@ function xmasquizN() {
   o += sparkle(54, 70, 10, "#FFD36B") + sparkle(352, 214, 8, "#FFF6C8", 0.9) + sparkle(40, 236, 6, "#C8F53B", 0.8);
   return o;
 }
+
+/* ---------- Bingo: a dabbed card one ball from BINGO, the winning ball bouncing in ---------- */
+function bingoN() {
+  let o = bgFill("#3A2C6E", "#140F2A", { light: "#FFB36B", lo: 0.26, lx: 60, ly: 26, vig: 0.36 });
+  o += ssh(190, 356, 140, 14, 0.5, 10);
+  // the card
+  o += `<g transform="translate(-14 18) rotate(-8 180 220)">` + slab(62, 118, 236, 236, 22, "#F6F1E7", "#C9BFA9", 9);
+  "BINGO".split("").forEach((l, i) => (o += T(96 + i * 42, 144, l, 26, "#C0303E")));
+  const nums = [[7, 19, 33, 52, 70], [3, 21, 38, 47, 66], [12, 25, 0, 58, 61], [9, 17, 41, 55, 73], [14, 28, 44, 49, 68]];
+  const dab = new Set(["0,0", "1,1", "4,4", "0,3", "1,4", "3,0"]);
+  nums.forEach((row, r) =>
+    row.forEach((n, c) => {
+      const x = 76 + c * 42, y = 160 + r * 38;
+      if (n === 0) {
+        o += `<rect x="${x}" y="${y}" width="38" height="34" rx="8" fill="#1F6B4A"/>` + T(x + 19, y + 17, "★", 18, "#FFFFFF");
+        return;
+      }
+      o += `<rect x="${x}" y="${y}" width="38" height="34" rx="8" fill="#FFFFFF"/>`;
+      if (r === 3 && c === 3) o += `<rect x="${x - 3}" y="${y - 3}" width="44" height="40" rx="10" fill="none" stroke="#C8F53B" stroke-width="5"/>` + T(x + 19, y + 17, n, 16, "#173039");
+      else if (dab.has(`${r},${c}`)) o += `<circle cx="${x + 19}" cy="${y + 17}" r="15" fill="#E94B4B" opacity=".92"/>` + T(x + 19, y + 17, n, 16, "#FFFFFF");
+      else o += T(x + 19, y + 17, n, 16, "#173039");
+    }),
+  );
+  o += `</g>`;
+  // the ball that completes the diagonal: O 61? no: the free-space diagonal needs 55 (row 3, col 3 is dabbed) → show N 38 bouncing
+  const [ball] = [rg("#FFFFFF", "#FF6B2C", 34, 28, 74)];
+  o += ball[0] + glowAt(318, 92, 56, "#FF6B2C", 0.4, 18);
+  o += `<circle cx="318" cy="92" r="54" fill="${ball[1]}"/><circle cx="318" cy="92" r="33" fill="#FFFFFF"/>`;
+  o += T(318, 80, "G", 15, "#B8401A") + T(318, 101, "55", 26, "#0A1F2B");
+  o += sparkle(60, 80, 10, "#C8F53B") + sparkle(356, 230, 8, "#FFF6C8", 0.9) + sparkle(352, 330, 6, "#FFB36B", 0.8);
+  return o;
+}
 /* ---------- Draw Together: one heart painted in two strokes, rose and teal, blending where they meet ---------- */
 function drawtogetherN() {
   let o = bgFill("#4B3768", "#1C1430", { light: "#FFB8C9", lo: 0.32, lx: 50, ly: 36, vig: 0.34 });
@@ -4796,6 +4828,7 @@ const COVERS = {
   drawtogether: drawtogetherN,
   hopsketch: hopsketchN,
   xmasquiz: xmasquizN,
+  bingo: bingoN,
   rivercrossing,
   ...(window.COUPLE_COVERS || {}),
 };

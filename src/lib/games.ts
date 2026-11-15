@@ -77,6 +77,7 @@ export type GameArt =
   | "drawtogether"
   | "hopsketch"
   | "xmasquiz"
+  | "bingo"
   | "redgreen"
   | "wouldyourather"
   | "knowme"
@@ -149,6 +150,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "drawtogether",
   "hopsketch",
   "xmasquiz",
+  "bingo",
   ...coupleIds,
 ]);
 
@@ -764,6 +766,24 @@ export const games: Game[] = [
       de: "Weihnachtsquiz mit Fragen zu Bräuchen, Filmen, Liedern, Rätseln und Emojis: allein, reihum am Handy oder online mit bis zu 8.",
       it: "Quiz di Natale su tradizioni, film, canzoni, indovinelli ed emoji: da solo, passandovi il telefono o online fino a 8.",
       pl: "Quiz świąteczny: tradycje, filmy, piosenki, zagadki i emoji. Solo, podając sobie telefon albo online do 8 osób.",
+    },
+  },
+  {
+    id: "bingo",
+    art: "bingo",
+    category: "board",
+    original: true,
+    name: { en: "Bingo", es: "Bingo", pt: "Bingo", tr: "Tombala", fr: "Loto", de: "Bingo", it: "Tombola", pl: "Bingo" },
+    slug: { en: "bingo", es: "bingo", pt: "bingo", tr: "tombala", fr: "loto", de: "bingo", it: "tombola", pl: "bingo" },
+    blurb: {
+      en: "75-ball or 90-ball bingo: play Hops and friends, call a game at home with printable cards, or play online with up to 8.",
+      es: "Bingo de 75 o 90 bolas: juega contra Hops, canta una partida en casa con cartones para imprimir u online con hasta 8.",
+      pt: "Bingo de 75 ou 90 bolas: jogue contra o Hops, cante uma partida em casa com cartelas para imprimir ou online com até 8.",
+      tr: "90 ya da 75 toplu tombala: Hops'a karşı oyna, evde kartları yazdırıp torbayı çek ya da 8 kişiye kadar çevrimiçi oyna.",
+      fr: "Loto à 90 ou 75 boules : jouez contre Hops, animez une partie à la maison avec des cartons à imprimer, ou en ligne jusqu'à 8.",
+      de: "Bingo mit 90 oder 75 Kugeln: gegen Hops spielen, zu Hause mit Karten zum Ausdrucken ziehen oder online mit bis zu 8.",
+      it: "Tombola online gratis con 90 numeri (o bingo a 75): gioca contro Hops, fai il tabellone a casa con cartelle da stampare o online fino a 8.",
+      pl: "Bingo na 90 lub 75 kul: graj z Hopsem, poprowadź losowanie w domu z kartami do druku albo graj online do 8 osób.",
     },
   },
   {

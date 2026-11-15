@@ -379,6 +379,29 @@ const it: GuideSet = {
         ["E se scegliamo spesso cose diverse?", "È un buon segno, non uno cattivo. Le scelte diverse sono la parte più interessante: ognuna è una piccola cosa che avete appena scoperto l’uno dell’altra."],
       ],
     },
+    bingo: {
+      intro:
+        "Gioca a tombola online gratis: la tombola classica con 90 numeri e cartelle di tre righe, oppure il bingo americano a 75 numeri. Hops estrae i numeri, tu li segni e gridi per primo ogni premio: cinquina, doppia cinquina e tombola. Gioca contro Hops e i suoi amici, online con fino a 8 persone, o usa il tabellone per la tombola di Natale in famiglia con le cartelle da stampare. Senza soldi e senza registrazione.",
+      howTo: [
+        "Scegli 90 o 75 numeri, una o due cartelle e la velocità, poi inizia.",
+        "Hops estrae un numero ogni pochi secondi. Se è sulla tua cartella, toccalo per segnarlo (o attiva Segna da solo).",
+        "Il premio in palio è illuminato: cinquina, doppia cinquina e tombola. Completalo e tocca il pulsante grande prima degli altri.",
+        "Il Tabellone serve per la tombola in casa: estrai i numeri, mostra il tabellone sulla TV, falli leggere ad alta voce e stampa sei cartelle.",
+      ],
+      tips: [
+        "Passa a due cartelle quando segni in fretta.",
+        "Insegnami illumina i numeri che ti sono sfuggiti e ti dice cosa manca.",
+        "Tieni d'occhio la riga con meno numeri mancanti: è la tua cinquina più vicina.",
+        "Gli amici di Hops gridano un attimo dopo aver vinto: se sei veloce, il premio è tuo.",
+      ],
+      faq: [
+        ["Come si gioca a tombola?", "Ognuno ha una cartella con 15 numeri su tre righe. Si estraggono i numeri da 1 a 90 uno alla volta e ognuno segna i suoi. Chi completa per primo una riga fa cinquina; chi completa tutta la cartella fa tombola."],
+        ["Che differenza c'è tra tombola e bingo?", "La tombola usa 90 numeri e cartelle di 3 righe e 9 colonne, con premi come cinquina e tombola. Il bingo americano usa 75 numeri e una cartella 5 × 5 con le lettere B I N G O e la casella libera al centro."],
+        ["Si può giocare a tombola online con gli amici?", "Sì. Scegli Online e Sfida un amico, poi manda il link. Giocate fino a 8; il tavolo estrae i numeri e controlla ogni premio."],
+        ["Posso usarlo come tabellone per la tombola di Natale?", "Sì. Il Tabellone estrae i numeri, li mostra tutti, li legge ad alta voce e stampa le cartelle per la tombola in famiglia."],
+        ["Si gioca con soldi veri?", "No. È solo per divertirsi: gratis, senza soldi, senza scommesse e senza registrazione."],
+      ],
+    },
     xmasquiz: {
       intro:
         "Gioca gratis al Quiz di Natale: 130 domande di Natale in cinque temi (tradizioni di Natale, film di Natale, canzoni di Natale, indovinelli e un quiz con le emoji), con quattro risposte e un timer che dà punti bonus. Gioca da solo, passa il telefono intorno alla tavola in modalità Festa, fai le cinque domande del giorno ogni giorno o gioca online con fino a 8 amici che rispondono insieme. Ogni risposta ha una curiosità, senza registrazione né download.",

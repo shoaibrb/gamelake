@@ -380,6 +380,29 @@ const en: GuideSet = {
         ["What if we pick different things a lot?", "That's a good sign, not a bad one. Different picks are the most interesting part: each one is a small thing you just learned about each other."],
       ],
     },
+    bingo: {
+      intro:
+        "Play bingo free online: choose 75-ball bingo (the US game, a 5 × 5 card with a free space) or 90-ball bingo (the UK game with three-row tickets). Hops calls the numbers, you dab them and shout first for each prize: a line, then a full card, or one line, two lines and a full house. Play Hops and two friends, play online with up to 8 people, or use the bingo caller to run a game at home with printable cards. No money, no sign-up.",
+      howTo: [
+        "Pick 75 or 90 balls, one or two cards and the calling speed, then start.",
+        "Hops calls a ball every few seconds. If the number is on your card, tap it to dab it (or switch on Auto-dab).",
+        "The prize being played is lit up: a line first, then two lines (90 balls) and the full house. Complete it and tap the big button before anyone else.",
+        "Caller mode is for bingo at home: draw the balls, show the board on a TV or laptop, read the numbers aloud and print six cards to play with.",
+      ],
+      tips: [
+        "Play two cards for more chances, once you're quick at dabbing.",
+        "Teach me lights up called numbers you missed and shows what you still need for the prize.",
+        "On 90-ball tickets, watch the row with the fewest numbers left: it's your best shot at a line.",
+        "Hops' friends claim a moment after they win, so a quick tap still gets the prize.",
+      ],
+      faq: [
+        ["How do you play bingo?", "Everyone has a card of numbers. A caller draws balls one by one; you mark each number that's on your card. The first person to complete the pattern being played (a line or a full card) calls bingo and wins that prize."],
+        ["What's the difference between 75-ball and 90-ball bingo?", "75-ball bingo is played in the US on a 5 × 5 card under the letters B I N G O, with a free space in the middle. 90-ball bingo is the UK and European game, with tickets of 3 rows and 9 columns and prizes for one line, two lines and a full house."],
+        ["Can I play bingo online with friends?", "Yes. Choose Online, then Play a friend, and send the link. Up to 8 people can play; the table calls the numbers and checks every win."],
+        ["Can I use this as a bingo caller?", "Yes. Caller mode draws the balls, shows every number called on a board, reads them aloud and prints cards, so you can run bingo at home or in a classroom."],
+        ["Is it real-money bingo?", "No. GameLake bingo is just for fun: free, with no money, no bets and no sign-up."],
+      ],
+    },
     xmasquiz: {
       intro:
         "Play the Christmas Quiz free online: 130 Christmas trivia questions in five packs (Christmas trivia, Christmas movies, Christmas songs, riddles and an emoji quiz), with four answers each and a clock for bonus points. Play solo, pass one phone round the family table in Party mode, take the Daily five every day, or play online with up to 8 friends who all answer the same question at once. Every answer comes with a fun fact, and there's no sign-up or download.",

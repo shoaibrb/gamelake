@@ -169,6 +169,15 @@ export const TABLE_GAMES = {
   briscola: { kind: "turn", seats: { min: 2, max: 4 }, sizes: [2, 4], turnS: 30, partners: true },
   scopa: { kind: "turn", seats: { min: 2, max: 4 }, sizes: [2, 4], turnS: 30, partners: true },
   tressette: { kind: "turn", seats: { min: 2, max: 4 }, sizes: [2, 4], turnS: 30, partners: true },
+  // Bingo: 2–8 cards, the table calls the balls and checks every claim; Hops plays the empty seats
+  bingo: {
+    kind: "live",
+    seats: { min: 2, max: 8 },
+    options: {
+      style: { values: ["75", "90"], default: "90", tag: true, byLang: { en: "75", pt: "75" } },
+      pace: { values: ["slow", "normal", "fast"], default: "normal" },
+    },
+  },
   // Christmas Quiz: 2–8 people answer the same question at once (texts in each player's own language)
   xmasquiz: {
     kind: "turn",

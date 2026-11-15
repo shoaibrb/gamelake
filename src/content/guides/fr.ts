@@ -380,6 +380,29 @@ const fr: GuideSet = {
         ["Et si nous choisissons souvent des choses différentes ?", "C'est bon signe, pas mauvais. Les choix différents sont le plus intéressant : chacun est une petite chose que vous venez de découvrir l'un sur l'autre."],
       ],
     },
+    bingo: {
+      intro:
+        "Jouez au loto gratuitement en ligne : loto à 90 boules (cartons de 3 lignes, le loto traditionnel) ou bingo américain à 75 boules. Hops tire les numéros, vous les marquez et criez le premier pour chaque gain : quine, double quine et carton plein. Jouez contre Hops et ses amis, en ligne jusqu'à 8, ou utilisez le tirage pour un loto en famille avec des cartons à imprimer. Sans argent ni inscription.",
+      howTo: [
+        "Choisissez 90 ou 75 boules, un ou deux cartons et la vitesse, puis commencez.",
+        "Hops tire une boule toutes les quelques secondes. Si le numéro est sur votre carton, touchez-le pour le marquer (ou activez Marquer tout seul).",
+        "Le gain en jeu est allumé : quine, puis double quine, puis carton plein. Complétez-le et touchez le gros bouton avant les autres.",
+        "Le mode Tirage sert au loto à la maison : tirez les boules, affichez le tableau sur la télé, lisez les numéros à voix haute et imprimez six cartons.",
+      ],
+      tips: [
+        "Passez à deux cartons quand vous marquez vite.",
+        "Apprends-moi allume les numéros oubliés et montre ce qu'il vous manque.",
+        "Surveillez la ligne qui a le moins de numéros restants : c'est votre meilleure chance de quine.",
+        "Les amis de Hops crient un instant après avoir gagné : rapide, le gain est à vous.",
+      ],
+      faq: [
+        ["Comment jouer au loto ?", "Chaque joueur a un carton de numéros. On tire les boules une à une et chacun marque les numéros de son carton. Le premier à compléter le gain en jeu (une ligne, deux lignes ou tout le carton) le crie et gagne."],
+        ["Qu'est-ce qu'une quine ?", "Une quine, c'est une ligne complète de 5 numéros sur le carton. La double quine, ce sont deux lignes, et le carton plein, les trois lignes."],
+        ["Peut-on jouer au loto en ligne entre amis ?", "Oui. Choisissez En ligne puis Jouer avec un ami et envoyez le lien. Jusqu'à 8 joueurs ; la table tire les numéros et vérifie chaque gain."],
+        ["Peut-on l'utiliser pour un loto en famille ?", "Oui. Le mode Tirage tire les boules, affiche les numéros sur un tableau, les lit à voix haute et imprime des cartons."],
+        ["Faut-il payer ?", "Non. C'est pour le plaisir : gratuit, sans argent, sans pari et sans inscription."],
+      ],
+    },
     xmasquiz: {
       intro:
         "Jouez gratuitement au Quiz de Noël : 130 questions de Noël en cinq thèmes (traditions de Noël, films de Noël, chansons de Noël, devinettes et quiz emoji), avec quatre réponses et un chrono qui donne des points bonus. Jouez en solo, passez le téléphone autour de la table en mode Soirée, faites les cinq questions du jour chaque jour ou jouez en ligne jusqu'à 8 amis qui répondent en même temps. Chaque réponse est suivie d'une anecdote, sans inscription ni téléchargement.",

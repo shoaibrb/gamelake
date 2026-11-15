@@ -1,0 +1,83 @@
+/* Bingo: a bingo-hall look on the dark site: bright balls, cream cards, red dabs. */
+.wrap { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 560px; margin: 0 auto; padding: 4px 4px 10px; color: #eef6ee; --dab: #e94b4b; --ball: #ff6b2c; --ball-d: #b8401a; }
+.count { font-family: var(--font-display, "Bricolage Grotesque", system-ui, sans-serif); font-weight: 800; font-size: 1.05rem; }
+
+.panel { display: flex; flex-direction: column; gap: 10px; padding: 18px 16px 16px; border-radius: 22px; background: #14303a; text-align: center; }
+.panel h2 { margin: 0; font-family: var(--font-display, "Bricolage Grotesque", system-ui, sans-serif); font-weight: 800; font-size: 1.45rem; }
+.panel p { margin: 0; color: #a9c2c6; font-size: 0.92rem; }
+.group { margin-top: 2px; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; color: #a9c2c6; text-transform: uppercase; }
+.row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.opt { display: flex; flex-direction: column; gap: 2px; align-items: center; justify-content: center; min-height: 64px; padding: 8px; border: 3px solid transparent; border-radius: 14px; background: #0b1a22; color: #eef6ee; font: inherit; cursor: pointer; }
+.opt b { font-size: 1rem; }
+.opt small { font-size: 0.74rem; color: #a9c2c6; }
+.opt.on, .chip.on { border-color: #c8f53b; }
+.chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.chip { min-width: 60px; min-height: 42px; padding: 6px 12px; border: 3px solid transparent; border-radius: 12px; background: #0b1a22; color: #eef6ee; font: inherit; font-weight: 800; cursor: pointer; }
+.check { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 10px; background: #0b1a22; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: #c8f53b; }
+
+.go { min-height: 54px; border: 0; border-radius: 16px; cursor: pointer; background: #c8f53b; color: #0a1f2b; font: inherit; font-weight: 800; font-size: 1.1rem; box-shadow: 0 4px 0 #7fa200; flex: 1; }
+.go:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
+.go:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #7fa200; }
+.ghost { min-height: 48px; padding: 0 14px; border: 2px solid #1e4456; border-radius: 14px; background: transparent; color: inherit; font: inherit; font-weight: 800; cursor: pointer; flex: 1; }
+.ghost.on { border-color: #c8f53b; color: #c8f53b; }
+
+.callRow { display: flex; align-items: center; gap: 14px; }
+.ball { flex-shrink: 0; width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 34% 28%, #fff 0, #ffe2d1 22%, var(--ball) 62%, var(--ball-d) 100%); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35); animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.ball > div { width: 58px; height: 58px; border-radius: 50%; background: #fff; color: #0a1f2b; display: grid; place-content: center; text-align: center; font-family: var(--font-display, "Bricolage Grotesque", system-ui, sans-serif); font-weight: 800; font-size: 1.6rem; line-height: 0.95; }
+.ball small { display: block; font-size: 0.8rem; color: var(--ball-d); }
+.ball.big { width: 128px; height: 128px; }
+.ball.big > div { width: 82px; height: 82px; font-size: 2.3rem; }
+.recent { display: flex; flex-wrap: wrap; gap: 6px; }
+.mini { min-width: 40px; padding: 6px 8px; border-radius: 99px; background: #14303a; text-align: center; font-weight: 800; font-size: 0.82rem; color: #cfe3e6; }
+@keyframes pop { from { transform: scale(0.6) rotate(-40deg); } to { transform: none; } }
+
+.prizes { display: flex; gap: 6px; flex-wrap: wrap; }
+.prize { padding: 6px 10px; border-radius: 99px; background: #14303a; font-size: 0.8rem; font-weight: 800; color: #a9c2c6; }
+.prize.now { background: #c8f53b; color: #0a1f2b; }
+.prize.taken { background: #0b1a22; color: #6c8a8f; text-decoration: line-through; }
+.prize b { font-weight: 800; }
+
+.card { padding: 10px; border-radius: 18px; background: #f6f1e7; color: #173039; box-shadow: 0 5px 0 #c9bfa9; }
+.cardLabel { margin: 0 0 6px 4px; font-weight: 800; font-size: 0.78rem; color: #6d6656; }
+.head { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); text-align: center; margin-bottom: 5px; }
+.head span { font-family: var(--font-display, "Bricolage Grotesque", system-ui, sans-serif); font-weight: 800; font-size: 1.45rem; color: #c0303e; }
+.grid { display: grid; gap: 5px; }
+.num, .free, .empty { aspect-ratio: 1; display: grid; place-items: center; border-radius: 10px; font-family: var(--font-display, "Bricolage Grotesque", system-ui, sans-serif); font-weight: 800; font-size: 1.15rem; }
+.num { border: 0; background: #fff; color: #173039; box-shadow: 0 1px 0 #d8cfbf; cursor: pointer; font-family: var(--font-display, "Bricolage Grotesque", system-ui, sans-serif); padding: 0; transition: transform 100ms; }
+.num:active { transform: scale(0.94); }
+.ticket .num, .ticket .empty { aspect-ratio: 0.82; font-size: 1rem; border-radius: 8px; }
+.ticket .grid { gap: 3px; }
+.empty { background: #e6dccb; }
+.free { background: #1f6b4a; color: #fff; font-size: 1.3rem; }
+.dabbed { background: radial-gradient(circle, var(--dab) 56%, #fff 59%); color: #fff; }
+.glow { box-shadow: 0 0 0 3px #ffd36b; }
+.need { outline: 2px dashed #1f6b4a; outline-offset: -3px; }
+
+.claim { min-height: 60px; border: 0; border-radius: 18px; cursor: pointer; background: #c8f53b; color: #0a1f2b; font-family: var(--font-display, "Bricolage Grotesque", system-ui, sans-serif); font-weight: 800; font-size: 1.5rem; box-shadow: 0 5px 0 #7fa200; }
+.claim:disabled { opacity: 0.45; box-shadow: none; }
+.claim:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 3px 0 #7fa200; }
+.shake { animation: shake 0.4s; }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+.callBtns { display: flex; gap: 8px; }
+.board { display: grid; gap: 3px; padding: 8px; border-radius: 16px; background: #0f2830; }
+.board span { aspect-ratio: 1; display: grid; place-items: center; border-radius: 6px; background: #14303a; color: #6c8a8f; font-weight: 800; font-size: clamp(0.62rem, 2.4vw, 0.9rem); }
+.board span.out { background: var(--ball); color: #fff; }
+
+/* Christmas Bingo: red and gold balls, pine-green free space, holly-red dabs */
+.xmas { --dab: #c0303e; --ball: #d23a48; --ball-d: #7a1622; }
+.xmas .card { background: #fffaf0; box-shadow: 0 5px 0 #d8c39a; }
+.xmas .head span { color: #1f6b4a; }
+.xmas .board span.out { background: #1f6b4a; }
+
+@media (max-width: 420px) {
+  .ball { width: 80px; height: 80px; }
+  .ball > div { width: 50px; height: 50px; font-size: 1.35rem; }
+  .num, .free { font-size: 1rem; }
+  .ticket .num { font-size: 0.86rem; }
+  .head span { font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ball, .shake { animation: none; }
+}

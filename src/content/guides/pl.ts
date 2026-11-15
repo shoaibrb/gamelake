@@ -380,6 +380,29 @@ const pl: GuideSet = {
         ["A jeśli często wybieramy co innego?", "To dobry znak, nie zły. Różne wybory są najciekawsze: każdy z nich to drobiazg, który właśnie odkryliście o sobie nawzajem."],
       ],
     },
+    bingo: {
+      intro:
+        "Graj w bingo za darmo online: bingo na 90 kul (kupony z trzema rzędami) albo amerykańskie bingo na 75 kul (karta 5 × 5 z wolnym polem). Hops losuje liczby, ty je zaznaczasz i jako pierwszy wołasz przy każdej nagrodzie: linia, dwie linie, pełna karta. Graj z Hopsem i jego przyjaciółmi, online z maksymalnie 8 osobami albo losuj kule do gry w domu i drukuj karty. Bez pieniędzy i bez rejestracji.",
+      howTo: [
+        "Wybierz 90 lub 75 kul, jedną lub dwie karty i tempo, i zacznij.",
+        "Hops losuje kulę co kilka sekund. Jeśli liczba jest na twojej karcie, dotknij jej, by zaznaczyć (albo włącz Zaznaczaj samo).",
+        "Bieżąca nagroda jest podświetlona: linia, dwie linie, pełna karta. Uzupełnij ją i dotknij dużego przycisku przed innymi.",
+        "Tryb Losowanie służy do bingo w domu: losuj kule, pokaż tablicę na telewizorze, czytaj liczby na głos i wydrukuj sześć kart.",
+      ],
+      tips: [
+        "Weź dwie karty, gdy już szybko zaznaczasz.",
+        "Naucz mnie pokazuje przeoczone liczby i to, czego jeszcze brakuje.",
+        "Pilnuj rzędu z najmniejszą liczbą brakujących liczb.",
+        "Przyjaciele Hopsa wołają chwilę po wygranej: kto szybki, ten wygrywa.",
+      ],
+      faq: [
+        ["Jak grać w bingo?", "Każdy ma kartę z liczbami. Kule losuje się po jednej, a każdy zaznacza liczby ze swojej karty. Kto pierwszy uzupełni bieżącą nagrodę (linię lub pełną kartę), woła bingo i wygrywa."],
+        ["Czym różni się bingo na 75 i na 90 kul?", "Bingo na 75 kul to gra amerykańska: karta 5 × 5 pod literami B I N G O z wolnym polem. Bingo na 90 kul to wersja europejska z kuponami 3 × 9 i nagrodami za linię, dwie linie i pełną kartę."],
+        ["Czy można grać w bingo online ze znajomymi?", "Tak. Wybierz Online i Zagraj ze znajomym, a potem wyślij link. Gra do 8 osób; stół losuje liczby i sprawdza każdą wygraną."],
+        ["Czy mogę użyć tego do losowania w domu?", "Tak. Tryb Losowanie losuje kule, pokazuje wszystkie liczby na tablicy, czyta je na głos i drukuje karty."],
+        ["Czy gra się na pieniądze?", "Nie. To tylko zabawa: za darmo, bez pieniędzy, bez zakładów i bez rejestracji."],
+      ],
+    },
     xmasquiz: {
       intro:
         "Zagraj za darmo w quiz świąteczny: 130 pytań o święta w pięciu zestawach (tradycje świąteczne, filmy świąteczne, piosenki świąteczne, zagadki i quiz emoji), z czterema odpowiedziami i zegarem, który daje punkty bonusowe. Graj solo, podawajcie sobie telefon przy stole w trybie Impreza, rozwiązuj codziennie pięć pytań dnia albo graj online z maksymalnie 8 znajomymi, którzy odpowiadają jednocześnie. Każda odpowiedź ma ciekawostkę, bez rejestracji i pobierania.",

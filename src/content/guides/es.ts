@@ -380,6 +380,29 @@ const es: GuideSet = {
         ["¿Y si elegimos cosas distintas muy a menudo?", "Es buena señal, no mala. Las elecciones distintas son lo más interesante: cada una es algo pequeño que acaban de descubrir el uno del otro."],
       ],
     },
+    bingo: {
+      intro:
+        "Juega al bingo gratis online: elige bingo de 90 bolas (el de España, con cartones de tres filas) o de 75 bolas (el americano, con cartón 5 × 5 y casilla libre). Hops canta los números, tú los marcas y cantas el primero cada premio: línea, doble línea y bingo. Juega contra Hops y sus amigos, online con hasta 8 personas o usa el cantor para una partida en casa con cartones para imprimir. Sin dinero ni registro.",
+      howTo: [
+        "Elige 90 o 75 bolas, uno o dos cartones y la velocidad, y empieza.",
+        "Hops canta una bola cada pocos segundos. Si el número está en tu cartón, tócalo para marcarlo (o activa Marcar solo).",
+        "El premio en juego está iluminado: primero línea, luego doble línea y bingo. Complétalo y toca el botón grande antes que nadie.",
+        "El modo Cantar es para el bingo en casa: saca las bolas, muestra el tablero en la tele, lee los números en voz alta e imprime seis cartones.",
+      ],
+      tips: [
+        "Juega con dos cartones cuando ya marques rápido.",
+        "Enséñame ilumina los números que se te pasaron y lo que te falta.",
+        "En 90 bolas, vigila la fila con menos números pendientes: es tu mejor opción para la línea.",
+        "Los amigos de Hops cantan un momento después de ganar, así que si eres rápido, el premio es tuyo.",
+      ],
+      faq: [
+        ["¿Cómo se juega al bingo?", "Cada jugador tiene un cartón con números. Se sacan bolas una a una y cada uno marca los números de su cartón. Quien primero completa el premio en juego (línea o cartón completo) canta y gana."],
+        ["¿Qué diferencia hay entre bingo de 75 y de 90 bolas?", "El de 75 se juega en EE. UU. con un cartón 5 × 5 bajo las letras B I N G O y casilla libre. El de 90 es el de España y Europa, con cartones de 3 filas y 9 columnas y premios de línea, doble línea y bingo."],
+        ["¿Puedo jugar al bingo online con amigos?", "Sí. Elige En línea y Jugar con un amigo, y envía el enlace. Juegan hasta 8 personas; la mesa canta los números y comprueba cada premio."],
+        ["¿Sirve como cantor de bingo?", "Sí. El modo Cantar saca las bolas, muestra los números en un tablero, los lee en voz alta e imprime cartones para jugar en casa o en clase."],
+        ["¿Es bingo con dinero?", "No. Es solo para divertirse: gratis, sin dinero, sin apuestas y sin registro."],
+      ],
+    },
     xmasquiz: {
       intro:
         "Juega gratis al Quiz de Navidad: 130 preguntas de Navidad en cinco temas (trivial navideño, películas de Navidad, canciones de Navidad, adivinanzas y un quiz de emojis), con cuatro respuestas y un reloj que da puntos extra. Juega solo, pasa el móvil por la mesa en modo Fiesta, haz las cinco preguntas del Diario cada día o juega online con hasta 8 amigos que responden a la vez. Cada respuesta trae un dato curioso, sin registro ni descargas.",

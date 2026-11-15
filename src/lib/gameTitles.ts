@@ -170,6 +170,40 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Rysujcie razem jeden obraz na dwóch telefonach, na żywo: pióro, marker, kredka, tęcza i stemple, płynnie na każdym telefonie, darmowy link. Bez rejestracji.",
     },
   },
+  bingo: {
+    en: {
+      title: "Bingo Game: Play Free Online Bingo with Friends",
+      description: "Free bingo game online: 75-ball or 90-ball, against Hops or with up to 8 friends. Bingo caller with printable cards for family games. No money, no sign-up.",
+    },
+    es: {
+      title: "Bingo online gratis: juega con amigos",
+      description: "Bingo gratis online de 90 o 75 bolas: contra Hops o con hasta 8 amigos. Incluye cantor de bingo y cartones para imprimir. Sin dinero ni registro.",
+    },
+    pt: {
+      title: "Bingo online grátis: jogue com amigos",
+      description: "Bingo grátis online de 75 ou 90 bolas: contra o Hops ou com até 8 amigos. Com sorteador e cartelas para imprimir. Sem dinheiro e sem cadastro.",
+    },
+    tr: {
+      title: "Tombala oyna: online tombala ücretsiz",
+      description: "Ücretsiz online tombala: 90 top, Hops'a karşı ya da 8 arkadaşınla. Evde oynamak için torba çekme ve yazdırılabilir tombala kartları. Para yok.",
+    },
+    fr: {
+      title: "Loto en ligne gratuit : jouez entre amis",
+      description: "Loto gratuit en ligne à 90 boules (ou bingo 75) : contre Hops ou jusqu'à 8 amis. Tirage pour la maison et cartons à imprimer. Sans argent ni compte.",
+    },
+    de: {
+      title: "Bingo online kostenlos: mit Freunden spielen",
+      description: "Kostenloses Bingo online mit 90 oder 75 Kugeln: gegen Hops oder mit bis zu 8 Freunden. Ziehung für zu Hause und Karten zum Ausdrucken. Ohne Geld.",
+    },
+    it: {
+      title: "Tombola online gratis: gioca con gli amici",
+      description: "Tombola online gratis con 90 numeri: contro Hops o con fino a 8 amici. Tabellone per la tombola in famiglia e cartelle da stampare. Senza soldi.",
+    },
+    pl: {
+      title: "Bingo online za darmo: zagraj ze znajomymi",
+      description: "Darmowe bingo online na 90 lub 75 kul: z Hopsem albo z maksymalnie 8 znajomymi. Losowanie do gry w domu i karty do druku. Bez pieniędzy.",
+    },
+  },
   xmasquiz: {
     en: {
       title: "Christmas Quiz: 130 Christmas Trivia Questions",

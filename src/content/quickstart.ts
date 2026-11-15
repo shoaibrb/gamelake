@@ -213,6 +213,16 @@ const QUICK: Record<string, Quick> = {
     it: ["Scegli uno strumento e un colore, poi disegna con il dito, il mouse o una penna.", "Online dipingete sulla stessa tela e vedete i tratti dell'altro dal vivo.", "Tocca Salva per tenere l'immagine sul tuo dispositivo."],
     pl: ["Wybierz narzędzie i kolor, a potem rysuj palcem, myszką albo rysikiem.", "Online malujecie na tym samym płótnie i widzicie swoje linie na żywo.", "Dotknij Zapisz, by zachować obraz na urządzeniu."],
   },
+  bingo: {
+    en: ["Hops calls a ball every few seconds.", "Tap the number on your card when it's called.", "Finish the prize shown and tap the big button first."],
+    es: ["Hops canta una bola cada pocos segundos.", "Toca el número en tu cartón cuando salga.", "Completa el premio que se juega y toca el botón grande el primero."],
+    pt: ["O Hops canta uma bola a cada poucos segundos.", "Toque no número da cartela quando ele sair.", "Complete o prêmio da vez e toque primeiro no botão grande."],
+    tr: ["Hops birkaç saniyede bir top çeker.", "Çekilen sayı kartındaysa ona dokun.", "Sıradaki ödülü tamamla ve büyük düğmeye ilk sen dokun."],
+    fr: ["Hops tire une boule toutes les quelques secondes.", "Touchez le numéro sur votre carton quand il sort.", "Complétez le gain en jeu et touchez le gros bouton le premier."],
+    de: ["Hops zieht alle paar Sekunden eine Kugel.", "Tippe die Zahl auf deiner Karte an, wenn sie kommt.", "Mach den aktuellen Gewinn voll und tippe als Erster auf den großen Knopf."],
+    it: ["Hops estrae un numero ogni pochi secondi.", "Tocca il numero sulla cartella quando esce.", "Completa il premio in palio e tocca per primo il pulsante grande."],
+    pl: ["Hops losuje kulę co kilka sekund.", "Dotknij liczby na karcie, gdy padnie.", "Uzupełnij bieżącą nagrodę i jako pierwszy dotknij dużego przycisku."],
+  },
   xmasquiz: {
     en: ["Pick a pack and how many questions.", "Tap one of four answers before the time runs out: faster is worth more.", "Every answer comes with a fun Christmas fact."],
     es: ["Elige un tema y cuántas preguntas.", "Toca una de las cuatro respuestas antes de que acabe el tiempo: más rápido, más puntos.", "Cada respuesta trae un dato curioso navideño."],
