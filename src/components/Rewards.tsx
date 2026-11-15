@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import type { Locale } from "@/lib/i18n";
-import { REWARDS, levelTrack, owns, type Reward, type RewardKind } from "@/lib/rewards";
+import { REWARDS, levelTrack, owns, tierOf, type Reward, type RewardKind } from "@/lib/rewards";
 import { rewardName, rewardsStrings } from "@/lib/rewardsStrings";
 import { retentionStrings } from "@/lib/retentionStrings";
 import { equip, equippedOf, levelFromXp, type Profile } from "@/games/shared/profile";
-import { RewardSwatch, nameColour } from "./Flair";
+import { FramedAvatar, RewardSwatch, nameClass, nameColour, titleClass } from "./Flair";
 import { Sheet } from "./Sheet";
 import { meStrings } from "@/lib/meStrings";
 import me from "./me.module.css";
@@ -14,7 +14,7 @@ import rw from "./rewards.module.css";
 
 const m = { ...me, ...rw };
 
-const KINDS: RewardKind[] = ["back", "ball", "frame", "title"];
+const KINDS: RewardKind[] = ["avatar", "frame", "title", "back", "ball"];
 
 /** Me → Rewards: the level track and everything you can wear, by kind. Tap one you own to use it. */
 export function RewardsSheet({
@@ -34,7 +34,7 @@ export function RewardsSheet({
 }) {
   const t = rewardsStrings[locale];
   const badges = retentionStrings[locale].ach.items;
-  const [kind, setKind] = useState<RewardKind>("back");
+  const [kind, setKind] = useState<RewardKind>("avatar");
   if (!profile) return null;
   const lv = levelFromXp(profile.xp);
   const e = { level: lv.level, ach: profile.ach };
@@ -44,6 +44,17 @@ export function RewardsSheet({
 
   return (
     <Sheet open={open} onClose={onClose} title={t.title} closeLabel={meStrings[locale].close}>
+      {/* how others see you: avatar in its frame, name and title */}
+      <div className={m.rwPreview}>
+        <FramedAvatar name={name} frame={eq.frame} avatar={eq.avatar} size="xl" />
+        <span className={m.rwWho}>
+          <b className={nameClass(eq.frame)} style={{ color: nameColour(eq.frame) }}>
+            {name || "…"}
+          </b>
+          {eq.title !== "none" && <span className={titleClass(eq.title)}>{badges[eq.title]?.[0] ?? eq.title}</span>}
+          <small>{t.seenAs}</small>
+        </span>
+      </div>
       <div className={m.rwHead}>
         <RewardTrack locale={locale} profile={profile} name={name} />
       </div>
@@ -71,12 +82,15 @@ export function RewardsSheet({
               >
                 {on && <span className={m.rwTag}>{t.on}</span>}
                 <span className={m.rwArt}>
-                  <RewardSwatch r={r} name={name} />
+                  <RewardSwatch r={r} name={name} avatar={eq.avatar} />
                 </span>
                 <span className={m.rwName} style={kind === "title" && have ? { color: nameColour(eq.frame) } : undefined}>
                   {label}
                 </span>
                 {!have && <span className={m.rwHow}>🔒{kind === "title" ? "" : ` ${how(r)}`}</span>}
+                {have && !("start" in r.unlock) && kind !== "title" && (
+                  <span className={`${m.rar} ${m[`rar_${tierOf(r)}`]}`}>{t.tiers[tierOf(r)]}</span>
+                )}
               </button>
             </li>
           );
@@ -105,7 +119,7 @@ export function RewardTrack({ locale, profile, name }: { locale: Locale; profile
           {next.map((r, i) => (
             <li key={`${r.kind}-${r.id}`} className={i === 0 ? m.rwNext : undefined}>
               <span className={m.rwTrackArt}>
-                <RewardSwatch r={r} name={name} size={0.62} />
+                <RewardSwatch r={r} name={name} avatar={equippedOf(profile).avatar} size={0.62} />
               </span>
               <span>{"level" in r.unlock ? t.level(r.unlock.level) : ""}</span>
             </li>

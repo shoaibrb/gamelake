@@ -12,7 +12,8 @@ import {
   type Board,
 } from "@/lib/account";
 import { accountStrings } from "@/lib/accountStrings";
-import { FramedAvatar, frameOf, nameColour } from "./Flair";
+import { FramedAvatar, frameOf, nameClass, nameColour } from "./Flair";
+import { parseFlair } from "@/lib/rewards";
 import { localePath, type Locale } from "@/lib/i18n";
 import { todayKey } from "@/games/minesweeper/engine";
 import { isTableGame } from "@/games/shared/tableProtocol";
@@ -114,8 +115,8 @@ export function Leaderboard({
               <span className={s.rank}>
                 {r.rank <= 3 ? ["🥇", "🥈", "🥉"][r.rank - 1] : r.rank}
               </span>
-              <FramedAvatar name={r.name} frame={frameOf(r.hat)} size="sm" />
-              <span className={s.name} style={{ color: nameColour(frameOf(r.hat)) }}>
+              <FramedAvatar name={r.name} frame={frameOf(r.hat)} avatar={parseFlair(r.hat).avatar} size="sm" />
+              <span className={`${s.name} ${nameClass(frameOf(r.hat))}`} style={{ color: nameColour(frameOf(r.hat)) }}>
                 {r.name}
                 {r.me && <em> · {t.you}</em>}
               </span>

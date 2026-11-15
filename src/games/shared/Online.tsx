@@ -22,6 +22,7 @@ import type { TableApi } from "./useTable";
 import o from "./online.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
 import { FRAME_LOOK, parseFlair } from "@/lib/rewards";
+import { nameClass } from "@/components/Flair";
 import { rewardsStrings } from "@/lib/rewardsStrings";
 import { retentionStrings } from "@/lib/retentionStrings";
 import { useOnline } from "@/lib/offline";
@@ -580,7 +581,7 @@ export function OnlineBar({
         {right && active && left !== null && <span className={`${o.clock} ${left <= 10 ? o.hurry : ""}`}>{t.secs(left)}</span>}
         <span className={o.who}>
           <span className={o.nameLine}>
-            <b style={look ? { color: look.name } : undefined}>{i === v.you ? t.you : p?.bot ? t.hop : (p?.name ?? "…")}</b>
+            <b className={fl ? nameClass(fl.frame) : undefined} style={look ? { color: look.name } : undefined}>{i === v.you ? t.you : p?.bot ? t.hop : (p?.name ?? "…")}</b>
             {hostMatters && i === host && <span className={o.hostTag}>{t.host}</span>}
           </span>
           <small>{p?.bot ? <HopsBadge size={14} /> : title ? `${title} · Lv ${p?.level ?? 1}` : `Lv ${p?.level ?? 1}`}</small>

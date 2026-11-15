@@ -4,13 +4,18 @@
  *  - titles: one of your achievements, shown under your name
  *  - backs: the card back in card games
  *  - balls: your Mini Golf ball
+ *  - avatars: animated characters (src/lib/avatarArt.ts) in place of your letter
+ * Each has a tier (common, rare, epic, legendary) that sets how much it moves and shines.
  * What you own is worked out from your level and achievements (nothing to store or sync); only what you
  * wear is saved (`Profile.eq`). The server checks the same rules before it shows a frame or title to others,
  * so this file must stay free of browser code (functions/api imports it).
  * The gold frame and crown are not in the catalogue: the leaderboard gives them to last week's top 3.
  */
 
-export type RewardKind = "frame" | "title" | "back" | "ball";
+export type RewardKind = "avatar" | "frame" | "title" | "back" | "ball";
+
+/** How rare a reward is: it sets the label and, for frames, names and titles, how much it moves and shines. */
+export type Tier = "c" | "r" | "e" | "l";
 
 export type Unlock = { level: number } | { ach: string } | { start: true };
 
@@ -18,11 +23,20 @@ export type Reward = {
   id: string;
   kind: RewardKind;
   unlock: Unlock;
+  /** Common by default. */
+  tier?: Tier;
 };
 
-export type Equipped = { frame: string; title: string; back: string; ball: string };
+export type Equipped = { avatar: string; frame: string; title: string; back: string; ball: string };
 
-export const NO_EQUIP: Equipped = { frame: "none", title: "none", back: "classic", ball: "white" };
+export const NO_EQUIP: Equipped = { avatar: "letter", frame: "none", title: "none", back: "classic", ball: "white" };
+
+/** How rare each badge's title is (the rest are common). */
+const TITLE_TIER: Record<string, Tier> = {
+  "wins-10": "r", "win-streak-5": "r", "hard-win": "r", "streak-7": "r", "perfect-day": "r", "games-5": "r", "level-5": "r", "teach-10": "r",
+  "wins-50": "e", "beat-hop": "e", "daily-cats": "e", "sol-fast": "e", "level-10": "e", "hats-5": "e",
+  "streak-30": "l", "games-all": "l",
+};
 
 /** Achievement ids that give a title (same order as the badges). */
 export const TITLE_ACH = [
@@ -31,31 +45,45 @@ export const TITLE_ACH = [
 ] as const;
 
 export const REWARDS: Reward[] = [
+  // animated avatars (art in src/lib/avatarArt.ts): your picture on boards, at online tables and on Me
+  { id: "letter", kind: "avatar", unlock: { start: true } },
+  { id: "blob", kind: "avatar", unlock: { start: true } },
+  { id: "bot", kind: "avatar", unlock: { start: true } },
+  { id: "cat", kind: "avatar", unlock: { start: true } },
+  { id: "ghost", kind: "avatar", unlock: { level: 3 }, tier: "r" },
+  { id: "astro", kind: "avatar", unlock: { level: 8 }, tier: "r" },
+  { id: "fox", kind: "avatar", unlock: { level: 12 }, tier: "e" },
+  { id: "dragon", kind: "avatar", unlock: { level: 16 }, tier: "e" },
+  { id: "octo", kind: "avatar", unlock: { level: 22 }, tier: "l" },
+  { id: "alien", kind: "avatar", unlock: { ach: "streak-30" }, tier: "l" },
+
   { id: "classic", kind: "back", unlock: { start: true } },
   { id: "felt", kind: "back", unlock: { level: 2 } },
-  { id: "ruby", kind: "back", unlock: { level: 5 } },
-  { id: "vinyl", kind: "back", unlock: { ach: "wins-10" } },
-  { id: "starry", kind: "back", unlock: { ach: "streak-7" } },
-  { id: "prism", kind: "back", unlock: { level: 15 } },
+  { id: "ruby", kind: "back", unlock: { level: 5 }, tier: "r" },
+  { id: "vinyl", kind: "back", unlock: { ach: "wins-10" }, tier: "r" },
+  { id: "starry", kind: "back", unlock: { ach: "streak-7" }, tier: "e" },
+  { id: "prism", kind: "back", unlock: { level: 15 }, tier: "l" },
 
   { id: "white", kind: "ball", unlock: { start: true } },
   { id: "sunny", kind: "ball", unlock: { level: 3 } },
   { id: "candy", kind: "ball", unlock: { level: 7 } },
-  { id: "mint", kind: "ball", unlock: { ach: "perfect-day" } },
-  { id: "neon", kind: "ball", unlock: { level: 11 } },
-  { id: "galaxy", kind: "ball", unlock: { level: 18 } },
+  { id: "mint", kind: "ball", unlock: { ach: "perfect-day" }, tier: "r" },
+  { id: "neon", kind: "ball", unlock: { level: 11 }, tier: "e" },
+  { id: "galaxy", kind: "ball", unlock: { level: 18 }, tier: "l" },
 
   { id: "none", kind: "frame", unlock: { start: true } },
   { id: "leaf", kind: "frame", unlock: { level: 4 } },
   { id: "rose", kind: "frame", unlock: { level: 6 } },
-  { id: "ember", kind: "frame", unlock: { ach: "win-streak-5" } },
-  { id: "sky", kind: "frame", unlock: { level: 9 } },
-  { id: "violet", kind: "frame", unlock: { level: 13 } },
-  { id: "aurora", kind: "frame", unlock: { level: 20 } },
+  { id: "ember", kind: "frame", unlock: { ach: "win-streak-5" }, tier: "e" },
+  { id: "sky", kind: "frame", unlock: { level: 9 }, tier: "r" },
+  { id: "violet", kind: "frame", unlock: { level: 13 }, tier: "e" },
+  { id: "aurora", kind: "frame", unlock: { level: 20 }, tier: "l" },
 
   { id: "none", kind: "title", unlock: { start: true } },
-  ...TITLE_ACH.map((a): Reward => ({ id: a, kind: "title", unlock: { ach: a } })),
+  ...TITLE_ACH.map((a): Reward => ({ id: a, kind: "title", unlock: { ach: a }, tier: TITLE_TIER[a] ?? "c" })),
 ];
+
+export const tierOf = (r: Reward | undefined): Tier => r?.tier ?? "c";
 
 /** How each frame looks: ring colour (or a gradient) and whether it glows. Names get the ring colour. */
 export const FRAME_LOOK: Record<string, { ring: string; name: string; glow?: boolean }> = {
@@ -95,7 +123,7 @@ export const rewardOf = (kind: RewardKind, id: string) => REWARDS.find((r) => r.
 /** What you wear, with anything you don't own (or that doesn't exist) put back to the default. */
 export function cleanEquip(eq: Partial<Equipped> | null | undefined, e: Earned): Equipped {
   const out = { ...NO_EQUIP };
-  for (const k of ["frame", "title", "back", "ball"] as const) {
+  for (const k of ["avatar", "frame", "title", "back", "ball"] as const) {
     const id = eq?.[k];
     const r = typeof id === "string" ? rewardOf(k, id) : undefined;
     if (r && owns(r, e)) out[k] = r.id;
@@ -122,13 +150,14 @@ export const unlockedBetween = (from: number, to: number) =>
  * What others see of you, stored in the users table's old `hat` column ("frame~title"), so the boards and
  * online seats can show it without another column. Unknown or old values (hat names) read as nothing.
  */
-export const flairCode = (eq: Equipped) => `${eq.frame}~${eq.title}`;
+export const flairCode = (eq: Equipped) => `${eq.frame}~${eq.title}~${eq.avatar}`;
 
-export function parseFlair(code: string | null | undefined): { frame: string; title: string } {
-  const [f, t] = (code ?? "").split("~");
+export function parseFlair(code: string | null | undefined): { frame: string; title: string; avatar: string } {
+  const [f, t, a] = (code ?? "").split("~");
   return {
     frame: f && FRAME_LOOK[f] ? f : "none",
     title: t && (TITLE_ACH as readonly string[]).includes(t) ? t : "none",
+    avatar: a && REWARDS.some((r) => r.kind === "avatar" && r.id === a) ? a : "letter",
   };
 }
 

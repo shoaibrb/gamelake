@@ -3,7 +3,7 @@
 import { coverAlt } from "@/lib/games";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { Locale } from "@/lib/i18n";
+import { localePath, type Locale } from "@/lib/i18n";
 import { retentionStrings } from "@/lib/retentionStrings";
 import { ACHIEVEMENTS, progressOf } from "@/games/shared/achievements";
 import { REWARDS, ownedCount } from "@/lib/rewards";
@@ -119,7 +119,9 @@ export function TodayStrip({
         <p className={s.stripChips}>
           <span>🏅 {snap ? t.achievements(snap.ach, ACHIEVEMENTS.length) : nbsp}</span>
           <span>⭐ {snap ? t.level(snap.level) : nbsp}</span>
-          <span>🎁 {snap ? `${rewardsStrings[locale].title} ${snap.owned}/${REWARD_TOTAL}` : nbsp}</span>
+          <a className={s.stripRewards} href={`${localePath(locale, "me/")}#rewards`}>
+            🎁 {snap ? `${rewardsStrings[locale].title} ${snap.owned}/${REWARD_TOTAL}` : nbsp} ›
+          </a>
         </p>
       </div>
     </section>

@@ -373,6 +373,13 @@ shows a new unlock (`games/shared/RewardUnlock.tsx`). Card backs are `public/car
 Online: seat plates show frame/title; emotes 7–10 need a level (`EMOTE_LEVELS`, checked on the table). Hats are no longer earned:
 Hops wears the party hat on a win and a seasonal one (`seasonHat.ts`, Santa hat in December). The "hats-5" badge id is now Collector
 (10 rewards). Add rewards by adding catalogue entries (+ names in 8 locales, + art for backs/balls).
+Round 2 (16 Nov 2026): every reward has a tier (`tier` c/r/e/l: common, rare, epic, legendary). Animated avatars (`kind: "avatar"`,
+original characters in `src/lib/avatarArt.ts`, motion = the `.favArt :global(.gla-*)` rules in rewards.module.css) replace the letter;
+the flair code is "frame~title~avatar". Frames by tier: plain ring, breathing glow (sky), fire (ember), orbiting sparkles (violet),
+spinning rainbow + twinkles (aurora), gold sweep + bobbing crown (last week's top 3); names/titles follow (`nameClass`, `titleClass`).
+Me has a 🎁 Rewards button by the gear with a count of unlocks since the sheet was last opened (`gl-rewards-seen`); `/me/#rewards`
+opens the sheet (Today strip chip, end card). Epic/legendary unlocks open a full-screen moment over the end card (portal, Escape
+closes). All of it stops under prefers-reduced-motion.
 
 ## Look: navy (15 Nov 2026)
 Site surfaces are navy (`--surface #0d1420`, `--surface-raised #152031`; Shoaib picked it from the rewards mockup). Embeds keep the
