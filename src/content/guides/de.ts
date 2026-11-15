@@ -1046,6 +1046,32 @@ const de: GuideSet = {
         ["Ist dieses Ping-Pong-Spiel kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
       ],
     },
+    stickragdoll: {
+      intro:
+        "Spiel Ragdoll Ruckus, ein kostenloses Stickman-Ragdoll-Kampfspiel online: Acht wabbelige Strichmännchen, jedes mit eigenem Charakter, eigenem Spott und einem verrückten Spezialangriff, prügeln sich auf vier Schauplätzen. Verbinde Schläge mit Tritten, wirf den Gegner hoch und jongliere ihn in der Luft, pack zu und wirf, und schnapp dir die Waffen, die herunterfallen, vom Baseballschläger bis zum Gummihuhn. Schlag einen Gegner auf Leicht, Mittel oder Schwer oder kämpf online gegen einen Freund oder einen zufälligen Gegner.",
+      howTo: [
+        "Wähl deinen Kämpfer, einen Schauplatz und ob Waffen fallen. Jeder Kampf geht über bis zu 3 Runden: Gewinn eine Runde per K.O. oder mit mehr Leben, wenn die Zeit abläuft.",
+        "Lauf nach links und rechts, spring und duck dich. Halt zurück (vom Gegner weg), um zu blocken; tippst du genau beim Treffer zurück, parierst du. Geduckt und zurück blockst du tiefe Tritte. Tipp zweimal in eine Richtung, um zu rennen.",
+        "Mehrmals Schlag ergibt Jab, Jab, Gerade, Aufwärtshaken; Tritt beendet die Kette mit einem Drehtritt, der ihn von der Wand abprallen lässt; Hoch schleudert ihn hoch, du springst hinterher und jonglierst weiter.",
+        "Greifen setzt ihn in den Schwitzkasten: Knie, dann Wurf. Griffe gehen durch jeden Block. Gepackt? Drück schnell Greifen, um dich zu befreien. Am Boden? Halt eine Richtung, um wegzurollen.",
+        "Deine Chi-Leiste füllt sich im Kampf. Wenn sie leuchtet, drück Spezial. Sind Waffen an, fallen sie auf den Schauplatz: Stell dich drauf und drück Greifen zum Aufheben, Schlag oder Tritt zum Zuschlagen und noch mal Greifen zum Werfen.",
+      ],
+      tips: [
+        "Blocken, dann bestrafen. Fast jede Kette endet mit einem dicken Treffer, den man kommen sieht: Block oder parier ihn und schlag zurück, bevor sich der Gegner fängt.",
+        "Pack den, der nur blockt. Ein Griff geht durch die Deckung, und der Wurf schickt ihn in die Richtung, in die du schaust.",
+        "Lern das Special deines Kämpfers. Scripts Lag-Spitze friert ein, teleportiert und der Schnitt kommt zu spät; Tricksters Huttrick schrumpft dich, dann kannst du nicht angreifen; Samon isst, um sich zu heilen, aber wer ihn beim Snacken trifft, kassiert einen Bauchstoß mit doppeltem Schaden; Syla lässt dich mit Innerem Frieden sitzen, während sie sich heilt.",
+        "Waffen nutzen sich nach ein paar Schlägen ab, der Stuhl zerbricht beim ersten. Wirf eine Waffe, wenn sie fast hin ist, und pass auf Bananenschalen auf.",
+        "Am Lernen? Drück Zeig's mir: Hops sagt dir, wann du blocken, fegen, greifen oder dein Special einsetzen sollst. Kämpfe mit Hilfe sind Training und kommen nicht in die Bestenliste.",
+      ],
+      faq: [
+        ["Wie spielt man Stickman-Ragdoll-Kampfspiele?", "Lauf, spring und duck dich, block, indem du vom Gegner weg hältst, und greif mit Schlag, Tritt, Hoch und Greifen an. Treffer werden zu Combos, und die Strichmännchen fliegen, prallen von Wänden ab und purzeln. Gewinn 2 Runden, um den Kampf zu gewinnen."],
+        ["Wer sind die Kämpfer?", "Acht: Script, ernst und ständig am Laggen; Trickster, der Witzbold mit dem Zylinder; Syla, die nichts aus der Ruhe bringt; Samon, der immer Hunger hat; Kuro, der Zauberer; und drei Neue, die gerade aufgetaucht sind: Volt, Ronin und Juno. Alle kennen sich (bis auf die Neuen), also reden sie beim Kämpfen."],
+        ["Welche Waffen gibt es?", "Je nach Schauplatz einen Baseballschläger, eine Pfanne, Nunchakus, ein Gummihuhn, einen Klappstuhl, eine Banane, ein Leithütchen, einen Schirm und einen Rechen. Jede schlägt anders zu und nutzt sich nach ein paar Treffern ab; werfen kannst du sie auch."],
+        ["Kann ich Ragdoll Ruckus online mit einem Freund spielen?", "Ja. Wähl Online, dann Mit Freunden spielen und schick den Link, oder Schnelles Spiel, um gegen den Nächsten zu kämpfen, der sucht. Jeder wählt seinen Kämpfer; Schauplatz und Waffen kommen aus den Einstellungen des Tischs."],
+        ["Kann ich am Handy spielen?", "Ja. Am Handy gibt es unter dem Kampf ein Bedienfeld: einen Stick zum Laufen, Springen, Ducken und Blocken und Tasten für Schlag, Tritt, Hoch, Greifen, Spezial und Spott, damit deine Daumen die Kämpfer nie verdecken. Am Computer: A und D laufen, W springen, S ducken, J Schlag, K Tritt, U Hoch, O Greifen, I Spezial und E Spott."],
+        ["Ist Ragdoll Ruckus kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+      ],
+    },
     drift: {
       intro:
         "Spiel Drift Racing, ein kostenloses Drift Spiel online: acht Autos, zwei Runden und vier 3D-Strecken, von hinter deinem Auto gesehen. Fahr auf dem Mitternachtskurs, einer Neon-Stadt bei Nacht, in Sakura City mit sonnigen Straßen, im Dünen-Canyon, einer Wüste im Abendlicht, oder auf dem Frostpass, einer Bergstraße mit Eis. Wähl in der Garage ein GT-Coupé, einen Kompakten oder ein Muscle-Car, drifte durch die Kurven, um Punkte zu sammeln und dein Nitro zu füllen, zünde es auf den Geraden und halt dich von Wänden und anderen Autos fern: Jeder Treffer kostet Tempo und deine Kombo. Fahr gegen Hops und sechs Gegner auf Leicht, Mittel oder Schwer oder online gegen bis zu sieben andere Leute, am Handy oder Computer.",

@@ -600,6 +600,7 @@ export type DiagramSpec =
   | PingPongDiagram
   | TableTennisDiagram
   | DriftDiagram
+  | RuckusDiagram
   | MancalaDiagram
   | HeartsDiagram
   | PyramidDiagram
@@ -735,6 +736,36 @@ export type AirHockeyDiagram = {
  * 1 = inside edge of the bend; slip = degrees the nose points into the bend; `vectors` draws where the car is
  * going (white, dashed) and where its nose points (lime).
  */
+/** One Ragdoll Ruckus picture: a short script played with the game's engine, drawn at the moment it ends. */
+export type RuckusPanel = {
+  /** Fighter on the left (the one the steps' `a` buttons drive), by name. */
+  a: string;
+  /** Fighter on the right; null leaves them out. */
+  b?: string | null;
+  /** Starting distance between them (game units, default 150). */
+  gap?: number;
+  /** Buttons held, in order: fwd/back are relative to the way each fighter faces; s = seconds. ghost: leave a faint after-image of the left fighter here. */
+  steps: { a?: ("fwd" | "back" | "up" | "down" | "punch" | "kick" | "launch" | "grab" | "block" | "special" | "run" | "taunt")[]; b?: ("fwd" | "back" | "up" | "down" | "punch" | "kick" | "launch" | "grab" | "block" | "special" | "run" | "taunt")[]; s: number; ghost?: boolean }[];
+  /** The left fighter starts holding this weapon. */
+  weapon?: "bat" | "pan" | "nunchucks" | "chicken" | "chair" | "banana" | "cone" | "umbrella" | "rake";
+  /** The left fighter starts with a full chi meter. */
+  chi?: boolean;
+  /** Show the hit words (WHACK!, CLANG! …) that are on screen. */
+  words?: boolean;
+  /** A small number badge in the corner. */
+  tag?: string;
+  /** Draw the left fighter's ragdoll: the engine's joints and the sticks between them. */
+  skeleton?: boolean;
+  label?: string;
+};
+export type RuckusDiagram = {
+  kind: "ruckus";
+  stage?: "dusk" | "street" | "garden" | "moon";
+  panels: RuckusPanel[];
+  cols?: number;
+  maxWidth?: number;
+};
+
 export type DriftDiagram = {
   kind: "drift";
   circuit: "midnight" | "sakura" | "dune" | "frost";

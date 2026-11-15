@@ -3,6 +3,7 @@ import { coupleGames, coupleIds } from "./coupleGames";
 
 export type GameArt =
   | "drift"
+  | "stickragdoll"
   | "tabletennis"
   | "crossword"
   | "sudoku"
@@ -102,6 +103,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "minigolf",
   "tabletennis",
   "drift",
+  "stickragdoll",
   "brickbreaker",
   "pinball",
   "whackamole",
@@ -1016,6 +1018,23 @@ export const games: Game[] = [
       de: "Drifte über vier 3D-Strecken, von Neon-Nächten bis Schnee, und schlag sieben Gegner.",
       it: "Fai drift su quattro circuiti 3D, dalle notti al neon alla neve, e batti sette rivali.",
       pl: "Driftuj na czterech torach 3D, od neonowych nocy po śnieg, i pokonaj siedmiu rywali.",
+    },
+  },
+  {
+    id: "stickragdoll",
+    art: "stickragdoll",
+    category: "arcade",
+    name: { en: "Ragdoll Ruckus", es: "Ragdoll Ruckus", pt: "Ragdoll Ruckus", tr: "Ragdoll Ruckus", fr: "Ragdoll Ruckus", de: "Ragdoll Ruckus", it: "Ragdoll Ruckus", pl: "Ragdoll Ruckus" },
+    slug: { en: "stickman-ragdoll", es: "juego-de-pelea-stickman", pt: "jogo-de-luta-stickman", tr: "stickman-dovus-oyunu", fr: "jeu-de-combat-stickman", de: "stickman-kampfspiel", it: "gioco-di-combattimento-stickman", pl: "gra-stickman-walka" },
+    blurb: {
+      en: "Floppy stickman ragdoll fights: 8 fighters, weapons, wild specials and online duels.",
+      es: "Peleas de stickman ragdoll: 8 luchadores, armas, especiales locos y duelos online.",
+      pt: "Lutas de stickman ragdoll: 8 lutadores, armas, especiais malucos e duelos online.",
+      tr: "Stickman ragdoll dövüşleri: 8 dövüşçü, silahlar, çılgın özel hareketler ve online düellolar.",
+      fr: "Combats de stickmen ragdoll : 8 combattants, des armes, des spéciales folles et des duels en ligne.",
+      de: "Wabbelige Stickman-Ragdoll-Kämpfe: 8 Kämpfer, Waffen, verrückte Specials und Online-Duelle.",
+      it: "Lotte tra stickman ragdoll: 8 lottatori, armi, mosse speciali folli e duelli online.",
+      pl: "Walki stickmanów ragdoll: 8 wojowników, bronie, szalone specjalne ciosy i pojedynki online.",
     },
   },
   {

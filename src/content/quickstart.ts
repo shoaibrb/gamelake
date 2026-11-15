@@ -493,6 +493,16 @@ const QUICK: Record<string, Quick> = {
     it: ["Sterza con ◀ ▶ (← → sul computer); sul telefono accelera da solo.", "Sterza in curva con velocità per scivolare; Drift (Spazio) vale più punti.", "Usa il turbo sui rettilinei, evita i muri e chiudi per primo i due giri."],
     pl: ["Skręcaj ◀ ▶ (← → na komputerze); na telefonie gaz działa sam.", "Skręć w zakręt z prędkością, żeby wpaść w poślizg; Drift (spacja) daje więcej punktów.", "Odpalaj turbo na prostych, unikaj ścian i przejedź dwa okrążenia pierwszy."],
   },
+  stickragdoll: {
+    en: ["Pick a fighter. Move, jump and hold back to block.", "Punch, kick and launch for combos; grab to throw or pick up weapons.", "Use your Special when the meter glows. Win 2 rounds."],
+    es: ["Elige luchador. Muévete, salta y mantén atrás para cubrirte.", "Puño, patada y lanzar para combos; agarra para lanzar o coger armas.", "Usa el Especial cuando brille el medidor. Gana 2 rondas."],
+    pt: ["Escolha um lutador. Mova, pule e segure para trás para defender.", "Soco, chute e lançar para combos; agarre para arremessar ou pegar armas.", "Use o Especial quando o medidor brilhar. Vença 2 rounds."],
+    tr: ["Bir dövüşçü seç. Hareket et, zıpla, blok için geri tut.", "Kombo için yumruk, tekme ve fırlat; tutup at ya da silah al.", "Gösterge parlayınca Özel hareketi kullan. 2 raunt kazan."],
+    fr: ["Choisissez un combattant. Bougez, sautez, reculez pour parer.", "Poing, pied et envol pour les combos ; saisissez pour projeter ou ramasser une arme.", "Lancez la Spéciale quand la jauge brille. Gagnez 2 rounds."],
+    de: ["Wähl einen Kämpfer. Lauf, spring und halt zurück zum Blocken.", "Schlag, Tritt und Hochwurf für Combos; greif zu für Würfe und Waffen.", "Setz das Special ein, wenn die Leiste leuchtet. Gewinn 2 Runden."],
+    it: ["Scegli un lottatore. Muoviti, salta e tieni indietro per parare.", "Pugno, calcio e lancio per le combo; afferra per proiettare o prendere armi.", "Usa la Speciale quando la barra brilla. Vinci 2 round."],
+    pl: ["Wybierz wojownika. Ruszaj się, skacz, trzymaj w tył, by blokować.", "Cios, kopnięcie i wyrzut do komb; chwyć, by rzucić lub podnieść broń.", "Użyj Specjalnego, gdy pasek świeci. Wygraj 2 rundy."],
+  },
   tabletennis: {
     en: ["Slide to move your paddle. Tap or press Space to serve.", "Swipe up for topspin, down (even a little) for backspin, right or left to send it that way.", "Fill the power meter, then Smash. First to 11, win by 2."],
     es: ["Desliza para mover la pala. Toca o pulsa Espacio para sacar.", "Desliza arriba para liftado, abajo (aunque sea poco) para cortado, a un lado para mandarla hacia allí.", "Llena el medidor y remata. Gana quien llega a 11 con 2 de ventaja."],

@@ -52,6 +52,12 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Gioco di drift gratis online: scivola su quattro circuiti 3D, dalla città al neon alla neve, riempi il nitro e batti 7 rivali o amici. Senza download.",
     },
   },
+  stickragdoll: {
+    en: {
+      title: "Ragdoll Ruckus: Stickman Ragdoll Fighting Game",
+      description: "Play a stickman ragdoll fighting game free online: 8 floppy fighters, weapons, wild specials and 4 stages. Beat Hops or duel a friend online. No download.",
+    },
+  },
   tabletennis: {
     en: {
       title: "Table Tennis Game: Play 3D Table Tennis Online",

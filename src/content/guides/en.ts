@@ -1045,6 +1045,32 @@ const en: GuideSet = {
         ["Is this ping pong game free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
       ],
     },
+    stickragdoll: {
+      intro:
+        "Play Ragdoll Ruckus, a free stickman ragdoll fighting game online: eight floppy stick fighters, each with a personality, a taunt and a wild Special, slug it out on four stages. Chain punches into kicks, launch and juggle, grab and throw, and pick up the weapons that drop in, from a baseball bat to a rubber chicken. Beat a rival on Easy, Medium or Hard, or duel a friend or a random opponent online.",
+      howTo: [
+        "Pick your fighter, a stage and whether weapons drop in. Each fight is best of 3 rounds: knock out your opponent or have more health when the timer runs out to win a round.",
+        "Move left and right, jump and crouch. Hold back (away from your opponent) to block; tap back just as a hit lands to parry it. Crouch and hold back to block low kicks. Double-tap a direction to run.",
+        "Punch again and again for a jab, jab, straight, uppercut string; Kick finishes a string with a spinning kick that bounces them off the wall; Launch knocks them up so you can jump after them and juggle.",
+        "Grab puts them in a headlock: knee them, then throw. Grabs beat blocking. If you get caught, press Grab quickly to break free. Knocked down? Hold a direction to roll away.",
+        "Your chi meter fills as you fight. When it glows, press Special. Weapons drop onto the stage when they're on: stand on one and press Grab to pick it up, Punch or Kick to swing it, and Grab again to throw it.",
+      ],
+      tips: [
+        "Block, then punish. Most strings end in a big hit you can see coming: block or parry it, then hit back before they recover.",
+        "Grab a fighter who keeps blocking. A grab goes straight through a guard, and the throw sends them where you were facing.",
+        "Learn your fighter's Special. Script's Lag Spike freezes, teleports and lands the cut late; Trickster's Hat Trick shrinks you so you can't attack; Samon eats to heal, but hitting him mid-snack gets you belly-bopped for double damage; Syla's Inner Peace makes you sit while she heals.",
+        "Weapons wear out after a few swings, and the chair breaks after one. Throw a weapon when it's almost done, and watch out for banana peels.",
+        "Learning? Press Teach me: Hops calls out when to block, sweep, grab or use your Special. Coached fights are practice, so they don't go on the leaderboard.",
+      ],
+      faq: [
+        ["How do you play stickman ragdoll fighting games?", "Move, jump and crouch, block by holding away from your opponent, and attack with Punch, Kick, Launch and Grab. Hits chain into combos and the ragdoll stick figures fly, bounce off walls and tumble. Win 2 rounds to win the fight."],
+        ["Who are the fighters?", "Eight: Script, who is serious and always lagging; Trickster the prankster with his top hat; Syla, who doesn't let anything bother her; Samon, who is always hungry; Kuro the magician; and three newcomers who just showed up, Volt, Ronin and Juno. They all know each other (well, apart from the newcomers), so they talk while they fight."],
+        ["What weapons are there?", "A baseball bat, a frying pan, nunchucks, a rubber chicken, a folding chair, a banana, a traffic cone, an umbrella and a rake, depending on the stage. Each swings differently and wears out after a few hits; you can also throw them."],
+        ["Can I play Ragdoll Ruckus online with a friend?", "Yes. Choose Online, then Play a friend and send the link, or Quick match to fight the next person who's looking. Pick your fighters, and the stage and weapons come from the table's settings."],
+        ["Can I play on a phone?", "Yes. On a phone you get a control deck under the fight: a stick to move, jump, crouch and block, and buttons for Punch, Kick, Launch, Grab, Special and Taunt, so your thumbs never cover the fighters. On a computer use A and D to move, W to jump, S to crouch, J punch, K kick, U launch, O grab, I special and E taunt."],
+        ["Is Ragdoll Ruckus free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
+      ],
+    },
     drift: {
       intro:
         "Play Drift Racing, a free drift game online: eight cars, two laps and four 3D circuits, seen from behind your car. Race Midnight Circuit, a neon city at night; Sakura City, sunny streets; Dune Canyon, a desert at sunset; or Frost Pass, an alpine road with ice. Pick a GT coupé, a hatchback or a muscle car in the Garage, slide through the bends to score drift points and fill your Nitro, boost on the straights and keep off the walls and the other cars, because every hit costs you speed and your combo. Race Hops and six rivals on Easy, Medium or Hard, or up to seven other people online, on your phone or computer.",

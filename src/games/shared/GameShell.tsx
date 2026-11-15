@@ -93,6 +93,12 @@ type Props = {
   teach?: TeachControl | null;
   /** Couples games: nobody wins, so goals and the shared result are worded for two people playing together. */
   together?: boolean;
+  /** The game fills the frame edge to edge (no inner margin): for games that draw their own full scene. */
+  edge?: boolean;
+  /** The game draws its own menu (app mode): keep the How to play card closed. */
+  noCoach?: boolean;
+  /** A class on the frame that restyles its cards and buttons (the game's own colours through the theme tokens). */
+  look?: string;
 };
 
 /** The notch and home-bar space (top + bottom) that the full-screen root leaves free, measured with a probe. */
@@ -190,7 +196,11 @@ export function GameShell(p: Props) {
       raf = requestAnimationFrame(() => {
         // only touch the page when something changes: this runs on every class change of <html>, so an
         // unchanged remove/set would trigger itself again every frame
-        if (!html.classList.contains("gl-full")) {
+        // a game that takes the whole screen itself (Ragdoll Ruckus in the app: `data-gl-whole`) is never scaled:
+        // a transform here would also pin its fixed layer to this box instead of the screen
+        const whole = !!fit.querySelector("[data-gl-whole]");
+        if (fit.style.transform !== (whole ? "none" : "")) fit.style.transform = whole ? "none" : "";
+        if (whole || !html.classList.contains("gl-full")) {
           if (fit.style.getPropertyValue("--fit")) fit.style.removeProperty("--fit");
           if (html.classList.contains("gl-tall")) html.classList.remove("gl-tall");
           return;
@@ -420,7 +430,7 @@ export function GameShell(p: Props) {
     <div
       ref={rootRef}
       data-gl-game
-      className={`${ms.root} ${s.root}`}
+      className={`${ms.root} ${s.root}${p.look ? ` ${p.look}` : ""}`}
       data-hop-off={hopOff || undefined}
       style={
         accent
@@ -460,7 +470,7 @@ export function GameShell(p: Props) {
       <div
         ref={p.stageRef}
         data-gl-stage
-        className={`${ms.stage} ${s.stage} ${p.shake ? ms.shake : ""}`}
+        className={`${ms.stage} ${s.stage} ${p.edge ? s.stageEdge : ""} ${p.shake ? ms.shake : ""}`}
       >
         <div className={ms.water} aria-hidden="true">
           <SceneBackdrop scene={p.scene} />
@@ -572,7 +582,7 @@ export function GameShell(p: Props) {
 
       <div className={ms.footerRow}>
         <p className={ms.hint}>
-          <CoachHelp coach={p.coach} hat={hat} hidden={!!p.end} />
+          <CoachHelp coach={p.coach} hat={hat} hidden={!!p.end || !!p.noCoach} />
           {p.help}
         </p>
         <div className={ms.audio}>{audio}</div>

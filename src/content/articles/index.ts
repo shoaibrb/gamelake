@@ -74,6 +74,9 @@ import airHockeyHowToPlay from "./en/how-to-play-air-hockey";
 import airHockeyTips from "./en/air-hockey-tips";
 import airHockeyHistory from "./en/air-hockey-history";
 import howToDrift from "./en/how-to-drift";
+import ragdollFightTips from "./en/ragdoll-fight-tips";
+import whatIsAParry from "./en/what-is-a-parry";
+import whatIsRagdollPhysics from "./en/what-is-ragdoll-physics";
 import whatIsDrifting from "./en/what-is-drifting";
 import bestDriftCars from "./en/best-drift-cars";
 import crazyEightsRules from "./en/crazy-eights-rules";
@@ -290,6 +293,9 @@ export const articles: Article[] = [
   howToDrift,
   whatIsDrifting,
   bestDriftCars,
+  ragdollFightTips,
+  whatIsAParry,
+  whatIsRagdollPhysics,
   crazyEightsRules,
   mauMauRules,
   makaoRules,

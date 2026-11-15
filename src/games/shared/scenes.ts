@@ -937,6 +937,13 @@ export const SCENES: Record<string, Scene> = {
       [88, -6, 240, "rgba(255, 45, 111, 0.06)"],
     ],
   },
+  stickragdoll: {
+    c: ["#2b1838", "#1a1026", "#0e0817"],
+    blobs: [
+      [18, -6, 240, "rgba(255, 150, 80, 0.08)"],
+      [86, -6, 220, "rgba(120, 200, 255, 0.06)"],
+    ],
+  },
   tabletennis: {
     c: ["#2a0e5a", "#16062f", "#0a0320"],
     blobs: [

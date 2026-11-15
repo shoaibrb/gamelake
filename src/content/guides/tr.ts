@@ -1046,6 +1046,32 @@ const tr: GuideSet = {
         ["Bu ping pong oyunu ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez."],
       ],
     },
+    stickragdoll: {
+      intro:
+        "Ragdoll Ruckus'ı oyna, ücretsiz bir stickman ragdoll dövüş oyunu: kendi kişiliği, kendi alayı ve çılgın bir Özel hareketi olan sekiz lastik gibi çöp adam dört sahnede kapışıyor. Yumrukları tekmelere bağla, rakibi havaya fırlatıp havada vurmaya devam et, tutup fırlat, beyzbol sopasından lastik tavuğa kadar sahneye düşen silahları kap. Kolay, Orta ya da Zor'da bir rakibi yen ya da çevrim içi bir arkadaşınla veya rastgele biriyle düello yap.",
+      howTo: [
+        "Dövüşçünü, sahneyi ve silah düşüp düşmeyeceğini seç. Her dövüş 3 rauntluk: rakibi nakavt et ya da süre bittiğinde daha çok canın olsun.",
+        "Sağa sola git, zıpla ve eğil. Blok için geri (rakipten uzağa) bas; vuruş geldiği an geriye dokunursan savuşturursun. Eğilip geri basınca alçak tekmeleri bloklarsın. Koşmak için bir yöne iki kez dokun.",
+        "Arka arkaya yumruk: kısa, kısa, düz, aperkat; Tekme seriyi duvardan sektiren dönen bir tekmeyle bitirir; Fırlat rakibi havaya kaldırır, peşinden zıplayıp havada vurmaya devam edersin.",
+        "Tut boyun kilidi yapar: diz at, sonra fırlat. Tutuşlar bloğu deler. Yakalanırsan kurtulmak için hızlıca Tut'a bas. Yere mi düştün? Yuvarlanmak için bir yöne bas.",
+        "Dövüştükçe chi göstergen dolar. Parlayınca Özel'e bas. Silahlar açıksa sahneye düşer: üstüne gel, almak için Tut'a, savurmak için Yumruk ya da Tekme'ye, fırlatmak için yine Tut'a bas.",
+      ],
+      tips: [
+        "Blokla, sonra cezalandır. Çoğu seri gelişi belli olan büyük bir vuruşla biter: blokla ya da savuştur, rakip toparlanmadan karşılık ver.",
+        "Sürekli bloklayanı tut. Tutuş savunmayı deler ve fırlatma rakibi baktığın yöne yollar.",
+        "Dövüşçünün Özel hareketini öğren. Script'in Lag Patlaması donar, ışınlanır ve kesik geç gelir; Trickster'ın Şapka Numarası seni küçültür ve saldıramazsın; Samon yiyerek iyileşir ama yemek yerken ona vurursan çift hasarlı bir göbek darbesi yersin; Syla'nın İç Huzur'u o iyileşirken seni oturtur.",
+        "Silahlar birkaç vuruşta yıpranır, sandalye ilk vuruşta kırılır. Silah bitmek üzereyken fırlat ve muz kabuklarına dikkat et.",
+        "Öğreniyor musun? Öğret'e bas: Hops ne zaman blok, çelme, tutuş ya da Özel yapacağını söyler. Yardımlı dövüşler antrenmandır, sıralamaya girmez.",
+      ],
+      faq: [
+        ["Stickman ragdoll dövüş oyunları nasıl oynanır?", "Hareket et, zıpla ve eğil, rakibin ters yönüne basarak blokla, Yumruk, Tekme, Fırlat ve Tut ile saldır. Vuruşlar kombolara dönüşür, çöp adamlar uçar, duvarlardan seker ve yuvarlanır. Dövüşü kazanmak için 2 raunt kazan."],
+        ["Dövüşçüler kimler?", "Sekiz kişi: ciddi ve hep lag'da olan Script; silindir şapkalı şakacı Trickster; hiçbir şeyi umursamayan Syla; hep aç olan Samon; sihirbaz Kuro; ve yeni gelen üç kişi, Volt, Ronin ve Juno. Hepsi birbirini tanır (yeniler hariç), o yüzden dövüşürken konuşurlar."],
+        ["Hangi silahlar var?", "Sahneye göre beyzbol sopası, tava, nunçaku, lastik tavuk, katlanır sandalye, muz, trafik konisi, şemsiye ve tırmık. Her biri farklı vurur ve birkaç vuruşta yıpranır; fırlatabilirsin de."],
+        ["Ragdoll Ruckus'ı bir arkadaşımla çevrim içi oynayabilir miyim?", "Evet. Çevrimiçi'yi, sonra Arkadaşınla oyna'yı seç ve bağlantıyı gönder ya da arayan bir sonraki kişiyle dövüşmek için Hızlı eşleşme'yi seç. Herkes kendi dövüşçüsünü seçer; sahne ve silahlar masanın ayarlarından gelir."],
+        ["Telefonda oynanır mı?", "Evet. Telefonda dövüşün altında bir kontrol paneli var: hareket, zıplama, eğilme ve blok için bir çubuk, Yumruk, Tekme, Fırlat, Tut, Özel ve Dalga düğmeleri; böylece parmakların dövüşçüleri kapatmaz. Bilgisayarda: A ve D hareket, W zıpla, S eğil, J yumruk, K tekme, U fırlat, O tut, I özel, E dalga."],
+        ["Ragdoll Ruckus ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcında ücretsiz oyna; indirme ve hesap gerekmez."],
+      ],
+    },
     drift: {
       intro:
         "Ücretsiz bir drift oyunu olan Drift Yarışı'nı online oyna: sekiz araba, iki tur ve arabanın arkasından 3D görünen dört pist. Gece neon ışıklı bir şehir olan Gece Yarısı Pisti'nde, güneşli sokaklarıyla Sakura Şehri'nde, gün batımında bir çöl olan Kum Kanyonu'nda ya da buzlu bir dağ yolu olan Buz Geçidi'nde yarış. Garajda GT kupe, hatchback ya da muscle car seç; drift puanı toplamak ve nitronu doldurmak için virajlarda kay, düzlüklerde turbo bas, duvarlardan ve diğer arabalardan uzak dur, çünkü her çarpma hızına ve kombona mal olur. Hops ve altı rakiple Kolay, Orta ya da Zor seviyede ya da çevrimiçi yedi kişiye kadar başka oyuncuyla, telefondan ya da bilgisayardan yarış.",

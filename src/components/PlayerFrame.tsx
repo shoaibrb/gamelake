@@ -151,6 +151,7 @@ export function PlayerFrame({
       <button
         type="button"
         className={`${s.fullBtn} ${full ? s.fullBtnOn : ""}`}
+        data-full-toggle
         onClick={app ? toLibrary : full ? exit : enter}
         aria-label={app ? LIBRARY[locale] : full ? close : open}
         title={app ? LIBRARY[locale] : full ? close : open}
