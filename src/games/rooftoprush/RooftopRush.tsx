@@ -391,22 +391,28 @@ export default function RooftopRush() {
   }, [phase]);
 
   // swipes
-  const touch = useRef<{ x: number; y: number; t: number } | null>(null);
+  const touch = useRef<{ x: number; y: number; t: number; swiped?: boolean } | null>(null);
   const down = (e: React.PointerEvent) => {
     if ((e.target as HTMLElement).closest("button")) return;
     touch.current = { x: e.clientX, y: e.clientY, t: performance.now() };
   };
-  const up = (e: React.PointerEvent) => {
+  // a swipe counts the moment the finger has moved far enough (not when it lifts); a second swipe in the same
+  // touch starts from where the first one fired. A touch that never moved far is a tap.
+  const SWIPE = 20;
+  const move = (e: React.PointerEvent) => {
     const t0 = touch.current;
-    touch.current = null;
-    const r = race.current;
-    if (!t0 || !r || phase !== "run") return;
-    const me = r.runners[meIx.current];
+    if (!t0 || phase !== "run" || !race.current) return;
     const dx = e.clientX - t0.x, dy = e.clientY - t0.y;
-    void me;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) { act("C"); return; }
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < SWIPE) return;
     if (Math.abs(dx) > Math.abs(dy)) act(dx < 0 ? "L" : "R");
     else act(dy < 0 ? "J" : "S");
+    touch.current = { x: e.clientX, y: e.clientY, t: performance.now(), swiped: true };
+  };
+  const up = () => {
+    const t0 = touch.current;
+    touch.current = null;
+    if (!t0 || !race.current || phase !== "run") return;
+    if (!t0.swiped) act("C");
   };
 
   const give = () => act("G");
@@ -457,8 +463,8 @@ export default function RooftopRush() {
   const problemNote = table.problem ? <p className={m.note}>{table.problem === "full" ? "That party is full or already running." : table.problem === "gone" ? "That party has ended." : "Online play isn't available right now."}</p> : null;
 
   return (
-    <div className={s.wrap} ref={wrap} onPointerDown={down} onPointerUp={up}
-      onPointerMove={(e) => { if (shop && e.buttons === 1 && !(e.target as HTMLElement).closest("button, input")) spin.current += e.movementX * 0.012; }}>
+    <div className={s.wrap} ref={wrap} onPointerDown={down} onPointerUp={up} onPointerCancel={() => { touch.current = null; }}
+      onPointerMove={(e) => { if (shop && e.buttons === 1 && !(e.target as HTMLElement).closest("button, input")) spin.current += e.movementX * 0.012; else move(e); }}>
       <div className={s.sky} />
       <canvas ref={canvas} className={s.canvas} />
       <div ref={tags} className={s.tags} style={phase === "menu" ? { display: "none" } : undefined}>
