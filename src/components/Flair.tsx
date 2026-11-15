@@ -1,5 +1,8 @@
-import type { CSSProperties } from "react";
-import { BALL_LOOK, FRAME_LOOK, backUrl, parseFlair, type Reward } from "@/lib/rewards";
+"use client";
+
+import { useId, type CSSProperties } from "react";
+import { BALL_LOOK, FRAME_LOOK, REWARDS, backUrl, parseFlair, rewardOf, tierOf, type Reward, type Tier } from "@/lib/rewards";
+import { avatarSvg } from "@/lib/avatarArt";
 import { ACHIEVEMENTS } from "@/games/shared/achievements";
 import m from "./rewards.module.css";
 
@@ -10,18 +13,56 @@ export function frameOf(code: string | null | undefined, crown?: boolean): strin
   return crown ? "crown" : parseFlair(code).frame;
 }
 
-/** A player's letter avatar inside the frame they wear (leaderboards, online seats, Me → Rewards). */
-export function FramedAvatar({ name, frame, size = "md" }: { name: string; frame: string; size?: "sm" | "md" | "lg" | "xl" }) {
+/** How a frame behaves on screen: plain ring, breathing glow, fire, orbiting sparkles, rainbow, gold. */
+const FRAME_FX: Record<string, string> = { sky: "fxRare", ember: "fxEmber", violet: "fxOrbit", aurora: "fxAurora", crown: "fxCrown", cane: "fxCane" };
+
+/** The tier a frame gives the name and title next to it. */
+export const frameTier = (frame: string): Tier | "gold" => (frame === "crown" ? "gold" : tierOf(rewardOf("frame", frame)));
+
+/** A player's picture (animated avatar or their letter) inside the frame they wear. */
+export function FramedAvatar({
+  name,
+  frame,
+  avatar = "letter",
+  size = "md",
+}: {
+  name: string;
+  frame: string;
+  avatar?: string;
+  size?: "sm" | "md" | "lg" | "xl" | "xxl";
+}) {
+  const uid = useId();
   let h = 0;
   for (const c of name) h = (h * 31 + c.charCodeAt(0)) | 0;
   const look = FRAME_LOOK[frame];
+  const fx = FRAME_FX[frame];
   const style = (look ? { "--ring": look.ring } : undefined) as CSSProperties | undefined;
+  const svg = avatarSvg(avatar, uid);
   return (
-    <span className={`${m.fav} ${m[`fav_${size}`]} ${look ? m.favOn : ""} ${look?.glow ? m.favGlow : ""}`} style={style} aria-hidden="true">
-      <span className={m.favIn} style={{ background: AV_COLOURS[Math.abs(h) % AV_COLOURS.length] }}>
-        {name.slice(0, 1).toUpperCase() || "★"}
-      </span>
+    <span className={`${m.fav} ${m[`fav_${size}`]} ${look ? m.favOn : ""} ${fx ? m[fx] : ""}`} style={style} aria-hidden="true">
+      {svg ? (
+        <span className={`${m.favIn} ${m.favArt}`} dangerouslySetInnerHTML={{ __html: svg }} />
+      ) : (
+        <span className={m.favIn} style={{ background: AV_COLOURS[Math.abs(h) % AV_COLOURS.length] }}>
+          {name.slice(0, 1).toUpperCase() || "★"}
+        </span>
+      )}
+      {frame === "violet" && (
+        <span className={m.orbit}>
+          <i />
+          <i />
+          <i />
+        </span>
+      )}
+      {frame === "aurora" && (
+        <>
+          <span className={m.twinkle} style={{ top: "-12%", left: "4%" }}>✦</span>
+          <span className={m.twinkle} style={{ bottom: "-6%", right: "-6%", animationDelay: ".7s" }}>✦</span>
+          <span className={m.twinkle} style={{ top: "30%", right: "-16%", animationDelay: "1.2s", fontSize: "0.7em" }}>✦</span>
+        </>
+      )}
       {frame === "crown" && <span className={m.favCrown}>👑</span>}
+      {frame === "cane" && <span className={m.favTree}>🎄</span>}
     </span>
   );
 }
@@ -29,8 +70,21 @@ export function FramedAvatar({ name, frame, size = "md" }: { name: string; frame
 /** The colour a name takes from its frame (undefined: normal ink). */
 export const nameColour = (frame: string) => FRAME_LOOK[frame]?.name;
 
-/** A small picture of a reward: the card back, the ball, the frame on your avatar, or the title tag. */
-export function RewardSwatch({ r, name, size = 1 }: { r: Reward; name: string; size?: number }) {
+/** Class for a name in its frame's tier: legendary rainbow, gold shine, epic glow. */
+export function nameClass(frame: string): string {
+  if (frame === "cane") return m.nmXmas;
+  const t = frameTier(frame);
+  return t === "l" ? m.nmLeg : t === "gold" ? m.nmGold : t === "e" ? m.nmEpic : "";
+}
+
+/** Class for a title tag by the title's own tier. */
+export const titleClass = (id: string) => {
+  const r = rewardOf("title", id);
+  return `${m.titleTag} ${r?.limited ? m.tt_x : m[`tt_${tierOf(r)}`]}`;
+};
+
+/** A small picture of a reward: the card back, the ball, the avatar, the frame on your avatar, or the title's badge icon. */
+export function RewardSwatch({ r, name, avatar, size = 1 }: { r: Reward; name: string; avatar?: string; size?: number }) {
   if (r.kind === "back")
     // eslint-disable-next-line @next/next/no-img-element -- static export
     return <img className={m.rwBack} src={backUrl(r.id)} alt="" width={46 * size} height={64 * size} loading="lazy" />;
@@ -43,7 +97,11 @@ export function RewardSwatch({ r, name, size = 1 }: { r: Reward; name: string; s
       />
     );
   }
-  if (r.kind === "frame") return <FramedAvatar name={name} frame={r.id} size={size > 1 ? "xl" : "lg"} />;
-  return <span className={m.rwTitleIcon}>{ACHIEVEMENTS.find((a) => a.id === r.id)?.icon ?? "🏷️"}</span>;
+  const big = size > 1.5 ? "xxl" : size > 1 ? "xl" : size < 0.8 ? "sm" : "lg";
+  if (r.kind === "avatar") return <FramedAvatar name={name} frame="none" avatar={r.id} size={big} />;
+  if (r.kind === "frame") return <FramedAvatar name={name} frame={r.id} avatar={avatar} size={big} />;
+  return <span className={m.rwTitleIcon}>{ACHIEVEMENTS.find((a) => a.id === r.id)?.icon ?? (r.limited ? "🎄" : "🏷️")}</span>;
 }
 
+/** All avatars, for code that lists them. */
+export const AVATARS = REWARDS.filter((r) => r.kind === "avatar");

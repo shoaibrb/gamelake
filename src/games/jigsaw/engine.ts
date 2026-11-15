@@ -4,6 +4,7 @@
  * math, so the same seed always gives the same cut (the Daily relies on that).
  */
 import { hashSeed, mulberry32 } from "../minesweeper/engine";
+import { xmasPictures } from "./xmasPictures";
 
 export type Difficulty = "easy" | "medium" | "hard";
 export type Mode = Difficulty | "daily";
@@ -38,7 +39,7 @@ export const pictures: Picture[] = SCENES.map((id) => ({
 }));
 
 export const pictureById = (id: string) =>
-  pictures.find((p) => p.id === id) ?? pictures[0];
+  pictures.find((p) => p.id === id) ?? xmasPictures.find((p) => p.id === id) ?? pictures[0];
 
 /** Columns × rows for each mode, per picture shape. Cells stay close to square. */
 const GRIDS: Record<Mode, Record<Picture["aspect"], [number, number]>> = {

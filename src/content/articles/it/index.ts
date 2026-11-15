@@ -1,4 +1,5 @@
 import type { TranslatedArticle } from "../types";
+import t_christmas_word_scramble from "./christmas-word-scramble";
 import t_christmas_party_games from "./christmas-party-games";
 import t_christmas_riddles_with_answers from "./christmas-riddles-with-answers";
 import t_christmas_trivia_questions from "./christmas-trivia-questions";
@@ -312,6 +313,7 @@ export const translations: TranslatedArticle[] = [
   t_how_to_set_up_backgammon,
   t_how_to_set_up_solitaire,
   t_how_to_solve_nonograms,
+  t_christmas_word_scramble,
   t_how_to_unscramble_words,
   t_how_to_win_2048,
   t_how_to_win_at_reversi,

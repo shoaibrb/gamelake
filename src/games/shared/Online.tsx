@@ -22,7 +22,8 @@ import type { TableApi } from "./useTable";
 import o from "./online.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
 import { FRAME_LOOK, parseFlair } from "@/lib/rewards";
-import { rewardsStrings } from "@/lib/rewardsStrings";
+import { nameClass } from "@/components/Flair";
+import { rewardsStrings, titleName } from "@/lib/rewardsStrings";
 import { retentionStrings } from "@/lib/retentionStrings";
 import { useOnline } from "@/lib/offline";
 import { offlineStrings } from "@/lib/offlineStrings";
@@ -571,7 +572,7 @@ export function OnlineBar({
     const fl = p && !p.bot ? parseFlair(p.hat) : null;
     const look = fl ? FRAME_LOOK[fl.frame] : undefined;
     const ring = look ? { boxShadow: `0 0 0 2px var(--surface-raised), 0 0 0 4px ${look.name}` } : undefined;
-    const title = fl && fl.title !== "none" ? (achNames[fl.title]?.[0] ?? "") : "";
+    const title = fl && fl.title !== "none" ? titleName(locale, fl.title, achNames) : "";
     const active = showTurn && v.status === "playing" && v.turn === i;
     const right = two && i !== v.you;
     return (
@@ -580,7 +581,7 @@ export function OnlineBar({
         {right && active && left !== null && <span className={`${o.clock} ${left <= 10 ? o.hurry : ""}`}>{t.secs(left)}</span>}
         <span className={o.who}>
           <span className={o.nameLine}>
-            <b style={look ? { color: look.name } : undefined}>{i === v.you ? t.you : p?.bot ? t.hop : (p?.name ?? "…")}</b>
+            <b className={fl ? nameClass(fl.frame) : undefined} style={look ? { color: look.name } : undefined}>{i === v.you ? t.you : p?.bot ? t.hop : (p?.name ?? "…")}</b>
             {hostMatters && i === host && <span className={o.hostTag}>{t.host}</span>}
           </span>
           <small>{p?.bot ? <HopsBadge size={14} /> : title ? `${title} · Lv ${p?.level ?? 1}` : `Lv ${p?.level ?? 1}`}</small>

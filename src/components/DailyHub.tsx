@@ -1,5 +1,6 @@
 "use client";
 
+import { EventCard } from "./EventCard";
 import { coverAlt } from "@/lib/games";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -112,6 +113,7 @@ export function DailyHub({ locale, items }: { locale: Locale; items: DailyItem[]
   return (
     <div className={s.hub}>
       <PageTracker page="daily" locale={locale} />
+      <EventCard locale={locale} compact />
       <div className={s.hubTop}>
         <section className={`${s.panel} ${s.todayPanel} ${all ? s.todayAll : ""}`} aria-labelledby="hub-title">
           <p className={s.date} suppressHydrationWarning>

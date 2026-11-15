@@ -7,6 +7,7 @@
  * DAILY_IDS is the shorter list of dailies actually offered and counted today.
  */
 import type { Profile } from "./profile";
+import { noteEventDay } from "@/lib/events";
 
 /**
  * Local calendar day, e.g. "2026-10-30": the same key every daily uses
@@ -126,6 +127,8 @@ export function markDaily(p: Profile, game: string, day: string, category?: stri
   if (before & bit) return false;
   const after = before | bit;
   p.dailyDays = { ...p.dailyDays, [day]: after };
+  // a limited-time event counts every day with a daily played
+  if (!before) p.ev = noteEventDay(p.ev, day).ev;
   if (p.dailyLast !== day) {
     p.dailyStreak = p.dailyLast === dayBefore(day) ? p.dailyStreak + 1 : 1;
     p.dailyBestStreak = Math.max(p.dailyBestStreak, p.dailyStreak);

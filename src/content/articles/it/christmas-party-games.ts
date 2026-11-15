@@ -60,7 +60,7 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "**Parole mescolate di Natale.** 30 giochi con le soluzioni: [parole mescolate di Natale](/guides/christmas-word-scramble/).",
+            "**Parole mescolate di Natale.** 30 giochi con le soluzioni: [parole mescolate di Natale](/it/guide/anagrammi-di-natale-con-soluzioni/).",
             "**Un torneo in famiglia.** Scegliete un classico (domino, Ludo, un gioco di carte) e giocate a eliminazione diretta con una piccola coppa per il vincitore."
           ]
         }

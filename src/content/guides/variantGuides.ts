@@ -8,6 +8,25 @@ import type { Guide } from "./types";
  */
 export const variantGuides: Record<Locale, Record<string, Guide>> = {
   en: {
+    "jigsaw-christmas": {
+      intro:
+        "Free Christmas jigsaw puzzles made from eight classic paintings: Bruegel's Hunters in the Snow, a Vienna Christmas market, Carl Larsson's Christmas Eve, skaters in Central Park, Silent Night and more. Pick a painting, choose Easy, Medium or Hard, and drag the pieces into place. The title and painter show under the puzzle, and there's nothing to download.",
+      howTo: [
+        "Tap Picture to choose a painting, then a size: Easy (12 pieces), Medium (35) or Hard (63).",
+        "Drag pieces from the tray onto the board; a piece in the right spot snaps in.",
+        "Finish the picture to win. Edges first is the classic way to start.",
+      ],
+      tips: [
+        "Sort out the edge pieces first and build the frame.",
+        "Group pieces by colour: sky, snow, coats, the Christmas tree.",
+        "On Easy and Medium a faint ghost of the picture shows where pieces go.",
+      ],
+      faq: [
+        ["Are these Christmas paintings free to use?", "Yes. They are all public domain: the painters died long ago, and the pictures come from museum open-access collections and Wikimedia Commons."],
+        ["Which Christmas paintings are there?", "Silent Night (Viggo Johansen), The Hunters in the Snow (Pieter Bruegel), Christmas Market Am Hof (Carl Wenzel Zajicek), Central Park in winter (Currier & Ives), Christmas Eve (Carl Larsson), Avercamp's skaters, Schweitzer's Strasbourg Christmas market and Tidemand's Norwegian Christmas."],
+        ["Can I race a friend?", "Yes. Choose Online and send the link: you both build the same puzzle at once."],
+      ],
+    },
     "solitaire-christmas": {
       intro:
         "Christmas Solitaire is classic Klondike solitaire dressed for the holidays: a pine-green felt table with snow in the corners and card backs wrapped like presents. Build the four foundations from Ace to King, free, with no download. Easy turns one card at a time, Medium and Hard turn three.",
@@ -330,6 +349,25 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   es: {
+    "jigsaw-christmas": {
+      intro:
+        "Puzzles de Navidad gratis con ocho cuadros clásicos: Los cazadores en la nieve de Bruegel, un mercado navideño en Viena, la Nochebuena de Carl Larsson, patinadores en Central Park, Noche de paz y más. Elige un cuadro y un nivel (fácil, medio o difícil) y arrastra las piezas. El título y el pintor aparecen bajo el puzzle; no hay nada que descargar.",
+      howTo: [
+        "Toca Imagen para elegir un cuadro y luego un tamaño: fácil (12 piezas), medio (35) o difícil (63).",
+        "Arrastra las piezas de la bandeja al tablero; si está en su sitio, encaja sola.",
+        "Completa la imagen para ganar. Empezar por los bordes es lo clásico.",
+      ],
+      tips: [
+        "Separa primero las piezas de borde y monta el marco.",
+        "Agrupa por colores: cielo, nieve, abrigos, el árbol de Navidad.",
+        "En fácil y medio se ve una sombra de la imagen que guía.",
+      ],
+      faq: [
+        ["¿Se pueden usar estos cuadros libremente?", "Sí. Son de dominio público: los pintores murieron hace mucho y las imágenes vienen de colecciones abiertas de museos y de Wikimedia Commons."],
+        ["¿Qué cuadros navideños hay?", "Noche de paz (Viggo Johansen), Los cazadores en la nieve (Bruegel), el mercado navideño Am Hof (Zajicek), Central Park en invierno (Currier & Ives), Nochebuena (Carl Larsson), los patinadores de Avercamp, el mercado de Estrasburgo de Schweitzer y la Navidad noruega de Tidemand."],
+        ["¿Puedo competir con un amigo?", "Sí. Elige Online y envía el enlace: los dos montáis el mismo puzzle a la vez."],
+      ],
+    },
     "solitaire-christmas": {
       intro:
         "El Solitario de Navidad es el Klondike de siempre vestido de fiesta: una mesa verde pino con nieve en las esquinas y dorsos de cartas envueltos como regalos. Sube los cuatro palos del As al Rey, gratis y sin descargas. Fácil saca una carta cada vez; medio y difícil, tres.",
@@ -652,6 +690,25 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   pt: {
+    "jigsaw-christmas": {
+      intro:
+        "Quebra-cabeças de Natal grátis com oito pinturas clássicas: Caçadores na neve de Bruegel, uma feira de Natal em Viena, a Véspera de Natal de Carl Larsson, patinadores no Central Park, Noite feliz e mais. Escolha uma pintura e um nível (fácil, médio ou difícil) e arraste as peças. O título e o pintor aparecem embaixo; não precisa baixar nada.",
+      howTo: [
+        "Toque em Imagem para escolher uma pintura e depois um tamanho: fácil (12 peças), médio (35) ou difícil (63).",
+        "Arraste as peças da bandeja para o tabuleiro; no lugar certo, ela encaixa sozinha.",
+        "Complete a imagem para vencer. Começar pelas bordas é o jeito clássico.",
+      ],
+      tips: [
+        "Separe primeiro as peças da borda e monte a moldura.",
+        "Agrupe por cor: céu, neve, casacos, a árvore de Natal.",
+        "No fácil e no médio aparece uma sombra da imagem como guia.",
+      ],
+      faq: [
+        ["Essas pinturas podem ser usadas livremente?", "Sim. Todas são de domínio público: os pintores morreram há muito tempo, e as imagens vêm de acervos abertos de museus e do Wikimedia Commons."],
+        ["Quais pinturas de Natal tem?", "Noite feliz (Viggo Johansen), Caçadores na neve (Bruegel), a feira de Natal Am Hof (Zajicek), Central Park no inverno (Currier & Ives), Véspera de Natal (Carl Larsson), os patinadores de Avercamp, a feira de Estrasburgo de Schweitzer e o Natal norueguês de Tidemand."],
+        ["Dá para competir com um amigo?", "Sim. Escolha Online e mande o link: vocês montam o mesmo quebra-cabeça ao mesmo tempo."],
+      ],
+    },
     "solitaire-christmas": {
       intro:
         "A Paciência de Natal é o Klondike de sempre com roupa de festa: uma mesa verde-pinheiro com neve nos cantos e versos das cartas embrulhados como presentes. Monte os quatro naipes do Ás ao Rei, grátis e sem download. O fácil vira uma carta por vez; médio e difícil, três.",
@@ -974,6 +1031,25 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   tr: {
+    "jigsaw-christmas": {
+      intro:
+        "Sekiz klasik tablodan ücretsiz yılbaşı yapbozları: Bruegel'in Karda Avcılar'ı, Viyana'da bir Noel pazarı, Carl Larsson'un Noel Arifesi, Central Park'ta patenciler, Sessiz Gece ve dahası. Bir tablo ve seviye seç (kolay, orta, zor), parçaları yerine sürükle. Tablonun adı ve ressamı yapbozun altında görünür; indirme yok.",
+      howTo: [
+        "Resim'e dokunup bir tablo, sonra bir boyut seç: kolay (12 parça), orta (35) ya da zor (63).",
+        "Parçaları tepsiden tahtaya sürükle; doğru yerdeki parça kendiliğinden oturur.",
+        "Resmi tamamlayınca kazanırsın. Kenarlardan başlamak klasik yoldur.",
+      ],
+      tips: [
+        "Önce kenar parçalarını ayır ve çerçeveyi kur.",
+        "Parçaları renge göre grupla: gökyüzü, kar, paltolar, yılbaşı ağacı.",
+        "Kolay ve orta seviyede resmin silik bir gölgesi yol gösterir.",
+      ],
+      faq: [
+        ["Bu tablolar serbestçe kullanılabilir mi?", "Evet. Hepsi kamu malı: ressamlar uzun zaman önce öldü ve görseller müzelerin açık koleksiyonlarından ve Wikimedia Commons'tan geliyor."],
+        ["Hangi tablolar var?", "Sessiz Gece (Viggo Johansen), Karda Avcılar (Bruegel), Am Hof Noel Pazarı (Zajicek), kışın Central Park (Currier & Ives), Noel Arifesi (Carl Larsson), Avercamp'ın patencileri, Schweitzer'in Strazburg pazarı ve Tidemand'ın Norveç Noeli."],
+        ["Bir arkadaşımla yarışabilir miyim?", "Evet. Çevrimiçi'yi seç ve bağlantıyı gönder: ikiniz aynı yapbozu aynı anda kurarsınız."],
+      ],
+    },
     "solitaire-christmas": {
       intro:
         "Yılbaşı Solitaire, bayram kıyafeti giymiş klasik Klondike: köşelerinde kar olan çam yeşili bir masa ve hediye paketi gibi sarılmış kart arkaları. Dört temeli Astan Papaza kadar diz; ücretsiz, indirme yok. Kolay seviye tek kart, orta ve zor seviye üç kart çeker.",
@@ -1296,6 +1372,25 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   fr: {
+    "jigsaw-christmas": {
+      intro:
+        "Des puzzles de Noël gratuits à partir de huit tableaux classiques : Les Chasseurs dans la neige de Bruegel, un marché de Noël à Vienne, le Réveillon de Carl Larsson, des patineurs à Central Park, Douce nuit et d'autres. Choisissez un tableau et un niveau (facile, moyen, difficile), puis glissez les pièces. Le titre et le peintre s'affichent sous le puzzle ; rien à télécharger.",
+      howTo: [
+        "Touchez Image pour choisir un tableau, puis une taille : facile (12 pièces), moyen (35) ou difficile (63).",
+        "Glissez les pièces du plateau vers le puzzle ; une pièce bien placée s'emboîte seule.",
+        "Terminez l'image pour gagner. Commencer par les bords, c'est la méthode classique.",
+      ],
+      tips: [
+        "Triez d'abord les pièces de bord et montez le cadre.",
+        "Regroupez par couleur : ciel, neige, manteaux, sapin de Noël.",
+        "En facile et moyen, une ombre de l'image guide le placement.",
+      ],
+      faq: [
+        ["Ces tableaux sont-ils libres d'usage ?", "Oui. Ils sont tous dans le domaine public : les peintres sont morts depuis longtemps et les images viennent des collections en accès libre des musées et de Wikimedia Commons."],
+        ["Quels tableaux de Noël y a-t-il ?", "Douce nuit (Viggo Johansen), Les Chasseurs dans la neige (Bruegel), le marché de Noël Am Hof (Zajicek), Central Park en hiver (Currier & Ives), le Réveillon (Carl Larsson), les patineurs d'Avercamp, la foire de Noël de Strasbourg de Schweitzer et le Noël norvégien de Tidemand."],
+        ["Peut-on faire la course avec un ami ?", "Oui. Choisissez En ligne et envoyez le lien : vous faites le même puzzle en même temps."],
+      ],
+    },
     "solitaire-christmas": {
       intro:
         "Le Solitaire de Noël, c'est le Klondike classique en tenue de fête : une table vert sapin avec de la neige dans les coins et des dos de cartes emballés comme des cadeaux. Montez les quatre familles de l'As au Roi, gratuitement et sans téléchargement. Facile retourne une carte à la fois, moyen et difficile trois.",
@@ -1623,6 +1718,25 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   de: {
+    "jigsaw-christmas": {
+      intro:
+        "Kostenlose Weihnachtspuzzle aus acht klassischen Gemälden: Bruegels Jäger im Schnee, ein Wiener Christkindlmarkt, Carl Larssons Heiligabend, Eisläufer im Central Park, Stille Nacht und mehr. Wähle ein Bild und eine Stufe (leicht, mittel, schwer) und zieh die Teile an ihren Platz. Titel und Maler stehen unter dem Puzzle; nichts zum Herunterladen.",
+      howTo: [
+        "Tippe auf Bild, wähle ein Gemälde und dann eine Größe: leicht (12 Teile), mittel (35) oder schwer (63).",
+        "Zieh Teile aus der Ablage aufs Brett; an der richtigen Stelle rastet ein Teil ein.",
+        "Vervollständige das Bild, um zu gewinnen. Mit dem Rand anzufangen ist der Klassiker.",
+      ],
+      tips: [
+        "Sortier zuerst die Randteile aus und bau den Rahmen.",
+        "Gruppier nach Farben: Himmel, Schnee, Mäntel, der Weihnachtsbaum.",
+        "Auf leicht und mittel zeigt ein blasser Schatten des Bildes, wohin die Teile gehören.",
+      ],
+      faq: [
+        ["Darf man diese Gemälde frei nutzen?", "Ja. Alle sind gemeinfrei: Die Maler sind lange tot, und die Bilder stammen aus offenen Museumssammlungen und von Wikimedia Commons."],
+        ["Welche Weihnachtsbilder gibt es?", "Stille Nacht (Viggo Johansen), Die Jäger im Schnee (Bruegel), Christkindlmarkt Am Hof (Zajicek), Central Park im Winter (Currier & Ives), Heiligabend (Carl Larsson), Avercamps Eisläufer, Schweitzers Straßburger Weihnachtsmarkt und Tidemands norwegische Weihnacht."],
+        ["Kann ich gegen Freunde puzzeln?", "Ja. Wähle Online und schick den Link: Ihr legt dasselbe Puzzle gleichzeitig."],
+      ],
+    },
     "solitaire-christmas": {
       intro:
         "Weihnachts-Solitär ist das klassische Klondike im Festtagskleid: ein tannengrüner Tisch mit Schnee in den Ecken und Kartenrücken wie eingepackte Geschenke. Leg die vier Farben vom Ass bis zum König ab, kostenlos und ohne Download. Leicht zieht eine Karte, mittel und schwer ziehen drei.",
@@ -1945,6 +2059,25 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   it: {
+    "jigsaw-christmas": {
+      intro:
+        "Puzzle di Natale gratis da otto dipinti classici: i Cacciatori nella neve di Bruegel, un mercatino di Natale a Vienna, la Vigilia di Carl Larsson, pattinatori a Central Park, Notte silenziosa e altri. Scegli un dipinto e un livello (facile, medio, difficile) e trascina i pezzi al loro posto. Titolo e pittore compaiono sotto il puzzle; niente da scaricare.",
+      howTo: [
+        "Tocca Immagine per scegliere un dipinto, poi una misura: facile (12 pezzi), medio (35) o difficile (63).",
+        "Trascina i pezzi dal vassoio al tavolo; al posto giusto il pezzo si incastra da solo.",
+        "Completa l'immagine per vincere. Partire dai bordi è il metodo classico.",
+      ],
+      tips: [
+        "Separa prima i pezzi del bordo e costruisci la cornice.",
+        "Raggruppa per colore: cielo, neve, cappotti, l'albero di Natale.",
+        "In facile e medio un'ombra dell'immagine ti guida.",
+      ],
+      faq: [
+        ["Questi dipinti si possono usare liberamente?", "Sì. Sono tutti di pubblico dominio: i pittori sono morti da tempo e le immagini vengono dalle collezioni aperte dei musei e da Wikimedia Commons."],
+        ["Quali dipinti di Natale ci sono?", "Notte silenziosa (Viggo Johansen), Cacciatori nella neve (Bruegel), il mercatino Am Hof (Zajicek), Central Park d'inverno (Currier & Ives), la Vigilia (Carl Larsson), i pattinatori di Avercamp, il mercatino di Strasburgo di Schweitzer e il Natale norvegese di Tidemand."],
+        ["Posso sfidare un amico?", "Sì. Scegli Online e manda il link: fate lo stesso puzzle nello stesso momento."],
+      ],
+    },
     "solitaire-christmas": {
       intro:
         "Il Solitario di Natale è il classico Klondike vestito a festa: un tavolo verde abete con la neve negli angoli e i dorsi delle carte incartati come regali. Costruisci i quattro semi dall'Asso al Re, gratis e senza download. Facile gira una carta alla volta, medio e difficile tre.",
@@ -2267,6 +2400,25 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   pl: {
+    "jigsaw-christmas": {
+      intro:
+        "Darmowe puzzle świąteczne z ośmiu klasycznych obrazów: Myśliwi na śniegu Bruegla, jarmark świąteczny w Wiedniu, Wigilia Carla Larssona, łyżwiarze w Central Parku, Cicha noc i inne. Wybierz obraz i poziom (łatwy, średni, trudny) i przeciągaj elementy na miejsce. Tytuł i malarz są pod puzzlami; nic nie trzeba pobierać.",
+      howTo: [
+        "Dotknij Obraz, wybierz obraz, a potem rozmiar: łatwy (12 elementów), średni (35) albo trudny (63).",
+        "Przeciągaj elementy z tacy na planszę; we właściwym miejscu element sam się dopasuje.",
+        "Ułóż cały obraz, żeby wygrać. Klasycznie zaczyna się od brzegów.",
+      ],
+      tips: [
+        "Najpierw wybierz elementy brzegowe i ułóż ramkę.",
+        "Grupuj według kolorów: niebo, śnieg, płaszcze, choinka.",
+        "Na łatwym i średnim poziomie blady cień obrazu podpowiada, gdzie co pasuje.",
+      ],
+      faq: [
+        ["Czy te obrazy można swobodnie wykorzystywać?", "Tak. Wszystkie są w domenie publicznej: malarze zmarli dawno temu, a obrazy pochodzą z otwartych zbiorów muzeów i z Wikimedia Commons."],
+        ["Jakie obrazy świąteczne są w grze?", "Cicha noc (Viggo Johansen), Myśliwi na śniegu (Bruegel), jarmark Am Hof (Zajicek), Central Park zimą (Currier & Ives), Wigilia (Carl Larsson), łyżwiarze Avercampa, jarmark w Strasburgu Schweitzera i norweskie święta Tidemanda."],
+        ["Czy mogę ścigać się z przyjacielem?", "Tak. Wybierz Online i wyślij link: oboje układacie te same puzzle jednocześnie."],
+      ],
+    },
     "solitaire-christmas": {
       intro:
         "Pasjans świąteczny to klasyczny Klondike w odświętnym wydaniu: zielony jak choinka stół ze śniegiem w rogach i rewersy kart zapakowane jak prezenty. Ułóż cztery kolory od asa do króla, za darmo i bez pobierania. Łatwy odkrywa po jednej karcie, średni i trudny po trzy.",

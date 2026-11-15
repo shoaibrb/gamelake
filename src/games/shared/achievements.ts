@@ -44,7 +44,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: "level-5", icon: "⭐", goal: 5, value: (c) => c.level },
   { id: "level-10", icon: "🌠", goal: 10, value: (c) => c.level },
   // id kept from the hats days (saved badges); since 15 Nov 2026 it is "Collector": unlock 10 rewards
-  { id: "hats-5", icon: "🎁", goal: COLLECTOR_GOAL, value: (c) => ownedCount({ level: c.level, ach: c.p.ach }) },
+  { id: "hats-5", icon: "🎁", goal: COLLECTOR_GOAL, value: (c) => ownedCount({ level: c.level, ach: c.p.ach, ev: c.p.ev }) },
 ];
 
 /** Goals that depend on the site (number of games / daily categories). */

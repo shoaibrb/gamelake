@@ -1,6 +1,6 @@
 /** Strings for rewards (Me → Rewards, leaderboard flair, the unlock on the end card). Titles reuse the badge names. */
 import type { Locale } from "./i18n";
-import type { RewardKind } from "./rewards";
+import type { RewardKind, Tier } from "./rewards";
 
 export type RewardsStrings = {
   title: string;
@@ -20,14 +20,18 @@ export type RewardsStrings = {
   lastWeek: string;
   noTitle: string;
   names: Record<string, string>;
+  tiers: Record<Tier, string>;
+  seenAs: string;
+  unlockedAt: (n: number) => string;
+  later: string;
 };
 
 const en: RewardsStrings = {
   title: "Rewards",
   open: "See all rewards",
   sub: "Unlock them by levelling up and earning badges.",
-  tabs: { back: "Card backs", ball: "Golf balls", frame: "Frames", title: "Titles" },
-  kindNote: { back: "Used in your card games", ball: "Mini Golf, solo and online", frame: "Round your name on leaderboards", title: "Shown under your name" },
+  tabs: { avatar: "Avatars", back: "Card backs", ball: "Golf balls", frame: "Frames", title: "Titles" },
+  kindNote: { avatar: "Your picture on leaderboards and at online tables", back: "Used in your card games", ball: "Mini Golf, solo and online", frame: "Round your name on leaderboards", title: "Shown under your name" },
   on: "ON",
   use: "Use",
   level: (n) => `Level ${n}`,
@@ -40,18 +44,24 @@ const en: RewardsStrings = {
   lastWeek: "#1 last week",
   noTitle: "No title",
   names: {
+    cane: "Candy Cane", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Holiday Hero",
+    letter: "Letter", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
     classic: "Classic", felt: "Felt Green", ruby: "Ruby Crest", vinyl: "Vinyl", starry: "Starry Night", prism: "Prism",
     white: "Classic white", sunny: "Sunny", candy: "Candy", mint: "Mint", neon: "Neon", galaxy: "Galaxy",
     none: "No frame", leaf: "Leaf", rose: "Rose", ember: "Ember", sky: "Sky", violet: "Violet", aurora: "Aurora",
   },
+  tiers: { c: "Common", r: "Rare", e: "Epic", l: "Legendary" },
+  seenAs: "This is how others see you",
+  unlockedAt: (n) => `Unlocked at level ${n}`,
+  later: "Later",
 };
 
 const es: RewardsStrings = {
   title: "Premios",
   open: "Ver todos los premios",
   sub: "Desbloquéalos subiendo de nivel y ganando insignias.",
-  tabs: { back: "Dorsos", ball: "Bolas de golf", frame: "Marcos", title: "Títulos" },
-  kindNote: { back: "En tus juegos de cartas", ball: "Minigolf, solo y online", frame: "Alrededor de tu nombre en las clasificaciones", title: "Bajo tu nombre" },
+  tabs: { avatar: "Avatares", back: "Dorsos", ball: "Bolas de golf", frame: "Marcos", title: "Títulos" },
+  kindNote: { avatar: "Tu imagen en las clasificaciones y en las mesas online", back: "En tus juegos de cartas", ball: "Minigolf, solo y online", frame: "Alrededor de tu nombre en las clasificaciones", title: "Bajo tu nombre" },
   on: "PUESTO",
   use: "Usar",
   level: (n) => `Nivel ${n}`,
@@ -64,18 +74,24 @@ const es: RewardsStrings = {
   lastWeek: "N.º 1 la semana pasada",
   noTitle: "Sin título",
   names: {
+    cane: "Bastón de caramelo", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Héroe navideño",
+    letter: "Letra", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
     classic: "Clásico", felt: "Tapete verde", ruby: "Escudo rubí", vinyl: "Vinilo", starry: "Noche estrellada", prism: "Prisma",
     white: "Blanca clásica", sunny: "Sol", candy: "Caramelo", mint: "Menta", neon: "Neón", galaxy: "Galaxia",
     none: "Sin marco", leaf: "Hoja", rose: "Rosa", ember: "Brasa", sky: "Cielo", violet: "Violeta", aurora: "Aurora",
   },
+  tiers: { c: "Común", r: "Raro", e: "Épico", l: "Legendario" },
+  seenAs: "Así te ven los demás",
+  unlockedAt: (n) => `Desbloqueado en el nivel ${n}`,
+  later: "Luego",
 };
 
 const pt: RewardsStrings = {
   title: "Prêmios",
   open: "Ver todos os prêmios",
   sub: "Desbloqueie subindo de nível e ganhando medalhas.",
-  tabs: { back: "Versos", ball: "Bolas de golfe", frame: "Molduras", title: "Títulos" },
-  kindNote: { back: "Nos seus jogos de cartas", ball: "Minigolfe, solo e online", frame: "Em volta do seu nome nos rankings", title: "Embaixo do seu nome" },
+  tabs: { avatar: "Avatares", back: "Versos", ball: "Bolas de golfe", frame: "Molduras", title: "Títulos" },
+  kindNote: { avatar: "Sua imagem nos rankings e nas mesas online", back: "Nos seus jogos de cartas", ball: "Minigolfe, solo e online", frame: "Em volta do seu nome nos rankings", title: "Embaixo do seu nome" },
   on: "EM USO",
   use: "Usar",
   level: (n) => `Nível ${n}`,
@@ -88,18 +104,24 @@ const pt: RewardsStrings = {
   lastWeek: "Nº 1 na semana passada",
   noTitle: "Sem título",
   names: {
+    cane: "Bengala doce", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Herói das festas",
+    letter: "Letra", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
     classic: "Clássico", felt: "Feltro verde", ruby: "Brasão rubi", vinyl: "Vinil", starry: "Noite estrelada", prism: "Prisma",
     white: "Branca clássica", sunny: "Sol", candy: "Doce", mint: "Menta", neon: "Neon", galaxy: "Galáxia",
     none: "Sem moldura", leaf: "Folha", rose: "Rosa", ember: "Brasa", sky: "Céu", violet: "Violeta", aurora: "Aurora",
   },
+  tiers: { c: "Comum", r: "Raro", e: "Épico", l: "Lendário" },
+  seenAs: "É assim que os outros te veem",
+  unlockedAt: (n) => `Desbloqueado no nível ${n}`,
+  later: "Depois",
 };
 
 const tr: RewardsStrings = {
   title: "Ödüller",
   open: "Tüm ödülleri gör",
   sub: "Seviye atlayıp rozet kazanarak aç.",
-  tabs: { back: "Kart arkaları", ball: "Golf topları", frame: "Çerçeveler", title: "Unvanlar" },
-  kindNote: { back: "Kart oyunlarında", ball: "Mini golf, tek ve çevrimiçi", frame: "Sıralamalarda adının çevresinde", title: "Adının altında" },
+  tabs: { avatar: "Avatarlar", back: "Kart arkaları", ball: "Golf topları", frame: "Çerçeveler", title: "Unvanlar" },
+  kindNote: { avatar: "Sıralamalarda ve çevrimiçi masalarda resmin", back: "Kart oyunlarında", ball: "Mini golf, tek ve çevrimiçi", frame: "Sıralamalarda adının çevresinde", title: "Adının altında" },
   on: "AÇIK",
   use: "Kullan",
   level: (n) => `Seviye ${n}`,
@@ -112,18 +134,24 @@ const tr: RewardsStrings = {
   lastWeek: "Geçen hafta 1.",
   noTitle: "Unvan yok",
   names: {
+    cane: "Şeker kamış", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Yılbaşı kahramanı",
+    letter: "Harf", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
     classic: "Klasik", felt: "Yeşil çuha", ruby: "Yakut arma", vinyl: "Plak", starry: "Yıldızlı gece", prism: "Prizma",
     white: "Klasik beyaz", sunny: "Güneş", candy: "Şeker", mint: "Nane", neon: "Neon", galaxy: "Galaksi",
     none: "Çerçeve yok", leaf: "Yaprak", rose: "Gül", ember: "Kor", sky: "Gökyüzü", violet: "Menekşe", aurora: "Kutup ışığı",
   },
+  tiers: { c: "Sıradan", r: "Nadir", e: "Epik", l: "Efsanevi" },
+  seenAs: "Diğerleri seni böyle görüyor",
+  unlockedAt: (n) => `${n}. seviyede açıldı`,
+  later: "Sonra",
 };
 
 const fr: RewardsStrings = {
   title: "Récompenses",
   open: "Voir toutes les récompenses",
   sub: "Débloquez-les en montant de niveau et en gagnant des badges.",
-  tabs: { back: "Dos de cartes", ball: "Balles de golf", frame: "Cadres", title: "Titres" },
-  kindNote: { back: "Dans vos jeux de cartes", ball: "Mini-golf, en solo et en ligne", frame: "Autour de votre nom dans les classements", title: "Sous votre nom" },
+  tabs: { avatar: "Avatars", back: "Dos de cartes", ball: "Balles de golf", frame: "Cadres", title: "Titres" },
+  kindNote: { avatar: "Votre image dans les classements et aux tables en ligne", back: "Dans vos jeux de cartes", ball: "Mini-golf, en solo et en ligne", frame: "Autour de votre nom dans les classements", title: "Sous votre nom" },
   on: "ACTIF",
   use: "Utiliser",
   level: (n) => `Niveau ${n}`,
@@ -136,18 +164,24 @@ const fr: RewardsStrings = {
   lastWeek: "N° 1 la semaine dernière",
   noTitle: "Sans titre",
   names: {
+    cane: "Sucre d'orge", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Héros des fêtes",
+    letter: "Lettre", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
     classic: "Classique", felt: "Tapis vert", ruby: "Blason rubis", vinyl: "Vinyle", starry: "Nuit étoilée", prism: "Prisme",
     white: "Blanche classique", sunny: "Soleil", candy: "Bonbon", mint: "Menthe", neon: "Néon", galaxy: "Galaxie",
     none: "Sans cadre", leaf: "Feuille", rose: "Rose", ember: "Braise", sky: "Ciel", violet: "Violet", aurora: "Aurore",
   },
+  tiers: { c: "Commun", r: "Rare", e: "Épique", l: "Légendaire" },
+  seenAs: "C'est ainsi que les autres vous voient",
+  unlockedAt: (n) => `Débloqué au niveau ${n}`,
+  later: "Plus tard",
 };
 
 const de: RewardsStrings = {
   title: "Belohnungen",
   open: "Alle Belohnungen",
   sub: "Schalte sie mit Levels und Abzeichen frei.",
-  tabs: { back: "Kartenrücken", ball: "Golfbälle", frame: "Rahmen", title: "Titel" },
-  kindNote: { back: "In deinen Kartenspielen", ball: "Minigolf, allein und online", frame: "Um deinen Namen in den Bestenlisten", title: "Unter deinem Namen" },
+  tabs: { avatar: "Avatare", back: "Kartenrücken", ball: "Golfbälle", frame: "Rahmen", title: "Titel" },
+  kindNote: { avatar: "Dein Bild in Bestenlisten und an Online-Tischen", back: "In deinen Kartenspielen", ball: "Minigolf, allein und online", frame: "Um deinen Namen in den Bestenlisten", title: "Unter deinem Namen" },
   on: "AN",
   use: "Nutzen",
   level: (n) => `Level ${n}`,
@@ -160,18 +194,24 @@ const de: RewardsStrings = {
   lastWeek: "Platz 1 letzte Woche",
   noTitle: "Kein Titel",
   names: {
+    cane: "Zuckerstange", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Feiertagsheld",
+    letter: "Buchstabe", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
     classic: "Klassisch", felt: "Grüner Filz", ruby: "Rubinwappen", vinyl: "Vinyl", starry: "Sternennacht", prism: "Prisma",
     white: "Klassisch weiß", sunny: "Sonne", candy: "Bonbon", mint: "Minze", neon: "Neon", galaxy: "Galaxie",
     none: "Kein Rahmen", leaf: "Blatt", rose: "Rose", ember: "Glut", sky: "Himmel", violet: "Violett", aurora: "Polarlicht",
   },
+  tiers: { c: "Gewöhnlich", r: "Selten", e: "Episch", l: "Legendär" },
+  seenAs: "So sehen dich die anderen",
+  unlockedAt: (n) => `Freigeschaltet auf Level ${n}`,
+  later: "Später",
 };
 
 const pl: RewardsStrings = {
   title: "Nagrody",
   open: "Zobacz wszystkie nagrody",
   sub: "Odblokujesz je, zdobywając poziomy i odznaki.",
-  tabs: { back: "Rewersy kart", ball: "Piłki golfowe", frame: "Ramki", title: "Tytuły" },
-  kindNote: { back: "W twoich grach karcianych", ball: "Minigolf, solo i online", frame: "Wokół twojej nazwy w rankingach", title: "Pod twoją nazwą" },
+  tabs: { avatar: "Awatary", back: "Rewersy kart", ball: "Piłki golfowe", frame: "Ramki", title: "Tytuły" },
+  kindNote: { avatar: "Twój obrazek w rankingach i przy stołach online", back: "W twoich grach karcianych", ball: "Minigolf, solo i online", frame: "Wokół twojej nazwy w rankingach", title: "Pod twoją nazwą" },
   on: "WŁ.",
   use: "Użyj",
   level: (n) => `Poziom ${n}`,
@@ -184,18 +224,24 @@ const pl: RewardsStrings = {
   lastWeek: "Nr 1 w zeszłym tygodniu",
   noTitle: "Bez tytułu",
   names: {
+    cane: "Laska cukrowa", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Świąteczny bohater",
+    letter: "Litera", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
     classic: "Klasyczny", felt: "Zielone sukno", ruby: "Rubinowy herb", vinyl: "Winyl", starry: "Gwiaździsta noc", prism: "Pryzmat",
     white: "Klasyczna biała", sunny: "Słoneczna", candy: "Cukierek", mint: "Miętowa", neon: "Neon", galaxy: "Galaktyka",
     none: "Bez ramki", leaf: "Liść", rose: "Róża", ember: "Żar", sky: "Niebo", violet: "Fiolet", aurora: "Zorza",
   },
+  tiers: { c: "Zwykły", r: "Rzadki", e: "Epicki", l: "Legendarny" },
+  seenAs: "Tak widzą cię inni",
+  unlockedAt: (n) => `Odblokowano na poziomie ${n}`,
+  later: "Później",
 };
 
 const it: RewardsStrings = {
   title: "Premi",
   open: "Vedi tutti i premi",
   sub: "Sbloccali salendo di livello e vincendo distintivi.",
-  tabs: { back: "Dorsi", ball: "Palline da golf", frame: "Cornici", title: "Titoli" },
-  kindNote: { back: "Nei tuoi giochi di carte", ball: "Minigolf, da solo e online", frame: "Intorno al tuo nome nelle classifiche", title: "Sotto il tuo nome" },
+  tabs: { avatar: "Avatar", back: "Dorsi", ball: "Palline da golf", frame: "Cornici", title: "Titoli" },
+  kindNote: { avatar: "La tua immagine in classifica e ai tavoli online", back: "Nei tuoi giochi di carte", ball: "Minigolf, da solo e online", frame: "Intorno al tuo nome nelle classifiche", title: "Sotto il tuo nome" },
   on: "ATTIVO",
   use: "Usa",
   level: (n) => `Livello ${n}`,
@@ -208,17 +254,28 @@ const it: RewardsStrings = {
   lastWeek: "N. 1 la settimana scorsa",
   noTitle: "Nessun titolo",
   names: {
+    cane: "Bastoncino di zucchero", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Eroe delle feste",
+    letter: "Lettera", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
     classic: "Classico", felt: "Panno verde", ruby: "Stemma rubino", vinyl: "Vinile", starry: "Notte stellata", prism: "Prisma",
     white: "Bianca classica", sunny: "Sole", candy: "Caramella", mint: "Menta", neon: "Neon", galaxy: "Galassia",
     none: "Nessuna cornice", leaf: "Foglia", rose: "Rosa", ember: "Brace", sky: "Cielo", violet: "Viola", aurora: "Aurora",
   },
+  tiers: { c: "Comune", r: "Raro", e: "Epico", l: "Leggendario" },
+  seenAs: "Così ti vedono gli altri",
+  unlockedAt: (n) => `Sbloccato al livello ${n}`,
+  later: "Dopo",
 };
 
 export const rewardsStrings: Record<Locale, RewardsStrings> = { en, es, pt, tr, fr, de, pl, it };
 
 /** The display name of a reward: titles use the badge names (passed in), the rest come from `names`. */
 export function rewardName(s: RewardsStrings, kind: RewardKind, id: string, badges: Record<string, [string, string]>): string {
-  if (kind === "title") return id === "none" ? s.noTitle : (badges[id]?.[0] ?? id);
+  if (kind === "title") return id === "none" ? s.noTitle : (badges[id]?.[0] ?? s.names[id] ?? id);
   if (kind === "back" && id === "none") return s.names.classic;
   return s.names[id] ?? id;
+}
+
+/** A title's name for boards and seats: a badge name, or an event title's own name. */
+export function titleName(locale: Locale, id: string, badges: Record<string, [string, string]>): string {
+  return badges[id]?.[0] ?? rewardsStrings[locale].names[id] ?? id;
 }

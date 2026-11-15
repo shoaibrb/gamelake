@@ -245,12 +245,12 @@ export class Table {
     if (!this.p) return;
     const { cols, rows } = this.p.cut;
     const ra = (this.p.aspect * rows) / cols; // cell width / height
-    // pieces wait in the tray at a handy size (big enough to grab), whatever the board's scale
-    const trayPiece = phone ? 76 : 92;
     const fit = (ch: number, side: boolean, want: number) => {
       const cw = ch * ra;
       const k = Math.min(cw, ch);
       const m = TAB * k;
+      // pieces wait in the tray at a handy size (big enough to grab); a tray beside a big board grows with it
+      const trayPiece = phone ? 80 : !side ? 92 : Math.min(120, Math.max(92, 0.55 * (Math.max(cw, ch) + 2 * m)));
       const ts = Math.min(1, trayPiece / Math.max(cw + 2 * m, ch + 2 * m));
       const slotW = (cw + 2 * m) * ts + GAP;
       const slotH = (ch + 2 * m) * ts + GAP;
@@ -258,19 +258,22 @@ export class Table {
       const bh = rows * ch;
       if (!side) {
         const lines = want;
-        const H = bh + 2 * m + 10 + lines * slotH + 2 * TRAY_PAD;
-        const ok = bw + 2 * m + 8 <= W && H <= Hmax;
+        // the board's outer edges are flat, so it needs no margin for tabs above it either
+        const H = bh + 14 + lines * slotH + 2 * TRAY_PAD;
+        // the board's outer edges are flat, so it may run almost to the sides (tabs only stick out inside)
+        const ok = bw + 8 <= W && H <= Hmax;
         return { ok, H, lines, slotW, slotH, bw, bh, m, cw, ts };
       }
-      const trayW = W - bw - 2 * m - 24;
+      const trayW = W - bw - 26;
       const lines = Math.floor((trayW - 2 * TRAY_PAD) / slotW);
-      const H = bh + 2 * m + 12;
+      const H = bh + 12;
       const ok = lines >= 2 && H <= Hmax;
       return { ok, H, lines, slotW, slotH, bw, bh, m, cw, ts };
     };
     const best = (side: boolean, want: number) => {
       let lo = 8;
-      let hi = 150;
+      // no fixed cap: on a big screen (or full screen) the board takes all the room it's given
+      let hi = 1200;
       if (!fit(lo, side, want).ok) return 0;
       for (let k = 0; k < 24; k++) {
         const mid = (lo + hi) / 2;
@@ -281,9 +284,11 @@ export class Table {
     };
     const one = best(false, 1);
     const two = best(false, 2);
-    // two rows of tray show more pieces; one row only if it makes the board much bigger
-    const want = two >= one * 0.85 ? 2 : 1;
-    const below = want === 2 ? two : one;
+    // two rows of tray show more pieces; one row only if it makes the board much bigger;
+    // a third row when there's height to spare anyway (an upright phone in full screen)
+    let want = two >= one * 0.85 ? 2 : 1;
+    if (want === 2 && best(false, 3) >= two * 0.98) want = 3;
+    const below = want === 1 ? one : want === 2 ? two : best(false, 3);
     const beside = phone ? 0 : best(true, 0);
     const side = beside > below * 1.08;
     const ch = Math.max(8, Math.floor(side ? beside : below || 20));
@@ -292,8 +297,8 @@ export class Table {
     if (!side) {
       const H = Math.ceil(f.H);
       const bx = Math.round((W - f.bw) / 2);
-      const by = Math.round(f.m + 4);
-      const ty = Math.round(by + f.bh + f.m + 6);
+      const by = 4;
+      const ty = Math.round(by + f.bh + 10);
       L = {
         W,
         H,
@@ -314,9 +319,9 @@ export class Table {
       };
     } else {
       const H = Math.ceil(f.H);
-      const bx = Math.round(f.m + 6);
+      const bx = 6;
       const by = Math.round((H - f.bh) / 2);
-      const tx = Math.round(bx + f.bw + f.m + 12);
+      const tx = Math.round(bx + f.bw + 14);
       L = {
         W,
         H,
