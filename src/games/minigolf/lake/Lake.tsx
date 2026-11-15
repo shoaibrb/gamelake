@@ -17,14 +17,15 @@ import type { Mood } from "../../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../../shared/profile";
 import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../../shared/sfx";
-import { golfMusic, golfSfx } from "./audio";
+import { courseMusic, golfSfx } from "./audio";
 import { takeDailyLink } from "../../shared/dailies";
 import { useSponsorLogoImage } from "../../shared/SponsorContext";
 import { onlineStrings } from "../../shared/onlineStrings";
 import { useEmbed } from "../../shared/EmbedContext";
 import { golfStrings, vsParText } from "../strings";
 import { LILY_LAKE } from "./course";
-import { COURSES, COURSE_ICON, COURSE_IDS, courseNames, type CourseId } from "./courses";
+import { COURSES, COURSE_ICON, courseNames, type CourseId } from "./courses";
+import { Clubhouse } from "./Clubhouse";
 import {
   ANG,
   HZ,
@@ -32,6 +33,8 @@ import {
   angOf,
   heightAt,
   holePoints,
+  nearest,
+  topAt,
   mulberry,
   mulligan,
   newCard,
@@ -60,9 +63,14 @@ import { lakeStrings } from "./strings";
 import s from "./lake.module.css";
 
 export type LakeMode = "easy" | "medium" | "hard" | "daily";
-const SAVE = "gl-golf-lake-save";
 /** The Lake Course Daily's first day (its number counts from here). */
 export const LAKE_DAILY_FROM = "2026-11-11";
+/**
+ * From this day the Daily is on Hedgerow Park (6 of its 9 holes); before it, Lily Lake's old 18 holes as they were, so
+ * a day's Daily never changes mid-day when the course is swapped.
+ */
+export const GARDEN_DAILY_FROM = "2026-11-16";
+const oldDaily = (day = todayKey()) => day < GARDEN_DAILY_FROM;
 const MAX_STROKES: Record<LakeMode, number> = {
   easy: 8,
   medium: 8,
@@ -93,6 +101,7 @@ const variants = new Map<string, Hole[]>();
 /** The course being played (the Daily is always on Lily Lake). */
 let CID: CourseId = "lily";
 function courseFor(md: LakeMode): Hole[] {
+  if (md === "daily" && oldDaily()) return LILY_LAKE;
   const cid: CourseId = md === "daily" ? "lily" : CID;
   const kind = md === "easy" ? "easy" : md === "hard" ? "hard" : "plain";
   const key = `${cid}:${kind}`;
@@ -106,7 +115,10 @@ function courseFor(md: LakeMode): Hole[] {
 }
 let COURSE: Hole[] = LILY_LAKE;
 /** Each course keeps its own round in progress and its own bests. */
-const saveKey = () => (CID === "lily" ? SAVE : `gl-golf-${CID}-save`);
+/** Storage name of a course: Canyon Mesas was rebuilt as 9 puzzle holes (Nov 2026), so its saves and bests start fresh. */
+const ckey = () => (CID === "canyon" ? "canyon9" : CID === "neon" ? "neon9" : CID === "lily" ? "garden9" : CID === "frost" ? "frost9" : CID);
+/** (Lily Lake's old save stays under its old key: Hedgerow Park starts fresh, like the other reworked courses.) */
+const saveKey = () => `gl-golf-${ckey()}-save`;
 /** The glow round the ball while an item is on for the putt. */
 const ITEM_AURA: Record<string, string> = { ghost: "#b9a8ff", magnet: "#ff6b6b", sticky: "#c8f53b" };
 /** Easy's dotted preview: how far along the real roll it reaches. */
@@ -143,10 +155,23 @@ function store<T>(k: string, v?: T | null): T | null {
 }
 const pick = <T,>(l: readonly T[]) => l[Math.floor(Math.random() * l.length)];
 const bestKey = (m: LakeMode) =>
-  `gl-golf-${CID !== "lily" && m !== "daily" ? CID : "lake"}-best-${m === "daily" ? `daily-${todayKey()}` : m}`;
+  `gl-golf-${m !== "daily" ? ckey() : "lake"}-best-${m === "daily" ? `daily-${todayKey()}` : m}`;
 
 /** The day's six holes: a stretch of the course, walking a shuffled order so starts don't repeat soon. */
 export function dailyHoles(day = todayKey()): number[] {
+  if (!oldDaily(day)) {
+    // Hedgerow Park: 6 of its 9 holes in course order, walking a shuffled list of all 84 picks
+    const all: number[][] = [];
+    for (let a = 0; a < 9; a++) for (let b = a + 1; b < 9; b++) for (let c = b + 1; c < 9; c++) all.push([0, 1, 2, 3, 4, 5, 6, 7, 8].filter((i) => i !== a && i !== b && i !== c));
+    const n = Math.max(0, dailyNumber(day) - dailyNumber(GARDEN_DAILY_FROM));
+    const round = Math.floor(n / all.length);
+    const r = mulberry(7171 + round * 131);
+    for (let i = all.length - 1; i > 0; i--) {
+      const j = Math.floor(r() * (i + 1));
+      [all[i], all[j]] = [all[j], all[i]];
+    }
+    return all[n % all.length];
+  }
   const n = Math.max(0, dailyNumber(day) - dailyNumber(LAKE_DAILY_FROM));
   const starts = LILY_LAKE.length - 5;
   const round = Math.floor(n / starts);
@@ -207,6 +232,8 @@ export function Lake({
   course = "lily",
   want = course,
   onCourse,
+  club = false,
+  onClub,
 }: {
   locale: Locale;
   start: LakeMode;
@@ -215,19 +242,23 @@ export function Lake({
   course?: CourseId;
   want?: CourseId;
   onCourse?: (c: CourseId) => void;
+  /** The clubhouse (course picker) is open over the field; `onClub(false)` closes it (Play), `onClub(true)` opens it. */
+  club?: boolean;
+  onClub?: (open: boolean) => void;
 }) {
   CID = course;
   const c = chrome(locale);
   const t = golfStrings[locale];
   const lt0 = lakeStrings[locale];
   // the course's own name and hole names stand in for Lily Lake's
+  const [mode, setMode] = useState<LakeMode>(start);
   const lt = useMemo(() => {
-    const nm = courseNames(lt0, course);
+    // (until the switch day the Daily is still Lily Lake's old holes, with their old names)
+    const nm = mode === "daily" && oldDaily() ? { course: lt0.course, holes: lt0.holes } : courseNames(lt0, mode === "daily" ? "lily" : course);
     return { ...lt0, course: nm.course, holes: nm.holes };
-  }, [lt0, course]);
+  }, [lt0, course, mode]);
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
-  const [mode, setMode] = useState<LakeMode>(start);
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState(t.hop.start[0]);
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -421,6 +452,16 @@ export function Lake({
       scn.current?.setCourse(COURSE);
       gg.guideKey = "";
       const holes = hs ?? holesFor(md);
+      if (sv) {
+        // a saved ball that isn't on its hole any more (the course was redrawn since): back to that hole's tee
+        const c = sv.card;
+        const h = COURSE[c.holes[c.i]];
+        if (h && !(h.lz ? topAt(h, c.x, c.y) > -Infinity : nearest(h, c.x, c.y).d < 0)) {
+          c.x = h.tee.x;
+          c.y = h.tee.y;
+          c.prev = null;
+        }
+      }
       gg.card = sv
         ? sv.card
         : newCard(
@@ -442,7 +483,7 @@ export function Lake({
 
   // its own island music while the course is open
   useEffect(() => {
-    setMusicTrack(golfMusic);
+    setMusicTrack(courseMusic(CID));
     return () => setMusicTrack(null);
   }, []);
 
@@ -463,6 +504,7 @@ export function Lake({
         : sv &&
             sv.card &&
             sv.card.i < sv.card.holes.length &&
+            sv.card.holes.every((i) => i < courseFor(sv.mode).length) &&
             (sv.mode !== "daily" || sv.day === todayKey())
           ? { md: sv.mode, sv }
           : { md: start };
@@ -544,7 +586,7 @@ export function Lake({
       store(`gl-minigolf-daily-${daily}`, 1);
       setDailyDone(true);
     }
-    const backNine = gg.mode === "easy" && cd.holes[cd.holes.length - 1] === 8;
+    const backNine = gg.mode === "easy" && COURSE.length > 9 && cd.holes[cd.holes.length - 1] === 8;
     // a best counts for rounds from hole 1 (the back 9 on its own isn't the same round)
     const fromStart = cd.holes[0] === 0 || gg.mode === "daily";
     const prev = store<number>(bestKey(gg.mode));
@@ -669,10 +711,12 @@ export function Lake({
     if (after.holed || after.pickedUp) {
       const st = after.card.strokes[after.card.strokes.length - 1];
       gg.busy = true;
-      gg.sunk = after.holed ? 1 : 0;
+      // holed: the ball drops into the cup (sunk runs 0 → 1, then it's gone)
+      gg.sunk = after.holed ? 0.001 : 0;
       if (after.holed) {
         const nm = scoreName(st, h.par);
         golfSfx.cup(Math.max(0, h.par - st), st === 1);
+        scn.current?.celebrate(h.cup.x, h.cup.y, heightAt(h, h.cup.x, h.cup.y), st <= h.par);
         haptic(st <= h.par ? [10, 30, 10] : 12);
         if (st <= h.par)
           particles.current?.burst(
@@ -906,9 +950,13 @@ export function Lake({
         const k = Math.min(rl.k, rl.r.ticks);
         const kk = Math.floor(k);
         const path = rl.r.path!;
-        bx = path[kk * 2];
-        by = path[kk * 2 + 1];
-        gg.tick = rl.shot.t + k;
+        // the path's point k is where the ball is after the tick shot.t + k - 1 (the things it met were where they
+        // were then): draw the ball between points and the course one tick behind, so nothing seems to pass through it
+        const fr = kk < rl.r.ticks ? k - kk : 0;
+        const k2 = Math.min(kk + 1, rl.r.ticks);
+        bx = path[kk * 2] + (path[k2 * 2] - path[kk * 2]) * fr;
+        by = path[kk * 2 + 1] + (path[k2 * 2 + 1] - path[kk * 2 + 1]) * fr;
+        gg.tick = rl.shot.t + Math.max(0, k - 1);
         while (rl.ev < rl.r.events.length && rl.r.events[rl.ev].k <= k) {
           const e = rl.r.events[rl.ev++];
           if (e.e === "rail") golfSfx.rail(e.s);
@@ -918,7 +966,13 @@ export function Lake({
             haptic(6);
           } else if (e.e === "tube") golfSfx.tube();
           else if (e.e === "pad") golfSfx.pad();
-          else if (e.e === "sand") golfSfx.sand();
+          else if (e.e === "sand") {
+            golfSfx.sand();
+            // a spray of sand (snow on Frost Peak) as the ball ploughs in
+            const frosty = COURSES[CID].theme === "frost";
+            sc.burst(e.x, e.y, heightAt(h, e.x, e.y) + 0.05, frosty ? ["#ffffff", "#dbeefb"] : ["#f3d899", "#e2bd7a", "#fff1d0"], 14, Math.min(2.6, 0.8 + e.s * 0.4));
+          } else if (e.e === "drop") golfSfx.jump();
+          else if (e.e === "bounce") golfSfx.land(e.s * 0.6);
           else if (e.e === "lip") golfSfx.lip();
           else if (e.e === "jump") {
             golfSfx.jump();
@@ -974,7 +1028,7 @@ export function Lake({
         sc.setAim(h, { x: gg.card.x, y: gg.card.y, a: r, p: aim.p, guide, guideLen: PREVIEW, plain: gg.mode === "hard" });
       } else sc.setAim(h, null);
       setMusicIntensity(rl ? 0.6 : gg.busy ? 0.8 : 0.15);
-      gg.sunk = gg.sunk > 0 ? Math.min(1, gg.sunk + dt / 300) : 0;
+      gg.sunk = gg.sunk > 0 ? Math.min(1, gg.sunk + dt / 420) : 0;
       sc.setBalls(h, [
         {
           x: bx,
@@ -1301,6 +1355,14 @@ export function Lake({
         sc.cam.dist = 17;
         sc.snap();
       },
+      at: (x: number, y: number, z: number) => {
+        const sc = scn.current;
+        if (!sc) return;
+        sc.cam.tx = x;
+        sc.cam.ty = y;
+        sc.cam.th = z;
+        sc.snap();
+      },
       ball: () => ballScreen(),
       info: () => ({
         build: (window as unknown as { __lakeBuildMs?: number }).__lakeBuildMs,
@@ -1344,6 +1406,7 @@ export function Lake({
       modes={modes}
       mode={mode}
       onMode={(m) => {
+        onClub?.(false);
         // the Daily is played on Lily Lake, the rest on the course picked: a different course rebuilds the page
         if ((m === "easy" || m === "medium" || m === "hard" || m === "daily") && (m === "daily" ? "lily" : want) !== course) {
           onSwitch(m);
@@ -1394,7 +1457,9 @@ export function Lake({
           <div className={s.below}>
             <span className={s.course}>
               ⛳ {lt.course} ·{" "}
-              {mode === "easy"
+              {COURSE.length <= 9 && mode !== "daily"
+                ? lt.club.par.replace("{n}", String(COURSE.length)).replace(/ · .*/, "")
+                : mode === "easy"
                 ? cd && cd.holes[0] === 9
                   ? "10–18"
                   : lt.front
@@ -1407,20 +1472,10 @@ export function Lake({
                 🏆 {c.best}: <b>{best}</b>
               </span>
             )}
-            {onCourse && (
-              <span className={s.courses} role="group" aria-label={lt.pickCourse}>
-                {COURSE_IDS.map((id) => (
-                  <button
-                    key={id}
-                    type="button"
-                    className={`${s.courseBtn} ${id === want ? s.courseOn : ""}`}
-                    aria-pressed={id === want}
-                    onClick={() => id !== want && onCourse(id)}
-                  >
-                    {COURSE_ICON[id]} {courseNames(lt0, id).course}
-                  </button>
-                ))}
-              </span>
+            {onCourse && onClub && mode !== "daily" && (
+              <button type="button" className={s.courseOpen} onClick={() => onClub(true)} aria-label={`${lt.pickCourse}: ${courseNames(lt0, want).course}`}>
+                {COURSE_ICON[want]} {courseNames(lt0, want).course} · {lt.club.change}
+              </button>
             )}
           </div>
         )
@@ -1451,6 +1506,7 @@ export function Lake({
             }
           />
           {!ready && !no3d && <div className={s.loading}>{lt.loading}</div>}
+          {club && onCourse && onClub && mode !== "daily" && <Clubhouse lt={lt0} course={want} onCourse={onCourse} onPlay={() => onClub(false)} />}
           {no3d && (
             <div className={s.loading}>
               <p>{lt.no3d}</p>

@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Sade bir dille mini golf kuralları: nasıl vurulur, par ne demek, skor nasıl tutulur, su cezası, vuruş sınırı, birdie, bogey ve tek vuruşta delik.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-15",
   answer:
     "Mini golfte topu başlangıç noktasından deliğe olabildiğince az vuruşla sokarsın. Her deliğin bir **parı** vardır: iyi bir oyuncunun ihtiyaç duyduğu vuruş sayısı (genelde 2 ya da 3). Her vuruşu say, top suya düşerse **bir ceza vuruşu** ekle; bütün deliklerden sonra **en düşük toplam kazanır**.",
   sections: [
@@ -36,10 +36,10 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 3, shots: [{ angle: 90, power: 87 }] },
-          alt: "Nilüfer Gölü parkurunun 3. deliği yukarıdan: krem kenarlıklı iki yuvarlak yeşil alan, mavi suyun üstünde dar bir tahta köprüyle birleşiyor; köprüde turuncu bir ? kutusu var. Başlangıç noktası altta, kırmızı bayraklı delik üstte. Limon yeşili noktalı bir çizgi başlangıçtaki toptan dümdüz çıkıp köprüyü geçiyor ve deliğe giriyor.",
+          diagram: { kind: "lakegolf", course: "garden", hole: 2, shots: [{ angle: 89, power: 78 }] },
+          alt: "Çit Parkı'nın 2. deliği, Yel Değirmeni Kapısı, yukarıdan: ortasından bir çitle ikiye bölünmüş çizgili bir çimen, çitin ortasında kırmızı bir yel değirmeni kapısı, deliğin iki yanında pembe çiçek tarhları ve birkaç tampon. Başlangıç altta, kırmızı bayraklı delik üstte. Limon yeşili noktalı bir çizgi başlangıçtaki toptan dümdüz kapıdan geçip deliğe giriyor.",
           caption:
-            "3. delik, Tahta Köprü: başlangıç altta, delik üstte. Doğru güçte düz bir vuruş köprüyü (ve ? kutusunu) geçer ve tek vuruşta deliğe girer.",
+            "2. delik, Yel Değirmeni Kapısı: başlangıç altta, delik üstte. Doğru güçte düz bir vuruş kapı açıkken içinden geçer: tek vuruşta delik.",
         },
       ],
     },
@@ -70,7 +70,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "GameLake'te her par, deliği gerçek oyun fiziğiyle oynayan bir program tarafından belirlendi: par, nişan ya da güç biraz şaşsa da işe yarayan vuruşlarla gereken en az vuruş sayısıdır, binde bir tutan bir şans vuruşu değil. Nilüfer Gölü'nün ilk 9 deliği par 19, 18 deliğin tamamı par 42'dir.",
+          text: "GameLake'te her parı, deliği oyunun gerçek fiziğiyle oynayan bir denetleyici belirledi: par, nişan ya da güç biraz kaysa da işe yarayan vuruşlarla en az vuruş sayısıdır, binde bir tutan bir hile vuruşu değil. Çit Parkı'nın 9 deliği par 29'dur.",
         },
       ],
     },
@@ -84,13 +84,9 @@ const article: TranslatedArticle = {
         {
           type: "table",
           head: ["Delik", "1", "2", "3", "4", "5", "6", "7", "8", "9", "Toplam"],
-          rows: [
-            ["Par", "2", "2", "2", "3", "2", "2", "2", "2", "2", "19"],
-            ["Ana", "2", "3", "1", "3", "2", "2", "2", "2", "3", "20"],
-            ["Ben", "3", "2", "2", "4", "1", "3", "2", "2", "2", "21"],
-          ],
+          rows: [["Par", "3", "2", "4", "3", "3", "3", "4", "3", "4", "29"], ["Ana", "3", "2", "4", "3", "3", "2", "4", "3", "5", "29"], ["Ben", "4", "1", "4", "3", "4", "3", "5", "3", "4", "31"]],
           caption:
-            "Nilüfer Gölü'nün ilk 9 deliği için doldurulmuş bir kart. Ben 5. delikte tek vuruşta delik yapsa da Ana 20 ile, parın bir üstünde, kazanıyor.",
+            "Çit Parkı için doldurulmuş bir kart. Ben 2. delikte tek vuruşta deliğe sokmasına rağmen Ana parı tutturarak 29 ile kazanıyor.",
         },
         {
           type: "p",
@@ -107,24 +103,17 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "lakegolf",
-            hole: 9,
-            shots: [
-              { angle: 87, power: 88 },
-              { angle: 84, power: 80, tone: "bad" },
-            ],
-          },
-          alt: "Nilüfer Gölü'nün 9. deliği yukarıdan: üstünde üç yuvarlak gölet olan geniş bir yeşil alan ve solda bir ? kutusu. Başlangıçtan iki noktalı çizgi çıkıyor. Limon yeşili olan göletlerin arasından geçip üstteki deliğe varıyor. Turuncu olan biraz daha sağdan çıkıyor ve ortadaki gölette, turuncu bir halkayla işaretli yerde bitiyor.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 3, shots: [{ angle: 0, power: 95 }, { angle: 3, power: 90, tone: "bad" }] },
+          alt: "Kanyon Tepeleri'nin 3. deliği, İkiz Kemerler, yukarıdan: ortasında büyük, karanlık bir çukur olan geniş bir yeşil, çukurun üstünde tahta bir köprü, köşelerde küçük çukurlar ve sağda deliğin önünde bir pervane. Soldaki başlangıçtan iki noktalı çizgi çıkıyor. Limon yeşili olan köprüden geçip karşı tarafta duruyor. Turuncu olan biraz daha yukarıdan çıkıyor, köprünün kenarından kayıyor ve turuncu bir halkayla işaretli çukurda bitiyor.",
           caption:
-            "9. delik, Nilüfer Havuzu. Yeşil vuruş göletlerin arasından süzülüp deliğe düşer. Biraz daha sağa nişan alınan turuncu vuruş gölete girer: vuruş artı bir ceza vuruşu, ve başlangıçtan tekrar.",
+            "3. delik, İkiz Kemerler. Limon yeşili vuruş tahta köprüde kalıyor. Birkaç derece kayan turuncu vuruş çukura düşüyor; çukur su gibidir: vuruş artı bir ceza vuruşu, vurduğun yerden yeniden oynarsın.",
         },
         {
           type: "ul",
           items: [
             "**Su:** +1 vuruş, vurduğun yerden tekrar oyna.",
             "**Vuruş sınırı:** çoğu saha delik başına bir üst sınır koyar, genelde 6. GameLake'te Hops topu Kolay, Orta ve Günlük'te 8, Zor'da 6 vuruştan sonra alır ve o delik için bu sayı yazılır.",
-            "**Hareketli engeller:** bir değirmen kanadı ya da kayan bir kütük topunu geri iterse ceza yoktur. Topu durduğu yerden oynarsın.",
+            "**Hareketli engeller:** bir yel değirmeni, pervane, çim biçme makinesi ya da yuvarlanan kartopu topunu iterse ceza yoktur. Top nerede durursa oradan oynarsın.",
           ],
         },
       ],
@@ -147,29 +136,29 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "GameLake'in [Mini Golf](/tr/oyunlar/mini-golf/) oyunu **Nilüfer Gölü** adlı 3D bir parkurdur: bir gölün üstünde art arda dizilmiş 18 delik, yeşil alanlar, ahşap köprüler ve iskeleler. Topu deliğe soktuğunda sıradaki delik hemen oradadır ve kamera ona doğru süzülür. Her yeni delik önce deliğin tamamını gösterir, sonra kamera topuna iner. Kurallar aynıdır: en az vuruş kazanır, su bir vuruşa mal olur ve her deliğin bir parı vardır.",
+          text: "GameLake'in [Mini Golf](/tr/oyunlar/mini-golf/) oyunu 3D'dir ve 9 delikli dört parkuru vardır: **Çit Parkı** (bahçe çimenleri ve çit labirentleri), **Neon Şehir** (gece bir şehrin üstünde labirentler), **Kanyon Tepeleri** (basamak basamak inen kızıl kaya bulmaca delikleri) ve **Buzlu Zirve** (karlı tepeler). Oyunun altındaki Parkurlar düğmesiyle birini seç. Topu deliğe soktuğunda kamera bir sonraki deliğe kayar; her delik önce tamamını gösterir, sonra kamera topuna iner. Kurallar aynıdır: en az vuruşla bitiren kazanır, çukurlar ve düşüşler bir vuruşa mal olur ve her deliğin bir parı vardır.",
         },
         {
           type: "ul",
           items: [
             "**Vuruş:** topundan geriye doğru, sapan gibi sürükle. Ne kadar çok çekersen vuruş o kadar güçlü olur; vurmak için bırak. Bilgisayarda ok tuşları nişan alır ve gücü ayarlar, Boşluk vurur.",
             "**Kamera:** kamerayı çevirmek için başka herhangi bir yeri sürükle, yakınlaştırmak için iki parmakla sıkıştır (ya da fare tekerleğini kullan). 🔭 ileriye, sıradaki deliğe bakar; ⟲ kamerayı topuna geri getirir.",
-            "**Kolay** ilk 9 deliktir (1–9) ve bitirince 10–18. deliklerle devam edebilirsin. **Orta** 18 deliğin tamamıdır. **Zor** yine 18 deliktir ve top 8 yerine 6 vuruştan sonra alınır. Kolay'da noktalar ayrıca topun nereden yuvarlanacağını gösterir ve delikler topu daha uzaktan çeker. Kolay ve Orta'da okun rengi gücü gösterir (yeşil hafif, sarı orta, kırmızı tam güç); Zor'da ok beyazdır, yel değirmenleri ve kütükler daha hızlı döner.",
-            "**Günlük:** parkurdan art arda altı delik; her gün herkes için aynıdır, böylece skorları karşılaştırabilirsin.",
-            "**Parti:** Çevrimiçi'yi seçip bağlantıyı paylaş ve 8 oyuncuya kadar aynı deliği aynı anda oyna; her deliğin bir süresi var, boş koltukları Hops doldurur. Ya da aynı oyunu çevrimdışı oynamak için Hops ile parti'yi seç. Toplar birbirine çarpar, ? kutuları sabotaj ekler: Dondur, Rüzgâr, Sis ve Takas.",
+            "**Kolay, Orta ve Zor**'un hepsi 9 deliği oynar. Kolay'da noktalar topun nereye yuvarlanacağını gösterir ve delikler topu daha uzaktan çeker. Kolay ve Orta'da okun rengi gücü gösterir (yeşil hafif, sarı orta, kırmızı tam); Zor'da ok beyazdır, yel değirmenleri ve hareketli engeller daha hızlıdır ve top 8 yerine 6 vuruştan sonra alınır.",
+            "**Günlük:** Çit Parkı'ndan altı delik, her gün herkes için aynı, böylece skorları karşılaştırabilirsin.",
+            "**Parti:** Online'ı seç ve bağlantıyı paylaş; herhangi bir parkurda 8 oyuncuya kadar aynı deliğe aynı anda vurun, her delikte süre var (boş koltukları Hops doldurur) ya da aynı oyunu çevrimdışı oynamak için Hops'a Karşı Parti'yi seç. Toplar birbirine çarpar, ? kutuları da sabotaj ekler: Dondur, Rüzgâr, Sis, Takas, Çamur ve Minik Delik.",
             "**Öğret:** Hops gerçek fizikle bir vuruş planlar, çizgiyi sahaya çizer ve açıklar. Öğret'in yardım ettiği turlar alıştırma sayılır.",
           ],
         },
         {
           type: "p",
-          text: "Delikler her seferinde bir fikir getirir: önce köprüler ve virajlar, sonra tamponlar, tepeler, kum, bir yel değirmeni, içi boş bir kütük, göletler, topu yokuş yukarı taşıyan hız pedleri, birbirinden farklı tempoda dönen iki değirmen, kaygan ıslak tahtalar ve kayan kütükler. Bazı deliklerde bir **? kutusu** vardır: içinden geçerek bir eşya kazanırsın (çantan üç eşya alır). **Hayalet top** bir vuruş boyunca tamponların, değirmenlerin ve kütüklerin içinden geçer, **Mıknatıs delik** topu daha uzaktan çeker, **Yapışkan top** eğimlere aldırmaz ve daha erken durur, **Mulligan** ise son vuruşunu yeniden yapmanı sağlar. Bir eşyayı sıradaki vuruşta açmak için ona dokun.",
+          text: "Her parkurun kendi numaraları var: Çit Parkı'nda çit labirentleri, yel değirmeni kapıları, çim biçme makineleri ve çiçek tarhları; Neon Şehir'de dönen çubuklar, kayan lazer çubuklar, hız pedleri ve yavaşlatan yapışkan; Kanyon Tepeleri'nde basamaktan düşüşler, atlama rampaları, çukurlar, maden vagonları ve yuvarlanan kayalar; Buzlu Zirve'de yokuşlar, buz, kar yığınları, yuvarlanan kartopları ve yürüyen kardan adamlar. Bazı deliklerde bir **? kutusu** vardır: içinden geçerek bir eşya kazanırsın (çantan üç eşya alır). **Hayalet top** bir vuruş boyunca tamponların, değirmenlerin ve hareketli engellerin içinden geçer, **Mıknatıs delik** topu daha uzaktan çeker, **Yapışkan top** daha erken durur, **Mulligan** ise son vuruşunu yeniden yapmanı sağlar. Bir eşyayı sıradaki vuruşta açmak için ona dokun.",
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 8, shots: [{ angle: 104, power: 85 }] },
-          alt: "Nilüfer Gölü'nün 8. deliği yukarıdan: ortasında su olan U biçiminde bir yeşil alan; başlangıç sol kolun altında, delik sağ kolun altında. Soldaki kısa bir yan yol, içi boş bir kütüğün karanlık ağzında bitiyor. Limon yeşili noktalı çizgi başlangıçtan kütüğe gidiyor, noktalı bir yay içinden geçişi gösteriyor ve top sağ koldaki çıkış kütüğünden çıkıp deliğin hemen üstündeki yeşil halkaya kadar yuvarlanıyor.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 180, power: 82 }] },
+          alt: "Kanyon Tepeleri'nin 6. deliği, Tepe Atlayışı, yukarıdan: derin bir kanyonla ikiye bölünmüş bir yeşil, üstte dar bir tahta köprü ve ortada karşıya bakan bir atlama rampası. Başlangıç sağda, önünde bir hız pedi var; delik solda. Limon yeşili noktalı bir çizgi pedden ve rampadan geçiyor, kanyonu havadan aşıyor ve deliğe yuvarlanıyor.",
           caption:
-            "8. delik, Kütük Tüneli. U'nun etrafından uzun yoldan gitmek yerine, soldaki içi boş kütüğe tam güçle bir vuruş topu öbür taraftan çıkarır, deliğe küçük bir dokunuş mesafede.",
+            "6. delik, Tepe Atlayışı. Dar köprü yerine, hız pedinden ve rampadan geçen sert bir vuruş kanyonun üstünden uçup deliğe giriyor.",
         },
         {
           type: "p",
@@ -185,7 +174,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Mini golfte par nedir?",
-      "Par, iyi bir oyuncunun bir delik için ihtiyaç duyması gereken vuruş sayısıdır; mini golfte genelde 2 ya da 3. Parın bir altı birdie, bir üstü bogey'dir. GameLake'in Nilüfer Gölü parkurunda ilk 9 delik par 19, 18 deliğin tamamı par 42'dir.",
+      "Par, iyi bir oyuncunun bir delik için ihtiyaç duyması gereken vuruş sayısıdır; mini golfte genelde 2 ile 4 arasıdır. Parın bir altı birdie, bir üstü bogey'dir. GameLake'in Çit Parkı parkurunda 9 delik par 29'dur.",
     ],
     [
       "Mini golfte en fazla vuruş sayısı var mı?",
@@ -201,7 +190,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Bir mini golf parkurunda kaç delik olur?",
-      "Çoğu parkurda 18 delik, küçüklerde 9 delik olur. GameLake'in Nilüfer Gölü parkurunda 18 delik var: Kolay ilk 9'u, Orta ve Zor 18'ini oynar, Günlük ise art arda altı deliktir.",
+      "Çoğu parkurda 18 delik, küçüklerde 9 delik vardır. GameLake'te 9 delikli dört 3D parkur var (Çit Parkı, Neon Şehir, Kanyon Tepeleri ve Buzlu Zirve) ve Günlük art arda altı deliktir.",
     ],
   ],
   related: [

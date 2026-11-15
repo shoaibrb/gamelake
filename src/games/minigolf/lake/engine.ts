@@ -65,7 +65,7 @@ export type P = { x: number; y: number };
 /** A windmill across the fairway: `deg` is the way the fairway runs through it; the sails sweep the gap. */
 export type Mill = { x: number; y: number; deg: number; span: number; gap?: number; period: number; phase?: number };
 /** A log sliding to and fro between a and b (half sizes hx, hy, axis-aligned). */
-export type Mover = { a: P; b: P; hx: number; hy: number; period: number; phase?: number; skin?: "log" | "weed" | "cart" | "boulder" | "sled" | "snowball" };
+export type Mover = { a: P; b: P; hx: number; hy: number; period: number; phase?: number; skin?: "log" | "weed" | "cart" | "boulder" | "sled" | "snowball" | "mower" | "snowman" };
 /**
  * A hollow log: `a` is the open end of the way in (the log lies beyond it, heading `adeg`, so the opening faces
  * a ball rolling that way); roll into it and come out at `b`, the open end of the way out, heading `deg`.
@@ -109,6 +109,14 @@ export const JUMP_H = 0.34;
 /** Slowest speed along a jump that takes off. */
 export const JUMP_MIN = 3.2;
 const G_AIR = 9;
+/** Levels: gravity for falls and flights, how bouncy the ground is, and the slowest landing that bounces. */
+const G_FALL = 14;
+const E_GROUND = 0.34;
+const BOUNCE_MIN = 2.2;
+/** Levels: upward speed off a jump's lip per unit of speed along it. */
+const JUMP_VZ = 0.42;
+/** Levels: how near the edge a drop line must be to let the ball off. */
+const DROP_W = 0.35;
 /** How high a ball flies on a jump that keeps it in the air for `T` ticks. */
 export const airPeak = (T: number) => (G_AIR * (T / HZ) ** 2) / 8;
 /** Height above the ground `j` ticks into a flight of `T` ticks (starting from the lip). */
@@ -142,6 +150,14 @@ export type HoleDef = {
   ice?: Gravel[];
   /** Stone arches: only scenery, high over the gap between two rock pillars (the ball rolls under them). */
   arches?: { x: number; y: number; span: number; deg?: number; rise?: number }[];
+  /**
+   * Levels (puzzle holes): pieces stand at different heights. The ball rolls only on pieces at its own height, a
+   * higher piece is a cliff to it, and it falls for real (and bounces) off an edge with a drop on it. Jumps fly
+   * for real too. Everything on the hole works only at the height it stands on.
+   */
+  levels?: boolean;
+  /** Edges with no rail (levels): a ball rolling over one drops to whatever is below (nothing: out, a stroke back). */
+  drops?: { a: P; b: P }[];
 };
 
 export type Seg = {
@@ -175,7 +191,10 @@ export type Hole = HoleDef & {
   maxX: number;
   minY: number;
   maxY: number;
+  /** Levels: the height each thing stands on (worked out once from the pieces). */
+  lz?: LevelZ;
 };
+type LevelZ = { cup: number; posts: number[]; rocks: number[]; blocks: number[]; mills: number[]; tubes: number[]; spinners: number[]; movers: number[]; pads: number[]; boxes: number[]; sand: number[]; gravel: number[]; ice: number[]; chasms: number[]; jumps: number[]; ponds: number[]; floor: number };
 
 const rad = (deg: number) => (deg * TAU) / 360;
 export const dirDeg = (deg: number): [number, number] => [dcos(rad(deg)), dsin(rad(deg))];
@@ -228,8 +247,155 @@ export function compile(h: HoleDef): Hole {
     const [vx, vy] = dirDeg(t.adeg);
     return { ...t, ux, uy, vx, vy };
   });
-  return { ...h, segs, millsC, padsC, tubesC, minX, maxX, minY, maxY };
+  const out: Hole = { ...h, segs, millsC, padsC, tubesC, minX, maxX, minY, maxY };
+  if (h.levels) {
+    const at = (p: P) => topAt(out, p.x, p.y);
+    const hs = segs.flatMap((q) => [q.ha, q.hb]);
+    out.lz = {
+      cup: at(h.cup),
+      posts: (h.posts ?? []).map(at),
+      rocks: (h.rocks ?? []).map(at),
+      blocks: (h.blocks ?? []).map(at),
+      mills: (h.mills ?? []).map(at),
+      tubes: (h.tubes ?? []).map((t) => at(t.a)),
+      spinners: (h.spinners ?? []).map(at),
+      movers: (h.movers ?? []).map((m) => at(m.a)),
+      pads: (h.pads ?? []).map(at),
+      boxes: (h.boxes ?? []).map(at),
+      sand: (h.sand ?? []).map(at),
+      gravel: (h.gravel ?? []).map(at),
+      ice: (h.ice ?? []).map(at),
+      chasms: (h.chasms ?? []).map(at),
+      jumps: (h.jumps ?? []).map(at),
+      ponds: (h.ponds ?? []).map(at),
+      floor: Math.min(...hs) - 4,
+    };
+  }
+  return out;
 }
+
+/** Signed distance from (x, y) to one segment's edge (negative inside), where along it, and the point it is measured from. */
+function segDist(s: Seg, x: number, y: number): { d: number; t: number; cx: number; cy: number; ext: boolean } {
+  let t = (x - s.ax) * s.ux + (y - s.ay) * s.uy;
+  let cx: number, cy: number, d: number;
+  let ext = false;
+  if (s.box) {
+    const lu = t - s.len / 2;
+    const ln = -(x - s.ax) * s.uy + (y - s.ay) * s.ux;
+    const rc = Math.min(lu < 0 ? s.box.ra : s.box.rb, s.hw);
+    const join = lu < 0 ? s.box.ja : s.box.jb;
+    const past = Math.abs(lu) - s.len / 2;
+    const qx = join ? -Infinity : Math.abs(lu) - (s.len / 2 - rc);
+    const qy = Math.abs(ln) - (s.hw - rc);
+    let gu: number, gn: number;
+    if (qx > 0 && qy > 0) {
+      const l = Math.sqrt(qx * qx + qy * qy);
+      d = l - rc;
+      gu = qx / l;
+      gn = qy / l;
+    } else if (qx > qy) {
+      d = qx - rc;
+      gu = 1;
+      gn = 0;
+    } else {
+      d = qy - rc;
+      gu = 0;
+      gn = 1;
+    }
+    if (join && past > 0) {
+      ext = true;
+      if (past - 1 > d) {
+        d = past - 1;
+        gu = 1;
+        gn = 0;
+      }
+      d += past * 1e-6;
+    }
+    gu *= lu < 0 ? -1 : 1;
+    gn *= ln < 0 ? -1 : 1;
+    cx = x - (gu * s.ux - gn * s.uy);
+    cy = y - (gu * s.uy + gn * s.ux);
+    t = t < 0 ? 0 : t > s.len ? s.len : t;
+  } else {
+    t = t < 0 ? 0 : t > s.len ? s.len : t;
+    cx = s.ax + s.ux * t;
+    cy = s.ay + s.uy * t;
+    d = Math.sqrt((x - cx) ** 2 + (y - cy) ** 2) - s.hw;
+  }
+  return { d, t, cx, cy, ext };
+}
+const segH = (s: Seg, t: number) => s.ha + ((s.hb - s.ha) * t) / s.len;
+
+/** Levels: how close (in height) a piece must be to the ball to carry it. */
+const LV_TOL = 0.2;
+
+/** Levels: the top surface at (x, y): the highest piece the point is on (-Infinity off every piece). */
+export function topAt(h: Hole, x: number, y: number, below = Infinity): number {
+  // a box piece's join reaches a little past its end (so a turn has no edge on its outside corner): that reach only
+  // counts where no stretch really covers the point, so the corner of a ramp has the ramp's height, not the next stretch's
+  let top = -Infinity;
+  let topExt = -Infinity;
+  for (const s of h.segs) {
+    const q = segDist(s, x, y);
+    if (q.d >= 0) continue;
+    const z = segH(s, q.t);
+    if (z > below) continue;
+    if (q.ext) {
+      if (z > topExt) topExt = z;
+    } else if (z > top) top = z;
+  }
+  return top > -Infinity ? top : topExt;
+}
+
+/** Levels: `nearest`, but only over the pieces at height z (the ones that carry a ball there). */
+export function nearestAt(h: Hole, x: number, y: number, z: number): { i: number; d: number; t: number; cx: number; cy: number } {
+  let best = -1,
+    bd = Infinity,
+    bt = 0,
+    bcx = 0,
+    bcy = 0;
+  for (let i = 0; i < h.segs.length; i++) {
+    const q = segDist(h.segs[i], x, y);
+    if (Math.abs(segH(h.segs[i], q.t) - z) > LV_TOL) continue;
+    if (q.d < bd) {
+      bd = q.d;
+      best = i;
+      bt = q.t;
+      bcx = q.cx;
+      bcy = q.cy;
+    }
+  }
+  if (best < 0) return nearest(h, x, y);
+  return { i: best, d: bd, t: bt, cx: bcx, cy: bcy };
+}
+
+/**
+ * Levels: the stretch carrying a ball at (x, y, z), for its height and slope: one that really covers the point (not
+ * another's reach past a join, see topAt), the highest near z; else the nearest at that height.
+ */
+function supportAt(h: Hole, x: number, y: number, z: number): { i: number; t: number; inside: boolean } {
+  // the highest surface near the ball's height (a ramp lying on a level carries the ball up it)
+  let best = -1;
+  let bz = 0;
+  let bt = 0;
+  for (let i = 0; i < h.segs.length; i++) {
+    const q = segDist(h.segs[i], x, y);
+    if (q.d >= 0 || q.ext) continue;
+    const hz = segH(h.segs[i], q.t);
+    if (Math.abs(hz - z) > LV_TOL) continue;
+    if (best < 0 || hz > bz) {
+      best = i;
+      bz = hz;
+      bt = q.t;
+    }
+  }
+  if (best >= 0) return { i: best, t: bt, inside: true };
+  const n = nearestAt(h, x, y, z);
+  return { i: n.i, t: n.t, inside: n.d < 0 };
+}
+
+/** Levels: is a thing standing at height oz within the ball's reach? (Always, on a hole without levels.) */
+const reach = (h: Hole, b: { z: number }, oz: number | undefined, r = 0.5) => !h.lz || oz === undefined || Math.abs(b.z - oz) < r;
 
 /** The piece a point is on (or nearest to): signed distance to its edge (negative inside), and where along it. */
 export function nearest(h: Hole, x: number, y: number): { i: number; d: number; t: number; cx: number; cy: number } {
@@ -301,13 +467,22 @@ export function nearest(h: Hole, x: number, y: number): { i: number; d: number; 
 }
 
 export function heightAt(h: Hole, x: number, y: number): number {
+  if (h.levels) {
+    const t = topAt(h, x, y);
+    if (t > -Infinity) return t;
+  }
   const n = nearest(h, x, y);
   const s = h.segs[n.i];
   return s.ha + ((s.hb - s.ha) * n.t) / s.len;
 }
 
-export function inSand(h: Hole, x: number, y: number) {
-  for (const c of h.sand ?? []) if ((x - c.x) ** 2 + (y - c.y) ** 2 < c.r * c.r) return true;
+/** `z`: the ball's height on a hole with levels (a patch only counts at its own height). */
+export function inSand(h: Hole, x: number, y: number, z?: number) {
+  const sand = h.sand ?? [];
+  for (let i = 0; i < sand.length; i++) {
+    const c = sand[i];
+    if ((x - c.x) ** 2 + (y - c.y) ** 2 < c.r * c.r && (z === undefined || reach(h, { z }, h.lz?.sand[i]))) return true;
+  }
   return false;
 }
 
@@ -319,25 +494,32 @@ function local(x: number, y: number, cx: number, cy: number, deg: number): [numb
   return [rx * ux + ry * uy, -rx * uy + ry * ux];
 }
 
-export function inIce(h: Hole, x: number, y: number) {
-  for (const g of h.ice ?? []) {
+export function inIce(h: Hole, x: number, y: number, z?: number) {
+  const list = h.ice ?? [];
+  for (let i = 0; i < list.length; i++) {
+    const g = list[i];
     const [lu, ln] = local(x, y, g.x, g.y, g.deg ?? 0);
-    if (Math.abs(lu) < g.hx && Math.abs(ln) < g.hy) return true;
+    if (Math.abs(lu) < g.hx && Math.abs(ln) < g.hy && (z === undefined || reach(h, { z }, h.lz?.ice[i]))) return true;
   }
   return false;
 }
 
-export function inGravel(h: Hole, x: number, y: number) {
-  for (const g of h.gravel ?? []) {
+export function inGravel(h: Hole, x: number, y: number, z?: number) {
+  const list = h.gravel ?? [];
+  for (let i = 0; i < list.length; i++) {
+    const g = list[i];
     const [lu, ln] = local(x, y, g.x, g.y, g.deg ?? 0);
-    if (Math.abs(lu) < g.hx && Math.abs(ln) < g.hy) return true;
+    if (Math.abs(lu) < g.hx && Math.abs(ln) < g.hy && (z === undefined || reach(h, { z }, h.lz?.gravel[i]))) return true;
   }
   return false;
 }
 
 /** Over a chasm (and not on one of its bridges): the ball falls. `m` grows the chasm by a margin. */
-export function inChasm(h: Hole, x: number, y: number, m = 0) {
-  for (const c of h.chasms ?? []) {
+export function inChasm(h: Hole, x: number, y: number, m = 0, z?: number) {
+  const list = h.chasms ?? [];
+  for (let i = 0; i < list.length; i++) {
+    const c = list[i];
+    if (z !== undefined && !reach(h, { z }, h.lz?.chasms[i])) continue;
     const [lu, ln] = local(x, y, c.x, c.y, c.deg ?? 0);
     if (Math.abs(lu) >= c.hx + m || Math.abs(ln) >= c.hy + m) continue;
     if ((c.bridges ?? []).some((b) => Math.abs(lu - b.at) < b.w / 2 - m)) continue;
@@ -395,7 +577,7 @@ export type Shot = { a: number; p: number; t: number; item?: Item | null };
 export const validShot = (s: Shot) =>
   Number.isInteger(s.a) && s.a >= 0 && s.a < ANG && Number.isInteger(s.p) && s.p >= 1 && s.p <= POW && Number.isInteger(s.t) && s.t >= 0;
 
-export type EvKind = "rail" | "post" | "block" | "sand" | "tube" | "pad" | "lip" | "box" | "jump" | "land" | "fall";
+export type EvKind = "rail" | "post" | "block" | "sand" | "tube" | "pad" | "lip" | "box" | "jump" | "land" | "fall" | "drop" | "bounce";
 export type Ev = { k: number; e: EvKind; x: number; y: number; s: number; i?: number };
 export type Roll = {
   result: "cup" | "water" | "stop";
@@ -407,9 +589,12 @@ export type Roll = {
   events: Ev[];
   /** Index of the first ? box the ball rolled through (or -1). */
   box: number;
+  /** Levels: the ball's height per tick (when recorded). */
+  pz?: Float32Array | null;
 };
 
-type B = { x: number; y: number; vx: number; vy: number };
+/** z: the ball's height (levels; 0 elsewhere). */
+type B = { x: number; y: number; vx: number; vy: number; z: number };
 
 /** A ball on its way: position, speed and what the roll has met so far. One `stepBall` call is one tick. */
 export type BallState = B & {
@@ -429,15 +614,29 @@ export type BallState = B & {
   air: number;
   airT: number;
   jumpCool: number;
+  /** Levels: falling or flying for real (vertical speed vz), off a drop or a jump. */
+  fly: boolean;
+  vz: number;
+  /** Off a drop: the highest it may land (lower than where it left, so it never lands back on the edge it rolled off). */
+  lip: number;
+  /** Times it has been nudged out of a spinner's or sliding bar's sweep instead of stopping there. */
+  clear: number;
+  /** Party sabotage Tiny Cup: the cup is small for this ball. */
+  small?: boolean;
 };
 
 /** How high a ball is above the ground under it (jump ramps and flights): for the picture. */
 export function ballLift(h: Hole, b: BallState) {
+  if (h.lz) return b.z - heightAt(h, b.x, b.y) + (b.fly ? 0 : rampLift(h, b.x, b.y));
   return b.air > 0 ? airLift(b.airT, b.airT - b.air) : rampLift(h, b.x, b.y);
 }
 
 /** The same for a recorded roll at tick k (from its jump events). */
 export function rollLift(h: Hole, r: Roll, k: number) {
+  if (h.lz && r.pz && r.path) {
+    const kk = Math.max(0, Math.min(Math.floor(k), r.ticks));
+    return r.pz[kk] - heightAt(h, r.path[kk * 2], r.path[kk * 2 + 1]);
+  }
   for (let i = r.events.length - 1; i >= 0; i--) {
     const e = r.events[i];
     if (e.e !== "jump" || e.k > k) continue;
@@ -449,10 +648,12 @@ export function rollLift(h: Hole, r: Roll, k: number) {
   return r.path ? rampLift(h, r.path[kk * 2], r.path[kk * 2 + 1]) : 0;
 }
 
-export function launch(sx: number, sy: number, shot: Shot, taken = false): BallState {
+/** `h`: the hole (needed on a hole with levels, for the height the ball starts at). */
+export function launch(sx: number, sy: number, shot: Shot, taken = false, h?: Hole): BallState {
   const [dx, dy] = dirOf(shot.a);
   const sp0 = (VMAX * shot.p) / POW;
-  return { x: sx, y: sy, vx: dx * sp0, vy: dy * sp0, item: shot.item ?? null, taken, k: 0, still: 0, wasSand: false, tubeCool: 0, lastLip: -99, box: -1, events: [], air: 0, airT: 0, jumpCool: 0 };
+  const z = h?.levels ? topAt(h, sx, sy) : 0;
+  return { x: sx, y: sy, z: z > -Infinity ? z : 0, vx: dx * sp0, vy: dy * sp0, item: shot.item ?? null, taken, k: 0, still: 0, wasSand: false, tubeCool: 0, lastLip: -99, box: -1, events: [], air: 0, airT: 0, jumpCool: 0, fly: false, vz: 0, lip: Infinity, clear: 0 };
 }
 
 /** One tick of a rolling ball at the hole's tick `tick`: "cup", "water" or "stop" when the roll ends there. */
@@ -460,7 +661,7 @@ export function stepBall(h: Hole, b: BallState, tick: number): "cup" | "water" |
   const ghost = b.item === "ghost";
   const sticky = b.item === "sticky";
   const magnet = b.item === "magnet";
-  const ck = h.cupK ?? 1;
+  const ck = (h.cupK ?? 1) * (b.small ? 0.55 : 1);
   const capR = magnet ? CUP_R * 1.9 : CUP_R * ck;
   const capV = magnet ? CAPTURE * 1.5 : CAPTURE * (1 + (ck - 1) * 0.6);
   const events = b.events;
@@ -469,6 +670,7 @@ export function stepBall(h: Hole, b: BallState, tick: number): "cup" | "water" |
     if (events.length < 500) events.push({ k, e, x: b.x, y: b.y, s, i });
   };
   if (b.jumpCool > 0) b.jumpCool--;
+  if (h.lz && b.fly) return flyStep(h, b, tick, ghost, note);
   // flying off a jump: straight on with a little drag, over everything, then down
   if (b.air > 0) {
     const f = 1 - DRAG * 0.5 * DT;
@@ -490,25 +692,27 @@ export function stepBall(h: Hole, b: BallState, tick: number): "cup" | "water" |
     collide(h, b, tick + 1, ghost, note);
     return null;
   }
-  const n = nearest(h, b.x, b.y);
-  const seg = h.segs[n.i];
+  const seg = h.segs[h.lz ? supportAt(h, b.x, b.y, b.z).i : nearest(h, b.x, b.y).i];
   // speed pads
-  for (const p of h.padsC)
-    if ((b.x - p.x) ** 2 + (b.y - p.y) ** 2 < p.r * p.r) {
+  for (let pi = 0; pi < h.padsC.length; pi++) {
+    const p = h.padsC[pi];
+    if ((b.x - p.x) ** 2 + (b.y - p.y) ** 2 < p.r * p.r && reach(h, b, h.lz?.pads[pi])) {
       if (!events.length || events[events.length - 1].e !== "pad") note("pad", 0);
       b.vx += p.ux * PAD_ACC * DT;
       b.vy += p.uy * PAD_ACC * DT;
     }
+  }
   // rolling friction
   let sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
-  const sand = inSand(h, b.x, b.y);
-  const gravel = !sand && inGravel(h, b.x, b.y);
+  const lvz = h.lz ? b.z : undefined;
+  const sand = inSand(h, b.x, b.y, lvz);
+  const gravel = !sand && inGravel(h, b.x, b.y, lvz);
   if ((sand || gravel) && !b.wasSand) note("sand", sp);
   b.wasSand = sand || gravel;
   if (sp > 0) {
     // on a slope the rolling friction is lighter than the pull, so a ball there always rolls back down
     const sloped = seg.ha !== seg.hb && !sticky;
-    const mu = sand ? MU_SAND : gravel ? MU_GRAVEL : (h.ice?.length && inIce(h, b.x, b.y)) ? MU_ICE : seg.kind === "ice" ? MU_ICE : sloped ? MU * 0.4 : MU;
+    const mu = sand ? MU_SAND : gravel ? MU_GRAVEL : (h.ice?.length && inIce(h, b.x, b.y, lvz)) ? MU_ICE : seg.kind === "ice" ? MU_ICE : sloped ? MU * 0.4 : MU;
     const ns = sp - (mu * (sticky ? 1.6 : 1) + DRAG * sp) * DT;
     const f = ns > 0 ? ns / sp : 0;
     b.vx *= f;
@@ -527,7 +731,8 @@ export function stepBall(h: Hole, b: BallState, tick: number): "cup" | "water" |
   const cy = h.cup.y - b.y;
   const cd2 = cx * cx + cy * cy;
   const lip = capR + BALL_R * 0.6;
-  if (cd2 < lip * lip && sp < capV && cd2 > 1e-12) {
+  const cupHere = reach(h, b, h.lz?.cup, 0.25);
+  if (cupHere && cd2 < lip * lip && sp < capV && cd2 > 1e-12) {
     const cd = Math.sqrt(cd2);
     b.vx += (cx / cd) * PULL * (magnet ? 2 : 1) * DT;
     b.vy += (cy / cd) * PULL * (magnet ? 2 : 1) * DT;
@@ -536,23 +741,41 @@ export function stepBall(h: Hole, b: BallState, tick: number): "cup" | "water" |
   b.y += b.vy * DT;
 
   collide(h, b, tick + 1, ghost, note);
+  if (h.lz) {
+    // off a drop: falling now
+    if (b.fly) return null;
+    // the height of the ground under the ball (up and down ramps)
+    const q = supportAt(h, b.x, b.y, b.z);
+    if (q.inside) b.z = segH(h.segs[q.i], q.t);
+  }
 
   // off the lip of a jump, fast enough: take off
   if (b.jumpCool === 0)
-    for (const j of h.jumps ?? []) {
+    for (let ji = 0; ji < (h.jumps?.length ?? 0); ji++) {
+      const j = h.jumps![ji];
+      if (!reach(h, b, h.lz?.jumps[ji])) continue;
       const [lu, ln] = local(b.x, b.y, j.x, j.y, j.deg);
       if (Math.abs(ln) > j.hy || lu < j.hx - 0.4 || lu > j.hx + 0.05) continue;
       const [ux, uy] = dirDeg(j.deg);
       const vu = b.vx * ux + b.vy * uy;
       if (vu < JUMP_MIN) continue;
       const T = Math.round(Math.min(1.25, 0.1 * vu + 0.12) * HZ);
+      if (h.lz) {
+        // levels: a real flight from the lip, landing wherever it comes down (a lower level, or out)
+        b.fly = true;
+        b.z += JUMP_H;
+        b.vz = JUMP_VZ * vu;
+        b.jumpCool = 30;
+        note("jump", vu, T);
+        return null;
+      }
       b.air = b.airT = T;
       b.jumpCool = T + 30;
       note("jump", vu, T);
       return null;
     }
   // into a chasm
-  if (inChasm(h, b.x, b.y)) {
+  if (inChasm(h, b.x, b.y, 0, lvz)) {
     note("fall", sp);
     return "water";
   }
@@ -562,7 +785,7 @@ export function stepBall(h: Hole, b: BallState, tick: number): "cup" | "water" |
   else
     for (let i = 0; i < h.tubesC.length; i++) {
       const tb = h.tubesC[i];
-      if ((b.x - tb.a.x) ** 2 + (b.y - tb.a.y) ** 2 < TUBE_R * TUBE_R) {
+      if ((b.x - tb.a.x) ** 2 + (b.y - tb.a.y) ** 2 < TUBE_R * TUBE_R && reach(h, b, h.lz?.tubes[i])) {
         note("tube", sp, i);
         const v = Math.max(2.2, Math.sqrt(b.vx * b.vx + b.vy * b.vy) * 0.85);
         b.x = tb.b.x;
@@ -577,21 +800,26 @@ export function stepBall(h: Hole, b: BallState, tick: number): "cup" | "water" |
   if (b.box < 0 && !b.taken)
     for (let i = 0; i < (h.boxes?.length ?? 0); i++) {
       const q = h.boxes![i];
-      if ((b.x - q.x) ** 2 + (b.y - q.y) ** 2 < BOX_R * BOX_R) {
+      if ((b.x - q.x) ** 2 + (b.y - q.y) ** 2 < BOX_R * BOX_R && reach(h, b, h.lz?.boxes[i])) {
         b.box = i;
         note("box", 0, i);
         break;
       }
     }
   // water: a pond on the green, or (never meant to happen) off the course
-  for (const c of h.ponds ?? []) if ((b.x - c.x) ** 2 + (b.y - c.y) ** 2 < c.r * c.r) return "water";
-  if (nearest(h, b.x, b.y).d > 0.25) return "water";
+  const ponds = h.ponds ?? [];
+  for (let i = 0; i < ponds.length; i++) {
+    const c = ponds[i];
+    if ((b.x - c.x) ** 2 + (b.y - c.y) ** 2 < c.r * c.r && reach(h, b, h.lz?.ponds[i])) return "water";
+  }
+  // (with levels the rails and cliffs keep it on; checking every 8th tick is plenty and keeps the bots quick)
+  if (h.lz ? (k & 7) === 0 && nearestAt(h, b.x, b.y, b.z).d > 0.25 : nearest(h, b.x, b.y).d > 0.25) return "water";
   // the cup
   sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
   const ex = b.x - h.cup.x;
   const ey = b.y - h.cup.y;
   const e2 = ex * ex + ey * ey;
-  if (e2 < capR * capR) {
+  if (cupHere && e2 < capR * capR) {
     if (sp < capV * (1 - (0.3 * e2) / (capR * capR))) {
       b.x = h.cup.x;
       b.y = h.cup.y;
@@ -605,9 +833,19 @@ export function stepBall(h: Hole, b: BallState, tick: number): "cup" | "water" |
   // slow for a while: it has stopped (on a slope the pull keeps it moving, so this only happens on the
   // flat or rocking at the bottom of a dip)
   if (sp < STOP) {
-    const s2 = h.segs[nearest(h, b.x, b.y).i];
+    const s2 = h.segs[h.lz ? supportAt(h, b.x, b.y, b.z).i : nearest(h, b.x, b.y).i];
     const onSlope = !sticky && s2.ha !== s2.hb;
     if (++b.still >= (onSlope ? 90 : 30)) {
+      // never come to rest where a spinner's bar or a sliding bar sweeps (it would pass through a resting
+      // ball): roll gently out of its way first
+      const out = b.clear < 6 ? sweepOut(h, b) : null;
+      if (out) {
+        b.clear++;
+        b.still = 0;
+        b.vx = out[0] * 1.6;
+        b.vy = out[1] * 1.6;
+        return null;
+      }
       b.vx = 0;
       b.vy = 0;
       return "stop";
@@ -616,9 +854,39 @@ export function stepBall(h: Hole, b: BallState, tick: number): "cup" | "water" |
   return null;
 }
 
+/** If the ball sits where a spinner's bar or a sliding bar sweeps: the way out of it (unit vector), else null. */
+function sweepOut(h: Hole, b: BallState): [number, number] | null {
+  const sp = h.spinners ?? [];
+  for (let i = 0; i < sp.length; i++) {
+    const s = sp[i];
+    if (!reach(h, b, h.lz?.spinners[i])) continue;
+    const dx = b.x - s.x;
+    const dy = b.y - s.y;
+    const d = Math.sqrt(dx * dx + dy * dy);
+    if (d >= s.len + SPIN_HW + BALL_R + 0.05) continue;
+    return d > 1e-6 ? [dx / d, dy / d] : [1, 0];
+  }
+  const mv = h.movers ?? [];
+  for (let i = 0; i < mv.length; i++) {
+    const m = mv[i];
+    if (!reach(h, b, h.lz?.movers[i])) continue;
+    const x0 = Math.min(m.a.x, m.b.x) - m.hx - BALL_R - 0.05;
+    const x1 = Math.max(m.a.x, m.b.x) + m.hx + BALL_R + 0.05;
+    const y0 = Math.min(m.a.y, m.b.y) - m.hy - BALL_R - 0.05;
+    const y1 = Math.max(m.a.y, m.b.y) + m.hy + BALL_R + 0.05;
+    if (b.x <= x0 || b.x >= x1 || b.y <= y0 || b.y >= y1) continue;
+    // out sideways from the run, toward the nearer side
+    const alongX = Math.abs(m.b.x - m.a.x) >= Math.abs(m.b.y - m.a.y);
+    if (alongX) return [0, b.y - (y0 + y1) / 2 >= 0 ? 1 : -1];
+    return [b.x - (x0 + x1) / 2 >= 0 ? 1 : -1, 0];
+  }
+  return null;
+}
+
 export function roll(h: Hole, sx: number, sy: number, shot: Shot, record = false, taken = false): Roll {
-  const b = launch(sx, sy, shot, taken);
+  const b = launch(sx, sy, shot, taken, h);
   const path = record ? new Float32Array(MAX_TICKS * 2 + 2) : null;
+  const pz = record && h.lz ? new Float32Array(MAX_TICKS + 1) : null;
   let k = 0;
   const done = (result: Roll["result"]): Roll => ({
     result,
@@ -628,11 +896,13 @@ export function roll(h: Hole, sx: number, sy: number, shot: Shot, record = false
     path: path ? path.slice(0, (k + 1) * 2) : null,
     events: b.events,
     box: b.box,
+    pz: pz ? pz.slice(0, k + 1) : null,
   });
   for (k = 0; k < MAX_TICKS; k++) {
     if (path) {
       path[k * 2] = b.x;
       path[k * 2 + 1] = b.y;
+      if (pz) pz[k] = b.z + (b.fly ? 0 : rampLift(h, b.x, b.y));
     }
     b.k = k;
     const r = stepBall(h, b, shot.t + k);
@@ -644,10 +914,10 @@ export function roll(h: Hole, sx: number, sy: number, shot: Shot, record = false
 type Note = (e: EvKind, s: number, i?: number) => void;
 
 /** Keep the ball inside the rails and bounce it off everything on the hole. */
-function collide(h: Hole, b: B, tick: number, ghost: boolean, note: Note) {
-  // rails: the edge of the pieces (their rounded union)
-  for (let pass = 0; pass < 3; pass++) {
-    const n = nearest(h, b.x, b.y);
+function collide(h: Hole, b: B & { fly?: boolean; vz?: number; lip?: number }, tick: number, ghost: boolean, note: Note) {
+  // rails: the edge of the pieces (their rounded union; with levels, of the pieces at the ball's height)
+  for (let pass = 0; pass < 3 && !b.fly; pass++) {
+    const n = h.lz ? nearestAt(h, b.x, b.y, b.z) : nearest(h, b.x, b.y);
     const pen = n.d + BALL_R;
     if (pen <= 0) break;
     let nx = b.x - n.cx;
@@ -655,6 +925,14 @@ function collide(h: Hole, b: B, tick: number, ghost: boolean, note: Note) {
     const l = Math.sqrt(nx * nx + ny * ny) || 1;
     nx /= l;
     ny /= l;
+    // an edge with a drop on it: no rail, the ball rolls off and falls
+    if (h.drops?.length && b.vx * nx + b.vy * ny > 0 && onDrop(h, b.x - nx * n.d, b.y - ny * n.d)) {
+      b.fly = true;
+      b.vz = 0;
+      b.lip = b.z - 0.3;
+      note("drop", Math.sqrt(b.vx * b.vx + b.vy * b.vy));
+      break;
+    }
     b.x -= nx * pen;
     b.y -= ny * pen;
     const vn = b.vx * nx + b.vy * ny;
@@ -664,9 +942,13 @@ function collide(h: Hole, b: B, tick: number, ghost: boolean, note: Note) {
       b.vy -= (1 + E_RAIL) * vn * ny;
     }
   }
+  if (h.lz) cliffs(h, b, note);
   if (ghost) return;
   // bumper posts
-  for (const p of h.posts ?? []) {
+  const posts = h.posts ?? [];
+  for (let pi = 0; pi < posts.length; pi++) {
+    const p = posts[pi];
+    if (!reach(h, b, h.lz?.posts[pi])) continue;
     const dx = b.x - p.x;
     const dy = b.y - p.y;
     const r = POST_R + BALL_R;
@@ -688,7 +970,9 @@ function collide(h: Hole, b: B, tick: number, ghost: boolean, note: Note) {
     }
   }
   // windmills: the body either side of the gap, and a sail when it's down
-  for (const m of h.millsC) {
+  for (let mi = 0; mi < h.millsC.length; mi++) {
+    const m = h.millsC[mi];
+    if (!reach(h, b, h.lz?.mills[mi], 0.9)) continue;
     const nx = -m.uy;
     const ny = m.ux;
     const off = m.gap / 2 + m.side / 2;
@@ -697,17 +981,25 @@ function collide(h: Hole, b: B, tick: number, ghost: boolean, note: Note) {
     if (millAt(m, tick).block) rect(b, m.x - m.ux * SAIL_OFF, m.y - m.uy * SAIL_OFF, m.ux, m.uy, 0.09, m.gap / 2, 0, 0, note);
   }
   // hollow logs: the way in lies beyond its opening, the way out behind its opening; both are solid
-  for (const tb of h.tubesC) {
+  for (let ti = 0; ti < h.tubesC.length; ti++) {
+    const tb = h.tubesC[ti];
+    if (!reach(h, b, h.lz?.tubes[ti])) continue;
     rect(b, tb.a.x + tb.vx * (LOG_LEN / 2 + 0.02), tb.a.y + tb.vy * (LOG_LEN / 2 + 0.02), tb.vx, tb.vy, LOG_LEN / 2, LOG_R, 0, 0, note);
     rect(b, tb.b.x - tb.ux * (LOG_LEN / 2 + 0.02), tb.b.y - tb.uy * (LOG_LEN / 2 + 0.02), tb.ux, tb.uy, LOG_LEN / 2, LOG_R, 0, 0, note);
   }
   // blocks
-  for (const bk of h.blocks ?? []) {
+  const blocks = h.blocks ?? [];
+  for (let bi = 0; bi < blocks.length; bi++) {
+    const bk = blocks[bi];
+    if (!reach(h, b, h.lz?.blocks[bi], 0.9)) continue;
     const [ux, uy] = dirDeg(bk.deg ?? 0);
     rect(b, bk.x, bk.y, ux, uy, bk.hx, bk.hy, 0, 0, note);
   }
   // rocks and cacti: solid circles
-  for (const rk of h.rocks ?? []) {
+  const rocks = h.rocks ?? [];
+  for (let ri = 0; ri < rocks.length; ri++) {
+    const rk = rocks[ri];
+    if (!reach(h, b, h.lz?.rocks[ri], 1.2)) continue;
     const dx = b.x - rk.x;
     const dy = b.y - rk.y;
     const r = rk.r + BALL_R;
@@ -727,7 +1019,10 @@ function collide(h: Hole, b: B, tick: number, ghost: boolean, note: Note) {
     }
   }
   // spinners: each arm is a thin bar moving with the turn (speed = turn rate × distance from the pivot)
-  for (const sp of h.spinners ?? []) {
+  const spinners = h.spinners ?? [];
+  for (let si = 0; si < spinners.length; si++) {
+    const sp = spinners[si];
+    if (!reach(h, b, h.lz?.spinners[si])) continue;
     const a0 = spinAt(sp, tick);
     const w = ((sp.dir ?? 1) * TAU * HZ) / sp.period;
     const arms = sp.arms ?? 2;
@@ -764,11 +1059,100 @@ function collide(h: Hole, b: B, tick: number, ghost: boolean, note: Note) {
     }
   }
   // sliding logs
-  for (const mv of h.movers ?? []) {
+  const movers = h.movers ?? [];
+  for (let mi = 0; mi < movers.length; mi++) {
+    const mv = movers[mi];
+    if (!reach(h, b, h.lz?.movers[mi], 0.7)) continue;
     const p = moverAt(mv, tick);
     const q = moverAt(mv, tick + 1);
     rect(b, p.x, p.y, 1, 0, mv.hx, mv.hy, (q.x - p.x) * HZ, (q.y - p.y) * HZ, note);
   }
+}
+
+/** Levels: is (x, y) on an edge with a drop? */
+function onDrop(h: Hole, x: number, y: number) {
+  for (const d of h.drops ?? []) {
+    const ex = d.b.x - d.a.x;
+    const ey = d.b.y - d.a.y;
+    const l2 = ex * ex + ey * ey || 1;
+    let t = ((x - d.a.x) * ex + (y - d.a.y) * ey) / l2;
+    t = t < 0 ? 0 : t > 1 ? 1 : t;
+    const px = d.a.x + ex * t - x;
+    const py = d.a.y + ey * t - y;
+    if (px * px + py * py < DROP_W * DROP_W) return true;
+  }
+  return false;
+}
+
+/** Levels: pieces higher than the ball are cliffs: it bounces off their sides. */
+function cliffs(h: Hole, b: B, note: Note) {
+  for (const s of h.segs) {
+    const q = segDist(s, b.x, b.y);
+    // (a stretch's reach past a join isn't a cliff: the next stretch of the same piece is what's there)
+    if (q.d >= BALL_R || q.ext || segH(s, q.t) <= b.z + LV_TOL) continue;
+    let nx = b.x - q.cx;
+    let ny = b.y - q.cy;
+    const l = Math.sqrt(nx * nx + ny * ny) || 1;
+    nx /= l;
+    ny /= l;
+    const pen = BALL_R - q.d;
+    b.x += nx * pen;
+    b.y += ny * pen;
+    const vn = b.vx * nx + b.vy * ny;
+    if (vn < 0) {
+      if (vn < -0.4) note("rail", -vn);
+      b.vx -= (1 + E_RAIL) * vn * nx;
+      b.vy -= (1 + E_RAIL) * vn * ny;
+    }
+  }
+}
+
+/** Levels: a tick of a ball in the air (off a drop or a jump): gravity, cliffs, things at its height, then landing. */
+function flyStep(h: Hole, b: BallState, tick: number, ghost: boolean, note: Note): "water" | null {
+  const f = 1 - DRAG * 0.5 * DT;
+  b.vx *= f;
+  b.vy *= f;
+  const z0 = b.z;
+  b.vz -= G_FALL * DT;
+  b.x += b.vx * DT;
+  b.y += b.vy * DT;
+  b.z += b.vz * DT;
+  collide(h, b, tick + 1, ghost, note);
+  if (b.vz <= 0) {
+    const s = topAt(h, b.x, b.y, Math.min(z0 - 1e-6, b.lip));
+    if (s > -Infinity && b.z <= s) {
+      const hit = -b.vz;
+      b.z = s;
+      b.lip = Infinity;
+      // into a chasm or a pond at that height: gone
+      const ponds = h.ponds ?? [];
+      for (let i = 0; i < ponds.length; i++)
+        if ((b.x - ponds[i].x) ** 2 + (b.y - ponds[i].y) ** 2 < ponds[i].r ** 2 && reach(h, b, h.lz?.ponds[i])) return "water";
+      if (inChasm(h, b.x, b.y, 0, s)) {
+        note("fall", hit);
+        return "water";
+      }
+      if (hit > BOUNCE_MIN) {
+        // a bounce: up again, a little slower
+        b.vz = hit * E_GROUND;
+        b.vx *= 0.9;
+        b.vy *= 0.9;
+        note("bounce", hit);
+      } else {
+        b.fly = false;
+        b.vz = 0;
+        b.vx *= 0.94;
+        b.vy *= 0.94;
+        note("land", hit);
+      }
+      return null;
+    }
+  }
+  if (b.z < h.lz!.floor) {
+    note("fall", -b.vz);
+    return "water";
+  }
+  return null;
 }
 
 /** A box centred at c, its first axis u, half sizes hu (along u) and hn (across), moving with velocity (mvx, mvy). */

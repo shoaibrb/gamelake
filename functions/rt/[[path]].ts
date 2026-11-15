@@ -7,7 +7,7 @@
  *   GET  /rt/status              → { online }
  *   POST /rt/new    {game,locale,size?,options?} → { code }   a private table to invite friends to
  *                                 (options: the host's choices, e.g. Chess { tc: "5+0" }; checked by the table)
- *   POST /rt/match  {game,locale}  → { code, host }  quick match
+ *   POST /rt/match  {game,locale,wait?} → { code, host }  quick match (wait: seconds to keep looking, Hops off)
  *   POST /rt/cancel {game,locale,code}               stop waiting in quick match
  *   GET  /rt/info/<code>          → { game, locale, open }
  *   GET  /rt/table/<code>  (WebSocket, subprotocols "gl" + session token)
@@ -96,7 +96,7 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
   const user = await me(env.DB, auth?.[1] ?? null);
   if (!user) return json({ error: "no_session" }, 401);
   if (user.banned) return json({ error: "banned" }, 403);
-  let b: { game?: string; locale?: string; code?: string; size?: number; options?: unknown };
+  let b: { game?: string; locale?: string; code?: string; size?: number; options?: unknown; wait?: number };
   try {
     b = await req.json();
   } catch {
@@ -132,7 +132,7 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     if (!fresh) return json({ error: "tables_offline" }, 503);
     const r = await lobby.fetch("https://lobby/match", {
       method: "POST",
-      body: JSON.stringify({ uid: user.id, fresh }),
+      body: JSON.stringify({ uid: user.id, fresh, wait: Number(b.wait) || undefined }),
     });
     return json(await r.json(), r.status);
   }

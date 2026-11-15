@@ -12,6 +12,7 @@ import {
   showCode,
   validCode,
   WAIT_FOR_PLAYER_S,
+  LONG_WAIT_S,
   type TableGame,
   type TableOptions,
   type TableView,
@@ -103,6 +104,14 @@ export function OptionPills({
   );
 }
 
+/** Device setting for the "Hops fills empty seats" switch ("0" = real players only). */
+const HOPS_FILL_KEY = "gl-hops-fill";
+/** Whether a table of this game can be played with exactly n people. */
+const canSeat = (game: TableGame, n: number) => {
+  const m = metaOf(game);
+  return n >= m.seats.min && n <= m.seats.max && (!m.sizes || m.sizes.includes(n));
+};
+
 /** The card over the board while choosing how to play online, looking for someone, or waiting for friends. */
 export function OnlineOverlay({
   table,
@@ -129,6 +138,23 @@ export function OnlineOverlay({
   const [entering, setEntering] = useState(false);
   const [typed, setTyped] = useState("");
   const [badCode, setBadCode] = useState(false);
+  /** "Hops fills empty seats" switch (on by default), remembered on this device. */
+  const [realOnly, setRealOnly] = useState(() => {
+    try {
+      return localStorage.getItem(HOPS_FILL_KEY) === "0";
+    } catch {
+      return false;
+    }
+  });
+  const flipHops = () =>
+    setRealOnly((v) => {
+      try {
+        localStorage.setItem(HOPS_FILL_KEY, v ? "1" : "0");
+      } catch {
+        /* storage blocked: the switch still works for this visit */
+      }
+      return !v;
+    });
   const netOnline = useOnline();
   const { phase, problem, view } = table;
   if (phase === "live") return null;
@@ -278,7 +304,7 @@ export function OnlineOverlay({
           ) : (
             <>
               {!meta.friendsOnly && (
-                <button type="button" className={`${o.choice} ${o.choicePrimary}`} onClick={() => void table.quickMatch()}>
+                <button type="button" className={`${o.choice} ${o.choicePrimary}`} onClick={() => void table.quickMatch(realOnly)}>
                   <span className={o.choiceIcon} aria-hidden="true">⚡</span>
                   <span>
                     <b>{t.quickMatch}</b>
@@ -311,6 +337,16 @@ export function OnlineOverlay({
                   <small>{t.haveCodeBody}</small>
                 </span>
               </button>
+              {!noHops && (
+                <button type="button" role="switch" aria-checked={!realOnly} className={o.hopsSwitch} onClick={flipHops}>
+                  <span className={o.choiceIcon} aria-hidden="true"><HopsBadge size={22} /></span>
+                  <span>
+                    <b>{t.hopsFill}</b>
+                    <small>{realOnly ? t.hopsFillOff : t.hopsFillOn}</small>
+                  </span>
+                  <span className={`${o.toggle} ${realOnly ? "" : o.toggleOn}`} aria-hidden="true" />
+                </button>
+              )}
             </>
           )}
         </div>
@@ -398,26 +434,52 @@ export function OnlineOverlay({
                 )}
               </ul>
             )}
+            {big && isHost && seated >= 2 && realOnly && !noHops && canSeat(game, seated) && (
+              <button type="button" className={`${o.choice} ${o.choicePrimary}`} onClick={() => table.start(false)}>
+                <span className={o.choiceIcon} aria-hidden="true">▶</span>
+                <span>
+                  <b>{t.startWith(seated)}</b>
+                </span>
+              </button>
+            )}
             {big && isHost && seated >= 2 && (
-              <button type="button" className={o.choice} onClick={table.start}>
+              <button type="button" className={o.choice} onClick={() => table.start()}>
                 <span className={o.choiceIcon} aria-hidden="true"><HopsBadge size={22} /></span>
                 <span>
-                  <b>{noHops ? t.startNowPlain : t.startNow}</b>
+                  <b>{noHops ? t.startNowPlain : realOnly ? t.letHopsFill : t.startNow}</b>
                 </span>
               </button>
             )}
           </>
         ) : (
           <>
-            <h2 className={o.title}>{phase === "joining" ? t.joining : t.looking}</h2>
+            <h2 className={o.title}>{table.hopsTook ? t.hopsTookTitle : table.waitedOut ? t.nobodyYet : phase === "joining" ? t.joining : t.looking}</h2>
+            {table.hopsTook && (
+              <p className={ms.endBody}>
+                <HopsBadge size={22} /> {t.hopSits}
+              </p>
+            )}
+            {table.waitedOut && (
+              <>
+                <p className={ms.endBody}>{t.nobodyYetBody}</p>
+                <button type="button" className={`${o.choice} ${o.choicePrimary}`} onClick={() => void table.quickMatch(true)}>
+                  <span className={o.choiceIcon} aria-hidden="true">⚡</span>
+                  <span><b>{t.keepLooking}</b></span>
+                </button>
+                <button type="button" className={o.choice} onClick={table.playHopsInstead}>
+                  <span className={o.choiceIcon} aria-hidden="true"><HopsBadge size={22} /></span>
+                  <span><b>{t.playHopsInstead}</b></span>
+                </button>
+              </>
+            )}
             {shownOptions && <OptionPills game={game} t={t} value={shownOptions} onPick={null} />}
             {big && phase === "waiting" && <p className={ms.endBody}>{t.atTable(seated, view!.size)}</p>}
             {table.waitLeft !== null && (
               <>
                 <div className={o.wait} aria-hidden="true">
-                  <span style={{ width: `${(table.waitLeft / WAIT_FOR_PLAYER_S) * 100}%` }} />
+                  <span style={{ width: `${(table.waitLeft / (realOnly ? LONG_WAIT_S : WAIT_FOR_PLAYER_S)) * 100}%` }} />
                 </div>
-                <p className={ms.endBody}>{t.lookingBody(table.waitLeft)}</p>
+                <p className={ms.endBody}>{realOnly ? t.lookingReal(table.waitLeft) : t.lookingBody(table.waitLeft)}</p>
               </>
             )}
           </>
@@ -537,7 +599,7 @@ export function OnlineBar({
         </div>
       )}
       {isHost && v.status === "over" && v.size > 2 && (
-        <button type="button" className={`${ms.ghost} ${o.startNext}`} onClick={table.start}>
+        <button type="button" className={`${ms.ghost} ${o.startNext}`} onClick={() => table.start()}>
           {t.startNext}
         </button>
       )}

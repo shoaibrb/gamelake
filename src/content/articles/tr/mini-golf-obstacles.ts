@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Tüm mini golf engelleri ve nasıl geçileceği: rampalar, tamponlar, yel değirmenleri, dönen kollar, vagonlar, kum, çakıl, su, uçurum, köprü ve atlamalar.",
   published: "2026-11-14",
-  updated: "2026-11-14",
+  updated: "2026-11-15",
   answer:
     "Mini golf engelleri birkaç gruba ayrılır: topu hızlandıran ya da yavaşlatan **yokuşlar ve rampalar**, topu sektiren **tamponlar ve duvarlar**, yel değirmenleri ve dönen kollar gibi **dönen şeyler**, kayan kütükler ve vagonlar gibi **hareket eden şeyler**, kum ve çakıl gibi **yavaş zemin**, ve bir vuruşa mal olan su ve uçurum gibi **tehlikeler**. Her birinin basit bir cevabı var: önce engeli izle, sonra gücünü seç.",
   sections: [
@@ -19,12 +19,6 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Yokuş en yaygın engel ve yanlış hesaplaması en kolay olanı. Yokuş yukarı top hız kaybeder, yokuş aşağı hız kazanır ve eğimde asla durmaz: yokuşun yarısında duran bir vuruş en alta kadar geri yuvarlanır. Deliğe doğru alçalan bir çanak ise tam tersini yapar ve her şeyi deliğe çeker.",
-        },
-        {
-          type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 13, crop: [-2, 36], shots: [{ angle: 94, power: 88 }] },
-          alt: "Kanyon Tepeleri'nin 13. deliği, Çanak, yukarıdan: kumtaşı kenarlı geniş yeşil bir alan, zeminin ortaya doğru alçaldığını gösteren oklar, ortanın solunda yuvarlak bir kaya sütunu ve deliğin çevresinde küçük kırmızı tamponlar. Fıstık yeşili noktalı bir çizgi aşağıdaki başlangıç noktasından çıkıyor, bir hız pedinin üstünden geçiyor, kayanın solundan gidiyor ve kıvrılarak deliğe giriyor.",
-          caption: "Kanyon Tepeleri'nin Çanak deliği: alan deliğe doğru alçalıyor, top çukura ulaşsın yeter.",
         },
         {
           type: "tip",
@@ -58,9 +52,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 6, crop: [12, 44] },
-          alt: "Kanyon Tepeleri'nin 6. deliği, Araba Tekerleği, yukarıdan: deliğin önünde alanın ortasında dönen dört kollu ahşap bir tekerlek, iki yanında birer kaya ve dört küçük kırmızı tampon.",
-          caption: "Araba Tekerleği: deliğin önünde dört kol dönüyor. Bir turu izle, sonra top tekerleğe bir kol geçer geçmez varacak şekilde vur.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 8 },
+          alt: "Neon Şehir'in 8. deliği, Turnike, yukarıdan: alanı iki duvar kesiyor, her birinin ortasında dönen bir kolun olduğu bir kapı ve yanlarda tamponlar var. Delik ikinci duvarın ötesinde.",
+          caption: "Neon Şehir'de Turnike: her kapıda bir kol dönüyor. Bir tur dönüşünü izle, sonra top kapıya bir kol geçtikten hemen sonra varacak şekilde vur.",
         },
         {
           type: "p",
@@ -77,9 +71,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 12, crop: [-2, 32], tick: 515, shots: [{ angle: 89, power: 86, tick: 0, tone: "bad" }] },
-          alt: "Kanyon Tepeleri'nin 12. deliği, Maden Vagonu, yukarıdan: raylar üzerindeki iki maden vagonu alanı bir yandan öbür yana geçiyor. Turuncu noktalı bir çizgi başlangıçtan dümdüz yukarı çıkıyor ve uzaktaki vagonla tam çizgiyi geçerken karşılaşıyor.",
-          caption: "Kötü zamanlama: ikinci vagon topla aynı anda geliyor. Bir saniye önce ya da sonra vurmak topu geçirir.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 342, power: 95, tone: "bad", tick: 0 }] },
+          alt: "Kanyon Tepeleri'nin 4. deliği, Vagon Geçidi, yukarıdan: tee tarafında kenar şeridinde boşluk olan bir yükleme rampası ve alt katta raylar üzerinde gidip gelen iki maden vagonu. Turuncu noktalı bir çizgi rampadan düşer, raydaki bir vagona çarpar ve geri savrulur.",
+          caption: "Kötü zamanlama: vagon top ile aynı anda gelir. İki vagonun bir kez geçişini izle, sonra boşluğa vur.",
         },
         {
           type: "p",
@@ -96,9 +90,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 8, crop: [-2, 30], shots: [{ angle: 86, power: 100 }] },
-          alt: "Kanyon Tepeleri'nin 8. deliği, Kuru Dere, yukarıdan: iki kahverengi çakıl şeridi yeşil alanı çapraz kesiyor. Fıstık yeşili noktalı bir çizgi başlangıçtan çıkıp küçük ahşap bir atlama rampasına tırmanıyor, ilk çakıl şeridinin üstünden uçuyor ve ötesindeki çime iniyor.",
-          caption: "Kuru Dere: başlangıcın yanındaki atlama rampası tam güçlü bir vuruşu ilk çakıl yatağının üstünden temizce uçurur.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 2 },
+          alt: "Kanyon Tepeleri'nin 2. deliği, Zikzak Yol, yukarıdan: basamak basamak inen üç uzun kat, kenar şeritlerinde sırayla iki uçta boşluklar ve deliğe giderken alt katta kahverengi bir çakıl şeridi.",
+          caption: "Zikzak Yol: alt kattaki çakıl tam deliğe giden çizgide. Etrafından dolaş ya da içinden dümdüz geçecek kadar sert vur.",
         },
       ],
     },
@@ -107,20 +101,20 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Tehlikeler, vuruşa mal olan tek engellerdir. GameLake'in [Mini Golf](/tr/oyunlar/mini-golf/) oyununda gölete ya da uçuruma düşen top vurduğun yere döner, artı bir vuruş. Kanyon Tepeleri'ndeki uçurumların korkuluğu yoktur, yani çizgiden kayan top düpedüz düşer.",
+          text: "Tehlikeler, vuruşa mal olan tek engellerdir. GameLake'in [Mini Golf](/tr/oyunlar/mini-golf/) oyununda çukura düşen ya da parkurdan çıkan top vurduğun yere döner, artı bir vuruş. Kanyon Tepeleri'ndeki uçurumların korkuluğu yoktur, yani çizgiden kayan top düpedüz düşer. Alt kata düşmek farklıdır: ceza yoktur, top nereye düşerse oradan oynamaya devam edersin; bu bazen kestirme, bazen uzun bir yoldur.",
         },
         {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 3, crop: [8, 34], shots: [{ from: [-2, 12], angle: 90, power: 100 }] },
-              alt: "Kanyon Tepeleri'nin 3. deliği, Halat Köprü, yukarıdan: koyu bir uçurum alanı kesiyor, üstünde tahta bir köprü, sağ ucunda çimden bir geçit ve önünde bir atlama rampası var. Fıstık yeşili noktalı bir çizgi köprünün üstünden dümdüz geçip karşıdaki çimde duruyor.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 3, shots: [{ angle: 1, power: 100 }] },
+              alt: "Kanyon Tepeleri'nin 3. deliği İkiz Kemerler, yukarıdan: alanın ortasında karanlık bir uçurum ve üstünde tahta bir köprü. Açık yeşil noktalı bir çizgi başlangıçtan dümdüz köprüden geçiyor ve karşıdaki çimde duruyor.",
               caption: "Köprünün tam ortasından dümdüz: güvenli.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 3, crop: [8, 34], shots: [{ from: [-2, 12], angle: 84, power: 100, tone: "bad" }] },
-              alt: "Aynı delik. Turuncu noktalı bir çizgi aynı yerden biraz sağa çıkıyor, köprünün yanından kaçıyor ve uçurumda bitiyor; turuncu bir halka topu gösteriyor.",
-              caption: "Birkaç derece sapma: top tahtalardan kaçıp düşüyor.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 3, shots: [{ angle: 5, power: 100, tone: "bad" }] },
+              alt: "Aynı delik. Turuncu noktalı bir çizgi başlangıçtan birkaç derece sapıyor, tahtaları ıskalıyor ve uçurumda bitiyor; topu turuncu bir halka gösteriyor.",
+              caption: "Birkaç derece sapma: top tahtaları ıskalar ve düşer.",
             },
           ],
         },
@@ -135,35 +129,35 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Atlama rampası hızlı bir topu havaya fırlatıp düşüşlerin, duvarların ve yavaş zeminin üstünden geçirir. Yavaş bir top rampanın üstünden yuvarlanıp geçer; yani atlama bir güç sınavıdır: çok yumuşaksa top kısa düşer, belki de üstünden uçmak istediğin uçuruma; çok sertse iniş yerini aşabilir.",
+          text: "Atlama rampası hızlı bir topu havaya fırlatıp boşlukların, duvarların ve yavaş zeminin üstünden geçirir. Yavaş bir top rampanın üstünden yuvarlanıp geçer; yani atlama bir güç sınavıdır: çok yumuşaksa top kısa düşer, belki de delikten uzak bir alt kata; çok sertse iniş yerini aşabilir.",
         },
         {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 16, crop: [-2, 34], shots: [{ angle: 77, power: 92 }] },
-              alt: "Kanyon Tepeleri'nin 16. deliği, İki Köprü, yukarıdan: iki koyu uçurum alanı kesiyor, her birinde birer tahta köprü var; başlangıca yakın, önünde hız pedi olan bir atlama rampası duruyor. Fıstık yeşili noktalı bir çizgi hız pedinden geçiyor, rampaya çıkıyor, ilk uçurumun üstünden uçuyor ve ikinci köprünün üstünden yuvarlanmaya devam ediyor.",
-              caption: "Hız pedinden ve rampadan kararlı geç: top ilk uçurumu aşar ve ikinci köprüden devam eder.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 179.75, power: 90 }] },
+              alt: "Kanyon Tepeleri'nin 6. deliği, Tepe Atlayışı, yukarıdan: tepeyi ikiye bölen bir kanyon, uzak uçta dar bir tahta köprü ve tee tarafındaki kenarda bir hız pedi ile bir atlama rampası. Açık yeşil bir çizgi pedden ve rampadan geçer, uzun kesiklerle kanyonu uçar ve karşı tarafa iner.",
+              caption: "Hız pedinden ve rampadan tam güç: top kanyonu uçar ve karşı tarafa iner.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 16, crop: [-2, 34], shots: [{ angle: 73, power: 60, tone: "bad" }] },
-              alt: "Aynı delik. Turuncu noktalı bir çizgi rampaya fazla yavaş giriyor ve turuncu bir halkayla gösterilen ilk uçurumda bitiyor.",
-              caption: "Çok yumuşak: top havalanıyor ama uçuruma düşüyor.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 179.75, power: 76, tone: "bad" }] },
+              alt: "Aynı delik. Turuncu bir çizgi rampaya çok yavaş girer, kısa kalır ve turuncu bir halkayla işaretli olarak kanyona düşer.",
+              caption: "Çok yavaş: top kanyona düşer ve bir vuruş eklenerek tee'den yeniden oynarsın.",
             },
           ],
         },
         {
           type: "p",
-          text: "Atlamanın önündeki hız pedleri yardım için oradadır: rampaya doğru içlerinden dümdüz geç. Gücünden emin değilsen köprü her zaman orada.",
+          text: "Atlamanın önündeki hız pedleri yardım için oradadır: rampaya doğru içlerinden dümdüz geç. Gücünden emin değilsen kanyonun üstündeki dar köprü her zaman orada.",
         },
       ],
     },
     {
-      heading: "Hepsini Kanyon Tepeleri'nde dene",
+      heading: "Hepsini GameLake'in dört parkurunda dene",
       blocks: [
         {
           type: "p",
-          text: "Bu rehberdeki tüm engeller GameLake'in [Mini Golf](/tr/oyunlar/mini-golf/) oyununda, tarayıcında ücretsiz. Oyunun altından **Kanyon Tepeleri**'ni seç: kızıl kaya tepelerin üstünde atlamalar, uçurumlar, halat köprüler, vagonlar ve kayalarla dolu 18 büyük delik. Ya da yel değirmenleri, içi boş kütükler ve göletler için Nilüfer Gölü'nü seç. **Öğret**'e bas, Hops gerçek fizikle bir vuruş planlayıp parkura çizsin.",
+          text: "Bu rehberdeki tüm engeller GameLake'in [Mini Golf](/tr/oyunlar/mini-golf/) oyununda, tarayıcında ücretsiz, 9 delikli dört 3D parkurda. Düşüşler, atlamalar, çukurlar, pervaneler, vagonlar ve tamponlarla kat kat kızıl kaya tepelerdeki bulmaca delikleri için **Kanyon Tepeleri**'ni, pervaneli ve lazer çubuklu labirentler için **Neon Şehir**'i, çit labirentleri, yel değirmenleri ve çim biçme makineleri için **Çit Parkı**'nı, yokuşlar, buz, kartopları ve kardan adamlar için **Buzlu Zirve**'yi seç. **Öğret**'e bas, Hops gerçek fizikle bir vuruş planlayıp parkura çizsin.",
         },
         {
           type: "p",
@@ -187,7 +181,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Top parkurdan çıkarsa ne olur?",
-      "Çoğu mini golfte suya ya da parkur dışına giden top bir vuruşa mal olur ve vurduğun yerden tekrar oynarsın. GameLake'in Kanyon Tepeleri'nde top uçuruma düştüğünde de aynısı olur.",
+      "Çoğu mini golfte suya ya da parkur dışına giden top bir vuruşa mal olur ve vurduğun yerden tekrar oynarsın. GameLake'in Kanyon Tepeleri'nde uçurumda da aynısı olur, ama bir kenardan alt kata düşmek hiçbir şeye mal olmaz: top nereye düşerse oradan devam edersin.",
     ],
     [
       "Mini golfte atlama rampası nasıl kullanılır?",

@@ -7,11 +7,11 @@ const article: TranslatedArticle = {
   title: "Dicas de mini golf: como jogar melhor e vencer",
   seoTitle: "Dicas de mini golf: como jogar melhor e vencer | GameLake",
   description:
-    "Dicas de mini golf para baixar sua pontuação: controle a força, tabele nas bordas, leia as rampas, acerte o tempo dos moinhos e use bem os itens.",
+    "Dicas de mini golf para baixar sua pontuação: controle a velocidade, use as tabelas, leia as ladeiras, acerte os moinhos e evite os buracos.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-15",
   answer:
-    "Para jogar melhor mini golf, controle a **velocidade** antes de tudo: uma bola que chega devagar cai no buraco, uma rápida bate na borda do buraco e passa direto. Use as **bordas** para tabelar (a bola sai quase no mesmo ângulo em que bate), leia as **rampas** antes de tacar, acerte o **tempo** dos moinhos e dos troncos deslizantes e jogue **seguro** longe da água. Duas tacadas sempre valem mais que um tchibum.",
+    "Para melhorar no mini golf, controle a **velocidade** antes de tudo: uma bola que chega devagar cai, uma rápida bate na borda e passa. Use as **tabelas** para rebater (a bola sai da tabela mais ou menos no mesmo ângulo em que chega), leia as **ladeiras** antes de tacar, **acerte o tempo** de moinhos e obstáculos móveis e jogue **seguro** longe de buracos e beiradas abertas. Duas tacadas são melhores que uma penalidade.",
   sections: [
     {
       heading: "1. Primeiro a força, depois a mira",
@@ -24,13 +24,13 @@ const article: TranslatedArticle = {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 82 }] },
-              alt: "O buraco 1 do Lago das Vitórias-régias visto de cima: uma pista verde reta com bordas creme sobre a água azul, a saída embaixo e o buraco com bandeira vermelha perto do topo. Uma linha pontilhada verde-limão sobe reta da saída até o buraco.",
+              diagram: { kind: "lakegolf", course: "garden", hole: 2, shots: [{ angle: 89, power: 78 }] },
+              alt: "Buraco 2 do Parque das Sebes, Portão do moinho, visto de cima: um gramado listrado com uma sebe no meio e um portão de moinho nela, o tee embaixo e o buraco com a bandeira vermelha em cima. Uma linha pontilhada verde-limão vai do tee, reta pelo portão, até o buraco.",
               caption: "Chegando devagar: a bola cai.",
             },
             {
-              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 96, tone: "bad" }] },
-              alt: "O mesmo buraco. Uma linha pontilhada laranja sobe reta por cima do buraco e para depois dele, perto da borda de cima, onde um anel laranja marca a bola.",
+              diagram: { kind: "lakegolf", course: "garden", hole: 2, shots: [{ angle: 90, power: 95, tone: "bad" }] },
+              alt: "O mesmo buraco. Uma linha pontilhada laranja sobe reta pelo portão, passa por cima do buraco e para logo depois, onde um anel laranja marca a bola.",
               caption: "Um pouco mais forte na mesma linha: bate na borda do buraco e passa direto.",
             },
           ],
@@ -50,10 +50,10 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 15, shots: [{ angle: 80, power: 77 }] },
-          alt: "O buraco 15 do Lago das Vitórias-régias visto de cima: uma pista estreita sai da saída e se abre num green redondo em forma de flor, com setas mostrando rampas que descem até um vale onde fica o buraco, e uma mancha de areia na pétala do fundo. Uma linha pontilhada verde-limão sai para a direita, raspa na borda direita logo antes de a pista se alargar e faz a curva de volta até o buraco.",
+          diagram: { kind: "lakegolf", course: "garden", hole: 4, shots: [{ angle: 7.375, power: 64.9 }] },
+          alt: "Buraco 4 do Parque das Sebes, Pista do cortador, visto de cima: um gramado cruzado por duas sebes, cada uma com uma abertura no meio, e cortadores de grama indo e vindo. Uma linha pontilhada verde-limão sai do tee à esquerda, rebate em zigue-zague nas bordas de baixo e de cima do gramado, passa pelos cortadores e termina no buraco à direita.",
           caption:
-            "Buraco 15, O vale: mire pelo lado direito. A bola raspa na borda direita logo antes de a pista se abrir, e a descida para o vale a leva até o buraco.",
+            "Buraco 4, Pista do cortador: em vez de passar de frente pelos cortadores, esta tacada rebate em zigue-zague nas bordas do gramado e cai no buraco.",
         },
         {
           type: "tip",
@@ -66,30 +66,23 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Os morros puxam a bola morro abaixo o tempo todo em que ela está neles, e no Lago das Vitórias-régias uma bola nunca para numa rampa: se ela parar no meio da subida, volta rolando. Morro acima precisa de mais força do que parece, morro abaixo bem menos. O morro tira velocidade na subida e devolve na descida, então calcule a força para o caminho todo, não só para a primeira subida.",
+          text: "Os morros puxam a bola ladeira abaixo o tempo todo, e a bola nunca fica parada numa ladeira: se parar no meio da subida, volta rolando. Subir pede mais força do que você imagina, descer bem menos. Um morro tira velocidade na subida e devolve na descida, então calcule a força para o caminho todo, não só para a primeira subida. O Pico Gelado é cheio de morros.",
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "lakegolf",
-            hole: 5,
-            shots: [
-              { angle: 90, power: 82 },
-              { angle: 90, power: 60, tone: "bad" },
-            ],
-          },
-          alt: "O buraco 5 do Lago das Vitórias-régias visto de cima: uma pista reta com uma lombada no meio, marcada por setas que apontam morro acima dos dois lados. Uma linha pontilhada verde-limão vai da saída, passa a lombada e entra no buraco em cima. Uma linha pontilhada laranja na mesma linha termina com um anel no pé da lombada, logo antes da primeira subida.",
+          diagram: { kind: "lakegolf", course: "frost", hole: 5, shots: [{ angle: 5, power: 100 }, { angle: 5, power: 90, tone: "bad" }] },
+          alt: "Buraco 5 do Pico Gelado, Colina do iglu, visto de cima: um campo nevado mais baixo com batentes, uma ladeira longa até um platô com um anel de iglu em volta do buraco, com a porta virada para o tee, e uma bola de neve cruzando o platô. Uma linha pontilhada verde-limão sobe a ladeira e para no platô diante do iglu. Uma laranja na mesma linha perde força na ladeira e volta, terminando num anel laranja.",
           caption:
-            "Buraco 5, Morrinho. A tacada verde tem velocidade para passar a lombada e cair. A laranja é fraca demais: sobe, para e volta rolando até embaixo.",
+            "Buraco 5, Colina do iglu. A tacada verde-limão tem velocidade para subir a ladeira. A laranja é um pouco fraca: sobe, para e volta rolando.",
         },
         {
           type: "p",
-          text: "Os aceleradores (as placas laranja com setas) empurram a bola para onde as setas apontam, e no buraco 10 levam a bola até um green elevado. As tábuas molhadas do buraco 14, Cais escorregadio, quase não freiam a bola: taque bem mais fraco do que parece. E a areia para a bola rapidinho, então procure uma linha que passe longe dela.",
+          text: "Os aceleradores (as placas laranja com setas) empurram a bola para onde as setas apontam. O gelo do Pico Gelado quase não freia a bola, então taque bem mais fraco do que parece. Areia, canteiros, montes de neve e a gosma roxa da Cidade Neon param a bola muito rápido, então procure uma linha que passe longe deles.",
         },
       ],
     },
     {
-      heading: "4. Acerte o tempo dos moinhos e dos troncos",
+      heading: "4. Acerte o tempo de moinhos, hélices e obstáculos móveis",
       blocks: [
         {
           type: "p",
@@ -99,29 +92,29 @@ const article: TranslatedArticle = {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", hole: 7, tick: 126, shots: [{ angle: 90, power: 92, tick: 0 }] },
-              alt: "O buraco 7 do Lago das Vitórias-régias visto de cima: uma pista reta com o corpo vermelho de um moinho atravessado no meio e uma passagem aberta no centro. Uma linha pontilhada verde-limão vai reta da saída, passa pela passagem e entra no buraco.",
+              diagram: { kind: "lakegolf", course: "garden", hole: 2, tick: 90, shots: [{ angle: 89, power: 78, tick: 0 }] },
+              alt: "Buraco 2 do Parque das Sebes visto de cima: uma sebe no meio com um portão de moinho aberto no centro. Uma linha pontilhada verde-limão vai do tee, reta pelo portão, até o buraco.",
               caption: "Na hora certa: as pás estão em cima quando a bola chega à passagem, e ela segue até o buraco.",
             },
             {
-              diagram: { kind: "lakegolf", hole: 7, tick: 277, shots: [{ angle: 90, power: 92, tick: 150, tone: "bad" }] },
-              alt: "O mesmo moinho, agora com uma pá branca fechando a passagem. Uma linha pontilhada laranja sobe da saída até a pá e volta descendo a pista, terminando num anel laranja a um terço da subida.",
-              caption: "A mesma tacada, pouco mais de um segundo depois: uma pá está embaixo quando ela chega e a devolve.",
+              diagram: { kind: "lakegolf", course: "garden", hole: 2, tick: 293, shots: [{ angle: 89, power: 78, tick: 200, tone: "bad" }] },
+              alt: "O mesmo portão de moinho, agora fechado. Uma linha pontilhada laranja sobe do tee até o portão e volta pelo gramado, terminando num anel laranja um pouco acima do tee.",
+              caption: "A mesma tacada um instante depois: as pás estão baixas quando a bola chega e a mandam de volta.",
             },
           ],
         },
         {
           type: "p",
-          text: "O buraco 13, Moinhos gêmeos, tem dois moinhos que giram fora de compasso: passe o primeiro limpo e depois acerte o tempo do segundo de onde a bola parar. No buraco 16, Troncos rolantes, dois troncos deslizam pela pista: veja um ir e voltar e taque para a bola passar logo depois que o tronco saiu do caminho. Ser devolvido não dá penalidade, só conta a tacada.",
+          text: "As hélices giram a uma velocidade constante, e os cortadores de grama, vagonetes, barras laser, bolas de neve e bonecos de neve vão e voltam num trajeto fixo: veja um passar de ida e volta e taque para a bola cruzar logo depois que ele saiu. Uma batida não tem penalidade, só conta a tacada.",
         },
       ],
     },
     {
-      heading: "5. Jogue seguro perto da água",
+      heading: "5. Jogue seguro perto de buracos e beiradas",
       blocks: [
         {
           type: "p",
-          text: "Uma lagoa custa a tacada e mais uma de penalidade, e você joga de novo do mesmo lugar. Quando a linha até o buraco passa perto de uma lagoa, geralmente é melhor jogar para o lado seguro do green e fazer em duas do que arriscar em uma. Nas pontes estreitas o que conta é a mira, então alinhe bem o puxão antes de soltar.",
+          text: "Um buraco no chão custa a tacada e mais uma de penalidade, e você joga de novo do mesmo lugar; o mesmo vale para a bola que voa para fora do percurso. Quando a linha até o buraco passa perto de um buraco no chão ou de uma beirada aberta, geralmente é melhor tacar para o lado seguro e fazer duas do que arriscar uma. Pontes estreitas pedem mira, então alinhe bem antes de soltar. As aberturas no meio-fio de um degrau são outra história: descer por uma para o nível de baixo não custa nada e muitas vezes é o atalho.",
         },
       ],
     },
@@ -135,10 +128,10 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Bola fantasma:** atravessa batentes, moinhos e troncos por uma tacada. Guarde para os Moinhos gêmeos, os Troncos rolantes ou o moinho do último buraco, onde ela acaba com o problema do tempo.",
+            "**Bola fantasma:** atravessa batentes, moinhos e obstáculos móveis por uma tacada. Guarde para o Portão do moinho, a Pista do cortador ou um buraco cheio de bolas de neve, onde ela tira toda a questão do tempo.",
             "**Buraco ímã:** o buraco puxa a bola de mais longe. Ótimo em tacadas longas que você só conseguiria deixar perto.",
-            "**Bola grudenta:** as rampas não a movem e ela para mais cedo. Use em O vale ou em O caminho longo, onde uma bola que passa do ponto volta morro abaixo.",
-            "**Mulligan:** repita a última tacada. Guarde para a tacada que caiu na água ou passou muito longe.",
+            "**Bola grudenta:** para antes. Use no gelo do Pico Gelado ou numa tacada ladeira abaixo, onde uma bola que corre demais desliza além ou foge.",
+            "**Mulligan:** repita sua última tacada. Guarde para a tacada que caiu num buraco ou passou muito do ponto.",
           ],
         },
       ],
@@ -148,7 +141,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Cada buraco começa com uma vista do buraco inteiro: aproveite esses segundos para ver as lagoas, as rampas e a melhor linha. Depois arraste em qualquer lugar longe da bola para girar a câmera, e faça pinça ou use a rodinha para chegar perto de uma passagem estreita. Toque em 🔭 para olhar à frente e em ⟲ para voltar para a sua bola. Ver uma curva de lado muitas vezes mostra uma tabela que você não veria de trás da bola.",
+          text: "Cada buraco começa com a vista completa: use esses segundos para ver os buracos no chão, as aberturas nos meios-fios, as ladeiras e a melhor linha. Depois arraste longe da bola para girar a câmera e faça pinça ou use a roda do mouse para aproximar uma passagem estreita. Toque em 🔭 para olhar mais adiante no percurso e em ⟲ para voltar à sua bola. Ver uma curva de lado muitas vezes mostra uma tabela que você não veria de trás da bola.",
         },
       ],
     },
@@ -158,10 +151,10 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Escolha seus buracos.** Hole in one é realista em buracos curtos e retos como Primeira tacada, Ponte de tábuas e Morrinho. Em buracos com lagoas ou moinhos, jogue pelo par.",
+            "**Escolha seus buracos.** Hole in one é realista em buracos com uma linha limpa, como o Portão do moinho com o portão aberto ou o Salto de mesa pela rampa. Em buracos cheios de obstáculos móveis, jogue pelo par.",
             "**Primeiro a linha,** depois a força. Imagine a bola parando um pouco depois do buraco.",
-            "**Use as bordas.** Uma única tabela pode transformar um dois em um, como em O vale.",
-            "**Repita o que deu certo.** O Lago das Vitórias-régias é igual toda vez que você joga, então lembre da tacada que entrou da última vez.",
+            "**Use as tabelas.** Uma tabela num meio-fio ou numa sebe pode transformar um dois em um, como na Pista do cortador.",
+            "**Repita o que deu certo.** Cada percurso é igual toda vez que você joga, então lembre da tacada que caiu da última vez (e de quando você a deu).",
           ],
         },
       ],
@@ -175,7 +168,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Comece no Fácil, os 9 primeiros buracos, depois passe para o Médio e o Difícil, e experimente o Diário para comparar a sua pontuação com a de todo mundo. É novo no jogo? Comece por [como jogar mini golf](/pt/guias/como-jogar-mini-golf/).",
+          text: "Comece no Fácil, depois passe para o Médio e o Difícil, experimente os quatro percursos e jogue o Diário para comparar sua pontuação com a de todo mundo. É novo no jogo? Comece por [como jogar mini golf](/pt/guias/como-jogar-mini-golf/).",
         },
       ],
     },
@@ -199,7 +192,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Deve-se tacar forte no mini golf?",
-      "Normalmente não. Tacadas fortes servem morro acima, para sair da areia ou em tabelas longas, mas uma bola rápida demais passa do buraco e pode cair na água.",
+      "Normalmente não. Tacadas firmes servem na subida, para sair da areia ou em tabelas longas, mas uma bola rápida demais passa do buraco e pode cair num buraco no chão ou voar por uma beirada.",
     ],
   ],
   related: ["how-to-play-mini-golf", "bubble-shooter-tips", "how-to-win-2048"],

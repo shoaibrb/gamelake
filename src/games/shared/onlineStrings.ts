@@ -13,6 +13,8 @@ export type OnlineStrings = {
   looking: string;
   lookingBody: (s: number) => string;
   hopSits: string;
+  /** Quick match found nobody and Hops is taking the seat. */
+  hopsTookTitle: string;
   inviteTitle: string;
   inviteBody: string;
   copy: string;
@@ -66,6 +68,19 @@ export type OnlineStrings = {
   startNow: string;
   /** Games where Hops doesn't take empty seats (Hopsketch): start with whoever is here. */
   startNowPlain: string;
+  /** The "Hops fills empty seats" switch on the online card. */
+  hopsFill: string;
+  hopsFillOn: string;
+  hopsFillOff: string;
+  /** Quick match with Hops off: how long we keep looking. */
+  lookingReal: (s: number) => string;
+  nobodyYet: string;
+  nobodyYetBody: string;
+  keepLooking: string;
+  playHopsInstead: string;
+  /** Host of a bigger table with Hops off. */
+  startWith: (n: number) => string;
+  letHopsFill: string;
   /** A friend who joined a bigger table, waiting for the host to start. */
   joinedTitle: string;
   joinedBody: (host: string) => string;
@@ -106,7 +121,7 @@ export type OnlineStrings = {
     /** This or That: the question pack and the number of rounds */
     pack: { label: string; names: Record<string, string> };
     rounds: { label: string; about: (n: number) => string };
-    /** Mini Golf party: 9 or 18 holes */
+    /** Mini Golf party: holes in a round (old tables could pick 9 or 18) */
     holes: { label: string; about: (n: number) => string };
     /** Mini Golf party: which course */
     course: { label: string; names: Record<string, string> };
@@ -133,6 +148,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Looking for a player…",
     lookingBody: (s) => `If nobody turns up in ${s}s, Hops takes the seat.`,
     hopSits: "Nobody's free right now, so I'll take the seat!",
+    hopsTookTitle: "Hops is taking the seat",
     inviteTitle: "Invite a friend",
     inviteBody: "Send them the link, or tell them the code. The game starts as soon as they join.",
     copy: "Copy link",
@@ -180,6 +196,16 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     atTable: (n, of) => `${n} of ${of} at the table`,
     startNow: "Start now with Hops",
     startNowPlain: "Start now",
+    hopsFill: "Hops fills empty seats",
+    hopsFillOn: "On: start fast, Hops plays any free seat",
+    hopsFillOff: "Off: real players only",
+    lookingReal: (s) => `Real players only. We'll keep looking for ${s}s.`,
+    nobodyYet: "Nobody yet",
+    nobodyYetBody: "No one else is looking right now. Keep looking, or play Hops instead?",
+    keepLooking: "Keep looking",
+    playHopsInstead: "Play Hops instead",
+    startWith: (n) => `Start with ${n} players`,
+    letHopsFill: "Let Hops fill the empty seats",
     joinedTitle: "You're in!",
     joinedBody: (h) => `Waiting for ${h} to start. More friends can still join with the code.`,
     hop: "Hops",
@@ -214,7 +240,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Pack", names: { mix: "Mix", everyday: "Everyday", date: "Date night", travel: "Travel", food: "Food", dreams: "Dreams", ...couplePackNames("en") } },
       rounds: { label: "Rounds", about: (n) => `${n} questions` },
       holes: { label: "Holes", about: (n) => `A round of ${n} holes` },
-      course: { label: "Course", names: { lily: "Lily Lake", neon: "Neon City", canyon: "Canyon Mesas", frost: "Frost Peak" } },
+      course: { label: "Course", names: { lily: "Hedgerow Park", neon: "Neon City", canyon: "Canyon Mesas", frost: "Frost Peak" } },
       circuit: { label: "Circuit", names: { midnight: "Midnight Circuit", sakura: "Sakura City", dune: "Dune Canyon", frost: "Frost Pass" } },
       rules: { label: "Rules", names: { classic: "Classic", action: "Action", maumau: "Mau Mau", makao: "Makao" } },
       laps: { label: "Turns each", about: (n) => (n === 1 ? "Everyone draws once" : `Everyone draws ${n} times`) },
@@ -240,6 +266,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Buscando un jugador…",
     lookingBody: (s) => `Si nadie aparece en ${s} s, Hops ocupa el asiento.`,
     hopSits: "¡Ahora no hay nadie libre, así que juego yo!",
+    hopsTookTitle: "Hops ocupa el asiento",
     inviteTitle: "Invita a un amigo",
     inviteBody: "Envíale el enlace o dile el código. La partida empieza en cuanto se una.",
     copy: "Copiar enlace",
@@ -287,6 +314,16 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     atTable: (n, of) => `${n} de ${of} en la mesa`,
     startNow: "Empezar ya con Hops",
     startNowPlain: "Empezar ya",
+    hopsFill: "Hops ocupa los asientos libres",
+    hopsFillOn: "Sí: empiezas rápido, Hops juega en los asientos libres",
+    hopsFillOff: "No: solo jugadores reales",
+    lookingReal: (s) => `Solo jugadores reales. Seguimos buscando ${s} s.`,
+    nobodyYet: "Nadie todavía",
+    nobodyYetBody: "Ahora mismo no hay nadie más buscando. ¿Sigues buscando o juegas con Hops?",
+    keepLooking: "Seguir buscando",
+    playHopsInstead: "Jugar con Hops",
+    startWith: (n) => `Empezar con ${n} jugadores`,
+    letHopsFill: "Que Hops ocupe los asientos libres",
     joinedTitle: "¡Ya estás dentro!",
     joinedBody: (h) => `Esperando a que ${h} empiece. Más amigos pueden unirse con el código.`,
     hop: "Hops",
@@ -321,7 +358,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Pack", names: { mix: "Mezcla", everyday: "Del día a día", date: "Noche de cita", travel: "Viajes", food: "Comida", dreams: "Sueños", ...couplePackNames("es") } },
       rounds: { label: "Rondas", about: (n) => `${n} preguntas` },
       holes: { label: "Hoyos", about: (n) => `Una ronda de ${n} hoyos` },
-      course: { label: "Recorrido", names: { lily: "Lago de los Nenúfares", neon: "Ciudad Neón", canyon: "Mesetas del Cañón", frost: "Pico Helado" } },
+      course: { label: "Recorrido", names: { lily: "Parque de los Setos", neon: "Ciudad Neón", canyon: "Mesetas del Cañón", frost: "Pico Helado" } },
       circuit: { label: "Circuito", names: { midnight: "Circuito Medianoche", sakura: "Ciudad Sakura", dune: "Cañón de las Dunas", frost: "Paso Helado" } },
       rules: { label: "Reglas", names: { classic: "Clásico", action: "Acción", maumau: "Mau Mau", makao: "Makao" } },
       laps: { label: "Turnos", about: (n) => (n === 1 ? "Todos dibujan una vez" : `Todos dibujan ${n} veces`) },
@@ -347,6 +384,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Procurando um jogador…",
     lookingBody: (s) => `Se ninguém aparecer em ${s} s, o Hops assume o lugar.`,
     hopSits: "Ninguém está livre agora, então eu jogo!",
+    hopsTookTitle: "O Hops vai ocupar o lugar",
     inviteTitle: "Convide um amigo",
     inviteBody: "Envie o link ou diga o código. A partida começa assim que ele entrar.",
     copy: "Copiar link",
@@ -394,6 +432,16 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     atTable: (n, of) => `${n} de ${of} na mesa`,
     startNow: "Começar já com o Hops",
     startNowPlain: "Começar já",
+    hopsFill: "Hops ocupa os lugares vagos",
+    hopsFillOn: "Ligado: começa rápido, Hops joga nos lugares vagos",
+    hopsFillOff: "Desligado: só jogadores reais",
+    lookingReal: (s) => `Só jogadores reais. Continuamos procurando por ${s} s.`,
+    nobodyYet: "Ninguém ainda",
+    nobodyYetBody: "Ninguém mais está procurando agora. Continuar procurando ou jogar com o Hops?",
+    keepLooking: "Continuar procurando",
+    playHopsInstead: "Jogar com o Hops",
+    startWith: (n) => `Começar com ${n} jogadores`,
+    letHopsFill: "Deixar o Hops ocupar os lugares vagos",
     joinedTitle: "Você entrou!",
     joinedBody: (h) => `Esperando ${h} começar. Mais amigos ainda podem entrar com o código.`,
     hop: "Hops",
@@ -428,7 +476,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Pacote", names: { mix: "Mistura", everyday: "Dia a dia", date: "Noite a dois", travel: "Viagens", food: "Comida", dreams: "Sonhos", ...couplePackNames("pt") } },
       rounds: { label: "Rodadas", about: (n) => `${n} perguntas` },
       holes: { label: "Buracos", about: (n) => `Uma rodada de ${n} buracos` },
-      course: { label: "Percurso", names: { lily: "Lago das Vitórias-régias", neon: "Cidade Neon", canyon: "Mesas do Cânion", frost: "Pico Gelado" } },
+      course: { label: "Percurso", names: { lily: "Parque das Sebes", neon: "Cidade Neon", canyon: "Mesas do Cânion", frost: "Pico Gelado" } },
       circuit: { label: "Circuito", names: { midnight: "Circuito da Meia-Noite", sakura: "Cidade Sakura", dune: "Cânion das Dunas", frost: "Passo Gelado" } },
       rules: { label: "Regras", names: { classic: "Clássico", action: "Ação", maumau: "Mau Mau", makao: "Makao" } },
       laps: { label: "Vezes", about: (n) => (n === 1 ? "Todos desenham uma vez" : `Todos desenham ${n} vezes`) },
@@ -454,6 +502,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Oyuncu aranıyor…",
     lookingBody: (s) => `${s} saniye içinde kimse gelmezse yerine Hops oturur.`,
     hopSits: "Şu an kimse boşta değil, ben oynuyorum!",
+    hopsTookTitle: "Koltuğa Hops oturuyor",
     inviteTitle: "Arkadaşını davet et",
     inviteBody: "Bağlantıyı gönder ya da kodu söyle. Katıldığı anda oyun başlar.",
     copy: "Bağlantıyı kopyala",
@@ -501,6 +550,16 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     atTable: (n, of) => `Masada ${of} kişiden ${n}`,
     startNow: "Hops ile hemen başla",
     startNowPlain: "Hemen başla",
+    hopsFill: "Boş koltuklara Hops otursun",
+    hopsFillOn: "Açık: hızlı başla, boş koltukta Hops oynar",
+    hopsFillOff: "Kapalı: sadece gerçek oyuncular",
+    lookingReal: (s) => `Sadece gerçek oyuncular. ${s} sn daha arıyoruz.`,
+    nobodyYet: "Henüz kimse yok",
+    nobodyYetBody: "Şu an başka arayan yok. Aramaya devam mı, yoksa Hops'la mı oynarsın?",
+    keepLooking: "Aramaya devam et",
+    playHopsInstead: "Hops'la oyna",
+    startWith: (n) => `${n} oyuncuyla başla`,
+    letHopsFill: "Boş koltuklara Hops otursun",
     joinedTitle: "Masadasın!",
     joinedBody: (h) => `${h} oyunu başlatmayı bekliyor. Başka arkadaşlar da kodla katılabilir.`,
     hop: "Hops",
@@ -535,7 +594,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Paket", names: { mix: "Karışık", everyday: "Günlük", date: "Buluşma gecesi", travel: "Seyahat", food: "Yemek", dreams: "Hayaller", ...couplePackNames("tr") } },
       rounds: { label: "Tur", about: (n) => `${n} soru` },
       holes: { label: "Delik", about: (n) => `${n} delikli bir tur` },
-      course: { label: "Parkur", names: { lily: "Nilüfer Gölü", neon: "Neon Şehir", canyon: "Kanyon Tepeleri", frost: "Buzlu Zirve" } },
+      course: { label: "Parkur", names: { lily: "Çit Parkı", neon: "Neon Şehir", canyon: "Kanyon Tepeleri", frost: "Buzlu Zirve" } },
       circuit: { label: "Pist", names: { midnight: "Gece Yarısı Pisti", sakura: "Sakura Şehri", dune: "Kum Kanyonu", frost: "Buz Geçidi" } },
       rules: { label: "Kurallar", names: { classic: "Klasik", action: "Aksiyon", maumau: "Mau Mau", makao: "Makao" } },
       laps: { label: "Tur", about: (n) => (n === 1 ? "Herkes bir kez çizer" : `Herkes ${n} kez çizer`) },
@@ -561,6 +620,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Recherche d'un joueur…",
     lookingBody: (s) => `Si personne n'arrive dans ${s} s, Hops prend la place.`,
     hopSits: "Personne n'est libre pour l'instant, alors je joue !",
+    hopsTookTitle: "Hops prend la place",
     inviteTitle: "Invitez un ami",
     inviteBody: "Envoyez-lui le lien ou donnez-lui le code. La partie commence dès qu'il vous rejoint.",
     copy: "Copier le lien",
@@ -608,6 +668,16 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     atTable: (n, of) => `${n} sur ${of} à la table`,
     startNow: "Commencer avec Hops",
     startNowPlain: "Commencer",
+    hopsFill: "Hops prend les places libres",
+    hopsFillOn: "Activé : départ rapide, Hops joue aux places libres",
+    hopsFillOff: "Désactivé : seulement de vrais joueurs",
+    lookingReal: (s) => `Seulement de vrais joueurs. On cherche encore ${s} s.`,
+    nobodyYet: "Personne pour l'instant",
+    nobodyYetBody: "Personne d'autre ne cherche en ce moment. Continuer à chercher ou jouer contre Hops ?",
+    keepLooking: "Continuer à chercher",
+    playHopsInstead: "Jouer contre Hops",
+    startWith: (n) => `Commencer à ${n} joueurs`,
+    letHopsFill: "Laisser Hops prendre les places libres",
     joinedTitle: "Vous êtes à la table !",
     joinedBody: (h) => `En attente que ${h} lance la partie. D'autres amis peuvent encore rejoindre avec le code.`,
     hop: "Hops",
@@ -642,7 +712,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Pack", names: { mix: "Mélange", everyday: "Au quotidien", date: "Soirée en amoureux", travel: "Voyage", food: "Gourmandise", dreams: "Rêves", ...couplePackNames("fr") } },
       rounds: { label: "Manches", about: (n) => `${n} questions` },
       holes: { label: "Trous", about: (n) => `Une partie de ${n} trous` },
-      course: { label: "Parcours", names: { lily: "Lac aux Nénuphars", neon: "Ville Néon", canyon: "Mesas du Canyon", frost: "Pic Gelé" } },
+      course: { label: "Parcours", names: { lily: "Parc des Haies", neon: "Ville Néon", canyon: "Mesas du Canyon", frost: "Pic Gelé" } },
       circuit: { label: "Circuit", names: { midnight: "Circuit de Minuit", sakura: "Sakura City", dune: "Canyon des Dunes", frost: "Col du Givre" } },
       rules: { label: "Règles", names: { classic: "Classique", action: "Action", maumau: "Mau Mau", makao: "Makao" } },
       laps: { label: "Tours", about: (n) => (n === 1 ? "Chacun dessine une fois" : `Chacun dessine ${n} fois`) },
@@ -668,6 +738,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Suche einen Mitspieler…",
     lookingBody: (s) => `Wenn in ${s} s niemand kommt, übernimmt Hops den Platz.`,
     hopSits: "Gerade ist niemand frei, also spiele ich!",
+    hopsTookTitle: "Hops übernimmt den Platz",
     inviteTitle: "Freund einladen",
     inviteBody: "Schick den Link oder sag den Code. Das Spiel startet, sobald dein Freund beitritt.",
     copy: "Link kopieren",
@@ -715,6 +786,16 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     atTable: (n, of) => `${n} von ${of} am Tisch`,
     startNow: "Jetzt mit Hops starten",
     startNowPlain: "Jetzt starten",
+    hopsFill: "Hops besetzt freie Plätze",
+    hopsFillOn: "An: schnell loslegen, Hops spielt auf freien Plätzen",
+    hopsFillOff: "Aus: nur echte Spieler",
+    lookingReal: (s) => `Nur echte Spieler. Wir suchen noch ${s} s.`,
+    nobodyYet: "Noch niemand da",
+    nobodyYetBody: "Gerade sucht sonst niemand. Weitersuchen oder gegen Hops spielen?",
+    keepLooking: "Weitersuchen",
+    playHopsInstead: "Gegen Hops spielen",
+    startWith: (n) => `Mit ${n} Spielern starten`,
+    letHopsFill: "Hops auf die freien Plätze lassen",
     joinedTitle: "Du bist dabei!",
     joinedBody: (h) => `Warte, bis ${h} startet. Weitere Freunde können noch mit dem Code beitreten.`,
     hop: "Hops",
@@ -749,7 +830,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Paket", names: { mix: "Mix", everyday: "Alltag", date: "Date-Abend", travel: "Reisen", food: "Essen", dreams: "Träume", ...couplePackNames("de") } },
       rounds: { label: "Runden", about: (n) => `${n} Fragen` },
       holes: { label: "Löcher", about: (n) => `Eine Runde mit ${n} Löchern` },
-      course: { label: "Platz", names: { lily: "Seerosensee", neon: "Neonstadt", canyon: "Canyon-Tafelberge", frost: "Frostgipfel" } },
+      course: { label: "Platz", names: { lily: "Heckenpark", neon: "Neonstadt", canyon: "Canyon-Tafelberge", frost: "Frostgipfel" } },
       circuit: { label: "Strecke", names: { midnight: "Mitternachtskurs", sakura: "Sakura City", dune: "Dünen-Canyon", frost: "Frostpass" } },
       rules: { label: "Regeln", names: { classic: "Klassisch", action: "Action", maumau: "Mau Mau", makao: "Makao" } },
       laps: { label: "Runden", about: (n) => (n === 1 ? "Jeder zeichnet einmal" : `Jeder zeichnet ${n}-mal`) },
@@ -775,6 +856,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Cerco un giocatore…",
     lookingBody: (s) => `Se nessuno arriva entro ${s} s, Hops prende il posto.`,
     hopSits: "Non c’è nessuno libero adesso, mi siedo io!",
+    hopsTookTitle: "Hops prende il posto",
     inviteTitle: "Invita un amico",
     inviteBody: "Mandagli il link o digli il codice. La partita parte appena entra.",
     copy: "Copia link",
@@ -822,6 +904,16 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     atTable: (n, of) => `${n} su ${of} al tavolo`,
     startNow: "Inizia subito con Hops",
     startNowPlain: "Inizia ora",
+    hopsFill: "Hops occupa i posti liberi",
+    hopsFillOn: "Sì: si parte subito, Hops gioca nei posti liberi",
+    hopsFillOff: "No: solo giocatori veri",
+    lookingReal: (s) => `Solo giocatori veri. Continuiamo a cercare per ${s} s.`,
+    nobodyYet: "Ancora nessuno",
+    nobodyYetBody: "Al momento nessun altro sta cercando. Continui a cercare o giochi con Hops?",
+    keepLooking: "Continua a cercare",
+    playHopsInstead: "Gioca con Hops",
+    startWith: (n) => `Inizia in ${n}`,
+    letHopsFill: "Fai occupare i posti liberi a Hops",
     joinedTitle: "Sei dentro!",
     joinedBody: (h) => `In attesa che ${h} inizi. Altri amici possono ancora entrare con il codice.`,
     hop: "Hops",
@@ -856,7 +948,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Pacchetto", names: { mix: "Misto", everyday: "Di tutti i giorni", date: "Serata romantica", travel: "Viaggi", food: "Cibo", dreams: "Sogni", ...couplePackNames("it") } },
       rounds: { label: "Round", about: (n) => `${n} domande` },
       holes: { label: "Buche", about: (n) => `Un giro di ${n} buche` },
-      course: { label: "Percorso", names: { lily: "Lago delle Ninfee", neon: "Città Neon", canyon: "Altopiani del Canyon", frost: "Picco Gelato" } },
+      course: { label: "Percorso", names: { lily: "Parco delle Siepi", neon: "Città Neon", canyon: "Altopiani del Canyon", frost: "Picco Gelato" } },
       circuit: { label: "Circuito", names: { midnight: "Circuito di Mezzanotte", sakura: "Città Sakura", dune: "Canyon delle Dune", frost: "Passo del Gelo" } },
       rules: { label: "Regole", names: { classic: "Classico", action: "Azione", maumau: "Mau Mau", makao: "Makao" } },
       laps: { label: "Turni", about: (n) => (n === 1 ? "Tutti disegnano una volta" : `Tutti disegnano ${n} volte`) },
@@ -882,6 +974,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     looking: "Szukam gracza…",
     lookingBody: (s) => `Jeśli nikt się nie pojawi w ciągu ${s} s, Hops zajmie miejsce.`,
     hopSits: "Nikogo nie ma, więc siadam do stołu!",
+    hopsTookTitle: "Hops zajmuje miejsce",
     inviteTitle: "Zaproś znajomego",
     inviteBody: "Wyślij znajomemu link albo podaj kod. Gra zacznie się, gdy tylko dołączy.",
     copy: "Kopiuj link",
@@ -929,6 +1022,16 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     atTable: (n, of) => `${n} z ${of} przy stole`,
     startNow: "Zacznij teraz z Hopsem",
     startNowPlain: "Zacznij teraz",
+    hopsFill: "Hops zajmuje wolne miejsca",
+    hopsFillOn: "Wł.: szybki start, Hops gra na wolnych miejscach",
+    hopsFillOff: "Wył.: tylko prawdziwi gracze",
+    lookingReal: (s) => `Tylko prawdziwi gracze. Szukamy jeszcze ${s} s.`,
+    nobodyYet: "Jeszcze nikogo",
+    nobodyYetBody: "Teraz nikt inny nie szuka gry. Szukasz dalej czy grasz z Hopsem?",
+    keepLooking: "Szukaj dalej",
+    playHopsInstead: "Graj z Hopsem",
+    startWith: (n) => `Zacznij w ${n} osób`,
+    letHopsFill: "Niech Hops zajmie wolne miejsca",
     joinedTitle: "Jesteś przy stole!",
     joinedBody: (h) => `Czekamy, aż ${h} zacznie. Inni znajomi mogą jeszcze dołączyć z kodem.`,
     hop: "Hops",
@@ -963,7 +1066,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       pack: { label: "Zestaw", names: { mix: "Mix", everyday: "Na co dzień", date: "Randka", travel: "Podróże", food: "Jedzenie", dreams: "Marzenia", ...couplePackNames("pl") } },
       rounds: { label: "Rundy", about: (n) => `Pytania: ${n}` },
       holes: { label: "Dołki", about: (n) => `Runda na ${n} dołków` },
-      course: { label: "Pole", names: { lily: "Jezioro Lilii", neon: "Neonowe Miasto", canyon: "Kanionowe Płaskowyże", frost: "Mroźny Szczyt" } },
+      course: { label: "Pole", names: { lily: "Park Żywopłotów", neon: "Neonowe Miasto", canyon: "Kanionowe Płaskowyże", frost: "Mroźny Szczyt" } },
       circuit: { label: "Tor", names: { midnight: "Tor Północ", sakura: "Miasto Sakura", dune: "Kanion Wydm", frost: "Mroźna Przełęcz" } },
       rules: { label: "Zasady", names: { classic: "Klasyczne", action: "Akcja", maumau: "Mau Mau", makao: "Makao" } },
       laps: { label: "Kolejki", about: (n) => (n === 1 ? "Każdy rysuje raz" : `Każdy rysuje ${n} razy`) },

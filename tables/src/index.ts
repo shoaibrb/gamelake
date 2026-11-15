@@ -17,6 +17,7 @@ import {
   metaOf,
   TURN_S,
   WAIT_FOR_PLAYER_S,
+  LONG_WAIT_S,
   type ClientMsg,
   type SeatInfo,
   type ServerMsg,
@@ -423,6 +424,22 @@ export class Table extends DurableObject<Env> {
     return true;
   }
 
+  /** Host chose "real players only": drop the empty seats so nobody is played by Hops. False when the
+   *  people sitting down aren't a size this game can be played at. */
+  private shrinkToPeople(s: State): boolean {
+    const meta = metaOf(s.game);
+    const people = s.seats.map((p, i) => ({ p, i })).filter((x): x is { p: NonNullable<typeof x.p>; i: number } => !!x.p && !x.p.gone);
+    const n = people.length;
+    if (n < meta.seats.min || (meta.sizes && !meta.sizes.includes(n))) return false;
+    if (n === s.size) return true;
+    s.host = Math.max(0, people.findIndex((x) => x.i === s.host));
+    s.score = people.map((x) => s.score[x.i] ?? 0);
+    s.seats = people.map((x) => x.p);
+    s.size = n;
+    s.rematch = new Array(n).fill(false);
+    return true;
+  }
+
   /** A human seat dropped out of a game in progress: 2-player games end; bigger tables hand it to Hops. */
   private seatLost(s: State, seat: number, reason: "left" | "timeout") {
     // score race: a player whose game is already over keeps their score; the others play on
@@ -527,6 +544,8 @@ export class Table extends DurableObject<Env> {
           // the host can start a bigger table early; Hops fills the empty seats…
           // …once at least one friend has sat down
           if (s.seats.filter(Boolean).length < Math.max(2, meta.seats.min - 1)) return;
+          // …or, with "Hops fills empty seats" switched off, the table shrinks to the people sitting at it
+          if (m.fill === false && !this.shrinkToPeople(s)) return;
         } else if (s.status !== "over" || s.size <= 2) return;
         // between rounds at a bigger table the host may start the next one without waiting for everyone
         this.start(s);
@@ -817,16 +836,18 @@ export class Table extends DurableObject<Env> {
 export class Lobby extends DurableObject<Env> {
   async fetch(req: Request): Promise<Response> {
     const url = new URL(req.url);
-    const b = (await req.json().catch(() => ({}))) as { uid?: string; code?: string; fresh?: string };
-    const waiting = await this.ctx.storage.get<{ code: string; uid: string; at: number }>("w");
-    const fresh = waiting && Date.now() - waiting.at < (WAIT_FOR_PLAYER_S + 2) * 1000;
+    const b = (await req.json().catch(() => ({}))) as { uid?: string; code?: string; fresh?: string; wait?: number };
+    const waiting = await this.ctx.storage.get<{ code: string; uid: string; at: number; wait?: number }>("w");
+    // someone who switched Hops off waits longer before giving up
+    const fresh = waiting && Date.now() - waiting.at < ((waiting.wait ?? WAIT_FOR_PLAYER_S) + 2) * 1000;
     if (url.pathname === "/match") {
       if (waiting && fresh && waiting.uid !== b.uid) {
         await this.ctx.storage.delete("w");
         return json({ code: waiting.code, host: false });
       }
       if (!b.fresh || !b.uid) return json({ error: "bad" }, 400);
-      await this.ctx.storage.put("w", { code: b.fresh, uid: b.uid, at: Date.now() });
+      const wait = Math.max(WAIT_FOR_PLAYER_S, Math.min(LONG_WAIT_S, Math.floor(Number(b.wait) || WAIT_FOR_PLAYER_S)));
+      await this.ctx.storage.put("w", { code: b.fresh, uid: b.uid, at: Date.now(), wait });
       return json({ code: b.fresh, host: true });
     }
     if (url.pathname === "/cancel") {

@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Todos los obstáculos de minigolf y cómo pasarlos: cuestas, topes, molinos, aspas, vagonetas, arena, grava, agua, precipicios, puentes y saltos.",
   published: "2026-11-14",
-  updated: "2026-11-14",
+  updated: "2026-11-15",
   answer:
     "Los obstáculos de minigolf se agrupan en pocas familias: **cuestas y rampas** que aceleran o frenan la bola, **topes y paredes** que la hacen rebotar, **cosas que giran** como molinos y aspas, **cosas que se mueven** como troncos y vagonetas, **suelo lento** como arena y grava, y **peligros** como el agua y los precipicios, que cuestan un golpe. Cada uno tiene una respuesta sencilla: obsérvalo primero y luego elige la fuerza.",
   sections: [
@@ -19,12 +19,6 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "La cuesta es el obstáculo más común y el más fácil de calcular mal. Cuesta arriba la bola pierde velocidad, cuesta abajo la gana, y nunca se queda quieta en una pendiente: un golpe que se para a mitad de subida vuelve rodando hasta abajo. Un cuenco que baja hacia el hoyo hace lo contrario y lo empuja todo hacia él.",
-        },
-        {
-          type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 13, crop: [-2, 36], shots: [{ angle: 94, power: 88 }] },
-          alt: "Hoyo 13 de Mesetas del Cañón, El cuenco, visto desde arriba: un campo verde y ancho con bordes de arenisca, flechas que muestran el suelo bajando hacia el centro, un pilar de roca redondo a la izquierda del centro y pequeños topes rojos alrededor del hoyo. Una línea de puntos verde lima sale de la salida abajo, pasa por un acelerador, va por la izquierda de la roca y se curva hasta el hoyo.",
-          caption: "El cuenco de Mesetas del Cañón: el campo baja hacia el hoyo, así que basta con que la bola llegue a la hondonada.",
         },
         {
           type: "tip",
@@ -58,9 +52,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 6, crop: [12, 44] },
-          alt: "Hoyo 6 de Mesetas del Cañón, Rueda de carreta, visto desde arriba: una rueda de madera de cuatro radios gira en mitad del campo delante del hoyo, con una roca a cada lado y cuatro pequeños topes rojos.",
-          caption: "Rueda de carreta: cuatro radios giran delante del hoyo. Mira una vuelta y golpea para que la bola llegue a la rueda justo después de que pase un radio.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 8 },
+          alt: "Hoyo 8 de Ciudad Neón, Torniquete, visto desde arriba: dos muros cruzan el campo, cada uno con una puerta en medio donde gira un aspa, y topes a los lados. El hoyo está pasado el segundo muro.",
+          caption: "Torniquete en Ciudad Neón: un aspa gira en cada puerta. Mírala dar una vuelta y golpea para que la bola llegue a la puerta justo después de que pase un brazo.",
         },
         {
           type: "p",
@@ -77,9 +71,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 12, crop: [-2, 32], tick: 515, shots: [{ angle: 89, power: 86, tick: 0, tone: "bad" }] },
-          alt: "Hoyo 12 de Mesetas del Cañón, Vagoneta minera, visto desde arriba: dos vagonetas sobre raíles cruzan el campo de lado a lado. Una línea de puntos naranja sube recta desde la salida y se encuentra con la vagoneta del fondo justo cuando cruza la línea.",
-          caption: "Mal momento: la segunda vagoneta llega a la vez que la bola. Golpear un segundo antes o después la deja pasar.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 342, power: 95, tone: "bad", tick: 0 }] },
+          alt: "Hoyo 4 de Mesetas del Cañón, Cruce de vagonetas, visto desde arriba: un muelle de carga en el lado del tee con un hueco en el bordillo, y dos vagonetas que van y vienen por vías en el nivel de abajo. Una línea de puntos naranja cae del muelle, choca con una vagoneta en la vía y sale rebotada hacia atrás.",
+          caption: "Mal momento: la vagoneta llega justo a la vez que la bola. Mira pasar las dos una vez y luego golpea hacia el hueco.",
         },
         {
           type: "p",
@@ -96,9 +90,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 8, crop: [-2, 30], shots: [{ angle: 86, power: 100 }] },
-          alt: "Hoyo 8 de Mesetas del Cañón, Río seco, visto desde arriba: dos franjas de grava marrón cruzan el campo verde en diagonal. Una línea de puntos verde lima sale de la salida, sube una pequeña rampa de salto de madera y vuela por encima de la primera franja de grava hasta caer en el césped de detrás.",
-          caption: "Río seco: la rampa de salto junto a la salida lanza un golpe a toda fuerza limpio por encima del primer lecho de grava.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 2 },
+          alt: "Hoyo 2 de Mesetas del Cañón, Curvas cerradas, visto desde arriba: tres niveles largos que bajan en escalones, con huecos en el bordillo en extremos alternos, y una franja de grava marrón en el nivel de abajo camino del hoyo.",
+          caption: "Curvas cerradas: la grava del nivel de abajo está justo en la línea al hoyo. Rodéala o golpea con fuerza para cruzarla recta.",
         },
       ],
     },
@@ -107,20 +101,20 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Los peligros son los únicos obstáculos que cuestan un golpe. En el [Minigolf](/es/juegos/minigolf/) de GameLake, una bola que cae a un estanque o a un precipicio vuelve a donde golpeaste, con un golpe más. Los precipicios de Mesetas del Cañón no tienen barandilla, así que una bola que se desvía simplemente cae.",
+          text: "Los peligros son los únicos obstáculos que cuestan un golpe. En el [Minigolf](/es/juegos/minigolf/) de GameLake, una bola que cae a un bache o fuera del recorrido vuelve a donde golpeaste, con un golpe más. Los precipicios de Mesetas del Cañón no tienen barandilla, así que una bola que se desvía simplemente cae. Caer a un nivel más bajo es distinto: no hay penalización y sigues jugando desde donde cae la bola, que puede ser un atajo o un camino largo.",
         },
         {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 3, crop: [8, 34], shots: [{ from: [-2, 12], angle: 90, power: 100 }] },
-              alt: "Hoyo 3 de Mesetas del Cañón, Puente de cuerda, visto desde arriba: un precipicio oscuro cruza el campo con un puente de tablas encima, un paso de césped en el extremo derecho y una rampa de salto antes. Una línea de puntos verde lima sube recta por el puente y se para en el césped del otro lado.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 3, shots: [{ angle: 1, power: 100 }] },
+              alt: "Hoyo 3 de Mesetas del Cañón, Arcos gemelos, visto desde arriba: un precipicio oscuro en medio del campo con un puente de tablas encima. Una línea de puntos verde lima va recta desde la salida por el puente y se para en el césped del otro lado.",
               caption: "Recto por el centro del puente: seguro.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 3, crop: [8, 34], shots: [{ from: [-2, 12], angle: 84, power: 100, tone: "bad" }] },
-              alt: "El mismo hoyo. Una línea de puntos naranja sale del mismo sitio un poco hacia la derecha, se sale por el lado del puente y termina en el precipicio, donde un círculo naranja marca la bola.",
-              caption: "Unos grados desviada: la bola se sale de las tablas y cae.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 3, shots: [{ angle: 5, power: 100, tone: "bad" }] },
+              alt: "El mismo hoyo. Una línea de puntos naranja sale unos grados desviada, no acierta con las tablas y acaba en el precipicio, donde un aro naranja marca la bola.",
+              caption: "Unos grados desviado: la bola no acierta con las tablas y cae.",
             },
           ],
         },
@@ -135,35 +129,35 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Una rampa de salto lanza por los aires una bola rápida por encima de caídas, paredes y suelo lento. Una bola lenta simplemente pasa por encima, así que el salto es una prueba de fuerza: demasiado suave y la bola cae corta, quizá en el mismo precipicio que querías saltar; demasiado fuerte y puede pasarse del sitio donde aterrizar.",
+          text: "Una rampa de salto lanza por los aires una bola rápida por encima de huecos, paredes y suelo lento. Una bola lenta simplemente pasa por encima, así que el salto es una prueba de fuerza: demasiado suave y la bola cae corta, quizá en un nivel más bajo lejos del hoyo; demasiado fuerte y puede pasarse del sitio donde aterrizar.",
         },
         {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 16, crop: [-2, 34], shots: [{ angle: 77, power: 92 }] },
-              alt: "Hoyo 16 de Mesetas del Cañón, Dos puentes, visto desde arriba: dos precipicios oscuros cruzan el campo, cada uno con un puente de tablas, y cerca de la salida hay una rampa de salto con un acelerador delante. Una línea de puntos verde lima pasa por el acelerador, sube la rampa, vuela sobre el primer precipicio y sigue rodando por el segundo puente.",
-              caption: "Firme por el acelerador y rampa arriba: la bola salva el primer precipicio y sigue por el segundo puente.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 179.75, power: 90 }] },
+              alt: "Hoyo 6 de Mesetas del Cañón, Salto de meseta, visto desde arriba: un cañón parte la meseta en dos, con un puente estrecho de tablones al fondo, y un acelerador y una rampa de salto en el borde del lado del tee. Una línea lima pasa por el acelerador y la rampa, vuela el cañón en trazos largos y cae al otro lado.",
+              caption: "A toda potencia por el acelerador y la rampa: la bola vuela el cañón y cae al otro lado.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 16, crop: [-2, 34], shots: [{ angle: 73, power: 60, tone: "bad" }] },
-              alt: "El mismo hoyo. Una línea de puntos naranja coge la rampa demasiado lenta y termina en el primer precipicio, marcada con un círculo naranja.",
-              caption: "Demasiado suave: la bola despega, pero cae en el precipicio.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 179.75, power: 76, tone: "bad" }] },
+              alt: "El mismo hoyo. Una línea naranja sube la rampa demasiado despacio, se queda corta y cae al cañón, marcada con un círculo naranja.",
+              caption: "Demasiado flojo: la bola cae al cañón y vuelves a jugar desde el tee con un golpe más.",
             },
           ],
         },
         {
           type: "p",
-          text: "Los aceleradores delante de un salto están para ayudar: pasa recto por ellos hacia la rampa. Si no estás seguro de tener fuerza, el puente siempre está ahí.",
+          text: "Los aceleradores delante de un salto están para ayudar: pasa recto por ellos hacia la rampa. Si no estás seguro de tener fuerza, siempre tienes el puente estrecho que cruza el cañón.",
         },
       ],
     },
     {
-      heading: "Pruébalos todos en Mesetas del Cañón",
+      heading: "Pruébalos todos en los cuatro recorridos de GameLake",
       blocks: [
         {
           type: "p",
-          text: "Todos los obstáculos de esta guía están en el [Minigolf](/es/juegos/minigolf/) de GameLake, gratis en tu navegador. Elige **Mesetas del Cañón** debajo del juego para jugar 18 hoyos grandes sobre mesetas de roca roja con saltos, precipicios, puentes de cuerda, vagonetas y rocas, o el Lago de los Nenúfares para molinos, troncos huecos y estanques. Pulsa **Enséñame** y Hops planea un golpe con la física real y lo dibuja en el campo.",
+          text: "Todos los obstáculos de esta guía están en el [Minigolf](/es/juegos/minigolf/) de GameLake, gratis en tu navegador, repartidos en cuatro recorridos en 3D de 9 hoyos. Elige **Mesetas del Cañón** para hoyos de ingenio en mesetas de roca roja con caídas, saltos, baches, aspas, vagonetas y topes, **Ciudad Neón** para laberintos con aspas y barras láser, el **Parque de los Setos** para laberintos de setos, molinos y cortacéspedes, o **Pico Helado** para pendientes, hielo, bolas de nieve y muñecos de nieve. Pulsa **Enséñame** y Hops planea un golpe con la física real y lo dibuja en el recorrido.",
         },
         {
           type: "p",
@@ -187,7 +181,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Qué pasa si la bola se sale del campo?",
-      "En casi todos los minigolfs, una bola en el agua o fuera del campo cuesta un golpe y vuelves a jugar desde donde golpeaste. En Mesetas del Cañón de GameLake pasa lo mismo cuando la bola cae a un precipicio.",
+      "En casi todos los minigolfs, una bola en el agua o fuera del campo cuesta un golpe y vuelves a jugar desde donde golpeaste. En Mesetas del Cañón de GameLake pasa lo mismo en un precipicio, pero caer por un borde a un nivel más bajo no cuesta nada: sigues jugando desde donde cae la bola.",
     ],
     [
       "¿Cómo se usa una rampa de salto en el minigolf?",

@@ -197,25 +197,59 @@ roll past the arrow tip), Medium (arrow with power colours), Hard (`HARD_COURSE`
 picked up after 6); same holes and pars, `scene.setCourse` swaps the timings. The old 2D game is gone (Nov 2026: its
 engine, holes, drawing, Teach me and `GolfDiagram` were deleted; `lake/dmath.ts` keeps the exact sin/cos). `MiniGolf.tsx` only
 switches between Lake and Party.
-Courses (`courses.ts`, Nov 2026): Lily Lake, Neon City (`neonCity.ts`: 18 big open fields, theme "neon" in `scene.ts`: night
-grid floor, far skyline, soft glow, no bloom), Canyon Mesas and Frost Peak (below). The pick is remembered (`coursePref.ts`, switch under the game), each course has its own
+Hedgerow Park (`hedgerowPark.ts`, 15 Nov 2026, preview branch `hedgerow`; Shoaib: "lots of hedge mazes and obstacles") replaces Lily Lake: the course
+id stays "lily" (saves `garden9`, links, online tables), theme "garden" in `scene.ts` (raised lawns on dry-stone terraces over a meadow, clipped-hedge
+borders and maze walls `hedge()`, flower beds for sand `flowerBed()`, blue sprinkler spinners, mower skin, trees/bushes/flowers `buildGardenScenery`),
+names in `lt.garden` (8 locales; `lt.course`/`lt.holes` stay Lily Lake's for its last Dailies). The Daily switches to Hedgerow Park on
+`GARDEN_DAILY_FROM` (6 of 9 holes, a shuffled walk of all 84 picks); before that day it's still Lily Lake's old holes. Guide diagrams with
+course "lily" still draw the old Lily Lake (`LILY_LAKE` in LakeGolfDiagram). Party sabotages Mud (rivals' next putt is Sticky) and Tiny
+Cup (cup ×0.55 for rivals for 12 s, `BallState.small`, `setCupScale`).
+Courses (`courses.ts`, Nov 2026): Lily Lake, Neon City (`neonCity.ts`: since 14 Nov 2026 (preview branch `neon-maze`) 9 maze holes on the same
+plans as Canyon Mesas (`place` + `walls` in canyonMesas.ts, all turns 0 so laser bars (log movers) slide along their length), saves `neon9`,
+pink/cyan glowing kerbs, no walkways; theme "neon" in `scene.ts`: night grid floor, far skyline, soft glow, no bloom), Canyon Mesas and Frost Peak (below). The pick is remembered (`coursePref.ts`, switch under the game), each course has its own
 save and bests, the Daily is always Lily Lake, and parties/online tables carry the course (`Party.c`, table option `course`).
 Engine extras for open fields: `blocks` (solid boxes) and `spinners` (turning bars that bat the ball with their real speed;
 `spinAt`); a ball inside a moving gate is pushed off its track, and a gate's end nudges it sideways (no ping-pong against a rail).
-Canyon Mesas (`canyonMesas.ts`, Nov 14 2026, theme "canyon": turf on red-rock mesas with strata cliffs down to a sandy canyon floor,
-big mesas far off, cacti; Shoaib asked for big maps, not compact ones): 18 fields about 20–24 wide × 40–50 long. Engine extras it uses:
+Canyon Mesas reworked again 14 Nov 2026 (Shoaib: "geometric shapes, no slopes, motion obstacles like Putt Party"): every level is a plain rectangle with square corners (tier `box` 0.02), no ramps or slopes; levels only step DOWN through drop gaps in a step's kerb; the play is spinners (plan `spinners`), carts and boulders on runs, potholes (plan `chasms` is a list) and bumpers. A mover whose run is along world y must be round (boulder): carts are drawn long along their run but the physics box is axis-aligned. Canyon Mesas (`canyonMesas.ts`, rebuilt 14 Nov 2026 as 9 puzzle holes, Shoaib: "like Putt Party: 9 per map at most, quality over
+quantity, holes that play like puzzles"): holes drawn on a 600 × 340 plan (the approved design canvas), 0.06 units a plan unit, turned and
+placed in a ring round the central Summit (`RING`, `CELL` 40) with a base height each, levels 1.5 apart. Every hole has levels joined by
+ramps (straight stretches; a turn is a flat stretch meeting the slope; `OV` makes a stretch reach into what it meets at the same height),
+drops, a safe way and a risky shortcut. Never leave a sliver narrower than a ball between a rail and a cliff (balls wedge there).
+Engine **levels** (`HoleDef.levels`, `drops`): the ball has a height `z`; it rolls only on pieces near its height (`nearestAt`, `supportAt`
+picks the highest), higher pieces are cliffs (`cliffs`), `topAt` is the top surface (heightAt uses it), a box piece's reach past a join
+(`ext`) never counts as height or cliff. Off a drop line or a jump the ball flies for real (`flyStep`: gravity `G_FALL`, bounces `E_GROUND`,
+lands on whatever is below; below `lz.floor` = out, a stroke back); everything on the hole works only at its own height (`lz`, `reach`).
+Events `drop`, `bounce`. Saves/bests use the key `canyon9` (the old 18-hole saves are left alone). The old 18 fields used:
 `box` pieces (square-ended stretches with rounded outer corners, `Piece.box`; keep a box piece straight, its joins have no edge),
 `rocks` (solid circles: rock pillars or `cactus`), `chasms` (no rail: roll or land in one and it's a stroke back, like water;
 `bridges` are strips left open across them; the scene cuts them out of felt, rail and island), `jumps` (a ball crossing the lip at
 ≥ `JUMP_MIN` flies `air` ticks over everything; `airLift`/`rollLift`/`ballLift` give its height for the picture; landing off the
 course or in a chasm falls), `gravel` (slow strips), mover `skin` weed/cart/boulder, and `arches` (scenery only, overhead).
-Frost Peak (`frostPeak.ts`, Nov 14 2026, theme "frost": groomed-snow fairways with a corduroy stripe, icy rails, blue-grey cliffs over
+Frost Peak reworked 15 Nov 2026 (preview branch `frost9`; Shoaib: "snowballs as obstacles and walking snowmen"): 9 holes on the same plans
+(`place`, all turns 0), saves `frost9`, blue-and-white kerbs, plan `ice` sheets, mover skins `snowball` (rolls) and `snowman` (walks and waddles,
+faces its way: movers' update in scene.ts). Then "more hilly instead of mazes": no maze walls; hills are plan `ramps` exactly as wide as the
+flats they join (straight, so the kerb runs on unbroken; frost ramps use the flats' snow), levels may be raw heights (0.6, 0.9). Never put a
+mover in a dip or at the foot of a slope (a ball rests there and gets knocked forever: the checker's "long" count) or along a slope (a mover keeps one height). The old 18 fields below are history. Frost Peak (`frostPeak.ts`, Nov 14 2026, theme "frost": groomed-snow fairways with a corduroy stripe, icy rails, blue-grey cliffs over
 a shaded snowy valley, far peaks, falling snow; `frostMaterials` builds on `canyonMaterials`, and the big-field set-up and `canyonHole` /
 `canyonMover` serve both): adds `ice` patches (boxes with `MU_ICE`: the ball slides), rock `skin` pine/snowman/crystal (picture only),
 mover skins sled/snowball; sand is drawn as snowdrifts. Next planned: Jungle Temple.
 Never put a speed pad on a slope (a ball balances on it forever), and keep slopes steeper than about 1 in 9 (a gentler one lets a ball
 creep down at walking pace for half a minute). Camera: two fingers slide the view (pinch zooms), right-drag or
 Shift-drag with a mouse; `scene.maxDist` 64 on Canyon Mesas. Falls say `lt.fell` (party: water event `v: "fall"`).
+Revamp done 15 Nov 2026: all four courses are 9 holes (online tables no longer offer 18 holes; the `holes` option was dropped), the
+cover is `minigolfCourses` (the four greens round the cup, two balls knocking together), guide diagrams use course "garden" for Hedgerow
+Park (and draw neon/garden/frost in their own colours), and the three mini golf articles, page meta and blurbs describe the four courses.
+Frost Peak pars [2,3,3,3,4,3,3,3,4] (par 28); Igloo Hill's plateau is a raw 0.9 high (gentler climb). Party bots plan at most one putt per 8 ticks
+(`Party.plan`) and search fewer putts on holes with many surface pieces (`h.segs.length`), so a table step stays under ~300 ms (Canyon ~200).
+Course picker (14 Nov 2026, like Drift's garage): `Clubhouse.tsx` over the field before a round (cards with a real hole drawn from the
+pieces, levels shaded, tag line and "{n} holes · par {p}"; picking a card swaps the course behind it), reopened by the "Courses" button
+under the game; not for the Daily or a `?table=` link. Each course has its own music (`courseMusic` in `audio.ts`: Hedgerow Park
+`gardenGolfMusic` (harp, wooden flute, birds), Neon City `neonGolfMusic`, Canyon Mesas `canyonGolfMusic`, Frost Peak `frostGolfMusic`; the old
+steel-drum `golfMusic` is only a fallback).
+Look (14 Nov 2026, Shoaib: "not just a basic white ring expanding"): mushroom bumpers that squash, lean and flash with sparks out of the
+struck side (`postFx`, `spray`, `glints`), soft shockwave rings in the thing's colour, raked sand bunkers / snowdrift mounds (`addTrap`),
+3D pebbles on gravel (`addPebbles`), Canyon Mesas borders are low red-and-white striped kerbs (`kerbMat`, Shoaib's pick 14 Nov: no tall rails, no arrows on slopes; drawn straight per outline side from the physics, a thin kerb on a seam where two surfaces only touch, a flat striped lip on drop edges), ice with cracks, a frosted rim and a sliding glint, a dimpled ball that rolls and squashes on landing,
+confetti out of the cup (`celebrate`). A 9-hole course has no back nine (solo, Party vs Hops and online tables cap at its length).
 `layoutCourse(holes, gap, prefix)` lays any course out. Check a new course with the checker plus a fuzz of random putts
 (never outside the field, inside an obstacle or rolling 30 s). Pars come from the checker (bot with human-sized aim/power errors): re-run it after
 changing a hole. Guide diagrams: `kind: "lakegolf"` (`LakeGolfDiagram.tsx`, rolled with the real engine).

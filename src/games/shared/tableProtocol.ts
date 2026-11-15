@@ -105,7 +105,7 @@ export const TABLE_GAMES = {
   minigolf: {
     kind: "live",
     seats: { min: 2, max: 8 },
-    options: { holes: { values: ["9", "18"], default: "9", tag: true }, course: { values: ["lily", "neon", "canyon", "frost"], default: "lily", tag: true } },
+    options: { course: { values: ["lily", "neon", "canyon", "frost"], default: "lily", tag: true } },
   },
   brickbreaker: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 150 },
   pinball: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
@@ -126,6 +126,8 @@ export const TABLE_GAMES = {
     options: { mode: { values: ["duos", "solo"], default: "duos", tag: true } },
   },
   drift: { kind: "live", seats: { min: 2, max: 8 }, options: { circuit: { values: ["midnight", "sakura", "dune", "frost"], default: "midnight", tag: true } } },
+  // Ragdoll Ruckus: 1v1, the table runs the fight; the host picks the stage and weapons
+  stickragdoll: { kind: "live", seats: { min: 2, max: 2 }, options: { stage: { values: ["street", "garden", "dusk", "moon"], default: "street", tag: true }, weapons: { values: ["on", "off"], default: "on" } } },
   crazyeights: {
     kind: "turn",
     seats: { min: 2, max: 4 },
@@ -236,6 +238,8 @@ export function parseTc(tc: string | undefined): { base: number; inc: number } {
 
 /** Seconds a quick-match player waits for someone before Hops takes the seat. */
 export const WAIT_FOR_PLAYER_S = 20;
+/** Seconds a quick-match player who switched "Hops fills empty seats" off keeps looking for a real person. */
+export const LONG_WAIT_S = 60;
 /** Seconds a player has for one turn in a board game. */
 export const TURN_S = 45;
 /** Seconds a disconnected player has to come back before the game is theirs to lose. */
@@ -317,8 +321,9 @@ export type ClientMsg =
   | { t: "race"; d: unknown }
   /** Turn games: something a seat may do at any time while the round is on (resign, offer a draw). */
   | { t: "act"; d: unknown }
-  /** Host: start a bigger table now (Hops fills the empty seats), or the next round without waiting for everyone. */
-  | { t: "start" }
+  /** Host: start a bigger table now (Hops fills the empty seats, or with `fill: false` the table shrinks to the
+   *  people at it), or the next round without waiting for everyone. */
+  | { t: "start"; fill?: boolean }
   /** Host: hand the host role to another person's seat. */
   | { t: "host"; seat: number }
   /** Host, between games at a private table: change the options for the next round. */

@@ -16,7 +16,7 @@ import { useEmbed } from "../../shared/EmbedContext";
 import { onlineMode, useOnlineRound } from "../../shared/useOnlineRound";
 import { useTable } from "../../shared/useTable";
 import { golfStrings, vsParText } from "../strings";
-import { golfMusic, golfSfx } from "./audio";
+import { courseMusic, golfSfx } from "./audio";
 import { bestShot, distField, type Field } from "./brain";
 import { ANG, HZ, POW, angOf, heightAt, type Hole } from "./engine";
 import { lookPoint } from "./Lake";
@@ -40,7 +40,7 @@ import s from "./lake.module.css";
 export type PartyKind = "hops" | "online";
 const COLORS = ["#ff4f7b", "#20c4a8", "#7c5cff", "#ffb020", "#2f8fff", "#ff7a3d", "#9bd13b", "#e05cd8"];
 const BOT_NAMES = ["Hops", "Pip", "Hoot", "Zap", "Pinch", "Dash", "Octo"];
-const ICON: Record<PItem, string> = { ghost: "👻", magnet: "🧲", sticky: "🍯", mulligan: "↩️", freeze: "❄️", gust: "🌪️", fog: "🌫️", swap: "🔀" };
+const ICON: Record<PItem, string> = { ghost: "👻", magnet: "🧲", sticky: "🍯", mulligan: "↩️", freeze: "❄️", gust: "🌪️", fog: "🌫️", swap: "🔀", mud: "🟫", tiny: "🤏" };
 const HAT: Record<string, string> = { party: "🥳", shades: "🕶️", crown: "👑", snorkel: "🤿", wizard: "🧙" };
 /** Online: draw the balls this many ticks behind the newest news, so there are two snapshots to glide between. */
 const DELAY = 12;
@@ -57,6 +57,8 @@ type Hud = {
   armed: PItem | null;
   done: boolean;
   frozen: boolean;
+  mud: boolean;
+  tiny: boolean;
   fog: boolean;
   moving: boolean;
 };
@@ -124,6 +126,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
     snap: null as PartySnap | null,
     lastEv: 0,
     holeAt: -1,
+    sinkAt: [] as number[],
     hole: null as Hole | null,
     field: null as Field | null,
     aim: null as { a: number; p: number } | null,
@@ -231,6 +234,8 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
       gg.seat = 0;
       gg.names = ["", ...BOT_NAMES.slice(0, n - 1)];
       gg.hats = Array(n).fill("none");
+      // a 9-hole course (Canyon Mesas) has no back nine
+      holes = Math.min(holes, COURSES[course].holes.length);
       gg.sim = newParty(n, Array.from({ length: holes }, (_, i) => i), (Date.now() >>> 3) & 0x7fffffff, [false, true, true, true], course);
       gg.t0 = performance.now();
       gg.snap = null;
@@ -275,7 +280,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
-    setMusicTrack(golfMusic);
+    setMusicTrack(courseMusic(PCID));
     return () => setMusicTrack(null);
   }, []);
   useEffect(() => {
@@ -387,6 +392,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
         if (e.e === "shot" && !mine) golfSfx.putt(Math.min(1, Number(e.v) / POW) * 0.6);
         else if (e.e === "cup") {
           golfSfx.cup(mine ? Math.max(0, (gg.hole?.par ?? 3) - Number(e.v)) : 0, mine && e.v === 1);
+          if (gg.hole) scn.current?.celebrate(gg.hole.cup.x, gg.hole.cup.y, heightAt(gg.hole, gg.hole.cup.x, gg.hole.cup.y), mine);
           if (mine) {
             const par = gg.hole?.par ?? 3;
             const st = Number(e.v);
@@ -473,12 +479,12 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
             hats: res.newHats,
             leveled: res.leveledUp,
             primary: { label: c.playAgain, onClick: () => startHops(sn.holes.length) },
-            secondary: { label: sn.holes.length === 9 ? lt.full : lt.front, onClick: () => startHops(sn.holes.length === 9 ? 18 : 9) },
+            secondary: COURSES[course].holes.length > 9 ? { label: sn.holes.length === 9 ? lt.full : lt.front, onClick: () => startHops(sn.holes.length === 9 ? 18 : 9) } : undefined,
           }),
         1200,
       );
     },
-    [profile, say, pt, t, c, lt, startHops],
+    [profile, say, pt, t, c, lt, startHops, course],
   );
 
   /* ---------------- the frame loop ---------------- */
@@ -533,6 +539,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
       const want = isCourse(sn.c) ? sn.c : "lily";
       if (want !== PCID && canvas.current) {
         PCID = want;
+        setMusicTrack(courseMusic(PCID));
         sc.dispose();
         const low = (navigator.hardwareConcurrency ?? 8) <= 3;
         scn.current = new LakeScene(canvas.current, crs(), { low, theme: COURSES[PCID].theme });
@@ -554,6 +561,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
       const myDone = (myFlags & 2) !== 0;
       const myMoving = (myFlags & 1) !== 0;
       const fogged = !!sn.my && sn.my.fog > sn.t;
+      scn.current?.setCupScale((sn.my?.tiny ?? 0) > sn.t ? 0.55 : 1);
       // camera
       if (gg.intro && now > gg.intro) {
         gg.intro = 0;
@@ -578,6 +586,16 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
       if (gg.aim && !myMoving && !myDone && sn.ph === "play" && !fogged && me)
         sc.setAim(h, { x: me[0], y: me[1], a: (gg.aim.a / ANG) * Math.PI * 2, p: gg.aim.p, guide: null, guideLen: 0 });
       else sc.setAim(h, null);
+      // when each ball went in (from the first snapshot that shows it holed), for its drop into the cup
+      const sinkOf = (k: number) => {
+        const holed = (balls[k][3] & 4) !== 0;
+        if (!holed) {
+          gg.sinkAt[k] = 0;
+          return 0;
+        }
+        if (!gg.sinkAt[k]) gg.sinkAt[k] = now;
+        return Math.min(1, (now - gg.sinkAt[k]) / 420);
+      };
       sc.setBalls(
         h,
         balls.map((q, k) => ({
@@ -585,9 +603,10 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
           y: q[1],
           h: q[2],
           color: COLORS[k % COLORS.length],
-          // a holed ball is in the cup: not drawn
-          ring: true,
-          visible: (q[3] & 4) === 0,
+          // a holed ball drops into the cup, then isn't drawn
+          ring: (q[3] & 4) === 0,
+          visible: (q[3] & 4) === 0 || sinkOf(k) < 1,
+          sunk: (q[3] & 4) === 0 ? 0 : sinkOf(k),
           ice: (q[3] & 8) !== 0,
           ghost: (q[3] & 16) !== 0,
           aura: (q[3] & 16) !== 0 ? "#b9a8ff" : k === gg.seat && sn.my?.armed ? (ITEM_AURA[sn.my.armed] ?? null) : null,
@@ -619,6 +638,8 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
           armed: sn.my?.armed ?? null,
           done: myDone,
           frozen: (myFlags & 8) !== 0,
+          mud: !!sn.my?.mud,
+          tiny: (sn.my?.tiny ?? 0) > sn.t,
           fog: fogged,
           moving: myMoving,
         });
@@ -867,7 +888,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
   const seat = g.current.seat;
   const hideField = online && table.phase !== "live";
   const holeIdx = hud ? (g.current.snap?.holes[hud.i] ?? 0) : 0;
-  const status = !hud ? "" : hud.frozen ? pt.frozen : hud.fog ? pt.fogged : hud.done && hud.ph === "play" ? pt.watching : "";
+  const status = !hud ? "" : hud.frozen ? pt.frozen : hud.fog ? pt.fogged : hud.tiny && !hud.done ? pt.tinyCup : hud.mud && !hud.done ? pt.mudded : hud.done && hud.ph === "play" ? pt.watching : "";
 
   return (
     <GameShell
@@ -982,7 +1003,7 @@ export function LakeParty({ locale, start, onSwitch, course = "lily" }: { locale
                     type="button"
                     className={`${s.slot} ${hud.armed === it ? s.armed : ""}`}
                     onClick={() => applyItem(it)}
-                    disabled={hud.done || hud.ph !== "play" || (hud.moving && it !== "freeze" && it !== "gust" && it !== "fog")}
+                    disabled={hud.done || hud.ph !== "play" || (hud.moving && it !== "freeze" && it !== "gust" && it !== "fog" && it !== "mud" && it !== "tiny")}
                     aria-label={`${itemName(it)}${cnt > 1 ? ` ×${cnt}` : ""}: ${itemInfo(it)}`}
                     title={`${itemName(it)}: ${itemInfo(it)}`}
                   >

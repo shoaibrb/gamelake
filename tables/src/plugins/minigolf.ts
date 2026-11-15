@@ -10,6 +10,7 @@ import {
   type Party,
   type PItem,
 } from "../../../src/games/minigolf/lake/party";
+import { COURSES } from "../../../src/games/minigolf/lake/courses";
 import type { LivePlugin } from "./types";
 
 /**
@@ -28,8 +29,9 @@ export const minigolf: LivePlugin<S> = {
   kind: "live",
   hz: 15,
   init: (n, rand, _round, now, ctx) => {
-    const holes = Array.from({ length: ctx?.options.holes === "18" ? 18 : 9 }, (_, i) => i);
     const course = ctx?.options.course === "neon" ? "neon" : ctx?.options.course === "canyon" ? "canyon" : ctx?.options.course === "frost" ? "frost" : "lily";
+    // a 9-hole course (Canyon Mesas) plays its 9 even when the table asked for 18
+    const holes = Array.from({ length: Math.min(ctx?.options.holes === "18" ? 18 : 9, COURSES[course].holes.length) }, (_, i) => i);
     return { p: newParty(n, holes, Math.floor(rand() * 2147483647), ctx?.bots ?? [], course), t0: now };
   },
   input: (s, seat, d, now) => {

@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Tous les obstacles de mini-golf et comment les passer : pentes, bumpers, moulins, tourniquets, wagonnets, sable, gravier, eau, ravins, ponts et tremplins.",
   published: "2026-11-14",
-  updated: "2026-11-14",
+  updated: "2026-11-15",
   answer:
     "Les obstacles de mini-golf se rangent en quelques familles : les **pentes et rampes** qui accélèrent ou freinent la balle, les **bumpers et murs** qui la font rebondir, ce qui **tourne** comme les moulins et les tourniquets, ce qui **bouge** comme les troncs et les wagonnets, le **sol lent** comme le sable et le gravier, et les **dangers** comme l'eau et les ravins, qui coûtent un coup. Chacun a une réponse simple : observez d'abord, puis choisissez votre force.",
   sections: [
@@ -19,12 +19,6 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "La pente est l'obstacle le plus courant et le plus facile à mal juger. En montée la balle perd de la vitesse, en descente elle en gagne, et elle ne s'arrête jamais sur une pente : un coup qui s'arrête à mi-montée redescend jusqu'en bas. Un bol qui descend vers le trou fait l'inverse et attire tout vers lui.",
-        },
-        {
-          type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 13, crop: [-2, 36], shots: [{ angle: 94, power: 88 }] },
-          alt: "Le trou 13 des Mesas du Canyon, Le bol, vu de dessus : un large terrain vert bordé de grès, des flèches montrant le sol qui descend vers le milieu, un pilier de roche rond à gauche du centre et de petits bumpers rouges autour du trou. Une ligne pointillée vert citron part du départ en bas, passe sur un accélérateur, longe la gauche de la roche et tourne jusqu'au trou.",
-          caption: "Le bol des Mesas du Canyon : le terrain descend vers le trou, il suffit que la balle atteigne le creux.",
         },
         {
           type: "tip",
@@ -58,9 +52,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 6, crop: [12, 44] },
-          alt: "Le trou 6 des Mesas du Canyon, Roue de chariot, vu de dessus : une roue en bois à quatre rayons tourne au milieu du terrain devant le trou, avec une roche de chaque côté et quatre petits bumpers rouges.",
-          caption: "Roue de chariot : quatre rayons tournent devant le trou. Regardez un tour, puis jouez pour que la balle arrive à la roue juste après le passage d'un rayon.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 8 },
+          alt: "Trou 8 de Ville Néon, Tourniquet, vu de dessus : deux murs traversent le terrain, chacun avec une porte au milieu où tourne une barre, et des bumpers de chaque côté. Le trou est après le second mur.",
+          caption: "Tourniquet sur Ville Néon : une barre tourne dans chaque porte. Regardez-la faire un tour, puis jouez pour que la balle arrive à la porte juste après le passage d'un bras.",
         },
         {
           type: "p",
@@ -77,9 +71,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 12, crop: [-2, 32], tick: 515, shots: [{ angle: 89, power: 86, tick: 0, tone: "bad" }] },
-          alt: "Le trou 12 des Mesas du Canyon, Wagonnet de mine, vu de dessus : deux wagonnets sur rails traversent le terrain d'un côté à l'autre. Une ligne pointillée orange monte tout droit depuis le départ et rencontre le wagonnet du fond au moment où il traverse la ligne.",
-          caption: "Mauvais moment : le deuxième wagonnet arrive en même temps que la balle. Jouer une seconde plus tôt ou plus tard la fait passer.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 342, power: 95, tone: "bad", tick: 0 }] },
+          alt: "Trou 4 des Mesas du Canyon, Passage des wagonnets, vu d'en haut : un quai de chargement côté départ avec une ouverture dans sa bordure, et deux wagonnets qui font l'aller-retour sur des rails au niveau du bas. Une ligne pointillée orange tombe du quai, rencontre un wagonnet sur la voie et repart en arrière.",
+          caption: "Mauvais moment : le wagonnet arrive en même temps que la balle. Regardez passer les deux une fois, puis jouez dans l'ouverture.",
         },
         {
           type: "p",
@@ -96,9 +90,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 8, crop: [-2, 30], shots: [{ angle: 86, power: 100 }] },
-          alt: "Le trou 8 des Mesas du Canyon, Rivière à sec, vu de dessus : deux bandes de gravier brun traversent le terrain vert en biais. Une ligne pointillée vert citron part du départ, monte un petit tremplin en bois et vole au-dessus de la première bande de gravier pour retomber sur le gazon derrière.",
-          caption: "Rivière à sec : le tremplin près du départ fait voler un coup à pleine puissance au-dessus du premier lit de gravier.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 2 },
+          alt: "Trou 2 des Mesas du Canyon, Lacets, vu d'en haut : trois longs niveaux qui descendent en marches, avec des ouvertures dans les bordures aux extrémités alternées, et une bande de gravier brun au niveau du bas sur le chemin du trou.",
+          caption: "Lacets : le gravier du niveau du bas est pile sur la ligne du trou. Contournez-le, ou jouez assez fort pour le traverser tout droit.",
         },
       ],
     },
@@ -107,20 +101,20 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Les dangers sont les seuls obstacles qui coûtent un coup. Dans le [Mini-golf](/fr/jeux/mini-golf/) de GameLake, une balle tombée dans une mare ou dans un ravin revient là où vous avez joué, avec un coup de plus. Les ravins des Mesas du Canyon n'ont pas de bordure : une balle qui dévie tombe tout simplement.",
+          text: "Les dangers sont les seuls obstacles qui coûtent un coup. Dans le [Mini-golf](/fr/jeux/mini-golf/) de GameLake, une balle tombée dans un nid-de-poule ou hors du parcours revient là où vous avez joué, avec un coup de plus. Les ravins des Mesas du Canyon n'ont pas de bordure : une balle qui dévie tombe tout simplement. Tomber sur un niveau plus bas, c'est différent : pas de pénalité, vous rejouez là où la balle s'arrête, ce qui peut être un raccourci ou un long détour.",
         },
         {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 3, crop: [8, 34], shots: [{ from: [-2, 12], angle: 90, power: 100 }] },
-              alt: "Le trou 3 des Mesas du Canyon, Pont de corde, vu de dessus : un ravin sombre traverse le terrain avec un pont de planches au-dessus, un passage de gazon à l'extrémité droite et un tremplin avant. Une ligne pointillée vert citron monte tout droit sur le pont et s'arrête sur le gazon de l'autre côté.",
-              caption: "Bien droit au milieu du pont : sans risque.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 3, shots: [{ angle: 1, power: 100 }] },
+              alt: "Trou 3 des Mesas du Canyon, Arches jumelles, vu de dessus : un ravin sombre au milieu du terrain avec un pont de planches par-dessus. Une ligne pointillée vert anis va tout droit du départ par le pont et s'arrête sur le gazon de l'autre côté.",
+              caption: "Tout droit au milieu du pont : sans risque.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 3, crop: [8, 34], shots: [{ from: [-2, 12], angle: 84, power: 100, tone: "bad" }] },
-              alt: "Le même trou. Une ligne pointillée orange part du même endroit un peu vers la droite, rate le bord du pont et finit dans le ravin, où un anneau orange marque la balle.",
-              caption: "Quelques degrés de trop : la balle rate les planches et tombe.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 3, shots: [{ angle: 5, power: 100, tone: "bad" }] },
+              alt: "Le même trou. Une ligne pointillée orange part du départ quelques degrés à côté, rate les planches et finit dans le ravin, où un anneau orange marque la balle.",
+              caption: "Quelques degrés à côté : la balle rate les planches et tombe.",
             },
           ],
         },
@@ -135,35 +129,35 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Un tremplin envoie une balle rapide en l'air, au-dessus des chutes, des murs et du sol lent. Une balle lente roule simplement dessus : le tremplin est donc un test de force. Trop doux et la balle retombe trop court, peut-être dans le ravin que vous vouliez survoler ; trop fort et elle peut dépasser l'endroit où atterrir.",
+          text: "Un tremplin envoie une balle rapide en l'air, au-dessus des vides, des murs et du sol lent. Une balle lente roule simplement dessus : le tremplin est donc un test de force. Trop doux et la balle retombe trop court, peut-être sur un niveau plus bas, loin du trou ; trop fort et elle peut dépasser l'endroit où atterrir.",
         },
         {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 16, crop: [-2, 34], shots: [{ angle: 77, power: 92 }] },
-              alt: "Le trou 16 des Mesas du Canyon, Deux ponts, vu de dessus : deux ravins sombres traversent le terrain, chacun avec un pont de planches, et près du départ se trouve un tremplin précédé d'un accélérateur. Une ligne pointillée vert citron passe sur l'accélérateur, monte le tremplin, survole le premier ravin et continue en roulant sur le second pont.",
-              caption: "Franchement sur l'accélérateur puis le tremplin : la balle franchit le premier ravin et continue sur le second pont.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 179.75, power: 90 }] },
+              alt: "Trou 6 des Mesas du Canyon, Saut de mesa, vu d'en haut : un canyon coupe la mesa en deux, avec une étroite passerelle en planches au fond, et un accélérateur et un tremplin au bord côté départ. Une ligne vert citron passe sur l'accélérateur et le tremplin, survole le canyon en longs tirets et retombe de l'autre côté.",
+              caption: "Pleine puissance sur l'accélérateur et le tremplin : la balle survole le canyon et retombe de l'autre côté.",
             },
             {
-              diagram: { kind: "lakegolf", course: "canyon", hole: 16, crop: [-2, 34], shots: [{ angle: 73, power: 60, tone: "bad" }] },
-              alt: "Le même trou. Une ligne pointillée orange prend le tremplin trop lentement et finit dans le premier ravin, marquée d'un anneau orange.",
-              caption: "Trop doux : la balle décolle, mais retombe dans le ravin.",
+              diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 179.75, power: 76, tone: "bad" }] },
+              alt: "Le même trou. Une ligne orange prend le tremplin trop lentement, tombe court et plonge dans le canyon, marquée d'un anneau orange.",
+              caption: "Trop doux : la balle tombe dans le canyon, et vous rejouez depuis le départ avec un coup de plus.",
             },
           ],
         },
         {
           type: "p",
-          text: "Les accélérateurs devant un tremplin sont là pour aider : passez droit dessus vers la rampe. Si vous n'êtes pas sûr d'avoir la force, le pont est toujours là.",
+          text: "Les accélérateurs devant un tremplin sont là pour aider : passez droit dessus vers la rampe. Si vous n'êtes pas sûr d'avoir la force, l'étroite passerelle qui traverse le canyon est toujours là.",
         },
       ],
     },
     {
-      heading: "Essayez-les tous sur les Mesas du Canyon",
+      heading: "Essayez-les tous sur les quatre parcours de GameLake",
       blocks: [
         {
           type: "p",
-          text: "Tous les obstacles de ce guide sont dans le [Mini-golf](/fr/jeux/mini-golf/) de GameLake, gratuit dans votre navigateur. Choisissez **Mesas du Canyon** sous le jeu pour 18 grands trous sur des mesas de roche rouge avec tremplins, ravins, ponts de corde, wagonnets et rochers, ou le Lac aux Nénuphars pour les moulins, les troncs creux et les mares. Appuyez sur **Apprends-moi** et Hops prépare un coup avec la vraie physique et le dessine sur le parcours.",
+          text: "Tous les obstacles de ce guide sont dans le [Mini-golf](/fr/jeux/mini-golf/) de GameLake, gratuit dans votre navigateur, sur quatre parcours 3D de 9 trous. Choisissez les **Mesas du Canyon** pour des trous casse-tête sur des mesas de roche rouge avec chutes, tremplins, nids-de-poule, tourniquets, wagonnets et butoirs, **Ville Néon** pour des labyrinthes avec tourniquets et barres laser, le **Parc des Haies** pour des labyrinthes de haies, des moulins et des tondeuses, ou le **Pic Gelé** pour les pentes, la glace, les boules de neige et les bonshommes de neige. Appuyez sur **Apprends-moi** et Hops prépare un coup avec la vraie physique et le dessine sur le parcours.",
         },
         {
           type: "p",
@@ -187,7 +181,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Que se passe-t-il si la balle sort du parcours ?",
-      "Dans la plupart des mini-golfs, une balle dans l'eau ou hors du parcours coûte un coup et vous rejouez depuis l'endroit où vous avez frappé. Sur les Mesas du Canyon de GameLake, c'est aussi ce qui se passe quand la balle tombe dans un ravin.",
+      "Dans la plupart des mini-golfs, une balle dans l'eau ou hors du parcours coûte un coup et vous rejouez depuis l'endroit où vous avez frappé. Sur les Mesas du Canyon de GameLake, c'est aussi le cas dans un ravin, mais tomber d'un bord sur un niveau plus bas ne coûte rien : vous rejouez là où la balle s'arrête.",
     ],
     [
       "Comment utiliser un tremplin au mini-golf ?",

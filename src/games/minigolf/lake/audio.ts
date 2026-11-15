@@ -8,6 +8,7 @@
  */
 import { type MusicTrack } from "../../shared/sfx";
 import { hiss, osc } from "../../shared/synth";
+import type { CourseId } from "./courses";
 
 // F major pentatonic, for runs and melodies
 const PENT = [349.23, 392, 440, 523.25, 587.33, 698.46, 783.99, 880, 1046.5, 1174.66, 1396.91];
@@ -151,3 +152,135 @@ export const golfMusic: MusicTrack = {
   },
 };
 
+
+/* ---------------- each course's own music (calm, soft onsets, no percussion) ---------------- */
+
+const N = (semi: number) => 440 * 2 ** (semi / 12);
+
+// Neon City: a slow night drive: warm saw pads through a low filter, a round bass and a twinkling arpeggio
+const NEON_PROG: [number, number[]][] = [
+  [N(-24), [N(0), N(3), N(7), N(10)]], // Am7
+  [N(-28), [N(-4), N(0), N(3), N(7)]], // Fmaj7
+  [N(-21), [N(3), N(7), N(10), N(14)]], // Cmaj7
+  [N(-26), [N(-2), N(2), N(5), N(9)]], // G6
+];
+export const neonGolfMusic: MusicTrack = {
+  gain: 0.5,
+  play(a, t, out, bar, intensity) {
+    const beat = 60 / (96 + intensity * 6);
+    const len = beat * 4;
+    const [root, chord] = NEON_PROG[bar % NEON_PROG.length];
+    const d = { a, out };
+    const at = (k: number) => Math.max(0, t + k * beat - a.currentTime);
+    osc({ f: root, dur: beat * 1.8, type: "sine", vol: 0.09, attack: 0.03, lp: 400, delay: at(0) }, d);
+    osc({ f: root, dur: beat * 1.6, type: "sine", vol: 0.07, attack: 0.03, lp: 400, delay: at(2) }, d);
+    for (const f of chord) osc({ f, dur: len, type: "sawtooth", vol: 0.007, attack: 0.5, lp: 900, delay: at(0) }, d);
+    for (let k = 0; k < 8; k++) {
+      const f = chord[(k * 2 + bar) % chord.length] * 2;
+      osc({ f, dur: beat * 0.7, type: "triangle", vol: 0.013, attack: 0.012, lp: 2600, delay: at(k / 2) }, d);
+    }
+    return len;
+  },
+};
+
+// Canyon Mesas: an easy desert walk: open-fifth drones, a plucked minor-pentatonic tune and a soft breathy whistle
+const CANYON_ROOTS = [N(-31), N(-31), N(-26), N(-29)]; // D, D, G, E
+const CANYON_PENT = [N(-7), N(-4), N(-2), N(0), N(3), N(5), N(8), N(10), N(12)];
+export const canyonGolfMusic: MusicTrack = {
+  gain: 0.55,
+  play(a, t, out, bar, intensity) {
+    const beat = 60 / (78 + intensity * 6);
+    const len = beat * 4;
+    const root = CANYON_ROOTS[bar % CANYON_ROOTS.length];
+    const d = { a, out };
+    const at = (k: number) => Math.max(0, t + k * beat - a.currentTime);
+    // the drone: root and fifth, slow swells
+    osc({ f: root, dur: len, type: "triangle", vol: 0.05, attack: 0.4, lp: 600, delay: at(0) }, d);
+    osc({ f: root * 1.5, dur: len, type: "triangle", vol: 0.03, attack: 0.4, lp: 600, delay: at(0) }, d);
+    // plucked guitar: a rolled chord on 1, single notes after
+    [1, 1.5, 2].forEach((m, i) => osc({ f: root * 2 * m, dur: 0.9, type: "triangle", vol: 0.02, attack: 0.008, lp: 2200, delay: at(0) + i * 0.04 }, d));
+    for (const k of [1.5, 2.5, 3, 3.5]) {
+      const f = CANYON_PENT[(bar * 3 + Math.round(k * 2)) % CANYON_PENT.length];
+      osc({ f, dur: 0.6, type: "triangle", vol: 0.018, attack: 0.008, lp: 2400, delay: at(k) }, d);
+    }
+    // a whistled phrase every other bar
+    if (bar % 2 === 1 || intensity > 0.5)
+      [0, 1, 2].forEach((k) => osc({ f: CANYON_PENT[(bar + k * 2) % CANYON_PENT.length] * 2, dur: beat * 0.95, type: "sine", vol: 0.016, attack: 0.08, delay: at(k) }, d));
+    return len;
+  },
+};
+
+// Frost Peak: crisp mountain air: a slow glassy pad, a deep soft bass and music-box bells
+const FROST_GOLF: [number, number[]][] = [
+  [N(-29), [N(-5), N(-1), N(2), N(6)]], // Emaj7
+  [N(-31), [N(-7), N(-3), N(0), N(4)]], // Dmaj7
+  [N(-27), [N(-3), N(1), N(4), N(8)]], // F#m7
+  [N(-34), [N(-10), N(-5), N(-1), N(2)]], // Bsus-ish
+];
+export const frostGolfMusic: MusicTrack = {
+  gain: 0.55,
+  play(a, t, out, bar, intensity) {
+    const beat = 60 / (70 + intensity * 6);
+    const len = beat * 4;
+    const [root, chord] = FROST_GOLF[bar % FROST_GOLF.length];
+    const d = { a, out };
+    const at = (k: number) => Math.max(0, t + k * beat - a.currentTime);
+    osc({ f: root, dur: len * 0.9, type: "sine", vol: 0.08, attack: 0.08, lp: 350, delay: at(0) }, d);
+    for (const f of chord) {
+      osc({ f, dur: len, type: "triangle", vol: 0.011, attack: 0.7, delay: at(0) }, d);
+      osc({ f: f * 1.004, dur: len, type: "sine", vol: 0.009, attack: 0.7, delay: at(0) }, d);
+    }
+    for (let k = 0; k < 6; k++) {
+      const f = chord[(k * 3 + bar) % chord.length] * 4;
+      const p = [0, 0.75, 1.5, 2, 2.75, 3.5][k];
+      osc({ f, dur: 1.2, type: "sine", vol: 0.014, attack: 0.01, delay: at(p) }, d);
+      osc({ f: f * 2.76, dur: 0.3, type: "sine", vol: 0.003, attack: 0.01, delay: at(p) }, d);
+    }
+    return len;
+  },
+};
+
+// Hedgerow Park: a sunny garden afternoon: a plucked harp over a soft bass, a wooden flute tune and a bird now and then
+const GARDEN_PROG: [number, number[]][] = [
+  [N(-26), [N(-2), N(2), N(5)]], // G
+  [N(-29), [N(-5), N(-1), N(2)]], // Em
+  [N(-33), [N(-9), N(-5), N(-2)]], // C
+  [N(-31), [N(-7), N(-3), N(0)]], // D
+];
+// the flute tune: G major pentatonic, one phrase per two bars
+const GARDEN_TUNE = [N(10), N(12), N(14), N(12), N(10), N(7), N(5), N(7), N(10), N(14), N(17), N(14), N(12), N(10), N(7), N(10)];
+export const gardenGolfMusic: MusicTrack = {
+  gain: 0.55,
+  play(a, t, out, bar, intensity) {
+    const beat = 60 / (84 + intensity * 6);
+    const len = beat * 4;
+    const [root, chord] = GARDEN_PROG[bar % GARDEN_PROG.length];
+    const d = { a, out };
+    const at = (k: number) => Math.max(0, t + k * beat - a.currentTime);
+    // a soft round bass on 1 and 3
+    osc({ f: root, dur: beat * 1.7, type: "sine", vol: 0.08, attack: 0.03, lp: 450, delay: at(0) }, d);
+    osc({ f: root * 1.5, dur: beat * 1.5, type: "sine", vol: 0.05, attack: 0.03, lp: 450, delay: at(2) }, d);
+    // harp: a rising arpeggio in eighths, each note plucked and left to ring
+    for (let k = 0; k < 8; k++) {
+      const f = chord[k % 3] * (k >= 3 && k < 6 ? 2 : 1) * (k === 6 ? 2 : 1);
+      osc({ f, dur: 0.9, type: "triangle", vol: 0.016, attack: 0.006, lp: 2800, delay: at(k / 2) }, d);
+    }
+    // the flute: two notes a beat on the even bars of a phrase pair (more when it's busy), a breathy sine with a slow swell
+    if (bar % 4 < 2 || intensity > 0.5)
+      for (let k = 0; k < 4; k++) {
+        const f = GARDEN_TUNE[((bar % 2) * 8 + k * 2) % GARDEN_TUNE.length];
+        osc({ f, dur: beat * 0.95, type: "sine", vol: 0.02, attack: 0.07, lp: 3000, delay: at(k) }, d);
+        osc({ f: f * 2, dur: beat * 0.6, type: "sine", vol: 0.003, attack: 0.07, delay: at(k) }, d);
+      }
+    // a bird: two quick chirps every few bars
+    if (bar % 3 === 2) {
+      const c = 2600 + (bar % 5) * 180;
+      osc({ f: c, to: c * 1.45, dur: 0.07, type: "sine", vol: 0.008, attack: 0.005, delay: at(2.5) }, d);
+      osc({ f: c * 1.1, to: c * 1.6, dur: 0.06, type: "sine", vol: 0.007, attack: 0.005, delay: at(2.5) + 0.11 }, d);
+    }
+    return len;
+  },
+};
+
+/** The music for each course. */
+export const courseMusic = (c: CourseId): MusicTrack => (c === "neon" ? neonGolfMusic : c === "canyon" ? canyonGolfMusic : c === "frost" ? frostGolfMusic : c === "lily" ? gardenGolfMusic : golfMusic);

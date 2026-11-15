@@ -452,7 +452,7 @@ export default function RooftopRush() {
 
       {phase === "menu" && !shop && !inParty && (
         <div className={s.card}>
-          <h1>Rooftop Scramble <small>playtest</small></h1>
+          <h1>Rooftop Scramble <span className={s.badge}>Playtest</span></h1>
           <p>Run the rooftops, dodge, jump and slide. Bump others aside, free friends caught in the laundry, and keep ahead of the pigeon flock. Last runner standing wins.</p>
           <div className={s.label}>Mode</div>
           <div className={s.chips}>

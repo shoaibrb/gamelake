@@ -1,6 +1,7 @@
 import ClipperLib from "clipper-lib";
 import type { LakeGolfDiagram } from "@/content/articles/types";
 import { COURSES } from "@/games/minigolf/lake/courses";
+import { LILY_LAKE } from "@/games/minigolf/lake/course";
 import { chasmCuts, clip, pieceOutline, type Poly } from "@/games/minigolf/lake/outline";
 import {
   SAIL_OFF,
@@ -18,6 +19,7 @@ import {
   moverAt,
   roll,
   spinAt,
+  topAt,
   type Hole,
 } from "@/games/minigolf/lake/engine";
 import { C, Svg } from "./Diagram";
@@ -49,9 +51,12 @@ function offsets(h: Hole, d: (w: number) => number, only?: (k: string) => boolea
 export function LakeGolf({ d, alt }: { d: LakeGolfDiagram; alt: string }) {
   const course = d.course ?? "lily";
   const frost = course === "frost";
-  // the big-field courses share the red/grey rock surround and their own pieces
-  const canyon = course === "canyon" || frost;
-  const h = COURSES[course].holes[d.hole - 1];
+  const garden = course === "garden";
+  const neon = course === "neon";
+  // the big-field courses share the banded surround (rock, snow cliffs, hedge) and their own pieces
+  const canyon = course === "canyon" || frost || garden || neon;
+  // "lily" in the guides is still Lily Lake's old 18 holes; "garden" is Hedgerow Park (course id "lily" in the game)
+  const h = (course === "lily" ? LILY_LAKE : COURSES[garden ? "lily" : course].holes)[d.hole - 1];
   const id = `${course}-${d.hole}`;
   const tick = d.tick ?? 0;
   const [y0, y1] = d.crop ? [h.tee.y + d.crop[0], h.tee.y + d.crop[1]] : [h.minY - RAIL - 0.6, h.maxY + RAIL + 0.6];
@@ -67,6 +72,30 @@ export function LakeGolf({ d, alt }: { d: LakeGolfDiagram; alt: string }) {
   const bridge = pathOf(offsets(h, (w) => w / 2, (k) => k === "bridge"));
   const ice = pathOf(offsets(h, (w) => w / 2, (k) => k === "ice"));
   const green = pathOf(offsets(h, (w) => w / 2));
+  // levels: the flat pieces grouped by height, and each ramp on its own, drawn from the lowest up
+  const levels = h.levels
+    ? (() => {
+        const groups: { z: number; pcs: typeof h.pieces }[] = [];
+        for (const pc of h.pieces) {
+          const zs = pc.pts.map((q) => q[2] ?? 0);
+          const flat = zs.every((z) => z === zs[0]);
+          const z = flat ? zs[0] : Math.max(...zs) - 0.01;
+          const g = flat ? groups.find((q) => q.z === z) : undefined;
+          if (g) g.pcs.push(pc);
+          else groups.push({ z, pcs: [pc] });
+        }
+        groups.sort((a, b) => a.z - b.z);
+        const zs = groups.map((g) => g.z);
+        const lo = Math.min(...zs);
+        const span = Math.max(...zs) - lo || 1;
+        const sub = (pcs: typeof h.pieces) => ({ ...h, pieces: pcs }) as Hole;
+        return groups.map((g) => ({
+          outer: pathOf(offsets(sub(g.pcs), (w) => w / 2 + RAIL)),
+          inner: pathOf(offsets(sub(g.pcs), (w) => w / 2)),
+          shade: 0.22 * ((g.z - lo) / span),
+        }));
+      })()
+    : null;
   // a chasm cuts the green and its rail: draw it over both (only where the course is)
   const cutPolys = chasmCuts(h);
   const cuts = cutPolys.length
@@ -85,9 +114,9 @@ export function LakeGolf({ d, alt }: { d: LakeGolfDiagram; alt: string }) {
       <defs>
         {canyon ? (
           <pattern id={`lg-water-${id}`} width="96" height="40" patternUnits="userSpaceOnUse">
-            <rect width="96" height="40" fill={frost ? "#6b7c8f" : "#b5532f"} />
-            <rect y="8" width="96" height="9" fill={frost ? "#7d8ea1" : "#c4623a"} />
-            <rect y="27" width="96" height="6" fill={frost ? "#eef4fb" : "#a94a2a"} />
+            <rect width="96" height="40" fill={neon ? "#0d0726" : garden ? "#2f6b2c" : frost ? "#6b7c8f" : "#b5532f"} />
+            <rect y="8" width="96" height="9" fill={neon ? "#160d38" : garden ? "#3a7d35" : frost ? "#7d8ea1" : "#c4623a"} />
+            <rect y="27" width="96" height="6" fill={neon ? "#241452" : garden ? "#285e26" : frost ? "#eef4fb" : "#a94a2a"} />
           </pattern>
         ) : (
           <pattern id={`lg-water-${id}`} width="48" height="24" patternUnits="userSpaceOnUse">
@@ -96,8 +125,8 @@ export function LakeGolf({ d, alt }: { d: LakeGolfDiagram; alt: string }) {
           </pattern>
         )}
         <pattern id={`lg-felt-${id}`} width="24" height="24" patternUnits="userSpaceOnUse">
-          <rect width="24" height="24" fill={frost ? "#e6f0f9" : canyon ? "#79ad4f" : "#5fd04f"} />
-          <rect width="12" height="24" fill={frost ? "#d6e5f2" : canyon ? "#86ba5a" : "#69d959"} />
+          <rect width="24" height="24" fill={frost ? "#e6f0f9" : neon ? "#2a1a5e" : garden ? "#5fc94c" : canyon ? "#79ad4f" : "#5fd04f"} />
+          <rect width="12" height="24" fill={frost ? "#d6e5f2" : neon ? "#32216c" : garden ? "#6cd65a" : canyon ? "#86ba5a" : "#69d959"} />
         </pattern>
         <clipPath id={`lg-in-${id}`}>
           <path d={green} />
@@ -108,10 +137,27 @@ export function LakeGolf({ d, alt }: { d: LakeGolfDiagram; alt: string }) {
         </pattern>
       </defs>
       <rect width={W} height={H} fill={`url(#lg-water-${id})`} rx="14" />
-      <path d={outer} fill={frost ? "#f7fbff" : canyon ? "#f0d2ab" : "#fff1d6"} stroke={frost ? "#566476" : canyon ? "#9c4426" : "#d9a46b"} strokeWidth="2" />
-      {bridge && <path d={bridge} fill={`url(#lg-plank-${id})`} />}
-      {ice && <path d={ice} fill="#8fd3e6" />}
-      <path d={felt} fill={`url(#lg-felt-${id})`} />
+      {levels ? (
+        // a hole with levels: lowest first, each level with a shadow under it, its rail and its turf (higher is lighter)
+        levels.map((lv, i) => (
+          <g key={`lv${i}`}>
+            <path d={lv.outer} fill="#2b0f08" opacity=".28" transform="translate(5,7)" />
+            <path d={lv.outer} fill={frost ? "#f7fbff" : canyon ? "#f0d2ab" : "#fff1d6"} stroke={frost ? "#566476" : canyon ? "#9c4426" : "#d9a46b"} strokeWidth="2" />
+            <path d={lv.inner} fill={`url(#lg-felt-${id})`} />
+            <path d={lv.inner} fill="#ffffff" opacity={lv.shade} />
+          </g>
+        ))
+      ) : (
+        <>
+          <path d={outer} fill={frost ? "#f7fbff" : canyon ? "#f0d2ab" : "#fff1d6"} stroke={frost ? "#566476" : canyon ? "#9c4426" : "#d9a46b"} strokeWidth="2" />
+          {bridge && <path d={bridge} fill={`url(#lg-plank-${id})`} />}
+          {ice && <path d={ice} fill="#8fd3e6" />}
+          <path d={felt} fill={`url(#lg-felt-${id})`} />
+        </>
+      )}
+      {(h.drops ?? []).map((d, i) => (
+        <line key={`dr${i}`} x1={X(d.a.x)} y1={Y(d.a.y)} x2={X(d.b.x)} y2={Y(d.b.y)} stroke="#2b0f08" strokeWidth="5" strokeDasharray="5 6" strokeLinecap="round" />
+      ))}
       <defs>
         <pattern id="lg-dots" width="8" height="8" patternUnits="userSpaceOnUse">
           <circle cx="2" cy="2" r="1.4" fill="#c2a27a" />
@@ -136,7 +182,7 @@ export function LakeGolf({ d, alt }: { d: LakeGolfDiagram; alt: string }) {
         })}
       <g clipPath={`url(#lg-in-${id})`}>
         {(h.sand ?? []).map((c, i) => (
-          <circle key={`s${i}`} cx={X(c.x)} cy={Y(c.y)} r={c.r * S} fill="#f3d899" />
+          <circle key={`s${i}`} cx={X(c.x)} cy={Y(c.y)} r={c.r * S} fill={garden ? "#e86fa8" : neon ? "#8a3bd6" : frost ? "#ffffff" : "#f3d899"} />
         ))}
         {(h.ponds ?? []).map((c, i) => (
           <circle key={`p${i}`} cx={X(c.x)} cy={Y(c.y)} r={c.r * S} fill="#2fb6da" stroke="#c9b48a" strokeWidth="3" />
@@ -254,7 +300,7 @@ export function LakeGolf({ d, alt }: { d: LakeGolfDiagram; alt: string }) {
         return <rect key={`mv${i}`} x={X(p.x - mv.hx)} y={Y(p.y + mv.hy)} width={mv.hx * 2 * S} height={mv.hy * 2 * S} rx={mv.hy * S} fill="#9a6232" stroke="#5c3818" strokeWidth="2" />;
       })}
       {(h.blocks ?? []).map((bk, i) => (
-        <rect key={`bk${i}`} transform={`translate(${X(bk.x)},${Y(bk.y)}) rotate(${-(bk.deg ?? 0)})`} x={-bk.hx * S} y={-bk.hy * S} width={bk.hx * 2 * S} height={bk.hy * 2 * S} rx="3" fill={canyon ? "#c96a3e" : "#fff1d6"} stroke={canyon ? "#7a3018" : "#d9a46b"} strokeWidth="2" />
+        <rect key={`bk${i}`} transform={`translate(${X(bk.x)},${Y(bk.y)}) rotate(${-(bk.deg ?? 0)})`} x={-bk.hx * S} y={-bk.hy * S} width={bk.hx * 2 * S} height={bk.hy * 2 * S} rx="3" fill={garden ? "#2f8a31" : neon ? "#ff3fb4" : frost ? "#f4f8fc" : canyon ? "#c96a3e" : "#fff1d6"} stroke={garden ? "#1f5e22" : neon ? "#2be4ff" : frost ? "#9fb8cf" : canyon ? "#7a3018" : "#d9a46b"} strokeWidth="2" />
       ))}
       {(h.spinners ?? []).map((sp, i) => {
         const a0 = spinAt(sp, tick);
@@ -315,7 +361,8 @@ export function LakeGolf({ d, alt }: { d: LakeGolfDiagram; alt: string }) {
           ly = path[1];
         // a flight off a jump is its own stretch, drawn with long dashes
         const flights = r.events.filter((e) => e.e === "jump").map((e) => [e.k, e.k + (e.i ?? 0)]);
-        const inAir = (k: number) => flights.some(([a, b]) => k >= a && k < b);
+        // levels: in the air whenever the ball is above the ground under it
+        const inAir = (k: number) => (r.pz ? r.pz[k] - topAt(h, path[k * 2], path[k * 2 + 1]) > 0.08 : flights.some(([a, b]) => k >= a && k < b));
         const air: boolean[] = [false];
         for (let k = 0; k < n; k++) {
           const x = path[k * 2],

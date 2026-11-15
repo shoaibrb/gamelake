@@ -16,11 +16,16 @@ export function MiniGolf({ locale }: { locale: Locale }) {
   const [which, setWhich] = useState<{ screen: "lake" | "party"; mode: string } | null>(null);
   // the course the player picked (remembered); the Daily is always Lily Lake
   const [want, setWant] = useState<CourseId>("lily");
+  // the clubhouse (course picker) over the field: open before the first round, and again from the course button
+  const [club, setClub] = useState(false);
   useEffect(() => {
     setWant(loadCourse());
     if (new URLSearchParams(window.location.search).get("table")) setWhich({ screen: "party", mode: "online" });
     else if (takeDailyLink()) setWhich({ screen: "lake", mode: "daily" });
-    else setWhich({ screen: "lake", mode: "easy" });
+    else {
+      setWhich({ screen: "lake", mode: "easy" });
+      setClub(true);
+    }
   }, []);
   const go = (m: string) => {
     if (m === "hops" || m === "online") setWhich({ screen: "party", mode: m });
@@ -37,6 +42,8 @@ export function MiniGolf({ locale }: { locale: Locale }) {
       onSwitch={go}
       course={course}
       want={want}
+      club={club}
+      onClub={setClub}
       onCourse={(cid) => {
         saveCourse(cid);
         setWant(cid);
