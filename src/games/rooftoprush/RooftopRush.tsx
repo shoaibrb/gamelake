@@ -407,10 +407,14 @@ export default function RooftopRush() {
   }, [phase]);
 
   // swipes
-  const touch = useRef<{ x: number; y: number; t: number; swiped?: boolean; done?: Act[] } | null>(null);
+  const touch = useRef<{ x: number; y: number; t: number; swiped?: boolean; done?: Act[]; onBtn?: boolean } | null>(null);
+  // a swipe may start anywhere during a run, on the Push / power-up buttons too (they sit right under the thumb): if it
+  // turns into a swipe, the button's own tap is cancelled (swipedAt, below); a plain tap on a button still works
+  const swipedAt = useRef(0);
   const down = (e: React.PointerEvent) => {
-    if ((e.target as HTMLElement).closest("button")) return;
-    touch.current = { x: e.clientX, y: e.clientY, t: performance.now() };
+    const onBtn = !!(e.target as HTMLElement).closest("button");
+    if (onBtn && phase !== "run") return;
+    touch.current = { x: e.clientX, y: e.clientY, t: performance.now(), onBtn };
   };
   // a swipe counts the moment the finger has moved far enough (not when it lifts). One touch moves you one lane:
   // carrying on, or drifting back, does nothing more (lift and swipe again for the next lane); an up/down in the
@@ -421,17 +425,22 @@ export default function RooftopRush() {
     if (!t0 || phase !== "run" || !race.current) return;
     const dx = e.clientX - t0.x, dy = e.clientY - t0.y;
     if (Math.max(Math.abs(dx), Math.abs(dy)) < SWIPE) return;
-    const a: Act = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "L" : "R") : dy < 0 ? "J" : "S";
+    // near a corner (turn arrow showing) a slanting swipe counts as the turn unless it's clearly more up/down than
+    // sideways: thumbs swipe a turn on a slant, and losing it to a jump meant swiping twice
+    const rr = race.current, me = rr.runners[meIx.current], sec = rr.course.sections[me.sec];
+    const nearTurn = !me.turned && me.d > sec.len - rr.turnWindow(me) && me.d < sec.len + 6;
+    const a: Act = Math.abs(dx) > Math.abs(dy) * (nearTurn ? 0.55 : 1) ? (dx < 0 ? "L" : "R") : dy < 0 ? "J" : "S";
     // per touch: one sideways move and one up/down move at most (a finger drifting back must not undo the lane change)
     const side = a === "L" || a === "R";
     if (!t0.done?.some((d) => (d === "L" || d === "R") === side)) act(a);
-    touch.current = { x: e.clientX, y: e.clientY, t: performance.now(), swiped: true, done: [...(t0.done ?? []), a] };
+    swipedAt.current = performance.now();
+    touch.current = { x: e.clientX, y: e.clientY, t: performance.now(), swiped: true, done: [...(t0.done ?? []), a], onBtn: t0.onBtn };
   };
   const up = () => {
     const t0 = touch.current;
     touch.current = null;
     if (!t0 || !race.current || phase !== "run") return;
-    if (!t0.swiped) act("C");
+    if (!t0.swiped && !t0.onBtn) act("C");
   };
 
   const give = () => act("G");
@@ -483,6 +492,7 @@ export default function RooftopRush() {
 
   return (
     <div className={s.wrap} ref={wrap} onPointerDown={down} onPointerUp={up} onPointerCancel={() => { touch.current = null; }}
+      onClickCapture={(e) => { if (performance.now() - swipedAt.current < 450 && (e.target as HTMLElement).closest("button")) { e.stopPropagation(); e.preventDefault(); } }}
       onPointerMove={(e) => { if (shop && e.buttons === 1 && !(e.target as HTMLElement).closest("button, input")) spin.current += e.movementX * 0.012; else move(e); }}>
       <div className={s.sky} />
       <canvas ref={canvas} className={s.canvas} />
