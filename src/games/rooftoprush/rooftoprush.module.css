@@ -46,7 +46,7 @@
 .dockBtns .giveBtn { flex: 1.6; background: #c8f53b; color: #0a1f2b; }
 .dockBtns button:disabled { opacity: .4; }
 .count { position: absolute; top: 38%; left: 50%; transform: translate(-50%, -50%); font-family: var(--font-display, system-ui); font-size: 84px; font-weight: 900; color: #c8f53b; text-shadow: 0 6px 20px rgba(0, 0, 0, .4); pointer-events: none; }
-.card { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(380px, 90vw); max-height: 90vh; overflow: auto; padding: 22px; border-radius: 24px; background: rgba(10, 31, 43, .95); border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 20px 60px rgba(0, 0, 0, .45); }
+.card { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(380px, 90vw); max-height: calc(100% - 24px); overflow: auto; padding: 22px; border-radius: 24px; background: linear-gradient(160deg, rgba(20, 52, 70, .62), rgba(8, 24, 34, .82)); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, .18); box-shadow: 0 20px 60px rgba(0, 0, 0, .45); }
 .card h1 { margin: 0 0 8px; font-family: var(--font-display, system-ui); font-size: 26px; color: #c8f53b; }
 .badge { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 3px 8px 2px; border-radius: 999px; background: #ff8a3d; color: #1a1205; font-family: system-ui, sans-serif; font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; line-height: 1.2; position: relative; top: -2px; }
 .card h1 small { font-size: 12px; color: #9fb3bd; font-weight: 700; margin-left: 6px; text-transform: uppercase; letter-spacing: .8px; }

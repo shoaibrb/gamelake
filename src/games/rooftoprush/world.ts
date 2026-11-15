@@ -474,6 +474,63 @@ export class World {
 
   /** Your own shoe colour and trail (from the Looks shop). */
   look: { shoes: string; trail: string[] } = { shoes: "#f4f4f4", trail: [] };
+  /**
+   * Show room (menu, shop, party lobby): the race doesn't run; the runners stand idle near the start of the first
+   * roof, facing a camera placed ahead of them. `seats` says which runners stand there (lobby), `spin` turns your
+   * runner (shop, dragged).
+   */
+  show: Show | null = null;
+  static SHOW_D = 9;
+  /** Where a runner stands in the show room (null: not shown). */
+  showPlace(id: number): { x: number; y: number; z: number; yaw: number } | null {
+    const sh = this.show;
+    if (!sh) return null;
+    let along = 0, x = 0;
+    if (sh.mode !== "lobby") { if (id !== this.you) return null; }
+    else { if (!sh.seats[id]) return null; [x, along] = lobbySpot(id, sh.teams, sh.narrow); }
+    const p = this.race.course.pos(0, World.SHOW_D + along, x);
+    return { x: p.x, y: p.y, z: p.z, yaw: p.yaw + (sh.mode === "lobby" ? 0 : sh.spin) };
+  }
+  /** Screen points of a show-room spot: head top, feet, in pixels (for the lobby's tags and empty-seat buttons). */
+  showScreen(id: number, w: number, h: number): { x: number; head: number; feet: number; ok: boolean } {
+    const sh = this.show;
+    const [x, along] = sh?.mode === "lobby" ? lobbySpot(id, sh.teams, sh.narrow) : [0, 0];
+    const p = this.race.course.pos(0, World.SHOW_D + along, x);
+    const a = new THREE.Vector3(p.x, p.y + 2.05, p.z).project(this.camera), b = new THREE.Vector3(p.x, p.y, p.z).project(this.camera);
+    return { x: ((a.x + 1) / 2) * w, head: ((1 - a.y) / 2) * h, feet: ((1 - b.y) / 2) * h, ok: a.z < 1 && b.z < 1 };
+  }
+  /** The show-room camera: in front of the runner(s), looking back at them; slow drift so the scene stays alive. */
+  private showCamera(dt: number, w: number, h: number) {
+    const sh = this.show!, c = this.race.course, D = World.SHOW_D, narrow = w / h < 0.95;
+    const drift = Math.sin(this.t * 0.22) * 0.35;
+    let cam: [number, number, number], look: [number, number, number];
+    if (sh.mode === "lobby") {
+      cam = narrow ? [drift * 0.4, D + 9.6, 6.0] : [drift, D + 7.4, 2.5];
+      look = narrow ? [0, D - 0.8, -1.0] : [0, D, 0.75];
+    } else if (sh.mode === "shop") {
+      // computers: the runner stands on the left, the shop panel is on the right; phones: the runner at the top
+      cam = narrow ? [0, D + 5.2, 1.3] : [-1.15, D + 3.9, 1.35];
+      look = narrow ? [0, D, -0.35] : [-1.15, D, 0.9];
+    } else {
+      cam = narrow ? [drift * 0.6, D + 4.6, 1.6] : [drift, D + 4.1, 1.5];
+      look = narrow ? [0, D, 0.5] : [0, D, 0.95];
+    }
+    const pc = c.pos(0, cam[1], cam[0]), pl = c.pos(0, look[1], look[0]);
+    const target = new THREE.Vector3(pc.x, pc.y + cam[2], pc.z);
+    if (!this.showCam) this.showPos.copy(target);
+    this.showCam = true;
+    this.showPos.lerp(target, Math.min(1, dt * 4));
+    this.camera.position.copy(this.showPos);
+    this.sky.position.copy(this.showPos);
+    this.camera.lookAt(pl.x, pl.y + look[2], pl.z);
+    this.camera.aspect = w / h;
+    this.camera.fov = narrow ? 60 : 46;
+    this.camera.updateProjectionMatrix();
+    this.flock.group.visible = false;
+    if (this.speedLines) this.speedLines.visible = false;
+  }
+  private showCam = false;
+  private showPos = new THREE.Vector3();
   constructor(public canvas: HTMLCanvasElement, public race: Race, public you: number, quality: number, look?: { shoes: string; trail: string[] }) {
     if (look) this.look = look;
     const r = new THREE.WebGLRenderer({ canvas, antialias: quality > 0, alpha: true, powerPreference: "high-performance" });
@@ -1607,7 +1664,8 @@ export class World {
     this.sky.position.copy(this.camera.position);
     (this.sky.material as THREE.ShaderMaterial).uniforms.t.value = this.t;
     this.sun.target.position.set(p.x, 0, p.z);
-    this.updateFlock(dt, me);
+    if (this.show) this.showCamera(dt, w, h);
+    else { this.showCam = false; this.flock.group.visible = true; this.updateFlock(dt, me); }
     // steam vents puff on their beat; wrecking balls swing (both from the race's clock, so they match the rules)
     // chimney smoke and laundry in the breeze (only what's still in the scene)
     this.smokes = this.smokes.filter((k) => k.s.parent?.parent?.parent);
@@ -1902,6 +1960,21 @@ export function drawPos(race: Race, r: Runner) {
   return race.course.pos(r.sec, r.d + (r.visD ?? 0), r.x, r.straight);
 }
 
+export type Show = { mode: "menu" | "shop" | "lobby"; seats: boolean[]; teams: boolean; narrow: boolean; spin: number };
+/**
+ * Where seat i stands in the lobby: [across the roof, along it]. Wide screens: one row of 8 (pairs close together
+ * for teams); upright phones: two rows of 4 (seats 0–3 at the back, 4–7 in front).
+ */
+export function lobbySpot(i: number, teams: boolean, narrow: boolean): [number, number] {
+  if (narrow) {
+    const row = i < 4 ? 0 : 1, k = i % 4;
+    const xs = teams ? [-2.65, -1.6, 1.6, 2.65] : [-2.6, -0.87, 0.87, 2.6];
+    // the front row is nearer the camera, so it's drawn wider: pull it in to keep it on screen
+    return [-xs[k] * (row ? 0.68 : 1), row ? 2.8 : -2.6];
+  }
+  const xs = teams ? [-3.15, -2.35, -1.2, -0.4, 0.4, 1.2, 2.35, 3.15] : [-3.15, -2.25, -1.35, -0.45, 0.45, 1.35, 2.25, 3.15];
+  return [-xs[i], 0];
+}
 export type RunnerMesh = { root: THREE.Group; update: (dt: number, w: World) => void };
 
 const SKINS = ["#f0c29b", "#c98d63", "#8d5a3b", "#e8b48f", "#b97a55", "#f2d0b0", "#a8714d", "#d9a07a"];
@@ -2009,7 +2082,8 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   const paint = (hoodie: string) => coloredModel(base!, {
     skin: SKINS[r.id % SKINS.length], hoodie, joggers: JOGGERS[r.id % JOGGERS.length], hair: HAIR[r.id % HAIR.length], shoes: r.id === w.you ? w.look.shoes : "#f4f4f4", laces: r.id === w.you && w.look.shoes !== "#f4f4f4" ? "#f4f4f4" : hoodie,
   });
-  let painted = r.color;
+  const paintKey = () => r.color + (r.id === w.you ? w.look.shoes : "");
+  let painted = paintKey();
   let skinned: THREE.SkinnedMesh | null = null;
   if (base) {
     const mesh = new THREE.SkinnedMesh(paint(r.color), w.mat("runnermodel", () => clothMaterial(envTex("fabric"), envTex("denim"))));
@@ -2076,11 +2150,43 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
     update(dt, W) {
       const race = W.race;
       // online, a player's hoodie colour can arrive after the race was built: repaint
-      if (skinned && r.color !== painted) {
-        painted = r.color;
+      if (skinned && paintKey() !== painted) {
+        painted = paintKey();
         const old = skinned.geometry;
-        skinned.geometry = paint(painted);
+        skinned.geometry = paint(r.color);
         old.dispose();
+      }
+      // show room: stand idle where the room puts you, facing the camera (breathing, weight shifting, looking about)
+      if (W.show) {
+        const pl = W.showPlace(r.id);
+        root.visible = !!pl;
+        if (!pl) return;
+        root.position.set(pl.x, pl.y, pl.z);
+        yaw = pl.yaw;
+        root.rotation.y = yaw;
+        bubble.visible = goo.visible = trail.visible = aura.visible = grabRing.visible = false;
+        net.visible = false;
+        const tt = W.t + r.id * 1.7, br = Math.sin(tt * 1.7), sway = Math.sin(tt * 0.45);
+        Object.assign(T, {
+          bx: 0, by: br * 0.006, bz: sway * 0.02, byaw: Math.sin(tt * 0.31) * 0.09, tx: -0.04 + br * 0.015, ty: Math.sin(tt * 0.23) * 0.12,
+          lL: 0.02, lR: -0.02, kL: 0, kR: 0, fL: 0, fR: 0, lzL: 0.06 + sway * 0.02, lzR: -0.06 + sway * 0.02,
+          aL: 0.08 + br * 0.03, aR: 0.08 - br * 0.03, eL: 0.35, eR: 0.35, azL: -0.16, azR: 0.16,
+        });
+        // your trail, puffing gently round your feet (so the shop shows it)
+        if (r.id === W.you && W.look.trail.length && (trailT -= dt) < 0) {
+          trailT = 0.12;
+          const a = Math.random() * Math.PI * 2, tc = W.look.trail[Math.floor(W.t * 4) % W.look.trail.length];
+          W.puff(pl.x + Math.cos(a) * 0.45, pl.y + 0.05 + Math.random() * 0.25, pl.z + Math.sin(a) * 0.45, tc, true);
+        }
+        const kS = 160, cS = 2 * Math.sqrt(kS) * 0.9, h = Math.min(dt, 1 / 30);
+        for (const key of Object.keys(J) as (keyof typeof J)[]) { Vj[key] += (kS * (T[key] - J[key]) - cS * Vj[key]) * h; J[key] += Vj[key] * h; }
+        body.rotation.set(J.bx, J.byaw, J.bz);
+        body.position.y = J.by;
+        torso.rotation.set(J.tx, J.ty, 0);
+        lL.rotation.set(J.lL, 0, J.lzL); lR.rotation.set(J.lR, 0, J.lzR); kL.rotation.x = J.kL; kR.rotation.x = J.kR; fL.rotation.x = J.fL; fR.rotation.x = J.fR;
+        aL.rotation.set(J.aL, 0, J.azL); aR.rotation.set(J.aR, 0, J.azR);
+        eL.rotation.x = J.eL; eR.rotation.x = J.eR;
+        return;
       }
       const falling = r.fall > 0;
       if (falling && !wasFall) { fallV = 2.5; fallY = r.y; }

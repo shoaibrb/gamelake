@@ -1,27 +1,35 @@
-/* The playtest page's game box: a landscape frame on computers, almost the whole screen on phones,
-   and all the room under the bar in full screen. */
+/* The game's box inside the site's player frame. It reaches the frame's edges (no dark margin),
+   is landscape on computers and almost the whole screen on phones, and covers the screen in full screen. */
 .stage {
+  --bleed: var(--space-4);
   position: relative;
-  width: 100%;
+  margin: calc(-1 * var(--bleed));
+  width: calc(100% + 2 * var(--bleed));
   aspect-ratio: 16 / 10;
   max-height: min(78vh, 720px);
   min-height: 420px;
-  border-radius: 14px;
+  border-radius: var(--radius-xl);
   overflow: hidden;
   background: #0a1f2b;
 }
 @media (max-width: 640px) {
   .stage {
+    /* the frame adds 18 px on top for its corner buttons: reach over that too */
+    margin-top: calc(-1 * var(--bleed) - 18px);
     aspect-ratio: auto;
-    height: calc(100svh - 250px);
+    height: calc(100svh - 232px);
     max-height: none;
     min-height: 440px;
   }
 }
 :global(html.gl-full) .stage {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: auto;
+  height: auto;
   aspect-ratio: auto;
-  height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 28px);
   max-height: none;
   min-height: 0;
-  border-radius: 10px;
+  border-radius: 0;
 }

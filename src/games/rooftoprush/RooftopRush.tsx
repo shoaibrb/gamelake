@@ -3,11 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DROPS, THROWS, Race, Runner, Power } from "./engine";
 import { isMuted, isMusicOn, releaseMusic, requestMusic, setMusic, setMusicIntensity, setMusicTrack, setMuted, unlock } from "../shared/sfx";
-import { LOOKS, addCoins, buyOrWear, currentLook, item, owned, wallet } from "./looks";
+import { LOOKS, addCoins, buyOrWear, currentLook, item, owned, wallet, type Look, type LookKind } from "./looks";
 import { rooftopMusic, rrSfx } from "./audio";
 import { loadRunnerModel } from "./model";
 import { loadEnvTextures } from "./assets";
 import { World } from "./world";
+import { LookIcon } from "./LookIcons";
+import m from "./menu.module.css";
 import { useTable } from "../shared/useTable";
 import { cleanCode, showCode, validCode } from "../shared/tableProtocol";
 import { applyAct, makeRace, RoofClient, type Act, type LiveOut, type LiveSnap } from "./live";
@@ -73,6 +75,20 @@ export default function RooftopRush() {
       client.current?.onMsg(m, performance.now());
     },
   });
+  // ---- the show room behind the menu, the party lobby and the shop: the real scene, runners standing idle ----
+  const [ready, setReady] = useState(false);
+  useEffect(() => { Promise.all([loadRunnerModel(), loadEnvTextures()]).catch(() => {}).finally(() => setReady(true)); }, []);
+  const stage = useRef<World | null>(null);
+  const [narrow, setNarrow] = useState(false);
+  const [joinOpen, setJoinOpen] = useState(false);
+  const [tab, setTab] = useState<LookKind>("hoodie");
+  const [pick, setPick] = useState<string | null>(null);
+  const spin = useRef(0);
+  const spots = useRef<(HTMLElement | null)[]>([]);
+  const seatTags = useRef<(HTMLElement | null)[]>([]);
+  const teamLbls = useRef<(HTMLElement | null)[]>([]);
+  /** What the room shows this frame (kept in a ref so the loop reads the latest without restarting). */
+  const showRef = useRef({ mode: "menu" as "menu" | "shop" | "lobby", seats: [] as boolean[], teams: true, you: 0, hoodie: "#c8f53b", look: { shoes: "#f4f4f4", trail: [] as string[] } });
   const sendRef = useRef(table.send);
   sendRef.current = table.send;
   // an invite link (?table=CODE) opens the party
@@ -106,8 +122,7 @@ export default function RooftopRush() {
     client.current = null;
     setOnline(false);
     world.current?.dispose();
-    const tr = item(lk.trail);
-    world.current = new World(canvas.current!, r, 0, /Mobi|Android/.test(navigator.userAgent) ? 0 : 1, { shoes: item(lk.shoes).color, trail: tr.kind === "trail" && tr.id !== "t-none" ? tr.colors ?? [tr.color] : [] });
+    world.current = new World(canvas.current!, r, 0, /Mobi|Android/.test(navigator.userAgent) ? 0 : 1, lookOf(lk));
     setPhase("count");
     setCount(3);
   }, [runners, duos]);
@@ -128,14 +143,67 @@ export default function RooftopRush() {
     race.current = r;
     meIx.current = seat;
     world.current?.dispose();
-    const tr = item(lk.trail);
-    world.current = new World(canvas.current!, r, seat, /Mobi|Android/.test(navigator.userAgent) ? 0 : 1, { shoes: item(lk.shoes).color, trail: tr.kind === "trail" && tr.id !== "t-none" ? tr.colors ?? [tr.color] : [] });
+    world.current = new World(canvas.current!, r, seat, /Mobi|Android/.test(navigator.userAgent) ? 0 : 1, lookOf(lk));
     unlock();
     setOnline(true);
     setShop(false);
     setPhase("count");
     setCount(Math.max(1, Math.ceil((sn.t0 - sn.now) / 1000)));
   };
+
+  // the show room: built when the menu shows, stepped every frame while it's up
+  useEffect(() => {
+    if (phase !== "menu" || !ready || !canvas.current) return;
+    if (!stage.current || world.current !== stage.current) {
+      world.current?.dispose();
+      const r = new Race({ seed: 20261115, runners: 8, names: NAMES.slice(0, 8), colors: COLORS.slice(), youIndex: 0, duos: false });
+      race.current = r;
+      client.current = null;
+      const w = new World(canvas.current, r, 0, /Mobi|Android/.test(navigator.userAgent) ? 0 : 1, lookOf(currentLook()));
+      stage.current = w;
+      world.current = w;
+    }
+    const w = stage.current, r = w.race;
+    let last = performance.now();
+    const loop = (now: number) => {
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      const el = wrap.current;
+      if (!el) return;
+      const W = el.clientWidth, H = el.clientHeight, nar = W / H < 0.95;
+      const sh = showRef.current;
+      w.show = { mode: sh.mode, seats: sh.seats, teams: sh.teams, narrow: nar, spin: sh.mode === "shop" ? spin.current : 0 };
+      w.you = sh.you;
+      w.look = sh.look;
+      r.runners.forEach((rn, i) => { rn.color = i === sh.you ? sh.hoodie : COLORS[i % COLORS.length]; });
+      w.update(dt, W, H);
+      // the lobby's name tags and empty-seat buttons follow the spots on the roof
+      if (sh.mode === "lobby") {
+        const pts = r.runners.map((_, i) => w.showScreen(i, W, H));
+        pts.forEach((pt, i) => {
+          const hgt = Math.max(30, pt.feet - pt.head), sp = spots.current[i], tg = seatTags.current[i];
+          if (sp) { sp.style.width = `${hgt * 0.42}px`; sp.style.height = `${hgt}px`; sp.style.transform = `translate(${pt.x - hgt * 0.21}px, ${pt.head}px)`; }
+          if (tg) tg.style.transform = `translate(${pt.x}px, ${pt.head - 6}px) translate(-50%, -100%)`;
+        });
+        teamLbls.current.forEach((el2, k) => {
+          if (!el2) return;
+          const a = pts[k * 2], b = pts[k * 2 + 1];
+          el2.style.transform = `translate(${(a.x + b.x) / 2}px, ${Math.max(a.feet, b.feet) + 8}px) translate(-50%, 0)`;
+        });
+      }
+      raf.current = requestAnimationFrame(loop);
+    };
+    raf.current = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf.current);
+  }, [phase, ready]);
+  // which layout (phones upright: everything stacks at the bottom)
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setNarrow(el.clientWidth / Math.max(1, el.clientHeight) < 0.95));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   // own music while the game is open
   const [snd, setSnd] = useState({ sfx: false, music: false });
@@ -349,11 +417,50 @@ export default function RooftopRush() {
   const partyLink = v ? `${window.location.origin}${window.location.pathname}?table=${v.code}` : "";
   const people = v ? v.seats.filter((p) => p && !p.bot).length : 0;
 
+  // what the show room shows: your look (or the piece you're trying on in the shop), the lobby's seats
+  const lkNow = currentLook();
+  const tryLook: Look = pick ? { ...lkNow, [item(pick).kind]: pick } : lkNow;
+  showRef.current = {
+    mode: shop ? "shop" : inParty ? "lobby" : "menu",
+    seats: v ? v.seats.map((p) => !!p && !p.bot) : [],
+    teams: duosMode,
+    you: inParty && v ? v.you : 0,
+    hoodie: item(tryLook.hoodie).color,
+    look: lookOf(tryLook),
+  };
+  const modeSeg = (
+    <div className={m.seg} style={{ flex: 1 }}>
+      <button type="button" className={!duos ? m.on : ""} onClick={() => setDuos(false)}>Solo</button>
+      <button type="button" className={duos ? m.on : ""} onClick={() => { setDuos(true); if (runners % 2) setRunners(runners + 1); }}>Duos</button>
+    </div>
+  );
+  const numBtns = (ns: number[]) => ns.map((n) => (
+    <button type="button" key={n} className={runners === n ? m.on : ""} onClick={() => setRunners(n)} aria-label={`${n} runners`} style={narrow ? { width: 40 } : undefined}>{n}</button>
+  ));
+  const soundBtns = (
+    <>
+      <button type="button" className={`${m.ico} ${snd.sfx ? "" : m.icoOff}`} aria-label={snd.sfx ? "Sound effects on" : "Sound effects off"} onClick={() => { unlock(); setMuted(snd.sfx); setSnd({ ...snd, sfx: !snd.sfx }); }}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />{snd.sfx ? <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /> : <path d="M17 9l5 6M22 9l-5 6" />}</svg>
+      </button>
+      <button type="button" className={`${m.ico} ${snd.music ? "" : m.icoOff}`} aria-label={snd.music ? "Music on" : "Music off"} onClick={() => { unlock(); setMusic(!snd.music); setSnd({ ...snd, music: !snd.music }); }}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18V5l11-2v13" /><circle cx="6.5" cy="18" r="2.5" fill="currentColor" /><circle cx="17.5" cy="16" r="2.5" fill="currentColor" />{!snd.music && <path d="M3 3l18 18" />}</svg>
+      </button>
+    </>
+  );
+  const joinForm = (
+    <form className={m.join} onSubmit={(e) => { e.preventDefault(); const c = cleanCode(codeIn); if (validCode(c)) void table.join(c); }}>
+      <input value={codeIn} onChange={(e) => setCodeIn(e.target.value)} placeholder="Party code" maxLength={8} aria-label="Party code" autoFocus />
+      <button type="submit" className={`${m.btn} ${m.ghost}`} disabled={!validCode(cleanCode(codeIn))}>Join</button>
+    </form>
+  );
+  const problemNote = table.problem ? <p className={m.note}>{table.problem === "full" ? "That party is full or already running." : table.problem === "gone" ? "That party has ended." : "Online play isn't available right now."}</p> : null;
+
   return (
-    <div className={s.wrap} ref={wrap} onPointerDown={down} onPointerUp={up}>
+    <div className={s.wrap} ref={wrap} onPointerDown={down} onPointerUp={up}
+      onPointerMove={(e) => { if (shop && e.buttons === 1 && !(e.target as HTMLElement).closest("button, input")) spin.current += e.movementX * 0.012; }}>
       <div className={s.sky} />
       <canvas ref={canvas} className={s.canvas} />
-      <div ref={tags} className={s.tags}>
+      <div ref={tags} className={s.tags} style={phase === "menu" ? { display: "none" } : undefined}>
         {race.current?.runners.map((r: Runner) => (
           <div key={r.id} className={`${s.tag} ${r.id === meIx.current ? s.tagMe : ""}`} style={{ borderColor: r.color }}>
             <i style={{ background: r.color }} />
@@ -450,123 +557,159 @@ export default function RooftopRush() {
 
       {phase === "count" && <div className={s.count}>{count || "Run!"}</div>}
 
-      {phase === "menu" && !shop && !inParty && (
-        <div className={s.card}>
-          <h1>Rooftop Scramble <span className={s.badge}>Playtest</span></h1>
-          <div className={s.label}>Mode</div>
-          <div className={s.chips}>
-            <button type="button" className={!duos ? s.on : ""} onClick={() => setDuos(false)}>Solo</button>
-            <button type="button" className={duos ? s.on : ""} onClick={() => { setDuos(true); if (runners % 2) setRunners(runners + 1); }}>Duos</button>
-          </div>
-          <div className={s.label}>Runners</div>
-          <div className={s.chips}>
-            {[2, 4, 6, 8].map((n) => (
-              <button type="button" key={n} className={runners === n ? s.on : ""} onClick={() => setRunners(n)}>{n}</button>
-            ))}
-          </div>
-          <div className={s.label}>Sound</div>
-          <div className={s.chips}>
-            <button type="button" className={snd.sfx ? s.on : ""} onClick={() => { unlock(); setMuted(snd.sfx); setSnd({ ...snd, sfx: !snd.sfx }); }}>Effects {snd.sfx ? "on" : "off"}</button>
-            <button type="button" className={snd.music ? s.on : ""} onClick={() => { unlock(); setMusic(!snd.music); setSnd({ ...snd, music: !snd.music }); }}>Music {snd.music ? "on" : "off"}</button>
-          </div>
-          <p className={s.note}>Empty seats are played by Hops. Play with friends makes a party of up to 8: share the link, pick seats, race together.</p>
-          <button type="button" className={s.go} onClick={start}>Start run</button>
-          {table.available && (
+      {phase === "menu" && (
+        <div className={`${m.layer} ${narrow ? m.narrow : ""}`}>
+          {!shop && !inParty && (
             <>
-              <button type="button" className={s.friends} onClick={() => void table.invite(8, { mode: "duos" })}>Play with friends</button>
-              <form className={s.joinRow} onSubmit={(e) => { e.preventDefault(); const c = cleanCode(codeIn); if (validCode(c)) void table.join(c); }}>
-                <input value={codeIn} onChange={(e) => setCodeIn(e.target.value)} placeholder="Party code" maxLength={8} aria-label="Party code" />
-                <button type="submit" disabled={!validCode(cleanCode(codeIn))}>Join</button>
-              </form>
+              <div className={m.shadeMenu} />
+              <div className={m.logo}><b>ROOFTOP</b><br /><i>SCRAMBLE</i><span className={m.badge}>Playtest</span></div>
+              <div className={`${m.tl} ${m.menuLooks}`}>
+                <button type="button" className={m.ico} onClick={() => { setPick(null); setTab("hoodie"); setShop(true); }} aria-label="Looks">
+                  <LookIcon it={item(currentLook().hoodie)} size={24} />{!narrow && "Looks"}
+                </button>
+              </div>
+              <div className={m.tr}>
+                <span className={m.coins}><i className={m.coin} />{coinsNow}</span>
+                {soundBtns}
+              </div>
+              {narrow ? (
+                <div className={m.phoneBottom}>
+                  {problemNote}
+                  {joinOpen && joinForm}
+                  <div className={m.row}>
+                    {modeSeg}
+                    <div className={m.nums} style={{ flex: "none" }}>{numBtns([4, 6, 8])}</div>
+                  </div>
+                  <div className={m.row}>
+                    {table.available && <button type="button" className={`${m.btn} ${m.friends}`} onClick={() => void table.invite(8, { mode: "duos" })}>Friends</button>}
+                    <button type="button" className={`${m.btn} ${m.play}`} style={{ flex: 1.5 }} onClick={start}>▶ PLAY</button>
+                  </div>
+                  {table.available && !joinOpen && <button type="button" className={m.link} onClick={() => setJoinOpen(true)}>Have a party code? <u>Join</u></button>}
+                </div>
+              ) : (
+                <>
+                  <div className={m.bl}>
+                    <div className={m.lbl}>Mode</div>
+                    {modeSeg}
+                    <div className={m.lbl}>Runners</div>
+                    <div className={m.nums}>{numBtns([2, 4, 6, 8])}</div>
+                  </div>
+                  <div className={m.br}>
+                    {problemNote}
+                    {table.available && (joinOpen ? joinForm : <button type="button" className={m.link} onClick={() => setJoinOpen(true)}>Have a party code? <u>Join</u></button>)}
+                    {table.available && <button type="button" className={`${m.btn} ${m.friends}`} onClick={() => void table.invite(8, { mode: "duos" })}>Play with friends</button>}
+                    <button type="button" className={`${m.btn} ${m.play}`} onClick={start}>▶ PLAY</button>
+                  </div>
+                </>
+              )}
             </>
           )}
-          {table.problem && <p className={s.note}>{table.problem === "full" ? "That party is full or already running." : table.problem === "gone" ? "That party has ended." : "Online play isn't available right now."}</p>}
-          <button type="button" className={s.ghost} onClick={() => setShop(true)}>Looks · {coinsNow} coins</button>
-        </div>
-      )}
 
-      {shop && (phase === "menu" || phase === "done") && (
-        <div className={s.card}>
-          <h1>Looks <small>{coinsNow} coins</small></h1>
-          {(["hoodie", "shoes", "trail"] as const).map((kind) => {
-            const have = owned(), lk = currentLook();
-            return (
-              <div key={kind + lookV}>
-                <div className={s.label}>{kind === "hoodie" ? "Hoodie" : kind === "shoes" ? "Shoes" : "Trail"}</div>
-                <div className={s.looks}>
-                  {LOOKS.filter((l) => l.kind === kind).map((l) => {
-                    const on = lk[kind] === l.id, got = have.has(l.id), afford = coinsNow >= l.price;
+          {shop && (
+            <>
+              <div className={m.shadeShop} />
+              <div className={m.tl}>
+                <button type="button" className={m.ico} onClick={() => { setShop(false); setPick(null); spin.current = 0; }} aria-label="Back">←</button>
+                <span className={m.partyName}>Looks</span>
+              </div>
+              <div className={m.tr}><span className={m.coins}><i className={m.coin} />{coinsNow}</span></div>
+              <div className={m.spinHint}>↻ drag to spin</div>
+              <div className={m.shopPanel} key={lookV}>
+                <div className={m.seg}>
+                  {(["hoodie", "shoes", "trail"] as const).map((k) => (
+                    <button type="button" key={k} className={tab === k ? m.on : ""} onClick={() => setTab(k)}>{k === "hoodie" ? "Hoodies" : k === "shoes" ? "Shoes" : "Trails"}</button>
+                  ))}
+                </div>
+                <div className={m.items}>
+                  {LOOKS.filter((l) => l.kind === tab).map((l) => {
+                    const have = owned(), lk = currentLook(), on = lk[l.kind] === l.id, got = have.has(l.id);
                     return (
-                      <button type="button" key={l.id} className={`${s.look} ${on ? s.on : ""}`} disabled={!got && !afford}
-                        onClick={() => { if (buyOrWear(l.id)) { rrSfx.pickup(); setLookV((v) => v + 1); } }}>
-                        <span className={s.swatch} style={{ background: l.colors ? `linear-gradient(90deg, ${l.colors.join(",")})` : l.color, borderStyle: l.id === "t-none" ? "dashed" : "solid" }} />
+                      <button type="button" key={l.id} className={`${m.item} ${on ? m.itemOn : ""} ${pick === l.id ? m.itemPick : ""}`} onClick={() => { setPick(l.id); rrSfx.pickup(); }}>
+                        <LookIcon it={l} size={narrow ? 52 : 62} />
                         <span>{l.name}</span>
-                        <small>{on ? "Wearing" : got ? "Wear" : `${l.price} coins`}</small>
+                        {on ? <span className={m.itemOwned}>WEARING</span> : got ? <span className={m.itemOwned}>OWNED</span> : (
+                          <span className={`${m.itemPrice} ${coinsNow < l.price ? m.itemShort : ""}`}><i />{l.price}</span>
+                        )}
                       </button>
                     );
                   })}
                 </div>
+                {(() => {
+                  const it = pick ? item(pick) : null;
+                  if (!it) return <p className={m.note} style={{ textAlign: "center" }}>Tap something to try it on. Coins come from your runs.</p>;
+                  const got = owned().has(it.id), on = currentLook()[it.kind] === it.id, short = it.price - coinsNow;
+                  return (
+                    <button type="button" className={`${m.btn} ${m.play}`} style={{ fontSize: 19, padding: 16 }} disabled={on || (!got && short > 0)}
+                      onClick={() => { if (buyOrWear(it.id)) { rrSfx.pickup(); setLookV((x) => x + 1); } }}>
+                      {on ? "WEARING" : got ? `WEAR ${it.name.toUpperCase()}` : short > 0 ? `${short} MORE COINS NEEDED` : `BUY ${it.name.toUpperCase()} · ${it.price}`}
+                    </button>
+                  );
+                })()}
               </div>
-            );
-          })}
-          <p className={s.note}>Collect coins on your runs to unlock more.</p>
-          <button type="button" className={s.go} onClick={() => setShop(false)}>Done</button>
-        </div>
-      )}
+            </>
+          )}
 
-      {inParty && (phase === "menu" || (phase === "done" && v?.status !== "playing" && partyBack)) && !shop && (
-        <div className={s.card}>
-          <h1>Party {v && <small>{showCode(v.code)}</small>}</h1>
-          {!v ? (
-            <p>{table.phase === "searching" ? "Making your party…" : "Joining the party…"}</p>
-          ) : (
+          {inParty && !shop && (
             <>
-              <div className={s.inviteRow}>
-                <button type="button" className={s.ghostSm} onClick={() => { if (navigator.share) void navigator.share({ title: "Rooftop Scramble", text: `Join my Rooftop Scramble party (code ${showCode(v.code)})`, url: partyLink }).catch(() => {}); else void navigator.clipboard?.writeText(partyLink); }}>
-                  Invite friends
-                </button>
-                <span>Code <b>{showCode(v.code)}</b></span>
-              </div>
-              <div className={s.label}>Mode</div>
-              <div className={s.chips}>
-                {(["duos", "solo"] as const).map((m) => (
-                  <button type="button" key={m} className={(v.options.mode ?? "duos") === m ? s.on : ""} disabled={!host || v.status === "playing"} onClick={() => table.setOptions({ mode: m })}>
-                    {m === "duos" ? "Duos" : "Solo"}
-                  </button>
-                ))}
-              </div>
-              <div className={s.label}>{duosMode ? "Teams · tap a seat to sit there" : "Runners · tap a seat to sit there"}</div>
-              <div className={duosMode ? s.teams : s.seatGrid}>
-                {(duosMode ? [0, 1, 2, 3] : [0]).map((t) => (
-                  <div key={t} className={duosMode ? s.team : s.seatList}>
-                    {duosMode && <span className={s.teamNo}>Team {t + 1}</span>}
-                    {(duosMode ? [t * 2, t * 2 + 1] : v.seats.map((_, i) => i)).map((i) => {
-                      const p = v.seats[i], me = i === v.you, empty = !p || p.bot;
-                      return (
-                        <button type="button" key={i} className={`${s.seat} ${me ? s.seatMe : ""} ${empty ? s.seatEmpty : ""}`} disabled={me || !empty || v.status === "playing"} onClick={() => table.send({ t: "seat", seat: i })}>
-                          <i style={{ background: empty ? "transparent" : COLORS[i % COLORS.length] }} />
-                          {me ? `${p?.name ?? "You"} (you)` : p && !p.bot ? p.name : empty ? (p?.bot ? "Hops · tap to sit" : "Empty · tap to sit") : ""}
-                          {p && !p.bot && i === v.host && <em>host</em>}
-                        </button>
-                      );
-                    })}
-                  </div>
-                ))}
-              </div>
-              <p className={s.note}>{people} of 8 here. Empty seats are run by Hops.</p>
-              {host ? (
-                <>
-                  <button type="button" className={s.ghost} disabled={v.status === "playing"} onClick={() => table.send({ t: "shuffle" })}>Shuffle {duosMode ? "teams" : "seats"}</button>
-                  <button type="button" className={s.go} disabled={people < 2 || v.status === "playing"} onClick={() => { unlock(); setPartyBack(false); table.start(); }}>
-                    {people < 2 ? "Waiting for friends…" : v.round > 0 ? "Next round" : "Start the race"}
-                  </button>
-                </>
+              <div className={m.shadeLobby} />
+              {!v ? (
+                <div className={m.waiting}>{table.phase === "searching" ? "Making your party…" : "Joining the party…"}</div>
               ) : (
-                <p className={s.note}>{v.status === "playing" ? "A round is running…" : `Waiting for ${v.seats[v.host]?.name ?? "the host"} to start.`}</p>
+                <>
+                  {v.seats.map((p, i) => {
+                    const empty = !p || p.bot;
+                    return empty ? (
+                      <button type="button" key={"s" + i} ref={(el) => { spots.current[i] = el; }} className={`${m.spot} ${m.empty}`} disabled={v.status === "playing"}
+                        onClick={() => table.send({ t: "seat", seat: i })} aria-label={`Sit in seat ${i + 1}`}>+</button>
+                    ) : <span key={"s" + i} ref={(el) => { spots.current[i] = el; }} style={{ display: "none" }} />;
+                  })}
+                  {v.seats.map((p, i) => {
+                    const empty = !p || p.bot, me = i === v.you, col = me ? showRef.current.hoodie : COLORS[i % COLORS.length];
+                    return (
+                      <span key={"t" + i} ref={(el) => { seatTags.current[i] = el; }} className={`${m.tag} ${me ? m.tagMe : ""} ${empty ? m.tagBot : ""}`} style={{ borderColor: empty ? undefined : col }}>
+                        {!empty && <i style={{ background: col }} />}
+                        {empty ? "Hops" : me ? (narrow ? "You" : `${p?.name ?? "You"} (you)`) : p?.name}
+                        {!empty && i === v.host && <em>★</em>}
+                      </span>
+                    );
+                  })}
+                  {duosMode && [0, 1, 2, 3].map((k) => (
+                    <span key={"tm" + k} ref={(el) => { teamLbls.current[k] = el; }} className={m.teamLbl} style={{ color: TEAM_COLORS[k] }}>TEAM {k + 1}</span>
+                  ))}
+                  <div className={m.lobbyTop}>
+                    <div className={m.partyName}>Party<small>CODE</small><em>{showCode(v.code)}</em></div>
+                    <div className={m.lobbyRight}>
+                      <div className={m.seg}>
+                        {(["duos", "solo"] as const).map((md) => (
+                          <button type="button" key={md} className={(v.options.mode ?? "duos") === md ? m.on : ""} disabled={!host || v.status === "playing"} onClick={() => table.setOptions({ mode: md })}>
+                            {md === "duos" ? "Duos" : "Solo"}
+                          </button>
+                        ))}
+                      </div>
+                      <button type="button" className={`${m.btn} ${m.friends}`} style={{ fontSize: 14, padding: "10px 16px", boxShadow: "0 4px 0 #2f56b8" }}
+                        onClick={() => { if (navigator.share) void navigator.share({ title: "Rooftop Scramble", text: `Join my Rooftop Scramble party (code ${showCode(v.code)})`, url: partyLink }).catch(() => {}); else void navigator.clipboard?.writeText(partyLink); }}>
+                        Invite
+                      </button>
+                    </div>
+                  </div>
+                  <div className={m.lobbyBottom}>
+                    <p className={m.note}>{people} of 8 here · tap a <b>+</b> to sit there · Hops runs the empty spots</p>
+                    <div className={m.row}>
+                      {host && <button type="button" className={`${m.btn} ${m.ghost}`} disabled={v.status === "playing"} onClick={() => table.send({ t: "shuffle" })}>Shuffle</button>}
+                      <button type="button" className={`${m.btn} ${m.ghost}`} onClick={() => { table.leave(); client.current = null; setOnline(false); }}>Leave</button>
+                    </div>
+                    {host ? (
+                      <button type="button" className={`${m.btn} ${m.play}`} disabled={people < 2 || v.status === "playing"} onClick={() => { unlock(); setPartyBack(false); table.start(); }}>
+                        {people < 2 ? "WAITING FOR FRIENDS…" : v.round > 0 ? "NEXT ROUND" : "START RACE"}
+                      </button>
+                    ) : (
+                      <p className={m.note} style={{ textAlign: "center" }}>{v.status === "playing" ? "A round is running…" : `Waiting for ${v.seats[v.host]?.name ?? "the host"} to start`}</p>
+                    )}
+                  </div>
+                </>
               )}
             </>
           )}
-          <button type="button" className={s.ghost} onClick={() => { table.leave(); client.current = null; setOnline(false); setPhase("menu"); }}>Leave party</button>
         </div>
       )}
 
@@ -581,18 +724,25 @@ export default function RooftopRush() {
           </div>
           <p className={s.note}>Round time {Math.floor(hud.t / 60)}:{String(Math.floor(hud.t % 60)).padStart(2, "0")}</p>
           {online ? (
-            <button type="button" className={s.go} onClick={() => setPartyBack(true)}>Back to the party</button>
+            <button type="button" className={s.go} onClick={() => { setPartyBack(true); setPhase("menu"); }}>Back to the party</button>
           ) : (
             <>
               <button type="button" className={s.go} onClick={start}>Run again</button>
               <button type="button" className={s.ghost} onClick={() => setPhase("menu")}>Change runners</button>
             </>
           )}
-          <button type="button" className={s.ghost} onClick={() => setShop(true)}>Looks · {coinsNow} coins</button>
+          <button type="button" className={s.ghost} onClick={() => { setPick(null); setShop(true); setPhase("menu"); }}>Looks · {coinsNow} coins</button>
         </div>
       )}
     </div>
   );
+}
+
+const TEAM_COLORS = ["#c8f53b", "#ff8a2c", "#5bc8ff", "#ff5c8a"];
+/** The shoe colour and trail colours a World needs from a look. */
+function lookOf(lk: Look) {
+  const tr = item(lk.trail);
+  return { shoes: item(lk.shoes).color, trail: tr.kind === "trail" && tr.id !== "t-none" ? tr.colors ?? [tr.color] : [] };
 }
 
 const ord = (n: number) => n + (n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd" : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th");
