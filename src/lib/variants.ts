@@ -2170,7 +2170,7 @@ export const variants: Variant[] = [
 const byId = new Map(variants.map((v) => [v.id, v]));
 
 /** Variation pages with their own cover (/covers/<variant id>.webp, drawn in scripts/covers). */
-const variantCovers = new Set<string>(["wordsearch-christmas", "bingo-christmas", "scramble-christmas", "hopsketch-christmas"]);
+const variantCovers = new Set<string>(["wordsearch-christmas", "bingo-christmas", "scramble-christmas", "hopsketch-christmas", "xmasquiz-emoji", "xmasquiz-movies", "xmasquiz-riddles", "bingo-caller"]);
 export const variantCoverUrl = (v?: Variant) => (v && variantCovers.has(v.id) ? `/covers/${v.id}.webp` : null);
 
 export function variantById(id: string): Variant | undefined {

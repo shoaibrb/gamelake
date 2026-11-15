@@ -4326,6 +4326,87 @@ function hopsketchXmasN() {
   return o;
 }
 
+/* ---------- Christmas Emoji Quiz (variant page): a speech card spelling a film in emojis, four answer pills ---------- */
+function xmasEmojiN() {
+  let o = bgFill("#2B3F8C", "#0E1638", { light: "#9FD0FF", lo: 0.28, lx: 50, ly: 22, vig: 0.36 });
+  const r = rng(2412);
+  for (let i = 0; i < 44; i++) o += `<circle cx="${f(r() * 400)}" cy="${f(r() * 400)}" r="${f(1 + r() * 2.2)}" fill="#FFFFFF" opacity="${f(0.25 + r() * 0.5)}"/>`;
+  o += ssh(200, 250, 150, 12, 0.45, 10);
+  o += `<g transform="rotate(-5 200 150)">` + slab(62, 62, 276, 150, 30, "#FFFDF6", "#BFC9E0", 9) +
+    `<path d="M120 212 L104 252 L156 212Z" fill="#BFC9E0" transform="translate(0 9)"/><path d="M120 210 L104 250 L156 210Z" fill="#FFFDF6"/>` +
+    [["🏠", 120], ["👦", 200], ["✈️", 280]].map(([e, x]) => `<text x="${x}" y="140" text-anchor="middle" dominant-baseline="central" font-family="Noto Color Emoji" font-size="62">${e}</text>`).join("") + `</g>`;
+  const pill = (x, y, w, on) => (on ? glowAt(x + w / 2, y + 17, 60, "#C8F53B", 0.35, 16) : "") + slab(x, y, w, 34, 17, on ? "#C8F53B" : "#1B2A5E", on ? "#7FA200" : "#0B1436", 5) +
+    `<rect x="${x + 18}" y="${y + 13}" width="${w - 36}" height="8" rx="4" fill="${on ? "#0A1F2B" : "#5A6FB0"}" opacity="${on ? 0.5 : 1}"/>`;
+  o += pill(62, 282, 132, false) + pill(206, 282, 132, true) + pill(62, 328, 132, false) + pill(206, 328, 132, false);
+  o += sparkle(48, 52, 10, "#FFD36B") + sparkle(358, 236, 8, "#FFFFFF", 0.9);
+  return o;
+}
+
+/* ---------- Christmas Movie Trivia (variant page): a clapperboard with a snowflake, film strip and popcorn ---------- */
+function xmasMoviesN() {
+  let o = bgFill("#8A1F2C", "#2A0A10", { light: "#FFD9A0", lo: 0.3, lx: 40, ly: 20, vig: 0.38 });
+  const r = rng(1993);
+  for (let i = 0; i < 40; i++) o += `<circle cx="${f(r() * 400)}" cy="${f(r() * 400)}" r="${f(1 + r() * 2.2)}" fill="#FFFFFF" opacity="${f(0.2 + r() * 0.45)}"/>`;
+  // a film strip sweeping behind
+  o += `<g transform="rotate(-14 200 200)"><rect x="-20" y="250" width="440" height="74" fill="#14141C"/>` +
+    Array.from({ length: 22 }, (_, i) => `<rect x="${-12 + i * 20}" y="256" width="10" height="8" rx="2" fill="#F4E7C8" opacity=".8"/><rect x="${-12 + i * 20}" y="310" width="10" height="8" rx="2" fill="#F4E7C8" opacity=".8"/>`).join("") +
+    [0, 1, 2, 3, 4].map((k) => `<rect x="${10 + k * 84}" y="270" width="72" height="34" rx="3" fill="${["#2E9A63", "#FFD36B", "#4FA8E8", "#E94B5A", "#F4E7C8"][k]}" opacity=".85"/>`).join("") + `</g>`;
+  o += ssh(180, 248, 120, 12, 0.5, 10);
+  // the clapperboard
+  o += `<g transform="rotate(-6 180 160)">` + slab(70, 110, 220, 130, 12, "#1E1E28", "#0A0A10", 8) +
+    `<g transform="rotate(-12 70 110)">` + slab(70, 76, 220, 32, 6, "#FFFFFF", "#B9B9C4", 5) +
+    [0, 1, 2, 3, 4].map((k) => `<path d="M${84 + k * 44} 76 h22 l-14 32 h-22z" fill="#E94B5A"/>`).join("") + `</g>` +
+    [0, 1, 2].map((k) => `<rect x="86" y="${134 + k * 30}" width="${[150, 110, 130][k]}" height="8" rx="4" fill="#FFFFFF" opacity=".25"/>`).join("") +
+    `<g transform="translate(244 176)" stroke="#BFE6FF" stroke-width="5" stroke-linecap="round" fill="none">` + [0, 60, 120].map((a) => `<g transform="rotate(${a})"><path d="M0 -26 V26"/><path d="M-7 -20 L0 -13 L7 -20 M-7 20 L0 13 L7 20"/></g>`).join("") + `</g></g>`;
+  // popcorn bucket
+  o += ssh(320, 362, 46, 8, 0.5, 6) +
+    `<path d="M282 250 L358 250 L346 356 L294 356Z" fill="#FFFFFF"/>` + [0, 1, 2].map((k) => `<path d="M${292 + k * 22} 250 h12 l-3 106 h-10z" fill="#E94B5A"/>`).join("") +
+    [[290, 246], [306, 236], [324, 240], [342, 244], [316, 226], [298, 232], [334, 230], [352, 252], [284, 254]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="#FFF3C9"/><circle cx="${x - 3}" cy="${y - 3}" r="5" fill="#FFFFFF"/>`).join("");
+  o += sparkle(50, 56, 10, "#FFD36B") + sparkle(360, 70, 8, "#FFFFFF", 0.9);
+  return o;
+}
+
+/* ---------- Christmas Riddles (variant page): a wrapped present with a "?" gift tag, under a starry sky ---------- */
+function xmasRiddlesN() {
+  let o = bgFill("#4B2E83", "#160C2E", { light: "#FFC9F0", lo: 0.26, lx: 56, ly: 20, vig: 0.36 });
+  const r = rng(777);
+  for (let i = 0; i < 46; i++) o += `<circle cx="${f(r() * 400)}" cy="${f(r() * 400)}" r="${f(1 + r() * 2.2)}" fill="#FFFFFF" opacity="${f(0.25 + r() * 0.5)}"/>`;
+  o += ssh(180, 352, 130, 12, 0.5, 10);
+  // the present
+  o += slab(70, 180, 220, 160, 14, "#2E9A63", "#145A3A", 9) + slab(58, 152, 244, 42, 12, "#35B072", "#1A6A44", 7);
+  o += `<rect x="166" y="152" width="28" height="197" fill="#E94B5A"/><rect x="166" y="152" width="28" height="197" fill="#000" opacity=".08"/>`;
+  o += `<g fill="#E94B5A"><path d="M180 150 C140 104 104 122 118 146 C126 160 160 158 180 150Z"/><path d="M180 150 C220 104 256 122 242 146 C234 160 200 158 180 150Z"/></g><circle cx="180" cy="150" r="14" fill="#C72F3E"/>`;
+  // string to the tag
+  o += `<path d="M194 152 C240 150 262 128 284 112" fill="none" stroke="#FFD36B" stroke-width="3"/>`;
+  o += `<g transform="rotate(16 312 112)">` + slab(272, 66, 92, 104, 10, "#FFF6E0", "#C9B48A", 6) +
+    `<circle cx="318" cy="80" r="6" fill="#4B2E83"/>` + T(318, 126, "?", 66, "#C72F3E") + `</g>`;
+  o += sparkle(54, 60, 11, "#FFD36B") + sparkle(84, 112, 6, "#FFFFFF", 0.9) + sparkle(356, 260, 9, "#FFF6C8", 0.9);
+  return o;
+}
+
+/* ---------- Bingo Caller (variant page): the called-numbers board, a ball just drawn and a microphone ---------- */
+function bingoCallerN() {
+  let o = bgFill("#0F5C6E", "#06222B", { light: "#8FF3EA", lo: 0.26, lx: 40, ly: 20, vig: 0.36 });
+  o += ssh(170, 346, 150, 12, 0.5, 10);
+  o += `<g transform="rotate(-5 170 220)">` + slab(26, 112, 290, 222, 18, "#0B1E25", "#030C10", 9);
+  const called = new Set([3, 7, 12, 18, 21, 25, 33, 38, 41, 44, 52, 55, 58, 61, 66, 70, 73, 79, 84, 88]);
+  for (let k = 0; k < 90; k++) {
+    const c = k % 10, rr = Math.floor(k / 10), n = k + 1, x = 40 + c * 27, y = 126 + rr * 22;
+    const on = called.has(n);
+    o += `<rect x="${x}" y="${y}" width="23" height="18" rx="4" fill="${on ? (n === 55 ? "#FFD36B" : "#C8F53B") : "#16343E"}"/>` + T(x + 11.5, y + 9.5, n, 10, on ? "#0A1F2B" : "#4E6E78");
+  }
+  o += `</g>`;
+  // the ball just drawn
+  const [ball] = [rg("#FFFFFF", "#F2B93A", 34, 28, 74)];
+  o += ball[0] + glowAt(316, 98, 56, "#FFD36B", 0.4, 18) + `<circle cx="316" cy="98" r="52" fill="${ball[1]}"/><circle cx="316" cy="98" r="32" fill="#FFFFFF"/>` + T(316, 100, "55", 30, "#0A1F2B");
+  // microphone
+  o += `<g transform="translate(340 236) rotate(24)"><rect x="-10" y="20" width="20" height="96" rx="8" fill="#1B1B2F"/><rect x="-5" y="24" width="4" height="80" rx="2" fill="#FFFFFF" opacity=".25"/>` +
+    `<circle cx="0" cy="0" r="30" fill="#CBD5D8"/><circle cx="0" cy="0" r="30" fill="none" stroke="#98A6AB" stroke-width="4"/>` +
+    [-16, -8, 0, 8, 16].map((d) => `<path d="M${d} -26 V26" stroke="#98A6AB" stroke-width="2"/>`).join("") + `<rect x="-14" y="26" width="28" height="10" rx="4" fill="#E94B5A"/></g>`;
+  o += sparkle(48, 60, 10, "#FFD36B") + sparkle(250, 40, 7, "#FFFFFF", 0.9);
+  return o;
+}
+
 /* ---------- Christmas Bingo (variant page): the bingo card in Christmas colours, a red ball, snowflake free space ---------- */
 function bingoXmasN() {
   let o = bgFill("#1E5A45", "#0A2A24", { light: "#FFE7A8", lo: 0.24, lx: 60, ly: 24, vig: 0.36 });
@@ -4958,6 +5039,10 @@ const COVERS = {
   "bingo-christmas": bingoXmasN,
   "scramble-christmas": scrambleXmasN,
   "hopsketch-christmas": hopsketchXmasN,
+  "xmasquiz-emoji": xmasEmojiN,
+  "xmasquiz-movies": xmasMoviesN,
+  "xmasquiz-riddles": xmasRiddlesN,
+  "bingo-caller": bingoCallerN,
   rivercrossing,
   ...(window.COUPLE_COVERS || {}),
 };
