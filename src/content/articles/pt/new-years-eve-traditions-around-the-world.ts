@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   "source": "new-years-eve-traditions-around-the-world",
   "slug": "simpatias-e-tradicoes-de-ano-novo",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "Simpatias e tradições de Ano-Novo pelo mundo: 18 países",
   "seoTitle": "Simpatias e tradições de Ano-Novo (18 países) | GameLake",
   "description": "Simpatias e tradições de Réveillon em 18 países: branco e sete ondas no Brasil, 12 uvas na Espanha, mala vazia na Colômbia, 108 sinos no Japão e mais.",
@@ -65,7 +65,7 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "**Desafio das 12 uvas.** Dê 12 uvas a cada um e ponha o último minuto de [Fogos de Artifício](/pt/jogos/fogos-de-artificio/) na TV: uma uva em cada um dos últimos 12 segundos.",
+            "**Desafio das 12 uvas.** Dê 12 uvas a cada um, contem juntos em voz alta os últimos 12 segundos antes da meia-noite e comam uma uva em cada um.",
             "**Mímica ou desenho de tradições.** Faça a mímica ou desenhe uma tradição desta página (pular sete ondas, a mala vazia) para os outros adivinharem, ou jogue [Desenhe e Adivinhe](/pt/jogos/desenhe-e-adivinhe/).",
             "**Noite de tombala.** Faça como as famílias turcas e jogue o [bingo de Ano-Novo](/pt/jogos/bingo-de-ano-novo/) antes da meia-noite.",
             "**Quiz de tradições.** Use as nossas [perguntas de Ano-Novo](/pt/guias/perguntas-de-ano-novo/); a primeira rodada é sobre tradições pelo mundo."

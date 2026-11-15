@@ -36,7 +36,7 @@ export const OCCASIONS: Occasion[] = [
     id: "newyear",
     emoji: "🎆",
     name: per((l) => newYearWords[l].nav),
-    ids: () => ["fireworks", ...NEW_YEAR_IDS],
+    ids: () => ["xmasquiz-newyear", ...NEW_YEAR_IDS],
     window: ["12-26", "01-07"],
     hub: newYearPath,
   },

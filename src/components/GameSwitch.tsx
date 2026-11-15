@@ -42,7 +42,6 @@ const SpaceRocks = dynamic(() => import("@/games/spacerocks/SpaceRocks").then((m
 const MiniGolf = dynamic(() => import("@/games/minigolf/MiniGolf").then((m) => m.MiniGolf));
 const BrickBreaker = dynamic(() => import("@/games/brickbreaker/BrickBreaker").then((m) => m.BrickBreaker));
 const Pinball = dynamic(() => import("@/games/pinball/Pinball").then((m) => m.Pinball));
-const Fireworks = dynamic(() => import("@/games/fireworks/Fireworks").then((m) => m.Fireworks));
 const WhackAMole = dynamic(() => import("@/games/whackamole/WhackAMole").then((m) => m.WhackAMole));
 const AirHockey = dynamic(() => import("@/games/airhockey/AirHockey").then((m) => m.AirHockey));
 const DinoRun = dynamic(() => import("@/games/dinorun/DinoRun").then((m) => m.DinoRun));
@@ -141,8 +140,6 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <Ludo locale={locale} />
       ) : id === "crossword" ? (
         <Crossword locale={locale} xmas={v === "crossword-christmas"} />
-      ) : id === "fireworks" ? (
-        <Fireworks locale={locale} />
       ) : id === "whackamole" ? (
         <WhackAMole locale={locale} />
       ) : id === "wordguess" ? (
@@ -204,7 +201,7 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
       ) : id === "bingo" ? (
         <Bingo locale={locale} xmas={v === "bingo-christmas"} ny={v === "bingo-newyear"} startCaller={v === "bingo-caller"} />
       ) : id === "xmasquiz" ? (
-        <XmasQuiz locale={locale} pack={v === "xmasquiz-movies" ? "movies" : v === "xmasquiz-riddles" ? "riddles" : v === "xmasquiz-emoji" ? "emoji" : undefined} />
+        <XmasQuiz locale={locale} pack={v === "xmasquiz-movies" ? "movies" : v === "xmasquiz-riddles" ? "riddles" : v === "xmasquiz-emoji" ? "emoji" : v === "xmasquiz-newyear" ? "newyear" : undefined} />
       ) : id === "shutthebox" ? (
         <ShutTheBox locale={locale} />
       ) : id === "pyramid" ? (

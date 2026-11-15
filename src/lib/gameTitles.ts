@@ -678,40 +678,6 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Darmowy minigolf 3D: cztery pola po 9 dołków z labiryntami z żywopłotu, neonem, kanionami i śnieżnymi wzgórzami. Wyzwanie dnia i imprezy online do 8 osób.",
     },
   },
-  fireworks: {
-    en: {
-      title: "Fireworks Game: New Year Countdown to Midnight",
-      description: "Free fireworks game online: launch rockets, chain bursts and count down to midnight with a New Year finale. Play on phone or PC, no download.",
-    },
-    es: {
-      title: "Fuegos artificiales: cuenta regresiva Año Nuevo",
-      description: "Juego de fuegos artificiales gratis: lanza cohetes, encadena explosiones y haz la cuenta regresiva para Año Nuevo con un gran final. Sin descargas.",
-    },
-    pt: {
-      title: "Fogos de artifício: contagem para o Ano-Novo",
-      description: "Jogo de fogos de artifício grátis: lance foguetes, encadeie estouros e faça a contagem regressiva para o Ano-Novo com um grand finale. Sem download.",
-    },
-    tr: {
-      title: "Havai Fişek Oyunu: Yılbaşı Geri Sayım",
-      description: "Ücretsiz havai fişek oyunu: roket at, patlamaları zincirle ve büyük finalle yılbaşı gece yarısına geri say. Telefonda ve bilgisayarda, indirme yok.",
-    },
-    fr: {
-      title: "Feux d'artifice : compte à rebours du Nouvel An",
-      description: "Jeu de feux d'artifice gratuit : lancez des fusées, enchaînez les éclats et faites le compte à rebours jusqu'à minuit avec un bouquet final.",
-    },
-    de: {
-      title: "Feuerwerk-Spiel: Silvester-Countdown",
-      description: "Kostenloses Feuerwerk-Spiel: Raketen starten, Explosionen verketten und mit großem Finale bis Mitternacht herunterzählen. Am Handy und PC, ohne Download.",
-    },
-    it: {
-      title: "Fuochi d'artificio: conto alla rovescia Capodanno",
-      description: "Gioco di fuochi d'artificio gratis: lancia razzi, concatena esplosioni e fai il conto alla rovescia fino a mezzanotte con il gran finale. Senza download.",
-    },
-    pl: {
-      title: "Fajerwerki: gra i odliczanie do Nowego Roku",
-      description: "Darmowa gra z fajerwerkami: odpalaj rakiety, łącz wybuchy i odliczaj do sylwestrowej północy z wielkim finałem. Na telefonie i komputerze.",
-    },
-  },
   whackamole: {
     en: {
       title: "Whack-a-Mole Game: Play Free Online",

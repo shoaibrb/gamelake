@@ -3,13 +3,13 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   "source": "new-years-eve-party-games",
   "slug": "juegos-para-ano-nuevo",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "Juegos para Año Nuevo: 15 ideas para la familia y adultos",
   "seoTitle": "Juegos para Año Nuevo en familia (15 ideas) | GameLake",
-  "description": "15 juegos para Año Nuevo y Nochevieja para adultos, familia y niños: bingo de Año Nuevo, carrera de fuegos artificiales a medianoche, trivia y mímica.",
+  "description": "15 juegos para Año Nuevo y Nochevieja para adultos, familia y niños: bingo de Año Nuevo, un quiz de Año Nuevo en la tele, esto o aquello y mímica.",
   "published": "2026-11-16",
   "updated": "2026-11-16",
-  "answer": "Los mejores **juegos para Año Nuevo** llenan las horas antes de la medianoche y terminan a lo grande con la cuenta regresiva. Aquí tienes **15 ideas** para **adultos, familia y niños**: **bingo de Año Nuevo**, **preguntas de Año Nuevo**, una **carrera de fuegos artificiales a medianoche** en el móvil de cada uno, mímica de propósitos y juegos tranquilos para después de las doce. Varios se juegan **online**, así que los amigos que están lejos pueden unirse desde su teléfono. Todo lo que tenemos para esa noche está en nuestra página de [juegos de Año Nuevo](/es/juegos-de-ano-nuevo/).",
+  "answer": "Los mejores **juegos para Año Nuevo** llenan las horas antes de la medianoche, para que todos estén juntos cuando empiece la cuenta regresiva. Aquí tienes **15 ideas** para **adultos, familia y niños**: **bingo de Año Nuevo**, un **quiz de Año Nuevo** en la tele, un juego de dibujo, mímica de propósitos y juegos tranquilos para después de las doce. Varios se juegan **online**, así que los amigos que están lejos pueden unirse desde su teléfono. Todo lo que tenemos para esa noche está en nuestra página de [juegos de Año Nuevo](/es/juegos-de-ano-nuevo/).",
   "sections": [
     {
       "heading": "Juegos para la cuenta regresiva",
@@ -17,9 +17,9 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "**Carrera de fuegos a medianoche.** Todos abren [Fuegos artificiales](/es/juegos/fuegos-artificiales/) en el modo Medianoche: el espectáculo sigue el reloj real, así que los últimos diez segundos caen justo en la cuenta regresiva. Quien tenga más puntos a las doce elige la primera canción del año.",
+            "**Quiz de Año Nuevo en la tele.** Pon el [quiz de Año Nuevo](/es/juegos/quiz-de-ano-nuevo/) en la pantalla más grande y jugad por equipos, o que cada uno se una online desde su móvil (hasta 8). ¿Prefieres leer en voz alta? Nuestras [preguntas de Año Nuevo](/es/guias/preguntas-de-ano-nuevo/) traen las respuestas.",
             "**Bingo de Año Nuevo.** Imprime cartones, canta los números y da un premio pequeño por línea y por bingo. El [bingo de Año Nuevo](/es/juegos/bingo-de-ano-nuevo/) canta las bolas en voz alta, imprime cartones y se juega online hasta con 8.",
-            "**Trivia de Año Nuevo.** Equipos que responden sobre tradiciones, el calendario y los fuegos artificiales. Nuestras [preguntas de Año Nuevo](/es/guias/preguntas-de-ano-nuevo/) traen las respuestas, listas para leer en voz alta.",
+            "**El año en fotos.** Cada uno elige tres fotos de su año. Enséñalas de una en una y los demás adivinan el mes; quien más se acerque gana un punto.",
             "**Dibuja el año.** Una persona dibuja un momento del año que termina y los demás adivinan. [Adivina el dibujo](/es/juegos/adivina-el-dibujo/) lo organiza con temporizador hasta para 8 jugadores, cada uno en su teléfono.",
             "**Mímica de propósitos.** Escribe propósitos en papelitos (aprender guitarra, correr un maratón, dejar de posponer la alarma) y represéntalos sin hablar."
           ]
@@ -70,15 +70,15 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "¿Qué juegos de Nochevieja hay para adultos?",
-      "El bingo de Año Nuevo con premios de verdad, una trivia de Año Nuevo, dos verdades y un propósito y las preguntas de esto o aquello funcionan muy bien, y una carrera de fuegos a medianoche convierte la propia cuenta regresiva en un juego."
+      "El bingo de Año Nuevo con premios de verdad, un quiz de Año Nuevo por equipos, dos verdades y un propósito y las preguntas de esto o aquello funcionan muy bien."
     ],
     [
       "¿Qué juegos de fin de año puede jugar toda la familia?",
       "El bingo, dibujar y adivinar y una sopa de letras van bien con edades mezcladas: niños y abuelos pueden ir en el mismo equipo, y la cuenta regresiva con globos entretiene a los peques hasta la hora de dormir."
     ],
     [
-      "¿Cómo se juega a medianoche en Año Nuevo?",
-      "Abre Fuegos artificiales en el modo Medianoche unos minutos antes de las doce: el espectáculo sigue tu reloj, los últimos diez segundos son un gran final y la pantalla final dice Feliz Año Nuevo."
+      "¿A qué jugar justo antes de las doce?",
+      "A una ronda de quiz: empieza media hora antes, lee los puntos justo antes de medianoche y luego dejad los móviles y haced la cuenta regresiva juntos en voz alta."
     ],
     [
       "¿Se pueden jugar juegos de Año Nuevo online con amigos lejos?",

@@ -2,13 +2,13 @@ import type { Article } from "../types";
 
 const article: Article = {
   "slug": "new-years-eve-party-games",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "New Year's Eve Party Games: 15 Ideas for Family and Adults",
   "seoTitle": "New Year's Eve Party Games (15 Ideas) | GameLake",
-  "description": "15 New Year's Eve party games for adults, family and kids: NYE bingo, a midnight fireworks race, New Year trivia, resolution charades and more.",
+  "description": "15 New Year's Eve party games for adults, family and kids: NYE bingo, a New Year's Eve quiz on the TV, this or that, resolution charades and more.",
   "published": "2026-11-16",
   "updated": "2026-11-16",
-  "answer": "The best **New Year's Eve party games** fill the hours before midnight and end with a bang at the countdown. Here are **15 ideas** for **adults, family and kids**: **NYE bingo**, **New Year trivia**, a **midnight fireworks race** on everyone's phones, resolution charades and calm games for after midnight. Several play **online**, so friends far away can join from their own phones. Everything we have for the night is on our [New Year's Eve games](/new-years-eve-games/) page.",
+  "answer": "The best **New Year's Eve party games** fill the hours before midnight, so everyone is together when the countdown starts. Here are **15 ideas** for **adults, family and kids**: **NYE bingo**, a **New Year's Eve quiz** on the TV, a drawing game, resolution charades and calm games for after midnight. Several play **online**, so friends far away can join from their own phones. Everything we have for the night is on our [New Year's Eve games](/new-years-eve-games/) page.",
   "sections": [
     {
       "heading": "Games for the countdown",
@@ -16,9 +16,9 @@ const article: Article = {
         {
           "type": "ol",
           "items": [
-            "**Midnight fireworks race.** Everyone opens [Fireworks Countdown](/games/fireworks-countdown/) in Midnight mode: the show follows the real clock, so the last ten seconds land on the actual countdown. Highest score at midnight picks the first song of the year.",
+            "**New Year's Eve quiz on the TV.** Put the [New Year's Eve Quiz](/games/new-years-eve-quiz/) on the biggest screen and play in teams, or let everyone join online from their own phone (up to 8). Prefer reading aloud? Our [New Year trivia questions](/guides/new-year-trivia-questions/) come with answers.",
             "**New Year's Eve bingo.** Print cards, call the numbers and give a small prize for a line and a full card. [New Year's Eve Bingo](/games/new-years-eve-bingo/) calls the balls aloud, prints cards and plays online with up to 8.",
-            "**New Year trivia.** Teams answer questions on traditions, the calendar and fireworks. Our [New Year trivia questions](/guides/new-year-trivia-questions/) come with answers, ready to read aloud.",
+            "**Year in photos.** Everyone picks three photos from their year. Show them one at a time and the others guess the month; the closest guess wins a point.",
             "**Draw the year.** One person draws a moment from the past year, everyone else guesses. [Guess the Drawing](/games/guess-the-drawing/) runs it with a timer for up to 8 players on their own phones.",
             "**Resolution charades.** Write resolutions on slips of paper (learn the guitar, run a marathon, stop hitting snooze) and act them out without speaking."
           ]
@@ -69,15 +69,15 @@ const article: Article = {
   "faq": [
     [
       "What are good New Year's Eve games for adults?",
-      "NYE bingo with real prizes, a New Year trivia quiz, two truths and a resolution and this or that questions all work well for grown-ups, and a midnight fireworks race makes the countdown itself a game."
+      "NYE bingo with real prizes, a New Year's Eve quiz played in teams, two truths and a resolution and this or that questions all work well for grown-ups."
     ],
     [
       "What New Year's Eve games can the whole family play?",
       "Bingo, draw-and-guess and a word search suit mixed ages: kids and grandparents can play on the same team, and a balloon countdown keeps little ones busy until bedtime."
     ],
     [
-      "How do you play a game at midnight on New Year's Eve?",
-      "Open Fireworks Countdown in Midnight mode a few minutes before twelve: the show follows your clock, the last ten seconds are a big finale and the end card says Happy New Year."
+      "What is a good game to play right before midnight?",
+      "A quiz round: start it about half an hour before twelve, read the scores out just before midnight, then put the phones down and count down together out loud."
     ],
     [
       "Can we play New Year's Eve games online with friends far away?",

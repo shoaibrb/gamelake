@@ -49,7 +49,8 @@ export type VariantId =
   | "jigsaw-christmas"
   | "crossword-christmas"
   | "wordsearch-newyear"
-  | "bingo-newyear";
+  | "bingo-newyear"
+  | "xmasquiz-newyear";
 
 export type Variant = {
   id: VariantId;
@@ -2578,13 +2579,81 @@ export const variants: Variant[] = [
         "description": "Darmowe bingo sylwestrowe: graj online ze znajomymi albo losuj na imprezie z kartami do druku. 75 lub 90 kul, losowanie na telewizor, bez rejestracji."
       }
     }
+  },
+  {
+    "id": "xmasquiz-newyear",
+    "parent": "xmasquiz",
+    "name": {
+      "en": "New Year's Eve Quiz",
+      "es": "Quiz de Año Nuevo",
+      "pt": "Quiz de Ano-Novo",
+      "tr": "Yeni Yıl Bilgi Yarışması",
+      "fr": "Quiz du Nouvel An",
+      "de": "Silvester-Quiz",
+      "it": "Quiz di Capodanno",
+      "pl": "Quiz sylwestrowy"
+    },
+    "slug": {
+      "en": "new-years-eve-quiz",
+      "es": "quiz-de-ano-nuevo",
+      "pt": "quiz-de-ano-novo",
+      "tr": "yeni-yil-bilgi-yarismasi",
+      "fr": "quiz-du-nouvel-an",
+      "de": "silvester-quiz",
+      "it": "quiz-di-capodanno",
+      "pl": "quiz-sylwestrowy"
+    },
+    "blurb": {
+      "en": "40 questions on New Year traditions, luck and fireworks: play as a party on the TV or with up to 8 friends online.",
+      "es": "40 preguntas sobre tradiciones, suerte y fuegos de Año Nuevo: en la tele con toda la fiesta u online hasta con 8 amigos.",
+      "pt": "40 perguntas sobre tradições, sorte e fogos de Ano-Novo: na TV com a festa toda ou online com até 8 amigos.",
+      "tr": "Yeni yıl gelenekleri, şans ve havai fişekler üzerine 40 soru: televizyonda bütün partiyle ya da 8 arkadaşla çevrimiçi.",
+      "fr": "40 questions sur les traditions, la chance et les feux du Nouvel An : sur la télé en soirée ou en ligne jusqu'à 8 amis.",
+      "de": "40 Fragen zu Silvesterbräuchen, Glück und Feuerwerk: mit der ganzen Party am Fernseher oder online mit bis zu 8 Freunden.",
+      "it": "40 domande su tradizioni, fortuna e fuochi di Capodanno: in TV con tutta la festa o online con fino a 8 amici.",
+      "pl": "40 pytań o tradycje, szczęście i fajerwerki: na telewizorze z całą imprezą albo online z maksymalnie 8 znajomymi."
+    },
+    "seo": {
+      "en": {
+        "title": "New Year's Eve Quiz: Free Trivia Game",
+        "description": "Free New Year's Eve quiz: 40 trivia questions on traditions, luck and fireworks. Play solo, pass the phone at the party or online with up to 8 friends."
+      },
+      "es": {
+        "title": "Quiz de Año Nuevo: preguntas gratis online",
+        "description": "Quiz de Año Nuevo gratis: 40 preguntas sobre tradiciones, suerte y fuegos artificiales. Solo, pasando el móvil en la fiesta u online hasta con 8."
+      },
+      "pt": {
+        "title": "Quiz de Ano-Novo: perguntas grátis online",
+        "description": "Quiz de Ano-Novo grátis: 40 perguntas sobre tradições, simpatias e fogos de artifício. Sozinho, passando o celular na festa ou online com até 8."
+      },
+      "tr": {
+        "title": "Yeni Yıl Bilgi Yarışması: ücretsiz oyna",
+        "description": "Ücretsiz yeni yıl bilgi yarışması: gelenekler, şans ve havai fişekler üzerine 40 soru. Tek başına, partide telefonla ya da 8 kişiyle çevrimiçi."
+      },
+      "fr": {
+        "title": "Quiz du Nouvel An : questions gratuites",
+        "description": "Quiz du Nouvel An gratuit : 40 questions sur les traditions, la chance et les feux d'artifice. En solo, au réveillon ou en ligne jusqu'à 8 amis."
+      },
+      "de": {
+        "title": "Silvester-Quiz: kostenlos online spielen",
+        "description": "Kostenloses Silvester-Quiz: 40 Fragen zu Bräuchen, Glücksbringern und Feuerwerk. Allein, reihum auf der Party oder online mit bis zu 8 Freunden."
+      },
+      "it": {
+        "title": "Quiz di Capodanno: domande gratis online",
+        "description": "Quiz di Capodanno gratis: 40 domande su tradizioni, portafortuna e fuochi d'artificio. Da solo, al veglione col telefono o online fino a 8 amici."
+      },
+      "pl": {
+        "title": "Quiz sylwestrowy: darmowe pytania online",
+        "description": "Darmowy quiz sylwestrowy: 40 pytań o tradycje, przesądy i fajerwerki. Solo, z telefonem podawanym na imprezie albo online z maksymalnie 8 osobami."
+      }
+    }
   }
 ];
 
 const byId = new Map(variants.map((v) => [v.id, v]));
 
 /** Variation pages with their own cover (/covers/<variant id>.webp, drawn in scripts/covers). */
-const variantCovers = new Set<string>(["wordsearch-christmas", "bingo-christmas", "scramble-christmas", "hopsketch-christmas", "xmasquiz-emoji", "xmasquiz-movies", "xmasquiz-riddles", "bingo-caller", "solitaire-christmas", "mahjong-christmas", "jigsaw-christmas", "crossword-christmas", "wordsearch-newyear", "bingo-newyear"]);
+const variantCovers = new Set<string>(["wordsearch-christmas", "bingo-christmas", "scramble-christmas", "hopsketch-christmas", "xmasquiz-emoji", "xmasquiz-movies", "xmasquiz-riddles", "bingo-caller", "solitaire-christmas", "mahjong-christmas", "jigsaw-christmas", "crossword-christmas", "wordsearch-newyear", "bingo-newyear", "xmasquiz-newyear"]);
 export const variantCoverUrl = (v?: Variant) => (v && variantCovers.has(v.id) ? `/covers/${v.id}.webp` : null);
 
 export function variantById(id: string): Variant | undefined {

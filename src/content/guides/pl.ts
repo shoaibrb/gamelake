@@ -984,31 +984,6 @@ const pl: GuideSet = {
         ["Czy mogę zagrać we flippera online z kimś innym?", "Tak. Wybierz Wyścig, żeby zagrać 3-minutowy wyścig na punkty: oboje dostajecie ten sam stół i to samo szczęście, a wygrywa wyższy wynik, gdy skończy się czas. Wyślij link, żeby zagrać ze znajomym."],
       ],
     },
-    fireworks: {
-      intro:
-        "Fajerwerki to darmowa gra: dotykaj nocnego nieba nad miastem, żeby odpalać rakiety, niech wybuchają na świecących kręgach poprzednich, a zbudujesz łańcuchy, i oszczędzaj Petardę na niebo pełne kręgów. Każdy pokaz kończy się 10-sekundowym odliczaniem, a tryb Północ odlicza do sylwestrowej północy w twojej strefie czasowej, więc grasz aż do Nowego Roku. Bez pobierania, na telefonie lub komputerze.",
-      howTo: [
-        "Dotknij (albo kliknij) dowolne miejsce nieba. Z dachów startuje rakieta i wybucha tam, gdzie dotknąłeś.",
-        "Każdy wybuch zostawia świecący krąg, który rośnie i gaśnie. Niech następna rakieta wybuchnie na brzegu kręgu, póki świeci, a zrobisz łańcuch: każde ogniwo daje więcej, aż do ×10.",
-        "Wybuch poza wszystkimi kręgami daje mało punktów i zaczyna nowy łańcuch. W powietrzu mogą być naraz trzy rakiety.",
-        "Łańcuchy ładują Petardę. Gdy jest pełna, naciśnij Petarda (albo Spację): ogromna złota bomba łączy naraz wszystkie świecące kręgi.",
-        "Ostatnie 10 sekund to finał: wielkie odliczanie na niebie, każda rakieta jest złota i daje podwójne punkty. Łatwy, Średni i Trudny trwają minutę; Północ odlicza 31 grudnia do prawdziwego Nowego Roku (przez resztę roku to minuta próbna).",
-      ],
-      tips: [
-        "Celuj trochę poza krąg, nie w niego: rakieta leci pół sekundy, a krąg dalej rośnie.",
-        "Trzymaj jeden łańcuch zamiast stukać wszędzie. Łańcuch 10 sprawia, że każdy wybuch jest wart dziesięć razy więcej.",
-        "Odpal Petardę, gdy niebo jest pełne świeżych kręgów: punktuje za każdy krąg, który połknie.",
-        "Zostaw kręgi na finał: łańcuchy w ostatnich 10 sekundach liczą się podwójnie.",
-        "Utknąłeś? Włącz Naucz mnie: Hops rysuje zielony krąg tam, gdzie będzie brzeg najlepszego celu, gdy doleci twoja rakieta. Gry z pomocą to trening.",
-      ],
-      faq: [
-        ["Jak grać w Fajerwerki?", "Dotykaj nieba, żeby odpalać rakiety. Każdy wybuch zostawia krąg; gdy następna rakieta wybuchnie na jego świecącym brzegu, powstaje łańcuch wart więcej punktów. Łańcuchy ładują Petardę, a każdy pokaz kończy się 10-sekundowym odliczaniem."],
-        ["Czy jest odliczanie do Nowego Roku?", "Tak. Wybierz Północ w sylwestra: gra trwa do północy w twojej strefie czasowej, a ostatnie 10 sekund odlicza wielkimi cyframi. W inne dni to minutowe odliczanie próbne."],
-        ["Mogę puścić to na telewizorze na imprezie?", "Tak. Otwórz na pełnym ekranie na laptopie podłączonym do telewizora albo przesyłaj ekran telefonu: cyfry finału widać z drugiego końca pokoju."],
-        ["Czy gra jest darmowa?", "Tak. Jest darmowa w przeglądarce na telefonie, tablecie i komputerze, bez pobierania i bez konta."],
-        ["Czym różnią się Łatwy, Średni i Trudny?", "Kręgami: na Łatwym trwają dłużej, rosną bardziej i mają szerszy brzeg. Na Trudnym gasną szybciej, a brzeg jest wąski, więc łańcuchy wymagają wyczucia."],
-      ],
-    },
     whackamole: {
       intro:
         "Zagraj w Uderz kreta online za darmo: to klasyczna gra, w której stukasz w krety, tym razem na słonecznym brzegu jeziora. Krety wyskakują z błotnistych norek, a ty walisz je miękkim zabawkowym młotkiem, zanim znowu się schowają. Złote krety dają więcej punktów, śpiący żółw je odbiera, a każda runda trwa 60 sekund. Graj za darmo na telefonie lub komputerze, spróbuj rundy dnia albo ścigaj się ze znajomym online.",

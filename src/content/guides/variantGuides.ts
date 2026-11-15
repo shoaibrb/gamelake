@@ -8,6 +8,25 @@ import type { Guide } from "./types";
  */
 export const variantGuides: Record<Locale, Record<string, Guide>> = {
   en: {
+    "xmasquiz-newyear": {
+      intro:
+        "A free New Year's Eve quiz for the party: 40 trivia questions on how the world sees in the new year (12 grapes in Spain, 108 bells in Japan, smashed plates in Denmark), where the calendar comes from, lucky food and the chemistry of fireworks. Put it on the TV and play as teams, pass one phone round the room, or send a link so up to 8 friends answer on their own phones. A small clock on the start card counts down to your own midnight.",
+      howTo: [
+        "Tap one of the four answers before the time bar runs out: right answers score 100, plus up to 100 for speed.",
+        "After each question you see the right answer with a fun fact about the tradition.",
+        "Play solo, pass one phone round the room in Party mode, or choose Online for up to 8 people answering at once on their own phones.",
+      ],
+      tips: [
+        "Put it on the biggest screen and play in teams: one person taps the answer the team agrees on.",
+        "Start about half an hour before midnight: a 20-question round ends just in time for the countdown.",
+        "Online, everyone gets the same question at once and the first right answers score a bonus.",
+      ],
+      faq: [
+        ["Is the New Year's Eve quiz free?", "Yes. It's free in your browser on phone, tablet, computer or TV, with no download and no account."],
+        ["Can we play with friends who aren't at the party?", "Yes. Choose Online and send the link: up to 8 people answer the same questions at the same time, each in their own language."],
+        ["Where can I read the questions and answers?", "Our New Year trivia guide has all 40 with answers, ready to read aloud."],
+      ],
+    },
     "bingo-newyear": {
       intro:
         "New Year's Eve bingo, free: play online with friends who can't be there, or run the party game at home with the caller on the TV and printable bingo cards. Gold balls and midnight-blue cards, 75 or 90 balls, and up to 8 players online.",
@@ -404,6 +423,25 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   es: {
+    "xmasquiz-newyear": {
+      intro:
+        "Un quiz de Año Nuevo gratis para la fiesta: 40 preguntas sobre cómo recibe el mundo el año (12 uvas en España, 108 campanadas en Japón, platos rotos en Dinamarca), de dónde viene el calendario, la comida de la suerte y la química de los fuegos artificiales. Ponlo en la tele y jugad por equipos, pasad un móvil o envía un enlace para que hasta 8 amigos respondan desde su teléfono. Un pequeño reloj cuenta los minutos hasta tu medianoche.",
+      howTo: [
+        "Toca una de las cuatro respuestas antes de que se acabe la barra: cada acierto vale 100, más hasta 100 por rapidez.",
+        "Después de cada pregunta ves la respuesta correcta con un dato curioso.",
+        "Juega solo, pasa el móvil en el modo Fiesta o elige Online para que hasta 8 personas respondan a la vez desde su teléfono.",
+      ],
+      tips: [
+        "Ponlo en la pantalla más grande y jugad por equipos: una persona toca la respuesta que decida el equipo.",
+        "Empieza media hora antes de las doce: una ronda de 20 preguntas termina justo para las campanadas.",
+        "Online, todos reciben la misma pregunta a la vez y los primeros aciertos suman un extra.",
+      ],
+      faq: [
+        ["¿El quiz de Año Nuevo es gratis?", "Sí. Es gratis en el navegador del móvil, la tablet, el ordenador o la tele, sin descargas ni cuenta."],
+        ["¿Podemos jugar con amigos que no están en la fiesta?", "Sí. Elige Online y envía el enlace: hasta 8 personas responden a la vez, cada una en su idioma."],
+        ["¿Dónde leo las preguntas con respuestas?", "Nuestra guía de preguntas de Año Nuevo tiene las 40 con respuestas, listas para leer en voz alta."],
+      ],
+    },
     "bingo-newyear": {
       intro:
         "Bingo de Año Nuevo gratis: juega online con quien no puede venir o monta el juego en casa con el cantor en la tele y cartones para imprimir. Bolas doradas y cartones azul medianoche, 90 o 75 bolas y hasta 8 jugadores online.",
@@ -800,6 +838,25 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   pt: {
+    "xmasquiz-newyear": {
+      intro:
+        "Um quiz de Ano-Novo grátis para a festa: 40 perguntas sobre como o mundo recebe o ano (sete ondas no Brasil, 12 uvas na Espanha, 108 sinos no Japão), de onde vem o calendário, as comidas da sorte e a química dos fogos. Coloque na TV e joguem em times, passem um celular ou mande um link para até 8 amigos responderem do próprio celular. Um pequeno relógio conta o tempo até a sua meia-noite.",
+      howTo: [
+        "Toque numa das quatro respostas antes que a barra acabe: cada acerto vale 100, mais até 100 pela rapidez.",
+        "Depois de cada pergunta você vê a resposta certa com uma curiosidade.",
+        "Jogue sozinho, passe o celular no modo Festa ou escolha Online para até 8 pessoas responderem ao mesmo tempo, cada uma no seu celular.",
+      ],
+      tips: [
+        "Coloque na maior tela e joguem em times: uma pessoa toca na resposta que o time escolher.",
+        "Comece meia hora antes da meia-noite: uma rodada de 20 perguntas termina bem na hora da contagem.",
+        "Online, todos recebem a mesma pergunta ao mesmo tempo e os primeiros acertos ganham bônus.",
+      ],
+      faq: [
+        ["O quiz de Ano-Novo é grátis?", "Sim. É grátis no navegador do celular, tablet, computador ou TV, sem download e sem conta."],
+        ["Dá para jogar com amigos que não estão na festa?", "Sim. Escolha Online e mande o link: até 8 pessoas respondem ao mesmo tempo, cada uma no seu idioma."],
+        ["Onde leio as perguntas e respostas?", "Nosso guia de perguntas de Ano-Novo tem as 40 com respostas, prontas para ler em voz alta."],
+      ],
+    },
     "bingo-newyear": {
       intro:
         "Bingo de Ano-Novo grátis: jogue online com quem não pode vir ou faça a brincadeira em casa com o sorteador na TV e cartelas para imprimir. Bolas douradas e cartelas azul-meia-noite, 75 ou 90 bolas e até 8 jogadores online.",
@@ -1196,6 +1253,25 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   tr: {
+    "xmasquiz-newyear": {
+      intro:
+        "Parti için ücretsiz yeni yıl bilgi yarışması: dünyanın yeni yılı nasıl karşıladığı (İspanya'da 12 üzüm, Japonya'da 108 çan, Türkiye'de tombala), takvimin nereden geldiği, şans getiren yemekler ve havai fişeklerin kimyası üzerine 40 soru. Televizyona aç ve takım olarak oynayın, telefonu elden ele dolaştırın ya da bir bağlantı gönder, 8 kişiye kadar herkes kendi telefonundan cevaplasın. Küçük bir saat gece yarısına kalan süreyi sayar.",
+      howTo: [
+        "Süre çubuğu bitmeden dört cevaptan birine dokun: her doğru 100 puan, hız için 100'e kadar ek puan.",
+        "Her sorudan sonra doğru cevabı ve ilginç bir bilgiyi görürsün.",
+        "Tek başına oyna, Parti modunda telefonu elden ele dolaştır ya da Çevrimiçi'yi seç: 8 kişiye kadar herkes kendi telefonundan aynı anda cevaplar.",
+      ],
+      tips: [
+        "En büyük ekrana aç ve takım olarak oynayın: takımın seçtiği cevaba bir kişi dokunsun.",
+        "Gece yarısından yarım saat önce başla: 20 soruluk bir tur geri sayıma tam yetişir.",
+        "Çevrimiçi oyunda herkes aynı soruyu aynı anda alır, ilk doğru cevaplar ek puan kazanır.",
+      ],
+      faq: [
+        ["Yeni yıl bilgi yarışması ücretsiz mi?", "Evet. Telefon, tablet, bilgisayar ya da televizyonda tarayıcıda ücretsiz; indirme ya da hesap yok."],
+        ["Partide olmayan arkadaşlarla oynayabilir miyiz?", "Evet. Çevrimiçi'yi seç ve bağlantıyı gönder: 8 kişiye kadar herkes aynı soruları aynı anda, kendi dilinde cevaplar."],
+        ["Soruları ve cevapları nerede okuyabilirim?", "Yılbaşı bilgi yarışması rehberimizde 40 sorunun hepsi cevaplarıyla birlikte var."],
+      ],
+    },
     "bingo-newyear": {
       intro:
         "Ücretsiz yeni yıl tombalası: gelemeyen arkadaşlarla çevrimiçi oyna ya da evde çekilişi televizyona yansıtıp yazdırılabilir kartlarla oyna. Altın toplar ve gece mavisi kartlar, 90 top ve çevrimiçi 8 oyuncuya kadar.",
@@ -1592,6 +1668,25 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   fr: {
+    "xmasquiz-newyear": {
+      intro:
+        "Un quiz du Nouvel An gratuit pour la soirée : 40 questions sur la façon dont le monde fête la nouvelle année (12 raisins en Espagne, 108 coups de cloche au Japon, assiettes cassées au Danemark), l'origine du calendrier, les porte-bonheur à table et la chimie des feux d'artifice. Mettez-le sur la télé et jouez en équipes, passez un téléphone, ou envoyez un lien pour que jusqu'à 8 amis répondent sur leur téléphone. Une petite horloge compte le temps jusqu'à votre minuit.",
+      howTo: [
+        "Touchez une des quatre réponses avant la fin de la barre : chaque bonne réponse vaut 100, plus jusqu'à 100 pour la rapidité.",
+        "Après chaque question, la bonne réponse s'affiche avec une anecdote.",
+        "Jouez en solo, passez le téléphone en mode Fête, ou choisissez En ligne pour que jusqu'à 8 personnes répondent en même temps sur leur téléphone.",
+      ],
+      tips: [
+        "Affichez-le sur le plus grand écran et jouez en équipes : une personne touche la réponse choisie par l'équipe.",
+        "Commencez une demi-heure avant minuit : une manche de 20 questions finit pile pour le compte à rebours.",
+        "En ligne, tout le monde reçoit la même question en même temps, et les premières bonnes réponses rapportent un bonus.",
+      ],
+      faq: [
+        ["Le quiz du Nouvel An est-il gratuit ?", "Oui. Gratuit dans le navigateur, sur mobile, tablette, ordinateur ou télé, sans téléchargement ni compte."],
+        ["Peut-on jouer avec des amis qui ne sont pas là ?", "Oui. Choisissez En ligne et envoyez le lien : jusqu'à 8 personnes répondent en même temps, chacune dans sa langue."],
+        ["Où lire les questions et les réponses ?", "Notre guide du quiz du Nouvel An a les 40 questions avec réponses, prêtes à lire à voix haute."],
+      ],
+    },
     "bingo-newyear": {
       intro:
         "Loto du Nouvel An gratuit : jouez en ligne avec ceux qui ne peuvent pas venir, ou organisez le tirage au réveillon avec l'annonce sur la télé et des cartons à imprimer. Boules dorées et cartons bleu nuit, 90 ou 75 boules et jusqu'à 8 joueurs en ligne.",
@@ -1993,6 +2088,25 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   de: {
+    "xmasquiz-newyear": {
+      intro:
+        "Ein kostenloses Silvester-Quiz für die Party: 40 Fragen dazu, wie die Welt das neue Jahr begrüßt (12 Trauben in Spanien, 108 Glockenschläge in Japan, Dinner for One bei uns), woher der Kalender kommt, Glücksessen und die Chemie des Feuerwerks. Leg es auf den Fernseher und spielt in Teams, reicht ein Handy herum oder schick einen Link, damit bis zu 8 Freunde am eigenen Handy antworten. Eine kleine Uhr zählt bis zu deiner Mitternacht.",
+      howTo: [
+        "Tippe eine der vier Antworten an, bevor der Zeitbalken leer ist: Jede richtige gibt 100 Punkte, plus bis zu 100 fürs Tempo.",
+        "Nach jeder Frage siehst du die richtige Antwort mit einem Fun Fact.",
+        "Spiel allein, reich im Party-Modus ein Handy herum oder wähle Online: bis zu 8 Leute antworten gleichzeitig am eigenen Handy.",
+      ],
+      tips: [
+        "Leg es auf den größten Bildschirm und spielt in Teams: Eine Person tippt die Antwort, auf die sich das Team einigt.",
+        "Fangt eine halbe Stunde vor Mitternacht an: Eine Runde mit 20 Fragen endet genau zum Countdown.",
+        "Online bekommen alle dieselbe Frage gleichzeitig, und die ersten richtigen Antworten bekommen einen Bonus.",
+      ],
+      faq: [
+        ["Ist das Silvester-Quiz kostenlos?", "Ja. Es ist kostenlos im Browser auf Handy, Tablet, Computer oder Fernseher, ohne Download und ohne Konto."],
+        ["Können Freunde mitspielen, die nicht da sind?", "Ja. Wähle Online und schick den Link: Bis zu 8 Leute beantworten dieselben Fragen gleichzeitig, jeder in seiner Sprache."],
+        ["Wo kann ich die Fragen mit Antworten lesen?", "Unser Ratgeber zum Silvester-Quiz hat alle 40 mit Antworten, fertig zum Vorlesen."],
+      ],
+    },
     "bingo-newyear": {
       intro:
         "Kostenloses Silvester-Bingo: online mit Freunden, die nicht kommen können, oder auf der Party mit der Ziehung auf dem Fernseher und Bingokarten zum Ausdrucken. Goldene Kugeln und mitternachtsblaue Karten, 75 oder 90 Kugeln und bis zu 8 Spieler online.",
@@ -2389,6 +2503,25 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   it: {
+    "xmasquiz-newyear": {
+      intro:
+        "Un quiz di Capodanno gratis per la festa: 40 domande su come il mondo accoglie l'anno nuovo (lenticchie e intimo rosso in Italia, 12 acini in Spagna, 108 rintocchi in Giappone), sull'origine del calendario, sul cibo portafortuna e sulla chimica dei fuochi d'artificio. Mettilo sulla TV e giocate a squadre, passatevi un telefono o manda un link così fino a 8 amici rispondono dal loro telefono. Un piccolo orologio conta il tempo fino alla tua mezzanotte.",
+      howTo: [
+        "Tocca una delle quattro risposte prima che finisca la barra: ogni risposta giusta vale 100, più fino a 100 per la velocità.",
+        "Dopo ogni domanda vedi la risposta giusta con una curiosità.",
+        "Gioca da solo, passa il telefono in modalità Festa o scegli Online: fino a 8 persone rispondono insieme, ognuna dal suo telefono.",
+      ],
+      tips: [
+        "Mettilo sullo schermo più grande e giocate a squadre: una persona tocca la risposta scelta dalla squadra.",
+        "Cominciate mezz'ora prima di mezzanotte: una manche da 20 domande finisce giusto per il conto alla rovescia.",
+        "Online tutti ricevono la stessa domanda insieme e le prime risposte giuste prendono un bonus.",
+      ],
+      faq: [
+        ["Il quiz di Capodanno è gratis?", "Sì. È gratis nel browser di telefono, tablet, computer o TV, senza download e senza account."],
+        ["Possiamo giocare con amici che non sono alla festa?", "Sì. Scegli Online e manda il link: fino a 8 persone rispondono insieme, ognuna nella sua lingua."],
+        ["Dove leggo domande e risposte?", "La nostra guida al quiz di Capodanno ha tutte le 40 domande con le risposte, pronte da leggere ad alta voce."],
+      ],
+    },
     "bingo-newyear": {
       intro:
         "Tombola di Capodanno gratis: online con chi non può esserci o al veglione con il tabellone sulla TV e le cartelle da stampare. Palline dorate e cartelle blu notte, 90 numeri e fino a 8 giocatori online.",
@@ -2785,6 +2918,25 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   pl: {
+    "xmasquiz-newyear": {
+      intro:
+        "Darmowy quiz sylwestrowy na imprezę: 40 pytań o to, jak świat wita Nowy Rok (12 winogron w Hiszpanii, 108 uderzeń dzwonu w Japonii, tłuczone talerze w Danii), skąd się wziął kalendarz, jedzenie na szczęście i chemię fajerwerków. Puść go na telewizorze i grajcie drużynami, podawajcie sobie telefon albo wyślij link, żeby do 8 znajomych odpowiadało ze swoich telefonów. Mały zegar odlicza czas do twojej północy.",
+      howTo: [
+        "Dotknij jednej z czterech odpowiedzi, zanim skończy się pasek: dobra odpowiedź to 100 punktów plus do 100 za szybkość.",
+        "Po każdym pytaniu widzisz dobrą odpowiedź z ciekawostką.",
+        "Graj sam, podawaj telefon w trybie Imprezy albo wybierz Online: do 8 osób odpowiada naraz, każda na swoim telefonie.",
+      ],
+      tips: [
+        "Puść go na największym ekranie i grajcie drużynami: jedna osoba dotyka odpowiedzi, na którą zgodzi się drużyna.",
+        "Zacznijcie pół godziny przed północą: runda 20 pytań kończy się akurat na odliczanie.",
+        "Online wszyscy dostają to samo pytanie naraz, a pierwsze dobre odpowiedzi dostają bonus.",
+      ],
+      faq: [
+        ["Czy quiz sylwestrowy jest darmowy?", "Tak. Jest darmowy w przeglądarce na telefonie, tablecie, komputerze i telewizorze, bez pobierania i konta."],
+        ["Czy mogą grać znajomi, których nie ma na imprezie?", "Tak. Wybierz Online i wyślij link: do 8 osób odpowiada na te same pytania naraz, każda w swoim języku."],
+        ["Gdzie przeczytam pytania i odpowiedzi?", "Nasz poradnik z pytaniami do quizu sylwestrowego ma wszystkie 40 z odpowiedziami, gotowe do czytania na głos."],
+      ],
+    },
     "bingo-newyear": {
       intro:
         "Darmowe bingo sylwestrowe: graj online z tymi, którzy nie dotrą, albo zrób zabawę w domu z losowaniem na telewizorze i kartami do druku. Złote kule i granatowe karty, 75 lub 90 kul i do 8 graczy online.",

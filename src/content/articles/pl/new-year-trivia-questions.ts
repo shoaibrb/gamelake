@@ -3,13 +3,13 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   "source": "new-year-trivia-questions",
   "slug": "quiz-sylwestrowy-pytania-odpowiedzi",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "Quiz sylwestrowy: 40 pytań z odpowiedziami",
   "seoTitle": "Quiz sylwestrowy: pytania i odpowiedzi (40) | GameLake",
   "description": "40 pytań do quizu sylwestrowego z odpowiedziami: tradycje na świecie, kalendarz, jedzenie, przesądy i fajerwerki. Na Sylwestra z rodziną i znajomymi.",
   "published": "2026-11-16",
   "updated": "2026-11-16",
-  "answer": "Oto **40 pytań do quizu sylwestrowego z odpowiedziami**: **15 o tradycjach na świecie**, **10 o historii i kalendarzu** i **15 o jedzeniu, szczęściu i fajerwerkach**. **Odpowiedzi są na dole**, więc sam poprowadzisz quiz przed północą. Potem odliczajcie razem w grze [Fajerwerki](/pl/gry/fajerwerki/).",
+  "answer": "Oto **40 pytań do quizu sylwestrowego z odpowiedziami**: **15 o tradycjach na świecie**, **10 o historii i kalendarzu** i **15 o jedzeniu, szczęściu i fajerwerkach**. **Odpowiedzi są na dole**, więc sam poprowadzisz quiz przed północą. Wolisz zagrać? [Quiz sylwestrowy](/pl/gry/quiz-sylwestrowy/) zadaje wszystkie 40 z czterema odpowiedziami, liczy punkty i działa online do 8 osób.",
   "sections": [
     {
       "heading": "Na świecie: 15 pytań",
@@ -221,7 +221,7 @@ const article: TranslatedArticle = {
           "items": [
             "**Trzy rundy, potem północ.** Zacznij jakieś 45 minut przed dwunastą: runda na 15 pytań, na 10 i na 15, a wyniki przeczytaj tuż przed odliczaniem.",
             "**Drużyny po 2–4 osoby.** Wymieszaj wiek, żeby każda drużyna miała kogoś na każdą rundę.",
-            "**Dogrywka z odliczaniem.** Przy remisie obie drużyny grają minutę w [Fajerwerki](/pl/gry/fajerwerki/): wygrywa wyższy wynik.",
+            "**Zagrajcie w to jak w grę.** [Quiz sylwestrowy](/pl/gry/quiz-sylwestrowy/) zadaje te pytania z czterema odpowiedziami, mierzy czas i liczy punkty: puść go na telewizorze.",
             "**Bingo między rundami.** Szybka partia [bingo sylwestrowego](/pl/gry/bingo-sylwestrowe/) daje prowadzącemu czas na sprawdzenie odpowiedzi."
           ]
         }

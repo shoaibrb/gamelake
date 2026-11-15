@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   "source": "new-years-eve-traditions-around-the-world",
   "slug": "tradycje-sylwestrowe-na-swiecie",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "Tradycje sylwestrowe na świecie: 18 krajów",
   "seoTitle": "Tradycje sylwestrowe na świecie (18 krajów) | GameLake",
   "description": "Tradycje sylwestrowe z 18 krajów: śledź o północy w Polsce, 12 winogron w Hiszpanii, tłuczone talerze w Danii, biel w Brazylii i 108 dzwonów w Japonii.",
@@ -65,7 +65,7 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "**Wyzwanie 12 winogron.** Daj każdemu 12 winogron i włącz na telewizorze ostatnią minutę gry [Fajerwerki](/pl/gry/fajerwerki/): jedno winogrono na każdą z ostatnich 12 sekund.",
+            "**Wyzwanie 12 winogron.** Daj każdemu 12 winogron, odliczajcie razem na głos ostatnie 12 sekund przed północą i zjadajcie jedno winogrono na każdą sekundę.",
             "**Kalambury z tradycji.** Pokaż albo narysuj tradycję z tej strony (skakanie przez siedem fal, pusta walizka), a reszta zgaduje, albo zagrajcie w [Kalambury](/pl/gry/kalambury/).",
             "**Wieczór tombali.** Zróbcie jak tureckie rodziny i zagrajcie przed północą w [bingo sylwestrowe](/pl/gry/bingo-sylwestrowe/).",
             "**Quiz o tradycjach.** Zadaj pytania z naszego [quizu sylwestrowego](/pl/poradniki/quiz-sylwestrowy-pytania-odpowiedzi/); pierwsza runda jest cała o tradycjach na świecie."

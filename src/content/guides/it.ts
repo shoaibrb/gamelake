@@ -983,31 +983,6 @@ const it: GuideSet = {
         ["Posso giocare a flipper online contro qualcuno?", "Sì. Scegli Sfida per una gara a punti di 3 minuti: avete lo stesso tavolo e la stessa fortuna, e vince chi ha il punteggio più alto quando scade il tempo. Manda un link per sfidare un amico."],
       ],
     },
-    fireworks: {
-      intro:
-        "Fuochi d'artificio è un gioco gratis: tocca il cielo notturno sopra la città per lanciare razzi, falli esplodere sugli anelli luminosi dei precedenti per fare catena e tieni il Botto per un cielo pieno di anelli. Ogni spettacolo finisce con un conto alla rovescia di 10 secondi, e la modalità Mezzanotte conta fino alla mezzanotte di Capodanno nel tuo fuso orario, così giochi fino al brindisi. Senza download, su telefono o computer.",
-      howTo: [
-        "Tocca (o clicca) in un punto qualsiasi del cielo. Un razzo parte dai tetti ed esplode dove hai toccato.",
-        "Ogni esplosione lascia un anello luminoso che si allarga e si spegne. Fai esplodere il razzo successivo sul bordo di un anello ancora acceso per fare catena: ogni anello della catena vale di più, fino a ×10.",
-        "Un'esplosione fuori da ogni anello vale poco e inizia una nuova catena. Puoi avere tre razzi in aria contemporaneamente.",
-        "Le catene riempiono il Botto. Quando è pieno, premi Botto (o Spazio): una bomba dorata gigante che collega tutti gli anelli accesi in un colpo.",
-        "Gli ultimi 10 secondi sono il gran finale: un grande conto alla rovescia nel cielo, ogni razzo diventa dorato e vale doppio. Facile, Medio e Difficile durano un minuto; Mezzanotte conta fino al vero Capodanno il 31 dicembre (nel resto dell'anno è un minuto di prova).",
-      ],
-      tips: [
-        "Mira un po' fuori dall'anello, non sopra: il razzo ci mette mezzo secondo e l'anello continua a crescere.",
-        "Porta avanti una sola catena invece di toccare ovunque. Una catena da 10 fa valere ogni esplosione dieci volte di più.",
-        "Lancia il Botto quando il cielo è pieno di anelli nuovi: fa punti per ogni anello che inghiotte.",
-        "Tieni anelli per il finale: le catene degli ultimi 10 secondi valgono doppio.",
-        "Bloccato? Attiva Insegnami: Hops disegna un anello verde dove sarà il bordo del bersaglio migliore quando arriva il razzo. Le partite con aiuto sono allenamento.",
-      ],
-      faq: [
-        ["Come si gioca a Fuochi d'artificio?", "Tocca il cielo per lanciare razzi. Ogni esplosione lascia un anello; far esplodere il razzo successivo sul suo bordo luminoso crea una catena che vale di più. Le catene riempiono il Botto e ogni spettacolo finisce con un conto alla rovescia di 10 secondi."],
-        ["C'è il conto alla rovescia di Capodanno?", "Sì. Scegli Mezzanotte il 31 dicembre: il gioco dura fino alla mezzanotte nel tuo fuso orario, con gli ultimi 10 secondi in grande. Negli altri giorni è un conto alla rovescia di prova di un minuto."],
-        ["Posso metterlo sulla TV alla festa?", "Sì. Aprilo a schermo intero su un portatile collegato alla TV o trasmetti il telefono: i numeri del finale si leggono da lontano."],
-        ["È gratis?", "Sì. È gratis nel browser di telefono, tablet o computer, senza download e senza account."],
-        ["Cosa cambia tra Facile, Medio e Difficile?", "Gli anelli: in Facile durano di più, crescono di più e hanno il bordo più largo. In Difficile si spengono prima e il bordo è sottile, quindi le catene richiedono tempismo."],
-      ],
-    },
     whackamole: {
       intro:
         "Acchiappa la talpa è il classico gioco in cui tocchi le talpe: siamo sulla riva soleggiata di un lago, le talpe sbucano dalle loro buche nel fango e tu le colpisci con un morbido martello di peluche prima che si rintanino. Le talpe dorate valgono di più, la tartaruga assonnata fa perdere punti e ogni round dura 60 secondi. Gioca gratis online sul telefono o sul computer, prova il round del giorno o sfida un amico.",

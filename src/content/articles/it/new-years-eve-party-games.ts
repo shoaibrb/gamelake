@@ -3,13 +3,13 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   "source": "new-years-eve-party-games",
   "slug": "giochi-da-fare-a-capodanno",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "Giochi da fare a Capodanno: 15 idee per famiglia e adulti",
   "seoTitle": "Giochi da fare a Capodanno (15 idee) | GameLake",
-  "description": "15 giochi da fare a Capodanno tra adulti, in famiglia o con i bambini: tombola di Capodanno, gara di fuochi a mezzanotte, quiz e mimo dei buoni propositi.",
+  "description": "15 giochi da fare a Capodanno tra adulti, in famiglia o con i bambini: tombola di Capodanno, un quiz di Capodanno in TV, questo o quello e il mimo.",
   "published": "2026-11-16",
   "updated": "2026-11-16",
-  "answer": "I migliori **giochi da fare a Capodanno** riempiono le ore prima della mezzanotte e finiscono col botto al conto alla rovescia. Ecco **15 idee** per **adulti, famiglia e bambini**: la **tombola di Capodanno**, un **quiz di Capodanno**, una **gara di fuochi d'artificio a mezzanotte** sul telefono di ognuno, il mimo dei buoni propositi e giochi tranquilli per dopo mezzanotte. Diversi si giocano **online**, così gli amici lontani partecipano dal loro telefono. Tutto quello che abbiamo per la serata è nella pagina [giochi di Capodanno](/it/giochi-di-capodanno/).",
+  "answer": "I migliori **giochi da fare a Capodanno** riempiono le ore prima della mezzanotte, così al conto alla rovescia siete tutti insieme. Ecco **15 idee** per **adulti, famiglia e bambini**: la **tombola di Capodanno**, un **quiz di Capodanno** sulla TV, un gioco di disegno, il mimo dei buoni propositi e giochi tranquilli per dopo mezzanotte. Diversi si giocano **online**, così gli amici lontani partecipano dal loro telefono. Tutto quello che abbiamo per la serata è nella pagina [giochi di Capodanno](/it/giochi-di-capodanno/).",
   "sections": [
     {
       "heading": "Giochi per il conto alla rovescia",
@@ -17,9 +17,9 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "**Gara di fuochi a mezzanotte.** Tutti aprono [Fuochi d'artificio](/it/giochi/fuochi-d-artificio/) in modalità Mezzanotte: lo spettacolo segue l'ora vera, quindi gli ultimi dieci secondi cadono proprio sul conto alla rovescia. Chi ha più punti a mezzanotte sceglie la prima canzone dell'anno.",
+            "**Quiz di Capodanno in TV.** Metti il [quiz di Capodanno](/it/giochi/quiz-di-capodanno/) sullo schermo più grande e giocate a squadre, oppure ognuno entra online dal suo telefono (fino a 8). Preferisci leggere ad alta voce? Le nostre [domande per il quiz di Capodanno](/it/guide/quiz-di-capodanno-domande-risposte/) hanno le risposte.",
             "**Tombola di Capodanno.** Stampa le cartelle, estrai i numeri e metti piccoli premi per ambo, terno, quaterna, cinquina e tombola. La [tombola di Capodanno](/it/giochi/tombola-di-capodanno/) legge i numeri ad alta voce, stampa le cartelle e si gioca online fino a 8.",
-            "**Quiz di Capodanno.** Squadre che rispondono su tradizioni, calendario e fuochi d'artificio. Le nostre [domande per il quiz di Capodanno](/it/guide/quiz-di-capodanno-domande-risposte/) hanno le risposte, pronte da leggere ad alta voce.",
+            "**L'anno in foto.** Ognuno sceglie tre foto del suo anno. Mostrale una alla volta e gli altri indovinano il mese; chi si avvicina di più prende un punto.",
             "**Disegna l'anno.** Uno disegna un momento dell'anno appena finito, gli altri indovinano. [Disegna e indovina](/it/giochi/disegna-e-indovina/) lo gestisce con il timer fino a 8 giocatori, ognuno sul suo telefono.",
             "**Mimo dei buoni propositi.** Scrivi i propositi su dei bigliettini (imparare la chitarra, correre una maratona, smettere di rimandare la sveglia) e mimali senza parlare."
           ]
@@ -70,15 +70,15 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "Quali giochi fare a Capodanno tra adulti?",
-      "La tombola di Capodanno con premi veri, un quiz di Capodanno, due verità e un proposito e le domande questo o quello funzionano benissimo, e una gara di fuochi a mezzanotte trasforma il conto alla rovescia stesso in un gioco."
+      "La tombola di Capodanno con premi veri, un quiz di Capodanno a squadre, due verità e un proposito e le domande questo o quello funzionano benissimo."
     ],
     [
       "Quali giochi di Capodanno fare in famiglia?",
       "Tombola, disegna e indovina e cerca parole vanno bene per tutte le età: bambini e nonni giocano nella stessa squadra, e il conto alla rovescia con i palloncini tiene occupati i piccoli fino all'ora di dormire."
     ],
     [
-      "Come si gioca a mezzanotte a Capodanno?",
-      "Apri Fuochi d'artificio in modalità Mezzanotte qualche minuto prima: lo spettacolo segue il tuo orologio, gli ultimi dieci secondi sono un grande finale e la schermata finale augura buon anno."
+      "A cosa giocare poco prima di mezzanotte?",
+      "A una manche di quiz: iniziala mezz'ora prima, leggi i punteggi poco prima di mezzanotte, poi mettete via i telefoni e fate il conto alla rovescia insieme, ad alta voce."
     ],
     [
       "Si possono fare giochi di Capodanno online con amici lontani?",

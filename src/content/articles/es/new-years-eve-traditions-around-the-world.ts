@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   "source": "new-years-eve-traditions-around-the-world",
   "slug": "tradiciones-de-ano-nuevo-en-el-mundo",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "Tradiciones de Año Nuevo en el mundo: 18 países",
   "seoTitle": "Tradiciones de Año Nuevo en el mundo (18) | GameLake",
   "description": "Tradiciones de Nochevieja de 18 países: las 12 uvas en España, la maleta en Colombia, platos rotos en Dinamarca, ropa blanca en Brasil y más.",
@@ -65,7 +65,7 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "**El reto de las 12 uvas.** Reparte 12 uvas a cada uno y pon el último minuto de [Fuegos artificiales](/es/juegos/fuegos-artificiales/) en la tele: una uva en cada uno de los últimos 12 segundos.",
+            "**El reto de las 12 uvas.** Reparte 12 uvas a cada uno, haced juntos en voz alta la cuenta de los últimos 12 segundos y comed una uva en cada uno.",
             "**Mímica o dibujo de tradiciones.** Representa o dibuja una tradición de esta página (saltar siete olas, la maleta vacía) para que los demás adivinen, o juega a [Adivina el dibujo](/es/juegos/adivina-el-dibujo/).",
             "**Noche de tombala.** Haz como las familias turcas y juega al [bingo de Año Nuevo](/es/juegos/bingo-de-ano-nuevo/) antes de las doce.",
             "**Trivia de tradiciones.** Usa nuestras [preguntas de Año Nuevo](/es/guias/preguntas-de-ano-nuevo/); la primera ronda va de tradiciones del mundo."

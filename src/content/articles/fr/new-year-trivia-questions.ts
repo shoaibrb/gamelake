@@ -3,13 +3,13 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   "source": "new-year-trivia-questions",
   "slug": "quiz-nouvel-an-questions-reponses",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "Quiz du Nouvel An : 40 questions avec réponses",
   "seoTitle": "Quiz du Nouvel An : questions et réponses (40) | GameLake",
   "description": "40 questions de quiz du Nouvel An avec réponses : traditions du monde, calendrier, repas, porte-bonheur et feux d'artifice. Pour le réveillon en famille.",
   "published": "2026-11-16",
   "updated": "2026-11-16",
-  "answer": "Voici **40 questions de quiz du Nouvel An avec réponses** : **15 sur les traditions du monde**, **10 sur l'histoire et le calendrier** et **15 sur les repas, la chance et les feux d'artifice**. Les **réponses sont en bas**, pour animer le quiz vous-même avant minuit. Ensuite, faites ensemble le compte à rebours dans [Feux d'artifice](/fr/jeux/feux-d-artifice/).",
+  "answer": "Voici **40 questions de quiz du Nouvel An avec réponses** : **15 sur les traditions du monde**, **10 sur l'histoire et le calendrier** et **15 sur les repas, la chance et les feux d'artifice**. Les **réponses sont en bas**, pour animer le quiz vous-même avant minuit. Vous préférez y jouer ? Le [quiz du Nouvel An](/fr/jeux/quiz-du-nouvel-an/) pose les 40 avec quatre réponses, compte les points et se joue en ligne jusqu'à 8.",
   "sections": [
     {
       "heading": "Autour du monde : 15 questions",
@@ -221,7 +221,7 @@ const article: TranslatedArticle = {
           "items": [
             "**Trois manches, puis minuit.** Commencez environ 45 minutes avant minuit : une manche de 15, une de 10 et une de 15, avec les scores lus juste avant le compte à rebours.",
             "**Des équipes de 2 à 4.** Mélangez les âges pour que chaque équipe ait quelqu'un pour chaque manche.",
-            "**Départage au compte à rebours.** En cas d'égalité, les deux équipes jouent une minute à [Feux d'artifice](/fr/jeux/feux-d-artifice/) : le meilleur score gagne.",
+            "**Jouez-le comme un jeu.** Le [quiz du Nouvel An](/fr/jeux/quiz-du-nouvel-an/) pose ces questions avec quatre réponses, chronomètre chacune et compte les points : mettez-le sur la télé.",
             "**Un loto entre les manches.** Une partie rapide de [loto du Nouvel An](/fr/jeux/loto-nouvel-an/) laisse à l'animateur le temps de corriger."
           ]
         }

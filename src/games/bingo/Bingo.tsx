@@ -633,7 +633,8 @@ export function Bingo({ locale, xmas = false, ny = false, startCaller = false }:
   return (
     <GameShell
       locale={locale}
-      scene={xmas ? "xmasquiz" : ny ? "fireworks" : "bingo"}
+      scene={xmas ? "xmasquiz" : ny ? "newyear" : "bingo"}
+      sceneGame={ny ? "newyear" : undefined}
       modes={modes}
       mode={mode}
       onMode={(m) => toMode(m as Mode)}

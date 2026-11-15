@@ -4298,43 +4298,6 @@ function crosswordXmasN() {
   return o;
 }
 
-/* ---------- Fireworks Countdown: gold, pink and cyan bursts over a night skyline, a glowing ring and a rocket on its way ---------- */
-function fireworksN() {
-  let o = bgFill("#2A2466", "#0D1420", { light: "#5B4FB8", lo: 0.35, lx: 50, ly: 10, vig: 0.3 });
-  const rnd = rng(2027);
-  for (let i = 0; i < 46; i++) o += `<circle cx="${f(rnd() * 400)}" cy="${f(rnd() * 270)}" r="${f(0.8 + rnd() * 1.6)}" fill="#fff" opacity="${f(0.25 + rnd() * 0.5)}"/>`;
-  // a crescent moon
-  o += `<circle cx="348" cy="52" r="20" fill="#FFF3D6"/><circle cx="357" cy="45" r="19" fill="#2B2668"/>`;
-  const burst = (cx, cy, R, col, n, w) => {
-    let b = glowAt(cx, cy, R * 0.9, col, 0.35, 24);
-    for (let k = 0; k < n; k++) {
-      const a = (k / n) * Math.PI * 2;
-      const r0 = R * 0.18, r1 = R * (0.82 + 0.18 * ((k * 7) % 3) / 2);
-      b += `<path d="M${f(cx + Math.cos(a) * r0)} ${f(cy + Math.sin(a) * r0)} L${f(cx + Math.cos(a) * r1)} ${f(cy + Math.sin(a) * r1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
-      b += `<circle cx="${f(cx + Math.cos(a) * (r1 + 7))}" cy="${f(cy + Math.sin(a) * (r1 + 7))}" r="${f(w * 0.9)}" fill="#FFF8E1"/>`;
-    }
-    return b + `<circle cx="${cx}" cy="${cy}" r="${f(R * 0.12)}" fill="#FFF8E1"/>`;
-  };
-  // the ring the next rocket will chain on
-  o += `<circle cx="250" cy="150" r="92" fill="none" stroke="#FF5FA2" stroke-width="14" opacity=".18"/><circle cx="250" cy="150" r="92" fill="none" stroke="#FF5FA2" stroke-width="3" opacity=".9"/>`;
-  o += burst(250, 150, 64, "#FF5FA2", 14, 4.5);
-  o += burst(116, 112, 72, "#FFD36B", 16, 5);
-  o += burst(316, 250, 40, "#5FE3FF", 12, 3.5);
-  // a gold rocket climbing to the ring's edge
-  o += `<path d="M178 330 Q172 290 186 236" stroke="#FFD36B" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/><circle cx="187" cy="232" r="7" fill="#FFF8E1"/>`;
-  o += sparkle(70, 230, 9, "#C8F53B") + sparkle(372, 150, 7, "#FFF6C8", 0.9);
-  // the skyline with lit windows
-  let x = -4, sky = "";
-  const r2 = rng(31);
-  while (x < 404) {
-    const w = 22 + r2() * 30, h = 34 + r2() * 56 + (r2() < 0.2 ? 40 : 0);
-    sky += `<rect x="${f(x)}" y="${f(400 - h)}" width="${f(w)}" height="${f(h)}" fill="#0A0F22"/>`;
-    for (let wy = 400 - h + 8; wy < 392; wy += 11) for (let wx = x + 5; wx < x + w - 6; wx += 9) if (r2() < 0.3) sky += `<rect x="${f(wx)}" y="${f(wy)}" width="4" height="5" fill="#FFD36B" opacity=".6"/>`;
-    x += w + 2;
-  }
-  return o + sky;
-}
-
 /* ---------- New Year Word Search / New Year's Eve Bingo (variant pages): the puzzles on a midnight-violet night with fireworks ---------- */
 function nyBurst(cx, cy, R, col, n, w) {
   let b = glowAt(cx, cy, R * 0.9, col, 0.3, 22);
@@ -4383,6 +4346,30 @@ function bingoNyN() {
   const bx = 318, by = 150;
   o += ssh(bx, by + 62, 44, 8, 0.35, 6) + `<circle cx="${bx}" cy="${by}" r="52" fill="#E2B23A"/><circle cx="${bx}" cy="${by}" r="30" fill="#FFF8E1"/>` + T(bx, by + 3, "2027".slice(2), 26, "#2A2466") + `<ellipse cx="${bx - 18}" cy="${by - 26}" rx="14" ry="7" fill="#fff" opacity=".45" transform="rotate(-30 ${bx - 18} ${by - 26})"/>`;
   o += sparkle(366, 300, 9, "#FFD36B") + sparkle(30, 360, 7, "#FFFFFF", 0.9);
+  return o;
+}
+
+/* ---------- New Year's Eve Quiz (variant page): a question card with four answers (one right, in gold) under midnight fireworks ---------- */
+function xmasquizNyN() {
+  let o = bgFill("#2A2466", "#0D1420", { light: "#5B4FB8", lo: 0.3, lx: 50, ly: 10, vig: 0.32 });
+  const rnd = rng(3103);
+  for (let i = 0; i < 40; i++) o += `<circle cx="${f(rnd() * 400)}" cy="${f(rnd() * 400)}" r="${f(1 + rnd() * 2)}" fill="#fff" opacity="${f(0.2 + rnd() * 0.5)}"/>`;
+  o += nyBurst(332, 62, 44, "#FFD36B", 14, 4) + nyBurst(62, 58, 30, "#FF5FA2", 12, 3);
+  o += `<g transform="rotate(-4 200 220)">`;
+  // the question card
+  o += ssh(200, 186, 150, 10, 0.4, 8) + slab(52, 92, 296, 92, 18, "#3A2A8A", "#1C1850", 8);
+  o += `<rect x="70" y="112" width="190" height="11" rx="5.5" fill="#FFFFFF" opacity=".85"/><rect x="70" y="134" width="150" height="11" rx="5.5" fill="#FFFFFF" opacity=".55"/>`;
+  o += `<circle cx="306" cy="138" r="24" fill="#FFD36B"/>` + T(306, 141, "?", 30, "#2A2466");
+  // four answers, the second one right
+  [0, 1, 2, 3].forEach((k) => {
+    const y = 206 + k * 44, right = k === 1;
+    o += slab(64, y, 272, 34, 12, right ? "#FFD36B" : "#FFF8E1", right ? "#C99A1E" : "#CFC7EA", 4);
+    o += `<circle cx="84" cy="${y + 17}" r="9" fill="${right ? "#2A2466" : "#5B4FB8"}" opacity="${right ? 1 : 0.35}"/>`;
+    o += `<rect x="102" y="${y + 12}" width="${[120, 90, 140, 104][k]}" height="10" rx="5" fill="#2A2466" opacity="${right ? 0.8 : 0.3}"/>`;
+    if (right) o += `<path d="M308 ${y + 17} l8 8 l14 -16" stroke="#2A2466" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  });
+  o += `</g>`;
+  o += sparkle(366, 330, 9, "#FFD36B") + sparkle(28, 300, 7, "#FFFFFF", 0.9) + sparkle(372, 160, 6, "#FFF6C8", 0.9);
   return o;
 }
 
@@ -5163,7 +5150,6 @@ const COVERS = {
   brickbreaker: brickbreakerSunA,
   pinball,
   whackamole,
-  fireworks: fireworksN,
   airhockey,
   dinorun,
   pingpong: pingpongStadium,
@@ -5214,6 +5200,7 @@ const COVERS = {
   "crossword-christmas": crosswordXmasN,
   "wordsearch-newyear": wordsearchNyN,
   "bingo-newyear": bingoNyN,
+  "xmasquiz-newyear": xmasquizNyN,
   rivercrossing,
   ...(window.COUPLE_COVERS || {}),
 };

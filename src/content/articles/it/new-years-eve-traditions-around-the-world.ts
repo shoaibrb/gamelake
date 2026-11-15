@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   "source": "new-years-eve-traditions-around-the-world",
   "slug": "tradizioni-di-capodanno-nel-mondo",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "Tradizioni di Capodanno nel mondo: 18 paesi",
   "seoTitle": "Tradizioni di Capodanno nel mondo (18 paesi) | GameLake",
   "description": "Tradizioni di Capodanno in 18 paesi: lenticchie e intimo rosso in Italia, 12 acini d'uva in Spagna, bianco in Brasile, 108 rintocchi in Giappone e altre.",
@@ -65,7 +65,7 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "**La sfida dei 12 acini.** Dai 12 acini d'uva a ognuno e metti l'ultimo minuto di [Fuochi d'artificio](/it/giochi/fuochi-d-artificio/) sulla TV: un acino a ognuno degli ultimi 12 secondi.",
+            "**La sfida dei 12 acini.** Dai 12 acini d'uva a ognuno, contate insieme ad alta voce gli ultimi 12 secondi prima di mezzanotte e mangiate un acino a ogni secondo.",
             "**Mimo o disegno delle tradizioni.** Mima o disegna una tradizione di questa pagina (saltare sette onde, la valigia vuota) per farla indovinare agli altri, oppure gioca a [Disegna e indovina](/it/giochi/disegna-e-indovina/).",
             "**Tombolata di Capodanno.** Come in tante case italiane e turche, gioca alla [tombola di Capodanno](/it/giochi/tombola-di-capodanno/) prima di mezzanotte, anche online con i parenti lontani.",
             "**Un quiz sulle tradizioni.** Usa le nostre [domande per il quiz di Capodanno](/it/guide/quiz-di-capodanno-domande-risposte/); la prima manche è tutta sulle tradizioni nel mondo."

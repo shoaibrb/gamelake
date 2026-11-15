@@ -413,6 +413,12 @@ Rewards sheet (while it runs, or later if you own its prizes), the limited full-
 for prizes not yet celebrated in this browser, `gl-ev-seen`). A new event = an `EVENTS` entry, its prizes (+ names, + avatar art) and
 its strings. The server checks event prizes with the same day counts.
 
+## New Year (16 Nov 2026)
+Hub `/new-years-eve-games/` (`newyear.ts`, `NewYearView.tsx`): a small countdown whose button opens the New Year's Eve Quiz, then party games
+(`NEW_YEAR_IDS`) and guides. The quiz is the Christmas Quiz's `newyear` pack (items 130–169 in `q/<locale>.ts`, variant page
+`xmasquiz-newyear`, its lines in `nyStrings.ts`): never in the Christmas mix or Daily (`PACKS` stays Christmas, `ITEM_COUNT` stays 130).
+Fireworks Countdown was removed (Shoaib: it felt like slop; the countdown frames real games, no gimmick game for it): its pages 301 to the hub.
+
 ## Look: navy (15 Nov 2026)
 Site surfaces are navy (`--surface #0d1420`, `--surface-raised #152031`; Shoaib picked it from the rewards mockup). Embeds keep the
 old teal tokens (`html[data-embed]` block in globals.css) until Shoaib says otherwise.

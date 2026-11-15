@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   "source": "new-years-eve-traditions-around-the-world",
   "slug": "dunyada-yilbasi-gelenekleri",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "Dünyada yılbaşı gelenekleri: 18 ülkeden adetler",
   "seoTitle": "Dünyada yılbaşı gelenekleri (18 ülke) | GameLake",
   "description": "18 ülkeden yılbaşı gelenekleri: İspanya'da 12 üzüm, Danimarka'da kırılan tabaklar, Brezilya'da beyaz giysiler, Japonya'da 108 çan ve Türkiye'de tombala.",
@@ -65,7 +65,7 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "**12 üzüm meydan okuması.** Herkese 12 üzüm ver ve [Havai Fişek](/tr/oyunlar/havai-fisek-oyunu/) oyununun son dakikasını televizyonda aç: son 12 saniyenin her birinde bir üzüm.",
+            "**12 üzüm meydan okuması.** Herkese 12 üzüm ver, gece yarısından önceki son 12 saniyeyi hep birlikte yüksek sesle sayın ve her saniyede bir üzüm yiyin.",
             "**Gelenek pandomimi ya da çizimi.** Bu sayfadaki bir geleneği (yedi dalgadan atlamak, boş bavul) anlat ya da çiz, diğerleri tahmin etsin; ya da [Çiz ve Tahmin Et](/tr/oyunlar/ciz-ve-tahmin-et/) oyna.",
             "**Tombala gecesi.** Gece yarısından önce [yeni yıl tombalası](/tr/oyunlar/yeni-yil-tombalasi/) oynayın, çevrimiçi masaya uzaktaki aile de katılsın.",
             "**Gelenekler yarışması.** [Yılbaşı bilgi yarışması sorularımızı](/tr/rehberler/yeni-yil-bilgi-yarismasi-sorulari/) sor; ilk tur tamamen dünyadan geleneklerle ilgili."

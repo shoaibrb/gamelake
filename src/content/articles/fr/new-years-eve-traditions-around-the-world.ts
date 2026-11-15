@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   "source": "new-years-eve-traditions-around-the-world",
   "slug": "traditions-du-nouvel-an-dans-le-monde",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "Traditions du Nouvel An dans le monde : 18 pays",
   "seoTitle": "Traditions du Nouvel An dans le monde (18 pays) | GameLake",
   "description": "Les traditions de la Saint-Sylvestre dans 18 pays : 12 raisins en Espagne, assiettes cassées au Danemark, blanc au Brésil, 108 cloches au Japon et plus.",
@@ -65,7 +65,7 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "**Le défi des 12 raisins.** Donnez 12 raisins à chacun et lancez la dernière minute de [Feux d'artifice](/fr/jeux/feux-d-artifice/) sur la télé : un raisin à chacune des 12 dernières secondes.",
+            "**Le défi des 12 raisins.** Donnez 12 raisins à chacun, comptez ensemble à voix haute les 12 dernières secondes avant minuit et mangez un raisin à chacune.",
             "**Mimes ou dessins de traditions.** Mimez ou dessinez une tradition de cette page (sauter sept vagues, la valise vide) pour les autres, ou jouez à [Devine le dessin](/fr/jeux/devine-le-dessin/).",
             "**Soirée tombala.** Faites comme les familles turques et jouez au [loto du Nouvel An](/fr/jeux/loto-nouvel-an/) avant minuit.",
             "**Un quiz des traditions.** Posez les questions de notre [quiz du Nouvel An](/fr/guides/quiz-nouvel-an-questions-reponses/) ; la première manche porte sur les traditions du monde."

@@ -60,7 +60,6 @@ export const scoreGames = [
   "drift",
   "pinball",
   "whackamole",
-  "fireworks",
   "dinorun",
   "scramble",
   "groups",

@@ -15,7 +15,8 @@ import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { answerOrder, ITEM_COUNT, packOf, pickQuestions, points, PACKS, type Pack, type PackChoice } from "./packs";
-import { xqStrings } from "./strings";
+import { xqStrings, type XqStrings } from "./strings";
+import { nyStrings, type NyStrings } from "./nyStrings";
 import type { QuizItem } from "./types";
 import s from "./xmasquiz.module.css";
 
@@ -96,8 +97,35 @@ const readDaily = (day: string) => {
   }
 };
 
+/** Time to the visitor's next midnight on 1 January, or null from 1 to 7 January (it's New Year). */
+function toNewYear(now = new Date()): number | null {
+  if (now.getMonth() === 0 && now.getDate() <= 7) return null;
+  return Math.max(0, new Date(now.getFullYear() + 1, 0, 1).getTime() - now.getTime());
+}
+
+/** The small countdown on the New Year's Eve Quiz's start card. */
+function NyClock({ t }: { t: NyStrings }) {
+  const [ms, setMs] = useState<number | null | undefined>(undefined);
+  useEffect(() => {
+    const tick = () => setMs(toNewYear());
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, []);
+  if (ms === undefined) return null;
+  if (ms === null || ms === 0) return <p className={s.nyClock}>{t.happy}</p>;
+  const sec = Math.floor(ms / 1000);
+  return (
+    <p className={s.nyClock}>
+      {t.midnightIn} <b>{t.left(Math.floor(sec / 86400), Math.floor(sec / 3600) % 24, Math.floor(sec / 60) % 60, sec % 60)}</b>
+    </p>
+  );
+}
+
 export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: Pack }) {
-  const t = xqStrings[locale];
+  /** The New Year's Eve Quiz (its own page): only the New Year pack, no Daily, its own lines and look. */
+  const ny = fixedPack === "newyear";
+  const t: XqStrings & Partial<NyStrings> = ny ? { ...xqStrings[locale], ...nyStrings[locale] } : xqStrings[locale];
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
   const [items, setItems] = useState<QuizItem[] | null>(null);
@@ -155,7 +183,7 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
     if (code) {
       setMode("online");
       void table.join(code.toUpperCase());
-    } else if (takeDailyLink()) {
+    } else if (!ny && takeDailyLink()) {
       setMode("daily");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -402,7 +430,7 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
   const modes = [
     { id: "solo", label: t.solo },
     { id: "party", label: t.party },
-    { id: "daily", label: t.daily, daily: true, done: !!dailyDone },
+    ...(ny ? [] : [{ id: "daily", label: t.daily, daily: true, done: !!dailyDone }]),
     ...(onlineMode(table, embedded, "online", o.online) as { id: string; label: string }[]),
   ];
 
@@ -504,16 +532,17 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
           </div>
         ) : (
           <div className={s.panel}>
-            <h2>{t.packTitle}</h2>
+            <h2>{ny ? t.kicker.newyear : t.packTitle}</h2>
+            {ny && <NyClock t={nyStrings[locale]} />}
             <p>{mode === "party" ? t.introParty : t.introSolo}</p>
-            <div className={s.packs}>
+            {!ny && <div className={s.packs}>
               {(["mix", ...PACKS] as PackChoice[]).map((p) => (
                 <button key={p} type="button" className={`${s.pack} ${pack === p ? s.on : ""}`} aria-pressed={pack === p} onClick={() => setPack(p)}>
                   <b>{t.packs[p].name}</b>
                   <small>{t.packs[p].eg}</small>
                 </button>
               ))}
-            </div>
+            </div>}
             {mode === "party" ? (
               <>
                 <span className={s.group}>{t.playersTitle}</span>
@@ -649,7 +678,8 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
   return (
     <GameShell
       locale={locale}
-      scene="xmasquiz"
+      scene={ny ? "newyear" : "xmasquiz"}
+      sceneGame={ny ? "newyear" : undefined}
       modes={modes}
       mode={mode}
       onMode={(m) => toMode(m as Mode)}
@@ -670,10 +700,10 @@ export function XmasQuiz({ locale, pack: fixedPack }: { locale: Locale; pack?: P
       help={t.help}
       lesson={lesson}
       teach={teachControl}
-      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="xmasquiz" intro={t.onlineIntro} /> : undefined}
+      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="xmasquiz" intro={t.onlineIntro} preset={ny ? { pack: "newyear" } : undefined} /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} colors={["#e94b4b", "#c8f53b", "#ffd36b", "#2EC4B6", "#9b8cff", "#ff9f43", "#5ec8ff", "#ff7aa2"]} /> : undefined}
     >
-      <div className={s.wrap}>{body}</div>
+      <div className={`${s.wrap} ${ny ? s.ny : ""}`}>{body}</div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>

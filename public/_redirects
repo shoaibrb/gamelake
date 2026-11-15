@@ -27,3 +27,13 @@
 /playtest/rooftop-rush /games/rooftop-scramble/ 301
 /playtest/stickman-ragdoll/ /games/stickman-ragdoll/ 301
 /playtest/stickman-ragdoll /games/stickman-ragdoll/ 301
+# Fireworks Countdown was removed (16 Nov 2026): its pages go to the New Year's Eve games page
+/games/fireworks-countdown/* /new-years-eve-games/ 301
+/es/juegos/fuegos-artificiales/* /es/juegos-de-ano-nuevo/ 301
+/pt/jogos/fogos-de-artificio/* /pt/jogos-de-ano-novo/ 301
+/tr/oyunlar/havai-fisek-oyunu/* /tr/yilbasi-geri-sayim/ 301
+/fr/jeux/feux-d-artifice/* /fr/jeux-nouvel-an/ 301
+/de/spiele/feuerwerk-countdown/* /de/silvester-spiele/ 301
+/it/giochi/fuochi-d-artificio/* /it/giochi-di-capodanno/ 301
+/pl/gry/fajerwerki/* /pl/gry-sylwestrowe/ 301
+/embed/fireworks/* /new-years-eve-games/ 301

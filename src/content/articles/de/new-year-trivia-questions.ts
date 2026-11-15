@@ -3,13 +3,13 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   "source": "new-year-trivia-questions",
   "slug": "silvester-quiz-fragen-antworten",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "Silvester-Quiz: 40 Fragen mit Antworten",
   "seoTitle": "Silvester-Quiz: Fragen und Antworten (40) | GameLake",
   "description": "40 Silvester-Quizfragen mit Antworten: Bräuche weltweit, Kalender, Essen, Glücksbringer und Feuerwerk. Für die Silvesterparty mit Familie und Freunden.",
   "published": "2026-11-16",
   "updated": "2026-11-16",
-  "answer": "Hier sind **40 Silvester-Quizfragen mit Antworten**: **15 zu Bräuchen rund um die Welt**, **10 zu Geschichte und Kalender** und **15 zu Essen, Glück und Feuerwerk**. Die **Antworten stehen unten**, damit du das Quiz vor Mitternacht selbst moderieren kannst. Danach zählt ihr gemeinsam im [Feuerwerk-Countdown](/de/spiele/feuerwerk-countdown/) herunter.",
+  "answer": "Hier sind **40 Silvester-Quizfragen mit Antworten**: **15 zu Bräuchen rund um die Welt**, **10 zu Geschichte und Kalender** und **15 zu Essen, Glück und Feuerwerk**. Die **Antworten stehen unten**, damit du das Quiz vor Mitternacht selbst moderieren kannst. Lieber spielen? Das [Silvester-Quiz](/de/spiele/silvester-quiz/) stellt alle 40 mit vier Antworten, zählt die Punkte und läuft online mit bis zu 8 Leuten.",
   "sections": [
     {
       "heading": "Rund um die Welt: 15 Fragen",
@@ -221,7 +221,7 @@ const article: TranslatedArticle = {
           "items": [
             "**Drei Runden, dann Mitternacht.** Etwa 45 Minuten vor zwölf anfangen: eine Runde mit 15, eine mit 10 und eine mit 15 Fragen, die Punkte kurz vor dem Countdown vorlesen.",
             "**Teams mit 2 bis 4 Leuten.** Altersgruppen mischen, damit jedes Team für jede Runde jemanden hat.",
-            "**Stechen per Countdown.** Bei Gleichstand spielen beide Teams eine Minute [Feuerwerk-Countdown](/de/spiele/feuerwerk-countdown/): Die höhere Punktzahl gewinnt.",
+            "**Als Spiel spielen.** Das [Silvester-Quiz](/de/spiele/silvester-quiz/) stellt diese Fragen mit vier Antworten, misst die Zeit und zählt die Punkte: einfach auf den Fernseher legen.",
             "**Bingo zwischen den Runden.** Eine schnelle Runde [Silvester-Bingo](/de/spiele/silvester-bingo/) gibt dem Quizmaster Zeit zum Auswerten."
           ]
         }

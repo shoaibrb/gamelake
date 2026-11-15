@@ -245,7 +245,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     opt: {
       tc: { label: "Time", about: (m, i) => (i ? `${m} min each, plus ${i} s per move` : `${m} min each`) },
       points: { label: "Points", about: (n) => `First to ${n} points wins` },
-      pack: { label: "Pack", names: { mix: "Mix", everyday: "Everyday", date: "Date night", travel: "Travel", food: "Food", dreams: "Dreams", ...couplePackNames("en"), general: "Christmas trivia", movies: "Christmas movies", songs: "Christmas songs", riddles: "Riddles", emoji: "Emoji quiz" } },
+      pack: { label: "Pack", names: { mix: "Mix", everyday: "Everyday", date: "Date night", travel: "Travel", food: "Food", dreams: "Dreams", ...couplePackNames("en"), general: "Christmas trivia", movies: "Christmas movies", songs: "Christmas songs", riddles: "Riddles", emoji: "Emoji quiz", newyear: "New Year's Eve" } },
       rounds: { label: "Rounds", about: (n) => `${n} questions` },
       holes: { label: "Holes", about: (n) => `A round of ${n} holes` },
       course: { label: "Course", names: { lily: "Hedgerow Park", neon: "Neon City", canyon: "Canyon Mesas", frost: "Frost Peak" } },
@@ -368,7 +368,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     opt: {
       tc: { label: "Tiempo", about: (m, i) => (i ? `${m} min cada uno, más ${i} s por jugada` : `${m} min cada uno`) },
       points: { label: "Puntos", about: (n) => `Gana quien llegue primero a ${n}` },
-      pack: { label: "Pack", names: { mix: "Mezcla", everyday: "Del día a día", date: "Noche de cita", travel: "Viajes", food: "Comida", dreams: "Sueños", ...couplePackNames("es"), general: "Trivial navideño", movies: "Películas de Navidad", songs: "Canciones de Navidad", riddles: "Adivinanzas", emoji: "Quiz de emojis" } },
+      pack: { label: "Pack", names: { mix: "Mezcla", everyday: "Del día a día", date: "Noche de cita", travel: "Viajes", food: "Comida", dreams: "Sueños", ...couplePackNames("es"), general: "Trivial navideño", movies: "Películas de Navidad", songs: "Canciones de Navidad", riddles: "Adivinanzas", emoji: "Quiz de emojis", newyear: "Año Nuevo" } },
       rounds: { label: "Rondas", about: (n) => `${n} preguntas` },
       holes: { label: "Hoyos", about: (n) => `Una ronda de ${n} hoyos` },
       course: { label: "Recorrido", names: { lily: "Parque de los Setos", neon: "Ciudad Neón", canyon: "Mesetas del Cañón", frost: "Pico Helado" } },
@@ -491,7 +491,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     opt: {
       tc: { label: "Tempo", about: (m, i) => (i ? `${m} min cada, mais ${i} s por lance` : `${m} min cada`) },
       points: { label: "Pontos", about: (n) => `Vence quem chegar primeiro a ${n}` },
-      pack: { label: "Pacote", names: { mix: "Mistura", everyday: "Dia a dia", date: "Noite a dois", travel: "Viagens", food: "Comida", dreams: "Sonhos", ...couplePackNames("pt"), general: "Perguntas de Natal", movies: "Filmes de Natal", songs: "Músicas de Natal", riddles: "Charadas", emoji: "Quiz de emojis" } },
+      pack: { label: "Pacote", names: { mix: "Mistura", everyday: "Dia a dia", date: "Noite a dois", travel: "Viagens", food: "Comida", dreams: "Sonhos", ...couplePackNames("pt"), general: "Perguntas de Natal", movies: "Filmes de Natal", songs: "Músicas de Natal", riddles: "Charadas", emoji: "Quiz de emojis", newyear: "Ano-Novo" } },
       rounds: { label: "Rodadas", about: (n) => `${n} perguntas` },
       holes: { label: "Buracos", about: (n) => `Uma rodada de ${n} buracos` },
       course: { label: "Percurso", names: { lily: "Parque das Sebes", neon: "Cidade Neon", canyon: "Mesas do Cânion", frost: "Pico Gelado" } },
@@ -614,7 +614,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     opt: {
       tc: { label: "Süre", about: (m, i) => (i ? `Kişi başı ${m} dk, her hamlede +${i} sn` : `Kişi başı ${m} dk`) },
       points: { label: "Puan", about: (n) => `${n} puana ilk ulaşan kazanır` },
-      pack: { label: "Paket", names: { mix: "Karışık", everyday: "Günlük", date: "Buluşma gecesi", travel: "Seyahat", food: "Yemek", dreams: "Hayaller", ...couplePackNames("tr"), general: "Noel ve yılbaşı", movies: "Noel filmleri", songs: "Noel şarkıları", riddles: "Bilmeceler", emoji: "Emoji yarışması" } },
+      pack: { label: "Paket", names: { mix: "Karışık", everyday: "Günlük", date: "Buluşma gecesi", travel: "Seyahat", food: "Yemek", dreams: "Hayaller", ...couplePackNames("tr"), general: "Noel ve yılbaşı", movies: "Noel filmleri", songs: "Noel şarkıları", riddles: "Bilmeceler", emoji: "Emoji yarışması", newyear: "Yeni yıl" } },
       rounds: { label: "Tur", about: (n) => `${n} soru` },
       holes: { label: "Delik", about: (n) => `${n} delikli bir tur` },
       course: { label: "Parkur", names: { lily: "Çit Parkı", neon: "Neon Şehir", canyon: "Kanyon Tepeleri", frost: "Buzlu Zirve" } },
@@ -737,7 +737,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     opt: {
       tc: { label: "Temps", about: (m, i) => (i ? `${m} min chacun, plus ${i} s par coup` : `${m} min chacun`) },
       points: { label: "Points", about: (n) => `Le premier à ${n} points gagne` },
-      pack: { label: "Pack", names: { mix: "Mélange", everyday: "Au quotidien", date: "Soirée en amoureux", travel: "Voyage", food: "Gourmandise", dreams: "Rêves", ...couplePackNames("fr"), general: "Quiz de Noël", movies: "Films de Noël", songs: "Chansons de Noël", riddles: "Devinettes", emoji: "Quiz emoji" } },
+      pack: { label: "Pack", names: { mix: "Mélange", everyday: "Au quotidien", date: "Soirée en amoureux", travel: "Voyage", food: "Gourmandise", dreams: "Rêves", ...couplePackNames("fr"), general: "Quiz de Noël", movies: "Films de Noël", songs: "Chansons de Noël", riddles: "Devinettes", emoji: "Quiz emoji", newyear: "Nouvel An" } },
       rounds: { label: "Manches", about: (n) => `${n} questions` },
       holes: { label: "Trous", about: (n) => `Une partie de ${n} trous` },
       course: { label: "Parcours", names: { lily: "Parc des Haies", neon: "Ville Néon", canyon: "Mesas du Canyon", frost: "Pic Gelé" } },
@@ -860,7 +860,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     opt: {
       tc: { label: "Bedenkzeit", about: (m, i) => (i ? `${m} Min. pro Person, plus ${i} s pro Zug` : `${m} Min. pro Person`) },
       points: { label: "Punkte", about: (n) => `Wer zuerst ${n} Punkte hat, gewinnt` },
-      pack: { label: "Paket", names: { mix: "Mix", everyday: "Alltag", date: "Date-Abend", travel: "Reisen", food: "Essen", dreams: "Träume", ...couplePackNames("de"), general: "Weihnachtsquiz", movies: "Weihnachtsfilme", songs: "Weihnachtslieder", riddles: "Rätsel", emoji: "Emoji-Quiz" } },
+      pack: { label: "Paket", names: { mix: "Mix", everyday: "Alltag", date: "Date-Abend", travel: "Reisen", food: "Essen", dreams: "Träume", ...couplePackNames("de"), general: "Weihnachtsquiz", movies: "Weihnachtsfilme", songs: "Weihnachtslieder", riddles: "Rätsel", emoji: "Emoji-Quiz", newyear: "Silvester" } },
       rounds: { label: "Runden", about: (n) => `${n} Fragen` },
       holes: { label: "Löcher", about: (n) => `Eine Runde mit ${n} Löchern` },
       course: { label: "Platz", names: { lily: "Heckenpark", neon: "Neonstadt", canyon: "Canyon-Tafelberge", frost: "Frostgipfel" } },
@@ -983,7 +983,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     opt: {
       tc: { label: "Tempo", about: (m, i) => (i ? `${m} min a testa, più ${i} s per mossa` : `${m} min a testa`) },
       points: { label: "Punti", about: (n) => `Vince chi arriva prima a ${n} punti` },
-      pack: { label: "Pacchetto", names: { mix: "Misto", everyday: "Di tutti i giorni", date: "Serata romantica", travel: "Viaggi", food: "Cibo", dreams: "Sogni", ...couplePackNames("it"), general: "Quiz di Natale", movies: "Film di Natale", songs: "Canzoni di Natale", riddles: "Indovinelli", emoji: "Quiz con le emoji" } },
+      pack: { label: "Pacchetto", names: { mix: "Misto", everyday: "Di tutti i giorni", date: "Serata romantica", travel: "Viaggi", food: "Cibo", dreams: "Sogni", ...couplePackNames("it"), general: "Quiz di Natale", movies: "Film di Natale", songs: "Canzoni di Natale", riddles: "Indovinelli", emoji: "Quiz con le emoji", newyear: "Capodanno" } },
       rounds: { label: "Round", about: (n) => `${n} domande` },
       holes: { label: "Buche", about: (n) => `Un giro di ${n} buche` },
       course: { label: "Percorso", names: { lily: "Parco delle Siepi", neon: "Città Neon", canyon: "Altopiani del Canyon", frost: "Picco Gelato" } },
@@ -1106,7 +1106,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     opt: {
       tc: { label: "Czas", about: (m, i) => (i ? `${m} min na gracza, plus ${i} s na ruch` : `${m} min na gracza`) },
       points: { label: "Punkty", about: (n) => `Wygrywa pierwszy, kto zdobędzie ${n} pkt` },
-      pack: { label: "Zestaw", names: { mix: "Mix", everyday: "Na co dzień", date: "Randka", travel: "Podróże", food: "Jedzenie", dreams: "Marzenia", ...couplePackNames("pl"), general: "Quiz świąteczny", movies: "Filmy świąteczne", songs: "Piosenki świąteczne", riddles: "Zagadki", emoji: "Quiz emoji" } },
+      pack: { label: "Zestaw", names: { mix: "Mix", everyday: "Na co dzień", date: "Randka", travel: "Podróże", food: "Jedzenie", dreams: "Marzenia", ...couplePackNames("pl"), general: "Quiz świąteczny", movies: "Filmy świąteczne", songs: "Piosenki świąteczne", riddles: "Zagadki", emoji: "Quiz emoji", newyear: "Sylwester" } },
       rounds: { label: "Rundy", about: (n) => `Pytania: ${n}` },
       holes: { label: "Dołki", about: (n) => `Runda na ${n} dołków` },
       course: { label: "Pole", names: { lily: "Park Żywopłotów", neon: "Neonowe Miasto", canyon: "Kanionowe Płaskowyże", frost: "Mroźny Szczyt" } },

@@ -3,13 +3,13 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   "source": "new-years-eve-party-games",
   "slug": "brincadeiras-de-ano-novo",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "Brincadeiras de Ano-Novo: 15 ideias para a família e adultos",
   "seoTitle": "Brincadeiras de Ano-Novo em família (15) | GameLake",
-  "description": "15 brincadeiras de Ano-Novo e Réveillon para adultos, família e crianças: bingo de Ano-Novo, corrida de fogos à meia-noite, quiz e mímica de metas.",
+  "description": "15 brincadeiras de Ano-Novo e Réveillon para adultos, família e crianças: bingo de Ano-Novo, quiz de Ano-Novo na TV, isto ou aquilo e mímica de metas.",
   "published": "2026-11-16",
   "updated": "2026-11-16",
-  "answer": "As melhores **brincadeiras de Ano-Novo** preenchem as horas antes da meia-noite e terminam com tudo na contagem regressiva. Aqui estão **15 ideias** para **adultos, família e crianças**: **bingo de Ano-Novo**, **perguntas de Ano-Novo**, uma **corrida de fogos à meia-noite** no celular de cada um, mímica de metas e jogos tranquilos para depois da virada. Vários são **online**, então os amigos que estão longe entram pelo próprio celular. Tudo o que temos para a noite está na página de [jogos de Ano-Novo](/pt/jogos-de-ano-novo/).",
+  "answer": "As melhores **brincadeiras de Ano-Novo** preenchem as horas antes da meia-noite, para que todo mundo esteja junto quando começar a contagem regressiva. Aqui estão **15 ideias** para **adultos, família e crianças**: **bingo de Ano-Novo**, um **quiz de Ano-Novo** na TV, um jogo de desenho, mímica de metas e jogos tranquilos para depois da virada. Vários são **online**, então os amigos que estão longe entram pelo próprio celular. Tudo o que temos para a noite está na página de [jogos de Ano-Novo](/pt/jogos-de-ano-novo/).",
   "sections": [
     {
       "heading": "Brincadeiras para a contagem regressiva",
@@ -17,9 +17,9 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "**Corrida de fogos à meia-noite.** Todo mundo abre [Fogos de Artifício](/pt/jogos/fogos-de-artificio/) no modo Meia-noite: o show segue o relógio de verdade, então os últimos dez segundos caem bem na contagem regressiva. Quem tiver mais pontos na virada escolhe a primeira música do ano.",
+            "**Quiz de Ano-Novo na TV.** Coloque o [quiz de Ano-Novo](/pt/jogos/quiz-de-ano-novo/) na maior tela e joguem em times, ou cada um entra online pelo celular (até 8). Prefere ler em voz alta? Nossas [perguntas de Ano-Novo](/pt/guias/perguntas-de-ano-novo/) vêm com respostas.",
             "**Bingo de Ano-Novo.** Imprima cartelas, cante os números e dê um prêmio pequeno para linha e cartela cheia. O [bingo de Ano-Novo](/pt/jogos/bingo-de-ano-novo/) canta as bolas em voz alta, imprime cartelas e joga online com até 8.",
-            "**Quiz de Ano-Novo.** Equipes respondem sobre tradições, o calendário e fogos de artifício. Nossas [perguntas de Ano-Novo](/pt/guias/perguntas-de-ano-novo/) vêm com respostas, prontas para ler em voz alta.",
+            "**O ano em fotos.** Cada um escolhe três fotos do seu ano. Mostre uma de cada vez e os outros adivinham o mês; quem chegar mais perto ganha um ponto.",
             "**Desenhe o ano.** Uma pessoa desenha um momento do ano que passou e os outros adivinham. [Desenhe e Adivinhe](/pt/jogos/desenhe-e-adivinhe/) organiza tudo com cronômetro para até 8 jogadores, cada um no seu celular.",
             "**Mímica de metas.** Escreva metas em papeizinhos (aprender violão, correr uma maratona, parar de apertar soneca) e faça a mímica sem falar."
           ]
@@ -70,15 +70,15 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "Quais são boas brincadeiras de Réveillon para adultos?",
-      "Bingo de Ano-Novo com prêmios de verdade, um quiz de Ano-Novo, duas verdades e uma meta e perguntas isto ou aquilo funcionam muito bem, e uma corrida de fogos à meia-noite transforma a própria contagem regressiva em jogo."
+      "Bingo de Ano-Novo com prêmios de verdade, um quiz de Ano-Novo em times, duas verdades e uma meta e perguntas isto ou aquilo funcionam muito bem."
     ],
     [
       "Que brincadeiras de Ano-Novo a família toda pode jogar?",
       "Bingo, desenhe e adivinhe e caça-palavras servem para todas as idades: crianças e avós jogam no mesmo time, e a contagem regressiva de balões entretém os pequenos até a hora de dormir."
     ],
     [
-      "Como jogar na hora da virada?",
-      "Abra Fogos de Artifício no modo Meia-noite alguns minutos antes: o show segue o seu relógio, os últimos dez segundos são um grande final e a tela final diz Feliz Ano-Novo."
+      "O que jogar logo antes da virada?",
+      "Uma rodada de quiz: comece meia hora antes, leia o placar logo antes da meia-noite e depois larguem os celulares e façam a contagem regressiva juntos, em voz alta."
     ],
     [
       "Dá para jogar online com amigos que estão longe?",

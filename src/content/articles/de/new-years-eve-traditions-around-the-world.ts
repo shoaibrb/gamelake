@@ -3,7 +3,7 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   "source": "new-years-eve-traditions-around-the-world",
   "slug": "silvester-braeuche-weltweit",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "Silvester-Bräuche weltweit: 18 Länder",
   "seoTitle": "Silvester-Bräuche weltweit (18 Länder) | GameLake",
   "description": "Silvesterbräuche aus 18 Ländern: Dinner for One und Bleigießen in Deutschland, 12 Trauben in Spanien, Weiß in Brasilien, 108 Glockenschläge in Japan.",
@@ -65,7 +65,7 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "**Die 12-Trauben-Challenge.** Jeder bekommt 12 Trauben, und auf dem Fernseher läuft die letzte Minute vom [Feuerwerk-Countdown](/de/spiele/feuerwerk-countdown/): eine Traube zu jeder der letzten 12 Sekunden.",
+            "**Die 12-Trauben-Challenge.** Jeder bekommt 12 Trauben, alle zählen die letzten 12 Sekunden vor Mitternacht laut herunter und essen bei jeder Sekunde eine Traube.",
             "**Bräuche raten.** Einen Brauch von dieser Seite (über sieben Wellen springen, der leere Koffer) vorspielen oder zeichnen, die anderen raten, oder [Zeichnen und Raten](/de/spiele/zeichnen-und-raten/) spielen.",
             "**Tombala-Abend.** Wie türkische Familien vor Mitternacht [Silvester-Bingo](/de/spiele/silvester-bingo/) spielen.",
             "**Ein Bräuche-Quiz.** Stellt die Fragen aus unserem [Silvester-Quiz](/de/ratgeber/silvester-quiz-fragen-antworten/); die erste Runde dreht sich um Bräuche weltweit."
