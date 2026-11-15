@@ -140,6 +140,12 @@
 .chiFull {
   box-shadow: 0 0 10px #ffcf5a;
 }
+.chiNeed {
+  box-shadow: inset 0 0 0 1.5px rgba(255, 207, 90, 0.6);
+}
+.chiNeed > span {
+  opacity: 0.7;
+}
 .ready {
   font-size: 10px;
   font-weight: 700;
