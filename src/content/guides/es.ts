@@ -1144,6 +1144,30 @@ const es: GuideSet = {
         ["¿Ragdoll Ruckus es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
       ],
     },
+    rooftop: {
+      intro:
+        "Rooftop Scramble es un juego de parkour gratis para el navegador: una carrera sin fin por los tejados de la ciudad para hasta 8 jugadores. Cambia de carril, salta vallas y huecos, deslízate bajo la ropa tendida, gira en cada esquina y no dejes que te alcance la bandada de palomas que persigue a los últimos. Juega solo contra Hops, en Dúos, donde los compañeros se impulsan entre sí, o crea un grupo y echa una carrera online con tus amigos.",
+      howTo: [
+        "En el móvil desliza a la izquierda o a la derecha para cambiar de carril, hacia arriba para saltar y hacia abajo para deslizarte. En el ordenador usa ← → (A D) para moverte, ↑ / W / Espacio para saltar y ↓ / S / Mayús para deslizarte.",
+        "Cada tejado acaba en una esquina. Desliza (o pulsa) hacia el giro al acercarte: la flecha se pone verde cuando el giro cuenta y sales de la esquina por el mismo carril por el que entraste. Si no giras, te comes la pared.",
+        "Q desequilibra al corredor que tienes al lado o justo delante (en Dúos impulsa a tu compañero y también sirve para contraatacar un empujón). E usa tu potenciador y R se lo da a otro.",
+        "Potenciadores: Turbo, Escudo burbuja y Doble salto te ayudan; Granada pegajosa y Pista de hielo hacen tropezar a quien viene detrás; Bolsa de pan y Globo de agua se lanzan a alguien que va delante (un anillo rojo marca dónde caen).",
+        "La bandada de palomas persigue a los últimos y cada vez va más rápido. Si te quedas muy atrás, te atrapa. Gana el último corredor (o equipo) que siga corriendo. Para jugar con amigos, toca Jugar con amigos, comparte la invitación, cada uno toca un sitio y el anfitrión empieza la carrera; Hops ocupa los sitios libres.",
+      ],
+      tips: [
+        "Desliza para girar un segundo antes de la esquina. Aún puedes cambiar de carril al acercarte: deslizar hacia el giro te mueve un carril y además cuenta como giro.",
+        "El pan atrae a las palomas sobre quien lo recibe, y sobre ti si pasas por tus propias migas.",
+        "En Dúos ponte justo detrás de tu compañero y pulsa Q para lanzarlo en un gran salto hacia delante.",
+        "¿Te empujan? Pulsa Q a tiempo para contraatacar y el que cae es tu rival.",
+        "Las cajas del final de la carrera traen más objetos para lanzar, así que ir atrás no es el fin.",
+      ],
+      faq: [
+        ["¿Cuántas personas pueden jugar juntas a Rooftop Scramble?", "Hasta 8 en un grupo, online. Hops corre en los sitios libres, así que podéis empezar solo dos."],
+        ["¿Qué es Dúos?", "Equipos de dos: tú y tu compañero os atravesáis, tus empujones nunca le afectan y podéis impulsaros hacia delante. Gana el último equipo que siga corriendo."],
+        ["¿Puedo jugar a Rooftop Scramble en el móvil?", "Sí. Está hecho para deslizar: izquierda y derecha para cambiar de carril y girar, arriba para saltar y abajo para deslizarte, con botones para empujar y usar potenciadores. En el ordenador se juega con el teclado."],
+        ["¿Rooftop Scramble es gratis?", "Sí. Juega gratis en el navegador, sin descargas ni cuenta. Con las monedas de tus carreras compras sudaderas, zapatillas y estelas en Estilos."],
+      ],
+    },
     drift: {
       intro:
         "Juega a Drift Racing, un juego de drift gratis online: ocho coches, dos vueltas y cuatro circuitos 3D, vistos desde detrás de tu coche. Corre en Circuito Medianoche, una ciudad de neón por la noche; Ciudad Sakura, calles al sol; Cañón de las Dunas, un desierto al atardecer; o Paso Helado, una carretera de montaña con hielo. Elige un cupé GT, un compacto o un muscle car en el garaje, derrapa en las curvas para sumar puntos y llenar el nitro, usa el turbo en las rectas y no te acerques a los muros ni a los demás coches, porque cada golpe te cuesta velocidad y el combo. Compite contra Hops y seis rivales en Fácil, Medio o Difícil, o contra hasta siete personas más en línea, desde el móvil o el ordenador.",

@@ -1143,6 +1143,30 @@ const fr: GuideSet = {
         ["Ragdoll Ruckus est-il gratuit ?", "Oui. Jouez gratuitement dans votre navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
       ],
     },
+    rooftop: {
+      intro:
+        "Rooftop Scramble est un jeu de parkour gratuit dans le navigateur : une course sans fin sur les toits de la ville, jusqu'à 8 joueurs. Change de couloir, saute les barrières et les vides, glisse sous les cordes à linge, tourne à chaque angle et garde une longueur d'avance sur la nuée de pigeons qui chasse les derniers. Joue en solo contre Hops, en Duos où les coéquipiers se propulsent l'un l'autre, ou crée un groupe et fais la course en ligne avec tes amis.",
+      howTo: [
+        "Sur téléphone, glisse à gauche ou à droite pour changer de couloir, vers le haut pour sauter et vers le bas pour glisser. Sur ordinateur, utilise ← → (A D) pour te déplacer, ↑ / W / Espace pour sauter et ↓ / S / Maj pour glisser.",
+        "Chaque toit se termine par un angle. Glisse (ou appuie) vers le virage en arrivant : la flèche passe au vert quand le virage est pris en compte, et tu ressors de l'angle dans le couloir où tu es entré. Rate-le et tu fonces dans le mur.",
+        "Q déséquilibre le coureur à côté de toi ou juste devant (en Duos, ça propulse ton coéquipier, et ça contre une poussée contre toi). E utilise ton bonus et R le donne à quelqu'un d'autre.",
+        "Bonus : Turbo, Bouclier bulle et Double saut t'aident ; Grenade gluante et Patinoire font tomber ceux qui suivent ; Sac de pain et Ballon d'eau se lancent sur quelqu'un devant (un anneau rouge montre où ils tombent).",
+        "La nuée de pigeons chasse l'arrière de la course et accélère avec le temps. Trop loin derrière, elle te rattrape. Le dernier coureur (ou la dernière équipe) encore en course gagne. Pour jouer entre amis, touche Jouer avec des amis, partage l'invitation, chacun touche une place et l'hôte lance la course ; Hops prend les places libres.",
+      ],
+      tips: [
+        "Glisse pour le virage une seconde avant l'angle. Tu peux encore changer de couloir en arrivant : glisser vers le virage te décale d'un couloir et compte aussi comme virage.",
+        "Le pain attire les pigeons sur celui qu'il touche, et sur toi si tu passes dans tes propres miettes.",
+        "En Duos, colle-toi derrière ton coéquipier et appuie sur Q pour le propulser dans un grand bond en avant.",
+        "Poussé ? Appuie sur Q à temps pour contrer et c'est ton rival qui tombe.",
+        "Les caisses à l'arrière de la course contiennent plus d'objets à lancer, alors être derrière n'est pas la fin.",
+      ],
+      faq: [
+        ["Combien de personnes peuvent jouer ensemble à Rooftop Scramble ?", "Jusqu'à 8 dans un groupe, en ligne. Hops court aux places libres, donc vous pouvez commencer à deux."],
+        ["C'est quoi, Duos ?", "Des équipes de deux : ton coéquipier et toi passez l'un à travers l'autre, tes poussées ne le touchent jamais et vous pouvez vous propulser en avant. La dernière équipe encore en course gagne."],
+        ["Peut-on jouer à Rooftop Scramble sur téléphone ?", "Oui. Le jeu est fait pour les glissements : gauche et droite pour changer de couloir et tourner, haut pour sauter, bas pour glisser, avec des boutons pour pousser et utiliser les bonus. Sur ordinateur, il se joue au clavier."],
+        ["Rooftop Scramble est-il gratuit ?", "Oui. Joue gratuitement dans ton navigateur, sans téléchargement ni compte. Les pièces de tes courses achètent sweats, baskets et traînées dans Looks."],
+      ],
+    },
     drift: {
       intro:
         "Jouez à Drift Racing, un jeu de drift gratuit en ligne : huit voitures, deux tours et quatre circuits en 3D, vus depuis derrière votre voiture. Courez sur le Circuit de Minuit, une ville néon la nuit ; Sakura City, des rues ensoleillées ; le Canyon des Dunes, un désert au coucher du soleil ; ou le Col du Givre, une route de montagne verglacée. Choisissez un coupé GT, une citadine ou une muscle car au garage, glissez dans les virages pour marquer des points de drift et remplir la nitro, boostez dans les lignes droites et évitez les murs et les autres voitures, car chaque choc vous coûte de la vitesse et votre combo. Affrontez Hops et six rivaux en Facile, Moyen ou Difficile, ou jusqu'à sept autres joueurs en ligne, sur téléphone ou ordinateur.",

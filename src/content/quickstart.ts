@@ -523,6 +523,16 @@ const QUICK: Record<string, Quick> = {
     it: ["Sterza con ◀ ▶ (← → sul computer); sul telefono accelera da solo.", "Sterza in curva con velocità per scivolare; Drift (Spazio) vale più punti.", "Usa il turbo sui rettilinei, evita i muri e chiudi per primo i due giri."],
     pl: ["Skręcaj ◀ ▶ (← → na komputerze); na telefonie gaz działa sam.", "Skręć w zakręt z prędkością, żeby wpaść w poślizg; Drift (spacja) daje więcej punktów.", "Odpalaj turbo na prostych, unikaj ścian i przejedź dwa okrążenia pierwszy."],
   },
+  rooftop: {
+    en: ["Swipe ◀ ▶ to change lane and to turn at corners; up jumps, down slides.", "Dodge the barriers, gaps and washing lines, and grab power-ups.", "Stay ahead of the pigeon flock: the last runner still going wins."],
+    es: ["Desliza ◀ ▶ para cambiar de carril y girar en las esquinas; arriba saltas, abajo te deslizas.", "Esquiva vallas, huecos y ropa tendida, y coge potenciadores.", "Que no te alcance la bandada: gana el último que siga corriendo."],
+    pt: ["Deslize ◀ ▶ para trocar de faixa e virar nas esquinas; para cima pula, para baixo desliza.", "Desvie das barreiras, vãos e varais, e pegue poderes.", "Fique à frente do bando de pombos: vence o último que continuar correndo."],
+    tr: ["Şerit değiştirmek ve köşede dönmek için ◀ ▶ kaydır; yukarı zıplar, aşağı kayar.", "Bariyerlerden, boşluklardan ve çamaşır iplerinden kaç, güçlendirmeleri topla.", "Güvercin sürüsünün önünde kal: hâlâ koşan son koşucu kazanır."],
+    fr: ["Glisse ◀ ▶ pour changer de couloir et tourner aux angles ; en haut tu sautes, en bas tu glisses.", "Évite barrières, vides et cordes à linge, et ramasse les bonus.", "Garde ton avance sur les pigeons : le dernier encore en course gagne."],
+    de: ["Wisch ◀ ▶, um die Spur zu wechseln und an Ecken abzubiegen; hoch springt, runter rutscht.", "Weich Absperrungen, Lücken und Wäscheleinen aus und schnapp dir Power-ups.", "Bleib vor dem Taubenschwarm: Wer zuletzt noch läuft, gewinnt."],
+    it: ["Scorri ◀ ▶ per cambiare corsia e girare agli angoli; su salti, giù scivoli.", "Evita barriere, vuoti e fili del bucato, e prendi i potenziamenti.", "Resta davanti allo stormo: vince l'ultimo ancora in corsa."],
+    pl: ["Przesuwaj ◀ ▶, żeby zmieniać tor i skręcać na rogach; w górę skok, w dół ślizg.", "Omijaj barierki, przepaści i sznury z praniem, zbieraj wzmocnienia.", "Uciekaj przed stadem gołębi: wygrywa ostatni, który wciąż biegnie."],
+  },
   stickragdoll: {
     en: ["Pick a fighter. Move, jump and hold back to block.", "Punch, kick and launch for combos; grab to throw or pick up weapons.", "Use your Special when the meter glows. Win 2 rounds."],
     es: ["Elige luchador. Muévete, salta y mantén atrás para cubrirte.", "Puño, patada y lanzar para combos; agarra para lanzar o coger armas.", "Usa el Especial cuando brille el medidor. Gana 2 rondas."],

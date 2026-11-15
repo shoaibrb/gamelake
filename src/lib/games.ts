@@ -1085,7 +1085,6 @@ export const games: Game[] = [
     id: "rooftop",
     art: "rooftop",
     category: "arcade",
-    playtest: true,
     embeddable: false,
     name: { en: "Rooftop Scramble", es: "Rooftop Scramble", pt: "Rooftop Scramble", tr: "Rooftop Scramble", fr: "Rooftop Scramble", de: "Rooftop Scramble", it: "Rooftop Scramble", pl: "Rooftop Scramble" },
     slug: { en: "rooftop-scramble", es: "rooftop-scramble", pt: "rooftop-scramble", tr: "rooftop-scramble", fr: "rooftop-scramble", de: "rooftop-scramble", it: "rooftop-scramble", pl: "rooftop-scramble" },

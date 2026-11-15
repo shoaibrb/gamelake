@@ -8,6 +8,8 @@ import t_how_to_drift from "./how-to-drift";
 import t_what_is_drifting from "./what-is-drifting";
 import t_best_drift_cars from "./best-drift-cars";
 import t_ragdoll_fight_tips from "./ragdoll-fight-tips";
+import t_how_to_play_rooftop_scramble from "./how-to-play-rooftop-scramble";
+import t_parkour_race_tips from "./parkour-race-tips";
 import t_what_is_a_parry from "./what-is-a-parry";
 import t_what_is_ragdoll_physics from "./what-is-ragdoll-physics";
 import neverHaveIEverQuestions from "./never-have-i-ever-questions";
@@ -431,6 +433,8 @@ export const translations: TranslatedArticle[] = [
   t_what_is_drifting,
   t_best_drift_cars,
   t_ragdoll_fight_tips,
+  t_how_to_play_rooftop_scramble,
+  t_parkour_race_tips,
   t_what_is_a_parry,
   t_what_is_ragdoll_physics,
   t_crazy_eights_rules,

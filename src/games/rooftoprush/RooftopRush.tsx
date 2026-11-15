@@ -14,10 +14,11 @@ import { useTable } from "../shared/useTable";
 import { cleanCode, showCode, validCode } from "../shared/tableProtocol";
 import { applyAct, makeRace, RoofClient, type Act, type LiveOut, type LiveSnap } from "./live";
 import s from "./rooftoprush.module.css";
+import { roofStrings, say } from "./strings";
+import type { Locale } from "@/lib/i18n";
 
 const COLORS = ["#c8f53b", "#ff6b2c", "#9b6dd6", "#1fd1c1", "#ff7aa8", "#ffd166", "#5b8def", "#ef476f"];
 const NAMES = ["You", "Maya", "Leo", "Ana", "Kai", "Zed", "Rio", "Ivy"];
-const POWER_NAME: Record<Power, string> = { speed: "Speed Boost", shield: "Bubble Shield", sticky: "Sticky Grenade", ice: "Ice Rink", double: "Double Jump", bread: "Bread Bag", balloon: "Water Balloon" };
 const POWER_COLOR: Record<Power, string> = { speed: "#ffd23a", shield: "#5fe3ff", sticky: "#5ed12f", ice: "#bfefff", double: "#ff7aa8", bread: "#e0a54f", balloon: "#3fb6ff" };
 /** The same icons the power-ups have on the roofs, flat for the dock. */
 function PowerIcon({ p }: { p: Power }) {
@@ -41,7 +42,10 @@ type Hud = {
   feed: { text: string; color: string; age: number }[]; throwAt: string | null; incoming: boolean; watching: string | null; reach: string | null; mate: string | null; pushedBy: string | null; counterT: number; grabbing: string | null; grabbedBy: string | null; breakTaps: number; team: number; turn: "L" | "R" | null; turnSet: boolean; ev: string | null; over: boolean; sport: number; t: number; fallen: boolean;
 };
 
-export default function RooftopRush() {
+export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
+  const t = roofStrings[locale];
+  /** A runner's name as shown: the engine calls you "You". */
+  const nm = (n: string) => (n === "You" ? t.you : n);
   const [phase, setPhase] = useState<"menu" | "count" | "run" | "done">("menu");
   const [count, setCount] = useState(3);
   const [runners, setRunners] = useState(6);
@@ -68,7 +72,7 @@ export default function RooftopRush() {
   const startOnline = useRef<(sn: LiveSnap) => void>(() => {});
   const table = useTable({
     game: "rooftop",
-    locale: "en",
+    locale,
     onLive: (d) => {
       const m = d as LiveOut;
       if (m.k === "s" && m.st && (!client.current || client.current.matchId !== m.id)) startOnline.current(m);
@@ -138,7 +142,7 @@ export default function RooftopRush() {
   startOnline.current = (sn: LiveSnap) => {
     const v = table.view;
     const seat = v?.you ?? 0;
-    const names = Array.from({ length: sn.n }, (_, k) => (k === seat ? "You" : v?.seats[k]?.bot ? "Hops" : v?.seats[k]?.name ?? "Runner"));
+    const names = Array.from({ length: sn.n }, (_, k) => (k === seat ? "You" : v?.seats[k]?.bot ? "Hops" : v?.seats[k]?.name ?? t.runner));
     // two Hops in one race get told apart
     let h = 0;
     names.forEach((n, k) => { if (n === "Hops" && sn.bots[k]) names[k] = h++ ? `Hops ${h}` : "Hops"; });
@@ -349,14 +353,14 @@ export default function RooftopRush() {
         const dist = Math.max(0, Math.round(r.S(me))), flock = Math.max(0, Math.round(r.S(me) - r.chase));
         // the numbers that tick every moment go straight into the page; the whole screen only redraws when
         // something it shows has changed (a redraw 8× a second made phones drop frames)
-        if (distEl.current) distEl.current.textContent = dist.toLocaleString("en");
+        if (distEl.current) distEl.current.textContent = dist.toLocaleString(locale);
         if (flockEl.current) flockEl.current.textContent = `${flock} m`;
         const next = {
           dist, place: me.place, of: r.runners.length, coins: me.coins, power: me.power,
           target: tgt?.name ?? null, targetTrapped: !!tgt && tgt.trapped > 0, trapped: me.trapped > 0, wriggle: me.wriggle, out: me.out,
           flock,
           board: [...r.runners].sort((a, b) => a.place - b.place).map((x) => ({ name: x.name, color: x.color, out: x.out, trapped: x.trapped > 0, shield: x.shield > 0, team: x.team })),
-          feed: r.feed.filter((f) => r.t - f.t < 3.5 && (!/ bumped /.test(f.text) || f.text.includes("You"))).slice(-3).map((f) => ({ text: f.text.replace(/^You was /, "You were ").replace(/^You is /, "You are "), color: f.color, age: r.t - f.t })),
+          feed: r.feed.filter((f) => r.t - f.t < 3.5 && (!/ bumped /.test(f.text) || f.text.includes("You"))).slice(-3).map((f) => ({ text: say(locale, f.text), color: f.color, age: r.t - f.t })),
           turn: (!me.turned && me.d > s0.len - r.turnWindow(me) && me.d < s0.len + 1) || (me.turned && me.fall <= 0 && me.hold <= 0 && me.d > s0.len - r.turnWindow(me) - 40) ? s0.turn : null,
           turnSet: me.turned && me.hold <= 0,
           throwAt: me.power && THROWS.includes(me.power) ? r.throwTarget(me, me.power)?.name ?? null : null,
@@ -364,7 +368,7 @@ export default function RooftopRush() {
           watching: me.out && !r.over && r.t - me.outAt > 1.9 ? (r.runners.find((o) => !o.out && me.team >= 0 && o.team === me.team) ?? [...r.runners].filter((o) => !o.out).sort((a, b) => r.S(b) - r.S(a))[0])?.name ?? null : null,
           reach: r.pushReach(me)?.name ?? null, pushedBy: me.pushedBy >= 0 ? r.runners[me.pushedBy].name : null, counterT: me.counterT, mate: r.boostReach(me)?.name ?? null, team: me.team, grabbing: me.grabbing >= 0 ? r.runners[me.grabbing].name : null,
           grabbedBy: me.grabbedBy >= 0 ? r.runners[me.grabbedBy].name : null, breakTaps: me.breakTaps,
-          ev: me.ev && r.t - me.ev.t < 1.4 ? me.ev.text : null, over: r.over, sport: me.sport, t: r.t, fallen: me.fall > 0,
+          ev: me.ev && r.t - me.ev.t < 1.4 ? say(locale, me.ev.text) : null, over: r.over, sport: me.sport, t: r.t, fallen: me.fall > 0,
         };
         const key = JSON.stringify({ ...next, dist: 0, flock: next.flock < 12, t: 0, counterT: Math.round(next.counterT * 10), feed: next.feed.map((f) => [f.text, Math.round(f.age * 2)]) });
         if (key !== hudKey || r.over) { hudKey = key; setHud({ ...next, dist, flock }); }
@@ -382,7 +386,7 @@ export default function RooftopRush() {
     };
     raf.current = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf.current);
-  }, [phase]);
+  }, [phase, locale]);
 
   useEffect(() => () => world.current?.dispose(), []);
 
@@ -468,30 +472,30 @@ export default function RooftopRush() {
   };
   const modeSeg = (
     <div className={m.seg} style={{ flex: 1 }}>
-      <button type="button" className={!duos ? m.on : ""} onClick={() => setDuos(false)}>Solo</button>
-      <button type="button" className={duos ? m.on : ""} onClick={() => { setDuos(true); if (runners % 2) setRunners(runners + 1); }}>Duos</button>
+      <button type="button" className={!duos ? m.on : ""} onClick={() => setDuos(false)}>{t.solo}</button>
+      <button type="button" className={duos ? m.on : ""} onClick={() => { setDuos(true); if (runners % 2) setRunners(runners + 1); }}>{t.duos}</button>
     </div>
   );
   const numBtns = (ns: number[]) => ns.map((n) => (
-    <button type="button" key={n} className={runners === n ? m.on : ""} onClick={() => setRunners(n)} aria-label={`${n} runners`} style={narrow ? { width: 40 } : undefined}>{n}</button>
+    <button type="button" key={n} className={runners === n ? m.on : ""} onClick={() => setRunners(n)} aria-label={t.nRunners(n)} style={narrow ? { width: 40 } : undefined}>{n}</button>
   ));
   const soundBtns = (
     <>
-      <button type="button" className={`${m.ico} ${snd.sfx ? "" : m.icoOff}`} aria-label={snd.sfx ? "Sound effects on" : "Sound effects off"} onClick={() => { unlock(); setMuted(snd.sfx); setSnd({ ...snd, sfx: !snd.sfx }); }}>
+      <button type="button" className={`${m.ico} ${snd.sfx ? "" : m.icoOff}`} aria-label={snd.sfx ? t.sfxOn : t.sfxOff} onClick={() => { unlock(); setMuted(snd.sfx); setSnd({ ...snd, sfx: !snd.sfx }); }}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />{snd.sfx ? <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /> : <path d="M17 9l5 6M22 9l-5 6" />}</svg>
       </button>
-      <button type="button" className={`${m.ico} ${snd.music ? "" : m.icoOff}`} aria-label={snd.music ? "Music on" : "Music off"} onClick={() => { unlock(); setMusic(!snd.music); setSnd({ ...snd, music: !snd.music }); }}>
+      <button type="button" className={`${m.ico} ${snd.music ? "" : m.icoOff}`} aria-label={snd.music ? t.musicOn : t.musicOff} onClick={() => { unlock(); setMusic(!snd.music); setSnd({ ...snd, music: !snd.music }); }}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 18V5l11-2v13" /><circle cx="6.5" cy="18" r="2.5" fill="currentColor" /><circle cx="17.5" cy="16" r="2.5" fill="currentColor" />{!snd.music && <path d="M3 3l18 18" />}</svg>
       </button>
     </>
   );
   const joinForm = (
     <form className={m.join} onSubmit={(e) => { e.preventDefault(); const c = cleanCode(codeIn); if (validCode(c)) void table.join(c); }}>
-      <input value={codeIn} onChange={(e) => setCodeIn(e.target.value)} placeholder="Party code" maxLength={8} aria-label="Party code" autoFocus />
-      <button type="submit" className={`${m.btn} ${m.ghost}`} disabled={!validCode(cleanCode(codeIn))}>Join</button>
+      <input value={codeIn} onChange={(e) => setCodeIn(e.target.value)} placeholder={t.partyCode} maxLength={8} aria-label={t.partyCode} autoFocus />
+      <button type="submit" className={`${m.btn} ${m.ghost}`} disabled={!validCode(cleanCode(codeIn))}>{t.join}</button>
     </form>
   );
-  const problemNote = table.problem ? <p className={m.note}>{table.problem === "full" ? "That party is full or already running." : table.problem === "gone" ? "That party has ended." : "Online play isn't available right now."}</p> : null;
+  const problemNote = table.problem ? <p className={m.note}>{table.problem === "full" ? t.full : table.problem === "gone" ? t.gone : t.offline}</p> : null;
 
   return (
     <div className={s.wrap} ref={wrap} onPointerDown={down} onPointerUp={up} onPointerCancel={() => { touch.current = null; }}
@@ -504,7 +508,7 @@ export default function RooftopRush() {
         {race.current?.runners.map((r: Runner) => (
           <div key={r.id} className={`${s.tag} ${r.id === meIx.current ? s.tagMe : ""}`} style={{ borderColor: r.color }}>
             <i style={{ background: r.color }} />
-            {r.name}
+            {nm(r.name)}
           </div>
         ))}
       </div>
@@ -512,15 +516,15 @@ export default function RooftopRush() {
       {hud && phase !== "menu" && (
         <>
           <div className={s.top}>
-            <div className={s.pill}><small>RUN</small><b ref={distEl}>{hud.dist.toLocaleString("en")}</b><small> m</small></div>
-            <div className={s.pill}><b className={s.lime}>{ord(hud.place)}</b><small> of {hud.of}</small></div>
+            <div className={s.pill}><small>{t.run}</small><b ref={distEl}>{hud.dist.toLocaleString(locale)}</b><small> m</small></div>
+            <div className={s.pill}><b className={s.lime}>{t.ord(hud.place)}</b><small>{t.of(hud.of)}</small></div>
             <div className={s.pill}><span className={s.coin} /><b>{hud.coins}</b></div>
             <span className={`${m.slot} ${m.hudSlot}`} data-player-tools />
           </div>
           <div className={s.board}>
             {hud.board.map((b, i) => (
               <div key={b.name} className={`${s.row} ${b.out ? s.rowOut : ""} ${b.name === "You" ? s.rowMe : ""}`}>
-                <span className={s.n}>{i + 1}</span><i style={{ background: b.color }} />{b.name}
+                <span className={s.n}>{i + 1}</span><i style={{ background: b.color }} />{nm(b.name)}
                 {b.team >= 0 && <em className={`${s.teamTag} ${b.team === hud.team ? s.teamMine : ""}`}>{b.team + 1}</em>}
                 {b.trapped && <em className={s.trap}>#</em>}{b.shield && <em className={s.sh} />}
               </div>
@@ -531,64 +535,64 @@ export default function RooftopRush() {
               <div key={i + f.text} className={s.toast} style={{ opacity: Math.min(1, 3.5 - f.age) }}><i style={{ background: f.color }} />{f.text}</div>
             ))}
           </div>
-          {hud.incoming && !hud.out && <div className={s.incoming}>Incoming! Change lane</div>}
+          {hud.incoming && !hud.out && <div className={s.incoming}>{t.incoming}</div>}
           {hud.out && hud.watching && (
             <div className={s.watch}>
-              <span><small>CAUGHT BY THE FLOCK</small>Watching {hud.watching}</span>
-              <button type="button" onClick={() => setPhase("done")}>Results</button>
+              <span><small>{t.caught}</small>{t.watching(nm(hud.watching))}</span>
+              <button type="button" onClick={() => setPhase("done")}>{t.results}</button>
             </div>
           )}
-          {hud.turn && !hud.out && <div className={`${s.turn} ${hud.turnSet ? s.turnSet : ""}`}>{hud.turnSet ? (hud.turn === "L" ? "⬅ Turning ✓" : "✓ Turning ➡") : hud.turn === "L" ? "⬅ Turn left" : "Turn right ➡"}</div>}
+          {hud.turn && !hud.out && <div className={`${s.turn} ${hud.turnSet ? s.turnSet : ""}`}>{hud.turnSet ? (hud.turn === "L" ? t.turningLeft : t.turningRight) : hud.turn === "L" ? t.turnLeft : t.turnRight}</div>}
           {hud.ev && !hud.trapped && !hud.out && <div className={s.ev}>{hud.ev}</div>}
           {hud.trapped && !hud.out && (
             <div className={s.trapBox}>
-              <b>Trapped!</b>
-              <span>Tap or swipe fast to wriggle free, or wait for a friend</span>
+              <b>{t.trapped}</b>
+              <span>{t.wriggle}</span>
               <div className={s.dots}>{[0, 1, 2, 3, 4, 5].map((k) => <i key={k} className={k < hud.wriggle ? s.dotOn : ""} />)}</div>
             </div>
           )}
           {hud.grabbedBy && !hud.out && (
             <div className={s.trapBox}>
-              <b>{hud.grabbedBy} grabbed you!</b>
-              <span>Tap or swipe fast to break free. Break free in time and {hud.grabbedBy} falls over.</span>
+              <b>{t.grabbedYou(nm(hud.grabbedBy))}</b>
+              <span>{t.breakFree(nm(hud.grabbedBy))}</span>
               <div className={s.dots}>{[0, 1, 2, 3, 4].map((k) => <i key={k} className={k < hud.breakTaps ? s.dotOn : ""} />)}</div>
             </div>
           )}
           {!hud.out && hud.pushedBy && (
             <button type="button" className={s.counterBtn} onClick={grab}>
-              COUNTER!<small>{hud.pushedBy} is pushing you · tap or Q</small>
+              {t.counter}<small>{t.pushing(nm(hud.pushedBy))}</small>
               <i style={{ width: `${Math.max(0, hud.counterT / 0.5) * 100}%` }} />
             </button>
           )}
           {!hud.out && !hud.pushedBy && (hud.mate || hud.reach) && (
             <button type="button" className={`${s.grabBtn} ${hud.mate ? s.boostBtn : ""}`} onClick={grab}>
               <span>{hud.mate ? "🚀" : "✋"}</span>
-              {hud.mate ? `Boost ${hud.mate}` : `Push ${hud.reach}`}
+              {hud.mate ? t.boost(nm(hud.mate)) : t.push(nm(hud.reach!))}
               <kbd className={s.kbd}>Q</kbd>
             </button>
           )}
           {!hud.out && (
-            <div className={`${s.flock} ${hud.flock < 12 ? s.flockNear : ""}`}><i />Pigeon flock <b ref={flockEl}>{hud.flock} m</b></div>
+            <div className={`${s.flock} ${hud.flock < 12 ? s.flockNear : ""}`}><i />{t.flock} <b ref={flockEl}>{hud.flock} m</b></div>
           )}
           {!hud.out && (
             <div className={s.pw}>
               {hud.power && DROPS.includes(hud.power) && (
-                <button type="button" key={"d" + hud.power} className={`${s.pwChip} ${s.pwDrop}`} onClick={self}>Drop ⬇ <kbd className={s.kbd}>E</kbd></button>
+                <button type="button" key={"d" + hud.power} className={`${s.pwChip} ${s.pwDrop}`} onClick={self}>{t.drop} <kbd className={s.kbd}>E</kbd></button>
               )}
               {hud.power && THROWS.includes(hud.power) && (
                 <button type="button" key={"t" + hud.power} className={`${s.pwChip} ${s.pwThrow}`} onClick={self}>
-                  {hud.throwAt ? `Throw at ${hud.throwAt}` : "Throw ahead"} <kbd className={s.kbd}>E</kbd>
+                  {hud.throwAt ? t.throwAt(nm(hud.throwAt)) : t.throwAhead} <kbd className={s.kbd}>E</kbd>
                 </button>
               )}
               {hud.power && !DROPS.includes(hud.power) && !THROWS.includes(hud.power) && hud.target && (
                 <button type="button" key={"g" + hud.power} className={`${s.pwChip} ${s.pwGive}`} onClick={give}>
-                  {hud.targetTrapped ? `Free ${hud.target}` : `Give ${hud.target}`} <kbd className={s.kbd}>R</kbd>
+                  {hud.targetTrapped ? t.free(nm(hud.target)) : t.give(nm(hud.target))} <kbd className={s.kbd}>R</kbd>
                 </button>
               )}
               {hud.power && !DROPS.includes(hud.power) && !THROWS.includes(hud.power) && (
-                <button type="button" key={"u" + hud.power} className={s.pwChip} onClick={self}>Use <kbd className={s.kbd}>E</kbd></button>
+                <button type="button" key={"u" + hud.power} className={s.pwChip} onClick={self}>{t.use} <kbd className={s.kbd}>E</kbd></button>
               )}
-              <span className={`${s.pwSlot} ${hud.power ? s.pwFull : ""}`} title={hud.power ? POWER_NAME[hud.power] : "Run through a power-up"}>
+              <span className={`${s.pwSlot} ${hud.power ? s.pwFull : ""}`} title={hud.power ? t.powers[hud.power] : t.pickUp}>
                 {hud.power ? <PowerIcon p={hud.power} /> : "?"}
               </span>
             </div>
@@ -596,17 +600,17 @@ export default function RooftopRush() {
         </>
       )}
 
-      {phase === "count" && <div className={s.count}>{count || "Run!"}</div>}
+      {phase === "count" && <div className={s.count}>{count || t.go}</div>}
 
       {phase === "menu" && (
         <div className={`${m.layer} ${narrow ? m.narrow : ""}`}>
           {!shop && !inParty && (
             <>
               <div className={m.shadeMenu} />
-              <div className={m.logo}><b>ROOFTOP</b><br /><i>SCRAMBLE</i><span className={m.badge}>Playtest</span></div>
+              <div className={m.logo}><b>ROOFTOP</b><br /><i>SCRAMBLE</i></div>
               <div className={`${m.tl} ${m.menuLooks}`}>
-                <button type="button" className={m.ico} onClick={() => { setPick(null); setTab("hoodie"); setShop(true); }} aria-label="Looks">
-                  <LookIcon it={item(currentLook().hoodie)} size={24} />{!narrow && "Looks"}
+                <button type="button" className={m.ico} onClick={() => { setPick(null); setTab("hoodie"); setShop(true); }} aria-label={t.looks}>
+                  <LookIcon it={item(currentLook().hoodie)} size={24} />{!narrow && t.looks}
                 </button>
               </div>
               <div className={m.tr}>
@@ -623,24 +627,24 @@ export default function RooftopRush() {
                     <div className={m.nums} style={{ flex: "none" }}>{numBtns([4, 6, 8])}</div>
                   </div>
                   <div className={m.row}>
-                    {table.available && <button type="button" className={`${m.btn} ${m.friends}`} onClick={() => void table.invite(8, { mode: "duos" })}>Friends</button>}
-                    <button type="button" className={`${m.btn} ${m.play}`} style={{ flex: 1.5 }} onClick={start}>▶ PLAY</button>
+                    {table.available && <button type="button" className={`${m.btn} ${m.friends}`} onClick={() => void table.invite(8, { mode: "duos" })}>{t.friends}</button>}
+                    <button type="button" className={`${m.btn} ${m.play}`} style={{ flex: 1.5 }} onClick={start}>{t.play}</button>
                   </div>
-                  {table.available && !joinOpen && <button type="button" className={m.link} onClick={() => setJoinOpen(true)}>Have a party code? <u>Join</u></button>}
+                  {table.available && !joinOpen && <button type="button" className={m.link} onClick={() => setJoinOpen(true)}>{t.haveCode} <u>{t.join}</u></button>}
                 </div>
               ) : (
                 <>
                   <div className={m.bl}>
-                    <div className={m.lbl}>Mode</div>
+                    <div className={m.lbl}>{t.mode}</div>
                     {modeSeg}
-                    <div className={m.lbl}>Runners</div>
+                    <div className={m.lbl}>{t.runners}</div>
                     <div className={m.nums}>{numBtns([2, 4, 6, 8])}</div>
                   </div>
                   <div className={m.br}>
                     {problemNote}
-                    {table.available && (joinOpen ? joinForm : <button type="button" className={m.link} onClick={() => setJoinOpen(true)}>Have a party code? <u>Join</u></button>)}
-                    {table.available && <button type="button" className={`${m.btn} ${m.friends}`} onClick={() => void table.invite(8, { mode: "duos" })}>Play with friends</button>}
-                    <button type="button" className={`${m.btn} ${m.play}`} onClick={start}>▶ PLAY</button>
+                    {table.available && (joinOpen ? joinForm : <button type="button" className={m.link} onClick={() => setJoinOpen(true)}>{t.haveCode} <u>{t.join}</u></button>)}
+                    {table.available && <button type="button" className={`${m.btn} ${m.friends}`} onClick={() => void table.invite(8, { mode: "duos" })}>{t.playFriends}</button>}
+                    <button type="button" className={`${m.btn} ${m.play}`} onClick={start}>{t.play}</button>
                   </div>
                 </>
               )}
@@ -651,15 +655,15 @@ export default function RooftopRush() {
             <>
               <div className={m.shadeShop} />
               <div className={m.tl}>
-                <button type="button" className={m.ico} onClick={() => { setShop(false); setPick(null); spin.current = 0; }} aria-label="Back">←</button>
-                <span className={m.partyName}>Looks</span>
+                <button type="button" className={m.ico} onClick={() => { setShop(false); setPick(null); spin.current = 0; }} aria-label={t.back}>←</button>
+                <span className={m.partyName}>{t.looks}</span>
               </div>
               <div className={m.tr}><span className={m.coins}><i className={m.coin} />{coinsNow}</span><span className={m.slot} data-player-tools /></div>
-              <div className={m.spinHint}>↻ drag to spin</div>
+              <div className={m.spinHint}>{t.spin}</div>
               <div className={m.shopPanel} key={lookV}>
                 <div className={m.seg}>
                   {(["hoodie", "shoes", "trail"] as const).map((k) => (
-                    <button type="button" key={k} className={tab === k ? m.on : ""} onClick={() => setTab(k)}>{k === "hoodie" ? "Hoodies" : k === "shoes" ? "Shoes" : "Trails"}</button>
+                    <button type="button" key={k} className={tab === k ? m.on : ""} onClick={() => setTab(k)}>{t.tabs[k]}</button>
                   ))}
                 </div>
                 <div className={m.items}>
@@ -668,8 +672,8 @@ export default function RooftopRush() {
                     return (
                       <button type="button" key={l.id} className={`${m.item} ${on ? m.itemOn : ""} ${pick === l.id ? m.itemPick : ""}`} onClick={() => { setPick(l.id); rrSfx.pickup(); }}>
                         <LookIcon it={l} size={narrow ? 52 : 62} />
-                        <span>{l.name}</span>
-                        {on ? <span className={m.itemOwned}>WEARING</span> : got ? <span className={m.itemOwned}>OWNED</span> : (
+                        <span>{t.items[l.id] ?? l.name}</span>
+                        {on ? <span className={m.itemOwned}>{t.wearing}</span> : got ? <span className={m.itemOwned}>{t.owned}</span> : (
                           <span className={`${m.itemPrice} ${coinsNow < l.price ? m.itemShort : ""}`}><i />{l.price}</span>
                         )}
                       </button>
@@ -678,12 +682,12 @@ export default function RooftopRush() {
                 </div>
                 {(() => {
                   const it = pick ? item(pick) : null;
-                  if (!it) return <p className={m.note} style={{ textAlign: "center" }}>Tap something to try it on. Coins come from your runs.</p>;
+                  if (!it) return <p className={m.note} style={{ textAlign: "center" }}>{t.tapTry}</p>;
                   const got = owned().has(it.id), on = currentLook()[it.kind] === it.id, short = it.price - coinsNow;
                   return (
                     <button type="button" className={`${m.btn} ${m.play}`} style={{ fontSize: 19, padding: 16 }} disabled={on || (!got && short > 0)}
                       onClick={() => { if (buyOrWear(it.id)) { rrSfx.pickup(); setLookV((x) => x + 1); } }}>
-                      {on ? "WEARING" : got ? `WEAR ${it.name.toUpperCase()}` : short > 0 ? `${short} MORE COINS NEEDED` : `BUY ${it.name.toUpperCase()} · ${it.price}`}
+                      {on ? t.wearing : got ? t.wear(t.items[it.id] ?? it.name) : short > 0 ? t.need(short) : t.buy(t.items[it.id] ?? it.name, it.price)}
                     </button>
                   );
                 })()}
@@ -695,14 +699,14 @@ export default function RooftopRush() {
             <>
               <div className={m.shadeLobby} />
               {!v ? (
-                <div className={m.waiting}>{table.phase === "searching" ? "Making your party…" : "Joining the party…"}</div>
+                <div className={m.waiting}>{table.phase === "searching" ? t.making : t.joining}</div>
               ) : (
                 <>
                   {v.seats.map((p, i) => {
                     const empty = !p || p.bot;
                     return empty ? (
                       <button type="button" key={"s" + i} ref={(el) => { spots.current[i] = el; }} className={`${m.spot} ${m.empty}`} disabled={v.status === "playing"}
-                        onClick={() => table.send({ t: "seat", seat: i })} aria-label={`Sit in seat ${i + 1}`}>+</button>
+                        onClick={() => table.send({ t: "seat", seat: i })} aria-label={t.sitIn(i + 1)}>+</button>
                     ) : <span key={"s" + i} ref={(el) => { spots.current[i] = el; }} style={{ display: "none" }} />;
                   })}
                   {v.seats.map((p, i) => {
@@ -710,18 +714,18 @@ export default function RooftopRush() {
                     return (
                       <span key={"t" + i} ref={(el) => { seatTags.current[i] = el; }} className={`${m.tag} ${me ? m.tagMe : ""} ${empty ? m.tagBot : ""}`} style={{ borderColor: empty ? undefined : col }}>
                         {!empty && <i style={{ background: col }} />}
-                        {empty ? "Hops" : me ? "You" : p?.name}
+                        {empty ? t.hops : me ? t.you : p?.name}
                         {!empty && i === v.host && <em>★</em>}
                       </span>
                     );
                   })}
                   {duosMode && [0, 1, 2, 3].map((k) => (
-                    <span key={"tm" + k} ref={(el) => { teamLbls.current[k] = el; }} className={m.teamLbl} style={{ color: TEAM_COLORS[k] }}>TEAM {k + 1}</span>
+                    <span key={"tm" + k} ref={(el) => { teamLbls.current[k] = el; }} className={m.teamLbl} style={{ color: TEAM_COLORS[k] }}>{t.team(k + 1)}</span>
                   ))}
                   <div className={m.lobbyTop}>
-                    <button type="button" className={m.codePill} aria-label={`Copy party code ${showCode(v.code)}`}
+                    <button type="button" className={m.codePill} aria-label={t.copyCode(showCode(v.code))}
                       onClick={() => { void navigator.clipboard?.writeText(showCode(v.code)).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1600); }).catch(() => {}); }}>
-                      <span className={m.codeLbl}>{copied ? "Copied!" : "Party code"}</span>
+                      <span className={m.codeLbl}>{copied ? t.copied : t.partyCode}</span>
                       <b>{showCode(v.code)}</b>
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         {copied ? <path d="M5 12.5l4.5 4.5L19 7.5" /> : <><rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15" /></>}
@@ -731,29 +735,29 @@ export default function RooftopRush() {
                       <div className={m.seg}>
                         {(["duos", "solo"] as const).map((md) => (
                           <button type="button" key={md} className={(v.options.mode ?? "duos") === md ? m.on : ""} disabled={!host || v.status === "playing"} onClick={() => table.setOptions({ mode: md })}>
-                            {md === "duos" ? "Duos" : "Solo"}
+                            {md === "duos" ? t.duos : t.solo}
                           </button>
                         ))}
                       </div>
                       <button type="button" className={`${m.btn} ${m.friends}`} style={{ fontSize: 14, padding: "10px 16px", boxShadow: "0 4px 0 #2f56b8" }}
-                        onClick={() => { if (navigator.share) void navigator.share({ title: "Rooftop Scramble", text: `Join my Rooftop Scramble party (code ${showCode(v.code)})`, url: partyLink }).catch(() => {}); else void navigator.clipboard?.writeText(partyLink); }}>
-                        Invite
+                        onClick={() => { if (navigator.share) void navigator.share({ title: "Rooftop Scramble", text: t.shareText(showCode(v.code)), url: partyLink }).catch(() => {}); else void navigator.clipboard?.writeText(partyLink); }}>
+                        {t.invite}
                       </button>
                       <span className={m.slot} data-player-tools />
                     </div>
                   </div>
                   <div className={m.lobbyBottom}>
-                    <p className={m.note}>{people} of 8 here · tap a <b>+</b> to sit there · Hops runs the empty spots</p>
+                    <p className={m.note}>{t.lobbyA(people)} <b>+</b> {t.lobbyB}</p>
                     <div className={m.row}>
-                      {host && <button type="button" className={`${m.btn} ${m.ghost}`} disabled={v.status === "playing"} onClick={() => table.send({ t: "shuffle" })}>Shuffle</button>}
-                      <button type="button" className={`${m.btn} ${m.ghost}`} onClick={() => { table.leave(); client.current = null; setOnline(false); }}>Leave</button>
+                      {host && <button type="button" className={`${m.btn} ${m.ghost}`} disabled={v.status === "playing"} onClick={() => table.send({ t: "shuffle" })}>{t.shuffle}</button>}
+                      <button type="button" className={`${m.btn} ${m.ghost}`} onClick={() => { table.leave(); client.current = null; setOnline(false); }}>{t.leave}</button>
                     </div>
                     {host ? (
                       <button type="button" className={`${m.btn} ${m.play}`} disabled={people < 2 || v.status === "playing"} onClick={() => { unlock(); setPartyBack(false); table.start(); }}>
-                        {people < 2 ? "WAITING FOR FRIENDS…" : v.round > 0 ? "NEXT ROUND" : "START RACE"}
+                        {people < 2 ? t.waitingFriends : v.round > 0 ? t.nextRound : t.startRace}
                       </button>
                     ) : (
-                      <p className={m.note} style={{ textAlign: "center" }}>{v.status === "playing" ? "A round is running…" : `Waiting for ${v.seats[v.host]?.name ?? "the host"} to start`}</p>
+                      <p className={m.note} style={{ textAlign: "center" }}>{v.status === "playing" ? t.roundRunning : t.waitingHost(v.seats[v.host]?.name ?? null)}</p>
                     )}
                   </div>
                 </>
@@ -765,23 +769,23 @@ export default function RooftopRush() {
 
       {phase === "done" && hud && !shop && !(inParty && partyBack) && (
         <div className={s.card}>
-          <h1>{hud.place === 1 || (race.current?.over && hud.team >= 0 && race.current.runners.some((x) => !x.out && x.team === hud.team)) ? "You win! 👑" : hud.out ? "Caught by the flock" : "Run over"}</h1>
+          <h1>{hud.place === 1 || (race.current?.over && hud.team >= 0 && race.current.runners.some((x) => !x.out && x.team === hud.team)) ? t.win : hud.out ? t.caughtTitle : t.over}</h1>
           <div className={s.stats}>
-            <div><b>{ord(hud.place)}</b><small>place</small></div>
-            <div><b>{hud.dist.toLocaleString("en")} m</b><small>distance</small></div>
-            <div><b>{hud.coins}</b><small>coins</small></div>
-            <div><b>{hud.sport}</b><small>good sport</small></div>
+            <div><b>{t.ord(hud.place)}</b><small>{t.place}</small></div>
+            <div><b>{hud.dist.toLocaleString(locale)} m</b><small>{t.distance}</small></div>
+            <div><b>{hud.coins}</b><small>{t.coins}</small></div>
+            <div><b>{hud.sport}</b><small>{t.goodSport}</small></div>
           </div>
-          <p className={s.note}>Round time {Math.floor(hud.t / 60)}:{String(Math.floor(hud.t % 60)).padStart(2, "0")}</p>
+          <p className={s.note}>{t.roundTime} {Math.floor(hud.t / 60)}:{String(Math.floor(hud.t % 60)).padStart(2, "0")}</p>
           {online ? (
-            <button type="button" className={s.go} onClick={() => { setPartyBack(true); setPhase("menu"); }}>Back to the party</button>
+            <button type="button" className={s.go} onClick={() => { setPartyBack(true); setPhase("menu"); }}>{t.backParty}</button>
           ) : (
             <>
-              <button type="button" className={s.go} onClick={start}>Run again</button>
-              <button type="button" className={s.ghost} onClick={() => setPhase("menu")}>Change runners</button>
+              <button type="button" className={s.go} onClick={start}>{t.runAgain}</button>
+              <button type="button" className={s.ghost} onClick={() => setPhase("menu")}>{t.change}</button>
             </>
           )}
-          <button type="button" className={s.ghost} onClick={() => { setPick(null); setShop(true); setPhase("menu"); }}>Looks · {coinsNow} coins</button>
+          <button type="button" className={s.ghost} onClick={() => { setPick(null); setShop(true); setPhase("menu"); }}>{t.looksCoins(coinsNow)}</button>
         </div>
       )}
     </div>
@@ -800,4 +804,3 @@ function lookOf(lk: Look) {
   return { shoes: item(lk.shoes).color, trail: tr.kind === "trail" && tr.id !== "t-none" ? tr.colors ?? [tr.color] : [] };
 }
 
-const ord = (n: number) => n + (n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd" : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th");

@@ -1141,6 +1141,30 @@ const it: GuideSet = {
         ["Ragdoll Ruckus è gratis?", "Sì. Gioca gratis nel browser su telefono, tablet o computer, senza download e senza account."],
       ],
     },
+    rooftop: {
+      intro:
+        "Rooftop Scramble è un gioco di parkour gratis nel browser: una corsa infinita sui tetti della città per un massimo di 8 giocatori. Cambia corsia, salta barriere e vuoti, scivola sotto i fili del bucato, gira a ogni angolo e resta davanti allo stormo di piccioni che insegue gli ultimi. Gioca da solo contro Hops, in Coppie, dove i compagni si lanciano in avanti a vicenda, oppure crea un gruppo e sfida i tuoi amici online.",
+      howTo: [
+        "Sul telefono scorri a sinistra o a destra per cambiare corsia, in su per saltare e in giù per scivolare. Sul computer usa ← → (A D) per muoverti, ↑ / W / Spazio per saltare e ↓ / S / Maiusc per scivolare.",
+        "Ogni tetto finisce con un angolo. Mentre ti avvicini scorri (o premi) verso la svolta: la freccia diventa verde quando la svolta conta, ed esci dall'angolo nella stessa corsia in cui sei entrato. Se la manchi, finisci contro il muro.",
+        "Q sbilancia il corridore accanto a te o appena davanti (in Coppie lancia invece il tuo compagno, e contrattacca una spinta contro di te). E usa il tuo potenziamento e R lo dà a qualcun altro.",
+        "Potenziamenti: Turbo, Scudo a bolla e Doppio salto ti aiutano; Granata appiccicosa e Pista di ghiaccio fanno cadere chi ti segue; Sacchetto di pane e Gavettone si tirano a qualcuno davanti (un anello rosso mostra dove cadono).",
+        "Lo stormo di piccioni insegue la coda della corsa e accelera col tempo. Se resti troppo indietro, ti prende. Vince l'ultimo corridore (o squadra) ancora in corsa. Per giocare con gli amici tocca Gioca con gli amici, condividi l'invito, ognuno tocca un posto e l'host avvia la gara; Hops occupa i posti liberi.",
+      ],
+      tips: [
+        "Scorri per la svolta un secondo prima dell'angolo. Nel rettilineo puoi ancora cambiare corsia: scorrere verso la svolta ti sposta di una corsia e conta anche come svolta.",
+        "Il pane attira i piccioni su chi viene colpito, e su di te se passi sulle tue briciole.",
+        "In Coppie mettiti subito dietro il tuo compagno e premi Q per lanciarlo in un lungo balzo in avanti.",
+        "Ti spingono? Premi Q in tempo per contrattaccare e cade il tuo rivale.",
+        "Le casse in fondo alla corsa contengono più oggetti da tirare, quindi restare indietro non è la fine.",
+      ],
+      faq: [
+        ["Quante persone possono giocare insieme a Rooftop Scramble?", "Fino a 8 in un gruppo, online. Hops corre nei posti liberi, quindi potete iniziare anche in due."],
+        ["Cos'è la modalità Coppie?", "Squadre di due: tu e il tuo compagno vi attraversate, le tue spinte non lo colpiscono mai e potete lanciarvi in avanti a vicenda. Vince l'ultima squadra ancora in corsa."],
+        ["Si può giocare a Rooftop Scramble sul telefono?", "Sì. È fatto per scorrere: sinistra e destra per cambiare corsia e girare, su per saltare, giù per scivolare, con pulsanti per spingere e usare i potenziamenti. Sul computer si gioca con la tastiera."],
+        ["Rooftop Scramble è gratis?", "Sì. Gioca gratis nel browser, senza download e senza account. Con le monete delle tue corse compri felpe, scarpe e scie in Look."],
+      ],
+    },
     drift: {
       intro:
         "Gioca a Drift Racing, un gioco di drift gratis online: otto auto, due giri e quattro circuiti in 3D, visti da dietro la tua auto. Corri sul Circuito di Mezzanotte, una città al neon di notte; a Città Sakura, strade al sole; nel Canyon delle Dune, un deserto al tramonto; o sul Passo del Gelo, una strada di montagna con il ghiaccio. Scegli una coupé GT, una compatta o una muscle car nel garage, scivola nelle curve per fare punti drift e riempire il nitro, usa il turbo sui rettilinei e stai lontano dai muri e dalle altre auto, perché ogni colpo ti costa velocità e il combo. Sfida Hops e sei rivali a Facile, Medio o Difficile, o fino a sette altre persone online, da telefono o computer.",

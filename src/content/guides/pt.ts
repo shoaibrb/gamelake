@@ -1143,6 +1143,30 @@ const pt: GuideSet = {
         ["Ragdoll Ruckus é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
       ],
     },
+    rooftop: {
+      intro:
+        "Rooftop Scramble é um jogo de parkour grátis no navegador: uma corrida sem fim pelos telhados da cidade para até 8 jogadores. Troque de faixa, pule barreiras e vãos, deslize por baixo dos varais, vire em cada esquina e fique à frente do bando de pombos que persegue os últimos. Jogue solo contra o Hops, em Duplas, onde os parceiros se lançam para a frente, ou crie um grupo e corra online com seus amigos.",
+      howTo: [
+        "No celular deslize para a esquerda ou para a direita para trocar de faixa, para cima para pular e para baixo para deslizar. No computador use ← → (A D) para se mover, ↑ / W / Espaço para pular e ↓ / S / Shift para deslizar.",
+        "Todo telhado termina numa esquina. Deslize (ou aperte) para o lado da curva ao chegar perto: a seta fica verde quando a curva conta, e você sai da esquina na mesma faixa em que entrou. Se não virar, bate na parede.",
+        "Q desequilibra o corredor ao seu lado ou logo à frente (nas Duplas lança seu parceiro e também contra-ataca um empurrão). E usa seu poder e R dá o poder para outra pessoa.",
+        "Poderes: Turbo, Escudo de bolha e Pulo duplo ajudam você; Granada grudenta e Pista de gelo derrubam quem vem atrás; Saco de pão e Balão de água são jogados em alguém à frente (um anel vermelho mostra onde caem).",
+        "O bando de pombos persegue os últimos e fica mais rápido com o tempo. Ficou muito para trás, ele pega você. Vence o último corredor (ou time) que continuar correndo. Para jogar com amigos, toque em Jogar com amigos, compartilhe o convite, cada um toca numa vaga e o anfitrião começa a corrida; o Hops ocupa as vagas livres.",
+      ],
+      tips: [
+        "Deslize para virar um segundo antes da esquina. Ainda dá para trocar de faixa na chegada: deslizar para o lado da curva muda você de faixa e já conta como curva.",
+        "O pão atrai os pombos para quem é atingido, e para você se passar pelas suas próprias migalhas.",
+        "Nas Duplas fique logo atrás do parceiro e aperte Q para lançá-lo num salto longo para a frente.",
+        "Levou um empurrão? Aperte Q a tempo para contra-atacar e quem cai é o rival.",
+        "As caixas no fim da corrida têm mais coisas para jogar, então ficar para trás não é o fim.",
+      ],
+      faq: [
+        ["Quantas pessoas podem jogar Rooftop Scramble juntas?", "Até 8 num grupo, online. O Hops corre nas vagas livres, então dá para começar com só duas pessoas."],
+        ["O que são as Duplas?", "Times de dois: você e o parceiro passam um pelo outro, seus empurrões nunca o atingem e vocês podem se lançar para a frente. Vence o último time que continuar correndo."],
+        ["Dá para jogar Rooftop Scramble no celular?", "Sim. Ele foi feito para deslizar: esquerda e direita para trocar de faixa e virar, para cima para pular e para baixo para deslizar, com botões para empurrar e usar poderes. No computador dá para jogar com o teclado."],
+        ["Rooftop Scramble é grátis?", "Sim. Jogue grátis no navegador, sem download e sem conta. As moedas das corridas compram moletons, tênis e rastros em Visual."],
+      ],
+    },
     drift: {
       intro:
         "Jogue Drift Racing, um jogo de drift grátis online: oito carros, duas voltas e quatro circuitos 3D, vistos de trás do seu carro. Corra no Circuito da Meia-Noite, uma cidade neon à noite; na Cidade Sakura, ruas ensolaradas; no Cânion das Dunas, um deserto ao pôr do sol; ou no Passo Gelado, uma estrada de montanha com gelo. Escolha um cupê GT, um hatch ou um muscle car na garagem, faça drift nas curvas para somar pontos e encher o nitro, use o turbo nas retas e fique longe dos muros e dos outros carros, porque cada batida custa velocidade e o combo. Corra contra o Hops e seis rivais no Fácil, Médio ou Difícil, ou contra até sete pessoas online, no celular ou no computador.",

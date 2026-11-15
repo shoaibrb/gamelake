@@ -168,7 +168,7 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
       ) : id === "drift" ? (
         <Drift locale={locale} />
       ) : id === "rooftop" ? (
-        <Rooftop />
+        <Rooftop locale={locale} />
       ) : id === "stickragdoll" ? (
         <Ruckus locale={locale} />
       ) : id === "tabletennis" ? (

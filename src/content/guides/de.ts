@@ -1143,6 +1143,30 @@ const de: GuideSet = {
         ["Ist Ragdoll Ruckus kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
       ],
     },
+    rooftop: {
+      intro:
+        "Rooftop Scramble ist ein kostenloses Parkour-Spiel im Browser: ein Endless-Runner-Rennen über die Dächer der Stadt für bis zu 8 Spieler. Wechsle die Spur, spring über Absperrungen und Lücken, rutsch unter Wäscheleinen durch, bieg an jeder Ecke ab und bleib vor dem Taubenschwarm, der das Ende des Felds jagt. Spiel allein gegen Hops, im Team bei Duos, wo sich Partner gegenseitig nach vorn schleudern, oder mach eine Party auf und lauf online gegen deine Freunde.",
+      howTo: [
+        "Am Handy wischst du nach links oder rechts, um die Spur zu wechseln, nach oben zum Springen und nach unten zum Rutschen. Am Computer nimmst du ← → (A D) zum Bewegen, ↑ / W / Leertaste zum Springen und ↓ / S / Umschalt zum Rutschen.",
+        "Jedes Dach endet an einer Ecke. Wisch (oder drück) beim Anlauf in Richtung der Kurve: Der Pfeil wird grün, sobald die Kurve zählt, und du kommst auf derselben Spur aus der Ecke, auf der du hineingelaufen bist. Verpasst du sie, läufst du gegen die Wand.",
+        "Q bringt den Läufer neben dir oder direkt vor dir aus dem Gleichgewicht (bei Duos schleudert es deinen Partner nach vorn und kontert einen Schubser gegen dich). E benutzt dein Power-up, R gibt es jemand anderem.",
+        "Power-ups: Speed-Boost, Blasenschild und Doppelsprung helfen dir; Klebegranate und Eisbahn bringen Verfolger zu Fall; Brottüte und Wasserbombe wirfst du auf jemanden vor dir (ein roter Ring zeigt, wo sie landen).",
+        "Der Taubenschwarm jagt das Ende des Felds und wird mit der Zeit schneller. Fällst du zu weit zurück, erwischt er dich. Wer (oder welches Team) zuletzt noch läuft, gewinnt. Für Rennen mit Freunden tippst du auf Mit Freunden spielen, teilst die Einladung, alle tippen auf einen Platz und der Gastgeber startet; Hops besetzt die freien Plätze.",
+      ],
+      tips: [
+        "Wisch für die Kurve etwa eine Sekunde vor der Ecke. Beim Anlauf kannst du trotzdem die Spur wechseln: Ein Wisch in Richtung Kurve bringt dich eine Spur weiter und zählt zugleich als Kurve.",
+        "Brot lockt die Tauben auf den, den es trifft, und auf dich, wenn du durch deine eigenen Krümel läufst.",
+        "Stell dich bei Duos direkt hinter deinen Partner und drück Q, um ihn mit einem weiten Satz nach vorn zu schleudern.",
+        "Geschubst? Drück rechtzeitig Q zum Kontern, dann fällt dein Gegner.",
+        "Kisten am Ende des Felds enthalten mehr Wurfsachen, hinten zu liegen ist also nicht das Aus.",
+      ],
+      faq: [
+        ["Wie viele Leute können Rooftop Scramble zusammen spielen?", "Bis zu 8 in einer Party, online. Freie Plätze übernimmt Hops, ihr könnt also schon zu zweit loslegen."],
+        ["Was ist Duos?", "Zweierteams: Du und dein Partner lauft durcheinander hindurch, deine Schubser treffen ihn nie und ihr könnt euch gegenseitig nach vorn schleudern. Das letzte Team, das noch läuft, gewinnt."],
+        ["Kann ich Rooftop Scramble am Handy spielen?", "Ja. Es ist zum Wischen gemacht: links und rechts zum Spurwechsel und Abbiegen, hoch zum Springen, runter zum Rutschen, dazu Tasten für Schubser und Power-ups. Am Computer spielst du mit der Tastatur."],
+        ["Ist Rooftop Scramble kostenlos?", "Ja. Spiel kostenlos im Browser, ohne Download und ohne Konto. Mit den Münzen aus deinen Läufen kaufst du unter Looks Hoodies, Schuhe und Spuren."],
+      ],
+    },
     drift: {
       intro:
         "Spiel Drift Racing, ein kostenloses Drift Spiel online: acht Autos, zwei Runden und vier 3D-Strecken, von hinter deinem Auto gesehen. Fahr auf dem Mitternachtskurs, einer Neon-Stadt bei Nacht, in Sakura City mit sonnigen Straßen, im Dünen-Canyon, einer Wüste im Abendlicht, oder auf dem Frostpass, einer Bergstraße mit Eis. Wähl in der Garage ein GT-Coupé, einen Kompakten oder ein Muscle-Car, drifte durch die Kurven, um Punkte zu sammeln und dein Nitro zu füllen, zünde es auf den Geraden und halt dich von Wänden und anderen Autos fern: Jeder Treffer kostet Tempo und deine Kombo. Fahr gegen Hops und sechs Gegner auf Leicht, Mittel oder Schwer oder online gegen bis zu sieben andere Leute, am Handy oder Computer.",

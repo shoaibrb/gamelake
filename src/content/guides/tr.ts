@@ -1143,6 +1143,30 @@ const tr: GuideSet = {
         ["Ragdoll Ruckus ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcında ücretsiz oyna; indirme ve hesap gerekmez."],
       ],
     },
+    rooftop: {
+      intro:
+        "Rooftop Scramble tarayıcıda oynanan ücretsiz bir parkur oyunu: 8 oyuncuya kadar şehir çatılarında sonsuz koşu yarışı. Şerit değiştir, bariyerlerin ve boşlukların üstünden zıpla, çamaşır iplerinin altından kay, her köşede dön ve yarışın sonundakileri kovalayan güvercin sürüsünün önünde kal. Hops'a karşı tek başına oyna, ortakların birbirini ileri fırlattığı İkili modda takım ol ya da bir parti kurup arkadaşlarınla çevrimiçi yarış.",
+      howTo: [
+        "Telefonda şerit değiştirmek için sola ya da sağa, zıplamak için yukarı, kaymak için aşağı kaydır. Bilgisayarda hareket için ← → (A D), zıplamak için ↑ / W / Boşluk, kaymak için ↓ / S / Shift kullan.",
+        "Her çatı bir köşede biter. Köşeye yaklaşırken dönüş yönüne kaydır (ya da bas): dönüş sayıldığında ok yeşile döner ve köşeden girdiğin şeritten çıkarsın. Dönmezsen duvara çarparsın.",
+        "Q yanındaki ya da hemen önündeki koşucunun dengesini bozar (İkili'de takım arkadaşını ileri fırlatır, sana gelen itişe de karşılık verir). E güçlendirmeni kullanır, R onu başkasına verir.",
+        "Güçlendirmeler: Hız Takviyesi, Baloncuk Kalkanı ve Çift Zıplama sana yardım eder; Yapışkan Bomba ve Buz Pisti arkandan geleni düşürür; Ekmek Torbası ve Su Balonu öndeki birine atılır (kırmızı halka nereye düşeceğini gösterir).",
+        "Güvercin sürüsü yarışın sonunu kovalar ve zamanla hızlanır. Çok geride kalırsan seni yakalar. Hâlâ koşan son koşucu (ya da takım) kazanır. Arkadaşlarla yarışmak için Arkadaşlarla oyna'ya dokun, daveti paylaş, herkes bir yere dokunsun ve kurucu yarışı başlatsın; boş yerlerde Hops koşar.",
+      ],
+      tips: [
+        "Dönüş için köşeden bir saniye kadar önce kaydır. Yaklaşırken hâlâ şerit değiştirebilirsin: dönüş yönüne kaydırmak seni bir şerit kaydırır ve dönüş olarak da sayılır.",
+        "Ekmek, isabet ettiği kişinin üstüne güvercinleri çeker; kendi kırıntılarından geçersen senin de üstüne.",
+        "İkili'de takım arkadaşının hemen arkasına geç ve Q'ya basıp onu uzun bir sıçrayışla ileri fırlat.",
+        "İtildin mi? Zamanında Q'ya bas, karşılık ver ve rakibin düşsün.",
+        "Yarışın sonundaki kutularda daha çok atılacak eşya var, yani geride kalmak son değil.",
+      ],
+      faq: [
+        ["Rooftop Scramble'ı kaç kişi birlikte oynayabilir?", "Bir partide çevrimiçi 8 kişiye kadar. Boş yerlerde Hops koşar, yani iki kişiyle başlayabilirsiniz."],
+        ["İkili nedir?", "İki kişilik takımlar: sen ve takım arkadaşın birbirinizin içinden geçersiniz, itişlerin ona dokunmaz ve birbirinizi ileri fırlatabilirsiniz. Hâlâ koşan son takım kazanır."],
+        ["Rooftop Scramble telefonda oynanır mı?", "Evet. Kaydırmak için yapıldı: şerit değiştirip dönmek için sola ve sağa, zıplamak için yukarı, kaymak için aşağı; itmek ve güçlendirmeler için düğmeler var. Bilgisayarda klavyeyle de oynanır."],
+        ["Rooftop Scramble ücretsiz mi?", "Evet. İndirme ve hesap olmadan tarayıcında ücretsiz oyna. Koşulardan kazandığın altınlarla Görünüm'de kapüşonlu, ayakkabı ve iz alırsın."],
+      ],
+    },
     drift: {
       intro:
         "Ücretsiz bir drift oyunu olan Drift Yarışı'nı online oyna: sekiz araba, iki tur ve arabanın arkasından 3D görünen dört pist. Gece neon ışıklı bir şehir olan Gece Yarısı Pisti'nde, güneşli sokaklarıyla Sakura Şehri'nde, gün batımında bir çöl olan Kum Kanyonu'nda ya da buzlu bir dağ yolu olan Buz Geçidi'nde yarış. Garajda GT kupe, hatchback ya da muscle car seç; drift puanı toplamak ve nitronu doldurmak için virajlarda kay, düzlüklerde turbo bas, duvarlardan ve diğer arabalardan uzak dur, çünkü her çarpma hızına ve kombona mal olur. Hops ve altı rakiple Kolay, Orta ya da Zor seviyede ya da çevrimiçi yedi kişiye kadar başka oyuncuyla, telefondan ya da bilgisayardan yarış.",
