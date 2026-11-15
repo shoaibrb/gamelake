@@ -26,7 +26,7 @@ export function loadEnvTextures(): Promise<void> {
     f
       ? new Promise<THREE.Texture | undefined>((ok) => L.load(`/rooftop/${f}`, (t) => {
           t.wrapS = t.wrapT = THREE.RepeatWrapping;
-          t.anisotropy = 4;
+          t.anisotropy = 8;
           if (srgb) t.colorSpace = THREE.SRGBColorSpace;
           ok(t);
         }, undefined, () => ok(undefined)))

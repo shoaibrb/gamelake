@@ -505,7 +505,10 @@ export class World {
     const drift = Math.sin(this.t * 0.22) * 0.35;
     let cam: [number, number, number], look: [number, number, number];
     if (sh.mode === "lobby") {
-      cam = narrow ? [drift * 0.4, D + 9.6, 6.0] : [drift, D + 7.4, 2.5];
+      // back off far enough that the whole line-up (about 6.6 m with its tags) fits the screen's width
+      const hf = 2 * Math.atan(Math.tan((46 * Math.PI) / 360) * (w / h));
+      const back = Math.max(5.6, 3.4 / Math.tan(hf / 2) + 0.4);
+      cam = narrow ? [drift * 0.4, D + 9.6, 6.0] : [drift * 0.5, D + back, 1.6 + back * 0.12];
       look = narrow ? [0, D - 0.8, -1.0] : [0, D, 0.75];
     } else if (sh.mode === "shop") {
       // computers: the runner stands on the left, the shop panel is on the right; phones: the runner at the top
@@ -533,10 +536,11 @@ export class World {
   private showPos = new THREE.Vector3();
   constructor(public canvas: HTMLCanvasElement, public race: Race, public you: number, quality: number, look?: { shoes: string; trail: string[] }) {
     if (look) this.look = look;
-    const r = new THREE.WebGLRenderer({ canvas, antialias: quality > 0, alpha: true, powerPreference: "high-performance" });
-    // phones: at most 1.5× pixels (2–3× costs more than it shows); the frame-time watch below can go lower
+    // edge smoothing always on (on phones' tiled GPUs it costs little; without it everything shimmers like sand)
+    const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+    // phones: 2× on full quality (iPhones), 1.5× on light; the frame-time watch below can step down, never under 1×
     const phone = matchMedia("(pointer: coarse)").matches;
-    this.maxRatio = Math.min(window.devicePixelRatio, phone ? 1.5 : 2);
+    this.maxRatio = Math.min(window.devicePixelRatio, phone ? (quality > 0 ? 2 : 1.5) : 2);
     r.setPixelRatio(this.maxRatio);
     r.shadowMap.enabled = quality > 0;
     r.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -1727,8 +1731,8 @@ export class World {
     this.updateThrows(dt);
     this.frameMs += (dt * 1000 - this.frameMs) * 0.05;
     this.slowFor = this.frameMs > 24 ? this.slowFor + dt : 0;
-    if (this.slowFor > 2 && this.renderer.getPixelRatio() > 0.8) {
-      this.renderer.setPixelRatio(Math.max(0.75, this.renderer.getPixelRatio() - 0.25));
+    if (this.slowFor > 2 && this.renderer.getPixelRatio() > 1.05) {
+      this.renderer.setPixelRatio(Math.max(1, this.renderer.getPixelRatio() - 0.25));
       this.slowFor = 0;
     }
     this.renderer.setSize(w, h, false);
@@ -1972,7 +1976,8 @@ export function lobbySpot(i: number, teams: boolean, narrow: boolean): [number, 
     // the front row is nearer the camera, so it's drawn wider: pull it in to keep it on screen
     return [-xs[k] * (row ? 0.68 : 1), row ? 2.8 : -2.6];
   }
-  const xs = teams ? [-3.15, -2.35, -1.2, -0.4, 0.4, 1.2, 2.35, 3.15] : [-3.15, -2.25, -1.35, -0.45, 0.45, 1.35, 2.25, 3.15];
+  // kept off the walls; teams: partners 0.62 m apart, a clear 1.1 m between teams (solo: evenly spread)
+  const xs = teams ? [-2.72, -2.1, -1.13, -0.51, 0.51, 1.13, 2.1, 2.72] : [-2.66, -1.9, -1.14, -0.38, 0.38, 1.14, 1.9, 2.66];
   return [-xs[i], 0];
 }
 export type RunnerMesh = { root: THREE.Group; update: (dt: number, w: World) => void };

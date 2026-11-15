@@ -123,7 +123,7 @@ export default function RooftopRush() {
     client.current = null;
     setOnline(false);
     world.current?.dispose();
-    world.current = new World(canvas.current!, r, 0, /Mobi|Android/.test(navigator.userAgent) ? 0 : 1, lookOf(lk));
+    world.current = new World(canvas.current!, r, 0, quality(), lookOf(lk));
     setPhase("count");
     setCount(3);
   }, [runners, duos]);
@@ -144,7 +144,7 @@ export default function RooftopRush() {
     race.current = r;
     meIx.current = seat;
     world.current?.dispose();
-    world.current = new World(canvas.current!, r, seat, /Mobi|Android/.test(navigator.userAgent) ? 0 : 1, lookOf(lk));
+    world.current = new World(canvas.current!, r, seat, quality(), lookOf(lk));
     unlock();
     setOnline(true);
     setShop(false);
@@ -160,7 +160,7 @@ export default function RooftopRush() {
       const r = new Race({ seed: 20261115, runners: 8, names: NAMES.slice(0, 8), colors: COLORS.slice(), youIndex: 0, duos: false });
       race.current = r;
       client.current = null;
-      const w = new World(canvas.current, r, 0, /Mobi|Android/.test(navigator.userAgent) ? 0 : 1, lookOf(currentLook()));
+      const w = new World(canvas.current, r, 0, quality(), lookOf(currentLook()));
       stage.current = w;
       world.current = w;
     }
@@ -183,7 +183,7 @@ export default function RooftopRush() {
         const pts = r.runners.map((_, i) => w.showScreen(i, W, H));
         pts.forEach((pt, i) => {
           const hgt = Math.max(30, pt.feet - pt.head), sp = spots.current[i], tg = seatTags.current[i];
-          if (sp) { sp.style.width = `${hgt * 0.42}px`; sp.style.height = `${hgt}px`; sp.style.transform = `translate(${pt.x - hgt * 0.21}px, ${pt.head}px)`; }
+          if (sp) { sp.style.width = `${hgt * 0.3}px`; sp.style.height = `${hgt}px`; sp.style.transform = `translate(${pt.x - hgt * 0.15}px, ${pt.head}px)`; }
           if (tg) tg.style.transform = `translate(${pt.x}px, ${pt.head - 6}px) translate(-50%, -100%)`;
         });
         teamLbls.current.forEach((el2, k) => {
@@ -476,6 +476,7 @@ export default function RooftopRush() {
             <div className={s.pill}><small>RUN</small><b>{hud.dist.toLocaleString("en")}</b><small> m</small></div>
             <div className={s.pill}><b className={s.lime}>{ord(hud.place)}</b><small> of {hud.of}</small></div>
             <div className={s.pill}><span className={s.coin} /><b>{hud.coins}</b></div>
+            <span className={`${m.slot} ${m.hudSlot}`} data-player-tools />
           </div>
           <div className={s.board}>
             {hud.board.map((b, i) => (
@@ -572,6 +573,7 @@ export default function RooftopRush() {
               <div className={m.tr}>
                 <span className={m.coins}><i className={m.coin} />{coinsNow}</span>
                 {soundBtns}
+                <span className={m.slot} data-player-tools />
               </div>
               {narrow ? (
                 <div className={m.phoneBottom}>
@@ -613,7 +615,7 @@ export default function RooftopRush() {
                 <button type="button" className={m.ico} onClick={() => { setShop(false); setPick(null); spin.current = 0; }} aria-label="Back">←</button>
                 <span className={m.partyName}>Looks</span>
               </div>
-              <div className={m.tr}><span className={m.coins}><i className={m.coin} />{coinsNow}</span></div>
+              <div className={m.tr}><span className={m.coins}><i className={m.coin} />{coinsNow}</span><span className={m.slot} data-player-tools /></div>
               <div className={m.spinHint}>↻ drag to spin</div>
               <div className={m.shopPanel} key={lookV}>
                 <div className={m.seg}>
@@ -669,7 +671,7 @@ export default function RooftopRush() {
                     return (
                       <span key={"t" + i} ref={(el) => { seatTags.current[i] = el; }} className={`${m.tag} ${me ? m.tagMe : ""} ${empty ? m.tagBot : ""}`} style={{ borderColor: empty ? undefined : col }}>
                         {!empty && <i style={{ background: col }} />}
-                        {empty ? "Hops" : me ? (narrow ? "You" : `${p?.name ?? "You"} (you)`) : p?.name}
+                        {empty ? "Hops" : me ? "You" : p?.name}
                         {!empty && i === v.host && <em>★</em>}
                       </span>
                     );
@@ -698,6 +700,7 @@ export default function RooftopRush() {
                         onClick={() => { if (navigator.share) void navigator.share({ title: "Rooftop Scramble", text: `Join my Rooftop Scramble party (code ${showCode(v.code)})`, url: partyLink }).catch(() => {}); else void navigator.clipboard?.writeText(partyLink); }}>
                         Invite
                       </button>
+                      <span className={m.slot} data-player-tools />
                     </div>
                   </div>
                   <div className={m.lobbyBottom}>
@@ -746,6 +749,11 @@ export default function RooftopRush() {
   );
 }
 
+/** 1 = full (computers, iPhones and iPads), 0 = light (Android and other phones: no shadows, 1.5× pixels). */
+function quality() {
+  const ua = navigator.userAgent;
+  return /iPhone|iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) || !/Mobi|Android/.test(ua) ? 1 : 0;
+}
 const TEAM_COLORS = ["#c8f53b", "#ff8a2c", "#5bc8ff", "#ff5c8a"];
 /** The shoe colour and trail colours a World needs from a look. */
 function lookOf(lk: Look) {

@@ -32,8 +32,8 @@
 /* the logo */
 .logo {
   position: absolute;
-  left: 22px;
-  top: 18px;
+  left: calc(22px + env(safe-area-inset-left));
+  top: calc(18px + env(safe-area-inset-top));
   text-align: left;
   pointer-events: none;
   font-family: var(--font-display, system-ui);
@@ -70,22 +70,22 @@
 .tl,
 .tr {
   position: absolute;
-  top: 16px;
+  top: calc(16px + env(safe-area-inset-top));
   display: flex;
   gap: 8px;
   align-items: center;
 }
 .tl {
-  left: 16px;
+  left: calc(16px + env(safe-area-inset-left));
 }
 .menuLooks {
   top: auto;
   left: 22px;
   /* under the two-line logo */
-  top: calc(18px + 2 * 0.92 * clamp(30px, 4.6vw, 46px) + 14px);
+  top: calc(18px + env(safe-area-inset-top) + 2 * 0.92 * clamp(30px, 4.6vw, 46px) + 14px);
 }
 .tr {
-  right: 16px;
+  right: calc(16px + env(safe-area-inset-right));
 }
 .ico {
   display: inline-flex;
@@ -133,8 +133,8 @@
 /* bottom controls */
 .bl {
   position: absolute;
-  left: 22px;
-  bottom: 22px;
+  left: calc(22px + env(safe-area-inset-left));
+  bottom: calc(22px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -142,8 +142,8 @@
 }
 .br {
   position: absolute;
-  right: 22px;
-  bottom: 22px;
+  right: calc(22px + env(safe-area-inset-right));
+  bottom: calc(22px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -295,7 +295,7 @@
   position: absolute;
   left: 14px;
   right: 14px;
-  bottom: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -312,22 +312,22 @@
   padding: 16px;
 }
 .narrow .logo {
-  top: 64px;
+  top: calc(64px + env(safe-area-inset-top));
   left: 0;
   right: 0;
   text-align: center;
 }
 .narrow .menuLooks {
-  top: 16px;
-  left: 16px;
+  top: calc(16px + env(safe-area-inset-top));
+  left: calc(16px + env(safe-area-inset-left));
 }
 
 /* lobby */
 .lobbyTop {
   position: absolute;
-  left: 18px;
-  right: 18px;
-  top: 16px;
+  left: calc(18px + env(safe-area-inset-left));
+  right: calc(18px + env(safe-area-inset-right));
+  top: calc(16px + env(safe-area-inset-top));
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -360,9 +360,9 @@
 }
 .lobbyBottom {
   position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 18px;
+  left: calc(18px + env(safe-area-inset-left));
+  right: calc(18px + env(safe-area-inset-right));
+  bottom: calc(18px + env(safe-area-inset-bottom));
   display: flex;
   gap: 10px;
   align-items: center;
@@ -371,9 +371,10 @@
   flex: 1;
 }
 .lobbyBottom .play {
-  width: 250px;
-  font-size: 20px;
-  padding: 16px;
+  width: 260px;
+  font-size: 18px;
+  padding: 16px 12px;
+  white-space: nowrap;
 }
 .narrow .lobbyBottom {
   flex-direction: column;
@@ -402,7 +403,7 @@
   color: rgba(255, 255, 255, 0.85);
   display: grid;
   place-items: center;
-  font: 300 30px/1 system-ui;
+  font: 300 26px/1 system-ui;
   cursor: pointer;
   transition: background 0.15s, border-color 0.15s;
 }
@@ -418,6 +419,9 @@
   position: absolute;
   left: 0;
   top: 0;
+  max-width: 92px;
+  overflow: hidden;
+  text-overflow: ellipsis;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -471,9 +475,9 @@
 /* shop */
 .shopPanel {
   position: absolute;
-  right: 22px;
-  top: 74px;
-  bottom: 20px;
+  right: calc(22px + env(safe-area-inset-right));
+  top: calc(74px + env(safe-area-inset-top));
+  bottom: calc(20px + env(safe-area-inset-bottom));
   width: min(420px, 46%);
   display: flex;
   flex-direction: column;
@@ -563,7 +567,7 @@
   right: 14px;
   width: auto;
   top: auto;
-  bottom: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
 }
 .narrow .items {
   grid-template-columns: none;
@@ -631,4 +635,29 @@
 }
 .narrow .codePill b {
   font-size: 19px;
+}
+
+/* full screen: the frame's exit button sits in our own row of icon buttons, in their style */
+.slot {
+  display: contents;
+}
+.slot > button[data-full-toggle] {
+  position: static !important;
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 13px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.2) !important;
+  background: rgba(10, 31, 43, 0.6) !important;
+  backdrop-filter: blur(6px);
+  color: #fff !important;
+  box-shadow: none !important;
+}
+.hudSlot {
+  display: flex;
+  margin-left: auto;
+  pointer-events: auto;
+}
+.hudSlot > button[data-full-toggle] {
+  width: 38px !important;
+  height: 38px !important;
 }
