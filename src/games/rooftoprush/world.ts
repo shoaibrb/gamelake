@@ -15,6 +15,8 @@ const rndOf = (seed: number) => () => {
   return (seed - 1) / 2147483646;
 };
 
+/** Touch screens (phones, tablets): lighter shadows. */
+const phoneish = () => typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches;
 function canvasTex(w: number, h: number, draw: (g: CanvasRenderingContext2D) => void, repeat?: [number, number]) {
   const c = document.createElement("canvas");
   c.width = w;
@@ -533,6 +535,10 @@ export class World {
     if (this.speedLines) this.speedLines.visible = false;
   }
   private showCam = false;
+  private sizeW = 0;
+  private sizeH = 0;
+  private sizeR = 0;
+  private warmed = false;
   private showPos = new THREE.Vector3();
   constructor(public canvas: HTMLCanvasElement, public race: Race, public you: number, quality: number, look?: { shoes: string; trail: string[] }) {
     if (look) this.look = look;
@@ -543,7 +549,7 @@ export class World {
     this.maxRatio = Math.min(window.devicePixelRatio, phone ? (quality > 0 ? 2 : 1.5) : 2);
     r.setPixelRatio(this.maxRatio);
     r.shadowMap.enabled = quality > 0;
-    r.shadowMap.type = THREE.PCFSoftShadowMap;
+    r.shadowMap.type = phoneish() ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping;
     r.toneMappingExposure = 1.08;
@@ -555,7 +561,7 @@ export class World {
     this.scene.add(new THREE.HemisphereLight("#eaf3ff", "#7a6a5e", 1.69));
     const sun = new THREE.DirectionalLight("#fff0d8", 2.4);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.mapSize.setScalar(phoneish() ? 1024 : 2048);
     Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 120 });
     sun.shadow.bias = -0.0005;
     sun.shadow.normalBias = 0.03;
@@ -1546,7 +1552,14 @@ export class World {
     const live = race.runners.filter((r) => !r.out);
     const minSec = Math.min(...live.map((r) => r.sec), ...race.runners.map((r) => (r.id === this.you ? r.sec : 999)));
     const maxSec = Math.max(...live.map((r) => r.sec));
-    for (let i = Math.max(0, minSec - 1); i <= Math.min(c.sections.length - 1, maxSec + 2); i++) if (!this.built.has(i)) this.buildSection(c.sections[i]);
+    // build what's needed now at once (start, respawns); further ahead only one section per frame, so a ~30 ms build
+    // never piles up with another in the same frame
+    let ahead = 0;
+    for (let i = Math.max(0, minSec - 1); i <= Math.min(c.sections.length - 1, maxSec + 3); i++) {
+      if (this.built.has(i)) continue;
+      if (i > maxSec + 1 && ahead++ > 0) break;
+      this.buildSection(c.sections[i]);
+    }
     for (const [i, G] of this.built) if (i < minSec - 1) { this.scene.remove(G); G.traverse((o) => { if (o.userData.merged) (o as THREE.Mesh).geometry.dispose(); }); this.built.delete(i); this.foot.delete(i - 6); }
     // coins and boxes picked up by the player disappear
     const me = race.runners[this.you];
@@ -1735,8 +1748,12 @@ export class World {
       this.renderer.setPixelRatio(Math.max(1, this.renderer.getPixelRatio() - 0.25));
       this.slowFor = 0;
     }
-    this.renderer.setSize(w, h, false);
+    const pr = this.renderer.getPixelRatio();
+    if (w !== this.sizeW || h !== this.sizeH || pr !== this.sizeR) { this.sizeW = w; this.sizeH = h; this.sizeR = pr; this.renderer.setSize(w, h, false); }
     this.renderer.render(this.scene, this.camera);
+    // the first frames: compile every shader in the scene now (during the countdown) rather than the moment each
+    // kind of object first comes into view
+    if (!this.warmed && this.built.size >= 3) { this.warmed = true; try { this.renderer.compile(this.scene, this.camera); } catch { /* not supported */ } }
   }
   /** A point on the course at course distance S (any section), x across. */
   private posAtS(S: number, x: number) {

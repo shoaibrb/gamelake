@@ -660,4 +660,7 @@
 .hudSlot > button[data-full-toggle] {
   width: 38px !important;
   height: 38px !important;
+  /* no blur over the moving game: iOS would redo it every frame */
+  backdrop-filter: none !important;
+  background: rgba(10, 31, 43, 0.8) !important;
 }
