@@ -119,11 +119,14 @@ export function MyGames({ locale, today }: { locale: Locale; today?: ReactNode }
     else setBoard(null);
   }, [online, user?.claimed]);
 
-  const day = todayKey();
+  // today comes from the visitor's clock after load, so the page built on another day doesn't disagree with it
+  const [day, setDay] = useState("");
+  useEffect(() => setDay(todayKey()), []);
   const left = profile ? DAILY_IDS.filter((id) => !isDailyDone(profile, id, day)).length : DAILY_IDS.length;
   const streak = profile ? currentStreak(profile, day) : 0;
-  const week = useMemo(() => lastDays(7, day), [day]);
+  const week = useMemo(() => (day ? lastDays(7, day) : Array.from({ length: 7 }, (_, i) => `-${i}`)), [day]);
   const dayLetter = (key: string) => {
+    if (key.startsWith("-")) return "\u00a0";
     const [y, mo, d] = key.split("-").map(Number);
     return new Intl.DateTimeFormat(hreflang[locale], { weekday: "narrow" }).format(new Date(y, mo - 1, d));
   };

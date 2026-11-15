@@ -467,10 +467,13 @@ export class Race {
     if (r.grabbedBy >= 0) { this.breakFree(r); return; }
     if (r.slip > 0) return; // sliding on ice: no steering
     if (this.zipping(r) || (r.climb ?? 0) > 0) return; // hanging on a zipline or climbing
-    if (!r.turned && r.d > s.len - 16 && s.turn === want && r.hold <= 0) {
+    // the turn window: about 1.7 s of running before the corner (at least 16 m); in the lane on the turning side a
+    // swipe that way can't be a lane change, so there it counts from 40 m out
+    const edge = (dir < 0 && r.lane === -1) || (dir > 0 && r.lane === 1);
+    if (!r.turned && r.d > s.len - (edge ? 40 : this.turnWindow(r)) && s.turn === want && r.hold <= 0) {
       r.turned = true;
-      // already past the start of the curve: turn on the spot into the next section
-      if (r.straight || r.d > s.len) this.cutCorner(r);
+      // already in the corner square past your lane of the new road: turn on the spot now
+      if (r.d >= this.turnAt(r, s)) this.cutCorner(r);
       return;
     }
     const nl = r.lane + dir;
@@ -896,7 +899,7 @@ export class Race {
   private move(r: Runner, dt: number) {
     for (const k of ["stun", "slide", "shield", "double", "boost", "stuck", "slip", "tow", "noBump", "hold", "launch", "floatT", "mob"] as const) r[k] = Math.max(0, r[k] - dt);
     if (r.tow <= 0) r.towWith = -1;
-    r.x += (r.lane * LANE_W - r.x) * Math.min(1, dt * 12);
+    r.x += (r.lane * LANE_W - r.x) * Math.min(1, dt * 15);
     if ((r.jumpBuf ?? 0) > 0) {
       r.jumpBuf = Math.max(0, (r.jumpBuf ?? 0) - dt);
       if (r.y <= 0.001 && r.stun <= 0 && r.hold <= 0 && r.slip <= 0 && r.fall <= 0 && r.trapped <= 0) this.jump(r);
@@ -1139,11 +1142,12 @@ export class Race {
       r.ev = { t: this.t, text: ob.kind === "low" ? "Tripped!" : "Crashed!" };
       return;
     }
-    // corner
-    if (!r.turned && r.d > s.len) r.straight = true;
+    // corner: like Temple Run, a snap, not a curve. Everyone runs straight into the corner square; a runner who has
+    // turned swings 90° on the spot where their own lane of the new road crosses, so they come out in the same lane
+    if (r.d > s.len) r.straight = true;
     if (r.straight) {
+      if (r.turned && r.hold <= 0 && r.d >= this.turnAt(r, s)) { this.cutCorner(r); return; }
       // still haven't turned: running straight across the corner square into the wall
-      if (r.turned && r.hold <= 0) { this.cutCorner(r); return; }
       if (r.hold <= 0 && r.d >= s.len + CORNER - 1.1) {
         r.d = s.len + CORNER - 1.1;
         this.knockDown(r, 1.3);
@@ -1159,6 +1163,15 @@ export class Race {
       r.sec++;
       r.turned = false;
     }
+  }
+  /** How far before a corner a swipe that way counts as the turn (about 1.7 s of running, at least 16 m). */
+  turnWindow(r: Runner) {
+    return Math.max(16, r.speed * 1.7);
+  }
+  /** How far along the section a turning runner swings round: where their lane of the next road crosses the corner square. */
+  turnAt(r: Runner, s: Section) {
+    const c = s.len + CORNER / 2;
+    return s.turn === "R" ? c - r.x : c + r.x;
   }
   inForkGirder(r: Runner) {
     const s = this.course.sections[r.sec];
