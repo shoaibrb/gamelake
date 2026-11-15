@@ -12,6 +12,41 @@ import { hiss, osc } from "../shared/synth";
 import type { Power } from "./engine";
 
 export const rrSfx = {
+  /** Grabbing the zipline handle: a metal clack, then the trolley singing down the cable (vol 0–1). */
+  zipGrab() {
+    osc({ f: 900, to: 600, dur: 0.06, type: "square", vol: 0.05 });
+    hiss({ dur: 0.05, f: 4000, to: 2500, q: 2, vol: 0.05 });
+  },
+  zipRide(v = 1) {
+    osc({ f: 1300 + Math.random() * 120, to: 1500, dur: 0.12, type: "sawtooth", vol: 0.018 * v });
+    hiss({ dur: 0.12, f: 5200, to: 6000, q: 5, vol: 0.03 * v });
+  },
+  zipLand() {
+    osc({ f: 160, to: 70, dur: 0.16, type: "sine", vol: 0.12 });
+    hiss({ dur: 0.14, f: 900, to: 300, q: 0.7, vol: 0.06 });
+  },
+  /** Hands on a drainpipe: hollow metal taps going up. */
+  climb() {
+    for (let i = 0; i < 3; i++) setTimeout(() => osc({ f: 520 + i * 90, to: 480 + i * 90, dur: 0.05, type: "triangle", vol: 0.06 }), i * 110);
+  },
+  /** Sliding over glass: a bright squeak and shimmer. */
+  glass() {
+    osc({ f: 1800, to: 2600, dur: 0.22, type: "sine", vol: 0.04 });
+    hiss({ dur: 0.25, f: 6000, to: 8000, q: 3, vol: 0.03 });
+  },
+  /** Footsteps on a plank: hollow wooden knocks. */
+  plank() { osc({ f: 190 + Math.random() * 40, to: 130, dur: 0.07, type: "triangle", vol: 0.07 }); },
+  /** A drum rolling past: low rumble with a clank (vol by distance). */
+  drumRoll(v = 1) {
+    osc({ f: 70 + Math.random() * 15, to: 55, dur: 0.18, type: "sawtooth", vol: 0.035 * v });
+    if (Math.random() < 0.3) osc({ f: 420, to: 300, dur: 0.05, type: "square", vol: 0.02 * v });
+  },
+  /** The turbine's whirr. */
+  turbine(v = 1) { hiss({ dur: 0.22, f: 700, to: 900, q: 6, vol: 0.03 * v }); osc({ f: 110, to: 115, dur: 0.22, type: "sawtooth", vol: 0.012 * v }); },
+  /** The pallet's chains creaking. */
+  creak(v = 1) { osc({ f: 260 + Math.random() * 80, to: 180, dur: 0.3, type: "sawtooth", vol: 0.02 * v }); },
+  /** The billboard swinging round: an air whoosh. */
+  whoosh(v = 1) { hiss({ dur: 0.35, f: 400, to: 1400, q: 0.8, vol: 0.05 * v }); },
   jump() {
     osc({ f: 260, to: 520, dur: 0.14, type: "triangle", vol: 0.09 });
     hiss({ dur: 0.1, f: 1800, to: 3600, q: 0.8, vol: 0.04 });

@@ -92,6 +92,7 @@ export default function RooftopRush() {
     if (phase !== "count" && phase !== "run" && phase !== "done") return;
     let last = performance.now(), hudAt = 0;
     // sound effects from what changed since the last frame (yours, plus throws landing near you and the flock)
+    let zipT = 0, plankT = 0, envT = 0, wasZip = false, wasClimb = false;
     const prev = { y: 0, coins: 0, power: null as Power | null, anim: -1, fall: 0, trapped: 0, out: false, slide: 0, floatT: 0, mob: 0, throws: [] as Race["throws"] };
     let flapAt = 0, ended = false;
     const sounds = (r: Race) => {
@@ -123,6 +124,32 @@ export default function RooftopRush() {
         if (r.throws.includes(th)) continue;
         const dist = Math.abs(r.course.sections[th.sec].start + th.d - r.S(me));
         if (dist < 40) (th.kind === "balloon" ? rrSfx.splash : rrSfx.crumbs)(Math.max(0.2, 1 - dist / 40));
+      }
+      // ziplines, climbing, glass, plank steps
+      const zip = r.zipping(me);
+      if (zip && !wasZip) rrSfx.zipGrab();
+      if (zip && r.t > zipT) { rrSfx.zipRide(); zipT = r.t + 0.11; }
+      if (!zip && wasZip && me.fall <= 0) rrSfx.zipLand();
+      wasZip = zip;
+      const cl = (me.climb ?? 0) > 0;
+      if (cl && !wasClimb) rrSfx.climb();
+      wasClimb = cl;
+      if (me.anim && me.anim.t !== prev.anim && me.anim.k === "glass") rrSfx.glass();
+      const sec = r.course.sections[me.sec];
+      const onPlank = sec.obs.some((o) => o.kind === "gap" && o.plank && o.skin === me.lane && me.d >= o.d && me.d < o.d + (o.len ?? 4));
+      if (onPlank && me.y < 0.05 && r.t > plankT) { rrSfx.plank(); plankT = r.t + 0.16; }
+      // moving obstacles near you: rolling drums, turbines, pallets, billboards
+      if (r.t > envT) {
+        envT = r.t + 0.2;
+        for (const o of sec.obs) {
+          const dist = o.d - me.d;
+          if (dist < -4 || dist > 30) continue;
+          const v = Math.max(0, 1 - Math.abs(dist) / 30);
+          if (o.kind === "drum") rrSfx.drumRoll(v);
+          else if (o.kind === "turbine") rrSfx.turbine(v);
+          else if (o.kind === "pallet" && Math.random() < 0.4) rrSfx.creak(v);
+          else if (o.kind === "billboard" && Math.random() < 0.35) rrSfx.whoosh(v);
+        }
       }
       // the flock: wing flaps and coos, busier and louder the closer it is
       const gap = r.S(me) - r.chase;
