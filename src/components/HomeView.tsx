@@ -17,7 +17,7 @@ import { TABLE_GAMES } from "@/games/shared/tableProtocol";
 import s from "./site.module.css";
 
 /** Games with a same-device mode (two or more people on one screen). */
-const LOCAL_PLAY = new Set(["airhockey", "backgammon", "checkers", "chess", "chinesecheckers", "connect4", "dotsandboxes", "drawtogether", "farkle", "hangman", "hopsketch", "ludo", "mancala", "memory", "morris", "pingpong", "reversi", "shutthebox", "thisorthat", "tictactoe", "wordquad", "yatzy"]);
+const LOCAL_PLAY = new Set(["airhockey", "backgammon", "bingo", "checkers", "chess", "chinesecheckers", "connect4", "dotsandboxes", "drawtogether", "farkle", "hangman", "hopsketch", "ludo", "mancala", "memory", "morris", "pingpong", "reversi", "shutthebox", "thisorthat", "tictactoe", "wordquad", "xmasquiz", "yatzy"]);
 /** Games that need at least two people. */
 const TWO_PLUS = new Set(["hopsketch", "drawtogether", "thisorthat"]);
 
