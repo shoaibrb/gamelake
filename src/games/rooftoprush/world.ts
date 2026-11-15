@@ -1728,11 +1728,11 @@ export class World {
     this.camY += (p0.y - this.camY) * ease(4);
     // a turn pressed before the corner: the camera starts swinging that way at once, so the press shows
     const fsec = c.sections[follow.sec];
-    const preTurn = follow.turned && !follow.straight && follow.d <= fsec.len && fsec.turn && follow.fall <= 0 ? (fsec.turn === "R" ? -0.3 : 0.3) : 0;
+    const preTurn = follow.turned && fsec.turn && follow.fall <= 0 && follow.hold <= 0 ? (fsec.turn === "R" ? -0.3 : 0.3) : 0;
     let dy = p.yaw + preTurn - this.camYaw;
     while (dy > Math.PI) dy -= Math.PI * 2;
     while (dy < -Math.PI) dy += Math.PI * 2;
-    this.camYaw += dy * ease(4.6);
+    this.camYaw += dy * ease(6.5);
     const fx = -Math.sin(this.camYaw), fz = -Math.cos(this.camYaw);
     // caught: the camera swings round in front of you to face the flock coming over you
     // coming up to a fork on a narrow (upright phone) screen: frame both branches so you can see where the side
@@ -2411,7 +2411,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       // turn pressed before the corner: a glance that way (shoulders and head); the path bends at the corner
       {
         const sc = W.race.course.sections[r.sec];
-        if (r.turned && !r.straight && r.d <= sc.len && sc.turn) {
+        if (r.turned && sc.turn && r.hold <= 0) {
           const sg = sc.turn === "R" ? 1 : -1;
           T.ty -= sg * 0.16; T.byaw -= sg * 0.05;
         }

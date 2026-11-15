@@ -469,8 +469,8 @@ export class Race {
     if (this.zipping(r) || (r.climb ?? 0) > 0) return; // hanging on a zipline or climbing
     if (!r.turned && r.d > s.len - 16 && s.turn === want && r.hold <= 0) {
       r.turned = true;
-      // already past the start of the curve: turn on the spot into the next section
-      if (r.straight || r.d > s.len) this.cutCorner(r);
+      // already in the corner square past your lane of the new road: turn on the spot now
+      if (r.d >= this.turnAt(r, s)) this.cutCorner(r);
       return;
     }
     const nl = r.lane + dir;
@@ -1139,11 +1139,12 @@ export class Race {
       r.ev = { t: this.t, text: ob.kind === "low" ? "Tripped!" : "Crashed!" };
       return;
     }
-    // corner
-    if (!r.turned && r.d > s.len) r.straight = true;
+    // corner: like Temple Run, a snap, not a curve. Everyone runs straight into the corner square; a runner who has
+    // turned swings 90° on the spot where their own lane of the new road crosses, so they come out in the same lane
+    if (r.d > s.len) r.straight = true;
     if (r.straight) {
+      if (r.turned && r.hold <= 0 && r.d >= this.turnAt(r, s)) { this.cutCorner(r); return; }
       // still haven't turned: running straight across the corner square into the wall
-      if (r.turned && r.hold <= 0) { this.cutCorner(r); return; }
       if (r.hold <= 0 && r.d >= s.len + CORNER - 1.1) {
         r.d = s.len + CORNER - 1.1;
         this.knockDown(r, 1.3);
@@ -1159,6 +1160,11 @@ export class Race {
       r.sec++;
       r.turned = false;
     }
+  }
+  /** How far along the section a turning runner swings round: where their lane of the next road crosses the corner square. */
+  turnAt(r: Runner, s: Section) {
+    const c = s.len + CORNER / 2;
+    return s.turn === "R" ? c - r.x : c + r.x;
   }
   inForkGirder(r: Runner) {
     const s = this.course.sections[r.sec];
