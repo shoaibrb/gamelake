@@ -14,6 +14,8 @@ import { HomeBrowser, type BrowseItem } from "./HomeBrowser";
 import { homeStrings } from "@/lib/homeStrings";
 import { GENRES } from "@/lib/categories";
 import { TABLE_GAMES } from "@/games/shared/tableProtocol";
+import { OCCASIONS } from "@/lib/occasions";
+import { variantById } from "@/lib/variants";
 import s from "./site.module.css";
 
 /** Games with a same-device mode (two or more people on one screen). */
@@ -29,6 +31,8 @@ export function HomeView({ locale }: { locale: Locale }) {
   const cats: Category[] = ["puzzle", "word", "cards", "board", "arcade"];
   // who can play each game: online tables seat up to `seats.max`; games with a same-device mode take turns on one screen
   const tables = TABLE_GAMES as Record<string, { seats: { max: number } }>;
+  const occIds = OCCASIONS.map((o) => ({ id: o.id, ids: new Set(o.ids()) }));
+  const occOf = (id: string) => occIds.filter((o) => o.ids.has(id)).map((o) => o.id);
   const items: BrowseItem[] = games.map((g) => {
     const online = !!tables[g.id];
     const local = g.category === "couples" || LOCAL_PLAY.has(g.id);
@@ -43,9 +47,23 @@ export function HomeView({ locale }: { locale: Locale }) {
       max,
       online,
       local,
+      occ: occOf(g.id),
       card: <GameCard game={g} locale={locale} badge={g.daily ? t.nav.daily.toUpperCase() : undefined} players={max > 1 ? `${min}–${max}` : undefined} />,
     };
   });
+  // variation pages of an occasion (Christmas Word Search …): only in the grid while that occasion is picked
+  const seen = new Set(items.map((i) => i.id));
+  for (const o of occIds) {
+    for (const id of o.ids) {
+      const v = variantById(id);
+      const parent = v && items.find((i) => i.id === v.parent);
+      const game = v && games.find((g) => g.id === v.parent);
+      if (!v || !parent || !game || seen.has(id)) continue;
+      seen.add(id);
+      items.push({ ...parent, id, occ: occOf(id), only: true, card: <GameCard game={game} variant={v} locale={locale} players={parent.max > 1 ? `${parent.min}–${parent.max}` : undefined} /> });
+    }
+  }
+  const occasions = OCCASIONS.map((o) => ({ id: o.id, label: `${o.emoji} ${o.name[locale]}`, window: o.windows?.[locale] ?? o.window, hub: o.hub?.(locale), order: o.ids() }));
   const browseCats = [...cats, "couples" as Category].map((c) => ({
     id: c,
     name: c === "couples" ? couplesWords[locale].nav : c === "board" ? t.nav.board : categoryNames[c][locale],
@@ -75,6 +93,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           cats={browseCats}
           genres={genreNames}
           genreCat={genreCat}
+          occasions={occasions}
           allTitle={homeStrings[locale].allGames}
           top={
             <div className={s.homeTop}>
