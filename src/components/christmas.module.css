@@ -1,0 +1,102 @@
+/* Christmas games page: pine-green hero with snow, red chip, lime call to action. */
+.wrap {
+  --xm-hero: #123b2e;
+}
+.hero {
+  position: relative;
+  margin-top: var(--space-4);
+  padding: 44px 48px;
+  border-radius: 28px;
+  background: linear-gradient(160deg, #18493a 0%, #0f2f27 60%, #0a1f2b 100%);
+  color: #eef6ee;
+  overflow: hidden;
+}
+.snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.2;
+  background-image: radial-gradient(#fff 1.2px, transparent 1.8px), radial-gradient(#fff 1.6px, transparent 2.3px);
+  background-size: 64px 74px, 118px 96px;
+  background-position: 0 0, 30px 40px;
+}
+.heroText {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 640px;
+}
+.chip {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: #e94b4b;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.heroTitle {
+  margin: 0;
+  font-family: var(--font-display, inherit);
+  font-weight: 800;
+  font-size: 48px;
+  line-height: 52px;
+  letter-spacing: -0.03em;
+}
+.heroAnswer {
+  margin: 0;
+  font-size: 17px;
+  line-height: 26px;
+}
+.heroAnswer strong {
+  color: #c8f53b;
+}
+.cta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 14px;
+  background: #c8f53b;
+  color: #0a1f2b;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  box-shadow: 0 4px 0 #7fa200;
+}
+.group + .group {
+  margin-top: var(--space-8);
+}
+.groupText {
+  margin: 4px 0 var(--space-4);
+  color: var(--ink-muted);
+  font-size: 15px;
+  line-height: 22px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: var(--space-4);
+}
+@media (max-width: 640px) {
+  .hero {
+    padding: 28px 20px;
+    border-radius: 22px;
+  }
+  .heroTitle {
+    font-size: 34px;
+    line-height: 38px;
+  }
+  .heroAnswer {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}

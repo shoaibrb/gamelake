@@ -34,7 +34,7 @@ const TIPS_TOGETHER: Record<Locale, string> = {
 };
 const TOGETHER = new Set<string>([...coupleIds, "thisorthat", "drawtogether"]);
 import s from "./site.module.css";
-import { variantAlternates, variantHref, variantsOf, type Variant } from "@/lib/variants";
+import { variantAlternates, variantCoverUrl, variantHref, variantsOf, type Variant } from "@/lib/variants";
 
 /** Heading of the row of links to a game's variations (and back to the game). */
 const otherWays: Record<Locale, string> = {
@@ -61,7 +61,9 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
   const t = getDictionary(locale);
   const next = games.filter((g) => g.id !== game.id).slice(0, 6);
   const gs = guideSet(locale);
-  const ownCover = coverImage(game, locale);
+  const vCover = variantCoverUrl(variant);
+  const baseCover = coverImage(game, locale);
+  const ownCover = vCover && baseCover ? { ...baseCover, url: vCover, alt: coverAlt(locale, variant!.name[locale]) } : baseCover;
   // a variation page (e.g. Spider 4 suits) has its own name, pitch, guide and URL; the rest is the game's
   const name = variant ? variant.name[locale] : game.name[locale];
   const blurb = variant ? variant.blurb[locale] : game.blurb[locale];
@@ -71,7 +73,7 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
   // Strategy guides published in this language (none: no panel).
   const articles = localizedArticlesForGame(locale, game.id);
   const url = `${siteUrl}${alternates[locale]}`;
-  const cover = coverUrl(game.art);
+  const cover = vCover ?? coverUrl(game.art);
   // Structured data: the game itself, its FAQ and the breadcrumb trail.
   const jsonLd = [
     {

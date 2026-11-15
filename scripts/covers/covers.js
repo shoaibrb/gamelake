@@ -4234,6 +4234,68 @@ function bingoN() {
   o += sparkle(60, 80, 10, "#C8F53B") + sparkle(356, 230, 8, "#FFF6C8", 0.9) + sparkle(352, 330, 6, "#FFB36B", 0.8);
   return o;
 }
+
+/* ---------- Christmas Word Search (variant page): a cream card of Christmas words on pine green, a candy-cane magnifier ---------- */
+function wordsearchXmasN() {
+  let o = bgFill("#1E5A45", "#0A2A24", { light: "#FFE7A8", lo: 0.25, lx: 40, ly: 20, vig: 0.32 });
+  const rnd = rng(2512);
+  for (let i = 0; i < 36; i++) o += `<circle cx="${f(rnd() * 400)}" cy="${f(rnd() * 400)}" r="${f(1 + rnd() * 2.2)}" fill="#fff" opacity="${f(0.2 + rnd() * 0.5)}"/>`;
+  const rows = ["SANTAKWE", "BOTOYSRN", "ELINSELG", "LINCOCOA", "LYSWREAT", "SDEXFUDG", "CALROLSP", "SLEIGHVK"];
+  const s = 42, x0 = 38, y0 = 42;
+  o += `<g transform="rotate(-5 200 200)">`;
+  o += ssh(206, 392, 168, 12, 0.35, 10);
+  o += slab(x0 - 16, y0 - 16, 8 * s + 32, 8 * s + 32, 22, "#FFFAF0", "#D8C39A", 8);
+  const cap = (c0, r0, c1, r1, col) => `<path d="M${x0 + c0 * s + s / 2} ${y0 + r0 * s + s / 2} L${x0 + c1 * s + s / 2} ${y0 + r1 * s + s / 2}" stroke="${col}" stroke-width="${s * 0.82}" stroke-linecap="round" opacity=".5"/>`;
+  o += cap(0, 0, 4, 0, "#F48A8A") + cap(0, 7, 5, 7, "#F5CF6A") + cap(2, 1, 2, 6, "#8FD19E") + cap(2, 1, 5, 1, "#9FC7F5");
+  rows.forEach((row, r) => [...row].forEach((ch, c) => { o += T(x0 + c * s + s / 2, y0 + r * s + s / 2 + 2, ch, 24, "#8A1F2C"); }));
+  o += `</g>`;
+  // holly in the corner
+  o += `<g transform="translate(372 372) rotate(160)"><path d="M0 0c-18-6-30 4-34 16 10-2 18 2 22 10 4-12 10-20 12-26z" fill="#2E8B57"/><path d="M0 0c18-6 30 4 34 16-10-2-18 2-22 10-4-12-10-20-12-26z" fill="#247548"/><circle cx="-4" cy="4" r="7" fill="#E23B4B"/><circle cx="6" cy="6" r="7" fill="#C72F3E"/></g>`;
+  // magnifier with a candy-cane handle
+  const mx = 282, my = 250, R = 62;
+  o += ssh(mx + 60, my + 108, 58, 10, 0.35, 8);
+  o += `<g transform="rotate(38 ${mx} ${my})"><rect x="${mx - 12}" y="${my + R}" width="24" height="92" rx="12" fill="#FFFFFF"/>` +
+    [0, 1, 2, 3, 4].map((k) => `<path d="M${mx - 12} ${my + R + 10 + k * 18} l24 -10 v8 l-24 10z" fill="#D7263D"/>`).join("") + `</g>`;
+  o += `<circle cx="${mx}" cy="${my}" r="${R}" fill="#BFE9FF" opacity=".25"/>`;
+  o += `<circle cx="${mx}" cy="${my}" r="${R}" fill="none" stroke="#E0B54A" stroke-width="10"/><circle cx="${mx}" cy="${my}" r="${R - 6}" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/>`;
+  o += `<path d="M${mx - 42} ${my - 20} A${R - 16} ${R - 16} 0 0 1 ${mx - 14} ${my - 46}" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".75"/>`;
+  o += sparkle(356, 46, 10, "#FFD36B") + sparkle(34, 372, 7, "#FFFFFF", 0.9);
+  return o;
+}
+
+/* ---------- Christmas Bingo (variant page): the bingo card in Christmas colours, a red ball, snowflake free space ---------- */
+function bingoXmasN() {
+  let o = bgFill("#1E5A45", "#0A2A24", { light: "#FFE7A8", lo: 0.24, lx: 60, ly: 24, vig: 0.36 });
+  const rnd = rng(1224);
+  for (let i = 0; i < 40; i++) o += `<circle cx="${f(rnd() * 400)}" cy="${f(rnd() * 400)}" r="${f(1 + rnd() * 2.2)}" fill="#fff" opacity="${f(0.2 + rnd() * 0.5)}"/>`;
+  o += ssh(190, 356, 140, 14, 0.5, 10);
+  o += `<g transform="translate(-14 18) rotate(-8 180 220)">` + slab(62, 118, 236, 236, 22, "#FFFAF0", "#D8C39A", 9);
+  "BINGO".split("").forEach((l, i) => (o += T(96 + i * 42, 144, l, 26, "#1F6B4A")));
+  const nums = [[7, 19, 33, 52, 70], [3, 21, 38, 47, 66], [12, 25, 0, 58, 61], [9, 17, 41, 55, 73], [14, 28, 44, 49, 68]];
+  const dab = new Set(["0,0", "1,1", "4,4", "0,3", "1,4", "3,0"]);
+  nums.forEach((row, r) =>
+    row.forEach((n, c) => {
+      const x = 76 + c * 42, y = 160 + r * 38;
+      if (n === 0) {
+        o += `<rect x="${x}" y="${y}" width="38" height="34" rx="8" fill="#1F6B4A"/>` + T(x + 19, y + 17, "❄", 18, "#FFFFFF");
+        return;
+      }
+      o += `<rect x="${x}" y="${y}" width="38" height="34" rx="8" fill="#FFFFFF"/>`;
+      if (r === 3 && c === 3) o += `<rect x="${x - 3}" y="${y - 3}" width="44" height="40" rx="10" fill="none" stroke="#FFD36B" stroke-width="5"/>` + T(x + 19, y + 17, n, 16, "#173039");
+      else if (dab.has(`${r},${c}`)) o += `<circle cx="${x + 19}" cy="${y + 17}" r="15" fill="#C0303E" opacity=".95"/>` + T(x + 19, y + 17, n, 16, "#FFFFFF");
+      else o += T(x + 19, y + 17, n, 16, "#173039");
+    }),
+  );
+  o += `</g>`;
+  const [ball] = [rg("#FFFFFF", "#D23A48", 34, 28, 74)];
+  o += ball[0] + glowAt(318, 92, 56, "#E94B5A", 0.4, 18);
+  o += `<circle cx="318" cy="92" r="54" fill="${ball[1]}"/><circle cx="318" cy="92" r="33" fill="#FFFFFF"/>`;
+  o += T(318, 80, "G", 15, "#7A1622") + T(318, 101, "55", 26, "#0A1F2B");
+  // a Santa hat on the ball
+  o += `<path d="M284 58 C292 30 330 22 350 40 C358 48 362 60 362 70 Z" fill="#E94B5A"/><rect x="276" y="52" width="92" height="16" rx="8" fill="#FFFFFF" transform="rotate(-8 322 60)"/><circle cx="366" cy="74" r="9" fill="#FFFFFF"/>`;
+  o += sparkle(60, 80, 10, "#FFD36B") + sparkle(356, 230, 8, "#FFF6C8", 0.9);
+  return o;
+}
 /* ---------- Draw Together: one heart painted in two strokes, rose and teal, blending where they meet ---------- */
 function drawtogetherN() {
   let o = bgFill("#4B3768", "#1C1430", { light: "#FFB8C9", lo: 0.32, lx: 50, ly: 36, vig: 0.34 });
@@ -4829,6 +4891,8 @@ const COVERS = {
   hopsketch: hopsketchN,
   xmasquiz: xmasquizN,
   bingo: bingoN,
+  "wordsearch-christmas": wordsearchXmasN,
+  "bingo-christmas": bingoXmasN,
   rivercrossing,
   ...(window.COUPLE_COVERS || {}),
 };

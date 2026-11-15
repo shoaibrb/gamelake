@@ -1,0 +1,266 @@
+import { games, gamesSegment, type Game } from "./games";
+import { localePath, locales, type Locale } from "./i18n";
+import { variantById, variantHref, type Variant } from "./variants";
+
+/**
+ * The Christmas games page (/christmas-games/, /es/juegos-de-navidad/ …): a seasonal collection that
+ * links games and their Christmas pages. Nothing moves out of its own category. The header shows a
+ * Christmas link instead of the couples one while the season is on (SEASON_END), and the page stays up
+ * all year for search.
+ */
+export const christmasSegment: Record<Locale, string> = {
+  en: "christmas-games",
+  es: "juegos-de-navidad",
+  pt: "jogos-de-natal",
+  tr: "yilbasi-oyunlari",
+  fr: "jeux-de-noel",
+  de: "weihnachtsspiele",
+  it: "giochi-di-natale",
+  pl: "gry-swiateczne",
+};
+export const christmasPath = (l: Locale) => localePath(l, `${christmasSegment[l]}/`);
+export const christmasAlternates = Object.fromEntries(locales.map((l) => [l, christmasPath(l)])) as Record<Locale, string>;
+
+/** The header link and Games-menu tile show until this day (build date, Europe-ish midnight is fine). */
+export const SEASON_START = "2026-11-15";
+export const SEASON_END = "2027-01-07";
+export function christmasSeason(d = new Date()): boolean {
+  const k = d.toISOString().slice(0, 10);
+  return k >= SEASON_START && k < SEASON_END;
+}
+
+/** An entry is a game or one of its variation pages. */
+export type XEntry = { game: Game; variant?: Variant; name: Record<Locale, string> };
+function entry(id: string): XEntry | null {
+  const v = variantById(id);
+  if (v) {
+    const game = games.find((g) => g.id === v.parent);
+    if (!game) return null;
+    return { game, variant: v, name: v.name };
+  }
+  const game = games.find((g) => g.id === id);
+  return game ? { game, name: game.name } : null;
+}
+export function entryHref(l: Locale, e: XEntry): string {
+  return e.variant ? variantHref(l, e.variant) : localePath(l, `${gamesSegment[l]}/${e.game.slug[l]}/`);
+}
+
+type GroupId = "together" | "puzzles" | "cosy";
+export const christmasGroups: { id: GroupId; ids: string[] }[] = [
+  { id: "together", ids: ["xmasquiz", "bingo-christmas", "hopsketch", "xmasquiz-emoji", "bingo-caller", "xmasquiz-movies"] },
+  { id: "puzzles", ids: ["wordsearch-christmas", "xmasquiz-riddles", "jigsaw", "crossword", "scramble", "memory"] },
+  { id: "cosy", ids: ["minigolf", "solitaire", "mahjong", "drift", "chess", "ludo"] },
+];
+export const christmasEntries = (ids: string[]) => ids.map(entry).filter((e): e is XEntry => !!e);
+export const christmasAll = () => christmasEntries(christmasGroups.flatMap((g) => g.ids));
+
+type Words = {
+  nav: string;
+  link: string;
+  title: string;
+  description: string;
+  h1: string;
+  intro: string;
+  cta: string;
+  groups: Record<GroupId, { title: string; text: string }>;
+  faqH2: string;
+  faq: [string, string][];
+  guidesH2: string;
+  breadcrumb: string;
+  count: (n: number) => string;
+};
+
+export const christmasWords: Record<Locale, Words> = {
+  en: {
+    nav: "Christmas games",
+    link: "Christmas",
+    title: "Christmas Games: Free Online Games for Family",
+    description: "Free Christmas games to play online: Christmas quiz and trivia, Christmas bingo, word search, riddles and party games for family, kids and adults.",
+    h1: "Christmas games",
+    intro: "Free **Christmas games** for the whole family: a Christmas quiz with 130 questions, **Christmas bingo** with printable cards, a drawing game, Christmas word search and riddles. Play on one phone round the table or **online with family** far away. No sign-up, no download.",
+    cta: "Start the Christmas Quiz",
+    groups: {
+      together: { title: "Christmas party games", text: "For the family table or a video call: everyone plays at once, online or on one phone." },
+      puzzles: { title: "Christmas puzzles and word games", text: "Quiet games for the cosy hours: Christmas words, riddles and pictures." },
+      cosy: { title: "Winter favourites", text: "Snowy mini golf, a race on frozen roads and the classics everyone knows." },
+    },
+    faqH2: "Christmas games: questions",
+    faq: [
+      ["What are good Christmas games for family?", "Games everyone can join at once work best: a Christmas quiz, Christmas bingo, and a drawing and guessing game. Here they all play on one phone passed round the table, or online so family far away can join."],
+      ["What Christmas games can adults play?", "The Christmas Quiz with its movie, song and emoji packs, bingo with real prizes for a line and a full house, and a Christmas word search on Hard are all fun for grown-ups."],
+      ["Can we play Christmas games online with family?", "Yes. Christmas Quiz, Bingo and the drawing game have online tables for up to 8 people: send a link and everyone plays from their own phone or computer."],
+      ["Are these Christmas games free?", "Yes. Every game is free in the browser on phones, tablets and computers, with no account and no download."],
+    ],
+    guidesH2: "Christmas guides",
+    breadcrumb: "Breadcrumb",
+    count: (n) => `${n} games`,
+  },
+  es: {
+    nav: "Juegos de Navidad",
+    link: "Navidad",
+    title: "Juegos de Navidad gratis online en familia",
+    description: "Juegos de Navidad gratis online: quiz navideño, bingo de Navidad, sopa de letras, adivinanzas y juegos de fiesta para niños, adultos y toda la familia.",
+    h1: "Juegos de Navidad",
+    intro: "**Juegos navideños** gratis para toda la familia: un quiz de Navidad con 130 preguntas, **bingo de Navidad** con cartones para imprimir, un juego de dibujar, sopa de letras y adivinanzas navideñas. Juega pasando el móvil por la mesa u **online con la familia** que está lejos. Sin registro ni descargas.",
+    cta: "Empezar el quiz de Navidad",
+    groups: {
+      together: { title: "Juegos de Navidad en grupo", text: "Para la mesa o una videollamada: juegan todos a la vez, online o en un móvil." },
+      puzzles: { title: "Pasatiempos navideños", text: "Juegos tranquilos para las tardes de invierno: palabras, adivinanzas e imágenes de Navidad." },
+      cosy: { title: "Favoritos de invierno", text: "Minigolf nevado, carreras en carreteras heladas y los clásicos de siempre." },
+    },
+    faqH2: "Juegos de Navidad: preguntas",
+    faq: [
+      ["¿Qué juegos de Navidad son buenos para jugar en familia?", "Los que permiten jugar a todos a la vez: un quiz navideño, el bingo de Navidad y un juego de dibujar y adivinar. Aquí se juegan pasando un móvil o online con la familia que está lejos."],
+      ["¿Qué juegos navideños hay para adultos?", "El quiz de Navidad con sus temas de películas, canciones y emojis, el bingo con premios de línea y bingo, y la sopa de letras navideña en Difícil."],
+      ["¿Se puede jugar online en familia?", "Sí. El quiz, el bingo y el juego de dibujar tienen mesas online de hasta 8 personas: envía un enlace y cada uno juega desde su móvil u ordenador."],
+      ["¿Son gratis?", "Sí. Todos los juegos son gratis en el navegador del móvil, la tableta o el ordenador, sin cuenta ni descargas."],
+    ],
+    guidesH2: "Guías de Navidad",
+    breadcrumb: "Ruta de navegación",
+    count: (n) => `${n} juegos`,
+  },
+  pt: {
+    nav: "Jogos de Natal",
+    link: "Natal",
+    title: "Jogos e brincadeiras de Natal grátis online",
+    description: "Brincadeiras e jogos de Natal grátis online: quiz de Natal, bingo de Natal, caça-palavras, charadas e jogos para família, crianças e adultos.",
+    h1: "Jogos e brincadeiras de Natal",
+    intro: "**Brincadeiras de Natal** grátis para a família toda: um quiz de Natal com 130 perguntas, **bingo de Natal** com cartelas para imprimir, um jogo de desenhar, caça-palavras e charadas de Natal. Jogue passando o celular pela mesa ou **online com a família** que está longe. Sem cadastro e sem download.",
+    cta: "Começar o quiz de Natal",
+    groups: {
+      together: { title: "Brincadeiras de Natal em grupo", text: "Para a ceia ou uma chamada de vídeo: todos jogam juntos, online ou num celular." },
+      puzzles: { title: "Passatempos de Natal", text: "Jogos tranquilos para as tardes de fim de ano: palavras, charadas e imagens de Natal." },
+      cosy: { title: "Favoritos de inverno", text: "Minigolfe na neve, corridas em pistas geladas e os clássicos de sempre." },
+    },
+    faqH2: "Jogos de Natal: perguntas",
+    faq: [
+      ["Quais são boas brincadeiras de Natal para a família?", "As que todos jogam juntos: um quiz de Natal, o bingo de Natal e um jogo de desenhar e adivinhar. Aqui dá para jogar passando um celular ou online com quem está longe."],
+      ["Quais brincadeiras de Natal são para adultos?", "O quiz de Natal com filmes, músicas e emojis, o bingo com prêmios de linha e cartela cheia e o caça-palavras de Natal no Difícil."],
+      ["Dá para jogar online com a família?", "Sim. Quiz, bingo e o jogo de desenhar têm mesas online para até 8 pessoas: mande um link e cada um joga do próprio celular ou computador."],
+      ["É grátis?", "Sim. Todos os jogos são grátis no navegador do celular, tablet ou computador, sem conta e sem download."],
+    ],
+    guidesH2: "Guias de Natal",
+    breadcrumb: "Navegação",
+    count: (n) => `${n} jogos`,
+  },
+  tr: {
+    nav: "Yılbaşı oyunları",
+    link: "Yılbaşı",
+    title: "Yılbaşı Oyunları: aileyle ücretsiz online oyna",
+    description: "Ücretsiz yılbaşı oyunları: online tombala, yılbaşı bilgi yarışması, kelime avı, bilmeceler ve aile, arkadaş ve ofis için parti oyunları.",
+    h1: "Yılbaşı oyunları",
+    intro: "Tüm aile için ücretsiz **yılbaşı oyunları**: 130 soruluk bilgi yarışması, yazdırılabilir kartlarla **yılbaşı tombalası**, çiz ve tahmin et, kelime avı ve kış bilmeceleri. Telefonu sofrada dolaştırarak ya da uzaktaki aileyle **çevrimiçi** oyna. Üyelik ve indirme yok.",
+    cta: "Yarışmayı başlat",
+    groups: {
+      together: { title: "Yılbaşı parti oyunları", text: "Sofra ya da görüntülü arama için: herkes aynı anda oynar, çevrimiçi ya da tek telefonda." },
+      puzzles: { title: "Yılbaşı bulmacaları", text: "Kış akşamları için sakin oyunlar: kelimeler, bilmeceler ve resimler." },
+      cosy: { title: "Kış favorileri", text: "Karlı mini golf, buzlu yollarda yarış ve herkesin bildiği klasikler." },
+    },
+    faqH2: "Yılbaşı oyunları: sorular",
+    faq: [
+      ["Evde aileyle hangi yılbaşı oyunları oynanır?", "Herkesin aynı anda katılabildiği oyunlar en iyisi: tombala, yılbaşı bilgi yarışması ve çiz ve tahmin et. Burada hepsi tek telefonda ya da uzaktaki aileyle çevrimiçi oynanır."],
+      ["Ofis yılbaşı partisi için oyun var mı?", "Evet. Tombala torbası tabloyu TV'de gösterir ve kart yazdırır; bilgi yarışması da 8 kişiye kadar çevrimiçi oynanır."],
+      ["Aileyle çevrimiçi oynanabilir mi?", "Evet. Bilgi yarışması, tombala ve çizim oyununun 8 kişilik çevrimiçi masaları var: bağlantıyı gönder, herkes kendi telefonundan katılsın."],
+      ["Ücretsiz mi?", "Evet. Tüm oyunlar telefon, tablet ve bilgisayarda tarayıcıda ücretsiz; hesap ve indirme yok."],
+    ],
+    guidesH2: "Yılbaşı rehberleri",
+    breadcrumb: "Sayfa yolu",
+    count: (n) => `${n} oyun`,
+  },
+  fr: {
+    nav: "Jeux de Noël",
+    link: "Noël",
+    title: "Jeux de Noël gratuits en ligne, en famille",
+    description: "Jeux de Noël gratuits en ligne : quiz de Noël, loto de Noël, mots mêlés, devinettes et jeux de soirée pour la famille, les enfants et les adultes.",
+    h1: "Jeux de Noël",
+    intro: "Des **jeux de Noël** gratuits pour toute la famille : un quiz de Noël de 130 questions, un **loto de Noël** avec cartons à imprimer, un jeu de dessin, des mots mêlés et des devinettes de Noël. Jouez en vous passant le téléphone à table ou **en ligne en famille** à distance. Sans inscription ni téléchargement.",
+    cta: "Lancer le quiz de Noël",
+    groups: {
+      together: { title: "Jeux de soirée de Noël", text: "Pour la table du réveillon ou un appel vidéo : tout le monde joue en même temps." },
+      puzzles: { title: "Casse-tête et jeux de mots de Noël", text: "Des jeux calmes pour les après-midi d'hiver : mots, devinettes et images de Noël." },
+      cosy: { title: "Les favoris de l'hiver", text: "Mini-golf enneigé, course sur routes gelées et les grands classiques." },
+    },
+    faqH2: "Jeux de Noël : questions",
+    faq: [
+      ["Quels jeux de Noël faire en famille ?", "Ceux où tout le monde joue en même temps : un quiz de Noël, le loto de Noël et un jeu de dessin. Ici, on joue en se passant un téléphone ou en ligne avec la famille éloignée."],
+      ["Quels jeux de Noël pour adultes ?", "Le quiz de Noël et ses thèmes films, chansons et emoji, le loto avec quine et carton plein, et les mots mêlés de Noël en Difficile."],
+      ["Peut-on jouer en ligne en famille ?", "Oui. Le quiz, le loto et le jeu de dessin ont des tables en ligne jusqu'à 8 : envoyez un lien et chacun joue depuis son téléphone ou son ordinateur."],
+      ["Est-ce gratuit ?", "Oui. Tous les jeux sont gratuits dans le navigateur, sur téléphone, tablette et ordinateur, sans compte ni téléchargement."],
+    ],
+    guidesH2: "Guides de Noël",
+    breadcrumb: "Fil d'Ariane",
+    count: (n) => `${n} jeux`,
+  },
+  de: {
+    nav: "Weihnachtsspiele",
+    link: "Weihnachten",
+    title: "Weihnachtsspiele: kostenlos online für Familie",
+    description: "Kostenlose Weihnachtsspiele online: Weihnachtsquiz, Weihnachtsbingo, Suchsel, Weihnachtsrätsel und Partyspiele für Familie, Kinder und Erwachsene.",
+    h1: "Weihnachtsspiele",
+    intro: "Kostenlose **Weihnachtsspiele** für die ganze Familie: ein Weihnachtsquiz mit 130 Fragen, **Weihnachtsbingo** mit Karten zum Ausdrucken, ein Zeichenspiel, ein Weihnachts-Suchsel und Weihnachtsrätsel. Spielt reihum an einem Handy am Tisch oder **online mit der Familie** in der Ferne. Ohne Anmeldung, ohne Download.",
+    cta: "Weihnachtsquiz starten",
+    groups: {
+      together: { title: "Weihnachtsspiele für die Familie", text: "Für den Familientisch oder einen Videoanruf: Alle spielen gleichzeitig, online oder an einem Handy." },
+      puzzles: { title: "Weihnachtsrätsel und Wortspiele", text: "Ruhige Spiele für gemütliche Stunden: Weihnachtswörter, Rätsel und Bilder." },
+      cosy: { title: "Winterlieblinge", text: "Minigolf im Schnee, Rennen auf vereisten Straßen und die Klassiker, die alle kennen." },
+    },
+    faqH2: "Weihnachtsspiele: Fragen",
+    faq: [
+      ["Welche Weihnachtsspiele eignen sich für die Familie?", "Spiele, bei denen alle gleichzeitig mitmachen: ein Weihnachtsquiz, Weihnachtsbingo und ein Zeichen- und Ratespiel. Hier spielt ihr reihum an einem Handy oder online mit der Familie in der Ferne."],
+      ["Welche Weihnachtsspiele gibt es für Erwachsene?", "Das Weihnachtsquiz mit Film-, Lieder- und Emoji-Paketen, Bingo mit Gewinnen für Reihe und volle Karte und das Weihnachts-Suchsel auf Schwer."],
+      ["Kann man online mit der Familie spielen?", "Ja. Quiz, Bingo und das Zeichenspiel haben Online-Tische für bis zu 8 Leute: Link schicken, und jeder spielt am eigenen Handy oder Computer."],
+      ["Sind die Spiele kostenlos?", "Ja. Alle Spiele sind kostenlos im Browser auf Handy, Tablet und Computer, ohne Konto und ohne Download."],
+    ],
+    guidesH2: "Weihnachtsratgeber",
+    breadcrumb: "Brotkrumen",
+    count: (n) => `${n} Spiele`,
+  },
+  it: {
+    nav: "Giochi di Natale",
+    link: "Natale",
+    title: "Giochi di Natale gratis online per la famiglia",
+    description: "Giochi di Natale gratis online: tombola di Natale, quiz di Natale, cerca parole, indovinelli e giochi da fare a Natale con famiglia, bambini e adulti.",
+    h1: "Giochi di Natale",
+    intro: "**Giochi di Natale** gratis per tutta la famiglia: la **tombola di Natale** con le cartelle da stampare, un quiz di Natale con 130 domande, un gioco di disegno, il cerca parole e gli indovinelli di Natale. Giocate passandovi il telefono a tavola oppure **online con la famiglia** lontana. Senza registrazione né download.",
+    cta: "Inizia il quiz di Natale",
+    groups: {
+      together: { title: "Giochi da fare a Natale in compagnia", text: "Per la tavolata o una videochiamata: tutti giocano insieme, online o su un telefono." },
+      puzzles: { title: "Passatempi di Natale", text: "Giochi tranquilli per i pomeriggi d'inverno: parole, indovinelli e immagini di Natale." },
+      cosy: { title: "I preferiti dell'inverno", text: "Minigolf sulla neve, corse su strade ghiacciate e i classici di sempre." },
+    },
+    faqH2: "Giochi di Natale: domande",
+    faq: [
+      ["Quali giochi fare a Natale in famiglia?", "Quelli in cui giocano tutti insieme: la tombola di Natale, un quiz e un gioco di disegno. Qui si gioca passandosi un telefono o online con i parenti lontani."],
+      ["Come si fa la tombola di Natale online?", "Apri la Tombola di Natale: puoi giocare online fino a 8 o usare il tabellone in casa, che estrae i numeri, li legge ad alta voce e stampa le cartelle."],
+      ["Si può giocare online con la famiglia?", "Sì. Quiz, tombola e gioco di disegno hanno tavoli online fino a 8 persone: manda un link e ognuno gioca dal suo telefono o computer."],
+      ["Sono gratis?", "Sì. Tutti i giochi sono gratis nel browser su telefono, tablet e computer, senza account né download."],
+    ],
+    guidesH2: "Guide di Natale",
+    breadcrumb: "Percorso",
+    count: (n) => `${n} giochi`,
+  },
+  pl: {
+    nav: "Gry świąteczne",
+    link: "Święta",
+    title: "Gry świąteczne online za darmo dla rodziny",
+    description: "Darmowe gry świąteczne online: quiz świąteczny, bingo świąteczne, puzzle, wykreślanka, zagadki i zabawy na święta dla dzieci, dorosłych i całej rodziny.",
+    h1: "Gry świąteczne",
+    intro: "Darmowe **gry świąteczne** dla całej rodziny: quiz świąteczny ze 130 pytaniami, **bingo świąteczne** z kartami do druku, gra w rysowanie, wykreślanka i zagadki świąteczne. Grajcie, podając sobie telefon przy stole, albo **online z rodziną** daleko. Bez rejestracji i pobierania.",
+    cta: "Zacznij quiz świąteczny",
+    groups: {
+      together: { title: "Zabawy świąteczne w grupie", text: "Na wigilijny stół albo rozmowę wideo: wszyscy grają naraz, online albo na jednym telefonie." },
+      puzzles: { title: "Świąteczne łamigłówki", text: "Spokojne gry na zimowe popołudnia: słowa, zagadki i obrazki." },
+      cosy: { title: "Zimowe ulubione", text: "Minigolf w śniegu, wyścigi po oblodzonych drogach i klasyki, które wszyscy znają." },
+    },
+    faqH2: "Gry świąteczne: pytania",
+    faq: [
+      ["Jakie gry świąteczne dla rodziny?", "Takie, w które wszyscy grają naraz: quiz świąteczny, bingo i gra w rysowanie i zgadywanie. Tutaj gracie na jednym telefonie albo online z rodziną daleko."],
+      ["Jakie gry świąteczne dla dorosłych?", "Quiz świąteczny z zestawami o filmach, piosenkach i emoji, bingo z nagrodami za linię i pełną kartę oraz wykreślanka świąteczna na trudnym."],
+      ["Czy można grać online z rodziną?", "Tak. Quiz, bingo i gra w rysowanie mają stoły online do 8 osób: wyślij link, a każdy gra na swoim telefonie lub komputerze."],
+      ["Czy to jest darmowe?", "Tak. Wszystkie gry są darmowe w przeglądarce na telefonie, tablecie i komputerze, bez konta i pobierania."],
+    ],
+    guidesH2: "Poradniki świąteczne",
+    breadcrumb: "Ścieżka",
+    count: (n) => `${n} gier`,
+  },
+};

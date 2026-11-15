@@ -102,6 +102,9 @@ import golfStrategy from "./en/golf-solitaire-strategy";
 import tripeaksHowToPlay from "./en/how-to-play-tripeaks-solitaire";
 import tripeaksStrategy from "./en/tripeaks-solitaire-strategy";
 import scrambleChristmas from "./en/christmas-word-scramble";
+import xmasTrivia from "./en/christmas-trivia-questions";
+import xmasRiddles from "./en/christmas-riddles-with-answers";
+import xmasParty from "./en/christmas-party-games";
 import scrambleThanksgiving from "./en/thanksgiving-word-scramble";
 import scrambleHalloween from "./en/halloween-word-scramble";
 import scrambleHowTo from "./en/how-to-unscramble-words";
@@ -320,6 +323,9 @@ export const articles: Article[] = [
   tripeaksStrategy,
   scrambleHowTo,
   scrambleChristmas,
+  xmasTrivia,
+  xmasRiddles,
+  xmasParty,
   scrambleThanksgiving,
   scrambleHalloween,
   groupsHowToPlay,

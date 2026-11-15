@@ -1,3 +1,4 @@
+import { variantImage } from "@/lib/variantImage";
 import { notFound } from "next/navigation";
 import { GameView, gameAlternates } from "@/components/GameView";
 import { findGameBySlug, games, type Game, coverImage } from "@/lib/games";
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: `${variant.seo.en.title} | GameLake`,
       description: variant.seo.en.description,
       alternates: variantAlternates(variant),
-      image: coverImage(parent, "en"),
+      image: variantImage(variant, coverImage(parent, "en"), "en"),
     });
   }
   const game = findGameBySlug("en", slug);
