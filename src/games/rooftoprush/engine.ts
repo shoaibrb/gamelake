@@ -896,7 +896,7 @@ export class Race {
   private move(r: Runner, dt: number) {
     for (const k of ["stun", "slide", "shield", "double", "boost", "stuck", "slip", "tow", "noBump", "hold", "launch", "floatT", "mob"] as const) r[k] = Math.max(0, r[k] - dt);
     if (r.tow <= 0) r.towWith = -1;
-    r.x += (r.lane * LANE_W - r.x) * Math.min(1, dt * 12);
+    r.x += (r.lane * LANE_W - r.x) * Math.min(1, dt * 15);
     if ((r.jumpBuf ?? 0) > 0) {
       r.jumpBuf = Math.max(0, (r.jumpBuf ?? 0) - dt);
       if (r.y <= 0.001 && r.stun <= 0 && r.hold <= 0 && r.slip <= 0 && r.fall <= 0 && r.trapped <= 0) this.jump(r);

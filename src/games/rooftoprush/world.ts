@@ -521,6 +521,14 @@ export class World {
   private fovKick = 0;
   private camPos = new THREE.Vector3();
   private camLook = new THREE.Vector3();
+  private camSide = 0;
+  private camSideV = 0;
+  private camSideFor = -1;
+  private camRoll = 0;
+  private camDip = 0;
+  private camWasAir = false;
+  private camSlide = 0;
+  private camFovSpd = 0;
   private tmpV = new THREE.Vector3();
   private coinMeshes = new Map<string, THREE.Object3D>();
   t = 0;
@@ -1709,7 +1717,13 @@ export class World {
     // the camera sits half way between the middle of the roof and the runner; on a fork's left branch that point
     // must still be on the left branch (half of x would land on the right branch's side of the split)
     const onLeft = c.sections[follow.sec].forkA !== undefined && race.onShort(follow) && race.inForkGirder(follow);
-    const pc = c.pos(follow.sec, follow.d, onLeft ? follow.x : follow.x * 0.5, follow.straight);
+    // sideways the camera follows most of the way (85%), a beat behind; it banks a little into the move
+    const sideTarget = onLeft ? follow.x : follow.x * 0.85;
+    if (this.camSideFor !== follow.id) { this.camSideFor = follow.id; this.camSide = sideTarget; this.camSideV = 0; }
+    const prevSide = this.camSide;
+    this.camSide += (sideTarget - this.camSide) * (1 - Math.exp(-11 * dt));
+    this.camSideV = (this.camSide - prevSide) / Math.max(dt, 1e-3);
+    const pc = c.pos(follow.sec, follow.d, this.camSide, follow.straight);
     const p = follow.fall > 0 ? { ...p0, yaw: this.camYaw } : pc;
     // the roof height under the runner (eased, so drops and climbs glide)
     const ease = (k: number) => 1 - Math.exp(-k * dt);
@@ -1743,19 +1757,34 @@ export class World {
       sideX = (mx - mine.x) * k * 0.7; sideZ = (mz - mine.z) * k * 0.7;
       lookX += sideX; lookZ += sideZ;
     }
-    const target = caughtView ? new THREE.Vector3(p.x + fx * 6.5 - fz * 2, this.camY + 5.6, p.z + fz * 6.5 + fx * 2) : new THREE.Vector3(p.x - fx * (7.2 + this.forkView * 2) + sideX * 0.2, this.camY + 6.4 + follow.y * 0.3 + this.forkView * 3, p.z - fz * (7.2 + this.forkView * 2) + sideZ * 0.2);
-    // the camera and the point it looks at both glide (the look point used to snap with every sideways move,
-    // which made the view twitch while the camera body eased)
-    const look = caughtView ? this.tmpV.set(p.x - fx * 1.5, this.camY + 0.8, p.z - fz * 1.5) : this.tmpV.set(lookX, this.camY, lookZ);
+    // a closer, lower chase camera (the ground rushes by, so speed reads), riding the jump arc, dipping on landing
+    // and low in a slide, with a light bob in step with the run
+    const grounded = follow.y <= 0.001 && follow.fall <= 0;
+    if (this.camWasAir && grounded) this.camDip = 0.32;
+    this.camWasAir = follow.y > 0.05;
+    this.camDip *= Math.exp(-7 * dt);
+    this.camSlide += ((follow.slide > 0 && grounded ? 1 : 0) - this.camSlide) * ease(10);
+    const bob = grounded && follow.slide <= 0 ? Math.sin(follow.d * 1.3) * 0.035 * Math.min(1, follow.speed / 9) : 0;
+    const back = 5.8 + this.forkView * 3, up = 4.6 + follow.y * 0.55 - this.camDip - this.camSlide * 0.55 + bob + this.forkView * 4.2;
+    const target = caughtView ? new THREE.Vector3(p.x + fx * 6.5 - fz * 2, this.camY + 5.6, p.z + fz * 6.5 + fx * 2) : new THREE.Vector3(p.x - fx * back + sideX * 0.2, this.camY + up, p.z - fz * back + sideZ * 0.2);
+    // the look point glides too (it used to snap with every sideways move while the camera eased)
+    const look = caughtView ? this.tmpV.set(p.x - fx * 1.5, this.camY + 0.8, p.z - fz * 1.5) : this.tmpV.set(lookX - fx, this.camY + 0.7 + follow.y * 0.3 - this.camSlide * 0.25, lookZ - fz);
     if (this.camPos.lengthSq() === 0) { this.camPos.copy(target); this.camLook.copy(look); }
-    this.camPos.lerp(target, ease(caughtView ? 3.2 : 5));
-    this.camLook.lerp(look, ease(caughtView ? 4 : 7));
+    // tight follow (the sideways ease is already done above), so the runner holds its place on screen
+    this.camPos.lerp(target, ease(caughtView ? 3.2 : 14));
+    this.camLook.lerp(look, ease(caughtView ? 4 : 12));
     this.camera.position.copy(this.camPos);
     this.camera.lookAt(this.camLook);
+    // bank into a lane change (a couple of degrees, back to level as it settles)
+    this.camRoll += ((caughtView ? 0 : Math.max(-0.05, Math.min(0.05, -this.camSideV * 0.009))) - this.camRoll) * ease(9);
+    this.camera.rotateZ(this.camRoll);
     this.camera.aspect = w / h;
     const fast = me.boost > 0 || (race.onShort(me) && race.inForkGirder(me) && !me.out);
     this.fovKick += ((fast ? 8 : 0) - this.fovKick) * ease(4);
-    this.camera.fov = (w / h < 0.7 ? 66 : 55) + this.fovKick + this.forkView * 6;
+    // a wider view the faster you go
+    const spd = Math.max(0, Math.min(6, (follow.speed - 9) * 0.9));
+    this.camFovSpd += (spd - this.camFovSpd) * ease(2);
+    this.camera.fov = (w / h < 0.7 ? 70 : 58) + this.fovKick + this.forkView * 6 + this.camFovSpd;
     if (!this.speedLines) {
       this.speedLines = new THREE.Group();
       for (let i = 0; i < 26; i++) {
@@ -2275,7 +2304,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   /** Joint speeds: every joint is a spring toward its pose, so bodies react, overshoot and flop (a light ragdoll). */
   const Vj = Object.fromEntries(Object.keys(J).map((k) => [k, 0])) as Record<keyof typeof J, number>;
   let runT = 0;
-  let yaw = 0, lastX = r.x, fallY = 0, fallV = 0, wasFall = false, wasAir = false, landT = 0, dustT = 0, trailT = 0, lc = 0;
+  let yaw = 0, lastX = r.x, fallY = 0, fallV = 0, wasFall = false, wasAir = false, landT = 0, dustT = 0, trailT = 0, lc = 0, laneWas = r.lane;
   return {
     root,
     update(dt, W) {
@@ -2350,6 +2379,14 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       const sn = Math.sin(phase);
       const sliding = r.slide > 0 && r.y <= 0.01;
       const sideV = (r.x - lastX) / Math.max(dt, 1e-3);
+      // a lane change on the ground kicks a little dust off the push-off foot
+      if (r.lane !== laneWas) {
+        if (r.y <= 0.001 && r.fall <= 0 && Math.abs(r.lane - laneWas) === 1 && root.visible) {
+          const back = r.lane > laneWas ? -0.25 : 0.25;
+          for (let k = 0; k < 3; k++) W.puff(root.position.x + Math.cos(yaw) * back + (Math.random() - 0.5) * 0.2, root.position.y + 0.06, root.position.z - Math.sin(yaw) * back + (Math.random() - 0.5) * 0.2, "#cfc6b8", true);
+        }
+        laneWas = r.lane;
+      }
       lastX = r.x;
       // defaults: running
       // the run cycle, from key poses (contact, down, push-off, flight) like a hand-animated sprint: the
@@ -2372,7 +2409,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       lc += ((Math.max(-1, Math.min(1, sideV / 9))) - lc) * Math.min(1, dt * 9);
       const la = Math.abs(lc), ls = Math.sign(lc);
       T.bz = -ls * 0.42 * la; T.byaw = -ls * 0.22 * la; T.ty += -ls * 0.12 * la;
-      T.by -= 0.09 * la; T.kL -= 0.45 * la; T.kR -= 0.45 * la; T.lL += 0.15 * la; T.lR += 0.15 * la;
+      T.by += 0.05 * la; T.kL -= 0.45 * la; T.kR -= 0.45 * la; T.lL += 0.15 * la; T.lR += 0.15 * la;
       T.azL -= 0.32 * la + (ls > 0 ? 0.18 * la : 0); T.azR += 0.32 * la + (ls < 0 ? 0.18 * la : 0);
       // turn pressed before the corner: a glance that way (shoulders and head); the path bends at the corner
       {
