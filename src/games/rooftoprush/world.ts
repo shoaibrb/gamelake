@@ -268,6 +268,69 @@ function skyDome() {
   return sky;
 }
 
+/**
+ * Phones choke on draw calls, and a section is hundreds of little meshes (walls, frames, props, street bits). Once a
+ * section is built, every mesh that never moves is baked into one geometry per material (and shadow setting), so
+ * the whole section draws in a few dozen calls. Meshes that move, or anything inside them, are left alone.
+ */
+function freezeStatic(G: THREE.Group, dyn: THREE.Object3D[]) {
+  const skip = new Set<THREE.Object3D>();
+  for (const d of dyn) d.traverse((o) => skip.add(o));
+  G.updateMatrixWorld(true);
+  const inv = G.matrixWorld.clone().invert();
+  const groups = new Map<string, { m: THREE.Material; cast: boolean; geos: THREE.BufferGeometry[]; meshes: THREE.Mesh[] }>();
+  const add = (me: THREE.Mesh, m: THREE.Material, g: THREE.BufferGeometry) => {
+    const attrs = Object.keys(g.attributes).filter((k) => k === "position" || k === "normal" || k === "uv" || k === "color").sort().join(",");
+    const key = `${m.uuid}|${me.castShadow}|${attrs}`;
+    let e = groups.get(key);
+    if (!e) groups.set(key, (e = { m, cast: me.castShadow, geos: [], meshes: [] }));
+    for (const k of Object.keys(g.attributes)) if (!["position", "normal", "uv", "color"].includes(k)) g.deleteAttribute(k);
+    g.clearGroups();
+    g.applyMatrix4(inv.clone().multiply(me.matrixWorld));
+    e.geos.push(g);
+    if (!e.meshes.includes(me)) e.meshes.push(me);
+  };
+  const done: THREE.Mesh[] = [];
+  G.traverse((o) => {
+    const me = o as THREE.Mesh;
+    if (!me.isMesh || skip.has(o) || (me as unknown as THREE.InstancedMesh).isInstancedMesh || (me as unknown as THREE.SkinnedMesh).isSkinnedMesh || me.renderOrder !== 0) return;
+    // a mesh inside a moving group is dynamic too
+    for (let p = o.parent; p && p !== G; p = p.parent) if (skip.has(p)) return;
+    const g = me.geometry;
+    if (Array.isArray(me.material)) {
+      // one material per face (box sides): split into a piece per material
+      if (!g.index || !g.groups.length) return;
+      const mats = me.material, idx = g.index.array;
+      const by = new Map<number, number[]>();
+      for (const gr of g.groups) { const l = by.get(gr.materialIndex ?? 0) ?? []; for (let i = gr.start; i < gr.start + gr.count; i++) l.push(idx[i]); by.set(gr.materialIndex ?? 0, l); }
+      for (const [mi, list] of by) {
+        const part = new THREE.BufferGeometry();
+        for (const k of ["position", "normal", "uv"]) {
+          const a = g.getAttribute(k) as THREE.BufferAttribute | undefined;
+          if (!a) continue;
+          const arr = new Float32Array(list.length * a.itemSize);
+          list.forEach((v, j) => { for (let c = 0; c < a.itemSize; c++) arr[j * a.itemSize + c] = a.array[v * a.itemSize + c] as number; });
+          part.setAttribute(k, new THREE.BufferAttribute(arr, a.itemSize));
+        }
+        add(me, mats[mi], part);
+      }
+      done.push(me);
+      return;
+    }
+    add(me, me.material, g.index ? g.toNonIndexed() : g.clone());
+  });
+  for (const e of groups.values()) {
+    if (e.geos.length < 2 && !e.meshes.some((m) => done.includes(m))) { e.geos.forEach((g) => g.dispose()); continue; }
+    const merged = mergeGeometries(e.geos);
+    e.geos.forEach((g) => g.dispose());
+    if (!merged) continue;
+    for (const me of e.meshes) me.removeFromParent();
+    const out = new THREE.Mesh(merged, e.m);
+    out.castShadow = e.cast; out.receiveShadow = true; out.userData.merged = true; out.name = "static";
+    G.add(out);
+  }
+}
+
 /** The street grid: one texture tile is a 32 m city block corner with the roads crossing (centred at 16 m),
  *  dashed centre lines, zebra crossings, kerbs and paved pavements, the block's courtyard in between. */
 const STREET_M = 32;
@@ -376,6 +439,10 @@ export class World {
   private sky: THREE.Mesh;
   /** 0–1: how far the phone camera has eased out to frame both branches of a fork. */
   private forkView = 0;
+  private maxRatio = 1;
+  /** Smoothed frame time; if it stays slow the pixel ratio steps down (never back up within a run). */
+  private frameMs = 16;
+  private slowFor = 0;
   private sun: THREE.DirectionalLight;
   private built = new Map<number, THREE.Group>();
   private mats: Record<string, THREE.Material> = {};
@@ -396,7 +463,10 @@ export class World {
 
   constructor(public canvas: HTMLCanvasElement, public race: Race, public you: number, quality: number) {
     const r = new THREE.WebGLRenderer({ canvas, antialias: quality > 0, alpha: true, powerPreference: "high-performance" });
-    r.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    // phones: at most 1.5× pixels (2–3× costs more than it shows); the frame-time watch below can go lower
+    const phone = matchMedia("(pointer: coarse)").matches;
+    this.maxRatio = Math.min(window.devicePixelRatio, phone ? 1.5 : 2);
+    r.setPixelRatio(this.maxRatio);
     r.shadowMap.enabled = quality > 0;
     r.shadowMap.type = THREE.PCFSoftShadowMap;
     r.outputColorSpace = THREE.SRGBColorSpace;
@@ -622,6 +692,7 @@ export class World {
     G.name = `section_${s.i}`;
     this.secG = G;
     this.win = [];
+    const mark = { v: this.vents.length, sw: this.swings.length, sm: this.smokes.length, sh: this.sheets.length, ti: this.tiles.length, ro: this.rollers.length, tu: this.turbines.length, pa: this.pallets.length, bo: this.boards.length, co: this.coinMeshes.size };
     this.foot.delete(s.i);
     G.position.set(s.x, 0, s.z);
     G.rotation.y = headingYaw(s.h);
@@ -714,6 +785,14 @@ export class World {
     const ground = this.box(G, 260, 0.2, s.len + CORNER + 140, street, 0, -32.2 - (s.i % 4) * 0.03, -(s.len + CORNER) / 2, false);
     ground.renderOrder = -1;
     this.flushWindows(G);
+    // everything that moves or gets picked up stays a separate object; the rest is merged
+    const dyn: THREE.Object3D[] = [
+      ...this.vents.slice(mark.v).map((v) => v.plume), ...this.swings.slice(mark.sw).map((v) => v.bag), ...this.smokes.slice(mark.sm).map((v) => v.s),
+      ...this.sheets.slice(mark.sh).map((v) => v.m), ...this.tiles.slice(mark.ti).map((v) => v.m), ...this.rollers.slice(mark.ro).map((v) => v.m),
+      ...this.turbines.slice(mark.tu).flatMap((v) => [v.cowl, v.arm]), ...this.pallets.slice(mark.pa).map((v) => v.load), ...this.boards.slice(mark.bo).map((v) => v.door),
+      ...[...this.coinMeshes.values()].slice(mark.co),
+    ];
+    freezeStatic(G, dyn);
     this.scene.add(G);
     this.built.set(s.i, G);
   }
@@ -1293,7 +1372,7 @@ export class World {
     const minSec = Math.min(...live.map((r) => r.sec), ...race.runners.map((r) => (r.id === this.you ? r.sec : 999)));
     const maxSec = Math.max(...live.map((r) => r.sec));
     for (let i = Math.max(0, minSec - 1); i <= Math.min(c.sections.length - 1, maxSec + 2); i++) if (!this.built.has(i)) this.buildSection(c.sections[i]);
-    for (const [i, G] of this.built) if (i < minSec - 1) { this.scene.remove(G); this.built.delete(i); this.foot.delete(i - 6); }
+    for (const [i, G] of this.built) if (i < minSec - 1) { this.scene.remove(G); G.traverse((o) => { if (o.userData.merged) (o as THREE.Mesh).geometry.dispose(); }); this.built.delete(i); this.foot.delete(i - 6); }
     // coins and boxes picked up by the player disappear
     const me = race.runners[this.you];
     for (const s of c.sections.slice(Math.max(0, me.sec - 1), me.sec + 3))
@@ -1471,6 +1550,12 @@ export class World {
     this.boards = this.boards.filter((v) => v.door.parent?.parent);
     for (const v of this.boards) { const a = boardAngle(v.ob, race.t); v.door.rotation.y = Math.atan2(Math.sin(a), -v.side * Math.cos(a)); }
     this.updateThrows(dt);
+    this.frameMs += (dt * 1000 - this.frameMs) * 0.05;
+    this.slowFor = this.frameMs > 24 ? this.slowFor + dt : 0;
+    if (this.slowFor > 2 && this.renderer.getPixelRatio() > 0.8) {
+      this.renderer.setPixelRatio(Math.max(0.75, this.renderer.getPixelRatio() - 0.25));
+      this.slowFor = 0;
+    }
     this.renderer.setSize(w, h, false);
     this.renderer.render(this.scene, this.camera);
   }
