@@ -113,6 +113,8 @@ export const TABLE_GAMES = {
   tabletennis: { kind: "live", seats: { min: 2, max: 2 } },
   // up to 8 cars; Hops drives the empty seats
   drift: { kind: "live", seats: { min: 2, max: 8 }, options: { circuit: { values: ["midnight", "sakura", "dune", "frost"], default: "midnight", tag: true } } },
+  // Ragdoll Ruckus: 1v1, the table runs the fight; the host picks the stage and weapons
+  stickragdoll: { kind: "live", seats: { min: 2, max: 2 }, options: { stage: { values: ["street", "garden", "dusk", "moon"], default: "street", tag: true }, weapons: { values: ["on", "off"], default: "on" } } },
   crazyeights: {
     kind: "turn",
     seats: { min: 2, max: 4 },
