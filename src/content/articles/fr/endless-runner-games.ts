@@ -2,10 +2,10 @@ import type { TranslatedArticle } from "../types";
 
 const article: TranslatedArticle = {
   "source": "endless-runner-games",
-  "slug": "jeux-de-course-infinie",
+  "slug": "endless-runner",
   "game": "rooftop",
-  "title": "Jeux de course infinie (endless runner) : définition et où jouer gratuitement",
-  "seoTitle": "Jeux de course infinie : définition et où jouer | GameLake",
+  "title": "Endless runner : définition et jeux gratuits à jouer en ligne",
+  "seoTitle": "Endless runner : définition et jeux gratuits | GameLake",
   "description": "Ce qu'est un jeu de course infinie (endless runner), d'où vient le genre, ses types, et des runners gratuits dans le navigateur, seul ou entre amis.",
   "answer": "Un **endless runner**, ou jeu de course infinie, est un jeu où ton personnage court tout seul vers l'avant sans jamais atteindre d'arrivée : tu te contentes de tourner, sauter et glisser pour éviter ce qui arrive, et la partie dure jusqu'à ce que tu tombes ou te fasses rattraper. Sur GameLake, tu peux en jouer deux gratuitement dans ton navigateur : [Rooftop Scramble](/fr/jeux/rooftop-scramble/), une course de parkour à trois couloirs jusqu'à 8 joueurs, et le [Jeu du dinosaure](/fr/jeux/jeu-du-dinosaure/), un runner à un bouton où l'on saute et se baisse.",
   "published": "2026-11-16",

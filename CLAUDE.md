@@ -332,7 +332,11 @@ mockup). The Daily hub page and its URLs stay (SEO, push reminders) and stay rea
 Home), Invite friends (a sheet of every online game → the game's invite step) and Same device (home with `?local=1`), Play again
 (the browser's recent tables with people, `recentTables.ts` → `gl-tables`, written by `useTable` from live views; Rematch / Invite
 again open the invite step with the same seat count), People looking now (games with someone waiting after a Quick match press, never private invites: `GET /rt/looking?locale=`
-asks every quick-match queue's `/peek` at once and is cached 5 s per data centre; hidden when nobody waits) and every online game.
+asks every quick-match queue's `/peek` at once and is cached 5 s per data centre; hidden when nobody waits) and Your favourites
+(Shoaib, 16 Nov: no full game grid any more): up to 5 online games ranked from `gl-tables` (×3 each) and `gl-recent`, each with an
+Invite button; a new player sees 6 starter tiles (`STARTERS`). The Invite friends sheet is a search box + chips (All, 2 players,
+3+ players, each category) over slim rows ("2–4 players · turns/race/real time"); the chip row scrolls inside the sheet
+(`.pickTop`/`.list` are `minmax(0, 1fr)` columns) and nothing in the sheet sets its own height (the sheet body scrolls).
 Links into a game use `?play=online|match|invite[&seats=n]` (`playLink.ts`): GameShell switches to Online once that mode appears,
 the online card starts the step, the How to play card stays closed. Games with their own frame just open.
 Rematch pop-ups: seats carry the person's user id (`SeatInfo.id`), kept in `gl-tables`. Rematch / Invite again on Together saves who
