@@ -1,6 +1,6 @@
 .page {
   max-width: 960px;
-  margin: 0 auto;
+  margin: var(--page-top) auto 0; /* same gap under the header as every other page */
 }
 .title {
   margin: 0;
@@ -132,6 +132,7 @@
 .grid,
 .pick {
   display: grid;
+  grid-auto-rows: max-content;
   grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
   gap: var(--space-3);
 }
@@ -172,10 +173,11 @@
   font-size: 13px;
   font-weight: 600;
 }
+/* the sheet's body already scrolls (a flex column): the grid must keep its full height there, or Safari squeezes
+   every row to fit the sheet and the cards turn into thin strips */
 .pick {
-  max-height: 65vh;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  flex: none;
+  grid-auto-rows: max-content;
   padding-bottom: var(--space-2);
 }
 @media (max-width: 640px) {
