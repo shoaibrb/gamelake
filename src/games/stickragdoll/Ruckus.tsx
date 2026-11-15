@@ -175,6 +175,7 @@ export function Ruckus({ locale }: { locale: Locale }) {
   const [showMoves, setShowMoves] = useState(false);
   // app mode: in the phone app (or the installed web app) the game takes the whole screen with its own menu
   const [arcade, setArcade] = useState(false);
+  const [app, setApp] = useState(false);
   const [menu, setMenu] = useState(true);
   const [vp, setVp] = useState({ w: 0, h: 0 });
   const [muted, setMutedState] = useState(false);
@@ -509,7 +510,7 @@ export function Ruckus({ locale }: { locale: Locale }) {
       xp = r.xpGained;
       hats = r.newHats;
       leveled = r.leveledUp;
-      say(won ? "lost" : "win", t.teach.practice);
+      say(won ? "win" : "lost", t.teach.practice);
       setLesson(t.teach.practice);
     } else {
       const r = finishVs("stickragdoll", m, result, profile);
@@ -518,7 +519,7 @@ export function Ruckus({ locale }: { locale: Locale }) {
       hats = r.hats;
       leveled = r.leveled;
       tl = r.tally;
-      say(won ? "lost" : "win", won ? pickOne(v.hop.lost) : pickOne(v.hop.win));
+      say(won ? "win" : "lost", pickOne(won ? t.quips.won : t.quips.lost));
     }
     if (won) {
       haptic([20, 40, 20, 40, 60]);
@@ -587,24 +588,32 @@ export function Ruckus({ locale }: { locale: Locale }) {
     } else setLesson(null);
   };
 
-  /* ---------- app mode: the whole screen, its own menu ---------- */
+  /* ---------- the game's own screens; full screen (and the app) = the whole screen ---------- */
   useEffect(() => {
     const html = document.documentElement;
     const check = () => {
-      const app = !!html.dataset.app || !!window.matchMedia?.("(display-mode: standalone)").matches || !!window.matchMedia?.("(display-mode: fullscreen)").matches;
       const w = window.visualViewport?.width ?? window.innerWidth, h = window.visualViewport?.height ?? window.innerHeight;
-      const phoneSized = Math.min(w, h) < 700 && (!!window.matchMedia?.("(pointer: coarse)").matches || navigator.maxTouchPoints > 0);
-      setArcade(app && phoneSized);
+      setApp(!!html.dataset.app);
+      setArcade(html.classList.contains("gl-full"));
       setVp({ w: Math.round(w), h: Math.round(h) });
     };
     check();
+    const mo = new MutationObserver(check);
+    mo.observe(html, { attributes: true, attributeFilter: ["class", "data-app"] });
     window.addEventListener("resize", check);
     window.visualViewport?.addEventListener("resize", check);
     return () => {
+      mo.disconnect();
       window.removeEventListener("resize", check);
       window.visualViewport?.removeEventListener("resize", check);
     };
   }, []);
+  /** In and out of the player's full screen: its own button does it (Esc also leaves). */
+  const toggleFull = () => {
+    const btn = document.querySelector<HTMLButtonElement>("[data-full-toggle]");
+    if (btn) btn.click();
+    else window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+  };
   useEffect(() => {
     if (!arcade) return;
     const h = document.documentElement;
@@ -759,7 +768,8 @@ export function Ruckus({ locale }: { locale: Locale }) {
     <GameShell
       locale={locale}
       edge
-      noCoach={arcade}
+      noCoach
+      look={s.look}
       scene="stickragdoll"
       modes={modes}
       mode={mode}
@@ -778,8 +788,8 @@ export function Ruckus({ locale }: { locale: Locale }) {
       profile={profile}
       onProfile={setProfile}
       stageRef={stageEl}
-      end={online ? onlineEnd : end}
-      overlay={online && !onlineEnd ? <OnlineOverlay table={table} locale={locale} game="stickragdoll" /> : undefined}
+      end={arcade ? null : online ? onlineEnd : end}
+      overlay={online && !onlineEnd && !arcade ? <OnlineOverlay table={table} locale={locale} game="stickragdoll" /> : undefined}
       help={touch ? t.helpTouch : t.help}
       lesson={teachOn && !online ? lesson : null}
       teach={online ? null : { onClick: toggleTeach, on: teachOn }}
@@ -850,7 +860,7 @@ export function Ruckus({ locale }: { locale: Locale }) {
             </div>
           )}
 
-          {arcade && menu && status === "pick" && !online && (
+          {menu && status === "pick" && !online && (
             <div className={s.appTitle}>
               <h1 className={s.logo}>
                 <span>RAGDOLL</span>
@@ -908,9 +918,15 @@ export function Ruckus({ locale }: { locale: Locale }) {
                     {!musicOn && <path d="M3 3l18 18" />}
                   </svg>
                 </button>
-                <button type="button" className={s.backBtn} onClick={toLibrary}>
-                  ‹ {t.app.back}
-                </button>
+                {app ? (
+                  <button type="button" className={s.backBtn} onClick={toLibrary}>
+                    ‹ {t.app.back}
+                  </button>
+                ) : (
+                  <button type="button" className={s.backBtn} onClick={toggleFull}>
+                    <FullIcon on={arcade} /> {arcade ? t.app.exitFull : t.app.full}
+                  </button>
+                )}
               </div>
             </div>
           )}
@@ -958,13 +974,11 @@ export function Ruckus({ locale }: { locale: Locale }) {
             );
           })()}
 
-          {status === "pick" && !tableWaiting && !(arcade && (menu || (online && !livePick))) && (
+          {status === "pick" && !tableWaiting && !menu && !(arcade && online && !livePick) && (
             <div className={s.pickWrap}>
-              {arcade && (
-                <button type="button" className={`${s.backBtn} ${s.pickBack}`} onClick={toMenu}>
-                  ‹ {t.app.menu}
-                </button>
-              )}
+              <button type="button" className={`${s.backBtn} ${s.pickBack}`} onClick={toMenu}>
+                ‹ {t.app.menu}
+              </button>
               <div className={s.pickBody}>
                 <div className={s.feature}>
                   <Portrait i={hover} big anim />
@@ -1059,7 +1073,7 @@ export function Ruckus({ locale }: { locale: Locale }) {
               >
                 {t.resume}
               </button>
-              {arcade && (
+              {(
                 <>
                   <div className={s.titleBar}>
                     <button type="button" className={s.roundBtn} aria-pressed={!muted} aria-label={t.app.sound} onClick={() => setMuted(!muted)}>
@@ -1072,6 +1086,11 @@ export function Ruckus({ locale }: { locale: Locale }) {
                   <button type="button" className={s.ghostBtn} onClick={toMenu}>
                     {t.app.menu}
                   </button>
+                  {arcade && !app && (
+                    <button type="button" className={s.ghostBtn} onClick={toggleFull}>
+                      {t.app.exitFull}
+                    </button>
+                  )}
                 </>
               )}
             </div>
@@ -1132,5 +1151,13 @@ function MovesCard({ t, touch, onClose }: { t: RuckusStrings; touch: boolean; on
         </button>
       </div>
     </div>
+  );
+}
+
+function FullIcon({ on }: { on: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ verticalAlign: "-3px" }}>
+      {on ? <path d="M9 4v5H4 M15 4v5h5 M9 20v-5H4 M15 20v-5h5" /> : <path d="M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5" />}
+    </svg>
   );
 }

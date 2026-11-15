@@ -20,7 +20,7 @@ export type RuckusStrings = {
   /** End card title when the CPU or the other player wins: the winner's fighter name. */
   beats: (name: string) => string;
   /** The app's own menu (phone app / installed app): title screen, pause and end. */
-  app: { play: string; online: string; back: string; menu: string; sound: string; music: string; difficulty: string };
+  app: { play: string; online: string; back: string; menu: string; sound: string; music: string; difficulty: string; full: string; exitFull: string };
   resume: string;
   paused: string;
   keys: [string, string][];
@@ -29,7 +29,7 @@ export type RuckusStrings = {
   movesTitle: string;
   help: string;
   helpTouch: string;
-  quips: { start: string[]; round: string[]; ko: string[] };
+  quips: { start: string[]; round: string[]; ko: string[]; won: string[]; lost: string[] };
   teach: {
     hello: string;
     block: string;
@@ -62,7 +62,7 @@ const en: RuckusStrings = {
   bestCombo: "Best combo",
   pause: "Pause",
   beats: (n) => `${n} wins!`,
-  app: { play: "Fight", online: "Play online", back: "Back to games", menu: "Menu", sound: "Sound", music: "Music", difficulty: "Difficulty" },
+  app: { play: "Fight", online: "Play online", back: "Back to games", menu: "Menu", sound: "Sound", music: "Music", difficulty: "Difficulty", full: "Full screen", exitFull: "Exit full screen" },
   resume: "Resume",
   paused: "Paused",
   keys: [["A D", "Move · hold back to block"], ["A A / D D", "Run"], ["W", "Jump"], ["S", "Crouch"], ["J", "Punch"], ["K", "Kick"], ["U", "Launch"], ["O", "Grab · weapon"], ["I", "Special"], ["E", "Taunt"], ["Esc", "Pause"]],
@@ -86,6 +86,8 @@ const en: RuckusStrings = {
     start: ["Ding ding! Go get 'em.", "Fists up!", "Keep your guard up, okay?"],
     round: ["Next round! Shake it off.", "Round over. Deep breath."],
     ko: ["Ooh, that'll leave a mark.", "Down they go!"],
+    won: ["What a fight! You did it!", "Winner! Take a bow."],
+    lost: ["Shake it off. Rematch?", "So close! Go again?"],
   },
   teach: {
     hello: "I'll call out what to do. Watch my hints!",
@@ -119,7 +121,7 @@ const es: RuckusStrings = {
   bestCombo: "Mejor combo",
   pause: "Pausa",
   beats: (n) => `¡Gana ${n}!`,
-  app: { play: "Pelear", online: "Jugar en línea", back: "Volver a los juegos", menu: "Menú", sound: "Sonido", music: "Música", difficulty: "Dificultad" },
+  app: { play: "Pelear", online: "Jugar en línea", back: "Volver a los juegos", menu: "Menú", sound: "Sonido", music: "Música", difficulty: "Dificultad", full: "Pantalla completa", exitFull: "Salir de pantalla completa" },
   resume: "Seguir",
   paused: "En pausa",
   keys: [["A D", "Moverse · atrás para cubrirse"], ["A A / D D", "Correr"], ["W", "Saltar"], ["S", "Agacharse"], ["J", "Puñetazo"], ["K", "Patada"], ["U", "Lanzar"], ["O", "Agarrar · arma"], ["I", "Especial"], ["E", "Burla"], ["Esc", "Pausa"]],
@@ -143,6 +145,8 @@ const es: RuckusStrings = {
     start: ["¡Ding ding! A por ellos.", "¡Puños arriba!", "Mantén la guardia, ¿vale?"],
     round: ["¡Siguiente ronda! Sacúdetelo.", "Fin de la ronda. Respira."],
     ko: ["Uf, eso va a dejar marca.", "¡Al suelo!"],
+    won: ["¡Qué pelea! ¡Lo lograste!", "¡Ganaste! Haz una reverencia."],
+    lost: ["Sacúdete el polvo. ¿Revancha?", "¡Casi! ¿Otra vez?"],
   },
   teach: {
     hello: "Te iré diciendo qué hacer. ¡Mira mis pistas!",
@@ -176,7 +180,7 @@ const pt: RuckusStrings = {
   bestCombo: "Melhor combo",
   pause: "Pausar",
   beats: (n) => `${n} venceu!`,
-  app: { play: "Lutar", online: "Jogar online", back: "Voltar aos jogos", menu: "Menu", sound: "Som", music: "Música", difficulty: "Dificuldade" },
+  app: { play: "Lutar", online: "Jogar online", back: "Voltar aos jogos", menu: "Menu", sound: "Som", music: "Música", difficulty: "Dificuldade", full: "Tela cheia", exitFull: "Sair da tela cheia" },
   resume: "Continuar",
   paused: "Pausado",
   keys: [["A D", "Mover · segure para trás para defender"], ["A A / D D", "Correr"], ["W", "Pular"], ["S", "Agachar"], ["J", "Soco"], ["K", "Chute"], ["U", "Lançar"], ["O", "Agarrar · arma"], ["I", "Especial"], ["E", "Provocar"], ["Esc", "Pausar"]],
@@ -200,6 +204,8 @@ const pt: RuckusStrings = {
     start: ["Ding ding! Vai com tudo.", "Punhos para cima!", "Guarda alta, tá?"],
     round: ["Próxima rodada! Bola pra frente.", "Fim da rodada. Respira."],
     ko: ["Uau, essa vai deixar marca.", "Lá vai ele pro chão!"],
+    won: ["Que luta! Você conseguiu!", "Vitória! Faça uma reverência."],
+    lost: ["Sacode a poeira. Revanche?", "Foi por pouco! De novo?"],
   },
   teach: {
     hello: "Vou te dizendo o que fazer. Fique de olho nas dicas!",
@@ -233,7 +239,7 @@ const tr: RuckusStrings = {
   bestCombo: "En iyi kombo",
   pause: "Duraklat",
   beats: (n) => `${n} kazandı!`,
-  app: { play: "Dövüş", online: "Çevrimiçi oyna", back: "Oyunlara dön", menu: "Menü", sound: "Ses", music: "Müzik", difficulty: "Zorluk" },
+  app: { play: "Dövüş", online: "Çevrimiçi oyna", back: "Oyunlara dön", menu: "Menü", sound: "Ses", music: "Müzik", difficulty: "Zorluk", full: "Tam ekran", exitFull: "Tam ekrandan çık" },
   resume: "Devam",
   paused: "Duraklatıldı",
   keys: [["A D", "Hareket · korunmak için geri"], ["A A / D D", "Koş"], ["W", "Zıpla"], ["S", "Eğil"], ["J", "Yumruk"], ["K", "Tekme"], ["U", "Fırlat"], ["O", "Tut · silah"], ["I", "Özel"], ["E", "Dalga geç"], ["Esc", "Duraklat"]],
@@ -257,6 +263,8 @@ const tr: RuckusStrings = {
     start: ["Ding ding! Haydi göster kendini.", "Yumruklar havaya!", "Gardını düşürme, tamam mı?"],
     round: ["Sıradaki raunt! Silkelen.", "Raunt bitti. Derin nefes."],
     ko: ["Oha, bu iz bırakır.", "Yere serildi!"],
+    won: ["Ne dövüştü! Başardın!", "Kazandın! Selamını ver."],
+    lost: ["Silkelen. Rövanş?", "Az kalsın! Bir daha?"],
   },
   teach: {
     hello: "Ne yapacağını söyleyeceğim. İpuçlarımı izle!",
@@ -290,7 +298,7 @@ const fr: RuckusStrings = {
   bestCombo: "Meilleur combo",
   pause: "Pause",
   beats: (n) => `${n} gagne !`,
-  app: { play: "Combattre", online: "Jouer en ligne", back: "Retour aux jeux", menu: "Menu", sound: "Son", music: "Musique", difficulty: "Difficulté" },
+  app: { play: "Combattre", online: "Jouer en ligne", back: "Retour aux jeux", menu: "Menu", sound: "Son", music: "Musique", difficulty: "Difficulté", full: "Plein écran", exitFull: "Quitter le plein écran" },
   resume: "Reprendre",
   paused: "En pause",
   keys: [["A D", "Bouger · reculer pour bloquer"], ["A A / D D", "Courir"], ["W", "Sauter"], ["S", "S'accroupir"], ["J", "Poing"], ["K", "Pied"], ["U", "Projeter"], ["O", "Saisir · arme"], ["I", "Spécial"], ["E", "Provoquer"], ["Esc", "Pause"]],
@@ -314,6 +322,8 @@ const fr: RuckusStrings = {
     start: ["Ding ding ! À l'attaque.", "Les poings en l'air !", "Garde haute, d'accord ?"],
     round: ["Manche suivante ! On se secoue.", "Fin de manche. On respire."],
     ko: ["Aïe, ça va laisser une trace.", "Au tapis !"],
+    won: ["Quel combat ! Bien joué !", "Victoire ! Salue la foule."],
+    lost: ["Secoue-toi. Revanche ?", "Presque ! On remet ça ?"],
   },
   teach: {
     hello: "Je vous dirai quoi faire. Suivez mes conseils !",
@@ -347,7 +357,7 @@ const de: RuckusStrings = {
   bestCombo: "Beste Kombo",
   pause: "Pause",
   beats: (n) => `${n} gewinnt!`,
-  app: { play: "Kämpfen", online: "Online spielen", back: "Zurück zu den Spielen", menu: "Menü", sound: "Ton", music: "Musik", difficulty: "Schwierigkeit" },
+  app: { play: "Kämpfen", online: "Online spielen", back: "Zurück zu den Spielen", menu: "Menü", sound: "Ton", music: "Musik", difficulty: "Schwierigkeit", full: "Vollbild", exitFull: "Vollbild beenden" },
   resume: "Weiter",
   paused: "Pausiert",
   keys: [["A D", "Laufen · zurück halten blockt"], ["A A / D D", "Rennen"], ["W", "Springen"], ["S", "Ducken"], ["J", "Schlag"], ["K", "Tritt"], ["U", "Hochwurf"], ["O", "Greifen · Waffe"], ["I", "Spezial"], ["E", "Spott"], ["Esc", "Pause"]],
@@ -371,6 +381,8 @@ const de: RuckusStrings = {
     start: ["Ding ding! Ran an die Sache.", "Fäuste hoch!", "Deckung oben, okay?"],
     round: ["Nächste Runde! Abschütteln.", "Runde vorbei. Tief durchatmen."],
     ko: ["Autsch, das gibt einen blauen Fleck.", "Und runter geht's!"],
+    won: ["Was für ein Kampf! Geschafft!", "Sieg! Verbeug dich."],
+    lost: ["Abschütteln. Revanche?", "Knapp! Noch mal?"],
   },
   teach: {
     hello: "Ich sag dir, was zu tun ist. Achte auf meine Tipps!",
@@ -404,7 +416,7 @@ const it: RuckusStrings = {
   bestCombo: "Combo migliore",
   pause: "Pausa",
   beats: (n) => `Vince ${n}!`,
-  app: { play: "Combatti", online: "Gioca online", back: "Torna ai giochi", menu: "Menu", sound: "Suono", music: "Musica", difficulty: "Difficoltà" },
+  app: { play: "Combatti", online: "Gioca online", back: "Torna ai giochi", menu: "Menu", sound: "Suono", music: "Musica", difficulty: "Difficoltà", full: "Schermo intero", exitFull: "Esci da schermo intero" },
   resume: "Riprendi",
   paused: "In pausa",
   keys: [["A D", "Muoviti · indietro per parare"], ["A A / D D", "Corri"], ["W", "Salta"], ["S", "Abbassati"], ["J", "Pugno"], ["K", "Calcio"], ["U", "Lancia"], ["O", "Afferra · arma"], ["I", "Speciale"], ["E", "Provoca"], ["Esc", "Pausa"]],
@@ -428,6 +440,8 @@ const it: RuckusStrings = {
     start: ["Ding ding! Dagli sotto.", "Pugni in alto!", "Guardia alta, d'accordo?"],
     round: ["Prossimo round! Scrollatelo di dosso.", "Fine del round. Respira."],
     ko: ["Ahia, questo lascia il segno.", "Giù a terra!"],
+    won: ["Che combattimento! Ce l'hai fatta!", "Vittoria! Fai un inchino."],
+    lost: ["Scrollati di dosso. Rivincita?", "Per un pelo! Ancora?"],
   },
   teach: {
     hello: "Ti dico io cosa fare. Segui i miei consigli!",
@@ -461,7 +475,7 @@ const pl: RuckusStrings = {
   bestCombo: "Najlepsze combo",
   pause: "Pauza",
   beats: (n) => `Wygrywa ${n}!`,
-  app: { play: "Walcz", online: "Graj online", back: "Wróć do gier", menu: "Menu", sound: "Dźwięk", music: "Muzyka", difficulty: "Poziom" },
+  app: { play: "Walcz", online: "Graj online", back: "Wróć do gier", menu: "Menu", sound: "Dźwięk", music: "Muzyka", difficulty: "Poziom", full: "Pełny ekran", exitFull: "Zamknij pełny ekran" },
   resume: "Wznów",
   paused: "Pauza",
   keys: [["A D", "Ruch · do tyłu, by blokować"], ["A A / D D", "Bieg"], ["W", "Skok"], ["S", "Kucnięcie"], ["J", "Cios"], ["K", "Kopnięcie"], ["U", "Wyrzut"], ["O", "Chwyt · broń"], ["I", "Specjalny"], ["E", "Prowokacja"], ["Esc", "Pauza"]],
@@ -485,6 +499,8 @@ const pl: RuckusStrings = {
     start: ["Ding ding! Do dzieła.", "Pięści w górę!", "Trzymaj gardę, dobra?"],
     round: ["Następna runda! Otrząśnij się.", "Koniec rundy. Głęboki wdech."],
     ko: ["Auć, to zostawi ślad.", "Leży!"],
+    won: ["Co za walka! Udało się!", "Wygrana! Ukłoń się."],
+    lost: ["Otrząśnij się. Rewanż?", "Było blisko! Jeszcze raz?"],
   },
   teach: {
     hello: "Będę ci mówić, co robić. Patrz na moje wskazówki!",

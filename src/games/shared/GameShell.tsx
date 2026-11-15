@@ -97,6 +97,8 @@ type Props = {
   edge?: boolean;
   /** The game draws its own menu (app mode): keep the How to play card closed. */
   noCoach?: boolean;
+  /** A class on the frame that restyles its cards and buttons (the game's own colours through the theme tokens). */
+  look?: string;
 };
 
 /** The notch and home-bar space (top + bottom) that the full-screen root leaves free, measured with a probe. */
@@ -428,7 +430,7 @@ export function GameShell(p: Props) {
     <div
       ref={rootRef}
       data-gl-game
-      className={`${ms.root} ${s.root}`}
+      className={`${ms.root} ${s.root}${p.look ? ` ${p.look}` : ""}`}
       data-hop-off={hopOff || undefined}
       style={
         accent

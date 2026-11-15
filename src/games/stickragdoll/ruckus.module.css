@@ -1437,3 +1437,27 @@
     width: auto;
   }
 }
+
+/* the frame's cards and buttons (end card, online lobby, mode switch) in the game's own colours */
+.look {
+  --surface: #1a1020;
+  --surface-raised: #261631;
+  --surface-sunken: #110a16;
+  --line: rgba(255, 243, 226, 0.14);
+  --ink: #fff3e2;
+  --ink-muted: rgba(255, 243, 226, 0.66);
+  --ink-soft: rgba(255, 243, 226, 0.82);
+  --splash: #ff4a3a;
+  --on-splash: #ffffff;
+  --splash-text: #ff8a6a;
+  --splash-press: #a3140e;
+  --ripple: #ffcf5a;
+  --on-ripple: #1a1020;
+  --buoy: #ffcf5a;
+  --on-buoy: #1a1020;
+}
+.look {
+  --card-bg: #1c1124;
+  --card-ghost: #2c1a35;
+  --card-scrim: rgba(7, 4, 11, 0.66);
+}
