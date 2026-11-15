@@ -732,10 +732,11 @@ export function Ruckus({ locale }: { locale: Locale }) {
       const port = ch > cw;
       gg.cam.minVW = deck ? (port ? 350 : 700) : 820;
       gg.cam.pad = deck ? (port ? 290 : 520) : 640;
-      gg.cam.minH = deck ? (port ? 440 : 360) : 600;
+      // a phone on its side: the floor sits low (the stick and buttons overlap the street) and there's room above for jumps and words
+      gg.cam.minH = deck ? (port ? 440 : 430) : 600;
       // behind the fighter pick and the title screen the scene plays without its words
       if (gg.status === "pick" && game.banner) game.banner = null;
-      render(ctx, game, gg.stage, gg.cam, cw, ch, dt, deck ? ch - deckPx(cw, ch) : ch);
+      render(ctx, game, gg.stage, gg.cam, cw, ch, dt, deck ? ch - deckPx(cw, ch) * (port ? 1 : 0.5) : ch);
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
@@ -769,6 +770,7 @@ export function Ruckus({ locale }: { locale: Locale }) {
       locale={locale}
       edge
       noCoach
+      hideModes
       look={s.look}
       scene="stickragdoll"
       modes={modes}
@@ -792,7 +794,7 @@ export function Ruckus({ locale }: { locale: Locale }) {
       overlay={online && !onlineEnd && !arcade ? <OnlineOverlay table={table} locale={locale} game="stickragdoll" /> : undefined}
       help={touch ? t.helpTouch : t.help}
       lesson={teachOn && !online ? lesson : null}
-      teach={online ? null : { onClick: toggleTeach, on: teachOn }}
+      teach={null}
       below={
         online ? (
           <OnlineBar table={table} locale={locale} colors={[shown.color, "#ff7a3c"]} showTurn={false} />
@@ -884,6 +886,9 @@ export function Ruckus({ locale }: { locale: Locale }) {
                     </button>
                   ))}
                 </div>
+                <button type="button" className={teachOn ? s.chipOn : s.chip} aria-pressed={teachOn} onClick={toggleTeach}>
+                    {t.app.coach}: {teachOn ? t.on : t.off}
+                </button>
                 {table.available !== false && (
                   <button
                     type="button"
@@ -1082,6 +1087,11 @@ export function Ruckus({ locale }: { locale: Locale }) {
                     <button type="button" className={s.roundBtn} aria-pressed={musicOn} aria-label={t.app.music} onClick={() => setMusic(!musicOn)}>
                       {t.app.music}: {musicOn ? t.on : t.off}
                     </button>
+                    {!online && (
+                      <button type="button" className={s.roundBtn} aria-pressed={teachOn} onClick={toggleTeach}>
+                        {t.app.coach}: {teachOn ? t.on : t.off}
+                      </button>
+                    )}
                   </div>
                   <button type="button" className={s.ghostBtn} onClick={toMenu}>
                     {t.app.menu}
@@ -1093,6 +1103,12 @@ export function Ruckus({ locale }: { locale: Locale }) {
                   )}
                 </>
               )}
+            </div>
+          )}
+
+          {teachOn && !online && status === "fight" && lesson && !paused && (
+            <div key={lesson} className={s.tip} role="status">
+              {lesson}
             </div>
           )}
 

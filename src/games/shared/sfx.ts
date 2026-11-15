@@ -279,6 +279,7 @@ function padVoice(a: AudioContext, freq: number, start: number, dur: number, out
     osc.frequency.value = freq;
     osc.detune.value = detune;
     const g = a.createGain();
+    g.gain.value = 0.0001;
     g.gain.setValueAtTime(0.0001, start);
     g.gain.exponentialRampToValueAtTime(vol, start + dur * 0.35);
     g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
@@ -310,6 +311,7 @@ function scheduleBar() {
     osc.type = "sine";
     osc.frequency.value = f;
     const g = a.createGain();
+    g.gain.value = 0.0001;
     g.gain.setValueAtTime(0.0001, when);
     g.gain.exponentialRampToValueAtTime(0.06, when + 0.01);
     g.gain.exponentialRampToValueAtTime(0.0001, when + 1.4);
@@ -328,6 +330,7 @@ function scheduleBar() {
     lp.type = "lowpass";
     lp.frequency.value = 260;
     const g = a.createGain();
+    g.gain.value = 0.0001;
     g.gain.setValueAtTime(0.0001, when);
     g.gain.exponentialRampToValueAtTime(0.05, when + 0.03);
     g.gain.exponentialRampToValueAtTime(0.0001, when + 0.3);

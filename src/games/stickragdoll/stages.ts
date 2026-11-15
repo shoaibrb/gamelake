@@ -495,12 +495,15 @@ export function alleyFloor(c: Ctx, cw: number, ch: number, fy: number, sc: numbe
   // a faded yellow line across
   c.strokeStyle = "rgba(255,210,90,0.25)";
   c.lineWidth = 6 * sc;
-  c.setLineDash([60 * sc, 40 * sc]);
+  // dashes fixed to the street (not the screen): the pattern starts at world x 0 at this depth
+  c.setLineDash([60 * sc * 1.495, 40 * sc * 1.495]);
+  c.lineDashOffset = -depth(0, 0.55);
   c.beginPath();
   c.moveTo(0, Y(0.55));
   c.lineTo(cw, Y(0.55));
   c.stroke();
   c.setLineDash([]);
+  c.lineDashOffset = 0;
   // grit
   const r = rng(5);
   for (let i = 0; i < 260; i++) {

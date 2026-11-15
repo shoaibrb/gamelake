@@ -29,6 +29,9 @@ export function osc(o: Osc, dest?: { a: AudioContext; out: AudioNode } | null) {
   n.frequency.setValueAtTime(o.f, t);
   if (o.to) n.frequency.exponentialRampToValueAtTime(Math.max(20, o.to), t + o.dur);
   const g = a.createGain();
+  // silent from the start: a gain node is 1 until its first event, and a source that starts on the very sample
+  // of that event would let one full-level sample through (a click)
+  g.gain.value = 0.0001;
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(o.vol ?? 0.15, t + (o.attack ?? 0.004));
   g.gain.exponentialRampToValueAtTime(0.0001, t + o.dur);
@@ -80,6 +83,9 @@ export function hiss(o: Noise, dest?: { a: AudioContext; out: AudioNode } | null
   if (o.to) f.frequency.exponentialRampToValueAtTime(o.to, t + o.dur);
   f.Q.value = o.q ?? 1;
   const g = a.createGain();
+  // silent from the start: a gain node is 1 until its first event, and a source that starts on the very sample
+  // of that event would let one full-level sample through (a click)
+  g.gain.value = 0.0001;
   g.gain.setValueAtTime(0.0001, t);
   g.gain.exponentialRampToValueAtTime(o.vol ?? 0.2, t + (o.attack ?? 0.002));
   g.gain.exponentialRampToValueAtTime(0.0001, t + o.dur);
