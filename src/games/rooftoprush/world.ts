@@ -5,7 +5,7 @@
  */
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { CORNER, FORK_LEFT, FORK_RIGHT, LANE_W, ROOF_W, ROLL_LEN, Race, swingX, ventActive, drumD, rollPhase, turbAngle, palletX, boardAngle, PALLET_HALF, Runner, Section, headingYaw, forkBend, type Hazard, type Power, type Throw, type Tile } from "./engine";
+import { CORNER, FORK_LEFT, FORK_RIGHT, LANE_W, ROOF_W, ROLL_LEN, Race, swingX, ventActive, drumD, rollPhase, turbAngle, palletX, boardAngle, PALLET_HALF, Runner, Section, headingYaw, forkBend, shortLane, type Hazard, type Power, type Throw, type Tile } from "./engine";
 import { Flock, type Aim } from "./pigeons";
 import { EYES, JOINTS, coloredModel, runnerModel } from "./model";
 import { envTex } from "./assets";
@@ -286,7 +286,15 @@ function freezeStatic(G: THREE.Group, dyn: THREE.Object3D[]) {
     if (!e) groups.set(key, (e = { m, cast: me.castShadow, geos: [], meshes: [] }));
     for (const k of Object.keys(g.attributes)) if (!["position", "normal", "uv", "color"].includes(k)) g.deleteAttribute(k);
     g.clearGroups();
-    g.applyMatrix4(inv.clone().multiply(me.matrixWorld));
+    const mx = inv.clone().multiply(me.matrixWorld);
+    g.applyMatrix4(mx);
+    if (mx.determinant() < 0) {
+      // mirrored (a right-hand fork): reverse each triangle so it still faces the right way once baked
+      for (const k of Object.keys(g.attributes)) {
+        const a = g.getAttribute(k) as THREE.BufferAttribute, n = a.itemSize, arr = a.array as Float32Array;
+        for (let t = 0; t + 3 * n <= arr.length; t += 3 * n) for (let c = 0; c < n; c++) { const tmp = arr[t + n + c]; arr[t + n + c] = arr[t + 2 * n + c]; arr[t + 2 * n + c] = tmp; }
+      }
+    }
     e.geos.push(g);
     if (!e.meshes.includes(me)) e.meshes.push(me);
   };
@@ -547,7 +555,8 @@ export class World {
       if (d < -pad - 1 || d > s.len + CORNER + pad) continue;
       // forks bend the roof sideways: keep their whole width clear too
       const inFork = s.forkA !== undefined && d > s.forkA - 2 && d < s.forkB! + 2;
-      const lo = -(ROOF_W / 2 + pad + (inFork ? FORK_LEFT + 1.3 : 0)), hi = ROOF_W / 2 + pad + (inFork ? FORK_RIGHT + 1 : 0);
+      const wideL = shortLane(s) < 0 ? FORK_LEFT + 1.3 : FORK_RIGHT + 1, wideR = shortLane(s) < 0 ? FORK_RIGHT + 1 : FORK_LEFT + 1.3;
+      const lo = -(ROOF_W / 2 + pad + (inFork ? wideL : 0)), hi = ROOF_W / 2 + pad + (inFork ? wideR : 0);
       if (x > lo && x < hi) return true;
     }
     return false;
@@ -773,7 +782,7 @@ export class World {
     };
     for (let dd = -4; dd < s.len + CORNER; dd += 9 + rnd() * 6)
       for (const side of [-1, 1]) {
-        if (s.forkA !== undefined && side < 0 && dd > s.forkA - 4 && dd < s.forkB!) continue;
+        if (s.forkA !== undefined && side === shortLane(s) && dd > s.forkA - 4 && dd < s.forkB!) continue;
         place(dd, side, 0);
       }
     for (const ring of [1, 2, 3]) for (let dd = -10; dd < s.len + CORNER + 6; dd += 13 + rnd() * 5) for (const side of [-1, 1]) place(dd, side, ring);
@@ -830,8 +839,14 @@ export class World {
   /** Fork: a wide safe roof bending right and a narrow shortcut of loose tiles bending left. Built as smooth
    *  curved strips (roof, walls, parapets) that follow the same `forkBend` the engine moves runners by; where the
    *  two branches still touch they share one edge, so nothing overlaps. */
-  private forkBranches(G: THREE.Group, s: Section, wall: number) {
+  private forkBranches(G0: THREE.Group, s: Section, wall: number) {
     const A = s.forkA!, B = s.forkB!;
+    // everything below is laid out for a shortcut on the left; a right-hand fork is the same build mirrored
+    // (the group's x scale), so the curves, mitres and seams are identical on both sides
+    const sc = shortLane(s);
+    const G = new THREE.Group(); G.scale.x = -sc; G0.add(G);
+    const fb = (d: number, short: boolean) => -sc * forkBend(s, d, short);
+    const win0 = this.win.length;
     const fac = (k: number) => {
       if (envTex("brick")) return this.brickWall(k, true);
       const t = this.facades[k % this.facades.length].clone();
@@ -851,9 +866,9 @@ export class World {
     type E = { d: number; sl: number; sr: number; rl: number; rr: number; sep: number; nl: number; nr: number };
     const S: E[] = [];
     for (let d = A; d <= B + 0.001; d += 0.5) {
-      const bl = forkBend(s, d, true), br = forkBend(s, d, false);
-      const nl = Math.hypot(1, (forkBend(s, d + 0.25, true) - forkBend(s, d - 0.25, true)) / 0.5);
-      const nr = Math.hypot(1, (forkBend(s, d + 0.25, false) - forkBend(s, d - 0.25, false)) / 0.5);
+      const bl = fb(d, true), br = fb(d, false);
+      const nl = Math.hypot(1, (fb(d + 0.25, true) - fb(d - 0.25, true)) / 0.5);
+      const nr = Math.hypot(1, (fb(d + 0.25, false) - fb(d - 0.25, false)) / 0.5);
       const cs = -LANE_W + bl, cr = LANE_W / 2 + br;
       S.push({ d, sl: cs - (half - LANE_W) * nl, sr: cs + 1.25 * nl, rl: cr - (LANE_W / 2 + 1.65) * nr, rr: cr + (half - LANE_W / 2) * nr, sep: 0, nl, nr });
     }
@@ -940,7 +955,7 @@ export class World {
     })));
     const plain = this.roofMat;
     for (const t of s.tiles ?? []) {
-      const dm = t.d + 1.2, bend = forkBend(s, dm, true), slope = forkBend(s, dm + 0.5, true) - forkBend(s, dm - 0.5, true);
+      const dm = t.d + 1.2, bend = fb(dm, true), slope = fb(dm + 0.5, true) - fb(dm - 0.5, true);
       const tEdge = this.std("#d9cbb8", 0.8), tTop = t.crumble ? crack : plain;
       const tile = new THREE.Mesh(this.geo.tile ?? (this.geo.tile = new THREE.BoxGeometry(2.45, 0.3, 2.38)), [tEdge, tEdge, tTop, tEdge, tEdge, tEdge]);
       tile.position.set(-LANE_W + bend, -0.15, -dm);
@@ -952,6 +967,12 @@ export class World {
     }
     // street far below between the branches
     this.box(G, 18, 0.2, B - A, this.std("#4a4648", 0.95), -1, -30, -(A + B) / 2, false);
+    if (sc > 0) {
+      // windows went into the section's instanced set, outside the mirrored group: mirror them by hand (position
+      // across, and the facing turned the other way, not reflected, so they stay right way round)
+      const p = new THREE.Vector3(), q = new THREE.Quaternion(), sz = new THREE.Vector3();
+      for (const w of this.win.slice(win0)) { w.m.decompose(p, q, sz); p.x = -p.x; q.y = -q.y; w.m.compose(p, q, sz); }
+    }
   }
   private tiles: { t: Tile; m: THREE.Mesh; y: number }[] = [];
 
@@ -982,10 +1003,11 @@ export class World {
     for (const c of G.children.slice(n0)) if (!c.name) c.name = `obstacle_${ob.kind}${ob.kind === "block" ? "_" + ["ac", "chimney", "stair_hut"][ob.skin ?? 0] : ""}`;
   }
   private obstacleMesh(G: THREE.Group, s: Section, ob: Section["obs"][number]) {
-    const x = ob.lane * LANE_W + forkBend(s, ob.d, ob.lane === -1), z = -ob.d;
+    const short = s.forkA !== undefined && ob.lane === shortLane(s);
+    const x = ob.lane * LANE_W + forkBend(s, ob.d, short), z = -ob.d;
     // on a fork branch the obstacle turns with the bend, so its ends never poke into the branch's walls
     const turnWith = (o: THREE.Object3D) => {
-      const sl = forkBend(s, ob.d + 0.5, ob.lane === -1) - forkBend(s, ob.d - 0.5, ob.lane === -1);
+      const sl = forkBend(s, ob.d + 0.5, short) - forkBend(s, ob.d - 0.5, short);
       if (sl) o.rotation.y = -Math.atan(sl);
       return o;
     };
@@ -1227,7 +1249,7 @@ export class World {
       for (let dd = 0; dd < (ob.len ?? 10); dd += 2.4) {
         const a = new THREE.Mesh(this.geo.chev ?? (this.geo.chev = new THREE.PlaneGeometry(0.7, 0.5)), this.mat("chev", () => new THREE.MeshStandardMaterial({ color: "#ffef5a", emissive: "#ffb000", emissiveIntensity: 0.8, transparent: true, opacity: 0.85 })));
         a.rotation.x = -Math.PI / 2;
-        a.position.set(-LANE_W + forkBend(s, ob.d + dd, true), 0.03, -(ob.d + dd));
+        a.position.set(shortLane(s) * LANE_W + forkBend(s, ob.d + dd, true), 0.03, -(ob.d + dd));
         G.add(a);
       }
     }
@@ -1432,7 +1454,7 @@ export class World {
     const p0 = drawPos(race, follow);
     // the camera sits half way between the middle of the roof and the runner; on a fork's left branch that point
     // must still be on the left branch (half of x would land on the right branch's side of the split)
-    const onLeft = c.sections[follow.sec].forkA !== undefined && follow.lane === -1 && race.inForkGirder(follow);
+    const onLeft = c.sections[follow.sec].forkA !== undefined && race.onShort(follow) && race.inForkGirder(follow);
     const pc = c.pos(follow.sec, follow.d, onLeft ? follow.x : follow.x * 0.5, follow.straight);
     const p = follow.fall > 0 ? { ...p0, yaw: this.camYaw } : pc;
     let dy = p.yaw - this.camYaw;
@@ -1454,8 +1476,9 @@ export class World {
     let lookX = p.x + fx * 13, lookZ = p.z + fz * 13, sideX = 0, sideZ = 0;
     if (this.forkView > 0.001) {
       const ahead = Math.min(fs.len, follow.d + 14);
-      const mine = c.pos(follow.sec, ahead, follow.lane === -1 ? -LANE_W : LANE_W * 0.5);
-      const other = c.pos(follow.sec, ahead, follow.lane === -1 ? LANE_W * 0.5 : -LANE_W);
+      const sl = shortLane(fs), onS = follow.lane === sl;
+      const mine = c.pos(follow.sec, ahead, onS ? sl * LANE_W : -sl * LANE_W * 0.5);
+      const other = c.pos(follow.sec, ahead, onS ? -sl * LANE_W * 0.5 : sl * LANE_W);
       const mx = (mine.x + other.x) / 2, mz = (mine.z + other.z) / 2, k = this.forkView;
       sideX = (mx - mine.x) * k * 0.7; sideZ = (mz - mine.z) * k * 0.7;
       lookX += sideX; lookZ += sideZ;
@@ -1467,7 +1490,7 @@ export class World {
     if (caughtView) this.camera.lookAt(p.x - fx * 1.5, 0.8, p.z - fz * 1.5);
     else this.camera.lookAt(lookX, 0, lookZ);
     this.camera.aspect = w / h;
-    const fast = me.boost > 0 || (me.lane === -1 && race.inForkGirder(me) && !me.out);
+    const fast = me.boost > 0 || (race.onShort(me) && race.inForkGirder(me) && !me.out);
     this.fovKick += ((fast ? 8 : 0) - this.fovKick) * Math.min(1, dt * 4);
     this.camera.fov = (w / h < 0.7 ? 66 : 55) + this.fovKick + this.forkView * 6;
     if (!this.speedLines) {
@@ -2147,7 +2170,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
       } else if (r.hold > 0) {
         Object.assign(T, { lL: 0.1, lR: -0.1, kL: -0.2, kR: -0.2, aL: 0, aR: 0 });
       }
-      const boosted = r.boost > 0 || (r.lane === -1 && race.inForkGirder(r));
+      const boosted = r.boost > 0 || (race.onShort(r) && race.inForkGirder(r));
       if (boosted && !r.trapped && r.hold <= 0 && r.slip <= 0 && r.stuck <= 0 && !sliding && r.y <= 0.05 && k !== "down") {
         // sprinting: leaning right into it, big fast arm pumps
         T.tx = -0.42; T.aL = 0.1 + (T.aL - 0.1) * 1.35; T.aR = 0.1 + (T.aR - 0.1) * 1.35; T.lL *= 1.15; T.lR *= 1.15;

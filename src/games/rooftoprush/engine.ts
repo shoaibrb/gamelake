@@ -56,6 +56,8 @@ export type Section = {
   /** Fork: from forkA to forkB the left lane is a steel girder over the drop, cut off from the others. */
   forkA?: number;
   forkB?: number;
+  /** Which side the shortcut branches off to (−1 left, +1 right); the safe roof bends the other way. */
+  forkSide?: -1 | 1;
   tiles?: Tile[];
 };
 
@@ -70,15 +72,19 @@ export type Throw = { kind: "bread" | "balloon"; by: number; sec: number; d: num
 /** Power-ups you drop behind you to trip others (the rest you use on yourself or give). */
 export const DROPS: Power[] = ["sticky", "ice"];
 export type Hazard = { kind: "goo" | "ice" | "crumbs" | "puddle"; sec: number; d: number; len: number; lane: number | null; until: number; by: number; born: number; hit?: number[] };
-/** How far the two branches of a fork bend apart (m): the shortcut to the left, the safe roof to the right. */
+/** How far the two branches of a fork bend apart (m): the shortcut out to its side, the safe roof the other way.
+ *  (Named for the original left-hand fork; right-hand forks mirror it.) */
 export const FORK_LEFT = 4.6, FORK_RIGHT = 1.7;
-/** Sideways bend of a fork branch at distance d (0 outside the fork). */
-export function forkBend(s: { forkA?: number; forkB?: number }, d: number, left: boolean) {
+/** The shortcut's lane in a fork section (−1 or +1). */
+export const shortLane = (s: { forkSide?: -1 | 1 }) => s.forkSide ?? -1;
+/** Sideways bend of a fork branch at distance d (0 outside the fork); `short` = the shortcut branch. */
+export function forkBend(s: { forkA?: number; forkB?: number; forkSide?: -1 | 1 }, d: number, short: boolean) {
   if (s.forkA === undefined || d <= s.forkA || d >= s.forkB!) return 0;
   const t = (d - s.forkA) / (s.forkB! - s.forkA);
   const e = t < 0.25 ? t / 0.25 : t > 0.75 ? (1 - t) / 0.25 : 1;
   const k = e * e * (3 - 2 * e);
-  return left ? -FORK_LEFT * k : FORK_RIGHT * k;
+  const sc = shortLane(s);
+  return short ? sc * FORK_LEFT * k : -sc * FORK_RIGHT * k;
 }
 
 export type Runner = {
@@ -210,6 +216,8 @@ export class Course {
     if (fork) {
       sec.forkA = 26;
       sec.forkB = len - 14;
+      // shortcuts alternate: left, right, left… (not from the random stream, so courses stay the same otherwise)
+      sec.forkSide = i % 4 === 1 ? -1 : 1;
       // the shortcut's floor: a tile every 2.4 m, about a third of them crumble (different ones every run)
       sec.tiles = [];
       for (let td = sec.forkA + 6; td < sec.forkB - 6; td += 2.4) {
@@ -226,7 +234,8 @@ export class Course {
         // the safe roof: obstacles every 11 m; the shortcut: coins over the tiles
         if (d < sec.forkB! - 6) {
           this.pattern(sec, d, true);
-          sec.obs.push({ kind: "coin", d: d + 2, lane: -1 }, { kind: "coin", d: d + 4.4, lane: -1 }, { kind: "coin", d: d + 6.8, lane: -1 });
+          const sl = shortLane(sec);
+          sec.obs.push({ kind: "coin", d: d + 2, lane: sl }, { kind: "coin", d: d + 4.4, lane: sl }, { kind: "coin", d: d + 6.8, lane: sl });
         }
         d += 11;
         continue;
@@ -236,12 +245,12 @@ export class Course {
       this.pattern(sec, d, false, nearFork || d > len - 20);
       d += 12 + Math.floor(r() * 5);
     }
-    if (fork) sec.obs.push({ kind: "boost", d: sec.forkA! + 4, lane: -1, len: sec.forkB! - sec.forkA! - 8 });
+    if (fork) sec.obs.push({ kind: "boost", d: sec.forkA! + 4, lane: shortLane(sec), len: sec.forkB! - sec.forkA! - 8 });
     this.sections.push(sec);
   }
   private pattern(sec: Section, d: number, forkRoof: boolean, noGap = false) {
     const r = this.rnd;
-    const lanes = forkRoof ? [0, 1] : [-1, 0, 1];
+    const lanes = forkRoof ? [-1, 0, 1].filter((l) => l !== shortLane(sec)) : [-1, 0, 1];
     const pick = () => lanes[Math.floor(r() * lanes.length)];
     const k = r();
     const free = (used: number[]) => lanes.filter((l) => !used.includes(l));
@@ -326,8 +335,8 @@ export class Course {
     if (d <= s.len || straight) {
       if (s.forkA !== undefined && d > s.forkA && d < s.forkB!) {
         // on a fork the two branches bend apart: shift sideways, and face along the bend
-        const left = x < -LANE_W / 2;
-        const b = forkBend(s, d, left), b2 = forkBend(s, d + 0.5, left);
+        const short = x * shortLane(s) > LANE_W / 2;
+        const b = forkBend(s, d, short), b2 = forkBend(s, d + 0.5, short);
         const xx = x + b;
         return { x: s.x + dx * d + rx * xx, z: s.z + dz * d + rz * xx, yaw: yaw0 - Math.atan2(b2 - b, 0.5) };
       }
@@ -412,7 +421,7 @@ export class Race {
     const nl = r.lane + dir;
     if (nl < -1 || nl > 1) return;
     // in a fork the girder and the roof are cut off from each other
-    if (s.forkA !== undefined && r.d > s.forkA && r.d < s.forkB! && (r.lane === -1 || nl === -1)) {
+    if (s.forkA !== undefined && r.d > s.forkA && r.d < s.forkB! && (r.lane === shortLane(s) || nl === shortLane(s))) {
       return;
     }
     // bump: someone already in that lane, level with you
@@ -428,9 +437,9 @@ export class Race {
     by.speed *= 0.93;
     if (o.shield > 0) { o.shield = 0; by.stun = Math.max(by.stun, 0.5); this.log(`${o.name}'s shield bounced ${by.name}`, o.color); return; }
     const s = this.course.sections[o.sec];
-    const onGirder = s.forkA !== undefined && o.d > s.forkA && o.d < s.forkB! && o.lane === -1;
+    const onGirder = s.forkA !== undefined && o.d > s.forkA && o.d < s.forkB! && o.lane === shortLane(s);
     const push = o.lane + dir;
-    if (onGirder || (s.forkA !== undefined && o.d > s.forkA && o.d < s.forkB! && push === -1)) { this.dropOff(o, `knocked off by ${by.name}`); return; }
+    if (onGirder || (s.forkA !== undefined && o.d > s.forkA && o.d < s.forkB! && push === shortLane(s))) { this.dropOff(o, `knocked off by ${by.name}`); return; }
     if (push >= -1 && push <= 1) o.lane = push;
     o.stun = Math.max(o.stun, 0.55);
     o.bumped = this.t;
@@ -529,7 +538,7 @@ export class Race {
     for (const o of this.runners) {
       if (o === r || o.out || o.fall > 0 || o.trapped > 0 || o.hold > 0 || o.pushedBy >= 0 || o.pushing >= 0 || o.sec !== r.sec || o.y > 0.6) continue;
       if (r.team >= 0 && o.team === r.team) continue;
-      if (this.inForkGirder(r) && (o.lane === -1) !== (r.lane === -1)) continue;
+      if (this.inForkGirder(r) && this.onShort(o) !== this.onShort(r)) continue;
       const dd = o.d - r.d, dl = Math.abs(o.lane - r.lane);
       if (dl > 1 || dd < -0.7 || dd > 1.7 || (dl === 0 && dd < 0)) continue;
       const dist = Math.abs(dd) + dl * 0.5;
@@ -568,7 +577,8 @@ export class Race {
     const fork = this.inForkGirder(o);
     const fromSide = !!r && r.lane !== o.lane;
     let dir: -1 | 1 = r && r.lane !== o.lane ? (o.lane > r.lane ? 1 : -1) : this.rnd() < 0.5 ? -1 : 1;
-    const ok = (l: number) => l >= -1 && l <= 1 && !(fork && (l === -1) !== (o.lane === -1));
+    const sl = shortLane(s);
+    const ok = (l: number) => l >= -1 && l <= 1 && !(fork && (l === sl) !== (o.lane === sl));
     if (!ok(o.lane + dir)) dir = (-dir) as -1 | 1;
     if (ok(o.lane + dir)) o.lane += dir;
     o.push = dir;
@@ -596,7 +606,7 @@ export class Race {
       if (o === r || o.out || o.fall > 0 || o.trapped > 0 || o.grabbedBy >= 0 || o.grabbing >= 0 || o.sec !== r.sec || o.y > 0.6) continue;
       const dd = o.d - r.d, dl = Math.abs(o.lane - r.lane);
       if (dl > 1 || dd < -0.4 || dd > 1.6) continue;
-      if (this.inForkGirder(r) && (o.lane === -1) !== (r.lane === -1)) continue;
+      if (this.inForkGirder(r) && this.onShort(o) !== this.onShort(r)) continue;
       if (r.team >= 0 && o.team === r.team) continue;
       const dist = Math.abs(dd) + dl;
       if (dist < bd) { bd = dist; best = o; }
@@ -675,7 +685,8 @@ export class Race {
     const h = { kind: (goo ? "goo" : "ice") as Hazard["kind"], sec: r.sec, d, len: goo ? 1.8 : 4.5, lane: goo ? r.lane : null, until: this.t + 25, by: r.id, born: this.t };
     // on a fork the two roofs are apart: ice covers only the roof you're on (each of its lanes), never the gap or the other branch
     if (!goo && s.forkA !== undefined && d + h.len > s.forkA - 1 && d < s.forkB! + 1) {
-      for (const l of r.lane === -1 ? [-1] : [0, 1]) this.hazards.push({ ...h, lane: l });
+      const sl = shortLane(s);
+      for (const l of r.lane === sl ? [sl] : [-1, 0, 1].filter((x) => x !== sl)) this.hazards.push({ ...h, lane: l });
     } else this.hazards.push(h);
     r.anim = { k: "throw", t: this.t };
     this.log(`${r.name} dropped ${goo ? "sticky goo" : "an ice patch"}`, r.color);
@@ -892,7 +903,7 @@ export class Race {
       }
     }
     // the shortcut's floor: crumbling tiles
-    if (s.tiles && r.lane === -1 && this.inForkGirder(r) && r.y < 0.2) {
+    if (s.tiles && r.lane === shortLane(s) && this.inForkGirder(r) && r.y < 0.2) {
       const tile = s.tiles.find((t) => r.d >= t.d && r.d < t.d + 2.4);
       if (tile) {
         // through the floor: back up on the safe branch at the same distance (never further on: falling must cost)
@@ -1057,7 +1068,11 @@ export class Race {
     return s.forkA !== undefined && r.d > s.forkA && r.d < s.forkB!;
   }
   private onBoost(r: Runner) {
-    return r.lane === -1 && this.inForkGirder(r);
+    return this.onShort(r) && this.inForkGirder(r);
+  }
+  /** Is this runner in the shortcut's lane of the fork in its section? */
+  onShort(r: Runner) {
+    return r.lane === shortLane(this.course.sections[r.sec]);
   }
   /** Hops: looks a little ahead in its lane and dodges, with mistakes that depend on its skill. */
   private botThink(r: Runner, dt: number) {
@@ -1093,7 +1108,7 @@ export class Race {
     const look = 5 + r.skill * 8;
     // broken tiles on the shortcut and goo/ice just ahead: jump them
     if (r.y <= 0.01 && this.rnd() < 0.5 + r.skill * 0.5) {
-      const holeAhead = s.tiles && r.lane === -1 && this.inForkGirder(r) && s.tiles.some((t) => t.state > 0 && t.d - r.d > 0.3 && t.d - r.d < 2.2 + r.speed * 0.05);
+      const holeAhead = s.tiles && r.lane === shortLane(s) && this.inForkGirder(r) && s.tiles.some((t) => t.state > 0 && t.d - r.d > 0.3 && t.d - r.d < 2.2 + r.speed * 0.05);
       const hz = this.hazards.some((h) => h.sec === r.sec && h.by !== r.id && (h.lane === null || h.lane === r.lane) && h.d - r.d > 0.3 && h.d - r.d < 2.4);
       if (holeAhead || hz) this.jump(r);
     }
@@ -1145,7 +1160,7 @@ export class Race {
       if (o.kind === "low" && dist < 3.2) { this.jump(r); continue; }
       if ((o.kind === "high" || o.kind === "net") && dist < 3.2) { this.slide(r); continue; }
       if (o.kind === "block" || o.kind === "net" || o.kind === "high" || o.kind === "low" || o.kind === "drum" || o.kind === "turbine") {
-        const options = [r.lane - 1, r.lane + 1].filter((l) => l >= -1 && l <= 1 && !blocked(l) && !(fork && (l === -1 || r.lane === -1)));
+        const options = [r.lane - 1, r.lane + 1].filter((l) => l >= -1 && l <= 1 && !blocked(l) && !(fork && (l === shortLane(s) || r.lane === shortLane(s))));
         if (options.length) {
           const l = options[Math.floor(this.rnd() * options.length)];
           if (l < r.lane) this.left(r); else this.right(r);
@@ -1155,20 +1170,21 @@ export class Race {
     // pick up coins / power boxes nearby, and sometimes bump a neighbour on purpose
     if (this.rnd() < dt * 0.6) {
       const want = ahead.find((o) => (o.kind === "box" && !r.power) || o.kind === "coin");
-      if (want && want.lane !== r.lane && !blocked(want.lane) && !(fork && (want.lane === -1 || r.lane === -1))) {
+      if (want && want.lane !== r.lane && !blocked(want.lane) && !(fork && (want.lane === shortLane(s) || r.lane === shortLane(s)))) {
         if (want.lane < r.lane) this.left(r); else this.right(r);
       }
     }
     if (this.t > 6 && this.rnd() < dt * 0.2 * (1.2 - r.skill)) {
       const n = this.runners.find((o) => o !== r && !o.out && o.sec === r.sec && Math.abs(o.d - r.d) < 0.9 && Math.abs(o.lane - r.lane) === 1);
-      if (n && !(fork && (n.lane === -1 || r.lane === -1))) {
+      if (n && !(fork && (n.lane === shortLane(s) || r.lane === shortLane(s)))) {
         if (n.lane < r.lane) this.left(r); else this.right(r);
       }
     }
     // at a fork: some go for the girder
     if (s.forkA !== undefined && r.d > s.forkA - 9 && r.d < s.forkA - 2 && this.rnd() < dt * 2) {
-      if (r.id % 2 === 0 && r.lane !== -1) this.left(r);
-      if (r.id % 2 === 1 && r.lane === -1) this.right(r);
+      const sl = shortLane(s), toShort = sl < 0 ? () => this.left(r) : () => this.right(r), toSafe = sl < 0 ? () => this.right(r) : () => this.left(r);
+      if (r.id % 2 === 0 && r.lane !== sl) toShort();
+      if (r.id % 2 === 1 && r.lane === sl) toSafe();
     }
   }
 }
