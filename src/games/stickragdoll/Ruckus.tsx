@@ -20,7 +20,7 @@ import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { play } from "./audio";
 import { STAGE_MUSIC } from "./music";
 import { Cam, drawPortrait, newCam, render, setRenderDict, StageId, STAGES, tr } from "./draw";
-import { Bot, CHARS, Game, Input, NO_INPUT, STAGE_WEAPONS, STEP } from "./engine";
+import { Bot, CHARS, Game, Input, mirrorChar, NO_INPUT, STAGE_WEAPONS, STEP } from "./engine";
 import { isLiveStage, PICK_MS, RuckusLiveClient, type LiveSnap } from "./live";
 import { loadDict } from "./dict";
 import { ruckusStrings, type RuckusStrings } from "./strings";
@@ -46,7 +46,7 @@ function merge(a: Input, b: Input): Input {
   return o;
 }
 
-function Portrait({ i, big, anim, flip }: { i: number; big?: boolean; anim?: boolean; flip?: boolean }) {
+function Portrait({ i, big, anim, flip, alt }: { i: number; big?: boolean; anim?: boolean; flip?: boolean; alt?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const cv = ref.current;
@@ -60,12 +60,12 @@ function Portrait({ i, big, anim, flip }: { i: number; big?: boolean; anim?: boo
     let raf = 0;
     const t0 = performance.now();
     const draw = () => {
-      drawPortrait(c, CHARS[i], w, h, (performance.now() - t0) / 1000, flip);
+      drawPortrait(c, alt ? mirrorChar(CHARS[i]) : CHARS[i], w, h, (performance.now() - t0) / 1000, flip);
       if (anim) raf = requestAnimationFrame(draw);
     };
     draw();
     return () => cancelAnimationFrame(raf);
-  }, [i, big, anim, flip]);
+  }, [i, big, anim, flip, alt]);
   return <canvas ref={ref} className={big ? s.portraitL : s.portrait} aria-hidden="true" />;
 }
 
@@ -1054,8 +1054,8 @@ export function Ruckus({ locale }: { locale: Locale }) {
               </div>
               <span className={s.vsText}>VS</span>
               <div className={s.vsSide}>
-                <Portrait i={g.current.picks[1]} big anim flip />
-                <span className={s.fName} style={{ color: CHARS[g.current.picks[1]].color }}>
+                <Portrait i={g.current.picks[1]} big anim flip alt={g.current.picks[1] === g.current.picks[0]} />
+                <span className={s.fName} style={{ color: (g.current.picks[1] === g.current.picks[0] ? mirrorChar(CHARS[g.current.picks[1]]) : CHARS[g.current.picks[1]]).color }}>
                   {CHARS[g.current.picks[1]].name}
                 </span>
               </div>

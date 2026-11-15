@@ -51,6 +51,21 @@ export const CHARS: Char[] = [
     lines: { intro: ["Down here! Hi! I'm Juno!", "You don't know me? You will.", "I'm Juno. Don't call me tiny.", "I'm new. And I'm angry."], taunt: ["See? Tall!", "I'm basically a giant."], win: ["J-U-N-O! Remember it!", "Who's tiny NOW?!", "Put me on a poster!", "New girl wins! Deal with it!"] } },
 ];
 
+/** Each fighter's second colour, worn by the right-hand fighter when both pick the same one. */
+const ALT_COLORS: Record<string, string> = {
+  Kuro: "#ff6fb5",
+  Script: "#8a93a6",
+  Trickster: "#5ac8ff",
+  Samon: "#ff8a3d",
+  Syla: "#ff9ec2",
+  Volt: "#b98cff",
+  Ronin: "#ffd0a0",
+  Juno: "#7bd94a",
+};
+export function mirrorChar(c: Char): Char {
+  return { ...c, color: ALT_COLORS[c.name] ?? "#ffffff" };
+}
+
 /** up = jump. Every attack has its own button: punch, kick, launch, throw, special (block is held); run = hold to run. */
 export type Input = { left: boolean; right: boolean; up: boolean; down: boolean; punch: boolean; kick: boolean; launch: boolean; throw: boolean; block: boolean; special: boolean; run: boolean; taunt: boolean };
 const PRESS_KEYS = ["punch", "kick", "launch", "throw", "special", "taunt", "up"] as const;
@@ -524,6 +539,8 @@ export class Game {
   fullChi = false;
   constructor(a: Char, b: Char, public roundTime = 60, fullChi = false) {
     this.fullChi = fullChi;
+    // a mirror match: the second fighter wears the alternate colour so the two never look alike
+    if (b.name === a.name) b = mirrorChar(b);
     this.f = [new Fighter(0, a, ARENA / 2 - 170), new Fighter(1, b, ARENA / 2 + 170)];
     this.startRound();
   }
