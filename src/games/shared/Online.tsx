@@ -582,9 +582,12 @@ export function OnlineBar({
         <span className={o.who}>
           <span className={o.nameLine}>
             <b className={fl ? nameClass(fl.frame) : undefined} style={look ? { color: look.name } : undefined}>{i === v.you ? t.you : p?.bot ? t.hop : (p?.name ?? "…")}</b>
-            {hostMatters && i === host && <span className={o.hostTag}>{t.host}</span>}
           </span>
-          <small>{p?.bot ? <HopsBadge size={14} /> : title ? `${title} · Lv ${p?.level ?? 1}` : `Lv ${p?.level ?? 1}`}</small>
+          <small>
+            {/* the host tag sits on this line so the name keeps the room it needs */}
+            {hostMatters && i === host && <span className={o.hostTag}>{t.host}</span>}
+            {p?.bot ? <HopsBadge size={14} /> : title ? `${title} · Lv ${p?.level ?? 1}` : `Lv ${p?.level ?? 1}`}
+          </small>
         </span>
         {!right && active && left !== null && <span className={`${o.clock} ${left <= 10 ? o.hurry : ""}`}>{t.secs(left)}</span>}
         {two && !right && null}
