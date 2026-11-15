@@ -83,28 +83,39 @@ function TreeArt() {
 /** Snowy hills with two lit houses under the hero. */
 function Hills() {
   return (
-    <svg className={x.hills} viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 90 C200 40 360 120 560 80 S900 30 1100 90 S1340 60 1440 80 V170 H0Z" fill="#dfeaf6" />
-      <path d="M0 120 C240 80 420 150 700 110 S1160 80 1440 120 V170 H0Z" fill="#fff" />
+    <svg className={x.hills} viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 132 C260 98 420 168 700 128 S1160 96 1440 136 V176 C1240 206 1010 160 760 190 S280 166 0 198Z" fill="#7f97b8" opacity=".35" />
+      <path d="M0 90 C200 40 360 120 560 80 S900 30 1100 90 S1340 60 1440 80 V150 C1220 186 980 140 720 168 S260 146 0 176Z" fill="#dfeaf6" />
+      <path d="M0 120 C240 80 420 150 700 110 S1160 80 1440 120 V160 C1200 192 960 150 720 176 S240 156 0 184Z" fill="#fff" />
     </svg>
   );
 }
 
+/** A pine garland in even swags across the page, holly and berries where the swags meet, a bauble in each dip. */
 function Garland() {
+  const W = 240;
+  const joins = Array.from({ length: 1440 / W + 1 }, (_, i) => i * W);
+  const swags = joins.slice(0, -1).map((x0) => `M${x0} 10 Q${x0 + W / 2} 58 ${x0 + W} 10`).join(" ");
   return (
-    <svg className={x.garland} viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 10 Q360 60 720 10 T1440 10" fill="none" stroke="#1f7a52" strokeWidth="22" strokeLinecap="round" />
-      <path d="M0 10 Q360 60 720 10 T1440 10" fill="none" stroke="#2e9a63" strokeWidth="8" strokeDasharray="4 10" />
-      {Array.from({ length: 14 }, (_, i) => {
-        const cx = 60 + i * 100;
-        const cy = 10 + Math.abs(Math.sin((cx / 1440) * Math.PI * 2)) * 22;
-        return (
-          <g key={i}>
-            <circle cx={cx} cy={cy + 8} r="7" fill="#e23b4b" />
-            <circle cx={cx + 10} cy={cy + 12} r="6" fill="#c72f3e" />
-          </g>
-        );
-      })}
+    <svg className={x.garland} viewBox="0 0 1440 64" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <path d={swags} fill="none" stroke="#14583b" strokeWidth="18" strokeLinecap="round" />
+      <path d={swags} fill="none" stroke="#2e9a63" strokeWidth="8" strokeDasharray="3 9" strokeLinecap="round" />
+      {joins.slice(0, -1).map((x0, i) => (
+        <g key={`b${i}`} className={x.bauble} style={{ animationDelay: `${-i * 0.6}s` }}>
+          <line x1={x0 + W / 2} y1="34" x2={x0 + W / 2} y2="42" stroke="#ffd36b" strokeWidth="2" />
+          <circle cx={x0 + W / 2} cy="49" r="8" fill={i % 2 ? "#ffd36b" : "#e23b4b"} />
+          <circle cx={x0 + W / 2 - 3} cy="46" r="2.4" fill="#fff" opacity=".7" />
+        </g>
+      ))}
+      {joins.map((jx, i) => (
+        <g key={`h${i}`}>
+          <ellipse cx={jx - 13} cy="9" rx="13" ry="6" fill="#1f7a52" transform={`rotate(-24 ${jx - 13} 9)`} />
+          <ellipse cx={jx + 13} cy="9" rx="13" ry="6" fill="#1f7a52" transform={`rotate(24 ${jx + 13} 9)`} />
+          <circle cx={jx - 5} cy="13" r="5.5" fill="#e23b4b" />
+          <circle cx={jx + 5} cy="13" r="5.5" fill="#c72f3e" />
+          <circle cx={jx} cy="6" r="5.5" fill="#ff4d5a" />
+        </g>
+      ))}
     </svg>
   );
 }
