@@ -23,7 +23,7 @@ export const newYearPath = (l: Locale) => localePath(l, `${newYearSegment[l]}/`)
 export const newYearAlternates = Object.fromEntries(locales.map((l) => [l, newYearPath(l)])) as Record<Locale, string>;
 
 /** The party games under the countdown (games or variation pages), in order. */
-export const NEW_YEAR_IDS = ["bingo", "hopsketch", "thisorthat", "drawtogether", "minigolf", "airhockey", "wordsearch", "memory"];
+export const NEW_YEAR_IDS = ["bingo-newyear", "wordsearch-newyear", "hopsketch", "thisorthat", "drawtogether", "minigolf", "airhockey", "memory"];
 
 function entry(id: string): XEntry | null {
   const v = variantById(id);

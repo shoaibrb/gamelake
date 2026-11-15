@@ -79,7 +79,8 @@ th{background:${xmas ? "#b8303f" : "#123"};color:#fff}td.e{background:${xmas ? "
   w.document.close();
 }
 
-export function Bingo({ locale, xmas = false, startCaller = false }: { locale: Locale; xmas?: boolean; startCaller?: boolean }) {
+/** `ny`: the New Year Bingo page (gold and midnight look, its own backdrop). */
+export function Bingo({ locale, xmas = false, ny = false, startCaller = false }: { locale: Locale; xmas?: boolean; ny?: boolean; startCaller?: boolean }) {
   const t = bingoStrings[locale];
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
@@ -632,7 +633,7 @@ export function Bingo({ locale, xmas = false, startCaller = false }: { locale: L
   return (
     <GameShell
       locale={locale}
-      scene={xmas ? "xmasquiz" : "bingo"}
+      scene={xmas ? "xmasquiz" : ny ? "fireworks" : "bingo"}
       modes={modes}
       mode={mode}
       onMode={(m) => toMode(m as Mode)}
@@ -646,11 +647,11 @@ export function Bingo({ locale, xmas = false, startCaller = false }: { locale: L
       help={t.help}
       lesson={lesson}
       teach={teachControl}
-      look={xmas ? s.xmas : undefined}
+      look={xmas ? s.xmas : ny ? s.ny : undefined}
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="bingo" intro={t.onlineIntro} /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} /> : undefined}
     >
-      <div className={`${s.wrap} ${xmas ? s.xmas : ""}`}>{body}</div>
+      <div className={`${s.wrap} ${xmas ? s.xmas : ny ? s.ny : ""}`}>{body}</div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>

@@ -98,7 +98,7 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
       ) : id === "sudoku" ? (
         <Sudoku locale={locale} />
       ) : id === "wordsearch" ? (
-        <WordSearch locale={locale} variant={v === "wordsearch-hard" ? "hard" : v === "wordsearch-kids" ? "kids" : v === "wordsearch-christmas" ? "xmas" : undefined} />
+        <WordSearch locale={locale} variant={v === "wordsearch-hard" ? "hard" : v === "wordsearch-kids" ? "kids" : v === "wordsearch-christmas" ? "xmas" : v === "wordsearch-newyear" ? "ny" : undefined} />
       ) : id === "tictactoe" ? (
         <TicTacToe locale={locale} />
       ) : id === "connect4" ? (
@@ -202,7 +202,7 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
       ) : id === "hopsketch" ? (
         <Hopsketch locale={locale} xmas={v === "hopsketch-christmas"} />
       ) : id === "bingo" ? (
-        <Bingo locale={locale} xmas={v === "bingo-christmas"} startCaller={v === "bingo-caller"} />
+        <Bingo locale={locale} xmas={v === "bingo-christmas"} ny={v === "bingo-newyear"} startCaller={v === "bingo-caller"} />
       ) : id === "xmasquiz" ? (
         <XmasQuiz locale={locale} pack={v === "xmasquiz-movies" ? "movies" : v === "xmasquiz-riddles" ? "riddles" : v === "xmasquiz-emoji" ? "emoji" : undefined} />
       ) : id === "shutthebox" ? (

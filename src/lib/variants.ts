@@ -47,7 +47,9 @@ export type VariantId =
   | "solitaire-christmas"
   | "mahjong-christmas"
   | "jigsaw-christmas"
-  | "crossword-christmas";
+  | "crossword-christmas"
+  | "wordsearch-newyear"
+  | "bingo-newyear";
 
 export type Variant = {
   id: VariantId;
@@ -2440,13 +2442,149 @@ export const variants: Variant[] = [
         "description": "Darmowe świąteczne krzyżówki online: renifer, opłatek, kolęda i Wigilia w nowej krzyżówce w każdej rundzie. Od łatwych do trudnych, bez rejestracji."
       }
     }
+  },
+  {
+    "id": "wordsearch-newyear",
+    "parent": "wordsearch",
+    "name": {
+      "en": "New Year Word Search",
+      "es": "Sopa de letras de Año Nuevo",
+      "pt": "Caça-palavras de Ano-Novo",
+      "tr": "Yeni Yıl Kelime Avı",
+      "fr": "Mots mêlés du Nouvel An",
+      "de": "Silvester-Suchsel",
+      "it": "Cerca parole di Capodanno",
+      "pl": "Wykreślanka sylwestrowa"
+    },
+    "slug": {
+      "en": "new-years-word-search",
+      "es": "sopa-de-letras-de-ano-nuevo",
+      "pt": "caca-palavras-de-ano-novo",
+      "tr": "yeni-yil-kelime-avi",
+      "fr": "mots-meles-nouvel-an",
+      "de": "silvester-suchsel",
+      "it": "cerca-parole-capodanno",
+      "pl": "wykreslanka-sylwestrowa"
+    },
+    "blurb": {
+      "en": "Find the countdown, the confetti and the fireworks: New Year's Eve, fireworks, wishes and party food.",
+      "es": "Encuentra las campanadas, el confeti y los cohetes: Nochevieja, fuegos, deseos y cena de fin de año.",
+      "pt": "Ache a virada, o confete e os fogos: Réveillon, fogos de artifício, desejos e ceia.",
+      "tr": "Geri sayımı, konfetiyi ve roketleri bul: yılbaşı gecesi, havai fişek, dilekler ve sofra.",
+      "fr": "Trouvez minuit, les cotillons et les fusées : réveillon, feu d'artifice, vœux et repas.",
+      "de": "Finde Countdown, Konfetti und Raketen: Silvester, Feuerwerk, gute Vorsätze und Buffet.",
+      "it": "Trova la mezzanotte, i coriandoli e i razzi: Capodanno, fuochi, auguri e cenone.",
+      "pl": "Znajdź odliczanie, konfetti i rakiety: sylwester, fajerwerki, życzenia i stół."
+    },
+    "seo": {
+      "en": {
+        "title": "New Year's Word Search: Free Online Puzzles",
+        "description": "Free New Year's word search online: find the countdown, confetti, fireworks and party food in Easy, Medium and Hard grids. New puzzle every game."
+      },
+      "es": {
+        "title": "Sopa de letras de Año Nuevo gratis online",
+        "description": "Sopa de letras de Año Nuevo gratis: encuentra las campanadas, el confeti y los fuegos artificiales en tableros de tres niveles. Uno nuevo cada partida."
+      },
+      "pt": {
+        "title": "Caça-palavras de Ano-Novo online grátis",
+        "description": "Caça-palavras de Ano-Novo grátis: ache a virada, o confete e os fogos em grades fácil, médio e difícil. Uma grade nova a cada jogo, sem imprimir."
+      },
+      "tr": {
+        "title": "Yeni Yıl Kelime Avı: ücretsiz oyna",
+        "description": "Ücretsiz yeni yıl kelime avı: geri sayım, konfeti, havai fişek ve sofrayı kolay, orta ve zor tablolarda bul. Her oyunda yeni bir tablo."
+      },
+      "fr": {
+        "title": "Mots mêlés du Nouvel An gratuits en ligne",
+        "description": "Mots mêlés du Nouvel An gratuits : trouvez minuit, les cotillons et le feu d'artifice dans des grilles facile, moyenne et difficile."
+      },
+      "de": {
+        "title": "Silvester-Suchsel: kostenlos online",
+        "description": "Kostenloses Silvester-Suchsel: finde Countdown, Konfetti, Raketen und Buffet in leichten, mittleren und schweren Gittern. Jedes Spiel ein neues Rätsel."
+      },
+      "it": {
+        "title": "Cerca parole di Capodanno gratis online",
+        "description": "Cerca parole di Capodanno gratis: trova la mezzanotte, i coriandoli e i fuochi d'artificio in griglie facili, medie e difficili. Una nuova ogni partita."
+      },
+      "pl": {
+        "title": "Wykreślanka sylwestrowa online za darmo",
+        "description": "Darmowa wykreślanka sylwestrowa: znajdź odliczanie, konfetti, fajerwerki i potrawy w łatwych, średnich i trudnych diagramach. Co grę nowa."
+      }
+    }
+  },
+  {
+    "id": "bingo-newyear",
+    "parent": "bingo",
+    "name": {
+      "en": "New Year's Eve Bingo",
+      "es": "Bingo de Año Nuevo",
+      "pt": "Bingo de Ano-Novo",
+      "tr": "Yeni Yıl Tombalası",
+      "fr": "Loto du Nouvel An",
+      "de": "Silvester-Bingo",
+      "it": "Tombola di Capodanno",
+      "pl": "Bingo sylwestrowe"
+    },
+    "slug": {
+      "en": "new-years-eve-bingo",
+      "es": "bingo-de-ano-nuevo",
+      "pt": "bingo-de-ano-novo",
+      "tr": "yeni-yil-tombalasi",
+      "fr": "loto-nouvel-an",
+      "de": "silvester-bingo",
+      "it": "tombola-di-capodanno",
+      "pl": "bingo-sylwestrowe"
+    },
+    "blurb": {
+      "en": "Bingo in gold and midnight blue: play online with friends, or call a game at the party with printable cards.",
+      "es": "Bingo en dorado y azul medianoche: juega online con amigos o canta una partida en la fiesta con cartones para imprimir.",
+      "pt": "Bingo em dourado e azul-meia-noite: jogue online com amigos ou faça o sorteio na festa com cartelas para imprimir.",
+      "tr": "Altın ve gece mavisinde tombala: arkadaşlarla çevrimiçi oyna ya da partide yazdırılabilir kartlarla torbayı çek.",
+      "fr": "Le loto en or et bleu nuit : en ligne entre amis, ou un tirage pendant le réveillon avec des cartons à imprimer.",
+      "de": "Bingo in Gold und Mitternachtsblau: online mit Freunden oder auf der Silvesterparty mit Karten zum Ausdrucken.",
+      "it": "La tombola in oro e blu notte: online con gli amici o al veglione con il tabellone e le cartelle da stampare.",
+      "pl": "Bingo w złocie i granacie: online ze znajomymi albo losowanie na imprezie z kartami do druku."
+    },
+    "seo": {
+      "en": {
+        "title": "New Year's Eve Bingo: Free Online and Printable",
+        "description": "Free New Year's Eve bingo: play online with friends, or call a game at the party with printable bingo cards. 75 or 90 balls and a caller for the TV."
+      },
+      "es": {
+        "title": "Bingo de Año Nuevo: online y para imprimir",
+        "description": "Bingo de Año Nuevo gratis: juega online con amigos o canta en la fiesta con cartones para imprimir. 90 o 75 bolas, cantor para la tele y sin registro."
+      },
+      "pt": {
+        "title": "Bingo de Ano-Novo: online e para imprimir",
+        "description": "Bingo de Ano-Novo grátis: jogue online com amigos ou faça o sorteio na festa com cartelas para imprimir. 75 ou 90 bolas, sorteador para a TV."
+      },
+      "tr": {
+        "title": "Yeni Yıl Tombalası: online ve yazdırılabilir",
+        "description": "Ücretsiz yeni yıl tombalası: arkadaşlarla çevrimiçi oyna ya da yılbaşı partisinde torbayı çekip kartları yazdır. 90 top, televizyon için çekiliş."
+      },
+      "fr": {
+        "title": "Loto du Nouvel An : en ligne et à imprimer",
+        "description": "Loto du Nouvel An gratuit : jouez en ligne entre amis ou faites un tirage au réveillon avec des cartons à imprimer. 90 ou 75 boules, sans inscription."
+      },
+      "de": {
+        "title": "Silvester-Bingo: kostenlos online und zum Drucken",
+        "description": "Kostenloses Silvester-Bingo: online mit Freunden spielen oder auf der Party mit Karten zum Ausdrucken ziehen. 75 oder 90 Kugeln, Ziehung für den Fernseher."
+      },
+      "it": {
+        "title": "Tombola di Capodanno: online e da stampare",
+        "description": "Tombola di Capodanno gratis: gioca online con gli amici o al veglione con tabellone e cartelle da stampare. 90 numeri, tabellone per la TV, senza soldi."
+      },
+      "pl": {
+        "title": "Bingo sylwestrowe: online i do druku",
+        "description": "Darmowe bingo sylwestrowe: graj online ze znajomymi albo losuj na imprezie z kartami do druku. 75 lub 90 kul, losowanie na telewizor, bez rejestracji."
+      }
+    }
   }
 ];
 
 const byId = new Map(variants.map((v) => [v.id, v]));
 
 /** Variation pages with their own cover (/covers/<variant id>.webp, drawn in scripts/covers). */
-const variantCovers = new Set<string>(["wordsearch-christmas", "bingo-christmas", "scramble-christmas", "hopsketch-christmas", "xmasquiz-emoji", "xmasquiz-movies", "xmasquiz-riddles", "bingo-caller", "solitaire-christmas", "mahjong-christmas", "jigsaw-christmas", "crossword-christmas"]);
+const variantCovers = new Set<string>(["wordsearch-christmas", "bingo-christmas", "scramble-christmas", "hopsketch-christmas", "xmasquiz-emoji", "xmasquiz-movies", "xmasquiz-riddles", "bingo-caller", "solitaire-christmas", "mahjong-christmas", "jigsaw-christmas", "crossword-christmas", "wordsearch-newyear", "bingo-newyear"]);
 export const variantCoverUrl = (v?: Variant) => (v && variantCovers.has(v.id) ? `/covers/${v.id}.webp` : null);
 
 export function variantById(id: string): Variant | undefined {

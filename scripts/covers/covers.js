@@ -4335,6 +4335,57 @@ function fireworksN() {
   return o + sky;
 }
 
+/* ---------- New Year Word Search / New Year's Eve Bingo (variant pages): the puzzles on a midnight-violet night with fireworks ---------- */
+function nyBurst(cx, cy, R, col, n, w) {
+  let b = glowAt(cx, cy, R * 0.9, col, 0.3, 22);
+  for (let k = 0; k < n; k++) {
+    const a = (k / n) * Math.PI * 2;
+    b += `<path d="M${f(cx + Math.cos(a) * R * 0.2)} ${f(cy + Math.sin(a) * R * 0.2)} L${f(cx + Math.cos(a) * R)} ${f(cy + Math.sin(a) * R)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+    b += `<circle cx="${f(cx + Math.cos(a) * (R + 6))}" cy="${f(cy + Math.sin(a) * (R + 6))}" r="${f(w * 0.85)}" fill="#FFF8E1"/>`;
+  }
+  return b;
+}
+function wordsearchNyN() {
+  let o = bgFill("#2A2466", "#0D1420", { light: "#5B4FB8", lo: 0.3, lx: 50, ly: 10, vig: 0.32 });
+  const rnd = rng(3101);
+  for (let i = 0; i < 36; i++) o += `<circle cx="${f(rnd() * 400)}" cy="${f(rnd() * 400)}" r="${f(1 + rnd() * 2)}" fill="#fff" opacity="${f(0.2 + rnd() * 0.5)}"/>`;
+  o += nyBurst(340, 64, 46, "#FFD36B", 14, 4) + nyBurst(56, 70, 32, "#FF5FA2", 12, 3);
+  const rows = ["MIDNIGHT", "BCONFETA", "TOASTXUR", "PARTYZLO", "CLOCKWES", "ROCKETNM", "KISSBOOM", "GLITTERS"];
+  const sz = 38, x0 = 48, y0 = 74;
+  o += `<g transform="rotate(-4 200 230)">`;
+  o += ssh(206, 392, 160, 12, 0.4, 10);
+  o += slab(x0 - 14, y0 - 14, 8 * sz + 28, 8 * sz + 28, 20, "#FFF8E1", "#D9BF7A", 8);
+  const cap = (c0, r0, c1, r1, col) => `<path d="M${x0 + c0 * sz + sz / 2} ${y0 + r0 * sz + sz / 2} L${x0 + c1 * sz + sz / 2} ${y0 + r1 * sz + sz / 2}" stroke="${col}" stroke-width="${sz * 0.8}" stroke-linecap="round" opacity=".5"/>`;
+  o += cap(0, 0, 7, 0, "#F5CF6A") + cap(0, 3, 4, 3, "#FF9FC4") + cap(0, 5, 5, 5, "#8FE3F5");
+  rows.forEach((row, r) => [...row].forEach((ch, c) => { o += T(x0 + c * sz + sz / 2, y0 + r * sz + sz / 2 + 2, ch, 22, "#2A2466"); }));
+  o += `</g>`;
+  o += sparkle(370, 360, 9, "#FFD36B") + sparkle(26, 200, 7, "#FFFFFF", 0.9);
+  return o;
+}
+function bingoNyN() {
+  let o = bgFill("#2A2466", "#0D1420", { light: "#5B4FB8", lo: 0.3, lx: 50, ly: 10, vig: 0.32 });
+  const rnd = rng(3102);
+  for (let i = 0; i < 36; i++) o += `<circle cx="${f(rnd() * 400)}" cy="${f(rnd() * 400)}" r="${f(1 + rnd() * 2)}" fill="#fff" opacity="${f(0.2 + rnd() * 0.5)}"/>`;
+  o += nyBurst(80, 70, 44, "#FFD36B", 14, 4) + nyBurst(300, 52, 30, "#5FE3FF", 12, 3);
+  // the card
+  const cx0 = 60, cy0 = 136, cs = 50;
+  o += `<g transform="rotate(-6 180 260)">` + ssh(180, 392, 140, 12, 0.4, 10) + slab(cx0 - 12, cy0 - 50, 5 * cs + 24, 5 * cs + 62, 18, "#FFF8E1", "#D9BF7A", 8);
+  [..."BINGO"].forEach((ch, i) => { o += T(cx0 + i * cs + cs / 2, cy0 - 24, ch, 26, "#2A2466"); });
+  const nums = [[3, 19, 33, 52, 70], [8, 21, 38, 47, 66], [12, 25, 0, 58, 61], [5, 17, 41, 55, 73], [14, 28, 44, 49, 68]];
+  const dab = new Set(["0,0", "1,1", "3,3", "4,4", "2,2", "1,3"]);
+  nums.forEach((row, r) => row.forEach((n, c) => {
+    const x = cx0 + c * cs, y = cy0 + r * cs;
+    if (dab.has(`${c},${r}`)) o += `<circle cx="${x + cs / 2}" cy="${y + cs / 2}" r="${cs * 0.4}" fill="#E2B23A" opacity=".9"/>`;
+    o += n ? T(x + cs / 2, y + cs / 2 + 3, String(n), 18, "#2A2466") : T(x + cs / 2, y + cs / 2 + 3, "★", 22, "#C99A1E");
+  }));
+  o += `</g>`;
+  // the gold ball, top right
+  const bx = 318, by = 150;
+  o += ssh(bx, by + 62, 44, 8, 0.35, 6) + `<circle cx="${bx}" cy="${by}" r="52" fill="#E2B23A"/><circle cx="${bx}" cy="${by}" r="30" fill="#FFF8E1"/>` + T(bx, by + 3, "2027".slice(2), 26, "#2A2466") + `<ellipse cx="${bx - 18}" cy="${by - 26}" rx="14" ry="7" fill="#fff" opacity=".45" transform="rotate(-30 ${bx - 18} ${by - 26})"/>`;
+  o += sparkle(366, 300, 9, "#FFD36B") + sparkle(30, 360, 7, "#FFFFFF", 0.9);
+  return o;
+}
+
 /* ---------- Christmas Word Scramble (variant page): baubles with letters dropping into cream slots spelling SLEIGH ---------- */
 function scrambleXmasN() {
   let o = bgFill("#1E5A45", "#0A2A24", { light: "#FFE7A8", lo: 0.26, lx: 50, ly: 18, vig: 0.34 });
@@ -5161,6 +5212,8 @@ const COVERS = {
   "solitaire-christmas": solitaireXmasN,
   "mahjong-christmas": mahjongXmasN,
   "crossword-christmas": crosswordXmasN,
+  "wordsearch-newyear": wordsearchNyN,
+  "bingo-newyear": bingoNyN,
   rivercrossing,
   ...(window.COUPLE_COVERS || {}),
 };
