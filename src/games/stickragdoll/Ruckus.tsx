@@ -8,7 +8,7 @@ import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, unlock } from "../shared/sfx";
+import { haptic, setMusicIntensity, setMusicTrack, unlock } from "../shared/sfx";
 import { finishVs, readTally } from "../shared/vs";
 import { useTableSize } from "../cards/useTableSize";
 import { useEmbed } from "../shared/EmbedContext";
@@ -17,6 +17,7 @@ import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { play } from "./audio";
+import { STAGE_MUSIC } from "./music";
 import { Cam, drawPortrait, newCam, render, setRenderDict, StageId, STAGES, tr } from "./draw";
 import { Bot, CHARS, Game, Input, NO_INPUT, STAGE_WEAPONS, STEP } from "./engine";
 import { isLiveStage, PICK_MS, RuckusLiveClient, type LiveSnap } from "./live";
@@ -573,6 +574,18 @@ export function Ruckus({ locale }: { locale: Locale }) {
     } else setLesson(null);
   };
 
+  /* ---------- music: each stage has its own track ---------- */
+  useEffect(() => {
+    setMusicTrack(STAGE_MUSIC[stage]);
+  }, [stage]);
+  useEffect(
+    () => () => {
+      setMusicIntensity(0);
+      setMusicTrack(null);
+    },
+    [],
+  );
+
   /* ---------- the loop ---------- */
   useEffect(() => {
     let raf = 0;
@@ -626,6 +639,14 @@ export function Ruckus({ locale }: { locale: Locale }) {
         // online I'm always on the left of the bars
         const mine = gg.mode === "online" && lc ? lc.me : 0;
         const a = game.f[mine], b = game.f[1 - mine];
+        // the music gets busier: deciding round, low health, the last seconds, a big combo
+        if (game.phase === "fight") {
+          const low = Math.min(a.hp, b.hp) < 35 ? 0.35 : 0;
+          const decider = a.wins > 0 && b.wins > 0 ? 0.3 : 0;
+          const late = game.timer < 15 ? 0.25 : 0;
+          const combo = Math.max(a.combo, b.combo) >= 3 ? 0.3 : 0;
+          setMusicIntensity(Math.min(1, 0.15 + low + decider + late + combo));
+        } else setMusicIntensity(0.1);
         setHud({
           names: [a.ch.name, b.ch.name],
           colors: [a.ch.color, b.ch.color],
