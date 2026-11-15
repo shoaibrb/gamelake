@@ -76,6 +76,7 @@ export type GameArt =
   | "thisorthat"
   | "drawtogether"
   | "hopsketch"
+  | "xmasquiz"
   | "redgreen"
   | "wouldyourather"
   | "knowme"
@@ -147,6 +148,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "thisorthat",
   "drawtogether",
   "hopsketch",
+  "xmasquiz",
   ...coupleIds,
 ]);
 
@@ -743,6 +745,25 @@ export const games: Game[] = [
       de: "Zeichnen und Raten mit bis zu 8 Freunden: Einer zeichnet, alle anderen raten um die Wette.",
       it: "Disegna e indovina con fino a 8 amici: uno disegna, gli altri fanno a gara a indovinare la parola.",
       pl: "Kalambury z nawet 8 znajomymi: jedna osoba rysuje, a reszta ściga się, kto pierwszy zgadnie hasło.",
+    },
+  },
+  {
+    id: "xmasquiz",
+    art: "xmasquiz",
+    category: "word",
+    daily: true,
+    original: true,
+    name: { en: "Christmas Quiz", es: "Quiz de Navidad", pt: "Quiz de Natal", tr: "Yılbaşı Bilgi Yarışması", fr: "Quiz de Noël", de: "Weihnachtsquiz", it: "Quiz di Natale", pl: "Quiz świąteczny" },
+    slug: { en: "christmas-quiz", es: "quiz-de-navidad", pt: "quiz-de-natal", tr: "yilbasi-bilgi-yarismasi", fr: "quiz-de-noel", de: "weihnachtsquiz", it: "quiz-di-natale", pl: "quiz-swiateczny" },
+    blurb: {
+      en: "Christmas trivia, movies, songs, riddles and emoji: play solo, pass the phone round the table or online with up to 8.",
+      es: "Trivial navideño, películas, canciones, adivinanzas y emojis: solo, pasando el móvil o online con hasta 8.",
+      pt: "Perguntas de Natal, filmes, músicas, charadas e emojis: sozinho, passando o celular ou online com até 8.",
+      tr: "Noel ve yılbaşı soruları, filmler, şarkılar, bilmeceler ve emojiler: tek başına, telefonu dolaştırarak ya da 8 kişiye kadar çevrimiçi.",
+      fr: "Quiz de Noël : traditions, films, chansons, devinettes et emojis, en solo, en se passant le téléphone ou en ligne jusqu'à 8.",
+      de: "Weihnachtsquiz mit Fragen zu Bräuchen, Filmen, Liedern, Rätseln und Emojis: allein, reihum am Handy oder online mit bis zu 8.",
+      it: "Quiz di Natale su tradizioni, film, canzoni, indovinelli ed emoji: da solo, passandovi il telefono o online fino a 8.",
+      pl: "Quiz świąteczny: tradycje, filmy, piosenki, zagadki i emoji. Solo, podając sobie telefon albo online do 8 osób.",
     },
   },
   {

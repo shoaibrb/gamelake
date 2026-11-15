@@ -8,6 +8,82 @@ import type { Guide } from "./types";
  */
 export const variantGuides: Record<Locale, Record<string, Guide>> = {
   en: {
+    "wordsearch-christmas": {
+      intro:
+        "A free Christmas word search to play online: find Christmas words like Santa, sleigh, reindeer, tinsel and mince pie hidden across, down and diagonally. Four Christmas word lists (Christmas, winter wonderland, Christmas food and Santa's workshop), three sizes from Easy to Hard and a new grid every game, so there's nothing to print.",
+      howTo: [
+        "Pick Easy, Medium or Hard. Each grid hides 8 to 14 Christmas words from one theme.",
+        "Slide across a word, or tap its first and last letter. Words run across, down, diagonally and, on Hard, backwards.",
+        "Find every word on the list to finish. Faster finds keep your combo going and score more.",
+      ],
+      tips: [
+        "Scan for rare letters first: the Z in BLIZZARD or the double L in BELLS stand out.",
+        "Long words like MISTLETOE are easiest to spot early, before the grid fills with highlights.",
+        "Stuck? A hint lights up the first letter of a word you haven't found.",
+      ],
+      faq: [
+        ["Is there a printable Christmas word search?", "This one is played on screen and makes a new grid every time, so you never run out. On a phone, tablet or computer, it's free and needs no printing."],
+        ["Is it good for kids?", "Easy uses short Christmas words on a smaller grid, which suits younger players; Hard is a real challenge for grown-ups."],
+        ["What Christmas words are in it?", "Christmas (Santa, sleigh, angel, star), winter (snowman, icicle, mittens), Christmas food (eggnog, pudding, chestnuts) and Santa's workshop (toys, ribbon, Rudolph)."],
+      ],
+    },
+    "xmasquiz-movies": {
+      intro:
+        "Christmas movie trivia with answers: 24 questions on the Christmas films everyone watches, from Home Alone and Elf to The Polar Express, Klaus, Die Hard and The Muppet Christmas Carol. Four answers each, a clock for bonus points, and a family Party mode or online play for up to 8.",
+      howTo: [
+        "Tap one of the four answers before the time bar runs out: right answers score 100, plus up to 100 for speed.",
+        "After each question you see the right answer, often with a fun fact.",
+        "Play solo, take turns round one phone in Party mode, or choose Online for up to 8 people answering at once.",
+      ],
+      tips: [
+        "Read all four answers before you tap.",
+        "Say it out loud: talking it through jogs the memory.",
+        "Want a mix? The main Christmas Quiz page has every pack.",
+      ],
+      faq: [
+        ["What are good Christmas movie trivia questions?", "Where Kevin's family flies in Home Alone (Paris), who plays Buddy in Elf (Will Ferrell) and what Jesper's job is in Klaus (postman) are all in this quiz, with 21 more."],
+        ["Can we play together?", "Yes: Party mode passes one phone round the table, and Online lets up to 8 people play from their own phones with a link."],
+        ["Is it free?", "Yes, free in the browser on any phone, tablet or computer, with no account and no download."],
+      ],
+    },
+    "xmasquiz-riddles": {
+      intro:
+        "Christmas riddles with answers: 25 'What am I?' riddles about the things you see at Christmas, from the tree and the stocking to the snowman, the chimney and the Advent calendar. Each has four answers to pick from, so they work for kids and grown-ups alike.",
+      howTo: [
+        "Tap one of the four answers before the time bar runs out: right answers score 100, plus up to 100 for speed.",
+        "After each question you see the right answer, often with a fun fact.",
+        "Play solo, take turns round one phone in Party mode, or choose Online for up to 8 people answering at once.",
+      ],
+      tips: [
+        "Read all four answers before you tap.",
+        "Say it out loud: talking it through jogs the memory.",
+        "Want a mix? The main Christmas Quiz page has every pack.",
+      ],
+      faq: [
+        ["What are some Christmas riddles for kids?", "'I have a carrot for a nose and coal for eyes; I disappear when the sun comes out' (a snowman) is a favourite. This page has 25, each with four answers."],
+        ["Can we play together?", "Yes: Party mode passes one phone round the table, and Online lets up to 8 people play from their own phones with a link."],
+        ["Is it free?", "Yes, free in the browser on any phone, tablet or computer, with no account and no download."],
+      ],
+    },
+    "xmasquiz-emoji": {
+      intro:
+        "A Christmas emoji quiz: guess the Christmas film or song from three or four emojis, like a house, a boy and a plane for Home Alone. 15 puzzles with four answers each, playable solo, round one phone or online with up to 8.",
+      howTo: [
+        "Tap one of the four answers before the time bar runs out: right answers score 100, plus up to 100 for speed.",
+        "After each question you see the right answer, often with a fun fact.",
+        "Play solo, take turns round one phone in Party mode, or choose Online for up to 8 people answering at once.",
+      ],
+      tips: [
+        "Read all four answers before you tap.",
+        "Say it out loud: talking it through jogs the memory.",
+        "Want a mix? The main Christmas Quiz page has every pack.",
+      ],
+      faq: [
+        ["What is a Christmas emoji quiz?", "You see a few emojis and guess the Christmas film or song they stand for. 🔔🔔🛷 is Jingle Bells; 🏠👦🧳✈️ is Home Alone."],
+        ["Can we play together?", "Yes: Party mode passes one phone round the table, and Online lets up to 8 people play from their own phones with a link."],
+        ["Is it free?", "Yes, free in the browser on any phone, tablet or computer, with no account and no download."],
+      ],
+    },
     "solitaire-turn-3": {
       intro:
         "Klondike Solitaire turn 3 is classic Solitaire where the deck turns over three cards at a time and only the top one can be played. It's the traditional way to play and a real step up from turn 1. Every deal here has been checked by a solver, so every game you start can be won.",
@@ -144,6 +220,82 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   es: {
+    "wordsearch-christmas": {
+      intro:
+        "Una sopa de letras de Navidad gratis para jugar online: encuentra palabras navideñas como belén, reno, villancico, turrón y espumillón en horizontal, vertical y diagonal. Cuatro listas (Navidad, invierno, comida navideña y taller de juguetes), tres tamaños de Fácil a Difícil y un tablero nuevo en cada partida, sin imprimir nada.",
+      howTo: [
+        "Elige Fácil, Medio o Difícil. Cada tablero esconde de 8 a 14 palabras de un tema navideño.",
+        "Desliza el dedo por una palabra o toca su primera y última letra. Van en horizontal, vertical, diagonal y, en Difícil, al revés.",
+        "Encuentra todas las palabras de la lista. Cuanto más rápido, más larga la racha y más puntos.",
+      ],
+      tips: [
+        "Busca primero las letras raras: la Ñ de MUÑECO o la doble L de VILLANCICO destacan.",
+        "Las palabras largas como ESPUMILLON se ven mejor al principio.",
+        "¿Atascado? Una pista ilumina la primera letra de una palabra que te falta.",
+      ],
+      faq: [
+        ["¿Hay sopa de letras de Navidad para imprimir?", "Esta se juega en pantalla y crea un tablero nuevo cada vez, así que nunca se acaba. Es gratis en móvil, tableta u ordenador, sin imprimir."],
+        ["¿Sirve para niños?", "Fácil usa palabras cortas en un tablero pequeño, ideal para los peques; Difícil es un reto para adultos."],
+        ["¿Qué palabras navideñas tiene?", "Navidad (belén, reyes, estrella), invierno (nieve, bufanda, patines), comida navideña (turrón, polvorón, roscón) y el taller de juguetes."],
+      ],
+    },
+    "xmasquiz-movies": {
+      intro:
+        "Preguntas de películas de Navidad con respuesta: 24 preguntas sobre las películas navideñas que todos vemos, de Solo en casa y Elf a Polar Express, Klaus o Jungla de cristal. Cuatro respuestas, reloj con puntos extra, modo Fiesta en familia u online hasta 8.",
+      howTo: [
+        "Toca una de las cuatro respuestas antes de que acabe el tiempo: acertar da 100 puntos y hasta 100 más por rapidez.",
+        "Tras cada pregunta ves la respuesta correcta, a menudo con un dato curioso.",
+        "Juega solo, por turnos en un móvil en modo Fiesta, o en línea con hasta 8 personas a la vez.",
+      ],
+      tips: [
+        "Lee las cuatro respuestas antes de tocar.",
+        "Dilo en voz alta: ayuda a recordar.",
+        "¿Quieres de todo? La página principal del Quiz de Navidad tiene todos los temas.",
+      ],
+      faq: [
+        ["¿Qué preguntas de películas navideñas son buenas?", "A dónde vuela la familia de Kevin en Solo en casa (París), quién interpreta a Buddy en Elf (Will Ferrell) o el oficio de Jesper en Klaus (cartero): todas están aquí, con 21 más."],
+        ["¿Podemos jugar juntos?", "Sí: el modo Fiesta pasa un móvil por la mesa y en línea pueden jugar hasta 8 personas desde su móvil con un enlace."],
+        ["¿Es gratis?", "Sí, gratis en el navegador de cualquier móvil, tableta u ordenador, sin cuenta ni descargas."],
+      ],
+    },
+    "xmasquiz-riddles": {
+      intro:
+        "Adivinanzas de Navidad con respuesta: 25 adivinanzas de «¿Qué soy?» sobre lo que ves en Navidad, del árbol y el calcetín al muñeco de nieve, la chimenea y el calendario de Adviento. Cuatro respuestas para elegir, ideales para niños y mayores.",
+      howTo: [
+        "Toca una de las cuatro respuestas antes de que acabe el tiempo: acertar da 100 puntos y hasta 100 más por rapidez.",
+        "Tras cada pregunta ves la respuesta correcta, a menudo con un dato curioso.",
+        "Juega solo, por turnos en un móvil en modo Fiesta, o en línea con hasta 8 personas a la vez.",
+      ],
+      tips: [
+        "Lee las cuatro respuestas antes de tocar.",
+        "Dilo en voz alta: ayuda a recordar.",
+        "¿Quieres de todo? La página principal del Quiz de Navidad tiene todos los temas.",
+      ],
+      faq: [
+        ["¿Qué adivinanzas de Navidad hay para niños?", "«Tengo una zanahoria por nariz y carbón por ojos, y desaparezco cuando sale el sol» (un muñeco de nieve) es de las favoritas. Aquí hay 25, con cuatro respuestas."],
+        ["¿Podemos jugar juntos?", "Sí: el modo Fiesta pasa un móvil por la mesa y en línea pueden jugar hasta 8 personas desde su móvil con un enlace."],
+        ["¿Es gratis?", "Sí, gratis en el navegador de cualquier móvil, tableta u ordenador, sin cuenta ni descargas."],
+      ],
+    },
+    "xmasquiz-emoji": {
+      intro:
+        "Un quiz de emojis navideño: adivina la película o canción de Navidad con tres o cuatro emojis, como una casa, un niño y un avión para Solo en casa. 15 retos con cuatro respuestas, solo, pasando el móvil u online hasta 8.",
+      howTo: [
+        "Toca una de las cuatro respuestas antes de que acabe el tiempo: acertar da 100 puntos y hasta 100 más por rapidez.",
+        "Tras cada pregunta ves la respuesta correcta, a menudo con un dato curioso.",
+        "Juega solo, por turnos en un móvil en modo Fiesta, o en línea con hasta 8 personas a la vez.",
+      ],
+      tips: [
+        "Lee las cuatro respuestas antes de tocar.",
+        "Dilo en voz alta: ayuda a recordar.",
+        "¿Quieres de todo? La página principal del Quiz de Navidad tiene todos los temas.",
+      ],
+      faq: [
+        ["¿Qué es un quiz de emojis navideño?", "Ves unos emojis y adivinas la película o canción de Navidad que representan. 🔔🔔🛷 es Jingle Bells; 🏠👦🧳✈️ es Solo en casa."],
+        ["¿Podemos jugar juntos?", "Sí: el modo Fiesta pasa un móvil por la mesa y en línea pueden jugar hasta 8 personas desde su móvil con un enlace."],
+        ["¿Es gratis?", "Sí, gratis en el navegador de cualquier móvil, tableta u ordenador, sin cuenta ni descargas."],
+      ],
+    },
     "solitaire-turn-3": {
       intro:
         "El solitario de 3 cartas es el Klondike clásico en el que el mazo levanta tres cartas a la vez y solo se puede jugar la de arriba. Es la forma tradicional de jugar y un buen salto respecto al de 1 carta. Todas las manos de esta página las ha comprobado un programa, así que todas tienen solución.",
@@ -280,6 +432,82 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   pt: {
+    "wordsearch-christmas": {
+      intro:
+        "Um caça-palavras de Natal grátis para jogar online: ache palavras de Natal como rena, presépio, panetone, guirlanda e rabanada na horizontal, na vertical e na diagonal. Quatro listas (Natal, inverno, ceia de Natal e oficina do Noel), três tamanhos do Fácil ao Difícil e uma grade nova a cada jogo, sem precisar imprimir.",
+      howTo: [
+        "Escolha Fácil, Médio ou Difícil. Cada grade esconde de 8 a 14 palavras de um tema de Natal.",
+        "Deslize o dedo sobre a palavra ou toque na primeira e na última letra. Elas vão na horizontal, vertical, diagonal e, no Difícil, de trás para frente.",
+        "Ache todas as palavras da lista. Quanto mais rápido, maior a sequência e mais pontos.",
+      ],
+      tips: [
+        "Procure primeiro letras raras: o Ç de LAÇO ou o LH de BACALHAU se destacam.",
+        "Palavras longas como GUIRLANDA são mais fáceis de ver no começo.",
+        "Travou? Uma dica acende a primeira letra de uma palavra que falta.",
+      ],
+      faq: [
+        ["Tem caça-palavras de Natal para imprimir?", "Este é jogado na tela e cria uma grade nova a cada vez, então nunca acaba. É grátis no celular, tablet ou computador, sem imprimir."],
+        ["Serve para crianças?", "O Fácil usa palavras curtas numa grade menor, ótimo para os pequenos; o Difícil é um desafio para adultos."],
+        ["Quais palavras de Natal tem?", "Natal (rena, sino, presépio), inverno (neve, cachecol, lareira), ceia (panetone, rabanada, peru) e a oficina do Noel."],
+      ],
+    },
+    "xmasquiz-movies": {
+      intro:
+        "Perguntas sobre filmes de Natal com resposta: 24 perguntas sobre os filmes de Natal que todo mundo vê, de Esqueceram de Mim e O Expresso Polar a Klaus e Duro de Matar. Quatro respostas, relógio com pontos extras, modo Festa ou online com até 8.",
+      howTo: [
+        "Toque numa das quatro respostas antes que o tempo acabe: acertar vale 100 pontos e até mais 100 pela rapidez.",
+        "Depois de cada pergunta aparece a resposta certa, muitas vezes com uma curiosidade.",
+        "Jogue sozinho, revezando um celular no modo Festa, ou Online com até 8 pessoas ao mesmo tempo.",
+      ],
+      tips: [
+        "Leia as quatro respostas antes de tocar.",
+        "Fale em voz alta: ajuda a lembrar.",
+        "Quer de tudo um pouco? A página principal do Quiz de Natal tem todos os temas.",
+      ],
+      faq: [
+        ["Quais são boas perguntas sobre filmes de Natal?", "Para onde voa a família de Kevin em Esqueceram de Mim (Paris), quem faz o Buddy em Um Duende em Nova York (Will Ferrell) e a profissão de Jesper em Klaus (carteiro): todas estão aqui, com mais 21."],
+        ["Dá para jogar junto?", "Sim: o modo Festa passa um celular pela mesa, e no Online até 8 pessoas jogam do próprio celular com um link."],
+        ["É grátis?", "Sim, grátis no navegador de qualquer celular, tablet ou computador, sem conta nem download."],
+      ],
+    },
+    "xmasquiz-riddles": {
+      intro:
+        "Charadas de Natal com resposta: 25 charadas do tipo «O que sou eu?» sobre o que se vê no Natal, da árvore e da meia ao boneco de neve, à chaminé e ao calendário do Advento. Quatro respostas para escolher, para crianças e adultos.",
+      howTo: [
+        "Toque numa das quatro respostas antes que o tempo acabe: acertar vale 100 pontos e até mais 100 pela rapidez.",
+        "Depois de cada pergunta aparece a resposta certa, muitas vezes com uma curiosidade.",
+        "Jogue sozinho, revezando um celular no modo Festa, ou Online com até 8 pessoas ao mesmo tempo.",
+      ],
+      tips: [
+        "Leia as quatro respostas antes de tocar.",
+        "Fale em voz alta: ajuda a lembrar.",
+        "Quer de tudo um pouco? A página principal do Quiz de Natal tem todos os temas.",
+      ],
+      faq: [
+        ["Quais charadas de Natal servem para crianças?", "«Tenho cenoura no nariz e carvão nos olhos, e sumo quando o sol aparece» (um boneco de neve) é uma das favoritas. Aqui são 25, cada uma com quatro respostas."],
+        ["Dá para jogar junto?", "Sim: o modo Festa passa um celular pela mesa, e no Online até 8 pessoas jogam do próprio celular com um link."],
+        ["É grátis?", "Sim, grátis no navegador de qualquer celular, tablet ou computador, sem conta nem download."],
+      ],
+    },
+    "xmasquiz-emoji": {
+      intro:
+        "Um quiz de emojis de Natal: adivinhe o filme ou a música de Natal por três ou quatro emojis, como uma casa, um menino e um avião para Esqueceram de Mim. 15 desafios com quatro respostas, sozinho, passando o celular ou online com até 8.",
+      howTo: [
+        "Toque numa das quatro respostas antes que o tempo acabe: acertar vale 100 pontos e até mais 100 pela rapidez.",
+        "Depois de cada pergunta aparece a resposta certa, muitas vezes com uma curiosidade.",
+        "Jogue sozinho, revezando um celular no modo Festa, ou Online com até 8 pessoas ao mesmo tempo.",
+      ],
+      tips: [
+        "Leia as quatro respostas antes de tocar.",
+        "Fale em voz alta: ajuda a lembrar.",
+        "Quer de tudo um pouco? A página principal do Quiz de Natal tem todos os temas.",
+      ],
+      faq: [
+        ["O que é um quiz de emojis de Natal?", "Você vê alguns emojis e adivinha o filme ou a música de Natal. 🔔🔔🛷 é Jingle Bells; 🏠👦🧳✈️ é Esqueceram de Mim."],
+        ["Dá para jogar junto?", "Sim: o modo Festa passa um celular pela mesa, e no Online até 8 pessoas jogam do próprio celular com um link."],
+        ["É grátis?", "Sim, grátis no navegador de qualquer celular, tablet ou computador, sem conta nem download."],
+      ],
+    },
     "solitaire-turn-3": {
       intro:
         "A Paciência 3 cartas é o Klondike clássico em que o monte vira três cartas por vez e só a de cima pode ser jogada. É o jeito tradicional de jogar e um passo acima da versão de 1 carta. Todas as mãos desta página foram conferidas por um programa, então toda partida tem solução.",
@@ -416,6 +644,82 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   tr: {
+    "wordsearch-christmas": {
+      intro:
+        "Çevrimiçi oynanan ücretsiz yılbaşı kelime avı: Noel Baba, kızak, geyik, kestane ve hediye gibi kelimeleri yatay, dikey ve çapraz bul. Dört liste (yılbaşı, kış, yılbaşı sofrası ve oyuncak atölyesi), Kolay'dan Zor'a üç boyut ve her oyunda yeni bir tablo; yazdırmaya gerek yok.",
+      howTo: [
+        "Kolay, Orta ya da Zor'u seç. Her tabloda bir temadan 8–14 kelime saklı.",
+        "Parmağını kelimenin üstünden kaydır ya da ilk ve son harfine dokun. Kelimeler yatay, dikey, çapraz ve Zor'da tersten gider.",
+        "Listedeki her kelimeyi bul. Ne kadar hızlı bulursan seri o kadar uzar, puan o kadar artar.",
+      ],
+      tips: [
+        "Önce nadir harflere bak: ŞÖMİNE'deki Ş ve Ö hemen göze çarpar.",
+        "KARDANADAM gibi uzun kelimeler başta daha kolay görünür.",
+        "Takıldın mı? İpucu, bulmadığın bir kelimenin ilk harfini yakar.",
+      ],
+      faq: [
+        ["Yazdırılabilir yılbaşı kelime avı var mı?", "Bu ekranda oynanır ve her seferinde yeni bir tablo üretir, yani hiç bitmez. Telefonda, tablette ve bilgisayarda ücretsizdir."],
+        ["Çocuklar için uygun mu?", "Kolay, küçük bir tabloda kısa kelimeler kullanır; Zor büyükler için gerçek bir meydan okumadır."],
+        ["Hangi kelimeler var?", "Yılbaşı (Noel Baba, çam, yıldız), kış (kar, atkı, paten), yılbaşı sofrası (hindi, kestane, mandalina) ve oyuncak atölyesi."],
+      ],
+    },
+    "xmasquiz-movies": {
+      intro:
+        "Cevaplı Noel filmleri soruları: Evde Tek Başına ve Elf'ten Kutup Ekspresi, Klaus ve Zor Ölüm'e, herkesin izlediği Noel filmleri üzerine 24 soru. Dört cevap, ek puan veren saat, aileyle Parti modu ya da 8 kişiye kadar çevrimiçi.",
+      howTo: [
+        "Süre bitmeden dört cevaptan birine dokun: doğru cevap 100 puan, hıza göre 100 puana kadar ek.",
+        "Her sorudan sonra doğru cevabı, çoğu zaman ilginç bir bilgiyle görürsün.",
+        "Tek başına oyna, Parti modunda telefonu dolaştır ya da 8 kişiye kadar Çevrimiçi oyna.",
+      ],
+      tips: [
+        "Dokunmadan önce dört cevabı da oku.",
+        "Sesli düşün: hatırlamaya yardım eder.",
+        "Karışık mı istersin? Ana Yılbaşı Bilgi Yarışması sayfasında tüm paketler var.",
+      ],
+      faq: [
+        ["İyi Noel filmi soruları neler?", "Evde Tek Başına'da ailenin nereye uçtuğu (Paris), Elf'te Buddy'yi kimin oynadığı (Will Ferrell) ve Klaus'ta Jesper'ın mesleği (postacı) bu yarışmada; 21 soru daha var."],
+        ["Birlikte oynayabilir miyiz?", "Evet: Parti modunda telefon sofrada dolaşır, Çevrimiçi'de 8 kişiye kadar herkes kendi telefonundan bağlantıyla katılır."],
+        ["Ücretsiz mi?", "Evet, her telefon, tablet ve bilgisayarda tarayıcıda ücretsiz; hesap ve indirme yok."],
+      ],
+    },
+    "xmasquiz-riddles": {
+      intro:
+        "Cevaplı kış ve yılbaşı bilmeceleri: ağaçtan çoraba, kardan adamdan bacaya ve advent takvimine, yılbaşında gördüğün şeyler üzerine 25 'Ben neyim?' bilmecesi. Dört cevaptan birini seç; çocuklar ve büyükler için.",
+      howTo: [
+        "Süre bitmeden dört cevaptan birine dokun: doğru cevap 100 puan, hıza göre 100 puana kadar ek.",
+        "Her sorudan sonra doğru cevabı, çoğu zaman ilginç bir bilgiyle görürsün.",
+        "Tek başına oyna, Parti modunda telefonu dolaştır ya da 8 kişiye kadar Çevrimiçi oyna.",
+      ],
+      tips: [
+        "Dokunmadan önce dört cevabı da oku.",
+        "Sesli düşün: hatırlamaya yardım eder.",
+        "Karışık mı istersin? Ana Yılbaşı Bilgi Yarışması sayfasında tüm paketler var.",
+      ],
+      faq: [
+        ["Çocuklar için kış bilmeceleri neler?", "'Burnum havuç, gözlerim kömür; güneş çıkınca kaybolurum' (kardan adam) en sevilenlerden. Burada dört cevaplı 25 bilmece var."],
+        ["Birlikte oynayabilir miyiz?", "Evet: Parti modunda telefon sofrada dolaşır, Çevrimiçi'de 8 kişiye kadar herkes kendi telefonundan bağlantıyla katılır."],
+        ["Ücretsiz mi?", "Evet, her telefon, tablet ve bilgisayarda tarayıcıda ücretsiz; hesap ve indirme yok."],
+      ],
+    },
+    "xmasquiz-emoji": {
+      intro:
+        "Yılbaşı emoji yarışması: üç dört emojiden Noel filmini ya da şarkısını tahmin et; ev, çocuk ve uçak Evde Tek Başına gibi. Dört cevaplı 15 bulmaca; tek başına, telefonu dolaştırarak ya da 8 kişiye kadar çevrimiçi.",
+      howTo: [
+        "Süre bitmeden dört cevaptan birine dokun: doğru cevap 100 puan, hıza göre 100 puana kadar ek.",
+        "Her sorudan sonra doğru cevabı, çoğu zaman ilginç bir bilgiyle görürsün.",
+        "Tek başına oyna, Parti modunda telefonu dolaştır ya da 8 kişiye kadar Çevrimiçi oyna.",
+      ],
+      tips: [
+        "Dokunmadan önce dört cevabı da oku.",
+        "Sesli düşün: hatırlamaya yardım eder.",
+        "Karışık mı istersin? Ana Yılbaşı Bilgi Yarışması sayfasında tüm paketler var.",
+      ],
+      faq: [
+        ["Emoji yarışması nedir?", "Birkaç emoji görür ve hangi Noel filmi ya da şarkısı olduğunu tahmin edersin. 🔔🔔🛷 Jingle Bells'tir; 🏠👦🧳✈️ Evde Tek Başına'dır."],
+        ["Birlikte oynayabilir miyiz?", "Evet: Parti modunda telefon sofrada dolaşır, Çevrimiçi'de 8 kişiye kadar herkes kendi telefonundan bağlantıyla katılır."],
+        ["Ücretsiz mi?", "Evet, her telefon, tablet ve bilgisayarda tarayıcıda ücretsiz; hesap ve indirme yok."],
+      ],
+    },
     "solitaire-turn-3": {
       intro:
         "Solitaire 3 kart, desteden aynı anda üç kartın açıldığı ve yalnızca en üsttekinin oynanabildiği klasik Klondike'tır. Geleneksel oynanış budur ve tek kartlı sürüme göre gerçek bir adım yukarıdır. Bu sayfadaki her el bir çözücüyle kontrol edildi, yani başladığın her oyun kazanılabilir.",
@@ -552,6 +856,82 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   fr: {
+    "wordsearch-christmas": {
+      intro:
+        "Des mots mêlés de Noël gratuits en ligne : trouvez des mots de Noël comme traîneau, renne, bûche, guirlande et réveillon cachés à l'horizontale, à la verticale et en diagonale. Quatre listes (Noël, hiver, repas de Noël et atelier du Père Noël), trois tailles de Facile à Difficile et une nouvelle grille à chaque partie, sans rien imprimer.",
+      howTo: [
+        "Choisissez Facile, Moyen ou Difficile. Chaque grille cache 8 à 14 mots d'un thème de Noël.",
+        "Glissez sur un mot, ou touchez sa première et sa dernière lettre. Les mots vont à l'horizontale, à la verticale, en diagonale et, en Difficile, à l'envers.",
+        "Trouvez tous les mots de la liste. Plus vous êtes rapide, plus la série dure et plus vous marquez.",
+      ],
+      tips: [
+        "Cherchez d'abord les lettres rares : le Q de PAQUET ou le double S de CHAUSSETTE ressortent.",
+        "Les mots longs comme GUIRLANDE se repèrent mieux au début.",
+        "Bloqué ? Un indice allume la première lettre d'un mot manquant.",
+      ],
+      faq: [
+        ["Existe-t-il des mots mêlés de Noël à imprimer ?", "Ceux-ci se jouent à l'écran et une nouvelle grille est créée à chaque fois, donc on n'en manque jamais. Gratuit sur téléphone, tablette et ordinateur."],
+        ["Est-ce adapté aux enfants ?", "Facile utilise des mots courts sur une petite grille, parfait pour les enfants ; Difficile est un vrai défi pour les adultes."],
+        ["Quels mots de Noël y trouve-t-on ?", "Noël (sapin, étoile, lutin), l'hiver (neige, écharpe, luge), le repas de Noël (bûche, dinde, papillote) et l'atelier du Père Noël."],
+      ],
+    },
+    "xmasquiz-movies": {
+      intro:
+        "Quiz films de Noël avec réponses : 24 questions sur les films de Noël que tout le monde regarde, de Maman, j'ai raté l'avion et Elfe au Pôle Express, Klaus ou Piège de cristal. Quatre réponses, un chrono pour les bonus, mode Soirée en famille ou en ligne jusqu'à 8.",
+      howTo: [
+        "Touchez l'une des quatre réponses avant la fin du chrono : 100 points par bonne réponse, plus jusqu'à 100 pour la vitesse.",
+        "Après chaque question, la bonne réponse s'affiche, souvent avec une anecdote.",
+        "Jouez en solo, à tour de rôle sur un téléphone en mode Soirée, ou En ligne jusqu'à 8 en même temps.",
+      ],
+      tips: [
+        "Lisez les quatre réponses avant de toucher.",
+        "Dites-le à voix haute : ça aide la mémoire.",
+        "Envie de tout ? La page principale du Quiz de Noël a tous les thèmes.",
+      ],
+      faq: [
+        ["Quelles sont de bonnes questions sur les films de Noël ?", "Où s'envole la famille de Kevin dans Maman, j'ai raté l'avion (Paris), qui joue Buddy dans Elfe (Will Ferrell), le métier de Jesper dans Klaus (facteur) : elles sont toutes ici, avec 21 autres."],
+        ["Peut-on jouer ensemble ?", "Oui : le mode Soirée fait passer un téléphone autour de la table, et En ligne jusqu'à 8 personnes jouent depuis leur téléphone avec un lien."],
+        ["Est-ce gratuit ?", "Oui, gratuit dans le navigateur de tout téléphone, tablette ou ordinateur, sans compte ni téléchargement."],
+      ],
+    },
+    "xmasquiz-riddles": {
+      intro:
+        "Devinettes de Noël avec réponses : 25 devinettes « Qui suis-je ? » sur ce qu'on voit à Noël, du sapin et de la chaussette au bonhomme de neige, à la cheminée et au calendrier de l'Avent. Quatre réponses au choix, pour petits et grands.",
+      howTo: [
+        "Touchez l'une des quatre réponses avant la fin du chrono : 100 points par bonne réponse, plus jusqu'à 100 pour la vitesse.",
+        "Après chaque question, la bonne réponse s'affiche, souvent avec une anecdote.",
+        "Jouez en solo, à tour de rôle sur un téléphone en mode Soirée, ou En ligne jusqu'à 8 en même temps.",
+      ],
+      tips: [
+        "Lisez les quatre réponses avant de toucher.",
+        "Dites-le à voix haute : ça aide la mémoire.",
+        "Envie de tout ? La page principale du Quiz de Noël a tous les thèmes.",
+      ],
+      faq: [
+        ["Quelles devinettes de Noël pour les enfants ?", "« J'ai une carotte pour nez, du charbon pour yeux, et je disparais quand le soleil revient » (un bonhomme de neige) est une favorite. Il y en a 25 ici, à quatre réponses."],
+        ["Peut-on jouer ensemble ?", "Oui : le mode Soirée fait passer un téléphone autour de la table, et En ligne jusqu'à 8 personnes jouent depuis leur téléphone avec un lien."],
+        ["Est-ce gratuit ?", "Oui, gratuit dans le navigateur de tout téléphone, tablette ou ordinateur, sans compte ni téléchargement."],
+      ],
+    },
+    "xmasquiz-emoji": {
+      intro:
+        "Un quiz emoji de Noël : devinez le film ou la chanson de Noël à partir de trois ou quatre emojis, comme une maison, un garçon et un avion pour Maman, j'ai raté l'avion. 15 énigmes à quatre réponses, en solo, à plusieurs sur un téléphone ou en ligne jusqu'à 8.",
+      howTo: [
+        "Touchez l'une des quatre réponses avant la fin du chrono : 100 points par bonne réponse, plus jusqu'à 100 pour la vitesse.",
+        "Après chaque question, la bonne réponse s'affiche, souvent avec une anecdote.",
+        "Jouez en solo, à tour de rôle sur un téléphone en mode Soirée, ou En ligne jusqu'à 8 en même temps.",
+      ],
+      tips: [
+        "Lisez les quatre réponses avant de toucher.",
+        "Dites-le à voix haute : ça aide la mémoire.",
+        "Envie de tout ? La page principale du Quiz de Noël a tous les thèmes.",
+      ],
+      faq: [
+        ["Qu'est-ce qu'un quiz emoji de Noël ?", "On voit quelques emojis et on devine le film ou la chanson de Noël. 🔔🔔🛷, c'est Jingle Bells ; 🏠👦🧳✈️, c'est Maman, j'ai raté l'avion."],
+        ["Peut-on jouer ensemble ?", "Oui : le mode Soirée fait passer un téléphone autour de la table, et En ligne jusqu'à 8 personnes jouent depuis leur téléphone avec un lien."],
+        ["Est-ce gratuit ?", "Oui, gratuit dans le navigateur de tout téléphone, tablette ou ordinateur, sans compte ni téléchargement."],
+      ],
+    },
     "solitaire-turn-3": {
       intro:
         "Le solitaire 3 cartes, c'est le Klondike classique où la pioche retourne trois cartes à la fois et où seule celle du dessus se joue. C'est la façon traditionnelle de jouer, et un vrai cran au-dessus du tirage par une. Chaque donne de cette page a été vérifiée par un solveur : toutes les parties sont gagnables.",
@@ -688,6 +1068,82 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   de: {
+    "wordsearch-christmas": {
+      intro:
+        "Ein kostenloses Weihnachts-Suchsel zum Spielen online: Finde Weihnachtswörter wie Christkind, Schlitten, Lametta, Lebkuchen und Stollen waagerecht, senkrecht und diagonal. Vier Wortlisten (Weihnachten, Winter, Weihnachtsessen und Wichtelwerkstatt), drei Größen von Leicht bis Schwer und in jedem Spiel ein neues Gitter, ganz ohne Ausdrucken.",
+      howTo: [
+        "Wähle Leicht, Mittel oder Schwer. Jedes Gitter versteckt 8 bis 14 Wörter eines Weihnachtsthemas.",
+        "Fahr über ein Wort oder tippe auf seinen ersten und letzten Buchstaben. Die Wörter laufen waagerecht, senkrecht, diagonal und auf Schwer auch rückwärts.",
+        "Finde alle Wörter der Liste. Je schneller, desto länger die Serie und desto mehr Punkte.",
+      ],
+      tips: [
+        "Such zuerst seltene Buchstaben: das Ü in GLÜHWEIN oder das Z in ZIMTSTERN fallen auf.",
+        "Lange Wörter wie CHRISTKIND sieht man am Anfang am leichtesten.",
+        "Festgefahren? Ein Tipp lässt den ersten Buchstaben eines fehlenden Wortes leuchten.",
+      ],
+      faq: [
+        ["Gibt es ein Weihnachts-Suchsel zum Ausdrucken?", "Dieses wird am Bildschirm gespielt und erzeugt jedes Mal ein neues Gitter, es geht also nie aus. Kostenlos auf Handy, Tablet und Computer."],
+        ["Ist es für Kinder geeignet?", "Leicht nutzt kurze Wörter auf einem kleinen Gitter, ideal für Kinder; Schwer ist eine echte Herausforderung für Erwachsene."],
+        ["Welche Wörter sind dabei?", "Weihnachten (Engel, Krippe, Stern), Winter (Schnee, Schal, Rodeln), Weihnachtsessen (Stollen, Lebkuchen, Gans) und die Wichtelwerkstatt."],
+      ],
+    },
+    "xmasquiz-movies": {
+      intro:
+        "Weihnachtsfilme-Quiz mit Antworten: 24 Fragen zu den Weihnachtsfilmen, die alle kennen, von Kevin – Allein zu Haus und Buddy über den Polarexpress bis Klaus und Stirb langsam. Vier Antworten, eine Uhr für Bonuspunkte, Party-Modus oder online mit bis zu 8.",
+      howTo: [
+        "Tippe vor Ablauf der Zeit auf eine der vier Antworten: Richtig gibt 100 Punkte, plus bis zu 100 fürs Tempo.",
+        "Nach jeder Frage siehst du die richtige Antwort, oft mit einem Fakt.",
+        "Spiel allein, reihum an einem Handy im Party-Modus oder Online mit bis zu 8 Leuten gleichzeitig.",
+      ],
+      tips: [
+        "Lies alle vier Antworten, bevor du tippst.",
+        "Sag es laut: Das hilft dem Gedächtnis.",
+        "Lust auf alles? Die Hauptseite des Weihnachtsquiz hat alle Pakete.",
+      ],
+      faq: [
+        ["Welche Fragen eignen sich für ein Weihnachtsfilme-Quiz?", "Wohin Kevins Familie fliegt (Paris), wer Buddy spielt (Will Ferrell) und welchen Beruf Jesper in Klaus hat (Postbote): Alles ist hier dabei, mit 21 weiteren Fragen."],
+        ["Können wir zusammen spielen?", "Ja: Im Party-Modus geht ein Handy reihum, und Online spielen bis zu 8 Leute mit einem Link vom eigenen Handy."],
+        ["Ist es kostenlos?", "Ja, kostenlos im Browser auf jedem Handy, Tablet oder Computer, ohne Konto und ohne Download."],
+      ],
+    },
+    "xmasquiz-riddles": {
+      intro:
+        "Weihnachtsrätsel mit Lösungen: 25 „Was bin ich?“-Rätsel über Dinge, die man an Weihnachten sieht, vom Tannenbaum und Strumpf bis zum Schneemann, Schornstein und Adventskalender. Je vier Antworten zur Auswahl, für Kinder und Erwachsene.",
+      howTo: [
+        "Tippe vor Ablauf der Zeit auf eine der vier Antworten: Richtig gibt 100 Punkte, plus bis zu 100 fürs Tempo.",
+        "Nach jeder Frage siehst du die richtige Antwort, oft mit einem Fakt.",
+        "Spiel allein, reihum an einem Handy im Party-Modus oder Online mit bis zu 8 Leuten gleichzeitig.",
+      ],
+      tips: [
+        "Lies alle vier Antworten, bevor du tippst.",
+        "Sag es laut: Das hilft dem Gedächtnis.",
+        "Lust auf alles? Die Hauptseite des Weihnachtsquiz hat alle Pakete.",
+      ],
+      faq: [
+        ["Welche Weihnachtsrätsel gibt es für Kinder?", "„Ich habe eine Karottennase und Kohleaugen und verschwinde, wenn die Sonne kommt“ (ein Schneemann) ist ein Liebling. Hier gibt es 25, je mit vier Antworten."],
+        ["Können wir zusammen spielen?", "Ja: Im Party-Modus geht ein Handy reihum, und Online spielen bis zu 8 Leute mit einem Link vom eigenen Handy."],
+        ["Ist es kostenlos?", "Ja, kostenlos im Browser auf jedem Handy, Tablet oder Computer, ohne Konto und ohne Download."],
+      ],
+    },
+    "xmasquiz-emoji": {
+      intro:
+        "Ein Weihnachts-Emoji-Quiz: Errate den Weihnachtsfilm oder das Lied aus drei oder vier Emojis, etwa Haus, Junge und Flugzeug für Kevin – Allein zu Haus. 15 Rätsel mit vier Antworten, allein, reihum am Handy oder online mit bis zu 8.",
+      howTo: [
+        "Tippe vor Ablauf der Zeit auf eine der vier Antworten: Richtig gibt 100 Punkte, plus bis zu 100 fürs Tempo.",
+        "Nach jeder Frage siehst du die richtige Antwort, oft mit einem Fakt.",
+        "Spiel allein, reihum an einem Handy im Party-Modus oder Online mit bis zu 8 Leuten gleichzeitig.",
+      ],
+      tips: [
+        "Lies alle vier Antworten, bevor du tippst.",
+        "Sag es laut: Das hilft dem Gedächtnis.",
+        "Lust auf alles? Die Hauptseite des Weihnachtsquiz hat alle Pakete.",
+      ],
+      faq: [
+        ["Was ist ein Weihnachts-Emoji-Quiz?", "Du siehst ein paar Emojis und errätst den Weihnachtsfilm oder das Lied dahinter. 🔔🔔🛷 ist Jingle Bells; 🏠👦🧳✈️ ist Kevin – Allein zu Haus."],
+        ["Können wir zusammen spielen?", "Ja: Im Party-Modus geht ein Handy reihum, und Online spielen bis zu 8 Leute mit einem Link vom eigenen Handy."],
+        ["Ist es kostenlos?", "Ja, kostenlos im Browser auf jedem Handy, Tablet oder Computer, ohne Konto und ohne Download."],
+      ],
+    },
     "solitaire-turn-3": {
       intro:
         "Solitär mit 3 Karten ist klassisches Klondike, bei dem der Stapel drei Karten auf einmal aufdeckt und nur die oberste gespielt werden darf. So wird traditionell gespielt, und es ist ein echter Schritt über die Variante mit einer Karte. Jedes Spiel auf dieser Seite hat ein Löser geprüft: Jedes Spiel, das du startest, ist lösbar.",
@@ -824,6 +1280,82 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   it: {
+    "wordsearch-christmas": {
+      intro:
+        "Un cerca parole di Natale gratis da giocare online: trova parole natalizie come presepe, renna, panettone, zampogna e befana in orizzontale, verticale e diagonale. Quattro liste (Natale, inverno, cenone di Natale e laboratorio dei giocattoli), tre misure da Facile a Difficile e una griglia nuova a ogni partita, senza stampare.",
+      howTo: [
+        "Scegli Facile, Medio o Difficile. Ogni griglia nasconde da 8 a 14 parole di un tema natalizio.",
+        "Scorri su una parola o tocca la prima e l'ultima lettera. Le parole vanno in orizzontale, verticale, diagonale e, in Difficile, al contrario.",
+        "Trova tutte le parole dell'elenco. Più sei veloce, più dura la serie e più punti fai.",
+      ],
+      tips: [
+        "Cerca prima le lettere rare: la Z di ZAMPOGNA o la doppia C di GHIACCIO saltano all'occhio.",
+        "Le parole lunghe come LENTICCHIE si vedono meglio all'inizio.",
+        "Bloccato? Un aiuto illumina la prima lettera di una parola mancante.",
+      ],
+      faq: [
+        ["C'è un cerca parole di Natale da stampare?", "Questo si gioca sullo schermo e crea una griglia nuova ogni volta, quindi non finisce mai. Gratis su telefono, tablet e computer."],
+        ["Va bene per i bambini?", "Facile usa parole corte su una griglia piccola, ideale per i più piccoli; Difficile è una vera sfida per gli adulti."],
+        ["Quali parole di Natale ci sono?", "Natale (presepe, stella, befana), inverno (neve, sciarpa, slittino), cenone (panettone, cotechino, lenticchie) e il laboratorio dei giocattoli."],
+      ],
+    },
+    "xmasquiz-movies": {
+      intro:
+        "Quiz sui film di Natale con risposte: 24 domande sui film di Natale che guardano tutti, da Mamma, ho perso l'aereo ed Elf a Polar Express, Klaus e Trappola di cristallo. Quattro risposte, un timer per i bonus, modalità Festa o online fino a 8.",
+      howTo: [
+        "Tocca una delle quattro risposte prima che scada il tempo: la risposta giusta vale 100 punti, più fino a 100 per la velocità.",
+        "Dopo ogni domanda vedi la risposta giusta, spesso con una curiosità.",
+        "Gioca da solo, a turno su un telefono in modalità Festa, oppure Online fino a 8 persone insieme.",
+      ],
+      tips: [
+        "Leggi tutte e quattro le risposte prima di toccare.",
+        "Dillo ad alta voce: aiuta la memoria.",
+        "Vuoi un po' di tutto? La pagina principale del Quiz di Natale ha tutti i temi.",
+      ],
+      faq: [
+        ["Quali sono belle domande sui film di Natale?", "Dove vola la famiglia di Kevin in Mamma, ho perso l'aereo (Parigi), chi interpreta Buddy in Elf (Will Ferrell) e che lavoro fa Jesper in Klaus (il postino): sono tutte qui, con altre 21."],
+        ["Possiamo giocare insieme?", "Sì: la modalità Festa fa girare un telefono intorno al tavolo, e Online fino a 8 persone giocano dal proprio telefono con un link."],
+        ["È gratis?", "Sì, gratis nel browser di qualsiasi telefono, tablet o computer, senza account né download."],
+      ],
+    },
+    "xmasquiz-riddles": {
+      intro:
+        "Indovinelli di Natale con risposte: 25 indovinelli «Chi sono?» sulle cose che si vedono a Natale, dall'albero e la calza al pupazzo di neve, il camino e il calendario dell'Avvento. Quattro risposte tra cui scegliere, per grandi e piccoli.",
+      howTo: [
+        "Tocca una delle quattro risposte prima che scada il tempo: la risposta giusta vale 100 punti, più fino a 100 per la velocità.",
+        "Dopo ogni domanda vedi la risposta giusta, spesso con una curiosità.",
+        "Gioca da solo, a turno su un telefono in modalità Festa, oppure Online fino a 8 persone insieme.",
+      ],
+      tips: [
+        "Leggi tutte e quattro le risposte prima di toccare.",
+        "Dillo ad alta voce: aiuta la memoria.",
+        "Vuoi un po' di tutto? La pagina principale del Quiz di Natale ha tutti i temi.",
+      ],
+      faq: [
+        ["Quali indovinelli di Natale per bambini?", "«Ho una carota per naso e il carbone per occhi, e sparisco quando esce il sole» (un pupazzo di neve) è uno dei preferiti. Qui ce ne sono 25, con quattro risposte."],
+        ["Possiamo giocare insieme?", "Sì: la modalità Festa fa girare un telefono intorno al tavolo, e Online fino a 8 persone giocano dal proprio telefono con un link."],
+        ["È gratis?", "Sì, gratis nel browser di qualsiasi telefono, tablet o computer, senza account né download."],
+      ],
+    },
+    "xmasquiz-emoji": {
+      intro:
+        "Un quiz con le emoji di Natale: indovina il film o la canzone di Natale da tre o quattro emoji, come una casa, un bambino e un aereo per Mamma, ho perso l'aereo. 15 enigmi con quattro risposte, da solo, passandovi il telefono o online fino a 8.",
+      howTo: [
+        "Tocca una delle quattro risposte prima che scada il tempo: la risposta giusta vale 100 punti, più fino a 100 per la velocità.",
+        "Dopo ogni domanda vedi la risposta giusta, spesso con una curiosità.",
+        "Gioca da solo, a turno su un telefono in modalità Festa, oppure Online fino a 8 persone insieme.",
+      ],
+      tips: [
+        "Leggi tutte e quattro le risposte prima di toccare.",
+        "Dillo ad alta voce: aiuta la memoria.",
+        "Vuoi un po' di tutto? La pagina principale del Quiz di Natale ha tutti i temi.",
+      ],
+      faq: [
+        ["Cos'è un quiz con le emoji di Natale?", "Vedi alcune emoji e indovini il film o la canzone di Natale. 🔔🔔🛷 è Jingle Bells; 🏠👦🧳✈️ è Mamma, ho perso l'aereo."],
+        ["Possiamo giocare insieme?", "Sì: la modalità Festa fa girare un telefono intorno al tavolo, e Online fino a 8 persone giocano dal proprio telefono con un link."],
+        ["È gratis?", "Sì, gratis nel browser di qualsiasi telefono, tablet o computer, senza account né download."],
+      ],
+    },
     "solitaire-turn-3": {
       intro:
         "Il Solitario Klondike a 3 carte è il Solitario classico in cui il mazzo si gira tre carte alla volta e si può giocare solo quella in cima. È il modo tradizionale di giocare e un bel salto rispetto alla versione a 1 carta. Ogni distribuzione è stata controllata da un risolutore, quindi ogni partita che avvii si può vincere.",
@@ -960,6 +1492,82 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   pl: {
+    "wordsearch-christmas": {
+      intro:
+        "Darmowa wykreślanka świąteczna online: znajdź świąteczne słowa, takie jak choinka, opłatek, renifer, pierogi i kolęda, ukryte poziomo, pionowo i po skosie. Cztery listy (Boże Narodzenie, zima, wigilijny stół i pracownia Mikołaja), trzy rozmiary od łatwej do trudnej i nowa plansza w każdej grze, bez drukowania.",
+      howTo: [
+        "Wybierz poziom łatwy, średni albo trudny. Każda plansza ukrywa od 8 do 14 słów z jednego tematu.",
+        "Przesuń palcem po słowie albo dotknij pierwszej i ostatniej litery. Słowa biegną poziomo, pionowo, po skosie, a na trudnym także od tyłu.",
+        "Znajdź wszystkie słowa z listy. Im szybciej, tym dłuższa seria i więcej punktów.",
+      ],
+      tips: [
+        "Najpierw szukaj rzadkich liter: Ł w BAŁWAN czy Ś w ŚLEDŹ od razu rzucają się w oczy.",
+        "Długie słowa, jak MANDARYNKA, najłatwiej dostrzec na początku.",
+        "Utknąłeś? Podpowiedź podświetli pierwszą literę brakującego słowa.",
+      ],
+      faq: [
+        ["Czy jest wykreślanka świąteczna do druku?", "Ta działa na ekranie i za każdym razem tworzy nową planszę, więc nigdy się nie kończy. Za darmo na telefonie, tablecie i komputerze."],
+        ["Czy nadaje się dla dzieci?", "Poziom łatwy ma krótkie słowa na małej planszy, idealne dla dzieci; trudny to prawdziwe wyzwanie dla dorosłych."],
+        ["Jakie świąteczne słowa w niej są?", "Boże Narodzenie (choinka, opłatek, szopka), zima (śnieg, sanki, łyżwy), wigilijny stół (barszcz, pierogi, karp) i pracownia Mikołaja."],
+      ],
+    },
+    "xmasquiz-movies": {
+      intro:
+        "Quiz o filmach świątecznych z odpowiedziami: 24 pytania o świąteczne filmy, które oglądają wszyscy, od Kevina samego w domu i Elfa po Ekspres polarny, Klausa i Szklaną pułapkę. Cztery odpowiedzi, zegar z punktami bonusowymi, tryb Impreza albo online do 8 osób.",
+      howTo: [
+        "Dotknij jednej z czterech odpowiedzi, zanim skończy się czas: dobra odpowiedź to 100 punktów i do 100 więcej za szybkość.",
+        "Po każdym pytaniu widzisz dobrą odpowiedź, często z ciekawostką.",
+        "Graj solo, po kolei na jednym telefonie w trybie Impreza albo Online do 8 osób naraz.",
+      ],
+      tips: [
+        "Przeczytaj wszystkie cztery odpowiedzi, zanim dotkniesz.",
+        "Mów na głos: to pomaga przypomnieć sobie.",
+        "Chcesz wszystkiego po trochu? Główna strona quizu świątecznego ma wszystkie zestawy.",
+      ],
+      faq: [
+        ["Jakie są dobre pytania o filmy świąteczne?", "Dokąd leci rodzina Kevina (do Paryża), kto gra Buddy'ego w filmie Elf (Will Ferrell) i kim z zawodu jest Jesper w Klausie (listonoszem): wszystko jest tutaj, razem z 21 innymi pytaniami."],
+        ["Czy możemy grać razem?", "Tak: w trybie Impreza telefon krąży przy stole, a Online gra do 8 osób na własnych telefonach przez link."],
+        ["Czy to jest darmowe?", "Tak, za darmo w przeglądarce na każdym telefonie, tablecie i komputerze, bez konta i pobierania."],
+      ],
+    },
+    "xmasquiz-riddles": {
+      intro:
+        "Zagadki świąteczne z odpowiedziami: 25 zagadek „Kim jestem?” o rzeczach, które widać w święta, od choinki i skarpety po bałwana, komin i kalendarz adwentowy. Cztery odpowiedzi do wyboru, dla dzieci i dorosłych.",
+      howTo: [
+        "Dotknij jednej z czterech odpowiedzi, zanim skończy się czas: dobra odpowiedź to 100 punktów i do 100 więcej za szybkość.",
+        "Po każdym pytaniu widzisz dobrą odpowiedź, często z ciekawostką.",
+        "Graj solo, po kolei na jednym telefonie w trybie Impreza albo Online do 8 osób naraz.",
+      ],
+      tips: [
+        "Przeczytaj wszystkie cztery odpowiedzi, zanim dotkniesz.",
+        "Mów na głos: to pomaga przypomnieć sobie.",
+        "Chcesz wszystkiego po trochu? Główna strona quizu świątecznego ma wszystkie zestawy.",
+      ],
+      faq: [
+        ["Jakie zagadki świąteczne dla dzieci?", "„Mam nos z marchewki i oczy z węgla, a znikam, gdy wyjdzie słońce” (bałwan) to jedna z ulubionych. Tu jest ich 25, każda z czterema odpowiedziami."],
+        ["Czy możemy grać razem?", "Tak: w trybie Impreza telefon krąży przy stole, a Online gra do 8 osób na własnych telefonach przez link."],
+        ["Czy to jest darmowe?", "Tak, za darmo w przeglądarce na każdym telefonie, tablecie i komputerze, bez konta i pobierania."],
+      ],
+    },
+    "xmasquiz-emoji": {
+      intro:
+        "Świąteczny quiz emoji: zgadnij świąteczny film lub piosenkę z trzech, czterech emoji, np. dom, chłopiec i samolot to Kevin sam w domu. 15 zagadek z czterema odpowiedziami, solo, z jednym telefonem albo online do 8 osób.",
+      howTo: [
+        "Dotknij jednej z czterech odpowiedzi, zanim skończy się czas: dobra odpowiedź to 100 punktów i do 100 więcej za szybkość.",
+        "Po każdym pytaniu widzisz dobrą odpowiedź, często z ciekawostką.",
+        "Graj solo, po kolei na jednym telefonie w trybie Impreza albo Online do 8 osób naraz.",
+      ],
+      tips: [
+        "Przeczytaj wszystkie cztery odpowiedzi, zanim dotkniesz.",
+        "Mów na głos: to pomaga przypomnieć sobie.",
+        "Chcesz wszystkiego po trochu? Główna strona quizu świątecznego ma wszystkie zestawy.",
+      ],
+      faq: [
+        ["Czym jest świąteczny quiz emoji?", "Widzisz kilka emoji i zgadujesz, jaki to świąteczny film lub piosenka. 🔔🔔🛷 to Jingle Bells; 🏠👦🧳✈️ to Kevin sam w domu."],
+        ["Czy możemy grać razem?", "Tak: w trybie Impreza telefon krąży przy stole, a Online gra do 8 osób na własnych telefonach przez link."],
+        ["Czy to jest darmowe?", "Tak, za darmo w przeglądarce na każdym telefonie, tablecie i komputerze, bez konta i pobierania."],
+      ],
+    },
     "solitaire-turn-3": {
       intro:
         "Pasjans Klondike z dobieraniem po trzy karty to klasyczny pasjans, w którym talia odkrywa trzy karty naraz, a zagrać można tylko wierzchnią. To tradycyjny sposób gry i spory skok trudności po wersji z jedną kartą. Każde rozdanie sprawdził solver, więc każdą grę da się wygrać.",

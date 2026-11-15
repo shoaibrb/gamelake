@@ -170,6 +170,40 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Rysujcie razem jeden obraz na dwóch telefonach, na żywo: pióro, marker, kredka, tęcza i stemple, płynnie na każdym telefonie, darmowy link. Bez rejestracji.",
     },
   },
+  xmasquiz: {
+    en: {
+      title: "Christmas Quiz: 130 Christmas Trivia Questions",
+      description: "Free Christmas quiz online: 130 Christmas trivia questions on traditions, movies, songs, riddles and emoji. Play solo, with family on one phone or online.",
+    },
+    es: {
+      title: "Quiz de Navidad: trivial navideño online gratis",
+      description: "Quiz de Navidad gratis: 130 preguntas de Navidad sobre tradiciones, películas, canciones, adivinanzas y emojis. Solo, en familia u online.",
+    },
+    pt: {
+      title: "Quiz de Natal: perguntas de Natal online grátis",
+      description: "Quiz de Natal grátis: 130 perguntas de Natal sobre tradições, filmes, músicas, charadas e emojis. Sozinho, em família num celular ou online.",
+    },
+    tr: {
+      title: "Yılbaşı Bilgi Yarışması: ücretsiz yılbaşı oyunu",
+      description: "Ücretsiz yılbaşı bilgi yarışması: gelenekler, filmler, şarkılar, bilmeceler ve emojilerle 130 soru. Tek başına, aileyle ya da çevrimiçi oyna.",
+    },
+    fr: {
+      title: "Quiz de Noël : 130 questions de Noël gratuites",
+      description: "Quiz de Noël gratuit en ligne : 130 questions sur les traditions, films, chansons, devinettes et emojis. En solo, en famille ou en ligne.",
+    },
+    de: {
+      title: "Weihnachtsquiz: 130 Fragen kostenlos online",
+      description: "Kostenloses Weihnachtsquiz mit 130 Fragen zu Bräuchen, Filmen, Liedern, Weihnachtsrätseln und Emojis. Allein, mit der Familie oder online.",
+    },
+    it: {
+      title: "Quiz di Natale: 130 domande di Natale gratis",
+      description: "Quiz di Natale gratis online: 130 domande su tradizioni, film, canzoni, indovinelli ed emoji. Da solo, in famiglia su un telefono o online.",
+    },
+    pl: {
+      title: "Quiz świąteczny: 130 pytań o święta za darmo",
+      description: "Darmowy quiz świąteczny online: 130 pytań o tradycje, filmy, piosenki, zagadki i emoji. Graj solo, z rodziną na jednym telefonie lub online.",
+    },
+  },
   hopsketch: {
     en: {
       title: "Hopsketch: Guess the Drawing Online with Friends",

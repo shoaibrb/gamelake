@@ -4165,6 +4165,43 @@ function thisorthatN() {
   return o;
 }
 
+
+/* ---------- Christmas Quiz: a red quiz card whose question mark wears a Santa hat, the right answer lit ---------- */
+function xmasquizN() {
+  let o = bgFill("#1E5A45", "#0A2A24", { light: "#FFE7A8", lo: 0.22, lx: 50, ly: 30, vig: 0.36 });
+  // falling snow
+  const r = rng(1225);
+  for (let i = 0; i < 46; i++) o += `<circle cx="${f(r() * 400)}" cy="${f(r() * 400)}" r="${f(1 + r() * 2.4)}" fill="#FFFFFF" opacity="${f(0.25 + r() * 0.5)}"/>`;
+  o += ssh(200, 356, 150, 14, 0.5, 10);
+  // the question card
+  const [cardFill] = [lg("#B8303F", "#6E1824")];
+  o += cardFill[0];
+  o += `<g transform="rotate(-7 200 150)">` +
+    `<rect x="70" y="58" width="260" height="176" rx="26" fill="#3E0F18" transform="translate(0 9)"/>` +
+    `<rect x="70" y="58" width="260" height="176" rx="26" fill="${cardFill[1]}"/>` +
+    `<rect x="96" y="78" width="70" height="11" rx="5.5" fill="#FFD36B"/>` +
+    `<rect x="96" y="212" width="208" height="9" rx="4.5" fill="#000" opacity=".25"/><rect x="96" y="212" width="128" height="9" rx="4.5" fill="#FFD36B"/>` +
+    `<path d="M176 136c0-20 12-32 28-32s28 11 28 28c0 22-24 22-24 44" fill="none" stroke="#5A1520" stroke-width="18" stroke-linecap="round" transform="translate(0 5)"/>` +
+    `<path d="M176 136c0-20 12-32 28-32s28 11 28 28c0 22-24 22-24 44" fill="none" stroke="#FFF8EA" stroke-width="18" stroke-linecap="round"/>` +
+    `<circle cx="208" cy="198" r="10" fill="#FFF8EA"/>` +
+    `<path d="M168 116 C172 84 200 66 226 72 C246 78 258 96 262 112 C270 104 278 100 286 102 L272 118 Z" fill="#C72F3E"/>` +
+    `<path d="M168 116 C172 84 200 66 226 72 C246 78 256 96 258 116 Z" fill="#E94B5A"/>` +
+    `<circle cx="288" cy="100" r="11" fill="#FFFFFF"/>` +
+    `<rect x="158" y="108" width="108" height="19" rx="9.5" fill="#FFFFFF"/>` +
+    `</g>`;
+  // the four answers
+  const ans = (y, x, w, on, L) =>
+    (on ? glowAt(x + w / 2, y + 18, 70, "#C8F53B", 0.35, 18) : "") +
+    slab(x, y, w, 36, 13, on ? "#C8F53B" : "#16343E", on ? "#7FA200" : "#0B1E25", 5) +
+    `<rect x="${x + 10}" y="${y + 8}" width="20" height="20" rx="6" fill="#0A1F2B"/>` + T(x + 20, y + 18, L, 13, on ? "#C8F53B" : "#C8F53B") +
+    `<rect x="${x + 42}" y="${y + 14}" width="${w - 90}" height="8" rx="4" fill="${on ? "#0A1F2B" : "#4E6E78"}" opacity="${on ? 0.55 : 1}"/>` +
+    (on ? `<path d="M${x + w - 34} ${y + 18} l7 7 l13 -14" fill="none" stroke="#0A1F2B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>` : "");
+  o += ans(258, 62, 132, false, "A") + ans(258, 206, 132, true, "B") + ans(304, 62, 132, false, "C") + ans(304, 206, 132, false, "D");
+  // holly sprig and sparkles
+  o += `<g transform="translate(330 64) rotate(18)"><path d="M0 0c-18-6-30 4-34 16 10-2 18 2 22 10 4-12 10-20 12-26z" fill="#2E8B57"/><path d="M0 0c18-6 30 4 34 16-10-2-18 2-22 10-4-12-10-20-12-26z" fill="#247548"/><circle cx="-4" cy="4" r="7" fill="#E23B4B"/><circle cx="6" cy="6" r="7" fill="#C72F3E"/></g>`;
+  o += sparkle(54, 70, 10, "#FFD36B") + sparkle(352, 214, 8, "#FFF6C8", 0.9) + sparkle(40, 236, 6, "#C8F53B", 0.8);
+  return o;
+}
 /* ---------- Draw Together: one heart painted in two strokes, rose and teal, blending where they meet ---------- */
 function drawtogetherN() {
   let o = bgFill("#4B3768", "#1C1430", { light: "#FFB8C9", lo: 0.32, lx: 50, ly: 36, vig: 0.34 });
@@ -4758,6 +4795,7 @@ const COVERS = {
   thisorthat: thisorthatN,
   drawtogether: drawtogetherN,
   hopsketch: hopsketchN,
+  xmasquiz: xmasquizN,
   rivercrossing,
   ...(window.COUPLE_COVERS || {}),
 };

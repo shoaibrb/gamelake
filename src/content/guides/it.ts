@@ -379,6 +379,29 @@ const it: GuideSet = {
         ["E se scegliamo spesso cose diverse?", "È un buon segno, non uno cattivo. Le scelte diverse sono la parte più interessante: ognuna è una piccola cosa che avete appena scoperto l’uno dell’altra."],
       ],
     },
+    xmasquiz: {
+      intro:
+        "Gioca gratis al Quiz di Natale: 130 domande di Natale in cinque temi (tradizioni di Natale, film di Natale, canzoni di Natale, indovinelli e un quiz con le emoji), con quattro risposte e un timer che dà punti bonus. Gioca da solo, passa il telefono intorno alla tavola in modalità Festa, fai le cinque domande del giorno ogni giorno o gioca online con fino a 8 amici che rispondono insieme. Ogni risposta ha una curiosità, senza registrazione né download.",
+      howTo: [
+        "Scegli un tema: quiz di Natale, film, canzoni, indovinelli, emoji o misto, e 10, 15 o 20 domande.",
+        "Leggi la domanda e tocca una delle quattro risposte prima che finisca la barra del tempo. La risposta giusta vale 100 punti, più fino a 100 per la velocità.",
+        "Dopo ogni domanda vedi la risposta giusta e una curiosità. Tocca Prossima domanda per continuare.",
+        "Modalità Festa: da 2 a 6 persone a turno su un telefono, ognuna con le sue domande. Online: tutti rispondono alla stessa domanda nello stesso momento, e le prime risposte giuste prendono punti extra.",
+      ],
+      tips: [
+        "Leggi tutte e quattro le risposte prima di toccare: quelle sbagliate spesso si somigliano.",
+        "Nel quiz con le emoji, leggile ad alta voce: di solito formano il titolo in ordine.",
+        "Gli indovinelli descrivono qualcosa che si vede a Natale: immagina il salotto la mattina del 25.",
+        "Bloccato? Insegnami mostra la risposta e la sua storia (il quiz del giorno lo fai da solo).",
+      ],
+      faq: [
+        ["Quali sono belle domande per un quiz di Natale?", "Un buon quiz di Natale mescola tradizioni (dove è nato l'albero di Natale: in Germania), film (dove vola la famiglia in Mamma, ho perso l'aereo: Parigi), canzoni e indovinelli. Qui ce ne sono 130 in cinque temi, ognuna con una curiosità."],
+        ["Come si gioca in famiglia?", "Scegli Festa, da 2 a 6 giocatori, e passatevi il telefono. Ognuno risponde alla sua domanda e vince chi fa più punti. Oppure giocate Online, ognuno dal suo telefono."],
+        ["Si può giocare online insieme?", "Sì. Scegli Online e Sfida un amico, manda il link: possono entrare fino a 8 persone. Tutti ricevono la stessa domanda insieme, ognuno nella sua lingua."],
+        ["C'è un nuovo quiz di Natale ogni giorno?", "Sì. Il quiz del giorno ha cinque nuove domande ogni giorno, uguali per tutti, così potete confrontare i punteggi."],
+        ["È gratis?", "Sì. È gratis nel browser su telefono, tablet e computer, senza account né download."],
+      ],
+    },
     hopsketch: {
       intro:
         "Gioca gratis a Hopsketch, un gioco di disegni da indovinare per 2-8 giocatori: a ogni turno una persona sceglie una parola e la disegna, e gli altri fanno a gara a scriverla. Le lettere che azzecchi al posto giusto riempiono le tue caselle, e chi scrive per primo la parola intera vince il turno. Online gli amici entrano con un link dal proprio telefono o computer; su un solo dispositivo ve lo passate. Timer, indizi a lettere e premi finali: un gioco da festa perfetto, senza registrazione né download.",

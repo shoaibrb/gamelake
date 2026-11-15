@@ -380,6 +380,29 @@ const en: GuideSet = {
         ["What if we pick different things a lot?", "That's a good sign, not a bad one. Different picks are the most interesting part: each one is a small thing you just learned about each other."],
       ],
     },
+    xmasquiz: {
+      intro:
+        "Play the Christmas Quiz free online: 130 Christmas trivia questions in five packs (Christmas trivia, Christmas movies, Christmas songs, riddles and an emoji quiz), with four answers each and a clock for bonus points. Play solo, pass one phone round the family table in Party mode, take the Daily five every day, or play online with up to 8 friends who all answer the same question at once. Every answer comes with a fun fact, and there's no sign-up or download.",
+      howTo: [
+        "Pick a pack: Christmas trivia, movies, songs, riddles, emoji or a mix, and choose 10, 15 or 20 questions.",
+        "Read the question and tap one of the four answers before the time bar runs out. Right answers score 100 points, plus up to 100 more for speed.",
+        "After each question you see the right answer and a fun fact. Tap Next question to go on.",
+        "Party mode: 2 to 6 people take turns on one phone, each with their own questions. Online: everyone answers the same question at the same time, and the first right answers get extra points.",
+      ],
+      tips: [
+        "Read all four answers before you tap: the wrong ones are often close.",
+        "On the emoji quiz, say the emojis out loud: they usually spell out the title in order.",
+        "Riddles describe something you can see at Christmas: picture the room on Christmas morning.",
+        "Stuck? Teach me shows the right answer and the story behind it (but the Daily is on your own).",
+      ],
+      faq: [
+        ["What are good Christmas trivia questions?", "Good Christmas trivia mixes traditions (where the Christmas tree began: Germany), films (where the family flies in Home Alone: Paris), songs and riddles. This quiz has 130 of them in five packs, each with a fun fact."],
+        ["How do you play the Christmas Quiz with family?", "Pick Party, choose 2 to 6 players and pass the phone round. Each person answers their own question while the others wait, and the highest score wins. Or play Online so everyone answers on their own phone."],
+        ["Can we play the Christmas quiz online together?", "Yes. Choose Online and Play a friend, send the link and up to 8 people join. Everyone gets the same question at once, in their own language."],
+        ["Is there a new Christmas quiz every day?", "Yes. The Daily has five new questions every day, the same for everyone, so you can compare scores."],
+        ["Is it free?", "Yes. It's free in the browser on phones, tablets and computers, with no account and no download."],
+      ],
+    },
     hopsketch: {
       intro:
         "Play Hopsketch, a free guess the drawing game for 2 to 8 players: each turn one person picks a word and draws it, and everyone else races to type it. Letters you get in the right place fill in your blanks, and the first to type the whole word wins the turn. Online, friends join with a link from their own phones or computers; on one device, you pass it round. A timer, letter hints and awards at the end make it a great party game, with no sign-up or download.",

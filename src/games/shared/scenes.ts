@@ -136,6 +136,11 @@ export const ART: Record<string, Prim[]> = {
   spark: [{ d: "M50 8L59 41L92 50L59 59L50 92L41 59L8 50L41 41Z", w: 1.4 }, { d: "M82 10L85 18L93 21L85 24L82 32L79 24L71 21L79 18Z", w: 1.2, o: 0.7 }],
   plane: [{ d: "M8 46L92 12L64 88L48 60Z", w: 1.5 }, { d: "M48 60L92 12", w: 1.3 }, { d: "M8 46L48 60", w: 1.3 }],
   thisor: [{ d: rr(10, 22, 36, 50, 8), w: 1.4 }, { d: rr(54, 30, 36, 50, 8), w: 1.4, o: 0.75 }, { d: "M50 52c-6-4-9-8-9-11 0-3 2-5 5-5 2 0 3 1 4 2 1-1 2-2 4-2 3 0 5 2 5 5 0 3-3 7-9 11z", w: 1.2 }],
+  // a snowflake (Christmas Quiz)
+  snow: [
+    { d: "M50 10V90M15.4 30L84.6 70M15.4 70L84.6 30", w: 1.6 },
+    { d: "M42 18L50 26L58 18M42 82L50 74L58 82M20 40L31 37L28 26M80 60L69 63L72 74M20 60L31 63L28 74M80 40L69 37L72 26", w: 1.3, o: 0.8 },
+  ],
   // a pencil and a guess bubble (Hopsketch)
   sketchq: [
     { d: "M18 84L66 36L76 46L28 94L14 98Z", w: 1.5 },
@@ -521,6 +526,14 @@ export const SCENES: Record<string, Scene> = {
     marks: [
       ["sketchq", 4, 94, 120, -10],
       ["sketchq", 96, 6, 100, 160],
+    ],
+  },
+  xmasquiz: {
+    c: ["#16352d", "#11282a", "#0c1f24"],
+    blobs: [[50, -8, 360, "rgba(233, 75, 75, 0.12)"], [90, 100, 280, "rgba(255, 211, 107, 0.07)"]],
+    marks: [
+      ["snow", 4, 6, 90, -10],
+      ["snow", 96, 94, 110, 20],
     ],
   },
   thisorthat: {

@@ -380,6 +380,29 @@ const pt: GuideSet = {
         ["E se a gente escolher coisas diferentes muitas vezes?", "É um bom sinal, não um ruim. Escolhas diferentes são a parte mais interessante: cada uma é uma coisinha que vocês acabaram de descobrir um do outro."],
       ],
     },
+    xmasquiz: {
+      intro:
+        "Jogue grátis o Quiz de Natal: 130 perguntas de Natal em cinco temas (perguntas de Natal, filmes de Natal, músicas de Natal, charadas e um quiz de emojis), com quatro respostas e um relógio que dá pontos extras. Jogue sozinho, passe o celular pela mesa no modo Festa, faça as cinco perguntas do Diário todo dia ou jogue online com até 8 amigos respondendo ao mesmo tempo. Cada resposta traz uma curiosidade, sem cadastro nem download.",
+      howTo: [
+        "Escolha um tema: perguntas de Natal, filmes, músicas, charadas, emojis ou mistura, e 10, 15 ou 20 perguntas.",
+        "Leia a pergunta e toque numa das quatro respostas antes que a barra de tempo acabe. Acertar vale 100 pontos e até mais 100 pela rapidez.",
+        "Depois de cada pergunta aparecem a resposta certa e uma curiosidade. Toque em Próxima pergunta para seguir.",
+        "Modo Festa: de 2 a 6 pessoas revezam num celular, cada uma com suas perguntas. Online: todos respondem à mesma pergunta ao mesmo tempo, e quem acerta primeiro ganha pontos extras.",
+      ],
+      tips: [
+        "Leia as quatro respostas antes de tocar: as erradas costumam ser parecidas.",
+        "No quiz de emojis, fale os emojis em voz alta: em geral formam o título em ordem.",
+        "As charadas descrevem algo que se vê no Natal: imagine a sala na manhã do dia 25.",
+        "Travou? Me ensina mostra a resposta e a história por trás (o Diário é só seu).",
+      ],
+      faq: [
+        ["Quais são boas perguntas de Natal para um quiz?", "Um bom quiz de Natal mistura tradições (onde nasceu a árvore de Natal: Alemanha), filmes (para onde voa a família em Esqueceram de Mim: Paris), músicas e charadas. Aqui são 130 em cinco temas, cada uma com uma curiosidade."],
+        ["Como jogar com a família?", "Escolha Festa, de 2 a 6 jogadores, e passem o celular. Cada um responde à sua pergunta e vence quem fizer mais pontos. Ou joguem Online, cada um no seu celular."],
+        ["Dá para jogar online juntos?", "Sim. Escolha Online e Jogar com um amigo, mande o link e até 8 pessoas entram. Todos recebem a mesma pergunta ao mesmo tempo, cada um no seu idioma."],
+        ["Tem quiz de Natal novo todo dia?", "Sim. O Diário traz cinco perguntas novas por dia, as mesmas para todos, para comparar pontos."],
+        ["É grátis?", "Sim. É grátis no navegador do celular, do tablet ou do computador, sem conta e sem download."],
+      ],
+    },
     hopsketch: {
       intro:
         "Jogue Hopsketch grátis, um jogo de adivinhar desenhos para 2 a 8 jogadores: a cada vez uma pessoa escolhe uma palavra e desenha, e os outros correm para digitá-la. As letras que você acerta no lugar certo preenchem seus espaços, e quem digitar primeiro a palavra inteira ganha a vez. Online, os amigos entram por um link do próprio celular ou computador; num aparelho só, vocês passam de mão em mão. Cronômetro, dicas de letras e prêmios no final: um ótimo jogo de festa, sem cadastro nem download.",

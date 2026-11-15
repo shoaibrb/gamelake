@@ -213,6 +213,16 @@ const QUICK: Record<string, Quick> = {
     it: ["Scegli uno strumento e un colore, poi disegna con il dito, il mouse o una penna.", "Online dipingete sulla stessa tela e vedete i tratti dell'altro dal vivo.", "Tocca Salva per tenere l'immagine sul tuo dispositivo."],
     pl: ["Wybierz narzędzie i kolor, a potem rysuj palcem, myszką albo rysikiem.", "Online malujecie na tym samym płótnie i widzicie swoje linie na żywo.", "Dotknij Zapisz, by zachować obraz na urządzeniu."],
   },
+  xmasquiz: {
+    en: ["Pick a pack and how many questions.", "Tap one of four answers before the time runs out: faster is worth more.", "Every answer comes with a fun Christmas fact."],
+    es: ["Elige un tema y cuántas preguntas.", "Toca una de las cuatro respuestas antes de que acabe el tiempo: más rápido, más puntos.", "Cada respuesta trae un dato curioso navideño."],
+    pt: ["Escolha um tema e quantas perguntas.", "Toque numa das quatro respostas antes que o tempo acabe: mais rápido vale mais.", "Cada resposta traz uma curiosidade de Natal."],
+    tr: ["Bir paket ve soru sayısı seç.", "Süre bitmeden dört cevaptan birine dokun: hızlı olan daha çok puan alır.", "Her cevapla birlikte ilginç bir bilgi gelir."],
+    fr: ["Choisissez un thème et le nombre de questions.", "Touchez l'une des quatre réponses avant la fin du chrono : plus vite, plus de points.", "Chaque réponse est suivie d'une anecdote de Noël."],
+    de: ["Wähle ein Paket und wie viele Fragen.", "Tippe vor Ablauf der Zeit auf eine von vier Antworten: Schneller gibt mehr Punkte.", "Zu jeder Antwort gibt es einen Weihnachtsfakt."],
+    it: ["Scegli un tema e quante domande.", "Tocca una delle quattro risposte prima che scada il tempo: più veloce, più punti.", "Ogni risposta ha una curiosità natalizia."],
+    pl: ["Wybierz zestaw i liczbę pytań.", "Dotknij jednej z czterech odpowiedzi, zanim skończy się czas: szybciej to więcej punktów.", "Każda odpowiedź ma świąteczną ciekawostkę."],
+  },
   thisorthat: {
     en: ["Pick the card you like more. Only you see it.", "Then guess which card your partner picked.", "See your matches, your surprises and what to ask each other."],
     es: ["Elige la carta que más te guste. Solo tú la ves.", "Luego adivina cuál eligió tu pareja.", "Mira tus coincidencias, tus sorpresas y qué preguntarse."],

@@ -169,6 +169,16 @@ export const TABLE_GAMES = {
   briscola: { kind: "turn", seats: { min: 2, max: 4 }, sizes: [2, 4], turnS: 30, partners: true },
   scopa: { kind: "turn", seats: { min: 2, max: 4 }, sizes: [2, 4], turnS: 30, partners: true },
   tressette: { kind: "turn", seats: { min: 2, max: 4 }, sizes: [2, 4], turnS: 30, partners: true },
+  // Christmas Quiz: 2–8 people answer the same question at once (texts in each player's own language)
+  xmasquiz: {
+    kind: "turn",
+    seats: { min: 2, max: 8 },
+    turnS: 25,
+    options: {
+      pack: { values: ["mix", "general", "movies", "songs", "riddles", "emoji"], default: "mix" },
+      rounds: { values: ["10", "15", "20"], default: "10" },
+    },
+  },
   // two people, invited by link; both answer at the same time, so the clock is relaxed
   thisorthat: {
     kind: "turn",

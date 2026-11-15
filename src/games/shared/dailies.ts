@@ -58,6 +58,7 @@ export const DAILY_BITS = [
   "wordquad",
   "flags",
   "mapquiz",
+  "xmasquiz",
 ] as const;
 
 /**

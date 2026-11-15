@@ -380,6 +380,29 @@ const tr: GuideSet = {
         ["Sık sık farklı şeyler seçersek ne olur?", "Bu kötü değil, iyi bir işaret. Farklı seçimler en ilginç kısımdır: her biri birbiriniz hakkında yeni öğrendiğiniz küçük bir şeydir."],
       ],
     },
+    xmasquiz: {
+      intro:
+        "Yılbaşı Bilgi Yarışması'nı ücretsiz oyna: beş pakette 130 soru (Noel ve yılbaşı gelenekleri, Noel filmleri, Noel şarkıları, kış bilmeceleri ve emoji yarışması), her soruda dört cevap ve ek puan veren bir saat. Tek başına oyna, Parti modunda telefonu sofrada dolaştır, her gün Günlük beş soruyu çöz ya da aynı anda cevaplayan 8 arkadaşınla çevrimiçi oyna. Her cevapla birlikte ilginç bir bilgi gelir; üyelik ve indirme yok.",
+      howTo: [
+        "Bir paket seç: Noel ve yılbaşı, filmler, şarkılar, bilmeceler, emoji ya da karışık; 10, 15 veya 20 soru.",
+        "Soruyu oku ve süre çubuğu bitmeden dört cevaptan birine dokun. Doğru cevap 100 puan, hıza göre 100 puana kadar ek puan.",
+        "Her sorudan sonra doğru cevabı ve ilginç bir bilgiyi görürsün. Devam etmek için Sonraki soru'ya dokun.",
+        "Parti modu: 2–6 kişi tek telefonda sırayla oynar, herkesin kendi soruları vardır. Çevrimiçi: herkes aynı soruyu aynı anda cevaplar, ilk doğru bilenler ek puan alır.",
+      ],
+      tips: [
+        "Dokunmadan önce dört cevabı da oku: yanlışlar çoğu zaman çok benzer.",
+        "Emoji yarışmasında emojileri sesli oku: genelde adı sırayla anlatırlar.",
+        "Bilmeceler yılbaşında gördüğün bir şeyi anlatır: yılbaşı sabahı salonu düşün.",
+        "Takıldın mı? Öğret düğmesi doğru cevabı ve hikâyesini gösterir (Günlük'te yoksun).",
+      ],
+      faq: [
+        ["Yılbaşı için iyi bilgi yarışması soruları neler?", "İyi bir yarışma gelenekleri (Noel ağacı nerede başladı: Almanya), filmleri (Evde Tek Başına'da aile nereye uçar: Paris), şarkıları ve bilmeceleri karıştırır. Burada beş pakette 130 soru var, her birinde ilginç bir bilgi."],
+        ["Aileyle nasıl oynanır?", "Parti'yi seç, 2–6 oyuncu belirle ve telefonu dolaştırın. Herkes kendi sorusunu cevaplar, en çok puanı alan kazanır. Ya da herkes kendi telefonundan Çevrimiçi oynasın."],
+        ["Birlikte çevrimiçi oynanabilir mi?", "Evet. Çevrimiçi ve Arkadaşınla oyna'yı seç, bağlantıyı gönder; 8 kişiye kadar katılabilir. Herkes aynı soruyu aynı anda, kendi dilinde görür."],
+        ["Her gün yeni soru var mı?", "Evet. Günlük her gün herkese aynı beş yeni soruyu sorar; puanları karşılaştırabilirsiniz."],
+        ["Ücretsiz mi?", "Evet. Telefon, tablet ve bilgisayarda tarayıcıda ücretsiz; hesap ve indirme gerekmez."],
+      ],
+    },
     hopsketch: {
       intro:
         "2 ila 8 oyunculu ücretsiz resim tahmin oyunu Hopsketch'i oyna: her turda biri bir kelime seçip çizer, diğerleri onu yazmak için yarışır. Doğru yerde bildiğin harfler boşluklarını doldurur, kelimenin tamamını ilk yazan turu kazanır. Çevrimiçi arkadaşlar kendi telefon ya da bilgisayarından bir bağlantıyla katılır; tek cihazda cihazı elden ele verirsiniz. Süre, harf ipuçları ve sonda ödüller; üyelik ve indirme gerektirmeyen harika bir parti oyunu.",

@@ -380,11 +380,34 @@ const es: GuideSet = {
         ["¿Y si elegimos cosas distintas muy a menudo?", "Es buena señal, no mala. Las elecciones distintas son lo más interesante: cada una es algo pequeño que acaban de descubrir el uno del otro."],
       ],
     },
+    xmasquiz: {
+      intro:
+        "Juega gratis al Quiz de Navidad: 130 preguntas de Navidad en cinco temas (trivial navideño, películas de Navidad, canciones de Navidad, adivinanzas y un quiz de emojis), con cuatro respuestas y un reloj que da puntos extra. Juega solo, pasa el móvil por la mesa en modo Fiesta, haz las cinco preguntas del Diario cada día o juega online con hasta 8 amigos que responden a la vez. Cada respuesta trae un dato curioso, sin registro ni descargas.",
+      howTo: [
+        "Elige un tema: trivial navideño, películas, canciones, adivinanzas, emojis o mezcla, y 10, 15 o 20 preguntas.",
+        "Lee la pregunta y toca una de las cuatro respuestas antes de que se acabe la barra de tiempo. Acertar da 100 puntos y hasta 100 más por rapidez.",
+        "Tras cada pregunta ves la respuesta correcta y un dato curioso. Toca Siguiente pregunta para seguir.",
+        "Modo Fiesta: de 2 a 6 personas por turnos en un móvil, cada una con sus preguntas. Online: todos responden la misma pregunta a la vez y los primeros en acertar ganan puntos extra.",
+      ],
+      tips: [
+        "Lee las cuatro respuestas antes de tocar: las falsas suelen parecerse mucho.",
+        "En el quiz de emojis, di los emojis en voz alta: suelen formar el título en orden.",
+        "Las adivinanzas describen algo que ves en Navidad: imagina el salón la mañana del 25.",
+        "¿Atascado? Enséñame muestra la respuesta y su historia (el Diario es solo tuyo).",
+      ],
+      faq: [
+        ["¿Qué preguntas de Navidad son buenas para un quiz?", "Un buen trivial navideño mezcla tradiciones (dónde nació el árbol de Navidad: Alemania), películas (a dónde vuela la familia de Solo en casa: París), canciones y adivinanzas. Aquí hay 130 en cinco temas, cada una con un dato curioso."],
+        ["¿Cómo se juega en familia?", "Elige Fiesta, de 2 a 6 jugadores, y pasaos el móvil. Cada uno responde su pregunta y gana quien más puntos tenga. O jugad en línea, cada uno en su móvil."],
+        ["¿Se puede jugar online juntos?", "Sí. Elige En línea y Jugar con un amigo, envía el enlace y entran hasta 8 personas. Todos reciben la misma pregunta a la vez, cada uno en su idioma."],
+        ["¿Hay un quiz de Navidad nuevo cada día?", "Sí. El Diario trae cinco preguntas nuevas cada día, iguales para todos, para comparar puntuaciones."],
+        ["¿Es gratis?", "Sí. Es gratis en el navegador del móvil, la tableta o el ordenador, sin cuenta ni descargas."],
+      ],
+    },
     hopsketch: {
       intro:
         "Juega gratis a Hopsketch, un juego de adivinar dibujos para 2 a 8 jugadores: en cada turno una persona elige una palabra y la dibuja, y los demás compiten por escribirla. Las letras que aciertas en su sitio rellenan tus huecos, y quien escriba antes la palabra entera gana el turno. Online, tus amigos entran con un enlace desde su móvil u ordenador; en un solo dispositivo, se lo van pasando. Temporizador, pistas de letras y premios al final: un juego de fiesta perfecto, sin registro ni descargas.",
       howTo: [
-        "Elige Online y Jugar con un amigo, decide cuántos jugadores, turnos y segundos, y envía el enlace. El anfitrión empieza cuando estén todos (o jueguen en el Mismo dispositivo y se lo pasen).",
+        "Elige En línea y Jugar con un amigo, decide cuántos jugadores, turnos y segundos, y envía el enlace. El anfitrión empieza cuando estén todos (o jueguen en el Mismo dispositivo y se lo pasen).",
         "En tu turno, elige una de tres palabras: fácil, media o difícil. Las difíciles dan más puntos.",
         "Dibújala antes de que se acabe el tiempo. ¡Sin letras ni números! Tienes lápiz, rotulador, relleno, goma, colores y tres tamaños.",
         "Los demás escriben sus respuestas. Las letras en su sitio rellenan tus huecos y suman unos puntos; quien escriba antes la palabra entera gana el turno. Las respuestas falladas las ve todo el mundo, y Hops te avisa en privado cuando estás cerca.",
