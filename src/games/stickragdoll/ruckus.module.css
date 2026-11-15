@@ -1005,19 +1005,127 @@
   font-weight: 700;
   color: #ffcf5a;
 }
-.movesCard {
+.movesLayer {
   position: absolute;
-  inset: clamp(8px, 3cqh, 24px);
-  z-index: 4;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 3cqh, 28px);
+  background: rgba(7, 4, 11, 0.7);
+  animation: arcadeIn 0.2s ease-out;
+}
+.movesCard {
+  width: min(720px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px 20px;
+  border-radius: 18px;
+  background: rgba(20, 12, 28, 0.97);
+  border: 1px solid rgba(255, 243, 226, 0.14);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  color: #fff3e2;
+  outline: none;
+}
+.movesHead {
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
-  padding: 16px 18px;
-  border-radius: 14px;
-  background: rgba(10, 6, 14, 0.96);
-  border: 1px solid rgba(255, 243, 226, 0.2);
-  overflow-y: auto;
+}
+.movesHead h3 {
+  margin: 0;
+  font: 800 clamp(20px, 3.2cqw, 26px) "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #ffcf5a;
+}
+.movesX {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 243, 226, 0.25);
+  background: transparent;
+  color: #fff3e2;
+  cursor: pointer;
+}
+.movesX:hover {
+  background: rgba(255, 243, 226, 0.1);
+}
+.keyGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 6px 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 243, 226, 0.1);
+}
+.keyRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(255, 243, 226, 0.85);
+}
+.keyCaps {
+  flex: none;
+  min-width: 52px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.keyCaps kbd {
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 6px;
+  background: rgba(255, 243, 226, 0.1);
+  border: 1px solid rgba(255, 243, 226, 0.22);
+  border-bottom-width: 3px;
+  font: 700 11px ui-monospace, "SF Mono", Menlo, monospace;
+  color: #fff3e2;
+}
+.keyCaps i {
+  font-style: normal;
+  opacity: 0.5;
+  font-size: 11px;
+}
+.moveList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 8px;
+}
+.moveList li {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(255, 243, 226, 0.05);
+  border-left: 3px solid #ff6a4a;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: rgba(255, 243, 226, 0.82);
+}
+.moveList b {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffcf5a;
+}
+.movesOk {
+  align-self: center;
+  min-height: 46px;
 }
 .field .vs {
   position: absolute;

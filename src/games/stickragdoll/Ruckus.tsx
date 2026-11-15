@@ -23,7 +23,7 @@ import { Cam, drawPortrait, newCam, render, setRenderDict, StageId, STAGES, tr }
 import { Bot, CHARS, Game, Input, NO_INPUT, STAGE_WEAPONS, STEP } from "./engine";
 import { isLiveStage, PICK_MS, RuckusLiveClient, type LiveSnap } from "./live";
 import { loadDict } from "./dict";
-import { ruckusStrings } from "./strings";
+import { ruckusStrings, type RuckusStrings } from "./strings";
 import s from "./ruckus.module.css";
 
 type Mode = "easy" | "medium" | "hard" | "online";
@@ -892,18 +892,7 @@ export function Ruckus({ locale }: { locale: Locale }) {
                   {t.movesTitle}
                 </button>
               </div>
-              {showMoves && (
-                <div className={s.movesCard} role="dialog" aria-label={t.movesTitle}>
-                  <ul className={s.moves}>
-                    {t.moves.map((mv) => (
-                      <li key={mv}>{mv}</li>
-                    ))}
-                  </ul>
-                  <button type="button" className={s.go} onClick={() => setShowMoves(false)}>
-                    OK
-                  </button>
-                </div>
-              )}
+              {showMoves && <MovesCard t={t} touch={touch} onClose={() => setShowMoves(false)} />}
               <div className={s.titleBar}>
                 <button type="button" className={s.roundBtn} aria-pressed={!muted} aria-label={t.app.sound} onClick={() => setMuted(!muted)}>
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -1035,18 +1024,7 @@ export function Ruckus({ locale }: { locale: Locale }) {
                   </button>
                 </div>
               </div>
-              {showMoves && (
-                <div className={s.movesCard} role="dialog" aria-label={t.movesTitle}>
-                  <ul className={s.moves}>
-                    {t.moves.map((mv) => (
-                      <li key={mv}>{mv}</li>
-                    ))}
-                  </ul>
-                  <button type="button" className={s.go} onClick={() => setShowMoves(false)}>
-                    OK
-                  </button>
-                </div>
-              )}
+              {showMoves && <MovesCard t={t} touch={touch} onClose={() => setShowMoves(false)} />}
             </div>
           )}
 
@@ -1104,5 +1082,55 @@ export function Ruckus({ locale }: { locale: Locale }) {
       </div>
       <Particles ref={particles} />
     </GameShell>
+  );
+}
+
+/** "Moves and controls": a centred card with the keys (keyboard only) and the moves. */
+function MovesCard({ t, touch, onClose }: { t: RuckusStrings; touch: boolean; onClose: () => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    box.current?.focus();
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", key, true);
+    return () => window.removeEventListener("keydown", key, true);
+  }, [onClose]);
+  return (
+    <div className={s.movesLayer} onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div ref={box} tabIndex={-1} className={s.movesCard} role="dialog" aria-modal="true" aria-label={t.movesTitle}>
+        <div className={s.movesHead}>
+          <h3>{t.movesTitle}</h3>
+          <button type="button" className={s.movesX} aria-label="OK" onClick={onClose}>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+        {!touch && (
+          <div className={s.keyGrid}>
+            {t.keys.map(([k, what]) => (
+              <div key={k} className={s.keyRow}>
+                <span className={s.keyCaps}>
+                  {k.split(" ").map((c, i) => (c === "/" ? <i key={i}>/</i> : <kbd key={i}>{c}</kbd>))}
+                </span>
+                <span>{what}</span>
+              </div>
+            ))}
+          </div>
+        )}
+        <ul className={s.moveList}>
+          {t.moves.map((mv) => (
+            <li key={mv}>{mv}</li>
+          ))}
+        </ul>
+        <button type="button" className={`${s.go} ${s.movesOk}`} onClick={onClose}>
+          OK
+        </button>
+      </div>
+    </div>
   );
 }
