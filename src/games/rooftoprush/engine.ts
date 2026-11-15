@@ -474,8 +474,10 @@ export class Race {
       r.turned = true;
       // at the corner (within about 0.3 s of your swing point) or past it: turn right now, like Temple Run, and cut
       // the corner on the diagonal into your own lane of the new road. Earlier swipes are held until the swing point.
-      if (r.d >= this.turnAt(r, s) - Math.max(3, r.speed * 0.3)) this.cutCorner(r, true);
-      return;
+      if (r.d >= this.turnAt(r, s) - Math.max(3, r.speed * 0.3)) { this.cutCorner(r, true); return; }
+      // still on the run-up with room that way: the swipe ALSO moves you a lane (the corner only goes that way, so
+      // counting it as the turn is never wrong); in the lane on the turning side it's just the turn
+      if (edge || r.d > s.len) return;
     }
     const nl = r.lane + dir;
     if (nl < -1 || nl > 1) return;
