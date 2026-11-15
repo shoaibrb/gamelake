@@ -526,7 +526,8 @@ export class Race {
     r.sec++;
     r.d = vx * ndx + vz * ndz;
     r.x = vx * nrx + vz * nrz;
-    r.lane = Math.max(-1, Math.min(1, Math.round(r.x / LANE_W)));
+    // you keep your lane through the turn (left stays left, middle stays middle): you come out on your own side of
+    // the new road and settle into your lane
     r.straight = false;
     r.turned = false;
   }
@@ -1168,10 +1169,14 @@ export class Race {
   turnWindow(r: Runner) {
     return Math.max(16, r.speed * 1.7);
   }
-  /** How far along the section a turning runner swings round: where their lane of the next road crosses the corner square. */
+  /**
+   * How far along the section a turning runner swings round: about the middle of the corner square for every lane
+   * (only slightly staggered by lane), so the far lane doesn't run deep into the square before turning. You keep your
+   * lane (cutCorner), coming out on your own side of the new road and settling into it.
+   */
   turnAt(r: Runner, s: Section) {
     const c = s.len + CORNER / 2;
-    return s.turn === "R" ? c - r.x : c + r.x;
+    return s.turn === "R" ? c - r.x * 0.4 : c + r.x * 0.4;
   }
   inForkGirder(r: Runner) {
     const s = this.course.sections[r.sec];
