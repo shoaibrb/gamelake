@@ -56,10 +56,20 @@ export function loadRunnerModel(): Promise<THREE.BufferGeometry> {
 }
 
 /** A runner's copy of the model with its own colours. */
-export function coloredModel(base: THREE.BufferGeometry, c: { skin: string; hoodie: string; joggers: string; hair: string; shoes: string; laces: string }) {
+/** Bandana colours (classic red, navy, teal, mustard, purple, forest): one per runner, never the hoodie's own. */
+export const BANDANAS = ["#c62f35", "#1f3f86", "#0f8a7c", "#d6a018", "#6a3fb0", "#2f7a3a"];
+export function bandanaFor(id: number, hoodie: string) {
+  const h = new THREE.Color(hoodie);
+  for (let k = 0; k < BANDANAS.length; k++) {
+    const b = BANDANAS[(id + k) % BANDANAS.length], c = new THREE.Color(b);
+    if (Math.abs(c.r - h.r) + Math.abs(c.g - h.g) + Math.abs(c.b - h.b) > 0.6) return b;
+  }
+  return BANDANAS[id % BANDANAS.length];
+}
+export function coloredModel(base: THREE.BufferGeometry, c: { skin: string; hoodie: string; joggers: string; hair: string; shoes: string; laces: string; mask?: string }) {
   const g = base.clone();
   const reg = base.getAttribute("region") as THREE.BufferAttribute;
-  const cols = [c.skin, c.hoodie, c.joggers, c.hair, c.shoes, "#f2f2f2", c.laces, "#1b1d22"].map((s) => new THREE.Color(s));
+  const cols = [c.skin, c.hoodie, c.joggers, c.hair, c.shoes, "#f2f2f2", c.laces, c.mask ?? "#c62f35"].map((s) => new THREE.Color(s));
   const out = new Float32Array(reg.count * 3);
   for (let i = 0; i < reg.count; i++) { const k = cols[reg.getX(i)]; out[i * 3] = k.r; out[i * 3 + 1] = k.g; out[i * 3 + 2] = k.b; }
   g.setAttribute("color", new THREE.BufferAttribute(out, 3));

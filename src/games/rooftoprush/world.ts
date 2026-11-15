@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { CORNER, FORK_LEFT, FORK_RIGHT, LANE_W, ROOF_W, ROLL_LEN, Race, swingX, ventActive, drumD, rollPhase, turbAngle, palletX, boardAngle, PALLET_HALF, Runner, Section, headingYaw, forkBend, shortLane, roofY, type Hazard, type Power, type Throw, type Tile } from "./engine";
 import { Flock, type Aim } from "./pigeons";
-import { EYES, JOINTS, coloredModel, runnerModel } from "./model";
+import { EYES, JOINTS, bandanaFor, coloredModel, runnerModel } from "./model";
 import { envTex } from "./assets";
 
 const rndOf = (seed: number) => () => {
@@ -127,18 +127,30 @@ function clothMaterial(set: ReturnType<typeof envTex>, den: ReturnType<typeof en
     sh.uniforms.denNormal = { value: d.normal ?? set.normal };
     sh.uniforms.denRough = { value: d.rough ?? set.rough };
     sh.vertexShader = sh.vertexShader
-      .replace("#include <common>", "#include <common>\nattribute float region;\nvarying float vCloth;\nvarying float vDenim;")
+      .replace("#include <common>", "#include <common>\nattribute float region;\nvarying float vCloth;\nvarying float vDenim;\nvarying float vMask;\nvarying vec3 vRest;")
       .replace("#include <uv_vertex>", `#include <uv_vertex>
         vec3 cA = abs(normal);
         vec2 cuv = cA.y > max(cA.x, cA.z) ? position.xz : (cA.x > cA.z ? position.zy : position.xy);
         cuv /= 0.32;
         vMapUv = cuv; vNormalMapUv = cuv; vRoughnessMapUv = cuv;
-        vCloth = (region > 0.5 && region < 2.5) ? 1.0 : 0.0;
+        vMask = (region > 6.5) ? 1.0 : 0.0;
+        vRest = position;
+        vCloth = ((region > 0.5 && region < 2.5) || region > 6.5) ? 1.0 : 0.0;
         vDenim = (region > 1.5 && region < 2.5) ? 1.0 : 0.0;`);
     sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", "#include <common>\nvarying float vCloth;\nvarying float vDenim;\nuniform sampler2D denMap;\nuniform sampler2D denNormal;\nuniform sampler2D denRough;")
+      .replace("#include <common>", "#include <common>\nvarying float vCloth;\nvarying float vDenim;\nvarying float vMask;\nvarying vec3 vRest;\nuniform sampler2D denMap;\nuniform sampler2D denNormal;\nuniform sampler2D denRough;")
       .replace("#include <map_fragment>", `vec3 knit = mix(texture2D(map, vMapUv).rgb * 1.12, texture2D(denMap, vMapUv).rgb * 1.05, vDenim);
         diffuseColor.rgb *= mix(vec3(1.0), knit, vCloth);`)
+      .replace("#include <color_fragment>", `#include <color_fragment>
+        if (vMask > 0.5) {
+          // bandana print on the rest-pose face: a grid of white dots with small four-point stars between
+          vec2 q = vec2(vRest.x, vRest.y) / 0.05;
+          vec2 g = fract(q) - 0.5, g2 = fract(q + 0.5) - 0.5;
+          float dotP = 1.0 - smoothstep(0.17, 0.22, length(g));
+          float star = 1.0 - smoothstep(0.1, 0.14, min(abs(g2.x) + abs(g2.y) * 2.6, abs(g2.y) + abs(g2.x) * 2.6));
+          float print = max(dotP, star);
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.97, 0.95, 0.9), print);
+        }`)
       .replace("#include <roughnessmap_fragment>", `float clothR = mix(texture2D(roughnessMap, vRoughnessMapUv).g, texture2D(denRough, vRoughnessMapUv).g, vDenim);
         float roughnessFactor = mix(0.6, 0.55 + clothR * 0.45, vCloth);`)
       .replace("#include <normal_fragment_maps>", `vec3 nBase = normal;
@@ -2103,6 +2115,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   const base = runnerModel();
   const paint = (hoodie: string) => coloredModel(base!, {
     skin: SKINS[r.id % SKINS.length], hoodie, joggers: JOGGERS[r.id % JOGGERS.length], hair: HAIR[r.id % HAIR.length], shoes: r.id === w.you ? w.look.shoes : "#f4f4f4", laces: r.id === w.you && w.look.shoes !== "#f4f4f4" ? "#f4f4f4" : hoodie,
+    mask: bandanaFor(r.id, hoodie),
   });
   const paintKey = () => r.color + (r.id === w.you ? w.look.shoes : "");
   let painted = paintKey();
