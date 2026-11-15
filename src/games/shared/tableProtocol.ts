@@ -208,7 +208,7 @@ export const TABLE_GAMES = {
     kind: "live",
     seats: { min: 2, max: 8 },
     friendsOnly: true,
-    options: { laps: { values: ["1", "2", "3"], default: "2", tag: true }, secs: { values: ["60", "80", "100"], default: "80", tag: true } },
+    options: { laps: { values: ["1", "2", "3"], default: "2", tag: true }, secs: { values: ["60", "80", "100"], default: "80", tag: true }, theme: { values: ["all", "xmas"], default: "all" } },
   },
 } satisfies Record<string, GameMeta>;
 

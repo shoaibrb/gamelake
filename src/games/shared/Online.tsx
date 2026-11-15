@@ -123,10 +123,13 @@ export function OnlineOverlay({
   look,
   peopleOnly = false,
   heading,
+  preset,
 }: {
   table: TableApi;
   locale: Locale;
   game: TableGame;
+  /** Options preselected on the invite screen (a variation page: Hopsketch's Christmas words). */
+  preset?: TableOptions;
   intro?: string;
   /** Hops doesn't sit in for missing players in this game (the start button says so). */
   noHops?: boolean;
@@ -142,7 +145,7 @@ export function OnlineOverlay({
   const [copied, setCopied] = useState<"link" | "code" | null>(null);
   const [picking, setPicking] = useState(false);
   /** Invite screen of a game with options: the host's choices so far. */
-  const [opts, setOpts] = useState<TableOptions>(() => defaultOptions(game, true, locale));
+  const [opts, setOpts] = useState<TableOptions>(() => ({ ...defaultOptions(game, true, locale), ...preset }));
   const [size, setSize] = useState(meta.seats.min);
   /** Typing in a friend's table code. */
   const [entering, setEntering] = useState(false);

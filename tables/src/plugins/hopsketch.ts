@@ -14,6 +14,7 @@ export const hopsketch: LivePlugin<HS> = {
     newGame(n, ctx?.locale ?? "en", Math.floor(rand() * 2147483647), now, ctx?.bots ?? [], {
       rounds: Number(ctx?.options?.laps) || undefined,
       seconds: Number(ctx?.options?.secs) || undefined,
+      theme: ctx?.options?.theme,
     }),
   input: (s, seat, d, now) => {
     input(s, seat, d, now);

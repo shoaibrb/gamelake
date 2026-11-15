@@ -300,3 +300,82 @@
     animation: none;
   }
 }
+
+/* Christmas Word Scramble (variant page): pine-green slab, letters as red and gold baubles, cream slots, holly in the corners */
+.xmas .slab {
+  background:
+    radial-gradient(120% 50% at 50% 0%, rgba(255, 211, 107, 0.2), transparent 60%),
+    linear-gradient(160deg, #1f5a45 0%, #153f33 60%, #0f2f27 100%);
+  box-shadow: 0 6px 0 #0a211b, 0 12px 18px rgba(2, 16, 22, 0.5), inset 0 1px 0 rgba(255, 230, 180, 0.25);
+}
+.xmas .slab::before,
+.xmas .slab::after {
+  position: absolute;
+  z-index: 3;
+  font-size: clamp(20px, 5vw, 30px);
+  line-height: 1;
+  pointer-events: none;
+}
+.xmas .slab::before {
+  content: "🎄";
+  left: -8px;
+  top: -12px;
+}
+.xmas .slab::after {
+  content: "🎁";
+  right: -8px;
+  bottom: -12px;
+}
+.xmas .theme span {
+  background: #8a1f2c;
+  color: #ffd36b;
+}
+.xmas .tile {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 38%),
+    linear-gradient(165deg, #ff6a74 0%, #d8303e 55%, #9e1a26 100%);
+  box-shadow: inset 0 -4px 0 rgba(80, 0, 10, 0.35), 0 5px 0 #6e1018, 0 9px 14px rgba(2, 14, 20, 0.45);
+  color: #fff6e6;
+}
+.xmas .tile:nth-child(2n) {
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 38%),
+    linear-gradient(165deg, #ffe9a0 0%, #f2b93a 55%, #b9801a 100%);
+  box-shadow: inset 0 -4px 0 rgba(90, 50, 0, 0.35), 0 5px 0 #7a520a, 0 9px 14px rgba(2, 14, 20, 0.45);
+  color: #5a1018;
+}
+/* the bauble's cap and loop */
+.xmas .tile::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  width: 30%;
+  height: 8px;
+  margin-left: -15%;
+  border-radius: 3px 3px 2px 2px;
+  background: linear-gradient(#f4dc8c, #b58d2a);
+}
+.xmas .tileUsed {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px rgba(255, 211, 107, 0.25);
+  color: transparent;
+}
+.xmas .tileUsed::before {
+  display: none;
+}
+.xmas .tray {
+  padding-top: 14px;
+}
+.xmas .slot {
+  background: rgba(255, 248, 236, 0.12);
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.35), inset 0 0 0 2px rgba(255, 211, 107, 0.3);
+}
+.xmas .slotFull {
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 46%),
+    linear-gradient(160deg, #fffaf0 0%, #f6ead4 60%, #e7d4b0 100%);
+  box-shadow: inset 0 -3px 0 rgba(120, 80, 30, 0.3), 0 4px 0 #a8916a, 0 6px 12px rgba(2, 14, 20, 0.35);
+  color: #8a1f2c;
+}

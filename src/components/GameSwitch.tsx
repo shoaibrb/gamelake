@@ -173,7 +173,7 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
       ) : id === "mancala" ? (
         <Mancala locale={locale} />
       ) : id === "scramble" ? (
-        <Scramble locale={locale} />
+        <Scramble locale={locale} xmas={v === "scramble-christmas"} />
       ) : id === "groups" ? (
         <Groups locale={locale} />
       ) : id === "crazyeights" ? (
@@ -197,7 +197,7 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
       ) : id === "drawtogether" ? (
         <DrawTogether locale={locale} />
       ) : id === "hopsketch" ? (
-        <Hopsketch locale={locale} />
+        <Hopsketch locale={locale} xmas={v === "hopsketch-christmas"} />
       ) : id === "bingo" ? (
         <Bingo locale={locale} xmas={v === "bingo-christmas"} startCaller={v === "bingo-caller"} />
       ) : id === "xmasquiz" ? (

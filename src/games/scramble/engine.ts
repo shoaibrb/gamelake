@@ -2,6 +2,7 @@ import type { Locale } from "@/lib/i18n";
 import { hashSeed, mulberry32, todayKey } from "../minesweeper/engine";
 import { allThemes, lettersOf } from "../wordsearch/engine";
 import { kidsThemes } from "../wordsearch/kidsThemes";
+import { xmasThemes } from "../wordsearch/xmasThemes";
 import type { Theme } from "../wordsearch/words";
 
 /**
@@ -36,7 +37,7 @@ const dicts = new Map<Locale, Set<string>>();
 export function dictionary(locale: Locale): Set<string> {
   let d = dicts.get(locale);
   if (!d) {
-    d = new Set([...allThemes[locale], ...kidsThemes[locale]].flatMap((t) => t.words));
+    d = new Set([...allThemes[locale], ...kidsThemes[locale], ...xmasThemes[locale]].flatMap((t) => t.words));
     dicts.set(locale, d);
   }
   return d;
@@ -100,16 +101,16 @@ function pickWords(theme: Theme, d: Difficulty, rand: () => number): string[] {
   return out.sort((a, b) => len(a) - len(b) || a.localeCompare(b));
 }
 
-/** Themes that have enough words for a level. */
-function themesFor(locale: Locale, d: Difficulty): Theme[] {
+/** Themes that have enough words for a level (the Christmas page uses the Christmas Word Search lists). */
+function themesFor(locale: Locale, d: Difficulty, pool: Theme[] = allThemes[locale]): Theme[] {
   const cfg = configs[d];
-  return allThemes[locale].filter(
+  return pool.filter(
     (t) => t.words.filter((w) => lettersOf(w).length >= cfg.min && lettersOf(w).length <= cfg.max).length >= cfg.count - 2,
   );
 }
 
-export function generate(locale: Locale, d: Difficulty, rand: () => number = Math.random, theme?: Theme): Puzzle {
-  const list = themesFor(locale, d);
+export function generate(locale: Locale, d: Difficulty, rand: () => number = Math.random, theme?: Theme, xmas = false): Puzzle {
+  const list = themesFor(locale, d, xmas ? xmasThemes[locale] : undefined);
   const th = theme ?? list[Math.floor(rand() * list.length)];
   const words = pickWords(th, d, rand);
   const dict = dictionary(locale);

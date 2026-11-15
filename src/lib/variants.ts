@@ -41,7 +41,9 @@ export type VariantId =
   | "xmasquiz-riddles"
   | "xmasquiz-emoji"
   | "bingo-christmas"
-  | "bingo-caller";
+  | "bingo-caller"
+  | "scramble-christmas"
+  | "hopsketch-christmas";
 
 export type Variant = {
   id: VariantId;
@@ -2027,12 +2029,148 @@ export const variants: Variant[] = [
       },
     },
   },
+  {
+    "id": "scramble-christmas",
+    "parent": "scramble",
+    "name": {
+      "en": "Christmas Word Scramble",
+      "es": "Palabras desordenadas de Navidad",
+      "pt": "Palavras embaralhadas de Natal",
+      "tr": "Yılbaşı Anagramları",
+      "fr": "Mots mélangés de Noël",
+      "de": "Weihnachts-Buchstabensalat",
+      "it": "Parole mescolate di Natale",
+      "pl": "Świąteczne anagramy"
+    },
+    "slug": {
+      "en": "christmas-word-scramble",
+      "es": "palabras-desordenadas-de-navidad",
+      "pt": "palavras-embaralhadas-de-natal",
+      "tr": "yilbasi-anagramlari",
+      "fr": "mots-melanges-de-noel",
+      "de": "weihnachts-buchstabensalat",
+      "it": "parole-mescolate-di-natale",
+      "pl": "swiateczne-anagramy"
+    },
+    "blurb": {
+      "en": "Unscramble SLEIGH, TINSEL and CANDYCANE: Christmas, winter, food and workshop words.",
+      "es": "Ordena RENO, TURRON y VILLANCICO: palabras de Navidad, invierno, comida y juguetes.",
+      "pt": "Desembaralhe RENA, PANETONE e PRESEPIO: palavras de Natal, inverno, ceia e brinquedos.",
+      "tr": "KIZAK, KESTANE ve HEDİYE'yi çöz: yılbaşı, kış, sofra ve oyuncak kelimeleri.",
+      "fr": "Remettez en ordre SAPIN, BUCHE et TRAINEAU : mots de Noël, d'hiver, du réveillon et de jouets.",
+      "de": "Bring SCHLITTEN, STOLLEN und KRIPPE in Ordnung: Wörter zu Weihnachten, Winter, Essen und Werkstatt.",
+      "it": "Riordina SLITTA, PANETTONE e PRESEPE: parole di Natale, inverno, cenone e giocattoli.",
+      "pl": "Ułóż SANIE, KARP i CHOINKA: słowa o świętach, zimie, Wigilii i zabawkach."
+    },
+    "seo": {
+      "en": {
+        "title": "Christmas Word Scramble: Free Online Game",
+        "description": "Free Christmas word scramble online: unscramble Santa, sleigh, tinsel and candy cane in Easy, Medium and Hard. New puzzle every game, no printing."
+      },
+      "es": {
+        "title": "Palabras desordenadas de Navidad online",
+        "description": "Juego gratis de palabras desordenadas de Navidad: ordena reno, turrón y villancico en fácil, medio y difícil. Un reto nuevo en cada partida."
+      },
+      "pt": {
+        "title": "Palavras embaralhadas de Natal online",
+        "description": "Jogo grátis de palavras embaralhadas de Natal: desembaralhe rena, panetone e presépio no fácil, médio e difícil. Um desafio novo a cada jogo."
+      },
+      "tr": {
+        "title": "Yılbaşı Anagramları: ücretsiz kelime oyunu",
+        "description": "Ücretsiz yılbaşı anagramları: Noel Baba, kızak, kestane ve hediye kelimelerini kolay, orta ve zor seviyede çöz. Her oyunda yeni bir bulmaca."
+      },
+      "fr": {
+        "title": "Mots mélangés de Noël : jeu gratuit en ligne",
+        "description": "Jeu gratuit de mots mélangés de Noël : remettez en ordre sapin, bûche et traîneau en facile, moyen et difficile. Une nouvelle énigme à chaque partie."
+      },
+      "de": {
+        "title": "Weihnachts-Buchstabensalat online spielen",
+        "description": "Kostenloser Weihnachts-Buchstabensalat: Bring Schlitten, Stollen und Krippe in leicht, mittel und schwer in Ordnung. Jedes Spiel ein neues Rätsel."
+      },
+      "it": {
+        "title": "Parole mescolate di Natale: gioco online",
+        "description": "Gioco gratis di parole mescolate di Natale: riordina slitta, panettone e presepe in facile, medio e difficile. Un gioco nuovo a ogni partita."
+      },
+      "pl": {
+        "title": "Świąteczne anagramy: gra online za darmo",
+        "description": "Darmowe świąteczne anagramy: ułóż sanie, karpia i choinkę na poziomie łatwym, średnim i trudnym. Nowa łamigłówka w każdej grze."
+      }
+    }
+  },
+  {
+    "id": "hopsketch-christmas",
+    "parent": "hopsketch",
+    "name": {
+      "en": "Christmas Drawing Game",
+      "es": "Juego de dibujar de Navidad",
+      "pt": "Jogo de desenhar de Natal",
+      "tr": "Yılbaşı Çiz ve Bil",
+      "fr": "Jeu de dessin de Noël",
+      "de": "Weihnachts-Zeichenspiel",
+      "it": "Gioco di disegno di Natale",
+      "pl": "Świąteczna gra w rysowanie"
+    },
+    "slug": {
+      "en": "christmas-drawing-game",
+      "es": "juego-de-dibujar-navidad",
+      "pt": "jogo-de-desenhar-natal",
+      "tr": "yilbasi-ciz-ve-bil",
+      "fr": "jeu-de-dessin-noel",
+      "de": "weihnachts-zeichenspiel",
+      "it": "gioco-disegno-natale",
+      "pl": "swiateczna-gra-w-rysowanie"
+    },
+    "blurb": {
+      "en": "Draw a reindeer, a snow globe or Santa stuck in the chimney while everyone guesses. 2–8 players.",
+      "es": "Dibuja un reno, una bola de nieve o a Papá Noel en la chimenea mientras los demás adivinan. 2–8 jugadores.",
+      "pt": "Desenhe uma rena, um globo de neve ou o Papai Noel na chaminé enquanto os outros adivinham. 2–8 jogadores.",
+      "tr": "Bir geyik, bir kar küresi ya da bacada sıkışan Noel Baba'yı çiz, diğerleri tahmin etsin. 2–8 oyuncu.",
+      "fr": "Dessinez un renne, une boule à neige ou le Père Noël coincé dans la cheminée pendant que les autres devinent. 2 à 8 joueurs.",
+      "de": "Zeichne ein Rentier, eine Schneekugel oder den Weihnachtsmann im Kamin, die anderen raten. 2–8 Spieler.",
+      "it": "Disegna una renna, una palla di neve o Babbo Natale nel camino mentre gli altri indovinano. 2–8 giocatori.",
+      "pl": "Narysuj renifera, śnieżną kulę albo Mikołaja w kominie, a reszta zgaduje. 2–8 graczy."
+    },
+    "seo": {
+      "en": {
+        "title": "Christmas Drawing Game: Draw and Guess Online",
+        "description": "Free Christmas drawing game: one draws Christmas words, everyone guesses. Play online with family or pass one phone round. 2 to 8 players."
+      },
+      "es": {
+        "title": "Juego de dibujar de Navidad: dibuja y adivina",
+        "description": "Juego gratis de dibujar y adivinar palabras navideñas: uno dibuja y los demás adivinan. Online con la familia o en un solo móvil. De 2 a 8 jugadores."
+      },
+      "pt": {
+        "title": "Jogo de desenhar de Natal: desenhe e adivinhe",
+        "description": "Jogo grátis de desenhar e adivinhar palavras de Natal: um desenha e os outros adivinham. Online com a família ou num só celular. De 2 a 8 jogadores."
+      },
+      "tr": {
+        "title": "Yılbaşı Çiz ve Bil: çevrimiçi çizim oyunu",
+        "description": "Ücretsiz yılbaşı çizim oyunu: biri yılbaşı kelimelerini çizer, herkes tahmin eder. Aileyle çevrimiçi ya da tek telefonda oynayın. 2–8 oyuncu."
+      },
+      "fr": {
+        "title": "Jeu de dessin de Noël : dessine et devine",
+        "description": "Jeu gratuit de dessin de Noël : l'un dessine des mots de Noël, les autres devinent. En ligne en famille ou sur un seul téléphone. De 2 à 8 joueurs."
+      },
+      "de": {
+        "title": "Weihnachts-Zeichenspiel: zeichnen und raten",
+        "description": "Kostenloses Weihnachts-Zeichenspiel: Einer zeichnet Weihnachtswörter, alle raten. Online mit der Familie oder an einem Handy. 2 bis 8 Spieler."
+      },
+      "it": {
+        "title": "Gioco di disegno di Natale: disegna e indovina",
+        "description": "Gioco gratis di disegno di Natale: uno disegna parole di Natale, gli altri indovinano. Online con la famiglia o su un telefono. Da 2 a 8 giocatori."
+      },
+      "pl": {
+        "title": "Świąteczna gra w rysowanie i zgadywanie",
+        "description": "Darmowa świąteczna gra w rysowanie: jedna osoba rysuje świąteczne słowa, reszta zgaduje. Online z rodziną albo na jednym telefonie. 2–8 graczy."
+      }
+    }
+  }
 ];
 
 const byId = new Map(variants.map((v) => [v.id, v]));
 
 /** Variation pages with their own cover (/covers/<variant id>.webp, drawn in scripts/covers). */
-const variantCovers = new Set<string>(["wordsearch-christmas", "bingo-christmas"]);
+const variantCovers = new Set<string>(["wordsearch-christmas", "bingo-christmas", "scramble-christmas", "hopsketch-christmas"]);
 export const variantCoverUrl = (v?: Variant) => (v && variantCovers.has(v.id) ? `/covers/${v.id}.webp` : null);
 
 export function variantById(id: string): Variant | undefined {
@@ -2081,6 +2219,7 @@ const guidePlays: Record<string, VariantId> = {
   "word-search-for-kids": "wordsearch-kids",
   "christmas-riddles-with-answers": "xmasquiz-riddles",
   "christmas-party-games": "bingo-christmas",
+  "christmas-word-scramble": "scramble-christmas",
 };
 
 export function variantForGuide(source: string): Variant | undefined {

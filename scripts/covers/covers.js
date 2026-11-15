@@ -4263,6 +4263,69 @@ function wordsearchXmasN() {
   return o;
 }
 
+/* ---------- Christmas Word Scramble (variant page): baubles with letters dropping into cream slots spelling SLEIGH ---------- */
+function scrambleXmasN() {
+  let o = bgFill("#1E5A45", "#0A2A24", { light: "#FFE7A8", lo: 0.26, lx: 50, ly: 18, vig: 0.34 });
+  const rnd = rng(1712);
+  for (let i = 0; i < 40; i++) o += `<circle cx="${f(rnd() * 400)}" cy="${f(rnd() * 400)}" r="${f(1 + rnd() * 2.2)}" fill="#fff" opacity="${f(0.2 + rnd() * 0.5)}"/>`;
+  // the answer row: S L E filled, three empty slots
+  const word = "SLEIGH", sw = 50, gap = 8, x0 = 200 - (6 * sw + 5 * gap) / 2, y0 = 254;
+  o += ssh(200, y0 + 78, 170, 10, 0.4, 8);
+  [...word].forEach((ch, i) => {
+    const x = x0 + i * (sw + gap);
+    if (i < 3) {
+      o += `<rect x="${x}" y="${y0 + 5}" width="${sw}" height="58" rx="12" fill="#A8916A"/>` + `<rect x="${x}" y="${y0}" width="${sw}" height="58" rx="12" fill="#FFFAF0"/>`;
+      o += `<rect x="${x + 4}" y="${y0 + 4}" width="${sw - 8}" height="14" rx="7" fill="#FFFFFF" opacity=".7"/>` + T(x + sw / 2, y0 + 31, ch, 32, "#8A1F2C");
+    } else {
+      o += `<rect x="${x}" y="${y0}" width="${sw}" height="58" rx="12" fill="#0B2A22" opacity=".55"/><rect x="${x + 1.5}" y="${y0 + 1.5}" width="${sw - 3}" height="55" rx="11" fill="none" stroke="#FFD36B" stroke-width="3" opacity=".45"/>`;
+    }
+  });
+  // three baubles still to place: H, G, I
+  const bauble = (cx, cy, r, ch, red, rot) => {
+    const [g0, g1] = red ? ["#FF6A74", "#9E1A26"] : ["#FFE9A0", "#B9801A"];
+    const id = U("bb");
+    return `<g transform="rotate(${rot} ${cx} ${cy})"><defs><radialGradient id="${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${g0}"/><stop offset="1" stop-color="${g1}"/></radialGradient></defs>` +
+      `<line x1="${cx}" y1="${cy - r - 40}" x2="${cx}" y2="${cy - r - 8}" stroke="#E0C27A" stroke-width="2.5"/>` +
+      `<rect x="${cx - r * 0.28}" y="${cy - r - 10}" width="${r * 0.56}" height="12" rx="3" fill="#C9A23E"/>` +
+      `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id})"/>` +
+      `<ellipse cx="${cx - r * 0.38}" cy="${cy - r * 0.42}" rx="${r * 0.3}" ry="${r * 0.18}" fill="#FFFFFF" opacity=".6" transform="rotate(-30 ${cx - r * 0.38} ${cy - r * 0.42})"/>` +
+      T(cx, cy + 2, ch, r * 1.05, red ? "#FFF6E6" : "#5A1018") + `</g>`;
+  };
+  o += glowAt(200, 120, 120, "#FFD36B", 0.18, 30);
+  o += bauble(108, 136, 40, "H", true, -8) + bauble(204, 112, 44, "G", false, 4) + bauble(300, 140, 40, "I", true, 10);
+  // holly in the corner and sparkles
+  o += `<g transform="translate(372 372) rotate(160)"><path d="M0 0c-18-6-30 4-34 16 10-2 18 2 22 10 4-12 10-20 12-26z" fill="#2E8B57"/><path d="M0 0c18-6 30 4 34 16-10-2-18 2-22 10-4-12-10-20-12-26z" fill="#247548"/><circle cx="-4" cy="4" r="7" fill="#E23B4B"/><circle cx="6" cy="6" r="7" fill="#C72F3E"/></g>`;
+  o += sparkle(50, 56, 10, "#FFD36B") + sparkle(356, 56, 8, "#FFF6C8", 0.9) + sparkle(40, 350, 7, "#FFFFFF", 0.8);
+  return o;
+}
+
+/* ---------- Christmas Drawing Game (variant page): the sketch pad with a snowman doodle on Christmas red, pencil and a guess bubble ---------- */
+function hopsketchXmasN() {
+  const d = U("dots");
+  const K = "#1B1B2F";
+  let o = `<defs><pattern id="${d}" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="2.4" fill="#FFFFFF" opacity=".35"/></pattern></defs><rect width="400" height="400" fill="#D7303E"/><rect width="400" height="400" fill="url(#${d})"/>`;
+  o += `<g transform="rotate(-6 200 200)"><rect x="78" y="70" width="250" height="250" rx="22" fill="${K}" transform="translate(8 10)"/><rect x="78" y="70" width="250" height="250" rx="22" fill="#FFFDF6" stroke="${K}" stroke-width="8"/>`;
+  o += `<g fill="${K}">` + [110, 150, 190, 230, 270, 310].map((x) => `<circle cx="${x}" cy="66" r="7"/>`).join("") + `</g>`;
+  // the doodle: a snowman with a top hat, scarf and carrot nose
+  o += `<g stroke="${K}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">` +
+    `<circle cx="203" cy="248" r="48" fill="#FFFFFF"/><circle cx="203" cy="166" r="34" fill="#FFFFFF"/>` +
+    `<rect x="178" y="104" width="50" height="34" rx="4" fill="${K}"/><rect x="166" y="134" width="74" height="10" rx="5" fill="${K}"/><rect x="180" y="124" width="46" height="8" fill="#D7303E" stroke="none"/>` +
+    `<path d="M176 194 C190 204 216 204 230 194 L236 214 L222 208" fill="#2E9A63"/>` +
+    `<path d="M203 168 L236 176 L203 178Z" fill="#FF8C2B"/>` +
+    `<path d="M160 230 L124 206 M246 230 L282 206 M124 206 L116 194 M124 206 L110 210 M282 206 L290 194 M282 206 L296 210" fill="none"/></g>` +
+    `<g fill="${K}"><circle cx="191" cy="158" r="4.5"/><circle cx="215" cy="158" r="4.5"/><circle cx="203" cy="232" r="5"/><circle cx="203" cy="254" r="5"/><circle cx="203" cy="276" r="5"/></g>` +
+    `<path d="M112 296 c10 -8 20 8 30 0 s20 8 30 0 M240 300 c10 -8 20 8 30 0" stroke="#7FB6E8" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
+  // the pencil, striped like a candy cane
+  o += `<g transform="rotate(38 300 300)"><rect x="230" y="282" width="150" height="34" rx="6" fill="${K}" transform="translate(5 7)"/><rect x="252" y="282" width="128" height="34" fill="#FFFFFF" stroke="${K}" stroke-width="6"/>` +
+    [0, 1, 2, 3].map((k) => `<path d="M${270 + k * 26} 285 l14 0 l-12 28 l-14 0z" fill="#D7303E"/>`).join("") +
+    `<rect x="352" y="282" width="28" height="34" fill="#2E9A63" stroke="${K}" stroke-width="6"/><path d="M252 282 L218 299 L252 316Z" fill="#F7D6A5" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M226 295 L218 299 L226 303Z" fill="${K}"/></g>`;
+  // a guess bubble with a tick
+  o += `<g transform="translate(26 296)"><circle cx="34" cy="38" r="32" fill="${K}"/><circle cx="30" cy="32" r="32" fill="#C8F53B" stroke="${K}" stroke-width="6"/><path d="M16 33 L27 44 L45 22" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  // snowflake sparkles
+  o += `<g fill="#FFFDF6" stroke="${K}" stroke-width="4" stroke-linejoin="round"><path d="M340 70 l8 18 18 8 -18 8 -8 18 -8 -18 -18 -8 18 -8z"/><path d="M50 120 l6 13 13 6 -13 6 -6 13 -6 -13 -13 -6 13 -6z"/></g>`;
+  return o;
+}
+
 /* ---------- Christmas Bingo (variant page): the bingo card in Christmas colours, a red ball, snowflake free space ---------- */
 function bingoXmasN() {
   let o = bgFill("#1E5A45", "#0A2A24", { light: "#FFE7A8", lo: 0.24, lx: 60, ly: 24, vig: 0.36 });
@@ -4893,6 +4956,8 @@ const COVERS = {
   bingo: bingoN,
   "wordsearch-christmas": wordsearchXmasN,
   "bingo-christmas": bingoXmasN,
+  "scramble-christmas": scrambleXmasN,
+  "hopsketch-christmas": hopsketchXmasN,
   rivercrossing,
   ...(window.COUPLE_COVERS || {}),
 };

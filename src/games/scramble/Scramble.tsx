@@ -36,7 +36,8 @@ type Mode = Difficulty | "daily" | "race";
 const HINTS = 3;
 const MULT: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 3 };
 const PAR: Record<Difficulty, number> = { easy: 75, medium: 150, hard: 240 };
-const SAVE = "gl-scr-save";
+const SAVE_MAIN = "gl-scr-save";
+const SAVE_XMAS = "gl-scr-xmas-save";
 /** A word solved within this long after the last one keeps the combo going. */
 const COMBO_MS = 15_000;
 
@@ -92,7 +93,9 @@ function freshState(p: Puzzle, k: number): WordState {
   return st;
 }
 
-export function Scramble({ locale }: { locale: Locale }) {
+/** `xmas`: the Christmas Word Scramble page (Christmas word lists, festive look, own save, no Daily). */
+export function Scramble({ locale, xmas = false }: { locale: Locale; xmas?: boolean }) {
+  const SAVE = xmas ? SAVE_XMAS : SAVE_MAIN;
   const c = chrome(locale);
   const t = scrambleStrings[locale];
   const o = onlineStrings[locale];
@@ -173,7 +176,7 @@ export function Scramble({ locale }: { locale: Locale }) {
         say("idle", o.raceIntro);
         return;
       }
-      const p = m === "daily" ? dailyPuzzle(locale) : generate(locale, m);
+      const p = m === "daily" ? dailyPuzzle(locale) : generate(locale, m, Math.random, undefined, xmas);
       day.current = m === "daily" ? todayKey() : null;
       setMode(m);
       load(p);
@@ -184,7 +187,7 @@ export function Scramble({ locale }: { locale: Locale }) {
       setCombo(1);
       say("idle", m === "daily" ? c.dailyTitle(dailyNumber()) : t.start);
     },
-    [locale, load, say, c, t.start, o.raceIntro],
+    [locale, load, say, c, t.start, o.raceIntro, xmas],
   );
   const beginRef = useRef(begin);
   beginRef.current = begin;
@@ -195,7 +198,7 @@ export function Scramble({ locale }: { locale: Locale }) {
     // the shared record only keeps the hub's dailies, so this game also notes its own
     setDailyDone(isDailyDone(p, "scramble") || !!store(`gl-scr-daily-${todayKey()}`));
     const sv = store<Save>(SAVE);
-    const deep = takeDailyLink();
+    const deep = xmas ? false : takeDailyLink();
     const code = new URLSearchParams(window.location.search).get("table");
     if (code) {
       load(generate(locale, "medium"));
@@ -547,7 +550,7 @@ export function Scramble({ locale }: { locale: Locale }) {
     { id: "easy", label: c.easy },
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
-    { id: "daily", label: c.daily, daily: true, done: dailyDone },
+    ...(xmas ? [] : [{ id: "daily", label: c.daily, daily: true, done: dailyDone }]),
     ...onlineMode(table, embedded, "race", o.race),
   ];
   const hideBoard = race && (counting || table.phase !== "live");
@@ -625,7 +628,7 @@ export function Scramble({ locale }: { locale: Locale }) {
         </div>
       }
     >
-      <div className={s.wrap} style={hideBoard ? { filter: "blur(10px)" } : undefined} aria-hidden={hideBoard || undefined}>
+      <div className={`${s.wrap} ${xmas ? s.xmas : ""}`} style={hideBoard ? { filter: "blur(10px)" } : undefined} aria-hidden={hideBoard || undefined}>
         <div className={s.slab} style={{ "--n": Math.max(n, 5) } as CSSProperties}>
           <SponsorBoardMark locale={locale} size={0.36} opacity={0.14} />
           <div className={s.head}>

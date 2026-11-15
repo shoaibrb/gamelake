@@ -8,6 +8,44 @@ import type { Guide } from "./types";
  */
 export const variantGuides: Record<Locale, Record<string, Guide>> = {
   en: {
+    "hopsketch-christmas": {
+      intro:
+        "A free Christmas drawing game: one person draws a Christmas word (a reindeer, a snow globe, Santa stuck in the chimney) and everyone else races to guess it. Christmas charades with a pen instead of acting. Play online, each on your own phone, or pass one phone round the table. 2 to 8 players.",
+      howTo: [
+        "Choose Same device and pass the phone, or Online and send the link to family (Christmas words are already picked).",
+        "The artist picks one of three Christmas words: easy, medium or hard, for more points.",
+        "Everyone types guesses; letters in the right place fill your blanks. The first to type the word wins the turn, and the artist scores half.",
+      ],
+      tips: [
+        "Draw the shape first, details later: a triangle and a star already say Christmas tree.",
+        "For long phrases, draw the parts in order and let guessers build the sentence.",
+        "Guessers: try the obvious Christmas word first, then the other names it might go by.",
+      ],
+      faq: [
+        ["How do you play a Christmas drawing game?", "One person draws a Christmas word without letters or numbers, the others guess. Here the game picks the words, times each drawing and keeps score, online or on one phone."],
+        ["Is it like Christmas charades?", "Yes, but you draw instead of acting. It works well for families, video calls and parties where not everyone wants to stand up."],
+        ["Can family far away join?", "Yes. Choose Online, send the link, and up to 8 people draw and guess from their own phones or computers."],
+      ],
+    },
+    "scramble-christmas": {
+      intro:
+        "A free Christmas word scramble to play online: unscramble Christmas words like SLEIGH, TINSEL, SNOWMAN and CANDYCANE, one jumbled word at a time. Four Christmas word lists (Christmas, winter wonderland, Christmas food and Santa's workshop), three levels from Easy to Hard and a new set of words every game, so there's nothing to print.",
+      howTo: [
+        "Pick Easy, Medium or Hard. Each round has 6 to 8 Christmas words from one theme, and the theme is your clue.",
+        "Tap the letters in order to spell the word; tap a placed letter to send it back.",
+        "Solve every word to finish. Quick solves keep your combo going; a hint places the next letter for you.",
+      ],
+      tips: [
+        "Look for common endings first: -ING, -ER and -S often go last.",
+        "Say the letters out loud: hearing them can make the word jump out.",
+        "Easy shows the first letter, which suits younger players.",
+      ],
+      faq: [
+        ["Is there a printable Christmas word scramble?", "This one is played on screen and deals new words every game. For a printable list with answers, see our Christmas word scramble guide with 30 puzzles."],
+        ["Is it good for kids?", "Easy uses short Christmas words and shows the first letter; Hard has long words like MISTLETOE for grown-ups."],
+        ["Can we race each other?", "Yes. Choose Online and send the link: everyone unscrambles the same words at once."],
+      ],
+    },
     "bingo-christmas": {
       intro:
         "Christmas bingo, free: play online with family wherever they are, play Hops and his friends, or open the Caller to run a Christmas bingo game at home with printable cards. Pick 75-ball (US) or 90-ball (UK) bingo, dab the numbers and shout first for each prize.",
@@ -254,6 +292,44 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   es: {
+    "hopsketch-christmas": {
+      intro:
+        "Un juego gratis de dibujar de Navidad: uno dibuja una palabra navideña (un reno, una bola de nieve, Papá Noel en la chimenea) y los demás corren a adivinarla. Es como la mímica de Navidad, pero con lápiz. Juega online, cada uno en su móvil, o pasando un móvil por la mesa. De 2 a 8 jugadores.",
+      howTo: [
+        "Elige Mismo dispositivo y pasaos el móvil, u Online y envía el enlace a la familia (las palabras navideñas ya están elegidas).",
+        "El que dibuja elige una de tres palabras navideñas: fácil, media o difícil, que da más puntos.",
+        "Todos escriben; las letras en su sitio rellenan tus huecos. El primero en escribir la palabra gana el turno, y quien dibuja se lleva la mitad.",
+      ],
+      tips: [
+        "Dibuja primero la forma y luego los detalles: un triángulo y una estrella ya dicen árbol de Navidad.",
+        "En frases largas, dibuja las partes en orden y deja que los demás monten la frase.",
+        "Si adivinas, prueba primero la palabra navideña más obvia y luego otros nombres.",
+      ],
+      faq: [
+        ["¿Cómo se juega a dibujar en Navidad?", "Uno dibuja una palabra navideña sin letras ni números y los demás adivinan. Aquí el juego elige las palabras, cronometra cada dibujo y lleva los puntos, online o en un móvil."],
+        ["¿Es como la mímica navideña?", "Sí, pero dibujando en lugar de actuar. Va muy bien en familia, por videollamada y en fiestas donde no todos quieren levantarse."],
+        ["¿Puede jugar la familia que está lejos?", "Sí. Elige Online, envía el enlace y hasta 8 personas dibujan y adivinan desde su móvil u ordenador."],
+      ],
+    },
+    "scramble-christmas": {
+      intro:
+        "Un juego gratis de palabras desordenadas de Navidad: ordena palabras navideñas como RENO, TURRON, VILLANCICO y ESPUMILLON, una a una. Cuatro listas de Navidad (Navidad, invierno, comida navideña y taller de juguetes), tres niveles de fácil a difícil y palabras nuevas en cada partida, sin imprimir nada.",
+      howTo: [
+        "Elige fácil, medio o difícil. Cada ronda tiene de 6 a 8 palabras navideñas de un tema, y el tema es tu pista.",
+        "Toca las letras en orden para formar la palabra; toca una letra colocada para devolverla.",
+        "Resuelve todas las palabras para terminar. Ir rápido mantiene el combo; una pista coloca la siguiente letra.",
+      ],
+      tips: [
+        "Busca primero terminaciones comunes como -ON, -ES o -AS.",
+        "Di las letras en voz alta: oírlas ayuda a ver la palabra.",
+        "El nivel fácil muestra la primera letra, ideal para los pequeños.",
+      ],
+      faq: [
+        ["¿Hay palabras desordenadas de Navidad para imprimir?", "Este juego es en pantalla y da palabras nuevas cada vez. Para una lista con soluciones, mira nuestra guía de palabras desordenadas de Navidad con 30 pasatiempos."],
+        ["¿Sirve para niños?", "El nivel fácil usa palabras cortas y muestra la primera letra; el difícil tiene palabras largas para mayores."],
+        ["¿Podemos competir?", "Sí. Elige Online y envía el enlace: todos ordenan las mismas palabras a la vez."],
+      ],
+    },
     "bingo-christmas": {
       intro:
         "Bingo de Navidad gratis: juega online con la familia esté donde esté, contra Hops y sus amigos, o abre Cantar para un bingo navideño en casa con cartones para imprimir. Elige 90 o 75 bolas, marca los números y canta primero cada premio.",
@@ -500,6 +576,44 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   pt: {
+    "hopsketch-christmas": {
+      intro:
+        "Um jogo grátis de desenhar de Natal: um desenha uma palavra de Natal (uma rena, um globo de neve, o Papai Noel na chaminé) e os outros correm para adivinhar. É como mímica de Natal, mas com lápis. Jogue online, cada um no seu celular, ou passando um celular pela mesa. De 2 a 8 jogadores.",
+      howTo: [
+        "Escolha Mesmo aparelho e passem o celular, ou Online e mande o link para a família (as palavras de Natal já estão escolhidas).",
+        "Quem desenha escolhe uma de três palavras de Natal: fácil, média ou difícil, que vale mais pontos.",
+        "Todos digitam palpites; letras no lugar certo preenchem seus espaços. O primeiro a digitar a palavra ganha a vez, e quem desenhou leva metade.",
+      ],
+      tips: [
+        "Desenhe a forma primeiro e os detalhes depois: um triângulo e uma estrela já dizem árvore de Natal.",
+        "Em frases longas, desenhe as partes em ordem e deixe os outros montarem a frase.",
+        "Para adivinhar, tente primeiro a palavra de Natal mais óbvia e depois outros nomes.",
+      ],
+      faq: [
+        ["Como se joga um jogo de desenhar de Natal?", "Um desenha uma palavra de Natal sem letras nem números e os outros adivinham. Aqui o jogo escolhe as palavras, cronometra cada desenho e marca os pontos, online ou num celular."],
+        ["É como mímica de Natal?", "Sim, mas desenhando em vez de atuar. Funciona bem em família, por videochamada e em festas onde nem todo mundo quer levantar."],
+        ["A família que está longe pode jogar?", "Sim. Escolha Online, mande o link e até 8 pessoas desenham e adivinham do próprio celular ou computador."],
+      ],
+    },
+    "scramble-christmas": {
+      intro:
+        "Um jogo grátis de palavras embaralhadas de Natal: desembaralhe palavras como RENA, PANETONE, PRESEPIO e FESTAO, uma de cada vez. Quatro listas de Natal (Natal, inverno, ceia e oficina de brinquedos), três níveis do fácil ao difícil e palavras novas a cada jogo, sem precisar imprimir.",
+      howTo: [
+        "Escolha fácil, médio ou difícil. Cada rodada tem de 6 a 8 palavras de Natal de um tema, e o tema é a sua pista.",
+        "Toque as letras na ordem para formar a palavra; toque numa letra colocada para devolvê-la.",
+        "Resolva todas as palavras para terminar. Ser rápido mantém o combo; uma dica coloca a próxima letra.",
+      ],
+      tips: [
+        "Procure primeiro finais comuns como -AO, -ES ou -AS.",
+        "Fale as letras em voz alta: ouvir ajuda a ver a palavra.",
+        "O fácil mostra a primeira letra, bom para as crianças.",
+      ],
+      faq: [
+        ["Tem palavras embaralhadas de Natal para imprimir?", "Este jogo é na tela e traz palavras novas sempre. Para uma lista com respostas, veja nosso guia de palavras embaralhadas de Natal com 30 desafios."],
+        ["Serve para crianças?", "O fácil usa palavras curtas e mostra a primeira letra; o difícil tem palavras longas para adultos."],
+        ["Dá para competir?", "Sim. Escolha Online e mande o link: todos desembaralham as mesmas palavras ao mesmo tempo."],
+      ],
+    },
     "bingo-christmas": {
       intro:
         "Bingo de Natal grátis: jogue online com a família onde ela estiver, contra o Hops e os amigos dele, ou abra o Sorteador para um bingo de Natal em casa com cartelas para imprimir. Escolha 75 ou 90 bolas, marque os números e grite primeiro cada prêmio.",
@@ -746,6 +860,44 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   tr: {
+    "hopsketch-christmas": {
+      intro:
+        "Ücretsiz bir yılbaşı çizim oyunu: biri yılbaşına ait bir kelimeyi çizer (bir geyik, bir kar küresi, bacada sıkışan Noel Baba), diğerleri bilmek için yarışır. Kalemle oynanan bir yılbaşı pandomimi gibi. Herkes kendi telefonundan çevrimiçi ya da tek telefonu sofrada dolaştırarak oynayın. 2–8 oyuncu.",
+      howTo: [
+        "Aynı cihaz'ı seçip telefonu dolaştırın ya da Çevrimiçi'yi seçip bağlantıyı aileye gönderin (yılbaşı kelimeleri zaten seçili).",
+        "Çizen kişi üç yılbaşı kelimesinden birini seçer: kolay, orta ya da daha çok puanlı zor.",
+        "Herkes tahmin yazar; doğru yerdeki harfler boşluklarını doldurur. Kelimeyi ilk yazan turu kazanır, çizen de yarısını alır.",
+      ],
+      tips: [
+        "Önce şekli, sonra ayrıntıları çiz: bir üçgen ve bir yıldız zaten çam ağacı der.",
+        "Uzun ifadelerde parçaları sırayla çiz, diğerleri cümleyi kursun.",
+        "Tahmin ederken önce en bariz yılbaşı kelimesini, sonra diğer adlarını dene.",
+      ],
+      faq: [
+        ["Yılbaşı çizim oyunu nasıl oynanır?", "Biri harf ya da rakam kullanmadan yılbaşına ait bir kelimeyi çizer, diğerleri tahmin eder. Burada oyun kelimeleri seçer, her çizimi süreler ve puanı tutar; çevrimiçi ya da tek telefonda."],
+        ["Yılbaşı pandomimi gibi mi?", "Evet, ama oynamak yerine çiziyorsunuz. Aileyle, görüntülü aramada ve herkesin ayağa kalkmak istemediği partilerde çok iyi gider."],
+        ["Uzaktaki aile katılabilir mi?", "Evet. Çevrimiçi'yi seç, bağlantıyı gönder; 8 kişiye kadar kendi telefonundan ya da bilgisayarından çizip tahmin eder."],
+      ],
+    },
+    "scramble-christmas": {
+      intro:
+        "Ücretsiz yılbaşı anagram oyunu: KIZAK, KESTANE, HEDİYE ve KARDANADAM gibi kelimeleri tek tek çöz. Dört yılbaşı listesi (yılbaşı, kış, sofra ve oyuncak atölyesi), kolaydan zora üç seviye ve her oyunda yeni kelimeler; yazdırmaya gerek yok.",
+      howTo: [
+        "Kolay, orta ya da zor seç. Her turda bir temadan 6–8 yılbaşı kelimesi var; tema senin ipucun.",
+        "Kelimeyi yazmak için harflere sırayla dokun; yerleştirdiğin bir harfe dokunursan geri gider.",
+        "Bitirmek için bütün kelimeleri çöz. Hızlı çözmek kombonu sürdürür; ipucu sıradaki harfi yerleştirir.",
+      ],
+      tips: [
+        "Önce -LER, -LAR gibi yaygın ekleri ara.",
+        "Harfleri sesli oku: duymak kelimeyi görmeyi kolaylaştırır.",
+        "Kolay seviye ilk harfi gösterir, küçükler için idealdir.",
+      ],
+      faq: [
+        ["Yazdırılabilir yılbaşı anagramları var mı?", "Bu oyun ekranda oynanır ve her seferinde yeni kelimeler verir. Cevaplı bir liste için 30 bulmacalı yılbaşı anagramları rehberimize bak."],
+        ["Çocuklar için uygun mu?", "Kolay seviye kısa kelimeler kullanır ve ilk harfi gösterir; zor seviyede büyükler için uzun kelimeler var."],
+        ["Yarışabilir miyiz?", "Evet. Çevrimiçi'yi seç ve bağlantıyı gönder: herkes aynı kelimeleri aynı anda çözer."],
+      ],
+    },
     "bingo-christmas": {
       intro:
         "Ücretsiz yılbaşı tombalası: ailenle nerede olursanız olun çevrimiçi oyna, Hops ve arkadaşlarına karşı oyna ya da Torba'yı açıp evde yazdırılabilir kartlarla yılbaşı tombalası çek. 90 ya da 75 top seç, sayıları işaretle ve her ödülü ilk sen bağır.",
@@ -992,6 +1144,44 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   fr: {
+    "hopsketch-christmas": {
+      intro:
+        "Un jeu de dessin de Noël gratuit : quelqu'un dessine un mot de Noël (un renne, une boule à neige, le Père Noël coincé dans la cheminée) et les autres se dépêchent de deviner. Des mimes de Noël, mais avec un crayon. En ligne, chacun sur son téléphone, ou en se passant un téléphone à table. De 2 à 8 joueurs.",
+      howTo: [
+        "Choisissez Même appareil et passez-vous le téléphone, ou En ligne et envoyez le lien à la famille (les mots de Noël sont déjà choisis).",
+        "Le dessinateur choisit un des trois mots de Noël : facile, moyen ou difficile, qui rapporte plus.",
+        "Tout le monde tape ses propositions ; les lettres bien placées remplissent vos cases. Le premier à taper le mot gagne le tour, le dessinateur marque la moitié.",
+      ],
+      tips: [
+        "Dessinez d'abord la forme, puis les détails : un triangle et une étoile disent déjà sapin de Noël.",
+        "Pour les expressions longues, dessinez les parties dans l'ordre et laissez les autres reconstituer la phrase.",
+        "Pour deviner, essayez d'abord le mot de Noël le plus évident, puis ses autres noms.",
+      ],
+      faq: [
+        ["Comment jouer à un jeu de dessin de Noël ?", "Une personne dessine un mot de Noël sans lettres ni chiffres, les autres devinent. Ici le jeu choisit les mots, chronomètre chaque dessin et compte les points, en ligne ou sur un téléphone."],
+        ["Est-ce comme les mimes de Noël ?", "Oui, mais on dessine au lieu de mimer. Idéal en famille, en visio et dans les soirées où tout le monde ne veut pas se lever."],
+        ["La famille éloignée peut-elle jouer ?", "Oui. Choisissez En ligne, envoyez le lien, et jusqu'à 8 personnes dessinent et devinent depuis leur téléphone ou leur ordinateur."],
+      ],
+    },
+    "scramble-christmas": {
+      intro:
+        "Un jeu gratuit de mots mélangés de Noël : remettez dans l'ordre des mots comme SAPIN, BUCHE, TRAINEAU et GUIRLANDE, un par un. Quatre listes de Noël (Noël, hiver, réveillon et atelier du Père Noël), trois niveaux de facile à difficile et de nouveaux mots à chaque partie, rien à imprimer.",
+      howTo: [
+        "Choisissez facile, moyen ou difficile. Chaque manche a 6 à 8 mots de Noël d'un même thème, et le thème est votre indice.",
+        "Touchez les lettres dans l'ordre pour former le mot ; touchez une lettre placée pour la renvoyer.",
+        "Trouvez tous les mots pour finir. Aller vite garde le combo ; un indice place la lettre suivante.",
+      ],
+      tips: [
+        "Cherchez d'abord les fins courantes comme -EAU, -ES ou -ON.",
+        "Lisez les lettres à voix haute : les entendre aide à voir le mot.",
+        "Le niveau facile montre la première lettre, idéal pour les petits.",
+      ],
+      faq: [
+        ["Existe-t-il des mots mélangés de Noël à imprimer ?", "Ce jeu se joue à l'écran et donne de nouveaux mots à chaque fois. Pour une liste avec solutions, voyez notre guide de mots mélangés de Noël avec 30 énigmes."],
+        ["Est-ce adapté aux enfants ?", "Le niveau facile utilise des mots courts et montre la première lettre ; le difficile a de longs mots pour les grands."],
+        ["Peut-on faire la course ?", "Oui. Choisissez En ligne et envoyez le lien : tout le monde remet les mêmes mots en ordre en même temps."],
+      ],
+    },
     "bingo-christmas": {
       intro:
         "Loto de Noël gratuit : jouez en ligne en famille où que vous soyez, contre Hops et ses amis, ou ouvrez le Tirage pour un loto de Noël à la maison avec des cartons à imprimer. Choisissez 90 ou 75 boules, marquez les numéros et criez le premier à chaque gain.",
@@ -1238,6 +1428,44 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   de: {
+    "hopsketch-christmas": {
+      intro:
+        "Ein kostenloses Weihnachts-Zeichenspiel: Einer zeichnet ein Weihnachtswort (ein Rentier, eine Schneekugel, den Weihnachtsmann im Kamin), alle anderen raten um die Wette. Wie Pantomime zu Weihnachten, nur mit Stift. Online, jeder am eigenen Handy, oder reihum an einem Handy am Tisch. 2 bis 8 Spieler.",
+      howTo: [
+        "Wähle Ein Gerät und gebt das Handy herum, oder Online und schick den Link an die Familie (die Weihnachtswörter sind schon ausgewählt).",
+        "Wer zeichnet, wählt eines von drei Weihnachtswörtern: leicht, mittel oder schwer für mehr Punkte.",
+        "Alle tippen Vorschläge; Buchstaben an der richtigen Stelle füllen deine Lücken. Wer das Wort zuerst tippt, gewinnt die Runde, der Zeichner bekommt die Hälfte.",
+      ],
+      tips: [
+        "Erst die Form, dann die Details: Ein Dreieck mit Stern sagt schon Tannenbaum.",
+        "Bei langen Begriffen die Teile der Reihe nach zeichnen und die anderen den Satz bauen lassen.",
+        "Beim Raten erst das naheliegende Weihnachtswort versuchen, dann andere Namen dafür.",
+      ],
+      faq: [
+        ["Wie spielt man ein Weihnachts-Zeichenspiel?", "Einer zeichnet ein Weihnachtswort ohne Buchstaben oder Zahlen, die anderen raten. Hier wählt das Spiel die Wörter, stoppt die Zeit und zählt die Punkte, online oder an einem Handy."],
+        ["Ist es wie Weihnachts-Pantomime?", "Ja, nur dass man zeichnet statt vorspielt. Gut für Familien, Videoanrufe und Feiern, bei denen nicht jeder aufstehen will."],
+        ["Können Verwandte in der Ferne mitspielen?", "Ja. Wähle Online, schick den Link, und bis zu 8 Leute zeichnen und raten vom eigenen Handy oder Computer."],
+      ],
+    },
+    "scramble-christmas": {
+      intro:
+        "Ein kostenloser Weihnachts-Buchstabensalat zum Online-Spielen: Bring Weihnachtswörter wie SCHLITTEN, STOLLEN, KRIPPE und LAMETTA wieder in Ordnung, eins nach dem anderen. Vier Weihnachtslisten (Weihnachten, Winter, Weihnachtsessen und Wichtelwerkstatt), drei Stufen von leicht bis schwer und in jedem Spiel neue Wörter, ganz ohne Ausdrucken.",
+      howTo: [
+        "Wähle leicht, mittel oder schwer. Jede Runde hat 6 bis 8 Weihnachtswörter aus einem Thema, und das Thema ist dein Hinweis.",
+        "Tippe die Buchstaben der Reihe nach an; tippe einen gesetzten Buchstaben an, um ihn zurückzuschicken.",
+        "Löse alle Wörter, um fertig zu werden. Schnelles Lösen hält die Kombo; ein Tipp setzt den nächsten Buchstaben.",
+      ],
+      tips: [
+        "Such zuerst nach häufigen Endungen wie -EN, -ER oder -CHEN.",
+        "Lies die Buchstaben laut: Hören hilft, das Wort zu sehen.",
+        "Leicht zeigt den ersten Buchstaben, gut für jüngere Kinder.",
+      ],
+      faq: [
+        ["Gibt es einen Weihnachts-Buchstabensalat zum Ausdrucken?", "Dieses Spiel läuft am Bildschirm und mischt jedes Mal neue Wörter. Eine Liste mit Lösungen gibt es in unserem Ratgeber Buchstabensalat zu Weihnachten mit 30 Rätseln."],
+        ["Ist es für Kinder geeignet?", "Leicht nutzt kurze Wörter und zeigt den ersten Buchstaben; schwer hat lange Wörter für Erwachsene."],
+        ["Können wir gegeneinander spielen?", "Ja. Wähle Online und schick den Link: Alle lösen dieselben Wörter gleichzeitig."],
+      ],
+    },
     "bingo-christmas": {
       intro:
         "Weihnachtsbingo kostenlos: online mit der Familie spielen, egal wo sie ist, gegen Hops und seine Freunde antreten oder die Ziehung für ein Weihnachtsbingo zu Hause öffnen und Karten ausdrucken. Wähl 90 oder 75 Kugeln, markiere die Zahlen und ruf bei jedem Gewinn als Erster.",
@@ -1484,6 +1712,44 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   it: {
+    "hopsketch-christmas": {
+      intro:
+        "Un gioco di disegno di Natale gratis: uno disegna una parola di Natale (una renna, una palla di neve, Babbo Natale incastrato nel camino) e gli altri fanno a gara per indovinarla. Come il mimo di Natale, ma con la matita. Online, ognuno dal suo telefono, oppure passando un telefono a tavola. Da 2 a 8 giocatori.",
+      howTo: [
+        "Scegli Stesso dispositivo e passatevi il telefono, oppure Online e manda il link alla famiglia (le parole di Natale sono già scelte).",
+        "Chi disegna sceglie una di tre parole di Natale: facile, media o difficile, che vale di più.",
+        "Tutti scrivono le risposte; le lettere al posto giusto riempiono i tuoi spazi. Il primo a scrivere la parola vince il turno, e chi disegna prende la metà.",
+      ],
+      tips: [
+        "Disegna prima la forma e poi i dettagli: un triangolo e una stella dicono già albero di Natale.",
+        "Per le frasi lunghe disegna le parti in ordine e lascia che gli altri compongano la frase.",
+        "Per indovinare prova prima la parola di Natale più ovvia, poi gli altri nomi.",
+      ],
+      faq: [
+        ["Come si gioca a un gioco di disegno di Natale?", "Uno disegna una parola di Natale senza lettere né numeri, gli altri indovinano. Qui il gioco sceglie le parole, cronometra ogni disegno e tiene i punti, online o su un telefono."],
+        ["È come il mimo di Natale?", "Sì, ma si disegna invece di recitare. Va benissimo in famiglia, in videochiamata e alle feste dove non tutti vogliono alzarsi."],
+        ["Possono giocare i parenti lontani?", "Sì. Scegli Online, manda il link e fino a 8 persone disegnano e indovinano dal proprio telefono o computer."],
+      ],
+    },
+    "scramble-christmas": {
+      intro:
+        "Un gioco gratis di parole mescolate di Natale: rimetti in ordine parole come SLITTA, PANETTONE, PRESEPE e FESTONE, una alla volta. Quattro liste di Natale (Natale, inverno, cenone e laboratorio dei giocattoli), tre livelli da facile a difficile e parole nuove a ogni partita, senza stampare nulla.",
+      howTo: [
+        "Scegli facile, medio o difficile. Ogni manche ha da 6 a 8 parole di Natale di un tema, e il tema è il tuo indizio.",
+        "Tocca le lettere in ordine per formare la parola; tocca una lettera già messa per rimandarla indietro.",
+        "Risolvi tutte le parole per finire. Andare veloce tiene la combo; un aiuto mette la lettera successiva.",
+      ],
+      tips: [
+        "Cerca prima finali comuni come -ONE, -INO o -ETTA.",
+        "Leggi le lettere ad alta voce: sentirle aiuta a vedere la parola.",
+        "Il livello facile mostra la prima lettera, adatto ai più piccoli.",
+      ],
+      faq: [
+        ["Ci sono parole mescolate di Natale da stampare?", "Questo gioco è sullo schermo e dà parole nuove ogni volta, quindi non finiscono mai."],
+        ["Va bene per i bambini?", "Il facile usa parole corte e mostra la prima lettera; il difficile ha parole lunghe per i grandi."],
+        ["Possiamo sfidarci?", "Sì. Scegli Online e manda il link: tutti riordinano le stesse parole nello stesso momento."],
+      ],
+    },
     "bingo-christmas": {
       intro:
         "Tombola di Natale gratis: gioca online con la famiglia ovunque sia, contro Hops e i suoi amici, oppure apri il Tabellone per la tombola di Natale in casa con le cartelle da stampare. Scegli 90 o 75 numeri, segna i numeri e grida per primo ogni premio.",
@@ -1730,6 +1996,44 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
     },
   },
   pl: {
+    "hopsketch-christmas": {
+      intro:
+        "Darmowa świąteczna gra w rysowanie: jedna osoba rysuje świąteczne słowo (renifera, śnieżną kulę, Mikołaja w kominie), a reszta ściga się, kto pierwszy zgadnie. Jak świąteczne kalambury, tylko z ołówkiem. Grajcie online, każdy na swoim telefonie, albo podawajcie sobie jeden telefon przy stole. Od 2 do 8 graczy.",
+      howTo: [
+        "Wybierz Jedno urządzenie i podawajcie sobie telefon albo Online i wyślij link rodzinie (świąteczne słowa są już wybrane).",
+        "Rysujący wybiera jedno z trzech świątecznych słów: łatwe, średnie albo trudne, za więcej punktów.",
+        "Wszyscy wpisują odpowiedzi; litery na dobrym miejscu wypełniają twoje luki. Kto pierwszy wpisze słowo, wygrywa turę, a rysujący dostaje połowę.",
+      ],
+      tips: [
+        "Najpierw kształt, potem szczegóły: trójkąt i gwiazda to już choinka.",
+        "Przy długich hasłach rysuj części po kolei i pozwól innym złożyć zdanie.",
+        "Zgadując, wpisz najpierw najbardziej oczywiste świąteczne słowo, a potem inne nazwy.",
+      ],
+      faq: [
+        ["Jak grać w świąteczną grę w rysowanie?", "Jedna osoba rysuje świąteczne słowo bez liter i cyfr, reszta zgaduje. Tu gra wybiera słowa, mierzy czas i liczy punkty, online albo na jednym telefonie."],
+        ["Czy to jak świąteczne kalambury?", "Tak, tylko rysujesz zamiast pokazywać. Sprawdza się w rodzinie, przez wideorozmowę i na imprezach, gdzie nie każdy chce wstawać."],
+        ["Czy rodzina z daleka może dołączyć?", "Tak. Wybierz Online, wyślij link, a maksymalnie 8 osób rysuje i zgaduje ze swoich telefonów lub komputerów."],
+      ],
+    },
+    "scramble-christmas": {
+      intro:
+        "Darmowa gra w świąteczne anagramy: ułóż z rozsypanych liter słowa takie jak SANIE, KARP, CHOINKA i OPŁATEK, jedno po drugim. Cztery świąteczne listy (święta, zima, Wigilia i warsztat Mikołaja), trzy poziomy od łatwego do trudnego i nowe słowa w każdej grze, bez drukowania.",
+      howTo: [
+        "Wybierz poziom łatwy, średni lub trudny. Każda runda ma od 6 do 8 świątecznych słów z jednego tematu, a temat jest twoją wskazówką.",
+        "Dotykaj liter po kolei, żeby ułożyć słowo; dotknij postawionej litery, żeby ją cofnąć.",
+        "Rozwiąż wszystkie słowa, żeby skończyć. Szybkie rozwiązania podtrzymują combo; podpowiedź stawia kolejną literę.",
+      ],
+      tips: [
+        "Najpierw szukaj typowych końcówek, jak -KA, -EK czy -IE.",
+        "Czytaj litery na głos: słysząc je, łatwiej zobaczyć słowo.",
+        "Poziom łatwy pokazuje pierwszą literę, dobry dla młodszych dzieci.",
+      ],
+      faq: [
+        ["Czy są świąteczne anagramy do druku?", "Ta gra działa na ekranie i za każdym razem daje nowe słowa, więc nigdy się nie kończą."],
+        ["Czy nadaje się dla dzieci?", "Poziom łatwy ma krótkie słowa i pokazuje pierwszą literę; trudny ma długie słowa dla dorosłych."],
+        ["Czy możemy się ścigać?", "Tak. Wybierz Online i wyślij link: wszyscy układają te same słowa jednocześnie."],
+      ],
+    },
     "bingo-christmas": {
       intro:
         "Bingo świąteczne za darmo: graj online z rodziną, gdziekolwiek jest, z Hopsem i jego przyjaciółmi albo otwórz Losowanie i poprowadź świąteczne bingo w domu z kartami do druku. Wybierz 90 lub 75 kul, zaznaczaj liczby i jako pierwszy wołaj przy każdej nagrodzie.",

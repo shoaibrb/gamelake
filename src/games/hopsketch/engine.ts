@@ -12,6 +12,7 @@
 import type { Locale } from "@/lib/i18n";
 import { cleanHead, MAX_STROKE_CHARS, validPts, type Head, type Op, type OpOut, type Piece } from "../drawtogether/engine";
 import { WORDS } from "./words";
+import { XMAS_WORDS } from "./xmasWords";
 
 export const TURN_SECONDS = [60, 80, 100] as const;
 export const ROUND_COUNTS = [1, 2, 3] as const;
@@ -49,6 +50,8 @@ type Seeded = () => number;
 export type HS = {
   n: number;
   lang: Locale;
+  /** Word list: "xmas" draws Christmas words (the Christmas Drawing Game page, table option `theme`). */
+  theme?: "xmas";
   rounds: number;
   turnMs: number;
   phase: Phase;
@@ -163,7 +166,7 @@ function rnd(s: HS): number {
 }
 
 function pickWords(s: HS): { w: string; d: Diff }[] {
-  const lists = WORDS[s.lang] ?? WORDS.en;
+  const lists = (s.theme === "xmas" ? XMAS_WORDS : WORDS)[s.lang] ?? WORDS.en;
   const out: { w: string; d: Diff }[] = [];
   ([0, 1, 2] as Diff[]).forEach((d) => {
     const pool = [lists.e, lists.m, lists.h][d];
@@ -176,7 +179,7 @@ function pickWords(s: HS): { w: string; d: Diff }[] {
 
 /* ---------------- the game ---------------- */
 
-export type HsOptions = { rounds?: number; seconds?: number };
+export type HsOptions = { rounds?: number; seconds?: number; theme?: string };
 
 export function newGame(n: number, lang: Locale, seed: number, now: number, bots: boolean[] = [], opt: HsOptions = {}): HS {
   const rounds = ROUND_COUNTS.includes(opt.rounds as 1) ? (opt.rounds as number) : n > 5 ? 1 : 2;
@@ -184,6 +187,7 @@ export function newGame(n: number, lang: Locale, seed: number, now: number, bots
   const s: HS = {
     n,
     lang,
+    ...(opt.theme === "xmas" ? { theme: "xmas" as const } : {}),
     rounds,
     turnMs: secs * 1000,
     phase: "pick",

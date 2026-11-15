@@ -58,7 +58,8 @@ function Blanks({ mask }: { mask: (string | null)[] }) {
   );
 }
 
-export function Hopsketch({ locale }: { locale: Locale }) {
+/** `xmas`: the Christmas Drawing Game page (Christmas words on one device, and preselected for online tables). */
+export function Hopsketch({ locale, xmas = false }: { locale: Locale; xmas?: boolean }) {
   const t = hsStrings[locale];
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
@@ -476,7 +477,7 @@ export function Hopsketch({ locale }: { locale: Locale }) {
   /* ---------- same device ---------- */
   const startLocal = () => {
     unlock();
-    local.current = newGame(count, locale, Math.floor(Math.random() * 2 ** 31), Date.now(), [], { rounds: laps, seconds: secs });
+    local.current = newGame(count, locale, Math.floor(Math.random() * 2 ** 31), Date.now(), [], { rounds: laps, seconds: secs, theme: xmas ? "xmas" : undefined });
     // on one device the word pick waits for the artist (no clock while the device is passed round)
     local.current.phaseEnds = Infinity;
     recorded.current = false;
@@ -953,7 +954,7 @@ export function Hopsketch({ locale }: { locale: Locale }) {
       help={t.help}
       lesson={lesson}
       teach={{ onClick: teach }}
-      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="hopsketch" intro={t.onlineIntro} noHops /> : undefined}
+      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="hopsketch" intro={t.onlineIntro} noHops preset={xmas ? { theme: "xmas" } : undefined} /> : undefined}
       below={online && !box.room ? <OnlineBar table={table} locale={locale} showTurn={false} /> : undefined}
     >
       <div ref={wrapRef} className={s.wrap}>
