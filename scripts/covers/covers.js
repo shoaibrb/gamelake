@@ -4298,6 +4298,43 @@ function crosswordXmasN() {
   return o;
 }
 
+/* ---------- Fireworks Countdown: gold, pink and cyan bursts over a night skyline, a glowing ring and a rocket on its way ---------- */
+function fireworksN() {
+  let o = bgFill("#2A2466", "#0D1420", { light: "#5B4FB8", lo: 0.35, lx: 50, ly: 10, vig: 0.3 });
+  const rnd = rng(2027);
+  for (let i = 0; i < 46; i++) o += `<circle cx="${f(rnd() * 400)}" cy="${f(rnd() * 270)}" r="${f(0.8 + rnd() * 1.6)}" fill="#fff" opacity="${f(0.25 + rnd() * 0.5)}"/>`;
+  // a crescent moon
+  o += `<circle cx="348" cy="52" r="20" fill="#FFF3D6"/><circle cx="357" cy="45" r="19" fill="#2B2668"/>`;
+  const burst = (cx, cy, R, col, n, w) => {
+    let b = glowAt(cx, cy, R * 0.9, col, 0.35, 24);
+    for (let k = 0; k < n; k++) {
+      const a = (k / n) * Math.PI * 2;
+      const r0 = R * 0.18, r1 = R * (0.82 + 0.18 * ((k * 7) % 3) / 2);
+      b += `<path d="M${f(cx + Math.cos(a) * r0)} ${f(cy + Math.sin(a) * r0)} L${f(cx + Math.cos(a) * r1)} ${f(cy + Math.sin(a) * r1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+      b += `<circle cx="${f(cx + Math.cos(a) * (r1 + 7))}" cy="${f(cy + Math.sin(a) * (r1 + 7))}" r="${f(w * 0.9)}" fill="#FFF8E1"/>`;
+    }
+    return b + `<circle cx="${cx}" cy="${cy}" r="${f(R * 0.12)}" fill="#FFF8E1"/>`;
+  };
+  // the ring the next rocket will chain on
+  o += `<circle cx="250" cy="150" r="92" fill="none" stroke="#FF5FA2" stroke-width="14" opacity=".18"/><circle cx="250" cy="150" r="92" fill="none" stroke="#FF5FA2" stroke-width="3" opacity=".9"/>`;
+  o += burst(250, 150, 64, "#FF5FA2", 14, 4.5);
+  o += burst(116, 112, 72, "#FFD36B", 16, 5);
+  o += burst(316, 250, 40, "#5FE3FF", 12, 3.5);
+  // a gold rocket climbing to the ring's edge
+  o += `<path d="M178 330 Q172 290 186 236" stroke="#FFD36B" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/><circle cx="187" cy="232" r="7" fill="#FFF8E1"/>`;
+  o += sparkle(70, 230, 9, "#C8F53B") + sparkle(372, 150, 7, "#FFF6C8", 0.9);
+  // the skyline with lit windows
+  let x = -4, sky = "";
+  const r2 = rng(31);
+  while (x < 404) {
+    const w = 22 + r2() * 30, h = 34 + r2() * 56 + (r2() < 0.2 ? 40 : 0);
+    sky += `<rect x="${f(x)}" y="${f(400 - h)}" width="${f(w)}" height="${f(h)}" fill="#0A0F22"/>`;
+    for (let wy = 400 - h + 8; wy < 392; wy += 11) for (let wx = x + 5; wx < x + w - 6; wx += 9) if (r2() < 0.3) sky += `<rect x="${f(wx)}" y="${f(wy)}" width="4" height="5" fill="#FFD36B" opacity=".6"/>`;
+    x += w + 2;
+  }
+  return o + sky;
+}
+
 /* ---------- Christmas Word Scramble (variant page): baubles with letters dropping into cream slots spelling SLEIGH ---------- */
 function scrambleXmasN() {
   let o = bgFill("#1E5A45", "#0A2A24", { light: "#FFE7A8", lo: 0.26, lx: 50, ly: 18, vig: 0.34 });
@@ -5075,6 +5112,7 @@ const COVERS = {
   brickbreaker: brickbreakerSunA,
   pinball,
   whackamole,
+  fireworks: fireworksN,
   airhockey,
   dinorun,
   pingpong: pingpongStadium,

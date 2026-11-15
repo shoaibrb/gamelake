@@ -985,6 +985,31 @@ const tr: GuideSet = {
         ["Pinball'u çevrim içi biriyle oynayabilir miyim?", "Evet. 3 dakikalık puan yarışı için Yarış'ı seç: ikiniz de aynı masayı ve aynı şansı alırsınız, süre bitince yüksek puan kazanır. Bir arkadaşınla oynamak için bağlantı gönder."],
       ],
     },
+    fireworks: {
+      intro:
+        "Havai Fişek ücretsiz bir oyun: roket atmak için şehrin üstündeki gece gökyüzüne dokun, önceki havai fişeklerin parlayan halkalarında patlatarak zincir kur ve gökyüzü halkalarla dolunca Büyük Roket'i ateşle. Her gösteri 10 saniyelik bir geri sayım finaliyle biter; Gece yarısı modu kendi saat diliminde yılbaşı gece yarısına geri sayar, böylece tam yeni yıla kadar oynarsın. İndirme yok, telefonda ya da bilgisayarda.",
+      howTo: [
+        "Gökyüzünde istediğin yere dokun (ya da tıkla). Çatılardan bir roket kalkar ve dokunduğun yerde patlar.",
+        "Her patlama büyüyüp sönen parlak bir halka bırakır. Halka hâlâ parlarken bir sonraki roketi kenarında patlatırsan zincir kurarsın: her halka daha çok değerlidir, ×10'a kadar.",
+        "Hiçbir halkaya denk gelmeyen patlama az puan verir ve yeni zincir başlatır. Havada aynı anda üç roket olabilir.",
+        "Zincirler Büyük Roket göstergesini doldurur. Dolunca Büyük Roket'e (ya da Boşluk'a) bas: tüm parlayan halkaları bir anda bağlayan dev altın bir fişek.",
+        "Son 10 saniye final: gökyüzünde büyük bir geri sayım, her roket altın olur ve çift puan getirir. Kolay, Orta ve Zor bir dakikalık gösterilerdir; Gece yarısı 31 Aralık'ta gerçek yılbaşına sayar (yılın geri kalanında bir dakikalık prova).",
+      ],
+      tips: [
+        "Halkanın tam üstüne değil, biraz dışına nişan al: roket yarım saniyede varır ve halka büyümeye devam eder.",
+        "Her yere dokunmak yerine tek bir zinciri sürdür. 10'lu zincir her patlamayı tek patlamanın on katı yapar.",
+        "Büyük Roket'i gökyüzü yeni halkalarla doluyken ateşle: yuttuğu her halka için puan verir.",
+        "Final için halka sakla: son 10 saniyedeki zincirler çift puan.",
+        "Takıldın mı? Öğret'i aç: Hops, roketin vardığında en iyi hedefin kenarının olacağı yere yeşil bir halka çizer. Yardımlı oyunlar alıştırmadır.",
+      ],
+      faq: [
+        ["Havai Fişek nasıl oynanır?", "Roket atmak için gökyüzüne dokun. Her patlama bir halka bırakır; bir sonraki roketi halkanın parlayan kenarında patlatmak daha çok puanlı bir zincir kurar. Zincirler Büyük Roket'i doldurur ve her gösteri 10 saniyelik geri sayımla biter."],
+        ["Yılbaşına geri sayıyor mu?", "Evet. 31 Aralık'ta Gece yarısı'nı seç; oyun kendi saat dilimindeki gece yarısına kadar sürer ve son 10 saniye ekranda büyük rakamlarla sayılır. Diğer günlerde bir dakikalık prova geri sayımdır."],
+        ["Partide televizyona yansıtabilir miyim?", "Evet. Televizyona bağlı bir dizüstünde tam ekran aç ya da telefonunu yansıt: finaldeki rakamlar odanın öbür ucundan okunur."],
+        ["Ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayardaki tarayıcıda ücretsiz; indirme ya da hesap yok."],
+        ["Kolay, Orta ve Zor arasında ne değişir?", "Halkalar: Kolay'da daha uzun sürer, daha çok büyür ve kenarı daha kalındır. Zor'da daha çabuk söner ve kenar incedir, zincir için iyi zamanlama gerekir."],
+      ],
+    },
     whackamole: {
       intro:
         "Köstebek Vurma, güneşli bir göl kıyısında oynanan klasik köstebek oyunu: köstebekler çamur deliklerinden çıkar, sen de onlar saklanmadan oyuncak tokmağınla vurursun. Altın köstebekler daha çok puan verir, uykucu kaplumbağa puan kaybettirir ve her tur 60 saniye sürer. Telefonda ya da bilgisayarda ücretsiz oyna, günlük turu dene ya da bir arkadaşınla online yarış.",

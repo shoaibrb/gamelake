@@ -32,7 +32,9 @@ export function christmasSeason(d = new Date()): boolean {
   return d.toISOString().slice(0, 10) < SEASON_END;
 }
 /** Inline <head> script: the visitor's own date decides, so the header turns on without a new build. */
-export const seasonScript = `(function(){try{var n=new Date(),k=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2);if((k>="${NAV_START}"&&k<"${SEASON_END}")||/[?&]xmas=1/.test(location.search))document.documentElement.dataset.xmas="1"}catch(e){}})();`;
+/** From this day to SEASON_END the header's New Year pill (newyear.ts) replaces the Christmas one (<html data-nye>). */
+export const NYE_START = "2026-12-26";
+export const seasonScript = `(function(){try{var n=new Date(),k=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2),d=document.documentElement.dataset;if((k>="${NAV_START}"&&k<"${SEASON_END}")||/[?&]xmas=1/.test(location.search))d.xmas="1";if((k>="${NYE_START}"&&k<"${SEASON_END}")||/[?&]nyepill=1/.test(location.search))d.nye="1"}catch(e){}})();`;
 
 /** An entry is a game or one of its variation pages. */
 export type XEntry = { game: Game; variant?: Variant; name: Record<Locale, string> };

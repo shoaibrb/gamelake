@@ -985,6 +985,31 @@ const pt: GuideSet = {
         ["Posso jogar pinball online contra alguém?", "Sim. Escolha Corrida para uma disputa de pontos de 3 minutos: vocês dois têm a mesma mesa e a mesma sorte, e vence a maior pontuação. Envie um link para jogar com um amigo."],
       ],
     },
+    fireworks: {
+      intro:
+        "Fogos de Artifício é um jogo grátis: toque no céu noturno sobre a cidade para lançar foguetes, estoure-os nos anéis brilhantes dos anteriores para formar correntes e guarde o Foguetão para um céu cheio de anéis. Todo show termina com uma contagem regressiva de 10 segundos, e o modo Meia-noite conta até a virada do Ano-Novo no seu fuso horário, para jogar até a hora dos fogos. Sem download, no celular ou no computador.",
+      howTo: [
+        "Toque (ou clique) em qualquer lugar do céu. Um foguete sobe dos telhados e estoura onde você tocou.",
+        "Cada estouro deixa um anel brilhante que cresce e se apaga. Estoure o próximo foguete na borda de um anel enquanto ele brilha para encadear: cada elo vale mais, até ×10.",
+        "Um estouro fora de todos os anéis vale pouco e começa uma nova corrente. Você pode ter três foguetes no ar ao mesmo tempo.",
+        "As correntes enchem o Foguetão. Quando estiver cheio, toque em Foguetão (ou Espaço): uma bomba dourada gigante que liga todos os anéis de uma vez.",
+        "Os últimos 10 segundos são o grand finale: uma grande contagem regressiva no céu, todo foguete fica dourado e vale o dobro. Fácil, Médio e Difícil duram um minuto; Meia-noite conta até o Ano-Novo de verdade em 31 de dezembro (no resto do ano é um minuto de treino).",
+      ],
+      tips: [
+        "Mire um pouco fora do anel, não nele: o foguete leva meio segundo e o anel continua crescendo.",
+        "Mantenha uma corrente em vez de tocar em todo lugar. Uma corrente de 10 faz cada estouro valer dez vezes mais.",
+        "Solte o Foguetão quando o céu estiver cheio de anéis novos: ele pontua por cada anel que engole.",
+        "Guarde anéis para o final: correntes nos últimos 10 segundos valem em dobro.",
+        "Travou? Ligue o Me ensina: o Hops desenha um anel verde-limão onde estará a borda do melhor alvo quando o foguete chegar. Partidas com ajuda são treino.",
+      ],
+      faq: [
+        ["Como se joga Fogos de Artifício?", "Toque no céu para lançar foguetes. Cada estouro deixa um anel; estourar o próximo foguete na borda brilhante forma uma corrente que vale mais. As correntes enchem o Foguetão e todo show termina com uma contagem regressiva de 10 segundos."],
+        ["Tem contagem regressiva para o Ano-Novo?", "Sim. Escolha Meia-noite em 31 de dezembro e o jogo vai até a meia-noite do seu fuso horário, com os últimos 10 segundos em números enormes. Nos outros dias é um minuto de treino."],
+        ["Dá para colocar na TV na festa?", "Sim. Abra em tela cheia num notebook ligado à TV ou espelhe o celular: os números do final dão para ler de longe."],
+        ["É grátis?", "Sim. É grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
+        ["O que muda entre Fácil, Médio e Difícil?", "Os anéis: no Fácil duram mais, crescem mais e têm a borda mais larga. No Difícil se apagam mais rápido e a borda é fina, então encadear exige timing."],
+      ],
+    },
     whackamole: {
       intro:
         "Acerte a Toupeira é o clássico jogo de whack a mole na margem ensolarada de um lago: as toupeiras saem dos buracos de lama e você acerta elas com um martelo de brinquedo antes que se escondam de novo. Toupeiras douradas valem mais, a tartaruga dorminhoca tira pontos e cada rodada dura 60 segundos. Jogue grátis no celular ou no computador, faça a rodada diária ou dispute uma corrida online com um amigo.",

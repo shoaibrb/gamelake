@@ -984,6 +984,31 @@ const en: GuideSet = {
         ["Can I play pinball online against someone?", "Yes. Choose Race to play a 3-minute score race: you both get the same table and the same luck, and the higher score when the clock stops wins. Send a link to play a friend."],
       ],
     },
+    fireworks: {
+      intro:
+        "Fireworks Countdown is a free fireworks game: tap the night sky over the city to launch rockets, burst them on the glowing rings of earlier fireworks to build chains, and save up the Big one for a sky full of rings. Every show ends with a 10-second countdown finale, and Midnight mode counts down to New Year's midnight in your own time zone, so you can play it right up to the fireworks. No download, on phone or computer.",
+      howTo: [
+        "Tap (or click) anywhere in the sky. A rocket flies up from the rooftops and bursts where you tapped.",
+        "Every burst leaves a glowing ring that widens and fades. Burst the next rocket on a ring's edge while it still glows to make a chain: each link scores more, up to ×10.",
+        "A burst that misses every ring scores a little and starts a new chain. You can have three rockets in the air at once.",
+        "Chains fill the Big one meter. When it's full, press Big one (or Space): a giant gold shell that links every glowing ring at once.",
+        "The last 10 seconds are the finale: a big countdown on the sky, every rocket turns gold and scores double. Easy, Medium and Hard are one-minute shows; Midnight counts down to the real New Year on 31 December (and is a practice minute the rest of the year).",
+      ],
+      tips: [
+        "Aim a little outside the ring, not at it: the rocket takes half a second to get there and the ring keeps widening.",
+        "Keep one chain going rather than tapping everywhere. A chain of 10 makes every burst worth ten times a lone one.",
+        "Fire the Big one when the sky is full of fresh rings: it scores for every ring it swallows.",
+        "Save some rings for the finale: chains in the last 10 seconds score double.",
+        "Stuck? Turn on Teach me: Hops draws a lime ring where the best target's edge will be when your rocket arrives. Coached shows are practice and don't set a best score.",
+      ],
+      faq: [
+        ["How do you play Fireworks Countdown?", "Tap the sky to launch rockets. Each burst leaves a ring; bursting the next rocket on a ring's glowing edge builds a chain worth more points. Chains fill the Big one, and every show ends with a 10-second countdown finale."],
+        ["Does it count down to New Year?", "Yes. Pick Midnight on 31 December and the show runs until midnight in your own time zone, with the last 10 seconds as a big on-screen countdown. On other days Midnight is a one-minute practice countdown."],
+        ["Can I put it on the TV for a party?", "Yes. Open it full screen on a laptop connected to the TV, or cast your phone: the finale's numbers are big enough to read across the room."],
+        ["Is the fireworks game free?", "Yes. It's free in your browser on phone, tablet or computer, with no download and no account."],
+        ["What changes on Easy, Medium and Hard?", "The rings: on Easy they last longer, grow wider and have a thicker edge to hit. On Hard they fade faster and the edge is thin, so chains take real timing."],
+      ],
+    },
     whackamole: {
       intro:
         "Whack-a-Mole is the classic tap-the-mole game, set on a sunny lake shore: moles pop out of their mud holes and you bonk them with a soft toy mallet before they duck back down. Golden moles are worth extra, the sleepy turtle costs points, and every round lasts 60 seconds. Play free on your phone or computer, take the Daily round, or race a friend online.",

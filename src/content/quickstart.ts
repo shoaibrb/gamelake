@@ -463,6 +463,16 @@ const QUICK: Record<string, Quick> = {
     it: ["Trascina verso il basso e rilascia per lanciare la pallina.", "Tocca la metà sinistra o destra per azionare quella paletta.", "Evita che la pallina scivoli oltre le palette."],
     pl: ["Pociągnij w dół i puść, by wystrzelić kulę.", "Dotknij lewej lub prawej połowy, by użyć flippera.", "Nie pozwól, by kula wpadła pod flippery."],
   },
+  fireworks: {
+    en: ["Tap the sky to launch a rocket.", "Burst it on a ring's glowing edge to chain.", "Chains fill the Big one; the last 10 seconds score double."],
+    es: ["Toca el cielo para lanzar un cohete.", "Haz que explote en el borde de un anillo para encadenar.", "Las cadenas llenan el Gran cohete; los últimos 10 s valen doble."],
+    pt: ["Toque no céu para lançar um foguete.", "Estoure na borda de um anel para encadear.", "As correntes enchem o Foguetão; os últimos 10 s valem em dobro."],
+    tr: ["Roket atmak için gökyüzüne dokun.", "Zincir için halkanın parlayan kenarında patlat.", "Zincirler Büyük Roket'i doldurur; son 10 saniye çift puan."],
+    fr: ["Touchez le ciel pour lancer une fusée.", "Faites-la éclater sur le bord d'un anneau pour enchaîner.", "Les chaînes remplissent la Grosse fusée ; les 10 dernières s comptent double."],
+    de: ["Tipp in den Himmel, um eine Rakete zu starten.", "Lass sie auf dem Rand eines Rings platzen für eine Kette.", "Ketten füllen den Kracher; die letzten 10 s zählen doppelt."],
+    it: ["Tocca il cielo per lanciare un razzo.", "Fallo esplodere sul bordo di un anello per fare catena.", "Le catene riempiono il Botto; gli ultimi 10 s valgono doppio."],
+    pl: ["Dotknij nieba, żeby wystrzelić rakietę.", "Wybuch na brzegu kręgu robi łańcuch.", "Łańcuchy ładują Petardę; ostatnie 10 s liczy się podwójnie."],
+  },
   whackamole: {
     en: ["Tap the moles while they're out of their holes.", "Golden moles are worth more, but hide faster.", "Leave the sleepy turtle alone: it costs points."],
     es: ["Toca los topos mientras están fuera del agujero.", "Los topos dorados valen más, pero se esconden antes.", "Deja en paz a la tortuga dormilona: resta puntos."],

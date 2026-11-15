@@ -25,6 +25,7 @@ import { CouplesHeart } from "./CouplesHeart";
 import { LangFlag } from "./LangFlag";
 import { couplesAll, couplesPath, couplesPromo, couplesWords } from "@/lib/couples";
 import { christmasAll, christmasPath, christmasSeason, christmasWords } from "@/lib/christmas";
+import { NEW_YEAR_IDS, newYearPath, newYearWords } from "@/lib/newyear";
 import { CategoryIcon, catColors } from "./CategoryIcon";
 import { categoryPath, categoryWords, gamesIn } from "@/lib/categories";
 import s from "./site.module.css";
@@ -119,6 +120,17 @@ export function SiteShell({
                   </span>
                 </Link>
               )}
+              {christmasSeason() && (
+                <Link href={newYearPath(locale)} className={`${s.menuCat} ${s.menuCouples} ${s.nyeOnly}`}>
+                  <span className={s.menuCatIcon} style={{ background: "#2a2466", color: "#ffd36b" }} aria-hidden="true">
+                    🎆
+                  </span>
+                  <span>
+                    {newYearWords[locale].nav}
+                    <small>{christmasWords[locale].count(NEW_YEAR_IDS.length + 1)}</small>
+                  </span>
+                </Link>
+              )}
               <Link href={couplesPath(locale)} className={`${s.menuCat} ${s.menuCouples}`}>
                 <span className={s.menuCatIcon} style={{ background: "#ffb8c9", color: "#2a1530" }}>
                   <CouplesHeart />
@@ -151,6 +163,12 @@ export function SiteShell({
               {christmasWords[locale].link}
             </Link>
           )}
+          {christmasSeason() && (
+            <Link href={newYearPath(locale)} className={`${s.navCouples} ${s.navNye} ${s.nyeOnly}`}>
+              <span aria-hidden="true">🎆</span>
+              {newYearWords[locale].link}
+            </Link>
+          )}
           <Link href={couplesPath(locale)} className={`${s.navCouples} ${s.xmasOff}`}>
             <CouplesHeart size={16} />
             {couplesPromo[locale].link}
@@ -179,6 +197,7 @@ export function SiteShell({
               <Link href={dailyHubPath(locale)}>{t.nav.daily}</Link>
               <Link href={couplesPath(locale)}>{couplesWords[locale].nav}</Link>
               <Link href={christmasPath(locale)}>{christmasWords[locale].nav}</Link>
+              <Link href={newYearPath(locale)}>{newYearWords[locale].nav}</Link>
               {hasGuides(locale) && <Link href={guidesIndexPath(locale)}>{guideStrings[locale].guides}</Link>}
             </nav>
           </div>

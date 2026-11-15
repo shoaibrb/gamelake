@@ -9,6 +9,8 @@ import { CouplesView, couplesMetadata } from "@/components/CouplesView";
 import { couplesSegment } from "@/lib/couples";
 import { ChristmasView, christmasMetadata } from "@/components/ChristmasView";
 import { christmasSegment } from "@/lib/christmas";
+import { NewYearView, newYearMetadata } from "@/components/NewYearView";
+import { newYearSegment } from "@/lib/newyear";
 import { dailySegment } from "@/lib/dailyRoute";
 import { guideLocales, guidesIndexAlternates, guidesSegment } from "@/lib/guides";
 import { isLocale, prefixedLocales, type Locale } from "@/lib/i18n";
@@ -48,11 +50,12 @@ export function generateStaticParams() {
   const couples = prefixedLocales.map((lang) => ({ lang, segment: couplesSegment[lang] }));
   const contribute = prefixedLocales.map((lang) => ({ lang, segment: contributeSegment[lang] }));
   const christmas = prefixedLocales.map((lang) => ({ lang, segment: christmasSegment[lang] }));
-  return [...daily, ...guides, ...developers, ...cats, ...couples, ...contribute, ...christmas];
+  const newyear = prefixedLocales.map((lang) => ({ lang, segment: newYearSegment[lang] }));
+  return [...daily, ...guides, ...developers, ...cats, ...couples, ...contribute, ...christmas, ...newyear];
 }
 
 type Resolved =
-  | { lang: Locale; page: "daily" | "guides" | "developers" | "couples" | "contribute" | "christmas" }
+  | { lang: Locale; page: "daily" | "guides" | "developers" | "couples" | "contribute" | "christmas" | "newyear" }
   | { lang: Locale; page: "category"; category: Category }
   | null;
 
@@ -63,6 +66,7 @@ async function resolve(params: Params): Promise<Resolved> {
   if (segment === developersSegment[lang]) return { lang, page: "developers" };
   if (segment === couplesSegment[lang]) return { lang, page: "couples" };
   if (segment === christmasSegment[lang]) return { lang, page: "christmas" };
+  if (segment === newYearSegment[lang]) return { lang, page: "newyear" };
   if (segment === contributeSegment[lang]) return { lang, page: "contribute" };
   const category = categoryFromSlug(lang, segment);
   if (category) return { lang, page: "category", category };
@@ -78,6 +82,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   if (r.page === "developers") return developersMetadata(r.lang);
   if (r.page === "couples") return couplesMetadata(r.lang);
   if (r.page === "christmas") return christmasMetadata(r.lang);
+  if (r.page === "newyear") return newYearMetadata(r.lang);
   if (r.page === "contribute") return contributeMetadata(r.lang);
   if (r.page === "category") return categoryMetadata(r.lang, r.category);
   return partialMetadata({
@@ -93,6 +98,7 @@ export default async function LocaleSegmentPage({ params }: { params: Params }) 
   if (r.page === "developers") return <DevelopersView locale={r.lang} />;
   if (r.page === "couples") return <CouplesView locale={r.lang} />;
   if (r.page === "christmas") return <ChristmasView locale={r.lang} />;
+  if (r.page === "newyear") return <NewYearView locale={r.lang} />;
   if (r.page === "contribute") return <ContributeView locale={r.lang} />;
   if (r.page === "category") return <CategoryView locale={r.lang} category={r.category} />;
   return r.page === "daily" ? (

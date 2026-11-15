@@ -1,5 +1,6 @@
 import { christmasAll, christmasPath, christmasWords } from "./christmas";
 import { couplesAll, couplesPath } from "./couples";
+import { NEW_YEAR_IDS, newYearPath, newYearWords } from "./newyear";
 import { locales, type Locale } from "./i18n";
 
 /**
@@ -30,6 +31,14 @@ export const OCCASIONS: Occasion[] = [
     ids: () => christmasAll().map((e) => e.variant?.id ?? e.game.id),
     window: ["11-15", "01-07"],
     hub: christmasPath,
+  },
+  {
+    id: "newyear",
+    emoji: "🎆",
+    name: per((l) => newYearWords[l].nav),
+    ids: () => ["fireworks", ...NEW_YEAR_IDS],
+    window: ["12-26", "01-07"],
+    hub: newYearPath,
   },
   {
     id: "valentines",
