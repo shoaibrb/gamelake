@@ -985,31 +985,6 @@ const de: GuideSet = {
         ["Kann ich online gegen jemanden flippern?", "Ja. Wähle Wettlauf für ein 3-Minuten-Punkterennen: ihr bekommt denselben Tisch und dasselbe Glück, und wer mehr Punkte hat, wenn die Zeit um ist, gewinnt. Schick einen Link, um mit Freunden zu spielen."],
       ],
     },
-    fireworks: {
-      intro:
-        "Feuerwerk-Countdown ist ein kostenloses Feuerwerk-Spiel: Tipp in den Nachthimmel über der Stadt, um Raketen zu starten, lass sie auf den leuchtenden Ringen früherer Raketen platzen, um Ketten zu bilden, und heb dir den Kracher für einen Himmel voller Ringe auf. Jede Show endet mit einem 10-Sekunden-Countdown, und der Modus Mitternacht zählt bis Mitternacht an Silvester in deiner Zeitzone herunter, damit du bis zum Jahreswechsel spielen kannst. Ohne Download, am Handy oder Computer.",
-      howTo: [
-        "Tipp (oder klick) irgendwo in den Himmel. Eine Rakete steigt von den Dächern auf und platzt dort, wo du getippt hast.",
-        "Jede Explosion hinterlässt einen leuchtenden Ring, der größer wird und verblasst. Lass die nächste Rakete auf dem Rand eines noch leuchtenden Rings platzen, um eine Kette zu bilden: Jedes Glied zählt mehr, bis ×10.",
-        "Eine Explosion außerhalb aller Ringe bringt wenig und startet eine neue Kette. Bis zu drei Raketen können gleichzeitig in der Luft sein.",
-        "Ketten füllen den Kracher. Ist er voll, drück Kracher (oder die Leertaste): eine riesige goldene Bombe, die alle leuchtenden Ringe auf einmal verbindet.",
-        "Die letzten 10 Sekunden sind das Finale: ein großer Countdown am Himmel, jede Rakete wird golden und zählt doppelt. Leicht, Mittel und Schwer dauern eine Minute; Mitternacht zählt am 31. Dezember bis zum echten Neujahr (sonst ist es eine Probe-Minute).",
-      ],
-      tips: [
-        "Ziel etwas außerhalb des Rings, nicht auf ihn: Die Rakete braucht eine halbe Sekunde, und der Ring wächst weiter.",
-        "Halte eine Kette am Laufen, statt überall hinzutippen. Eine Kette von 10 macht jede Explosion zehnmal so viel wert.",
-        "Zünde den Kracher, wenn der Himmel voller frischer Ringe ist: Er punktet für jeden Ring, den er schluckt.",
-        "Heb dir Ringe fürs Finale auf: Ketten in den letzten 10 Sekunden zählen doppelt.",
-        "Hängst du fest? Schalte Zeig's mir ein: Hops zeichnet einen hellgrünen Ring dorthin, wo der Rand des besten Ziels sein wird, wenn deine Rakete ankommt. Runden mit Hilfe sind Übung.",
-      ],
-      faq: [
-        ["Wie spielt man Feuerwerk-Countdown?", "Tipp in den Himmel, um Raketen zu starten. Jede Explosion hinterlässt einen Ring; lässt du die nächste Rakete auf seinem leuchtenden Rand platzen, entsteht eine Kette mit mehr Punkten. Ketten füllen den Kracher, und jede Show endet mit einem 10-Sekunden-Countdown."],
-        ["Gibt es einen Silvester-Countdown?", "Ja. Wähle an Silvester Mitternacht: Das Spiel läuft bis Mitternacht in deiner Zeitzone, die letzten 10 Sekunden zählen groß auf dem Bildschirm herunter. An anderen Tagen ist es ein einminütiger Probe-Countdown."],
-        ["Kann ich es auf der Party auf den Fernseher bringen?", "Ja. Öffne es im Vollbild auf einem Laptop am Fernseher oder spiegle dein Handy: Die Zahlen im Finale sind quer durchs Zimmer lesbar."],
-        ["Ist das Spiel kostenlos?", "Ja. Es ist kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
-        ["Was ändert sich bei Leicht, Mittel und Schwer?", "Die Ringe: Bei Leicht halten sie länger, werden größer und haben einen breiteren Rand. Bei Schwer verblassen sie schneller und der Rand ist schmal, Ketten brauchen echtes Timing."],
-      ],
-    },
     whackamole: {
       intro:
         "Hau den Maulwurf ist das klassische Maulwurf-Spiel am sonnigen Seeufer: Die Maulwürfe schauen aus ihren Erdlöchern, und du haust sie mit einem weichen Spielzeughammer, bevor sie wieder abtauchen. Goldene Maulwürfe zählen mehr, die schlafende Schildkröte kostet Punkte, und jede Runde dauert 60 Sekunden. Spiel kostenlos am Handy oder PC, nimm die Tagesrunde oder lauf online ein Wettrennen mit einem Freund.",

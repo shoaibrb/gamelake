@@ -2,7 +2,7 @@ import Link from "next/link";
 import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
 import { coverAlt, coverUrl } from "@/lib/games";
 import { hreflang, localePath, type Locale } from "@/lib/i18n";
-import { fireworksEntry, newYearAlternates, newYearEntries, newYearPath, newYearWords, nyHref } from "@/lib/newyear";
+import { quizEntry, newYearAlternates, newYearEntries, newYearPath, newYearWords, nyHref } from "@/lib/newyear";
 import { pageMetadata, siteUrl } from "@/lib/seo";
 import { variantCoverUrl } from "@/lib/variants";
 import type { XEntry } from "@/lib/christmas";
@@ -48,10 +48,10 @@ export function NewYearView({ locale }: { locale: Locale }) {
   const w = newYearWords[locale];
   const home = localePath(locale);
   const url = `${siteUrl}${newYearPath(locale)}`;
-  const fw = fireworksEntry();
+  const fw = quizEntry();
   const all = newYearEntries();
   const cover = (e: XEntry) => variantCoverUrl(e.variant) ?? coverUrl(e.game.art);
-  const guides = ["fireworks", ...all.map((e) => e.game.id)]
+  const guides = [...new Set([fw?.game.id ?? "xmasquiz", ...all.map((e) => e.game.id)])]
     .flatMap((id) => localizedArticlesForGame(locale, id))
     .filter((a) => /new-year|nye|silvester/.test(a.source));
   const listed = fw ? [fw, ...all] : all;
@@ -107,9 +107,9 @@ export function NewYearView({ locale }: { locale: Locale }) {
               <div className={x.card}>
                 <NyCountdown label={w.midnightIn} yourTime={w.yourTime} units={w.units} happy={w.happy} />
                 {fw && (
-                  <Link href={`${nyHref(locale, fw)}#midnight`} className={x.cta}>
+                  <Link href={nyHref(locale, fw)} className={x.cta}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-                      <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18" />
+                      <path d="M5 3l14 9-14 9V3z" />
                     </svg>
                     {w.play}
                   </Link>
@@ -128,7 +128,7 @@ export function NewYearView({ locale }: { locale: Locale }) {
                 const id = e.variant?.id ?? e.game.id;
                 const cv = cover(e);
                 return (
-                  <Link key={id} href={nyHref(locale, e)} className={`${x.game} ${id === "fireworks" ? x.feature : ""}`}>
+                  <Link key={id} href={nyHref(locale, e)} className={`${x.game} ${id === "xmasquiz-newyear" ? x.feature : ""}`}>
                     <div className={x.cv}>
                       {cv ? (
                         // eslint-disable-next-line @next/next/no-img-element -- static export

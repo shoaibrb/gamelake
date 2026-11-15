@@ -2,7 +2,7 @@ import type { Article } from "../types";
 
 const article: Article = {
   "slug": "new-years-eve-traditions-around-the-world",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "New Year's Eve Traditions Around the World: 18 Countries",
   "seoTitle": "New Year's Eve Traditions Around the World | GameLake",
   "description": "New Year's Eve traditions from 18 countries: 12 grapes in Spain, smashed plates in Denmark, white clothes in Brazil, 108 bells in Japan and more.",
@@ -64,7 +64,7 @@ const article: Article = {
         {
           "type": "ul",
           "items": [
-            "**The 12-grape challenge.** Hand out 12 grapes each and play the last minute of [Fireworks Countdown](/games/fireworks-countdown/) on the TV: eat one grape on each of the last 12 seconds.",
+            "**The 12-grape challenge.** Hand out 12 grapes each, count down the last 12 seconds before midnight out loud together and eat one grape on each.",
             "**Tradition charades or drawing.** Act out or draw a tradition from this page (jumping seven waves, the empty suitcase) for the others to guess, or play [Guess the Drawing](/games/guess-the-drawing/).",
             "**Tombala night.** Do as Turkish families do and play [New Year's Eve Bingo](/games/new-years-eve-bingo/) before midnight.",
             "**A traditions quiz.** Ask the questions in our [New Year trivia](/guides/new-year-trivia-questions/); the first round is all about traditions around the world."

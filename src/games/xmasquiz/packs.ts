@@ -3,20 +3,27 @@
  * same items in the same order). Append new items at the END of a locale file and add a new pack
  * range: never insert in the middle, the online table and saved progress use the indexes.
  */
-export type Pack = "general" | "movies" | "songs" | "riddles" | "emoji";
+export type Pack = "general" | "movies" | "songs" | "riddles" | "emoji" | "newyear";
+/** The Christmas packs: the pack picker, "mix" and the Daily use only these. */
 export const PACKS: Pack[] = ["general", "movies", "songs", "riddles", "emoji"];
+/** New Year's Eve (16 Nov 2026): its own page (/games/new-years-eve-quiz/), never in the Christmas mix. */
+export const ALL_PACKS: Pack[] = [...PACKS, "newyear"];
 export const PACK_RANGES: Record<Pack, [number, number]> = {
   general: [0, 42],
   movies: [42, 66],
   songs: [66, 90],
   riddles: [90, 115],
   emoji: [115, 130],
+  newyear: [130, 170],
 };
+/** Christmas items (the Daily walks these; keep it 130 so the Daily order never changes). */
 export const ITEM_COUNT = 130;
+/** Every item in a locale file. */
+export const ALL_COUNT = 170;
 export type PackChoice = Pack | "mix";
 
 export function packOf(i: number): Pack {
-  for (const p of PACKS) {
+  for (const p of ALL_PACKS) {
     const [a, b] = PACK_RANGES[p];
     if (i >= a && i < b) return p;
   }

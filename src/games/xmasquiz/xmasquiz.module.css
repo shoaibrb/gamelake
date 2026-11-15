@@ -64,3 +64,17 @@
 @media (prefers-reduced-motion: reduce) {
   .ans { transition: none; }
 }
+
+/* New Year's Eve Quiz: midnight violet cards with gold, the countdown on the start card */
+.ny .panel { background: linear-gradient(170deg, #241f5c, #151a3e); }
+.ny .card { background: linear-gradient(170deg, #3a2a8a, #1c1850); box-shadow: 0 6px 0 #110f33; }
+.ny .card::before { opacity: 0.22; background-image: radial-gradient(#ffd36b 1px, transparent 1.6px), radial-gradient(#ff8fc4 1.2px, transparent 1.8px); }
+.ny .kicker { color: #ffd36b; }
+.nyClock { margin: 0; font-size: 0.86rem; font-weight: 700; color: #c9c4ff; letter-spacing: 0.02em; }
+.nyClock b { margin-left: 4px; color: #ffd36b; font-variant-numeric: tabular-nums; font-size: 1rem; }
+.ny .ans, .ny .player { background: #1d1c4a; }
+.ny .chip { background: #12133a; }
+.ny .ans.right { background: #1f4a30; }
+.ny .ans.wrongPick { background: #4a1f25; }
+.ny .verdict { background: #16163d; }
+.ny .verdict p { color: #d6d3f5; }

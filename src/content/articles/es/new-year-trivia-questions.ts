@@ -3,13 +3,13 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   "source": "new-year-trivia-questions",
   "slug": "preguntas-de-ano-nuevo",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "Preguntas de Año Nuevo: 40 preguntas con respuestas",
   "seoTitle": "Preguntas de Año Nuevo con respuestas (40) | GameLake",
   "description": "40 preguntas de Año Nuevo y Nochevieja con respuestas: tradiciones del mundo, el calendario, comida, suerte y fuegos artificiales. Para jugar en familia.",
   "published": "2026-11-16",
   "updated": "2026-11-16",
-  "answer": "Aquí tienes **40 preguntas de Año Nuevo con respuestas**: **15 sobre tradiciones del mundo**, **10 sobre historia y calendario** y **15 sobre comida, suerte y fuegos artificiales**. Las **respuestas están al final**, así que puedes presentar tú la trivia antes de las doce. Después, haced juntos la cuenta regresiva en [Fuegos artificiales](/es/juegos/fuegos-artificiales/).",
+  "answer": "Aquí tienes **40 preguntas de Año Nuevo con respuestas**: **15 sobre tradiciones del mundo**, **10 sobre historia y calendario** y **15 sobre comida, suerte y fuegos artificiales**. Las **respuestas están al final**, así que puedes presentar tú la trivia antes de las doce. ¿Prefieres jugarlas? El [quiz de Año Nuevo](/es/juegos/quiz-de-ano-nuevo/) hace las 40 con cuatro respuestas, lleva los puntos y se juega online hasta con 8.",
   "sections": [
     {
       "heading": "Por el mundo: 15 preguntas",
@@ -221,7 +221,7 @@ const article: TranslatedArticle = {
           "items": [
             "**Tres rondas y luego las doce.** Empieza unos 45 minutos antes de medianoche: una ronda de 15, una de 10 y otra de 15, y lee los puntos justo antes de la cuenta regresiva.",
             "**Equipos de 2 a 4.** Mezcla edades para que cada equipo tenga a alguien para cada ronda.",
-            "**Desempate con cuenta regresiva.** Si dos equipos empatan, los dos juegan un minuto a [Fuegos artificiales](/es/juegos/fuegos-artificiales/): gana la puntuación más alta.",
+            "**Jugadlo como un juego.** El [quiz de Año Nuevo](/es/juegos/quiz-de-ano-nuevo/) hace estas preguntas con cuatro respuestas, cronometra cada una y lleva los puntos: ponlo en la tele.",
             "**Bingo entre rondas.** Una partida rápida de [bingo de Año Nuevo](/es/juegos/bingo-de-ano-nuevo/) da tiempo al presentador para corregir."
           ]
         }

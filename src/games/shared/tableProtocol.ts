@@ -184,7 +184,7 @@ export const TABLE_GAMES = {
     seats: { min: 2, max: 8 },
     turnS: 25,
     options: {
-      pack: { values: ["mix", "general", "movies", "songs", "riddles", "emoji"], default: "mix" },
+      pack: { values: ["mix", "general", "movies", "songs", "riddles", "emoji", "newyear"], default: "mix" },
       rounds: { values: ["10", "15", "20"], default: "10" },
     },
   },

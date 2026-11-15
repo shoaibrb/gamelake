@@ -3,13 +3,13 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   "source": "new-years-eve-party-games",
   "slug": "yilbasi-gecesi-oyunlari",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "Yılbaşı gecesi oyunları: aile ve arkadaşlar için 15 fikir",
   "seoTitle": "Yılbaşı gecesi oyunları (15 fikir) | GameLake",
-  "description": "Yetişkinler, aile ve çocuklar için 15 yılbaşı gecesi oyunu: yeni yıl tombalası, gece yarısı havai fişek yarışı, bilgi yarışması, dilek pandomimi ve dahası.",
+  "description": "Yetişkinler, aile ve çocuklar için 15 yılbaşı gecesi oyunu: yeni yıl tombalası, televizyonda yeni yıl bilgi yarışması, bu mu şu mu ve dilek pandomimi.",
   "published": "2026-11-16",
   "updated": "2026-11-16",
-  "answer": "En iyi **yılbaşı gecesi oyunları** gece yarısına kadar olan saatleri doldurur ve geri sayımda büyük bir finalle biter. İşte **yetişkinler, aile ve çocuklar** için **15 fikir**: **yeni yıl tombalası**, **yılbaşı bilgi yarışması**, herkesin telefonunda **gece yarısı havai fişek yarışı**, dilek pandomimi ve gece yarısından sonrası için sakin oyunlar. Birçoğu **çevrimiçi** oynanır, uzaktaki arkadaşlar kendi telefonundan katılır. O gece için olan her şey [yılbaşı geri sayım ve oyunlar](/tr/yilbasi-geri-sayim/) sayfamızda.",
+  "answer": "En iyi **yılbaşı gecesi oyunları** gece yarısına kadar olan saatleri doldurur, geri sayım başladığında herkes bir arada olur. İşte **yetişkinler, aile ve çocuklar** için **15 fikir**: **yeni yıl tombalası**, televizyonda **yeni yıl bilgi yarışması**, bir çizim oyunu, dilek pandomimi ve gece yarısından sonrası için sakin oyunlar. Birçoğu **çevrimiçi** oynanır, uzaktaki arkadaşlar kendi telefonundan katılır. O gece için olan her şey [yılbaşı geri sayım ve oyunlar](/tr/yilbasi-geri-sayim/) sayfamızda.",
   "sections": [
     {
       "heading": "Geri sayım oyunları",
@@ -17,9 +17,9 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "**Gece yarısı havai fişek yarışı.** Herkes [Havai Fişek](/tr/oyunlar/havai-fisek-oyunu/) oyununu Gece yarısı modunda açar: gösteri gerçek saati izler, son on saniye tam geri sayıma denk gelir. Gece yarısında en çok puanı olan, yılın ilk şarkısını seçer.",
+            "**Televizyonda yeni yıl bilgi yarışması.** [Yeni Yıl Bilgi Yarışması](/tr/oyunlar/yeni-yil-bilgi-yarismasi/) oyununu en büyük ekrana aç ve takım olarak oynayın ya da herkes kendi telefonundan çevrimiçi katılsın (8 kişiye kadar). Sesli okumayı mı seversin? [Yeni yıl bilgi yarışması sorularımız](/tr/rehberler/yeni-yil-bilgi-yarismasi-sorulari/) cevaplarıyla birlikte.",
             "**Yeni yıl tombalası.** Kartları yazdır, torbadan sayıları çek, çinko ve tombala için küçük ödüller koy. [Yeni yıl tombalası](/tr/oyunlar/yeni-yil-tombalasi/) topları sesli okur, kart yazdırır ve 8 kişiye kadar çevrimiçi oynanır.",
-            "**Yılbaşı bilgi yarışması.** Takımlar gelenekler, takvim ve havai fişekler üzerine soruları cevaplar. [Yeni yıl bilgi yarışması sorularımız](/tr/rehberler/yeni-yil-bilgi-yarismasi-sorulari/) cevaplarıyla birlikte, sesli okumaya hazır.",
+            "**Fotoğraflarla yıl.** Herkes yılından üç fotoğraf seçer. Tek tek göster, diğerleri hangi ay olduğunu tahmin etsin; en yakın tahmin bir puan kazanır.",
             "**Yılı çiz.** Biri biten yıldan bir anı çizer, diğerleri tahmin eder. [Çiz ve Tahmin Et](/tr/oyunlar/ciz-ve-tahmin-et/) bunu zamanlayıcıyla, herkes kendi telefonunda olmak üzere 8 kişiye kadar yönetir.",
             "**Dilek pandomimi.** Yeni yıl kararlarını kâğıtlara yaz (gitar öğrenmek, maraton koşmak, alarmı ertelememek) ve konuşmadan anlat."
           ]
@@ -70,15 +70,15 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "Yetişkinler için hangi yılbaşı oyunları oynanır?",
-      "Gerçek ödüllü yeni yıl tombalası, yılbaşı bilgi yarışması, iki doğru bir dilek ve bu mu şu mu soruları çok iyi gider; gece yarısı havai fişek yarışı da geri sayımın kendisini oyuna çevirir."
+      "Gerçek ödüllü yeni yıl tombalası, takım halinde yeni yıl bilgi yarışması, iki doğru bir dilek ve bu mu şu mu soruları çok iyi gider."
     ],
     [
       "Bütün aile hangi yılbaşı oyunlarını oynayabilir?",
       "Tombala, çiz ve tahmin et ve kelime avı her yaşa uyar: çocuklar ve büyükanneler aynı takımda oynayabilir, balon geri sayımı da küçükleri uyku saatine kadar oyalar."
     ],
     [
-      "Gece yarısında nasıl oyun oynanır?",
-      "Saat on ikiden birkaç dakika önce Havai Fişek oyununu Gece yarısı modunda aç: gösteri saatini izler, son on saniye büyük bir finaldir ve bitiş ekranı Mutlu yıllar der."
+      "Gece yarısından hemen önce ne oynanır?",
+      "Bir bilgi yarışması turu: yarım saat önce başla, puanları gece yarısından hemen önce oku, sonra telefonları bırakın ve hep birlikte yüksek sesle geri sayın."
     ],
     [
       "Uzaktaki arkadaşlarla çevrimiçi yılbaşı oyunu oynanır mı?",

@@ -3,13 +3,13 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   "source": "new-year-trivia-questions",
   "slug": "yeni-yil-bilgi-yarismasi-sorulari",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "Yılbaşı bilgi yarışması soruları: cevaplı 40 soru",
   "seoTitle": "Yılbaşı bilgi yarışması soruları (40) | GameLake",
   "description": "Cevaplı 40 yılbaşı sorusu: dünyadan gelenekler, takvim, yemek, şans ve havai fişekler. Aile, arkadaşlar ve yılbaşı partileri için hazır bilgi yarışması.",
   "published": "2026-11-16",
   "updated": "2026-11-16",
-  "answer": "İşte **cevaplı 40 yılbaşı bilgi yarışması sorusu**: **dünyadan geleneklerle ilgili 15**, **tarih ve takvimle ilgili 10** ve **yemek, şans ve havai fişeklerle ilgili 15** soru. **Cevaplar en altta**, böylece gece yarısından önce yarışmayı kendin sunabilirsin. Sonra geri sayımı [Havai Fişek](/tr/oyunlar/havai-fisek-oyunu/) oyununda birlikte yapın.",
+  "answer": "İşte **cevaplı 40 yılbaşı bilgi yarışması sorusu**: **dünyadan geleneklerle ilgili 15**, **tarih ve takvimle ilgili 10** ve **yemek, şans ve havai fişeklerle ilgili 15** soru. **Cevaplar en altta**, böylece gece yarısından önce yarışmayı kendin sunabilirsin. Oynamayı mı tercih edersin? [Yeni Yıl Bilgi Yarışması](/tr/oyunlar/yeni-yil-bilgi-yarismasi/) 40 sorunun hepsini dört cevapla sorar, puanı tutar ve 8 kişiye kadar çevrimiçi oynanır.",
   "sections": [
     {
       "heading": "Dünyadan: 15 soru",
@@ -221,7 +221,7 @@ const article: TranslatedArticle = {
           "items": [
             "**Üç tur, sonra gece yarısı.** Saat on ikiden yaklaşık 45 dakika önce başla: 15, 10 ve 15 soruluk üç tur yap, puanları geri sayımdan hemen önce oku.",
             "**2–4 kişilik takımlar.** Yaşları karıştır, her takımda her tur için biri olsun.",
-            "**Geri sayımlı eşitlik bozma.** İki takım berabere kalırsa ikisi de bir dakika [Havai Fişek](/tr/oyunlar/havai-fisek-oyunu/) oynar: yüksek puan kazanır.",
+            "**Oyun olarak oynayın.** [Yeni Yıl Bilgi Yarışması](/tr/oyunlar/yeni-yil-bilgi-yarismasi/) bu soruları dört cevaplı sorar, her soruya süre tutar ve puanı hesaplar: televizyona aç.",
             "**Turlar arasında tombala.** Kısa bir [yeni yıl tombalası](/tr/oyunlar/yeni-yil-tombalasi/) oyunu, sunucuya cevapları kontrol etmek için zaman kazandırır."
           ]
         }

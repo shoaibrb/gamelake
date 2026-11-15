@@ -2,13 +2,13 @@ import type { Article } from "../types";
 
 const article: Article = {
   "slug": "new-year-trivia-questions",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "New Year Trivia Questions: 40 Questions with Answers",
   "seoTitle": "New Year Trivia Questions and Answers (40) | GameLake",
   "description": "40 New Year's Eve trivia questions with answers: traditions around the world, the calendar, food, luck and fireworks. For family, friends and NYE parties.",
   "published": "2026-11-16",
   "updated": "2026-11-16",
-  "answer": "Here are **40 New Year trivia questions with answers**: **15 on traditions around the world**, **10 on history and the calendar** and **15 on food, luck and fireworks**. The **answers are at the bottom**, so you can run the quiz yourself before midnight. Then play the countdown together in [Fireworks Countdown](/games/fireworks-countdown/).",
+  "answer": "Here are **40 New Year trivia questions with answers**: **15 on traditions around the world**, **10 on history and the calendar** and **15 on food, luck and fireworks**. The **answers are at the bottom**, so you can run the quiz yourself before midnight. Rather play them? The [New Year's Eve Quiz](/games/new-years-eve-quiz/) asks all 40 with four answers each, keeps score and lets up to 8 people play online.",
   "sections": [
     {
       "heading": "Around the world: 15 questions",
@@ -220,7 +220,7 @@ const article: Article = {
           "items": [
             "**Three rounds, then midnight.** Start about 45 minutes before twelve: one round of 15, one of 10, one of 15, with the scores read out just before the countdown.",
             "**Teams of 2 to 4.** Mix ages so every team has someone for each round.",
-            "**A countdown tie-break.** If two teams tie, both play [Fireworks Countdown](/games/fireworks-countdown/) for one minute: the higher score wins.",
+            "**Play it as a game.** The [New Year's Eve Quiz](/games/new-years-eve-quiz/) asks these questions with four answers each, times every question and keeps the score: put it on the TV.",
             "**Bingo between rounds.** A quick game of [New Year's Eve Bingo](/games/new-years-eve-bingo/) gives the quizmaster time to mark answers."
           ]
         }

@@ -985,31 +985,6 @@ const fr: GuideSet = {
         ["Peut-on jouer au flipper en ligne contre quelqu'un ?", "Oui. Choisissez Course pour une course aux points de 3 minutes : vous avez la même table et la même chance, et le meilleur score l'emporte. Envoyez un lien pour jouer avec un ami."],
       ],
     },
-    fireworks: {
-      intro:
-        "Feux d'artifice est un jeu gratuit : touchez le ciel nocturne au-dessus de la ville pour lancer des fusées, faites-les éclater sur les anneaux lumineux des précédentes pour enchaîner, et gardez la Grosse fusée pour un ciel rempli d'anneaux. Chaque spectacle finit par un compte à rebours de 10 secondes, et le mode Minuit compte jusqu'au minuit du Nouvel An dans votre fuseau horaire : jouez jusqu'aux douze coups. Sans téléchargement, sur mobile ou ordinateur.",
-      howTo: [
-        "Touchez (ou cliquez) n'importe où dans le ciel. Une fusée part des toits et éclate à l'endroit touché.",
-        "Chaque éclat laisse un anneau lumineux qui s'élargit puis s'éteint. Faites éclater la fusée suivante sur le bord d'un anneau encore lumineux pour enchaîner : chaque maillon rapporte plus, jusqu'à ×10.",
-        "Un éclat hors de tout anneau rapporte peu et lance une nouvelle chaîne. Trois fusées peuvent être en l'air en même temps.",
-        "Les chaînes remplissent la Grosse fusée. Une fois pleine, appuyez sur Grosse fusée (ou Espace) : une bombe dorée géante qui relie tous les anneaux d'un coup.",
-        "Les 10 dernières secondes sont le bouquet final : un grand compte à rebours dans le ciel, toutes les fusées deviennent dorées et comptent double. Facile, Moyen et Difficile durent une minute ; Minuit compte jusqu'au vrai Nouvel An le 31 décembre (le reste de l'année, c'est une minute d'entraînement).",
-      ],
-      tips: [
-        "Visez un peu à l'extérieur de l'anneau : la fusée met une demi-seconde et l'anneau continue de grandir.",
-        "Gardez une seule chaîne plutôt que de toucher partout. Une chaîne de 10 rend chaque éclat dix fois plus payant.",
-        "Lancez la Grosse fusée quand le ciel est plein d'anneaux neufs : elle marque pour chaque anneau avalé.",
-        "Gardez des anneaux pour le final : les chaînes des 10 dernières secondes comptent double.",
-        "Bloqué ? Activez Apprends-moi : Hops dessine un anneau vert là où sera le bord de la meilleure cible à l'arrivée de la fusée. Les parties guidées sont de l'entraînement.",
-      ],
-      faq: [
-        ["Comment jouer à Feux d'artifice ?", "Touchez le ciel pour lancer des fusées. Chaque éclat laisse un anneau ; faire éclater la fusée suivante sur son bord lumineux crée une chaîne qui rapporte plus. Les chaînes remplissent la Grosse fusée et chaque spectacle finit par un compte à rebours de 10 secondes."],
-        ["Y a-t-il un compte à rebours du Nouvel An ?", "Oui. Choisissez Minuit le 31 décembre : le jeu dure jusqu'à minuit dans votre fuseau horaire, avec les 10 dernières secondes en grand. Les autres jours, c'est un compte à rebours d'entraînement d'une minute."],
-        ["Peut-on l'afficher sur la télé pendant la fête ?", "Oui. Ouvrez-le en plein écran sur un ordinateur relié à la télé ou diffusez votre téléphone : les chiffres du final se lisent de loin."],
-        ["Est-ce gratuit ?", "Oui. C'est gratuit dans le navigateur, sur mobile, tablette ou ordinateur, sans téléchargement ni compte."],
-        ["Qu'est-ce qui change entre Facile, Moyen et Difficile ?", "Les anneaux : en Facile ils durent plus longtemps, grandissent plus et leur bord est plus épais. En Difficile ils s'éteignent plus vite et le bord est fin : enchaîner demande du timing."],
-      ],
-    },
     whackamole: {
       intro:
         "Tape-taupe, c'est le jeu de la taupe classique, sur la rive ensoleillée d'un lac : les taupes sortent de leurs trous de boue et vous les tapez avec un maillet en mousse avant qu'elles ne replongent. Les taupes dorées rapportent plus, la tortue qui dort fait perdre des points et chaque manche dure 60 secondes. Jouez gratuitement sur mobile ou ordinateur, tentez la manche du jour ou faites la course en ligne avec un ami.",

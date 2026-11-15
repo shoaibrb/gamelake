@@ -1,4 +1,4 @@
-import { answerOrder, ITEM_COUNT, pickQuestions, type PackChoice } from "../../../src/games/xmasquiz/packs";
+import { answerOrder, ALL_COUNT as ITEM_COUNT, pickQuestions, type PackChoice } from "../../../src/games/xmasquiz/packs";
 import type { Rand, TableCtx, TurnPlugin } from "./types";
 
 /**
@@ -26,7 +26,7 @@ type S = {
 };
 type M = { a?: unknown; next?: unknown };
 
-const PACKS = new Set(["mix", "general", "movies", "songs", "riddles", "emoji"]);
+const PACKS = new Set(["mix", "general", "movies", "songs", "riddles", "emoji", "newyear"]);
 const BONUS = [50, 30, 20, 10];
 
 function closeQuestion(s: S): S {

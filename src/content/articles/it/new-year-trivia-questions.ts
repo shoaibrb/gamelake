@@ -3,13 +3,13 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   "source": "new-year-trivia-questions",
   "slug": "quiz-di-capodanno-domande-risposte",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "Quiz di Capodanno: 40 domande con risposte",
   "seoTitle": "Quiz di Capodanno: domande e risposte (40) | GameLake",
   "description": "40 domande per il quiz di Capodanno con risposte: tradizioni nel mondo, calendario, cibo, portafortuna e fuochi d'artificio. Per la festa in famiglia.",
   "published": "2026-11-16",
   "updated": "2026-11-16",
-  "answer": "Ecco **40 domande per il quiz di Capodanno con risposte**: **15 sulle tradizioni nel mondo**, **10 su storia e calendario** e **15 su cibo, fortuna e fuochi d'artificio**. Le **risposte sono in fondo**, così puoi condurre tu il quiz prima di mezzanotte. Poi fate insieme il conto alla rovescia in [Fuochi d'artificio](/it/giochi/fuochi-d-artificio/).",
+  "answer": "Ecco **40 domande per il quiz di Capodanno con risposte**: **15 sulle tradizioni nel mondo**, **10 su storia e calendario** e **15 su cibo, fortuna e fuochi d'artificio**. Le **risposte sono in fondo**, così puoi condurre tu il quiz prima di mezzanotte. Preferisci giocarle? Il [quiz di Capodanno](/it/giochi/quiz-di-capodanno/) fa tutte le 40 con quattro risposte, tiene i punti e si gioca online fino a 8.",
   "sections": [
     {
       "heading": "Nel mondo: 15 domande",
@@ -221,7 +221,7 @@ const article: TranslatedArticle = {
           "items": [
             "**Tre manche, poi mezzanotte.** Comincia circa 45 minuti prima: una manche da 15, una da 10 e una da 15, con i punteggi letti subito prima del conto alla rovescia.",
             "**Squadre da 2 a 4.** Mescola le età, così ogni squadra ha qualcuno per ogni manche.",
-            "**Spareggio col conto alla rovescia.** In caso di parità, le due squadre giocano un minuto a [Fuochi d'artificio](/it/giochi/fuochi-d-artificio/): vince il punteggio più alto.",
+            "**Giocatelo come un gioco.** Il [quiz di Capodanno](/it/giochi/quiz-di-capodanno/) fa queste domande con quattro risposte, cronometra ognuna e tiene i punti: mettilo sulla TV.",
             "**Tombola tra le manche.** Una partita veloce di [tombola di Capodanno](/it/giochi/tombola-di-capodanno/) dà al presentatore il tempo di correggere."
           ]
         }

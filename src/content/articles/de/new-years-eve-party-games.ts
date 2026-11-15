@@ -3,13 +3,13 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   "source": "new-years-eve-party-games",
   "slug": "spiele-fuer-silvester",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "Spiele für Silvester: 15 Ideen für Familie und Erwachsene",
   "seoTitle": "Spiele für Silvester: 15 Ideen für alle | GameLake",
-  "description": "15 Silvesterspiele für Erwachsene, Familie und Kinder: Silvester-Bingo, Feuerwerk-Wettrennen um Mitternacht, Silvester-Quiz, Vorsätze-Pantomime und mehr.",
+  "description": "15 Silvesterspiele für Erwachsene, Familie und Kinder: Silvester-Bingo, ein Silvester-Quiz am Fernseher, Dies oder das, Vorsätze-Pantomime und mehr.",
   "published": "2026-11-16",
   "updated": "2026-11-16",
-  "answer": "Die besten **Spiele für Silvester** füllen die Stunden bis Mitternacht und enden mit einem Knall beim Countdown. Hier sind **15 Ideen** für **Erwachsene, Familie und Kinder**: **Silvester-Bingo**, ein **Silvester-Quiz**, ein **Feuerwerk-Wettrennen um Mitternacht** auf allen Handys, Vorsätze-Pantomime und ruhige Spiele für nach zwölf. Mehrere laufen **online**, sodass Freunde in der Ferne vom eigenen Handy aus mitspielen. Alles für den Abend steht auf unserer Seite [Silvester-Spiele](/de/silvester-spiele/).",
+  "answer": "Die besten **Spiele für Silvester** füllen die Stunden bis Mitternacht, damit beim Countdown alle beisammen sind. Hier sind **15 Ideen** für **Erwachsene, Familie und Kinder**: **Silvester-Bingo**, ein **Silvester-Quiz** am Fernseher, ein Zeichenspiel, Vorsätze-Pantomime und ruhige Spiele für nach zwölf. Mehrere laufen **online**, sodass Freunde in der Ferne vom eigenen Handy aus mitspielen. Alles für den Abend steht auf unserer Seite [Silvester-Spiele](/de/silvester-spiele/).",
   "sections": [
     {
       "heading": "Spiele für den Countdown",
@@ -17,9 +17,9 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "**Feuerwerk-Wettrennen um Mitternacht.** Alle öffnen [Feuerwerk-Countdown](/de/spiele/feuerwerk-countdown/) im Modus Mitternacht: Die Show folgt der echten Uhr, die letzten zehn Sekunden fallen also genau auf den Countdown. Wer um zwölf die meisten Punkte hat, wählt das erste Lied des Jahres.",
+            "**Silvester-Quiz am Fernseher.** Leg das [Silvester-Quiz](/de/spiele/silvester-quiz/) auf den größten Bildschirm und spielt in Teams, oder alle machen online vom eigenen Handy mit (bis zu 8). Lieber vorlesen? Unsere [Silvester-Quizfragen](/de/ratgeber/silvester-quiz-fragen-antworten/) haben die Antworten dabei.",
             "**Silvester-Bingo.** Karten ausdrucken, Zahlen ziehen und kleine Preise für eine Reihe und eine volle Karte bereitlegen. [Silvester-Bingo](/de/spiele/silvester-bingo/) sagt die Kugeln laut an, druckt Karten und läuft online mit bis zu 8.",
-            "**Silvester-Quiz.** Teams beantworten Fragen zu Bräuchen, Kalender und Feuerwerk. Unsere [Silvester-Quizfragen](/de/ratgeber/silvester-quiz-fragen-antworten/) haben die Antworten dabei und sind fertig zum Vorlesen.",
+            "**Das Jahr in Fotos.** Jeder sucht drei Fotos aus seinem Jahr aus. Zeig sie nacheinander, die anderen raten den Monat; wer am nächsten dran ist, bekommt einen Punkt.",
             "**Das Jahr zeichnen.** Eine Person zeichnet einen Moment aus dem alten Jahr, alle anderen raten. [Zeichnen und Raten](/de/spiele/zeichnen-und-raten/) macht das mit Timer für bis zu 8 Spieler, jeder am eigenen Handy.",
             "**Vorsätze-Pantomime.** Vorsätze auf Zettel schreiben (Gitarre lernen, Marathon laufen, nicht mehr auf Schlummern drücken) und ohne Worte vorspielen."
           ]
@@ -70,15 +70,15 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "Welche Silvesterspiele eignen sich für Erwachsene?",
-      "Silvester-Bingo mit echten Preisen, ein Silvester-Quiz, Zwei Wahrheiten, ein Vorsatz und Dies-oder-das-Fragen kommen sehr gut an, und ein Feuerwerk-Wettrennen um Mitternacht macht den Countdown selbst zum Spiel."
+      "Silvester-Bingo mit echten Preisen, ein Silvester-Quiz in Teams, Zwei Wahrheiten, ein Vorsatz und Dies-oder-das-Fragen kommen sehr gut an."
     ],
     [
       "Welche Silvesterspiele kann die ganze Familie spielen?",
       "Bingo, Zeichnen und Raten und ein Suchsel passen für alle Altersgruppen: Kinder und Großeltern spielen im selben Team, und der Luftballon-Countdown beschäftigt die Kleinen bis zum Schlafengehen."
     ],
     [
-      "Wie spielt man um Mitternacht an Silvester?",
-      "Öffne Feuerwerk-Countdown im Modus Mitternacht ein paar Minuten vor zwölf: Die Show folgt deiner Uhr, die letzten zehn Sekunden sind ein großes Finale und am Ende steht Frohes neues Jahr."
+      "Was spielt man kurz vor Mitternacht?",
+      "Eine Quizrunde: eine halbe Stunde vorher anfangen, die Punkte kurz vor zwölf vorlesen, dann die Handys weglegen und gemeinsam laut herunterzählen."
     ],
     [
       "Kann man Silvesterspiele online mit Freunden in der Ferne spielen?",

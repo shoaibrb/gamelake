@@ -3,13 +3,13 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   "source": "new-years-eve-party-games",
   "slug": "jeux-pour-le-nouvel-an",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "Jeux pour le Nouvel An : 15 idées pour la famille et entre adultes",
   "seoTitle": "Jeux pour le Nouvel An en famille (15 idées) | GameLake",
-  "description": "15 jeux pour le Nouvel An et la Saint-Sylvestre, entre adultes, en famille ou avec les enfants : loto du Nouvel An, course de feux d'artifice, quiz, mimes.",
+  "description": "15 jeux pour le Nouvel An et la Saint-Sylvestre, entre adultes, en famille ou avec les enfants : loto du Nouvel An, quiz sur la télé, ceci ou cela, mimes.",
   "published": "2026-11-16",
   "updated": "2026-11-16",
-  "answer": "Les meilleurs **jeux pour le Nouvel An** remplissent les heures avant minuit et finissent en beauté au compte à rebours. Voici **15 idées** pour **adultes, famille et enfants** : un **loto du Nouvel An**, un **quiz du Nouvel An**, une **course de feux d'artifice à minuit** sur le téléphone de chacun, des mimes de bonnes résolutions et des jeux calmes pour après minuit. Plusieurs se jouent **en ligne**, pour que les amis éloignés participent depuis leur téléphone. Tout ce que nous avons pour la soirée est sur notre page [jeux du Nouvel An](/fr/jeux-nouvel-an/).",
+  "answer": "Les meilleurs **jeux pour le Nouvel An** remplissent les heures avant minuit, pour que tout le monde soit réuni au moment du compte à rebours. Voici **15 idées** pour **adultes, famille et enfants** : un **loto du Nouvel An**, un **quiz du Nouvel An** sur la télé, un jeu de dessin, des mimes de bonnes résolutions et des jeux calmes pour après minuit. Plusieurs se jouent **en ligne**, pour que les amis éloignés participent depuis leur téléphone. Tout ce que nous avons pour la soirée est sur notre page [jeux du Nouvel An](/fr/jeux-nouvel-an/).",
   "sections": [
     {
       "heading": "Jeux pour le compte à rebours",
@@ -17,9 +17,9 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "**Course de feux d'artifice à minuit.** Tout le monde ouvre [Feux d'artifice](/fr/jeux/feux-d-artifice/) en mode Minuit : le spectacle suit la vraie heure, donc les dix dernières secondes tombent pile sur le compte à rebours. Le meilleur score à minuit choisit la première chanson de l'année.",
+            "**Quiz du Nouvel An sur la télé.** Affichez le [quiz du Nouvel An](/fr/jeux/quiz-du-nouvel-an/) sur le plus grand écran et jouez en équipes, ou chacun rejoint en ligne depuis son téléphone (jusqu'à 8). Vous préférez lire à voix haute ? Nos [questions du quiz du Nouvel An](/fr/guides/quiz-nouvel-an-questions-reponses/) ont leurs réponses.",
             "**Loto du Nouvel An.** Imprimez des cartons, tirez les numéros et prévoyez un petit lot pour une ligne et un carton plein. Le [loto du Nouvel An](/fr/jeux/loto-nouvel-an/) annonce les boules à voix haute, imprime les cartons et se joue en ligne jusqu'à 8.",
-            "**Quiz du Nouvel An.** Des équipes répondent sur les traditions, le calendrier et les feux d'artifice. Nos [questions du quiz du Nouvel An](/fr/guides/quiz-nouvel-an-questions-reponses/) ont leurs réponses, prêtes à lire à voix haute.",
+            "**L'année en photos.** Chacun choisit trois photos de son année. Montrez-les une par une et les autres devinent le mois ; la réponse la plus proche gagne un point.",
             "**Dessine l'année.** Quelqu'un dessine un moment de l'année écoulée, les autres devinent. [Devine le dessin](/fr/jeux/devine-le-dessin/) l'organise avec un chrono jusqu'à 8 joueurs, chacun sur son téléphone.",
             "**Mimes de bonnes résolutions.** Écrivez des résolutions sur des papiers (apprendre la guitare, courir un marathon, ne plus appuyer sur snooze) et mimez-les sans parler."
           ]
@@ -70,15 +70,15 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "Quels jeux pour le Nouvel An entre adultes ?",
-      "Un loto du Nouvel An avec de vrais lots, un quiz du Nouvel An, deux vérités et une résolution et des questions ceci ou cela marchent très bien, et une course de feux d'artifice à minuit fait du compte à rebours lui-même un jeu."
+      "Un loto du Nouvel An avec de vrais lots, un quiz du Nouvel An en équipes, deux vérités et une résolution et des questions ceci ou cela marchent très bien."
     ],
     [
       "Quels jeux du Nouvel An pour toute la famille ?",
       "Le loto, le dessin à deviner et les mots mêlés conviennent à tous les âges : enfants et grands-parents jouent dans la même équipe, et le compte à rebours en ballons occupe les petits jusqu'au coucher."
     ],
     [
-      "Comment jouer à minuit le soir du Nouvel An ?",
-      "Ouvrez Feux d'artifice en mode Minuit quelques minutes avant : le spectacle suit votre horloge, les dix dernières secondes sont un grand final et l'écran de fin souhaite une bonne année."
+      "À quoi jouer juste avant minuit ?",
+      "À une manche de quiz : lancez-la une demi-heure avant, lisez les scores juste avant minuit, puis posez les téléphones et faites le compte à rebours ensemble, à voix haute."
     ],
     [
       "Peut-on jouer en ligne avec des amis éloignés ?",

@@ -3,13 +3,13 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   "source": "new-years-eve-party-games",
   "slug": "zabawy-na-sylwestra",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "Zabawy na Sylwestra: 15 pomysłów dla rodziny i dorosłych",
   "seoTitle": "Zabawy na Sylwestra: 15 pomysłów | GameLake",
-  "description": "15 zabaw i gier na Sylwestra dla dorosłych, rodziny i dzieci: bingo sylwestrowe, wyścig fajerwerków o północy, quiz, kalambury z postanowieniami i więcej.",
+  "description": "15 zabaw i gier na Sylwestra dla dorosłych, rodziny i dzieci: bingo sylwestrowe, quiz sylwestrowy na telewizorze, wolisz, kalambury i więcej.",
   "published": "2026-11-16",
   "updated": "2026-11-16",
-  "answer": "Najlepsze **zabawy na Sylwestra** wypełniają godziny do północy i kończą się z hukiem przy odliczaniu. Oto **15 pomysłów** dla **dorosłych, rodziny i dzieci**: **bingo sylwestrowe**, **quiz sylwestrowy**, **wyścig fajerwerków o północy** na telefonie każdego gościa, kalambury z postanowieniami i spokojne gry na po północy. Kilka z nich działa **online**, więc znajomi z daleka dołączą ze swoich telefonów. Wszystko na tę noc znajdziesz na naszej stronie [gry sylwestrowe](/pl/gry-sylwestrowe/).",
+  "answer": "Najlepsze **zabawy na Sylwestra** wypełniają godziny do północy, żeby przy odliczaniu wszyscy byli razem. Oto **15 pomysłów** dla **dorosłych, rodziny i dzieci**: **bingo sylwestrowe**, **quiz sylwestrowy** na telewizorze, gra w rysowanie, kalambury z postanowieniami i spokojne gry na po północy. Kilka z nich działa **online**, więc znajomi z daleka dołączą ze swoich telefonów. Wszystko na tę noc znajdziesz na naszej stronie [gry sylwestrowe](/pl/gry-sylwestrowe/).",
   "sections": [
     {
       "heading": "Gry na odliczanie",
@@ -17,9 +17,9 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "**Wyścig fajerwerków o północy.** Wszyscy otwierają [Fajerwerki](/pl/gry/fajerwerki/) w trybie Północ: pokaz idzie według prawdziwego zegara, więc ostatnie dziesięć sekund wypada dokładnie przy odliczaniu. Kto o północy ma najwięcej punktów, wybiera pierwszą piosenkę roku.",
+            "**Quiz sylwestrowy na telewizorze.** Puść [quiz sylwestrowy](/pl/gry/quiz-sylwestrowy/) na największym ekranie i grajcie drużynami albo niech każdy dołączy online ze swojego telefonu (do 8 osób). Wolisz czytać na głos? Nasze [pytania do quizu sylwestrowego](/pl/poradniki/quiz-sylwestrowy-pytania-odpowiedzi/) mają odpowiedzi.",
             "**Bingo sylwestrowe.** Wydrukuj karty, losuj liczby i przygotuj drobne nagrody za linię i pełną kartę. [Bingo sylwestrowe](/pl/gry/bingo-sylwestrowe/) czyta kule na głos, drukuje karty i działa online do 8 osób.",
-            "**Quiz sylwestrowy.** Drużyny odpowiadają na pytania o tradycje, kalendarz i fajerwerki. Nasze [pytania do quizu sylwestrowego](/pl/poradniki/quiz-sylwestrowy-pytania-odpowiedzi/) mają odpowiedzi i są gotowe do czytania na głos.",
+            "**Rok w zdjęciach.** Każdy wybiera trzy zdjęcia ze swojego roku. Pokazuj je po jednym, a reszta zgaduje miesiąc; kto jest najbliżej, dostaje punkt.",
             "**Narysuj mijający rok.** Jedna osoba rysuje chwilę z mijającego roku, reszta zgaduje. [Kalambury](/pl/gry/kalambury/) prowadzą to z minutnikiem dla maksymalnie 8 graczy, każdy na swoim telefonie.",
             "**Kalambury z postanowieniami.** Zapisz postanowienia na karteczkach (nauczyć się grać na gitarze, przebiec maraton, przestać wciskać drzemkę) i pokaż je bez słów."
           ]
@@ -70,15 +70,15 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "Jakie zabawy na Sylwestra dla dorosłych?",
-      "Bingo sylwestrowe z prawdziwymi nagrodami, quiz sylwestrowy, dwie prawdy i postanowienie oraz pytania „wolisz” sprawdzają się świetnie, a wyścig fajerwerków o północy zamienia samo odliczanie w grę."
+      "Bingo sylwestrowe z prawdziwymi nagrodami, quiz sylwestrowy w drużynach, dwie prawdy i postanowienie oraz pytania „wolisz” sprawdzają się świetnie."
     ],
     [
       "W co zagrać w Sylwestra z rodziną?",
       "Bingo, kalambury i wykreślanka pasują do każdego wieku: dzieci i dziadkowie grają w jednej drużynie, a balonowe odliczanie zajmie maluchy do pory snu."
     ],
     [
-      "Jak zagrać o północy w Sylwestra?",
-      "Otwórz Fajerwerki w trybie Północ kilka minut przed dwunastą: pokaz idzie według twojego zegara, ostatnie dziesięć sekund to wielki finał, a ekran końcowy życzy szczęśliwego Nowego Roku."
+      "W co zagrać tuż przed północą?",
+      "W rundę quizu: zacznij pół godziny wcześniej, przeczytaj wyniki tuż przed północą, a potem odłóżcie telefony i odliczajcie razem na głos."
     ],
     [
       "Czy można grać w gry sylwestrowe online ze znajomymi z daleka?",

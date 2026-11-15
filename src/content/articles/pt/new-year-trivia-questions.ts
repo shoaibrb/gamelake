@@ -3,13 +3,13 @@ import type { TranslatedArticle } from "../types";
 const article: TranslatedArticle = {
   "source": "new-year-trivia-questions",
   "slug": "perguntas-de-ano-novo",
-  "game": "fireworks",
+  "game": "xmasquiz",
   "title": "Perguntas de Ano-Novo: 40 perguntas com respostas",
   "seoTitle": "Perguntas de Ano-Novo com respostas (40) | GameLake",
   "description": "40 perguntas de Ano-Novo com respostas: tradições pelo mundo, o calendário, comida, simpatias e fogos de artifício. Para o quiz do Réveillon em família.",
   "published": "2026-11-16",
   "updated": "2026-11-16",
-  "answer": "Aqui estão **40 perguntas de Ano-Novo com respostas**: **15 sobre tradições pelo mundo**, **10 sobre história e calendário** e **15 sobre comida, sorte e fogos de artifício**. As **respostas estão no final**, então você mesmo apresenta o quiz antes da meia-noite. Depois, façam juntos a contagem regressiva em [Fogos de Artifício](/pt/jogos/fogos-de-artificio/).",
+  "answer": "Aqui estão **40 perguntas de Ano-Novo com respostas**: **15 sobre tradições pelo mundo**, **10 sobre história e calendário** e **15 sobre comida, sorte e fogos de artifício**. As **respostas estão no final**, então você mesmo apresenta o quiz antes da meia-noite. Prefere jogar? O [quiz de Ano-Novo](/pt/jogos/quiz-de-ano-novo/) faz as 40 com quatro respostas, guarda o placar e deixa até 8 pessoas jogarem online.",
   "sections": [
     {
       "heading": "Pelo mundo: 15 perguntas",
@@ -221,7 +221,7 @@ const article: TranslatedArticle = {
           "items": [
             "**Três rodadas e depois a virada.** Comece uns 45 minutos antes da meia-noite: uma rodada de 15, uma de 10 e outra de 15, e leia o placar logo antes da contagem regressiva.",
             "**Equipes de 2 a 4.** Misture idades para que cada equipe tenha alguém para cada rodada.",
-            "**Desempate na contagem.** Se duas equipes empatarem, as duas jogam um minuto de [Fogos de Artifício](/pt/jogos/fogos-de-artificio/): ganha a maior pontuação.",
+            "**Jogue como um jogo.** O [quiz de Ano-Novo](/pt/jogos/quiz-de-ano-novo/) faz estas perguntas com quatro respostas, cronometra cada uma e guarda o placar: coloque na TV.",
             "**Bingo entre as rodadas.** Uma partida rápida de [bingo de Ano-Novo](/pt/jogos/bingo-de-ano-novo/) dá tempo para o apresentador corrigir."
           ]
         }
