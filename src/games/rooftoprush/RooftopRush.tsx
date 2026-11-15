@@ -8,6 +8,9 @@ import { rooftopMusic, rrSfx } from "./audio";
 import { loadRunnerModel } from "./model";
 import { loadEnvTextures } from "./assets";
 import { World } from "./world";
+import { useTable } from "../shared/useTable";
+import { cleanCode, showCode, validCode } from "../shared/tableProtocol";
+import { applyAct, makeRace, RoofClient, type Act, type LiveOut, type LiveSnap } from "./live";
 import s from "./rooftoprush.module.css";
 
 const COLORS = ["#c8f53b", "#ff6b2c", "#9b6dd6", "#1fd1c1", "#ff7aa8", "#ffd166", "#5b8def", "#ef476f"];
@@ -36,13 +39,6 @@ type Hud = {
   feed: { text: string; color: string; age: number }[]; throwAt: string | null; incoming: boolean; watching: string | null; reach: string | null; mate: string | null; pushedBy: string | null; counterT: number; grabbing: string | null; grabbedBy: string | null; breakTaps: number; team: number; turn: "L" | "R" | null; ev: string | null; over: boolean; sport: number; t: number; fallen: boolean;
 };
 
-/** One action key for everything you do to another runner: counter a push, boost your teammate, or push. */
-function action(r: Race, me: Runner) {
-  if (me.pushedBy >= 0) r.counter(me);
-  else if (r.boostReach(me)) r.boostMate(me);
-  else r.push(me);
-}
-
 export default function RooftopRush() {
   const [phase, setPhase] = useState<"menu" | "count" | "run" | "done">("menu");
   const [count, setCount] = useState(3);
@@ -59,6 +55,39 @@ export default function RooftopRush() {
   const race = useRef<Race | null>(null);
   const world = useRef<World | null>(null);
   const raf = useRef(0);
+  /** Which runner is you (0 offline; your seat at an online table). */
+  const meIx = useRef(0);
+  /** Online: the table's race on this screen. */
+  const client = useRef<RoofClient | null>(null);
+  const [online, setOnline] = useState(false);
+  const [codeIn, setCodeIn] = useState("");
+  /** After an online round: showing the party again (instead of the results). */
+  const [partyBack, setPartyBack] = useState(false);
+  const startOnline = useRef<(sn: LiveSnap) => void>(() => {});
+  const table = useTable({
+    game: "rooftop",
+    locale: "en",
+    onLive: (d) => {
+      const m = d as LiveOut;
+      if (m.k === "s" && m.st && (!client.current || client.current.matchId !== m.id)) startOnline.current(m);
+      client.current?.onMsg(m, performance.now());
+    },
+  });
+  const sendRef = useRef(table.send);
+  sendRef.current = table.send;
+  // an invite link (?table=CODE) opens the party
+  useEffect(() => {
+    const c = new URLSearchParams(window.location.search).get("table");
+    if (c && validCode(c)) void table.join(c);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  /** Do something: at once on your screen; online it also goes to the table. */
+  const act = (a: Act) => {
+    const r = race.current;
+    if (!r) return;
+    if (client.current) client.current.act(a);
+    else applyAct(r, r.runners[meIx.current], a);
+  };
 
   // the runner model loads while the menu is up
   useEffect(() => { loadRunnerModel().catch(() => {}); loadEnvTextures(); }, []);
@@ -73,12 +102,40 @@ export default function RooftopRush() {
     const cols = COLORS.slice(0, runners).map((c, i) => (i === 0 ? mine : near(c, mine) ? (near(COLORS[0], mine) ? "#5b8def" : COLORS[0]) : c));
     const r = new Race({ seed, runners, names: NAMES.slice(0, runners), colors: cols, youIndex: 0, duos });
     race.current = r;
+    meIx.current = 0;
+    client.current = null;
+    setOnline(false);
     world.current?.dispose();
     const tr = item(lk.trail);
     world.current = new World(canvas.current!, r, 0, /Mobi|Android/.test(navigator.userAgent) ? 0 : 1, { shoes: item(lk.shoes).color, trail: tr.kind === "trail" && tr.id !== "t-none" ? tr.colors ?? [tr.color] : [] });
     setPhase("count");
     setCount(3);
   }, [runners, duos]);
+
+  // online: the table started a round; build the same race here and follow it
+  startOnline.current = (sn: LiveSnap) => {
+    const v = table.view;
+    const seat = v?.you ?? 0;
+    const names = Array.from({ length: sn.n }, (_, k) => (k === seat ? "You" : v?.seats[k]?.bot ? "Hops" : v?.seats[k]?.name ?? "Runner"));
+    // two Hops in one race get told apart
+    let h = 0;
+    names.forEach((n, k) => { if (n === "Hops" && sn.bots[k]) names[k] = h++ ? `Hops ${h}` : "Hops"; });
+    const r = makeRace(sn.seed, sn.n, names, sn.cols, sn.duos, sn.bots, seat);
+    const lk = currentLook();
+    const c = new RoofClient(seat, r, item(lk.hoodie).color);
+    c.matchId = sn.id;
+    client.current = c;
+    race.current = r;
+    meIx.current = seat;
+    world.current?.dispose();
+    const tr = item(lk.trail);
+    world.current = new World(canvas.current!, r, seat, /Mobi|Android/.test(navigator.userAgent) ? 0 : 1, { shoes: item(lk.shoes).color, trail: tr.kind === "trail" && tr.id !== "t-none" ? tr.colors ?? [tr.color] : [] });
+    unlock();
+    setOnline(true);
+    setShop(false);
+    setPhase("count");
+    setCount(Math.max(1, Math.ceil((sn.t0 - sn.now) / 1000)));
+  };
 
   // own music while the game is open
   const [snd, setSnd] = useState({ sfx: false, music: false });
@@ -91,12 +148,12 @@ export default function RooftopRush() {
 
   // countdown
   useEffect(() => {
-    if (phase !== "count") return;
+    if (phase !== "count" || online) return;
     if (count <= 0) { rrSfx.go(); setPhase("run"); return; }
     rrSfx.count();
     const id = setTimeout(() => setCount((c) => c - 1), 750);
     return () => clearTimeout(id);
-  }, [phase, count]);
+  }, [phase, count, online]);
 
   // main loop
   useEffect(() => {
@@ -105,9 +162,9 @@ export default function RooftopRush() {
     // sound effects from what changed since the last frame (yours, plus throws landing near you and the flock)
     let zipT = 0, plankT = 0, envT = 0, wasZip = false, wasClimb = false;
     const prev = { y: 0, coins: 0, power: null as Power | null, anim: -1, fall: 0, trapped: 0, out: false, slide: 0, floatT: 0, mob: 0, throws: [] as Race["throws"] };
-    let flapAt = 0, ended = false;
+    let flapAt = 0, ended = false, cdShown = -1;
     const sounds = (r: Race) => {
-      const me = r.runners[0];
+      const me = r.runners[meIx.current];
       if (me.y > 0.02 && prev.y <= 0.02 && me.fall <= 0) rrSfx.jump();
       if (me.floatT > 0.9 && prev.floatT <= 0) rrSfx.doubleJump();
       if (me.y <= 0.001 && prev.y > 0.4 && me.fall <= 0) rrSfx.land();
@@ -174,7 +231,17 @@ export default function RooftopRush() {
       last = now;
       const r = race.current, w = world.current, el = wrap.current;
       if (!r || !w || !el) return;
-      if (phase === "run") {
+      const c = client.current;
+      if (c) {
+        // online: the table's race, with your own presses on top; messages out to the table
+        c.frame(now, dt);
+        for (const d of c.drain()) sendRef.current({ t: "live", d });
+        if (phase === "count" && c.snap) {
+          const left = Math.ceil((c.snap.t0 - c.serverNow(now)) / 1000);
+          if (c.snap.ph === "race" || left <= 0) { rrSfx.go(); setPhase("run"); }
+          else if (left !== cdShown) { cdShown = left; setCount(left); rrSfx.count(); }
+        }
+      } else if (phase === "run") {
         // step the run with the frame's own time (in slices of at most 1/60 s), so motion matches the display
         let left = dt;
         while (left > 1e-4) { const h = Math.min(1 / 60, left); r.step(h); left -= h; }
@@ -196,7 +263,7 @@ export default function RooftopRush() {
       }
       if (now - hudAt > 120) {
         hudAt = now;
-        const me = r.runners[0];
+        const me = r.runners[meIx.current];
         const s0 = r.course.sections[me.sec];
         const tgt = r.giveTarget(me);
         setHud({
@@ -207,7 +274,7 @@ export default function RooftopRush() {
           feed: r.feed.filter((f) => r.t - f.t < 3.5 && (!/ bumped /.test(f.text) || f.text.includes("You"))).slice(-3).map((f) => ({ text: f.text.replace(/^You was /, "You were ").replace(/^You is /, "You are "), color: f.color, age: r.t - f.t })),
           turn: !me.turned && me.d > s0.len - 16 && me.d < s0.len + 1 ? s0.turn : null,
           throwAt: me.power && THROWS.includes(me.power) ? r.throwTarget(me, me.power)?.name ?? null : null,
-          incoming: r.throws.some((th) => th.by !== 0 && th.sec === me.sec && th.lane === me.lane && Math.abs(th.d - (me.d + me.speed * (th.t1 - r.t))) < 2.2),
+          incoming: r.throws.some((th) => th.by !== meIx.current && th.sec === me.sec && th.lane === me.lane && Math.abs(th.d - (me.d + me.speed * (th.t1 - r.t))) < 2.2),
           watching: me.out && !r.over && r.t - me.outAt > 1.9 ? (r.runners.find((o) => !o.out && me.team >= 0 && o.team === me.team) ?? [...r.runners].filter((o) => !o.out).sort((a, b) => r.S(b) - r.S(a))[0])?.name ?? null : null,
           reach: r.pushReach(me)?.name ?? null, pushedBy: me.pushedBy >= 0 ? r.runners[me.pushedBy].name : null, counterT: me.counterT, mate: r.boostReach(me)?.name ?? null, team: me.team, grabbing: me.grabbing >= 0 ? r.runners[me.grabbing].name : null,
           grabbedBy: me.grabbedBy >= 0 ? r.runners[me.grabbedBy].name : null, breakTaps: me.breakTaps,
@@ -236,16 +303,17 @@ export default function RooftopRush() {
     const on = (e: KeyboardEvent) => {
       const r = race.current;
       if (!r || phase !== "run") return;
-      const me = r.runners[0];
+      const me = r.runners[meIx.current];
       const k = e.key.toLowerCase();
       if (e.repeat) { e.preventDefault(); return; }
-      if (k === "arrowleft" || k === "a") r.left(me);
-      else if (k === "arrowright" || k === "d") r.right(me);
-      else if (k === "arrowup" || k === "w" || k === " ") r.jump(me);
-      else if (k === "arrowdown" || k === "s" || k === "shift") r.slide(me);
-      else if (k === "q" || k === "j") action(r, me);
-      else if (k === "e" || k === "k") r.usePower(me, null);
-      else if (k === "r" || k === "l") r.usePower(me, r.giveTarget(me));
+      void me;
+      if (k === "arrowleft" || k === "a") act("L");
+      else if (k === "arrowright" || k === "d") act("R");
+      else if (k === "arrowup" || k === "w" || k === " ") act("J");
+      else if (k === "arrowdown" || k === "s" || k === "shift") act("S");
+      else if (k === "q" || k === "j") act("A");
+      else if (k === "e" || k === "k") act("U");
+      else if (k === "r" || k === "l") act("G");
       else return;
       e.preventDefault();
     };
@@ -264,23 +332,22 @@ export default function RooftopRush() {
     touch.current = null;
     const r = race.current;
     if (!t0 || !r || phase !== "run") return;
-    const me = r.runners[0];
+    const me = r.runners[meIx.current];
     const dx = e.clientX - t0.x, dy = e.clientY - t0.y;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) {
-      if (me.pushedBy >= 0) r.counter(me);
-      else if (me.trapped > 0 || me.grabbedBy >= 0) r.jump(me);
-      return;
-    }
-    if (Math.abs(dx) > Math.abs(dy)) {
-      if (dx < 0) r.left(me); else r.right(me);
-    } else if (dy < 0) r.jump(me);
-    else r.slide(me);
+    void me;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) { act("C"); return; }
+    if (Math.abs(dx) > Math.abs(dy)) act(dx < 0 ? "L" : "R");
+    else act(dy < 0 ? "J" : "S");
   };
 
-  const me = race.current?.runners[0];
-  const give = () => { const r = race.current; if (r && me) r.usePower(me, r.giveTarget(me)); };
-  const grab = () => { const r = race.current; if (r && me) action(r, me); };
-  const self = () => { const r = race.current; if (r && me) r.usePower(me, null); };
+  const give = () => act("G");
+  const grab = () => act("A");
+  const self = () => act("U");
+  const v = table.view, inParty = table.phase !== "idle";
+  const host = !!v && v.you === v.host;
+  const duosMode = (v?.options.mode ?? "duos") === "duos";
+  const partyLink = v ? `${window.location.origin}${window.location.pathname}?table=${v.code}` : "";
+  const people = v ? v.seats.filter((p) => p && !p.bot).length : 0;
 
   return (
     <div className={s.wrap} ref={wrap} onPointerDown={down} onPointerUp={up}>
@@ -288,7 +355,7 @@ export default function RooftopRush() {
       <canvas ref={canvas} className={s.canvas} />
       <div ref={tags} className={s.tags}>
         {race.current?.runners.map((r: Runner) => (
-          <div key={r.id} className={`${s.tag} ${r.id === 0 ? s.tagMe : ""}`} style={{ borderColor: r.color }}>
+          <div key={r.id} className={`${s.tag} ${r.id === meIx.current ? s.tagMe : ""}`} style={{ borderColor: r.color }}>
             <i style={{ background: r.color }} />
             {r.name}
           </div>
@@ -383,7 +450,7 @@ export default function RooftopRush() {
 
       {phase === "count" && <div className={s.count}>{count || "Run!"}</div>}
 
-      {phase === "menu" && !shop && (
+      {phase === "menu" && !shop && !inParty && (
         <div className={s.card}>
           <h1>Rooftop Scramble <small>playtest</small></h1>
           <p>Run the rooftops, dodge, jump and slide. Bump others aside, free friends caught in the laundry, and keep ahead of the pigeon flock. Last runner standing wins.</p>
@@ -412,6 +479,16 @@ export default function RooftopRush() {
             <li><b>Push</b> next to or right behind someone, push them off balance (into an obstacle if one is there). Pushed? Counter in time and they fall instead.</li>
           </ul>
           <button type="button" className={s.go} onClick={start}>Start run</button>
+          {table.available && (
+            <>
+              <button type="button" className={s.friends} onClick={() => void table.invite(8, { mode: "duos" })}>Play with friends</button>
+              <form className={s.joinRow} onSubmit={(e) => { e.preventDefault(); const c = cleanCode(codeIn); if (validCode(c)) void table.join(c); }}>
+                <input value={codeIn} onChange={(e) => setCodeIn(e.target.value)} placeholder="Party code" maxLength={8} aria-label="Party code" />
+                <button type="submit" disabled={!validCode(cleanCode(codeIn))}>Join</button>
+              </form>
+            </>
+          )}
+          {table.problem && <p className={s.note}>{table.problem === "full" ? "That party is full or already running." : table.problem === "gone" ? "That party has ended." : "Online play isn't available right now."}</p>}
           <button type="button" className={s.ghost} onClick={() => setShop(true)}>Looks · {coinsNow} coins</button>
         </div>
       )}
@@ -445,7 +522,63 @@ export default function RooftopRush() {
         </div>
       )}
 
-      {phase === "done" && hud && !shop && (
+      {inParty && (phase === "menu" || (phase === "done" && v?.status !== "playing" && partyBack)) && !shop && (
+        <div className={s.card}>
+          <h1>Party {v && <small>{showCode(v.code)}</small>}</h1>
+          {!v ? (
+            <p>{table.phase === "searching" ? "Making your party…" : "Joining the party…"}</p>
+          ) : (
+            <>
+              <div className={s.inviteRow}>
+                <button type="button" className={s.ghostSm} onClick={() => { if (navigator.share) void navigator.share({ title: "Rooftop Scramble", text: `Join my Rooftop Scramble party (code ${showCode(v.code)})`, url: partyLink }).catch(() => {}); else void navigator.clipboard?.writeText(partyLink); }}>
+                  Invite friends
+                </button>
+                <span>Code <b>{showCode(v.code)}</b></span>
+              </div>
+              <div className={s.label}>Mode</div>
+              <div className={s.chips}>
+                {(["duos", "solo"] as const).map((m) => (
+                  <button type="button" key={m} className={(v.options.mode ?? "duos") === m ? s.on : ""} disabled={!host || v.status === "playing"} onClick={() => table.setOptions({ mode: m })}>
+                    {m === "duos" ? "Duos" : "Solo"}
+                  </button>
+                ))}
+              </div>
+              <div className={s.label}>{duosMode ? "Teams · tap a seat to sit there" : "Runners · tap a seat to sit there"}</div>
+              <div className={duosMode ? s.teams : s.seatGrid}>
+                {(duosMode ? [0, 1, 2, 3] : [0]).map((t) => (
+                  <div key={t} className={duosMode ? s.team : s.seatList}>
+                    {duosMode && <span className={s.teamNo}>Team {t + 1}</span>}
+                    {(duosMode ? [t * 2, t * 2 + 1] : v.seats.map((_, i) => i)).map((i) => {
+                      const p = v.seats[i], me = i === v.you, empty = !p || p.bot;
+                      return (
+                        <button type="button" key={i} className={`${s.seat} ${me ? s.seatMe : ""} ${empty ? s.seatEmpty : ""}`} disabled={me || !empty || v.status === "playing"} onClick={() => table.send({ t: "seat", seat: i })}>
+                          <i style={{ background: empty ? "transparent" : COLORS[i % COLORS.length] }} />
+                          {me ? `${p?.name ?? "You"} (you)` : p && !p.bot ? p.name : empty ? (p?.bot ? "Hops · tap to sit" : "Empty · tap to sit") : ""}
+                          {p && !p.bot && i === v.host && <em>host</em>}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+              <p className={s.note}>{people} of 8 here. Empty seats are run by Hops.</p>
+              {host ? (
+                <>
+                  <button type="button" className={s.ghost} disabled={v.status === "playing"} onClick={() => table.send({ t: "shuffle" })}>Shuffle {duosMode ? "teams" : "seats"}</button>
+                  <button type="button" className={s.go} disabled={people < 2 || v.status === "playing"} onClick={() => { unlock(); setPartyBack(false); table.start(); }}>
+                    {people < 2 ? "Waiting for friends…" : v.round > 0 ? "Next round" : "Start the race"}
+                  </button>
+                </>
+              ) : (
+                <p className={s.note}>{v.status === "playing" ? "A round is running…" : `Waiting for ${v.seats[v.host]?.name ?? "the host"} to start.`}</p>
+              )}
+            </>
+          )}
+          <button type="button" className={s.ghost} onClick={() => { table.leave(); client.current = null; setOnline(false); setPhase("menu"); }}>Leave party</button>
+        </div>
+      )}
+
+      {phase === "done" && hud && !shop && !(inParty && partyBack) && (
         <div className={s.card}>
           <h1>{hud.place === 1 || (race.current?.over && hud.team >= 0 && race.current.runners.some((x) => !x.out && x.team === hud.team)) ? "You win! 👑" : hud.out ? "Caught by the flock" : "Run over"}</h1>
           <div className={s.stats}>
@@ -455,8 +588,14 @@ export default function RooftopRush() {
             <div><b>{hud.sport}</b><small>good sport</small></div>
           </div>
           <p className={s.note}>Round time {Math.floor(hud.t / 60)}:{String(Math.floor(hud.t % 60)).padStart(2, "0")}</p>
-          <button type="button" className={s.go} onClick={start}>Run again</button>
-          <button type="button" className={s.ghost} onClick={() => setPhase("menu")}>Change runners</button>
+          {online ? (
+            <button type="button" className={s.go} onClick={() => setPartyBack(true)}>Back to the party</button>
+          ) : (
+            <>
+              <button type="button" className={s.go} onClick={start}>Run again</button>
+              <button type="button" className={s.ghost} onClick={() => setPhase("menu")}>Change runners</button>
+            </>
+          )}
           <button type="button" className={s.ghost} onClick={() => setShop(true)}>Looks · {coinsNow} coins</button>
         </div>
       )}

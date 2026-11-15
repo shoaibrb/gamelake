@@ -29,6 +29,7 @@ import { pingpong } from "./pingpong";
 import { airhockey } from "./airhockey";
 import { tabletennis } from "./tabletennis";
 import { drift } from "./drift";
+import { rooftop } from "./rooftop";
 import { mancala } from "./mancala";
 import { scramble } from "./scramble";
 import { groups } from "./groups";
@@ -89,6 +90,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   airhockey,
   tabletennis,
   drift,
+  rooftop,
   mancala,
   scramble,
   groups,

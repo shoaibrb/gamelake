@@ -56,6 +56,10 @@ export type GameMeta = {
   friendsOnly?: boolean;
   /** Settings the host chooses for a private table (Chess: the time control). */
   options?: Record<string, OptionSpec>;
+  /** Teams of two in seat order (seats 0+1, 2+3, …) while this option has this value (Rooftop Scramble Duos). */
+  pairsWhen?: { key: string; value: string };
+  /** People pick their own seat while the table waits, and the host can shuffle the seats (party games). */
+  pickSeats?: boolean;
 };
 
 /** Every game that can be played at an online table. */
@@ -112,6 +116,15 @@ export const TABLE_GAMES = {
   airhockey: { kind: "live", seats: { min: 2, max: 2 } },
   tabletennis: { kind: "live", seats: { min: 2, max: 2 } },
   // up to 8 cars; Hops drives the empty seats
+  // Rooftop Scramble party: up to 8 runners, Duos (teams of two) or every runner for themselves; seats picked
+  rooftop: {
+    kind: "live",
+    seats: { min: 2, max: 8 },
+    friendsOnly: true,
+    pickSeats: true,
+    pairsWhen: { key: "mode", value: "duos" },
+    options: { mode: { values: ["duos", "solo"], default: "duos", tag: true } },
+  },
   drift: { kind: "live", seats: { min: 2, max: 8 }, options: { circuit: { values: ["midnight", "sakura", "dune", "frost"], default: "midnight", tag: true } } },
   crazyeights: {
     kind: "turn",
@@ -182,8 +195,14 @@ export type TableGame = keyof typeof TABLE_GAMES;
 export const isTableGame = (g: string): g is TableGame => Object.prototype.hasOwnProperty.call(TABLE_GAMES, g);
 export const metaOf = (g: TableGame): GameMeta => TABLE_GAMES[g];
 /** Does a round won by `winner` count as won for `seat`? (Partners across the table win together.) */
-export const wonBy = (g: TableGame, winner: number | "draw" | null, seat: number) =>
-  typeof winner === "number" && (winner === seat || (!!metaOf(g).partners && winner % 2 === seat % 2));
+export const wonBy = (g: TableGame, winner: number | "draw" | null, seat: number, options?: TableOptions) => {
+  if (typeof winner !== "number") return false;
+  if (winner === seat) return true;
+  const m = metaOf(g);
+  if (m.partners && winner % 2 === seat % 2) return true;
+  // teams of two in seat order (0+1, 2+3…)
+  return !!m.pairsWhen && options?.[m.pairsWhen.key] === m.pairsWhen.value && Math.floor(winner / 2) === Math.floor(seat / 2);
+};
 
 /** The options a table starts with: every option's default (quick match), or the invite preselection. */
 export function defaultOptions(g: TableGame, invite = false, locale?: Locale): TableOptions {
@@ -308,7 +327,11 @@ export type ClientMsg =
   | { t: "rematch" }
   | { t: "leave" }
   /** Live games: input for the game's clock (paddle positions, clock sync). */
-  | { t: "live"; d: unknown };
+  | { t: "live"; d: unknown }
+  /** Party tables (pickSeats), before a round: move to another seat (an empty one, or swap with Hops'). */
+  | { t: "seat"; seat: number }
+  /** Party tables, host, before a round: shuffle who sits where (and so the teams). */
+  | { t: "shuffle" };
 
 export type ServerMsg =
   | { t: "state"; view: TableView }

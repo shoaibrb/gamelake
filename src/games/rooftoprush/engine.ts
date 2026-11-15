@@ -184,6 +184,8 @@ export type Runner = {
   breakTaps: number;
   /** Last thing that happened to this runner (for the feed). */
   ev: { t: number; text: string } | null;
+  /** Online: how far the runner is drawn ahead (+) or behind its real spot while a correction eases out. */
+  visD?: number;
 };
 
 export const CORNER = ROOF_W;

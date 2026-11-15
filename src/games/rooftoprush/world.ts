@@ -1899,7 +1899,7 @@ export class World {
 /** Where a runner is drawn: falling ones stay where they fell until they climb back up. */
 export function drawPos(race: Race, r: Runner) {
   if (r.fall > 0 && r.fallFrom && 2.0 - r.fall < 1.0) return race.course.pos(r.fallFrom.sec, r.fallFrom.d, r.fallFrom.x);
-  return race.course.pos(r.sec, r.d, r.x, r.straight);
+  return race.course.pos(r.sec, r.d + (r.visD ?? 0), r.x, r.straight);
 }
 
 export type RunnerMesh = { root: THREE.Group; update: (dt: number, w: World) => void };
@@ -2006,10 +2006,14 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   const fL = bone(kL, -(Jt.ankle[0] - Jt.knee[0]), Jt.ankle[1] - Jt.knee[1]), fR = bone(kR, Jt.ankle[0] - Jt.knee[0], Jt.ankle[1] - Jt.knee[1]);
   root.updateMatrixWorld(true);
   const base = runnerModel();
+  const paint = (hoodie: string) => coloredModel(base!, {
+    skin: SKINS[r.id % SKINS.length], hoodie, joggers: JOGGERS[r.id % JOGGERS.length], hair: HAIR[r.id % HAIR.length], shoes: r.id === w.you ? w.look.shoes : "#f4f4f4", laces: r.id === w.you && w.look.shoes !== "#f4f4f4" ? "#f4f4f4" : hoodie,
+  });
+  let painted = r.color;
+  let skinned: THREE.SkinnedMesh | null = null;
   if (base) {
-    const mesh = new THREE.SkinnedMesh(coloredModel(base, {
-      skin: SKINS[r.id % SKINS.length], hoodie: r.color, joggers: JOGGERS[r.id % JOGGERS.length], hair: HAIR[r.id % HAIR.length], shoes: r.id === w.you ? w.look.shoes : "#f4f4f4", laces: r.id === w.you && w.look.shoes !== "#f4f4f4" ? "#f4f4f4" : r.color,
-    }), w.mat("runnermodel", () => clothMaterial(envTex("fabric"), envTex("denim"))));
+    const mesh = new THREE.SkinnedMesh(paint(r.color), w.mat("runnermodel", () => clothMaterial(envTex("fabric"), envTex("denim"))));
+    skinned = mesh;
     mesh.castShadow = true;
     mesh.frustumCulled = false;
     body.add(mesh);
@@ -2071,6 +2075,13 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
     root,
     update(dt, W) {
       const race = W.race;
+      // online, a player's hoodie colour can arrive after the race was built: repaint
+      if (skinned && r.color !== painted) {
+        painted = r.color;
+        const old = skinned.geometry;
+        skinned.geometry = paint(painted);
+        old.dispose();
+      }
       const falling = r.fall > 0;
       if (falling && !wasFall) { fallV = 2.5; fallY = r.y; }
       wasFall = falling;
