@@ -22,6 +22,7 @@ import {
   type Mode,
   type Picture,
 } from "./engine";
+import { xmasCaption, xmasPictures } from "./xmasPictures";
 import { jigStrings, type Where } from "./strings";
 import { Table, type DropResult, type Snapshot } from "./table";
 import s from "./jigsaw.module.css";
@@ -38,7 +39,8 @@ type RacePub = { pic: string; seed: number; total: number };
 const MULT: Record<Mode, number> = { easy: 1, medium: 2, hard: 3, daily: 2 };
 /** Seconds per piece that earns three stars. */
 const PACE: Record<Mode, number> = { easy: 6, medium: 7, hard: 8, daily: 7 };
-const SAVE = "gl-jig-save";
+const SAVE_MAIN = "gl-jig-save";
+const SAVE_XMAS = "gl-jig-save-xmas";
 
 type Save = {
   mode: Mode;
@@ -111,7 +113,10 @@ async function sponsorPicsNow(embedded: boolean, day: string | null): Promise<{ 
   return { pics, daily: d ? toSponsorPic(d) : null };
 }
 
-export function Jigsaw({ locale }: { locale: Locale }) {
+/** `xmas`: the Christmas Jigsaw page (classic Christmas paintings, own save, no Daily, no sponsor pictures). */
+export function Jigsaw({ locale, xmas = false }: { locale: Locale; xmas?: boolean }) {
+  const SAVE = xmas ? SAVE_XMAS : SAVE_MAIN;
+  const pool = xmas ? xmasPictures : pictures;
   const c = chrome(locale);
   const t = jigStrings[locale];
   const o = onlineStrings[locale];
@@ -119,7 +124,7 @@ export function Jigsaw({ locale }: { locale: Locale }) {
   const race = mode === "race";
   const embedded = !!useEmbed();
   // sponsors' jigsaw pictures (admin portal → Sponsors), offered first; gamelake.com only
-  const sponsorRaw = useSponsorJigsaw(!embedded);
+  const sponsorRaw = useSponsorJigsaw(!embedded && !xmas);
   const sponsorPics = useMemo<SponsorPic[]>(() => sponsorRaw.map(toSponsorPic), [sponsorRaw]);
   const sponsorRef = useRef<SponsorPic[]>([]);
   sponsorRef.current = sponsorPics;
@@ -129,7 +134,7 @@ export function Jigsaw({ locale }: { locale: Locale }) {
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const raceRound = useRef(0);
   const resend = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [pic, setPic] = useState<Picture>(pictures[0]);
+  const [pic, setPic] = useState<Picture>(pool[0]);
   const [ready, setReady] = useState(false);
   const [status, setStatus] = useState<"ready" | "playing" | "won">("ready");
   const [elapsed, setElapsed] = useState(0);
@@ -159,7 +164,7 @@ export function Jigsaw({ locale }: { locale: Locale }) {
     day: string | null;
     pic: string;
     seed: number;
-  }>({ mode: "easy", day: null, pic: pictures[0].id, seed: 1 });
+  }>({ mode: "easy", day: null, pic: pool[0].id, seed: 1 });
   const loadId = useRef(0);
   const said = useRef({ frame: false, half: false });
 
@@ -202,7 +207,7 @@ export function Jigsaw({ locale }: { locale: Locale }) {
         p = sponsors.daily ?? d.pic;
         seed = d.seed;
       } else {
-        const others = [...sponsorRef.current, ...pictures].filter((x) => x.id !== cur.current.pic);
+        const others = [...sponsorRef.current, ...pool].filter((x) => x.id !== cur.current.pic);
         p = picId
           ? findPic(picId)
           : others[Math.floor(Math.random() * others.length)];
@@ -546,7 +551,7 @@ export function Jigsaw({ locale }: { locale: Locale }) {
     setProfile(loadProfile());
     setDailyDone(!!store(`gl-jig-daily-${todayKey()}`));
     const sv = store<Save>(SAVE);
-    const deep = takeDailyLink();
+    const deep = xmas ? false : takeDailyLink();
     const code = new URLSearchParams(window.location.search).get("table");
     if (code) {
       blankRace();
@@ -694,7 +699,7 @@ export function Jigsaw({ locale }: { locale: Locale }) {
     { id: "easy", label: c.easy },
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
-    { id: "daily", label: c.daily, daily: true, done: dailyDone },
+    ...(xmas ? [] : [{ id: "daily", label: c.daily, daily: true, done: dailyDone }]),
     ...onlineMode(tbl, embedded, "race", o.race),
   ];
   const aids = mode !== "hard";
@@ -780,7 +785,7 @@ export function Jigsaw({ locale }: { locale: Locale }) {
                     <img src={p.thumb} alt={p.title} loading="lazy" decoding="async" />
                   </button>
                 ))}
-                {pictures.map((p, i) => (
+                {pool.map((p, i) => (
                   <button
                     key={p.id}
                     type="button"
@@ -792,7 +797,7 @@ export function Jigsaw({ locale }: { locale: Locale }) {
                     }
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
-                    <img src={p.thumb} alt={t.pictureNames[p.id.replace(/^j-/, "")] ?? ""} loading="lazy" decoding="async" />
+                    <img src={p.thumb} alt={xmasCaption(p.id, locale) ?? t.pictureNames[p.id.replace(/^j-/, "")] ?? ""} title={xmasCaption(p.id, locale) ?? undefined} loading="lazy" decoding="async" />
                   </button>
                 ))}
               </div>
@@ -803,6 +808,7 @@ export function Jigsaw({ locale }: { locale: Locale }) {
       below={
         <>
         {race && <RaceStrip table={tbl} locale={locale} />}
+        {!race && xmasCaption(pic.id, locale) && <p className={s.sponsorCredit}>🎨 {xmasCaption(pic.id, locale)}</p>}
         {!race && "title" in pic && (
           <p className={s.sponsorCredit}>
             {(pic as SponsorPic).url ? (

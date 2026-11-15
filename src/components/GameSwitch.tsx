@@ -121,7 +121,7 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
       ) : id === "mahjong" ? (
         <Mahjong locale={locale} xmas={v === "mahjong-christmas"} />
       ) : id === "jigsaw" ? (
-        <Jigsaw locale={locale} />
+        <Jigsaw locale={locale} xmas={v === "jigsaw-christmas"} />
       ) : id === "2048" ? (
         <G2048 locale={locale} />
       ) : id === "bubbleshooter" ? (

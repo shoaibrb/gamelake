@@ -53,7 +53,7 @@ export function entryHref(l: Locale, e: XEntry): string {
 type GroupId = "together" | "puzzles" | "cosy";
 export const christmasGroups: { id: GroupId; ids: string[] }[] = [
   { id: "together", ids: ["xmasquiz", "bingo-christmas", "hopsketch-christmas", "xmasquiz-emoji", "bingo-caller", "xmasquiz-movies"] },
-  { id: "puzzles", ids: ["wordsearch-christmas", "xmasquiz-riddles", "scramble-christmas", "jigsaw", "crossword", "memory"] },
+  { id: "puzzles", ids: ["wordsearch-christmas", "xmasquiz-riddles", "scramble-christmas", "jigsaw-christmas", "crossword", "memory"] },
   { id: "cosy", ids: ["minigolf", "solitaire-christmas", "mahjong-christmas", "drift", "chess", "ludo"] },
 ];
 /** The tree's ornaments (labels in `xm.orn`, same order). */

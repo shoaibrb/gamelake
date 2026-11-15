@@ -45,7 +45,8 @@ export type VariantId =
   | "scramble-christmas"
   | "hopsketch-christmas"
   | "solitaire-christmas"
-  | "mahjong-christmas";
+  | "mahjong-christmas"
+  | "jigsaw-christmas";
 
 export type Variant = {
   id: VariantId;
@@ -2302,13 +2303,81 @@ export const variants: Variant[] = [
         "description": "Zagraj za darmo w mahjong świąteczny: kamienie ułożone w choinkę z gwiazdą na czubku. Szukaj par na poziomie łatwym, średnim i trudnym."
       }
     }
+  },
+  {
+    "id": "jigsaw-christmas",
+    "parent": "jigsaw",
+    "name": {
+      "en": "Christmas Jigsaw Puzzles",
+      "es": "Puzzles de Navidad",
+      "pt": "Quebra-cabeça de Natal",
+      "tr": "Yılbaşı Yapbozu",
+      "fr": "Puzzles de Noël",
+      "de": "Weihnachtspuzzle",
+      "it": "Puzzle di Natale",
+      "pl": "Puzzle świąteczne"
+    },
+    "slug": {
+      "en": "christmas-jigsaw-puzzles",
+      "es": "puzzles-de-navidad",
+      "pt": "quebra-cabeca-de-natal",
+      "tr": "yilbasi-yapbozu",
+      "fr": "puzzles-de-noel",
+      "de": "weihnachtspuzzle",
+      "it": "puzzle-di-natale",
+      "pl": "puzzle-swiateczne"
+    },
+    "blurb": {
+      "en": "Eight classic Christmas paintings as jigsaws: Bruegel's hunters, a Vienna Christmas market, Silent Night and more.",
+      "es": "Ocho cuadros navideños clásicos en puzzle: los cazadores de Bruegel, un mercado navideño en Viena y más.",
+      "pt": "Oito pinturas clássicas de Natal em quebra-cabeça: os caçadores de Bruegel, uma feira de Natal em Viena e mais.",
+      "tr": "Sekiz klasik yılbaşı tablosu yapboz oldu: Bruegel'in avcıları, Viyana'da bir Noel pazarı ve dahası.",
+      "fr": "Huit tableaux de Noël classiques en puzzle : les chasseurs de Bruegel, un marché de Noël à Vienne et plus.",
+      "de": "Acht klassische Weihnachtsgemälde als Puzzle: Bruegels Jäger, ein Wiener Christkindlmarkt, Stille Nacht und mehr.",
+      "it": "Otto dipinti natalizi classici in puzzle: i cacciatori di Bruegel, un mercatino di Natale a Vienna e altro.",
+      "pl": "Osiem klasycznych obrazów świątecznych jako puzzle: myśliwi Bruegla, jarmark w Wiedniu, Cicha noc i inne."
+    },
+    "seo": {
+      "en": {
+        "title": "Christmas Jigsaw Puzzles: Free Online",
+        "description": "Free Christmas jigsaw puzzles online: eight classic Christmas and winter paintings, from Bruegel to a Vienna Christmas market. Easy to Hard, no download."
+      },
+      "es": {
+        "title": "Puzzles de Navidad gratis online",
+        "description": "Puzzles de Navidad gratis: ocho cuadros clásicos de Navidad e invierno, de Bruegel a un mercado navideño en Viena. De fácil a difícil, sin descargas."
+      },
+      "pt": {
+        "title": "Quebra-cabeça de Natal online grátis",
+        "description": "Quebra-cabeça de Natal grátis: oito pinturas clássicas de Natal e inverno, de Bruegel a uma feira de Natal em Viena. Do fácil ao difícil, sem download."
+      },
+      "tr": {
+        "title": "Yılbaşı Yapbozu: ücretsiz online yapboz",
+        "description": "Ücretsiz yılbaşı yapbozları: Bruegel'den Viyana'daki bir Noel pazarına sekiz klasik kış ve yılbaşı tablosu. Kolaydan zora, indirme yok."
+      },
+      "fr": {
+        "title": "Puzzles de Noël gratuits en ligne",
+        "description": "Puzzles de Noël gratuits en ligne : huit tableaux classiques de Noël et d'hiver, de Bruegel à un marché de Noël à Vienne. Du facile au difficile."
+      },
+      "de": {
+        "title": "Weihnachtspuzzle kostenlos online",
+        "description": "Kostenlose Weihnachtspuzzle online: acht klassische Weihnachts- und Wintergemälde, von Bruegel bis zum Wiener Christkindlmarkt. Leicht bis schwer."
+      },
+      "it": {
+        "title": "Puzzle di Natale gratis online",
+        "description": "Puzzle di Natale gratis online: otto dipinti classici di Natale e d'inverno, da Bruegel a un mercatino di Natale a Vienna. Da facile a difficile."
+      },
+      "pl": {
+        "title": "Puzzle świąteczne online za darmo",
+        "description": "Darmowe puzzle świąteczne online: osiem klasycznych obrazów zimowych i świątecznych, od Bruegla po jarmark w Wiedniu. Od łatwych do trudnych."
+      }
+    }
   }
 ];
 
 const byId = new Map(variants.map((v) => [v.id, v]));
 
 /** Variation pages with their own cover (/covers/<variant id>.webp, drawn in scripts/covers). */
-const variantCovers = new Set<string>(["wordsearch-christmas", "bingo-christmas", "scramble-christmas", "hopsketch-christmas", "xmasquiz-emoji", "xmasquiz-movies", "xmasquiz-riddles", "bingo-caller", "solitaire-christmas", "mahjong-christmas"]);
+const variantCovers = new Set<string>(["wordsearch-christmas", "bingo-christmas", "scramble-christmas", "hopsketch-christmas", "xmasquiz-emoji", "xmasquiz-movies", "xmasquiz-riddles", "bingo-caller", "solitaire-christmas", "mahjong-christmas", "jigsaw-christmas"]);
 export const variantCoverUrl = (v?: Variant) => (v && variantCovers.has(v.id) ? `/covers/${v.id}.webp` : null);
 
 export function variantById(id: string): Variant | undefined {
