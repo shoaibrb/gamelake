@@ -211,6 +211,9 @@ import t_questionsToAskYourBoyfriend from "./questions-to-ask-your-boyfriend";
 import t_questionsToAskYourCrush from "./questions-to-ask-your-crush";
 import t_questionsToAskYourGirlfriend from "./questions-to-ask-your-girlfriend";
 import t_relationshipQuestionsForCouples from "./relationship-questions-for-couples";
+import t_new_years_eve_party_games from "./new-years-eve-party-games";
+import t_new_year_trivia_questions from "./new-year-trivia-questions";
+import t_new_years_eve_traditions_around_the_world from "./new-years-eve-traditions-around-the-world";
 
 /**
  * Guides translated into this language, in any order (pages list them in the English order).
@@ -218,6 +221,9 @@ import t_relationshipQuestionsForCouples from "./relationship-questions-for-coup
  */
 export const translations: TranslatedArticle[] = [
   t_christmas_party_games,
+  t_new_years_eve_traditions_around_the_world,
+  t_new_year_trivia_questions,
+  t_new_years_eve_party_games,
   t_christmas_riddles_with_answers,
   t_christmas_trivia_questions,
   t_how_to_play_shut_the_box,

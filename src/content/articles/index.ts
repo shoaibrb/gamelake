@@ -105,6 +105,9 @@ import scrambleChristmas from "./en/christmas-word-scramble";
 import xmasTrivia from "./en/christmas-trivia-questions";
 import xmasRiddles from "./en/christmas-riddles-with-answers";
 import xmasParty from "./en/christmas-party-games";
+import nyParty from "./en/new-years-eve-party-games";
+import nyTrivia from "./en/new-year-trivia-questions";
+import nyTraditions from "./en/new-years-eve-traditions-around-the-world";
 import scrambleThanksgiving from "./en/thanksgiving-word-scramble";
 import scrambleHalloween from "./en/halloween-word-scramble";
 import scrambleHowTo from "./en/how-to-unscramble-words";
@@ -326,6 +329,9 @@ export const articles: Article[] = [
   xmasTrivia,
   xmasRiddles,
   xmasParty,
+  nyParty,
+  nyTrivia,
+  nyTraditions,
   scrambleThanksgiving,
   scrambleHalloween,
   groupsHowToPlay,

@@ -216,9 +216,15 @@ import t_wouldYouRatherQuestions from "./would-you-rather-questions";
 import t_whosMostLikelyToQuestions from "./whos-most-likely-to-questions";
 import t_flirtyQuestionsToAskAGirl from "./flirty-questions-to-ask-a-girl";
 import t_flirtyQuestionsToAskAGuy from "./flirty-questions-to-ask-a-guy";
+import t_new_years_eve_party_games from "./new-years-eve-party-games";
+import t_new_year_trivia_questions from "./new-year-trivia-questions";
+import t_new_years_eve_traditions_around_the_world from "./new-years-eve-traditions-around-the-world";
 
 export const translations: TranslatedArticle[] = [
   t_christmas_party_games,
+  t_new_years_eve_traditions_around_the_world,
+  t_new_year_trivia_questions,
+  t_new_years_eve_party_games,
   t_christmas_riddles_with_answers,
   t_christmas_trivia_questions,
   t_how_to_play_shut_the_box,
