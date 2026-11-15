@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Gli ostacoli del minigolf e come superarli: pendenze, respingenti, mulini, barre rotanti, carrelli, sabbia, ghiaia, acqua, burroni, ponti e trampolini.",
   published: "2026-11-14",
-  updated: "2026-11-14",
+  updated: "2026-11-15",
   answer:
     "Gli ostacoli del minigolf si dividono in poche famiglie: **pendenze e rampe** che accelerano o frenano la pallina, **respingenti e muri** che la fanno rimbalzare, **cose che girano** come mulini e barre rotanti, **cose che si muovono** come tronchi e carrelli, **terreno lento** come sabbia e ghiaia, e **pericoli** come acqua e burroni, che costano un colpo. Ognuno ha una risposta semplice: prima osservalo, poi scegli la forza.",
   sections: [
@@ -19,12 +19,6 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "La pendenza è l'ostacolo più comune e il più facile da sbagliare. In salita la pallina perde velocità, in discesa ne guadagna, e non si ferma mai su un pendio: un tiro che si ferma a metà salita torna giù fino in fondo. Una conca che scende verso la buca fa il contrario e tira tutto verso di essa.",
-        },
-        {
-          type: "diagram",
-          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
-          alt: "Buca 1 della Picco Gelato, Prime tracce, vista dall'alto: una lunga pista innevata che scende dalla partenza alla buca, con un acceleratore subito dopo la partenza. Una linea tratteggiata verde lime passa sull'acceleratore, scende lungo la pista e si ferma accanto alla buca.",
-          caption: "Prime tracce sulla Picco Gelato: la pista scende verso la buca, quindi un tiro che sembra troppo debole prende velocità strada facendo.",
         },
         {
           type: "tip",
@@ -58,9 +52,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "neon", hole: 3 },
-          alt: "Buca 3 di Città Neon vista dall'alto: una lunga corsia verde con una barra rotante rossa al centro e tre respingenti tra lei e la buca.",
-          caption: "Città Neon: la barra spazza la corsia. Guardala girare una volta, poi tira in modo che la pallina arrivi subito dopo il suo passaggio.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 8 },
+          alt: "Buca 8 di Città Neon, Tornello, vista dall'alto: due muri attraversano il campo, ognuno con una porta al centro dove gira una barra, e respingenti ai lati. La buca è oltre il secondo muro.",
+          caption: "Tornello in Città Neon: in ogni porta gira una barra. Guardala fare un giro, poi tira in modo che la pallina arrivi alla porta subito dopo il passaggio di un braccio.",
         },
         {
           type: "p",
@@ -77,7 +71,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 342, power: 95, tone: "bad", tick: 0 }] },
           alt: "Buca 4 degli Altopiani del Canyon, Incrocio dei carrelli, vista dall'alto: un molo di carico dal lato della partenza con un varco nel cordolo, e due carrelli da miniera che vanno avanti e indietro sui binari al livello di sotto. Una linea tratteggiata arancione cade dal molo, incontra un carrello sul binario e rimbalza indietro.",
           caption: "Tempo sbagliato: il carrello arriva insieme alla pallina. Guarda passare entrambi una volta, poi tira nel varco.",
         },
@@ -107,7 +101,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "I pericoli sono gli unici ostacoli che costano un colpo. Nel [Minigolf](/it/giochi/minigolf/) di GameLake, una pallina finita in uno stagno o in un burrone torna dove avevi tirato, con un colpo in più. I burroni degli Altopiani del Canyon non hanno sponde, quindi una pallina che esce dalla linea semplicemente cade. Cadere su un livello più basso è diverso: non c'è penalità e continui a giocare da dove atterra la pallina, che può essere una scorciatoia o un lungo giro.",
+          text: "I pericoli sono gli unici ostacoli che costano un colpo. Nel [Minigolf](/it/giochi/minigolf/) di GameLake, una pallina finita in una buca nel terreno o fuori dal percorso torna dove avevi tirato, con un colpo in più. I burroni degli Altopiani del Canyon non hanno sponde, quindi una pallina che esce dalla linea semplicemente cade. Cadere su un livello più basso è diverso: non c'è penalità e continui a giocare da dove atterra la pallina, che può essere una scorciatoia o un lungo giro.",
         },
         {
           type: "diagrams",
@@ -159,11 +153,11 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Provali tutti sugli Altopiani del Canyon",
+      heading: "Provali tutti sui quattro percorsi di GameLake",
       blocks: [
         {
           type: "p",
-          text: "Tutti gli ostacoli di questa guida sono nel [Minigolf](/it/giochi/minigolf/) di GameLake, gratis nel browser. Scegli **Altopiani del Canyon** per 9 buche rompicapo su altopiani di roccia rossa a più livelli, con salti nel vuoto, trampolini, buche nel terreno, girandole, carrelli e respingenti; Città Neon per le barre rotanti, oppure il Lago delle Ninfee per mulini, tronchi cavi e stagni. Premi **Insegnami** e Hops prepara un tiro con la vera fisica e lo disegna sul percorso.",
+          text: "Tutti gli ostacoli di questa guida sono nel [Minigolf](/it/giochi/minigolf/) di GameLake, gratis nel browser, su quattro percorsi 3D da 9 buche. Scegli gli **Altopiani del Canyon** per buche rompicapo su altopiani di roccia rossa con salti nel vuoto, trampolini, buche nel terreno, girandole, carrelli e respingenti, **Città Neon** per labirinti con girandole e barre laser, il **Parco delle Siepi** per labirinti di siepi, mulini e tosaerba, oppure **Picco Gelato** per pendii, ghiaccio, palle di neve e pupazzi di neve. Premi **Insegnami** e Hops prepara un tiro con la vera fisica e lo disegna sul percorso.",
         },
         {
           type: "p",

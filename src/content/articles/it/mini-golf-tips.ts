@@ -7,11 +7,11 @@ const article: TranslatedArticle = {
   title: "Consigli per il minigolf: come migliorare e vincere",
   seoTitle: "Consigli minigolf: come migliorare e vincere | GameLake",
   description:
-    "Consigli minigolf per abbassare il punteggio: controlla la velocità, usa le sponde, leggi le pendenze, sincronizza mulini e tronchi e usa bene gli oggetti.",
+    "Consigli di minigolf per abbassare il punteggio: controlla la velocità, gioca di sponda, leggi i pendii, sincronizzati coi mulini, evita le buche.",
   published: "2026-11-08",
-  updated: "2026-11-09",
+  updated: "2026-11-15",
   answer:
-    "Per migliorare a minigolf, controlla prima di tutto la **velocità**: una pallina che arriva piano cade in buca, una veloce tocca il bordo e tira dritto. Usa le **sponde** per i tiri di rimbalzo (la pallina esce dalla sponda più o meno con lo stesso angolo con cui è arrivata), leggi le **pendenze** prima di tirare, **sincronizza** il tiro con mulini e tronchi che scorrono e gioca **sicuro** lontano dall'acqua. Due colpi sono sempre meglio di un tuffo.",
+    "Per migliorare a minigolf, controlla prima di tutto la **velocità**: una pallina che arriva piano entra, una veloce prende il bordo e scappa via. Usa le **sponde** (la pallina lascia la sponda più o meno con lo stesso angolo con cui arriva), leggi i **pendii** prima di tirare, scegli il **momento** giusto con mulini e ostacoli in movimento e gioca **sicuro** lontano da buche nel terreno e bordi aperti. Due putt battono sempre una penalità.",
   sections: [
     {
       heading: "1. Prima la velocità, poi la mira",
@@ -24,13 +24,13 @@ const article: TranslatedArticle = {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 82 }] },
-              alt: "La buca 1 del Lago delle Ninfee vista dall'alto: una pista verde dritta con sponde color crema sull'acqua azzurra, la partenza in basso e la buca con la bandierina rossa vicino all'estremità alta. Una linea tratteggiata verde lime sale dritta dalla partenza fino in buca.",
+              diagram: { kind: "lakegolf", course: "garden", hole: 2, shots: [{ angle: 89, power: 78 }] },
+              alt: "Buca 2 del Parco delle Siepi, Porta del mulino, vista dall'alto: un prato a strisce con una siepe al centro e una porta a mulino nella siepe, la partenza in basso e la buca con la bandiera rossa in alto. Una linea tratteggiata verde lime va dalla partenza, dritta attraverso la porta, fino in buca.",
               caption: "Arriva piano: la pallina cade.",
             },
             {
-              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 96, tone: "bad" }] },
-              alt: "La stessa buca. Una linea tratteggiata arancione sale dritta oltre la buca e si ferma più in là, vicino alla sponda in alto, dove un anello arancione segna la pallina.",
+              diagram: { kind: "lakegolf", course: "garden", hole: 2, shots: [{ angle: 90, power: 95, tone: "bad" }] },
+              alt: "La stessa buca. Una linea tratteggiata arancione sale dritta attraverso la porta, passa sopra la buca e si ferma subito dietro, dove un anello arancione segna la pallina.",
               caption: "Un po' più forte sulla stessa linea: tocca il bordo della buca e tira dritto.",
             },
           ],
@@ -50,10 +50,10 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 15, shots: [{ angle: 80, power: 77 }] },
-          alt: "La buca 15 del Lago delle Ninfee vista dall'alto: una pista stretta parte dalla partenza e si apre su un green rotondo a forma di fiore, con delle frecce che mostrano pendenze che scendono verso una conca dove c'è la buca, e una macchia di sabbia sul petalo in fondo. Una linea tratteggiata verde lime parte verso destra, sfiora la sponda destra poco prima che la pista si allarghi e curva di nuovo fino in buca.",
+          diagram: { kind: "lakegolf", course: "garden", hole: 4, shots: [{ angle: 7.375, power: 64.9 }] },
+          alt: "Buca 4 del Parco delle Siepi, Corsia dei tosaerba, vista dall'alto: un prato attraversato da due siepi, ognuna con un varco al centro, e tosaerba che vanno su e giù. Una linea tratteggiata verde lime parte dalla partenza a sinistra, rimbalza a zigzag sui bordi in basso e in alto del prato, supera i tosaerba e finisce nella buca a destra.",
           caption:
-            "Buca 15, La valle: mira sul lato destro. La pallina sfiora la sponda destra poco prima che la pista si apra, e la discesa nella conca la porta in buca.",
+            "Buca 4, Corsia dei tosaerba: invece di passare di fronte tra i tosaerba, questo tiro rimbalza a zigzag sui bordi del prato e cade in buca.",
         },
         {
           type: "tip",
@@ -66,30 +66,23 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Le collinette tirano la pallina in discesa per tutto il tempo che ci sta sopra, e sul Lago delle Ninfee una pallina non si ferma mai su una pendenza: se si ferma a metà salita, torna indietro. In salita serve più forza di quanto pensi, in discesa molta meno. La collina toglie velocità in salita e la restituisce in discesa, quindi regola la forza per tutto il tragitto, non solo per la prima salita.",
+          text: "Le colline tirano la pallina in discesa per tutto il tempo che ci sta sopra, e una pallina non resta mai ferma su un pendio: se si ferma a metà salita, torna giù. In salita serve più forza di quanto pensi, in discesa molta meno. Una collina toglie velocità in salita e la restituisce in discesa, quindi dosa la forza per tutto il percorso, non solo per la prima salita. Picco Gelato è pieno di colline.",
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "lakegolf",
-            hole: 5,
-            shots: [
-              { angle: 90, power: 82 },
-              { angle: 90, power: 60, tone: "bad" },
-            ],
-          },
-          alt: "La buca 5 del Lago delle Ninfee vista dall'alto: una pista dritta con una gobba al centro, segnata da frecce che puntano in salita da entrambi i lati. Una linea tratteggiata verde lime parte dalla partenza, supera la gobba ed entra nella buca in alto. Una linea tratteggiata arancione sulla stessa linea finisce con un anello ai piedi della gobba, subito prima della prima salita.",
+          diagram: { kind: "lakegolf", course: "frost", hole: 5, shots: [{ angle: 5, power: 100 }, { angle: 5, power: 90, tone: "bad" }] },
+          alt: "Buca 5 di Picco Gelato, Collina dell'igloo, vista dall'alto: un campo innevato in basso con respingenti, un lungo pendio fino a un altopiano con un anello di igloo intorno alla buca, con la porta rivolta verso la partenza, e una palla di neve che attraversa l'altopiano. Una linea tratteggiata verde lime sale il pendio e si ferma sull'altopiano davanti all'igloo. Una arancione sulla stessa linea si spegne sul pendio e torna giù, finendo in un anello arancione.",
           caption:
-            "Buca 5, Collinetta. Il tiro verde ha la velocità per superare la gobba e cadere in buca. Quello arancione è troppo debole: sale, si ferma e torna indietro fino in fondo.",
+            "Buca 5, Collina dell'igloo. Il tiro verde lime ha abbastanza velocità per salire. Quello arancione è un po' troppo piano: sale, si ferma e torna giù.",
         },
         {
           type: "p",
-          text: "Gli acceleratori (le piastre arancioni con le frecce) spingono la pallina nella direzione delle frecce, e alla buca 10 la portano su fino a un green rialzato. Le assi bagnate della buca 14, Pontile scivoloso, quasi non la frenano: tira molto più piano di quanto sembri. E la sabbia ferma la pallina in un attimo, quindi cerca una linea che la eviti.",
+          text: "Gli acceleratori (le piastre arancioni con le frecce) spingono la pallina dove puntano le frecce. Il ghiaccio di Picco Gelato quasi non frena la pallina, quindi tira molto più piano di quanto sembri. Sabbia, aiuole, cumuli di neve e la gelatina viola di Città Neon fermano la pallina subito, quindi cerca una linea che li eviti.",
         },
       ],
     },
     {
-      heading: "4. Sincronizza il tiro con mulini e tronchi",
+      heading: "4. Scegli il momento con mulini, girandole e ostacoli in movimento",
       blocks: [
         {
           type: "p",
@@ -99,29 +92,29 @@ const article: TranslatedArticle = {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", hole: 7, tick: 126, shots: [{ angle: 90, power: 92, tick: 0 }] },
-              alt: "La buca 7 del Lago delle Ninfee vista dall'alto: una pista dritta con il corpo rosso di un mulino di traverso al centro e un passaggio aperto nel mezzo. Una linea tratteggiata verde lime va dritta dalla partenza, attraversa il passaggio ed entra in buca.",
+              diagram: { kind: "lakegolf", course: "garden", hole: 2, tick: 90, shots: [{ angle: 89, power: 78, tick: 0 }] },
+              alt: "Buca 2 del Parco delle Siepi vista dall'alto: una siepe al centro con una porta a mulino aperta. Una linea tratteggiata verde lime va dalla partenza, dritta attraverso la porta, fino in buca.",
               caption: "Al momento giusto: le pale sono alzate quando la pallina arriva al passaggio, e prosegue fino in buca.",
             },
             {
-              diagram: { kind: "lakegolf", hole: 7, tick: 277, shots: [{ angle: 90, power: 92, tick: 150, tone: "bad" }] },
-              alt: "Lo stesso mulino, ora con una pala bianca di traverso sul passaggio. Una linea tratteggiata arancione sale dalla partenza fino alla pala e riscende lungo la pista, finendo in un anello arancione a circa un terzo della salita.",
-              caption: "Lo stesso tiro, poco più di un secondo dopo: una pala è abbassata quando arriva e la respinge.",
+              diagram: { kind: "lakegolf", course: "garden", hole: 2, tick: 293, shots: [{ angle: 89, power: 78, tick: 200, tone: "bad" }] },
+              alt: "La stessa porta a mulino, ora chiusa. Una linea tratteggiata arancione sale dalla partenza fino alla porta e torna giù sul prato, finendo in un anello arancione poco sopra la partenza.",
+              caption: "Lo stesso tiro un attimo dopo: le pale sono giù quando la pallina arriva e la rimandano indietro.",
             },
           ],
         },
         {
           type: "p",
-          text: "La buca 13, Mulini gemelli, ha due mulini che girano fuori tempo: supera pulito il primo, poi sincronizza il secondo da dove si ferma la pallina. Alla buca 16, Tronchi rotolanti, due tronchi scorrono di traverso sulla pista: guardane uno andare e tornare, poi tira in modo che la pallina passi subito dopo che il tronco si è spostato. Essere respinti non costa penalità, solo il colpo.",
+          text: "Le girandole girano a velocità costante, e tosaerba, carrelli, barre laser, palle di neve e pupazzi di neve vanno avanti e indietro su un percorso fisso: guardane uno fare andata e ritorno, poi tira in modo che la pallina passi subito dopo che si è spostato. Un urto non dà penalità, conta solo il colpo.",
         },
       ],
     },
     {
-      heading: "5. Gioca sicuro vicino all'acqua",
+      heading: "5. Gioca sicuro vicino a buche nel terreno e bordi",
       blocks: [
         {
           type: "p",
-          text: "Uno stagno ti costa il tiro e un colpo di penalità, e rigiochi dallo stesso punto. Quando la linea verso la buca passa vicino a uno stagno, di solito conviene giocare sul lato sicuro del green e chiudere in due invece di rischiare tutto in uno. Sui ponti stretti conta la mira, quindi prenditi un attimo per allineare bene il trascinamento prima di lasciare.",
+          text: "Una buca nel terreno ti costa il tiro e un colpo di penalità, e rigiochi dallo stesso punto; lo stesso vale per una pallina che vola fuori dal percorso. Quando la linea verso la buca passa vicino a una buca nel terreno o a un bordo aperto, di solito conviene tirare dal lato sicuro e farne due piuttosto che rischiare per farne uno. I ponti stretti sono questione di mira: allinea bene prima di lasciare. I varchi nel cordolo di un gradino sono un'altra cosa: scendere al livello di sotto non costa nulla ed è spesso la scorciatoia.",
         },
       ],
     },
@@ -135,10 +128,10 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Pallina fantasma:** per un putt attraversa respingenti, mulini e tronchi. Tienila per Mulini gemelli, Tronchi rotolanti o il mulino dell'ultima buca, dove ti toglie del tutto il problema del tempo.",
+            "**Pallina fantasma:** attraversa respingenti, mulini e ostacoli in movimento per un putt. Tienila per Porta del mulino, Corsia dei tosaerba o una buca piena di palle di neve, dove elimina del tutto il problema del tempo.",
             "**Buca calamita:** la buca attira la pallina da più lontano. Perfetta sui putt lunghi che altrimenti potresti solo avvicinare.",
-            "**Pallina appiccicosa:** le pendenze non la spostano e si ferma prima. Usala su La valle o La strada lunga, dove una pallina troppo lunga torna giù.",
-            "**Mulligan:** ripeti l'ultimo putt. Tienilo per il tiro finito in acqua o andato troppo lontano.",
+            "**Pallina appiccicosa:** si ferma prima. Usala sul ghiaccio di Picco Gelato o in un tiro in discesa, dove una pallina troppo veloce scivola oltre o scappa via.",
+            "**Mulligan:** ripeti l'ultimo putt. Tienilo per il tiro finito in una buca nel terreno o andato troppo lungo.",
           ],
         },
       ],
@@ -148,7 +141,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Ogni buca si apre con una vista della buca intera: usa quei secondi per individuare stagni, pendenze e la linea migliore. Poi trascina in un punto lontano dalla pallina per girare la telecamera, e pizzica o usa la rotellina per avvicinarti a un passaggio stretto. Tocca 🔭 per guardare avanti e ⟲ per tornare alla pallina. Vedere una curva di lato spesso ti mostra un tiro di sponda che da dietro la pallina non vedresti.",
+          text: "Ogni buca si apre con una vista d'insieme: usa quei secondi per individuare le buche nel terreno, i varchi nei cordoli, i pendii e la linea migliore. Poi trascina lontano dalla pallina per girare la telecamera, e pizzica o usa la rotellina per avvicinarti a un passaggio stretto. Premi 🔭 per guardare avanti nel percorso e ⟲ per tornare alla pallina. Vedere una curva di lato spesso mostra una sponda che da dietro la pallina non vedresti.",
         },
       ],
     },
@@ -158,10 +151,10 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Scegli le buche.** La buca in uno è realistica sulle buche corte e dritte come Primo putt, Ponte di assi e Collinetta. Sulle buche con stagni o mulini, gioca per il par.",
+            "**Scegli le buche.** La buca in uno è realistica sulle buche con una linea pulita, come Porta del mulino quando la porta è aperta o Salto della mesa dal trampolino. Sulle buche piene di ostacoli in movimento, gioca per il par.",
             "**Prima trova la linea,** poi regola la forza. Immagina la pallina che si ferma poco oltre la buca.",
-            "**Usa le sponde.** Un solo rimbalzo sulla sponda può trasformare un due in un uno, come su La valle.",
-            "**Ripeti quello che ha funzionato.** Il Lago delle Ninfee è uguale ogni volta che lo giochi, quindi ricordati il tiro entrato l'ultima volta.",
+            "**Usa le sponde.** Un rimbalzo su una sponda o una siepe può trasformare un due in un uno, come nella Corsia dei tosaerba.",
+            "**Ripeti quello che ha funzionato.** Ogni percorso è uguale ogni volta che lo giochi, quindi ricorda il tiro che è entrato l'ultima volta (e quando l'hai tirato).",
           ],
         },
       ],
@@ -175,7 +168,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Inizia da Facile, le prime 9 buche, poi passa a Medio e Difficile e prova Ogni giorno per confrontare il tuo punteggio con quello di tutti gli altri. Sei alle prime armi? Parti da [come si gioca a minigolf](/it/guide/regole-minigolf/).",
+          text: "Comincia in Facile, poi passa a Medio e Difficile, prova tutti e quattro i percorsi e gioca la Sfida del giorno per confrontare il tuo punteggio con quello di tutti. Sei alle prime armi? Comincia dalle [regole del minigolf](/it/guide/regole-minigolf/).",
         },
       ],
     },
@@ -199,7 +192,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Bisogna tirare forte nel minigolf?",
-      "Di solito no. I tiri decisi servono in salita, per uscire dalla sabbia o per i rimbalzi lunghi, ma una pallina troppo veloce supera la buca e può finire in acqua.",
+      "Di solito no. I tiri decisi servono in salita, per uscire dalla sabbia o per le sponde lunghe, ma una pallina troppo veloce supera la buca e può cadere in una buca nel terreno o volare giù da un bordo.",
     ],
   ],
   related: ["how-to-play-mini-golf", "bubble-shooter-tips", "how-to-win-2048"],

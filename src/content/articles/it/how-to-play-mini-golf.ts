@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Le regole del minigolf in parole semplici: come si tira, cos'è il par, come si segna il punteggio, acqua, limite di colpi, birdie, bogey e buca in uno.",
   published: "2026-11-08",
-  updated: "2026-11-09",
+  updated: "2026-11-15",
   answer:
     "Nel minigolf tiri una pallina dalla partenza fino alla buca con meno colpi possibile. Ogni buca ha un **par**, cioè il numero di colpi che serve a un bravo giocatore (di solito 2 o 3). Conta ogni tiro, aggiungi **un colpo di penalità** se la pallina finisce in acqua, e alla fine di tutte le buche **vince chi ha il totale più basso**.",
   sections: [
@@ -36,10 +36,10 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 3, shots: [{ angle: 90, power: 87 }] },
-          alt: "La buca 3 del percorso Lago delle Ninfee vista dall'alto: due green rotondi con sponde color crema, uniti da uno stretto ponte di assi sull'acqua azzurra, con una cassa ? arancione sul ponte. La partenza è in basso e la buca con la bandierina rossa in alto. Una linea tratteggiata verde lime va dritta dalla pallina sulla partenza, attraversa il ponte ed entra in buca.",
+          diagram: { kind: "lakegolf", course: "garden", hole: 2, shots: [{ angle: 89, power: 78 }] },
+          alt: "Buca 2 del Parco delle Siepi, Porta del mulino, vista dall'alto: un prato a strisce diviso a metà da una siepe con una porta a mulino rossa al centro, aiuole rosa ai lati della buca e qualche respingente. La partenza è in basso e la buca con la bandiera rossa in alto. Una linea tratteggiata verde lime va dritta dalla pallina in partenza, attraverso la porta, fino in buca.",
           caption:
-            "Buca 3, Ponte di assi: partenza in basso, buca in alto. Un tiro dritto con la forza giusta attraversa il ponte (e la cassa ?) per una buca in uno.",
+            "Buca 2, Porta del mulino: partenza in basso, buca in alto. Un tiro dritto con la forza giusta passa la porta mentre è aperta: buca in uno.",
         },
       ],
     },
@@ -70,7 +70,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Su GameLake ogni par l'ha fissato un programma che gioca la buca con la vera fisica del gioco: il par è il numero minimo di colpi usando tiri che funzionano anche se mira o forza sbagliano un po', non un colpo fortunato su mille. Le prime 9 buche del Lago delle Ninfee fanno par 19, tutte e 18 par 42.",
+          text: "Su GameLake ogni par è stato fissato da un verificatore che gioca la buca con la vera fisica del gioco: il par è il minor numero di colpi con tiri che funzionano anche se mira o forza sono un po' sbagliate, non un colpo fortunato su mille. Le 9 buche del Parco delle Siepi sono par 29.",
         },
       ],
     },
@@ -84,13 +84,9 @@ const article: TranslatedArticle = {
         {
           type: "table",
           head: ["Buca", "1", "2", "3", "4", "5", "6", "7", "8", "9", "Totale"],
-          rows: [
-            ["Par", "2", "2", "2", "3", "2", "2", "2", "2", "2", "19"],
-            ["Ana", "2", "3", "1", "3", "2", "2", "2", "2", "3", "20"],
-            ["Ben", "3", "2", "2", "4", "1", "3", "2", "2", "2", "21"],
-          ],
+          rows: [["Par", "3", "2", "4", "3", "3", "3", "4", "3", "4", "29"], ["Ana", "3", "2", "4", "3", "3", "2", "4", "3", "5", "29"], ["Ben", "4", "1", "4", "3", "4", "3", "5", "3", "4", "31"]],
           caption:
-            "Uno score compilato per le prime 9 buche del Lago delle Ninfee. Vince Ana con 20, uno sopra il par, anche se Ben ha fatto buca in uno alla 5.",
+            "Una scheda compilata per il Parco delle Siepi. Ana vince con 29, in par, anche se Ben ha fatto buca in uno alla buca 2.",
         },
         {
           type: "p",
@@ -107,24 +103,17 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "lakegolf",
-            hole: 9,
-            shots: [
-              { angle: 87, power: 88 },
-              { angle: 84, power: 80, tone: "bad" },
-            ],
-          },
-          alt: "La buca 9 del Lago delle Ninfee vista dall'alto: un green largo con tre stagni rotondi e una cassa ? a sinistra. Dalla partenza escono due linee tratteggiate. Quella verde lime passa tra gli stagni fino alla buca in alto. Quella arancione parte un po' più a destra e finisce nello stagno di mezzo, segnato da un anello arancione.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 3, shots: [{ angle: 0, power: 95 }, { angle: 3, power: 90, tone: "bad" }] },
+          alt: "Buca 3 degli Altopiani del Canyon, Archi gemelli, vista dall'alto: un green largo con una grande buca scura nel terreno al centro, un ponte di assi sopra, piccole buche agli angoli e una girandola davanti alla buca a destra. Due linee tratteggiate partono dalla partenza a sinistra. Quella verde lime percorre il ponte e si ferma dall'altra parte. Quella arancione parte un po' più in alto, scivola dal bordo del ponte e finisce nella buca nel terreno, segnata da un anello arancione.",
           caption:
-            "Buca 9, Stagno delle ninfee. Il tiro verde passa tra gli stagni e cade in buca. Mirato un filo più a destra, quello arancione finisce in acqua: è il tiro più un colpo di penalità, da rigiocare dalla partenza.",
+            "Buca 3, Archi gemelli. Il tiro verde lime resta sul ponte di assi. Mirato di qualche grado sbagliato, quello arancione cade nella buca nel terreno, che vale come l'acqua: il tiro più un colpo di penalità, rigiocando da dove hai tirato.",
         },
         {
           type: "ul",
           items: [
             "**Acqua:** +1 colpo, rigiochi da dove avevi tirato.",
             "**Limite di colpi:** quasi tutti i percorsi fissano un massimo per buca, spesso 6. Su GameLake Hops raccoglie la pallina dopo 8 colpi in Facile, Medio e Ogni giorno, e dopo 6 in Difficile, e quel numero vale per la buca.",
-            "**Ostacoli mobili:** se una pala del mulino o un tronco che scivola ti respinge la pallina, non c'è penalità. La giochi da dove si ferma.",
+            "**Ostacoli in movimento:** se un mulino, una girandola, un tosaerba o una palla di neve sposta la tua pallina, non c'è penalità. Giochi semplicemente da dove si ferma.",
           ],
         },
       ],
@@ -147,29 +136,29 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Il [Minigolf](/it/giochi/minigolf/) di GameLake è un percorso in 3D chiamato **Lago delle Ninfee**: 18 buche una dopo l'altra sopra un lago, su green, ponti di legno e pontili. Quando mandi la pallina in buca, la buca successiva è proprio lì e la telecamera ci scivola sopra. Ogni nuova buca si apre con una vista della buca intera, poi la telecamera scende sulla tua pallina. Le regole sono le stesse: vince chi fa meno colpi, l'acqua costa un colpo e ogni buca ha un par.",
+          text: "Il [Minigolf](/it/giochi/minigolf/) di GameLake è in 3D e ha quattro percorsi da 9 buche: il **Parco delle Siepi** (prati da giardino e labirinti di siepi), **Città Neon** (labirinti sopra una città di notte), gli **Altopiani del Canyon** (buche rompicapo di roccia rossa che scendono a gradini) e **Picco Gelato** (colline innevate). Scegline uno con il pulsante Percorsi sotto il gioco. Quando la pallina entra, la telecamera scivola alla buca successiva; ogni buca si apre con una vista d'insieme, poi la telecamera scende sulla tua pallina. Le regole sono le stesse: vince chi fa meno colpi, buche nel terreno e cadute costano un colpo e ogni buca ha il suo par.",
         },
         {
           type: "ul",
           items: [
             "**Tirare:** trascina all'indietro dalla tua pallina, come una fionda. Più tiri indietro, più forte è il colpo; lascia per tirare. Al computer le frecce mirano e regolano la forza, e Spazio tira.",
             "**Telecamera:** trascina in qualsiasi altro punto per girare la telecamera e pizzica (o usa la rotellina) per lo zoom. 🔭 guarda avanti, verso la buca successiva, e ⟲ riporta la telecamera sulla tua pallina.",
-            "**Facile** sono le prime 9 buche (dalla 1 alla 9), e alla fine puoi continuare con le buche 10–18. **Medio** sono tutte e 18. **Difficile** sono tutte e 18, e la pallina viene raccolta dopo 6 colpi invece di 8. In Facile dei puntini mostrano anche dove rotolerà la pallina e le buche la attirano da più lontano. In Facile e Medio il colore della freccia indica la forza (verde leggero, giallo medio, rosso al massimo); in Difficile è bianca, e mulini e tronchi vanno più veloci.",
-            "**Ogni giorno:** sei buche di fila del percorso, uguali per tutti ogni giorno, così puoi confrontare i punteggi.",
-            "**Festa:** scegli Online e condividi il link per giocare la stessa buca con fino a 8 giocatori insieme, con un tempo per buca (Hops occupa i posti liberi), oppure Festa con Hops per lo stesso gioco offline. Le palline si urtano e le casse ? aggiungono dispetti: Gelo, Raffica, Nebbia e Scambio.",
+            "**Facile, Medio e Difficile** si giocano tutti sulle 9 buche. In Facile dei puntini mostrano dove rotolerà la pallina e le buche la attirano da più lontano. In Facile e Medio il colore della freccia indica la forza (verde piano, giallo medio, rosso pieno); in Difficile è bianca, mulini e ostacoli in movimento sono più veloci e la pallina viene raccolta dopo 6 colpi invece di 8.",
+            "**Sfida del giorno:** sei buche del Parco delle Siepi, uguali per tutti ogni giorno, così puoi confrontare i punteggi.",
+            "**Festa:** scegli Online e condividi il link per giocare la stessa buca in un massimo di 8 giocatori insieme su qualsiasi percorso, con un tempo per buca (Hops occupa i posti liberi), oppure Festa contro Hops per giocare lo stesso offline. Le palline si urtano e le casse ? aggiungono sabotaggi: Gelo, Raffica, Nebbia, Scambio, Fango e Buca mini.",
             "**Insegnami:** Hops prepara un tiro con la vera fisica, disegna la linea sul percorso e te lo spiega. I giri in cui Insegnami ti ha aiutato contano come allenamento.",
           ],
         },
         {
           type: "p",
-          text: "Le buche portano un'idea alla volta: prima ponti e curve, poi respingenti, collinette, sabbia, un mulino, un tronco cavo, stagni, acceleratori che spingono la pallina in salita, due mulini fuori tempo, assi bagnate che scivolano e tronchi che scorrono. Alcune buche hanno una **cassa ?**: passaci dentro per prendere un oggetto (la tua sacca ne tiene tre). La **Pallina fantasma** attraversa respingenti, mulini e tronchi per un putt, la **Buca calamita** attira la pallina da più lontano, la **Pallina appiccicosa** se ne infischia delle pendenze e si ferma prima, e il **Mulligan** ti fa ripetere l'ultimo putt. Tocca un oggetto per attivarlo sul prossimo putt.",
+          text: "Ogni percorso ha i suoi trucchi: labirinti di siepi, porte a mulino, tosaerba e aiuole nel Parco delle Siepi; barre che girano, barre laser che scorrono, acceleratori e gelatina lenta a Città Neon; salti giù da un gradino, trampolini, buche nel terreno, carrelli e massi che rotolano negli Altopiani del Canyon; pendii, ghiaccio, cumuli di neve, palle di neve che rotolano e pupazzi di neve che camminano a Picco Gelato. Alcune buche hanno una **cassa ?**: passaci dentro per prendere un oggetto (la tua sacca ne tiene tre). La **Pallina fantasma** attraversa respingenti, mulini e ostacoli in movimento per un putt, la **Buca calamita** attira la pallina da più lontano, la **Pallina appiccicosa** si ferma prima e il **Mulligan** ti fa ripetere l'ultimo putt. Tocca un oggetto per attivarlo sul prossimo putt.",
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 8, shots: [{ angle: 104, power: 85 }] },
-          alt: "La buca 8 del Lago delle Ninfee vista dall'alto: un green a U con l'acqua in mezzo, la partenza in fondo al braccio sinistro e la buca in fondo al braccio destro. Una corta corsia a sinistra finisce nella bocca scura di un tronco cavo. Una linea tratteggiata verde lime va dalla partenza dentro il tronco, un arco tratteggiato mostra il passaggio all'interno, e la pallina esce dall'uscita del tronco sul braccio destro, rotolando fino a un anello verde appena sopra la buca.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 180, power: 82 }] },
+          alt: "Buca 6 degli Altopiani del Canyon, Salto della mesa, vista dall'alto: un green tagliato in due da un canyon profondo, con uno stretto ponte di assi in alto e un trampolino al centro rivolto verso l'altra sponda. La partenza è a destra con un acceleratore davanti, la buca a sinistra. Una linea tratteggiata verde lime passa sull'acceleratore e sul trampolino, attraversa il canyon in volo e rotola in buca.",
           caption:
-            "Buca 8, Tunnel del tronco. Invece di fare tutto il giro della U, un tiro a tutta forza nel tronco cavo a sinistra fa uscire la pallina dall'altra parte, a un tocchetto dalla buca.",
+            "Buca 6, Salto della mesa. Invece del ponte stretto, un tiro deciso su acceleratore e trampolino vola sopra il canyon e rotola in buca.",
         },
         {
           type: "p",
@@ -185,7 +174,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Cos'è il par nel minigolf?",
-      "Il par è il numero di colpi che dovrebbe servire a un bravo giocatore su una buca, di solito 2 o 3 nel minigolf. Uno sotto il par è un birdie, uno sopra un bogey. Sul Lago delle Ninfee di GameLake le prime 9 buche fanno par 19 e tutte e 18 par 42.",
+      "Il par è il numero di colpi che dovrebbe servire a un buon giocatore per una buca, di solito da 2 a 4 nel minigolf. Uno sotto il par è un birdie, uno sopra un bogey. Nel Parco delle Siepi di GameLake le 9 buche sono par 29.",
     ],
     [
       "C'è un numero massimo di colpi nel minigolf?",
@@ -201,7 +190,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Quante buche ha un percorso di minigolf?",
-      "La maggior parte dei percorsi ha 18 buche, quelli più piccoli 9. Il Lago delle Ninfee di GameLake ne ha 18: Facile gioca le prime 9, Medio e Difficile tutte e 18, e Ogni giorno sono sei buche di fila.",
+      "La maggior parte dei percorsi ha 18 buche, quelli più piccoli 9. GameLake ha quattro percorsi 3D da 9 buche (Parco delle Siepi, Città Neon, Altopiani del Canyon e Picco Gelato), e la Sfida del giorno sono sei buche di fila.",
     ],
   ],
   related: [

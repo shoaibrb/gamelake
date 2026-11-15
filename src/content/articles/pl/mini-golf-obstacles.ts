@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Przeszkody w minigolfie i sposoby na nie: zbocza, odbijacze, wiatraki, obrotowe drągi, wagoniki, piasek, żwir, woda, przepaście, mosty i skocznie.",
   published: "2026-11-14",
-  updated: "2026-11-14",
+  updated: "2026-11-15",
   answer:
     "Przeszkody w minigolfie dzielą się na kilka rodzin: **zbocza i rampy**, które przyspieszają albo hamują piłkę, **odbijacze i ściany**, od których się odbija, **rzeczy, które się obracają**, jak wiatraki i drągi, **rzeczy, które się ruszają**, jak pnie i wagoniki, **wolne podłoże**, jak piasek i żwir, oraz **pułapki**, jak woda i przepaście, które kosztują uderzenie. Na każdą jest prosty sposób: najpierw przyjrzyj się przeszkodzie, potem dobierz siłę.",
   sections: [
@@ -19,12 +19,6 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Zbocze to najczęstsza przeszkoda i najłatwiej je źle ocenić. Pod górę piłka traci prędkość, z górki ją zyskuje i nigdy nie zatrzymuje się na pochyłości: uderzenie, które stanie w połowie podjazdu, stoczy się na sam dół. Misa opadająca do dołka działa odwrotnie i ściąga wszystko do środka.",
-        },
-        {
-          type: "diagram",
-          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
-          alt: "Dołek 1 Mroźnego Szczytu, Pierwsze ślady, z góry: długa śnieżna trasa w dół od startu do dołka, z przyspieszaczem tuż za startem. Limonkowa kropkowana linia przechodzi przez przyspieszacz, zjeżdża trasą i zatrzymuje się obok dołka.",
-          caption: "Pierwsze ślady na Mroźnym Szczycie: trasa opada w stronę dołka, więc uderzenie, które wygląda na za słabe, po drodze nabiera prędkości.",
         },
         {
           type: "tip",
@@ -58,9 +52,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "neon", hole: 3 },
-          alt: "Dołek 3 Neonowego Miasta z góry: długi zielony tor z czerwoną obrotową belką pośrodku i trzema odbijaczami między nią a dołkiem.",
-          caption: "Neonowe Miasto: belka zamiata tor. Popatrz, jak obraca się raz, i uderz tak, żeby piłka dotarła tuż po jej przejściu.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 8 },
+          alt: "Dołek 8 Neonowego Miasta, Bramka obrotowa, z góry: dwie ściany przecinają pole, każda z przejściem pośrodku, w którym obraca się belka, i odbijaczami po bokach. Dołek jest za drugą ścianą.",
+          caption: "Bramka obrotowa w Neonowym Mieście: w każdym przejściu obraca się belka. Popatrz, jak robi jeden obrót, i uderz tak, żeby piłka dotarła do przejścia tuż po ramieniu.",
         },
         {
           type: "p",
@@ -77,7 +71,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 342, power: 95, tone: "bad", tick: 0 }] },
           alt: "Dołek 4 Kanionowych Płaskowyżów, Przejazd wagoników, z góry: rampa załadunkowa po stronie startu z przerwą w krawężniku i dwa wagoniki jeżdżące tam i z powrotem po torach na dolnym poziomie. Pomarańczowa kropkowana linia spada z rampy, trafia na wagonik na torze i odbija się do tyłu.",
           caption: "Zły moment: wagonik dojeżdża razem z piłką. Popatrz, jak oba raz przejeżdżają, i uderz w przerwę.",
         },
@@ -107,7 +101,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Pułapki to jedyne przeszkody, które kosztują uderzenie. W [Minigolfie](/pl/gry/minigolf/) na GameLake piłka, która wpadnie do stawu albo w przepaść, wraca tam, skąd uderzałeś, plus jedno uderzenie. Przepaście na Kanionowych Płaskowyżach nie mają bandy, więc piłka, która zboczy z linii, po prostu spada. Spadek na niższy poziom to co innego: nie ma kary, a grasz dalej tam, gdzie wyląduje piłka, co bywa skrótem albo długą drogą dookoła.",
+          text: "Pułapki to jedyne przeszkody, które kosztują uderzenie. W [Minigolfie](/pl/gry/minigolf/) na GameLake piłka, która wpadnie do dziury albo spadnie z pola, wraca tam, skąd uderzałeś, plus jedno uderzenie. Przepaście na Kanionowych Płaskowyżach nie mają bandy, więc piłka, która zboczy z linii, po prostu spada. Spadek na niższy poziom to co innego: nie ma kary, a grasz dalej tam, gdzie wyląduje piłka, co bywa skrótem albo długą drogą dookoła.",
         },
         {
           type: "diagrams",
@@ -159,11 +153,11 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Wypróbuj je wszystkie na Kanionowych Płaskowyżach",
+      heading: "Wypróbuj je wszystkie na czterech polach GameLake",
       blocks: [
         {
           type: "p",
-          text: "Wszystkie przeszkody z tego poradnika znajdziesz w [Minigolfie](/pl/gry/minigolf/) na GameLake, za darmo w przeglądarce. Wybierz **Kanionowe Płaskowyże**: 9 dołków-łamigłówek na piętrowych płaskowyżach z czerwonej skały z uskokami, skoczniami, dziurami, obrotowymi belkami, wagonikami i odbijaczami, Neonowe Miasto z obrotowymi belkami albo Jezioro Lilii z wiatrakami, pustymi pniami i stawami. Naciśnij **Naucz mnie**, a Hops zaplanuje uderzenie z prawdziwą fizyką gry i narysuje je na polu.",
+          text: "Wszystkie przeszkody z tego poradnika znajdziesz w [Minigolfie](/pl/gry/minigolf/) na GameLake, za darmo w przeglądarce, na czterech polach 3D po 9 dołków. Wybierz **Kanionowe Płaskowyże**: dołki-łamigłówki na piętrowych płaskowyżach z czerwonej skały z uskokami, skoczniami, dziurami, obrotowymi belkami, wagonikami i odbijaczami, **Neonowe Miasto** z labiryntami, obrotowymi belkami i belkami laserowymi, **Park Żywopłotów** z labiryntami z żywopłotu, wiatrakami i kosiarkami albo **Mroźny Szczyt** ze zboczami, lodem, śnieżkami i bałwanami. Naciśnij **Naucz mnie**, a Hops zaplanuje uderzenie z prawdziwą fizyką gry i narysuje je na polu.",
         },
         {
           type: "p",

@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Todos os obstáculos de mini golf e como vencê-los: rampas, bate-bate, moinhos, pás, vagonetes, areia, cascalho, água, precipícios, pontes e saltos.",
   published: "2026-11-14",
-  updated: "2026-11-14",
+  updated: "2026-11-15",
   answer:
     "Os obstáculos de mini golf se dividem em poucas famílias: **ladeiras e rampas** que aceleram ou freiam a bola, **bate-bates e paredes** que a fazem quicar, **coisas que giram** como moinhos e pás, **coisas que se movem** como troncos e vagonetes, **chão lento** como areia e cascalho, e **perigos** como água e precipícios, que custam uma tacada. Cada um tem uma resposta simples: observe primeiro e depois escolha a força.",
   sections: [
@@ -19,12 +19,6 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "A ladeira é o obstáculo mais comum e o mais fácil de calcular errado. Subindo, a bola perde velocidade; descendo, ganha, e ela nunca fica parada numa inclinação: uma tacada que para no meio da subida volta rolando até embaixo. Uma tigela que desce até o buraco faz o contrário e puxa tudo para ele.",
-        },
-        {
-          type: "diagram",
-          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
-          alt: "Buraco 1 do Pico Gelado, Primeiras trilhas, visto de cima: uma longa pista de neve que desce do tee até o buraco, com um acelerador logo depois do tee. Uma linha pontilhada lima passa pelo acelerador, desce a pista e para ao lado do buraco.",
-          caption: "Primeiras trilhas no Pico Gelado: a pista desce até o buraco, então uma tacada que parece fraca ganha velocidade no caminho.",
         },
         {
           type: "tip",
@@ -58,9 +52,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "neon", hole: 3 },
-          alt: "Buraco 3 da Cidade Neon visto de cima: uma pista verde e comprida com uma barra giratória vermelha no meio e três batentes entre ela e o buraco.",
-          caption: "Cidade Neon: a barra varre a pista. Veja ela girar uma vez e taque para a bola chegar logo depois que a barra passar.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 8 },
+          alt: "Buraco 8 da Cidade Neon, Catraca, visto de cima: duas paredes cruzam o campo, cada uma com uma porta no meio onde gira uma pá, e batentes dos lados. O buraco fica depois da segunda parede.",
+          caption: "Catraca na Cidade Neon: uma pá gira em cada porta. Veja ela dar uma volta e taque para a bola chegar à porta logo depois que um braço passar.",
         },
         {
           type: "p",
@@ -77,7 +71,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 342, power: 95, tone: "bad", tick: 0 }] },
           alt: "Buraco 4 das Mesas do Cânion, Travessia das vagonetas, visto de cima: uma plataforma de carga no lado do tee com uma abertura no meio-fio, e dois vagonetes indo e voltando em trilhos no nível de baixo. Uma linha pontilhada laranja cai da plataforma, encontra um vagonete no trilho e é rebatida para trás.",
           caption: "Momento errado: o vagonete chega junto com a bola. Veja os dois passarem uma vez e depois tacada na abertura.",
         },
@@ -107,7 +101,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Os perigos são os únicos obstáculos que custam uma tacada. No [Mini Golf](/pt/jogos/mini-golf/) do GameLake, uma bola que cai num lago ou num precipício volta para onde você tacou, mais uma tacada. Os precipícios das Mesas do Cânion não têm grade, então uma bola que sai da linha simplesmente cai. Cair para um nível mais baixo é diferente: não tem penalidade, e você continua jogando de onde a bola parar, o que pode ser um atalho ou um caminho longo.",
+          text: "Os perigos são os únicos obstáculos que custam uma tacada. No [Mini Golf](/pt/jogos/mini-golf/) do GameLake, uma bola que cai num buraco ou para fora do percurso volta para onde você tacou, mais uma tacada. Os precipícios das Mesas do Cânion não têm grade, então uma bola que sai da linha simplesmente cai. Cair para um nível mais baixo é diferente: não tem penalidade, e você continua jogando de onde a bola parar, o que pode ser um atalho ou um caminho longo.",
         },
         {
           type: "diagrams",
@@ -159,11 +153,11 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Experimente todos nas Mesas do Cânion",
+      heading: "Experimente todos nos quatro percursos do GameLake",
       blocks: [
         {
           type: "p",
-          text: "Todos os obstáculos deste guia estão no [Mini Golf](/pt/jogos/mini-golf/) do GameLake, grátis no navegador. Escolha **Mesas do Cânion** para 9 buracos de quebra-cabeça em mesas de rocha vermelha em vários níveis, com quedas, saltos, buracos, hélices, vagonetes e batentes; a Cidade Neon para as barras giratórias, ou o Lago das Vitórias-régias para moinhos, troncos ocos e lagos. Toque em **Me ensina** e o Hops planeja uma tacada com a física real e desenha no campo.",
+          text: "Todos os obstáculos deste guia estão no [Mini Golf](/pt/jogos/mini-golf/) do GameLake, grátis no navegador, em quatro percursos 3D de 9 buracos. Escolha as **Mesas do Cânion** para buracos de quebra-cabeça em mesas de rocha vermelha com quedas, saltos, buracos, hélices, vagonetes e batentes, a **Cidade Neon** para labirintos com hélices e barras laser, o **Parque das Sebes** para labirintos de sebes, moinhos e cortadores de grama, ou o **Pico Gelado** para ladeiras, gelo, bolas de neve e bonecos de neve. Toque em **Me ensina** e o Hops planeja uma tacada com a física real e a desenha no percurso.",
         },
         {
           type: "p",

@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Reglas del minigolf explicadas fácil: cómo golpear, qué es el par, cómo apuntar los golpes, el agua, el límite de golpes, birdies, bogeys y el hoyo en uno.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-15",
   answer:
     "En el minigolf hay que llevar la bola desde la salida hasta el hoyo con los menos golpes posibles. Cada hoyo tiene un **par**, el número de golpes que necesita un buen jugador (normalmente 2 o 3). Cuenta todos los golpes, suma **un golpe de penalización** si la bola cae al agua y, al final de todos los hoyos, **gana el total más bajo**.",
   sections: [
@@ -36,10 +36,10 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 3, shots: [{ angle: 90, power: 87 }] },
-          alt: "El hoyo 3 del recorrido Lago de los Nenúfares visto desde arriba: dos greens redondos con bordes color crema, unidos por un puente estrecho de tablas sobre el agua azul, con una caja ? naranja en el puente. La salida está abajo y el hoyo con bandera roja arriba. Una línea de puntos lima va recta desde la bola en la salida, cruza el puente y entra en el hoyo.",
+          diagram: { kind: "lakegolf", course: "garden", hole: 2, shots: [{ angle: 89, power: 78 }] },
+          alt: "Hoyo 2 del Parque de los Setos, Puerta del molino, visto desde arriba: un césped a rayas partido por un seto con una puerta de molino roja en el centro, parterres rosas a ambos lados del hoyo y algunos topes. El tee está abajo y el hoyo con la bandera roja arriba. Una línea de puntos lima va recta desde la bola en el tee, por la puerta, hasta el hoyo.",
           caption:
-            "Hoyo 3, Puente de tablas: salida abajo, hoyo arriba. Un golpe recto con la fuerza justa cruza el puente (y la caja ?) y es hoyo en uno.",
+            "Hoyo 2, Puerta del molino: tee abajo, hoyo arriba. Un golpe recto con la fuerza justa pasa por la puerta mientras está abierta: hoyo en uno.",
         },
       ],
     },
@@ -70,7 +70,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "En GameLake, cada par lo fijó un programa que juega el hoyo con la física real del juego: el par es el menor número de golpes usando tiros que siguen funcionando aunque la puntería o la fuerza fallen un poco, no un tiro milagroso de uno entre mil. Los 9 primeros hoyos del Lago de los Nenúfares son par 19, y los 18, par 42.",
+          text: "En GameLake cada par lo fijó un comprobador que juega el hoyo con la física real del juego: el par es el menor número de golpes con tiros que siguen funcionando aunque la puntería o la fuerza fallen un poco, no un tiro de uno entre mil. Los 9 hoyos del Parque de los Setos son par 29.",
         },
       ],
     },
@@ -84,13 +84,9 @@ const article: TranslatedArticle = {
         {
           type: "table",
           head: ["Hoyo", "1", "2", "3", "4", "5", "6", "7", "8", "9", "Total"],
-          rows: [
-            ["Par", "2", "2", "2", "3", "2", "2", "2", "2", "2", "19"],
-            ["Ana", "2", "3", "1", "3", "2", "2", "2", "2", "3", "20"],
-            ["Ben", "3", "2", "2", "4", "1", "3", "2", "2", "2", "21"],
-          ],
+          rows: [["Par", "3", "2", "4", "3", "3", "3", "4", "3", "4", "29"], ["Ana", "3", "2", "4", "3", "3", "2", "4", "3", "5", "29"], ["Ben", "4", "1", "4", "3", "4", "3", "5", "3", "4", "31"]],
           caption:
-            "Una tarjeta rellena de los 9 primeros hoyos del Lago de los Nenúfares. Gana Ana con 20, uno sobre par, aunque Ben hizo hoyo en uno en el 5.",
+            "Una tarjeta rellena del Parque de los Setos. Ana gana con 29, justo el par, aunque Ben hizo hoyo en uno en el hoyo 2.",
         },
         {
           type: "p",
@@ -107,24 +103,17 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "lakegolf",
-            hole: 9,
-            shots: [
-              { angle: 87, power: 88 },
-              { angle: 84, power: 80, tone: "bad" },
-            ],
-          },
-          alt: "El hoyo 9 del Lago de los Nenúfares desde arriba: un green ancho con tres estanques redondos y una caja ? a la izquierda. Salen dos líneas de puntos de la salida. La lima pasa entre los estanques hasta el hoyo de arriba. La naranja sale un poco más a la derecha y termina en el estanque del medio, marcado con un anillo naranja.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 3, shots: [{ angle: 0, power: 95 }, { angle: 3, power: 90, tone: "bad" }] },
+          alt: "Hoyo 3 de Mesetas del Cañón, Arcos gemelos, visto desde arriba: un green ancho con un gran bache oscuro en el centro, un puente de tablones encima, baches pequeños en las esquinas y unas aspas delante del hoyo a la derecha. Dos líneas de puntos salen del tee a la izquierda. La lima recorre el puente y se para al otro lado. La naranja sale un poco más arriba, se sale del borde del puente y acaba en el bache, marcada con un círculo naranja.",
           caption:
-            "Hoyo 9, Estanque. El golpe lima pasa entre los estanques y entra. Apuntado un pelín más a la derecha, el naranja cae al agua: es el golpe más uno de penalización, y se repite desde la salida.",
+            "Hoyo 3, Arcos gemelos. El golpe lima se queda en el puente. Desviado unos grados, el naranja cae al bache, que funciona como el agua: el golpe más uno de penalización, y se repite desde donde golpeaste.",
         },
         {
           type: "ul",
           items: [
             "**Agua:** +1 golpe, vuelves a jugar desde donde golpeaste.",
             "**Límite de golpes:** casi todos los campos ponen un máximo por hoyo, a menudo 6. En GameLake, Hops recoge la bola tras 8 golpes en Fácil, Medio y el Diario, y tras 6 en Difícil, y te apuntas ese número en el hoyo.",
-            "**Obstáculos que se mueven:** si un aspa del molino o un tronco que se desliza te devuelve la bola, no hay penalización. Juegas desde donde se pare.",
+            "**Obstáculos móviles:** si un molino, unas aspas, un cortacésped o una bola de nieve aparta tu bola, no hay penalización. Juegas desde donde se pare.",
           ],
         },
       ],
@@ -147,29 +136,29 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "El [Minigolf](/es/juegos/minigolf/) de GameLake es un recorrido en 3D llamado **Lago de los Nenúfares**: 18 hoyos seguidos sobre un lago, con greens, puentes de madera y muelles. Cuando metes la bola, el siguiente hoyo está justo ahí y la cámara se desliza hasta él. Cada hoyo nuevo empieza con una vista del hoyo entero y luego la cámara baja hasta tu bola. Las reglas son las mismas: gana quien use menos golpes, el agua cuesta un golpe y cada hoyo tiene su par.",
+          text: "El [Minigolf](/es/juegos/minigolf/) de GameLake es en 3D y tiene cuatro recorridos de 9 hoyos: el **Parque de los Setos** (jardines y laberintos de setos), **Ciudad Neón** (laberintos sobre una ciudad de noche), **Mesetas del Cañón** (hoyos de ingenio de roca roja que bajan por escalones) y **Pico Helado** (colinas nevadas). Elige uno con el botón Recorridos bajo el juego. Cuando metes la bola, la cámara pasa al siguiente hoyo; cada hoyo empieza con una vista completa y luego la cámara baja hasta tu bola. Las reglas son las mismas: gana quien menos golpes da, los baches y las caídas cuestan un golpe y cada hoyo tiene su par.",
         },
         {
           type: "ul",
           items: [
             "**Golpear:** arrastra hacia atrás desde tu bola, como un tirachinas. Cuanto más arrastras, más fuerte es el golpe; suelta para golpear. En el ordenador, las flechas apuntan y eligen la fuerza, y Espacio golpea.",
             "**Cámara:** arrastra en cualquier otro sitio para girar la cámara y pellizca (o usa la rueda del ratón) para el zoom. 🔭 mira adelante hacia el siguiente hoyo y ⟲ devuelve la cámara a tu bola.",
-            "**Fácil** son los 9 primeros hoyos (del 1 al 9), y al terminar puedes seguir con los hoyos 10–18. **Medio** son los 18 hoyos. **Difícil** son los 18, y la bola se recoge tras 6 golpes en vez de 8. En Fácil, unos puntos muestran además por dónde rodará la bola y los hoyos la atraen desde más lejos. En Fácil y Medio el color de la flecha indica la fuerza (verde suave, amarillo medio, rojo a tope); en Difícil es blanca, y los molinos y troncos van más rápido.",
-            "**Diario:** seis hoyos seguidos del recorrido, los mismos para todos cada día, para comparar resultados.",
-            "**Fiesta:** elige En línea y comparte el enlace para jugar el mismo hoyo con hasta 8 jugadores a la vez, con tiempo por hoyo (Hops ocupa los sitios libres), o Fiesta con Hops para jugar lo mismo sin conexión. Las bolas chocan entre sí y las cajas ? añaden sabotajes: Congelar, Ráfaga, Niebla y Cambio.",
+            "**Fácil, Medio y Difícil** juegan los 9 hoyos. En Fácil, unos puntos muestran por dónde rodará la bola y los hoyos la atraen desde más lejos. En Fácil y Medio el color de la flecha indica la fuerza (verde suave, amarillo medio, rojo fuerte); en Difícil es blanca, los molinos y obstáculos móviles van más rápido y la bola se recoge tras 6 golpes en vez de 8.",
+            "**Diario:** seis hoyos del Parque de los Setos, iguales para todos cada día, para que compares resultados.",
+            "**Fiesta:** elige Online y comparte el enlace para jugar el mismo hoyo con hasta 8 jugadores a la vez en cualquier recorrido, con tiempo en cada hoyo (Hops ocupa los asientos libres), o Fiesta contra Hops para jugar lo mismo sin conexión. Las bolas chocan entre sí y las cajas ? añaden sabotajes: Congelar, Ráfaga, Niebla, Cambio, Barro y Hoyo mini.",
             "**Enséñame:** Hops planea un golpe con la física real, dibuja la línea en el campo y te lo explica. Las rondas en las que Enséñame te ayudó cuentan como práctica.",
           ],
         },
         {
           type: "p",
-          text: "Los hoyos presentan una idea cada vez: primero puentes y curvas, luego topes, colinas, arena, un molino, un tronco hueco, estanques, aceleradores que suben la bola por la cuesta, dos molinos desacompasados, tablas mojadas que resbalan y troncos que se deslizan. Algunos hoyos tienen una **caja ?**: pasa por ella para ganar un objeto (tu bolsa lleva tres). La **Bola fantasma** atraviesa topes, molinos y troncos durante un golpe, el **Hoyo imán** atrae la bola desde más lejos, la **Bola pegajosa** no hace caso a las cuestas y se para antes, y el **Mulligan** te deja repetir tu último golpe. Toca un objeto para activarlo en tu siguiente golpe.",
+          text: "Cada recorrido tiene sus trucos: laberintos de setos, puertas de molino, cortacéspedes y parterres en el Parque de los Setos; aspas que giran, barras láser que se deslizan, aceleradores y moco lento en Ciudad Neón; caídas desde un escalón, rampas de salto, baches, vagonetas y rocas que ruedan en Mesetas del Cañón; pendientes, hielo, nieve acumulada, bolas de nieve que ruedan y muñecos de nieve que caminan en Pico Helado. Algunos hoyos tienen una **caja ?**: pasa por ella para ganar un objeto (tu bolsa guarda tres). La **Bola fantasma** atraviesa topes, molinos y obstáculos móviles durante un golpe, el **Hoyo imán** atrae la bola desde más lejos, la **Bola pegajosa** se para antes y el **Mulligan** repite tu último golpe. Toca un objeto para activarlo en tu próximo golpe.",
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 8, shots: [{ angle: 104, power: 85 }] },
-          alt: "El hoyo 8 del Lago de los Nenúfares desde arriba: un green en forma de U con agua en el centro, la salida abajo en el brazo izquierdo y el hoyo abajo en el brazo derecho. Un carril corto a la izquierda acaba en la boca oscura de un tronco hueco. Una línea de puntos lima va de la salida al tronco, un arco de puntos muestra el paso por dentro, y sale por la salida del tronco del brazo derecho, rodando hasta un anillo lima justo encima del hoyo.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 180, power: 82 }] },
+          alt: "Hoyo 6 de Mesetas del Cañón, Salto de meseta, visto desde arriba: un green partido en dos por un cañón profundo, con un puente de tablones estrecho arriba y una rampa de salto en el centro que apunta al otro lado. El tee está a la derecha con un acelerador delante y el hoyo a la izquierda. Una línea de puntos lima pasa por el acelerador y la rampa, cruza el cañón por el aire y rueda hasta el hoyo.",
           caption:
-            "Hoyo 8, Túnel del tronco. En vez de dar toda la vuelta a la U, un golpe a toda fuerza al tronco hueco de la izquierda saca la bola al otro lado, a un toquecito del hoyo.",
+            "Hoyo 6, Salto de meseta. En vez del puente estrecho, un golpe firme por el acelerador y la rampa vuela sobre el cañón y entra en el hoyo.",
         },
         {
           type: "p",
@@ -185,7 +174,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Qué es el par en el minigolf?",
-      "El par es el número de golpes que debería necesitar un buen jugador en un hoyo, normalmente 2 o 3 en el minigolf. Uno menos que el par es un birdie y uno más, un bogey. En el Lago de los Nenúfares de GameLake, los 9 primeros hoyos son par 19 y los 18, par 42.",
+      "El par es el número de golpes que debería necesitar un buen jugador en un hoyo, normalmente de 2 a 4 en minigolf. Uno bajo par es un birdie y uno sobre par un bogey. En el Parque de los Setos de GameLake los 9 hoyos son par 29.",
     ],
     [
       "¿Hay un máximo de golpes en el minigolf?",
@@ -201,7 +190,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Cuántos hoyos tiene un campo de minigolf?",
-      "La mayoría tienen 18 hoyos, y los más pequeños 9. El Lago de los Nenúfares de GameLake tiene 18: Fácil juega los 9 primeros, Medio y Difícil los 18, y el Diario son seis hoyos seguidos.",
+      "La mayoría de recorridos tienen 18 hoyos y los más pequeños 9. GameLake tiene cuatro recorridos en 3D de 9 hoyos (Parque de los Setos, Ciudad Neón, Mesetas del Cañón y Pico Helado), y el Diario son seis hoyos seguidos.",
     ],
   ],
   related: [

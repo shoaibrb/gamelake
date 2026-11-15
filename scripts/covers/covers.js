@@ -4631,6 +4631,85 @@ function pingpongStadium() {
   return o;
 }
 
+
+/* ---------- Mini Golf, four courses (15 Nov 2026): Hedgerow Park, Neon City, Canyon Mesas and Frost Peak as four
+   square-cornered greens around the cup, and two balls knocking into each other in the middle ---------- */
+function minigolfCourses() {
+  const bg = U("gb"), nb = U("gn"), sn = U("gs"), cn = U("gc"), lw = U("gl"), bl = U("gw"), pk = U("gp");
+  let o = `<defs><radialGradient id="${bg}" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#1E4E62"/><stop offset="1" stop-color="#0A2230"/></radialGradient>` +
+    `<linearGradient id="${nb}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A1460"/><stop offset="1" stop-color="#120830"/></linearGradient>` +
+    `<linearGradient id="${sn}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCEAF6"/></linearGradient>` +
+    `<linearGradient id="${cn}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2B36E"/><stop offset="1" stop-color="#D98845"/></linearGradient>` +
+    `<pattern id="${lw}" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#5CC94C"/><rect width="15" height="30" fill="#6BD65A"/></pattern>` +
+    `<radialGradient id="${bl}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D5E0E8"/></radialGradient>` +
+    `<radialGradient id="${pk}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFA0C4"/><stop offset="1" stop-color="#E23A7C"/></radialGradient></defs>`;
+  o += `<rect width="400" height="400" fill="url(#${bg})"/>`;
+  // a striped kerb round a rectangle: one colour all round, the other dashed over it
+  const kerb = (x, y, w, h, a, b, sw = 9) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${a}" stroke-width="${sw}"/>` +
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${b}" stroke-width="${sw}" stroke-dasharray="12 12"/>`;
+  // a green: its side (depth), its face and its kerb
+  const green = (x, y, w, h, face, side, ka, kb) =>
+    ssh(x + w / 2 + 6, y + h + 10, w * 0.52, 12, 0.5, 8) +
+    `<rect x="${x - 4}" y="${y - 4}" width="${w + 8}" height="${h + 22}" fill="${side}"/>` +
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${face}"/>` + kerb(x, y, w, h, ka, kb);
+  const G = 10, X0 = 22, Y0 = 26, W = 173, H = 162;
+  o += `<g transform="rotate(-6 200 200)">`;
+  // Hedgerow Park (top left): striped lawn, a hedge wall and flower beds
+  {
+    const x = X0, y = Y0;
+    o += green(x, y, W, H, `url(#${lw})`, "#2E6B2A", "#2F7D2E", "#3E9A3A");
+    o += `<rect x="${x + 70}" y="${y + 14}" width="18" height="92" rx="4" fill="#1F5E22"/><rect x="${x + 70}" y="${y + 10}" width="18" height="92" rx="4" fill="#2F8A31"/>`;
+    for (let i = 0; i < 9; i++) o += `<circle cx="${x + 74 + (i % 3) * 5}" cy="${y + 20 + i * 9.5}" r="3" fill="#43A845"/>`;
+    const r = rng(5);
+    for (let i = 0; i < 14; i++) o += `<circle cx="${f(x + 120 + r() * 38)}" cy="${f(y + 112 + r() * 34)}" r="4" fill="${["#FF6FA8", "#FFD93D", "#FFFFFF", "#B57BFF"][i % 4]}"/>`;
+    o += `<circle cx="${x + 36}" cy="${y + 120}" r="10" fill="#1F5E22"/><circle cx="${x + 36}" cy="${y + 116}" r="10" fill="#3FA03F"/>`;
+  }
+  // Neon City (top right): night grid, glowing pink and cyan kerb, a laser bar
+  {
+    const x = X0 + W + G, y = Y0;
+    o += ssh(x + W / 2 + 6, y + H + 10, W * 0.52, 12, 0.5, 8) + `<rect x="${x - 4}" y="${y - 4}" width="${W + 8}" height="${H + 22}" fill="#0B0624"/><rect x="${x}" y="${y}" width="${W}" height="${H}" fill="url(#${nb})"/>`;
+    for (let i = 1; i < 7; i++) o += `<line x1="${x + i * 25}" y1="${y}" x2="${x + i * 25}" y2="${y + H}" stroke="#7B4DFF" stroke-opacity=".28" stroke-width="1.5"/>`;
+    for (let i = 1; i < 7; i++) o += `<line x1="${x}" y1="${y + i * 23}" x2="${x + W}" y2="${y + i * 23}" stroke="#7B4DFF" stroke-opacity=".28" stroke-width="1.5"/>`;
+    o += glowAt(x + W / 2, y + H / 2, 70, "#FF3FB4", 0.12, 20);
+    o += `<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="none" stroke="#2BE4FF" stroke-width="16" opacity=".22"/>` + kerb(x, y, W, H, "#2BE4FF", "#FF3FB4");
+    o += glowAt(x + 108, y + 62, 30, "#FF3FB4", 0.5, 8) + `<rect x="${x + 66}" y="${y + 57}" width="84" height="10" rx="5" fill="#FF3FB4"/><rect x="${x + 66}" y="${y + 59.5}" width="84" height="4" rx="2" fill="#FFE6F4"/>`;
+    o += `<rect x="${x + 22}" y="${y + 104}" width="34" height="22" rx="4" fill="#C8F53B" opacity=".2"/><path d="M${x + 30} ${y + 115} l8 -6 v12z M${x + 40} ${y + 115} l8 -6 v12z" fill="#C8F53B"/>`;
+  }
+  // Canyon Mesas (bottom left): warm rock, red and white kerb, a spinner
+  {
+    const x = X0, y = Y0 + H + G + 18;
+    o += green(x, y, W, H, `url(#${cn})`, "#9A4E22", "#D8452F", "#F4EFE6");
+    o += `<rect x="${x + 8}" y="${y + 92}" width="${W - 16}" height="${H - 100}" fill="#E39A57"/><line x1="${x + 8}" y1="${y + 92}" x2="${x + W - 8}" y2="${y + 92}" stroke="#8A3F1A" stroke-width="3" opacity=".5"/>`;
+    o += `<g transform="rotate(28 ${x + 62} ${y + 50})"><rect x="${x + 22}" y="${y + 45}" width="80" height="10" rx="5" fill="#8A4A22"/><rect x="${x + 22}" y="${y + 43}" width="80" height="10" rx="5" fill="#C9763A"/></g><circle cx="${x + 62}" cy="${y + 50}" r="8" fill="#5B2E14"/>`;
+    o += `<ellipse cx="${x + 132}" cy="${y + 132}" rx="17" ry="12" fill="#8E5A3A"/><ellipse cx="${x + 130}" cy="${y + 128}" rx="15" ry="10" fill="#B07548"/>`;
+  }
+  // Frost Peak (bottom right): snow with a hump, blue and white kerb, a snowman and an ice sheet
+  {
+    const x = X0 + W + G, y = Y0 + H + G + 18;
+    o += green(x, y, W, H, `url(#${sn})`, "#4F6E8C", "#3D8FD6", "#FFFFFF");
+    o += `<rect x="${x + 64}" y="${y + 6}" width="46" height="${H - 12}" fill="#C8DAEA" opacity=".55"/><rect x="${x + 76}" y="${y + 6}" width="22" height="${H - 12}" fill="#B6CDE2" opacity=".45"/>`;
+    o += `<rect x="${x + 118}" y="${y + 92}" width="44" height="58" rx="3" fill="#9FDDF5"/><path d="M${x + 124} ${y + 104} l18 -8 M${x + 128} ${y + 132} l24 -12" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/>`;
+    o += ssh(x + 38, y + 132, 16, 5, 0.3, 3) + `<circle cx="${x + 36}" cy="${y + 118}" r="15" fill="#FFFFFF" stroke="#C8DAEA" stroke-width="2"/><circle cx="${x + 36}" cy="${y + 96}" r="11" fill="#FFFFFF" stroke="#C8DAEA" stroke-width="2"/><path d="M${x + 36} ${y + 97} l9 2 l-9 2z" fill="#FF8A2A"/><circle cx="${x + 32}" cy="${y + 93}" r="1.8" fill="${INK}"/><circle cx="${x + 39}" cy="${y + 93}" r="1.8" fill="${INK}"/><rect x="${x + 27}" y="${y + 82}" width="18" height="5" rx="2" fill="#D8452F"/>`;
+    o += ssh(x + 140, y + 54, 14, 5, 0.3, 3) + `<circle cx="${x + 138}" cy="${y + 44}" r="13" fill="#FFFFFF" stroke="#C8DAEA" stroke-width="2"/>`;
+  }
+  o += `</g>`;
+  // the cup and flag where the four meet
+  const cx = 214, cy = 206;
+  o += `<ellipse cx="${cx + 76}" cy="${cy - 52}" rx="15" ry="7" fill="#05020F"/><ellipse cx="${cx + 76}" cy="${cy - 52}" rx="15" ry="7" fill="none" stroke="#2BE4FF" stroke-width="2"/><line x1="${cx + 76}" y1="${cy - 52}" x2="${cx + 76}" y2="${cy - 118}" stroke="#fff" stroke-width="4"/><path d="M${cx + 76} ${cy - 118} l36 10 l-36 12z" fill="${LIME}"/>`;
+  // two balls knocking together: trails from opposite sides, an impact burst between them
+  o += `<path d="M64 300 Q120 250 ${cx - 22} ${cy + 8}" stroke="#fff" stroke-width="16" stroke-linecap="round" fill="none" opacity=".16"/><path d="M90 280 Q140 240 ${cx - 22} ${cy + 8}" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10" fill="none" opacity=".7"/>`;
+  o += `<path d="M352 318 Q300 270 ${cx + 22} ${cy + 18}" stroke="#FF5C9D" stroke-width="16" stroke-linecap="round" fill="none" opacity=".18"/><path d="M330 300 Q290 266 ${cx + 22} ${cy + 18}" stroke="#FF9CC4" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10" fill="none" opacity=".8"/>`;
+  o += glowAt(cx, cy + 12, 44, "#FFF6C8", 0.65, 10);
+  for (let a = 0; a < 360; a += 30) { const t = (a * Math.PI) / 180; o += `<line x1="${f(cx + Math.cos(t) * 30)}" y1="${f(cy + 12 + Math.sin(t) * 26)}" x2="${f(cx + Math.cos(t) * (a % 60 ? 44 : 54))}" y2="${f(cy + 12 + Math.sin(t) * (a % 60 ? 38 : 48))}" stroke="${a % 60 ? LIME : "#FFFFFF"}" stroke-width="4" stroke-linecap="round"/>`; }
+  o += ssh(cx - 18, cy + 34, 22, 7, 0.45, 4) + ssh(cx + 30, cy + 44, 22, 7, 0.45, 4);
+  o += `<circle cx="${cx - 22}" cy="${cy + 8}" r="24" fill="url(#${bl})"/><circle cx="${cx - 30}" cy="${cy}" r="7" fill="#fff"/>`;
+  o += `<circle cx="${cx + 24}" cy="${cy + 20}" r="24" fill="url(#${pk})"/><circle cx="${cx + 16}" cy="${cy + 12}" r="7" fill="#FFE1EC"/>`;
+  for (const [dx, dy] of [[-3, -3], [5, -2], [-4, 6], [6, 6], [0, 1]]) o += `<circle cx="${cx - 22 + dx * 2.6}" cy="${cy + 8 + dy * 2.6}" r="1.5" fill="#B8C6D2" opacity=".6"/><circle cx="${cx + 24 + dx * 2.6}" cy="${cy + 20 + dy * 2.6}" r="1.5" fill="#B92C64" opacity=".4"/>`;
+  o += sparkle(cx + 2, cy - 30, 10, "#FFFFFF") + sparkle(60, 70, 7, "#FFF6C8", 0.9) + sparkle(352, 380, 8, "#FFFFFF", 0.8);
+  return o;
+}
+
 const COVERS = {
   mapquiz,
   scopa,
@@ -4640,7 +4719,7 @@ const COVERS = {
   solitaire: solitaireN, spider: spiderN, freecell: freecellN, mahjong: mahjongN, 2048: g2048N, battleship, wordguess: wordguessN, wordquad, flags, blockpuzzle, checkers: checkersN,
   bubbleshooter: bubbleshooterMid, jigsaw: jigsawN, ludo, reversi: reversiN, watersort: watersortN, nonograms: nonogramsB, dominoes: dominoesN,
   spacerocks,
-  minigolf: minigolfLake,
+  minigolf: minigolfCourses,
   brickbreaker: brickbreakerSunA,
   pinball,
   whackamole,

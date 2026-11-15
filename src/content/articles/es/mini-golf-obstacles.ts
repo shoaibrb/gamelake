@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Todos los obstáculos de minigolf y cómo pasarlos: cuestas, topes, molinos, aspas, vagonetas, arena, grava, agua, precipicios, puentes y saltos.",
   published: "2026-11-14",
-  updated: "2026-11-14",
+  updated: "2026-11-15",
   answer:
     "Los obstáculos de minigolf se agrupan en pocas familias: **cuestas y rampas** que aceleran o frenan la bola, **topes y paredes** que la hacen rebotar, **cosas que giran** como molinos y aspas, **cosas que se mueven** como troncos y vagonetas, **suelo lento** como arena y grava, y **peligros** como el agua y los precipicios, que cuestan un golpe. Cada uno tiene una respuesta sencilla: obsérvalo primero y luego elige la fuerza.",
   sections: [
@@ -19,12 +19,6 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "La cuesta es el obstáculo más común y el más fácil de calcular mal. Cuesta arriba la bola pierde velocidad, cuesta abajo la gana, y nunca se queda quieta en una pendiente: un golpe que se para a mitad de subida vuelve rodando hasta abajo. Un cuenco que baja hacia el hoyo hace lo contrario y lo empuja todo hacia él.",
-        },
-        {
-          type: "diagram",
-          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
-          alt: "Hoyo 1 de Pico Helado, Primeras huellas, visto desde arriba: una larga pista nevada que baja del tee al hoyo, con un acelerador justo después del tee. Una línea de puntos lima pasa por el acelerador, baja por la pista y se para junto al hoyo.",
-          caption: "Primeras huellas en Pico Helado: la pista baja hacia el hoyo, así que un golpe que parece flojo gana velocidad por el camino.",
         },
         {
           type: "tip",
@@ -58,9 +52,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "neon", hole: 3 },
-          alt: "Hoyo 3 de Ciudad Neón visto desde arriba: una calle verde y larga con una barra giratoria roja en medio y tres topes entre ella y el hoyo.",
-          caption: "Ciudad Neón: la barra barre la calle. Mírala girar una vez y golpea para que la bola llegue justo después de que pase.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 8 },
+          alt: "Hoyo 8 de Ciudad Neón, Torniquete, visto desde arriba: dos muros cruzan el campo, cada uno con una puerta en medio donde gira un aspa, y topes a los lados. El hoyo está pasado el segundo muro.",
+          caption: "Torniquete en Ciudad Neón: un aspa gira en cada puerta. Mírala dar una vuelta y golpea para que la bola llegue a la puerta justo después de que pase un brazo.",
         },
         {
           type: "p",
@@ -77,7 +71,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 342, power: 95, tone: "bad", tick: 0 }] },
           alt: "Hoyo 4 de Mesetas del Cañón, Cruce de vagonetas, visto desde arriba: un muelle de carga en el lado del tee con un hueco en el bordillo, y dos vagonetas que van y vienen por vías en el nivel de abajo. Una línea de puntos naranja cae del muelle, choca con una vagoneta en la vía y sale rebotada hacia atrás.",
           caption: "Mal momento: la vagoneta llega justo a la vez que la bola. Mira pasar las dos una vez y luego golpea hacia el hueco.",
         },
@@ -107,7 +101,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Los peligros son los únicos obstáculos que cuestan un golpe. En el [Minigolf](/es/juegos/minigolf/) de GameLake, una bola que cae a un estanque o a un precipicio vuelve a donde golpeaste, con un golpe más. Los precipicios de Mesetas del Cañón no tienen barandilla, así que una bola que se desvía simplemente cae. Caer a un nivel más bajo es distinto: no hay penalización y sigues jugando desde donde cae la bola, que puede ser un atajo o un camino largo.",
+          text: "Los peligros son los únicos obstáculos que cuestan un golpe. En el [Minigolf](/es/juegos/minigolf/) de GameLake, una bola que cae a un bache o fuera del recorrido vuelve a donde golpeaste, con un golpe más. Los precipicios de Mesetas del Cañón no tienen barandilla, así que una bola que se desvía simplemente cae. Caer a un nivel más bajo es distinto: no hay penalización y sigues jugando desde donde cae la bola, que puede ser un atajo o un camino largo.",
         },
         {
           type: "diagrams",
@@ -159,11 +153,11 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Pruébalos todos en Mesetas del Cañón",
+      heading: "Pruébalos todos en los cuatro recorridos de GameLake",
       blocks: [
         {
           type: "p",
-          text: "Todos los obstáculos de esta guía están en el [Minigolf](/es/juegos/minigolf/) de GameLake, gratis en tu navegador. Elige **Mesetas del Cañón** para jugar 9 hoyos de ingenio sobre mesetas de roca roja a varias alturas, con caídas, saltos, baches, aspas, vagonetas y topes; Ciudad Neón para las barras giratorias, o el Lago de los Nenúfares para molinos, troncos huecos y estanques. Pulsa **Enséñame** y Hops planea un golpe con la física real y lo dibuja en el campo.",
+          text: "Todos los obstáculos de esta guía están en el [Minigolf](/es/juegos/minigolf/) de GameLake, gratis en tu navegador, repartidos en cuatro recorridos en 3D de 9 hoyos. Elige **Mesetas del Cañón** para hoyos de ingenio en mesetas de roca roja con caídas, saltos, baches, aspas, vagonetas y topes, **Ciudad Neón** para laberintos con aspas y barras láser, el **Parque de los Setos** para laberintos de setos, molinos y cortacéspedes, o **Pico Helado** para pendientes, hielo, bolas de nieve y muñecos de nieve. Pulsa **Enséñame** y Hops planea un golpe con la física real y lo dibuja en el recorrido.",
         },
         {
           type: "p",

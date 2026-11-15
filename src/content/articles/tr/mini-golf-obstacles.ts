@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Tüm mini golf engelleri ve nasıl geçileceği: rampalar, tamponlar, yel değirmenleri, dönen kollar, vagonlar, kum, çakıl, su, uçurum, köprü ve atlamalar.",
   published: "2026-11-14",
-  updated: "2026-11-14",
+  updated: "2026-11-15",
   answer:
     "Mini golf engelleri birkaç gruba ayrılır: topu hızlandıran ya da yavaşlatan **yokuşlar ve rampalar**, topu sektiren **tamponlar ve duvarlar**, yel değirmenleri ve dönen kollar gibi **dönen şeyler**, kayan kütükler ve vagonlar gibi **hareket eden şeyler**, kum ve çakıl gibi **yavaş zemin**, ve bir vuruşa mal olan su ve uçurum gibi **tehlikeler**. Her birinin basit bir cevabı var: önce engeli izle, sonra gücünü seç.",
   sections: [
@@ -19,12 +19,6 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Yokuş en yaygın engel ve yanlış hesaplaması en kolay olanı. Yokuş yukarı top hız kaybeder, yokuş aşağı hız kazanır ve eğimde asla durmaz: yokuşun yarısında duran bir vuruş en alta kadar geri yuvarlanır. Deliğe doğru alçalan bir çanak ise tam tersini yapar ve her şeyi deliğe çeker.",
-        },
-        {
-          type: "diagram",
-          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
-          alt: "Buzlu Zirve'nin 1. deliği, İlk İzler, yukarıdan: tee'den deliğe inen uzun karlı bir pist, tee'nin hemen ötesinde bir hız pedi. Açık yeşil noktalı bir çizgi pedden geçip pistten iner ve deliğin yanında durur.",
-          caption: "Buzlu Zirve'de İlk İzler: pist deliğe doğru iner, yani zayıf görünen bir vuruş yolda hız kazanır.",
         },
         {
           type: "tip",
@@ -58,9 +52,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "neon", hole: 3 },
-          alt: "Neon Şehir'in 3. deliği, yukarıdan: ortasında dönen kırmızı bir çubuk ve onunla delik arasında üç tampon olan uzun yeşil bir yol.",
-          caption: "Neon Şehir: çubuk yolu süpürüyor. Bir tur dönüşünü izle, sonra top çubuk geçtikten hemen sonra varacak şekilde vur.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 8 },
+          alt: "Neon Şehir'in 8. deliği, Turnike, yukarıdan: alanı iki duvar kesiyor, her birinin ortasında dönen bir kolun olduğu bir kapı ve yanlarda tamponlar var. Delik ikinci duvarın ötesinde.",
+          caption: "Neon Şehir'de Turnike: her kapıda bir kol dönüyor. Bir tur dönüşünü izle, sonra top kapıya bir kol geçtikten hemen sonra varacak şekilde vur.",
         },
         {
           type: "p",
@@ -77,7 +71,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 342, power: 95, tone: "bad", tick: 0 }] },
           alt: "Kanyon Tepeleri'nin 4. deliği, Vagon Geçidi, yukarıdan: tee tarafında kenar şeridinde boşluk olan bir yükleme rampası ve alt katta raylar üzerinde gidip gelen iki maden vagonu. Turuncu noktalı bir çizgi rampadan düşer, raydaki bir vagona çarpar ve geri savrulur.",
           caption: "Kötü zamanlama: vagon top ile aynı anda gelir. İki vagonun bir kez geçişini izle, sonra boşluğa vur.",
         },
@@ -107,7 +101,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Tehlikeler, vuruşa mal olan tek engellerdir. GameLake'in [Mini Golf](/tr/oyunlar/mini-golf/) oyununda gölete ya da uçuruma düşen top vurduğun yere döner, artı bir vuruş. Kanyon Tepeleri'ndeki uçurumların korkuluğu yoktur, yani çizgiden kayan top düpedüz düşer. Alt kata düşmek farklıdır: ceza yoktur, top nereye düşerse oradan oynamaya devam edersin; bu bazen kestirme, bazen uzun bir yoldur.",
+          text: "Tehlikeler, vuruşa mal olan tek engellerdir. GameLake'in [Mini Golf](/tr/oyunlar/mini-golf/) oyununda çukura düşen ya da parkurdan çıkan top vurduğun yere döner, artı bir vuruş. Kanyon Tepeleri'ndeki uçurumların korkuluğu yoktur, yani çizgiden kayan top düpedüz düşer. Alt kata düşmek farklıdır: ceza yoktur, top nereye düşerse oradan oynamaya devam edersin; bu bazen kestirme, bazen uzun bir yoldur.",
         },
         {
           type: "diagrams",
@@ -159,11 +153,11 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Hepsini Kanyon Tepeleri'nde dene",
+      heading: "Hepsini GameLake'in dört parkurunda dene",
       blocks: [
         {
           type: "p",
-          text: "Bu rehberdeki tüm engeller GameLake'in [Mini Golf](/tr/oyunlar/mini-golf/) oyununda, tarayıcında ücretsiz. **Kanyon Tepeleri**'ni seç: kat kat kızıl kaya tepelerde düşüşler, atlamalar, çukurlar, pervaneler, vagonlar ve tamponlarla dolu 9 bulmaca deliği. Dönen çubuklar için Neon Şehir'i, yel değirmenleri, içi boş kütükler ve göletler için Nilüfer Gölü'nü seç. **Öğret**'e bas, Hops gerçek fizikle bir vuruş planlayıp parkura çizsin.",
+          text: "Bu rehberdeki tüm engeller GameLake'in [Mini Golf](/tr/oyunlar/mini-golf/) oyununda, tarayıcında ücretsiz, 9 delikli dört 3D parkurda. Düşüşler, atlamalar, çukurlar, pervaneler, vagonlar ve tamponlarla kat kat kızıl kaya tepelerdeki bulmaca delikleri için **Kanyon Tepeleri**'ni, pervaneli ve lazer çubuklu labirentler için **Neon Şehir**'i, çit labirentleri, yel değirmenleri ve çim biçme makineleri için **Çit Parkı**'nı, yokuşlar, buz, kartopları ve kardan adamlar için **Buzlu Zirve**'yi seç. **Öğret**'e bas, Hops gerçek fizikle bir vuruş planlayıp parkura çizsin.",
         },
         {
           type: "p",

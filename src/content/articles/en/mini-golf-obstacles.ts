@@ -8,7 +8,7 @@ const article: Article = {
   description:
     "Every kind of mini golf obstacle and how to get past it: slopes, bumpers, windmills, spinners, moving carts, sand, gravel, water, chasms, bridges, jumps.",
   published: "2026-11-14",
-  updated: "2026-11-14",
+  updated: "2026-11-15",
   answer:
     "Mini golf obstacles come in a few families: **slopes and ramps** that speed the ball up or slow it down, **bumpers and walls** that bounce it, **turning things** like windmills and spinners, **moving things** like sliding logs and carts, **slow ground** like sand and gravel, and **hazards** like water and drops that cost a stroke. Each one has a simple answer: read it first, then pick your speed.",
   sections: [
@@ -18,12 +18,6 @@ const article: Article = {
         {
           type: "p",
           text: "A slope is the most common obstacle and the easiest to misjudge. Uphill eats speed, downhill adds it, and a ball never rests on a slope: a putt that stops halfway up rolls all the way back. A bowl that slopes down into the cup does the opposite and pulls everything toward the hole.",
-        },
-        {
-          type: "diagram",
-          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
-          alt: "Hole 1 of Frost Peak, First Tracks, from above: a long snowy run from the tee down to the cup, with a speed pad just past the tee. A lime dotted line runs over the pad and down the run and stops beside the cup.",
-          caption: "First Tracks on Frost Peak: the run slopes down to the cup, so a putt that looks too soft picks up speed on the way.",
         },
         {
           type: "tip",
@@ -57,9 +51,9 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "neon", hole: 3 },
-          alt: "Hole 3 of Neon City from above: a long green lane with a red spinner bar turning across the middle and three bumpers between it and the cup.",
-          caption: "Neon City: the bar sweeps across the lane. Watch it turn once, then putt so the ball reaches it just after the bar passes.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 8 },
+          alt: "Hole 8 of Neon City, Turnstile, from above: two walls cross the field, each with a doorway in the middle where a spinner bar turns, and bumpers either side. The cup is past the second wall.",
+          caption: "Turnstile on Neon City: a bar turns in each doorway. Watch it go round once, then putt so the ball reaches the door just after an arm passes.",
         },
         {
           type: "p",
@@ -76,7 +70,7 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 342, power: 95, tone: "bad", tick: 0 }] },
           alt: "Hole 4 of Canyon Mesas, Mine Cart Crossing, from above: a loading dock at the tee end with a gap in its kerb, and two mine carts running to and fro on tracks across the lower level. An orange dotted line drops off the dock, meets a cart on the track and is knocked back.",
           caption: "Bad timing: a cart arrives just as the ball does. Watch both carts pass once, then putt into the gap.",
         },
@@ -106,7 +100,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Hazards are the only obstacles that cost you a stroke. In GameLake's [Mini Golf](/games/mini-golf-game/), a ball in a pond or down a chasm goes back to where you putted from, plus one stroke. Chasms on Canyon Mesas have no rail round them, so a ball that drifts off line simply falls in. A drop to a lower level is different: there's no penalty, and you play on from wherever the ball lands, which can be a shortcut or a long way round.",
+          text: "Hazards are the only obstacles that cost you a stroke. In GameLake's [Mini Golf](/games/mini-golf-game/), a ball down a pothole or off the edge of the course goes back to where you putted from, plus one stroke. Chasms on Canyon Mesas have no rail round them, so a ball that drifts off line simply falls in. A drop to a lower level is different: there's no penalty, and you play on from wherever the ball lands, which can be a shortcut or a long way round.",
         },
         {
           type: "diagrams",
@@ -158,11 +152,11 @@ const article: Article = {
       ],
     },
     {
-      heading: "Try them all on Canyon Mesas",
+      heading: "Try them all on GameLake's four courses",
       blocks: [
         {
           type: "p",
-          text: "Every obstacle in this guide is on [Mini Golf](/games/mini-golf-game/) at GameLake, free in your browser. Pick **Canyon Mesas** for 9 puzzle holes on stacked red-rock mesas with drops, jumps, potholes, spinners, carts and bumpers, Neon City for spinners, or Lily Lake for windmills, hollow logs and ponds. Press **Teach me** and Hops plans a putt with the real physics and draws it on the course.",
+          text: "Every obstacle in this guide is on [Mini Golf](/games/mini-golf-game/) at GameLake, free in your browser, across four 3D courses of 9 holes. Pick **Canyon Mesas** for puzzle holes on stacked red-rock mesas with drops, jumps, potholes, spinners, carts and bumpers, **Neon City** for mazes with spinners and laser bars, **Hedgerow Park** for hedge mazes, windmills and mowers, or **Frost Peak** for slopes, ice, snowballs and snowmen. Press **Teach me** and Hops plans a putt with the real physics and draws it on the course.",
         },
         {
           type: "p",

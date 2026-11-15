@@ -7,11 +7,11 @@ const article: TranslatedArticle = {
   title: "Astuces de mini-golf : comment progresser et gagner",
   seoTitle: "Astuces de mini-golf pour progresser | GameLake",
   description:
-    "Des astuces de mini-golf pour baisser votre score : dosez la vitesse, jouez les bandes, lisez les pentes, passez les moulins et utilisez bien vos objets.",
+    "Astuces de mini-golf pour baisser votre score : maîtrisez la vitesse, jouez les bandes, lisez les pentes, calez-vous sur les moulins, évitez les trous.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-15",
   answer:
-    "Pour progresser au mini-golf, maîtrisez d'abord la **vitesse** : une balle qui arrive doucement tombe dans le trou, une balle rapide touche le bord et file plus loin. Servez-vous des **bordures** pour jouer les bandes (la balle repart à peu près avec le même angle qu'à l'arrivée), lisez les **pentes** avant de jouer, attendez le bon **moment** pour les moulins et les troncs qui glissent, et jouez la **sécurité** loin de l'eau. Deux coups valent toujours mieux qu'un plouf.",
+    "Pour progresser au mini-golf, maîtrisez d'abord la **vitesse** : une balle qui arrive doucement tombe, une balle rapide accroche le bord et file. Servez-vous des **bandes** (la balle repart d'une bande à peu près avec l'angle d'arrivée), lisez les **pentes** avant de jouer, **calez-vous** sur les moulins et les obstacles mobiles, et jouez la **sécurité** loin des nids-de-poule et des bords ouverts. Deux putts valent mieux qu'une pénalité.",
   sections: [
     {
       heading: "1. La vitesse d'abord, la visée ensuite",
@@ -24,13 +24,13 @@ const article: TranslatedArticle = {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 82 }] },
-              alt: "Le trou 1 du Lac aux Nénuphars vu du dessus : une piste verte toute droite bordée de crème au-dessus de l'eau bleue, le départ en bas et le trou au drapeau rouge près du haut. Une ligne pointillée vert citron monte tout droit du départ jusque dans le trou.",
+              diagram: { kind: "lakegolf", course: "garden", hole: 2, shots: [{ angle: 89, power: 78 }] },
+              alt: "Trou 2 du Parc des Haies, Porte du moulin, vu du dessus : une pelouse rayée avec une haie au milieu et une porte de moulin dedans, le départ en bas et le trou avec le drapeau rouge en haut. Une ligne pointillée vert citron va du départ, tout droit par la porte, jusque dans le trou.",
               caption: "Elle arrive doucement : la balle tombe.",
             },
             {
-              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 96, tone: "bad" }] },
-              alt: "Le même trou. Une ligne pointillée orange monte tout droit par-dessus le trou et s'arrête au-delà, près de la bordure du haut, où un anneau orange marque la balle.",
+              diagram: { kind: "lakegolf", course: "garden", hole: 2, shots: [{ angle: 90, power: 95, tone: "bad" }] },
+              alt: "Le même trou. Une ligne pointillée orange monte tout droit par la porte, passe sur le trou et s'arrête juste derrière, où un anneau orange marque la balle.",
               caption: "Un peu plus fort sur la même ligne : elle touche le bord du trou et file plus loin.",
             },
           ],
@@ -50,10 +50,10 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 15, shots: [{ angle: 80, power: 77 }] },
-          alt: "Le trou 15 du Lac aux Nénuphars vu du dessus : une piste étroite part du départ et s'ouvre sur un green rond en forme de fleur, avec des chevrons montrant des pentes qui descendent vers un creux où se trouve le trou, et une tache de sable sur le pétale du fond. Une ligne pointillée vert citron part vers la droite, frôle la bordure droite juste avant que la piste ne s'élargisse, puis revient en courbe jusque dans le trou.",
+          diagram: { kind: "lakegolf", course: "garden", hole: 4, shots: [{ angle: 7.375, power: 64.9 }] },
+          alt: "Trou 4 du Parc des Haies, Allée des tondeuses, vu du dessus : une pelouse traversée par deux haies percées chacune d'une ouverture au milieu, avec des tondeuses qui montent et descendent. Une ligne pointillée vert citron part du départ à gauche, rebondit en zigzag sur les bords bas et haut de la pelouse, passe les tondeuses et finit dans le trou à droite.",
           caption:
-            "Trou 15, La vallée : visez le côté droit. La balle frôle la bordure droite juste avant que la piste ne s'ouvre, et la pente vers le creux l'emmène dans le trou.",
+            "Trou 4, Allée des tondeuses : plutôt que de passer les tondeuses de face, ce putt rebondit en zigzag sur les bords de la pelouse et tombe dans le trou.",
         },
         {
           type: "tip",
@@ -66,30 +66,23 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Les collines tirent la balle vers le bas tout le temps qu'elle est dessus, et sur le Lac aux Nénuphars une balle ne s'arrête jamais dans une pente : si elle s'arrête à mi-montée, elle redescend. En montée, il faut plus de force qu'on ne croit ; en descente, beaucoup moins. La colline prend de la vitesse à la montée et la rend à la descente : dosez la force pour tout le trajet, pas seulement pour la première montée.",
+          text: "Une colline tire la balle vers le bas tant qu'elle est dessus, et une balle ne reste jamais arrêtée dans une pente : si elle s'arrête à mi-montée, elle redescend. Jouer en montée demande plus de force qu'on ne croit, en descente beaucoup moins. Une colline prend de la vitesse en montée et la rend en descente : dosez pour tout le trajet, pas seulement la première montée. Le Pic Gelé est plein de collines.",
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "lakegolf",
-            hole: 5,
-            shots: [
-              { angle: 90, power: 82 },
-              { angle: 90, power: 60, tone: "bad" },
-            ],
-          },
-          alt: "Le trou 5 du Lac aux Nénuphars vu du dessus : une piste droite avec une bosse au milieu, marquée par des chevrons qui pointent vers le haut de chaque côté. Une ligne pointillée vert citron part du départ, passe la bosse et entre dans le trou en haut. Une ligne pointillée orange sur la même ligne se termine par un anneau au pied de la bosse, juste avant la première pente.",
+          diagram: { kind: "lakegolf", course: "frost", hole: 5, shots: [{ angle: 5, power: 100 }, { angle: 5, power: 90, tone: "bad" }] },
+          alt: "Trou 5 du Pic Gelé, Colline de l'igloo, vu du dessus : un champ de neige en bas avec des butoirs, une longue pente vers un plateau où un anneau d'igloo entoure le trou, porte tournée vers le départ, et une boule de neige qui traverse le plateau. Une ligne pointillée vert citron monte la pente et s'arrête sur le plateau devant l'igloo. Une ligne orange sur la même trajectoire cale dans la pente et redescend, finissant dans un anneau orange.",
           caption:
-            "Trou 5, Petite colline. Le putt vert a assez de vitesse pour passer la bosse et tomber. L'orange est trop doux : il monte, cale et redescend jusqu'en bas.",
+            "Trou 5, Colline de l'igloo. Le putt vert citron a assez de vitesse pour monter. L'orange est un peu trop doux : il monte, cale et redescend.",
         },
         {
           type: "p",
-          text: "Les accélérateurs (les plaques orange avec des flèches) poussent la balle dans le sens des flèches, et au trou 10 ils la montent jusqu'à un green surélevé. Les planches mouillées du trou 14, Ponton glissant, la freinent à peine : jouez beaucoup plus doucement qu'il n'y paraît. Et le sable arrête la balle très vite, alors cherchez une ligne qui le contourne.",
+          text: "Les accélérateurs (les plaques orange à flèches) poussent la balle dans le sens des flèches. La glace du Pic Gelé ne freine presque pas la balle : jouez bien plus doux qu'il n'y paraît. Le sable, les massifs de fleurs, les congères et la gelée violette de Ville Néon arrêtent la balle très vite, alors cherchez une ligne qui les contourne.",
         },
       ],
     },
     {
-      heading: "4. Le bon moment pour les moulins et les troncs",
+      heading: "4. Le bon moment pour les moulins, tourniquets et obstacles mobiles",
       blocks: [
         {
           type: "p",
@@ -99,29 +92,29 @@ const article: TranslatedArticle = {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", hole: 7, tick: 126, shots: [{ angle: 90, power: 92, tick: 0 }] },
-              alt: "Le trou 7 du Lac aux Nénuphars vu du dessus : une piste droite avec le corps rouge d'un moulin en travers au milieu et un passage ouvert au centre. Une ligne pointillée vert citron va tout droit du départ, passe le passage et entre dans le trou.",
+              diagram: { kind: "lakegolf", course: "garden", hole: 2, tick: 90, shots: [{ angle: 89, power: 78, tick: 0 }] },
+              alt: "Trou 2 du Parc des Haies vu du dessus : une haie au milieu avec une porte de moulin ouverte en son centre. Une ligne pointillée vert citron va du départ, tout droit par la porte, jusque dans le trou.",
               caption: "Au bon moment : les pales sont levées quand la balle arrive au passage, et elle file jusqu'au trou.",
             },
             {
-              diagram: { kind: "lakegolf", hole: 7, tick: 277, shots: [{ angle: 90, power: 92, tick: 150, tone: "bad" }] },
-              alt: "Le même moulin, avec cette fois une pale blanche en travers du passage. Une ligne pointillée orange monte du départ jusqu'à la pale et redescend la piste, pour finir dans un anneau orange au tiers de la montée.",
-              caption: "Le même putt, un peu plus d'une seconde plus tard : une pale est baissée quand la balle arrive et la renvoie.",
+              diagram: { kind: "lakegolf", course: "garden", hole: 2, tick: 293, shots: [{ angle: 89, power: 78, tick: 200, tone: "bad" }] },
+              alt: "La même porte de moulin, fermée cette fois. Une ligne pointillée orange monte du départ jusqu'à la porte puis redescend sur la pelouse, finissant dans un anneau orange un peu au-dessus du départ.",
+              caption: "Le même putt joué un instant plus tard : les ailes sont baissées quand la balle arrive et la renvoient.",
             },
           ],
         },
         {
           type: "p",
-          text: "Au trou 13, Moulins jumeaux, deux moulins tournent en décalé : passez proprement le premier, puis calez le second depuis l'endroit où la balle s'arrête. Au trou 16, Troncs roulants, deux troncs glissent en travers de la piste : regardez-en un faire l'aller-retour, puis jouez pour que la balle passe juste après que le tronc s'est écarté. Être renvoyé ne coûte aucune pénalité, seulement le coup.",
+          text: "Les tourniquets tournent à vitesse constante, et les tondeuses, wagonnets, barres laser, boules de neige et bonshommes de neige font des allers-retours sur un trajet fixe : regardez-en un faire l'aller-retour, puis jouez pour que la balle passe juste après son départ. Un choc ne coûte aucune pénalité, seulement le coup.",
         },
       ],
     },
     {
-      heading: "5. Jouez la sécurité près de l'eau",
+      heading: "5. Jouez la sécurité près des nids-de-poule et des bords",
       blocks: [
         {
           type: "p",
-          text: "Une mare vous coûte le putt et un coup de pénalité, et vous rejouez du même endroit. Quand la ligne vers le trou passe près d'une mare, mieux vaut souvent jouer du côté sûr du green et finir en deux que tenter le coup en un. Sur les ponts étroits, tout est dans la visée : prenez le temps de bien aligner votre tir avant de lâcher.",
+          text: "Un nid-de-poule vous coûte le putt et un coup de pénalité, et vous rejouez du même endroit ; pareil pour une balle qui s'envole hors du parcours. Quand la ligne vers le trou longe un nid-de-poule ou un bord ouvert, mieux vaut souvent jouer du côté sûr et en faire deux que de tout miser sur un. Les passerelles étroites demandent de la précision : alignez bien avant de lâcher. Les ouvertures dans la bordure d'une marche, c'est autre chose : descendre au niveau du dessous ne coûte rien et c'est souvent le raccourci.",
         },
       ],
     },
@@ -135,10 +128,10 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Balle fantôme :** traverse butoirs, moulins et troncs pendant un putt. Gardez-la pour Moulins jumeaux, Troncs roulants ou le moulin du dernier trou, où elle supprime le problème du timing.",
+            "**Balle fantôme :** traverse butoirs, moulins et obstacles mobiles pendant un putt. Gardez-la pour Porte du moulin, Allée des tondeuses ou un trou plein de boules de neige, où elle supprime tout souci de timing.",
             "**Trou aimant :** le trou attire la balle de plus loin. Idéal pour les longs putts que vous ne feriez sinon qu'approcher.",
-            "**Balle collante :** les pentes ne la font pas bouger et elle s'arrête plus vite. Utilisez-la sur La vallée ou Le long chemin, où une balle trop longue redescend.",
-            "**Mulligan :** rejouez votre dernier putt. Gardez-le pour le putt qui a fini dans l'eau ou beaucoup trop loin.",
+            "**Balle collante :** elle s'arrête plus tôt. Utilisez-la sur la glace du Pic Gelé ou pour un putt en descente, où une balle trop rapide glisse plus loin ou s'échappe.",
+            "**Mulligan :** rejouez votre dernier putt. Gardez-le pour le putt tombé dans un nid-de-poule ou parti beaucoup trop loin.",
           ],
         },
       ],
@@ -148,7 +141,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Chaque trou commence par une vue d'ensemble : profitez de ces secondes pour repérer les mares, les pentes et la meilleure ligne. Ensuite, glissez n'importe où loin de votre balle pour tourner la caméra, et pincez ou utilisez la molette pour zoomer sur un passage étroit. Touchez 🔭 pour regarder plus loin et ⟲ pour revenir à votre balle. Voir un virage de côté révèle souvent une bande qu'on ne voit pas depuis derrière la balle.",
+          text: "Chaque trou s'ouvre sur une vue d'ensemble : profitez de ces secondes pour repérer les nids-de-poule, les ouvertures dans les bordures, les pentes et la meilleure ligne. Puis faites glisser loin de votre balle pour tourner la caméra, et pincez ou utilisez la molette pour zoomer sur un passage étroit. Appuyez sur 🔭 pour regarder plus loin sur le parcours et sur ⟲ pour revenir à votre balle. Voir un virage de côté révèle souvent une bande qu'on ne voit pas depuis derrière la balle.",
         },
       ],
     },
@@ -158,10 +151,10 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Choisissez vos trous.** Le trou en un est réaliste sur les trous courts et droits comme Premier putt, Pont de planches et Petite colline. Sur les trous avec des mares ou des moulins, jouez le par.",
+            "**Choisissez vos trous.** Le trou en un est réaliste sur les trous à ligne dégagée, comme Porte du moulin quand la porte est ouverte ou Saut de mesa par le tremplin. Sur les trous pleins d'obstacles mobiles, visez le par.",
             "**Trouvez d'abord la ligne,** puis dosez la force. Imaginez la balle s'arrêter un peu après le trou.",
-            "**Servez-vous des bordures.** Une seule bande peut transformer un deux en un, comme sur La vallée.",
-            "**Refaites ce qui a marché.** Le Lac aux Nénuphars est le même à chaque partie : souvenez-vous du putt qui est entré la dernière fois.",
+            "**Utilisez les bandes.** Un rebond sur une bande ou une haie peut transformer un deux en un, comme sur l'Allée des tondeuses.",
+            "**Répétez ce qui a marché.** Chaque parcours est le même à chaque partie, alors souvenez-vous du putt qui est entré la dernière fois (et du moment où vous l'avez joué).",
           ],
         },
       ],
@@ -175,7 +168,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Commencez en Facile, les 9 premiers trous, puis passez en Moyen et en Difficile, et essayez le Quotidien pour comparer votre score avec celui des autres. Vous découvrez le jeu ? Commencez par les [règles du mini-golf](/fr/guides/regles-du-mini-golf/).",
+          text: "Commencez en Facile, passez ensuite en Moyen puis Difficile, essayez les quatre parcours et jouez le Quotidien pour comparer votre score avec celui de tout le monde. Vous débutez ? Commencez par les [règles du mini-golf](/fr/guides/regles-du-mini-golf/).",
         },
       ],
     },
@@ -199,7 +192,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Faut-il taper fort au mini-golf ?",
-      "En général, non. Les putts appuyés servent en montée, pour sortir du sable ou pour les longues bandes, mais une balle trop rapide dépasse le trou et peut finir dans l'eau.",
+      "En général non. Les putts appuyés servent en montée, pour sortir du sable ou pour les longues bandes, mais une balle trop rapide dépasse le trou et peut tomber dans un nid-de-poule ou s'envoler par un bord.",
     ],
   ],
   related: ["how-to-play-mini-golf", "bubble-shooter-tips", "how-to-win-2048"],

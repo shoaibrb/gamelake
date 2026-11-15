@@ -33,6 +33,8 @@ import {
   angOf,
   heightAt,
   holePoints,
+  nearest,
+  topAt,
   mulberry,
   mulligan,
   newCard,
@@ -61,9 +63,14 @@ import { lakeStrings } from "./strings";
 import s from "./lake.module.css";
 
 export type LakeMode = "easy" | "medium" | "hard" | "daily";
-const SAVE = "gl-golf-lake-save";
 /** The Lake Course Daily's first day (its number counts from here). */
 export const LAKE_DAILY_FROM = "2026-11-11";
+/**
+ * From this day the Daily is on Hedgerow Park (6 of its 9 holes); before it, Lily Lake's old 18 holes as they were, so
+ * a day's Daily never changes mid-day when the course is swapped.
+ */
+export const GARDEN_DAILY_FROM = "2026-11-16";
+const oldDaily = (day = todayKey()) => day < GARDEN_DAILY_FROM;
 const MAX_STROKES: Record<LakeMode, number> = {
   easy: 8,
   medium: 8,
@@ -94,6 +101,7 @@ const variants = new Map<string, Hole[]>();
 /** The course being played (the Daily is always on Lily Lake). */
 let CID: CourseId = "lily";
 function courseFor(md: LakeMode): Hole[] {
+  if (md === "daily" && oldDaily()) return LILY_LAKE;
   const cid: CourseId = md === "daily" ? "lily" : CID;
   const kind = md === "easy" ? "easy" : md === "hard" ? "hard" : "plain";
   const key = `${cid}:${kind}`;
@@ -108,8 +116,9 @@ function courseFor(md: LakeMode): Hole[] {
 let COURSE: Hole[] = LILY_LAKE;
 /** Each course keeps its own round in progress and its own bests. */
 /** Storage name of a course: Canyon Mesas was rebuilt as 9 puzzle holes (Nov 2026), so its saves and bests start fresh. */
-const ckey = () => (CID === "canyon" ? "canyon9" : CID);
-const saveKey = () => (CID === "lily" ? SAVE : `gl-golf-${ckey()}-save`);
+const ckey = () => (CID === "canyon" ? "canyon9" : CID === "neon" ? "neon9" : CID === "lily" ? "garden9" : CID === "frost" ? "frost9" : CID);
+/** (Lily Lake's old save stays under its old key: Hedgerow Park starts fresh, like the other reworked courses.) */
+const saveKey = () => `gl-golf-${ckey()}-save`;
 /** The glow round the ball while an item is on for the putt. */
 const ITEM_AURA: Record<string, string> = { ghost: "#b9a8ff", magnet: "#ff6b6b", sticky: "#c8f53b" };
 /** Easy's dotted preview: how far along the real roll it reaches. */
@@ -146,10 +155,23 @@ function store<T>(k: string, v?: T | null): T | null {
 }
 const pick = <T,>(l: readonly T[]) => l[Math.floor(Math.random() * l.length)];
 const bestKey = (m: LakeMode) =>
-  `gl-golf-${CID !== "lily" && m !== "daily" ? ckey() : "lake"}-best-${m === "daily" ? `daily-${todayKey()}` : m}`;
+  `gl-golf-${m !== "daily" ? ckey() : "lake"}-best-${m === "daily" ? `daily-${todayKey()}` : m}`;
 
 /** The day's six holes: a stretch of the course, walking a shuffled order so starts don't repeat soon. */
 export function dailyHoles(day = todayKey()): number[] {
+  if (!oldDaily(day)) {
+    // Hedgerow Park: 6 of its 9 holes in course order, walking a shuffled list of all 84 picks
+    const all: number[][] = [];
+    for (let a = 0; a < 9; a++) for (let b = a + 1; b < 9; b++) for (let c = b + 1; c < 9; c++) all.push([0, 1, 2, 3, 4, 5, 6, 7, 8].filter((i) => i !== a && i !== b && i !== c));
+    const n = Math.max(0, dailyNumber(day) - dailyNumber(GARDEN_DAILY_FROM));
+    const round = Math.floor(n / all.length);
+    const r = mulberry(7171 + round * 131);
+    for (let i = all.length - 1; i > 0; i--) {
+      const j = Math.floor(r() * (i + 1));
+      [all[i], all[j]] = [all[j], all[i]];
+    }
+    return all[n % all.length];
+  }
   const n = Math.max(0, dailyNumber(day) - dailyNumber(LAKE_DAILY_FROM));
   const starts = LILY_LAKE.length - 5;
   const round = Math.floor(n / starts);
@@ -229,13 +251,14 @@ export function Lake({
   const t = golfStrings[locale];
   const lt0 = lakeStrings[locale];
   // the course's own name and hole names stand in for Lily Lake's
+  const [mode, setMode] = useState<LakeMode>(start);
   const lt = useMemo(() => {
-    const nm = courseNames(lt0, course);
+    // (until the switch day the Daily is still Lily Lake's old holes, with their old names)
+    const nm = mode === "daily" && oldDaily() ? { course: lt0.course, holes: lt0.holes } : courseNames(lt0, mode === "daily" ? "lily" : course);
     return { ...lt0, course: nm.course, holes: nm.holes };
-  }, [lt0, course]);
+  }, [lt0, course, mode]);
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
-  const [mode, setMode] = useState<LakeMode>(start);
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState(t.hop.start[0]);
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -429,6 +452,16 @@ export function Lake({
       scn.current?.setCourse(COURSE);
       gg.guideKey = "";
       const holes = hs ?? holesFor(md);
+      if (sv) {
+        // a saved ball that isn't on its hole any more (the course was redrawn since): back to that hole's tee
+        const c = sv.card;
+        const h = COURSE[c.holes[c.i]];
+        if (h && !(h.lz ? topAt(h, c.x, c.y) > -Infinity : nearest(h, c.x, c.y).d < 0)) {
+          c.x = h.tee.x;
+          c.y = h.tee.y;
+          c.prev = null;
+        }
+      }
       gg.card = sv
         ? sv.card
         : newCard(
@@ -917,9 +950,13 @@ export function Lake({
         const k = Math.min(rl.k, rl.r.ticks);
         const kk = Math.floor(k);
         const path = rl.r.path!;
-        bx = path[kk * 2];
-        by = path[kk * 2 + 1];
-        gg.tick = rl.shot.t + k;
+        // the path's point k is where the ball is after the tick shot.t + k - 1 (the things it met were where they
+        // were then): draw the ball between points and the course one tick behind, so nothing seems to pass through it
+        const fr = kk < rl.r.ticks ? k - kk : 0;
+        const k2 = Math.min(kk + 1, rl.r.ticks);
+        bx = path[kk * 2] + (path[k2 * 2] - path[kk * 2]) * fr;
+        by = path[kk * 2 + 1] + (path[k2 * 2 + 1] - path[kk * 2 + 1]) * fr;
+        gg.tick = rl.shot.t + Math.max(0, k - 1);
         while (rl.ev < rl.r.events.length && rl.r.events[rl.ev].k <= k) {
           const e = rl.r.events[rl.ev++];
           if (e.e === "rail") golfSfx.rail(e.s);

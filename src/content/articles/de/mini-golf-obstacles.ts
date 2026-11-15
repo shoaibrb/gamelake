@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Alle Minigolf-Hindernisse und wie du sie schaffst: Hänge, Bumper, Windmühlen, Drehkreuze, Loren, Sand, Kies, Wasser, Abgründe, Brücken und Schanzen.",
   published: "2026-11-14",
-  updated: "2026-11-14",
+  updated: "2026-11-15",
   answer:
     "Minigolf-Hindernisse lassen sich in wenige Gruppen teilen: **Hänge und Rampen**, die den Ball schneller oder langsamer machen, **Bumper und Wände**, an denen er abprallt, **Drehendes** wie Windmühlen und Drehkreuze, **Bewegliches** wie rutschende Stämme und Loren, **langsamer Boden** wie Sand und Kies, und **Gefahren** wie Wasser und Abgründe, die einen Schlag kosten. Für jedes gibt es eine einfache Antwort: erst beobachten, dann die Kraft wählen.",
   sections: [
@@ -19,12 +19,6 @@ const article: TranslatedArticle = {
         {
           type: "p",
           text: "Der Hang ist das häufigste Hindernis und am leichtesten falsch einzuschätzen. Bergauf verliert der Ball Tempo, bergab gewinnt er welches, und am Hang bleibt er nie liegen: Ein Putt, der auf halber Höhe stehen bleibt, rollt ganz zurück. Eine Schüssel, die zum Loch hin abfällt, macht das Gegenteil und zieht alles zum Loch.",
-        },
-        {
-          type: "diagram",
-          diagram: { kind: "lakegolf", course: "frost", hole: 1, shots: [{ angle: 90.125, power: 94.9 }] },
-          alt: "Bahn 1 von Frostgipfel, Erste Spuren, von oben: eine lange verschneite Piste vom Abschlag hinunter zum Loch, mit einem Turbofeld gleich hinter dem Abschlag. Eine hellgrüne gepunktete Linie läuft über das Turbofeld, die Piste hinunter und bleibt neben dem Loch liegen.",
-          caption: "Erste Spuren auf Frostgipfel: die Piste fällt zum Loch hin ab, also wird ein Putt, der zu sanft aussieht, unterwegs schneller.",
         },
         {
           type: "tip",
@@ -58,9 +52,9 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "neon", hole: 3 },
-          alt: "Bahn 3 von Neonstadt von oben: eine lange grüne Bahn mit einem roten Drehbalken in der Mitte und drei Bumpern zwischen ihm und dem Loch.",
-          caption: "Neonstadt: Der Balken fegt über die Bahn. Schau ihm eine Runde zu und putte so, dass der Ball kurz nach dem Balken ankommt.",
+          diagram: { kind: "lakegolf", course: "neon", hole: 8 },
+          alt: "Bahn 8 von Neonstadt, Drehkreuz, von oben: zwei Wände queren das Feld, jede mit einer Tür in der Mitte, in der sich ein Drehbalken dreht, und Bumpern an den Seiten. Das Loch liegt hinter der zweiten Wand.",
+          caption: "Drehkreuz in Neonstadt: in jeder Tür dreht sich ein Balken. Schau ihm eine Runde zu und putte so, dass der Ball kurz nach einem Arm an der Tür ankommt.",
         },
         {
           type: "p",
@@ -77,7 +71,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 252, power: 95, tone: "bad", tick: 0 }] },
+          diagram: { kind: "lakegolf", course: "canyon", hole: 4, tick: 191, shots: [{ angle: 342, power: 95, tone: "bad", tick: 0 }] },
           alt: "Bahn 4 der Canyon-Tafelberge, Lorenkreuzung, von oben: eine Laderampe am Abschlag mit einer Lücke in ihrer Kante, und zwei Loren, die auf Gleisen über die untere Ebene hin und her fahren. Eine orange gepunktete Linie fällt von der Rampe, trifft auf dem Gleis eine Lore und prallt zurück.",
           caption: "Schlechtes Timing: die Lore kommt genau mit dem Ball an. Sieh beiden Loren einmal zu und putte dann in die Lücke.",
         },
@@ -107,7 +101,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Gefahren sind die einzigen Hindernisse, die einen Schlag kosten. Bei [Minigolf](/de/spiele/minigolf-spielen/) auf GameLake kommt ein Ball aus dem Teich oder einem Abgrund dorthin zurück, wo du geschlagen hast, plus ein Schlag. Die Abgründe auf den Canyon-Tafelbergen haben keine Bande, ein Ball, der von der Linie abkommt, fällt einfach hinein. Ein Absturz auf eine tiefere Ebene ist etwas anderes: Er kostet nichts, und du spielst dort weiter, wo der Ball liegt, mal eine Abkürzung, mal ein langer Umweg.",
+          text: "Gefahren sind die einzigen Hindernisse, die einen Schlag kosten. Bei [Minigolf](/de/spiele/minigolf-spielen/) auf GameLake kommt ein Ball, der in ein Schlagloch oder von der Bahn fällt, dorthin zurück, wo du geschlagen hast, plus ein Schlag. Die Abgründe auf den Canyon-Tafelbergen haben keine Bande, ein Ball, der von der Linie abkommt, fällt einfach hinein. Ein Absturz auf eine tiefere Ebene ist etwas anderes: Er kostet nichts, und du spielst dort weiter, wo der Ball liegt, mal eine Abkürzung, mal ein langer Umweg.",
         },
         {
           type: "diagrams",
@@ -159,11 +153,11 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Probier sie alle auf den Canyon-Tafelbergen aus",
+      heading: "Probier sie alle auf den vier Plätzen von GameLake aus",
       blocks: [
         {
           type: "p",
-          text: "Alle Hindernisse aus diesem Ratgeber findest du in [Minigolf](/de/spiele/minigolf-spielen/) auf GameLake, kostenlos im Browser. Wähl die **Canyon-Tafelberge** für 9 Rätsel-Bahnen auf gestaffelten roten Tafelbergen mit Abstürzen, Schanzen, Schlaglöchern, Drehbalken, Loren und Bumpern, Neonstadt für Drehbalken, oder den Seerosensee für Windmühlen, hohle Stämme und Teiche. Drück auf **Zeig's mir**, und Hops plant einen Putt mit der echten Physik und zeichnet ihn auf die Bahn.",
+          text: "Alle Hindernisse aus diesem Ratgeber findest du in [Minigolf](/de/spiele/minigolf-spielen/) auf GameLake, kostenlos im Browser, auf vier 3D-Plätzen mit je 9 Bahnen. Wähl die **Canyon-Tafelberge** für Rätsel-Bahnen auf gestaffelten roten Tafelbergen mit Abstürzen, Schanzen, Schlaglöchern, Drehbalken, Loren und Bumpern, **Neonstadt** für Labyrinthe mit Drehbalken und Laserbalken, den **Heckenpark** für Heckenlabyrinthe, Windmühlen und Rasenmäher oder den **Frostgipfel** für Hänge, Eis, Schneebälle und Schneemänner. Drück auf **Zeig's mir**, und Hops plant einen Putt mit der echten Physik und zeichnet ihn auf die Bahn.",
         },
         {
           type: "p",

@@ -18,7 +18,7 @@ const OV = 9;
 const LV = [0, 1.5, 3];
 
 type Pt = [number, number];
-type Plan = {
+export type Plan = {
   par: number;
   tee: Pt;
   cup: Pt;
@@ -41,9 +41,15 @@ type Plan = {
   chasms?: { r: [number, number, number, number]; bridge?: [number, number] }[];
   /** Spinners: [x, y, arm length (plan), ticks a turn, 1 anticlockwise / -1 clockwise]. */
   spinners?: [number, number, number, number, number][];
-  movers?: { a: Pt; b: Pt; hx: number; hy: number; period: number; skin?: "cart" | "boulder" | "weed" }[];
+  movers?: { a: Pt; b: Pt; hx: number; hy: number; period: number; skin?: "cart" | "boulder" | "weed" | "mower" | "snowball" | "snowman" }[];
+  /** Ice sheets: [x0, y0, x1, y1] (the ball slides across them). */
+  ice?: [number, number, number, number][];
+  /** Windmills: [x, y, heading of the way through (plan degrees, 90 = up the plan), half width in units, ticks a turn]. */
+  mills?: [number, number, number, number, number][];
   arches?: [number, number, number][];
   boxes?: Pt[];
+  /** Maze walls: straight wall segments [x0, y0, x1, y1] (solid blocks, 12 plan units thick). */
+  walls?: [number, number, number, number][];
   /** Solid blocks: [x, y, half length, half width, heading in plan degrees]. */
   blocks?: [number, number, number, number, number][];
 };
@@ -198,10 +204,10 @@ const PLANS: Plan[] = [
     sand: [[140, 290, 24]],
     boxes: [[460, 290]],
   },
-  // 9 Summit: off the summit through the gap in its kerb, round the middle step to the next gap, past the slider
-  // to the cup on the canyon floor
+  // 9 Summit: off the summit through the gap in its kerb, past the spinner and round under the summit to the next gap,
+  // then past the boulder to the cup on the canyon floor
   {
-    par: 3,
+    par: 4,
     tee: [250, 170],
     cup: [130, 306],
     tiers: [
@@ -210,12 +216,12 @@ const PLANS: Plan[] = [
       [2, 200, 110, 400, 232],
     ],
     drops: [
-      [400, 130, 400, 212],
-      [370, 282, 500, 282],
+      [200, 118, 200, 224],
+      [230, 282, 380, 282],
     ],
-    spinners: [[455, 170, 40, 300, 1]],
+    spinners: [[120, 120, 30, 280, 1]],
     // a boulder rolling up and down the floor beside the summit, across the way to the cup
-    movers: [{ a: [255, 287], b: [255, 325], hx: 0.55, hy: 0.55, period: 200, skin: "boulder" }],
+    movers: [{ a: [200, 287], b: [200, 325], hx: 0.55, hy: 0.55, period: 280, skin: "boulder" }],
     posts: [[150, 120], [120, 200]],
     sand: [[300, 255, 18]],
     boxes: [[300, 40]],
@@ -223,27 +229,31 @@ const PLANS: Plan[] = [
 ];
 
 /** Where each hole sits on the ring: its cell (column, row), how far it's turned (degrees, clockwise on the map) and its base height. */
-const RING: { c: number; r: number; turn: number; base: number }[] = [
+export type Ring = { c: number; r: number; turn: number; base: number }[];
+const RING: Ring = [
   { c: 0, r: 0, turn: 0, base: 1 },
   { c: 1, r: 0, turn: 0, base: 0 },
   { c: 2, r: 0, turn: 0, base: 0 },
-  { c: 2, r: 1, turn: 90, base: 0 },
-  { c: 2, r: 2, turn: 90, base: 0 },
+  { c: 2, r: 1, turn: 0, base: 0 },
+  { c: 2, r: 2, turn: 0, base: 0 },
   { c: 1, r: 2, turn: 180, base: 0 },
   { c: 0, r: 2, turn: 180, base: 0 },
   { c: 0, r: 1, turn: 0, base: 0.5 },
-  { c: 1, r: 1, turn: 90, base: 1.5 },
+  { c: 1, r: 1, turn: 0, base: 1.5 },
 ];
 /** Distance between ring cells (a plan is 36 × 20.4). */
 const CELL = 40;
+/** Canyon Mesas packs its holes close together (Shoaib, 14 Nov 2026): every hole lies the same way, a short gap apart. */
+const CANYON_CELL: [number, number] = [37.5, 21.5];
 
-function place(pl: Plan, i: number): HoleDef {
-  const rg = RING[i];
+/** A plan turned and placed on its ring cell (`prefix` + number is the hole's id). */
+export function place(pl: Plan, i: number, ring: Ring = RING, prefix = "c", cell: [number, number] = [CELL, CELL]): HoleDef {
+  const rg = ring[i];
   const a = (-rg.turn * Math.PI) / 180;
   const ca = Math.round(Math.cos(a) * 1e6) / 1e6;
   const sa = Math.round(Math.sin(a) * 1e6) / 1e6;
-  const cx = (rg.c - 1) * CELL;
-  const cy = (1 - rg.r) * CELL + 80;
+  const cx = (rg.c - 1) * cell[0];
+  const cy = (1 - rg.r) * cell[1] + 80;
   const r6 = (v: number) => Math.round(v * 1e4) / 1e4;
   const at = (px: number, py: number): P => {
     const lx = (px - 300) * K;
@@ -309,7 +319,7 @@ function place(pl: Plan, i: number): HoleDef {
   };
   const swap = rg.turn % 180 !== 0;
   const def: HoleDef = {
-    id: "c" + (i + 1),
+    id: prefix + (i + 1),
     par: pl.par,
     levels: true,
     tee: at(...pl.tee),
@@ -320,11 +330,20 @@ function place(pl: Plan, i: number): HoleDef {
     rocks: [...(pl.rocks ?? []), ...(pl.arches ?? []).flatMap(([x, y, span]): [number, number, number][] => [[x - span / 2, y, 0.55], [x + span / 2, y, 0.55]])].map(([x, y, r]) => ({ ...at(x, y), r })),
     sand: (pl.sand ?? []).map(([x, y, r]) => ({ ...at(x, y), r: r6(r * K) })),
     gravel: (pl.gravel ?? []).map(rect),
+    ice: (pl.ice ?? []).map(rect),
     pads: (pl.pads ?? []).map(([x, y, d]) => ({ ...at(x, y), r: 0.9, deg: deg(-d) })),
     jumps: (pl.jumps ?? []).map(([x, y, d, hx, hy]) => ({ ...at(x, y), deg: deg(-d), hx: r6(hx * K), hy: r6(hy * K) })),
     boxes: (pl.boxes ?? []).map(([x, y]) => at(x, y)),
+    mills: (pl.mills ?? []).map(([x, y, d, span, period]) => ({ ...at(x, y), deg: deg(-d), span, period })),
     spinners: (pl.spinners ?? []).map(([x, y, len, period, dir]) => ({ ...at(x, y), len: r6(len * K), period, arms: 2, dir })),
-    blocks: (pl.blocks ?? []).map(([x, y, hx, hy, d]) => ({ ...at(x, y), hx: r6(hx * K), hy: r6(hy * K), deg: deg(-d) })),
+    blocks: [
+      ...(pl.blocks ?? []),
+      // a wall is a block along its segment, reaching half its thickness past each end (so corners close)
+      ...(pl.walls ?? []).map(([x0, y0, x1, y1]): [number, number, number, number, number] => {
+        const L = Math.hypot(x1 - x0, y1 - y0);
+        return [(x0 + x1) / 2, (y0 + y1) / 2, L / 2 + 6, 6, (-Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI];
+      }),
+    ].map(([x, y, hx, hy, d]) => ({ ...at(x, y), hx: r6(hx * K), hy: r6(hy * K), deg: deg(-d) })),
     movers: (pl.movers ?? []).map((m) => ({ a: at(...m.a), b: at(...m.b), hx: swap ? m.hy : m.hx, hy: swap ? m.hx : m.hy, period: m.period, skin: m.skin })),
     // an arch stands on two rock pillars (solid, the ball bounces off them) and spans the gap between them
     arches: (pl.arches ?? []).map(([x, y, span]) => ({ ...at(x, y), span: r6(span * K), deg: deg(0), rise: 1.25 })),
@@ -348,4 +367,4 @@ function place(pl: Plan, i: number): HoleDef {
 
 /** The plan headings above are in plan degrees (0 = right, 90 = up the plan). */
 export const CANYON_PLANS = PLANS;
-export const CANYON_MESAS: Hole[] = PLANS.map((pl, i) => compile(place(pl, i)));
+export const CANYON_MESAS: Hole[] = PLANS.map((pl, i) => compile(place(pl, i, RING, "c", CANYON_CELL)));

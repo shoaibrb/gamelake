@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description:
     "Regras do mini golf (minigolfe) sem complicação: como tacar, o que é par, como marcar pontos, água, limite de tacadas, birdie, bogey e o hole in one.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-15",
   answer:
     "No mini golf você leva a bola do ponto de saída até o buraco com o menor número de tacadas possível. Cada buraco tem um **par**, o número de tacadas que um bom jogador precisa (normalmente 2 ou 3). Conte todas as tacadas, some **uma tacada de penalidade** se a bola cair na água e, depois de todos os buracos, **vence o menor total**.",
   sections: [
@@ -36,10 +36,10 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 3, shots: [{ angle: 90, power: 87 }] },
-          alt: "O buraco 3 do percurso Lago das Vitórias-régias visto de cima: dois greens redondos com bordas creme, ligados por uma ponte estreita de tábuas sobre a água azul, com uma caixa ? laranja na ponte. A saída fica embaixo e o buraco com bandeira vermelha em cima. Uma linha pontilhada verde-limão vai reta da bola na saída, atravessa a ponte e entra no buraco.",
+          diagram: { kind: "lakegolf", course: "garden", hole: 2, shots: [{ angle: 89, power: 78 }] },
+          alt: "Buraco 2 do Parque das Sebes, Portão do moinho, visto de cima: um gramado listrado dividido no meio por uma sebe com um portão de moinho vermelho no centro, canteiros cor-de-rosa dos dois lados do buraco e alguns batentes. O tee fica embaixo e o buraco com a bandeira vermelha em cima. Uma linha pontilhada verde-limão vai reta da bola no tee, pelo portão, até o buraco.",
           caption:
-            "Buraco 3, Ponte de tábuas: saída embaixo, buraco em cima. Uma tacada reta com a força certa atravessa a ponte (e a caixa ?) e é hole in one.",
+            "Buraco 2, Portão do moinho: tee embaixo, buraco em cima. Uma tacada reta com a força certa passa pelo portão enquanto ele está aberto: hole in one.",
         },
       ],
     },
@@ -70,7 +70,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "No GameLake, cada par foi definido por um programa que joga o buraco com a física real do jogo: o par é o menor número de tacadas usando tacadas que ainda funcionam quando a mira ou a força saem um pouco erradas, não um lance de sorte em mil. Os 9 primeiros buracos do Lago das Vitórias-régias são par 19, e os 18, par 42.",
+          text: "No GameLake cada par foi definido por um verificador que joga o buraco com a física real do jogo: o par é o menor número de tacadas usando tacadas que ainda funcionam quando a mira ou a força saem um pouco do ponto, não um tiro de um em mil. Os 9 buracos do Parque das Sebes são par 29.",
         },
       ],
     },
@@ -84,13 +84,9 @@ const article: TranslatedArticle = {
         {
           type: "table",
           head: ["Buraco", "1", "2", "3", "4", "5", "6", "7", "8", "9", "Total"],
-          rows: [
-            ["Par", "2", "2", "2", "3", "2", "2", "2", "2", "2", "19"],
-            ["Ana", "2", "3", "1", "3", "2", "2", "2", "2", "3", "20"],
-            ["Ben", "3", "2", "2", "4", "1", "3", "2", "2", "2", "21"],
-          ],
+          rows: [["Par", "3", "2", "4", "3", "3", "3", "4", "3", "4", "29"], ["Ana", "3", "2", "4", "3", "3", "2", "4", "3", "5", "29"], ["Ben", "4", "1", "4", "3", "4", "3", "5", "3", "4", "31"]],
           caption:
-            "Um cartão preenchido dos 9 primeiros buracos do Lago das Vitórias-régias. Ana vence com 20, um acima do par, mesmo com o hole in one do Ben no buraco 5.",
+            "Um cartão preenchido do Parque das Sebes. Ana vence com 29, no par, mesmo com Ben fazendo hole in one no buraco 2.",
         },
         {
           type: "p",
@@ -107,24 +103,17 @@ const article: TranslatedArticle = {
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "lakegolf",
-            hole: 9,
-            shots: [
-              { angle: 87, power: 88 },
-              { angle: 84, power: 80, tone: "bad" },
-            ],
-          },
-          alt: "O buraco 9 do Lago das Vitórias-régias visto de cima: um green largo com três lagoas redondas e uma caixa ? à esquerda. Duas linhas pontilhadas saem da saída. A verde-limão passa entre as lagoas até o buraco em cima. A laranja sai um pouco mais para a direita e termina na lagoa do meio, marcada com um anel laranja.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 3, shots: [{ angle: 0, power: 95 }, { angle: 3, power: 90, tone: "bad" }] },
+          alt: "Buraco 3 das Mesas do Cânion, Arcos gêmeos, visto de cima: um green largo com um grande buraco escuro no meio, uma ponte de tábuas por cima, buracos pequenos nos cantos e uma hélice na frente do buraco, à direita. Duas linhas pontilhadas saem do tee, à esquerda. A verde-limão segue pela ponte e para do outro lado. A laranja sai um pouco mais acima, escorrega da beira da ponte e termina no buraco, marcada com um anel laranja.",
           caption:
-            "Buraco 9, Lagoa. A tacada verde passa entre as lagoas e cai. Mirada um tiquinho mais para a direita, a laranja cai na água: é a tacada mais uma de penalidade, jogando de novo da saída.",
+            "Buraco 3, Arcos gêmeos. A tacada verde-limão fica na ponte de tábuas. Desviada uns graus, a laranja cai no buraco, que funciona como água: a tacada mais uma de penalidade, jogando de novo de onde você tacou.",
         },
         {
           type: "ul",
           items: [
             "**Água:** +1 tacada, jogue de novo de onde tacou.",
             "**Limite de tacadas:** a maioria dos campos tem um máximo por buraco, muitas vezes 6. No GameLake, o Hops pega a bola depois de 8 tacadas no Fácil, no Médio e no Diário, e depois de 6 no Difícil, e esse número vai para o buraco.",
-            "**Obstáculos em movimento:** se uma pá do moinho ou um tronco deslizante devolver a bola, não há penalidade. É só jogar de onde ela parar.",
+            "**Obstáculos que se movem:** se um moinho, uma hélice, um cortador de grama ou uma bola de neve tirar sua bola do lugar, não há penalidade. É só jogar de onde ela parar.",
           ],
         },
       ],
@@ -147,29 +136,29 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "O [Mini Golf](/pt/jogos/mini-golf/) do GameLake é um percurso em 3D chamado **Lago das Vitórias-régias**: 18 buracos em sequência sobre um lago, com greens, pontes de madeira e cais. Quando você acerta o buraco, o próximo está logo ali e a câmera desliza até ele. Cada buraco novo começa com uma vista do buraco inteiro, e depois a câmera desce até a sua bola. As regras são as mesmas: vence quem usar menos tacadas, água custa uma tacada e cada buraco tem um par.",
+          text: "O [Mini Golf](/pt/jogos/mini-golf/) do GameLake é em 3D e tem quatro percursos de 9 buracos: o **Parque das Sebes** (gramados e labirintos de sebes), a **Cidade Neon** (labirintos sobre uma cidade à noite), as **Mesas do Cânion** (buracos de quebra-cabeça em rocha vermelha que descem em degraus) e o **Pico Gelado** (morros nevados). Escolha um no botão Percursos abaixo do jogo. Quando a bola cai, a câmera segue para o próximo buraco; cada buraco começa com a vista completa e depois a câmera desce até a sua bola. As regras são as mesmas: ganha quem dá menos tacadas, buracos no chão e quedas custam uma tacada e cada buraco tem seu par.",
         },
         {
           type: "ul",
           items: [
             "**Tacar:** arraste para trás a partir da sua bola, como um estilingue. Quanto mais você puxa, mais forte a tacada; solte para tacar. No computador, as setas miram e escolhem a força, e Espaço dá a tacada.",
             "**Câmera:** arraste em qualquer outro lugar para girar a câmera e faça pinça (ou use a rodinha do mouse) para o zoom. 🔭 olha à frente, até o próximo buraco, e ⟲ traz a câmera de volta para a sua bola.",
-            "**Fácil** são os 9 primeiros buracos (do 1 ao 9), e ao terminar você pode continuar nos buracos 10–18. **Médio** são os 18 buracos. **Difícil** são os 18, e a bola é recolhida depois de 6 tacadas em vez de 8. No Fácil, pontinhos também mostram por onde a bola vai rolar e os buracos a puxam de mais longe. No Fácil e no Médio a cor da seta mostra a força (verde fraca, amarelo média, vermelho no máximo); no Difícil ela é branca, e os moinhos e troncos andam mais rápido.",
-            "**Diário:** seis buracos em sequência do percurso, os mesmos para todo mundo a cada dia, para comparar pontuações.",
-            "**Festa:** escolha Online e compartilhe o link para jogar o mesmo buraco com até 8 jogadores ao mesmo tempo, com tempo por buraco (o Hops ocupa os lugares vazios), ou Festa com o Hops para jogar o mesmo offline. As bolas batem umas nas outras e as caixas ? trazem sabotagens: Congelar, Rajada, Neblina e Troca.",
+            "**Fácil, Médio e Difícil** jogam os 9 buracos. No Fácil, pontos mostram por onde a bola vai rolar e os buracos a puxam de mais longe. No Fácil e no Médio a cor da seta mostra a força (verde fraca, amarela média, vermelha forte); no Difícil ela é branca, os moinhos e obstáculos móveis são mais rápidos e a bola é recolhida depois de 6 tacadas em vez de 8.",
+            "**Diário:** seis buracos do Parque das Sebes, iguais para todos a cada dia, para você comparar pontuações.",
+            "**Festa:** escolha Online e compartilhe o link para jogar o mesmo buraco com até 8 jogadores ao mesmo tempo em qualquer percurso, com tempo em cada buraco (o Hops ocupa os lugares vazios), ou Festa contra o Hops para jogar o mesmo offline. As bolas se batem e as caixas ? trazem sabotagens: Congelar, Rajada, Neblina, Troca, Lama e Buraco mini.",
             "**Me ensina:** o Hops planeja uma tacada com a física real, desenha a linha no campo e explica. Rodadas em que o Me ensina ajudou contam como treino.",
           ],
         },
         {
           type: "p",
-          text: "Os buracos trazem uma ideia de cada vez: primeiro pontes e curvas, depois batentes, morros, areia, um moinho, um tronco oco, lagoas, aceleradores que levam a bola rampa acima, dois moinhos fora de compasso, tábuas molhadas escorregadias e troncos que deslizam. Alguns buracos têm uma **caixa ?**: passe por ela para ganhar um item (sua bolsa leva três). A **Bola fantasma** atravessa batentes, moinhos e troncos por uma tacada, o **Buraco ímã** puxa a bola de mais longe, a **Bola grudenta** ignora as rampas e para mais cedo, e o **Mulligan** deixa você repetir a última tacada. Toque num item para ativá-lo na próxima tacada.",
+          text: "Cada percurso tem seus truques: labirintos de sebes, portões de moinho, cortadores de grama e canteiros no Parque das Sebes; pás girando, barras laser deslizantes, aceleradores e gosma lenta na Cidade Neon; quedas de um degrau, rampas de salto, buracos, vagonetes e pedras rolando nas Mesas do Cânion; ladeiras, gelo, montes de neve, bolas de neve rolando e bonecos de neve andando no Pico Gelado. Alguns buracos têm uma **caixa ?**: passe por ela para ganhar um item (sua bolsa guarda três). A **Bola fantasma** atravessa batentes, moinhos e obstáculos móveis por uma tacada, o **Buraco ímã** puxa a bola de mais longe, a **Bola grudenta** para antes e o **Mulligan** repete sua última tacada. Toque num item para ativá-lo na próxima tacada.",
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 8, shots: [{ angle: 104, power: 85 }] },
-          alt: "O buraco 8 do Lago das Vitórias-régias visto de cima: um green em forma de U com água no meio, a saída embaixo no braço esquerdo e o buraco embaixo no braço direito. Uma pista curta à esquerda termina na boca escura de um tronco oco. Uma linha pontilhada verde-limão vai da saída até o tronco, um arco pontilhado mostra a passagem por dentro, e a bola sai pela saída do tronco no braço direito, rolando até um anel verde logo acima do buraco.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 180, power: 82 }] },
+          alt: "Buraco 6 das Mesas do Cânion, Salto de mesa, visto de cima: um green cortado ao meio por um cânion fundo, com uma ponte de tábuas estreita em cima e uma rampa de salto no meio apontando para o outro lado. O tee fica à direita com um acelerador na frente, e o buraco à esquerda. Uma linha pontilhada verde-limão passa pelo acelerador e pela rampa, cruza o cânion pelo ar e rola até o buraco.",
           caption:
-            "Buraco 8, Túnel do tronco. Em vez de dar a volta toda no U, uma tacada com força máxima no tronco oco da esquerda faz a bola sair do outro lado, a um toquinho do buraco.",
+            "Buraco 6, Salto de mesa. Em vez da ponte estreita, uma tacada firme pelo acelerador e pela rampa voa sobre o cânion e cai no buraco.",
         },
         {
           type: "p",
@@ -185,7 +174,7 @@ const article: TranslatedArticle = {
     ],
     [
       "O que é par no mini golf?",
-      "Par é o número de tacadas que um bom jogador deveria precisar num buraco, normalmente 2 ou 3 no mini golf. Uma abaixo do par é um birdie, uma acima é um bogey. No Lago das Vitórias-régias do GameLake, os 9 primeiros buracos são par 19 e os 18, par 42.",
+      "Par é o número de tacadas que um bom jogador deve precisar num buraco, normalmente de 2 a 4 no minigolfe. Um abaixo do par é birdie e um acima é bogey. No Parque das Sebes do GameLake os 9 buracos são par 29.",
     ],
     [
       "Existe um número máximo de tacadas no mini golf?",
@@ -201,7 +190,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Quantos buracos tem um campo de mini golf?",
-      "A maioria tem 18 buracos, e os menores têm 9. O Lago das Vitórias-régias do GameLake tem 18: o Fácil joga os 9 primeiros, o Médio e o Difícil os 18, e o Diário são seis buracos em sequência.",
+      "A maioria dos percursos tem 18 buracos e os menores têm 9. O GameLake tem quatro percursos em 3D de 9 buracos (Parque das Sebes, Cidade Neon, Mesas do Cânion e Pico Gelado), e o Diário são seis buracos seguidos.",
     ],
   ],
   related: [

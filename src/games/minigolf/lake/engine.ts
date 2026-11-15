@@ -65,7 +65,7 @@ export type P = { x: number; y: number };
 /** A windmill across the fairway: `deg` is the way the fairway runs through it; the sails sweep the gap. */
 export type Mill = { x: number; y: number; deg: number; span: number; gap?: number; period: number; phase?: number };
 /** A log sliding to and fro between a and b (half sizes hx, hy, axis-aligned). */
-export type Mover = { a: P; b: P; hx: number; hy: number; period: number; phase?: number; skin?: "log" | "weed" | "cart" | "boulder" | "sled" | "snowball" };
+export type Mover = { a: P; b: P; hx: number; hy: number; period: number; phase?: number; skin?: "log" | "weed" | "cart" | "boulder" | "sled" | "snowball" | "mower" | "snowman" };
 /**
  * A hollow log: `a` is the open end of the way in (the log lies beyond it, heading `adeg`, so the opening faces
  * a ball rolling that way); roll into it and come out at `b`, the open end of the way out, heading `deg`.
@@ -619,6 +619,10 @@ export type BallState = B & {
   vz: number;
   /** Off a drop: the highest it may land (lower than where it left, so it never lands back on the edge it rolled off). */
   lip: number;
+  /** Times it has been nudged out of a spinner's or sliding bar's sweep instead of stopping there. */
+  clear: number;
+  /** Party sabotage Tiny Cup: the cup is small for this ball. */
+  small?: boolean;
 };
 
 /** How high a ball is above the ground under it (jump ramps and flights): for the picture. */
@@ -649,7 +653,7 @@ export function launch(sx: number, sy: number, shot: Shot, taken = false, h?: Ho
   const [dx, dy] = dirOf(shot.a);
   const sp0 = (VMAX * shot.p) / POW;
   const z = h?.levels ? topAt(h, sx, sy) : 0;
-  return { x: sx, y: sy, z: z > -Infinity ? z : 0, vx: dx * sp0, vy: dy * sp0, item: shot.item ?? null, taken, k: 0, still: 0, wasSand: false, tubeCool: 0, lastLip: -99, box: -1, events: [], air: 0, airT: 0, jumpCool: 0, fly: false, vz: 0, lip: Infinity };
+  return { x: sx, y: sy, z: z > -Infinity ? z : 0, vx: dx * sp0, vy: dy * sp0, item: shot.item ?? null, taken, k: 0, still: 0, wasSand: false, tubeCool: 0, lastLip: -99, box: -1, events: [], air: 0, airT: 0, jumpCool: 0, fly: false, vz: 0, lip: Infinity, clear: 0 };
 }
 
 /** One tick of a rolling ball at the hole's tick `tick`: "cup", "water" or "stop" when the roll ends there. */
@@ -657,7 +661,7 @@ export function stepBall(h: Hole, b: BallState, tick: number): "cup" | "water" |
   const ghost = b.item === "ghost";
   const sticky = b.item === "sticky";
   const magnet = b.item === "magnet";
-  const ck = h.cupK ?? 1;
+  const ck = (h.cupK ?? 1) * (b.small ? 0.55 : 1);
   const capR = magnet ? CUP_R * 1.9 : CUP_R * ck;
   const capV = magnet ? CAPTURE * 1.5 : CAPTURE * (1 + (ck - 1) * 0.6);
   const events = b.events;
@@ -832,11 +836,50 @@ export function stepBall(h: Hole, b: BallState, tick: number): "cup" | "water" |
     const s2 = h.segs[h.lz ? supportAt(h, b.x, b.y, b.z).i : nearest(h, b.x, b.y).i];
     const onSlope = !sticky && s2.ha !== s2.hb;
     if (++b.still >= (onSlope ? 90 : 30)) {
+      // never come to rest where a spinner's bar or a sliding bar sweeps (it would pass through a resting
+      // ball): roll gently out of its way first
+      const out = b.clear < 6 ? sweepOut(h, b) : null;
+      if (out) {
+        b.clear++;
+        b.still = 0;
+        b.vx = out[0] * 1.6;
+        b.vy = out[1] * 1.6;
+        return null;
+      }
       b.vx = 0;
       b.vy = 0;
       return "stop";
     }
   } else b.still = 0;
+  return null;
+}
+
+/** If the ball sits where a spinner's bar or a sliding bar sweeps: the way out of it (unit vector), else null. */
+function sweepOut(h: Hole, b: BallState): [number, number] | null {
+  const sp = h.spinners ?? [];
+  for (let i = 0; i < sp.length; i++) {
+    const s = sp[i];
+    if (!reach(h, b, h.lz?.spinners[i])) continue;
+    const dx = b.x - s.x;
+    const dy = b.y - s.y;
+    const d = Math.sqrt(dx * dx + dy * dy);
+    if (d >= s.len + SPIN_HW + BALL_R + 0.05) continue;
+    return d > 1e-6 ? [dx / d, dy / d] : [1, 0];
+  }
+  const mv = h.movers ?? [];
+  for (let i = 0; i < mv.length; i++) {
+    const m = mv[i];
+    if (!reach(h, b, h.lz?.movers[i])) continue;
+    const x0 = Math.min(m.a.x, m.b.x) - m.hx - BALL_R - 0.05;
+    const x1 = Math.max(m.a.x, m.b.x) + m.hx + BALL_R + 0.05;
+    const y0 = Math.min(m.a.y, m.b.y) - m.hy - BALL_R - 0.05;
+    const y1 = Math.max(m.a.y, m.b.y) + m.hy + BALL_R + 0.05;
+    if (b.x <= x0 || b.x >= x1 || b.y <= y0 || b.y >= y1) continue;
+    // out sideways from the run, toward the nearer side
+    const alongX = Math.abs(m.b.x - m.a.x) >= Math.abs(m.b.y - m.a.y);
+    if (alongX) return [0, b.y - (y0 + y1) / 2 >= 0 ? 1 : -1];
+    return [b.x - (x0 + x1) / 2 >= 0 ? 1 : -1, 0];
+  }
   return null;
 }
 

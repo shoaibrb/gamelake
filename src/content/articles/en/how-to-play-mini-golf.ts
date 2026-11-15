@@ -8,7 +8,7 @@ const article: Article = {
   description:
     "Mini golf rules in plain words: how to putt, what par means, how to keep score, water penalties, the stroke limit, birdies, bogeys and the hole in one.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-15",
   answer:
     "In mini golf you putt a ball from the tee into the cup in as few strokes as possible. Every hole has a **par**, the number of strokes a good player needs (usually 2 or 3). Count every putt, add **one penalty stroke** if the ball goes in the water, and after all the holes the **lowest total wins**.",
   sections: [
@@ -35,10 +35,10 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 3, shots: [{ angle: 90, power: 87 }] },
-          alt: "Hole 3 of the Lily Lake course seen from above: two round greens with cream rails, joined by a narrow wooden plank bridge over blue water, with an orange ? box on the bridge. The tee is at the bottom and the cup with a red flag at the top. A lime dotted line runs straight from the ball on the tee, over the bridge and into the cup.",
+          diagram: { kind: "lakegolf", course: "garden", hole: 2, shots: [{ angle: 89, power: 78 }] },
+          alt: "Hole 2 of Hedgerow Park, Windmill Gate, from above: a striped lawn split across the middle by a hedge wall with a red windmill gate in its centre, pink flower beds either side of the cup and a few bumpers. The tee is at the bottom and the cup with a red flag at the top. A lime dotted line runs straight from the ball on the tee, through the gate and into the cup.",
           caption:
-            "Hole 3, Plank Bridge: tee at the bottom, cup at the top. A straight putt with the right power rolls over the bridge (and through the ? box) for a hole in one.",
+            "Hole 2, Windmill Gate: tee at the bottom, cup at the top. A straight putt with the right power rolls through the gate while it's open, for a hole in one.",
         },
       ],
     },
@@ -69,7 +69,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "On GameLake every par was set by a checker that plays the hole with the real game physics: par is the fewest strokes using putts that still work when your aim or power is a little off, not a one-in-a-thousand trick shot. The front nine of the Lily Lake course is par 19, all 18 holes par 42.",
+          text: "On GameLake every par was set by a checker that plays the hole with the real game physics: par is the fewest strokes using putts that still work when your aim or power is a little off, not a one-in-a-thousand trick shot. Hedgerow Park's 9 holes are par 29.",
         },
       ],
     },
@@ -83,13 +83,9 @@ const article: Article = {
         {
           type: "table",
           head: ["Hole", "1", "2", "3", "4", "5", "6", "7", "8", "9", "Total"],
-          rows: [
-            ["Par", "2", "2", "2", "3", "2", "2", "2", "2", "2", "19"],
-            ["Ana", "2", "3", "1", "3", "2", "2", "2", "2", "3", "20"],
-            ["Ben", "3", "2", "2", "4", "1", "3", "2", "2", "2", "21"],
-          ],
+          rows: [["Par", "3", "2", "4", "3", "3", "3", "4", "3", "4", "29"], ["Ana", "3", "2", "4", "3", "3", "2", "4", "3", "5", "29"], ["Ben", "4", "1", "4", "3", "4", "3", "5", "3", "4", "31"]],
           caption:
-            "A filled-in card for the front nine of Lily Lake. Ana wins with 20, one over par, even though Ben made a hole in one on hole 5.",
+            "A filled-in card for Hedgerow Park. Ana wins with 29, level with par, even though Ben made a hole in one on hole 2.",
         },
         {
           type: "p",
@@ -106,24 +102,17 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "lakegolf",
-            hole: 9,
-            shots: [
-              { angle: 87, power: 88 },
-              { angle: 84, power: 80, tone: "bad" },
-            ],
-          },
-          alt: "Hole 9 of Lily Lake from above: a wide green with three round ponds on it and a ? box on the left. Two dotted lines leave the tee. The lime one threads between the ponds up to the cup at the top. The orange one starts a little more to the right and ends in the middle pond, marked with an orange ring.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 3, shots: [{ angle: 0, power: 95 }, { angle: 3, power: 90, tone: "bad" }] },
+          alt: "Hole 3 of Canyon Mesas, Twin Arches, from above: a wide green with a big dark pothole across the middle, a wooden plank bridge over it, small potholes in the corners and a spinner in front of the cup on the right. Two dotted lines leave the tee on the left. The lime one runs along the bridge and stops on the far side. The orange one starts a touch higher, slips off the edge of the bridge and ends in the pothole, marked with an orange ring.",
           caption:
-            "Hole 9, Lily Pond. The lime putt slips between the ponds and drops. Aimed a touch further right, the orange one rolls into a pond: that's the putt plus a penalty stroke, played again from the tee.",
+            "Hole 3, Twin Arches. The lime putt stays on the plank bridge. Aimed a few degrees off, the orange one drops into the pothole, which works like water: the putt plus a penalty stroke, played again from where you putted.",
         },
         {
           type: "ul",
           items: [
             "**Water:** +1 stroke, play again from where you putted.",
             "**Stroke limit:** most courses stop you at a maximum per hole, often 6. On GameLake, Hops picks the ball up after 8 strokes on Easy, Medium and the Daily, and after 6 on Hard, and you score that number for the hole.",
-            "**Moving obstacles:** if a windmill sail or a sliding log knocks your ball back, there's no penalty. You just play it from wherever it stops.",
+            "**Moving obstacles:** if a windmill, a spinner, a mower or a rolling snowball knocks your ball away, there's no penalty. You just play it from wherever it stops.",
           ],
         },
       ],
@@ -146,29 +135,29 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "GameLake's [Mini Golf](/games/mini-golf-game/) is a 3D course called **Lily Lake**: 18 holes laid out one after another across a lake, on greens, wooden bridges and docks. When you sink a putt, the next hole is right there and the camera glides on to it. Each new hole opens with a view of the whole hole, then the camera drops down to your ball. The rules are the same: fewest strokes wins, water costs a stroke, and every hole has a par.",
+          text: "GameLake's [Mini Golf](/games/mini-golf-game/) is 3D and has four courses of 9 holes: **Hedgerow Park** (garden lawns and hedge mazes), **Neon City** (mazes over a city at night), **Canyon Mesas** (red-rock puzzle holes that step down) and **Frost Peak** (snowy hills). Pick one with the Courses button under the game. When you sink a putt, the camera glides on to the next hole; each hole opens with a view of the whole hole, then the camera drops down to your ball. The rules are the same: fewest strokes wins, potholes and falls cost a stroke, and every hole has a par.",
         },
         {
           type: "ul",
           items: [
             "**Putting:** drag back from your ball, like a slingshot. The further you pull, the harder the putt; let go to putt. On a computer, the arrow keys aim and set the power, and Space putts.",
             "**Camera:** drag anywhere else to turn the camera, and pinch (or use the mouse wheel) to zoom. 🔭 looks ahead up the course to the next hole, and ⟲ brings the camera back to your ball.",
-            "**Easy** is the front nine (holes 1–9), and when you finish you can keep going to holes 10–18. **Medium** is all 18 holes. **Hard** is all 18, and the ball is picked up after 6 strokes instead of 8. On Easy, dots also show where the ball will roll and the cups pull it in from further away. On Easy and Medium the arrow's colour shows the power (green soft, yellow medium, red full); on Hard it's plain white, and the windmills and logs move faster.",
-            "**Daily:** six holes in a row from the course, the same for everyone each day, so you can compare scores.",
-            "**Party:** choose Online and share the link to putt the same hole as up to 8 players at once, with a timer on each hole (Hops fills empty seats), or Party vs Hops to play the same game offline. Balls knock each other about, and ? boxes add sabotage: Freeze, Gust, Fog and Swap.",
+            "**Easy, Medium and Hard** all play the 9 holes. On Easy, dots show where the ball will roll and the cups pull it in from further away. On Easy and Medium the arrow's colour shows the power (green soft, yellow medium, red full); on Hard it's plain white, the windmills and moving obstacles are faster, and the ball is picked up after 6 strokes instead of 8.",
+            "**Daily:** six holes from Hedgerow Park, the same for everyone each day, so you can compare scores.",
+            "**Party:** choose Online and share the link to putt the same hole as up to 8 players at once on any course, with a timer on each hole (Hops fills empty seats), or Party vs Hops to play the same game offline. Balls knock each other about, and ? boxes add sabotage: Freeze, Gust, Fog, Swap, Mud and Tiny Cup.",
             "**Teach me:** Hops plans a putt with the real physics, draws the line on the course and explains it. Rounds where Teach me helped count as practice.",
           ],
         },
         {
           type: "p",
-          text: "The holes bring in one idea at a time: bridges and bends first, then bumpers, hills, sand, a windmill, a hollow log, ponds, speed pads that push the ball uphill, two windmills out of step, slick wet planks and sliding logs. Some holes have a **? box**: roll through it to win an item (your bag holds three). A **Ghost ball** passes through bumpers, windmills and logs for one putt, the **Magnet cup** pulls the ball in from further away, a **Sticky ball** ignores slopes and stops sooner, and a **Mulligan** lets you take your last putt again. Tap an item to switch it on for your next putt.",
+          text: "Each course has its own tricks: hedge mazes, windmill gates, mowers and flower beds in Hedgerow Park; spinning bars, sliding laser bars, speed pads and slow goo in Neon City; drops off a step, jump ramps, potholes, mine carts and rolling boulders in Canyon Mesas; slopes, ice, snowdrifts, rolling snowballs and walking snowmen on Frost Peak. Some holes have a **? box**: roll through it to win an item (your bag holds three). A **Ghost ball** passes through bumpers, windmills and moving obstacles for one putt, the **Magnet cup** pulls the ball in from further away, a **Sticky ball** stops sooner, and a **Mulligan** lets you take your last putt again. Tap an item to switch it on for your next putt.",
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 8, shots: [{ angle: 104, power: 85 }] },
-          alt: "Hole 8 of Lily Lake from above: a U-shaped green with water in the middle, the tee at the bottom of the left arm and the cup at the bottom of the right arm. A short side lane on the left ends in the dark mouth of a hollow log. A lime dotted line goes from the tee up into the log, a dotted arc shows it travelling through, and it comes out of the exit log on the right arm, rolling down to a lime ring just above the cup.",
+          diagram: { kind: "lakegolf", course: "canyon", hole: 6, shots: [{ angle: 180, power: 82 }] },
+          alt: "Hole 6 of Canyon Mesas, Mesa Hop, from above: a green cut in two by a deep canyon, with a narrow plank bridge at the top and a jump ramp in the middle pointing across it. The tee is on the right with a speed pad in front of it, the cup on the left. A lime dotted line runs over the pad and the ramp, crosses the canyon in the air and rolls on into the cup.",
           caption:
-            "Hole 8, Log Tunnel. Instead of the long way round the U, a full-power putt into the hollow log on the left pops the ball out on the far side, a short tap from the cup.",
+            "Hole 6, Mesa Hop. Instead of the narrow bridge, a firm putt over the speed pad and the jump ramp flies the canyon and rolls into the cup.",
         },
         {
           type: "p",
@@ -184,7 +173,7 @@ const article: Article = {
     ],
     [
       "What is par in mini golf?",
-      "Par is the number of strokes a good player should need for a hole, usually 2 or 3 in mini golf. Scoring one under par is a birdie, one over is a bogey. On GameLake's Lily Lake course the front nine is par 19 and all 18 holes are par 42.",
+      "Par is the number of strokes a good player should need for a hole, usually 2 to 4 in mini golf. Scoring one under par is a birdie, one over is a bogey. On GameLake's Hedgerow Park course the 9 holes are par 29.",
     ],
     [
       "Is there a maximum number of strokes in mini golf?",
@@ -200,7 +189,7 @@ const article: Article = {
     ],
     [
       "How many holes does a mini golf course have?",
-      "Most courses have 18 holes, and smaller ones have 9. GameLake's Lily Lake has 18: Easy plays the front nine, Medium and Hard play all 18, and the Daily is six holes in a row.",
+      "Most courses have 18 holes, and smaller ones have 9. GameLake has four 3D courses of 9 holes each (Hedgerow Park, Neon City, Canyon Mesas and Frost Peak), and the Daily is six holes in a row.",
     ],
   ],
   related: [

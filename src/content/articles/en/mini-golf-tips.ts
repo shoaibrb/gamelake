@@ -6,11 +6,11 @@ const article: Article = {
   title: "Mini Golf Tips: How to Get Better and Win",
   seoTitle: "Mini Golf Tips: How to Get Better and Win | GameLake",
   description:
-    "Mini golf tips that lower your score: control your speed, bank off the rails, read slopes, time windmills and logs, use items well, play safe near water.",
+    "Mini golf tips that lower your score: control speed, bank off rails, read slopes, time windmills and moving obstacles, use items well, avoid potholes.",
   published: "2026-11-01",
-  updated: "2026-11-09",
+  updated: "2026-11-15",
   answer:
-    "To get better at mini golf, control your **speed** before anything else: a ball that rolls up gently drops in, a fast one catches the lip and runs past. Use the **rails** for bank shots (the ball leaves a rail at about the same angle it hits it), read **slopes** before you putt, **time** windmills and sliding logs, and play **safe** away from water. Two putts beat a splash every time.",
+    "To get better at mini golf, control your **speed** before anything else: a ball that rolls up gently drops in, a fast one catches the lip and runs past. Use the **rails** for bank shots (the ball leaves a rail at about the same angle it hits it), read **slopes** before you putt, **time** windmills and moving obstacles, and play **safe** away from potholes and open edges. Two putts beat a penalty every time.",
   sections: [
     {
       heading: "1. Speed first, then aim",
@@ -23,13 +23,13 @@ const article: Article = {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 82 }] },
-              alt: "Hole 1 of Lily Lake from above: a straight green lane with cream rails over blue water, the tee at the bottom and the cup with a red flag near the top. A lime dotted line runs from the tee straight up into the cup.",
+              diagram: { kind: "lakegolf", course: "garden", hole: 2, shots: [{ angle: 89, power: 78 }] },
+              alt: "Hole 2 of Hedgerow Park, Windmill Gate, from above: a striped lawn with a hedge wall across the middle and a windmill gate in it, the tee at the bottom and the cup with a red flag at the top. A lime dotted line runs from the tee straight through the gate into the cup.",
               caption: "Rolling up gently: the ball drops in.",
             },
             {
-              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 96, tone: "bad" }] },
-              alt: "The same hole. An orange dotted line runs straight up over the cup and stops beyond it near the top rail, where an orange ring marks the ball.",
+              diagram: { kind: "lakegolf", course: "garden", hole: 2, shots: [{ angle: 90, power: 95, tone: "bad" }] },
+              alt: "The same hole. An orange dotted line runs straight up through the gate, over the cup and stops just beyond it, where an orange ring marks the ball.",
               caption: "A little harder on the same line: it catches the lip and runs on past.",
             },
           ],
@@ -49,10 +49,10 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: { kind: "lakegolf", hole: 15, shots: [{ angle: 80, power: 77 }] },
-          alt: "Hole 15 of Lily Lake from above: a narrow lane from the tee opens into a round, flower-shaped green, with chevrons showing slopes running down into a dip where the cup sits, and a sand patch on the far petal. A lime dotted line leaves the tee to the right, glances off the right rail just before the lane widens, and curves back into the cup.",
+          diagram: { kind: "lakegolf", course: "garden", hole: 4, shots: [{ angle: 7.375, power: 64.9 }] },
+          alt: "Hole 4 of Hedgerow Park, Mower Lane, from above: a lawn crossed by two hedge walls, each with a gap in the middle, with mowers driving up and down. A lime dotted line leaves the tee on the left, banks off the bottom and top edges of the lawn in a zigzag past the mowers and ends in the cup on the right.",
           caption:
-            "Hole 15, The Valley: aim up the right side. The ball glances off the right rail just before the lane opens out, and the slope into the dip carries it into the cup.",
+            "Hole 4, Mower Lane: rather than threading the mowers head-on, this putt banks off the edges of the lawn in a zigzag and drops into the cup.",
         },
         {
           type: "tip",
@@ -65,30 +65,23 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Hills pull the ball downhill the whole time it's on them, and on Lily Lake a ball never rests on a slope: if it stops halfway up, it rolls back. Putting uphill needs more power than you'd think, putting downhill far less. A hill takes speed going up and gives it back coming down, so judge the power for the whole trip, not just the first climb.",
+          text: "Hills pull the ball downhill the whole time it's on them, and a ball never rests on a slope: if it stops halfway up, it rolls back. Putting uphill needs more power than you'd think, putting downhill far less. A hill takes speed going up and gives it back coming down, so judge the power for the whole trip, not just the first climb. Frost Peak is full of hills.",
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "lakegolf",
-            hole: 5,
-            shots: [
-              { angle: 90, power: 82 },
-              { angle: 90, power: 60, tone: "bad" },
-            ],
-          },
-          alt: "Hole 5 of Lily Lake from above: a straight lane with a hump in the middle, shown by chevrons pointing uphill on both sides of it. A lime dotted line runs from the tee over the hump into the cup at the top. An orange dotted line on the same line ends with a ring at the bottom of the hump, just before the first slope.",
+          diagram: { kind: "lakegolf", course: "frost", hole: 5, shots: [{ angle: 5, power: 100 }, { angle: 5, power: 90, tone: "bad" }] },
+          alt: "Hole 5 of Frost Peak, Igloo Hill, from above: a snowy lower field with bumpers, a long slope up to a plateau with an igloo ring round the cup, its door facing the tee, and a snowball rolling across the plateau. A lime dotted line climbs the slope and stops on the plateau in front of the igloo. An orange dotted line on the same line stalls on the slope and rolls back, ending in an orange ring.",
           caption:
-            "Hole 5, Little Hill. The lime putt has enough speed to get over the hump and drop. The orange one is too soft: it climbs, stalls and rolls all the way back down.",
+            "Hole 5, Igloo Hill. The lime putt has enough speed to get up the slope. The orange one is a little too soft: it climbs, stalls and rolls back down.",
         },
         {
           type: "p",
-          text: "Speed pads (the orange pads with arrows) push the ball the way the arrows point, and on hole 10 they carry it up to a raised green. The wet planks on hole 14, Slick Dock, hardly slow the ball at all: putt much softer than it looks. And sand stops a ball very quickly, so look for a line around it.",
+          text: "Speed pads (the orange pads with arrows) push the ball the way the arrows point. Ice on Frost Peak hardly slows the ball at all, so putt much softer than it looks. Sand, flower beds, snowdrifts and Neon City's purple goo stop a ball very quickly, so look for a line around them.",
         },
       ],
     },
     {
-      heading: "4. Time windmills and sliding logs",
+      heading: "4. Time windmills, spinners and moving obstacles",
       blocks: [
         {
           type: "p",
@@ -98,29 +91,29 @@ const article: Article = {
           type: "diagrams",
           items: [
             {
-              diagram: { kind: "lakegolf", hole: 7, tick: 126, shots: [{ angle: 90, power: 92, tick: 0 }] },
-              alt: "Hole 7 of Lily Lake from above: a straight lane with a red windmill body across the middle and an open gap in its centre. A lime dotted line runs from the tee straight through the gap and into the cup.",
+              diagram: { kind: "lakegolf", course: "garden", hole: 2, tick: 90, shots: [{ angle: 89, power: 78, tick: 0 }] },
+              alt: "Hole 2 of Hedgerow Park from above: a hedge wall across the middle with a windmill gate in its centre, open. A lime dotted line runs from the tee straight through the gate and into the cup.",
               caption: "Timed right: the sails are up when the ball reaches the gap, and it rolls on into the cup.",
             },
             {
-              diagram: { kind: "lakegolf", hole: 7, tick: 277, shots: [{ angle: 90, power: 92, tick: 150, tone: "bad" }] },
-              alt: "The same windmill, now with a white sail lying across the gap. An orange dotted line runs from the tee up to the sail and back down the lane, ending in an orange ring about a third of the way up.",
-              caption: "The same putt struck just over a second later: a sail is down when it arrives and knocks it back.",
+              diagram: { kind: "lakegolf", course: "garden", hole: 2, tick: 293, shots: [{ angle: 89, power: 78, tick: 200, tone: "bad" }] },
+              alt: "The same windmill gate, now closed. An orange dotted line runs from the tee up to the gate and back down the lawn, ending in an orange ring a little above the tee.",
+              caption: "The same putt struck a moment later: the sails are down when it arrives and knock it back.",
             },
           ],
         },
         {
           type: "p",
-          text: "Hole 13, Twin Mills, has two windmills that turn out of step, so get through the first one cleanly and then time the second from wherever the ball stops. On hole 16, Rolling Logs, two logs slide across the lane: watch one go across and back, then putt so the ball passes the spot just after the log has moved away. A knock-back costs no penalty, only the stroke.",
+          text: "Spinners turn at a steady speed, and mowers, mine carts, laser bars, snowballs and snowmen go to and fro on a fixed track: watch one go across and back, then putt so the ball passes the spot just after it has moved away. A knock costs no penalty, only the stroke.",
         },
       ],
     },
     {
-      heading: "5. Play safe near water",
+      heading: "5. Play safe near potholes and edges",
       blocks: [
         {
           type: "p",
-          text: "A pond costs you the putt and a penalty stroke, and you play again from the same spot. When the line to the cup runs close to a pond, it's usually better to putt to the safe side of the green and take two than to gamble on one. Narrow bridges are about aim, so take a moment to line the pull up straight before you let go.",
+          text: "A pothole costs you the putt and a penalty stroke, and you play again from the same spot; so does a ball that flies off the course. When the line to the cup runs close to a pothole or an open edge, it's usually better to putt to the safe side and take two than to gamble on one. Narrow bridges are about aim, so take a moment to line the pull up straight before you let go. Gaps in a step's kerb are different: rolling down one to the level below costs nothing and is often the shortcut.",
         },
       ],
     },
@@ -134,10 +127,10 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "**Ghost ball:** passes through bumpers, windmills and logs for one putt. Save it for Twin Mills, Rolling Logs or the windmill on the last hole, where it takes the timing out completely.",
+            "**Ghost ball:** passes through bumpers, windmills and moving obstacles for one putt. Save it for Windmill Gate, Mower Lane or a hole full of snowballs, where it takes the timing out completely.",
             "**Magnet cup:** the cup pulls the ball in from further away. Best on long putts you'd otherwise only lag close.",
-            "**Sticky ball:** slopes don't move it and it stops sooner. Use it on The Valley or The Long Way, where a ball that runs too far rolls back down.",
-            "**Mulligan:** take your last putt again. Keep it for the putt that went in the water or ran way past.",
+            "**Sticky ball:** it stops sooner. Use it on Frost Peak's ice or a downhill putt, where a ball that runs too far slides past or rolls away.",
+            "**Mulligan:** take your last putt again. Keep it for the putt that dropped into a pothole or ran way past.",
           ],
         },
       ],
@@ -147,7 +140,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Every hole opens with a view of the whole hole: use those seconds to spot the ponds, slopes and the best line. Then drag anywhere away from your ball to turn the camera, and pinch or scroll to zoom in on a tight gap. Press 🔭 to look ahead up the course and ⟲ to come back to your ball. Seeing a bend from the side often shows you a bank you'd miss from behind the ball.",
+          text: "Every hole opens with a view of the whole hole: use those seconds to spot the potholes, the gaps in the kerbs, the slopes and the best line. Then drag anywhere away from your ball to turn the camera, and pinch or scroll to zoom in on a tight gap. Press 🔭 to look ahead up the course and ⟲ to come back to your ball. Seeing a bend from the side often shows you a bank you'd miss from behind the ball.",
         },
       ],
     },
@@ -157,10 +150,10 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "**Pick your holes.** Aces are realistic on short straight holes like First Putt, Plank Bridge and Little Hill. On holes with ponds or windmills, play for par.",
+            "**Pick your holes.** Aces are realistic on holes with a clear line, like Windmill Gate while its gate is open or Mesa Hop over the jump. On holes full of moving obstacles, play for par.",
             "**Find the line first,** then judge the power. Imagine the ball stopping a little past the cup.",
-            "**Use the rails.** A single bank off a rail can turn a two into a one, as on The Valley.",
-            "**Repeat what worked.** Lily Lake is the same every time you play it, so remember the putt that went in last time.",
+            "**Use the rails.** A bank off a rail or a hedge can turn a two into a one, as on Mower Lane.",
+            "**Repeat what worked.** Every course is the same each time you play it, so remember the putt that went in last time (and when you struck it).",
           ],
         },
       ],
@@ -174,7 +167,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Start on Easy, the front nine, then move up to Medium and Hard, and try the Daily to compare your score with everyone else's. New to the game? Start with [how to play mini golf](/guides/how-to-play-mini-golf/).",
+          text: "Start on Easy, then move up to Medium and Hard, try all four courses, and play the Daily to compare your score with everyone else's. New to the game? Start with [how to play mini golf](/guides/how-to-play-mini-golf/).",
         },
       ],
     },
@@ -198,7 +191,7 @@ const article: Article = {
     ],
     [
       "Should you hit the ball hard in mini golf?",
-      "Usually not. Firm putts are useful uphill, out of sand or for long banks, but a ball that's too fast runs past the cup and can roll into water.",
+      "Usually not. Firm putts are useful uphill, out of sand or for long banks, but a ball that's too fast runs past the cup and can drop into a pothole or fly off an edge.",
     ],
   ],
   related: ["how-to-play-mini-golf", "bubble-shooter-tips", "how-to-win-2048"],
