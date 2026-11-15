@@ -1,4 +1,7 @@
 import type { TranslatedArticle } from "../types";
+import t_christmas_party_games from "./christmas-party-games";
+import t_christmas_riddles_with_answers from "./christmas-riddles-with-answers";
+import t_christmas_trivia_questions from "./christmas-trivia-questions";
 import t_mini_golf_obstacles from "./mini-golf-obstacles";
 import t_makao_rules from "./makao-rules";
 import t_how_to_drift from "./how-to-drift";
@@ -147,6 +150,9 @@ import t_hs_howto from "./how-to-play-guess-the-drawing";
 import t_virtual_date_ideas from "./virtual-date-ideas";
 
 export const translations: TranslatedArticle[] = [
+  t_christmas_party_games,
+  t_christmas_riddles_with_answers,
+  t_christmas_trivia_questions,
   t_how_to_play_solitaire,
   t_how_to_set_up_solitaire,
   t_how_to_win_solitaire,
