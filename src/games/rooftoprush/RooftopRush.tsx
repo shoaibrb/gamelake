@@ -337,7 +337,7 @@ export default function RooftopRush() {
       // frame counter (?fps=1): frames per second and the worst frame in the last second
       if (fpsEl.current) {
         fpsN++; fpsWorst = Math.max(fpsWorst, dt * 1000);
-        if (now - fpsAt > 1000) { fpsEl.current.textContent = `${Math.round((fpsN * 1000) / (now - fpsAt))} fps · worst ${Math.round(fpsWorst)} ms · ${w.pixelRatio().toFixed(2)}×`; fpsN = 0; fpsWorst = 0; fpsAt = now; }
+        if (now - fpsAt > 1000) { fpsEl.current.textContent = `${Math.round((fpsN * 1000) / (now - fpsAt))} fps · worst ${Math.round(fpsWorst)} ms · ${w.pixelRatio().toFixed(2)}×${w.lite ? " · lite" : ""}`; fpsN = 0; fpsWorst = 0; fpsAt = now; }
       }
       if (now - hudAt > 120) {
         hudAt = now;
