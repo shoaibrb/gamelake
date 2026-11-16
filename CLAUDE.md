@@ -324,6 +324,16 @@ same phone, 3 rounds × 4 questions, the subject picks in secret, the partner gu
 Names follow Ahrefs (16 Nov): cootie catcher, comecocos, cocotte en papier, Himmel und Hölle Spiel, inferno e paradiso, sevgiliye
 sorulacak sorular, quiz di coppia, quiz dla par, jogo de perguntas para casal; old fortune/21Q slugs 301 in `_redirects`.
 
+## Valentine's Day page and occasion clocks (16 Nov 2026)
+`/valentines-day-games/` (`valentine.ts`, `ValentineView.tsx`, `ValentineLive.tsx`, `valentine.module.css`, Shoaib approved the mockup): paper-heart
+garland, falling hearts/petals, bokeh, pink moon, glossy title, heart-balloon bouquet of the games, candy-heart clock, "14 days of love" box
+of chocolates (`CHOCOLATES`: question/dare/date idea, 14 days ending on the day; open one a day then, all open the rest of the year),
+love-letter cards (new) and more games for two. Up all year; the Valentine's occasion links here. Badge is counted (`countLine`): never
+"for two" (Shoaib: couples are two people). pt follows Brazil's 12 June.
+Every occasion page has the live clock `OccasionClock` (`src/lib/occasionClock.ts`: targets, names with the year "Christmas {y}",
+units in 10 locales): d/h/m/s ticking, greeting on the day, then next year's date by itself. Christmas counts to 25 Dec, then New Year
+from 26 Dec (Turkey: New Year only); New Year page to 1 Jan (greeting to 7 Jan); Valentine's to 14 Feb. Each page brings its own classes.
+
 ## Hopsketch (Guess the Drawing, Nov 2026)
 `src/games/hopsketch/`: 2–8 players take turns drawing a word while the others guess. `engine.ts` is shared with the
 clockless table plugin (`tables/src/plugins/hopsketch.ts`, `hz: 0`; its `flushAt` returns the next timer, word pick, hints

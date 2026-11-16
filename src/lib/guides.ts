@@ -10,6 +10,7 @@
 import { articles } from "@/content/articles";
 import { couplesPath } from "./couples";
 import { christmasPath } from "./christmas";
+import { valentinePath } from "./valentine";
 import { newYearPath } from "./newyear";
 import { dailyHubPath } from "./dailyRoute";
 import { CATEGORIES, categoryPath } from "./categories";
@@ -197,7 +198,7 @@ export function internalPathExists(path: string): boolean {
     if (byLocale[l].some((a) => clean === localizedArticlePath(a))) return true;
     if (CATEGORIES.some((c) => clean === categoryPath(l, c))) return true;
     if (clean === couplesPath(l)) return true;
-    if (clean === christmasPath(l) || clean === newYearPath(l)) return true;
+    if (clean === christmasPath(l) || clean === newYearPath(l) || clean === valentinePath(l)) return true;
     if (clean === dailyHubPath(l)) return true;
     if (["about/", "privacy/", "terms/", "me/"].some((p) => clean === localePath(l, p))) return true;
   }

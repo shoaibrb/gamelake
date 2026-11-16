@@ -128,6 +128,9 @@
   font: 700 12px var(--font-sans);
   letter-spacing: 0.06em;
 }
+.countLabel {
+  text-transform: uppercase;
+}
 .countNote {
   color: #8a98ae;
   font-weight: 600;

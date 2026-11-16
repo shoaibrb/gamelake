@@ -258,6 +258,38 @@
   font: 800 38px/1 var(--font-display);
 }
 
+.clk {
+  margin-top: 30px;
+  max-width: 460px;
+}
+.clkHead {
+  display: flex;
+}
+.clkUnits {
+  display: grid;
+  gap: 8px;
+  margin-top: 22px;
+}
+.clkUnit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0 8px;
+  border-radius: 12px;
+  background: #fff8ec;
+  box-shadow: 0 5px 0 #c9b38f;
+}
+.clkUnit b {
+  color: #c0303e;
+  font: 800 36px/40px var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.clkUnit small {
+  color: #8a6a4a;
+  font: 800 11px var(--font-sans);
+  letter-spacing: 0.06em;
+}
+
 /* ---------- the tree; ornaments are the games and sway on their strings ---------- */
 .tree {
   position: relative;
@@ -737,10 +769,9 @@
   .sign {
     font-size: 16px;
   }
-  .digits span {
-    width: 44px;
-    height: 54px;
-    font-size: 30px;
+  .clkUnit b {
+    font-size: 28px;
+    line-height: 32px;
   }
   .orn {
     width: 15%;

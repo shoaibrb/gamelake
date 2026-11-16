@@ -27,6 +27,7 @@ import { CouplesHeart } from "./CouplesHeart";
 import { LangFlag } from "./LangFlag";
 import { couplesPath, couplesPromo, couplesWords } from "@/lib/couples";
 import { christmasPath, christmasSeason, christmasWords } from "@/lib/christmas";
+import { valentinePath, valentineWords } from "@/lib/valentine";
 import { newYearPath, newYearWords } from "@/lib/newyear";
 import { parkourPath, parkourWords } from "@/lib/parkour";
 import { friendsPath, friendsWords } from "@/lib/friendsGames";
@@ -173,6 +174,7 @@ export function SiteShell({
               <Link href={couplesPath(locale)}>{couplesWords[locale].nav}</Link>
               <Link href={christmasPath(locale)}>{christmasWords[locale].nav}</Link>
               <Link href={newYearPath(locale)}>{newYearWords[locale].nav}</Link>
+              <Link href={valentinePath(locale)}>{valentineWords[locale].nav}</Link>
               <Link href={parkourPath(locale)}>{parkourWords[locale].nav}</Link>
               <Link href={friendsPath(locale)}>{friendsWords[locale].nav}</Link>
               {hasGuides(locale) && <Link href={guidesIndexPath(locale)}>{guideStrings[locale].guides}</Link>}

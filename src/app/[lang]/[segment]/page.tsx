@@ -11,6 +11,8 @@ import { ChristmasView, christmasMetadata } from "@/components/ChristmasView";
 import { christmasSegment } from "@/lib/christmas";
 import { NewYearView, newYearMetadata } from "@/components/NewYearView";
 import { newYearSegment } from "@/lib/newyear";
+import { ValentineView, valentineMetadata } from "@/components/ValentineView";
+import { valentineSegment } from "@/lib/valentine";
 import { ParkourView, parkourMetadata } from "@/components/ParkourView";
 import { parkourSegment } from "@/lib/parkour";
 import { FriendsGamesView, friendsMetadata } from "@/components/FriendsGamesView";
@@ -57,13 +59,14 @@ export function generateStaticParams() {
   const contribute = prefixedLocales.map((lang) => ({ lang, segment: contributeSegment[lang] }));
   const christmas = prefixedLocales.map((lang) => ({ lang, segment: christmasSegment[lang] }));
   const newyear = prefixedLocales.map((lang) => ({ lang, segment: newYearSegment[lang] }));
+  const valentine = prefixedLocales.map((lang) => ({ lang, segment: valentineSegment[lang] }));
   const parkour = prefixedLocales.map((lang) => ({ lang, segment: parkourSegment[lang] }));
   const friends = prefixedLocales.map((lang) => ({ lang, segment: friendsSegment[lang] }));
-  return [...daily, ...guides, ...developers, ...cats, ...couples, ...contribute, ...christmas, ...newyear, ...parkour, ...friends];
+  return [...daily, ...guides, ...developers, ...cats, ...couples, ...contribute, ...christmas, ...newyear, ...valentine, ...parkour, ...friends];
 }
 
 type Resolved =
-  | { lang: Locale; page: "daily" | "guides" | "developers" | "couples" | "contribute" | "christmas" | "newyear" | "parkour" | "friends" }
+  | { lang: Locale; page: "daily" | "guides" | "developers" | "couples" | "contribute" | "christmas" | "newyear" | "valentine" | "parkour" | "friends" }
   | { lang: Locale; page: "category"; category: Category }
   | null;
 
@@ -75,6 +78,7 @@ async function resolve(params: Params): Promise<Resolved> {
   if (segment === couplesSegment[lang]) return { lang, page: "couples" };
   if (segment === christmasSegment[lang]) return { lang, page: "christmas" };
   if (segment === newYearSegment[lang]) return { lang, page: "newyear" };
+  if (segment === valentineSegment[lang]) return { lang, page: "valentine" };
   if (segment === parkourSegment[lang]) return { lang, page: "parkour" };
   if (segment === friendsSegment[lang]) return { lang, page: "friends" };
   if (segment === contributeSegment[lang]) return { lang, page: "contribute" };
@@ -93,6 +97,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   if (r.page === "couples") return couplesMetadata(r.lang);
   if (r.page === "christmas") return christmasMetadata(r.lang);
   if (r.page === "newyear") return newYearMetadata(r.lang);
+  if (r.page === "valentine") return valentineMetadata(r.lang);
   if (r.page === "parkour") return parkourMetadata(r.lang);
   if (r.page === "friends") return friendsMetadata(r.lang);
   if (r.page === "contribute") return contributeMetadata(r.lang);
@@ -111,6 +116,7 @@ export default async function LocaleSegmentPage({ params }: { params: Params }) 
   if (r.page === "couples") return <CouplesView locale={r.lang} />;
   if (r.page === "christmas") return <ChristmasView locale={r.lang} />;
   if (r.page === "newyear") return <NewYearView locale={r.lang} />;
+  if (r.page === "valentine") return <ValentineView locale={r.lang} />;
   if (r.page === "parkour") return <ParkourView locale={r.lang} />;
   if (r.page === "friends") return <FriendsGamesView locale={r.lang} />;
   if (r.page === "contribute") return <ContributeView locale={r.lang} />;

@@ -1,6 +1,7 @@
 import { christmasAll, christmasPath, christmasWords } from "./christmas";
-import { couplesAll, couplesPath } from "./couples";
+import { couplesAll } from "./couples";
 import { NEW_YEAR_IDS, newYearPath, newYearWords } from "./newyear";
+import { valentinePath } from "./valentine";
 import { locales, type Locale } from "./i18n";
 
 /**
@@ -47,7 +48,7 @@ export const OCCASIONS: Occasion[] = [
     ids: () => [...couplesAll().map((g) => g.id), "wordsearch-valentine", "crossword-valentine"],
     window: ["02-01", "02-15"],
     windows: { pt: ["06-01", "06-13"] },
-    hub: couplesPath,
+    hub: valentinePath,
   },
 ];
 

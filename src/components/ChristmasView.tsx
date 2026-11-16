@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { countLine } from "@/lib/countLine";
-import { ORNAMENTS, christmasAlternates, christmasAll, christmasEntries, christmasGroups, christmasPath, christmasWords, countdownTo, entryHref, type XEntry } from "@/lib/christmas";
+import { ORNAMENTS, christmasAlternates, christmasAll, christmasEntries, christmasGroups, christmasPath, christmasWords, entryHref, type XEntry } from "@/lib/christmas";
 import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
 import { coverAlt, coverUrl } from "@/lib/games";
 import { hreflang, localePath, type Locale } from "@/lib/i18n";
@@ -9,7 +9,9 @@ import { variantCoverUrl } from "@/lib/variants";
 import { GameArt } from "./GameArt";
 import { SiteShell } from "./SiteShell";
 import { PageTracker } from "./PageTracker";
-import { Advent, Countdown } from "./ChristmasLive";
+import { Advent } from "./ChristmasLive";
+import { OccasionClock } from "./OccasionClock";
+import { clockWords } from "@/lib/occasionClock";
 import x from "./christmas.module.css";
 import g from "./guides.module.css";
 
@@ -258,7 +260,14 @@ export function ChristmasView({ locale }: { locale: Locale }) {
                   </Link>
                 )}
               </div>
-              <Countdown to={countdownTo(locale)} label={w.xm.sleeps} merry={w.xm.merry} labelNy={w.xm.sleepsNy} hny={w.xm.hny} />
+              <OccasionClock
+                targets={[
+                  ...(locale === "tr" ? [] : [{ m: 12, d: 25, name: clockWords[locale].xmas, greet: w.xm.merry, days: 1 }]),
+                  { m: 1, d: 1, name: clockWords[locale].ny, greet: w.xm.hny, days: 7 },
+                ]}
+                units={clockWords[locale].units}
+                cls={{ box: x.clk, head: x.clkHead, label: x.sign, units: x.clkUnits, unit: x.clkUnit, greet: x.sign }}
+              />
             </div>
             <div className={x.tree}>
               <TreeArt />
