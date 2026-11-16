@@ -5,10 +5,14 @@
  */
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
+import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { CORNER, STACK_H, LANE_W, ROOF_W, ROLL_LEN, Race, swingX, ventActive, drumD, rollPhase, turbAngle, palletX, boardAngle, PALLET_HALF, Runner, Section, headingYaw, roofY, type Hazard, type Power, type Throw, type Tile } from "./engine";
 import { Flock, type Aim } from "./pigeons";
 import { EYES, JOINTS, bandanaFor, coloredModel, runnerModel } from "./model";
-import { envTex, harbourTex } from "./assets";
+import { envHdr, envTex, harbourTex } from "./assets";
 import { containerDoors, containerSide, containerTop, skyEnvironment, treadPlate } from "./steel";
 
 const rndOf = (seed: number) => () => {
@@ -161,10 +165,11 @@ function tiledBox(w: number, h: number, l: number, side: [number, number], top: 
  *  glitter (a small shader, nothing to download). */
 function makeSea() {
   const m = new THREE.ShaderMaterial({
-    uniforms: { t: { value: 0 }, sunDir: { value: new THREE.Vector3(-30, 13, 24).normalize() } },
+    uniforms: { t: { value: 0 }, sunDir: { value: new THREE.Vector3(-30, 13, 24).normalize() }, inv: { value: 0 }, expo: { value: 1 } },
     vertexShader: `varying vec3 vW; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
     fragmentShader: `
       uniform float t; uniform vec3 sunDir; varying vec3 vW;
+      ${UNDO_TONE}
       float h(vec2 p) { return sin(p.x * 0.31 + t * 0.9) * 0.5 + sin(p.y * 0.23 - t * 0.7) * 0.5 + sin((p.x + p.y) * 0.57 + t * 1.3) * 0.25 + sin((p.x - p.y * 1.7) * 1.1 - t * 1.7) * 0.12; }
       void main() {
         vec2 p = vW.xz;
@@ -178,7 +183,7 @@ function makeSea() {
         col += vec3(1.0, 0.82, 0.55) * pow(max(dot(r, sunDir), 0.0), 90.0) * 1.6;
         float dist = length(cameraPosition.xz - vW.xz);
         col = mix(col, vec3(0.93, 0.74, 0.58), smoothstep(80.0, 300.0, dist));
-        gl_FragColor = vec4(col, 1.0);
+        gl_FragColor = vec4(outCol(col), 1.0);
       }`,
   });
   const sea = new THREE.Mesh(new THREE.PlaneGeometry(900, 900).rotateX(-Math.PI / 2), m);
@@ -404,15 +409,32 @@ function windowGeometry(flat: boolean) {
   return g;
 }
 
+/** Shaders that write finished screen colours (the sky, the sea) undo the tone mapping when the frame goes through
+ *  the composer (whose output pass tone-maps everything), so they come out the same either way. */
+const UNDO_TONE = `
+  uniform float inv; uniform float expo;
+  vec3 srgbToLin(vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }
+  vec3 undoTone(vec3 s) {
+    vec3 y = srgbToLin(clamp(s, 0.0, 0.985));
+    mat3 IN = mat3(vec3(0.59719, 0.07600, 0.02840), vec3(0.35458, 0.90834, 0.13383), vec3(0.04823, 0.01566, 0.83777));
+    mat3 OUT = mat3(vec3(1.60475, -0.10208, -0.00327), vec3(-0.53108, 1.10813, -0.07276), vec3(-0.07367, -0.00605, 1.07602));
+    y = inverse(OUT) * y;
+    vec3 A = 1.0 - 0.983729 * y, B = 0.0245786 - 0.432951 * y, C = -0.000090537 - 0.238081 * y;
+    vec3 v = (-B + sqrt(max(B * B - 4.0 * A * C, 0.0))) / (2.0 * A);
+    return max(inverse(IN) * v, 0.0) / (expo / 0.6);
+  }
+  vec3 outCol(vec3 c) { return inv > 0.5 ? undoTone(c) : c; }
+`;
 /** The sky: deep blue overhead fading to the hazy horizon colour of the fog, a soft glow around the sun, and
  *  slowly drifting cumulus clouds (noise in the shader, nothing to download). Follows the camera. */
 function skyDome(gold = false) {
   const m = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: { t: { value: 0 }, sunDir: { value: SUN_DIR.clone() }, oct: { value: 5 }, gold: { value: gold ? 1 : 0 } },
+    uniforms: { t: { value: 0 }, sunDir: { value: SUN_DIR.clone() }, oct: { value: 5 }, gold: { value: gold ? 1 : 0 }, inv: { value: 0 }, expo: { value: 1 } },
     vertexShader: `varying vec3 vDir; void main() { vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position.z = gl_Position.w * 0.9999; }`,
     fragmentShader: `
       uniform float t; uniform vec3 sunDir; uniform int oct; uniform float gold; varying vec3 vDir;
+      ${UNDO_TONE}
       float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
         return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
@@ -437,7 +459,7 @@ function skyDome(gold = false) {
             cl += vec3(1.0, 0.6, 0.3) * pow(sd, 4.0) * 0.4;
             c = mix(c, cl, cv * 0.85);
           }
-          gl_FragColor = vec4(c, 1.0);
+          gl_FragColor = vec4(outCol(c), 1.0);
           return;
         }
         vec3 zenith = vec3(0.22, 0.47, 0.86), mid = vec3(0.47, 0.7, 0.95), horizon = vec3(0.81, 0.88, 0.93);
@@ -456,7 +478,7 @@ function skyDome(gold = false) {
           col = mix(col, cloud, cover * 0.92);
         }
         // colours above are already display (sRGB) values, matched to the fog
-        gl_FragColor = vec4(col, 1.0);
+        gl_FragColor = vec4(outCol(col), 1.0);
       }`,
   });
   const sky = new THREE.Mesh(new THREE.SphereGeometry(380, 32, 16), m);
@@ -769,6 +791,7 @@ export class World {
     const phone = matchMedia("(pointer: coarse)").matches;
     this.maxRatio = Math.min(window.devicePixelRatio, phone ? (quality > 0 ? 2 : 1.25) : 2);
     this.startLite = phone && quality === 0;
+    this.aoOk = !phone && quality > 0;
     r.setPixelRatio(this.maxRatio);
     r.shadowMap.enabled = quality > 0;
     r.shadowMap.type = phoneish() ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
@@ -779,11 +802,20 @@ export class World {
     this.renderer = r;
     this.camera = new THREE.PerspectiveCamera(62, 1, 0.1, 420);
     // Harbour Docks: a low golden sun from the south-west, warm haze; the day map: high noon light, pale blue haze
-    if (this.harbour) setSun(-30, 13, 24); else setSun(-18, 34, 14);
+    // (the harbour's sun comes from where it sits in the sunset photo, a little higher so shadows stay readable)
+    if (this.harbour) setSun(9.5, 9, 28.5); else setSun(-18, 34, 14);
     this.scene.fog = this.harbour ? new THREE.Fog("#eebc94", 70, 270) : new THREE.Fog("#cfe0ee", 70, 260);
     this.sky = skyDome(this.harbour);
     this.scene.add(this.sky);
-    this.scene.add(this.harbour ? new THREE.HemisphereLight("#ffd9b8", "#5d6f78", 0.55) : new THREE.HemisphereLight("#eaf3ff", "#7a6a5e", 1.69));
+    // with a photographed sky lighting the scene (below), the hemisphere light is only a touch of fill
+    const hdr = envHdr(this.harbour ? "harbour" : "day");
+    this.scene.add(this.harbour ? new THREE.HemisphereLight("#ffd9b8", "#5d6f78", hdr ? 0.25 : 0.55) : new THREE.HemisphereLight("#eaf3ff", "#7a6a5e", hdr ? 0.75 : 1.69));
+    if (hdr) {
+      const pm = new THREE.PMREMGenerator(r);
+      this.scene.environment = pm.fromEquirectangular(hdr).texture;
+      pm.dispose();
+      this.scene.environmentIntensity = this.harbour ? 1.1 : 0.9;
+    }
     if (this.harbour) {
       // the sky's cool blue fill from the side away from the sun (no shadows), so shaded walls aren't flat brown
       const fill = new THREE.DirectionalLight("#9fb8e8", 0.35);
@@ -808,8 +840,7 @@ export class World {
       this.sea = makeSea();
       this.scene.add(this.sea);
       // reflections: the golden sky over a warm quay, so painted and bare steel look like metal
-      this.scene.environment = skyEnvironment(r, this.sky, "#8d877b");
-      this.scene.environmentIntensity = 1.0;
+      if (!hdr) { this.scene.environment = skyEnvironment(r, this.sky, "#8d877b"); this.scene.environmentIntensity = 1.0; }
     }
     // the pigeon flock that chases everyone
     this.flock = new Flock(World.BIRDS);
@@ -846,6 +877,9 @@ export class World {
    */
   lite = false;
   private startLite = false;
+  private composer: EffectComposer | null = null;
+  /** Ambient occlusion: computers with full quality (not phones, not the lite fallback). */
+  private aoOk = false;
   goLite() {
     if (this.lite) return;
     this.lite = true;
@@ -2193,8 +2227,28 @@ export class World {
     else if (this.slowFor > 2 && this.lite && pr0 > 0.8) { this.renderer.setPixelRatio(Math.max(0.8, pr0 - 0.1)); this.slowFor = 0; this.fastFor = 0; }
     else if (this.fastFor > 8 && pr0 < this.maxRatio - 0.01) { this.renderer.setPixelRatio(Math.min(this.maxRatio, pr0 + 0.15)); this.fastFor = 0; }
     const pr = this.renderer.getPixelRatio();
-    if (w !== this.sizeW || h !== this.sizeH || pr !== this.sizeR) { this.sizeW = w; this.sizeH = h; this.sizeR = pr; this.renderer.setSize(w, h, false); }
-    this.renderer.render(this.scene, this.camera);
+    if (w !== this.sizeW || h !== this.sizeH || pr !== this.sizeR) { this.sizeW = w; this.sizeH = h; this.sizeR = pr; this.renderer.setSize(w, h, false); this.composer?.setPixelRatio(pr); this.composer?.setSize(w, h); }
+    // contact shadows (ambient occlusion) where things meet: on computers at full quality only (phones keep the
+    // plain render), and dropped for good the moment the frame-time watch goes light
+    const viaComposer = this.aoOk && !this.lite;
+    for (const m of [this.sky.material, this.sea?.material] as (THREE.ShaderMaterial | undefined)[]) if (m?.uniforms?.inv) { m.uniforms.inv.value = viaComposer ? 1 : 0; m.uniforms.expo.value = this.renderer.toneMappingExposure; }
+    if (viaComposer) {
+      if (!this.composer) {
+        // (a multisampled target, so edges stay smooth like the plain render)
+        const c = new EffectComposer(this.renderer, new THREE.WebGLRenderTarget(w, h, { samples: 4, type: THREE.HalfFloatType }));
+        c.addPass(new RenderPass(this.scene, this.camera));
+        const ao = new GTAOPass(this.scene, this.camera, w, h);
+        ao.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.5, thickness: 1.5, scale: 1.2, samples: 12 });
+        ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 });
+        ao.blendIntensity = 0.9;
+        c.addPass(ao);
+        c.addPass(new OutputPass());
+        c.setPixelRatio(this.renderer.getPixelRatio());
+        c.setSize(w, h);
+        this.composer = c;
+      }
+      this.composer.render();
+    } else this.renderer.render(this.scene, this.camera);
     // the first frames: compile every shader in the scene now (during the countdown) rather than the moment each
     // kind of object first comes into view
     if (!this.warmed && this.built.size >= 3) { this.warmed = true; try { this.renderer.compile(this.scene, this.camera); } catch { /* not supported */ } }

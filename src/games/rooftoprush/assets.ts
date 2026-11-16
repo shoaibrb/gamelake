@@ -31,10 +31,10 @@ export function loadEnvTextures(): Promise<void> {
           ok(t);
         }, undefined, () => ok(undefined)))
       : Promise.resolve(undefined);
-  loading = Promise.all(Object.entries(FILES).map(async ([k, [b, n, r]]) => {
+  loading = Promise.all([...Object.entries(FILES).map(async ([k, [b, n, r]]) => {
     const [map, normal, rough] = await Promise.all([one(b, true), one(n, false), one(r, false)]);
     if (map) sets[k] = { map, normal, rough };
-  })).then(() => undefined);
+  }), loadHdr("day")]).then(() => undefined);
   return loading;
 }
 
@@ -43,7 +43,7 @@ let kitLoading: Promise<void> | null = null;
 let kitDone = false;
 export const harbourKit = () => kitDone;
 export function loadHarbourKit(): Promise<void> {
-  return (kitLoading ??= loadHarbourTextures().then(() => { kitDone = true; }));
+  return (kitLoading ??= Promise.all([loadHarbourTextures(), loadHdr("harbour")]).then(() => { kitDone = true; }));
 }
 
 /**
@@ -66,4 +66,21 @@ async function loadHarbourTextures() {
     const [map, normalMap, roughnessMap, metalnessMap] = await Promise.all([one(`hb_${k}_base.webp`, true), one(`hb_${k}_normal.webp`, false), one(`hb_${k}_rough.webp`, false), k === "tread" ? one(`hb_${k}_metal.webp`, false) : Promise.resolve(null)]);
     if (map && normalMap && roughnessMap) hTex[k] = { map, normalMap, roughnessMap, ...(metalnessMap ? { metalnessMap } : {}) };
   }
+}
+
+/**
+ * Photographed skies for the light (Poly Haven HDRIs, CC0, via three.js's examples): every surface is lit and reflects
+ * a real sky. Day: a sunny city morning (pedestrian_overpass); Harbour Docks: a waterfront at sunset (venice_sunset) (light only;
+ * the visible sky stays the drawn dome).
+ */
+const hdrs: Partial<Record<"day" | "harbour", THREE.DataTexture>> = {};
+export const envHdr = (k: "day" | "harbour") => hdrs[k] ?? null;
+async function loadHdr(k: "day" | "harbour") {
+  if (hdrs[k]) return;
+  try {
+    const { RGBELoader } = await import("three/examples/jsm/loaders/RGBELoader.js");
+    const t = await new RGBELoader().loadAsync(`/rooftop/${k === "harbour" ? "hb_env" : "day_env"}.hdr`);
+    t.mapping = THREE.EquirectangularReflectionMapping;
+    hdrs[k] = t;
+  } catch { /* lit without it */ }
 }
