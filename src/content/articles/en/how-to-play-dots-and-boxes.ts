@@ -70,7 +70,7 @@ const article: Article = {
     ["Can you draw diagonal lines in Dots and Boxes?", "No. Lines only join dots that are next to each other across or down."],
     ["How many dots should a Dots and Boxes grid have?", "For a quick game, 4 × 4 dots (9 boxes). For a classic game, 6 × 6 dots (25 boxes). Bigger grids make longer, more strategic games."],
     ["Who goes first in Dots and Boxes?", "Any player can; take turns going first in each new game. The second player has no big disadvantage on most grids."],
-    ["What are other names for Dots and Boxes?", "It's also called Boxes, Squares, Paddocks, Pigs in a Pen and the Dot Game. In Spanish it's often Timbiriche, in French Pipopipette and in German Käsekästchen."],
+    ["What are other names for Dots and Boxes?", "It's also called Boxes, Squares, Paddocks and the Dot Game. In Spanish it's often Timbiriche, in French Pipopipette and in German Käsekästchen."],
   ],
   related: ["how-to-win-dots-and-boxes", "how-to-win-tic-tac-toe", "how-to-play-nine-mens-morris"],
 };

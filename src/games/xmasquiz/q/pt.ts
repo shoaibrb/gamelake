@@ -168,7 +168,7 @@ export const items: QuizItem[] = [
   ["Como se chama o Ano-Novo persa, comemorado no primeiro dia da primavera?", "Nowruz", "Diwali", "Songkran", "Tet", "Ele é comemorado há mais de 3.000 anos."],
   ["O Ano-Novo lunar de 2027 começa o ano de qual animal?", "A cabra", "O cavalo", "O dragão", "O coelho", "2026 é o ano do cavalo, e 2027 começa em 6 de fevereiro."],
   ["Que macarrão comprido as famílias japonesas comem na véspera de Ano-Novo para ter vida longa?", "Toshikoshi soba", "Lámen", "Udon", "Yakisoba", "O nome quer dizer «soba para atravessar o ano»."],
-  ["Os italianos comem lentilha no Ano-Novo para ter dinheiro. Que embutido de porco vai junto?", "Cotechino", "Salame", "Chouriço", "Pepperoni", "Cada lentilha parece uma moedinha."],
+  ["Na Dinamarca, de onde as pessoas pulam à meia-noite?", "De uma cadeira", "De uma mesa", "Da cama", "De um barco", "Pular para dentro do ano novo traz sorte."],
   ["De que cor é a roupa íntima que italianos e espanhóis usam para ter sorte?", "Vermelha", "Amarela", "Branca", "Dourada", "No México e na Colômbia, a amarela é para o dinheiro."],
   ["Como se chama o bolo grego de Ano-Novo com uma moeda escondida dentro?", "Vasilopita", "Baklava", "Galette", "Panetone", "Quem encontra a moeda na sua fatia tem sorte o ano todo."],
   ["Que bolinhos fritos os holandeses comem no Réveillon?", "Oliebollen", "Stroopwafels", "Poffertjes", "Bitterballen", "São vendidos em barracas o mês todo, polvilhados com açúcar de confeiteiro."],

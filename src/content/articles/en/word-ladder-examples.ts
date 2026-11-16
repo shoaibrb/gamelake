@@ -47,7 +47,7 @@ const article: Article = {
           type: "table",
           head: ["#", "Start", "Target", "Steps"],
           rows: [
-            ["1", "PIG", "HEN", "3"],
+            ["1", "CAT", "DOG", "3"],
             ["2", "TOP", "HAT", "3"],
             ["3", "FUN", "JOY", "4"],
             ["4", "DAY", "SUN", "4"],
@@ -128,7 +128,7 @@ const article: Article = {
           type: "table",
           head: ["#", "Answer"],
           rows: [
-            ["1", "PIG → PIN → PEN → HEN"],
+            ["1", "CAT → COT → COG → DOG"],
             ["2", "TOP → HOP → HOT → HAT"],
             ["3", "FUN → BUN → BUY → BOY → JOY"],
             ["4", "DAY → RAY → RAN → RUN → SUN"],
@@ -170,11 +170,11 @@ const article: Article = {
             {
               diagram: {
                 kind: "wordsearch",
-                rows: ["PIG", "PIN", "PEN", "HEN"],
-                focus: ["1,2", "2,1", "3,0"],
+                rows: ["CAT", "COT", "COG", "DOG"],
+                focus: ["1,1", "2,2", "3,0"],
                 found: [["0,0", "0,2"], ["3,0", "3,2"]],
               },
-              alt: "Answer 1 as a ladder: PIG, PIN, PEN, HEN, with the changed letter ringed in each row.",
+              alt: "Answer 1 as a ladder: CAT, COT, COG, DOG, with the changed letter ringed in each row.",
               caption: "Answer 1: each letter changes once.",
             },
             {
@@ -207,7 +207,7 @@ const article: Article = {
         {
           type: "ol",
           items: [
-            "Pick two words of the same length that go together: opposites (WET, DRY), pairs (PIG, HEN) or a theme (MILK, CAKE).",
+            "Pick two words of the same length that go together: opposites (WET, DRY), pairs (CAT, DOG) or a theme (MILK, CAKE).",
             "Try to link them, writing each step underneath the last.",
             "When you find a ladder, look for a shorter one. The shortest you can find is your par.",
             "Swap with a friend and see who climbs it in fewer steps.",
@@ -223,7 +223,7 @@ const article: Article = {
   faq: [
     [
       "What is an example of a word ladder?",
-      "PIG to HEN: PIG, PIN, PEN, HEN. Each step changes one letter and makes a real word, and the ladder ends on the target word.",
+      "CAT to DOG: CAT, COT, COG, DOG. Each step changes one letter and makes a real word, and the ladder ends on the target word.",
     ],
     [
       "Can a word ladder have more than one answer?",
@@ -231,7 +231,7 @@ const article: Article = {
     ],
     [
       "What are good word ladders for kids?",
-      "Three-letter ladders with familiar words, like PIG to HEN or TOP to HAT. The Level 1 ladders on this page take three to five steps and use words kids already know.",
+      "Three-letter ladders with familiar words, like CAT to DOG or TOP to HAT. The Level 1 ladders on this page take three to five steps and use words kids already know.",
     ],
     [
       "How do I check a word ladder answer?",

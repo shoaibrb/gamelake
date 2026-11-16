@@ -5,7 +5,7 @@ export const it: WordList = {
     "mela", "banana", "palla", "letto", "ape", "campana", "uccello", "barca", "libro", "pane", "ponte", "autobus", "torta", "macchina", "carota",
     "gatto", "sedia", "formaggio", "nuvola", "biscotto", "mucca", "corona", "tazza", "cane", "porta", "anatra", "uovo", "occhio", "pesce", "fiore",
     "forchetta", "fantasma", "cappello", "cuore", "cavallo", "casa", "gelato", "chiave", "aquilone", "scala", "lampada", "foglia", "limone", "luna",
-    "topo", "fungo", "naso", "gufo", "pera", "matita", "maiale", "pizza", "pioggia", "arcobaleno", "anello", "razzo", "calzino", "serpente",
+    "topo", "fungo", "naso", "gufo", "pera", "matita", "pizza", "pioggia", "arcobaleno", "anello", "razzo", "calzino", "serpente",
     "pupazzo di neve", "cucchiaio", "stella", "sole", "tavolo", "tenda", "dente", "treno", "albero", "tartaruga", "ombrello", "finestra",
     "mano", "piede", "scarpa", "orologio", "candela", "palloncino", "cestino", "scatola", "bottone", "ciliegia", "mais", "tamburo", "piuma",
     "bandiera", "occhiali", "uva", "chitarra", "martello", "igloo", "isola", "lecca-lecca", "montagna", "arancia", "zucca", "robot", "panino",

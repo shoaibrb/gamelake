@@ -25,7 +25,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Tiere:** Katze, Hund, Fisch, Vogel, Kuh, Schwein, Pferd, Schlange, Eule, Ente, Biene, Schnecke, Krabbe, Wal, Schildkröte",
+            "**Tiere:** Katze, Hund, Fisch, Vogel, Kuh, Pferd, Schlange, Eule, Ente, Biene, Schnecke, Krabbe, Wal, Schildkröte",
             "**Essen:** Apfel, Banane, Pizza, Kuchen, Keks, Käse, Ei, Karotte, Zitrone, Kirsche, Eis, Sandwich, Trauben, Erdbeere",
             "**Zu Hause:** Bett, Stuhl, Tisch, Lampe, Tür, Fenster, Tasse, Löffel, Gabel, Uhr, Schlüssel, Buch, Kerze, Kiste",
             "**Draußen:** Sonne, Mond, Stern, Wolke, Regen, Regenbogen, Baum, Blume, Blatt, Berg, Insel, Brücke",

@@ -168,7 +168,7 @@ export const items: QuizItem[] = [
   ["¿Cómo se llama el Año Nuevo persa, que se celebra el primer día de la primavera?", "Nowruz", "Diwali", "Songkran", "Tet", "Se celebra desde hace más de 3.000 años."],
   ["¿Qué animal empieza su año con el Año Nuevo lunar de 2027?", "La cabra", "El caballo", "El dragón", "El conejo", "2026 es el año del caballo, y 2027 empieza el 6 de febrero."],
   ["¿Qué fideos largos comen las familias japonesas en Nochevieja para tener una vida larga?", "Toshikoshi soba", "Ramen", "Udon", "Yakisoba", "El nombre significa «soba para cruzar el año»."],
-  ["Los italianos comen lentejas en Año Nuevo para tener dinero. ¿Qué embutido de cerdo las acompaña?", "Cotechino", "Salami", "Chorizo", "Pepperoni", "Cada lenteja parece una monedita."],
+  ["En Dinamarca, ¿desde dónde se salta a medianoche?", "Desde una silla", "Desde una mesa", "Desde la cama", "Desde un barco", "Saltar al año nuevo trae buena suerte."],
   ["¿De qué color es la ropa interior que italianos y españoles llevan para tener suerte?", "Roja", "Amarilla", "Blanca", "Dorada", "En México y Colombia, la amarilla es para el dinero."],
   ["¿Cómo se llama el pastel griego de Año Nuevo con una moneda escondida dentro?", "Vasilopita", "Baklava", "Galette", "Panettone", "Quien encuentra la moneda en su trozo tiene suerte todo el año."],
   ["¿Qué buñuelos fritos comen los neerlandeses en Nochevieja?", "Oliebollen", "Stroopwafels", "Poffertjes", "Bitterballen", "Se venden en puestos todo diciembre, con azúcar glas por encima."],

@@ -83,7 +83,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "The violet group is usually wordplay: a hidden word, a sound, a spelling trick. Long words that don't fit anything are the best clue. Read them slowly and look for smaller words hiding inside: s**CAT**ter, **BEAR**d, **PIG**ment, **ANT**hem all hide animals. Other wordplay groups use words that sound like letters (SEA, TEA, EYE, PEA) or words that read the same backwards.",
+          text: "The violet group is usually wordplay: a hidden word, a sound, a spelling trick. Long words that don't fit anything are the best clue. Read them slowly and look for smaller words hiding inside: s**CAT**ter, **BEAR**d, **DOG**ma, **ANT**hem all hide animals. Other wordplay groups use words that sound like letters (SEA, TEA, EYE, PEA) or words that read the same backwards.",
         },
       ],
     },

@@ -301,7 +301,7 @@ BEFANA|Arriva il 6 gennaio sulla scopa
 PANETTONE|Dolce milanese con l'uvetta
 PANDORO|Dolce di Verona a stella
 TORRONE|Dolce di miele e mandorle
-ZAMPONE|Si mangia con le lenticchie
+DATTERI|Frutti secchi del cenone
 LENTICCHIE|Portano soldi a Capodanno
 CAPPONE|Lesso del pranzo di Natale
 TORTELLINI|In brodo il 25

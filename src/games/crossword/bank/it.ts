@@ -271,7 +271,7 @@ MADRE|Mamma
 MAESTRA|Insegna a scuola
 MAGGIO|Mese delle rose
 MAGLIA|Indumento di lana
-MAIALE|Grufola nel fango
+LUMACA|Lascia una scia di bava
 MANDARINO|Piccolo agrume dolce
 MANGIARE|Nutrirsi
 MANO|Ha cinque dita
@@ -380,7 +380,7 @@ POLLO|Carne da arrosto
 POMERIGGIO|Dopo pranzo
 POMODORO|Rosso nella salsa
 PONTE|Scavalca il fiume
-PORCO|Maiale
+CERVO|Ha grandi corna ramificate
 PORTA|Si apre per entrare
 PORTO|Dove approdano le navi
 POSTA|Servizio per le lettere
@@ -388,7 +388,7 @@ PRANZO|Pasto di mezzogiorno
 PRATO|Distesa d'erba
 PRIMAVERA|Stagione dei fiori
 PROFESSORE|Insegna alle superiori
-PROSCIUTTO|Salume dolce
+CIOCCOLATO|Dolce fatto col cacao
 PULCINO|Piccolo della gallina
 PUNTO|Segno a fine frase
 QUADERNO|Vi si scrivono gli appunti

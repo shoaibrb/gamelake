@@ -155,7 +155,7 @@ const article: TranslatedArticle = {
             ],
             [
               "27",
-              "Los italianos comen lentejas en Año Nuevo para tener dinero. ¿Qué embutido de cerdo las acompaña?"
+              "En Dinamarca, ¿desde dónde se salta a medianoche?"
             ],
             [
               "28",
@@ -343,7 +343,7 @@ const article: TranslatedArticle = {
             ],
             [
               "27",
-              "Cotechino (o zampone)"
+              "Desde una silla"
             ],
             [
               "28",

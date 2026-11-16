@@ -83,7 +83,7 @@ const article: TranslatedArticle = {
             ["ESTAR EN LAS NUBES", "HORA DE DORMIR"],
             ["TIRAR LA TOALLA", "HELADO DE CHOCOLATE"],
             ["IRSE POR LAS RAMAS", "VACACIONES DE VERANO"],
-            ["A MAL TIEMPO BUENA CARA", "BOCADILLO DE JAMÓN"],
+            ["A MAL TIEMPO BUENA CARA", "BOCADILLO DE QUESO"],
             ["COSTAR UN OJO DE LA CARA", "RESPIRA HONDO"],
             ["EN BOCA CERRADA NO ENTRAN MOSCAS", "NOCHE DE JUEGOS"],
           ],

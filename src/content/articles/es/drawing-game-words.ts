@@ -25,7 +25,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Animales:** gato, perro, pez, pájaro, vaca, cerdo, caballo, serpiente, búho, pato, abeja, caracol, cangrejo, ballena, tortuga",
+            "**Animales:** gato, perro, pez, pájaro, vaca, caballo, serpiente, búho, pato, abeja, caracol, cangrejo, ballena, tortuga",
             "**Comida:** manzana, plátano, pizza, tarta, galleta, queso, huevo, zanahoria, limón, cereza, helado, bocadillo, uvas, fresa",
             "**Cosas de casa:** cama, silla, mesa, lámpara, puerta, ventana, taza, cuchara, tenedor, reloj, llave, libro, vela, caja",
             "**Fuera:** sol, luna, estrella, nube, lluvia, arcoíris, árbol, flor, hoja, montaña, isla, puente",
