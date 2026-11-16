@@ -245,6 +245,13 @@ export const TABLE_GAMES = {
     friendsOnly: true,
     options: { level: { values: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "25"], default: "1" } },
   },
+  // Seesaw: two people, one friend each on their own device, invited by link; the host picks the world to start in
+  seesaw: {
+    kind: "live",
+    seats: { min: 2, max: 2 },
+    friendsOnly: true,
+    options: { world: { values: ["1", "2", "3"], default: "1" } },
+  },
   // 2–8 friends take turns drawing while the others type guesses; invited by link (typed guesses are shown to everyone)
   hopsketch: {
     kind: "live",

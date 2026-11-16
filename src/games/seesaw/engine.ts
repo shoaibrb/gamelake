@@ -88,6 +88,9 @@ export type Body = {
   out: number;
   sx: number;
   sy: number;
+  /** Plank landings so far, and the last one's speed (online: the partner's device replays them). */
+  ln: number;
+  lv: number;
 };
 
 export type Event = "treat" | "land" | "launch" | "bounce" | "splash" | "ouch" | "slam" | "jump" | "win";
@@ -101,9 +104,11 @@ export type Game = {
   /** Times someone fell or got hurt. */
   falls: number;
   events: Event[];
-  /** Who launched last (for solo auto-switch): player index or -1. */
+  /** Who launched last: player index or -1. */
   launched: number;
   done: boolean;
+  /** Online: the one friend this device steers and judges (treats, hazards, falls); the other is played from reports. */
+  only?: number;
 };
 
 const bobAt = (b: Bob | undefined, t: number): [number, number] => {
@@ -121,7 +126,7 @@ export function platAt(p: Plat, t: number): Plat {
 export const hazardOn = (h: Hazard, t: number) => !h.p || ((t / h.p + (h.ph ?? 0)) % 1) < (h.duty ?? 0.5);
 
 function body(x: number, y: number): Body {
-  return { x, y, vx: 0, vy: 0, face: 1, on: null, coyote: 0, buffer: 0, wasJump: false, slam: false, thrown: false, out: 0, sx: x, sy: y };
+  return { x, y, vx: 0, vy: 0, face: 1, on: null, coyote: 0, buffer: 0, wasJump: false, slam: false, thrown: false, out: 0, sx: x, sy: y, ln: 0, lv: 0 };
 }
 
 export function newGame(lv: LevelDef): Game {
@@ -311,8 +316,10 @@ function stepBody(g: Game, b: Body, inp: Input, plats: Plat[], prevPlats: Plat[]
     else b.vx -= Math.sign(b.vx) * Math.min(Math.abs(b.vx), acc * STEP * (ice ? 0.3 : 1));
     b.x += b.vx * STEP;
     b.coyote = COYOTE;
-    // a plank just above our feet: step onto it; one cutting through our body: a wall (never walk under it)
-    for (let i = 0; i < g.planks.length; i++) {
+    // a plank just above our feet: step onto it; one cutting through our body: a wall (never walk under it).
+    // Online the partner gets onto planks only from their reports (follow.ts), never by itself here.
+    const replayed = g.only !== undefined && g.p[g.only] !== b;
+    for (let i = 0; i < g.planks.length && !replayed; i++) {
       const k = g.planks[i];
       const [sa, h] = rel(k, k.a, k.px, k.py, b.x, b.y);
       if (Math.abs(sa) > k.d.L + 0.2) continue;
@@ -380,7 +387,7 @@ function stepBody(g: Game, b: Body, inp: Input, plats: Plat[], prevPlats: Plat[]
       }
     }
     // planks (one-way, from above)
-    if (b.on === null && b.vy <= 0) {
+    if (b.on === null && b.vy <= 0 && (g.only === undefined || g.p[g.only] === b)) {
       for (let i = 0; i < g.planks.length; i++) {
         const k = g.planks[i];
         const [s0, h0] = rel(k, k.pa, k.px, k.py, ox, oy);
@@ -411,7 +418,7 @@ function stepBody(g: Game, b: Body, inp: Input, plats: Plat[], prevPlats: Plat[]
     g.events.push("jump");
   }
 
-  if (b.y < -1.5) respawn(g, b, "splash");
+  if (b.y < -1.5 && (g.only === undefined || g.p[g.only] === b)) respawn(g, b, "splash");
 }
 
 function landPlat(g: Game, b: Body, i: number, o: Plat) {
@@ -434,9 +441,11 @@ function landPlat(g: Game, b: Body, i: number, o: Plat) {
   if (v > 8) g.events.push("land");
 }
 
-function landPlank(g: Game, b: Body, i: number, s: number, step = false) {
+export function landPlank(g: Game, b: Body, i: number, s: number, step = false) {
   const k = g.planks[i];
   const v = step ? 0 : -b.vy;
+  b.ln++;
+  b.lv = v;
   const was = b.slam;
   b.on = { k: "plank", i, s };
   b.vy = 0;
@@ -467,6 +476,7 @@ export function step(g: Game, inp: [Input, Input]) {
   stepBody(g, g.p[1], inp[1], plats, prevPlats);
   for (const b of g.p) {
     if (b.out > 0) continue;
+    if (g.only !== undefined && g.p[g.only] !== b) continue;
     for (const h of g.lv.hz ?? []) {
       if (hazardOn(h, g.t) && b.x + PW / 2 > h.x && b.x - PW / 2 < h.x + h.w && b.y + PH > h.y && b.y < h.y + h.h) respawn(g, b, "ouch");
     }
@@ -486,6 +496,13 @@ export function step(g: Game, inp: [Input, Input]) {
 }
 
 export const gotCount = (g: Game) => g.got.filter(Boolean).length;
+/** Treats collected as bits (online), and joining the partner's into ours. */
+export const treatMask = (g: Game) => g.got.reduce((m, v, i) => (v ? m | (1 << i) : m), 0);
+export function joinTreats(g: Game, mask: number) {
+  g.got.forEach((v, i) => {
+    if (!v && mask & (1 << i)) g.got[i] = true;
+  });
+}
 /** 3 stars at par × 1.5 (+4 s), 2 at par × 3 (+8 s), else 1. */
 export function starsFor(lv: LevelDef, t: number): number {
   if (t <= lv.par * 1.5 + 4) return 3;

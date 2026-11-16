@@ -357,7 +357,7 @@ const pl: GuideSet = {
     },
     lovetester: {
       intro:
-        "Zagraj za darmo w Love Tester: retro automat miłości dla dwojga. Zamiast zgadywać po imionach, sprawdza coś prawdziwego: czy potraficie stukać w tym samym rytmie. Każde ma swój przycisk; im bliżej siebie wypadną stuknięcia, tym goręcej na mierniku, od Lodowato do Bratnich dusz. Na jednym telefonie lub klawiaturze, z Hopsem jako partnerem albo na dwóch telefonach z linkiem.",
+        "Zagraj za darmo w Love Tester: retro automat miłości dla dwojga. Zamiast zgadywać po imionach, sprawdza coś prawdziwego: czy potraficie stukać w tym samym rytmie. Każde ma swój przycisk; im bliżej siebie wypadną stuknięcia, tym goręcej na mierniku, od Lodowato do Bratnich dusz. Na jednym telefonie lub klawiaturze, albo na dwóch telefonach z linkiem.",
       howTo: [
         "Wpiszcie imiona, wybierzcie rytm (Wolny taniec, Popowe zauroczenie albo Szybka randka) i naciśnijcie Uruchom maszynę.",
         "Po odliczaniu pierścienie lecą w stronę serca. Stuknij w swój przycisk, gdy pierścień do niego dotrze. Na klawiaturze lewy przycisk to A, prawy to L.",
@@ -372,7 +372,7 @@ const pl: GuideSet = {
       faq: [
         ["Jak działa Love Tester?", "Mierzy rytm, nie imiona. Przy każdym uderzeniu oboje stukacie, a im bliżej siebie i rytmu, tym wyższy wynik miłości."],
         ["Czy możemy grać na dwóch telefonach?", "Tak. Wybierzcie Online i wyślij partnerowi link. Oboje naciskacie Gotowe, a maszyna odlicza wam start w tej samej chwili."],
-        ["Czy mogę grać sam?", "Wybierz Z Hopsem, a Hops zagra na drugim przycisku. Jest całkiem dobry, ale nie idealny."],
+        ["Czy możemy grać na dwóch telefonach?", "Tak. Wybierz Online, załóż stół i wyślij partnerowi link: każde gra na swoim telefonie."],
       ],
     },
     minddial: {
@@ -455,9 +455,9 @@ const pl: GuideSet = {
     },
     seesaw: {
       intro:
-        "Huśtawka to darmowa kooperacyjna gra zręcznościowa dla dwojga w przeglądarce. Dwoje przyjaciół dzieli deskę na podporze: wskocz na jeden koniec, a drugi wyrzuci twojego partnera w powietrze. Tymi rzutami zbierzcie wszystkie smakołyki na ekranie. Grajcie na jednej klawiaturze, na jednym telefonie z przyciskami dla każdego albo sam, przełączając się między postaciami. 36 poziomów w trzech światach, z pingwinami, króliczkami albo solą i pieprzem.",
+        "Huśtawka to darmowa kooperacyjna gra zręcznościowa dla dwojga w przeglądarce. Dwoje przyjaciół dzieli deskę na podporze: wskocz na jeden koniec, a drugi wyrzuci twojego partnera w powietrze. Tymi rzutami zbierzcie wszystkie smakołyki na ekranie. Grajcie na jednej klawiaturze, na jednym telefonie z przyciskami dla każdego albo online na dwóch telefonach z linkiem. 36 poziomów w trzech światach, z pingwinami, króliczkami albo solą i pieprzem.",
       howTo: [
-        "Gracz 1 chodzi A i D, skacze W i tupie S. Gracz 2 używa strzałek. Na telefonie każdy ma swoją stronę ekranu. W trybie Solo naciśnij Tab albo przycisk zmiany, żeby wybrać, kim sterujesz.",
+        "Gracz 1 chodzi A i D, skacze W i tupie S. Gracz 2 używa strzałek. Na telefonie każdy ma swoją stronę ekranu.",
         "Stań na końcu huśtawki. Gdy partner wyląduje na drugim końcu, twój podskoczy i wyrzuci cię w powietrze.",
         "Im mocniej ktoś wyląduje, tym wyżej poleci drugi: zeskocz z wysokiego bloku albo w powietrzu wciśnij w dół, żeby tupnąć w deskę.",
         "W locie skręcaj w lewo albo w prawo, żeby złapać smakołyk albo półkę. Zbierz wszystkie smakołyki, żeby zaliczyć poziom; szybko, a dostaniesz trzy gwiazdki.",
@@ -465,19 +465,19 @@ const pl: GuideSet = {
       tips: [
         "Przed rzutem sprawdź, czy ten, kto ma lecieć, stoi na samym końcu deski: stamtąd leci najwyżej.",
         "Nie wyszło? Deska zostaje przechylona w twoją stronę, partner musi tylko znowu wskoczyć.",
-        "W trybie Solo sterowanie samo przechodzi na wyrzuconą postać, więc od razu możesz kierować lotem.",
+        "Daleko od siebie? Wybierz Online i wyślij link: każde gra na swoim telefonie.",
       ],
       faq: [
-        ["Czy mogę grać w Huśtawkę sam?", "Tak. Wybierz Solo i przełączaj się między postaciami Tabem albo przyciskiem zmiany. Gdy ktoś zostanie wyrzucony, sterowanie przechodzi na niego, żebyś mógł kierować lotem."],
+        ["Czy możemy grać na dwóch telefonach?", "Tak. Wybierz Online, załóż stół i wyślij partnerowi link: każde gra na swoim telefonie."],
         ["Czy dwie osoby mogą grać na jednym telefonie?", "Tak. W trybie Dwóch graczy każdy ma przyciski po swojej stronie ekranu: w lewo, w prawo, skok i tupnięcie."],
         ["Jak zdobyć trzy gwiazdki?", "Zbierz szybko wszystkie smakołyki. Każdy poziom ma czas do pobicia: pobij go po trzy gwiazdki, trochę dłużej daje dwie."],
       ],
     },
     heartstring: {
       intro:
-        "Heartstring to darmowa platformówka w kooperacji dla dwojga, prosto w przeglądarce. Rosę i Blu, dwa małe duszki-lampiony, łączy jedna świecąca nitka, a każdy dach kończy się dopiero wtedy, gdy oboje dojdziecie do drzwi z lampionem. Grajcie na jednej klawiaturze (WASD i strzałki), na jednym telefonie z przyciskami dla każdego albo w pojedynkę, przełączając się między postaciami. Dwanaście ręcznie zrobionych poziomów, bez pobierania.",
+        "Heartstring to darmowa platformówka w kooperacji dla dwojga, prosto w przeglądarce. Rosę i Blu, dwa małe duszki-lampiony, łączy jedna świecąca nitka, a każdy dach kończy się dopiero wtedy, gdy oboje dojdziecie do drzwi z lampionem. Grajcie na jednej klawiaturze (WASD i strzałki), na jednym telefonie z przyciskami dla każdego albo online na dwóch telefonach z linkiem. Dwanaście ręcznie zrobionych poziomów, bez pobierania.",
       howTo: [
-        "Rosa chodzi klawiszami A i D, skacze W i ciągnie S. Blu używa strzałek. Na telefonie każde z was bierze jedną stronę ekranu. W trybie Solo zmieniasz postać klawiszem Tab albo przyciskiem przełączania.",
+        "Rosa chodzi klawiszami A i D, skacze W i ciągnie S. Blu używa strzałek. Na telefonie każde z was bierze jedną stronę ekranu.",
         "Nitka jest krótka: gdy się napina, zatrzymuje was, a kto stoi na twardym gruncie, trzyma tego w powietrzu.",
         "Różowe bloki trzymają tylko Rosę, a niebieskie tylko Blu. Kamień trzyma oboje. Różowe ściany zatrzymują Rosę i przepuszczają Blu, a niebieskie odwrotnie.",
         "Stań na płytce, żeby otworzyć jej bramę albo zapalić świetlny most. Kolce odsyłają was oboje na początek poziomu.",
@@ -489,7 +489,7 @@ const pl: GuideSet = {
         "Wisisz na nitce? Wciśnij w lewo albo w prawo, żeby rozbujać się do gwiazdki.",
       ],
       faq: [
-        ["Czy w Heartstring da się grać samemu?", "Tak. Wybierz Solo i przełączaj się między Rosą a Blu klawiszem Tab albo przyciskiem; postać, której nie sterujesz, stoi i trzyma nitkę."],
+        ["Czy możemy grać na dwóch telefonach?", "Tak. Wybierz Online, załóż stół i wyślij partnerowi link: każde gra na swoim telefonie."],
         ["Czy dwie osoby mogą grać na jednym telefonie?", "Tak. W trybie Dwoje graczy każde ma swoje przyciski po swojej stronie ekranu: chodzenie, skok i ciągnięcie."],
         ["Jak zdobyć trzy gwiazdki?", "Zbierzcie wszystkie trzy gwiazdki z poziomu, zanim oboje wejdziecie do drzwi. Do niektórych dociera tylko Rosa albo tylko Blu."],
       ],

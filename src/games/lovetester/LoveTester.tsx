@@ -421,7 +421,6 @@ export function LoveTester({ locale }: { locale: Locale }) {
 
   const modes = [
     { id: "same", label: x.same },
-    { id: "hops", label: x.hops },
     ...(onlineMode(table, embedded, "online", o.online) as { id: string; label: string }[]),
   ];
 

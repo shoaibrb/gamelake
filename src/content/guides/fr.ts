@@ -357,7 +357,7 @@ const fr: GuideSet = {
     },
     lovetester: {
       intro:
-        "Jouez gratuitement au Love Tester : une machine à amour d'arcade rétro pour deux. Au lieu de deviner à partir de vos prénoms, elle teste quelque chose de vrai : savez-vous taper sur le même temps ? Chacun a son bouton ; plus vos tapes tombent ensemble, plus la jauge chauffe, de Glacial à Âmes sœurs. Sur un téléphone ou un clavier, avec Hops comme partenaire, ou sur deux téléphones avec un lien.",
+        "Jouez gratuitement au Love Tester : une machine à amour d'arcade rétro pour deux. Au lieu de deviner à partir de vos prénoms, elle teste quelque chose de vrai : savez-vous taper sur le même temps ? Chacun a son bouton ; plus vos tapes tombent ensemble, plus la jauge chauffe, de Glacial à Âmes sœurs. Sur un téléphone ou un clavier, ou sur deux téléphones avec un lien.",
       howTo: [
         "Entrez vos prénoms, choisissez un rythme (Slow, Coup de foudre pop ou Speed dating) et appuyez sur Lancer la machine.",
         "Après le décompte, des anneaux filent vers le cœur. Tape ton bouton quand un anneau l'atteint. Au clavier, le bouton gauche est A et le droit L.",
@@ -372,7 +372,7 @@ const fr: GuideSet = {
       faq: [
         ["Comment marche le Love Tester ?", "Il mesure le rythme, pas les prénoms. À chaque temps vous tapez tous les deux ; plus vos tapes sont proches entre elles et du temps, plus le score d'amour monte."],
         ["Peut-on jouer sur deux téléphones ?", "Oui. Choisissez En ligne et envoie le lien à l'autre. Vous appuyez tous les deux sur Prêt et la machine vous lance en même temps."],
-        ["Peut-on jouer seul ?", "Choisis Avec Hops et Hops joue l'autre bouton. Il se débrouille bien, sans être parfait."],
+        ["Peut-on jouer sur deux téléphones ?", "Oui. Choisis En ligne, crée une table et envoie le lien à ton partenaire : chacun joue sur son téléphone."],
       ],
     },
     minddial: {
@@ -455,9 +455,9 @@ const fr: GuideSet = {
     },
     seesaw: {
       intro:
-        "Bascule est un jeu d'équilibre coopératif à deux, gratuit dans ton navigateur. Deux amis partagent une planche posée sur un appui : saute sur un bout et l'autre bout envoie ton partenaire en l'air. Sers-toi de ces lancers pour ramasser toutes les friandises de l'écran. Joue sur un clavier, sur un téléphone avec des boutons pour chacun, ou seul en passant de l'un à l'autre. 36 niveaux dans trois mondes, avec des pingouins, des lapins ou le sel et le poivre.",
+        "Bascule est un jeu d'équilibre coopératif à deux, gratuit dans ton navigateur. Deux amis partagent une planche posée sur un appui : saute sur un bout et l'autre bout envoie ton partenaire en l'air. Sers-toi de ces lancers pour ramasser toutes les friandises de l'écran. Joue sur un clavier, sur un téléphone avec des boutons pour chacun, ou en ligne sur deux téléphones avec un lien. 36 niveaux dans trois mondes, avec des pingouins, des lapins ou le sel et le poivre.",
       howTo: [
-        "Le joueur 1 bouge avec Q et D, saute avec Z et plonge avec S. Le joueur 2 utilise les flèches. Sur téléphone, chacun prend un côté de l'écran. En Solo, appuie sur Tab ou sur le bouton de changement pour choisir qui tu diriges.",
+        "Le joueur 1 bouge avec Q et D, saute avec Z et plonge avec S. Le joueur 2 utilise les flèches. Sur téléphone, chacun prend un côté de l'écran.",
         "Place-toi sur un bout de la bascule. Quand ton partenaire retombe sur l'autre bout, le tien se lève et te propulse en l'air.",
         "Plus la chute est forte, plus le lancer est haut : laisse-toi tomber d'un bloc haut ou appuie vers le bas en l'air pour plonger sur la planche.",
         "En vol, dirige-toi à gauche ou à droite pour attraper une friandise ou un rebord. Ramasse toutes les friandises pour finir le niveau ; sois rapide pour trois étoiles.",
@@ -465,19 +465,19 @@ const fr: GuideSet = {
       tips: [
         "Avant un lancer, vérifie que celui qui va voler est bien au bout de la planche : c'est là que ça lance le plus haut.",
         "Raté ? La planche reste penchée de ton côté, ton partenaire n'a qu'à resauter.",
-        "En Solo, l'ami qui s'envole prend la main tout seul : tu peux diriger son vol tout de suite.",
+        "Loin l'un de l'autre ? Choisis En ligne et envoie le lien : chacun joue sur son téléphone.",
       ],
       faq: [
-        ["Peut-on jouer à Bascule seul ?", "Oui. Choisis Solo et passe de l'un à l'autre avec Tab ou le bouton de changement. Quand l'un s'envole, la main passe à lui pour que tu diriges le vol."],
+        ["Peut-on jouer sur deux téléphones ?", "Oui. Choisis En ligne, crée une table et envoie le lien à ton partenaire : chacun joue sur son téléphone."],
         ["Peut-on jouer à deux sur un téléphone ?", "Oui. En Deux joueurs, chacun a ses boutons de son côté de l'écran : gauche, droite, sauter et plonger."],
         ["Comment avoir trois étoiles ?", "Ramasse toutes les friandises vite. Chaque niveau a un temps à battre : fais mieux pour trois étoiles, un peu plus lent pour deux."],
       ],
     },
     heartstring: {
       intro:
-        "Heartstring est un jeu de plateforme coopératif gratuit à deux, dans le navigateur. Rosa et Blu, deux petits esprits-lanternes, sont reliés par un fil lumineux, et chaque toit ne s'ouvre que lorsque vous atteignez tous les deux la porte-lanterne. Jouez sur un clavier (ZQSD et les flèches), sur un téléphone avec des boutons pour chacun, ou seul en passant de l'un à l'autre. Douze niveaux faits main, sans téléchargement.",
+        "Heartstring est un jeu de plateforme coopératif gratuit à deux, dans le navigateur. Rosa et Blu, deux petits esprits-lanternes, sont reliés par un fil lumineux, et chaque toit ne s'ouvre que lorsque vous atteignez tous les deux la porte-lanterne. Jouez sur un clavier (ZQSD et les flèches), sur un téléphone avec des boutons pour chacun, ou en ligne sur deux téléphones avec un lien. Douze niveaux faits main, sans téléchargement.",
       howTo: [
-        "Rosa avance avec Q et D, saute avec Z et tire avec S. Blu utilise les flèches. Sur téléphone, chacun prend un côté de l'écran. En Solo, appuyez sur Tab ou le bouton de changement pour choisir qui vous dirigez.",
+        "Rosa avance avec Q et D, saute avec Z et tire avec S. Blu utilise les flèches. Sur téléphone, chacun prend un côté de l'écran.",
         "Le fil est court : quand il est tendu, il vous retient, et celui qui a les pieds sur un sol ferme retient celui qui est en l'air.",
         "Les blocs roses ne portent que Rosa et les bleus que Blu. La pierre porte les deux. Les murs roses arrêtent Rosa et laissent passer Blu, et les bleus l'inverse.",
         "Montez sur une dalle pour ouvrir sa grille ou allumer un pont de lumière. Les pics vous renvoient tous deux au début du niveau.",
@@ -489,7 +489,7 @@ const fr: GuideSet = {
         "Suspendu au fil ? Appuyez à gauche ou à droite pour vous balancer vers une étoile.",
       ],
       faq: [
-        ["Peut-on jouer à Heartstring seul ?", "Oui. Choisissez Solo et passez de Rosa à Blu avec Tab ou le bouton de changement ; celui que vous ne dirigez pas reste immobile et tient le fil."],
+        ["Peut-on jouer sur deux téléphones ?", "Oui. Choisis En ligne, crée une table et envoie le lien à ton partenaire : chacun joue sur son téléphone."],
         ["Peut-on jouer à deux sur un téléphone ?", "Oui. En Deux joueurs, chacun a ses boutons de son côté de l'écran : avancer, sauter et tirer."],
         ["Comment obtenir trois étoiles ?", "Ramassez les trois étoiles du niveau avant d'entrer tous les deux dans la porte. Certaines ne sont accessibles qu'à Rosa ou qu'à Blu."],
       ],

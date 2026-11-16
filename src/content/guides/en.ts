@@ -357,7 +357,7 @@ const en: GuideSet = {
     },
     lovetester: {
       intro:
-        "Play the Love Tester free online: a retro arcade love machine for two. Instead of guessing from your names, it tests something real: whether you can tap to the same beat. Each of you gets a thumb pad; the closer your taps land together, the hotter the meter, from Ice cold to Soulmates. Play on one phone or keyboard, with Hops as your partner, or on two phones with an invite link.",
+        "Play the Love Tester free online: a retro arcade love machine for two. Instead of guessing from your names, it tests something real: whether you can tap to the same beat. Each of you gets a thumb pad; the closer your taps land together, the hotter the meter, from Ice cold to Soulmates. Play on one phone or keyboard, or on two phones with an invite link.",
       howTo: [
         "Type your names, pick a track (Slow dance, Pop crush or Speed date) and press Start the machine.",
         "After the count-in, rings fly in toward the heart. Tap your pad when a ring reaches it. On a keyboard, the left pad is A and the right pad is L.",
@@ -372,7 +372,7 @@ const en: GuideSet = {
       faq: [
         ["How does the Love Tester work?", "It measures timing, not names. Each beat you both tap, and the closer your taps land to each other and to the beat, the higher your love score."],
         ["Can we play on two phones?", "Yes. Choose Online and send your partner the link. You both press Ready and the machine counts you in at the same moment."],
-        ["Can I play alone?", "Pick With Hops and Hops plays the other pad. He's pretty good, but not perfect."],
+        ["Can we play on two phones?", "Yes. Pick Online, create a table and send your partner the link: each of you plays on your own phone."],
       ],
     },
     minddial: {
@@ -455,9 +455,9 @@ const en: GuideSet = {
     },
     seesaw: {
       intro:
-        "Seesaw is a free co-op balancing game for two in your browser. Two friends share a plank on a pivot: jump down onto one end and the other end flings your partner into the air. Use those throws to collect every treat on the screen. Play on one keyboard, on one phone with a pad set each, or alone by switching between them. 36 levels in three worlds, with penguins, bunnies or salt and pepper.",
+        "Seesaw is a free co-op balancing game for two in your browser. Two friends share a plank on a pivot: jump down onto one end and the other end flings your partner into the air. Use those throws to collect every treat on the screen. Play on one keyboard, on one phone with a pad set each, or online on two phones with an invite link. 36 levels in three worlds, with penguins, bunnies or salt and pepper.",
       howTo: [
-        "Player 1 moves with A and D, jumps with W and slams with S. Player 2 uses the arrow keys. On a phone, each of you takes one side of the screen. In Solo, press Tab or the switch button to change who you steer.",
+        "Player 1 moves with A and D, jumps with W and slams with S. Player 2 uses the arrow keys. On a phone, each of you takes one side of the screen.",
         "Stand on one end of a seesaw. When your partner lands on the other end, your end shoots up and throws you into the air.",
         "The harder the landing, the higher the throw: fall from a tall block, or press down in the air to slam onto the plank.",
         "While you fly, steer left or right to reach a treat or a ledge. Collect every treat to clear the level; finish fast for three stars.",
@@ -465,19 +465,19 @@ const en: GuideSet = {
       tips: [
         "Before a throw, check that the one being thrown stands right at the end of the plank: that's where it throws highest.",
         "Missed? The plank stays tipped your way, so your partner only has to hop on again.",
-        "In Solo, the friend who gets thrown takes the controls by themselves, so you can steer straight away.",
+        "Apart? Pick Online and send the invite link: each of you plays on your own phone.",
       ],
       faq: [
-        ["Can I play Seesaw alone?", "Yes. Pick Solo and switch between the two with Tab or the switch button. When one is thrown, the controls jump to them so you can steer the flight."],
+        ["Can we play on two phones?", "Yes. Pick Online, create a table and send your partner the link: each of you plays on your own phone."],
         ["Can two people play on one phone?", "Yes. In Two players each of you gets buttons on your own side of the screen: left, right, jump and slam."],
         ["How do I get three stars?", "Collect every treat quickly. Each level has a target time: beat it for three stars, take a little longer for two."],
       ],
     },
     heartstring: {
       intro:
-        "Heartstring is a free co-op platformer for two, right in your browser. Rosa and Blu, two little lantern spirits, are tied together by one glowing string, and every rooftop only opens when you both reach the lantern door. Play on one keyboard (WASD and the arrows), on one phone with a pad set each, or alone by switching between them. Twelve hand-made levels, no download.",
+        "Heartstring is a free co-op platformer for two, right in your browser. Rosa and Blu, two little lantern spirits, are tied together by one glowing string, and every rooftop only opens when you both reach the lantern door. Play on one keyboard (WASD and the arrows), on one phone with a pad set each, or online on two phones with an invite link. Twelve hand-made levels, no download.",
       howTo: [
-        "Rosa moves with A and D, jumps with W and pulls with S. Blu uses the arrow keys. On a phone, each of you takes one side of the screen. In Solo, press Tab or the switch button to change who you steer.",
+        "Rosa moves with A and D, jumps with W and pulls with S. Blu uses the arrow keys. On a phone, each of you takes one side of the screen.",
         "The string is short: when it is tight, it holds you back, and whoever stands on firm ground holds the one in the air.",
         "Pink blocks only hold Rosa and blue blocks only hold Blu. Stone holds both. Pink walls stop Rosa but let Blu through, and blue walls the other way round.",
         "Stand on a plate to open its gate, or to light up a glow bridge. Spikes send you both back to the start of the level.",
@@ -489,7 +489,7 @@ const en: GuideSet = {
         "Dangling on the string? Press left or right to swing towards a star.",
       ],
       faq: [
-        ["Can I play Heartstring alone?", "Yes. Pick Solo and switch between Rosa and Blu with Tab or the switch button; whoever you are not steering stands still and holds the string."],
+        ["Can we play on two phones?", "Yes. Pick Online, create a table and send your partner the link: each of you plays on your own phone."],
         ["Can two people play on one phone?", "Yes. In Two players each of you gets a set of buttons on your own side of the screen: move, jump and pull."],
         ["How do I get three stars?", "Collect all three stars in a level before you both step into the door. Some stars sit where only Rosa or only Blu can reach."],
       ],

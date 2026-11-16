@@ -357,7 +357,7 @@ const de: GuideSet = {
     },
     lovetester: {
       intro:
-        "Spiel den Love Tester kostenlos online: eine Retro-Liebesmaschine aus der Spielhalle für zwei. Statt aus euren Namen zu raten, testet sie etwas Echtes: ob ihr im selben Takt tippen könnt. Jeder hat eine Daumentaste; je näher eure Tipper beieinander liegen, desto heißer die Anzeige, von Eiskalt bis Seelenverwandt. Auf einem Handy oder einer Tastatur, mit Hops als Partner oder auf zwei Handys per Link.",
+        "Spiel den Love Tester kostenlos online: eine Retro-Liebesmaschine aus der Spielhalle für zwei. Statt aus euren Namen zu raten, testet sie etwas Echtes: ob ihr im selben Takt tippen könnt. Jeder hat eine Daumentaste; je näher eure Tipper beieinander liegen, desto heißer die Anzeige, von Eiskalt bis Seelenverwandt. Auf einem Handy oder einer Tastatur, oder auf zwei Handys per Link.",
       howTo: [
         "Gebt eure Namen ein, wählt einen Takt (Langsamer Tanz, Pop-Schwarm oder Speed-Date) und tippt auf Maschine starten.",
         "Nach dem Einzählen fliegen Ringe auf das Herz zu. Tippe auf deine Taste, wenn ein Ring es erreicht. Auf der Tastatur ist links A und rechts L.",
@@ -372,7 +372,7 @@ const de: GuideSet = {
       faq: [
         ["Wie funktioniert der Love Tester?", "Er misst Timing, nicht Namen. Bei jedem Schlag tippt ihr beide, und je näher eure Tipper beieinander und am Takt liegen, desto höher euer Liebeswert."],
         ["Können wir auf zwei Handys spielen?", "Ja. Wählt Online und schick deinem Schatz den Link. Ihr tippt beide auf Bereit, und die Maschine zählt euch gleichzeitig ein."],
-        ["Kann ich allein spielen?", "Wähle Mit Hops, dann spielt Hops die andere Taste. Er ist ziemlich gut, aber nicht perfekt."],
+        ["Können wir auf zwei Handys spielen?", "Ja. Wähl Online, erstell einen Tisch und schick deinem Partner den Link: Jeder spielt auf seinem eigenen Handy."],
       ],
     },
     minddial: {
@@ -455,9 +455,9 @@ const de: GuideSet = {
     },
     seesaw: {
       intro:
-        "Wippe ist ein kostenloses Koop-Balancespiel für zwei im Browser. Zwei Freunde teilen sich ein Brett auf einem Drehpunkt: Spring auf ein Ende, und das andere Ende schleudert deinen Partner in die Luft. Mit diesen Würfen sammelt ihr alle Leckereien auf dem Bildschirm. Spielt an einer Tastatur, auf einem Handy mit eigenen Tasten für jeden oder allein, indem du zwischen beiden wechselst. 36 Level in drei Welten, mit Pinguinen, Häschen oder Salz und Pfeffer.",
+        "Wippe ist ein kostenloses Koop-Balancespiel für zwei im Browser. Zwei Freunde teilen sich ein Brett auf einem Drehpunkt: Spring auf ein Ende, und das andere Ende schleudert deinen Partner in die Luft. Mit diesen Würfen sammelt ihr alle Leckereien auf dem Bildschirm. Spielt an einer Tastatur, auf einem Handy mit eigenen Tasten für jeden oder online auf zwei Handys per Einladungslink. 36 Level in drei Welten, mit Pinguinen, Häschen oder Salz und Pfeffer.",
       howTo: [
-        "Spieler 1 läuft mit A und D, springt mit W und stampft mit S. Spieler 2 nimmt die Pfeiltasten. Auf dem Handy hat jeder eine Seite des Bildschirms. Allein wechselst du mit Tab oder dem Wechselknopf, wen du steuerst.",
+        "Spieler 1 läuft mit A und D, springt mit W und stampft mit S. Spieler 2 nimmt die Pfeiltasten. Auf dem Handy hat jeder eine Seite des Bildschirms.",
         "Stell dich auf ein Ende der Wippe. Landet dein Partner auf dem anderen Ende, schnellt deins hoch und wirft dich in die Luft.",
         "Je härter die Landung, desto höher der Wurf: Lass dich von einem hohen Block fallen oder drück in der Luft nach unten, um aufs Brett zu stampfen.",
         "Im Flug lenkst du nach links oder rechts zu einer Leckerei oder einem Vorsprung. Sammle alle Leckereien, um das Level zu schaffen; sei schnell für drei Sterne.",
@@ -465,19 +465,19 @@ const de: GuideSet = {
       tips: [
         "Prüf vor einem Wurf, ob der Fliegende ganz am Ende des Bretts steht: Dort wirft es am höchsten.",
         "Daneben? Das Brett bleibt zu deiner Seite gekippt, dein Partner muss nur wieder draufspringen.",
-        "Allein übernimmst du automatisch den, der geworfen wird, und kannst sofort lenken.",
+        "Nicht am selben Ort? Wähl Online und schick den Link: Jeder spielt auf seinem Handy.",
       ],
       faq: [
-        ["Kann ich Wippe allein spielen?", "Ja. Wähl Allein und wechsle mit Tab oder dem Wechselknopf zwischen beiden. Wird einer geworfen, springt die Steuerung zu ihm, damit du den Flug lenken kannst."],
+        ["Können wir auf zwei Handys spielen?", "Ja. Wähl Online, erstell einen Tisch und schick deinem Partner den Link: Jeder spielt auf seinem eigenen Handy."],
         ["Können zwei auf einem Handy spielen?", "Ja. Bei Zwei Spieler hat jeder Knöpfe auf seiner Seite des Bildschirms: links, rechts, springen und stampfen."],
         ["Wie bekomme ich drei Sterne?", "Sammle alle Leckereien schnell. Jedes Level hat eine Zielzeit: Schlag sie für drei Sterne, etwas länger gibt zwei."],
       ],
     },
     heartstring: {
       intro:
-        "Heartstring ist ein kostenloses Koop-Jump-'n'-Run für zwei, direkt im Browser. Rosa und Blu, zwei kleine Laternengeister, hängen an einem leuchtenden Faden, und jedes Dach ist erst geschafft, wenn ihr beide die Laternentür erreicht. Spielt an einer Tastatur (WASD und Pfeiltasten), auf einem Handy mit eigenen Knöpfen für jeden oder allein, indem ihr zwischen beiden wechselt. Zwölf handgebaute Level, kein Download.",
+        "Heartstring ist ein kostenloses Koop-Jump-'n'-Run für zwei, direkt im Browser. Rosa und Blu, zwei kleine Laternengeister, hängen an einem leuchtenden Faden, und jedes Dach ist erst geschafft, wenn ihr beide die Laternentür erreicht. Spielt an einer Tastatur (WASD und Pfeiltasten), auf einem Handy mit eigenen Knöpfen für jeden oder online auf zwei Handys per Einladungslink. Zwölf handgebaute Level, kein Download.",
       howTo: [
-        "Rosa läuft mit A und D, springt mit W und zieht mit S. Blu nutzt die Pfeiltasten. Auf dem Handy nimmt jeder eine Seite des Bildschirms. Im Solo wechselt ihr mit Tab oder dem Wechselknopf, wen ihr steuert.",
+        "Rosa läuft mit A und D, springt mit W und zieht mit S. Blu nutzt die Pfeiltasten. Auf dem Handy nimmt jeder eine Seite des Bildschirms.",
         "Der Faden ist kurz: Ist er straff, hält er euch zurück, und wer festen Boden unter den Füßen hat, hält den in der Luft.",
         "Rosa Blöcke tragen nur Rosa, blaue nur Blu. Stein trägt beide. Rosa Wände halten Rosa auf und lassen Blu durch, blaue Wände umgekehrt.",
         "Stellt euch auf eine Platte, um ihr Tor zu öffnen oder eine Leuchtbrücke anzuschalten. Stacheln schicken euch beide zurück zum Levelstart.",
@@ -489,7 +489,7 @@ const de: GuideSet = {
         "Hängst du am Faden? Drück links oder rechts, um zu einem Stern zu schwingen.",
       ],
       faq: [
-        ["Kann ich Heartstring allein spielen?", "Ja. Wählt Solo und wechselt mit Tab oder dem Wechselknopf zwischen Rosa und Blu; wen ihr nicht steuert, bleibt stehen und hält den Faden."],
+        ["Können wir auf zwei Handys spielen?", "Ja. Wähl Online, erstell einen Tisch und schick deinem Partner den Link: Jeder spielt auf seinem eigenen Handy."],
         ["Können zwei auf einem Handy spielen?", "Ja. Bei Zwei Spieler hat jeder seine Knöpfe auf seiner Seite des Bildschirms: laufen, springen und ziehen."],
         ["Wie bekomme ich drei Sterne?", "Sammelt alle drei Sterne eines Levels, bevor ihr beide in die Tür geht. Manche erreicht nur Rosa oder nur Blu."],
       ],

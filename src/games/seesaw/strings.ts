@@ -47,6 +47,9 @@ type S = {
   levelN: (n: number) => string;
   switchTo: (name: string) => string;
   treats: string;
+  startWorld: string;
+  onlineIntro: string;
+  youAre: (name: string) => string;
 };
 
 const en: S = {
@@ -108,6 +111,9 @@ const en: S = {
   levelN: (n) => `Level ${n}`,
   switchTo: (name) => `Switch to ${name}`,
   treats: "Treats",
+  startWorld: "Start in",
+  onlineIntro: "Play together on two devices: each of you steers your own friend. Send your partner the link.",
+  youAre: (name) => `You're ${name}`,
 };
 
 const es: S = {
@@ -169,6 +175,9 @@ const es: S = {
   levelN: (n) => `Nivel ${n}`,
   switchTo: (name) => `Cambiar a ${name}`,
   treats: "Premios",
+  startWorld: "Empezar en",
+  onlineIntro: "Jugad juntos en dos dispositivos: cada uno maneja a su personaje. Envía el enlace a tu pareja.",
+  youAre: (name) => `Eres ${name}`,
 };
 
 const pt: S = {
@@ -230,6 +239,9 @@ const pt: S = {
   levelN: (n) => `Fase ${n}`,
   switchTo: (name) => `Trocar para ${name}`,
   treats: "Petiscos",
+  startWorld: "Começar em",
+  onlineIntro: "Joguem juntos em dois aparelhos: cada um controla o seu personagem. Mande o link para sua dupla.",
+  youAre: (name) => `Você é ${name}`,
 };
 
 const tr: S = {
@@ -291,6 +303,9 @@ const tr: S = {
   levelN: (n) => `Bölüm ${n}`,
   switchTo: (name) => `${name} karakterine geç`,
   treats: "Ödüller",
+  startWorld: "Başlangıç",
+  onlineIntro: "İki cihazda birlikte oynayın: herkes kendi karakterini yönetir. Bağlantıyı partnerine gönder.",
+  youAre: (name) => `Sen ${name}'sin`,
 };
 
 const fr: S = {
@@ -352,6 +367,9 @@ const fr: S = {
   levelN: (n) => `Niveau ${n}`,
   switchTo: (name) => `Passer à ${name}`,
   treats: "Friandises",
+  startWorld: "Commencer dans",
+  onlineIntro: "Jouez ensemble sur deux appareils : chacun dirige son personnage. Envoie le lien à ton partenaire.",
+  youAre: (name) => `Tu es ${name}`,
 };
 
 const de: S = {
@@ -413,6 +431,9 @@ const de: S = {
   levelN: (n) => `Level ${n}`,
   switchTo: (name) => `Zu ${name} wechseln`,
   treats: "Leckereien",
+  startWorld: "Start in",
+  onlineIntro: "Spielt zusammen auf zwei Geräten: Jeder steuert seine eigene Figur. Schick deinem Partner den Link.",
+  youAre: (name) => `Du bist ${name}`,
 };
 
 const pl: S = {
@@ -474,6 +495,9 @@ const pl: S = {
   levelN: (n) => `Poziom ${n}`,
   switchTo: (name) => `Przełącz na: ${name}`,
   treats: "Smakołyki",
+  startWorld: "Zacznij w",
+  onlineIntro: "Grajcie razem na dwóch urządzeniach: każde steruje swoją postacią. Wyślij partnerowi link.",
+  youAre: (name) => `Grasz jako ${name}`,
 };
 
 const it: S = {
@@ -535,6 +559,9 @@ const it: S = {
   levelN: (n) => `Livello ${n}`,
   switchTo: (name) => `Passa a ${name}`,
   treats: "Leccornie",
+  startWorld: "Inizia in",
+  onlineIntro: "Giocate insieme su due dispositivi: ognuno guida il suo personaggio. Manda il link al tuo compagno.",
+  youAre: (name) => `Sei ${name}`,
 };
 
 const nl: S = {
@@ -596,6 +623,9 @@ const nl: S = {
   levelN: (n) => `Level ${n}`,
   switchTo: (name) => `Wissel naar ${name}`,
   treats: "Lekkernijen",
+  startWorld: "Begin in",
+  onlineIntro: "Speel samen op twee apparaten: ieder bestuurt zijn eigen figuurtje. Stuur je maatje de link.",
+  youAre: (name) => `Jij bent ${name}`,
 };
 
 const sv: S = {
@@ -657,6 +687,9 @@ const sv: S = {
   levelN: (n) => `Bana ${n}`,
   switchTo: (name) => `Byt till ${name}`,
   treats: "Godbitar",
+  startWorld: "Börja i",
+  onlineIntro: "Spela tillsammans på två enheter: var och en styr sin egen figur. Skicka länken till din kompis.",
+  youAre: (name) => `Du är ${name}`,
 };
 
 const ALL: Record<Locale, S> = { en, es, pt, tr, fr, de, pl, it, nl, sv };

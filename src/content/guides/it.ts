@@ -356,7 +356,7 @@ const it: GuideSet = {
     },
     lovetester: {
       intro:
-        "Gioca gratis al Love Tester: una macchina dell'amore da sala giochi rétro per due. Invece di indovinare dai vostri nomi, misura qualcosa di vero: se riuscite a toccare a tempo insieme. Ognuno ha il suo pulsante; più i vostri tocchi cadono vicini, più si scalda il misuratore, da Gelido ad Anime gemelle. Su un telefono o una tastiera, con Hops come partner o su due telefoni con un link.",
+        "Gioca gratis al Love Tester: una macchina dell'amore da sala giochi rétro per due. Invece di indovinare dai vostri nomi, misura qualcosa di vero: se riuscite a toccare a tempo insieme. Ognuno ha il suo pulsante; più i vostri tocchi cadono vicini, più si scalda il misuratore, da Gelido ad Anime gemelle. Su un telefono o una tastiera, o su due telefoni con un link.",
       howTo: [
         "Scrivete i vostri nomi, scegliete un ritmo (Lento, Cotta pop o Speed date) e premete Accendi la macchina.",
         "Dopo il conto alla rovescia, gli anelli volano verso il cuore. Tocca il tuo pulsante quando un anello lo raggiunge. Da tastiera, il pulsante sinistro è A e il destro L.",
@@ -371,7 +371,7 @@ const it: GuideSet = {
       faq: [
         ["Come funziona il Love Tester?", "Misura il tempo, non i nomi. A ogni battito toccate entrambi, e più i tocchi sono vicini tra loro e al tempo, più alto è il punteggio d'amore."],
         ["Possiamo giocare su due telefoni?", "Sì. Scegliete Online e manda il link al partner. Premete entrambi Pronto e la macchina vi dà l'attacco nello stesso momento."],
-        ["Posso giocare da solo?", "Scegli Con Hops e Hops suona l'altro pulsante. È bravo, ma non perfetto."],
+        ["Possiamo giocare su due telefoni?", "Sì. Scegli Online, crea un tavolo e manda il link al tuo compagno: ognuno gioca sul suo telefono."],
       ],
     },
     minddial: {
@@ -454,9 +454,9 @@ const it: GuideSet = {
     },
     seesaw: {
       intro:
-        "Altalena è un gioco cooperativo di equilibrio per due, gratis nel browser. Due amici condividono un'asse su un perno: salta su un'estremità e l'altra lancia in aria il tuo compagno. Usa questi lanci per raccogliere tutte le leccornie sullo schermo. Gioca su una tastiera, su un telefono con i comandi per ciascuno, o da solo passando dall'uno all'altro. 36 livelli in tre mondi, con pinguini, coniglietti o sale e pepe.",
+        "Altalena è un gioco cooperativo di equilibrio per due, gratis nel browser. Due amici condividono un'asse su un perno: salta su un'estremità e l'altra lancia in aria il tuo compagno. Usa questi lanci per raccogliere tutte le leccornie sullo schermo. Gioca su una tastiera, su un telefono con i comandi per ciascuno, o online su due telefoni con un link. 36 livelli in tre mondi, con pinguini, coniglietti o sale e pepe.",
       howTo: [
-        "Il giocatore 1 si muove con A e D, salta con W e fa il pestone con S. Il giocatore 2 usa le frecce. Sul telefono ognuno usa un lato dello schermo. In Da solo, premi Tab o il pulsante di cambio per scegliere chi guidi.",
+        "Il giocatore 1 si muove con A e D, salta con W e fa il pestone con S. Il giocatore 2 usa le frecce. Sul telefono ognuno usa un lato dello schermo.",
         "Mettiti su un'estremità dell'altalena. Quando il tuo compagno atterra sull'altra, la tua si alza e ti lancia in aria.",
         "Più forte è l'atterraggio, più alto è il lancio: lasciati cadere da un blocco alto o premi giù in aria per un pestone sull'asse.",
         "In volo, spostati a sinistra o a destra per prendere una leccornia o un bordo. Raccogli tutte le leccornie per superare il livello; sii veloce per tre stelle.",
@@ -464,19 +464,19 @@ const it: GuideSet = {
       tips: [
         "Prima di un lancio controlla che chi deve volare sia proprio in punta all'asse: lì il lancio è più alto.",
         "Mancato? L'asse resta inclinata dalla tua parte, al tuo compagno basta risaltare sopra.",
-        "In Da solo, l'amico lanciato passa ai tuoi comandi da solo, così puoi guidare il volo subito.",
+        "Lontani? Scegli Online e manda il link: ognuno gioca sul suo telefono.",
       ],
       faq: [
-        ["Posso giocare ad Altalena da solo?", "Sì. Scegli Da solo e passa dall'uno all'altro con Tab o il pulsante di cambio. Quando uno viene lanciato, i comandi passano a lui per guidare il volo."],
+        ["Possiamo giocare su due telefoni?", "Sì. Scegli Online, crea un tavolo e manda il link al tuo compagno: ognuno gioca sul suo telefono."],
         ["Si può giocare in due su un telefono?", "Sì. In Due giocatori ognuno ha i pulsanti dal proprio lato dello schermo: sinistra, destra, salto e pestone."],
         ["Come ottengo tre stelle?", "Raccogli tutte le leccornie in fretta. Ogni livello ha un tempo da battere: battilo per tre stelle, un po' di più per due."],
       ],
     },
     heartstring: {
       intro:
-        "Heartstring è un platform cooperativo gratis per due, direttamente nel browser. Rosa e Blu, due piccoli spiriti lanterna, sono legati da un filo luminoso, e ogni tetto si supera solo quando arrivate entrambi alla porta della lanterna. Giocate su una tastiera (WASD e frecce), su un telefono con i pulsanti per ognuno o da soli passando dall'uno all'altro. Dodici livelli fatti a mano, senza download.",
+        "Heartstring è un platform cooperativo gratis per due, direttamente nel browser. Rosa e Blu, due piccoli spiriti lanterna, sono legati da un filo luminoso, e ogni tetto si supera solo quando arrivate entrambi alla porta della lanterna. Giocate su una tastiera (WASD e frecce), su un telefono con i pulsanti per ognuno o online su due telefoni con un link. Dodici livelli fatti a mano, senza download.",
       howTo: [
-        "Rosa si muove con A e D, salta con W e tira con S. Blu usa le frecce. Sul telefono ognuno usa un lato dello schermo. In Da solo, premi Tab o il pulsante di cambio per scegliere chi guidi.",
+        "Rosa si muove con A e D, salta con W e tira con S. Blu usa le frecce. Sul telefono ognuno usa un lato dello schermo.",
         "Il filo è corto: quando è teso vi trattiene, e chi sta su un terreno solido regge chi è in aria.",
         "I blocchi rosa reggono solo Rosa e quelli blu solo Blu. La pietra regge entrambi. I muri rosa fermano Rosa e lasciano passare Blu, quelli blu il contrario.",
         "Sali su una piastra per aprire il suo cancello o accendere un ponte di luce. Le punte vi rimandano entrambi all'inizio del livello.",
@@ -488,7 +488,7 @@ const it: GuideSet = {
         "Appeso al filo? Premi sinistra o destra per dondolarti verso una stella.",
       ],
       faq: [
-        ["Posso giocare a Heartstring da solo?", "Sì. Scegli Da solo e passa da Rosa a Blu con Tab o il pulsante di cambio; chi non guidi resta fermo e regge il filo."],
+        ["Possiamo giocare su due telefoni?", "Sì. Scegli Online, crea un tavolo e manda il link al tuo compagno: ognuno gioca sul suo telefono."],
         ["Si può giocare in due su un telefono?", "Sì. In Due giocatori ognuno ha i suoi pulsanti sul proprio lato dello schermo: muovi, salta e tira."],
         ["Come prendo tre stelle?", "Raccogliete le tre stelle del livello prima di entrare entrambi nella porta. Alcune le raggiunge solo Rosa o solo Blu."],
       ],

@@ -357,7 +357,7 @@ const pt: GuideSet = {
     },
     lovetester: {
       intro:
-        "Jogue de graça o Love Tester: uma máquina do amor de fliperama retrô para dois. Em vez de adivinhar pelos nomes, ela testa algo de verdade: se vocês conseguem tocar na mesma batida. Cada um tem um botão; quanto mais juntos os toques, mais quente o medidor, de Frio polar a Almas gêmeas. Num celular ou teclado, com o Hops de par ou em dois celulares com um link.",
+        "Jogue de graça o Love Tester: uma máquina do amor de fliperama retrô para dois. Em vez de adivinhar pelos nomes, ela testa algo de verdade: se vocês conseguem tocar na mesma batida. Cada um tem um botão; quanto mais juntos os toques, mais quente o medidor, de Frio polar a Almas gêmeas. Num celular ou teclado, ou em dois celulares com um link.",
       howTo: [
         "Digitem os nomes, escolham um ritmo (Dança lenta, Paixão pop ou Encontro rápido) e toquem em Ligar a máquina.",
         "Depois da contagem, anéis voam até o coração. Toque no seu botão quando um anel chegar. No teclado, o botão da esquerda é A e o da direita, L.",
@@ -372,7 +372,7 @@ const pt: GuideSet = {
       faq: [
         ["Como funciona o Love Tester?", "Ele mede o ritmo, não os nomes. A cada batida os dois tocam, e quanto mais juntos e no tempo, maior a pontuação do amor."],
         ["Dá para jogar em dois celulares?", "Sim. Escolham Online e mande o link para seu par. Os dois tocam em Pronto e a máquina conta a entrada ao mesmo tempo."],
-        ["Posso jogar sozinho?", "Escolha Com o Hops e ele toca o outro botão. Ele é bom, mas não é perfeito."],
+        ["Dá para jogar em dois celulares?", "Dá. Escolha Online, crie uma mesa e mande o link para sua dupla: cada um joga no próprio celular."],
       ],
     },
     minddial: {
@@ -455,9 +455,9 @@ const pt: GuideSet = {
     },
     seesaw: {
       intro:
-        "Gangorra é um jogo cooperativo de equilíbrio para dois, grátis no navegador. Dois amigos dividem uma tábua sobre um apoio: pule numa ponta e a outra joga sua dupla para o alto. Use esses lançamentos para pegar todos os petiscos da tela. Jogue num teclado, num celular com controles para cada um, ou sozinho trocando de personagem. São 36 fases em três mundos, com pinguins, coelhinhos ou sal e pimenta.",
+        "Gangorra é um jogo cooperativo de equilíbrio para dois, grátis no navegador. Dois amigos dividem uma tábua sobre um apoio: pule numa ponta e a outra joga sua dupla para o alto. Use esses lançamentos para pegar todos os petiscos da tela. Jogue num teclado, num celular com controles para cada um, ou online em dois celulares com um link. São 36 fases em três mundos, com pinguins, coelhinhos ou sal e pimenta.",
       howTo: [
-        "O jogador 1 anda com A e D, pula com W e dá um pisão com S. O jogador 2 usa as setas. No celular, cada um usa um lado da tela. No Solo, aperte Tab ou o botão de troca para escolher quem você controla.",
+        "O jogador 1 anda com A e D, pula com W e dá um pisão com S. O jogador 2 usa as setas. No celular, cada um usa um lado da tela.",
         "Fique numa ponta da gangorra. Quando sua dupla cair na outra ponta, a sua sobe e joga você para o alto.",
         "Quanto mais forte a queda, mais alto o lançamento: caia de um bloco alto ou aperte para baixo no ar para dar um pisão.",
         "Enquanto voa, vá para a esquerda ou a direita para alcançar um petisco ou uma beirada. Pegue todos os petiscos para passar de fase; seja rápido para ganhar três estrelas.",
@@ -465,19 +465,19 @@ const pt: GuideSet = {
       tips: [
         "Antes de lançar, veja se quem vai voar está bem na ponta da tábua: é ali que o lançamento vai mais alto.",
         "Errou? A tábua fica inclinada para o seu lado, então sua dupla só precisa pular de novo.",
-        "No Solo, o amigo que é lançado passa a ser controlado na hora, então você já pode guiar o voo.",
+        "Longe um do outro? Escolha Online e mande o link: cada um joga no seu celular.",
       ],
       faq: [
-        ["Dá para jogar Gangorra sozinho?", "Sim. Escolha Solo e troque entre os dois com Tab ou o botão de troca. Quando um é lançado, o controle passa para ele para você guiar o voo."],
+        ["Dá para jogar em dois celulares?", "Dá. Escolha Online, crie uma mesa e mande o link para sua dupla: cada um joga no próprio celular."],
         ["Duas pessoas podem jogar num celular?", "Sim. Em Dois jogadores cada um tem botões no seu lado da tela: esquerda, direita, pular e pisão."],
         ["Como ganho três estrelas?", "Pegue todos os petiscos rápido. Cada fase tem um tempo-alvo: bata-o para três estrelas ou demore um pouco mais para duas."],
       ],
     },
     heartstring: {
       intro:
-        "Heartstring é um jogo de plataforma cooperativo grátis para dois, direto no navegador. Rosa e Blu, dois espíritos lanterna, estão presos por um fio de luz, e cada telhado só termina quando os dois chegam à porta da lanterna. Joguem num teclado (WASD e setas), num celular com botões para cada um ou sozinho trocando de personagem. Doze fases feitas à mão, sem download.",
+        "Heartstring é um jogo de plataforma cooperativo grátis para dois, direto no navegador. Rosa e Blu, dois espíritos lanterna, estão presos por um fio de luz, e cada telhado só termina quando os dois chegam à porta da lanterna. Joguem num teclado (WASD e setas), num celular com botões para cada um ou online em dois celulares com um link. Doze fases feitas à mão, sem download.",
       howTo: [
-        "A Rosa anda com A e D, pula com W e puxa com S. O Blu usa as setas. No celular, cada um usa um lado da tela. No Solo, aperte Tab ou o botão de troca para escolher quem você controla.",
+        "A Rosa anda com A e D, pula com W e puxa com S. O Blu usa as setas. No celular, cada um usa um lado da tela.",
         "O fio é curto: quando estica, segura vocês, e quem está em chão firme segura quem está no ar.",
         "Blocos rosa só seguram a Rosa e blocos azuis só o Blu. A pedra segura os dois. Paredes rosa param a Rosa e deixam o Blu passar, e as azuis ao contrário.",
         "Pise numa placa para abrir o portão dela ou acender uma ponte de luz. Os espinhos mandam os dois de volta ao começo da fase.",
@@ -489,7 +489,7 @@ const pt: GuideSet = {
         "Pendurado no fio? Aperte esquerda ou direita para balançar até uma estrela.",
       ],
       faq: [
-        ["Dá para jogar Heartstring sozinho?", "Dá. Escolha Solo e troque entre Rosa e Blu com Tab ou o botão de troca; quem você não controla fica parado e segura o fio."],
+        ["Dá para jogar em dois celulares?", "Dá. Escolha Online, crie uma mesa e mande o link para sua dupla: cada um joga no próprio celular."],
         ["Duas pessoas podem jogar num celular?", "Podem. Em Dois jogadores cada um tem seus botões no seu lado da tela: andar, pular e puxar."],
         ["Como ganho três estrelas?", "Peguem as três estrelas da fase antes de entrarem os dois na porta. Algumas só a Rosa ou só o Blu alcança."],
       ],

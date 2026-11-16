@@ -5,6 +5,7 @@ import type { Scene } from "@/games/shared/scenes";
 import { ltStrings } from "@/games/lovetester/strings";
 import { mdStrings } from "@/games/minddial/strings";
 import { hsStrings } from "@/games/heartstring/strings";
+import { seesawStrings } from "@/games/seesaw/strings";
 
 /**
  * The couples question games (src/games/couples/decks) as entries for the site's registries, so adding a
@@ -47,6 +48,10 @@ export function couplePackNames(locale: Locale): Record<string, string> {
   const hs = hsStrings(locale);
   out.hs_label = hs.startLevel;
   hs.names.forEach((nm, k) => (out[`hs_${k + 1}`] = nm));
+  // Seesaw's starting world (option "world", keys ss_<n>; ss_label names the option)
+  const ss = seesawStrings(locale);
+  out.ss_label = ss.startWorld;
+  ss.worlds.forEach((nm, k) => (out[`ss_${k + 1}`] = nm));
   for (const d of DECKS) for (const p of d.packs) out[p.id] = p.name[locale];
   return out;
 }

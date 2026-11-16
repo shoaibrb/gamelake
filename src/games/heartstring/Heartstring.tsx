@@ -726,7 +726,7 @@ export function Heartstring({ locale }: { locale: Locale }) {
     <GameShell
       locale={locale}
       scene="heartstring"
-      modes={[{ id: "duo", label: x.duo }, { id: "solo", label: x.solo }, ...onlineMode(table, embedded, "online", o.online)]}
+      modes={[{ id: "duo", label: x.duo }, ...onlineMode(table, embedded, "online", o.online)]}
       mode={mode}
       onMode={(m) => toMode(m as Mode)}
       stats={

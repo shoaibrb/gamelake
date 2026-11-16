@@ -357,7 +357,7 @@ const tr: GuideSet = {
     },
     lovetester: {
       intro:
-        "Love Tester'ı ücretsiz oynayın: iki kişilik retro bir atari aşk makinesi. İsimlerinizden tahmin yürütmek yerine gerçek bir şeyi ölçer: aynı ritimde dokunabiliyor musunuz? Her birinizin bir düğmesi var; dokunuşlarınız ne kadar yakınsa ölçer o kadar ısınır, Buz gibi'den Ruh eşi'ne kadar. Tek telefonda ya da klavyede, Hops'la ya da iki telefonda bağlantıyla oynayın.",
+        "Love Tester'ı ücretsiz oynayın: iki kişilik retro bir atari aşk makinesi. İsimlerinizden tahmin yürütmek yerine gerçek bir şeyi ölçer: aynı ritimde dokunabiliyor musunuz? Her birinizin bir düğmesi var; dokunuşlarınız ne kadar yakınsa ölçer o kadar ısınır, Buz gibi'den Ruh eşi'ne kadar. Tek telefonda ya da klavyede, ya da iki telefonda bağlantıyla oynayın.",
       howTo: [
         "İsimlerinizi yazın, bir ritim seçin (Ağır dans, Pop aşkı ya da Hızlı buluşma) ve Makineyi çalıştır'a basın.",
         "Geri sayımdan sonra halkalar kalbe doğru uçar. Halka kalbe ulaşınca düğmene dokun. Klavyede sol düğme A, sağ düğme L.",
@@ -372,7 +372,7 @@ const tr: GuideSet = {
       faq: [
         ["Love Tester nasıl çalışır?", "İsimleri değil zamanlamayı ölçer. Her vuruşta ikiniz de dokunursunuz; dokunuşlar birbirine ve ritme ne kadar yakınsa aşk puanı o kadar yüksek olur."],
         ["İki telefonda oynayabilir miyiz?", "Evet. Çevrimiçi'yi seçin ve partnerinize bağlantıyı gönderin. İkiniz de Hazır'a basınca makine sizi aynı anda saydırır."],
-        ["Tek başıma oynayabilir miyim?", "Hops ile'yi seçin, diğer düğmeye Hops dokunur. Oldukça iyidir ama mükemmel değil."],
+        ["İki telefonda oynayabilir miyiz?", "Evet. Çevrim içi'yi seçin, bir masa açın ve bağlantıyı partnerinize gönderin: herkes kendi telefonunda oynar."],
       ],
     },
     minddial: {
@@ -455,9 +455,9 @@ const tr: GuideSet = {
     },
     seesaw: {
       intro:
-        "Tahterevalli, tarayıcıda ücretsiz oynanan iki kişilik ortak bir denge oyunu. İki arkadaş bir destek üstündeki tahtayı paylaşır: bir uca atla, öbür uç arkadaşını havaya fırlatsın. Bu fırlatmalarla ekrandaki bütün ödülleri topla. Tek klavyede, tek telefonda herkes kendi tuşlarıyla ya da tek başına iki karakter arasında geçerek oyna. Üç dünyada 36 bölüm; penguenler, tavşancıklar ya da tuz ve biber.",
+        "Tahterevalli, tarayıcıda ücretsiz oynanan iki kişilik ortak bir denge oyunu. İki arkadaş bir destek üstündeki tahtayı paylaşır: bir uca atla, öbür uç arkadaşını havaya fırlatsın. Bu fırlatmalarla ekrandaki bütün ödülleri topla. Tek klavyede, tek telefonda herkes kendi tuşlarıyla ya da davet bağlantısıyla iki telefonda çevrim içi. Üç dünyada 36 bölüm; penguenler, tavşancıklar ya da tuz ve biber.",
       howTo: [
-        "1. oyuncu A ve D ile yürür, W ile zıplar, S ile sert iner. 2. oyuncu ok tuşlarını kullanır. Telefonda herkes ekranın bir yanını kullanır. Tek kişide Tab ya da değiştir düğmesiyle kimi yöneteceğini seç.",
+        "1. oyuncu A ve D ile yürür, W ile zıplar, S ile sert iner. 2. oyuncu ok tuşlarını kullanır. Telefonda herkes ekranın bir yanını kullanır.",
         "Tahterevallinin bir ucunda dur. Arkadaşın öbür uca indiğinde senin ucun kalkar ve seni havaya fırlatır.",
         "İniş ne kadar sertse fırlatma o kadar yüksek olur: yüksek bir bloktan düş ya da havada aşağı basıp sert in.",
         "Uçarken bir ödüle ya da çıkıntıya ulaşmak için sola ya da sağa yönel. Bölümü geçmek için bütün ödülleri topla; üç yıldız için hızlı ol.",
@@ -465,19 +465,19 @@ const tr: GuideSet = {
       tips: [
         "Fırlatmadan önce uçacak olanın tahtanın tam ucunda durduğuna bak: en yükseğe oradan fırlatır.",
         "Kaçırdın mı? Tahta senin yanına eğik kalır, arkadaşının yalnızca tekrar atlaması yeter.",
-        "Tek kişide fırlatılan karakterin kontrolü kendiliğinden sana geçer, hemen yön verebilirsin.",
+        "Uzakta mısınız? Çevrim içi'yi seçip bağlantıyı gönderin: herkes kendi telefonunda oynar.",
       ],
       faq: [
-        ["Tahterevalli'yi tek başıma oynayabilir miyim?", "Evet. Tek kişi'yi seç ve Tab ya da değiştir düğmesiyle ikisi arasında geç. Biri fırlatılınca kontrol ona geçer, uçuşu sen yönetirsin."],
+        ["İki telefonda oynayabilir miyiz?", "Evet. Çevrim içi'yi seçin, bir masa açın ve bağlantıyı partnerinize gönderin: herkes kendi telefonunda oynar."],
         ["İki kişi tek telefonda oynayabilir mi?", "Evet. İki oyuncu modunda herkesin ekranın kendi yanında düğmeleri var: sol, sağ, zıpla ve sert iniş."],
         ["Üç yıldızı nasıl alırım?", "Bütün ödülleri hızlıca topla. Her bölümün bir hedef süresi var: onu geçersen üç, biraz uzun sürerse iki yıldız alırsın."],
       ],
     },
     heartstring: {
       intro:
-        "Heartstring, tarayıcıda oynanan ücretsiz, iki kişilik ortak bir platform oyunu. İki küçük fener ruhu Rosa ile Blu parlayan tek bir iple birbirine bağlı ve her çatı ancak ikiniz de fenerli kapıya varınca biter. Tek klavyede (WASD ve oklar), herkesin kendi düğmeleriyle tek telefonda ya da karakterler arasında geçerek tek başına oynayın. El yapımı on iki bölüm, indirme yok.",
+        "Heartstring, tarayıcıda oynanan ücretsiz, iki kişilik ortak bir platform oyunu. İki küçük fener ruhu Rosa ile Blu parlayan tek bir iple birbirine bağlı ve her çatı ancak ikiniz de fenerli kapıya varınca biter. Tek klavyede (WASD ve oklar), herkesin kendi düğmeleriyle tek telefonda ya da davet bağlantısıyla iki telefonda çevrim içi. El yapımı on iki bölüm, indirme yok.",
       howTo: [
-        "Rosa A ve D ile yürür, W ile zıplar, S ile çeker. Blu okları kullanır. Telefonda her biriniz ekranın bir yanını kullanır. Tek kişilikte kimi yöneteceğinizi Tab ya da değiştir düğmesiyle seçin.",
+        "Rosa A ve D ile yürür, W ile zıplar, S ile çeker. Blu okları kullanır. Telefonda her biriniz ekranın bir yanını kullanır.",
         "İp kısa: gerilince sizi tutar ve sağlam zeminde duran, havadakini taşır.",
         "Pembe bloklar yalnızca Rosa'yı, mavi bloklar yalnızca Blu'yu taşır. Taş ikinizi de taşır. Pembe duvarlar Rosa'yı durdurur ama Blu'yu geçirir, mavi duvarlar tam tersi.",
         "Kapısını açmak ya da bir ışık köprüsünü yakmak için plakaya basın. Dikenler ikinizi de bölümün başına gönderir.",
@@ -489,7 +489,7 @@ const tr: GuideSet = {
         "İpte mi sallanıyorsunuz? Bir yıldıza doğru sallanmak için sola ya da sağa basın.",
       ],
       faq: [
-        ["Heartstring tek başına oynanır mı?", "Evet. Tek kişi'yi seçin ve Rosa ile Blu arasında Tab ya da değiştir düğmesiyle geçin; yönetmediğiniz karakter durur ve ipi tutar."],
+        ["İki telefonda oynayabilir miyiz?", "Evet. Çevrim içi'yi seçin, bir masa açın ve bağlantıyı partnerinize gönderin: herkes kendi telefonunda oynar."],
         ["İki kişi tek telefonda oynayabilir mi?", "Evet. İki oyuncu'da her birinizin ekranın kendi yanında düğmeleri olur: yürü, zıpla ve çek."],
         ["Üç yıldızı nasıl alırım?", "İkiniz de kapıya girmeden önce bölümdeki üç yıldızı toplayın. Bazılarına yalnızca Rosa ya da yalnızca Blu ulaşabilir."],
       ],

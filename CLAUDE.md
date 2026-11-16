@@ -349,8 +349,16 @@ gaps between a floe and a plank end ≤ 0.4, two-sided levels need a way across 
 `run.ts` replays a move list, `geo.ts` lints plank/box overlaps, `render.py` sketches layouts, `preview.ts`+`shot.py` render real frames.
 `draw.ts`: three backdrops and three pairs (penguins / bunnies / salt & pepper, `PAIRS`), any pair in any world (picker on the level
 list, saved in `gl-seesaw` with the stars; "World's own" by default); player 1 pink, player 2 blue; narrow screens zoom to ≥ 24 px a unit
-and follow the pair. `Seesaw.tsx`: Two players / Solo (Tab; a launched partner takes the controls by itself), pads ◀ ▶ slam jump.
-Velvet entry `seesaw` (music), cover `scripts/covers/couples/seesaw.js`. Online not built yet.
+and follow the pair. `Seesaw.tsx`: Two players / Online, pads ◀ ▶ slam jump. Velvet entry `seesaw` (music), cover `scripts/covers/couples/seesaw.js`.
+Online (17 Nov 2026, invite only, `live.ts` + plugin `tables/src/plugins/seesaw.ts`, option `world` 1–3 = the world to start in, names
+via `couplePackNames` ss_*): like Heartstring, each browser steers and judges only its own friend (`Game.only`: treats, hazards, falls)
+and reports it 15×/s (`poseOf`: pose, input bits, the plank it rides and its plank-landing count + speed). The partner is played by
+`follow.ts`: every plank landing over there is REPLAYED here (same plank, spot, speed: `landPlank`), so the throw it causes happens on
+your own device; the partner never lands on a plank by itself here. Reports go on after a local finish (the table needs the last treat);
+the table is done when the joined treat mask is full; `{k:"go", lv, gen}` = next level, replay or restart (allowed any time).
+Test: `/home/claude/tools/seesaw/netsim.ts` (two lagged clients, both throw directions) and `/home/claude/tests/ssnet.py` (two browsers
+on `wrangler dev` + `pages dev`, see tables/README.md).
+Couples games have no solo modes (Shoaib, 17 Nov 2026: "online is better"): Heartstring and Seesaw lost Solo, Love Tester lost With Hops.
 
 ## Couples games: Velvet look and music (16 Nov 2026)
 Every couples game (the 16 decks, This or That, Draw Together, Love Tester, Mind Dial, MASH, Heartstring, Compatibility) has its own

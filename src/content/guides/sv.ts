@@ -356,7 +356,7 @@ const sv: GuideSet = {
     },
     lovetester: {
       intro:
-        "Spela Kärlekstest gratis online i webbläsaren: en retro kärleksmaskin på arkadhall för två. I stället för att gissa utifrån era namn testar den något på riktigt: om ni kan trycka i takt. Var och en får en tumplatta, och ju närmare varandra era tryck landar, desto hetare blir mätaren, från Iskallt till Själsfränder. Spela på en mobil eller ett tangentbord, med Hops som partner, eller på två mobiler med en inbjudningslänk.",
+        "Spela Kärlekstest gratis online i webbläsaren: en retro kärleksmaskin på arkadhall för två. I stället för att gissa utifrån era namn testar den något på riktigt: om ni kan trycka i takt. Var och en får en tumplatta, och ju närmare varandra era tryck landar, desto hetare blir mätaren, från Iskallt till Själsfränder. Spela på en mobil eller ett tangentbord, eller på två mobiler med en inbjudningslänk.",
       howTo: [
         "Skriv era namn, välj en bana (Långsam dans, Pop crush eller Speeddejt) och tryck på Starta maskinen.",
         "Efter nedräkningen flyger ringar in mot hjärtat. Tryck på din platta när en ring når det. På tangentbord är vänster platta A och höger platta L.",
@@ -371,7 +371,7 @@ const sv: GuideSet = {
       faq: [
         ["Hur fungerar Kärlekstest?", "Det mäter timing, inte namn. Ni trycker båda i varje takt, och ju närmare varandra och takten era tryck landar, desto högre kärlekspoäng får ni."],
         ["Kan vi spela på två mobiler?", "Ja. Välj Online och skicka länken till din partner. Ni trycker båda på Klar och maskinen räknar ner åt er samtidigt."],
-        ["Kan jag spela själv?", "Välj Med Hops så spelar Hops den andra plattan. Han är ganska bra, men inte perfekt."],
+        ["Kan vi spela på två mobiler?", "Ja. Välj Online, skapa ett bord och skicka länken till din kompis: ni spelar på var sin mobil."],
       ],
     },
     minddial: {
@@ -454,9 +454,9 @@ const sv: GuideSet = {
     },
     seesaw: {
       intro:
-        "Gungbräda är ett gratis kooperativt balansspel för två i webbläsaren. Två kompisar delar en planka på ett stöd: hoppa ner på ena änden så slungar den andra änden upp din kompis i luften. Använd kasten för att ta alla godbitar på skärmen. Spela på ett tangentbord, på en mobil med egna knappar för var och en, eller ensam genom att växla mellan dem. 36 banor i tre världar, med pingviner, kaniner eller salt och peppar.",
+        "Gungbräda är ett gratis kooperativt balansspel för två i webbläsaren. Två kompisar delar en planka på ett stöd: hoppa ner på ena änden så slungar den andra änden upp din kompis i luften. Använd kasten för att ta alla godbitar på skärmen. Spela på ett tangentbord, på en mobil med egna knappar för var och en, eller online på två mobiler med en inbjudningslänk. 36 banor i tre världar, med pingviner, kaniner eller salt och peppar.",
       howTo: [
-        "Spelare 1 går med A och D, hoppar med W och stampar med S. Spelare 2 använder piltangenterna. På mobilen tar ni var sin sida av skärmen. I Solo väljer du vem du styr med Tab eller bytknappen.",
+        "Spelare 1 går med A och D, hoppar med W och stampar med S. Spelare 2 använder piltangenterna. På mobilen tar ni var sin sida av skärmen.",
         "Ställ dig på ena änden av gungbrädan. När din kompis landar på den andra änden åker din ände upp och kastar dig i luften.",
         "Ju hårdare landning, desto högre kast: släpp dig ner från ett högt block eller tryck nedåt i luften för att stampa på plankan.",
         "I luften styr du åt vänster eller höger mot en godbit eller en avsats. Ta alla godbitar för att klara banan; var snabb för tre stjärnor.",
@@ -464,19 +464,19 @@ const sv: GuideSet = {
       tips: [
         "Kolla före ett kast att den som ska flyga står längst ut på plankan: där kastar den högst.",
         "Missade du? Plankan blir kvar lutad åt ditt håll, så din kompis behöver bara hoppa upp igen.",
-        "I Solo tar du automatiskt över den som kastas, så du kan styra flygningen direkt.",
+        "Inte på samma ställe? Välj Online och skicka länken: ni spelar på var sin mobil.",
       ],
       faq: [
-        ["Kan jag spela Gungbräda ensam?", "Ja. Välj Solo och växla mellan de två med Tab eller bytknappen. När en kastas går styrningen över till den så att du kan styra flygningen."],
+        ["Kan vi spela på två mobiler?", "Ja. Välj Online, skapa ett bord och skicka länken till din kompis: ni spelar på var sin mobil."],
         ["Kan två spela på en mobil?", "Ja. I Två spelare har var och en knappar på sin sida av skärmen: vänster, höger, hoppa och stampa."],
         ["Hur får jag tre stjärnor?", "Ta alla godbitar snabbt. Varje bana har en måltid: slå den för tre stjärnor, lite längre ger två."],
       ],
     },
     heartstring: {
       intro:
-        "Heartstring är ett gratis samarbetsspel för två i webbläsaren, ett plattformsspel där ni hjälps åt. Rosa och Blu, två små lyktandar, hålls ihop av ett enda glödande snöre, och varje hustak öppnas först när ni båda tagit er till lyktdörren. Spela på samma tangentbord (WASD och piltangenterna), på samma mobil med varsin knappsats, eller själv genom att växla mellan dem. Tolv handgjorda banor, ingen nedladdning.",
+        "Heartstring är ett gratis samarbetsspel för två i webbläsaren, ett plattformsspel där ni hjälps åt. Rosa och Blu, två små lyktandar, hålls ihop av ett enda glödande snöre, och varje hustak öppnas först när ni båda tagit er till lyktdörren. Spela på samma tangentbord (WASD och piltangenterna), på samma mobil med varsin knappsats, eller online på två mobiler med en inbjudningslänk. Tolv handgjorda banor, ingen nedladdning.",
       howTo: [
-        "Rosa går med A och D, hoppar med W och drar med S. Blu använder piltangenterna. På mobil tar ni var sin sida av skärmen. I Solo trycker du på Tab eller växlingsknappen för att byta vem du styr.",
+        "Rosa går med A och D, hoppar med W och drar med S. Blu använder piltangenterna. På mobil tar ni var sin sida av skärmen.",
         "Snöret är kort: när det är spänt håller det dig tillbaka, och den som står på fast mark håller kvar den som hänger i luften.",
         "Rosa block bär bara Rosa och blå block bär bara Blu. Sten bär båda. Rosa väggar stoppar Rosa men släpper igenom Blu, och blå väggar fungerar tvärtom.",
         "Ställ dig på en tryckplatta för att öppna dess grind eller tända en ljusbro. Taggar skickar er båda tillbaka till början av banan.",
@@ -488,7 +488,7 @@ const sv: GuideSet = {
         "Hänger du i snöret? Tryck vänster eller höger för att svinga mot en stjärna.",
       ],
       faq: [
-        ["Kan jag spela Heartstring själv?", "Ja. Välj Solo och växla mellan Rosa och Blu med Tab eller växlingsknappen. Den du inte styr står stilla och håller i snöret."],
+        ["Kan vi spela på två mobiler?", "Ja. Välj Online, skapa ett bord och skicka länken till din kompis: ni spelar på var sin mobil."],
         ["Kan två personer spela på en mobil?", "Ja. I Två spelare får ni var sin uppsättning knappar på er egen sida av skärmen: gå, hoppa och dra."],
         ["Hur får jag tre stjärnor?", "Samla alla tre stjärnorna på en bana innan ni båda går in genom dörren. Vissa stjärnor ligger där bara Rosa eller bara Blu kommer åt."],
       ],

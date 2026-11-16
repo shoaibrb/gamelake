@@ -356,7 +356,7 @@ const nl: GuideSet = {
     },
     lovetester: {
       intro:
-        "Speel de Love Tester gratis online in je browser: een retro arcade-liefdesmachine voor twee. Hij raadt niet op basis van jullie namen, maar test iets echts: kunnen jullie op dezelfde beat tikken? Ieder krijgt een duimpad; hoe dichter jullie tikken bij elkaar liggen, hoe hoger de meter stijgt, van Ijskoud tot Zielsverwanten. Speel op één telefoon of toetsenbord, met Hops als je partner, of op twee telefoons met een uitnodigingslink.",
+        "Speel de Love Tester gratis online in je browser: een retro arcade-liefdesmachine voor twee. Hij raadt niet op basis van jullie namen, maar test iets echts: kunnen jullie op dezelfde beat tikken? Ieder krijgt een duimpad; hoe dichter jullie tikken bij elkaar liggen, hoe hoger de meter stijgt, van Ijskoud tot Zielsverwanten. Speel op één telefoon of toetsenbord, of op twee telefoons met een uitnodigingslink.",
       howTo: [
         "Typ jullie namen, kies een track (Slow dance, Pop crush of Speed date) en druk op Start de machine.",
         "Na het aftellen vliegen er ringen naar het hart toe. Tik op je pad zodra een ring het hart bereikt. Op een toetsenbord is het linkerpad A en het rechterpad L.",
@@ -371,7 +371,7 @@ const nl: GuideSet = {
       faq: [
         ["Hoe werkt de Love Tester?", "Hij meet timing, geen namen. Bij elke beat tikken jullie allebei, en hoe dichter jullie tikken bij elkaar en bij de beat liggen, hoe hoger jullie liefdesscore."],
         ["Kunnen we op twee telefoons spelen?", "Ja. Kies Online en stuur je partner de link. Jullie drukken allebei op Klaar en de machine telt jullie op hetzelfde moment af."],
-        ["Kan ik alleen spelen?", "Kies Met Hops, dan speelt Hops het andere pad. Hij is best goed, maar niet perfect."],
+        ["Kunnen we op twee telefoons spelen?", "Ja. Kies Online, maak een tafel en stuur je maatje de link: ieder speelt op zijn eigen telefoon."],
       ],
     },
     minddial: {
@@ -454,9 +454,9 @@ const nl: GuideSet = {
     },
     seesaw: {
       intro:
-        "Wipwap is een gratis coöp-balansspel voor twee in je browser. Twee vrienden delen een plank op een steunpunt: spring op het ene uiteinde en het andere lanceert je maatje de lucht in. Gebruik die worpen om alle lekkernijen op het scherm te pakken. Speel op één toetsenbord, op één telefoon met knoppen voor ieder, of alleen door te wisselen. 36 levels in drie werelden, met pinguïns, konijntjes of zout en peper.",
+        "Wipwap is een gratis coöp-balansspel voor twee in je browser. Twee vrienden delen een plank op een steunpunt: spring op het ene uiteinde en het andere lanceert je maatje de lucht in. Gebruik die worpen om alle lekkernijen op het scherm te pakken. Speel op één toetsenbord, op één telefoon met knoppen voor ieder, of online op twee telefoons met een uitnodigingslink. 36 levels in drie werelden, met pinguïns, konijntjes of zout en peper.",
       howTo: [
-        "Speler 1 loopt met A en D, springt met W en stampt met S. Speler 2 gebruikt de pijltjestoetsen. Op een telefoon neemt ieder een kant van het scherm. In Solo kies je met Tab of de wisselknop wie je bestuurt.",
+        "Speler 1 loopt met A en D, springt met W en stampt met S. Speler 2 gebruikt de pijltjestoetsen. Op een telefoon neemt ieder een kant van het scherm.",
         "Ga op een uiteinde van de wipwap staan. Landt je maatje op het andere uiteinde, dan schiet jouw kant omhoog en vlieg jij de lucht in.",
         "Hoe harder de landing, hoe hoger de worp: laat je van een hoog blok vallen of druk in de lucht omlaag om op de plank te stampen.",
         "Stuur in de lucht naar links of rechts om een lekkernij of een richel te halen. Pak alle lekkernijen om het level te halen; snel zijn levert drie sterren op.",
@@ -464,19 +464,19 @@ const nl: GuideSet = {
       tips: [
         "Kijk voor een worp of degene die vliegt helemaal aan het uiteinde staat: daar gooit hij het hoogst.",
         "Mis? De plank blijft naar jouw kant hangen, dus je maatje hoeft alleen opnieuw te springen.",
-        "In Solo neem je vanzelf de besturing over van wie gelanceerd wordt, zodat je meteen kunt sturen.",
+        "Niet bij elkaar? Kies Online en stuur de link: ieder speelt op zijn eigen telefoon.",
       ],
       faq: [
-        ["Kan ik Wipwap alleen spelen?", "Ja. Kies Solo en wissel met Tab of de wisselknop tussen de twee. Wordt er een gelanceerd, dan gaat de besturing naar hem zodat jij de vlucht stuurt."],
+        ["Kunnen we op twee telefoons spelen?", "Ja. Kies Online, maak een tafel en stuur je maatje de link: ieder speelt op zijn eigen telefoon."],
         ["Kunnen twee mensen op één telefoon spelen?", "Ja. Bij Twee spelers heeft ieder knoppen aan zijn eigen kant van het scherm: links, rechts, springen en stampen."],
         ["Hoe krijg ik drie sterren?", "Pak alle lekkernijen snel. Elk level heeft een doeltijd: versla die voor drie sterren, iets langer geeft er twee."],
       ],
     },
     heartstring: {
       intro:
-        "Heartstring is een gratis coöperatief platformspel voor twee, gewoon in je browser. Rosa en Blu, twee kleine lantaarngeesten, zijn met één gloeiend touwtje aan elkaar vastgebonden, en elk dak gaat pas open als jullie samen bij de lantaarndeur komen. Speel op één toetsenbord (WASD en de pijltjes), op één telefoon met elk een eigen set knoppen, of alleen door te wisselen tussen de twee. Twaalf handgemaakte levels, zonder download.",
+        "Heartstring is een gratis coöperatief platformspel voor twee, gewoon in je browser. Rosa en Blu, twee kleine lantaarngeesten, zijn met één gloeiend touwtje aan elkaar vastgebonden, en elk dak gaat pas open als jullie samen bij de lantaarndeur komen. Speel op één toetsenbord (WASD en de pijltjes), op één telefoon met elk een eigen set knoppen, of online op twee telefoons met een uitnodigingslink. Twaalf handgemaakte levels, zonder download.",
       howTo: [
-        "Rosa loopt met A en D, springt met W en trekt met S. Blu gebruikt de pijltjestoetsen. Op een telefoon pakt ieder één kant van het scherm. In Solo druk je op Tab of de wisselknop om te kiezen wie je bestuurt.",
+        "Rosa loopt met A en D, springt met W en trekt met S. Blu gebruikt de pijltjestoetsen. Op een telefoon pakt ieder één kant van het scherm.",
         "Het touwtje is kort: als het strak staat, houdt het je tegen, en wie op vaste grond staat, houdt degene in de lucht vast.",
         "Roze blokken dragen alleen Rosa en blauwe blokken alleen Blu. Steen draagt jullie allebei. Roze muren houden Rosa tegen maar laten Blu door, en blauwe muren andersom.",
         "Ga op een drukplaat staan om het bijbehorende hek te openen of een gloeibrug te laten oplichten. Stekels sturen jullie allebei terug naar het begin van het level.",
@@ -488,7 +488,7 @@ const nl: GuideSet = {
         "Bungel je aan het touwtje? Druk links of rechts om richting een ster te zwaaien.",
       ],
       faq: [
-        ["Kan ik Heartstring alleen spelen?", "Ja. Kies Solo en wissel tussen Rosa en Blu met Tab of de wisselknop. Wie je niet bestuurt, blijft staan en houdt het touwtje vast."],
+        ["Kunnen we op twee telefoons spelen?", "Ja. Kies Online, maak een tafel en stuur je maatje de link: ieder speelt op zijn eigen telefoon."],
         ["Kunnen twee mensen op één telefoon spelen?", "Ja. Bij Twee spelers krijgt ieder een set knoppen aan de eigen kant van het scherm: lopen, springen en trekken."],
         ["Hoe haal ik drie sterren?", "Verzamel alle drie de sterren in een level voordat jullie allebei de deur in stappen. Sommige sterren hangen op plekken die alleen Rosa of alleen Blu kan bereiken."],
       ],

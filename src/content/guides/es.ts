@@ -357,7 +357,7 @@ const es: GuideSet = {
     },
     lovetester: {
       intro:
-        "Juega gratis al Love Tester: una máquina del amor de arcade retro para dos. En vez de adivinar con sus nombres, mide algo real: si pueden tocar al mismo ritmo. Cada uno tiene un botón; cuanto más juntos caigan sus toques, más se calienta el medidor, de Frío polar a Almas gemelas. En un móvil o teclado, con Hops de pareja o en dos móviles con un enlace.",
+        "Juega gratis al Love Tester: una máquina del amor de arcade retro para dos. En vez de adivinar con sus nombres, mide algo real: si pueden tocar al mismo ritmo. Cada uno tiene un botón; cuanto más juntos caigan sus toques, más se calienta el medidor, de Frío polar a Almas gemelas. En un móvil o teclado, o en dos móviles con un enlace.",
       howTo: [
         "Escriban sus nombres, elijan un ritmo (Baile lento, Flechazo pop o Cita rápida) y pulsen Encender la máquina.",
         "Tras la cuenta atrás, los anillos vuelan hacia el corazón. Toca tu botón cuando un anillo llegue. Con teclado, el botón izquierdo es A y el derecho, L.",
@@ -372,7 +372,7 @@ const es: GuideSet = {
       faq: [
         ["¿Cómo funciona el Love Tester?", "Mide el ritmo, no los nombres. En cada compás tocan los dos, y cuanto más juntos y a tiempo, más alta la puntuación de amor."],
         ["¿Podemos jugar en dos móviles?", "Sí. Elijan En línea y envía el enlace a tu pareja. Los dos pulsan Listo y la máquina les da la entrada a la vez."],
-        ["¿Puedo jugar solo?", "Elige Con Hops y Hops toca el otro botón. Lo hace bastante bien, pero no es perfecto."],
+        ["¿Podemos jugar en dos móviles?", "Sí. Elige En línea, crea una mesa y envía el enlace a tu pareja: cada uno juega en su propio móvil."],
       ],
     },
     minddial: {
@@ -455,9 +455,9 @@ const es: GuideSet = {
     },
     seesaw: {
       intro:
-        "Balancín es un juego cooperativo de equilibrio para dos, gratis en tu navegador. Dos amigos comparten una tabla sobre un apoyo: salta sobre un extremo y el otro lanza a tu pareja por los aires. Usa esos lanzamientos para recoger todos los premios de la pantalla. Juega en un teclado, en un móvil con un mando para cada uno, o solo cambiando de personaje. 36 niveles en tres mundos, con pingüinos, conejitos o sal y pimienta.",
+        "Balancín es un juego cooperativo de equilibrio para dos, gratis en tu navegador. Dos amigos comparten una tabla sobre un apoyo: salta sobre un extremo y el otro lanza a tu pareja por los aires. Usa esos lanzamientos para recoger todos los premios de la pantalla. Juega en un teclado, en un móvil con un mando para cada uno, o en línea en dos móviles con un enlace. 36 niveles en tres mundos, con pingüinos, conejitos o sal y pimienta.",
       howTo: [
-        "El jugador 1 se mueve con A y D, salta con W y pisa fuerte con S. El jugador 2 usa las flechas. En el móvil, cada uno usa un lado de la pantalla. En Solo, pulsa Tab o el botón de cambio para elegir a quién manejas.",
+        "El jugador 1 se mueve con A y D, salta con W y pisa fuerte con S. El jugador 2 usa las flechas. En el móvil, cada uno usa un lado de la pantalla.",
         "Ponte en un extremo del balancín. Cuando tu pareja caiga sobre el otro, tu extremo sube y te lanza por los aires.",
         "Cuanto más fuerte la caída, más alto el lanzamiento: déjate caer desde un bloque alto o pulsa abajo en el aire para dar un pisotón.",
         "Mientras vuelas, ve a izquierda o derecha para alcanzar un premio o una repisa. Recoge todos los premios para superar el nivel; hazlo rápido para tres estrellas.",
@@ -465,19 +465,19 @@ const es: GuideSet = {
       tips: [
         "Antes de lanzar, comprueba que quien va a volar está justo en la punta de la tabla: ahí es donde lanza más alto.",
         "¿Has fallado? La tabla se queda inclinada hacia tu lado, así que tu pareja solo tiene que volver a saltar.",
-        "En Solo, el amigo que sale volando toma el control solo, así que puedes dirigirlo enseguida.",
+        "¿Lejos? Elige En línea y envía el enlace: cada uno juega en su móvil.",
       ],
       faq: [
-        ["¿Puedo jugar a Balancín solo?", "Sí. Elige Solo y cambia entre los dos con Tab o el botón de cambio. Cuando uno sale lanzado, el control pasa a él para que puedas dirigir el vuelo."],
+        ["¿Podemos jugar en dos móviles?", "Sí. Elige En línea, crea una mesa y envía el enlace a tu pareja: cada uno juega en su propio móvil."],
         ["¿Pueden jugar dos personas en un móvil?", "Sí. En Dos jugadores cada uno tiene botones en su lado de la pantalla: izquierda, derecha, saltar y pisotón."],
         ["¿Cómo consigo tres estrellas?", "Recoge todos los premios rápido. Cada nivel tiene un tiempo objetivo: bátelo para tres estrellas o tarda un poco más para dos."],
       ],
     },
     heartstring: {
       intro:
-        "Heartstring es un juego de plataformas cooperativo gratis para dos, en el navegador. Rosa y Blu, dos espíritus farolillo, están atados por un hilo de luz, y cada tejado solo se supera cuando los dos llegan a la puerta del farolillo. Jueguen en un teclado (WASD y flechas), en un móvil con botones para cada uno o solos cambiando de personaje. Doce niveles hechos a mano, sin descargas.",
+        "Heartstring es un juego de plataformas cooperativo gratis para dos, en el navegador. Rosa y Blu, dos espíritus farolillo, están atados por un hilo de luz, y cada tejado solo se supera cuando los dos llegan a la puerta del farolillo. Jueguen en un teclado (WASD y flechas), en un móvil con botones para cada uno o en línea en dos móviles con un enlace. Doce niveles hechos a mano, sin descargas.",
       howTo: [
-        "Rosa se mueve con A y D, salta con W y tira con S. Blu usa las flechas. En el móvil, cada uno usa un lado de la pantalla. En Solo, pulsa Tab o el botón de cambio para elegir a quién mueves.",
+        "Rosa se mueve con A y D, salta con W y tira con S. Blu usa las flechas. En el móvil, cada uno usa un lado de la pantalla.",
         "El hilo es corto: cuando se tensa, los frena, y quien está en suelo firme sostiene al que está en el aire.",
         "Los bloques rosas solo sostienen a Rosa y los azules solo a Blu. La piedra sostiene a los dos. Los muros rosas paran a Rosa y dejan pasar a Blu, y los azules al revés.",
         "Pisa una placa para abrir su puerta o encender un puente de luz. Los pinchos los mandan a los dos al principio del nivel.",
@@ -489,7 +489,7 @@ const es: GuideSet = {
         "¿Colgando del hilo? Pulsa izquierda o derecha para balancearte hacia una estrella.",
       ],
       faq: [
-        ["¿Puedo jugar a Heartstring solo?", "Sí. Elige Solo y cambia entre Rosa y Blu con Tab o el botón de cambio; el que no mueves se queda quieto y sostiene el hilo."],
+        ["¿Podemos jugar en dos móviles?", "Sí. Elige En línea, crea una mesa y envía el enlace a tu pareja: cada uno juega en su propio móvil."],
         ["¿Pueden jugar dos en un móvil?", "Sí. En Dos jugadores cada uno tiene sus botones en su lado de la pantalla: mover, saltar y tirar."],
         ["¿Cómo consigo tres estrellas?", "Recojan las tres estrellas del nivel antes de entrar los dos por la puerta. Algunas solo las alcanza Rosa o solo Blu."],
       ],
