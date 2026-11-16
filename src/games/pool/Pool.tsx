@@ -583,20 +583,20 @@ export default function Pool() {
   };
 
   // fine aim wheel
-  const fineRef = useRef<{ y: number } | null>(null);
+  const fineRef = useRef<{ x: number } | null>(null);
   const onFineDown = (e: React.PointerEvent) => {
     if (g.current.phase !== "aim") return;
     (e.target as Element).setPointerCapture(e.pointerId);
-    fineRef.current = { y: e.clientY };
+    fineRef.current = { x: e.clientX };
   };
   const onFineMove = (e: React.PointerEvent) => {
     if (!fineRef.current) return;
-    const d = e.clientY - fineRef.current.y;
-    fineRef.current.y = e.clientY;
-    g.current.angle += d * 0.0006;
+    const d = e.clientX - fineRef.current.x;
+    fineRef.current.x = e.clientX;
+    g.current.angle -= d * 0.0006;
     drawAim();
     const el = e.currentTarget as HTMLElement;
-    el.style.backgroundPositionY = `${(parseFloat(el.style.backgroundPositionY || "0") + d) % 1000}px`;
+    el.style.backgroundPositionX = `${(parseFloat(el.style.backgroundPositionX || "0") + d) % 1000}px`;
   };
   const onFineUp = () => {
     fineRef.current = null;
@@ -785,15 +785,7 @@ export default function Pool() {
             onPointerCancel={onUp}
           />
           {!ready && <div className={s.loading}>Racking the balls…</div>}
-          {hud.msg && <div className={s.toast}>{hud.msg}</div>}
-          {(hud.pulling || hud.power > 0) && hud.phase === "aim" && (
-            <div className={s.meter}>
-              <div className={s.meterBar}>
-                <div className={s.meterFill} style={{ width: `${hud.power * 100}%` }} />
-              </div>
-              <span className={s.meterVal}>{Math.round(hud.power * 100)}%</span>
-            </div>
-          )}
+          {hud.msg ? <div className={s.toast}>{hud.msg}</div> : hud.phase === "aim" && hud.call >= 0 ? <div className={s.toast}>Calling the 8: {POCKET_NAMES[hud.call]}</div> : null}
           {spinOpen && myTurn && (
             <div className={s.spinPad}>
               <div className={s.spinBall} onPointerDown={setSpin} onPointerMove={(e) => e.buttons && setSpin(e)}>
@@ -820,7 +812,6 @@ export default function Pool() {
           )}
         </div>
         <div className={s.side}>
-          <div className={`${s.fine} ${myTurn ? "" : s.off}`} onPointerDown={onFineDown} onPointerMove={onFineMove} onPointerUp={onFineUp} onPointerCancel={onFineUp} aria-label="Fine aim" />
           <div className={`${s.power} ${myTurn ? "" : s.off}`} onPointerDown={onPowDown} onPointerMove={onPowMove} onPointerUp={onPowUp} onPointerCancel={onPowUp}>
             <div className={s.powFill} style={{ height: `${hud.power * 100}%` }} />
             <div className={s.powCue} style={{ transform: `translateY(${hud.power * 100}%)` }} />
@@ -835,7 +826,7 @@ export default function Pool() {
         <button type="button" className={s.tool} onClick={toggleView}>
           {hud.view === "top" ? "3D" : "Top"}
         </button>
-        <span className={s.status}>{hud.phase === "aim" && hud.call >= 0 ? `Calling the 8: ${POCKET_NAMES[hud.call]}` : ""}</span>
+        <div className={`${s.fine} ${myTurn ? "" : s.off}`} onPointerDown={onFineDown} onPointerMove={onFineMove} onPointerUp={onFineUp} onPointerCancel={onFineUp} aria-label="Fine aim" title="Fine aim: drag sideways" />
         {hud.phase === "roll" && (
           <button type="button" className={s.tool} onClick={() => (g.current.ff = true)} aria-label="Fast forward">
             ⏩
