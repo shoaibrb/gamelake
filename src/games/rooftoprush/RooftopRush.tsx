@@ -7,9 +7,17 @@ import { isMuted, isMusicOn, releaseMusic, requestMusic, setMusic, setMusicInten
 import { LOOKS, addCoins, buyOrWear, currentLook, item, owned, wallet, type Look, type LookKind } from "./looks";
 import { harbourMusic, rooftopMusic, rrSfx } from "./audio";
 import { loadRunnerModel } from "./model";
-import { loadMocap } from "./mocap";
-/** The motion-captured runner; the old procedural one (runner.bin) only if that file fails. */
-const loadRunner = () => loadMocap().catch(() => loadRunnerModel());
+import { loadMocap, type Char } from "./mocap";
+/**
+ * The motion-captured runners. The boy is needed first (everyone falls back to him); the girl is fetched alongside and waited
+ * for only if she's the one you play (until she's in, rivals who'd be her run as the boy). The old procedural runner
+ * (runner.bin) only if the boy's file fails.
+ */
+const loadRunner = () => {
+  const girl = loadMocap("girl").catch(() => {});
+  const boy = loadMocap("boy").catch(() => loadRunnerModel());
+  return currentLook().char === "c-girl" ? Promise.all([boy, girl]) : boy;
+};
 import { harbourKit, loadEnvTextures, loadHarbourKit } from "./assets";
 import { World, type MapId } from "./world";
 import { LookIcon } from "./LookIcons";
@@ -117,7 +125,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
   const seatTags = useRef<(HTMLElement | null)[]>([]);
   const teamLbls = useRef<(HTMLElement | null)[]>([]);
   /** What the room shows this frame (kept in a ref so the loop reads the latest without restarting). */
-  const showRef = useRef({ mode: "menu" as "menu" | "shop" | "lobby", seats: [] as boolean[], teams: true, you: 0, hoodie: "#c8f53b", look: { shoes: "#f4f4f4", trail: [] as string[] } });
+  const showRef = useRef({ mode: "menu" as "menu" | "shop" | "lobby", seats: [] as boolean[], teams: true, you: 0, hoodie: "#c8f53b", look: { shoes: "#f4f4f4", trail: [] as string[], char: "boy" as Char } });
   const sendRef = useRef(table.send);
   const distEl = useRef<HTMLElement | null>(null);
   const flockEl = useRef<HTMLElement | null>(null);
@@ -719,7 +727,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
               <div className={m.spinHint}>{t.spin}</div>
               <div className={m.shopPanel} key={lookV}>
                 <div className={m.seg}>
-                  {(["hoodie", "shoes", "trail"] as const).map((k) => (
+                  {(["char", "hoodie", "shoes", "trail"] as const).map((k) => (
                     <button type="button" key={k} className={tab === k ? m.on : ""} onClick={() => setTab(k)}>{t.tabs[k]}</button>
                   ))}
                 </div>
@@ -866,6 +874,6 @@ const TEAM_COLORS = ["#c8f53b", "#ff8a2c", "#5bc8ff", "#ff5c8a"];
 /** The shoe colour and trail colours a World needs from a look. */
 function lookOf(lk: Look) {
   const tr = item(lk.trail);
-  return { shoes: item(lk.shoes).color, trail: tr.kind === "trail" && tr.id !== "t-none" ? tr.colors ?? [tr.color] : [] };
+  return { char: (lk.char === "c-girl" ? "girl" : "boy") as Char, shoes: item(lk.shoes).color, trail: tr.kind === "trail" && tr.id !== "t-none" ? tr.colors ?? [tr.color] : [] };
 }
 

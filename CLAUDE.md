@@ -568,6 +568,13 @@ No post-processing (16 Nov 2026): an ambient-occlusion composer and HDR sky ligh
 Runner (16 Nov 2026): a motion-captured character (Tripo model, Mixamo rig, 14 clips) in `public/rooftop/runner.glb` (meshopt + webp,
 ~650 KB; built by Blender from `Downloads\New folder (3)\mixamo\boy`, slimmed with `/home/claude/tools/gt/slim.mjs` then
 `gltf-transform meshopt`). `mocap.ts` loads it (the clips are in place; never lock the hips, that made the feet slide sideways), marks the trainers by height (`shoe` attribute, Shoes colour), keeps the lowest sole on the floor each frame (`plant`), recolours the texture's purple to
-each runner's hoodie colour in the shader, and `makeRunnerMesh` picks the clip from the runner's state (run speed scales the clip).
+each runner's hoodie colour in the shader (only on triangles whose middle is that colour: `hood` attribute, since the colour bleeds across the texture's patch edges into hair and joggers), and `makeRunnerMesh` picks the clip from the runner's state (run speed scales the clip).
 The old procedural runner (`model.ts`, runner.bin) is only loaded if runner.glb fails.
+Two characters (16 Nov 2026): the boy (`runner.glb`, purple key) and the girl (`runner_girl.glb`, pink key, built the same way from
+`mixamo\girl`); `CHARS` in mocap.ts holds each file and the hue of its own hoodie colour that gets recoloured. Looks has a Runner tab
+(`kind: "char"`, items `c-boy` Rio / `c-girl` Nova, free, portraits `public/rooftop/char_*.webp` rendered in Blender); your pick is
+`look.char`, rivals alternate by id (not synced online). The boy loads first, the girl alongside (waited for only if you play her);
+`checkChar` swaps a body when the wanted one is in. Speed-strip holes: the hole decal is hidden until the tile breaks (it used to sit
+under the shaking tile and flicker), the tile bursts into chunks (`chunks`) and dust; tiles and holes stay out of `freezeStatic`.
+Engine: no lane changes while knocked down (`hold`); an obstacle only hits you when your body is over its lane (`r.x`).
 City Rooftops look (16 Nov 2026, Shoaib: "grab the materials for the track … something for sky"): a drawn cartoon sky (puffy clouds from two noise layers, crisp edges, lit tops and blue-lilac undersides; Shoaib: a photo sky looked "slapped there", stay cheap), stone roof slabs (`slab_*`, large_grey_tiles), parapet brick (`pbrick_*`, red_bricks_04), three more facades (`FACADES`: yellow brick, sandstone, stucco tints), one daylight window glass, `DAYLIGHT` (less fill, stronger side sun, sky reflections from `skyEnvironment`), weathering in `groundMaterial` (world-space stains), contact shade strips along parapet bases (`contactShade`) and a stepped coping. Phones and quality 0 skip the sky reflections and the floor weathering (the two per-pixel extras).

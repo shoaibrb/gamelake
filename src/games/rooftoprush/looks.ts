@@ -2,10 +2,13 @@
  * Rooftop Rush looks: hoodie colours, shoe colours and trails, bought with the coins you collect on runs.
  * Everything is kept in this browser (localStorage): the wallet, what you own, and what you're wearing.
  */
-export type LookKind = "hoodie" | "shoes" | "trail";
+export type LookKind = "char" | "hoodie" | "shoes" | "trail";
 export type LookItem = { id: string; kind: LookKind; name: string; price: number; color: string; colors?: string[] };
 
 export const LOOKS: LookItem[] = [
+  // the runner you play (both free); `color` is the icon's backdrop
+  { id: "c-boy", kind: "char", name: "Rio", price: 0, color: "#8b5cf6" },
+  { id: "c-girl", kind: "char", name: "Nova", price: 0, color: "#ff5c8a" },
   { id: "h-lime", kind: "hoodie", name: "Lime", price: 0, color: "#c8f53b" },
   { id: "h-sky", kind: "hoodie", name: "Sky", price: 120, color: "#5bc8ff" },
   { id: "h-tangerine", kind: "hoodie", name: "Tangerine", price: 120, color: "#ff8a2c" },
@@ -29,9 +32,9 @@ export const LOOKS: LookItem[] = [
   { id: "t-rainbow", kind: "trail", name: "Rainbow", price: 800, color: "#ff6b6b", colors: ["#ff6b6b", "#ffb84d", "#ffe14d", "#5be37a", "#4dc3ff", "#9b6dff"] },
 ];
 
-export type Look = { hoodie: string; shoes: string; trail: string };
+export type Look = { char: string; hoodie: string; shoes: string; trail: string };
 const K_WALLET = "gl-rooftop-coins", K_OWNED = "gl-rooftop-owned", K_LOOK = "gl-rooftop-look";
-const DEFAULT: Look = { hoodie: "h-lime", shoes: "s-white", trail: "t-none" };
+const DEFAULT: Look = { char: "c-boy", hoodie: "h-lime", shoes: "s-white", trail: "t-none" };
 
 const read = <T,>(k: string, d: T): T => { try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : d; } catch { return d; } };
 const write = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage off */ } };
