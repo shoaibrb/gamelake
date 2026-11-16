@@ -31,6 +31,8 @@ export type OptionSpec = {
   tag?: boolean;
   /** The default for tables made from a page in this language (Crazy Eights: Mau Mau in German). */
   byLang?: Partial<Record<Locale, string>>;
+  /** Values the table accepts but no picker offers (a map still in playtest); a choice with one value left isn't shown. */
+  hidden?: readonly string[];
 };
 /** A table's chosen options: option key → value. */
 export type TableOptions = Record<string, string>;
@@ -123,7 +125,7 @@ export const TABLE_GAMES = {
     friendsOnly: true,
     pickSeats: true,
     pairsWhen: { key: "mode", value: "duos" },
-    options: { mode: { values: ["duos", "solo"], default: "duos", tag: true }, map: { values: ["day", "harbour"], default: "day" } },
+    options: { mode: { values: ["duos", "solo"], default: "duos", tag: true }, map: { values: ["day", "harbour"], default: "day", hidden: ["harbour"] } },
   },
   drift: { kind: "live", seats: { min: 2, max: 8 }, options: { circuit: { values: ["midnight", "sakura", "dune", "frost"], default: "midnight", tag: true } } },
   // Ragdoll Ruckus: 1v1, the table runs the fight; the host picks the stage and weapons

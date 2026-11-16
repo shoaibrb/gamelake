@@ -93,7 +93,7 @@ export function OptionPills({
   value: TableOptions;
   onPick: ((key: string, v: string) => void) | null;
 }) {
-  const specs = Object.entries(metaOf(game).options ?? {});
+  const specs = Object.entries(metaOf(game).options ?? {}).filter(([, sp]) => sp.values.filter((v) => !sp.hidden?.includes(v)).length > 1);
   if (!specs.length) return null;
   return (
     <div className={o.opts}>
@@ -111,7 +111,7 @@ export function OptionPills({
           <div key={key} className={o.optGroup} role="radiogroup" aria-label={optionLabel(t, key)}>
             <span className={o.optName} data-ol="optname">{optionLabel(t, key)}</span>
             <div className={o.pills}>
-              {spec.values.map((v) => (
+              {spec.values.filter((v) => !spec.hidden?.includes(v)).map((v) => (
                 <button
                   key={v}
                   type="button"

@@ -48,9 +48,17 @@ type Hud = {
 
 export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
   const t = roofStrings[locale];
+  // Harbour Docks is in playtest: offered only after opening the page with ?playtest=harbour (remembered for the tab)
+  const [playtest] = useState(() => {
+    try {
+      if (new URLSearchParams(location.search).get("playtest") === "harbour") sessionStorage.setItem("gl-rooftop-playtest", "1");
+      return sessionStorage.getItem("gl-rooftop-playtest") === "1";
+    } catch { return false; }
+  });
+  const MAPS: readonly MapId[] = playtest ? ["day", "harbour"] : ["day"];
   // the map (the look; the course and rules are the same): the last one picked
   const [map, setMapState] = useState<MapId>(() => {
-    try { return localStorage.getItem("gl-rooftop-map") === "harbour" ? "harbour" : "day"; } catch { return "day"; }
+    try { return playtest && localStorage.getItem("gl-rooftop-map") === "harbour" ? "harbour" : "day"; } catch { return "day"; }
   });
   const setMap = (m: MapId) => { setMapState(m); try { localStorage.setItem("gl-rooftop-map", m); } catch { /* storage off */ } };
   /** A runner's name as shown: the engine calls you "You". */
@@ -512,9 +520,9 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
       <button type="button" className={duos ? m.on : ""} onClick={() => { setDuos(true); if (runners % 2) setRunners(runners + 1); }}>{t.duos}</button>
     </div>
   );
-  const mapSeg = (
+  const mapSeg = MAPS.length < 2 ? null : (
     <div className={m.seg} style={{ flex: 1 }}>
-      {(["day", "harbour"] as const).map((k) => (
+      {MAPS.map((k) => (
         <button type="button" key={k} className={map === k ? m.on : ""} onClick={() => setMap(k)}>{t.maps[k]}</button>
       ))}
     </div>
@@ -665,7 +673,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
                 <div className={m.phoneBottom}>
                   {problemNote}
                   {joinOpen && joinForm}
-                  <div className={m.row}>{mapSeg}</div>
+                  {mapSeg && <div className={m.row}>{mapSeg}</div>}
                   <div className={m.row}>
                     {modeSeg}
                     <div className={m.nums} style={{ flex: "none" }}>{numBtns([4, 6, 8])}</div>
@@ -679,7 +687,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
               ) : (
                 <>
                   <div className={m.bl}>
-                    <div className={m.lbl}>{t.map}</div>
+                    {mapSeg && <div className={m.lbl}>{t.map}</div>}
                     {mapSeg}
                     <div className={m.lbl}>{t.mode}</div>
                     {modeSeg}
@@ -785,13 +793,13 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
                           </button>
                         ))}
                       </div>
-                      <div className={m.seg}>
-                        {(["day", "harbour"] as const).map((k) => (
+                      {MAPS.length > 1 && <div className={m.seg}>
+                        {MAPS.map((k) => (
                           <button type="button" key={k} className={(v.options.map ?? "day") === k ? m.on : ""} disabled={!host || v.status === "playing"} onClick={() => table.setOptions({ map: k })}>
                             {t.maps[k]}
                           </button>
                         ))}
-                      </div>
+                      </div>}
                       <button type="button" className={`${m.btn} ${m.friends}`} style={{ fontSize: 14, padding: "10px 16px", boxShadow: "0 4px 0 #2f56b8" }}
                         onClick={() => { if (navigator.share) void navigator.share({ title: "Rooftop Scramble", text: t.shareText(showCode(v.code)), url: partyLink }).catch(() => {}); else void navigator.clipboard?.writeText(partyLink); }}>
                         {t.invite}
