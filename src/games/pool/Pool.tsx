@@ -738,6 +738,18 @@ export default function Pool() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!full) return;
+    const k = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !document.fullscreenElement) {
+        setFull(false);
+        document.documentElement.classList.remove(s.lock);
+      }
+    };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [full]);
+
   const myTurn = hud.phase === "aim";
   const plate = (who: 0 | 1) => {
     const grp = hud.groups[who];
@@ -772,6 +784,11 @@ export default function Pool() {
           </>
         ) : (
           <span className={s.barTitle}>8-Ball Pool</span>
+        )}
+        {full && (
+          <button type="button" className={s.exitFull} onClick={toggleFull} aria-label="Exit full screen">
+            <FullIcon on /> <span className={s.exitLabel}>Exit</span>
+          </button>
         )}
       </div>
       <div className={s.main}>
@@ -835,8 +852,8 @@ export default function Pool() {
         <button type="button" className={s.tool} onClick={() => setSound((v) => !v)} aria-label="Sound">
           {sound ? "🔊" : "🔈"}
         </button>
-        <button type="button" className={s.tool} onClick={toggleFull} aria-label="Full screen">
-          ⛶
+        <button type="button" className={`${s.tool} ${s.fullBtn}`} onClick={toggleFull} aria-label={full ? "Exit full screen" : "Full screen"} title={full ? "Exit full screen (Esc)" : "Full screen"}>
+          <FullIcon on={full} />
         </button>
       </div>
 
@@ -866,6 +883,9 @@ export default function Pool() {
             <button type="button" className={s.play} onClick={() => newGame(mode)}>
               {"Rack 'em"}
             </button>
+            <button type="button" className={s.ghostBtn} onClick={toggleFull}>
+              <FullIcon on={full} /> {full ? "Exit full screen" : "Full screen"}
+            </button>
             <p className={s.how}>Drag on the table to aim · thin wheel to fine-tune · pull the bar down and let go to shoot · ⚪ for spin · 3D for the cue&apos;s-eye view</p>
           </div>
         </div>
@@ -882,9 +902,22 @@ export default function Pool() {
             <button type="button" className={s.ghostBtn} onClick={() => { g.current.phase = "menu"; pushHud({ phase: "menu" }); }}>
               Change mode
             </button>
+            {full && (
+              <button type="button" className={s.ghostBtn} onClick={toggleFull}>
+                <FullIcon on /> Exit full screen
+              </button>
+            )}
           </div>
         </div>
       )}
     </div>
+  );
+}
+
+function FullIcon({ on }: { on: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ verticalAlign: "-4px" }}>
+      {on ? <path d="M9 4v5H4 M15 4v5h5 M9 20v-5H4 M15 20v-5h5" /> : <path d="M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5" />}
+    </svg>
   );
 }
