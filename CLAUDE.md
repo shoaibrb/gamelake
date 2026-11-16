@@ -345,7 +345,8 @@ sorulacak sorular, quiz di coppia, quiz dla par, jogo de perguntas para casal; o
 falling hearts/petals, bokeh, pink moon, glossy title, heart-balloon bouquet of the games, candy-heart clock, "14 days of love" box
 of chocolates (`CHOCOLATES`: question/dare/date idea, 14 days ending on the day; open one a day then, all open the rest of the year),
 love-letter cards (new) and more games for two. Up all year; the Valentine's occasion links here. Badge is counted (`countLine`): never
-"for two" (Shoaib: couples are two people). pt follows Brazil's 12 June.
+"for two" (Shoaib: couples are two people). pt follows Brazil's 12 June. The couples page keeps its own look all year; from 15 Jan to
+15 Feb (pt 20 May–13 Jun) it only shows one pink banner to this page with the days left (`CouplesSeason`, `valentineHub.ts`).
 Every occasion page has the live clock `OccasionClock` (`src/lib/occasionClock.ts`: targets, names with the year "Christmas {y}",
 units in 10 locales): d/h/m/s ticking, greeting on the day, then next year's date by itself. Christmas counts to 25 Dec, then New Year
 from 26 Dec (Turkey: New Year only); New Year page to 1 Jan (greeting to 7 Jan); Valentine's to 14 Feb. Each page brings its own classes.

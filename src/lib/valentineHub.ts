@@ -1,18 +1,14 @@
 import type { Locale } from "./i18n";
 
 /**
- * The couples hub's Valentine's Day look (Jan 15 – Feb 15; Brazil's Dia dos Namorados May 20 – Jun 13 on /pt/).
- * The page is static, so a tiny inline script marks <html data-cp-season="valentine"> before paint when the
- * visitor's date is in the window (or the address has ?season=valentine for a preview); CSS does the rest.
+ * When the couples page shows its banner to the Valentine's Day page (Jan 15 – Feb 15; Brazil's Dia dos Namorados
+ * May 20 – Jun 13 on /pt/), with the days left. ?season=valentine previews it.
  */
 export const VAL_WINDOW: [string, string] = ["01-15", "02-15"];
 export const VAL_WINDOW_PT: [string, string] = ["05-20", "06-13"];
 /** The day itself (month-day), for the countdown. */
 export const VAL_DAY = "02-14";
 export const VAL_DAY_PT = "06-12";
-
-/** The picks shown in the Valentine's band: games and variation pages, in this order. */
-export const VAL_PICKS = ["twentyone", "coupleshow", "fortune", "wordsearch-valentine", "crossword-valentine"];
 
 type W = { chip: string; title: string; text: string; days: string; today: string; cta: string };
 export const valentineWords: Record<Locale, W> = {

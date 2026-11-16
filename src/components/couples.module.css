@@ -227,108 +227,29 @@
   }
 }
 
-/* ---------- Valentine's Day look (html[data-cp-season="valentine"], set by the inline script in CouplesView) ---------- */
-.inSeason {
-  display: none !important;
-}
-:global(html[data-cp-season="valentine"]) .inSeason {
-  display: revert !important;
-}
-:global(html[data-cp-season="valentine"]) a.inSeason,
-:global(html[data-cp-season="valentine"]) span.inSeason {
-  display: inline-flex !important;
-}
-:global(html[data-cp-season="valentine"]) .offSeason {
-  display: none !important;
-}
-.fall {
-  display: none;
-}
-:global(html[data-cp-season="valentine"]) .wrap {
-  --cp-accent: #ff4f7b;
-  --cp-on: #ffffff;
-  --cp-edge: #a8173f;
-  --cp-rose: #ffd1dc;
-  --cp-rose-on: #7a1030;
-  --cp-second: #ffc2d6;
-  --cp-hero: #6e1238;
-  --cp-wing: #fff1f4;
-  --cp-wingline: #ff8fb1;
-}
-:global(html[data-cp-season="valentine"]) .hero {
-  background:
-    radial-gradient(60% 80% at 85% 20%, rgba(255, 143, 177, 0.45), transparent 70%),
-    radial-gradient(50% 60% at 10% 100%, rgba(255, 79, 123, 0.35), transparent 70%),
-    linear-gradient(150deg, #8c1640 0%, #6e1238 55%, #3e0a24 100%);
-}
-:global(html[data-cp-season="valentine"]) .fall {
-  display: block;
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-.fall i {
-  position: absolute;
-  top: -40px;
-  font-style: normal;
-  color: #ffd1dc;
-  opacity: 0.5;
-  animation: fall linear infinite;
-}
-.fall i:nth-child(3n) {
-  color: #ff8fb1;
-}
-@keyframes fall {
-  to {
-    transform: translateY(560px) rotate(40deg);
-  }
-}
-.valBand {
-  margin-top: var(--space-8);
-  padding: 24px;
-  border-radius: 24px;
-  background:
-    radial-gradient(60% 90% at 100% 0%, rgba(255, 79, 123, 0.18), transparent 70%),
-    linear-gradient(180deg, rgba(110, 18, 56, 0.55), rgba(62, 10, 36, 0.35));
-  box-shadow: inset 0 0 0 1px rgba(255, 143, 177, 0.25);
-}
-.valHead {
+/* ---------- Valentine's season: one banner to the Valentine's Day page (CouplesSeason) ---------- */
+.valBanner {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px 20px;
-}
-.valHead > div {
-  flex: 1 1 360px;
-}
-.valDays {
-  padding: 8px 14px;
-  border-radius: 9999px;
-  background: #ff4f7b;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: var(--space-6);
+  padding: 14px 20px;
+  border-radius: 18px;
+  background: linear-gradient(110deg, #8c1640, #ff4f7b);
+  box-shadow: 0 8px 24px rgba(255, 79, 123, 0.25);
   color: #fff;
-  font-weight: 800;
-  font-size: 14px;
-  white-space: nowrap;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s;
 }
-.valDays:empty {
-  display: none;
+.valBanner:hover {
+  transform: translateY(-2px);
 }
-@media (max-width: 640px) {
-  .valBand {
-    padding: 16px 12px;
-  }
+.valBanner b {
+  font: 800 18px var(--font-display);
 }
-@media (prefers-reduced-motion: reduce) {
-  .fall i {
-    animation: none;
-  }
-}
-.heroText,
-.heroArt {
-  z-index: 1;
-}
-:global(html[data-cp-season="valentine"]) .fall {
-  z-index: 0;
+.valBanner > span:last-child {
+  margin-left: auto;
+  font-size: 20px;
 }
