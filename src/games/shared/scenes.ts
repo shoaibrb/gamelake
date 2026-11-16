@@ -385,6 +385,15 @@ export const SCENES: Record<string, Scene> = {
       ["club", 97, 96, 66, 168, 0.05],
     ],
   },
+  klaverjassen: {
+    c: ["#2f6a47", "#1f4c33", "#143524"],
+    tex: "weave",
+    rim: ["#3b2216", 12],
+    marks: [
+      ["club", 4, 5, 70, -14, 0.05],
+      ["club", 96, 95, 70, 166, 0.05],
+    ],
+  },
   briscola: {
     c: ["#4a2a22", "#341c18", "#241210"],
     tex: "weave",

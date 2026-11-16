@@ -141,6 +141,13 @@ export const TABLE_GAMES = {
   hearts: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
   spades: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30, partners: true },
   belote: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30, partners: true },
+  klaverjassen: {
+    kind: "turn",
+    seats: { min: 2, max: 4 },
+    turnS: 30,
+    partners: true,
+    options: { rules: { values: ["rotterdam", "amsterdam"], default: "rotterdam", tag: true }, deals: { values: ["8", "16"], default: "8", tag: true } },
+  },
   // 2, 3, 4 or 6 marble camps; Hops' pond friends play the camps nobody sits at
   chinesecheckers: { kind: "turn", seats: { min: 2, max: 6 }, sizes: [2, 3, 4, 6], turnS: 30 },
   batak: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },

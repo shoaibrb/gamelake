@@ -354,7 +354,7 @@ export const GENRES: Genre[] = [
     name: { en: "Tile games", es: "Juegos de fichas", pt: "Jogos de peças", tr: "Taş oyunları", fr: "Jeux de tuiles", de: "Steinspiele", it: "Giochi con le tessere", pl: "Gry z kafelkami", nl: "Steenspellen", sv: "Brickspel" } },
   { id: "solitaire", category: "cards", games: ["solitaire", "spider", "freecell", "pyramid", "golf", "tripeaks"],
     name: { en: "Solitaire", es: "Solitarios", pt: "Paciências", tr: "Solitaire oyunları", fr: "Réussites", de: "Patiencen", it: "Solitario", pl: "Pasjans", nl: "Patience", sv: "Patiens" } },
-  { id: "tricks", category: "cards", games: ["hearts", "spades", "belote", "batak", "pinochle", "briscola"],
+  { id: "tricks", category: "cards", games: ["hearts", "spades", "belote", "klaverjassen", "batak", "pinochle", "briscola"],
     name: { en: "Trick-taking games", es: "Juegos de bazas", pt: "Jogos de vazas", tr: "El almalı oyunlar", fr: "Jeux de levées", de: "Stichspiele", it: "Giochi a prese", pl: "Gry w lewy", nl: "Slagenspellen", sv: "Stickspel" } },
   { id: "rummy", category: "cards", games: ["burraco", "scala40", "machiavelli"],
     name: { en: "Rummy games", es: "Juegos de rummy", pt: "Jogos de rummy", tr: "Remi oyunları", fr: "Jeux de rami", de: "Rommé-Spiele", it: "Giochi di ramino", pl: "Gry w remika", nl: "Rummyspellen", sv: "Rummyspel" } },

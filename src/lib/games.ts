@@ -49,6 +49,7 @@ export type GameArt =
   | "crazyeights"
   | "spades"
   | "belote"
+  | "klaverjassen"
   | "pyramid"
   | "chinesecheckers"
   | "batak"
@@ -131,6 +132,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "spades",
   "pyramid",
   "belote",
+  "klaverjassen",
   "chinesecheckers",
   "batak",
   "farkle",
@@ -1355,6 +1357,26 @@ export const games: Game[] = [
       pl: "Ulubiona gra karciana Francuzów: wybierz atu razem z Hops i pokonaj Pip i Shelly.",
       nl: "Het favoriete kaartspel van Frankrijk: pak de troef met Hops en versla Pip en Shelly.",
       sv: "Frankrikes favoritkortspel: ta trumfen med Hops och slå Pip och Shelly.",
+    },
+  },
+  {
+    id: "klaverjassen",
+    art: "klaverjassen",
+    category: "cards",
+    original: true,
+    name: { en: "Klaverjassen", es: "Klaverjassen", pt: "Klaverjassen", tr: "Klaverjassen", fr: "Klaverjassen", de: "Klaverjassen", it: "Klaverjassen", pl: "Klaverjassen", nl: "Klaverjassen", sv: "Klaverjassen" },
+    slug: { en: "klaverjassen", es: "klaverjassen", pt: "klaverjassen", tr: "klaverjassen", fr: "klaverjassen", de: "klaverjassen", it: "klaverjassen", pl: "klaverjassen", nl: "klaverjassen", sv: "klaverjassen" },
+    blurb: {
+      en: "The Dutch café classic: choose trumps with Hops, score roem and make them go nat.",
+      es: "El clásico de los cafés holandeses: elige triunfo con Hops y suma roem.",
+      pt: "O clássico dos cafés holandeses: escolha o trunfo com o Hops e marque roem.",
+      tr: "Hollanda kahvelerinin klasiği: Hops'la kozu seç, roem topla.",
+      fr: "Le grand classique des cafés néerlandais : choisissez l'atout avec Hops et marquez du roem.",
+      de: "Der niederländische Kneipenklassiker: Trumpf wählen mit Hops und Roem kassieren.",
+      it: "Il classico dei caffè olandesi: scegli la briscola con Hops e fai roem.",
+      pl: "Klasyk holenderskich kawiarni: wybierz atu z Hops i zbieraj roem.",
+      nl: "Het cafékaartspel bij uitstek: kies troef met Hops als maat, pak roem en zet ze nat.",
+      sv: "Den holländska kaféklassikern: välj trumf med Hops och samla roem.",
     },
   },
   {

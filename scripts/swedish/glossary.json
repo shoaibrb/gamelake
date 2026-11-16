@@ -75,6 +75,10 @@
   "Rewards": "Belöningar"
  },
  "games": {
+  "klaverjassen": {
+   "name": "Klaverjassen",
+   "slug": "klaverjassen"
+  },
   "crossword": {
    "name": "Korsord",
    "slug": "korsord"

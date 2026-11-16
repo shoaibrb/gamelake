@@ -76,6 +76,11 @@
   "Rewards": "Beloningen"
  },
  "games": {
+  "klaverjassen": {
+   "name": "Klaverjassen",
+   "slug": "klaverjassen",
+   "note": "klaverjassen 37K, online 8K, rotterdams 4.9K, amsterdams 2.9K (Ahrefs 16 Nov). Terms: troef, maat, roem, stuk, nat, pit, voorhand, boom, potje, Wij/Zij, boer/vrouw/heer (B V H), nel = troefnegen. Variant page klaverjassen-amsterdams."
+  },
   "crossword": {
    "name": "Kruiswoordpuzzel",
    "slug": "kruiswoordpuzzel"

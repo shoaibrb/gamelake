@@ -35,10 +35,10 @@ const PIPS: Record<number, [number, number][]> = {
  * middle real pip layouts, a big Ace or a double-ended court portrait. `compact` (narrow phone cards) swaps the
  * pip layout for one big suit, which reads better at that size, and drops the upside-down index it would cover.
  */
-export const Face = memo(function Face({ c, compact }: { c: Card; compact?: boolean }) {
+export const Face = memo(function Face({ c, compact, ranks }: { c: Card; compact?: boolean; /** Rank letters in the player's language (Dutch B V H for J Q K). */ ranks?: readonly string[] }) {
   const r = rankOf(c);
   const suit = suitOf(c);
-  const label = RANKS[r - 1];
+  const label = (ranks ?? RANKS)[r - 1];
   const ten = label.length > 1;
   return (
     <>

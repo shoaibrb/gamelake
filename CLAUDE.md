@@ -22,6 +22,22 @@ bacon, ham, sausage like salami/pepperoni/chorizo/cotechino, and the same words 
 are blanked to "###" in place (indexes and dailies stay put; `/home/claude/tools/nopig_ladder.py` fixed the puzzles that used them),
 Word Guess answers are swapped in place. Turkish "ham" (raw), sucuk and pastırma (beef) are fine; beef hot dogs were left as they are.
 
+## Klaverjassen (16 Nov 2026)
+`src/games/klaverjassen/` (id `klaverjassen`, /nl/spelletjes/klaverjassen/; Ahrefs NL: klaverjassen 37K, online 8K, rotterdams 4.9K, amsterdams 2.9K,
+regels 1.2K). `engine.ts` is its own (Belote's was the base): play goes to the LEFT (seat 1 = Pip on your left, `POS` in the component), trump
+by a drawn suit to play or pass (all pass → voorhand must name another suit) or `choose: "forced"`; legal play has no under-trumping and
+`variant` Rotterdam (always trump) / Amsterdam (free when partner wins); roem is scored IN THE TRICK (`roemOf`: 3 in a row 20, 4 in a row 50,
+stuk 20, four of a kind 100, four Jacks 200; pit +100 as roem); nat when the players' cards+roem ≤ the others'. Games are 16 or 8 deals
+(`rules.deals`), a tie plays one more deal. Bots: every level samples the unseen cards and plays each legal card out (`evaluate`,
+samples easy 4 / medium 12 / hard 36; check strength with `/home/claude/tools/klaver/sim.ts`). Dutch pages show B V H on the cards
+(`Face` got a `ranks` prop, `RankCtx`). Look: bruin café (green baize in a wooden rail, Wij/Zij score pad with roem in red, `pad`).
+Card size comes from the room left under the table's top (`topOff`), so the whole table fits on PC and grows in full screen.
+Variant page `klaverjassen-amsterdam` (nl slug klaverjassen-amsterdams) starts on Amsterdam rules and keeps its own save. Online: plugin
+`tables/src/plugins/klaverjassen.ts`, 2–4 people (Hops fills seats), options `rules` rotterdam/amsterdam and `deals` 8/16 (default 8);
+test with `/home/claude/tools/klaver/plugsim.ts`. Guides: how-to-play-klaverjassen (nl klaverjassen-regels), klaverjassen-scoring
+(nl klaverjassen-punten-telling), both hand-written in en + nl. Cover `klaverjassen` in covers.js is a premium standalone scene
+(own card faces, café light, beer-mat score): new covers should aim for that quality, not the old flat lake style (Shoaib, 16 Nov).
+
 ## Geography games (Nov 2026)
 Flag Quiz (`src/games/flags/`): levels of 10 (8 to clear), kinds Flags / Capitals / Europe capitals (`kind`, data
 `data/capitals.json` with aliases; variant pages `flags-capitals`, `flags-capitals-europe`), Daily = outline in 6 tries (`DAILY_ORDER` frozen).

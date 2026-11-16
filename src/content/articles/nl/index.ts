@@ -14,6 +14,8 @@ import t_how_to_do_a_crossword_puzzle from "./how-to-do-a-crossword-puzzle";
 import t_how_to_play_backgammon from "./how-to-play-backgammon";
 import t_how_to_play_dominoes from "./how-to-play-dominoes";
 import t_how_to_play_hearts from "./how-to-play-hearts";
+import t_how_to_play_klaverjassen from "./how-to-play-klaverjassen";
+import t_klaverjassen_scoring from "./klaverjassen-scoring";
 import t_how_to_play_ludo from "./how-to-play-ludo";
 import t_how_to_play_solitaire from "./how-to-play-solitaire";
 import t_how_to_play_sudoku from "./how-to-play-sudoku";
@@ -39,6 +41,8 @@ export const translations: TranslatedArticle[] = [
   t_how_to_play_backgammon,
   t_how_to_play_dominoes,
   t_how_to_play_hearts,
+  t_how_to_play_klaverjassen,
+  t_klaverjassen_scoring,
   t_how_to_play_ludo,
   t_how_to_play_solitaire,
   t_how_to_play_sudoku,

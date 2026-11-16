@@ -2082,6 +2082,170 @@ function batak() {
   return o;
 }
 
+/* Klaverjassen (16 Nov 2026, premium look, own materials): a bruin café table at night seen low across the baize. The Ace of
+ * clubs comes down on the Jack, Queen and King of trumps (four in a row + stuk = +70 roem); the score on a beer mat, your hand out of focus. */
+function klaverjassen() {
+  let n = 0;
+  const id = (p) => `kj${p}${++n}`;
+  const SUIT = {
+    h: "M10 18.5 C3 13 0 9.5 0 6 A5 5 0 0 1 10 3.6 A5 5 0 0 1 20 6 C20 9.5 17 13 10 18.5Z",
+    d: "M10 0 L18 10 L10 20 L2 10Z",
+    s: "M10 0.5 C17 7 20 10 20 13 A4.6 4.6 0 0 1 11.6 15.6 L13.2 19.6 H6.8 L8.4 15.6 A4.6 4.6 0 0 1 0 13 C0 10 3 7 10 0.5Z",
+    c: "M10 1 A4.7 4.7 0 0 1 13.6 8.8 A4.7 4.7 0 1 1 11.6 15.4 L13.2 19.6 H6.8 L8.4 15.4 A4.7 4.7 0 1 1 6.4 8.8 A4.7 4.7 0 0 1 10 1Z",
+  };
+  const r2 = (x) => +x.toFixed(2);
+  const suit = (s, x, y, size, fill) => `<path d="${SUIT[s]}" fill="${fill}" transform="translate(${r2(x)} ${r2(y)}) scale(${r2(size / 20)})"/>`;
+  const defs = [];
+  const D = (x) => (defs.push(x), "");
+  const blur = (sd) => {
+    const k = id("b");
+    D(`<filter id="${k}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="${sd}"/></filter>`);
+    return `filter="url(#${k})"`;
+  };
+  // paper for the card faces, gold for court frames
+  const paper = id("pp");
+  D(`<linearGradient id="${paper}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".6" stop-color="#F7F0DF"/><stop offset="1" stop-color="#E9DFC6"/></linearGradient>`);
+  const gold = id("gd");
+  D(`<linearGradient id="${gold}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6DC8A"/><stop offset=".5" stop-color="#C99A2E"/><stop offset="1" stop-color="#8E6614"/></linearGradient>`);
+  const navy = id("nv");
+  D(`<linearGradient id="${navy}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22355E"/><stop offset="1" stop-color="#121D38"/></linearGradient>`);
+  const crim = id("cr");
+  D(`<linearGradient id="${crim}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B3283A"/><stop offset="1" stop-color="#6E1220"/></linearGradient>`);
+
+  /** A card face drawn at the origin, w wide. code like "Ac", "Jc", "Qc", "Kc". */
+  const card = (code, w) => {
+    const h = w * 1.4, rank = code.slice(0, -1), s = code.slice(-1);
+    const ink = s === "h" || s === "d" ? "#C21F33" : "#15161C";
+    let o = `<rect width="${w}" height="${r2(h)}" rx="${r2(w * 0.08)}" fill="url(#${paper})" stroke="#CDBF9C" stroke-width="0.8"/>`;
+    o += `<rect x="${r2(w * 0.045)}" y="${r2(w * 0.045)}" width="${r2(w * 0.91)}" height="${r2(h - w * 0.09)}" rx="${r2(w * 0.055)}" fill="none" stroke="#D8C38A" stroke-width="0.7" opacity=".8"/>`;
+    const idx = (flip) => {
+      const g = `<text x="${r2(w * 0.15)}" y="${r2(w * 0.25)}" text-anchor="middle" font-family="Bric" font-weight="800" font-size="${r2(w * 0.22)}" fill="${ink}">${rank}</text>` + suit(s, w * 0.07, w * 0.3, w * 0.16, ink);
+      return flip ? `<g transform="rotate(180 ${r2(w / 2)} ${r2(h / 2)})">${g}</g>` : g;
+    };
+    o += idx(false) + idx(true);
+    if (rank !== "A" && rank !== "J" && rank !== "Q" && rank !== "K") {
+      const k = +rank, cols = [0.3, 0.7], pw = w * 0.16;
+      const pts = k === 9 ? [[0.3, 0.24], [0.7, 0.24], [0.3, 0.41], [0.7, 0.41], [0.5, 0.5], [0.3, 0.59], [0.7, 0.59], [0.3, 0.76], [0.7, 0.76]] : cols.map((c) => [c, 0.5]);
+      for (const [px, py] of pts) o += suit(s, px * w - pw / 2, py * h - pw / 2, pw, ink);
+    } else if (rank === "A") {
+      o += `<circle cx="${r2(w / 2)}" cy="${r2(h / 2)}" r="${r2(w * 0.3)}" fill="#EFE4C7" opacity=".7"/>`;
+      o += suit(s, w * 0.24, h / 2 - w * 0.26, w * 0.52, ink);
+      o += `<path d="${SUIT[s]}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="0.8" transform="translate(${r2(w * 0.25)} ${r2(h / 2 - w * 0.27)}) scale(${r2((w * 0.52) / 20)})"/>`;
+    } else {
+      // a court panel: gold frame, deep colour field, the rank as a monogram under a crown/emblem
+      const fx = w * 0.2, fy = w * 0.2, fw = w * 0.6, fh = h - w * 0.4;
+      const field = rank === "Q" ? crim : navy;
+      o += `<rect x="${r2(fx)}" y="${r2(fy)}" width="${r2(fw)}" height="${r2(fh)}" rx="${r2(w * 0.04)}" fill="url(#${gold})"/>`;
+      o += `<rect x="${r2(fx + w * 0.03)}" y="${r2(fy + w * 0.03)}" width="${r2(fw - w * 0.06)}" height="${r2(fh - w * 0.06)}" rx="${r2(w * 0.03)}" fill="url(#${field})"/>`;
+      const cx = w / 2, cy = h / 2;
+      // emblem
+      if (rank === "K") o += `<path d="M${r2(cx - w * 0.15)} ${r2(cy - w * 0.12)} L${r2(cx - w * 0.15)} ${r2(cy - w * 0.3)} L${r2(cx - w * 0.07)} ${r2(cy - w * 0.21)} L${r2(cx)} ${r2(cy - w * 0.34)} L${r2(cx + w * 0.07)} ${r2(cy - w * 0.21)} L${r2(cx + w * 0.15)} ${r2(cy - w * 0.3)} L${r2(cx + w * 0.15)} ${r2(cy - w * 0.12)}Z" fill="url(#${gold})"/>`;
+      if (rank === "Q") o += `<circle cx="${r2(cx)}" cy="${r2(cy - w * 0.22)}" r="${r2(w * 0.1)}" fill="none" stroke="url(#${gold})" stroke-width="${r2(w * 0.035)}"/>` + `<circle cx="${r2(cx)}" cy="${r2(cy - w * 0.32)}" r="${r2(w * 0.03)}" fill="#F6DC8A"/>`;
+      if (rank === "J") o += `<path d="M${r2(cx)} ${r2(cy - w * 0.36)} L${r2(cx + w * 0.11)} ${r2(cy - w * 0.2)} L${r2(cx)} ${r2(cy - w * 0.1)} L${r2(cx - w * 0.11)} ${r2(cy - w * 0.2)}Z" fill="url(#${gold})"/>`;
+      o += `<text x="${r2(cx)}" y="${r2(cy + w * 0.22)}" text-anchor="middle" font-family="Bric" font-weight="800" font-size="${r2(w * 0.36)}" fill="url(#${gold})">${rank}</text>`;
+      o += suit(s, cx - w * 0.07, cy + w * 0.3, w * 0.14, "#F6DC8A");
+    }
+    // a soft sheen across the face
+    const sh = id("sn");
+    D(`<linearGradient id="${sh}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>`);
+    o += `<rect width="${w}" height="${r2(h)}" rx="${r2(w * 0.08)}" fill="url(#${sh})"/>`;
+    return o;
+  };
+  /** A card back: deep red with a fine lattice and a gold oval. */
+  const back = (w) => {
+    const h = w * 1.4, p = id("bk");
+    D(`<pattern id="${p}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#7A1626"/><path d="M0 0H6M0 0V6" stroke="#A8303F" stroke-width="1.2"/></pattern>`);
+    return `<rect width="${w}" height="${r2(h)}" rx="${r2(w * 0.08)}" fill="#F7F0DF"/><rect x="${r2(w * 0.06)}" y="${r2(w * 0.06)}" width="${r2(w * 0.88)}" height="${r2(h - w * 0.12)}" rx="${r2(w * 0.05)}" fill="url(#${p})"/>` +
+      `<ellipse cx="${r2(w / 2)}" cy="${r2(h / 2)}" rx="${r2(w * 0.2)}" ry="${r2(w * 0.28)}" fill="none" stroke="#E2B95A" stroke-width="${r2(w * 0.03)}"/>`;
+  };
+  /** Place something lying flat on the table: centre (x, y), turned `rot`, seen at the table's tilt. */
+  const flat = (inner, w, x, y, rot, tilt = 0.56) => `<g transform="translate(${x} ${y}) scale(1 ${tilt}) rotate(${rot}) translate(${r2(-w / 2)} ${r2(-w * 0.7)})">${inner}</g>`;
+
+  let o = "";
+  // ---- the café behind: dark wood panelling, warm lamps out of focus ----
+  const wall = id("wl");
+  D(`<linearGradient id="${wall}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B170D"/><stop offset="1" stop-color="#140A05"/></linearGradient>`);
+  o += `<rect width="400" height="400" fill="url(#${wall})"/>`;
+  // a stained-glass window, far and soft
+  o += `<g ${blur(5)} opacity=".55"><rect x="24" y="18" width="120" height="96" rx="8" fill="#3A2412"/>` +
+    `<rect x="32" y="26" width="32" height="38" fill="#B8462F"/><rect x="68" y="26" width="32" height="38" fill="#D9A23A"/><rect x="104" y="26" width="32" height="38" fill="#3F7A4E"/>` +
+    `<rect x="32" y="68" width="32" height="38" fill="#D9A23A"/><rect x="68" y="68" width="32" height="38" fill="#3F7A4E"/><rect x="104" y="68" width="32" height="38" fill="#B8462F"/></g>`;
+  // bokeh lamps
+  [[300, 40, 26, "#FFC46B", 0.55], [356, 92, 16, "#FFB04A", 0.45], [232, 22, 14, "#FFD98F", 0.45], [180, 70, 10, "#FFC46B", 0.35], [384, 24, 12, "#FFE2A8", 0.4]].forEach(([x, y, r, c, a]) => {
+    o += `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${a}" ${blur(r * 0.35)}/>`;
+  });
+  // the lamp's warm cone over the table
+  const cone = id("cn");
+  D(`<linearGradient id="${cone}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD58A" stop-opacity=".22"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/></linearGradient>`);
+  o += `<path d="M168 0 H232 L360 230 H40Z" fill="url(#${cone})"/>`;
+
+  // ---- the table: a mahogany rail round the baize, in perspective ----
+  const wood = id("wd");
+  D(`<linearGradient id="${wood}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A4E27"/><stop offset=".45" stop-color="#5B2F16"/><stop offset="1" stop-color="#2E160A"/></linearGradient>`);
+  o += `<path d="M-40 400 L52 142 H348 L440 400Z" fill="url(#${wood})"/>`;
+  o += `<path d="M52 142 H348" stroke="#D99A5B" stroke-width="2" opacity=".55"/>`;
+  // wood grain on the rail
+  for (let i = 0; i < 9; i++) o += `<path d="M${-30 + i * 6} 400 L${58 + i * 2} 146" stroke="#2A1307" stroke-width="1" opacity=".18"/><path d="M${430 - i * 6} 400 L${342 - i * 2} 146" stroke="#2A1307" stroke-width="1" opacity=".18"/>`;
+  const baize = id("bz");
+  D(`<radialGradient id="${baize}" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#3C9563"/><stop offset=".45" stop-color="#226B44"/><stop offset="1" stop-color="#0D3321"/></radialGradient>`);
+  const noise = id("nz");
+  D(`<filter id="${noise}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .1 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>`);
+  const bz = "M-6 400 L72 156 H328 L406 400Z";
+  const clip = id("bc");
+  D(`<clipPath id="${clip}"><path d="${bz}"/></clipPath>`);
+  o += `<path d="${bz}" fill="url(#${baize})"/><g clip-path="url(#${clip})"><rect width="400" height="400" fill="#fff" filter="url(#${noise})"/>`;
+  // the lamp's pool of light on the cloth
+  o += `<ellipse cx="200" cy="262" rx="170" ry="84" fill="#FFE3A0" opacity=".16" ${blur(18)}/></g>`;
+  o += `<path d="M72 156 H328" stroke="#07160E" stroke-width="3" opacity=".6"/>`;
+
+  // ---- out of focus at the back: the deck and a coffee cup ----
+  o += `<g ${blur(1.6)}>${flat(back(40), 40, 300, 182, 14)}${flat(back(40), 40, 302, 179, 18)}</g>`;
+  o += `<g ${blur(2)} opacity=".95"><ellipse cx="106" cy="186" rx="26" ry="9" fill="#EDE6D6"/><path d="M84 160 Q84 186 106 188 Q128 186 128 160Z" fill="#F4EEE2"/><ellipse cx="106" cy="160" rx="22" ry="6" fill="#5A3519"/><path d="M128 166 q12 2 8 12 q-3 6 -10 4" fill="none" stroke="#F4EEE2" stroke-width="4"/></g>`;
+  o += `<path d="M98 150 q-6 -10 2 -18 q6 -8 0 -16 M110 152 q-6 -10 2 -18" stroke="#fff" stroke-width="2" fill="none" opacity=".18" ${blur(1.5)}/>`;
+
+  // ---- the trick on the cloth: Jack, Queen and King of clubs ----
+  o += `<ellipse cx="200" cy="268" rx="124" ry="30" fill="#000" opacity=".35" ${blur(7)}/>`;
+  o += flat(card("Jc", 96), 96, 112, 254, -24);
+  o += flat(card("Qc", 96), 96, 186, 234, -6);
+  o += flat(card("Kc", 96), 96, 290, 256, 21);
+  // the Ace of clubs coming down to finish four in a row plus stuk: sharp, lifted, its shadow on the cloth
+  o += `<ellipse cx="246" cy="288" rx="58" ry="14" fill="#000" opacity=".4" ${blur(9)}/>`;
+  o += `<g ${blur(1.2)} opacity=".35"><path d="M276 92 L258 134 M292 98 L274 140 M260 88 L242 126" stroke="#FFF1D0" stroke-width="5" stroke-linecap="round"/></g>`;
+  o += `<g transform="translate(246 190) rotate(13) scale(1 0.9) translate(-52 -73)">${card("Ac", 104)}</g>`;
+
+  // ---- +70 roem: a gold medallion with a lime ribbon of light ----
+  o += `<circle cx="322" cy="104" r="50" fill="#FFD27A" opacity=".35" ${blur(14)}/>`;
+  const medal = id("md");
+  D(`<radialGradient id="${medal}" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#FFF0B8"/><stop offset=".45" stop-color="#E7B54A"/><stop offset="1" stop-color="#8E6214"/></radialGradient>`);
+  o += `<circle cx="322" cy="108" r="40" fill="#5E3F0A"/><circle cx="322" cy="104" r="40" fill="url(#${medal})"/><circle cx="322" cy="104" r="32" fill="none" stroke="#FFF4C9" stroke-width="1.6" opacity=".7"/>`;
+  o += `<text x="322" y="102" text-anchor="middle" font-family="Bric" font-weight="800" font-size="27" fill="#3A2504">+70</text>`;
+  o += `<text x="322" y="122" text-anchor="middle" font-family="Bric" font-weight="800" font-size="11" letter-spacing="2.5" fill="#3A2504">ROEM</text>`;
+  o += `<path d="M300 70 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3Z" fill="#FFF7DA"/>`;
+
+  // ---- the score on a beer mat in the corner, pencil beside it ----
+  const mat = `<circle cx="70" cy="70" r="70" fill="#F4ECDA"/><circle cx="70" cy="70" r="64" fill="none" stroke="#C2272D" stroke-width="5"/>` +
+    `<path d="M70 18 V122 M24 46 H116" stroke="#C2272D" stroke-width="3"/>` +
+    `<text x="46" y="40" text-anchor="middle" font-family="Bric" font-weight="800" font-size="17" fill="#2A1A10">WIJ</text><text x="94" y="40" text-anchor="middle" font-family="Bric" font-weight="800" font-size="17" fill="#2A1A10">ZIJ</text>` +
+    `<text x="46" y="68" text-anchor="middle" font-family="Bric" font-weight="700" font-size="16" fill="#2A1A10">96</text><text x="94" y="68" text-anchor="middle" font-family="Bric" font-weight="700" font-size="16" fill="#2A1A10">66</text>` +
+    `<text x="46" y="86" text-anchor="middle" font-family="Bric" font-weight="700" font-size="13" fill="#C2272D">+20</text>` +
+    `<text x="46" y="108" text-anchor="middle" font-family="Bric" font-weight="700" font-size="16" fill="#2A1A10">182</text><text x="94" y="108" text-anchor="middle" font-family="Bric" font-weight="700" font-size="16" fill="#2A1A10">nat</text>`;
+  o += `<ellipse cx="78" cy="350" rx="72" ry="30" fill="#000" opacity=".4" ${blur(6)}/>`;
+  o += `<g transform="translate(74 338) scale(1 0.6) rotate(-14) translate(-70 -70)">${mat}</g>`;
+  o += `<g transform="translate(150 372) rotate(-32)"><rect x="-4" y="-56" width="8" height="96" rx="2" fill="#E3B23C"/><rect x="-4" y="30" width="8" height="10" fill="#B8B8B8"/><path d="M-4 -56 L0 -70 L4 -56Z" fill="#E9C99C"/><path d="M-1.4 -66 L0 -70 L1.4 -66Z" fill="#333"/></g>`;
+
+  // ---- your hand in the foreground, out of focus, so the trick reads as the centre ----
+  o += `<g ${blur(2.4)}>`;
+  [[-26, 262], [-12, 300], [2, 338]].forEach(([r, x], i) => {
+    o += `<g transform="translate(${x} 416) rotate(${r}) translate(-40 -112)">${i === 2 ? card("9c", 80) : back(80)}</g>`;
+  });
+  o += `</g>`;
+  // a soft vignette
+  const vg = id("vg");
+  D(`<radialGradient id="${vg}" cx="50%" cy="50%" r="72%"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>`);
+  o += `<rect width="400" height="400" fill="url(#${vg})"/>`;
+  return `<defs>${defs.join("")}</defs>` + o;
+}
+
 /* ---------- Pyramid Solitaire: a pyramid of cards on the lake, an 8 and a 5 lifting off together as a 13 ---------- */
 function pyramid() {
   const w = 50, h = 70, gx = 6, step = 34;
@@ -5225,6 +5389,7 @@ const COVERS = {
   spades,
   pyramid,
   belote,
+  klaverjassen,
   chinesecheckers,
   batak,
   pinochle,

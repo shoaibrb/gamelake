@@ -54,7 +54,8 @@ export type VariantId =
   | "bingo-newyear"
   | "xmasquiz-newyear"
   | "wordsearch-valentine"
-  | "crossword-valentine";
+  | "crossword-valentine"
+  | "klaverjassen-amsterdam";
 
 export type Variant = {
   id: VariantId;
@@ -3511,6 +3512,14 @@ export const variants: Variant[] = [
         "description": "Gratis nyårsquiz med 40 frågor om traditioner, tur och fyrverkerier. Spela själv, skicka mobilen runt på festen eller online med upp till 8 vänner."
       }
     }
+  },
+  {
+    id: "klaverjassen-amsterdam",
+    parent: "klaverjassen",
+    name: { en: "Amsterdam Klaverjassen", es: "Klaverjassen Amsterdam", pt: "Klaverjassen Amsterdam", tr: "Amsterdam Klaverjassen", fr: "Klaverjassen Amsterdam", de: "Klaverjassen Amsterdam", it: "Klaverjassen Amsterdam", pl: "Klaverjassen Amsterdam", nl: "Klaverjassen Amsterdams", sv: "Klaverjassen Amsterdam" },
+    slug: { en: "klaverjassen-amsterdam", es: "klaverjassen-amsterdam", pt: "klaverjassen-amsterdam", tr: "klaverjassen-amsterdam", fr: "klaverjassen-amsterdam", de: "klaverjassen-amsterdam", it: "klaverjassen-amsterdam", pl: "klaverjassen-amsterdam", nl: "klaverjassen-amsterdams", sv: "klaverjassen-amsterdam" },
+    blurb: { en: "Amsterdam rules: no need to trump when your partner is winning the trick.", es: "Reglas de Amsterdam: no hace falta fallar si tu compañero va ganando la baza.", pt: "Regras de Amsterdam: não precisa cortar quando seu parceiro está ganhando a vaza.", tr: "Amsterdam kuralları: ortağın eli alıyorsa koz atmak şart değil.", fr: "Règles d'Amsterdam : inutile de couper quand votre partenaire gagne le pli.", de: "Amsterdam-Regeln: Kein Trumpfzwang, wenn dein Partner den Stich macht.", it: "Regole Amsterdam: non devi tagliare se il tuo compagno sta vincendo la presa.", pl: "Zasady Amsterdam: nie musisz przebijać atutem, gdy lewę bierze partner.", nl: "Amsterdamse regels: gaat je maat, dan hoef je niet te troeven.", sv: "Amsterdamregler: du behöver inte trumfa när din partner tar sticket." },
+    seo: { en: {"title": "Amsterdam Klaverjassen: Play Free Online", "description": "Play Amsterdam Klaverjassen free online: no need to trump when your partner wins the trick. Roem, nat and pit, Hops as your partner, Easy to Hard."}, es: {"title": "Klaverjassen Amsterdam: juega gratis online", "description": "Juega gratis a Klaverjassen Amsterdam online: no hace falta fallar si tu compañero gana la baza. Roem, nat y pit, con Hops, de fácil a difícil."}, pt: {"title": "Klaverjassen Amsterdam: jogue grátis online", "description": "Jogue Klaverjassen Amsterdam grátis: sem precisar cortar quando seu parceiro ganha a vaza. Roem, nat e pit, Hops de parceiro, Fácil a Difícil."}, tr: {"title": "Amsterdam Klaverjassen: Ücretsiz Online Oyna", "description": "Amsterdam Klaverjassen'i ücretsiz oyna: ortağın eli alıyorsa koz atmak şart değil. Roem, nat ve pit, ortağın Hops, Kolaydan Zora seviyeler."}, fr: {"title": "Klaverjassen Amsterdam : jeu gratuit en ligne", "description": "Jouez au Klaverjassen Amsterdam gratuitement : pas besoin de couper si votre partenaire gagne le pli. Roem, nat, pit et Hops pour partenaire."}, de: {"title": "Klaverjassen Amsterdam: Kostenlos online spielen", "description": "Klaverjassen nach Amsterdamer Regeln kostenlos online: kein Trumpfzwang, wenn dein Partner den Stich macht. Roem, nat und Pit, Hops an deiner Seite."}, it: {"title": "Klaverjassen Amsterdam: gioca gratis online", "description": "Gioca a Klaverjassen Amsterdam gratis online: non devi tagliare se il compagno vince la presa. Roem, nat e pit con Hops, da facile a difficile."}, pl: {"title": "Klaverjassen Amsterdam – graj online za darmo", "description": "Graj w Klaverjassen Amsterdam online za darmo: nie musisz przebijać, gdy lewę bierze partner. Roem, nat, pit i poziomy od łatwego do trudnego."}, nl: {"title": "Klaverjassen Amsterdams: gratis online", "description": "Gratis Amsterdams klaverjassen online: gaat je maat, dan hoef je niet te troeven. Roem, nat en pit, met Hops als maat. Van Makkelijk tot Moeilijk."}, sv: {"title": "Klaverjassen Amsterdam: spela gratis online", "description": "Spela Klaverjassen med Amsterdamregler gratis online: du behöver inte trumfa när partnern tar sticket. Roem, nat och pit, Hops som partner."} },
   },
 ];
 

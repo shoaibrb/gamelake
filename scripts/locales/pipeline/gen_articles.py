@@ -28,6 +28,8 @@ PLAN = {
     "how-to-play-backgammon": "backgammon-regels",        # 700
     "how-to-set-up-backgammon": "backgammon-opstelling",  # 200
     "how-to-play-hearts": "hartenjagen-regels",           # 700
+    "how-to-play-klaverjassen": "klaverjassen-regels",    # klaverjassen regels 1.2K, spelregels 200, hoe werkt 200, uitleg 160 (hand-written)
+    "klaverjassen-scoring": "klaverjassen-punten-telling",  # punten 600, puntentelling 400, roem 320 (hand-written)
     "how-to-play-dominoes": "domino-spelregels",          # 600
     "checkers-rules-jumps-kings": "dammen-regels",        # 500
     "how-to-play-yatzy": "yatzy-regels",                  # yahtzee regels 500

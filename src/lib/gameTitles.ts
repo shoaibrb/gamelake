@@ -1016,6 +1016,18 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Spela Pyramidpatiens gratis: para ihop kort som blir 13 och rensa pyramiden. Alla givar går att vinna. Lätt till Svår, daglig giv, Lär mig.",
     },
   },
+  klaverjassen: {
+    en: {"title": "Klaverjassen: Play the Dutch Card Game Free Online", "description": "Play Klaverjassen free online with Hops as your partner: roem, stuk, nat and pit, Rotterdam or Amsterdam rules. Easy to Hard and online tables with friends."},
+    es: {"title": "Klaverjassen: juego de cartas holandés gratis online", "description": "Juega gratis a Klaverjassen online con Hops: roem, stuk, nat y pit, reglas Rotterdam o Amsterdam. Niveles fácil a difícil y mesas con amigos."},
+    pt: {"title": "Klaverjassen Online Grátis: jogo de cartas holandês", "description": "Jogue Klaverjassen grátis online com Hops de parceiro: roem, stuk, nat e pit, regras Rotterdam ou Amsterdam. Fácil a Difícil e mesas online com amigos."},
+    tr: {"title": "Klaverjassen: Hollanda Kâğıt Oyunu Ücretsiz Online Oyna", "description": "Klaverjassen'i ücretsiz oyna: Hops ortağın, roem, stuk, nat, pit, Rotterdam ve Amsterdam kuralları. Kolaydan Zora seviyeler, arkadaşlarla online masa."},
+    fr: {"title": "Klaverjassen : jeu de cartes néerlandais gratuit en ligne", "description": "Jouez gratuitement au Klaverjassen avec Hops pour partenaire : roem, stuk, nat et pit, règles Rotterdam ou Amsterdam, niveaux Facile à Difficile, tables entre amis."},
+    de: {"title": "Klaverjassen kostenlos online spielen | Kartenspiel", "description": "Klaverjassen kostenlos online spielen mit Hops als Partner: Roem, Stuk, nat und Pit, Rotterdam- oder Amsterdam-Regeln, auch mit Freunden am Tisch."},
+    it: {"title": "Klaverjassen: gioco di carte olandese gratis online", "description": "Gioca gratis a Klaverjassen online con Hops come compagno: roem, stuk, nat e pit, regole Rotterdam o Amsterdam. Da facile a difficile, anche con amici."},
+    pl: {"title": "Klaverjassen online za darmo – holenderska gra w karty", "description": "Zagraj w Klaverjassen online za darmo: roem, stuk, nat i pit, zasady Rotterdam lub Amsterdam, partner Hops, poziomy od łatwego do trudnego."},
+    nl: {"title": "Klaverjassen online: gratis Rotterdams en Amsterdams", "description": "Klaverjassen online, gratis en zonder account: speel Rotterdams of Amsterdams met Hops als maat. Roem, stuk, nat en pit, 16 potjes, ook met vrienden."},
+    sv: {"title": "Klaverjassen: spela holländskt kortspel gratis online", "description": "Spela Klaverjassen gratis online med Hops som partner: roem, stuk, nat och pit, Rotterdam- eller Amsterdamregler. Nivåer och bord med vänner."},
+  },
   belote: {
     en: {
       title: "Belote: Play the French Card Game Free Online",
