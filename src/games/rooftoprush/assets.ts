@@ -12,6 +12,11 @@ const FILES: Record<string, [string, string | null, string | null]> = {
 };
 // Poly Haven sets (CC0), AO baked into the colour
 for (const k of ["brick", "precast", "tie", "ymetal", "rust", "dark", "gravel", "fabric", "wood", "shutter", "denim", "barrier", "plastic", "paint"]) FILES[k] = [`${k}_base.webp`, `${k}_normal.webp`, `${k}_rough.webp`];
+// City Rooftops (16 Nov 2026, Poly Haven CC0): stone roof slabs (large_grey_tiles, 3 m a repeat), the parapets' brick
+// (red_bricks_04, 2.5 m), and three more facades (yellow_brick 1.5 m, white_sandstone_bricks_03 2.6 m, white_stucco_02 3 m)
+for (const k of ["slab", "pbrick", "fac_ybrick", "fac_stone", "fac_stucco"]) FILES[k] = [`${k}_base.webp`, `${k}_normal.webp`, `${k}_rough.webp`];
+
+
 const sets: Record<string, Set> = {};
 let loading: Promise<void> | null = null;
 

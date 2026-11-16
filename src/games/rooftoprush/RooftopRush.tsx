@@ -7,6 +7,9 @@ import { isMuted, isMusicOn, releaseMusic, requestMusic, setMusic, setMusicInten
 import { LOOKS, addCoins, buyOrWear, currentLook, item, owned, wallet, type Look, type LookKind } from "./looks";
 import { harbourMusic, rooftopMusic, rrSfx } from "./audio";
 import { loadRunnerModel } from "./model";
+import { loadMocap } from "./mocap";
+/** The motion-captured runner; the old procedural one (runner.bin) only if that file fails. */
+const loadRunner = () => loadMocap().catch(() => loadRunnerModel());
 import { harbourKit, loadEnvTextures, loadHarbourKit } from "./assets";
 import { World, type MapId } from "./world";
 import { LookIcon } from "./LookIcons";
@@ -100,7 +103,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
   const roomMap: MapId = table.phase !== "idle" && table.view ? (table.view.options.map === "harbour" ? "harbour" : "day") : map;
   // ---- the show room behind the menu, the party lobby and the shop: the real scene, runners standing idle ----
   const [ready, setReady] = useState(false);
-  useEffect(() => { Promise.all([loadRunnerModel(), loadEnvTextures()]).catch(() => {}).finally(() => setReady(true)); }, []);
+  useEffect(() => { Promise.all([loadRunner(), loadEnvTextures()]).catch(() => {}).finally(() => setReady(true)); }, []);
   const stage = useRef<World | null>(null);
   const [kitReady, setKitReady] = useState(() => !!harbourKit());
   useEffect(() => { if (roomMap === "harbour" && !kitReady) void loadHarbourKit().finally(() => setKitReady(true)); }, [roomMap, kitReady]);
@@ -149,10 +152,10 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
   };
 
   // the runner model loads while the menu is up
-  useEffect(() => { loadRunnerModel().catch(() => {}); loadEnvTextures(); }, []);
+  useEffect(() => { loadRunner().catch(() => {}); loadEnvTextures(); }, []);
   const start = useCallback(async () => {
     unlock();
-    try { await Promise.all([loadRunnerModel(), loadEnvTextures(), map === "harbour" ? loadHarbourKit() : null]); } catch { /* drawn without what failed to load */ }
+    try { await Promise.all([loadRunner(), loadEnvTextures(), map === "harbour" ? loadHarbourKit() : null]); } catch { /* drawn without what failed to load */ }
     const seed = (Math.random() * 1e9) | 0;
     const lk = currentLook(), mine = item(lk.hoodie).color;
     // your hoodie colour from the shop; a bot that would wear the same colour gets yours instead
