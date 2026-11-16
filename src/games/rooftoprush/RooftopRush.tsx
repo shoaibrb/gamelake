@@ -151,7 +151,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
     // (and one wearing a colour close to yours swaps to lime, so you always stand out)
     const near = (a: string, b: string) => { const p = (h: string) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16)); const x = p(a), y = p(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]) < 90; };
     const cols = COLORS.slice(0, runners).map((c, i) => (i === 0 ? mine : near(c, mine) ? (near(COLORS[0], mine) ? "#5b8def" : COLORS[0]) : c));
-    const r = new Race({ seed, runners, names: NAMES.slice(0, runners), colors: cols, youIndex: 0, duos });
+    const r = new Race({ seed, runners, names: NAMES.slice(0, runners), colors: cols, youIndex: 0, duos, map });
     race.current = r;
     meIx.current = 0;
     client.current = null;
@@ -171,7 +171,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
     // two Hops in one race get told apart
     let h = 0;
     names.forEach((n, k) => { if (n === "Hops" && sn.bots[k]) names[k] = h++ ? `Hops ${h}` : "Hops"; });
-    const r = makeRace(sn.seed, sn.n, names, sn.cols, sn.duos, sn.bots, seat);
+    const r = makeRace(sn.seed, sn.n, names, sn.cols, sn.duos, sn.bots, seat, sn.map);
     const lk = currentLook();
     const c = new RoofClient(seat, r, item(lk.hoodie).color);
     c.matchId = sn.id;
@@ -179,7 +179,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
     race.current = r;
     meIx.current = seat;
     world.current?.dispose();
-    world.current = new World(canvas.current!, r, seat, quality(), lookOf(lk), v?.options.map === "harbour" ? "harbour" : "day");
+    world.current = new World(canvas.current!, r, seat, quality(), lookOf(lk), sn.map === "harbour" ? "harbour" : "day");
     world.current.setSponsor(sponsorRef.current);
     unlock();
     setOnline(true);
@@ -195,7 +195,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
     if (roomMap === "harbour" && !kitReady) return;
     if (!stage.current || world.current !== stage.current || stage.current.map !== roomMap) {
       world.current?.dispose();
-      const r = new Race({ seed: 20261115, runners: 8, names: NAMES.slice(0, 8), colors: COLORS.slice(), youIndex: 0, duos: false });
+      const r = new Race({ seed: 20261115, runners: 8, names: NAMES.slice(0, 8), colors: COLORS.slice(), youIndex: 0, duos: false, map: roomMap });
       race.current = r;
       client.current = null;
       const w = new World(canvas.current, r, 0, quality(), lookOf(currentLook()), roomMap);

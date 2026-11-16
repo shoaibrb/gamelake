@@ -53,11 +53,13 @@ export type RaceState = {
   /** Tile states near the runners: [section, index, state, at]. */
   tl: [number, number, 0 | 1 | 2, number][];
 };
-export type LiveSnap = { k: "s"; now: number; ph: Ph; t0: number; ack: number; st: RaceState | null; cols: string[]; bots: boolean[]; duos: boolean; seed: number; n: number; id: string };
+export type LiveSnap = { k: "s"; now: number; ph: Ph; t0: number; ack: number; st: RaceState | null; cols: string[]; bots: boolean[]; duos: boolean; seed: number; n: number; id: string; /** the map (its course): "harbour" or absent */ map?: string };
 export type LiveOut = { k: "sync"; c: number; s: number } | LiveSnap;
 
 export type RoofMatch = {
   id: string;
+  /** the map, which picks the course ("harbour" has its own) */
+  map?: string;
   n: number;
   seed: number;
   duos: boolean;
@@ -80,8 +82,8 @@ const r3 = (v: number) => Math.round(v * 1000) / 1000;
 const HEX = /^#[0-9a-f]{6}$/i;
 
 /** A new race for these seats, with the names and colours people see. */
-export function makeRace(seed: number, n: number, names: string[], cols: string[], duos: boolean, bots: boolean[], you = -1): Race {
-  const r = new Race({ seed, runners: n, names, colors: cols, youIndex: you, duos });
+export function makeRace(seed: number, n: number, names: string[], cols: string[], duos: boolean, bots: boolean[], you = -1, map?: string): Race {
+  const r = new Race({ seed, runners: n, names, colors: cols, youIndex: you, duos, map });
   r.runners.forEach((x, k) => {
     // on the table only Hops' seats think for themselves; people's runners do what their players press
     x.bot = !!bots[k];
@@ -149,22 +151,22 @@ export function loadRace(race: Race, st: RaceState, keepNames = true) {
 /** Races being run by this table server, by match id (the saved state rebuilds one after a restart). */
 const running = new Map<string, Race>();
 
-export function liveInit(n: number, now: number, bots: boolean[], seed: number, names: string[], duos: boolean): RoofMatch {
+export function liveInit(n: number, now: number, bots: boolean[], seed: number, names: string[], duos: boolean, map?: string): RoofMatch {
   const id = `${seed}-${now}`;
   const cols = Array.from({ length: n }, (_, k) => PALETTE[k % PALETTE.length]);
   const nm = Array.from({ length: n }, (_, k) => (names[k] || "Runner").slice(0, 16));
   const m: RoofMatch = {
-    id, n, seed, duos: duos && n % 2 === 0, names: nm, cols, bots: Array.from({ length: n }, (_, k) => !!bots[k]),
+    id, n, seed, map: map === "harbour" ? "harbour" : undefined, duos: duos && n % 2 === 0, names: nm, cols, bots: Array.from({ length: n }, (_, k) => !!bots[k]),
     ph: "grid", t0: now + COUNT_MS, simT: now, ack: new Array(n).fill(0), win: null, st: null,
   };
-  running.set(id, makeRace(seed, n, nm, cols, m.duos, m.bots));
+  running.set(id, makeRace(seed, n, nm, cols, m.duos, m.bots, -1, m.map));
   return m;
 }
 
 function raceOf(m: RoofMatch): Race {
   let r = running.get(m.id);
   if (!r) {
-    r = makeRace(m.seed, m.n, m.names, m.cols, m.duos, m.bots);
+    r = makeRace(m.seed, m.n, m.names, m.cols, m.duos, m.bots, -1, m.map);
     if (m.st) loadRace(r, m.st);
     running.set(m.id, r);
   }
@@ -244,7 +246,7 @@ export function liveTick(m: RoofMatch, now: number, bots?: boolean[]): boolean {
 
 export function liveSnap(m: RoofMatch, seat: number, now: number): LiveSnap {
   const race = m.ph === "over" ? null : raceOf(m);
-  return { k: "s", now, ph: m.ph, t0: m.t0, ack: m.ack[seat] ?? 0, st: race ? saveRace(race) : m.st, cols: [...m.cols], bots: [...m.bots], duos: m.duos, seed: m.seed, n: m.n, id: m.id };
+  return { k: "s", now, ph: m.ph, t0: m.t0, ack: m.ack[seat] ?? 0, st: race ? saveRace(race) : m.st, cols: [...m.cols], bots: [...m.bots], duos: m.duos, seed: m.seed, n: m.n, id: m.id, map: m.map };
 }
 
 /** Finishing order for the table view (the runner in front, then the others by distance; caught last). */

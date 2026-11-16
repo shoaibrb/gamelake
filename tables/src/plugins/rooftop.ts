@@ -7,7 +7,7 @@ export const rooftop: LivePlugin<RoofMatch> = {
   kind: "live",
   hz: LIVE_HZ,
   init: (n, rand, _round, now, ctx) =>
-    liveInit(n, now, ctx?.bots ?? [], Math.floor(rand() * 2147483646) + 1, ctx?.names ?? [], ctx?.options.mode !== "solo"),
+    liveInit(n, now, ctx?.bots ?? [], Math.floor(rand() * 2147483646) + 1, ctx?.names ?? [], ctx?.options.mode !== "solo", ctx?.options.map),
   input: (s, seat, d, now) => liveInput(s, seat, d, now),
   tick: (s, now, _rand, ctx) => liveTick(s, now, ctx?.bots),
   snap: (s, seat, now) => liveSnap(s, seat, now),

@@ -37,7 +37,7 @@ export const palletX = (ob: { d: number }, t: number) => Math.sin(t * 1.15 + ob.
  *  direction (cos = toward the middle of the roof, sin = along it). */
 export const boardAngle = (ob: { d: number }, t: number) => t * 1.25 + ob.d * 0.8;
 export const boardBlocks = (ob: { d: number }, t: number) => Math.cos(boardAngle(ob, t)) > 0.68;
-export type Ob = { kind: ObKind; d: number; lane: number; len?: number; plank?: boolean; /** gap: how much higher (+) or lower (−) the roof after it is */ rise?: number; /** gap: a wide one crossed on ziplines in the outer lanes */ zip?: boolean; taken?: boolean[]; skin?: number; item?: Power; /** rolling drums: which roll last hit each runner */ hitRoll?: Record<number, number> };
+export type Ob = { kind: ObKind; d: number; lane: number; len?: number; plank?: boolean; /** gap: how much higher (+) or lower (−) the roof after it is */ rise?: number; /** gap: a wide one crossed on ziplines in the outer lanes */ zip?: boolean; /** gap: no gap at all but a ramp up or down across every lane (Harbour Docks) */ ramp?: boolean; /** high: part of a crane's container hung across all three lanes (slide under) */ crane?: boolean; taken?: boolean[]; skin?: number; item?: Power; /** rolling drums: which roll last hit each runner */ hitRoll?: Record<number, number> };
 /** A floor tile on a shortcut: some crumble a moment after someone steps on them (which ones changes every run). */
 export type Tile = { d: number; crumble: boolean; state: 0 | 1 | 2; at: number };
 /** Seconds before a fallen tile slides back into place. */
@@ -74,6 +74,8 @@ export type Throw = { kind: "bread" | "balloon"; by: number; sec: number; d: num
 /** Power-ups you drop behind you to trip others (the rest you use on yourself or give). */
 export const DROPS: Power[] = ["sticky", "ice"];
 export type Hazard = { kind: "goo" | "ice" | "crumbs" | "puddle"; sec: number; d: number; len: number; lane: number | null; until: number; by: number; born: number; hit?: number[] };
+/** Harbour Docks: one shipping container's height (m); every roof there is a whole number of them high. */
+export const STACK_H = 2.6;
 /** Roof height at distance d into a section (the corner square keeps the end height). Inside a gap this is the
  *  roof before it. */
 export function roofY(s: { y0?: number; obs: Ob[] }, d: number) {
@@ -87,7 +89,7 @@ export function groundY(s: { y0?: number; obs: Ob[] }, d: number, lane: number) 
   for (const o of s.obs) {
     if (o.kind !== "gap" || d < o.d || d >= o.d + (o.len ?? 4)) continue;
     const a = roofY(s, o.d), b = a + (o.rise ?? 0);
-    if ((o.plank && lane === o.skin) || (o.zip && lane !== 0)) return a + (b - a) * ((d - o.d) / (o.len ?? 4));
+    if ((o.plank && lane === o.skin) || (o.zip && lane !== 0) || o.ramp) return a + (b - a) * ((d - o.d) / (o.len ?? 4));
     return Math.min(a, b);
   }
   return roofY(s, d);
@@ -196,7 +198,11 @@ export const RIGHT: Record<Heading, [number, number]> = { 0: [1, 0], 1: [0, 1], 
 export class Course {
   sections: Section[] = [];
   private rnd: () => number;
-  constructor(public seed: number) {
+  /** Harbour Docks has its own course: container stacks 1–3 high, ramps up, ziplines and drops down, crane
+   *  containers to slide under. Every other map runs over the rooftops. */
+  readonly harbour: boolean;
+  constructor(public seed: number, map?: string) {
+    this.harbour = map === "harbour";
     this.rnd = mulberry(seed);
     for (let i = 0; i < 6; i++) this.add();
   }
@@ -252,7 +258,22 @@ export class Course {
       const hz = Math.abs(Math.sin(sec.i * 31.7 + d * 11.3) * 9631.17) % 1;
       const zl = 16 + Math.floor(hz * 1000) % 7;
       const cur = roofY(sec, d);
-      if (sec.i > 0 && hz < 0.16 && cur > -2 && d + zl < len - 24 && !nearStrip(d - 12, d + zl + 12)) {
+      if (this.harbour && sec.i > 0 && d + 22 < len - 14 && !nearStrip(d - 12, d + 30)) {
+        // Harbour Docks: the stacks are 1, 2 or 3 containers high (roof at -5.2, -2.6 or 0). A ramp takes you up one
+        // container across all lanes; a zipline in the outer lanes takes you down one or two
+        if (hz < 0.24 && cur < -0.1) {
+          sec.obs.push({ kind: "gap", d, lane: 0, len: 8, ramp: true, rise: STACK_H });
+          [-1, 0, 1].forEach((l, j) => j === Math.floor(hz * 300) % 3 && [2, 4, 6].forEach((o) => sec.obs.push({ kind: "coin", d: d + o, lane: l })));
+          d += 8 + 10;
+          continue;
+        }
+        if (hz < 0.46 && cur > -STACK_H * 2 + 0.1) {
+          const down = cur > -0.1 && hz < 0.34 ? 2 : 1;
+          sec.obs.push({ kind: "gap", d, lane: 0, len: zl, zip: true, rise: -STACK_H * down });
+          d += zl + 12;
+          continue;
+        }
+      } else if (!this.harbour && sec.i > 0 && hz < 0.16 && cur > -2 && d + zl < len - 24 && !nearStrip(d - 12, d + zl + 12)) {
         const rise = -Math.min(4.5 + cur, 2 + (hz * 37 % 1) * 1.5);
         sec.obs.push({ kind: "gap", d, lane: 0, len: zl, zip: true, rise });
         d += zl + 12;
@@ -291,8 +312,9 @@ export class Course {
       const cur = roofY(sec, d), hsh = Math.abs(Math.sin(sec.i * 12.9898 + d * 78.233) * 43758.5453) % 1;
       const mag = hsh < 0.5 ? 1 + hsh * 2 : 2.5 + (hsh - 0.5) * 3;
       const up = cur > 0.3 ? false : cur < -0.3 ? true : (sec.i + Math.floor(d)) % 2 === 0;
-      const rise = Math.max(-4.5 - cur, Math.min(4.5 - cur, up ? mag : -mag));
-      sec.obs.push({ kind: "gap", d, lane: 0, len: 4.2 + Math.abs(rise) * 0.6, plank: true, skin: plank, rise });
+      // Harbour Docks: a gap between two stacks, level or one container down (never up: that's what ramps are for)
+      const rise = this.harbour ? (cur > -STACK_H * 2 + 0.1 && hsh < 0.4 ? -STACK_H : 0) : Math.max(-4.5 - cur, Math.min(4.5 - cur, up ? mag : -mag));
+      sec.obs.push({ kind: "gap", d, lane: 0, len: this.harbour ? 3.4 + Math.abs(rise) * 0.4 : 4.2 + Math.abs(rise) * 0.6, plank: true, skin: plank, rise });
       coins([plank]);
       return;
     }
@@ -336,9 +358,11 @@ export class Course {
       sec.obs.push({ kind: "vent", d, lane: l });
       if (r() < 0.5) { const l2 = free([l])[Math.floor(r() * 2)]; if (l2 !== undefined) sec.obs.push({ kind: "vent", d: d + 0.01, lane: l2 }); }
       coins(free([l]));
-    } else if (k < 0.69 && !forkRoof) {
-      // a wrecking ball swinging across the roof on a chain: slide under it, or time it
-      sec.obs.push({ kind: "swing", d, lane: 0 });
+    } else if (k < (this.harbour ? 0.73 : 0.69) && !forkRoof) {
+      // a wrecking ball swinging across the roof on a chain: slide under it, or time it. Harbour Docks: a crane
+      // carrying a container across the whole track instead, low enough that the only way is to slide under it
+      if (this.harbour) for (const l of [-1, 0, 1]) sec.obs.push({ kind: "high", d, lane: l, crane: true });
+      else sec.obs.push({ kind: "swing", d, lane: 0 });
     } else if (k < 0.74 && !forkRoof) {
       // a rack of drums tipped over in one lane, rolling drums back down it: leave the lane or jump the drums
       const l = pick();
@@ -388,7 +412,7 @@ export class Course {
 }
 export const headingYaw = (h: Heading) => [0, -Math.PI / 2, Math.PI, Math.PI / 2][h];
 
-export type RaceOpts = { seed: number; runners: number; names: string[]; colors: string[]; youIndex: number; skills?: number[]; duos?: boolean; youFemale?: boolean };
+export type RaceOpts = { /** the map: "harbour" has its own course */ map?: string; seed: number; runners: number; names: string[]; colors: string[]; youIndex: number; skills?: number[]; duos?: boolean; youFemale?: boolean };
 export type Feed = { t: number; text: string; color: string };
 
 export class Race {
@@ -402,7 +426,7 @@ export class Race {
   throws: Throw[] = [];
   private rnd: () => number;
   constructor(public o: RaceOpts) {
-    this.course = new Course(o.seed);
+    this.course = new Course(o.seed, o.map);
     this.rnd = mulberry(o.seed ^ 0x9e37);
     for (let i = 0; i < o.runners; i++) {
       const row = Math.floor(i / 3);
@@ -980,7 +1004,7 @@ export class Race {
     // obstacles crossed this step
     for (const ob of s.obs) {
       if (ob.kind === "gap") {
-        if (r.d > ob.d && r.d < ob.d + (ob.len ?? 4) && r.y < 0.25 && !(ob.plank && r.lane === ob.skin) && !(ob.zip && r.lane !== 0)) {
+        if (!ob.ramp && r.d > ob.d && r.d < ob.d + (ob.len ?? 4) && r.y < 0.25 && !(ob.plank && r.lane === ob.skin) && !(ob.zip && r.lane !== 0)) {
           if (r.shield > 0) { r.shield = 0; r.vy = 8; continue; }
           this.dropOff(r, "fell down the gap", ob.d + (ob.len ?? 4) + 0.5);
           return;
@@ -1213,7 +1237,7 @@ export class Race {
         continue;
       }
       if (o.kind === "gap") {
-        if (o.plank && o.skin === r.lane) continue;
+        if (o.ramp || (o.plank && o.skin === r.lane)) continue;
         const dist = o.d - r.d;
         // a step up too high to jump: get onto the plank
         if ((o.rise ?? 0) > 0.9 && o.plank && o.skin !== undefined) {
