@@ -157,6 +157,13 @@ span.navIcon {
 :global(html[data-nye]) .nav .xmasOnly {
   display: none;
 }
+/* Valentine's pill (rose): only while <html data-val> is set */
+.nav .valOnly {
+  display: none;
+}
+:global(html[data-val]) .nav .valOnly {
+  display: inline-flex;
+}
 /* narrower desktops and tablets: icons only (the labels stay for screen readers) */
 @media (max-width: 1100px) {
   .nav .navLabel {

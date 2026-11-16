@@ -25,7 +25,7 @@ import { games, gamesSegment, type Category, type Game } from "@/lib/games";
 import { HeaderMenu } from "./HeaderMenu";
 import { CouplesHeart } from "./CouplesHeart";
 import { LangFlag } from "./LangFlag";
-import { couplesPath, couplesPromo, couplesWords } from "@/lib/couples";
+import { couplesPath, couplesWords } from "@/lib/couples";
 import { christmasPath, christmasSeason, christmasWords } from "@/lib/christmas";
 import { valentinePath, valentineWords } from "@/lib/valentine";
 import { newYearPath, newYearWords } from "@/lib/newyear";
@@ -140,9 +140,11 @@ export function SiteShell({
               <span className={s.navLabel}>{newYearWords[locale].link}</span>
             </Link>
           )}
-          <Link href={couplesPath(locale)} className={`${s.navCouples} ${s.xmasOff}`}>
+          {/* Couples left the header on 17 Nov 2026 (Shoaib): only seasonal pills join Play together, Leaderboard and Me.
+              Valentine's (15 Jan – 15 Feb, pt 20 May – 13 Jun) is marked by seasonScript as <html data-val>. */}
+          <Link href={valentinePath(locale)} className={`${s.navCouples} ${s.valOnly}`}>
             <CouplesHeart size={16} />
-            <span className={s.navLabel}>{couplesPromo[locale].link}</span>
+            <span className={s.navLabel}>{valentineWords[locale].nav}</span>
           </Link>
           <Link href={localePath(locale, "leaderboard/")} rel="nofollow" className={s.navItem}>
             <svg className={s.navIcon} viewBox="0 0 24 24" aria-hidden="true">

@@ -36,7 +36,7 @@ export function christmasSeason(d = new Date()): boolean {
 /** Inline <head> script: the visitor's own date decides, so the header turns on without a new build. */
 /** From this day to SEASON_END the header's New Year pill (newyear.ts) replaces the Christmas one (<html data-nye>). */
 export const NYE_START = "2026-12-26";
-export const seasonScript = `(function(){try{var n=new Date(),k=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2),d=document.documentElement.dataset;if((k>="${NAV_START}"&&k<"${SEASON_END}")||/[?&]xmas=1/.test(location.search))d.xmas="1";if((k>="${NYE_START}"&&k<"${SEASON_END}")||/[?&]nyepill=1/.test(location.search))d.nye="1"}catch(e){}})();`;
+export const seasonScript = `(function(){try{var n=new Date(),k=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2),d=document.documentElement.dataset;if((k>="${NAV_START}"&&k<"${SEASON_END}")||/[?&]xmas=1/.test(location.search))d.xmas="1";if((k>="${NYE_START}"&&k<"${SEASON_END}")||/[?&]nyepill=1/.test(location.search))d.nye="1";var m=k.slice(5),pt=document.documentElement.lang.slice(0,2)==="pt";if((pt?m>="05-20"&&m<="06-13":m>="01-15"&&m<="02-15")||/[?&]season=valentine/.test(location.search))d.val="1"}catch(e){}})();`;
 
 /** An entry is a game or one of its variation pages. */
 export type XEntry = { game: Game; variant?: Variant; name: Record<Locale, string> };
