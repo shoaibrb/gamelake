@@ -112,10 +112,21 @@ function steelTex(seed: number) {
 /** Harbour Docks: the quay far below. One tile = a 32 m yard: concrete slabs, the yellow lanes the trucks use (on
  *  the same road grid as the city streets), two pairs of crane rails, oil stains and tyre marks. */
 function quayTex() {
+  // the scanned hangar concrete (Poly Haven, CC0) laid in 4 m slabs under the markings, when the harbour kit is in
+  const scan = harbourTex("quay")?.map.image as CanvasImageSource | undefined;
   return canvasTex(1024, 1024, (g) => {
     const px = 1024 / 32, r = rndOf(91);
     g.fillStyle = "#8d877b"; g.fillRect(0, 0, 1024, 1024);
-    for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${r() < 0.5 ? "40,36,30" : "255,250,240"},${r() * 0.06})`; g.fillRect(r() * 1024, r() * 1024, 2 + r() * 4, 2 + r() * 4); }
+    if (scan) {
+      for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) {
+        // each slab its own turn of the scan and a touch lighter or darker, so the tiling doesn't show
+        g.save(); g.translate(i * 128 + 64, j * 128 + 64); g.rotate(Math.floor(r() * 4) * Math.PI / 2);
+        g.globalAlpha = 1; g.drawImage(scan, -64, -64, 128, 128);
+        g.fillStyle = r() < 0.5 ? `rgba(255,248,236,${r() * 0.08})` : `rgba(30,26,22,${r() * 0.08})`; g.fillRect(-64, -64, 128, 128);
+        g.restore();
+      }
+      g.fillStyle = "rgba(141,135,123,0.25)"; g.fillRect(0, 0, 1024, 1024);
+    } else for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${r() < 0.5 ? "40,36,30" : "255,250,240"},${r() * 0.06})`; g.fillRect(r() * 1024, r() * 1024, 2 + r() * 4, 2 + r() * 4); }
     // slab joints every 4 m
     g.fillStyle = "rgba(40,36,32,0.35)";
     for (let t = 0; t < 1024; t += px * 4) { g.fillRect(t, 0, 2, 1024); g.fillRect(0, t, 1024, 2); }
@@ -167,7 +178,7 @@ function tiledBox(w: number, h: number, l: number, side: [number, number], top: 
   return g;
 }
 /** A scanned steel picture whose alpha is a paint mask: where the mask is on, the picture's colour becomes the paint
- *  `c` with the picture's own light and dark (`ref` = the picture paint's linear brightness); rust, scratches and
+ *  `c` (or, on an instanced mesh, each instance's colour) with the picture's own light and dark (`ref` = the picture paint's linear brightness); rust, scratches and
  *  stains (mask off) keep their own colour. `rough`/`metal` scale the scan's roughness map and add a little metal. */
 function paintMat(t: { map: THREE.Texture; normalMap: THREE.Texture; roughnessMap: THREE.Texture }, c: string, ref: number, rough: number, metal: number) {
   const m = new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normalMap, roughnessMap: t.roughnessMap, roughness: rough / 0.6, metalness: metal, normalScale: new THREE.Vector2(1, 1) });
@@ -176,10 +187,41 @@ function paintMat(t: { map: THREE.Texture; normalMap: THREE.Texture; roughnessMa
     sh.uniforms.uPaint = paint; sh.uniforms.uRef = uRef;
     sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform vec3 uPaint; uniform float uRef;")
       .replace("#include <map_fragment>", `#include <map_fragment>
-        { float pm = sampledDiffuseColor.a; float l = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
-          diffuseColor.rgb = mix(diffuseColor.rgb, uPaint * min(l / uRef, 1.7), pm); diffuseColor.a = opacity; }`);
+        { vec3 paint = uPaint;
+          #ifdef USE_COLOR
+          paint = vColor.rgb;
+          #endif
+          float pm = sampledDiffuseColor.a; float l = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+          diffuseColor.rgb = mix(diffuseColor.rgb, paint * min(l / uRef, 1.7), pm); diffuseColor.a = opacity; }`)
+      // (an instanced box's colour is its paint, used above: rust keeps its own colour instead of being tinted)
+      .replace("#include <color_fragment>", "");
   };
   m.customProgramCacheKey = () => "hbpaint";
+  return m;
+}
+/** paintMat projected in world space (tile `tile` metres) like texMat, for big painted steel that has no UVs of its own
+ *  worth using: crane girders at any angle, ship hulls, machinery houses. Not for instanced meshes. */
+function paintTri(t: { map: THREE.Texture; normalMap: THREE.Texture; roughnessMap: THREE.Texture }, c: string, ref: number, rough: number, metal: number, tile: number) {
+  const m = paintMat(t, c, ref, rough, metal), base = m.onBeforeCompile;
+  m.onBeforeCompile = (sh, r) => {
+    base.call(m, sh, r);
+    sh.vertexShader = sh.vertexShader.replace("#include <uv_vertex>", `#include <uv_vertex>
+      vec3 bpN = normalize(mat3(modelMatrix) * normal);
+      vec3 bpP = (modelMatrix * vec4(position, 1.0)).xyz;
+      vec3 bpA = abs(bpN);
+      vec2 wuv = bpA.y > max(bpA.x, bpA.z) ? bpP.xz : (bpA.x > bpA.z ? vec2(bpP.z * sign(bpN.x), bpP.y) : vec2(-bpP.x * sign(bpN.z), bpP.y));
+      wuv /= ${tile.toFixed(3)};
+      #ifdef USE_MAP
+        vMapUv = wuv;
+      #endif
+      #ifdef USE_NORMALMAP
+        vNormalMapUv = wuv;
+      #endif
+      #ifdef USE_ROUGHNESSMAP
+        vRoughnessMapUv = wuv;
+      #endif`);
+  };
+  m.customProgramCacheKey = () => "hbpaintTri";
   return m;
 }
 /** The sea round the docks: one big sheet that follows the camera, with slow moving ripples and the low sun's
@@ -738,6 +780,8 @@ export class World {
   /** Smoothed frame time; if it stays slow the pixel ratio steps down (never back up within a run). */
   private frameMs = 16;
   private slowFor = 0;
+  private builtAt = -9;
+  private frameN = 0;
   private fastFor = 0;
   private sun: THREE.DirectionalLight;
   private built = new Map<number, THREE.Group>();
@@ -844,6 +888,9 @@ export class World {
     const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
     // phones: 2× on full quality (iPhones), 1.5× on light; the frame-time watch below can step down, never under 1×
     const phone = matchMedia("(pointer: coarse)").matches;
+    // iPhones and iPads keep the sky reflections (their GPUs manage them easily; without them steel, glass and paint
+    // look flat and dim: Shoaib on an iPhone 13 Pro Max, 17 Nov 2026); other phones still skip them
+    const apple = /iPhone|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
     this.maxRatio = Math.min(window.devicePixelRatio, phone ? (quality > 0 ? 2 : 1.25) : 2);
     this.startLite = phone && quality === 0;
     r.setPixelRatio(this.maxRatio);
@@ -883,13 +930,13 @@ export class World {
       this.scene.add(this.sea);
       // reflections: the day sky over a grey quay, so painted and bare steel look like metal (phones and light
       // quality skip them like the city does)
-      if (!phone && quality > 0 && DAYLIGHT.env > 0) {
+      if ((!phone || apple) && quality > 0 && DAYLIGHT.env > 0) {
         this.scene.environment = skyEnvironment(r, this.sky, "#8a8d8f");
         this.scene.environmentIntensity = DAYLIGHT.env;
       }
     } else {
       // the day sky (and a warm grey city below it) lights and reflects in everything: glass, metal, wet-looking stone
-      if (!phone && quality > 0 && DAYLIGHT.env > 0) {
+      if ((!phone || apple) && quality > 0 && DAYLIGHT.env > 0) {
         this.scene.environment = skyEnvironment(r, this.sky, "#9a8a78");
         this.scene.environmentIntensity = DAYLIGHT.env;
       }
@@ -1202,6 +1249,9 @@ export class World {
     G.name = `section_${s.i}`;
     this.secG = G;
     this.win = [];
+    this.inst.clear();
+    this.parts.clear();
+    this.builtAt = this.frameN;
     const mark = { v: this.vents.length, sw: this.swings.length, sm: this.smokes.length, sh: this.sheets.length, ti: this.tiles.length, ro: this.rollers.length, tu: this.turbines.length, pa: this.pallets.length, bo: this.boards.length, co: this.coinMeshes.size };
     this.foot.delete(s.i);
     G.position.set(s.x, 0, s.z);
@@ -1382,6 +1432,7 @@ export class World {
       ground.renderOrder = -1;
     }
     this.flushWindows(G);
+    this.flushInst(G);
     // everything that moves or gets picked up stays a separate object; the rest is merged
     const dyn: THREE.Object3D[] = [
       ...this.vents.slice(mark.v).map((v) => v.plume), ...this.swings.slice(mark.sw).map((v) => v.bag), ...this.smokes.slice(mark.sm).map((v) => v.s),
@@ -1482,6 +1533,47 @@ export class World {
   private metal(c: string, rough = 0.38, metal = 0.75) {
     return this.mat(`metal${c}${rough}${metal}`, () => new THREE.MeshStandardMaterial({ color: c, roughness: rough, metalness: metal }));
   }
+  /** Instanced container boxes for the section being built: per box geometry, the matrices (in the section group's
+   *  space) and paints; `flushInst` turns them into one InstancedMesh each at the end of the build. */
+  private inst = new Map<THREE.BufferGeometry, { m: THREE.Matrix4[]; c: THREE.Color[] }>();
+  private instBox(P: THREE.Object3D, g: THREE.BufferGeometry, x: number, y: number, z: number, paint: string) {
+    let ox = 0, oy = 0, oz = 0;
+    for (let o: THREE.Object3D | null = P; o && o !== this.secG; o = o.parent) { ox += o.position.x; oy += o.position.y; oz += o.position.z; }
+    let e = this.inst.get(g);
+    if (!e) this.inst.set(g, (e = { m: [], c: [] }));
+    e.m.push(new THREE.Matrix4().makeTranslation(x + ox, y + oy, z + oz));
+    e.c.push(new THREE.Color(paint));
+  }
+  /** Small steel parts (container top rails, corner castings and posts) as instanced unit boxes per kind:
+   *  "rail" takes a colour per part, "cast" is dark steel. */
+  private parts = new Map<string, { m: THREE.Matrix4[]; c: THREE.Color[] }>();
+  private instPart(P: THREE.Object3D, kind: "rail" | "cast", x: number, y: number, z: number, sx: number, sy: number, sz: number, col?: THREE.Color) {
+    let ox = 0, oy = 0, oz = 0;
+    for (let o: THREE.Object3D | null = P; o && o !== this.secG; o = o.parent) { ox += o.position.x; oy += o.position.y; oz += o.position.z; }
+    let e = this.parts.get(kind);
+    if (!e) this.parts.set(kind, (e = { m: [], c: [] }));
+    e.m.push(new THREE.Matrix4().compose(new THREE.Vector3(x + ox, y + oy, z + oz), new THREE.Quaternion(), new THREE.Vector3(sx, sy, sz)));
+    e.c.push(col ?? new THREE.Color(1, 1, 1));
+  }
+  private flushInst(G: THREE.Group) {
+    for (const [kind, e] of this.parts) {
+      const mat = kind === "rail" ? this.mat("partRail", () => new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.55, metalness: 0.45 })) : this.metal("#2b2f33", 0.5, 0.6);
+      const im = new THREE.InstancedMesh(this.geo.unitBox ?? (this.geo.unitBox = new THREE.BoxGeometry(1, 1, 1)), mat, e.m.length);
+      e.m.forEach((mx, k) => { im.setMatrixAt(k, mx); if (kind === "rail") im.setColorAt(k, e.c[k]); });
+      im.receiveShadow = true; im.computeBoundingSphere(); im.name = "container_parts";
+      G.add(im);
+    }
+    this.parts.clear();
+    if (!this.inst.size) return;
+    const w = this.boxMatsWhite(), mats = [w.side, w.side, w.top, w.top, w.end, w.end] as unknown as THREE.Material;
+    for (const [g, e] of this.inst) {
+      const im = new THREE.InstancedMesh(g, mats, e.m.length);
+      e.m.forEach((mx, k) => { im.setMatrixAt(k, mx); im.setColorAt(k, e.c[k]); });
+      im.receiveShadow = true; im.castShadow = false; im.computeBoundingSphere(); im.name = "containers_low";
+      G.add(im);
+    }
+    this.inst.clear();
+  }
   /** Harbour Docks: a stack of shipping containers standing side by side, a column per 2.44 m across (on the track,
    *  a column per lane) and this.deep metres high down to the quay: each column its own paint. */
   private stack(G: THREE.Group, x0: number, x1: number, d0: number, d1: number, seed: number) {
@@ -1490,7 +1582,6 @@ export class World {
     const w = x1 - x0, n = Math.max(1, Math.round(w / 2.44)), cw = w / n, h = this.deep;
     const rows = Math.max(1, Math.round(h / STACK_H)), rh = h / rows;
     const r = rndOf(Math.floor(seed * 131 + d0 * 7 + x0 * 3));
-    const frame = this.metal("#2b2f33", 0.5, 0.6);
     const geo = (len: number, v: number) => this.geo[`box${len.toFixed(2)}x${rh.toFixed(2)}x${cw.toFixed(2)}v${v}`] ??= tiledBox(cw - 0.03, rh - 0.01, len - 0.04, [6.1, STACK_H], [2.44, 6.1], [2.44, STACK_H], v);
     for (let c = 0; c < n; c++) {
       const cx = x0 + cw * (c + 0.5);
@@ -1498,23 +1589,30 @@ export class World {
         let d = d0;
         while (d < d1 - 0.05) {
           const len = Math.min(d1 - d, r() < 0.7 ? 12.2 : 6.1);
-          const m = this.boxMats(Math.floor(r() * 1000));
-          const b = new THREE.Mesh(geo(len, Math.floor(r() * 5)), [m.side, m.side, m.top, m.top, m.end, m.end]);
-          b.position.set(cx, -rh * (row + 0.5), -(d + len / 2));
-          b.receiveShadow = true;
-          b.castShadow = row === 0;
-          b.name = "containers";
-          G.add(b);
+          const pk = Math.floor(r() * 1000), m = this.boxMats(pk), gv = geo(len, Math.floor(r() * 5));
+          if (row > 0 && m.scan) {
+            // the rows under the top one go into one instanced mesh per box size for the whole section (painted by
+            // the instance colour): building a stack 6 high box by box made every new stretch a long freeze on phones
+            this.instBox(G, gv, cx, -rh * (row + 0.5), -(d + len / 2), m.c);
+          } else {
+            const b = new THREE.Mesh(gv, [m.side, m.side, m.top, m.top, m.end, m.end]);
+            b.position.set(cx, -rh * (row + 0.5), -(d + len / 2));
+            b.receiveShadow = true;
+            b.castShadow = row === 0;
+            b.name = "containers";
+            G.add(b);
+          }
           // the top row's roof frame: top side rails along both long edges and the end rails, a shade darker than the
           // roof and standing a few centimetres proud (they're what you see between the lanes), and the dark corner
           // castings at the four corners
           if (row === 0) {
-            const tr = this.metal("#" + new THREE.Color(m.roofC).multiplyScalar(0.62).getHexString(), 0.55, 0.45);
-            for (const ex of [-1, 1]) this.box(G, 0.07, 0.035, len - 0.3, tr, cx + ex * (cw / 2 - 0.05), 0.0125, -(d + len / 2), false).name = "toprail";
-            for (const ez of [d + 0.06, d + len - 0.06]) this.box(G, cw - 0.3, 0.035, 0.09, tr, cx, 0.0125, -ez, false).name = "toprail";
-            for (const ex of [-1, 1]) for (const ez of [d + 0.1, d + len - 0.1]) this.box(G, 0.18, 0.06, 0.18, frame, cx + ex * (cw / 2 - 0.09), 0.025, -ez, false);
+            // (instanced for the whole section: eight little boxes per container were most of the merge work)
+            const trc = new THREE.Color(m.roofC).multiplyScalar(0.62);
+            for (const ex of [-1, 1]) this.instPart(G, "rail", cx + ex * (cw / 2 - 0.05), 0.0125, -(d + len / 2), 0.07, 0.035, len - 0.3, trc);
+            for (const ez of [d + 0.06, d + len - 0.06]) this.instPart(G, "rail", cx, 0.0125, -ez, cw - 0.3, 0.035, 0.09, trc);
+            for (const ex of [-1, 1]) for (const ez of [d + 0.1, d + len - 0.1]) this.instPart(G, "cast", cx + ex * (cw / 2 - 0.09), 0.025, -ez, 0.18, 0.06, 0.18);
           }
-          for (const [edge, sx] of [[0, -1], [n - 1, 1]] as const) if (c === edge) for (const ez of [d + 0.06, d + len - 0.06]) this.box(G, 0.08, rh - 0.02, 0.16, frame, cx + sx * (cw / 2 + 0.01), -rh * (row + 0.5), -ez, false);
+          if (row < 2) for (const [edge, sx] of [[0, -1], [n - 1, 1]] as const) if (c === edge) for (const ez of [d + 0.06, d + len - 0.06]) this.instPart(G, "cast", cx + sx * (cw / 2 + 0.01), -rh * (row + 0.5), -ez, 0.08, rh - 0.02, 0.16);
           d += len;
         }
       }
@@ -2238,6 +2336,7 @@ export class World {
   update(dt: number, w: number, h: number) {
     if (this.startLite) { this.startLite = false; this.goLite(); }
     this.t += dt;
+    this.frameN++;
     const race = this.race, c = race.course;
     const live = race.runners.filter((r) => !r.out);
     const minSec = Math.min(...live.map((r) => r.sec), ...race.runners.map((r) => (r.id === this.you ? r.sec : 999)));
@@ -2491,7 +2590,10 @@ export class World {
     this.updateThrows(dt);
     // hold a steady frame rate: when frames start dropping (average over ~18 ms, i.e. under ~55 fps) for a second,
     // draw at a slightly lower resolution (never under 1×); after a long smooth spell, step back up
-    this.frameMs += (dt * 1000 - this.frameMs) * 0.08;
+    // (a frame that built a stretch of track, and the one after it, is a one-off freeze, not a slow phone: it never
+    // counts, and no single frame counts as more than 34 ms. Hitches used to trip the lite drawing, which flattened
+    // and dimmed everything for the rest of the run)
+    if (this.frameN - this.builtAt > 1) this.frameMs += (Math.min(dt * 1000, 34) - this.frameMs) * 0.08;
     this.slowFor = this.frameMs > 18.5 ? this.slowFor + dt : 0;
     this.fastFor = this.frameMs < 15.5 ? this.fastFor + dt : 0;
     const pr0 = this.renderer.getPixelRatio();
@@ -2667,7 +2769,32 @@ export class World {
    *  accommodation block with its bridge and funnel aft. `dir` = which end the bow is (+1: far end). */
   private ship(G: THREE.Group, x: number, d0: number, w: number, l: number, dir: number, rnd: () => number) {
     const S = new THREE.Group(); S.position.set(x, SEA_Y, -(d0 + l / 2)); S.rotation.y = dir > 0 ? 0 : Math.PI; S.name = "ship"; G.add(S);
-    const hullM = this.metal("#1d2836", 0.5, 0.35), red = this.metal("#7a2a24", 0.6, 0.2), white = this.metal("#e8e6e0", 0.45, 0.2), deck = this.metal("#5a3b30", 0.6, 0.3);
+    // the hull and superstructure in the scanned painted plate (navy hull, red boot-top, white decks with rows of
+    // windows), when the harbour kit is in
+    const plate = harbourTex("roof");
+    const hullM = plate ? this.mat("shipHull", () => paintTri(plate, "#1d2836", 0.046, 0.55, 0.3, 4)) : this.metal("#1d2836", 0.5, 0.35);
+    const red = plate ? this.mat("shipBoot", () => paintTri(plate, "#7a2a24", 0.046, 0.6, 0.2, 4)) : this.metal("#7a2a24", 0.6, 0.2);
+    const white = this.mat("shipWhite", () => {
+      const t = canvasTex(256, 256, (c) => {
+        c.fillStyle = "#e8e6e0"; c.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 400; i++) { c.fillStyle = `rgba(120,100,80,${Math.random() * 0.05})`; c.fillRect(Math.random() * 256, Math.random() * 256, 2, 6 + Math.random() * 20); }
+        // one deck of windows per 64 px (a deck is 2.8 m), a window per 32 px
+        for (let y = 0; y < 256; y += 64) for (let x = 0; x < 256; x += 32) { c.fillStyle = "#26323d"; c.fillRect(x + 8, y + 22, 16, 18); c.fillStyle = "rgba(160,200,230,0.35)"; c.fillRect(x + 9, y + 23, 6, 8); }
+        c.fillStyle = "rgba(0,0,0,0.12)"; for (let y = 0; y < 256; y += 64) c.fillRect(0, y + 60, 256, 4);
+      });
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      const m = new THREE.MeshStandardMaterial({ map: t, roughness: 0.5, metalness: 0.15 });
+      m.onBeforeCompile = (sh) => {
+        sh.vertexShader = sh.vertexShader.replace("#include <uv_vertex>", `#include <uv_vertex>
+          vec3 bpN = normalize(mat3(modelMatrix) * normal); vec3 bpP = (modelMatrix * vec4(position, 1.0)).xyz; vec3 bpA = abs(bpN);
+          #ifdef USE_MAP
+          vMapUv = (bpA.x > bpA.z ? vec2(bpP.z, bpP.y) : vec2(bpP.x, bpP.y)) / 11.2;
+          #endif`);
+      };
+      m.customProgramCacheKey = () => "shipWhite";
+      return m;
+    });
+    const deck = this.metal("#5a3b30", 0.6, 0.3);
     const fb = 11, body = l - 22;
     this.box(S, w, fb + 3, body, hullM, 0, fb / 2 - 1.5, 11);
     this.box(S, w + 0.2, 1.4, body, red, 0, 0.1, 11);
@@ -2683,6 +2810,14 @@ export class World {
     this.box(S, w - 5.8, 1.6, 12.2, this.metal("#1b2026", 0.2, 0.6), 0, fb + 17, az);
     this.box(S, w + 4, 1.2, 4, white, 0, fb + 18.4, az - 4);
     this.box(S, 4, 7, 5, this.metal("#a8392a", 0.45, 0.3), 0, fb + 22, az + 4);
+    this.box(S, 4.1, 1.2, 5.1, this.metal("#e8e6e0", 0.45, 0.2), 0, fb + 23.6, az + 4, false);
+    // radar mast on the bridge top, lifeboats in their davits either side
+    this.cyl(S, 0.18, 0.25, 7, 8, this.metal("#e8e6e0", 0.45, 0.2), 0, fb + 22.5, az - 2);
+    this.box(S, 3.2, 0.18, 0.4, this.metal("#2e3236", 0.4, 0.6), 0, fb + 25.2, az - 2, false);
+    for (const sx of [-1, 1]) {
+      this.box(S, 1.8, 1.5, 6, this.std("#f07a1e", 0.5), sx * (w / 2 - 2.6), fb + 8, az + 1);
+      this.box(S, 1.9, 0.3, 6.2, this.std("#e9e5dc", 0.5), sx * (w / 2 - 2.6), fb + 8.8, az + 1, false);
+    }
     // containers on deck: bays of stacks 3–6 high, a gap between bays for the lashing bridges
     const geo = this.geo.shipBox ??= tiledBox(2.42, STACK_H - 0.02, 12.1, [6.1, STACK_H], [2.44, 6.1], [2.44, STACK_H]);
     const m = this.boxMatsWhite(), mats = [m.side, m.side, m.top, m.top, m.end, m.end];
@@ -2703,44 +2838,74 @@ export class World {
     im.castShadow = true; im.receiveShadow = true; im.computeBoundingSphere(); im.name = "ship_boxes";
     S.add(im);
   }
-  /** A ship-to-shore gantry crane, 58 m tall: four legs on the quay rails, the portal, a machinery house, the A-frame
-   *  and the boom reaching 52 m out over the water, with its trolley and spreader hanging on cables. */
+  /** A ship-to-shore gantry crane, 60 m tall, in scanned painted steel: four box-section legs braced in X on the quay
+   *  rails with their bogies, the portal, a box-truss boom (top and bottom chords, verticals and diagonals) from the
+   *  backreach out 52 m over the water with a walkway rail, the A-frame and its stays, a corrugated machinery house,
+   *  the glazed operator's cab, red warning lights, and the trolley with its spreader (often holding a container). */
   private crane(G: THREE.Group, x: number, d: number, side: number, rnd: () => number) {
     const Y = FLOOR, blue = rnd() < 0.4;
-    const paint = this.std(blue ? "#2f5f9a" : "#c9432f", 0.55, 0.35), white = this.std("#ece6da", 0.6, 0.2), dark = this.std("#34383d", 0.5, 0.5);
-    const beam = (a: THREE.Vector3, b: THREE.Vector3, r: number, m: THREE.Material) => {
-      const len = a.distanceTo(b), mid = a.clone().add(b).multiplyScalar(0.5);
+    const plate = harbourTex("roof"), corr = harbourTex("rpaint");
+    const pc = blue ? "#2f5f9a" : "#c9432f";
+    const paint = plate ? this.mat(`crane${pc}`, () => paintTri(plate, pc, 0.046, 0.55, 0.35, 3)) : this.std(pc, 0.55, 0.35);
+    const white = corr ? this.mat("craneHouse", () => paintTri(corr, "#e9e5dc", 0.079, 0.6, 0.25, 2.6)) : this.std("#ece6da", 0.6, 0.2);
+    const trim = this.std("#ece6da", 0.6, 0.2), dark = this.metal("#34383d", 0.5, 0.7);
+    const beam = (a: THREE.Vector3, b: THREE.Vector3, r: number, m: THREE.Material, shadow = true) => {
       const mesh = new THREE.Mesh(this.geo.unitBox ?? (this.geo.unitBox = new THREE.BoxGeometry(1, 1, 1)), m);
-      mesh.scale.set(r, r, len);
-      mesh.position.copy(mid);
+      mesh.scale.set(r, r, a.distanceTo(b));
+      mesh.position.copy(a).add(b).multiplyScalar(0.5);
       mesh.lookAt(b);
-      mesh.castShadow = true;
+      mesh.castShadow = shadow;
       G.add(mesh);
+      return mesh;
     };
     const v = (ax: number, ay: number, ad: number) => new THREE.Vector3(x + side * ax, Y + ay, -(d + ad));
-    // legs and their bogies on the rails
+    // legs, bogies on the rails, and X bracing between each pair of legs (sea side and land side)
     for (const ax of [-7, 7]) for (const ad of [-8, 8]) {
-      beam(v(ax, 0, ad), v(ax, 38, ad), 1.3, paint);
-      this.box(G, 2.2, 1.6, 4, dark, x + side * ax, Y + 0.8, -(d + ad));
+      beam(v(ax, 1.6, ad), v(ax, 38, ad), 1.4, paint);
+      this.box(G, 2.4, 1.6, 4.4, dark, x + side * ax, Y + 0.8, -(d + ad));
+      for (const w of [-1.4, 1.4]) this.cyl(G, 0.45, 0.45, 0.4, 12, dark, x + side * ax, Y + 0.45, -(d + ad + w)).rotation.z = Math.PI / 2;
     }
-    // portal ties and the cross girders
-    for (const ad of [-8, 8]) { beam(v(-7, 38, ad), v(7, 38, ad), 1.6, paint); beam(v(-7, 14, ad), v(7, 14, ad), 1, paint); }
-    for (const ax of [-7, 7]) beam(v(ax, 38, -8), v(ax, 38, 8), 1.4, paint);
-    // the boom (two girders) from the backreach over the quay to the tip over the water
-    for (const ad of [-2.2, 2.2]) beam(v(-24, 42, ad), v(52, 42, ad), 1.4, paint);
-    for (let ax = -20; ax <= 50; ax += 10) beam(v(ax, 42, -2.2), v(ax, 42, 2.2), 0.6, white);
-    // A-frame and its stays down to the boom tip and the backreach
-    for (const ad of [-6, 6]) { beam(v(-6, 38, ad), v(0, 60, ad * 0.35), 1, paint); beam(v(6, 38, ad), v(0, 60, ad * 0.35), 1, paint); }
-    for (const ad of [-2.1, 2.1]) { beam(v(0, 60, ad), v(48, 42.8, ad), 0.35, white); beam(v(0, 60, ad), v(-22, 42.8, ad), 0.35, white); }
-    // machinery house on the backreach, the operator's cab under the boom
-    this.box(G, 10, 5, 7, white, x - side * 18, Y + 45.5, -d);
-    this.box(G, 3, 2.6, 3, white, x + side * 20, Y + 39.5, -(d + 2.8));
-    // trolley, cables and the spreader (holding a container)
+    for (const ax of [-7, 7]) { beam(v(ax, 14, -8), v(ax, 36, 8), 0.5, paint); beam(v(ax, 14, 8), v(ax, 36, -8), 0.5, paint); beam(v(ax, 14, -8), v(ax, 14, 8), 0.9, paint); }
+    // portal ties and the sill beams
+    for (const ad of [-8, 8]) { beam(v(-7, 38, ad), v(7, 38, ad), 1.7, paint); beam(v(-7, 14, ad), v(7, 14, ad), 1, paint); }
+    for (const ax of [-7, 7]) beam(v(ax, 38, -8), v(ax, 38, 8), 1.5, paint);
+    // the boom: a box truss from the backreach (-24) to the tip (52), 2.2 m deep, chords on both sides
+    const B0 = -24, B1 = 52, top = 43.4, bot = 41.2;
+    for (const ad of [-2.2, 2.2]) {
+      beam(v(B0, top, ad), v(B1, top, ad), 0.7, paint);
+      beam(v(B0, bot, ad), v(B1, bot, ad), 1.0, paint);
+      for (let ax = B0, k = 0; ax < B1; ax += 4, k++) {
+        beam(v(ax, bot, ad), v(ax, top, ad), 0.28, paint, false);
+        beam(v(ax, k % 2 ? bot : top, ad), v(ax + 4, k % 2 ? top : bot, ad), 0.24, paint, false);
+      }
+    }
+    for (let ax = B0; ax <= B1; ax += 8) { beam(v(ax, top, -2.2), v(ax, top, 2.2), 0.3, paint, false); beam(v(ax, bot, -2.2), v(ax, bot, 2.2), 0.4, paint, false); }
+    // walkway handrail along the top of the boom
+    for (const ad of [-2.6, 2.6]) { beam(v(B0, top + 1.1, ad), v(B1, top + 1.1, ad), 0.07, trim, false); for (let ax = B0; ax <= B1; ax += 4) beam(v(ax, top + 0.35, ad), v(ax, top + 1.1, ad), 0.06, trim, false); }
+    // the A-frame and its stays down to the boom tip and the backreach
+    for (const ad of [-6, 6]) { beam(v(-6, 38, ad), v(0, 61, ad * 0.35), 1.1, paint); beam(v(6, 38, ad), v(0, 61, ad * 0.35), 1.1, paint); }
+    beam(v(0, 61, -2.3), v(0, 61, 2.3), 1.2, paint);
+    for (const ad of [-2.1, 2.1]) { beam(v(0, 61, ad), v(48, top + 0.4, ad), 0.4, trim); beam(v(0, 61, ad), v(-22, top + 0.4, ad), 0.4, trim); }
+    // machinery house on the backreach (corrugated, with a darker roof and a door), the cab under the boom
+    this.box(G, 11, 5.4, 7.6, white, x - side * 17, Y + top + 2.9, -d);
+    this.box(G, 11.4, 0.35, 8, this.std("#7d8288", 0.6, 0.4), x - side * 17, Y + top + 5.75, -d, false);
+    this.box(G, 1.2, 2.2, 0.08, dark, x - side * 13, Y + top + 1.3, -(d - 3.82), false);
+    const cab = this.box(G, 3.2, 2.8, 3.4, trim, x + side * 20, Y + bot - 2.2, -(d + 2.9));
+    cab.castShadow = true;
+    this.box(G, 3.25, 1.3, 3.45, this.mat("cabGlass", () => new THREE.MeshStandardMaterial({ color: "#1d2a35", roughness: 0.08, metalness: 0.9 })), x + side * 20, Y + bot - 1.9, -(d + 2.9), false);
+    // red warning lights on the A-frame top and the boom tip
+    const red = this.mat("warnLight", () => new THREE.MeshStandardMaterial({ color: "#ff3b2a", emissive: "#ff2a1a", emissiveIntensity: 1.6 }));
+    for (const p of [v(0, 62, 0), v(B1, top + 0.8, -2.2), v(B1, top + 0.8, 2.2)]) this.cyl(G, 0.3, 0.3, 0.4, 10, red, p.x, p.y, p.z);
+    // trolley, wire ropes and the spreader (holding a container more often than not)
     const tx = 28 + rnd() * 18, drop = 6 + rnd() * 18;
-    this.box(G, 4, 1.4, 5.2, dark, x + side * tx, Y + 40.8, -d);
-    for (const ad of [-1, 1]) beam(v(tx, 40, ad), v(tx, 40 - drop, ad), 0.08, dark);
-    this.box(G, 2.6, 0.5, 12, this.std("#e8b62e", 0.6, 0.3), x + side * tx, Y + 40 - drop, -d);
-    if (rnd() < 0.6) this.box(G, 2.44, 2.6, 12, this.std(["#2f6f9a", "#b8402e", "#3f8a4a", "#d58f2c"][Math.floor(rnd() * 4)], 0.7, 0.2), x + side * tx, Y + 38.4 - drop, -d);
+    this.box(G, 4.4, 1.6, 5.6, dark, x + side * tx, Y + bot - 0.6, -d);
+    for (const ad of [-1.4, -0.6, 0.6, 1.4]) beam(v(tx, bot - 1.2, ad), v(tx, bot - 1.2 - drop, ad * 0.8), 0.06, dark, false);
+    this.box(G, 2.7, 0.5, 12.4, this.metal("#e2ad2c", 0.45, 0.4), x + side * tx, Y + bot - 1.4 - drop, -d);
+    if (rnd() < 0.6) {
+      const m = this.boxMats(Math.floor(rnd() * 1000));
+      const c = new THREE.Mesh(tiledBox(2.44, STACK_H, 12.2, [6.1, STACK_H], [2.44, 6.1], [2.44, STACK_H], 1), [m.side, m.side, m.top, m.top, m.end, m.end]);
+      c.position.set(x + side * tx, Y + bot - 1.65 - drop - STACK_H / 2, -d); c.castShadow = true; G.add(c);
+    }
   }
   /** Harbour Docks down on the quay: stacked containers along the lanes (the same 32 m grid the quay texture draws,
    *  in world space so it lines up across sections) and tall floodlight masts at the corners. */
@@ -2751,8 +2916,16 @@ export class World {
     const Y = FLOOR, g = this.geo;
     if (!g.box20) {
       g.box20 = tiledBox(2.44, STACK_H, 6.1, [6.1, STACK_H], [2.44, 6.1], [2.44, STACK_H]).translate(0, STACK_H / 2, 0);
-      g.mast = new THREE.CylinderGeometry(0.18, 0.28, 22, 6).translate(0, 11, 0);
-      g.mastHead = new THREE.BoxGeometry(2.4, 0.9, 0.6).translate(0, 22, 0);
+      // a 30 m floodlight mast: tapered pole, a service platform with its rail, and a bank of six lamps tilted down
+      g.mast = mergeGeometries([
+        new THREE.CylinderGeometry(0.22, 0.42, 30, 10).translate(0, 15, 0),
+        new THREE.CylinderGeometry(1.5, 1.5, 0.12, 14).translate(0, 29.2, 0),
+        new THREE.CylinderGeometry(1.5, 1.5, 0.05, 14, 1, true).translate(0, 30.1, 0),
+        new THREE.BoxGeometry(3.4, 0.14, 0.14).translate(0, 30.4, 0.3), new THREE.BoxGeometry(3.4, 0.14, 0.14).translate(0, 31.4, 0.3),
+      ].map((x) => x.index ? x.toNonIndexed() : x))!;
+      const lamps: THREE.BufferGeometry[] = [];
+      for (let k = 0; k < 6; k++) lamps.push(new THREE.BoxGeometry(0.9, 0.6, 0.35).rotateX(0.5).translate(-1.15 + (k % 3) * 1.15, 30.55 + Math.floor(k / 3) * 0.95, 0.55));
+      g.mastHead = mergeGeometries(lamps.map((x) => x.toNonIndexed()))!;
     }
     const tex = this.mat("container", () => {
       const t = canvasTex(256, 128, (c) => {
@@ -2791,7 +2964,7 @@ export class World {
         if (rnd() < 0.55) stack(i * 32 + t, j * 32 + 16 + off, turn + Math.PI / 2);
       }
       const [mx, md] = local(i * 32 + 9, j * 32 + 9);
-      if (free(mx, md, 1)) { q.setFromAxisAngle(up, 0); masts.push(new THREE.Matrix4().compose(new THREE.Vector3(mx, Y, -md), q, one)); }
+      if (free(mx, md, 1)) { q.setFromAxisAngle(up, mx > 0 ? -Math.PI / 2 : Math.PI / 2); masts.push(new THREE.Matrix4().compose(new THREE.Vector3(mx, Y, -md), q, one)); }
     }
     const inst = (geo: THREE.BufferGeometry, m: THREE.Material, list: THREE.Matrix4[], c?: THREE.Color[]) => {
       if (!list.length) return;
@@ -2800,8 +2973,8 @@ export class World {
       im.name = "street"; im.castShadow = true; im.receiveShadow = true; im.computeBoundingSphere(); G.add(im);
     };
     inst(g.box20, w as unknown as THREE.Material, boxes.map((b) => b[0]), boxes.map((b) => b[1]));
-    inst(g.mast, this.std("#5d646c", 0.5, 0.5), masts);
-    inst(g.mastHead, this.std("#fff1c8", 0.4, 0.3, "#ffd88a", 0.6), masts);
+    inst(g.mast, this.metal("#8e959c", 0.4, 0.8), masts);
+    inst(g.mastHead, this.std("#fff6dc", 0.3, 0.2, "#ffe7b0", 0.9), masts);
   }
   private rollers: { ob: Section["obs"][number]; m: THREE.Object3D; x: number; y?: number }[] = [];
   private turbines: { ob: Section["obs"][number]; cowl: THREE.Object3D; arm: THREE.Object3D }[] = [];
