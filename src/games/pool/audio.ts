@@ -1,7 +1,45 @@
 /**
- * Pool sounds, synthesized (no files): the click of phenolic balls, the soft thump of a cushion, the cue's knock and
- * the rattle-and-drop of a pocket. Loudness follows the impact speed.
+ * Pool sounds: real recordings (CC0 "Pool And Billiards SFX" by Suraj Kispotta, trimmed in /pool/sfx/) for the ball
+ * clack, cushion, cue and pocket, picked at random among the takes with a little pitch wobble so repeats never
+ * sound copied; loudness follows the impact speed. Until the files have loaded the synthesized sounds below stand in.
  */
+const TAKES: Record<string, string[]> = {
+  ball: ["ball1", "ball2", "ball3", "ball4", "ball5", "ball6"],
+  cush: ["cush1", "cush2", "cush3"],
+  cue: ["cue1", "cue2", "cue3", "cue4"],
+  pocket: ["pocket"],
+};
+const bufs: Record<string, AudioBuffer[]> = {};
+let loading = false;
+function loadTakes(c: AudioContext) {
+  if (loading) return;
+  loading = true;
+  for (const [k, names] of Object.entries(TAKES)) {
+    bufs[k] = [];
+    for (const n of names) {
+      fetch(`/pool/sfx/${n}.mp3`)
+        .then((r) => r.arrayBuffer())
+        .then((a) => c.decodeAudioData(a))
+        .then((b) => bufs[k].push(b))
+        .catch(() => {});
+    }
+  }
+}
+/** Play a recorded take; false when none has loaded yet. */
+function take(kind: string, vol: number, delay = 0, rate = 1): boolean {
+  const c = ac();
+  const list = bufs[kind];
+  if (!c || !out || !list || !list.length) return false;
+  const t = c.currentTime + delay;
+  const src = c.createBufferSource();
+  src.buffer = list[Math.floor(Math.random() * list.length)];
+  src.playbackRate.value = rate * (0.94 + Math.random() * 0.12);
+  const g = c.createGain();
+  g.gain.value = vol;
+  src.connect(g).connect(out);
+  src.start(t);
+  return true;
+}
 let ctx: AudioContext | null = null;
 let out: GainNode | null = null;
 let on = true;
@@ -16,6 +54,7 @@ function ac(): AudioContext | null {
     out = ctx.createGain();
     out.gain.value = 0.7;
     out.connect(ctx.destination);
+    loadTakes(ctx);
   }
   if (ctx.state === "suspended") void ctx.resume();
   return ctx;
@@ -47,6 +86,8 @@ export function clack(speed: number, delay = 0) {
   const t = c.currentTime + delay;
   if (t - lastClick < 0.012) return;
   lastClick = t;
+  // soft touches are quieter and a shade lower; a break rings out at full voice
+  if (take("ball", Math.min(1, 0.12 + speed * 0.3), delay, 0.92 + Math.min(speed, 4) * 0.03)) return;
   const vol = Math.min(1, 0.06 + speed * 0.26);
   const n = noise(c, 0.03);
   const bp = c.createBiquadFilter();
@@ -74,6 +115,7 @@ export function clack(speed: number, delay = 0) {
 export function thump(speed: number, delay = 0) {
   const c = ac();
   if (!c || !on || !out) return;
+  if (take("cush", Math.min(0.9, 0.08 + speed * 0.22), delay)) return;
   const t = c.currentTime + delay;
   const vol = Math.min(0.7, 0.04 + speed * 0.14);
   const o = c.createOscillator();
@@ -101,6 +143,7 @@ export function thump(speed: number, delay = 0) {
 export function pocketDrop(delay = 0) {
   const c = ac();
   if (!c || !on || !out) return;
+  if (take("pocket", 0.8, delay)) return;
   const t = c.currentTime + delay;
   for (let i = 0; i < 3; i++) {
     const tt = t + i * 0.05 + Math.random() * 0.012;
@@ -132,6 +175,7 @@ export function pocketDrop(delay = 0) {
 export function cueHit(power: number) {
   const c = ac();
   if (!c || !on || !out) return;
+  if (take("cue", Math.min(1, 0.2 + power * 0.8))) return;
   const t = c.currentTime;
   const vol = 0.1 + power * 0.5;
   const o = c.createOscillator();
