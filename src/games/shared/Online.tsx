@@ -17,6 +17,7 @@ import {
   type TableGame,
   type TableOptions,
   type TableView,
+  checkOptions,
 } from "./tableProtocol";
 import type { TableApi } from "./useTable";
 import { takePlayLink } from "./playLink";
@@ -52,6 +53,26 @@ export function useTick(on: boolean, ms = 250) {
 const hostOf = (v: TableView) => (typeof v.host === "number" ? v.host : v.seats.findIndex((p) => p && !p.bot));
 
 /** The seat sizes a host can pick for a game. */
+/** The seat count and options of the last table you opened per game, so a Together Invite can skip asking again. */
+type Setup = { size?: number; opts?: TableOptions };
+const SETUP_KEY = "gl-table-setup";
+function lastSetup(game: TableGame): Setup | null {
+  try {
+    return (JSON.parse(localStorage.getItem(SETUP_KEY) ?? "{}") as Record<string, Setup>)[game] ?? null;
+  } catch {
+    return null;
+  }
+}
+function saveSetup(game: TableGame, v: Setup) {
+  try {
+    const all = JSON.parse(localStorage.getItem(SETUP_KEY) ?? "{}") as Record<string, Setup>;
+    all[game] = v;
+    localStorage.setItem(SETUP_KEY, JSON.stringify(all));
+  } catch {
+    /* storage blocked: the picker just asks again */
+  }
+}
+
 const sizesOf = (game: TableGame) => {
   const meta = metaOf(game);
   return meta.sizes ?? Array.from({ length: meta.seats.max - meta.seats.min + 1 }, (_, k) => meta.seats.min + k);
@@ -185,9 +206,18 @@ export function OnlineOverlay({
     if (!link) return;
     if (link.kind === "match" && !meta.friendsOnly) void table.quickMatch(realOnly);
     else if (link.kind === "invite") {
-      if (link.seats && sizesOf(game).includes(link.seats)) setSize(link.seats);
-      if (meta.seats.max > meta.seats.min || (!!meta.options && Object.keys(meta.options).length > 0)) setPicking(true);
-      else void table.invite();
+      // skip "How many players?" / the options when the last table you opened for this game already answers them
+      const last = lastSetup(game);
+      const multi = sizesOf(game).length > 1;
+      const n = link.seats && sizesOf(game).includes(link.seats) ? link.seats : last?.size && sizesOf(game).includes(last.size) ? last.size : undefined;
+      const hasOpts = !!meta.options && Object.keys(meta.options).length > 0;
+      const o2 = last?.opts && checkOptions(game, last.opts) ? last.opts : undefined;
+      if ((!multi || n) && (!hasOpts || o2)) void table.invite(multi ? n : undefined, o2 ?? opts);
+      else {
+        if (n) setSize(n);
+        if (o2) setOpts(o2);
+        setPicking(true);
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, table.available]);
@@ -330,7 +360,10 @@ export function OnlineOverlay({
               <button
                 type="button"
                 className={`${ms.play} ${o.create}`} data-ol="go"
-                onClick={() => void table.invite(sizesOf(game).length > 1 ? size : undefined, opts)}
+                onClick={() => {
+                  saveSetup(game, { size: sizesOf(game).length > 1 ? size : undefined, opts });
+                  void table.invite(sizesOf(game).length > 1 ? size : undefined, opts);
+                }}
               >
                 {t.createTable}
               </button>
@@ -342,7 +375,15 @@ export function OnlineOverlay({
             <>
               <div className={o.sizes}>
                 {sizesOf(game).map((n) => (
-                  <button key={n} type="button" className={o.size} onClick={() => void table.invite(n)}>
+                  <button
+                    key={n}
+                    type="button"
+                    className={o.size}
+                    onClick={() => {
+                      saveSetup(game, { size: n });
+                      void table.invite(n);
+                    }}
+                  >
                     {t.players(n)}
                   </button>
                 ))}

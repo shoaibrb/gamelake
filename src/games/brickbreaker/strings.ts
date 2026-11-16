@@ -89,7 +89,7 @@ export const brickStrings: Record<Locale, BrickStrings> = {
     },
     combo: (n) => `Combo ×${n}`,
     race: {
-      intro: "Race a friend on the same levels. Best score when the clock stops wins.",
+      intro: "Challenge a friend on the same levels. Best score when the clock stops wins.",
       help: "Same levels and the same power-ups for both of you. Clear a level to move on; best score when the clock stops wins.",
       out: "Out of balls! Your score stands. Let's see if it holds…",
     },
@@ -305,7 +305,7 @@ export const brickStrings: Record<Locale, BrickStrings> = {
     },
     combo: (n) => `Kombo ×${n}`,
     race: {
-      intro: "Bir arkadaşınla aynı bölümlerde yarış. Süre bitince en yüksek puan kazanır.",
+      intro: "Bir arkadaşınla aynı bölümlerde kapış. Süre bitince en yüksek puan kazanır.",
       help: "İkiniz için de aynı bölümler, aynı güçler. Bölümü temizleyince sonrakine geç; süre bitince en yüksek puan kazanır.",
       out: "Top kalmadı! Puanın duruyor. Bakalım yetecek mi…",
     },

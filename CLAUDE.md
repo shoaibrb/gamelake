@@ -339,7 +339,9 @@ Invite button; a new player sees 6 starter tiles (`STARTERS`). The Invite friend
 (`.pickTop`/`.list` are `minmax(0, 1fr)` columns) and nothing in the sheet sets its own height (the sheet body scrolls).
 Links into a game use `?play=online|match|invite[&seats=n]` (`playLink.ts`): the shared mode row (`ModeSeg`, so GameShell and the
 own-frame games alike) switches to Online or Race once that mode appears, the online card starts the step (games with a seat count
-or options stop at that pick first), the How to play card stays closed. Rooftop Scramble opens a party itself (`takePlayLink`).
+or options ask once; the answer is kept per game in `gl-table-setup` and later Invites skip the pick), the How to play card stays closed.
+The "race" mode of puzzle and score games is labelled Challenge (16 Nov, Shoaib: those aren't real races; Desafío, Desafio, Kapışma,
+Défi, Duell, Wyzwanie, Sfida); the mode id stays "race". Rooftop Scramble opens a party itself (`takePlayLink`).
 Rematch pop-ups: seats carry the person's user id (`SeatInfo.id`), kept in `gl-tables`. Rematch / Invite again on Together saves who
 to ask (`askRematch`, sessionStorage `gl-rematch`); when the game opens the new table `useTable` posts `/rt/ping` (kind "rematch") and
 the waiting card is about them (`table.asked`: their avatars, "Waiting for {name}…", "Rematch request sent."), with the code

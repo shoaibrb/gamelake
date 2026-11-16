@@ -33,7 +33,7 @@ export const g2048Strings: Record<Locale, G2048Strings> = {
   en: {
     race: {
       intro: "Same tiles for both of you. Best score after 3 minutes wins!",
-      help: "You both get the same tiles for the same swipes. Best score when the clock stops wins. No undo in a race.",
+      help: "You both get the same tiles for the same swipes. Best score when the clock stops wins. No undo in a challenge.",
     },
     help: "Swipe (or use the arrow keys) to slide every tile. Two equal tiles that touch merge into one. Reach 2048!",
     best: "Best",
@@ -61,7 +61,7 @@ export const g2048Strings: Record<Locale, G2048Strings> = {
   es: {
     race: {
       intro: "Las mismas fichas para los dos. ¡Gana la mejor puntuación en 3 minutos!",
-      help: "Los dos reciben las mismas fichas con los mismos movimientos. Gana la mejor puntuación cuando se acaba el tiempo. En la carrera no se puede deshacer.",
+      help: "Los dos reciben las mismas fichas con los mismos movimientos. Gana la mejor puntuación cuando se acaba el tiempo. En el desafío no se puede deshacer.",
     },
     help: "Desliza (o usa las flechas) para mover todas las fichas. Dos fichas iguales que se tocan se unen en una. ¡Llega a 2048!",
     best: "Récord",
@@ -89,7 +89,7 @@ export const g2048Strings: Record<Locale, G2048Strings> = {
   pt: {
     race: {
       intro: "As mesmas peças para os dois. Vence quem fizer mais pontos em 3 minutos!",
-      help: "Vocês recebem as mesmas peças para os mesmos movimentos. Vence a maior pontuação quando o tempo acabar. Na corrida não dá para desfazer.",
+      help: "Vocês recebem as mesmas peças para os mesmos movimentos. Vence a maior pontuação quando o tempo acabar. No desafio não dá para desfazer.",
     },
     help: "Deslize (ou use as setas) para mover todas as peças. Duas peças iguais que se encostam viram uma só. Chegue a 2048!",
     best: "Recorde",
@@ -117,7 +117,7 @@ export const g2048Strings: Record<Locale, G2048Strings> = {
   tr: {
     race: {
       intro: "İkiniz için de aynı taşlar. 3 dakikada en yüksek puanı yapan kazanır!",
-      help: "Aynı kaydırmalarda ikinize de aynı taşlar gelir. Süre bittiğinde puanı en yüksek olan kazanır. Yarışta geri alma yok.",
+      help: "Aynı kaydırmalarda ikinize de aynı taşlar gelir. Süre bittiğinde puanı en yüksek olan kazanır. Kapışmada geri alma yok.",
     },
     help: "Bütün taşları kaydırmak için parmağını kaydır (ya da ok tuşlarını kullan). Dokunan iki eş taş birleşir. 2048'e ulaş!",
     best: "En iyi",
@@ -145,7 +145,7 @@ export const g2048Strings: Record<Locale, G2048Strings> = {
   fr: {
     race: {
       intro: "Les mêmes tuiles pour vous deux. Le meilleur score en 3 minutes gagne !",
-      help: "Vous recevez les mêmes tuiles pour les mêmes glissements. Le meilleur score à la fin du chrono gagne. Pas d'annulation pendant la course.",
+      help: "Vous recevez les mêmes tuiles pour les mêmes glissements. Le meilleur score à la fin du chrono gagne. Pas d'annulation pendant le défi.",
     },
     help: "Glissez (ou utilisez les flèches) pour déplacer toutes les tuiles. Deux tuiles identiques qui se touchent fusionnent. Atteignez 2048 !",
     best: "Record",
@@ -173,7 +173,7 @@ export const g2048Strings: Record<Locale, G2048Strings> = {
   de: {
     race: {
       intro: "Für euch beide dieselben Steine. Wer nach 3 Minuten die meisten Punkte hat, gewinnt!",
-      help: "Bei gleichen Zügen bekommt ihr dieselben Steine. Wer beim Schlusspfiff die meisten Punkte hat, gewinnt. Im Rennen gibt es kein Rückgängig.",
+      help: "Bei gleichen Zügen bekommt ihr dieselben Steine. Wer beim Schlusspfiff die meisten Punkte hat, gewinnt. Im Duell gibt es kein Rückgängig.",
     },
     help: "Wische (oder nutze die Pfeiltasten), um alle Steine zu schieben. Zwei gleiche Steine, die sich berühren, verschmelzen. Erreiche 2048!",
     best: "Rekord",
@@ -229,7 +229,7 @@ export const g2048Strings: Record<Locale, G2048Strings> = {
   pl: {
     race: {
       intro: "Dla was obojga te same kafelki. Wygrywa lepszy wynik po 3 minutach!",
-      help: "Oboje dostajecie te same kafelki przy tych samych ruchach. Wygrywa lepszy wynik, gdy skończy się czas. W wyścigu nie ma cofania.",
+      help: "Oboje dostajecie te same kafelki przy tych samych ruchach. Wygrywa lepszy wynik, gdy skończy się czas. W wyzwaniu nie ma cofania.",
     },
     help: "Przesuwaj palcem (albo strzałkami), by przesunąć wszystkie kafelki. Dwa takie same kafelki, które się zetkną, łączą się w jeden. Zdobądź 2048!",
     best: "Rekord",

@@ -166,7 +166,7 @@ const en: MsStrings = {
   race: {
     intro: "Same lake for both of you, and the middle is already open. Clear every safe square first to win!",
     help: "One pufferfish and you're out, no life ring. The table opens the squares; flags are yours to place.",
-    youOut: "Splash! You're out of this race. Let's see if they can finish…",
+    youOut: "Splash! You're out of this challenge. Let's see if they can finish…",
     theyOut: (n) => `${n} woke a pufferfish! Clear the lake to win.`,
     bothOut: "Both of you woke a pufferfish. Nobody wins this lake!",
   },
@@ -268,7 +268,7 @@ const es: MsStrings = {
   race: {
     intro: "El mismo lago para los dos, con el centro ya abierto. ¡Gana quien limpie primero todas las casillas seguras!",
     help: "Un pez globo y quedas fuera, sin salvavidas. La mesa abre las casillas; las banderas las pones tú.",
-    youOut: "¡Chof! Quedas fuera de esta carrera. A ver si el otro termina…",
+    youOut: "¡Chof! Quedas fuera de este desafío. A ver si el otro termina…",
     theyOut: (n) => `¡${n} despertó a un pez globo! Limpia el lago para ganar.`,
     bothOut: "Los dos despertasteis a un pez globo. ¡Este lago no lo gana nadie!",
   },
@@ -366,7 +366,7 @@ const pt: MsStrings = {
   race: {
     intro: "O mesmo lago para os dois, com o meio já aberto. Quem limpar primeiro todas as casas seguras vence!",
     help: "Um baiacu e você está fora, sem boia. A mesa abre as folhas; as bandeiras ficam por sua conta.",
-    youOut: "Tchibum! Você saiu desta corrida. Vamos ver se o outro termina…",
+    youOut: "Tchibum! Você saiu deste desafio. Vamos ver se o outro termina…",
     theyOut: (n) => `${n} acordou um baiacu! Limpe o lago para vencer.`,
     bothOut: "Vocês dois acordaram um baiacu. Ninguém vence este lago!",
   },
@@ -464,7 +464,7 @@ const tr: MsStrings = {
   race: {
     intro: "İkiniz için aynı göl, ortası zaten açık. Tüm güvenli kareleri ilk açan kazanır!",
     help: "Tek balon balığı ve oyun dışısın, can simidi yok. Kareleri masa açar; bayrakları sen koyarsın.",
-    youOut: "Şapır! Bu yarışta yoksun. Bakalım o bitirebilecek mi…",
+    youOut: "Şapır! Bu kapışmada yoksun. Bakalım o bitirebilecek mi…",
     theyOut: (n) => `${n} bir balon balığını uyandırdı! Gölü temizle, kazan.`,
     bothOut: "İkiniz de bir balon balığını uyandırdınız. Bu gölü kimse kazanamadı!",
   },
@@ -565,7 +565,7 @@ const fr: MsStrings = {
   race: {
     intro: "Le même lac pour vous deux, avec le centre déjà ouvert. Le premier à dégager toutes les cases sûres gagne !",
     help: "Un poisson-globe et vous êtes éliminé, pas de bouée. La table ouvre les cases ; les drapeaux, c'est vous qui les posez.",
-    youOut: "Plouf ! Vous êtes éliminé de cette course. Voyons si l'autre va finir…",
+    youOut: "Plouf ! Vous êtes éliminé de ce défi. Voyons si l'autre va finir…",
     theyOut: (n) => `${n} a réveillé un poisson-globe ! Dégage le lac pour gagner.`,
     bothOut: "Vous avez réveillé un poisson-globe tous les deux. Personne ne gagne ce lac !",
   },
@@ -670,7 +670,7 @@ const de: MsStrings = {
   race: {
     intro: "Derselbe See für euch beide, die Mitte ist schon offen. Wer zuerst alle sicheren Felder aufdeckt, gewinnt!",
     help: "Ein Kugelfisch und du bist raus, kein Rettungsring. Der Tisch deckt die Felder auf, die Fahnen setzt du selbst.",
-    youOut: "Platsch! Für dich ist das Rennen vorbei. Mal sehen, ob der andere es schafft…",
+    youOut: "Platsch! Für dich ist das Duell vorbei. Mal sehen, ob der andere es schafft…",
     theyOut: (n) => `${n} hat einen Kugelfisch geweckt! Räum den See ab und du gewinnst.`,
     bothOut: "Ihr habt beide einen Kugelfisch geweckt. Diesen See gewinnt keiner!",
   },
@@ -774,7 +774,7 @@ const pl: MsStrings = {
   race: {
     intro: "To samo jezioro dla was obojga, a środek jest już odsłonięty. Kto pierwszy oczyści wszystkie bezpieczne pola, wygrywa!",
     help: "Jedna rozdymka i odpadasz, bez koła ratunkowego. Pola odsłania stół, a flagi stawiasz ty.",
-    youOut: "Plusk! Odpadasz z tego wyścigu. Zobaczymy, czy rywal da radę…",
+    youOut: "Plusk! Odpadasz z tego wyzwania. Zobaczymy, czy rywal da radę…",
     theyOut: (n) => `${n} trafia na rozdymkę! Oczyść jezioro, żeby wygrać.`,
     bothOut: "Rozdymka dopadła was oboje. Nikt nie wygrywa tego jeziora!",
   },
