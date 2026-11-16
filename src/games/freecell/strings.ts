@@ -351,4 +351,82 @@ export const fcStrings: Record<Locale, FcStrings> = {
         `Przenieś ${c} na ${o}. Zawsze układaj na karcie o jeden wyższej w przeciwnym kolorze.`,
     },
   },
+  nl: {
+    help: "Alle kaarten liggen open. Parkeer kaarten in de vier vrije cellen, bouw kolommen af in wisselende kleuren en breng elke soort van Aas tot Heer naar huis.",
+    dealNo: (n) => `Spel #${n}`,
+    moves: "Zetten",
+    solved: "FreeCell uitgespeeld!",
+    solvedBody: "Alle soorten staan thuis. Nog een spel proberen?",
+    cell: "Vrije cel",
+    hop: {
+      start: "Alle kaarten open. Denk vooruit!",
+      home: ["Naar huis ermee!", "Mooi, de stapels vullen zich!"],
+      stuck: "Ik zie geen handige zet. Probeer Ongedaan maken?",
+      tight: "Pas op, de vrije cellen zijn bijna vol!",
+      thinking: "Even denken…",
+    },
+    teach: {
+      homeLow: (c) =>
+        `Breng de ${c} naar huis. Azen en tweeën kun je altijd veilig omhoog brengen!`,
+      home: (c) =>
+        `De ${c} kan naar de stapel van zijn soort. Elke kaart die thuis staat, geeft meer ruimte op tafel.`,
+      digTab: (c, o, t) =>
+        `Leg de ${c} op de ${o} om de ${t} eronder vrij te krijgen. Maak eerst de lage kaarten vrij!`,
+      digCell: (c, t) =>
+        `Parkeer de ${c} in een vrije cel om de ${t} eronder vrij te maken.`,
+      digEmpty: (c, t) =>
+        `Verplaats de ${c} naar de lege kolom om de ${t} eronder vrij te maken.`,
+      cell: (c) => `Parkeer de ${c} voorlopig in een vrije cel.`,
+      keepCell: " Probeer waar mogelijk minstens één cel leeg te houden.",
+      lastCell: " Dat is je laatste vrije cel, dus gebruik hem verstandig!",
+      fromCell: (c) =>
+        `Haal de ${c} terug uit zijn vrije cel. Lege cellen geven je ruimte om te schuiven.`,
+      emptyCol: (c, o) =>
+        `Leg de ${c} op de ${o}. Zo maak je een kolom leeg, en met een lege kolom kun je langere rijen verplaatsen!`,
+      king: (c) =>
+        `Zet de ${c} in de lege kolom. Een Heer staat daar goed en hoeft nooit meer te verhuizen.`,
+      intoEmpty: (c) => `Verplaats de ${c} naar de lege kolom om ruimte te maken.`,
+      build: (c, o) =>
+        `Leg de ${c} op de ${o}. Bouw altijd op een kaart die één hoger is en een andere kleur heeft.`,
+    },
+  },
+  sv: {
+    help: "Alla kort ligger uppvända. Använd de fyra fria cellerna för att parkera kort, bygg kolumner nedåt med växelvis röda och svarta kort och skicka hem varje kortfärg från ess till kung.",
+    dealNo: (n) => `Giv nr ${n}`,
+    moves: "Drag",
+    solved: "FreeCell avklarat!",
+    solvedBody: "Alla kortfärger är hemma. Vill du prova en ny giv?",
+    cell: "Fri cell",
+    hop: {
+      start: "Alla kort är uppvända. Planera framåt!",
+      home: ["Hem med dig!", "Bra, högarna fylls på!"],
+      stuck: "Jag ser inget bra drag. Prova Ångra?",
+      tight: "Försiktigt, de fria cellerna är nästan fulla!",
+      thinking: "Låt mig fundera…",
+    },
+    teach: {
+      homeLow: (c) =>
+        `Skicka hem ${c}. Ess och tvåor är alltid säkra att flytta upp!`,
+      home: (c) =>
+        `${c} kan gå hem till sin färghög. Varje kort som kommer hem ger mer plats på bordet.`,
+      digTab: (c, o, t) =>
+        `Flytta ${c} till ${o} för att gräva fram ${t} som ligger under. Frigör de låga korten först!`,
+      digCell: (c, t) =>
+        `Parkera ${c} i en fri cell för att gräva fram ${t} som ligger under.`,
+      digEmpty: (c, t) =>
+        `Flytta ${c} till den tomma kolumnen för att gräva fram ${t} som ligger under.`,
+      cell: (c) => `Parkera ${c} i en fri cell tills vidare.`,
+      keepCell: " Försök hålla minst en cell tom när du kan.",
+      lastCell: " Det är din sista fria cell, så använd den klokt!",
+      fromCell: (c) =>
+        `Ta ner ${c} från den fria cellen. Tomma celler ger dig utrymme att röra dig.`,
+      emptyCol: (c, o) =>
+        `Flytta ${c} till ${o}. Då töms en kolumn, och med en tom kolumn kan du flytta längre rader!`,
+      king: (c) =>
+        `Lägg ${c} i den tomma kolumnen. En kung där behöver aldrig flyttas igen.`,
+      intoEmpty: (c) => `Flytta ${c} till den tomma kolumnen för att skapa plats.`,
+      build: (c, o) =>
+        `Flytta ${c} till ${o}. Bygg alltid på ett kort som är ett steg högre och har den andra färgen.`,
+    },
+  },
 };

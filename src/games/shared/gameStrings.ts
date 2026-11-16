@@ -148,6 +148,34 @@ export const vsStrings: Record<Locale, VsStrings> = {
       lost: ["Ech, dobry jesteś!", "Dobra gra. Rewanż?"],
     },
   },
+  nl: {
+    twoPlayer: "2 spelers", youWin: "Je hebt gewonnen!", hopWins: "Hops wint!", draw: "Gelijkspel!", p1Wins: "Speler 1 wint!", p2Wins: "Speler 2 wint!",
+    yourTurn: "Jouw beurt", hopTurn: "Hops denkt na…", p1Turn: "Speler 1 is aan de beurt", p2Turn: "Speler 2 is aan de beurt",
+    wins: "Gewonnen", losses: "Verloren", draws: "Gelijk", undo: "Ongedaan maken",
+    winBody: "Je was Hops te slim af. Revanche?", loseBody: "Hops was je deze keer te slim af. Nog een keer?", drawBody: "Kop aan kop. Nog een potje?",
+    hop: {
+      idle: ["Jouw zet, vriend!", "Laten we spelen!"],
+      think: ["Hmm, even denken…", "Waar zal ik heen…"],
+      nervous: ["Oei, mooie zet!", "Wacht, die zag ik niet!"],
+      happy: ["Hihi, goeie zet van mij!", "Die zat!"],
+      win: ["Ik win!", "Vijverkampioen, dat ben ik!"],
+      lost: ["Aww, je hebt me!", "Goed gespeeld. Revanche?"],
+    },
+  },
+  sv: {
+    twoPlayer: "2 spelare", youWin: "Du vann!", hopWins: "Hops vinner!", draw: "Oavgjort!", p1Wins: "Spelare 1 vinner!", p2Wins: "Spelare 2 vinner!",
+    yourTurn: "Din tur", hopTurn: "Hops funderar…", p1Turn: "Spelare 1:s tur", p2Turn: "Spelare 2:s tur",
+    wins: "Vinster", losses: "Förluster", draws: "Oavgjort", undo: "Ångra",
+    winBody: "Du överlistade Hops. Revansch?", loseBody: "Hops vann den här gången. Försöka igen?", drawBody: "Mycket jämnt. En till?",
+    hop: {
+      idle: ["Din tur, kompis!", "Nu kör vi!"],
+      think: ["Hmm, låt mig tänka…", "Vart ska jag ta vägen…"],
+      nervous: ["Oj då, snyggt drag!", "Vänta, det såg jag inte!"],
+      happy: ["Hehe, där satt den!", "Där fick jag dig!"],
+      win: ["Jag vann!", "Dammens mästare, det är jag!"],
+      lost: ["Åh, du fick mig!", "Bra spelat. Revansch?"],
+    },
+  },
 };
 
 /** Game-specific extras. */
@@ -161,6 +189,8 @@ export const extra = {
     de: { help: "Bring drei in eine Reihe, bevor Hops es tut. Du bist das korallenrote X, Hops spielt das türkise O." },
     it: { help: "Allinea tre simboli prima di Hops. Tu sei la X corallo, Hops gioca con la O verde acqua." },
     pl: { help: "Ułóż trzy w rzędzie, zanim zrobi to Hops. Ty jesteś koralowym X, Hops gra turkusowym O." },
+    nl: { help: "Krijg drie op een rij vóór Hops. Jij bent de koraalrode X, Hops speelt met de blauwgroene O." },
+    sv: { help: "Få tre i rad före Hops. Du är det korallfärgade X:et och Hops spelar det blågröna O:et." },
   },
   connect4: {
     en: { help: "Tap a column to drop a disc. Connect four in a row, column or diagonal." },
@@ -171,6 +201,8 @@ export const extra = {
     de: { help: "Tippe auf eine Spalte, um einen Stein fallen zu lassen. Verbinde vier in Reihe, Spalte oder Diagonale." },
     it: { help: "Tocca una colonna per far cadere un disco. Allinea quattro dischi in riga, colonna o diagonale." },
     pl: { help: "Dotknij kolumny, żeby wrzucić krążek. Połącz cztery w rzędzie, kolumnie lub po przekątnej." },
+    nl: { help: "Tik op een kolom om een schijf te laten vallen. Maak vier op een rij: horizontaal, verticaal of diagonaal." },
+    sv: { help: "Tryck på en kolumn för att släppa en bricka. Få fyra i rad, i en kolumn eller diagonalt." },
   },
   chess: {
     en: { help: "Tap a piece, then a highlighted square, or drag it there. You play white.", check: "Check!", checkmate: "Checkmate", stalemate: "Stalemate", promote: "Promote to", white: "White", black: "Black" },
@@ -181,6 +213,8 @@ export const extra = {
     de: { help: "Tippe eine Figur an, dann ein markiertes Feld, oder zieh sie dorthin. Du spielst Weiß.", check: "Schach!", checkmate: "Schachmatt", stalemate: "Patt", promote: "Umwandeln in", white: "Weiß", black: "Schwarz" },
     it: { help: "Tocca un pezzo, poi una casella evidenziata, oppure trascinalo lì. Giochi con il bianco.", check: "Scacco!", checkmate: "Scacco matto", stalemate: "Stallo", promote: "Promuovi a", white: "Bianco", black: "Nero" },
     pl: { help: "Dotknij figury, potem podświetlonego pola, albo przeciągnij ją tam. Grasz białymi.", check: "Szach!", checkmate: "Szach-mat", stalemate: "Pat", promote: "Promuj na", white: "Białe", black: "Czarne" },
+    nl: { help: "Tik op een stuk en dan op een gemarkeerd vakje, of sleep het erheen. Jij speelt met wit.", check: "Schaak!", checkmate: "Schaakmat", stalemate: "Pat", promote: "Promoveren tot", white: "Wit", black: "Zwart" },
+    sv: { help: "Tryck på en pjäs och sedan på en markerad ruta, eller dra dit den. Du spelar vit.", check: "Schack!", checkmate: "Schackmatt", stalemate: "Patt", promote: "Befordra till", white: "Vit", black: "Svart" },
   },
   snake: {
     en: { help: "Swipe, use the arrows or the pad to steer. Eat berries, don't bite your tail.", start: "Tap to start", over: "Splash!", overBody: "The snake tied itself in a knot.", length: "Length", paused: "Paused" },
@@ -191,6 +225,8 @@ export const extra = {
     de: { help: "Wische, nutze die Pfeiltasten oder das Steuerkreuz. Iss Beeren, beiß dir nicht in den Schwanz.", start: "Tippen zum Starten", over: "Platsch!", overBody: "Die Schlange hat sich verknotet.", length: "Länge", paused: "Pause" },
     it: { help: "Scorri, usa le frecce o il pad per guidare. Mangia le bacche, non morderti la coda.", start: "Tocca per iniziare", over: "Splash!", overBody: "Il serpente si è annodato da solo.", length: "Lunghezza", paused: "In pausa" },
     pl: { help: "Przesuń palcem, użyj strzałek albo pada, żeby sterować. Zjadaj jagody, nie gryź własnego ogona.", start: "Dotknij, by zacząć", over: "Plusk!", overBody: "Wąż zawiązał się w supeł.", length: "Długość", paused: "Pauza" },
+    nl: { help: "Veeg, gebruik de pijltjes of de pad om te sturen. Eet bessen en bijt niet in je eigen staart.", start: "Tik om te starten", over: "Plons!", overBody: "De slang heeft zichzelf in de knoop gelegd.", length: "Lengte", paused: "Gepauzeerd" },
+    sv: { help: "Svep, använd pilarna eller riktningsknapparna för att styra. Ät bär, men bit inte dig själv i svansen.", start: "Tryck för att starta", over: "Plask!", overBody: "Ormen har knutit en knut på sig själv.", length: "Längd", paused: "Pausad" },
   },
   crossword: {
     en: { help: "Tap a square, then type. Tap it again to switch between across and down.", across: "Across", down: "Down", check: "Check", reveal: "Reveal", solved: "Solved!", solvedBody: "Every word in place.", notYet: "Something's not right yet. Try Check.", start: "First clue's waiting!", nice: "That word's right!" },
@@ -201,5 +237,7 @@ export const extra = {
     de: { help: "Tippe auf ein Feld und schreibe. Tippe nochmal, um zwischen waagerecht und senkrecht zu wechseln.", across: "Waagerecht", down: "Senkrecht", check: "Prüfen", reveal: "Aufdecken", solved: "Gelöst!", solvedBody: "Alle Wörter stehen richtig.", notYet: "Noch stimmt etwas nicht. Versuch's mit Prüfen.", start: "Der erste Hinweis wartet!", nice: "Das Wort stimmt!" },
     it: { help: "Tocca una casella, poi scrivi. Toccala di nuovo per passare da orizzontale a verticale.", across: "Orizzontali", down: "Verticali", check: "Controlla", reveal: "Rivela", solved: "Risolto!", solvedBody: "Ogni parola al suo posto.", notYet: "Qualcosa non torna ancora. Prova Controlla.", start: "La prima definizione ti aspetta!", nice: "Parola giusta!" },
     pl: { help: "Dotknij pola i wpisuj. Dotknij je ponownie, żeby przełączyć poziomo i pionowo.", across: "Poziomo", down: "Pionowo", check: "Sprawdź", reveal: "Pokaż", solved: "Rozwiązane!", solvedBody: "Każde słowo na swoim miejscu.", notYet: "Coś jeszcze nie gra. Spróbuj Sprawdź.", start: "Pierwsza wskazówka czeka!", nice: "To słowo jest dobre!" },
+    nl: { help: "Tik op een vakje en typ. Tik er nog eens op om te wisselen tussen horizontaal en verticaal.", across: "Horizontaal", down: "Verticaal", check: "Controleer", reveal: "Toon", solved: "Opgelost!", solvedBody: "Elk woord staat op zijn plek.", notYet: "Er klopt nog iets niet. Probeer Controleer.", start: "De eerste aanwijzing wacht op je!", nice: "Dat woord klopt!" },
+    sv: { help: "Tryck på en ruta och skriv. Tryck på den igen för att växla mellan vågrätt och lodrätt.", across: "Vågrätt", down: "Lodrätt", check: "Kontrollera", reveal: "Visa", solved: "Löst!", solvedBody: "Alla ord är på plats.", notYet: "Något stämmer inte än. Prova Kontrollera.", start: "Första ledtråden väntar!", nice: "Rätt ord!" },
   },
 } as const;

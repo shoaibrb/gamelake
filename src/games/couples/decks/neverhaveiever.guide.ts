@@ -186,4 +186,50 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Ile jest kart?", "Jest 80 kart w czterech paczkach: Zabawne sytuacje, Miłość i randki, Podróże i jedzenie oraz Dawne czasy. Jedna gra to 10 albo 16 z nich, a całość jest za darmo, bez konta i pobierania."],
     ],
   },
+  nl: {
+    intro:
+      "Speel Nooit heb ik ooit voor koppels gratis online: elke kaart is een zin die begint met “Nooit heb ik ooit”, jullie antwoorden allebei in het geheim met “Ik wel” of “Nooit” en raden daarna wat de ander koos. Zo wissel je op een luchtige, grappige manier verhalen uit die je misschien nog niet kende. Speel op één telefoon of samen online via een link, zonder download of account, op telefoon of computer. 80 kaarten in vier sets: Gekke momenten, Liefde en daten, Reizen en eten en Vroeger.",
+    howTo: [
+      "Kies een set (of Mix) en het aantal rondes en tik op Start. Op één telefoon wisselen jullie om de beurt af; online gebruikt ieder zijn eigen telefoon.",
+      "Lees de kaart en kies je antwoord: Ik wel of Nooit. Het blijft geheim tot de onthulling.",
+      "Raad daarna wat je partner antwoordde. Elk goed geraden antwoord levert jou een punt op.",
+      "Bij de onthulling zie je allebei de antwoorden. Elk antwoord dat je verraste is een uitnodiging: vraag naar het verhaal.",
+      "Aan het einde zie je hoe goed jullie elkaar kennen. Tik op Opnieuw spelen of Blijf elkaar ontdekken voor een nieuwe set kaarten.",
+    ],
+    tips: [
+      "Vraag naar het verhaal. Het spel is maar de deur; de leukste momenten komen na de onthulling.",
+      "Niemand wordt hier veroordeeld. “Nooit” is net zo goed als “Ik wel” en allebei zijn ze een lach waard.",
+      "Begin met Gekke momenten om op te warmen en probeer Liefde en daten als je ontspannen bent.",
+      "Op afstand? Maak een online tafel en stuur de link, dan zien jullie de onthulling op hetzelfde moment.",
+    ],
+    faq: [
+      ["Hoe speel je Nooit heb ik ooit als koppel?", "Elke ronde toont een zin die begint met “Nooit heb ik ooit”. Jullie antwoorden allebei in het geheim met Ik wel of Nooit en raden dan wat de ander koos. Na de onthulling zie je wat overeenkomt en wat verrast, en kun je het verhaal delen."],
+      ["Is het een drankspel?", "Nee. Er wordt hier niet gedronken: je scoort punten door goed te raden en de kaarten zijn vriendelijk, lief en grappig."],
+      ["Kunnen we online spelen als we niet bij elkaar zijn?", "Ja. Kies Online, dan Speel tegen een vriend, en stuur je partner de link. Jullie spelen allebei op je eigen telefoon en de antwoorden worden tegelijk onthuld."],
+      ["Hoeveel kaarten zijn er?", "Er zijn 80 kaarten in vier sets: Gekke momenten, Liefde en daten, Reizen en eten en Vroeger. Een spel gebruikt er 10 of 16 en het is gratis, zonder account of download."],
+    ],
+  },
+  sv: {
+    intro:
+      "Spela Jag har aldrig för par gratis online: varje kort är en mening som börjar med ”Jag har aldrig”, ni svarar var för sig i hemlighet med Jag har eller Aldrig och gissar sedan vad din partner svarade. Ett lätt och roligt sätt att dela historier som ni kanske inte hört ännu. Spela på en telefon, eller tillsammans online med en länk, utan nedladdning eller konto, på mobil eller dator. 80 kort i fyra paket: Tokiga stunder, Kärlek och dejting, Resor och mat samt Förr i tiden.",
+    howTo: [
+      "Välj ett paket (eller Mix) och hur många rundor ni vill spela, och tryck sedan på Starta. På en telefon turas ni om och skickar den vidare; online använder ni varsin telefon.",
+      "Läs kortet och välj ditt svar: Jag har, eller Aldrig. Det förblir hemligt tills avslöjandet.",
+      "Gissa sedan vad din partner svarade. Varje rätt gissning ger dig en poäng.",
+      "Avslöjandet visar båda svaren. Varje svar som överraskade dig är en inbjudan: be att få höra historien.",
+      "I slutet ser ni hur väl ni känner varandra. Tryck på Spela igen eller Fortsätt upptäcka varandra för en ny omgång kort.",
+    ],
+    tips: [
+      "Be att få höra historien. Spelet är bara dörröppnaren; de bästa stunderna kommer efter avslöjandet.",
+      "Här dömer ingen någon. ”Aldrig” är lika bra svar som ”Jag har”, och båda förtjänar ett skratt.",
+      "Börja med Tokiga stunder för att värma upp, och ta Kärlek och dejting när ni har slappnat av.",
+      "Distansförhållande? Skapa ett onlinebord och skicka länken, så ser ni avslöjandet exakt samtidigt.",
+    ],
+    faq: [
+      ["Hur spelar man Jag har aldrig som par?", "Varje runda visar en mening som börjar med ”Jag har aldrig”. Ni svarar båda i hemlighet Jag har eller Aldrig och gissar sedan vad den andra sa. Efter avslöjandet ser ni vad som matchade och vad som överraskade, och kan berätta historien bakom."],
+      ["Är det en dryckeslek?", "Nej. Här dricker ingen något: du får poäng för rätt gissningar, och korten är snälla, söta och roliga."],
+      ["Kan vi spela online om vi är på olika ställen?", "Ja. Välj Online, sedan Spela mot en vän, och skicka länken till din partner. Ni spelar var och en på sin telefon och svaren avslöjas samtidigt."],
+      ["Hur många kort finns det?", "Det finns 80 kort i fyra paket: Tokiga stunder, Kärlek och dejting, Resor och mat samt Förr i tiden. Ett spel använder 10 eller 16 av dem, och det är gratis utan konto eller nedladdning."],
+    ],
+  },
 };

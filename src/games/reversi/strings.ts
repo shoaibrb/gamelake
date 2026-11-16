@@ -390,4 +390,92 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
         `Spokojny ruch: im mniej pionków odwrócisz teraz, tym mniej ruchów później ma ${f}.`,
     },
   },
+  nl: {
+    help: "Tik op een stip om een steen te plaatsen. Sluit de witte stenen van Hops in tussen jouw zwarte stenen om ze om te draaien.",
+    black: "Zwart",
+    white: "Wit",
+    you: "Jij",
+    p1: "Speler 1",
+    p2: "Speler 2",
+    foe2p: "je tegenstander",
+    youPass: "Je kunt niet zetten, dus je past. Ik ben weer aan de beurt!",
+    hopPass: "Ik kan nergens heen… ik pas. Jij bent weer aan de beurt!",
+    playerPass: (n) => `Speler ${n} kan niet zetten en past.`,
+    noMoves: "Niemand kan zetten. Tijd om te tellen!",
+    onlineYouPass: (n) => `Je kunt niet zetten, dus je past. ${n} is weer aan de beurt.`,
+    onlineTheyPass: (n) => `${n} kan niet zetten en past. Jij bent weer aan de beurt!`,
+    quips: {
+      cornerMine: [
+        "Een hoek voor mij! Die kan niemand omdraaien.",
+        "Die hoek is voorgoed van mij!",
+      ],
+      cornerYours: ["Oh nee, je pakte een hoek!", "Hé, dat was mijn hoek!"],
+      bigFlip: ["Wow, zoveel stenen omgedraaid!", "Mijn arme stenen!"],
+    },
+    teach: {
+      corner: "Pak de hoek: stenen in een hoek kunnen nooit meer worden omgedraaid.",
+      blockCorner: (f) =>
+        `Zet hier: zo pak je de hoek af die ${f} anders als volgende kon nemen.`,
+      avoidX: (f) =>
+        `Vermijd het vakje naast een lege hoek (oranje ring): daarmee geef je ${f} de hoek. De groene ring is veiliger.`,
+      fewChoices: (f, n) =>
+        `Deze zet draait minder stenen om, maar laat ${f} maar ${n === 1 ? "één mogelijke zet" : `${n} mogelijke zetten`}. Minder keuze voor ${f} is goed.`,
+      foePass: (f) =>
+        `Zet hier en ${f} kan helemaal niet zetten, dus jij mag nog een keer.`,
+      edge: (f) =>
+        `Een veilig randvakje: stenen langs de rand kan ${f} moeilijk omdraaien.`,
+      endgame: (m) =>
+        m > 0
+          ? `Nog maar een paar vakjes over, dus ik heb tot het eind doorgeteld: met deze zet win je met ${m} stenen verschil.`
+          : m === 0
+            ? "Nog maar een paar vakjes over: met deze zet speel je gelijk."
+            : "Nog maar een paar vakjes over: met deze zet blijft de stand het dichtst bij elkaar.",
+      quiet: (f) =>
+        `Een rustige zet: nu minder stenen omdraaien geeft ${f} later minder zetten.`,
+    },
+  },
+  sv: {
+    help: "Tryck på en prick för att lägga en bricka. Fånga Hops vita brickor mellan dina svarta för att vända dem.",
+    black: "Svart",
+    white: "Vit",
+    you: "Du",
+    p1: "Spelare 1",
+    p2: "Spelare 2",
+    foe2p: "din motståndare",
+    youPass: "Du har inget drag, så du passar. Min tur igen!",
+    hopPass: "Jag kan inte flytta någonstans… Jag passar. Din tur igen!",
+    playerPass: (n) => `Spelare ${n} har inget drag och passar.`,
+    noMoves: "Ingen kan flytta. Dags att räkna!",
+    onlineYouPass: (n) => `Du har inget drag, så du passar. ${n} går igen.`,
+    onlineTheyPass: (n) => `${n} har inget drag och passar. Din tur igen!`,
+    quips: {
+      cornerMine: [
+        "Ett hörn till mig! Ingen kan vända det.",
+        "Det hörnet är mitt för alltid!",
+      ],
+      cornerYours: ["Åh nej, du tog ett hörn!", "Hallå, det var mitt hörn!"],
+      bigFlip: ["Oj, så många vändningar!", "Mina stackars brickor!"],
+    },
+    teach: {
+      corner: "Ta hörnet: brickor i hörnen kan aldrig vändas tillbaka.",
+      blockCorner: (f) =>
+        `Spela här: då tar du bort hörnet som ${f} kunde ta härnäst.`,
+      avoidX: (f) =>
+        `Undvik rutan bredvid ett tomt hörn (orange ring): den ger ${f} hörnet. Den gröna ringen är säkrare.`,
+      fewChoices: (f, n) =>
+        `Det här draget vänder färre brickor men ger ${f} bara ${n === 1 ? "ett svar" : `${n} svar`}. Färre val för ${f} är bra.`,
+      foePass: (f) =>
+        `Spela här så har ${f} inget drag alls, och du får gå igen.`,
+      edge: (f) =>
+        `En säker kantruta: brickor längs kanten är svåra för ${f} att vända.`,
+      endgame: (m) =>
+        m > 0
+          ? `Bara några rutor kvar, så jag räknade till slutet: det här draget vinner med ${m}.`
+          : m === 0
+            ? "Bara några rutor kvar: det här draget ger dig oavgjort."
+            : "Bara några rutor kvar: det här draget håller ställningen så jämn som möjligt.",
+      quiet: (f) =>
+        `Ett lugnt drag: om du vänder färre brickor nu får ${f} färre drag senare.`,
+    },
+  },
 };

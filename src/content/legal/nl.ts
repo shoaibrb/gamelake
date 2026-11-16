@@ -1,0 +1,184 @@
+import type { LegalSet } from "./types";
+
+const nl: LegalSet = {
+  updatedLabel: "Laatst bijgewerkt",
+  about: {
+    title: "Over GameLake",
+    description: "GameLake is een gratis website met browserspellen: klassieke puzzel-, woord- en bordspellen, opnieuw gebouwd voor je telefoon, in acht talen.",
+    sections: [
+      {
+        heading: "Gratis spellen die lekker spelen op je telefoon",
+        body: [
+          "GameLake is een kleine, onafhankelijke spellensite. Alle spellen hier zijn van onszelf: tot nu toe 24 klassiekers, van Patience, Spider Solitaire, FreeCell, Mahjong en Mijnenveger tot Sudoku, Kruiswoordpuzzel, Woord raden, Schaken, Dammen, Ludo, Domino, Legpuzzels en Nonogram, en er komen er nog meer aan. Bij logicaspellen vind je een knop Leer het me die de volgende zet laat zien en uitlegt waarom. Je speelt ze gewoon in je browser op telefoon, tablet of computer, zonder download en zonder account.",
+          "Elk spel is eerst voor touchscreens ontworpen, dus het speelt als een app op je telefoon, maar werkt net zo goed met muis en toetsenbord.",
+        ],
+      },
+      {
+        heading: "Maak kennis met Hops",
+        body: [
+          "Hops is de schildpad die aan het meer woont. Hij moedigt je aan, begint te zweten als je in de buurt van een kogelvis komt, speelt bordspellen tegen je en verkleedt zich voor de feestdagen.",
+        ],
+      },
+      {
+        heading: "Acht talen, meer dan alleen vertalingen",
+        body: [
+          "GameLake is beschikbaar in het Engels, Spaans, Portugees, Turks, Frans, Duits, Pools en Italiaans. Woordspellen gebruiken echte woordenlijsten en omschrijvingen die voor elke taal zijn geschreven, dus een Spaanse kruiswoordpuzzel is echt een Spaanse kruiswoordpuzzel.",
+        ],
+      },
+      {
+        heading: "Speel op jouw manier",
+        body: [
+          "Je kunt als gast spelen zonder iets in te vullen. Je voortgang wordt op je apparaat bewaard en je scores verschijnen onder een leuke bijnaam op de ranglijsten. Wil je je voortgang op meerdere apparaten houden, dan maak je een account aan met alleen een gebruikersnaam en wachtwoord.",
+        ],
+      },
+      {
+        heading: "Contact",
+        body: ["Ideeën, bugs of vragen? Mail naar hello@gamelake.com. We lezen alles."],
+      },
+      {
+        heading: "Bronvermelding",
+        body: ["De woordenlijsten van Woord raden zijn gebaseerd op woordfrequentiedata van wordfreq door Robyn Speer en medewerkers, onder de licentie CC BY-SA 4.0.",
+          "De partijanalyse bij Schaken gebruikt [Stockfish](https://stockfishchess.org), een gratis schaakengine die in je browser draait. Stockfish valt onder de GNU General Public License v3; de [licentie en bronlinks](https://gamelake.com/stockfish/README.txt) staan op onze site."],
+      },
+    ],
+  },
+  privacy: {
+    title: "Privacybeleid",
+    description: "Wat GameLake opslaat op je apparaat en onze servers, waarom, hoe lang we het bewaren, je keuzes en rechten, en hoe je alles verwijdert.",
+    updated: "2026-11-07",
+    sections: [
+      {
+        heading: "De korte versie",
+        body: [
+          "GameLake verzamelt zo min mogelijk. Je hoeft geen naam of e-mailadres op te geven om te spelen. We verkopen je gegevens niet, we gebruiken geen advertentie- of trackingcookies, en je kunt je account en scores op elk moment verwijderen.",
+        ],
+      },
+      {
+        heading: "Wie er achter GameLake zit",
+        body: ["GameLake (gamelake.com) wordt beheerd door [Escenders](https://escenders.com), die verantwoordelijk is voor de gegevens die hier worden beschreven. Contact: hello@gamelake.com."],
+      },
+      {
+        heading: "Wat er op je apparaat wordt opgeslagen",
+        body: [
+          "Om de spellen te laten werken, bewaren we een paar dingen in de lokale opslag van je browser: je voortgang en opgeslagen spellen, instellingen zoals geluid, je level, XP en de beloningen die je gebruikt, en, zodra je een spel hebt uitgespeeld, een willekeurige sessiesleutel die dit apparaat koppelt aan je gastspeler of account.",
+          "Dit blijft op je apparaat. Je kunt het op elk moment verwijderen door de gegevens van deze site in je browser te wissen.",
+        ],
+      },
+      {
+        heading: "Wat er op onze servers wordt opgeslagen",
+        body: [
+          "Spelersprofiel: een willekeurig speler-ID, je bijnaam (een willekeurige zoals “Ripple902” tot je die aanpast), je level, de beloningen die je gebruikt en je voortgang, zodat alles op een ander apparaat kan worden hersteld. We bewaren ook een bij benadering bepaald land (een code van twee letters van Cloudflare, nooit je IP-adres of woonplaats), dat ons team naast je profiel te zien krijgt.",
+          "Account (alleen als je er een aanmaakt): je gebruikersnaam en een veilig gehasht wachtwoord. We slaan je wachtwoord zelf nooit op en vragen niet om een e-mailadres.",
+          "Scores: het spel, de modus, je score, of je hebt gewonnen en wanneer je speelde, zodat ranglijsten en je geschiedenis werken. Je bijnaam, level, lijst en titel zijn openbaar zichtbaar op ranglijsten.",
+          "Anonieme gebruikscijfers: elke dag tellen we hoe vaak pagina’s worden geopend en spellen worden gestart en afgerond, per taal en type apparaat (telefoon, tablet of computer). Deze cijfers zijn niet gekoppeld aan jou, je apparaat of je IP-adres. Om bezoekers van paginaweergaven te kunnen onderscheiden, krijgt elk bezoek ook een dagelijkse bezoekerscode: een eenrichtingscode die is gemaakt van je IP-adres en browsertype, gemengd met een willekeurige sleutel die elke dag verandert en daarna wordt verwijderd. We slaan het IP-adres nooit op; de code is niet naar jou terug te herleiden, is elke dag anders en wordt na 35 dagen verwijderd.",
+          "Beveiligingsgegevens: om te voorkomen dat mensen wachtwoorden proberen te raden of de site overspoelen, leggen we kort het IP-adres vast dat is gebruikt bij pogingen om in te loggen, een account aan te maken of een gast aan te maken. Deze gegevens worden na 24 uur verwijderd.",
+        ],
+      },
+      {
+        heading: "Als je een spel instuurt",
+        body: [
+          "Als je een spel instuurt via de pagina Voor ontwikkelaars, slaan we je naam of studionaam op, je e-mailadres, de titel, beschrijving, categorie en talen van het spel, de links die je ons geeft, de taal van de pagina en het moment van insturen. We gebruiken dit alleen om het spel te beoordelen en je daarover te antwoorden, met je toestemming. We zetten je op geen enkele mailinglijst.",
+          "We bewaren inzendingen tot 12 maanden nadat we de beoordeling hebben afgerond, of langer bij spellen die we publiceren (zodat we je kunnen vermelden). Vraag het ons via hello@gamelake.com en we verwijderen je inzending eerder. Om spam tegen te gaan, wordt het IP-adres waarmee het formulier is verstuurd maximaal 24 uur bewaard in onze beveiligingsgegevens.",
+          "Ingesloten spellen: als een GameLake-spel op een andere website is ingesloten, tellen we hoe vaak het per dag en per website wordt geladen (alleen de domeinnaam van de site) en hoeveel verschillende mensen het die dag hebben bekeken, met dezelfde dagelijkse bezoekerscode. Ingesloten spellen maken geen spelersprofiel aan en versturen geen scores; voortgang blijft in de browser.",
+        ],
+      },
+      {
+        heading: "Waarom we het gebruiken",
+        body: [
+          "We gebruiken deze gegevens alleen om de spellen te laten werken, je voortgang op te slaan, ranglijsten te tonen, de site veilig te houden en te begrijpen welke spellen mensen leuk vinden. Onze rechtsgrond is het leveren van de dienst waar je om vraagt en ons gerechtvaardigd belang om die veilig te houden en te verbeteren.",
+        ],
+      },
+      {
+        heading: "Cookies",
+        body: [
+          "GameLake gebruikt geen cookies om te kunnen spelen. We plaatsen één beveiligingscookie voor beheerders van de site. Daarnaast gebruiken we Google Analytics (Google Ireland Limited en Google LLC), dat de cookies _ga en _ga_ gevolgd door een code plaatst. Die gaan tot 2 jaar mee en helpen ons zien welke pagina’s en spellen mensen gebruiken, met een geanonimiseerd IP-adres. Waar de wet je toestemming vereist (de EU/EER, het Verenigd Koninkrijk, Zwitserland, Türkiye en Brazilië) vragen we die één keer met een kleine melding, en er wordt niets van Google geladen tenzij je accepteert; “Weigeren” werkt net zo goed als “Accepteren”. Elders, ook in de Verenigde Staten, draait Google Analytics tenzij je je afmeldt. Overal kun je je keuze op elk moment wijzigen via “Cookie-instellingen” in de voettekst (weigeren verwijdert de cookies), en we houden rekening met het Global Privacy Control-signaal van je browser. Als we in de toekomst advertenties toevoegen, vragen we je toestemming waar de wet dat vereist en passen we eerst dit beleid aan.",
+        ],
+      },
+      {
+        heading: "Wie er nog meer gegevens verwerkt",
+        body: [
+          "De site wordt gehost door Cloudflare, dat de pagina’s levert en de database bewaart. Zoals elke webhost verwerkt Cloudflare je IP-adres om de site te leveren en tegen aanvallen te beschermen. Als je analytische cookies accepteert, ontvangt ook Google (Google Analytics) je paginaweergaven en een geanonimiseerd IP-adres, en treedt Google op als onze verwerker; gegevens kunnen buiten je land worden doorgegeven onder de standaardwaarborgen van Google. Verder delen we je gegevens met niemand anders.",
+        ],
+      },
+      {
+        heading: "Hoe lang we het bewaren",
+        body: [
+          "We bewaren je profiel, account en scores totdat je ze verwijdert. Gastspelers die lange tijd niet hebben gespeeld, kunnen worden verwijderd. Beveiligingsgegevens worden na 24 uur verwijderd.",
+        ],
+      },
+      {
+        heading: "Je keuzes en rechten",
+        body: [
+          "Je kunt op elk moment je bijnaam wijzigen, uitloggen, of je account en al je scores verwijderen op de pagina Mijn spellen. Afhankelijk van waar je woont heb je mogelijk ook het recht om je gegevens in te zien, te corrigeren, te exporteren of te laten verwijderen, of bezwaar te maken tegen het gebruik ervan; schrijf naar hello@gamelake.com en we helpen je verder. Je kunt ook een klacht indienen bij je nationale toezichthouder voor gegevensbescherming.",
+        ],
+      },
+      {
+        heading: "Kinderen",
+        body: [
+          "GameLake is een site voor een breed publiek en iedereen kan als gast spelen. We verzamelen niet bewust persoonsgegevens van kinderen onder de 13, behalve wat nodig is om de spellen te laten werken. Denk je dat een kind een account heeft aangemaakt? Neem contact met ons op en we verwijderen het.",
+        ],
+      },
+      {
+        heading: "Wijzigingen",
+        body: ["Als we veranderen hoe we met gegevens omgaan, passen we deze pagina en de datum bovenaan aan."],
+      },
+    ],
+  },
+  terms: {
+    title: "Gebruiksvoorwaarden",
+    description: "De simpele regels voor het gebruik van GameLake: accounts en bijnamen, eerlijk spelen, onze content, onze spellen insluiten, ingezonden spellen en wijzigingen.",
+    updated: "2026-11-01",
+    sections: [
+      {
+        heading: "GameLake gebruiken",
+        body: [
+          "GameLake is gratis te gebruiken voor persoonlijk vermaak. Door te spelen ga je akkoord met deze voorwaarden. Ben je het er niet mee eens, gebruik de site dan niet.",
+        ],
+      },
+      {
+        heading: "Accounts en bijnamen",
+        body: [
+          "Houd je wachtwoord geheim; je bent zelf verantwoordelijk voor wat er met je account gebeurt. Bijnamen zijn openbaar zichtbaar in de ranglijsten. Gebruik dus geen aanstootgevende namen, geen namen waarmee je je voor iemand anders uitgeeft en geen persoonlijke gegevens. We mogen elke bijnaam aanpassen en elk account verwijderen dat deze regels overtreedt.",
+        ],
+      },
+      {
+        heading: "Speel eerlijk",
+        body: [
+          "Vals spelen, bots of scripts gebruiken, valse scores insturen en proberen de site te laten crashen, te overbelasten of er onbevoegd toegang toe te krijgen is niet toegestaan. We mogen scores verwijderen en spelers schorsen die dat toch doen.",
+        ],
+      },
+      {
+        heading: "Onze content",
+        body: [
+          "De spellen, illustraties, personages (waaronder Hops), teksten en code op GameLake zijn van GameLake. Je mag gerust links en screenshots delen, maar kopieer of publiceer de spellen en illustraties niet opnieuw.",
+        ],
+      },
+      {
+        heading: "Onze spellen insluiten",
+        body: [
+          "Je mag de eigen spellen van GameLake gratis insluiten op je website, met de code van de knop Insluiten of de pagina Voor ontwikkelaars. Laat het kader, de GameLake-balk en de link met vermelding ongewijzigd: knip ze niet af, bedek ze niet, leg er niets overheen en verberg ze niet. Doe niet alsof de spellen van jou zijn en sluit ze niet in op sites met illegale, volwassen, haatdragende of gokgerelateerde content. Insluiten geeft je geen andere rechten op de spellen dan ze op deze manier tonen. We mogen insluiten uitschakelen voor sites die deze regels overtreden (het spel wordt dan vervangen door een link om het op GameLake te spelen) en we mogen spellen op elk moment wijzigen of offline halen.",
+        ],
+      },
+      {
+        heading: "Ingezonden spellen",
+        body: [
+          "Als je ons een spel instuurt, behoud je het auteursrecht. Je geeft GameLake een gratis, niet-exclusieve licentie, wereldwijd geldig, om het spel te hosten, aan te passen, te vertalen en te tonen met de GameLake-huisstijl, ook in insluitingen op andere sites. Ook bevestig je dat je de rechten hebt op alles wat erin zit. In ruil daarvoor vermelden we jou met je naam en een link op de pagina van het spel en in onze credits. We betalen niet voor ingezonden spellen en zijn niet verplicht een spel te publiceren. Geaccepteerde spellen beoordelen en bouwen we zelf opnieuw op; ingezonden code draait nooit ongecontroleerd op GameLake.",
+        ],
+      },
+      {
+        heading: "Geen garanties",
+        body: [
+          "We doen ons best om GameLake soepel draaiende te houden, maar de site wordt geleverd zoals hij is, zonder garanties. Voortgang die alleen op je apparaat is opgeslagen, kan verloren gaan als de gegevens van je browser worden gewist. Voor zover de wet het toestaat, is GameLake niet aansprakelijk voor schade die voortvloeit uit het gebruik van de site.",
+        ],
+      },
+      {
+        heading: "Wijzigingen",
+        body: [
+          "We kunnen de spellen en deze voorwaarden van tijd tot tijd bijwerken. De datum bovenaan geeft de laatste versie aan. Vragen? Mail naar hello@gamelake.com.",
+        ],
+      },
+    ],
+  },
+};
+
+export default nl;

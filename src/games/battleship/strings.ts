@@ -318,4 +318,76 @@ export const bsStrings: Record<Locale, BsStrings> = {
         `Celuj tam, gdzie jeszcze zmieści się moja największa łódź. Jej długość to ${n}, więc nie wciśnie się w małe luki między twoimi pudłami. Podświetlone pole ma wokół siebie najwięcej miejsca (przerywana ramka).`,
     },
   },
+  nl: {
+    help: "Verstop je vijf boten en schiet om de beurt op het meer van Hops. Tik op een vakje om te schieten. Na een treffer mag je nog een keer. Zink als eerste alle boten van Hops om te winnen.",
+    place: "Dit is je vloot. Husselen tot je tevreden bent, en dan maar beginnen!",
+    shuffle: "Boten husselen",
+    start: "Start de strijd",
+    yourLake: "Jouw meer",
+    hopLake: "Meer van Hops",
+    hit: "Raak! Schiet nog een keer!",
+    miss: "Plons, mis.",
+    sunk: "Eén boot gezonken! Schiet nog een keer!",
+    boatsLeft: "Boten over",
+    accuracy: "Nauwkeurigheid",
+    shots: "Schoten",
+    theirLake: (n) => `Meer van ${n}`,
+    lockIn: "Klaar!",
+    ready: "Klaar",
+    placeOnline: (n) => `Verstop je vloot voor ${n}! Husselen tot je tevreden bent en tik dan op Klaar.`,
+    waitPlace: (n) => `Vloot verstopt. Wachten tot ${n} de eigen vloot heeft verstopt…`,
+    youFirst: "Beide vloten liggen verstopt. Jij schiet eerst!",
+    theyHit: (n) => `${n} heeft een van je boten geraakt! ${n} mag nog een keer schieten.`,
+    theySunk: (n) => `Oei, ${n} heeft een van je boten gezonken!`,
+    teach: {
+      finish: () =>
+        "Je hebt een boot geraakt, maar hij drijft nog! Boten liggen recht, dus de rest ligt vlak naast de treffer: boven, onder, links of rechts. Probeer het oplichtende vakje; de gestippelde vakjes zijn de andere opties.",
+      line: () =>
+        "Twee treffers op een rij laten zien hoe de boot ligt. Blijf langs die lijn schieten, aan beide kanten. Aan het oplichtende uiteinde is meer ruimte voor een boot.",
+      lineEnd: () =>
+        "Dit uiteinde van de lijn is geblokkeerd, dus de rest van de boot moet aan de andere kant liggen. Schiet op het oplichtende vakje!",
+      gap: () =>
+        "Gezonken! Boten raken elkaar nooit, ook niet met de hoeken, dus de gestippelde vakjes eromheen zijn leeg water. Verspil daar geen schoten aan. Probeer het oplichtende vakje.",
+      checker: () =>
+        "Zoek in een dambordpatroon! Elke boot beslaat minstens 2 vakjes, dus hij ligt altijd op een van de gestippelde vakjes. Als je alleen daarop schiet, vind je elke boot met de helft van de schoten.",
+      biggest: (n) =>
+        `Richt daar waar mijn grootste boot nog past. Hij is ${n} vakjes lang en past niet in kleine gaten tussen je missers. Rond het oplichtende vakje is de meeste ruimte (gestippeld).`,
+    },
+  },
+  sv: {
+    help: "Göm dina fem båtar och skjut sedan på Hops sjö i tur och ordning. Tryck på en ruta för att skjuta. Vid träff får du skjuta igen. Sänk alla Hops båtar först för att vinna.",
+    place: "Här är din flotta. Blanda tills du är nöjd och kör igång!",
+    shuffle: "Blanda båtar",
+    start: "Starta striden",
+    yourLake: "Din sjö",
+    hopLake: "Hops sjö",
+    hit: "Träff! Skjut igen!",
+    miss: "Plums, bom.",
+    sunk: "Sänkt! Skjut igen!",
+    boatsLeft: "Båtar kvar",
+    accuracy: "Träffsäkerhet",
+    shots: "Skott",
+    theirLake: (n) => `Sjön för ${n}`,
+    lockIn: "Klar!",
+    ready: "Redo",
+    placeOnline: (n) => `Göm din flotta för ${n}! Blanda tills du är nöjd och tryck sedan på Redo.`,
+    waitPlace: (n) => `Flottan är gömd. Väntar på att ${n} ska gömma sin…`,
+    youFirst: "Båda flottorna är gömda. Du skjuter först!",
+    theyHit: (n) => `${n} träffade en av dina båtar! Nu skjuter ${n} igen.`,
+    theySunk: (n) => `Åh nej, ${n} sänkte en av dina båtar!`,
+    teach: {
+      finish: () =>
+        "Du träffade en båt, men den flyter fortfarande! Båtar ligger rakt, så resten av den finns alldeles intill träffen: uppåt, nedåt, åt vänster eller åt höger. Testa den lysande rutan. De streckade är de andra alternativen.",
+      line: () =>
+        "Två träffar på rad visar åt vilket håll båten ligger. Fortsätt skjuta längs linjen, i någon av ändarna. Den lysande änden har mer plats för en båt.",
+      lineEnd: () =>
+        "Den här änden av linjen är blockerad, så resten av båten måste finnas i andra änden. Skjut på den lysande rutan!",
+      gap: () =>
+        "Sänkt! Båtar rör aldrig vid varandra, inte ens i hörnen, så de streckade rutorna runt omkring är tomt vatten. Slösa inga skott där. Testa den lysande rutan.",
+      checker: () =>
+        "Jaga i schackrutemönster! Varje båt täcker minst 2 rutor, så den ligger alltid på någon av de streckade rutorna. Skjuter du bara på dem hittar du alla båtar med hälften så många skott.",
+      biggest: (n) =>
+        `Sikta där min största båt fortfarande får plats. Den är ${n} rutor lång och ryms inte i små luckor mellan dina missar. Den lysande rutan har mest utrymme runt sig (streckat).`,
+    },
+  },
 };

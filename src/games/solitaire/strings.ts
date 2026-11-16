@@ -416,4 +416,96 @@ export const solStrings: Record<Locale, SolStrings> = {
         "Talia jest pusta. Odwróć stos, żeby przejść przez karty jeszcze raz.",
     },
   },
+  nl: {
+    help: "Tik op een kaart om hem te laten gaan waar hij past, of sleep hem. Bouw de vier kleuren op van aas tot koning.",
+    draw1: "Trek 1",
+    draw3: "Trek 3",
+    moves: "Zetten",
+    undo: "Ongedaan maken",
+    autoFinish: "Afmaken",
+    solved: "Opgelost!",
+    solvedBody: "Alle kaarten staan op hun plek. Opnieuw delen?",
+    stuck: "Hier zit geen zet meer in. Maak zetten ongedaan of deel opnieuw.",
+    recycle: "Draai de stapel om",
+    stock: "Kaarten trekken",
+    hop: {
+      start: "Elk spel hier is te winnen. Daar gaan we!",
+      nice: ["Naar huis ermee!", "Mooi, weer één erbij!", "Goede zet!"],
+      flip: ["Oeh, een nieuwe kaart!", "Wat ligt daaronder…?"],
+      stuck: "Hmm, ik zie geen zet. Probeer Ongedaan maken?",
+      finish: "Alle kaarten liggen open. Laat mij het afmaken!",
+      lost: "Hmm, dit spel is vanaf hier niet meer te winnen. Maak een paar zetten ongedaan en probeer het anders.",
+      thinking: "Even denken…",
+    },
+    teach: {
+      homeLow: (c) =>
+        `Stuur ${c} naar huis. Azen en 2en kun je altijd veilig naar boven sturen!`,
+      home: (c) =>
+        `${c} kan naar huis, naar de stapel van de bijbehorende kleur. Elke kaart thuis brengt je dichter bij de winst.`,
+      homeFlip: (c) => `Stuur ${c} naar huis. Zo komt er ook een verborgen kaart open!`,
+      kingEmpty: (c) =>
+        `Alleen koningen mogen op een lege kolom, dus verplaats ${c} daarheen.`,
+      kingEmptyFlip: (c) =>
+        `Verplaats ${c} naar de lege kolom. Daar passen alleen koningen, en er komt een verborgen kaart open!`,
+      flip: (c, o) =>
+        `Leg ${c} op ${o}. Zo komt er een verborgen kaart open, en kaarten openleggen is het allerbelangrijkste!`,
+      empty: (c, o) =>
+        `Leg ${c} op ${o}. Zo maak je een kolom leeg, de perfecte plek voor een koning.`,
+      free: (c, o, f) =>
+        `Leg ${c} op ${o}, zodat ${f} eronder naar huis kan.`,
+      waste: (c, o) =>
+        `Leg ${c} van de stapel op ${o}. Door kaarten van de stapel te gebruiken kun je steeds nieuwe trekken.`,
+      build: (c, o) =>
+        `Leg ${c} op ${o}: één lager en de andere kleur.`,
+      draw: "Geen goede zet op tafel, dus trek van de stapel.",
+      recycle:
+        "De stapel is leeg. Draai de aflegstapel om om de kaarten opnieuw door te gaan.",
+    },
+  },
+  sv: {
+    help: "Tryck på ett kort så hamnar det där det passar, eller dra det. Bygg de fyra färgerna från ess till kung.",
+    draw1: "Dra 1",
+    draw3: "Dra 3",
+    moves: "Drag",
+    undo: "Ångra",
+    autoFinish: "Avsluta",
+    solved: "Klart!",
+    solvedBody: "Alla kort är hemma. Ge nytt?",
+    stuck: "Inga fler drag här. Ångra eller starta en ny giv.",
+    recycle: "Vänd högen",
+    stock: "Dra kort",
+    hop: {
+      start: "Alla givar här går att vinna. Kör!",
+      nice: ["Hem med det!", "Snyggt, ett till upp!", "Bra drag!"],
+      flip: ["Oj, ett nytt kort!", "Vad ligger där under…?"],
+      stuck: "Hmm, jag ser inget drag. Prova Ångra?",
+      finish: "Alla kort är öppna. Låt mig avsluta!",
+      lost: "Hmm, den här given går inte att vinna härifrån längre. Ångra några drag och prova ett annat sätt.",
+      thinking: "Låt mig tänka…",
+    },
+    teach: {
+      homeLow: (c) =>
+        `Skicka hem ${c}. Ess och tvåor är alltid säkra att skicka upp!`,
+      home: (c) =>
+        `${c} kan gå hem till sin färghög. Varje kort som kommer hem tar dig närmare vinst.`,
+      homeFlip: (c) => `Skicka hem ${c}. Då vänds också ett dolt kort upp!`,
+      kingEmpty: (c) =>
+        `Bara kungar får ligga i en tom kolumn, så flytta ${c} dit.`,
+      kingEmptyFlip: (c) =>
+        `Flytta ${c} till den tomma kolumnen. Bara kungar passar där, och ett dolt kort vänds upp!`,
+      flip: (c, o) =>
+        `Flytta ${c} till ${o}. Då vänds ett dolt kort upp, och det är det viktigaste av allt!`,
+      empty: (c, o) =>
+        `Flytta ${c} till ${o}. Då blir en kolumn tom, perfekt för en kung.`,
+      free: (c, o, f) =>
+        `Flytta ${c} till ${o} så att ${f} under kan gå hem.`,
+      waste: (c, o) =>
+        `Lägg kortet ${c} från leken på ${o}. När du använder korten från leken kan du fortsätta dra nya.`,
+      build: (c, o) =>
+        `Flytta ${c} till ${o}: ett steg lägre och motsatt färg.`,
+      draw: "Inget bra drag på bordet, så dra från leken.",
+      recycle:
+        "Leken är slut. Vänd högen för att gå igenom korten igen.",
+    },
+  },
 };

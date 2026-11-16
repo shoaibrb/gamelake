@@ -358,6 +358,94 @@ const it: BingoStrings = {
   winnersTitle: "Vincitori",
 };
 
+const nl: BingoStrings = {
+  play: "Speel",
+  caller: "Presentator",
+  styleTitle: "Spel",
+  style: { "75": { name: "75 ballen", eg: "5 × 5 kaart, Amerikaanse stijl" }, "90": { name: "90 ballen", eg: "Kaart met 3 rijen, Britse stijl" } },
+  cardsTitle: "Kaarten",
+  speedTitle: "Snelheid",
+  speed: { slow: "Langzaam", normal: "Normaal", fast: "Snel" },
+  autoDab: "Automatisch afvinken",
+  start: "Start bingo",
+  intro: "Hops roept de nummers. Vink ze af op je kaart en roep als eerste als je een prijs wint.",
+  prize: prize("Eén rij", "Twee rijen", "Volle kaart", "Rij", "Volle kaart"),
+  claim: (p) => `${p}!`,
+  notYet: "Nog niet! Kijk je kaart nog even na.",
+  youWon: (p) => `Gewonnen: ${p}!`,
+  theyWon: (w, p) => `${w} wint: ${p}`,
+  playingFor: (p) => `Je speelt voor: ${p}`,
+  ballsOut: (n, of) => `${n} van ${of} ballen`,
+  you: "Jij",
+  hopsFriend: (n) => ["Hops", "Shelly", "Pip"][n % 3],
+  hopsStart: "Ogen op de kaart! Daar komt de eerste bal.",
+  hopsCall: (c) => `${c}!`,
+  teach: (n) => `Je hebt er nog ${n} nodig voor de volgende prijs.`,
+  teachDab: "Tik op de oplichtende nummers: die zijn al geroepen.",
+  endWon: "Bingo! Je hebt de volle kaart",
+  endLost: "Goed gespeeld! Zin in nog een kaart?",
+  prizesWon: "Gewonnen prijzen",
+  balls: "Geroepen ballen",
+  playAgain: "Speel opnieuw",
+  newGame: "Nieuw spel",
+  next: "Volgende bal",
+  auto: "Automatisch",
+  pause: "Pauze",
+  voice: "Voorlezen",
+  printCards: (n) => `${n} kaarten printen`,
+  printTitle: "Bingokaarten van GameLake",
+  resetCaller: "Nieuw spel",
+  callerIntro: "Bingo thuis? Trek hier de ballen, toon het bord op een tv of laptop en print kaarten voor iedereen.",
+  onlineIntro: "Speel online bingo met maximaal 8 vrienden: de tafel roept de nummers en controleert elke winst.",
+  help: "Vink elk nummer af dat Hops roept als het op je kaart staat. Heb je de getoonde prijs compleet? Tik dan als eerste op de grote knop.",
+  cardN: (n) => `Kaart ${n}`,
+  winnersTitle: "Winnaars",
+};
+
+const sv: BingoStrings = {
+  play: "Spela",
+  caller: "Utropare",
+  styleTitle: "Spel",
+  style: { "75": { name: "75 bollar", eg: "5 × 5-bricka, amerikansk stil" }, "90": { name: "90 bollar", eg: "Bricka med 3 rader, brittisk stil" } },
+  cardsTitle: "Brickor",
+  speedTitle: "Tempo",
+  speed: { slow: "Långsamt", normal: "Normalt", fast: "Snabbt" },
+  autoDab: "Automarkera",
+  start: "Starta bingo",
+  intro: "Hops ropar upp numren. Markera dem på din bricka och ropa först när du vinner ett pris.",
+  prize: prize("En rad", "Två rader", "Full bricka", "Rad", "Hel bricka"),
+  claim: (p) => `${p}!`,
+  notYet: "Inte än! Kolla din bricka.",
+  youWon: (p) => `Du vann ${p}!`,
+  theyWon: (w, p) => `${w} vann ${p}`,
+  playingFor: (p) => `Spelar om: ${p}`,
+  ballsOut: (n, of) => `${n} av ${of} bollar`,
+  you: "Du",
+  hopsFriend: (n) => ["Hops", "Shelly", "Pip"][n % 3],
+  hopsStart: "Ögonen på brickan! Här kommer första bollen.",
+  hopsCall: (c) => `${c}!`,
+  teach: (n) => `Du behöver ${n} för nästa pris.`,
+  teachDab: "Markera de lysande numren: de har ropats upp.",
+  endWon: "Bingo! Du tog full bricka",
+  endLost: "Bra spelat! Redo för en ny bricka?",
+  prizesWon: "Vunna priser",
+  balls: "Uppropade bollar",
+  playAgain: "Spela igen",
+  newGame: "Nytt spel",
+  next: "Nästa boll",
+  auto: "Autoupprop",
+  pause: "Paus",
+  voice: "Läs upp",
+  printCards: (n) => `Skriv ut ${n} ${n === 1 ? "bricka" : "brickor"}`,
+  printTitle: "Bingobrickor från GameLake",
+  resetCaller: "Nytt spel",
+  callerIntro: "Ska ni spela bingo hemma? Dra bollarna här, visa tavlan på en TV eller dator och skriv ut brickor till alla.",
+  onlineIntro: "Spela bingo online med upp till 8 vänner: bordet ropar upp numren och kontrollerar varje vinst.",
+  help: "Markera varje nummer som Hops ropar upp om det finns på din bricka. När du har klarat priset som visas trycker du på den stora knappen före alla andra.",
+  cardN: (n) => `Bricka ${n}`,
+  winnersTitle: "Vinnare",
+};
+
 const pl: BingoStrings = {
   play: "Graj",
   caller: "Losowanie",
@@ -402,8 +490,8 @@ const pl: BingoStrings = {
   winnersTitle: "Zwycięzcy",
 };
 
-export const bingoStrings: Record<Locale, BingoStrings> = { en, es, pt, tr, fr, de, it, pl };
+export const bingoStrings: Record<Locale, BingoStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv };
 /** The style a page opens with in each language (US and Brazil play 75 balls; Europe 90). */
-export const defaultStyle: Record<Locale, Style> = { en: "75", pt: "75", es: "90", tr: "90", fr: "90", de: "90", it: "90", pl: "90" };
+export const defaultStyle: Record<Locale, Style> = { en: "75", pt: "75", es: "90", tr: "90", fr: "90", de: "90", it: "90", pl: "90", nl: "75", sv: "75" };
 /** Speech synthesis language per locale. */
-export const speechLang: Record<Locale, string> = { en: "en-US", es: "es-ES", pt: "pt-BR", tr: "tr-TR", fr: "fr-FR", de: "de-DE", it: "it-IT", pl: "pl-PL" };
+export const speechLang: Record<Locale, string> = { en: "en-US", es: "es-ES", pt: "pt-BR", tr: "tr-TR", fr: "fr-FR", de: "de-DE", it: "it-IT", pl: "pl-PL", nl: "nl-NL", sv: "sv-SE" };

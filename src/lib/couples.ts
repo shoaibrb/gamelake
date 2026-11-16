@@ -15,6 +15,8 @@ export const couplesSegment: Record<Locale, string> = {
   de: "spiele-fuer-paare",
   it: "giochi-per-coppie",
   pl: "gry-dla-par",
+  nl: "spelletjes-voor-koppels",
+  sv: "spel-for-par",
 };
 
 export const couplesPath = (l: Locale) => localePath(l, `${couplesSegment[l]}/`);
@@ -466,6 +468,76 @@ export const couplesWords: Record<Locale, CouplesWords> = {
       ["Jaka gra najlepiej sprawdzi się na pierwszą randkę?", "Zacznijcie od czegoś lekkiego, jak Cztery w rzędzie albo Kropki i kreski, a gdy się rozkręcicie, przejdźcie do Minigolfa lub Ping Ponga. Krótkie gry ułatwiają zmianę, kiedy tylko macie ochotę."],
     ],
   },
+  nl: {
+    h1: "Gratis online spelletjes voor koppels",
+    title: "Gratis online spelletjes voor koppels, speel samen",
+    description:
+      "Gratis online spelletjes voor koppels: Zou je liever, Hoe goed ken je mij?, 36 vragen en klassiekers voor twee, ook op afstand. Zonder account.",
+    intro:
+      "De beste online spelletjes voor koppels combineren praten en spelen: vraagspellen als **Zou je liever, Diepe vragen, Waarheid of durf en Nooit heb ik ooit** om dichter bij elkaar te komen, en klassiekers voor twee zoals **Vier op een rij, Minigolf en Pingpong** voor een gezellig potje. Op GameLake zijn ze allemaal gratis, werken ze in je browser op elke telefoon of computer en kun je online aan tafel, dus je speelt samen op dezelfde bank of vanuit verschillende landen.",
+    breadcrumb: "Kruimelpad",
+    nav: "Spelletjes voor koppels",
+    groups: {
+      talk: { title: "Vraagspellen voor koppels", text: "Zou je liever, hoe goed ken je mij, 36 vragen en meer. Lees, antwoord, raad elkaar en praat." },
+      quick: { title: "Snelle spelletjes voor twee", text: "Vijf tot tien minuten, makkelijk te leren. Fijn voor een pauze of tijdens het kletsen." },
+      evening: { title: "Spelletjes voor een lange avond", text: "Wat meer om over na te denken. Ga er lekker voor zitten en speel een paar rondes." },
+      active: { title: "Levendig en competitief", text: "Spellen in real time en met vaardigheid, voor als je wat energie wilt." },
+    },
+    online: "Online",
+    howTitle: "Zo speel je samen online",
+    how: [
+      "Open hieronder een spel en kies Online.",
+      "Maak een tafel en stuur je partner de link of de code van 6 tekens.",
+      "Je partner opent die op een telefoon of computer en doet meteen mee. Geen account nodig.",
+    ],
+    playNow: "Speel",
+    guidesH2: "Uitleg en ideeën",
+    faqH2: "Veelgestelde vragen",
+    moreH2: "Bekijk per categorie",
+    moreLead: "Elk spel heeft ook een eigen categoriepagina.",
+    faq: [
+      ["Wat zijn de beste online spelletjes voor koppels?", "Makkelijke spellen voor twee werken het best: Vier op een rij, Kamertje verhuren, Mancala, Minigolf, Pingpong en Backgammon. Je hebt ze zo door, dus je speelt in plaats van regels te lezen."],
+      ["Kunnen we op afstand spelen?", "Ja. Kies Online bij een spel, maak een tafel en stuur je partner de link of de code van 6 tekens. Je kunt spelen vanuit verschillende steden of landen, op een telefoon of computer."],
+      ["Hebben we allebei een account nodig?", "Nee. Jullie kunnen allebei als gast spelen. Een account bewaart alleen je scores en voortgang veilig op al je apparaten."],
+      ["Zijn deze spelletjes gratis?", "Ja. Elk spel op GameLake is gratis, zonder download en zonder account."],
+      ["Welk spel is het best voor een eerste date night?", "Begin met iets luchtigs, zoals Vier op een rij of Kamertje verhuren, en ga daarna door met Minigolf of Pingpong als jullie warm zijn. Met korte spelletjes wissel je makkelijk wanneer je wilt."],
+    ],
+  },
+  sv: {
+    h1: "Gratis onlinespel för par",
+    title: "Gratis onlinespel för par – spela tillsammans",
+    description:
+      "Gratis onlinespel för par: Vad väljer du?, Hur väl känner du mig?, 36 frågor och klassiska tvåspelarspel, även på distans. Ingen registrering.",
+    intro:
+      "De bästa onlinespelen för par blandar prat och spelande: frågespel som **Vad väljer du?, Djupa frågor, Sanning eller konsekvens och Jag har aldrig** för att komma varandra närmare, och klassiska tvåspelarspel som **Fyra i rad, Minigolf och Pingis** för en vänskaplig match. På GameLake är alla gratis, fungerar i webbläsaren på vilken mobil eller dator som helst och har onlinebord, så ni kan spela tillsammans i samma soffa eller från olika länder.",
+    breadcrumb: "Brödsmulor",
+    nav: "Spel för par",
+    groups: {
+      talk: { title: "Frågespel för par", text: "Vad väljer du?, Hur väl känner du mig?, 36 frågor och mer. Läs, svara, gissa vad den andra tänker och prata." },
+      quick: { title: "Snabba spel för två", text: "Fem till tio minuter och lätta att lära sig. Perfekt som paus eller medan ni pratar." },
+      evening: { title: "Spel för en lång kväll", text: "Lite mer att klura på. Sätt er till rätta och spela några rundor." },
+      active: { title: "Fartfyllt och tävlingsinriktat", text: "Realtidsspel och skicklighetsspel när ni vill ha lite energi." },
+    },
+    online: "Online",
+    howTitle: "Så spelar ni tillsammans online",
+    how: [
+      "Öppna ett spel nedan och välj Online.",
+      "Skapa ett bord och skicka länken eller koden på 6 tecken till din partner.",
+      "Din partner öppnar den på mobilen eller datorn och är med direkt. Inget konto behövs.",
+    ],
+    playNow: "Spela",
+    guidesH2: "Guider och idéer",
+    faqH2: "Vanliga frågor",
+    moreH2: "Bläddra bland kategorier",
+    moreLead: "Varje spel har också en egen kategorisida.",
+    faq: [
+      ["Vilka är de bästa onlinespelen för par?", "Enkla tvåspelarspel fungerar bäst: Fyra i rad, Prickar och streck, Kalaha, Minigolf, Pingis och Backgammon. De går att lära sig på en minut, så ni spelar i stället för att läsa regler."],
+      ["Kan vi spela på distans?", "Ja. Välj Online i valfritt spel, skapa ett bord och skicka länken eller koden på 6 tecken till din partner. Ni kan spela från olika städer eller länder, på mobil eller dator."],
+      ["Behöver vi båda ha ett konto?", "Nej. Ni kan båda spela som gäster. Ett konto behövs bara om du vill spara poäng och framsteg mellan olika enheter."],
+      ["Är spelen gratis?", "Ja. Alla spel på GameLake är gratis, utan nedladdning och utan registrering."],
+      ["Vilket spel passar bäst på en första dejtkväll?", "Börja med något lätt som Fyra i rad eller Prickar och streck, och gå sedan vidare till Minigolf eller Pingis när ni har kommit igång. Med korta spel är det enkelt att byta när ni vill."],
+    ],
+  },
 };
 
 export function couplesGames(ids: string[]): Game[] {
@@ -486,6 +558,8 @@ export const moodWords: Record<Locale, { cta: string; how: string; hops: string 
   de: { cta: "Zusammen spielen", how: "So funktioniert's", hops: "Schildkröte Hops im Amor-Look" },
   it: { cta: "Giocate insieme", how: "Come funziona", hops: "Hops la tartaruga in versione cupido" },
   pl: { cta: "Grajcie razem", how: "Jak to działa", hops: "Żółw Hops w stroju amora" },
+  nl: { cta: "Speel samen", how: "Zo werkt het", hops: "Hops de schildpad als cupido" },
+  sv: { cta: "Spela tillsammans", how: "Så funkar det", hops: "Sköldpaddan Hops som amor" },
 };
 
 /** The couples section promoted elsewhere on the site: header link, Games menu tile, home strip. */
@@ -498,6 +572,8 @@ export const couplesPromo: Record<Locale, { link: string; count: (n: number) => 
   de: { link: "Paare", count: (n) => `${n} Spiele zu zweit`, badge: "Neu · Zu zweit", sub: "Fragen, Mutproben und Klassiker für zwei. Auf einem Handy oder online.", cta: (n) => `Alle ${n} Spiele ansehen` },
   it: { link: "Per coppie", count: (n) => `${n} giochi per due`, badge: "Novità · Per due", sub: "Domande, sfide e classici per due. Sullo stesso telefono o online.", cta: (n) => `Vedi tutti i ${n} giochi` },
   pl: { link: "Dla par", count: (n) => `Gry dla dwojga: ${n}`, badge: "Nowość · Dla dwojga", sub: "Pytania, wyzwania i klasyki dla dwojga. Na jednym telefonie albo online.", cta: (n) => `Zobacz wszystkie gry (${n})` },
+  nl: { link: "Voor koppels", count: (n) => `${n} ${n === 1 ? "spelletje" : "spelletjes"} voor twee`, badge: "Nieuw · Voor twee", sub: "Vragen, opdrachten en klassiekers voor twee. Op één telefoon of online.", cta: (n) => `Bekijk alle ${n} spelletjes` },
+  sv: { link: "För par", count: (n) => `${n} spel för två`, badge: "Nytt · För två", sub: "Frågor, utmaningar och klassiska tvåspelarspel. På samma telefon eller online.", cta: (n) => `Se alla ${n} spel` },
 };
 /** The six question games shown in the home strip. */
 export const couplesShowcase = ["compatibility", "thisorthat", "wouldyourather", "truthordare", "deepquestions", "neverhaveiever"];

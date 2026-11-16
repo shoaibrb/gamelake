@@ -1,4 +1,4 @@
-export const locales = ["en", "es", "pt", "tr", "fr", "de", "pl", "it"] as const;
+export const locales = ["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 
@@ -14,6 +14,8 @@ export const localeNames: Record<Locale, string> = {
   de: "Deutsch",
   pl: "Polski",
   it: "Italiano",
+  nl: "Nederlands",
+  sv: "Svenska",
 };
 
 /** BCP-47 tags used for <html lang> and hreflang. */
@@ -26,6 +28,8 @@ export const hreflang: Record<Locale, string> = {
   de: "de",
   pl: "pl",
   it: "it",
+  nl: "nl",
+  sv: "sv",
 };
 
 export function isLocale(value: string): value is Locale {
@@ -395,7 +399,83 @@ const it: Dictionary = {
   metaDescription: "Gioca gratis su GameLake: solitario, sudoku, campo minato, scacchi, cruciverba e molto altro. Su telefono e computer, nel browser o offline.",
 };
 
-export const dictionaries: Record<Locale, Dictionary> = { en, es, pt, tr, fr, de, pl, it };
+const nl: Dictionary = {
+  tagline: "Kom spelen aan het meer.",
+  heroBody: "Gratis puzzels, kaart-, woord- en bordspellen. Speel in je browser, of download je favorieten om offline te spelen.",
+  searchPlaceholder: "Zoek spellen en uitleg",
+  searchLabel: "Zoek spellen en uitleg",
+  search: { games: "Spellen", guides: "Uitleg", noGames: "Geen spellen gevonden", daily: "Dagelijks" },
+  nav: { new: "Nieuw", daily: "Dagelijks", board: "Bordspellen", myGames: "Mijn spellen", together: "Samen spelen" },
+  getApp: "Download de app",
+  dailyBadge: "DAGELIJKSE PUZZEL",
+  dailyTitle: "Elke dag een nieuwe kruiswoordpuzzel. Duik erin.",
+  dailyBody: "Gratis dagelijkse kruiswoordpuzzel en sudoku. Deel je tijd zonder de antwoorden te verklappen.",
+  dailyCta: "Speel de puzzel van vandaag",
+  categories: "Categorieën",
+  trending: "Nu populair",
+  firstBatch: "Gemaakt door GameLake",
+  featured: "UITGELICHT",
+  seeAll: "Alles bekijken",
+  playNow: "Speel nu",
+  comingSoon: "Binnenkort",
+  original: "ORIGINEEL",
+  comingSoonBody: "Dit spel is in de maak. Het speelt straks soepel op telefoon en desktop, zonder download.",
+  howToPlay: "Zo speel je",
+  backToGames: "Terug naar spellen",
+  footer: { about: "Over ons", developers: "Voor ontwikkelaars", privacy: "Privacy", terms: "Voorwaarden", contact: "Contact", operated: "Beheerd door Escenders", cats: { board: "Bordspellen", cards: "Kaartspellen", puzzle: "Puzzels", word: "Woordspellen", arcade: "Arcade", couples: "Voor koppels" }, popular: "Populair" },
+  tabs: { home: "Home", browse: "Ontdek", daily: "Dagelijks", myGames: "Mijn spellen", leaderboard: "Ranglijst", me: "Ik", together: "Samen" },
+  install: {
+    title: "Zet GameLake op je beginscherm.",
+    body: "Opent als een app, zonder appstore.",
+    button: "Toevoegen",
+    iosTitle: "GameLake installeren",
+    iosSteps: ["Tik in Safari op de knop Deel", "Kies “Zet op beginscherm”", "Tik op Voeg toe. GameLake staat nu op je beginscherm"],
+    close: "Klaar",
+    installed: "Geïnstalleerd",
+  },
+  metaTitle: "GameLake: gratis online spelletjes, overal te spelen",
+  metaDescription: "Speel gratis spelletjes op GameLake: kruiswoordpuzzel, sudoku, mijnenveger, schaken en meer. Op telefoon of computer, in je browser of offline.",
+};
+
+const sv: Dictionary = {
+  tagline: "Kom och spela vid sjön.",
+  heroBody: "Gratis pussel, kortspel, ordspel och brädspel. Spela i webbläsaren, eller ladda ner dina favoriter och spela offline.",
+  searchPlaceholder: "Sök spel och guider",
+  searchLabel: "Sök spel och guider",
+  search: { games: "Spel", guides: "Guider", noGames: "Inga spel hittades", daily: "Dagligen" },
+  nav: { new: "Nytt", daily: "Dagligen", board: "Brädspel", myGames: "Mina spel", together: "Spela tillsammans" },
+  getApp: "Skaffa appen",
+  dailyBadge: "DAGENS PUSSEL",
+  dailyTitle: "Ett nytt korsord varje dag. Hoppa in.",
+  dailyBody: "Gratis dagligt korsord och sudoku. Dela din tid utan att avslöja svaren.",
+  dailyCta: "Spela dagens pussel",
+  categories: "Kategorier",
+  trending: "Populärt just nu",
+  firstBatch: "Gjort av GameLake",
+  featured: "UTVALT",
+  seeAll: "Visa alla",
+  playNow: "Spela nu",
+  comingSoon: "Kommer snart",
+  original: "ORIGINAL",
+  comingSoonBody: "Det här spelet är under utveckling. Det kommer att fungera smidigt på mobil och dator, utan nedladdning.",
+  howToPlay: "Så spelar du",
+  backToGames: "Tillbaka till spelen",
+  footer: { about: "Om oss", developers: "För utvecklare", privacy: "Integritet", terms: "Villkor", contact: "Kontakt", operated: "Drivs av Escenders", cats: { board: "Brädspel", cards: "Kortspel", puzzle: "Pusselspel", word: "Ordspel", arcade: "Arkadspel", couples: "Spel för par" }, popular: "Populärt" },
+  tabs: { home: "Hem", browse: "Utforska", daily: "Dagligen", myGames: "Mina spel", leaderboard: "Topplista", me: "Jag", together: "Tillsammans" },
+  install: {
+    title: "Lägg till GameLake på hemskärmen.",
+    body: "Öppnas som en app, ingen butik behövs.",
+    button: "Lägg till",
+    iosTitle: "Installera GameLake",
+    iosSteps: ["Tryck på Dela-knappen i Safari", "Välj ”Lägg till på hemskärmen”", "Tryck på Lägg till. Nu finns GameLake på din hemskärm"],
+    close: "Klart",
+    installed: "Installerad",
+  },
+  metaTitle: "GameLake: gratis onlinespel att spela var som helst",
+  metaDescription: "Spela gratis webbläsarspel på GameLake: korsord, sudoku, minröj, schack och mer. Spela på mobil eller dator, i webbläsaren eller offline.",
+};
+
+export const dictionaries: Record<Locale, Dictionary> = { en, es, pt, tr, fr, de, pl, it, nl, sv };
 
 export function getDictionary(locale: Locale): Dictionary {
   return dictionaries[locale];

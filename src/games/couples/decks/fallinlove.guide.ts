@@ -194,4 +194,52 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Ile to trwa?", "Na wszystkie 36 kart przygotujcie od 45 minut do godziny. Możecie też grać po jednym zestawie, na przykład w trzy wieczory."],
     ],
   },
+  nl: {
+    intro:
+      "Speel de 36 vragen om verliefd te worden gratis online met je partner, een date of een vriend. De vragen komen uit een onderzoek uit 1997 naar verbondenheid van psycholoog Arthur Aron en collega’s, en werden viraal na een essay in The New York Times uit 2015. Speel op één telefoon of samen online via een link. Je hoeft niets te downloaden en geen account aan te maken. De formuleringen zijn van onszelf, in dezelfde opbouw van licht naar diep. 36 kaarten in 3 sets van 12: luchtig en nieuwsgierig, dichterbij en dan diep.",
+    howTo: [
+      "Kies hoe je wilt spelen: één telefoon die je aan elkaar doorgeeft, of Online (kies Speel tegen een vriend en stuur de link). Druk daarna op Start.",
+      "Lees om de beurt een kaart hardop voor. Jullie geven allebei antwoord, zo uitgebreid of kort als goed voelt.",
+      "Ga op volgorde. De kaarten worden bewust niet geschud: Set I is luchtig, Set II brengt jullie dichter bij elkaar en Set III gaat de diepte in.",
+      "Op sommige kaarten staat een kleine opdracht voor jullie allebei, zoals vertellen wat je aan elkaar waardeert. Doe die voordat je verdergaat.",
+      "Optioneel extraatje aan het einde: ga tegenover elkaar zitten en kijk elkaar vier minuten zwijgend in de ogen. Lachen mag.",
+    ],
+    tips: [
+      "Luister meer dan dat je je antwoord voorbereidt. De kaarten werken omdat jullie elkaar je volle aandacht geven.",
+      "Sla over wat te veel voelt. Je mag een kaart overslaan of korter beantwoorden, en niemand houdt de score bij.",
+      "Leg de telefoon tussen twee kaarten even weg als een verhaal ruimte nodig heeft. De mooiste momenten komen vaak na het antwoord.",
+      "Werkt voor nieuwe stelletjes, langlopende relaties, eerste dates en goede vrienden. Bewaar Set III voor een moment waarop jullie allebei ontspannen zijn.",
+    ],
+    faq: [
+      ["Waar komen de 36 vragen vandaan?", "Ze komen uit een onderzoek uit 1997 van Arthur Aron en collega’s over hoe verbondenheid tussen mensen groeit. Onbekenden werden aan elkaar gekoppeld en beantwoordden ongeveer 45 minuten lang om de beurt steeds persoonlijkere vragen. De lijst werd beroemd na een essay in The New York Times uit 2015. De kaarten hier zijn in onze eigen woorden geschreven."],
+      ["Word je echt verliefd door de 36 vragen?", "Dat kunnen we niet beloven. In het onderzoek voelden stellen zich na die 45 minuten dichter bij elkaar dan stellen die wat kletsten, maar verbondenheid is niet hetzelfde als liefde. Zie het als een fijne manier om te praten over dingen waar je anders misschien niet aan toekomt."],
+      ["Moeten we die vier minuten oogcontact doen?", "Nee, het is een speels extraatje. Veel mensen vinden het intens, dus probeer het alleen als jullie het allebei willen. Twee minuten of een knuffel werkt net zo goed."],
+      ["Kunnen we de 36 vragen online als koppel spelen?", "Ja. Kies Online, dan Speel tegen een vriend, en stuur je partner de link. Jullie gebruiken elk je eigen telefoon en zien tegelijk dezelfde kaart. Of deel één telefoon en lees om de beurt voor."],
+      ["Hoe lang duurt het?", "Reken op zo’n 45 minuten tot een uur voor alle 36 kaarten. Je kunt ook één set per keer spelen, bijvoorbeeld één set per avond verspreid over drie avonden."],
+    ],
+  },
+  sv: {
+    intro:
+      "Spela 36 frågor för att bli kär gratis online med din partner, en dejt eller en vän. Frågorna kommer från en studie om närhet från 1997 av psykologen Arthur Aron och hans kollegor, och blev virala efter en essä i New York Times 2015. Spela på en telefon eller tillsammans online via en länk. Inget att ladda ner och inget konto. Formuleringarna är våra egna, i samma stegrande ordning. 36 kort i 3 delar med 12 kort var: lätta och nyfikna, närmare och sedan djupa.",
+    howTo: [
+      "Välj hur du vill spela: en telefon som ni skickar mellan er, eller Online (välj Spela mot en vän och skicka länken). Tryck sedan på Starta.",
+      "Läs upp varsitt kort högt i tur och ordning. Ni svarar båda två, lika kort eller utförligt som känns bra.",
+      "Ta korten i ordning. De är med flit inte blandade: Del I är lätt, Del II för er närmare varandra och Del III går på djupet.",
+      "På vissa kort finns en liten uppgift för er båda, till exempel att berätta vad ni gillar hos varandra. Gör den innan ni går vidare.",
+      "Valfritt extra på slutet: sitt mitt emot varandra och se varandra i ögonen i fyra minuter, utan att prata. Skratta om du behöver.",
+    ],
+    tips: [
+      "Lyssna mer än du planerar ditt svar. Korten funkar för att ni ger varandra full uppmärksamhet.",
+      "Hoppa över det som känns för mycket. Du kan hoppa över ett kort eller svara kortare, och ingen håller poäng.",
+      "Lägg ner telefonen en stund mellan korten om en berättelse behöver plats. Det bästa händer ofta efter svaret.",
+      "Passar nyförälskade, par som varit ihop länge, första dejter och nära vänner. Spara Del III till när ni båda är avslappnade.",
+    ],
+    faq: [
+      ["Var kommer de 36 frågorna ifrån?", "De kommer från en studie från 1997 av Arthur Aron och hans kollegor om hur närhet växer mellan människor. Främlingar parades ihop och turades om att svara på frågor som blev mer och mer personliga, i ungefär 45 minuter. Listan blev känd efter en essä i New York Times 2015. Korten här är skrivna med våra egna ord."],
+      ["Blir vi kära av de 36 frågorna?", "Det finns ingen garanti. I studien kände paren sig närmare varandra efter de 45 minuterna än par som småpratade, men närhet är inte samma sak som kärlek. Se det som ett trevligt sätt att prata om sådant som man kanske inte brukar komma åt."],
+      ["Måste vi göra de fyra minuterna med ögonkontakt?", "Nej, det är ett lekfullt extra. Många tycker att det känns intensivt, så testa bara om ni båda vill. Två minuter eller en kram funkar lika bra."],
+      ["Kan vi spela 36 frågor för att bli kär online som par?", "Ja. Välj Online, sedan Spela mot en vän, och skicka länken till din partner. Ni använder varsin telefon och ser samma kort samtidigt. Eller dela på en telefon och turas om att läsa."],
+      ["Hur lång tid tar det?", "Räkna med 45 minuter till en timme för alla 36 kort. Ni kan också spela en del i taget, till exempel en del per kväll under tre kvällar."],
+    ],
+  },
 };

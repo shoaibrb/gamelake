@@ -186,4 +186,50 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Ile jest pytań?", "Jest 100 kart w czterech taliach po 25: Zabawa i luz, Domowy wieczór, Na mieście i Czułe słówka. W jednej grze trafi się 10 lub 20 z nich, za każdym razem w innej kolejności."],
     ],
   },
+  nl: {
+    intro:
+      "Speel gratis online Vragen voor date night met je partner: lees een kaart hardop voor, beantwoord hem samen en laat het gesprek zijn gang gaan. Het werkt op één telefoon aan de keukentafel, of samen online met een link als jullie ver van elkaar zijn. Geen download of account nodig, op telefoon of computer. Sommige kaarten zijn kleine opdrachtjes van twee minuten, zoals elkaar een echt compliment geven. 100 kaarten in vier pakketten: Leuk & speels, Gezellig thuis, Erop uit en Lieve woordjes.",
+    howTo: [
+      "Kies een pakket (of Mix) en het aantal kaarten, 10 of 20, en druk op Start. Op één telefoon geef je hem heen en weer; online gebruikt ieder zijn eigen telefoon.",
+      "Een van jullie leest de kaart hardop voor. Jullie antwoorden allebei in je eigen woorden, en er is geen goed antwoord.",
+      "Sommige kaarten zijn minivoorbeelden van activiteiten, zoals in 60 seconden een weekend plannen. Zet een timer op je telefoon en probeer het.",
+      "Tik op Volgende kaart als jullie uitgepraat zijn. Er is geen score en geen winnaar, alleen het gesprek.",
+      "Kies aan het eind je favoriete kaart en maak er een plan van voor jullie volgende date.",
+    ],
+    tips: [
+      "Stel een vervolgvraag voordat je verdergaat: waarom, wanneer, hoe voelde dat?",
+      "Begin met Leuk & speels als je nieuw of zenuwachtig bent, en bewaar Lieve woordjes voor later op de avond.",
+      "Zet de telefoons op Niet storen, steek een kaarsje aan en maak er een echte date night van.",
+      "Sla een kaart over als je er geen zin in hebt. Een andere kaart is altijd één tik weg.",
+    ],
+    faq: [
+      ["Wat zijn goede vragen voor een date night?", "De beste vragen nodigen uit tot een verhaal, niet tot ja of nee: favoriete herinneringen, kleine geluksmomentjes, droomreizen, hoe je het liefst een luie zondag doorbrengt. Dit spel heeft er 100, van gek tot romantisch."],
+      ["Kunnen we Vragen voor date night online als koppel spelen?", "Ja. Kies Online en dan Speel tegen een vriend, en stuur je partner de link. Jullie gebruiken elk je eigen telefoon, dus het werkt ook voor latrelaties en voor dates via videobellen."],
+      ["Is het geschikt voor een eerste date of voor een lange relatie?", "Allebei. Niets gaat ervan uit hoe lang jullie samen zijn: kies de lichtere pakketten voor een nieuwe relatie of Lieve woordjes voor een lange."],
+      ["Hoeveel vragen zijn er?", "Er zijn 100 kaarten in vier pakketten van 25: Leuk & speels, Gezellig thuis, Erop uit en Lieve woordjes. Een spel gebruikt er 10 of 20, elke keer in een andere volgorde."],
+    ],
+  },
+  sv: {
+    intro:
+      "Spela Frågor till dejtkvällen gratis online med din partner: läs upp ett kort, svara tillsammans och låt samtalet vandra iväg. Det funkar på en telefon vid köksbordet, eller online med en länk när ni är på olika håll. Ingen nedladdning eller konto behövs, på telefon eller dator. Vissa kort är små tvåminutersaktiviteter, som att ge varandra en riktigt ärlig komplimang. 100 kort i fyra paket: Kul & busigt, Mysig hemmakväll, Ute på stan och Söta ord.",
+    howTo: [
+      "Välj ett paket (eller Mix) och antal kort, 10 eller 20, och tryck på Starta. På en telefon lämnar ni över den fram och tillbaka. Online använder ni var sin telefon.",
+      "En av er läser kortet högt. Ni svarar båda med egna ord, och det finns inget rätt svar.",
+      "Vissa kort är miniaktiviteter, som att planera en helg på 60 sekunder. Ställ en timer på telefonen och ge det ett försök.",
+      "Tryck på Nästa kort när ni har pratat klart. Det finns ingen poäng och ingen vinnare, bara samtalet.",
+      "Välj ert favoritkort på slutet och gör det till en plan för nästa dejt.",
+    ],
+    tips: [
+      "Ställ en följdfråga innan ni går vidare: varför, när, hur kändes det?",
+      "Börja med Kul & busigt om ni är nya eller nervösa, och spara Söta ord till senare på kvällen.",
+      "Sätt telefonerna på Stör ej, tänd ett ljus och gör det till en riktig dejtkväll.",
+      "Hoppa över kort som du inte vill svara på. Ett nytt kort är alltid ett tryck bort.",
+    ],
+    faq: [
+      ["Vilka är bra frågor att ställa på en dejtkväll?", "De bästa bjuder in till en berättelse, inte ett ja eller nej: favoritminnen, små glädjeämnen, drömresor, hur du helst tillbringar en lat söndag. Den här kortleken har 100 sådana, från fåniga till romantiska."],
+      ["Kan vi spela Frågor till dejtkvällen online som par?", "Ja. Välj Online, sedan Spela mot en vän, och skicka länken till din partner. Ni använder var sin telefon, så det funkar för distansförhållanden och dejter över videosamtal."],
+      ["Passar det för en första dejt eller för ett långt förhållande?", "Båda. Inget kort utgår från hur länge ni har varit tillsammans, och ni kan välja de lättsammare paketen för ett nytt förhållande eller Söta ord för ett långt."],
+      ["Hur många frågor finns det?", "Det finns 100 kort i fyra paket med 25 vardera: Kul & busigt, Mysig hemmakväll, Ute på stan och Söta ord. Ett spel använder 10 eller 20 av dem, i blandad ordning varje gång."],
+    ],
+  },
 };

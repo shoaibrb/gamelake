@@ -134,7 +134,7 @@ export const TABLE_GAMES = {
     kind: "turn",
     seats: { min: 2, max: 4 },
     turnS: 30,
-    options: { rules: { values: ["classic", "action", "maumau", "makao"], default: "classic", tag: true, byLang: { es: "action", pt: "action", tr: "action", fr: "action", it: "action", de: "maumau", pl: "makao" } } },
+    options: { rules: { values: ["classic", "action", "maumau", "makao"], default: "classic", tag: true, byLang: { es: "action", pt: "action", tr: "action", fr: "action", it: "action", de: "maumau", pl: "makao", nl: "action", sv: "classic" } } },
   },
   mancala: { kind: "turn", seats: { min: 2, max: 2 } },
   // 2–4 people; bots play the hands nobody sits at

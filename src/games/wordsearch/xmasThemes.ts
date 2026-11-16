@@ -54,4 +54,16 @@ export const xmasThemes: Record<Locale, Theme[]> = {
     { id: "treats", name: "Wigilijny stół", words: ["BARSZCZ", "PIEROGI", "KARP", "MAKOWIEC", "PIERNIK", "KUTIA", "USZKA", "KOMPOT", "ŚLEDŹ", "KAPUSTA", "GRZYBY", "SERNIK", "MANDARYNKA", "ORZECHY"] },
     { id: "workshop", name: "Pracownia Mikołaja", words: ["ZABAWKI", "ELFY", "LIST", "WSTĄŻKA", "PACZKA", "WOREK", "DACH", "LALKA", "MIŚ", "PIŁKA", "KOLEJKA", "BĄCZEK", "LATAWIEC", "PUZZLE"] },
   ],
+  nl: [
+    { id: "xmas", name: "Kerstmis", words: ["KERSTMAN", "SLEE", "RENDIER", "SLINGER", "KRANS", "LIEDJES", "KOUS", "SCHOORSTEEN", "ELF", "CADEAUS", "ENGEL", "STER", "KLOKJES", "MISTELTAK"] },
+    { id: "winter", name: "Winterwonderland", words: ["SNEEUW", "SNEEUWPOP", "IJSPEGEL", "VORST", "WANTEN", "SJAAL", "ROLSLEE", "STORM", "SCHAATSEN", "CACAO", "IGLO", "PINGUIN", "SNEEUWVLOK", "OPENHAARD"] },
+    { id: "treats", name: "Kersteten", words: ["KOEKJES", "ZUURSTOK", "PUDDING", "KALKOEN", "BANKET", "NOUGAT", "SPECULAAS", "KASTANJES", "VULLING", "CRANBERRY", "TAART", "TOFFEE", "STOLLEN", "PANETTONE"] },
+    { id: "workshop", name: "De werkplaats van de Kerstman", words: ["SPEELGOED", "ELVEN", "LIJST", "LIEF", "STOUT", "LINT", "STRIK", "INPAKKEN", "ZAK", "DAK", "NOORDPOOL", "RUDOLPH", "KNUFFEL", "POP"] },
+  ],
+  sv: [
+    { id: "xmas", name: "Jul", words: ["TOMTE", "SLADE", "RENAR", "GLITTER", "KRANS", "ADVENT", "STRUMPA", "SKORSTEN", "JULKLAPP", "ENGEL", "KLOCKOR", "MISTEL", "JULGRAN", "LUCIA"] },
+    { id: "winter", name: "Vinterland", words: ["PULKA", "HALKA", "VANTAR", "SKRIDSKOR", "KAKAO", "IGLOO", "PINGVIN", "ELDSTAD", "FROST", "SKIDOR", "TOFFLOR", "KYLA", "ISKALLT", "VINTER"] },
+    { id: "treats", name: "Julmat", words: ["PEPPARKAKA", "LUSSEKATT", "JULMUST", "KNACK", "MARZIPAN", "MANDEL", "SAFFRAN", "JANSSON", "SILL", "LAX", "TOFFEE", "KANEL", "RISALAMAND", "GODIS"] },
+    { id: "workshop", name: "Tomtens verkstad", words: ["LEKSAKER", "NISSAR", "LISTA", "PAKET", "BAND", "ROSETT", "KLAPP", "SACK", "TAK", "NORDPOLEN", "RUDOLF", "NALLE", "DOCKA", "PAPPER"] },
+  ],
 };

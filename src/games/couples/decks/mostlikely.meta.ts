@@ -11,7 +11,9 @@ export const mostlikely: DeckMeta = {
     "fr": "Qui est le plus susceptible de",
     "de": "Wer würde eher?",
     it: "Chi di noi è più probabile?",
-    pl: "Kto z nas bardziej?"
+    pl: "Kto z nas bardziej?",
+    nl: "Wie zou eerder…?",
+    sv: "Vem är mest trolig att…?"
   },
   "slug": {
     "en": "whos-more-likely-to-questions",
@@ -21,7 +23,9 @@ export const mostlikely: DeckMeta = {
     "fr": "qui-est-le-plus-susceptible-de-questions-couple",
     "de": "wer-wuerde-eher-fragen-fuer-paare",
     it: "chi-di-noi-e-piu-probabile",
-    pl: "kto-z-nas-bardziej"
+    pl: "kto-z-nas-bardziej",
+    nl: "wie-is-het-meest-waarschijnlijk",
+    sv: "vem-ar-mest-trolig"
   },
   "blurb": {
     "en": "Count to three and point: you or your partner? 100 playful 'who's more likely to' questions for couples.",
@@ -31,7 +35,9 @@ export const mostlikely: DeckMeta = {
     "fr": "Comptez jusqu'à trois et pointez : toi ou l'autre ? 100 questions drôles « qui est le plus susceptible de » pour couples.",
     "de": "Zählt bis drei und zeigt: du oder ich? 100 lustige „Wer würde eher“-Fragen für Paare.",
     it: "Conta fino a tre e indica: tu o il tuo partner? 100 domande divertenti «chi è più probabile» per coppie.",
-    pl: "Odliczcie do trzech i wskażcie palcem: ty czy druga połówka? 100 zabawnych pytań „kto z nas bardziej” dla par."
+    pl: "Odliczcie do trzech i wskażcie palcem: ty czy druga połówka? 100 zabawnych pytań „kto z nas bardziej” dla par.",
+    nl: "Tel tot drie en wijs aan: jij of je partner? 100 speelse ‘wie zou eerder…’-vragen voor koppels.",
+    sv: "Räkna till tre och peka: du eller din partner? 100 lekfulla ”vem är mest trolig att”-frågor för par."
   },
   "quickstart": {
     "en": [
@@ -73,6 +79,16 @@ export const mostlikely: DeckMeta = {
       "Przeczytajcie kartę i razem odliczcie do trzech.",
       "Oboje wskażcie, kogo typujecie: siebie czy drugą osobę.",
       "Zgadzacie się czy nie, opowiedzcie historię i pośmiejcie się."
+    ],
+    nl: [
+      "Lees de kaart voor en tel samen tot drie.",
+      "Wijs allebei aan wie het volgens jou is: jij of je partner.",
+      "Eens of niet, vertel het verhaal erachter en lach er samen om."
+    ],
+    sv: [
+      "Läs kortet och räkna sedan till tre tillsammans.",
+      "Peka båda på den ni tror det är: du eller din partner.",
+      "Håller ni med eller inte, berätta historien bakom och skratta."
     ]
   },
   "intro": {
@@ -83,7 +99,9 @@ export const mostlikely: DeckMeta = {
     "fr": "Chaque carte demande qui est le plus susceptible de faire quelque chose. Lisez-la à voix haute, comptez jusqu'à trois, puis pointez tous les deux la personne qui vous semble la bonne : vous-même ou l'autre. D'accord ou non, il y a toujours une histoire à raconter.",
     "de": "Jede Karte fragt, wer von euch eher etwas tun würde. Lest sie laut vor, zählt bis drei und zeigt gleichzeitig auf die Person, die ihr meint: auf euch selbst oder aufeinander. Ob ihr euch einig seid oder nicht, es gibt immer eine Geschichte dazu.",
     it: "Ogni carta chiede chi è più probabile che faccia qualcosa. Leggila ad alta voce, contate fino a tre, poi indicate entrambi chi pensate sia: te stesso o il tuo partner. Che siate d’accordo o no, c’è sempre una storia da raccontare.",
-    pl: "Każda karta pyta, kto z was bardziej skłonny jest coś zrobić. Przeczytajcie ją na głos, odliczcie do trzech i oboje wskażcie, kogo typujecie: siebie czy drugą osobę. Zgadzacie się czy nie, zawsze jest jakaś historia do opowiedzenia."
+    pl: "Każda karta pyta, kto z was bardziej skłonny jest coś zrobić. Przeczytajcie ją na głos, odliczcie do trzech i oboje wskażcie, kogo typujecie: siebie czy drugą osobę. Zgadzacie się czy nie, zawsze jest jakaś historia do opowiedzenia.",
+    nl: "Elke kaart vraagt wie van jullie eerder iets zou doen. Lees de kaart hardop voor, tel tot drie en wijs allebei aan wie het volgens jou is: jezelf of je partner. Eens of niet, er is altijd een verhaal te vertellen.",
+    sv: "Varje kort frågar vem som är mest trolig att göra något. Läs högt, räkna till tre och peka sedan båda på den ni tror det är: dig själv eller din partner. Håller ni med eller inte finns det alltid en historia att berätta."
   },
   "hint": {
     "en": "Read it out loud, count to three and both point: you or your partner.",
@@ -93,7 +111,9 @@ export const mostlikely: DeckMeta = {
     "fr": "Lisez-la à voix haute, comptez jusqu'à trois et pointez : vous ou l'autre.",
     "de": "Lies sie laut vor, zählt bis drei und zeigt auf euch selbst oder aufeinander.",
     it: "Leggila ad alta voce, contate fino a tre e indicate insieme: tu o il tuo partner.",
-    pl: "Przeczytajcie na głos, odliczcie do trzech i wskażcie: ty czy druga osoba."
+    pl: "Przeczytajcie na głos, odliczcie do trzech i wskażcie: ty czy druga osoba.",
+    nl: "Lees de kaart hardop voor, tel tot drie en wijs allebei aan: jij of je partner.",
+    sv: "Läs högt, räkna till tre och peka båda två: du eller din partner."
   },
   "packs": [
     {
@@ -106,7 +126,9 @@ export const mostlikely: DeckMeta = {
         "fr": "Au quotidien",
         "de": "Alltag",
         it: "Vita di tutti i giorni",
-        pl: "Codzienność"
+        pl: "Codzienność",
+        nl: "Dagelijks leven",
+        sv: "Vardagsliv"
       },
       "eg": {
         "en": "Keys, being late, cooking",
@@ -116,7 +138,9 @@ export const mostlikely: DeckMeta = {
         "fr": "Clés, retards, cuisine",
         "de": "Schlüssel, Verspätung, Kochen",
         it: "Chiavi, ritardi, cucina",
-        pl: "Klucze, spóźnienia, gotowanie"
+        pl: "Klucze, spóźnienia, gotowanie",
+        nl: "Sleutels, te laat komen, koken",
+        sv: "Nycklar, att komma sent, matlagning"
       }
     },
     {
@@ -129,7 +153,9 @@ export const mostlikely: DeckMeta = {
         "fr": "Pour rire",
         "de": "Nur zum Spaß",
         it: "Solo per ridere",
-        pl: "Dla zabawy"
+        pl: "Dla zabawy",
+        nl: "Gewoon voor de lol",
+        sv: "Bara på skoj"
       },
       "eg": {
         "en": "Dancing, karaoke, pranks",
@@ -139,7 +165,9 @@ export const mostlikely: DeckMeta = {
         "fr": "Danse, karaoké, blagues",
         "de": "Tanzen, Karaoke, Streiche",
         it: "Balli, karaoke, scherzi",
-        pl: "Taniec, karaoke, psikusy"
+        pl: "Taniec, karaoke, psikusy",
+        nl: "Dansen, karaoke, grappen",
+        sv: "Dans, karaoke, bus"
       }
     },
     {
@@ -152,7 +180,9 @@ export const mostlikely: DeckMeta = {
         "fr": "Amour et tendresse",
         "de": "Liebe und Romantik",
         it: "Amore e romanticismo",
-        pl: "Miłość i romantyzm"
+        pl: "Miłość i romantyzm",
+        nl: "Liefde en romantiek",
+        sv: "Kärlek och romantik"
       },
       "eg": {
         "en": "Sweet gestures, surprises",
@@ -162,7 +192,9 @@ export const mostlikely: DeckMeta = {
         "fr": "Gestes doux, surprises",
         "de": "Gesten, Überraschungen",
         it: "Gesti dolci, sorprese",
-        pl: "Czułe gesty, niespodzianki"
+        pl: "Czułe gesty, niespodzianki",
+        nl: "Lieve gebaren, verrassingen",
+        sv: "Fina gester, överraskningar"
       }
     },
     {
@@ -175,7 +207,9 @@ export const mostlikely: DeckMeta = {
         "fr": "Grande vie",
         "de": "Große Pläne",
         it: "Grandi scelte di vita",
-        pl: "Wielkie plany"
+        pl: "Wielkie plany",
+        nl: "Grote levensplannen",
+        sv: "Stora livet"
       },
       "eg": {
         "en": "Adventure, money, dreams",
@@ -185,7 +219,9 @@ export const mostlikely: DeckMeta = {
         "fr": "Aventure, argent, rêves",
         "de": "Abenteuer, Geld, Träume",
         it: "Avventura, soldi, sogni",
-        pl: "Przygoda, pieniądze, marzenia"
+        pl: "Przygoda, pieniądze, marzenia",
+        nl: "Avontuur, geld, dromen",
+        sv: "Äventyr, pengar, drömmar"
       }
     }
   ],

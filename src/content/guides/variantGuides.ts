@@ -3444,4 +3444,836 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
       ],
     },
   },
+
+
+  nl: {
+    "xmasquiz-newyear": {
+      intro:
+        "Een gratis oudejaarsquiz voor tijdens het feest: 40 vragen over hoe de wereld het nieuwe jaar inluidt (12 druiven in Spanje, 108 klokslagen in Japan, kapotgegooide borden in Denemarken), waar onze kalender vandaan komt, geluksgerechten en de scheikunde van vuurwerk. Zet hem op de tv en speel in teams, geef één telefoon door of stuur een link, dan antwoorden tot 8 vrienden op hun eigen telefoon. Een klokje op de startkaart telt af naar jouw eigen middernacht.",
+      howTo: [
+        "Tik een van de vier antwoorden aan voordat de tijdbalk leeg is: goede antwoorden leveren 100 punten op, plus tot 100 extra voor snelheid.",
+        "Na elke vraag zie je het goede antwoord met een leuk weetje over de traditie.",
+        "Speel alleen, geef één telefoon door in Feestmodus, of kies Online: dan antwoorden tot 8 mensen tegelijk op hun eigen telefoon.",
+      ],
+      tips: [
+        "Zet de quiz op het grootste scherm en speel in teams: één persoon tikt het antwoord aan waar het team het over eens is.",
+        "Begin zo'n half uur voor middernacht: een ronde van 20 vragen is precies op tijd klaar voor de aftelling.",
+        "Online krijgt iedereen tegelijk dezelfde vraag en de eerste goede antwoorden scoren een bonus.",
+      ],
+      faq: [
+        ["Is de oudejaarsquiz gratis?", "Ja. Je speelt gratis in je browser op telefoon, tablet, computer of tv, zonder download en zonder account."],
+        ["Kunnen we meespelen met vrienden die niet op het feest zijn?", "Ja. Kies Online en stuur de link: tot 8 mensen beantwoorden tegelijk dezelfde vragen, ieder in de eigen taal."],
+        ["Waar kan ik de vragen en antwoorden lezen?", "In onze uitleg met nieuwjaarsvragen staan alle 40 vragen met antwoorden, klaar om voor te lezen."],
+      ],
+    },
+    "bingo-newyear": {
+      intro:
+        "Bingo voor oudejaarsavond, gratis: speel online met vrienden die er niet bij kunnen zijn, of speel het partyspel thuis met de omroeper op de tv en bingokaarten om af te drukken. Gouden ballen en middernachtblauwe kaarten, 75 of 90 ballen en tot 8 spelers online.",
+      howTo: [
+        "Speel tegen Hops en vrienden op één apparaat, of kies Online en stuur de link (tot 8 spelers).",
+        "Streep de nummers af zodra ze worden genoemd; op Makkelijk doet het spel dat voor je.",
+        "Roep Bingo als je een rij vol hebt (of bij 90 ballen een volle kaart). Gebruik voor het feest de Omroeper op de tv en druk 6 kaarten af.",
+      ],
+      tips: [
+        "Zet voor een feest de Omroeper op het grootste scherm en laat de stem de nummers voorlezen.",
+        "Kleine prijsjes voor een rij, twee rijen en een volle kaart houden iedereen tot het einde bij het spel.",
+        "Speel om kwart voor twaalf een snelle ronde, zodat de winnaar vlak voor middernacht wordt gekroond.",
+      ],
+      faq: [
+        ["Is oudejaarsbingo gratis?", "Ja. Je speelt gratis in je browser, zonder geld, zonder aanmelden en zonder download."],
+        ["Kan ik bingokaarten voor oud en nieuw afdrukken?", "Ja. Open de Omroeper en kies Afdrukken voor 6 bingokaarten die klaar zijn voor het feest."],
+      ],
+    },
+    "wordsearch-newyear": {
+      intro:
+        "Woordzoekers voor oud en nieuw, gratis in je browser: zoek de aftelling, de confetti, het vuurwerk en de feestdis. Vier woordenlijsten (oudejaarsavond, vuurwerk, nieuwe start en feestelijk eten), rasters in Makkelijk, Gemiddeld en Moeilijk en bij elk spel een nieuwe puzzel.",
+      howTo: [
+        "Kies Makkelijk, Gemiddeld of Moeilijk: grotere rasters verbergen meer woorden in meer richtingen.",
+        "Sleep over de letters van een woord uit de lijst (of tik op de eerste en laatste letter).",
+        "Vind alle woorden om de puzzel af te maken; Hint laat zien waar een woord begint.",
+      ],
+      tips: [
+        "Zoek eerst naar de zeldzame letters: een Z, een X of een dubbele letter valt meteen op.",
+        "Lange woorden zoals AFTELLEN zie je makkelijker dan korte.",
+        "Op Moeilijk lopen woorden ook achterstevoren en diagonaal: kijk dus in alle richtingen.",
+      ],
+      faq: [
+        ["Is de woordzoeker voor oud en nieuw gratis?", "Ja. Je speelt gratis in je browser op telefoon, tablet of computer, zonder download en zonder printen."],
+        ["Is hij geschikt voor kinderen?", "Ja. Makkelijk heeft een klein raster met woorden die alleen horizontaal en verticaal lopen."],
+      ],
+    },
+    "crossword-christmas": {
+      intro:
+        "Gratis kerstpuzzels met omschrijvingen over de kerstman, rendieren, kerstliedjes, maretak en het kerstdiner. Elke ronde bouwt een nieuw raster uit meer dan 40 kerstwoorden, dus je kunt steeds opnieuw spelen. Kies Makkelijk, Gemiddeld of Moeilijk, tik op een vakje en typ; je hoeft niets te downloaden.",
+      howTo: [
+        "Kies Makkelijk (5 woorden), Gemiddeld (8) of Moeilijk (12).",
+        "Tik op een vakje om een woord te kiezen en lees de omschrijving; tik nog eens om te wisselen tussen horizontaal en verticaal.",
+        "Typ het antwoord. Vul elk woord in om de kruiswoordpuzzel op te lossen; Hint toont één letter als je vastzit.",
+      ],
+      tips: [
+        "Begin met de korte woorden: antwoorden van drie of vier letters zoals ELF of STER geven je letters voor de lange woorden.",
+        "Omschrijvingen met een open plek (Stille ___) zijn meestal het snelst op te lossen.",
+        "Leer het me wijst naar de omschrijving die je nu het makkelijkst kunt kraken.",
+      ],
+      faq: [
+        ["Is de kerstkruiswoordpuzzel gratis?", "Ja. Je speelt gratis in je browser, zonder aanmelden en zonder download, op telefoon en computer."],
+        ["Is hij geschikt voor kinderen?", "Ja. Makkelijk heeft vijf korte woorden en de omschrijvingen zijn kindvriendelijk, dus kinderen en volwassenen kunnen samen spelen."],
+        ["Krijg ik elke keer een nieuwe kruiswoordpuzzel?", "Ja. Elke ronde kiest woorden uit de kerstlijst en bouwt een nieuw raster."],
+      ],
+    },
+    "jigsaw-christmas": {
+      intro:
+        "Gratis kerstlegpuzzels van acht klassieke schilderijen: Jagers in de sneeuw van Bruegel, een Weense kerstmarkt, Kerstavond van Carl Larsson, schaatsers in Central Park, Stille nacht en meer. Kies een schilderij, kies Makkelijk, Gemiddeld of Moeilijk en sleep de stukjes op hun plek. De titel en de schilder staan onder de puzzel en je hoeft niets te downloaden.",
+      howTo: [
+        "Tik op Afbeelding om een schilderij te kiezen en daarna een formaat: Makkelijk (12 stukjes), Gemiddeld (35) of Moeilijk (63).",
+        "Sleep stukjes van de bak naar het bord; een stukje op de juiste plek klikt vast.",
+        "Maak de afbeelding af om te winnen. Beginnen met de randen is de klassieke aanpak.",
+      ],
+      tips: [
+        "Zoek eerst de randstukjes bij elkaar en bouw de lijst.",
+        "Groepeer stukjes op kleur: lucht, sneeuw, jassen, de kerstboom.",
+        "Op Makkelijk en Gemiddeld zie je een vaag spoor van de afbeelding waar de stukjes horen.",
+      ],
+      faq: [
+        ["Mag ik deze kerstschilderijen gratis gebruiken?", "Ja. Ze zijn allemaal publiek domein: de schilders zijn al lang geleden overleden en de afbeeldingen komen uit open collecties van musea en Wikimedia Commons."],
+        ["Welke kerstschilderijen zijn er?", "Stille nacht (Viggo Johansen), Jagers in de sneeuw (Pieter Bruegel), Kerstmarkt Am Hof (Carl Wenzel Zajicek), Central Park in de winter (Currier & Ives), Kerstavond (Carl Larsson), de schaatsers van Avercamp, de Straatsburgse kerstmarkt van Schweitzer en de Noorse kerst van Tidemand."],
+        ["Kan ik het tegen een vriend opnemen?", "Ja. Kies Online en stuur de link: jullie bouwen allebei tegelijk dezelfde puzzel."],
+      ],
+    },
+    "solitaire-christmas": {
+      intro:
+        "Kerst Patience is klassieke Klondike patience in kerstsfeer: een dennengroen speeltafel met sneeuw in de hoeken en kaartruggen die eruitzien als cadeautjes. Bouw de vier eindstapels op van Aas tot Heer, gratis en zonder download. Bij Makkelijk draai je één kaart per keer om, bij Gemiddeld en Moeilijk drie.",
+      howTo: [
+        "Verplaats kaarten op de kolommen in wisselende kleuren, van Heer af terug naar Aas.",
+        "Tik op de voorraadstapel om kaarten om te draaien. Zet azen op de eindstapels en bouw elke soort op tot Heer.",
+        "Krijg alle kaarten op de eindstapels om te winnen. Ongedaan maken kan altijd.",
+      ],
+      tips: [
+        "Draai eerst de gesloten kaarten om: daar zitten de kaarten die je nodig hebt.",
+        "Vul een lege kolom alleen met een Heer die je kunt gebruiken.",
+        "Zit je vast? Leer het me laat een goede volgende zet zien.",
+      ],
+      faq: [
+        ["Is Kerst Patience hetzelfde als gewone patience?", "Ja, de regels zijn die van klassieke Klondike. Alleen de tafel en de kaartruggen hebben een kerstthema."],
+        ["Is het gratis?", "Ja, gratis in je browser op telefoon, tablet en computer, zonder account."],
+        ["Is er ook een kerstspel voor het hele gezin?", "Probeer Kerst Bingo of de Kerstquiz: iedereen speelt tegelijk, op één telefoon of online."],
+      ],
+    },
+    "mahjong-christmas": {
+      intro:
+        "Kerst Mahjong is Mahjong Solitaire waarbij de stenen als kerstboom zijn gestapeld, met een gouden ster bovenop en rode steenranden op een dieprood kleed. Vind paren van vrije stenen tot de boom kaal is. Elke deal is op te lossen, het is gratis en je hoeft niets te downloaden.",
+      howTo: [
+        "Tik op twee gelijke stenen die vrij zijn: niets erbovenop en links of rechts een open kant.",
+        "Elke twee bloemen passen bij elkaar, en elke twee seizoenen ook.",
+        "Haal de hele boom leeg om te winnen. Geen zetten meer? Met Husselen worden de overgebleven stenen door elkaar gehusseld.",
+      ],
+      tips: [
+        "Werk van boven naar beneden: de bovenste lagen maken de meeste stenen vrij.",
+        "Zijn er drie dezelfde vrij? Neem het paar waardoor weer een steen vrijkomt.",
+        "Makkelijk dimt stenen die je nog niet kunt nemen. Leer het me laat een goed paar zien.",
+      ],
+      faq: [
+        ["Is Kerst Mahjong hetzelfde als gewone Mahjong Solitaire?", "Ja, de regels zijn hetzelfde. De stenen zijn in drie formaten als kerstboom gestapeld, op een kersttafel."],
+        ["Is elk bord op te lossen?", "Ja. Elke deal wordt achterwaarts opgebouwd vanaf een leeg bord, dus je kunt hem altijd leegspelen."],
+        ["Is het gratis?", "Ja, gratis in je browser op telefoon, tablet en computer, zonder account."],
+      ],
+    },
+    "hopsketch-christmas": {
+      intro:
+        "Een gratis kerst-tekenspel: één speler tekent een kerstwoord (een rendier, een sneeuwbol, de Kerstman die in de schoorsteen vastzit) en alle anderen racen om het te raden. Kerstcharades met een pen in plaats van acteren. Speel online, ieder op je eigen telefoon, of geef één telefoon door aan tafel. Met 2 tot 8 spelers.",
+      howTo: [
+        "Kies Op één telefoon en geef de telefoon door, of kies Online en stuur de link naar je familie (de kerstwoorden zijn al gekozen).",
+        "De tekenaar kiest uit drie kerstwoorden: makkelijk, gemiddeld of moeilijk, voor meer punten.",
+        "Iedereen typt gokjes in. Letters die op de goede plek staan, vullen je lege vakjes. Wie het woord als eerste typt, wint de beurt, en de tekenaar krijgt de helft van de punten.",
+      ],
+      tips: [
+        "Teken eerst de vorm en pas daarna de details: een driehoek en een ster zeggen al kerstboom.",
+        "Teken bij lange uitdrukkingen de delen op volgorde en laat de gokkers de zin zelf opbouwen.",
+        "Gokkers: probeer eerst het meest voor de hand liggende kerstwoord en denk dan aan andere namen die erbij kunnen horen.",
+      ],
+      faq: [
+        ["Hoe speel je een kerst-tekenspel?", "Eén speler tekent een kerstwoord zonder letters of cijfers, de anderen raden. Hier kiest het spel de woorden, houdt het de tijd per tekening bij en telt het de score, online of op één telefoon."],
+        ["Is het zoals kerstcharades?", "Ja, maar je tekent in plaats van te acteren. Het werkt goed voor gezinnen, videobellen en feestjes waar niet iedereen wil opstaan."],
+        ["Kan familie die ver weg woont meedoen?", "Ja. Kies Online, stuur de link en met maximaal 8 mensen teken en raad je vanaf je eigen telefoon of computer."],
+      ],
+    },
+    "scramble-christmas": {
+      intro:
+        "Een gratis kerst-anagram om online te spelen: los kerstwoorden als SLEE, SLINGERS, SNEEUWMAN en KERSTBOOM op, steeds één door elkaar gehusseld woord tegelijk. Vier kerstwoordenlijsten (kerst, winterwonderland, kerstetentjes en de werkplaats van de Kerstman), drie levels van Makkelijk tot Moeilijk en bij elk spel nieuwe woorden, dus je hoeft niets uit te printen.",
+      howTo: [
+        "Kies Makkelijk, Gemiddeld of Moeilijk. Elke ronde heeft 6 tot 8 kerstwoorden binnen één thema, en dat thema is je aanwijzing.",
+        "Tik de letters in de goede volgorde om het woord te spellen. Tik op een geplaatste letter om hem terug te zetten.",
+        "Los alle woorden op om te winnen. Snelle oplossingen houden je combo gaande. Met een hint wordt de volgende letter voor je geplaatst.",
+      ],
+      tips: [
+        "Zoek eerst naar veelvoorkomende uitgangen: -EN, -ER en -S staan vaak achteraan.",
+        "Zeg de letters hardop: soms springt het woord er dan zomaar uit.",
+        "Makkelijk toont de eerste letter, handig voor jongere spelers.",
+      ],
+      faq: [
+        ["Is er een afdrukbaar kerst-anagram?", "Deze wordt op het scherm gespeeld en geeft bij elk spel nieuwe woorden. Voor een afdrukbare lijst met antwoorden vind je onze uitleg over kerst-anagrammen met 30 puzzels."],
+        ["Is het geschikt voor kinderen?", "Makkelijk gebruikt korte kerstwoorden en toont de eerste letter. Moeilijk heeft lange woorden als KERSTVERLICHTING voor volwassenen."],
+        ["Kunnen we tegen elkaar racen?", "Ja. Kies Online en stuur de link: iedereen lost tegelijk dezelfde woorden op."],
+      ],
+    },
+    "bingo-christmas": {
+      intro:
+        "Kerstbingo, gratis: speel online met familie waar ze ook zijn, speel met Hops en zijn vrienden, of open de Afroeper om thuis een kerstbingo te organiseren met afdrukbare kaarten. Kies bingo met 75 ballen (Amerikaans) of 90 ballen (Brits), streep de nummers af en roep als eerste voor elke prijs.",
+      howTo: [
+        "Kies 75 of 90 ballen en hoe snel de ballen komen.",
+        "Streep de nummers op je kaart af zodra ze worden afgeroepen en claim elke prijs als eerste: een lijn, dan de volle kaart (bij 90 ballen: één lijn, twee lijnen, volle kaart).",
+        "Wil je aan tafel spelen? Kies Afroeper, print zes kerstkaarten en toon het bord op de tv.",
+      ],
+      tips: [
+        "Laat de jongste speler in de Afroeper-modus op Volgende bal drukken: dat is hun favoriete klus.",
+        "Kleine prijsjes voor elke lijn houden iedereen erbij tot de volle kaart.",
+      ],
+      faq: [
+        ["Hoe speel je kerstbingo?", "Zoals gewone bingo: elke speler heeft een kaart, de nummers worden één voor één getrokken en wie als eerste een lijn of de volle kaart heeft, wint die prijs. Hier in kerstkleuren, online of thuis."],
+        ["Kan ik kerstbingokaarten printen?", "Ja. Tik in de Afroeper-modus op Print 6 kaarten voor een vel met nieuwe kaarten en roep het spel af vanaf je telefoon, tablet of tv."],
+      ],
+    },
+    "bingo-caller": {
+      intro:
+        "Een gratis online bingomachine: trek de ballen één voor één, zie op een bord alle getrokken nummers, laat elk nummer voorlezen en print kaarten voor de spelers. Werkt voor bingo met 75 ballen (Amerikaans) en 90 ballen (Brits, tombola, loto), op telefoon, tablet, laptop of tv.",
+      howTo: [
+        "Kies 75 of 90 ballen.",
+        "Tik op Volgende bal voor elk nummer, of zet Automatisch trekken aan en kies de snelheid.",
+        "Controleer de kaart van een winnaar op het bord, waar elk getrokken nummer oplicht. Met Nieuw spel begin je opnieuw.",
+      ],
+      tips: [
+        "Cast het scherm naar een tv, dan ziet iedereen het bord.",
+        "Zet Voorlezen aan, dan roept de machine de nummers ook hardop om.",
+      ],
+      faq: [
+        ["Wat is een bingomachine?", "Het apparaat (of de persoon) dat de nummers trekt en omroept. Deze trekt ze willekeurig, toont het bord en leest elk nummer hardop voor."],
+        ["Kan ik gratis bingokaarten printen?", "Ja. Tik op 6 kaarten printen voor een vel dat je kunt afdrukken. Print opnieuw voor meer kaarten, elke kaart is anders."],
+      ],
+    },
+    "wordsearch-christmas": {
+      intro:
+        "Een gratis kerst-woordzoeker om online te spelen: vind kerstwoorden als kerstman, slee, rendier, klatergoud en kerststol die horizontaal, verticaal en diagonaal verstopt zijn. Vier kerstwoordlijsten (kerst, winterwonderland, kerstetentje en de werkplaats van de kerstman), drie formaten van Makkelijk tot Moeilijk en elke keer een nieuw raster, dus printen hoeft niet.",
+      howTo: [
+        "Kies Makkelijk, Gemiddeld of Moeilijk. Elk raster verbergt 8 tot 14 kerstwoorden binnen één thema.",
+        "Sleep over een woord, of tik op de eerste en de laatste letter. Woorden lopen horizontaal, verticaal, diagonaal en bij Moeilijk ook achterstevoren.",
+        "Vind alle woorden op de lijst om te winnen. Snel vinden houdt je combo in stand en levert meer punten op.",
+      ],
+      tips: [
+        "Zoek eerst naar zeldzame letters, zoals een Z of een X: die vallen meteen op.",
+        "Lange woorden zie je het makkelijkst in het begin, voordat het raster vol markeringen staat.",
+        "Kom je er niet uit? Een hint laat de eerste letter van een nog niet gevonden woord oplichten.",
+      ],
+      faq: [
+        ["Is er een kerst-woordzoeker om te printen?", "Deze speel je op het scherm en maakt elke keer een nieuw raster, dus je komt nooit zonder. Op telefoon, tablet of computer is hij gratis en hoef je niets te printen."],
+        ["Is het geschikt voor kinderen?", "Makkelijk gebruikt korte kerstwoorden in een kleiner raster, wat goed past bij jongere spelers. Moeilijk is een echte uitdaging voor volwassenen."],
+        ["Welke kerstwoorden zitten erin?", "Kerst (kerstman, slee, engel, ster), winter (sneeuwman, ijspegel, wanten), kerstetentje (advocaat, pudding, kastanjes) en de werkplaats van de kerstman (speelgoed, lint, Rudolf)."],
+      ],
+    },
+    "xmasquiz-movies": {
+      intro:
+        "Kerstfilm-quiz met antwoorden: 24 vragen over de kerstfilms die iedereen kijkt, van Home Alone en Elf tot The Polar Express, Klaus, Die Hard en The Muppet Christmas Carol. Elke vraag heeft vier antwoorden, een klok voor bonuspunten en een Partymodus voor het hele gezin of online spelen met maximaal 8 personen.",
+      howTo: [
+        "Tik op een van de vier antwoorden voordat de tijdbalk leeg is: goede antwoorden leveren 100 punten op, plus maximaal 100 voor snelheid.",
+        "Na elke vraag zie je het goede antwoord, vaak met een leuk weetje.",
+        "Speel alleen, geef in Partymodus één telefoon door aan tafel, of kies Online voor maximaal 8 personen die tegelijk antwoorden.",
+      ],
+      tips: [
+        "Lees alle vier de antwoorden voordat je tikt.",
+        "Zeg het hardop: al pratend komt het vaak boven.",
+        "Zin in een mix? Op de hoofdpagina van de Kerstquiz vind je alle pakketten.",
+      ],
+      faq: [
+        ["Wat zijn goede vragen voor een kerstfilm-quiz?", "Waar het gezin van Kevin in Home Alone naartoe vliegt (Parijs), wie Buddy speelt in Elf (Will Ferrell) en wat het beroep van Jesper in Klaus is (postbode) zitten allemaal in deze quiz, met nog 21 andere vragen."],
+        ["Kunnen we samen spelen?", "Ja: in Partymodus geef je één telefoon door aan tafel, en met Online spelen maximaal 8 personen via een link op hun eigen telefoon."],
+        ["Is het gratis?", "Ja, gratis in de browser op elke telefoon, tablet of computer, zonder account en zonder download."],
+      ],
+    },
+    "xmasquiz-riddles": {
+      intro:
+        "Kerstraadsels met antwoorden: 25 ‘Wat ben ik?’-raadsels over dingen die je met Kerst ziet, van de kerstboom en de kerstsok tot de sneeuwman, de schoorsteen en de adventskalender. Je kiest steeds uit vier antwoorden, dus ze zijn leuk voor kinderen en volwassenen.",
+      howTo: [
+        "Tik op een van de vier antwoorden voordat de tijdbalk leeg is: goede antwoorden leveren 100 punten op, plus maximaal 100 voor snelheid.",
+        "Na elke vraag zie je het goede antwoord, vaak met een leuk weetje.",
+        "Speel alleen, geef in Partymodus één telefoon door aan tafel, of kies Online voor maximaal 8 personen die tegelijk antwoorden.",
+      ],
+      tips: [
+        "Lees alle vier de antwoorden voordat je tikt.",
+        "Zeg het hardop: al pratend komt het vaak boven.",
+        "Zin in een mix? Op de hoofdpagina van de Kerstquiz vind je alle pakketten.",
+      ],
+      faq: [
+        ["Welke kerstraadsels zijn leuk voor kinderen?", "‘Ik heb een wortel als neus en kolen als ogen; ik verdwijn als de zon schijnt’ (een sneeuwman) is een favoriet. Op deze pagina staan er 25, elk met vier antwoorden."],
+        ["Kunnen we samen spelen?", "Ja: in Partymodus geef je één telefoon door aan tafel, en met Online spelen maximaal 8 personen via een link op hun eigen telefoon."],
+        ["Is het gratis?", "Ja, gratis in de browser op elke telefoon, tablet of computer, zonder account en zonder download."],
+      ],
+    },
+    "xmasquiz-emoji": {
+      intro:
+        "Een kerst-emojiquiz: raad de kerstfilm of het kerstlied aan de hand van drie of vier emoji, zoals een huis, een jongen en een vliegtuig voor Home Alone. 15 puzzels met elk vier antwoorden, om alleen te spelen, op één telefoon of online met maximaal 8 personen.",
+      howTo: [
+        "Tik op een van de vier antwoorden voordat de tijdbalk leeg is: goede antwoorden leveren 100 punten op, plus maximaal 100 voor snelheid.",
+        "Na elke vraag zie je het goede antwoord, vaak met een leuk weetje.",
+        "Speel alleen, geef in Partymodus één telefoon door aan tafel, of kies Online voor maximaal 8 personen die tegelijk antwoorden.",
+      ],
+      tips: [
+        "Lees alle vier de antwoorden voordat je tikt.",
+        "Zeg het hardop: al pratend komt het vaak boven.",
+        "Zin in een mix? Op de hoofdpagina van de Kerstquiz vind je alle pakketten.",
+      ],
+      faq: [
+        ["Wat is een kerst-emojiquiz?", "Je ziet een paar emoji en raadt de kerstfilm of het kerstlied waar ze voor staan. 🔔🔔🛷 is Jingle Bells; 🏠👦🧳✈️ is Home Alone."],
+        ["Kunnen we samen spelen?", "Ja: in Partymodus geef je één telefoon door aan tafel, en met Online spelen maximaal 8 personen via een link op hun eigen telefoon."],
+        ["Is het gratis?", "Ja, gratis in de browser op elke telefoon, tablet of computer, zonder account en zonder download."],
+      ],
+    },
+    "solitaire-turn-3": {
+      intro:
+        "Klondike patience met 3 kaarten trekken is de klassieke patience waarbij je telkens drie kaarten van de stapel omdraait en alleen de bovenste kunt spelen. Zo wordt het van oudsher gespeeld, en het is een flinke stap omhoog vanaf 1 kaart trekken. Elke deal hier is gecontroleerd door een solver, dus elk spel dat je start is te winnen.",
+      howTo: [
+        "Breng alle 52 kaarten naar de vier eindstapels bovenaan en bouw elke kleur op van Aas tot Heer.",
+        "Bouw op de zeven kolommen naar beneden in afwisselend rood en zwart (een rode 9 op een zwarte 10). Een hele rij open kaarten kan in één keer mee, en alleen een Heer mag op een lege kolom.",
+        "Tik op de stapel om drie kaarten om te draaien. Alleen de bovenste van de drie is speelbaar; speel die, dan komt de kaart eronder vrij.",
+        "Is de stapel op, tik dan op de lege plek om de open stapel weer om te draaien en er opnieuw doorheen te gaan, zo vaak als je wilt.",
+        "Gemiddeld zijn de vriendelijkere deals met 3 kaarten trekken; Moeilijk zijn de deals waar onze solver het langst over deed. Ongedaan maken kan altijd, en bij Leer het me wijst Hops een goede zet aan en legt uit waarom.",
+      ],
+      tips: [
+        "Leer de stapel kennen: met drie tegelijk zie je steeds elke derde kaart, dus bij elke ronde komen dezelfde kaarten langs, tot je er een van de open stapel speelt. Eén kaart van de open stapel spelen verschuift de hele volgorde en brengt nieuwe kaarten binnen bereik.",
+        "Doe eerst alle nuttige zetten op tafel voordat je de stapel omdraait. Een kaart die in een kolom vrijkomt, kan de kaart van de open stapel bereikbaar maken die je nodig hebt.",
+        "Laat alleen een kolom leeg als er een Heer klaarstaat om erin te gaan.",
+        "Stuur lage kaarten niet te snel naar de eindstapels. Een 3 of 4 op tafel kan de enige plek zijn voor een kaart van de andere kleur uit de open stapel.",
+      ],
+      faq: [
+        ["Wat is Klondike met 3 kaarten trekken?", "Het is Klondike patience met drie kaarten per keer: elke tik op de stapel draait er drie om, en alleen de bovenste is speelbaar. Je kent het ook als draw 3 of patience met 3 kaarten."],
+        ["Is 3 kaarten trekken moeilijker dan 1 kaart?", "Ja. Je kunt per ronde maar elke derde kaart bereiken, dus plannen is veel belangrijker. Op GameLake is elke deal met 3 kaarten eerst door een computer opgelost, dus er is altijd een manier om te winnen."],
+        ["Hoe vaak mag ik door de stapel heen?", "Zo vaak als je wilt. Is de stapel leeg, tik dan op de plek ervan om de open stapel weer om te draaien."],
+        ["Waar kan ik met 1 kaart trekken spelen?", "Op de hoofdpagina van Patience: Makkelijk en Dagelijks draaien één kaart tegelijk om."],
+      ],
+    },
+    "spider-4-suits": {
+      intro:
+        "Spider Solitaire met 4 kleuren is de expertversie van Spider: alle vier de kleuren, twee spellen kaarten en tien kolommen, en alleen rijen van dezelfde kleur kunnen samen verplaatst worden. Het vraagt geduld en veel Ongedaan maken, en niet elke deal met 4 kleuren is te winnen, en juist daarom voelt een winst zo goed.",
+      howTo: [
+        "Er worden 104 kaarten gedeeld: 54 over tien kolommen, waarvan alleen de onderste kaart open ligt, en 50 blijven op de stapel voor vijf extra rondes.",
+        "Leg elke kaart op een kaart die één waarde hoger is, welke kleur dan ook. Een harten 7 mag op een klaveren 8.",
+        "Alleen een rij van dezelfde kleur, in de juiste volgorde, verplaats je als groep. Gemengde rijen moet je kaart voor kaart uit elkaar halen.",
+        "Maak je een rij van Heer tot Aas in één kleur compleet, dan verdwijnt die van tafel. Haal alle acht de rijen weg om te winnen.",
+        "Tik op de stapel om een kaart op elke kolom te delen (dat kan niet als er een kolom leeg is). Met de levelknoppen wissel je op elk moment tussen 1, 2 en 4 kleuren.",
+      ],
+      tips: [
+        "Bouw in dezelfde kleur zodra je de keus hebt. Een rij van één kleur kan verhuizen; een gemengde zit vast tot je hem ontwart.",
+        "Lege kolommen zijn je beste hulpmiddel. Gebruik er een om rijen te verplaatsen en dichte kaarten om te draaien voordat je hem definitief vult.",
+        "Pak eerst de kolommen met de meeste dichte kaarten aan; daar zitten de kaarten die je later nodig hebt.",
+        "Ruim eerst op voordat je een nieuwe rij deelt: elke deelronde legt een kaart op elke kolom en kan een rij begraven die je bijna af had.",
+        "Probeer bij 4 kleuren gerust een route uit en maak Ongedaan als die nergens heen leidt. Ongedaan maken heeft hier geen limiet.",
+      ],
+      faq: [
+        ["Hoe moeilijk is Spider Solitaire met 4 kleuren?", "Het is het moeilijkste Spider-level. Met vier kleuren raken de meeste rijen gemengd, dus je hebt veel minder zetten. Goede spelers winnen een flink deel van hun spellen, maar niet alle."],
+        ["Is elk Spider-spel met 4 kleuren te winnen?", "Nee. Sommige deals met 4 kleuren hebben helemaal geen oplossing. Zit je vast na een paar pogingen met Ongedaan maken, begin dan een nieuw spel."],
+        ["Wat is het verschil tussen 1, 2 en 4 kleuren?", "Het aantal kleuren in de twee spellen kaarten. Bij 1 kleur is elke kaart een schoppen, dus elke rij kan mee; bij 2 kleuren geldt dat voor ongeveer de helft; bij 4 kleuren moet je zorgvuldig in kleur bouwen om iets te kunnen verplaatsen."],
+        ["Is het gratis?", "Ja. Speel Spider Solitaire met 4 kleuren gratis in je browser op telefoon, tablet of computer, zonder download en zonder account."],
+      ],
+    },
+    "spider-1-suit": {
+      intro:
+        "Spider Solitaire met 1 kleur is de relaxte versie van Spider: twee spellen met alleen schoppen, dus elke rij die je bouwt kan verplaatst worden. Het is de beste manier om te leren hoe Spider werkt, en de meeste spellen zijn te winnen.",
+      howTo: [
+        "Er worden 104 schoppenkaarten gedeeld: 54 over tien kolommen (alleen de onderste kaart ligt open) en 50 blijven op de stapel voor vijf extra rondes.",
+        "Leg elke kaart op de kaart die één waarde hoger is. Met één kleur kan elke rij in de juiste volgorde in één keer mee.",
+        "Bouw een volledige rij van Heer tot Aas en die verdwijnt van tafel. Haal alle acht de rijen weg om te winnen.",
+        "Tik op de stapel om één nieuwe kaart op elke kolom te delen. Dat kan niet zolang er een kolom leeg is.",
+        "Wil je meer uitdaging, schakel dan met de levelknoppen over naar 2 of 4 kleuren.",
+      ],
+      tips: [
+        "Maak eerst dichte kaarten vrij. Elke kaart die je omdraait geeft je meer keuzes.",
+        "Met een lege kolom kun je een lange rij splitsen en op een betere plek opnieuw opbouwen.",
+        "Leg kaarten op de hoogst mogelijke kaart: een 6 op een 7 is beter dan hem los laten liggen.",
+        "Doe eerst de zetten die je hebt voordat je een nieuwe rij deelt; elke deelronde komt bovenop elke kolom te liggen.",
+      ],
+      faq: [
+        ["Is Spider met 1 kleur makkelijk?", "Het is het makkelijkste Spider-level en een goede plek om te beginnen. Je moet nog steeds plannen, maar bijna elk spel is te winnen."],
+        ["Wat betekent 1 kleur bij Spider Solitaire?", "Beide spellen bestaan alleen uit schoppen, dus je hoeft nooit op de kleur te letten: elke rij in de juiste volgorde kan mee."],
+        ["Hoe win ik Spider Solitaire?", "Maak acht rijen compleet van Heer tot Aas. Elke voltooide rij verdwijnt van tafel, en je hebt gewonnen als de tafel leeg is."],
+        ["Kan ik de moeilijkere versies ook spelen?", "Ja. Kies 2 of 4 kleuren met de knoppen boven de tafel, of open de pagina Spider Solitaire met 4 kleuren."],
+      ],
+    },
+    "wordsearch-hard": {
+      intro:
+        "Moeilijke woordzoekers voor als de gewone rasters te makkelijk zijn. Bij Moeilijk krijg je rasters van 12×12 met woorden in alle acht richtingen, ook achterstevoren. Expert gaat naar 14×14 met langere woorden, letters die uit de verborgen woorden zelf komen en valstrikken die als een woord beginnen en dan afbuigen.",
+      howTo: [
+        "Vind alle woorden uit de lijst die in het raster verstopt zitten. Woorden lopen van links naar rechts, naar beneden, diagonaal en achterstevoren.",
+        "Sleep over een woord om het te omcirkelen, of tik op de eerste letter en dan op de laatste.",
+        "Moeilijk: raster van 12×12, 11 woorden. Expert: raster van 14×14, 12 woorden van vier letters of meer.",
+        "Let op de valstrikken bij Expert: de eerste letters van een echt woord, in een andere richting neergezet en dan afgebroken. Controleer het hele woord voordat je sleept.",
+        "Je krijgt drie hints per spel, en bij Leer het me legt Hops uit welk woord je als volgende het makkelijkst vindt en waarom.",
+      ],
+      tips: [
+        "Zoek naar de zeldzaamste letter van een woord, niet naar de eerste. Bij Expert is het raster opgebouwd uit de letters van de verborgen woorden zelf, dus veelvoorkomende beginletters zie je overal.",
+        "Kijk ook achterstevoren: lees de laatste twee letters van een woord als een paar, want veel woorden zitten van rechts naar links of van onder naar boven verstopt.",
+        "Scan het raster systematisch, rij voor rij of kolom voor kolom, in plaats van heen en weer te springen.",
+        "Dubbele letters (zoals LL, SS of EE) vallen sneller op dan losse letters. Zoek daar eerst naar.",
+      ],
+      faq: [
+        ["Wat maakt een woordzoeker moeilijk?", "Een groter raster, meer woorden, woorden in alle acht richtingen (ook achterstevoren) en letters die op echte woorden lijken. Expert heeft ze allemaal."],
+        ["In hoeveel richtingen kunnen woorden lopen?", "Acht: van links naar rechts, van rechts naar links, omhoog, omlaag en de vier diagonalen."],
+        ["Wat zijn valstrikken?", "Bij Expert staan er een paar valse starts in het raster: het begin van een echt woord dat afbreekt. Daardoor is zoeken op beginletters een stuk lastiger."],
+        ["Is het gratis?", "Ja. De moeilijke woordzoeker is gratis in je browser, op telefoon of computer, zonder download en zonder account."],
+      ],
+    },
+    "mapquiz-europe": {"intro": "Speel de Europa-topografiequiz gratis: tik de landen van Europa aan op de kaart, 46 in totaal, van Rusland en Turkije tot de dwergstaten Vaticaanstad, San Marino, Monaco, Liechtenstein en Andorra. Begin met de grote landen en werk level voor level naar de kleine toe, of kies Moeilijk en typ de naam van het land dat oplicht.", "howTo": ["De kaart toont Europa. Boven de kaart verschijnt de naam van een land: tik dat land aan. Je hebt 3 tikken per land.", "Elk level heeft 10 landen: vind er 8 om het level te halen. De eerste levels gebruiken de grootste landen, de latere de kleine.", "Zoom in met twee vingers, het muiswiel of + en −, en sleep om te verschuiven. Piepkleine landen hebben een cirkeltje dat je kunt aantikken.", "Moeilijk: een land licht op en jij typt de naam. Leer het me tekent een ring om het gebied waar je moet zoeken."], "tips": ["Leer eerst de grote landen: Rusland, Oekraïne, Frankrijk, Spanje, Zweden, Duitsland, Finland, Noorwegen en Polen beslaan het grootste deel van de kaart.", "De Balkan is het lastigste stuk: van noordwest naar zuid Slovenië, Kroatië, Bosnië en Herzegovina, Servië, Montenegro, Noord-Macedonië en Albanië, en dan Griekenland.", "Zoom in voor de dwergstaten: San Marino en Vaticaanstad liggen in Italië, Monaco aan de Franse kust, Liechtenstein tussen Zwitserland en Oostenrijk, Andorra tussen Frankrijk en Spanje."], "faq": [["Hoeveel landen staan er op de kaart van Europa?", "46, waaronder Rusland, Turkije en Cyprus, en dwergstaten zoals Vaticaanstad en Monaco."], ["Wat zijn de kleinste landen van Europa?", "Vaticaanstad, Monaco, San Marino, Liechtenstein, Malta en Andorra. Op de kaart hebben ze een cirkeltje dat je kunt aantikken."], ["Kan ik de namen ook typen?", "Ja: bij Moeilijk licht een land op en typ je de naam, met suggesties terwijl je typt."]]},
+    "mapquiz-africa": {"intro": "Speel de Afrika-topografiequiz gratis: tik alle 54 landen van Afrika aan op de kaart, van Algerije, het grootste land, tot de eilandstaten Seychellen, Mauritius en Kaapverdië. De levels beginnen met de grootste landen en gaan door naar de kleine. Bij Moeilijk licht een land op en typ je de naam.", "howTo": ["De kaart toont Afrika. Boven de kaart verschijnt de naam van een land: tik dat land aan. Je hebt 3 tikken per land.", "Elk level heeft 10 landen: vind er 8 om het level te halen. De eerste levels gebruiken de grootste landen, de latere de kleine.", "Zoom in met twee vingers, het muiswiel of + en −, en sleep om te verschuiven. Piepkleine landen hebben een cirkeltje dat je kunt aantikken.", "Moeilijk: een land licht op en jij typt de naam. Leer het me tekent een ring om het gebied waar je moet zoeken."], "tips": ["Gebruik de kusten: aan de Middellandse Zee liggen Marokko, Algerije, Tunesië, Libië en Egypte; de Hoorn van Afrika bestaat uit Eritrea, Djibouti en Somalië.", "West-Afrika heeft de meeste kleine landen vlak naast elkaar: volg de kust van Senegal en Gambia tot Nigeria en Kameroen.", "Zes landen zijn eilanden: Kaapverdië, Sao Tomé en Principe, Comoren, Madagaskar, Mauritius en de Seychellen."], "faq": [["Hoeveel landen heeft Afrika?", "54, en ze staan allemaal op deze kaart."], ["Wat is het grootste land van Afrika?", "Algerije, gevolgd door Congo-Kinshasa en Soedan."], ["Welk Afrikaans land ligt binnen een ander land?", "Lesotho wordt helemaal omsloten door Zuid-Afrika, en Gambia wordt op de kust na omsloten door Senegal."]]},
+    "mapquiz-asia": {"intro": "Speel de Azië-topografiequiz gratis: tik de 48 landen van Azië aan op de kaart, van Turkije en het Midden-Oosten tot China, India, Japan en Indonesië, plus kleine landen zoals Singapore, Bahrein en de Maldiven. Haal levels van 10 landen of typ de namen bij Moeilijk.", "howTo": ["De kaart toont Azië. Boven de kaart verschijnt de naam van een land: tik dat land aan. Je hebt 3 tikken per land.", "Elk level heeft 10 landen: vind er 8 om het level te halen. De eerste levels gebruiken de grootste landen, de latere de kleine.", "Zoom in met twee vingers, het muiswiel of + en −, en sleep om te verschuiven. Piepkleine landen hebben een cirkeltje dat je kunt aantikken.", "Moeilijk: een land licht op en jij typt de naam. Leer het me tekent een ring om het gebied waar je moet zoeken."], "tips": ["Gebruik China, India en Rusland als ankerpunten en vul daarna de landen eromheen in.", "De vijf “-stans” van Centraal-Azië liggen bij elkaar ten noorden van Afghanistan: Kazachstan, Oezbekistan, Turkmenistan, Kirgizië en Tadzjikistan.", "Zuidoost-Azië bestaat vooral uit schiereilanden en eilanden: Myanmar, Thailand, Laos, Cambodja en Vietnam op het vasteland; Maleisië, Indonesië, de Filipijnen, Brunei, Singapore en Oost-Timor in zee."], "faq": [["Hoeveel landen staan er op de kaart van Azië?", "48, waaronder Rusland en Turkije, die deels in Europa liggen."], ["Wat zijn de kleinste landen van Azië?", "De Maldiven, Singapore en Bahrein; zoom in en tik op hun cirkeltjes."], ["Is er ook een kaart van het Midden-Oosten?", "Ja, het Midden-Oosten heeft een eigen kaart met 16 landen."]]},
+    "mapquiz-middle-east": {"intro": "Speel de Topografie quiz over het Midden-Oosten gratis: tik op de kaart de 16 landen van het Midden-Oosten aan, van Egypte en Turkije tot Iran, Saudi-Arabië, Jemen en de Golfstaten. Het is een compacte kaart, ideaal om in een paar minuten uit te spelen, en in de modus Moeilijk typ je elke naam zelf.", "howTo": ["De kaart toont het Midden-Oosten. Boven de kaart verschijnt de naam van een land: tik dat land aan. Je hebt 3 tikken per land.", "Elk level heeft 10 landen: vind er 8 om het level te halen. De eerste levels gebruiken de grootste landen, later komen de kleine.", "Zoom met twee vingers, het muiswiel of + en −, en sleep om te verschuiven. Piepkleine landen hebben een cirkel die je kunt aantikken.", "Moeilijk: een land licht op en je typt de naam. Leer het me tekent een ring om het gebied waar je moet zoeken."], "tips": ["Begin met de grote vier: Saudi-Arabië, Iran, Egypte en Turkije.", "Rond de Golf, van noord naar zuid: Koeweit, Bahrein (een eiland, zoom in), Qatar, de Verenigde Arabische Emiraten en Oman.", "Langs de Middellandse Zeekust, van noord naar zuid: Syrië, Libanon en Palestina, met Jordanië landinwaarts."], "faq": [["Welke landen staan op de kaart van het Midden-Oosten?", "Bahrein, Cyprus, Egypte, Iran, Irak, Jordanië, Koeweit, Libanon, Oman, Palestina, Qatar, Saudi-Arabië, Syrië, Turkije, de Verenigde Arabische Emiraten en Jemen."], ["Welk land is het kleinst?", "Bahrein, een eiland in de Golf. Het heeft een cirkel die je kunt aantikken."], ["Hoe lang duurt een level?", "Ongeveer een minuut: 10 landen, 3 tikken per land."]]},
+    "mapquiz-north-america": {"intro": "Speel de Topografie quiz over Noord-Amerika gratis: tik op de kaart de 23 landen van Noord-Amerika aan: Canada, de Verenigde Staten en Mexico, de zeven landen van Midden-Amerika en de eilandstaten van het Caribisch gebied. Zoom in op de kleine eilanden, speel levels van 10 landen of typ de namen in de modus Moeilijk.", "howTo": ["De kaart toont Noord-Amerika. Boven de kaart verschijnt de naam van een land: tik dat land aan. Je hebt 3 tikken per land.", "Elk level heeft 10 landen: vind er 8 om het level te halen. De eerste levels gebruiken de grootste landen, later komen de kleine.", "Zoom met twee vingers, het muiswiel of + en −, en sleep om te verschuiven. Piepkleine landen hebben een cirkel die je kunt aantikken.", "Moeilijk: een land licht op en je typt de naam. Leer het me tekent een ring om het gebied waar je moet zoeken."], "tips": ["Canada, de Verenigde Staten en Mexico zijn makkelijk; de uitdaging zit in Midden-Amerika en het Caribisch gebied.", "Midden-Amerika loopt van Guatemala en Belize tot aan Panama.", "De Caribische eilanden zijn piepklein op deze kaart: zoom in, of speel de kaart van Midden-Amerika en het Caribisch gebied voor een close-up."], "faq": [["Hoeveel landen liggen er in Noord-Amerika?", "23 onafhankelijke landen, van Canada tot Trinidad en Tobago."], ["Hoort Midden-Amerika bij Noord-Amerika?", "Ja, samen met de Caribische eilanden."], ["Staat Groenland op de kaart?", "Het is te zien, maar wordt niet gevraagd, omdat het deel uitmaakt van het Koninkrijk Denemarken."]]},
+    "mapquiz-central-america": {"intro": "Speel de Topografie quiz over Midden-Amerika en het Caribisch gebied gratis: tik op een ingezoomde kaart de 7 landen van Midden-Amerika en de 13 eilandstaten van het Caribisch gebied aan, van Guatemala tot Panama en van de Bahama’s tot Trinidad en Tobago.", "howTo": ["De kaart toont Midden-Amerika en het Caribisch gebied. Boven de kaart verschijnt de naam van een land: tik dat land aan. Je hebt 3 tikken per land.", "Elk level heeft 10 landen: vind er 8 om het level te halen. De eerste levels gebruiken de grootste landen, later komen de kleine.", "Zoom met twee vingers, het muiswiel of + en −, en sleep om te verschuiven. Piepkleine landen hebben een cirkel die je kunt aantikken.", "Moeilijk: een land licht op en je typt de naam. Leer het me tekent een ring om het gebied waar je moet zoeken."], "tips": ["Midden-Amerika van noord naar zuid: Guatemala en Belize, El Salvador en Honduras, Nicaragua, Costa Rica, Panama.", "Eerst de grote eilanden: Cuba, Jamaica en Hispaniola, dat Haïti (west) en de Dominicaanse Republiek (oost) delen.", "De kleine eilanden vormen een keten naar het zuidoosten: Saint Kitts en Nevis, Antigua en Barbuda, Dominica, Saint Lucia, Saint Vincent en de Grenadines en Grenada, met Barbados verder naar het oosten en Trinidad en Tobago vlak bij Venezuela."], "faq": [["Hoeveel landen liggen er in Midden-Amerika?", "7: Belize, Costa Rica, El Salvador, Guatemala, Honduras, Nicaragua en Panama."], ["Hoeveel Caribische eilandstaten zijn er?", "13 onafhankelijke eilandstaten, allemaal te vinden op deze kaart."], ["Wat is het grootste Caribische land?", "Cuba."]]},
+    "mapquiz-south-america": {"intro": "Speel de Topografie quiz over Zuid-Amerika gratis: tik op de kaart de 12 landen van Zuid-Amerika aan, van Colombia en Venezuela in het noorden tot Chili en Argentinië in het zuiden. Je leert het snel, en in de modus Moeilijk typ je elke naam zelf.", "howTo": ["De kaart toont Zuid-Amerika. Boven de kaart verschijnt de naam van een land: tik dat land aan. Je hebt 3 tikken per land.", "Elk level heeft 10 landen: vind er 8 om het level te halen. De eerste levels gebruiken de grootste landen, later komen de kleine.", "Zoom met twee vingers, het muiswiel of + en −, en sleep om te verschuiven. Piepkleine landen hebben een cirkel die je kunt aantikken.", "Moeilijk: een land licht op en je typt de naam. Leer het me tekent een ring om het gebied waar je moet zoeken."], "tips": ["Langs de westkust: Colombia, Ecuador, Peru, Chili.", "Langs de noordkust, van west naar oost: Venezuela, Guyana, Suriname (Frans-Guyana, ernaast, hoort bij Frankrijk).", "Bolivia en Paraguay zijn de twee landen zonder kust; Uruguay ligt tussen Brazilië en Argentinië."], "faq": [["Hoeveel landen liggen er in Zuid-Amerika?", "12 onafhankelijke landen. Frans-Guyana is een overzees gebiedsdeel van Frankrijk."], ["Welk land is het grootst?", "Brazilië, dat ongeveer de helft van het continent beslaat."], ["Welke landen hebben geen zeekust?", "Bolivia en Paraguay."]]},
+    "mapquiz-oceania": {"intro": "Speel de Topografie quiz over Oceanië gratis: tik op de kaart Australië, Nieuw-Zeeland, Papoea-Nieuw-Guinea en de eilandstaten van de Stille Oceaan aan, van Palau en Micronesia tot Fiji, Samoa, Tonga en Kiribati. De meeste zijn piepklein, dus zoom in en tik op de cirkels.", "howTo": ["De kaart toont Oceanië. Boven de kaart verschijnt de naam van een land: tik dat land aan. Je hebt 3 tikken per land.", "Elk level heeft 10 landen: vind er 8 om het level te halen. De eerste levels gebruiken de grootste landen, later komen de kleine.", "Zoom met twee vingers, het muiswiel of + en −, en sleep om te verschuiven. Piepkleine landen hebben een cirkel die je kunt aantikken.", "Moeilijk: een land licht op en je typt de naam. Leer het me tekent een ring om het gebied waar je moet zoeken."], "tips": ["Australië, Nieuw-Zeeland en Papoea-Nieuw-Guinea zijn makkelijk; de rest zijn eilanden.", "Ten noorden van de evenaar: Palau, Micronesia, de Marshalleilanden en Nauru.", "Ten zuidoosten van Papoea-Nieuw-Guinea: de Salomonseilanden, Vanuatu, Fiji, en verder naar het oosten Tonga en Samoa."], "faq": [["Hoeveel landen staan er op de kaart van Oceanië?", "13: Australië, Fiji, Kiribati, de Marshalleilanden, Micronesia, Nauru, Nieuw-Zeeland, Palau, Papoea-Nieuw-Guinea, Samoa, de Salomonseilanden, Tonga en Vanuatu."], ["Waarom zijn sommige landen cirkels?", "Het zijn eilanden die op deze schaal te klein zijn om te zien: tik op de cirkel of zoom in."], ["Is het moeilijk?", "De eilandstaten wel: gebruik Leer het me om het gebied te zien."]]},
+    "mapquiz-us-states": {"intro": "Speel de quiz over de 50 staten van Amerika gratis: tik elke staat van de VS aan op de kaart, van grote staten als Texas en Californië tot het kleine Rhode Island en Delaware. Alaska en Hawaï staan in hun eigen hoekje. Haal levels van 10, of kies Moeilijk en typ de naam van de staat die oplicht.", "howTo": ["Boven de kaart verschijnt de naam van een staat: tik hem aan. Je hebt 3 pogingen per staat, en na een foute tik zie je welke staat je hebt geraakt.", "Elk level heeft er 10: vind er 8 om het te halen. De eerste levels gebruiken de grootste staten, latere de kleine, tot je alle 50 kent.", "Zoom met twee vingers, het muiswiel of + en −, en sleep om te verschuiven. Hele kleine staten hebben een cirkeltje dat je kunt aantikken.", "Alaska en Hawaï staan linksonder in de hoek, zoals op de meeste kaarten van de VS.", "Moeilijk: een staat licht op en jij typt de naam, met suggesties terwijl je typt. Leer het me tekent een ring om het gebied waar je moet zoeken."], "tips": ["Begin met de staten met een duidelijke vorm: Florida, Texas, Californië, Michigan en Maine herken je zo.", "Leer de rechthoeken van het westen in rijen: Washington, Oregon, Idaho, Montana; daarna Nevada, Utah, Wyoming, Colorado.", "Nieuw-Engeland is piepklein: zoom in voor Connecticut, Rhode Island, Massachusetts, Vermont en New Hampshire."], "faq": [["Hoeveel staten staan er op de kaart?", "Alle 50. Washington, D.C. is een federaal district en geen staat, dus daar wordt niet naar gevraagd."], ["Welke staat is de grootste? En de kleinste?", "Alaska is de grootste, Rhode Island de kleinste."], ["Waar liggen Alaska en Hawaï?", "Linksonder in de hoek, kleiner getekend en dichterbij, zoals op de meeste kaarten van de VS."]]},
+    "mapquiz-es-provinces": {"intro": "Speel de quiz over de provincies van Spanje gratis: tik alle 50 provincies van Spanje aan op de kaart, van A Coruña en Girona tot Cádiz en de Canarische Eilanden. De levels beginnen met de grootste provincies en gaan dan door naar de kleine; op Moeilijk licht een provincie op en typ jij de naam.", "howTo": ["Boven de kaart verschijnt de naam van een provincie: tik hem aan. Je hebt 3 pogingen per provincie, en na een foute tik zie je welke je hebt geraakt.", "Elk level heeft er 10: vind er 8 om het te halen. De eerste levels gebruiken de grootste provincies, latere de kleine, tot je alle 50 kent.", "Zoom met twee vingers, het muiswiel of + en −, en sleep om te verschuiven. Hele kleine provincies hebben een cirkeltje dat je kunt aantikken.", "De Canarische Eilanden staan in een kader linksonder.", "Moeilijk: een provincie licht op en jij typt de naam, met suggesties terwijl je typt. Leer het me tekent een ring om het gebied waar je moet zoeken."], "tips": ["Leer eerst de kust: de provincies aan zee vormen een ring om de provincies in het binnenland.", "Groepeer ze per autonome gemeenschap: Andalusië heeft 8 provincies, Castilië en León 9, Catalonië 4 en Galicië 4.", "De Canarische Eilanden (Las Palmas en Santa Cruz de Tenerife) staan in het kader linksonder."], "faq": [["Hoeveel provincies heeft Spanje?", "50, plus de autonome steden Ceuta en Melilla, die niet op deze kaart staan."], ["Welke provincie is de grootste? En de kleinste?", "Badajoz is de grootste, Gipuzkoa de kleinste."], ["Waar liggen de Canarische Eilanden?", "In het kader linksonder, op dezelfde schaal als het vasteland."]]},
+    "mapquiz-tr-provinces": {"intro": "Speel de Turkije-kaartquiz gratis: tik alle 81 provincies van Turkije aan op de kaart, van Edirne in het westen tot Hakkari in het oosten. De eerste levels gebruiken de grootste provincies, zoals Konya en Sivas; later komen de kleine aan bod; op Moeilijk licht een provincie op en typ jij de naam.", "howTo": ["Boven de kaart verschijnt de naam van een provincie: tik hem aan. Je hebt 3 pogingen per provincie, en na een foute tik zie je welke je hebt geraakt.", "Elk level heeft er 10: vind er 8 om het te halen. De eerste levels gebruiken de grootste provincies, latere de kleine, tot je alle 81 kent.", "Zoom met twee vingers, het muiswiel of + en −, en sleep om te verschuiven. Hele kleine provincies hebben een cirkeltje dat je kunt aantikken.", "Moeilijk: een provincie licht op en jij typt de naam, met suggesties terwijl je typt. Leer het me tekent een ring om het gebied waar je moet zoeken."], "tips": ["Gebruik de kusten: de provincies aan de Zwarte Zee in het noorden, de Egeïsche Zee in het westen en de Middellandse Zee in het zuiden.", "Zoek houvast bij de grote steden: İstanbul, Ankara, İzmir, Bursa en Antalya.", "In het oosten liggen veel middelgrote provincies dicht bij elkaar: leer ze rond het Vanmeer."], "faq": [["Hoeveel provincies heeft Turkije?", "81."], ["Welke provincie is de grootste? En de kleinste?", "Konya is de grootste, Yalova de kleinste."], ["Kan ik de namen typen?", "Ja, op Moeilijk: een provincie licht op en jij typt de naam."]]},
+    "mapquiz-br-states": {"intro": "Speel de quiz over de staten van Brazilië gratis: tik de 26 staten en het Federaal District van Brazilië aan op de kaart, van het enorme Amazonas en Pará tot het kleine Sergipe en Alagoas. Haal levels van 10, of kies Moeilijk en typ de naam van de staat die oplicht.", "howTo": ["Boven de kaart verschijnt de naam van een staat: tik hem aan. Je hebt 3 pogingen per staat, en na een foute tik zie je welke staat je hebt geraakt.", "Elk level heeft er 10: vind er 8 om het te halen. De eerste levels gebruiken de grootste staten, latere de kleine, tot je alle 27 kent.", "Zoom met twee vingers, het muiswiel of + en −, en sleep om te verschuiven. Hele kleine staten hebben een cirkeltje dat je kunt aantikken.", "Moeilijk: een staat licht op en jij typt de naam, met suggesties terwijl je typt. Leer het me tekent een ring om het gebied waar je moet zoeken."], "tips": ["Begin met de reuzen: Amazonas, Pará, Mato Grosso en Minas Gerais.", "Het noordoosten heeft negen staten langs de kust: leer ze van Maranhão tot en met Bahia.", "Het Federaal District is het kleine vierkantje rond Brasília, binnen Goiás."], "faq": [["Hoeveel staten heeft Brazilië?", "26 staten plus het Federaal District: 27 plekken op deze kaart."], ["Welke staat is de grootste? En de kleinste?", "Amazonas is de grootste, Sergipe de kleinste staat."], ["Waar ligt Brasília?", "In het Federaal District, het kleine gebied dat door Goiás wordt omsloten."]]},
+    "mapquiz-fr-departments": {"intro": "Speel de quiz over de departementen van Frankrijk gratis: tik op de kaart alle 96 departementen van Frankrijk op het vasteland en Corsica aan, van Nord en Finistère tot de Alpes-Maritimes en Corse-du-Sud. De eerste levels gebruiken de grootste departementen, latere levels de kleine rond Parijs. Op Moeilijk licht een departement op en typ je de naam.", "howTo": ["Boven de kaart verschijnt de naam van een departement: tik het aan. Je hebt 3 pogingen per departement en na een foute tik zie je welk departement je raakte.", "Elk level heeft er 10: vind er 8 om het te halen. Vroege levels gebruiken de grootste, latere de kleine, tot je alle 96 kent.", "Zoom met twee vingers, het muiswiel of + en −, en sleep om te verschuiven. Heel kleine departementen hebben een cirkel die je kunt aantikken.", "Moeilijk: een departement licht op en je typt de naam, met suggesties terwijl je typt. Leer het me tekent een ring om het gebied waar je moet zoeken."], "tips": ["Leer eerst de kust en de grenzen en vul daarna het midden in.", "De departementen rond Parijs zijn piepklein: zoom in voor Parijs, Hauts-de-Seine, Seine-Saint-Denis en Val-de-Marne.", "Veel departementen zijn naar rivieren genoemd: volg de Loire, de Seine of de Garonne."], "faq": [["Hoeveel departementen staan er op de kaart?", "96: de departementen van Frankrijk op het vasteland en Corsica. De 5 overzeese departementen staan niet op deze kaart."], ["Welk departement is het grootst? En het kleinst?", "Op het vasteland is Gironde het grootst en Parijs het kleinst."], ["Kan ik de namen intypen?", "Ja, op Moeilijk: een departement licht op en je typt de naam."]]},
+    "mapquiz-de-states": {"intro": "Speel de quiz over de Duitse deelstaten gratis: tik op de kaart alle 16 deelstaten van Duitsland aan, van Sleeswijk-Holstein in het noorden tot Beieren in het zuiden, plus de drie stadstaten Berlijn, Hamburg en Bremen. Een kaart die je snel leert. Schakel daarna over op Moeilijk en typ elke naam.", "howTo": ["Boven de kaart verschijnt de naam van een deelstaat: tik hem aan. Je hebt 3 pogingen per deelstaat en na een foute tik zie je welke je raakte.", "Elk level heeft er 10: vind er 8 om het te halen. Vroege levels gebruiken de grootste, latere de kleine, tot je alle 16 kent.", "Zoom met twee vingers, het muiswiel of + en −, en sleep om te verschuiven. Heel kleine deelstaten hebben een cirkel die je kunt aantikken.", "Moeilijk: een deelstaat licht op en je typt de naam, met suggesties terwijl je typt. Leer het me tekent een ring om het gebied waar je moet zoeken."], "tips": ["Beieren en Baden-Württemberg delen het zuiden; Nedersaksen is de grote deelstaat in het noordwesten.", "De drie stadstaten zijn klein: Berlijn ligt midden in Brandenburg, Hamburg en Bremen liggen in het noorden.", "Saarland is de kleine deelstaat aan de Franse grens."], "faq": [["Hoeveel deelstaten heeft Duitsland?", "16."], ["Welke deelstaat is het grootst? En het kleinst?", "Beieren is de grootste, Bremen de kleinste."], ["Welke deelstaten zijn steden?", "Berlijn, Hamburg en Bremen."]]},
+    "mapquiz-it-regions": {"intro": "Speel de quiz over de regio's van Italië gratis: tik op de kaart alle 20 regio's van Italië aan, van Valle d'Aosta en Lombardije in het noorden tot Sicilië en Sardinië. Een kaart die je snel leert. Schakel daarna over op Moeilijk en typ de naam van elke regio die oplicht.", "howTo": ["Boven de kaart verschijnt de naam van een regio: tik hem aan. Je hebt 3 pogingen per regio en na een foute tik zie je welke je raakte.", "Elk level heeft er 10: vind er 8 om het te halen. Vroege levels gebruiken de grootste, latere de kleine, tot je alle 20 kent.", "Zoom met twee vingers, het muiswiel of + en −, en sleep om te verschuiven. Heel kleine regio's hebben een cirkel die je kunt aantikken.", "Moeilijk: een regio licht op en je typt de naam, met suggesties terwijl je typt. Leer het me tekent een ring om het gebied waar je moet zoeken."], "tips": ["Leer de laars van boven naar beneden: eerst het noorden, dan het midden (Toscane, Umbrië, Marche, Lazio) en dan het zuiden.", "De twee grote eilanden zijn regio's op zich: Sicilië en Sardinië.", "Kleine regio's: Valle d'Aosta, Molise en Ligurië. Zoom in als dat nodig is."], "faq": [["Hoeveel regio's heeft Italië?", "20."], ["Welke regio is het grootst? En het kleinst?", "Sicilië is de grootste, Valle d'Aosta de kleinste."], ["Kan ik de namen intypen?", "Ja, op Moeilijk: een regio licht op en je typt de naam."]]},
+    "mapquiz-pl-voivodeships": {"intro": "Speel de quiz over de Poolse woiwodschappen gratis: tik op de kaart alle 16 woiwodschappen van Polen aan, van West-Pommeren en Pommeren aan de Oostzee tot Klein-Polen en Subkarpaten in het zuiden. Een kaart die je snel leert. Schakel daarna over op Moeilijk en typ elke naam.", "howTo": ["Boven de kaart verschijnt de naam van een woiwodschap: tik het aan. Je hebt 3 pogingen per woiwodschap en na een foute tik zie je welke je raakte.", "Elk level heeft er 10: vind er 8 om het te halen. Vroege levels gebruiken de grootste, latere de kleine, tot je alle 16 kent.", "Zoom met twee vingers, het muiswiel of + en −, en sleep om te verschuiven. Heel kleine woiwodschappen hebben een cirkel die je kunt aantikken.", "Moeilijk: een woiwodschap licht op en je typt de naam, met suggesties terwijl je typt. Leer het me tekent een ring om het gebied waar je moet zoeken."], "tips": ["Aan de Oostzeekust liggen West-Pommeren, Pommeren en Ermland-Mazurië.", "Mazovië, rond Warschau, is het grootste en ligt in het midden-oosten van de kaart.", "In het zuiden, van west naar oost: Neder-Silezië, Opole, Silezië, Klein-Polen en Subkarpaten."], "faq": [["Hoeveel woiwodschappen heeft Polen?", "16."], ["Welk woiwodschap is het grootst? En het kleinst?", "Mazovië is het grootste, Opole het kleinste."], ["Kan ik de namen intypen?", "Ja, op Moeilijk: een woiwodschap licht op en je typt de naam."]]},
+    "flags-capitals": {"intro": "Speel de hoofdsteden-quiz gratis: er verschijnt een land met de vlag en jij noemt de hoofdstad, van Parijs en Tokio tot Ouagadougou en Ulaanbaatar. Makkelijk en Gemiddeld geven 4 keuzes, op Moeilijk typ je de hoofdstad zelf, en elk level van 10 brengt minder bekende landen.", "howTo": ["Er verschijnt een land met de vlag: noem de hoofdstad. Makkelijk en Gemiddeld geven 4 keuzes; op Moeilijk typ je hem, met suggesties terwijl je typt.", "Elk level heeft 10 landen van over de hele wereld: heb er 8 goed om het te halen en het volgende te ontgrendelen. Vroege levels gebruiken de bekendste landen, latere de moeilijkere.", "Drie fouten en het level is voorbij. Je level wordt bewaard, dus je kunt later verdergaan.", "Leer het me geeft de eerste letter van de hoofdstad en haalt bij 4 keuzes twee foute antwoorden weg."], "tips": ["Leer de hoofdsteden die niet de grootste stad zijn: Canberra (niet Sydney), Ottawa (niet Toronto), Brasília (niet Rio de Janeiro), Ankara (niet Istanbul), Abuja (niet Lagos).", "Veel hoofdsteden delen de naam van het land: Mexico-Stad, Guatemala-Stad, Panama-Stad, Koeweit-Stad, Singapore, Monaco.", "Leer per regio: begin met Europa (probeer de hoofdsteden-quiz van Europa), dan Zuid-Amerika en daarna Afrika."], "faq": [["Hoeveel hoofdsteden zijn er?", "Eén voor elk van de 194 landen in de quiz. Een paar landen hebben er meer dan één en de quiz accepteert ook de andere namen."], ["Kan ik de namen in mijn eigen taal typen?", "Ja: typ de hoofdstad in je eigen taal of in het Engels. Gangbare spellingen werken ook."], ["Is er een versie alleen voor Europa?", "Ja, de hoofdsteden-quiz van Europa vraagt alleen naar Europese landen."]]},
+    "flags-capitals-europe": {"intro": "Speel de quiz over hoofdsteden van Europa gratis: er verschijnt een Europees land met zijn vlag en jij noemt de hoofdstad, van Lissabon en Madrid tot Moskou, Reykjavik en Valletta. Makkelijk en Gemiddeld geven 4 keuzes, op Moeilijk typ je de hoofdstad zelf, en elk level van 10 brengt lastigere landen.", "howTo": ["Er verschijnt een land met zijn vlag: noem de hoofdstad. Makkelijk en Gemiddeld geven 4 keuzes; op Moeilijk typ je hem zelf, met suggesties terwijl je typt.", "Elk level heeft 10 landen uit Europa: heb er 8 goed om het te halen en het volgende level te ontgrendelen. De eerste levels gebruiken de bekendste landen, latere de lastigere.", "Na drie fouten is het level voorbij. Je level wordt bewaard, dus je kunt later verdergaan.", "Leer het me geeft de eerste letter van de hoofdstad en haalt bij 4 keuzes twee foute antwoorden weg."], "tips": ["De lastige: de hoofdstad van Zwitserland is Bern, van Turkije Ankara, van Malta Valletta en van Liechtenstein Vaduz.", "Koppel buren aan elkaar: Bratislava en Wenen zijn de dichtstbijzijnde hoofdsteden van Europa, nog geen 55 km van elkaar.", "De Baltische hoofdsteden van noord naar zuid: Tallinn, Riga, Vilnius."], "faq": [["Welke landen zitten in de Europa-quiz?", "De landen van Europa plus Turkije en Rusland, zoals de meeste quizzen ze rekenen."], ["Wat is de hoofdstad van Zwitserland?", "Bern."], ["Kan ik de namen typen?", "Ja, op Moeilijk: typ de hoofdstad, met suggesties terwijl je typt."]]},
+    "wordsearch-kids": {
+      intro:
+        "Een gratis woordzoeker voor kinderen, met grote letters, korte alledaagse woorden en bij elk woord een plaatje. Zo weten ook beginnende lezers waar ze naar moeten zoeken. Thema’s zijn onder andere huisdieren, boerderijdieren, fruit, speelgoed, kleuren en voertuigen.",
+      howTo: [
+        "Kijk naar de woorden onderaan. Bij elk woord staat een plaatje als hulp.",
+        "Zoek het woord tussen de letters en veeg met je vinger eroverheen, of tik op de eerste en dan op de laatste letter.",
+        "Heb je een woord gevonden? Dan licht het op en wordt het van de lijst doorgestreept. Vind ze allemaal om te winnen!",
+        "Bij 6 × 6 zitten 4 woorden verstopt die alleen van links naar rechts lopen. Bij 8 × 8 zitten 6 woorden verstopt die horizontaal en verticaal lopen.",
+        "Kom je er niet uit? Tik op Leer het me en Hops de schildpad laat zien waar een woord begint.",
+      ],
+      tips: [
+        "Begin met het raster van 6 × 6 en probeer 8 × 8 als het makkelijk gaat.",
+        "Zoek eerst de beginletter van een woord en kijk dan naar de letters ernaast.",
+        "Zeg elk woord hardop en wijs het plaatje aan voordat je het gaat zoeken.",
+        "Voor volwassenen: laat je kind zelf slepen en help door de woorden samen te lezen.",
+      ],
+      faq: [
+        ["Voor welke leeftijd is deze woordzoeker?", "Voor kinderen die leren lezen, ongeveer van 5 tot 9 jaar. Het raster van 6 × 6 past bij beginners en 8 × 8 is net wat uitdagender."],
+        ["Hebben kinderen een account nodig?", "Nee. Je speelt meteen in de browser, zonder iets te downloaden en zonder je aan te melden."],
+        ["Kunnen kinderen op een tablet of telefoon spelen?", "Ja. Het raster is gemaakt voor aanraking, met grote letters waar je makkelijk overheen kunt slepen."],
+        ["Welke thema’s zijn er?", "Huisdieren, boerderijdieren, de dierentuin, de zee, fruit, eten, speelgoed, kleuren, beestjes, de lucht en voertuigen, in acht talen."],
+      ],
+    },
+  },
+  sv: {
+    "xmasquiz-newyear": {
+      intro:
+        "Ett gratis nyårsquiz till festen: 40 frågor om hur världen firar nytt år (12 druvor i Spanien, 108 klockslag i Japan, krossade tallrikar i Danmark), var kalendern kommer ifrån, tur-mat och fyrverkeriernas kemi. Visa det på tv:n och spela i lag, skicka en telefon runt i rummet eller dela en länk så att upp till 8 vänner svarar på sina egna telefoner. En liten klocka på startkortet räknar ner till din egen midnatt.",
+      howTo: [
+        "Tryck på ett av de fyra svaren innan tidsfältet tar slut: rätt svar ger 100 poäng, plus upp till 100 för snabbhet.",
+        "Efter varje fråga ser du rätt svar och en rolig fakta om traditionen.",
+        "Spela själv, skicka en telefon runt i rummet i Partyläge eller välj Online så att upp till 8 personer svarar samtidigt på sina egna telefoner.",
+      ],
+      tips: [
+        "Visa quizet på den största skärmen och spela i lag: en person trycker på det svar som laget är överens om.",
+        "Börja ungefär en halvtimme före midnatt: en runda på 20 frågor tar slut precis lagom till nedräkningen.",
+        "Online får alla samma fråga samtidigt, och de första som svarar rätt får en bonus.",
+      ],
+      faq: [
+        ["Är nyårsquizet gratis?", "Ja. Det är gratis i webbläsaren på mobil, surfplatta, dator eller tv, utan nedladdning och utan konto."],
+        ["Kan vi spela med vänner som inte är på festen?", "Ja. Välj Online och skicka länken: upp till 8 personer svarar på samma frågor samtidigt, var och en på sitt språk."],
+        ["Var kan jag läsa frågorna och svaren?", "I vår guide med nyårsfrågor finns alla 40 med svar, redo att läsas upp."],
+      ],
+    },
+    "bingo-newyear": {
+      intro:
+        "Nyårsbingo, gratis: spela online med vänner som inte kan vara med, eller kör partyspelet hemma med nummerutroparen på tv:n och utskrivbara bingobrickor. Guldkulor och midnattsblå brickor, 75 eller 90 kulor och upp till 8 spelare online.",
+      howTo: [
+        "Spela mot Hops och vänner på en enhet, eller välj Online och skicka länken (upp till 8 spelare).",
+        "Markera numren när de ropas ut. På Lätt markerar spelet dem åt dig.",
+        "Ropa Bingo när du fyllt en rad (eller hela brickan vid 90 kulor). Till festen använder du nummerutroparen på tv:n och skriver ut 6 brickor.",
+      ],
+      tips: [
+        "På fest: visa nummerutroparen på den största skärmen och låt rösten läsa upp numren.",
+        "Små priser för en rad, två rader och full bricka gör att alla håller igång till slutet.",
+        "Spela en snabb runda klockan 23.45 så att vinnaren hinner koras strax före midnatt.",
+      ],
+      faq: [
+        ["Är nyårsbingot gratis?", "Ja. Det är gratis i webbläsaren, utan pengar, registrering eller nedladdning."],
+        ["Kan jag skriva ut bingobrickor till nyår?", "Ja. Öppna nummerutroparen och välj Skriv ut för att få 6 bingobrickor redo till festen."],
+      ],
+    },
+    "wordsearch-newyear": {
+      intro:
+        "Ordletare med nyårstema, gratis i webbläsaren: hitta nedräkningen, konfettin, fyrverkerierna och festmaten. Fyra ordlistor (nyårsafton, fyrverkerier, nya början och festmat), rutnät för Lätt, Medel och Svår och ett nytt pussel varje spel.",
+      howTo: [
+        "Välj Lätt, Medel eller Svår: större rutnät gömmer fler ord i fler riktningar.",
+        "Dra över bokstäverna i ett ord från listan (eller tryck på dess första och sista bokstav).",
+        "Hitta alla ord för att klara pusslet. Ledtråd visar var ett ord börjar.",
+      ],
+      tips: [
+        "Leta efter de ovanliga bokstäverna först: ett Z, ett X eller en dubbelbokstav sticker ut.",
+        "Långa ord som NEDRÄKNING är lättare att få syn på än korta.",
+        "På Svår går orden också bakåt och diagonalt: skanna åt alla håll.",
+      ],
+      faq: [
+        ["Är nyårsordletaren gratis?", "Ja. Den är gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan att skriva ut något."],
+        ["Passar den för barn?", "Ja. Lätt har ett litet rutnät med ord som bara går i sidled och uppifrån och ner."],
+      ],
+    },
+    "crossword-christmas": {
+      intro:
+        "Gratis julkorsord med ledtrådar om tomten, renarna, julsånger, mistel och julmiddagen. Varje runda bygger ett nytt rutnät av över 40 julord, så du kan spela om och om igen. Välj Lätt, Medel eller Svår, tryck på en ruta och skriv. Du behöver inte ladda ner något.",
+      howTo: [
+        "Välj Lätt (5 ord), Medel (8) eller Svår (12).",
+        "Tryck på en ruta för att välja ett ord och läsa ledtråden. Tryck igen för att växla mellan vågrätt och lodrätt.",
+        "Skriv in svaret. Fyll i alla ord för att lösa korsordet. Ledtråd visar en bokstav om du kör fast.",
+      ],
+      tips: [
+        "Börja med de korta orden: svar på tre eller fyra bokstäver som JUL eller SNÖ ger dig bokstäver till de långa.",
+        "Ledtrådar där du fyller i ett ord (Jul, jul, strålande ___) brukar gå snabbast.",
+        "Lär mig pekar ut den ledtråd som är lättast att knäcka just nu.",
+      ],
+      faq: [
+        ["Är julkorsordet gratis?", "Ja. Det är gratis i webbläsaren, utan registrering och nedladdning, på mobiler och datorer."],
+        ["Passar det för barn?", "Ja. Lätt har fem korta ord och ledtrådarna är familjevänliga, så det funkar för barn och vuxna tillsammans."],
+        ["Får jag ett nytt korsord varje gång?", "Ja. Varje runda väljer ord från jullistan och bygger ett nytt rutnät."],
+      ],
+    },
+    "jigsaw-christmas": {
+      intro:
+        "Gratis julpussel av åtta klassiska målningar: Bruegels Jägarna i snön, en julmarknad i Wien, Carl Larssons Julafton, skridskoåkare i Central Park, Stilla natt och fler. Välj en målning, välj Lätt, Medel eller Svår och dra bitarna på plats. Titel och konstnär visas under pusslet, och du behöver inte ladda ner något.",
+      howTo: [
+        "Tryck på Bild för att välja en målning och sedan en storlek: Lätt (12 bitar), Medel (35) eller Svår (63).",
+        "Dra bitar från brickan till spelplanen. En bit på rätt plats snäpper fast.",
+        "Lägg klart bilden för att vinna. Kanterna först är det klassiska sättet att börja.",
+      ],
+      tips: [
+        "Sortera ut kantbitarna först och bygg ramen.",
+        "Gruppera bitarna efter färg: himmel, snö, kappor, granen.",
+        "På Lätt och Medel visar en svag skugga av bilden var bitarna hör hemma.",
+      ],
+      faq: [
+        ["Är de här julmålningarna fria att använda?", "Ja. De är alla allmän egendom: konstnärerna dog för länge sedan, och bilderna kommer från museers öppna samlingar och Wikimedia Commons."],
+        ["Vilka julmålningar finns det?", "Stilla natt (Viggo Johansen), Jägarna i snön (Pieter Bruegel), Julmarknad Am Hof (Carl Wenzel Zajicek), Central Park på vintern (Currier & Ives), Julafton (Carl Larsson), Avercamps skridskoåkare, Schweitzers julmarknad i Strasbourg och Tidemands norska jul."],
+        ["Kan jag tävla mot en vän?", "Ja. Välj Online och skicka länken: ni bygger samma pussel samtidigt."],
+      ],
+    },
+    "solitaire-christmas": {
+      intro:
+        "Julpatiens är klassisk patiens (Klondike) i julskrud: ett grönt filtbord med snö i hörnen och kortbaksidor som ser ut som julklappar. Bygg de fyra grundhögarna från ess till kung, gratis och utan nedladdning. Lätt vänder ett kort i taget, Medel och Svår vänder tre.",
+      howTo: [
+        "Flytta kort till kolumnerna i växlande färger, nedåt från kung till ess.",
+        "Tryck på högen för att vända kort. Flytta ess till grundhögarna och bygg varje färg upp till kung.",
+        "Få alla kort till grundhögarna för att vinna. Ångra finns alltid till hands.",
+      ],
+      tips: [
+        "Vänd de nedvända korten först, för de gömmer korten du behöver.",
+        "Fyll en tom kolumn bara med en kung som du kan ha nytta av.",
+        "Fastnat? Lär mig visar ett bra nästa drag.",
+      ],
+      faq: [
+        ["Är julpatiens samma sak som vanlig patiens?", "Ja, reglerna är den klassiska patiensen. Bara bordet och kortbaksidorna har julstuk."],
+        ["Är det gratis?", "Ja, gratis i webbläsaren på mobil, surfplatta och dator, utan konto."],
+        ["Finns det något julspel med kort för hela familjen?", "Testa Julbingo eller Julquiz: alla spelar samtidigt, på en telefon eller online."],
+      ],
+    },
+    "mahjong-christmas": {
+      intro:
+        "Julmahjong är mahjong med brickorna staplade som en julgran, med en guldstjärna överst och röda brickkanter på en djupröd duk. Para ihop lediga brickor tills granen är kal. Varje spel går att klara, det är gratis och du behöver inte ladda ner något.",
+      howTo: [
+        "Tryck på två likadana brickor som är lediga: inget ovanpå och en fri sida åt vänster eller höger.",
+        "Två valfria blommor passar ihop, och två valfria årstider också.",
+        "Rensa hela granen för att vinna. Inga drag kvar? Blanda blandar om brickorna som finns kvar.",
+      ],
+      tips: [
+        "Jobba uppifrån och ned i granen: de översta lagren frigör flest brickor.",
+        "När tre likadana är lediga, ta paret som frigör ännu en bricka.",
+        "Lätt tonar ned brickor som du inte kan ta än. Lär mig visar ett bra par.",
+      ],
+      faq: [
+        ["Är julmahjong samma sak som vanlig mahjong?", "Ja, reglerna är desamma. Brickorna är staplade som en julgran i tre storlekar, på ett julbord."],
+        ["Går alla brädor att lösa?", "Ja. Varje spel byggs baklänges från ett tomt bräde, så det går alltid att klara."],
+        ["Är det gratis?", "Ja, gratis i webbläsaren på mobil, surfplatta och dator, utan konto."],
+      ],
+    },
+    "hopsketch-christmas": {
+      intro:
+        "Ett gratis juligt ritspel: en person ritar ett julord (en ren, en snöglob, tomten som fastnat i skorstenen) och alla andra tävlar om att gissa det. Julcharader med penna i stället för mimik. Spela online, var och en på sin telefon, eller skicka en telefon runt bordet. 2 till 8 spelare.",
+      howTo: [
+        "Välj På samma telefon och skicka telefonen vidare, eller Online och skicka länken till familjen (julorden är redan valda).",
+        "Den som ritar väljer ett av tre julord: lätt, medel eller svårt, för mer poäng.",
+        "Alla skriver gissningar. Bokstäver på rätt plats fyller i dina luckor. Den som först skriver rätt ord vinner rundan, och den som ritar får hälften av poängen.",
+      ],
+      tips: [
+        "Rita formen först och detaljerna sedan: en triangel och en stjärna säger redan julgran.",
+        "För långa uttryck: rita delarna i ordning och låt gissarna bygga ihop meningen.",
+        "Gissare: testa det mest självklara julordet först, sedan andra namn det kan gå under.",
+      ],
+      faq: [
+        ["Hur spelar man ett juligt ritspel?", "En person ritar ett julord utan bokstäver eller siffror och de andra gissar. Här väljer spelet orden, tar tid på varje teckning och håller poängen, online eller på en telefon."],
+        ["Är det som julcharader?", "Ja, men du ritar i stället för att agera. Det funkar bra för familjen, videosamtal och fester där alla inte vill resa sig upp."],
+        ["Kan släkt och vänner långt bort vara med?", "Ja. Välj Online, skicka länken, så kan upp till 8 personer rita och gissa från sina egna telefoner eller datorer."],
+      ],
+    },
+    "scramble-christmas": {
+      intro:
+        "Ett gratis julanagram att spela online: lista ut julord som SLÄDE, GLITTER, SNÖGUBBE och POLKAGRIS, ett blandat ord i taget. Fyra julordslistor (jul, vintersaga, julmat och tomtens verkstad), tre nivåer från Lätt till Svår och nya ord varje spel, så du behöver inte skriva ut något.",
+      howTo: [
+        "Välj Lätt, Medel eller Svår. Varje runda har 6 till 8 julord med samma tema, och temat är din ledtråd.",
+        "Tryck på bokstäverna i rätt ordning för att stava ordet. Tryck på en placerad bokstav för att ta tillbaka den.",
+        "Lös alla ord för att klara rundan. Snabba svar håller kombon igång, och en ledtråd lägger nästa bokstav åt dig.",
+      ],
+      tips: [
+        "Leta efter vanliga ändelser först: -ARE, -NING, -AR och -ER hamnar ofta sist.",
+        "Säg bokstäverna högt: när du hör dem kan ordet plötsligt dyka upp.",
+        "Lätt visar första bokstaven, vilket passar yngre spelare.",
+      ],
+      faq: [
+        ["Finns det ett julanagram att skriva ut?", "Det här spelar du på skärmen och det ger nya ord varje spel. Vill du ha en utskrivbar lista med svar finns vår guide med julanagram och 30 pussel."],
+        ["Passar det barn?", "Lätt har korta julord och visar första bokstaven. Svår har långa ord som MISTEL för de vuxna."],
+        ["Kan vi tävla mot varandra?", "Ja. Välj Online och skicka länken: alla löser samma ord samtidigt."],
+      ],
+    },
+    "bingo-christmas": {
+      intro:
+        "Julbingo, gratis: spela online med familjen var de än är, spela mot Hops och hans vänner, eller öppna Utropare och kör julbingo hemma med utskrivbara brickor. Välj bingo med 75 bollar (amerikanskt) eller 90 bollar (brittiskt), markera numren och ropa först för varje pris.",
+      howTo: [
+        "Välj 75 eller 90 bollar och hur snabbt bollarna kommer.",
+        "Markera numren på din bricka när de ropas ut, och gör anspråk på varje pris först: en rad, sedan hela brickan (90 bollar: en rad, två rader, full bricka).",
+        "För ett spel runt bordet väljer du Utropare, skriver ut sex julbrickor och visar tavlan på tv:n.",
+      ],
+      tips: [
+        "Låt den yngsta trycka på Nästa boll i läget Utropare: det är det roligaste jobbet.",
+        "Små priser för varje rad får alla att spela vidare ända till full bricka.",
+      ],
+      faq: [
+        ["Hur spelar man julbingo?", "Som vanlig bingo: varje spelare har en bricka, nummer dras ett i taget, och den som först fyller en rad eller hela brickan vinner det priset. Här i julfärger, online eller hemma."],
+        ["Kan jag skriva ut brickor till julbingo?", "Ja. I läget Utropare trycker du på Skriv ut 6 brickor för ett ark med nya brickor, och ropar ut spelet från mobilen, surfplattan eller tv:n."],
+      ],
+    },
+    "bingo-caller": {
+      intro:
+        "En gratis bingomaskin online: dra kulorna en i taget, se alla utropade nummer på en tavla, låt varje nummer läsas upp och skriv ut brickor till spelarna. Fungerar för bingo med 75 kulor (USA) och 90 kulor (Storbritannien, tombola, loto), på mobil, surfplatta, dator eller tv.",
+      howTo: [
+        "Välj 75 eller 90 kulor.",
+        "Tryck på Nästa kula för varje nummer, eller slå på Autodragning och välj hastighet.",
+        "Kontrollera vinnarens bricka mot tavlan, där alla utropade nummer är tända. Nytt spel nollställer kulorna.",
+      ],
+      tips: [
+        "Casta skärmen till en tv så att alla ser tavlan.",
+        "Slå på Läs upp så hjälper maskinen till att ropa ut numren.",
+      ],
+      faq: [
+        ["Vad är en bingomaskin?", "Det som drar numren och ropar ut dem, förr en person med en trumma, nu ett verktyg. Den här drar numren slumpmässigt, visar tavlan och läser upp varje nummer."],
+        ["Kan jag skriva ut bingobrickor gratis?", "Ja. Tryck på Skriv ut 6 kort för ett utskrivbart ark. Skriv ut igen för fler, varje bricka är unik."],
+      ],
+    },
+    "wordsearch-christmas": {
+      intro:
+        "En gratis ordletare med jultema att spela online: hitta julord som tomten, släden, renen, glitter och pepparkakor gömda vågrätt, lodrätt och diagonalt. Fyra ordlistor (jul, vintersaga, julmat och tomtens verkstad), tre storlekar från Lätt till Svår och ett nytt rutnät varje spel, så du slipper skriva ut något.",
+      howTo: [
+        "Välj Lätt, Medel eller Svår. Varje rutnät gömmer 8 till 14 julord ur ett tema.",
+        "Dra över ett ord, eller tryck på dess första och sista bokstav. Orden går vågrätt, lodrätt, diagonalt och, på Svår, bakifrån.",
+        "Hitta alla ord på listan för att klara spelet. Snabba fynd håller kombon igång och ger fler poäng.",
+      ],
+      tips: [
+        "Börja med ovanliga bokstäver, de sticker ut i rutnätet.",
+        "Långa ord är lättast att upptäcka tidigt, innan rutnätet fylls av markeringar.",
+        "Kört fast? En ledtråd tänder första bokstaven i ett ord du inte har hittat.",
+      ],
+      faq: [
+        ["Finns det en ordletare med jultema att skriva ut?", "Den här spelas på skärmen och gör ett nytt rutnät varje gång, så du får aldrig slut på pussel. Den är gratis på mobil, surfplatta eller dator och du behöver inte skriva ut något."],
+        ["Passar den för barn?", "Lätt har korta julord på ett mindre rutnät, vilket passar yngre spelare. Svår är en riktig utmaning för vuxna."],
+        ["Vilka julord finns med?", "Jul (tomte, släde, ängel, stjärna), vinter (snögubbe, istapp, vantar), julmat (glögg, risgrynsgröt, kastanjer) och tomtens verkstad (leksaker, band, Rudolf)."],
+      ],
+    },
+    "xmasquiz-movies": {
+      intro:
+        "Julfilmsquiz med svar: 24 frågor om julfilmerna alla ser, från Ensam hemma och Elf till Polarexpressen, Klaus, Die Hard och Mupparnas julsaga. Fyra svarsalternativ per fråga, en klocka för bonuspoäng och ett Partyläge för familjen eller onlinespel för upp till 8.",
+      howTo: [
+        "Tryck på ett av de fyra svaren innan tidsstapeln tar slut: rätt svar ger 100 poäng, plus upp till 100 för fart.",
+        "Efter varje fråga ser du rätt svar, ofta med en rolig fakta.",
+        "Spela själv, turas om på en telefon i Partyläge, eller välj Online för upp till 8 personer som svarar samtidigt.",
+      ],
+      tips: [
+        "Läs alla fyra svaren innan du trycker.",
+        "Säg det högt: att prata igenom det väcker minnet.",
+        "Vill du ha en blandning? Huvudsidan för Julquiz har alla paket.",
+      ],
+      faq: [
+        ["Vilka är bra frågor till en julfilmsquiz?", "Vart Kevins familj flyger i Ensam hemma (Paris), vem som spelar Buddy i Elf (Will Ferrell) och vad Jesper jobbar med i Klaus (brevbärare) finns alla i quizet, med 21 frågor till."],
+        ["Kan vi spela tillsammans?", "Ja: i Partyläge skickas en telefon runt bordet, och med Online kan upp till 8 personer spela från sina egna telefoner via en länk."],
+        ["Är det gratis?", "Ja, gratis i webbläsaren på mobil, surfplatta eller dator, utan konto och utan nedladdning."],
+      ],
+    },
+    "xmasquiz-riddles": {
+      intro:
+        "Julgåtor med svar: 25 gåtor av typen ”Vem eller vad är jag?” om sådant man ser till jul, från granen och julstrumpan till snögubben, skorstenen och adventskalendern. Varje gåta har fyra svarsalternativ, så de passar både barn och vuxna.",
+      howTo: [
+        "Tryck på ett av de fyra svaren innan tidsstapeln tar slut: rätt svar ger 100 poäng, plus upp till 100 för fart.",
+        "Efter varje fråga ser du rätt svar, ofta med en rolig fakta.",
+        "Spela själv, turas om på en telefon i Partyläge, eller välj Online för upp till 8 personer som svarar samtidigt.",
+      ],
+      tips: [
+        "Läs alla fyra svaren innan du trycker.",
+        "Säg det högt: att prata igenom det väcker minnet.",
+        "Vill du ha en blandning? Huvudsidan för Julquiz har alla paket.",
+      ],
+      faq: [
+        ["Vilka julgåtor passar för barn?", "”Jag har en morot till näsa och kol till ögon, och jag försvinner när solen kommer fram” (en snögubbe) är en favorit. Här finns 25 gåtor, var och en med fyra svarsalternativ."],
+        ["Kan vi spela tillsammans?", "Ja: i Partyläge skickas en telefon runt bordet, och med Online kan upp till 8 personer spela från sina egna telefoner via en länk."],
+        ["Är det gratis?", "Ja, gratis i webbläsaren på mobil, surfplatta eller dator, utan konto och utan nedladdning."],
+      ],
+    },
+    "xmasquiz-emoji": {
+      intro:
+        "En julquiz med emojis: gissa julfilmen eller julsången utifrån tre eller fyra emojis, som ett hus, en pojke och ett flygplan för Ensam hemma. 15 pussel med fyra svarsalternativ vardera, att spela själv, på en telefon eller online med upp till 8.",
+      howTo: [
+        "Tryck på ett av de fyra svaren innan tidsstapeln tar slut: rätt svar ger 100 poäng, plus upp till 100 för fart.",
+        "Efter varje fråga ser du rätt svar, ofta med en rolig fakta.",
+        "Spela själv, turas om på en telefon i Partyläge, eller välj Online för upp till 8 personer som svarar samtidigt.",
+      ],
+      tips: [
+        "Läs alla fyra svaren innan du trycker.",
+        "Säg det högt: att prata igenom det väcker minnet.",
+        "Vill du ha en blandning? Huvudsidan för Julquiz har alla paket.",
+      ],
+      faq: [
+        ["Vad är en julquiz med emojis?", "Du ser några emojis och gissar vilken julfilm eller julsång de står för. 🔔🔔🛷 är Jingle Bells och 🏠👦🧳✈️ är Ensam hemma."],
+        ["Kan vi spela tillsammans?", "Ja: i Partyläge skickas en telefon runt bordet, och med Online kan upp till 8 personer spela från sina egna telefoner via en länk."],
+        ["Är det gratis?", "Ja, gratis i webbläsaren på mobil, surfplatta eller dator, utan konto och utan nedladdning."],
+      ],
+    },
+    "solitaire-turn-3": {
+      intro:
+        "Patiens med tre kort (Klondike, turn 3) är klassisk patiens där du vänder tre kort åt gången från leken och bara det översta kan spelas. Det är det traditionella sättet att spela och ett rejält steg upp från ett kort i taget. Varje given här har kontrollerats av en lösare, så varje spel du startar går att vinna.",
+      howTo: [
+        "Flytta alla 52 korten till de fyra högarna högst upp och bygg varje färg från ess till kung.",
+        "På de sju kolumnerna bygger du nedåt i omväxlande färger (en röd nia på en svart tia). Hela rader med uppvända kort kan flyttas tillsammans, och bara en kung får läggas i en tom kolumn.",
+        "Tryck på leken för att vända tre kort. Bara det översta av de tre kan spelas. Spela det, så blir kortet under fritt.",
+        "När leken är slut trycker du på den tomma platsen för att vända tillbaka kasthögen och gå igenom den igen, så många gånger du behöver.",
+        "Medel är de snällare givarna med tre kort. Svår är de givar som tog längst tid för vår lösare att knäcka. Ångra finns alltid, och med Lär mig visar Hops ett bra drag och förklarar varför.",
+      ],
+      tips: [
+        "Lär dig leken: när du vänder tre åt gången ser du bara vart tredje kort, så samma kort dyker upp varje varv tills du spelar ett från kasthögen. Spelar du ett enda kort därifrån ändras hela ordningen, och nya kort kommer inom räckhåll.",
+        "Gör alla användbara drag på bordet innan du vänder leken. Ett kort som frigörs i en kolumn kan öppna vägen för kortet du behöver från kasthögen.",
+        "Spara en tom kolumn bara när en kung är redo att läggas i den.",
+        "Skicka inte hem låga kort för snabbt. En trea eller fyra på bordet kan vara den enda platsen för ett kort av andra färgen från kasthögen.",
+      ],
+      faq: [
+        ["Vad är Klondike med tre kort?", "Det är Klondike-patiens där du vänder tre kort åt gången: varje tryck på leken vänder tre kort, och bara det översta kan spelas. Det kallas också turn 3 eller patiens med tre kort."],
+        ["Är tre kort svårare än ett kort?", "Ja. Du når bara vart tredje kort varje varv, så det är mycket viktigare att planera. På GameLake har varje giv med tre kort lösts av en dator först, så det finns alltid en väg till vinst."],
+        ["Hur många gånger kan jag gå igenom leken?", "Hur många gånger du vill. När leken är slut trycker du på dess plats för att vända tillbaka kasthögen."],
+        ["Var kan jag spela med ett kort?", "På huvudsidan för Patiens: Lätt och Dagens pussel vänder ett kort i taget."],
+      ],
+    },
+    "spider-4-suits": {
+      intro:
+        "Harpan med 4 färger är expertversionen av Harpan: alla fyra färgerna, två kortlekar och tio kolumner, och bara rader i en och samma färg kan flyttas tillsammans. Det krävs tålamod och mycket Ångra, och alla givar med 4 färger går inte att vinna, vilket gör varje seger extra skön.",
+      howTo: [
+        "104 kort delas ut: 54 i tio kolumner, där bara det understa kortet i varje är uppvänt, och 50 ligger kvar i leken för fem nya givar.",
+        "Lägg valfritt kort på ett kort som är ett steg högre, oavsett färg. En hjärter sju kan läggas på en klöver åtta.",
+        "Bara en rad i samma färg och i rätt ordning flyttas som en grupp. Blandade rader måste plockas isär ett kort i taget.",
+        "Bygg en rad från kung ner till ess i en färg, så försvinner den från bordet. Rensa alla åtta rader för att vinna.",
+        "Tryck på leken för att dela ut ett kort på varje kolumn (går inte om en kolumn är tom). Med nivåknapparna kan du när som helst växla mellan 1, 2 och 4 färger.",
+      ],
+      tips: [
+        "Bygg i samma färg så fort du kan välja. En rad i en färg kan flyttas, en blandad sitter fast tills du reder ut den.",
+        "Tomma kolumner är ditt bästa verktyg. Använd en för att flytta runt rader och vända nedvända kort innan du fyller den för gott.",
+        "Börja med kolumnerna som har flest nedvända kort. De gömmer korten du behöver senare.",
+        "Städa upp innan du delar ut en ny rad: varje utdelning lägger ett kort på varje kolumn och kan begrava en rad du var på väg att avsluta.",
+        "Med 4 färger lönar det sig att testa ett upplägg och ångra om det inte leder någonstans. Ångra är obegränsat här.",
+      ],
+      faq: [
+        ["Hur svårt är Harpan med 4 färger?", "Det är den svåraste nivån i Harpan. Med fyra färger blir de flesta rader blandade, så du har betydligt färre drag. Duktiga spelare vinner en hel del spel, men inte alla."],
+        ["Går alla spel med 4 färger att vinna?", "Nej. Vissa givar med 4 färger saknar lösning helt. Om du kört fast efter att ha testat några upplägg med Ångra är det bara att starta ett nytt spel."],
+        ["Vad är skillnaden mellan 1, 2 och 4 färger?", "Antalet färger i de två kortlekarna. Med 1 färg är alla kort spader, så alla rader går att flytta. Med 2 färger gäller det ungefär hälften. Med 4 färger måste du bygga noga i samma färg för att kunna flytta något alls."],
+        ["Är det gratis?", "Ja. Spela Harpan med 4 färger gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+      ],
+    },
+    "spider-1-suit": {
+      intro:
+        "Harpan med 1 färg är den lugna versionen av Harpan: två kortlekar med bara spader, så varje rad du bygger går att flytta. Det är det bästa sättet att lära sig hur Harpan funkar, och de flesta spel går att vinna.",
+      howTo: [
+        "104 spader delas ut: 54 i tio kolumner (bara det understa kortet är uppvänt) och 50 ligger kvar i leken för fem nya givar.",
+        "Lägg valfritt kort på kortet som är ett steg högre. Med en färg flyttas varje rad i rätt ordning tillsammans.",
+        "Bygg en hel rad från kung ner till ess, så försvinner den från bordet. Rensa alla åtta rader för att vinna.",
+        "Tryck på leken för att dela ut ett nytt kort på varje kolumn. Det går inte om en kolumn är tom.",
+        "När du vill ha mer utmaning byter du till 2 eller 4 färger med nivåknapparna.",
+      ],
+      tips: [
+        "Frigör de nedvända korten först. Varje kort du vänder ger dig fler val.",
+        "Med en tom kolumn kan du dela en lång rad och bygga upp den på ett bättre ställe.",
+        "Lägg kort på det högsta möjliga kortet: en sexa på en sjua är bättre än att lämna den ensam.",
+        "Gör de drag du har innan du delar ut en ny rad, för varje utdelning landar överst på alla kolumner.",
+      ],
+      faq: [
+        ["Är Harpan med 1 färg lätt?", "Det är den lättaste nivån i Harpan och ett bra ställe att börja på. Du behöver fortfarande planera, men nästan alla spel går att vinna."],
+        ["Vad betyder 1 färg i Harpan?", "Båda kortlekarna består bara av spader, så du behöver aldrig tänka på att matcha färger: vilken rad som helst i rätt ordning kan flyttas."],
+        ["Hur vinner jag i Harpan?", "Bygg åtta rader från kung till ess. Varje färdig rad försvinner från bordet, och du vinner när bordet är tomt."],
+        ["Kan jag spela de svårare versionerna?", "Ja. Välj 2 färger eller 4 färger med knapparna ovanför bordet, eller öppna sidan Harpan med 4 färger."],
+      ],
+    },
+    "wordsearch-hard": {
+      intro:
+        "Svåra ordletare för dig som tycker att vanliga rutnät är för enkla. På Svår får du rutnät på 12×12 med ord i alla åtta riktningar, även baklänges. Expert går upp till 14×14 med längre ord, bokstäver hämtade från de dolda orden och lockbeten som börjar som ett ord och sedan spårar ur.",
+      howTo: [
+        "Hitta alla ord i listan som gömmer sig i rutnätet. Orden kan gå vågrätt, lodrätt, diagonalt och baklänges.",
+        "Dra över ett ord för att ringa in det, eller tryck på första bokstaven och sedan på sista.",
+        "Svår: rutnät på 12×12, 11 ord. Expert: rutnät på 14×14, 12 ord med fyra bokstäver eller fler.",
+        "På Expert gäller det att se upp för lockbeten: första bokstäverna i ett riktigt ord, lagda i en annan riktning och sedan avbrutna. Kontrollera hela ordet innan du drar.",
+        "Du får tre ledtrådar per spel, och i Lär mig förklarar Hops vilket ord som är lättast att hitta härnäst och varför.",
+      ],
+      tips: [
+        "Leta efter den ovanligaste bokstaven i ett ord, inte den första. På Expert är rutnätet byggt av de dolda ordens egna bokstäver, så vanliga begynnelsebokstäver finns överallt.",
+        "Kolla baklänges också: läs ordets två sista bokstäver som ett par, för många ord gömmer sig från höger till vänster eller nerifrån och upp.",
+        "Sök efter ett mönster, rad för rad eller kolumn för kolumn, i stället för att hoppa runt i rutnätet.",
+        "Dubbla bokstäver (som LL, SS eller EE) är lättare att få syn på än enstaka. Börja med att jaga dem.",
+      ],
+      faq: [
+        ["Vad gör en ordletare svår?", "Ett större rutnät, fler ord, ord i alla åtta riktningar inklusive baklänges och bokstäver som ser ut som riktiga ord. Expert har allt det här."],
+        ["Åt hur många håll kan orden gå?", "Åtta: vänster till höger, höger till vänster, uppåt, nedåt och de fyra diagonalerna."],
+        ["Vad är lockbeten?", "På Expert gömmer sig några falska starter i rutnätet: början på ett riktigt ord som bryts av. De gör det mycket svårare att skanna efter första bokstäver."],
+        ["Är det gratis?", "Ja. Svår ordletare är gratis i webbläsaren, på mobil eller dator, utan nedladdning och utan konto."],
+      ],
+    },
+    "mapquiz-europe": {"intro": "Spela geografiquiz över Europa gratis: tryck på Europas länder på kartan, 46 stycken, från Ryssland och Turkiet till mikrostaterna Vatikanstaten, San Marino, Monaco, Liechtenstein och Andorra. Börja med de stora länderna och jobba dig ner till de små, nivå för nivå, eller byt till Svår och skriv namnet på landet som lyser upp.", "howTo": ["Kartan visar Europa. Ett lands namn visas ovanför kartan: tryck på det landet. Du får trycka 3 gånger per land.", "Varje nivå har 10 länder: hitta 8 för att klara den. De första nivåerna har de största länderna, de senare de små.", "Zooma med två fingrar, mushjulet eller + och −, och dra för att flytta kartan. Små länder har en cirkel som du kan trycka på.", "Svår: ett land lyser upp och du skriver dess namn. Lär mig ritar en ring runt området där du ska leta."], "tips": ["Lär dig de stora först: Ryssland, Ukraina, Frankrike, Spanien, Sverige, Tyskland, Finland, Norge och Polen täcker det mesta av kartan.", "Balkan är den svåra delen: från nordväst till söder ligger Slovenien, Kroatien, Bosnien och Hercegovina, Serbien, Montenegro, Nordmakedonien och Albanien, och sedan Grekland.", "Zooma in för mikrostaterna: San Marino och Vatikanstaten ligger inne i Italien, Monaco vid den franska kusten, Liechtenstein mellan Schweiz och Österrike och Andorra mellan Frankrike och Spanien."], "faq": [["Hur många länder finns på Europakartan?", "46, inklusive Ryssland, Turkiet och Cypern samt mikrostater som Vatikanstaten och Monaco."], ["Vilka är Europas minsta länder?", "Vatikanstaten, Monaco, San Marino, Liechtenstein, Malta och Andorra. På kartan har de en cirkel som du kan trycka på."], ["Kan jag skriva namnen i stället?", "Ja: på Svår lyser ett land upp och du skriver dess namn, med förslag medan du skriver."]]},
+    "mapquiz-africa": {"intro": "Spela geografiquiz över Afrika gratis: tryck på alla Afrikas 54 länder på kartan, från Algeriet, det största, till önationerna Seychellerna, Mauritius och Kap Verde. Nivåerna börjar med de största länderna och går vidare till de små. På Svår lyser ett land upp och du skriver dess namn.", "howTo": ["Kartan visar Afrika. Ett lands namn visas ovanför kartan: tryck på det landet. Du får trycka 3 gånger per land.", "Varje nivå har 10 länder: hitta 8 för att klara den. De första nivåerna har de största länderna, de senare de små.", "Zooma med två fingrar, mushjulet eller + och −, och dra för att flytta kartan. Små länder har en cirkel som du kan trycka på.", "Svår: ett land lyser upp och du skriver dess namn. Lär mig ritar en ring runt området där du ska leta."], "tips": ["Använd kusterna: vid Medelhavet ligger Marocko, Algeriet, Tunisien, Libyen och Egypten, och på Afrikas horn Eritrea, Djibouti och Somalia.", "Västafrika har flest små länder tätt ihop: följ kusten från Senegal och Gambia till Nigeria och Kamerun.", "Sex länder är öar: Kap Verde, São Tomé och Príncipe, Komorerna, Madagaskar, Mauritius och Seychellerna."], "faq": [["Hur många länder finns i Afrika?", "54, och alla finns på den här kartan."], ["Vilket är Afrikas största land?", "Algeriet, följt av Kongo-Kinshasa och Sudan."], ["Vilket afrikanskt land ligger inuti ett annat?", "Lesotho är helt omgivet av Sydafrika, och Gambia är omgivet av Senegal förutom kusten."]]},
+    "mapquiz-asia": {"intro": "Spela geografiquiz över Asien gratis: tryck på Asiens 48 länder på kartan, från Turkiet och Mellanöstern till Kina, Indien, Japan och Indonesien, plus små länder som Singapore, Bahrain och Maldiverna. Klara nivåer med 10 länder eller skriv namnen på Svår.", "howTo": ["Kartan visar Asien. Ett lands namn visas ovanför kartan: tryck på det landet. Du får trycka 3 gånger per land.", "Varje nivå har 10 länder: hitta 8 för att klara den. De första nivåerna har de största länderna, de senare de små.", "Zooma med två fingrar, mushjulet eller + och −, och dra för att flytta kartan. Små länder har en cirkel som du kan trycka på.", "Svår: ett land lyser upp och du skriver dess namn. Lär mig ritar en ring runt området där du ska leta."], "tips": ["Utgå från Kina, Indien och Ryssland och fyll sedan i länderna runt omkring.", "Centralasiens fem ”stan”-länder ligger tillsammans norr om Afghanistan: Kazakstan, Uzbekistan, Turkmenistan, Kirgizistan och Tadzjikistan.", "Sydostasien består mest av halvöar och öar: Myanmar, Thailand, Laos, Kambodja och Vietnam på fastlandet, och Malaysia, Indonesien, Filippinerna, Brunei, Singapore och Östtimor ute i havet."], "faq": [["Hur många länder finns på Asienkartan?", "48, inklusive Ryssland och Turkiet, som delvis ligger i Europa."], ["Vilka är Asiens minsta länder?", "Maldiverna, Singapore och Bahrain. Zooma in och tryck på deras cirklar."], ["Finns det en karta över Mellanöstern också?", "Ja, Mellanöstern har en egen karta med 16 länder."]]},
+    "mapquiz-middle-east": {"intro": "Spela geografiquiz om Mellanöstern gratis: tryck på Mellanösterns 16 länder på kartan, från Egypten och Turkiet till Iran, Saudiarabien, Jemen och Gulfstaterna. Kartan är liten och går att klara på några minuter, och på Svår skriver du varje namn själv.", "howTo": ["Kartan visar Mellanöstern. Ett lands namn visas ovanför kartan: tryck på det landet. Du har 3 försök per land.", "Varje nivå har 10 länder: hitta 8 för att klara den. De första nivåerna har de största länderna, de senare de små.", "Zooma med två fingrar, mushjulet eller + och −, och dra för att flytta kartan. Pyttesmå länder har en cirkel som du kan trycka på.", "Svår: ett land lyser upp och du skriver dess namn. Lär mig ritar en ring runt området där du ska leta."], "tips": ["Börja med de fyra stora: Saudiarabien, Iran, Egypten och Turkiet.", "Runt Persiska viken, från norr till söder: Kuwait, Bahrain (en ö, zooma in), Qatar, Förenade arabemiraten och Oman.", "Längs Medelhavskusten, från norr till söder: Syrien, Libanon och Palestina, med Jordanien längre in i landet."], "faq": [["Vilka länder finns på kartan över Mellanöstern?", "Bahrain, Cypern, Egypten, Iran, Irak, Jordanien, Kuwait, Libanon, Oman, Palestina, Qatar, Saudiarabien, Syrien, Turkiet, Förenade arabemiraten och Jemen."], ["Vilket är det minsta landet på kartan?", "Bahrain, en ö i Persiska viken. Den har en cirkel som du kan trycka på."], ["Hur lång tid tar en nivå?", "Ungefär en minut: 10 länder med 3 försök var."]]},
+    "mapquiz-north-america": {"intro": "Spela geografiquiz om Nordamerika gratis: tryck på Nordamerikas 23 länder på kartan, Kanada, USA och Mexiko, de sju länderna i Centralamerika och önationerna i Karibien. Zooma in på de små öarna, klara nivåer med 10 länder eller skriv namnen på Svår.", "howTo": ["Kartan visar Nordamerika. Ett lands namn visas ovanför kartan: tryck på det landet. Du har 3 försök per land.", "Varje nivå har 10 länder: hitta 8 för att klara den. De första nivåerna har de största länderna, de senare de små.", "Zooma med två fingrar, mushjulet eller + och −, och dra för att flytta kartan. Pyttesmå länder har en cirkel som du kan trycka på.", "Svår: ett land lyser upp och du skriver dess namn. Lär mig ritar en ring runt området där du ska leta."], "tips": ["Kanada, USA och Mexiko är enkla. Det är i Centralamerika och Karibien du vinner eller förlorar poäng.", "Centralamerika sträcker sig från Guatemala och Belize ner till Panama.", "Öarna i Karibien är pyttesmå på den här kartan: zooma in, eller spela kartan Centralamerika och Karibien för en närmare bild."], "faq": [["Hur många länder finns i Nordamerika?", "23 självständiga länder, från Kanada till Trinidad och Tobago."], ["Ingår Centralamerika i Nordamerika?", "Ja, tillsammans med öarna i Karibien."], ["Finns Grönland med på kartan?", "Det syns på kartan, men du får ingen fråga om det, eftersom det ingår i Konungariket Danmark."]]},
+    "mapquiz-central-america": {"intro": "Spela geografiquiz om Centralamerika och Karibien gratis: tryck på Centralamerikas 7 länder och Karibiens 13 önationer på en närbild av kartan, från Guatemala till Panama och från Bahamas till Trinidad och Tobago.", "howTo": ["Kartan visar Centralamerika och Karibien. Ett lands namn visas ovanför kartan: tryck på det landet. Du har 3 försök per land.", "Varje nivå har 10 länder: hitta 8 för att klara den. De första nivåerna har de största länderna, de senare de små.", "Zooma med två fingrar, mushjulet eller + och −, och dra för att flytta kartan. Pyttesmå länder har en cirkel som du kan trycka på.", "Svår: ett land lyser upp och du skriver dess namn. Lär mig ritar en ring runt området där du ska leta."], "tips": ["Centralamerika från norr till söder: Guatemala och Belize, El Salvador och Honduras, Nicaragua, Costa Rica, Panama.", "Börja med de stora öarna: Kuba, Jamaica och Hispaniola, som delas av Haiti (i väster) och Dominikanska republiken (i öster).", "De små öarna bildar en kedja i sydost: Saint Kitts och Nevis, Antigua och Barbuda, Dominica, Saint Lucia, Saint Vincent och Grenadinerna och Grenada, med Barbados längre österut och Trinidad och Tobago nära Venezuela."], "faq": [["Hur många länder finns i Centralamerika?", "7: Belize, Costa Rica, El Salvador, Guatemala, Honduras, Nicaragua och Panama."], ["Hur många önationer finns i Karibien?", "13 självständiga önationer, och alla finns på kartan."], ["Vilket är det största landet i Karibien?", "Kuba."]]},
+    "mapquiz-south-america": {"intro": "Spela geografiquiz om Sydamerika gratis: tryck på Sydamerikas 12 länder på kartan, från Colombia och Venezuela i norr till Chile och Argentina i söder. Det är snabbt att lära sig, och på Svår skriver du varje namn själv.", "howTo": ["Kartan visar Sydamerika. Ett lands namn visas ovanför kartan: tryck på det landet. Du har 3 försök per land.", "Varje nivå har 10 länder: hitta 8 för att klara den. De första nivåerna har de största länderna, de senare de små.", "Zooma med två fingrar, mushjulet eller + och −, och dra för att flytta kartan. Pyttesmå länder har en cirkel som du kan trycka på.", "Svår: ett land lyser upp och du skriver dess namn. Lär mig ritar en ring runt området där du ska leta."], "tips": ["Längs västkusten: Colombia, Ecuador, Peru, Chile.", "Längs nordkusten, från väster till öster: Venezuela, Guyana, Surinam (Franska Guyana bredvid är en del av Frankrike).", "Bolivia och Paraguay är de två länderna utan kust. Uruguay ligger mellan Brasilien och Argentina."], "faq": [["Hur många länder finns i Sydamerika?", "12 självständiga länder. Franska Guyana är en utomeuropeisk region i Frankrike."], ["Vilket är det största landet?", "Brasilien, som täcker ungefär halva kontinenten."], ["Vilka länder har ingen kust?", "Bolivia och Paraguay."]]},
+    "mapquiz-oceania": {"intro": "Spela geografiquiz om Oceanien gratis: tryck på Australien, Nya Zeeland, Papua Nya Guinea och önationerna i Stilla havet på kartan, från Palau och Mikronesien till Fiji, Samoa, Tonga och Kiribati. De flesta är pyttesmå, så zooma in och tryck på deras cirklar.", "howTo": ["Kartan visar Oceanien. Ett lands namn visas ovanför kartan: tryck på det landet. Du har 3 försök per land.", "Varje nivå har 10 länder: hitta 8 för att klara den. De första nivåerna har de största länderna, de senare de små.", "Zooma med två fingrar, mushjulet eller + och −, och dra för att flytta kartan. Pyttesmå länder har en cirkel som du kan trycka på.", "Svår: ett land lyser upp och du skriver dess namn. Lär mig ritar en ring runt området där du ska leta."], "tips": ["Australien, Nya Zeeland och Papua Nya Guinea är enkla. Resten är öar.", "Norr om ekvatorn: Palau, Mikronesien, Marshallöarna och Nauru.", "Sydost om Papua Nya Guinea: Salomonöarna, Vanuatu, Fiji, och längre österut Tonga och Samoa."], "faq": [["Hur många länder finns på kartan över Oceanien?", "13: Australien, Fiji, Kiribati, Marshallöarna, Mikronesien, Nauru, Nya Zeeland, Palau, Papua Nya Guinea, Samoa, Salomonöarna, Tonga och Vanuatu."], ["Varför är vissa länder cirklar?", "Det är öar som är för små för att synas i den här storleken: tryck på cirkeln eller zooma in."], ["Är det svårt?", "Önationerna är det: använd Lär mig för att se området."]]},
+    "mapquiz-us-states": {"intro": "Spela quizet om USA:s 50 delstater gratis: tryck på varje delstat på kartan, från stora Texas och Kalifornien till lilla Rhode Island och Delaware. Alaska och Hawaii ligger i sitt eget hörn. Klara nivåer med 10 delstater, eller byt till Svår och skriv namnet på delstaten som lyser upp.", "howTo": ["Namnet på en delstat visas ovanför kartan: tryck på den. Du får 3 försök var, och efter ett felaktigt tryck ser du vilken du träffade.", "Varje nivå har 10 delstater: hitta 8 för att klara den. De första nivåerna använder de största, senare kommer de små, tills du kan alla 50.", "Zooma med två fingrar, mushjulet eller + och −, och dra för att flytta kartan. De allra minsta har en cirkel du kan trycka på.", "Alaska och Hawaii visas i det nedre vänstra hörnet, som på de flesta kartor över USA.", "Svår: en delstat lyser upp och du skriver dess namn, med förslag medan du skriver. Lär mig ritar en ring runt området där du ska leta."], "tips": ["Börja med delstaterna med tydliga konturer: Florida, Texas, Kalifornien, Michigan och Maine är lätta att känna igen.", "Lär dig rektanglarna i väst rad för rad: Washington, Oregon, Idaho, Montana, och sedan Nevada, Utah, Wyoming, Colorado.", "Nya England är pyttelitet: zooma in för Connecticut, Rhode Island, Massachusetts, Vermont och New Hampshire."], "faq": [["Hur många delstater finns på kartan?", "Alla 50. Washington, D.C. är ett federalt distrikt och ingen delstat, så det frågas inte efter."], ["Vilken är den största delstaten? Och den minsta?", "Alaska är störst och Rhode Island minst."], ["Var ligger Alaska och Hawaii?", "I det nedre vänstra hörnet, ritade mindre och närmare, som på de flesta kartor över USA."]]},
+    "mapquiz-es-provinces": {"intro": "Spela quizet om Spaniens provinser gratis: tryck på alla 50 provinser på kartan, från A Coruña och Girona till Cádiz och Kanarieöarna. Nivåerna börjar med de största provinserna och går sedan vidare till de små. På Svår lyser en provins upp och du skriver dess namn.", "howTo": ["Namnet på en provins visas ovanför kartan: tryck på den. Du får 3 försök var, och efter ett felaktigt tryck ser du vilken du träffade.", "Varje nivå har 10 provinser: hitta 8 för att klara den. De första nivåerna använder de största, senare kommer de små, tills du kan alla 50.", "Zooma med två fingrar, mushjulet eller + och −, och dra för att flytta kartan. De allra minsta har en cirkel du kan trycka på.", "Kanarieöarna visas i en ruta nere till vänster.", "Svår: en provins lyser upp och du skriver dess namn, med förslag medan du skriver. Lär mig ritar en ring runt området där du ska leta."], "tips": ["Lär dig kusten först: provinserna längs havet bildar en ring runt de i inlandet.", "Gruppera dem efter autonom region: Andalusien har 8 provinser, Kastilien och León 9, Katalonien 4 och Galicien 4.", "Kanarieöarna (Las Palmas och Santa Cruz de Tenerife) ligger i rutan nere till vänster."], "faq": [["Hur många provinser har Spanien?", "50, plus de autonoma städerna Ceuta och Melilla, som inte finns med på den här kartan."], ["Vilken är den största provinsen? Och den minsta?", "Badajoz är störst och Gipuzkoa minst."], ["Var ligger Kanarieöarna?", "I rutan nere till vänster, i samma skala som fastlandet."]]},
+    "mapquiz-tr-provinces": {"intro": "Spela kartspelet om Turkiet (Türkiye) gratis: tryck på alla 81 provinser på kartan, från Edirne i väster till Hakkari i öster. De första nivåerna använder de största provinserna, som Konya och Sivas, senare kommer de små, och på Svår lyser en provins upp och du skriver dess namn.", "howTo": ["Namnet på en provins visas ovanför kartan: tryck på den. Du får 3 försök var, och efter ett felaktigt tryck ser du vilken du träffade.", "Varje nivå har 10 provinser: hitta 8 för att klara den. De första nivåerna använder de största, senare kommer de små, tills du kan alla 81.", "Zooma med två fingrar, mushjulet eller + och −, och dra för att flytta kartan. De allra minsta har en cirkel du kan trycka på.", "Svår: en provins lyser upp och du skriver dess namn, med förslag medan du skriver. Lär mig ritar en ring runt området där du ska leta."], "tips": ["Utgå från kusterna: provinserna vid Svarta havet i norr, Egeiska havet i väster och Medelhavet i söder.", "Hitta fästpunkter med de stora städerna: İstanbul, Ankara, İzmir, Bursa och Antalya.", "I öster ligger många medelstora provinser tätt ihop: lär dig dem runt Vansjön."], "faq": [["Hur många provinser har Turkiet?", "81."], ["Vilken är den största provinsen? Och den minsta?", "Konya är störst och Yalova minst."], ["Kan jag skriva namnen själv?", "Ja, på Svår: en provins lyser upp och du skriver dess namn."]]},
+    "mapquiz-br-states": {"intro": "Spela quizet om Brasiliens delstater gratis: tryck på Brasiliens 26 delstater och Federala distriktet på kartan, från enorma Amazonas och Pará till lilla Sergipe och Alagoas. Klara nivåer med 10 platser, eller byt till Svår och skriv namnet på delstaten som lyser upp.", "howTo": ["Namnet på en delstat visas ovanför kartan: tryck på den. Du får 3 försök var, och efter ett felaktigt tryck ser du vilken du träffade.", "Varje nivå har 10 delstater: hitta 8 för att klara den. De första nivåerna använder de största, senare kommer de små, tills du kan alla 27.", "Zooma med två fingrar, mushjulet eller + och −, och dra för att flytta kartan. De allra minsta har en cirkel du kan trycka på.", "Svår: en delstat lyser upp och du skriver dess namn, med förslag medan du skriver. Lär mig ritar en ring runt området där du ska leta."], "tips": ["Börja med jättarna: Amazonas, Pará, Mato Grosso och Minas Gerais.", "Nordöstra Brasilien har nio delstater längs kusten: lär dig dem från Maranhão och runt till Bahia.", "Federala distriktet är den lilla fyrkanten runt Brasília, inuti Goiás."], "faq": [["Hur många delstater har Brasilien?", "26 delstater plus Federala distriktet, alltså 27 platser på den här kartan."], ["Vilken är den största delstaten? Och den minsta?", "Amazonas är störst och Sergipe är den minsta delstaten."], ["Var ligger Brasília?", "I Federala distriktet, det lilla området som omges av Goiás."]]},
+    "mapquiz-fr-departments": {"intro": "Spela quizet om Frankrikes departement gratis: tryck på alla 96 departement i Frankrike och på Korsika på kartan, från Nord och Finistère till Alpes-Maritimes och Corse-du-Sud. De första nivåerna tar de största departementen, senare nivåer de små runt Paris, och på Svår lyser ett departement upp och du skriver dess namn.", "howTo": ["Ett departements namn visas ovanför kartan: tryck på det. Du får 3 försök på varje, och efter ett felaktigt tryck ser du vilket du träffade.", "Varje nivå har 10 departement: hitta 8 för att klara den. Tidiga nivåer tar de största, senare de små, tills du kan alla 96.", "Zooma med två fingrar, mushjulet eller + och −, och dra för att flytta kartan. Mycket små departement har en cirkel som du kan trycka på.", "Svår: ett departement lyser upp och du skriver dess namn, med förslag medan du skriver. Lär mig ritar en ring runt området där du ska leta."], "tips": ["Lär dig kusten och gränserna först, fyll sedan i mitten.", "Departementen runt Paris är pyttesmå: zooma in för Paris, Hauts-de-Seine, Seine-Saint-Denis och Val-de-Marne.", "Många departement har fått namn efter floder: följ Loire, Seine eller Garonne."], "faq": [["Hur många departement finns på kartan?", "96, departementen på fastlandet i Frankrike och på Korsika. De 5 utomeuropeiska departementen finns inte på den här kartan."], ["Vilket är det största departementet? Och det minsta?", "På fastlandet är Gironde störst och Paris minst."], ["Kan jag skriva namnen?", "Ja, på Svår: ett departement lyser upp och du skriver dess namn."]]},
+    "mapquiz-de-states": {"intro": "Spela quizet om Tysklands delstater gratis: tryck på alla 16 delstater i Tyskland på kartan, från Schleswig-Holstein i norr till Bayern i söder, samt de tre stadsstaterna Berlin, Hamburg och Bremen. Det är en snabb karta att lära sig, byt sedan till Svår och skriv varje namn.", "howTo": ["En delstats namn visas ovanför kartan: tryck på den. Du får 3 försök på varje, och efter ett felaktigt tryck ser du vilken du träffade.", "Varje nivå har 10 frågor: hitta 8 för att klara den. Tidiga nivåer tar de största, senare de små, tills du kan alla 16.", "Zooma med två fingrar, mushjulet eller + och −, och dra för att flytta kartan. Mycket små delstater har en cirkel som du kan trycka på.", "Svår: en delstat lyser upp och du skriver dess namn, med förslag medan du skriver. Lär mig ritar en ring runt området där du ska leta."], "tips": ["Bayern och Baden-Württemberg delar på söder, och Niedersachsen är den stora i nordväst.", "De tre stadsstaterna är små: Berlin ligger inuti Brandenburg, Hamburg och Bremen i norr.", "Saarland är den lilla delstaten vid gränsen mot Frankrike."], "faq": [["Hur många delstater har Tyskland?", "16."], ["Vilken är den största delstaten? Och den minsta?", "Bayern är störst och Bremen minst."], ["Vilka delstater är städer?", "Berlin, Hamburg och Bremen."]]},
+    "mapquiz-it-regions": {"intro": "Spela quizet om Italiens regioner gratis: tryck på alla 20 regioner i Italien på kartan, från Valle d'Aosta och Lombardiet i norr till Sicilien och Sardinien. Det är en snabb karta att lära sig, byt sedan till Svår och skriv namnet på varje region som lyser upp.", "howTo": ["En regions namn visas ovanför kartan: tryck på den. Du får 3 försök på varje, och efter ett felaktigt tryck ser du vilken du träffade.", "Varje nivå har 10 frågor: hitta 8 för att klara den. Tidiga nivåer tar de största, senare de små, tills du kan alla 20.", "Zooma med två fingrar, mushjulet eller + och −, och dra för att flytta kartan. Mycket små regioner har en cirkel som du kan trycka på.", "Svår: en region lyser upp och du skriver dess namn, med förslag medan du skriver. Lär mig ritar en ring runt området där du ska leta."], "tips": ["Lär dig stöveln uppifrån och ner: norr först, sedan mitten (Toscana, Umbrien, Marche, Lazio) och till sist söder.", "De två stora öarna är egna regioner: Sicilien och Sardinien.", "Små regioner: Valle d'Aosta, Molise och Ligurien. Zooma in om du behöver."], "faq": [["Hur många regioner har Italien?", "20."], ["Vilken är den största regionen? Och den minsta?", "Sicilien är störst och Valle d'Aosta minst."], ["Kan jag skriva namnen?", "Ja, på Svår: en region lyser upp och du skriver dess namn."]]},
+    "mapquiz-pl-voivodeships": {"intro": "Spela quizet om Polens vojvodskap gratis: tryck på alla 16 vojvodskap i Polen på kartan, från Västpommern och Pommern vid Östersjön till Lillpolen och Karpaterna i söder. En snabb karta att lära sig, byt sedan till Svår och skriv varje namn.", "howTo": ["Ett vojvodskaps namn visas ovanför kartan: tryck på det. Du får 3 försök på varje, och efter ett felaktigt tryck ser du vilket du träffade.", "Varje nivå har 10 frågor: hitta 8 för att klara den. Tidiga nivåer tar de största, senare de små, tills du kan alla 16.", "Zooma med två fingrar, mushjulet eller + och −, och dra för att flytta kartan. Mycket små vojvodskap har en cirkel som du kan trycka på.", "Svår: ett vojvodskap lyser upp och du skriver dess namn, med förslag medan du skriver. Lär mig ritar en ring runt området där du ska leta."], "tips": ["Vid Östersjökusten ligger Västpommern, Pommern och Ermland-Masuren.", "Masovien runt Warszawa är störst och ligger mitt i den östra delen av kartan.", "I söder, från väst till öst: Nedre Schlesien, Opole, Schlesien, Lillpolen och Karpaterna."], "faq": [["Hur många vojvodskap har Polen?", "16."], ["Vilket är det största vojvodskapet? Och det minsta?", "Masovien är störst och Opole minst."], ["Kan jag skriva namnen?", "Ja, på Svår: ett vojvodskap lyser upp och du skriver dess namn."]]},
+    "flags-capitals": {"intro": "Spela quizet om världens huvudstäder gratis: ett land och dess flagga visas och du säger vilken huvudstad det har, från Paris och Tokyo till Ouagadougou och Ulan Bator. Lätt och Medel ger 4 svarsalternativ, på Svår skriver du huvudstaden själv, och varje nivå med 10 frågor tar in mindre kända länder.", "howTo": ["Ett land och dess flagga visas: ange huvudstaden. Lätt och Medel ger 4 alternativ, på Svår skriver du själv, med förslag medan du skriver.", "Varje nivå har 10 länder från hela världen: svara rätt på 8 för att klara den och låsa upp nästa. Tidiga nivåer tar de mest kända länderna, senare de svårare.", "Tre fel avslutar nivån. Din nivå sparas, så du kan fortsätta senare.", "Lär mig visar huvudstadens första bokstav och tar bort två felaktiga svar när du har 4 alternativ."], "tips": ["Lär dig huvudstäderna som inte är största stad: Canberra (inte Sydney), Ottawa (inte Toronto), Brasília (inte Rio), Ankara (inte Istanbul), Abuja (inte Lagos).", "Många huvudstäder har samma namn som landet: Mexico City, Guatemala City, Panama City, Kuwait City, Singapore, Monaco.", "Lär dig region för region: börja med Europa (testa sidan med Europas huvudstäder), sedan Sydamerika och därefter Afrika."], "faq": [["Hur många huvudstäder finns det?", "En för vart och ett av de 194 länderna i quizet. Några länder har fler än en, och quizet godkänner även de andra namnen."], ["Kan jag skriva namnen på svenska?", "Ja: skriv huvudstaden på svenska eller engelska. Vanliga stavningar fungerar också."], ["Finns det en version bara för Europa?", "Ja, quizet om Europas huvudstäder frågar bara om europeiska länder."]]},
+    "flags-capitals-europe": {"intro": "Spela huvudstadsquizen för Europa gratis: ett europeiskt land visas med sin flagga och du ska komma på huvudstaden, från Lissabon och Madrid till Moskva, Reykjavik och Valletta. Lätt och Medel ger 4 svarsalternativ, på Svår skriver du huvudstaden själv, och varje nivå med 10 länder bjuder på svårare frågor.", "howTo": ["Ett land visas med sin flagga: svara med huvudstaden. Lätt och Medel ger 4 alternativ, på Svår skriver du själv och får förslag medan du skriver.", "Varje nivå har 10 länder i Europa: får du 8 rätt klarar du nivån och låser upp nästa. De första nivåerna har de mest kända länderna, de senare de svårare.", "Tre missar och nivån är slut. Din nivå sparas, så du kan fortsätta senare.", "Lär mig visar huvudstadens första bokstav och tar, när du har 4 alternativ, bort två felaktiga svar."], "tips": ["De klurigaste: Schweiz huvudstad är Bern, Turkiets är Ankara, Maltas är Valletta och Liechtensteins är Vaduz.", "Para ihop grannar: Bratislava och Wien är Europas närmaste huvudstäder, bara cirka 55 km från varandra.", "De baltiska huvudstäderna från norr till söder: Tallinn, Riga, Vilnius."], "faq": [["Vilka länder ingår i Europaquizen?", "Europas länder plus Turkiet och Ryssland, så som de flesta quiz räknar dem."], ["Vad är Schweiz huvudstad?", "Bern."], ["Kan jag skriva in namnen?", "Ja, på Svår: skriv huvudstaden och få förslag medan du skriver."]]},
+    "wordsearch-kids": {
+      intro:
+        "En gratis ordletare för barn, med stora bokstäver, korta vardagliga ord och en bild vid varje ord, så att även nybörjare i läsning vet vad de ska leta efter. Teman som husdjur, djur på gården, frukt, leksaker, färger och fordon.",
+      howTo: [
+        "Titta på orden längst ner. Varje ord har en bild som hjälp.",
+        "Hitta ordet bland bokstäverna och dra fingret över det, eller tryck på första bokstaven och sedan på sista.",
+        "När du hittar ett ord lyser det upp och stryks av i listan. Hitta alla så vinner du!",
+        "6 × 6 gömmer 4 ord som bara går i sidled, från vänster till höger. 8 × 8 gömmer 6 ord som går i sidled och nedåt.",
+        "Kört fast? Tryck på Lär mig så visar sköldpaddan Hops var ett ord börjar.",
+      ],
+      tips: [
+        "Börja med rutnätet 6 × 6 och prova 8 × 8 när det känns lätt.",
+        "Leta efter ordets första bokstav och kolla sedan bokstäverna bredvid.",
+        "Säg varje ord högt och peka på bilden innan du letar efter det.",
+        "Vuxna: låt barnet dra med fingret och hjälp till genom att läsa orden tillsammans.",
+      ],
+      faq: [
+        ["Vilken ålder passar den här ordletaren för?", "Barn som håller på att lära sig läsa, ungefär 5 till 9 år. Rutnätet 6 × 6 passar nybörjare och 8 × 8 är ett steg upp."],
+        ["Behöver barnen ett konto?", "Nej. Spelet startar direkt i webbläsaren, utan nedladdning och utan registrering."],
+        ["Kan barn spela på surfplatta eller mobil?", "Ja. Rutnätet är gjort för touch, med stora bokstäver som är lätta att dra över."],
+        ["Vilka teman finns det?", "Husdjur, djur på gården, djurparken, havet, frukt, mat, leksaker, färger, småkryp, himlen och fordon, på åtta språk."],
+      ],
+    },
+  },
 };

@@ -186,4 +186,50 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Ile jest pytań?", "To 80 dylematów w czterech paczkach: Śmieszne i zabawne, Miłość i randki, Wspólne życie oraz Odważne i szalone. W jednej grze jest ich 10 lub 16."],
     ],
   },
+  nl: {
+    intro:
+      "Speel Zou je liever? Voor koppels gratis online: kies de optie die je het liefst hebt en raad dan welke jouw partner koos. Zo kom je op een luchtige, grappige manier te weten hoe jullie allebei denken. Speel op één telefoon of samen online via een link. Het is gratis, je hebt geen download of account nodig en het werkt op telefoon en computer. 80 dilemma’s in vier packs: Gek en grappig, Liefde en dates, Samenleven en Gedurfd en wild.",
+    howTo: [
+      "Kies een pack (of Mix) en het aantal rondes en druk op Start. Op één telefoon wissel je elkaar af; online gebruikt ieder zijn eigen telefoon.",
+      "Lees elke ronde de vraag en tik op de optie die jij liever zou kiezen. Je keuze blijft geheim tot de onthulling.",
+      "Raad daarna welke optie je partner koos. Elke goede gok levert jou een punt op.",
+      "Bij de onthulling zie je allebei de keuzes. Dezelfde keuze is een mooi moment; een verschillende keuze is een verhaal dat je nog niet kende.",
+      "Aan het einde zie je hoe goed jullie op één lijn zaten. Begin gerust een nieuwe set wanneer je maar wilt.",
+    ],
+    tips: [
+      "Er zijn geen foute antwoorden. Een andere keuze is geen misser, maar iets nieuws over elkaar.",
+      "Vraag waarom. Het leukste en liefste deel is het gesprek na elke onthulling.",
+      "Begin met Gek en grappig om warm te draaien en probeer daarna Liefde en dates voor een gezellige avond.",
+      "Een latrelatie op afstand? Maak een online tafel en stuur je partner de link.",
+    ],
+    faq: [
+      ["Hoe speel je Zou je liever? met je partner?", "Elke ronde zie je twee opties. Jullie kiezen allebei in het geheim wat je liever zou willen en raden dan wat de ander koos. Na de onthulling zie je de overeenkomsten, de verrassingen en wie goed raadde."],
+      ["Kunnen we Zou je liever? online als koppel spelen?", "Ja. Kies Online, dan Speel tegen een vriend, en stuur je partner de link. Jullie spelen allebei op je eigen telefoon en beide antwoorden worden tegelijk onthuld."],
+      ["Is het gratis?", "Ja. Het is gratis, zonder download en zonder account, en het werkt in je browser op een telefoon of computer."],
+      ["Hoeveel vragen zijn er?", "Er zijn 80 dilemma’s in vier packs: Gek en grappig, Liefde en dates, Samenleven en Gedurfd en wild. Een spel gebruikt er 10 of 16."],
+    ],
+  },
+  sv: {
+    intro:
+      "Spela Vad väljer du? För par gratis online: välj det alternativ du helst vill ha och gissa sedan vad din partner valde. Det är ett lätt och roligt sätt att lära känna hur ni tänker. Spela på en telefon eller tillsammans online med en länk. Det är gratis, kräver ingen nedladdning eller något konto och fungerar på både mobil och dator. 80 dilemman i fyra paket: Knasigt och kul, Kärlek och dejter, Livet tillsammans och Djärvt och vilt.",
+    howTo: [
+      "Välj ett paket (eller Mix) och hur många rundor ni vill spela, och tryck sedan på Starta. På en telefon turas ni om. Online använder ni varsin telefon.",
+      "I varje runda läser du frågan och trycker på det alternativ du helst vill ha. Ditt val är hemligt tills det avslöjas.",
+      "Gissa sedan vilket alternativ din partner valde. Varje rätt gissning ger dig en poäng.",
+      "Avslöjandet visar båda valen. Om ni väljer lika är det ett fint ögonblick. Om ni väljer olika får du höra en historia du inte hört förut.",
+      "Till slut ser du hur synkade ni var. Starta en ny omgång när du vill.",
+    ],
+    tips: [
+      "Det finns inga fel svar. Att ni väljer olika är inget misstag, utan något nytt ni får veta om varandra.",
+      "Fråga varför. Det roligaste och mysigaste är snacket efter varje avslöjande.",
+      "Börja med Knasigt och kul för att värma upp och prova sedan Kärlek och dejter för en mysig kväll.",
+      "Distansförhållande? Skapa ett bord online och skicka länken till din partner.",
+    ],
+    faq: [
+      ["Hur spelar man Vad väljer du? med sin partner?", "I varje runda visas två alternativ. Ni väljer i hemlighet det ni helst vill ha och gissar sedan vad den andra valde. Efter avslöjandet ser ni vilka val som matchade, vad som överraskade och vem som gissade rätt."],
+      ["Kan vi spela Vad väljer du? online som par?", "Ja. Välj Online, sedan Spela mot en vän, och skicka länken till din partner. Ni spelar på varsin telefon och båda svaren avslöjas samtidigt."],
+      ["Är det gratis?", "Ja. Det är gratis, utan nedladdning och utan konto, och fungerar direkt i webbläsaren på mobil eller dator."],
+      ["Hur många frågor finns det?", "Det finns 80 dilemman i fyra paket: Knasigt och kul, Kärlek och dejter, Livet tillsammans och Djärvt och vilt. Ett spel använder 10 eller 16 av dem."],
+    ],
+  },
 };

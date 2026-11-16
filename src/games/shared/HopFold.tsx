@@ -19,6 +19,8 @@ const LABELS: Record<Locale, [string, string]> = {
   de: ["Hops und Zeig's mir ausblenden", "Hops und Zeig's mir einblenden"],
   it: ["Nascondi Hops e Insegnami", "Mostra Hops e Insegnami"],
   pl: ["Ukryj Hopsa i Naucz mnie", "Pokaż Hopsa i Naucz mnie"],
+  nl: ["Verberg Hops en Leer het me", "Toon Hops en Leer het me"],
+  sv: ["Dölj Hops och Lär mig", "Visa Hops och Lär mig"],
 };
 
 export function useHopFold(): [boolean, () => void] {

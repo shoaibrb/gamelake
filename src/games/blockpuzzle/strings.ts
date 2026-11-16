@@ -135,6 +135,28 @@ const ordinalBoxes: Record<Locale, string[]> = {
     "dolny środkowy kwadrat",
     "prawy dolny kwadrat",
   ],
+  nl: [
+    "het vak linksboven",
+    "het vak boven",
+    "het vak rechtsboven",
+    "het vak links",
+    "het vak in het midden",
+    "het vak rechts",
+    "het vak linksonder",
+    "het vak onder",
+    "het vak rechtsonder",
+  ],
+  sv: [
+    "rutan uppe till vänster",
+    "rutan uppe i mitten",
+    "rutan uppe till höger",
+    "rutan till vänster",
+    "rutan i mitten",
+    "rutan till höger",
+    "rutan nere till vänster",
+    "rutan nere i mitten",
+    "rutan nere till höger",
+  ],
 };
 
 export const bpStrings: Record<Locale, BpStrings> = {
@@ -575,6 +597,118 @@ export const bpStrings: Record<Locale, BpStrings> = {
       over: "Staw jest pełny!",
       undone: "Dobra, jeszcze raz!",
       noFit: "Ten element tu nie pasuje.",
+    },
+  },
+  nl: {
+    help: "Sleep een stuk naar het bord. Vul een rij, een kolom of een vak van 3×3 om het te wissen. Het spel is afgelopen als er geen stuk meer past.",
+    best: "Record",
+    target: "Doel",
+    undo: "Ongedaan maken",
+    undoLeft: "Nog ongedaan maken",
+    piece: (n, cells) => `Stuk ${n}, ${cells} ${cells === 1 ? "blokje" : "blokjes"}`,
+    board: "Blokpuzzel-bord",
+    line: (l) =>
+      l.kind === "row"
+        ? `rij ${l.i + 1}`
+        : l.kind === "col"
+          ? `kolom ${l.i + 1}`
+          : ordinalBoxes.nl[l.i],
+    and: "en",
+    combo: (n) => `Combo ×${n}`,
+    streak: (n) => `Reeks ×${n}`,
+    overTitle: "Geen ruimte meer",
+    overBody: "Er past geen enkel stuk meer. Nog een keer proberen?",
+    wonTitle: "Doel gehaald!",
+    wonBody: (t) =>
+      `Je kwam boven de ${t.toLocaleString("nl")} punten uit voordat de vijver vol was.`,
+    stuckTitle: "Vast!",
+    stuckBody:
+      "Er past geen stuk. Je hebt nog één keer ongedaan maken: neem je laatste zet terug en probeer een andere plek.",
+    finish: "Spel afronden",
+    lines: "Lijnen",
+    teach: {
+      clear: (lines, many) =>
+        `Hiermee vul je ${lines} en ruim je ${many ? "alles in één keer op voor een combobonus" : "dat op"}.`,
+      almost: (line, gaps) =>
+        `Er verdwijnt nog niets, maar hierdoor ontbreken bij ${line} nog maar ${gaps} ${gaps === 1 ? "vakje" : "vakjes"}.`,
+      snug: "Er verdwijnt nog niets, dus leg het strak tegen de rand en andere blokken aan, zonder losse gaten.",
+      bigFirst: "Speel nu het grote stuk, zolang er nog ruimte is.",
+      middle: "Houd het midden vrij voor grote stukken.",
+    },
+    hop: {
+      start: "Sleep een stuk naar de waterlelies!",
+      daily: (t) =>
+        `Vandaag dezelfde stukken voor iedereen. Haal jij ${t.toLocaleString("nl")}?`,
+      nice: ["Plons!", "Mooi gewist!", "Mooi!"],
+      double: ["Dubbele plons!", "Twee tegelijk, wauw!", "Combo!"],
+      big: [
+        "MEGAPLONS!",
+        "Wow, wat een veegpartij!",
+        "Wat een combo, ik zit perplex in mijn schild!",
+      ],
+      streak: (n) => `Reeks ×${n}! Ga zo door!`,
+      target: "Doel gehaald! Ga door voor een topscore!",
+      tight: "Pas op, de vijver loopt vol!",
+      stuck: "Oei, er past niets…",
+      over: "De vijver is vol!",
+      undone: "Oké, nog een poging!",
+      noFit: "Dat stuk past daar niet.",
+    },
+  },
+  sv: {
+    help: "Dra en bit till brädet. Fyll en rad, en kolumn eller en ruta på 3×3 för att tömma den. Spelet är slut när ingen bit får plats.",
+    best: "Rekord",
+    target: "Mål",
+    undo: "Ångra",
+    undoLeft: "Ångra kvar",
+    piece: (n, cells) => `Bit ${n}, ${cells} block`,
+    board: "Blockpusselbräde",
+    line: (l) =>
+      l.kind === "row"
+        ? `rad ${l.i + 1}`
+        : l.kind === "col"
+          ? `kolumn ${l.i + 1}`
+          : ordinalBoxes.sv[l.i],
+    and: "och",
+    combo: (n) => `Kombo ×${n}`,
+    streak: (n) => `Svit ×${n}`,
+    overTitle: "Ingen plats kvar",
+    overBody: "Ingen bit får plats. Försök igen?",
+    wonTitle: "Målet är krossat!",
+    wonBody: (t) =>
+      `Du passerade ${t.toLocaleString("sv")} poäng innan dammen fylldes.`,
+    stuckTitle: "Kört fast!",
+    stuckBody:
+      "Ingen bit får plats. Du har fortfarande en ångra kvar: ta tillbaka ditt senaste drag och prova en annan plats.",
+    finish: "Avsluta spelet",
+    lines: "Rader",
+    teach: {
+      clear: (lines, many) =>
+        `Det här fyller ${lines} och tömmer ${many ? "alla på en gång för en kombobonus" : "den"}.`,
+      almost: (line, gaps) =>
+        `Inget töms än, men efter det här är det bara ${gaps} ${gaps === 1 ? "lucka" : "luckor"} kvar innan ${line} töms.`,
+      snug: "Inget töms än, så placera biten tätt intill kanten och andra block, utan ensamma hål.",
+      bigFirst: "Lägg den stora biten nu, medan det fortfarande finns plats.",
+      middle: "Lämna mitten fri för stora bitar.",
+    },
+    hop: {
+      start: "Dra en bit till näckrosbladen!",
+      daily: (t) =>
+        `Samma bitar för alla i dag. Klarar du ${t.toLocaleString("sv")}?`,
+      nice: ["Plask!", "Fin tömning!", "Snyggt!"],
+      double: ["Dubbelplask!", "Två på en gång, wow!", "Kombo!"],
+      big: [
+        "MEGAPLASK!",
+        "Oj, vilken tömning!",
+        "Vilken skalskakande kombo!",
+      ],
+      streak: (n) => `Svit ×${n}! Fortsätt så!`,
+      target: "Målet är nått! Fortsätt för nytt rekord!",
+      tight: "Se upp, dammen fylls på!",
+      stuck: "Oj då, inget får plats…",
+      over: "Dammen är full!",
+      undone: "Okej, ett försök till!",
+      noFit: "Den biten får inte plats där.",
     },
   },
 };

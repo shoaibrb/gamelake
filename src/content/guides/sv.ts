@@ -1,0 +1,2198 @@
+import type { GuideSet } from "./types";
+const sv: GuideSet = {
+  labels: { howToPlay: "Så spelar du", tips: "Tips för att vinna", faq: "Frågor", controls: "Kontroller", modes: "Lägen" },
+  games: {
+    wordguess: {
+      intro:
+        "Spela Gissa ordet gratis i webbläsaren: hitta det dolda ordet på fem bokstäver på 6 försök, med färgledtrådar efter varje gissning. Ett nytt dagligt ord varje dag, plus obegränsat med övningsspel från Lätt till Svår.",
+      howTo: [
+        "Skriv ett riktigt ord på fem bokstäver med tangentbordet på skärmen (eller datorns tangentbord) och tryck på Enter.",
+        "Varje ruta byter färg: orange betyder att bokstaven står på rätt plats, turkos (med en liten prick) betyder att den finns i ordet men på en annan plats, och mörk betyder att den inte finns i ordet alls.",
+        "Använd ledtrådarna till nästa gissning. Du har 6 försök på dig att hitta ordet.",
+        "Dubbla bokstäver räknas var för sig: om ordet har ett A och du gissar två, lyser bara ett A upp.",
+        "Dagens ord är detsamma för alla och byts varje dag. Lätt, Medel och Svår är övningsspel som du kan spela om hur många gånger du vill. På Svår måste du använda alla ledtrådar du har hittat.",
+      ],
+      tips: [
+        "Börja med ett ord med fem olika vanliga bokstäver, till exempel STORA, LISTA eller KRONA.",
+        "På andra gissningen kan du prova fem nya bokstäver i stället för att återanvända dem som blev mörka.",
+        "Kom ihåg att bokstäver kan upprepas. Om du kört fast kan ett ord som KALLA eller MATTA vara svaret.",
+        "Kört fast? Tryck på Lär mig (Lätt och Medel) så förklarar Hops vad du redan vet och föreslår ett ord som passar alla ledtrådar.",
+      ],
+      faq: [
+        ["Är Gissa ordet gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+        ["När byts dagens ord?", "Vid midnatt, enligt din lokala tid. Alla som spelar på samma språk får samma dagliga ord, så du kan jämföra resultat med vänner med knappen Dela."],
+        ["Vad betyder färgerna?", "Orange: rätt bokstav på rätt plats. Turkos med prick: bokstaven finns i ordet men på en annan plats. Mörk: bokstaven finns inte i ordet."],
+        ["Vilket är det bästa första ordet?", "Ett ord med fem olika vanliga bokstäver, som STORA, LISTA eller KRONA, ger dig mest information. Undvik att upprepa en bokstav på första gissningen."],
+        ["Kan jag spela fler än ett ord per dag?", "Ja. Dagens ord kommer en gång per dag, men Lätt, Medel och Svår ger dig ett nytt övningsord så ofta du vill."],
+      ],
+    },
+    battleship: {
+      intro:
+        "Spela Sänka skepp gratis i webbläsaren mot sköldpaddan Hops: göm dina träbåtar på sjön och skjut sedan på tur tills en flotta är sänkt. Det klassiska sjöslagsspelet, gjort för mobilen. Du kan också spela Sänka skepp online med en vän: skicka en länk så hänger de på från valfri mobil eller dator.",
+      howTo: [
+        "Du och Hops gömmer fem båtar var på en sjö på 10×10 rutor: längderna är 5, 4, 3, 3 och 2. Båtarna ligger aldrig intill varandra.",
+        "Blanda om dina båtar tills du är nöjd med placeringen och tryck sedan på Starta slaget.",
+        "Tryck på en ruta på Hops sjö för att skjuta. En orange markering betyder träff, en vit ring betyder bom.",
+        "Vid träff (eller när du sänker en båt) får du skjuta igen. Efter en bom är det Hops tur att skjuta på din sjö.",
+        "Sänk alla Hops båtar innan han sänker dina för att vinna. Lätt, Medel och Svår avgör hur smart Hops siktar.",
+      ],
+      tips: [
+        "Börja med ett schackrutemönster: varje båt är minst två rutor lång, så du behöver bara skjuta på var och varannan ruta för att hitta dem.",
+        "Efter en träff skjuter du på de fyra rutorna runt om, och följer sedan linjen när du hittat en andra träff.",
+        "Båtarna ligger aldrig intill varandra, så rutorna runt en sänkt båt är tomma. Slösa inga skott där.",
+        "Sent i spelet kan du fundera på var den största båten som är kvar skulle få plats och sikta dit.",
+        "Om du vill spela mot en vän online öppnar du fliken Online, väljer Spela mot en vän och skickar länken. Spelet startar så fort de öppnar den: ni placerar era båtar samtidigt och trycker på Klar!, och sedan har varje skott 30 sekunder på sig. Snabbmatch parar ihop dig med nästa person som letar efter en match, och om ingen dyker upp inom 20 sekunder tar Hops platsen.",
+      ],
+      faq: [
+        ["Är Sänka skepp gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+        ["Hur smart är Hops?", "På Lätt skjuter Hops på måfå men gör slut på båtar han träffar. På Medel jagar han enligt ett mönster. På Svår räknar han ut var dina båtar troligast ligger."],
+        ["Är det här samma sak som Battleship?", "Det är det klassiska sjöslagsspelet som många känner som Battleship, fast spelat på en vänlig sjö med leksaksbåtar."],
+        ["Kan jag spela Sänka skepp online med en vän?", "Ja. Välj Online, sedan Spela mot en vän, och skicka länken i ett meddelande eller en chatt. Din vän trycker på den och spelet startar på deras mobil eller dator. Med Snabbmatch får du en slumpad motståndare i stället, och dina vinster mot andra hamnar på topplistan Online."],
+        ["Behöver vi ett konto för att spela online?", "Nej. Det är gratis och du behöver inte registrera dig: GameLake ger varje spelare ett gästnamn automatiskt. Det finns ingen öppen chatt, bara några trevliga emojis. Du kan skapa ett konto senare för att behålla dina framsteg på en annan enhet."],
+      ],
+    },
+    "2048": {
+      intro:
+        "Spela 2048 gratis i webbläsaren: skjut brickorna, slå ihop lika tal och bygg dig upp till den gyllene 2048-brickan. Lätt att lära sig, svårt att sluta spela och som gjort för att svepa på mobilen.",
+      howTo: [
+        "Svep uppåt, nedåt, åt vänster eller åt höger (eller använd piltangenterna) för att skjuta alla brickor på brädet så långt det går.",
+        "När två brickor med samma tal möts slås de ihop till en bricka med dubbelt värde: 2 och 2 blir 4, 4 och 4 blir 8, och så vidare.",
+        "Efter varje drag dyker det upp en ny 2:a (ibland en 4:a) i en tom ruta.",
+        "Nå 2048-brickan för att vinna, och fortsätt sedan om du vill ha högre poäng. Spelet är slut när brädet är fullt och inget går att slå ihop.",
+        "Lätt har en rymligare 5×5-bräda och Medel den klassiska 4×4. Båda låter dig ångra senaste draget. Svår och Dagens pussel är 4×4 utan ångra.",
+      ],
+      tips: [
+        "Välj ett hörn och behåll din största bricka där. De flesta bra spel byggs upp mot ett och samma hörn.",
+        "Håll dig mest till två riktningar (till exempel nedåt och åt vänster) och använd en tredje bara när du måste.",
+        "Se till att raden bredvid den stora brickan är full och i ordning, så att sammanslagningarna rullar vidare mot hörnet.",
+        "Jaga inte små sammanslagningar mitt på brädet. De sprider ut brickorna och fyller upp utrymmet.",
+      ],
+      faq: [
+        ["Är 2048 gratis att spela?", "Ja. Spela 2048 gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan registrering."],
+        ["Vad händer när jag har nått 2048?", "Då har du vunnit! Du kan fortsätta och bygga 4096 och högre för att pressa upp poängen."],
+        ["Finns det ett dagligt 2048?", "Ja. I Dagens pussel får alla samma nya brickor på samma platser, så poängen på den dagliga topplistan blir en rättvis tävling."],
+        ["Kan jag ångra ett drag?", "På Lätt och Medel kan du ångra ditt senaste drag. Svår och Dagens pussel har ingen ångra-knapp."],
+      ],
+    },
+    nonograms: {
+      intro:
+        "Spela Nonogram gratis online: använd sifferledtrådarna för att räkna ut vilka rutor som ska fyllas i och måla fram en dold bild, från en liten groda till en fyr. Varje pussel går att lösa med ren logik, utan att gissa, med Lätt, Medel, Svår och en bild varje dag.",
+      howTo: [
+        "Siffrorna vid sidan av varje rad och ovanför varje kolumn visar i ordning hur långa block av ifyllda rutor det finns på raden. ”3 1” betyder ett block om 3, minst en lucka och sedan ett block om 1.",
+        "Tryck på en ruta för att fylla i den, eller dra längs en rad eller kolumn för att fylla i flera på en gång.",
+        "Byt till ✕ (eller håll in) för att markera rutor som du vet är tomma. Kryssen hjälper dig se var blocken fortfarande kan ligga.",
+        "När varje rad och kolumn stämmer med sina siffror dyker den dolda bilden upp i färg.",
+        "Lätt (5×5 till 8×8) och Medel (10×10) visar fel direkt. Medel och Dagens pussel ger dig tre liv. Svår (15×15) kontrollerar ingenting förrän bilden är rätt.",
+      ],
+      tips: [
+        "Börja med de stora siffrorna. På en rad med 10 rutor måste en 7:a täcka de 4 mittersta rutorna oavsett var den börjar: räkna från båda ändarna och fyll i det som överlappar.",
+        "Leta efter rader som är exakt fulla: på 10 rutor blir ”4 5” plus en lucka precis 10, så hela raden är given.",
+        "När alla block på en rad är ritade kan du kryssa över resten. Auto ✕ kan göra det åt dig.",
+        "Kryssa rutor som inget block kan nå, och rutorna på båda sidor om ett block som redan är färdigt.",
+        "Växla mellan rader och kolumner: varje ruta du fyller i eller kryssar ger dig ny information åt andra hållet.",
+        "Kört fast? Tryck på Lär mig så visar Hops nästa ruta du kan räkna ut och berättar vilket knep du ska använda.",
+      ],
+      faq: [
+        ["Vad är ett nonogram?", "Ett nonogram är ett logikpussel med bilder. Sifferledtrådar vid varje rad och kolumn berättar hur många rutor i rad som är ifyllda, och när du löser alla dyker en pixelbild fram. De kallas också hanjie, griddlers, picross eller måla efter siffror."],
+        ["Hur löser man ett nonogram?", "Börja med de största siffrorna och fyll i de rutor som alltid täcks oavsett var blocket ligger (överlappet). Kryssa rutor som inte kan fyllas och växla sedan mellan rader och kolumner, så att du kan använda det du hittat för att fylla i mer."],
+        ["Måste man gissa i nonogram?", "Inte här. Varje nonogram på GameLake har kontrollerats av en lösare så att det har en enda lösning som du kan nå en rad i taget, så du behöver aldrig gissa."],
+        ["Vad betyder en 0 i ett nonogram?", "En 0 betyder att raden eller kolumnen inte har några ifyllda rutor alls, så du kan kryssa över varenda ruta i den."],
+        ["Är Nonogram gratis att spela?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto. Det kommer en ny bild i Dagens pussel varje dag."],
+      ],
+    },
+    blockpuzzle: {
+      intro:
+        "Spela Blockpussel gratis i webbläsaren: dra träblock till ett 9×9-bräde format som en näckrosdamm, fyll rader, kolumner och 3×3-rutor för att rensa dem och kedja ihop kombon för hög poäng. Ingen nedladdning, gjort för mobilen, med ett nytt Dagens pussel varje dag. Gillar du Block Blast är det samma roliga fyll-och-rensa-spel, fast gratis i webbläsaren.",
+      howTo: [
+        "Du får tre bitar åt gången. Dra en bit till brädet och släpp där skuggan visar att den hamnar.",
+        "Fyll en hel rad, en hel kolumn eller en av de nio 3×3-rutorna, så försvinner blocken och du får plats igen.",
+        "Rensa flera linjer med en enda bit för en kombo, och fortsätt rensa drag efter drag för en svitbonus.",
+        "När alla tre bitarna är placerade får du tre nya. Bitarna går inte att rotera.",
+        "Spelet är slut när ingen av dina bitar får plats någonstans. Lätt ger mindre bitar och en ångra, Svår ger krångligare former. Dagens pussel ger alla samma bitar.",
+      ],
+      tips: [
+        "Håll mitten av brädet fri: stora bitar som stapeln med fem block och det stora hörnet behöver plats.",
+        "Titta på alla tre bitarna innan du placerar, och lägg den största först medan den fortfarande får plats.",
+        "Bygg längs kanterna och i hörnen, och undvik att lämna enstaka tomma rutor som bara en bit med ett block kan fylla.",
+        "Förbered två linjer som rensas samtidigt för en kombo, i stället för att rensa en linje i taget.",
+        "Vet du inte vad du ska göra? Tryck på Lär mig, så visar Hops en bra plats och förklarar varför.",
+      ],
+      faq: [
+        ["Är Blockpussel gratis?", "Ja. Spela Blockpussel gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan registrering."],
+        ["Hur får man poäng i Blockpussel?", "Varje block du placerar ger en poäng. Rensar du en linje får du 20, två på en gång ger 50, tre på en gång ger 90, och en svit av rensande drag multiplicerar poängen upp till fyra gånger."],
+        ["När tar spelet slut?", "När ingen av de tre bitarna i din hållare får plats någonstans på brädet. Att spara plats för stora bitar är nyckeln till långa spel."],
+        ["Kan man rotera blocken?", "Nej. Precis som i det klassiska blockpusslet behåller bitarna sin form, så du måste planera var var och en ska sitta."],
+        ["Finns det ett dagligt Blockpussel?", "Ja. I Dagens pussel får alla samma bitar i samma ordning, så ni kan jämföra poäng på lika villkor. Nå målpoängen för att behålla din dagliga svit."],
+      ],
+    },
+    mahjong: {
+      intro:
+        "Gratis Mahjong i webbläsaren, brickpusslet där du matchar par, med en GameLake-twist: lotus-, näckros- och koibrickor på en månbelyst sjö. Varje bräde är byggt så att det går att rensa.",
+      howTo: [
+        "Rensa brädet genom att matcha par av identiska brickor.",
+        "Du kan bara välja en fri bricka: en som inte har något ovanpå sig och som har vänster eller höger sida öppen.",
+        "Tryck på en fri bricka och sedan på dess tvilling, så försvinner båda. Alla blommor matchar varandra, och alla årstider matchar varandra.",
+        "Lätt har 72 brickor och gråar ut de brickor du inte kan välja än. Medel har 108 brickor och Svår 144, utan utgråning.",
+        "Kört fast utan fler par? Blanda lägger om de återstående brickorna till ett bräde som fortfarande går att klara.",
+      ],
+      tips: [
+        "Börja uppifrån och med de långa raderna; brickor mitt i en rad förblir blockerade längst.",
+        "Ser du tre eller fyra lika brickor som är fria, tänk efter innan du väljer: ta paret som frigör flest nya brickor.",
+        "Rensa inte de enkla paren vid kanterna för tidigt om de inte står i vägen för något.",
+        "Matchar du par snabbt efter varandra får du en kombo som ger extra poäng.",
+      ],
+      faq: [
+        ["Går alla Mahjong-bräden att klara?", "Ja. Varje bräde skapas genom att ett helt spel spelas baklänges, så det finns alltid ett sätt att rensa det. Blanda gör att det fortsätter att stämma."],
+        ["Vilka brickor kan jag matcha?", "Identiska brickor, som två lotus 5. De fyra blommorna matchar alla varandra, och det gör de fyra årstiderna också."],
+        ["Är det här Mahjong-spelet gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+        ["Finns det en daglig Mahjong?", "Ja. Brädet i Dagens pussel är detsamma för alla spelare den dagen och har en egen topplista."],
+      ],
+    },
+    solitaire: {
+      intro:
+        "Gratis patiens online, den klassiska kortleken Klondike, gjord för mobil och dator. Varje giv på GameLake har kontrollerats av en lösare, så varje spel du startar går att vinna.",
+      howTo: [
+        "Flytta alla 52 korten till de fyra målhögarna högst upp och bygg varje färg från ess till kung.",
+        "På de sju kolumnerna bygger du nedåt i växlande färger: en röd 9 läggs på en svart 10. Du kan flytta en hel följd av uppvända kort tillsammans.",
+        "Bara en kung (eller en följd som börjar med en kung) får läggas i en tom kolumn.",
+        "Tryck på leken för att vända kort. Lätt och Dagens pussel drar ett kort åt gången, Medel och Svår drar tre.",
+        "Tryck på ett kort så skickas det automatiskt till bästa plats, eller dra det dit du vill. Ångra finns alltid, och med Lär mig visar Hops ett bra drag och förklarar varför.",
+      ],
+      tips: [
+        "Vänd nedvända kort så fort du kan; det är oftast de som blockerar ett spel.",
+        "Töm inte en kolumn om du inte har en kung redo att flytta dit.",
+        "Spela kort från kolumnerna innan du drar från leken när du har valet.",
+        "Skynda dig inte att lägga låga kort på målhögarna om du fortfarande behöver dem för att bära en följd i den andra färgen.",
+      ],
+      faq: [
+        ["Går alla patienser att vinna?", "På GameLake, ja. Varje giv har lösts av en dator innan den erbjuds, så det finns alltid ett sätt att vinna."],
+        ["Vad är skillnaden mellan att dra ett och tre kort?", "Att dra ett kort vänder ett kort åt gången från leken och är lättare. Att dra tre vänder tre, och du kan bara spela det översta, vilket gör det svårare att planera."],
+        ["Är patiens gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+        ["Finns det en daglig patiens?", "Ja. Dagens giv är densamma för alla den dagen och har en egen topplista."],
+      ],
+    },
+    spider: {
+      intro:
+        "Harpan (Spider Solitaire) är gratis att spela i webbläsaren, med 1, 2 eller 4 färger. Två kortlekar, tio kolumner och en härlig klickkänsla varje gång en hel serie lämnar bordet.",
+      howTo: [
+        "Rensa bordet genom att bygga åtta kompletta serier från kung ner till ess i samma färg.",
+        "Du kan lägga vilket kort som helst på ett kort som är en rang högre, oavsett färg. Men bara serier i samma färg flyttas tillsammans.",
+        "När en hel serie från kung till ess i en färg är klar försvinner den från bordet automatiskt.",
+        "Tryck på högen för att dela ut ett nytt kort på varje kolumn. Du kan inte dela ut medan en kolumn är tom.",
+        "Lätt har 1 färg, Medel 2 färger och Svår alla 4 färger. Dagens pussel har 2 färger.",
+      ],
+      tips: [
+        "Bygg i samma färg när det går. Serier med blandade färger kan inte flyttas som en grupp.",
+        "Tomma kolumner är guld värda. Använd dem för att reda ut serier i stället för att fylla dem direkt.",
+        "Vänd upp nedvända kort innan du delar ut en ny rad, eftersom varje utdelning begraver kolumnerna.",
+        "Med 2 och 4 färger är Ångra din bästa vän: testa ett drag och backa om det inte leder någonstans.",
+      ],
+      faq: [
+        ["Hur många färger ska jag spela med?", "Börja med 1 färg (Lätt) för att lära dig spelet, gå vidare till 2 färger (Medel) och testa 4 färger (Svår) när du vill ha en riktig utmaning."],
+        ["Varför kan jag inte dela ut nya kort?", "Varje kolumn måste ha minst ett kort innan du delar ut en ny rad. Flytta först ett kort till den tomma kolumnen."],
+        ["Är Harpan gratis?", "Ja, du spelar gratis i webbläsaren på valfri enhet, utan nedladdning."],
+      ],
+    },
+    freecell: {
+      intro:
+        "Spela FreeCell gratis online med de klassiska numrerade given. Alla kort ligger uppvända från start, så det handlar om att planera, och nästan varje giv går att lösa.",
+      howTo: [
+        "Flytta alla kort till de fyra målhögarna och bygg varje färg uppåt från ess till kung.",
+        "Bygg nedåt i de åtta kolumnerna med växlande färger, till exempel en svart 7 på en röd 8.",
+        "Använd de fyra fria cellerna högst upp för att parkera enstaka kort medan du flyttar om.",
+        "Du kan flytta flera kort på en gång om du har tillräckligt många fria celler och tomma kolumner för att göra det ett i taget.",
+        "Tryck på ett kort för att flytta det till bästa plats, eller dra det. Kort som du inte längre behöver flyttas upp av sig själva.",
+      ],
+      tips: [
+        "De fria cellerna fylls snabbt. Använd dem bara när ett drag tydligt för dig närmare att frigöra ett ess eller ett lågt kort.",
+        "En tom kolumn är värd mer än en fri cell: den låter dig flytta längre serier.",
+        "Börja med att frigöra ess och tvåor. Begravda låga kort är det som stoppar de flesta spel.",
+        "Titta några drag framåt innan du börjar. Alla kort syns, så inga överraskningar väntar.",
+      ],
+      faq: [
+        ["Går det att vinna varje FreeCell-spel?", "Nästan. Av de klassiska numrerade given är bara ett (#11982) känt som olösligt, och det används inte här."],
+        ["Vad betyder givnumren?", "Det är de klassiska FreeCell-numren, så du kan jämföra samma giv med dina vänner."],
+        ["Är FreeCell gratis?", "Ja. Spela gratis i webbläsaren på mobil eller dator, utan nedladdning."],
+      ],
+    },
+    minesweeper: {
+      intro:
+        "Klassiska Minröj, ombyggt för mobilen: rensa sjön utan att väcka blåsfiskarna som gömmer sig under rutorna. Varje bräde går att lösa med enbart logik, så du behöver aldrig gissa.",
+      howTo: [
+        "Tryck på valfri ruta för att gräva. Ditt första tryck är alltid säkert och öppnar oftast en stor vattenyta.",
+        "En siffra visar hur många blåsfiskar som rör vid rutan, även på diagonalen.",
+        "När du är säker på att en ruta gömmer en blåsfisk håller du ner fingret på den (eller byter till flaggläge) för att markera den.",
+        "Öppna alla säkra rutor för att rensa sjön. Trycker du på en blåsfisk är spelet slut.",
+        "Välj Lätt (9×9, 10 blåsfiskar), Medel (14×10, 21) eller Svår (18×12, 36), eller spela Dagens sjö som är densamma för alla.",
+      ],
+      tips: [
+        "Börja vid kanterna av det öppna vattnet: en 1:a som bara rör vid en stängd ruta betyder att rutan är en blåsfisk.",
+        "Om en siffra redan har alla sina blåsfiskar flaggade är alla andra rutor runt den säkra.",
+        "Leta efter mönstren 1-2-1 och 1-2-2-1 längs väggarna. De löser sig alltid på samma sätt.",
+        "Kört fast? Tryck på Lär mig: Hops lyser upp siffrorna du ska läsa och rutorna de avgör, och förklarar varför. Livbojen räddar dig en gång per spel.",
+      ],
+      faq: [
+        ["Är det här Minröj gratis?", "Ja. Minröj på GameLake är gratis i webbläsaren på mobil, surfplatta och dator, utan nedladdning och utan registrering."],
+        ["Måste jag någonsin gissa?", "Nej. Varje bräde skapas så att det går att lösa med logik från ditt första tryck."],
+        ["Hur sätter jag en flagga på mobilen?", "Håll ner fingret på en ruta, eller byt läge med knappen till flagga och tryck."],
+        ["Vad är Dagens sjö?", "Ett bräde per dag, detsamma för alla spelare. Din tid och dina poäng hamnar på dagens topplista, och om du löser den varje dag bygger du upp din svit."],
+      ],
+    },
+    sudoku: {
+      intro:
+        "Gratis sudoku online med ett nytt dagligt pussel och tre svårighetsnivåer. Varje pussel har exakt en lösning och graderas efter vilka tekniker det kräver, så Lätt är verkligen lätt och Svår är verkligen svår.",
+      howTo: [
+        "Fyll i rutnätet på 9×9 så att varje rad, varje kolumn och varje ruta på 3×3 innehåller siffrorna 1 till 9 exakt en gång.",
+        "Tryck på en ruta och sedan på en siffra för att lägga in den. På dator kan du använda piltangenterna och tangenterna 1–9.",
+        "Slå på Anteckningar för att skriva in kandidater medan du tänker.",
+        "En fel siffra kostar ett liv, och du har tre. Kört fast? Tryck på Lär mig: Hops ringar in siffrorna att titta på, lyser upp rutan att fylla i och förklarar varför, så du lär dig tricket i stället för att bara få svaret.",
+      ],
+      tips: [
+        "Börja med att gå igenom varje siffra 1–9 över rutorna. De här ”dolda singlarna” knäcker de flesta lätta pussel.",
+        "Använd anteckningar på Medel och Svår. När två rutor i en rad bara kan vara samma två siffror kan du ta bort de siffrorna från resten av raden.",
+        "Jobba med den rad, kolumn eller ruta som är mest ifylld. Den har minst antal alternativ.",
+        "Är du osäker lämnar du rutan tom. En gissning som kostar ett liv är sämre än en paus.",
+      ],
+      faq: [
+        ["Hur många sudokun finns det?", "Obegränsat. Ett nytt pussel skapas varje gång du trycker på Nytt spel, plus ett Dagens pussel som alla delar."],
+        ["Vad är skillnaden mellan nivåerna?", "Lätt går att lösa genom att hitta singlar, Medel kräver par och Svår kräver svårare par- och ruta-rad-tekniker."],
+        ["Kan jag fortsätta ett pussel senare?", "Ja. Ditt spel sparas på din enhet och du fortsätter där du slutade."],
+      ],
+    },
+    wordsearch: {
+      intro:
+        "Ordletare är ett gratis spel i webbläsaren med temapussel på åtta språk. Hitta alla gömda ord i bokstavsrutnätet, från lugna 8×8-rutnät till klurigare 12×12 där orden går åt alla håll. Du kan också tävla mot en vän online: ni får samma pussel och den som först hittar alla ord vinner.",
+      howTo: [
+        "Titta på ordlistan och leta upp varje ord som är gömt i rutnätet.",
+        "Dra fingret eller musen över ordet, eller tryck på dess första och sedan på dess sista bokstav.",
+        "Hittade ord får en ring runt sig och stryks från listan. Hitta alla för att klara pusslet.",
+        "Lätt gömmer 6 ord vågrätt och lodrätt, Medel lägger till diagonaler och Svår har ett 12×12-rutnät med ord i alla åtta riktningar, även baklänges.",
+      ],
+      tips: [
+        "Börja med ovanliga bokstäver som Q, Z, X eller J. De är lätta att få syn på och visar var ordet kan ligga.",
+        "Leta efter ordets två första bokstäver tillsammans i stället för bara den första.",
+        "På Svår kan orden gå från höger till vänster och underifrån och upp.",
+        "Om du vill tävla mot någon öppnar du fliken Race. Spela mot en vän ger dig en länk att skicka. Snabbmatch hittar nästa spelare som spelar på ditt språk, och om ingen dyker upp inom 20 sekunder spelar du mot Hops i stället. Ni får samma rutnät och den som först hittar alla ord vinner.",
+      ],
+      faq: [
+        ["Är ordletare gratis att spela?", "Ja, det är gratis i webbläsaren och du behöver inte ladda ner något. Ett nytt pussel skapas för varje spel, och det finns också ett Dagens pussel."],
+        ["Vilka teman finns det?", "Pusslen har teman som sjöliv, djur, frukt, väder och sport, med ord på ditt språk."],
+        ["Kan jag spela ordletare på mobilen?", "Ja. Spelet är gjort för pekskärm: dra över ett ord eller tryck på dess första och sista bokstav."],
+        ["Finns det ordletare för flera spelare?", "Ja. Välj Race och sedan Spela mot en vän för att skicka en länk, eller Snabbmatch för att tävla mot någon som letar efter ett spel på ditt språk. Ni får samma pussel och den som blir klar först vinner. Det är gratis och du behöver inget konto."],
+      ],
+    },
+    scramble: {
+      intro:
+        "Spela Anagram gratis online: lägg om bokstäverna så att de bildar rätt ord, med ett tema som ledtråd. Åtta ord per runda från Lätt till Svår, ett nytt Dagens anagram varje dag och race mot en vän.",
+      howTo: [
+        "Varje runda har ett tema, som Frukt eller Under havet, och en rad ord att reda ut.",
+        "Tryck på de flytande bokstäverna i rätt ordning för att stava ordet, eller skriv dem på tangentbordet. Tryck på en placerad bokstav för att ta tillbaka den.",
+        "När alla rutor är fyllda kontrolleras ordet. Ett annat riktigt ord med samma bokstäver räknas också.",
+        "Blanda blandar bokstäverna på nytt, Hoppa över tar dig till ett annat ord och en Ledtråd lägger nästa rätta bokstav på plats (tre per runda).",
+        "Lätt har korta ord där första bokstaven är given, Medel har 4 till 8 bokstäver och Svår har 6 till 10. Dagens pussel är detsamma för alla.",
+      ],
+      tips: [
+        "Hitta första bokstaven först. När den sitter på plats blir resten av ordet mycket lättare att se.",
+        "Leta efter bokstavspar som ofta hör ihop, som SK, SJ, TT, NG, AR eller ER.",
+        "Använd temat: tänk på några ord som passar och kolla vilket som har just de här bokstäverna.",
+        "Fastnat? Blanda. När bokstäverna står i en ny ordning hoppar ordet ofta fram.",
+      ],
+      faq: [
+        ["Hur löser man anagram?", "Börja med temat och första bokstaven, leta efter vanliga bokstavspar och prova sedan med de bokstäver som är kvar. Om du blandar bokstäverna ser du ordet på ett nytt sätt."],
+        ["Är Anagram gratis?", "Ja. Det är gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+        ["Finns det ett dagligt anagram?", "Ja. Dagens pussel har samma tema och samma ord för alla den dagen och räknas in i din dagliga svit."],
+        ["Kan jag spela anagram mot en vän?", "Ja. Välj Race och sedan Spela mot en vän för att skicka en länk. Ni får samma bokstäver och den som först reder ut alla ord vinner."],
+      ],
+    },
+    memory: {
+      intro:
+        "Spela Memory gratis online: vänd två kort åt gången och hitta alla par. Välj en bräda med 6 till 18 par med djur från dammen eller bilder från sjökanten, slå ditt rekord i Solo, ta dig an Hops på Lätt, Medel eller Svår, spela mot vänner på samma enhet eller online och testa samma Dagens pussel som alla andra.",
+      howTo: [
+        "Alla kort ligger först med baksidan upp. Tryck på ett kort för att vända det och sedan på ett till.",
+        "Om de två bilderna matchar är paret ditt och du får spela igen. Om de inte gör det vänds båda korten tillbaka, så kom ihåg var de låg!",
+        "I Solo gäller det att rensa brädan på så få drag som möjligt. Färre drag ger fler stjärnor, och ditt bästa resultat för varje brädstorlek sparas.",
+        "Mot Hops eller vänner turas ni om. Den som har flest par när det sista paret hittas vinner.",
+        "Dagens pussel har samma 12 par för alla den dagen, så du kan jämföra antal drag med dina vänner.",
+      ],
+      tips: [
+        "Börja i ett hörn och ta dig över brädan i ordning: platser på en rad är lättare att komma ihåg än slumpmässigt utspridda kort.",
+        "Säg bilderna för dig själv när de dyker upp (häger, uppe till vänster; anka, mitten) så fastnar de bättre.",
+        "Om du inte har sett första kortets tvilling än, vänd ett kort som ingen har sett: du lär dig något nytt i vilket fall.",
+        "Håll koll på Hops drag också: varje kort han vänder är gratis information åt dig.",
+        "Fastnat? Tryck på Lär mig så pekar Hops ut ett par du redan har sett, eller säger vilket kort du ska prova.",
+      ],
+      faq: [
+        ["Hur spelar man memory?", "Lägg alla kort med baksidan upp. Vänd två kort i varje tur. Ett matchande par är ditt och du spelar igen, två olika bilder vänds tillbaka. När alla par är hittade vinner den som har flest par."],
+        ["Hur många kort är det i memory?", "Här väljer du själv: 12 kort (6 par), 16 (8 par), 20 (10 par), 24 (12 par) eller 36 kort (18 par). Små brädor passar yngre barn, medan 36 kort är riktig minnesträning."],
+        ["Är memory bra för barn?", "Ja. Att para ihop kort tränar korttidsminnet, koncentrationen och uppmärksamheten, och bilderna från dammen kräver ingen läsning. Börja med 6 par och gå upp när det känns lätt."],
+        ["Vilken är den bästa strategin i memory?", "Vänd nya kort när du inte känner till något par, och ta de par du redan har sett först. Kom också ihåg vilka kort motståndarna vänder."],
+        ["Kan man spela memory med vänner?", "Ja. Välj Vänner för 2 till 4 spelare som turas om på samma enhet, eller Online för att spela mot vänner var som helst med en länk eller en kod, eller med Snabbmatch."],
+      ],
+    },
+    drawtogether: {
+      intro:
+        "Spela Rita tillsammans gratis online i webbläsaren: ni är två som ritar samma bild samtidigt, var och en på sin egen mobil eller dator, och ser varandras streck dyka upp live. Enkla och snabba verktyg (penna, genomskinlig märkpenna, vaxkrita, regnbåge, stämplar och fyll) som går mjukt oavsett hur detaljerad bilden blir, och en gratis inbjudningslänk utan registrering. Du kan också rita själv på den här enheten och spara bilden.",
+      howTo: [
+        "Välj Online, skapa ett bord och skicka länken till din partner. När de öppnar den är ni på samma duk.",
+        "Välj ett verktyg under duken: Penna, Märkpenna, Vaxkrita, Regnbåge, Stämplar, Sudd eller Fyll. Tryck sedan på en färg, eller på den sista för att blanda din egen.",
+        "Måla med fingret, musen eller en pekpenna. Din partners streck dyker upp medan de ritar, med deras namn bredvid pennan.",
+        "Ångra tar bara tillbaka dina egna streck. Med menyknappen kan du byta papper eller börja på en ny duk (online måste ni båda säga ja först).",
+        "Tryck på Spara för att behålla den färdiga bilden på din enhet. Ingenting laddas upp.",
+      ],
+      tips: [
+        "Färglägg stora ytor först med den genomskinliga märkpennan och rita sedan konturerna ovanpå med pennan.",
+        "Rita en sluten form med pennan och fyll den med ett tryck. Stämplarna strör hjärtan, stjärnor eller blommor längs en linje.",
+        "Zooma in med två fingrar för små detaljer och tryck på procenttalet för att se hela bilden igen.",
+        "Har du ingen idé? Tryck på Behöver du en idé? så föreslår Hops något ni kan måla ihop.",
+        "Dela upp jobbet: en målar bakgrunden, den andra det som står framför. Ett roligt sätt att prata utan att prata.",
+      ],
+      faq: [
+        ["Kan två personer rita på samma duk online?", "Ja. Välj **Online**, skapa ett bord och skicka länken. Ni målar var och en på er egen enhet och ser varandras streck medan de ritas, utan konto eller app."],
+        ["Är Rita tillsammans gratis?", "Ja, det är gratis i webbläsaren på mobil, surfplatta och dator. Inga köp i appen och inget att installera."],
+        ["Kan min partner ångra mina streck?", "Nej. Ångra tar bara tillbaka dina egna streck, aldrig den andras. Ni kan båda använda suddet var som helst på bilden, precis som på papper."],
+        ["Hur sparar jag vår teckning?", "Tryck på **Spara**. Bilden skapas på din enhet, med det papper du valde, och sparas eller delas därifrån. Den laddas inte upp någonstans."],
+        ["Vad händer om min partner lämnar?", "Målningen finns kvar. Du kan fortsätta måla själv, eller bjuda in dem igen så startar det nya bordet med samma bild."],
+      ],
+    },
+    lovetester: {
+      intro:
+        "Spela Kärlekstest gratis online i webbläsaren: en retro kärleksmaskin på arkadhall för två. I stället för att gissa utifrån era namn testar den något på riktigt: om ni kan trycka i takt. Var och en får en tumplatta, och ju närmare varandra era tryck landar, desto hetare blir mätaren, från Iskallt till Själsfränder. Spela på en mobil eller ett tangentbord, med Hops som partner, eller på två mobiler med en inbjudningslänk.",
+      howTo: [
+        "Skriv era namn, välj en bana (Långsam dans, Pop crush eller Speeddejt) och tryck på Starta maskinen.",
+        "Efter nedräkningen flyger ringar in mot hjärtat. Tryck på din platta när en ring når det. På tangentbord är vänster platta A och höger platta L.",
+        "Varje takt ger poäng för hur nära varandra era två tryck var, och hur nära takten. Tryck som landar tätt ihop fyller mätaren snabbast.",
+        "Efter 30 sekunder ger maskinen sin dom: er kärleksnivå, hur ofta ni var i synk, er bästa svit och vem som brukar trycka för tidigt eller för sent.",
+      ],
+      tips: [
+        "Titta på samma ring, inte på varandras tummar.",
+        "Börja med Långsam dans och prova en snabbare bana när ni har hittat takten.",
+        "Räkna takten högt tillsammans. Det funkar bättre än du tror.",
+      ],
+      faq: [
+        ["Hur fungerar Kärlekstest?", "Det mäter timing, inte namn. Ni trycker båda i varje takt, och ju närmare varandra och takten era tryck landar, desto högre kärlekspoäng får ni."],
+        ["Kan vi spela på två mobiler?", "Ja. Välj Online och skicka länken till din partner. Ni trycker båda på Klar och maskinen räknar ner åt er samtidigt."],
+        ["Kan jag spela själv?", "Välj Med Hops så spelar Hops den andra plattan. Han är ganska bra, men inte perfekt."],
+      ],
+    },
+    minddial: {
+      intro:
+        "Spela Mind Dial gratis online i webbläsaren: ett ledtrådsspel för 2 till 8 spelare, i samma anda som brädspelet Wavelength. Varje kort är en skala mellan två motsatser, som Kallt och Varmt. En spelare får i hemlighet se var målet ligger och ger en ledtråd, och alla andra vrider på visaren för att hitta det. Ni får poäng tillsammans, så det passar perfekt för par, vänner och familj. Skicka runt en mobil, eller spela på varsin mobil med en inbjudningslänk.",
+      howTo: [
+        "Lägg till spelarnas namn (2 till 8), välj 6 eller 10 kort och tryck på Start.",
+        "Ledtrådsgivaren tar mobilen, tittar på det hemliga målet och kommer på en ledtråd som passar den punkten på skalan. Säg den högt eller skriv in den.",
+        "Lämna över: de andra läser ledtråden och drar visaren dit de tror att målet ligger, och låser sedan sitt val.",
+        "Målet visas: 4 poäng för mitt i prick, 3 för nära och 2 för ganska nära. Ledtrådsgivaren byts för varje kort. Räkna ihop lagets poäng i slutet.",
+      ],
+      tips: [
+        "En bra ledtråd ligger någonstans mitt emellan: på skalan Kallt till Varmt pekar ”soppa” varmare än ”glass”.",
+        "Prata igenom det innan ni låser. Att käbbla om visaren är halva nöjet.",
+        "På separata mobiler ställer varje gissare in sin egen visare och laget får medelvärdet.",
+      ],
+      faq: [
+        ["Hur spelar man Mind Dial?", "En spelare ser en dold punkt på en skala mellan två motsatser och ger en ledtråd. De andra vrider visaren dit de tror att den ligger. Ju närmare de kommer, desto fler poäng får hela laget."],
+        ["Hur många kan spela?", "Från 2 till 8, på en delad mobil eller var och en på sin egen mobil med en inbjudningslänk."],
+        ["Är det som Wavelength?", "Det är vår egen version av samma idé: en skala, ett dolt mål och en ledtråd. Det är gratis och spelas direkt i webbläsaren."],
+      ],
+    },
+    mash: {
+      intro:
+        "Spela MASH gratis online i webbläsaren: det klassiska spådomsspelet från skolan, på ett rutat anteckningsblock. MASH står för Mansion (herrgård), Apartment (lägenhet), Shack (koja) och House (hus). Fyll i fyra alternativ för bröllopsresa, jobb, husdjur, fordon och drömdejt (eller behåll våra förslag), rita spiralen så räknar MASH fram din framtid. Spelar ni som par? Skriv varandras alternativ så blir det garanterat mycket skratt.",
+      howTo: [
+        "Skriv vems framtid det gäller och fyll i fyra alternativ på varje rad, eller tryck på tärningen för nya idéer.",
+        "Tryck på Rita spiralen och tryck på Stopp när du vill. Antalet varv blir ditt magiska tal.",
+        "MASH räknar runt bland alla alternativ och stryker varje alternativ det landar på. Rader som redan har ett alternativ kvar hoppas över.",
+        "När varje rad bara har ett alternativ kvar är det din framtid. Dela den, snurra igen eller kör din partners framtid.",
+      ],
+      tips: [
+        "Blanda drömalternativ med tokiga: de roligaste framtiderna är bäst att dela.",
+        "För par: skriv i hemlighet din partners alternativ och låt sedan hen rita spiralen.",
+      ],
+      faq: [
+        ["Vad står MASH för?", "Mansion, Apartment, Shack och House: de fyra ställen du kan hamna på. Resten av raderna bestämmer du själv."],
+        ["Hur fungerar räkningen?", "Ditt magiska tal från spiralen räknas runt bland alla alternativ som fortfarande är med, och varje alternativ det landar på stryks, tills det bara finns ett kvar på varje rad."],
+      ],
+    },
+    heartstring: {
+      intro:
+        "Heartstring är ett gratis samarbetsspel för två i webbläsaren, ett plattformsspel där ni hjälps åt. Rosa och Blu, två små lyktandar, hålls ihop av ett enda glödande snöre, och varje hustak öppnas först när ni båda tagit er till lyktdörren. Spela på samma tangentbord (WASD och piltangenterna), på samma mobil med varsin knappsats, eller själv genom att växla mellan dem. Tolv handgjorda banor, ingen nedladdning.",
+      howTo: [
+        "Rosa går med A och D, hoppar med W och drar med S. Blu använder piltangenterna. På mobil tar ni var sin sida av skärmen. I Solo trycker du på Tab eller växlingsknappen för att byta vem du styr.",
+        "Snöret är kort: när det är spänt håller det dig tillbaka, och den som står på fast mark håller kvar den som hänger i luften.",
+        "Rosa block bär bara Rosa och blå block bär bara Blu. Sten bär båda. Rosa väggar stoppar Rosa men släpper igenom Blu, och blå väggar fungerar tvärtom.",
+        "Ställ dig på en tryckplatta för att öppna dess grind eller tända en ljusbro. Taggar skickar er båda tillbaka till början av banan.",
+        "Stå på fast mark och håll in Dra för att dra in din partner, även upp för en vägg som är för hög att hoppa över. Ta er båda in i lyktdörren för att klara banan, och plocka de tre stjärnorna på vägen.",
+      ],
+      tips: [
+        "Prata ihop er: på de flesta banor måste en av er vänta, hålla en tryckplatta eller förankra snöret medan den andra rör sig.",
+        "Nådde du inte upp till en avsats? Låt den som kan klättra gå först och dra sedan upp den andra.",
+        "Hänger du i snöret? Tryck vänster eller höger för att svinga mot en stjärna.",
+      ],
+      faq: [
+        ["Kan jag spela Heartstring själv?", "Ja. Välj Solo och växla mellan Rosa och Blu med Tab eller växlingsknappen. Den du inte styr står stilla och håller i snöret."],
+        ["Kan två personer spela på en mobil?", "Ja. I Två spelare får ni var sin uppsättning knappar på er egen sida av skärmen: gå, hoppa och dra."],
+        ["Hur får jag tre stjärnor?", "Samla alla tre stjärnorna på en bana innan ni båda går in genom dörren. Vissa stjärnor ligger där bara Rosa eller bara Blu kommer åt."],
+      ],
+    },
+    thisorthat: {
+      intro:
+        "Spela Antingen eller gratis online med din partner: välj det kort du gillar mest och gissa sedan vilket kort den andra valde. Ett mjukt sätt att ta reda på hur väl ni känner varandra. Spela på samma mobil, tillsammans online via en länk, eller prova Dagens 5, samma fem frågor för alla varje dag. 100 frågor i fem paket: Vardag, Dejtkväll, Resor, Mat och Drömmar.",
+      howTo: [
+        "Välj ett frågepaket (eller Mix) och antal rundor och tryck sedan på Starta. På en mobil turas ni om och skickar den vidare, online använder ni var sin mobil.",
+        "I varje runda trycker du på det kort du gillar mest och låser ditt val. Ditt val är hemligt tills det avslöjas.",
+        "Gissa sedan vilket kort din partner valde. Varje rätt gissning ger dig en poäng.",
+        "Avslöjandet visar båda valen. Likadana val är ett litet gulligt ögonblick, olika val är något nytt att fråga om.",
+        "I slutet berättar Hops hur synkade ni var och föreslår något som är värt att prata om. Tryck på Fortsätt upptäcka varandra för en ny omgång frågor.",
+      ],
+      tips: [
+        "Det finns inga fel svar. Ett annorlunda val är ingen miss, det är en historia du inte har hört än.",
+        "Fråga varför. Det bästa med spelet är samtalet efter varje avslöjande.",
+        "Prova ett paket du annars inte skulle välja: Drömmar lockar fram stora svar och Dejtkväll passar bra på en första dejt.",
+        "Spela Dagens 5 tillsammans varje kväll: fem frågor tar ungefär tre minuter och frågorna byts ut varje dag.",
+        "Distansförhållande? Skapa ett bord online och skicka länken. Ni ser varandras svar samtidigt.",
+      ],
+      faq: [
+        ["Hur spelar man Antingen eller med sin partner?", "Varje runda visar två kort. Ni väljer båda i hemlighet det ni gillar mest och gissar sedan vad den andra valde. Efter avslöjandet ser ni vilka val som matchade, vad som överraskade och vem som gissade rätt."],
+        ["Kan vi spela Antingen eller online som par?", "Ja. Välj **Online**, skapa ett bord och skicka länken till din partner. Ni spelar på var sin mobil och båda svaren avslöjas samtidigt."],
+        ["Finns det en daglig version?", "Ja. Dagens 5 är fem nya frågor varje dag, likadana för alla, och den räknas med i din dagliga svit. Spela den tillsammans på en mobil."],
+        ["Hur många frågor finns det?", "Det finns 100 frågor i fem paket: Vardag, Dejtkväll, Resor, Mat och Drömmar. Ett spel använder 8 eller 12 av dem, och spelet undviker frågor du nyligen har sett så att det håller sig fräscht."],
+        ["Vad händer om vi ofta väljer olika?", "Det är ett bra tecken, inte ett dåligt. Olika val är det mest intressanta: varje val är något litet ni just har lärt er om varandra."],
+      ],
+    },
+    bingo: {
+      intro:
+        "Spela bingo gratis online: välj 75-bollsbingo (den amerikanska varianten med en bricka på 5 × 5 och en gratisruta) eller 90-bollsbingo (den brittiska varianten med brickor på tre rader). Hops ropar upp numren, du markerar dem och ropar bingo först för varje vinst: en rad och sedan full bricka, eller en rad, två rader och full bricka. Spela mot Hops och två vänner, spela online med upp till 8 personer, eller använd utroparläget för att köra bingo hemma med utskrivbara brickor. Inga pengar, ingen registrering.",
+      howTo: [
+        "Välj 75 eller 90 bollar, en eller två brickor och hur snabbt numren ropas upp. Starta sedan.",
+        "Hops ropar upp en boll med några sekunders mellanrum. Finns numret på din bricka trycker du på det för att markera det (eller slår på automarkering).",
+        "Vinsten som spelas om lyser upp: först en rad, sedan två rader (90 bollar) och full bricka. Fyll den och tryck på den stora knappen före alla andra.",
+        "Utroparläget är till för bingo hemma: dra bollarna, visa tavlan på en tv eller dator, läs upp numren högt och skriv ut sex brickor att spela med.",
+      ],
+      tips: [
+        "Spela med två brickor för fler chanser, när du har blivit snabb på att markera.",
+        "Lär mig lyser upp uppropade nummer som du missade och visar vad du fortfarande behöver för vinsten.",
+        "På 90-bollsbrickor ska du hålla koll på raden med minst antal nummer kvar: den är din bästa chans till en rad.",
+        "Hops vänner ropar bingo en stund efter att de har vunnit, så ett snabbt tryck räcker fortfarande för att ta vinsten.",
+      ],
+      faq: [
+        ["Hur spelar man bingo?", "Alla har en bricka med nummer. En utropare drar bollar en i taget, och du markerar varje nummer som finns på din bricka. Den som först fyller mönstret som spelas om (en rad eller full bricka) ropar bingo och vinner den vinsten."],
+        ["Vad är skillnaden mellan 75-bollsbingo och 90-bollsbingo?", "75-bollsbingo spelas i USA på en bricka på 5 × 5 under bokstäverna B I N G O, med en gratisruta i mitten. 90-bollsbingo är den brittiska och europeiska varianten, med brickor på 3 rader och 9 kolumner och vinster för en rad, två rader och full bricka."],
+        ["Kan jag spela bingo online med vänner?", "Ja. Välj Spela online, sedan Spela mot en vän, och skicka länken. Upp till 8 personer kan vara med. Bordet ropar upp numren och kontrollerar varje vinst."],
+        ["Kan jag använda det som bingoutropare?", "Ja. Utroparläget drar bollarna, visar varje uppropat nummer på en tavla, läser upp dem högt och skriver ut brickor, så du kan köra bingo hemma eller i klassrummet."],
+        ["Är det bingo med riktiga pengar?", "Nej. Bingo på GameLake är bara på skoj: gratis, utan pengar, utan insatser och utan registrering."],
+      ],
+    },
+    xmasquiz: {
+      intro:
+        "Spela Julquiz gratis online: 130 julfrågor i fem paket (julfrågor, julfilmer, jullåtar, gåtor och emojiquiz), med fyra svarsalternativ var och en klocka som ger bonuspoäng. Spela själv, skicka runt en telefon vid julbordet i partyläget, ta Dagens fem varje dag, eller spela online med upp till 8 vänner som alla svarar på samma fråga samtidigt. Varje svar kommer med en rolig fakta, och du behöver varken registrera dig eller ladda ner något.",
+      howTo: [
+        "Välj ett paket: julfrågor, filmer, låtar, gåtor, emoji eller mix, och välj 10, 15 eller 20 frågor.",
+        "Läs frågan och tryck på ett av de fyra svaren innan tidsstapeln tar slut. Rätt svar ger 100 poäng, plus upp till 100 till för snabbhet.",
+        "Efter varje fråga ser du rätt svar och en rolig fakta. Tryck på Nästa fråga för att gå vidare.",
+        "Partyläge: 2 till 6 personer turas om på en telefon, var och en med sina egna frågor. Online: alla svarar på samma fråga samtidigt, och de första som svarar rätt får extrapoäng.",
+      ],
+      tips: [
+        "Läs alla fyra svaren innan du trycker: de felaktiga ligger ofta nära.",
+        "I emojiquizet kan du säga emojierna högt: de stavar oftast ut titeln i ordning.",
+        "Gåtorna beskriver något du ser vid jul: föreställ dig rummet på julaftons morgon.",
+        "Kört fast? Lär mig visar rätt svar och historien bakom (men Dagens fem spelar du på egen hand).",
+      ],
+      faq: [
+        ["Vilka är bra julfrågor?", "Bra julfrågor blandar traditioner (var julgranen har sitt ursprung: Tyskland), filmer (vart familjen flyger i Ensam hemma: Paris), låtar och gåtor. Det här quizet har 130 av dem i fem paket, alla med en rolig fakta."],
+        ["Hur spelar man julquiz med familjen?", "Välj Party, välj 2 till 6 spelare och skicka telefonen runt. Var och en svarar på sin egen fråga medan de andra väntar, och den som får högst poäng vinner. Eller spela online så att alla svarar på sin egen telefon."],
+        ["Kan vi spela julquiz online tillsammans?", "Ja. Välj Spela online och Spela mot en vän, skicka länken så kan upp till 8 personer vara med. Alla får samma fråga samtidigt, på sitt eget språk."],
+        ["Finns det ett nytt julquiz varje dag?", "Ja. Dagens fem har fem nya frågor varje dag, likadana för alla, så ni kan jämföra poäng."],
+        ["Är det gratis?", "Ja. Det är gratis i webbläsaren på mobil, surfplatta och dator, utan konto och utan nedladdning."],
+      ],
+    },
+    hopsketch: {
+      intro:
+        "Spela Hopsketch, ett gratis rita-och-gissa-spel i webbläsaren för 2 till 8 spelare: i varje runda väljer en person ett ord och ritar det, medan alla andra tävlar om att skriva rätt ord först. Bokstäver du gissar på rätt plats fylls i bland dina luckor, och den som först skriver hela ordet vinner rundan. Online går kompisarna med via en länk från sin egen mobil eller dator, och på en enhet skickar ni den runt. Timer, bokstavstips och utmärkelser på slutet gör det till ett perfekt partyspel, helt utan registrering eller nedladdning.",
+      howTo: [
+        "Välj Online och Spela mot en vän, bestäm antal spelare, rundor och sekunder och skicka länken. Värden startar när alla har gått med (eller spela På samma enhet och skicka den runt).",
+        "När det är din tur väljer du ett av tre ord: lätt, medel eller svårt. Svårare ord ger fler poäng.",
+        "Rita det innan tiden går ut. Inga bokstäver eller siffror! Du har penna, märkpenna, fyllning, suddgummi, färger och tre storlekar.",
+        "Alla andra skriver sina gissningar. Bokstäver på rätt plats fylls i bland dina egna luckor och ger några poäng, och den som först skriver hela ordet vinner rundan. Felgissningar syns för alla, och Hops viskar till dig när du är nära.",
+        "Luckorna visar hur många bokstäver ordet har, och bokstäver dyker upp för alla vid halva tiden och när en fjärdedel återstår. När alla har ritat vinner den som har mest poäng.",
+      ],
+      tips: [
+        "Rita den stora formen först och lägg sedan till en detalj som avslöjar den: öron och morrhår förvandlar en cirkel till en katt.",
+        "För svåra ord: rita delarna. ”Sandslott” är en hink sand och ett slott.",
+        "Gissare: fortsätt skriva. Varje bokstav på rätt plats fylls i bland dina luckor, och felgissningar kostar ingenting.",
+        "Titta på luckorna: antalet bokstäver och mellanrum begränsar ganska mycket.",
+      ],
+      faq: [
+        ["Hur spelar man rita och gissa?", "En spelare får ett hemligt ord och ritar det utan bokstäver eller siffror, medan de andra skriver gissningar. Bokstäver på rätt plats fylls i, och den som först skriver hela ordet vinner rundan och flest poäng. Alla får en tur att rita."],
+        ["Hur många kan spela?", "2 till 8 spelare. Online spelar alla på sin egen enhet med en inbjudningslänk. På en enhet ritar den som är på tur, och de andra skriver sina gissningar på den i tur och ordning."],
+        ["Hur räknas poängen?", "Skriver du ordet vinner du rundan: upp till 150 poäng, och färre ju mer tid som går. Varje bokstav du får på rätt plats innan dess ger 5. Svårare ord ger fler poäng, och den som ritar får hälften av vinnarens poäng."],
+        ["Är Hopsketch gratis?", "Ja. Det är gratis i webbläsaren på mobil, surfplatta och dator, utan konto, utan nedladdning och utan reklam i spelet."],
+        ["Kan jag spela rita och gissa online med vänner?", "Ja. Välj Online och sedan Spela mot en vän, och skicka länken eller koden. Upp till 8 personer kan gå med vid samma bord."],
+      ],
+    },
+    hangman: {
+      intro:
+        "Spela Hänga gubbe gratis online i webbläsaren: gissa det dolda ordet en bokstav i taget innan kritgubben är färdigritad. Varje ord har en kategori som ledtråd, till exempel Frukt eller Fåglar. På Lätt får du 8 missar, på Medel 7 och på Svår 6, och du får ett nytt Dagens ord varje dag, 2 spelare på samma enhet och onlinebord för 2 till 6 vänner.",
+      howTo: [
+        "Ett dolt ord väntar under svarta tavlan, med en ruta för varje bokstav. Kategorin ovanför visar vad det är för slags ord.",
+        "Tryck på en bokstav på tangentbordet eller skriv den. Finns den i ordet dyker den upp i varje ruta där den hör hemma.",
+        "Finns den inte läggs ett kritstreck till: stolpen, plankan och sedan gubbens huvud, kropp, armar och ben.",
+        "Hitta hela ordet innan missarna tar slut. Vid sista missen tippar gubben av plankan ner i sjön, plask!",
+        "Färre missar ger fler stjärnor. Dagens ord är detsamma för alla den dagen, och med 2 spelare skriver en person in ett hemligt ord som den andra ska gissa.",
+      ],
+      tips: [
+        "Börja med vokalerna: E och A finns i de flesta ord och visar snabbt hur ordet ser ut.",
+        "Prova sedan de vanliga konsonanterna, som N, R, T, S och L, före de ovanliga som Q, X och Z.",
+        "Använd kategorin: när några bokstäver syns kan du tänka på ord ur gruppen som passar i luckorna.",
+        "Kört fast? Tryck på Lär mig så föreslår Hops den bokstav som finns i flest ord som fortfarande passar.",
+      ],
+      faq: [
+        ["Hur spelar man Hänga gubbe?", "En spelare tänker ut ett ord och ritar en ruta för varje bokstav, och den andra gissar bokstäver. En rätt bokstav fyller i sina rutor, en fel lägger till ett streck i teckningen. Gissa ordet innan teckningen är färdig för att vinna."],
+        ["Vilken är den bästa första bokstaven i Hänga gubbe?", "E är den vanligaste bokstaven i svenska ord, följd av A, N, R och T. Börjar du med vokaler ser du ordets form snabbast."],
+        ["Hur många missar får man?", "Här får du 8 missar på Lätt, 7 på Medel och i Dagens ord, och 6 på Svår. Svårare nivåer börjar med att stolpen redan är ritad."],
+        ["Kan jag spela Hänga gubbe med en vän?", "Ja. Välj 2 spelare för att turas om att skriva in ett hemligt ord på en enhet, eller Online och sedan Spela mot en vän för att spela med 2 till 6 personer: en person skriver in ett hemligt ord, de andra gissar bokstäver i tur och ordning, och jobbet att välja ord går runt bordet varje runda."],
+      ],
+    },
+    wordladder: {
+      intro:
+        "Spela Ordstege gratis online: gör om startordet till målordet genom att byta en bokstav i taget. Varje steg måste vara ett riktigt ord, till exempel KALL, KALK, BALK, BARK, BARN. Lätt har ord med 3 bokstäver, Medel 4 och Svår 5. Du får en ny dagsstege varje dag och kan tävla mot en vän.",
+      howTo: [
+        "Du börjar längst ner på stegen med startordet. Målordet väntar högst upp.",
+        "Tryck på en bokstav i ditt ord och sedan på den nya bokstaven på tangentbordet. Om det nya ordet finns blir det nästa pinne. Du kan också skriva ett helt ord och trycka på Enter.",
+        "Byt exakt en bokstav per steg och låt bokstäverna sitta kvar på sina platser. Ett ord som inte finns i listan, eller ett byte av fler än en bokstav, godkänns inte.",
+        "Par är det minsta antal steg som stegen går att klättra på. Nå målet på par för tre stjärnor. Med Ångra tar du tillbaka ett steg när som helst.",
+        "Visa steg spelar nästa pinne åt dig, men kostar en stjärna. Dagens stege har 4 bokstäver och är densamma för alla den dagen.",
+      ],
+      tips: [
+        "Titta på målordet först och räkna bokstäverna som redan stämmer. Byt de som skiljer sig, en i taget.",
+        "Vokaler är svårast att byta. Planera steget där en vokal ändras tidigt, medan du fortfarande har gott om utrymme.",
+        "Om du kör fast kan du byta en bokstav som redan är rätt för ett steg. En omväg på en pinne öppnar ofta vägen.",
+        "Håll koll på Hops: han berättar om ett steg tog dig närmare, höll dig på samma avstånd eller längre bort.",
+      ],
+      faq: [
+        ["Hur fungerar en ordstege?", "Du byter en bokstav i taget för att ta dig från startordet till målordet, och alla ord däremellan måste vara riktiga ord. Från KALL till BARN går det så här: KALL, KALK, BALK, BARK, BARN."],
+        ["Vem uppfann ordstegen?", "Lewis Carroll, författaren till Alice i Underlandet, publicerade den som ”Doublets” 1879. Han förvandlade HEAD till TAIL och APE till MAN."],
+        ["Är Ordstege gratis?", "Ja. Du spelar gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+        ["Kan jag spela Ordstege med en vän?", "Ja. Välj Race och sedan Spela mot en vän för att skicka en länk. Ni får samma stege, och den som först når målet vinner."],
+      ],
+    },
+    groups: {
+      intro:
+        "Ordgrupper är ett gratis spel där du hittar kopplingar mellan ord: sexton ord döljer fyra grupper om fyra, och du ska hitta vad som förenar dem. Vissa ord passar i två grupper, så tänk efter innan du skickar in. Fyra misstag och omgången är slut. Spela från Lätt till Svår, ta dagens bräde eller tävla mot en vän.",
+      howTo: [
+        "Titta på de sexton orden och hitta fyra som har något gemensamt: en sorts sak, ett ord som passar i en lucka eller ett dolt mönster.",
+        "Tryck på de fyra orden och sedan på Skicka. En rätt gissning förvandlas till ett färgat fält med gruppens namn.",
+        "En felaktig gissning kostar ett av dina fyra näckrosblad. Om tre av dina fyra ord var rätt berättar Hops att du bara är ett ord ifrån.",
+        "Grupperna finns i fyra nivåer, färgade limegrön (lättast), turkos, orange och lila (ordlekar). Lätta bräden använder de två första, Medel har en av varje och Svår lutar sig mot de klurigaste.",
+        "Blanda flyttar runt orden, vilket ofta visar en koppling du missat. Med Lär mig nämner Hops den lättaste gruppen som är kvar och ger dig ett av orden i den.",
+      ],
+      tips: [
+        "Hitta först ett ord som bara kan höra till en grupp och bygg gruppen runt det.",
+        "Se upp för villospår: om fem ord verkar passa i en grupp hör ett av dem hemma någon annanstans.",
+        "Säg orden med en lucka framför eller bakom, som ___FISK eller ELD___. Grupper med luckor är svåra att se i början.",
+        "Titta inuti långa ord efter dolda djur, siffror eller andra ord. Den lila gruppen är oftast en ordlek.",
+      ],
+      faq: [
+        ["Hur spelar man ett spel med ordkopplingar?", "Hitta fyra grupper med fyra ord som har något gemensamt. Välj fyra ord och skicka in. Du kan göra fyra misstag innan omgången tar slut."],
+        ["Är Ordgrupper som andra spel med ordkopplingar?", "Ja. Om du gillar Connections i New York Times känns idén bekant. Ordgrupper har egna bräden på åtta språk, en Lär mig-knapp och tävling mot en vän."],
+        ["Finns det ett dagligt pussel i Ordgrupper?", "Ja. Dagens bräde är detsamma för alla den dagen, och du kan dela ditt resultat som färgade rutor utan att avslöja svaren."],
+        ["Är det gratis?", "Ja. Du spelar gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+      ],
+    },
+    crossword: {
+      intro:
+        "Ett gratis dagligt minikorsord plus obegränsat med nya korsord i Lätt, Medel och Svår. Korta, vänliga ledtrådar på ditt eget språk, som du löser på några minuter i mobilen eller datorn.",
+      howTo: [
+        "Tryck på en ruta för att markera den och skriv sedan bokstäver med tangentbordet på skärmen eller ditt vanliga tangentbord.",
+        "Tryck på samma ruta igen för att växla mellan vågrätt och lodrätt. Den aktuella ledtråden visas ovanför tangentbordet.",
+        "Använd pilarna bredvid ledtråden, eller Tab och Enter, för att hoppa till nästa ledtråd.",
+        "Kontrollera markerar felaktiga bokstäver med rött. Visa fyller i en bokstav, och du får tre per korsord.",
+        "Fyll i hela rutnätet rätt för att lösa korsordet. Färre hjälpbokstäver och snabbare tid ger fler stjärnor.",
+      ],
+      tips: [
+        "Börja med ledtrådarna du är säker på. Korsande bokstäver gör resten mycket enklare.",
+        "Korta ord med vanliga bokstäver (vokaler, S, T, R) är bäst att börja med.",
+        "Använd Kontrollera före Visa: då får du veta vilka bokstäver som är fel utan att svaret avslöjas.",
+      ],
+      faq: [
+        ["Finns det ett nytt korsord varje dag?", "Ja. Dagens korsord byts vid midnatt och är detsamma för alla spelare, med en egen topplista."],
+        ["Är korsordet gratis?", "Ja, helt gratis i webbläsaren, utan nedladdning eller konto."],
+        ["På vilka språk finns ledtrådarna?", "Engelska, spanska, portugisiska, turkiska, franska och tyska. Varje version har egna ord och ledtrådar, inte översättningar."],
+      ],
+    },
+    bubbleshooter: {
+      intro:
+        "Spela Bubble Shooter gratis i webbläsaren: sikta med den lysande kanonen, studsa skotten mot väggarna och para ihop tre bubblor i samma färg så att de spricker. Spela oändligt många nivåer på ett lugnt midnattsbräde. Varje nivå har sitt eget mål och ett begränsat antal skott: rensa brädet, befria de instängda sköldpaddsungarna, släpp ner bubblor eller nå en viss poäng. Specialbubblor, intjänade boosters och upp till tre stjärnor per nivå. Ingen nedladdning, gjort för mobilen.",
+      howTo: [
+        "Dra var som helst ovanför kanonen för att sikta och släpp för att skjuta. På pekskärm kan du också dra i sidled längs remsan längst ner (där fickorna sitter) och släppa där, så att tummen aldrig skymmer sikteslinjen. På dator siktar du med piltangenterna och skjuter med blanksteg.",
+        "Din bubbla fastnar där den nuddar en annan bubbla eller taket. Para ihop tre eller fler i samma färg så spricker de. Bubblor som inte längre hålls uppe av något faller ner i de fem poängfickorna längst ner, värda 100, 250, 500, 250 och 100 poäng.",
+        "Varje nivå visar sitt mål och hur många skott du har kvar högst upp: Rensa brädet, Befria de instängda sköldpaddsungarna (få deras bubblor att falla), Släpp ner ett antal bubblor eller Nå en viss poäng. Skott du har kvar när du vinner ger bonuspoäng.",
+        "Tryck på kanonen (eller tryck S) för att byta mot nästa bubbla. Du får bara färger som fortfarande finns kvar på brädet.",
+        "Specialbubblor dyker upp längs vägen: Bomb, Regnbåge, Stjärna, Is och Kedjad. Dina boosters (Eldklot, Bombskott, Regnbågsskott och Lång sikte) finns under brädet: tryck på en, eller tryck 1 till 4, för att ladda den.",
+        "På senare nivåer sänks taket en rad var några skott (på Svår redan från första nivån). Om en bubbla tar sig över linjen längst ner, eller om skotten tar slut innan du når målet, är det bara att försöka igen.",
+      ],
+      tips: [
+        "Kapa i stället för att bara spränga: spräng de få bubblor som en stor klunga hänger i, så faller hela klungan, och varje bubbla som faller ger mer poäng än en som spricker.",
+        "Släpp klungorna över mitten: fallande bubblor landar ungefär under platsen där de hängde, och mittenfickan är värd 500.",
+        "Håll kombon igång. Varje skott i rad som får något att spricka höjer multiplikatorn, upp till dubbla poäng, så ett skott som inte träffar något kostar mer än du tror.",
+        "Använd väggarna. Med ett studsskott kommer bubblan bakom hinder och in i luckor du inte når rakt framifrån.",
+        "Tina Is-bubblor och befria Kedjade bubblor genom att spräcka något precis bredvid dem innan du räknar med dem.",
+        "Spara dina boosters till de nivåer som behöver dem: ett Eldklot genom mitten av en bossnivå är värt mycket mer än på ett lätt bräde.",
+        "Varje färg har sin egen symbol (hjärta, stjärna, blad, droppe, måne och blomma), så du kan para ihop efter form också. Kört fast? Tryck på Lär mig så visar Hops det bästa skottet.",
+      ],
+      faq: [
+        ["Hur vinner man i Bubble Shooter?", "Nå nivåns mål innan skotten tar slut och innan någon bubbla tar sig över linjen längst ner. Att rensa hela brädet ger alltid vinst, oavsett mål. Sikta på bubblor som håller uppe stora grupper: allt under dem faller på en gång."],
+        ["Hur många nivåer finns det?", "Det finns inget slut. Lätt, Medel och Svår är var sin resa med nivå 1, 2, 3 och så vidare, och dina framsteg och stjärnor sparas separat för varje svårighetsgrad. Varje nivå bygger på en form (rader, hjärta, diamant, båge, kolumner, sicksack, tratt, ringar eller vingar) och är likadan för alla spelare. Det blir svårare steg för steg, och var tionde nivå är en tuffare bossnivå."],
+        ["Hur befriar jag sköldpaddorna?", "Sköldpaddsungar sitter instängda i bubblor som aldrig matchar någon färg. För att befria en får du dess bubbla att falla: spräng eller kapa bubblorna som förbinder den med taket, så ramlar den loss och simmar iväg. Titta på vad som håller upp sköldpaddan, inte på sköldpaddan själv."],
+        ["Vad gör specialbubblorna?", "Bomb sprängs och tar med sig två ringar av bubblor runt omkring när ditt skott nuddar den eller något bredvid den spricker. Regnbåge passar ihop med vilken färggrupp som helst. Stjärna spränger alla bubblor i den färg du träffar den med. Is matchar inte förrän en bubbla bredvid spricker och tinar den. Kedjad sitter kvar även när allt runt omkring är lossat, tills en bubbla bredvid den spricker."],
+        ["Hur får jag boosters?", "Du börjar med några stycken och tjänar fler genom att spela, aldrig genom att betala: klara en nivå med 3 stjärnor för första gången, klara var femte nivå och vinn Dagens pussel. Eldklot bränner rakt igenom alla bubblor i sin väg och studsar mot väggarna. Bombskott sprängs där det landar. Regnbågsskott spränger alla färggrupper det nuddar. Lång sikte visar hela sikteslinjen och var bubblan landar under 4 skott."],
+        ["Hur fungerar stjärnorna?", "Du får en stjärna för att vinna en nivå. Stjärnfältet högst upp visar poängen för andra och tredje stjärnan. Stora nedfall, mittenfickan, kombos och överblivna skott (varje skott ger bonus) är det som ger tre."],
+        ["Vad är skillnaden mellan Lätt, Medel och Svår?", "Lätt börjar med färre färger, visar hela sikteslinjen och håller taket stilla mycket längre. Medel och Svår börjar med fler färger och rader och visar en kortare sikteslinje, och på Svår sänks taket var några skott från första nivån."],
+        ["Finns det en daglig Bubble Shooter-nivå?", "Ja. Dagens pussel är en särskild nivå per dag, likadan för alla spelare, med egen topplista. Vinner du den får du också boosters."],
+        ["Är Bubble Shooter gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning, utan konto och utan något att köpa."],
+        ["Kan färgblinda spela?", "Ja. Varje bubbelfärg har också en egen symbol, så du kan para ihop bubblor efter form."],
+      ],
+    },
+    watersort: {
+      intro:
+        "Spela Water Sort gratis online: häll färgat vatten mellan glasburkar tills varje burk bara innehåller en färg. Ett lugnt sorteringspussel med hundratals nivåer, Dagens pussel, en extra burk när du behöver en och en Lär mig-knapp som visar nästa hällning. Ingen nedladdning, gjort för mobilen.",
+      howTo: [
+        "Tryck på en burk för att lyfta den och tryck sedan på en annan burk för att hälla i den.",
+        "Vattnet kan bara hällas på samma färg eller i en tom burk. Alla lager av översta färgen hälls samtidigt, så många som får plats.",
+        "Varje burk rymmer 4 lager. En burk full med en enda färg får en liljeprop och är klar.",
+        "Sortera in varje färg i sin egen burk för att vinna. Färre hällningar ger fler stjärnor: matcha Hops bästa lösning (par) för tre.",
+        "Lätt har 4 till 5 färger, Medel 7 till 8 och Svår 10 till 12. Du kan ångra några hällningar, eller på Lätt och Medel lägga till en extra tom burk per nivå. Dagens pussel är samma för alla.",
+      ],
+      tips: [
+        "Behåll minst en burk tom så länge du kan. En tom burk är ditt bästa verktyg för att gräva fram en begravd färg.",
+        "Gör klart en burk när du kan: en full burk är ur vägen och du kan fokusera på resten.",
+        "Innan du häller i en tom burk, kolla vilken färg som kommer fram under och se till att den har någonstans att ta vägen.",
+        "Dela inte upp en färg på två burkar om du inte måste. Att samla ihop den kostar extra hällningar senare.",
+        "Kört fast? Tryck på Lär mig: Hops tar fram en vinnande lösning och förklarar nästa hällning med enkla ord.",
+      ],
+      faq: [
+        ["Hur spelar man Water Sort?", "Tryck på en burk och sedan på en annan för att hälla vatten från den första till den andra. Vattnet kan bara hällas på samma färg eller i en tom burk. Du vinner när varje färg ligger i sin egen burk."],
+        ["Går alla nivåer i Water Sort att klara?", "Ja. Varje nivå kontrolleras av en lösare innan du får spela den, och nivåer som är för enkla sorteras bort. Par är antalet hällningar i lösarens bästa lösning."],
+        ["Vad gör jag när jag kört fast i Water Sort?", "Ångra några hällningar, lägg till den extra burken på Lätt och Medel eller starta om nivån. Lär mig visar alltid en hällning som fortfarande leder till vinst, eller berättar om det inte finns någon vinnande lösning från där du står."],
+        ["Är Water Sort gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+        ["Kan färgblinda spela Water Sort?", "Ja. Varje färg har också en egen symbol (hjärta, stjärna, droppe, löv, måne och fler) på varje lager, så du kan sortera efter form."],
+      ],
+    },
+    rivercrossing: {
+      intro:
+        "Spela Över floden gratis online: ro rävar och kycklingar över floden i en liten båt utan att någon blir uppäten. Ett lugnt logikspel med sju nivåer, från bonden och räven till sex par, stjärnor för så få överfarter som möjligt, en daglig flod och en Lär mig-knapp som visar nästa överfart. Ingen nedladdning, gjort för mobilen.",
+      howTo: [
+        "Alla börjar på startstranden till vänster. Tryck på ett djur för att sätta det i båten, eller tryck på det igen i båten för att ta ut det.",
+        "Tryck på Ro över floden. Båten seglar till andra stranden och djuren kliver av.",
+        "Lämna aldrig en strand med fler rävar än kycklingar, annars blir kycklingarna uppätna. Hops varnar dig och överfarten räknas inte.",
+        "Båten rymmer bara några få djur (det står hur många) och kan inte ge sig av utan någon ombord. På första nivån ror bonden, så båten kan åka tom och räven får aldrig lämnas ensam med kycklingen, eller kycklingen med majsen.",
+        "Få alla till den säkra stranden till höger. Färre överfarter ger fler stjärnor: matcha bästa möjliga antal (par) för tre. Klara en nivå med en stjärna för att öppna nästa.",
+      ],
+      tips: [
+        "Kolla båda stränderna efter varje överfart, inte bara båten: faran finns på stranden du nyss lämnade och på stranden du nyss kom till.",
+        "Att flytta rävarna först är ofta säkert, eftersom en strand utan kycklingar kan rymma hur många rävar som helst.",
+        "Att ta tillbaka ett djur är inget misstag. Nästan varje lösning ror tillbaka någon minst en gång för att hålla båda stränderna säkra.",
+        "Kört fast? Tryck på Ångra för att ta tillbaka en överfart, eller på Lär mig: Hops lastar båten med nästa djur i en kortaste lösning och säger varför.",
+        "Nivå 4, Tre och tre, är det klassiska pusslet. Bästa möjliga är 11 överfarter, och vår guide visar varenda en.",
+      ],
+      faq: [
+        ["Hur spelar man Över floden?", "Tryck på djuren för att lasta båten, tryck på Ro över floden och få alla till andra stranden. Om en strand någon gång har fler rävar än kycklingar blir kycklingarna uppätna, så välj noga vem som åker med."],
+        ["Är Över floden samma pussel som missionärer och kannibaler?", "Ja. Nivå 4 är det klassiska pusslet, med kycklingar i stället för missionärerna och rävar i stället för kannibalerna. De andra nivåerna är pusslet med räv, kyckling och majs samt större versioner med större båtar."],
+        ["Går alla nivåer att klara?", "Ja. Varje nivå kontrolleras av en lösare innan du får spela den, och par är antalet överfarter i dess kortaste lösning. Lär mig visar alltid en överfart som fortfarande leder till vinst, eller berättar om läget har kört fast."],
+        ["Hur fungerar den dagliga floden?", "Varje dag finns det en ny flod, likadan för alla spelare, med en egen topplista. Den byts vid midnatt och återkommer inte på flera veckor."],
+        ["Är Över floden gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+      ],
+    },
+    snake: {
+      intro:
+        "Snake är det klassiska ormspelet, gratis i webbläsaren, här på en målad sjö. Styr ormen, ät äpplen, bär och gyllene lotusblommor och bli så lång du kan utan att bita dig själv i svansen.",
+      howTo: [
+        "Svep på spelplanen, använd piltangenterna eller WASD, eller tryck på knapparna på skärmen för att svänga.",
+        "Äpplen och bär ger 10 poäng och gör ormen en ruta längre. En gyllene lotus ger 50 poäng och gör den tre rutor längre.",
+        "Ät snabbt efter varandra så bygger du upp en kombomultiplikator på upp till ×5.",
+        "På Lätt och Medel kommer du ut på andra sidan när du går över kanten. På Svår är kanterna väggar, och ormen är som snabbast.",
+        "Spelet är slut när ormen biter sig själv (eller kör in i en vägg på Svår). Nå längd 10 så räknas det som en vinst.",
+      ],
+      tips: [
+        "Håll dig längs kanten av planen när du är lång och lämna mitten öppen.",
+        "Planera svängen före maten, inte vid den. En tvär sväng i hög fart är det som avslutar de flesta rundor.",
+        "Gyllene lotusblommor stannar inte länge. Ta dem när vägen är fri, inte genom en trång lucka.",
+      ],
+      faq: [
+        ["Kan jag spela Snake på mobilen?", "Ja. Svep var som helst på spelplanen för att svänga, eller använd pilknapparna på skärmen."],
+        ["Är Snake gratis?", "Ja. Spela gratis i webbläsaren, utan nedladdning. Ditt rekord sparas för varje hastighet."],
+        ["Vad är skillnaden mellan hastigheterna?", "Lätt är långsam med kanter du kan åka över, Medel är snabbare och Svår är snabbast, med fasta väggar och mer poäng."],
+      ],
+    },
+    tictactoe: {
+      intro:
+        "Tre i rad, även kallat tripp trapp trull, är ett klassiskt spel som du kan spela gratis i webbläsaren. Här spelar du på en mjuk lerbräda mot sköldpaddan Hops på tre nivåer, eller lämnar över mobilen och spelar mot en vän på samma skärm. Du kan också spela Tre i rad online med en vän: skicka en länk så hänger de på från vilken mobil eller dator som helst.",
+      howTo: [
+        "Du är det korallfärgade X:et och Hops spelar det blågröna O:et. Ni turas om att sätta ett märke i en tom ruta.",
+        "Få tre av dina märken på rad (vågrätt, lodrätt eller diagonalt) för att vinna.",
+        "Om alla nio rutor fylls utan att någon får tre på rad blir det oavgjort.",
+        "Välj Lätt, Medel eller Svår mot Hops, eller 2 spelare för att spela mot en vän på samma enhet.",
+      ],
+      tips: [
+        "Ta mittenrutan i ditt första drag om du kan. Den ingår i fyra möjliga linjer.",
+        "Kan du inte få mitten, ta ett hörn i stället för en kantruta.",
+        "Kolla alltid om Hops är på väg att få tre på rad innan du går efter din egen linje.",
+        "Skapa en gaffel: två linjer som båda bara behöver ett märke till. Hops kan bara blockera en av dem.",
+        "Om du vill spela mot en vän online öppnar du fliken Online, väljer Spela mot en vän och skickar länken. Spelet startar så fort din vän öppnar den, och varje drag har 30 sekunder på sig. Snabbmatch parar ihop dig med nästa person som letar efter en match, och om ingen dyker upp inom 20 sekunder tar Hops platsen.",
+      ],
+      faq: [
+        ["Kan man slå Hops på Svår?", "Hops spelar perfekt på Svår, så bästa resultatet är oavgjort. På Lätt och Medel gör Hops misstag som du kan utnyttja."],
+        ["Kan jag spela med en kompis?", "Ja. Välj 2 spelare och turas om på samma mobil eller dator."],
+        ["Är Tre i rad gratis?", "Ja, det är gratis i webbläsaren, utan nedladdning."],
+        ["Kan jag spela Tre i rad online med en vän?", "Ja. Välj Online och sedan Spela mot en vän och skicka länken i ett meddelande eller en chatt. Din vän trycker på den och spelet startar på mobilen eller datorn. Snabbmatch ger dig i stället en slumpmässig motståndare, och dina vinster mot andra spelare hamnar på topplistan för Online."],
+        ["Behöver vi ett konto för att spela online?", "Nej. Det är gratis och du behöver inte registrera dig: GameLake ger varje spelare ett gästnamn automatiskt. Det finns ingen öppen chatt, bara några trevliga emotes. Du kan skapa ett konto senare för att ha kvar dina framsteg på en annan enhet."],
+      ],
+    },
+    connect4: {
+      intro:
+        "Fyra i rad är ett gratis onlinespel där du spelar mot sköldpaddan Hops eller en vän. Släpp dina brickor, blockera motståndaren och bli först med att få fyra på rad. Det är klassikern som många också känner som Connect 4. Du kan också spela Fyra i rad online med en vän: skicka en länk så hänger de på från vilken mobil eller dator som helst.",
+      howTo: [
+        "Tryck på en kolumn för att släppa en bricka. Den faller ner till den lägsta lediga rutan.",
+        "Du spelar med de gröna brickorna och Hops spelar med de orange. Ni turas om, en bricka var.",
+        "Få fyra av dina brickor på rad, vågrätt, lodrätt eller diagonalt, för att vinna.",
+        "Om brädet fylls utan att någon får fyra på rad blir det oavgjort. Välj Lätt, Medel eller Svår, eller 2 spelare på en enhet.",
+      ],
+      tips: [
+        "Spela i mittenkolumnen tidigt. Den ingår i flest möjliga linjer.",
+        "Kolla före varje drag om Hops kan vinna nästa tur och blockera i så fall.",
+        "Leta efter hot som ligger ovanpå varandra: behöver du samma kolumn två gånger kan din motståndare tvingas ge dig den andra platsen.",
+        "Undvik att släppa en bricka precis under en ruta som din motståndare behöver.",
+        "Om du vill spela mot en vän online öppnar du fliken Online, väljer Spela mot en vän och skickar länken. Spelet startar så fort din vän öppnar den, och varje drag har 45 sekunder på sig. Snabbmatch parar ihop dig med nästa person som letar efter en match, och om ingen dyker upp inom 20 sekunder tar Hops platsen.",
+      ],
+      faq: [
+        ["Hur stark är Hops?", "På Lätt tänker Hops ett par drag framåt, på Medel fyra och på Svår sex, vilket är en riktig utmaning."],
+        ["Kan jag spela Fyra i rad två spelare?", "Ja. Välj 2 spelare och lämna över enheten mellan dragen."],
+        ["Är det gratis?", "Ja. Spela gratis i webbläsaren på mobil eller dator, utan nedladdning."],
+        ["Kan jag spela Fyra i rad online med en vän?", "Ja. Välj Online och sedan Spela mot en vän och skicka länken i ett meddelande eller en chatt. Din vän trycker på den och spelet startar på mobilen eller datorn. Snabbmatch ger dig i stället en slumpmässig motståndare, och dina vinster mot andra spelare hamnar på topplistan för Online."],
+        ["Behöver vi ett konto för att spela online?", "Nej. Det är gratis och du behöver inte registrera dig: GameLake ger varje spelare ett gästnamn automatiskt. Det finns ingen öppen chatt, bara några trevliga emotes. Du kan skapa ett konto senare för att ha kvar dina framsteg på en annan enhet."],
+      ],
+    },
+    reversi: {
+      intro:
+        "Spela Reversi gratis i webbläsaren, mot sköldpaddan Hops eller mot en vän på samma skärm. Placera dina svarta brickor så att du fångar in Hops vita, vänd dem till din sida och avsluta med flest brickor på brädet. Det finns Lätt, Medel och Svår, och en Lär mig-knapp som visar ett bra drag och förklarar varför. Du kan också spela Reversi online med en vän: skicka en länk så hänger de på från valfri mobil eller dator.",
+      howTo: [
+        "Brädet är grönt som filt, 8×8 rutor, och börjar med fyra brickor i mitten, två av varje färg. Du spelar svart och börjar; Hops spelar vit.",
+        "Tryck på en av prickarna för att lägga en bricka. Prickarna visar alla tillåtna drag: ett drag måste fånga in minst en rad av Hops brickor mellan din nya bricka och en som du redan har, på tvären, uppåt och nedåt eller diagonalt.",
+        "Varje infångad bricka vänds till din färg, i alla riktningar samtidigt. Ett enda drag kan vända flera rader.",
+        "Om du inte har något tillåtet drag passar du, och Hops spelar igen. Spelet tar slut när ingen kan göra något drag, oftast när brädet är fullt.",
+        "Den som har flest brickor i slutet vinner. Välj Lätt, Medel eller Svår, eller 2 spelare på en enhet, och tryck på Lär mig när du vill ha en ledtråd.",
+      ],
+      tips: [
+        "Ta hörnen. En bricka i ett hörn kan aldrig vändas tillbaka, och den hjälper dig att behålla kanterna intill.",
+        "Undvik rutorna precis bredvid ett tomt hörn, särskilt den diagonala. Lägger du där ger du oftast bort hörnet till motståndaren.",
+        "Vänd inte så många brickor som möjligt i början. Färre brickor betyder ofta färre drag för motståndaren, och det är när man får slut på bra drag som man förlorar.",
+        "Räkna ut motståndarens svar innan du flyttar: ett drag som bara lämnar ett eller två val är oftast starkt.",
+        "Spela försiktigt längs kanterna. En säker kantbricka är bra, men en kantbricka som kan fångas in från båda håll är en present.",
+        "Om du vill spela mot en vän online öppnar du fliken Online, väljer Spela mot en vän och skickar länken. Spelet startar så fort de öppnar den, och varje drag har en klocka på 45 sekunder. Snabbmatch parar ihop dig med nästa person som letar efter en match. Om ingen dyker upp inom 20 sekunder tar Hops platsen.",
+      ],
+      faq: [
+        ["Vilka är reglerna i Reversi?", "Två spelare lägger brickor på en 8×8-bräda som börjar med fyra brickor i mitten, en bricka per drag. Varje drag måste fånga in minst en rak rad av motståndarens brickor mellan den nya brickan och en annan av dina egna. De infångade brickorna vänds till din färg. Kan du inte göra något drag passar du, och när ingen kan flytta vinner den som har flest brickor."],
+        ["Hur vinner man i Reversi?", "Ta hörnen, håll dig borta från rutorna intill tomma hörn och se till att motståndaren har få bra drag kvar. Att ha många brickor mitt i spelet betyder mycket mindre än att ha hörnen och de sista bra dragen."],
+        ["Är Reversi samma sak som Othello?", "Othello är ett varumärke för samma spel. Reglerna här är standardreglerna: samma 8×8-bräda, samma start med fyra brickor och samma regel för att vända brickor."],
+        ["Vad händer om man inte kan göra något drag i Reversi?", "Du passar och motståndaren spelar igen. Om ingen av er kan flytta tar spelet slut och brickorna räknas."],
+        ["Hur stark är Hops?", "Lätt gör många misstag och ger ofta bort hörn, Medel tänker två drag framåt, och Svår tänker fem drag framåt och spelar de sista tio rutorna perfekt."],
+        ["Är Reversi gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+        ["Kan jag spela Reversi online med en vän?", "Ja. Välj Online, sedan Spela mot en vän, och skicka länken i ett meddelande eller en chatt. Din vän trycker på den och spelet startar på deras mobil eller dator. Snabbmatch hittar i stället en slumpmässig motståndare, och dina vinster mot andra spelare hamnar på topplistan online."],
+        ["Behöver vi ett konto för att spela online?", "Nej. Det är gratis och du behöver inte registrera dig: GameLake ger varje spelare ett gästnamn automatiskt. Det finns ingen öppen chatt, bara några vänliga emojis. Du kan skapa ett konto senare om du vill ta med dig dina framsteg till en annan enhet."],
+      ],
+    },
+    chess: {
+      intro:
+        "Spela schack online gratis mot Hops i tre styrkenivåer, eller mot en vän på samma skärm. Alla regler finns med, bland annat rockad, en passant och bondeomvandling. Du kan också spela schack online med en vän: skicka en länk så går de med från vilken mobil eller dator som helst.",
+      howTo: [
+        "Du spelar vit och börjar. Tryck på en pjäs för att se dess möjliga drag och tryck sedan på en markerad ruta, eller dra pjäsen dit du vill ha den.",
+        "Varje pjäs rör sig på sitt eget sätt: bönder framåt, springare i ett L, löpare diagonalt, torn rakt, damen i alla riktningar och kungen en ruta.",
+        "Sätt motståndarens kung i schack utan någon utväg (schackmatt) för att vinna.",
+        "Partiet blir remi genom patt, trefaldig upprepning, 50-dragsregeln eller om ingen av sidorna har material nog att sätta matt.",
+        "När en bonde når den andra sidan väljer du vilken pjäs den ska bli. Du kan ångra drag på Lätt och Medel.",
+      ],
+      tips: [
+        "Ta kontroll över centrum med bönderna och utveckla springare och löpare tidigt.",
+        "Rockera inom de första tio dragen så står kungen tryggt.",
+        "Fråga dig före varje drag vad motståndarens senaste drag hotar med.",
+        "Flytta inte samma pjäs två gånger i öppningen utan en bra anledning.",
+        "Tryck på Spelanalys efter partiet: Hops betygsätter varje drag från bästa drag till blunder, visar hur träffsäker varje sida var och ritar ett bättre drag som en pil.",
+        "Så spelar du mot en vän online: öppna fliken Online, välj Spela mot en vän och skicka länken. Partiet startar så fort din vän öppnar den. Innan du skickar länken väljer du tid på klockan: 1, 3 + 2, 5, 10, 10 + 5 eller 30 minuter, och din vän ser den före första draget. Färgerna byter plats varje parti, och Snabbmatch spelas på 10 minuter plus 5 sekunder per drag. Du kan erbjuda remi eller ge upp. Snabbmatch parar ihop dig med nästa person som letar efter en match, och om ingen dyker upp inom 20 sekunder tar Hops platsen.",
+      ],
+      faq: [
+        ["Kan jag spela schack mot datorn?", "Ja. Hops spelar på Lätt, Medel och Svår. På Svår räknar Hops djupare och du kan inte ångra drag."],
+        ["Kan två personer spela på samma enhet?", "Ja. Välj 2 spelare så delar ni brädet på en och samma skärm. Tryck på klockknappen före första draget om ni vill lägga till en klocka (3 + 2, 5 eller 10 minuter)."],
+        ["Är det här schackspelet gratis?", "Ja. Det är gratis i webbläsaren, utan nedladdning och utan konto."],
+        ["Kan jag spela schack online med en vän?", "Ja. Välj Online, sedan Spela mot en vän, och skicka länken i ett meddelande eller en chatt. Din vän trycker på den så startar partiet på deras mobil eller dator. Med Snabbmatch får du en slumpmässig motståndare i stället, och dina vinster mot andra spelare hamnar på topplistan online."],
+        ["Behöver vi ett konto för att spela online?", "Nej. Det är gratis och du behöver inte registrera dig: GameLake ger varje spelare ett gästnamn automatiskt. Det finns ingen öppen chatt, bara några vänliga emojis. Du kan skapa ett konto senare om du vill ha kvar dina framsteg på en annan enhet."],
+      ],
+    },
+    checkers: {
+      intro:
+        "Spela dam online gratis mot sköldpaddan Hops på tre nivåer, eller mot en vän på samma skärm. Klassisk amerikansk dam på 8×8 rutor (engelsk draughts) med slagtvång, flerslag och damer, byggt för mobilen. Du kan också spela dam online med en vän: skicka en länk så går de med från vilken mobil eller dator som helst.",
+      howTo: [
+        "Du spelar de turkosa brickorna längst ner och börjar; Hops spelar de elfenbensvita. Brickorna står bara på de mörka plommonfärgade rutorna.",
+        "Tryck på en bricka och sedan på en av de lysande rutorna, eller dra den dit. En vanlig bricka går en ruta diagonalt framåt.",
+        "Hoppa diagonalt över en motståndarbricka till den tomma rutan bakom den för att ta den. Kan du ta en bricka måste du göra det, och du fortsätter hoppa så länge du kan. Brickor som måste hoppa får en streckad orange ring.",
+        "Kommer du till den bortre raden blir brickan dam. Damer går och hoppar diagonalt både framåt och bakåt, en ruta i taget.",
+        "Du vinner genom att ta alla Hops brickor eller lämna honom utan giltigt drag. 40 drag var utan slag, eller samma ställning tre gånger, ger oavgjort.",
+      ],
+      tips: [
+        "Behåll brickorna på din bakre rad så länge du kan: Hops kan inte få dam så länge de rutorna är bevakade.",
+        "Brickor längs sidokanterna kan inte tas med hopp, så de är trygga mellanstationer.",
+        "Kolla innan du drar om din bricka hamnar med en motståndarbricka diagonalt framför sig och en tom ruta bakom den.",
+        "Utnyttja slagtvånget: offra en bricka så att Hops måste hoppa, och ställ upp ett dubbelhopp som svar.",
+        "När du leder: byt av brickor en mot en. Med färre brickor på brädet väger din ledning tyngre.",
+        "Kört fast? Tryck på Lär mig så markerar Hops ett bra drag och förklarar varför.",
+        "Vill du spela mot en vän online: öppna fliken Online, välj Spela mot en vän och skicka länken. Spelet startar så fort de öppnar den, och varje drag har 45 sekunder på klockan. Snabbmatch kopplar ihop dig med nästa som letar efter en match; om ingen dyker upp inom 20 sekunder tar Hops platsen.",
+      ],
+      faq: [
+        ["Vilka är reglerna i dam?", "Varje spelare börjar med 12 brickor på de mörka rutorna på ett 8×8-bräde. Brickorna går en ruta diagonalt framåt och tar genom att hoppa över en motståndarbricka. Man måste ta när man kan, flerslag är tillåtna, och en bricka som når den bortre raden blir en dam som även får gå bakåt. Du vinner när motståndaren inte har några brickor eller inga giltiga drag kvar."],
+        ["Måste man hoppa i dam?", "Ja. I amerikansk dam måste du ta när du kan. Om det finns flera möjliga slag väljer du själv vilket, men du måste göra klart hela hoppserien."],
+        ["Får en vanlig bricka ta bakåt?", "Nej. I de klassiska 8×8-reglerna som gäller här går och tar vanliga brickor bara framåt. Bara damer går och tar bakåt."],
+        ["Hur vinner man i dam?", "Ta alla motståndarens brickor eller blockera dem så att de inte kan flytta. Behåll din bakre rad, undvik luckor som ger motståndaren dubbelhopp och skaffa dam tidigt."],
+        ["Kan jag spela dam mot datorn?", "Ja. Hops spelar på nivåerna Lätt, Medel och Svår. Lätt passar bra när du lär dig, och på Svår tänker han många drag framåt."],
+        ["Kan två personer spela på en enhet?", "Ja. Välj 2 spelare och turas om på samma mobil, surfplatta eller dator."],
+        ["Är det här damspelet gratis?", "Ja. Det är gratis i webbläsaren, utan nedladdning och utan konto."],
+        ["Kan jag spela dam online med en vän?", "Ja. Välj Online, sedan Spela mot en vän, och skicka länken i ett meddelande eller en chatt. Din vän trycker på den och spelet startar på deras mobil eller dator. Snabbmatch hittar i stället en slumpmässig motståndare, och dina vinster mot andra spelare hamnar på topplistan online."],
+        ["Behöver vi ett konto för att spela online?", "Nej. Det är gratis och du behöver inte registrera dig: GameLake ger varje spelare ett gästnamn automatiskt. Det finns ingen öppen chatt, bara några vänliga emojis. Du kan skapa ett konto senare om du vill behålla dina framsteg på en annan enhet."],
+      ],
+    },
+    jigsaw: {
+      intro:
+        "Spela pussel online gratis: riktiga pusselbitar med knoppar och hål, skurna ur 16 detaljrika illustrerade motiv: rävar, pandor, lunnefåglar, ett korallrev, en hamnstad och mer. Dra bitarna till brädet, hör dem klicka på plats och välj mellan 12 och 63 bitar. Ingen nedladdning, gjort för mobilen.",
+      howTo: [
+        "Välj läge: Lätt har 12 bitar, Medel 35 och Svår 63. Dagens pussel har samma bild och samma skärning för alla.",
+        "De lösa bitarna ligger i fältet under brädet (bredvid det på en stor skärm). Svep fältet i sidled för att se fler.",
+        "Dra en bit till brädet. När den är nära sin plats klickar den fast och blir kvar där.",
+        "Två lösa bitar som hör ihop fogas samman när du släpper den ena intill den andra, och flyttas sedan som en.",
+        "Kört fast? Spökbild visar en blek kopia av bilden på brädet, Kanter visar bara bitarna med rak sida, och Lär mig markerar en bit och var den ska sitta.",
+      ],
+      tips: [
+        "Börja med de fyra hörnen och ta sedan resten av kanten: bitar med en rak sida hör alltid hemma i ramen.",
+        "Sortera efter färg. Himmelsbitarna hör hemma högst upp, vatten och gräs närmare botten.",
+        "Bygg vidare från det som redan ligger på brädet: bitarna intill ett färdigt område är lättast att hitta.",
+        "Titta på formen också. En bit med knoppar på båda sidor passar mellan två bitar med hål.",
+        "Foga ihop små grupper av lösa bitar vid sidan av brädet och lägg sedan hela gruppen på plats.",
+      ],
+      faq: [
+        ["Är de här pusslen gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+        ["Hur många bitar finns det?", "Lätt har 12 bitar, Medel 35, Svår 63 och Dagens pussel 30."],
+        ["Kan jag välja bild?", "Ja. På Lätt, Medel och Svår trycker du på Bild och väljer bland alla 16 motiv. I Dagens pussel väljs bilden åt dig."],
+        ["Vad är spökbilden?", "En blek kopia av den färdiga bilden på brädet, så att du ser var varje bit ska sitta. Den är på som standard i Lätt, du kan slå på den i Medel och Dagens pussel, och Svår har ingen."],
+        ["Finns det ett dagligt pussel?", "Ja. Varje dag finns ett nytt Dagens pussel: samma bild och samma skärning för alla spelare, med en egen topplista."],
+        ["Hur spelar jag pussel på mobilen?", "Brädet anpassas efter din skärm och bitarna ligger i ett fält under det. Svep fältet i sidled för att titta igenom bitarna och dra upp en bit på brädet."],
+      ],
+    },
+    ludo: {
+      intro:
+        "Spela Fia gratis i webbläsaren mot sköldpaddan Hops och hans vänner från dammen, eller skicka runt telefonen för 2–4 spelare. Slå tärningen, hoppa med dina fyra pjäser runt sjön med näckrosblad och se till att komma hem först. Du kan också spela Fia online med vänner, 2–4 spelare: skicka en länk så hänger de på från vilken mobil eller dator som helst.",
+      howTo: [
+        "Välj Lätt, Medel eller Svår för att spela mot 1–3 bottar, eller Vänner för 2–4 personer på samma enhet. Välj antal spelare och tryck på Start.",
+        "Tryck på tärningen för att slå. Du behöver en sexa för att få ut en pjäs från dammen till startrutan.",
+        "Tryck på en lysande pjäs för att flytta den framåt lika många steg som tärningen visar. Finns det bara ett möjligt drag flyttas pjäsen av sig själv.",
+        "En sexa ger dig ett slag till, men tre sexor i rad gör att du förlorar din tur. Landa på en motståndares pjäs så skickas den tillbaka till sin damm. Stjärnrutor och startrutor är säkra.",
+        "Gå ett varv runt sjön och sedan upp längs din färgade hemmabana. Du måste slå exakt för att ta dig hem. Den som först får hem alla fyra pjäserna vinner.",
+      ],
+      tips: [
+        "Använd en sexa för att få ut en ny pjäs tidigt: ju fler pjäser på sjön, desto fler val har du vid varje slag.",
+        "Stanna inte ett till sex steg framför en motståndare. Det är precis dit den kan landa och slå ut dig. Stjärnrutor och startrutor är säkra platser.",
+        "Att slå ut en pjäs som har gått långt drabbar din motståndare mest.",
+        "När en pjäs står på din hemmabana kan ingen röra den, så skynda på pjäser som är i fara och låt de säkra vänta.",
+        "Slå på Lär mig så pekar Hops ut ett bra drag varje tur och förklarar varför.",
+        "Vill du spela mot en vän online? Öppna fliken Online, välj Spela mot en vän och välj 2, 3 eller 4 spelare, och skicka sedan länken. När en vän har gått med kan du trycka på Starta nu med Hops, så fyller Hops de tomma platserna. Snabbmatch parar ihop dig med nästa person som letar efter en match, och om ingen dyker upp inom 20 sekunder tar Hops platsen. Varje tur har en klocka på 20 sekunder.",
+      ],
+      faq: [
+        ["Hur får man ut en pjäs i Fia?", "Du måste slå en sexa. Pjäsen flyttas till din startruta, och eftersom du slog en sexa får du slå igen."],
+        ["Vad händer om man slår tre sexor i rad?", "Din tur tar slut direkt och den tredje sexan spelas inte. Nästa spelare slår."],
+        ["Kan man slå ut en pjäs som står på en stjärna?", "Nej. Stjärnrutor och de färgade startrutorna är säkra: pjäser där kan inte skickas hem, och olika färger får dela ruta."],
+        ["Måste man slå exakt för att komma i mål?", "Ja. En pjäs kan bara gå in i hemtriangeln med exakt rätt tal. Är slaget för stort flyttar du en annan pjäs i stället."],
+        ["Hur många kan spela?", "Två till fyra. Spela mot 1, 2 eller 3 bottar (Hops, ankan Pip och snigeln Shelly), eller välj Vänner och skicka runt enheten för 2–4 spelare."],
+        ["Hur smarta är bottarna?", "Lätt flyttar nästan på måfå, Medel spelar vettigt med något enstaka misstag, och Svår letar alltid efter utslagningar, säkra rutor och snabbaste vägen hem."],
+        ["Är Fia gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto. Ditt spel sparas om du lämnar det mitt i."],
+        ["Kan jag spela Fia online med vänner?", "Ja. Välj Online, sedan Spela mot en vän, och skicka länken i ett meddelande eller en chatt. Din vän trycker på den så startar spelet på deras mobil eller dator. Upp till fyra personer kan sitta vid samma bord. Snabbmatch hittar en slumpmässig motståndare i stället, och dina vinster mot andra hamnar på topplistan för Online."],
+        ["Behöver vi ett konto för att spela online?", "Nej. Det är gratis och du behöver inte registrera dig: GameLake ger varje spelare ett gästnamn automatiskt. Det finns ingen öppen chatt, bara några trevliga reaktioner. Du kan skapa ett konto senare för att behålla dina framsteg på en annan enhet."],
+      ],
+    },
+    dominoes: {
+      intro:
+        "Domino är ett klassiskt brickspel som du kan spela gratis i webbläsaren, här mot sköldpaddan Hops. Du spelar Draw-domino med ett dubbelsexa-set: matcha ändarna, töm handen först och jaga 100 poäng på Lätt, Medel eller Svår. Gillar du inte att dra brickor? Byt till Block-domino. Gjort för mobilen, utan nedladdning. Du kan också spela domino online med en vän: skicka en länk så hoppar de in från vilken mobil eller dator som helst.",
+      howTo: [
+        "Du och Hops får 7 brickor var från ett dubbelsexa-set med 28 brickor. Resten ligger nedvända i högen.",
+        "Den som har den högsta dubbeln (6-6, sedan 5-5…) lägger ut först. Har ingen någon dubbel börjar den som har den tyngsta brickan.",
+        "När det är din tur lägger du en bricka vars tal matchar någon av de två öppna ändarna på raden. Brickor som går att spela lyfter sig: tryck på en eller dra den till en ände. Passar den på båda ändarna trycker du på den ände du vill ha.",
+        "Passar ingen bricka? Tryck på högen och dra tills du hittar en som passar. När högen är tom passar du. Med Block-regler finns ingen dragning, då passar du bara.",
+        "Töm handen för att vinna ronden och få poäng för prickarna som är kvar i Hops hand. Om ingen kan lägga blir spelet blockerat och den lättare handen vinner. Först till 100 poäng (50 på Lätt) vinner matchen.",
+      ],
+      tips: [
+        "Bli av med tunga brickor som 6-6 och 6-5 tidigt. Går Hops ut först räknas varje prick i din hand till hans fördel.",
+        "Lägg ut dubbelbrickor tidigt också: en dubbel passar bara ett tal, så den är lättast att få fast med.",
+        "Spara en blandning av olika tal på handen så att du kan svara på vilken ände Hops än lämnar öppen.",
+        "Har du flera brickor med samma tal? Gör det talet till en öppen ände, så kan du fortsätta svara på det.",
+        "Håll koll på när Hops drar eller passar: just då saknar han talen som ligger i ändarna. Lämna de talen öppna så måste han dra igen.",
+        "Kört fast? Tryck på Lär mig: Hops markerar en bra bricka och förklarar varför.",
+        "Vill du spela mot en vän online öppnar du fliken Online, väljer Spela mot en vän och skickar länken. Spelet startar så fort de öppnar den, och varje drag har en klocka på 45 sekunder. Snabbmatch parar ihop dig med nästa person som letar efter en match, och om ingen dyker upp inom 20 sekunder tar Hops platsen.",
+      ],
+      faq: [
+        ["Hur spelar man domino?", "Varje spelare drar 7 brickor. Den högsta dubbeln börjar, sedan turas ni om att lägga en bricka vars tal matchar en öppen ände på raden. Kan du inte lägga drar du från högen (eller passar när den är tom). Den som först lägger alla sina brickor vinner ronden och får poäng för prickarna som är kvar i motspelarens hand."],
+        ["Hur räknar man poäng i domino?", "I det här klassiska Draw-spelet får den som vinner ronden summan av prickarna som är kvar i den andras hand. Blir spelet blockerat vinner den med färre prickar och får poäng för den andra handen. Matchen går till 100 poäng, eller 50 på Lätt."],
+        ["Vad händer när ingen kan lägga?", "Då är spelet blockerat. Båda händerna räknas och spelaren med lägst summa prickar vinner ronden. Är summorna lika får ingen poäng."],
+        ["Vad är skillnaden mellan Draw- och Block-domino?", "I Draw-domino drar du brickor från högen när du inte kan lägga. I Block-domino finns ingen hög att dra från, så du passar helt enkelt, vilket gör det viktigare att blockera motståndaren."],
+        ["Hur många brickor finns det i ett dubbelsexa-set?", "28 brickor: varje talpar från 0 till 6 finns exakt en gång, inklusive de sju dubbelbrickorna från 0-0 till 6-6. Hela setet innehåller 168 prickar."],
+        ["Vilken är den bästa strategin i domino?", "Bli av med tunga brickor och dubbelbrickor tidigt, spara en blandning av tal, spela mot tal som du har många av och kom ihåg vilka tal motståndaren inte kunde lägga på."],
+        ["Är det här dominospelet gratis?", "Ja. Du spelar gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+        ["Kan jag spela domino online med en vän?", "Ja. Välj Online och sedan Spela mot en vän, och skicka länken i ett meddelande eller en chatt. Din vän trycker på den och spelet startar på deras mobil eller dator. Snabbmatch hittar i stället en slumpmässig motståndare, och dina vinster mot andra hamnar på Topplistan online."],
+        ["Behöver vi ett konto för att spela online?", "Nej. Det är gratis och du behöver inte registrera dig: GameLake ger varje spelare ett gästnamn automatiskt. Det finns ingen öppen chatt, bara några vänliga emojis. Du kan skapa ett konto senare för att behålla dina framsteg på en annan enhet."],
+      ],
+    },
+    spacerocks: {
+      intro:
+        "Space Rocks är ett gratis asteroidspel i webbläsaren: styr Hops lilla näckroslövsrymdskepp genom en stjärnklar natthimmel ovanför sjön och spräng rymdstenarna innan de krockar med dig. Stora stenar delas i mellanstora, mellanstora i små, och flygande tefat kommer susande och skjuter tillbaka. Spela på mobilen eller datorn, ta dig an Dagens våg eller tävla mot en vän online.",
+      howTo: [
+        "Sväng med vänster- och högerpilen (eller A och D), flyg med uppåtpilen (eller W) och skjut med mellanslag. På mobilen väljer du Sikta (tryck på himlen där du vill skjuta, så vänder sig Hops och skjuter själv) eller Knappar (sväng- och flygknappar till vänster, Skjut till höger).",
+        "Skeppet fortsätter glida när du släpper Flyg, precis som i rymden. Vänd dig om och flyg åt andra hållet för att bromsa.",
+        "Allt går runt: flyger du ut vid en kant kommer du in på andra sidan. Stenar och skott gör likadant.",
+        "Stora stenar ger 20 poäng och delas i två, mellanstora 50 och små 100. Ett stort tefat ger 200 poäng och ett litet 1 000.",
+        "Rensa alla stenar för att klara vågen. Nästa våg har fler och snabbare stenar. Du får ett extra skepp var 10 000:e poäng (var 5 000:e på Lätt). När ditt sista skepp blir träffat är spelet slut.",
+      ],
+      tips: [
+        "Håll dig nära mitten och låt stenarna komma till dig. De flesta skepp går förlorade när man flyger snabbt rakt in i en klunga.",
+        "Spräng stora stenar en i taget. Om du krossar allt på en gång fylls himlen av små, snabba bitar.",
+        "Skjut tefaten så fort de dyker upp. De skjuter tillbaka, och det lilla siktar på dig.",
+        "Dina skott går också runt kanterna, så du kan träffa en sten på andra sidan himlen.",
+        "Kört fast? Slå på Lär mig: Hops ringar in stenen du bör hålla koll på och drar en prickad linje dit skottet ska gå. Spel med hjälp räknas som övning och ger inget rekord.",
+        "Vill du tävla mot någon online öppnar du fliken Tävla. Ni får samma stenar i 3 minuter, och den med högst poäng vinner.",
+      ],
+      faq: [
+        ["Hur spelar man asteroidspel på mobilen?", "Välj Sikta eller Knappar under himlen. Med Sikta trycker du där du vill skjuta, så vänder sig skeppet och skjuter själv. Håll inne Flyg för att röra dig. Med Knappar får du sväng- och flygknappar till vänster och en Skjut-knapp till höger."],
+        ["Är Space Rocks gratis?", "Ja. Det är gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+        ["Är det här det klassiska arkadspelet?", "Nej. Space Rocks är GameLakes eget spel i stil med arkadklassikern Asteroids från 1979, med liknande regler: tröghet, skärmen som går runt, stenar som delas, tefat och extra skepp."],
+        ["Hur många poäng ger varje sten?", "Stora stenar ger 20, mellanstora 50 och små 100. Tefat ger 200 (stora) eller 1 000 (små)."],
+        ["Vad är skillnaden mellan Lätt, Medel och Svår?", "Lätt har 5 skepp, långsammare stenar, snälla tefat och en mindre träffyta. Medel spelas som arkadspelet. Svår börjar med fler och snabbare stenar, och från våg 2 kommer små tefat som siktar skarpt."],
+        ["Vad är Dagens våg?", "Varje dag får alla samma spel på Medel, med samma stenar i varje våg. Spela det för att behålla din dagliga svit och jämföra poäng."],
+      ],
+    },
+    minigolf: {
+      intro:
+        "Spela Minigolf gratis online i 3D på fyra banor med 9 hål: Hedgerow Parks trädgårdsgräsmattor och häckLabyrinter, Neon Citys labyrinter över en stad i natten, Canyon Mesas pussel bland röda klippor och Frost Peaks snöfält. Hitta vägen genom labyrinterna, rulla ner för trappstegen, tajma väderkvarnar, gräsklippare, laserstänger, snöbollar och vandrande snögubbar, och plocka föremål från ?-lådor. Dagligen är sex hål som är likadana för alla. Spela online med upp till 8 vänner på samma hål, eller kör en party mot Hops. Ingen nedladdning och gjort för mobilen.",
+      howTo: [
+        "Dra bakåt från bollen, som när du spänner en slangbella: ju längre du drar, desto hårdare slag. Släpp för att slå. På dator siktar och styr du kraften med piltangenterna, och slår med mellanslag.",
+        "Dra var som helst annars för att vrida kameran, och zooma genom att nypa eller scrolla. 🔭 tittar fram till nästa hål och ⟲ tar tillbaka kameran till din boll. Varje hål börjar med en överblick över hela hålet, så att du kan planera din linje.",
+        "Få ner bollen i hålet med så få slag som möjligt. Varje hål har ett par, alltså de slag en bra spelare behöver. Hedgerow Parks 9 hål är par 29. Gå i mål på eller under par för tre stjärnor.",
+        "Ett gap i kanten på ett trappsteg låter bollen rulla ner till nivån under, helt utan straff. Gropar kostar ett slag och lägger tillbaka bollen där du slog ifrån. Rabatter, sand och snödrivor bromsar kraftigt, is får bollen att glida, fartplattor skjuter på den, stötfångare knuffar iväg den, och snurror, väderkvarnar och allt annat som rör sig slår den ur kurs. På Lätt och Medel plockas bollen upp efter 8 slag, på Svår efter 6.",
+        "Rulla genom en ?-låda för att vinna ett föremål (väskan rymmer tre): Ghost ball går igenom stötfångare, väderkvarnar och rörliga hinder, Magnet cup drar in bollen från längre håll, Sticky ball stannar tidigare och Mulligan låter dig slå om ditt senaste slag. Tryck på ett föremål för att aktivera det till nästa slag.",
+      ],
+      tips: [
+        "Tänk på farten först. En boll som rullar sakta ramlar ner, en snabb fastnar på kanten och rusar förbi. Sikta på att stanna lite bakom hålet.",
+        "Använd kanterna. Bollen lämnar en kant i ungefär samma vinkel som den träffade, så du kan studsa den runt kurvor och förbi hinder.",
+        "Leta efter gapen i kanterna innan du slår. Att falla ner till nivån under är ofta genvägen, men fundera på var bollen landar och hur långt den rullar.",
+        "Titta på en väderkvarn ett varv och slå sedan så att bollen når öppningen när vingarna är uppe. Det tar en stund innan bollen är framme, så slå strax innan öppningen kommer.",
+        "Spara Ghost ball till Windmill Gate och Mower Lane, och Sticky ball till isiga hål där bollen annars glider förbi. Ha en Mulligan kvar till slaget som slutar i en grop.",
+        "Kört fast? Tryck på Lär mig: Hops planerar ett slag med den riktiga fysiken, ritar linjen på banan och förklarar den. Tryck på Ta Hops slag för att spela det. En runda där Lär mig hjälpte till räknas som övning.",
+      ],
+      faq: [
+        ["Hur spelar man minigolf?", "Slå bollen från utslagsplatsen ner i hålet med så få slag som möjligt, och spela den därifrån den stannar. Varje hål har ett par, det resultat en bra spelare förväntas klara. När alla hål är spelade vinner den med lägst totalsumma."],
+        ["Vad betyder par i minigolf?", "Par är antalet slag en bra spelare ska klara ett hål på, oftast 2 till 4 i minigolf. Ett under par är en birdie, två under är en eagle och ett över är en bogey. På Hedgerow Park är de 9 hålen par 29."],
+        ["Vad händer om bollen hamnar i vattnet?", "Du får ett straffslag och spelar om från platsen där du slog. Ett plask kostar alltså två slag totalt: själva slaget och straffet."],
+        ["Vad gör ?-lådorna?", "Rulla genom en för att vinna ett föremål. Väskan rymmer tre: Ghost ball (går igenom stötfångare, väderkvarnar och rörliga hinder under ett slag), Magnet cup (hålet drar in bollen från längre håll), Sticky ball (stannar tidigare) och Mulligan (slå om ditt senaste slag)."],
+        ["Kan jag spela minigolf med vänner?", "Ja. Välj Online och dela länken: upp till 8 spelare slår på samma hål samtidigt, på vilken bana som helst, med en timer på varje hål, och Hops fyller de tomma platserna. Bollarna knuffar till varandra, och ?-lådorna ger också sabotageföremål: Freeze, Gust, Fog, Swap, Mud och Tiny Cup. Party mot Hops är samma spel offline mot tre Hops-spelare."],
+        ["Vad är skillnaden mellan Lätt, Medel och Svår?", "Alla tre spelar alla 9 hål. Lätt visar prickar där bollen kommer att rulla, med studsar inräknade, och hålen drar in bollen från längre håll. Medel har bara siktpilen (grön för mjukt, gul för medel, röd för fullt slag). Svår har en vanlig vit pil, snabbare väderkvarnar och rörliga hinder, och bollen plockas upp efter 6 slag i stället för 8."],
+        ["Finns det fler minigolfbanor?", "Ja, fyra banor med 9 hål vardera, som du byter med knappen Banor under spelet: Hedgerow Park, trädgårdsgräsmattor med häcklabyrinter, gräsklippare, vattenspridare, väderkvarnar och rabatter. Neon City, labyrinter som svävar över en stad i natten med snurrande stänger, glidande laserstänger, fartplattor, fall och långsam lila geggamoja. Canyon Mesas, pusselhål som trappar ner längs röda klipplatåer med fall, hopprampar, gropar, plankbroar, snurror, gruvvagnar och rullande stenblock. Och Frost Peak, kuperade vinterhål uppför och nerför snöiga backar med rullande snöbollar, vandrande snögubbar, stötfångare, isbanor och snödrivor. Varje bana har sin egen runda och sina egna rekord, och onlinebord kan välja vilken bana som helst. Dagligen spelas på Hedgerow Park."],
+        ["Hur fungerar hoppen och klyftorna på Canyon Mesas?", "En hoppramp skickar en snabb boll flygande över ett fall eller en mur, medan en långsam boll bara rullar över den. Klyftorna har ingen kant runt sig: en boll som rullar eller landar i en faller, kostar ett slag och läggs tillbaka där du slog ifrån, precis som vatten. Gå över på repbroarna, eller ta hoppet."],
+        ["Kan jag titta runt på de stora hålen?", "Ja. Dra på banan för att vrida kameran, nyp eller scrolla för att zooma ut över hela hålet, och dra med två fingrar (eller med höger musknapp eller Skift) för att flytta dig runt på banan. Knappen ⟲ tar tillbaka kameran till din boll."],
+        ["Finns det en daglig minigolfbana?", "Ja. Dagligen är sex hål från Hedgerow Park, likadana för alla spelare den dagen, så att du kan jämföra resultat med vänner."],
+        ["Är det här minigolfspelet gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+      ],
+    },
+    brickbreaker: {
+      intro:
+        "Spela Brick Breaker gratis i webbläsaren: styr den blanka plattan, studsa den glödande bollen och krossa alla block under en neonsolnedgång. Oändligt med nivåer på Lätt, Medel och Svår med en bossnivå var 10:e nivå, åtta power-ups, TNT-kedjor, kombon upp till ×5, en ny Dagens nivå varje dag och poängrace online mot vänner. Ingen nedladdning och gjort för mobilen.",
+      howTo: [
+        "Dra var som helst för att flytta plattan åt vänster och höger. På mobilen kan du också dra tummen i fältet under spelplanen, så att den aldrig skymmer bollen. På dator flyttar du musen eller använder piltangenterna eller A och D.",
+        "Tryck, klicka eller tryck på mellanslag för att skjuta iväg bollen. Var den träffar plattan avgör vinkeln: mitten skickar den rakt upp, kanterna skickar den åt sidan.",
+        "Nå nivåns mål: rensa banan, befria sköldpaddorna, samla mynten, besegra bossen eller nå en viss poäng. Färgade block går sönder på en träff, stål på två och kristall på tre. Väggar går aldrig sönder, så sikta runt dem.",
+        "Fånga kapslarna som faller från sönderslagna block: Bred platta, Tre bollar, Långsam boll, Klibbig platta, Laser, Eldboll, Sköld och Magnet. Undvik de två dåliga, Krymp och Snabb boll.",
+        "Om bollen faller förbi nederkanten förlorar du ett liv: du får 5 per nivå på Lätt och 3 på Medel och Svår. Klara en nivå för att få 1–3 stjärnor och öppna nästa. Tryck på P eller Esc för att pausa.",
+      ],
+      tips: [
+        "Sikta med plattans kanter. Om du träffar bollen nära en kant far den iväg i en brant vinkel, och så kommer du åt sidorna och luckorna mellan väggarna.",
+        "Få upp bollen ovanför blocken. När den studsar mellan taket och blockens baksida krossar den massor av block helt gratis och bygger upp ett stort kombo.",
+        "Kombot växer så länge bollen fortsätter krossa block utan att röra plattan: ×2 från det 4:e blocket, ×3 från det 7:e, upp till ×5. Stora kombon och många liv kvar ger fler stjärnor.",
+        "Träffa TNT när det ligger bredvid sega block eller mer TNT: en enda explosion kan sätta igång en hel kedja.",
+        "Jaga inte varenda kapsel. Håll ögonen på bollen först, ta de bra kapslarna när bollen är högt uppe och låt Krymp och Snabb boll falla förbi.",
+        "Var 10:e nivå är en boss: en stor blockfigur som glider fram och tillbaka längst upp och tål många träffar. Undvik det den släpper, och med Eldboll eller Laser blir striden mycket kortare.",
+        "Nybörjare? Tryck på Lär mig: Hops visar var bollen kommer ner, var du ska ha plattan och vilket block den träffar.",
+      ],
+      faq: [
+        ["Hur spelar man Brick Breaker?", "Flytta plattan under bollen så att den studsar upp igen, och krossa blocken ovanför dig tills du når nivåns mål. Stället där bollen landar på plattan bestämmer vinkeln. Om bollen faller förbi nederkanten förlorar du ett liv."],
+        ["Hur siktar man i Brick Breaker?", "Använd den del av plattan som bollen landar på. Mitten skickar den nästan rakt upp, och ju längre ut mot en kant du träffar, desto mer vinklas den åt det hållet. Med Klibbig platta kan du hålla fast bollen och sikta innan du skjuter iväg den igen."],
+        ["Vad gör power-ups?", "Bred platta gör plattan bredare, Tre bollar ger dig tre bollar, Långsam boll saktar ner bollen, Klibbig platta fångar bollen så att du kan sikta, Laser skjuter på blocken ovanför, Eldboll går rakt igenom block, Sköld lägger en linje under plattan som räddar en boll och Magnet drar kapslar till dig. Krymp och Snabb boll är dåliga, så undvik dem."],
+        ["Hur många nivåer finns det?", "Det tar aldrig slut. Lätt, Medel och Svår börjar alla med 5 handgjorda nivåer, sedan kommer nya nivåer hela tiden och blir svårare ju längre du kommer. Nivå 25 är likadan för alla, var 10:e nivå är en boss, och på nivåkartan kan du spela om alla nivåer du har nått."],
+        ["Är Brick Breaker gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+        ["Finns det en daglig nivå i Brick Breaker?", "Ja. En ny Dagens nivå dyker upp varje dag vid midnatt. Den är likadan för alla spelare, så du kan jämföra poäng med vänner och på topplistan."],
+        ["Kan jag spela Brick Breaker mot en vän?", "Ja. Välj Race, sedan Spela mot en vän och skicka länken. Ni får exakt samma nivåer och samma power-ups i två och en halv minut, och den som har högst poäng när tiden är slut vinner."],
+      ],
+    },
+    pinball: {
+      intro:
+        "Flipper är ett gratis flipperspel i webbläsaren, gjort för mobil och dator, på en månbelyst sjö. Skjut bollen upp i Fyrbanan och den vänstra orbiten, in i Vassviken och Virveln, lås tre bollar för multiball, klara sex uppdrag och jaga rekord. Det finns tre svårighetsnivåer, en dagsbana som är likadan för alla och en poängrace online på 3 minuter.",
+      howTo: [
+        "Skjut ut bollen med utskjutaren: dra nedåt på banan och släpp (eller håll in mellanslag och släpp). Ju längre du drar, desto hårdare skjuts bollen.",
+        "Tryck på vänstra eller högra halvan av banan för att lyfta den flippern. Håll kvar för att hålla flippern uppe. På tangentbord använder du ← och → (eller Z och M).",
+        "Du får poäng när du träffar bumpers, mål, orbits och Vassviken. Rulla igenom alla fyra L-A-K-E-banorna högst upp för att höja din poängmultiplikator, som mest ×5.",
+        "Slå ner de tre fällbara målen så tänds Virvelns lås, och skjut sedan en boll i Virveln för att låsa den. När du har låst tre startar multiball: två bollar till kommer in, och Virveln ger en jackpot.",
+        "När bollen faller mellan flipperna eller ner i en sidobana på någon sida är den förlorad. Du har 3 bollar (5 på Lätt), och spelet är slut när den sista är borta.",
+      ],
+      tips: [
+        "Ny på flipper? Tryck på Lär mig: Hops ringar in nästa skott att sikta på, sätter en limegrön prick på flippern och ropar när du ska slå. Spel med coachning är bara träning och räknas inte till rekorden.",
+        "Håll en flipper uppe för att fånga bollen och stoppa den. Då kan du sikta ett lugnt skott i stället för att slå på måfå.",
+        "Var bollen ligger på flippern avgör skottet: nära foten går den nästan rakt upp, nära spetsen går den över banan.",
+        "Sidobanorna kräver korsade skott: vänster flipper för Fyrbanan och höger flipper för den vänstra orbiten, träffa nära spetsen. Det räcker att nå den streckade plattan längst ner: skopan skjuter upp bollen i banan.",
+        "Följ uppdragsfältet ovanför banan: varje uppdrag visar vilka skott som är värda att satsa på och ger en rejäl bonus när det är klart.",
+        "Slå inte med båda flipperna samtidigt av ren vana: då blir det en lucka i mitten och bollen blir svårare att kontrollera.",
+        "Skjut ut med rätt drag så att bollen rullar genom den blinkande banan högst upp: det är ett skill shot värt 5 000 poäng.",
+        "När du slår flyttas de tända banorna högst upp åt vänster eller höger. Använd det för att styra den släckta banan under bollen.",
+        "Stava M-O-O-N med de fyra målen till höger för att tända båda kickbackarna, som räddar en boll som är på väg ner i en sidobana.",
+      ],
+      faq: [
+        ["Hur spelar man flipper?", "Skjut ut bollen med utskjutaren och håll den i spel med de två flipperna längst ner. Varje bumper, mål och bana som bollen träffar ger poäng. Om bollen faller förbi flipperna är den förlorad, och när din sista boll är borta är spelet slut. Målet är att få så hög poäng som möjligt."],
+        ["Hur styr jag flipperna på mobilen?", "Tryck och håll på vänstra halvan av banan för vänster flipper och på högra halvan för höger flipper. Du kan använda båda tummarna samtidigt. För att skjuta ut drar du nedåt var som helst på banan och släpper, eller så trycker du bara på utskjutningsbanan till höger."],
+        ["Vad är multiball?", "Slå ner de tre fällbara målen i mitten så tänds Virvelns lås, och skjut sedan bollen i Virveln för att låsa den. När du har låst tre bollar skjuts två extra bollar ut. Så länge du har mer än en boll i spel ger Virveln en jackpot på 7 500 poäng (gånger din multiplikator), och en orbit eller ett skott in i Vassviken tänder den igen."],
+        ["Vad är ett skill shot?", "En bana högst upp blinkar medan bollen ligger på utskjutaren. Skjut ut med precis rätt drag så att bollen faller genom just den banan, då får du en bonus på 5 000 poäng."],
+        ["Har det här flipperspelet tilt?", "Nej. Här finns ingen knuffning eller tilt, så du kan inte förlora en boll genom att skaka bordet. På Lätt finns dessutom en kickback som alltid är på och ett längre bollskydd."],
+        ["Är det här flipperspelet gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto. Ditt rekord sparas för varje nivå."],
+        ["Kan jag spela flipper online mot någon?", "Ja. Välj Race för en poängrace på 3 minuter: ni får samma bana och samma tur, och den som har högst poäng när tiden är ute vinner. Skicka en länk för att spela mot en vän."],
+      ],
+    },
+    whackamole: {
+      intro:
+        "Whack-a-Mole är det klassiska slå-mullvaden-spelet, och du spelar det gratis i webbläsaren. Det utspelar sig på en solig sjöstrand där mullvadar sticker upp ur sina lerhål och du klappar till dem med en mjuk leksakshammare innan de dyker ner igen. Guldmullvadar ger extra poäng, den sömniga sköldpaddan kostar poäng och varje runda varar i 60 sekunder. Spela gratis på mobilen eller datorn, ta dagens runda eller tävla mot en vän online.",
+      howTo: [
+        "Tryck på en mullvad (eller klicka på den) medan den sticker upp ur hålet. På datorn kan du också använda tangenterna Q W E, A S D och Z X C, en tangent per hål, placerade som hålen.",
+        "En brun mullvad ger 10 poäng och en guldmullvad med krona ger 50. Guldmullvadarna gömmer sig snabbare, så ta dem först.",
+        "Slå inte på den sömniga sköldpaddan med nattmössa: det kostar 25 poäng och bryter din kombo. Låt honom bara sjunka ner igen.",
+        "Träffa mullvadar i följd för att bygga en kombo: 5 i rad dubblar poängen, 10 tredubblar dem och 20 gör dem fyra gånger så stora. Om en mullvad kommer undan börjar kombon om. Att trycka på ett tomt hål kostar ingenting.",
+        "Mullvadarna kommer fortare och gömmer sig tidigare när de 60 sekunderna tickar ner. När tiden är slut får du stjärnor efter din poäng: Lätt har 6 hål, Medel och Svår har 9.",
+      ],
+      tips: [
+        "Håll fingret eller hammaren nära mitten av planen: då är varje hål bara ett kort drag bort.",
+        "När två mullvadar är uppe, ta den som kom upp först. Den gömmer sig också först.",
+        "Ta alltid guldmullvaden först: en är värd lika mycket som fem bruna, och mer med en kombo.",
+        "Titta efter innan du trycker när något grönt dyker upp. Sköldpaddan är bredare än en mullvad och har blå nattmössa.",
+        "Din kombo är viktigare än en enskild mullvad: med en kombo på 20 är varje mullvad värd 40 poäng.",
+        "Kör fast? Slå på Lär mig: Hops pekar ut nästa mullvad innan den dyker upp, varnar dig för sköldpaddan och sänker tempot i rundan lite. Rundor med coachning är övning och sätter inget rekord.",
+      ],
+      faq: [
+        ["Hur spelar man Whack-a-Mole?", "Mullvadar sticker upp ur hålen en kort stund och du slår dem innan de gömmer sig igen. Varje mullvad du träffar ger poäng. På GameLake varar en runda i 60 sekunder, guldmullvadar ger 50 poäng, bruna 10, och att träffa den sömniga sköldpaddan kostar 25."],
+        ["Är Whack-a-Mole gratis att spela?", "Ja. Det är gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+        ["Hur får man högt resultat i Whack-a-Mole?", "Bygg kombos. Fem träffar i rad dubblar poängen och tjugo i rad gör dem fyra gånger så stora, så att inte missa någon mullvad är värt mer än ren snabbhet. Ta varje guldmullvad och träffa aldrig sköldpaddan."],
+        ["Vad är skillnaden mellan Lätt, Medel och Svår?", "Lätt har 6 hål och långsamma mullvadar som stannar uppe i nästan två sekunder. Medel har 9 hål och upp till tre mullvadar samtidigt. Svår har 9 hål, mullvadar som mot slutet gömmer sig på ungefär en halv sekund och fler sköldpaddor."],
+        ["Kan jag spela Whack-a-Mole med en vän?", "Ja. Öppna fliken Race och skicka länken till din vän, eller vänta på en snabbmatch. Ni får exakt samma mullvadar i exakt samma ögonblick i 60 sekunder, ni ser varandras poäng live och den med flest poäng vinner."],
+        ["Vad är dagens runda?", "Varje dag får alla samma runda på Medel, med samma mullvadar som dyker upp i samma hål. Spela den för att hålla din dagliga svit vid liv och jämföra poäng med vänner."],
+      ],
+    },
+    airhockey: {
+      intro:
+        "Spela Airhockey gratis i webbläsaren: glid med din glansiga klubba över ett glödande neonbord och smäll den pärlvita pucken i Hops mål. Först till 7 vinner. Kurva pucken med skruv, slå kraftskott, plocka power-ups i Party-läge, möt Hops på Lätt, Medel eller Svår, spela två på samma enhet eller utmana en vän online i realtid. Ingen nedladdning och gjort för mobilen.",
+      howTo: [
+        "Dra din klubba (den limegröna) på din halva av bordet: nedre halvan på mobil, vänstra halvan på dator. Med mus flyttar du den bara runt, och du kan också styra med W A S D eller piltangenterna. På mobil blir bordet större i helskärm.",
+        "Slå pucken i Hops mål, öppningen i andra änden av bordet. Hops spelar med den rosa klubban. Du kan inte gå över mittlinjen, så vänta tills pucken kommer till din sida.",
+        "Svinga genom pucken i stället för att bara nudda den: farten i din klubba går över i pucken. Ett riktigt hårt slag är ett kraftskott: pucken lyser bärnstensgul, drar en svans efter sig och farten blinkar upp i km/h. Mätaren på högra kanten visar hur hårt du slog, och poängen står på den vänstra.",
+        "Svep åt sidan när du slår för att ge pucken skruv, så kurvar den på vägen. Skruven avtar ju längre pucken rullar, och en kant tar bort det mesta av den.",
+        "Skydda ditt eget mål mellan skotten. Ställ dig på linjen mellan pucken och mitten av ditt mål, en bit ut framför.",
+        "Varje mål är en poäng, och den som fick bollen i mål serverar nästa gång. Först till 7 mål vinner matchen, och det vinnande målet spelas upp igen i slow motion (tryck för att hoppa över).",
+      ],
+      tips: [
+        "Kantskott slår en målvakt i mitten: sikta mot sidokanten, så studsar pucken in i en vinkel som är svår att blockera.",
+        "Kurva förbi en försvarare: en svepning åt sidan böjer pucken, så ett skott som går mot Hops klubba kan svänga runt den. Slå på närmare håll, för kurvan avtar ju längre pucken går.",
+        "Spara kraftskotten till ett öppet hörn. En puck i full fart är svår att stoppa, men den kommer tillbaka lika snabbt om den träffar hans klubba.",
+        "Jaga inte pucken in på Hops halva av bordet. Slå den och glid sedan direkt tillbaka framför ditt mål.",
+        "Skjut aldrig pucken mot ditt eget mål framifrån. Ligger den bakom din klubba, gå runt den först.",
+        "På Lätt kan Hops inte läsa kantskott. På Svår kan han det, så blanda raka skott, kantskott och kurvor så att han måste gissa.",
+        "I Party-läge styr du pucken genom de lysande symbolerna: Två puckar ger dig en extra puck i 12 sekunder, Stort mål gör Hops mål bredare i 10 sekunder, och Sköld sätter upp en barriär framför ditt mål som stoppar ett skott.",
+        "Vill du lära dig? Tryck på Lär mig: Hops visar var du ska stå eller vilket skott du ska ta, med en prickad linje för pucken och en rad som förklarar varför. Pucken går lite långsammare, och matcher med coachning är träning, så de räknas inte till ditt rekord.",
+      ],
+      faq: [
+        ["Hur spelar man airhockey?", "Varje spelare har en klubba på sin egen halva av bordet. Slå pucken i motståndarens mål och stoppa den från att gå i ditt. Varje mål ger en poäng, och först till 7 vinner."],
+        ["Vilka är reglerna i airhockey?", "Håll dig på din egen halva, gör mål genom att få in hela pucken i det andra målet, och den som fick bollen i mål serverar nästa gång. I det här spelet går en match till 7 mål, vilket också är den vanliga speltiden på riktiga bord."],
+        ["Hur vinner man i airhockey?", "Försvara först: håll klubban mellan pucken och mitten av ditt mål. Anfall sedan med kantskott mot sidokanterna, kurvade skott och snabba raka skott mot den sida av målet som motståndaren inte täcker."],
+        ["Hur skruvar man pucken i airhockey?", "Flytta klubban åt sidan när du slår. Svepet ger pucken skruv, och den böjer av på vägen. Skruven avtar långsamt, och en studs mot kanten tar bort det mesta av den."],
+        ["Kan jag spela airhockey online med en vän?", "Ja. Välj Online och sedan Snabbmatch för att spela mot nästa person som letar efter en match, eller bjud in en vän med en länk eller kod till ett privat bord. Det går i realtid, en mot en, och först till 7 vinner."],
+        ["Vad gör Party-läge?", "Party är en match mot Hops med power-up-symboler på bordet. Träffa en med pucken för att få Två puckar (en extra puck i 12 sekunder), Stort mål (motståndarens mål blir bredare i 10 sekunder) eller Sköld (en barriär framför ditt mål i 10 sekunder som stoppar ett skott). Vanliga matcher har inga power-ups."],
+        ["Kan två spela Airhockey på samma enhet?", "Ja. Välj 2 spelare. På mobil håller en spelare i nedre halvan och den andra i den övre. På dator använder spelare 1 musen eller W A S D och spelare 2 piltangenterna."],
+        ["Är Airhockey gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+        ["Finns det en version för barn?", "Ja. På Lätt är Hops långsam och ofta ett steg efter, så att små spelare kan vinna, och Lär mig visar var du ska stå och vart du ska skjuta."],
+      ],
+    },
+    dinorun: {
+      intro:
+        "Spela dinospelet gratis online: Dino Run är ett oändligt löparspel där en söt liten dinosaurie springer längs sjöstranden. Hoppa över vass, stenar och stockar, huka dig under trollsländorna och se hur långt du kommer medan farten ökar och dagen blir till natt. Fungerar på mobilen och datorn.",
+      howTo: [
+        "Tryck på skärmen (eller tryck Space eller ↑) för att hoppa. Håll nere för ett högre och längre hopp: det behöver du för långa stockar och för två hinder i rad.",
+        "Svep nedåt (eller tryck ↓, eller använd huka-knappen på mobilen) för att huka dig. Huka under trollsländor som flyger i huvudhöjd. Låga hoppar du över, och höga flyger över dig.",
+        "Om du hukar i luften faller dinon snabbt ner, praktiskt när du hoppade för tidigt.",
+        "Din poäng är antalet meter du springer plus 10 poäng för varje bär du tar. Vissa bär svävar högt upp, så du måste hoppa efter dem.",
+        "Farten ökar under loppet, och var 700:e meter blir det natt en stund. På Lätt har du 3 hjärtan. På Medel, Svår, i Dagligen och i onlineracen räcker en krock för att loppet ska ta slut.",
+      ],
+      tips: [
+        "Titta på högra sidan av skärmen, inte på din dino: ju tidigare du ser ett hinder, desto lugnare blir hoppet.",
+        "Tryck snabbt för vass och stenar och håll nere för långa stockar. Ett hopp som du håller nere stannar längre i luften, så det tar sig också över två hinder i rad.",
+        "Huka dig bara för trollsländor i huvudhöjd. En låg trollslända hoppar du över som en sten, och en hög kan du helt enkelt strunta i.",
+        "Hoppa inte för tidigt: ett hopp som startar för snart landar på hindret, men ett snabbt hopp fungerar ända fram till att du når det. Och ett hopp som du trycker precis innan du landar sker så fort fötterna nuddar marken.",
+        "Slå på Lär mig för att öva: Hops markerar nästa hinder och ropar ”hoppa” eller ”huka” i rätt ögonblick, med förklaring. Lopp med coachning räknas inte som ditt rekord.",
+      ],
+      faq: [
+        ["Hur spelar man dinospelet?", "Tryck eller tryck på Space för att hoppa, och svep nedåt eller tryck ↓ för att huka dig. Hoppa över vass, stenar och stockar, huka under trollsländor och fortsätt springa så länge du kan. Ju längre du springer, desto högre poäng."],
+        ["Tar dinospelet slut någon gång?", "Nej, det är ett oändligt löparspel: banan tar aldrig slut. Farten ökar tills den når sin toppfart, så loppet tar slut när du krockar med något."],
+        ["Hur hoppar man högre i Dino Run?", "Håll nere hoppet (behåll fingret nere, eller håll Space) i stället för att bara trycka. Ju längre du håller, upp till en kort stund, desto högre och längre blir hoppet."],
+        ["Kan jag tävla mot en vän?", "Ja. Välj Race för att springa samma bana som en annan spelare samtidigt. Du ser deras spökdino springa bredvid dig, och den som springer längst vinner. Tabellen spelar upp varje hopp och huk igen för att kontrollera sträckan, så poängen går inte att fuska med."],
+        ["Är Dino Run gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+      ],
+    },
+    pingpong: {
+      intro:
+        "Spela Pingis gratis online: snabba arkadmatcher på ett blått proffsbord under arenans strålkastare, sett uppifrån. Skjut din racket åt sidan, vinkla bollen med kanten, skruva den med ett svep och ta poäng när bollen tar sig förbi den andra racketen. Spela mot Hops sköldpadda på Lätt, Medel eller Svår, mot en vän på samma enhet eller mot någon online. Vill du ha riktig sport, med studs på bordet och skruv? Prova Bordtennis 3D.",
+      howTo: [
+        "Skjut din racket längs din kortsida av bordet: dra var som helst på mobilen, eller använd musen (eller W/S, ↑/↓) på datorn. Tryck, klicka eller tryck Space för att serva.",
+        "Möt bollen med racketen. Mitten skickar den rakt tillbaka, och ju närmare kanten den träffar, desto större blir vinkeln.",
+        "Rör racketen när du slår för att skruva bollen. Bollväxlingarna går snabbare ju längre de pågår.",
+        "Du får poäng när bollen tar sig förbi din motståndares racket. Först till 11 vinner, med två poängs marginal. Serven byts var 2:a poäng, och vid varje poäng från 10–10.",
+      ],
+      tips: [
+        "Slå med kanten för att skicka bollen mot de bortre hörnen, och sikta sedan nästa boll åt andra sidan.",
+        "Ett svep när du slår böjer bollen bort från motståndarens racket: perfekt för vinnande slag, men riskabelt när du är pressad.",
+        "Stanna nära mitten av din sida mellan slagen, så att du når åt båda hållen.",
+        "Vill du lära dig? Tryck på Lär mig så visar Hops vart bollen är på väg och var du ska placera racketen. Matcher med coachning är övning, så de hamnar inte på topplistan.",
+      ],
+      faq: [
+        ["Hur spelar man pingis online?", "Skjut din racket för att möta bollen och skicka tillbaka den förbi motståndaren. Racketens kant vinklar bollen och ett svep när du slår skruvar den. Du får poäng när bollen tar sig förbi den andra racketen. Först till 11 med två poängs marginal vinner."],
+        ["Kan jag spela pingis med en vän?", "Ja. Välj 2 spelare för att dela en enhet: på mobilen drar spelare 1 på nedre halvan och spelare 2 på övre halvan. På datorn använder spelare 1 W och S, och spelare 2 piltangenterna. Eller välj Online, sedan Spela mot en vän, och skicka länken. Med Snabbmatch hittar du en slumpmässig motståndare."],
+        ["Vad är skillnaden mellan Pingis och Bordtennis 3D?", "Pingis är det snabba arkadspelet sett uppifrån: bollen studsar inte på bordet, och du får poäng när den tar sig förbi den andra racketen. Bordtennis 3D är den riktiga sporten i en neonklubb, sedd bakifrån din racket, med studs, nät, överskruv, underskruv och sidoskruv samt en turné mot rivaler."],
+        ["Är det här pingisspelet gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+      ],
+    },
+    stickragdoll: {
+      intro:
+        "Spela Ragdoll Ruckus, ett gratis stickman ragdoll-fightingspel online i webbläsaren: åtta slappa pinngubbar, alla med egen personlighet, egen hånfras och en vild Special, slåss på fyra banor. Kedja ihop slag och sparkar, skjut upp och jonglera, greppa och kasta, och plocka upp vapnen som dyker upp, från basebollträ till gummikyckling. Besegra en rival på Lätt, Medel eller Svår, eller möt en vän eller en slumpmässig motståndare online.",
+      howTo: [
+        "Välj fighter, bana och om vapen ska dyka upp. Varje match är bäst av 3 ronder: slå ut motståndaren eller ha mest liv kvar när tiden går ut för att vinna en rond.",
+        "Gå åt vänster och höger, hoppa och huka dig. Håll bakåt (bort från motståndaren) för att blocka, och tryck bakåt precis när ett slag landar för att parera det. Huka dig och håll bakåt för att blocka låga sparkar. Dubbeltryck på en riktning för att springa.",
+        "Tryck på Slag om och om igen för en kombo med jabb, jabb, rak och uppercut. Spark avslutar kombon med en snurrande spark som studsar motståndaren mot väggen. Skjut upp slår upp motståndaren i luften så att du kan hoppa efter och jonglera.",
+        "Grepp tar motståndaren i ett huvudlås: ge en knäspark och kasta sedan. Grepp slår blockering. Blir du fast? Tryck snabbt på Grepp för att ta dig loss. Ligger du ner? Håll en riktning för att rulla undan.",
+        "Din chimätare fylls medan du slåss. När den lyser trycker du på Special. Om vapen är på dyker de upp på banan: ställ dig på ett och tryck på Grepp för att ta upp det, på Slag eller Spark för att svinga och på Grepp igen för att kasta det.",
+      ],
+      tips: [
+        "Blocka och straffa sedan. De flesta kombon slutar med ett stort slag som du ser komma: blocka eller parera det och slå tillbaka innan motståndaren hämtat sig.",
+        "Greppa en fighter som fortsätter blocka. Ett grepp går rakt igenom försvaret, och kastet skickar motståndaren dit du tittade.",
+        "Lär dig din fighters Special. Scripts Lag Spike fryser, teleporterar och låter hugget landa i efterhand. Tricksters Hat Trick krymper dig så att du inte kan attackera. Samon äter för att läka, men träffar du honom mitt i mellanmålet får du en magstöt för dubbel skada. Sylas Inner Peace får dig att sitta ner medan hon läker.",
+        "Vapen slits ut efter några svingar, och stolen går sönder efter en. Kasta ett vapen när det nästan är slut, och se upp för bananskal.",
+        "Vill du lära dig? Slå på Coachtips på startskärmen eller i pausmenyn: en tips-ruta under matchen säger när du ska blocka, sopa, greppa eller använda din Special. Matcher med coach är träning, så de hamnar inte på topplistan.",
+      ],
+      faq: [
+        ["Hur spelar man stickman ragdoll-fightingspel?", "Gå, hoppa och huka dig, blocka genom att hålla bort från motståndaren och attackera med Slag, Spark, Skjut upp och Grepp. Träffarna blir kombon, och pinnfigurerna flyger, studsar mot väggarna och voltar runt. Vinn 2 ronder för att vinna matchen."],
+        ["Vilka är fighterna?", "Åtta stycken: Script, som är allvarlig och alltid laggar, busfröet Trickster med sin hög hatt, Syla, som inte låter något störa henne, Samon, som alltid är hungrig, trollkarlen Kuro och tre nykomlingar som precis dykt upp: Volt, Ronin och Juno. De känner alla varandra (nåja, förutom nykomlingarna), så de pratar medan de slåss."],
+        ["Vilka vapen finns det?", "Basebollträ, stekpanna, nunchucks, gummikyckling, hopfällbar stol, banan, trafikkon, paraply och kratta, beroende på bana. Varje vapen svingas på sitt sätt och slits ut efter några träffar. Du kan också kasta dem."],
+        ["Kan jag spela Ragdoll Ruckus online med en vän?", "Ja. Välj Spela online på startskärmen och sedan Spela mot en vän och skicka länken, eller Snabbmatch för att möta nästa person som letar efter en match. Välj fighter, så kommer bana och vapen från bordets inställningar."],
+        ["Kan jag spela på mobilen?", "Ja. På mobilen får du en kontrollpanel under matchen: en spak för att gå, hoppa, huka dig och blocka, samt knappar för Slag, Spark, Skjut upp, Grepp, Special och Hån, så att tummarna aldrig skymmer fighterna. På dator använder du A och D för att gå, W för att hoppa, S för att huka dig, J för slag, K för spark, U för att skjuta upp, O för grepp, I för special och E för hån."],
+        ["Är Ragdoll Ruckus gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+      ],
+    },
+    rooftop: {
+      intro:
+        "Rooftop Scramble är ett gratis parkourspel som du spelar direkt i webbläsaren: ett oändligt runnerrace över stadens hustak för upp till 8 spelare. Byt fil, hoppa över hinder och glapp, glid under tvättlinorna, sväng vid varje hörn och håll dig före duvflocken som jagar bakre delen av fältet. Spela själv mot Hops, slå dig ihop med en kompis i Duos där ni kan skjuta iväg varandra framåt, eller skapa ett parti och tävla mot dina vänner online.",
+      howTo: [
+        "På mobilen sveper du åt vänster eller höger för att byta fil, uppåt för att hoppa och nedåt för att glida. På datorn använder du ← → (A D) för att styra, ↑ / W / mellanslag för att hoppa och ↓ / S / Skift för att glida.",
+        "Varje tak slutar i ett hörn. Svep (eller tryck) mot svängen när du närmar dig: pilen blir grön när svängen har räknats, och du kommer ut ur hörnet i samma fil som du gick in i. Missar du den springer du rakt in i väggen.",
+        "Q knuffar löparen bredvid dig eller strax framför dig ur balans (i Duos skjuter den i stället iväg din lagkamrat, och den kontrar en knuff som riktas mot dig). E använder din power-up och R ger den till någon annan.",
+        "Power-ups: Speed Boost, Bubble Shield och Double Jump hjälper dig. Sticky Grenade och Ice Rink får den som följer efter dig att snubbla. Bread Bag och Water Balloon kastar du på någon framför dig (en röd ring visar var de landar).",
+        "Duvflocken jagar bakre delen av fältet och blir snabbare med tiden. Hamnar du för långt efter hinner den ikapp dig. Den sista löparen (eller det sista laget) som fortfarande springer vinner. Vill du tävla mot vänner trycker du på Spela med vänner och delar inbjudan. Alla väljer varsin plats och värden startar racet, och Hops fyller de tomma platserna.",
+      ],
+      tips: [
+        "Svep för svängen en sekund eller så före hörnet. Du kan fortfarande byta fil under upploppet: svepet mot svängen flyttar dig en fil och räknas samtidigt som svängen.",
+        "Bröd får duvorna att störta ner på den som träffas, och på dig om du springer genom dina egna smulor.",
+        "I Duos ställer du dig precis bakom din lagkamrat och trycker på Q för att skjuta iväg hen i ett långt språng framåt.",
+        "Blir du knuffad? Tryck på Q i tid för att kontra, så faller din rival i stället.",
+        "Lådor längre bak i fältet innehåller fler föremål att kasta, så att halka efter är inte slutet.",
+      ],
+      faq: [
+        ["Hur många kan spela Rooftop Scramble tillsammans?", "Upp till 8 i ett parti, online. Tomma platser styrs av Hops, så ni kan starta med bara två personer."],
+        ["Vad är Duos?", "Lag om två: du och din lagkamrat går igenom varandra, era knuffar träffar aldrig varandra och ni kan skjuta iväg varandra framåt. Det sista laget som fortfarande springer vinner."],
+        ["Kan jag spela Rooftop Scramble på mobilen?", "Ja. Spelet är gjort för att svepa: åt vänster och höger för att byta fil och svänga, uppåt för att hoppa och nedåt för att glida, med knappar för knuffar och power-ups. Det går också att spela med tangentbord på datorn."],
+        ["Är Rooftop Scramble gratis?", "Ja. Spela gratis i webbläsaren, utan nedladdning och utan konto. Mynten du tjänar på dina race kan du köpa munkjackor, skor och spår för i Looks."],
+      ],
+    },
+    drift: {
+      intro:
+        "Spela Drift Racing, ett gratis driftspel online: åtta bilar, två varv och fyra 3D-banor, sedda bakifrån bilen. Kör Midnight Circuit, en neonstad på natten, Sakura City med soliga gator, Dune Canyon, en öken i solnedgången, eller Frost Pass, en alpväg med is. Välj en GT-coupé, en halvkombi eller en muskelbil i Garaget, driftar genom kurvorna för att samla driftpoäng och fylla din Nitro, boosta på raksträckorna och håll dig borta från väggarna och de andra bilarna, för varje smäll kostar dig fart och kombo. Tävla mot Hops och sex rivaler på Lätt, Medel eller Svår, eller mot upp till sju andra online, på mobilen eller datorn.",
+      howTo: [
+        "På mobilen är gasen automatisk: styr med pilknapparna. På dator använder du ↑ för gas, ↓ för broms och ← → för att styra.",
+        "Håll in Drift (mellanslag på dator) när du svänger in i en kurva och fortsätt styra in i den: bakändan släpper och bilen glider genom kurvan. Släpp och räta upp för att få grepp igen.",
+        "Drift ger poäng: större vinkel och högre fart ger mer, och multiplikatorn stiger ju längre du håller sladden. Poängen sparas när driften tar slut.",
+        "Drift fyller också din Nitro. Tryck på Boost (Shift) på en raksträcka för ett rejält fartskjuts.",
+        "Väggar och andra bilar får följder: en smäll kostar fart, en hård smäll gör att du snurrar runt och nollställer kombon du byggde upp, och en knuff bakifrån kan snurra en rival. Vattenpölarna i två kurvor ger sämre grepp, och marken vid sidan av vägen är långsam och hal. Kör först i mål efter två varv för att vinna.",
+      ],
+      tips: [
+        "Sväng in lite tidigt, tryck på Drift och styr sedan in i sladden. För stor vinkel tar bort fart; stadiga 30 till 40 grader är snabbast.",
+        "Spara Nitron till den långa startraksträckan och till utgångarna ur hårnålskurvan, där boosten räcker längst.",
+        "Om du kör om, gör det på innersidan av en kurva. En knuff mot en rivals bakhörn snurrar honom, men en hård smäll nollställer även din egen kombo.",
+        "Ny på spelet? Tryck på Lär mig: Hops ropar ut kurvorna och säger när du ska driftas och när du ska boosta. Race med coachning är övning och hamnar därför inte på topplistan.",
+      ],
+      faq: [
+        ["Hur driftar man i Drift Racing?", "Håll in Drift (mellanslag på dator) när du svänger in i en kurva och fortsätt styra in i svängen. Bilens bakända glider ut; behåll gasen och styr för att hålla vinkeln, släpp sedan Drift och räta upp för att få grepp igen."],
+        ["Vad gör Nitro?", "Nitro ger dig ett fartskjuts. Den fylls medan du driftar, så ju mer du sladdar, desto mer boost får du. Tryck på Boost (Shift) på en raksträcka; den tar slut efter några sekunder."],
+        ["Vad händer om jag kraschar?", "Om du kör in i en vägg förlorar du fart i förhållande till hur hårt du träffar, och en hård eller vinklad smäll får bilen att snurra, spiller lite Nitro och nollställer driftkombon du byggde upp. Bilarna kan också knuffa varandra: en knuff bakifrån skjuter på bilen framför, och en träff i bakhörnet kan få den att snurra."],
+        ["Är Drift Racing gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+        ["Vilka banor och bilar finns det?", "Fyra banor: Midnight Circuit, en neonstad på natten med pölar i två kurvor; Sakura City, soliga gator i Tokyo-stil; Dune Canyon, en öken i solnedgången där sanden vid vägkanten bromsar dig; och Frost Pass, en alpväg i gryningen med tre isfläckar. I Garaget väljer du en GT-coupé, en halvkombi eller en muskelbil, alla med egen toppfart, acceleration och väghållning, i åtta färger."],
+        ["Kan jag spela det här driftspelet med vänner online?", "Ja. Välj Online och sedan Spela mot en vän och skicka länken, eller Snabbmatch för att köra mot den som letar efter någon att spela med. Upp till åtta förare delar banan, var och en i bilen de valt, och Hops bottar fyller alla tomma platser."],
+        ["Går Drift Racing att spela utan att det är blockerat?", "Det körs direkt i webbläsaren på gamelake.com, utan nedladdning, installation eller konto. Du kan också spara det med Ladda ner för att spela offline i spelaren, så det fungerar utan internet (online-race kräver fortfarande uppkoppling)."],
+      ],
+    },
+    tabletennis: {
+      intro:
+        "Spela Bordtennis 3D gratis i webbläsaren på en neonklubb: lasrar, publik som viftar med lysstavar och ett glödande bord, sett i 3D bakom ditt racket. Bollen har riktig höjd: den studsar på bordet, nuddar nätet och går ut, så varje poäng känns som riktig bordtennis. Lägg på överskruv, underskruv och sidoskruv, fyll kraftmätaren och smasha. Klättra i den oändliga turnén mot rivaler med egna stilar, eller möt sköldpaddan Hops på Lätt, Medel eller Svår.",
+      howTo: [
+        "Flytta racketet i sidled och framåt eller bakåt: dra uppåt för att kliva fram, nedåt för att kliva tillbaka (på mobilen drar du var som helst på skärmen, på datorn använder du musen eller piltangenterna). Racketet träffar bollen där det möter den efter studsen, så kliv in och ta den tidigt. Tryck, klicka eller tryck på mellanslag för att serva.",
+        "Slå bollen så att den studsar på andra sidan nätet. Mitten av racketet ger ett säkert retur, medan kanten skickar bollen brett och kan missa bordet.",
+        "Skruven kommer från din sving: skjut racketet framåt mot bollen (dra uppåt, eller håll ↑) för överskruv, som är snabbare, lägre och djupare, och dra bakåt (↓) för underskruv, som är långsammare, högre och kortare. Svep åt höger eller vänster när du slår, så går bollen åt det hållet med sidoskruv och kröker sig under flykten. Även en liten rörelse bakåt ger underskruv.",
+        "Du förlorar poängen om ditt slag går i nätet, går ut eller missar bordet, eller om bollen studsar två gånger på din sida. Svinga hårt mot en hög boll för att smasha den. Dina returer i en duell fyller också kraftmätaren: när den är full trycker du på SMASH (eller S) så blir nästa slag en snabb, djup smash.",
+        "Seten spelas till 11 och du måste vinna med 2. Serven byts var 2:a poäng, och efter varje poäng från 10–10. Välj turnén, eller Lätt, Medel eller Svår mot Hops.",
+      ],
+      tips: [
+        "Använd mitten av racketet när det är pressat. Kanten är för vinnarslag: den skickar bollen brett, men det är också så bollar hamnar utanför bordet.",
+        "Sikta bort från motståndaren. En bred boll drar iväg hen åt ena sidan, och nästa kan gå åt andra hållet.",
+        "Variera skruven. Överskruv kommer snabbt och djupt, underskruv landar kort och långsamt. När du växlar mellan dem bryter du motståndarens rytm.",
+        "Spara smashen till rätt boll. Mätaren fylls för varje retur i en duell, så håll först bollen i spel och smasha när du står bra till. En smash är mycket svår att returnera.",
+        "Lär känna turnéns rivaler: krabban Pinch kröker varje slag, ugglan Hoot får tillbaka allt (ha tålamod och slå brett), grodan Zap smashar höga bollar (håll dina låga) och räven Dash spelar korta stoppbollar.",
+        "Vill du lära dig? Tryck på Lär mig: Hops visar var bollen kommer att studsa och en glödande ring var du ska ha racketet, och förklarar den säkra mitten, kanten och skruv. Coachade matcher är träning, så de hamnar inte på topplistan.",
+      ],
+      faq: [
+        ["Hur spelar man pingis online?", "Flytta racketet så att du möter bollen och slå den så att den studsar på andra sidan. Använd mitten av racketet för en säker retur och kanten för att slå brett, och skjut framåt eller dra bakåt när du slår för att få skruv. Du vinner poängen när motståndaren missar, slår i nätet eller bollen går ut. Först till 11 med två poängs ledning vinner."],
+        ["Är pingis samma sak som bordtennis?", "Ja. Bordtennis är sportens officiella namn och pingis är det vardagliga, och reglerna är desamma. Det här spelet följer dem: bollen måste studsa på andra sidan, två studsar på din sida förlorar poängen, seten spelas till 11 och serven byts var 2:a poäng."],
+        ["Hur lägger man skruv på bollen?", "Skruven kommer från din sving. Skjut racketet framåt mot bollen när du slår (dra uppåt, eller håll ↑) för överskruv: bollen går snabbare, lägre och djupare. Dra bakåt (↓) för underskruv: den går långsammare, med högre båge, och blir kortare. Svep åt höger eller vänster när du slår så går bollen åt det hållet och kröker sig med sidoskruv."],
+        ["Vad är turnén?", "En oändlig stege av rivaler: pingvinen Pip spelar lite av varje, krabban Pinch kröker varje slag, ugglan Hoot får tillbaka allt, grodan Zap smashar höga bollar och längre fram spelar räven Dash korta stoppbollar. Var 5:e match är bossen, DJ Octo, i bäst av 3 set. Rivalerna blir bättre ju högre du kommer, varje vinst ger 1 till 3 stjärnor (3 om rivalen i snitt gör 3 poäng eller färre per set, 2 vid 6 eller färre), och på turnékartan kan du spela om alla matcher du har nått."],
+        ["Kan jag spela bordtennis online med en vän?", "Ja. Välj Online och sedan Spela mot en vän, och skicka länken, eller välj Snabbmatch för att möta nästa person som letar efter en match. Du spelar den nära änden på din skärm och din vän spelar sin, slag för slag i realtid, med samma skruv och smashar. Först till 11, vinn med 2."],
+        ["Är det här pingisspelet gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto. Klubben har sin egen musik, och helskärm gör bordet större."],
+      ],
+    },
+    mancala: {
+      intro:
+        "Spela Kalaha gratis i webbläsaren, på ett snidat träbräde som flyter på sjön. Plocka upp pärlorna från en av dina gropar och så ut dem runt brädet, en i varje grop. Landar den sista i ditt förråd får du spela igen, och landar den i en tom grop på din sida fångar du stenar. Spela mot Hops på Lätt, Medel eller Svår, mot en vän på samma skärm eller online, eller lös Dagens pussel.",
+      howTo: [
+        "Brädet har två rader med sex gropar, med fyra stenar i varje, och ett förråd i varje ände. Dina gropar är nedre raden och ditt förråd är det till höger.",
+        "Tryck på en av dina gropar för att ta upp alla stenar i den. De sås ut en i taget i nästa gropar, åt höger längs din rad, in i ditt förråd och vidare längs översta raden. Motståndarens förråd hoppas över.",
+        "Landar den sista stenen i ditt förråd får du spela igen.",
+        "Landar den sista stenen i en tom grop på din sida och gropen mitt emot har stenar, fångar du alla dem, plus din egen sten, direkt i ditt förråd.",
+        "När en rad är tom tar spelet slut och var och en lägger stenarna som finns kvar på sin sida i sitt förråd. Flest stenar i förrådet vinner.",
+      ],
+      tips: [
+        "Leta efter extra turer först. En grop ger dig en extra tur när antalet stenar är lika med avståndet till ditt förråd: 1 sten i gropen närmast förrådet, 2 i den före, och så vidare.",
+        "Spela gropen närmast ditt förråd tidigt när den är redo. Flyttar du de bortre groparna först kan det hamna en sten extra i den, och då försvinner den extra turen.",
+        "Håll koll på dina tomma gropar. En tom grop med en full grop mitt emot är en fångst som väntar på dig, och samma sak gäller din motståndare.",
+        "Lämna inte en stor hög mitt emot en av motståndarens tomma gropar. Flytta den, eller lägg en sten i deras tomma grop för att blockera fångsten.",
+        "Behåll några stenar på din sida sent i spelet. När en rad töms går de stenar som finns kvar till sin ägare, så en full rad i slutet ger poäng.",
+        "Kört fast? Tryck på Lär mig: Hops lyser upp den bästa gropen och berättar varför, oavsett om det är en extra tur, en fångst eller en grop att skydda. Spel med hjälp räknas som övning.",
+      ],
+      faq: [
+        ["Hur spelar man Kalaha?", "När det är din tur tar du upp alla stenar från en av dina sex gropar och sår ut dem en i taget i nästa gropar, moturs, förbi ditt eget förråd men inte motståndarens. Landar den sista i ditt förråd får du spela igen, och landar den i en tom grop på din sida fångar du stenarna mitt emot. Spelet tar slut när en sida är tom, och flest stenar vinner."],
+        ["Hur vinner man i Kalaha?", "Kedja ihop extra turer genom att spela de gropar som slutar exakt i ditt förråd, skapa fångster med dina tomma gropar och skydda dina stora högar från motståndarens tomma gropar. Lär mig visar det bästa draget och varför."],
+        ["Vad händer när man landar i en tom grop?", "Är det din egen grop och gropen mitt emot har stenar, fångar du de stenarna och din sista sten i ditt förråd. Är gropen mitt emot tom, eller ligger den tomma gropen på motståndarens sida, händer ingenting och din tur är slut."],
+        ["Vilka regler gäller i det här Kalaha?", "De vanliga Kalah-reglerna: 6 gropar per sida, 4 stenar i varje, extra tur när du slutar i ditt förråd, fångst från dina egna tomma gropar, och stenarna som blir kvar går till ägarens förråd i slutet. Besläktade spel som Oware och Congkak har egna regler."],
+        ["Vad är Dagens Kalaha-pussel?", "Varje dag får alla samma slutspelsposition. Du drar först och Hops spelar perfekt, men det finns alltid ett sätt att vinna. Lös det för att hålla din dagliga svit vid liv, och försök så många gånger du vill."],
+        ["Kan jag spela Kalaha online med en vän?", "Ja. Välj Online och sedan Spela mot en vän, och skicka länken. Din vän öppnar den och spelet startar, och bordet kontrollerar varje drag. Snabbmatch hittar en slumpmässig motståndare, och om ingen dyker upp inom 20 sekunder tar Hops platsen."],
+        ["Hur bra är Hops?", "På Lätt väljer Hops ofta en grop slumpmässigt, så det är en bra start för barn. På Medel tänker Hops tre drag framåt och på Svår ungefär elva drag framåt."],
+        ["Är Kalaha gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+      ],
+    },
+    hearts: {
+      intro:
+        "Spela Hjärter gratis i webbläsaren mot sköldpaddan Hops och hans dammkompisar Pip och Shelly. Skicka vidare tre kort, bekänn färg och undvik alla hjärter och spader dam: varje hjärter ger 1 poäng och damen ger 13. Tar du alla 26 skjuter du månen i stället. Spelet slutar när någon når 100 poäng, och lägst poäng vinner. Välj Lätt, Medel eller Svår, prova Dagens giv eller spela Hjärter online med 2 till 4 vänner.",
+      howTo: [
+        "I varje giv får du 13 kort. Innan du spelar trycker du på 3 kort att skicka vidare och sedan på Skicka. Du skickar åt vänster, sedan åt höger, sedan tvärs över bordet, och var fjärde giv skickar ingen.",
+        "Den som har klöver 2 spelar ut den och inleder första sticket. Därefter spelar alla ett kort var, moturs åt vänster.",
+        "Du måste bekänna färg: spela ett kort i samma färg som utspelet om du har något. Har du inget får du spela vilket kort som helst, och då passar du på att bli av med spader dam eller en hjärter.",
+        "Det högsta kortet i den utspelade färgen tar sticket, och vinnaren spelar ut nästa. Du får inte spela ut hjärter förrän en hjärter har spelats i ett tidigare stick.",
+        "Efter 13 stick räknas varje hjärter du tagit som 1 poäng och spader dam som 13. Tar du alla skjuter du månen: du får 0 poäng och alla andra får 26. Vid 100 poäng vinner den som har lägst poäng.",
+      ],
+      tips: [
+        "Skicka vidare spader dam om du inte har fyra eller fler lägre spader att gömma henne bakom. Skicka även spader ess och spader kung: det är de korten som till slut fångar damen.",
+        "Skicka bort en kort färg, till exempel två klöver, så att du blir helt utan den. När den färgen spelas ut kan du kasta damen eller en hög hjärter.",
+        "Spela under: när du inte kan undvika färgen spelar du ditt högsta kort som ändå är lägre än det vinnande kortet. Då förlorar du sticket och blir av med ett farligt kort.",
+        "Ingen får kasta poängkort i första sticket, så där kan du i lugn och ro bli av med din högsta klöver.",
+        "Har du inte damen? Spela ut låga spader. Den som har henne kan tvingas spela henne, och du är trygg under henne.",
+        "Håll koll på hur många poäng varje spelare har tagit i den här given (den lilla siffran vid poängen). Har en spelare alla poäng hittills tar du en hjärter själv för att stoppa hen från att skjuta månen.",
+        "Nybörjare? Tryck på Lär mig: Hops markerar vilka kort du ska skicka eller vilket kort du ska spela och förklarar varför på en rad. Spel med coachning är övning och räknas inte som vinster.",
+      ],
+      faq: [
+        ["Hur spelar man Hjärter?", "Varje spelare får 13 kort, skickar vidare 3 och spelar sedan ett kort per stick och bekänner färg när de kan. Varje hjärter du tar ger 1 poäng och spader dam ger 13. När någon når 100 poäng vinner spelaren med lägst poäng."],
+        ["Vad betyder att skjuta månen i Hjärter?", "Om du tar alla 13 hjärter och spader dam i en och samma giv skjuter du månen: du får 0 poäng för given och alla andra spelare får 26 poäng."],
+        ["Hur mycket är spader dam värd?", "13 poäng, lika mycket som alla hjärter tillsammans. Därför skickar de flesta vidare henne eller kastar henne på ett stick de inte kan vinna."],
+        ["När får man spela ut hjärter?", "Först när hjärter är öppnat, alltså när en hjärter har spelats i ett tidigare stick för att någon inte kunde bekänna färg. Har du bara hjärter på handen får du ändå spela ut en."],
+        ["Vad är Dagens giv?", "Alla får samma giv varje dag, med samma kort att skicka vidare. Par är hur många poäng Hops tar när han spelar på din plats. Tar du lika många eller färre slår du par."],
+        ["Kan jag spela Hjärter online med vänner?", "Ja. Välj Online och sedan Spela mot en vän, välj 2, 3 eller 4 spelare och skicka länken. Hops och hans dammkompisar fyller de tomma platserna, och bordet kontrollerar varje skickat och spelat kort. Med Snabbmatch hittar du en annan spelare."],
+      ],
+    },
+    spades: {
+      intro:
+        "Spela Spader gratis i webbläsaren: ett stickspel där du och sköldpaddan Hops är ett lag mot Pip och Shelly. Du budar hur många stick ni tar, följer färg och trumfar med spader, som slår alla andra färger. Klarar ni lagets bud får ni 10 poäng per stick. Se upp för för många extrastick (bags), eller bud Nil och ta inga stick alls. Första laget till 500 vinner, eller till 250 i ett kort spel. Välj Lätt, Medel eller Svår, prova Dagens giv eller spela Spader online med vänner.",
+      howTo: [
+        "Alla får 13 kort. Du sitter längst ned och Hops, din partner, sitter mitt emot dig. Pip och Shelly är det andra laget.",
+        "Buda hur många stick du tror att du tar, från 1 till 13, eller Nil om du tror att du inte tar något. Ditt bud och Hops bud läggs ihop till lagets kontrakt.",
+        "Spelaren till vänster om givaren spelar ut. Följ den utspelade färgen om du kan. Kan du inte, spelar du valfritt kort, till exempel en spader för att trumfa.",
+        "Högsta spader tar sticket. Har ingen spelat spader tar högsta kortet i den utspelade färgen sticket. Du får inte spela ut spader förrän någon har lagt en spader på en annan färg.",
+        "Klarar ni kontraktet får ni 10 poäng per budat stick, plus 1 poäng för varje extrastick (bag). Klarar ni det inte förlorar ni 10 poäng per budat stick. Var tionde bag kostar 100 poäng.",
+        "Ett Nil ger 100 poäng om spelaren inte tar något stick, och kostar 100 om spelaren tar ett. Blind Nil, som buds innan du tittar på korten, ger 200 och är bara tillåtet när ditt lag ligger back med 100 poäng eller mer.",
+      ],
+      tips: [
+        "Räkna säkra stick: ess, skyddade kungar (med minst ett kort till i färgen) och höga spader. Lägg till ungefär ett stick för en lång spaderfärg, och buda hellre lite lågt än högt.",
+        "Lyssna på Hops bud. Budar han högt behöver ni färre stick av dig. Budar han Nil ska du ta de stick han kan råka få.",
+        "Kort i en färg? När färgen är slut kan du trumfa med en liten spader. Ett eller två kort i en färg ger ett stick om du har spader att avvara.",
+        "Samla inte på extrastick du inte behöver. När kontraktet är säkert spelar du lågt och låter det andra laget ta stick.",
+        "Sätt det andra laget: när de behöver varje stick sparar du dina höga kort och trumfar deras vinnare.",
+        "Ska du buda Nil? Det funkar bäst utan ess och kungar, med få spader och låga kort i alla färger. Släng dina högsta kort så fort du inte kan följa färg.",
+        "Ska du lära dig? Tryck på Lär mig: Hops föreslår ett bud eller markerar kortet du ska spela och förklarar varför på en rad. Spel med hjälp är övning och räknas inte som vinster.",
+      ],
+      faq: [
+        ["Hur spelar man Spader?", "Fyra spelare i två lag om två budar hur många stick de tar. Sedan spelar ni 13 stick och följer färg när ni kan. Spader är alltid trumf. Klarar ert lag sitt bud får ni 10 poäng per stick. Första laget till 500 poäng vinner."],
+        ["Hur fungerar poängräkningen i Spader?", "Ett lag som klarar sitt bud får 10 poäng per budat stick plus 1 poäng per extrastick. Ett lag som inte klarar det förlorar 10 poäng per budat stick. Nil ger +100 eller −100, Blind Nil +200 eller −200."],
+        ["Vad är bags i Spader?", "Bags är de stick ett lag tar utöver sitt bud. Varje bag ger 1 poäng, men var tionde bag kostar 100 poäng, så det lönar sig sällan att samla dem med flit."],
+        ["När får man spela ut spader?", "Först när spader är bruten, alltså när någon har lagt en spader på en annan färg för att hen inte kunde följa. Har du bara spader på handen får du ändå spela ut en."],
+        ["Vad är Dagens giv?", "Alla får samma giv i Spader varje dag och spelar en hand tillsammans med Hops. Par är poängen som Hops lag gör när han spelar din plats. Klara den eller slå den."],
+        ["Kan jag spela Spader online med vänner?", "Ja. Välj Spela online, sedan Spela mot en vän, och skicka länken. Är ni två spelar ni mot varandra med Hops dammkompisar som partners. Är ni fyra är det två mot två. Tomma platser fylls av Hops och hans kompisar. Med Snabbmatch hittar du en annan spelare."],
+      ],
+    },
+    pyramid: {
+      intro:
+        "Spela Pyramidpatiens gratis i webbläsaren: 28 kort ligger uppvända i en pyramid med sju rader, och du rensar bort dem genom att ta bort par av fria kort som tillsammans blir 13. Kung är 13 på egen hand. Varje giv här har kontrollerats av en lösare och går att vinna. Välj Lätt, Medel eller Svår (hur många gånger du får gå igenom leken) eller spela dagens giv.",
+      howTo: [
+        "Ta bort två fria kort som tillsammans blir 13. Ess räknas som 1, knekt som 11 och dam som 12, så paren är ess+dam, 2+knekt, 3+10, 4+9, 5+8 och 6+7. En kung är 13 ensam: tryck på den så försvinner den.",
+        "Ett pyramidkort är fritt när inget kort ligger ovanpå det. Täckta kort är nedtonade, så du ser direkt vad som går att spela.",
+        "Tryck på ett kort och sedan på dess partner, eller dra ett kort till det andra. På Lätt lyser partnerkorten upp när du har valt ett kort.",
+        "Tryck på leken för att vända ett kort till högen bredvid. Översta kortet i högen går också att spela: para ihop det med ett pyramidkort, eller ta bort det direkt om det är en kung.",
+        "När leken är slut trycker du på den tomma leken för att vända på högen och gå igenom den igen: hur många gånger du vill på Lätt, två gånger på Medel och i dagens giv, en gång på Svår. Märket på leken visar hur många vändningar som är kvar.",
+        "Rensa alla 28 pyramidkort för att vinna. Kort som blir kvar i leken spelar ingen roll.",
+      ],
+      tips: [
+        "Para ihop kort inne i pyramiden först. Kort i högen kommer tillbaka nästa gång du går igenom leken, men pyramidkorten försvinner bara när du paret ihop dem.",
+        "Jobba dig uppåt från de nedre raderna: varje lågt kort täcker två kort ovanför, så när du rensar längst ner frigörs flest kort.",
+        "Titta på vad ett par frigör innan du tar det. Om två par går att ta, välj det som frigör fler kort eller de kort du behöver.",
+        "Se upp när två kort som hör ihop blockerar varandra, som en fyra som ligger ovanpå sin enda nia. Då behöver du de andra fyrorna och niorna till dem, så slösa inte bort dem på annat.",
+        "På Medel och Svår: använd ett kort från högen när det passar, för när du har slut på vändningar kommer det inte tillbaka.",
+        "Kört fast? Tryck på Lär mig: Hops ber lösaren om ett drag som gör att given går att vinna, markerar det och förklarar varför på en rad. Om ingen vinnande väg finns kvar säger han att du ska ångra några drag.",
+      ],
+      faq: [
+        ["Hur spelar man pyramidpatiens?", "Ta bort par av fria kort som tillsammans blir 13 (ess 1, knekt 11, dam 12). Kungar tas bort ensamma. Vänd kort från leken när du behöver nya partner, och rensa alla 28 pyramidkort för att vinna."],
+        ["Vilka kort blir 13 i pyramidpatiens?", "Ess och dam, 2 och knekt, 3 och 10, 4 och 9, 5 och 8, 6 och 7. En kung är värd 13 på egen hand."],
+        ["Går alla pyramidpatienser att vinna?", "Nej, många slumpade givar går inte att klara. Varje giv på GameLake har kontrollerats av en lösare enligt reglerna för sin nivå, så alla går att vinna."],
+        ["Hur många gånger får jag gå igenom leken?", "Hur många gånger du vill på Lätt, två gånger på Medel och i dagens giv, och en gång på Svår."],
+        ["Vad är dagens Pyramidpatiens?", "Alla får samma giv varje dag, spelad med reglerna för Medel. Klara den för att behålla din dagliga svit och jämför din tid med vännernas."],
+        ["Är pyramidpatiens gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan registrering."],
+      ],
+    },
+    belote: {
+      intro:
+        "Spela Belote gratis i webbläsaren, det klassiska franska kortspelet, med Hops som din partner mot Pip och Shelly. Ta det uppvända kortets färg som trumf eller passa, bekänn färg, trumfa när du måste och säg belote och rebelote med kung och dam i trumf. Laget som tar spelet måste få fler poäng än försvararna, annars går det dedans. Först till 1000 vinner (eller 500 eller 1500). Välj Lätt, Medel eller Svår, slå på annonces om du vill, eller spela Belote online med vänner.",
+      howTo: [
+        "32 kort, från 7 till ess. Du och Hops (mitt emot varandra) spelar mot Pip och Shelly. Alla får 5 kort och ett vänds upp.",
+        "Ta det uppvända kortets färg som trumf, eller passa. Om alla passar får du i en andra runda välja en annan färg.",
+        "Den som tar får det uppvända kortet och 2 till, de andra får 3 till. Spelet går åt höger.",
+        "Bekänn färg. Kan du inte det, trumfa, utom när Hops redan tar sticket. Övertrumfa en motspelare om du kan, och vid trumfutspel spelar du högre.",
+        "Trumf: knekt 20, nia 14, ess 11, tia 10, kung 4, dam 3. Andra färger: ess 11, tia 10, kung 4, dam 3, knekt 2. Sista sticket +10: totalt 162.",
+        "Kung + dam i trumf: belote, +20. Laget som tog måste slå försvararna, annars går det dedans (162 till de andra). Alla 8 stick: capot, 252.",
+      ],
+      tips: [
+        "Ta med trumfknekt och minst två trumfkort till, helst nian eller esset. Utan knekten behöver du en riktigt stark hand.",
+        "När ditt lag tog spelet: spela trumf tidigt för att locka ut motståndarnas trumf, och ta sedan hem dina ess.",
+        "När Hops säkert tar ett stick, ge honom poäng: lägg en tia eller ett ess som du kan avvara (att ladda sticket).",
+        "Spela inte ut en tia så länge färgens ess fortfarande är ute: då skänker du 21 poäng till det andra laget.",
+        "Håll koll på trumfen: det finns 8 totalt. När knekten och nian är spelade är ditt trumfess högst.",
+        "Ny på spelet? Tryck på Lär mig: Hops föreslår om du ska ta eller passa, eller markerar kortet du ska spela, och förklarar varför på en rad. Spel med coachning är övning, så de räknas inte som vinster.",
+      ],
+      faq: [
+        ["Hur spelar man Belote?", "Belote spelas av fyra spelare i två lag med 32 kort. Efter en budgivning där ni väljer trumf spelar ni 8 stick och bekänner färg, eller trumfar när ni inte kan. Kortpoängen blir 162 per giv, och laget som valde trumf måste få fler poäng än det andra laget. Första laget till 1000 poäng vinner."],
+        ["Vad är korten värda i Belote?", "I trumf: knekt 20, nia 14, ess 11, tia 10, kung 4, dam 3, åtta och sjua ger noll. I andra färger: ess 11, tia 10, kung 4, dam 3, knekt 2, nia, åtta och sjua ger noll. Sista sticket ger 10 poäng extra."],
+        ["Vad betyder belote-rebelote?", "Har du kung och dam i trumf får du 20 poäng. Du säger belote när du spelar det första av de två korten och rebelote när du spelar det andra."],
+        ["Vad betyder dedans i Belote?", "Om laget som valde trumf inte får fler poäng än försvararna går det dedans: försvararna får alla 162 poäng (plus eventuella annonces). Vid lika är det litige: försvararna får sina poäng, och det tagande lagets poäng går till laget som vinner nästa giv."],
+        ["Vad är capot?", "Att ta alla 8 stick. Laget som gör capot får 252 poäng i stället för 162."],
+        ["Ingår annonces?", "Den här versionen av Belote spelas som standard utan annonces, som de flesta onlinerum. Slå på dem innan spelet för att få poäng för tierce (20), cinquante (50), cent (100) och fyra lika (100 till 200 för fyra knektar)."],
+        ["Kan jag spela Belote online med vänner?", "Ja. Välj Online och sedan Spela mot en vän, och skicka länken. Är ni fyra spelar ni två mot två. Är ni två eller tre fyller Hops och hans kompisar de tomma platserna. Onlinespel går till 500 poäng. Med Snabbmatch hittar du andra spelare."],
+      ],
+    },
+    chinesecheckers: {
+      intro:
+        "Spela Kinaschack gratis online mot sköldpaddan Hops och hans vänner från dammen, eller skicka runt telefonen med 2, 3, 4 eller 6 spelare. Hoppa med dina tio kulor över den sexuddiga stjärnan och var först med att fylla triangeln på andra sidan. Du kan också spela Kinaschack online med vänner: skicka en länk så ansluter de från vilken mobil eller dator som helst.",
+      howTo: [
+        "Välj Lätt, Medel eller Svår för att spela mot Hops (och hans vänner från dammen vid ett större bord), eller Vänner för att spela på en enhet. Välj 2, 3, 4 eller 6 spelare och tryck på Start.",
+        "På din tur flyttar du en kula: tryck på den (eller dra den) och tryck sedan på ett lysande hål. En liten prick är ett steg, en ring är ett hopp.",
+        "Ett steg flyttar en kula till ett tomt hål precis bredvid. Ett hopp tar sig över en kula, oavsett färg, till det tomma hålet rakt bakom den.",
+        "Efter ett hopp får du fortsätta hoppa från platsen där du landar, så många gånger du kan och åt vilket håll du vill. Kulor du hoppar över ligger kvar på brädet: inget tas.",
+        "Den som först fyller triangeln mitt emot sin startpunkt vinner. Om motståndarens kulor fortfarande ligger i ditt mål vinner du så fort alla hål där är fyllda och minst en kula är din.",
+      ],
+      tips: [
+        "Bygg stegar: kulor med ett hål emellan på en linje låter dig kedja långa hopp över stjärnan.",
+        "Lämna ingen eftersläntrare. En kula som fastnar långt bak kostar många långsamma steg på slutet.",
+        "Motståndarens kulor är bra språngbrädor också: du kan hoppa över vilken färg som helst.",
+        "Fyll den bortre spetsen av ditt mål först, så att kulorna som kommer efter fortfarande får plats.",
+        "Ta ut dina kulor ur startpunkten tidigt: enligt den moderna regeln kan kulor som blir kvar hemma hjälpa en motståndare i mål.",
+        "Kört fast? Tryck på Lär mig så visar Hops ett bra drag och förklarar varför, till exempel hur många rader en hoppkedja tar dig framåt.",
+        "För att spela mot vänner online öppnar du fliken Online, väljer Spela mot en vän och väljer 2, 3, 4 eller 6 spelare, och skickar sedan länken. När en vän har gått med kan du trycka på Starta nu, och Hops vänner från dammen fyller de tomma platserna. Varje tur har en klocka på 30 sekunder.",
+      ],
+      faq: [
+        ["Hur spelar man Kinaschack?", "Varje spelare har 10 kulor i en spets av stjärnan. Ni turas om att flytta en kula: ett steg till ett grannhål, eller hopp över enstaka kulor till de tomma hålen bakom dem, så många i rad du kan. Den som först fyller den motsatta spetsen vinner."],
+        ["Får man hoppa över sina egna kulor?", "Ja. Du kan hoppa över vilken enskild kula som helst, din egen eller en motståndares, så länge hålet precis bakom är tomt. Inget tas."],
+        ["Kan man ta ett steg och sedan hoppa under samma tur?", "Nej. En tur är antingen ett enda steg eller ett eller flera hopp i rad. När du har tagit ett steg är din tur slut."],
+        ["Vad händer om en motståndare lämnar kulor i min målpunkt?", "GameLake använder den vanliga moderna regeln mot blockering: du vinner så fort alla hål i din målpunkt är fyllda och minst en av kulorna är din. Att parkera kulor i någons mål kan inte stoppa den spelaren."],
+        ["Kan en kula lämna målpunkten igen?", "Nej. När en kula har nått din målpunkt kan den fortfarande röra sig inuti den, men den kan inte lämna den."],
+        ["Hur många kan spela?", "Två, tre, fyra eller sex. Två spelare startar mitt emot varandra, tre använder varannan spets, fyra använder två motsatta par och sex fyller hela stjärnan. Hops och hans vänner från dammen, Pip, Shelly, Finn och Lily, tar de platser du inte fyller."],
+        ["Kommer Kinaschack från Kina?", "Nej. Det uppfanns i Tyskland 1892 under namnet Stern-Halma, en stjärnformad version av det äldre spelet Halma. Amerikanska säljare gav det namnet Chinese Checkers i slutet av 1920-talet."],
+        ["Hur smart är Hops?", "Lätt ser bara korta hopp och nöjer sig ofta med ett litet steg. Medel planerar ett drag framåt för att bygga stegar, och Svår väger dessutom in ditt bästa svar i ett spel med två spelare."],
+        ["Kan jag spela Kinaschack online med vänner?", "Ja. Välj Online, sedan Spela mot en vän, välj antal spelare och skicka länken. Upp till sex personer får plats vid samma bord, och Hops vänner fyller tomma platser. Med Snabbmatch hittar du i stället en slumpmässig motståndare. Inget konto behövs."],
+        ["Är Kinaschack gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto. Ditt spel sparas om du lämnar det mitt i."],
+      ],
+    },
+    batak: {
+      intro:
+        "Spela Batak gratis online i webbläsaren, det älskade turkiska stickspelet, mot sköldpaddan Hops och hans kompisar från dammen, Shelly och Pip. Vinn budgivningen, välj trumf och ta minst lika många stick som du bjöd, annars går du bet och förlorar budet. Spela Auktionsbatak (İhaleli Batak, var och en för sig) eller Partnerbatak (Eşli Batak) med Hops, välj Lätt, Medel eller Svår, prova dagens giv eller spela Batak online med upp till tre vänner. Kan du Spader eller Whist känner du dig hemma direkt.",
+      howTo: [
+        "Alla får 13 kort. Spelet går åt höger (moturs), som i Turkiet, och spelaren till höger om utdelaren börjar bjuda.",
+        "Budgivningen: bjud hur många stick du tar, högre än förra budet, eller passa. Buden börjar på 4 (7 i Partnerbatak) och går upp till 13. Passar du är du ute. Om alla andra passar måste utdelaren ta budet på 4.",
+        "Den som bjuder högst väljer trumffärg och spelar ut första sticket. Trumf får inte spelas ut förrän någon har lagt en trumf, om du inte bara har trumf på handen.",
+        "Följ den färg som spelades ut och lägg ett högre kort än det högsta i färgen på bordet om du kan. Saknar du färgen måste du trumfa, och trumfa över om du kan. Kan du inget av det lägger du valfritt kort.",
+        "Den högsta trumfen tar sticket, annars det högsta kortet i utspelad färg. Varje stick ger 1 poäng. Budgivaren som tar minst lika många stick som budet får poäng för alla sina stick. Den som kommer till korta går bet och förlorar budet. Alla andra får poäng för sina stick.",
+        "Ett spel är 3, 5 eller 10 givar (börja med 5). Högst totalsumma vinner. Vid delad ledning spelas en giv till.",
+      ],
+      tips: [
+        "Räkna stick med din bästa färg som trumf: ess, kungar med ett ess bredvid, de högsta trumfkorten och ett stick till för varje trumf utöver fem. Bjud bara på det du kan räkna hem.",
+        "Att vinna budet är värt mycket: du väljer trumf och spelar ut. Men ett misslyckat bud kostar hela budet, så med en mellanmjölkshand låter du någon annan ta det och plockar dina stick.",
+        "Som budgivare bör du dra ut trumfen tidigt: när trumfen är bruten spelar du ut dina högsta trumfkort tills de andra är slut. Då är dina ess och din långa färg säkra.",
+        "Använd regeln om att lägga högre: spela ut ett litet kort så måste alla efter dig som har färgen lägga högre, och deras kungar och damer faller tidigt.",
+        "Håll koll på vem som inte kan lägga högre. Den som följer med ett litet kort har visat att den inte har något större i den färgen.",
+        "Kort i en sidofärg? När den är slut måste du trumfa, och då blir små trumfkort till stick.",
+        "Håller du på att lära dig? Tryck på Lär mig: Hops föreslår bud, trumffärg eller kort att spela och förklarar varför på en rad. Spel med coachning räknas som övning, så de ger inga vinster.",
+      ],
+      faq: [
+        ["Hur spelar man Batak?", "Fyra spelare får 13 kort var och bjuder på hur många stick de tar. Den som bjuder högst väljer trumf och spelar ut. Du måste följa färg och slå kortet på bordet om du kan, och trumfa när du saknar färgen. Budgivaren får poäng för sina stick om budet går hem och förlorar budet om inte. De andra får poäng för sina stick."],
+        ["Vad är İhaleli Batak?", "İhaleli Batak är Batak med budgivning och det vanligaste sättet att spela i Turkiet: spelarna bjuder om rätten att välja trumf, och var och en spelar för sig själv. På GameLake börjar buden på 4, som är vanligaste miniminivån online."],
+        ["Vad betyder batmak i Batak?", "En budgivare som tar färre stick än budet ”batar”, alltså går bet. Budet dras av från poängen, så ett misslyckat bud på 6 kostar 6 poäng."],
+        ["Måste man lägga ett högre kort i Batak?", "Ja. Har du färgen som spelades ut måste du lägga högre än det högsta kortet i den färgen på bordet om du kan. Saknar du färgen måste du trumfa, och lägga en högre trumf än den som redan ligger i sticket om du kan."],
+        ["När får man spela ut trumf?", "Först när en trumf har lagts i ett tidigare stick (trumfen är bruten), eller när du bara har trumf på handen."],
+        ["Vad är Eşli Batak?", "Partnerbatak: du och Hops, som sitter mitt emot varandra, mot Shelly och Pip. Era stick räknas ihop, även för budet, och buden börjar på 7."],
+        ["Kan jag spela Batak online med vänner?", "Ja. Välj Online och sedan Spela mot en vän, välj 2, 3 eller 4 spelare och skicka länken. Hops kompisar från dammen fyller tomma platser, och bordet kontrollerar varje bud och kort. Med Snabbmatch hittar du en annan spelare."],
+        ["Vad är dagens giv?", "Alla får samma giv varje dag, en giv Auktionsbatak. Par är vad Hops får när han spelar på din plats. Får du minst lika mycket har du slagit det."],
+      ],
+    },
+    farkle: {
+      intro:
+        "Spela Farkle gratis online i webbläsaren, det klassiska tärningsspelet där du tar risker och som också kallas Zilch eller 10 000. Kasta sex tärningar, lägg undan de som ger poäng och avgör: kasta igen för mer poäng, eller spara dem innan en Farkle raderar hela rundan. Tävla mot sköldpaddan Hops och hans vänner i dammen till 10 000, skicka telefonen runt för 2 till 4 spelare, eller spela Farkle online med vänner.",
+      howTo: [
+        "Välj Lätt, Medel eller Svår för att spela mot 1 till 3 bottar, eller Vänner för att skicka runt en enhet mellan 2 till 4 spelare. Välj antal spelare och tryck på Starta.",
+        "Tryck på Kasta för att kasta sex tärningar och tryck sedan på de tärningar som ger poäng för att lägga undan dem: varje etta är 100, varje femma är 50 och tre lika är siffran × 100 (tre ettor är 1 000). Tryck på en tärning i en trippel så plockas alla tre.",
+        "Större kombinationer ger mer: fyra, fem eller sex lika är 1 000, 2 000 eller 3 000 poäng. En stege 1–6, tre par eller fyra lika plus ett par ger 1 500, och två uppsättningar om tre lika ger 2 500. Tryck på ? bredvid rundans summa för hela listan.",
+        "Tryck sedan på Kasta för att slå de tärningar du har kvar, eller på Spara för att lägga rundans poäng till din ställning. Ett kast utan poängtärningar är en Farkle och du förlorar hela rundan. Om alla sex tärningar ger poäng har du heta tärningar: kasta alla sex igen.",
+        "Den första som når 10 000 sätter målet och alla andra får en sista runda för att slå det. Högst poäng vinner. I Dagligen får alla samma tärningar: samla så många poäng du kan på 5 rundor och slå Hops.",
+      ],
+      tips: [
+        "Med 6 eller 5 tärningar ska du fortsätta kasta: risken för Farkle är bara cirka 2 % respektive 8 %. Med 2 tärningar är den 44 % och med 1 tärning 67 %, så spara poängen om inte rundan fortfarande är liten.",
+        "Du måste inte behålla alla poängtärningar. Har du en etta och en femma får du fem tärningar att kasta i stället för fyra om du bara behåller ettan, vilket är säkrare och ger fler poäng i snitt.",
+        "Ligger du back mot slutet? Ta större risker. Ligger du långt före? Spara mindre rundor och låt de andra jaga dig.",
+        "I slutrundan måste du slå ledaren, så fortsätt kasta tills du är förbi: att spara för tidigt är samma sak som att förlora.",
+        "Slå på Lär mig så berättar Hops vilka tärningar du ska behålla och om du ska kasta eller spara, med risken för Farkle.",
+        "Gillar du husregeln att din första sparning måste vara minst 500? Slå på 500 för att komma igång innan du trycker på Starta.",
+        "Vill du spela mot vänner online? Öppna Spela online, välj Spela mot en vän, välj 2, 3 eller 4 spelare och skicka länken. Hops kan fylla tomma platser. Bordet kastar tärningarna åt alla, så ingen kan fuska, och varje drag har en klocka på 30 sekunder.",
+      ],
+      faq: [
+        ["Hur spelar man Farkle?", "Kasta sex tärningar och lägg undan minst en poängtärning. Sedan kastar du antingen resten för att bygga upp rundan eller sparar poängen. Om ett kast inte ger några poäng är det en Farkle och rundans poäng försvinner. Den första som når 10 000 startar en sista runda, och högst poäng vinner."],
+        ["Vilka kombinationer ger poäng i Farkle?", "Varje etta är 100 och varje femma är 50. Tre lika är siffran × 100, utom tre ettor som är 1 000. Fyra, fem och sex lika ger 1 000, 2 000 och 3 000. En stege 1–6, tre par eller fyra lika plus ett par ger 1 500, och två uppsättningar om tre lika ger 2 500. Poängtärningarna måste komma från samma kast."],
+        ["Vad är en Farkle?", "Ett kast där ingen tärning ger poäng: ingen etta, ingen femma, inga tre lika och ingen kombination med sex tärningar. Din runda tar slut direkt och alla poäng du lagt undan under rundan går förlorade."],
+        ["Vad är heta tärningar?", "När alla sex tärningar har lagts undan som poängtärningar under en runda plockar du upp dem och kastar sex igen, med de poäng du hittills samlat kvar. Du kan fortsätta så länge du inte får en Farkle."],
+        ["Hur stor är risken för Farkle?", "Det beror på hur många tärningar du kastar: cirka 2,3 % med 6 tärningar, 7,7 % med 5, 15,7 % med 4, 27,8 % med 3, 44,4 % med 2 och 66,7 % med 1."],
+        ["Är Farkle samma sak som Zilch eller 10 000?", "Ja, det är namn på samma familj av tärningsspel, och poängräkningen skiljer sig lite från bord till bord. GameLake använder den vanligaste moderna poängräkningen, med först till 10 000 och en sista runda."],
+        ["Hur smart är Hops?", "På Lätt spelar Hops på känsla och sparar vid ungefärliga gränser. På Medel behåller Hops alla poängtärningar och sparar när snittpoängen tillsäger det. På Svår spelar Hops för att vinna: ibland behåller Hops färre tärningar för att kunna kasta fler, och när Hops sparar beror på tärningarna som är kvar och allas ställning."],
+        ["Kan jag spela Farkle online med vänner?", "Ja. Välj Spela online, sedan Spela mot en vän, välj 2 till 4 spelare och skicka länken. Dina vänner trycker på den och går med från vilken telefon eller dator som helst, utan app och utan konto. Med Snabbmatch hittar du i stället en motståndare."],
+        ["Är Farkle gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto. Ditt spel sparas om du lämnar det mitt i."],
+      ],
+    },
+    shutthebox: {
+      intro:
+        "Spela Shut the Box gratis online i webbläsaren: slå två tärningar och fäll ner brickor som tillsammans blir summan du slog, tills inget längre passar. Brickorna som står kvar är dina poäng, så lägre är bättre, och fäller du alla brickor vinner du direkt. Spela en solorunda, utmana Hops och kompisar, skicka telefonen runt, spela online eller testa dagens tärningar.",
+      howTo: [
+        "Slå tärningarna. Så länge någon av brickorna 7 och uppåt står kvar slår du två tärningar. När alla är nere kan du välja en eller två tärningar.",
+        "Tryck på öppna brickor som blir exakt det du slog, med så många brickor du vill (en 9:a kan vara 9, 8+1, 5+4 eller 6+2+1).",
+        "Slå igen och fortsätt fälla. När inga öppna brickor passar ditt slag är rundan slut.",
+        "Dina poäng är summan av brickorna som fortfarande står kvar. Alla spelar en runda och lägst poäng vinner.",
+        "Fäller du varje bricka har du stängt lådan: 0 poäng och en direkt vinst. Den långa lådan har brickor från 1 till 12 för ett svårare spel.",
+      ],
+      tips: [
+        "Fäll de höga brickorna först. En 9:a eller en 8:a går bara att fälla med ett högt slag, medan låga brickor kan kombineras på många sätt.",
+        "När ett slag ger dig flera val: låt de öppna brickorna vara utspridda, så passar fler av nästa slag.",
+        "När 7, 8 och 9 är nere kan du slå en tärning så fort alla öppna brickor är 6 eller lägre. Små summor passar mycket oftare.",
+        "Räkna det som är kvar: en runda som slutar på 4 slår en som slutar på 12, så även när du inte klarar att stänga lådan räknas varje bricka.",
+        "Kört fast? Tryck på Lär mig: Hops visar de bästa brickorna för ditt slag och berättar hur ofta nästa slag fortfarande passar.",
+      ],
+      faq: [
+        ["Hur spelar man Shut the Box?", "Slå två tärningar och fäll öppna brickor som blir summan, antingen en bricka eller flera. Fortsätt slå tills inget passar. Brickorna som står kvar är dina poäng, och lägst poäng vinner."],
+        ["När får man slå en tärning?", "På GameLake får du slå en tärning när 7, 8 och 9 är nere (och brickorna ovanför dem i den långa lådan). Innan dess slår du alltid två."],
+        ["Vad betyder det att stänga lådan?", "Det betyder att du fäller alla brickor. Du får 0 poäng och vinner direkt, oavsett vad de andra får."],
+        ["Vilken är den bästa strategin?", "Fäll de högsta brickorna du kan, låt siffrorna vara utspridda och byt till en tärning när bara små brickor är kvar. Lär mig visar bästa draget för varje slag."],
+        ["Kan jag spela Shut the Box med vänner?", "Ja. Skicka telefonen runt med 2 till 4 spelare på en skärm, eller välj Spela online och skicka en länk. Du kan också spela mot Hops och hans kompisar, eller köra en solorunda."],
+      ],
+    },
+    morris: {
+      intro:
+        "Spela Kvarn gratis online i webbläsaren, ett av världens äldsta brädspel. Placera dina nio pjäser, flytta dem längs linjerna och få tre i rad för att bilda en kvarn och ta en av Hops pjäser. Spela mot Hops på Lätt, Medel eller Svår, mot en vän på samma enhet eller mot någon online.",
+      howTo: [
+        "Brädet har 24 punkter på tre kvadrater inuti varandra, förbundna med fyra linjer. Du spelar vit och börjar. Varje sida har 9 pjäser.",
+        "Först turas ni om att placera en pjäs på valfri tom punkt tills alla 18 ligger på brädet.",
+        "Sedan turas ni om att flytta en av era pjäser längs en linje till nästa tomma punkt.",
+        "Tre av dina pjäser på rad längs en linje blir en kvarn: tryck på en av motståndarens pjäser för att ta bort den. Pjäser i en kvarn är skyddade, om inte alla pjäser står i kvarnar.",
+        "När en sida bara har tre pjäser kvar får den flyga till valfri tom punkt (stäng av det med Ingen flygning). Du vinner när motståndaren bara har två pjäser kvar eller inte kan flytta.",
+      ],
+      tips: [
+        "När du placerar: ta punkterna där linjer korsas (mitten på sidorna). De hänger ihop med fyra grannar, hörnen bara med två.",
+        "Ha inte för bråttom med att bilda en kvarn medan du placerar. En pjäs som blockerar Hops två i rad är ofta värd mer.",
+        "Bygg en dubbelkvarn: en pjäs som kan glida fram och tillbaka mellan två kvarnar tar en pjäs varje drag.",
+        "Se till att dina pjäser kan röra sig. Den som inte kan göra något drag förlorar, även med massor av pjäser kvar.",
+        "Kört fast? Tryck på Lär mig: Hops visar ett bra drag och förklarar varför, till exempel att blockera en kvarn eller öppna en till nästa tur.",
+      ],
+      faq: [
+        ["Hur vinner man i Kvarn?", "Lämna motståndaren med bara två pjäser, eller utan något möjligt drag. Varje kvarn du sluter tar en av deras pjäser."],
+        ["Vad är en kvarn?", "Tre pjäser i samma färg på rad längs en linje. När du sluter en kvarn tar du en av motståndarens pjäser, men inte en som står i en kvarn, såvida inte alla gör det."],
+        ["Vad är flygning?", "När en sida bara har tre pjäser kvar får den flytta en pjäs till valfri tom punkt i stället för längs en linje. Slå på Ingen flygning under spelet om du vill spela utan."],
+        ["Kan en match sluta oavgjort?", "Ja. Om en ställning upprepas tre gånger, eller 50 drag i rad går utan att någon bildar en kvarn, blir det oavgjort."],
+        ["Kan jag spela Kvarn med en vän?", "Ja. Välj 2 spelare för att spela på en och samma telefon eller dator, eller Spela online för att skicka en länk till en vän."],
+      ],
+    },
+    truco: {
+      intro:
+        "Spela Truco gratis online i webbläsaren, bluffkortspelet från Argentina och Uruguay. Varje giv får du tre kort från den spanska kortleken: vinn två av tre stick, ropa Envido för poäng på ditt bästa par i samma färg och ropa Truco för att höja vad given är värd. Spela mot Hops på Lätt, Medel eller Svår, eller mot en vän online.",
+      howTo: [
+        "Truco spelas med den spanska kortleken på 40 kort: svärd, klubbor, mynt och bägare, numrerade 1 till 7 och 10 till 12. Ni får tre kort var.",
+        "Korten har en särskild rangordning. Starkast först: ettan i svärd, ettan i klubbor, sjuan i svärd, sjuan i mynt, alla treor, alla tvåor, ettorna i mynt och bägare, alla tolvor, elvor och tior, de andra sjuorna, sexorna, femmorna och fyrorna.",
+        "Ni spelar ett kort var per stick, och det högre kortet tar sticket. Vinn två av de tre sticken för att ta given. Kort med lika styrka ger oavgjort (parda), och då avgör nästa stick.",
+        "I det första sticket, innan du spelar ditt kort, kan du ropa Envido: den som har högst envido får poäng. Din envido är 20 plus dina två bästa kort i samma färg (10, 11 och 12 räknas som 0), eller ditt högsta kort om inga två har samma färg.",
+        "När det är din tur kan du ropa Truco: då är given värd 2. Motståndaren svarar Quiero (anta), No quiero (du får 1 poäng och given är slut) eller höjer till Retruco (3), och du kan höja vidare till Vale cuatro (4). Den som först når målet, 15 eller 30 poäng, vinner.",
+      ],
+      tips: [
+        "Räkna ut din envido så fort korten är delade: 27 eller mer är värt att ropa, 30 eller mer är starkt.",
+        "Envido går först: om någon ropar Truco i det första sticket kan du ändå svara med Envido, och Truco får vänta.",
+        "Börja första sticket med ett mellankort. Att spara ditt bästa kort till andra sticket vinner ofta given.",
+        "Ett No quiero kostar bara vad given var värd före ropet, så tacka nej till en stor höjning när du har svaga kort.",
+        "Kört fast? Tryck på Lär mig: Hops väljer ett kort eller ett rop åt dig och förklarar varför.",
+      ],
+      faq: [
+        ["Vilket är det högsta kortet i Truco?", "Ettan i svärd (ancho de espadas), sedan ettan i klubbor, sjuan i svärd och sjuan i mynt. Efter dem kommer alla treor och alla tvåor."],
+        ["Hur räknas envido?", "Två kort i samma färg är 20 plus deras siffror, där 10, 11 och 12 räknas som noll, så det bästa är 33 (sjuan och sexan i samma färg). Har du inga två kort i samma färg är din envido ditt högsta enskilda kort."],
+        ["Vad händer om ett stick blir oavgjort?", "Blir första sticket oavgjort (parda) avgör andra sticket given. Vinner du första och andra blir oavgjort tar du given. Blir alla stick oavgjorda vinner den som började given."],
+        ["Vad betyder Quiero och No quiero?", "Quiero antar ett rop och spelar vidare. No quiero tackar nej: den som ropade får vad given eller envidon var värd före ropet, och ett nekat Truco avslutar given."],
+        ["Kan jag spela Truco med en vän?", "Ja. Välj Spela online och skicka länken till en vän. Värden väljer om ni spelar till 15 eller 30 poäng."],
+      ],
+    },
+    yatzy: {
+      intro:
+        "Spela Yatzy gratis online i webbläsaren, det klassiska spelet med fem tärningar: slå upp till tre gånger per tur, spara de tärningar du vill ha och fyll protokollets 13 rutor, från Ettor till Yatzy, fem lika för 50 poäng. Slå sköldpaddan Hops på Lätt, Medel eller Svår, skicka telefonen runt för 2 till 4 spelare, spela online med vänner eller prova Dagligen, där alla får samma tärningar.",
+      howTo: [
+        "Välj Lätt, Medel eller Svår för att spela mot 1 till 3 bottar, eller Vänner för att skicka runt en enhet mellan 2 till 4 spelare. Välj antal spelare och protokoll (Klassisk eller Skandinavisk) och tryck på Starta.",
+        "Tryck på Slå för att kasta fem tärningar. Tryck på de tärningar du vill spara (de höjs och det står Behåll) och slå om de andra. Du får slå upp till tre gånger per tur. Prickarna på Slå-knappen visar hur många slag du har kvar.",
+        "Efter varje slag visar de lediga rutorna i ditt protokoll vad tärningarna skulle ge där. Tryck på en ruta för att skriva in poängen. Varje ruta används exakt en gång, så ibland måste du skriva en 0 i en ruta: tryck två gånger för att stryka den.",
+        "Övre delen: Ettor till Sexor ger summan av tärningarna med den siffran. Får du 63 poäng eller mer där (tre av varje) får du 35 poäng i bonus. Nedre delen: Tretal och Fyrtal (alla fem tärningar räknas ihop), Kåk 25, Liten stege (fyra i följd) 30, Stor stege (fem i följd) 40, Yatzy 50 och Chans (valfritt slag, alla tärningar räknas ihop).",
+        "Varje extra Yatzy efter en 50 ger +100 och fungerar som joker. När alla 13 rutor är fyllda vinner den som har högst summa. Flikarna högst upp visar allas poäng. Tryck på en flik för att se spelarens protokoll.",
+      ],
+      tips: [
+        "Sikta på tre av varje siffra i övre delen: det blir precis 63 och ger bonusen. Ett fyrtal i femmor eller sexor där väger upp en svag ruta någon annanstans.",
+        "Jaga inte stegar från ett par: behåll 3-4-5 eller 2-3-4-5, men med ett par och tre udda tärningar är det oftast bättre att behålla paret.",
+        "Använd Chans som skyddsnät för ett högt slag som inte passar någon annanstans, inte tidigt i spelet för en liten summa.",
+        "Går en tur dåligt, stryk en ruta som är värd lite för dig, som Ettor eller sent i spelet Yatzy, hellre än en ruta som i snitt ger bra poäng.",
+        "Stor stege ger 40 och Kåk 25 oavsett vilka siffror det är: skriv in dem så fort du slår dem.",
+        "Slå på Lär mig så säger Hops vilka tärningar du ska spara eller vilken ruta du ska fylla, med en förklaring på en rad. Hops på Svår spelar efter förväntat värde och är en tuff motståndare.",
+        "Gillar du de skandinaviska reglerna bättre? Välj det protokollet innan du trycker på Starta: då tillkommer Ett par och Två par, bara de matchande tärningarna räknas, stegarna är 1-2-3-4-5 (15) och 2-3-4-5-6 (20) och bonusen är 50.",
+      ],
+      faq: [
+        ["Hur spelar man Yatzy?", "I din tur slår du fem tärningar upp till tre gånger och sparar de tärningar du vill mellan slagen. Sedan skriver du in resultatet i en av protokollets 13 rutor. Varje ruta används en gång, så efter 13 turer är protokollet fullt och den som har högst summa vinner."],
+        ["Hur fungerar poängräkningen i Yatzy?", "Ettor till Sexor ger summan av tärningarna med den siffran, med 35 i bonus för 63 poäng eller mer. Tretal och Fyrtal ger alla fem tärningarna, Kåk 25, Liten stege 30, Stor stege 40, Yatzy (fem lika) 50 och Chans alla fem tärningarna."],
+        ["Vad är bonusen i Yatzy?", "Om Ettor till Sexor ger dig 63 poäng eller mer får du 35 extra poäng (50 i skandinavisk Yatzy). 63 är tre av varje siffra, så om du får minst ett tretal i varje ruta i övre delen når du dit."],
+        ["Vad händer om jag slår en andra Yatzy?", "Om din Yatzy-ruta redan har 50 ger varje extra Yatzy +100. Den fungerar också som joker: den måste först fylla sin egen ruta i övre delen om den är tom, annars kan den gå i vilken ruta som helst i nedre delen, där Kåk och stegarna ger full poäng."],
+        ["Är Yatzy samma sak som Yahtzee?", "Det är samma spel med fem tärningar under olika namn. Yatzy är det vanliga namnet. Det klassiska protokollet här har de välkända 13 rutorna, och det skandinaviska följer de nordiska reglerna med par och fasta stegar."],
+        ["Hur stor är chansen att få Yatzy?", "Med tre slag och om du sparar den vanligaste siffran slutar cirka 4,6 % av turerna med fem lika. Vid ett enda slag med fem tärningar är det bara 6 på 7 776, cirka 0,08 %."],
+        ["Vilken är den högsta möjliga poängen?", "Utan extra Yatzy är det 375 i det klassiska protokollet och 374 i det skandinaviska. Med +100 för varje extra Yatzy kan den klassiska poängen bli mycket högre."],
+        ["Hur duktig är Hops?", "På Lätt sparar Hops den siffra han har flest av och tar rutan som ger mest poäng. På Medel tittar Hops ett slag framåt. På Svår räknar Hops ut det förväntade värdet av varje sätt att spara tärningar över de slag som är kvar, inklusive bonusen i övre delen, och landar på cirka 250 i snitt."],
+        ["Kan jag spela Yatzy online med vänner?", "Ja. Välj Online och sedan Spela mot en vän, välj 2 till 4 spelare och skicka länken. Bordet slår tärningarna åt alla, så ingen kan fuska, och Hops fyller tomma platser. Snabbmatch hittar i stället en motståndare åt dig."],
+      ],
+    },
+    okey: {
+      intro:
+        "Spela Okey gratis i webbläsaren, det turkiska brickspelet som spelas på varenda kafé: 106 brickor och fyra spelare. Du spelar med sköldpaddan Hops och hans dammkompisar Pip och Shelly. Dra en bricka, släng en bricka och bli först med att lägga alla 14 brickor i följder och grupper, eller i sju par. Okeyn är en joker, och indikatorn visar vilken bricka det är. Välj Lätt, Medel eller Svår, eller spela Okey online med vänner, upp till fyra personer vid samma bord.",
+      howTo: [
+        "Det finns 106 brickor: siffrorna 1 till 13 i rött, gult, blått och svart, två av varje, plus två falska jokrar. Efter given vänds en bricka upp som indikator.",
+        "Okeyn är brickan som är ett steg högre än indikatorn i samma färg (efter 13 kommer 1). Båda okeyerna är jokrar och kan ersätta vilken bricka som helst. De falska jokrarna står för okeyns egen siffra och färg. Mitt på bordet visas okeyn med guldkant.",
+        "Den som börjar får 15 brickor och slänger en. Alla andra har 14. Spelet går åt höger. När det är din tur tar du översta brickan från högen i mitten eller brickan som spelaren till vänster just slängde, och sedan slänger du en bricka i ditt hörn.",
+        "Sortera dina brickor på ställen. En följd är 3 eller fler brickor i samma färg i rad (1 får komma efter 13, som i 12-13-1). En grupp är 3 eller 4 brickor med samma siffra i olika färger. Dra brickorna för att flytta dem, eller tryck på Följder, Grupper eller Par för att sortera.",
+        "När dina 14 brickor bildar kompletta set, eller sju par, trycker du på Gå ut. Då läggs din 15:e bricka i mitten och given är din. Alla andra förlorar 2 poäng, 4 poäng om du går ut genom att slänga okeyn eller med sju par, och 8 poäng om du gör båda.",
+        "Om du på din första tur har indikatorbrickans tvilling trycker du på Visa, och alla andra förlorar 1 poäng. Alla börjar med 20 poäng (10 i ett kort spel). När någon når 0 vinner den som har mest poäng.",
+      ],
+      tips: [
+        "Hitta okeyn först: titta på indikatorn, räkna ett steg upp i samma färg och spara båda okeyerna. Slänger du en ger du en gratisjoker till spelaren på din högra sida.",
+        "Behåll par som kan byggas ut åt båda håll (en röd 5-6 väntar på en 4 eller en 7) hellre än luckor (en röd 5-7 behöver exakt en 6).",
+        "Håll koll på brickan till vänster. Tar du den visar du alla vad du samlar på, så ta den när den fullbordar ett set eller passar till ett starkt par.",
+        "Mata inte spelaren till höger. Om hen tidigare tog en blå 8, tänk dig för innan du slänger en blå 7, en blå 9 eller en annan 8:a.",
+        "Räkna vad som är borta. När båda exemplaren av en bricka ligger i hörnen är varje set som väntar på den dött, så bryt upp det först.",
+        "Har du fem par eller fler tidigt är det ofta snabbare att satsa på sju par, och då förlorar alla 4 poäng.",
+        "Spara okeyn till slutet: går du ut genom att slänga okeyn dubbleras din vinst.",
+        "Ny på spelet? Tryck på Lär mig: Hops pekar ut vilken bricka du ska ta eller slänga, eller säger att du kan gå ut, och förklarar varför på en rad.",
+      ],
+      faq: [
+        ["Hur spelar man Okey?", "Fyra spelare får 14 brickor var, och den som börjar får 15. På din tur tar du en bricka från mitten eller den som din vänstra granne just slängde, och sedan slänger du en. Den som först får ordning på 14 brickor i följder och grupper, eller sju par, lägger den 15:e brickan i mitten och vinner given."],
+        ["Vad är okey-brickan?", "Okeyn är brickan som är ett steg högre än den uppvända indikatorn, i samma färg. Efter 13 kommer 1. Båda exemplaren är jokrar. De två falska jokrarna (sahte okey) står för okeyns egen siffra och färg."],
+        ["Kan 13 och 1 ligga i samma följd?", "Ja. 1 får komma efter 13, så 11-12-13-1 är en följd. Du kan dock inte gå ett varv runt hörnet: 13-1-2 är ingen följd."],
+        ["Hur fungerar poängen i Okey?", "I det klassiska poängspelet börjar alla med 20 poäng. När någon går ut förlorar alla andra 2 poäng. Går du ut genom att slänga okeyn, eller med sju par, förlorar alla 4 poäng, och med båda samtidigt 8. Visar du indikatorns tvilling på din första tur förlorar alla andra 1 poäng. När en spelare når 0 vinner den som har mest poäng."],
+        ["Vad betyder det att visa indikatorn?", "Om du har det andra exemplaret av den uppvända indikatorbrickan får du visa den på din första tur, och alla andra förlorar 1 poäng. Efter din första tur är det för sent."],
+        ["Vad händer när högen i mitten tar slut?", "Om ingen har gått ut när sista brickan har dragits och slängts, slutar given utan vinnare och ingen förlorar några poäng."],
+        ["Kan jag spela Okey online med vänner?", "Ja. Välj Online och sedan Spela mot en vän, välj 2, 3 eller 4 spelare och skicka länken. Hops dammkompisar tar de lediga platserna, så det finns alltid fyra ställ. Med Snabbmatch hittar du en annan spelare."],
+        ["Är det här 101 Okey?", "Nej. Det här är vanlig Okey, där du går ut med en komplett hand. 101 Okey, där du öppnar med set värda 101 poäng, är ett annat spel."],
+      ],
+    },
+    golf: {
+      intro:
+        "Spela Golfpatiens gratis i webbläsaren: 35 kort ligger uppvända i sju kolumner, och du rensar dem genom att flytta kort till högen när de är en rang högre eller lägre, oavsett färg. Det spelas över nio hål som riktig golf: varje hål ger poäng för korten du lämnar kvar, så lägre är bättre. Varje giv här har kontrollerats av en lösare och går att klara. Välj Lätt, Medel eller Svår, eller spela dagens hål.",
+      howTo: [
+        "Det understa kortet i varje kolumn är fritt. Flytta det till högen om det är en rang högre eller lägre än högens översta kort: en sjua passar på en sexa eller en åtta. Färgen spelar ingen roll.",
+        "Tryck på ett fritt kort för att flytta det, eller dra det till högen. På Lätt lyser de kort som passar.",
+        "När inget passar trycker du på talongen för att vända upp ett nytt kort på högen. Märket på talongen visar hur många kort som finns kvar.",
+        "Kungarna beror på nivån: på Lätt är kung och ess grannar (dam–kung–ess–2), på Medel får en dam läggas på en kung men ingenting går runt hörnet, och på Svår får ingenting alls läggas på en kung.",
+        "Hålet slutar när kolumnerna är tomma, eller när talongen är slut och inget passar. Poängen är korten som ligger kvar i kolumnerna; rensar du alla räknas varje oanvänt talongkort som minus ett.",
+        "En runda är nio hål, vart och ett med par 3, 4 eller 5. På ditt scorekort ringas birdies in och bogeys får en ruta. Slutar du på eller under par vinner du rundan.",
+      ],
+      tips: [
+        "När två kort passar, ta det som startar den längre serien. En sexa som låter dig lägga 5, 4, 3 är bättre än en sexa som leder ingenstans.",
+        "Börja med de höga kolumnerna. En kolumn med fem kort döljer fyra kort som du inte når än; korta kolumner är snabba att ta hand om senare.",
+        "Räkna det som är borta: varje rang har fyra kort. Ligger redan tre åttor på högen kan en sjua eller nia som väntar på en åtta behöva en annan väg ut.",
+        "Spara på talongen: när kolumnerna är tomma tar varje talongkort du inte behövde bort ännu ett slag från poängen.",
+        "På Svår avslutar en kung på högen din serie, så lägg kungar när inget annat passar ändå.",
+        "Kört fast? Tryck på Lär mig: Hops frågar lösaren efter draget som gör att bordet fortfarande går att klara, markerar det och förklarar varför på en rad.",
+      ],
+      faq: [
+        ["Hur spelar man Golfpatiens?", "Flytta det understa kortet i någon av de sju kolumnerna till högen när det är en rang högre eller lägre än högens översta kort, oavsett färg. När inget passar vänder du upp ett nytt kort från talongen. Rensa alla 35 kort för bästa poäng på hålet."],
+        ["Hur räknas poängen i Golfpatiens?", "Som i golf är lägre bättre. Ett hål ger poäng för korten som ligger kvar i kolumnerna; rensar du alla räknas varje oanvänt talongkort som minus ett. En runda är nio hål, vart och ett med par 3, 4 eller 5."],
+        ["Kan man lägga en kung på ett ess i Golfpatiens?", "På Lätt, ja: kung och ess är grannar, så både kung på ess och ess på kung passar. På Medel gör de inte det, men en dam får läggas på en kung. På Svår får ingenting läggas på en kung alls, den strängaste traditionella regeln."],
+        ["Går det att vinna varje giv i Golfpatiens?", "Nej. Med de strikta reglerna går färre än hälften av alla slumpade givar att klara. Varje giv på GameLake har kontrollerats av en lösare enligt nivåns regler, så alla går att klara."],
+        ["Vad är dagens hål?", "Alla får samma giv varje dag, spelad med Medel-reglerna och ett eget par. Klara den för att behålla din dagliga svit och jämför poängen med dina vänner."],
+        ["Är Golfpatiens gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan registrering."],
+      ],
+    },
+    tripeaks: {
+      intro:
+        "Spela TriPeaks-patiens gratis i webbläsaren: 28 kort bildar tre överlappande toppar, och du rensar dem genom att lägga kort som är ett steg högre eller lägre än det översta på högen, oavsett färg. Långa serier ger allt mer poäng, och varje rensad topp ger bonus. Varje giv här har kontrollerats av en lösare och går att vinna. Välj Lätt, Medel eller Svår, eller spela dagens giv.",
+      howTo: [
+        "Nedersta raden med tio kort ligger med framsidan upp. Ett kort kan spelas när inget ligger över det: tryck på det eller dra det till högen.",
+        "Kortet måste vara ett steg högre eller lägre än det översta på högen: en 9:a går på en 8:a eller en 10:a. Färgen spelar ingen roll. På Lätt och Medel är kung och ess grannar (D–K–E–2), på Svår är de inte det.",
+        "Ett kort med baksidan upp vänds så fort båda korten som ligger över det är borta.",
+        "Passar inget, tryck på talongen för att lägga ett nytt kort på högen. Märket på talongen visar hur många kort som finns kvar.",
+        "Varje kort i en serie ger 10 poäng mer än det förra, så långa serier ger mycket. När du drar ett kort börjar en ny serie. Varje rensad topp ger bonus, och oanvända kort i talongen räknas när du vinner.",
+        "Rensa alla tre toppar för att vinna. Tar talongen slut och inget passar kan du ångra några drag eller försöka om givet.",
+      ],
+      tips: [
+        "Spela först de kort som vänder upp dolda kort: varje nytt kort är en ny chans att fortsätta serien.",
+        "Titta efter den längsta vägen innan du startar en serie: 7, 8, 9, 10 ger mycket mer poäng än att stanna vid 8.",
+        "Passar två kort, behåll det som är den bästa bron längre fram, särskilt om det är det sista kortet av sin valör på bordet.",
+        "Jobba med alla tre topparna. En topp du lämnar i fred håller sina dolda kort låsta ända till slutet.",
+        "Dra bara från talongen när inget användbart passar: varje kort du slipper dra ger poäng när du vinner.",
+        "Kört fast? Tryck på Lär mig: Hops frågar lösaren efter ett drag som gör att givet fortfarande går att vinna, markerar det och förklarar varför i en rad, utan att avslöja något dolt kort.",
+      ],
+      faq: [
+        ["Hur spelar man TriPeaks-patiens?", "Lägg ett fritt kort med framsidan upp på högen när det är ett steg högre eller lägre än det översta kortet, oavsett färg. Korten vänds upp när inget ligger över dem. Passar inget vänder du ett kort från talongen. Rensa alla tre toppar för att vinna."],
+        ["Kan en kung läggas på ett ess i TriPeaks?", "På Lätt och Medel, ja: valörerna går runt, så en kung går på ett ess eller en dam, och ett ess på en kung eller en 2:a. På Svår gör de inte det."],
+        ["Hur fungerar poängen i TriPeaks?", "Varje kort i en serie ger 10 poäng mer än det förra (10, 20, 30…), så långa serier lönar sig. Drar du från talongen börjar en ny serie. Varje rensad topp ger 150 i bonus, den sista 500, och varje kort som är kvar i talongen när du vinner ger 25. Ett snabbt avslut ger bonus, och på Medel och i dagens giv dubblas totalen, på Svår tredubblas den."],
+        ["Går alla TriPeaks-givar att vinna?", "Inte varje slumpad giv, men de flesta går att vinna om du vet var alla kort ligger. Varje giv på GameLake har kontrollerats av en lösare enligt nivåns regler, så alla går att vinna."],
+        ["Vad är dagens TriPeaks?", "Alla får samma giv varje dag, spelad med reglerna för Medel. Klara den för att behålla din dagliga svit och jämför din poäng med vännerna."],
+        ["Är TriPeaks-patiens gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan registrering."],
+      ],
+    },
+    backgammon: {
+      intro:
+        "Spela backgammon gratis i webbläsaren på ett träbräde som flyter på sjön. Slå tärningarna, kapplöp med dina 15 brickor runt brädet, slå ut motståndarens ensamma brickor och var först med att ta av alla. Spela en match till 1, 3 eller 5 poäng mot sköldpaddan Hops på Lätt, Medel eller Svår, med eller utan dubbleringskub, eller spela mot en vän på samma skärm eller online.",
+      howTo: [
+        "Du spelar de gröna brickorna och flyttar dem mot ditt hemmabräde nere till höger, från spets 24 ner till spets 1. Hops spelar träbrickorna åt andra hållet.",
+        "I början slår båda en tärning. Den som slår högst börjar och spelar båda siffrorna. Sedan slås dina tärningar automatiskt i början av varje tur.",
+        "Tryck på en bricka och sedan på en lysande spets, eller dra brickan dit. Varje tärning flyttar en bricka så många steg, och båda tärningarna får flytta samma bricka. Dubbelslag spelas fyra gånger. Du måste använda båda tärningarna om du kan, eller den större om bara en går att spela.",
+        "Du får landa på en tom spets, på dina egna brickor eller på en enda motståndarbricka (en ensam bricka). Landar du på en ensam bricka slår du ut den: den hamnar på baren och måste komma in igen genom motståndarens hemmabräde innan något annat får flyttas. Två eller fler brickor på en spets blockerar den.",
+        "Ångra tar tillbaka ett drag. Tryck på ”Klar” när din tur är slut. När alla dina brickor är i ditt hemmabräde plockar du av dem till facket till höger. Den som först tar av alla 15 vinner spelet.",
+        "En vinst ger 1 poäng, en gammon (förloraren har inte tagit av en enda bricka) ger 2 och en backgammon (förloraren har fortfarande en bricka på baren eller i vinnarens hemmabräde) ger 3. Med dubbleringskuben på får du dubbla innan du slår: motståndaren tackar ja och spelar vidare för dubbla insatsen, eller tackar nej och förlorar spelet till det nuvarande värdet.",
+      ],
+      tips: [
+        "Bygg spetsar, framför allt din 5-spets, 4-spets och barspets (7). Två brickor ihop kan inte slås ut, och de blockerar Hops väg hem.",
+        "Lämna helst inga ensamma brickor inom sex steg från Hops brickor: en sådan bricka slås ut av ungefär vart tredje kast. Ensamma brickor längre bort slås ut mycket mer sällan.",
+        "Bygg ett block. Sex spetsar i rad fångar en bricka bakom sig helt, och redan fyra eller fem i rad gör det svårt att ta sig ut.",
+        "Få igång dina bakre brickor tidigt, eller bygg ett ankare på Hops 5-spets eller 4-spets så att de alltid har en säker plats att landa på.",
+        "Håll koll på pipräkningen i facket. Ligger du långt före i racet? Sluta kriga och spring hem. Ligger du efter? Behåll ankaret och vänta på ett läge.",
+        "Ligger du under och riskerar gammon? Skynda dig att ta av en bricka: en enda bricka som är avtagen räddar dig från att förlora dubbelt.",
+        "Dubbla när du tydligt leder men spelet inte är vunnet än. Tacka ja till en dubblering om du ändå vinner ungefär vart fjärde spel.",
+        "Kört fast? Tryck på Lär mig: Hops lyser upp det bästa draget för ditt kast och förklarar det på en rad, och han säger också när du ska dubbla, tacka ja eller tacka nej. Matcher med coachning räknas som övning.",
+      ],
+      faq: [
+        ["Hur spelar man backgammon?", "Varje spelare har 15 brickor och flyttar dem runt brädet efter två tärningars kast, mot sitt eget hemmabräde. Du kan inte landa på en spets där två eller fler motståndarbrickor står, och landar du på en enda bricka skickas den till baren. När alla dina brickor är hemma plockar du av dem. Den som först tar av alla 15 vinner."],
+        ["Hur vinner man i backgammon?", "Bygg spetsar för att blockera motståndaren, slå ut ensamma brickor när det är säkert, undvik att lämna egna ensamma brickor inom räckhåll och spring hem när du leder i pipräkningen. Ett block av flera spetsar i rad kan fånga motståndarens brickor resten av spelet."],
+        ["Vad är gammon och backgammon?", "Om du tar av alla dina brickor innan motståndaren har tagit av någon vinner du en gammon, som ger 2 poäng. Har motståndaren dessutom en bricka kvar på baren eller i ditt hemmabräde är det en backgammon, som ger 3 poäng. Dubbleringskuben multiplicerar poängen."],
+        ["Hur fungerar dubbleringskuben?", "Innan du slår kan den som får använda kuben dubbla insatsen. Motståndaren tackar antingen ja, spelar vidare för dubbla poängen och äger kuben (bara hen får dubbla nästa gång), eller tackar nej och förlorar spelet till det nuvarande värdet. I en match spelas spelet direkt efter att någon kommit inom en poäng från vinst utan dubblering. Det kallas Crawford-spelet."],
+        ["Vad händer om jag inte kan flytta?", "Om ingen bricka kan flytta med ditt kast går turen vidare. Kan du bara spela en av de två siffrorna spelar du den, och går antingen den ena eller den andra, men inte båda, måste du spela den större. Spelet visar bara de drag som reglerna tillåter."],
+        ["Vad betyder siffrorna på brädet?", "Varje spets är numrerad från din sida, 1 till 24, i den ordning dina brickor färdas. Facket till höger visar varje sidas pipräkning: det totala antalet steg som brickorna fortfarande har kvar att flytta."],
+        ["Kan jag spela backgammon online med en vän?", "Ja. Välj Online, sedan Spela mot en vän, och skicka länken. Onlinespel är en match till 3 poäng med dubbleringskub, och bordet slår tärningarna och kontrollerar varje drag. Du har 60 sekunder på dig varje tur. Snabbmatch hittar en annan spelare, och om ingen dyker upp inom 20 sekunder tar Hops platsen."],
+        ["Hur bra är Hops?", "På Lätt spelar Hops slarvigt och gör ofta misstag, vilket passar nybörjare. På Medel väger han alla möjliga drag för sitt kast, och på Svår tittar han dessutom på hur du kan svara på vart och ett av dem."],
+        ["Är backgammon gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+      ],
+    },
+    dotsandboxes: {
+      intro:
+        "Spela Prickar och streck gratis online mot sköldpaddan Hops, eller skicka telefonen runt med 2 till 4 spelare. Ni drar streck mellan prickarna i tur och ordning, och när du sätter fjärde sidan på en ruta blir den din och du får dra igen. Välj ett litet, medelstort eller stort rutnät, eller spela Prickar och streck online med kompisar: skicka en länk så hoppar de in från vilken mobil eller dator som helst.",
+      howTo: [
+        "Välj Lätt, Medel eller Svår för att spela mot Hops (hans dammkompisar är med när ni är 3 eller 4 spelare), eller Vänner för att spela på en enhet. Välj rutnät på 3×3, 5×5 eller 7×7 rutor och tryck på Start.",
+        "När det är din tur drar du ett streck mellan två prickar som ligger bredvid varandra: tryck på luckan mellan dem eller dra från en prick till nästa.",
+        "Sätter du den fjärde sidan på en ruta blir den din: den fylls med din färg och du får dra igen.",
+        "Din tur tar slut med ett streck som inte stänger någon ruta. Ett streck som ger en ruta dess tredje sida lämnar över rutan till nästa spelare.",
+        "När alla rutor är tagna vinner den som har flest rutor.",
+      ],
+      tips: [
+        "I början ska du aldrig sätta tredje sidan på en ruta: nästa spelare tar den bara.",
+        "Förr eller senare ger varje streck bort rutor. Då gäller det att lämna ifrån sig den minsta kedjan först.",
+        "Lämna över en kedja på två rutor med mittstrecket, så att den inte kan lämnas tillbaka till dig.",
+        "Dubbelspelet: när motståndaren öppnar en lång kedja tar du alla rutor utom de två sista och lämnar dem med ett streck emellan. Motståndaren tar dem men måste sedan öppna nästa kedja åt dig.",
+        "Långa kedjans regel för två spelare: på alla tre rutnäten här (jämnt antal prickar) vill den som började ha ett jämnt antal långa kedjor (3 rutor eller fler) och den andra ett udda. Kämpa för det så länge det finns säkra streck.",
+        "Det är dyrt att behålla kontrollen över slingor: fyra rutor i stället för två.",
+        "Kört fast? Tryck på Lär mig så visar Hops ett bra streck och förklarar varför, till exempel ”Det här strecket ger ingenting bort”.",
+        "Om du vill spela mot vänner online öppnar du fliken Online, väljer Spela mot en vän, väljer 2, 3 eller 4 spelare och skickar länken. Onlinespel använder rutnätet 5×5, med 30 sekunder per streck.",
+      ],
+      faq: [
+        ["Hur spelar man Prickar och streck?", "Du börjar med ett rutnät av prickar. Spelarna drar i tur och ordning ett streck mellan två prickar som ligger intill varandra. Den som drar fjärde sidan på en ruta tar den och får dra igen. När alla rutor är tagna vinner den som har flest."],
+        ["Får man dra igen när man har tagit en ruta?", "Ja. När du stänger en ruta (eller två samtidigt) måste du dra ett streck till. Din tur tar slut med det första strecket som inte stänger någon ruta."],
+        ["Vilken är den bästa strategin i Prickar och streck?", "Ge inte bort tredje sidor så länge du kan undvika det. När varje streck ger bort rutor lämnar du de minsta kedjorna först och försöker vinna kontrollen över de långa: ta alla utom två rutor i varje kedja som motståndaren öppnar och lämna tillbaka de två sista, så att motståndaren måste öppna nästa kedja."],
+        ["Vad är regeln om långa kedjor?", "En regel för två spelare som visar vem som kommer att få de långa kedjorna. På ett rutnät med jämnt antal prickar, som alla tre rutnäten här, vill den första spelaren att antalet långa kedjor (3 rutor eller fler) ska vara jämnt och den andra spelaren att det ska vara udda."],
+        ["Vad är ett dubbelspel i Prickar och streck?", "När du tar alla rutor i en kedja utom de två sista och lämnar dem med ett streck emellan kan motståndaren ta båda rutorna med ett enda streck: det är dubbelspelet. Sedan måste motståndaren dra igen och öppnar oftast en ny kedja åt dig."],
+        ["Vad heter Prickar och streck på andra språk?", "På spanska heter det Timbiriche (eller puntos y cajas), på portugisiska Jogo dos Pontinhos, på turkiska Kutu Kapmaca, på franska Pipopipette och på tyska Käsekästchen. Den franske matematikern Édouard Lucas beskrev spelet första gången 1889."],
+        ["Hur smart är Hops?", "Lätt spelar avslappnat och ger ibland bort rutor. Medel tar varje gratisruta och undviker tredje sidor. Svår räknar kedjor och slingor, kämpar om kontrollen med regeln om långa kedjor och lurar dig med dubbelspel i slutspelet."],
+        ["Kan jag spela Prickar och streck online med kompisar?", "Ja. Välj Online och sedan Spela mot en vän, välj 2, 3 eller 4 spelare och skicka länken. Hops och hans dammkompisar fyller tomma platser. Snabbmatch hittar i stället en annan spelare åt dig. Du behöver inget konto."],
+        ["Är Prickar och streck gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto. Ditt spel sparas om du lämnar det mitt i."],
+      ],
+    },
+    cribbage: {
+      intro:
+        "Cribbage är ett kortspel som du kan spela gratis i webbläsaren, här mot Hops med en riktig pinnbräda vid sjön. Lägg två kort i kribben, pegga femtontal, par och sviter på väg mot 31 och räkna sedan din hand med startkortet medan Hops räknar högt: femton två, femton fyra. Först till 121 vinner. Välj Lätt, Medel eller Svår, eller spela mot en vän online.",
+      howTo: [
+        "Du och Hops får 6 kort var. Välj 2 kort att lägga i kribben, en extra hand som tillhör given. Given växlar varje hand.",
+        "Ett kort från leken vänds upp: startkortet. Det räknas som ett femte kort för båda händerna och kribben. Är det en knekt peggar given 2 poäng (His Heels).",
+        "Peggning: spelaren som inte gav börjar. Ni lägger ett kort var medan summan växer. Gör 15 eller 31 för 2, ett par för 2, tretal för 6, fyrtal för 12 och en svit på tre kort eller fler för 1 per kort.",
+        "Summan får inte gå över 31. Kan du inte lägga ett kort säger du Go, och den andra spelaren fortsätter. Den som lade sist peggar 1 (2 för exakt 31). Sedan börjar summan om från 0, och det allra sista kortet ger 1.",
+        "Räkningen: den som inte gav räknar först, sedan given och sist kribben, alla med startkortet. Varje kortgrupp som blir 15 ger 2, ett par 2, en svit 1 per kort, fyra kort i samma färg på handen 4 (5 med startkortet, i kribben krävs alla 5) och knekten i startkortets färg 1 (His Nobs).",
+        "Din bakre pinne hoppar förbi den främre lika många steg som du får poäng. Den som först når 121 vinner direkt, även mitt i en hand. Vinner du innan Hops nått 91 är det en skunk, innan 61 en dubbel skunk.",
+      ],
+      tips: [
+        "I din egen kribb lägger du kort som passar ihop: en femma, ett par, två kort som blir 15 eller kort som ligger nära varandra. I Hops kribb lägger du kort som ligger långt isär, som kung och 9, och helst ingen femma.",
+        "Behåll kort som ger poäng: femmor med tiokort, par och sviter. Tiokort är 10, knekt, dam och kung, så en femma blir 15 med många startkort.",
+        "Spela ut ett kort lägre än 5 när du kan: inget som Hops lägger efter det kan göra 15.",
+        "Undvik att lämna summan på 5 eller 21: 16 kort i leken räknas som 10 och kan ge Hops 15 eller 31.",
+        "Tänk efter innan du lägger ett par på Hops kort: han kan svara med tretal för 6.",
+        "Spara ett lågt kort till slutet av omgången: det kan ge dig 31 eller poängen för Go.",
+        "Nybörjare? Tryck på Lär mig: Hops väljer de två bästa korten att lägga i kribben, eller bästa kortet att pegga, och förklarar varför. Spel med hjälp räknas som övning.",
+        "Slå på Snabb för snabbare drag och räkning.",
+      ],
+      faq: [
+        ["Hur spelar man cribbage?", "Två spelare får 6 kort var och lägger 2 i givens kribb, sedan vänds ett startkort upp. Ni lägger kort växelvis utan att gå över 31 och får poäng för femtontal, par, sviter och sista kortet. Därefter räknas varje hand och kribben med startkortet. Poängen peggas på en bräda, och först till 121 vinner."],
+        ["Hur räknar man poäng i cribbage?", "Varje kortgrupp som blir 15 ger 2, varje par 2, varje svit på tre kort eller fler 1 per kort, fyra kort i samma färg på handen 4 (5 om startkortet matchar) och knekten i startkortets färg 1. Man säger det högt allt eftersom: femton två, femton fyra, par ger sex och så vidare."],
+        ["Vilken är den bästa handen i cribbage?", "29: tre femmor och knekten i den fjärde färgen på handen, med femman i samma färg som startkort. Det blir åtta femtontal, fyrtal och His Nobs."],
+        ["Vad är en skunk i cribbage?", "Att vinna innan förloraren nått 91 poäng är en skunk, och innan 61 en dubbel skunk. Streck på brädan markerar båda, och slutkortet visar det när det händer."],
+        ["Vad är His Heels och His Nobs?", "His Heels: är startkortet en knekt peggar given 2 poäng direkt. His Nobs: knekten i startkortets färg på handen eller i kribben ger 1 poäng vid räkningen."],
+        ["Vad betyder Go i cribbage?", "När du inte kan lägga ett kort utan att gå över 31 säger du Go. Den andra spelaren lägger de kort den kan, och den som spelade sist peggar 1 (eller 2 för exakt 31). Sedan börjar summan om. Spelet säger Go åt dig."],
+        ["Kan jag spela cribbage online med en vän?", "Ja. Välj Online och sedan Spela mot en vän och skicka länken, eller använd Snabbmatch. Varje spel till 121 är en omgång. Bordet blandar och delar ut, håller dina kort dolda till räkningen och kontrollerar varje drag. Du har 30 sekunder per drag. Om ingen dyker upp tar Hops platsen."],
+        ["Hur bra är Hops?", "På Lätt behåller Hops det som ger poäng direkt och peggar slarvigt. På Medel tänker han på startkortet och undviker att ge dig lätta poäng. På Svår väger han varje kast mot alla 46 möjliga startkort, kribben inräknad, och planerar sin peggning till handens slut."],
+        ["Är cribbage gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+      ],
+    },
+    burraco: {
+      intro:
+        "Spela Burraco gratis i webbläsaren mot Hops: det italienska kortspelet i rummy-stil för två spelare, med två kortlekar och fyra jokrar. Lägg ner stegar och grupper, bygg en burraco på sju kort, ta din pozzetto och bli först att gå ut. Välj ett snabbt spel till 1005 eller ett helt spel till 2005, och tryck på Lär mig om du vill att Hops pekar ut bästa draget. Spela en mot en, i lag (två mot två, där Hops, Pip och Shelly fyller de andra platserna) eller online med vänner och andra spelare.",
+      howTo: [
+        "Varje spelare får 13 kort. Två extra högar med 11 kort vardera, pozzetti, ligger och väntar på bordet. Ett kort startar slänghögen och resten är talongen.",
+        "På din tur drar du ett kort från talongen, eller tar hela slänghögen om det översta kortet passar i en kombination (du måste använda det direkt).",
+        "Lägg ner kombinationer: 3 eller fler kort av samma valör, eller i samma färg i följd (ess kan vara lågt eller högt). Jokrar och tvåor är vilda, men bara en per kombination.",
+        "En kombination på 7 kort eller fler är en burraco: +200 poäng om den saknar vilt kort (ren), +100 om den har ett (oren). Du kan lägga till kort i dina kombinationer när som helst.",
+        "Avsluta din tur med att slänga ett kort. Tömmer du handen första gången tar du din pozzetto. För att gå ut på riktigt måste du ha en burraco på bordet: då får du +100 och given räknas. Först till målet vinner.",
+      ],
+      tips: [
+        "Ta slänghögen när den är stor eller när det översta kortet bygger ut en kombination: alla de korten är extra material och extra poäng.",
+        "Sikta på en ren burraco tidigt: den är värd dubbelt så mycket som en oren, så spara jokrar och tvåor till luckor du verkligen inte kan fylla.",
+        "Släng inte kort som du kan lägga till i en kombination på bordet, och släng aldrig ett vilt kort om du inte måste: då tar Hops slänghögen.",
+        "Håll koll på vad Hops plockar upp och vad han slänger. Om han hela tiden tar högen, göm de kort som passar hans kombinationer.",
+        "Ta din pozzetto i tid. Om given tar slut utan att du tagit den förlorar du 100 poäng.",
+        "Kort som blir kvar på handen räknas mot dig, så lägg ner de höga (ess, jokrar) innan given tar slut.",
+        "Ny på spelet? Tryck på Lär mig: Hops visar om du ska dra eller ta slänghögen, vilka kort du ska lägga ner och vad du ska slänga, med skälet på en rad. Spel med coachning är övning och räknas inte som vinster.",
+      ],
+      faq: [
+        ["Hur spelar man Burraco?", "Två spelare får 13 kort var från två kortlekar plus fyra jokrar. Varje tur drar du (eller tar slänghögen), lägger ner stegar och grupper och slänger ett kort. Kombinationer på 7 kort är burraco och ger stora bonusar. Ta din pozzetto när handen töms och gå ut med en burraco på bordet. Givarna räknas och den första som når målet vinner."],
+        ["Vad är en burraco?", "En kombination på sju kort eller fler. En ren burraco har inget vilt kort och ger +200. En oren använder en joker eller en tvåa som ersättare och ger +100. Poängen för korten i den räknas på toppen."],
+        ["Vad är pozzetto?", "En separat hög med 11 kort för varje sida. När du tömmer handen (genom att lägga ner eller slänga) tar du din pozzetto och spelar vidare. Om du avslutar given utan att någonsin ha tagit den förlorar du 100 poäng."],
+        ["Får jag ta slänghögen när som helst?", "Det får du när du ska dra kort, om det översta kortet kan läggas ner direkt, antingen till en kombination du redan har eller tillsammans med två kort från handen. Du tar hela högen och måste använda det översta kortet innan turen är slut."],
+        ["Hur räknas poängen i Burraco?", "Varje kort i en kombination ger sitt värde: ess 15, tvåa 20, joker 30, 8 till kung 10 och 3 till 7 fem poäng. Du lägger till burracobonusar (+200 ren, +100 oren) och +100 för att gå ut, och drar sedan av korten som blev kvar på handen samt 100 om du aldrig tog din pozzetto."],
+        ["Kan jag spela Burraco i lag eller online?", "Ja. Välj Partner (2 mot 2) för spelet med fyra spelare: du och Hops mot Pip och Shelly, 11 kort var, med delade kombinationer och en pozzetto per lag. Tryck på Spela online för att möta en vän eller en annan spelare vid ett bord för två eller fyra. Hops fyller alla tomma platser."],
+      ],
+    },
+    scopa: {
+      "intro": "Spela Scopa gratis i webbläsaren mot Hops: det italienska kortspelet där du tar kort från bordet, för två spelare eller fyra i lag (2 mot 2). Du lägger ett kort per tur med den italienska 40-kortsleken, tar bordskort med samma värde eller som tillsammans blir lika med ditt kort, och sveper bordet för en scopa. Du får poäng för flest kort, flest mynt, sjuan av mynt och bästa primiera, och första man till 11 poäng vinner. Välj Lätt, Medel eller Svår, tryck på Lär mig för en ledtråd eller öppna ett onlinebord med en vän.",
+      "howTo": [
+        "Den italienska kortleken har 40 kort i fyra färger (mynt, pokaler, svärd, klubbor): Ess, 2 till 7, Knekt (8), Ryttare (9) och Kung (10). Varje spelare får 3 kort och 4 kort läggs upp med framsidan uppåt på bordet.",
+        "På din tur lägger du ett kort. Finns det ett bordskort med samma värde måste du ta det (ett av dem, om det finns flera).",
+        "Annars tar du en uppsättning bordskort som tillsammans blir lika med ditt kort (du väljer vilka), till exempel en 3:a och en 4:a med en 7:a. Kan du inte ta något blir ditt kort liggande på bordet.",
+        "Att ta alla kort på bordet är en scopa och ger en poäng (men inte med sista kortet i en giv). När båda händerna är tomma delar du ut 3 nya kort var tills leken är slut. Den som tog sist får också korten som ligger kvar på bordet.",
+        "Varje giv ger en poäng var för flest kort, flest mynt, sjuan av mynt (settebello) och bästa primiera, plus en för varje scopa. Först till 11 vinner."
+      ],
+      "tips": [
+        "Ta sjuan av mynt så fort du kan: den är en poäng i sig, och sjuorna är dessutom viktiga för primieran.",
+        "Lämna inte kort på bordet som tillsammans blir 10 eller mindre: ett kort med rätt värde kan svepa bordet och ge en scopa.",
+        "Lägg ut lågt värderade kort som inte är mynt, och spara sjuor, sexor och mynt att ta med.",
+        "Kan du ta kort på två sätt, välj uppsättningen med flest mynt och sjuor, inte bara flest kort.",
+        "Räkna sjuorna och mynten som redan spelats: de avgör primieran och myntpoängen.",
+        "Nybörjare? Tryck på Lär mig: Hops visar bästa draget och förklarar det. Coachade spel är övning och räknas inte som vinster."
+      ],
+      "faq": [
+        [
+          "Hur spelar man Scopa?",
+          "Varje spelare har 3 kort på hand och 4 ligger på bordet. Du lägger ett kort och tar ett bordskort med samma värde, eller bordskort som tillsammans blir lika med det. Går inte det blir kortet liggande. Att tömma bordet är en scopa. Poäng ges för flest kort, flest mynt, sjuan av mynt, primieran och scopor, och först till 11 vinner."
+        ],
+        [
+          "Hur många kort får man i Scopa?",
+          "3 kort var från en italiensk lek med 40 kort, och 4 kort ligger uppvända på bordet. När händerna är tomma delar du ut 3 nya kort var tills leken är slut."
+        ],
+        [
+          "Vad är en scopa?",
+          "Att ta alla kort på bordet i ett drag. Det ger en poäng, utom med allra sista kortet i given."
+        ],
+        [
+          "Vad är primiera?",
+          "En poäng för bästa uppsättning med fyra kort, ett i varje färg: 7 = 21, 6 = 18, Ess = 16, 5 = 15, 4 = 14, 3 = 13, 2 = 12 och bildkort = 10. Du måste ha ett kort i varje färg för att vara med och tävla."
+        ],
+        [
+          "Kan man spela Scopa med 4 spelare?",
+          "Ja: 2 mot 2 i lag, där du sitter mitt emot din lagkamrat. Ni delar på korten och poängen."
+        ]
+      ]
+    },
+    tressette: {
+      "intro": "Spela Tressette gratis i webbläsaren mot Hops: den italienska stickspelsklassikern utan trumf, för två spelare eller fyra i par (2 mot 2). Ni får 10 kort var ur den italienska leken på 40 kort, högsta kortet i den utspelade färgen tar sticket och trean slår till och med esset. Med två spelare drar du från högen efter varje stick, och när den är slut, och alltid med fyra spelare, måste du bekänna färg. Ta stick med ess, treor och tvåor, spara en säker vinnare till sista sticket och nå 21 poäng (eller 11 i ett kort spel). Välj Lätt, Medel eller Svår, tryck på Lär mig för en ledtråd eller öppna ett onlinebord med en vän.",
+      "howTo": [
+        "Den italienska leken har 40 kort i fyra färger (mynt, bägare, svärd, klubbor): ess, 2 till 7, knekt, ryttare och kung. Varje spelare får 10 kort, och med två spelare bildar de andra 20 korten högen.",
+        "Du spelar ett kort per tur och högsta kortet i den utspelade färgen tar sticket. Rangordningen är 3, 2, ess, kung, ryttare, knekt, 7, 6, 5, 4. Det finns ingen trumf: ett kort i en annan färg vinner aldrig.",
+        "Den som tar sticket drar först från högen (med två spelare) och spelar ut till nästa stick. Så länge högen finns kvar får du spela vilket kort som helst, men när den är slut, och alltid med fyra spelare, måste du bekänna färg om du kan.",
+        "Poängen räknas i tredjedelar: ess = 1 poäng, 3, 2, kung, ryttare och knekt = ⅓ vardera, sista sticket = 1 poäng. Varje lag stryker bråkdelen i slutet av given, så en giv är värd 11 poäng totalt.",
+        "Given spelas om tills ett lag når 21 poäng (11 i det korta spelet). Fyra spelare spelar 2 mot 2: partnerna sitter mitt emot varandra och räknar ihop sina poäng."
+      ],
+      "tips": [
+        "Spela inte ut ett ess så länge färgens trea och tvåa är kvar: de slår det. Spela ut det när det är det bästa kortet som finns kvar.",
+        "Spara en säker vinnare till sista sticket: det är värt ett helt poäng.",
+        "Vinner din partner sticket? Lägg på ett kort med poäng (ett ess, en trea, en tvåa eller en bildkort), och slösa inte ett bra kort på ett stick som redan är ert.",
+        "När du inte kan vinna ett stick, släng ditt svagaste kort och spara treorna, tvåorna och essen till senare.",
+        "Håller du på att lära dig? Tryck på Lär mig: Hops visar det bästa kortet och förklarar varför. Spel med handledning är övning och räknas inte som vinster."
+      ],
+      "faq": [
+        [
+          "Hur spelar man Tressette?",
+          "Varje spelare har 10 kort ur den italienska leken på 40 kort. Du spelar ett kort per tur och högsta kortet i den utspelade färgen tar sticket (3, 2, ess, kung, ryttare, knekt, 7, 6, 5, 4). Ess är värda 1 poäng, treor, tvåor och bildkort ⅓ vardera, sista sticket 1 poäng. Först till 21 vinner."
+        ],
+        [
+          "Är trean verkligen högre än esset i Tressette?",
+          "Ja. Rangordningen är 3, 2, ess, kung, ryttare, knekt, 7, 6, 5, 4, så trean är det starkaste kortet och esset kommer först på tredje plats, trots att det är värt ett helt poäng."
+        ],
+        [
+          "Måste man bekänna färg i Tressette?",
+          "Ja, när högen är slut. Med två spelare får du spela vilket kort som helst så länge det finns kort i högen. Med fyra spelare finns ingen hög, så du måste bekänna färg från första sticket."
+        ],
+        [
+          "Hur många poäng är en giv i Tressette värd?",
+          "11: de fyra essen (4), tjugo kort på ⅓ (6⅔) och sista sticket (1) blir 11⅔, och varje lag stryker sin bråkdel. Spelet går till 21, eller 11 i det korta spelet."
+        ],
+        [
+          "Kan man spela Tressette med 4 spelare?",
+          "Ja: 2 mot 2 i par, och du sitter mitt emot din partner. Alla har 10 kort och det finns ingen hög, så du måste bekänna färg varje gång."
+        ]
+      ]
+    },
+    wordquad: {
+      "intro": "Spela Gissa fyra ord gratis i webbläsaren: fyra dolda ord på fem bokstäver samtidigt, ett tangentbord och 9 försök. Varje ord du skriver hamnar på alla fyra brädena, och varje bräde färgar det utifrån sitt eget svar, så en bra gissning kan avslöja flera ord på en gång. Byt till 8 ord för den stora utmaningen med 13 försök, kom tillbaka till dagens pussel (samma fyra ord för alla, varje dag) och tryck på Lär mig när du kört fast: Hops väljer brädet som är närmast att lösas och visar ett ord som passar.",
+      "howTo": [
+        "Skriv ett riktigt ord på fem bokstäver och tryck på Enter. Det hamnar på alla fyra brädena samtidigt.",
+        "Varje bräde färgar gissningen utifrån sitt eget dolda ord: orange = rätt bokstav på rätt plats, blågrön (med en prick) = finns i ordet men på en annan plats, mörk = finns inte i ordet.",
+        "Ett bräde är löst när du skriver dess ord. Då stannar det, och de andra brädena fortsätter.",
+        "Lös alla fyra inom 9 försök för att vinna. I läget med 8 ord har du 13 försök för åtta bräden.",
+        "Tangentbordet visar en liten ruta per bräde, så du ser direkt vad varje bokstav gjorde på varje bräde."
+      ],
+      "tips": [
+        "Börja med två eller tre ord med olika vanliga bokstäver, till exempel SPELA och TRYCK: tillsammans testar de tio bokstäver på varje bräde.",
+        "Efter de första orden: avsluta brädet med så få möjliga ord kvar, och använd sedan det du lärt dig där på de andra.",
+        "Slösa inte dina sista försök på bräden du inte kan lösa än: sikta varje gissning mot ett bräde där den kan vara svaret.",
+        "Håll koll på rutorna på tangentbordet: en bokstav som är mörk på tre bräden och orange på ett visar exakt var den hör hemma.",
+        "Håller du på att lära dig? Tryck på Lär mig: Hops säger vilket bräde du ska jobba med och ett ord som passar alla ledtrådar. Spel med handledning räknas ändå som vinster."
+      ],
+      "faq": [
+        [
+          "Hur spelar man Gissa fyra ord?",
+          "Skriv ett ord på fem bokstäver och tryck på Enter. Gissningen visas på alla fyra brädena, och varje bräde färgar den utifrån sitt eget dolda ord. Hitta alla fyra orden på 9 försök för att vinna."
+        ],
+        [
+          "Hur många försök får man?",
+          "9 försök för fyra ord och 13 försök för åtta ord. Ett bräde stannar så fort du har löst det."
+        ],
+        [
+          "Finns det ett dagligt pussel?",
+          "Ja. Dagens pussel består av fyra ord, samma för alla på ditt språk varje dag, med en svit på GameLake."
+        ],
+        [
+          "Vad visar tangentbordet?",
+          "Varje tangent har en liten ruta per bräde: orange, blågrön eller mörk beroende på vad bokstaven gjorde på det brädet, och en tom ruta när brädet är löst."
+        ],
+        [
+          "Är det som Quordle och Octordle?",
+          "Det är samma idé: att lösa flera ord på fem bokstäver samtidigt med gemensamma gissningar, men med GameLakes egna ordlistor på 8 språk och ett gratis dagligt pussel."
+        ]
+      ]
+    },
+    flags: {
+      "intro": "Spela Flaggquiz gratis online i webbläsaren: gissa vilket land varje flagga tillhör och ta dig uppåt nivå för nivå. Lätt använder de mest kända flaggorna med 4 svarsalternativ, Medel använder alla 194 länder med liknande alternativ från samma kontinent, och på Svår skriver du landets namn. Prova sedan Dagens land: gissa dagens land utifrån konturen på 6 försök, och efter varje gissning ser du avstånd, riktning och hur nära du är.",
+      "howTo": [
+        "Välj Lätt, Medel eller Svår. En flagga dyker upp och du väljer (eller skriver) vilket land den tillhör.",
+        "Varje nivå har 10 flaggor: svara rätt på 8 för att klara den och låsa upp nästa, med allt mer okända flaggor ju längre du kommer. Tre fel och nivån är slut.",
+        "På Medel ligger de felaktiga alternativen på samma kontinent, så flaggorna liknar varandra mer.",
+        "I Dagens land skriver du ett land för att gissa dagens kontur. Varje gissning visar hur många km bort svaret ligger, en pil som pekar mot det och ett närhetsvärde (100 % = rätt).",
+        "Lär mig: i quizet säger Hops vilken kontinent landet ligger på och tar bort två felaktiga svar. I Dagens land ger han först kontinenten, sedan första bokstaven och sist flaggan."
+      ],
+      "tips": [
+        "Lär dig flaggor i familjer: de nordiska korsen, de panarabiska färgerna rött, vitt, svart och grönt, de panafrikanska färgerna grönt, gult och rött och de panslaviska färgerna vitt, blått och rött.",
+        "Titta på detaljerna som skiljer tvillingflaggor åt: Tchad och Rumänien är nästan likadana, men Andorra och Moldavien har ett vapen i mitten.",
+        "I Dagens land är det smart att börja med ett stort, centralt land för att snabbt få en riktning. Följ sedan pilen.",
+        "Ett närhetsvärde över 90 % betyder en granne: tänk på länderna som delar gräns med din gissning.",
+        "Spela Dagens land varje dag: landet är detsamma för alla, och din svit växer."
+      ],
+      "faq": [
+        [
+          "Hur spelar man Flaggquiz?",
+          "En flagga dyker upp och du väljer vilket land den tillhör bland 4 alternativ (eller skriver namnet på Svår). Varje nivå har 10 flaggor. Svara rätt på 8 för att klara den och låsa upp nästa nivå."
+        ],
+        [
+          "Hur många flaggor finns det?",
+          "194 länder, från de största till de minsta. Lätt använder ungefär 130 av de största och mest kända."
+        ],
+        [
+          "Vad är Dagens land?",
+          "Ett land som du gissar utifrån konturen på 6 försök. Efter varje gissning ser du avståndet i km, riktningen och hur nära du är. Det är samma land för alla varje dag."
+        ],
+        [
+          "Måste jag skriva landsnamnen på engelska?",
+          "Nej, skriv på svenska. Vanliga förkortningar som USA eller UK fungerar också, och listan föreslår namn medan du skriver."
+        ],
+        [
+          "Är det som Worldle?",
+          "Dagens land fungerar på samma sätt (en kontur, avstånd och riktning), och flaggquizet är ett separat läge med tre nivåer."
+        ]
+      ]
+    },
+    mapquiz: {
+      "intro": "Spela Geografiquiz gratis online i webbläsaren: ett lands namn visas och du trycker på det på kartan. Lär dig Europa, Afrika, Asien, Mellanöstern, Nordamerika, Centralamerika, Sydamerika, Oceanien eller hela världen nivå för nivå, med de största länderna först och de mindre ju högre du kommer. På Svår ska du skriva namnet på landet som lyser upp, och Dagens pussel ger alla samma 10 länder på världskartan.",
+      "howTo": [
+        "Välj karta högst upp: Världen eller en region som Europa eller Afrika.",
+        "Ett lands namn visas ovanför kartan. Tryck på landet. Du får 3 tryck per land, och efter ett felaktigt tryck ser du vilket land du träffade.",
+        "Varje nivå har 10 länder: hitta 8 för att klara den och låsa upp nästa. De första nivåerna har de största länderna, de senare de små.",
+        "Zooma med två fingrar, mushjulet eller knapparna + och −, och dra för att flytta dig. Mycket små länder är markerade med en cirkel som du kan trycka på.",
+        "Svår: ett land lyser upp och du skriver dess namn, med förslag medan du skriver. Lär mig ritar en ring runt området där landet ligger (på Svår får du första bokstaven)."
+      ],
+      "tips": [
+        "Lär dig en region genom att börja med de stora länderna och placera sedan de små mellan dem: Slovenien ligger mellan Italien, Österrike och Kroatien, och Rwanda och Burundi ligger mellan Uganda, Tanzania och Kongo-Kinshasa.",
+        "Använd kuster och hav som riktmärken: vilka länder som gränsar till Östersjön, Röda havet eller Karibien är lättare att komma ihåg än gränser på land.",
+        "När du missar, läs namnet på landet du tryckte på: det visar åt vilket håll du ska titta härnäst.",
+        "Zooma in innan du trycker på ett litet land, så träffar du rätt på första försöket.",
+        "Spela Dagens pussel varje dag: 10 länder från hela världen, samma för alla."
+      ],
+      "faq": [
+        [
+          "Hur spelar man Geografiquiz?",
+          "Ett lands namn visas och du trycker på det på kartan. Du har 3 tryck per land. Hitta 8 av de 10 länderna på en nivå för att klara den."
+        ],
+        [
+          "Vilka kartor finns det?",
+          "Världen, Europa, Afrika, Asien, Mellanöstern, Nordamerika, Centralamerika och Karibien, Sydamerika och Oceanien."
+        ],
+        [
+          "Hur trycker jag på ett mycket litet land?",
+          "Zooma in med två fingrar, mushjulet eller knappen +. Små länder som Malta, Monaco eller önationerna i Stilla havet har också en cirkel som du kan trycka på."
+        ],
+        [
+          "Vad är Svår-läget?",
+          "Ett land lyser upp på kartan och du skriver dess namn på svenska. Förslag visas medan du skriver."
+        ],
+        [
+          "Finns det ett dagligt pussel?",
+          "Ja: 10 länder på världskartan, samma för alla varje dag. Dela ditt resultat och kom tillbaka imorgon för 10 nya."
+        ]
+      ]
+    },
+    briscola: {
+      "intro": "Spela Briscola gratis i webbläsaren mot Hops: det italienska stickspelet för två spelare, eller fyra i par (2 mot 2). Du lägger ett kort per tur med en italiensk lek på 40 kort, tar stick med det högsta kortet i utspelad färg eller med trumf och samlar ess och treor. Först till 61 av 120 poäng vinner. Välj Lätt, Medel eller Svår, tryck på Lär mig för en ledtråd eller öppna ett onlinebord med en vän.",
+      "howTo": [
+        "Den italienska leken har 40 kort i fyra färger (mynt, bägare, svärd, klubbor): ess, 2 till 7, knekt, riddare och kung. Alla får 3 kort och ett kort vänds upp under leken: dess färg är trumf.",
+        "Spelaren till vänster om given spelar ut först (mot Hops är det du). Alla lägger ett kort per stick, och du måste inte bekänna färg.",
+        "Det högsta kortet i utspelad färg tar sticket, om inte någon spelat trumf: då vinner den högsta trumfen. Ordningen är ess, 3, kung, riddare, knekt, 7, 6, 5, 4, 2.",
+        "Vinnaren tar korten, drar först och spelar ut nästa stick. Mot slutet tar den som drar sist upp det uppvända trumfkortet.",
+        "Poäng: ess 11, trea 10, kung 4, riddare 3, knekt 2, resten 0 (120 totalt). Med 61 eller mer vinner du; 60–60 blir oavgjort."
+      ],
+      "tips": [
+        "Spela ut lågt: lägg ett kort utan poäng och spara trumf, ess och treor till senare.",
+        "Ta sticket med en liten trumf när det innehåller ett ess eller en trea, inte för ett par poäng.",
+        "Slösa inte trumf på ett stick värt 0: släpp det med ett billigt kort.",
+        "Räkna ess och treor: när de är slut är dina kungar de bästa korten som finns kvar.",
+        "I par: ge ditt lag ett kort med poäng när sticket redan är på väg att gå till er.",
+        "När leken är slut ligger allt öppet: räkna vad som finns kvar och spela de tre sista sticken noga.",
+        "Ny på spelet? Tryck på Lär mig: Hops visar vilket kort du ska spela och varför. Spel med coachning är övning och räknas inte som vinster."
+      ],
+      "faq": [
+        [
+          "Hur spelar man Briscola?",
+          "Alla får 3 kort och en trumffärg vänds upp. Ni lägger ett kort i taget; det högsta kortet i utspelad färg tar sticket, om inte någon spelar trumf. Vinnaren tar korten, drar och spelar ut nästa. Till sist vinner den som har 61 eller fler av de 120 poängen."
+        ],
+        [
+          "Hur många kort får man i Briscola?",
+          "3 kort var, från en italiensk lek på 40 kort. Efter varje stick drar du upp till 3 kort igen tills leken är slut."
+        ],
+        [
+          "Hur många poäng är varje kort värt i Briscola?",
+          "Ess 11, trea 10, kung 4, riddare 3, knekt 2. De andra korten (2, 4, 5, 6, 7) är inte värda något. Det finns 120 poäng totalt."
+        ],
+        [
+          "Kan man spela Briscola med 4 spelare?",
+          "Ja: 2 mot 2 i par, där du sitter mitt emot din partner. Du och din partner lägger ihop era poäng."
+        ],
+        [
+          "Vad är briscola?",
+          "Trumffärgen: kortet som vänds upp under leken avgör den. Alla trumfkort slår kort i andra färger."
+        ]
+      ]
+    },
+    machiavelli: {
+        "intro": "Spela Machiavelli gratis i webbläsaren mot Hops: det italienska rummyspelet för två till fyra spelare där bordet är gemensamt och du får plocka isär och bygga om det. Lägg minst ett kort från handen varje tur, dela sekvenser, låna kort från grupper och byt ut jokrar, så länge alla kombinationer är giltiga när du är klar. Kan du inte spela? Dra ett kort. Först med att bli av med alla kort vinner.",
+        "howTo": [
+              "Alla får 13 kort från två lekar plus fyra jokrar (108 kort). Resten blir dragleken och bordet är tomt från början.",
+              "På din tur får du ordna om alla kombinationer på bordet: dela sekvenser, foga ihop dem, flytta kort mellan kombinationer och lägga till kort från handen.",
+              "När du är klar måste varje kombination vara giltig: en grupp på 3 eller 4 kort av samma valör i olika färger, eller en sekvens på 3 kort eller fler i samma färg i följd. Ess är lågt eller högt, aldrig båda (dam, kung, ess går bra, kung, ess, 2 går inte). En joker per kombination.",
+              "Du måste lägga minst ett kort från handen och får inte förlora något kort från bordet. Kan du inte (eller vill inte) drar du ett kort och din tur tar slut.",
+              "Bli först av med alla kort för att vinna. Om leken tar slut och ingen kan spela vinner den som har minst poäng kvar på handen."
+        ],
+        "tips": [
+              "Leta efter ett sätt att spela ett kort i taget: att lägga till ett enda kort i en kombination är det säkraste draget.",
+              "Dela en lång sekvens (7 kort eller fler) i två för att frigöra ett mittenkort till en egen grupp.",
+              "Låna ett kort från en grupp på fyra, eller från änden av en sekvens på fyra eller fler, för att bygga en ny kombination med två kort från handen.",
+              "Spara en joker till draget som låter dig gå ut; med en joker kan du också ta ett kort från bordet.",
+              "Byt ut en joker i en kombination mot det riktiga kortet och använd sedan jokern någon annanstans.",
+              "När en motståndare har få kort kvar: spela de kort som passar på bordet nu, för om du väntar hinner de bli klara först.",
+              "Ny på spelet? Tryck på Lär mig: Hops visar nästa kort att spela och var. Spel med coachning är övning och räknas inte som vinster."
+        ],
+        "faq": [
+              [
+                    "Hur spelar man Machiavelli?",
+                    "Alla får 13 kort från två lekar plus fyra jokrar. På din tur får du ordna om hela bordet, så länge varje kombination är giltig i slutet och du lägger till minst ett kort från handen. Kan du inte det drar du ett kort. Den som först blir av med alla kort vinner."
+              ],
+              [
+                    "Hur många kort delar man ut i Machiavelli?",
+                    "13 kort till varje spelare, från en kortlek på 108 kort (två lekar och fyra jokrar). Resten blir dragleken."
+              ],
+              [
+                    "Får jag ta kort från andra kombinationer?",
+                    "Ja. Du kan flytta vilket kort som helst från en kombination till en annan, dela sekvenser och foga ihop kombinationer, så länge varje kombination är giltig när din tur är slut."
+              ],
+              [
+                    "Vad gör en joker?",
+                    "Den kan ersätta vilket kort som helst, en per kombination. Om du har det riktiga kortet kan du lägga det på jokerns plats och använda jokern någon annanstans."
+              ],
+              [
+                    "Vad händer om ingen kan spela?",
+                    "När leken är slut och alla måste passa vinner den som har minst poäng kvar på handen (ess 11, tia och klädda kort 10, joker 25, övriga kort deras valör)."
+              ]
+        ]
+  },
+    crazyeights: {
+      intro:
+        "Spela Vändåtta gratis online, kortspelsklassikern för alla: matcha översta kortet i färg eller siffra, lägg en åtta för att byta färg och bli först med att bli av med alla kort. Välj Klassiska regler, Actionregler med ta-två-, hoppa-över- och vändkort, eller de tyska och polska varianterna Mau Mau och Makao. Spela mot Hops och hans vänner på Lätt, Medel eller Svår, eller med upp till tre vänner online.",
+      howTo: [
+        "Alla får 7 kort (6 i Mau Mau, 5 i Makao) och ett kort läggs upp som start på kasthögen.",
+        "När det är din tur lägger du ett kort som matchar översta kortet i färg eller siffra. Tryck på kortet, eller på dragbunten om du inte kan (eller inte vill) lägga.",
+        "Passar kortet du drog kan du lägga det direkt, annars är din tur slut.",
+        "Jokerkorten byter färg: åttan i Klassisk och Action, knekten i Mau Mau, esset i Makao. Välj färg när du har lagt kortet.",
+        "Actionkort: i Actionreglerna är 2 = ta två, dam = hoppa över och ess = vänd håll. I Mau Mau är 7 = ta två och 8 = hoppa över. I Makao får 2, 3 och hjärterkungen och spaderkungen nästa spelare att dra kort, 4 gör att man står över och knekten kräver en valör. Svara på ett dragkort med ett nytt så skickar du straffet vidare.",
+        "Har du bara ett kort kvar? Tryck på sista-kortet-knappen (Mau! eller Makao!) innan du lägger, annars får du straffkort. Först med att lägga sitt sista kort vinner.",
+      ],
+      tips: [
+        "Spara ditt jokerkort till när du kör fast eller ska gå ut: det är din räddning.",
+        "Byt till den färg du har flest av, så att du fortsätter ha drag.",
+        "Spara ett dragkort: när någon drar +2 på dig kan du skicka det vidare i stället för att dra.",
+        "Håll koll på hur många kort de andra har: träffa den som har ett eller två kort kvar med ett dragkort eller hoppa över-kort.",
+        "Bli av med höga kort tidigt: det är de som kostar poäng om någon annan går ut.",
+        "Vill du lära dig? Tryck på Lär mig: Hops visar vilket kort du ska lägga och förklarar varför. Spel med handledning är träning och räknas inte som vinster.",
+      ],
+      faq: [
+        ["Hur spelar man Vändåtta?", "Du matchar översta kortet på kasthögen i färg eller siffra. Åttor är jokrar: lägg en på vad som helst och välj nästa färg. Kan du inte lägga drar du ett kort. Den som först blir av med alla sina kort vinner."],
+        ["Är Vändåtta samma sak som Uno?", "Uno är ett varumärkesspel som bygger på Vändåtta. Här spelar du med en vanlig kortlek: välj Actionreglerna för ta-två-, hoppa över- och vändkort i samma anda."],
+        ["Vilka regler gäller i Mau Mau och Makao?", "Det är de tyska och polska varianterna. I Mau Mau är knekten joker, en sjua gör att nästa spelare drar 2 kort och en åtta gör att den står över. I Makao får tvåor, treor och hjärterkungen och spaderkungen spelarna att dra kort, en fyra gör att de står över, knekten kräver en valör och esset byter färg."],
+        ["Vad händer om jag glömmer att ropa på sista kortet?", "Du får ett straff: 2 kort, eller 5 i Makao. Tryck på knappen innan du lägger ditt näst sista kort."],
+        ["Kan jag spela Vändåtta med vänner?", "Ja. Välj Online, sedan Spela mot en vän och skicka länken: upp till fyra personer vid samma bord, och Hops vänner fyller de tomma platserna. Värden väljer reglerna."],
+        ["Är det gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto."],
+      ],
+    },
+    scala40: {
+      intro:
+        "Spela Scala 40 gratis online mot Hops: det italienska rummy-spelet för två till fyra spelare med två kortlekar och fyra jokrar. Öppna med 40 poäng, lägg till på valfri kombination på bordet, byt ut jokrar mot det riktiga kortet och bli först ut. Når du 101 åker du ut, så varje giv räknas. Tryck på Lär mig så visar Hops bästa draget, eller spela online mot vänner.",
+      howTo: [
+        "Varje spelare får 13 kort från två kortlekar plus fyra jokrar. Ett kort läggs upp som start på kasthögen.",
+        "När det är din tur drar du från leken, eller tar översta kastade kortet om du kan använda det direkt (för att öppna, eller i en kombination när du har öppnat).",
+        "Din första utläggning måste vara värd 40 poäng eller mer på en gång: grupper om 3–4 kort med samma valör i olika färger, eller sviter om 3 kort eller fler i samma färg. Ess är låga eller höga, aldrig båda (D-K-E går, K-E-2 går inte). Ess 11 (1 i E-2-3), klädda kort 10, en joker räknas som kortet den ersätter.",
+        "När du har öppnat får du lägga till kort på valfri kombination på bordet, även motståndarnas, lägga ut nya kombinationer och byta ut en joker mot det riktiga kortet den står för (du behåller jokern).",
+        "Avsluta din tur med att kasta ett kort. Töm handen för att gå ut. De andra räknar ihop korten de har kvar (ess 11, klädda kort 10, joker 25, 100 om de aldrig öppnade). Vid 101 är du ute; den som står kvar sist vinner.",
+      ],
+      tips: [
+        "Räkna dina poäng innan du öppnar: 40 är lättare med en grupp höga kort (tre kungar är 30) plus en svit.",
+        "Öppna inte för tidigt med precis 40: med en större hand kan du lägga till fler kort på en gång och gå ut snabbare.",
+        "Spara jokrar till sviter och grupper du inte får ihop: de kostar 25 poäng om du åker fast med dem på handen.",
+        "Ta det kastade kortet när det låter dig öppna eller avsluta en kombination; att ta det bara för att titta är inte tillåtet.",
+        "Byt ut en joker ur en kombination så fort du har det riktiga kortet: då får du ett jokerkort att använda.",
+        "Kasta höga kort du inte kan använda tidigt: ess och kungar på handen blir dyra.",
+        "Vill du lära dig? Tryck på Lär mig: Hops visar om du ska dra eller ta det kastade kortet, vad du ska öppna med och vad du ska kasta. Spel med handledning är träning och räknas inte som vinster.",
+      ],
+      faq: [
+        ["Hur spelar man Scala 40?", "Två till fyra spelare får 13 kort var från två kortlekar plus fyra jokrar. Du drar eller tar översta kastade kortet, lägger ut kombinationer (grupper med samma valör i olika färger, eller sviter i en färg) och kastar ett kort. Din första utläggning måste nå 40 poäng. Den som först tömmer handen vinner given; de andra får poäng för korten de har kvar, och den som når 101 åker ut."],
+        ["Varför heter det Scala 40?", "Scala betyder stege eller svit, och 40 är poängen du behöver för att öppna. Spelet är en rummyklassiker från Italien."],
+        ["Kan jag lägga till på motståndarnas kombinationer?", "Ja, när du har öppnat får du lägga till kort på valfri kombination på bordet, oavsett vem som lade ut den."],
+        ["Vad gör en joker?", "Den ersätter vilket kort som helst, en per kombination. Har du det riktiga kortet den ersatte kan du byta in det i kombinationen och ta jokern själv."],
+        ["Hur räknas poängen i en giv?", "Den som går ut får 0. Alla andra räknar ihop korten de har kvar: ess 11, tior och klädda kort 10, övriga kort sitt värde, joker 25. Den som aldrig öppnade får 100 i stället. Når du 101 är du ute."],
+      ],
+    },
+    pinochle: {
+      intro:
+        "Pinochle är det klassiska amerikanska kortspelet för två par med 48 kort, och du kan spela det gratis i webbläsaren. Du och din partner Shelly spelar mot Hops och Pip. Buda på hur många poäng ni tror att ert lag klarar, välj trumf, lägg ut dina meld och ta hem sticken med ess, tior och kungar i. Välj Lätt, Medel eller Svår, lär dig under spelets gång med Lär mig, eller spela Pinochle online med upp till tre vänner.",
+      howTo: [
+        "48 kort: två av varje 9, knekt, dam, kung, 10 och ess i alla färger, 12 kort var. Korten rankas ess, 10, kung, dam, knekt, 9. Din partner sitter mitt emot dig.",
+        "Buda hur många poäng ert lag tar med meld och stick. Budgivningen börjar på 250 och höjs med 10, och en pass gäller för gott.",
+        "Högstbjudaren väljer trumf och alla visar sina meld, till exempel en stege (150), ess i alla färger (100) eller en pinochle, spader dam och ruter knekt, Q♠ J♦ (40).",
+        "Bekänn färg och slå det vinnande kortet om du kan. Har du inte färgen måste du trumfa.",
+        "Ess, tior och kungar i sticken ger 10 poäng var, och sista sticket ger 10 till. Nå ert bud med meld plus stickpoäng, annars går ni bet. Först till 1500 vinner.",
+      ],
+      tips: [
+        "Räkna innan du budar: dina meld med din bästa färg som trumf, ungefär 100 till 150 från sticken och lite extra för partnerns meld.",
+        "En lång trumffärg med ess är värd mer än den ser ut: dra ut motståndarnas trumf först, sedan är dina ess och tior säkra.",
+        "Spela ut dina ess i sidofärgerna tidigt, innan motståndarna tar slut på färgen och kan trumfa dem.",
+        "När din partner säkert vinner ett stick kan du lägga på en poängkort: en kung eller en tia ger laget 10 poäng till. När motståndarna vinner spelar du en 9:a, knekt eller dam.",
+        "Du måste ta sticket om du kan, så ett lågt utspel gör att spelarna efter dig måste lägga sina stora kort.",
+        "Kom ihåg de meld du har sett: korten finns kvar på deras händer. Den som visade ess i alla färger har ett ess i varje färg.",
+        "Nybörjare? Tryck på Lär mig: Hops föreslår ett bud, trumffärgen eller kortet att spela och förklarar varför på en rad. Spel med hjälp räknas som övning och ger inga vinster.",
+      ],
+      faq: [
+        ["Hur spelar man Pinochle?", "Fyra spelare i två par får 12 kort var ur en lek med 48 kort. Ni budar på hur många poäng ert lag tar, högstbjudaren väljer trumf, alla visar sina meld och sedan spelas 12 stick: bekänn färg, slå det vinnande kortet om du kan och trumfa när du saknar färgen. Ess, tior och kungar i sticken ger 10 poäng var. Laget som vunnit budet måste nå det med meld plus stickpoäng, annars går det bet."],
+        ["Hur många kort är det i en Pinochle-lek?", "48: två av varje 9, knekt, dam, kung, 10 och ess i alla fyra färger. I Pinochle slår tian kungen och står strax under esset."],
+        ["Vad är en pinochle?", "Spader dam tillsammans med ruter knekt, värd 40 poäng i meld. Båda spader damerna med båda ruter knektarna blir en dubbel pinochle, värd 300."],
+        ["Vad är meld värda i Pinochle?", "Stege (A, 10, K, Q, J i trumf) 150; ess i alla färger (ett i varje färg) 100, dubbelt 1000; kungar i alla färger 80; damer i alla färger 60; knektar i alla färger 40; pinochle 40, dubbel 300; kungligt par (kung och dam i trumf) 40; par (kung och dam i en annan färg) 20; dix (9 i trumf) 10."],
+        ["Vad betyder det att gå bet i Pinochle?", "Laget som vunnit budet går bet när dess meld plus stickpoängen blir lägre än budet. Det får inga poäng den given och budet dras av från poängen."],
+        ["Måste man spela ett högre kort i Pinochle?", "Ja. Om du kan bekänna färg måste du slå det kort som vinner sticket när du kan, även din partners. Saknar du färgen måste du trumfa, och överträumfa om du kan."],
+        ["Kan jag spela Pinochle online med vänner?", "Ja. Välj Spela online, sedan Spela mot en vän, välj 2, 3 eller 4 spelare och skicka länken. Partnerna sitter mitt emot varandra, Hops och hans vänner tar tomma platser och bordet kontrollerar varje bud och kort. Onlinespel spelas till 1000."],
+        ["Är Pinochle gratis?", "Ja. Spela gratis i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan konto. Ditt spel sparas om du lämnar det mitt i."],
+      ],
+    },
+  },
+};
+
+export default sv;

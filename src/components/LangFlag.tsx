@@ -78,4 +78,20 @@ const FLAGS: Record<Locale, React.ReactNode> = {
       <rect y="12" width="24" height="12" fill="#DC143C" />
     </>
   ),
+  // Dutch: red, white, blue
+  nl: (
+    <>
+      <rect width="24" height="8" fill="#AE1C28" />
+      <rect y="8" width="24" height="8" fill="#fff" />
+      <rect y="16" width="24" height="8" fill="#21468B" />
+    </>
+  ),
+  // Swedish: yellow Nordic cross on blue
+  sv: (
+    <>
+      <rect width="24" height="24" fill="#006AA7" />
+      <rect x="7" width="4" height="24" fill="#FECC02" />
+      <rect y="10" width="24" height="4" fill="#FECC02" />
+    </>
+  ),
 };

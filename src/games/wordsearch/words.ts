@@ -73,4 +73,20 @@ export const themes: Record<Locale, Theme[]> = {
     { id: "sports", name: "Sport", words: ["SIATKA", "TENIS", "HOKEJ", "BOKS", "GOLF", "RUGBY", "KARATE", "JUDO", "POLO", "SZACHY", "SKOKI", "BIEGI", "KRYKIET", "SURFING"] },
     { id: "home", name: "W domu", words: ["SOFA", "LAMPA", "ZEGAR", "LUSTRO", "PODUSZKA", "OKNO", "DRZWI", "DYWAN", "CZAJNIK", "KOC", "REGAL", "SZAFA", "FOTEL", "KANAPA"] },
   ],
+  nl: [
+    { id: "lake", name: "Leven aan het meer", words: ["KIKKER", "LELIE", "VIJVER", "EEND", "RIET", "ZWAAN", "VIS", "KRAB", "OTTER", "SCHILDPAD", "BEVER", "REIGER", "GOLFJE", "EILAND"] },
+    { id: "animals", name: "Dieren", words: ["TIJGER", "ZEBRA", "PANDA", "KOALA", "PAARD", "AAP", "KONIJN", "GIRAF", "PINGUIN", "DOLFIJN", "LEEUW", "BEER", "WOLF", "KAMEEL"] },
+    { id: "fruit", name: "Fruit", words: ["APPEL", "MANGO", "DRUIF", "CITROEN", "PERZIK", "KERS", "BANAAN", "ANANAS", "MELOEN", "KIWI", "PEER", "PRUIM", "PAPAJA", "KOKOSNOOT"] },
+    { id: "weather", name: "Weer", words: ["REGEN", "SNEEUW", "WIND", "WOLK", "STORM", "ZONNIG", "DONDER", "REGENBOOG", "MIST", "VORST", "BRIES", "HAGEL", "NEVEL", "BLIKSEM"] },
+    { id: "sports", name: "Sport", words: ["VOETBAL", "TENNIS", "HOCKEY", "BOKSEN", "GOLF", "RUGBY", "CRICKET", "SKIEN", "SURFEN", "ROEIEN", "SCHAKEN", "KARATE", "JUDO", "POLO"] },
+    { id: "home", name: "In huis", words: ["TAFEL", "STOEL", "LAMP", "BANK", "KLOK", "SPIEGEL", "KUSSEN", "RAAM", "DEUR", "OVEN", "PLANK", "TAPIJT", "KETEL", "DEKEN"] },
+  ],
+  sv: [
+    { id: "lake", name: "Livet vid sjön", words: ["PADDA", "LILJA", "DAMM", "ANDA", "VASS", "SVAN", "FISK", "KRABBA", "UTTER", "KANOT", "ABBORRE", "GÄDDA", "STRAND", "BRYGGA"] },
+    { id: "animals", name: "Djur", words: ["TIGER", "ZEBRA", "PANDA", "KOALA", "GEPARD", "APA", "KANIN", "GIRAFF", "PINGVIN", "DELFIN", "LEJON", "ELEFANT", "VARG", "KAMEL"] },
+    { id: "fruit", name: "Frukt", words: ["BANAN", "MANGO", "DRUVA", "CITRON", "PERSIKA", "PLOMMON", "APELSIN", "MELON", "KIWI", "ANANAS", "PAPAYA", "KOKOS", "LIME", "FIKON"] },
+    { id: "weather", name: "Väder", words: ["REGN", "VIND", "MOLN", "STORM", "SOLIGT", "TORDON", "DIMMA", "DIS", "FROST", "BRIS", "HAGEL", "DUGG", "BLIXT", "SOL"] },
+    { id: "sports", name: "Sport", words: ["FOTBOLL", "TENNIS", "HOCKEY", "BOXNING", "GOLF", "RUGBY", "KRICKET", "SKIDOR", "SURFING", "RODD", "SCHACK", "KARATE", "JUDO", "BANDY"] },
+    { id: "home", name: "Hemma", words: ["BORD", "STOL", "LAMPA", "SOFFA", "KLOCKA", "SPEGEL", "KUDDE", "GARDIN", "TRAPPA", "UGN", "HYLLA", "MATTA", "FILT", "TAVLA"] },
+  ],
 };

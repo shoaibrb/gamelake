@@ -28,6 +28,8 @@ const T: Record<Locale, { kicker: string; how: string; music: string; sound: str
   de: { kicker: "Ein Spiel zu zweit", how: "So geht's", music: "Musik", sound: "Ton", together: "Zusammen gespielt" },
   pl: { kicker: "Gra dla dwojga", how: "Jak grać", music: "Muzyka", sound: "Dźwięk", together: "Zagrane razem" },
   it: { kicker: "Un gioco per due", how: "Come si gioca", music: "Musica", sound: "Suono", together: "Giocato insieme" },
+  nl: { kicker: "Een spel voor twee", how: "Zo gaat het", music: "Muziek", sound: "Geluid", together: "Samen gespeeld" },
+  sv: { kicker: "Ett spel för två", how: "Så går det till", music: "Musik", sound: "Ljud", together: "Spelat tillsammans" },
 };
 
 const tracks = new Map<string, ReturnType<typeof romanceTrack>>();

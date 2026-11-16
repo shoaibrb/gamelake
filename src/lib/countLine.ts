@@ -23,6 +23,8 @@ const WORDS: Record<Locale, W> = {
   de: { games: (n) => `${n} ${n === 1 ? "SPIEL" : "SPIELE"}`, online: (n, all) => (all && n > 1 ? `ALLE ${n} ONLINE` : `${n} ONLINE`), daily: (n) => `${n} TÄGLICH`, players: (a, b) => `${a}–${b} SPIELER` },
   it: { games: (n) => `${n} ${n === 1 ? "GIOCO" : "GIOCHI"}`, online: (n, all) => (all && n > 1 ? `TUTTI E ${n} ONLINE` : `${n} ONLINE`), daily: (n) => `${n} ${n === 1 ? "GIORNALIERO" : "GIORNALIERI"}`, players: (a, b) => `DA ${a} A ${b} GIOCATORI` },
   pl: { games: (n) => `${n} ${plPl(n, "GRA", "GRY", "GIER")}`, online: (n, all) => (all && n > 1 ? `WSZYSTKIE ONLINE` : `${n} ONLINE`), daily: (n) => `${n} ${plPl(n, "CODZIENNA", "CODZIENNE", "CODZIENNYCH")}`, players: (a, b) => `${a}–${b} GRACZY` },
+  nl: { games: (n) => `${n} ${n === 1 ? "SPEL" : "SPELLEN"}`, online: (n, all) => (all && n > 1 ? `ALLE ${n} ONLINE` : `${n} ONLINE`), daily: (n) => `${n} DAGELIJKS`, players: (a, b) => `${a}–${b} SPELERS` },
+  sv: { games: (n) => `${n} ${n === 1 ? "SPEL" : "SPEL"}`, online: (n, all) => (all && n > 1 ? `ALLA ${n} ONLINE` : `${n} ONLINE`), daily: (n) => `${n} DAGLIGA`, players: (a, b) => `${a}–${b} SPELARE` },
 };
 
 /** "18 GAMES · 14 ONLINE · 4 DAILY" for a list of games (online and daily parts left out when 0; daily only when asked). */

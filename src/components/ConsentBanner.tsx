@@ -72,6 +72,22 @@ const TEXT: Record<Locale, { title: string; body: string; accept: string; declin
     more: "Polityka prywatności",
     settings: "Ustawienia cookies",
   },
+  nl: {
+    title: "Cookies",
+    body: "We gebruiken analytische cookies om te zien welke spellen populair zijn. Jij kiest, wat je ook kiest.",
+    accept: "Accepteren",
+    decline: "Weigeren",
+    more: "Privacybeleid",
+    settings: "Cookie-instellingen",
+  },
+  sv: {
+    title: "Kakor",
+    body: "Vi använder analyskakor för att se vilka spel som är älskade. Du bestämmer, oavsett vad du väljer.",
+    accept: "Godkänn",
+    decline: "Avvisa",
+    more: "Integritetspolicy",
+    settings: "Cookie-inställningar",
+  },
 };
 
 /** The footer link that reopens the choice. */

@@ -266,7 +266,67 @@ const it: RewardsStrings = {
   later: "Dopo",
 };
 
-export const rewardsStrings: Record<Locale, RewardsStrings> = { en, es, pt, tr, fr, de, pl, it };
+const nl: RewardsStrings = {
+  title: "Beloningen",
+  open: "Bekijk alle beloningen",
+  sub: "Ontgrendel ze door te levelen en badges te verdienen.",
+  tabs: { avatar: "Avatars", back: "Kaartruggen", ball: "Golfballen", frame: "Kaders", title: "Titels" },
+  kindNote: { avatar: "Je plaatje op ranglijsten en aan online tafels", back: "Gebruikt in je kaartspellen", ball: "Minigolf, solo en online", frame: "Rond je naam op ranglijsten", title: "Staat onder je naam" },
+  on: "AAN",
+  use: "Gebruik",
+  level: (n) => `Level ${n}`,
+  earn: (b) => `Badge: ${b}`,
+  toLevel: (need, n) => `${need} XP tot level ${n}`,
+  newUnlock: "Nieuwe beloning",
+  useNow: "Gebruik nu",
+  equipped: "In gebruik",
+  next: (name, n) => `Volgende beloning: ${name} op level ${n}`,
+  lastWeek: "#1 vorige week",
+  noTitle: "Geen titel",
+  names: {
+    cane: "Zuurstok", flurry: "Flurry", ginger: "Ginger", "holiday-hero": "Feestheld",
+    letter: "Brief", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
+    classic: "Klassiek", felt: "Speelkleed groen", ruby: "Robijnwapen", vinyl: "Vinyl", starry: "Sterrennacht", prism: "Prisma",
+    white: "Klassiek wit", sunny: "Zonnig", candy: "Snoep", mint: "Munt", neon: "Neon", galaxy: "Galaxy",
+    none: "Geen kader", leaf: "Blad", rose: "Roos", ember: "Gloed", sky: "Lucht", violet: "Violet", aurora: "Aurora",
+  },
+  tiers: { c: "Gewoon", r: "Zeldzaam", e: "Episch", l: "Legendarisch" },
+  seenAs: "Zo zien anderen je",
+  unlockedAt: (n) => `Ontgrendeld op level ${n}`,
+  later: "Later",
+};
+
+const sv: RewardsStrings = {
+  title: "Belöningar",
+  open: "Se alla belöningar",
+  sub: "Lås upp dem genom att gå upp i nivå och samla märken.",
+  tabs: { avatar: "Avatarer", back: "Kortbaksidor", ball: "Golfbollar", frame: "Ramar", title: "Titlar" },
+  kindNote: { avatar: "Din bild på topplistor och vid onlinebord", back: "Används i dina kortspel", ball: "Minigolf, ensam och online", frame: "Runt ditt namn på topplistor", title: "Visas under ditt namn" },
+  on: "PÅ",
+  use: "Använd",
+  level: (n) => `Nivå ${n}`,
+  earn: (b) => `Märke: ${b}`,
+  toLevel: (need, n) => `${need} XP till nivå ${n}`,
+  newUnlock: "Ny belöning",
+  useNow: "Använd nu",
+  equipped: "Används",
+  next: (name, n) => `Nästa belöning: ${name} på nivå ${n}`,
+  lastWeek: "#1 förra veckan",
+  noTitle: "Ingen titel",
+  names: {
+    cane: "Polkagris", flurry: "Snöfall", ginger: "Pepparkaka", "holiday-hero": "Julhjälte",
+    letter: "Brev", blob: "Blobby", bot: "Bolt", cat: "Mochi", ghost: "Boo", astro: "Nova", fox: "Rusty", dragon: "Sparky", octo: "Inky", alien: "Zib",
+    classic: "Klassisk", felt: "Spelbordsgrön", ruby: "Rubinvapen", vinyl: "Vinyl", starry: "Stjärnnatt", prism: "Prisma",
+    white: "Klassisk vit", sunny: "Solig", candy: "Godis", mint: "Mint", neon: "Neon", galaxy: "Galax",
+    none: "Ingen ram", leaf: "Löv", rose: "Ros", ember: "Glöd", sky: "Himmel", violet: "Violett", aurora: "Aurora",
+  },
+  tiers: { c: "Vanlig", r: "Sällsynt", e: "Episk", l: "Legendarisk" },
+  seenAs: "Så ser andra dig",
+  unlockedAt: (n) => `Upplåst på nivå ${n}`,
+  later: "Senare",
+};
+
+export const rewardsStrings: Record<Locale, RewardsStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv };
 
 /** The display name of a reward: titles use the badge names (passed in), the rest come from `names`. */
 export function rewardName(s: RewardsStrings, kind: RewardKind, id: string, badges: Record<string, [string, string]>): string {

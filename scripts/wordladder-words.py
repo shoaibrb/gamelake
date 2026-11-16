@@ -32,7 +32,7 @@ from collections import defaultdict, deque
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "src", "games", "wordladder", "words")
 WG = os.path.join(ROOT, "src", "games", "wordguess", "words")
-LOCALES = ["en", "es", "pt", "tr", "fr", "de", "pl", "it"]
+LOCALES = ["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv"]
 LENGTHS = [3, 4, 5]
 
 ALPHABET = {
@@ -44,6 +44,8 @@ ALPHABET = {
     "tr": "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ",
     "pl": "AĄBCĆDEĘFGHIJKLŁMNŃOÓPQRSŚTUVWXYZŹŻ",
     "it": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "nl": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "sv": "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ",
 }
 VOWELS = {
     "en": "AEIOUY",
@@ -54,6 +56,8 @@ VOWELS = {
     "tr": "AEIİOÖUÜ",
     "pl": "AĄEĘIOÓUY",
     "it": "AEIOU",
+    "nl": "AEIOUY",
+    "sv": "AEIOUYÅÄÖ",
 }
 
 # Steps (par) per length: Easy 3 letters 3–4 steps, Medium 4 letters 4–5, Hard 5 letters 5–7.
@@ -82,6 +86,9 @@ def normalize(w, locale):
         u = w.upper()
     elif locale == "es":
         u = strip_marks(w.upper().replace("Ñ", "\u0001")).replace("\u0001", "Ñ")
+    elif locale == "sv":
+        u = w.upper().replace("Å", "\u0001").replace("Ä", "\u0002").replace("Ö", "\u0003")
+        u = strip_marks(unicodedata.normalize("NFC", u)).replace("\u0001", "Å").replace("\u0002", "Ä").replace("\u0003", "Ö")
     else:
         u = strip_marks(w.upper())
     u = unicodedata.normalize("NFC", u)
@@ -222,7 +229,7 @@ def read_dic(locale, src):
     low = set()  # forms of lowercase entries
     cap = {}  # German nouns: form -> True if the entry looks like a name or place
     stems = set()
-    lower_re = re.compile(r"^[a-zàâäçéèêëíìîïñóòôöúùûüığşœæąćęłńśźż]+$")
+    lower_re = re.compile(r"^[a-zàâäåçéèêëíìîïñóòôöúùûüığşœæąćęłńśźż]+$")
     cap_re = re.compile(r"^[A-ZÄÖÜ][a-zäöüß]+$")
     rude = set()  # forms of entries the dictionary marks "never suggest" (mostly crude words)
     names = set()  # capitalized entries: names and places (or, in German, also nouns)
@@ -320,6 +327,15 @@ EXTRA_BAD = {
     "pl": ["kurwa", "chuj", "pizda", "jebac", "jebać", "dupa", "dupy", "cipa", "cipka", "kutas", "pierd", "sraka", "srac", "srać", "szczac", "szczać", "gówno", "gowno", "szmata", "szmaty", "pedal", "pedał", "cwel", "dziwka", "dziwki", "zabic", "zabić", "zabij", "trup", "trupy", "smierc", "śmierć", "wojna", "bomba", "bomby", "narkotyk", "heroina", "koka", "seks", "sexy", "nazi", "gej", "pijak", "wódka", "wodka", "piwo", "wino", "krew", "nienawiść", "cyc", "cycki", "dupek", "fiut", "pieprz", "kupa", "sikac", "sikać", "rzygac", "rzygać", "pupa", "tyłek", "tylek", "idiota", "głupi", "glupi", "gruby", "brzydki"],
     "it": ["cazzo", "cazzi", "culo", "culi", "merda", "puttana", "troia", "troie", "figa", "fica", "fighe", "minchia", "stronzo", "stronza", "coglione", "porco", "vaffa", "sborra", "sega", "pompino", "nazi", "negro", "frocio", "ricchione", "checca", "bastardo", "bastarda", "puttano", "zoccola", "mignotta", "inculare", "scopare", "cesso", "cacca", "porno", "porco", "porci", "troie", "zoccole", "sesso", "pisello", "fregna", "fregare", "mignotte", "puttane"],
 }
+EXTRA_BAD.update({
+    "nl": ["kut", "lul", "pik", "kont", "hoer", "hoeren", "neuk", "neuken", "kanker", "tering", "tyfus", "klote", "slet", "sletten",
+           "flikker", "nikker", "mongool", "homo", "seks", "porno", "nazi", "pis", "pissen", "poep", "poepen", "schijt", "stront", "tiet",
+           "tieten", "lijk", "varken", "big", "biggen", "zwijn", "spek", "ham", "worst", "bacon", "salami"],
+    "sv": ["fan", "fitta", "kuk", "hora", "horor", "knulla", "knull", "skit", "skita", "piss", "pissa", "röv", "neger", "bög", "bögar",
+           "jävla", "jävel", "satan", "helvete", "porr", "sex", "nazi", "bajs", "kiss", "tutte", "pattar", "gris", "grisar", "svin",
+           "fläsk", "skinka", "bacon", "korv", "salami"],
+})
+
 # Crude or grim words: accepted when typed (if the dictionary has them), but never part of a planned route,
 # never a start or target, and never what Hops suggests.
 CRUDE = {
@@ -357,6 +373,14 @@ CRUDE = {
     "pl": ["kupa", "siki", "pierdy", "rzyg", "nagi", "naga", "nagie", "pijany", "zabity", "martwy", "martwa", "broń", "bron", "krwawy", "zwłoki", "zwloki", "cycek", "łono", "lono", "fajka", "sraczka"],
     "it": ["sesso", "sexy", "nudo", "nuda", "nudi", "nude", "gay", "morto", "morta", "morti", "morte", "morire", "uccidi", "uccide", "ucciso", "arma", "armi", "bomba", "bombe", "guerra", "sangue", "droga", "droghe", "vino", "birra", "rum", "gin", "ubriaco", "ubriaca", "odio", "stupido", "stupida", "idiota", "grasso", "grassa", "brutto", "brutta", "porco", "dio", "papa", "suora", "cacca", "pipi", "pisci", "rutto", "peto", "scoreggia", "vomito", "seno", "seni", "tette", "tetta", "bacio", "baci", "baciare", "culo", "natica", "natiche", "pene", "vagina", "orgia", "stupro", "tomba", "cadavere", "impicca"],
 }
+CRUDE.update({
+    "nl": ["dood", "dode", "doden", "moord", "bom", "bommen", "wapen", "oorlog", "bloed", "drugs", "wiet", "bier", "wijn", "jenever",
+           "dronken", "haat", "dom", "domme", "dik", "dikke", "lelijk", "god", "paus", "non", "kus", "kussen", "bil", "billen", "borst",
+           "borsten", "naakt", "sexy", "plas", "kots", "scheet", "gay", "lijk", "graf"],
+    "sv": ["död", "döda", "mord", "bomb", "bomber", "vapen", "krig", "blod", "drog", "droger", "öl", "vin", "sprit", "full", "hat",
+           "dum", "dumma", "tjock", "ful", "fula", "gud", "påve", "nunna", "kyss", "rumpa", "bröst", "naken", "sexig", "kiss", "spy",
+           "fis", "gay", "lik", "grav"],
+})
 # Names the dictionaries list as ordinary words.
 NAMES = {
     "en": ["don", "tom", "max", "lee", "ted", "ken", "eve", "sue", "bob", "john", "jack", "mike", "tony", "nick"],
@@ -368,6 +392,10 @@ NAMES = {
     "pl": ["adam", "ewa", "jan", "ola", "ala", "kuba", "piotr", "marek", "anna", "tomek", "basia", "kasia", "zosia", "jaś", "stas", "olek", "jola", "ela", "ada"],
     "it": ["luca", "marco", "paolo", "mario", "anna", "luigi", "carlo", "pietro", "giulia", "sara", "elena", "andrea", "franco", "piero", "gino", "rosa", "maria", "dino", "enzo", "nino", "toni", "lara", "elsa", "ugo", "ada", "eva", "ivo", "ida", "lia", "mimmo"],
 }
+NAMES.update({
+    "nl": ["jan", "piet", "kees", "henk", "anna", "emma", "eva", "lisa", "tom", "bart", "joop", "klaas", "inge", "ruud", "sem", "noah", "ties"],
+    "sv": ["anna", "eva", "lisa", "erik", "lars", "per", "nils", "olle", "maja", "elsa", "karl", "sven", "ulla", "ida", "max", "leo", "liam"],
+})
 NOT_ANSWER = {
     "en": ["ahem", "jeez", "gosh", "dang", "darn", "heck", "oops", "ouch", "hush", "thee", "sire", "mama", "scum", "yen", "doc", "cam", "sub", "rig", "thy", "cos", "aye", "gee", "yup", "woo", "boo", "con", "pro", "per", "nor", "bye", "yea", "aha", "via",
            "whoa", "gal", "gals", "lad", "sin", "gut", "hmm", "huh", "hey", "yeah", "okay", "nah", "yep", "nope", "wow", "ugh", "aah", "ooh", "uhh", "umm", "shh",
@@ -426,6 +454,17 @@ NOT_ANSWER = {
     "it": ["ciao", "ehi", "boh", "beh", "mah", "uffa", "oddio", "dio", "gesu", "papa", "suora", "nazi", "morto", "morta", "morte", "uccidi", "ucciso", "arma", "armi", "bomba", "guerra", "sangue", "droga", "vino", "birra", "gin", "rum", "odio", "bacio", "baci", "gay", "mamma", "papa", "zio", "zia", "mio", "mia", "miei", "tuo", "tua", "tuoi", "suo", "sua", "suoi", "nostro", "vostro", "loro", "questo", "questa", "quello", "quella", "questi", "quelli", "dove", "come", "quando", "perche", "chi", "cosa", "cose", "molto", "tutto", "tutti", "tutta", "tutte", "niente", "nulla", "anche", "ancora", "dopo", "prima", "senza", "sopra", "sotto", "verso", "dentro", "fuori", "stupido", "stupida", "idiota", "grasso", "brutto", "brutta", "porco", "topo", "cacca", "pipi"],
 }
 
+
+NOT_ANSWER.update({
+    "nl": ["hoi", "hallo", "doei", "jawel", "nee", "ja", "oke", "hè", "hé", "nou", "toch", "maar", "want", "dus", "ook", "nog", "al", "wel",
+           "niet", "geen", "die", "dat", "deze", "dit", "het", "een", "zijn", "haar", "hun", "hem", "wij", "jij", "jou", "jouw", "mijn",
+           "ons", "onze", "wat", "wie", "waar", "hoe", "waarom", "toen", "dan", "als", "met", "van", "voor", "door", "over", "naar", "uit",
+           "mam", "pap", "oma", "opa", "god", "dood", "moord", "bom", "oorlog", "bloed", "bier", "wijn", "kus", "dom", "dik"],
+    "sv": ["hej", "hejdå", "nej", "ja", "jo", "nä", "oj", "aj", "och", "men", "att", "som", "det", "den", "dem", "de", "han", "hon",
+           "hen", "vi", "ni", "dig", "mig", "sig", "min", "din", "sin", "vår", "er", "vad", "vem", "var", "hur", "när", "varför", "med",
+           "för", "från", "till", "över", "under", "mamma", "pappa", "mormor", "farfar", "gud", "död", "mord", "bomb", "krig", "blod",
+           "öl", "vin", "kyss", "dum", "tjock"],
+})
 
 def neighbors_fn(words_set, alphabet):
     """Adjacency through wildcard buckets (C_LD, CO_D, ...), built once, so every search is quick."""
@@ -581,7 +620,7 @@ def main():
     src = sys.argv[1] if len(sys.argv) > 1 else "wordsrc"
     os.makedirs(OUT, exist_ok=True)
     only = sys.argv[2:] or LOCALES
-    dics = {l: read_dic(l, src) for l in LOCALES}
+    dics = {l: read_dic(l, src) for l in sorted(set(("en", "es", "fr")) | set(only))}
     # names and places in other dictionaries, to spot German entries that are names (Anna, Otto)
     intl_names = {normalize(n, "de") for l in ("en", "es", "fr") for n in dics[l][2]} - {None}
     # English names that are never an English word (York, Jane): not a start or target anywhere

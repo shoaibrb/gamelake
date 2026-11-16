@@ -12,6 +12,8 @@ export const neverhaveiever: DeckMeta = {
     de: "Ich hab noch nie für Paare",
     it: "Non ho mai",
     pl: "Nigdy przenigdy",
+    nl: "Nooit heb ik ooit voor koppels",
+    sv: "Jag har aldrig för par",
   },
   slug: {
     en: "never-have-i-ever-for-couples",
@@ -22,6 +24,8 @@ export const neverhaveiever: DeckMeta = {
     de: "ich-hab-noch-nie-fuer-paare",
     it: "non-ho-mai",
     pl: "nigdy-przenigdy",
+    nl: "nooit-heb-ik-ooit",
+    sv: "jag-har-aldrig",
   },
   blurb: {
     en: "Have you or haven't you? Answer in secret, guess your partner's answer and swap the stories behind it.",
@@ -32,6 +36,8 @@ export const neverhaveiever: DeckMeta = {
     de: "Schon gemacht oder noch nie? Antworte heimlich, rate die Antwort deines Schatzes und erzählt euch die Geschichten.",
     it: "L’hai fatto o non l’hai fatto? Rispondi in segreto, indovina la risposta del tuo partner e scambiatevi le storie che ci stanno dietro.",
     pl: "Zdarzyło się czy nie? Odpowiadaj w tajemnicy, zgaduj odpowiedzi drugiej połówki i opowiedzcie sobie historie, które za nimi stoją.",
+    nl: "Wel of niet gedaan? Antwoord in het geheim, raad het antwoord van je partner en deel de verhalen erachter.",
+    sv: "Har du eller har du inte? Svara i hemlighet, gissa vad din partner svarade och dela historierna bakom.",
   },
   quickstart: {
     en: ["Read the card and answer: I have, or Never.", "Then guess what your partner answered.", "Swap the stories behind the surprises."],
@@ -42,6 +48,8 @@ export const neverhaveiever: DeckMeta = {
     de: ["Lies die Karte und antworte: „Hab ich schon“ oder „Noch nie“.", "Rate dann die Antwort deines Schatzes.", "Erzählt euch die Geschichten hinter den Überraschungen."],
     it: ["Leggi la carta e rispondi: l’ho fatto, oppure Mai.", "Poi indovina cosa ha risposto il tuo partner.", "Scambiatevi le storie dietro le sorprese."],
     pl: ["Przeczytaj kartę i odpowiedz: zdarzyło się albo nigdy.", "Potem zgadnij, co odpowiedziała druga osoba.", "Opowiedzcie sobie historie kryjące się za niespodziankami."],
+    nl: ["Lees de kaart en antwoord: Ik wel, of Nooit.", "Raad dan wat je partner antwoordde.", "Deel de verhalen achter de verrassingen."],
+    sv: ["Läs kortet och svara: Det har jag, eller Aldrig.", "Gissa sedan vad din partner svarade.", "Dela historierna bakom överraskningarna."],
   },
   intro: {
     en: "Each card starts with \"Never have I ever…\". Say whether you have or you haven't, then guess what your partner said. The fun is in the stories that come out.",
@@ -52,6 +60,8 @@ export const neverhaveiever: DeckMeta = {
     de: "Jede Karte beginnt mit „Ich habe noch nie“. Sag, ob du es schon mal gemacht hast oder nicht, und rate dann die Antwort deines Schatzes. Der Spaß steckt in den Geschichten dahinter.",
     it: "Ogni carta inizia con «Non ho mai…». Di’ se l’hai fatto o no, poi indovina cosa ha risposto il tuo partner. Il bello sono le storie che saltano fuori.",
     pl: "Każda karta zaczyna się od „Nigdy przenigdy…”. Powiedz, czy ci się to zdarzyło, czy nie, a potem zgadnij, co odpowiedziała druga osoba. Cała zabawa jest w historiach, które przy tym wychodzą.",
+    nl: "Elke kaart begint met “Ik heb nog nooit…”. Zeg of je het wel of niet hebt gedaan en raad dan wat je partner zei. Het leukst zijn de verhalen die loskomen.",
+    sv: "Varje kort börjar med ”Jag har aldrig…”. Säg om du har gjort det eller inte och gissa sedan vad din partner svarade. Det roligaste är historierna som kommer fram.",
   },
   hint: {
     en: "Have you ever done this?",
@@ -62,6 +72,8 @@ export const neverhaveiever: DeckMeta = {
     de: "Hast du das schon mal gemacht?",
     it: "Ti è mai capitato di farlo?",
     pl: "Zdarzyło ci się to kiedyś?",
+    nl: "Heb je dit ooit gedaan?",
+    sv: "Har du gjort det här någon gång?",
   },
   opts: {
     en: ["I have", "Never"],
@@ -72,27 +84,29 @@ export const neverhaveiever: DeckMeta = {
     de: ["Hab ich schon", "Noch nie"],
     it: ["L’ho fatto", "Mai"],
     pl: ["Zdarzyło się", "Nigdy"],
+    nl: ["Ik wel", "Nooit"],
+    sv: ["Det har jag", "Aldrig"],
   },
   packs: [
     {
       id: "nh_silly",
-      name: { en: "Silly moments", es: "Momentos tontos", pt: "Momentos bobos", tr: "Komik anlar", fr: "Moments gênants", de: "Peinliche Momente", it: "Momenti buffi", pl: "Wpadki i wygłupy" },
-      eg: { en: "Funny everyday slips", es: "Despistes divertidos", pt: "Micos do dia a dia", tr: "Günlük komik kazalar", fr: "Petites gaffes du quotidien", de: "Kleine Alltagspannen", it: "Piccole gaffe di ogni giorno", pl: "Śmieszne codzienne wpadki" },
+      name: { en: "Silly moments", es: "Momentos tontos", pt: "Momentos bobos", tr: "Komik anlar", fr: "Moments gênants", de: "Peinliche Momente", it: "Momenti buffi", pl: "Wpadki i wygłupy", nl: "Gekke momentjes", sv: "Fnissiga stunder" },
+      eg: { en: "Funny everyday slips", es: "Despistes divertidos", pt: "Micos do dia a dia", tr: "Günlük komik kazalar", fr: "Petites gaffes du quotidien", de: "Kleine Alltagspannen", it: "Piccole gaffe di ogni giorno", pl: "Śmieszne codzienne wpadki", nl: "Grappige foutjes van alledag", sv: "Roliga vardagsmisstag" },
     },
     {
       id: "nh_love",
-      name: { en: "Love and dating", es: "Amor y citas", pt: "Amor e encontros", tr: "Aşk ve randevu", fr: "Amour et rencontres", de: "Liebe und Dating", it: "Amore e appuntamenti", pl: "Miłość i randki" },
-      eg: { en: "Crushes and romance", es: "Flechazos y romance", pt: "Paixões e romance", tr: "Platonik aşklar ve romantizm", fr: "Coups de cœur et romance", de: "Schwärmereien und Romantik", it: "Cotte e romanticismo", pl: "Zauroczenia i romantyzm" },
+      name: { en: "Love and dating", es: "Amor y citas", pt: "Amor e encontros", tr: "Aşk ve randevu", fr: "Amour et rencontres", de: "Liebe und Dating", it: "Amore e appuntamenti", pl: "Miłość i randki", nl: "Liefde en daten", sv: "Kärlek och dejting" },
+      eg: { en: "Crushes and romance", es: "Flechazos y romance", pt: "Paixões e romance", tr: "Platonik aşklar ve romantizm", fr: "Coups de cœur et romance", de: "Schwärmereien und Romantik", it: "Cotte e romanticismo", pl: "Zauroczenia i romantyzm", nl: "Verliefdheden en romantiek", sv: "Förälskelser och romantik" },
     },
     {
       id: "nh_travel",
-      name: { en: "Trips and food", es: "Viajes y comida", pt: "Viagens e comida", tr: "Seyahat ve yemek", fr: "Voyages et saveurs", de: "Reisen und Essen", it: "Viaggi e cibo", pl: "Podróże i jedzenie" },
-      eg: { en: "Adventures abroad", es: "Aventuras fuera de casa", pt: "Aventuras por aí", tr: "Yurt dışı maceraları", fr: "Aventures en route", de: "Abenteuer unterwegs", it: "Avventure all’estero", pl: "Przygody za granicą" },
+      name: { en: "Trips and food", es: "Viajes y comida", pt: "Viagens e comida", tr: "Seyahat ve yemek", fr: "Voyages et saveurs", de: "Reisen und Essen", it: "Viaggi e cibo", pl: "Podróże i jedzenie", nl: "Reizen en eten", sv: "Resor och mat" },
+      eg: { en: "Adventures abroad", es: "Aventuras fuera de casa", pt: "Aventuras por aí", tr: "Yurt dışı maceraları", fr: "Aventures en route", de: "Abenteuer unterwegs", it: "Avventure all’estero", pl: "Przygody za granicą", nl: "Avonturen in het buitenland", sv: "Äventyr utomlands" },
     },
     {
       id: "nh_past",
-      name: { en: "Back in the day", es: "Cuando éramos jóvenes", pt: "Antigamente", tr: "Eski günler", fr: "Dans le temps", de: "Früher mal", it: "Ai vecchi tempi", pl: "Dawne czasy" },
-      eg: { en: "School, childhood, jobs", es: "Colegio, infancia, trabajos", pt: "Escola, infância, empregos", tr: "Okul, çocukluk, işler", fr: "École, enfance, jobs", de: "Schule, Kindheit, Jobs", it: "Scuola, infanzia, lavori", pl: "Szkoła, dzieciństwo, praca" },
+      name: { en: "Back in the day", es: "Cuando éramos jóvenes", pt: "Antigamente", tr: "Eski günler", fr: "Dans le temps", de: "Früher mal", it: "Ai vecchi tempi", pl: "Dawne czasy", nl: "Vroeger", sv: "Förr i tiden" },
+      eg: { en: "School, childhood, jobs", es: "Colegio, infancia, trabajos", pt: "Escola, infância, empregos", tr: "Okul, çocukluk, işler", fr: "École, enfance, jobs", de: "Schule, Kindheit, Jobs", it: "Scuola, infanzia, lavori", pl: "Szkoła, dzieciństwo, praca", nl: "School, jeugd en werk", sv: "Skola, barndom, jobb" },
     },
   ],
   rounds: [10, 16],

@@ -40,6 +40,8 @@ const PICK: Record<Locale, { placeholder: string; all: string; empty: string; co
   de: { placeholder: "Spiel zum Einbetten finden", all: "Alle", empty: "Keine Spiele gefunden", count: { one: "1 Spiel", many: "{n} Spiele" }, more: { all: "Alle {n} Spiele zeigen", less: "Weniger zeigen" } },
   it: { placeholder: "Trova un gioco da incorporare", all: "Tutti", empty: "Nessun gioco trovato", count: { one: "1 gioco", many: "{n} giochi" }, more: { all: "Mostra tutti i {n} giochi", less: "Mostra meno" } },
   pl: { placeholder: "Znajdź grę do osadzenia", all: "Wszystkie", empty: "Nie znaleziono gier", count: { one: "1 gra", many: "Gry: {n}" }, more: { all: "Pokaż wszystkie gry ({n})", less: "Pokaż mniej" } },
+  nl: { placeholder: "Zoek een spel om in te sluiten", all: "Alle", empty: "Geen spellen gevonden", count: { one: "1 spel", many: "{n} spellen" }, more: { all: "Toon alle {n} spellen", less: "Toon minder" } },
+  sv: { placeholder: "Hitta ett spel att bädda in", all: "Alla", empty: "Inga spel hittades", count: { one: "1 spel", many: "{n} spel" }, more: { all: "Visa alla {n} spel", less: "Visa färre" } },
 };
 
 /** "For developers": embed our games, and send us yours. */

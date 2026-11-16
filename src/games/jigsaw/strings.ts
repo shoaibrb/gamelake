@@ -632,6 +632,116 @@ const it: JigStrings = {
   },
 };
 
+const nl: JigStrings = {
+  pictureNames: {
+    "foxes": "Vossen bij het meer",
+    "balloons": "Luchtballonnen boven de heuvels",
+    "reef": "Koraalrif",
+    "puffins": "Papegaaiduikers op de kliffen",
+    "pandas": "Panda's in het bamboe",
+    "garden": "Bloementuin",
+    "village": "Dorpje aan het meer",
+    "savanna": "Dieren in de savanne",
+    "cabin": "Hut in het bos",
+    "owls": "Uilen in de nacht",
+    "rainforest": "Regenwoud",
+    "penguins": "Pinguïns op het ijs",
+    "harbour": "Haven met boten",
+    "japanese-garden": "Japanse tuin",
+    "farm": "Boerderij",
+    "meadow": "Bloeiende weide",
+  },
+  help: "Sleep stukjes van de bak naar het bord. Een stukje klikt vast als het dicht bij zijn plek is. Stukjes die bij elkaar passen, sluiten op elkaar aan.",
+  pieces: "Stukjes",
+  moves: "Zetten",
+  ghost: "Spookbeeld",
+  edges: "Randen",
+  picture: "Afbeelding",
+  pickTitle: "Kies een afbeelding",
+  pictureN: (n) => `Afbeelding ${n}`,
+  close: "Sluiten",
+  solved: "Puzzel af!",
+  solvedBody: "Elk stukje ligt op zijn plek. Nog een afbeelding?",
+  race: {
+    intro: "Dezelfde afbeelding voor jullie allebei. Wie de puzzel als eerste afheeft, wint!",
+    help: "Jullie krijgen allebei dezelfde afbeelding, op dezelfde manier gesneden. Sleep stukjes van de bak naar het bord; Spookbeeld en Randen helpen zoals altijd. Wie als eerste alle stukjes op hun plek heeft, wint.",
+  },
+  hop: {
+    start: "Zoek eerst de stukjes met een rechte rand en bouw het kader!",
+    nice: ["Klik! Perfecte pasvorm.", "Dat is de plek!", "Klik! Goed gedaan."],
+    join: "Die twee passen bij elkaar!",
+    frame: "Het kader is klaar! Nu het midden nog.",
+    half: "Halverwege. Ga zo door!",
+    last: "Nog maar één stukje!",
+  },
+  teach: {
+    corner:
+      "Dit is een hoekstukje: het heeft twee rechte kanten, dus het hoort in een hoek van het bord. Hoeken zijn de makkelijkste plek om mee te beginnen.",
+    edge: (s) =>
+      `Begin met de randen: stukjes met een rechte kant horen op de rand. Dit stukje heeft de rechte kant aan de ${s}, dus het hoort langs die rand.`,
+    sky: "Let op de kleuren: in dit stukje zit lucht, dus het hoort bovenaan.",
+    colour: (c, w) =>
+      `Let op de kleuren: dit stukje is vooral ${colourEn[c]}, net als het ${w === "middle" ? "middle" : w} van de afbeelding, dus het hoort daar.`,
+    next: (c) =>
+      `Bouw verder op wat je al hebt: dit ${colourEn[c]} stukje past precies naast stukjes die al op het bord liggen. Zoek de opening waar de uitsteeksels in passen.`,
+  },
+};
+
+const sv: JigStrings = {
+  pictureNames: {
+    "foxes": "Rävar vid sjön",
+    "balloons": "Luftballonger över kullarna",
+    "reef": "Korallrev",
+    "puffins": "Lunnefåglar på klipporna",
+    "pandas": "Pandor i bambun",
+    "garden": "Blomsterträdgård",
+    "village": "By vid sjön",
+    "savanna": "Djur på savannen",
+    "cabin": "Stuga i skogen",
+    "owls": "Ugglor om natten",
+    "rainforest": "Regnskog",
+    "penguins": "Pingviner på isen",
+    "harbour": "Hamn med båtar",
+    "japanese-garden": "Japansk trädgård",
+    "farm": "Bondgård",
+    "meadow": "Blommande äng",
+  },
+  help: "Dra bitar från brickan till brädet. En bit klickar på plats när den är nära sin plats. Bitar som passar ihop fogas samman.",
+  pieces: "Bitar",
+  moves: "Drag",
+  ghost: "Spökbild",
+  edges: "Kanter",
+  picture: "Bild",
+  pickTitle: "Välj en bild",
+  pictureN: (n) => `Bild ${n}`,
+  close: "Stäng",
+  solved: "Pusslet är klart!",
+  solvedBody: "Varenda bit sitter på plats. Vill du ha en bild till?",
+  race: {
+    intro: "Samma bild till er båda. Den som blir klar först vinner!",
+    help: "Ni får samma bild, skuren på samma sätt. Dra bitar från brickan till brädet; Spökbild och Kanter hjälper som vanligt. Den som först får alla bitar på plats vinner.",
+  },
+  hop: {
+    start: "Hitta bitarna med rak kant först och bygg ramen!",
+    nice: ["Klick! Perfekt passform.", "Där satt den!", "Klick! Bra jobbat."],
+    join: "De två passar ihop!",
+    frame: "Ramen är klar! Fyll nu i mitten.",
+    half: "Halvvägs. Fortsätt!",
+    last: "Bara en bit kvar!",
+  },
+  teach: {
+    corner:
+      "Det här är en hörnbit: den har två raka sidor, så den hör hemma i ett hörn på brädet. Hörnen är det lättaste stället att börja på.",
+    edge: (s) =>
+      `Börja med kanterna: bitar med en rak sida hör hemma i ramen. Den här har sin raka sida mot ${s}, så den ska längs den kanten.`,
+    sky: "Matcha färger: den här biten innehåller himmel, så den hör hemma högst upp.",
+    colour: (c, w) =>
+      `Matcha färger: den här biten är mest ${colourEn[c]}, precis som ${w === "middle" ? "mitten" : w} av bilden, så den hör hemma där.`,
+    next: (c) =>
+      `Bygg vidare på det du redan gjort: den här biten (${colourEn[c]}) passar precis intill bitar som redan ligger på brädet. Leta efter luckan där dess flikar får plats.`,
+  },
+};
+
 export const jigStrings: Record<Locale, JigStrings> = {
   en,
   es,
@@ -640,5 +750,5 @@ export const jigStrings: Record<Locale, JigStrings> = {
   fr,
   de,
   pl,
-  it,
+  it, nl, sv,
 };

@@ -163,4 +163,44 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Jaki wynik jest dobry?", "Powyżej 50% znaczy, że częściej się zgadzacie niż nie. Żadna para nie zgadza się we wszystkim, a pytania, w których się różnicie, często dają najlepsze rozmowy."],
     ],
   },
+  nl: {
+    intro:
+      "Doe de relatietest voor koppels gratis online, samen. Jullie beantwoorden allebei dezelfde vragen in het geheim, en de test laat zien hoe vaak jullie hetzelfde kozen, in totaal en in vier onderdelen: Plezier, Thuis, Toekomst en Liefde. Speel op één telefoon door hem door te geven, of op twee telefoons met een uitnodigingslink. Geen download, geen account.",
+    howTo: [
+      "Kies 20 of 12 vragen en een onderdeel (of Mix voor alle vier), en druk op Start.",
+      "Beantwoord elke vraag voor jezelf. Op één telefoon kijkt de ander weg en is daarna zelf aan de beurt; online antwoorden jullie tegelijk.",
+      "Als jullie allebei hebben gekozen, verschijnen de twee antwoorden. Zelfde antwoord: een match. Verschillend: iets om over te praten.",
+      "Aan het eind zie je je matchscore, een balk per onderdeel, waar het klikt en de antwoorden die een gesprek waard zijn.",
+    ],
+    tips: [
+      "Antwoord eerlijk, niet wat je denkt dat je partner hoopt. Een echte 60% zegt meer dan een valse 100%.",
+      "De verschillen zijn het leukst: vraag elkaar waarom.",
+      "Speel de onderdelen één voor één op verschillende avonden voor een dieper inzicht.",
+    ],
+    faq: [
+      ["Hoe werkt de relatietest voor koppels?", "Jullie beantwoorden allebei dezelfde vragen, apart en in het geheim. Elke keer dat jullie hetzelfde antwoord kiezen telt als een match. Je score is het percentage matches, in totaal en per onderdeel."],
+      ["Kunnen we de test op twee telefoons doen?", "Ja. Kies Online en nodig je partner uit met de link. Jullie antwoorden elk op je eigen telefoon en zien de antwoorden tegelijk."],
+      ["Wat is een goede score voor de relatietest?", "Alles boven de 50% betekent dat jullie het vaker eens zijn dan oneens. Geen enkel koppel komt overal overeen, en de vragen waarop jullie verschillen zijn vaak juist de leukste om over te praten."],
+    ],
+  },
+  sv: {
+    intro:
+      "Gör partestet Passar vi ihop? gratis online, tillsammans. Ni svarar på samma frågor i hemlighet, och testet visar hur ofta ni valde samma sak, totalt och inom fyra områden: Kul, Vardag, Framtid och Kärlek. Spela på en telefon genom att lämna över den, eller på två telefoner med en inbjudningslänk. Ingen nedladdning, inget konto.",
+    howTo: [
+      "Välj 20 eller 12 frågor och ett område (eller Mix för alla fyra) och tryck på Starta.",
+      "Svara på varje fråga för dig själv. På en telefon tittar den andra bort och tar sedan sin tur. Online svarar ni båda samtidigt.",
+      "När ni båda har låst era svar visas de. Samma svar: en match. Olika svar: något att prata om.",
+      "Till slut får ni er matchpoäng, en stapel för varje område, var ni klickar och de svar som är värda ett snack.",
+    ],
+    tips: [
+      "Svara ärligt, inte det du tror att din partner hoppas på. En äkta 60 % säger mer än en fejkad 100 %.",
+      "Skillnaderna är det roliga: fråga varandra varför.",
+      "Spela ett område i taget på olika kvällar om ni vill gräva djupare.",
+    ],
+    faq: [
+      ["Hur fungerar partestet Passar vi ihop?", "Ni svarar båda på samma frågor på egen hand, i hemlighet. Varje gång ni väljer samma svar räknas det som en match, och er poäng är andelen matchningar, totalt och per område."],
+      ["Kan vi göra testet på två telefoner?", "Ja. Välj Online och bjud in din partner med länken. Ni svarar var och en på er egen telefon och ser svaren samtidigt."],
+      ["Vad är en bra poäng i partestet?", "Över 50 % betyder att ni oftare är överens än inte. Inget par matchar på allt, och frågorna där ni skiljer er åt är ofta de bästa att prata om."],
+    ],
+  },
 };

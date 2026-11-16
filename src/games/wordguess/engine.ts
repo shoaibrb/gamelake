@@ -25,6 +25,8 @@ export const alphabet: Record<Locale, string> = {
   it: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
   pl: "AĄBCĆDEĘFGHIJKLŁMNŃOÓPRSŚTUWYZŹŻ",
   tr: "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ",
+  nl: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  sv: "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ",
 };
 
 /** On-screen keyboard rows, laid out like each country's real keyboard. */
@@ -38,6 +40,8 @@ export const keyboards: Record<Locale, string[]> = {
   pl: ["WERTYUIOPÓĘ", "ASDFGHJKLŁĄ", "ZCBNMŃŚĆŹŻ"],
   // Turkish Q layout without Q, W and X, which Turkish words never use
   tr: ["ERTYUIOPĞÜ", "ASDFGHJKLŞİ", "ZCVBNMÖÇ"],
+  nl: ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"],
+  sv: ["QWERTYUIOPÅ", "ASDFGHJKLÖÄ", "ZXCVBNM"],
 };
 
 export const letters = (w: string) => Array.from(w);
@@ -62,6 +66,18 @@ export function normalizeWord(w: string, locale: Locale): string | null {
       .normalize("NFD")
       .replace(/[̀-ͯ]/g, "")
       .replace(/\u0001/g, "Ñ");
+  else if (locale === "sv")
+    // Å, Ä and Ö are letters of their own in Swedish: keep them, drop other accents (é → E)
+    u = w
+      .toUpperCase()
+      .replace(/Å/g, "\u0001")
+      .replace(/Ä/g, "\u0002")
+      .replace(/Ö/g, "\u0003")
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .replace(/\u0001/g, "Å")
+      .replace(/\u0002/g, "Ä")
+      .replace(/\u0003/g, "Ö");
   else u = w.toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   u = u.normalize("NFC");
   const a = letters(u);
@@ -80,6 +96,7 @@ export function normalizeKey(ch: string, locale: Locale): string {
   } else if (locale === "pl") u = ch.toLocaleUpperCase("pl");
   else if (locale === "de" && /[äöüÄÖÜ]/.test(ch)) u = ch.toUpperCase();
   else if (locale === "es" && /[ñÑ]/.test(ch)) u = "Ñ";
+  else if (locale === "sv" && /[åäöÅÄÖ]/.test(ch)) u = ch.toUpperCase();
   else
     u = ch.toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g, "").normalize("NFC");
   return letters(u).length === 1 && alphabet[locale].includes(u) ? u : "";

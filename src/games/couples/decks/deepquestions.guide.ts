@@ -186,4 +186,50 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Ile jest pytań?", "Jest 100 pytań w czterech paczkach: Przeszłość, Wartości, Przyszłość i My dwoje. W jednej grze pojawia się 10 lub 20 z nich, w losowej kolejności."],
     ],
   },
+  nl: {
+    intro:
+      "Speel Diepe vragen voor koppels gratis online: één kaart tegelijk, hardop voorgelezen en in je eigen woorden beantwoord. Zo kom je op een rustige manier voorbij het alledaagse gepraat en leer je iets nieuws over je partner. Speel op één telefoon, of samen online via een link, zonder download en zonder account, op telefoon of computer. 100 vragen in vier thema's: Het verleden, Waarden, De toekomst en Wij tweeën.",
+    howTo: [
+      "Kies een thema (of Mix) en het aantal kaarten en druk op Start. Op één telefoon geef je hem heen en weer; online zien jullie allebei dezelfde kaart op je eigen apparaat.",
+      "Lees de kaart hardop voor. Wissel af wie als eerste antwoord geeft.",
+      "Antwoord in je eigen woorden, zo kort of lang als je wilt. Past een kaart vanavond niet, sla hem dan over.",
+      "Stel één vervolgvraag voordat je verdergaat: “Hoe was dat voor je?” of “Vertel meer” leidt vaak naar het mooiste stuk.",
+      "Tik op Volgende kaart om door te gaan. Ga door tot jullie genoeg hebben gepraat en probeer een andere keer een ander thema.",
+    ],
+    tips: [
+      "Er zijn geen goede antwoorden en geen scores. Het gaat om luisteren, niet om presteren.",
+      "Kies een rustig moment: een wandeling, een lang diner of een autorit werkt beter dan het einde van een stressvolle dag.",
+      "Begin met Het verleden of Waarden als jullie nog niet lang samen zijn, en bewaar Wij tweeën voor als je je op je gemak voelt.",
+      "Passen mag altijd. Deel wat prettig voelt en niet meer dan dat.",
+    ],
+    faq: [
+      ["Hoe speel je Diepe vragen voor koppels?", "Trek een kaart, lees hem hardop voor en geef allebei antwoord in je eigen woorden. Er zijn geen punten. Het spel leidt je alleen langs de kaarten, en jullie doen het praten."],
+      ["Kunnen we diepe gespreksstarters online als koppel spelen?", "Ja. Kies Online, dan Speel tegen een vriend, en stuur je partner de link. Jullie zien allebei tegelijk dezelfde kaart, wat goed werkt bij een latrelatie of een relatie op afstand."],
+      ["Wat als een vraag te persoonlijk voelt?", "Sla hem over. De kaarten nodigen je uit om iets te delen, en niemand hoeft iets te beantwoorden wat die niet wil. Je kunt er een andere keer op terugkomen, of nooit."],
+      ["Hoeveel vragen zijn er?", "Er zijn 100 vragen in vier thema's: Het verleden, Waarden, De toekomst en Wij tweeën. Een spel gebruikt er 10 of 20, in willekeurige volgorde."],
+    ],
+  },
+  sv: {
+    intro:
+      "Spela Djupa frågor för par gratis online: ett kort i taget, läs högt och svara med egna ord. Det är ett varsamt sätt att komma bortom vardagssnacket och lära sig något nytt om sin partner. Spela på en telefon, eller tillsammans online via en länk, utan nedladdning och utan konto, i mobilen eller på datorn. 100 frågor i fyra paket: Det förflutna, Värderingar, Framtiden och Vi två.",
+    howTo: [
+      "Välj ett paket (eller Mix) och hur många kort du vill ha, och tryck sedan på Starta. På en telefon skickar ni den fram och tillbaka; online ser ni båda samma kort på varsin enhet.",
+      "Läs kortet högt. Turas om att svara först.",
+      "Svara med egna ord, så kort eller långt du vill. Passar inte ett kort ikväll kan du hoppa över det.",
+      "Ställ en följdfråga innan ni går vidare: ”Hur var det?” eller ”Berätta mer” leder ofta till den bästa delen.",
+      "Tryck på Nästa kort för att gå vidare. Fortsätt tills ni har pratat färdigt, och prova ett annat paket en annan dag.",
+    ],
+    tips: [
+      "Det finns inga rätta svar och inga poäng. Målet är att lyssna, inte att prestera.",
+      "Välj ett lugnt tillfälle: en promenad, en långsam middag eller en bilresa funkar bättre än slutet på en stressig dag.",
+      "Börja med Det förflutna eller Värderingar om ni är nya tillsammans, och spara Vi två till när ni känner er avslappnade.",
+      "Du får alltid säga pass. Dela det som känns okej och inget mer.",
+    ],
+    faq: [
+      ["Hur spelar man Djupa frågor för par?", "Dra ett kort, läs upp det och svara var och en med egna ord. Det finns inga poäng. Spelet för er bara genom korten medan ni sköter snacket."],
+      ["Kan vi spela djupa samtalsstartare online som par?", "Ja. Välj Online, sedan Spela mot en vän, och skicka länken till din partner. Ni ser samma kort samtidigt, vilket funkar bra för distansförhållanden."],
+      ["Vad gör jag om en fråga känns för personlig?", "Hoppa över den. Korten bjuder in er att dela, men ingen behöver svara på något den inte vill. Du kan återvända till den en annan dag, eller aldrig."],
+      ["Hur många frågor finns det?", "Det finns 100 frågor i fyra paket: Det förflutna, Värderingar, Framtiden och Vi två. Ett spel använder 10 eller 20 av dem, i slumpmässig ordning."],
+    ],
+  },
 };

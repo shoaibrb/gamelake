@@ -251,4 +251,62 @@ export const spiderStrings: Record<Locale, SpiderStrings> = {
       stuck: "Hmm, spróbuj rozdać nowy rząd albo użyj Cofnij.",
     },
   },
+  nl: {
+    teach: {
+      complete: "Hiermee maak je een volledige rij van Koning tot Aas, dus die vliegt weg!",
+      uncover:
+        "Hiermee draai je een verborgen kaart om. Zo vind je de kaarten die je nodig hebt.",
+      clear:
+        "Hiermee maak je een hele kolom leeg. Lege kolommen zijn goud waard: daar kan elke kaart of rij heen.",
+      suit: "Stapels van dezelfde kleur kun je straks samen verplaatsen, dus bouw in één kleur als het kan.",
+      build:
+        "Leg de rij op de kaart die één hoger is. Dan komt de kaart eronder vrij.",
+      empty:
+        "Lege kolommen zijn goud waard: zet deze rij daar neer om bij de kaart eronder te komen.",
+      fill: "Je kunt niet delen zolang een kolom leeg is, dus leg eerst kaarten in die kolom.",
+      deal: "Er zijn geen handige zetten meer, dus deel een nieuwe rij.",
+      stuck: "Geen handige zetten meer. Probeer Ongedaan maken en kies een andere route.",
+    },
+    help: "Bouw af van Koning naar Aas. Rijen van dezelfde kleur verplaats je samen, en een volledige rij van één kleur verdwijnt van tafel. Tik op de stapel om een nieuwe rij te delen.",
+    suits: (n) => (n === 1 ? "1 kleur" : `${n} kleuren`),
+    moves: "Zetten",
+    deal: "Delen",
+    dealBlocked: "Vul eerst elke lege kolom voordat je deelt.",
+    solved: "Spider opgelost!",
+    solvedBody: "Alle acht rijen zijn compleet. Nog een web?",
+    hop: {
+      start: "Zet ze op volgorde van Koning tot Aas!",
+      run: ["Een complete rij! Weg ermee!", "Rij compleet!"],
+      stuck: "Hmm, deel een nieuwe rij, of maak een zet ongedaan.",
+    },
+  },
+  sv: {
+    teach: {
+      complete: "Det här avslutar en hel följd från kung till ess, så den flyger iväg!",
+      uncover:
+        "Flyttar du det här vänds ett dolt kort upp. Det är så du hittar korten du behöver.",
+      clear:
+        "Det här tömmer en hel kolumn. Tomma kolumner är guld värda: vilket kort eller vilken följd som helst kan läggas dit.",
+      suit: "Staplar i samma färg kan flyttas ihop senare, så bygg i en färg när du kan.",
+      build:
+        "Lägg följden på kortet som är ett steg högre. Då blir kortet den låg på fritt att använda.",
+      empty:
+        "Tomma kolumner är guld värda: parkera följden där så kommer du åt kortet under.",
+      fill: "Du kan inte dela ut när en kolumn är tom, så lägg dit några kort först.",
+      deal: "Inga bra drag kvar, så dela ut en ny rad.",
+      stuck: "Inga användbara drag kvar. Prova Ångra och välj en annan väg.",
+    },
+    help: "Bygg nedåt från kung till ess. Följder i samma färg flyttas ihop, och en hel följd i en färg lämnar bordet. Tryck på leken för att dela ut en ny rad.",
+    suits: (n) => (n === 1 ? "1 färg" : `${n} färger`),
+    moves: "Drag",
+    deal: "Dela ut",
+    dealBlocked: "Fyll alla tomma kolumner innan du delar ut.",
+    solved: "Harpan avklarad!",
+    solvedBody: "Alla åtta följder är klara. Ännu ett nät?",
+    hop: {
+      start: "Ordna dem från kung till ess!",
+      run: ["En hel följd! Iväg med den!", "Följden är klar!"],
+      stuck: "Hmm, prova att dela ut en ny rad, eller Ångra.",
+    },
+  },
 };

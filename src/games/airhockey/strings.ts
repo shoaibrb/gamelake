@@ -604,4 +604,138 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
         "Mecz z trenerem: to trening, więc nie liczy się do twojego rekordu.",
     },
   },
+  nl: {
+    help: "Beweeg de muis om je paddle te laten glijden. Schiet de parel in het doel van Hops. Wie als eerste 7 punten haalt, wint.",
+    helpTouch:
+      "Sleep je paddle over jouw helft van de tafel. Schiet de parel in het doel van Hops. Wie als eerste 7 punten haalt, wint.",
+    help2p:
+      "Speler 1: muis of W A S D. Speler 2: pijltjestoetsen. Wie als eerste 7 punten haalt, wint.",
+    help2pTouch:
+      "Elke speler sleept een paddle over de eigen helft. Wie als eerste 7 punten haalt, wint.",
+    start: "Klik om te starten",
+    startTouch: "Tik om te starten",
+    start2p: "Tik om te beginnen",
+    paused: "Pauze: tik om verder te spelen",
+    pause: "Pauze",
+    resume: "Hervatten",
+    goal: "Goal!",
+    you: "Jij",
+    hop: "Hops",
+    p1: "P1",
+    p2: "P2",
+    party: "Party",
+    helpParty: "Party: schiet de parel door de gloeiende tokens voor power-ups: een tweede parel, een groter doel voor je tegenstander of een schild voor jouw doel. Wie als eerste 7 punten haalt, wint.",
+    powers: { multi: "Twee parels!", wide: "Groot doel!", shield: "Schild!" },
+    blocked: "Geblokkeerd!",
+    replay: "HERHALING",
+    skip: "Tik om over te slaan",
+    firstTo: (n) => `Eerste tot ${n}`,
+    score: "Score",
+    bestShot: "Hardste schot",
+    keys: "Muis · W A S D · P",
+    keys2p: "P1: muis / W A S D · P2: pijltjes",
+    quips: {
+      start: [
+        "Klaar? De parel ligt aan jouw kant!",
+        "Op naar een potje airhockey!",
+        "Kijk maar hoe mijn paddle gaat!",
+      ],
+      youScore: [
+        "Plons! Mooi schot!",
+        "Hé, die ging snel!",
+        "Je hebt me te pakken!",
+      ],
+      hopScores: ["Goal voor Hops!", "Hehe, lekker langs je heen!", "Raak!"],
+      bigShot: ["Wow, wat een smash!", "Die parel vliegt!"],
+      save: ["Gered!", "Deze keer niet!"],
+      matchPoint: "Matchpoint voor jou!",
+      hopMatchPoint: "Matchpoint voor mij!",
+      p1Scores: ["Speler 1 scoort!", "Punt voor speler 1!"],
+      p2Scores: ["Speler 2 scoort!", "Punt voor speler 2!"],
+    },
+    teach: {
+      hello:
+        "Ik laat je zien waar je moet staan en waar je op moet mikken. Terwijl ik uitleg, beweegt de parel wat langzamer.",
+      defend:
+        "Ga op de lijn staan tussen de parel en jouw doel: dan raakt een recht schot je paddle.",
+      block:
+        "Hij komt op je af! Schuif naar de gloeiende plek voor je doel om hem te blokkeren.",
+      straight:
+        "Naast mijn paddle zit een gat: schiet de parel recht door de stippellijn.",
+      bank: "Ik blokkeer het midden, dus speel via de band: laat de parel van de rand kaatsen langs de stippellijn.",
+      around:
+        "De parel ligt achter je: ga er omheen, zodat je hem niet in je eigen doel stoot.",
+      reach:
+        "Zwaai door de parel heen, tik hem niet alleen aan: de snelheid van je paddle wordt zijn snelheid.",
+      practice:
+        "Wedstrijd met coach: dit is oefenen, dus het telt niet mee voor je record.",
+    },
+  },
+  sv: {
+    help: "Flytta musen för att styra din klubba. Slå in pärlan i Hops mål. Först till 7 vinner.",
+    helpTouch:
+      "Dra din klubba på din halva av bordet. Slå in pärlan i Hops mål. Först till 7 vinner.",
+    help2p:
+      "Spelare 1: mus eller W A S D. Spelare 2: piltangenter. Först till 7 vinner.",
+    help2pTouch:
+      "Var och en drar en klubba på sin egen halva. Först till 7 vinner.",
+    start: "Klicka för att starta",
+    startTouch: "Tryck för att starta",
+    start2p: "Tryck för match",
+    paused: "Pausad: tryck för att spela",
+    pause: "Paus",
+    resume: "Fortsätt",
+    goal: "Mål!",
+    you: "Du",
+    hop: "Hops",
+    p1: "S1",
+    p2: "S2",
+    party: "Party",
+    helpParty: "Party: skicka pärlan genom de lysande symbolerna för att få power-ups: en andra pärla, ett större mål för motståndaren eller en sköld för ditt eget. Först till 7 vinner.",
+    powers: { multi: "Två pärlor!", wide: "Stort mål!", shield: "Sköld!" },
+    blocked: "Blockerat!",
+    replay: "REPRIS",
+    skip: "Tryck för att hoppa över",
+    firstTo: (n) => `Först till ${n}`,
+    score: "Poäng",
+    bestShot: "Hårdaste skottet",
+    keys: "Mus · W A S D · P",
+    keys2p: "S1: mus / W A S D · S2: pilar",
+    quips: {
+      start: [
+        "Redo? Pärlan är på din sida!",
+        "Nu spelar vi airhockey!",
+        "Kolla in min klubba!",
+      ],
+      youScore: [
+        "Plask! Fint skott!",
+        "Oj, den var snabb!",
+        "Du fick mig!",
+      ],
+      hopScores: ["Mål för Hops!", "Hehe, rakt förbi dig!", "Där satt den!"],
+      bigShot: ["Oj, vilken smash!", "Pärlan flyger!"],
+      save: ["Räddad!", "Inte den här gången!"],
+      matchPoint: "Matchboll för dig!",
+      hopMatchPoint: "Matchboll för mig!",
+      p1Scores: ["Spelare 1 gör mål!", "Poäng till spelare 1!"],
+      p2Scores: ["Spelare 2 gör mål!", "Poäng till spelare 2!"],
+    },
+    teach: {
+      hello:
+        "Jag visar dig var du ska stå och vart du ska skjuta. Pärlan rör sig lite långsammare medan jag lär ut.",
+      defend:
+        "Ställ dig på linjen mellan pärlan och ditt mål: då träffar ett rakt skott din klubba.",
+      block:
+        "Den kommer mot dig! Glid till den lysande platsen framför ditt mål för att blockera.",
+      straight:
+        "Det finns en lucka förbi min klubba: slå pärlan rakt igenom den prickade linjen.",
+      bank: "Jag blockerar mitten, så slå via banden: låt pärlan studsa mot kanten längs den prickade linjen.",
+      around:
+        "Pärlan ligger bakom dig: gå runt den så att du inte knuffar in den i ditt eget mål.",
+      reach:
+        "Svinga igenom pärlan, nudda den inte bara: klubbans fart blir pärlans fart.",
+      practice:
+        "Coachad match: det är träning, så den räknas inte till ditt rekord.",
+    },
+  },
 };

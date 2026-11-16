@@ -51,6 +51,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Giochi di Drift: Drift Racing gratis online",
       description: "Gioco di drift gratis online: scivola su quattro circuiti 3D, dalla città al neon alla neve, riempi il nitro e batti 7 rivali o amici. Senza download.",
     },
+    nl: {
+      title: "Drift Racing: gratis driftspel online spelen",
+      description: "Speel gratis driftspellen: drift over vier 3D-circuits, van neonnachten tot sneeuw, vul je nitro en race tegen 7 rivalen of vrienden. Geen download.",
+    },
+    sv: {
+      title: "Driftspel: Spela Drift Racing gratis online",
+      description: "Spela driftspel gratis: sladda på fyra 3D-banor från neonnätter till snö, fyll Nitron och tävla mot 7 rivaler eller vänner. Ingen nedladdning.",
+    },
   },
   stickragdoll: {
     en: {
@@ -84,6 +92,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {
       title: "Ragdoll Ruckus: bijatyka stickman online",
       description: "Darmowa bijatyka stickman ragdoll online: 8 wiotkich wojowników, bronie, szalone ciosy specjalne i 4 areny. Walcz z komputerem albo ze znajomym online.",
+    },
+    nl: {
+      title: "Ragdoll Ruckus: stickman ragdoll vechtspel",
+      description: "Speel gratis een stickman ragdoll vechtspel online: 8 wiebelige vechters, wapens, wilde specials en 4 arena's. Versla de computer of daag een vriend uit.",
+    },
+    sv: {
+      title: "Ragdoll Ruckus: Stickman Ragdoll-slagsmål",
+      description: "Spela stickman ragdoll-slagsmål gratis online: 8 vingliga fighters, vapen, vilda specialattacker och 4 arenor. Slå datorn eller möt en vän online.",
     },
   },
   tabletennis: {
@@ -135,6 +151,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Memory: gra online za darmo",
       description: "Zagraj w Memory za darmo online: odkrywaj dwie karty i szukaj par. Plansze od 6 do 18 par, plansza dnia, Hops na trzech poziomach, gra ze znajomymi online.",
     },
+    nl: {
+      title: "Memory spel: gratis online spelen",
+      description: "Speel gratis Memory: draai twee kaarten om en vind de paren. Borden van 6 tot 18 paren, dagelijks bord, Hops op drie niveaus, ook met vrienden en online.",
+    },
+    sv: {
+      title: "Memory: Spela memoryspel gratis online",
+      description: "Spela Memory gratis online: vänd två kort och hitta paren. Brädor med 6 till 18 par, dagens bräde, Hops på tre nivåer, vänner och online.",
+    },
   },
   drawtogether: {
     en: {
@@ -168,6 +192,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {
       title: "Rysujcie razem: gra dla par online",
       description: "Rysujcie razem jeden obraz na dwóch telefonach, na żywo: pióro, marker, kredka, tęcza i stemple, płynnie na każdym telefonie, darmowy link. Bez rejestracji.",
+    },
+    nl: {
+      title: "Samen tekenen: online tekenspel voor koppels",
+      description: "Teken samen één tekening vanaf twee telefoons, live: pen, doorzichtige stift, waskrijt, regenboog en stempels. Gratis uitnodigingslink, geen account.",
+    },
+    sv: {
+      title: "Rita tillsammans: ritspel online för par",
+      description: "Rita en bild ihop live från två mobiler: penna, överstrykningspenna, kritor, regnbåge och stämplar. Smidigt på alla mobiler, gratis länk. Utan konto.",
     },
   },
   bingo: {
@@ -203,6 +235,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Bingo online za darmo: zagraj ze znajomymi",
       description: "Darmowe bingo online na 90 lub 75 kul: z Hopsem albo z maksymalnie 8 znajomymi. Losowanie do gry w domu i karty do druku. Bez pieniędzy.",
     },
+    nl: {
+      title: "Bingo spelen: gratis online met vrienden",
+      description: "Gratis bingo online: 75 of 90 ballen, tegen Hops of met maximaal 8 vrienden. Bingomachine met printbare kaarten voor de familie. Geen geld, geen account.",
+    },
+    sv: {
+      title: "Bingo: Spela gratis bingo online med vänner",
+      description: "Gratis bingo online: 75 eller 90 kulor, mot Hops eller upp till 8 vänner. Utropare med utskrivbara brickor för familjen. Utan pengar och registrering.",
+    },
   },
   xmasquiz: {
     en: {
@@ -236,6 +276,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {
       title: "Quiz świąteczny: 130 pytań o święta za darmo",
       description: "Darmowy quiz świąteczny online: 130 pytań o tradycje, filmy, piosenki, zagadki i emoji. Graj solo, z rodziną na jednym telefonie lub online.",
+    },
+    nl: {
+      title: "Kerstquiz: 130 kerstvragen voor jong en oud",
+      description: "Gratis kerstquiz online: 130 kerstvragen over tradities, films, liedjes, raadsels en emoji. Speel alleen, met familie op één telefoon of online.",
+    },
+    sv: {
+      title: "Julquiz: 130 julfrågor att testa familjen",
+      description: "Gratis julquiz online: 130 julfrågor om traditioner, filmer, låtar, gåtor och emoji. Spela själv, med familjen på en mobil eller online.",
     },
   },
   hopsketch: {
@@ -271,6 +319,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Hopsketch: kalambury online ze znajomymi",
       description: "Kalambury rysunkowe dla 2-8 osób: jedna rysuje hasło, reszta wpisuje odpowiedzi. Darmowa gra z czasem, podpowiedziami i punktami. Bez rejestracji.",
     },
+    nl: {
+      title: "Hopsketch: tekenen en raden met vrienden online",
+      description: "Raad de tekening met 2 tot 8 vrienden: één tekent een woord, de anderen typen hun gok. Gratis tekenspel met timer, hints en scores. Geen account.",
+    },
+    sv: {
+      title: "Hopsketch: Rita och gissa online med vänner",
+      description: "Gissa teckningen med 2 till 8 vänner: en ritar ett ord, de andra skriver gissningar. Gratis ritspel med timer, ledtrådar och poäng. Utan registrering.",
+    },
   },
   hangman: {
     en: {
@@ -304,6 +360,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {
       title: "Wisielec online: graj za darmo",
       description: "Wisielec za darmo: zgaduj słowo litera po literze z podpowiedzią kategorii. Od łatwego do trudnego, słowo dnia, 2 graczy na jednym urządzeniu i wyścigi online.",
+    },
+    nl: {
+      title: "Galgje spelen: gratis online",
+      description: "Speel gratis Galgje: raad het woord letter voor letter met categoriehint. Makkelijk tot moeilijk, dagwoord, 2 spelers op één apparaat en online races.",
+    },
+    sv: {
+      title: "Hänga gubbe: Spela gratis online",
+      description: "Spela Hänga gubbe gratis online: gissa ordet bokstav för bokstav med kategoriledtråd. Lätt till Svår, dagens ord, 2 spelare på en enhet och race online.",
     },
   },
   dotsandboxes: {
@@ -339,6 +403,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Kropki i kreski online: graj za darmo ze znajomymi",
       description: "Kropki i kreski za darmo: rysuj linie, zamykaj kwadraty i zmierz się z żółwiem Hops (łatwy, średni, trudny) albo graj online z 2–4 znajomymi. Bez pobierania.",
     },
+    nl: {
+      title: "Kamertje verhuren online: gratis met vrienden",
+      description: "Speel gratis Kamertje verhuren: trek lijnen, sluit hokjes en versla Hops de schildpad, of speel online met 2 tot 4 vrienden. Geen download.",
+    },
+    sv: {
+      title: "Prickar och streck online: spela gratis",
+      description: "Spela Prickar och streck gratis: dra streck, stäng rutor och slå Hops på Lätt, Medel eller Svår, eller spela online med 2 till 4 vänner. Ingen nedladdning.",
+    },
   },
   wordladder: {
     en: {
@@ -372,6 +444,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {
       title: "Drabina słów: zmieniaj po jednej literze",
       description: "Zagraj w Drabinę słów za darmo: zmieniaj po jednej literze, by zamienić słowo startowe w docelowe. Słowa z 3–5 liter, drabina dnia i wyścigi ze znajomymi.",
+    },
+    nl: {
+      title: "Woordladder: verander telkens één letter",
+      description: "Speel gratis Woordladder: verander telkens één letter en maak van het startwoord het doelwoord. 3 tot 5 letters, dagelijkse ladder en races met vrienden.",
+    },
+    sv: {
+      title: "Ordstege: Byt en bokstav i taget",
+      description: "Spela Ordstege gratis: byt en bokstav i taget för att förvandla startordet till målet. 3 till 5 bokstäver, daglig stege och race med vänner.",
     },
   },
   groups: {
@@ -407,6 +487,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Grupy słów: darmowa gra w łączenie słów",
       description: "Podziel 16 słów na 4 ukryte grupy w darmowej grze słownej. Od łatwego do trudnego, plansza dnia do udostępnienia i wyścigi ze znajomymi. Bez pobierania.",
     },
+    nl: {
+      title: "Woordgroepen: gratis woordspel met verbanden",
+      description: "Sorteer 16 woorden in 4 verborgen groepen in dit gratis woordspel. Makkelijk tot moeilijk, dagelijks bord om te delen, en races met vrienden.",
+    },
+    sv: {
+      title: "Ordgrupper: Gratis ordspel med kopplingar",
+      description: "Sortera 16 ord i 4 dolda grupper i det här gratis ordspelet. Lätt till Svår, ett dagligt bräde att dela och race med vänner. Ingen nedladdning.",
+    },
   },
   scramble: {
     en: {
@@ -441,6 +529,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Anagramy online: układaj słowa za darmo",
       description: "Zagraj w Anagramy za darmo: ułóż litery w słowa z danego tematu. Od łatwego do trudnego, nowa łamigłówka codziennie i wyścigi ze znajomymi. Bez pobierania.",
     },
+    nl: {
+      title: "Anagram oplossen: letters husselen gratis",
+      description: "Speel gratis Letters husselen: los anagrammen op en vorm woorden bij een thema. Makkelijk tot moeilijk, dagelijkse puzzel en races met vrienden.",
+    },
+    sv: {
+      title: "Anagram: Ordna bokstäverna gratis online",
+      description: "Spela Anagram gratis: ordna bokstäverna och stava ord utifrån ett tema. Lätt till Svår, nytt dagligt pussel och race med vänner. Ingen nedladdning.",
+    },
   },
   battleship: {
     en: {
@@ -474,6 +570,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {
       title: "Statki online: graj ze znajomymi za darmo",
       description: "Zagraj w Statki online ze znajomym: wyślij link, ukryj statki i strzelajcie na zmianę. Możesz też zagrać z żółwiem Hops. Za darmo na telefonie i komputerze, bez konta.",
+    },
+    nl: {
+      title: "Zeeslag online spelen met vrienden, gratis",
+      description: "Speel Zeeslag online met een vriend: stuur een link, verstop je schepen en schiet om de beurt. Of tegen Hops. Gratis op telefoon of pc, geen account.",
+    },
+    sv: {
+      title: "Sänka skepp online med vänner, gratis",
+      description: "Spela Sänka skepp online med en vän: skicka en länk, göm dina fartyg och skjut i tur och ordning. Eller möt Hops. Gratis på mobil och dator, utan konto.",
     },
   },
   connect4: {
@@ -603,6 +707,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Chińczyk online: graj za darmo ze znajomymi",
       description: "Chińczyk online z 2–4 znajomymi: wyślij link, rzucaj kostką i ścigaj się do domku. Możesz też zagrać z Hops i jego przyjaciółmi znad stawu. Za darmo, bez konta.",
     },
+    nl: {
+      title: "Ludo online spelen met vrienden, gratis",
+      description: "Speel Ludo online met 2 tot 4 vrienden: stuur een link, gooi de dobbelsteen en race naar huis. Of tegen Hops. Gratis op telefoon of pc, geen account.",
+    },
+    sv: {
+      title: "Fia online: spela gratis med vänner",
+      description: "Spela Fia online med 2 till 4 vänner: skicka en länk, slå tärningen och ta er hem. Eller möt Hops och dammkompisarna. Gratis på mobil och dator, utan konto.",
+    },
   },
   wordsearch: {
     en: {
@@ -643,6 +755,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Asteroidy: darmowa gra online",
       description: "Steruj statkiem w kształcie liścia lilii wodnej, niszcz skały, które rozpadają się na pół, i unikaj spodków. Darmowe Asteroidy na telefon i komputer, z wyzwaniem dnia i wyścigami.",
     },
+    nl: {
+      title: "Space Rocks: gratis asteroidenspel online",
+      description: "Vlieg met een lelieblad-ruimteschip, schiet ruimterotsen die splitsen en ontwijk ufo's. Gratis asteroidenspel voor telefoon en pc, met Dagelijks en races.",
+    },
+    sv: {
+      title: "Asteroidspel: Space Rocks gratis online",
+      description: "Flyg ett näckrosskepp, spräng rymdstenar som delas i två och undvik tefat. Gratis asteroidspel för mobil och dator, med daglig utmaning och race.",
+    },
   },
   minigolf: {
     en: {
@@ -676,6 +796,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {
       title: "Minigolf: graj online za darmo",
       description: "Darmowy minigolf 3D: cztery pola po 9 dołków z labiryntami z żywopłotu, neonem, kanionami i śnieżnymi wzgórzami. Wyzwanie dnia i imprezy online do 8 osób.",
+    },
+    nl: {
+      title: "Minigolf spelen: gratis online",
+      description: "Gratis 3D-minigolf: vier banen van 9 holes met heggenlabyrinten, neonlabyrinten, canyons en sneeuwheuvels. Dagelijkse baan en online potjes tot 8 spelers.",
+    },
+    sv: {
+      title: "Minigolf: Spela gratis online",
+      description: "Gratis 3D-minigolf online: fyra 9-hålsbanor med häcklabyrinter, neonlabyrinter, kanjonfall och snöiga backar. Daglig bana och onlinespel för upp till 8.",
     },
   },
   whackamole: {
@@ -711,6 +839,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Uderz kreta: graj online za darmo",
       description: "Zagraj w Uderz kreta za darmo: stukaj krety nad brzegiem jeziora, łap złote i omijaj śpiącego żółwia. Rundy po 60 sekund, wyzwanie dnia i wyścigi online. Bez pobierania.",
     },
+    nl: {
+      title: "Mollen meppen: gratis online spelen",
+      description: "Speel gratis Mollen meppen: mep mollen bij het meer, pak gouden mollen, spaar de slaperige schildpad. Rondes van 60 seconden, Dagelijks en races.",
+    },
+    sv: {
+      title: "Whack-a-Mole: Spela gratis online",
+      description: "Spela Whack-a-Mole gratis: klubba mullvadar vid sjön, fånga guldmullvadar och skona den sömniga sköldpaddan. 60-sekundersrundor, daglig utmaning, race.",
+    },
   },
   dinorun: {
     en: {
@@ -744,6 +880,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {
       title: "Gra dinozaur: darmowy bieg online",
       description: "Przeskakuj trzciny, uchylaj się przed ważkami i biegnij jak najdalej. Darmowa gra dinozaur na telefon i komputer, z codziennymi biegami i wyścigami.",
+    },
+    nl: {
+      title: "Dino Run: gratis dinospel online spelen",
+      description: "Spring over het riet, duik onder de libellen door en ren zo ver je kunt. Gratis dinospel voor telefoon en computer, met dagelijkse runs en races.",
+    },
+    sv: {
+      title: "Dino Run: Gratis dinospel online",
+      description: "Hoppa över vass, ducka under trollsländor och spring så långt du kan. Ett gratis dinospel för mobil och dator, med dagliga lopp och race.",
     },
   },
   mancala: {
@@ -779,6 +923,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Mancala online za darmo: zagraj z Hops lub znajomym",
       description: "Mancala online za darmo: rozsiewaj kamienie, wpadaj do magazynu po dodatkowy ruch i zbijaj. Pokonaj Hops, zagraj ze znajomym lub spróbuj łamigłówki dnia.",
     },
+    nl: {
+      title: "Mancala gratis online: tegen Hops of een vriend",
+      description: "Speel Mancala gratis: zaai stenen, speel extra beurten en vang stenen. Versla Hops van Makkelijk tot Moeilijk of speel tegen een vriend.",
+    },
+    sv: {
+      title: "Kalaha online gratis: Spela mot Hops eller vän",
+      description: "Spela Kalaha gratis online: dela ut stenar, landa i din kalaha för extra drag och fånga. Slå Hops från Lätt till Svår eller spela mot en vän.",
+    },
   },
   spades: {
     en: {
@@ -812,6 +964,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {
       title: "Spades: gra karciana online za darmo",
       description: "Zagraj w Spades za darmo online: twórz parę z Hops, licytuj lewy, zagraj Nil i przebijaj pikami. Od łatwego do trudnego, rozdanie dnia i stoły online ze znajomymi.",
+    },
+    nl: {
+      title: "Spades kaartspel: gratis online spelen",
+      description: "Speel Spades gratis: speel samen met Hops, bied je slagen, ga Nil en troef met schoppen. Makkelijk tot Moeilijk, dagelijkse deal, online tafels.",
+    },
+    sv: {
+      title: "Spader: Spela kortspelet gratis online",
+      description: "Spela Spader gratis: bilda lag med Hops, buda dina stick, satsa på Nil och trumfa med spader. Lätt till Svår, daglig giv och onlinebord med vänner.",
     },
   },
   pyramid: {
@@ -847,6 +1007,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Pasjans Piramida: graj online za darmo",
       description: "Zagraj w Pasjansa Piramidę za darmo: łącz karty dające razem 13 i oczyść piramidę. Każde rozdanie da się wygrać. Od łatwego do trudnego, rozdanie dnia, Naucz mnie.",
     },
+    nl: {
+      title: "Piramide patience: gratis online spelen",
+      description: "Speel Piramide patience gratis: combineer kaarten tot 13 en ruim de piramide op. Elke deal is winbaar. Makkelijk tot Moeilijk, dagelijkse deal.",
+    },
+    sv: {
+      title: "Pyramidpatiens: Spela gratis online",
+      description: "Spela Pyramidpatiens gratis: para ihop kort som blir 13 och rensa pyramiden. Alla givar går att vinna. Lätt till Svår, daglig giv, Lär mig.",
+    },
   },
   belote: {
     en: {
@@ -880,6 +1048,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {
       title: "Belote: francuska gra karciana online za darmo",
       description: "Zagraj w Belote za darmo online: wybieraj atu z Hops jako partnerem, zgłaszaj belote i rebelote, unikaj dedans. Od łatwego do trudnego i stoły online ze znajomymi.",
+    },
+    nl: {
+      title: "Belote online: gratis Frans kaartspel spelen",
+      description: "Speel Belote gratis: kies troef met Hops als partner, roep belote en rebelote en ga niet dedans. Makkelijk tot Moeilijk, online tafels met vrienden.",
+    },
+    sv: {
+      title: "Belote: Spela det franska kortspelet gratis",
+      description: "Spela Belote gratis online: ta trumf med Hops som partner, säg belote och rebelote, undvik att gå dedans. Lätt till Svår och bord online med vänner.",
     },
   },
   chinesecheckers: {
@@ -915,6 +1091,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Chińskie warcaby online: graj za darmo ze znajomymi",
       description: "Zagraj w Chińskie warcaby za darmo: przeskakuj pionkami przez gwiazdę z Hops i jego przyjaciółmi znad stawu albo online z 2–6 znajomymi. Bez pobierania i konta.",
     },
+    nl: {
+      title: "Chinees dammen online: gratis met vrienden",
+      description: "Speel Chinees dammen gratis: hop je knikkers over de ster, tegen Hops en zijn vijvervrienden of online met 2 tot 6 vrienden. Geen download of account.",
+    },
+    sv: {
+      title: "Kinaschack online: Spela gratis med vänner",
+      description: "Spela Kinaschack gratis: hoppa med kulorna över stjärnan mot Hops och hans dammkompisar, eller online med 2 till 6 vänner. Inget konto.",
+    },
   },
   batak: {
     en: {
@@ -948,6 +1132,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {
       title: "Batak: gra karciana online za darmo",
       description: "Zagraj w Batak za darmo, turecką grę w lewy: licytuj, wybierz atu i bierz swoje lewy. Jest też Batak w parach, poziomy od łatwego do trudnego i stoły online.",
+    },
+    nl: {
+      title: "Batak kaartspel: gratis online spelen",
+      description: "Speel Batak gratis, het Turkse slagenspel: bied in de veiling, kies troef en haal je slagen. Ook met partners, Makkelijk tot Moeilijk en online tafels.",
+    },
+    sv: {
+      title: "Batak: Spela kortspelet gratis online",
+      description: "Spela Batak gratis, det turkiska stickspelet: buda på auktionen, välj trumf och ta dina stick. Även Batak i lag, Lätt till Svår och onlinebord.",
     },
   },
   farkle: {
@@ -983,6 +1175,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Farkle: gra w kości online za darmo",
       description: "Zagraj w Farkle online za darmo: rzucaj sześcioma kośćmi, ryzykuj i ścigaj się z Hops do 10 000. Graj ze znajomymi na jednym telefonie lub online, z wyzwaniem dnia i Naucz mnie.",
     },
+    nl: {
+      title: "Farkle: gratis dobbelspel online spelen",
+      description: "Speel Farkle gratis online: gooi zes dobbelstenen, tart je geluk en race tegen Hops naar 10.000. Op één telefoon of online, plus een dagelijkse puzzel.",
+    },
+    sv: {
+      title: "Farkle: Spela tärningsspelet gratis online",
+      description: "Spela Farkle gratis online: kasta sex tärningar, chansa och racea Hops till 10 000. Spela med vänner på samma telefon eller online. Med Lär mig.",
+    },
   },
   okey: {
     en: {
@@ -1016,6 +1216,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {
       title: "Okey online: graj za darmo",
       description: "Zagraj w Okey, turecką grę w kafelki: układaj serie i grupy z 14 kafelków, wykorzystaj okey i skończ pierwszy. Przeciwko botom Hops lub online.",
+    },
+    nl: {
+      title: "Okey online spelen: gratis Turks steenspel",
+      description: "Speel het Turkse Okey gratis: maak reeksen en groepen met je 14 stenen, gebruik de okey slim en win als eerste. Tegen de bots van Hops of online.",
+    },
+    sv: {
+      title: "Okey: Spela Okey online gratis",
+      description: "Spela Okey, det turkiska brickspelet, gratis: bilda serier och grupper med 14 brickor, använd okey och bli först klar. Mot Hops bottar eller online.",
     },
   },
   golf: {
@@ -1051,6 +1259,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Pasjans Golf: graj online za darmo",
       description: "Zagraj w Pasjansa Golf za darmo: przekładaj karty o jeden wyżej lub niżej i oczyść wszystkie siedem kolumn w dziewięciu dołkach. Każde rozdanie da się wygrać. Dołek dnia.",
     },
+    nl: {
+      title: "Golf patience: gratis online spelen",
+      description: "Speel Golf patience gratis: leg kaarten één hoger of lager en ruim zeven kolommen op in negen holes. Elke deal is winbaar. Makkelijk tot Moeilijk.",
+    },
+    sv: {
+      title: "Golfpatiens: Spela gratis online",
+      description: "Spela Golfpatiens gratis: lägg kort ett steg högre eller lägre och rensa sju kolumner på nio hål. Varje giv går att vinna. Lätt till Svår, dagens hål.",
+    },
   },
   tripeaks: {
     en: {
@@ -1084,6 +1300,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {
       title: "Pasjans TriPeaks: graj online za darmo",
       description: "Zagraj w Pasjansa TriPeaks za darmo: dokładaj karty o jeden wyższe lub niższe w długich seriach i oczyść trzy szczyty. Każde rozdanie da się wygrać. Rozdanie dnia.",
+    },
+    nl: {
+      title: "TriPeaks patience: gratis online spelen",
+      description: "Speel TriPeaks patience gratis: leg kaarten één hoger of lager in lange reeksen en ruim de drie pieken op. Elke deal is winbaar. Makkelijk tot Moeilijk.",
+    },
+    sv: {
+      title: "TriPeaks-patiens: Spela gratis online",
+      description: "Spela TriPeaks-patiens gratis: lägg kort ett steg högre eller lägre och rensa alla tre toppar. Varje giv går att vinna. Lätt till Svår och dagens giv.",
     },
   },
   backgammon: {
@@ -1119,6 +1343,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Tryktrak online za darmo: zagraj z Hops lub znajomym",
       description: "Zagraj w tryktraka za darmo online: mecze do 1, 3 lub 5 punktów z kostką podwajającą. Pokonaj Hops od łatwego do trudnego albo zagraj ze znajomym online lub na jednym ekranie.",
     },
+    nl: {
+      title: "Backgammon gratis online: Hops of een vriend",
+      description: "Speel backgammon gratis online: potjes tot 1, 3 of 5 punten met de dubbelsteen. Versla Hops van Makkelijk tot Moeilijk of speel tegen een vriend.",
+    },
+    sv: {
+      title: "Backgammon online gratis: Spela mot Hops",
+      description: "Spela backgammon gratis: matcher till 1, 3 eller 5 poäng med dubbleringskuben. Slå Hops, eller spela mot en vän online eller på samma skärm.",
+    },
   },
   shutthebox: {
     en: {
@@ -1152,6 +1384,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {
       title: "Zamknij pudełko: gra w kości online za darmo",
       description: "Zagraj w Zamknij pudełko online za darmo: rzucaj dwiema kośćmi i zamykaj klapki o pasującej sumie. Solo, przeciwko Hops, na jednym telefonie, online, plus wyzwanie dnia.",
+    },
+    nl: {
+      title: "Shut the Box: gratis dobbelspel online spelen",
+      description: "Speel Shut the Box gratis online: gooi twee dobbelstenen en klap tegels om met dezelfde som. Solo, tegen Hops, op één telefoon, online en dagelijks.",
+    },
+    sv: {
+      title: "Shut the Box: Tärningsspelet gratis online",
+      description: "Spela Shut the Box gratis online: kasta två tärningar och fäll ner brickor som blir summan. Spela själv, mot Hops, på samma mobil eller online.",
     },
   },
   morris: {
@@ -1187,6 +1427,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Młynek online: graj za darmo",
       description: "Zagraj w Młynek za darmo online: twórz młynki, zbijaj pionki i blokuj Hops na trzech poziomach, zagraj ze znajomym na jednym urządzeniu lub online. Bez pobierania.",
     },
+    nl: {
+      title: "Molenspel: gratis online spelen",
+      description: "Speel Molenspel gratis online: maak molens, pak stenen en zet Hops klem op drie niveaus, speel tegen een vriend op één apparaat of online. Geen download.",
+    },
+    sv: {
+      title: "Kvarn: Spela kvarnspelet gratis online",
+      description: "Spela Kvarn gratis online: bilda kvarnar, ta brickor och blockera Hops på tre nivåer, spela mot en vän på samma enhet eller online. Ingen nedladdning.",
+    },
   },  truco: {
     en: {
       title: "Truco: Play the Argentine Card Game Free Online",
@@ -1219,6 +1467,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {
       title: "Truco online za darmo: argentyńska gra karciana",
       description: "Graj w Truco online za darmo: hiszpańska talia, Envido i Truco, blef z Hops na trzech poziomach lub gra ze znajomym online. Uczysz się w trakcie. Bez pobierania.",
+    },
+    nl: {
+      title: "Truco: Argentijns kaartspel gratis online",
+      description: "Speel Truco gratis online: Spaanse kaarten, Envido en Truco roepen, bluf Hops op drie niveaus of speel online tegen een vriend. Leer al spelend.",
+    },
+    sv: {
+      title: "Truco: Argentinskt kortspel gratis online",
+      description: "Spela Truco gratis online: spansk kortlek, Envido och Truco, bluffa Hops på tre nivåer eller spela mot en vän online. Lär dig medan du spelar.",
     },
   },
 
@@ -1255,6 +1511,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Yatzy online za darmo: gra w kości",
       description: "Graj w Yatzy online za darmo: pięć kości, trzy rzuty, 13 pól. Pokonaj Hops na trzech poziomach, zagraj z 2–4 osobami na jednym telefonie lub online. Jest też wyzwanie dnia.",
     },
+    nl: {
+      title: "Yatzy: gratis dobbelspel online spelen",
+      description: "Speel Yatzy gratis online: vijf dobbelstenen, drie worpen, 13 vakjes. Versla Hops op drie niveaus, speel met 2 tot 4 vrienden op één telefoon of online.",
+    },
+    sv: {
+      title: "Yatzy: Spela tärningsspelet gratis online",
+      description: "Spela Yatzy gratis online: fem tärningar, tre kast, 13 rutor. Slå Hops på tre nivåer, spela 2 till 4 vänner på en mobil eller online, plus Dagligen.",
+    },
   },
   cribbage: {
     en: {
@@ -1288,6 +1552,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {
       title: "Cribbage online za darmo: graj z Hops lub znajomym",
       description: "Graj w cribbage online za darmo: sześć kart, gra do 121, piętnastki, pary i sekwencje liczone za ciebie. Pokonaj Hops od poziomu łatwego do trudnego lub zagraj ze znajomym online.",
+    },
+    nl: {
+      title: "Cribbage online gratis: tegen Hops of een vriend",
+      description: "Speel cribbage gratis: zes kaarten tot 121, vijftien, paren en reeksen telt het spel voor je. Versla Hops van Makkelijk tot Moeilijk of speel online.",
+    },
+    sv: {
+      title: "Cribbage online gratis: Spela Hops eller vän",
+      description: "Spela cribbage gratis: sex kort till 121, femtontal, par och sviter räknas åt dig. Slå Hops från Lätt till Svår eller spela mot en vän online.",
     },
   },
   pinochle: {
@@ -1323,6 +1595,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Pinochle online: darmowy Pinochle w parach",
       description: "Graj w Pinochle online za darmo: licytuj, wybierz atu, pokaż meldunki i zbieraj punkty z partnerem. Klasyczne zasady z jedną talią, poziomy od łatwego do trudnego i stoły online.",
     },
+    nl: {
+      title: "Pinochle online: gratis met een partner spelen",
+      description: "Speel Pinochle gratis online: bied, kies troef, toon je meld en pak punten met je partner. Klassieke regels, Makkelijk tot Moeilijk en online tafels.",
+    },
+    sv: {
+      title: "Pinochle online: Spela partnerspelet gratis",
+      description: "Spela Pinochle gratis online: buda, välj trumf, visa dina meld och ta poängkort med din partner. Klassiska regler, Lätt till Svår och onlinebord.",
+    },
   },
   briscola: {
     en: {
@@ -1356,6 +1636,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {
       title: "Briscola online: graj za darmo",
       description: "Graj w Briscolę online za darmo: wygrywaj lewy atutem, zbieraj Asy i Trójki i zdobądź 61 punktów. Solo lub w parach, poziomy od łatwego do trudnego.",
+    },
+    nl: {
+      title: "Briscola online: Italiaans kaartspel gratis",
+      description: "Speel Briscola gratis: win slagen met troef, pak de azen en drieën en haal 61 punten. 2 spelers of 2 tegen 2, Makkelijk tot Moeilijk, online tafels.",
+    },
+    sv: {
+      title: "Briscola online: Italienskt kortspel gratis",
+      description: "Spela Briscola gratis online: vinn stick med trumf, ta ess och treor och nå 61 poäng. 2 spelare eller 2 mot 2 i lag, Lätt till Svår och bord online.",
     },
   },
   scopa: {
@@ -1391,6 +1679,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Scopa online: graj za darmo",
       description: "Graj w Scopę online za darmo: zbieraj karty o tej samej wartości lub w sumie, zamiataj stół i zdobądź 11 punktów. Solo lub w parach, stoły online.",
     },
+    nl: {
+      title: "Scopa online: Italiaans kaartspel gratis",
+      description: "Speel Scopa gratis: pak tafelkaarten die passen of optellen, veeg de tafel leeg voor bonuspunten en race naar 11. 2 spelers of 2 tegen 2, online tafels.",
+    },
+    sv: {
+      title: "Scopa online: Italienskt kortspel gratis",
+      description: "Spela Scopa gratis online: ta bordskort som matchar eller ger summan, sopa bordet för bonuspoäng och nå 11. 2 spelare eller 2 mot 2, onlinebord.",
+    },
   },
   burraco: {
     en: {
@@ -1424,6 +1720,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {
       title: "Burraco online: graj za darmo",
       description: "Graj w Burraco online za darmo: wykładaj zestawy i sekwencje, zbuduj burraco z siedmiu kart i weź stos. Solo lub w parach, stoły online.",
+    },
+    nl: {
+      title: "Burraco online: gratis Italiaans rummyspel",
+      description: "Speel Burraco gratis online: leg sets en reeksen neer, bouw een burraco van zeven kaarten en pak de pot. Italiaanse rummy, Makkelijk tot Moeilijk.",
+    },
+    sv: {
+      title: "Burraco online: Gratis italiensk rummy",
+      description: "Spela Burraco gratis: lägg ut set och serier, bygg en burraco på sju kort och ta potten. Italiensk rummy, 2 spelare eller lag, Lätt till Svår.",
     },
   },
   crazyeights: {
@@ -1459,6 +1763,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Crazy Eights: gioco di carte gratis online",
       description: "Gioca a Crazy Eights gratis: stesso seme o numero, 8 jolly, +2, salta turno e cambio giro. Dichiara l'ultima carta, contro Hops o con gli amici.",
     },
+    nl: {
+      title: "Pesten: gratis kaartspel online spelen",
+      description: "Speel Pesten gratis: volg kleur of waarde, speel wilde achtjes en roep je laatste kaart. Klassiek, Actie, Mau Mau of Makao, tegen Hops of vrienden.",
+    },
+    sv: {
+      title: "Vändåtta: Spela kortspelet gratis online",
+      description: "Spela Vändåtta gratis: matcha färg eller siffra, lägg åttor som byter färg, säg till på sista kortet. Klassisk, Action, Mau Mau och Makao mot Hops eller vänner.",
+    },
   },
   scala40: {
     en: {
@@ -1492,6 +1804,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {
       title: "Scala 40 online: graj za darmo",
       description: "Graj w Scala 40 online za darmo: wyłóż 40 punktów, układaj zestawy i sekwencje, używaj jokerów i skończ pierwszy. Stoły online.",
+    },
+    nl: {
+      title: "Scala 40 online: gratis Italiaans rummyspel",
+      description: "Speel Scala 40 gratis: open met 40 punten, leg sets en reeksen neer, gebruik de jokers en ga als eerste uit. Italiaanse rummy, Makkelijk tot Moeilijk.",
+    },
+    sv: {
+      title: "Scala 40 online: Gratis italiensk rummy",
+      description: "Spela Scala 40 gratis: öppna med 40 poäng, lägg ut set och serier, använd jokrarna och bli först klar. Italiensk rummy, Lätt till Svår, med bord online.",
     },
   },
   machiavelli: {
@@ -1527,6 +1847,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Machiavelli online: graj za darmo",
       description: "Graj w Machiavelli online za darmo: przestawiaj wszystkie zestawy i sekwencje na stole, dokładaj karty i pozbądź się ich pierwszy.",
     },
+    nl: {
+      title: "Machiavelli online: gratis kaartspel",
+      description: "Speel Machiavelli gratis: schik elke set en reeks op tafel om, voeg je kaarten toe en leeg als eerste je hand. Makkelijk tot Moeilijk, online tafels.",
+    },
+    sv: {
+      title: "Machiavelli online: Gratis kortspel",
+      description: "Spela Machiavelli gratis online: ordna om alla set och serier på bordet, lägg till dina kort och bli först med tom hand. Lätt till Svår, onlinebord.",
+    },
   },
   tressette: {
     en: {
@@ -1560,6 +1888,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {
       title: "Tressette online: graj za darmo",
       description: "Graj w Tressette online za darmo: bez atutu, Trójka bije Asa, trzeba dokładać do koloru, ostatnia lewa to punkt. Solo lub w parach, stoły online.",
+    },
+    nl: {
+      title: "Tressette online: Italiaans kaartspel gratis",
+      description: "Speel Tressette gratis: geen troef, de drie verslaat de aas, volg de kleur en win de laatste slag. 2 spelers of 2 tegen 2, Makkelijk tot Moeilijk.",
+    },
+    sv: {
+      title: "Tressette online: Italienskt kortspel gratis",
+      description: "Spela Tressette gratis online: ingen trumf, trean slår esset, följ färg och ta sista sticket. 2 spelare eller 2 mot 2 i lag, Lätt till Svår, onlinebord.",
     },
   },
   flags: {
@@ -1595,6 +1931,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Flagi quiz: quiz flagi świata i zgadnij kraj",
       description: "Zgadnij flagi państw świata: wybierz z 4 krajów albo wpisz nazwę, 194 flagi. Do tego codzienna zagadka: zgadnij kraj po kształcie w 6 próbach.",
     },
+    nl: {
+      title: "Vlaggenquiz: raad de vlag en het land",
+      description: "Vlaggenquiz met 194 vlaggen: kies uit 4 landen of typ de naam. Plus een gratis dagelijkse puzzel: raad het land aan zijn omtrek in 6 pogingen.",
+    },
+    sv: {
+      title: "Flaggquiz: Gissa flaggan och landet",
+      description: "Gissa världens flaggor: välj bland 4 länder eller skriv namnet, 194 flaggor. Plus en gratis dagsutmaning: gissa landet från konturen på 6 försök.",
+    },
   },
   mapquiz: {
     en: {
@@ -1628,6 +1972,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {
       title: "Quiz geograficzny: państwa świata na mapie",
       description: "Mapa świata quiz za darmo: wskaż państwo na mapie. Europa, Afryka, Azja, obie Ameryki, Oceania i cały świat, poziom po poziomie. Tryb Trudny i Codziennie.",
+    },
+    nl: {
+      title: "Topografie quiz: landen op de wereldkaart",
+      description: "Tik het land aan op de kaart: Europa, Afrika, Azië, Amerika, Oceanië en de wereld, level voor level. Moeilijke modus, zoom en gratis Dagelijks.",
+    },
+    sv: {
+      title: "Geografiquiz: Gissa länderna på världskartan",
+      description: "Tryck på landet på kartan: Europa, Afrika, Asien, Amerika, Oceanien och hela världen, nivå för nivå. Svårt läge, zoom och en gratis dagsutmaning.",
     },
   },
   wordquad: {
@@ -1663,6 +2015,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Zgadnij 4 słowa: gra w słowa po polsku",
       description: "Zgadnij 4 ukryte 5-literowe słowa naraz w 9 próbach albo 8 słów w 13. Jedna klawiatura, każda próba na wszystkich planszach i codzienne wyzwanie.",
     },
+    nl: {
+      title: "Vier woorden raden: gratis woordspel",
+      description: "Raad 4 woorden van 5 letters tegelijk in 9 pogingen, of 8 woorden in 13. Eén toetsenbord, elke gok op elk bord, gratis Dagelijks en Leer het me-hints.",
+    },
+    sv: {
+      title: "Gissa fyra ord: Gratis ordspel med 4 ord",
+      description: "Gissa 4 dolda 5-bokstavsord på 9 försök, eller 8 ord på 13. Ett tangentbord, varje gissning gäller alla brädor, gratis dagsutmaning och Lär mig-tips.",
+    },
   },
   snake: {
     en: {
@@ -1696,6 +2056,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     pl: {
       title: "Gra w węża: Snake za darmo online",
       description: "Graj za darmo w klasycznego węża: jedz, rośnij i nie gryź własnego ogona. Płynne sterowanie na telefonie i komputerze, pobij swój rekord.",
+    },
+    nl: {
+      title: "Snake: speel de klassieker gratis online",
+      description: "Speel de klassieke snake gratis online: eet, groei en bijt niet in je eigen staart. Soepele besturing op telefoon en computer, verbeter je record.",
+    },
+    sv: {
+      title: "Snake: Spela det klassiska spelet gratis",
+      description: "Spela klassiska Snake gratis online: ät, bli längre och bit dig inte i svansen. Smidig styrning på mobil och dator, slå ditt rekord.",
     },
   },
   blockpuzzle: {
@@ -1731,6 +2099,14 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Klocki: Block Puzzle za darmo",
       description: "Graj za darmo w Block Puzzle: przeciągaj klocki na planszę 9×9, czyść rzędy, kolumny i kwadraty, rób kombosy. Bez pobierania, z codziennym wyzwaniem.",
     },
+    nl: {
+      title: "Blokpuzzel: gratis blokkenspel online",
+      description: "Speel Blokpuzzel gratis online: sleep blokken op het 9×9-bord, ruim rijen, kolommen en vierkanten op en maak combo's. Zonder download, plus Dagelijks.",
+    },
+    sv: {
+      title: "Blockpussel: Gratis blockspel online",
+      description: "Spela Blockpussel gratis online: dra block till 9×9-brädet, rensa rader, kolumner och rutor och kedja kombos. Ingen nedladdning, plus en dagsutmaning.",
+    },
   },
 };
 
@@ -1748,6 +2124,8 @@ const PLAY_FREE: Record<Exclude<Locale, "en">, (name: string) => string> = {
   de: (n) => `${n}: kostenlos online spielen`,
   pl: (n) => `${n}: graj online za darmo`,
   it: (n) => `${n}: gioca gratis online`,
+  nl: (n) => `${n}: gratis online spelen`,
+  sv: (n) => `${n}: spela gratis online`,
 };
 const PLAY_ANYWHERE: Record<Exclude<Locale, "en">, string> = {
   es: "Juega gratis en el navegador, en el móvil o el ordenador, sin descargas.",
@@ -1757,6 +2135,8 @@ const PLAY_ANYWHERE: Record<Exclude<Locale, "en">, string> = {
   de: "Kostenlos im Browser spielen, auf Handy oder Computer, ohne Download.",
   pl: "Graj za darmo w przeglądarce, na telefonie lub komputerze, bez pobierania.",
   it: "Gioca gratis nel browser, su telefono o computer, senza scaricare nulla.",
+  nl: "Speel gratis in je browser, op je telefoon of computer, zonder downloads.",
+  sv: "Spela gratis i webbläsaren, på mobilen eller datorn, utan nedladdning.",
 };
 export function defaultGameTitle(name: string, locale: Exclude<Locale, "en">) {
   const t = PLAY_FREE[locale](name);

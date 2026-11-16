@@ -475,4 +475,116 @@ export const checkersStrings: Record<Locale, CheckersStrings> = {
         "Ten ruch jest bezpieczny: nikt nie zbije tego pionka, a on zbliża się do drugiej strony planszy po damkę.",
     },
   },
+  nl: {
+    board: "Dambord",
+    help: "Tik op of sleep een turkooizen schijf naar een oplichtend vakje. We spelen met de klassieke regels op 8×8: gewone schijven gaan diagonaal vooruit, slaan is verplicht en dammen gaan twee kanten op.",
+    green: "Turkoois",
+    wood: "Ivoor",
+    greenTurn: "Turkoois is aan de beurt",
+    woodTurn: "Ivoor is aan de beurt",
+    greenWins: "Turkoois wint!",
+    woodWins: "Ivoor wint!",
+    mustJump:
+      "Je moet slaan! Bij dammen is slaan verplicht, dus een van de oplichtende stukken moet slaan.",
+    ouch: (n) => (n >= 3 ? "Driedubbel geslagen?! Au!" : "Dubbel geslagen! Au!"),
+    combo: (n) => (n >= 3 ? "Driedubbel slaan!" : "Dubbel slaan! Hihi!"),
+    crownYou: "Oei, jij hebt een dam! Die mag nu ook achteruit.",
+    crownHop: "Kroon mij! Nu kan ik beide kanten op hoppen.",
+    crowned: "Gekroond! Een dam beweegt in beide richtingen.",
+    onlineGreen: "Je bent deze ronde turkoois, dus jij begint.",
+    onlineWood: "Je bent deze ronde ivoor. Turkoois begint, daarna ben jij aan de beurt.",
+    reason: {
+      captured: "Alle stukken zijn geslagen",
+      blocked: "Geen zetten meer",
+      quiet: "40 zetten per speler zonder slag",
+      repeat: "Dezelfde stelling kwam drie keer voor",
+    },
+    opp: { hop: "Hops", friend: "je tegenstander" },
+    teach: {
+      multi: (_, n) =>
+        `Sla met dit stuk: je moet toch slaan, en dit stuk pakt er ${n} achter elkaar!`,
+      onlyJump: () =>
+        "Je moet slaan als het kan, en dit is je enige slag. Doe het!",
+      jumpSetup: () =>
+        "Slaan is verplicht. Deze slag komt veilig neer en bereidt een nieuwe slag voor de volgende beurt voor.",
+      jumpSafe: (o) =>
+        `Slaan is verplicht. Pak deze: je komt terecht waar ${o} je niet terug kan slaan.`,
+      jump: () =>
+        "Slaan is verplicht. Van al je slagen pakt deze het best uit.",
+      crown: () =>
+        "Zet hierheen om gekroond te worden! Een dam mag zowel achteruit als vooruit.",
+      trade: (o) =>
+        `Bied een ruil aan: ${o} moet dit stuk slaan, en dan sla jij meteen terug.`,
+      escape: () =>
+        "Dit stuk was in gevaar. Hier staat het buiten bereik.",
+      block: (o) =>
+        `${cap(o)} stond op het punt een van je stukken te slaan. Deze zet dicht het gat.`,
+      threat: () =>
+        "Deze zet is veilig en dreigt volgende beurt een stuk van de tegenstander te slaan.",
+      backRow: (o) =>
+        `Houd je achterste rij thuis zodat ${o} niet kan kronen. Zet in plaats daarvan dit stuk: dat is veilig.`,
+      edge: () =>
+        "Ga richting de rand: een stuk aan de zijkant van het bord kan niet geslagen worden.",
+      king: () =>
+        "Stuur je dam achter de stukken van de tegenstander aan. Dammen zijn de beste jagers omdat ze beide kanten op gaan.",
+      safe: () =>
+        "Deze zet is veilig: niemand kan hem slaan, en hij schuift op naar de overkant om te kronen.",
+    },
+  },
+  sv: {
+    board: "Dambräde",
+    help: "Tryck på eller dra en turkos pjäs till en lysande ruta. Vi spelar klassiska regler på 8×8: vanliga pjäser går diagonalt framåt, slag är tvång och damer går åt båda håll.",
+    green: "Turkos",
+    wood: "Elfenben",
+    greenTurn: "Turkos tur",
+    woodTurn: "Elfenbens tur",
+    greenWins: "Turkos vinner!",
+    woodWins: "Elfenben vinner!",
+    mustJump:
+      "Du måste hoppa! I dam är slag tvång, så en av de lysande pjäserna måste ta.",
+    ouch: (n) => (n >= 3 ? "Tredubbelt hopp?! Aj!" : "Dubbelhopp! Aj!"),
+    combo: (n) => (n >= 3 ? "Tredubbelt hopp!" : "Dubbelhopp! Hehe!"),
+    crownYou: "Oj, du fick en dam! Den kan gå bakåt nu.",
+    crownHop: "Kröna mig! Nu kan jag hoppa åt båda håll.",
+    crowned: "Krönt! En dam går åt båda håll.",
+    onlineGreen: "Du är turkos den här omgången, så du börjar.",
+    onlineWood: "Du är elfenben den här omgången. Turkos börjar, sedan är det din tur.",
+    reason: {
+      captured: "Alla pjäser blev tagna",
+      blocked: "Inga drag kvar",
+      quiet: "40 drag var utan slag",
+      repeat: "Samma ställning uppstod tre gånger",
+    },
+    opp: { hop: "Hops", friend: "din motståndare" },
+    teach: {
+      multi: (_, n) =>
+        `Hoppa med den här pjäsen: du måste slå ändå, och den här tar ${n} pjäser i rad!`,
+      onlyJump: () =>
+        "Du måste slå när du kan, och det här är ditt enda hopp. Ta det!",
+      jumpSetup: () =>
+        "Slag är tvång. Det här hoppet landar säkert och förbereder ett nytt hopp nästa tur.",
+      jumpSafe: (o) =>
+        `Slag är tvång. Ta det här: du landar där ${o} inte kan hoppa tillbaka över dig.`,
+      jump: () =>
+        "Slag är tvång. Av alla dina hopp blir det här bäst.",
+      crown: () =>
+        "Flytta hit för att bli krönt! En dam kan gå bakåt såväl som framåt.",
+      trade: (o) =>
+        `Erbjud ett byte: ${o} måste hoppa över den här pjäsen, och sedan hoppar du direkt tillbaka.`,
+      escape: () =>
+        "Den här pjäsen var i fara. Flyttar du hit är den utom räckhåll.",
+      block: (o) =>
+        `${cap(o)} var på väg att hoppa över en av dina pjäser. Det här draget stänger luckan.`,
+      threat: () =>
+        "Det här draget är säkert, och nästa tur hotar det att hoppa över en av motståndarens pjäser.",
+      backRow: (o) =>
+        `Behåll din bakre rad hemma så att ${o} inte kan kröna. Flytta den här pjäsen i stället: den är säker.`,
+      edge: () =>
+        "Flytta mot kanten: en pjäs vid sidan av brädet kan inte slås.",
+      king: () =>
+        "Skicka din dam efter motståndarens pjäser. Damer är de bästa jägarna eftersom de går åt båda håll.",
+      safe: () =>
+        "Det här draget är säkert: ingen kan hoppa över pjäsen, och den kryper närmare andra sidan för att bli krönt.",
+    },
+  },
 };

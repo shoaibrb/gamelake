@@ -8,6 +8,8 @@ import { texts as fr } from "./q/fr";
 import { texts as de } from "./q/de";
 import { texts as pl } from "./q/pl";
 import { texts as it } from "./q/it";
+import { texts as nl } from "./q/nl";
+import { texts as sv } from "./q/sv";
 
 export { PACKS, QUESTIONS, type Pack };
 export type PackChoice = Pack | "mix";
@@ -20,7 +22,7 @@ export const DAILY_COUNT = 5;
 export const ROUNDS = ["8", "12"] as const;
 export const COUNT = QUESTIONS.length;
 
-const L: Partial<Record<Locale, [string, string][]>> = { es, pt, tr, fr, de, pl, it };
+const L: Partial<Record<Locale, [string, string][]>> = { es, pt, tr, fr, de, pl, it, nl, sv };
 
 /** The two cards of question `id` in `locale`, with their pictures (in public/tot). */
 export function cardsOf(locale: Locale, id: number, flip = false): [Card, Card] {

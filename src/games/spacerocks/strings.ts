@@ -535,4 +535,120 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
       combo: ["Bum!", "Pow!", "Chrup!"],
     },
   },
+  nl: {
+    help: "Pijltjestoetsen of WASD om te draaien en te vliegen, spatiebalk om te schieten, P voor pauze. Breek alle rotsen om de ronde te halen.",
+    helpTouch:
+      "Richten: raak de lucht aan waar je wilt schieten en Hops draait en schiet. Pad: draai en vlieg links, schiet rechts.",
+    lives: "Schepen",
+    wave: "Ronde",
+    waveN: (n) => `Ronde ${n}`,
+    start: "Druk op spatie om te starten",
+    startTouch: "Tik om te starten",
+    paused: "Gepauzeerd. Tik om door te gaan",
+    pause: "Pauze",
+    resume: "Verder",
+    aim: "Richten",
+    pad: "Pad",
+    controls: "Besturing",
+    thrust: "Vliegen",
+    fire: "Schieten",
+    left: "Links draaien",
+    right: "Rechts draaien",
+    aimHint: "Raak de lucht aan om te richten en te schieten",
+    overTitle: "Game over",
+    overBody: "De rotsen wonnen deze keer. Nog een vlucht?",
+    waves: "Rondes",
+    race: {
+      intro: "Dezelfde rotsen voor jullie allebei. Hoogste score na 3 minuten wint!",
+      help: "Jullie spelen allebei hetzelfde spel op Gemiddeld: dezelfde rotsen en ufo's komen op dezelfde momenten. De hoogste score als de klok stopt wint. Ben je je laatste schip kwijt, dan blijft je score staan.",
+    },
+    teach: {
+      hello:
+        "Ik zet een ring om de rots waar je op moet letten en teken waar je moet schieten. Begeleide potjes zijn oefening: geen record.",
+      practice:
+        "Begeleide potjes zijn oefening, dus deze score wordt niet als je record opgeslagen.",
+      on: {
+        threat:
+          "Die omcirkelde rots komt op je af. Draai en schiet hem neer voordat hij dichtbij is.",
+        saucer:
+          "Een ufo! Schiet hem als eerste neer: hij schiet terug en levert veel punten op.",
+        aim: "Schiet waar de stippellijn eindigt: daar is de rots als je schot aankomt.",
+        slow: "Je vliegt hard! Laat Vliegen los en draai om af te remmen.",
+        safe: "Alles rustig bij jou. Blijf in het midden en schiet de grote rotsen één voor één weg.",
+      },
+    },
+    hop: {
+      start: [
+        "Klaar voor de start!",
+        "Op naar een schone lucht!",
+        "Rotsen vooruit!",
+      ],
+      wave: (n) => `Ronde ${n}! Daar komen ze!`,
+      clear: ["Lucht schoon!", "Ronde klaar, mooi gevlogen!", "Brandschone lucht!"],
+      life: "Extra schip!",
+      saucer: "Een ufo! Pak hem!",
+      saucerHit: ["Ufo neergehaald!", "Raak!", "Gepakt!"],
+      oops: ["Oef! Tegen een rots aan.", "Splash! Volgend schip!", "Au! Nog een keer!"],
+      last: "Laatste schip, pas op!",
+      combo: ["Smash!", "Pow!", "Crunch!"],
+    },
+  },
+  sv: {
+    help: "Piltangenter eller WASD för att svänga och flyga, mellanslag för att skjuta, P för paus. Krossa alla asteroider för att klara vågen.",
+    helpTouch:
+      "Sikta: tryck på himlen där du vill skjuta så svänger Hops och skjuter. Platta: sväng och flyg till vänster, skjut till höger.",
+    lives: "Skepp",
+    wave: "Våg",
+    waveN: (n) => `Våg ${n}`,
+    start: "Tryck på mellanslag för att starta",
+    startTouch: "Tryck för att starta",
+    paused: "Pausat. Tryck för att fortsätta",
+    pause: "Paus",
+    resume: "Fortsätt",
+    aim: "Sikta",
+    pad: "Platta",
+    controls: "Kontroller",
+    thrust: "Flyg",
+    fire: "Skjut",
+    left: "Sväng vänster",
+    right: "Sväng höger",
+    aimHint: "Tryck på himlen för att sikta och skjuta",
+    overTitle: "Spelet är slut",
+    overBody: "Asteroiderna vann den här gången. En flygning till?",
+    waves: "Vågor",
+    race: {
+      intro: "Samma asteroider för er båda. Mest poäng efter 3 minuter vinner!",
+      help: "Ni flyger båda samma spel på Medel: samma asteroider och flygande tefat dyker upp vid samma tillfällen. Mest poäng när klockan stannar vinner. Förlorar du ditt sista skepp står din poäng kvar.",
+    },
+    teach: {
+      hello:
+        "Jag ringar in asteroiden du ska hålla koll på och ritar var du ska skjuta. Coachade spel är övning: ingen rekordpoäng.",
+      practice:
+        "Coachade spel är övning, så den här poängen sparas inte som ditt rekord.",
+      on: {
+        threat:
+          "Den inringade asteroiden är på väg mot dig. Sväng och skjut den innan den kommer nära.",
+        saucer:
+          "Ett flygande tefat! Skjut det först: det skjuter tillbaka, och det ger massor av poäng.",
+        aim: "Skjut dit den prickade linjen slutar: dit asteroiden kommer när ditt skott når fram.",
+        slow: "Du flyger snabbt! Släpp Flyg och sväng runt för att bromsa.",
+        safe: "Fritt fram nära dig. Stanna i mitten och plocka de stora asteroiderna en i taget.",
+      },
+    },
+    hop: {
+      start: [
+        "Redo för start!",
+        "Nu rensar vi himlen!",
+        "Asteroider framåt!",
+      ],
+      wave: (n) => `Våg ${n}! Nu kommer de!`,
+      clear: ["Himlen är rensad!", "Vågen klar, fin flygning!", "Skinande ren himmel!"],
+      life: "Extra skepp!",
+      saucer: "Ett tefat! Ta det!",
+      saucerHit: ["Tefatet är nere!", "Mitt i prick!", "Tog det!"],
+      oops: ["Aj! Krockade med en asteroid.", "Plask! Nästa skepp!", "Aj! Igen!"],
+      last: "Sista skeppet, var försiktig!",
+      combo: ["Bom!", "Pang!", "Krasch!"],
+    },
+  },
 };

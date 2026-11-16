@@ -4,6 +4,8 @@ import en from "./en";
 import es from "./es";
 import fr from "./fr";
 import it from "./it";
+import nl from "./nl";
+import sv from "./sv";
 import pl from "./pl";
 import pt from "./pt";
 import tr from "./tr";
@@ -12,7 +14,7 @@ import { coupleGuides } from "./couples";
 import { variantGuides } from "./variantGuides";
 
 /** Guides per language; a language without its own file falls back to English. */
-const base: Partial<Record<Locale, GuideSet>> = { en, es, pt, tr, fr, de, pl, it };
+const base: Partial<Record<Locale, GuideSet>> = { en, es, pt, tr, fr, de, pl, it, nl, sv };
 
 /** Each language's guides plus the guides of the variation pages (keyed by variation id). */
 const sets = Object.fromEntries(

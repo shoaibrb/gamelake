@@ -186,4 +186,50 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Czy to jest za darmo?", "Tak. Gra jest darmowa, nie musisz niczego pobierać ani zakładać konta, a działa na telefonach i komputerach."],
     ],
   },
+  nl: {
+    intro:
+      "Speel Wie zou eerder…? gratis online met je partner: lees een kaart voor, tel tot drie en wijs allebei aan wie je denkt dat het is: jezelf of je partner. Zo zie je op een luchtige, grappige manier hoe je elkaar ziet. Speel op één telefoon, of samen online met een link. Het is gratis, zonder download of account, en werkt op telefoon en computer. 100 kaarten in vier sets: Dagelijks leven, Gewoon voor de lol, Liefde en romantiek en Grote levenskeuzes.",
+    howTo: [
+      "Kies een set (of Mix) en het aantal kaarten en tik op Start. Op één telefoon zit je naast elkaar; online gebruikt ieder je eigen telefoon.",
+      "Lees de kaart hardop voor. Elke kaart is een vraag zoals “Wie zou eerder de sleutels vergeten?”",
+      "Tel samen tot drie en wijs dan allebei aan wie je denkt dat het is: jezelf of je partner.",
+      "Kijk waar je naartoe wees. Eens of oneens, vertel het verhaal erbij en heb samen plezier.",
+      "Tik op Volgende kaart voor de volgende. Wissel van set wanneer je wilt voor een andere sfeer.",
+    ],
+    tips: [
+      "Wijs op drie, niet eerder. Het leukste is als jullie vingers tegelijk landen.",
+      "Jezelf aanwijzen mag en is vaak het grappigste antwoord.",
+      "Vraag naar het verhaal: “Wanneer was de laatste keer?” maakt van een snelle wijs een goed gesprek.",
+      "Probeer Liefde en romantiek op een rustige avond en Gewoon voor de lol met vrienden erbij tijdens een spelletjesavond.",
+    ],
+    faq: [
+      ["Hoe speel je Wie zou eerder…? met een partner?", "Een van jullie leest een kaart hardop voor, jullie tellen tot drie en wijzen allebei aan wie volgens jullie eerder zou doen wat er staat: jezelf of je partner. Praat er daarna over. Er zijn geen punten en geen winnaars."],
+      ["Kunnen we Wie zou eerder…? online als koppel spelen?", "Ja. Kies Online spelen, dan Speel tegen een vriend, en stuur je partner de link. Jullie gebruiken ieder je eigen telefoon en zien tegelijk dezelfde kaarten."],
+      ["Hoeveel vragen zijn er?", "Er zijn 100 kaarten in vier sets: Dagelijks leven, Gewoon voor de lol, Liefde en romantiek en Grote levenskeuzes. Een spel gebruikt er 12 of 20."],
+      ["Is het gratis?", "Ja. Het is gratis, je hoeft niets te downloaden of een account aan te maken, en het werkt op telefoons en computers."],
+    ],
+  },
+  sv: {
+    intro:
+      "Spela Vem är mest trolig att…? gratis online med din partner: läs ett kort, räkna till tre och peka båda två på den ni tror det är, dig själv eller din partner. Det är ett lätt och roligt sätt att se hur ni ser på varandra. Spela på en telefon eller tillsammans online med en länk. Det är gratis, utan nedladdning eller konto, och fungerar på mobil och dator. 100 kort i fyra paket: Vardagen, Bara för skojs skull, Kärlek och romantik och Livets stora frågor.",
+    howTo: [
+      "Välj ett paket (eller Mix) och hur många kort du vill ha, och tryck sedan på Starta. På en telefon sitter ni bredvid varandra, online använder ni var sin telefon.",
+      "Läs kortet högt. Varje kort är en fråga som ”Vem är mest trolig att glömma nycklarna?”",
+      "Räkna till tre tillsammans och peka sedan båda två på den ni tror det är: dig själv eller din partner.",
+      "Titta på vem ni pekade på. Håller ni med eller inte, berätta historien bakom och ha kul.",
+      "Tryck på Nästa kort för nästa fråga. Byt paket när du vill för att få en annan stämning.",
+    ],
+    tips: [
+      "Peka på tre, inte före. Det roliga är att se båda fingrarna landa samtidigt.",
+      "Det är tillåtet att peka på sig själv, och det blir ofta det roligaste svaret.",
+      "Be om historien: ”När hände det senast?” gör en snabb pekning till ett bra samtal.",
+      "Testa Kärlek och romantik en lugn kväll och Bara för skojs skull när ni har vänner hemma på spelkväll.",
+    ],
+    faq: [
+      ["Hur spelar man Vem är mest trolig att…? med sin partner?", "En av er läser ett kort högt, ni räknar till tre och pekar båda två på den ni tror är mest trolig: er själva eller partnern. Sedan pratar ni om det. Det finns inga poäng och inga vinnare."],
+      ["Kan vi spela Vem är mest trolig att…? online som par?", "Ja. Välj Online, sedan Spela mot en vän, och skicka länken till din partner. Ni använder var sin telefon och ser samma kort samtidigt."],
+      ["Hur många frågor finns det?", "Det finns 100 kort i fyra paket: Vardagen, Bara för skojs skull, Kärlek och romantik och Livets stora frågor. Ett spel använder 12 eller 20 av dem."],
+      ["Är det gratis?", "Ja. Det är gratis, du behöver inte ladda ner något eller skapa ett konto, och det fungerar på både mobil och dator."],
+    ],
+  },
 };

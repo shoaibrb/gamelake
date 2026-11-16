@@ -11,6 +11,8 @@ export const VSTEPS: Record<string, Record<Locale, readonly [string, string, str
     de: ["Wähle die Karte, die dir besser gefällt. Nur du siehst sie.", "Rate dann, welche Karte dein Partner gewählt hat.", "Sieh Übereinstimmungen, Überraschungen und was ihr euch fragen könnt."],
     it: ["Scegli la carta che ti piace di più. La vedi solo tu.", "Poi indovina quale carta ha scelto il tuo partner.", "Scopri cosa avete in comune, le sorprese e cosa chiedervi."],
     pl: ["Wybierz kartę, która bardziej ci się podoba. Widzisz ją tylko ty.", "Potem zgadnij, którą kartę wybrała druga osoba.", "Sprawdź, w czym się zgadzacie, co was zaskoczyło i o co zapytać."],
+    nl: ["Kies de kaart die je het leukst vindt. Alleen jij ziet hem.", "Raad dan welke kaart je partner koos.", "Bekijk je matches, je verrassingen en wat je elkaar kunt vragen."],
+    sv: ["Välj det kort du gillar mest. Bara du ser det.", "Gissa sedan vilket kort din partner valde.", "Se era matchningar, överraskningar och vad ni kan fråga varandra."],
   },
   drawtogether: {
     en: ["Pick a tool and a colour, then draw with your finger, mouse or pen.", "Online, you both paint the same canvas and see each other's lines live.", "Tap Save to keep the picture on your device."],
@@ -21,6 +23,8 @@ export const VSTEPS: Record<string, Record<Locale, readonly [string, string, str
     de: ["Wähl ein Werkzeug und eine Farbe und zeichne mit dem Finger, der Maus oder einem Stift.", "Online malt ihr auf derselben Leinwand und seht die Striche des anderen live.", "Tippe auf Speichern, um das Bild auf deinem Gerät zu behalten."],
     it: ["Scegli uno strumento e un colore, poi disegna con il dito, il mouse o una penna.", "Online dipingete sulla stessa tela e vedete i tratti dell'altro dal vivo.", "Tocca Salva per tenere l'immagine sul tuo dispositivo."],
     pl: ["Wybierz narzędzie i kolor, a potem rysuj palcem, myszką albo rysikiem.", "Online malujecie na tym samym płótnie i widzicie swoje linie na żywo.", "Dotknij Zapisz, by zachować obraz na urządzeniu."],
+    nl: ["Kies een gereedschap en een kleur en teken met je vinger, muis of pen.", "Online schilder je samen op hetzelfde canvas en zie je elkaars lijnen live.", "Tik op Opslaan om de tekening op je apparaat te bewaren."],
+    sv: ["Välj verktyg och färg och rita sedan med fingret, musen eller pennan.", "Online målar ni på samma duk och ser varandras streck live.", "Tryck på Spara för att behålla bilden på din enhet."],
   },
 };
 
@@ -34,4 +38,6 @@ export const DRAW_TITLE: Record<Locale, { name: string; go: string }> = {
   de: { name: "Zusammen malen", go: "Losmalen" },
   it: { name: "Disegnare insieme", go: "Inizia a disegnare" },
   pl: { name: "Rysujcie razem", go: "Zacznij rysować" },
+  nl: { name: "Samen tekenen", go: "Begin met tekenen" },
+  sv: { name: "Rita tillsammans", go: "Börja rita" },
 };

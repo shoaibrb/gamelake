@@ -12,6 +12,8 @@ export const lovelanguage: DeckMeta = {
     de: "Liebessprachen-Test für Paare",
     it: "I linguaggi dell'amore",
     pl: "Języki miłości",
+    nl: "Liefdestaal test voor koppels",
+    sv: "Kärleksspråkstest för par",
   },
   slug: {
     en: "love-language-quiz",
@@ -22,6 +24,8 @@ export const lovelanguage: DeckMeta = {
     de: "liebessprachen-test",
     it: "i-linguaggi-dell-amore",
     pl: "jezyki-milosci",
+    nl: "liefdestaal-test",
+    sv: "karleksspraktest",
   },
   blurb: {
     en: "Pick what makes you feel most loved, then guess your partner's pick. A playful love language quiz for two.",
@@ -32,6 +36,8 @@ export const lovelanguage: DeckMeta = {
     de: "Wähle, wobei du dich am meisten geliebt fühlst, und rate die Wahl deines Schatzes. Ein Liebessprachen-Quiz für zwei.",
     it: "Scegli ciò che ti fa sentire più amato, poi indovina la scelta del tuo partner. Un quiz giocoso sui linguaggi dell’amore per due.",
     pl: "Wybierz to, co najmocniej mówi „kocham”, i zgadnij wybór drugiej połówki. Quiz o językach miłości dla dwojga.",
+    nl: "Kies waar je je het meest geliefd door voelt en raad dan wat je partner koos. Een speelse liefdestaaltest voor twee.",
+    sv: "Välj vad som får dig att känna dig mest älskad och gissa sedan vad din partner väljer. Ett lekfullt kärleksspråkstest för två.",
   },
   quickstart: {
     en: ["Read the situation and pick the answer that feels most loving.", "Then guess which one your partner picked.", "Talk about how each of you likes to be loved."],
@@ -42,6 +48,8 @@ export const lovelanguage: DeckMeta = {
     de: ["Lies die Situation und wähle die liebevollste Antwort.", "Rate dann, welche dein Schatz gewählt hat.", "Sprecht darüber, wie jeder von euch geliebt werden möchte."],
     it: ["Leggi la situazione e scegli la risposta che ti sembra più affettuosa.", "Poi indovina quale ha scelto il tuo partner.", "Parlate di come a ciascuno piace essere amato."],
     pl: ["Przeczytaj sytuację i wybierz najczulszą dla ciebie odpowiedź.", "Potem zgadnij, co wybierze druga osoba.", "Porozmawiajcie o tym, jak każde z was chce być kochane."],
+    nl: ["Lees de situatie en kies het antwoord dat het meest liefdevol voelt.", "Raad daarna welk antwoord je partner koos.", "Praat erover hoe jullie allebei het liefst liefde krijgen."],
+    sv: ["Läs situationen och välj det svar som känns mest kärleksfullt.", "Gissa sedan vilket svar din partner valde.", "Prata om hur ni vill bli älskade."],
   },
   intro: {
     en: "Each card is a moment, like a hard day or a birthday, with four ways your partner could show love. Pick the one that would mean the most to you, then guess your partner's pick. Different answers are the interesting part.",
@@ -52,6 +60,8 @@ export const lovelanguage: DeckMeta = {
     de: "Jede Karte ist ein Moment, etwa ein harter Tag oder ein Geburtstag, mit vier Arten, Liebe zu zeigen. Wähle die Antwort, die dir am meisten bedeuten würde, und rate die deines Schatzes. Unterschiedliche Antworten sind der spannende Teil.",
     it: "Ogni carta è un momento, come una giornata difficile o un compleanno, con quattro modi in cui il tuo partner potrebbe dimostrarti amore. Scegli quello che conterebbe di più per te, poi indovina la scelta del tuo partner. Le risposte diverse sono la parte più interessante.",
     pl: "Każda karta to jakaś chwila, na przykład trudny dzień albo urodziny, i cztery sposoby, w jakie druga osoba może okazać ci miłość. Wybierz ten, który znaczyłby dla ciebie najwięcej, a potem zgadnij, co wybierze druga osoba. Najciekawsze są właśnie różne odpowiedzi.",
+    nl: "Elke kaart is een moment, zoals een zware dag of een verjaardag, met vier manieren waarop je partner liefde kan laten zien. Kies wat jou het meest zou raken en raad dan wat je partner koos. Juist de verschillen in antwoorden maken het interessant.",
+    sv: "Varje kort är ett ögonblick, som en jobbig dag eller en födelsedag, med fyra sätt som din partner kan visa kärlek på. Välj det som skulle betyda mest för dig och gissa sedan vad din partner väljer. Det är när svaren skiljer sig åt som det blir intressant.",
   },
   hint: {
     en: "Which of these would mean the most to you?",
@@ -62,27 +72,29 @@ export const lovelanguage: DeckMeta = {
     de: "Welche davon würde dir am meisten bedeuten?",
     it: "Quale di queste cose conterebbe di più per te?",
     pl: "Co z tego znaczyłoby dla ciebie najwięcej?",
+    nl: "Wat zou jou het meest betekenen?",
+    sv: "Vilket av dessa skulle betyda mest för dig?",
   },
   packs: [
     {
       id: "ll_daily",
-      name: { en: "Ordinary days", es: "Días normales", pt: "Dias comuns", tr: "Sıradan günler", fr: "Jours ordinaires", de: "Ganz normale Tage", it: "Giorni qualunque", pl: "Zwykłe dni" },
-      eg: { en: "Mornings, evenings, weekends", es: "Mañanas, noches, findes", pt: "Manhãs, noites, fins de semana", tr: "Sabahlar, akşamlar, hafta sonu", fr: "Matins, soirs, week-ends", de: "Morgens, abends, am Wochenende", it: "Mattine, sere, weekend", pl: "Poranki, wieczory, weekendy" },
+      name: { en: "Ordinary days", es: "Días normales", pt: "Dias comuns", tr: "Sıradan günler", fr: "Jours ordinaires", de: "Ganz normale Tage", it: "Giorni qualunque", pl: "Zwykłe dni", nl: "Gewone dagen", sv: "Vardagen" },
+      eg: { en: "Mornings, evenings, weekends", es: "Mañanas, noches, findes", pt: "Manhãs, noites, fins de semana", tr: "Sabahlar, akşamlar, hafta sonu", fr: "Matins, soirs, week-ends", de: "Morgens, abends, am Wochenende", it: "Mattine, sere, weekend", pl: "Poranki, wieczory, weekendy", nl: "Ochtenden, avonden, weekenden", sv: "Morgnar, kvällar, helger" },
     },
     {
       id: "ll_hard",
-      name: { en: "Hard times", es: "Momentos difíciles", pt: "Momentos difíceis", tr: "Zor zamanlar", fr: "Moments difficiles", de: "Schwere Zeiten", it: "Momenti difficili", pl: "Trudne chwile" },
-      eg: { en: "Stress, sad days, being ill", es: "Estrés, tristeza, enfermedad", pt: "Estresse, tristeza, doença", tr: "Stres, hüzün, hastalık", fr: "Stress, tristesse, maladie", de: "Stress, Traurigkeit, Krankheit", it: "Stress, giornate no, quando si sta male", pl: "Stres, smutne dni, choroba" },
+      name: { en: "Hard times", es: "Momentos difíciles", pt: "Momentos difíceis", tr: "Zor zamanlar", fr: "Moments difficiles", de: "Schwere Zeiten", it: "Momenti difficili", pl: "Trudne chwile", nl: "Zware tijden", sv: "Tuffa tider" },
+      eg: { en: "Stress, sad days, being ill", es: "Estrés, tristeza, enfermedad", pt: "Estresse, tristeza, doença", tr: "Stres, hüzün, hastalık", fr: "Stress, tristesse, maladie", de: "Stress, Traurigkeit, Krankheit", it: "Stress, giornate no, quando si sta male", pl: "Stres, smutne dni, choroba", nl: "Stress, verdrietige dagen, ziek zijn", sv: "Stress, tunga dagar, sjukdom" },
     },
     {
       id: "ll_party",
-      name: { en: "Celebrations", es: "Celebraciones", pt: "Comemorações", tr: "Kutlamalar", fr: "Célébrations", de: "Feiern", it: "Feste e traguardi", pl: "Świętowanie" },
-      eg: { en: "Birthdays, wins, big days", es: "Cumples, logros, días especiales", pt: "Aniversários, vitórias, datas", tr: "Doğum günü, başarılar, özel günler", fr: "Anniversaires, réussites, fêtes", de: "Geburtstage, Erfolge, Feste", it: "Compleanni, successi, giorni speciali", pl: "Urodziny, sukcesy, wielkie dni" },
+      name: { en: "Celebrations", es: "Celebraciones", pt: "Comemorações", tr: "Kutlamalar", fr: "Célébrations", de: "Feiern", it: "Feste e traguardi", pl: "Świętowanie", nl: "Feestmomenten", sv: "Firanden" },
+      eg: { en: "Birthdays, wins, big days", es: "Cumples, logros, días especiales", pt: "Aniversários, vitórias, datas", tr: "Doğum günü, başarılar, özel günler", fr: "Anniversaires, réussites, fêtes", de: "Geburtstage, Erfolge, Feste", it: "Compleanni, successi, giorni speciali", pl: "Urodziny, sukcesy, wielkie dni", nl: "Verjaardagen, successen, grote dagen", sv: "Födelsedagar, framgångar, stora dagar" },
     },
     {
       id: "ll_apart",
-      name: { en: "Missing each other", es: "Echándonos de menos", pt: "Com saudade", tr: "Birbirimizi özlerken", fr: "Quand on se manque", de: "Wenn wir uns vermissen", it: "Quando ci manchiamo", pl: "Tęsknota za sobą" },
-      eg: { en: "Long distance, time apart", es: "Distancia y tiempo sin vernos", pt: "Distância e tempo longe", tr: "Mesafe ve ayrı zamanlar", fr: "Distance et séparation", de: "Fernbeziehung, Trennung auf Zeit", it: "Distanza, tempo lontani", pl: "Na odległość, rozłąka" },
+      name: { en: "Missing each other", es: "Echándonos de menos", pt: "Com saudade", tr: "Birbirimizi özlerken", fr: "Quand on se manque", de: "Wenn wir uns vermissen", it: "Quando ci manchiamo", pl: "Tęsknota za sobą", nl: "Elkaar missen", sv: "Saknad" },
+      eg: { en: "Long distance, time apart", es: "Distancia y tiempo sin vernos", pt: "Distância e tempo longe", tr: "Mesafe ve ayrı zamanlar", fr: "Distance et séparation", de: "Fernbeziehung, Trennung auf Zeit", it: "Distanza, tempo lontani", pl: "Na odległość, rozłąka", nl: "Op afstand, tijd uit elkaar", sv: "Distans, tid ifrån varandra" },
     },
   ],
   rounds: [8, 12],

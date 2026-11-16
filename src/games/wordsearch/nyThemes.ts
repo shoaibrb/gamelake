@@ -54,4 +54,16 @@ export const nyThemes: Record<Locale, Theme[]> = {
     { id: "wishes", name: "Nowy Rok", words: ["CELE", "MARZENIA", "SZCZĘŚCIE", "PLANY", "PRZYSZŁOŚĆ", "ZMIANA", "POCZĄTEK", "NADZIEJA", "OBIETNICA", "KALENDARZ", "PAMIĘTNIK", "PODRÓŻ", "ZDROWIE", "SPOKÓJ"] },
     { id: "food", name: "Sylwestrowy stół", words: ["ŚLEDŹ", "SAŁATKA", "BIGOS", "KORECZKI", "SERNIK", "PĄCZKI", "KANAPKI", "BARSZCZ", "PIEROGI", "TORT", "ŻUREK", "GALARETKA", "SER", "OWOCE"] },
   ],
+  nl: [
+    { id: "nye", name: "Oud en nieuw", words: ["AFTELLEN", "MIDDERNACHT", "CONFETTI", "FEEST", "OLIEBOLLEN", "PROOST", "BALLONNEN", "KLOK", "STERRETJE", "SLINGERS", "HOEDJES", "DANSEN", "KUS", "JANUARI"] },
+    { id: "fireworks", name: "Vuurwerk", words: ["RAKET", "VONKEN", "EXPLOSIE", "BOEM", "GLITTER", "LONT", "FLITS", "REGEN", "STER", "GOUD", "ROOK", "KNETTER", "FLUIT", "FONTEIN"] },
+    { id: "wishes", name: "Nieuw begin", words: ["DOELEN", "HOOP", "WENSEN", "FRIS", "START", "PLANNEN", "DROMEN", "GELUK", "TOEKOMST", "VERANDERING", "GEWOONTES", "DAGBOEK", "KALENDER", "BELOFTE"] },
+    { id: "food", name: "Feesthapjes", words: ["HAPJES", "PUNCH", "TAART", "DRUIVEN", "KAAS", "PIZZA", "NACHOS", "CHIPS", "POPCORN", "CUPCAKE", "FONDUE", "PRETZELS", "MOCKTAIL", "TRUFFELS"] },
+  ],
+  sv: [
+    { id: "nye", name: "Nyårsafton", words: ["NEDRÄKNING", "MIDNATT", "KONFETTI", "FEST", "SKÅL", "HURRA", "BALLONGER", "KLOCKA", "TOMTEBLOSS", "SERPENTINER", "HATTAR", "DANSA", "KYSS", "JANUARI"] },
+    { id: "fireworks", name: "Fyrverkerier", words: ["RAKET", "GNISTOR", "SMÄLL", "KNALL", "GLITTER", "TÄNDSNÖRE", "BLIXT", "REGN", "STJÄRNA", "GULD", "RÖK", "KNATTER", "VISSLA", "FONTÄN"] },
+    { id: "wishes", name: "Nystart", words: ["MÅL", "HOPP", "ÖNSKAN", "NYTT", "START", "PLANER", "DRÖMMAR", "LYCKA", "FRAMTID", "FÖRÄNDRING", "VANOR", "DAGBOK", "KALENDER", "LÖFTE"] },
+    { id: "food", name: "Festmat", words: ["SNACKS", "PUNSCH", "TÅRTA", "DRUVOR", "OST", "PIZZA", "NACHOS", "CHIPS", "POPCORN", "CUPCAKE", "FONDUE", "PRETZELS", "MOCKTAIL", "TRYFFEL"] },
+  ],
 };

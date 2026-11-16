@@ -186,4 +186,50 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Czy to jest darmowe i czy trzeba mieć konto?", "Tak, jest darmowe. Nic nie musisz pobierać ani zakładać konta. Działa w przeglądarce na telefonie i na komputerze."],
     ],
   },
+  nl: {
+    intro:
+      "Vragen voor een latrelatie is een gratis kaartspel voor koppels die op afstand van elkaar zijn. Stuur je partner een link, start een video- of spraakgesprek en speel samen online vanaf verschillende plekken, zonder iets te downloaden en zonder account. Lees elke kaart hardop voor en beantwoord hem allebei. Sommige kaarten zijn vragen, andere zijn kleine opdrachtjes tijdens het gesprek, zoals je uitzicht laten zien. Werkt op telefoon en computer. 100 kaarten in 4 sets: Dagelijks leven, Gevoelens, Onze toekomst en Videobelplezier.",
+    howTo: [
+      "Kies Online spelen en dan Speel tegen een vriend. Kies een set (of Mix) en het aantal kaarten en maak de tafel aan.",
+      "Stuur de uitnodigingslink naar je partner. Jullie openen hem allebei op je eigen telefoon of computer en starten ernaast een video- of spraakgesprek.",
+      "Lees om de beurt de kaart hardop voor en geef er allebei antwoord op. Kaarten zoals “laat me je uitzicht zien” zijn snelle opdrachtjes voor de camera.",
+      "Ga naar de volgende kaart wanneer je wilt. Sla kaarten die niet bij het moment passen gewoon over.",
+      "Speel een ronde van 10 of 20 kaarten uit en praat daarna na over jullie favoriete antwoorden, of speel nog een set.",
+    ],
+    tips: [
+      "Begin met Dagelijks leven: zo voelt het het snelst alsof jullie in dezelfde kamer zitten.",
+      "Geef je antwoord en vraag dan waarom. In het vervolg zitten de mooiste gesprekken.",
+      "Bewaar Onze toekomst voor een rustige avond en schrijf de plannen op die jullie allebei leuk vinden.",
+      "Maak er een wekelijks ritueel van, steeds op hetzelfde tijdstip, met snacks aan beide kanten.",
+    ],
+    faq: [
+      ["Wat zijn goede vragen voor een latrelatie?", "De beste vragen combineren het dagelijks leven met gevoelens en plannen: wat deed je vandaag glimlachen, wat mis je, waar zien we elkaar de volgende keer. Dit spel heeft er 100, verdeeld over vier sets."],
+      ["Hoe spelen we samen online?", "Maak een tafel aan, stuur je partner de link en open hem op jullie allebei je eigen apparaat. Start tegelijk een video- of spraakgesprek, zodat je de kaarten kunt lezen en kunt praten."],
+      ["Wat kunnen we tijdens een videogesprek doen, behalve praten?", "De set Videobelplezier heeft spelletjes en uitdagingen, zoals snacks beoordelen, twee waarheden en een leugen en dansen op hetzelfde nummer. Ook Dagelijks leven bevat kaarten waarbij je dingen laat zien."],
+      ["Is het gratis en hebben we een account nodig?", "Ja, het is gratis. Je hoeft niets te downloaden en geen account aan te maken. Het werkt in de browser op een telefoon of computer."],
+    ],
+  },
+  sv: {
+    intro:
+      "Frågor för distansförhållanden är ett gratis kortspel för par som är ifrån varandra. Skicka en länk till din partner, starta ett video- eller röstsamtal och spela tillsammans online från olika platser, utan nedladdning och utan konto. Läs varje kort högt så svarar ni båda två. Vissa kort är frågor, andra är små saker att göra under samtalet, som att visa utsikten. Det fungerar på mobil och dator. 100 kort i 4 paket: Vardagen, Känslor, Vår framtid och Videosamtalsskoj.",
+    howTo: [
+      "Välj Online och sedan Spela mot en vän. Välj ett paket (eller Mix) och hur många kort ni vill ha, och skapa bordet.",
+      "Skicka inbjudningslänken till din partner. Ni öppnar den var och en på er egen mobil eller dator och startar ett video- eller röstsamtal vid sidan av.",
+      "Läs korten högt i tur och ordning, och svara sedan båda två. Kort som ”visa mig din utsikt” är små uppdrag att göra framför kameran.",
+      "Gå vidare till nästa kort när ni vill. Hoppa över dem som inte passar stunden.",
+      "Spela en runda på 10 eller 20 kort och prata sedan om era favoritsvar eller ta ett nytt paket.",
+    ],
+    tips: [
+      "Börja med Vardagen: det är det enklaste sättet att känna att ni sitter i samma rum.",
+      "Svara och fråga sedan varför. Det är i följdfrågorna de bästa samtalen uppstår.",
+      "Spara Vår framtid till en lugn kväll och skriv ner de planer ni båda älskar.",
+      "Gör det till en återkommande vana vid samma tid varje vecka, med fika på båda håll.",
+    ],
+    faq: [
+      ["Vilka är bra frågor i ett distansförhållande?", "De bästa blandar vardag med känslor och planer: vad fick dig att le idag, vad saknar du, var ska vi ses nästa gång. Det här spelet har 100 sådana frågor i fyra paket."],
+      ["Hur spelar vi tillsammans online?", "Skapa ett bord, skicka länken till din partner och öppna den på varsin enhet. Starta ett video- eller röstsamtal samtidigt så att ni kan läsa korten och prata."],
+      ["Vad kan vi göra i ett videosamtal förutom att prata?", "Paketet Videosamtalsskoj har spel och utmaningar som att betygsätta snacks, två sanningar och en lögn och att dansa till samma låt. Vardagen har också kort där ni visar saker för varandra."],
+      ["Är det gratis, och behöver vi konton?", "Ja, det är gratis. Du behöver inte ladda ner något och inte skapa något konto. Det fungerar i webbläsaren på mobil eller dator."],
+    ],
+  },
 };

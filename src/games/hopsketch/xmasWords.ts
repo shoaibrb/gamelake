@@ -46,4 +46,14 @@ export const XMAS_WORDS: Record<Locale, WordList> = {
     m: ["renifer", "komin", "wieniec", "karp", "jemioła", "ozdoba", "igloo", "pingwin", "śnieżna kula", "gorąca czekolada", "czapka Mikołaja", "lampki choinkowe", "pluszowy miś", "kolejka", "ostrokrzew", "sopel lodu", "łyżwy", "szopka", "opłatek", "spadająca gwiazda"],
     h: ["kalendarz adwentowy", "Trzej Królowie", "bitwa na śnieżki", "biegun północny", "kolacja wigilijna", "papier do prezentów", "kolędnicy", "domek z piernika", "jarmark świąteczny", "Mikołaj w kominie", "lepienie bałwana", "świąteczny sweter", "dziadek do orzechów", "dwanaście potraw", "orzeł na śniegu"],
   },
+  nl: {
+    e: ["ster", "bel", "kaars", "cadeau", "sneeuwpop", "boom", "kous", "muts", "zuurstok", "koekje", "sneeuwvlok", "maan", "engel", "strik", "sjaal", "want", "slee", "bal", "trommel", "elf"],
+    m: ["rendier", "arrenslee", "schoorsteen", "kerstsok", "krans", "open haard", "peperkoekmannetje", "maretak", "kerstbal", "iglo", "pinguin", "sneeuwbol", "warme chocolademelk", "kerstmuts", "lichtslinger", "teddybeer", "speelgoedtrein", "hulst", "ijspegel", "schaatsen"],
+    h: ["adventskalender", "kerststal", "sneeuwballengevecht", "Noordpool", "kerstdiner", "inpakpapier", "kerstzangers", "peperkoekhuisje", "kerstmarkt", "kerstman zit vast in de schoorsteen", "een sneeuwpop bouwen", "kersttrui", "notenkraker", "kerststol", "sneeuwengel"],
+  },
+  sv: {
+    e: ["stjärna", "klocka", "ljus", "julklapp", "snögubbe", "julgran", "strumpa", "mössa", "godisstav", "pepparkaka", "snöflinga", "måne", "ängel", "rosett", "halsduk", "vante", "pulka", "julgranskula", "trumma", "tomtenisse"],
+    m: ["ren", "släde", "skorsten", "julstrumpa", "krans", "öppen spis", "pepparkaksgubbe", "mistel", "julgranspynt", "igloo", "pingvin", "snöglob", "varm choklad", "tomteluva", "ljusslinga", "nallebjörn", "leksakståg", "järnek", "istapp", "skridskor"],
+    h: ["adventskalender", "julkrubba", "snöbollskrig", "Nordpolen", "julmiddag", "julklappspapper", "julsångare", "pepparkakshus", "julmarknad", "tomten fastnar i skorstenen", "bygga snögubbe", "jultröja", "nötknäppare", "julgröt", "snöängel"],
+  },
 };

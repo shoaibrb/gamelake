@@ -22,6 +22,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe auf ein Feld und gib die Antwort ein.", "Tippe noch mal, um zwischen waagerecht und senkrecht zu wechseln.", "Füll das ganze Gitter richtig aus, um es zu lösen."],
     it: ["Tocca una casella, poi scrivi la risposta.", "Toccala di nuovo per passare tra Orizzontale e Verticale.", "Riempi tutta la griglia nel modo giusto per risolverlo."],
     pl: ["Dotknij pola i wpisz odpowiedź.", "Dotknij go ponownie, by przełączać między poziomem a pionem.", "Wypełnij całą siatkę poprawnie, żeby rozwiązać krzyżówkę."],
+    nl: ["Tik op een vakje en typ het antwoord.", "Tik nog een keer om te wisselen tussen horizontaal en verticaal.", "Vul het hele rooster goed in om de puzzel op te lossen."],
+    sv: ["Tryck på en ruta och skriv svaret.", "Tryck igen för att växla mellan vågrätt och lodrätt.", "Fyll hela rutnätet rätt för att lösa korsordet."],
   },
   solitaire: {
     en: ["Build each suit from Ace to King at the top.", "In the columns, go down in alternating colours.", "Tap the deck for new cards. Tap or drag to move."],
@@ -32,6 +34,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Leg oben jede Farbe vom Ass bis zum König ab.", "In den Spalten legst du abwärts, Rot und Schwarz im Wechsel.", "Tippe auf den Nachziehstapel. Karten tippen oder ziehen."],
     it: ["Costruisci ogni seme dall'Asso al Re in alto.", "Nelle colonne, scendi alternando i colori.", "Tocca il mazzo per avere nuove carte. Tocca o trascina per muovere."],
     pl: ["Na górze buduj każdy kolor od asa do króla.", "W kolumnach układaj malejąco, na przemian czerwone i czarne.", "Dotknij talii po nowe karty. Dotknij lub przeciągnij, by przenieść."],
+    nl: ["Bouw bovenaan elke soort op van aas tot koning.", "In de kolommen bouw je omlaag, om en om rood en zwart.", "Tik op de stapel voor nieuwe kaarten. Tik of sleep om te verplaatsen."],
+    sv: ["Bygg varje kortfärg från ess till kung högst upp.", "I kolumnerna lägger du nedåt och växlar mellan rött och svart.", "Tryck på leken för nya kort. Tryck eller dra för att flytta."],
   },
   "solitaire-turn-3": {
     en: ["Build each suit from Ace to King at the top.", "Tap the deck to turn three. Only the top one plays.", "In the columns, go down in alternating colours."],
@@ -42,6 +46,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Leg oben jede Farbe vom Ass bis zum König ab.", "Tippe auf den Nachziehstapel für drei. Nur die oberste ist spielbar.", "In den Spalten legst du abwärts, Rot und Schwarz im Wechsel."],
     it: ["Costruisci ogni seme dall'Asso al Re in alto.", "Tocca il mazzo per girare tre carte. Si gioca solo quella in cima.", "Nelle colonne, scendi alternando i colori."],
     pl: ["Na górze buduj każdy kolor od asa do króla.", "Dotknij talii, by odwrócić trzy karty. Zagrać można tylko wierzchnią.", "W kolumnach układaj malejąco, na przemian czerwone i czarne."],
+    nl: ["Bouw bovenaan elke soort op van aas tot koning.", "Tik op de stapel om er drie om te draaien. Alleen de bovenste mag je spelen.", "In de kolommen bouw je omlaag, om en om rood en zwart."],
+    sv: ["Bygg varje kortfärg från ess till kung högst upp.", "Tryck på leken för att vända tre kort. Bara det översta går att spela.", "I kolumnerna lägger du nedåt och växlar mellan rött och svart."],
   },
   spider: {
     en: ["Put any card on a card one rank higher.", "Only runs of one suit move together.", "Finish King-to-Ace runs in one suit to clear them."],
@@ -52,6 +58,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Leg jede Karte auf eine, die einen Rang höher ist.", "Nur Reihen in einer Farbe ziehen zusammen.", "Vollende Reihen vom König bis zum Ass in einer Farbe."],
     it: ["Metti una carta qualsiasi su una carta di valore più alto di uno.", "Solo le sequenze dello stesso seme si spostano insieme.", "Completa le sequenze dal Re all'Asso dello stesso seme per toglierle."],
     pl: ["Połóż dowolną kartę na karcie o jedną wyższej.", "Razem przenosisz tylko ciągi w jednym kolorze.", "Ułóż ciąg od króla do asa w jednym kolorze, a zniknie ze stołu."],
+    nl: ["Leg elke kaart op een kaart die één hoger is.", "Alleen rijtjes van één soort verplaats je samen.", "Maak een rij van koning tot aas in één soort om die weg te halen."],
+    sv: ["Lägg valfritt kort på ett kort som är en rang högre.", "Bara sviter i samma färg flyttas tillsammans.", "Fullborda sviter från kung till ess i en färg för att rensa dem."],
   },
   "spider-4-suits": {
     en: ["Put any card on a card one rank higher.", "Only runs of one suit move together.", "Finish King-to-Ace runs in one suit to clear them."],
@@ -62,6 +70,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Leg jede Karte auf eine, die einen Rang höher ist.", "Nur Reihen in einer Farbe ziehen zusammen.", "Vollende Reihen vom König bis zum Ass in einer Farbe."],
     it: ["Metti una carta qualsiasi su una carta di valore più alto di uno.", "Solo le sequenze dello stesso seme si spostano insieme.", "Completa le sequenze dal Re all'Asso dello stesso seme per toglierle."],
     pl: ["Połóż dowolną kartę na karcie o jedną wyższej.", "Razem przenosisz tylko ciągi w jednym kolorze.", "Ułóż ciąg od króla do asa w jednym kolorze, a zniknie ze stołu."],
+    nl: ["Leg elke kaart op een kaart die één hoger is.", "Alleen rijtjes van één soort verplaats je samen.", "Maak een rij van koning tot aas in één soort om die weg te halen."],
+    sv: ["Lägg valfritt kort på ett kort som är en rang högre.", "Bara sviter i samma färg flyttas tillsammans.", "Fullborda sviter från kung till ess i en färg för att rensa dem."],
   },
   "spider-1-suit": {
     en: ["Put any card on the card one rank higher.", "Finish a King-to-Ace run and it leaves the table.", "Tap the deck to deal a card onto every column."],
@@ -72,6 +82,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Leg jede Karte auf die, die einen Rang höher ist.", "Eine fertige Reihe vom König bis zum Ass verlässt den Tisch.", "Tippe auf den Stapel, um auf jede Spalte eine Karte zu geben."],
     it: ["Metti una carta qualsiasi su una carta di valore più alto di uno.", "Completa una sequenza dal Re all'Asso e sparisce dal tavolo.", "Tocca il mazzo per distribuire una carta su ogni colonna."],
     pl: ["Połóż kartę na karcie o jedną wyższej.", "Ułóż ciąg od króla do asa, a zniknie ze stołu.", "Dotknij talii, by rozdać po karcie na każdą kolumnę."],
+    nl: ["Leg elke kaart op de kaart die één hoger is.", "Maak je een rij van koning tot aas, dan verdwijnt die van tafel.", "Tik op de stapel om op elke kolom een kaart te delen."],
+    sv: ["Lägg valfritt kort på kortet som är en rang högre.", "Fullborda en svit från kung till ess så försvinner den från bordet.", "Tryck på leken för att dela ut ett kort på varje kolumn."],
   },
   freecell: {
     en: ["Build each suit from Ace to King on the foundations.", "In the columns, go down in alternating colours.", "Park single cards in the four free cells."],
@@ -82,6 +94,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Leg jede Farbe vom Ass bis zum König auf die Ablagen.", "In den Spalten legst du abwärts, Rot und Schwarz im Wechsel.", "Park einzelne Karten in den vier freien Zellen."],
     it: ["Costruisci ogni seme dall'Asso al Re sulle basi.", "Nelle colonne, scendi alternando i colori.", "Parcheggia le carte singole nelle quattro celle libere."],
     pl: ["Na stosach końcowych buduj każdy kolor od asa do króla.", "W kolumnach układaj malejąco, na przemian czerwone i czarne.", "Pojedyncze karty odkładaj na cztery wolne pola."],
+    nl: ["Bouw op de eindstapels elke soort op van aas tot koning.", "In de kolommen bouw je omlaag, om en om rood en zwart.", "Parkeer losse kaarten in de vier vrije cellen."],
+    sv: ["Bygg varje kortfärg från ess till kung på målhögarna.", "I kolumnerna lägger du nedåt och växlar mellan rött och svart.", "Parkera enstaka kort i de fyra fria cellerna."],
   },
   mahjong: {
     en: ["Tap two matching tiles to remove them.", "A tile is free with nothing on top and one side open.", "Clear every tile. Stuck? Shuffle the rest."],
@@ -92,6 +106,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe zwei gleiche Steine an, um sie zu entfernen.", "Frei ist ein Stein ohne Stein darauf und mit einer offenen Seite.", "Räum alle Steine ab. Nichts geht mehr? Misch den Rest."],
     it: ["Tocca due tessere uguali per toglierle.", "Una tessera è libera se non ha nulla sopra e un lato aperto.", "Elimina tutte le tessere. Sei bloccato? Rimescola quelle rimaste."],
     pl: ["Dotknij dwóch pasujących kamieni, by je usunąć.", "Kamień jest wolny, gdy nic na nim nie leży i ma wolny bok.", "Usuń wszystkie kamienie. Brak ruchów? Przetasuj resztę."],
+    nl: ["Tik op twee gelijke stenen om ze weg te halen.", "Een steen is vrij als er niets op ligt en één zijkant open is.", "Haal alle stenen weg. Zit je vast? Schud de rest."],
+    sv: ["Tryck på två likadana brickor för att ta bort dem.", "En bricka är fri om inget ligger ovanpå och en sida är öppen.", "Rensa alla brickor. Kört fast? Blanda resten."],
   },
   jigsaw: {
     en: ["Drag pieces from the tray onto the board.", "Near its spot, a piece clicks into place.", "Stuck? Try Ghost, Edges or Teach me."],
@@ -102,6 +118,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Zieh Teile aus der Ablage aufs Brett.", "Nah an seinem Platz rastet ein Teil von selbst ein.", "Nicht weiter? Probier Vorlage, Ränder oder Zeig's mir."],
     it: ["Trascina i pezzi dal vassoio sulla tavola.", "Vicino al suo posto, il pezzo scatta in sede.", "Sei bloccato? Prova Fantasma, Bordi o Insegnami."],
     pl: ["Przeciągaj elementy z tacki na planszę.", "Blisko swojego miejsca element zaskoczy.", "Nie wiesz, co dalej? Spróbuj: Podgląd, Krawędzie, Naucz mnie."],
+    nl: ["Sleep stukjes van de bak naar het bord.", "In de buurt van de juiste plek klikt een stukje vast.", "Zit je vast? Probeer Spook, Randen of Leer het me."],
+    sv: ["Dra bitar från facket till brädet.", "Nära rätt plats klickar biten på plats.", "Kört fast? Prova Spökbild, Kanter eller Lär mig."],
   },
   "2048": {
     en: ["Swipe (or use the arrow keys) to slide all tiles.", "Two equal tiles that touch merge: 2+2 = 4.", "Make the 2048 tile to win."],
@@ -112,6 +130,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Wische (oder nimm die Pfeiltasten), um alle Steine zu schieben.", "Zwei gleiche Steine, die sich treffen, verschmelzen: 2+2 = 4.", "Bau die 2048, um zu gewinnen."],
     it: ["Scorri il dito (o usa le frecce) per far scivolare tutte le tessere.", "Due tessere uguali che si toccano si uniscono: 2+2 = 4.", "Crea la tessera 2048 per vincere."],
     pl: ["Przesuwaj palcem (lub strzałkami) wszystkie kafelki.", "Dwa takie same kafelki łączą się: 2+2 = 4.", "Zrób kafelek 2048, by wygrać."],
+    nl: ["Veeg (of gebruik de pijltjestoetsen) om alle tegels te schuiven.", "Twee gelijke tegels die elkaar raken, smelten samen: 2+2 = 4.", "Maak de 2048-tegel om te winnen."],
+    sv: ["Svep (eller använd piltangenterna) för att skjuta alla brickor.", "Två lika brickor som möts slås ihop: 2+2 = 4.", "Skapa 2048-brickan för att vinna."],
   },
   blockpuzzle: {
     en: ["Drag a piece onto the board. Pieces don't turn.", "Fill a row, column or 3×3 square to clear it.", "The game ends when no piece fits."],
@@ -122,6 +142,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Zieh ein Teil aufs Brett. Teile lassen sich nicht drehen.", "Füll eine Reihe, Spalte oder ein 3×3-Feld, dann verschwindet es.", "Das Spiel endet, wenn kein Teil mehr passt."],
     it: ["Trascina un pezzo sulla griglia. I pezzi non si ruotano.", "Riempi una riga, una colonna o un quadrato 3×3 per eliminarli.", "La partita finisce quando non entra più nessun pezzo."],
     pl: ["Przeciągnij klocek na planszę. Klocków nie można obracać.", "Wypełnij rząd, kolumnę lub kwadrat 3×3, by go usunąć.", "Gra kończy się, gdy żaden klocek się nie mieści."],
+    nl: ["Sleep een blok naar het bord. Blokken draaien niet.", "Vul een rij, kolom of vierkant van 3×3 om het leeg te maken.", "Het spel is voorbij als er geen blok meer past."],
+    sv: ["Dra en bit till brädet. Bitarna går inte att vrida.", "Fyll en rad, kolumn eller 3×3-ruta för att rensa den.", "Spelet är slut när ingen bit får plats."],
   },
   nonograms: {
     en: ["The numbers show the blocks to fill in each line.", "Tap or drag to fill. Use ✕ to mark empty squares.", "Match every clue to reveal the picture."],
@@ -132,6 +154,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Die Zahlen zeigen die Blöcke, die in jeder Zeile gefüllt werden.", "Tippe oder zieh zum Füllen. Mit ✕ markierst du leere Felder.", "Erfüll alle Zahlen, dann erscheint das Bild."],
     it: ["I numeri indicano i blocchi da riempire in ogni linea.", "Tocca o trascina per riempire. Usa ✕ per segnare le caselle vuote.", "Rispetta tutti gli indizi per scoprire l'immagine."],
     pl: ["Liczby pokazują bloki do zamalowania w każdej linii.", "Dotykaj lub przeciągaj, by zamalować. ✕ oznacza puste pola.", "Spełnij wszystkie wskazówki, by odsłonić obrazek."],
+    nl: ["De cijfers laten zien welke blokken je op elke regel vult.", "Tik of sleep om te vullen. Met ✕ markeer je lege vakjes.", "Klopt elke aanwijzing? Dan verschijnt het plaatje."],
+    sv: ["Siffrorna visar hur många block du ska fylla i varje rad.", "Tryck eller dra för att fylla. Använd ✕ för att markera tomma rutor.", "Matcha alla ledtrådar för att avslöja bilden."],
   },
   sudoku: {
     en: ["Fill each row, column and box with 1 to 9.", "Tap a square, then tap a number.", "Stuck? Teach me shows the next step and why."],
@@ -142,6 +166,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Füll jede Zeile, Spalte und jedes Kästchen mit 1 bis 9.", "Tippe auf ein Feld und dann auf eine Zahl.", "Nicht weiter? Zeig's mir erklärt den nächsten Schritt."],
     it: ["Riempi ogni riga, colonna e riquadro con i numeri da 1 a 9.", "Tocca una casella, poi tocca un numero.", "Sei bloccato? Insegnami ti mostra il prossimo passo e perché."],
     pl: ["Wpisz w każdy wiersz, kolumnę i kwadrat cyfry od 1 do 9.", "Dotknij pola, potem cyfry.", "Nie wiesz, co dalej? Naucz mnie pokaże kolejny krok i wyjaśni dlaczego."],
+    nl: ["Vul elke rij, kolom en elk blok met 1 tot 9.", "Tik op een vakje en dan op een cijfer.", "Zit je vast? Leer het me laat de volgende stap zien, en waarom."],
+    sv: ["Fyll varje rad, kolumn och ruta med 1 till 9.", "Tryck på en ruta och sedan på en siffra.", "Kört fast? Lär mig visar nästa steg och varför."],
   },
   minesweeper: {
     en: ["Tap a square to dig. Your first tap is always safe.", "A number counts the pufferfish touching that square.", "Long-press (or use Flag) to mark a pufferfish."],
@@ -152,6 +178,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe auf ein Feld zum Graben. Der erste Tipp ist sicher.", "Eine Zahl zählt die Kugelfische rund um das Feld.", "Drück lange (oder nimm Flagge), um einen Kugelfisch zu markieren."],
     it: ["Tocca una casella per scavare. Il primo tocco è sempre sicuro.", "Un numero indica quanti pesci palla toccano quella casella.", "Tieni premuto (o usa Bandiera) per segnare un pesce palla."],
     pl: ["Dotknij pola, by kopać. Pierwsze dotknięcie jest zawsze bezpieczne.", "Liczba pokazuje, ile rozdymek styka się z tym polem.", "Przytrzymaj (lub użyj Flagi), by oznaczyć rozdymkę."],
+    nl: ["Tik op een vakje om te graven. Je eerste tik is altijd veilig.", "Een cijfer telt de kogelvissen die dat vakje raken.", "Houd lang ingedrukt (of gebruik Vlag) om een kogelvis te markeren."],
+    sv: ["Tryck på en ruta för att gräva. Ditt första tryck är alltid säkert.", "En siffra visar hur många blåsfiskar som rör rutan.", "Tryck och håll (eller använd Flagga) för att markera en blåsfisk."],
   },
   chess: {
     en: ["You play white. Tap a piece, then a square, or drag it.", "Checkmate the enemy king to win.", "Stuck? Press Teach me for a hint."],
@@ -162,6 +190,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Du spielst Weiß. Tippe eine Figur und dann ein Feld an, oder zieh sie.", "Setz den gegnerischen König matt, um zu gewinnen.", "Nicht sicher? Tippe auf Zeig's mir für einen Tipp."],
     it: ["Giochi con il bianco. Tocca un pezzo, poi una casella, oppure trascinalo.", "Dai scacco matto al re avversario per vincere.", "Sei bloccato? Premi Insegnami per un suggerimento."],
     pl: ["Grasz białymi. Dotknij bierki, potem pola, albo ją przeciągnij.", "Daj mata królowi przeciwnika, by wygrać.", "Nie wiesz, co dalej? Naciśnij Naucz mnie, by dostać podpowiedź."],
+    nl: ["Jij speelt met wit. Tik op een stuk en dan op een vakje, of sleep het.", "Zet de vijandelijke koning schaakmat om te winnen.", "Zit je vast? Tik op Leer het me voor een hint."],
+    sv: ["Du spelar vit. Tryck på en pjäs och sedan på en ruta, eller dra den.", "Sätt motståndarens kung i schackmatt för att vinna.", "Kört fast? Tryck på Lär mig för en ledtråd."],
   },
   checkers: {
     en: ["Move one square diagonally forward. Tap or drag.", "Jump over a piece to capture it. You must capture.", "Reach the far row to crown a king."],
@@ -172,6 +202,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Zieh ein Feld schräg nach vorn. Tippen oder ziehen.", "Spring über einen Stein, um ihn zu schlagen. Schlagen ist Pflicht.", "Erreich die letzte Reihe, dann wird dein Stein zur Dame."],
     it: ["Muovi di una casella in diagonale in avanti. Tocca o trascina.", "Salta un pezzo per mangiarlo. La presa è obbligatoria.", "Raggiungi l'ultima riga per fare dama."],
     pl: ["Ruszaj się o jedno pole po skosie do przodu. Dotknij lub przeciągnij.", "Przeskocz pionek, by go zbić. Bicie jest obowiązkowe.", "Dojdź do ostatniego rzędu, by zrobić damkę."],
+    nl: ["Zet één vakje diagonaal vooruit. Tik of sleep.", "Spring over een stuk om het te slaan. Slaan is verplicht.", "Bereik de overkant om een dam te kronen."],
+    sv: ["Flytta en ruta diagonalt framåt. Tryck eller dra.", "Hoppa över en pjäs för att ta den. Du måste ta.", "Nå sista raden för att få en dam."],
   },
   dominoes: {
     en: ["Play a tile that matches an open end of the line.", "No match? Draw from the boneyard, or pass.", "Empty your hand first to win the round."],
@@ -182,6 +214,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Leg einen Stein, der an ein offenes Ende passt.", "Nichts passt? Zieh aus dem Talon oder pass.", "Werde zuerst alle Steine los, um die Runde zu gewinnen."],
     it: ["Gioca una tessera che combacia con un'estremità aperta della fila.", "Nessuna tessera giusta? Pesca dal mazzo, oppure passa.", "Svuota per primo la tua mano per vincere il turno."],
     pl: ["Zagraj kamień pasujący do wolnego końca rzędu.", "Nie pasuje? Dobierz z talii albo pasuj.", "Kto pierwszy pozbędzie się kamieni, wygrywa rundę."],
+    nl: ["Leg een steen die past op een open uiteinde van de rij.", "Past er niets? Pak van de voorraad, of pas.", "Wie als eerste zijn hand leeg heeft, wint de ronde."],
+    sv: ["Lägg en bricka som passar en öppen ände av raden.", "Ingen som passar? Dra från högen, eller passa.", "Töm handen först för att vinna ronden."],
   },
   snake: {
     en: ["Swipe, use the arrow keys or tap the pad to turn.", "Eat apples and berries to grow longer.", "Don't bite your own tail."],
@@ -192,6 +226,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Wisch, nimm die Pfeiltasten oder das Steuerkreuz zum Lenken.", "Friss Äpfel und Beeren, um länger zu werden.", "Beiß dir nicht in den eigenen Schwanz."],
     it: ["Scorri il dito, usa le frecce o tocca il pad per girare.", "Mangia mele e bacche per diventare più lungo.", "Non morderti la coda."],
     pl: ["Zmieniaj kierunek przesunięciem, strzałkami lub padem.", "Zjadaj jabłka i jagody, by rosnąć.", "Nie ugryź własnego ogona."],
+    nl: ["Veeg, gebruik de pijltjestoetsen of tik op de pijltjes om te draaien.", "Eet appels en bessen om langer te worden.", "Bijt niet in je eigen staart."],
+    sv: ["Svep, använd piltangenterna eller tryck på plattan för att svänga.", "Ät äpplen och bär för att bli längre.", "Bit dig inte själv i svansen."],
   },
   bubbleshooter: {
     en: ["Drag to aim and let go to shoot, or slide on the bottom strip.", "Match 3 of a colour to pop; cut bunches loose to drop them.", "Meet the level's goal before your shots run out."],
@@ -202,6 +238,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Zieh zum Zielen und lass los, oder wisch auf dem Streifen unten.", "3 gleiche Farben platzen; schneide Trauben ab, dann fallen sie.", "Schaff das Ziel des Levels, bevor die Schüsse alle sind."],
     it: ["Trascina per mirare e rilascia, o scorri sulla striscia in basso.", "Unisci 3 bolle uguali; taglia i grappoli per farli cadere.", "Raggiungi l'obiettivo prima di finire i colpi."],
     pl: ["Przeciągnij, by celować, i puść albo przesuwaj po pasku na dole.", "Połącz 3 kulki w kolorze; odetnij grona, by spadły.", "Osiągnij cel poziomu, zanim skończą ci się strzały."],
+    nl: ["Sleep om te richten en laat los om te schieten, of schuif over de onderste strook.", "Maak groepjes van 3 van dezelfde kleur om ze te laten knappen; knip trossen los om ze te laten vallen.", "Haal het doel van het level voordat je schoten op zijn."],
+    sv: ["Dra för att sikta och släpp för att skjuta, eller glid på remsan längst ner.", "Matcha 3 i samma färg för att spräcka dem; kapa loss klasar så faller de.", "Nå nivåns mål innan skotten tar slut."],
   },
   drawtogether: {
     en: ["Pick a tool and a colour, then draw with your finger, mouse or pen.", "Online, you both paint the same canvas and see each other's lines live.", "Tap Save to keep the picture on your device."],
@@ -212,6 +250,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Wähl ein Werkzeug und eine Farbe und zeichne mit dem Finger, der Maus oder einem Stift.", "Online malt ihr auf derselben Leinwand und seht die Striche des anderen live.", "Tippe auf Speichern, um das Bild auf deinem Gerät zu behalten."],
     it: ["Scegli uno strumento e un colore, poi disegna con il dito, il mouse o una penna.", "Online dipingete sulla stessa tela e vedete i tratti dell'altro dal vivo.", "Tocca Salva per tenere l'immagine sul tuo dispositivo."],
     pl: ["Wybierz narzędzie i kolor, a potem rysuj palcem, myszką albo rysikiem.", "Online malujecie na tym samym płótnie i widzicie swoje linie na żywo.", "Dotknij Zapisz, by zachować obraz na urządzeniu."],
+    nl: ["Kies een stift en een kleur en teken met je vinger, muis of pen.", "Online tekenen jullie op hetzelfde doek en zien jullie elkaars lijnen live.", "Tik op Opslaan om de tekening op je apparaat te bewaren."],
+    sv: ["Välj verktyg och färg och rita sedan med fingret, musen eller pennan.", "Online målar ni på samma duk och ser varandras streck direkt.", "Tryck på Spara för att behålla bilden på din enhet."],
   },
   bingo: {
     en: ["Hops calls a ball every few seconds.", "Tap the number on your card when it's called.", "Finish the prize shown and tap the big button first."],
@@ -222,6 +262,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Hops zieht alle paar Sekunden eine Kugel.", "Tippe die Zahl auf deiner Karte an, wenn sie kommt.", "Mach den aktuellen Gewinn voll und tippe als Erster auf den großen Knopf."],
     it: ["Hops estrae un numero ogni pochi secondi.", "Tocca il numero sulla cartella quando esce.", "Completa il premio in palio e tocca per primo il pulsante grande."],
     pl: ["Hops losuje kulę co kilka sekund.", "Dotknij liczby na karcie, gdy padnie.", "Uzupełnij bieżącą nagrodę i jako pierwszy dotknij dużego przycisku."],
+    nl: ["Hops roept om de paar seconden een nummer om.", "Tik het nummer op je kaart aan als het wordt omgeroepen.", "Heb je de getoonde prijs te pakken? Tik als eerste op de grote knop."],
+    sv: ["Hops ropar upp en kula med några sekunders mellanrum.", "Tryck på numret på din bricka när det ropas upp.", "Få det mönster som visas och tryck först på den stora knappen."],
   },
   xmasquiz: {
     en: ["Pick a pack and how many questions.", "Tap one of four answers before the time runs out: faster is worth more.", "Every answer comes with a fun Christmas fact."],
@@ -232,6 +274,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Wähle ein Paket und wie viele Fragen.", "Tippe vor Ablauf der Zeit auf eine von vier Antworten: Schneller gibt mehr Punkte.", "Zu jeder Antwort gibt es einen Weihnachtsfakt."],
     it: ["Scegli un tema e quante domande.", "Tocca una delle quattro risposte prima che scada il tempo: più veloce, più punti.", "Ogni risposta ha una curiosità natalizia."],
     pl: ["Wybierz zestaw i liczbę pytań.", "Dotknij jednej z czterech odpowiedzi, zanim skończy się czas: szybciej to więcej punktów.", "Każda odpowiedź ma świąteczną ciekawostkę."],
+    nl: ["Kies een pakket en het aantal vragen.", "Tik op een van de vier antwoorden voordat de tijd om is: sneller levert meer op.", "Bij elk antwoord hoort een leuk kerstweetje."],
+    sv: ["Välj ett paket och antal frågor.", "Tryck på ett av fyra svar innan tiden går ut: snabbare ger mer poäng.", "Varje svar kommer med ett kul julfaktum."],
   },
   lovetester: {
     en: ["Each of you puts a thumb on your own pad.", "Tap when the ring reaches the heart, together.", "The closer your taps, the hotter the love meter."],
@@ -242,6 +286,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Jeder legt einen Daumen auf seine Taste.", "Tippt gemeinsam, wenn der Ring das Herz erreicht.", "Je näher eure Tipper, desto heißer die Liebesanzeige."],
     it: ["Ognuno mette il pollice sul proprio pulsante.", "Toccate insieme quando l'anello arriva al cuore.", "Più i tocchi sono vicini, più si scalda il misuratore."],
     pl: ["Każde kładzie kciuk na swoim przycisku.", "Stukajcie razem, gdy pierścień dotknie serca.", "Im bliżej siebie stuknięcia, tym goręcej na mierniku."],
+    nl: ["Jullie leggen allebei een duim op je eigen vlak.", "Tik samen precies als de ring het hart bereikt.", "Hoe dichter jullie tikken bij elkaar liggen, hoe heter de liefdesmeter."],
+    sv: ["Var och en lägger tummen på sin egen platta.", "Tryck när ringen når hjärtat, tillsammans.", "Ju närmare era tryck, desto hetare kärleksmätare."],
   },
   minddial: {
     en: ["One player sees the secret spot on the dial.", "They give a clue that points right at it.", "Everyone else turns the needle. Closer = more team points."],
@@ -252,6 +298,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Ein Spieler sieht den geheimen Punkt auf der Skala.", "Er gibt einen Hinweis, der genau dorthin zeigt.", "Alle anderen drehen die Nadel. Näher = mehr Teampunkte."],
     it: ["Un giocatore vede il punto segreto sul quadrante.", "Dà un indizio che punti proprio lì.", "Gli altri girano l'ago. Più vicino = più punti di squadra."],
     pl: ["Jeden gracz widzi tajny punkt na tarczy.", "Daje wskazówkę, która w niego celuje.", "Reszta obraca strzałkę. Bliżej = więcej punktów drużyny."],
+    nl: ["Eén speler ziet de geheime plek op de schijf.", "Die geeft een hint die er recht naartoe wijst.", "De rest draait de wijzer. Dichterbij = meer teampunten."],
+    sv: ["En spelare ser den hemliga punkten på ratten.", "Den spelaren ger en ledtråd som pekar rakt på den.", "Alla andra vrider visaren. Närmare = fler lagpoäng."],
   },
   mash: {
     en: ["Fill in four options on each line, or keep our ideas.", "Draw the spiral and say stop: that's your magic number.", "MASH crosses options out until your future is left."],
@@ -262,6 +310,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Trag vier Möglichkeiten pro Zeile ein oder nimm unsere Ideen.", "Zeichne die Spirale und sag Stopp: das ist deine Zauberzahl.", "MASH streicht, bis deine Zukunft übrig bleibt."],
     it: ["Scrivi quattro opzioni per riga o tieni le nostre idee.", "Disegna la spirale e di' stop: è il tuo numero magico.", "MASH cancella opzioni finché resta il tuo futuro."],
     pl: ["Wpisz cztery opcje w każdej linijce albo zostaw nasze pomysły.", "Narysuj spiralę i powiedz stop: to twoja magiczna liczba.", "MASH skreśla opcje, aż zostanie twoja przyszłość."],
+    nl: ["Vul op elke regel vier opties in, of houd onze ideeën.", "Teken de spiraal en zeg stop: dat is je magische getal.", "MASH streept opties door tot alleen jouw toekomst overblijft."],
+    sv: ["Fyll i fyra alternativ på varje rad, eller behåll våra förslag.", "Rita spiralen och säg stopp: det är ditt magiska tal.", "MASH stryker alternativ tills bara din framtid är kvar."],
   },
   fortune: {
     en: ["One of you works the paper, the other picks a colour.", "It opens once per letter, then pick a number.", "Pick one more number and lift its flap: that's your fortune."],
@@ -282,6 +332,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Rosa und Blu hängen an einem Faden: bewegt euch zusammen.", "Rosa steht auf Rosa, Blu auf Blau, beide auf Stein.", "Steht fest und haltet Ziehen, um den anderen hochzuholen. Beide in der Tür, geschafft."],
     it: ["Rosa e Blu sono legati da un filo: muovetevi insieme.", "Rosa sta sul rosa, Blu sul blu, tutti e due sulla pietra.", "Resta fermo e tieni Tira per sollevare l'altro. Tutti e due nella porta e fatto."],
     pl: ["Rosę i Blu łączy jedna nitka: ruszajcie się razem.", "Rosa staje na różowym, Blu na niebieskim, oboje na kamieniu.", "Stój pewnie i trzymaj Ciągnij, żeby wciągnąć drugie. Oboje w drzwiach i gotowe."],
+    nl: ["Rosa en Blu zijn met één touw verbonden: beweeg samen.", "Rosa staat op roze, Blu op blauw, allebei op steen.", "Sta stevig en houd Trekken ingedrukt om je partner op te tillen. Allebei bij de deur is winst."],
+    sv: ["Rosa och Blu är bundna av ett snöre: rör er tillsammans.", "Rosa står på rosa, Blu på blått, båda på sten.", "Stå stadigt och håll in Dra för att lyfta din partner. Båda i dörren vinner."],
   },
   thisorthat: {
     en: ["Pick the card you like more. Only you see it.", "Then guess which card your partner picked.", "See your matches, your surprises and what to ask each other."],
@@ -292,6 +344,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Wähle die Karte, die dir besser gefällt. Nur du siehst sie.", "Rate dann, welche Karte dein Partner gewählt hat.", "Sieh Übereinstimmungen, Überraschungen und was ihr euch fragen könnt."],
     it: ["Scegli la carta che ti piace di più. La vedi solo tu.", "Poi indovina quale carta ha scelto il tuo partner.", "Scopri cosa avete in comune, le sorprese e cosa chiedervi."],
     pl: ["Wybierz kartę, która bardziej ci się podoba. Widzisz ją tylko ty.", "Potem zgadnij, którą kartę wybrała druga osoba.", "Sprawdź, w czym się zgadzacie, co was zaskoczyło i o co zapytać."],
+    nl: ["Kies de kaart die je het leukst vindt. Alleen jij ziet hem.", "Raad dan welke kaart je partner koos.", "Zie jullie matches, verrassingen en wat je elkaar kunt vragen."],
+    sv: ["Välj kortet du gillar mest. Bara du ser det.", "Gissa sedan vilket kort din partner valde.", "Se era matchningar, era överraskningar och vad ni kan fråga varandra."],
   },
   watersort: {
     en: ["Tap a jar, then tap another jar to pour.", "Water only goes onto the same colour or an empty jar.", "Sort every colour into its own jar."],
@@ -302,6 +356,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe ein Glas an, dann ein anderes, um zu gießen.", "Wasser passt nur auf dieselbe Farbe oder in ein leeres Glas.", "Sortier jede Farbe in ein eigenes Glas."],
     it: ["Tocca un barattolo, poi tocca un altro barattolo per versare.", "L'acqua si versa solo sullo stesso colore o in un barattolo vuoto.", "Metti ogni colore nel suo barattolo."],
     pl: ["Dotknij słoika, potem drugiego, by przelać wodę.", "Wodę można przelać tylko na ten sam kolor lub do pustego słoika.", "Posortuj kolory, każdy do osobnego słoika."],
+    nl: ["Tik op een pot en dan op een andere pot om te gieten.", "Water kan alleen op dezelfde kleur of in een lege pot.", "Sorteer elke kleur in een eigen pot."],
+    sv: ["Tryck på en burk och sedan på en annan för att hälla.", "Vatten kan bara hällas på samma färg eller i en tom burk.", "Sortera varje färg i sin egen burk."],
   },
   tictactoe: {
     en: ["Tap an empty square to place your X.", "Get three in a row: across, down or diagonal.", "A full board with no line is a draw."],
@@ -312,6 +368,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe auf ein freies Feld, um dein X zu setzen.", "Bring drei in eine Reihe: waagerecht, senkrecht oder diagonal.", "Ist das Brett voll ohne Reihe, ist es unentschieden."],
     it: ["Tocca una casella vuota per mettere la tua X.", "Fai tris: in orizzontale, in verticale o in diagonale.", "Se la griglia è piena e nessuno ha fatto tris, è un pareggio."],
     pl: ["Dotknij pustego pola, by postawić swój X.", "Ułóż trzy w linii: poziomo, pionowo lub po skosie.", "Pełna plansza bez linii to remis."],
+    nl: ["Tik op een leeg vakje om je X te zetten.", "Maak drie op een rij: horizontaal, verticaal of diagonaal.", "Een vol bord zonder lijn is gelijkspel."],
+    sv: ["Tryck på en tom ruta för att placera ditt X.", "Få tre i rad: vågrätt, lodrätt eller diagonalt.", "Fullt bräde utan rad är oavgjort."],
   },
   wordguess: {
     en: ["Find the hidden 5-letter word in 6 tries.", "Type a word and press Enter.", "Orange: right spot. Teal: in the word, elsewhere."],
@@ -322,6 +380,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Finde das geheime Wort mit 5 Buchstaben in 6 Versuchen.", "Tippe ein Wort ein und drück Enter.", "Orange: richtige Stelle. Türkis: im Wort, aber woanders."],
     it: ["Trova la parola nascosta di 5 lettere in 6 tentativi.", "Scrivi una parola e premi Invio.", "Arancione: posto giusto. Verde acqua: nella parola, ma altrove."],
     pl: ["Znajdź ukryte 5-literowe słowo w 6 próbach.", "Wpisz słowo i naciśnij Enter.", "Pomarańczowy: dobre miejsce. Turkusowy: litera jest w słowie, ale gdzie indziej."],
+    nl: ["Vind het verborgen woord van 5 letters in 6 pogingen.", "Typ een woord en druk op Enter.", "Oranje: juiste plek. Turquoise: in het woord, maar elders."],
+    sv: ["Hitta det dolda ordet på 5 bokstäver på 6 försök.", "Skriv ett ord och tryck på Enter.", "Orange: rätt plats. Blågrön: finns i ordet, men på annan plats."],
   },
   wordsearch: {
     en: ["Find each word from the list in the grid.", "Drag across a word, or tap its first and last letter.", "Find them all to finish."],
@@ -332,6 +392,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Finde jedes Wort aus der Liste im Gitter.", "Zieh über das Wort oder tippe auf ersten und letzten Buchstaben.", "Finde alle, um fertig zu werden."],
     it: ["Trova nella griglia ogni parola dell'elenco.", "Trascina su una parola, oppure tocca la prima e l'ultima lettera.", "Trovale tutte per finire."],
     pl: ["Znajdź w diagramie każde słowo z listy.", "Przeciągnij po słowie albo dotknij jego pierwszej i ostatniej litery.", "Znajdź wszystkie, by skończyć."],
+    nl: ["Zoek elk woord uit de lijst in het rooster.", "Sleep over een woord, of tik op de eerste en laatste letter.", "Vind ze allemaal om te winnen."],
+    sv: ["Hitta varje ord från listan i rutnätet.", "Dra över ett ord, eller tryck på första och sista bokstaven.", "Hitta alla för att bli klar."],
   },
   "wordsearch-hard": {
     en: ["Words run in all eight directions, even backwards.", "Drag across a word, or tap its first and last letter.", "Check the whole word: some starts are decoys."],
@@ -342,6 +404,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Wörter laufen in alle acht Richtungen, auch rückwärts.", "Zieh über das Wort oder tippe auf ersten und letzten Buchstaben.", "Prüf das ganze Wort: Manche Anfänge sind Fallen."],
     it: ["Le parole vanno in tutte e otto le direzioni, anche al contrario.", "Trascina su una parola, oppure tocca la prima e l'ultima lettera.", "Controlla la parola intera: alcuni inizi sono falsi indizi."],
     pl: ["Słowa biegną w ośmiu kierunkach, także od tyłu.", "Przeciągnij po słowie albo dotknij jego pierwszej i ostatniej litery.", "Sprawdź całe słowo: niektóre początki to pułapki."],
+    nl: ["Woorden lopen in alle acht richtingen, ook achterstevoren.", "Sleep over een woord, of tik op de eerste en laatste letter.", "Check het hele woord: sommige beginletters zijn lokkertjes."],
+    sv: ["Orden går i alla åtta riktningar, även baklänges.", "Dra över ett ord, eller tryck på första och sista bokstaven.", "Kolla hela ordet: vissa starter är falska spår."],
   },
   "wordsearch-kids": {
     en: ["Look at the words at the bottom. Pictures help.", "Slide across a word, or tap its first and last letter.", "Find them all to win!"],
@@ -352,6 +416,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Schau dir die Wörter unten an. Die Bilder helfen.", "Fahr über das Wort oder tippe auf ersten und letzten Buchstaben.", "Finde alle, dann hast du gewonnen!"],
     it: ["Guarda le parole in basso. Le immagini ti aiutano.", "Scorri su una parola, oppure tocca la prima e l'ultima lettera.", "Trovale tutte per vincere!"],
     pl: ["Spójrz na słowa na dole. Obrazki pomagają.", "Przesuń palcem po słowie albo dotknij pierwszej i ostatniej litery.", "Znajdź wszystkie, by wygrać!"],
+    nl: ["Kijk naar de woorden onderaan. Plaatjes helpen.", "Veeg over een woord, of tik op de eerste en laatste letter.", "Vind ze allemaal om te winnen!"],
+    sv: ["Titta på orden längst ner. Bilderna hjälper.", "Glid över ett ord, eller tryck på första och sista bokstaven.", "Hitta alla för att vinna!"],
   },
   scramble: {
     en: ["Unscramble the letters into a word on the theme.", "Tap the letters in order, or type them.", "Tap a placed letter to send it back."],
@@ -362,6 +428,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Ordne die Buchstaben zu einem Wort zum Thema.", "Tippe die Buchstaben der Reihe nach an oder gib sie ein.", "Tippe einen gesetzten Buchstaben an, um ihn zurückzuschicken."],
     it: ["Rimetti in ordine le lettere per formare una parola sul tema.", "Tocca le lettere in ordine, oppure scrivile.", "Tocca una lettera già messa per rimandarla indietro."],
     pl: ["Ułóż litery w słowo pasujące do tematu.", "Dotykaj liter po kolei albo je wpisz.", "Dotknij położonej litery, by ją cofnąć."],
+    nl: ["Maak van de door elkaar gehusselde letters een woord bij het thema.", "Tik de letters op volgorde aan, of typ ze.", "Tik op een geplaatste letter om hem terug te zetten."],
+    sv: ["Ordna bokstäverna till ett ord som passar temat.", "Tryck på bokstäverna i ordning, eller skriv dem.", "Tryck på en placerad bokstav för att skicka tillbaka den."],
   },
   groups: {
     en: ["Find four words that share something.", "Tap four words, then Submit.", "A wrong guess costs one of your four tries."],
@@ -372,6 +440,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Finde vier Wörter mit einer Gemeinsamkeit.", "Tippe vier Wörter an und dann Prüfen.", "Jeder Fehler kostet einen deiner vier Versuche."],
     it: ["Trova quattro parole che hanno qualcosa in comune.", "Tocca quattro parole, poi Invia.", "Un errore ti costa uno dei tuoi quattro tentativi."],
     pl: ["Znajdź cztery słowa, które coś łączy.", "Dotknij czterech słów, potem Sprawdź.", "Pomyłka kosztuje jedną z czterech prób."],
+    nl: ["Zoek vier woorden die iets gemeen hebben.", "Tik vier woorden aan en dan op Bevestig.", "Een foute gok kost één van je vier pogingen."],
+    sv: ["Hitta fyra ord som har något gemensamt.", "Tryck på fyra ord och sedan på Skicka.", "En felgissning kostar ett av dina fyra försök."],
   },
   rivercrossing: {
     en: ["Get every animal across the river without anyone being eaten.", "Tap animals to load the boat, then press Cross the river.", "Never leave a bank with more foxes than chickens."],
@@ -382,6 +452,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Bring alle Tiere über den Fluss, ohne dass jemand gefressen wird.", "Tippe die Tiere ins Boot und drücke dann Fluss überqueren.", "Lass nie mehr Füchse als Hühner an einem Ufer zurück."],
     it: ["Porta tutti gli animali dall'altra parte del fiume senza che nessuno venga mangiato.", "Tocca gli animali per caricare la barca, poi premi Attraversa il fiume.", "Non lasciare mai su una riva più volpi che galline."],
     pl: ["Przeprowadź wszystkie zwierzęta przez rzekę tak, by nikt nikogo nie zjadł.", "Dotykaj zwierząt, by załadować łódkę, potem naciśnij Przepłyń rzekę.", "Na żadnym brzegu nie zostawiaj więcej lisów niż kur."],
+    nl: ["Breng alle dieren over de rivier zonder dat iemand wordt opgegeten.", "Tik op dieren om de boot te laden en druk dan op Rivier oversteken.", "Laat op een oever nooit meer vossen dan kippen achter."],
+    sv: ["Få över alla djur över floden utan att någon blir uppäten.", "Tryck på djuren för att lasta båten och tryck sedan på ”Åk över floden”.", "Lämna aldrig en strand med fler rävar än höns."],
   },
   wordladder: {
     en: ["Change one letter at a time to reach the top word.", "Tap a letter, then its new letter on the keyboard.", "Every step must be a real word."],
@@ -392,6 +464,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Ändere immer einen Buchstaben, bis du das Zielwort oben erreichst.", "Tippe einen Buchstaben an, dann den neuen auf der Tastatur.", "Jede Stufe muss ein echtes Wort sein."],
     it: ["Cambia una lettera alla volta per arrivare alla parola in cima.", "Tocca una lettera, poi la nuova lettera sulla tastiera.", "Ogni passaggio deve essere una parola vera."],
     pl: ["Zmieniaj po jednej literze, by dojść do słowa na górze.", "Dotknij litery, potem nowej litery na klawiaturze.", "Każdy krok musi być prawdziwym słowem."],
+    nl: ["Verander steeds één letter om bij het bovenste woord te komen.", "Tik op een letter en dan op de nieuwe letter op het toetsenbord.", "Elke stap moet een echt woord zijn."],
+    sv: ["Byt en bokstav i taget för att nå det översta ordet.", "Tryck på en bokstav och sedan på den nya bokstaven på tangentbordet.", "Varje steg måste vara ett riktigt ord."],
   },
   hopsketch: {
     en: ["One person draws a secret word; everyone else guesses it.", "Type guesses: letters in the right place fill in your blanks.", "The first to type the whole word wins the turn and the most points."],
@@ -402,6 +476,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Eine Person zeichnet ein geheimes Wort, alle anderen raten.", "Tippe deine Tipps: Richtig platzierte Buchstaben füllen deine Lücken.", "Wer zuerst das ganze Wort schreibt, gewinnt die Runde und die meisten Punkte."],
     it: ["Una persona disegna una parola segreta; gli altri la indovinano.", "Scrivi le risposte: le lettere al posto giusto riempiono le tue caselle.", "Chi scrive per primo la parola intera vince il turno e più punti."],
     pl: ["Jedna osoba rysuje tajne hasło, a reszta zgaduje.", "Wpisuj odpowiedzi: litery na właściwym miejscu wypełniają kratki.", "Kto pierwszy wpisze całe hasło, wygrywa turę i najwięcej punktów."],
+    nl: ["Eén speler tekent een geheim woord; de rest raadt het.", "Typ gokjes: letters op de juiste plek vullen je streepjes in.", "Wie als eerste het hele woord typt, wint de beurt en de meeste punten."],
+    sv: ["Någon ritar ett hemligt ord; alla andra gissar det.", "Skriv gissningar: bokstäver på rätt plats fylls i dina luckor.", "Den som först skriver hela ordet vinner rundan och får flest poäng."],
   },
   hangman: {
     en: ["Guess the hidden word one letter at a time.", "Tap a letter or type it. The category is your hint.", "Find the word before the drawing is finished."],
@@ -412,6 +488,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Errate das geheime Wort Buchstabe für Buchstabe.", "Tippe einen Buchstaben an oder gib ihn ein. Die Kategorie hilft.", "Finde das Wort, bevor die Zeichnung fertig ist."],
     it: ["Indovina la parola nascosta una lettera alla volta.", "Tocca una lettera o scrivila. La categoria è il tuo indizio.", "Trova la parola prima che il disegno sia completo."],
     pl: ["Zgadnij ukryte słowo, litera po literze.", "Dotknij litery albo ją wpisz. Podpowiedzią jest kategoria.", "Odgadnij słowo, zanim rysunek będzie gotowy."],
+    nl: ["Raad het verborgen woord letter voor letter.", "Tik op een letter of typ hem. De categorie is je hint.", "Vind het woord voordat de tekening af is."],
+    sv: ["Gissa det dolda ordet en bokstav i taget.", "Tryck på en bokstav eller skriv den. Kategorin är din ledtråd.", "Hitta ordet innan teckningen är färdig."],
   },
   memory: {
     en: ["Tap a card to turn it over, then tap a second one.", "A matching pair is yours, and you go again.", "No match? Both turn back, so remember where they were."],
@@ -422,6 +500,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe eine Karte an, um sie umzudrehen, dann eine zweite.", "Ein passendes Paar gehört dir, und du bist noch mal dran.", "Kein Paar? Beide drehen sich um, also merk dir die Plätze."],
     it: ["Tocca una carta per girarla, poi tocca una seconda carta.", "Se la coppia è uguale, è tua e giochi ancora.", "Nessuna coppia? Si rigirano entrambe, quindi ricorda dove erano."],
     pl: ["Dotknij karty, by ją odwrócić, potem drugiej.", "Pasująca para jest twoja i grasz dalej.", "Nie pasują? Obie wracają, więc zapamiętaj, gdzie były."],
+    nl: ["Tik op een kaart om hem om te draaien en dan op een tweede.", "Een passend paar is van jou, en je mag nog een keer.", "Geen paar? Beide kaarten draaien terug, dus onthoud waar ze lagen."],
+    sv: ["Tryck på ett kort för att vända det och sedan på ett till.", "Ett par som matchar är ditt, och du får köra igen.", "Ingen match? Båda vänds tillbaka, så kom ihåg var de låg."],
   },
   battleship: {
     en: ["Shuffle your boats, then press Start battle.", "Tap a square on Hops' lake to fire.", "A hit gives you another shot. Sink every boat to win."],
@@ -432,6 +512,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Misch deine Boote und drück auf Schlacht starten.", "Tippe auf ein Feld in Hops' See, um zu schießen.", "Ein Treffer gibt dir noch einen Schuss. Versenk alle Boote."],
     it: ["Mescola le tue barche, poi premi Inizia la battaglia.", "Tocca una casella sul lago di Hops per sparare.", "Se colpisci, hai un altro colpo. Affonda tutte le barche per vincere."],
     pl: ["Przetasuj swoje łódki, potem naciśnij Start bitwy.", "Dotknij pola na jeziorze Hopsa, by strzelić.", "Trafienie daje kolejny strzał. Zatop wszystkie łódki, by wygrać."],
+    nl: ["Schud je boten door elkaar en druk op Start de strijd.", "Tik op een vakje in het meer van Hops om te schieten.", "Raak je een boot? Dan mag je nog een keer schieten. Zink alle boten om te winnen."],
+    sv: ["Blanda om dina båtar och tryck sedan på Starta striden.", "Tryck på en ruta på Hops sjö för att skjuta.", "En träff ger dig ett skott till. Sänk alla båtar för att vinna."],
   },
   ludo: {
     en: ["Tap the die to roll. A 6 brings a token out.", "Tap a glowing token to move it.", "Get all four tokens home first to win."],
@@ -442,6 +524,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe auf den Würfel. Mit einer 6 kommt eine Figur raus.", "Tippe eine leuchtende Figur an, um sie zu ziehen.", "Bring als Erstes alle vier Figuren nach Hause."],
     it: ["Tocca il dado per lanciarlo. Con un 6 esce una pedina.", "Tocca una pedina luminosa per muoverla.", "Porta a casa per primo tutte e quattro le pedine per vincere."],
     pl: ["Dotknij kostki, by rzucić. Szóstka wyprowadza pionek.", "Dotknij świecącego pionka, by go przesunąć.", "Kto pierwszy doprowadzi cztery pionki do domu, wygrywa."],
+    nl: ["Tik op de dobbelsteen om te gooien. Met een 6 komt een pion het veld op.", "Tik op een oplichtende pion om hem te verzetten.", "Wie als eerste alle vier de pionnen thuis heeft, wint."],
+    sv: ["Tryck på tärningen för att slå. En sexa tar ut en pjäs.", "Tryck på en lysande pjäs för att flytta den.", "Först med alla fyra pjäser i mål vinner."],
   },
   chinesecheckers: {
     en: ["Tap a marble, then a glowing hole, or drag it.", "Step to a hole next to it, or jump over a marble.", "Fill the triangle opposite your start to win."],
@@ -452,6 +536,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe eine Murmel und dann ein leuchtendes Loch an, oder zieh sie.", "Zieh in ein Nachbarloch oder spring über eine Murmel.", "Füll das Dreieck gegenüber deinem Start, um zu gewinnen."],
     it: ["Tocca una biglia, poi un buco luminoso, oppure trascinala.", "Passa a un buco vicino, oppure salta sopra una biglia.", "Riempi il triangolo opposto al tuo punto di partenza per vincere."],
     pl: ["Dotknij kulki, potem świecącego dołka, albo ją przeciągnij.", "Przesuń na sąsiedni dołek lub przeskocz nad kulką.", "Zapełnij trójkąt naprzeciw startu, by wygrać."],
+    nl: ["Tik op een knikker en dan op een oplichtend gaatje, of sleep hem.", "Stap naar een gaatje ernaast of spring over een knikker heen.", "Vul de driehoek tegenover je startpunt om te winnen."],
+    sv: ["Tryck på en kula och sedan på ett lysande hål, eller dra den.", "Gå till ett hål bredvid eller hoppa över en kula.", "Fyll triangeln mitt emot din start för att vinna."],
   },
   connect4: {
     en: ["Tap a column to drop your disc.", "Get four in a row: across, down or diagonal.", "Stuck? Press Teach me for a hint."],
@@ -462,6 +548,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe auf eine Spalte, um deinen Stein fallen zu lassen.", "Bring vier in eine Reihe: waagerecht, senkrecht oder diagonal.", "Nicht sicher? Tippe auf Zeig's mir für einen Tipp."],
     it: ["Tocca una colonna per far cadere il tuo disco.", "Fai quattro in fila: in orizzontale, in verticale o in diagonale.", "Sei bloccato? Premi Insegnami per un suggerimento."],
     pl: ["Dotknij kolumny, by wrzucić krążek.", "Ułóż cztery w linii: poziomo, pionowo lub po skosie.", "Nie wiesz, co dalej? Naciśnij Naucz mnie, by dostać podpowiedź."],
+    nl: ["Tik op een kolom om je schijf te laten vallen.", "Maak vier op een rij: horizontaal, verticaal of diagonaal.", "Zit je vast? Tik op Leer het me voor een hint."],
+    sv: ["Tryck på en kolumn för att släppa din bricka.", "Få fyra i rad: vågrätt, lodrätt eller diagonalt.", "Kört fast? Tryck på Lär mig för en ledtråd."],
   },
   reversi: {
     en: ["Tap a dot to place a disc.", "Trap Hops' discs in a line to flip them to your colour.", "Most discs at the end wins."],
@@ -472,6 +560,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe auf einen Punkt, um einen Stein zu setzen.", "Schließ Hops' Steine in einer Reihe ein, dann wechseln sie die Farbe.", "Wer am Ende die meisten Steine hat, gewinnt."],
     it: ["Tocca un puntino per mettere un disco.", "Intrappola i dischi di Hops in una linea per girarli del tuo colore.", "Vince chi ha più dischi alla fine."],
     pl: ["Dotknij kropki, by położyć krążek.", "Zamknij krążki Hopsa w linii, by zmienić je na swój kolor.", "Wygrywa ten, kto na końcu ma więcej krążków."],
+    nl: ["Tik op een stip om een schijf te plaatsen.", "Sluit schijven van Hops in een rij in om ze om te draaien naar jouw kleur.", "Wie aan het eind de meeste schijven heeft, wint."],
+    sv: ["Tryck på en punkt för att lägga en bricka.", "Fånga Hops brickor mellan dina på en rad så vänds de till din färg.", "Flest brickor i slutet vinner."],
   },
   spacerocks: {
     en: ["Turn with ← →, fly with ↑ and fire with Space.", "On a phone, pick Aim (touch to shoot) or Pad.", "Shoot the rocks and dodge them. Big ones split."],
@@ -482,6 +572,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Dreh dich mit ← →, flieg mit ↑ und schieß mit der Leertaste.", "Am Handy wählst du Zielen (tippen zum Schießen) oder Tasten.", "Schieß auf die Felsen und weich ihnen aus. Große zerfallen."],
     it: ["Gira con ← →, vola con ↑ e spara con Spazio.", "Da telefono, scegli Mira (tocca per sparare) o Pad.", "Spara alle rocce e schivale. Quelle grandi si dividono."],
     pl: ["Skręcaj ← →, leć ↑, strzelaj spacją.", "Na telefonie wybierz Celowanie (dotyk strzela) lub Pad.", "Strzelaj do skał i unikaj ich. Duże się dzielą."],
+    nl: ["Draai met ← →, vlieg met ↑ en schiet met spatie.", "Kies op een telefoon Richten (aanraken om te schieten) of Pad.", "Schiet de rotsen kapot en ontwijk ze. Grote rotsen splitsen zich."],
+    sv: ["Sväng med ← →, flyg med ↑ och skjut med mellanslag.", "På mobilen väljer du Sikta (tryck för att skjuta) eller Styrplatta.", "Skjut sönder stenarna och undvik dem. De stora delar sig."],
   },
   minigolf: {
     en: ["Drag back from your ball, then let go to putt.", "Drag anywhere else to turn the camera.", "Sink it in as few strokes as you can."],
@@ -492,6 +584,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Zieh von deinem Ball nach hinten und lass los.", "Zieh woanders, um die Kamera zu drehen.", "Loch mit so wenigen Schlägen wie möglich ein."],
     it: ["Trascina indietro dalla pallina, poi lascia per tirare.", "Trascina altrove per girare la telecamera.", "Manda la pallina in buca con meno colpi possibile."],
     pl: ["Pociągnij do tyłu od piłki i puść, by uderzyć.", "Przeciągnij gdzie indziej, by obrócić kamerę.", "Wbij piłkę w jak najmniejszej liczbie uderzeń."],
+    nl: ["Sleep achteruit vanaf je bal en laat los om te putten.", "Sleep ergens anders om de camera te draaien.", "Krijg de bal in zo weinig mogelijk slagen in het gat."],
+    sv: ["Dra bakåt från bollen och släpp för att slå.", "Dra var som helst annars för att vrida kameran.", "Få ner bollen på så få slag som möjligt."],
   },
   brickbreaker: {
     en: ["Drag to move the paddle. Tap to launch the ball.", "Break the bricks to reach the level's goal.", "Catch good capsules and don't let the ball drop."],
@@ -502,6 +596,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Zieh, um den Schläger zu bewegen. Tippen startet den Ball.", "Knack Steine, bis du das Ziel des Levels erreichst.", "Fang die guten Kapseln und lass den Ball nicht fallen."],
     it: ["Trascina per muovere la racchetta. Tocca per lanciare la palla.", "Rompi i mattoni per raggiungere l’obiettivo del livello.", "Prendi le capsule buone e non far cadere la palla."],
     pl: ["Przeciągaj, by ruszać paletką. Stuknij, by wystrzelić piłkę.", "Rozbijaj cegły, by wykonać cel poziomu.", "Łap dobre kapsuły i nie upuść piłki."],
+    nl: ["Sleep om het batje te bewegen. Tik om de bal te lanceren.", "Breek de stenen om het doel van het level te halen.", "Vang de goede capsules en laat de bal niet vallen."],
+    sv: ["Dra för att flytta plattan. Tryck för att skjuta iväg bollen.", "Slå sönder klossarna för att nå nivåns mål.", "Fånga de bra kapslarna och låt inte bollen falla."],
   },
   pinball: {
     en: ["Drag down and let go to launch the ball.", "Tap the left or right half to flip that flipper.", "Keep the ball from draining past the flippers."],
@@ -512,6 +608,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Zieh nach unten und lass los, um die Kugel zu starten.", "Tippe links oder rechts, um den Flipper dort zu heben.", "Lass die Kugel nicht zwischen den Flippern durch."],
     it: ["Trascina verso il basso e rilascia per lanciare la pallina.", "Tocca la metà sinistra o destra per azionare quella paletta.", "Evita che la pallina scivoli oltre le palette."],
     pl: ["Pociągnij w dół i puść, by wystrzelić kulę.", "Dotknij lewej lub prawej połowy, by użyć flippera.", "Nie pozwól, by kula wpadła pod flippery."],
+    nl: ["Sleep omlaag en laat los om de bal te lanceren.", "Tik op de linker- of rechterhelft om die flipper te bedienen.", "Zorg dat de bal niet langs de flippers naar beneden valt."],
+    sv: ["Dra neråt och släpp för att skjuta ut bollen.", "Tryck på vänster eller höger halva för att slå med den flippern.", "Låt inte bollen rulla förbi flipperarmarna."],
   },
   whackamole: {
     en: ["Tap the moles while they're out of their holes.", "Golden moles are worth more, but hide faster.", "Leave the sleepy turtle alone: it costs points."],
@@ -522,6 +620,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe die Maulwürfe an, solange sie aus dem Loch schauen.", "Goldene bringen mehr, verstecken sich aber schneller.", "Lass die schlafende Schildkröte in Ruhe: Sie kostet Punkte."],
     it: ["Tocca le talpe quando sono fuori dalle loro tane.", "Le talpe dorate valgono di più, ma si nascondono più in fretta.", "Lascia stare la tartaruga assonnata: fa perdere punti."],
     pl: ["Stukaj w krety, gdy wychylają się z nor.", "Złote krety dają więcej punktów, ale szybciej się chowają.", "Nie ruszaj śpiącego żółwia: odbiera punkty."],
+    nl: ["Tik op de mollen zodra ze uit hun gat komen.", "Gouden mollen leveren meer op, maar verdwijnen sneller.", "Blijf van de slaperige schildpad af: dat kost punten."],
+    sv: ["Tryck på mullvadarna när de tittar upp ur hålen.", "Guldmullvadar ger mer poäng men gömmer sig snabbare.", "Lämna den sömniga sköldpaddan i fred: den kostar poäng."],
   },
   airhockey: {
     en: ["Drag your mallet on your half of the table.", "Hit the pearl into Hops' goal at the far end.", "First to 7 goals wins."],
@@ -532,6 +632,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Zieh deinen Schläger auf deiner Tischhälfte.", "Schieß die Perle in Hops' Tor am anderen Ende.", "Wer zuerst 7 Tore hat, gewinnt."],
     it: ["Trascina il tuo spingidisco sulla tua metà del tavolo.", "Colpisci la perla verso la porta di Hops, in fondo.", "Vince chi arriva per primo a 7 gol."],
     pl: ["Przeciągaj odbijak po swojej połowie stołu.", "Wbij perłę do bramki Hopsa na drugim końcu.", "Pierwszy do 7 goli wygrywa."],
+    nl: ["Sleep je maillet over jouw helft van de tafel.", "Sla de parel in het doel van Hops aan de overkant.", "Wie als eerste 7 doelpunten maakt, wint."],
+    sv: ["Dra din klubba på din halva av bordet.", "Slå pärlan i Hops mål längst bort.", "Först till 7 mål vinner."],
   },
   dinorun: {
     en: ["Tap (or press Space) to jump. Hold to jump higher.", "Swipe down (or press ↓) to duck.", "Dodge the obstacles and grab berries for points."],
@@ -542,6 +644,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe (oder drück die Leertaste) zum Springen. Halten springt höher.", "Wisch nach unten (oder drück ↓) zum Ducken.", "Weich den Hindernissen aus und sammle Beeren für Punkte."],
     it: ["Tocca (o premi Spazio) per saltare. Tieni premuto per saltare più in alto.", "Scorri verso il basso (o premi ↓) per abbassarti.", "Schiva gli ostacoli e raccogli le bacche per fare punti."],
     pl: ["Dotknij (lub naciśnij spację), by skoczyć. Przytrzymaj, by skoczyć wyżej.", "Przesuń w dół (lub naciśnij ↓), by się schylić.", "Omijaj przeszkody i zbieraj jagody za punkty."],
+    nl: ["Tik (of druk op spatie) om te springen. Houd vast om hoger te springen.", "Veeg omlaag (of druk op ↓) om te bukken.", "Ontwijk de obstakels en pak bessen voor punten."],
+    sv: ["Tryck (eller tryck på mellanslag) för att hoppa. Håll in för att hoppa högre.", "Svep neråt (eller tryck ↓) för att ducka.", "Undvik hindren och ta bär för poäng."],
   },
   pingpong: {
     en: ["Slide to move your paddle. Tap or press Space to serve.", "The edge of the paddle angles the ball; move as you hit to curve it.", "Get the ball past the other paddle. First to 11, win by 2."],
@@ -552,6 +656,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Schieb deinen Schläger. Tippen oder Leertaste zum Aufschlag.", "Der Schlägerrand spielt den Ball schräg; beweg dich beim Schlag für eine Kurve.", "Spiel den Ball am anderen Schläger vorbei. Bis 11, mit 2 Punkten Vorsprung."],
     it: ["Scorri per muovere la racchetta. Tocca o premi Spazio per servire.", "Il bordo della racchetta apre l'angolo; muoviti mentre colpisci per farla curvare.", "Fai passare la pallina oltre l'altra racchetta. Vince chi arriva a 11 con 2 punti di vantaggio."],
     pl: ["Przesuwaj, by ruszać paletką. Dotknij lub naciśnij spację, by serwować.", "Krawędź paletki kieruje piłkę pod kątem; rusz nią przy uderzeniu, by podkręcić.", "Przebij piłkę obok drugiej paletki. Do 11, z przewagą 2 punktów."],
+    nl: ["Schuif om je batje te bewegen. Tik of druk op spatie om te serveren.", "Met de rand van het batje bepaal je de hoek van de bal; beweeg mee tijdens de slag voor effect.", "Krijg de bal langs het andere batje. Wie als eerste 11 punten heeft met 2 punten verschil, wint."],
+    sv: ["Dra för att flytta din racket. Tryck eller tryck på mellanslag för att serva.", "Racketens kant ändrar bollens vinkel. Rör dig när du slår för att skruva bollen.", "Få bollen förbi den andra racketen. Först till 11, med minst 2 i marginal."],
   },
   drift: {
     en: ["Steer with ◀ ▶ (← → on a computer); gas is automatic on phones.", "Steer into a bend at speed to slide; hold Drift (Space) for bigger points.", "Boost on straights, keep off the walls, and finish two laps first."],
@@ -562,6 +668,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Lenk mit ◀ ▶ (← → am Computer); am Handy gibt das Auto selbst Gas.", "Lenk mit Tempo in die Kurve, um zu rutschen; Drift (Leertaste) bringt mehr Punkte.", "Boost auf den Geraden, meide die Wände und fahr als Erster zwei Runden."],
     it: ["Sterza con ◀ ▶ (← → sul computer); sul telefono accelera da solo.", "Sterza in curva con velocità per scivolare; Drift (Spazio) vale più punti.", "Usa il turbo sui rettilinei, evita i muri e chiudi per primo i due giri."],
     pl: ["Skręcaj ◀ ▶ (← → na komputerze); na telefonie gaz działa sam.", "Skręć w zakręt z prędkością, żeby wpaść w poślizg; Drift (spacja) daje więcej punktów.", "Odpalaj turbo na prostych, unikaj ścian i przejedź dwa okrążenia pierwszy."],
+    nl: ["Stuur met ◀ ▶ (← → op een computer); gas geven gaat op telefoons vanzelf.", "Stuur op snelheid een bocht in om te driften; houd Drift (spatie) ingedrukt voor meer punten.", "Gebruik boost op rechte stukken, blijf van de muren af en rond als eerste twee ronden af."],
+    sv: ["Styr med ◀ ▶ (← → på dator). Gasen sköts automatiskt på mobil.", "Styr in i en kurva i fart för att sladda. Håll in Drift (mellanslag) för mer poäng.", "Använd turbon på raksträckor, håll dig från väggarna och kom först i mål efter två varv."],
   },
   rooftop: {
     en: ["Swipe ◀ ▶ to change lane and to turn at corners; up jumps, down slides.", "Dodge the barriers, gaps and washing lines, and grab power-ups.", "Stay ahead of the pigeon flock: the last runner still going wins."],
@@ -572,6 +680,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Wisch ◀ ▶, um die Spur zu wechseln und an Ecken abzubiegen; hoch springt, runter rutscht.", "Weich Absperrungen, Lücken und Wäscheleinen aus und schnapp dir Power-ups.", "Bleib vor dem Taubenschwarm: Wer zuletzt noch läuft, gewinnt."],
     it: ["Scorri ◀ ▶ per cambiare corsia e girare agli angoli; su salti, giù scivoli.", "Evita barriere, vuoti e fili del bucato, e prendi i potenziamenti.", "Resta davanti allo stormo: vince l'ultimo ancora in corsa."],
     pl: ["Przesuwaj ◀ ▶, żeby zmieniać tor i skręcać na rogach; w górę skok, w dół ślizg.", "Omijaj barierki, przepaści i sznury z praniem, zbieraj wzmocnienia.", "Uciekaj przed stadem gołębi: wygrywa ostatni, który wciąż biegnie."],
+    nl: ["Veeg ◀ ▶ om van baan te wisselen en om bochten te nemen; omhoog is springen, omlaag is glijden.", "Ontwijk de hekken, gaten en waslijnen en pak power-ups.", "Blijf voor de zwerm duiven uit: de laatste loper die nog overeind is, wint."],
+    sv: ["Svep ◀ ▶ för att byta fil och svänga i kurvor. Upp hoppar du, ner glider du.", "Undvik hinder, luckor och tvättlinor och plocka upp power-ups.", "Håll dig före duvflocken: den sista löparen kvar vinner."],
   },
   stickragdoll: {
     en: ["Pick a fighter. Move, jump and hold back to block.", "Punch, kick and launch for combos; grab to throw or pick up weapons.", "Use your Special when the meter glows. Win 2 rounds."],
@@ -582,6 +692,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Wähl einen Kämpfer. Lauf, spring und halt zurück zum Blocken.", "Schlag, Tritt und Hochwurf für Combos; greif zu für Würfe und Waffen.", "Setz das Special ein, wenn die Leiste leuchtet. Gewinn 2 Runden."],
     it: ["Scegli un lottatore. Muoviti, salta e tieni indietro per parare.", "Pugno, calcio e lancio per le combo; afferra per proiettare o prendere armi.", "Usa la Speciale quando la barra brilla. Vinci 2 round."],
     pl: ["Wybierz wojownika. Ruszaj się, skacz, trzymaj w tył, by blokować.", "Cios, kopnięcie i wyrzut do komb; chwyć, by rzucić lub podnieść broń.", "Użyj Specjalnego, gdy pasek świeci. Wygraj 2 rundy."],
+    nl: ["Kies een vechter. Beweeg, spring en houd achteruit ingedrukt om te blokkeren.", "Sla, trap en lanceer voor combo's; pak om te gooien of om wapens op te rapen.", "Gebruik je Special als de meter oplicht. Win 2 rondes."],
+    sv: ["Välj en kämpe. Rör dig, hoppa och håll bakåt för att blockera.", "Slå, sparka och kasta upp för kombos. Ta tag för att kasta eller plocka upp vapen.", "Använd din Special när mätaren lyser. Vinn 2 ronder."],
   },
   tabletennis: {
     en: ["Slide to move your paddle. Tap or press Space to serve.", "Swipe up for topspin, down (even a little) for backspin, right or left to send it that way.", "Fill the power meter, then Smash. First to 11, win by 2."],
@@ -592,6 +704,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Schieb deinen Schläger. Tippen oder Leertaste zum Aufschlag.", "Wisch hoch für Topspin, runter (schon ein bisschen) für Unterschnitt, zur Seite, um ihn dorthin zu spielen.", "Füll die Anzeige, dann schmettern. Bis 11, mit 2 Punkten Vorsprung."],
     it: ["Scorri per muovere la racchetta. Tocca o premi Spazio per servire.", "Scorri su per il topspin, giù (anche poco) per il backspin, di lato per mandarla da quella parte.", "Riempi la barra, poi schiaccia. Vince chi arriva a 11 con 2 punti di vantaggio."],
     pl: ["Przesuwaj, by ruszać paletką. Dotknij lub naciśnij spację, by serwować.", "Przesuń w górę: topspin, w dół (nawet lekko): podcięcie, w bok: piłka leci w tę stronę.", "Napełnij pasek mocy i zrób smecz. Do 11, z przewagą 2 punktów."],
+    nl: ["Schuif om je batje te bewegen. Tik of druk op spatie om te serveren.", "Veeg omhoog voor topspin, omlaag (al is het maar een beetje) voor backspin, naar rechts of links om de bal die kant op te sturen.", "Vul de krachtmeter en geef dan een Smash. Wie als eerste 11 punten heeft met 2 punten verschil, wint."],
+    sv: ["Dra för att flytta din racket. Tryck eller tryck på mellanslag för att serva.", "Svep uppåt för överskruv, neråt (även lite) för underskruv, åt höger eller vänster för att skicka bollen dit.", "Fyll kraftmätaren och Smasha. Först till 11, med minst 2 i marginal."],
   },
 
   mancala: {
@@ -603,6 +717,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe eine deiner Mulden an, um ihre Steine zu säen.", "Landet der letzte Stein in deinem Speicher, bist du noch mal dran.", "Wer am Ende die meisten Steine im Speicher hat, gewinnt."],
     it: ["Tocca una delle tue buche per seminare i semi.", "Se finisci nel tuo deposito, giochi ancora.", "Alla fine vince chi ha più semi nel proprio deposito."],
     pl: ["Dotknij jednego ze swoich dołków, by rozsiać kamienie.", "Skończ w swoim magazynie, a grasz jeszcze raz.", "Wygrywa ten, kto na końcu ma więcej kamieni w magazynie."],
+    nl: ["Tik op een van je kuiltjes om de stenen uit te delen.", "Eindig in je opslagkuil en je mag nog een keer.", "De meeste stenen in je opslagkuil aan het eind? Dan win je."],
+    sv: ["Tryck på ett av dina hål för att så ut stenarna.", "Hamnar du i din kalaha får du slå igen.", "Flest stenar i din kalaha i slutet vinner."],
   },
   hearts: {
     en: ["Pass 3 cards, then follow suit if you can.", "Avoid hearts (1 point) and the Queen of spades (13).", "When someone reaches 100, the lowest score wins."],
@@ -613,6 +729,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Gib 3 Karten weiter und bediene dann, wenn du kannst.", "Meide Herz (1 Punkt) und die Pik-Dame (13).", "Erreicht jemand 100, gewinnt der niedrigste Punktestand."],
     it: ["Passa 3 carte, poi rispondi al seme se puoi.", "Evita i cuori (1 punto) e la Regina di picche (13).", "Quando qualcuno arriva a 100, vince il punteggio più basso."],
     pl: ["Podaj 3 karty, potem dokładaj do koloru, jeśli możesz.", "Unikaj kierów (1 punkt) i damy pik (13).", "Gdy ktoś dobije do 100, wygrywa najniższy wynik."],
+    nl: ["Geef 3 kaarten door en beken daarna kleur als je kunt.", "Vermijd harten (1 punt) en de schoppenvrouw (13).", "Zodra iemand 100 bereikt, wint de laagste score."],
+    sv: ["Lämna över 3 kort och följ sedan färg om du kan.", "Undvik hjärter (1 poäng) och spader dam (13).", "När någon når 100 vinner den med lägst poäng."],
   },
   spades: {
     en: ["Bid how many tricks you'll win. Hops is your partner.", "Follow suit if you can. Spades are trumps.", "Make your team's bid to score points."],
@@ -623,6 +741,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Sag an, wie viele Stiche du machst. Hops ist dein Partner.", "Bediene, wenn du kannst. Pik ist Trumpf.", "Schafft euer Team die Ansage, gibt es Punkte."],
     it: ["Dichiara quante prese farai. Hops è il tuo compagno.", "Rispondi al seme se puoi. Le picche sono briscola.", "Rispetta la dichiarazione della tua squadra per fare punti."],
     pl: ["Zalicytuj, ile lew weźmiesz. Hops jest twoim partnerem.", "Dokładaj do koloru, jeśli możesz. Piki są atutem.", "Wykonaj zgłoszenie swojej drużyny, by zdobyć punkty."],
+    nl: ["Bied hoeveel slagen je gaat halen. Hops is je partner.", "Beken kleur als je kunt. Schoppen is troef.", "Haal het bod van je team om punten te scoren."],
+    sv: ["Bjud hur många stick du tar. Hops är din partner.", "Följ färg om du kan. Spader är trumf.", "Ta ditt lags budgivna stick för att få poäng."],
   },
   pyramid: {
     en: ["Remove two free cards that add up to 13.", "A King is 13 on its own: tap it to clear it.", "Tap the deck for more cards. Clear the pyramid."],
@@ -633,6 +753,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Leg zwei freie Karten ab, die zusammen 13 ergeben.", "Ein König zählt allein 13: Tippe ihn an, dann ist er weg.", "Tippe auf den Stapel für neue Karten. Räum die Pyramide ab."],
     it: ["Togli due carte libere che sommate fanno 13.", "Un Re vale 13 da solo: toccalo per toglierlo.", "Tocca il mazzo per pescare altre carte. Svuota la piramide."],
     pl: ["Usuń dwie wolne karty, które razem dają 13.", "Król to 13 sam w sobie: dotknij go, by usunąć.", "Dotknij talii po więcej kart. Rozbierz piramidę."],
+    nl: ["Haal twee vrije kaarten weg die samen 13 zijn.", "Een heer is in zijn eentje 13: tik erop om hem weg te halen.", "Tik op de stapel voor meer kaarten. Ruim de piramide op."],
+    sv: ["Ta bort två fria kort som tillsammans blir 13.", "En kung är 13 på egen hand: tryck på den för att ta bort den.", "Tryck på leken för fler kort. Rensa pyramiden."],
   },
   belote: {
     en: ["Take the turned card's suit as trumps, or pass.", "Follow suit. If you can't, trump (unless Hops is winning).", "With Hops, score more than the other team."],
@@ -643,6 +765,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Nimm die Farbe der offenen Karte als Trumpf, oder pass.", "Bediene. Wenn nicht, trumpfe (außer Hops sticht gerade).", "Hol mit Hops mehr Punkte als das andere Team."],
     it: ["Scegli il seme della carta scoperta come briscola, oppure passa.", "Rispondi al seme. Se non puoi, gioca briscola (a meno che Hops stia vincendo).", "Insieme a Hops, fai più punti dell’altra squadra."],
     pl: ["Weź kolor odkrytej karty jako atut albo pasuj.", "Dokładaj do koloru. Jeśli nie możesz, daj atut (chyba że wygrywa Hops).", "Z Hopsem zdobądź więcej punktów niż przeciwna drużyna."],
+    nl: ["Kies de kleur van de opengedraaide kaart als troef, of pas.", "Beken kleur. Kun je dat niet, troef dan (tenzij Hops de slag wint).", "Haal samen met Hops meer punten dan het andere team."],
+    sv: ["Ta det uppvända kortets färg som trumf, eller passa.", "Följ färg. Kan du inte, trumfa (om inte Hops redan tar sticket).", "Gör fler poäng än det andra laget tillsammans med Hops."],
   },
   batak: {
     en: ["Bid how many tricks you'll take, or pass.", "The top bidder picks trumps and leads.", "Follow suit and play higher if you can."],
@@ -653,6 +777,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Biete, wie viele Stiche du machst, oder pass.", "Wer am höchsten bietet, wählt Trumpf und spielt aus.", "Bediene und spiel höher, wenn du kannst."],
     it: ["Dichiara quante prese farai, oppure passa.", "Chi dichiara di più sceglie la briscola e apre il gioco.", "Rispondi al seme e gioca una carta più alta se puoi."],
     pl: ["Zalicytuj, ile lew weźmiesz, albo pasuj.", "Najwyższy licytujący wybiera atut i zaczyna.", "Dokładaj do koloru i bij wyżej, jeśli możesz."],
+    nl: ["Bied hoeveel slagen je gaat halen, of pas.", "De hoogste bieder kiest troef en komt uit.", "Beken kleur en speel hoger als je kunt."],
+    sv: ["Bjud hur många stick du tar, eller passa.", "Den som bjuder högst väljer trumf och spelar ut.", "Följ färg och lägg ett högre kort om du kan."],
   },
   farkle: {
     en: ["Roll, then tap scoring dice: 1s, 5s, three of a kind.", "Roll the rest for more, or Bank your points.", "No scoring dice? That's a Farkle: you lose the turn."],
@@ -663,6 +789,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Würfle und tippe punktende Würfel an: 1er, 5er, Drillinge.", "Würfle den Rest für mehr, oder tippe auf Sichern.", "Kein Würfel punktet? Farkle: Die Punkte des Zugs sind weg."],
     it: ["Tira, poi tocca i dadi che fanno punti: 1, 5, tris.", "Ritira gli altri per fare di più, oppure Incassa i tuoi punti.", "Nessun dado che fa punti? È un Farkle: perdi il turno."],
     pl: ["Rzuć, potem dotknij punktujących kości: jedynki, piątki, trzy jednakowe.", "Rzuć resztą po więcej albo Zapisz punkty.", "Brak punktujących kości? To Farkle: tracisz kolejkę."],
+    nl: ["Gooi en tik op de dobbelstenen die punten opleveren: enen, vijven, drie gelijke.", "Gooi de rest voor meer punten, of bank je punten.", "Geen punten gegooid? Dan is het Farkle: je beurt is voorbij."],
+    sv: ["Slå och tryck sedan på poängtärningarna: ettor, femmor, tretal.", "Slå resten för mer poäng, eller Spara dina poäng.", "Inga poängtärningar? Då är det en Farkle: du förlorar turen."],
   },
   shutthebox: {
     en: ["Roll the dice, then tap open tiles that add up to the roll.", "When nothing adds up, the open tiles are your score.", "Lowest score wins. Shut every tile to win at once."],
@@ -673,6 +801,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Würfle und tippe offene Zahlen an, die zusammen den Wurf ergeben.", "Passt nichts mehr, zählen die offenen Zahlen als deine Punkte.", "Die wenigsten Punkte gewinnen. Alle zu, und du gewinnst sofort."],
     it: ["Tira i dadi, poi tocca le caselle aperte che sommate fanno il tiro.", "Quando non c’è nessuna combinazione, le caselle aperte sono il tuo punteggio.", "Vince il punteggio più basso. Chiudi tutte le caselle e vinci subito."],
     pl: ["Rzuć kośćmi, potem dotknij otwartych klapek, które dają sumę rzutu.", "Gdy nic nie pasuje, otwarte klapki to twój wynik.", "Wygrywa najniższy wynik. Zamknij wszystkie klapki, by wygrać od razu."],
+    nl: ["Gooi de dobbelstenen en tik op open tegels die samen de worp vormen.", "Past er niets meer, dan tellen de open tegels als je score.", "De laagste score wint. Sluit je alle tegels, dan win je meteen."],
+    sv: ["Slå tärningarna och tryck sedan på öppna brickor som tillsammans blir summan.", "När inget går ihop är de öppna brickorna din poäng.", "Lägst poäng vinner. Stänger du alla brickor vinner du direkt."],
   },
   morris: {
     en: ["Place your 9 pieces on the points, then slide them along the lines.", "Three in a row is a mill: tap one of the other side's pieces to take it.", "Win by leaving the other side with two pieces or no move."],
@@ -683,6 +813,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Setz deine 9 Steine auf die Punkte, dann zieh sie entlang der Linien.", "Drei in einer Reihe sind eine Mühle: Tippe einen gegnerischen Stein an, um ihn zu nehmen.", "Du gewinnst, wenn der andere nur zwei Steine oder keinen Zug mehr hat."],
     it: ["Metti le tue 9 pedine sui punti, poi falle scorrere lungo le linee.", "Tre in fila sono un mulino: tocca una pedina avversaria per prenderla.", "Vinci lasciando l’avversario con due pedine o senza mosse."],
     pl: ["Połóż 9 pionków na punktach, potem przesuwaj je po liniach.", "Trzy w linii to młynek: dotknij pionka przeciwnika, by go zabrać.", "Wygrywasz, gdy przeciwnikowi zostają dwa pionki lub nie ma ruchu."],
+    nl: ["Plaats je 9 stukken op de punten en schuif ze daarna langs de lijnen.", "Drie op een rij is een molen: tik op een stuk van de tegenstander om het weg te nemen.", "Je wint als de tegenstander nog maar twee stukken heeft of niet meer kan zetten."],
+    sv: ["Placera dina 9 pjäser på punkterna och flytta dem sedan längs linjerna.", "Tre i rad är en kvarn: tryck på en av motståndarens pjäser för att ta den.", "Vinn genom att lämna motståndaren med två pjäser eller utan möjliga drag."],
   },  truco: {
     en: ["Win two of three tricks: the 1 of swords beats every card, then the 1 of clubs and the 7s of swords and coins.", "Call Envido in the first trick for points on your two best cards of a suit.", "Call Truco to make the hand worth more. They say Quiero, No quiero or raise."],
     es: ["Gana dos de tres bazas: el ancho de espadas gana a todo, luego el de bastos y los sietes de espadas y de oros.", "Canta envido en la primera baza por tus dos mejores cartas de un palo.", "Canta truco para que la mano valga más. Responden quiero, no quiero o suben."],
@@ -692,6 +824,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Hol zwei von drei Stichen: das Schwerter-Ass schlägt alles, dann das Stäbe-Ass und die 7er in Schwertern und Münzen.", "Sag im ersten Stich Envido an, für deine zwei besten Karten einer Farbe.", "Sag Truco an, damit die Hand mehr zählt. Antwort: Quiero, No quiero oder erhöhen."],
     it: ["Vinci due prese su tre: l’asso di spade batte tutte le carte, poi l’asso di bastoni e i 7 di spade e di denari.", "Canta Envido alla prima presa per fare punti con le tue due carte migliori dello stesso seme.", "Canta Truco per far valere di più la mano. L’avversario risponde Quiero, No quiero o rilancia."],
     pl: ["Wygraj dwie z trzech lew: 1 mieczy bije każdą kartę, potem 1 pałek oraz 7 mieczy i monet.", "Zawołaj Envido w pierwszej lewie, by dostać punkty za dwie najlepsze karty w kolorze.", "Zawołaj Truco, by rozdanie było warte więcej. Przeciwnik mówi Quiero, No quiero lub podbija."],
+    nl: ["Win twee van de drie slagen: de 1 van zwaarden verslaat elke kaart, daarna de 1 van knotsen en de 7 van zwaarden en van munten.", "Roep Envido in de eerste slag voor punten op je twee beste kaarten van één kleur.", "Roep Truco om de hand meer waard te maken. De ander zegt Quiero, No quiero of verhoogt."],
+    sv: ["Vinn två av tre stick: 1:an i svärd slår alla kort, sedan 1:an i klubbor och sjuorna i svärd och mynt.", "Ropa Envido i första sticket för poäng på dina två bästa kort i en färg.", "Ropa Truco för att göra given mer värd. Motståndaren svarar Quiero, No quiero eller höjer."],
   },
 
   yatzy: {
@@ -703,6 +837,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Würfle pro Zug bis zu dreimal mit fünf Würfeln.", "Tippe Würfel an, um sie zwischen den Würfen zu behalten.", "Tippe ein Feld auf deinem Block an, um den Wurf einzutragen."],
     it: ["Tira cinque dadi fino a tre volte per turno.", "Tocca i dadi per tenerli tra un tiro e l’altro.", "Tocca una casella del foglio per segnare il tiro."],
     pl: ["Rzucaj pięcioma kośćmi do trzech razy na turę.", "Dotykaj kości, by zachować je między rzutami.", "Dotknij pola w karcie, by zapisać wynik rzutu."],
+    nl: ["Gooi vijf dobbelstenen, maximaal drie keer per beurt.", "Tik op dobbelstenen om ze te bewaren tussen de worpen.", "Tik op een vakje op je blad om de worp te scoren."],
+    sv: ["Slå fem tärningar upp till tre gånger per tur.", "Tryck på tärningar för att spara dem mellan kasten.", "Tryck på en ruta i protokollet för att föra in poängen."],
   },
   okey: {
     en: ["Take a tile, then throw one into your corner.", "Make runs and groups of three or more tiles.", "When 14 tiles make sets, tap Finish."],
@@ -713,6 +849,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Nimm einen Stein und wirf dann einen in deine Ecke.", "Bilde Reihen und Gruppen aus drei oder mehr Steinen.", "Bilden 14 Steine Sätze, tippe auf Beenden."],
     it: ["Prendi una tessera, poi scartane una nel tuo angolo.", "Forma sequenze e gruppi di tre o più tessere.", "Quando 14 tessere formano combinazioni, tocca Fine."],
     pl: ["Weź kamień, potem odrzuć jeden w swoim rogu.", "Układaj serie i grupy z trzech lub więcej kamieni.", "Gdy 14 kamieni tworzy zestawy, dotknij Zakończ."],
+    nl: ["Pak een steen en leg er daarna een af in je hoek.", "Maak reeksen en groepen van drie of meer stenen.", "Vormen je 14 stenen sets? Tik op Klaar."],
+    sv: ["Dra en bricka och släng sedan en i din hög.", "Bilda följder och grupper med tre eller fler brickor.", "När alla 14 brickor ingår i set trycker du på Klar."],
   },
   golf: {
     en: ["Play a free card one higher or lower than the pile.", "Suits don't matter. Tap the stock when stuck.", "Clear the columns: fewer cards left, lower score."],
@@ -723,6 +861,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Spiel eine freie Karte, einen Rang über oder unter der Ablage.", "Die Farbe ist egal. Nichts geht? Tippe auf den Talon.", "Räum die Spalten ab: weniger Karten, weniger Punkte."],
     it: ["Gioca una carta libera più alta o più bassa di uno rispetto al mazzetto.", "I semi non contano. Tocca il mazzo quando sei bloccato.", "Svuota le colonne: meno carte restano, più basso è il punteggio."],
     pl: ["Zagraj wolną kartę o jeden wyższą lub niższą od stosu.", "Kolor nie ma znaczenia. Gdy utkniesz, dotknij talii.", "Opróżnij kolumny: im mniej kart zostanie, tym niższy wynik."],
+    nl: ["Speel een vrije kaart die één hoger of lager is dan de stapel.", "Kleur maakt niet uit. Tik op de voorraad als je vastzit.", "Ruim de kolommen op: hoe minder kaarten over, hoe lager je score."],
+    sv: ["Spela ett fritt kort som är ett steg högre eller lägre än högen.", "Färg spelar ingen roll. Tryck på leken när du kört fast.", "Rensa kolumnerna: färre kort kvar ger lägre poäng."],
   },
   tripeaks: {
     en: ["Play a free card one higher or lower than the pile.", "Long runs score big. Tap the stock when stuck.", "Clear all three peaks to win."],
@@ -733,6 +873,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Spiel eine freie Karte, einen Rang über oder unter der Ablage.", "Lange Serien bringen viel. Nichts geht? Tippe auf den Talon.", "Räum alle drei Gipfel ab, um zu gewinnen."],
     it: ["Gioca una carta libera più alta o più bassa di uno rispetto al mazzetto.", "Le serie lunghe fanno tanti punti. Tocca il mazzo quando sei bloccato.", "Svuota tutte e tre le cime per vincere."],
     pl: ["Zagraj wolną kartę o jeden wyższą lub niższą od stosu.", "Długie serie dają dużo punktów. Gdy utkniesz, dotknij talii.", "Rozbierz wszystkie trzy szczyty, by wygrać."],
+    nl: ["Speel een vrije kaart die één hoger of lager is dan de stapel.", "Lange reeksen leveren veel op. Tik op de voorraad als je vastzit.", "Ruim alle drie de pieken op om te winnen."],
+    sv: ["Spela ett fritt kort som är ett steg högre eller lägre än högen.", "Långa serier ger mycket poäng. Tryck på leken när du kört fast.", "Rensa alla tre topparna för att vinna."],
   },
   backgammon: {
     en: ["Tap a checker, then a glowing point, or drag it.", "Hit a lone checker to send it to the bar.", "Bring all yours home, then bear them off first."],
@@ -743,6 +885,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe einen Stein und dann eine leuchtende Zunge an, oder zieh ihn.", "Schlag einen einzelnen Stein, dann muss er auf die Bar.", "Bring alle ins Heimfeld und trag sie als Erster ab."],
     it: ["Tocca una pedina, poi un punto illuminato, oppure trascinala.", "Colpisci una pedina isolata per mandarla sulla barra.", "Porta tutte le tue a casa, poi fuori per primo."],
     pl: ["Dotknij pionka, potem świecącego pola, albo go przeciągnij.", "Zbij samotny pionek, by wysłać go na bar.", "Sprowadź wszystkie swoje do domu, potem jako pierwszy je zbierz."],
+    nl: ["Tik op een schijf en dan op een oplichtende punt, of sleep hem.", "Sla een losse schijf om hem naar de bar te sturen.", "Breng al je schijven thuis en haal ze als eerste van het bord."],
+    sv: ["Tryck på en bricka och sedan på en lysande triangel, eller dra den.", "Slå ut en ensam bricka för att skicka den till mitten.", "Ta hem alla dina brickor och bär sedan ut dem först."],
   },
   dotsandboxes: {
     en: ["Draw a line between two dots next to each other.", "Close a box to claim it and draw again.", "Most boxes at the end wins."],
@@ -753,6 +897,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Zieh eine Linie zwischen zwei benachbarten Punkten.", "Schließ ein Kästchen, dann gehört es dir und du ziehst noch mal.", "Wer am Ende die meisten Kästchen hat, gewinnt."],
     it: ["Traccia una linea tra due punti vicini.", "Chiudi un quadrato per prenderlo e tracciare ancora.", "Alla fine vince chi ha più quadrati."],
     pl: ["Narysuj kreskę między dwiema sąsiednimi kropkami.", "Zamknij kratkę, by ją zdobyć i rysuj dalej.", "Wygrywa ten, kto na końcu ma więcej kratek."],
+    nl: ["Trek een lijn tussen twee stippen die naast elkaar liggen.", "Sluit een hokje om het te claimen en trek nog een lijn.", "Wie aan het eind de meeste hokjes heeft, wint."],
+    sv: ["Dra en linje mellan två prickar som ligger bredvid varandra.", "Stäng en ruta för att ta den och rita igen.", "Flest rutor i slutet vinner."],
   },
   burraco: {
     en: ["Draw a card, or take the discard pile if its top card fits a meld.", "Lay down 3+ cards of one rank or one suit in a row. Jokers and 2s are wild.", "Make a burraco of 7 cards for a big bonus, then go out."],
@@ -763,6 +909,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Zieh eine Karte oder nimm die Ablage, wenn ihre oberste Karte in eine Reihe passt.", "Leg 3+ Karten gleichen Werts oder gleicher Farbe in Folge aus. Joker und 2er sind wild.", "Bau einen Burraco aus 7 Karten für einen dicken Bonus und geh raus."],
     it: ["Pesca una carta, oppure prendi gli scarti se la carta in cima entra in una combinazione.", "Cala 3 o più carte dello stesso valore o seme in scala. Jolly e 2 sono matte.", "Fai un burraco di 7 carte per un bel bonus, poi chiudi."],
     pl: ["Dobierz kartę albo weź stos, jeśli jego wierzchnia karta pasuje do układu.", "Wyłóż 3+ karty tej samej figury lub koloru po kolei. Jokery i dwójki są dzikie.", "Zrób burraco z 7 kart dla dużej premii, potem skończ."],
+    nl: ["Pak een kaart, of neem de aflegstapel als de bovenste kaart bij een combinatie past.", "Leg 3 of meer kaarten van dezelfde waarde neer, of een reeks van één kleur. Jokers en tweeën zijn joker.", "Maak een burraco van 7 kaarten voor een flinke bonus en ga dan uit."],
+    sv: ["Dra ett kort, eller ta högen med kasserade kort om det översta passar i en nedläggning.", "Lägg ner 3 eller fler kort i samma valör eller i följd i en färg. Jokrar och tvåor kan ersätta andra kort.", "Gör en burraco på 7 kort för en stor bonus och gå sedan ut."],
   },
   scopa: {
     en: ["Play one card per turn. If a table card has the same value, you must take it; otherwise you take table cards that add up to your card.", "If nothing can be taken, your card stays on the table. Clear the whole table and you score a scopa (a sweep).", "Each deal scores: most cards, most coins, the 7 of coins, the best primiera and every scopa. First to 11 wins."],
@@ -773,6 +921,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Spiele pro Zug eine Karte. Liegt auf dem Tisch eine Karte mit demselben Wert, musst du sie nehmen; sonst nimmst du Tischkarten, die zusammen deinen Kartenwert ergeben.", "Kannst du nichts nehmen, bleibt deine Karte auf dem Tisch liegen. Räumst du den ganzen Tisch ab, gibt es eine Scopa (einen Besen).", "Jede Runde zählt: die meisten Karten, die meisten Münzen, die 7 der Münzen, die beste Primiera und jede Scopa. Wer zuerst 11 hat, gewinnt."],
     it: ["Gioca una carta per turno. Se sul tavolo c'è una carta dello stesso valore, devi prenderla; altrimenti prendi le carte del tavolo che sommate fanno il valore della tua.", "Se non puoi prendere nulla, la tua carta resta sul tavolo. Se liberi tutto il tavolo, fai scopa.", "A ogni smazzata si segnano: carte, denari, settebello, primiera e ogni scopa. Vince chi arriva per primo a 11."],
     pl: ["W każdej kolejce zagrywasz jedną kartę. Jeśli na stole leży karta o tej samej wartości, musisz ją wziąć; w przeciwnym razie bierzesz karty ze stołu, które w sumie dają wartość twojej karty.", "Jeśli nic nie możesz wziąć, twoja karta zostaje na stole. Zbierz wszystkie karty ze stołu, a zdobywasz scopę (miotłę, czyli zamiatanie).", "W każdym rozdaniu punktuje: najwięcej kart, najwięcej monet, siódemka monet, najlepsza primiera i każda scopa. Wygrywa ten, kto pierwszy zdobędzie 11."],
+    nl: ["Speel per beurt één kaart. Ligt er een tafelkaart met dezelfde waarde, dan moet je die nemen; anders neem je tafelkaarten die samen jouw kaart opleveren.", "Kun je niets nemen, dan blijft je kaart liggen. Ruim je de hele tafel leeg, dan scoor je een scopa (een schone tafel).", "Elke deal levert punten op voor: de meeste kaarten, de meeste munten, de 7 van munten, de beste primiera en elke scopa. Wie als eerste 11 punten heeft, wint."],
+    sv: ["Spela ett kort per tur. Finns det ett bordskort med samma värde måste du ta det. Annars tar du bordskort som tillsammans blir ditt kort.", "Kan du inte ta något ligger ditt kort kvar på bordet. Rensar du hela bordet får du en scopa (ett svep).", "Varje giv ger poäng: flest kort, flest mynt, myntsjuan, bästa primiera och varje scopa. Först till 11 vinner."],
   },
   tressette: {
     en: ["Play one card per turn. The highest card of the suit led wins the trick: 3, 2, Ace, King, Knight, Knave, 7, 6, 5, 4. There are no trumps.", "With two players you may play any card while the deck lasts; after that, and always with four, you must follow suit. The winner draws first and leads.", "Ace = 1 point; 3, 2, King, Knight and Knave = ⅓ each; the last trick = 1 point. Fractions are dropped each deal; first to 21 (or 11) wins."],
@@ -783,6 +933,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Spiel pro Zug eine Karte aus. Die höchste Karte der ausgespielten Farbe sticht: 3, 2, Ass, König, Reiter, Bube, 7, 6, 5, 4. Es gibt keinen Trumpf.", "Zu zweit darfst du solange der Stapel reicht jede Karte spielen; danach und zu viert immer musst du Farbe bedienen. Der Gewinner zieht zuerst nach und spielt aus.", "Ass = 1 Punkt; 3, 2, König, Reiter und Bube = je ⅓; der letzte Stich = 1 Punkt. Brüche fallen pro Runde weg; wer zuerst 21 (oder 11) hat, gewinnt."],
     it: ["Gioca una carta a turno. Vince la presa la carta più alta del seme di mano: 3, 2, Asso, Re, Cavallo, Fante, 7, 6, 5, 4. Non ci sono briscole.", "In due puoi giocare qualsiasi carta finché c'è il mazzo; dopo, e sempre in quattro, devi rispondere al seme. Chi vince pesca per primo e apre la presa dopo.", "Asso = 1 punto; 3, 2, Re, Cavallo e Fante = ⅓ ciascuno; l'ultima presa = 1 punto. A ogni smazzata si butta la frazione; vince chi arriva per primo a 21 (o 11)."],
     pl: ["W każdej kolejce zagrywasz jedną kartę. Lewę bierze najwyższa karta w kolorze wyjścia: Trójka, Dwójka, As, Król, Kawaler, Walet, 7, 6, 5, 4. Nie ma atutów.", "Przy dwóch graczach, dopóki jest talia, możesz zagrać dowolną kartę; potem (a przy czterech graczach zawsze) musisz dokładać do koloru. Zwycięzca lewy dobiera pierwszy i wychodzi.", "As = 1 punkt; Trójka, Dwójka, Król, Kawaler i Walet = ⅓ punktu każda; ostatnia lewa = 1 punkt. Ułamki odrzuca się po każdym rozdaniu; wygrywa ten, kto pierwszy zdobędzie 21 punktów (albo 11)."],
+    nl: ["Speel elke beurt één kaart. De hoogste kaart van de uitgespeelde kleur wint de slag: 3, 2, aas, koning, ruiter, boer, 7, 6, 5, 4. Er zijn geen troeven.", "Met twee spelers mag je elke kaart spelen zolang er nog kaarten op de stapel liggen. Daarna, en altijd met vier spelers, moet je kleur bekennen. De winnaar pakt eerst en komt uit.", "Aas = 1 punt; 3, 2, koning, ruiter en boer = ⅓ punt elk; de laatste slag = 1 punt. Breuken worden elke ronde naar beneden afgerond. Wie als eerste 21 (of 11) haalt, wint."],
+    sv: ["Spela ett kort per tur. Högsta kortet i den utspelade färgen tar sticket: 3, 2, ess, kung, ryttare, knekt, 7, 6, 5, 4. Det finns ingen trumf.", "Med två spelare får du lägga vilket kort som helst så länge leken räcker. Därefter, och alltid med fyra spelare, måste du bekänna färg. Vinnaren drar först och spelar ut.", "Ess = 1 poäng; 3, 2, kung, ryttare och knekt = ⅓ vardera; sista sticket = 1 poäng. Bråkdelarna tas bort varje giv. Först till 21 (eller 11) vinner."],
   },
   wordquad: {
     en: ["Find 4 hidden 5-letter words at once in 9 tries.", "Every guess goes on all four boards.", "Each board colours it for its own word: orange = right spot, teal = elsewhere."],
@@ -793,6 +945,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Finde 4 versteckte Wörter mit 5 Buchstaben gleichzeitig in 9 Versuchen.", "Jeder Rateversuch landet auf allen vier Feldern.", "Jedes Feld färbt ihn für sein eigenes Wort: Orange = richtige Stelle, Türkis = woanders."],
     it: ["Trova 4 parole nascoste di 5 lettere insieme in 9 tentativi.", "Ogni parola che scrivi va su tutte e quattro le griglie.", "Ogni griglia la colora per la sua parola: arancione = posto giusto, verde acqua = altrove."],
     pl: ["Znajdź 4 ukryte 5-literowe słowa naraz w 9 próbach.", "Każda próba trafia na wszystkie cztery plansze.", "Każda plansza koloruje ją według swojego słowa: pomarańczowy = dobre miejsce, turkusowy = gdzie indziej."],
+    nl: ["Vind in 9 pogingen 4 verborgen woorden van 5 letters tegelijk.", "Elke gok komt op alle vier de borden.", "Elk bord kleurt je gok voor zijn eigen woord: oranje = juiste plek, turquoise = ergens anders."],
+    sv: ["Hitta 4 dolda ord med 5 bokstäver på en gång, på 9 försök.", "Varje gissning läggs på alla fyra brädena.", "Varje bräda färgar gissningen för sitt eget ord: orange = rätt plats, blågrön = fel plats."],
   },
   flags: {
     en: ["Name the country each flag belongs to.", "Easy and Medium give 4 choices; on Hard you type the name.", "Get 8 of 10 right to clear a level. The Daily: guess a country from its outline."],
@@ -803,6 +957,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Errate, zu welchem Land jede Flagge gehört.", "Leicht und Mittel geben dir 4 Antworten, bei Schwer tippst du den Namen ein.", "Mit 8 von 10 richtigen schaffst du ein Level. Im Tagesrätsel errätst du ein Land an seinem Umriss."],
     it: ["Indovina a quale paese appartiene ogni bandiera.", "Facile e Medio ti danno 4 scelte; a Difficile scrivi tu il nome.", "Indovinane 8 su 10 per superare un livello. Ogni giorno: indovina un paese dalla sua sagoma."],
     pl: ["Rozpoznaj, do którego kraju należy każda flaga.", "Na poziomie Łatwym i Średnim wybierasz z 4 odpowiedzi, na Trudnym wpisujesz nazwę.", "Rozpoznaj 8 z 10 flag, żeby przejść poziom. W trybie Codziennie zgadujesz kraj po kształcie."],
+    nl: ["Noem het land bij elke vlag.", "Bij Makkelijk en Gemiddeld kies je uit 4 opties; bij Moeilijk typ je de naam.", "Heb er 8 van 10 goed om een level te halen. Bij de dagelijkse puzzel raad je een land aan de hand van de omtrek."],
+    sv: ["Ange vilket land varje flagga tillhör.", "Lätt och Medel ger 4 alternativ. På Svår skriver du namnet.", "Svara rätt på 8 av 10 för att klara en nivå. Dagens pussel: gissa ett land utifrån dess kontur."],
   },
   mapquiz: {
     en: ["A country's name appears: tap it on the map.", "3 taps per country. Pinch or use + and − to zoom.", "Find 8 of 10 to clear a level. Hard: name the lit-up country."],
@@ -813,6 +969,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Ein Ländername erscheint: Tippe das Land auf der Karte an.", "3 Versuche pro Land. Zoome mit zwei Fingern oder + und −.", "Finde 8 von 10, um ein Level zu schaffen. Schwer: Nenne das Land."],
     it: ["Appare il nome di uno stato: toccalo sulla cartina.", "3 tocchi per stato. Allarga con due dita o usa + e −.", "Trovane 8 su 10 per superare il livello. Difficile: scrivi il nome."],
     pl: ["Pojawia się nazwa państwa: dotknij go na mapie.", "Masz 3 próby na państwo. Przybliżaj dwoma palcami albo + i −.", "Znajdź 8 z 10, by przejść poziom. Trudny: nazwij podświetlone państwo."],
+    nl: ["Er verschijnt een landnaam: tik het aan op de kaart.", "3 pogingen per land. Knijp of gebruik + en − om te zoomen.", "Vind er 8 van 10 om een level te halen. Moeilijk: noem het oplichtende land."],
+    sv: ["Ett lands namn visas: tryck på det på kartan.", "3 tryck per land. Nyp eller använd + och − för att zooma.", "Hitta 8 av 10 för att klara en nivå. Svår: namnge det upplysta landet."],
   },
   "mapquiz-europe": {
     en: ["Tap the country of Europe whose name appears.", "3 taps each. Zoom in for Monaco or San Marino.", "Find 8 of 10 to clear a level."],
@@ -823,6 +981,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe das Land Europas an, dessen Name erscheint.", "3 Versuche pro Land. Zoome für Monaco oder San Marino.", "Finde 8 von 10, um ein Level zu schaffen."],
     it: ["Tocca lo stato europeo il cui nome appare.", "3 tocchi a stato. Zoom per Monaco o San Marino.", "Trovane 8 su 10 per superare il livello."],
     pl: ["Dotknij państwa Europy, którego nazwa się pojawi.", "Po 3 próby. Przybliż, by trafić w Monako czy San Marino.", "Znajdź 8 z 10, by przejść poziom."],
+    nl: ["Tik het Europese land aan waarvan de naam verschijnt.", "3 pogingen per land. Zoom in voor Monaco of San Marino.", "Vind er 8 van 10 om een level te halen."],
+    sv: ["Tryck på det europeiska land vars namn visas.", "3 tryck var. Zooma in för Monaco eller San Marino.", "Hitta 8 av 10 för att klara en nivå."],
   },
   "mapquiz-africa": {
     en: ["Tap the country of Africa whose name appears.", "3 taps each. Zoom in for the small ones.", "Find 8 of 10 to clear a level."],
@@ -833,6 +993,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe das Land Afrikas an, dessen Name erscheint.", "3 Versuche pro Land. Zoome für die kleinen hinein.", "Finde 8 von 10, um ein Level zu schaffen."],
     it: ["Tocca lo stato africano il cui nome appare.", "3 tocchi a stato. Fai zoom per quelli piccoli.", "Trovane 8 su 10 per superare il livello."],
     pl: ["Dotknij państwa Afryki, którego nazwa się pojawi.", "Po 3 próby. Przybliż, by trafić w małe państwa.", "Znajdź 8 z 10, by przejść poziom."],
+    nl: ["Tik het Afrikaanse land aan waarvan de naam verschijnt.", "3 pogingen per land. Zoom in voor de kleine landen.", "Vind er 8 van 10 om een level te halen."],
+    sv: ["Tryck på det afrikanska land vars namn visas.", "3 tryck var. Zooma in för de små länderna.", "Hitta 8 av 10 för att klara en nivå."],
   },
   "mapquiz-asia": {
     en: ["Tap the country of Asia whose name appears.", "3 taps each. Zoom in for Singapore or Bahrain.", "Find 8 of 10 to clear a level."],
@@ -843,6 +1005,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe das Land Asiens an, dessen Name erscheint.", "3 Versuche pro Land. Zoome für Singapur oder Bahrain.", "Finde 8 von 10, um ein Level zu schaffen."],
     it: ["Tocca lo stato asiatico il cui nome appare.", "3 tocchi a stato. Zoom per Singapore o Bahrain.", "Trovane 8 su 10 per superare il livello."],
     pl: ["Dotknij państwa Azji, którego nazwa się pojawi.", "Po 3 próby. Przybliż, by trafić w Singapur czy Bahrajn.", "Znajdź 8 z 10, by przejść poziom."],
+    nl: ["Tik het Aziatische land aan waarvan de naam verschijnt.", "3 pogingen per land. Zoom in voor Singapore of Bahrein.", "Vind er 8 van 10 om een level te halen."],
+    sv: ["Tryck på det asiatiska land vars namn visas.", "3 tryck var. Zooma in för Singapore eller Bahrain.", "Hitta 8 av 10 för att klara en nivå."],
   },
   "mapquiz-middle-east": {
     en: ["Tap the Middle East country whose name appears.", "3 taps each. Zoom in for Bahrain.", "Find 8 of 10 to clear a level."],
@@ -853,6 +1017,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe das Land im Nahen Osten an, dessen Name erscheint.", "3 Versuche pro Land. Zoome für Bahrain hinein.", "Finde 8 von 10, um ein Level zu schaffen."],
     it: ["Tocca lo stato mediorientale il cui nome appare.", "3 tocchi a stato. Fai zoom per il Bahrain.", "Trovane 8 su 10 per superare il livello."],
     pl: ["Dotknij państwa Bliskiego Wschodu, którego nazwa się pojawi.", "Po 3 próby. Przybliż, by trafić w Bahrajn.", "Znajdź 8 z 10, by przejść poziom."],
+    nl: ["Tik het land in het Midden-Oosten aan waarvan de naam verschijnt.", "3 pogingen per land. Zoom in voor Bahrein.", "Vind er 8 van 10 om een level te halen."],
+    sv: ["Tryck på det land i Mellanöstern vars namn visas.", "3 tryck var. Zooma in för Bahrain.", "Hitta 8 av 10 för att klara en nivå."],
   },
   "mapquiz-north-america": {
     en: ["Tap the North American country whose name appears.", "3 taps each. Zoom in for the islands.", "Find 8 of 10 to clear a level."],
@@ -863,6 +1029,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe das Land Nordamerikas an, dessen Name erscheint.", "3 Versuche pro Land. Zoome für die Inseln hinein.", "Finde 8 von 10, um ein Level zu schaffen."],
     it: ["Tocca lo stato nordamericano il cui nome appare.", "3 tocchi a stato. Fai zoom per le isole.", "Trovane 8 su 10 per superare il livello."],
     pl: ["Dotknij państwa Ameryki Północnej, którego nazwa się pojawi.", "Po 3 próby. Przybliż, by trafić w wyspy.", "Znajdź 8 z 10, by przejść poziom."],
+    nl: ["Tik het Noord-Amerikaanse land aan waarvan de naam verschijnt.", "3 pogingen per land. Zoom in voor de eilanden.", "Vind er 8 van 10 om een level te halen."],
+    sv: ["Tryck på det nordamerikanska land vars namn visas.", "3 tryck var. Zooma in för öarna.", "Hitta 8 av 10 för att klara en nivå."],
   },
   "mapquiz-central-america": {
     en: ["Tap the country or island whose name appears.", "3 taps each. Zoom in for the small islands.", "Find 8 of 10 to clear a level."],
@@ -873,6 +1041,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe das Land oder die Insel an, deren Name erscheint.", "3 Versuche pro Land. Zoome für die kleinen Inseln.", "Finde 8 von 10, um ein Level zu schaffen."],
     it: ["Tocca lo stato o l’isola il cui nome appare.", "3 tocchi a stato. Zoom per le isole piccole.", "Trovane 8 su 10 per superare il livello."],
     pl: ["Dotknij państwa lub wyspy, której nazwa się pojawi.", "Po 3 próby. Przybliż, by trafić w małe wyspy.", "Znajdź 8 z 10, by przejść poziom."],
+    nl: ["Tik het land of eiland aan waarvan de naam verschijnt.", "3 pogingen per keer. Zoom in voor de kleine eilanden.", "Vind er 8 van 10 om een level te halen."],
+    sv: ["Tryck på det land eller den ö vars namn visas.", "3 tryck var. Zooma in för de små öarna.", "Hitta 8 av 10 för att klara en nivå."],
   },
   "mapquiz-south-america": {
     en: ["Tap the South American country whose name appears.", "3 taps each. Pinch or use + and − to zoom.", "Find 8 of 10 to clear a level."],
@@ -883,6 +1053,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe das Land Südamerikas an, dessen Name erscheint.", "3 Versuche pro Land. Zoome mit zwei Fingern oder + und −.", "Finde 8 von 10, um ein Level zu schaffen."],
     it: ["Tocca lo stato sudamericano il cui nome appare.", "3 tocchi a stato. Allarga con due dita o usa + e −.", "Trovane 8 su 10 per superare il livello."],
     pl: ["Dotknij państwa Ameryki Południowej, którego nazwa się pojawi.", "Po 3 próby. Przybliżaj dwoma palcami albo + i −.", "Znajdź 8 z 10, by przejść poziom."],
+    nl: ["Tik het Zuid-Amerikaanse land aan waarvan de naam verschijnt.", "3 pogingen per land. Knijp of gebruik + en − om te zoomen.", "Vind er 8 van 10 om een level te halen."],
+    sv: ["Tryck på det sydamerikanska land vars namn visas.", "3 tryck var. Nyp eller använd + och − för att zooma.", "Hitta 8 av 10 för att klara en nivå."],
   },
   "mapquiz-oceania": {
     en: ["Tap the country whose name appears.", "Most are islands: tap their circles.", "Find 8 of 10 to clear a level."],
@@ -893,6 +1065,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe das Land an, dessen Name erscheint.", "Die meisten sind Inseln: Tippe ihre Kreise an.", "Finde 8 von 10, um ein Level zu schaffen."],
     it: ["Tocca lo stato il cui nome appare.", "Quasi tutti sono isole: tocca i cerchi.", "Trovane 8 su 10 per superare il livello."],
     pl: ["Dotknij państwa, którego nazwa się pojawi.", "Większość to wyspy: dotykaj ich kółek.", "Znajdź 8 z 10, by przejść poziom."],
+    nl: ["Tik het land aan waarvan de naam verschijnt.", "De meeste landen zijn eilanden: tik op hun cirkels.", "Vind er 8 van 10 om een level te halen."],
+    sv: ["Tryck på det land vars namn visas.", "De flesta är öar: tryck på deras cirklar.", "Hitta 8 av 10 för att klara en nivå."],
   },
   "mapquiz-us-states": {
     en: ["Tap the one whose name appears.", "3 taps each. Zoom in for the small ones.", "Find 8 of 10 to clear a level."],
@@ -903,6 +1077,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe auf das Gebiet, dessen Name erscheint.", "3 Versuche pro Name. Zoom hinein für die kleinen.", "Finde 8 von 10, um ein Level zu schaffen."],
     it: ["Tocca quello di cui appare il nome.", "3 tocchi per ognuno. Fai zoom per quelli piccoli.", "Trovane 8 su 10 per superare il livello."],
     pl: ["Dotknij tego, którego nazwa się pojawia.", "Masz 3 próby na każde. Małe przybliż.", "Znajdź 8 z 10, by przejść poziom."],
+    nl: ["Tik aan wat er bij de naam hoort.", "3 pogingen per keer. Zoom in voor de kleine staten.", "Vind er 8 van 10 om een level te halen."],
+    sv: ["Tryck på det område vars namn visas.", "3 tryck var. Zooma in för de små.", "Hitta 8 av 10 för att klara en nivå."],
   },
   "mapquiz-es-provinces": {
     en: ["Tap the one whose name appears.", "3 taps each. Zoom in for the small ones.", "Find 8 of 10 to clear a level."],
@@ -913,6 +1089,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe auf das Gebiet, dessen Name erscheint.", "3 Versuche pro Name. Zoom hinein für die kleinen.", "Finde 8 von 10, um ein Level zu schaffen."],
     it: ["Tocca quello di cui appare il nome.", "3 tocchi per ognuno. Fai zoom per quelli piccoli.", "Trovane 8 su 10 per superare il livello."],
     pl: ["Dotknij tego, którego nazwa się pojawia.", "Masz 3 próby na każde. Małe przybliż.", "Znajdź 8 z 10, by przejść poziom."],
+    nl: ["Tik aan wat er bij de naam hoort.", "3 pogingen per keer. Zoom in voor de kleine provincies.", "Vind er 8 van 10 om een level te halen."],
+    sv: ["Tryck på det område vars namn visas.", "3 tryck var. Zooma in för de små.", "Hitta 8 av 10 för att klara en nivå."],
   },
   "mapquiz-tr-provinces": {
     en: ["Tap the one whose name appears.", "3 taps each. Zoom in for the small ones.", "Find 8 of 10 to clear a level."],
@@ -923,6 +1101,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe auf das Gebiet, dessen Name erscheint.", "3 Versuche pro Name. Zoom hinein für die kleinen.", "Finde 8 von 10, um ein Level zu schaffen."],
     it: ["Tocca quello di cui appare il nome.", "3 tocchi per ognuno. Fai zoom per quelli piccoli.", "Trovane 8 su 10 per superare il livello."],
     pl: ["Dotknij tego, którego nazwa się pojawia.", "Masz 3 próby na każde. Małe przybliż.", "Znajdź 8 z 10, by przejść poziom."],
+    nl: ["Tik aan wat er bij de naam hoort.", "3 pogingen per keer. Zoom in voor de kleine provincies.", "Vind er 8 van 10 om een level te halen."],
+    sv: ["Tryck på det område vars namn visas.", "3 tryck var. Zooma in för de små.", "Hitta 8 av 10 för att klara en nivå."],
   },
   "mapquiz-br-states": {
     en: ["Tap the one whose name appears.", "3 taps each. Zoom in for the small ones.", "Find 8 of 10 to clear a level."],
@@ -933,6 +1113,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe auf das Gebiet, dessen Name erscheint.", "3 Versuche pro Name. Zoom hinein für die kleinen.", "Finde 8 von 10, um ein Level zu schaffen."],
     it: ["Tocca quello di cui appare il nome.", "3 tocchi per ognuno. Fai zoom per quelli piccoli.", "Trovane 8 su 10 per superare il livello."],
     pl: ["Dotknij tego, którego nazwa się pojawia.", "Masz 3 próby na każde. Małe przybliż.", "Znajdź 8 z 10, by przejść poziom."],
+    nl: ["Tik aan wat er bij de naam hoort.", "3 pogingen per keer. Zoom in voor de kleine staten.", "Vind er 8 van 10 om een level te halen."],
+    sv: ["Tryck på det område vars namn visas.", "3 tryck var. Zooma in för de små.", "Hitta 8 av 10 för att klara en nivå."],
   },
   "mapquiz-fr-departments": {
     en: ["Tap the one whose name appears.", "3 taps each. Zoom in for the small ones.", "Find 8 of 10 to clear a level."],
@@ -943,6 +1125,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe auf das Gebiet, dessen Name erscheint.", "3 Versuche pro Name. Zoom hinein für die kleinen.", "Finde 8 von 10, um ein Level zu schaffen."],
     it: ["Tocca quello di cui appare il nome.", "3 tocchi per ognuno. Fai zoom per quelli piccoli.", "Trovane 8 su 10 per superare il livello."],
     pl: ["Dotknij tego, którego nazwa się pojawia.", "Masz 3 próby na każde. Małe przybliż.", "Znajdź 8 z 10, by przejść poziom."],
+    nl: ["Tik aan wat er bij de naam hoort.", "3 pogingen per keer. Zoom in voor de kleine departementen.", "Vind er 8 van 10 om een level te halen."],
+    sv: ["Tryck på det område vars namn visas.", "3 tryck var. Zooma in för de små.", "Hitta 8 av 10 för att klara en nivå."],
   },
   "mapquiz-de-states": {
     en: ["Tap the one whose name appears.", "3 taps each. Zoom in for the small ones.", "Find 8 of 10 to clear a level."],
@@ -953,6 +1137,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe auf das Gebiet, dessen Name erscheint.", "3 Versuche pro Name. Zoom hinein für die kleinen.", "Finde 8 von 10, um ein Level zu schaffen."],
     it: ["Tocca quello di cui appare il nome.", "3 tocchi per ognuno. Fai zoom per quelli piccoli.", "Trovane 8 su 10 per superare il livello."],
     pl: ["Dotknij tego, którego nazwa się pojawia.", "Masz 3 próby na każde. Małe przybliż.", "Znajdź 8 z 10, by przejść poziom."],
+    nl: ["Tik aan wat er bij de naam hoort.", "3 pogingen per keer. Zoom in voor de kleine deelstaten.", "Vind er 8 van 10 om een level te halen."],
+    sv: ["Tryck på det område vars namn visas.", "3 tryck var. Zooma in för de små.", "Hitta 8 av 10 för att klara en nivå."],
   },
   "mapquiz-it-regions": {
     en: ["Tap the one whose name appears.", "3 taps each. Zoom in for the small ones.", "Find 8 of 10 to clear a level."],
@@ -963,6 +1149,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe auf das Gebiet, dessen Name erscheint.", "3 Versuche pro Name. Zoom hinein für die kleinen.", "Finde 8 von 10, um ein Level zu schaffen."],
     it: ["Tocca quello di cui appare il nome.", "3 tocchi per ognuno. Fai zoom per quelli piccoli.", "Trovane 8 su 10 per superare il livello."],
     pl: ["Dotknij tego, którego nazwa się pojawia.", "Masz 3 próby na każde. Małe przybliż.", "Znajdź 8 z 10, by przejść poziom."],
+    nl: ["Tik aan wat er bij de naam hoort.", "3 pogingen per keer. Zoom in voor de kleine regio’s.", "Vind er 8 van 10 om een level te halen."],
+    sv: ["Tryck på det område vars namn visas.", "3 tryck var. Zooma in för de små.", "Hitta 8 av 10 för att klara en nivå."],
   },
   "mapquiz-pl-voivodeships": {
     en: ["Tap the one whose name appears.", "3 taps each. Zoom in for the small ones.", "Find 8 of 10 to clear a level."],
@@ -973,6 +1161,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Tippe auf das Gebiet, dessen Name erscheint.", "3 Versuche pro Name. Zoom hinein für die kleinen.", "Finde 8 von 10, um ein Level zu schaffen."],
     it: ["Tocca quello di cui appare il nome.", "3 tocchi per ognuno. Fai zoom per quelli piccoli.", "Trovane 8 su 10 per superare il livello."],
     pl: ["Dotknij tego, którego nazwa się pojawia.", "Masz 3 próby na każde. Małe przybliż.", "Znajdź 8 z 10, by przejść poziom."],
+    nl: ["Tik aan wat er bij de naam hoort.", "3 pogingen per keer. Zoom in voor de kleine woiwodschappen.", "Vind er 8 van 10 om een level te halen."],
+    sv: ["Tryck på det område vars namn visas.", "3 tryck var. Zooma in för de små.", "Hitta 8 av 10 för att klara en nivå."],
   },
   "flags-capitals": {
     en: ["A country appears: name its capital.", "Easy and Medium give 4 choices; on Hard you type it.", "Get 8 of 10 right to clear a level."],
@@ -983,6 +1173,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Ein Land erscheint: Nenne die Hauptstadt.", "Leicht und Mittel: 4 Antworten; auf Schwer tippst du sie.", "Schaffe 8 von 10, um ein Level zu bestehen."],
     it: ["Compare un paese: indovina la capitale.", "Facile e Medio danno 4 opzioni; in Difficile la scrivi.", "Indovinane 8 su 10 per superare un livello."],
     pl: ["Pojawia się kraj: podaj jego stolicę.", "Łatwy i Średni: 4 odpowiedzi; w Trudnym wpisujesz.", "Trafisz 8 z 10? Poziom zaliczony."],
+    nl: ["Er verschijnt een land: noem de hoofdstad.", "Bij Makkelijk en Gemiddeld kies je uit 4 opties; bij Moeilijk typ je de naam.", "Heb er 8 van 10 goed om een level te halen."],
+    sv: ["Ett land visas: ange dess huvudstad.", "Lätt och Medel ger 4 alternativ. På Svår skriver du svaret.", "Svara rätt på 8 av 10 för att klara en nivå."],
   },
   "flags-capitals-europe": {
     en: ["A country appears: name its capital.", "Easy and Medium give 4 choices; on Hard you type it.", "Get 8 of 10 right to clear a level."],
@@ -993,6 +1185,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Ein Land erscheint: Nenne die Hauptstadt.", "Leicht und Mittel: 4 Antworten; auf Schwer tippst du sie.", "Schaffe 8 von 10, um ein Level zu bestehen."],
     it: ["Compare un paese: indovina la capitale.", "Facile e Medio danno 4 opzioni; in Difficile la scrivi.", "Indovinane 8 su 10 per superare un livello."],
     pl: ["Pojawia się kraj: podaj jego stolicę.", "Łatwy i Średni: 4 odpowiedzi; w Trudnym wpisujesz.", "Trafisz 8 z 10? Poziom zaliczony."],
+    nl: ["Er verschijnt een land: noem de hoofdstad.", "Bij Makkelijk en Gemiddeld kies je uit 4 opties; bij Moeilijk typ je de naam.", "Heb er 8 van 10 goed om een level te halen."],
+    sv: ["Ett land visas: ange dess huvudstad.", "Lätt och Medel ger 4 alternativ. På Svår skriver du svaret.", "Svara rätt på 8 av 10 för att klara en nivå."],
   },
   briscola: {
     en: ["Play one card per turn. The highest card of the led suit wins, unless someone plays a trump (the suit of the turned-up card).", "The winner takes both cards and draws first. Aces (11) and Threes (10) are the big prizes, then King 4, Knight 3, Knave 2.", "You need 61 of the 120 points to win. Tap a card to play it."],
@@ -1003,6 +1197,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Spiele pro Zug eine Karte. Die höchste Karte der ausgespielten Farbe sticht, außer jemand spielt Trumpf (die Farbe der aufgedeckten Karte).", "Wer den Stich gewinnt, nimmt beide Karten und zieht zuerst nach. Asse (11) und Dreier (10) sind die große Beute, danach König 4, Reiter 3, Bube 2.", "Mit 61 der 120 Punkte gewinnst du. Tippe auf eine Karte, um sie zu spielen."],
     it: ["Gioca una carta per turno. Vince la mano la carta più alta del seme di mano, a meno che qualcuno non giochi una briscola (il seme della carta scoperta).", "Chi vince la mano prende le due carte e pesca per primo. Asso (11) e Tre (10) sono i carichi che contano, poi Re 4, Cavallo 3, Fante 2.", "Per vincere servono 61 punti su 120. Tocca una carta per giocarla."],
     pl: ["W każdej kolejce zagrywasz jedną kartę. Lewę bierze najwyższa karta w kolorze wyjścia, chyba że ktoś zagra atut (kolor odkrytej karty).", "Zwycięzca lewy zabiera obie karty i dobiera pierwszy. Najwięcej warte są Asy (11) i Trójki (10), potem Król 4, Kawaler 3, Walet 2.", "Żeby wygrać, potrzebujesz 61 z 120 punktów. Stuknij kartę, żeby ją zagrać."],
+    nl: ["Speel elke beurt één kaart. De hoogste kaart van de uitgespeelde kleur wint, tenzij iemand troef speelt (de kleur van de opengedraaide kaart).", "De winnaar pakt beide kaarten en trekt als eerste. Azen (11) en drieën (10) zijn de grote prijzen, daarna koning 4, ruiter 3 en boer 2.", "Je hebt 61 van de 120 punten nodig om te winnen. Tik op een kaart om die te spelen."],
+    sv: ["Spela ett kort per tur. Högsta kortet i den utspelade färgen vinner, om inte någon spelar trumf (färgen på det uppvända kortet).", "Vinnaren tar båda korten och drar först. Ess (11) och treor (10) är de stora vinsterna, sedan kung 4, ryttare 3 och knekt 2.", "Du behöver 61 av 120 poäng för att vinna. Tryck på ett kort för att spela det."],
   },
   machiavelli: {
     en: ["Play at least one card from your hand each turn. You can take the whole table apart and rebuild it.", "Every meld must be valid when you finish: 3+ cards of one rank in different suits, or one suit in a row. Jokers are wild.", "Can't play? Draw a card. First to empty their hand wins."],
@@ -1013,6 +1209,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Spiele in jedem Zug mindestens eine Karte aus deiner Hand aus. Du darfst den ganzen Tisch auseinandernehmen und neu aufbauen.", "Jede Kombination muss am Ende gültig sein: 3+ Karten gleichen Werts in verschiedenen Farben oder eine Farbe in Reihenfolge. Joker sind wild.", "Kannst du nicht ausspielen? Zieh eine Karte. Wer zuerst keine Karten mehr auf der Hand hat, gewinnt."],
     it: ["Ad ogni turno cala almeno una carta dalla tua mano. Puoi smontare tutto il tavolo e rimontarlo.", "A fine turno ogni combinazione deve essere valida: un tris o un poker (3 o più carte dello stesso valore, di semi diversi) oppure una scala (carte consecutive dello stesso seme). I jolly sono jolly!", "Non puoi giocare? Pesca una carta. Vince chi resta per primo senza carte in mano."],
     pl: ["W każdej turze zagraj co najmniej jedną kartę z ręki. Możesz rozebrać cały stół i ułożyć go od nowa.", "Po zakończeniu tury każdy układ musi być prawidłowy: 3+ karty tej samej wartości w różnych kolorach albo karty jednego koloru po kolei. Jokery zastępują dowolną kartę.", "Nie możesz zagrać? Dobierz kartę. Wygrywa ten, kto pierwszy pozbędzie się wszystkich kart z ręki."],
+    nl: ["Speel elke beurt minstens één kaart uit je hand. Je mag de hele tafel uit elkaar halen en opnieuw opbouwen.", "Elke combinatie moet kloppen als je klaar bent: 3 of meer kaarten van dezelfde waarde in verschillende kleuren, of één kleur op volgorde. Jokers zijn wild.", "Kun je niet spelen? Pak een kaart. Wie als eerste geen kaarten meer heeft, wint."],
+    sv: ["Spela minst ett kort från handen varje tur. Du får plocka isär hela bordet och bygga upp det igen.", "Alla kombinationer måste vara giltiga när du är klar: 3 eller fler kort med samma valör i olika färger, eller en färg i följd. Jokrar kan vara vad som helst.", "Kan du inte spela? Dra ett kort. Den som först blir av med alla kort vinner."],
   },
   crazyeights: {
     en: ["Match the top card's suit or number. Can't? Tap the pile to draw.", "Wild cards change the suit; action cards make the next player draw or skip.", "Down to one card? Tap the last-card button first. Empty your hand to win."],
@@ -1023,6 +1221,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Bedien Farbe oder Wert der obersten Karte. Geht nicht? Tipp auf den Stapel.", "Joker wechseln die Farbe; Sonderkarten lassen ziehen oder aussetzen.", "Nur noch eine Karte? Erst „Mau!“ tippen. Wer alle Karten los ist, gewinnt."],
     it: ["Stesso seme o numero della carta in cima. Non puoi? Tocca il mazzo e pesca.", "I jolly cambiano seme; le carte azione fanno pescare o saltare.", "Ti resta una carta? Tocca prima il pulsante. Vince chi finisce le carte."],
     pl: ["Dołóż ten sam kolor lub wartość. Nie możesz? Stuknij talię i dobierz.", "Karty bojowe każą dobierać, czwórka każe czekać, as zmienia kolor.", "Zostaje jedna karta? Najpierw stuknij „Makao!”. Wygrywa ten, kto pozbędzie się kart."],
+    nl: ["Speel dezelfde kleur of hetzelfde getal als de bovenste kaart. Lukt dat niet? Tik op de stapel om te pakken.", "Wilde kaarten veranderen de kleur. Actiekaarten laten de volgende speler pakken of overslaan.", "Nog één kaart over? Tik eerst op de knop voor de laatste kaart. Heb je geen kaarten meer, dan win je."],
+    sv: ["Matcha översta kortets färg eller siffra. Kan du inte? Tryck på högen för att dra.", "Jokerkort byter färg. Actionkort gör att nästa spelare drar kort eller står över.", "Bara ett kort kvar? Tryck först på sista-kortet-knappen. Töm handen för att vinna."],
   },
   scala40: {
     en: ["Draw a card, or take the top discard if you can use it right away.", "Open with 40 points in one lay-down: sets of one rank in different suits, or runs in one suit. Jokers are wild.", "Then add to any meld on the table, swap jokers, and discard to end your turn. Go out first."],
@@ -1033,6 +1233,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Zieh eine Karte oder nimm die Ablage, wenn du sie sofort verwenden kannst.", "Eröffne mit 40 Punkten auf einmal: Sätze eines Werts in verschiedenen Farben oder Folgen einer Farbe. Joker ersetzen jede Karte.", "Danach legst du an jede Reihe an, tauschst Joker und wirfst ab, um den Zug zu beenden. Geh zuerst raus."],
     it: ["Pesca una carta, oppure prendi lo scarto in cima se puoi usarlo subito.", "Apri con 40 punti in una sola calata: tris o poker dello stesso valore in semi diversi, oppure scale di un seme. I jolly valgono per qualsiasi carta.", "Poi attacca a qualsiasi combinazione, cambia i jolly e scarta per chiudere il turno. Chiudi per primo."],
     pl: ["Dobierz kartę albo weź wierzchnią odrzuconą, jeśli możesz od razu jej użyć.", "Otwórz za 40 punktów za jednym razem: trójki i czwórki jednej figury w różnych kolorach albo sekwencje jednego koloru. Jokery zastępują dowolną kartę.", "Potem dokładaj do każdego układu, podmieniaj jokery i odrzuć kartę, żeby skończyć ruch. Skończ pierwszy."],
+    nl: ["Pak een kaart, of neem de bovenste aflegkaart als je die meteen kunt gebruiken.", "Kom uit met 40 punten in één keer: sets van dezelfde waarde in verschillende kleuren, of reeksen in één kleur. Jokers zijn wild.", "Leg daarna kaarten aan bij combinaties op tafel, wissel jokers om en leg af om je beurt te beëindigen. Wie als eerste zijn kaarten kwijt is, wint."],
+    sv: ["Dra ett kort, eller ta översta kastade kortet om du kan använda det direkt.", "Öppna med 40 poäng i en nedläggning: grupper med samma valör i olika färger, eller sviter i en färg. Jokrar kan vara vad som helst.", "Lägg sedan till på valfri kombination på bordet, byt ut jokrar och kasta ett kort för att avsluta din tur. Bli först att gå ut."],
   },
   pinochle: {
     en: ["Bid what your team will score, or pass.", "The top bidder names trumps, then everyone shows meld.", "Follow suit and beat the winning card if you can."],
@@ -1043,6 +1245,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Biete, wie viel dein Team schafft, oder pass.", "Wer am höchsten bietet, wählt Trumpf, dann melden alle.", "Bediene und stich die beste Karte, wenn du kannst."],
     it: ["Dichiara quanti punti farà la tua squadra, oppure passa.", "Chi dichiara di più sceglie la briscola, poi tutti calano le combinazioni.", "Rispondi al seme e batti la carta vincente se puoi."],
     pl: ["Zalicytuj, ile punktów zdobędzie twoja drużyna, albo pasuj.", "Najwyższy licytujący wybiera atut, potem wszyscy pokazują meldunki.", "Dokładaj do koloru i bij zwycięską kartę, jeśli możesz."],
+    nl: ["Bied wat jouw team gaat scoren, of pas.", "Het hoogste bod kiest troef, daarna laat iedereen zijn combinaties zien.", "Bekijk kleur te bekennen en sla de winnende kaart als je kunt."],
+    sv: ["Buda vad ditt lag kommer att ta hem, eller passa.", "Den som budar högst väljer trumf, sedan visar alla sina kombinationer.", "Bekänn färg och slå det vinnande kortet om du kan."],
   },
   cribbage: {
     en: ["Pick 2 cards for the crib, the dealer's extra hand.", "Lay cards in turn up to 31. Making 15 or 31 scores 2.", "Then count your hand. First to 121 wins."],
@@ -1053,6 +1257,8 @@ const QUICK: Record<string, Quick> = {
     de: ["Wähl 2 Karten für die Crib, die Extrahand des Gebers.", "Legt abwechselnd Karten bis 31. Wer 15 oder 31 trifft, bekommt 2.", "Dann zählst du deine Hand. Wer zuerst 121 hat, gewinnt."],
     it: ["Scegli 2 carte per il pozzo, la mano extra di chi dà le carte.", "Calate le carte a turno fino a 31. Fare 15 o 31 vale 2.", "Poi conta la tua mano. Vince chi arriva per primo a 121."],
     pl: ["Wybierz 2 karty do crib, dodatkowej ręki rozdającego.", "Wykładaj karty po kolei do 31. 15 lub 31 daje 2 punkty.", "Potem policz swoją rękę. Pierwszy do 121 wygrywa."],
+    nl: ["Kies 2 kaarten voor de crib, de extra hand van de gever.", "Leg om de beurt kaarten neer tot je 31 haalt. Met 15 of 31 scoor je 2 punten.", "Tel daarna je hand. Wie als eerste 121 haalt, wint."],
+    sv: ["Välj 2 kort till kribben, givarens extrahand.", "Lägg kort i tur och ordning upp till 31. Att komma upp i 15 eller 31 ger 2 poäng.", "Räkna sedan din hand. Först till 121 vinner."],
   },
 };
 

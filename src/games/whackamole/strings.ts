@@ -449,4 +449,100 @@ export const whackStrings: Record<Locale, WhackStrings> = {
       ok: ["Ładnie bijesz!", "Dobra runda!", "Krety to poczuły!"],
     },
   },
+  nl: {
+    help: "Klik op de mollen (of druk op Q W E / A S D / Z X C) voordat ze zich verstoppen. Gouden mollen zijn 5× zoveel waard, en sla de slapende schildpad niet! P om te pauzeren.",
+    helpTouch: "Tik op de mollen. Gouden scoren 5×. Laat de schildpad slapen!",
+    time: "Tijd",
+    combo: "Combo",
+    start: "Klik of druk op een toets om te starten",
+    startTouch: "Tik om te starten",
+    paused: "Gepauzeerd. Tik om door te gaan",
+    pause: "Pauze",
+    resume: "Verder",
+    overTitle: "De tijd is om!",
+    overBody: "Wat zijn die mollen snel! Nog een ronde?",
+    hits: "Mollen",
+    bestCombo: "Beste combo",
+    race: {
+      intro: "Dezelfde mollen voor jullie allebei. Wie na 60 seconden de meeste punten heeft, wint!",
+      help: "Jullie spelen allebei dezelfde ronde op Gemiddeld: dezelfde mollen komen op dezelfde momenten uit dezelfde gaten. Wie na 60 seconden de meeste punten heeft, wint.",
+    },
+    teach: {
+      hello:
+        "Ik wijs de volgende mol aan voordat hij omhoogkomt. Begeleide rondes zijn oefenrondes: geen record.",
+      practice:
+        "Begeleide rondes zijn oefenrondes, dus deze score wordt niet als je record opgeslagen.",
+      on: {
+        next: "Dat gat is de volgende! Houd je hamer klaar boven dat gat voordat de mol opkomt.",
+        gold: "Een gouden mol! Tik hem als eerste aan: hij is 5 keer zoveel waard en verdwijnt snel.",
+        turtle:
+          "Blijf van de schildpad af! Hij doet alleen een dutje, en als je hem raakt, verlies je punten.",
+        two: "Twee mollen! Tik de mol aan die als eerste omhoogkwam: die verdwijnt ook als eerste.",
+        streak:
+          "Vijf op rij: dubbele punten! Laat geen mol ontsnappen, anders begint je combo opnieuw.",
+      },
+    },
+    hop: {
+      start: ["Hamers klaar!", "Daar komen de mollen!", "Tijd om te meppen!"],
+      combo: (m) => `Combo ×${m}!`,
+      gold: ["Gouden mol! Wat glimt-ie!", "Ka-ching!", "Gouden mep!"],
+      turtle: [
+        "Oeps! Niet de schildpad!",
+        "Sst, hij lag te slapen!",
+        "Arme schildpad!",
+      ],
+      lost: "Eentje ontsnapt! Combo weg.",
+      hurry: "Nog 10 seconden!",
+      great: ["Wat een ronde!", "Mollenmeester!", "Meppend mooi!"],
+      ok: ["Lekker gemept!", "Goede ronde!", "Die mollen voelden dat!"],
+    },
+  },
+  sv: {
+    help: "Klicka på mullvadarna (eller tryck Q W E / A S D / Z X C) innan de gömmer sig. Gyllene mullvadar ger 5× poäng, och klubba inte den sömniga sköldpaddan! P för paus.",
+    helpTouch: "Tryck på mullvadarna. Gyllene ger 5× poäng. Låt sköldpaddan sova!",
+    time: "Tid",
+    combo: "Combo",
+    start: "Klicka eller tryck på en tangent för att starta",
+    startTouch: "Tryck för att starta",
+    paused: "Pausad. Tryck för att fortsätta",
+    pause: "Paus",
+    resume: "Fortsätt",
+    overTitle: "Tiden är ute!",
+    overBody: "Mullvadarna är snabba! En runda till?",
+    hits: "Mullvadar",
+    bestCombo: "Bästa combo",
+    race: {
+      intro: "Samma mullvadar för er båda. Flest poäng på 60 sekunder vinner!",
+      help: "Ni får exakt samma runda på Medel: samma mullvadar dyker upp i samma hål vid samma tillfällen. Flest poäng när de 60 sekunderna är slut vinner.",
+    },
+    teach: {
+      hello:
+        "Jag pekar ut nästa mullvad innan den dyker upp. Coachade rundor är träning: inget rekord.",
+      practice:
+        "Coachade rundor är träning, så den här poängen sparas inte som ditt rekord.",
+      on: {
+        next: "Det hålet är näst på tur! Ha klubban redo över det innan mullvaden dyker upp.",
+        gold: "En gyllene mullvad! Ta den först: den ger 5 gånger mer och gömmer sig snabbt.",
+        turtle:
+          "Låt sköldpaddan vara! Han tar bara en tupplur, och om du klubbar honom förlorar du poäng.",
+        two: "Två mullvadar uppe! Ta den som kom upp först: den gömmer sig först.",
+        streak:
+          "Fem i rad: dubbla poäng! Låt ingen mullvad komma undan, annars börjar kombon om.",
+      },
+    },
+    hop: {
+      start: ["Klubborna redo!", "Här kommer mullvadarna!", "Dags att klubba!"],
+      combo: (m) => `Combo ×${m}!`,
+      gold: ["Gyllene mullvad! Blänkande!", "Pling!", "Guldsmäll!"],
+      turtle: [
+        "Hoppsan! Inte sköldpaddan!",
+        "Sch, han sov ju!",
+        "Stackars sköldpadda!",
+      ],
+      lost: "En smet iväg! Kombon nollställs.",
+      hurry: "10 sekunder kvar!",
+      great: ["Vilken runda!", "Mullvadsmästare!", "Klubbtastiskt!"],
+      ok: ["Fint klubbat!", "Bra runda!", "Mullvadarna kände det!"],
+    },
+  },
 };

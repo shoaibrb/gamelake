@@ -1,8 +1,15 @@
 # GameLake — working notes
 
 Poki-style browser games portal at gamelake.com. Next.js 15 static export on Cloudflare Pages
-(Pages Functions in `functions/`, D1 bound as `DB`). Eight locales: en, es, pt, tr, fr, de, pl, it (Polish: informal "ty", ASCII slugs, glossary in `scripts/polish/glossary.json`;
-Italian: informal "tu", ASCII slugs, glossary in `scripts/italian/glossary.json`, pipeline in `scripts/italian/pipeline/`).
+(Pages Functions in `functions/`, D1 bound as `DB`). **Ten locales: en, es, pt, tr, fr, de, pl, it, nl, sv** (Polish: informal "ty", ASCII slugs, glossary in `scripts/polish/glossary.json`;
+Italian: informal "tu", ASCII slugs, glossary in `scripts/italian/glossary.json`, pipeline in `scripts/italian/pipeline/`;
+Dutch (nl, 16 Nov 2026): informal "je", ASCII slugs, glossary `scripts/dutch/glossary.json`, paths /nl/spelletjes/ and /nl/uitleg/;
+Swedish (sv, 16 Nov 2026): informal "du", slugs with å/ä→a, ö→o, glossary `scripts/swedish/glossary.json`, paths /sv/spel/ and /sv/guider/;
+Swedish games keep Å Ä Ö as letters of their own (Word Guess, Word Ladder, Hangman, Crossword, Word Search)).
+**Every new string needs all TEN locales** (nl and sv too), or the build fails. Shared pipeline for nl/sv: `scripts/locales/pipeline/`
+(extract.mjs finds locale objects missing nl/sv, translate.py writes them with the API, apply.mjs splices them; run it again after other
+chats add strings). Articles: Dutch and Swedish get ONLY the guides people search for in those markets (Shoaib, 16 Nov: games site, not a
+blog; list and Ahrefs volumes in `scripts/locales/pipeline/gen_articles.py`); every game, its page guide and the UI are fully translated.
 Site operator (legal pages): Escenders (escenders.com). Contact: hello@gamelake.com.
 
 **Content rule (Shoaib, 9 Nov 2026): GameLake does not use Israel's name, flag or anything related anywhere (games, data,
@@ -11,7 +18,7 @@ land is drawn as part of Palestine (merged into one shape): `scripts/flags/build
 `scripts/mapquiz/build.mjs`.
 **Content rule (Shoaib, 16 Nov 2026): no pigs or pork anywhere either**: no pig characters, avatars or art (Sparky the dragon was
 redrawn so it can't read as a pig), no pig/pork words in word lists, quizzes, crosswords, drawing words, lines or articles (pig, pork,
-bacon, ham, sausage like salami/pepperoni/chorizo/cotechino, and the same words in all 8 languages), no 🐷🐖🐽🐗🥓. Word Ladder words
+bacon, ham, sausage like salami/pepperoni/chorizo/cotechino, and the same words in all 10 languages), no 🐷🐖🐽🐗🥓. Word Ladder words
 are blanked to "###" in place (indexes and dailies stay put; `/home/claude/tools/nopig_ladder.py` fixed the puzzles that used them),
 Word Guess answers are swapped in place. Turkish "ham" (raw), sucuk and pastırma (beef) are fine; beef hot dogs were left as they are.
 
@@ -46,11 +53,11 @@ like a swamp. "No animals" means no Hops (or turtles/frogs) dropped into covers 
 the mascot beside the games.
 
 ## Checklist for every new game
-1. Engine + component + strings (all 8 locales) in `src/games/<id>/`, framed by `src/games/shared/GameShell.tsx`.
+1. Engine + component + strings (all 10 locales) in `src/games/<id>/`, framed by `src/games/shared/GameShell.tsx`.
 2. Register it: `src/lib/games.ts` (names/slugs per locale, category), `src/components/GameSwitch.tsx`,
    `src/lib/account.ts` (scoreGames/vsGames) and the API sets in `functions/api/[[path]].ts`.
    Give it a genre in `GENRES` (`src/lib/categories.ts`, the build fails without one): genres are the sections on
-   the guides, category (/board-games/ …) and developers pages. A new genre needs its name in all 8 locales.
+   the guides, category (/board-games/ …) and developers pages. A new genre needs its name in all 10 locales.
    Games are embeddable by default (listed with an Embed button on the For Developers page only, `/embed/<id>/` with the GameLake bar); only
    third-party/distributor games set `embeddable: false`. Contributed games set `credit`.
    If it has a Daily mode: `daily: true` in games.ts, append the id to the END of `DAILY_BITS` in
@@ -62,8 +69,8 @@ the mascot beside the games.
 3. Cover art showing only the game, no mascot, in the game's own polished look (no lake style: see Look below) (a new function in `scripts/covers/covers.js`; `public/covers`, 720×720 webp), add the id to `coversAvailable` (the cover is also
    the page's og:image and shows beside the title). Its calm backdrop: an entry in `SCENES` (`src/games/shared/scenes.ts`): the game's own gradient and one faint motif at the edges, no pictures.
    Every `<img>` needs alt text in the page's language (`coverAlt` for covers).
-4. Page guide (intro, howTo, tips, faq) in `src/content/guides/{en,es,pt,tr,fr,de,pl,it}.ts`.
-   The first-time "How to play" card shows 3 short lines from `src/content/quickstart.ts`: add the game there (8 locales).
+4. Page guide (intro, howTo, tips, faq) in `src/content/guides/{en,es,pt,tr,fr,de,pl,it,nl,sv}.ts`.
+   The first-time "How to play" card shows 3 short lines from `src/content/quickstart.ts`: add the game there (10 locales).
 5. "Teach me": never draw your own button. Pass `teach={{ onClick, disabled, on? }}` to GameShell (null where it
    doesn't apply, e.g. online); the shell draws the one shared button next to Hops. Hops says the hint (`say(...)` /
    quip) and the board highlights the move; also pass the text as `lesson` (counts for the achievement) but don't
@@ -209,7 +216,7 @@ switches between Lake and Party.
 Hedgerow Park (`hedgerowPark.ts`, 15 Nov 2026, preview branch `hedgerow`; Shoaib: "lots of hedge mazes and obstacles") replaces Lily Lake: the course
 id stays "lily" (saves `garden9`, links, online tables), theme "garden" in `scene.ts` (raised lawns on dry-stone terraces over a meadow, clipped-hedge
 borders and maze walls `hedge()`, flower beds for sand `flowerBed()`, blue sprinkler spinners, mower skin, trees/bushes/flowers `buildGardenScenery`),
-names in `lt.garden` (8 locales; `lt.course`/`lt.holes` stay Lily Lake's for its last Dailies). The Daily switches to Hedgerow Park on
+names in `lt.garden` (10 locales; `lt.course`/`lt.holes` stay Lily Lake's for its last Dailies). The Daily switches to Hedgerow Park on
 `GARDEN_DAILY_FROM` (6 of 9 holes, a shuffled walk of all 84 picks); before that day it's still Lily Lake's old holes. Guide diagrams with
 course "lily" still draw the old Lily Lake (`LILY_LAKE` in LakeGolfDiagram). Party sabotages Mud (rivals' next putt is Sticky) and Tiny
 Cup (cup ×0.55 for rivals for 12 s, `BallState.small`, `setCupScale`).
@@ -341,7 +348,7 @@ the For Developers page (`DevelopersView`). `scripts/offline-manifest.mjs`
 runs after `next build` and writes `out/offline.json` (shared files + each game's pages/pictures per locale) from
 `src/app/offline-games.json/route.ts`; a game that loads extra pictures at runtime needs its folder in `EXTRA_FOLDERS`
 there. Client side: `src/lib/offline.ts` (Cache Storage "gl-offline", refreshes saved games after each release),
-UI in `src/components/Offline.tsx`, strings `src/lib/offlineStrings.ts` (8 locales). `public/sw.js` serves the cache
+UI in `src/components/Offline.tsx`, strings `src/lib/offlineStrings.ts` (10 locales). `public/sw.js` serves the cache
 with no internet and `/offline/` for pages that weren't saved; never delete "gl-offline" there.
 App mode = the Android app (Trusted Web Activity opening `/?app=android`): `src/lib/appModeScript.ts` marks
 `<html data-app>`; anything with `data-app-hide` is hidden (footer, Embed, install prompts); games are always full
@@ -356,7 +363,7 @@ device, Category, Genre (a dropdown). Sidebar on wide screens, a bottom sheet on
 Occasion dropdown last, under Genre (Shoaib, 15 Nov: not at the top; `?occasion=christmas`): festivals live in `src/lib/occasions.ts` (`OCCASIONS`: emoji, 8 names, games or
 variation pages, yearly `window` when it's "now" and listed first, optional hub page); variation pages show in the grid only while their
 occasion is picked. A new festival (Halloween, Lunar New Year, Eid, Diwali …) is one entry there.
-Strings in `src/lib/homeStrings.ts` (8 locales). No Continue playing on home (it moves to My games later).
+Strings in `src/lib/homeStrings.ts` (10 locales). No Continue playing on home (it moves to My games later).
 Every bottom sheet closes with a swipe down: `useSwipeDown(ref, onClose)` (`src/lib/useSwipeDown.ts`); new sheets use it too.
 Horizontal rows never show a scrollbar (`scrollbar-width: none`).
 Shoaib's picks of 13–14 Nov (keep them): above the games home shows only the friend-code box (`JoinWithCode`; the Today strip
@@ -405,7 +412,7 @@ Me (`/me/`, `MyGames.tsx`, heading "Your games"): hello + streak week + dailies 
 with best score/wins), Up next (level, closest badge, this week's rank), Your collection (played of all games + untried picks from
 the category played most), Downloads, and a "Keep your progress safe" bar for guests. Settings (sound, music, language, daily
 reminder, Hops' hats, nickname, export progress, account) live in a sheet behind the gear (`SettingsSheet.tsx`). Strings in
-`src/lib/meStrings.ts` (8 locales). Sheets use `Sheet.tsx` (bottom sheet on phones, centred card ≥720 px, swipe down, Escape).
+`src/lib/meStrings.ts` (10 locales). Sheets use `Sheet.tsx` (bottom sheet on phones, centred card ≥720 px, swipe down, Escape).
 Leaderboard (`/leaderboard/`, `LeaderboardPage.tsx`, noindex like Me): Everyone (points = XP, This week / All time), Games (each
 game's board, `Leaderboard` with `bare`), Daily (`fixedMode="daily"`), Countries; Your best spots; Badges.
 Only people with an account show on any leaderboard (Shoaib, 14 Nov: `ON_BOARDS` in the API); guests get the sign-up sheet
@@ -442,13 +449,13 @@ the `users` table (guests duplicate across devices).
 `src/lib/rewards.ts` is the catalogue (card backs, Mini Golf balls, avatar frames, titles = badge names) with unlock rules (level or a
 badge); what a player owns is worked out from level + `ach`, only what they wear is saved (`Profile.eq`). It stays free of browser code:
 `functions/api` imports it and stores what others see as "frame~title" in the users table's old `hat` column (checked against the
-rules). Last week's top 3 get the gold crown frame on `ranks` (`crown`). Names in `src/lib/rewardsStrings.ts` (8 locales). Me has a
+rules). Last week's top 3 get the gold crown frame on `ranks` (`crown`). Names in `src/lib/rewardsStrings.ts` (10 locales). Me has a
 Rewards shelf + sheet (`Rewards.tsx`), avatars with frames are `FramedAvatar` (`Flair.tsx`, styles `rewards.module.css`), the end card
 shows a new unlock (`games/shared/RewardUnlock.tsx`). Card backs are `public/cards/backs/<id>.svg`, applied before paint as
 `--gl-card-back` (not on embeds); card CSS reads `var(--gl-card-back, url("/cards/back.svg"))`. Mini Golf: `scene.skinBalls(seat, look)`.
 Online: seat plates show frame/title; emotes 7–10 need a level (`EMOTE_LEVELS`, checked on the table). Hats are no longer earned:
 Hops wears the party hat on a win and a seasonal one (`seasonHat.ts`, Santa hat in December). The "hats-5" badge id is now Collector
-(10 rewards). Add rewards by adding catalogue entries (+ names in 8 locales, + art for backs/balls).
+(10 rewards). Add rewards by adding catalogue entries (+ names in 10 locales, + art for backs/balls).
 Round 2 (16 Nov 2026): every reward has a tier (`tier` c/r/e/l: common, rare, epic, legendary). Animated avatars (`kind: "avatar"`,
 original characters in `src/lib/avatarArt.ts`, motion = the `.favArt :global(.gla-*)` rules in rewards.module.css) replace the letter;
 the flair code is "frame~title~avatar". Frames by tier: plain ring, breathing glow (sky), fire (ember), orbiting sparkles (violet),
@@ -458,7 +465,7 @@ opens the sheet (Today strip chip, end card). Epic/legendary unlocks open a full
 closes). All of it stops under prefers-reduced-motion.
 
 ## Limited-time events (16 Nov 2026)
-`src/lib/events.ts` (`EVENTS`: id, from/to day keys, milestones, card colours) + `src/lib/eventStrings.ts` (8 locales). During an event
+`src/lib/events.ts` (`EVENTS`: id, from/to day keys, milestones, card colours) + `src/lib/eventStrings.ts` (10 locales). During an event
 every day with one of the 8 hub dailies (`DAILY_IDS`) counts: `markDaily` adds it to `Profile.ev[id]` (merged across devices like the
 rest of the progress). Prizes are catalogue entries with `unlock: { event, days }` and `limited: <event id>`; once earned they stay.
 First event: Holiday Event 2026 (1–31 Dec): 3 days Candy Cane frame (`cane`), 7 Holiday Hero title (`holiday-hero`), 12 Flurry avatar,

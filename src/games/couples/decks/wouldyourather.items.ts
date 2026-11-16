@@ -12,6 +12,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Pfannkuchen zu jeder Mahlzeit", "Pizza zu jeder Mahlzeit"],
     it: ["Preferiresti avere…", "Pancake a ogni pasto", "Pizza a ogni pasto"],
     pl: ["Co wolisz mieć…", "Naleśniki do każdego posiłku", "Pizzę do każdego posiłku"],
+    nl: ["Zou je liever…", "Pannenkoeken bij elke maaltijd eten", "Pizza bij elke maaltijd eten"],
+    sv: ["Vad vill du helst ha…", "Pannkakor till varje måltid", "Pizza till varje måltid"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather be able to…", "Fly anywhere you like", "Turn invisible"],
@@ -22,6 +24,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Überallhin fliegen können", "Unsichtbar werden können"],
     it: ["Preferiresti poter…", "Volare dove vuoi", "Diventare invisibile"],
     pl: ["Co wolisz umieć…", "Latać, gdzie tylko chcesz", "Znikać, kiedy chcesz"],
+    nl: ["Zou je liever kunnen…", "Overal naartoe vliegen", "Onzichtbaar worden"],
+    sv: ["Vad vill du helst kunna…", "Flyga vart du vill", "Bli osynlig"],
   } },
   { p: "wy_fun", t: {
     en: ["On movie night, would you rather have…", "Bottomless popcorn", "Bottomless candy"],
@@ -32,6 +36,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir am Filmabend lieber?", "Popcorn ohne Ende", "Süßigkeiten ohne Ende"],
     it: ["Alla serata film, preferiresti avere…", "Popcorn senza fine", "Caramelle senza fine"],
     pl: ["Na seansie filmowym wolisz mieć…", "Miskę popcornu bez dna", "Miskę słodyczy bez dna"],
+    nl: ["Zou je op filmavond liever…", "Eindeloos popcorn hebben", "Eindeloos snoep hebben"],
+    sv: ["På filmkvällen, vad vill du helst ha…", "Popcorn som aldrig tar slut", "Godis som aldrig tar slut"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather have…", "A dragon the size of a cat", "A cat the size of a dragon"],
@@ -42,6 +48,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Ein Drache in Katzengröße", "Eine Katze in Drachengröße"],
     it: ["Preferiresti avere…", "Un drago grande come un gatto", "Un gatto grande come un drago"],
     pl: ["Co wolisz mieć…", "Smoka wielkości kota", "Kota wielkości smoka"],
+    nl: ["Zou je liever… hebben", "Een draak zo groot als een kat", "Een kat zo groot als een draak"],
+    sv: ["Vad vill du helst ha…", "En drake stor som en katt", "En katt stor som en drake"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather…", "Have ice cream for breakfast", "Have cake for breakfast"],
@@ -52,6 +60,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Eis zum Frühstück", "Kuchen zum Frühstück"],
     it: ["Preferiresti…", "Fare colazione con il gelato", "Fare colazione con la torta"],
     pl: ["Co wolisz…", "Lody na śniadanie", "Ciasto na śniadanie"],
+    nl: ["Zou je liever…", "IJs als ontbijt eten", "Taart als ontbijt eten"],
+    sv: ["Vad vill du helst…", "Äta glass till frukost", "Äta tårta till frukost"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather…", "Talk to animals", "Speak every language"],
@@ -62,6 +72,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Mit Tieren sprechen", "Jede Sprache sprechen"],
     it: ["Preferiresti…", "Parlare con gli animali", "Parlare tutte le lingue"],
     pl: ["Co wolisz…", "Rozmawiać ze zwierzętami", "Mówić we wszystkich językach"],
+    nl: ["Zou je liever…", "Met dieren kunnen praten", "Alle talen kunnen spreken"],
+    sv: ["Vad vill du helst kunna…", "Prata med djur", "Tala alla språk"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather get around by…", "Hopping everywhere", "Skipping everywhere"],
@@ -72,6 +84,8 @@ export const ITEMS: Item[] = [
     de: ["Wie würdest du dich lieber fortbewegen?", "Überall hinhüpfen", "Auf einem Bein hopsen"],
     it: ["Preferiresti spostarti…", "Saltellando ovunque", "Facendo i saltelli ovunque"],
     pl: ["Jak wolisz się poruszać…", "Wszędzie skakać na jednej nodze", "Wszędzie podskakiwać jak dziecko"],
+    nl: ["Zou je je liever verplaatsen door…", "Overal heen te hinkelen", "Overal heen te huppelen"],
+    sv: ["Hur vill du helst ta dig fram…", "Hoppa överallt", "Skutta överallt"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather have…", "Super speed", "Super strength"],
@@ -82,6 +96,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Superschnelligkeit", "Superstärke"],
     it: ["Preferiresti avere…", "Super velocità", "Super forza"],
     pl: ["Co wolisz mieć…", "Nadludzką szybkość", "Nadludzką siłę"],
+    nl: ["Zou je liever… hebben", "Supersnelheid", "Superkracht"],
+    sv: ["Vad vill du helst ha…", "Superfart", "Superstyrka"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather read…", "Minds", "The future"],
@@ -92,6 +108,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Gedanken lesen", "In die Zukunft sehen"],
     it: ["Preferiresti leggere…", "La mente", "Il futuro"],
     pl: ["Co wolisz umieć czytać…", "Myśli", "Przyszłość"],
+    nl: ["Zou je liever…", "Gedachten kunnen lezen", "De toekomst kunnen zien"],
+    sv: ["Vad vill du helst kunna läsa…", "Tankar", "Framtiden"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather live with…", "A theme song everywhere you go", "A narrator for your life"],
@@ -102,6 +120,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Eigene Titelmusik überall", "Eine Erzählstimme für dein Leben"],
     it: ["Preferiresti vivere con…", "Una colonna sonora ovunque tu vada", "Una voce narrante per la tua vita"],
     pl: ["Z czym wolisz żyć…", "Z własnym motywem muzycznym wszędzie, gdzie idziesz", "Z narratorem twojego życia"],
+    nl: ["Zou je liever leven met…", "Je eigen themamuziek overal waar je gaat", "Een verteller bij je leven"],
+    sv: ["Vad vill du helst leva med…", "En egen signaturmelodi vart du än går", "En berättarröst för ditt liv"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather eat…", "Only sweet treats", "Only salty snacks"],
@@ -112,6 +132,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Nur Süßes essen", "Nur Herzhaftes essen"],
     it: ["Preferiresti mangiare…", "Solo dolci", "Solo snack salati"],
     pl: ["Co wolisz jeść…", "Tylko słodycze", "Tylko słone przekąski"],
+    nl: ["Zou je liever…", "Alleen zoetigheid eten", "Alleen hartige snacks eten"],
+    sv: ["Vad vill du helst äta…", "Bara sött", "Bara salta snacks"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather…", "Have breakfast for dinner", "Have dinner for breakfast"],
@@ -122,6 +144,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Frühstück zum Abendessen", "Abendessen zum Frühstück"],
     it: ["Preferiresti…", "Fare colazione a cena", "Fare cena a colazione"],
     pl: ["Co wolisz…", "Śniadanie na kolację", "Kolację na śniadanie"],
+    nl: ["Zou je liever…", "Ontbijt als avondeten eten", "Avondeten als ontbijt eten"],
+    sv: ["Vad vill du helst…", "Äta frukost till middag", "Äta middag till frukost"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather be…", "A pop star for a day", "A famous chef for a day"],
@@ -132,6 +156,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Einen Tag lang Popstar sein", "Einen Tag lang Küchenstar sein"],
     it: ["Preferiresti essere…", "Una popstar per un giorno", "Uno chef famoso per un giorno"],
     pl: ["Kim wolisz być przez jeden dzień…", "Gwiazdą popu", "Znanym szefem kuchni"],
+    nl: ["Zou je liever een dag…", "Popster zijn", "Beroemde chef-kok zijn"],
+    sv: ["Vad vill du helst vara…", "Popstjärna för en dag", "Kändiskock för en dag"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather be…", "Tiny for a day", "Giant for a day"],
@@ -142,6 +168,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Einen Tag winzig sein", "Einen Tag riesig sein"],
     it: ["Preferiresti essere…", "Minuscolo per un giorno", "Gigante per un giorno"],
     pl: ["Co wolisz przez jeden dzień…", "Zmniejszyć się do rozmiarów mrówki", "Urosnąć do rozmiarów olbrzyma"],
+    nl: ["Zou je liever een dag…", "Piepklein zijn", "Reusachtig groot zijn"],
+    sv: ["Vad vill du helst vara…", "Pytteliten för en dag", "Jättestor för en dag"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather have…", "A robot helper at home", "A magic carpet"],
@@ -152,6 +180,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Ein Haushaltsroboter", "Ein fliegender Teppich"],
     it: ["Preferiresti avere…", "Un robot che ti aiuta in casa", "Un tappeto volante"],
     pl: ["Co wolisz mieć…", "Robota do pomocy w domu", "Latający dywan"],
+    nl: ["Zou je liever… hebben", "Een robothulp thuis", "Een vliegend tapijt"],
+    sv: ["Vad vill du helst ha…", "En robothjälp hemma", "En flygande matta"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather…", "Share one giant dessert", "Order a dessert each"],
@@ -162,6 +192,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Ein Riesendessert teilen", "Jeder ein eigenes Dessert"],
     it: ["Preferiresti…", "Dividere un dolce gigante", "Ordinare un dolce a testa"],
     pl: ["Co wolisz…", "Dzielić jeden wielki deser", "Zamówić po deserze"],
+    nl: ["Zou je liever…", "Eén gigantisch dessert delen", "Elk een dessert bestellen"],
+    sv: ["Vad vill du helst…", "Dela på en jättedessert", "Beställa varsin dessert"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather be able to…", "Pause time", "Rewind ten minutes"],
@@ -172,6 +204,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Die Zeit anhalten", "Zehn Minuten zurückspulen"],
     it: ["Preferiresti poter…", "Fermare il tempo", "Tornare indietro di dieci minuti"],
     pl: ["Co wolisz umieć…", "Zatrzymać czas", "Cofnąć go o dziesięć minut"],
+    nl: ["Zou je liever kunnen…", "De tijd stilzetten", "Tien minuten terugspoelen"],
+    sv: ["Vad vill du helst kunna…", "Pausa tiden", "Spola tillbaka tio minuter"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather never…", "Need sleep", "Be hungry"],
@@ -182,6 +216,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Nie Schlaf brauchen", "Nie Hunger haben"],
     it: ["Preferiresti non…", "Aver mai bisogno di dormire", "Aver mai fame"],
     pl: ["Wolisz nigdy nie…", "Potrzebować snu", "Odczuwać głodu"],
+    nl: ["Zou je liever nooit meer…", "Slaap nodig hebben", "Honger hebben"],
+    sv: ["Vad vill du helst slippa…", "Behöva sova", "Känna hunger"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather…", "Dance instead of walking", "Sing instead of talking"],
@@ -192,6 +228,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Tanzen statt gehen", "Singen statt sprechen"],
     it: ["Preferiresti…", "Ballare invece di camminare", "Cantare invece di parlare"],
     pl: ["Co wolisz…", "Tańczyć zamiast chodzić", "Śpiewać zamiast mówić"],
+    nl: ["Zou je liever…", "Dansen in plaats van lopen", "Zingen in plaats van praten"],
+    sv: ["Vad vill du helst…", "Dansa i stället för att gå", "Sjunga i stället för att prata"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather travel by…", "Teleporting anywhere", "Time machine, any year"],
@@ -202,6 +240,8 @@ export const ITEMS: Item[] = [
     de: ["Wie würdest du lieber reisen?", "Per Teleportation", "Mit einer Zeitmaschine"],
     it: ["Preferiresti viaggiare con…", "Il teletrasporto, ovunque", "La macchina del tempo, in qualsiasi anno"],
     pl: ["Czym wolisz podróżować…", "Teleportacją, gdzie chcesz", "Wehikułem czasu, w dowolny rok"],
+    nl: ["Zou je liever reizen met…", "Teleportatie, overal heen", "Een tijdmachine, naar elk jaar"],
+    sv: ["Hur vill du helst resa…", "Teleportera dig vart som helst", "Tidsmaskin, vilket år som helst"],
   } },
 
   // ---- wy_love: dates, romance, gestures ----
@@ -214,6 +254,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Ein Dinner bei Kerzenschein", "Ein Picknick bei Sonnenuntergang"],
     it: ["Preferiresti avere…", "Una cena a lume di candela a casa", "Un picnic al tramonto"],
     pl: ["Co wolisz mieć…", "Kolację przy świecach w domu", "Piknik o zachodzie słońca"],
+    nl: ["Zou je liever… hebben", "Een diner bij kaarslicht thuis", "Een picknick bij zonsondergang"],
+    sv: ["Vad vill du helst ha…", "Middag vid levande ljus hemma", "En picknick i solnedgången"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather get…", "A handwritten love letter", "A playlist made for you"],
@@ -224,6 +266,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Ein handgeschriebener Liebesbrief", "Eine Playlist nur für dich"],
     it: ["Preferiresti ricevere…", "Una lettera d’amore scritta a mano", "Una playlist fatta per te"],
     pl: ["Co wolisz dostać…", "Ręcznie napisany list miłosny", "Playlistę stworzoną dla ciebie"],
+    nl: ["Zou je liever… krijgen", "Een handgeschreven liefdesbrief", "Een playlist speciaal voor jou"],
+    sv: ["Vad vill du helst få…", "Ett handskrivet kärleksbrev", "En spellista gjord åt dig"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather have…", "Breakfast in bed", "A surprise day off together"],
@@ -234,6 +278,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Frühstück im Bett", "Ein freier Tag zu zweit"],
     it: ["Preferiresti avere…", "La colazione a letto", "Un giorno libero a sorpresa insieme"],
     pl: ["Co wolisz mieć…", "Śniadanie do łóżka", "Niespodziewany wspólny dzień wolny"],
+    nl: ["Zou je liever… hebben", "Ontbijt op bed", "Een verrassingsdag samen vrij"],
+    sv: ["Vad vill du helst ha…", "Frukost på sängen", "En ledig överraskningsdag tillsammans"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather…", "Slow dance in the kitchen", "Go out dancing all night"],
@@ -244,6 +290,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Langsam tanzen in der Küche", "Die ganze Nacht durchtanzen"],
     it: ["Preferiresti…", "Un lento in cucina", "Andare a ballare tutta la notte"],
     pl: ["Co wolisz…", "Zatańczyć wolny taniec w kuchni", "Tańczyć całą noc w klubie"],
+    nl: ["Zou je liever…", "Langzaam dansen in de keuken", "De hele nacht uit dansen gaan"],
+    sv: ["Vad vill du helst…", "Långsamdansa i köket", "Gå ut och dansa hela natten"],
   } },
   { p: "wy_love", t: {
     en: ["After a rough day, would you rather get…", "A long, quiet hug", "A long, good talk"],
@@ -254,6 +302,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir nach einem harten Tag lieber?", "Eine lange, stille Umarmung", "Ein langes, gutes Gespräch"],
     it: ["Dopo una giornata pesante, preferiresti ricevere…", "Un lungo abbraccio in silenzio", "Una bella chiacchierata lunga"],
     pl: ["Po ciężkim dniu wolisz dostać…", "Długie, ciche przytulenie", "Długą, dobrą rozmowę"],
+    nl: ["Na een rotdag, zou je liever… krijgen", "Een lange, stille knuffel", "Een lang, goed gesprek"],
+    sv: ["Efter en tuff dag, vad vill du helst få…", "En lång, tyst kram", "Ett långt, bra samtal"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather…", "Cook a meal together", "Order in and cuddle up"],
@@ -264,6 +314,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Zusammen kochen", "Bestellen und kuscheln"],
     it: ["Preferiresti…", "Cucinare insieme", "Ordinare da asporto e fare le coccole"],
     pl: ["Co wolisz…", "Ugotować coś razem", "Zamówić jedzenie i się poprzytulać"],
+    nl: ["Zou je liever…", "Samen een maaltijd koken", "Eten bestellen en lekker tegen elkaar aan kruipen"],
+    sv: ["Vad vill du helst…", "Laga mat tillsammans", "Beställa hem mat och mysa"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather…", "Stargaze all night", "Watch the sunrise together"],
@@ -274,6 +326,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Die ganze Nacht Sterne gucken", "Zusammen den Sonnenaufgang sehen"],
     it: ["Preferiresti…", "Guardare le stelle tutta la notte", "Vedere l’alba insieme"],
     pl: ["Co wolisz…", "Patrzeć w gwiazdy całą noc", "Razem oglądać wschód słońca"],
+    nl: ["Zou je liever…", "De hele nacht sterren kijken", "Samen de zonsopgang zien"],
+    sv: ["Vad vill du helst…", "Titta på stjärnorna hela natten", "Se soluppgången tillsammans"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather get…", "A little gift every week", "One big gift a year"],
@@ -284,6 +338,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Jede Woche eine Kleinigkeit", "Einmal im Jahr ein großes Geschenk"],
     it: ["Preferiresti ricevere…", "Un piccolo regalo ogni settimana", "Un grande regalo all’anno"],
     pl: ["Co wolisz dostawać…", "Mały prezent co tydzień", "Jeden duży prezent w roku"],
+    nl: ["Zou je liever… krijgen", "Elke week een klein cadeautje", "Eén groot cadeau per jaar"],
+    sv: ["Vad vill du helst få…", "En liten present varje vecka", "En stor present om året"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather…", "Hold hands wherever you go", "Kiss goodbye every time"],
@@ -294,6 +350,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Überall Händchen halten", "Immer ein Abschiedskuss"],
     it: ["Preferiresti…", "Tenervi per mano ovunque andiate", "Darvi un bacio ogni volta che vi salutate"],
     pl: ["Co wolisz…", "Trzymać się za ręce wszędzie, gdzie idziecie", "Całować się na pożegnanie za każdym razem"],
+    nl: ["Zou je liever…", "Overal hand in hand lopen", "Elke keer een afscheidskus geven"],
+    sv: ["Vad vill du helst…", "Hålla handen vart ni än går", "Pussas hejdå varje gång"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather find…", "A note tucked in your coat", "A surprise text at lunchtime"],
@@ -304,6 +362,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Ein Zettel in deiner Jacke", "Mittags eine süße Nachricht"],
     it: ["Preferiresti trovare…", "Un biglietto infilato nel cappotto", "Un messaggio a sorpresa all’ora di pranzo"],
     pl: ["Co wolisz znaleźć…", "Karteczkę w kieszeni płaszcza", "Niespodziewanego SMS-a w porze lunchu"],
+    nl: ["Zou je liever… vinden", "Een briefje in je jaszak", "Een verrassingsberichtje tijdens de lunch"],
+    sv: ["Vad vill du helst hitta…", "En lapp i jackfickan", "Ett överraskande sms på lunchen"],
   } },
   { p: "wy_love", t: {
     en: ["For an anniversary, would you rather…", "Take a big trip", "Have a quiet night in"],
@@ -314,6 +374,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir zum Jahrestag lieber?", "Eine große Reise", "Ein ruhiger Abend zu Hause"],
     it: ["Per un anniversario, preferiresti…", "Fare un bel viaggio", "Passare una serata tranquilla a casa"],
     pl: ["Na rocznicę wolisz…", "Wielką podróż", "Spokojny wieczór w domu"],
+    nl: ["Zou je voor een jubileum liever…", "Een grote reis maken", "Een rustige avond thuis hebben"],
+    sv: ["På årsdagen, vad vill du helst…", "Göra en stor resa", "Ha en lugn kväll hemma"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather be…", "Serenaded", "Surprised with flowers"],
@@ -324,6 +386,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Ein Ständchen bekommen", "Mit Blumen überrascht werden"],
     it: ["Preferiresti ricevere…", "Una serenata", "Dei fiori a sorpresa"],
     pl: ["Co wolisz…", "Dostać serenadę", "Dostać niespodziankę w postaci kwiatów"],
+    nl: ["Zou je liever…", "Een serenade krijgen", "Verrast worden met bloemen"],
+    sv: ["Vad vill du helst…", "Få en serenad", "Bli överraskad med blommor"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather…", "Dance in the rain", "Watch it from under a blanket"],
@@ -334,6 +398,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Im Regen tanzen", "Unter der Decke dem Regen lauschen"],
     it: ["Preferiresti…", "Ballare sotto la pioggia", "Guardarla sotto una coperta"],
     pl: ["Co wolisz…", "Tańczyć w deszczu", "Oglądać go spod koca"],
+    nl: ["Zou je liever…", "Dansen in de regen", "Het onder een deken bekijken"],
+    sv: ["Vad vill du helst…", "Dansa i regnet", "Titta på det under en filt"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather get…", "\"I love you\" every day", "Love shown in little acts"],
@@ -344,6 +410,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Jeden Tag „Ich liebe dich“ hören", "Es in kleinen Gesten spüren"],
     it: ["Preferiresti ricevere…", "Un «ti amo» ogni giorno", "Amore dimostrato con piccoli gesti"],
     pl: ["Co wolisz dostawać…", "„Kocham cię” każdego dnia", "Miłość okazywaną w drobnych gestach"],
+    nl: ["Zou je liever… krijgen", "Elke dag een “Ik hou van je”", "Liefde die blijkt uit kleine gebaren"],
+    sv: ["Vad vill du helst få…", "”Jag älskar dig” varje dag", "Kärlek som visas i små gester"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather get a compliment…", "In private", "In front of friends"],
@@ -354,6 +422,8 @@ export const ITEMS: Item[] = [
     de: ["Wo hörst du ein Kompliment lieber?", "Unter vier Augen", "Vor Freunden"],
     it: ["Preferiresti ricevere un complimento…", "In privato", "Davanti agli amici"],
     pl: ["Komplement wolisz usłyszeć…", "Na osobności", "Przy znajomych"],
+    nl: ["Zou je een compliment liever krijgen…", "Onder vier ogen", "Als vrienden erbij zijn"],
+    sv: ["Var vill du helst få en komplimang…", "Privat", "Inför vänner"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather spend a date…", "In a cosy café", "On a movie marathon at home"],
@@ -364,6 +434,8 @@ export const ITEMS: Item[] = [
     de: ["Wo wäre dir ein Date lieber?", "In einem gemütlichen Café", "Beim Filmmarathon zu Hause"],
     it: ["Preferiresti passare un appuntamento…", "In un caffè accogliente", "A fare una maratona di film a casa"],
     pl: ["Randkę wolisz spędzić…", "W przytulnej kawiarni", "Na domowym maratonie filmowym"],
+    nl: ["Zou je een date liever doorbrengen…", "In een gezellig café", "Met een filmmarathon thuis"],
+    sv: ["Hur vill du helst ha en dejt…", "På ett mysigt café", "Med filmmaraton hemma"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather…", "Write your partner a song", "Cook their favourite meal"],
@@ -374,6 +446,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Ein Lied füreinander schreiben", "Das Lieblingsessen kochen"],
     it: ["Preferiresti…", "Scrivere una canzone per il tuo partner", "Cucinare il suo piatto preferito"],
     pl: ["Co wolisz…", "Napisać piosenkę dla drugiej osoby", "Ugotować jej ulubione danie"],
+    nl: ["Zou je liever…", "Een liedje voor je partner schrijven", "Het lievelingseten van je partner koken"],
+    sv: ["Vad vill du helst…", "Skriva en låt till din partner", "Laga din partners favoritmat"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather be given…", "A framed photo of us", "A video of our best moments"],
@@ -384,6 +458,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Ein gerahmtes Foto von uns", "Ein Video unserer Highlights"],
     it: ["Preferiresti ricevere…", "Una foto di noi incorniciata", "Un video dei nostri momenti più belli"],
     pl: ["Co wolisz dostać…", "Oprawione zdjęcie nas dwojga", "Film z naszymi najlepszymi chwilami"],
+    nl: ["Zou je liever… krijgen", "Een ingelijste foto van ons", "Een video van onze mooiste momenten"],
+    sv: ["Vad vill du helst få…", "Ett inramat foto på oss", "En video med våra finaste stunder"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather…", "Relive your first date", "Plan a brand-new dream date"],
@@ -394,6 +470,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Euer erstes Date noch mal erleben", "Ein neues Traumdate planen"],
     it: ["Preferiresti…", "Rivivere il vostro primo appuntamento", "Organizzare un nuovo appuntamento da sogno"],
     pl: ["Co wolisz…", "Przeżyć jeszcze raz pierwszą randkę", "Zaplanować zupełnie nową wymarzoną randkę"],
+    nl: ["Zou je liever…", "Jullie eerste date opnieuw beleven", "Een gloednieuwe droomdate plannen"],
+    sv: ["Vad vill du helst…", "Återuppleva er första dejt", "Planera en helt ny drömdejt"],
   } },
   { p: "wy_love", t: {
     en: ["Would you rather plan…", "A surprise for your partner", "A surprise with your partner"],
@@ -404,6 +482,8 @@ export const ITEMS: Item[] = [
     de: ["Was planst du lieber?", "Eine Überraschung für den anderen", "Eine Überraschung zusammen"],
     it: ["Preferiresti organizzare…", "Una sorpresa per il tuo partner", "Una sorpresa insieme al tuo partner"],
     pl: ["Co wolisz zaplanować…", "Niespodziankę dla drugiej osoby", "Niespodziankę razem z drugą osobą"],
+    nl: ["Zou je liever… plannen", "Een verrassing voor je partner", "Een verrassing samen met je partner"],
+    sv: ["Vad vill du helst planera…", "En överraskning åt din partner", "En överraskning tillsammans med din partner"],
   } },
 
   // ---- wy_life: home, money-light, travel, work-life ----
@@ -416,6 +496,8 @@ export const ITEMS: Item[] = [
     de: ["Wo würdest du lieber wohnen?", "Am Meer", "In den Bergen"],
     it: ["Preferiresti vivere…", "Al mare", "In montagna"],
     pl: ["Gdzie wolisz mieszkać…", "Nad morzem", "W górach"],
+    nl: ["Zou je liever… wonen", "Aan zee", "In de bergen"],
+    sv: ["Var vill du helst bo…", "Vid havet", "I bergen"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather live in…", "A busy big city", "A quiet small town"],
@@ -426,6 +508,8 @@ export const ITEMS: Item[] = [
     de: ["Wo würdest du lieber leben?", "In einer belebten Großstadt", "In einer ruhigen Kleinstadt"],
     it: ["Preferiresti vivere in…", "Una grande città movimentata", "Un piccolo paese tranquillo"],
     pl: ["Gdzie wolisz mieszkać…", "W tętniącym życiem wielkim mieście", "W spokojnym małym miasteczku"],
+    nl: ["Zou je liever wonen in…", "Een drukke grote stad", "Een rustig stadje"],
+    sv: ["Var vill du helst bo…", "I en livlig storstad", "I en lugn småstad"],
   } },
   { p: "wy_life", t: {
     en: ["On a free Saturday, would you rather have…", "A slow, lazy day", "A day full of plans"],
@@ -436,6 +520,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir an einem freien Samstag lieber?", "Ein langsamer, fauler Tag", "Ein Tag voller Pläne"],
     it: ["In un sabato libero, preferiresti avere…", "Una giornata lenta e pigra", "Una giornata piena di programmi"],
     pl: ["W wolną sobotę wolisz mieć…", "Powolny, leniwy dzień", "Dzień pełen planów"],
+    nl: ["Op een vrije zaterdag, zou je liever… hebben", "Een rustige, luie dag", "Een dag vol plannen"],
+    sv: ["En ledig lördag, vad vill du helst ha…", "En långsam, lat dag", "En dag full av planer"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather have…", "A big garden", "A rooftop terrace"],
@@ -446,6 +532,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Ein großer Garten", "Eine Dachterrasse"],
     it: ["Preferiresti avere…", "Un grande giardino", "Una terrazza sul tetto"],
     pl: ["Co wolisz mieć…", "Duży ogród", "Taras na dachu"],
+    nl: ["Zou je liever… hebben", "Een grote tuin", "Een dakterras"],
+    sv: ["Vad vill du helst ha…", "En stor trädgård", "En takterrass"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather have a home…", "That's always spotless", "With an always-full fridge"],
@@ -456,6 +544,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Eine immer blitzsaubere Wohnung", "Ein immer voller Kühlschrank"],
     it: ["Preferiresti una casa…", "Sempre perfettamente in ordine", "Con il frigo sempre pieno"],
     pl: ["Jaki dom wolisz mieć…", "Zawsze idealnie czysty", "Z zawsze pełną lodówką"],
+    nl: ["Zou je liever een huis hebben…", "Dat altijd brandschoon is", "Met een altijd volle koelkast"],
+    sv: ["Hur vill du helst ha ditt hem…", "Alltid skinande rent", "Med ett alltid fullt kylskåp"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather be…", "An early bird with long mornings", "A night owl with long evenings"],
@@ -466,6 +556,8 @@ export const ITEMS: Item[] = [
     de: ["Was wärst du lieber?", "Morgenmensch mit langen Morgen", "Nachteule mit langen Abenden"],
     it: ["Preferiresti essere…", "Mattiniero, con mattine lunghe", "Nottambulo, con serate lunghe"],
     pl: ["Kim wolisz być…", "Rannym ptaszkiem z długimi porankami", "Nocnym markiem z długimi wieczorami"],
+    nl: ["Zou je liever… zijn", "Een ochtendmens met lange ochtenden", "Een avondmens met lange avonden"],
+    sv: ["Vad vill du helst vara…", "Morgonmänniska med långa morgnar", "Kvällsmänniska med långa kvällar"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather do chores…", "Together, with music on", "Split up and finish fast"],
@@ -476,6 +568,8 @@ export const ITEMS: Item[] = [
     de: ["Wie erledigt ihr den Haushalt lieber?", "Zusammen mit Musik", "Aufteilen und schnell fertig sein"],
     it: ["Preferiresti fare le faccende…", "Insieme, con la musica accesa", "Dividendovi i compiti per finire presto"],
     pl: ["Obowiązki domowe wolisz robić…", "Razem, przy muzyce", "Osobno, żeby szybko skończyć"],
+    nl: ["Zou je liever klusjes doen…", "Samen, met muziek aan", "Apart, zodat je snel klaar bent"],
+    sv: ["Hur vill du helst städa…", "Tillsammans med musik på", "Var för sig och bli klara snabbt"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather live somewhere with…", "Warm weather all year", "Four real seasons"],
@@ -486,6 +580,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Das ganze Jahr warmes Wetter", "Vier richtige Jahreszeiten"],
     it: ["Preferiresti vivere in un posto con…", "Clima caldo tutto l’anno", "Quattro vere stagioni"],
     pl: ["Gdzie wolisz mieszkać…", "Tam, gdzie jest ciepło przez cały rok", "Tam, gdzie są cztery prawdziwe pory roku"],
+    nl: ["Zou je liever wonen op een plek met…", "Het hele jaar warm weer", "Vier echte seizoenen"],
+    sv: ["Var vill du helst bo…", "Där det är varmt hela året", "Med fyra riktiga årstider"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather have…", "A home library", "A home cinema"],
@@ -496,6 +592,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Eine Bibliothek zu Hause", "Ein Heimkino"],
     it: ["Preferiresti avere…", "Una biblioteca in casa", "Un cinema in casa"],
     pl: ["Co wolisz mieć w domu…", "Domową bibliotekę", "Domowe kino"],
+    nl: ["Zou je liever… hebben", "Een eigen bibliotheek thuis", "Een eigen thuisbioscoop"],
+    sv: ["Vad vill du helst ha…", "Ett eget bibliotek", "En egen hemmabio"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather get a…", "Dog by your side", "Cat on your lap"],
@@ -506,6 +604,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Ein Hund an deiner Seite", "Eine Katze auf dem Schoß"],
     it: ["Preferiresti avere…", "Un cane al tuo fianco", "Un gatto in grembo"],
     pl: ["Kogo wolisz mieć…", "Psa u boku", "Kota na kolanach"],
+    nl: ["Zou je liever… hebben", "Een hond aan je zij", "Een kat op schoot"],
+    sv: ["Vad vill du helst ha…", "En hund vid din sida", "En katt i knät"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather…", "Save up for a dream trip", "Enjoy small joys right now"],
@@ -516,6 +616,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Auf eine Traumreise sparen", "Kleine Freuden gleich genießen"],
     it: ["Preferiresti…", "Risparmiare per il viaggio dei sogni", "Goderti le piccole gioie adesso"],
     pl: ["Wolisz…", "Odkładać na wymarzoną podróż", "Cieszyć się drobiazgami już teraz"],
+    nl: ["Zou je liever…", "Sparen voor een droomreis", "Nu genieten van kleine dingen"],
+    sv: ["Skulle du hellre…", "Spara till en drömresa", "Njuta av små glädjeämnen just nu"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather have…", "A big, noisy family table", "A cosy table for two"],
@@ -526,6 +628,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Eine große, laute Familientafel", "Ein gemütlicher Tisch für zwei"],
     it: ["Preferiresti avere…", "Una grande tavolata rumorosa in famiglia", "Un tavolino accogliente per due"],
     pl: ["Wolisz mieć…", "Wielki, gwarny rodzinny stół", "Przytulny stolik dla dwojga"],
+    nl: ["Zou je liever hebben…", "Een grote, rumoerige familietafel", "Een gezellig tafeltje voor twee"],
+    sv: ["Skulle du hellre ha…", "Ett stort, högljutt middagsbord med familjen", "Ett mysigt bord för två"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather work…", "From home forever", "From a new city each month"],
@@ -536,6 +640,8 @@ export const ITEMS: Item[] = [
     de: ["Wo würdest du lieber arbeiten?", "Für immer von zu Hause", "Jeden Monat aus einer neuen Stadt"],
     it: ["Preferiresti lavorare…", "Da casa per sempre", "Da una città nuova ogni mese"],
     pl: ["Wolisz pracować…", "Z domu już na zawsze", "Co miesiąc z nowego miasta"],
+    nl: ["Zou je liever werken…", "Voor altijd vanuit huis", "Elke maand vanuit een nieuwe stad"],
+    sv: ["Skulle du hellre jobba…", "Hemifrån för alltid", "Från en ny stad varje månad"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather have…", "A cabin in the woods", "A hotel in the city"],
@@ -546,6 +652,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir im Urlaub lieber?", "Eine Hütte im Wald", "Ein Hotel in der Stadt"],
     it: ["Preferiresti avere…", "Una baita nel bosco", "Un hotel in città"],
     pl: ["Wolisz nocować…", "W domku w lesie", "W hotelu w mieście"],
+    nl: ["Zou je liever hebben…", "Een huisje in het bos", "Een hotel in de stad"],
+    sv: ["Skulle du hellre ha…", "En stuga i skogen", "Ett hotell i stan"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather take…", "One month away a year", "A long weekend each month"],
@@ -556,6 +664,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Ein Monat Urlaub am Stück", "Jeden Monat ein langes Wochenende"],
     it: ["Preferiresti fare…", "Un mese di vacanza all’anno", "Un lungo weekend ogni mese"],
     pl: ["Wolisz mieć…", "Miesiąc urlopu raz w roku", "Długi weekend co miesiąc"],
+    nl: ["Zou je liever kiezen voor…", "Eén maand per jaar weg", "Elke maand een lang weekend"],
+    sv: ["Skulle du hellre ta…", "En månad ledigt om året", "En långhelg varje månad"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather…", "Plan every detail of a trip", "Wing it completely"],
@@ -566,6 +676,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Jedes Reisedetail planen", "Komplett spontan losziehen"],
     it: ["Preferiresti…", "Pianificare ogni dettaglio del viaggio", "Improvvisare tutto"],
     pl: ["Wolisz…", "Zaplanować każdy szczegół podróży", "Jechać zupełnie spontanicznie"],
+    nl: ["Zou je liever…", "Elk detail van een reis plannen", "Het helemaal op je beloop laten"],
+    sv: ["Skulle du hellre…", "Planera varje detalj på en resa", "Improvisera helt"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather take…", "A scenic train ride", "A classic road trip"],
@@ -576,6 +688,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Eine Zugfahrt mit Aussicht", "Ein klassischer Roadtrip"],
     it: ["Preferiresti fare…", "Un viaggio in treno panoramico", "Un classico viaggio on the road"],
     pl: ["Wolisz wybrać…", "Widokowy przejazd pociągiem", "Klasyczny roadtrip"],
+    nl: ["Zou je liever…", "Een mooie treinreis maken", "Een klassieke roadtrip maken"],
+    sv: ["Skulle du hellre åka…", "Tåg på en naturskön sträcka", "På en klassisk roadtrip"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather have…", "A four-day week, a bit less pay", "A five-day week, a bit more pay"],
@@ -586,6 +700,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "4-Tage-Woche, weniger Geld", "5-Tage-Woche, mehr Geld"],
     it: ["Preferiresti avere…", "Una settimana di quattro giorni, con un po’ meno di stipendio", "Una settimana di cinque giorni, con un po’ più di stipendio"],
     pl: ["Wolisz mieć…", "Czterodniowy tydzień pracy i trochę mniej płacy", "Pięciodniowy tydzień pracy i trochę więcej płacy"],
+    nl: ["Zou je liever hebben…", "Een werkweek van vier dagen, iets minder loon", "Een werkweek van vijf dagen, iets meer loon"],
+    sv: ["Skulle du hellre ha…", "Fyradagarsvecka, lite mindre lön", "Femdagarsvecka, lite mer lön"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather…", "Host friends at your place", "Have the home all to yourselves"],
@@ -596,6 +712,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Freunde zu Hause einladen", "Das Zuhause ganz für euch haben"],
     it: ["Preferiresti…", "Ospitare gli amici a casa tua", "Avere la casa tutta per voi"],
     pl: ["Wolisz…", "Gościć znajomych u siebie", "Mieć cały dom tylko dla siebie"],
+    nl: ["Zou je liever…", "Vrienden bij jullie thuis ontvangen", "Het huis helemaal voor jullie tweeën hebben"],
+    sv: ["Skulle du hellre…", "Ha vänner hemma hos er", "Ha hemmet helt för er själva"],
   } },
   { p: "wy_life", t: {
     en: ["Would you rather have…", "A cosy tiny home", "A big house in the countryside"],
@@ -606,6 +724,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Ein gemütliches Tiny House", "Ein großes Haus auf dem Land"],
     it: ["Preferiresti avere…", "Una tiny house accogliente", "Una grande casa in campagna"],
     pl: ["Wolisz mieć…", "Przytulny maleńki domek", "Duży dom na wsi"],
+    nl: ["Zou je liever hebben…", "Een gezellig tiny house", "Een groot huis op het platteland"],
+    sv: ["Skulle du hellre ha…", "Ett mysigt litet minihus", "Ett stort hus på landet"],
   } },
 
   // ---- wy_wild: bold adventurous dilemmas, still sweet ----
@@ -618,6 +738,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Mit Delfinen schwimmen", "Nordlichtern hinterherjagen"],
     it: ["Preferiresti…", "Nuotare con i delfini", "Inseguire l’aurora boreale"],
     pl: ["Wolisz…", "Pływać z delfinami", "Gonić zorzę polarną"],
+    nl: ["Zou je liever…", "Zwemmen met dolfijnen", "Op jacht naar het noorderlicht"],
+    sv: ["Skulle du hellre…", "Simma med delfiner", "Jaga norrsken"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather…", "Take a dance class together", "Take a pottery class together"],
@@ -628,6 +750,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Zusammen einen Tanzkurs machen", "Zusammen einen Töpferkurs machen"],
     it: ["Preferiresti…", "Fare un corso di ballo insieme", "Fare un corso di ceramica insieme"],
     pl: ["Wolisz…", "Pójść razem na lekcje tańca", "Pójść razem na zajęcia z ceramiki"],
+    nl: ["Zou je liever…", "Samen een dansles volgen", "Samen een pottenbakles volgen"],
+    sv: ["Skulle du hellre…", "Gå på danskurs tillsammans", "Gå på keramikkurs tillsammans"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather float…", "Over a valley in a hot air balloon", "Across the sea on a sailboat"],
@@ -638,6 +762,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Im Heißluftballon über ein Tal", "Mit dem Segelboot über das Meer"],
     it: ["Preferiresti volare…", "Sopra una valle in mongolfiera", "Sul mare in barca a vela"],
     pl: ["Wolisz dryfować…", "Balonem nad doliną", "Żaglówką po morzu"],
+    nl: ["Zou je liever zweven…", "In een luchtballon boven een dal", "Op een zeilboot over de zee"],
+    sv: ["Skulle du hellre glida fram…", "Över en dal i luftballong", "Över havet i en segelbåt"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather go on…", "A trip with no phones", "A trip with no plan"],
@@ -648,6 +774,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Eine Reise ohne Handys", "Eine Reise ohne Plan"],
     it: ["Preferiresti fare…", "Un viaggio senza telefoni", "Un viaggio senza programma"],
     pl: ["Wolisz wyjechać…", "Bez telefonów", "Bez planu"],
+    nl: ["Zou je liever op reis gaan…", "Zonder telefoons", "Zonder plan"],
+    sv: ["Skulle du hellre åka på…", "En resa utan mobiler", "En resa utan plan"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather camp…", "Under the stars in a tent", "In a treehouse"],
@@ -658,6 +786,8 @@ export const ITEMS: Item[] = [
     de: ["Wo würdest du lieber übernachten?", "Unter Sternen im Zelt", "In einem Baumhaus"],
     it: ["Preferiresti campeggiare…", "Sotto le stelle in tenda", "In una casa sull’albero"],
     pl: ["Wolisz spać…", "Pod gwiazdami w namiocie", "W domku na drzewie"],
+    nl: ["Zou je liever kamperen…", "Onder de sterren in een tent", "In een boomhut"],
+    sv: ["Skulle du hellre campa…", "Under stjärnorna i tält", "I en trädkoja"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather learn to…", "Surf together", "Ski together"],
@@ -668,6 +798,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Gemeinsam surfen lernen", "Gemeinsam Skifahren lernen"],
     it: ["Preferiresti imparare…", "A fare surf insieme", "A sciare insieme"],
     pl: ["Wolisz nauczyć się razem…", "Surfować", "Jeździć na nartach"],
+    nl: ["Zou je liever leren…", "Samen surfen", "Samen skiën"],
+    sv: ["Skulle du hellre lära er…", "Surfa tillsammans", "Åka skidor tillsammans"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather spend a day in…", "The year 1920", "The year 2120"],
@@ -678,6 +810,8 @@ export const ITEMS: Item[] = [
     de: ["Wann würdest du lieber einen Tag verbringen?", "Im Jahr 1920", "Im Jahr 2120"],
     it: ["Preferiresti passare un giorno…", "Nel 1920", "Nel 2120"],
     pl: ["Wolisz spędzić dzień w…", "Roku 1920", "Roku 2120"],
+    nl: ["Zou je liever een dag doorbrengen in…", "Het jaar 1920", "Het jaar 2120"],
+    sv: ["Skulle du hellre tillbringa en dag i…", "År 1920", "År 2120"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather hike…", "Up a volcano", "Through a lost ancient city"],
@@ -688,6 +822,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Einen Vulkan besteigen", "Eine verlorene Stadt erkunden"],
     it: ["Preferiresti fare un’escursione…", "Su un vulcano", "In una città antica perduta"],
     pl: ["Wolisz iść…", "Na szczyt wulkanu", "Przez zaginione starożytne miasto"],
+    nl: ["Zou je liever wandelen…", "Een vulkaan op", "Door een verloren oude stad"],
+    sv: ["Skulle du hellre vandra…", "Uppför en vulkan", "Genom en försvunnen forntida stad"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather…", "Zip-line over a jungle", "Float down a lazy river"],
@@ -698,6 +834,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Per Seilrutsche über den Dschungel", "Auf einem ruhigen Fluss treiben"],
     it: ["Preferiresti…", "Lanciarti con la zip line sopra la giungla", "Scendere lungo un fiume tranquillo"],
     pl: ["Wolisz…", "Przelecieć nad dżunglą na tyrolce", "Płynąć leniwą rzeką"],
+    nl: ["Zou je liever…", "Aan een zipline over de jungle suizen", "Door een rustige rivier drijven"],
+    sv: ["Skulle du hellre…", "Åka zipline över en djungel", "Driva nedför en lugn flod"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather say…", "Yes to every invite for a month", "No to everything for a month"],
@@ -708,6 +846,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Einen Monat zu allem Ja sagen", "Einen Monat zu allem Nein sagen"],
     it: ["Preferiresti dire…", "Sì a ogni invito per un mese", "No a tutto per un mese"],
     pl: ["Wolisz mówić…", "Tak na każde zaproszenie przez miesiąc", "Nie na wszystko przez miesiąc"],
+    nl: ["Zou je liever een maand lang…", "Ja zeggen op elke uitnodiging", "Nee zeggen tegen alles"],
+    sv: ["Skulle du hellre säga…", "Ja till alla inbjudningar i en månad", "Nej till allt i en månad"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather live on…", "A sailboat", "A camper van"],
@@ -718,6 +858,8 @@ export const ITEMS: Item[] = [
     de: ["Wo würdest du lieber wohnen?", "Auf einem Segelboot", "In einem Campervan"],
     it: ["Preferiresti vivere…", "In barca a vela", "In un camper"],
     pl: ["Wolisz mieszkać…", "Na żaglówce", "W kamperze"],
+    nl: ["Zou je liever wonen op…", "Een zeilboot", "Een camper"],
+    sv: ["Skulle du hellre bo på…", "En segelbåt", "En husbil"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather…", "Try a new hobby every month", "Master one hobby for years"],
@@ -728,6 +870,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Jeden Monat ein neues Hobby", "Ein Hobby über Jahre meistern"],
     it: ["Preferiresti…", "Provare un nuovo hobby ogni mese", "Diventare bravissimo in un solo hobby per anni"],
     pl: ["Wolisz…", "Co miesiąc próbować nowego hobby", "Przez lata doskonalić jedno hobby"],
+    nl: ["Zou je liever…", "Elke maand een nieuwe hobby proberen", "Jarenlang één hobby onder de knie krijgen"],
+    sv: ["Skulle du hellre…", "Testa en ny hobby varje månad", "Bemästra en hobby under flera år"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather see…", "Wildlife on safari", "Penguins and glaciers"],
@@ -738,6 +882,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Wildtiere auf Safari", "Pinguine und Gletscher"],
     it: ["Preferiresti vedere…", "Animali selvatici in safari", "Pinguini e ghiacciai"],
     pl: ["Wolisz zobaczyć…", "Dzikie zwierzęta na safari", "Pingwiny i lodowce"],
+    nl: ["Zou je liever zien…", "Wilde dieren op safari", "Pinguïns en gletsjers"],
+    sv: ["Skulle du hellre se…", "Vilda djur på safari", "Pingviner och glaciärer"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather land in…", "A surprise city", "A surprise beach"],
@@ -748,6 +894,8 @@ export const ITEMS: Item[] = [
     de: ["Wo würdest du lieber landen?", "In einer Überraschungsstadt", "An einem Überraschungsstrand"],
     it: ["Preferiresti atterrare in…", "Una città a sorpresa", "Una spiaggia a sorpresa"],
     pl: ["Wolisz wylądować…", "W nieznanym mieście", "Na nieznanej plaży"],
+    nl: ["Zou je liever aankomen in…", "Een verrassingsstad", "Een verrassingsstrand"],
+    sv: ["Skulle du hellre landa i…", "En överraskningsstad", "En överraskningsstrand"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather…", "Run a tiny shop together", "Wander the world together"],
@@ -758,6 +906,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Zusammen einen Laden führen", "Zusammen durch die Welt ziehen"],
     it: ["Preferiresti…", "Gestire insieme un negozietto", "Girare il mondo insieme"],
     pl: ["Wolisz…", "Razem prowadzić maleńki sklep", "Razem wędrować po świecie"],
+    nl: ["Zou je liever…", "Samen een winkeltje runnen", "Samen de wereld rondtrekken"],
+    sv: ["Skulle du hellre…", "Driva en liten butik tillsammans", "Resa runt i världen tillsammans"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather be on…", "A cooking show together", "A travel show together"],
@@ -768,6 +918,8 @@ export const ITEMS: Item[] = [
     de: ["In welcher Show wärt ihr lieber zu zweit?", "In einer Kochshow", "In einer Reiseshow"],
     it: ["Preferiresti partecipare a…", "Un programma di cucina insieme", "Un programma di viaggi insieme"],
     pl: ["Wolisz wystąpić…", "Razem w programie kulinarnym", "Razem w programie podróżniczym"],
+    nl: ["Zou je liever te zien zijn in…", "Een kookprogramma, samen", "Een reisprogramma, samen"],
+    sv: ["Skulle du hellre vara med i…", "Ett matlagningsprogram tillsammans", "Ett resprogram tillsammans"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather…", "Live abroad for a year", "Do a year-long road trip"],
@@ -778,6 +930,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Ein Jahr im Ausland leben", "Ein Jahr lang Roadtrip machen"],
     it: ["Preferiresti…", "Vivere all’estero per un anno", "Fare un viaggio on the road di un anno"],
     pl: ["Wolisz…", "Rok mieszkać za granicą", "Spędzić rok w trasie"],
+    nl: ["Zou je liever…", "Een jaar in het buitenland wonen", "Een jaar lang op roadtrip gaan"],
+    sv: ["Skulle du hellre…", "Bo utomlands i ett år", "Göra en roadtrip i ett år"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather skydive…", "Together, for the thrill", "Never, but try everything else"],
@@ -788,6 +942,8 @@ export const ITEMS: Item[] = [
     de: ["Fallschirmspringen: Was wäre dir lieber?", "Zusammen springen", "Nie, aber sonst alles"],
     it: ["Preferiresti lanciarti con il paracadute…", "Insieme, per il brivido", "Mai, ma provare tutto il resto"],
     pl: ["Wolisz skoczyć ze spadochronem…", "Razem, dla emocji", "Nigdy, za to spróbować wszystkiego innego"],
+    nl: ["Zou je liever parachutespringen…", "Samen, voor de kick", "Nooit, maar al het andere proberen"],
+    sv: ["Skulle du hellre hoppa fallskärm…", "Tillsammans, för kickens skull", "Aldrig, men prova allt annat"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather head off on…", "A road trip starting tonight", "A flight to anywhere tomorrow"],
@@ -798,6 +954,8 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Heute Nacht auf Roadtrip", "Morgen früh ins Blaue fliegen"],
     it: ["Preferiresti partire per…", "Un viaggio on the road da stasera", "Un volo per chissà dove domani"],
     pl: ["Wolisz ruszyć…", "W trasę już dziś wieczorem", "Samolotem gdziekolwiek jutro"],
+    nl: ["Zou je liever vertrekken met…", "Een roadtrip die vanavond begint", "Een vlucht van morgen naar waar dan ook"],
+    sv: ["Skulle du hellre ge er av på…", "En roadtrip som startar i kväll", "Ett flyg till vart som helst i morgon"],
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather…", "Learn a new language together", "Learn a new instrument together"],
@@ -808,5 +966,7 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber?", "Zusammen eine Sprache lernen", "Zusammen ein Instrument lernen"],
     it: ["Preferiresti…", "Imparare insieme una nuova lingua", "Imparare insieme un nuovo strumento"],
     pl: ["Wolisz…", "Razem nauczyć się nowego języka", "Razem nauczyć się grać na nowym instrumencie"],
+    nl: ["Zou je liever…", "Samen een nieuwe taal leren", "Samen een nieuw instrument leren"],
+    sv: ["Skulle du hellre…", "Lära er ett nytt språk tillsammans", "Lära er ett nytt instrument tillsammans"],
   } },
 ];

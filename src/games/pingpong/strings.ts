@@ -642,4 +642,158 @@ export const pingStrings: Record<Locale, PingStrings> = {
         "Piłka leci do mnie. Wróć na środek i przygotuj się na moje uderzenie.",
     },
   },
+  nl: {
+    help: "Sleep ergens op het scherm om je batje te bewegen. Raak de bal met de rand van je batje voor een hoek, en veeg tijdens de slag voor een boogbal. Wie als eerste 11 punten heeft wint, met minstens 2 punten verschil.",
+    helpDesk:
+      "Beweeg de muis (of gebruik W/S, ↑/↓) om je batje te verschuiven. Met de rand van het batje gaat de bal schuin weg; beweeg je tijdens de slag, dan maakt hij een boog. Wie als eerste 11 punten heeft wint, met minstens 2 punten verschil.",
+    help2p:
+      "Speler 1 sleept in de onderste helft, speler 2 in de bovenste helft. Wie als eerste 11 punten heeft wint, met minstens 2 punten verschil.",
+    help2pDesk:
+      "Speler 1 (links): W en S. Speler 2 (rechts): ↑ en ↓. Wie als eerste 11 punten heeft wint, met minstens 2 punten verschil.",
+    helpOnline:
+      "Sleep om je batje te bewegen. De service gaat vanzelf. Wie als eerste 11 punten heeft wint, met minstens 2 punten verschil.",
+    start: "Tik om te starten",
+    startDesk: "Klik of druk op spatie om te starten",
+    start2p: "Tik om te starten: P1 onder, P2 boven",
+    start2pDesk: "Druk op spatie: P1 W/S · P2 ↑/↓",
+    paused: "Gepauzeerd: tik om verder te gaan",
+    pause: "Pauze",
+    resume: "Verder",
+    you: "Jij",
+    hop: "Hops",
+    p1: "P1",
+    p2: "P2",
+    serveYou: "Jouw service: tik om te serveren",
+    serveYouDesk: "Jouw service: klik of spatie",
+    serveHop: "Hops serveert",
+    serveP: (n) => `Speler ${n} serveert`,
+    serveThem: (name) => `${name} serveert`,
+    deuce: "Deuce!",
+    gamePoint: "Matchpoint",
+    rally: (n) => `Rally ${n}`,
+    longest: "Langste rally",
+    score: "Score",
+    quips: {
+      start: [
+        "Klaar? Ik heb de hele week geoefend!",
+        "Laten we rallyën!",
+        "Beste batje van het hele gebouw, dat ben ik.",
+      ],
+      yourPoint: [
+        "Hé! Mooie slag!",
+        "Die zag ik niet eens!",
+        "Ooh, die rand was gemeen.",
+      ],
+      hopPoint: [
+        "Hehe, mijn punt!",
+        "Te snel voor je?",
+        "Uit! Wie haalt die even op?",
+      ],
+      longRally: [
+        "Wat een rally!",
+        "Hou vol!",
+        "Mijn armen worden moe!",
+      ],
+      fast: ["Wow, hij vliegt nu!", "Steeds sneller!"],
+      spin: ["Ooh, wat een boog!", "Kijk hem eens draaien!"],
+      deuce: "Deuce! Wie nu twee punten op rij pakt, wint.",
+      yourGamePoint: "Matchpoint voor jou… pas op!",
+      hopGamePoint: "Matchpoint voor mij! Hehe.",
+      p1Point: "Punt voor speler 1!",
+      p2Point: "Punt voor speler 2!",
+    },
+    teach: {
+      hello:
+        "Ik laat je zien waar de bal terechtkomt en waar je je batje moet zetten. Let op de gloeiende plek!",
+      practice:
+        "Leer het me stond aan, dus dit spel was oefening: het telt niet mee voor overwinningen.",
+      serve:
+        "Jouw service! Tik om te serveren. Beweeg je batje tijdens het serveren voor een beetje effect.",
+      wall: "Hij kaatst eerst tegen de zijkant. Wacht op de gloeiende plek, niet waar de bal nu naartoe gaat.",
+      curve:
+        "De bal draait, dus hij maakt een boog. Ga naar de gloeiende plek, niet naar de rechte lijn.",
+      edge: "Ga naar het spookbatje: de bal raakt de rand van je batje en vliegt van mij weg.",
+      middle:
+        "Ga onder de bal staan en sla hem terug met het midden van je batje.",
+      ready:
+        "De bal is op weg naar mij. Schuif terug naar het midden, dan ben je klaar voor mijn slag.",
+    },
+  },
+  sv: {
+    help: "Dra var som helst för att flytta racketen. Träffa bollen med racketens kant för att få vinkel, och svep när du slår för att skruva bollen. Först till 11, med minst två poängs marginal.",
+    helpDesk:
+      "Flytta musen (eller W/S, ↑/↓) för att styra racketen. Racketens kant skickar bollen i vinkel, och rör du dig när du slår skruvas den. Först till 11, med minst två poängs marginal.",
+    help2p:
+      "Spelare 1 drar i nedre halvan, spelare 2 i den övre. Först till 11, med minst två poängs marginal.",
+    help2pDesk:
+      "Spelare 1 (vänster): W och S. Spelare 2 (höger): ↑ och ↓. Först till 11, med minst två poängs marginal.",
+    helpOnline:
+      "Dra för att flytta racketen. Serven sker automatiskt. Först till 11, med minst två poängs marginal.",
+    start: "Tryck för att starta",
+    startDesk: "Klicka eller tryck på mellanslag för att starta",
+    start2p: "Tryck för att starta: S1 nere, S2 uppe",
+    start2pDesk: "Tryck på mellanslag: S1 W/S · S2 ↑/↓",
+    paused: "Pausad: tryck för att fortsätta",
+    pause: "Paus",
+    resume: "Spela",
+    you: "Du",
+    hop: "Hops",
+    p1: "S1",
+    p2: "S2",
+    serveYou: "Din serve: tryck för att serva",
+    serveYouDesk: "Din serve: klicka eller mellanslag",
+    serveHop: "Hops servar",
+    serveP: (n) => `Spelare ${n} servar`,
+    serveThem: (name) => `${name} servar`,
+    deuce: "Lika!",
+    gamePoint: "Setboll",
+    rally: (n) => `Bollväxling ${n}`,
+    longest: "Längsta bollväxlingen",
+    score: "Poäng",
+    quips: {
+      start: [
+        "Redo? Jag har tränat hela veckan!",
+        "Nu kör vi!",
+        "Bästa racketen i hela hallen, det är jag.",
+      ],
+      yourPoint: [
+        "Hallå! Snyggt slag!",
+        "Den såg jag inte ens!",
+        "Oj, den där kanten var lömsk.",
+      ],
+      hopPoint: [
+        "Hehe, min poäng!",
+        "För snabbt för dig?",
+        "Ut! Kan någon hämta bollen?",
+      ],
+      longRally: [
+        "Vilken bollväxling!",
+        "Fortsätt så!",
+        "Mina armar börjar bli trötta!",
+      ],
+      fast: ["Oj, nu flyger den!", "Snabbare och snabbare!"],
+      spin: ["Oj, vilken skruv!", "Titta hur den svänger!"],
+      deuce: "Lika! Nu vinner den som tar två poäng i rad.",
+      yourGamePoint: "Setboll för dig… försiktigt!",
+      hopGamePoint: "Setboll för mig! Hehe.",
+      p1Point: "Poäng till spelare 1!",
+      p2Point: "Poäng till spelare 2!",
+    },
+    teach: {
+      hello:
+        "Jag visar var bollen kommer att landa och var du ska ha racketen. Titta på den lysande fläcken!",
+      practice:
+        "Lär mig var på, så den här matchen var träning: den räknas inte som vinst.",
+      serve:
+        "Din serve! Tryck för att serva. Rör du racketen när du servar får bollen lite skruv.",
+      wall: "Den studsar först mot sidokanten. Vänta vid den lysande fläcken, inte dit bollen är på väg nu.",
+      curve:
+        "Bollen snurrar, så den svänger. Möt den vid den lysande fläcken, inte på dess raka linje.",
+      edge: "Ställ dig vid spökracketen: bollen träffar racketens kant och flyger iväg bort från mig.",
+      middle:
+        "Ställ dig under bollen och slå tillbaka den med mitten av racketen.",
+      ready:
+        "Bollen är på väg till mig. Glid tillbaka till mitten så att du är redo för mitt slag.",
+    },
+  },
 };

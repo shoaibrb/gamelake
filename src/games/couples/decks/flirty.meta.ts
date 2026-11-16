@@ -12,6 +12,8 @@ export const flirty: DeckMeta = {
     de: "Flirtfragen für Paare",
     it: "Domande maliziose per coppie",
     pl: "Flirtujące pytania dla par",
+    nl: "Flirterige vragen voor koppels",
+    sv: "Flörtiga frågor för par",
   },
   slug: {
     en: "flirty-questions-for-couples",
@@ -22,6 +24,8 @@ export const flirty: DeckMeta = {
     de: "flirty-fragen-fuer-paare",
     it: "domande-maliziose-per-coppie",
     pl: "flirtujace-pytania-dla-par",
+    nl: "flirterige-vragen",
+    sv: "flortiga-fragor",
   },
   blurb: {
     en: "Flirty questions to ask your partner: compliments, playful banter and sweet daydreams, one card at a time.",
@@ -32,6 +36,8 @@ export const flirty: DeckMeta = {
     de: "Flirtfragen für dich und deinen Schatz: Komplimente, freches Geplänkel und süße Tagträume, Karte für Karte.",
     it: "Domande maliziose per coppie: complimenti, battute giocose e sogni a occhi aperti, una carta alla volta.",
     pl: "Flirtujące pytania dla par: komplementy, żartobliwe przekomarzanie i słodkie marzenia, karta po karcie.",
+    nl: "Flirterige vragen voor je partner: complimenten, speels geplaag en lieve dagdromen, kaart voor kaart.",
+    sv: "Flörtiga frågor att ställa till din partner: komplimanger, lekfullt käbbel och söta dagdrömmar, ett kort i taget.",
   },
   quickstart: {
     en: ["Take turns reading each flirty card out loud.", "Both of you answer, and feel free to tease a little.", "Smile, blush, and pick the card you want to replay."],
@@ -42,6 +48,8 @@ export const flirty: DeckMeta = {
     de: ["Lest die Karten abwechselnd laut vor.", "Antwortet beide und neckt euch ruhig ein bisschen.", "Lächelt, werdet rot und redet über eure Lieblingskarte."],
     it: ["A turno, leggete ad alta voce ogni carta maliziosa.", "Rispondete tutti e due, e sentitevi liberi di punzecchiarvi un po’.", "Sorridete, arrossite e scegliete la carta da rigiocare."],
     pl: ["Czytajcie na zmianę flirtujące karty na głos.", "Odpowiadajcie oboje i śmiało się podroczcie.", "Uśmiechnijcie się, zarumieńcie się i wybierzcie kartę, do której chcecie wrócić."],
+    nl: ["Lees om de beurt elke flirtkaart hardop voor.", "Jullie antwoorden allebei, en een beetje plagen mag gerust.", "Lach, bloos en kies de kaart die je nog eens wilt doen."],
+    sv: ["Turas om att läsa upp varje flörtigt kort högt.", "Svara båda två, och retas gärna lite.", "Le, rodna och välj kortet du vill spela om."],
   },
   intro: {
     en: "Warm, playful questions for two: compliments, teasing and sweet daydreams about dates, kisses and slow dances. Read each card aloud and answer however you like. Always sweet, never over the line.",
@@ -52,6 +60,8 @@ export const flirty: DeckMeta = {
     de: "Warme, verspielte Fragen für zwei: Komplimente, Necken und süße Tagträume von Dates, Küssen und langsamen Tänzen. Lest jede Karte laut vor und antwortet, wie ihr mögt. Immer liebevoll.",
     it: "Domande dolci e giocose per due: complimenti, punzecchiature e sogni a occhi aperti su appuntamenti, baci e lenti. Leggete ogni carta ad alta voce e rispondete come preferite. Sempre dolci, mai fuori misura.",
     pl: "Ciepłe, zabawne pytania dla dwojga: komplementy, przekomarzanie i słodkie marzenia o randkach, pocałunkach i wolnych tańcach. Czytajcie karty na głos i odpowiadajcie, jak chcecie. Zawsze słodko, nigdy za daleko.",
+    nl: "Warme, speelse vragen voor twee: complimenten, plagerijtjes en lieve dagdromen over dates, kussen en langzame dansen. Lees elke kaart hardop voor en antwoord zoals jij wilt. Altijd lief, nooit over de grens.",
+    sv: "Varma, lekfulla frågor för två: komplimanger, retsamheter och söta dagdrömmar om dejter, kyssar och långsamma danser. Läs varje kort högt och svara som du vill. Alltid sött, aldrig över gränsen.",
   },
   hint: {
     en: "Read it out loud, then each give your answer.",
@@ -62,22 +72,24 @@ export const flirty: DeckMeta = {
     de: "Lies sie laut vor, dann antwortet ihr beide.",
     it: "Leggila ad alta voce, poi rispondete uno alla volta.",
     pl: "Przeczytaj na głos, potem oboje odpowiedzcie.",
+    nl: "Lees de kaart hardop voor en geef dan allebei je antwoord.",
+    sv: "Läs upp det högt, och svara sedan var och en.",
   },
   packs: [
     {
       id: "fq_sweet",
-      name: { en: "Sweet", es: "Dulce", pt: "Fofo", tr: "Tatlı", fr: "Tendre", de: "Süß", it: "Dolce", pl: "Słodkie" },
-      eg: { en: "Compliments, butterflies", es: "Piropos y mariposas", pt: "Elogios e frio na barriga", tr: "İltifat, kelebekler", fr: "Compliments, petits frissons", de: "Komplimente, Schmetterlinge", it: "Complimenti, farfalle nello stomaco", pl: "Komplementy, motylki w brzuchu" },
+      name: { en: "Sweet", es: "Dulce", pt: "Fofo", tr: "Tatlı", fr: "Tendre", de: "Süß", it: "Dolce", pl: "Słodkie", nl: "Lief", sv: "Sött" },
+      eg: { en: "Compliments, butterflies", es: "Piropos y mariposas", pt: "Elogios e frio na barriga", tr: "İltifat, kelebekler", fr: "Compliments, petits frissons", de: "Komplimente, Schmetterlinge", it: "Complimenti, farfalle nello stomaco", pl: "Komplementy, motylki w brzuchu", nl: "Complimenten, vlinders", sv: "Komplimanger, fjärilar i magen" },
     },
     {
       id: "fq_playful",
-      name: { en: "Playful", es: "Juguetón", pt: "Divertido", tr: "Şakacı", fr: "Espiègle", de: "Verspielt", it: "Giocoso", pl: "Zabawne" },
-      eg: { en: "Teasing and pick-up lines", es: "Pullas y piropos", pt: "Provocações e cantadas", tr: "Takılma, tavlama replikleri", fr: "Taquineries, phrases de drague", de: "Necken, Anmachsprüche", it: "Punzecchiature e battute per rimorchiare", pl: "Przekomarzanie i teksty na podryw" },
+      name: { en: "Playful", es: "Juguetón", pt: "Divertido", tr: "Şakacı", fr: "Espiègle", de: "Verspielt", it: "Giocoso", pl: "Zabawne", nl: "Speels", sv: "Lekfullt" },
+      eg: { en: "Teasing and pick-up lines", es: "Pullas y piropos", pt: "Provocações e cantadas", tr: "Takılma, tavlama replikleri", fr: "Taquineries, phrases de drague", de: "Necken, Anmachsprüche", it: "Punzecchiature e battute per rimorchiare", pl: "Przekomarzanie i teksty na podryw", nl: "Plagen en versierspreuken", sv: "Retsamheter och raggningsrepliker" },
     },
     {
       id: "fq_close",
-      name: { en: "Close", es: "Cercano", pt: "Pertinho", tr: "Yakın", fr: "Tout près", de: "Nah", it: "Vicini", pl: "Blisko" },
-      eg: { en: "Dates, kisses, slow dances", es: "Citas, besos, bailes", pt: "Encontros, beijos, danças", tr: "Randevu, öpücük, dans", fr: "Rendez-vous, baisers, slows", de: "Dates, Küsse, Tanzen", it: "Appuntamenti, baci, lenti", pl: "Randki, pocałunki, wolne tańce" },
+      name: { en: "Close", es: "Cercano", pt: "Pertinho", tr: "Yakın", fr: "Tout près", de: "Nah", it: "Vicini", pl: "Blisko", nl: "Dichtbij", sv: "Nära" },
+      eg: { en: "Dates, kisses, slow dances", es: "Citas, besos, bailes", pt: "Encontros, beijos, danças", tr: "Randevu, öpücük, dans", fr: "Rendez-vous, baisers, slows", de: "Dates, Küsse, Tanzen", it: "Appuntamenti, baci, lenti", pl: "Randki, pocałunki, wolne tańce", nl: "Dates, kussen, langzame dansen", sv: "Dejter, kyssar, långsamma danser" },
     },
   ],
   rounds: [10, 20],

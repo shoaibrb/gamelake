@@ -41,6 +41,14 @@ export const chessOnline: Record<Locale, ChessOnlineStrings> = {
     youWhite: "Grasz białymi, więc zaczynasz.",
     youBlack: "Grasz czarnymi. Białe zaczynają, potem ty.",
   },
+  nl: {
+    youWhite: "Je hebt deze ronde wit, dus jij opent.",
+    youBlack: "Je hebt deze ronde zwart. Wit begint, daarna ben jij aan de beurt.",
+  },
+  sv: {
+    youWhite: "Du har vitt den här omgången, så du börjar.",
+    youBlack: "Du har svart den här omgången. Vit drar först, sedan är det din tur.",
+  },
 };
 
 /** Board controls and labels. */
@@ -241,6 +249,46 @@ export const chessUi: Record<Locale, ChessUi> = {
     better: (m) => `Lepszy był ruch ${m}.`,
     first: "Pierwszy ruch", prev: "Poprzedni ruch", next: "Następny ruch", last: "Ostatni ruch", done: "Gotowe",
   },
+  nl: {
+    you: "Jij", flip: "Bord draaien", moves: "Zetten", evalBar: (v) => `Stelling: ${v} (plus is goed voor wit)`,
+    offerDraw: "Remise aanbieden", drawOffered: "Remise aangeboden", resign: "Opgeven", sure: "Zeker? Tik nogmaals", accept: "Accepteren", decline: "Weigeren",
+    drawOfferFrom: (n) => `${n} biedt remise aan`,
+    hopAccepts: "Remise? Vooruit, hand erop!", hopDeclines: "Nee, bedankt. Ik denk nog te kunnen winnen!", hopTooEarly: "Nu al remise? We zijn nog maar net begonnen. Speel door!",
+    youResigned: "Je hebt opgegeven", resigned: (n) => `${n} heeft opgegeven`, drawAgreed: "Remise afgesproken",
+    youOutOfTime: "Je tijd is op", outOfTime: (n) => `De tijd van ${n} is op`, wins: (n) => `${n} wint!`,
+    noClock: "Geen klok", clock: (m, i) => (i ? `${m} + ${i}` : `${m} min`),
+    review: "Partijanalyse", reviewing: (p) => `Hops bekijkt je partij… ${p}%`, accuracy: "Nauwkeurigheid",
+    kinds: { best: "Beste", good: "Goed", inaccuracy: "Onnauwkeurig", mistake: "Fout", blunder: "Blunder" },
+    said: {
+      best: (m) => `${m} was de beste zet!`,
+      good: (m) => `${m} was een goede zet.`,
+      inaccuracy: (m) => `${m} was een beetje onnauwkeurig.`,
+      mistake: (m) => `${m} was een fout.`,
+      blunder: (m) => `${m} was een blunder!`,
+    },
+    better: (m) => `Beter was ${m}.`,
+    first: "Eerste zet", prev: "Vorige zet", next: "Volgende zet", last: "Laatste zet", done: "Klaar",
+  },
+  sv: {
+    you: "Du", flip: "Vänd brädet", moves: "Drag", evalBar: (v) => `Ställning: ${v} (plus är bra för vit)`,
+    offerDraw: "Erbjud remi", drawOffered: "Remi erbjuden", resign: "Ge upp", sure: "Säker? Tryck igen", accept: "Acceptera", decline: "Avböj",
+    drawOfferFrom: (n) => `${n} erbjuder remi`,
+    hopAccepts: "Remi? Visst, vi tar i hand på det!", hopDeclines: "Nej tack, jag tror fortfarande att jag kan vinna!", hopTooEarly: "Remi redan? Vi har ju knappt börjat. Vi spelar vidare!",
+    youResigned: "Du gav upp", resigned: (n) => `${n} gav upp`, drawAgreed: "Överenskommen remi",
+    youOutOfTime: "Din tid tog slut", outOfTime: (n) => `Tiden tog slut för ${n}`, wins: (n) => `${n} vinner!`,
+    noClock: "Ingen klocka", clock: (m, i) => (i ? `${m} + ${i}` : `${m} min`),
+    review: "Granska partiet", reviewing: (p) => `Hops tittar på ditt parti… ${p}%`, accuracy: "Precision",
+    kinds: { best: "Bäst", good: "Bra", inaccuracy: "Oprecist", mistake: "Misstag", blunder: "Blunder" },
+    said: {
+      best: (m) => `${m} var det bästa draget!`,
+      good: (m) => `${m} var ett bra drag.`,
+      inaccuracy: (m) => `${m} var lite oprecist.`,
+      mistake: (m) => `${m} var ett misstag.`,
+      blunder: (m) => `${m} var en blunder!`,
+    },
+    better: (m) => `Bättre var ${m}.`,
+    first: "Första draget", prev: "Föregående drag", next: "Nästa drag", last: "Sista draget", done: "Klar",
+  },
 };
 
 /** "Teach me": the explanation for a suggested move. Pieces come as lowercase letters (p n b r q k). */
@@ -299,6 +347,18 @@ export const chessWhy: Record<Locale, ChessWhy> = {
     allowed: (n) => (n === 1 ? "Questo permette lo scacco matto alla mossa dopo." : `Questo permette all'avversario di forzare lo scacco matto in ${n} mosse.`),
     wins: (p) => `Guadagna ${p} punti di materiale.`,
     loses: (p) => `Fa perdere ${p} punti di materiale.`,
+  },
+  nl: {
+    mate: (n) => (n === 1 ? "Dit is schaakmat." : `Hiermee forceer je schaakmat in ${n} zetten.`),
+    allowed: (n) => (n === 1 ? "Daarmee kan je tegenstander volgende zet schaakmat zetten." : `Daarmee kan je tegenstander schaakmat forceren in ${n} zetten.`),
+    wins: (p) => `Je wint materiaal (+${p}).`,
+    loses: (p) => `Je verliest materiaal (-${p}).`,
+  },
+  sv: {
+    mate: (n) => (n === 1 ? "Det är schackmatt." : `Det tvingar fram schackmatt på ${n} drag.`),
+    allowed: (n) => (n === 1 ? "Det ger schackmatt nästa drag." : `Det låter motståndaren tvinga fram schackmatt på ${n} drag.`),
+    wins: (p) => `Det vinner ${p} poäng i material.`,
+    loses: (p) => `Det förlorar ${p} poäng i material.`,
   },
 };
 
@@ -571,6 +631,62 @@ export const chessTeach: Record<Locale, (l: Lesson) => string> = {
       case "passed": return "Żaden pionek rywala go nie zatrzyma. Pchaj go do przodu: każdy krok przybliża go do hetmana.";
       case "check": return `Szach! Hops musi odpowiedzieć, a na tym polu nic nie może zbić ${pG}.`;
       case "safe": return `Teraz bez sztuczek, więc zagraj solidnie: ${p} stoi tu lepiej, a pole jest bezpieczne.`;
+    }
+  },
+  nl: (l) => {
+    const N: Record<string, string> = { p: "pion", n: "paard", b: "loper", r: "toren", q: "dame", k: "koning" };
+    const D: Record<string, string> = { p: "de pion", n: "het paard", b: "de loper", r: "de toren", q: "de dame", k: "de koning" };
+    const p = N[l.piece];
+    const t = N[l.target ?? "p"];
+    const dt = D[l.target ?? "p"];
+    const [a, b] = (l.targets ?? ["p", "p"]).map((x) => D[x]);
+    switch (l.kind) {
+      case "mate": return `Schaakmat! Na deze zet staat de koning van Hops schaak door je ${p} en kan hij nergens meer heen.`;
+      case "escapeKing": return "Je staat schaak! Zet je koning op dit veld, waar niets hem kan aanvallen.";
+      case "escapeTake": return `Je staat schaak! De beste uitweg is ${dt} te slaan met je ${p}.`;
+      case "escapeBlock": return `Je staat schaak! Zet je ${p} ertussen om de aanval op je koning te blokkeren.`;
+      case "promote": return "Zet deze pion op de laatste rij en hij wordt een dame, het sterkste stuk!";
+      case "free": return `Een gratis ${t}! Niets dekt dit stuk, dus je ${p} kan het slaan en blijft veilig.`;
+      case "trade": return `Goede ruil: je ${p} slaat ${dt} van Hops. Zelfs als Hops terugslaat, is ${dt} meer waard dan je ${p}.`;
+      case "swap": return `Een eerlijke ruil: je ${p} slaat ${dt} van Hops. Gelijk ruilen is prima als er niets beters is.`;
+      case "fork": return l.targets?.[0] === "k"
+        ? `Vork! Je ${p} geeft schaak en valt ook ${b} aan. Zodra de koning wegstapt, is ${b} van jou.`
+        : `Vork! Vanaf hier valt je ${p} ${a} en ${b} tegelijk aan. Hops kan er maar één redden.`;
+      case "attack": return `Je ${p} komt op een veilig veld terecht en valt ${dt} van Hops aan, dus Hops moet er iets aan doen.`;
+      case "rescue": return `Je ${p} stond onder aanval. Verplaats het stuk naar hier, waar het veilig staat.`;
+      case "castle": return "Rokeer nu! Je koning staat veilig achter zijn pionnen en je toren doet mee.";
+      case "develop": return `Breng je ${p} in het spel. Haal in de opening je paarden en lopers vroeg van de achterste rij.`;
+      case "centre": return "Pak het centrum met deze pion. Pionnen in het midden geven je stukken ruimte.";
+      case "passed": return "Geen enkele vijandelijke pion kan deze tegenhouden. Zet hem door: elke stap brengt hem dichter bij een dame.";
+      case "check": return `Schaak met je ${p}! Hops moet reageren, en niets kan je ${p} op dat veld slaan.`;
+      case "safe": return `Nu geen trucjes, dus speel een degelijke zet: je ${p} staat hier beter, en veilig.`;
+    }
+  },
+  sv: (l) => {
+    const N: Record<string, string> = { p: "bonden", n: "springaren", b: "löparen", r: "tornet", q: "damen", k: "kungen" };
+    const p = N[l.piece];
+    const t = N[l.target ?? "p"];
+    const [a, b] = (l.targets ?? ["p", "p"]).map((x) => N[x]);
+    switch (l.kind) {
+      case "mate": return `Schackmatt! Efter det här draget sätter ${p} Hops kung i schack, och kungen kan inte fly.`;
+      case "escapeKing": return "Du står i schack! Flytta kungen hit, här kan inget attackera den.";
+      case "escapeTake": return `Du står i schack! Bästa utvägen är att ta ${t} med ${p}.`;
+      case "escapeBlock": return `Du står i schack! Ställ ${p} i vägen för att blockera attacken mot kungen.`;
+      case "promote": return "Flytta bonden till sista raden så blir den en dam, den starkaste pjäsen!";
+      case "free": return `Gratis pjäs! Ingen skyddar ${t}, så ${p} kan ta och ändå stå säkert.`;
+      case "trade": return `Bra byte: ${p} tar ${t}. Även om Hops tar tillbaka väger ${t} tyngre än ${p}.`;
+      case "swap": return `Rättvist byte: ${p} tar ${t}. Ett jämnt byte är okej när inget bättre finns.`;
+      case "fork": return l.targets?.[0] === "k"
+        ? `Gaffel! Med det här draget sätter ${p} kungen i schack och attackerar samtidigt ${b}. När kungen har flyttat kan du ta ${b}.`
+        : `Gaffel! Härifrån attackerar ${p} både ${a} och ${b}. Hops kan bara rädda en av dem.`;
+      case "attack": return `Här står ${p} säkert och attackerar ${t}, så Hops måste göra något åt det.`;
+      case "rescue": return `Nu är ${p} hotad, men här är det säkert. Flytta hit!`;
+      case "castle": return "Rockera nu! Kungen kommer i säkerhet bakom sina bönder, och tornet kommer med i spelet.";
+      case "develop": return `Flytta ut ${p}. I öppningen ska springare och löpare ut från baklinjen tidigt.`;
+      case "centre": return "Ta över centrum med den här bonden. Bönder i mitten ger dina pjäser utrymme att röra sig.";
+      case "passed": return "Ingen motståndarbonde kan stoppa den här. Skjut fram den: varje steg tar den närmare att bli en dam.";
+      case "check": return `Schack med ${p}! Hops måste svara, och inget kan ta ${p} på den rutan.`;
+      case "safe": return `Inga knep just nu, så spela säkert: ${p} står bättre här, och i säkerhet.`;
     }
   },
 };

@@ -78,6 +78,24 @@ const T: Record<Locale, { title: string; body: string; label: string; join: stri
     gone: "Żaden otwarty stół nie ma takiego kodu. Poproś znajomego o nowy.",
     down: "Gra online jest teraz niedostępna.",
   },
+  nl: {
+    title: "Code van een vriend gekregen?",
+    body: "Typ hem in en schuif aan bij hun tafel.",
+    label: "Tafelcode",
+    join: "Doe mee",
+    bad: "Dat lijkt niet op een tafelcode. Controleer hem en probeer opnieuw.",
+    gone: "Er is geen open tafel met die code. Vraag je vriend om een nieuwe.",
+    down: "Online spelen is nu niet beschikbaar.",
+  },
+  sv: {
+    title: "Fått en kod av en vän?",
+    body: "Skriv in den så sätter du dig vid deras bord.",
+    label: "Bordskod",
+    join: "Gå med",
+    bad: "Det ser inte ut som en bordskod. Kolla den och försök igen.",
+    gone: "Inget öppet bord har den koden. Be din vän om en ny.",
+    down: "Onlinespel är inte tillgängligt just nu.",
+  },
 };
 
 /**

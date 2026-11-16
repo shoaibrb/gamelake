@@ -263,4 +263,64 @@ export const mjStrings: Record<Locale, MjStrings> = {
       noShuffle: "Hm, nawet mieszanie nie pomoże. Spróbuj Cofnij.",
     },
   },
+  nl: {
+    teach: {
+      only: "Dit zijn de enige passende vrije stenen, dus pak ze!",
+      bury: "Drie hiervan zijn vrij, maar de vierde zit onder een van die drie. Pak die bovenste nu, anders blijft zijn maatje er voorgoed onder vastzitten!",
+      careful:
+        "Pas op! Sommige paren hier laten het bord later vastlopen. Met dit paar blijft het oplosbaar.",
+      four: "Alle vier passen bij elkaar: pak het paar dat de meeste stenen vrijmaakt.",
+      three:
+        "Drie hiervan passen: pak de twee die de meeste stenen vrijmaken. De derde kan wachten op de vierde.",
+      frees: (n) =>
+        `Pak eerst stenen die bovenop andere liggen of aan het einde van lange rijen. Dit paar maakt ${n === 1 ? "een nieuwe steen" : `${n} nieuwe stenen`} vrij!`,
+      plain:
+        "Geen enkel paar maakt direct een steen vrij, dus pak het paar dat de meeste stenen tegenhoudt.",
+      shuffle: "Geen paren meer: tik op Husselen om de stenen te mixen.",
+      lost: "Oei, dit bord is vanaf hier niet meer leeg te maken. Tik op Husselen voor een bord dat wel kan, of op Ongedaan maken.",
+    },
+    help: "Tik op twee gelijke stenen om ze weg te halen. Je kunt een steen pakken als er niets bovenop ligt en de linker- of rechterkant vrij is. Elke bloem past bij elke bloem, elk seizoen bij elk seizoen.",
+    pairs: "Paren over",
+    shuffle: "Husselen",
+    undo: "Ongedaan maken",
+    solved: "Bord leeg!",
+    solvedBody: "Alle stenen zijn gekoppeld. Nog een bord?",
+    hop: {
+      start: "Elk bord hier is leeg te maken. Zoek de paren!",
+      nice: ["Mooi paar!", "Plons, weg!", "Combo!"],
+      stuck: "Geen paren meer om te pakken. Hussel het bord!",
+      blocked: "Die zit vast. Vrije stenen hebben een open kant.",
+      noShuffle: "Hmm, zelfs husselen helpt niet. Probeer Ongedaan maken.",
+    },
+  },
+  sv: {
+    teach: {
+      only: "Det här är de enda lediga brickorna som matchar, så ta dem!",
+      bury: "Tre av dessa är lediga, men den fjärde ligger gömd under en av dem. Ta den översta nu, annars sitter dess tvilling fast under den för alltid!",
+      careful:
+        "Se upp! Vissa par här skulle låsa brädet senare. Det här paret gör att det går att vinna.",
+      four: "Alla fyra matchar: ta det paret som frigör fler brickor.",
+      three:
+        "Tre av dessa matchar: ta de två som frigör mest. Den tredje kan vänta på sin sista tvilling.",
+      frees: (n) =>
+        `Ta först brickor som ligger ovanpå andra eller i änden av långa rader. Det här paret frigör ${n === 1 ? "en ny bricka" : `${n} nya brickor`}!`,
+      plain:
+        "Inget par frigör en bricka direkt, så ta det som håller tillbaka flest brickor.",
+      shuffle: "Inga par kvar: tryck på Blanda för att blanda brickorna.",
+      lost: "Oj, brädet går inte att rensa härifrån längre. Tryck på Blanda så får du ett som går, eller på Ångra.",
+    },
+    help: "Tryck på två brickor som matchar för att ta bort dem. En bricka går att välja när inget ligger ovanpå och dess vänstra eller högra sida är fri. Alla blommor matchar varandra, och alla årstider matchar varandra.",
+    pairs: "Par kvar",
+    shuffle: "Blanda",
+    undo: "Ångra",
+    solved: "Brädet är rensat!",
+    solvedBody: "Alla brickor har hittat sitt par. Ett bräde till?",
+    hop: {
+      start: "Alla bräden här går att rensa. Hitta paren!",
+      nice: ["Fint par!", "Plask, borta!", "Kombo!"],
+      stuck: "Inga par kvar att ta. Blanda brädet!",
+      blocked: "Den sitter fast. Lediga brickor har en fri sida.",
+      noShuffle: "Hmm, inte ens en blandning hjälper. Prova Ångra.",
+    },
+  },
 };

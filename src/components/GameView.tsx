@@ -31,6 +31,8 @@ const TIPS_TOGETHER: Record<Locale, string> = {
   de: "Tipps für ein schönes Spiel",
   it: "Consigli per una bella partita",
   pl: "Wskazówki na udaną grę",
+  nl: "Tips voor een topspel",
+  sv: "Tips för ett riktigt bra spel",
 };
 const TOGETHER = new Set<string>([...coupleIds, "thisorthat", "drawtogether"]);
 import s from "./site.module.css";
@@ -46,6 +48,8 @@ const otherWays: Record<Locale, string> = {
   de: "Spielvarianten",
   it: "Modi di giocare",
   pl: "Inne sposoby gry",
+  nl: "Manieren om te spelen",
+  sv: "Sätt att spela",
 };
 
 export function gameAlternates(game: Game) {

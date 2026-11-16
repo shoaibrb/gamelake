@@ -30,6 +30,17 @@ export function normalize(w: string, locale: Locale): string | null {
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
       .replace(/\u0001/g, "Ñ");
+  else if (locale === "sv")
+    u = w
+      .toUpperCase()
+      .replace(/Å/g, "\u0001")
+      .replace(/Ä/g, "\u0002")
+      .replace(/Ö/g, "\u0003")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\u0001/g, "Å")
+      .replace(/\u0002/g, "Ä")
+      .replace(/\u0003/g, "Ö");
   else u = w.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   u = u.normalize("NFC");
   const a = Array.from(u);

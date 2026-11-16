@@ -868,6 +868,190 @@ const it: GolfStrings = {
   },
 };
 
+const nl: GolfStrings = {
+  help: "Trek ergens terug om te richten en de kracht in te stellen, en laat los. Minste slagen wint.",
+  helpRace:
+    "Dezelfde negen banen voor iedereen. Minste slagen wint; maak af voordat de tijd om is.",
+  hole: "Baan",
+  par: "Par",
+  strokes: "Slagen",
+  total: "Totaal",
+  putt: "Putt",
+  newCourse: "Nieuw parcours",
+  party: "2–4 spelers",
+  players: (n) => `${n} ${n === 1 ? "speler" : "spelers"}`,
+  howMany: "Met hoeveel spelers?",
+  player: (n) => `Speler ${n}`,
+  passTo: (n) => `${n}, jouw putt!`,
+  even: "E",
+  names: {
+    ace: "Hole-in-one!",
+    albatross: "Albatros!",
+    eagle: "Eagle!",
+    birdie: "Birdie!",
+    par: "Par",
+    bogey: "Bogey",
+    double: "Dubbele bogey",
+    worse: "Binnen",
+  },
+  doneTitle: "Parcours voltooid!",
+  doneBody: (s, p) =>
+    s < p
+      ? `${p - s} onder par. Hops is onder de indruk!`
+      : s === p
+        ? "Precies op par. Mooi gespeeld!"
+        : `${s - p} boven par. Elke ronde wordt beter!`,
+  winner: (n) => `${n} wint!`,
+  tie: "Gelijkspel!",
+  partyBody: "Wie de minste slagen heeft, wint het parcours.",
+  vsPar: "t.o.v. par",
+  card: "Scorekaart",
+  practice:
+    "Hops’ “Leer het me”-putts hielpen deze ronde, dus het is oefenen: het telt niet mee voor je record en de ranglijst.",
+  race: {
+    intro: "Dezelfde negen banen voor iedereen. Minste slagen wint.",
+    holes: (d, o) => `${d}/${o} banen`,
+    finished: (s) => `Klaar in ${s} slagen. Wachten op de anderen…`,
+    wait: "Wachten tot de anderen klaar zijn…",
+    youWin: (y, t) => `Je wint: ${y} slagen tegen ${t}!`,
+    theyWin: (n, t, y) => `${n} wint: ${t} slagen tegen jouw ${y}.`,
+    draw: (n) => `Gelijk op: allebei ${n} slagen!`,
+  },
+  teach: {
+    power: { soft: "een zachte", medium: "een gemiddelde", firm: "een stevige", full: "een volle" },
+    side: { left: "linker", right: "rechter", top: "boven", bottom: "onder" },
+    direct: (pw) => `Richt recht op het gat met ${pw} putt.`,
+    bank: (side, pw) =>
+      `Speel hem via de ${side}rand met ${pw} putt, zodat de bal terugrolt naar het gat.`,
+    post: (pw) =>
+      `Kaats hem tegen de bumper met ${pw} putt: die schopt de bal richting het gat.`,
+    layup: (pw) =>
+      `Vanaf hier is er geen veilige weg naar binnen. Speel ${pw} putt naar een goede plek, uit de buurt van het water, zodat de volgende kort is.`,
+    via: {
+      log: "Die lijn rolt langs de boomstam.",
+      mill: "Putt zodra de opening vrij is, zodat de wieken de bal niet terugslaan.",
+      slope: "De helling duwt de bal en deze lijn maakt daar gebruik van.",
+      sand: "Zo blijft hij uit het zand, dat een bal meteen stopt.",
+      dock: "Hou hem op de steiger: over de rand is een plons.",
+      corner: "Zo komt hij om de hoek.",
+    },
+    timing: "Let op de timing: wacht tot de weg vrij is.",
+    take: "Neem de putt van Hops",
+  },
+  hop: {
+    start: [
+      "Trek terug, laat los, plop!",
+      "Rustig aan wint bij minigolf.",
+      "Zoek eerst de lijn, dan de kracht!",
+    ],
+    good: ["Mooie putt!", "Ooh, bijna!", "Mooie lijn!", "Soepel!"],
+    close: ["Tikje erin!", "Bijna daar!"],
+    water: "Plons! Terug naar je vorige plek, plus één slag.",
+    sand: "Zand remt de bal snel af. Sla er wat steviger uit.",
+    lip: "Te snel: hij hupte over het gat!",
+    post: "Boing!",
+    picked: "Dat is 10. Hops pakt de bal op: door naar de volgende baan!",
+    ace: "HOLE-IN-ONE!",
+    under: "Onder par! Mooi!",
+    par: "Par. Sterk!",
+    over: "In het gat. Volgende baan!",
+    win: "Wat een ronde!",
+    lost: "Goede ronde! Nog een?",
+  },
+};
+
+const sv: GolfStrings = {
+  help: "Dra bakåt var som helst för att sikta och ställa in kraften, och släpp sedan. Minst antal slag vinner.",
+  helpRace:
+    "Samma nio hål för alla. Minst antal slag vinner; gå i mål innan tiden går ut.",
+  hole: "Hål",
+  par: "Par",
+  strokes: "Slag",
+  total: "Totalt",
+  putt: "Putt",
+  newCourse: "Ny bana",
+  party: "2–4 spelare",
+  players: (n) => `${n} spelare`,
+  howMany: "Hur många spelare?",
+  player: (n) => `Spelare ${n}`,
+  passTo: (n) => `${n}, din tur!`,
+  even: "±0",
+  names: {
+    ace: "Hole in one!",
+    albatross: "Albatross!",
+    eagle: "Eagle!",
+    birdie: "Birdie!",
+    par: "Par",
+    bogey: "Bogey",
+    double: "Dubbelbogey",
+    worse: "I hålet",
+  },
+  doneTitle: "Banan är klar!",
+  doneBody: (s, p) =>
+    s < p
+      ? `${p - s} under par. Hops är imponerad!`
+      : s === p
+        ? "Precis på par. Snyggt spelat!"
+        : `${s - p} över par. Varje runda blir bättre!`,
+  winner: (n) => `${n} vinner!`,
+  tie: "Det blev oavgjort!",
+  partyBody: "Minst antal slag vinner banan.",
+  vsPar: "mot par",
+  card: "Poängkort",
+  practice:
+    "Hops putt med ”Lär mig” hjälpte till i den här rundan, så den räknas som övning: den hamnar inte i ditt rekord eller på topplistan.",
+  race: {
+    intro: "Samma nio hål för alla. Minst antal slag vinner.",
+    holes: (d, o) => `${d}/${o} hål`,
+    finished: (s) => `Klar på ${s} slag. Väntar på de andra…`,
+    wait: "Väntar på att de andra ska bli klara…",
+    youWin: (y, t) => `Du vann: ${y} slag mot ${t}!`,
+    theyWin: (n, t, y) => `${n} vinner: ${t} slag mot dina ${y}.`,
+    draw: (n) => `Lika: ${n} slag var!`,
+  },
+  teach: {
+    power: { soft: "en mjuk", medium: "en medelstark", firm: "en stadig", full: "en kraftfull" },
+    side: { left: "vänstra", right: "högra", top: "övre", bottom: "nedre" },
+    direct: (pw) => `Sikta rakt mot hålet med ${pw} putt.`,
+    bank: (side, pw) =>
+      `Studsa den mot den ${side} kanten med ${pw} putt, så rullar bollen tillbaka mot hålet.`,
+    post: (pw) =>
+      `Studsa den mot stötfångaren med ${pw} putt: den skickar iväg bollen mot hålet.`,
+    layup: (pw) =>
+      `Ingen säker väg in härifrån. Slå ${pw} putt till ett bra läge, bort från vattnet, så blir nästa kort.`,
+    via: {
+      log: "Den linjen rullar förbi stocken.",
+      mill: "Putta när det öppnar sig, så att vingarna inte slår tillbaka bollen.",
+      slope: "Sluttningen knuffar bollen, och den här linjen utnyttjar det.",
+      sand: "Den håller sig borta från sanden, som stoppar bollen helt.",
+      dock: "Håll den på bryggan: över kanten blir det ett plask.",
+      corner: "Då tar den sig runt hörnet.",
+    },
+    timing: "Tänk på timingen: vänta tills vägen är fri.",
+    take: "Använd Hops putt",
+  },
+  hop: {
+    start: [
+      "Dra bakåt, släpp, plopp!",
+      "Lugnt och fint vinner i minigolf.",
+      "Hitta linjen, sedan kraften!",
+    ],
+    good: ["Grym putt!", "Oj, nära!", "Snygg linje!", "Mjukt!"],
+    close: ["Dags att knacka in den!", "Nästan där!"],
+    water: "Plask! Tillbaka till din förra plats, plus ett slag.",
+    sand: "Sand bromsar bollen snabbt. Slå lite hårdare därifrån.",
+    lip: "För hårt: den hoppade över hålet!",
+    post: "Boing!",
+    picked: "Det blev 10. Hops plockar upp bollen: vidare till nästa hål!",
+    ace: "HOLE IN ONE!",
+    under: "Under par! Härligt!",
+    par: "Par. Stabilt!",
+    over: "I hålet. Nästa hål!",
+    win: "Vilken runda!",
+    lost: "Bra runda! En till?",
+  },
+};
+
 export const golfStrings: Record<Locale, GolfStrings> = {
   en,
   es,
@@ -876,7 +1060,7 @@ export const golfStrings: Record<Locale, GolfStrings> = {
   fr,
   de,
   pl,
-  it,
+  it, nl, sv,
 };
 
 /** Hops' whole explanation for a lesson. */

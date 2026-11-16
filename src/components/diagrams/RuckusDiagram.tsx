@@ -10,10 +10,12 @@ import FR from "@/games/stickragdoll/dict/fr";
 import DE from "@/games/stickragdoll/dict/de";
 import IT from "@/games/stickragdoll/dict/it";
 import PL from "@/games/stickragdoll/dict/pl";
+import NL from "@/games/stickragdoll/dict/nl";
+import SV from "@/games/stickragdoll/dict/sv";
 import { Svg } from "./Diagram";
 
 /** The game's own words (WHACK!, PARRY! …) in the page's language. */
-const LISTS: Partial<Record<Locale, string[]>> = { es: ES, pt: PT, tr: TR, fr: FR, de: DE, it: IT, pl: PL };
+const LISTS: Partial<Record<Locale, string[]>> = { es: ES, pt: PT, tr: TR, fr: FR, de: DE, it: IT, pl: PL, nl: NL, sv: SV };
 const word = (w: string, l: Locale) => {
   const list = LISTS[l];
   if (!list) return w;

@@ -804,4 +804,190 @@ export const cribbageStrings: Record<Locale, CribbageStrings> = {
     },
     and: "i",
   },
+  nl: {
+    help: "Gooi 2 kaarten in de crib en leg om de beurt kaarten uit zonder over de 31 te gaan: scoor vijftienen, paren en reeksen. Tel daarna je hand met de startkaart. Wie als eerste 121 haalt, wint.",
+    you: "Jij",
+    cribOf: (n, y) => (y ? "Jouw crib" : `De crib van ${n}`),
+    crib: "Crib",
+    count: "Tellen",
+    starter: "Startkaart",
+    pickTwo: (c) => `Kies 2 kaarten voor ${c === "Jouw crib" ? "je crib" : c}.`,
+    toCrib: "Naar de crib",
+    waitThrow: (n) => `Wachten tot ${n} weggooit…`,
+    cutCard: (c) => `De startkaart is ${c}.`,
+    heels: (n, y) => (y ? "De startkaart is een boer: His Heels, 2 punten voor jou!" : `De startkaart is een boer: His Heels, 2 punten voor ${n}!`),
+    yourTurn: (c) => (c ? `Jouw beurt: de stand is ${c}.` : "Jouw beurt: speel een kaart uit."),
+    thinking: (n) => `${n} denkt na…`,
+    tooHigh: (c) => `Dat gaat over de 31: de stand is ${c}.`,
+    notYet: "Wacht op je beurt.",
+    saysGo: (n, y) => (y ? "Je kunt niet spelen: Pas!" : `${n} kan niet spelen: Pas!`),
+    call: (k, n, p) =>
+      k === "fifteen"
+        ? `15 voor ${p}`
+        : k === "thirtyone"
+          ? `31 voor ${p}`
+          : k === "pair"
+            ? n === 2
+              ? `Paar voor ${p}`
+              : n === 3
+                ? `Drie gelijke voor ${p}`
+                : `Vier gelijke voor ${p}`
+            : `Reeks van ${n} voor ${p}`,
+    go: "Pas",
+    goPoint: "1 voor Pas",
+    lastPoint: "1 voor de laatste kaart",
+    heelsCall: "His Heels: 2",
+    showOf: (n, y, c) => (c ? (y ? "Jouw crib" : `De crib van ${n}`) : y ? "Jouw hand" : `De hand van ${n}`),
+    line: (k, n, t) =>
+      k === "fifteen"
+        ? `Vijftien ${t}`
+        : k === "pair"
+          ? n === 2
+            ? `een paar is ${t}`
+            : n === 3
+              ? `drie gelijke is ${t}`
+              : `vier gelijke is ${t}`
+          : k === "run"
+            ? `een reeks van ${n} is ${t}`
+            : k === "flush"
+              ? `een flush van ${n} kaarten is ${t}`
+              : `his nobs is ${t}`,
+    nineteen: "Negentien! (In cribbage betekent dat nul.)",
+    showSum: (w, t) => `${w}: ${t}`,
+    nextDeal: "Volgende ronde",
+    results: "Uitslag",
+    waitNext: (n) => `Wachten op ${n}…`,
+    tapSkip: "Tik om sneller te tellen",
+    wins: (n) => `${n} wint!`,
+    skunk: (n) => `Skunk! ${n} haalde de 91 niet.`,
+    doubleSkunk: (n) => `Dubbele skunk! ${n} haalde zelfs de 61 niet.`,
+    skunkLabel: "Skunk",
+    doubleSkunkLabel: "Dubbele skunk",
+    score: "Score",
+    deal: "Deelt",
+    fast: "Snel",
+    resume: "Welkom terug! Je spel staat nog precies zoals je het achterliet.",
+    board: "Cribbagebord",
+    pegsAt: (n, x) => `${n}: ${x} punten`,
+    teachDiscard: (t, k, now, avg) => `Gooi ${t} weg en houd ${k}: nu al ${now} punten, gemiddeld ongeveer ${avg} na het afnemen.`,
+    cribNote: {
+      mine15: () => "De twee kaarten die je weggooit maken samen 15, in je eigen crib.",
+      minePair: () => "En het paar dat je weggooit blijft in je eigen crib.",
+      mine5: () => "Een 5 in je eigen crib is goud waard: elke tienkaart maakt er 15 mee.",
+      mineRun: () => "Kaarten die zo dicht bij elkaar liggen, kunnen in je eigen crib een reeks vormen.",
+      mine: () => "Ze gaan naar je eigen crib, dus er gaat niets verloren.",
+      theirsSafe: (c) => `Ze liggen ver uit elkaar, dus ze leveren ${c} heel weinig op.`,
+      theirs5: (c) => `Een 5 helpt ${c}, maar de kaarten die je houdt zijn nog meer waard.`,
+      theirs: (c) => `Het geeft ${c} een klein voordeel, maar zo is je hand meer waard.`,
+    },
+    teachPeg: {
+      only: () => "Dit is de enige kaart die je kunt spelen zonder over de 31 te gaan.",
+      thirtyone: () => "Precies 31: 2 punten!",
+      fifteen: () => "De stand wordt 15: 2 punten.",
+      pair: () => "Je maakt een paar met hun kaart: 2 punten.",
+      pairRoyal: () => "Drie gelijke: 6 punten!",
+      double: () => "Vier gelijke: 12 punten!",
+      run: (_c, r) => `Je maakt een reeks van ${r}: ${r} punten.`,
+      leadLow: () => "Speel een lage kaart uit: met 4 of lager kunnen zij nooit 15 maken.",
+      leadPair: () => "Speel uit je paar: maken zij er ook een paar van, dan maak jij drie gelijke voor 6.",
+      lead: () => "Een veilige start: zo hebben zij de minste kansen om te scoren.",
+      avoid: (c) => `Stand ${c}: je blijft van 5 en 21 af, waar elke tienkaart hen punten zou opleveren.`,
+      squeeze: (c) => `Stand ${c}: zo dicht bij 31 dat ze waarschijnlijk Pas moeten zeggen.`,
+      safe: (c) => `Stand ${c}: van je kaarten geeft deze hen het minst om mee te scoren.`,
+    },
+    and: "en",
+  },
+  sv: {
+    help: "Släng 2 kort till kribben och lägg sedan kort i tur och ordning utan att gå över 31: du får poäng för femtonden, par och stegar. Räkna därefter din hand tillsammans med startkortet. Först till 121 vinner.",
+    you: "Du",
+    cribOf: (n, y) => (y ? "Din krib" : `${possessive(n)} krib`),
+    crib: "Krib",
+    count: "Räkna",
+    starter: "Startkort",
+    pickTwo: (c) => `Välj 2 kort till ${c === "Din krib" ? "din krib" : c}.`,
+    toCrib: "Till kribben",
+    waitThrow: (n) => `Väntar på att ${n} ska slänga…`,
+    cutCard: (c) => `Startkortet är ${c}.`,
+    heels: (n, y) => (y ? "En knekt vänds upp: His Heels, 2 poäng till dig!" : `En knekt vänds upp: His Heels, 2 poäng till ${n}!`),
+    yourTurn: (c) => (c ? `Din tur: summan är ${c}.` : "Din tur: spela ut ett kort."),
+    thinking: (n) => `${n} tänker…`,
+    tooHigh: (c) => `Då går du över 31: summan är ${c}.`,
+    notYet: "Vänta på din tur.",
+    saysGo: (n, y) => (y ? "Du kan inte lägga: pass!" : `${n} kan inte lägga: pass!`),
+    call: (k, n, p) =>
+      k === "fifteen"
+        ? `15 för ${p}`
+        : k === "thirtyone"
+          ? `31 för ${p}`
+          : k === "pair"
+            ? n === 2
+              ? `Par för ${p}`
+              : n === 3
+                ? `Triss för ${p}`
+                : `Fyrtal för ${p}`
+            : `Stege på ${n} för ${p}`,
+    go: "Pass",
+    goPoint: "1 för pass",
+    lastPoint: "1 för sista kortet",
+    heelsCall: "His Heels: 2",
+    showOf: (n, y, c) => (c ? (y ? "Din krib" : `${possessive(n)} krib`) : y ? "Din hand" : `${possessive(n)} hand`),
+    line: (k, n, t) =>
+      k === "fifteen"
+        ? `Femton ger ${t}`
+        : k === "pair"
+          ? n === 2
+            ? `ett par ger ${t}`
+            : n === 3
+              ? `en triss ger ${t}`
+              : `ett fyrtal ger ${t}`
+          : k === "run"
+            ? `en stege på ${n} ger ${t}`
+            : k === "flush"
+              ? `en färg på ${n} kort ger ${t}`
+              : `knekt i startkortets färg ger ${t}`,
+    nineteen: "Nitton! (Det är cribbage för noll.)",
+    showSum: (w, t) => `${w}: ${t}`,
+    nextDeal: "Nästa giv",
+    results: "Resultat",
+    waitNext: (n) => `Väntar på ${n}…`,
+    tapSkip: "Tryck för att räkna snabbare",
+    wins: (n) => `${n} vinner!`,
+    skunk: (n) => `Skunk! ${n} nådde inte 91.`,
+    doubleSkunk: (n) => `Dubbel skunk! ${n} nådde inte ens 61.`,
+    skunkLabel: "Skunk",
+    doubleSkunkLabel: "Dubbel skunk",
+    score: "Poäng",
+    deal: "Giver",
+    fast: "Snabbt",
+    resume: "Välkommen tillbaka! Ditt spel är precis som du lämnade det.",
+    board: "Cribbagebräde",
+    pegsAt: (n, x) => `${n}: ${x} poäng`,
+    teachDiscard: (t, k, now, avg) => `Släng ${t} och behåll ${k}: redan ${now} poäng, i snitt cirka ${avg} efter att startkortet vänts upp.`,
+    cribNote: {
+      mine15: () => "Kortparet du slänger blir 15 tillsammans, i din egen krib.",
+      minePair: () => "Och paret du slänger hamnar i din egen krib.",
+      mine5: () => "En femma i din egen krib är guld värd: varje tia och bildkort ger 15 med den.",
+      mineRun: () => "Kort som ligger nära varandra kan bli en stege i din egen krib.",
+      mine: () => "De går till din egen krib, så inget går förlorat.",
+      theirsSafe: (c) => `De ligger långt ifrån varandra, så de ger ${c} väldigt lite.`,
+      theirs5: (c) => `En femma hjälper ${c}, men korten du behåller är värda ännu mer.`,
+      theirs: (c) => `Det ger ${c} lite, men din hand blir värd mer på det här sättet.`,
+    },
+    teachPeg: {
+      only: () => "Det är det enda kortet du kan lägga utan att gå över 31.",
+      thirtyone: () => "Exakt 31: 2 poäng!",
+      fifteen: () => "Summan blir 15: 2 poäng.",
+      pair: () => "Du parar deras kort: 2 poäng.",
+      pairRoyal: () => "Triss: 6 poäng!",
+      double: () => "Fyrtal: 12 poäng!",
+      run: (_c, r) => `Det blir en stege på ${r}: ${r} poäng.`,
+      leadLow: () => "Spela ut ett lågt kort: med 4 eller lägre kan inget de lägger bli 15.",
+      leadPair: () => "Spela ut ur ditt par: parar de kortet kan du göra triss för 6 poäng.",
+      lead: () => "Ett säkert utspel: det ger dem minst chans att få poäng.",
+      avoid: (c) => `Summan ${c}: du undviker 5 och 21, där vilken tia som helst ger dem poäng.`,
+      squeeze: (c) => `Summan ${c}: så nära 31 att de troligen måste säga pass.`,
+      safe: (c) => `Summan ${c}: av dina kort ger det här dem minst att få poäng med.`,
+    },
+    and: "och",
+  },
 };

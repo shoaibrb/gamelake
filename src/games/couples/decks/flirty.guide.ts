@@ -186,4 +186,50 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Czy ta gra jest nieprzyzwoita?", "Nie. Jest flirtująca, ale słodka: komplementy, przekomarzanie i romantyczne marzenia, wszystko w granicach PG-13. Możesz pominąć każdą kartę, na którą nie masz ochoty odpowiadać."],
     ],
   },
+  nl: {
+    intro:
+      "Flirterige vragen voor koppels is een gratis online kaartspel voor twee: lees een kaart hardop voor, beantwoord hem en geniet van de vonkjes die dat geeft. Speel op één telefoon die je heen en weer geeft, of samen online via een link, op elke telefoon of computer, zonder download en zonder account. Je vindt er lieve complimentjes, speels plagen en versierzinnen, en warme dagdromen over dates, kussen en langzaam dansen. 80 kaarten in 3 sets: Lief, Speels en Dichtbij.",
+    howTo: [
+      "Kies een set (of Mix) en hoeveel kaarten je wilt, en tik op Start. Op één telefoon geef je hem heen en weer; online gebruikt ieder zijn eigen telefoon.",
+      "Lees de kaart hardop voor. Wie de telefoon vasthoudt, mag beginnen, daarna wissel je.",
+      "Jullie antwoorden allebei, zo kort of lang als je wilt. Plaag elkaar, lach en zeg het lieve gewoon hardop.",
+      "Tik op Volgende kaart voor een nieuwe. Krijgt een kaart een geweldige reactie, blijf er dan even bij en vraag door.",
+      "Stop wanneer je wilt, en begin opnieuw met een andere set voor een andere sfeer.",
+    ],
+    tips: [
+      "Flirten draait om plezier, niet om presteren. Een grijns en een eerlijk antwoord winnen het van een perfecte openingszin.",
+      "Begin met Lief om op te warmen, ga naar Speels als je zit te giechelen en bewaar Dichtbij voor een rustig moment.",
+      "Sla elke kaart over die vanavond niet goed voelt. Er is geen druk en er worden geen punten geteld.",
+      "Probeer het op een eerste of tweede date, tijdens een belletje op afstand of op een gezellige avond thuis na jaren samen.",
+    ],
+    faq: [
+      ["Wat zijn goede flirterige vragen voor je partner?", "Goede vragen zijn warm en concreet: wat jullie als eerste aan elkaar opviel, welk compliment is blijven hangen of wat de beste openingszin zou zijn. Dit spel heeft er 80, van lief tot speels en romantisch."],
+      ["Kunnen we flirterige vragen online als koppel spelen?", "Ja. Kies Online, dan Speel tegen een vriend, en stuur je partner de link. Jullie spelen allebei op je eigen telefoon, dus het werkt ook voor een latrelatie."],
+      ["Is het gratis en hebben we een account nodig?", "Het is helemaal gratis, zonder download en zonder account. Het draait in de browser op elke telefoon, tablet of computer."],
+      ["Is dit spel expliciet?", "Nee. Het is flirterig maar lief: complimenten, geplaag en romantische dagdromen, hooguit PG-13. Je kunt elke kaart overslaan die je niet wilt beantwoorden."],
+    ],
+  },
+  sv: {
+    intro:
+      "Flörtiga frågor för par är ett gratis kortspel online för två: läs ett kort högt, svara och njut av gnistorna det väcker. Spela på en telefon som ni skickar fram och tillbaka, eller tillsammans online via en länk, från vilken telefon eller dator som helst, utan nedladdning och utan konto. Här finns söta komplimanger, lekfull retsamhet och raggningsrepliker samt varma drömmerier om dejter, kyssar och långsamma danser. 80 kort i 3 paket: Söta, Lekfulla och Nära.",
+    howTo: [
+      "Välj ett paket (eller Mix) och hur många kort du vill ha, och tryck sedan på Starta. På en telefon skickar ni den fram och tillbaka; online använder ni var sin telefon.",
+      "Läs kortet högt. Den som håller i telefonen kan börja, sedan byter ni.",
+      "Svara båda två, så mycket eller lite du vill. Reta varandra, skratta och säg det fina högt.",
+      "Tryck på Nästa kort för ett nytt. Om ett kort får en superreaktion kan ni stanna kvar och ställa en följdfråga.",
+      "Sluta när ni vill, och börja om med ett annat paket för en ny stämning.",
+    ],
+    tips: [
+      "Att flörta handlar om att ha kul, inte om att prestera. Ett leende och ett ärligt svar slår den perfekta repliken.",
+      "Börja med Söta för att värma upp, gå vidare till Lekfulla när ni fnissar och spara Nära till en lugn stund.",
+      "Hoppa över kort som inte känns rätt ikväll. Det finns ingen press och inga poäng.",
+      "Testa på en första eller andra dejt, i ett samtal på distans eller en myskväll hemma efter många år tillsammans.",
+    ],
+    faq: [
+      ["Vilka är bra flörtiga frågor att ställa till sin partner?", "Bra frågor är varma och konkreta: vad ni först la märke till hos varandra, vilken komplimang som fastnade eller vad den bästa raggningsrepliken skulle vara. Det här spelet har 80 sådana, från söta till lekfulla och romantiska."],
+      ["Kan vi spela flörtiga frågor online som par?", "Ja. Välj Online, sedan Spela mot en vän, och skicka länken till din partner. Ni spelar på varsin telefon, så det funkar även på distans."],
+      ["Är det gratis, och behöver vi ett konto?", "Det är helt gratis, utan nedladdning och utan konto. Det körs i webbläsaren på vilken telefon, surfplatta eller dator som helst."],
+      ["Är spelet vågat?", "Nej. Det är flörtigt men sött: komplimanger, käbbel och romantiska drömmerier, helt barnvänligt nog för tonåringar. Du kan hoppa över varje kort du inte vill svara på."],
+    ],
+  },
 };

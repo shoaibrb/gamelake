@@ -750,4 +750,186 @@ export const heartsStrings: Record<Locale, HeartsStrings> = {
       moon: "Idziesz po księżyc: bierz każdą lewę swoimi najmocniejszymi kartami!",
     },
   },
+  nl: {
+    help: "Geef 3 kaarten door en bekijk daarna kleur. Elke hartenkaart is 1 punt, de schoppenvrouw is 13. Pak alle 26 om de maan te schieten. Bij 100 punten wint de laagste score.",
+    names: ["Jij", "Hops", "Pip", "Shelly"],
+    passPick: (d) =>
+      d === "across"
+        ? "Kies 3 kaarten om aan de overkant door te geven."
+        : d === "left"
+          ? "Kies 3 kaarten om naar links door te geven."
+          : "Kies 3 kaarten om naar rechts door te geven.",
+    passBtn: "Doorgeven",
+    dir: { left: "Links", right: "Rechts", across: "Overkant", hold: "Houden" },
+    hold: "Deze ronde geef je niet door. De 2♣ komt uit!",
+    got: (n) => `${n} gaf je deze 3 kaarten.`,
+    waitPass: "Wachten tot de anderen doorgeven…",
+    lead2c: "Jij hebt de 2♣: speel hem uit om te beginnen!",
+    yourTurn: "Jouw beurt: tik op een kaart om te spelen.",
+    thinking: (n) => `${n} denkt na…`,
+    follow: "Kleur bekennen: speel een kaart van de kleur die is uitgespeeld.",
+    notBroken: "Harten mogen nog niet: speel een andere kleur uit.",
+    firstClean: "Geen punten in de eerste slag: speel iets anders.",
+    broken: "Harten zijn open!",
+    tookQueen: (n) => `${n} pakte de schoppenvrouw: 13 punten!`,
+    youQueen: "Au! Jij pakte de schoppenvrouw.",
+    youTook: (p) => (p === 1 ? "Je pakte 1 punt." : `Je pakte ${p} punten.`),
+    moonYou: "Je hebt de maan geschoten! Alle anderen krijgen 26.",
+    moonOther: (n) => `${n} schoot de maan! Alle anderen krijgen 26.`,
+    handOver: (n) => `Ronde ${n} voorbij`,
+    thisHand: "Deze ronde",
+    total: "Totaal",
+    nextHand: "Volgende ronde",
+    results: "Eindstand",
+    points: "Punten",
+    par: "Par",
+    dailyIntro: (p) => `De deal van vandaag: pak maximaal ${p} punten om de par te verslaan.`,
+    dailyWin: (pts, par) => `Score ${pts}, par ${par}: je hebt hem verslagen!`,
+    dailyLose: (pts, par) => `Score ${pts}, par ${par}. Net niet!`,
+    dailyAgain: "Speel een volledig spel",
+    wins: (n) => `${n} wint!`,
+    fast: "Snel",
+    moons: "Manen",
+    hands: "Rondes",
+    score: "Score",
+    resume: "Welkom terug! Je spel staat nog precies zoals je het achterliet.",
+    hopTakes: (n) => `${n} is weg, dus Hops speelt de kaarten over.`,
+    ready: "Wachten op de anderen…",
+    newHand: (n, d) =>
+      d === "hold"
+        ? `Ronde ${n}: niet doorgeven!`
+        : `Ronde ${n}: ${d === "left" ? "geef naar links door" : d === "right" ? "geef naar rechts door" : "geef naar de overkant door"}.`,
+    teachPass: {
+      queen:
+        "Geef de schoppenvrouw door: ze is 13 punten waard en je hebt niet genoeg lage schoppen om haar te verstoppen.",
+      bigSpade:
+        "Geef je hoge schoppen door: met schoppenaas of schoppenheer kun je de schoppenvrouw uiteindelijk zelf pakken.",
+      void: "Geef je korte kleur door: zonder die kleur kun je slechte kaarten kwijt als ze wordt uitgespeeld.",
+      bigHeart:
+        "Geef hoge harten door: ze winnen slagen, en slagen met harten kosten punten.",
+      high: "Geef hoge kaarten door: ze winnen slagen, en slagen kunnen punten bevatten.",
+      moon: "Wauw, wat een hand! Hou je harten en geef je laagste kaarten door: misschien schiet je wel de maan.",
+    },
+    teachPlay: {
+      twoClubs: "Wie klaveren 2 heeft, begint altijd de ronde.",
+      only: "Dit is de enige kaart die je mag spelen.",
+      duck: "Speel je hoogste kaart die nog lager is dan de winnende: je verliest de slag en bent een hoge kaart kwijt.",
+      firstTrick:
+        "Niemand mag punten weggooien in de eerste slag, dus het is een veilig moment om een hoge kaart kwijt te raken.",
+      lastClean:
+        "Je bent als laatste aan de beurt en deze slag bevat geen punten: pak hem met je hoogste kaart, helemaal gratis.",
+      mustWin:
+        "Al je kaarten zijn hoger, dus speel de laagste: iemand na jou kan hem nog steeds hoger spelen.",
+      dumpQueen:
+        "Je kunt niet bekennen: gooi de schoppenvrouw weg en geef haar 13 punten cadeau!",
+      dumpBigSpade:
+        "Je kunt niet bekennen: gooi je hoge schoppen weg, zodat je later de schoppenvrouw niet kunt pakken.",
+      dumpHeart:
+        "Je kunt niet bekennen: gooi een hoge hartenkaart weg zolang het kan.",
+      dumpHigh:
+        "Je kunt niet bekennen: gooi je gevaarlijkste hoge kaart weg.",
+      leadLow:
+        "Speel een lage kaart uit: iemand anders moet deze slag hoogstwaarschijnlijk winnen.",
+      leadSpades:
+        "Speel een lage schoppen uit: zo dwing je de schoppenvrouw eruit terwijl jij veilig zit.",
+      leadVoid:
+        "Speel je laatste kaart van deze kleur uit: de volgende keer dat die kleur wordt uitgespeeld, kun je een slechte kaart weggooien.",
+      stopMoon:
+        "Iemand pakt alle punten! Pak nu zelf een punt om te voorkomen dat ze de maan schieten.",
+      moon: "Je gaat voor de maan: win elke slag met je sterkste kaarten!",
+    },
+  },
+  sv: {
+    help: "Skicka vidare 3 kort och bekänn sedan färg. Varje hjärter är värt 1 poäng, spader dam 13. Ta alla 26 för att skjuta månen. Vid 100 vinner den med lägst poäng.",
+    names: ["Du", "Hops", "Pip", "Shelly"],
+    passPick: (d) =>
+      d === "across"
+        ? "Välj 3 kort att skicka över bordet."
+        : d === "left"
+          ? "Välj 3 kort att skicka åt vänster."
+          : "Välj 3 kort att skicka åt höger.",
+    passBtn: "Skicka",
+    dir: { left: "Vänster", right: "Höger", across: "Över", hold: "Behåll" },
+    hold: "Ingen passning i den här given. 2♣ spelar ut!",
+    got: (n) => `${n} skickade de här 3 korten till dig.`,
+    waitPass: "Väntar på att de andra ska skicka…",
+    lead2c: "Du har 2♣: spela ut den för att börja!",
+    yourTurn: "Din tur: tryck på ett kort för att spela det.",
+    thinking: (n) => `${n} funderar…`,
+    follow: "Bekänn färg: spela ett kort i samma färg som utspelet.",
+    notBroken: "Hjärter är inte brutet än: spela ut en annan färg.",
+    firstClean: "Inga poäng i första sticket: spela något annat.",
+    broken: "Hjärter är brutet!",
+    tookQueen: (n) => `${n} tog spader dam: 13 poäng!`,
+    youQueen: "Aj! Du tog spader dam.",
+    youTook: (p) => (p === 1 ? "Du tog 1 poäng." : `Du tog ${p} poäng.`),
+    moonYou: "Du sköt månen! Alla andra får 26.",
+    moonOther: (n) => `${n} sköt månen! Alla andra får 26.`,
+    handOver: (n) => `Giv ${n} är slut`,
+    thisHand: "Den här given",
+    total: "Totalt",
+    nextHand: "Nästa giv",
+    results: "Slutresultat",
+    points: "Poäng",
+    par: "Par",
+    dailyIntro: (p) => `Dagens giv: ta ${p} poäng eller färre för att slå par.`,
+    dailyWin: (pts, par) => `${pts} poäng, par ${par}: du slog det!`,
+    dailyLose: (pts, par) => `${pts} poäng, par ${par}. Så nära!`,
+    dailyAgain: "Spela ett helt spel",
+    wins: (n) => `${n} vinner!`,
+    fast: "Snabb",
+    moons: "Månskott",
+    hands: "Givar",
+    score: "Poäng",
+    resume: "Välkommen tillbaka! Ditt spel är precis som du lämnade det.",
+    hopTakes: (n) => `${n} har lämnat spelet, så Hops spelar deras kort.`,
+    ready: "Väntar på de andra…",
+    newHand: (n, d) =>
+      d === "hold"
+        ? `Giv ${n}: ingen passning!`
+        : d === "across"
+          ? `Giv ${n}: skicka över bordet.`
+          : d === "left"
+            ? `Giv ${n}: skicka åt vänster.`
+            : `Giv ${n}: skicka åt höger.`,
+    teachPass: {
+      queen:
+        "Skicka vidare spader dam: hon är värd 13 poäng, och du har inte tillräckligt många små spader för att gömma henne.",
+      bigSpade:
+        "Skicka vidare din höga spader: spader ess eller kung kan sluta med att fånga damen.",
+      void: "Skicka vidare din korta färg: när du inte har några kort kvar i den kan du kasta dåliga kort när den spelas ut.",
+      bigHeart:
+        "Skicka vidare höga hjärter: de vinner stick, och stick med hjärter kostar poäng.",
+      high: "Skicka vidare höga kort: de vinner stick, och stick kan innehålla poäng.",
+      moon: "Wow, vilken giv! Behåll dina hjärter och skicka dina minsta kort: du kan skjuta månen.",
+    },
+    teachPlay: {
+      twoClubs: "Den som har klöver 2 börjar alltid given.",
+      only: "Det här är det enda kort du får spela.",
+      duck: "Spela ditt högsta kort som ändå är lägre än det vinnande: du förlorar sticket men blir av med ett stort kort.",
+      firstTrick:
+        "Ingen får kasta poäng i första sticket, så det är ett tryggt tillfälle att bli av med ett högt kort.",
+      lastClean:
+        "Du spelar sist och sticket har inga poäng: ta hem det med ditt högsta kort, helt gratis.",
+      mustWin:
+        "Alla dina kort är högre, så spela det lägsta: någon efter dig kan fortfarande ta över.",
+      dumpQueen:
+        "Du kan inte bekänna färg: kasta spader dam och ge bort hennes 13 poäng!",
+      dumpBigSpade:
+        "Du kan inte bekänna färg: släng din höga spader så att den inte kan fånga damen senare.",
+      dumpHeart:
+        "Du kan inte bekänna färg: kasta ett högt hjärter medan du kan.",
+      dumpHigh:
+        "Du kan inte bekänna färg: kasta ditt farligaste höga kort.",
+      leadLow:
+        "Spela ut ett lågt kort: någon annan måste troligen ta det här sticket.",
+      leadSpades:
+        "Spela ut en liten spader: det hjälper till att tvinga fram spader dam medan du är trygg.",
+      leadVoid:
+        "Spela ut ditt sista kort i färgen: nästa gång den spelas ut kan du kasta ett dåligt kort.",
+      stopMoon:
+        "Någon tar alla poäng! Ta en poäng nu för att stoppa månskottet.",
+      moon: "Du går för månen: vinn varje stick med dina starkaste kort!",
+    },
+  },
 };

@@ -28,7 +28,7 @@ interface Env {
 
 type Me = { id: string; name: string; hat: string; level: number; banned: number };
 
-const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it"]);
+const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de", "pl", "it", "nl", "sv"]);
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), {

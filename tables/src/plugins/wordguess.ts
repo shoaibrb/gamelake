@@ -16,11 +16,15 @@ import ptA from "../../../src/games/wordguess/words/pt.answers.json";
 import ptV from "../../../src/games/wordguess/words/pt.valid.json";
 import trA from "../../../src/games/wordguess/words/tr.answers.json";
 import trV from "../../../src/games/wordguess/words/tr.valid.json";
+import nlA from "../../../src/games/wordguess/words/nl.answers.json";
+import nlV from "../../../src/games/wordguess/words/nl.valid.json";
+import svA from "../../../src/games/wordguess/words/sv.answers.json";
+import svV from "../../../src/games/wordguess/words/sv.valid.json";
 import type { RacePlugin } from "./types";
 
 /** The game's own lists: answers (most common first) and every word it accepts as a guess. */
-const ANSWERS: Record<Locale, string[]> = { en: enA, es: esA, pt: ptA, tr: trA, fr: frA, de: deA, it: itA, pl: plA };
-const VALID: Record<Locale, string[]> = { en: enV, es: esV, pt: ptV, tr: trV, fr: frV, de: deV, it: itV, pl: plV };
+const ANSWERS: Record<Locale, string[]> = { en: enA, es: esA, pt: ptA, tr: trA, fr: frA, de: deA, it: itA, pl: plA, nl: nlA, sv: svA };
+const VALID: Record<Locale, string[]> = { en: enV, es: esV, pt: ptV, tr: trV, fr: frV, de: deV, it: itV, pl: plV, nl: nlV, sv: svV };
 const validSets = new Map<Locale, Set<string>>();
 const validSet = (l: Locale) => {
   let v = validSets.get(l);

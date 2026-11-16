@@ -117,6 +117,32 @@ const raw: Record<Locale, KidsTheme[]> = {
     { id: "sky", name: "Na niebie", words: [["SŁOŃCE", "☀️"], ["KSIĘŻYC", "🌙"], ["GWIAZDA", "⭐"], ["CHMURA", "☁️"], ["KOMETA", "☄️"], ["ŚNIEG", "❄️"], ["WIATR", "🌬️"], ["TĘCZA", "🌈"], ["BURZA", "⛈️"], ["PLANETA", "🪐"]] },
     { id: "go", name: "Pojazdy", words: [["AUTO", "🚗"], ["AUTOBUS", "🚌"], ["ROWER", "🚲"], ["POCIĄG", "🚆"], ["SAMOLOT", "✈️"], ["ŁÓDKA", "⛵"], ["CIĘŻARÓWKA", "🚚"], ["RAKIETA", "🚀"], ["TAKSÓWKA", "🚕"], ["STATEK", "🚢"]] },
   ],
+  nl: [
+    { id: "pets", name: "Huisdieren", words: [["KAT", "🐱"], ["HOND", "🐶"], ["VIS", "🐟"], ["VOGEL", "🐦"], ["KONIJN", "🐰"], ["MUIS", "🐭"], ["SCHILDPAD", "🐢"], ["PONY", "🐴"], ["PAPEGAAI", "🦜"], ["HAMSTER", "🐹"]] },
+    { id: "farm", name: "Op de boerderij", words: [["KOE", "🐮"], ["KALKOEN", "🦃"], ["KIP", "🐔"], ["SCHAAP", "🐑"], ["GEIT", "🐐"], ["EEND", "🦆"], ["PAARD", "🐴"], ["KUIKEN", "🐥"], ["MAIS", "🌽"], ["TRACTOR", "🚜"]] },
+    { id: "zoo", name: "In de dierentuin", words: [["LEEUW", "🦁"], ["TIJGER", "🐯"], ["BEER", "🐻"], ["AAP", "🐵"], ["ZEBRA", "🦓"], ["PANDA", "🐼"], ["VOS", "🦊"], ["WOLF", "🐺"], ["UIL", "🦉"], ["SLANG", "🐍"]] },
+    { id: "sea", name: "In de zee", words: [["WALVIS", "🐳"], ["KRAB", "🦀"], ["HAAI", "🦈"], ["ZEEHOND", "🦭"], ["OCTOPUS", "🐙"], ["SCHELP", "🐚"], ["BOOT", "⛵"], ["GOLF", "🌊"], ["DOLFIJN", "🐬"], ["VIS", "🐟"]] },
+    { id: "fruit", name: "Fruit", words: [["APPEL", "🍎"], ["PEER", "🍐"], ["DRUIF", "🍇"], ["CITROEN", "🍋"], ["MELOEN", "🍈"], ["KIWI", "🥝"], ["BANAAN", "🍌"], ["KERS", "🍒"], ["PERZIK", "🍑"], ["MANGO", "🥭"]] },
+    { id: "food", name: "Lekker eten", words: [["TAART", "🎂"], ["PIZZA", "🍕"], ["BROOD", "🍞"], ["MELK", "🥛"], ["PASTA", "🍝"], ["RIJST", "🍚"], ["SOEP", "🍲"], ["KAAS", "🧀"], ["KOEKJE", "🍪"], ["HONING", "🍯"]] },
+    { id: "toys", name: "Speelgoed", words: [["BAL", "⚽"], ["VLIEGER", "🪁"], ["TROMMEL", "🥁"], ["KNUFFEL", "🧸"], ["ROBOT", "🤖"], ["TREIN", "🚂"], ["PUZZEL", "🧩"], ["DOBBELSTEEN", "🎲"], ["SKATES", "🛼"], ["BLOKKEN", "🧱"]] },
+    { id: "colors", name: "Kleuren", words: [["ROOD", "🔴"], ["BLAUW", "🔵"], ["GROEN", "🟢"], ["GEEL", "🟡"], ["ROZE", "💗"], ["PAARS", "🟣"], ["ORANJE", "🟠"], ["BRUIN", "🟤"], ["ZWART", "⚫"], ["WIT", "⚪"]] },
+    { id: "bugs", name: "Beestjes", words: [["MIER", "🐜"], ["BIJ", "🐝"], ["SLAK", "🐌"], ["SPIN", "🕷️"], ["WORM", "🪱"], ["VLIEG", "🪰"], ["KRIEKJE", "🦗"], ["KEVER", "🐞"], ["MUG", "🦟"]] },
+    { id: "sky", name: "In de lucht", words: [["ZON", "☀️"], ["MAAN", "🌙"], ["STER", "⭐"], ["WOLK", "☁️"], ["KOMEET", "☄️"], ["SNEEUW", "❄️"], ["WIND", "🌬️"], ["REGENBOOG", "🌈"], ["ONWEER", "⛈️"], ["PLANEET", "🪐"]] },
+    { id: "go", name: "Op weg", words: [["AUTO", "🚗"], ["BUS", "🚌"], ["FIETS", "🚲"], ["TREIN", "🚆"], ["VLIEGTUIG", "✈️"], ["BOOT", "⛵"], ["TRUCK", "🚚"], ["RAKET", "🚀"], ["TAXI", "🚕"], ["SCHIP", "🚢"]] },
+  ],
+  sv: [
+    { id: "pets", name: "Husdjur", words: [["KATT", "🐱"], ["HUND", "🐶"], ["FISK", "🐟"], ["FÅGEL", "🐦"], ["KANIN", "🐰"], ["MUS", "🐭"], ["SKÖLDPADDA", "🐢"], ["PONNY", "🐴"], ["PAPEGOJA", "🦜"], ["HAMSTER", "🐹"]] },
+    { id: "farm", name: "På gården", words: [["KO", "🐮"], ["KALKON", "🦃"], ["HÖNA", "🐔"], ["FÅR", "🐑"], ["GET", "🐐"], ["ANDA", "🦆"], ["HÄST", "🐴"], ["ÄGG", "🥚"], ["MAJS", "🌽"], ["TRAKTOR", "🚜"]] },
+    { id: "zoo", name: "På zoo", words: [["LEJON", "🦁"], ["TIGER", "🐯"], ["BJÖRN", "🐻"], ["APA", "🐵"], ["ZEBRA", "🦓"], ["PANDA", "🐼"], ["RÄV", "🦊"], ["VARG", "🐺"], ["UGGLA", "🦉"], ["ORM", "🐍"]] },
+    { id: "sea", name: "I havet", words: [["VAL", "🐳"], ["KRABBA", "🦀"], ["HAJ", "🦈"], ["SÄL", "🦭"], ["BLÄCKFISK", "🐙"], ["MUSSLA", "🐚"], ["BÅT", "⛵"], ["VÅG", "🌊"], ["DELFIN", "🐬"], ["FISK", "🐟"]] },
+    { id: "fruit", name: "Frukt", words: [["ÄPPLE", "🍎"], ["PÄRON", "🍐"], ["DRUVA", "🍇"], ["CITRON", "🍋"], ["MELON", "🍈"], ["KIWI", "🥝"], ["BANAN", "🍌"], ["KÖRSBÄR", "🍒"], ["PERSIKA", "🍑"], ["MANGO", "🥭"]] },
+    { id: "food", name: "Mumsig mat", words: [["TÅRTA", "🎂"], ["PIZZA", "🍕"], ["BRÖD", "🍞"], ["MJÖLK", "🥛"], ["ÄGG", "🥚"], ["RIS", "🍚"], ["SOPPA", "🍲"], ["OST", "🧀"], ["KEX", "🍪"], ["HONUNG", "🍯"]] },
+    { id: "toys", name: "Leksaker", words: [["BOLL", "⚽"], ["DRAKE", "🪁"], ["TRUMMA", "🥁"], ["NALLE", "🧸"], ["ROBOT", "🤖"], ["TÅG", "🚂"], ["PUSSEL", "🧩"], ["TÄRNING", "🎲"], ["SKRIDSKOR", "🛼"], ["KLOSSAR", "🧱"]] },
+    { id: "colors", name: "Färger", words: [["RÖD", "🔴"], ["BLÅ", "🔵"], ["GRÖN", "🟢"], ["GUL", "🟡"], ["ROSA", "💗"], ["LILA", "🟣"], ["ORANGE", "🟠"], ["BRUN", "🟤"], ["SVART", "⚫"], ["VIT", "⚪"]] },
+    { id: "bugs", name: "Småkryp", words: [["MYRA", "🐜"], ["BI", "🐝"], ["SNÄCKA", "🐌"], ["SPINDEL", "🕷️"], ["MASK", "🪱"], ["FLUGA", "🪰"], ["SYRSA", "🦗"], ["FJÄRIL", "🦋"], ["MYGGA", "🦟"]] },
+    { id: "sky", name: "På himlen", words: [["SOL", "☀️"], ["MÅNE", "🌙"], ["STJÄRNA", "⭐"], ["MOLN", "☁️"], ["KOMET", "☄️"], ["SNÖ", "❄️"], ["VIND", "🌬️"], ["REGNBÅGE", "🌈"], ["STORM", "⛈️"], ["PLANET", "🪐"]] },
+    { id: "go", name: "Fordon", words: [["BIL", "🚗"], ["BUSS", "🚌"], ["CYKEL", "🚲"], ["TÅG", "🚆"], ["FLYGPLAN", "✈️"], ["BÅT", "⛵"], ["LASTBIL", "🚚"], ["RAKET", "🚀"], ["TAXI", "🚕"], ["SKEPP", "🚢"]] },
+  ],
 };
 
 /** The kids' themes in the shape the generator takes. */

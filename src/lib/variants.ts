@@ -78,6 +78,8 @@ export const variants: Variant[] = [
       de: "Solitär 3 Karten",
       it: "Solitario Klondike a 3 carte",
       pl: "Pasjans Klondike 3 karty",
+      nl: "Klondike Patience 3 kaarten",
+      sv: "Patiens med 3 kort",
     },
     slug: {
       en: "klondike-solitaire-turn-3",
@@ -88,6 +90,8 @@ export const variants: Variant[] = [
       de: "solitaer-3-karten",
       it: "solitario-klondike-3-carte",
       pl: "pasjans-klondike-3-karty",
+      nl: "klondike-patience-3-kaarten",
+      sv: "patiens-3-kort",
     },
     blurb: {
       en: "Classic Klondike, three cards at a time. Every deal can be won.",
@@ -98,6 +102,8 @@ export const variants: Variant[] = [
       de: "Klassisches Klondike, drei Karten auf einmal. Jedes Spiel ist lösbar.",
       it: "Il classico Klondike, tre carte alla volta. Ogni mano si può vincere.",
       pl: "Klasyczny Klondike, dobierasz po trzy karty. Każde rozdanie da się wygrać.",
+      nl: "Klassieke Klondike, steeds drie kaarten tegelijk. Elke deal is te winnen.",
+      sv: "Klassisk Klondike, tre kort i taget. Varje giv går att vinna.",
     },
     seo: {
       en: {
@@ -132,6 +138,14 @@ export const variants: Variant[] = [
         title: "Pasjans Klondike 3 karty: graj online za darmo",
         description: "Zagraj w Pasjans Klondike z dobieraniem 3 kart online za darmo. Każde rozdanie da się wygrać, do tego Cofnij i przycisk Naucz mnie. Bez pobierania.",
       },
+      nl: {
+        title: "Klondike Patience 3 kaarten: gratis online",
+        description: "Speel Klondike Patience met 3 kaarten gratis online. Elke deal is winbaar, met Ongedaan maken en Leer het me. Op telefoon of pc, zonder download.",
+      },
+      sv: {
+        title: "Patiens 3 kort: spela gratis online",
+        description: "Spela patiens (Klondike) med 3 kort gratis online. Varje giv går att vinna, med Ångra och en Lär mig-knapp. Mobil eller dator, ingen nedladdning.",
+      },
     },
   },
   {
@@ -146,6 +160,8 @@ export const variants: Variant[] = [
       de: "Spider Solitär 4 Farben",
       it: "Solitario Spider a 4 semi",
       pl: "Pasjans Pająk 4 kolory",
+      nl: "Spider Solitaire 4 kleuren",
+      sv: "Harpan 4 färger",
     },
     slug: {
       en: "spider-solitaire-4-suits",
@@ -156,6 +172,8 @@ export const variants: Variant[] = [
       de: "spider-solitaer-4-farben",
       it: "solitario-spider-4-semi",
       pl: "pasjans-pajak-4-kolory",
+      nl: "spider-solitaire-4-kleuren",
+      sv: "harpan-4-farger",
     },
     blurb: {
       en: "The hardest Spider: all four suits, two decks, ten columns.",
@@ -166,6 +184,8 @@ export const variants: Variant[] = [
       de: "Das schwerste Spider: alle vier Farben, zwei Decks, zehn Spalten.",
       it: "Lo Spider più difficile: tutti e quattro i semi, due mazzi, dieci colonne.",
       pl: "Najtrudniejszy Pająk: cztery kolory, dwie talie, dziesięć kolumn.",
+      nl: "De moeilijkste Spider: alle vier de kleuren, twee decks, tien kolommen.",
+      sv: "Den svåraste Harpan: alla fyra färger, två kortlekar, tio kolumner.",
     },
     seo: {
       en: {
@@ -200,6 +220,14 @@ export const variants: Variant[] = [
         title: "Pasjans Pająk 4 kolory: graj online za darmo",
         description: "Pasjans Pająk na 4 kolory online za darmo: wersja dla ekspertów, z nieograniczonym Cofnij i przyciskiem Naucz mnie. Bez pobierania.",
       },
+      nl: {
+        title: "Spider Solitaire 4 kleuren: gratis online",
+        description: "Speel Spider Solitaire met 4 kleuren gratis online: de expertversie met onbeperkt ongedaan maken en Leer het me voor een goede zet. Geen download.",
+      },
+      sv: {
+        title: "Harpan 4 färger: spela gratis online",
+        description: "Spela Harpan med 4 färger gratis online: expertversionen, med obegränsad Ångra och en Lär mig-knapp som visar ett bra drag. Ingen nedladdning.",
+      },
     },
   },
   {
@@ -214,6 +242,8 @@ export const variants: Variant[] = [
       de: "Spider Solitär 1 Farbe",
       it: "Solitario Spider a 1 seme",
       pl: "Pasjans Pająk 1 kolor",
+      nl: "Spider Solitaire 1 kleur",
+      sv: "Harpan 1 färg",
     },
     slug: {
       en: "spider-solitaire-1-suit",
@@ -224,6 +254,8 @@ export const variants: Variant[] = [
       de: "spider-solitaer-1-farbe",
       it: "solitario-spider-1-seme",
       pl: "pasjans-pajak-1-kolor",
+      nl: "spider-solitaire-1-kleur",
+      sv: "harpan-1-farg",
     },
     blurb: {
       en: "Relaxed Spider with one suit: the best way to learn.",
@@ -234,6 +266,8 @@ export const variants: Variant[] = [
       de: "Entspanntes Spider mit einer Farbe: ideal zum Lernen.",
       it: "Spider rilassante con un solo seme: il modo migliore per imparare.",
       pl: "Spokojny Pająk z jednym kolorem: najlepszy sposób na naukę.",
+      nl: "Ontspannen Spider met één kleur: de beste manier om te leren.",
+      sv: "Avslappnad Harpan med en färg: det bästa sättet att lära sig.",
     },
     seo: {
       en: {
@@ -268,6 +302,14 @@ export const variants: Variant[] = [
         title: "Pasjans Pająk 1 kolor: graj online za darmo",
         description: "Zagraj w Pasjans Pająk na 1 kolor online za darmo: spokojna wersja, idealna do nauki. Nieograniczone Cofnij i podpowiedzi od Hops. Bez pobierania.",
       },
+      nl: {
+        title: "Spider Solitaire 1 kleur: gratis online",
+        description: "Speel Spider Solitaire met 1 kleur gratis online: de relaxte versie, ideaal om te leren. Onbeperkt ongedaan maken en hints van Hops. Geen download.",
+      },
+      sv: {
+        title: "Harpan 1 färg: spela gratis online",
+        description: "Spela Harpan med 1 färg gratis online: den lugna versionen, perfekt för att lära sig. Obegränsad Ångra och tips från Hops. Ingen nedladdning.",
+      },
     },
   },
   {
@@ -282,6 +324,8 @@ export const variants: Variant[] = [
       de: "Schweres Suchsel",
       it: "Cerca parole difficile",
       pl: "Trudna wykreślanka",
+      nl: "Moeilijke woordzoeker",
+      sv: "Svår ordletare",
     },
     slug: {
       en: "hard-word-search",
@@ -292,6 +336,8 @@ export const variants: Variant[] = [
       de: "suchsel-schwer",
       it: "cerca-parole-difficile",
       pl: "trudna-wykreslanka",
+      nl: "moeilijke-woordzoeker",
+      sv: "svar-ordletare",
     },
     blurb: {
       en: "Big grids, words in all 8 directions and decoys to trip you up.",
@@ -302,6 +348,8 @@ export const variants: Variant[] = [
       de: "Große Gitter, Wörter in alle 8 Richtungen und fiese Köder.",
       it: "Griglie grandi, parole in tutte e 8 le direzioni e lettere esca per metterti in difficoltà.",
       pl: "Duże plansze, słowa w 8 kierunkach i podchwytliwe zmyłki.",
+      nl: "Grote rasters, woorden in alle 8 richtingen en valse woorden die je op het verkeerde been zetten.",
+      sv: "Stora rutnät, ord i alla 8 riktningar och villospår som försöker lura dig.",
     },
     seo: {
       en: {
@@ -336,6 +384,14 @@ export const variants: Variant[] = [
         title: "Trudna wykreślanka online za darmo",
         description: "Trudna wykreślanka za darmo online: plansze 12×12 i 14×14, słowa od tyłu i po skosie oraz zmylające litery. Na telefonie i komputerze.",
       },
+      nl: {
+        title: "Moeilijke woordzoekers: gratis online spelen",
+        description: "Moeilijke woordzoekers gratis online: rasters van 12×12 en 14×14, woorden achterstevoren en diagonaal, plus nepletters. Op telefoon of pc, geen download.",
+      },
+      sv: {
+        title: "Svåra ordletare: spela gratis online",
+        description: "Svåra ordletare gratis online: rutnät på 12×12 och 14×14, ord baklänges och diagonalt samt lurbokstäver. Spela på mobil eller dator, utan nedladdning.",
+      },
     },
   },
   {
@@ -350,6 +406,8 @@ export const variants: Variant[] = [
       de: "Suchsel für Kinder",
       it: "Cerca parole per bambini",
       pl: "Wykreślanka dla dzieci",
+      nl: "Woordzoeker voor kinderen",
+      sv: "Ordletare för barn",
     },
     slug: {
       en: "word-search-for-kids",
@@ -360,6 +418,8 @@ export const variants: Variant[] = [
       de: "suchsel-fuer-kinder",
       it: "cerca-parole-per-bambini",
       pl: "wykreslanka-dla-dzieci",
+      nl: "woordzoeker-voor-kinderen",
+      sv: "ordletare-for-barn",
     },
     blurb: {
       en: "Big letters, short words and a picture for every word.",
@@ -370,6 +430,8 @@ export const variants: Variant[] = [
       de: "Große Buchstaben, kurze Wörter und ein Bild zu jedem Wort.",
       it: "Lettere grandi, parole corte e un’immagine per ogni parola.",
       pl: "Duże litery, krótkie słowa i obrazek do każdego słowa.",
+      nl: "Grote letters, korte woorden en bij elk woord een plaatje.",
+      sv: "Stora bokstäver, korta ord och en bild till varje ord.",
     },
     seo: {
       en: {
@@ -404,6 +466,14 @@ export const variants: Variant[] = [
         title: "Wykreślanka dla dzieci online za darmo",
         description: "Darmowa wykreślanka dla dzieci: duże litery, krótkie słowa z obrazkami i motywy jak zwierzęta, kolory i zabawki. Wygodna na telefonie i tablecie.",
       },
+      nl: {
+        title: "Woordzoeker voor kinderen: gratis online",
+        description: "Gratis woordzoeker voor kinderen: grote letters, korte woorden met een plaatje en thema's als dieren, kleuren en speelgoed. Fijn op telefoon of tablet.",
+      },
+      sv: {
+        title: "Ordletare för barn: gratis pussel online",
+        description: "Gratis ordletare för barn: stora bokstäver, korta ord med en bild var och teman som djur, färger och leksaker. Lätt att spela på mobil eller surfplatta.",
+      },
     },
   },
   {
@@ -418,6 +488,8 @@ export const variants: Variant[] = [
       de: "Europa-Länder-Quiz",
       it: "Cartina muta Europa: quiz",
       pl: "Mapa Europy quiz",
+      nl: "Topografie quiz Europa",
+      sv: "Länder i Europa quiz",
     },
     slug: {
       en: "europe-map-quiz",
@@ -428,6 +500,8 @@ export const variants: Variant[] = [
       de: "europa-laender-quiz",
       it: "cartina-muta-europa-quiz",
       pl: "mapa-europy-quiz",
+      nl: "topografie-europa",
+      sv: "lander-i-europa-quiz",
     },
     blurb: {
       en: "Tap the countries of Europe on the map, from Russia to Vatican City, level by level.",
@@ -438,6 +512,8 @@ export const variants: Variant[] = [
       de: "Tippe die Länder Europas auf der Karte an, von Russland bis zur Vatikanstadt, Level für Level.",
       it: "Tocca gli stati d’Europa sulla cartina muta, dalla Russia alla Città del Vaticano, livello dopo livello.",
       pl: "Wskaż na mapie państwa Europy, od Rosji po Watykan, poziom po poziomie.",
+      nl: "Tik de landen van Europa aan op de kaart, van Rusland tot Vaticaanstad, level voor level.",
+      sv: "Tryck på Europas länder på kartan, från Ryssland till Vatikanstaten, nivå för nivå.",
     },
     seo: {
       en: {
@@ -472,6 +548,14 @@ export const variants: Variant[] = [
         title: "Mapa Europy quiz: państwa Europy na mapie",
         description: "Znajdź na mapie wszystkie 46 państw Europy, od ogromnej Rosji po maleńki Watykan. Dotykaj, przybliżaj, przechodź poziomy albo wpisuj nazwy. Za darmo.",
       },
+      nl: {
+        title: "Topografie Europa: quiz landen van Europa",
+        description: "Zoek alle 46 landen van Europa op de kaart, van Rusland tot piepklein Vaticaanstad. Tik, zoom, haal levels van 10 of typ de namen op Moeilijk. Gratis.",
+      },
+      sv: {
+        title: "Länder i Europa quiz: hitta alla på kartan",
+        description: "Hitta alla 46 länder i Europa på kartan, från Ryssland till Vatikanstaten. Tryck, zooma och klara nivåer om 10, eller skriv namnen på Svår. Gratis.",
+      },
     },
   },
   {
@@ -486,6 +570,8 @@ export const variants: Variant[] = [
       de: "Afrika-Länder-Quiz",
       it: "Cartina Africa: quiz",
       pl: "Mapa Afryki quiz",
+      nl: "Topografie quiz Afrika",
+      sv: "Länder i Afrika quiz",
     },
     slug: {
       en: "africa-map-quiz",
@@ -496,6 +582,8 @@ export const variants: Variant[] = [
       de: "afrika-laender-quiz",
       it: "cartina-africa-quiz",
       pl: "mapa-afryki-quiz",
+      nl: "topografie-afrika",
+      sv: "lander-i-afrika-quiz",
     },
     blurb: {
       en: "Tap all 54 countries of Africa on the map, level by level.",
@@ -506,6 +594,8 @@ export const variants: Variant[] = [
       de: "Tippe alle 54 Länder Afrikas auf der Karte an, Level für Level.",
       it: "Tocca tutti i 54 stati dell’Africa sulla cartina, livello dopo livello.",
       pl: "Wskaż na mapie wszystkie 54 państwa Afryki, poziom po poziomie.",
+      nl: "Tik alle 54 landen van Afrika aan op de kaart, level voor level.",
+      sv: "Tryck på Afrikas alla 54 länder på kartan, nivå för nivå.",
     },
     seo: {
       en: {
@@ -540,6 +630,14 @@ export const variants: Variant[] = [
         title: "Mapa Afryki quiz: wszystkie 54 państwa Afryki",
         description: "Znajdź na mapie wszystkie 54 państwa Afryki, od Algierii po Seszele. Dotykaj, przybliżaj, przechodź poziomy po 10 albo nazywaj je w trybie Trudnym.",
       },
+      nl: {
+        title: "Topografie Afrika: alle 54 landen van Afrika",
+        description: "Zoek alle 54 landen van Afrika op de kaart, van Algerije tot de Seychellen. Tik, zoom, haal levels van 10 of typ de namen op Moeilijk. Gratis te spelen.",
+      },
+      sv: {
+        title: "Länder i Afrika quiz: alla 54 länder",
+        description: "Hitta alla 54 länder i Afrika på kartan, från Algeriet till Seychellerna. Tryck, zooma och klara nivåer om 10, eller skriv namnen på Svår. Gratis.",
+      },
     },
   },
   {
@@ -554,6 +652,8 @@ export const variants: Variant[] = [
       de: "Asien-Länder-Quiz",
       it: "Cartina Asia: quiz",
       pl: "Mapa Azji quiz",
+      nl: "Topografie quiz Azië",
+      sv: "Länder i Asien quiz",
     },
     slug: {
       en: "asia-map-quiz",
@@ -564,6 +664,8 @@ export const variants: Variant[] = [
       de: "asien-laender-quiz",
       it: "cartina-asia-quiz",
       pl: "mapa-azji-quiz",
+      nl: "topografie-azie",
+      sv: "lander-i-asien-quiz",
     },
     blurb: {
       en: "Tap the countries of Asia on the map, from Türkiye to Japan.",
@@ -574,6 +676,8 @@ export const variants: Variant[] = [
       de: "Tippe die Länder Asiens auf der Karte an, von der Türkei bis Japan.",
       it: "Tocca gli stati dell’Asia sulla cartina, dalla Turchia al Giappone.",
       pl: "Wskaż na mapie państwa Azji, od Turcji po Japonię.",
+      nl: "Tik de landen van Azië aan op de kaart, van Turkije tot Japan.",
+      sv: "Tryck på Asiens länder på kartan, från Turkiet till Japan.",
     },
     seo: {
       en: {
@@ -608,6 +712,14 @@ export const variants: Variant[] = [
         title: "Mapa Azji quiz: państwa Azji na mapie",
         description: "Znajdź na mapie 48 państw Azji, od Turcji po Japonię i od Rosji po Indonezję. Dotykaj, przybliżaj, przechodź poziomy po 10 albo wpisuj nazwy.",
       },
+      nl: {
+        title: "Topografie Azië: quiz landen van Azië",
+        description: "Zoek de 48 landen van Azië op de kaart, van Turkije tot Japan en van Rusland tot Indonesië. Tik, zoom, haal levels van 10 of typ op Moeilijk.",
+      },
+      sv: {
+        title: "Länder i Asien quiz: hitta alla på kartan",
+        description: "Hitta Asiens 48 länder på kartan, från Turkiet till Japan och från Ryssland till Indonesien. Tryck, zooma, klara nivåer om 10 eller skriv på Svår.",
+      },
     },
   },
   {
@@ -622,6 +734,8 @@ export const variants: Variant[] = [
       de: "Naher Osten Karte: Länder-Quiz",
       it: "Cartina Medio Oriente: quiz",
       pl: "Mapa Bliskiego Wschodu quiz",
+      nl: "Topografie quiz Midden-Oosten",
+      sv: "Länder i Mellanöstern quiz",
     },
     slug: {
       en: "middle-east-map-quiz",
@@ -632,6 +746,8 @@ export const variants: Variant[] = [
       de: "naher-osten-karte-quiz",
       it: "cartina-medio-oriente-quiz",
       pl: "mapa-bliskiego-wschodu-quiz",
+      nl: "topografie-midden-oosten",
+      sv: "lander-i-mellanostern-quiz",
     },
     blurb: {
       en: "Tap the 16 countries of the Middle East on the map.",
@@ -642,6 +758,8 @@ export const variants: Variant[] = [
       de: "Tippe die 16 Länder des Nahen Ostens auf der Karte an.",
       it: "Tocca i 16 stati del Medio Oriente sulla cartina.",
       pl: "Wskaż na mapie 16 państw Bliskiego Wschodu.",
+      nl: "Tik de 16 landen van het Midden-Oosten aan op de kaart.",
+      sv: "Tryck på Mellanösterns 16 länder på kartan.",
     },
     seo: {
       en: {
@@ -676,6 +794,14 @@ export const variants: Variant[] = [
         title: "Mapa Bliskiego Wschodu quiz: 16 państw",
         description: "Znajdź na mapie 16 państw Bliskiego Wschodu, od Egiptu i Turcji po Iran i Oman. Dotykaj, przybliżaj, przechodź poziomy albo wpisuj nazwy w trybie Trudnym.",
       },
+      nl: {
+        title: "Topografie Midden-Oosten: vind elk land",
+        description: "Zoek de 16 landen van het Midden-Oosten op de kaart, van Egypte en Turkije tot Iran en Oman. Tik, zoom, haal levels of typ de namen op Moeilijk.",
+      },
+      sv: {
+        title: "Länder i Mellanöstern quiz: hitta alla 16",
+        description: "Hitta Mellanösterns 16 länder på kartan, från Egypten och Turkiet till Iran och Oman. Tryck, zooma, klara nivåer eller skriv namnen på Svår.",
+      },
     },
   },
   {
@@ -690,6 +816,8 @@ export const variants: Variant[] = [
       de: "Nordamerika Karte: Länder-Quiz",
       it: "Cartina America del Nord: quiz",
       pl: "Mapa Ameryki Północnej quiz",
+      nl: "Topografie quiz Noord-Amerika",
+      sv: "Länder i Nordamerika quiz",
     },
     slug: {
       en: "north-america-map-quiz",
@@ -700,6 +828,8 @@ export const variants: Variant[] = [
       de: "nordamerika-karte-quiz",
       it: "cartina-america-del-nord-quiz",
       pl: "mapa-ameryki-polnocnej-quiz",
+      nl: "topografie-noord-amerika",
+      sv: "lander-i-nordamerika-quiz",
     },
     blurb: {
       en: "Tap the 23 countries of North America, Central America and the Caribbean.",
@@ -710,6 +840,8 @@ export const variants: Variant[] = [
       de: "Tippe die 23 Länder Nordamerikas, Mittelamerikas und der Karibik an.",
       it: "Tocca i 23 stati dell’America del Nord, dell’America Centrale e dei Caraibi.",
       pl: "Wskaż 23 państwa Ameryki Północnej, Ameryki Środkowej i Karaibów.",
+      nl: "Tik de 23 landen van Noord-Amerika, Midden-Amerika en het Caribisch gebied aan.",
+      sv: "Tryck på de 23 länderna i Nordamerika, Centralamerika och Karibien.",
     },
     seo: {
       en: {
@@ -744,6 +876,14 @@ export const variants: Variant[] = [
         title: "Mapa Ameryki Północnej quiz: 23 państwa",
         description: "Znajdź na mapie 23 państwa Ameryki Północnej: Kanadę, USA, Meksyk, Amerykę Środkową i wyspy Karaibów. Dotykaj, przybliżaj i przechodź poziomy.",
       },
+      nl: {
+        title: "Topografie Noord-Amerika: alle 23 landen",
+        description: "Zoek de 23 landen van Noord-Amerika op de kaart: Canada, de VS, Mexico, Midden-Amerika en de Caribische eilanden. Tik, zoom en haal levels.",
+      },
+      sv: {
+        title: "Länder i Nordamerika quiz: alla 23 länder",
+        description: "Hitta Nordamerikas 23 länder på kartan: Kanada, USA, Mexiko, Centralamerika och öarna i Karibien. Tryck, zooma och klara nivåer.",
+      },
     },
   },
   {
@@ -758,6 +898,8 @@ export const variants: Variant[] = [
       de: "Mittelamerika & Karibik Karte: Quiz",
       it: "Cartina America Centrale e Caraibi: quiz",
       pl: "Mapa Ameryki Środkowej i Karaibów",
+      nl: "Topografie quiz Midden-Amerika en Caribisch gebied",
+      sv: "Centralamerika och Karibien quiz",
     },
     slug: {
       en: "central-america-caribbean-map-quiz",
@@ -768,6 +910,8 @@ export const variants: Variant[] = [
       de: "mittelamerika-karibik-karte-quiz",
       it: "cartina-america-centrale-quiz",
       pl: "mapa-ameryki-srodkowej-quiz",
+      nl: "topografie-midden-amerika-caribisch-gebied",
+      sv: "centralamerika-karibien-quiz",
     },
     blurb: {
       en: "Tap the 7 countries of Central America and the 13 Caribbean island nations.",
@@ -778,6 +922,8 @@ export const variants: Variant[] = [
       de: "Tippe die 7 Länder Mittelamerikas und die 13 Inselstaaten der Karibik an.",
       it: "Tocca i 7 stati dell’America Centrale e i 13 stati insulari dei Caraibi.",
       pl: "Wskaż 7 państw Ameryki Środkowej i 13 wyspiarskich państw Karaibów.",
+      nl: "Tik de 7 landen van Midden-Amerika en de 13 eilandstaten van het Caribisch gebied aan.",
+      sv: "Tryck på Centralamerikas 7 länder och de 13 önationerna i Karibien.",
     },
     seo: {
       en: {
@@ -812,6 +958,14 @@ export const variants: Variant[] = [
         title: "Mapa Ameryki Środkowej quiz: Karaiby",
         description: "Znajdź na mapie 7 państw Ameryki Środkowej i 13 wyspiarskich państw Karaibów. Przybliżaj małe wyspy i przechodź kolejne poziomy po 10 państw.",
       },
+      nl: {
+        title: "Topografie Midden-Amerika en Caribisch gebied",
+        description: "Zoek de 7 landen van Midden-Amerika en de 13 eilandstaten van het Caribisch gebied op de kaart. Zoom in op de kleine eilanden en haal levels van 10.",
+      },
+      sv: {
+        title: "Centralamerika och Karibien quiz: alla länder",
+        description: "Hitta Centralamerikas 7 länder och Karibiens 13 önationer på kartan. Zooma in på de små öarna och klara nivåer om 10.",
+      },
     },
   },
   {
@@ -826,6 +980,8 @@ export const variants: Variant[] = [
       de: "Südamerika-Länder-Quiz",
       it: "Cartina America del Sud: quiz",
       pl: "Mapa Ameryki Południowej quiz",
+      nl: "Topografie quiz Zuid-Amerika",
+      sv: "Länder i Sydamerika quiz",
     },
     slug: {
       en: "south-america-map-quiz",
@@ -836,6 +992,8 @@ export const variants: Variant[] = [
       de: "suedamerika-laender-quiz",
       it: "cartina-america-del-sud-quiz",
       pl: "mapa-ameryki-poludniowej-quiz",
+      nl: "topografie-zuid-amerika",
+      sv: "lander-i-sydamerika-quiz",
     },
     blurb: {
       en: "Tap the 12 countries of South America on the map.",
@@ -846,6 +1004,8 @@ export const variants: Variant[] = [
       de: "Tippe die 12 Länder Südamerikas auf der Karte an.",
       it: "Tocca i 12 stati dell’America del Sud sulla cartina.",
       pl: "Wskaż na mapie 12 państw Ameryki Południowej.",
+      nl: "Tik de 12 landen van Zuid-Amerika aan op de kaart.",
+      sv: "Tryck på Sydamerikas 12 länder på kartan.",
     },
     seo: {
       en: {
@@ -880,6 +1040,14 @@ export const variants: Variant[] = [
         title: "Mapa Ameryki Południowej quiz: 12 państw",
         description: "Znajdź na mapie 12 państw Ameryki Południowej, od Kolumbii po Argentynę. Najpierw je wskaż, potem nazwij w trybie Trudnym. Krótko, za darmo, do nauki.",
       },
+      nl: {
+        title: "Topografie Zuid-Amerika: alle 12 landen",
+        description: "Zoek de 12 landen van Zuid-Amerika op de kaart, van Colombia tot Argentinië. Tik ze aan en typ ze daarna op Moeilijk. Kort, gratis en goed om te oefenen.",
+      },
+      sv: {
+        title: "Länder i Sydamerika quiz: alla 12 länder",
+        description: "Hitta Sydamerikas 12 länder på kartan, från Colombia till Argentina. Tryck på dem och skriv sedan namnen på Svår. Kort, gratis och bra träning.",
+      },
     },
   },
   {
@@ -894,6 +1062,8 @@ export const variants: Variant[] = [
       de: "Ozeanien Karte: Länder-Quiz",
       it: "Cartina Oceania: quiz",
       pl: "Mapa Australii i Oceanii quiz",
+      nl: "Topografie quiz Oceanië",
+      sv: "Länder i Oceanien quiz",
     },
     slug: {
       en: "oceania-map-quiz",
@@ -904,6 +1074,8 @@ export const variants: Variant[] = [
       de: "ozeanien-karte-quiz",
       it: "cartina-oceania-quiz",
       pl: "mapa-australii-i-oceanii-quiz",
+      nl: "topografie-oceanie",
+      sv: "lander-i-oceanien-quiz",
     },
     blurb: {
       en: "Tap Australia, New Zealand and the island nations of the Pacific.",
@@ -914,6 +1086,8 @@ export const variants: Variant[] = [
       de: "Tippe Australien, Neuseeland und die Inselstaaten des Pazifiks an.",
       it: "Tocca Australia, Nuova Zelanda e gli stati insulari del Pacifico.",
       pl: "Wskaż Australię, Nową Zelandię i wyspiarskie państwa Pacyfiku.",
+      nl: "Tik Australië, Nieuw-Zeeland en de eilandstaten in de Stille Oceaan aan.",
+      sv: "Tryck på Australien, Nya Zeeland och önationerna i Stilla havet.",
     },
     seo: {
       en: {
@@ -948,6 +1122,14 @@ export const variants: Variant[] = [
         title: "Mapa Australii i Oceanii quiz: wyspy Pacyfiku",
         description: "Znajdź na mapie państwa Oceanii: Australię, Nową Zelandię, Papuę-Nową Gwineę i wyspiarskie państwa Pacyfiku, od Fidżi po Kiribati. Za darmo.",
       },
+      nl: {
+        title: "Topografie Oceanië: Australië en de Stille Oceaan",
+        description: "Zoek de landen van Oceanië op de kaart: Australië, Nieuw-Zeeland, Papoea-Nieuw-Guinea en de eilandstaten in de Stille Oceaan van Fiji tot Kiribati. Gratis.",
+      },
+      sv: {
+        title: "Oceanien quiz: Australien och Stilla havet",
+        description: "Hitta länderna i Oceanien på kartan: Australien, Nya Zeeland, Papua Nya Guinea och önationerna i Stilla havet från Fiji till Kiribati. Gratis.",
+      },
     },
   },
   {
@@ -962,6 +1144,8 @@ export const variants: Variant[] = [
       de: "US-Bundesstaaten-Quiz",
       it: "Quiz dei 50 stati USA",
       pl: "Stany USA quiz",
+      nl: "50 staten quiz",
+      sv: "Delstater i USA quiz",
     },
     slug: {
       en: "50-states-quiz",
@@ -972,6 +1156,8 @@ export const variants: Variant[] = [
       de: "us-bundesstaaten-quiz",
       it: "stati-usa-quiz",
       pl: "stany-usa-quiz",
+      nl: "50-staten-quiz",
+      sv: "delstater-i-usa-quiz",
     },
     blurb: {
       en: "Tap all 50 US states on the map, level by level.",
@@ -982,6 +1168,8 @@ export const variants: Variant[] = [
       de: "Tippe alle 50 US-Bundesstaaten auf der Karte an, Level für Level.",
       it: "Tocca tutti i 50 stati USA sulla cartina, livello dopo livello.",
       pl: "Wskaż na mapie wszystkie 50 stanów USA, poziom po poziomie.",
+      nl: "Tik alle 50 staten van de VS aan op de kaart, level voor level.",
+      sv: "Tryck på USA:s alla 50 delstater på kartan, nivå för nivå.",
     },
     seo: {
       en: {
@@ -1016,6 +1204,14 @@ export const variants: Variant[] = [
         title: "Stany USA quiz: wszystkie 50 stanów na mapie",
         description: "Znajdź na mapie wszystkie 50 stanów USA, od Alaski po Rhode Island. Wskazuj je poziom po poziomie, a w trybie Trudnym wpisuj nazwy. Za darmo.",
       },
+      nl: {
+        title: "50 staten quiz: vind elke staat van de VS",
+        description: "Zoek alle 50 staten van de VS op de kaart, van Alaska tot Rhode Island. Tik ze level voor level aan en typ de namen op Moeilijk. Gratis, zonder account.",
+      },
+      sv: {
+        title: "Delstater i USA quiz: alla 50 på kartan",
+        description: "Hitta alla 50 delstater i USA på kartan, från Alaska till Rhode Island. Tryck dem nivå för nivå och skriv namnen på Svår. Gratis, ingen registrering.",
+      },
     },
   },
   {
@@ -1030,6 +1226,8 @@ export const variants: Variant[] = [
       de: "Spanien-Provinzen-Quiz",
       it: "Quiz delle province spagnole",
       pl: "Prowincje Hiszpanii quiz",
+      nl: "Provincies van Spanje quiz",
+      sv: "Spaniens provinser quiz",
     },
     slug: {
       en: "spain-provinces-quiz",
@@ -1040,6 +1238,8 @@ export const variants: Variant[] = [
       de: "spanien-provinzen-quiz",
       it: "province-spagnole-quiz",
       pl: "prowincje-hiszpanii-quiz",
+      nl: "provincies-spanje-quiz",
+      sv: "spaniens-provinser-quiz",
     },
     blurb: {
       en: "Tap Spain's 50 provinces on the map, from A Coruña to Almería.",
@@ -1050,6 +1250,8 @@ export const variants: Variant[] = [
       de: "Tippe die 50 Provinzen Spaniens auf der Karte an, von A Coruña bis Almería.",
       it: "Tocca le 50 province della Spagna sulla cartina, da La Coruña ad Almería.",
       pl: "Wskaż na mapie 50 prowincji Hiszpanii, od A Coruña po Almeríę.",
+      nl: "Tik de 50 provincies van Spanje aan op de kaart, van A Coruña tot Almería.",
+      sv: "Tryck på Spaniens 50 provinser på kartan, från A Coruña till Almería.",
     },
     seo: {
       en: {
@@ -1084,6 +1286,14 @@ export const variants: Variant[] = [
         title: "Prowincje Hiszpanii quiz: wszystkie 50 na mapie",
         description: "Znajdź na mapie wszystkie 50 prowincji Hiszpanii, z Balearami i Wyspami Kanaryjskimi. Wskazuj je poziom po poziomie albo wpisuj nazwy. Za darmo.",
       },
+      nl: {
+        title: "Provincies van Spanje quiz: alle 50 op de kaart",
+        description: "Zoek alle 50 provincies van Spanje op de kaart, inclusief de Balearen en de Canarische Eilanden. Tik ze aan of typ de namen op Moeilijk. Gratis.",
+      },
+      sv: {
+        title: "Spaniens provinser quiz: alla 50 på kartan",
+        description: "Hitta alla 50 provinser i Spanien på kartan, inklusive Balearerna och Kanarieöarna. Tryck dem nivå för nivå eller skriv namnen på Svår. Gratis.",
+      },
     },
   },
   {
@@ -1098,6 +1308,8 @@ export const variants: Variant[] = [
       de: "Türkei-Provinzen-Quiz",
       it: "Quiz delle province turche",
       pl: "Prowincje Turcji quiz",
+      nl: "Provincies van Turkije quiz",
+      sv: "Turkiets provinser quiz",
     },
     slug: {
       en: "turkiye-provinces-quiz",
@@ -1108,6 +1320,8 @@ export const variants: Variant[] = [
       de: "tuerkei-provinzen-quiz",
       it: "province-turche-quiz",
       pl: "prowincje-turcji-quiz",
+      nl: "provincies-turkije-quiz",
+      sv: "turkiets-provinser-quiz",
     },
     blurb: {
       en: "Tap Türkiye's 81 provinces on the map, level by level.",
@@ -1118,6 +1332,8 @@ export const variants: Variant[] = [
       de: "Tippe die 81 Provinzen der Türkei auf der Karte an, Level für Level.",
       it: "Tocca le 81 province della Turchia sulla cartina, livello dopo livello.",
       pl: "Wskaż na mapie 81 prowincji Turcji, poziom po poziomie.",
+      nl: "Tik de 81 provincies van Turkije aan op de kaart, level voor level.",
+      sv: "Tryck på Turkiets 81 provinser på kartan, nivå för nivå.",
     },
     seo: {
       en: {
@@ -1152,6 +1368,14 @@ export const variants: Variant[] = [
         title: "Prowincje Turcji quiz: wszystkie 81 na mapie",
         description: "Znajdź na mapie wszystkie 81 prowincji Turcji, od Edirne po Hakkari. Wskazuj je poziom po poziomie albo wpisuj nazwy w trybie Trudnym. Za darmo.",
       },
+      nl: {
+        title: "Provincies van Turkije quiz: alle 81 op de kaart",
+        description: "Zoek alle 81 provincies van Turkije op de kaart, van Edirne tot Hakkari. Tik ze level voor level aan of typ de namen op Moeilijk. Gratis topografiespel.",
+      },
+      sv: {
+        title: "Turkiets provinser quiz: alla 81 på kartan",
+        description: "Hitta alla 81 provinser i Turkiet på kartan, från Edirne till Hakkari. Tryck dem nivå för nivå eller skriv namnen på Svår. Ett gratis kartspel.",
+      },
     },
   },
   {
@@ -1166,6 +1390,8 @@ export const variants: Variant[] = [
       de: "Brasilien-Bundesstaaten-Quiz",
       it: "Quiz degli stati del Brasile",
       pl: "Stany Brazylii quiz",
+      nl: "Staten van Brazilië quiz",
+      sv: "Brasiliens delstater quiz",
     },
     slug: {
       en: "brazil-states-quiz",
@@ -1176,6 +1402,8 @@ export const variants: Variant[] = [
       de: "brasilien-bundesstaaten-quiz",
       it: "stati-del-brasile-quiz",
       pl: "stany-brazylii-quiz",
+      nl: "staten-brazilie-quiz",
+      sv: "brasiliens-delstater-quiz",
     },
     blurb: {
       en: "Tap Brazil's 26 states and the Federal District on the map.",
@@ -1186,6 +1414,8 @@ export const variants: Variant[] = [
       de: "Tippe die 26 Bundesstaaten Brasiliens und den Bundesdistrikt auf der Karte an.",
       it: "Tocca i 26 stati del Brasile e il Distretto Federale sulla cartina.",
       pl: "Wskaż na mapie 26 stanów Brazylii i Dystrykt Federalny.",
+      nl: "Tik de 26 staten van Brazilië en het Federale District aan op de kaart.",
+      sv: "Tryck på Brasiliens 26 delstater och Federala distriktet på kartan.",
     },
     seo: {
       en: {
@@ -1220,6 +1450,14 @@ export const variants: Variant[] = [
         title: "Stany Brazylii quiz: wszystkie 27 na mapie",
         description: "Znajdź na mapie 26 stanów Brazylii i Dystrykt Federalny, od Amazonas po Rio Grande do Sul. Wskazuj je albo wpisuj nazwy w trybie Trudnym. Za darmo.",
       },
+      nl: {
+        title: "Staten van Brazilië quiz: alle 27 op de kaart",
+        description: "Zoek de 26 staten van Brazilië en het Federale District op de kaart, van Amazonas tot Rio Grande do Sul. Tik ze aan of typ de namen op Moeilijk. Gratis.",
+      },
+      sv: {
+        title: "Brasiliens delstater quiz: alla 27 på kartan",
+        description: "Hitta Brasiliens 26 delstater och Federala distriktet på kartan, från Amazonas till Rio Grande do Sul. Tryck dem eller skriv namnen på Svår. Gratis.",
+      },
     },
   },
   {
@@ -1234,6 +1472,8 @@ export const variants: Variant[] = [
       de: "Frankreich-Départements-Quiz",
       it: "Quiz dei dipartimenti francesi",
       pl: "Departamenty Francji quiz",
+      nl: "Departementen van Frankrijk quiz",
+      sv: "Frankrikes departement quiz",
     },
     slug: {
       en: "france-departments-quiz",
@@ -1244,6 +1484,8 @@ export const variants: Variant[] = [
       de: "frankreich-departements-quiz",
       it: "dipartimenti-francesi-quiz",
       pl: "departamenty-francji-quiz",
+      nl: "departementen-frankrijk-quiz",
+      sv: "frankrikes-departement-quiz",
     },
     blurb: {
       en: "Tap the 96 departments of mainland France and Corsica.",
@@ -1254,6 +1496,8 @@ export const variants: Variant[] = [
       de: "Tippe die 96 Départements des französischen Festlands und Korsikas an.",
       it: "Tocca i 96 dipartimenti della Francia metropolitana e della Corsica.",
       pl: "Wskaż 96 departamentów Francji kontynentalnej i Korsyki.",
+      nl: "Tik de 96 departementen van het Franse vasteland en Corsica aan.",
+      sv: "Tryck på de 96 departementen i Frankrike och på Korsika.",
     },
     seo: {
       en: {
@@ -1288,6 +1532,14 @@ export const variants: Variant[] = [
         title: "Departamenty Francji quiz: wszystkie 96 na mapie",
         description: "Znajdź na mapie 96 departamentów Francji kontynentalnej i Korsyki. Wskazuj je poziom po poziomie albo wpisuj nazwy w trybie Trudnym. Za darmo.",
       },
+      nl: {
+        title: "Departementen Frankrijk: alle 96 op de kaart",
+        description: "Zoek de 96 departementen van het Franse vasteland en Corsica op de kaart. Tik ze aan of typ de namen op Moeilijk. Een gratis topografiespel.",
+      },
+      sv: {
+        title: "Frankrikes departement quiz: alla 96 på kartan",
+        description: "Hitta de 96 departementen i Frankrike och på Korsika på kartan. Tryck dem nivå för nivå eller skriv namnen på Svår. Ett gratis kartspel.",
+      },
     },
   },
   {
@@ -1302,6 +1554,8 @@ export const variants: Variant[] = [
       de: "Bundesländer-Quiz",
       it: "Quiz dei Länder tedeschi",
       pl: "Kraje związkowe Niemiec quiz",
+      nl: "Deelstaten van Duitsland quiz",
+      sv: "Tysklands förbundsländer quiz",
     },
     slug: {
       en: "germany-states-quiz",
@@ -1312,6 +1566,8 @@ export const variants: Variant[] = [
       de: "bundeslaender-quiz",
       it: "lander-tedeschi-quiz",
       pl: "kraje-zwiazkowe-niemiec-quiz",
+      nl: "deelstaten-duitsland-quiz",
+      sv: "tysklands-forbundslander-quiz",
     },
     blurb: {
       en: "Tap Germany's 16 states on the map.",
@@ -1322,6 +1578,8 @@ export const variants: Variant[] = [
       de: "Tippe die 16 Bundesländer Deutschlands auf der Karte an.",
       it: "Tocca i 16 Länder della Germania sulla cartina.",
       pl: "Wskaż na mapie 16 krajów związkowych Niemiec.",
+      nl: "Tik de 16 deelstaten van Duitsland aan op de kaart.",
+      sv: "Tryck på Tysklands 16 förbundsländer på kartan.",
     },
     seo: {
       en: {
@@ -1356,6 +1614,14 @@ export const variants: Variant[] = [
         title: "Kraje związkowe Niemiec quiz: wszystkie 16",
         description: "Znajdź na mapie 16 krajów związkowych Niemiec, od Szlezwika-Holsztyna po Bawarię, z miastami-krajami Berlinem, Hamburgiem i Bremą. Wskazuj albo wpisuj.",
       },
+      nl: {
+        title: "Deelstaten Duitsland quiz: alle 16 op de kaart",
+        description: "Zoek de 16 deelstaten van Duitsland op de kaart, van Sleeswijk-Holstein tot Beieren, met de stadstaten Berlijn, Hamburg en Bremen. Tik ze aan of typ ze.",
+      },
+      sv: {
+        title: "Tysklands förbundsländer quiz: alla 16 på kartan",
+        description: "Hitta Tysklands 16 förbundsländer på kartan, från Schleswig-Holstein till Bayern, med stadsstaterna Berlin, Hamburg och Bremen. Tryck eller skriv.",
+      },
     },
   },
   {
@@ -1370,6 +1636,8 @@ export const variants: Variant[] = [
       de: "Italien-Regionen-Quiz",
       it: "Quiz regioni italiane",
       pl: "Regiony Włoch quiz",
+      nl: "Regio's van Italië quiz",
+      sv: "Italiens regioner quiz",
     },
     slug: {
       en: "italy-regions-quiz",
@@ -1380,6 +1648,8 @@ export const variants: Variant[] = [
       de: "italien-regionen-quiz",
       it: "quiz-regioni-italiane",
       pl: "regiony-wloch-quiz",
+      nl: "regios-italie-quiz",
+      sv: "italiens-regioner-quiz",
     },
     blurb: {
       en: "Tap Italy's 20 regions on the map.",
@@ -1390,6 +1660,8 @@ export const variants: Variant[] = [
       de: "Tippe die 20 Regionen Italiens auf der Karte an.",
       it: "Tocca le 20 regioni italiane sulla cartina.",
       pl: "Wskaż na mapie 20 regionów Włoch.",
+      nl: "Tik de 20 regio's van Italië aan op de kaart.",
+      sv: "Tryck på Italiens 20 regioner på kartan.",
     },
     seo: {
       en: {
@@ -1424,6 +1696,14 @@ export const variants: Variant[] = [
         title: "Regiony Włoch quiz: wszystkie 20 na mapie",
         description: "Znajdź na mapie 20 regionów Włoch, od Doliny Aosty po Sycylię i Sardynię. Wskazuj je poziom po poziomie albo wpisuj nazwy w trybie Trudnym. Za darmo.",
       },
+      nl: {
+        title: "Regio's van Italië quiz: alle 20 op de kaart",
+        description: "Zoek de 20 regio's van Italië op de kaart, van Valle d'Aosta tot Sicilië en Sardinië. Tik ze level voor level aan of typ de namen op Moeilijk. Gratis.",
+      },
+      sv: {
+        title: "Italiens regioner quiz: alla 20 på kartan",
+        description: "Hitta Italiens 20 regioner på kartan, från Aostadalen till Sicilien och Sardinien. Tryck dem nivå för nivå eller skriv namnen på Svår. Gratis.",
+      },
     },
   },
   {
@@ -1438,6 +1718,8 @@ export const variants: Variant[] = [
       de: "Polen-Woiwodschaften-Quiz",
       it: "Quiz dei voivodati polacchi",
       pl: "Województwa quiz",
+      nl: "Woiwodschappen van Polen quiz",
+      sv: "Polens vojvodskap quiz",
     },
     slug: {
       en: "poland-voivodeships-quiz",
@@ -1448,6 +1730,8 @@ export const variants: Variant[] = [
       de: "polen-woiwodschaften-quiz",
       it: "voivodati-polacchi-quiz",
       pl: "wojewodztwa-quiz",
+      nl: "woiwodschappen-polen-quiz",
+      sv: "polens-vojvodskap-quiz",
     },
     blurb: {
       en: "Tap Poland's 16 voivodeships on the map.",
@@ -1458,6 +1742,8 @@ export const variants: Variant[] = [
       de: "Tippe die 16 Woiwodschaften Polens auf der Karte an.",
       it: "Tocca i 16 voivodati della Polonia sulla cartina.",
       pl: "Wskaż na mapie Polski wszystkie 16 województw.",
+      nl: "Tik de 16 woiwodschappen van Polen aan op de kaart.",
+      sv: "Tryck på Polens 16 vojvodskap på kartan.",
     },
     seo: {
       en: {
@@ -1492,6 +1778,14 @@ export const variants: Variant[] = [
         title: "Województwa quiz: wszystkie 16 na mapie Polski",
         description: "Województwa quiz za darmo: znajdź na mapie Polski wszystkie 16 województw, od pomorskiego po małopolskie. Wskazuj je albo wpisuj nazwy w trybie Trudnym.",
       },
+      nl: {
+        title: "Woiwodschappen Polen quiz: alle 16 op de kaart",
+        description: "Zoek de 16 woiwodschappen van Polen op de kaart, van Pommeren tot Klein-Polen. Tik ze aan of typ de namen op Moeilijk. Een gratis topografiespel.",
+      },
+      sv: {
+        title: "Polens vojvodskap quiz: alla 16 på kartan",
+        description: "Hitta Polens 16 vojvodskap på kartan, från Pommern till Lillpolen. Tryck dem nivå för nivå eller skriv namnen på Svår. Ett gratis kartspel.",
+      },
     },
   },
   {
@@ -1506,6 +1800,8 @@ export const variants: Variant[] = [
       de: "Hauptstädte-Quiz der Welt",
       it: "Quiz capitali del mondo",
       pl: "Quiz: stolice świata",
+      nl: "Hoofdsteden quiz",
+      sv: "Huvudstäder i världen quiz",
     },
     slug: {
       en: "world-capitals-quiz",
@@ -1516,6 +1812,8 @@ export const variants: Variant[] = [
       de: "hauptstaedte-quiz",
       it: "capitali-del-mondo-quiz",
       pl: "stolice-swiata-quiz",
+      nl: "hoofdsteden-van-de-wereld",
+      sv: "huvudstader-quiz",
     },
     blurb: {
       en: "Name the capital of every country: 4 choices or type it, level by level.",
@@ -1526,6 +1824,8 @@ export const variants: Variant[] = [
       de: "Nenne die Hauptstadt jedes Landes: 4 Antworten oder selbst tippen, Level für Level.",
       it: "Indovina la capitale di ogni paese: scegli tra 4 o scrivila, livello dopo livello.",
       pl: "Podaj stolicę każdego kraju: wybierz z 4 albo wpisz, poziom po poziomie.",
+      nl: "Noem de hoofdstad van elk land: kies uit 4 opties of typ het zelf, level na level.",
+      sv: "Vilken är huvudstaden? Välj bland 4 eller skriv svaret, nivå för nivå.",
     },
     seo: {
       en: {
@@ -1560,6 +1860,14 @@ export const variants: Variant[] = [
         title: "Stolice świata quiz: zgadnij każdą stolicę",
         description: "Quiz ze stolic świata: podaj stolicę każdego kraju, od Paryża po Wagadugu. 4 odpowiedzi do wyboru lub wpisywanie w trybie Trudnym. Za darmo.",
       },
+      nl: {
+        title: "Hoofdsteden van de wereld: gratis quiz",
+        description: "Noem de hoofdstad van elk land ter wereld, van Parijs tot Ouagadougou. Kies uit 4 of typ het op Moeilijk, level na level. Gratis, zonder account.",
+      },
+      sv: {
+        title: "Huvudstäder quiz: Kan du alla huvudstäder?",
+        description: "Gissa huvudstaden i alla länder, från Paris till Ouagadougou. Välj bland 4 eller skriv svaret på Svår, nivå för nivå. Gratis, ingen registrering.",
+      },
     },
   },
   {
@@ -1574,6 +1882,8 @@ export const variants: Variant[] = [
       de: "Hauptstädte-Quiz Europa",
       it: "Quiz capitali europee",
       pl: "Quiz: stolice Europy",
+      nl: "Hoofdsteden van Europa",
+      sv: "Europas huvudstäder quiz",
     },
     slug: {
       en: "europe-capitals-quiz",
@@ -1584,6 +1894,8 @@ export const variants: Variant[] = [
       de: "hauptstaedte-europa-quiz",
       it: "capitali-europee-quiz",
       pl: "stolice-europy-quiz",
+      nl: "hoofdsteden-van-europa",
+      sv: "europas-huvudstader-quiz",
     },
     blurb: {
       en: "Name the capital of every European country, level by level.",
@@ -1594,6 +1906,8 @@ export const variants: Variant[] = [
       de: "Nenne die Hauptstadt jedes europäischen Landes, Level für Level.",
       it: "Indovina la capitale di ogni paese europeo, livello dopo livello.",
       pl: "Podaj stolicę każdego kraju Europy, poziom po poziomie.",
+      nl: "Noem de hoofdstad van elk Europees land, level na level.",
+      sv: "Vilken är huvudstaden i varje europeiskt land? Nivå för nivå.",
     },
     seo: {
       en: {
@@ -1628,6 +1942,14 @@ export const variants: Variant[] = [
         title: "Stolice Europy quiz: sprawdź, czy znasz wszystkie",
         description: "Podaj stolice Europy, od Lizbony po Moskwę i od Reykjavíku po Vallettę. 4 odpowiedzi do wyboru lub wpisywanie w trybie Trudnym. Za darmo.",
       },
+      nl: {
+        title: "Hoofdsteden van Europa: gratis quiz",
+        description: "Noem de hoofdsteden van Europa, van Lissabon tot Moskou en van Reykjavík tot Valletta. Kies uit 4 of typ het op Moeilijk, level na level. Gratis.",
+      },
+      sv: {
+        title: "Europas huvudstäder quiz: Alla huvudstäder",
+        description: "Gissa Europas huvudstäder, från Lissabon till Moskva och från Reykjavík till Valletta. Välj bland 4 eller skriv svaret på Svår, nivå för nivå. Gratis.",
+      },
     },
   },
   {
@@ -1642,6 +1964,8 @@ export const variants: Variant[] = [
       de: "Weihnachts-Suchsel",
       it: "Cerca parole di Natale",
       pl: "Wykreślanka świąteczna",
+      nl: "Kerst woordzoeker",
+      sv: "Julordletare",
     },
     slug: {
       en: "christmas-word-search",
@@ -1652,6 +1976,8 @@ export const variants: Variant[] = [
       de: "weihnachts-suchsel",
       it: "cerca-parole-natale",
       pl: "wykreslanka-swiateczna",
+      nl: "kerst-woordzoeker",
+      sv: "julordletare",
     },
     blurb: {
       en: "Find Santa, the sleigh and the mince pies: Christmas, winter, food and workshop word lists.",
@@ -1662,6 +1988,8 @@ export const variants: Variant[] = [
       de: "Finde Christkind, Stollen und Schlitten: Wörter zu Weihnachten, Winter, Essen und Wichtelwerkstatt.",
       it: "Trova la slitta, il panettone e il presepe: parole di Natale, inverno, cenone e giocattoli.",
       pl: "Znajdź choinkę, karpia i sanie: słowa o świętach, zimie, Wigilii i zabawkach.",
+      nl: "Vind de kerstman, de slee en de kerststol: woordenlijsten over kerst, winter, eten en de werkplaats.",
+      sv: "Hitta tomten, släden och pepparkakorna: ordlistor om jul, vinter, julmat och tomteverkstaden.",
     },
     seo: {
       en: {
@@ -1696,6 +2024,14 @@ export const variants: Variant[] = [
         title: "Wykreślanka świąteczna online za darmo",
         description: "Darmowa wykreślanka świąteczna: znajdź choinkę, karpia i renifera na planszach łatwej, średniej i trudnej. Nowa plansza w każdej grze.",
       },
+      nl: {
+        title: "Kerst woordzoeker: gratis online puzzels",
+        description: "Gratis kerst woordzoeker online: zoek de kerstman, rendieren en sneeuwpoppen. Makkelijk, Gemiddeld of Moeilijk, elke keer nieuw. Zonder printen.",
+      },
+      sv: {
+        title: "Julordletare: Gratis pussel online",
+        description: "Gratis julordletare online: hitta tomten, renar, snögubbar och julmat i rutnät på Lätt, Medel och Svår. Nytt pussel varje spel. Ingen utskrift.",
+      },
     },
   },
   {
@@ -1710,6 +2046,8 @@ export const variants: Variant[] = [
       de: "Weihnachtsfilme-Quiz",
       it: "Quiz film di Natale",
       pl: "Quiz o filmach świątecznych",
+      nl: "Kerstfilm quiz",
+      sv: "Julfilmsquiz",
     },
     slug: {
       en: "christmas-movie-trivia",
@@ -1720,6 +2058,8 @@ export const variants: Variant[] = [
       de: "weihnachtsfilme-quiz",
       it: "quiz-film-di-natale",
       pl: "quiz-filmy-swiateczne",
+      nl: "kerstfilm-quiz",
+      sv: "julfilmsquiz",
     },
     blurb: {
       en: "Home Alone, Elf, The Polar Express and more: how well do you know your Christmas films?",
@@ -1730,6 +2070,8 @@ export const variants: Variant[] = [
       de: "Kevin, Polarexpress und mehr: Wie gut kennst du deine Weihnachtsfilme?",
       it: "Mamma, ho perso l'aereo, Polar Express e altri: quanto conosci i film di Natale?",
       pl: "Kevin sam w domu, Ekspres polarny i inne: jak dobrze znasz świąteczne filmy?",
+      nl: "Home Alone, Elf, The Polar Express en meer: hoe goed ken jij je kerstfilms?",
+      sv: "Ensam hemma, Elf, Polarexpressen och mer: hur bra kan du dina julfilmer?",
     },
     seo: {
       en: {
@@ -1764,6 +2106,14 @@ export const variants: Variant[] = [
         title: "Quiz o filmach świątecznych: pytania online",
         description: "Quiz o filmach świątecznych z odpowiedziami: Kevin sam w domu, Grinch, Szklana pułapka i inne. Za darmo solo, z rodziną albo online.",
       },
+      nl: {
+        title: "Kerstfilm quiz: gratis online quiz",
+        description: "Kerstfilm quizvragen met antwoorden: Home Alone, Elf, The Grinch, Die Hard en meer. Speel de gratis quiz alleen, met familie of online.",
+      },
+      sv: {
+        title: "Julfilmsquiz: Gratis quiz online",
+        description: "Julfilmsquiz med frågor och svar: Ensam hemma, Elf, Grinchen, Die Hard och mer. Spela gratis själv, med familjen eller online.",
+      },
     },
   },
   {
@@ -1778,6 +2128,8 @@ export const variants: Variant[] = [
       de: "Weihnachtsrätsel",
       it: "Indovinelli di Natale",
       pl: "Zagadki świąteczne",
+      nl: "Kerstraadsels",
+      sv: "Julgåtor",
     },
     slug: {
       en: "christmas-riddles",
@@ -1788,6 +2140,8 @@ export const variants: Variant[] = [
       de: "weihnachtsraetsel",
       it: "indovinelli-di-natale",
       pl: "zagadki-swiateczne",
+      nl: "kerstraadsels",
+      sv: "julgator",
     },
     blurb: {
       en: "25 'What am I?' Christmas riddles with four answers each, for kids and grown-ups.",
@@ -1798,6 +2152,8 @@ export const variants: Variant[] = [
       de: "25 Weihnachtsrätsel „Was bin ich?“ mit je vier Antworten, für Kinder und Erwachsene.",
       it: "25 indovinelli di Natale «Chi sono?» con quattro risposte, per grandi e piccoli.",
       pl: "25 świątecznych zagadek „Kim jestem?” z czterema odpowiedziami, dla dzieci i dorosłych.",
+      nl: "25 kerstraadsels in de vorm “Wat ben ik?”, elk met vier antwoorden, voor kinderen en volwassenen.",
+      sv: "25 julgåtor av typen ”Vad är jag?” med fyra svarsalternativ var, för barn och vuxna.",
     },
     seo: {
       en: {
@@ -1832,6 +2188,14 @@ export const variants: Variant[] = [
         title: "Zagadki świąteczne z odpowiedziami",
         description: "Zagadki świąteczne z odpowiedziami dla dzieci i dorosłych: 25 „Kim jestem?” o choince, bałwanie i skarpecie. Graj za darmo.",
       },
+      nl: {
+        title: "Kerstraadsels met antwoorden: gratis spelen",
+        description: "Kerstraadsels met antwoorden voor kinderen en volwassenen: 25 “Wat ben ik?”-raadsels over kerstbomen, sneeuwpoppen en kerstsokken. Speel gratis.",
+      },
+      sv: {
+        title: "Julgåtor med svar: Spela gratis",
+        description: "Julgåtor med svar för barn och vuxna: 25 ”Vad är jag?”-gåtor om granar, snögubbar och julstrumpor. Spela själv, med familjen eller online.",
+      },
     },
   },
   {
@@ -1846,6 +2210,8 @@ export const variants: Variant[] = [
       de: "Weihnachts-Emoji-Quiz",
       it: "Quiz emoji di Natale",
       pl: "Świąteczny quiz emoji",
+      nl: "Kerst emoji quiz",
+      sv: "Emojiquiz med jultema",
     },
     slug: {
       en: "christmas-emoji-quiz",
@@ -1856,6 +2222,8 @@ export const variants: Variant[] = [
       de: "weihnachts-emoji-quiz",
       it: "quiz-emoji-natale",
       pl: "swiateczny-quiz-emoji",
+      nl: "kerst-emoji-quiz",
+      sv: "emojiquiz-jul",
     },
     blurb: {
       en: "Guess the Christmas film or song from a few emojis.",
@@ -1866,6 +2234,8 @@ export const variants: Variant[] = [
       de: "Errate den Weihnachtsfilm oder das Lied aus ein paar Emojis.",
       it: "Indovina il film o la canzone di Natale da poche emoji.",
       pl: "Zgadnij świąteczny film lub piosenkę z kilku emoji.",
+      nl: "Raad de kerstfilm of het kerstlied aan de hand van een paar emoji.",
+      sv: "Gissa julfilmen eller sången utifrån några emojis.",
     },
     seo: {
       en: {
@@ -1900,6 +2270,14 @@ export const variants: Variant[] = [
         title: "Świąteczny quiz emoji: zgadnij tytuł",
         description: "Świąteczny quiz emoji z odpowiedziami: zgadnij film lub piosenkę po emoji. Za darmo solo, z rodziną albo online.",
       },
+      nl: {
+        title: "Kerst emoji quiz: raad de film of het lied",
+        description: "Kerst emoji quiz met antwoorden: raad de kerstfilm of het kerstlied met een paar emoji. Gratis alleen, met familie of online te spelen.",
+      },
+      sv: {
+        title: "Emojiquiz jul: Gissa film eller sång",
+        description: "Emojiquiz om jul med svar: gissa julfilmen eller julsången utifrån några emojis. Gratis att spela själv, med familjen eller online.",
+      },
     },
   },
   {
@@ -1914,6 +2292,8 @@ export const variants: Variant[] = [
       de: "Weihnachtsbingo",
       it: "Tombola di Natale",
       pl: "Bingo świąteczne",
+      nl: "Kerstbingo",
+      sv: "Julbingo",
     },
     slug: {
       en: "christmas-bingo",
@@ -1924,6 +2304,8 @@ export const variants: Variant[] = [
       de: "weihnachtsbingo",
       it: "tombola-di-natale",
       pl: "bingo-swiateczne",
+      nl: "kerstbingo",
+      sv: "julbingo",
     },
     blurb: {
       en: "Bingo in Christmas colours: play online with family, or call a game at home with printable Christmas bingo cards.",
@@ -1934,6 +2316,8 @@ export const variants: Variant[] = [
       de: "Bingo in Weihnachtsfarben: online mit der Familie oder zu Hause mit Weihnachtsbingo-Karten zum Ausdrucken.",
       it: "La tombola con i colori del Natale: online con la famiglia o con il tabellone in casa e le cartelle da stampare.",
       pl: "Bingo w świątecznych kolorach: online z rodziną albo losowanie w domu z kartami do druku.",
+      nl: "Bingo in kerstkleuren: speel online met familie, of doe thuis de bingo zelf met printbare kerstbingokaarten.",
+      sv: "Bingo i julfärger: spela online med familjen, eller kör ett parti hemma med utskrivbara julbingobrickor.",
     },
     seo: {
       en: {
@@ -1968,6 +2352,14 @@ export const variants: Variant[] = [
         title: "Bingo świąteczne online i do druku",
         description: "Darmowe bingo świąteczne: graj online z rodziną albo losuj w domu i wydrukuj świąteczne karty do bingo. 90 lub 75 kul, bez rejestracji.",
       },
+      nl: {
+        title: "Kerstbingo: gratis online en printbaar",
+        description: "Gratis kerstbingo: speel online met familie of vrienden, of trek thuis de nummers met printbare kerstbingokaarten. 75 of 90 ballen, zonder account.",
+      },
+      sv: {
+        title: "Julbingo: Gratis online och utskrivbart",
+        description: "Gratis julbingo: spela online med familj eller vänner, eller kör ett parti hemma med utskrivbara bingobrickor. 75 eller 90 kulor, ingen registrering.",
+      },
     },
   },
   {
@@ -1982,6 +2374,8 @@ export const variants: Variant[] = [
       de: "Bingo-Ziehung",
       it: "Tabellone tombola",
       pl: "Losowanie bingo",
+      nl: "Bingo nummergenerator",
+      sv: "Bingogenerator",
     },
     slug: {
       en: "bingo-caller",
@@ -1992,6 +2386,8 @@ export const variants: Variant[] = [
       de: "bingo-ziehung",
       it: "tabellone-tombola",
       pl: "losowanie-bingo",
+      nl: "bingo-nummer-generator",
+      sv: "bingogenerator",
     },
     blurb: {
       en: "Draw the balls, show the board on a TV, read the numbers aloud and print cards for a game at home.",
@@ -2002,6 +2398,8 @@ export const variants: Variant[] = [
       de: "Kugeln ziehen, Tafel auf dem Fernseher zeigen, Zahlen vorlesen und Karten drucken.",
       it: "Estrai i numeri, mostra il tabellone sulla TV, leggili ad alta voce e stampa le cartelle.",
       pl: "Losuj kule, pokaż tablicę na telewizorze, czytaj liczby na głos i drukuj karty.",
+      nl: "Trek de ballen, toon het bord op een tv, lees de nummers hardop voor en print kaarten voor een potje thuis.",
+      sv: "Dra kulorna, visa brädet på tv:n, läs upp numren och skriv ut brickor för ett parti hemma.",
     },
     seo: {
       en: {
@@ -2036,6 +2434,14 @@ export const variants: Variant[] = [
         title: "Losowanie bingo online za darmo",
         description: "Darmowe losowanie bingo: losuj 90 lub 75 kul, pokaż każdą liczbę na tablicy, czytaj je na głos i drukuj karty. Dla rodziny, klasy i imprez.",
       },
+      nl: {
+        title: "Bingo nummergenerator: gratis online trekker",
+        description: "Gratis online bingo nummergenerator: trek 75 of 90 ballen, toon het bord, laat de nummers voorlezen en print kaarten. Voor thuis, school en feestjes.",
+      },
+      sv: {
+        title: "Bingogenerator: Gratis nummerdragning online",
+        description: "Gratis bingogenerator online: dra 75 eller 90 kulor, visa alla nummer på en tavla, läs upp dragningen och skriv ut brickor. För familj, klass och fest.",
+      },
     },
   },
   {
@@ -2049,7 +2455,9 @@ export const variants: Variant[] = [
       "fr": "Mots mélangés de Noël",
       "de": "Weihnachts-Buchstabensalat",
       "it": "Parole mescolate di Natale",
-      "pl": "Świąteczne anagramy"
+      "pl": "Świąteczne anagramy",
+      nl: "Kerstanagram",
+      sv: "Julanagram"
     },
     "slug": {
       "en": "christmas-word-scramble",
@@ -2059,7 +2467,9 @@ export const variants: Variant[] = [
       "fr": "mots-melanges-de-noel",
       "de": "weihnachts-buchstabensalat",
       "it": "parole-mescolate-di-natale",
-      "pl": "swiateczne-anagramy"
+      "pl": "swiateczne-anagramy",
+      nl: "kerst-anagram",
+      sv: "julanagram"
     },
     "blurb": {
       "en": "Unscramble SLEIGH, TINSEL and CANDYCANE: Christmas, winter, food and workshop words.",
@@ -2069,7 +2479,9 @@ export const variants: Variant[] = [
       "fr": "Remettez en ordre SAPIN, BUCHE et TRAINEAU : mots de Noël, d'hiver, du réveillon et de jouets.",
       "de": "Bring SCHLITTEN, STOLLEN und KRIPPE in Ordnung: Wörter zu Weihnachten, Winter, Essen und Werkstatt.",
       "it": "Riordina SLITTA, PANETTONE e PRESEPE: parole di Natale, inverno, cenone e giocattoli.",
-      "pl": "Ułóż SANIE, KARP i CHOINKA: słowa o świętach, zimie, Wigilii i zabawkach."
+      "pl": "Ułóż SANIE, KARP i CHOINKA: słowa o świętach, zimie, Wigilii i zabawkach.",
+      nl: "Zet de letters goed voor ARRENSLEE, SLINGER en SUIKERSTOK: woorden over kerst, winter, eten en de werkplaats.",
+      sv: "Reda ut SLÄDE, GLITTER och POLKAGRIS: ord om jul, vinter, mat och tomteverkstaden."
     },
     "seo": {
       "en": {
@@ -2103,6 +2515,14 @@ export const variants: Variant[] = [
       "pl": {
         "title": "Świąteczne anagramy: gra online za darmo",
         "description": "Darmowe świąteczne anagramy: ułóż sanie, karpia i choinkę na poziomie łatwym, średnim i trudnym. Nowa łamigłówka w każdej grze."
+      },
+      nl: {
+        "title": "Kerst anagram: gratis online spel",
+        "description": "Gratis kerst anagram online: los de kerstman, arrenslee, slinger en suikerstok op in Makkelijk, Gemiddeld en Moeilijk. Elke keer nieuw, zonder printen."
+      },
+      sv: {
+        "title": "Julanagram: Gratis spel online",
+        "description": "Gratis julanagram online: reda ut tomte, släde, glitter och polkagris på Lätt, Medel och Svår. Nytt pussel varje spel, ingen utskrift."
       }
     }
   },
@@ -2117,7 +2537,9 @@ export const variants: Variant[] = [
       "fr": "Jeu de dessin de Noël",
       "de": "Weihnachts-Zeichenspiel",
       "it": "Gioco di disegno di Natale",
-      "pl": "Świąteczna gra w rysowanie"
+      "pl": "Świąteczna gra w rysowanie",
+      nl: "Kerst tekenspel",
+      sv: "Rita och gissa: Jul"
     },
     "slug": {
       "en": "christmas-drawing-game",
@@ -2127,7 +2549,9 @@ export const variants: Variant[] = [
       "fr": "jeu-de-dessin-noel",
       "de": "weihnachts-zeichenspiel",
       "it": "gioco-disegno-natale",
-      "pl": "swiateczna-gra-w-rysowanie"
+      "pl": "swiateczna-gra-w-rysowanie",
+      nl: "kerst-tekenspel",
+      sv: "rita-och-gissa-jul"
     },
     "blurb": {
       "en": "Draw a reindeer, a snow globe or Santa stuck in the chimney while everyone guesses. 2–8 players.",
@@ -2137,7 +2561,9 @@ export const variants: Variant[] = [
       "fr": "Dessinez un renne, une boule à neige ou le Père Noël coincé dans la cheminée pendant que les autres devinent. 2 à 8 joueurs.",
       "de": "Zeichne ein Rentier, eine Schneekugel oder den Weihnachtsmann im Kamin, die anderen raten. 2–8 Spieler.",
       "it": "Disegna una renna, una palla di neve o Babbo Natale nel camino mentre gli altri indovinano. 2–8 giocatori.",
-      "pl": "Narysuj renifera, śnieżną kulę albo Mikołaja w kominie, a reszta zgaduje. 2–8 graczy."
+      "pl": "Narysuj renifera, śnieżną kulę albo Mikołaja w kominie, a reszta zgaduje. 2–8 graczy.",
+      nl: "Teken een rendier, een sneeuwbol of de kerstman die vastzit in de schoorsteen terwijl iedereen raadt. 2–8 spelers.",
+      sv: "Rita en ren, en snöglob eller tomten som fastnat i skorstenen medan alla gissar. 2–8 spelare."
     },
     "seo": {
       "en": {
@@ -2171,6 +2597,14 @@ export const variants: Variant[] = [
       "pl": {
         "title": "Świąteczna gra w rysowanie i zgadywanie",
         "description": "Darmowa świąteczna gra w rysowanie: jedna osoba rysuje świąteczne słowa, reszta zgaduje. Online z rodziną albo na jednym telefonie. 2–8 graczy."
+      },
+      nl: {
+        "title": "Kerst tekenspel: online tekenen en raden",
+        "description": "Gratis kerst tekenspel: één speler tekent kerstwoorden, de rest raadt. Speel online met familie of geef één telefoon door. 2 tot 8 spelers."
+      },
+      sv: {
+        "title": "Rita och gissa jul: Spela online",
+        "description": "Gratis julritspel: en ritar julord, alla andra gissar. Spela online med familjen eller skicka runt en telefon. 2 till 8 spelare."
       }
     }
   },
@@ -2185,7 +2619,9 @@ export const variants: Variant[] = [
       "fr": "Solitaire de Noël",
       "de": "Weihnachts-Solitär",
       "it": "Solitario di Natale",
-      "pl": "Pasjans świąteczny"
+      "pl": "Pasjans świąteczny",
+      nl: "Kerst patience",
+      sv: "Julpatiens"
     },
     "slug": {
       "en": "christmas-solitaire",
@@ -2195,7 +2631,9 @@ export const variants: Variant[] = [
       "fr": "solitaire-de-noel",
       "de": "weihnachts-solitaer",
       "it": "solitario-di-natale",
-      "pl": "pasjans-swiateczny"
+      "pl": "pasjans-swiateczny",
+      nl: "kerst-patience",
+      sv: "julpatiens"
     },
     "blurb": {
       "en": "Klondike on a snowy pine table with gift-wrapped card backs. Easy, Medium and Hard.",
@@ -2205,7 +2643,9 @@ export const variants: Variant[] = [
       "fr": "Le Klondike sur une table de Noël, avec des dos de cartes emballés comme des cadeaux. Facile, moyen et difficile.",
       "de": "Klondike auf einem weihnachtlichen Tisch mit Kartenrücken im Geschenkpapier. Leicht, mittel und schwer.",
       "it": "Il solitario Klondike su un tavolo di Natale, con dorsi incartati come regali. Facile, medio e difficile.",
-      "pl": "Klasyczny pasjans na świątecznym stole, z rewersami jak zapakowane prezenty. Łatwy, średni i trudny."
+      "pl": "Klasyczny pasjans na świątecznym stole, z rewersami jak zapakowane prezenty. Łatwy, średni i trudny.",
+      nl: "Klondike op een besneeuwde dennenhouten tafel met kaartruggen als cadeaupapier. Makkelijk, Gemiddeld en Moeilijk.",
+      sv: "Klondike på ett snöigt furubord med inslagna kortbaksidor. Lätt, Medel och Svår."
     },
     "seo": {
       "en": {
@@ -2239,6 +2679,14 @@ export const variants: Variant[] = [
       "pl": {
         "title": "Pasjans świąteczny online za darmo",
         "description": "Zagraj za darmo w pasjans świąteczny: klasyczny Klondike na świątecznym stole, z rewersami kart jak zapakowane prezenty. Trzy poziomy."
+      },
+      nl: {
+        "title": "Kerst patience: gratis Klondike kaartspel",
+        "description": "Speel kerst patience gratis online: klassieke Klondike op een besneeuwde tafel met kaartruggen als cadeaupapier. Makkelijk tot Moeilijk, geen download."
+      },
+      sv: {
+        "title": "Julpatiens: Gratis kortspel online",
+        "description": "Spela julpatiens gratis online: klassisk patiens på ett snöigt furubord med kortbaksidor som julklappar. Lätt, Medel och Svår, ingen nedladdning."
       }
     }
   },
@@ -2253,7 +2701,9 @@ export const variants: Variant[] = [
       "fr": "Mahjong de Noël",
       "de": "Weihnachts-Mahjong",
       "it": "Mahjong di Natale",
-      "pl": "Mahjong świąteczny"
+      "pl": "Mahjong świąteczny",
+      nl: "Kerst mahjong",
+      sv: "Julmahjong"
     },
     "slug": {
       "en": "christmas-mahjong",
@@ -2263,7 +2713,9 @@ export const variants: Variant[] = [
       "fr": "mahjong-de-noel",
       "de": "weihnachts-mahjong",
       "it": "mahjong-di-natale",
-      "pl": "mahjong-swiateczny"
+      "pl": "mahjong-swiateczny",
+      nl: "kerst-mahjong",
+      sv: "julmahjong"
     },
     "blurb": {
       "en": "Mahjong solitaire stacked as a Christmas tree, with a star on top. Clear it pair by pair.",
@@ -2273,7 +2725,9 @@ export const variants: Variant[] = [
       "fr": "Le mahjong solitaire empilé en sapin de Noël, avec une étoile au sommet.",
       "de": "Mahjong-Solitär als Weihnachtsbaum gestapelt, mit Stern auf der Spitze.",
       "it": "Mahjong solitario impilato come un albero di Natale, con la stella in cima.",
-      "pl": "Mahjong solitaire ułożony w choinkę, z gwiazdą na czubku."
+      "pl": "Mahjong solitaire ułożony w choinkę, z gwiazdą na czubku.",
+      nl: "Mahjong solitaire opgestapeld als kerstboom, met een ster erbovenop. Haal het paar voor paar weg.",
+      sv: "Mahjong staplad som en julgran med en stjärna överst. Rensa brädet par för par."
     },
     "seo": {
       "en": {
@@ -2307,6 +2761,14 @@ export const variants: Variant[] = [
       "pl": {
         "title": "Mahjong świąteczny online za darmo",
         "description": "Zagraj za darmo w mahjong świąteczny: kamienie ułożone w choinkę z gwiazdą na czubku. Szukaj par na poziomie łatwym, średnim i trudnym."
+      },
+      nl: {
+        "title": "Kerst mahjong: gratis kerstboompuzzel",
+        "description": "Speel kerst mahjong gratis online: mahjongstenen opgestapeld als kerstboom met een ster erop. Vind paren in Makkelijk, Gemiddeld en Moeilijk."
+      },
+      sv: {
+        "title": "Julmahjong: Gratis pussel med julgran",
+        "description": "Spela julmahjong gratis online: brickor staplade som en julgran med en stjärna i toppen. Para ihop brickor på Lätt, Medel och Svår."
       }
     }
   },
@@ -2321,7 +2783,9 @@ export const variants: Variant[] = [
       "fr": "Puzzles de Noël",
       "de": "Weihnachtspuzzle",
       "it": "Puzzle di Natale",
-      "pl": "Puzzle świąteczne"
+      "pl": "Puzzle świąteczne",
+      nl: "Kerst legpuzzels",
+      sv: "Julpussel"
     },
     "slug": {
       "en": "christmas-jigsaw-puzzles",
@@ -2331,7 +2795,9 @@ export const variants: Variant[] = [
       "fr": "puzzles-de-noel",
       "de": "weihnachtspuzzle",
       "it": "puzzle-di-natale",
-      "pl": "puzzle-swiateczne"
+      "pl": "puzzle-swiateczne",
+      nl: "kerst-legpuzzels",
+      sv: "julpussel"
     },
     "blurb": {
       "en": "Eight classic Christmas paintings as jigsaws: Bruegel's hunters, a Vienna Christmas market, Silent Night and more.",
@@ -2341,7 +2807,9 @@ export const variants: Variant[] = [
       "fr": "Huit tableaux de Noël classiques en puzzle : les chasseurs de Bruegel, un marché de Noël à Vienne et plus.",
       "de": "Acht klassische Weihnachtsgemälde als Puzzle: Bruegels Jäger, ein Wiener Christkindlmarkt, Stille Nacht und mehr.",
       "it": "Otto dipinti natalizi classici in puzzle: i cacciatori di Bruegel, un mercatino di Natale a Vienna e altro.",
-      "pl": "Osiem klasycznych obrazów świątecznych jako puzzle: myśliwi Bruegla, jarmark w Wiedniu, Cicha noc i inne."
+      "pl": "Osiem klasycznych obrazów świątecznych jako puzzle: myśliwi Bruegla, jarmark w Wiedniu, Cicha noc i inne.",
+      nl: "Acht klassieke kerstschilderijen als legpuzzel: Bruegels jagers, een Weense kerstmarkt, Stille Nacht en meer.",
+      sv: "Åtta klassiska julmålningar som pussel: Bruegels jägare, en julmarknad i Wien, Stilla natt och mer."
     },
     "seo": {
       "en": {
@@ -2375,6 +2843,14 @@ export const variants: Variant[] = [
       "pl": {
         "title": "Puzzle świąteczne online za darmo",
         "description": "Darmowe puzzle świąteczne online: osiem klasycznych obrazów zimowych i świątecznych, od Bruegla po jarmark w Wiedniu. Od łatwych do trudnych."
+      },
+      nl: {
+        "title": "Kerst legpuzzels: gratis online",
+        "description": "Gratis kerst legpuzzels online: acht klassieke kerst- en winterschilderijen, van Bruegel tot een Weense kerstmarkt. Makkelijk tot Moeilijk, geen download."
+      },
+      sv: {
+        "title": "Julpussel: Gratis pussel online",
+        "description": "Gratis julpussel online: åtta klassiska jul- och vintermålningar, från Bruegel till en julmarknad i Wien. Från lätt till svårt, ingen nedladdning."
       }
     }
   },
@@ -2389,7 +2865,9 @@ export const variants: Variant[] = [
       "fr": "Mots croisés de Noël",
       "de": "Weihnachts-Kreuzworträtsel",
       "it": "Cruciverba di Natale",
-      "pl": "Świąteczna krzyżówka"
+      "pl": "Świąteczna krzyżówka",
+      nl: "Kerst kruiswoordpuzzel",
+      sv: "Julkorsord"
     },
     "slug": {
       "en": "christmas-crossword",
@@ -2399,7 +2877,9 @@ export const variants: Variant[] = [
       "fr": "mots-croises-de-noel",
       "de": "weihnachts-kreuzwortraetsel",
       "it": "cruciverba-di-natale",
-      "pl": "swiateczna-krzyzowka"
+      "pl": "swiateczna-krzyzowka",
+      nl: "kerst-kruiswoordpuzzel",
+      sv: "julkorsord"
     },
     "blurb": {
       "en": "Free Christmas crosswords: reindeer, carols, mistletoe and more, a new grid every round.",
@@ -2409,7 +2889,9 @@ export const variants: Variant[] = [
       "fr": "Mots croisés de Noël gratuits : rennes, crèche, bûche et plus, une nouvelle grille à chaque partie.",
       "de": "Kostenlose Weihnachts-Kreuzworträtsel: Rentier, Krippe, Lebkuchen und mehr, jede Runde ein neues Gitter.",
       "it": "Cruciverba di Natale gratis: renne, presepe, panettone e altro, una griglia nuova a ogni partita.",
-      "pl": "Darmowe świąteczne krzyżówki: renifer, opłatek, kolęda i więcej, w każdej rundzie nowa krzyżówka."
+      "pl": "Darmowe świąteczne krzyżówki: renifer, opłatek, kolęda i więcej, w każdej rundzie nowa krzyżówka.",
+      nl: "Gratis kerst kruiswoordpuzzels: rendieren, kerstliedjes, maretak en meer, elke ronde een nieuw rooster.",
+      sv: "Gratis julkorsord: renar, julsånger, mistel och mer, ett nytt rutnät varje runda."
     },
     "seo": {
       "en": {
@@ -2443,6 +2925,14 @@ export const variants: Variant[] = [
       "pl": {
         "title": "Świąteczna krzyżówka online za darmo",
         "description": "Darmowe świąteczne krzyżówki online: renifer, opłatek, kolęda i Wigilia w nowej krzyżówce w każdej rundzie. Od łatwych do trudnych, bez rejestracji."
+      },
+      nl: {
+        "title": "Kerst kruiswoordpuzzel: gratis online",
+        "description": "Gratis kerst kruiswoordpuzzels online: kerstman, rendier, kerstlied en maretak als omschrijving, elke ronde een nieuw rooster. Makkelijk tot Moeilijk."
+      },
+      sv: {
+        "title": "Julkorsord: Gratis pussel online",
+        "description": "Gratis julkorsord online: ledtrådar om tomten, renar, julsånger och mistel i ett nytt rutnät varje runda. Lätt till Svår, ingen registrering."
       }
     }
   },
@@ -2457,7 +2947,9 @@ export const variants: Variant[] = [
       "fr": "Mots mêlés du Nouvel An",
       "de": "Silvester-Suchsel",
       "it": "Cerca parole di Capodanno",
-      "pl": "Wykreślanka sylwestrowa"
+      "pl": "Wykreślanka sylwestrowa",
+      nl: "Oud en nieuw woordzoeker",
+      sv: "Nyårsordletare"
     },
     "slug": {
       "en": "new-years-word-search",
@@ -2467,7 +2959,9 @@ export const variants: Variant[] = [
       "fr": "mots-meles-nouvel-an",
       "de": "silvester-suchsel",
       "it": "cerca-parole-capodanno",
-      "pl": "wykreslanka-sylwestrowa"
+      "pl": "wykreslanka-sylwestrowa",
+      nl: "oud-en-nieuw-woordzoeker",
+      sv: "nyarsordletare"
     },
     "blurb": {
       "en": "Find the countdown, the confetti and the fireworks: New Year's Eve, fireworks, wishes and party food.",
@@ -2477,7 +2971,9 @@ export const variants: Variant[] = [
       "fr": "Trouvez minuit, les cotillons et les fusées : réveillon, feu d'artifice, vœux et repas.",
       "de": "Finde Countdown, Konfetti und Raketen: Silvester, Feuerwerk, gute Vorsätze und Buffet.",
       "it": "Trova la mezzanotte, i coriandoli e i razzi: Capodanno, fuochi, auguri e cenone.",
-      "pl": "Znajdź odliczanie, konfetti i rakiety: sylwester, fajerwerki, życzenia i stół."
+      "pl": "Znajdź odliczanie, konfetti i rakiety: sylwester, fajerwerki, życzenia i stół.",
+      nl: "Vind de aftelling, de confetti en het vuurwerk: oudejaarsavond, vuurwerk, wensen en feesthapjes.",
+      sv: "Hitta nedräkningen, konfettin och raketerna: nyårsafton, fyrverkerier, önskningar och festmat."
     },
     "seo": {
       "en": {
@@ -2511,6 +3007,14 @@ export const variants: Variant[] = [
       "pl": {
         "title": "Wykreślanka sylwestrowa online za darmo",
         "description": "Darmowa wykreślanka sylwestrowa: znajdź odliczanie, konfetti, fajerwerki i potrawy w łatwych, średnich i trudnych diagramach. Co grę nowa."
+      },
+      nl: {
+        "title": "Oud en nieuw woordzoeker: gratis online",
+        "description": "Gratis oud en nieuw woordzoeker online: vind de aftelling, confetti, vuurwerk en feesthapjes in Makkelijk, Gemiddeld en Moeilijk. Elk spel nieuw."
+      },
+      sv: {
+        "title": "Nyårsordletare: Gratis pussel online",
+        "description": "Gratis nyårsordletare online: hitta nedräkningen, konfetti, fyrverkerier och festmat i rutnät på Lätt, Medel och Svår. Nytt pussel varje spel."
       }
     }
   },
@@ -2661,7 +3165,9 @@ export const variants: Variant[] = [
       "fr": "Loto du Nouvel An",
       "de": "Silvester-Bingo",
       "it": "Tombola di Capodanno",
-      "pl": "Bingo sylwestrowe"
+      "pl": "Bingo sylwestrowe",
+      nl: "Oudejaarsbingo",
+      sv: "Nyårsbingo"
     },
     "slug": {
       "en": "new-years-eve-bingo",
@@ -2671,7 +3177,9 @@ export const variants: Variant[] = [
       "fr": "loto-nouvel-an",
       "de": "silvester-bingo",
       "it": "tombola-di-capodanno",
-      "pl": "bingo-sylwestrowe"
+      "pl": "bingo-sylwestrowe",
+      nl: "oudejaarsbingo",
+      sv: "nyarsbingo"
     },
     "blurb": {
       "en": "Bingo in gold and midnight blue: play online with friends, or call a game at the party with printable cards.",
@@ -2681,7 +3189,9 @@ export const variants: Variant[] = [
       "fr": "Le loto en or et bleu nuit : en ligne entre amis, ou un tirage pendant le réveillon avec des cartons à imprimer.",
       "de": "Bingo in Gold und Mitternachtsblau: online mit Freunden oder auf der Silvesterparty mit Karten zum Ausdrucken.",
       "it": "La tombola in oro e blu notte: online con gli amici o al veglione con il tabellone e le cartelle da stampare.",
-      "pl": "Bingo w złocie i granacie: online ze znajomymi albo losowanie na imprezie z kartami do druku."
+      "pl": "Bingo w złocie i granacie: online ze znajomymi albo losowanie na imprezie z kartami do druku.",
+      nl: "Bingo in goud en middernachtblauw: speel online met vrienden, of trek op het feest de nummers met printbare kaarten.",
+      sv: "Bingo i guld och midnattsblått: spela online med vänner, eller kör ett parti på festen med utskrivbara brickor."
     },
     "seo": {
       "en": {
@@ -2715,6 +3225,14 @@ export const variants: Variant[] = [
       "pl": {
         "title": "Bingo sylwestrowe: online i do druku",
         "description": "Darmowe bingo sylwestrowe: graj online ze znajomymi albo losuj na imprezie z kartami do druku. 75 lub 90 kul, losowanie na telewizor, bez rejestracji."
+      },
+      nl: {
+        "title": "Oudejaarsbingo: gratis online en printbaar",
+        "description": "Gratis oudejaarsbingo: speel online met vrienden, of trek op het feest de nummers met printbare bingokaarten. 75 of 90 ballen en een trekker voor de tv."
+      },
+      sv: {
+        "title": "Nyårsbingo: Gratis online och utskrivbart",
+        "description": "Gratis nyårsbingo: spela online med vänner, eller kör ett parti på festen med utskrivbara bingobrickor. 75 eller 90 kulor och dragning på tv:n."
       }
     }
   },
@@ -2729,7 +3247,9 @@ export const variants: Variant[] = [
       "fr": "Quiz du Nouvel An",
       "de": "Silvester-Quiz",
       "it": "Quiz di Capodanno",
-      "pl": "Quiz sylwestrowy"
+      "pl": "Quiz sylwestrowy",
+      nl: "Oudejaarsquiz",
+      sv: "Nyårsquiz"
     },
     "slug": {
       "en": "new-years-eve-quiz",
@@ -2739,7 +3259,9 @@ export const variants: Variant[] = [
       "fr": "quiz-du-nouvel-an",
       "de": "silvester-quiz",
       "it": "quiz-di-capodanno",
-      "pl": "quiz-sylwestrowy"
+      "pl": "quiz-sylwestrowy",
+      nl: "oudejaarsquiz",
+      sv: "nyarsquiz"
     },
     "blurb": {
       "en": "40 questions on New Year traditions, luck and fireworks: play as a party on the TV or with up to 8 friends online.",
@@ -2749,7 +3271,9 @@ export const variants: Variant[] = [
       "fr": "40 questions sur les traditions, la chance et les feux du Nouvel An : sur la télé en soirée ou en ligne jusqu'à 8 amis.",
       "de": "40 Fragen zu Silvesterbräuchen, Glück und Feuerwerk: mit der ganzen Party am Fernseher oder online mit bis zu 8 Freunden.",
       "it": "40 domande su tradizioni, fortuna e fuochi di Capodanno: in TV con tutta la festa o online con fino a 8 amici.",
-      "pl": "40 pytań o tradycje, szczęście i fajerwerki: na telewizorze z całą imprezą albo online z maksymalnie 8 znajomymi."
+      "pl": "40 pytań o tradycje, szczęście i fajerwerki: na telewizorze z całą imprezą albo online z maksymalnie 8 znajomymi.",
+      nl: "40 vragen over nieuwjaarstradities, geluk en vuurwerk: speel als feestje op de tv of online met maximaal 8 vrienden.",
+      sv: "40 frågor om nyårstraditioner, tur och fyrverkerier: spela som sällskapsspel på tv:n eller med upp till 8 vänner online."
     },
     "seo": {
       "en": {
@@ -2783,6 +3307,14 @@ export const variants: Variant[] = [
       "pl": {
         "title": "Quiz sylwestrowy: darmowe pytania online",
         "description": "Darmowy quiz sylwestrowy: 40 pytań o tradycje, przesądy i fajerwerki. Solo, z telefonem podawanym na imprezie albo online z maksymalnie 8 osobami."
+      },
+      nl: {
+        "title": "Oudejaarsquiz: gratis quizspel voor oud en nieuw",
+        "description": "Gratis oudejaarsquiz met 40 vragen over tradities, geluk en vuurwerk. Speel solo, geef de telefoon door op het feest of online met max. 8 vrienden."
+      },
+      sv: {
+        "title": "Nyårsquiz: gratis frågesport för nyårsafton",
+        "description": "Gratis nyårsquiz med 40 frågor om traditioner, tur och fyrverkerier. Spela själv, skicka mobilen runt på festen eller online med upp till 8 vänner."
       }
     }
   },

@@ -302,6 +302,82 @@ const it: MashStrings = {
   hopsDone: "La carta ha parlato!",
 };
 
+const nl: MashStrings = {
+  play: "Voorspelling",
+  setupTitle: "Wat brengt de toekomst?",
+  setupBody: "Het klassieke papieren voorspellingsspel. Vul bij elke regel vier opties in (of houd onze ideeën), teken de spiraal en MASH telt zich een weg naar jouw toekomst.",
+  whose: "Wiens toekomst?",
+  namePh: "Je naam",
+  partnerTip: "Spelen jullie als koppel? Schrijf de opties van je partner op en geef dan de telefoon door om de spiraal te tekenen.",
+  cats: { home: "Huis", trip: "Huwelijksreis", job: "Baan", pet: "Huisdier", ride: "Vervoer", date: "Date night" },
+  homes: ["Villa", "Appartement", "Hutje", "Huis"],
+  ideas: {
+    trip: ["Parijs", "Bali", "IJsland", "Tokio", "Een roadtrip", "De Malediven", "Rome", "Een cruise"],
+    job: ["Kok", "Astronaut", "Gamedesigner", "Bloemist", "Piloot", "Rockster", "Detective", "Bakker"],
+    pet: ["Drie katten", "Een papegaai", "Een goudvis", "Een husky", "Een schildpad", "Een lama", "Een konijn", "Een hamster"],
+    ride: ["Een Vespa", "Een camper", "Een tandem", "Een oude cabrio", "Een luchtballon", "Een zeilboot", "Een monstertruck", "Een roze scooter"],
+    date: ["Picknick in het park", "Sterrenkijken", "Karaoke", "Bowlen", "Een kookworkshop", "Pizza om middernacht", "Minigolf", "Een film in de drive-in"],
+  },
+  shuffle: (c) => `Nieuwe ideeën voor ${c}`,
+  ready: "Teken de spiraal",
+  spiralTitle: "Draai de spiraal",
+  spiralBody: "Tik op Stop wanneer het goed voelt. Het aantal ringen is jouw magische getal.",
+  stop: "Stop!",
+  magic: (n) => `Jouw magische getal is ${n}`,
+  counting: (n) => `Tellen met ${n}…`,
+  skip: "Naar het einde",
+  future: (n) => (n ? `De toekomst van ${n}` : "Jouw toekomst"),
+  lines: (v) => [`Je gaat wonen in: ${v.home}.`, `Huwelijksreis: ${v.trip}.`, `Je gaat werken als: ${v.job}.`, `Thuis met: ${v.pet}.`, `Je verplaatst je met: ${v.ride}.`, `Favoriete date night: ${v.date}.`],
+  again: "Nog een keer draaien",
+  newOptions: "Nieuwe opties",
+  swap: "Nu die van je partner",
+  share: "Mijn toekomst delen",
+  shareText: (n, v) => `MASH voorspelt voor ${n || "mij"}: wonen in ${v.home}, werken als ${v.job} en op huwelijksreis: ${v.trip}. Ontdek de jouwe op GameLake!`,
+  copied: "Gekopieerd!",
+  you: "Jij",
+  hopsStart: "Vul maar in, dan telt het lot voor je!",
+  hopsSpin: "Rond en rond… zeg stop!",
+  hopsDone: "Het papier heeft gesproken!",
+};
+
+const sv: MashStrings = {
+  play: "Spådom",
+  setupTitle: "Vad har framtiden i beredskap?",
+  setupBody: "Det klassiska spådomsspelet på papper. Fyll i fyra alternativ på varje rad (eller behåll våra idéer), rita spiralen så räknar MASH sig fram till din framtid.",
+  whose: "Vems framtid?",
+  namePh: "Ditt namn",
+  partnerTip: "Spelar ni som par? Skriv din partners alternativ och ge sedan över telefonen så att din partner kan rita spiralen.",
+  cats: { home: "Hem", trip: "Smekmånad", job: "Jobb", pet: "Husdjur", ride: "Färdmedel", date: "Dejtkväll" },
+  homes: ["Herrgård", "Lägenhet", "Koja", "Villa"],
+  ideas: {
+    trip: ["Paris", "Bali", "Island", "Tokyo", "En roadtrip", "Maldiverna", "Rom", "En kryssning"],
+    job: ["Kock", "Astronaut", "Spelutvecklare", "Florist", "Pilot", "Rockstjärna", "Detektiv", "Bagare"],
+    pet: ["Tre katter", "En papegoja", "En guldfisk", "En husky", "En sköldpadda", "En lama", "En kanin", "En hamster"],
+    ride: ["En Vespa", "En husbil", "En tandemcykel", "En gammal cabriolet", "En luftballong", "En segelbåt", "En monstertruck", "En rosa skoter"],
+    date: ["Picknick i parken", "Stjärnskådning", "Karaoke", "Bowling", "En matlagningskurs", "Pizza vid midnatt", "Minigolf", "Drive-in-bio"],
+  },
+  shuffle: (c) => `Nya idéer: ${c}`,
+  ready: "Rita spiralen",
+  spiralTitle: "Snurra spiralen",
+  spiralBody: "Tryck på Stopp när det känns rätt. Antalet varv är ditt magiska tal.",
+  stop: "Stopp!",
+  magic: (n) => `Ditt magiska tal är ${n}`,
+  counting: (n) => `Räknar med ${n}…`,
+  skip: "Hoppa till slutet",
+  future: (n) => (n ? `${n}s framtid` : "Din framtid"),
+  lines: (v) => [`Boende: ${v.home}.`, `Smekmånad: ${v.trip}.`, `Jobb: ${v.job}.`, `Husdjur: ${v.pet}.`, `Färdmedel: ${v.ride}.`, `Dejtkväll: ${v.date}.`],
+  again: "Snurra igen",
+  newOptions: "Nya alternativ",
+  swap: "Kör din partners nu",
+  share: "Dela min framtid",
+  shareText: (n, v) => `MASH-spådom för ${n || "mig"}: boende ${v.home}, smekmånad i ${v.trip} och jobb som ${v.job}. Ta reda på din på GameLake!`,
+  copied: "Kopierat!",
+  you: "Du",
+  hopsStart: "Fyll i, så låter vi ödet göra räknandet!",
+  hopsSpin: "Runt och runt… säg stopp!",
+  hopsDone: "Pappret har talat!",
+};
+
 const pl: MashStrings = {
   play: "Wróżba",
   setupTitle: "Co przyniesie przyszłość?",
@@ -340,5 +416,5 @@ const pl: MashStrings = {
   hopsDone: "Kartka przemówiła!",
 };
 
-const ALL: Record<Locale, MashStrings> = { en, es, pt, tr, fr, de, it, pl };
+const ALL: Record<Locale, MashStrings> = { en, es, pt, tr, fr, de, it, pl, nl, sv };
 export const mashStrings = (l: Locale) => ALL[l] ?? en;

@@ -186,4 +186,50 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Czy musimy odpowiadać na każde pytanie?", "Nie. Pomiń wszystko, co wydaje się nie na miejscu. Karty o dzieciach i rodzinie są sformułowane delikatnie i niczego nie zakładają."],
     ],
   },
+  nl: {
+    intro:
+      "Speel Vragen voor een eerste date gratis online: een kaartendeck met makkelijke, leuke en betekenisvolle vragen om iemand nieuw te leren kennen. Gebruik het samen op één telefoon of speel online via een link, zonder download en zonder account, op telefoon of computer. Het werkt voor een eerste date, voor vrienden die meer worden en voor langlopende koppels die weer dichter bij elkaar willen komen. 100 kaarten in vier pakketten: Makkelijke ijsbrekers, Leuk en wat-als, Wat ertoe doet en Dichterbij komen.",
+    howTo: [
+      "Kies een pakket (of Mix) en het aantal kaarten, 10 of 20, en druk op Start. Op één telefoon geef je hem heen en weer; online ziet ieder op het eigen scherm dezelfde kaart.",
+      "Lees om de beurt een kaart hardop voor. Jullie geven allebei antwoord, zo uitgebreid of kort als je wilt.",
+      "Stel een vervolgvraag voordat je verdergaat. De vraag is pas het begin van het gesprek.",
+      "Sla elke kaart over waar je geen zin in hebt. Er is geen score en geen goed antwoord.",
+      "Als de kaarten op zijn, begin je aan een ander pakket of ga je door met Dichterbij komen om de avond mooi af te sluiten.",
+    ],
+    tips: [
+      "Begin met Makkelijke ijsbrekers en werk naar boven. Bewaar Wat ertoe doet en Dichterbij komen voor als jullie allebei ontspannen zijn.",
+      "Vraag waarom. De mooiste momenten komen van de vervolgvraag, niet van de kaart zelf.",
+      "Antwoord eerlijk, maar in je eigen tempo. Een kaart overslaan mag altijd.",
+      "Geen eerste date? Gebruik het tijdens een wandeling, een lange rit of een rustige avond om dingen te horen die je nog nooit hebt gevraagd.",
+    ],
+    faq: [
+      ["Wat zijn goede vragen voor een eerste date?", "Begin luchtig: werk, weekenden, eten en plekken waar je van houdt. Probeer daarna speelse wat-als-vragen en een paar over wat jou belangrijk is. Dit deck heeft 100 kaarten, verdeeld over precies deze stappen."],
+      ["Kunnen we deze vragen ook gebruiken als we elkaar al kennen?", "Ja. Ze werken goed voor vrienden die meer worden en voor langlopende koppels die weer dichter bij elkaar willen komen. Ook mensen die je goed kent, hebben antwoorden die je nog niet hebt gehoord."],
+      ["Hoe speel ik Vragen voor een eerste date online?", "Kies Online, dan Speel tegen een vriend, en stuur je partner de link. Jullie spelen elk op je eigen telefoon en zien tegelijk dezelfde kaarten. Je kunt ook één telefoon delen."],
+      ["Moeten we elke vraag beantwoorden?", "Nee. Sla over wat niet goed voelt. De kaarten over kinderen en familie zijn voorzichtig geformuleerd en gaan nergens van uit."],
+    ],
+  },
+  sv: {
+    intro:
+      "Spela Frågor till första dejten gratis online: en kortlek med enkla, roliga och meningsfulla frågor för att lära känna någon ny. Använd den tillsammans på en telefon eller spela online via en länk, utan nedladdning och utan konto, på mobil eller dator. Den passar en första dejt, vänner som blir mer och par som varit ihop länge och vill hitta tillbaka till varandra. 100 kort i fyra paket: Enkla isbrytare, Kul och tänk om, Det som är viktigt och Närmare varandra.",
+    howTo: [
+      "Välj ett paket (eller Mix) och hur många kort ni vill ha, 10 eller 20, och tryck sedan på Starta. På en telefon skickar ni den fram och tillbaka. Online ser ni båda samma kort på varsin skärm.",
+      "Läs upp varsitt kort högt i tur och ordning. Ni svarar båda två, lika kort eller utförligt som ni vill.",
+      "Ställ en följdfråga innan ni går vidare. Frågan är bara starten på samtalet.",
+      "Hoppa över kort du inte är sugen på. Inget ger poäng och det finns inga rätta svar.",
+      "När korten tar slut kan ni starta ett nytt paket, eller köra vidare med Närmare varandra och avsluta kvällen med något fint.",
+    ],
+    tips: [
+      "Börja med Enkla isbrytare och jobba er uppåt. Spara Det som är viktigt och Närmare varandra till när ni båda är avslappnade.",
+      "Fråga varför. De bästa ögonblicken kommer av följdfrågan, inte av själva kortet.",
+      "Svara ärligt, men i din egen takt. Det är alltid okej att hoppa över ett kort.",
+      "Inte en första dejt? Använd den på en promenad, en lång bilresa eller en lugn kväll för att få höra sådant du aldrig frågat om.",
+    ],
+    faq: [
+      ["Vilka är bra frågor att ställa på en första dejt?", "Börja lätt: jobb, helger, mat och platser du älskar. Testa sedan lekfulla tänk om-frågor och några om vad som är viktigt för dig. Den här kortleken har 100 kort sorterade i de stegen."],
+      ["Kan vi använda frågorna om vi redan känner varandra?", "Ja. De funkar bra för vänner som blir mer och för par som varit ihop länge och vill hitta tillbaka till varandra. Även människor du känner väl har svar som du inte hört."],
+      ["Hur spelar vi Frågor till första dejten online?", "Välj Online, sedan Spela mot en vän, och skicka länken till din partner. Ni spelar på varsin telefon och ser samma kort samtidigt. Ni kan också dela på en telefon."],
+      ["Måste vi svara på varje fråga?", "Nej. Hoppa över det som inte känns rätt. Korten om barn och familj är försiktigt formulerade och utgår inte från något."],
+    ],
+  },
 };

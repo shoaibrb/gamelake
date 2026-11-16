@@ -1,0 +1,472 @@
+{
+ "_notes": {
+  "tone": "Informal 'du', casual game portal. Imperatives: Spela, Välj, Tryck. Short natural sentences, everyday Swedish.",
+  "slugs": "ASCII only, lowercase, words joined by -, å/ä→a, ö→o. Slug = main Swedish search term (Ahrefs Sweden, 16 Nov 2026).",
+  "paths": {
+   "games": "spel",
+   "guides": "guider"
+  },
+  "plural": "Swedish has 1 / other.",
+  "brand": "Hops (the turtle), Shelly, Pip and GameLake are never translated."
+ },
+ "categories": {
+  "puzzle": {
+   "name": "Pusselspel",
+   "slug": "pusselspel"
+  },
+  "word": {
+   "name": "Ordspel",
+   "slug": "ordspel"
+  },
+  "board": {
+   "name": "Brädspel",
+   "slug": "bradspel"
+  },
+  "cards": {
+   "name": "Kortspel",
+   "slug": "kortspel"
+  },
+  "arcade": {
+   "name": "Arkadspel",
+   "slug": "arkadspel"
+  },
+  "couples": {
+   "name": "Spel för par",
+   "slug": "spel-for-par"
+  }
+ },
+ "terms": {
+  "Play now": "Spela nu",
+  "Daily puzzle": "Dagens pussel",
+  "Daily": "Dagligen",
+  "Teach me": "Lär mig",
+  "How to play": "Så spelar du",
+  "Tips": "Tips",
+  "Leaderboard": "Topplista",
+  "Play online": "Spela online",
+  "Play a friend": "Spela mot en vän",
+  "Same phone": "På samma telefon",
+  "My games": "Mina spel",
+  "Me": "Jag",
+  "Together": "Tillsammans",
+  "Guides": "Guider",
+  "Download for offline play": "Ladda ner för att spela offline",
+  "New game": "Nytt spel",
+  "Undo": "Ångra",
+  "Hint": "Ledtråd",
+  "You win": "Du vann",
+  "Try again": "Försök igen",
+  "Streak": "Svit",
+  "Level": "Nivå",
+  "Score": "Poäng",
+  "Best": "Rekord",
+  "Easy": "Lätt",
+  "Medium": "Medel",
+  "Hard": "Svår",
+  "Couples": "För par",
+  "Challenge": "Utmaning",
+  "Quick match": "Snabbmatch",
+  "Keep discovering": "Fortsätt upptäcka varandra",
+  "Spot on": "Mitt i prick",
+  "Not this time": "Inte den här gången",
+  "Sign in": "Logga in",
+  "Privacy policy": "Integritetspolicy",
+  "Terms of use": "Användarvillkor",
+  "Rewards": "Belöningar"
+ },
+ "games": {
+  "crossword": {
+   "name": "Korsord",
+   "slug": "korsord"
+  },
+  "solitaire": {
+   "name": "Patiens",
+   "slug": "patiens",
+   "note": "Klondike is simply \"patiens\" in Sweden (81K searches)"
+  },
+  "spider": {
+   "name": "Harpan",
+   "slug": "harpan",
+   "note": "Swedes call Spider Solitaire \"Harpan\" (31K)"
+  },
+  "freecell": {
+   "name": "FreeCell",
+   "slug": "freecell"
+  },
+  "mahjong": {
+   "name": "Mahjong",
+   "slug": "mahjong"
+  },
+  "jigsaw": {
+   "name": "Pussel",
+   "slug": "pussel-online"
+  },
+  "2048": {
+   "name": "2048",
+   "slug": "2048"
+  },
+  "blockpuzzle": {
+   "name": "Blockpussel",
+   "slug": "blockpussel"
+  },
+  "nonograms": {
+   "name": "Nonogram",
+   "slug": "nonogram"
+  },
+  "sudoku": {
+   "name": "Sudoku",
+   "slug": "sudoku"
+  },
+  "minesweeper": {
+   "name": "Minröj",
+   "slug": "minroj"
+  },
+  "chess": {
+   "name": "Schack",
+   "slug": "schack"
+  },
+  "checkers": {
+   "name": "Dam",
+   "slug": "dam"
+  },
+  "dominoes": {
+   "name": "Domino",
+   "slug": "domino"
+  },
+  "snake": {
+   "name": "Snake",
+   "slug": "snake"
+  },
+  "bubbleshooter": {
+   "name": "Bubble Shooter",
+   "slug": "bubble-shooter"
+  },
+  "watersort": {
+   "name": "Water Sort",
+   "slug": "water-sort"
+  },
+  "rivercrossing": {
+   "name": "Över floden",
+   "slug": "over-floden"
+  },
+  "tictactoe": {
+   "name": "Tre i rad",
+   "slug": "tre-i-rad",
+   "note": "also \"tripp trapp trull\"; Swedish \"luffarschack\" is usually five in a row"
+  },
+  "wordguess": {
+   "name": "Gissa ordet",
+   "slug": "gissa-ordet",
+   "note": "a brand (Wordle) may be mentioned once neutrally in body text"
+  },
+  "wordquad": {
+   "name": "Gissa fyra ord",
+   "slug": "gissa-fyra-ord"
+  },
+  "flags": {
+   "name": "Flaggquiz",
+   "slug": "flaggor-quiz"
+  },
+  "mapquiz": {
+   "name": "Geografiquiz",
+   "slug": "geografi-quiz"
+  },
+  "wordsearch": {
+   "name": "Ordletare",
+   "slug": "ordletare"
+  },
+  "scramble": {
+   "name": "Anagram",
+   "slug": "anagram"
+  },
+  "groups": {
+   "name": "Ordgrupper",
+   "slug": "ordgrupper"
+  },
+  "wordladder": {
+   "name": "Ordstege",
+   "slug": "ordstege"
+  },
+  "hangman": {
+   "name": "Hänga gubbe",
+   "slug": "hanga-gubbe"
+  },
+  "hopsketch": {
+   "name": "Hopsketch",
+   "slug": "rita-och-gissa"
+  },
+  "xmasquiz": {
+   "name": "Julquiz",
+   "slug": "julquiz"
+  },
+  "bingo": {
+   "name": "Bingo",
+   "slug": "bingo"
+  },
+  "memory": {
+   "name": "Memory",
+   "slug": "memory-spel"
+  },
+  "shutthebox": {
+   "name": "Shut the Box",
+   "slug": "shut-the-box"
+  },
+  "battleship": {
+   "name": "Sänka skepp",
+   "slug": "sanka-skepp"
+  },
+  "ludo": {
+   "name": "Fia",
+   "slug": "fia",
+   "note": "\"Fia med knuff\" is a product name: mention once at most"
+  },
+  "chinesecheckers": {
+   "name": "Kinaschack",
+   "slug": "kinaschack"
+  },
+  "connect4": {
+   "name": "Fyra i rad",
+   "slug": "fyra-i-rad"
+  },
+  "reversi": {
+   "name": "Reversi",
+   "slug": "reversi",
+   "note": "Othello is a brand: mention once at most"
+  },
+  "spacerocks": {
+   "name": "Space Rocks",
+   "slug": "asteroidspel"
+  },
+  "minigolf": {
+   "name": "Minigolf",
+   "slug": "minigolf"
+  },
+  "brickbreaker": {
+   "name": "Brick Breaker",
+   "slug": "brick-breaker"
+  },
+  "pinball": {
+   "name": "Flipper",
+   "slug": "flipperspel"
+  },
+  "whackamole": {
+   "name": "Whack-a-Mole",
+   "slug": "whack-a-mole"
+  },
+  "airhockey": {
+   "name": "Airhockey",
+   "slug": "airhockey"
+  },
+  "dinorun": {
+   "name": "Dino Run",
+   "slug": "dinospel"
+  },
+  "pingpong": {
+   "name": "Pingis",
+   "slug": "pingis"
+  },
+  "drift": {
+   "name": "Drift Racing",
+   "slug": "drift-racing"
+  },
+  "rooftop": {
+   "name": "Rooftop Scramble",
+   "slug": "rooftop-scramble"
+  },
+  "stickragdoll": {
+   "name": "Ragdoll Ruckus",
+   "slug": "stickman-ragdoll"
+  },
+  "tabletennis": {
+   "name": "Bordtennis 3D",
+   "slug": "bordtennis"
+  },
+  "mancala": {
+   "name": "Kalaha",
+   "slug": "kalaha",
+   "note": "Swedes know mancala as kalaha"
+  },
+  "hearts": {
+   "name": "Hjärter",
+   "slug": "hjarter"
+  },
+  "crazyeights": {
+   "name": "Vändåtta",
+   "slug": "vandatta",
+   "note": "Swedish \"vändåtta\" is the Crazy Eights family"
+  },
+  "spades": {
+   "name": "Spader",
+   "slug": "spader"
+  },
+  "pyramid": {
+   "name": "Pyramidpatiens",
+   "slug": "pyramidpatiens"
+  },
+  "belote": {
+   "name": "Belote",
+   "slug": "belote"
+  },
+  "batak": {
+   "name": "Batak",
+   "slug": "batak"
+  },
+  "farkle": {
+   "name": "Farkle",
+   "slug": "farkle"
+  },
+  "okey": {
+   "name": "Okey",
+   "slug": "okey"
+  },
+  "golf": {
+   "name": "Golfpatiens",
+   "slug": "golfpatiens"
+  },
+  "tripeaks": {
+   "name": "TriPeaks-patiens",
+   "slug": "tripeaks-patiens"
+  },
+  "backgammon": {
+   "name": "Backgammon",
+   "slug": "backgammon"
+  },
+  "yatzy": {
+   "name": "Yatzy",
+   "slug": "yatzy"
+  },
+  "morris": {
+   "name": "Kvarn",
+   "slug": "kvarn"
+  },
+  "dotsandboxes": {
+   "name": "Prickar och streck",
+   "slug": "prickar-och-streck"
+  },
+  "cribbage": {
+   "name": "Cribbage",
+   "slug": "cribbage"
+  },
+  "pinochle": {
+   "name": "Pinochle",
+   "slug": "pinochle"
+  },
+  "burraco": {
+   "name": "Burraco",
+   "slug": "burraco"
+  },
+  "scala40": {
+   "name": "Scala 40",
+   "slug": "scala-40"
+  },
+  "machiavelli": {
+   "name": "Machiavelli",
+   "slug": "machiavelli"
+  },
+  "briscola": {
+   "name": "Briscola",
+   "slug": "briscola"
+  },
+  "scopa": {
+   "name": "Scopa",
+   "slug": "scopa"
+  },
+  "tressette": {
+   "name": "Tressette",
+   "slug": "tressette"
+  },
+  "truco": {
+   "name": "Truco",
+   "slug": "truco"
+  },
+  "thisorthat": {
+   "name": "Antingen eller",
+   "slug": "antingen-eller"
+  },
+  "drawtogether": {
+   "name": "Rita tillsammans",
+   "slug": "rita-tillsammans"
+  },
+  "lovetester": {
+   "name": "Kärlekstest",
+   "slug": "karlekstest"
+  },
+  "minddial": {
+   "name": "Mind Dial",
+   "slug": "mind-dial"
+  },
+  "mash": {
+   "name": "MASH",
+   "slug": "mash-spel"
+  },
+  "heartstring": {
+   "name": "Heartstring",
+   "slug": "heartstring"
+  },
+  "fallinlove": {
+   "name": "36 frågor för att bli kär",
+   "slug": "36-fragor-for-att-bli-kar"
+  },
+  "deepquestions": {
+   "name": "Djupa frågor för par",
+   "slug": "djupa-fragor"
+  },
+  "datenight": {
+   "name": "Frågor till dejtkvällen",
+   "slug": "dejtkvall-fragor"
+  },
+  "firstdate": {
+   "name": "Frågor till första dejten",
+   "slug": "forsta-dejten-fragor"
+  },
+  "longdistance": {
+   "name": "Frågor för distansförhållanden",
+   "slug": "distansforhallande-fragor"
+  },
+  "flirty": {
+   "name": "Flörtiga frågor för par",
+   "slug": "flortiga-fragor"
+  },
+  "memories": {
+   "name": "Vår historia: minnen",
+   "slug": "relationsfragor-minnen"
+  },
+  "redgreen": {
+   "name": "Röd flagg eller grön flagg",
+   "slug": "rod-flagg-gron-flagg"
+  },
+  "wouldyourather": {
+   "name": "Vad väljer du? För par",
+   "slug": "vad-valjer-du"
+  },
+  "knowme": {
+   "name": "Hur väl känner du mig?",
+   "slug": "hur-val-kanner-du-mig"
+  },
+  "neverhaveiever": {
+   "name": "Jag har aldrig för par",
+   "slug": "jag-har-aldrig",
+   "note": "\"jag har aldrig frågor\" 6.8K"
+  },
+  "hottakes": {
+   "name": "Heta åsikter för par",
+   "slug": "heta-asikter"
+  },
+  "lovelanguage": {
+   "name": "Kärleksspråkstest för par",
+   "slug": "karleksspraktest"
+  },
+  "truthordare": {
+   "name": "Sanning eller konsekvens för par",
+   "slug": "sanning-eller-konsekvens"
+  },
+  "mostlikely": {
+   "name": "Vem är mest trolig att…?",
+   "slug": "vem-ar-mest-trolig"
+  },
+  "compatibility": {
+   "name": "Passar vi ihop? Partest",
+   "slug": "partest"
+  }
+ }
+}

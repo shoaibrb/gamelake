@@ -95,6 +95,28 @@ export const crosswordTeach: Record<Locale, (l: Lesson) => string> = {
       case "short": return `Nie masz jeszcze żadnych liter, więc zacznij od czegoś małego: hasło ${w} jest krótkie (liter: ${l.len})${l.crosses > 1 ? `, a przecina się z innymi hasłami (${l.crosses})` : ""}. Rozwiąż je, a jego litery pomogą ci w hasłach, które je przecinają.`;
     }
   },
+  nl: (l) => {
+    const w = `${l.entry.num} ${l.entry.dir === "across" ? "horizontaal" : "verticaal"}`;
+    const pat = spaced(l.pattern);
+    switch (l.kind) {
+      case "recheck": return `${w} is vol, maar er staat een verkeerde letter in. Lees de omschrijving nog eens en vergelijk elk vakje met het woord dat het kruist: de letter die niet bij allebei past, is de fout.`;
+      case "oneLeft": return `Nog maar één vakje over bij ${w}: ${pat}. Loop in gedachten het alfabet af en kies de letter die een echt woord vormt dat bij de omschrijving past.`;
+      case "pattern": return `${l.have} van de ${l.len} letters van ${w} staan er al dankzij kruisende woorden. Bedenk woorden van ${l.len} letters die bij ${pat} en bij de omschrijving passen.`;
+      case "blank": return `Begin met ${w}: omschrijvingen met een open plek zijn de makkelijkste ingang. Zeg de zin hardop en het ontbrekende woord komt er vaak meteen uit.`;
+      case "short": return `Je hebt nog geen letters om op door te gaan, dus begin klein: ${w} heeft maar ${l.len} letters${l.crosses > 1 ? ` en kruist ${l.crosses} andere woorden` : ""}. Los het op en de letters helpen je op weg met de woorden die het kruisen.`;
+    }
+  },
+  sv: (l) => {
+    const w = `${l.entry.num} ${l.entry.dir === "across" ? "vågrätt" : "lodrätt"}`;
+    const pat = spaced(l.pattern);
+    switch (l.kind) {
+      case "recheck": return `Alla rutor i ${w} är ifyllda, men en bokstav är fel. Läs ledtråden igen och testa varje ruta mot ordet som korsar den: den som inte passar båda är felet.`;
+      case "oneLeft": return `Bara en ruta kvar i ${w}: ${pat}. Gå igenom alfabetet i huvudet och behåll bokstaven som ger ett riktigt ord som passar ledtråden.`;
+      case "pattern": return `${l.have} av ${l.len} bokstäver i ${w} finns redan tack vare korsande ord. Fundera på ord med ${l.len} bokstäver som passar ${pat} och ledtråden.`;
+      case "blank": return `Börja med ${w}: ledtrådar med ett ord som saknas är det lättaste sättet att komma igång. Säg frasen högt, så dyker det saknade ordet ofta upp av sig självt.`;
+      case "short": return `Inga bokstäver att utgå från än, så börja smått: ${w} har bara ${l.len} bokstäver${l.crosses > 1 ? ` och korsar ${l.crosses} andra ord` : ""}. Lös det, så får du ett försprång på orden som korsar det.`;
+    }
+  },
 };
 
 /** "_A_E_" → "_ A _ E _", easier to count. */

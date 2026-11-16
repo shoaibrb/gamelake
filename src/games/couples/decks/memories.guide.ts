@@ -186,4 +186,50 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Ile jest pytań?", "80 kart w czterech paczkach po 20: Jak to się zaczęło, Ulubione chwile, Wspólny rozwój i Co przed nami. W jednej grze jest 10 albo 20 z nich."],
     ],
   },
+  nl: {
+    intro:
+      "Speel Ons verhaal: herinneringen gratis online met je partner: relatievragen die je terugnemen naar hoe jullie elkaar ontmoetten, jullie mooiste momenten en de dromen voor later. Speel op één telefoon, of samen online via een link. Een fijne manier om een jubileum of Valentijnsdag te vieren, en het werkt net zo goed voor nieuwe koppels als voor stellen die al jaren samen zijn. 80 kaarten in vier sets: Zo begon het, Favoriete momenten, Samen groeien en Vooruitkijken.",
+    howTo: [
+      "Kies een set (of Mix) en het aantal kaarten dat je wilt, en druk op Start. Op één telefoon lezen jullie om de beurt voor; online gebruikt ieder je eigen telefoon.",
+      "Lees de kaart hardop voor. Jullie vertellen allebei jullie kant van het verhaal, zo kort of zo lang als je wilt.",
+      "Let op de verschillen. Dezelfde dag op twee manieren herinneren is het halve plezier.",
+      "Tik op Volgende kaart als je verder wilt, of stop wanneer het gesprek een andere kant op gaat.",
+      "Ga aan het eind door met een nieuwe set, of kies de set die bij je stemming past.",
+    ],
+    tips: [
+      "Er zijn geen goede antwoorden. Herinner je het anders, vertel dan jouw versie en luister naar de zijne of hare.",
+      "Oude foto’s bekijken terwijl je speelt, haalt details terug die jullie allebei vergeten waren.",
+      "Begin voor een jubileum met Zo begon het en eindig met Vooruitkijken.",
+      "Gebruik de kaarten van Vooruitkijken als aanleiding om iets kleins voor volgende maand te plannen.",
+    ],
+    faq: [
+      ["Wat is Ons verhaal: herinneringen?", "Het is een gratis kaartspel met vragen over jullie herinneringen, voor koppels. Je leest elke kaart hardop voor en vertelt jouw kant van het verhaal: hoe jullie elkaar ontmoetten, favoriete momenten, wat je hebt geleerd en wat er nog komt."],
+      ["Is het geschikt voor een jubileum of Valentijnsdag?", "Ja, daarvoor is het gemaakt. De kaarten passen bij elk jubileum, van je eerste maanden tot vele jaren samen, en er wordt nergens van uitgegaan dat je getrouwd bent of kinderen hebt."],
+      ["Kunnen we het online als koppel spelen?", "Ja. Kies Online, dan Speel tegen een vriend, en stuur je partner de link. Jullie gebruiken allebei je eigen telefoon en zien tegelijk dezelfde kaart. Het is gratis, zonder download of account, op telefoon of computer."],
+      ["Hoeveel vragen zijn er?", "Er zijn 80 kaarten in vier sets van 20: Zo begon het, Favoriete momenten, Samen groeien en Vooruitkijken. Een spel gebruikt er 10 of 20."],
+    ],
+  },
+  sv: {
+    intro:
+      "Spela Vår historia: minnen gratis online med din partner: relationsfrågor som tar er tillbaka till hur ni träffades, era bästa stunder och drömmarna framåt. Spela på en telefon, eller tillsammans online med en länk. Det är ett fint sätt att fira en årsdag eller alla hjärtans dag, och det funkar lika bra för nya par som för par som varit ihop länge. 80 kort i fyra paket: Så började det, Favoritögonblick, Att växa tillsammans och Blicka framåt.",
+    howTo: [
+      "Välj ett paket (eller Mix) och hur många kort du vill ha, och tryck sedan på Starta. På en telefon turas ni om att läsa, online använder ni varsin telefon.",
+      "Läs kortet högt. Ni berättar var och en sin version av historien, lika kort eller långt som ni vill.",
+      "Lägg märke till skillnaderna. Att minnas samma dag på två olika sätt är halva nöjet.",
+      "Tryck på Nästa kort när ni är redo att gå vidare, eller sluta när som helst om samtalet vill åt ett annat håll.",
+      "När ni är klara kan ni köra vidare med en ny omgång, eller välja det paket som passar ert humör.",
+    ],
+    tips: [
+      "Det finns inga rätta svar. Om du minns det annorlunda, berätta ditt och lyssna på det andras.",
+      "Att titta på gamla foton medan ni spelar väcker detaljer som ni båda glömt.",
+      "På en årsdag kan ni börja med Så började det och avsluta med Blicka framåt.",
+      "Se korten i Blicka framåt som ett tillfälle att planera något litet till nästa månad.",
+    ],
+    faq: [
+      ["Vad är Vår historia: minnen?", "Det är ett gratis kortspel med minnesfrågor för par. Ni läser varje kort högt och berättar er version av historien: hur ni träffades, favoritstunder, vad ni lärt er och vad som väntar."],
+      ["Passar det för en årsdag eller alla hjärtans dag?", "Ja, det är precis det som det är gjort för. Korten funkar för alla årsdagar, från era första månader till många år, och inget förutsätter äktenskap eller barn."],
+      ["Kan vi spela det online som par?", "Ja. Välj Online, sedan Spela mot en vän, och skicka länken till din partner. Ni använder varsin telefon och ser samma kort samtidigt. Det är gratis, utan nedladdning eller konto, på mobil eller dator."],
+      ["Hur många frågor finns det?", "Det finns 80 kort i fyra paket med 20 kort vardera: Så började det, Favoritögonblick, Att växa tillsammans och Blicka framåt. Ett spel använder 10 eller 20 av dem."],
+    ],
+  },
 };

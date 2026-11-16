@@ -32,6 +32,10 @@ async function loadList(l: Locale): Promise<string[] | null> {
       return (await import("./it")).default;
     case "pl":
       return (await import("./pl")).default;
+    case "nl":
+      return (await import("./nl")).default;
+    case "sv":
+      return (await import("./sv")).default;
     default:
       return null;
   }

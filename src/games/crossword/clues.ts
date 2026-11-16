@@ -4,6 +4,8 @@ import en from "./bank/en";
 import es from "./bank/es";
 import fr from "./bank/fr";
 import it from "./bank/it";
+import nl from "./bank/nl";
+import sv from "./bank/sv";
 import pl from "./bank/pl";
 import pt from "./bank/pt";
 import tr from "./bank/tr";
@@ -352,6 +354,90 @@ export const core: Record<Locale, [string, string][]> = {
     ["GWIAZDA", "Świeć, świeć, mała ___"],
     ["ŁÓDKA", "Pływa po wodzie"],
   ],
+  nl: [
+    ["KIKKER", "Groene springer in de vijver"],
+    ["LELIE", "Bloem die op het water drijft"],
+    ["EEND", "Vogel die kwaakt"],
+    ["ZWAAN", "Sierlijke witte watervogel"],
+    ["RIET", "Hoog gras langs de waterkant"],
+    ["OTTER", "Speelse zwemmer in de rivier"],
+    ["REIGER", "Langbenige visvogel"],
+    ["SCHILDPAD", "Reptiel met een schild"],
+    ["BEVER", "Knaagdier dat dammen bouwt"],
+    ["EILAND", "Land omringd door water"],
+    ["TIJGER", "Grote gestreepte kat"],
+    ["ZEBRA", "Gestreept paardachtig dier uit Afrika"],
+    ["PANDA", "Beer die bamboe eet"],
+    ["KOALA", "Australische boomknuffelaar"],
+    ["KAMEEL", "Woestijndier met een bult"],
+    ["APPEL", "Fruit dat de dokter op afstand houdt"],
+    ["MANGO", "Zoete tropische steenvrucht"],
+    ["CITROEN", "Zure gele citrusvrucht"],
+    ["PERZIK", "Zacht behaard zomerfruit"],
+    ["MELOEN", "Groot sappig fruit met een schil"],
+    ["DRUIF", "Fruit dat in trossen groeit"],
+    ["REGEN", "Water dat uit wolken valt"],
+    ["SNEEUW", "Bevroren vlokjes"],
+    ["ONWEER", "Donder en bliksem"],
+    ["WOLK", "Wit pluisje in de lucht"],
+    ["REGENBOOG", "Zeven kleuren na de regen"],
+    ["TENNIS", "Spel met rackets en een net"],
+    ["SCHAAK", "Spel van koningen en koninginnen"],
+    ["TAFEL", "Meubel waaraan je eet"],
+    ["STOEL", "Iets om op te zitten"],
+    ["KLOK", "Die vertelt hoe laat het is"],
+    ["SPIEGEL", "Die laat je spiegelbeeld zien"],
+    ["RAAM", "Glas in een muur"],
+    ["OVEN", "Waar je brood bakt"],
+    ["PIANO", "Instrument met zwarte en witte toetsen"],
+    ["RIVIER", "Water dat naar zee stroomt"],
+    ["OCEAAN", "Enorme massa zout water"],
+    ["MAAN", "Ze verlicht de nachtelijke hemel"],
+    ["STER", "Twinkel, twinkel, kleine ___"],
+    ["BOOT", "Die drijft op het water"],
+  ],
+  sv: [
+    ["GRODA", "Grön hoppare vid dammen"],
+    ["NÄCKROS", "Blomma som flyter på en damm"],
+    ["ANDA", "Fågel som kvackar"],
+    ["SVAN", "Elegant vit sjöfågel"],
+    ["VASS", "Högt gräs vid vattenbrynet"],
+    ["UTTER", "Lekfull flodsimmare"],
+    ["HÄGER", "Långbent fiskande fågel"],
+    ["SKÖLDPADDA", "Reptil med skal"],
+    ["BÄVER", "Gnagare som bygger dammar"],
+    ["HOLME", "Liten ö i havet eller sjön"],
+    ["TIGER", "Stor randig katt"],
+    ["ZEBRA", "Randig häst från Afrika"],
+    ["PANDA", "Björn som äter bambu"],
+    ["KOALA", "Australisk trädkramare"],
+    ["KAMEL", "Öknendjur med puckel"],
+    ["ÄPPLE", "Ett om dagen håller doktorn borta"],
+    ["MANGO", "Söt tropisk stenfrukt"],
+    ["CITRON", "Sur gul citrusfrukt"],
+    ["PERSIKA", "Luddig sommarfrukt"],
+    ["MELON", "Stor saftig frukt med skal"],
+    ["DRUVA", "Frukt som växer i klasar"],
+    ["REGN", "Vatten som faller från molnen"],
+    ["SNÖ", "Frusna flingor"],
+    ["STORM", "Oväder med åska och blixtar"],
+    ["MOLN", "Vit fluffboll på himlen"],
+    ["REGNBÅGE", "Sju färger efter regnet"],
+    ["TENNIS", "Spel med racket och nät"],
+    ["SCHACK", "Kungarnas och drottningarnas spel"],
+    ["BORD", "Möbel du äter vid"],
+    ["STOL", "Något att sitta på"],
+    ["KLOCKA", "Den visar tiden"],
+    ["SPEGEL", "Den visar din spegelbild"],
+    ["FÖNSTER", "Glas i en vägg"],
+    ["UGN", "Där du bakar bröd"],
+    ["PIANO", "Instrument med svarta och vita tangenter"],
+    ["FLOD", "Vatten som rinner mot havet"],
+    ["HAV", "Enorm mängd saltvatten"],
+    ["MÅNE", "Den lyser upp natthimlen"],
+    ["STJÄRNA", "Blinka lilla ___"],
+    ["BÅT", "Den flyter på vattnet"],
+  ],
 };
 
 /** On-screen keyboard rows per language. */
@@ -364,6 +450,8 @@ export const keyboards: Record<Locale, string[]> = {
   de: ["QWERTZUIOPÜ", "ASDFGHJKLÖÄ", "YXCVBNM"],
   it: ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"],
   pl: ["WERTYUIOPĄĘ", "ASDFGHJKLŁÓ", "ZCBNMĆŃŚŹŻ"],
+  nl: ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"],
+  sv: ["QWERTYUIOPÅ", "ASDFGHJKLÖÄ", "ZXCVBNM"],
 };
 
 /** Normalise a typed character to the grid's alphabet for this language. */
@@ -374,11 +462,12 @@ export function normalizeKey(ch: string, locale: Locale): string {
   if (locale === "es" && u === "Ñ") return u;
   if (locale === "pt" && u === "Ç") return u;
   if (locale === "pl" && "ĄĆĘŁŃÓŚŹŻ".includes(u)) return u;
+  if (locale === "sv" && "ÅÄÖ".includes(u)) return u;
   u = u.normalize("NFD").replace(/[̀-ͯ]/g, "");
   return u.length === 1 ? u : "";
 }
 
-const banks: Record<Locale, string> = { en, es, pt, tr, fr, de, pl, it };
+const banks: Record<Locale, string> = { en, es, pt, tr, fr, de, pl, it, nl, sv };
 
 /** Parses a "WORD|clue" bank and keeps only words of 3–11 letters typed with that language's keyboard (first clue wins). */
 function wordList(l: Locale, base: [string, string][], bank: string): [string, string][] {

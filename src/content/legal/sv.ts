@@ -1,0 +1,184 @@
+import type { LegalSet } from "./types";
+
+const sv: LegalSet = {
+  updatedLabel: "Senast uppdaterad",
+  about: {
+    title: "Om GameLake",
+    description: "GameLake är en gratis webbsida med spel i webbläsaren: klassiska pussel-, ord- och brädspel som är anpassade för mobilen, på åtta språk.",
+    sections: [
+      {
+        heading: "Gratis spel som passar perfekt i mobilen",
+        body: [
+          "GameLake är en liten, oberoende spelsida. Alla spel här är våra egna: hittills 24 klassiker, från Patiens, Harpan, FreeCell, Mahjong och Minröj till Sudoku, Korsord, Gissa ordet, Schack, Dam, Fia, Domino, Pussel och Nonogram, och fler är på väg. Logikspelen har en Lär mig-knapp som visar nästa drag och förklarar varför. Spelen fungerar direkt i webbläsaren på mobil, surfplatta eller dator, utan nedladdning och utan registrering.",
+          "Varje spel är utformat för touch i första hand, så det känns som en app i mobilen, men fungerar lika bra med mus och tangentbord.",
+        ],
+      },
+      {
+        heading: "Möt Hops",
+        body: [
+          "Hops är sköldpaddan som bor vid sjön. Han hejar på dig, svettas när du kommer nära en blåsfisk, spelar mot dig i brädspel och klär upp sig till högtiderna.",
+        ],
+      },
+      {
+        heading: "Åtta språk, inte bara översättningar",
+        body: [
+          "GameLake finns på engelska, spanska, portugisiska, turkiska, franska, tyska, polska och italienska. Ordspelen använder riktiga ordlistor och ledtrådar som är skrivna för varje språk, så ett spanskt korsord är ett riktigt spanskt korsord.",
+        ],
+      },
+      {
+        heading: "Spela som du vill",
+        body: [
+          "Du kan spela som gäst utan att fylla i något alls. Dina framsteg sparas på din enhet, och dina poäng visas på topplistorna under ett roligt smeknamn. Vill du behålla dina framsteg på flera enheter kan du skapa ett konto med bara ett användarnamn och ett lösenord.",
+        ],
+      },
+      {
+        heading: "Kontakt",
+        body: ["Idéer, buggar eller frågor? Skriv till hello@gamelake.com. Vi läser allt."],
+      },
+      {
+        heading: "Tack till",
+        body: ["Ordlistorna i Gissa ordet bygger på data om ordfrekvens från wordfreq av Robyn Speer och medarbetare, licensierad under CC BY-SA 4.0.",
+          "Schackanalysen använder [Stockfish](https://stockfishchess.org), en gratis schackmotor som körs i din webbläsare. Stockfish är licensierad under GNU General Public License v3. [Licensen och källkodslänkarna](https://gamelake.com/stockfish/README.txt) finns på vår webbplats."],
+      },
+    ],
+  },
+  privacy: {
+    title: "Integritetspolicy",
+    description: "Vad GameLake sparar på din enhet och på våra servrar, varför, hur länge, vilka val och rättigheter du har och hur du raderar det.",
+    updated: "2026-11-07",
+    sections: [
+      {
+        heading: "Kort version",
+        body: [
+          "GameLake samlar in så lite som möjligt. Du behöver inte uppge ditt namn eller din e-postadress för att spela. Vi säljer inte dina uppgifter, vi använder varken reklam- eller spårningscookies, och du kan när som helst radera ditt konto och dina poäng.",
+        ],
+      },
+      {
+        heading: "Vem driver GameLake",
+        body: ["GameLake (gamelake.com) drivs av [Escenders](https://escenders.com), som ansvarar för de uppgifter som beskrivs här. Kontakt: hello@gamelake.com."],
+      },
+      {
+        heading: "Vad som sparas på din enhet",
+        body: [
+          "För att spelen ska fungera sparar vi några saker i webbläsarens lokala lagring: dina framsteg och sparade spel, inställningar som ljud, din nivå, din XP och de belöningar du använder. När du har spelat klart ett spel sparas även en slumpmässig sessionsnyckel som kopplar den här enheten till din gästspelare eller ditt konto.",
+          "Det här stannar på din enhet. Du kan när som helst ta bort det genom att rensa webbplatsens data i webbläsaren.",
+        ],
+      },
+      {
+        heading: "Vad som sparas på våra servrar",
+        body: [
+          "Spelarprofil: ett slumpmässigt spelar-ID, ditt smeknamn (ett slumpmässigt som ”Ripple902” tills du byter), din nivå, de belöningar du använder och dina framsteg, så att allt kan återställas på en annan enhet. Vi sparar också ett ungefärligt land (en tvåbokstavskod från Cloudflare, aldrig din IP-adress eller stad), som visas för vårt team bredvid din profil.",
+          "Konto (bara om du skapar ett): ditt användarnamn och ett lösenord som sparas säkert som hash. Vi lagrar aldrig själva lösenordet och vi frågar inte efter någon e-postadress.",
+          "Poäng: spelet, läget, poängen, om du vann och när du spelade, så att topplistorna och din historik fungerar. Ditt smeknamn, din nivå, din ram och din titel visas öppet på topplistorna.",
+          "Anonym användningsstatistik: varje dag räknar vi hur många gånger sidor öppnas och spel startas och avslutas, fördelat på språk och typ av enhet (mobil, surfplatta eller dator). Statistiken är inte kopplad till dig, din enhet eller din IP-adress. För att kunna skilja besökare från sidvisningar får varje besök också en daglig besökskod: en enkelriktad kod som skapas av din IP-adress och webbläsartyp blandat med en slumpmässig nyckel som byts varje dag och sedan raderas. Vi sparar aldrig IP-adressen. Koden kan inte spåras tillbaka till dig, är olika varje dag och raderas efter 35 dagar.",
+          "Säkerhetsloggar: för att hindra att någon gissar lösenord eller översvämmar sajten sparar vi under kort tid den IP-adress som används vid inloggning, registrering och försök att skapa gäster. De här loggarna raderas efter 24 timmar.",
+        ],
+      },
+      {
+        heading: "Om du skickar in ett spel",
+        body: [
+          "När du skickar in ett spel via sidan ”För utvecklare” sparar vi ditt namn eller studions namn, din e-postadress, spelets titel, beskrivning, kategori och språk, länkarna du anger, sidans språk och när du skickade in det. Vi använder det bara för att granska spelet och svara dig om det, med ditt samtycke. Vi lägger inte till dig i någon e-postlista.",
+          "Vi sparar inskickade spel i upp till 12 månader efter att vi har granskat klart dem, eller längre för spel som vi publicerar (så att vi kan ange dig som upphovsperson). Skriv till hello@gamelake.com så raderar vi dina uppgifter tidigare. För att stoppa skräppost sparas den IP-adress som användes för att skicka formuläret i våra säkerhetsloggar i upp till 24 timmar.",
+          "Inbäddade spel: när ett GameLake-spel är inbäddat på en annan webbplats räknar vi hur många gånger det laddas per dag och per webbplats (bara webbplatsens domännamn), och hur många olika personer som såg det den dagen, med samma dagliga besökskod. Inbäddade spel skapar ingen spelarprofil och skickar inga poäng. Framstegen stannar i webbläsaren.",
+        ],
+      },
+      {
+        heading: "Varför vi använder uppgifterna",
+        body: [
+          "Vi använder uppgifterna bara för att driva spelen, spara dina framsteg, visa topplistor, hålla sajten säker och förstå vilka spel folk gillar. Vår rättsliga grund är att tillhandahålla den tjänst du ber om och vårt berättigade intresse av att hålla den säker och förbättra den.",
+        ],
+      },
+      {
+        heading: "Cookies",
+        body: [
+          "GameLake använder inga cookies för att du ska kunna spela. Vi sätter en säkerhetscookie för sajtens administratörer. Vi använder också Google Analytics (Google Ireland Limited och Google LLC), som sätter cookies med namnen _ga och _ga_ följt av en kod. De gäller i upp till 2 år och hjälper oss att se vilka sidor och spel folk använder, med anonymiserad IP-adress. Där lagen kräver ditt samtycke (EU/EES, Storbritannien, Schweiz, Turkiet och Brasilien) frågar vi en gång med en liten ruta, och inget från Google laddas om du inte godkänner. ”Neka” fungerar lika bra som ”Godkänn”. På andra håll, bland annat i USA, körs Google Analytics om du inte väljer bort det. Överallt kan du ändra ditt val när som helst med ”Cookieinställningar” i sidfoten (om du nekar raderas cookiesen), och vi respekterar signalen Global Privacy Control från din webbläsare. Om vi i framtiden lägger till reklam frågar vi efter ditt samtycke där lagen kräver det och uppdaterar den här policyn först.",
+        ],
+      },
+      {
+        heading: "Vilka andra som behandlar uppgifter",
+        body: [
+          "Sajten hostas av Cloudflare, som levererar sidorna och lagrar databasen. Precis som alla webbhotell behandlar Cloudflare din IP-adress för att leverera sajten och skydda den mot attacker. Om du godkänner analyscookies får även Google (Google Analytics) dina sidvisningar och en anonymiserad IP-adress, och fungerar som vårt personuppgiftsbiträde. Uppgifter kan föras över till länder utanför ditt eget enligt Googles standardskydd. I övrigt delar vi inte dina uppgifter med någon annan.",
+        ],
+      },
+      {
+        heading: "Hur länge vi sparar uppgifterna",
+        body: [
+          "Vi sparar din profil, ditt konto och dina poäng tills du raderar dem. Gästspelare som inte har spelat på mycket länge kan tas bort. Säkerhetsloggar raderas efter 24 timmar.",
+        ],
+      },
+      {
+        heading: "Dina val och rättigheter",
+        body: [
+          "Du kan när som helst byta smeknamn, logga ut eller radera ditt konto och alla dina poäng på sidan ”Mina spel”. Beroende på var du bor kan du också ha rätt att få tillgång till, rätta, exportera eller radera dina uppgifter, eller att invända mot hur de används. Skriv till hello@gamelake.com så hjälper vi dig. Du kan också lämna klagomål till din lokala dataskyddsmyndighet.",
+        ],
+      },
+      {
+        heading: "Barn",
+        body: [
+          "GameLake är en sajt för alla och vem som helst kan spela som gäst. Vi samlar inte medvetet in personuppgifter från barn under 13 år utöver det som krävs för att driva spelen. Om du tror att ett barn har skapat ett konto, kontakta oss så raderar vi det.",
+        ],
+      },
+      {
+        heading: "Ändringar",
+        body: ["Om vi ändrar hur vi hanterar uppgifter uppdaterar vi den här sidan och datumet högst upp."],
+      },
+    ],
+  },
+  terms: {
+    title: "Användarvillkor",
+    description: "De enkla reglerna för GameLake: konton och smeknamn, fair play, vårt innehåll, inbäddning av våra spel, spelinskick och ändringar.",
+    updated: "2026-11-01",
+    sections: [
+      {
+        heading: "Så använder du GameLake",
+        body: [
+          "GameLake är gratis att använda för personlig underhållning. När du spelar godkänner du de här villkoren. Om du inte håller med ber vi dig att inte använda sajten.",
+        ],
+      },
+      {
+        heading: "Konton och smeknamn",
+        body: [
+          "Håll ditt lösenord för dig själv. Du ansvarar för det som händer på ditt konto. Smeknamn visas offentligt på topplistorna, så använd inga namn som är kränkande, utger sig för att vara någon annan eller innehåller personuppgifter. Vi kan ändra ett smeknamn eller ta bort ett konto som bryter mot de här reglerna.",
+        ],
+      },
+      {
+        heading: "Spela schysst",
+        body: [
+          "Fuska inte, använd inte bottar eller skript, skicka inte in falska poäng och försök inte förstöra, överbelasta eller få obehörig åtkomst till sajten. Vi kan ta bort poäng och stänga av spelare som gör det.",
+        ],
+      },
+      {
+        heading: "Vårt innehåll",
+        body: [
+          "Spelen, illustrationerna, karaktärerna (inklusive Hops), texterna och koden på GameLake tillhör GameLake. Du får gärna dela länkar och skärmdumpar, men kopiera eller publicera inte spelen eller illustrationerna på nytt.",
+        ],
+      },
+      {
+        heading: "Bädda in våra spel",
+        body: [
+          "Du får bädda in GameLakes egna spel på din webbplats gratis, med koden från knappen Bädda in eller sidan För utvecklare. Låt ramen, GameLake-listen och länken med namnuppgift vara som de är: beskär, täck över, lägg inget ovanpå och göm dem inte, presentera inte spelen som dina egna och bädda inte in dem på sajter med olagligt, vuxet, hatfullt eller spelrelaterat innehåll (spel om pengar). Inbäddning ger dig inga andra rättigheter till spelen än att visa dem på det här sättet. Vi kan stänga av inbäddning för sajter som bryter mot reglerna (spelet ersätts då av en länk för att spela det på GameLake) och vi kan ändra eller ta bort spel när som helst.",
+        ],
+      },
+      {
+        heading: "Spelinskick",
+        body: [
+          "Om du skickar in ett spel till oss behåller du upphovsrätten. Du ger GameLake en kostnadsfri, icke-exklusiv licens över hela världen att lagra, anpassa, översätta och visa spelet med GameLakes varumärke, även i inbäddningar på andra sajter, och du intygar att du har rättigheterna till allt som ingår i det. I gengäld anger vi ditt namn och en länk på spelets sida och i våra medverkande. Vi betalar inte för inskickade spel och är inte skyldiga att publicera något spel. Vi granskar och bygger om godkända spel själva. Inskickad kod körs aldrig ogranskad på GameLake.",
+        ],
+      },
+      {
+        heading: "Inga garantier",
+        body: [
+          "Vi gör vårt bästa för att GameLake ska fungera smidigt, men sajten tillhandahålls i befintligt skick, utan garantier. Framsteg som bara sparas på din enhet kan gå förlorade om webbläsarens data rensas. I den utsträckning lagen tillåter ansvarar GameLake inte för förluster som uppstår av att du använder sajten.",
+        ],
+      },
+      {
+        heading: "Ändringar",
+        body: [
+          "Vi kan uppdatera spelen och de här villkoren då och då. Datumet högst upp visar den senaste versionen. Frågor? Skriv till hello@gamelake.com.",
+        ],
+      },
+    ],
+  },
+};
+
+export default sv;

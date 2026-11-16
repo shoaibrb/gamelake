@@ -1,0 +1,479 @@
+{
+ "_notes": {
+  "tone": "Informal 'je' (jij/je), casual game portal. Imperatives: Speel, Kies, Tik. Short natural sentences, no anglicisms where a normal Dutch word exists, but common gaming loanwords (online, level, score) are fine.",
+  "slugs": "ASCII only, lowercase, words joined by -, accents dropped. Slug = main Dutch search term (Ahrefs Netherlands, 16 Nov 2026).",
+  "paths": {
+   "games": "spelletjes",
+   "guides": "uitleg"
+  },
+  "plural": "Dutch has 1 / other.",
+  "brand": "Hops (the turtle), Shelly, Pip and GameLake are never translated.",
+  "audience": "Netherlands and Flanders: neutral Dutch, avoid strongly regional words."
+ },
+ "categories": {
+  "puzzle": {
+   "name": "Puzzelspellen",
+   "slug": "puzzelspellen"
+  },
+  "word": {
+   "name": "Woordspellen",
+   "slug": "woordspellen"
+  },
+  "board": {
+   "name": "Bordspellen",
+   "slug": "bordspellen"
+  },
+  "cards": {
+   "name": "Kaartspellen",
+   "slug": "kaartspellen"
+  },
+  "arcade": {
+   "name": "Arcadespellen",
+   "slug": "arcadespellen"
+  },
+  "couples": {
+   "name": "Spelletjes voor koppels",
+   "slug": "spelletjes-voor-koppels"
+  }
+ },
+ "terms": {
+  "Play now": "Speel nu",
+  "Daily puzzle": "Dagelijkse puzzel",
+  "Daily": "Dagelijks",
+  "Teach me": "Leer het me",
+  "How to play": "Zo speel je",
+  "Tips": "Tips",
+  "Leaderboard": "Ranglijst",
+  "Play online": "Online spelen",
+  "Play a friend": "Speel tegen een vriend",
+  "Same phone": "Op één telefoon",
+  "My games": "Mijn spellen",
+  "Me": "Ik",
+  "Together": "Samen",
+  "Guides": "Uitleg",
+  "Download for offline play": "Downloaden om offline te spelen",
+  "New game": "Nieuw spel",
+  "Undo": "Ongedaan maken",
+  "Hint": "Hint",
+  "You win": "Je hebt gewonnen",
+  "Try again": "Probeer opnieuw",
+  "Streak": "Reeks",
+  "Level": "Level",
+  "Score": "Score",
+  "Best": "Record",
+  "Easy": "Makkelijk",
+  "Medium": "Gemiddeld",
+  "Hard": "Moeilijk",
+  "Couples": "Voor koppels",
+  "Challenge": "Uitdaging",
+  "Quick match": "Snel spelen",
+  "Keep discovering": "Blijf elkaar ontdekken",
+  "Spot on": "Raak",
+  "Not this time": "Deze keer niet",
+  "Sign in": "Inloggen",
+  "Privacy policy": "Privacybeleid",
+  "Terms of use": "Gebruiksvoorwaarden",
+  "Rewards": "Beloningen"
+ },
+ "games": {
+  "crossword": {
+   "name": "Kruiswoordpuzzel",
+   "slug": "kruiswoordpuzzel"
+  },
+  "solitaire": {
+   "name": "Patience",
+   "slug": "patience-solitaire",
+   "note": "Dutch players call Klondike \"patience\" or \"solitaire\"; both are searched (~70K each)"
+  },
+  "spider": {
+   "name": "Spider Solitaire",
+   "slug": "spider-solitaire"
+  },
+  "freecell": {
+   "name": "FreeCell",
+   "slug": "freecell"
+  },
+  "mahjong": {
+   "name": "Mahjong Solitaire",
+   "slug": "mahjong"
+  },
+  "jigsaw": {
+   "name": "Legpuzzels",
+   "slug": "legpuzzels",
+   "note": "also \"puzzels\""
+  },
+  "2048": {
+   "name": "2048",
+   "slug": "2048"
+  },
+  "blockpuzzle": {
+   "name": "Blokpuzzel",
+   "slug": "blokpuzzel"
+  },
+  "nonograms": {
+   "name": "Nonogram",
+   "slug": "nonogram",
+   "note": "also \"Japanse puzzel\""
+  },
+  "sudoku": {
+   "name": "Sudoku",
+   "slug": "sudoku"
+  },
+  "minesweeper": {
+   "name": "Mijnenveger",
+   "slug": "mijnenveger"
+  },
+  "chess": {
+   "name": "Schaken",
+   "slug": "schaken"
+  },
+  "checkers": {
+   "name": "Dammen",
+   "slug": "dammen",
+   "note": "GameLake's board is 8x8 (international Dutch draughts is 10x10): say so honestly where rules are explained"
+  },
+  "dominoes": {
+   "name": "Domino",
+   "slug": "domino"
+  },
+  "snake": {
+   "name": "Snake",
+   "slug": "snake"
+  },
+  "bubbleshooter": {
+   "name": "Bubble Shooter",
+   "slug": "bubble-shooter"
+  },
+  "watersort": {
+   "name": "Water Sort",
+   "slug": "water-sort",
+   "note": "\"kleuren sorteren\" describes it"
+  },
+  "rivercrossing": {
+   "name": "Rivier oversteken",
+   "slug": "rivier-oversteken"
+  },
+  "tictactoe": {
+   "name": "Boter, kaas en eieren",
+   "slug": "boter-kaas-en-eieren"
+  },
+  "wordguess": {
+   "name": "Woord raden",
+   "slug": "woord-raden",
+   "note": "a brand (Wordle) may be mentioned once neutrally in body text, never in names"
+  },
+  "wordquad": {
+   "name": "Vier woorden raden",
+   "slug": "vier-woorden-raden"
+  },
+  "flags": {
+   "name": "Vlaggenquiz",
+   "slug": "vlaggen-quiz"
+  },
+  "mapquiz": {
+   "name": "Topografie quiz",
+   "slug": "topografie-quiz",
+   "note": "Dutch call map quizzes \"topografie\""
+  },
+  "wordsearch": {
+   "name": "Woordzoeker",
+   "slug": "woordzoeker"
+  },
+  "scramble": {
+   "name": "Letters husselen",
+   "slug": "anagram",
+   "note": "\"anagram oplossen\" is searched"
+  },
+  "groups": {
+   "name": "Woordgroepen",
+   "slug": "woordgroepen"
+  },
+  "wordladder": {
+   "name": "Woordladder",
+   "slug": "woordladder"
+  },
+  "hangman": {
+   "name": "Galgje",
+   "slug": "galgje"
+  },
+  "hopsketch": {
+   "name": "Hopsketch",
+   "slug": "tekenen-en-raden"
+  },
+  "xmasquiz": {
+   "name": "Kerstquiz",
+   "slug": "kerstquiz"
+  },
+  "bingo": {
+   "name": "Bingo",
+   "slug": "bingo"
+  },
+  "memory": {
+   "name": "Memory",
+   "slug": "memory-spel"
+  },
+  "shutthebox": {
+   "name": "Shut the Box",
+   "slug": "shut-the-box"
+  },
+  "battleship": {
+   "name": "Zeeslag",
+   "slug": "zeeslag"
+  },
+  "ludo": {
+   "name": "Ludo",
+   "slug": "ludo",
+   "note": "\"Mens erger je niet\" is a brand name: may be mentioned once neutrally in body text, never in names or slugs"
+  },
+  "chinesecheckers": {
+   "name": "Chinees dammen",
+   "slug": "chinees-dammen",
+   "note": "also called halma"
+  },
+  "connect4": {
+   "name": "Vier op een rij",
+   "slug": "vier-op-een-rij"
+  },
+  "reversi": {
+   "name": "Reversi",
+   "slug": "reversi",
+   "note": "Othello is a brand: mention once at most"
+  },
+  "spacerocks": {
+   "name": "Space Rocks",
+   "slug": "asteroiden-spel"
+  },
+  "minigolf": {
+   "name": "Minigolf",
+   "slug": "minigolf"
+  },
+  "brickbreaker": {
+   "name": "Brick Breaker",
+   "slug": "brick-breaker"
+  },
+  "pinball": {
+   "name": "Flipperkast",
+   "slug": "flipperkast"
+  },
+  "whackamole": {
+   "name": "Mollen meppen",
+   "slug": "mollen-meppen"
+  },
+  "airhockey": {
+   "name": "Airhockey",
+   "slug": "airhockey"
+  },
+  "dinorun": {
+   "name": "Dino Run",
+   "slug": "dino-spel"
+  },
+  "pingpong": {
+   "name": "Pingpong",
+   "slug": "pingpong"
+  },
+  "drift": {
+   "name": "Drift Racing",
+   "slug": "drift-racing"
+  },
+  "rooftop": {
+   "name": "Rooftop Scramble",
+   "slug": "rooftop-scramble"
+  },
+  "stickragdoll": {
+   "name": "Ragdoll Ruckus",
+   "slug": "stickman-ragdoll"
+  },
+  "tabletennis": {
+   "name": "Tafeltennis 3D",
+   "slug": "tafeltennis"
+  },
+  "mancala": {
+   "name": "Mancala",
+   "slug": "mancala",
+   "note": "also known as kalaha"
+  },
+  "hearts": {
+   "name": "Hartenjagen",
+   "slug": "hartenjagen"
+  },
+  "crazyeights": {
+   "name": "Pesten",
+   "slug": "pesten",
+   "note": "Dutch \"pesten\" is the Crazy Eights / Mau Mau family"
+  },
+  "spades": {
+   "name": "Spades",
+   "slug": "spades"
+  },
+  "pyramid": {
+   "name": "Piramide patience",
+   "slug": "piramide-patience"
+  },
+  "belote": {
+   "name": "Belote",
+   "slug": "belote"
+  },
+  "batak": {
+   "name": "Batak",
+   "slug": "batak"
+  },
+  "farkle": {
+   "name": "Farkle",
+   "slug": "farkle"
+  },
+  "okey": {
+   "name": "Okey",
+   "slug": "okey"
+  },
+  "golf": {
+   "name": "Golf patience",
+   "slug": "golf-patience"
+  },
+  "tripeaks": {
+   "name": "TriPeaks patience",
+   "slug": "tripeaks-patience"
+  },
+  "backgammon": {
+   "name": "Backgammon",
+   "slug": "backgammon"
+  },
+  "yatzy": {
+   "name": "Yatzy",
+   "slug": "yatzy",
+   "note": "Yahtzee is a brand: mention once at most"
+  },
+  "morris": {
+   "name": "Molenspel",
+   "slug": "molenspel"
+  },
+  "dotsandboxes": {
+   "name": "Kamertje verhuren",
+   "slug": "kamertje-verhuren"
+  },
+  "cribbage": {
+   "name": "Cribbage",
+   "slug": "cribbage"
+  },
+  "pinochle": {
+   "name": "Pinochle",
+   "slug": "pinochle"
+  },
+  "burraco": {
+   "name": "Burraco",
+   "slug": "burraco"
+  },
+  "scala40": {
+   "name": "Scala 40",
+   "slug": "scala-40"
+  },
+  "machiavelli": {
+   "name": "Machiavelli",
+   "slug": "machiavelli"
+  },
+  "briscola": {
+   "name": "Briscola",
+   "slug": "briscola"
+  },
+  "scopa": {
+   "name": "Scopa",
+   "slug": "scopa"
+  },
+  "tressette": {
+   "name": "Tressette",
+   "slug": "tressette"
+  },
+  "truco": {
+   "name": "Truco",
+   "slug": "truco"
+  },
+  "thisorthat": {
+   "name": "Dit of dat",
+   "slug": "dit-of-dat"
+  },
+  "drawtogether": {
+   "name": "Samen tekenen",
+   "slug": "samen-tekenen"
+  },
+  "lovetester": {
+   "name": "Love Tester",
+   "slug": "love-tester"
+  },
+  "minddial": {
+   "name": "Mind Dial",
+   "slug": "mind-dial"
+  },
+  "mash": {
+   "name": "MASH",
+   "slug": "mash-spel"
+  },
+  "heartstring": {
+   "name": "Heartstring",
+   "slug": "heartstring"
+  },
+  "fallinlove": {
+   "name": "36 vragen om verliefd te worden",
+   "slug": "36-vragen-om-verliefd-te-worden"
+  },
+  "deepquestions": {
+   "name": "Diepe vragen voor koppels",
+   "slug": "diepe-vragen"
+  },
+  "datenight": {
+   "name": "Vragen voor date night",
+   "slug": "date-night-vragen"
+  },
+  "firstdate": {
+   "name": "Vragen voor een eerste date",
+   "slug": "eerste-date-vragen"
+  },
+  "longdistance": {
+   "name": "Vragen voor een latrelatie",
+   "slug": "latrelatie-vragen",
+   "note": "lange-afstandsrelatie is also used"
+  },
+  "flirty": {
+   "name": "Flirterige vragen voor koppels",
+   "slug": "flirterige-vragen"
+  },
+  "memories": {
+   "name": "Ons verhaal: herinneringen",
+   "slug": "vragen-jubileum-relatie"
+  },
+  "redgreen": {
+   "name": "Rode vlag of groene vlag",
+   "slug": "rode-vlag-groene-vlag"
+  },
+  "wouldyourather": {
+   "name": "Zou je liever? Voor koppels",
+   "slug": "zou-je-liever-vragen"
+  },
+  "knowme": {
+   "name": "Hoe goed ken je mij?",
+   "slug": "hoe-goed-ken-je-mij"
+  },
+  "neverhaveiever": {
+   "name": "Nooit heb ik ooit voor koppels",
+   "slug": "nooit-heb-ik-ooit"
+  },
+  "hottakes": {
+   "name": "Hot takes voor koppels",
+   "slug": "hot-takes-vragen"
+  },
+  "lovelanguage": {
+   "name": "Liefdestaal test voor koppels",
+   "slug": "liefdestaal-test"
+  },
+  "truthordare": {
+   "name": "Waarheid of durf voor koppels",
+   "slug": "waarheid-of-durf"
+  },
+  "mostlikely": {
+   "name": "Wie zou eerder…?",
+   "slug": "wie-is-het-meest-waarschijnlijk"
+  },
+  "compatibility": {
+   "name": "Relatietest voor koppels",
+   "slug": "relatietest"
+  }
+ }
+}

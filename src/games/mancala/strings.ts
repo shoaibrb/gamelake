@@ -500,4 +500,118 @@ export const mcStrings: Record<Locale, MancalaStrings> = {
       title: "Łamigłówka dnia: Mancala",
     },
   },
+  nl: {
+    help: "Tik op een van je kuilen om de stenen te zaaien, één per kuil, naar rechts. Komt de laatste steen in je kalaha, dan mag je nog een keer!",
+    you: "Jij",
+    p1: "Speler 1",
+    p2: "Speler 2",
+    foe2p: "je tegenstander",
+    pitLabel: (no, n) => `Kuil ${no}: ${n} ${n === 1 ? "steen" : "stenen"}`,
+    store: (who, n) => `Kalaha (${who}): ${n}`,
+    stones: "stenen",
+    youAgain: "Je laatste steen kwam in je kalaha. Nog een keer!",
+    hopAgain: "Recht in mijn kalaha: ik mag nog een keer!",
+    playerAgain: (p) => `Kalaha! Speler ${p} mag nog een keer.`,
+    youCapture: (n) => `Je hebt ${n} stenen veroverd!`,
+    hopCapture: (n) => `Gotcha! Ik heb ${n} stenen veroverd.`,
+    playerCapture: (p, n) => `Speler ${p} heeft ${n} stenen veroverd!`,
+    sweep:
+      "Een rij is leeg! De stenen die nog op het bord liggen gaan naar de kalaha van hun eigenaar.",
+    theyAgain: (n) => `${n} landde in de eigen kalaha en mag nog een keer.`,
+    theyCapture: (n, k) => `${n} veroverde ${k} stenen.`,
+    quips: {
+      bigSow: [
+        "Wow, wat een lange tocht over het bord!",
+        "Wat een stenen onderweg!",
+      ],
+      hopCapture: ["Hap! Die zijn nu van mij.", "Een lekkere buit!"],
+      yourCapture: ["Hé, dat waren mijn stenen!", "Au, die was raak!"],
+    },
+    teach: {
+      extra:
+        "Kies deze kuil: de laatste steen komt in je kalaha, dus je mag nog een keer.",
+      chain:
+        "Kies deze kuil: hij eindigt in je kalaha, en daarna kan nog een kuil hetzelfde. Twee beurten achter elkaar!",
+      capture: (n) =>
+        `Kies deze kuil: de laatste steen komt in je lege kuil, dus je verovert ${n} stenen.`,
+      protect: (n, f) =>
+        `${f} kan deze ${n} stenen volgende beurt veroveren. Zaai ze nu om ze veilig te houden.`,
+      block: (n, f) =>
+        `${f} stond op het punt ${n} stenen te veroveren. Met deze zet komt er een steen in de lege kuil die ${f} nodig had, dus de buit is weg.`,
+      finish: (n) =>
+        `Er zijn nog weinig stenen, dus ik heb tot het einde doorgerekend: dit is de winnende route (nu +${n} voor jou).`,
+      setup:
+        "Nu nog geen extra beurt, maar hiermee bereid je er een voor: volgende beurt eindigt een kuil precies in je kalaha.",
+      safe: (f) => `Een rustige zet waarbij ${f} niets kan veroveren.`,
+      keep: (f) =>
+        `Ik heb een paar zetten vooruit gekeken: zo houd je de meeste stenen aan jouw kant en krijgt ${f} de minste kansen.`,
+      practice:
+        "Spel met coach: het is oefenen, dus het telt niet mee voor je record.",
+    },
+    daily: {
+      intro:
+        "Dagelijkse puzzel: win vanaf hier! Ik speel perfect, dus kies elke kuil zorgvuldig.",
+      won: "Puzzel opgelost! Je versloeg mijn beste spel.",
+      lost: "Deze keer niet. De puzzel blijft de hele dag hetzelfde: probeer opnieuw!",
+      retry: "Probeer opnieuw",
+      title: "Dagelijkse Mancala-puzzel",
+    },
+  },
+  sv: {
+    help: "Tryck på en av dina gropar för att dela ut stenarna, en i varje grop, åt höger. Landar sista stenen i ditt förråd får du en extra tur!",
+    you: "Du",
+    p1: "Spelare 1",
+    p2: "Spelare 2",
+    foe2p: "din motspelare",
+    pitLabel: (no, n) => `Grop ${no}: ${n} ${n === 1 ? "sten" : "stenar"}`,
+    store: (who, n) => `Förråd, ${who}: ${n}`,
+    stones: "stenar",
+    youAgain: "Din sista sten hamnade i ditt förråd. Du får köra igen!",
+    hopAgain: "Rakt i mitt förråd: jag kör igen!",
+    playerAgain: (p) => `I förrådet! Spelare ${p} får köra igen.`,
+    youCapture: (n) => `Du tog ${n} stenar!`,
+    hopCapture: (n) => `Tji fick du! Jag tog ${n} stenar.`,
+    playerCapture: (p, n) => `Spelare ${p} tog ${n} stenar!`,
+    sweep:
+      "En rad är tom! Stenarna som ligger kvar på brädet går till ägarens förråd.",
+    theyAgain: (n) => `${n} landade i sitt förråd och får köra igen.`,
+    theyCapture: (n, k) => `${n} tog ${k} stenar.`,
+    quips: {
+      bigSow: [
+        "Oj, vilken lång resa runt brädet!",
+        "Så många stenar på väg!",
+      ],
+      hopCapture: ["Knäpp! Nu är de mina.", "Vilken läcker fångst!"],
+      yourCapture: ["Hallå, det där var mina stenar!", "Aj, där fick du mig!"],
+    },
+    teach: {
+      extra:
+        "Välj den här gropen: sista stenen landar i ditt förråd, så du får en extra tur.",
+      chain:
+        "Välj den här gropen: den slutar i ditt förråd, och sedan kan en annan grop göra likadant. Två turer i rad!",
+      capture: (n) =>
+        `Välj den här gropen: sista stenen landar i din tomma grop, så du tar ${n} stenar.`,
+      protect: (n, f) =>
+        `Nästa tur kan ${f} ta de här ${n} stenarna. Sprid ut dem nu så är de i säkerhet.`,
+      block: (n, f) =>
+        `Nästa tur skulle ${f} ta ${n} stenar. Det här draget lägger en sten i den tomma gropen som ${f} behövde, så det blir inget av fångsten.`,
+      finish: (n) =>
+        `Det är inte många stenar kvar, så jag räknade ut hela vägen: det här är det vinnande draget (+${n} till dig nu).`,
+      setup:
+        "Ingen extra tur just nu, men det här förbereder en: nästa tur slutar en grop precis i ditt förråd.",
+      safe: (f) => `Ett lugnt drag som inte ger ${f} något att ta.`,
+      keep: (f) =>
+        `Jag tittade några drag framåt: det här behåller flest stenar på din sida och ger ${f} minst chanser.`,
+      practice:
+        "Spel med coachning: det är träning, så det räknas inte till ditt rekord.",
+    },
+    daily: {
+      intro:
+        "Dagens pussel: vinn härifrån! Jag spelar felfritt, så välj varje grop med omsorg.",
+      won: "Pusslet är löst! Du slog mitt bästa spel.",
+      lost: "Inte den här gången. Pusslet är detsamma hela dagen: försök igen!",
+      retry: "Försök igen",
+      title: "Dagens Kalaha-pussel",
+    },
+  },
 };

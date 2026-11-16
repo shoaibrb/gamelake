@@ -149,4 +149,40 @@ export const tttStrings: Record<Locale, TttStrings> = {
       safe: "Teraz nie ma ani wygranej, ani zagrożenia. To pole trzyma grę w bezpiecznych rękach: nic, co zrobię dalej, cię nie pokona.",
     },
   },
+  nl: {
+    youPlay: "Jij speelt",
+    teach: {
+      win: "Win nu! Je hebt hier al twee op een rij, dus met het gloeiende vakje maak je er drie van.",
+      block: "Blokkeer hier! Ik heb twee O’s op een rij en zou met dit vakje de volgende beurt winnen.",
+      blockOne:
+        "Oei, ik heb twee manieren om te winnen en jij kunt er maar één blokkeren. Blokkeer deze en hoop dat ik de andere mis! Let de volgende keer eerder op dubbele dreigingen.",
+      fork: "Maak een dubbele dreiging! Met dit vakje heb je meteen twee lijnen met twee. Ik kan er maar één blokkeren, dus je wint met de andere.",
+      blockFork:
+        "Stop mijn dubbele dreiging! Als ik dit vakje kreeg, had ik meteen twee lijnen met twee en kon je niet allebei blokkeren. Pak het eerst.",
+      forceAway:
+        "Dwing me te verdedigen! Zet hier twee op een rij, zodat ik moet blokkeren in plaats van mijn dubbele dreiging op te zetten.",
+      centre: "Pak het midden. Dat vakje ligt op vier lijnen (een rij, een kolom en beide diagonalen), meer dan elk ander vakje.",
+      corner: "Pak een hoek. Een hoek ligt op drie lijnen, en later ontstaan dubbele dreigingen vaak vanuit de hoeken.",
+      threat: "Maak hier twee op een rij. Ik moet dan blokkeren, dus jij bepaalt waar het spel heen gaat.",
+      safe: "Er is nu geen winst of gevaar. Met dit vakje blijft het spel veilig: niets wat ik daarna doe kan je verslaan.",
+    },
+  },
+  sv: {
+    youPlay: "Du spelar",
+    teach: {
+      win: "Vinn nu! Du har redan två i den här raden, så den lysande rutan ger dig tre i rad.",
+      block: "Blockera här! Jag har två O i rad och skulle vinna på den här rutan nästa tur.",
+      blockOne:
+        "Oj då, jag har två sätt att vinna och du kan bara blockera ett. Blockera det här och hoppas att jag missar det andra! Nästa gång: se upp för dubbelhot tidigare.",
+      fork: "Skapa ett dubbelhot! Den här rutan ger dig två rader med två på en gång. Jag kan bara blockera en, så du vinner med den andra.",
+      blockFork:
+        "Stoppa mitt dubbelhot! Om jag fick den här rutan skulle jag ha två rader med två på en gång och du kunde inte blockera båda. Ta den först.",
+      forceAway:
+        "Tvinga mig att försvara! Sätt två i rad här, så att jag måste blockera i stället för att förbereda mitt dubbelhot.",
+      centre: "Ta mitten. Den ligger på fyra rader (en rad, en kolumn och båda diagonalerna), fler än någon annan ruta.",
+      corner: "Ta ett hörn. Ett hörn ligger på tre rader, och det är från hörnen dubbelhoten kommer senare.",
+      threat: "Sätt två i rad här. Det tvingar mig att blockera, så du bestämmer vart spelet tar vägen.",
+      safe: "Ingen vinst eller fara just nu. Den här rutan håller spelet tryggt: inget jag gör härnäst kan slå dig.",
+    },
+  },
 };

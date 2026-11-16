@@ -691,4 +691,160 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     pipsVs: (who, y, t) => `Oczka: ty ${y}, ${who} ${t}.`,
     waitNext: (who) => `Czekam na: ${who}…`,
   },
+  nl: {
+    help: "Tik op een opgelichte steen om hem te spelen (of sleep hem naar een uiteinde). Leg een steen met hetzelfde aantal ogen aan een open uiteinde. Wie als eerste zijn hand leeg heeft, wint de ronde en krijgt de ogen die de ander nog in handen heeft.",
+    table: "Dominotafel",
+    hand: "Jouw stenen",
+    hopHand: (n) => `Hops heeft ${n} ${n === 1 ? "steen" : "stenen"}`,
+    boneyard: "Voorraad",
+    boneLeft: (n) => `Nog ${n} in de voorraad`,
+    rules: "Regels",
+    drawRules: "Pakken",
+    blockRules: "Blokkeren",
+    target: (n) => `Eerste tot ${n}`,
+    you: "Jij",
+    hop: "Hops",
+    round: (n) => `Ronde ${n}`,
+    mustDraw: "Geen enkele steen past. Tik op de voorraad om er een te pakken.",
+    youPass: "Niets past, dus je moet passen.",
+    chooseEnd: "Past aan beide kanten. Tik op het uiteinde dat je wilt.",
+    noFit: "Die steen past niet aan een open uiteinde.",
+    left: "Linkerkant",
+    right: "Rechterkant",
+    youStart: (t) => `Jij hebt de ${t}, dus jij begint! Tik erop.`,
+    hopStart: (t) => `Ik heb de ${t}, dus ik begin!`,
+    hopDrew: (n) =>
+      n === 1
+        ? "Hm, ik moest een steen pakken."
+        : `Ik moest ${n} stenen pakken!`,
+    hopPass: "Ik kan niets spelen. Pas!",
+    hopLast: "Nog één steen… pas op!",
+    youDouble: "Een dubbele! Mooi.",
+    roundWon: "Je wint de ronde!",
+    roundLost: "Hops wint de ronde",
+    roundTie: "Een gelijkspel in deze ronde",
+    domino: "Domino! Alle stenen zijn gelegd.",
+    blocked: "Geblokkeerd! Niemand kan spelen, dus de lichtste hand wint.",
+    leftWith: (h, n) =>
+      h
+        ? `Hops had nog ${n} ogen in handen.`
+        : `Jij had nog ${n} ogen in handen.`,
+    pipsCompare: (y, h) => `Ogen over: jij ${y}, Hops ${h}.`,
+    gain: (who, n) => `${who} +${n}`,
+    nextRound: "Volgende ronde",
+    matchWon: "Je hebt de partij gewonnen!",
+    matchLost: "Hops heeft de partij gewonnen",
+    rounds: "Rondes",
+    points: "Punten",
+    teach: {
+      only: (t) => `Alleen je ${t} past, dus speel die.`,
+      out: (t) => `Speel je laatste steen, de ${t}, en win de ronde!`,
+      block: (t, n, a, b) =>
+        a !== undefined
+          ? `Hops moest pakken toen de uiteinden ${a} en ${b} waren, dus hij heeft waarschijnlijk geen steen met een ${n}. Speel de ${t} zodat een uiteinde ${n} wordt.`
+          : `Alle andere stenen met een ${n} zijn al gespeeld, dus Hops kan er geen hebben. Speel de ${t} zodat een uiteinde ${n} wordt.`,
+      double: (t, n) =>
+        `Speel de dubbele ${n} nu kwijt: een dubbele past maar op één getal, dus hij blijft makkelijk in je hand zitten.`,
+      heavy: (t, p) =>
+        `Speel je zware ${t} vroeg (${p} ogen), zodat je niet met veel punten blijft zitten.`,
+      keep: (t, n, c) =>
+        `Speel de ${t} en houd een uiteinde ${n}: je hebt ${c} stenen met een ${n}, dus je kunt altijd antwoorden.`,
+      safe: (t) =>
+        `De ${t} is een goede keuze: je houdt stenen over die je volgende beurt kunt spelen.`,
+      start: (t) =>
+        `Jij hebt de ${t}, de zwaarste steen, dus je moet daarmee beginnen.`,
+      draw: (a, b) =>
+        `Geen van je stenen heeft een ${a} of een ${b}. Tik op de voorraad en pak tot er een past.`,
+      pass: (a, b) =>
+        `Geen van je stenen heeft een ${a} of een ${b}, en er valt niets meer te pakken, dus je past.`,
+    },
+    theirHand: (who, n) => `${who} heeft ${n} ${n === 1 ? "steen" : "stenen"}`,
+    youLead: (t) => `Jij begint! Start met je ${t}.`,
+    theyLead: (who) => `${who} begint deze ronde…`,
+    theyDrew: (who, n) => (n === 1 ? `${who} moest een steen pakken.` : `${who} moest ${n} stenen pakken!`),
+    theyPass: (who) => `${who} kan niet spelen en past. Jouw beurt!`,
+    theyLast: (who) => `${who} heeft nog één steen… pas op!`,
+    theyWinRound: (who) => `${who} wint de ronde`,
+    theyLeftWith: (who, n) => `${who} had nog ${n} ogen in handen.`,
+    pipsVs: (who, y, t) => `Ogen over: jij ${y}, ${who} ${t}.`,
+    waitNext: (who) => `Wachten op ${who}…`,
+  },
+  sv: {
+    help: "Tryck på en upplyft bricka för att spela den (eller dra den till en ände). Matcha siffran på en öppen ände. Den som först tömmer handen vinner rundan och får poäng för prickarna som är kvar i den andras hand.",
+    table: "Dominobord",
+    hand: "Dina brickor",
+    hopHand: (n) => `Hops har ${n} ${n === 1 ? "bricka" : "brickor"}`,
+    boneyard: "Dragbunke",
+    boneLeft: (n) => `${n} kvar i dragbunken`,
+    rules: "Regler",
+    drawRules: "Dra",
+    blockRules: "Block",
+    target: (n) => `Först till ${n}`,
+    you: "Du",
+    hop: "Hops",
+    round: (n) => `Runda ${n}`,
+    mustDraw: "Ingen bricka passar. Tryck på dragbunken för att dra en.",
+    youPass: "Inget passar, så du passar.",
+    chooseEnd: "Den passar i båda ändarna. Tryck på den ände du vill ha.",
+    noFit: "Brickan matchar ingen öppen ände.",
+    left: "Vänster ände",
+    right: "Höger ände",
+    youStart: (t) => `Du har ${t}, så du börjar! Tryck på den.`,
+    hopStart: (t) => `Jag har ${t}, så jag börjar!`,
+    hopDrew: (n) =>
+      n === 1
+        ? "Hmm, jag fick dra en bricka."
+        : `Jag fick dra ${n} brickor!`,
+    hopPass: "Jag kan inte spela något. Passar!",
+    hopLast: "En bricka kvar… se upp!",
+    youDouble: "En dubbel! Snyggt.",
+    roundWon: "Du vann rundan!",
+    roundLost: "Hops vinner rundan",
+    roundTie: "Oavgjord runda",
+    domino: "Domino! Alla brickor är spelade.",
+    blocked: "Blockerat! Ingen kan spela, så den lättaste handen vinner.",
+    leftWith: (h, n) =>
+      h
+        ? `Hops satt med ${n} prickar kvar.`
+        : `Du satt med ${n} prickar kvar.`,
+    pipsCompare: (y, h) => `Prickar kvar: du ${y}, Hops ${h}.`,
+    gain: (who, n) => `${who} +${n}`,
+    nextRound: "Nästa runda",
+    matchWon: "Du vann matchen!",
+    matchLost: "Hops vann matchen",
+    rounds: "Rundor",
+    points: "Poäng",
+    teach: {
+      only: (t) => `Bara din ${t} passar, så spela den.`,
+      out: (t) => `Spela din sista bricka, ${t}, och vinn rundan!`,
+      block: (t, n, a, b) =>
+        a !== undefined
+          ? `Hops drog när ändarna var ${a} och ${b}, så Hops har nog inga brickor med ${n}. Spela ${t} så att en ände blir ${n}.`
+          : `Alla andra brickor med ${n} är redan ute, så Hops kan inte ha någon. Spela ${t} så att en ände blir ${n}.`,
+      double: (t, n) =>
+        `Bli av med dubbeln ${n} nu: dubblar matchar bara ett tal, så de fastnar lätt på handen.`,
+      heavy: (t, p) =>
+        `Spela din tunga ${t} tidigt (${p} prickar) så att du inte blir sittande med massor av poäng.`,
+      keep: (t, n, c) =>
+        `Spela ${t} och behåll en ände med ${n}: du har ${c} brickor med ${n}, så du kan alltid svara.`,
+      safe: (t) =>
+        `${t} är ett bra val: den lämnar dig brickor som passar nästa tur.`,
+      start: (t) =>
+        `Du har ${t}, den högsta brickan, så du måste börja med den.`,
+      draw: (a, b) =>
+        `Ingen av dina brickor har en ${a} eller en ${b}. Tryck på dragbunken och dra tills en passar.`,
+      pass: (a, b) =>
+        `Ingen av dina brickor har en ${a} eller en ${b}, och det finns inget kvar att dra, så du passar.`,
+    },
+    theirHand: (who, n) => `${who} har ${n} ${n === 1 ? "bricka" : "brickor"}`,
+    youLead: (t) => `Du börjar! Spela ${t}.`,
+    theyLead: (who) => `${who} börjar den här rundan…`,
+    theyDrew: (who, n) => (n === 1 ? `${who} fick dra en bricka.` : `${who} fick dra ${n} brickor!`),
+    theyPass: (who) => `${who} kan inte spela och passar. Din tur!`,
+    theyLast: (who) => `${who} har en bricka kvar… se upp!`,
+    theyWinRound: (who) => `${who} vinner rundan`,
+    theyLeftWith: (who, n) => `${who} satt med ${n} prickar kvar.`,
+    pipsVs: (who, y, t) => `Prickar kvar: du ${y}, ${who} ${t}.`,
+    waitNext: (who) => `Väntar på ${who}…`,
+  },
 };

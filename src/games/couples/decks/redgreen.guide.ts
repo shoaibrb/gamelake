@@ -194,4 +194,52 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Ile jest kart?", "Jest 80 kart w czterech paczkach po 20: Nawyki, Telefony i wiadomości, Randki i miłość oraz Życie razem. W jednej grze pojawia się 10 albo 16 z nich."],
     ],
   },
+  nl: {
+    intro:
+      "Speel Rode vlag of groene vlag gratis online met je partner: lees een gewoonte, noem hem een groene of een rode vlag en gok daarna wat je partner koos. Zo kom je op een luchtige, grappige manier te weten wat jullie allebei lief, gek of onacceptabel vinden. Je hoeft niets te downloaden en geen account te maken, en het werkt op telefoon en computer. Speel op één telefoon, of samen online via een link. 80 kaarten in vier sets: Gewoontes, Telefoon en berichtjes, Dates en liefde, Samenleven.",
+    howTo: [
+      "Kies een set (of Mix) en het aantal rondes en druk op Start. Op één telefoon wissel je elkaar af en geef je hem door; online speelt ieder op de eigen telefoon.",
+      "Elke ronde toont een gewoonte of situatie. Tik op Groene vlag of Rode vlag. Je keuze blijft geheim tot de onthulling.",
+      "Gok daarna wat je partner koos. Elke goede gok levert jou een punt op.",
+      "Bij de onthulling zie je allebei de keuzes. Dezelfde keuze is een lief momentje; een verschillende keuze is het leukste deel, dus vraag waarom.",
+      "Aan het eind zie je hoe goed jullie op elkaar zijn afgestemd en één kaart om over te praten. Tik op Opnieuw spelen of Blijf elkaar ontdekken voor een nieuwe set.",
+    ],
+    tips: [
+      "Het is een spel, geen oordeel. De meeste kaarten zijn met opzet besproken te krijgen, dus een andere keuze is een verhaal en geen waarschuwingssignaal.",
+      "Vraag na elke onthulling “waarom?”. “Groen voor jou? Vertel meer” is waar het om draait.",
+      "Begin met Gewoontes voor de lol en bewaar Samenleven voor als jullie allebei ontspannen zijn.",
+      "Speel je op een eerste date? De sets Telefoon en berichtjes en Dates en liefde zijn perfecte openers.",
+    ],
+    faq: [
+      ["Hoe speel je het spel rode vlag groene vlag?", "Elke ronde toont een gewoonte, zoals “Antwoordt binnen een uur op je berichtjes”. Jullie noemen hem allebei in het geheim een groene of rode vlag en gokken dan wat de ander koos. Na de onthulling praten jullie over de kaarten waarover jullie verschillend dachten."],
+      ["Is dit een relatietest over rode vlaggen?", "Nee, het is een luchtig spel. De kaarten zijn alledaagse eigenaardigheden waarover koppels echt van mening verschillen, geen checklist met waarschuwingssignalen. Maakt iets in je relatie je echt zorgen, praat er dan over met iemand die je vertrouwt."],
+      ["Kunnen we rode vlag of groene vlag online als koppel spelen?", "Ja. Kies Online, dan Speel tegen een vriend, en stuur je partner de link. Jullie spelen allebei op de eigen telefoon en beide keuzes worden tegelijk onthuld. Het is gratis en je hebt geen account nodig."],
+      ["Wat zijn voorbeelden van groene vlaggen in een relatie?", "In het spel zijn dingen als kleine details onthouden, een verrassing plannen of een snack meebrengen voor de meeste mensen groen. Het leukste is dat veel kaarten voor de één groen zijn en voor de ander rood."],
+      ["Hoeveel kaarten zijn er?", "Er zijn 80 kaarten in vier sets van 20: Gewoontes, Telefoon en berichtjes, Dates en liefde, en Samenleven. Een spel gebruikt er 10 of 16."],
+    ],
+  },
+  sv: {
+    intro:
+      "Spela Röd flagg eller grön flagg gratis online med din partner: läs en vana, bestäm om den är en grön flagga eller en röd flagga och gissa sedan hur din partner bedömde den. Det är ett lätt och roligt sätt att få veta vad ni var och en tycker är gulligt, konstigt eller helt otänkbart. Ingen nedladdning och inget konto, och det funkar i mobilen eller på datorn. Spela på en telefon eller tillsammans online via en länk. 80 kort i fyra kortlekar: Vanor, Mobil och sms, Dejter och kärlek, Livet tillsammans.",
+    howTo: [
+      "Välj en kortlek (eller Mix) och antal rundor, och tryck sedan på Starta. På en telefon turas ni om och lämnar över den. Online använder ni varsin telefon.",
+      "I varje runda visas en vana eller situation. Tryck på Grön flagga eller Röd flagga. Ditt val är hemligt tills det avslöjas.",
+      "Gissa sedan hur din partner bedömde kortet. Varje rätt gissning ger dig en poäng.",
+      "Avslöjandet visar båda svaren. Lika svar blir en liten fin stund. Olika svar är det roligaste, så fråga varför.",
+      "Till slut ser du hur samspelta ni var och ett kort som är värt att prata om. Tryck på Spela igen eller Fortsätt upptäcka varandra för en ny omgång.",
+    ],
+    tips: [
+      "Det är ett spel, inte en dom. De flesta kort går att diskutera med flit, så ett annat svar är en historia och ingen varningssignal.",
+      "Fråga ”varför” efter varje avslöjande. ”Grönt för dig? Berätta mer” är hela poängen.",
+      "Börja med Vanor för skratten och spara Livet tillsammans till när ni båda är avslappnade.",
+      "Spelar ni på en första dejt? Kortlekarna Mobil och sms och Dejter och kärlek är perfekta isbrytare.",
+    ],
+    faq: [
+      ["Hur spelar man spelet röd flagg grön flagg?", "I varje runda visas en vana, till exempel ”Svarar på dina sms inom en timme”. Ni bedömer den i hemlighet som grön flagga eller röd flagga och gissar sedan vad den andra valde. Efter avslöjandet pratar ni om dem ni såg olika på."],
+      ["Är det här ett quiz om röda flaggor i förhållandet?", "Nej, det är ett lättsamt spel. Korten handlar om vardagliga egenheter som par verkligen kan ha olika åsikter om, inte en checklista med varningstecken. Om något i ett förhållande oroar dig på riktigt, prata med någon du litar på."],
+      ["Kan vi spela röd flagg eller grön flagg online som par?", "Ja. Välj Online, sedan Spela mot en vän, och skicka länken till din partner. Ni spelar på varsin telefon och båda svaren avslöjas samtidigt. Det är gratis och kräver inget konto."],
+      ["Vilka är exempel på gröna flaggor i ett förhållande?", "I spelet är saker som att komma ihåg små detaljer, planera en överraskning eller ta med något att äta grönt för de flesta. Det roliga är att många kort är gröna för en partner och röda för den andra."],
+      ["Hur många kort finns det?", "Det finns 80 kort i fyra kortlekar med 20 i varje: Vanor, Mobil och sms, Dejter och kärlek samt Livet tillsammans. Ett spel använder 10 eller 16 av dem."],
+    ],
+  },
 };

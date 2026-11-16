@@ -211,6 +211,52 @@ const own: Record<Locale, Own> = {
       lost: ["Spróbujmy innej.", "Jeszcze raz?"],
     },
   },
+  nl: {
+    won: "Alle woorden gevonden!",
+    help: "Sleep over een woord om het te omcirkelen, of tik op de eerste en de laatste letter. Bij Moeilijk kunnen woorden in elke richting lopen.",
+    dailyDone: "De woordzoeker van vandaag is klaar. Om middernacht komt er een nieuwe.",
+    next: "Volgende puzzel",
+    words: "Woorden",
+    found: (n, of) => `${n} van ${of} gevonden`,
+    theme: "Thema",
+    hintSay: "Kijk waar ik naartoe wijs. Daar begint een woord!",
+    shareText: (n, th, time, score, streak) => `GameLake Woordzoeker Dagelijks #${n}: ${th}\n⏱ ${time} · ⭐ ${score} ptn · 🔥 reeks van ${streak} dagen\ngamelake.com/games/word-search/`,
+    race: {
+      intro: "Hetzelfde raster en dezelfde woorden voor jullie allebei. Wie ze als eerste allemaal vindt, wint!",
+      help: "Sleep over een woord of tik op de eerste en de laatste letter. Wat je vindt, wordt door de tafel gecontroleerd. Wie als eerste alle woorden vindt, wint.",
+    },
+    hop: {
+      idle: ["Er zitten woorden verstopt in het riet. Zoek ze!", "Ik zie, ik zie wat jij niet ziet…"],
+      think: ["Begin met de lange woorden.", "Zoek naar een bijzondere letter, zoals de Z of de K."],
+      nervous: ["Hmm, die niet.", "Bijna!"],
+      happy: ["Gevonden!", "Scherpe ogen!", "Alweer eentje!"],
+      win: ["Alle woorden gevonden! Kampioen van de vijver!", "Arendsogen! Nou ja, schildpadogen."],
+      lost: ["Laten we een andere proberen.", "Nog een keer?"],
+    },
+  },
+  sv: {
+    won: "Alla ord hittade!",
+    help: "Dra över ett ord för att ringa in det, eller tryck på första och sista bokstaven. På Svår kan orden gå åt alla håll.",
+    dailyDone: "Dagens ordletare är klar. Nästa kommer vid midnatt.",
+    next: "Nästa pussel",
+    words: "Ord",
+    found: (n, of) => `${n} av ${of} hittade`,
+    theme: "Tema",
+    hintSay: "Titta var jag pekar. Ett ord börjar precis där!",
+    shareText: (n, th, time, score, streak) => `GameLake Ordletare Dagligen #${n}: ${th}\n⏱ ${time} · ⭐ ${score} p · 🔥 ${streak} dagars svit\ngamelake.com/spel/ordletare/`,
+    race: {
+      intro: "Samma rutnät och samma ord för er båda. Hitta alla först för att vinna!",
+      help: "Dra över ett ord eller tryck på första och sista bokstaven. Dina fynd kontrolleras av bordet, och den som först hittar alla ord vinner.",
+    },
+    hop: {
+      idle: ["Orden gömmer sig i vassen. Hitta dem!", "Jag ser, jag ser något…"],
+      think: ["Börja med de långa orden.", "Leta efter en ovanlig bokstav, som Z eller K."],
+      nervous: ["Hmm, inte det där.", "Så nära!"],
+      happy: ["Där satt en!", "Skarpa ögon!", "Ännu ett i håven!"],
+      win: ["Alla ord hittade! Dammens mästare!", "Örnögon! Eller ja, sköldpaddsögon."],
+      lost: ["Vi tar ett till.", "Igen?"],
+    },
+  },
 };
 
 export const wsStrings: Record<Locale, WsStrings> = Object.fromEntries(
@@ -305,6 +351,28 @@ export const wsTeach: Record<Locale, (l: Lesson) => string> = {
       case "rare": return `Szukaj słowa ${l.word}. Nie wypatruj pierwszej litery, tylko ${l.letter}, najrzadszej w tym słowie, która pojawia się ${n}. Znajdź ${each} i sprawdź od niej wszystkie 8 kierunków. Kółko pokazuje, gdzie ${l.word} się zaczyna, czyli literę ${l.first}.`;
       case "double": return `Szukaj słowa ${l.word}. Wypatruj podwójnego ${l.letter}${l.letter}: dwie takie same litery obok siebie rzucają się w oczy na planszy. Potem sprawdź wszystkie 8 kierunków. Kółko oznacza pierwszą literę, ${l.first}.`;
       case "dir": return `Wciąż się chowa? ${l.word} biegnie ${fam} od zakreślonej litery ${l.first}. Patrz tylko w tę stronę i idź literka po literce!`;
+    }
+  },
+  nl: (l) => {
+    const n = l.count === 1 ? "maar één keer" : `maar ${l.count} keer`;
+    const fam = { across: "horizontaal", down: "omhoog of omlaag", diagonal: "diagonaal" }[l.family];
+    const each = l.count === 1 ? "die" : "elke";
+    switch (l.kind) {
+      case "first": return `Zoek ${l.word}. Het woord begint met ${l.first}, en de ${l.first} komt ${n} voor in het rooster. Zoek ${each} ${l.first} op en kijk dan in alle 8 richtingen eromheen. Ik heb omcirkeld waar het begint!`;
+      case "rare": return `Zoek ${l.word}. Zoek niet naar de eerste letter, maar naar de ${l.letter}, de zeldzaamste letter, die ${n} voorkomt. Kijk bij ${each} ${l.letter} in alle 8 richtingen. De cirkel markeert waar ${l.word} begint, bij de ${l.first}.`;
+      case "double": return `Zoek ${l.word}. Let op de dubbele ${l.letter}${l.letter}: twee dezelfde letters naast elkaar vallen op in een rooster. Kijk dan in alle 8 richtingen. De cirkel markeert de eerste letter, de ${l.first}.`;
+      case "dir": return `Nog niet gevonden? ${l.word} loopt ${fam} vanaf de omcirkelde ${l.first}. Kijk alleen die kant op en volg het letter voor letter!`;
+    }
+  },
+  sv: (l) => {
+    const n = l.count === 1 ? "bara en gång" : `bara ${l.count} gånger`;
+    const fam = { across: "i sidled", down: "uppåt eller nedåt", diagonal: "diagonalt" }[l.family];
+    const each = l.count === 1 ? "den enda" : "varje";
+    switch (l.kind) {
+      case "first": return `Leta efter ${l.word}. Ordet börjar på ${l.first}, och ${l.first} finns ${n} i rutnätet. Hitta ${each} ${l.first} och kolla sedan alla 8 riktningar runt ${l.first}. Jag har ringat in där det börjar!`;
+      case "rare": return `Leta efter ${l.word}. Spana inte efter första bokstaven, utan efter ${l.letter}, ordets ovanligaste bokstav, som finns ${n}. Kolla alla 8 riktningar runt ${each} ${l.letter}. Ringen markerar var ${l.word} börjar, med ${l.first}.`;
+      case "double": return `Leta efter ${l.word}. Titta efter dubbla ${l.letter}${l.letter}: två likadana bokstäver bredvid varandra sticker ut i ett rutnät. Kolla sedan alla 8 riktningar. Ringen markerar första bokstaven, ${l.first}.`;
+      case "dir": return `Gömmer det sig fortfarande? ${l.word} går ${fam} från den inringade bokstaven ${l.first}. Titta bara åt det hållet och följ ordet bokstav för bokstav!`;
     }
   },
 };

@@ -377,4 +377,104 @@ SANKI|Zjeżdża się na nich z górki
 KULIG|Przejażdżka saniami
 LIST|Pisze się go do Mikołaja
 `,
+  nl: `
+KERSTMAN|Vrolijke man in een rood pak
+ARRENSLEE|Het voertuig van de kerstman door de lucht
+RENDIER|Dat trekt de slee
+RUDOLF|Rendier met een glanzende rode neus
+ELF|Hulpje van de kerstman
+KERSTSOK|Hangt bij de haard te wachten op cadeautjes
+SCHOORSTEEN|Zo komt de kerstman het huis in
+LAMETTA|Glimmende slierten in de boom
+KERSTBAL|Bal die aan een tak hangt
+KRANS|Groene ring aan de deur
+HULST|Stekelige bladeren met rode besjes
+MARETAK|Zoen eronder
+KERSTLIED|Lied dat je aan de deur zingt
+ENGEL|Gevleugelde figuur bovenin de boom
+STER|Die wees de wijzen de weg
+KRIB|Bedje in een stal
+STAL|Waar het kindje werd geboren
+CADEAU|Pakket onder de boom
+LINT|Wordt als strik om een cadeau gebonden
+KOEKJES|Met melk neergezet voor de kerstman
+ADVOCAAT|Romige feestdrank
+PEPERKOEK|Kruidige koek, soms in de vorm van een mannetje
+ZUURSTOK|Gestreepte pepermuntstok met een haakje
+SNEEUWPOP|Hij heeft een wortel als neus
+SNEEUWVLOK|Er zijn er geen twee hetzelfde
+FROSTY|Sneeuwman uit het lied
+DECEMBER|De maand van Kerstmis
+AVOND|De avond voor de grote dag
+NOEL|Frans woord in veel kerstliederen
+JINGLE|___ Bells
+BELLEN|Ze rinkelen de hele weg
+GRINCH|Hij stal Kerstmis
+SCROOGE|Bah, humbug!
+NOTENKRAKER|Ballet met een suikerfee
+KALKOEN|Gebraden op het kerstdiner
+PUDDING|Kerstdessert dat in brand wordt gestoken
+HAARD|Gezellige plek voor de kerstsokken
+SLEE|Glij ermee van een besneeuwde heuvel af
+WANTEN|Warme handschoenen zonder vingers
+SJAAL|Sla hem om je nek
+NOORDPOOL|Thuis van de kerstman
+WERKPLAATS|Waar de elfjes speelgoed maken
+SPEELGOED|Wat de elfjes maken
+PAKJE|Ingepakte verrassing
+VORST|IJs op het raam
+WINTER|Seizoen van Kerstmis
+LICHTJES|Twinkelende slingers aan het huis
+SLINGER|Feestelijke versiering langs de trap
+`,
+  sv: `
+TOMTEN|Glad gubbe i röd luva
+SLÄDE|Tomtens åk över himlen
+REN|Den drar släden
+RUDOLF|Renen med den glänsande röda nosen
+NISSE|Tomtens lilla hjälpreda
+STRUMPA|Hängs vid skorstenen med omsorg
+SKORSTEN|Tomtens väg in i huset
+GLITTER|Blänkande trådar på granen
+PRYDNAD|Hängs på en gren
+KRANS|Grön ring på dörren
+TAGGPALM|Taggiga blad med röda bär
+MISTEL|Kyss under den
+JULSÅNG|Sång som sjungs i juletid
+ÄNGEL|Bevingad gestalt i granens topp
+STJÄRNA|Den ledde de vise männen
+KRUBBA|Säng i ett stall
+STALL|Där barnet föddes
+JULKLAPP|Present under granen
+BAND|Knyts i en rosett runt paketet
+GRÖT|Ställs ut åt tomten på julafton
+GLÖGG|Varm kryddig dryck med russin och mandel
+PEPPARKAKA|Kryddig kaka formad som en gubbe
+GODISSTAV|Randigt pepparmintsgodis som en krycka
+SNÖGUBBE|Han har morot till näsa
+SNÖFLINGA|Ingen är den andra lik
+LUCIA|Hon bär ljus i håret den 13 december
+DECEMBER|Julens månad
+JULAFTON|Dagen före juldagen
+NOEL|Franskt ord i många julsånger
+KLINGA|___, mina klockor
+BJÄLLRA|De pinglar på släden
+GRINCH|Han stal julen
+SCROOGE|Bah, humbug!
+NÖTKNÄPPAREN|Balett med sockerplommonfén
+KALKON|Steks till julmiddagen
+RISALAMANDE|Efterrätt med en hel mandel gömd i
+BRASA|Mysig plats med sprakande ved
+PULKA|Åk den nerför en snöig backe
+VANTAR|Varma handskar utan fingrar
+HALSDUK|Linda den runt halsen
+NORDPOLEN|Tomtens hem
+VERKSTAD|Där tomtenissarna gör leksaker
+LEKSAKER|Det som tomtenissarna gör
+PAKET|Inslagen överraskning
+RIMFROST|Is på fönstret
+VINTER|Julens årstid
+LJUSSLINGA|Blinkande slinga på huset
+GIRLANG|Grönt snöre för trappan
+`,
 };

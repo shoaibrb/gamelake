@@ -186,4 +186,50 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Ile jest pytań?", "Jest 80 kart w czterech pakietach: Ulubione, Codzienne nawyki, Marzenia i O nas. W jednej grze pojawia się 8 albo 12 z nich, a możesz wybrać jeden pakiet albo wymieszać wszystkie."],
     ],
   },
+  nl: {
+    intro:
+      "Speel Hoe goed ken je mij? gratis online met je partner. Elke kaart gaat over jou: kies het antwoord dat het best bij je past en raad dan welk antwoord je partner over zichzelf koos. Zo ontdek je op een luchtige, grappige manier wat je al weet en wat nog een verrassing is. Zonder download of account, op je telefoon of computer: deel één telefoon of speel samen online met een link. 80 kaarten in vier packs: Favorieten, Dagelijkse gewoontes, Dromen en Over ons.",
+    howTo: [
+      "Kies een pack (of Mix) en 8 of 12 rondes en druk op Start. Op één telefoon wissel je elkaar af en geef je hem door; online speelt ieder op de eigen telefoon.",
+      "Elke kaart gaat over jou. Tik op het antwoord dat het meest klopt voor jou. Het blijft geheim tot de onthulling.",
+      "Raad dan welk antwoord je partner over zichzelf koos. Elke goede gok levert jou een punt op.",
+      "Bij de onthulling zie je allebei de antwoorden. Een match is een fijn momentje; een misser is weer iets nieuws om te leren.",
+      "Aan het eind zie je hoe goed jullie elkaar kennen, plus iets om over te praten. Speel opnieuw voor een nieuwe set kaarten.",
+    ],
+    tips: [
+      "Antwoord eerlijk, niet wat het mooist klinkt. Het spel is leuker als de antwoorden echt jou zijn.",
+      "Een foute gok is geen mislukking, maar iets nieuws. Vraag waarom het gekozen antwoord is gekozen.",
+      "Nieuwe koppels kunnen beginnen met Favorieten en Dagelijkse gewoontes; Dromen en Over ons passen bij een gezellige avond thuis.",
+      "Op afstand? Maak een online tafel en stuur de link. Jullie zien de antwoorden op hetzelfde moment.",
+    ],
+    faq: [
+      ["Hoe speel je Hoe goed ken je mij? met een partner?", "Elke kaart heeft een vraag over jou en vier antwoorden. Jullie kiezen allebei in het geheim het antwoord dat het best past en raden dan wat de ander koos. Na de onthulling zie je de matches en de verrassingen."],
+      ["Kunnen we het als koppel online spelen?", "Ja. Kies Online, dan Speel tegen een vriend, en stuur je partner de link. Jullie spelen elk op je eigen telefoon en de antwoorden worden tegelijk onthuld."],
+      ["Is het gratis en heb ik een account nodig?", "Het is gratis, zonder download en zonder account. Het werkt in je browser op een telefoon, tablet of computer."],
+      ["Hoeveel vragen zijn er?", "Er zijn 80 kaarten in vier packs: Favorieten, Dagelijkse gewoontes, Dromen en Over ons. Een spel gebruikt er 8 of 12 en je kiest één pack of mixt ze allemaal."],
+    ],
+  },
+  sv: {
+    intro:
+      "Spela Hur väl känner du mig? gratis online med din partner. Varje kort handlar om dig: välj det svar som passar dig bäst och gissa sedan vilket svar din partner valde om sig själv. Det är ett lättsamt och roligt sätt att få veta vad ni redan vet och vad som fortfarande kan överraska. Ingen nedladdning eller konto, och det fungerar på mobil och dator: dela en telefon eller spela tillsammans online med en länk. 80 kort i fyra paket: Favoriter, Dagliga vanor, Drömmar och Om oss.",
+    howTo: [
+      "Välj ett paket (eller Mix) och 8 eller 12 rundor, och tryck sedan på Starta. På en telefon turas ni om och skickar den fram och tillbaka. Online använder ni var sin telefon.",
+      "Varje kort handlar om dig. Tryck på det svar som stämmer bäst för dig. Det är hemligt tills avslöjandet.",
+      "Gissa sedan vilket svar din partner valde om sig själv. Varje rätt gissning ger dig ett poäng.",
+      "Avslöjandet visar båda svaren. En träff är ett fint litet ögonblick, en miss är något nytt att lära sig.",
+      "I slutet ser du hur väl ni känner varandra och en sak som är värd att prata om. Spela igen för en ny omgång kort.",
+    ],
+    tips: [
+      "Svara ärligt, inte det du tror låter bäst. Spelet blir roligare när svaren verkligen är du.",
+      "En felgissning är inget misslyckande, utan något nytt. Fråga varför hen valde just det.",
+      "Nya par kan börja med Favoriter och Dagliga vanor. Drömmar och Om oss passar en mysig kväll hemma.",
+      "Distansförhållande? Skapa ett bord online och skicka länken. Ni ser svaren i samma stund.",
+    ],
+    faq: [
+      ["Hur spelar man Hur väl känner du mig? med sin partner?", "Varje kort har en fråga om dig och fyra svar. Ni väljer båda i hemlighet det som passar er bäst och gissar sedan vad den andra valde. Efter avslöjandet ser ni träffar och överraskningar."],
+      ["Kan vi spela det online som par?", "Ja. Välj Spela online, sedan Spela mot en vän, och skicka länken till din partner. Ni spelar på var sin telefon och svaren avslöjas samtidigt."],
+      ["Är det gratis och behöver jag ett konto?", "Det är gratis, utan nedladdning och utan konto. Det fungerar i webbläsaren på mobil, surfplatta eller dator."],
+      ["Hur många frågor finns det?", "Det finns 80 kort i fyra paket: Favoriter, Dagliga vanor, Drömmar och Om oss. Ett spel använder 8 eller 12 av dem, och du kan välja ett paket eller blanda alla."],
+    ],
+  },
 };

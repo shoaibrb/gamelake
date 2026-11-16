@@ -163,4 +163,42 @@ export const c4Strings: Record<Locale, C4Strings> = {
         `Ciężko! W każdej kolumnie mogę wygrać zaraz nad twoim krążkiem. Kolumna ${c} wytrzyma najdłużej, więc w następnej grze wcześniej szukaj bezpieczniejszych ruchów.`,
     },
   },
+  nl: {
+    teach: {
+      win: (c) => `Win nu! Laat een schijf in kolom ${c} vallen: die komt naast je drie andere en maakt vier op een rij.`,
+      block: (c) => `Blokkeer kolom ${c}! Ik heb er drie op een rij en dat gat is mijn vierde. Vul het voordat ik het doe.`,
+      blockOne: (c) =>
+        `Oei, ik heb twee winnende gaten en jij kunt er maar één vullen. Blokkeer kolom ${c} en hoop dat ik het andere mis!`,
+      double: (c) =>
+        `Laat een schijf in kolom ${c} vallen voor twee winnende gaten tegelijk (de gestippelde ringen). Ik kan er maar één blokkeren, dus jij wint met de andere!`,
+      notUnder: (c, a) =>
+        `Niet in kolom ${a}! Het gestippelde gat erboven zou mij laten winnen, en jouw schijf brengt mijn schijf er precies naartoe. Speel liever kolom ${c}.`,
+      build: (c) =>
+        `Kolom ${c} geeft je drie met een gat: het gestippelde gat maakt er vier van. Het kan nog niet gespeeld worden, dus ik kan het niet zomaar vullen. Bewaar het voor later!`,
+      centre: (c) =>
+        `Kies kolom ${c}, het midden. Een schijf in het midden kan in meer vieren meedoen dan elke andere: horizontaal, verticaal en op beide diagonalen.`,
+      solid: (c) => `Niets dringends nu. Kolom ${c} houdt je schijven verbonden en geeft mij niets om mee te winnen.`,
+      tough: (c) =>
+        `Lastig! Elke kolom laat mij erbovenop winnen. Kolom ${c} houdt het langst stand, dus zoek de volgende keer eerder naar veiliger zetten.`,
+    },
+  },
+  sv: {
+    teach: {
+      win: (c) => `Vinn nu! Släpp i kolumn ${c}: brickan hamnar bredvid dina tre och blir fyra i rad.`,
+      block: (c) => `Blockera kolumn ${c}! Jag har tre på rad och den luckan blir min fjärde. Fyll den före mig.`,
+      blockOne: (c) =>
+        `Oj, jag har två vinnande luckor och du kan bara fylla en. Blockera kolumn ${c} och hoppas att jag missar den andra!`,
+      double: (c) =>
+        `Släpp i kolumn ${c} så får du två vinnande luckor på en gång (de streckade ringarna). Jag kan bara blockera en av dem, så du vinner med den andra!`,
+      notUnder: (c, a) =>
+        `Släpp inte i kolumn ${a}! Den streckade luckan ovanför skulle ge mig vinsten, och din bricka gör att min hamnar precis där. Spela kolumn ${c} i stället.`,
+      build: (c) =>
+        `Kolumn ${c} ger dig tre med en lucka: den streckade luckan skulle bli fyra. Den går inte att spela än, så jag kan inte bara fylla den. Spara den till senare!`,
+      centre: (c) =>
+        `Ta kolumn ${c}, mitten. En bricka i mitten kan ingå i fler fyror än någon annan: vågrätt, lodrätt och i båda diagonalerna.`,
+      solid: (c) => `Inget brådskar just nu. Kolumn ${c} håller dina brickor ihop och ger mig inget att vinna med.`,
+      tough: (c) =>
+        `Svårt! Varje kolumn låter mig vinna ovanpå. Kolumn ${c} håller ut längst, så leta efter säkrare drag tidigare nästa spel.`,
+    },
+  },
 };

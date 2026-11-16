@@ -100,7 +100,7 @@ const PAR: Record<Difficulty, number> = { easy: 90, medium: 180, hard: 300, expe
 export type WsVariant = "hard" | "kids" | "xmas" | "ny" | "val";
 const LEVELS: Record<WsVariant, Difficulty[]> = { hard: ["hard", "expert"], kids: ["kids1", "kids2"], xmas: ["easy", "medium", "hard"], ny: ["easy", "medium", "hard"], val: ["easy", "medium", "hard"] };
 /** Names of the levels only the variation pages have. */
-const EXPERT: Record<Locale, string> = { en: "Expert", es: "Experto", pt: "Expert", tr: "Uzman", fr: "Expert", de: "Experte", it: "Esperto", pl: "Ekspert" };
+const EXPERT: Record<Locale, string> = { en: "Expert", es: "Experto", pt: "Expert", tr: "Uzman", fr: "Expert", de: "Experte", it: "Esperto", pl: "Ekspert", nl: "Expert", sv: "Expert" };
 const KIDS_LABEL: Record<"kids1" | "kids2", string> = { kids1: "6 × 6", kids2: "8 × 8" };
 /** Highlighter colours for found words (translucent over the letters). */
 const INKS = [

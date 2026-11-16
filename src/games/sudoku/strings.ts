@@ -746,6 +746,162 @@ const own: Record<Locale, Own> = {
       ],
     },
   },
+  nl: {
+    won: "Opgelost!",
+    lost: "Geen levens meer",
+    lostBody:
+      "Drie fouten en het meer wint deze keer. Haal adem en probeer opnieuw.",
+    help: "Kies een vakje en dan een cijfer. Zet Notities aan om opties in potlood te noteren. Pijltjestoetsen en 1–9 werken ook.",
+    dailyDone: "De Sudoku van vandaag is opgelost. Nieuwe puzzel om middernacht.",
+    next: "Volgende puzzel",
+    notes: "Notities",
+    erase: "Wissen",
+    undo: "Ongedaan maken",
+    mistakes: "Fouten",
+    numberPad: "Cijfers",
+    remaining: (d, n) => `${d}, nog ${n}`,
+    cell: (r, c, v) => `Rij ${r}, kolom ${c}, ${v}`,
+    empty: "leeg",
+    teach: {
+      unit: units(
+        (n) => ({ name: `rij ${n}`, at: `in rij ${n}` }),
+        (n) => ({ name: `kolom ${n}`, at: `in kolom ${n}` }),
+        (p) => ({ name: `het blok ${p}`, at: `in het blok ${p}` }),
+        [
+          "linksboven",
+          "middenboven",
+          "rechtsboven",
+          "linksmidden",
+          "midden",
+          "rechtsmidden",
+          "linksonder",
+          "middenonder",
+          "rechtsonder",
+        ],
+      ),
+      wrong: (d, clash) =>
+        clash
+          ? `Deze ${d} botst met de omcirkelde ${d}. Tik op Wissen om hem te wissen.`
+          : `Deze ${d} klopt niet. Tik op Wissen om hem te wissen.`,
+      last: (u, d) =>
+        `${cap(u.name)} heeft alle cijfers behalve ${d}, dus ${d} hoort in het lege vakje.`,
+      naked: (parts, d) =>
+        `${parts.map((p) => `${cap(p.u.name)} heeft ${list(p.ds, "and")}.`).join(" ")} Zo blijft alleen ${d} over voor dit vakje.`,
+      hidden: (u, d, n) =>
+        `${cap(u.at)} kan de ${d} alleen hier staan. ${n === 1 ? `De omcirkelde ${d} blokkeert` : `De omcirkelde ${d}'en blokkeren`} elk ander leeg vakje.`,
+      pointing: (from, to, e, unit, d) =>
+        `${cap(from.at)} moet de ${e} in een van de gestippelde vakjes staan, en die liggen allemaal ${to.at}. Dus geen ander vakje ${to.at} kan een ${e} zijn${unit ? `, waardoor alleen deze plek overblijft voor de ${d} ${unit.at}.` : `, en voor dit vakje blijft alleen de ${d} over.`}`,
+      pair: (inU, a, b, unit, d) =>
+        `De twee gestippelde vakjes ${inU.at} kunnen alleen ${a} of ${b} zijn, dus die cijfers zijn bezet. ${unit ? `Zo blijft alleen deze plek over voor de ${d} ${unit.at}.` : `Dit vakje kan geen ${a} of ${b} zijn, dus het moet ${d} zijn.`}`,
+      reveal: (d) =>
+        `Hier heb je een geavanceerde truc voor nodig, dus je krijgt het antwoord: zet de ${d} in het oplichtende vakje.`,
+    },
+    shareText: (n, diff, time, score, m, streak) =>
+      `GameLake Sudoku Dagelijks #${n} (${diff})\n⏱ ${time} · ⭐ ${score} ptn · ❌ ${m} · 🔥 ${streak} dagen reeks\ngamelake.com/games/sudoku/`,
+    race: {
+      intro: "Dezelfde Sudoku voor jullie allebei. Wie het raster als eerste goed invult, wint!",
+      help: "Dezelfde puzzel, geen hints, geen levens. Vul elk vakje in en de tafel controleert je raster. Notities werken zoals altijd.",
+      wrong: (n) => (n === 1 ? "1 vakje is fout. Zoek het!" : `${n} vakjes zijn fout. Spoor ze op!`),
+    },
+    hop: {
+      idle: [
+        "Kies een vakje. Ik houd de score bij!",
+        "Cijfers maken me blij.",
+      ],
+      think: [
+        "Zoek een rij die bijna vol is.",
+        "Welk cijfer ontbreekt in dat blok?",
+      ],
+      nervous: [
+        "Oeps! Dat cijfer staat al in de buurt.",
+        "Pas op, nog één foutje en we zijn doorweekt!",
+      ],
+      happy: ["Rij compleet!", "Kijk jou eens gaan!", "Dat blok is klaar!"],
+      win: ["Opgelost! Vijvergenie!", "Elk cijfer op zijn plek. Wauw!"],
+      lost: [
+        "Drie foutjes… nog een keer.",
+        "De cijfers waren ons te slim. Revanche?",
+      ],
+    },
+  },
+  sv: {
+    won: "Löst!",
+    lost: "Slut på liv",
+    lostBody:
+      "Tre misstag och sjön tar den här rundan. Ta ett djupt andetag och försök igen.",
+    help: "Välj en ruta och sedan en siffra. Slå på Anteckningar för att skriva in alternativ med penna. Piltangenter och 1–9 fungerar också.",
+    dailyDone: "Dagens sudoku är löst. Nytt pussel vid midnatt.",
+    next: "Nästa pussel",
+    notes: "Anteckningar",
+    erase: "Radera",
+    undo: "Ångra",
+    mistakes: "Fel",
+    numberPad: "Siffror",
+    remaining: (d, n) => `${d}, ${n} kvar`,
+    cell: (r, c, v) => `Rad ${r}, kolumn ${c}, ${v}`,
+    empty: "tom",
+    teach: {
+      unit: units(
+        (n) => ({ name: `rad ${n}`, at: `i rad ${n}` }),
+        (n) => ({ name: `kolumn ${n}`, at: `i kolumn ${n}` }),
+        (p) => ({ name: `blocket ${p}`, at: `i blocket ${p}` }),
+        [
+          "uppe till vänster",
+          "uppe i mitten",
+          "uppe till höger",
+          "mitt till vänster",
+          "i mitten",
+          "mitt till höger",
+          "nere till vänster",
+          "nere i mitten",
+          "nere till höger",
+        ],
+      ),
+      wrong: (d, clash) =>
+        clash
+          ? `Siffran ${d} här krockar med den inringade siffran ${d}. Tryck på Radera för att ta bort den.`
+          : `Siffran ${d} stämmer inte här. Tryck på Radera för att ta bort den.`,
+      last: (u, d) =>
+        `${cap(u.name)} har alla siffror utom ${d}, så ${d} hör hemma i den tomma rutan.`,
+      naked: (parts, d) =>
+        `${parts.map((p) => `${cap(p.u.name)} har ${list(p.ds, "och")}.`).join(" ")} Då återstår bara ${d} för den här rutan.`,
+      hidden: (u, d, n) =>
+        `${cap(u.at)} kan siffran ${d} bara stå här. ${n === 1 ? `Den inringade siffran ${d} spärrar` : `De inringade siffrorna ${d} spärrar`} alla andra tomma rutor.`,
+      pointing: (from, to, e, unit, d) =>
+        `${cap(from.at)} måste siffran ${e} hamna i en av de prickade rutorna, och alla ligger ${to.at}. Alltså kan ingen annan ruta ${to.at} vara siffran ${e}${unit ? `, och då finns bara den här platsen kvar för ${d} ${unit.at}.` : `, och då återstår bara ${d} för den här rutan.`}`,
+      pair: (inU, a, b, unit, d) =>
+        `De två prickade rutorna ${inU.at} kan bara vara ${a} eller ${b}, så de siffrorna är upptagna. ${unit ? `Då finns bara den här platsen kvar för ${d} ${unit.at}.` : `Den här rutan kan inte vara ${a} eller ${b}, så den måste vara ${d}.`}`,
+      reveal: (d) =>
+        `Den här kräver ett avancerat knep, så här kommer svaret: sätt siffran ${d} i den lysande rutan.`,
+    },
+    shareText: (n, diff, time, score, m, streak) =>
+      `GameLake Sudoku – Dagens pussel #${n} (${diff})\n⏱ ${time} · ⭐ ${score} p · ❌ ${m} · 🔥 ${streak} dagars svit\ngamelake.com/spel/sudoku/`,
+    race: {
+      intro: "Samma sudoku till er båda. Först med att fylla rutnätet rätt vinner!",
+      help: "Samma pussel, inga ledtrådar, inga liv. Fyll i alla rutor så kontrollerar bordet ditt rutnät. Anteckningar fungerar som vanligt.",
+      wrong: (n) => (n === 1 ? "1 ruta är fel. Hitta den!" : `${n} rutor är fel. Jaga rätt på dem!`),
+    },
+    hop: {
+      idle: [
+        "Välj en ruta. Jag håller koll på poängen!",
+        "Siffror gör mig glad.",
+      ],
+      think: [
+        "Leta efter en rad som nästan är full.",
+        "Vilken siffra saknas i det blocket?",
+      ],
+      nervous: [
+        "Hoppsan! Den siffran finns redan i närheten.",
+        "Försiktigt, ett misstag till och vi blir dyngsura!",
+      ],
+      happy: ["Raden är klar!", "Vad duktig du är!", "Blocket är klart!"],
+      win: ["Löst! Dammens geni!", "Alla siffror på rätt plats. Wow!"],
+      lost: [
+        "Tre misstag… vi försöker igen.",
+        "Siffrorna vann den här gången. Revansch?",
+      ],
+    },
+  },
 };
 
 export const suStrings: Record<Locale, SuStrings> = Object.fromEntries(

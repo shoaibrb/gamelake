@@ -8,9 +8,11 @@ import { en } from "./words/en";
 import { es } from "./words/es";
 import { fr } from "./words/fr";
 import { it } from "./words/it";
+import { nl } from "./words/nl";
+import { sv } from "./words/sv";
 import { pl } from "./words/pl";
 import { pt } from "./words/pt";
 import { tr } from "./words/tr";
 
 export type WordList = { e: string[]; m: string[]; h: string[] };
-export const WORDS: Record<Locale, WordList> = { en, es, pt, tr, fr, de, it, pl };
+export const WORDS: Record<Locale, WordList> = { en, es, pt, tr, fr, de, it, pl, nl, sv };

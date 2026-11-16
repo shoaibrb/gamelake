@@ -3,8 +3,8 @@ import type { DeckMeta } from "../types";
 export const deepquestions: DeckMeta = {
   id: "deepquestions",
   kind: "talk",
-  name: { en: "Deep Questions for Couples", es: "Preguntas profundas para parejas", pt: "Perguntas profundas para casais", tr: "Çiftler İçin Derin Sorular", fr: "Questions profondes pour couples", de: "Tiefgründige Fragen für Paare", it: "Domande profonde per coppie", pl: "Głębokie pytania dla par" },
-  slug: { en: "deep-questions-for-couples", es: "preguntas-profundas-para-parejas", pt: "perguntas-profundas-para-casais", tr: "ciftler-icin-derin-sorular", fr: "questions-profondes-pour-couples", de: "tiefgruendige-fragen-fuer-paare", it: "domande-profonde-per-coppie", pl: "gleboke-pytania-dla-par" },
+  name: { en: "Deep Questions for Couples", es: "Preguntas profundas para parejas", pt: "Perguntas profundas para casais", tr: "Çiftler İçin Derin Sorular", fr: "Questions profondes pour couples", de: "Tiefgründige Fragen für Paare", it: "Domande profonde per coppie", pl: "Głębokie pytania dla par", nl: "Diepe vragen voor koppels", sv: "Djupa frågor för par" },
+  slug: { en: "deep-questions-for-couples", es: "preguntas-profundas-para-parejas", pt: "perguntas-profundas-para-casais", tr: "ciftler-icin-derin-sorular", fr: "questions-profondes-pour-couples", de: "tiefgruendige-fragen-fuer-paare", it: "domande-profonde-per-coppie", pl: "gleboke-pytania-dla-par", nl: "diepe-vragen", sv: "djupa-fragor" },
   blurb: {
     en: "Deep conversation starters for two. One card at a time, about your past, values, future and each other.",
     es: "Preguntas para conversar a fondo en pareja. Una carta cada vez: el pasado, los valores, el futuro y ustedes dos.",
@@ -14,6 +14,8 @@ export const deepquestions: DeckMeta = {
     de: "Fragen für richtig gute Gespräche zu zweit, Karte für Karte: Vergangenheit, Werte, Zukunft und ihr beide.",
     it: "Spunti di conversazione profonda per due. Una carta alla volta, su passato, valori, futuro e su di voi.",
     pl: "Głębokie rozmowy we dwoje. Jedna karta na raz: o przeszłości, wartościach, przyszłości i o was nawzajem.",
+    nl: "Diepe gespreksstarters voor twee. Eén kaart tegelijk, over jullie verleden, waarden, toekomst en elkaar.",
+    sv: "Djupa samtalsstarter för två. Ett kort i taget om det förflutna, era värderingar, framtiden och varandra.",
   },
   quickstart: {
     en: ["Take turns reading each card out loud.", "Both answer in your own words, as little or as much as you like.", "Follow the stories: ask one more question before moving on."],
@@ -24,6 +26,8 @@ export const deepquestions: DeckMeta = {
     de: ["Lest abwechselnd jede Karte laut vor.", "Antwortet beide mit euren Worten, so viel oder wenig ihr mögt.", "Bleibt neugierig: Stellt noch eine Frage, bevor ihr weitermacht."],
     it: ["A turno, leggete ogni carta ad alta voce.", "Rispondete entrambi con parole vostre, quanto o quanto poco volete.", "Seguite i racconti: fate una domanda in più prima di andare avanti."],
     pl: ["Czytajcie karty na głos na zmianę.", "Oboje odpowiadacie po swojemu, krótko albo długo.", "Podążajcie za historiami: zadajcie jeszcze jedno pytanie."],
+    nl: ["Lees om de beurt een kaart hardop voor.", "Antwoord allebei in je eigen woorden, zo kort of lang als je wilt.", "Volg de verhalen: stel nog één vraag voordat je verdergaat."],
+    sv: ["Läs korten högt för varandra, ett i taget.", "Svara båda med egna ord, så kort eller långt du vill.", "Följ berättelserna: ställ en följdfråga innan ni går vidare."],
   },
   intro: {
     en: "Cards that start real conversations: your past, what you value, the future you picture and how you two love each other. Read one aloud, answer in your own words and skip any you don't feel like answering.",
@@ -34,6 +38,8 @@ export const deepquestions: DeckMeta = {
     de: "Karten, die echte Gespräche anstoßen: deine Vergangenheit, was dir wichtig ist, die Zukunft, die du dir vorstellst, und wie ihr einander liebt. Lest eine Karte laut vor, antwortet mit euren eigenen Worten und überspringt, was ihr nicht beantworten mögt.",
     it: "Carte che avviano conversazioni vere: il vostro passato, ciò che conta per voi, il futuro che immaginate e il modo in cui vi amate. Leggine una ad alta voce, rispondi con parole tue e salta quelle a cui non ti va di rispondere.",
     pl: "Karty, które zaczynają prawdziwe rozmowy: o przeszłości, o tym, co dla was ważne, o przyszłości, jaką sobie wyobrażacie, i o tym, jak się kochacie. Przeczytaj jedną na głos, odpowiedz po swojemu i pomiń każdą, na którą nie masz ochoty.",
+    nl: "Kaarten die echte gesprekken op gang brengen: jullie verleden, wat je belangrijk vindt, de toekomst die je voor je ziet en hoe jullie van elkaar houden. Lees er één hardop voor, antwoord in je eigen woorden en sla gerust over wat je niet wilt beantwoorden.",
+    sv: "Kort som sätter igång riktiga samtal: det förflutna, det ni värderar, framtiden ni ser framför er och hur ni älskar varandra. Läs ett högt, svara med egna ord och hoppa över dem du inte har lust att svara på.",
   },
   hint: {
     en: "Read it out loud, then each answer in your own words.",
@@ -44,27 +50,29 @@ export const deepquestions: DeckMeta = {
     de: "Lies sie laut vor, dann antwortet ihr beide mit euren Worten.",
     it: "Leggila ad alta voce, poi rispondete a turno con parole vostre.",
     pl: "Przeczytaj na głos, a potem każde odpowiada po swojemu.",
+    nl: "Lees de vraag hardop voor en geef dan allebei antwoord in je eigen woorden.",
+    sv: "Läs högt, svara sedan var och en med egna ord.",
   },
   packs: [
     {
       id: "dq_past",
-      name: { en: "The past", es: "El pasado", pt: "O passado", tr: "Geçmiş", fr: "Le passé", de: "Die Vergangenheit", it: "Il passato", pl: "Przeszłość" },
-      eg: { en: "Childhood and turning points", es: "Infancia y puntos de inflexión", pt: "Infância e viradas", tr: "Çocukluk ve dönüm noktaları", fr: "Enfance et tournants", de: "Kindheit und Wendepunkte", it: "Infanzia e momenti di svolta", pl: "Dzieciństwo i punkty zwrotne" },
+      name: { en: "The past", es: "El pasado", pt: "O passado", tr: "Geçmiş", fr: "Le passé", de: "Die Vergangenheit", it: "Il passato", pl: "Przeszłość", nl: "Het verleden", sv: "Det förflutna" },
+      eg: { en: "Childhood and turning points", es: "Infancia y puntos de inflexión", pt: "Infância e viradas", tr: "Çocukluk ve dönüm noktaları", fr: "Enfance et tournants", de: "Kindheit und Wendepunkte", it: "Infanzia e momenti di svolta", pl: "Dzieciństwo i punkty zwrotne", nl: "Jeugd en keerpunten", sv: "Barndom och vändpunkter" },
     },
     {
       id: "dq_values",
-      name: { en: "Values", es: "Valores", pt: "Valores", tr: "Değerler", fr: "Valeurs", de: "Werte", it: "I valori", pl: "Wartości" },
-      eg: { en: "What matters to you", es: "Lo que te importa", pt: "O que importa para você", tr: "Senin için önemli olanlar", fr: "Ce qui compte pour toi", de: "Was dir wichtig ist", it: "Ciò che conta per te", pl: "Co jest dla ciebie ważne" },
+      name: { en: "Values", es: "Valores", pt: "Valores", tr: "Değerler", fr: "Valeurs", de: "Werte", it: "I valori", pl: "Wartości", nl: "Waarden", sv: "Värderingar" },
+      eg: { en: "What matters to you", es: "Lo que te importa", pt: "O que importa para você", tr: "Senin için önemli olanlar", fr: "Ce qui compte pour toi", de: "Was dir wichtig ist", it: "Ciò che conta per te", pl: "Co jest dla ciebie ważne", nl: "Wat voor jou telt", sv: "Det som är viktigt för dig" },
     },
     {
       id: "dq_future",
-      name: { en: "The future", es: "El futuro", pt: "O futuro", tr: "Gelecek", fr: "L'avenir", de: "Die Zukunft", it: "Il futuro", pl: "Przyszłość" },
-      eg: { en: "Hopes and the life you picture", es: "Sueños y la vida que imaginas", pt: "Sonhos e a vida que imagina", tr: "Umutlar ve hayalindeki hayat", fr: "Espoirs et vie rêvée", de: "Hoffnungen und Zukunftsbilder", it: "Speranze e la vita che immagini", pl: "Nadzieje i wymarzone życie" },
+      name: { en: "The future", es: "El futuro", pt: "O futuro", tr: "Gelecek", fr: "L'avenir", de: "Die Zukunft", it: "Il futuro", pl: "Przyszłość", nl: "De toekomst", sv: "Framtiden" },
+      eg: { en: "Hopes and the life you picture", es: "Sueños y la vida que imaginas", pt: "Sonhos e a vida que imagina", tr: "Umutlar ve hayalindeki hayat", fr: "Espoirs et vie rêvée", de: "Hoffnungen und Zukunftsbilder", it: "Speranze e la vita che immagini", pl: "Nadzieje i wymarzone życie", nl: "Hoop en het leven dat je voor je ziet", sv: "Förhoppningar och livet du ser framför dig" },
     },
     {
       id: "dq_us",
-      name: { en: "The two of us", es: "Nosotros dos", pt: "Nós dois", tr: "İkimiz", fr: "Nous deux", de: "Wir zwei", it: "Noi due", pl: "My dwoje" },
-      eg: { en: "Love, needs and disagreements", es: "Amor, necesidades y desacuerdos", pt: "Amor, necessidades e desentendimentos", tr: "Aşk, ihtiyaçlar ve anlaşmazlıklar", fr: "Amour, besoins et désaccords", de: "Liebe, Bedürfnisse und Streit", it: "Amore, bisogni e disaccordi", pl: "Miłość, potrzeby i nieporozumienia" },
+      name: { en: "The two of us", es: "Nosotros dos", pt: "Nós dois", tr: "İkimiz", fr: "Nous deux", de: "Wir zwei", it: "Noi due", pl: "My dwoje", nl: "Wij tweeën", sv: "Vi två" },
+      eg: { en: "Love, needs and disagreements", es: "Amor, necesidades y desacuerdos", pt: "Amor, necessidades e desentendimentos", tr: "Aşk, ihtiyaçlar ve anlaşmazlıklar", fr: "Amour, besoins et désaccords", de: "Liebe, Bedürfnisse und Streit", it: "Amore, bisogni e disaccordi", pl: "Miłość, potrzeby i nieporozumienia", nl: "Liefde, behoeften en meningsverschillen", sv: "Kärlek, behov och oenigheter" },
     },
   ],
   rounds: [10, 20],

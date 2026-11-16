@@ -131,4 +131,34 @@ export const snakeTeach: Record<Locale, SnakeTeachStrings> = {
         stuck: "Ciasno! Wybierz drogę z największą ilością miejsca i poczekaj, aż ogon odsłoni lukę.",
       })[k],
   },
+  nl: {
+    hello: "Ik zet het tempo iets lager en laat je een veilige weg naar het eten zien. Volg de pijl!",
+    practice: "Leer het me stond aan, dus deze score is om te oefenen en komt niet op de ranglijst.",
+    on: (k) =>
+      ({
+        food: "De weg naar het eten is vrij. Volg de stipjes.",
+        tail: "Volg je staart. De ruimte erachter komt steeds vrij, dus je kunt daar niet vastlopen.",
+        corner: "Ga er niet recht op af: dan beland je in een hoekje dat kleiner is dan jij. Ga eromheen.",
+        longWay: "Het eten ligt achter je lijf. Neem de lange weg eromheen in plaats van langs jezelf te knijpen.",
+        wrap: "Hier zijn geen muren: glip door de rand naar buiten en je komt aan de andere kant weer uit, dichter bij het eten.",
+        wall: "De muren zijn massief op Moeilijk. Draai nu, voordat je kop de rand raakt.",
+        edges: "Je bent nu lang. Veeg langs de randen en houd het midden vrij om te draaien.",
+        stuck: "Krap! Kies de weg met de meeste ruimte en laat je staart een gat openen.",
+      })[k],
+  },
+  sv: {
+    hello: "Jag saktar ner lite och visar dig en säker väg till maten. Följ pilen!",
+    practice: "Lär mig var på, så den här poängen är bara övning och hamnar inte på topplistan.",
+    on: (k) =>
+      ({
+        food: "Vägen till maten är fri. Följ prickarna.",
+        tail: "Följ din svans. Utrymmet bakom den öppnar sig hela tiden, så där kan du inte fastna.",
+        corner: "Gå inte rakt mot den: den vägen leder in i en ficka som är mindre än du. Ta en omväg.",
+        longWay: "Maten ligger bakom din kropp. Ta den långa vägen runt i stället för att tränga dig förbi dig själv.",
+        wrap: "Inga väggar här: glid ut genom kanten så dyker du upp på andra sidan, närmare maten.",
+        wall: "Väggarna är fasta på Svår. Sväng nu, innan huvudet når kanten.",
+        edges: "Du är lång nu. Svep längs kanterna och håll mitten öppen för svängar.",
+        stuck: "Trångt! Ta vägen med mest utrymme och låt svansen öppna en lucka.",
+      })[k],
+  },
 };

@@ -712,4 +712,166 @@ const it: WsStrings = {
   },
 };
 
-export const wsStrings: Record<Locale, WsStrings> = { en, es, pt, tr, fr, de, pl, it };
+const nl: WsStrings = {
+  help: "Tik op een glas en tik daarna op een ander om te gieten. Water kan alleen op dezelfde kleur of in een leeg glas. Vul elk glas met één kleur om te winnen.",
+  undo: "Ongedaan maken",
+  undoLeft: "Undo's over",
+  extra: "+ Glas",
+  extraHint: "Voeg een leeg glas toe (één keer per level)",
+  level: (n) => `Level ${n}`,
+  moves: "Zetten",
+  par: "Par",
+  solved: "Levels voltooid",
+  best: "Record",
+  nextLevel: "Volgend level",
+  replay: "Opnieuw spelen",
+  restart: "Opnieuw beginnen",
+  winTitle: "Gesorteerd!",
+  winDaily: "Dagelijkse puzzel gesorteerd!",
+  winBody: (m, p) =>
+    m <= p
+      ? `${m} keer gegoten, net zo weinig als Hops’ beste route!`
+      : `${m} keer gegoten. Hops’ beste route kost er ${p}.`,
+  stuckTitle: "Geen zetten meer",
+  stuckBody:
+    "Elk glas zit vast. Maak een zet ongedaan, voeg een glas toe of start het level opnieuw.",
+  board: "Glazen met gekleurd water",
+  jar: (n, c) => `Glas ${n}: ${c}`,
+  empty: "leeg",
+  full: "vol",
+  colours: [
+    "rood",
+    "geel",
+    "blauw",
+    "groen",
+    "paars",
+    "oranje",
+    "roze",
+    "blauwgroen",
+    "limoengroen",
+    "bruin",
+    "hemelsblauw",
+    "grijs",
+  ],
+  teach: {
+    finish: (c) =>
+      `Maak dit glas eerst af: giet het ${nl.colours[c]} erbovenop, dan is het vol en heb je er geen last meer van.`,
+    stack: (c) =>
+      `Giet het ${nl.colours[c]} op het andere ${nl.colours[c]}: gelijke kleuren stapelen op elkaar.`,
+    reveal: (u) =>
+      `Zo komt het ${nl.colours[u]} vrij, dat daarna op het andere ${nl.colours[u]} kan.`,
+    free: (c, u) =>
+      `Gebruik het lege glas om het ${nl.colours[u]} eronder vrij te maken: giet het ${nl.colours[c]} daarheen.`,
+    park: (c) =>
+      `Zet het ${nl.colours[c]} in het lege glas, zo maak je ruimte om de rest te sorteren.`,
+    stuck:
+      "Vanaf hier is er geen winnende route meer. Maak een paar zetten ongedaan of start het level opnieuw.",
+  },
+  race: {
+    intro: "Dezelfde glazen voor jullie allebei. Wie het eerst alle kleuren sorteert, wint!",
+    help: "Jullie krijgen dezelfde glazen. Tik op een glas en daarna op een ander om te gieten; je hebt 3 keer ongedaan maken en één extra glas. Wie als eerste alle glazen sorteert, wint.",
+  },
+  hop: {
+    start: [
+      "Kies een glas en giet!",
+      "Laten we de vijver sorteren!",
+      "Eén kleur per glas. Dat lukt jou!",
+    ],
+    daily: "Vandaag krijgt iedereen dezelfde glazen. Kun jij par verslaan?",
+    pour: ["Gloeg gloeg!", "Plons!", "Mooi gegoten!", "Mooi!"],
+    done: ["Glas klaar!", "Het kurkje zit erop!", "Eén glas gesorteerd!"],
+    almost: "Nog maar één glas te gaan!",
+    undo: "Teruggegoten. Probeer het anders!",
+    extra: "Hier is een extra glas!",
+    stuck: "Oei, er kan niets meer gegoten worden. Ongedaan maken of een glas erbij?",
+    noPour: "Dat past daar niet: de kleur bovenop moet gelijk zijn.",
+    win: [
+      "De hele vijver is gesorteerd!",
+      "Fantastisch gesorteerd!",
+      "Elk glas is perfect!",
+    ],
+  },
+};
+
+const sv: WsStrings = {
+  help: "Tryck på en burk och sedan på en annan för att hälla. Vattnet kan bara hällas på samma färg eller i en tom burk. Fyll varje burk med en färg för att vinna.",
+  undo: "Ångra",
+  undoLeft: "Ångringar kvar",
+  extra: "+ Burk",
+  extraHint: "Lägg till en tom burk (en gång per nivå)",
+  level: (n) => `Nivå ${n}`,
+  moves: "Drag",
+  par: "Par",
+  solved: "Lösta nivåer",
+  best: "Rekord",
+  nextLevel: "Nästa nivå",
+  replay: "Spela om",
+  restart: "Börja om",
+  winTitle: "Sorterat!",
+  winDaily: "Dagens pussel klart!",
+  winBody: (m, p) =>
+    m <= p
+      ? `${m} hällningar, lika få som i Hops bästa lösning!`
+      : `${m} hällningar. Hops bästa lösning klarar det på ${p}.`,
+  stuckTitle: "Inga hällningar kvar",
+  stuckBody:
+    "Alla burkar är blockerade. Ångra en hällning, lägg till en burk eller börja om nivån.",
+  board: "Burkar med färgat vatten",
+  jar: (n, c) => `Burk ${n}: ${c}`,
+  empty: "tom",
+  full: "full",
+  colours: [
+    "rött",
+    "gult",
+    "blått",
+    "grönt",
+    "lila",
+    "orange",
+    "rosa",
+    "turkost",
+    "limegrönt",
+    "brunt",
+    "himmelsblått",
+    "grått",
+  ],
+  teach: {
+    finish: (c) =>
+      `Fyll den här burken först: häll ${en.colours[c]} överst så är den full och ur vägen.`,
+    stack: (c) =>
+      `Häll ${en.colours[c]} på ${en.colours[c]}: samma färger staplas.`,
+    reveal: (u) =>
+      `Då blir ${en.colours[u]} fritt och kan hällas på ${en.colours[u]} i nästa burk.`,
+    free: (c, u) =>
+      `Använd den tomma burken för att frilägga ${en.colours[u]} under: häll ${en.colours[c]} dit.`,
+    park: (c) =>
+      `Flytta ${en.colours[c]} till den tomma burken för att få plats att sortera resten.`,
+    stuck:
+      "Det finns ingen vinnande väg härifrån. Ångra några hällningar eller börja om nivån.",
+  },
+  race: {
+    intro: "Samma burkar åt er båda. Först med att sortera alla färger vinner!",
+    help: "Ni får samma burkar. Tryck på en burk och sedan på en annan för att hälla; du har 3 ångringar och en extra burk. Först med att sortera alla burkar vinner.",
+  },
+  hop: {
+    start: [
+      "Välj en burk och häll!",
+      "Nu sorterar vi dammen!",
+      "En färg per burk. Du fixar det!",
+    ],
+    daily: "Alla får samma burkar i dag. Klarar du par?",
+    pour: ["Glugg glugg!", "Plask!", "Fin hällning!", "Snyggt!"],
+    done: ["Burken är klar!", "Näckroskorken är på!", "En burk sorterad!"],
+    almost: "Bara en burk kvar!",
+    undo: "Hällt tillbaka. Prova ett annat sätt!",
+    extra: "Här är en extra burk!",
+    stuck: "Oj, inget går att hälla. Ångra eller lägg till en burk?",
+    noPour: "Det går inte att hälla dit: färgen måste matcha den överst.",
+    win: [
+      "Hela dammen är sorterad!",
+      "Fantastisk sortering!",
+      "Alla burkar är perfekta!",
+    ],
+  },
+};
+
+export const wsStrings: Record<Locale, WsStrings> = { en, es, pt, tr, fr, de, pl, it, nl, sv };

@@ -1,7 +1,7 @@
 /**
  * Builds the Flag Quiz data from open data:
  *  - outlines + centroids: Natural Earth via world-atlas (public domain), 50m countries
- *  - names in 8 languages: i18n-iso-countries (MIT), with hand overrides in names-overrides.json
+ *  - names in 10 languages: i18n-iso-countries (MIT), with hand overrides in names-overrides.json
  *  - continents: countries-list (MIT)
  *  - flags: flag-icons (MIT), copied to public/flags/<code>.svg
  * Output: src/games/flags/data/countries.json (no outlines) and src/games/flags/data/shapes.json (outlines, loaded lazily).
@@ -16,7 +16,7 @@ import { geoArea, geoCentroid, geoMercator, geoPath, geoBounds } from "d3-geo";
 const require = createRequire(import.meta.url);
 const iso = require("i18n-iso-countries");
 const { countries: CL } = require("countries-list");
-const LOCALES = ["en", "es", "pt", "tr", "fr", "de", "it", "pl"];
+const LOCALES = ["en", "es", "pt", "tr", "fr", "de", "it", "pl", "nl", "sv"];
 for (const l of LOCALES) iso.registerLocale(require(`i18n-iso-countries/langs/${l}.json`));
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");

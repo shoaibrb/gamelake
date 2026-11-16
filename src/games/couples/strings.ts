@@ -321,7 +321,77 @@ const it: typeof en = {
   },
 };
 
-const extra: Record<Locale, typeof en> = { en, es, pt, tr, fr, de, pl, it };
+const nl: typeof en = {
+  answerTitle: (n) => `${n}, jouw antwoord`,
+  answerHint: "Tik op je antwoord. Alleen jij kunt het zien.",
+  mixName: "Mix",
+  allName: "Alles",
+  talk: {
+    help: "Lees de kaart hardop voor en geef allebei je eigen antwoord. Er zijn geen foute antwoorden. Sla gerust een kaart over als je liever niet antwoordt.",
+    reads: (n) => `${n} leest deze voor`,
+    readsYou: "Jij leest deze voor",
+    next: "Volgende kaart",
+    back: "Terug",
+    finish: "Klaar",
+    start: "Start",
+    startAgain: "Speel opnieuw",
+    card: (i, n) => `${i} / ${n}`,
+    both: "Beantwoord hem hardop, allebei.",
+    hops: ["Neem de tijd. Er is geen haast.", "Luister tot het einde van hun antwoord.", "Stel er nog één vraag over. Dan wordt het pas echt leuk.", "Ik hoor jullie zo graag praten.", "Kijk elkaar aan terwijl je dit beantwoordt."],
+    startHint: "Lees om de beurt elke kaart hardop voor.",
+    waitMe: "Een van jullie kan doorgaan naar de volgende kaart.",
+    cardsLabel: "Kaarten besproken",
+    doneLabel: "Gesprekken",
+    end: [
+      ["Bedankt voor het delen", "Elk antwoord was een klein cadeautje. Van hart tot hart, gedaan ❤️"],
+      ["Dat was een mooi gesprek", "Jullie gaven elkaar jullie volle aandacht. Dat is het hele geheim."],
+      ["Dichter bij elkaar dan eerst", "Een paar eerlijke antwoorden kunnen dat doen. Hops heeft het gezien."],
+      ["Een fijn gesprek", "Kom een andere dag terug voor nieuwe kaarten, of kies een antwoord waar je meer over wilt horen."],
+      ["Jullie maakten tijd voor elkaar", "Dat is een van de mooiste dingen die twee mensen kunnen doen."],
+      ["Goed gevraagd, goed beantwoord", "Kies de kaart die je het meest verraste en stel er nog één vraag over."],
+    ],
+    newDeck: "Nieuwe kaarten",
+    sizeTitle: "Hoeveel kaarten",
+    size: (n) => `${n} ${n === 1 ? "kaart" : "kaarten"}`,
+  },
+};
+
+const sv: typeof en = {
+  answerTitle: (n) => `${n}, ditt svar`,
+  answerHint: "Tryck på ditt svar. Bara du ser det.",
+  mixName: "Mix",
+  allName: "Allt",
+  talk: {
+    help: "Läs kortet högt och svara var och en för sig. Det finns inga fel svar. Hoppa över kort du hellre inte vill svara på.",
+    reads: (n) => `${n} läser det här`,
+    readsYou: "Du läser det här",
+    next: "Nästa kort",
+    back: "Tillbaka",
+    finish: "Klar",
+    start: "Starta",
+    startAgain: "Spela igen",
+    card: (i, n) => `${i} / ${n}`,
+    both: "Svara högt, båda två.",
+    hops: ["Ta den tid du behöver. Ingen brådska här.", "Lyssna ända till slutet på svaret.", "Ställ en följdfråga. Det är då det blir riktigt bra.", "Jag älskar att höra er prata.", "Titta på varandra när ni svarar på den här."],
+    startHint: "Läs varje kort högt i tur och ordning.",
+    waitMe: "Någon av er kan gå vidare till nästa kort.",
+    cardsLabel: "Kort ni pratat om",
+    doneLabel: "Samtal",
+    end: [
+      ["Tack för att du delar med dig", "Varje svar var en liten gåva. Hjärta mot hjärta, klart ❤️"],
+      ["Det var ett fint samtal", "Ni gav varandra full uppmärksamhet. Det är hela hemligheten."],
+      ["Närmare än förut", "Några ärliga svar kan göra det. Hops märkte det."],
+      ["Ett härligt samtal", "Kom tillbaka en annan dag för en ny omgång, eller välj ett svar som du vill höra mer om."],
+      ["Ni tog er tid för varandra", "Det är bland det finaste två människor kan göra."],
+      ["Bra frågat, bra svarat", "Välj kortet som överraskade mest och ställ en fråga till om det."],
+    ],
+    newDeck: "Nya kort",
+    sizeTitle: "Antal kort",
+    size: (n) => `${n} kort`,
+  },
+};
+
+const extra: Record<Locale, typeof en> = { en, es, pt, tr, fr, de, pl, it, nl, sv };
 
 export function coupleStrings(locale: Locale): CoupleStrings {
   return { ...totStrings[locale], ...extra[locale] };

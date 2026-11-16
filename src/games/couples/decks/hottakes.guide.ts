@@ -186,4 +186,50 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Ile jest gorących opinii?", "Jest ich 80 w czterech pakietach: Jedzenie i picie, Miłość i randki, Dom i nawyki oraz Rozrywka i kultura. W jednej grze pojawia się 10 albo 16 z nich."],
     ],
   },
+  nl: {
+    intro:
+      "Speel Hot takes voor koppels gratis online: lees een speelse, een tikkeltje pittige mening, kies of je het eens of oneens bent en raad dan wat je partner koos. Zo kom je op een luchtige manier erachter hoe jullie denken over pizzatoppings, romantiek en de zondagse klusjes. Speel op één telefoon of samen online met een link, zonder download of account, op je telefoon of computer. 80 hot takes in vier packs: Eten en drinken, Liefde en daten, Thuis en gewoontes, Plezier en cultuur.",
+    howTo: [
+      "Kies een pack (of Mix) en het aantal rondes en druk op Start. Op één telefoon wissel je elkaar af en geef je hem door; online speelt ieder op de eigen telefoon.",
+      "Elke ronde toont een hot take. Tik op Eens of Oneens. Je antwoord blijft geheim tot de onthulling.",
+      "Raad dan hoe je partner heeft geantwoord. Elke goede gok levert een punt op.",
+      "Bij de onthulling zie je allebei de antwoorden. Gelijke antwoorden zijn een fijn momentje; verschillende antwoorden zijn een reden voor een vriendschappelijk debat.",
+      "Aan het eind zie je hoe goed je elkaar aanvoelt. Speel opnieuw voor een nieuwe set hot takes.",
+    ],
+    tips: [
+      "Verdedig je mening als een advocaat en wissel dan een minuutje van kant. Het is grappiger dan het klinkt.",
+      "Vraag waarom. Het leukste is het verhaal achter de mening.",
+      "Geen zin in eten? Probeer Liefde en daten voor iets liefs of Plezier en cultuur als opwarmertje voor een filmavond.",
+      "Op afstand? Maak een online tafel en stuur de link: jullie antwoorden allebei tegelijk.",
+    ],
+    faq: [
+      ["Hoe speel je Hot takes met je partner?", "Elke ronde toont een mening. Jullie kiezen allebei in het geheim Eens of Oneens en raden dan wat de ander koos. Na de onthulling zie je de overeenkomsten, de verrassingen en wie het goed had."],
+      ["Kunnen we Hot takes als koppel online spelen?", "Ja. Kies Online, dan Speel tegen een vriend, en stuur je partner de link. Jullie spelen elk op je eigen telefoon en beide antwoorden worden tegelijk onthuld."],
+      ["Zijn de vragen serieus of politiek?", "Nee. Ze zijn luchtig en grappig: eten, gewoontes, daten en popcultuur. Politiek, religie en persoonlijke kwesties laten we links liggen."],
+      ["Hoeveel hot takes zijn er?", "Er zijn er 80 in vier packs: Eten en drinken, Liefde en daten, Thuis en gewoontes en Plezier en cultuur. Een spel gebruikt er 10 of 16."],
+    ],
+  },
+  sv: {
+    intro:
+      "Spela Heta åsikter för par gratis online: läs en lekfull, lagom het åsikt, håll med eller inte, och gissa sedan vad din partner valde. Det är ett lättsamt sätt att ta reda på var ni hamnar när det gäller pizzatoppings, romantik och söndagssysslor. Spela på en telefon eller tillsammans online med en länk, utan nedladdning eller konto, på mobil eller dator. 80 heta åsikter i fyra paket: Mat och dryck, Kärlek och dejting, Hem och vanor, Nöje och kultur.",
+    howTo: [
+      "Välj ett paket (eller Mix) och antal rundor, och tryck sedan på Starta. På en telefon turas ni om och skickar den fram och tillbaka. Online använder ni var sin telefon.",
+      "Varje runda visar en het åsikt. Tryck på Håller med eller Håller inte med. Ditt svar är hemligt tills avslöjandet.",
+      "Gissa sedan vad din partner svarade. Varje rätt gissning ger ett poäng.",
+      "Avslöjandet visar båda svaren. Samma svar ger ett litet glädjeögonblick, olika svar är en ursäkt för en vänlig debatt.",
+      "I slutet ser du hur bra ni läser av varandra. Spela igen för en ny omgång åsikter.",
+    ],
+    tips: [
+      "Försvara din åsikt som en advokat och byt sedan sida en stund. Det är roligare än det låter.",
+      "Fråga varför. Det bästa är historien bakom åsikten.",
+      "Ingen lust på mat? Testa Kärlek och dejting för något sött eller Nöje och kultur som uppvärmning inför filmkvällen.",
+      "Distansförhållande? Skapa ett bord online och skicka länken, så svarar ni båda samtidigt.",
+    ],
+    faq: [
+      ["Hur spelar man Heta åsikter med sin partner?", "Varje runda visar en åsikt. Ni väljer båda i hemlighet Håller med eller Håller inte med och gissar sedan vad den andra valde. Efter avslöjandet ser ni vilka svar som matchade, vilka överraskningar som dök upp och vem som gissade rätt."],
+      ["Kan vi spela Heta åsikter online som par?", "Ja. Välj Spela online, sedan Spela mot en vän, och skicka länken till din partner. Ni spelar på var sin telefon och båda svaren avslöjas samtidigt."],
+      ["Är frågorna allvarliga eller politiska?", "Nej. De är lättsamma och roliga: mat, vanor, dejting och populärkultur. Vi håller oss borta från politik, religion och allt för personligt."],
+      ["Hur många heta åsikter finns det?", "Det finns 80 i fyra paket: Mat och dryck, Kärlek och dejting, Hem och vanor samt Nöje och kultur. Ett spel använder 10 eller 16 av dem."],
+    ],
+  },
 };

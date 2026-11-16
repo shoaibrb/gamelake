@@ -186,4 +186,50 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Ile jest kart?", "Jest 60 kart w czterech paczkach po 15: Zwykłe dni, Trudne chwile, Świętowanie i Tęsknota. W jednej grze użyjesz 8 lub 12 z nich."],
     ],
   },
+  nl: {
+    intro:
+      "Speel de Liefdestaal test voor koppels gratis online met je partner: geen download, geen account, op je telefoon of computer. Elke kaart beschrijft een moment. Jullie kiezen allebei het antwoord waar je je het meest geliefd door zou voelen en raden dan wat je partner koos. Het spel is gebaseerd op het bekende idee van liefdestalen uit een boek uit de jaren negentig: woorden, tijd, cadeaus, hulp en aanraking. Speel op één telefoon, of samen online via een link. 60 kaarten in vier sets: Gewone dagen, Moeilijke tijden, Feestmomenten en Elkaar missen.",
+    howTo: [
+      "Kies een set (of Mix) en 8 of 12 rondes en tik op Start. Op één telefoon geef je hem door; online gebruikt ieder zijn eigen telefoon.",
+      "Lees de situatie en tik op het antwoord dat het meeste voor jou betekent. Je keuze blijft geheim tot de onthulling.",
+      "Raad dan welk antwoord je partner koos. Elk goed antwoord levert een punt op.",
+      "Bij de onthulling zie je allebei de keuzes. Dezelfde keuze is lief, een verschillende keuze is iets nieuws om over te praten.",
+      "Aan het eind zie je hoe goed jullie elkaar lezen. Tik op Opnieuw spelen of Blijf elkaar ontdekken voor nieuwe kaarten.",
+    ],
+    tips: [
+      "Er zijn geen goede of foute antwoorden. De meeste mensen houden van alles een beetje; je kiest gewoon wat vandaag het beste past.",
+      "Vraag na elke onthulling: “Waarom die?” Daar ontstaan de leukste gesprekken.",
+      "Kies Moeilijke tijden als een van jullie een zware week had, en Elkaar missen als jullie elkaar weinig zien.",
+      "Gebruik wat je leert: iets kleins op de manier van je partner is meer waard dan iets groots op die van jou.",
+    ],
+    faq: [
+      ["Wat is een liefdestaal?", "Het is een populaire manier om te beschrijven hoe mensen liefde het liefst ontvangen: lieve woorden, quality time, attente cadeaus, hulp of aanraking. Het idee komt uit een boek uit de jaren negentig en is vooral leuk om een gesprek mee te beginnen, geen wetenschappelijke test."],
+      ["Hoe speel je de Liefdestaal test met je partner?", "Elke ronde kiezen jullie allebei in het geheim het antwoord dat het meeste voor je betekent en raden daarna wat je partner koos. Na de onthulling zie je de overeenkomsten, de verrassingen en wie goed raadde."],
+      ["Kunnen we het als koppel online spelen?", "Ja. Kies Online, dan Speel tegen een vriend, en stuur je partner de link. Jullie spelen allebei op je eigen telefoon en de antwoorden worden op hetzelfde moment onthuld."],
+      ["Hoeveel kaarten zijn er?", "Er zijn 60 kaarten in vier sets van 15: Gewone dagen, Moeilijke tijden, Feestmomenten en Elkaar missen. Een spel gebruikt er 8 of 12."],
+    ],
+  },
+  sv: {
+    intro:
+      "Spela Kärleksspråkstest för par gratis online med din partner: ingen nedladdning, inget konto, på mobil eller dator. Varje kort beskriver ett ögonblick. Ni väljer var för sig det svar som skulle få dig att känna dig mest älskad och gissar sedan vilket svar din partner valde. Spelet bygger på den populära idén om kärleksspråk, som blev känd genom en bok från 1990-talet: ord, tid, gåvor, hjälp och beröring. Spela på en mobil eller tillsammans online via en länk. 60 kort i fyra paket: Vardagen, Tuffa tider, Firanden och Saknad.",
+    howTo: [
+      "Välj ett paket (eller Mix) och 8 eller 12 rundor, och tryck sedan på Starta. På en mobil skickar ni den fram och tillbaka. Online använder ni var sin telefon.",
+      "Läs situationen och tryck på det svar som skulle betyda mest för dig. Ditt val är hemligt tills det avslöjas.",
+      "Gissa sedan vilket svar din partner valde. Varje rätt gissning ger en poäng.",
+      "Avslöjandet visar era båda val. Om ni valde lika är det fint. Om ni valde olika får ni något nytt att fråga om.",
+      "Till slut ser du hur väl ni läser av varandra. Tryck på Spela igen eller Fortsätt upptäcka varandra för nya kort.",
+    ],
+    tips: [
+      "Det finns inga rätta eller felaktiga svar. De flesta gillar alla alternativen lite grann. Du väljer bara det som känns bäst just i dag.",
+      "Fråga ”varför just det?” efter varje avslöjande. Där uppstår de bästa samtalen.",
+      "Prova Tuffa tider när någon av er har haft en tung vecka, och Saknad om ni bor på olika håll.",
+      "Använd det du får veta: en liten sak på din partners favoritsätt slår en stor sak på ditt eget.",
+    ],
+    faq: [
+      ["Vad är ett kärleksspråk?", "Det är ett populärt sätt att beskriva hur människor helst vill få kärlek: vänliga ord, kvalitetstid, omtänksamma gåvor, hjälpsamma handlingar eller fysisk beröring. Idén kommer från en bok från 1990-talet och är en rolig samtalsstart, inte ett vetenskapligt test."],
+      ["Hur spelar man Kärleksspråkstest med sin partner?", "I varje runda väljer ni i hemlighet det svar som skulle betyda mest för er och gissar sedan vilket svar din partner valde. När svaren avslöjas ser ni vad som stämde, vad som överraskade och vem som gissade rätt."],
+      ["Kan vi spela det online som par?", "Ja. Välj Online, sedan Spela mot en vän, och skicka länken till din partner. Ni spelar på varsin telefon och svaren avslöjas i samma ögonblick."],
+      ["Hur många kort finns det?", "Det finns 60 kort i fyra paket med 15 kort vardera: Vardagen, Tuffa tider, Firanden och Saknad. Ett spel använder 8 eller 12 av dem."],
+    ],
+  },
 };

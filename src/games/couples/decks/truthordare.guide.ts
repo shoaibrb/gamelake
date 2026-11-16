@@ -186,4 +186,50 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Ile jest pytań i wyzwań?", "Jest 100 kart w trzech zestawach: 40 Prawdy, 40 Wyzwań i 20 Śmiesznych. Jedna gra to 12 albo 20 kart, więc za każdym razem trafia ci się inny miks."],
     ],
   },
+  nl: {
+    intro:
+      "Speel Waarheid of durf voor koppels gratis online: zonder download, zonder account, op je telefoon of computer. Lees elke kaart hardop voor en beantwoord de vraag eerlijk of voer de opdracht samen uit. Speel op één telefoon en wissel elkaar af, of speel samen online door je partner een link te sturen. Elke opdracht is onschuldig en duurt minder dan twee minuten op de bank. 100 kaarten in drie sets: Waarheid, Durf en Gek.",
+    howTo: [
+      "Kies een set (of Mix) en het aantal kaarten en tik op Start. Op één telefoon geef je hem heen en weer; online gebruikt ieder van jullie een eigen telefoon.",
+      "Lees de kaart hardop voor. Waarheidkaarten zijn vragen die je eerlijk beantwoordt. Durfkaarten zijn kleine opdrachten die je meteen op je plek uitvoert.",
+      "Jullie doen allebei mee: beantwoord de vraag, voer de opdracht uit of doe het samen. Heb je ergens geen zin in? Tik op Volgende kaart om over te slaan.",
+      "Houd het gesprek gaande. Stel een vervolgvraag of vertel het verhaal achter je antwoord voordat je verdergaat.",
+      "Is de laatste kaart gedaan, tik dan op Opnieuw spelen voor een nieuwe set uit dezelfde sets.",
+    ],
+    tips: [
+      "Lief en gek werkt beter dan serieus. Lach om je eigen opdrachten en het hele spel wordt makkelijker.",
+      "Overslaan mag altijd. Een kaart werkt alleen als jullie allebei zin hebben.",
+      "Begin met Waarheid voor een rustige avond, of met Durf als je wilt bewegen en lachen.",
+      "Een latrelatie? Maak een online tafel en stuur de link: jullie lezen op hetzelfde moment dezelfde kaarten en de opdrachten doe je gewoon tijdens een videogesprek.",
+    ],
+    faq: [
+      ["Hoe speel je waarheid of durf als koppel?", "Lees om de beurt een kaart hardop voor. Een waarheidkaart is een vraag die je eerlijk beantwoordt; een durfkaart is een speelse opdracht die je samen of voor elkaar uitvoert. Er is geen wedstrijd, dus er zijn geen winnaars of verliezers."],
+      ["Zijn de opdrachten veilig en netjes?", "Ja. Elke opdracht is onschuldig: een dansje, een imitatie, een schoudermassage of een kort gedicht. Je hebt er geen spullen, andere mensen, alcohol of iets riskants voor nodig, en de lieve, gekke toon blijft geschikt voor het hele gezin."],
+      ["Kunnen we online waarheid of durf spelen als koppel?", "Ja. Kies Online, dan Speel tegen een vriend, en stuur je partner de link. Jullie spelen allebei op je eigen telefoon en zien op hetzelfde moment dezelfde kaart. Je kunt ook gewoon één telefoon delen."],
+      ["Hoeveel vragen en opdrachten zijn er?", "Er zijn 100 kaarten in drie sets: 40 Waarheid, 40 Durf en 20 Gek. Een spel gebruikt er 12 of 20, dus je krijgt elke keer een nieuwe mix."],
+    ],
+  },
+  sv: {
+    intro:
+      "Spela Sanning eller konsekvens för par gratis online: ingen nedladdning, inget konto, på mobil eller dator. Läs varje kort högt och svara ärligt på frågan eller gör uppdraget tillsammans. Använd en mobil och turas om, eller spela online genom att skicka en länk till din partner. Alla uppdrag är ofarliga och tar under två minuter i soffan. 100 kort i tre paket: Sanning, Konsekvens och Fånigt.",
+    howTo: [
+      "Välj ett paket (eller Mix) och hur många kort du vill ha, och tryck sedan på Starta. På en mobil skickar ni den fram och tillbaka. Online använder ni varsin mobil.",
+      "Läs kortet högt. Sanningskorten är frågor som du svarar ärligt på. Konsekvenskorten är små saker du gör precis där du sitter.",
+      "Ni är båda med: svara, gör det eller gör det tillsammans. Hoppa över kort du inte vill ha med ett tryck på Nästa kort.",
+      "Håll samtalet igång. Ställ en följdfråga eller berätta historien bakom ditt svar innan ni går vidare.",
+      "När det sista kortet är klart trycker du på Spela igen för en ny omgång från samma paket.",
+    ],
+    tips: [
+      "Gulligt och fånigt slår allvarligt. Skratta åt dina egna uppdrag så blir hela spelet lättare.",
+      "Det är alltid okej att hoppa över. Ett kort fungerar bara om ni båda vill köra det.",
+      "Börja med Sanning för en lugn kväll, eller Konsekvens när ni vill röra på er och skratta.",
+      "Distansförhållande? Skapa ett bord online och skicka länken: ni läser samma kort samtidigt och kan göra uppdragen i ett videosamtal.",
+    ],
+    faq: [
+      ["Hur spelar man sanning eller konsekvens som par?", "Turas om att läsa upp ett kort. Ett sanningskort är en fråga du svarar ärligt på. Ett konsekvenskort är en lekfull uppgift ni gör tillsammans eller framför varandra. Det är ingen tävling, så det finns varken vinnare eller förlorare."],
+      ["Är uppdragen ofarliga och tillåtna för alla åldrar?", "Ja. Alla uppdrag är ofarliga: en dans, en imitation, en axelmassage eller en kort dikt. Inget kräver särskilda saker, andra personer, alkohol eller något riskabelt, och tonen är gullig och fånig så att det passar hela familjen."],
+      ["Kan vi spela sanning eller konsekvens online som par?", "Ja. Välj Online och sedan Spela mot en vän, och skicka länken till din partner. Ni spelar på varsin mobil och ser samma kort samtidigt. Ni kan också dela på en mobil."],
+      ["Hur många frågor och uppdrag finns det?", "Det finns 100 kort i tre paket: 40 Sanning, 40 Konsekvens och 20 Fånigt. Ett spel använder 12 eller 20 av dem, så du får en ny blandning varje gång."],
+    ],
+  },
 };
