@@ -294,7 +294,13 @@ export class Course {
       // a glass skylight in a lane between obstacles: slide over it for speed, run on it and you slip
       const hs = Math.abs(Math.sin(sec.i * 7.31 + d * 3.77) * 4517.3) % 1, hl = Math.floor(hs * 100) % 3 - 1;
       if (!this.harbour && hs < 0.14 && d + 12 < len - 14 && !s0Gap(sec, d) && !(nearStrip(d + 6, d + 11) && hl === sec.stripLane)) sec.obs.push({ kind: "skylight", d: d + 6, lane: hl, len: 5 });
-      d += this.harbour ? 10 + Math.floor(r() * 4) : 12 + Math.floor(r() * 5);
+      // now and then one more block half way to the next pattern, in a lane of its own (17 Nov 2026: Shoaib wanted
+      // more obstacles on both maps); never on a gap, the strip's lane or the skylight's
+      const hb = Math.abs(Math.sin(sec.i * 3.91 + d * 9.17) * 7919.31) % 1, bl = Math.floor(hb * 1000) % 3 - 1, bd = d + 5;
+      const clear = !sec.obs.some((o) => o.kind === "gap" && o.d < bd + 3 && o.d + (o.len ?? 4) > bd - 3);
+      if (sec.i > 0 && hb < 0.3 && bd < len - 16 && clear && !(nearStrip(bd - 3, bd + 3) && bl === sec.stripLane) && !(hs < 0.14 && hl === bl))
+        sec.obs.push({ kind: "block", d: bd, lane: bl, skin: Math.floor(hb * 37) % 2 });
+      d += 10 + Math.floor(r() * 4);
     }
     if (strip) {
       sec.obs.push({ kind: "boost", d: sec.stripA!, lane: sec.stripLane!, len: sec.stripB! - sec.stripA! });

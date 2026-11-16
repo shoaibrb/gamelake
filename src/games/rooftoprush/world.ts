@@ -1830,6 +1830,27 @@ export class World {
         this.box(H, 0.3, 0.04, 0.05, this.std("#b9c0c7", 0.35, 0.8), 0, 0.12, 0.92);
       } else if (ob.skin === 4) {
         // the other half of a wide hut: drawn with its first lane
+      } else if (Math.floor(Math.abs(Math.sin(ob.d * 7.13 + ob.lane * 2.9) * 9301.7)) % 3 === 2) {
+        // now and then a solar panel on its steel A-frame instead of an AC unit (the same block for the game)
+        const P = turnWith(new THREE.Group()); P.position.set(x, 0, z); G.add(P);
+        const steel = this.std("#9aa3ab", 0.4, 0.7);
+        for (const o of [-0.75, 0.75]) {
+          this.box(P, 0.08, 0.5, 0.08, steel, o, 0.25, -0.55);
+          this.box(P, 0.08, 1.15, 0.08, steel, o, 0.575, 0.55);
+          this.box(P, 0.1, 0.06, 1.3, steel, o, 0.03, 0);
+        }
+        const cells = this.mat("solarCells", () => {
+          const tx = canvasTex(128, 96, (g) => {
+            g.fillStyle = "#1b2f57"; g.fillRect(0, 0, 128, 96);
+            g.strokeStyle = "#8ea6c8"; g.lineWidth = 1.2;
+            for (let i = 0; i <= 6; i++) { g.beginPath(); g.moveTo(i * 128 / 6, 0); g.lineTo(i * 128 / 6, 96); g.stroke(); }
+            for (let j = 0; j <= 4; j++) { g.beginPath(); g.moveTo(0, j * 24); g.lineTo(128, j * 24); g.stroke(); }
+          });
+          return new THREE.MeshStandardMaterial({ map: tx, roughness: 0.25, metalness: 0.4 });
+        });
+        const panel = this.box(P, 1.75, 0.05, 1.45, cells, 0, 0.88, 0);
+        panel.rotation.x = -0.45;
+        this.box(P, 1.8, 0.07, 0.05, steel, 0, 0.88 - Math.sin(0.45) * 0.72, -Math.cos(0.45) * 0.72, false);
       } else turnWith(this.ac(G, x, z, 0));
     } else if (ob.kind === "low" && this.harbour) {
       // Harbour Docks: a bundle of galvanised lashing rods lying across the lane on two timber dunnage blocks (jump it)

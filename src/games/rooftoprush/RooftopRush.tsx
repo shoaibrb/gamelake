@@ -80,6 +80,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
   const [duos, setDuos] = useState(false);
   const [hud, setHud] = useState<Hud | null>(null);
   const [shop, setShop] = useState(false);
+  const swipeX = useRef<number | null>(null); // a sideways swipe on the menu's runner switches runner
   const [lookV, setLookV] = useState(0); // bumps to re-read the wallet and look after a purchase
   const [coinsNow, setCoinsNow] = useState(0);
   useEffect(() => { setCoinsNow(wallet()); }, [lookV]);
@@ -531,13 +532,40 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
       <button type="button" className={duos ? m.on : ""} onClick={() => { setDuos(true); if (runners % 2) setRunners(runners + 1); }}>{t.duos}</button>
     </div>
   );
-  const mapSeg = MAPS.length < 2 ? null : (
-    <div className={m.seg} style={{ flex: 1 }}>
+  // the maps as picture cards in a row that scrolls sideways (17 Nov 2026, Shoaib picked this over a squeezed switch)
+  const mapCards = (cur: MapId, pickMap: ((k: MapId) => void) | null) => MAPS.length < 2 ? null : (
+    <div className={m.mapCards}>
       {MAPS.map((k) => (
-        <button type="button" key={k} className={map === k ? m.on : ""} onClick={() => setMap(k)}>{t.maps[k]}</button>
+        <button type="button" key={k} className={`${m.mapCard} ${cur === k ? m.mapOn : ""}`} disabled={!pickMap} aria-pressed={cur === k} onClick={() => pickMap?.(k)}>
+          <img src={`/rooftop/map_${k}.webp`} alt="" draggable={false} />
+          <span>{t.maps[k]}</span>
+        </button>
       ))}
     </div>
   );
+  const mapSeg = mapCards(map, setMap);
+  // the runner: arrows (or a sideways swipe) on the character itself switch between them, no trip to the shop
+  const RUNNERS = LOOKS.filter((l) => l.kind === "char");
+  const runnerNow = currentLook().char ?? "c-boy";
+  const runnerIx = Math.max(0, RUNNERS.findIndex((l) => l.id === runnerNow));
+  const nameOf = (id: string) => t.items[id] ?? item(id).name;
+  const stepRunner = (d: number) => {
+    const next = RUNNERS[(runnerIx + d + RUNNERS.length) % RUNNERS.length];
+    if (next && buyOrWear(next.id)) { rrSfx.pickup(); setLookV((x) => x + 1); }
+  };
+  const runnerPick = RUNNERS.length < 2 ? null : (
+    <>
+      <div className={m.runnerSwipe}
+        onPointerDown={(e) => { swipeX.current = e.clientX; }}
+        onPointerUp={(e) => { const x0 = swipeX.current; swipeX.current = null; if (x0 !== null && Math.abs(e.clientX - x0) > 40) stepRunner(e.clientX < x0 ? 1 : -1); }}
+        onPointerCancel={() => { swipeX.current = null; }} />
+      <div className={m.runnerArrows}>
+        <button type="button" className={m.runnerArrow} aria-label={nameOf(RUNNERS[(runnerIx + RUNNERS.length - 1) % RUNNERS.length].id)} onClick={() => stepRunner(-1)}>‹</button>
+        <button type="button" className={m.runnerArrow} aria-label={nameOf(RUNNERS[(runnerIx + 1) % RUNNERS.length].id)} onClick={() => stepRunner(1)}>›</button>
+      </div>
+    </>
+  );
+  const runnerName = RUNNERS.length < 2 ? null : <div className={m.runnerName}>{nameOf(RUNNERS[runnerIx].id)}</div>;
   const numBtns = (ns: number[]) => ns.map((n) => (
     <button type="button" key={n} className={runners === n ? m.on : ""} onClick={() => setRunners(n)} aria-label={t.nRunners(n)} style={narrow ? { width: 40 } : undefined}>{n}</button>
   ));
@@ -680,11 +708,13 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
                 {soundBtns}
                 <span className={m.slot} data-player-tools />
               </div>
+              {runnerPick}
               {narrow ? (
                 <div className={m.phoneBottom}>
                   {problemNote}
                   {joinOpen && joinForm}
-                  {mapSeg && <div className={m.row}>{mapSeg}</div>}
+                  {runnerName}
+                  {mapSeg}
                   <div className={m.row}>
                     {modeSeg}
                     <div className={m.nums} style={{ flex: "none" }}>{numBtns([4, 6, 8])}</div>
@@ -700,6 +730,8 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
                   <div className={m.bl}>
                     {mapSeg && <div className={m.lbl}>{t.map}</div>}
                     {mapSeg}
+                    {runnerName && <div className={m.lbl}>{t.tabs.char}</div>}
+                    {runnerName}
                     <div className={m.lbl}>{t.mode}</div>
                     {modeSeg}
                     <div className={m.lbl}>{t.runners}</div>
@@ -727,7 +759,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
               <div className={m.spinHint}>{t.spin}</div>
               <div className={m.shopPanel} key={lookV}>
                 <div className={m.seg}>
-                  {(["char", "hoodie", "shoes", "trail"] as const).map((k) => (
+                  {(["hoodie", "shoes", "trail"] as const).map((k) => (
                     <button type="button" key={k} className={tab === k ? m.on : ""} onClick={() => setTab(k)}>{t.tabs[k]}</button>
                   ))}
                 </div>
@@ -804,13 +836,6 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
                           </button>
                         ))}
                       </div>
-                      {MAPS.length > 1 && <div className={m.seg}>
-                        {MAPS.map((k) => (
-                          <button type="button" key={k} className={(v.options.map ?? "day") === k ? m.on : ""} disabled={!host || v.status === "playing"} onClick={() => table.setOptions({ map: k })}>
-                            {t.maps[k]}
-                          </button>
-                        ))}
-                      </div>}
                       <button type="button" className={`${m.btn} ${m.friends}`} style={{ fontSize: 14, padding: "10px 16px", boxShadow: "0 4px 0 #2f56b8" }}
                         onClick={() => { if (navigator.share) void navigator.share({ title: "Rooftop Scramble", text: t.shareText(showCode(v.code)), url: partyLink }).catch(() => {}); else void navigator.clipboard?.writeText(partyLink); }}>
                         {t.invite}
@@ -819,6 +844,7 @@ export default function RooftopRush({ locale = "en" }: { locale?: Locale }) {
                     </div>
                   </div>
                   <div className={m.lobbyBottom}>
+                    {mapCards((v.options.map ?? "day") as MapId, host && v.status !== "playing" ? (k) => table.setOptions({ map: k }) : null)}
                     <p className={m.note}>{t.lobbyA(people)} <b>+</b> {t.lobbyB}</p>
                     <div className={m.row}>
                       {host && <button type="button" className={`${m.btn} ${m.ghost}`} disabled={v.status === "playing"} onClick={() => table.send({ t: "shuffle" })}>{t.shuffle}</button>}

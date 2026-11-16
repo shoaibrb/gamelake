@@ -664,3 +664,121 @@
   backdrop-filter: none !important;
   background: rgba(10, 31, 43, 0.8) !important;
 }
+
+/* map cards (17 Nov 2026): a picture per map with its name, in a row that scrolls sideways when there are more */
+.mapCards {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+.mapCards::-webkit-scrollbar {
+  display: none;
+}
+.mapCard {
+  position: relative;
+  flex: 1 0 140px;
+  height: 72px;
+  border: 2.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  padding: 0;
+  overflow: hidden;
+  background: #0c1a24;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+.mapCard img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mapCard span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px 8px 6px;
+  background: linear-gradient(180deg, transparent, rgba(4, 14, 22, 0.88));
+  color: #fff;
+  font: 800 13px/1.1 var(--font-body, system-ui);
+  text-align: left;
+}
+.mapCard.mapOn {
+  border-color: #c8f53b;
+  box-shadow: 0 0 0 2px rgba(200, 245, 59, 0.25);
+}
+.mapCard:disabled {
+  cursor: default;
+}
+.mapCard:disabled:not(.mapOn) {
+  opacity: 0.55;
+}
+.lobbyBottom .mapCards {
+  width: 320px;
+  flex: none;
+}
+.lobbyBottom .mapCard {
+  height: 58px;
+}
+.narrow .lobbyBottom .mapCards {
+  width: auto;
+}
+.narrow .lobbyBottom .mapCard {
+  height: 52px;
+}
+
+/* the runner picker on the menu: arrows either side of the character, a swipe on it, and its name */
+.runnerSwipe {
+  position: absolute;
+  left: 26%;
+  right: 26%;
+  top: 30%;
+  bottom: 34%;
+  touch-action: pan-y;
+}
+.runnerArrows {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: min(420px, 82%);
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.runnerArrow {
+  pointer-events: auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(6, 20, 30, 0.62);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font: 900 28px/1 var(--font-body, system-ui);
+  padding-bottom: 4px;
+  cursor: pointer;
+}
+.runnerArrow:hover {
+  background: rgba(6, 20, 30, 0.82);
+}
+.runnerName {
+  align-self: center;
+  padding: 6px 16px;
+  border-radius: 99px;
+  background: rgba(6, 20, 30, 0.62);
+  color: #fff;
+  font: 900 15px/1 var(--font-display, system-ui);
+  letter-spacing: 0.04em;
+}
+.bl .runnerName {
+  align-self: flex-start;
+}
+.bl .mapCard {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 64px;
+}
