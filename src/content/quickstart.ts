@@ -263,6 +263,16 @@ const QUICK: Record<string, Quick> = {
     it: ["Scrivi quattro opzioni per riga o tieni le nostre idee.", "Disegna la spirale e di' stop: è il tuo numero magico.", "MASH cancella opzioni finché resta il tuo futuro."],
     pl: ["Wpisz cztery opcje w każdej linijce albo zostaw nasze pomysły.", "Narysuj spiralę i powiedz stop: to twoja magiczna liczba.", "MASH skreśla opcje, aż zostanie twoja przyszłość."],
   },
+  fortune: {
+    en: ["One of you works the paper, the other picks a colour.", "It opens once per letter, then pick a number.", "Pick one more number and lift its flap: that's your fortune."],
+    es: ["Uno mueve el papel, el otro elige un color.", "Se abre una vez por letra; luego elige un número.", "Elige otro número y levanta su solapa: esa es tu fortuna."],
+    pt: ["Um mexe o papel, o outro escolhe uma cor.", "Abre uma vez por letra; depois escolha um número.", "Escolha mais um número e levante a aba: essa é sua sorte."],
+    tr: ["Biriniz kağıdı oynatsın, öbürü bir renk seçsin.", "Her harfte bir açılır, sonra bir sayı seç.", "Bir sayı daha seç ve kapağını kaldır: falın bu."],
+    fr: ["L'un manie le papier, l'autre choisit une couleur.", "Elle s'ouvre une fois par lettre, puis choisis un chiffre.", "Choisis un dernier chiffre et soulève le rabat : voilà ton avenir."],
+    de: ["Einer bewegt das Papier, der andere wählt eine Farbe.", "Es öffnet sich einmal pro Buchstabe, dann wähl eine Zahl.", "Wähl noch eine Zahl und heb die Lasche an: dein Spruch."],
+    it: ["Uno muove la carta, l'altro sceglie un colore.", "Si apre una volta per lettera, poi scegli un numero.", "Scegli un altro numero e alza la linguetta: ecco il futuro."],
+    pl: ["Jedno porusza papierem, drugie wybiera kolor.", "Otwiera się raz na literę, potem wybierz liczbę.", "Wybierz jeszcze jedną liczbę i podnieś klapkę: oto wróżba."],
+  },
   heartstring: {
     en: ["Rosa and Blu are tied by one string: move together.", "Rosa stands on pink, Blu on blue, both on stone.", "Stand firm and hold Pull to lift your partner. Both in the door wins."],
     es: ["Rosa y Blu están atados por un hilo: muévanse juntos.", "Rosa pisa lo rosa, Blu lo azul, los dos la piedra.", "Quédate firme y mantén Tirar para subir al otro. Los dos en la puerta y listo."],

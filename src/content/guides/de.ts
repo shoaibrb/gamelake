@@ -413,6 +413,26 @@ const de: GuideSet = {
         ["Wie funktioniert das Zählen?", "Deine Zauberzahl zählt durch alle übrigen Möglichkeiten und streicht jede, auf der sie landet, bis in jeder Zeile eine übrig ist."],
       ],
     },
+    fortune: {
+      intro:
+        "Spiel Himmel und Hölle aus Papier kostenlos online: das gefaltete Papier-Orakel aus der Schule, gemacht für zwei. Einer bewegt das Papier, der andere wählt eine Farbe und zwei Zahlen, und die letzte Lasche verrät einen Spruch. Vier Pakete (Liebe, Unsere Zukunft, Mutproben zu zweit und Date-Ideen) oder schreib deine eigenen acht Sprüche und schick den Link an deinen Partner.",
+      howTo: [
+        "Wähl ein Paket. Dein Partner wählt eine der vier Farben.",
+        "Es öffnet sich für jeden Buchstaben der Farbe einmal, abwechselnd quer und längs. Dein Partner wählt eine der sichtbaren Zahlen.",
+        "Es öffnet sich so oft. Dein Partner wählt eine letzte Zahl, und diese Lasche hebt sich mit dem Spruch.",
+        "Frag noch mal mit demselben oder falte ein neues mit acht frischen Sprüchen.",
+      ],
+      tips: [
+        "Wechselt euch ab: einer bewegt das Papier, der andere wählt, dann tauscht ihr.",
+        "Mutproben zu zweit und Date-Ideen sind zum Ausprobieren da: Macht heute Abend eine.",
+        "Selbst gestalten: Schreib acht süße Sätze und schick den Link, damit dein Partner dein Himmel und Hölle öffnet.",
+      ],
+      faq: [
+        ["Wie funktioniert Himmel und Hölle aus Papier?", "Man wählt eine Farbe, und es öffnet sich einmal pro Buchstabe, dann eine Zahl, und es öffnet sich so oft, dann eine letzte Zahl, deren Lasche man anhebt und den Spruch liest."],
+        ["Kann ich eigene Sprüche schreiben?", "Ja. Wähl Selbst gestalten, schreib acht Sprüche und spiel sie selbst oder schick den Link an deinen Partner."],
+        ["Ist es kostenlos?", "Ja. Es ist kostenlos im Browser auf Handy oder Computer, ohne Download."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring ist ein kostenloses Koop-Jump-'n'-Run für zwei, direkt im Browser. Rosa und Blu, zwei kleine Laternengeister, hängen an einem leuchtenden Faden, und jedes Dach ist erst geschafft, wenn ihr beide die Laternentür erreicht. Spielt an einer Tastatur (WASD und Pfeiltasten), auf einem Handy mit eigenen Knöpfen für jeden oder allein, indem ihr zwischen beiden wechselt. Zwölf handgebaute Level, kein Download.",

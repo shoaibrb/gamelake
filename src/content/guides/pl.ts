@@ -413,6 +413,26 @@ const pl: GuideSet = {
         ["Jak działa liczenie?", "Magiczna liczba odlicza po wszystkich pozostałych opcjach i skreśla tę, na którą trafi, aż w każdej linijce zostanie jedna."],
       ],
     },
+    fortune: {
+      intro:
+        "Zagraj za darmo w papierowe piekło-niebo: klasyk ze szkoły, zrobiony dla dwojga. Jedno porusza papierem, drugie wybiera kolor i dwie liczby, a ostatnia klapka zdradza wróżbę. Cztery zestawy (Miłość, Nasza przyszłość, Wyzwania dla dwojga i Pomysły na randkę) albo napisz własne osiem wróżb i wyślij link drugiej osobie.",
+      howTo: [
+        "Wybierz zestaw. Druga osoba wybiera jeden z czterech kolorów.",
+        "Piekło-niebo otwiera się raz na każdą literę koloru, na zmianę wszerz i wzdłuż. Druga osoba wybiera jedną z widocznych liczb.",
+        "Otwiera się tyle razy. Druga osoba wybiera ostatnią liczbę i ta klapka podnosi się z wróżbą.",
+        "Zapytaj jeszcze raz tym samym albo złóż nowe z ośmioma świeżymi wróżbami.",
+      ],
+      tips: [
+        "Na zmianę: jedno porusza papierem, drugie wybiera, potem zamiana.",
+        "Wyzwania dla dwojga i Pomysły na randkę są do zrobienia naprawdę: spróbujcie jednego dziś wieczorem.",
+        "Zrób własne: napisz osiem miłych zdań i wyślij link, żeby druga osoba otworzyła piekło-niebo od ciebie.",
+      ],
+      faq: [
+        ["Jak działa papierowe piekło-niebo?", "Wybierasz kolor i otwiera się raz na literę, wybierasz liczbę i otwiera się tyle razy, potem wybierasz ostatnią liczbę i podnosisz jej klapkę, żeby przeczytać wróżbę."],
+        ["Mogę napisać własne wróżby?", "Tak. Wybierz Zrób własne, napisz osiem wróżb i graj nimi albo wyślij link drugiej osobie."],
+        ["Czy to jest darmowe?", "Tak. Jest darmowe w przeglądarce na telefonie i komputerze, bez pobierania."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring to darmowa platformówka w kooperacji dla dwojga, prosto w przeglądarce. Rosę i Blu, dwa małe duszki-lampiony, łączy jedna świecąca nitka, a każdy dach kończy się dopiero wtedy, gdy oboje dojdziecie do drzwi z lampionem. Grajcie na jednej klawiaturze (WASD i strzałki), na jednym telefonie z przyciskami dla każdego albo w pojedynkę, przełączając się między postaciami. Dwanaście ręcznie zrobionych poziomów, bez pobierania.",

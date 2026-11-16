@@ -413,6 +413,26 @@ const en: GuideSet = {
         ["How does the counting work?", "Your magic number from the spiral counts round all the options still in play, crossing out each one it lands on, until every line has one left."],
       ],
     },
+    fortune: {
+      intro:
+        "Play the Paper Fortune Teller free online: the folded paper fortune teller (or cootie catcher) from school, made for two. One of you works the paper, the other picks a colour and two numbers, and the last flap reveals a fortune. Four packs (Love, Our future, Dares for two and Date ideas), or write your own eight fortunes and send the link to your partner.",
+      howTo: [
+        "Pick a pack. Your partner chooses one of the four colours.",
+        "The teller opens once for each letter of the colour, across and down in turn. Your partner picks one of the numbers showing.",
+        "It opens that many times. Your partner picks one last number, and that flap lifts to show the fortune.",
+        "Ask again with the same teller, or fold a new one for eight fresh fortunes.",
+      ],
+      tips: [
+        "Take turns: one works the paper, the other picks, then swap.",
+        "Dares for two and Date ideas are fun to actually do: try one tonight.",
+        "Make your own: write eight sweet lines, then send the link so your partner opens the teller you made.",
+      ],
+      faq: [
+        ["How does a paper fortune teller work?", "Pick a colour and it opens once per letter, pick a number and it opens that many times, then pick a last number and lift its flap to read the fortune."],
+        ["Can I write my own fortunes?", "Yes. Choose Make your own, write eight fortunes and either play them or send the link to your partner."],
+        ["Is it free?", "Yes. It's free in your browser on phone or computer, with no download."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring is a free co-op platformer for two, right in your browser. Rosa and Blu, two little lantern spirits, are tied together by one glowing string, and every rooftop only opens when you both reach the lantern door. Play on one keyboard (WASD and the arrows), on one phone with a pad set each, or alone by switching between them. Twelve hand-made levels, no download.",

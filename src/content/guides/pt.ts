@@ -413,6 +413,26 @@ const pt: GuideSet = {
         ["Como funciona a contagem?", "Seu número mágico conta por todas as opções que restam e risca cada uma em que cai, até cada linha ficar com uma só."],
       ],
     },
+    fortune: {
+      intro:
+        "Jogue grátis o adivinho de papel: o clássico da escola, feito para dois. Um mexe o papel, o outro escolhe uma cor e dois números, e a última aba revela a sorte. Quatro pacotes (Amor, Nosso futuro, Desafios a dois e Ideias de encontro), ou escreva suas oito sortes e mande o link para seu par.",
+      howTo: [
+        "Escolha um pacote. Seu par escolhe uma das quatro cores.",
+        "O adivinho abre uma vez para cada letra da cor, para os lados e para cima, alternando. Seu par escolhe um dos números que aparecem.",
+        "Ele abre essa quantidade de vezes. Seu par escolhe um último número e essa aba se levanta com a sorte.",
+        "Pergunte de novo com o mesmo ou dobre um novo com oito sortes novas.",
+      ],
+      tips: [
+        "Revezem: um mexe o papel, o outro escolhe, depois troquem.",
+        "Desafios a dois e Ideias de encontro são para fazer de verdade: experimentem um hoje.",
+        "Faça o seu: escreva oito frases fofas e mande o link para seu par abrir o adivinho que você fez.",
+      ],
+      faq: [
+        ["Como funciona o adivinho de papel?", "Escolha uma cor e ele abre uma vez por letra, escolha um número e ele abre essa quantidade de vezes, depois escolha um último número e levante a aba para ler a sorte."],
+        ["Posso escrever minhas próprias sortes?", "Sim. Escolha Faça o seu, escreva oito sortes e jogue com elas ou mande o link para seu par."],
+        ["É grátis?", "Sim. É grátis no navegador do celular ou do computador, sem download."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring é um jogo de plataforma cooperativo grátis para dois, direto no navegador. Rosa e Blu, dois espíritos lanterna, estão presos por um fio de luz, e cada telhado só termina quando os dois chegam à porta da lanterna. Joguem num teclado (WASD e setas), num celular com botões para cada um ou sozinho trocando de personagem. Doze fases feitas à mão, sem download.",

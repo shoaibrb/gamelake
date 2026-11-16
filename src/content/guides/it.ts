@@ -412,6 +412,26 @@ const it: GuideSet = {
         ["Come funziona il conteggio?", "Il tuo numero magico conta tra tutte le opzioni rimaste e cancella quella su cui cade, finché ogni riga ne ha una sola."],
       ],
     },
+    fortune: {
+      intro:
+        "Gioca gratis all'indovino di carta: il classico della scuola, fatto per due. Uno muove la carta, l'altro sceglie un colore e due numeri, e l'ultima linguetta svela una previsione. Quattro mazzi (Amore, Il nostro futuro, Sfide per due e Idee per uscire), oppure scrivi le tue otto previsioni e manda il link al tuo partner.",
+      howTo: [
+        "Scegli un mazzo. Il tuo partner sceglie uno dei quattro colori.",
+        "L'indovino si apre una volta per ogni lettera del colore, in larghezza e in altezza a turno. Il tuo partner sceglie uno dei numeri che si vedono.",
+        "Si apre altrettante volte. Il tuo partner sceglie un ultimo numero e quella linguetta si alza con la previsione.",
+        "Chiedi ancora con lo stesso o piegane uno nuovo con otto previsioni nuove.",
+      ],
+      tips: [
+        "A turno: uno muove la carta, l'altro sceglie, poi vi scambiate.",
+        "Sfide per due e Idee per uscire sono da fare davvero: provatene una stasera.",
+        "Crea il tuo: scrivi otto frasi dolci e manda il link, così il tuo partner apre l'indovino che hai piegato.",
+      ],
+      faq: [
+        ["Come funziona l'indovino di carta?", "Scegli un colore e si apre una volta per lettera, scegli un numero e si apre altrettante volte, poi scegli un ultimo numero e alzi la sua linguetta per leggere la previsione."],
+        ["Posso scrivere le mie previsioni?", "Sì. Scegli Crea il tuo, scrivi otto previsioni e gioca con quelle o manda il link al tuo partner."],
+        ["È gratis?", "Sì. È gratis nel browser, su telefono o computer, senza download."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring è un platform cooperativo gratis per due, direttamente nel browser. Rosa e Blu, due piccoli spiriti lanterna, sono legati da un filo luminoso, e ogni tetto si supera solo quando arrivate entrambi alla porta della lanterna. Giocate su una tastiera (WASD e frecce), su un telefono con i pulsanti per ognuno o da soli passando dall'uno all'altro. Dodici livelli fatti a mano, senza download.",

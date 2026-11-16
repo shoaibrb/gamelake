@@ -316,7 +316,7 @@ export const GENRES: Genre[] = [
     name: { en: "More card classics", es: "Más clásicos de cartas", pt: "Mais clássicos de cartas", tr: "Diğer klasik kart oyunları", fr: "Autres classiques de cartes", de: "Weitere Kartenklassiker", it: "Altri classici di carte", pl: "Więcej klasyków karcianych" } },
   { id: "together", category: "couples", games: ["thisorthat", ...coupleIds],
     name: { en: "Questions for two", es: "Preguntas para dos", pt: "Perguntas para dois", tr: "İki kişilik sorular", fr: "Questions à deux", de: "Fragen für zwei", it: "Domande per due", pl: "Pytania dla dwojga" } },
-  { id: "duo", category: "couples", games: ["lovetester", "minddial", "mash"],
+  { id: "duo", category: "couples", games: ["lovetester", "minddial", "mash", "fortune"],
     name: { en: "Party games for two", es: "Juegos de fiesta para dos", pt: "Jogos de festa a dois", tr: "İki kişilik parti oyunları", fr: "Jeux d'ambiance à deux", de: "Partyspiele zu zweit", it: "Giochi di festa per due", pl: "Gry imprezowe dla dwojga" } },
   { id: "coop", category: "couples", games: ["heartstring"],
     name: { en: "Co-op adventures", es: "Aventuras cooperativas", pt: "Aventuras cooperativas", tr: "Ortak maceralar", fr: "Aventures en coop", de: "Koop-Abenteuer", it: "Avventure cooperative", pl: "Przygody w kooperacji" } },

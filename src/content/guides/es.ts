@@ -413,6 +413,26 @@ const es: GuideSet = {
         ["¿Cómo funciona la cuenta?", "Tu número mágico va contando por todas las opciones que quedan y tacha cada una en la que cae, hasta que cada línea tiene una sola."],
       ],
     },
+    fortune: {
+      intro:
+        "Juega gratis al comecocos de papel: el clásico del colegio, hecho para dos. Uno mueve el papel, el otro elige un color y dos números, y la última solapa revela la fortuna. Cuatro series (Amor, Nuestro futuro, Retos para dos e Ideas de citas), o escribe tus ocho fortunas y manda el enlace a tu pareja.",
+      howTo: [
+        "Elige una serie. Tu pareja elige uno de los cuatro colores.",
+        "El comecocos se abre una vez por cada letra del color, a lo ancho y a lo alto. Tu pareja elige uno de los números que se ven.",
+        "Se abre tantas veces como el número. Tu pareja elige un último número y esa solapa se levanta con la fortuna.",
+        "Vuelve a preguntar con el mismo o dobla uno nuevo con ocho fortunas nuevas.",
+      ],
+      tips: [
+        "Túrnense: uno mueve el papel, el otro elige, y luego cambian.",
+        "Retos para dos e Ideas de citas son para hacerlos de verdad: prueben uno esta noche.",
+        "Haz el tuyo: escribe ocho frases bonitas y manda el enlace para que tu pareja abra el comecocos que hiciste.",
+      ],
+      faq: [
+        ["¿Cómo funciona un comecocos de papel?", "Eliges un color y se abre una vez por letra, eliges un número y se abre tantas veces, y luego eliges un último número y levantas su solapa para leer la fortuna."],
+        ["¿Puedo escribir mis propias fortunas?", "Sí. Elige Haz el tuyo, escribe ocho fortunas y juega con ellas o manda el enlace a tu pareja."],
+        ["¿Es gratis?", "Sí. Es gratis en el navegador del móvil o del ordenador, sin descargas."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring es un juego de plataformas cooperativo gratis para dos, en el navegador. Rosa y Blu, dos espíritus farolillo, están atados por un hilo de luz, y cada tejado solo se supera cuando los dos llegan a la puerta del farolillo. Jueguen en un teclado (WASD y flechas), en un móvil con botones para cada uno o solos cambiando de personaje. Doce niveles hechos a mano, sin descargas.",

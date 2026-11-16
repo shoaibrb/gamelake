@@ -413,6 +413,26 @@ const tr: GuideSet = {
         ["Sayma nasıl işliyor?", "Sihirli sayın kalan tüm seçenekleri sayar ve denk geldiğini çizer; her satırda bir seçenek kalana kadar."],
       ],
     },
+    fortune: {
+      intro:
+        "Kağıttan falı ücretsiz oyna: okuldaki klasik katlama kağıt fal, iki kişi için. Biriniz kağıdı oynatır, öbürü bir renk ve iki sayı seçer; son kapak falı gösterir. Dört paket (Aşk, Geleceğimiz, İkimize cesaret ve Buluşma fikirleri) ya da kendi sekiz falını yazıp bağlantıyı partnerine gönder.",
+      howTo: [
+        "Bir paket seç. Partnerin dört renkten birini seçsin.",
+        "Fal, rengin her harfi için bir kez açılır; bir yana, bir yukarı. Partnerin görünen sayılardan birini seçer.",
+        "O kadar kez açılır. Partnerin son bir sayı seçer ve o kapak kalkıp falı gösterir.",
+        "Aynı falla yeniden sor ya da sekiz yeni falla yenisini katla.",
+      ],
+      tips: [
+        "Sırayla oynayın: biri kağıdı oynatsın, öbürü seçsin, sonra değişin.",
+        "İkimize cesaret ve Buluşma fikirleri gerçekten yapmak için: bu akşam birini deneyin.",
+        "Kendin yap: sekiz tatlı cümle yaz ve bağlantıyı gönder, partnerin senin katladığın falı açsın.",
+      ],
+      faq: [
+        ["Kağıttan fal nasıl oynanır?", "Bir renk seçersin, her harfte bir açılır; bir sayı seçersin, o kadar açılır; sonra son bir sayı seçip kapağını kaldırır ve falı okursun."],
+        ["Kendi fallarımı yazabilir miyim?", "Evet. Kendin yap'ı seç, sekiz fal yaz ve onlarla oyna ya da bağlantıyı partnerine gönder."],
+        ["Ücretsiz mi?", "Evet. Telefonda ya da bilgisayarda tarayıcıda ücretsiz, indirme yok."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring, tarayıcıda oynanan ücretsiz, iki kişilik ortak bir platform oyunu. İki küçük fener ruhu Rosa ile Blu parlayan tek bir iple birbirine bağlı ve her çatı ancak ikiniz de fenerli kapıya varınca biter. Tek klavyede (WASD ve oklar), herkesin kendi düğmeleriyle tek telefonda ya da karakterler arasında geçerek tek başına oynayın. El yapımı on iki bölüm, indirme yok.",

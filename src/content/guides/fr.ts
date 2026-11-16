@@ -413,6 +413,26 @@ const fr: GuideSet = {
         ["Comment marche le décompte ?", "Ton chiffre magique compte à travers tous les choix restants et barre celui où il tombe, jusqu'à ce que chaque ligne n'en ait plus qu'un."],
       ],
     },
+    fortune: {
+      intro:
+        "Joue gratuitement à la cocotte en papier : le classique de la cour de récré, fait pour deux. L'un manie le papier, l'autre choisit une couleur et deux chiffres, et le dernier rabat révèle une prédiction. Quatre packs (Amour, Notre avenir, Gages à deux et Idées de sorties), ou écris tes huit prédictions et envoie le lien à ton partenaire.",
+      howTo: [
+        "Choisis un pack. Ton partenaire choisit une des quatre couleurs.",
+        "La cocotte s'ouvre une fois par lettre de la couleur, en largeur puis en hauteur. Ton partenaire choisit un des chiffres visibles.",
+        "Elle s'ouvre autant de fois. Ton partenaire choisit un dernier chiffre et ce rabat se soulève sur la prédiction.",
+        "Rejoue avec la même cocotte ou plie-en une nouvelle avec huit prédictions neuves.",
+      ],
+      tips: [
+        "Chacun son tour : l'un manie le papier, l'autre choisit, puis on échange.",
+        "Gages à deux et Idées de sorties sont faits pour être vécus : essayez-en un ce soir.",
+        "Crée la tienne : écris huit phrases douces et envoie le lien pour que ton partenaire ouvre la cocotte que tu as pliée.",
+      ],
+      faq: [
+        ["Comment marche une cocotte en papier ?", "On choisit une couleur et elle s'ouvre une fois par lettre, un chiffre et elle s'ouvre autant de fois, puis un dernier chiffre dont on soulève le rabat pour lire la prédiction."],
+        ["Puis-je écrire mes propres prédictions ?", "Oui. Choisis Crée la tienne, écris huit prédictions et joue avec ou envoie le lien à ton partenaire."],
+        ["C'est gratuit ?", "Oui. C'est gratuit dans le navigateur, sur téléphone ou ordinateur, sans téléchargement."],
+      ],
+    },
     heartstring: {
       intro:
         "Heartstring est un jeu de plateforme coopératif gratuit à deux, dans le navigateur. Rosa et Blu, deux petits esprits-lanternes, sont reliés par un fil lumineux, et chaque toit ne s'ouvre que lorsque vous atteignez tous les deux la porte-lanterne. Jouez sur un clavier (ZQSD et les flèches), sur un téléphone avec des boutons pour chacun, ou seul en passant de l'un à l'autre. Douze niveaux faits main, sans téléchargement.",

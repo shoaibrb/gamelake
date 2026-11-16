@@ -98,7 +98,8 @@ export type GameArt =
   | "lovetester"
   | "minddial"
   | "mash"
-  | "heartstring";
+  | "heartstring"
+  | "fortune";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "couples";
 
@@ -161,6 +162,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "minddial",
   "mash",
   "heartstring",
+  "fortune",
   ...coupleIds,
 ]);
 
@@ -1662,6 +1664,24 @@ export const games: Game[] = [
       de: "Ein Koop-Jump-'n'-Run für zwei: Rosa und Blu hängen an einem leuchtenden Faden. Springt, zieht euch gegenseitig hoch und erreicht zusammen die Laternentür.",
       it: "Un platform cooperativo per due: Rosa e Blu sono legati da un filo luminoso. Saltate, tiratevi su a vicenda e raggiungete insieme la porta della lanterna.",
       pl: "Platformówka dla dwojga: Rosę i Blu łączy jedna świecąca nitka. Skaczcie, wciągajcie się nawzajem i dojdźcie razem do drzwi z lampionem.",
+    },
+  },
+  {
+    id: "fortune",
+    art: "fortune",
+    category: "couples",
+    original: true,
+    name: { en: "Paper Fortune Teller", es: "Comecocos de papel", pt: "Adivinho de papel", tr: "Kağıttan Fal", fr: "Cocotte en papier", de: "Himmel und Hölle aus Papier", it: "Indovino di carta", pl: "Piekło-niebo z papieru" },
+    slug: { en: "paper-fortune-teller", es: "comecocos-de-papel", pt: "adivinho-de-papel", tr: "kagittan-fal", fr: "cocotte-en-papier", de: "himmel-und-hoelle-papier", it: "indovino-di-carta", pl: "pieklo-niebo-z-papieru" },
+    blurb: {
+      en: "The folded paper fortune teller from school, made for two: pick a colour, pick a number, lift the flap. Love, future, dares and date ideas.",
+      es: "El comecocos de papel del colegio, hecho para dos: elige un color, un número y levanta la solapa. Amor, futuro, retos e ideas de citas.",
+      pt: "O adivinho de papel da escola, feito para dois: escolha uma cor, um número e levante a aba. Amor, futuro, desafios e ideias de encontro.",
+      tr: "Okuldaki kağıttan fal, iki kişi için: bir renk seç, bir sayı seç, kapağı kaldır. Aşk, gelecek, cesaret ve buluşma fikirleri.",
+      fr: "La cocotte en papier de l'école, faite pour deux : choisis une couleur, un chiffre, soulève le rabat. Amour, avenir, gages et sorties.",
+      de: "Das gefaltete Himmel und Hölle aus der Schule, für zwei: Farbe wählen, Zahl wählen, Lasche anheben. Liebe, Zukunft, Mutproben und Dates.",
+      it: "L'indovino di carta della scuola, fatto per due: scegli un colore, un numero e alza la linguetta. Amore, futuro, sfide e idee per uscire.",
+      pl: "Papierowe piekło-niebo ze szkoły, dla dwojga: wybierz kolor, liczbę i podnieś klapkę. Miłość, przyszłość, wyzwania i pomysły na randkę.",
     },
   },
   ...coupleGames,
