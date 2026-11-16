@@ -76,7 +76,8 @@ export type MocapBody = {
   play: (clip: Clip, o?: { speed?: number; once?: boolean; from?: number; until?: number; fade?: number; restart?: boolean }) => void;
   /** A one-shot clip has played to its end (or its `until`). */
   finished: () => boolean;
-  update: (dt: number) => void;
+  /** Step the clip. `plant`: keep the lowest foot on the floor (standing, running); off in the air, slides and climbs. */
+  update: (dt: number, plant?: boolean) => void;
   setHoodie: (hex: string) => void;
   setShoes: (hex: string) => void;
   current: () => Clip | null;
@@ -118,6 +119,14 @@ export function makeMocapBody(hoodie: string, shoes: string, wrap: (m: THREE.Mes
   obj.rotation.y = Math.PI;
   holder.add(obj);
   const mixer = new THREE.AnimationMixer(obj);
+  // feet: the toe and ankle bones, and how high each sits above the sole when the foot is flat (file metres)
+  const feet: [THREE.Object3D, number][] = [];
+  obj.traverse((o) => {
+    if (/(Left|Right)ToeBase$/.test(o.name)) feet.push([o, 0.0078]);
+    else if (/(Left|Right)Foot$/.test(o.name)) feet.push([o, 0.0887]);
+  });
+  const S = GAME_H / FILE_H, tmp = new THREE.Vector3();
+  let lift = 0;
   const acts = new Map<Clip, THREE.AnimationAction>();
   const act = (c: Clip) => {
     let a = acts.get(c);
@@ -158,13 +167,28 @@ export function makeMocapBody(hoodie: string, shoes: string, wrap: (m: THREE.Mes
       if (!curA || !once) return false;
       return curA.time >= curA.getClip().duration * until - 1e-3;
     },
-    update(dt) {
+    update(dt, plant = false) {
       mixer.update(dt);
       // a window of a clip: hold its last wanted frame
       if (curA && once && until < 1) {
         const end = curA.getClip().duration * until;
         if (curA.time > end) curA.time = end;
       }
+      // feet planted: the lowest sole sits exactly on the floor (no hovering, no sinking)
+      let want = 0;
+      if (plant && feet.length) {
+        obj.position.y = 0;
+        obj.updateMatrixWorld(true);
+        let sole = Infinity;
+        for (const [b, h] of feet) {
+          b.getWorldPosition(tmp);
+          holder.worldToLocal(tmp);
+          sole = Math.min(sole, tmp.y - h * S);
+        }
+        if (Number.isFinite(sole)) want = -sole;
+      }
+      lift += (want - lift) * Math.min(1, plant ? 1 : dt * 10);
+      obj.position.y = lift;
     },
     setHoodie(hex) { uCol.value.set(hex); },
     setShoes(hex) { uShoe.value.set(hex); },

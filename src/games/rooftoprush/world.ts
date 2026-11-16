@@ -2963,7 +2963,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         if (mc) {
           body.rotation.set(0, 0, 0); body.position.y = 0;
           mc.play("idle");
-          mc.update(dt);
+          mc.update(Math.max(dt, 1 / 120), true);
           return;
         }
         const kS = 160, cS = 2 * Math.sqrt(kS) * 0.9, h = Math.min(dt, 1 / 30);
@@ -3304,7 +3304,8 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
         // a one-shot clip that ran out while the state goes on: don't freeze on its last frame
         if (once && !restart && mc.current() === c && mc.finished() && c !== "getup" && c !== "slide") { c = "run"; once = false; sp = 1; }
         mc.play(c, { speed: sp, once, from, until, restart, fade: c === "run" ? 0.12 : c === "start" ? 0.05 : 0.18 });
-        mc.update(dt);
+        const planted = !atLine && (c === "run" || c === "idle" || c === "start" || c === "stumble" || c === "hit" || c === "push" || c === "getup") && r.y <= 0.05 && !falling;
+        mc.update(dt, planted || (atLine && c === "start"));
         // lean into lane changes
         body.rotation.set(0, -ls * 0.18 * la, -ls * 0.3 * la);
         body.position.y = 0;
