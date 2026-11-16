@@ -155,7 +155,7 @@ const article: TranslatedArticle = {
             ],
             [
               "27",
-              "In Italia a Capodanno si mangiano le lenticchie per i soldi. Con quale insaccato di maiale?"
+              "In Danimarca, da dove si salta a mezzanotte?"
             ],
             [
               "28",
@@ -343,7 +343,7 @@ const article: TranslatedArticle = {
             ],
             [
               "27",
-              "Il cotechino (o lo zampone)"
+              "Da una sedia"
             ],
             [
               "28",

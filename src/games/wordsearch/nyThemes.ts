@@ -46,12 +46,12 @@ export const nyThemes: Record<Locale, Theme[]> = {
     { id: "nye", name: "Capodanno", words: ["MEZZANOTTE", "CONTO", "BRINDISI", "FESTA", "CORIANDOLI", "PALLONCINI", "OROLOGIO", "BALLO", "BACIO", "AUGURI", "GENNAIO", "VEGLIONE", "ROSSO", "MUSICA"] },
     { id: "fireworks", name: "Fuochi d'artificio", words: ["RAZZO", "SCINTILLE", "BOTTO", "STELLA", "ORO", "MICCIA", "LAMPO", "PIOGGIA", "FUMO", "PETARDO", "FISCHIO", "FONTANA", "CIELO", "BAGLIORE"] },
     { id: "wishes", name: "Anno nuovo", words: ["OBIETTIVI", "SOGNI", "FORTUNA", "PROGETTI", "FUTURO", "INIZIO", "SPERANZA", "PROMESSA", "AGENDA", "DIARIO", "ABITUDINI", "VIAGGIO", "SALUTE", "PACE"] },
-    { id: "food", name: "Cenone di Capodanno", words: ["LENTICCHIE", "COTECHINO", "ZAMPONE", "PANETTONE", "PANDORO", "SPUMANTE", "UVA", "MELOGRANO", "TORRONE", "SALMONE", "CAPPONE", "TORTELLINI", "TARTINE", "FRUTTA"] },
+    { id: "food", name: "Cenone di Capodanno", words: ["LENTICCHIE", "DATTERI", "FICHI", "PANETTONE", "PANDORO", "SPUMANTE", "UVA", "MELOGRANO", "TORRONE", "SALMONE", "CAPPONE", "TORTELLINI", "TARTINE", "FRUTTA"] },
   ],
   pl: [
     { id: "nye", name: "Sylwester", words: ["PÓŁNOC", "ODLICZANIE", "IMPREZA", "KONFETTI", "BALONY", "ZEGAR", "TOAST", "TANIEC", "ŻYCZENIA", "STYCZEŃ", "BAL", "KOTYLION", "MUZYKA", "ZABAWA"] },
     { id: "fireworks", name: "Fajerwerki", words: ["RAKIETA", "ISKRY", "WYBUCH", "ZIMNEOGNIE", "GWIAZDA", "ZŁOTO", "LONT", "BŁYSK", "DESZCZ", "DYM", "PETARDA", "GWIZD", "FONTANNA", "NIEBO"] },
     { id: "wishes", name: "Nowy Rok", words: ["CELE", "MARZENIA", "SZCZĘŚCIE", "PLANY", "PRZYSZŁOŚĆ", "ZMIANA", "POCZĄTEK", "NADZIEJA", "OBIETNICA", "KALENDARZ", "PAMIĘTNIK", "PODRÓŻ", "ZDROWIE", "SPOKÓJ"] },
-    { id: "food", name: "Sylwestrowy stół", words: ["ŚLEDŹ", "SAŁATKA", "BIGOS", "KORECZKI", "SERNIK", "PĄCZKI", "KIEŁBASKI", "BARSZCZ", "PIEROGI", "TORT", "ŻUREK", "GALARETKA", "SER", "OWOCE"] },
+    { id: "food", name: "Sylwestrowy stół", words: ["ŚLEDŹ", "SAŁATKA", "BIGOS", "KORECZKI", "SERNIK", "PĄCZKI", "KANAPKI", "BARSZCZ", "PIEROGI", "TORT", "ŻUREK", "GALARETKA", "SER", "OWOCE"] },
   ],
 };

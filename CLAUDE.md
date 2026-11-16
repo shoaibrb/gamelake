@@ -9,6 +9,11 @@ Site operator (legal pages): Escenders (escenders.com). Contact: hello@gamelake.
 guides, words, pictures), and does not target that audience (no Hebrew locale, no marketing there).** On maps and outlines that
 land is drawn as part of Palestine (merged into one shape): `scripts/flags/build.mjs` (`SKIP`, `mergeInto`) and
 `scripts/mapquiz/build.mjs`.
+**Content rule (Shoaib, 16 Nov 2026): no pigs or pork anywhere either**: no pig characters, avatars or art (Sparky the dragon was
+redrawn so it can't read as a pig), no pig/pork words in word lists, quizzes, crosswords, drawing words, lines or articles (pig, pork,
+bacon, ham, sausage like salami/pepperoni/chorizo/cotechino, and the same words in all 8 languages), no 🐷🐖🐽🐗🥓. Word Ladder words
+are blanked to "###" in place (indexes and dailies stay put; `/home/claude/tools/nopig_ladder.py` fixed the puzzles that used them),
+Word Guess answers are swapped in place. Turkish "ham" (raw), sucuk and pastırma (beef) are fine; beef hot dogs were left as they are.
 
 ## Geography games (Nov 2026)
 Flag Quiz (`src/games/flags/`): levels of 10 (8 to clear), kinds Flags / Capitals / Europe capitals (`kind`, data

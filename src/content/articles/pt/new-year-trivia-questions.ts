@@ -155,7 +155,7 @@ const article: TranslatedArticle = {
             ],
             [
               "27",
-              "Os italianos comem lentilha no Ano-Novo para ter dinheiro. Que embutido de porco vai junto?"
+              "Na Dinamarca, de onde as pessoas pulam à meia-noite?"
             ],
             [
               "28",
@@ -343,7 +343,7 @@ const article: TranslatedArticle = {
             ],
             [
               "27",
-              "Cotechino (ou zampone)"
+              "De uma cadeira"
             ],
             [
               "28",

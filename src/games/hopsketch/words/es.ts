@@ -5,7 +5,7 @@ export const es: WordList = {
     "manzana", "plátano", "pelota", "cama", "abeja", "campana", "pájaro", "barco", "libro", "pan", "puente", "autobús", "tarta", "coche", "zanahoria",
     "gato", "silla", "queso", "nube", "galleta", "vaca", "corona", "taza", "perro", "puerta", "pato", "huevo", "ojo", "pez", "flor",
     "tenedor", "fantasma", "sombrero", "corazón", "caballo", "casa", "helado", "llave", "cometa", "escalera", "lámpara", "hoja", "limón", "luna",
-    "ratón", "seta", "nariz", "búho", "pera", "lápiz", "cerdo", "pizza", "lluvia", "arcoíris", "anillo", "cohete", "calcetín", "serpiente",
+    "ratón", "seta", "nariz", "búho", "pera", "lápiz", "pizza", "lluvia", "arcoíris", "anillo", "cohete", "calcetín", "serpiente",
     "muñeco de nieve", "cuchara", "estrella", "sol", "mesa", "tienda de campaña", "diente", "tren", "árbol", "tortuga", "paraguas", "ventana",
     "mano", "pie", "zapato", "reloj", "vela", "globo", "cesta", "caja", "botón", "cereza", "tambor", "pluma", "bandera", "gafas", "uvas",
     "guitarra", "martillo", "iglú", "isla", "piruleta", "montaña", "naranja", "calabaza", "robot", "bocadillo", "bufanda", "oveja", "concha",

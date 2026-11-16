@@ -86,7 +86,7 @@ KAKTUS|Kolczasta roślina z pustyni
 KALENDARZ|Pokazuje dni i miesiące
 KAMIEŃ|Twardy, leży na ziemi
 KANAPA|Siadasz na niej przed telewizorem
-KANAPKA|Chleb z serem lub szynką
+KANAPKA|Chleb z serem lub pomidorem
 KAPCIE|Domowe buty
 KAPUSTA|Zielona głowa w warzywniaku
 KARTKA|Skrawek papieru do pisania
@@ -251,7 +251,7 @@ SZAFA|Trzymasz w niej ubrania
 SZALIK|Owijasz nim szyję zimą
 SZKOŁA|Tu chodzą uczniowie
 SZPITAL|Tu leczą chorych
-SZYNKA|Wędlina na kanapkę
+KANGUR|Skacze i nosi młode w torbie
 ŚLIMAK|Wolno pełza i ma muszlę
 ŚLIWKA|Fioletowy owoc z pestką
 ŚNIADANIE|Poranny posiłek

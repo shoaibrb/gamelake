@@ -24,7 +24,7 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "**Animals:** cat, dog, fish, bird, cow, pig, horse, snake, owl, duck, bee, snail, crab, whale, turtle",
+            "**Animals:** cat, dog, fish, bird, cow, horse, snake, owl, duck, bee, snail, crab, whale, turtle",
             "**Food:** apple, banana, pizza, cake, cookie, cheese, egg, carrot, lemon, cherry, ice cream, sandwich, grapes, strawberry",
             "**Things at home:** bed, chair, table, lamp, door, window, cup, spoon, fork, clock, key, book, candle, box",
             "**Outside:** sun, moon, star, cloud, rain, rainbow, tree, flower, leaf, mountain, island, bridge",

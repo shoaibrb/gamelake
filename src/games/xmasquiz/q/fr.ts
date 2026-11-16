@@ -168,7 +168,7 @@ export const items: QuizItem[] = [
   ["Comment s'appelle le Nouvel An persan, fêté le premier jour du printemps ?", "Norouz", "Diwali", "Songkran", "Têt", "On le fête depuis plus de 3 000 ans."],
   ["Le Nouvel An lunaire de 2027 ouvre l'année de quel animal ?", "La chèvre", "Le cheval", "Le dragon", "Le lapin", "2026 est l'année du cheval, et 2027 commence le 6 février."],
   ["Quelles longues nouilles les familles japonaises mangent-elles le 31 décembre pour une longue vie ?", "Les toshikoshi soba", "Les ramen", "Les udon", "Les yakisoba", "Le nom veut dire « soba pour passer l'année »."],
-  ["Les Italiens mangent des lentilles au Nouvel An pour l'argent. Quelle saucisse de porc les accompagne ?", "Le cotechino", "Le salami", "Le chorizo", "Le pepperoni", "Chaque lentille ressemble à une petite pièce."],
+  ["Au Danemark, d'où saute-t-on à minuit ?", "D'une chaise", "D'une table", "Du lit", "D'un bateau", "Sauter dans la nouvelle année porte bonheur."],
   ["De quelle couleur sont les sous-vêtements portés par les Italiens et les Espagnols pour la chance ?", "Rouge", "Jaune", "Blanc", "Doré", "Au Mexique et en Colombie, le jaune est pour l'argent."],
   ["Comment s'appelle le gâteau grec du Nouvel An avec une pièce cachée dedans ?", "La vassilopita", "Le baklava", "La galette", "Le panettone", "Celui qui trouve la pièce dans sa part a de la chance toute l'année, un peu comme la fève."],
   ["Quels beignets mangent les Néerlandais le soir du réveillon ?", "Les oliebollen", "Les stroopwafels", "Les poffertjes", "Les bitterballen", "On les vend dans des stands tout décembre, saupoudrés de sucre glace."],

@@ -17,11 +17,11 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "**Deutschland: Dinner for One und Wachsgießen.** Der kurze englische Schwarz-Weiß-Sketch Dinner for One läuft jedes Jahr am 31. Dezember. Familien gießen geschmolzenes Wachs (bis 2018 Blei) in kaltes Wasser und deuten das Jahr aus der Form, und ein Berliner in der Tüte ist mit Senf gefüllt. Glücksbringer sind Schornsteinfeger, Glücksklee und Glücksschweinchen.",
+            "**Deutschland: Dinner for One und Wachsgießen.** Der kurze englische Schwarz-Weiß-Sketch Dinner for One läuft jedes Jahr am 31. Dezember. Familien gießen geschmolzenes Wachs (bis 2018 Blei) in kaltes Wasser und deuten das Jahr aus der Form, und ein Berliner in der Tüte ist mit Senf gefüllt. Glücksbringer sind Schornsteinfeger und Glücksklee.",
             "**Spanien: 12 Trauben.** Um Mitternacht isst man zu jedem der 12 Glockenschläge eine Traube, am bekanntesten zur Uhr an der Puerta del Sol in Madrid. Wer alle 12 rechtzeitig schafft, hat ein glückliches Jahr. Rote Unterwäsche hilft auch.",
             "**Schottland: Hogmanay und der First-foot.** Die erste Person, die nach Mitternacht über die Schwelle tritt, der First-foot, bringt das Glück des Jahres, traditionell mit Kohle, Shortbread oder Salz. Alle fassen sich an den Händen und singen Auld Lang Syne, und Edinburgh feiert eine riesige Straßenparty.",
             "**Dänemark: zerbrochene Teller.** Dänen sammeln das ganze Jahr angeschlagene Teller und werfen sie an Silvester gegen die Haustür ihrer Freunde: Je größer der Haufen, desto mehr Freunde. Um Mitternacht springen alle von einem Stuhl ins neue Jahr.",
-            "**Italien: Linsen und Rot.** Linsen mit Cotechino um Mitternacht bringen Geld (jede Linse ist eine Münze), rote Unterwäsche bringt Glück. In Neapel warf man früher alte Sachen aus dem Fenster.",
+            "**Italien: Linsen und Rot.** Linsen um Mitternacht bringen Geld (jede Linse ist eine Münze), rote Unterwäsche bringt Glück. In Neapel warf man früher alte Sachen aus dem Fenster.",
             "**Griechenland: Vasilopita.** Nach Mitternacht wird ein Kuchen mit versteckter Münze angeschnitten; wer sie findet, hat das ganze Jahr Glück. Manche Familien zerschlagen einen Granatapfel vor der Tür: Je mehr Kerne fliegen, desto besser.",
             "**Niederlande: Oliebollen.** Mit Puderzucker bestäubte frittierte Teigbällchen, im Dezember an Ständen verkauft, sind der Geschmack von Oudejaarsavond. Am 1. Januar springen Tausende in die kalte Nordsee.",
             "**Frankreich: la Saint-Sylvestre.** Ein langes Abendessen, das Réveillon, oft mit Austern und Champagner, und ein Kuss unter dem Mistelzweig um Mitternacht.",

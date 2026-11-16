@@ -170,7 +170,7 @@ export const items: QuizItem[] = [
   ["What is the Persian New Year, celebrated on the first day of spring, called?", "Nowruz", "Diwali", "Songkran", "Tet", "It has been celebrated for over 3,000 years."],
   ["Lunar New Year 2027 starts the year of which animal?", "The goat", "The horse", "The dragon", "The rabbit", "2026 is the year of the horse, and 2027 starts on 6 February."],
   ["Which long noodles do Japanese families eat on New Year's Eve for a long life?", "Toshikoshi soba", "Ramen", "Udon", "Yakisoba", "The name means 'year-crossing soba'."],
-  ["Italians eat lentils at New Year for money. Which pork sausage goes with them?", "Cotechino", "Salami", "Chorizo", "Pepperoni", "Each little lentil looks like a coin."],
+  ["In Denmark, what do people jump off at the stroke of midnight?", "A chair", "A table", "A bed", "A boat", "Leaping into the new year is said to bring good luck."],
   ["What colour underwear do Italians and Spaniards wear for luck?", "Red", "Yellow", "White", "Gold", "In Mexico and Colombia, yellow underwear is for money."],
   ["What is the Greek New Year cake with a coin hidden inside called?", "Vasilopita", "Baklava", "Galette", "Panettone", "Whoever finds the coin in their slice has luck all year."],
   ["Which fried dough balls do the Dutch eat on New Year's Eve?", "Oliebollen", "Stroopwafels", "Poffertjes", "Bitterballen", "They are sold from stalls all through December, dusted with icing sugar."],

@@ -105,7 +105,7 @@ const article: Article = {
             mistakes: 0,
           },
           alt: "Two groups solved: ___FISH in orange and Fruit in lime. Eight words remain: SNAIL, BEARD, COCONUT, ANTHEM, EGG, SCATTER, TURTLE, PIGMENT, with COCONUT outlined in orange.",
-          caption: "COCONUT was the red herring: it belongs with EGG, SNAIL and TURTLE. That leaves BEARD, ANTHEM, SCATTER, PIGMENT: BEAR, ANT, CAT, PIG.",
+          caption: "COCONUT was the red herring: it belongs with EGG, SNAIL and TURTLE. That leaves BEARD, ANTHEM, SCATTER, DOGMA: BEAR, ANT, CAT, DOG.",
         },
         {
           type: "p",

@@ -45,7 +45,7 @@ export const xmasThemes: Record<Locale, Theme[]> = {
   it: [
     { id: "xmas", name: "Natale", words: ["PRESEPE", "RENNA", "SLITTA", "STELLA", "ALBERO", "REGALO", "ANGELO", "CAMPANA", "CANDELA", "CALZA", "ELFO", "BEFANA", "PALLINA", "ZAMPOGNA"] },
     { id: "winter", name: "Inverno", words: ["NEVE", "GHIACCIO", "FREDDO", "SCIARPA", "GUANTI", "BERRETTO", "PATTINI", "CAMINO", "FIOCCO", "PUPAZZO", "BRINA", "IGLOO", "PINGUINO", "SLITTINO"] },
-    { id: "treats", name: "Cenone di Natale", words: ["PANETTONE", "PANDORO", "TORRONE", "CAPPONE", "LENTICCHIE", "ZAMPONE", "COTECHINO", "STRUFFOLI", "PANFORTE", "MANDARINO", "CASTAGNE", "TORTELLINI", "BACCALA", "NOCI"] },
+    { id: "treats", name: "Cenone di Natale", words: ["PANETTONE", "PANDORO", "TORRONE", "CAPPONE", "LENTICCHIE", "FICHI", "DATTERI", "STRUFFOLI", "PANFORTE", "MANDARINO", "CASTAGNE", "TORTELLINI", "BACCALA", "NOCI"] },
     { id: "workshop", name: "Laboratorio dei giocattoli", words: ["GIOCATTOLI", "ELFI", "LETTERINA", "FIOCCO", "PACCO", "SACCO", "TETTO", "BAMBOLA", "PELUCHE", "PALLA", "TRENINO", "TROTTOLA", "AQUILONE", "PUZZLE"] },
   ],
   pl: [

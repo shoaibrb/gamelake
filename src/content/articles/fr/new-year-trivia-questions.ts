@@ -155,7 +155,7 @@ const article: TranslatedArticle = {
             ],
             [
               "27",
-              "Les Italiens mangent des lentilles au Nouvel An pour l'argent. Quelle saucisse de porc les accompagne ?"
+              "Au Danemark, d'où saute-t-on à minuit ?"
             ],
             [
               "28",
@@ -343,7 +343,7 @@ const article: TranslatedArticle = {
             ],
             [
               "27",
-              "Le cotechino (ou le zampone)"
+              "D'une chaise"
             ],
             [
               "28",

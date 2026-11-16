@@ -168,7 +168,7 @@ export const items: QuizItem[] = [
   ["Jak nazywa się perski Nowy Rok, obchodzony pierwszego dnia wiosny?", "Nowruz", "Diwali", "Songkran", "Tet", "Obchodzi się go od ponad 3000 lat."],
   ["Rok jakiego zwierzęcia zaczyna Księżycowy Nowy Rok 2027?", "Kozy", "Konia", "Smoka", "Królika", "2026 to rok konia, a 2027 zaczyna się 6 lutego."],
   ["Jaki długi makaron jedzą japońskie rodziny w ostatni wieczór roku na długie życie?", "Toshikoshi soba", "Ramen", "Udon", "Yakisoba", "Nazwa znaczy „soba na przejście przez rok”."],
-  ["Włosi jedzą w Nowy Rok soczewicę na pieniądze. Z jaką wieprzową kiełbasą?", "Z cotechino", "Z salami", "Z chorizo", "Z pepperoni", "Każde ziarenko soczewicy wygląda jak mała moneta."],
+  ["Z czego Duńczycy skaczą o północy?", "Z krzesła", "Ze stołu", "Z łóżka", "Z łódki", "Skok w nowy rok ma przynieść szczęście."],
   ["Jakiego koloru bieliznę noszą na szczęście Włosi i Hiszpanie?", "Czerwoną", "Żółtą", "Białą", "Złotą", "W Meksyku i Kolumbii żółta bielizna jest na pieniądze."],
   ["Jak nazywa się grecki noworoczny placek z ukrytą monetą?", "Wasilopita", "Baklawa", "Galette", "Panettone", "Kto znajdzie monetę w swoim kawałku, ma szczęście przez cały rok."],
   ["Jakie smażone kulki z ciasta jedzą Holendrzy w Sylwestra?", "Oliebollen", "Stroopwafels", "Poffertjes", "Bitterballen", "Sprzedaje się je w budkach przez cały grudzień, posypane cukrem pudrem."],

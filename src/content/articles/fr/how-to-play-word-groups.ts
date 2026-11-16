@@ -106,7 +106,7 @@ const article: TranslatedArticle = {
             mistakes: 0,
           },
           alt: "Deux groupes résolus : POISSON-___ en orange et Fruits en vert. Il reste huit mots : ESCARGOT, RATURE, COCO, LOUPE, ŒUF, PORCELAINE, TORTUE, CHÂTAIGNE, avec COCO et CHÂTAIGNE marqués en orange.",
-          caption: "COCO et CHÂTAIGNE étaient les pièges. COCO va avec ŒUF, ESCARGOT et TORTUE ; CHÂTAIGNE avec RATURE, LOUPE et PORCELAINE : CHAT, RAT, LOUP, PORC.",
+          caption: "COCO et CHÂTAIGNE étaient les pièges. COCO va avec ŒUF, ESCARGOT et TORTUE ; CHÂTAIGNE avec RATURE, LOUPE et COQUILLE : CHAT, RAT, LOUP, COQ.",
         },
         {
           type: "p",

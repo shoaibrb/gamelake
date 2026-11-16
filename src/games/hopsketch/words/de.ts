@@ -5,7 +5,7 @@ export const de: WordList = {
     "Apfel", "Banane", "Ball", "Bett", "Biene", "Glocke", "Vogel", "Boot", "Buch", "Brot", "Brücke", "Bus", "Kuchen", "Auto", "Karotte",
     "Katze", "Stuhl", "Käse", "Wolke", "Keks", "Kuh", "Krone", "Tasse", "Hund", "Tür", "Ente", "Ei", "Auge", "Fisch", "Blume",
     "Gabel", "Gespenst", "Hut", "Herz", "Pferd", "Haus", "Eis", "Schlüssel", "Drachen", "Leiter", "Lampe", "Blatt", "Zitrone", "Mond",
-    "Maus", "Pilz", "Nase", "Eule", "Birne", "Bleistift", "Schwein", "Pizza", "Regen", "Regenbogen", "Ring", "Rakete", "Socke", "Schlange",
+    "Maus", "Pilz", "Nase", "Eule", "Birne", "Bleistift", "Pizza", "Regen", "Regenbogen", "Ring", "Rakete", "Socke", "Schlange",
     "Schneemann", "Löffel", "Stern", "Sonne", "Tisch", "Zelt", "Zahn", "Zug", "Baum", "Schildkröte", "Regenschirm", "Fenster",
     "Hand", "Fuß", "Schuh", "Uhr", "Kerze", "Luftballon", "Korb", "Kiste", "Knopf", "Kirsche", "Mais", "Trommel", "Feder", "Flagge", "Brille",
     "Trauben", "Gitarre", "Hammer", "Iglu", "Insel", "Lutscher", "Berg", "Orange", "Kürbis", "Roboter", "Sandwich", "Schal", "Schaf",

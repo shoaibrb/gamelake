@@ -168,7 +168,7 @@ export const items: QuizItem[] = [
   ["Baharın ilk günü kutlanan İran yeni yılının adı nedir?", "Nevruz", "Divali", "Songkran", "Tet", "3.000 yılı aşkın süredir kutlanıyor."],
   ["2027 Ay Yeni Yılı hangi hayvanın yılını başlatır?", "Keçi", "At", "Ejderha", "Tavşan", "2026 at yılıdır; 2027 ise 6 Şubat'ta başlar."],
   ["Japon aileler uzun ömür için yılbaşı gecesi hangi uzun erişteyi yer?", "Toshikoshi soba", "Ramen", "Udon", "Yakisoba", "Adı «yılı geçiren soba» anlamına gelir."],
-  ["İtalyanlar para için yılbaşında mercimek yer. Yanında hangi domuz sucuğu olur?", "Cotechino", "Salam", "Chorizo", "Pepperoni", "Her mercimek tanesi küçük bir madeni paraya benzer."],
+  ["Danimarka'da gece yarısı insanlar nereden atlar?", "Sandalyeden", "Masadan", "Yataktan", "Tekneden", "Yeni yıla atlamanın şans getirdiğine inanılır."],
   ["İtalyanlar ve İspanyollar şans için hangi renk iç çamaşırı giyer?", "Kırmızı", "Sarı", "Beyaz", "Altın", "Meksika ve Kolombiya'da sarı iç çamaşırı para içindir."],
   ["İçine madeni para saklanan Yunan yılbaşı pastasının adı nedir?", "Vasilopita", "Baklava", "Galette", "Panettone", "Parayı kendi diliminde bulan bütün yıl şanslı olur."],
   ["Hollandalılar yılbaşı gecesi hangi kızarmış hamur toplarını yer?", "Oliebollen", "Stroopwafel", "Poffertjes", "Bitterballen", "Aralık boyunca tezgâhlarda pudra şekeriyle satılır."],

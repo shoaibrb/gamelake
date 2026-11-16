@@ -155,7 +155,7 @@ const article: TranslatedArticle = {
             ],
             [
               "27",
-              "Włosi jedzą w Nowy Rok soczewicę na pieniądze. Z jaką wieprzową kiełbasą?"
+              "Z czego Duńczycy skaczą o północy?"
             ],
             [
               "28",
@@ -343,7 +343,7 @@ const article: TranslatedArticle = {
             ],
             [
               "27",
-              "Z cotechino (lub zampone)"
+              "Z krzesła"
             ],
             [
               "28",

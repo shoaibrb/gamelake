@@ -155,7 +155,7 @@ const article: TranslatedArticle = {
             ],
             [
               "27",
-              "İtalyanlar para için yılbaşında mercimek yer. Yanında hangi domuz sucuğu olur?"
+              "Danimarka'da gece yarısı insanlar nereden atlar?"
             ],
             [
               "28",
@@ -343,7 +343,7 @@ const article: TranslatedArticle = {
             ],
             [
               "27",
-              "Cotechino (ya da zampone)"
+              "Sandalyeden"
             ],
             [
               "28",

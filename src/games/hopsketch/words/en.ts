@@ -5,7 +5,7 @@ export const en: WordList = {
     "apple", "banana", "ball", "bed", "bee", "bell", "bird", "boat", "book", "bread", "bridge", "bus", "cake", "car", "carrot",
     "cat", "chair", "cheese", "cloud", "cookie", "cow", "crown", "cup", "dog", "door", "duck", "egg", "eye", "fish", "flower",
     "fork", "ghost", "hat", "heart", "horse", "house", "ice cream", "key", "kite", "ladder", "lamp", "leaf", "lemon", "moon",
-    "mouse", "mushroom", "nose", "owl", "pear", "pen", "pencil", "pig", "pizza", "rain", "rainbow", "ring", "rocket", "sock",
+    "mouse", "mushroom", "nose", "owl", "pear", "pen", "pencil", "pizza", "rain", "rainbow", "ring", "rocket", "sock",
     "snake", "snowman", "spoon", "star", "sun", "table", "tent", "tooth", "train", "tree", "turtle", "umbrella", "window",
     "worm", "hand", "foot", "shoe", "clock", "candle", "balloon", "basket", "box", "button", "cherry", "corn", "drum", "feather",
     "flag", "glasses", "grapes", "guitar", "hammer", "igloo", "island", "jar", "lollipop", "mountain", "orange", "paper plane",

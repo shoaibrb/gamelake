@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   "description": "Tradizioni di Capodanno in 18 paesi: lenticchie e intimo rosso in Italia, 12 acini d'uva in Spagna, bianco in Brasile, 108 rintocchi in Giappone e altre.",
   "published": "2026-11-16",
   "updated": "2026-11-16",
-  "answer": "Le **tradizioni di Capodanno** servono quasi sempre ad attirare fortuna: in **Italia** si mangiano **lenticchie e cotechino** e si indossa qualcosa di **rosso**, in **Spagna** **12 acini d'uva** ai rintocchi, in **Danimarca** si rompono piatti vecchi davanti alla porta degli amici, in **Brasile** ci si veste di **bianco** e si saltano **sette onde** e in **Giappone** le campane suonano **108 volte**. Ecco le tradizioni di **18 paesi** e come trasformarne alcune in giochi per la festa.",
+  "answer": "Le **tradizioni di Capodanno** servono quasi sempre ad attirare fortuna: in **Italia** si mangiano **lenticchie** e si indossa qualcosa di **rosso**, in **Spagna** **12 acini d'uva** ai rintocchi, in **Danimarca** si rompono piatti vecchi davanti alla porta degli amici, in **Brasile** ci si veste di **bianco** e si saltano **sette onde** e in **Giappone** le campane suonano **108 volte**. Ecco le tradizioni di **18 paesi** e come trasformarne alcune in giochi per la festa.",
   "sections": [
     {
       "heading": "Europa",
@@ -17,7 +17,7 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "**Italia: lenticchie, cotechino e rosso.** Le lenticchie con il cotechino (o lo zampone) a mezzanotte portano soldi, perché ogni lenticchia è una moneta, e la biancheria rossa porta fortuna. A Napoli un tempo si buttavano le cose vecchie dalla finestra, e in tante case si gioca a tombola fino a tardi.",
+            "**Italia: lenticchie e rosso.** Le lenticchie a mezzanotte portano soldi, perché ogni lenticchia è una moneta, e la biancheria rossa porta fortuna. A Napoli un tempo si buttavano le cose vecchie dalla finestra, e in tante case si gioca a tombola fino a tardi.",
             "**Spagna: 12 acini d'uva.** A mezzanotte si mangia un acino a ognuno dei 12 rintocchi, soprattutto quelli dell'orologio della Puerta del Sol a Madrid. Chi finisce i 12 in tempo avrà un anno fortunato.",
             "**Scozia: Hogmanay e il first-foot.** La prima persona che varca la porta dopo mezzanotte, il first-foot, porta la fortuna dell'anno, tradizionalmente con carbone, biscotti al burro o sale. Ci si prende per mano per cantare Auld Lang Syne, e a Edimburgo c'è un'enorme festa di strada.",
             "**Danimarca: piatti rotti.** I danesi conservano tutto l'anno i piatti sbeccati e li lanciano contro la porta degli amici a Capodanno: più grande è il mucchio, più amici hai. A mezzanotte tutti saltano giù da una sedia nell'anno nuovo.",
@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "Quali sono le tradizioni di Capodanno in Italia?",
-      "Lenticchie con cotechino o zampone a mezzanotte, biancheria rossa, il brindisi con lo spumante, i botti e, in molte famiglie, la tombola fino a tardi. A Napoli un tempo si buttavano dalla finestra le cose vecchie."
+      "Lenticchie a mezzanotte, biancheria rossa, il brindisi con lo spumante, i botti e, in molte famiglie, la tombola fino a tardi. A Napoli un tempo si buttavano dalla finestra le cose vecchie."
     ],
     [
       "Perché a Capodanno si mangiano le lenticchie?",

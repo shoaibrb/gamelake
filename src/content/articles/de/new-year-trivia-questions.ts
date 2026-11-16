@@ -155,7 +155,7 @@ const article: TranslatedArticle = {
             ],
             [
               "27",
-              "Italiener essen an Neujahr Linsen für Geld. Welche Schweinswurst gehört dazu?"
+              "Wovon springt man in Dänemark um Mitternacht?"
             ],
             [
               "28",
@@ -343,7 +343,7 @@ const article: TranslatedArticle = {
             ],
             [
               "27",
-              "Cotechino (oder Zampone)"
+              "Von einem Stuhl"
             ],
             [
               "28",

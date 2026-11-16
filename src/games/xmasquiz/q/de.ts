@@ -168,7 +168,7 @@ export const items: QuizItem[] = [
   ["Wie heißt das persische Neujahrsfest am ersten Frühlingstag?", "Nouruz", "Diwali", "Songkran", "Tet", "Es wird seit über 3.000 Jahren gefeiert."],
   ["Das Mondneujahr 2027 beginnt das Jahr welches Tieres?", "Der Ziege", "Des Pferdes", "Des Drachen", "Des Hasen", "2026 ist das Jahr des Pferdes, 2027 beginnt am 6. Februar."],
   ["Welche langen Nudeln essen japanische Familien an Silvester für ein langes Leben?", "Toshikoshi-Soba", "Ramen", "Udon", "Yakisoba", "Der Name bedeutet „Soba zum Jahreswechsel“."],
-  ["Italiener essen an Neujahr Linsen für Geld. Welche Schweinswurst gehört dazu?", "Cotechino", "Salami", "Chorizo", "Pepperoni", "Jede Linse sieht aus wie eine kleine Münze."],
+  ["Wovon springt man in Dänemark um Mitternacht?", "Von einem Stuhl", "Von einem Tisch", "Vom Bett", "Von einem Boot", "Ins neue Jahr zu springen soll Glück bringen."],
   ["Welche Farbe hat die Unterwäsche, die Italiener und Spanier für Glück tragen?", "Rot", "Gelb", "Weiß", "Gold", "In Mexiko und Kolumbien steht gelbe Unterwäsche für Geld."],
   ["Wie heißt der griechische Neujahrskuchen mit einer versteckten Münze?", "Vasilopita", "Baklava", "Galette", "Panettone", "Wer die Münze in seinem Stück findet, hat das ganze Jahr Glück."],
   ["Welche frittierten Teigbällchen essen die Niederländer an Silvester?", "Oliebollen", "Stroopwafels", "Poffertjes", "Bitterballen", "Sie werden den ganzen Dezember an Ständen verkauft, mit Puderzucker bestäubt."],
