@@ -469,7 +469,8 @@ export class Race {
   left(r: Runner) { this.side(r, -1); }
   right(r: Runner) { this.side(r, 1); }
   private side(r: Runner, dir: -1 | 1) {
-    if (r.out || r.fall > 0) return;
+    // knocked down (lying there or getting up): no changing lanes until you're back on your feet
+    if (r.out || r.fall > 0 || r.hold > 0) return;
     if (r.trapped > 0) { this.struggle(r); return; }
     const s = this.course.sections[r.sec];
     const want: "L" | "R" = dir < 0 ? "L" : "R";
@@ -1063,7 +1064,9 @@ export class Race {
         r.ev = { t: this.t, text: "Tripped by the turbine!" };
         continue;
       }
-      if (ob.lane !== r.lane || !(before < ob.d && r.d >= ob.d)) continue;
+      // you hit it only if your body is really over its lane: a lane change mid-air takes ~0.2 s to carry you across,
+      // so switching into a lane right at an obstacle doesn't count until you're actually there
+      if (ob.lane !== r.lane || Math.abs(r.x - ob.lane * LANE_W) > LANE_W * 0.6 || !(before < ob.d && r.d >= ob.d)) continue;
       if (ob.kind === "turbine") {
         // the housing itself
         if (r.y > 1.3 || ob.taken?.[r.id]) continue;

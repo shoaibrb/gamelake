@@ -8,7 +8,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { CORNER, STACK_H, LANE_W, ROOF_W, ROLL_LEN, Race, swingX, ventActive, drumD, rollPhase, turbAngle, palletX, boardAngle, PALLET_HALF, Runner, Section, headingYaw, roofY, type Hazard, type Power, type Throw, type Tile } from "./engine";
 import { Flock, type Aim } from "./pigeons";
 import { EYES, JOINTS, bandanaFor, coloredModel, runnerModel } from "./model";
-import { makeMocapBody, type Clip } from "./mocap";
+import { makeMocapBody, mocapReady, type Char, type Clip } from "./mocap";
 import { envTex, harbourTex } from "./assets";
 import { containerDoors, containerSide, containerTop, skyEnvironment, treadPlate } from "./steel";
 
@@ -745,7 +745,7 @@ export class World {
   t = 0;
 
   /** Your own shoe colour and trail (from the Looks shop). */
-  look: { shoes: string; trail: string[] } = { shoes: "#f4f4f4", trail: [] };
+  look: { shoes: string; trail: string[]; char?: Char } = { shoes: "#f4f4f4", trail: [] };
   /**
    * Show room (menu, shop, party lobby): the race doesn't run; the runners stand idle near the start of the first
    * roof, facing a camera placed ahead of them. `seats` says which runners stand there (lobby), `spin` turns your
@@ -813,7 +813,7 @@ export class World {
   /** Which map's look (the course itself is the same on every map). */
   map: MapId = "day";
   private get harbour() { return this.map === "harbour"; }
-  constructor(public canvas: HTMLCanvasElement, public race: Race, public you: number, quality: number, look?: { shoes: string; trail: string[] }, map: MapId = "day") {
+  constructor(public canvas: HTMLCanvasElement, public race: Race, public you: number, quality: number, look?: { shoes: string; trail: string[]; char?: Char }, map: MapId = "day") {
     if (look) this.look = look;
     this.map = map;
     // edge smoothing always on (on phones' tiled GPUs it costs little; without it everything shimmers like sand)
@@ -1362,7 +1362,7 @@ export class World {
     // everything that moves or gets picked up stays a separate object; the rest is merged
     const dyn: THREE.Object3D[] = [
       ...this.vents.slice(mark.v).map((v) => v.plume), ...this.swings.slice(mark.sw).map((v) => v.bag), ...this.smokes.slice(mark.sm).map((v) => v.s),
-      ...this.sheets.slice(mark.sh).map((v) => v.m), ...this.tiles.slice(mark.ti).map((v) => v.m), ...this.rollers.slice(mark.ro).map((v) => v.m),
+      ...this.sheets.slice(mark.sh).map((v) => v.m), ...this.tiles.slice(mark.ti).flatMap((v) => (v.hole ? [v.m, v.hole] : [v.m])), ...this.rollers.slice(mark.ro).map((v) => v.m),
       ...this.turbines.slice(mark.tu).flatMap((v) => [v.cowl, v.arm]), ...this.pallets.slice(mark.pa).map((v) => v.load), ...this.boards.slice(mark.bo).map((v) => v.door),
       ...[...this.coinMeshes.values()].slice(mark.co),
     ];
@@ -1567,7 +1567,38 @@ export class World {
       g.fillStyle = "#ffd23a"; g.strokeStyle = "#ff8a00"; g.lineWidth = 6; g.lineJoin = "round";
       for (const y of [10, 46]) { g.beginPath(); g.moveTo(14, y + 36); g.lineTo(64, y); g.lineTo(114, y + 36); g.lineTo(96, y + 36); g.lineTo(64, y + 14); g.lineTo(32, y + 36); g.closePath(); g.fill(); g.stroke(); }
     }), transparent: true, depthWrite: false, fog: true }));
-    const hole = this.mat("tilehole", () => new THREE.MeshBasicMaterial({ color: "#120d0b", fog: true }));
+    // the hole a broken tile leaves: a painted shaft (jagged broken rim, the far wall catching light, the near wall in
+    // shadow, darkness below), only shown once the tile has fallen in (shown earlier it fought with the shaking tile)
+    const hole = this.mat("tilehole", () => new THREE.MeshBasicMaterial({ fog: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+      map: canvasTex(256, 256, (g) => {
+        g.clearRect(0, 0, 256, 256);
+        // jagged rim
+        const rim: [number, number][] = [];
+        for (let i = 0; i < 40; i++) {
+          const a = (i / 40) * Math.PI * 2, j = 0.86 + ((i * 37) % 11) / 11 * 0.14;
+          const cx = Math.cos(a), cy = Math.sin(a), sq = 1 / Math.max(Math.abs(cx), Math.abs(cy));
+          rim.push([128 + cx * sq * 118 * j, 128 + cy * sq * 118 * j]);
+        }
+        const path = () => { g.beginPath(); rim.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); };
+        // broken concrete lip round the rim
+        g.save(); path(); g.lineWidth = 14; g.strokeStyle = "#6e655d"; g.stroke(); g.restore();
+        // the shaft: far wall (top of the picture, faces the camera) lit, near wall dark, then black
+        g.save(); path(); g.clip();
+        const gr = g.createLinearGradient(0, 0, 0, 256);
+        gr.addColorStop(0, "#5a4a3e"); gr.addColorStop(0.28, "#2a211b"); gr.addColorStop(0.55, "#0b0807"); gr.addColorStop(1, "#050404");
+        g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+        // brick courses on the far wall
+        g.strokeStyle = "rgba(0,0,0,.35)"; g.lineWidth = 2;
+        for (let y = 22; y < 90; y += 12) { g.beginPath(); g.moveTo(0, y); g.lineTo(256, y); g.stroke(); for (let x = (y / 12) % 2 ? 0 : 16; x < 256; x += 32) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 12); g.stroke(); } }
+        // depth: the sides close in toward the bottom
+        const side = g.createLinearGradient(0, 0, 256, 0);
+        side.addColorStop(0, "rgba(0,0,0,.6)"); side.addColorStop(0.2, "rgba(0,0,0,0)"); side.addColorStop(0.8, "rgba(0,0,0,0)"); side.addColorStop(1, "rgba(0,0,0,.6)");
+        g.fillStyle = side; g.fillRect(0, 0, 256, 256);
+        g.restore();
+        // a few chunks of rubble caught on the lip
+        g.fillStyle = "#8a8077";
+        for (const [x, y, r] of [[40, 30, 7], [210, 46, 6], [30, 200, 8], [222, 214, 6], [130, 18, 5]]) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
+      }) }));
     // a thin steel frame round the strip, so the loose floor reads as something different from the roof
     const L = s.stripB! - s.stripA!, frame = this.std("#ffcf3a", 0.6);
     for (const sx of [-1, 1]) this.box(G, 0.1, 0.06, L, frame, x + sx * 1.24, 0.03, -(s.stripA! + L / 2), false);
@@ -1583,16 +1614,20 @@ export class World {
       arrow.position.y = 0.155;
       tile.add(arrow);
       G.add(tile);
-      this.tiles.push({ t, m: tile, y: 0 });
+      let h: THREE.Mesh | undefined;
       if (t.crumble) {
-        const h = new THREE.Mesh(this.geo.tileHole ?? (this.geo.tileHole = new THREE.PlaneGeometry(2.3, 2.26).rotateX(-Math.PI / 2)), hole);
-        h.position.set(x, 0.008, -(t.d + 1.2));
+        h = new THREE.Mesh(this.geo.tileHole ?? (this.geo.tileHole = new THREE.PlaneGeometry(2.5, 2.46).rotateX(-Math.PI / 2)), hole);
+        h.position.set(x, 0.012, -(t.d + 1.2));
         h.name = "tile_hole";
+        h.visible = false;
         G.add(h);
       }
+      this.tiles.push({ t, m: tile, y: 0, hole: h, top });
     }
   }
-  private tiles: { t: Tile; m: THREE.Mesh; y: number }[] = [];
+  private tiles: { t: Tile; m: THREE.Mesh; y: number; hole?: THREE.Mesh; top: THREE.Material }[] = [];
+  /** Chunks of a tile that broke, tumbling into the hole. */
+  private chunks: { m: THREE.Mesh; v: THREE.Vector3; w: THREE.Vector3; t: number }[] = [];
 
   private tank(G: THREE.Object3D, x: number, z: number) {
     const T = new THREE.Group();
@@ -2124,14 +2159,42 @@ export class World {
     // crumbling tiles: shake, then drop away
     this.tiles = this.tiles.filter((x) => x.m.parent);
     for (const x of this.tiles) {
-      if (x.t.state === 1) { x.m.position.y = -0.13 + Math.sin(this.t * 60) * 0.03; x.m.rotation.z = Math.sin(this.t * 47) * 0.03; }
-      if (x.t.state === 2) { x.y += dt * 9; x.m.position.y = -0.13 - x.y * x.y * 0.4; x.m.rotation.x += dt * 2; x.m.visible = x.y < 4; }
+      // cracking: shaking, sinking a little (never below the roof's own surface, so nothing flickers through it)
+      if (x.t.state === 1) { x.m.position.y = -0.11 + Math.sin(this.t * 60) * 0.015; x.m.rotation.z = Math.sin(this.t * 47) * 0.025; }
+      if (x.t.state === 2 && x.y === 0) {
+        // it gives way: the tile bursts into chunks that tumble down the shaft, a cloud of dust, and the hole is there
+        x.y = 1; x.m.visible = false;
+        if (x.hole) x.hole.visible = true;
+        const p = new THREE.Vector3(); x.m.getWorldPosition(p);
+        const g = this.geo.chunk ?? (this.geo.chunk = new THREE.BoxGeometry(1, 1, 1));
+        for (let k = 0; k < 9; k++) {
+          const c = new THREE.Mesh(g, x.top);
+          const sx = 0.35 + Math.random() * 0.45, sz = 0.35 + Math.random() * 0.45;
+          c.scale.set(sx, 0.16 + Math.random() * 0.1, sz);
+          c.position.set(p.x + (Math.random() - 0.5) * 1.8, p.y + 0.08, p.z + (Math.random() - 0.5) * 1.8);
+          c.rotation.set(Math.random() * 0.4, Math.random() * 3, Math.random() * 0.4);
+          c.castShadow = true;
+          this.scene.add(c);
+          this.chunks.push({ m: c, v: new THREE.Vector3((Math.random() - 0.5) * 1.5, 1 + Math.random() * 1.6, (Math.random() - 0.5) * 1.5), w: new THREE.Vector3((Math.random() - 0.5) * 9, (Math.random() - 0.5) * 6, (Math.random() - 0.5) * 9), t: 0 });
+        }
+        for (let k = 0; k < 6; k++) this.puff(p.x + (Math.random() - 0.5) * 1.6, p.y + 0.1 + Math.random() * 0.3, p.z + (Math.random() - 0.5) * 1.6, "#bfb3a6", true);
+      }
       if (x.t.state === 0 && x.y > 0) {
-        // the tile slides back into place
-        x.y = 0; x.m.visible = true; x.m.rotation.x = 0; x.m.position.y = -0.4; x.m.userData.back = 1;
+        // the tile slides back into place over the hole
+        x.y = 0; x.m.visible = true; x.m.rotation.set(0, 0, 0); x.m.position.y = -0.4; x.m.userData.back = 1;
+        if (x.hole) x.hole.visible = false;
       }
       if (x.m.userData.back) { x.m.position.y += (-0.13 - x.m.position.y) * Math.min(1, dt * 8); if (Math.abs(x.m.position.y + 0.13) < 0.005) x.m.userData.back = 0; }
     }
+    // tile chunks: fall in under gravity, tumbling, and are gone once they're down the shaft
+    for (const c of this.chunks) {
+      c.t += dt; c.v.y -= 22 * dt;
+      c.m.position.addScaledVector(c.v, dt);
+      c.m.rotation.x += c.w.x * dt; c.m.rotation.y += c.w.y * dt; c.m.rotation.z += c.w.z * dt;
+      // pulled toward the hole's middle as they drop, so they go down it rather than sliding over the roof
+      if (c.m.position.y < 0.05) c.v.multiplyScalar(1 - Math.min(1, dt * 3));
+    }
+    this.chunks = this.chunks.filter((c) => { if (c.t > 1.1) { this.scene.remove(c.m); return false; } return true; });
     // ring puffs (double jump)
     for (const p of this.puffs) { p.t += dt; p.m.scale.setScalar(1 + p.t * 5); p.m.position.y += dt * 0.25; (p.m.material as THREE.MeshBasicMaterial).opacity = Math.max(0, 0.9 - p.t * 2.2) * (p.m.geometry === this.geo.dust ? 0.6 : 1); }
     this.puffs = this.puffs.filter((p) => { if (p.t > 0.45) { this.scene.remove(p.m); (p.m.material as THREE.Material).dispose(); if (p.m.geometry !== this.geo.dust) p.m.geometry.dispose(); return false; } return true; });
@@ -2857,13 +2920,29 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
   let fade = 0;
   // the motion-captured runner when its file has loaded (the procedural body below is the fallback)
   const shoeOf = () => (r.id === w.you ? w.look.shoes : "#f4f4f4");
-  const mc = makeMocapBody(r.color, shoeOf(), (m) => fadeable(m));
-  if (mc) {
-    body.add(mc.object);
-    const fadeU = (mc.mesh.material as THREE.Material).userData.fade ??= { value: 0 };
-    mc.mesh.onBeforeRender = () => { (fadeU as { value: number }).value = fade; };
-  }
+  // which character: yours from Looks; everyone else alternates boy / girl
+  const charOf = (): Char => (r.id === w.you ? w.look.char ?? "boy" : r.id % 2 ? "girl" : "boy");
+  const buildMc = () => {
+    const b = makeMocapBody(r.color, shoeOf(), (m) => fadeable(m), charOf());
+    if (b) {
+      body.add(b.object);
+      const fadeU = (b.mesh.material as THREE.Material).userData.fade ??= { value: 0 };
+      b.mesh.onBeforeRender = () => { (fadeU as { value: number }).value = fade; };
+    }
+    return b;
+  };
+  let mc = buildMc();
   let mcAnim = -1, mcSlide = 0, mcVy = 0;
+  /** Swap the body when the character changes (picked in Looks) or the wanted one has finished loading. */
+  const checkChar = () => {
+    if (!mc) return;
+    const want = charOf();
+    if (want === mc.char || !mocapReady(want)) return;
+    body.remove(mc.object);
+    (mc.mesh.material as THREE.Material).dispose();
+    mc = buildMc();
+    mcAnim = -1;
+  };
   if (base && !mc) {
     const mesh = new THREE.SkinnedMesh(paint(r.color), w.mat(`runnermodel${r.id}`, () => clothMaterial(envTex("fabric"), envTex("denim"))));
     skinned = mesh;
@@ -2931,6 +3010,7 @@ function makeRunnerMesh(r: Runner, w: World): RunnerMesh {
     update(dt, W) {
       const race = W.race;
       // online, a player's hoodie colour can arrive after the race was built: repaint
+      checkChar();
       if (mc && paintKey() !== painted) { painted = paintKey(); mc.setHoodie(r.color); mc.setShoes(shoeOf()); }
       if (skinned && paintKey() !== painted) {
         painted = paintKey();

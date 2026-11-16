@@ -10,6 +10,14 @@ function shade(hex: string, k: number) {
 /** The piece of outfit itself (a hoodie, a pair of shoes, a trail), in the item's colour. */
 export function LookIcon({ it, size = 64 }: { it: LookItem; size?: number }) {
   const id = it.id;
+  if (it.kind === "char") {
+    // a portrait rendered from the runner's own model (Blender), on a disc in the character's colour
+    return (
+      <span style={{ display: "inline-block", width: size, height: size, borderRadius: "50%", overflow: "hidden", background: `radial-gradient(circle at 50% 35%, ${shade(it.color, 0.35)}, ${shade(it.color, -0.35)})` }}>
+        <img src={`/rooftop/char_${id === "c-girl" ? "girl" : "boy"}.webp`} alt={it.name} width={size} height={size} style={{ display: "block", width: size, height: size, objectFit: "cover" }} />
+      </span>
+    );
+  }
   if (it.kind === "hoodie") {
     const c = it.color, lo = shade(c, -0.28), hi = shade(c, 0.35);
     return (
