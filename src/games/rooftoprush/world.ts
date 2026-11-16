@@ -5,7 +5,7 @@
  */
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { CORNER, STACK_H, LANE_W, ROOF_W, ROLL_LEN, Race, swingX, ventActive, drumD, rollPhase, turbAngle, palletX, boardAngle, PALLET_HALF, Runner, Section, headingYaw, roofY, type Hazard, type Power, type Throw, type Tile } from "./engine";
+import { CORNER, STACK_H, LANE_W, ROOF_W, ROLL_LEN, Race, swingX, ventActive, drumD, rollPhase, turbAngle, palletX, boardAngle, PALLET_HALF, Runner, Section, headingYaw, roofY, groundY, type Hazard, type Power, type Throw, type Tile } from "./engine";
 import { Flock, type Aim } from "./pigeons";
 import { EYES, JOINTS, bandanaFor, coloredModel, runnerModel } from "./model";
 import { makeMocapBody, mocapReady, type Char, type Clip } from "./mocap";
@@ -146,7 +146,7 @@ const STEELS: Record<string, [string, number, number]> = {
  *  the street level, 32.1 m under a roof at 0). */
 const QUAY_X = ROOF_W / 2 + 74;
 /** Harbour Docks: the quay is three containers under a roof at 0 (the course's stacks are 1–3 high), the sea 2 m below it. */
-const FLOOR = -STACK_H * 3, SEA_Y = FLOOR - 2;
+const FLOOR = -STACK_H * 6, SEA_Y = FLOOR - 2;
 /** Container paints (sea-faded): red, blue, green, orange, white, teal, maroon, grey. */
 const BOX_PAINT = ["#9a3a2c", "#2c5576", "#3b6a47", "#c07a30", "#d2cdc3", "#2f6866", "#6f2c27", "#58626b", "#a8562c", "#1f3f5e"];
 /** A box whose faces have their UVs in metres over each picture's tile size, so one shared material covers any size
@@ -1742,7 +1742,7 @@ export class World {
     const n0 = G.children.length, r0 = this.rollers.length;
     this.obstacleMesh(G, s, ob);
     // everything stands on its own roof's height (the obstacle's spot); a rolling drum keeps that as its base
-    const oy = ob.kind === "gap" ? 0 : roofY(s, ob.d);
+    const oy = ob.kind === "gap" ? 0 : ob.kind === "coin" ? groundY(s, ob.d, ob.lane) : roofY(s, ob.d);
     if (oy) { for (const c of G.children.slice(n0)) c.position.y += oy; for (const v of this.rollers.slice(r0)) v.y = oy; }
     for (const c of G.children.slice(n0)) if (!c.name) c.name = `obstacle_${ob.kind}${ob.kind === "block" ? "_" + ["ac", "chimney", "stair_hut"][ob.skin ?? 0] : ""}`;
   }
@@ -1763,7 +1763,9 @@ export class World {
         this.box(B, 3.9, 1.25, 1.3, wood, 0, 0.78, 0);
         for (const o of [-1.2, 1.2]) this.box(B, 0.06, 1.3, 1.34, this.metal("#c9a227", 0.4, 0.4), o, 0.8, 0, false);
       } else if (ob.skin === 1) {
-        const drum = this.std("#2f6f9a", 0.5, 0.5), ring = this.std("#1f4f6e", 0.5, 0.5);
+        // oil drums in scanned rusty paint (blue, red or green by the spot) when the harbour scans are in
+        const sc = harbourTex("rpaint"), dc = ["#2f6f9a", "#9a3a2c", "#3b6a47"][Math.floor(ob.d) % 3];
+        const drum = sc ? this.mat(`hbdrum${dc}`, () => paintMat(sc, dc, 0.079, 0.5, 0.45)) : this.std("#2f6f9a", 0.5, 0.5), ring = this.std("#1f4f6e", 0.5, 0.5);
         this.box(B, 1.3, 0.14, 1.1, this.std("#a8743f", 0.8), 0, 0.07, 0);
         for (const ox of [-0.32, 0.32]) for (const k of [0, 1]) { this.cyl(B, 0.3, 0.3, 0.88, 14, drum, ox, 0.6 + k * 0.9, 0); this.cyl(B, 0.31, 0.31, 0.05, 14, ring, ox, 0.6 + k * 0.9 + 0.25, 0); }
       } else if (ob.skin === 2) {
@@ -1772,10 +1774,32 @@ export class World {
         c.position.set(0, 0.65, 0); c.castShadow = true; B.add(c);
         this.cyl(B, 0.32, 0.32, 0.06, 16, this.std("#2a2d31", 0.6), 0, 1.0, 0.76).rotation.x = Math.PI / 2;
       } else {
-        const ws = envTex("wood");
-        const wood = this.mat("crate", () => ws ? texMat(ws, 1.1, "#e8cfa6") : new THREE.MeshStandardMaterial({ color: "#b08350", roughness: 0.8 }));
-        this.box(B, 1.3, 1.3, 1.3, wood, 0, 0.65, 0);
-        for (const y of [0.15, 1.15]) this.box(B, 1.34, 0.12, 1.34, this.std("#7a5a3c", 0.8), 0, y, 0, false);
+        // the one-lane cargo, picked by the spot so neighbouring blocks differ: a wooden crate, a cable drum standing
+        // on its rim in chocks, or a yellow cage of gas cylinders (all the same 1.3 m block for the game)
+        const wt = harbourTex("wood"), ws = envTex("wood");
+        const wood = this.mat("crate", () => wt ? new THREE.MeshStandardMaterial({ map: wt.map, normalMap: wt.normalMap, roughnessMap: wt.roughnessMap, color: "#f0dcc0", roughness: 1 }) : ws ? texMat(ws, 1.1, "#e8cfa6") : new THREE.MeshStandardMaterial({ color: "#b08350", roughness: 0.8 }));
+        const v = Math.floor(Math.abs(Math.sin(ob.d * 12.9898 + ob.lane * 4.1) * 43758.5)) % 3;
+        if (v === 1) {
+          // cable drum: two wooden flanges with a black cable wound round the core, in two timber chocks
+          const D = new THREE.Group(); D.rotation.y = Math.PI / 2; D.position.y = 0.68; B.add(D);
+          for (const o of [-0.5, 0.5]) { const f = this.cyl(D, 0.68, 0.68, 0.1, 22, wood, 0, 0, o); f.rotation.x = Math.PI / 2; }
+          const core = this.cyl(D, 0.46, 0.46, 0.92, 22, this.std("#1d1f22", 0.55, 0.1), 0, 0, 0); core.rotation.x = Math.PI / 2;
+          for (const o of [-0.6, 0.6]) this.box(B, 1.0, 0.22, 0.24, this.std("#7a5a3c", 0.85), 0, 0.11, o);
+        } else if (v === 2) {
+          // gas cylinder cage: a yellow steel frame round six tall grey cylinders with coloured shoulders
+          const yel = this.metal("#e2ad2c", 0.4, 0.5), gas = this.metal("#8d949a", 0.4, 0.6);
+          for (const ox of [-0.62, 0.62]) for (const oz of [-0.62, 0.62]) this.box(B, 0.07, 1.36, 0.07, yel, ox, 0.68, oz);
+          for (const y of [0.05, 0.7, 1.33]) { this.box(B, 1.3, 0.06, 0.06, yel, 0, y, -0.62, false); this.box(B, 1.3, 0.06, 0.06, yel, 0, y, 0.62, false); this.box(B, 0.06, 0.06, 1.3, yel, -0.62, y, 0, false); this.box(B, 0.06, 0.06, 1.3, yel, 0.62, y, 0, false); }
+          for (let i = 0; i < 6; i++) {
+            const ox = (i % 3 - 1) * 0.38, oz = i < 3 ? -0.22 : 0.22;
+            this.cyl(B, 0.15, 0.15, 1.05, 12, gas, ox, 0.6, oz);
+            this.cyl(B, 0.15, 0.06, 0.16, 12, this.std(["#2f6f9a", "#b8463a", "#3b6a47"][i % 3], 0.5, 0.3), ox, 1.2, oz);
+          }
+        } else {
+          this.box(B, 1.3, 1.3, 1.3, wood, 0, 0.65, 0);
+          for (const y of [0.15, 1.15]) this.box(B, 1.34, 0.12, 1.34, this.std("#7a5a3c", 0.8), 0, y, 0, false);
+          for (const o of [-0.4, 0.4]) this.box(B, 0.05, 1.32, 1.34, this.metal("#3d434b", 0.5, 0.6), o, 0.65, 0, false);
+        }
       }
     } else if (ob.kind === "block") {
       if (ob.skin === 1) {

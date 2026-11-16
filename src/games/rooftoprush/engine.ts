@@ -262,23 +262,22 @@ export class Course {
       const zl = 16 + Math.floor(hz * 1000) % 7;
       const cur = roofY(sec, d);
       if (this.harbour && sec.i > 0 && d + 22 < len - 14 && !nearStrip(d - 12, d + 30)) {
-        // Harbour Docks: the stacks are 1, 2 or 3 containers high (roof at -5.2, -2.6 or 0). A ramp takes you up one
-        // container across all lanes (and another down one); a zipline in the outer lanes takes you down one or two
-        if (hz < 0.24 && cur < -0.1) {
-          sec.obs.push({ kind: "gap", d, lane: 0, len: 8, ramp: true, rise: STACK_H });
-          [-1, 0, 1].forEach((l, j) => j === Math.floor(hz * 300) % 3 && [2, 4, 6].forEach((o) => sec.obs.push({ kind: "coin", d: d + o, lane: l })));
-          d += 8 + 10;
+        // Harbour Docks: the track's roof is anywhere from two containers below the start to two above it (the quay is
+        // four more below the lowest, 17 Nov 2026: Shoaib wanted real height). Ramps across all lanes take you up or down
+        // one container, now and then two in one longer ramp; a zipline in the outer lanes takes you down one or two
+        const HI = STACK_H * 2 - 0.1, LO = -STACK_H * 2 + 0.1;
+        if (hz < 0.4 && (cur < HI || cur > LO)) {
+          const up = cur < HI && (cur <= LO || hz < 0.2 || (cur < -0.1 && hz < 0.3));
+          const two = (hz * 53.7) % 1 < 0.35 && (up ? cur < HI - STACK_H : cur > LO + STACK_H);
+          const rl = two ? 14 : 8;
+          sec.obs.push({ kind: "gap", d, lane: 0, len: rl, ramp: true, rise: (up ? 1 : -1) * STACK_H * (two ? 2 : 1) });
+          const cl = Math.floor(hz * 300) % 3 - 1;
+          for (let o = 2; o < rl - 1; o += 2.5) sec.obs.push({ kind: "coin", d: d + o, lane: cl });
+          d += rl + 10;
           continue;
         }
-        // …and now and then a ramp down one container across all lanes instead (a slope you keep running on)
-        if (hz < 0.31 && cur > -STACK_H * 2 + 0.1) {
-          sec.obs.push({ kind: "gap", d, lane: 0, len: 8, ramp: true, rise: -STACK_H });
-          [-1, 0, 1].forEach((l, j) => j === Math.floor(hz * 300) % 3 && [2, 4, 6].forEach((o) => sec.obs.push({ kind: "coin", d: d + o, lane: l })));
-          d += 8 + 10;
-          continue;
-        }
-        if (hz < 0.46 && cur > -STACK_H * 2 + 0.1) {
-          const down = cur > -0.1 && hz < 0.34 ? 2 : 1;
+        if (hz < 0.52 && cur > LO) {
+          const down = cur > LO + STACK_H && hz < 0.46 ? 2 : 1;
           sec.obs.push({ kind: "gap", d, lane: 0, len: zl, zip: true, rise: -STACK_H * down });
           d += zl + 12;
           continue;
@@ -295,7 +294,7 @@ export class Course {
       // a glass skylight in a lane between obstacles: slide over it for speed, run on it and you slip
       const hs = Math.abs(Math.sin(sec.i * 7.31 + d * 3.77) * 4517.3) % 1, hl = Math.floor(hs * 100) % 3 - 1;
       if (!this.harbour && hs < 0.14 && d + 12 < len - 14 && !s0Gap(sec, d) && !(nearStrip(d + 6, d + 11) && hl === sec.stripLane)) sec.obs.push({ kind: "skylight", d: d + 6, lane: hl, len: 5 });
-      d += 12 + Math.floor(r() * 5);
+      d += this.harbour ? 10 + Math.floor(r() * 4) : 12 + Math.floor(r() * 5);
     }
     if (strip) {
       sec.obs.push({ kind: "boost", d: sec.stripA!, lane: sec.stripLane!, len: sec.stripB! - sec.stripA! });
@@ -323,7 +322,7 @@ export class Course {
       const mag = hsh < 0.5 ? 1 + hsh * 2 : 2.5 + (hsh - 0.5) * 3;
       const up = cur > 0.3 ? false : cur < -0.3 ? true : (sec.i + Math.floor(d)) % 2 === 0;
       // Harbour Docks: a gap between two stacks, level or one container down (never up: that's what ramps are for)
-      const rise = this.harbour ? (cur > -STACK_H * 2 + 0.1 && hsh < 0.4 ? -STACK_H : 0) : Math.max(-4.5 - cur, Math.min(4.5 - cur, up ? mag : -mag));
+      const rise = this.harbour ? (cur > -STACK_H * 2 + 0.1 && hsh < 0.45 ? -STACK_H : 0) : Math.max(-4.5 - cur, Math.min(4.5 - cur, up ? mag : -mag));
       sec.obs.push({ kind: "gap", d, lane: 0, len: this.harbour ? 3.4 + Math.abs(rise) * 0.4 : 4.2 + Math.abs(rise) * 0.6, plank: true, skin: plank, rise });
       coins([plank]);
       return;
@@ -578,15 +577,16 @@ export class Race {
     r.slide = 0.5;
   }
   // ---- duos: boost your teammate ----
-  /** Your teammate beside you or just ahead (same or next lane, both on the ground): you can launch them. */
+  /** Your teammate near you (same or next lane, both on the ground): up to ~7 m behind you (you're ahead and throw
+   *  them forward) or ~4.5 m ahead. Measured along the whole course, so a corner between you doesn't block it. */
   boostReach(r: Runner): Runner | null {
     if (r.team < 0 || r.out || r.fall > 0 || r.trapped > 0 || r.hold > 0 || r.y > 0.3 || r.grabbedBy >= 0 || r.grabbing >= 0) return null;
     for (const o of this.runners) {
-      if (o === r || o.team !== r.team || o.out || o.fall > 0 || o.trapped > 0 || o.sec !== r.sec || o.y > 0.3 || o.launch > 0) continue;
-      const dd = o.d - r.d;
-      // level with you or up to ~4.5 m ahead (online the table sees everyone a moment later than your screen does,
-      // so a tight window often said no to a boost the button had offered)
-      if (dd > -1.2 && dd < 4.5 && Math.abs(o.lane - r.lane) <= 1) return o;
+      if (o === r || o.team !== r.team || o.out || o.fall > 0 || o.trapped > 0 || Math.abs(o.sec - r.sec) > 1 || o.y > 0.3 || o.launch > 0) continue;
+      const dd = this.S(o) - this.S(r);
+      // (online the table sees everyone a moment later than your screen does, so a tight window often said no to a
+      // boost the button had offered; and the one ahead couldn't boost at all, 17 Nov 2026)
+      if (dd > -7 && dd < 4.5 && Math.abs(o.lane - r.lane) <= 1) return o;
     }
     return null;
   }
