@@ -375,6 +375,44 @@ const de: GuideSet = {
         ["Kann ich allein spielen?", "Wähle Mit Hops, dann spielt Hops die andere Taste. Er ist ziemlich gut, aber nicht perfekt."],
       ],
     },
+    minddial: {
+      intro:
+        "Spiel Mind Dial kostenlos online: ein Hinweisspiel für 2 bis 8 Spieler. Jede Karte ist eine Skala zwischen zwei Gegensätzen, etwa Kalt und Heiß. Ein Spieler sieht heimlich, wo das Ziel liegt, und gibt einen Hinweis; alle anderen drehen die Nadel, um es zu finden. Ihr punktet als Team, ideal für Paare, Freunde und Familie. Reicht ein Handy herum oder spielt per Einladungslink auf mehreren Handys.",
+      howTo: [
+        "Gebt die Namen ein (2 bis 8), wählt 6 oder 10 Karten und tippt auf Start.",
+        "Wer den Hinweis gibt, nimmt das Handy, schaut sich das geheime Ziel an und überlegt einen Hinweis, der zu dieser Stelle der Skala passt. Laut sagen oder eintippen.",
+        "Weitergeben: Die anderen lesen den Hinweis, ziehen die Nadel dorthin, wo sie das Ziel vermuten, und legen sich fest.",
+        "Das Ziel erscheint: 4 Punkte für einen Volltreffer, 3 für nah, 2 für knapp. Der Hinweisgeber wechselt jede Karte. Am Ende zählt ihr die Teampunkte zusammen.",
+      ],
+      tips: [
+        "Ein guter Hinweis liegt dazwischen: Zwischen Kalt und Heiß zeigt „Suppe“ wärmer als „Eis“.",
+        "Besprecht euch, bevor ihr festlegt. Über die Nadel zu diskutieren ist der halbe Spaß.",
+        "Auf mehreren Handys stellt jeder seine eigene Nadel, das Team bekommt den Durchschnitt.",
+      ],
+      faq: [
+        ["Wie spielt man Mind Dial?", "Ein Spieler sieht einen versteckten Punkt auf einer Skala zwischen zwei Gegensätzen und gibt einen Hinweis. Die anderen drehen die Nadel dorthin, wo sie ihn vermuten. Je näher, desto mehr Punkte fürs ganze Team."],
+        ["Wie viele können spielen?", "2 bis 8, auf einem gemeinsamen Handy oder jeder auf seinem eigenen per Einladungslink."],
+        ["Ist es kostenlos?", "Ja, kostenlos und im Browser, ohne Download oder Konto."],
+      ],
+    },
+    mash: {
+      intro:
+        "Spiel MASH kostenlos online: das klassische Zukunftsspiel aus der Schulzeit, auf einem Blatt Linienpapier. MASH steht für die vier englischen Wohnorte Mansion, Apartment, Shack und House (Villa, Wohnung, Hütte, Haus). Trag vier Möglichkeiten für Flitterwochen, Beruf, Haustier, Fahrzeug und Traum-Date ein (oder nimm unsere Ideen), zeichne die Spirale, und MASH zählt sich zu deiner Zukunft durch. Als Paar? Schreibt euch gegenseitig die Möglichkeiten, das wird lustig.",
+      howTo: [
+        "Gib ein, wessen Zukunft es ist, und füll vier Möglichkeiten pro Zeile aus, oder tippe auf den Würfel für neue Ideen.",
+        "Tippe auf Spirale zeichnen und auf Stopp, wann immer du willst. Die Zahl der Ringe ist deine Zauberzahl.",
+        "MASH zählt durch alle Möglichkeiten und streicht jede, auf der es landet; Zeilen mit nur noch einer werden übersprungen.",
+        "Bleibt in jeder Zeile eine Möglichkeit, ist das deine Zukunft. Teile sie, dreh nochmal oder mach die deines Schatzes.",
+      ],
+      tips: [
+        "Misch Traumoptionen mit albernen: Die lustigen Zukünfte teilt man am liebsten.",
+        "Für Paare: Schreib heimlich die Möglichkeiten deines Schatzes und lass ihn die Spirale zeichnen.",
+      ],
+      faq: [
+        ["Wofür steht MASH?", "Für Mansion, Apartment, Shack und House: die vier Orte, an denen du wohnen könntest. Die anderen Zeilen bestimmst du."],
+        ["Wie funktioniert das Zählen?", "Deine Zauberzahl zählt durch alle übrigen Möglichkeiten und streicht jede, auf der sie landet, bis in jeder Zeile eine übrig ist."],
+      ],
+    },
     thisorthat: {
       intro:
         "Spiel Dies oder Das kostenlos online mit deinem Partner oder deiner Partnerin: Wähl die Karte, die dir besser gefällt, und rate, welche der andere gewählt hat. So findest du auf sanfte, lustige Art heraus, wie gut ihr euch kennt, ein schönes Spiel für Paare. Spiel an einem Handy, zusammen online per Link oder probier Die Tages-5, jeden Tag dieselben fünf Fragen für alle. 100 Fragen in fünf Paketen: Alltag, Date-Abend, Reisen, Essen und Träume.",

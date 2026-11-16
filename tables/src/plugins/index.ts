@@ -52,6 +52,7 @@ import { truco } from "./truco";
 import { cribbage } from "./cribbage";
 import { thisorthat } from "./thisorthat";
 import { lovetester } from "./lovetester";
+import { minddial } from "./minddial";
 import { memory } from "./memory";
 import { pinochle } from "./pinochle";
 import { burraco } from "./burraco";
@@ -117,6 +118,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   cribbage,
   thisorthat,
   lovetester,
+  minddial,
   ...couplePlugins,
   memory,
   pinochle,

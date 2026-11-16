@@ -1,0 +1,472 @@
+/* MASH: "Notebook" look. A sheet of lined paper fills the frame (red margin, blue lines, ink handwriting),
+   lying on a dark desk. Buttons are this game's own: a highlighter-yellow sticker with an ink outline and a
+   hard ink shadow, slightly crooked like something drawn by hand. */
+.root {
+  container-type: inline-size;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: clamp(580px, calc(100svh - 230px), 880px);
+  display: flex;
+  padding: clamp(8px, 2vw, 22px);
+  border-radius: inherit;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 60% at 30% 20%, rgba(255, 255, 255, 0.06), transparent 70%),
+    repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.02) 0 3px, transparent 3px 14px),
+    linear-gradient(180deg, #1c2536 0%, #121a28 100%);
+}
+:global(html.gl-full) .root {
+  min-height: calc(100dvh - 120px);
+}
+.stat {
+  font-family: "Permanent Marker", var(--font-display, "Bricolage Grotesque"), sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+}
+.paper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 3cqi, 34px) clamp(16px, 3cqi, 34px) clamp(16px, 3cqi, 30px) clamp(46px, 7cqi, 72px);
+  border-radius: 6px 16px 16px 6px;
+  color: #1f2a5c;
+  font-family: "Patrick Hand", "Segoe Print", "Comic Sans MS", var(--font-sans, Figtree), sans-serif;
+  font-size: 19px;
+  line-height: 28px;
+  background-color: #fffdf4;
+  background-image: repeating-linear-gradient(180deg, transparent 0, transparent 27px, #bcd4ee 27px, #bcd4ee 28px);
+  background-position: 0 14px;
+  box-shadow:
+    0 10px 0 #d2caa9,
+    0 24px 40px rgba(0, 0, 0, 0.45);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.paper::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: clamp(32px, 5.2cqi, 54px);
+  width: 2px;
+  background: #f08a9b;
+}
+.paper::after {
+  /* punched holes */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 10px;
+  width: 14px;
+  background: radial-gradient(circle at 7px 50%, #121a28 6px, transparent 6.5px) 0 0 / 14px 150px repeat-y;
+  opacity: 0.85;
+}
+.paper > * {
+  position: relative;
+}
+
+.title {
+  margin: 0;
+  font-family: "Permanent Marker", var(--font-display, "Bricolage Grotesque"), sans-serif;
+  font-weight: 400;
+  font-size: clamp(24px, 4.6cqi, 38px);
+  line-height: 1.15;
+  color: #1f2a5c;
+}
+.note {
+  margin: 0;
+  font-size: 18px;
+  line-height: 28px;
+  color: #3b4782;
+}
+.tip {
+  margin: 0;
+  font-size: 17px;
+  color: #6a5f9e;
+}
+
+/* the main button: a highlighter sticker */
+.go {
+  align-self: center;
+  min-height: 58px;
+  min-width: 240px;
+  padding: 0 28px;
+  border: 3px solid #1f2a5c;
+  border-radius: 14px 18px 12px 20px;
+  cursor: pointer;
+  font-family: "Permanent Marker", var(--font-display, "Bricolage Grotesque"), sans-serif;
+  font-size: 22px;
+  color: #1f2a5c;
+  background: #fff27a;
+  box-shadow: 5px 5px 0 #1f2a5c;
+  transform: rotate(-1.2deg);
+  transition:
+    transform 110ms,
+    box-shadow 110ms;
+}
+.go:hover {
+  background: #ffeb4d;
+}
+.go:active {
+  transform: rotate(-1.2deg) translate(4px, 4px);
+  box-shadow: 1px 1px 0 #1f2a5c;
+}
+.go:focus-visible,
+.ghost:focus-visible,
+.dice:focus-visible,
+.skip:focus-visible {
+  outline: 3px dashed #e2346a;
+  outline-offset: 4px;
+}
+.ghost {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 2.5px solid #1f2a5c;
+  border-radius: 12px 16px 10px 14px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 19px;
+  color: #1f2a5c;
+  background: transparent;
+}
+.ghost:hover {
+  background: rgba(31, 42, 92, 0.06);
+}
+
+/* ---------- setup ---------- */
+.setup {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+.letters {
+  display: flex;
+  gap: 8px;
+}
+.letters span {
+  display: grid;
+  place-items: center;
+  width: clamp(40px, 7cqi, 54px);
+  height: clamp(40px, 7cqi, 54px);
+  border: 3px solid #1f2a5c;
+  border-radius: 6px;
+  font-family: "Permanent Marker", var(--font-display, "Bricolage Grotesque"), sans-serif;
+  font-size: clamp(24px, 4.4cqi, 32px);
+  background: rgba(255, 255, 255, 0.6);
+}
+.letters .red {
+  color: #e2346a;
+}
+.intro {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.nameLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-family: "Permanent Marker", var(--font-display, "Bricolage Grotesque"), sans-serif;
+  font-size: 16px;
+  color: #e2346a;
+}
+.nameLine input {
+  flex: 1 1 200px;
+  min-width: 0;
+  border: 0;
+  border-bottom: 2.5px solid #1f2a5c;
+  background: transparent;
+  outline: none;
+  font-family: "Patrick Hand", var(--font-sans, Figtree), sans-serif;
+  font-size: 24px;
+  color: #1f2a5c;
+}
+.nameLine input:focus-visible {
+  outline: none;
+  border-bottom-color: #e2346a;
+}
+.nameLine input::placeholder {
+  color: #9aa3c9;
+}
+
+/* ---------- the six lines ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 22px;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.colHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.cat {
+  font-family: "Permanent Marker", var(--font-display, "Bricolage Grotesque"), sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: #e2346a;
+  text-transform: uppercase;
+}
+.dice {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #3b4782;
+  background: transparent;
+}
+.dice:hover {
+  background: rgba(31, 42, 92, 0.08);
+}
+.dice svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+.dice svg circle {
+  fill: currentColor;
+  stroke: none;
+}
+.opt {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  width: 100%;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 4px;
+  outline: none;
+  font-family: inherit;
+  font-size: 20px;
+  line-height: 28px;
+  color: #1f2a5c;
+  background: transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+input.opt:focus {
+  background: rgba(255, 242, 122, 0.45);
+}
+.optRead {
+  position: relative;
+  align-self: flex-start;
+  width: auto;
+  max-width: 100%;
+}
+.letter {
+  font-family: "Permanent Marker", var(--font-display, "Bricolage Grotesque"), sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  color: #e2346a;
+}
+.hl {
+  background: rgba(255, 242, 122, 0.85);
+}
+.gone {
+  color: #9aa3c9;
+}
+.gone::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 50%;
+  height: 3px;
+  border-radius: 2px;
+  background: #e2346a;
+  transform: rotate(-2deg);
+  animation: strike 220ms ease-out both;
+  transform-origin: left center;
+}
+@keyframes strike {
+  from {
+    transform: rotate(-2deg) scaleX(0);
+  }
+}
+.won {
+  padding: 0 10px;
+  margin-left: -6px;
+  border: 3px solid #e2346a;
+  border-radius: 50% 45% 52% 40% / 60% 50% 55% 45%;
+  animation: circle 400ms ease-out both;
+}
+@keyframes circle {
+  from {
+    border-color: transparent;
+  }
+}
+
+/* ---------- spiral ---------- */
+.spiralWrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+}
+.spiral {
+  width: min(320px, 70cqi);
+  height: auto;
+}
+.spiral path {
+  fill: none;
+  stroke: #1f2a5c;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ringCount {
+  font-family: "Permanent Marker", var(--font-display, "Bricolage Grotesque"), sans-serif;
+  font-size: 44px;
+  line-height: 1;
+  color: #e2346a;
+}
+
+/* ---------- counting / result ---------- */
+.counting {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.countHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.magic {
+  font-family: "Permanent Marker", var(--font-display, "Bricolage Grotesque"), sans-serif;
+  font-size: clamp(20px, 4cqi, 30px);
+  color: #e2346a;
+}
+.skip {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 18px;
+  color: #3b4782;
+  text-decoration: underline;
+  background: transparent;
+}
+.result {
+  flex: 1;
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+.fortune {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px;
+  border: 3px solid #1f2a5c;
+  border-radius: 18px 22px 16px 24px;
+  background: #fff7c2;
+  box-shadow: 6px 6px 0 #1f2a5c;
+  transform: rotate(-0.8deg);
+}
+.magicSmall {
+  font-family: "Permanent Marker", var(--font-display, "Bricolage Grotesque"), sans-serif;
+  font-size: 15px;
+  color: #e2346a;
+}
+.futureTitle {
+  margin: 0;
+  font-family: "Permanent Marker", var(--font-display, "Bricolage Grotesque"), sans-serif;
+  font-weight: 400;
+  font-size: clamp(26px, 5cqi, 40px);
+  line-height: 1.15;
+}
+.lines {
+  margin: 4px 0 0;
+  padding: 0 0 0 20px;
+  font-size: 21px;
+  line-height: 30px;
+}
+.resultSide {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 6px;
+}
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+/* ---------- wide frames ---------- */
+@container (max-width: 480px) {
+  .opt {
+    font-size: 17px;
+  }
+}
+@container (min-width: 720px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 34px;
+  }
+  .opt {
+    font-size: 22px;
+  }
+  .result {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  .result .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .setup .go {
+    margin-top: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gone::after,
+  .won {
+    animation: none;
+  }
+  .go {
+    transition: none;
+  }
+}

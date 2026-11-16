@@ -188,6 +188,14 @@ export const TABLE_GAMES = {
       rounds: { values: ["10", "15", "20"], default: "10" },
     },
   },
+  // Mind Dial: 2 to 8 friends by invite (players type clues, so never with strangers)
+  minddial: {
+    kind: "turn",
+    seats: { min: 2, max: 8 },
+    turnS: 150,
+    friendsOnly: true,
+    options: { cards: { values: ["6", "10"], default: "10" } },
+  },
   // Love Tester: two people tap to the same beat on their own phones; the table only sets the start time
   lovetester: {
     kind: "turn",

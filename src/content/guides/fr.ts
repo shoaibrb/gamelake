@@ -375,6 +375,44 @@ const fr: GuideSet = {
         ["Peut-on jouer seul ?", "Choisis Avec Hops et Hops joue l'autre bouton. Il se débrouille bien, sans être parfait."],
       ],
     },
+    minddial: {
+      intro:
+        "Jouez gratuitement à Mind Dial : un jeu d'indices pour 2 à 8 joueurs. Chaque carte est une échelle entre deux contraires, comme Froid et Chaud. Un joueur voit en secret où se trouve la cible et donne un indice ; les autres tournent l'aiguille pour la retrouver. On marque en équipe, idéal en couple, entre amis ou en famille. Faites tourner un téléphone ou jouez sur plusieurs avec un lien.",
+      howTo: [
+        "Ajoutez les prénoms (de 2 à 8), choisissez 6 ou 10 cartes et appuyez sur Commencer.",
+        "Celui qui donne l'indice prend le téléphone, regarde la cible secrète et trouve un indice qui correspond à ce point de l'échelle. Il le dit à voix haute ou l'écrit.",
+        "Passez le téléphone : les autres lisent l'indice, placent l'aiguille où ils pensent que se trouve la cible et valident.",
+        "La cible apparaît : 4 points dans le mille, 3 proche, 2 pas loin. Le donneur d'indice change à chaque carte. On additionne les points de l'équipe à la fin.",
+      ],
+      tips: [
+        "Un bon indice se situe entre les deux : de Froid à Chaud, « soupe » pointe plus chaud que « glace ».",
+        "Discutez avant de valider. Débattre de l'aiguille, c'est la moitié du plaisir.",
+        "Sur plusieurs téléphones, chacun place son aiguille et l'équipe prend la moyenne.",
+      ],
+      faq: [
+        ["Comment jouer à Mind Dial ?", "Un joueur voit un point caché sur une échelle entre deux contraires et donne un indice. Les autres tournent l'aiguille là où ils pensent qu'il est. Plus c'est proche, plus toute l'équipe marque."],
+        ["Combien de joueurs ?", "De 2 à 8, sur un téléphone partagé ou chacun sur le sien avec un lien d'invitation."],
+        ["C'est gratuit ?", "Oui, gratuit et dans le navigateur, sans téléchargement ni compte."],
+      ],
+    },
+    mash: {
+      intro:
+        "Jouez à MASH en ligne gratuitement : le grand classique du jeu d'avenir sur papier de la cour de récré, sur une feuille de cahier. MASH, ce sont les quatre logements en anglais : Mansion, Apartment, Shack, House (manoir, appart, cabane, maison). Remplis quatre choix pour la lune de miel, le métier, l'animal, le véhicule et la sortie idéale (ou garde nos idées), dessine la spirale, et MASH compte jusqu'à ton avenir. En couple ? Écrivez les choix de l'autre, fous rires garantis.",
+      howTo: [
+        "Écris de qui c'est l'avenir et remplis quatre choix par ligne, ou touche le dé pour de nouvelles idées.",
+        "Appuie sur Dessiner la spirale puis sur Stop quand tu veux. Le nombre d'anneaux est ton chiffre magique.",
+        "MASH compte à travers tous les choix et barre chaque fois celui où il tombe, en sautant les lignes déjà réduites à un seul.",
+        "Quand chaque ligne n'a plus qu'un choix, c'est ton avenir. Partage-le, relance, ou fais celui de l'autre.",
+      ],
+      tips: [
+        "Mélange choix de rêve et choix absurdes : les avenirs drôles sont les meilleurs à partager.",
+        "En couple : écris en secret les choix de l'autre, puis laisse-le dessiner la spirale.",
+      ],
+      faq: [
+        ["Que veut dire MASH ?", "Les initiales anglaises de Mansion, Apartment, Shack et House : les quatre endroits où tu pourrais vivre. Les autres lignes, c'est toi qui choisis."],
+        ["Comment marche le décompte ?", "Ton chiffre magique compte à travers tous les choix restants et barre celui où il tombe, jusqu'à ce que chaque ligne n'en ait plus qu'un."],
+      ],
+    },
     thisorthat: {
       intro:
         "Jouez à Ceci ou Cela gratuitement en ligne avec votre partenaire : choisissez la carte que vous préférez, puis devinez celle qu'il ou elle a choisie. C'est une façon douce de découvrir à quel point vous vous connaissez, et un chouette jeu pour couples. Jouez sur un seul téléphone, ensemble en ligne avec un lien, ou tentez Les 5 du jour, les mêmes cinq questions pour tout le monde chaque jour. 100 questions en cinq packs : Quotidien, Rendez-vous, Voyage, Cuisine et Rêves.",

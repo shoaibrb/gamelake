@@ -374,6 +374,44 @@ const it: GuideSet = {
         ["Posso giocare da solo?", "Scegli Con Hops e Hops suona l'altro pulsante. È bravo, ma non perfetto."],
       ],
     },
+    minddial: {
+      intro:
+        "Gioca gratis a Mind Dial: un gioco di indizi da 2 a 8 giocatori. Ogni carta è una scala tra due opposti, come Freddo e Caldo. Un giocatore vede in segreto dove si trova il bersaglio e dà un indizio; gli altri girano l'ago per trovarlo. Si fanno punti in squadra, perfetto per coppie, amici e famiglia. Passatevi un telefono o giocate su più telefoni con un link.",
+      howTo: [
+        "Aggiungi i nomi (da 2 a 8), scegli 6 o 10 carte e premi Inizia.",
+        "Chi dà l'indizio prende il telefono, guarda il bersaglio segreto e pensa a un indizio adatto a quel punto della scala. Lo dice ad alta voce o lo scrive.",
+        "Passa il telefono: gli altri leggono l'indizio, trascinano l'ago dove pensano sia il bersaglio e confermano.",
+        "Compare il bersaglio: 4 punti al centro, 3 vicino, 2 quasi. Chi dà l'indizio cambia a ogni carta. Alla fine si sommano i punti della squadra.",
+      ],
+      tips: [
+        "Un buon indizio sta a metà strada: tra Freddo e Caldo, \"minestra\" punta più caldo di \"gelato\".",
+        "Parlatene prima di confermare. Discutere sull'ago è metà del divertimento.",
+        "Su più telefoni ognuno sistema il proprio ago e la squadra prende la media.",
+      ],
+      faq: [
+        ["Come si gioca a Mind Dial?", "Un giocatore vede un punto nascosto su una scala tra due opposti e dà un indizio. Gli altri girano l'ago dove pensano che sia. Più ci si avvicina, più punti fa tutta la squadra."],
+        ["Quanti possono giocare?", "Da 2 a 8, su un telefono condiviso o ognuno sul proprio con un link d'invito."],
+        ["È gratis?", "Sì, gratis e nel browser, senza download né account."],
+      ],
+    },
+    mash: {
+      intro:
+        "Gioca a MASH online gratis: il classico gioco di carta delle medie per predire il futuro, su un foglio di quaderno. MASH sono le iniziali inglesi delle quattro case: Mansion, Apartment, Shack, House (villa, appartamento, baracca, casa). Scrivi quattro opzioni per luna di miele, lavoro, animale, mezzo e serata ideale (o tieni le nostre idee), disegna la spirale e MASH conta fino al tuo futuro. In coppia? Scrivete le opzioni dell'altro e ridete di gusto.",
+      howTo: [
+        "Scrivi di chi è il futuro e riempi quattro opzioni per riga, oppure tocca il dado per nuove idee.",
+        "Premi Disegna la spirale e tocca Stop quando vuoi. Il numero di giri è il tuo numero magico.",
+        "MASH conta tra tutte le opzioni e cancella quella su cui cade, saltando le righe che ne hanno già una sola.",
+        "Quando ogni riga ha una sola opzione, quello è il tuo futuro. Condividilo, gira ancora o fai quello del partner.",
+      ],
+      tips: [
+        "Mescola opzioni da sogno e opzioni assurde: i futuri buffi sono i più belli da condividere.",
+        "In coppia: scrivi in segreto le opzioni del partner e lascia disegnare a lui la spirale.",
+      ],
+      faq: [
+        ["Cosa vuol dire MASH?", "Le iniziali inglesi di Mansion, Apartment, Shack e House: i quattro posti dove potresti vivere. Le altre righe le scegli tu."],
+        ["Come funziona il conteggio?", "Il tuo numero magico conta tra tutte le opzioni rimaste e cancella quella su cui cade, finché ogni riga ne ha una sola."],
+      ],
+    },
     thisorthat: {
       intro:
         "Gioca a Meglio questo o quello? online gratis con il tuo partner: scegli la carta che ti piace di più, poi indovina quale ha scelto l’altro. È un modo leggero per scoprire quanto vi conoscete davvero. Gioca sullo stesso telefono, online insieme con un link, oppure prova i 5 del giorno: ogni giorno le stesse cinque domande per tutti. 100 domande in cinque pacchetti: Quotidiano, Serata romantica, Viaggi, Cibo e Sogni.",

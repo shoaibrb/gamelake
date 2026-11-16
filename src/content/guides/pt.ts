@@ -375,6 +375,44 @@ const pt: GuideSet = {
         ["Posso jogar sozinho?", "Escolha Com o Hops e ele toca o outro botão. Ele é bom, mas não é perfeito."],
       ],
     },
+    minddial: {
+      intro:
+        "Jogue de graça o Mind Dial: um jogo de dicas para 2 a 8 jogadores. Cada carta é uma escala entre dois opostos, como Frio e Quente. Um jogador vê em segredo onde está o alvo e dá uma dica; os outros giram o ponteiro para encontrá-lo. A pontuação é do time, então é ótimo para casais, amigos e família. Passem um celular ou joguem em vários com um link.",
+      howTo: [
+        "Adicione os nomes (de 2 a 8), escolha 6 ou 10 cartas e toque em Começar.",
+        "Quem dá a dica pega o celular, vê o alvo secreto e pensa numa dica que combine com esse ponto da escala. Fale em voz alta ou digite.",
+        "Passe adiante: os outros leem a dica, arrastam o ponteiro até onde acham que está o alvo e confirmam.",
+        "O alvo aparece: 4 pontos na mosca, 3 perto, 2 quase. Quem dá a dica muda a cada carta. No fim, somem os pontos do time.",
+      ],
+      tips: [
+        "Uma boa dica fica no meio do caminho: entre Frio e Quente, \"sopa\" aponta mais quente que \"sorvete\".",
+        "Conversem antes de confirmar. Discutir o ponteiro é metade da graça.",
+        "Em vários celulares, cada um coloca seu ponteiro e o time fica com a média.",
+      ],
+      faq: [
+        ["Como se joga Mind Dial?", "Um jogador vê um ponto escondido numa escala entre dois opostos e dá uma dica. Os outros giram o ponteiro até onde acham que ele está. Quanto mais perto, mais pontos para o time todo."],
+        ["Quantas pessoas podem jogar?", "De 2 a 8, num celular compartilhado ou cada um no seu com um link de convite."],
+        ["É grátis?", "Sim, grátis e no navegador, sem download nem conta."],
+      ],
+    },
+    mash: {
+      intro:
+        "Jogue MASH online de graça: o clássico jogo de papel da escola que adivinha o futuro, numa folha de caderno. MASH são as quatro moradias: Mansão, Apartamento, Barraco e Casa. Escreva quatro opções para lua de mel, trabalho, bicho, veículo e encontro ideal (ou fique com nossas ideias), desenhe a espiral e o MASH conta até o seu futuro. Em casal? Escrevam as opções um do outro e riam muito.",
+      howTo: [
+        "Digite de quem é o futuro e preencha quatro opções por linha, ou toque no dado para novas ideias.",
+        "Toque em Desenhar a espiral e em Parar quando quiser. O número de voltas é seu número mágico.",
+        "O MASH conta por todas as opções e risca cada uma em que cai, pulando as linhas que já têm só uma.",
+        "Quando cada linha tiver uma opção, esse é o seu futuro. Compartilhe, gire de novo ou faça o do seu par.",
+      ],
+      tips: [
+        "Misture opções de sonho com bobagens: os futuros engraçados são os melhores para compartilhar.",
+        "Em casal: escreva em segredo as opções do seu par e deixe ele desenhar a espiral.",
+      ],
+      faq: [
+        ["O que significa MASH?", "São as iniciais em inglês de Mansion, Apartment, Shack e House: os quatro lugares onde você pode morar. As outras linhas você escolhe."],
+        ["Como funciona a contagem?", "Seu número mágico conta por todas as opções que restam e risca cada uma em que cai, até cada linha ficar com uma só."],
+      ],
+    },
     thisorthat: {
       intro:
         "Jogue Isto ou Aquilo grátis online com seu par: escolha a carta de que mais gosta e adivinhe qual o outro escolheu. É um jeito leve e divertido de descobrir o quanto vocês se conhecem, ótimo entre os jogos para casais. Jogue em um só celular, juntos online por link ou experimente Os 5 de hoje, as mesmas cinco perguntas para todo mundo a cada dia. 100 perguntas em cinco pacotes: Dia a dia, Encontro, Viagens, Comida e Sonhos.",

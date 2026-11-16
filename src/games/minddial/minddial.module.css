@@ -1,0 +1,563 @@
+/* Mind Dial: "Sunset Dial" look. A dusk sky from deep indigo to warm plum, a big half-moon dial in sunset
+   colours, a lime needle. The game fills the whole frame: the card and clue on the left and a huge dial on
+   the right on wide screens, stacked on phones. Buttons are this game's own: a warm sunset pill. */
+.root {
+  container-type: inline-size;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: clamp(560px, calc(100svh - 230px), 860px);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 3vw, 36px);
+  border-radius: inherit;
+  overflow: hidden;
+  color: #fff6ec;
+  font-family: var(--font-sans, Figtree, system-ui, sans-serif);
+  background:
+    radial-gradient(80% 50% at 50% 110%, rgba(255, 154, 92, 0.28), transparent 70%),
+    radial-gradient(50% 40% at 10% 0%, rgba(61, 143, 209, 0.22), transparent 70%),
+    linear-gradient(180deg, #1b2240 0%, #2a1f3f 50%, #3d2440 100%);
+  user-select: none;
+  -webkit-user-select: none;
+}
+:global(html.gl-full) .root {
+  min-height: calc(100dvh - 120px);
+}
+.stat {
+  font-family: var(--font-display, "Bricolage Grotesque", system-ui, sans-serif);
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+/* ---------- shared ---------- */
+.title {
+  margin: 0;
+  font-family: var(--font-display, "Bricolage Grotesque", system-ui, sans-serif);
+  font-weight: 800;
+  font-size: clamp(26px, 5.4cqi, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.hotTitle {
+  color: #ffd166;
+  text-shadow: 0 0 22px rgba(255, 209, 102, 0.45);
+}
+.muted {
+  margin: 0;
+  color: #d9cbe2;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.kick {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffd166;
+}
+.group {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #cdbfd9;
+}
+.pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  font-size: 13px;
+  font-weight: 800;
+}
+.pillGold {
+  color: #ffd166;
+  background: rgba(255, 209, 102, 0.14);
+}
+.dot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.25);
+}
+.dotBig {
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 5px #1b2240,
+    0 0 0 8px rgba(255, 255, 255, 0.4);
+}
+
+/* the main button: a warm sunset pill with a soft bottom edge */
+.go {
+  min-height: 56px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  font-size: 17px;
+  color: #2a1220;
+  background: linear-gradient(90deg, #ffd166 0%, #ff9a5c 55%, #ff7a8a 100%);
+  box-shadow:
+    0 5px 0 #b4572f,
+    0 10px 26px rgba(255, 154, 92, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition:
+    transform 120ms,
+    box-shadow 120ms;
+}
+.go:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 #b4572f,
+    0 4px 10px rgba(255, 154, 92, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.go:disabled {
+  cursor: default;
+  color: rgba(255, 246, 236, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+}
+.go:focus-visible,
+.ghost:focus-visible,
+.choice:focus-visible,
+.dial.live:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+.ghost {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff6ec;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- dial ---------- */
+.dial {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  overflow: visible;
+  touch-action: none;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.35));
+}
+.dial.live {
+  cursor: grab;
+}
+.dial:focus {
+  outline: none;
+}
+@container (max-width: 759px) {
+  .board {
+    order: -1;
+  }
+}
+.dial.live:active {
+  cursor: grabbing;
+}
+.zones {
+  transform-origin: 200px 212px;
+  animation: open 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes open {
+  from {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+}
+.zoneNum {
+  font: 800 15px var(--font-sans, Figtree, sans-serif);
+  fill: #2a1220;
+}
+.needleMain {
+  filter: drop-shadow(0 0 8px rgba(216, 255, 122, 0.6));
+}
+.ends {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: 18px;
+  overflow: hidden;
+  font-family: var(--font-display, "Bricolage Grotesque", system-ui, sans-serif);
+  font-weight: 800;
+  font-size: clamp(16px, 3.4cqi, 22px);
+  color: #16122a;
+}
+.endA,
+.endB {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 14px;
+  line-height: 1.15;
+}
+.endA {
+  background: #5ba6e6;
+}
+.endB {
+  justify-content: flex-end;
+  text-align: right;
+  background: #ffa56b;
+}
+.ends svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+  color: #d9cbe2;
+}
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+/* ---------- setup ---------- */
+.setup {
+  flex: 1;
+  display: grid;
+  gap: 24px;
+  align-content: center;
+}
+.setupText {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.setupDial {
+  display: none;
+}
+.names {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px 0 14px;
+  min-height: 46px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.1);
+}
+.nameRow:focus-within {
+  box-shadow: inset 0 0 0 2px #ffd166;
+}
+.nameRow input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+}
+.nameRow input::placeholder {
+  color: #a395b3;
+}
+.remove {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  color: #d9cbe2;
+  background: transparent;
+}
+.remove:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.addBtn {
+  min-height: 46px;
+  border: 2px dashed rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  color: #ffd166;
+  background: transparent;
+}
+.lengths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.choice {
+  min-height: 50px;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.1);
+}
+.choice.on {
+  background: rgba(255, 209, 102, 0.16);
+  box-shadow: inset 0 0 0 2.5px #ffd166;
+}
+.setupText .go {
+  margin-top: 8px;
+}
+
+/* ---------- play ---------- */
+.play {
+  flex: 1;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.block,
+.pass {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pass {
+  align-items: flex-start;
+}
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.clueIn {
+  box-sizing: border-box;
+  min-height: 54px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 16px;
+  outline: none;
+  font: inherit;
+  font-weight: 800;
+  font-size: 19px;
+  color: #16122a;
+  background: #fff6ec;
+  box-shadow: 0 5px 0 #d8c7b1;
+}
+.clueIn:focus {
+  box-shadow:
+    0 5px 0 #d8c7b1,
+    0 0 0 3px #ffd166;
+}
+.clueCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: #fff6ec;
+  color: #1b2240;
+  box-shadow: 0 6px 0 #d8c7b1;
+  text-align: center;
+}
+.clueCard span {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7a5d8f;
+}
+.clueCard b {
+  font-family: var(--font-display, "Bricolage Grotesque", system-ui, sans-serif);
+  font-size: clamp(24px, 5cqi, 36px);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.gain {
+  align-self: flex-start;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 22px;
+  color: #2a1220;
+  background: #ffd166;
+}
+.waitBig {
+  margin: 0;
+  font-family: var(--font-display, "Bricolage Grotesque", system-ui, sans-serif);
+  font-weight: 800;
+  font-size: 20px;
+  color: #ffe9c9;
+}
+.who {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.who li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  font-weight: 700;
+}
+.who b {
+  margin-left: auto;
+  color: #ffd166;
+}
+
+/* ---------- end ---------- */
+.end {
+  flex: 1;
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+.endTop {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.big {
+  font-family: var(--font-display, "Bricolage Grotesque", system-ui, sans-serif);
+  font-weight: 800;
+  font-size: clamp(64px, 14cqi, 110px);
+  line-height: 0.9;
+  color: #ffd166;
+  text-shadow: 0 0 30px rgba(255, 209, 102, 0.4);
+}
+.big small {
+  font-size: 0.4em;
+  color: #d9cbe2;
+  text-shadow: none;
+}
+.actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 6px;
+}
+.recap {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.recap li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 10px;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+}
+.recapEnds {
+  color: #d9cbe2;
+}
+.recap b {
+  grid-column: 1;
+  font-size: 15px;
+}
+.recapPts {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.1);
+}
+.recapPts.hot {
+  color: #2a1220;
+  background: #ffd166;
+}
+
+/* ---------- wide frames: card left, big dial right ---------- */
+@container (min-width: 760px) {
+  .setup {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 44px;
+    align-items: center;
+  }
+  .setupDial {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .play {
+    grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.4fr);
+    gap: 36px;
+    align-content: center;
+    align-items: center;
+  }
+  .side {
+    align-self: stretch;
+    justify-content: center;
+  }
+  .end {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 40px;
+    align-items: start;
+  }
+  .recap {
+    max-height: 520px;
+    overflow: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zones {
+    animation: none;
+  }
+  .go {
+    transition: none;
+  }
+}

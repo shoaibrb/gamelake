@@ -19,9 +19,9 @@ import { variantById } from "@/lib/variants";
 import s from "./site.module.css";
 
 /** Games with a same-device mode (two or more people on one screen). */
-const LOCAL_PLAY = new Set(["airhockey", "backgammon", "bingo", "checkers", "chess", "chinesecheckers", "connect4", "dotsandboxes", "drawtogether", "farkle", "hangman", "hopsketch", "lovetester", "ludo", "mancala", "memory", "morris", "pingpong", "reversi", "shutthebox", "thisorthat", "tictactoe", "wordquad", "xmasquiz", "yatzy"]);
+const LOCAL_PLAY = new Set(["airhockey", "backgammon", "bingo", "checkers", "chess", "chinesecheckers", "connect4", "dotsandboxes", "drawtogether", "farkle", "hangman", "hopsketch", "lovetester", "ludo", "mash", "minddial", "mancala", "memory", "morris", "pingpong", "reversi", "shutthebox", "thisorthat", "tictactoe", "wordquad", "xmasquiz", "yatzy"]);
 /** Games that need at least two people. */
-const TWO_PLUS = new Set(["hopsketch", "drawtogether", "thisorthat"]);
+const TWO_PLUS = new Set(["minddial", "hopsketch", "drawtogether", "thisorthat"]);
 
 export function HomeView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);

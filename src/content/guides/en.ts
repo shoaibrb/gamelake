@@ -375,6 +375,44 @@ const en: GuideSet = {
         ["Can I play alone?", "Pick With Hops and Hops plays the other pad. He's pretty good, but not perfect."],
       ],
     },
+    minddial: {
+      intro:
+        "Play Mind Dial free online: a clue game for 2 to 8 players, in the spirit of the board game Wavelength. Each card is a scale between two opposites, like Cold and Hot. One player secretly sees where the target sits and gives a clue; everyone else turns the needle to find it. You score together, so it's perfect for couples, friends and family. Pass one phone around, or play on separate phones with an invite link.",
+      howTo: [
+        "Add the players' names (2 to 8), pick 6 or 10 cards and press Start.",
+        "The clue-giver takes the phone, looks at the secret target and thinks of a clue that fits that spot on the scale. Say it out loud or type it.",
+        "Hand over: the others read the clue and drag the needle to where they think the target is, then lock it in.",
+        "The target appears: 4 points for a bullseye, 3 for close, 2 for near. The clue-giver changes every card. Add up the team's points at the end.",
+      ],
+      tips: [
+        "A good clue is somewhere in between: for Cold to Hot, \"soup\" points warmer than \"ice cream\".",
+        "Talk it over before you lock in. Arguing about the needle is half the fun.",
+        "On separate phones, every guesser sets their own needle and the team gets the average.",
+      ],
+      faq: [
+        ["How do you play Mind Dial?", "One player sees a hidden spot on a scale between two opposites and gives a clue. The others turn the needle to where they think it is. The closer they get, the more points the whole team scores."],
+        ["How many players can play?", "From 2 to 8, on one shared phone or each on your own phone with an invite link."],
+        ["Is it like Wavelength?", "It's our own take on the same idea: a scale, a hidden target and a clue. It's free and plays right in your browser."],
+      ],
+    },
+    mash: {
+      intro:
+        "Play MASH online free: the classic paper fortune game from school, on a sheet of notebook paper. MASH stands for Mansion, Apartment, Shack and House. Fill in four options for your honeymoon, job, pet, ride and dream date (or keep our ideas), draw the spiral, and MASH counts its way to your future. Playing as a couple? Write each other's options for a lot of laughs.",
+      howTo: [
+        "Type whose future it is, then fill in four options on each line, or tap the dice for new ideas.",
+        "Press Draw the spiral and tap Stop whenever you like. The number of rings is your magic number.",
+        "MASH counts round every option and crosses out each one it lands on, skipping lines that are already down to one.",
+        "When every line has one option left, that's your future. Share it, spin again, or do your partner's.",
+      ],
+      tips: [
+        "Mix dream options with silly ones: the funny futures are the best ones to share.",
+        "For couples: secretly write your partner's options, then let them draw the spiral.",
+      ],
+      faq: [
+        ["What does MASH stand for?", "Mansion, Apartment, Shack and House: the four places you might live. The other lines are up to you."],
+        ["How does the counting work?", "Your magic number from the spiral counts round all the options still in play, crossing out each one it lands on, until every line has one left."],
+      ],
+    },
     thisorthat: {
       intro:
         "Play This or That free online with your partner: pick the card you like more, then guess which one they picked. It's a gentle way to find out how well you know each other. Play on one phone, together online with a link, or try the Daily 5, the same five questions for everyone each day. 100 questions in five packs: Everyday, Date night, Travel, Food and Dreams.",

@@ -94,7 +94,9 @@ export type GameArt =
   | "mostlikely"
   | "memories"
   | "compatibility"
-  | "lovetester";
+  | "lovetester"
+  | "minddial"
+  | "mash";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "couples";
 
@@ -154,6 +156,8 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "xmasquiz",
   "bingo",
   "lovetester",
+  "minddial",
+  "mash",
   ...coupleIds,
 ]);
 
@@ -1601,6 +1605,42 @@ export const games: Game[] = [
       de: "Eine Retro-Liebesmaschine aus der Spielhalle: Tippt gemeinsam im Takt und seht, wie heiß die Anzeige wird, von Eiskalt bis Seelenverwandt.",
       it: "Una macchina dell'amore da sala giochi rétro: toccate a tempo insieme e guardate il misuratore scaldarsi, da Gelido ad Anime gemelle.",
       pl: "Retro automat miłości: stukajcie razem w rytm i zobaczcie, jak gorąco robi się na mierniku, od Lodowato do Bratnich dusz.",
+    },
+  },
+  {
+    id: "minddial",
+    art: "minddial",
+    category: "couples",
+    original: true,
+    name: { en: "Mind Dial", es: "Mind Dial", pt: "Mind Dial", tr: "Mind Dial", fr: "Mind Dial", de: "Mind Dial", it: "Mind Dial", pl: "Mind Dial" },
+    slug: { en: "mind-dial", es: "mind-dial", pt: "mind-dial", tr: "mind-dial", fr: "mind-dial", de: "mind-dial", it: "mind-dial", pl: "mind-dial" },
+    blurb: {
+      en: "The clue game for 2 to 8: one sees a secret spot on the dial and gives a clue, the others turn the needle. Are you on the same wavelength?",
+      es: "El juego de pistas para 2 a 8: uno ve un punto secreto en el dial y da una pista, los demás giran la aguja. ¿Están en la misma onda?",
+      pt: "O jogo de dicas para 2 a 8: um vê um ponto secreto no mostrador e dá uma dica, os outros giram o ponteiro. Vocês estão na mesma sintonia?",
+      tr: "2 ila 8 kişilik ipucu oyunu: biri kadranda gizli bir nokta görüp ipucu verir, diğerleri ibreyi çevirir. Aynı frekansta mısınız?",
+      fr: "Le jeu d'indices pour 2 à 8 : l'un voit un point secret sur le cadran et donne un indice, les autres tournent l'aiguille. Êtes-vous sur la même longueur d'onde ?",
+      de: "Das Hinweisspiel für 2 bis 8: Einer sieht einen geheimen Punkt auf der Skala und gibt einen Hinweis, die anderen drehen die Nadel. Seid ihr auf einer Wellenlänge?",
+      it: "Il gioco di indizi da 2 a 8: uno vede un punto segreto sul quadrante e dà un indizio, gli altri girano l'ago. Siete sulla stessa lunghezza d'onda?",
+      pl: "Gra we wskazówki dla 2–8 osób: jedna widzi tajny punkt na tarczy i daje wskazówkę, reszta obraca strzałkę. Czy nadajecie na tych samych falach?",
+    },
+  },
+  {
+    id: "mash",
+    art: "mash",
+    category: "couples",
+    original: true,
+    name: { en: "MASH", es: "MASH", pt: "MASH", tr: "MASH", fr: "MASH", de: "MASH", it: "MASH", pl: "MASH" },
+    slug: { en: "mash-game", es: "juego-mash", pt: "jogo-mash", tr: "mash-oyunu", fr: "jeu-mash", de: "mash-spiel", it: "gioco-mash", pl: "gra-mash" },
+    blurb: {
+      en: "The classic paper fortune game on notebook paper: fill in your options, draw the spiral and let MASH count out your future.",
+      es: "El clásico juego de papel para adivinar el futuro: escribe tus opciones, dibuja la espiral y deja que MASH cuente tu futuro.",
+      pt: "O clássico jogo de papel que adivinha o futuro: escreva suas opções, desenhe a espiral e deixe o MASH contar seu futuro.",
+      tr: "Defter sayfasında klasik kağıt fal oyunu: seçeneklerini yaz, sarmalı çiz, MASH geleceğini saysın.",
+      fr: "Le classique jeu d'avenir sur papier : écris tes choix, dessine la spirale et laisse MASH compter ton avenir.",
+      de: "Das klassische Zukunftsspiel auf Papier: Trag deine Möglichkeiten ein, zeichne die Spirale und lass MASH deine Zukunft auszählen.",
+      it: "Il classico gioco di carta per predire il futuro: scrivi le tue opzioni, disegna la spirale e lascia che MASH conti il tuo futuro.",
+      pl: "Klasyczna papierowa wróżba na kartce z zeszytu: wpisz opcje, narysuj spiralę i niech MASH odliczy twoją przyszłość.",
     },
   },
   ...coupleGames,

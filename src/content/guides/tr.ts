@@ -375,6 +375,44 @@ const tr: GuideSet = {
         ["Tek başıma oynayabilir miyim?", "Hops ile'yi seçin, diğer düğmeye Hops dokunur. Oldukça iyidir ama mükemmel değil."],
       ],
     },
+    minddial: {
+      intro:
+        "Mind Dial'ı ücretsiz oynayın: 2 ila 8 oyunculu bir ipucu oyunu. Her kart, Soğuk ve Sıcak gibi iki zıt arasında bir ölçek. Bir oyuncu hedefin nerede olduğunu gizlice görür ve ipucu verir; diğerleri ibreyi çevirip hedefi bulmaya çalışır. Puan takımındır, bu yüzden çiftler, arkadaşlar ve aile için ideal. Tek telefonu dolaştırın ya da davet bağlantısıyla ayrı telefonlarda oynayın.",
+      howTo: [
+        "Oyuncu isimlerini ekleyin (2 ila 8), 6 ya da 10 kart seçin ve Başla'ya basın.",
+        "İpucu veren telefonu alır, gizli hedefe bakar ve ölçekte o noktaya uyan bir ipucu düşünür. Sesli söyler ya da yazar.",
+        "Telefonu verin: diğerleri ipucunu okur, ibreyi hedefin olduğunu düşündükleri yere sürükler ve onaylar.",
+        "Hedef görünür: tam isabet 4, yakın 3, civarı 2 puan. İpucu veren her kartta değişir. Sonunda takımın puanları toplanır.",
+      ],
+      tips: [
+        "İyi bir ipucu arada bir yerdedir: Soğuk ile Sıcak arasında \"çorba\", \"dondurma\"dan daha sıcağı gösterir.",
+        "Onaylamadan önce tartışın. İbre üzerine konuşmak eğlencenin yarısı.",
+        "Ayrı telefonlarda herkes kendi ibresini ayarlar, takım ortalamayı alır.",
+      ],
+      faq: [
+        ["Mind Dial nasıl oynanır?", "Bir oyuncu iki zıt arasındaki ölçekte gizli bir nokta görür ve ipucu verir. Diğerleri ibreyi orada olduğunu düşündükleri yere çevirir. Ne kadar yakınsa takım o kadar çok puan alır."],
+        ["Kaç kişi oynayabilir?", "2 ila 8 kişi; tek telefonda ya da herkes kendi telefonunda davet bağlantısıyla."],
+        ["Ücretsiz mi?", "Evet, ücretsiz ve tarayıcıda; indirme ya da hesap yok."],
+      ],
+    },
+    mash: {
+      intro:
+        "MASH'i çevrimiçi ücretsiz oynayın: okul yıllarının klasik kağıt fal oyunu, bir defter sayfasında. MASH dört evdir: Malikâne, Daire, Kulübe ve Ev (İngilizce baş harfleri). Balayı, meslek, evcil hayvan, araç ve hayal buluşma için dörder seçenek yazın (ya da fikirlerimizi bırakın), sarmalı çizin, MASH sayarak geleceğinizi bulsun. Çift misiniz? Birbirinizin seçeneklerini yazın, kahkahalar garanti.",
+      howTo: [
+        "Kimin geleceği olduğunu yaz, her satıra dört seçenek doldur ya da yeni fikirler için zara dokun.",
+        "Sarmalı çiz'e bas, istediğin an Dur'a dokun. Halka sayısı sihirli sayın.",
+        "MASH tüm seçenekleri sayar, denk geldiğini çizer; tek seçeneği kalan satırları atlar.",
+        "Her satırda bir seçenek kalınca geleceğin hazır. Paylaş, tekrar döndür ya da partnerininkini yap.",
+      ],
+      tips: [
+        "Hayal seçenekleri saçma olanlarla karıştır: en komik gelecekler paylaşmaya en değer olanlardır.",
+        "Çiftler için: partnerinin seçeneklerini gizlice yaz, sarmalı o çizsin.",
+      ],
+      faq: [
+        ["MASH ne demek?", "İngilizce Mansion, Apartment, Shack ve House kelimelerinin baş harfleri: yaşayabileceğin dört yer. Diğer satırları sen seçersin."],
+        ["Sayma nasıl işliyor?", "Sihirli sayın kalan tüm seçenekleri sayar ve denk geldiğini çizer; her satırda bir seçenek kalana kadar."],
+      ],
+    },
     thisorthat: {
       intro:
         "Bu mu Şu mu oyununu partnerinle ücretsiz oyna: daha çok sevdiğin kartı seç, sonra partnerinin hangisini seçtiğini tahmin et. Birbirinizi ne kadar iyi tanıdığınızı öğrenmenin tatlı bir yolu ve çiftler için güzel bir oyun. Tek telefonda, bağlantıyla birlikte çevrimiçi oyna ya da her gün herkes için aynı beş soruluk Günün 5'ini dene. Beş pakette 100 soru: Günlük, Randevu, Seyahat, Yemek ve Hayaller.",

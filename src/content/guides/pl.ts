@@ -375,6 +375,44 @@ const pl: GuideSet = {
         ["Czy mogę grać sam?", "Wybierz Z Hopsem, a Hops zagra na drugim przycisku. Jest całkiem dobry, ale nie idealny."],
       ],
     },
+    minddial: {
+      intro:
+        "Zagraj za darmo w Mind Dial: grę we wskazówki dla 2–8 graczy. Każda karta to skala między dwoma przeciwieństwami, na przykład Zimne i Gorące. Jeden gracz w tajemnicy widzi, gdzie jest cel, i daje wskazówkę; reszta obraca strzałkę, żeby go znaleźć. Punkty zdobywa cała drużyna, więc to świetna gra dla par, przyjaciół i rodziny. Podawajcie sobie jeden telefon albo grajcie na kilku z linkiem.",
+      howTo: [
+        "Dodaj imiona (od 2 do 8), wybierz 6 albo 10 kart i naciśnij Start.",
+        "Osoba dająca wskazówkę bierze telefon, patrzy na tajny cel i wymyśla wskazówkę pasującą do tego miejsca na skali. Mówi ją na głos albo wpisuje.",
+        "Podaj dalej: reszta czyta wskazówkę, przeciąga strzałkę tam, gdzie ich zdaniem jest cel, i zatwierdza.",
+        "Pojawia się cel: 4 punkty za trafienie w dziesiątkę, 3 za blisko, 2 za prawie. Dający wskazówkę zmienia się co kartę. Na końcu sumujecie punkty drużyny.",
+      ],
+      tips: [
+        "Dobra wskazówka leży gdzieś pośrodku: między Zimnym a Gorącym „zupa” wskazuje cieplej niż „lody”.",
+        "Pogadajcie, zanim zatwierdzicie. Kłótnia o strzałkę to połowa zabawy.",
+        "Na kilku telefonach każdy ustawia swoją strzałkę, a drużyna dostaje średnią.",
+      ],
+      faq: [
+        ["Jak grać w Mind Dial?", "Jeden gracz widzi ukryty punkt na skali między dwoma przeciwieństwami i daje wskazówkę. Reszta obraca strzałkę tam, gdzie ich zdaniem jest punkt. Im bliżej, tym więcej punktów dla całej drużyny."],
+        ["Ile osób może grać?", "Od 2 do 8, na jednym telefonie albo każde na swoim z linkiem zaproszenia."],
+        ["Czy to za darmo?", "Tak, za darmo w przeglądarce, bez pobierania i konta."],
+      ],
+    },
+    mash: {
+      intro:
+        "Zagraj w MASH online za darmo: klasyczną papierową wróżbę ze szkolnej ławki, na kartce z zeszytu. MASH to angielskie inicjały czterech domów: Mansion, Apartment, Shack, House (rezydencja, mieszkanie, szałas, dom). Wpisz po cztery opcje na miesiąc miodowy, pracę, zwierzaka, pojazd i randkę marzeń (albo zostaw nasze pomysły), narysuj spiralę, a MASH odliczy twoją przyszłość. W parze? Wpiszcie sobie nawzajem opcje, śmiech gwarantowany.",
+      howTo: [
+        "Wpisz, czyja to przyszłość, i uzupełnij cztery opcje w każdej linijce albo dotknij kostki, żeby dostać nowe pomysły.",
+        "Naciśnij Narysuj spiralę, a potem Stop, kiedy chcesz. Liczba zwojów to twoja magiczna liczba.",
+        "MASH liczy po wszystkich opcjach i skreśla tę, na którą trafi, pomijając linijki z jedną opcją.",
+        "Gdy w każdej linijce zostanie jedna opcja, to twoja przyszłość. Udostępnij ją, zakręć jeszcze raz albo zrób przyszłość partnera.",
+      ],
+      tips: [
+        "Mieszaj opcje marzeń z absurdalnymi: zabawne przyszłości najlepiej się udostępnia.",
+        "W parze: w tajemnicy wpisz opcje partnera i pozwól mu narysować spiralę.",
+      ],
+      faq: [
+        ["Co znaczy MASH?", "To angielskie inicjały Mansion, Apartment, Shack i House: czterech miejsc, gdzie możesz zamieszkać. Pozostałe linijki wybierasz ty."],
+        ["Jak działa liczenie?", "Magiczna liczba odlicza po wszystkich pozostałych opcjach i skreśla tę, na którą trafi, aż w każdej linijce zostanie jedna."],
+      ],
+    },
     thisorthat: {
       intro:
         "Zagraj w Wolisz? online za darmo ze swoją drugą połówką: wybierz kartę, która bardziej ci się podoba, a potem zgadnij, co wybrała druga osoba. To łagodny sposób, żeby sprawdzić, jak dobrze się znacie. Gracie na jednym telefonie, razem online przez link albo w Codziennej piątce, czyli tych samych pięciu pytaniach dla wszystkich każdego dnia. W grze jest 100 pytań w pięciu zestawach: Codzienne, Randka, Podróże, Jedzenie i Marzenia.",
