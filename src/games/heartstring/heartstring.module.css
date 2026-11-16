@@ -23,7 +23,13 @@
   -webkit-tap-highlight-color: transparent;
 }
 :global(html.gl-full) .root {
-  min-height: calc(100dvh - 120px);
+  min-height: var(--gl-avail-h, calc(100dvh - 120px));
+  /* exactly the room there is: the level list scrolls inside instead of the game shrinking */
+  height: var(--gl-avail-h, calc(100dvh - 120px));
+}
+:global(html.gl-full) .levels {
+  min-height: 0;
+  overscroll-behavior: contain;
 }
 /* a phone on its side: the whole game fits the screen once scrolled to */
 @media (orientation: landscape) and (max-height: 520px) {
@@ -31,7 +37,7 @@
     min-height: calc(100svh - 16px);
   }
   :global(html.gl-full) .root {
-    min-height: calc(100dvh - 64px);
+    min-height: var(--gl-avail-h, calc(100dvh - 64px));
   }
   .hud {
     padding-block: 6px;
@@ -131,6 +137,13 @@
   font: 800 clamp(26px, 4.4cqi, 44px) / 1.05 var(--font-display, "Bricolage Grotesque", system-ui, sans-serif);
   color: #fff1e6;
   text-shadow: 0 0 24px rgba(255, 179, 107, 0.45);
+}
+.intro {
+  margin: 8px 0 0;
+  max-width: 62ch;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: #e6d2e4;
 }
 .total {
   padding: 8px 14px;

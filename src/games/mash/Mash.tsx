@@ -6,9 +6,10 @@ import { GameShell } from "../shared/GameShell";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { haptic, unlock } from "../shared/sfx";
 import { countOut, PER, pickIdeas, ringsAt, type Step } from "./engine";
 import { CATS, mashStrings, type CatId } from "./strings";
+import { useVelvet, velvetCss } from "../shared/velvet/Velvet";
 import m from "./mash.module.css";
 
 /**
@@ -37,6 +38,7 @@ function spiralPath(rings: number, size: number) {
 }
 
 export function Mash({ locale }: { locale: Locale }) {
+  const vel = useVelvet("mash");
   const x = mashStrings(locale);
   const [screen, setScreen] = useState<Screen>("setup");
   const [name, setName] = useState("");
@@ -105,7 +107,7 @@ export function Mash({ locale }: { locale: Locale }) {
     const tick = () => {
       const r = ringsAt(performance.now() - spinStart.current);
       setRings((v) => {
-        if (v !== r) sfx.pop(2);
+        if (v !== r) vel.sfx.tap();
         return r;
       });
       raf.current = requestAnimationFrame(tick);
@@ -119,7 +121,7 @@ export function Mash({ locale }: { locale: Locale }) {
     setRings(n);
     setMagic(n);
     haptic(20);
-    sfx.flag();
+    vel.sfx.pick();
     const { steps, left: lf } = countOut(n);
     setScreen("count");
     // the counting: highlight each option passed, cross out every n-th; about 7 seconds at most
@@ -136,7 +138,7 @@ export function Mash({ locale }: { locale: Locale }) {
         setTimeout(() => {
           crossed.add(s.out);
           setOut(new Set(crossed));
-          sfx.pop(3);
+          vel.sfx.tap();
         }, t),
       );
       t += per * 1.5;
@@ -151,7 +153,7 @@ export function Mash({ locale }: { locale: Locale }) {
     setScreen("result");
     recordGame(profile ?? loadProfile(), { won: true, score: 120, difficulty: "mash", daily: null, practice: false });
     setProfile(loadProfile());
-    sfx.win();
+    vel.sfx.done();
     particles.current?.fireworks();
     say("win", x.hopsDone);
   };
@@ -164,7 +166,7 @@ export function Mash({ locale }: { locale: Locale }) {
 
   const shuffle = (c: Exclude<CatId, "home">) => {
     setOpts({ ...opts, [c]: pickIdeas(x.ideas[c], PER, Math.random) });
-    sfx.pop(2);
+    vel.sfx.tap();
   };
   const values = (lf: number[]) => Object.fromEntries(CATS.map((c, l) => [c, opts[c][lf[l]]?.trim() || "?"])) as Record<CatId, string>;
 
@@ -340,6 +342,9 @@ export function Mash({ locale }: { locale: Locale }) {
       teach={null}
       together
       edge
+      noCoach
+      look={vel.look}
+      lookStyle={vel.style}
     >
       <div className={m.root} data-screen={screen}>
         <div className={m.paper}>{body}</div>

@@ -102,10 +102,31 @@ type Props = {
   noCoach?: boolean;
   /** A class on the frame that restyles its cards and buttons (the game's own colours through the theme tokens). */
   look?: string;
+  /** CSS variables for that look (the couples games' theme colours), set on the frame so its cards inherit them. */
+  lookStyle?: CSSProperties;
   /** The game picks its mode on its own screen (Ragdoll Ruckus' title menu): no mode switch in the top bar. */
   hideModes?: boolean;
   /** The game has its own sound and music switches: none under the game. */
   noAudio?: boolean;
+  /**
+   * Draw the end card in the game's own look (the couples games): the shell still works out XP, badges,
+   * rewards, share and the sponsor line and hands them over as ready-made parts.
+   */
+  endSkin?: (parts: EndParts) => ReactNode;
+};
+
+/** The pieces of the end card for a game that draws its own (`endSkin`). */
+export type EndParts = {
+  end: EndCard;
+  /** XP, level-up, new best and badge pills. */
+  badges: ReactNode;
+  /** A new reward, if one was unlocked. */
+  rewards: ReactNode;
+  share: ReactNode;
+  /** See the board, sponsor, report and embed credit. */
+  foot: ReactNode;
+  /** The next goal line, if any. */
+  goal: string | null;
 };
 
 /** The notch and home-bar space (top + bottom) that the full-screen root leaves free, measured with a probe. */
@@ -209,6 +230,7 @@ export function GameShell(p: Props) {
         if (fit.style.transform !== (whole ? "none" : "")) fit.style.transform = whole ? "none" : "";
         if (whole || !html.classList.contains("gl-full")) {
           if (fit.style.getPropertyValue("--fit")) fit.style.removeProperty("--fit");
+          if (fit.style.getPropertyValue("--gl-avail-h")) fit.style.removeProperty("--gl-avail-h");
           if (html.classList.contains("gl-tall")) html.classList.remove("gl-tall");
           return;
         }
@@ -222,6 +244,10 @@ export function GameShell(p: Props) {
         const availH =
           window.innerHeight - insets - 12 - others - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
         const availW = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        // games that fill the frame (edge) size their root from this, so they match the room exactly and are
+        // never shrunk with a gap round them: `min-height: var(--gl-avail-h, …)` under html.gl-full
+        const avail = `${Math.max(240, Math.floor(availH))}px`;
+        if (fit.style.getPropertyValue("--gl-avail-h") !== avail) fit.style.setProperty("--gl-avail-h", avail);
         // DOM boards may also grow (up to 1.4×) to use a big screen; canvas games only shrink, since they draw
         // at their own size and would blur
         const canvas = [...fit.querySelectorAll("canvas")].some((c) => c.offsetWidth * c.offsetHeight > 40000);
@@ -450,8 +476,8 @@ export function GameShell(p: Props) {
       className={`${ms.root} ${s.root}${p.look ? ` ${p.look}` : ""}`}
       data-hop-off={hopOff || undefined}
       style={
-        accent
-          ? ({ "--splash": accent.accent, "--splash-text": accent.accent, "--on-splash": accent.onAccent } as CSSProperties)
+        accent || p.lookStyle
+          ? ({ ...p.lookStyle, ...(accent ? { "--splash": accent.accent, "--splash-text": accent.accent, "--on-splash": accent.onAccent } : {}) } as CSSProperties)
           : undefined
       }
     >
@@ -502,7 +528,44 @@ export function GameShell(p: Props) {
         </div>
         {p.overlay}
 
-        {p.end && p.profile && !peeking && (
+        {p.end && p.profile && !peeking && p.endSkin && (
+          <div ref={endRef} className={`${ms.end} ${ms.endSheet}`} role="dialog" aria-label={p.end.title} data-fixed={endFixed || undefined} data-skin>
+            {p.endSkin({
+              end: p.end,
+              goal: goal ? t.nextHat(goal) : null,
+              badges: (
+                <div className={ms.badges} data-skin-badges>
+                  <span className={ms.xpBadge}>{t.xpGained(p.end.xp)}</span>
+                  {p.end.leveled && <span className={ms.hotBadge}>{t.levelUp(lvl.level)}</span>}
+                  {p.end.newBest && <span className={ms.hotBadge}>{t.newBest}</span>}
+                  {roundAch.map((id) => (
+                    <span key={id} className={ms.hatBadge}>
+                      {achNames[id]?.[0] ?? id}
+                    </span>
+                  ))}
+                </div>
+              ),
+              rewards: <RewardUnlock key={p.end.title} locale={p.locale} items={newRewards(p.profile?.xp ?? 0, p.end.xp, roundAch)} />,
+              share: (
+                <ShareButton
+                  locale={p.locale}
+                  end={p.end}
+                  together={p.together}
+                  modeLabel={p.mode === "daily" ? t.dailyTitle(dailyNumber()) : (p.modes.find((m) => m.id === p.mode)?.label ?? "")}
+                />
+              ),
+              foot: (
+                <div className={s.endFoot} data-skin-foot>
+                  <SeeBoardButton locale={p.locale} onClick={() => setPeeking(true)} />
+                  <SponsorEndBrand locale={p.locale} />
+                  <EndReportLink locale={p.locale} />
+                  <EmbedEndBrand locale={p.locale} />
+                </div>
+              ),
+            })}
+          </div>
+        )}
+        {p.end && p.profile && !peeking && !p.endSkin && (
           <div ref={endRef} className={`${ms.end} ${ms.endSheet}`} role="dialog" aria-label={p.end.title} data-fixed={endFixed || undefined}>
             <div className={`${ms.card} ${ms.endCard}`} data-result={p.end.result === "won" ? "won" : "lost"}>
               <div className={s.endHead}>

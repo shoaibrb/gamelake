@@ -283,6 +283,25 @@ screens zoom to ≥ 26 px tiles and follow the pair), `Heartstring.tsx` (modes T
 `gl-heartstring` (best stars per level, a level opens when the one before is done). Online is not built yet (planned: each browser runs
 its own lantern and reports it, like Drift). Worlds 2–3 (Clockwork Tower, Snowy Pass) show as "Coming soon".
 
+## Couples games: Velvet look and music (16 Nov 2026)
+Every couples game (the 16 decks, This or That, Draw Together, Love Tester, Mind Dial, MASH, Heartstring, Compatibility) has its own
+cards and music instead of GameLake's standard ones (Shoaib: "like Ragdoll Ruckus and Rooftop Scramble"). Kit in `src/games/shared/velvet/`:
+`themes.ts` (`VELVET[id]`: material `arch` satin/letter/candle/neon/film/blossom/starlight, colours, floating motif, music spec),
+`Velvet.tsx` (`useVelvet(id)` → theme, `look`/`style` for GameShell, soft `sfx`, plays the game's track; `VelvetRoot` (full-frame backdrop
++ motif), `VelvetTitle` (the pre-game card and menu: title, tagline, 3 steps, Music/Sound switches, `VGroup`/`VChoice` options, Play),
+`velvetEnd(locale)` for GameShell's new `endSkin` prop (the shell still supplies XP, badges, rewards, share, sponsor), `velvetCss.online`
+for OnlineOverlay's `look`), `romance.ts` (`romanceTrack(spec)`: one synthesized band with a long soft reverb; each game its own key,
+chords, tempo, metre, comp instrument, lead and groove; intensity 1 = rest, used by Love Tester's rounds), `vsfx.ts` (pick, next, reveal,
+match, miss, done, tap in the game's key), `steps.ts` (title-card lines for the non-deck games). Games pass `edge noCoach look lookStyle`
+to GameShell (no standard How to play card). The deck CSS (`couples/couples.module.css`, also used by This or That) reads only `--v-*`
+variables and `composes` the Velvet buttons. Own-look games (Love Tester, Mind Dial, MASH, Heartstring, Compatibility) keep their own
+setup/result screens and get the music, effects, no coach and themed online cards (`/home/claude/tools/velvetize.py` did that).
+A new couples game = an entry in `VELVET` (+ its own music spec) and the kit. Check tracks with an OfflineAudioContext render (no NaN,
+RMS about 0.03 like the other games' music).
+Full screen (all games): GameShell sets `--gl-avail-h` on the fit box (the exact room under the bar); edge games size their root with
+`:global(html.gl-full) .root { min-height: var(--gl-avail-h, …) }` so they fill the frame instead of being shrunk with a gap round them,
+and long screens (MASH, Heartstring's level list) set `height` to it and scroll inside.
+
 ## Hopsketch (Guess the Drawing, Nov 2026)
 `src/games/hopsketch/`: 2–8 players take turns drawing a word while the others guess. `engine.ts` is shared with the
 clockless table plugin (`tables/src/plugins/hopsketch.ts`, `hz: 0`; its `flushAt` returns the next timer, word pick, hints

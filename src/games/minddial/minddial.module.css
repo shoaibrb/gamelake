@@ -23,7 +23,7 @@
   -webkit-user-select: none;
 }
 :global(html.gl-full) .root {
-  min-height: calc(100dvh - 120px);
+  min-height: var(--gl-avail-h, calc(100dvh - 120px));
 }
 .stat {
   font-family: var(--font-display, "Bricolage Grotesque", system-ui, sans-serif);

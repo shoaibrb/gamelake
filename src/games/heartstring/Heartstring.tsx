@@ -6,11 +6,12 @@ import { GameShell } from "../shared/GameShell";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { haptic, unlock } from "../shared/sfx";
 import { newGame, NO_INPUT, parse, step, STEP, starsOf, type Game, type Input, type Level } from "./engine";
 import { BLU, drawLive, drawSky, drawStatic, drawThumb, makeView, ROSA, type View } from "./draw";
 import { WORLD1 } from "./levels";
 import { hsStrings } from "./strings";
+import { useVelvet, velvetCss } from "../shared/velvet/Velvet";
 import s from "./heartstring.module.css";
 
 /**
@@ -78,6 +79,7 @@ function Thumb({ lv }: { lv: Level }) {
 }
 
 export function Heartstring({ locale }: { locale: Locale }) {
+  const vel = useVelvet("heartstring");
   const x = hsStrings(locale);
   const [mode, setMode] = useState<Mode>("duo");
   const [screen, setScreen] = useState<Screen>("levels");
@@ -170,7 +172,7 @@ export function Heartstring({ locale }: { locale: Locale }) {
     const p = profile ?? loadProfile();
     recordGame(p, { won: true, score: 100 + st * 50 + Math.max(0, Math.round(120 - g.t)), difficulty: `heartstring-${modeRef.current}`, daily: null, practice: false });
     setProfile(loadProfile());
-    sfx.win();
+    vel.sfx.done();
     haptic(30);
     particles.current?.fireworks();
     const all = LEVELS.every((l) => next[l.id] !== undefined);
@@ -261,16 +263,15 @@ export function Heartstring({ locale }: { locale: Locale }) {
           acc -= STEP;
           step(g, read());
           for (const ev of g.events) {
-            if (ev === "jumpA" || ev === "jumpB") sfx.tap();
-            else if (ev === "star") {
-              sfx.flag();
+            if (ev === "star") {
+              vel.sfx.reveal();
               haptic(15);
               setQuip(x.hopsStar);
             } else if (ev === "ouch") {
-              sfx.boom();
+              vel.sfx.miss();
               haptic(40);
               say("nervous", x.hopsOuch);
-            } else if (ev === "plate") sfx.pop(2);
+            } else if (ev === "plate") vel.sfx.tap();
             else if (ev === "win") finishRef.current(g);
           }
           if (g.done) break;
@@ -380,6 +381,7 @@ export function Heartstring({ locale }: { locale: Locale }) {
         <div>
           <span className={s.kicker}>{x.world}</span>
           <h2 className={s.worldTitle}>{x.worldName}</h2>
+          <p className={s.intro}>{x.help}</p>
         </div>
         <span className={s.total}>
           <b>★</b> {x.starsOf(totalStars, LEVELS.length * 3)}
@@ -573,6 +575,9 @@ export function Heartstring({ locale }: { locale: Locale }) {
       }
       together
       edge
+      noCoach
+      look={vel.look}
+      lookStyle={vel.style}
     >
       <div className={s.root} data-screen={screen} data-coarse={coarse ? "1" : undefined}>
         {screen === "levels" ? levelsScreen : playScreen}

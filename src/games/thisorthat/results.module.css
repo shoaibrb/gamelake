@@ -1,17 +1,14 @@
-.results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; text-align: left; }
-.box { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 14px; background: #0b1a22; border: 2px solid transparent; min-width: 0; }
-.box.ok { border-color: rgba(200, 245, 59, 0.55); }
-.name { font-size: 0.9rem; font-weight: 800; color: #fff; }
+/* The reveal boxes (This or That and the couples guess decks), in the deck's own colours (Velvet --v-* variables). */
+.results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; text-align: left; }
+.box { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: calc(var(--v-radius, 14px) * 0.7); background: color-mix(in srgb, var(--v-ink, #fff) 8%, transparent); border: 1.5px solid color-mix(in srgb, var(--v-ink, #fff) 14%, transparent); min-width: 0; color: var(--v-ink, #fff); }
+.box.ok { border-color: var(--v-accent, #c8f53b); box-shadow: 0 0 16px color-mix(in srgb, var(--v-accent, #c8f53b) 25%, transparent); }
+.name { font-size: 0.92rem; font-weight: 800; }
 .row { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.row small { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em; color: #9db7bf; }
-.row span { display: block; font-weight: 800; font-size: 0.92rem; color: #eaf4f5; overflow-wrap: anywhere; line-height: 1.25; }
+.row small { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em; color: var(--v-soft, #9db7bf); }
+.row span { display: block; font-weight: 800; font-size: 0.95rem; overflow-wrap: anywhere; line-height: 1.25; }
 .mark { font-style: normal; font-weight: 900; margin-left: 6px; }
-.ok .mark { color: #c8f53b; }
-.no .mark { color: #ff8fa3; }
-.verdict { margin-top: 2px; font-style: normal; font-size: 0.8rem; font-weight: 800; }
-.ok .verdict { color: #c8f53b; }
-.no .verdict { color: #9db7bf; }
-@media (max-width: 360px) {
-  .box { padding: 8px 9px; }
-  .row span { font-size: 0.86rem; }
-}
+.ok .mark { color: var(--v-accent, #c8f53b); }
+.no .mark { color: var(--v-soft, #ff8fa3); }
+.verdict { margin-top: 2px; font-style: normal; font-size: 0.82rem; font-weight: 800; }
+.ok .verdict { color: var(--v-accent, #c8f53b); }
+.no .verdict { color: var(--v-soft, #9db7bf); }

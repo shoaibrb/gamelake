@@ -1,0 +1,790 @@
+/* Velvet: the couples games' own frame, title card, end card and online cards. Colours come from the game's theme
+   (--v-* set on the GameShell root through `lookStyle`), shapes and type from its material (a_satin, a_letter …). */
+
+/* ---------- materials ---------- */
+.look {
+  --v-title-font: "Fraunces", Georgia, "Times New Roman", serif;
+  --v-title-weight: 700;
+  --v-title-style: normal;
+  --v-title-case: none;
+  --v-title-track: -0.01em;
+  --v-radius: 22px;
+  --v-btn-radius: 999px;
+  --v-panel: rgba(255, 255, 255, 0.07);
+  --v-panel-ink: var(--v-ink);
+  --v-panel-soft: var(--v-soft);
+  --v-panel-edge: rgba(255, 255, 255, 0.14);
+  --v-choice: rgba(255, 255, 255, 0.06);
+  --v-choice-edge: rgba(255, 255, 255, 0.16);
+  --splash: var(--v-accent);
+  --on-splash: var(--v-on-accent);
+  --splash-text: var(--v-accent);
+  --card-scrim: color-mix(in srgb, var(--v-bg3) 72%, transparent);
+}
+.a_satin {
+  --v-title-style: normal;
+}
+.a_letter {
+  --v-title-font: "Caveat", "Patrick Hand", "Segoe Print", cursive;
+  --v-title-weight: 700;
+  --v-radius: 6px;
+  --v-btn-radius: 10px;
+  --v-panel: var(--v-card);
+  --v-panel-ink: var(--v-card-ink);
+  --v-panel-soft: color-mix(in srgb, var(--v-card-ink) 65%, transparent);
+  --v-panel-edge: color-mix(in srgb, var(--v-card-ink) 22%, transparent);
+  --v-choice: transparent;
+  --v-choice-edge: color-mix(in srgb, var(--v-card-ink) 30%, transparent);
+}
+.a_candle {
+  --v-title-style: italic;
+  --v-title-weight: 600;
+  --v-radius: 14px;
+  --v-btn-radius: 4px;
+  --v-panel: rgba(20, 8, 4, 0.55);
+  --v-panel-edge: color-mix(in srgb, var(--v-accent) 55%, transparent);
+  --v-choice: rgba(255, 220, 160, 0.05);
+  --v-choice-edge: color-mix(in srgb, var(--v-accent) 35%, transparent);
+}
+.a_neon {
+  --v-title-font: var(--font-display, "Bricolage Grotesque"), "Arial Black", system-ui, sans-serif;
+  --v-title-weight: 800;
+  --v-title-case: uppercase;
+  --v-title-track: 0.04em;
+  --v-radius: 18px;
+  --v-btn-radius: 14px;
+  --v-panel: rgba(0, 0, 0, 0.35);
+  --v-panel-edge: color-mix(in srgb, var(--v-accent) 60%, transparent);
+  --v-choice: rgba(0, 0, 0, 0.25);
+  --v-choice-edge: color-mix(in srgb, var(--v-accent2) 45%, transparent);
+}
+.a_film {
+  --v-title-font: "Caveat", "Patrick Hand", "Segoe Print", cursive;
+  --v-title-weight: 700;
+  --v-radius: 8px;
+  --v-btn-radius: 16px;
+  --v-panel: var(--v-card);
+  --v-panel-ink: var(--v-card-ink);
+  --v-panel-soft: color-mix(in srgb, var(--v-card-ink) 62%, transparent);
+  --v-panel-edge: rgba(0, 0, 0, 0.08);
+  --v-choice: color-mix(in srgb, var(--v-card-ink) 6%, transparent);
+  --v-choice-edge: color-mix(in srgb, var(--v-card-ink) 18%, transparent);
+}
+.a_blossom {
+  --v-title-font: "Dancing Script", "Brush Script MT", cursive;
+  --v-title-weight: 700;
+  --v-radius: 30px;
+  --v-btn-radius: 999px;
+  --v-panel: rgba(255, 255, 255, 0.12);
+  --v-panel-edge: rgba(255, 255, 255, 0.28);
+  --v-choice: rgba(255, 255, 255, 0.1);
+  --v-choice-edge: rgba(255, 255, 255, 0.22);
+}
+.a_starlight {
+  --v-title-weight: 500;
+  --v-title-track: 0.01em;
+  --v-radius: 20px;
+  --v-btn-radius: 999px;
+  --v-panel: rgba(255, 255, 255, 0.06);
+  --v-panel-edge: color-mix(in srgb, var(--v-accent) 40%, transparent);
+  --v-choice: rgba(255, 255, 255, 0.05);
+  --v-choice-edge: color-mix(in srgb, var(--v-accent) 28%, transparent);
+}
+
+/* ---------- the frame ---------- */
+.root {
+  container-type: inline-size;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: clamp(560px, calc(100svh - 230px), 860px);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(14px, 2.6cqi, 30px);
+  border-radius: inherit;
+  overflow: hidden;
+  color: var(--v-ink);
+  font-family: var(--font-sans, Figtree, system-ui, sans-serif);
+  background:
+    radial-gradient(60% 50% at 50% 0%, var(--v-glow), transparent 70%),
+    radial-gradient(50% 40% at 90% 100%, color-mix(in srgb, var(--v-accent2) 18%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--v-bg1) 0%, var(--v-bg2) 55%, var(--v-bg3) 100%);
+  -webkit-tap-highlight-color: transparent;
+}
+:global(html.gl-full) .root {
+  min-height: var(--gl-avail-h, calc(100dvh - 120px));
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .root {
+    min-height: calc(100svh - 16px);
+  }
+}
+.root > :not(.motif) {
+  position: relative;
+  z-index: 1;
+}
+.motif {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  color: var(--v-accent);
+  overflow: hidden;
+}
+.motif svg {
+  position: absolute;
+  opacity: 0.14;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+.motif svg:nth-child(3n) {
+  color: var(--v-accent2);
+}
+@keyframes drift {
+  0% {
+    transform: translate(0, 0) rotate(-8deg);
+    opacity: 0.08;
+  }
+  50% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: translate(18px, -40px) rotate(12deg);
+    opacity: 0.1;
+  }
+}
+
+/* a title card laid over a game that keeps its board mounted (Draw Together) */
+.cover {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  border-radius: inherit;
+  overflow: auto;
+}
+.cover > .root {
+  min-height: 100%;
+}
+
+/* ---------- title card (pre-game menu) ---------- */
+.title {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 3cqi, 36px);
+  align-items: center;
+}
+@container (min-width: 760px) {
+  .title {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+}
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.heroGo {
+  align-self: flex-start;
+  margin-top: 12px;
+  min-width: min(320px, 100%);
+}
+.title:not(:has(.menu)) {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 760px;
+}
+@container (max-width: 560px) {
+  .heroGo {
+    align-self: stretch;
+  }
+}
+.emblem {
+  width: clamp(54px, 9cqi, 84px);
+}
+.emblem svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.kicker {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--v-accent);
+}
+.name {
+  margin: 0;
+  font-family: var(--v-title-font);
+  font-weight: var(--v-title-weight);
+  font-style: var(--v-title-style);
+  text-transform: var(--v-title-case);
+  letter-spacing: var(--v-title-track);
+  font-size: clamp(36px, 6.6cqi, 72px);
+  line-height: 1;
+  text-wrap: balance;
+  color: var(--v-ink);
+  text-shadow: 0 0 30px color-mix(in srgb, var(--v-accent) 35%, transparent);
+}
+.a_neon .name {
+  font-size: clamp(30px, 5.4cqi, 60px);
+  text-shadow:
+    0 0 6px var(--v-accent),
+    0 0 18px var(--v-accent),
+    0 0 40px color-mix(in srgb, var(--v-accent) 60%, transparent);
+}
+.a_blossom .name,
+.a_letter .name,
+.a_film .name {
+  font-size: clamp(42px, 7.6cqi, 84px);
+}
+.tagline {
+  margin: 0;
+  max-width: 46ch;
+  font-size: clamp(15px, 1.9cqi, 18px);
+  line-height: 1.45;
+  color: var(--v-soft);
+}
+.steps {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+.num {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 800 0.82rem/1 var(--font-sans, Figtree, system-ui, sans-serif);
+  color: var(--v-on-accent);
+  background: var(--v-accent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--v-accent) 50%, transparent);
+}
+.switches {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+.switch {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--v-ink) 22%, transparent);
+  background: transparent;
+  color: var(--v-soft);
+  font: 700 0.84rem/1 var(--font-sans, Figtree, system-ui, sans-serif);
+  cursor: pointer;
+}
+.switch svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.switch[aria-pressed="true"] {
+  color: var(--v-on-accent);
+  background: var(--v-accent);
+  border-color: transparent;
+}
+
+/* the menu panel */
+.menu {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(16px, 2.6cqi, 26px);
+  border-radius: var(--v-radius);
+  background: var(--v-panel);
+  color: var(--v-panel-ink);
+  border: 1px solid var(--v-panel-edge);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+.menu:empty {
+  display: none;
+}
+.a_letter .menu {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 27px, color-mix(in srgb, var(--v-accent2) 30%, transparent) 27px 28px),
+    var(--v-card);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05), 0 18px 40px rgba(0, 0, 0, 0.3);
+  transform: rotate(-0.6deg);
+}
+.a_film .menu {
+  padding-top: 26px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+  transform: rotate(0.6deg);
+}
+.a_film .menu::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 110px;
+  height: 26px;
+  margin-left: -55px;
+  background: color-mix(in srgb, var(--v-accent) 45%, rgba(255, 255, 255, 0.5));
+  transform: rotate(-3deg);
+  opacity: 0.85;
+}
+.a_candle .menu {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3), 0 0 50px color-mix(in srgb, var(--v-accent) 18%, transparent), 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+.a_neon .menu {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--v-accent) 50%, transparent), 0 0 30px color-mix(in srgb, var(--v-accent) 30%, transparent), inset 0 0 30px color-mix(in srgb, var(--v-accent) 10%, transparent);
+}
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.groupLabel {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--v-panel-soft);
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, auto-fit), minmax(118px, 1fr));
+  gap: 8px;
+}
+.choice {
+  appearance: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 58px;
+  padding: 8px 10px;
+  border-radius: calc(var(--v-radius) * 0.6);
+  border: 1.5px solid var(--v-choice-edge);
+  background: var(--v-choice);
+  color: var(--v-panel-ink);
+  font: inherit;
+  text-align: center;
+  transition: transform 0.12s, border-color 0.12s, background 0.12s, box-shadow 0.12s;
+}
+.choice b {
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.choice small {
+  font-size: 0.74rem;
+  line-height: 1.3;
+  color: var(--v-panel-soft);
+  text-wrap: balance;
+}
+.choice:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--v-accent) 70%, transparent);
+}
+.choice[aria-pressed="true"] {
+  border-color: var(--v-accent);
+  background: color-mix(in srgb, var(--v-accent) 18%, var(--v-choice));
+  box-shadow: 0 0 0 1px var(--v-accent), 0 8px 22px color-mix(in srgb, var(--v-accent) 25%, transparent);
+}
+.a_letter .choice[aria-pressed="true"],
+.a_film .choice[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--v-accent) 14%, transparent);
+  box-shadow: 0 0 0 1px var(--v-accent);
+}
+.a_neon .choice[aria-pressed="true"] {
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0 0 1px var(--v-accent), 0 0 18px color-mix(in srgb, var(--v-accent) 50%, transparent), inset 0 0 12px color-mix(in srgb, var(--v-accent) 25%, transparent);
+}
+.a_candle .choice b {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+}
+.field {
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: calc(var(--v-radius) * 0.5);
+  border: 1.5px solid var(--v-choice-edge);
+  background: var(--v-choice);
+  color: var(--v-panel-ink);
+  font: 600 1rem var(--font-sans, Figtree, system-ui, sans-serif);
+  width: 100%;
+  box-sizing: border-box;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--v-accent);
+}
+
+/* ---------- buttons ---------- */
+.go,
+.ghost {
+  appearance: none;
+  cursor: pointer;
+  font: 800 1.06rem/1 var(--font-sans, Figtree, system-ui, sans-serif);
+  transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
+}
+.go {
+  min-height: 54px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: var(--v-btn-radius);
+  color: var(--v-on-accent);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, var(--v-accent), color-mix(in srgb, var(--v-accent) 72%, #000));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 10px 26px color-mix(in srgb, var(--v-accent) 40%, transparent);
+}
+.go:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+.go:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.go:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ghost {
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: var(--v-btn-radius);
+  border: 1.5px solid var(--v-choice-edge);
+  background: var(--v-choice);
+  color: var(--v-panel-ink);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.ghost:hover:not(:disabled) {
+  border-color: var(--v-accent);
+}
+.ghost:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+/* letter: a wax seal */
+.a_letter .go {
+  background: radial-gradient(120% 140% at 30% 25%, color-mix(in srgb, var(--v-accent) 70%, #fff), var(--v-accent) 45%, color-mix(in srgb, var(--v-accent) 60%, #000));
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25), inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 6px 14px rgba(0, 0, 0, 0.28);
+  font-family: "Caveat", cursive;
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
+}
+/* candle: a gold ribbon */
+.a_candle .go {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 50%, 100% 100%, 0 100%, 14px 50%);
+  padding: 0 40px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--v-accent) 60%, #fff), var(--v-accent) 45%, color-mix(in srgb, var(--v-accent) 65%, #000));
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.2rem;
+  box-shadow: none;
+  filter: drop-shadow(0 8px 18px color-mix(in srgb, var(--v-accent) 35%, transparent));
+}
+/* neon: a lit tube */
+.a_neon .go {
+  background: var(--v-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--v-accent) 60%, #fff), 0 0 18px var(--v-accent), 0 0 44px color-mix(in srgb, var(--v-accent) 60%, transparent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.a_neon .ghost {
+  background: transparent;
+  border: 1.5px solid var(--v-accent2);
+  color: var(--v-accent2);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--v-accent2) 40%, transparent);
+}
+/* film: a chunky snapshot button */
+.a_film .go {
+  background: var(--v-accent);
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--v-accent) 55%, #000), 0 12px 24px rgba(0, 0, 0, 0.25);
+}
+.a_film .go:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--v-accent) 55%, #000);
+}
+/* blossom: a soft petal */
+.a_blossom .go {
+  background: linear-gradient(180deg, #fff 0%, var(--v-accent) 70%);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--v-accent) 45%, transparent), inset 0 -3px 8px color-mix(in srgb, var(--v-accent) 60%, #000 10%);
+  font-family: "Dancing Script", cursive;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+/* starlight: glass with a bright edge */
+.a_starlight .go {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--v-accent) 85%, #fff), var(--v-accent));
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5), 0 0 30px color-mix(in srgb, var(--v-accent) 45%, transparent);
+}
+.go:focus-visible,
+.ghost:focus-visible,
+.choice:focus-visible,
+.switch:focus-visible {
+  outline: 3px solid var(--v-accent2);
+  outline-offset: 2px;
+}
+
+/* ---------- end card ---------- */
+.endCard {
+  position: relative;
+  width: min(480px, 100%);
+  box-sizing: border-box;
+  margin: auto;
+  padding: 28px 24px 18px;
+  border-radius: calc(var(--v-radius) + 4px);
+  text-align: center;
+  color: var(--v-ink);
+  background:
+    radial-gradient(80% 60% at 50% 0%, var(--v-glow), transparent 70%),
+    linear-gradient(180deg, var(--v-bg2), var(--v-bg3));
+  border: 1px solid color-mix(in srgb, var(--v-accent) 45%, transparent);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 60px color-mix(in srgb, var(--v-accent) 18%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  animation: rise 0.4s cubic-bezier(0.2, 1.2, 0.4, 1);
+}
+.a_letter .endCard,
+.a_film .endCard {
+  color: var(--v-card-ink);
+  background: var(--v-card);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+.a_letter .endCard .endBody,
+.a_film .endCard .endBody,
+.a_letter .endCard .endCells dt,
+.a_film .endCard .endCells dt,
+.a_letter .endCard .endGoal,
+.a_film .endCard .endGoal {
+  color: color-mix(in srgb, var(--v-card-ink) 65%, transparent);
+}
+.a_letter .endCard .ghost,
+.a_film .endCard .ghost {
+  color: var(--v-card-ink);
+  border-color: color-mix(in srgb, var(--v-card-ink) 25%, transparent);
+  background: transparent;
+}
+.endGlow {
+  position: absolute;
+  inset: -40% -20% auto;
+  height: 70%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--v-accent) 25%, transparent), transparent);
+  pointer-events: none;
+}
+.endTitle {
+  margin: 0;
+  font-family: var(--v-title-font);
+  font-weight: var(--v-title-weight);
+  font-style: var(--v-title-style);
+  text-transform: var(--v-title-case);
+  font-size: clamp(30px, 6vw, 44px);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.a_neon .endTitle {
+  font-size: clamp(24px, 5vw, 34px);
+  text-shadow: 0 0 10px var(--v-accent), 0 0 26px color-mix(in srgb, var(--v-accent) 60%, transparent);
+}
+.endBody {
+  margin: 0;
+  color: var(--v-soft);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.endStars {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.endStars svg {
+  width: 38px;
+  height: 38px;
+  fill: rgba(255, 255, 255, 0.18);
+}
+.endStars svg[data-on] {
+  fill: #ffd76b;
+  filter: drop-shadow(0 0 10px rgba(255, 215, 107, 0.7));
+  animation: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.endCells {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+}
+.endCells div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.endCells dt {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--v-soft);
+}
+.endCells dd {
+  margin: 0;
+  font-family: var(--v-title-font);
+  font-weight: var(--v-title-weight);
+  font-size: 1.5rem;
+  color: var(--v-accent);
+}
+.endBadges {
+  display: flex;
+  justify-content: center;
+}
+.endGoal {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--v-soft);
+}
+.endActions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+.endRow {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+.endRow .ghost {
+  flex: 1;
+}
+.share :global(button) {
+  min-height: 46px;
+  min-width: 46px;
+  border-radius: var(--v-btn-radius);
+  border: 1.5px solid var(--v-choice-edge);
+  background: var(--v-choice);
+  color: inherit;
+}
+.endFoot {
+  font-size: 0.85rem;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* ---------- online cards in the game's look ---------- */
+.online {
+  background: color-mix(in srgb, var(--v-bg3) 60%, transparent);
+}
+.online :global([data-ol="card"]) {
+  background: radial-gradient(80% 60% at 50% 0%, var(--v-glow), transparent 70%), linear-gradient(180deg, var(--v-bg2), var(--v-bg3));
+  color: var(--v-ink);
+  border: 1px solid color-mix(in srgb, var(--v-accent) 45%, transparent);
+  border-radius: calc(var(--v-radius) + 4px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+.online :global([data-ol="title"]) {
+  font-family: var(--v-title-font);
+  font-weight: var(--v-title-weight);
+  font-style: var(--v-title-style);
+  text-transform: var(--v-title-case);
+  font-size: clamp(26px, 4.4vw, 36px);
+  color: var(--v-ink);
+}
+.online :global([data-ol="choice"]) {
+  background: var(--v-choice);
+  border: 1.5px solid var(--v-choice-edge);
+  border-radius: calc(var(--v-radius) * 0.6);
+  color: var(--v-ink);
+}
+.online :global([data-ol="choice"]:hover),
+.online :global([data-ol="choice"][data-hot]) {
+  border-color: var(--v-accent);
+  background: color-mix(in srgb, var(--v-accent) 16%, transparent);
+}
+.online :global([data-ol="choice"]) small,
+.online :global([data-ol="waiting"]),
+.online :global([data-ol="cancel"]) {
+  color: var(--v-soft);
+}
+.online :global([data-ol="ico"]) {
+  background: color-mix(in srgb, var(--v-accent) 20%, transparent);
+  color: var(--v-accent);
+}
+.online :global([data-ol="go"]) {
+  background: var(--v-accent);
+  color: var(--v-on-accent);
+  border-radius: var(--v-btn-radius);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--v-accent) 40%, transparent);
+}
+.online :global([data-ol="ghost"]) {
+  background: transparent;
+  color: var(--v-ink);
+  border: 1.5px solid var(--v-choice-edge);
+  border-radius: var(--v-btn-radius);
+}
+.online :global([data-ol="code"]),
+.online :global([data-ol="input"]) {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1.5px dashed color-mix(in srgb, var(--v-accent) 50%, transparent);
+  color: var(--v-ink);
+  border-radius: 12px;
+}
+.online :global([data-ol="optname"]) {
+  color: var(--v-accent);
+}
+.online :global([data-ol="pill"]) {
+  background: var(--v-choice);
+  border: 1px solid var(--v-choice-edge);
+  color: var(--v-ink);
+}
+.online :global([data-ol="pill"][aria-checked="true"]) {
+  background: var(--v-accent);
+  border-color: transparent;
+  color: var(--v-on-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motif svg,
+  .endCard,
+  .endStars svg[data-on] {
+    animation: none;
+  }
+}

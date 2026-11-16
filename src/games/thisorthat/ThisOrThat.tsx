@@ -33,7 +33,9 @@ import {
 import { loadSeen, saveSeen } from "./seen";
 import { GuessResults } from "./GuessResults";
 import { totStrings, type TotStrings } from "./strings";
-import s from "./thisorthat.module.css";
+import s from "../couples/couples.module.css";
+import { useVelvet, VelvetRoot, VelvetTitle, VGroup, VChoice, velvetEnd, velvetCss } from "../shared/velvet/Velvet";
+import { VSTEPS } from "../shared/velvet/steps";
 
 type Mode = "same" | "daily" | "online";
 type Side = 0 | 1;
@@ -115,6 +117,7 @@ function Pair({
 const sideCard = (cards: [Card, Card], side: number) => cards.find((c) => c.side === side)!;
 
 export function ThisOrThat({ locale }: { locale: Locale }) {
+  const vel = useVelvet("thisorthat");
   const t = totStrings[locale];
   const c = chrome(locale);
   const o = onlineStrings[locale];
@@ -278,7 +281,7 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
     }
     setProfile(loadProfile());
     const band = bandOf(correct, 2 * gg.rounds.length);
-    sfx.win();
+    vel.sfx.done();
     haptic([20, 40, 20]);
     particles.current?.fireworks();
     say(band === "top" || band === "good" ? "win" : "happy", band === "top" || band === "good" ? t.hopsGuessed[0] : t.hopsMissed[0]);
@@ -314,7 +317,7 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
   const lockLocal = () => {
     if (!g || sel === null) return;
     unlock();
-    sfx.flag();
+    vel.sfx.tap();
     haptic(10);
     const ng: Local = { ...g, picks: [g.picks[0].slice(), g.picks[1].slice()], guesses: [g.guesses[0].slice(), g.guesses[1].slice()] };
     if (g.phase === "pick") {
@@ -331,10 +334,10 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
         ng.phase = "reveal";
         const same = ng.picks[0][g.i] === ng.picks[1][g.i];
         if (same) {
-          sfx.win();
+          vel.sfx.match();
           const b = stage.current?.getBoundingClientRect();
-          particles.current?.ripple((b?.width ?? 300) / 2, (b?.height ?? 300) / 2, 90, "#FF7AA2");
-        }
+          particles.current?.ripple((b?.width ?? 300) / 2, (b?.height ?? 300) / 2, 90, vel.theme.accent);
+        } else vel.sfx.miss();
         say("happy", same ? line("same", t.hopsSame) : line("diff", t.hopsDiff));
       }
     }
@@ -422,9 +425,9 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
     lastRev.current = key;
     const same = ov.mine[ov.i] === ov.theirs[ov.i];
     if (same) {
-      sfx.win();
-      particles.current?.ripple((stage.current?.clientWidth ?? 300) / 2, (stage.current?.clientHeight ?? 300) / 2, 90, "#FF7AA2");
-    } else sfx.pop(4);
+      vel.sfx.match();
+      particles.current?.ripple((stage.current?.clientWidth ?? 300) / 2, (stage.current?.clientHeight ?? 300) / 2, 90, vel.theme.accent);
+    } else vel.sfx.miss();
     say("happy", same ? line("same", t.hopsSame) : line("diff", t.hopsDiff));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ov?.phase, ov?.i, view?.round]);
@@ -447,39 +450,26 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
     if (!g) {
       body =
         mode === "daily" ? (
-          <div className={s.panel}>
-            <h2>{t.dailyTitle(dailyNumber())}</h2>
-            <p>{t.introDaily}</p>
-            {dailyDone && <p>{t.dailyDone}</p>}
-            <button type="button" className={s.go} onClick={() => start("daily")}>
-              {t.start}
-            </button>
-          </div>
+          <VelvetTitle
+            locale={locale}
+            title={t.dailyTitle(dailyNumber())}
+            tagline={dailyDone ? `${t.introDaily} ${t.dailyDone}` : t.introDaily}
+            steps={VSTEPS.thisorthat[locale]}
+            play={{ label: t.start, onClick: () => start("daily") }}
+          />
         ) : (
-          <div className={s.panel}>
-            <h2>{t.newGame}</h2>
-            <p>{t.introSame}</p>
-            <span className={s.group}>{t.packTitle}</span>
-            <div className={s.packs}>
+          <VelvetTitle locale={locale} title={t.newGame} tagline={t.introSame} steps={VSTEPS.thisorthat[locale]} play={{ label: t.start, onClick: () => start("same") }}>
+            <VGroup label={t.packTitle}>
               {(["everyday", "date", "travel", "food", "dreams", "mix"] as PackChoice[]).map((p) => (
-                <button key={p} type="button" className={`${s.pack} ${pack === p ? s.on : ""}`} aria-pressed={pack === p} onClick={() => setPack(p)}>
-                  <b>{t.packs[p].name}</b>
-                  <small>{t.packs[p].eg}</small>
-                </button>
+                <VChoice key={p} on={pack === p} onClick={() => { setPack(p); vel.sfx.pick(); }} title={t.packs[p].name} sub={t.packs[p].eg} />
               ))}
-            </div>
-            <span className={s.group}>{t.roundsTitle}</span>
-            <div className={s.rounds}>
+            </VGroup>
+            <VGroup label={t.roundsTitle} cols={2}>
               {[8, 12].map((n) => (
-                <button key={n} type="button" className={`${s.pack} ${count === n ? s.on : ""}`} aria-pressed={count === n} onClick={() => setCount(n)}>
-                  <b>{t.rounds(n)}</b>
-                </button>
+                <VChoice key={n} on={count === n} onClick={() => { setCount(n); vel.sfx.pick(); }} title={t.rounds(n)} />
               ))}
-            </div>
-            <button type="button" className={s.go} onClick={() => start("same")}>
-              {t.start}
-            </button>
-          </div>
+            </VGroup>
+          </VelvetTitle>
         );
     } else if (g.phase === "pass") {
       body = (
@@ -545,7 +535,7 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
           <>
             <h2 className={s.title}>{g.phase === "pick" ? t.pickTitle(name) : t.guessTitle(other)}</h2>
             <p className={s.hint}>{g.phase === "pick" ? t.pickHint : t.guessHint}</p>
-            <Pair cards={cur} mine={sel} onPick={(sd) => setSel(sd)} />
+            <Pair cards={cur} mine={sel} onPick={(sd) => { unlock(); setSel(sd); vel.sfx.pick(); }} />
             <button type="button" className={s.go} disabled={sel === null} onClick={lockLocal}>
               {t.lockIn}
             </button>
@@ -607,7 +597,7 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
         <>
           <h2 className={s.title}>{picking ? t.pickTitle(t.yours) : t.guessTitle(them)}</h2>
           <p className={s.hint}>{picking ? t.pickHint : t.guessHint}</p>
-          <Pair cards={ocards} mine={sent ? (mineNow as number) : sel} onPick={sent ? undefined : (sd) => setSel(sd)} locked={sent} />
+          <Pair cards={ocards} mine={sent ? (mineNow as number) : sel} onPick={sent ? undefined : (sd) => { unlock(); setSel(sd); vel.sfx.pick(); }} locked={sent} />
           {sent ? (
             <p className={s.wait}>{picking ? t.waitPick(them) : t.waitGuess(them)}</p>
           ) : (
@@ -618,7 +608,7 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
               onClick={() => {
                 if (sel === null) return;
                 unlock();
-                sfx.flag();
+                vel.sfx.tap();
                 haptic(10);
                 table.send({ t: "move", m: picking ? { pick: sel } : { guess: sel } });
                 setSel(null);
@@ -658,13 +648,20 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
       onProfile={setProfile}
       stageRef={stage}
       end={end}
+      endSkin={velvetEnd(locale)}
+      look={vel.look}
+      lookStyle={vel.style}
+      noCoach
+      edge
       help={t.help}
       teach={null}
       together
-      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="thisorthat" intro={t.onlineIntro} /> : undefined}
+      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="thisorthat" intro={t.onlineIntro} look={velvetCss.online} /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} colors={["#FF7AA2", "#2EC4B6"]} /> : undefined}
     >
-      <div className={s.wrap}>{body}</div>
+      <VelvetRoot theme={vel.theme} screen={g || online ? "play" : "title"}>
+        {g || online ? <div className={s.wrap}>{body}</div> : body}
+      </VelvetRoot>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>

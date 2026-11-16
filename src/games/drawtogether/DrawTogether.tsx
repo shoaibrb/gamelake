@@ -5,7 +5,7 @@ import type { Locale } from "@/lib/i18n";
 import { GameShell, type EndCard } from "../shared/GameShell";
 import type { Mood } from "../shared/Mascot";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { haptic, unlock } from "../shared/sfx";
 import { useEmbed } from "../shared/EmbedContext";
 import { useSponsorLogo } from "../shared/SponsorContext";
 import { SPONSOR_LOGO_ALT } from "../shared/SponsorMark";
@@ -39,6 +39,8 @@ import { basePicture, drawSample, exportPicture, Painting, PAPER_BG, type Pt } f
 import { loadLocal, saveLocal, type Saved } from "./store";
 import { COLOURS, dtStrings, type TipTarget } from "./strings";
 import s from "./drawtogether.module.css";
+import { useVelvet, VelvetRoot, VelvetTitle, velvetEnd, velvetCss } from "../shared/velvet/Velvet";
+import { DRAW_TITLE, VSTEPS } from "../shared/velvet/steps";
 
 type Mode = "here" | "online";
 /** panel: tools, colours, size and paper (a sheet on phones, always open beside the canvas on wide screens). */
@@ -126,6 +128,12 @@ export function DrawTogether({ locale }: { locale: Locale }) {
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
   const [mode, setMode] = useState<Mode>("here");
+  const vel = useVelvet("drawtogether");
+  // the title card over the canvas when the game opens (not when joining a table from a link)
+  const [intro, setIntro] = useState(true);
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("table") || new URLSearchParams(window.location.search).get("play")) setIntro(false);
+  }, []);
   const [tool, setTool] = useState<ToolId>("pen");
   const [sizes, setSizes] = useState<Record<ToolId, number>>(SIZES);
   const [color, setColor] = useState("#3a86ff");
@@ -844,7 +852,7 @@ export function DrawTogether({ locale }: { locale: Locale }) {
     const i = free[Math.floor(Math.random() * free.length)] ?? 0;
     ideaSeen.current = [...ideaSeen.current, i].slice(-Math.max(1, pool.length - 3));
     say("happy", pool[i]);
-    sfx.pop(3);
+    vel.sfx.tap();
   };
 
   const teach = () => {
@@ -915,7 +923,7 @@ export function DrawTogether({ locale }: { locale: Locale }) {
     }
     if (done) {
       setSavedNote(true);
-      sfx.win();
+      vel.sfx.done();
       haptic([20, 40, 20]);
       say("win", t.hopsSaved);
       // a drawing counts once as a game played together, however often it's saved or shared
@@ -1148,11 +1156,37 @@ export function DrawTogether({ locale }: { locale: Locale }) {
       profile={profile}
       onProfile={setProfile}
       end={end}
+      endSkin={velvetEnd(locale)}
+      look={vel.look}
+      lookStyle={vel.style}
+      noCoach
       help={t.help}
       lesson={lesson}
-      teach={online ? null : { onClick: teach }}
+      teach={online || intro ? null : { onClick: teach }}
       together
-      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="drawtogether" intro={t.onlineIntro} /> : undefined}
+      overlay={
+        intro && !online ? (
+          <div className={velvetCss.cover}>
+            <VelvetRoot theme={vel.theme}>
+              <VelvetTitle
+                locale={locale}
+                title={DRAW_TITLE[locale].name}
+                steps={VSTEPS.drawtogether[locale]}
+                play={{
+                  label: DRAW_TITLE[locale].go,
+                  onClick: () => {
+                    unlock();
+                    vel.sfx.pick();
+                    setIntro(false);
+                  },
+                }}
+              />
+            </VelvetRoot>
+          </div>
+        ) : online && !end ? (
+          <OnlineOverlay table={table} locale={locale} game="drawtogether" intro={t.onlineIntro} look={velvetCss.online} />
+        ) : undefined
+      }
       below={online ? <OnlineBar table={table} locale={locale} colors={["#C8F53B", "#FFB8C9"]} showTurn={false} /> : undefined}
     >
       <div ref={wrapRef} className={s.wrap} data-pver={pver}>

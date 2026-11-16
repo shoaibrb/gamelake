@@ -6,7 +6,7 @@ import { GameShell, type EndCard } from "../shared/GameShell";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { haptic, unlock } from "../shared/sfx";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
@@ -15,6 +15,7 @@ import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { CARDS } from "./cards";
 import { bandOf, CLUE_MAX, deal, GAME_LENGTHS, giverOf, MAX_POINTS, pointsFor, ZONES, type Deal } from "./engine";
 import { mdStrings } from "./strings";
+import { useVelvet, velvetCss } from "../shared/velvet/Velvet";
 import d from "./minddial.module.css";
 
 /**
@@ -168,6 +169,7 @@ function Dial({
 }
 
 export function MindDial({ locale }: { locale: Locale }) {
+  const vel = useVelvet("minddial");
   const x = mdStrings(locale);
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
@@ -200,7 +202,7 @@ export function MindDial({ locale }: { locale: Locale }) {
     onEmote: (seat, id) => {
       const mineSeat = seat === table.view?.you;
       setEmote({ text: o.emotes[id] ?? "", mine: mineSeat, key: Date.now() });
-      if (!mineSeat) sfx.pop(4);
+      if (!mineSeat) vel.sfx.tap();
       if (emoteTimer.current) clearTimeout(emoteTimer.current);
       emoteTimer.current = setTimeout(() => setEmote(null), 2200);
     },
@@ -226,11 +228,11 @@ export function MindDial({ locale }: { locale: Locale }) {
   const nameOf = (k: number) => names[k]?.trim() || x.namePh(k + 1);
   const celebrate = (p: number) => {
     if (p >= 3) {
-      sfx.win();
+      vel.sfx.done();
       const b = stage.current?.getBoundingClientRect();
       particles.current?.ripple((b?.width ?? 400) / 2, (b?.height ?? 400) / 2, 110, "#FFD166");
-    } else if (p > 0) sfx.flag();
-    else sfx.pop(3);
+    } else if (p > 0) vel.sfx.pick();
+    else vel.sfx.tap();
     haptic(p >= 3 ? [20, 30, 20] : 10);
     say(p >= 3 ? "win" : "happy", p >= 3 ? x.hopsGood : x.hopsMeh);
   };
@@ -616,7 +618,7 @@ export function MindDial({ locale }: { locale: Locale }) {
                   disabled={!round.live}
                   onClick={() => {
                     unlock();
-                    sfx.flag();
+                    vel.sfx.pick();
                     table.send({ t: "move", m: { guess: needle } });
                   }}
                 >
@@ -700,7 +702,10 @@ export function MindDial({ locale }: { locale: Locale }) {
       teach={null}
       together
       edge
-      overlay={online && !ov?.done ? <OnlineOverlay table={table} locale={locale} game="minddial" intro={x.setupBody} /> : undefined}
+      noCoach
+      look={vel.look}
+      lookStyle={vel.style}
+      overlay={online && !ov?.done ? <OnlineOverlay table={table} locale={locale} game="minddial" intro={x.setupBody} look={velvetCss.online} /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} colors={SEAT_COLORS} /> : undefined}
     >
       <div className={d.root}>{body}</div>

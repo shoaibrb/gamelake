@@ -6,7 +6,7 @@ import { GameShell, type EndCard } from "../shared/GameShell";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
-import { haptic, sfx, unlock } from "../shared/sfx";
+import { haptic, setMusicIntensity, unlock } from "../shared/sfx";
 import { osc, hiss } from "../shared/synth";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
@@ -31,6 +31,7 @@ import {
   type TrackId,
 } from "./engine";
 import { ltStrings } from "./strings";
+import { useVelvet, velvetCss } from "../shared/velvet/Velvet";
 import l from "./lovetester.module.css";
 
 /**
@@ -71,11 +72,17 @@ function Fingerprint() {
 }
 
 export function LoveTester({ locale }: { locale: Locale }) {
+  const vel = useVelvet("lovetester");
   const x = ltStrings(locale);
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
   const [mode, setMode] = useState<Mode>("same");
   const [screen, setScreen] = useState<Screen>("setup");
+  // the round has its own beat: the music rests while you tap
+  useEffect(() => {
+    setMusicIntensity(screen === "play" ? 1 : 0);
+    return () => setMusicIntensity(0);
+  }, [screen]);
   const [track, setTrack] = useState<TrackId>("slow");
   const [names, setNames] = useState<[string, string]>(["", ""]);
   const [mood, setMood] = useState<Mood>("happy");
@@ -107,7 +114,7 @@ export function LoveTester({ locale }: { locale: Locale }) {
     onEmote: (seat, id) => {
       const mineSeat = seat === table.view?.you;
       setEmote({ text: o.emotes[id] ?? "", mine: mineSeat, key: Date.now() });
-      if (!mineSeat) sfx.pop(4);
+      if (!mineSeat) vel.sfx.tap();
       if (emoteTimer.current) clearTimeout(emoteTimer.current);
       emoteTimer.current = setTimeout(() => setEmote(null), 2200);
     },
@@ -215,9 +222,9 @@ export function LoveTester({ locale }: { locale: Locale }) {
       recordGame(profile ?? loadProfile(), { won: true, score: 100 + result.love * 2, difficulty: `lovetester-${online ? "online" : mode}`, daily: null, practice: false });
       setProfile(loadProfile());
       if (result.love >= 60) {
-        sfx.win();
+        vel.sfx.done();
         particles.current?.fireworks();
-      } else sfx.pop(5);
+      } else vel.sfx.tap();
       haptic([20, 40, 20]);
       say(result.love >= 60 ? "win" : "happy", x.levels[lvl][0]);
     },
@@ -678,7 +685,10 @@ export function LoveTester({ locale }: { locale: Locale }) {
       teach={null}
       together
       edge
-      overlay={online && screen !== "result" ? <OnlineOverlay table={table} locale={locale} game="lovetester" intro={x.readyBody} /> : undefined}
+      noCoach
+      look={vel.look}
+      lookStyle={vel.style}
+      overlay={online && screen !== "result" ? <OnlineOverlay table={table} locale={locale} game="lovetester" intro={x.readyBody} look={velvetCss.online} /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} colors={["#FF4F86", "#6FD3FF"]} /> : undefined}
     >
       <div className={l.root} data-screen={screen}>

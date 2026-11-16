@@ -1,0 +1,313 @@
+"use client";
+
+/**
+ * The couples games' own frame, title card (pre-game menu) and end card, in each game's look (themes.ts) and
+ * with its own music (romance.ts). A game wraps its board in <VelvetRoot>, shows <VelvetTitle> before a round,
+ * passes `endSkin={velvetEnd(theme, locale)}` to GameShell and `look={v.online}` to OnlineOverlay.
+ */
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import type { Locale } from "@/lib/i18n";
+import type { EndParts } from "../GameShell";
+import { isMusicOn, isMuted, setMusic, setMusicTrack, setMuted, unlock } from "../sfx";
+import { useAudioSync } from "../useAudioSync";
+import { romanceTrack } from "./romance";
+import { velvetOf, type Motif, type VTheme } from "./themes";
+import { velvetSfx } from "./vsfx";
+import v from "./velvet.module.css";
+
+export { v as velvetCss };
+
+const FONTS = "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,600&family=Dancing+Script:wght@600;700&family=Caveat:wght@600;700&display=swap";
+
+const T: Record<Locale, { kicker: string; how: string; music: string; sound: string; together: string }> = {
+  en: { kicker: "A game for two", how: "How it goes", music: "Music", sound: "Sound", together: "Played together" },
+  es: { kicker: "Un juego para dos", how: "Cómo se juega", music: "Música", sound: "Sonido", together: "Jugado en pareja" },
+  pt: { kicker: "Um jogo a dois", how: "Como funciona", music: "Música", sound: "Som", together: "Jogado a dois" },
+  tr: { kicker: "İki kişilik bir oyun", how: "Nasıl oynanır", music: "Müzik", sound: "Ses", together: "Birlikte oynandı" },
+  fr: { kicker: "Un jeu à deux", how: "Comment ça se joue", music: "Musique", sound: "Son", together: "Joué à deux" },
+  de: { kicker: "Ein Spiel zu zweit", how: "So geht's", music: "Musik", sound: "Ton", together: "Zusammen gespielt" },
+  pl: { kicker: "Gra dla dwojga", how: "Jak grać", music: "Muzyka", sound: "Dźwięk", together: "Zagrane razem" },
+  it: { kicker: "Un gioco per due", how: "Come si gioca", music: "Musica", sound: "Suono", together: "Giocato insieme" },
+};
+
+const tracks = new Map<string, ReturnType<typeof romanceTrack>>();
+
+/** The game's theme, CSS variables, sound effects; plays its own track while the game is open. */
+export function useVelvet(id: string) {
+  const theme = velvetOf(id);
+  const sfx = useMemo(() => velvetSfx(theme.music.key), [theme]);
+  useEffect(() => {
+    if (!document.querySelector("link[data-velvet-fonts]")) {
+      const l = document.createElement("link");
+      l.rel = "stylesheet";
+      l.href = FONTS;
+      l.dataset.velvetFonts = "1";
+      document.head.appendChild(l);
+    }
+    let tr = tracks.get(id);
+    if (!tr) {
+      tr = romanceTrack(theme.music);
+      tracks.set(id, tr);
+    }
+    setMusicTrack(tr);
+    return () => setMusicTrack(null);
+  }, [id, theme]);
+  const style = useMemo(() => themeVars(theme), [theme]);
+  /** For GameShell: `look={look} lookStyle={style}` (the end card and the online cards sit outside the game's root). */
+  const look = `${v.look} ${v[`a_${theme.arch}`] ?? ""}`;
+  return { theme, style, sfx, look };
+}
+
+export function themeVars(th: VTheme): CSSProperties {
+  return {
+    "--v-bg1": th.bg[0],
+    "--v-bg2": th.bg[1],
+    "--v-bg3": th.bg[2],
+    "--v-glow": th.glow,
+    "--v-accent": th.accent,
+    "--v-on-accent": th.accentInk,
+    "--v-accent2": th.accent2,
+    "--v-ink": th.ink,
+    "--v-soft": th.soft,
+    "--v-card": th.card,
+    "--v-card-ink": th.cardInk,
+  } as CSSProperties;
+}
+
+/* ---------------- the floating motif ---------------- */
+const SHAPES: Record<Motif, string> = {
+  hearts: "M12 21s-7.5-4.6-9.6-9.1C.8 8.4 2.7 4.5 6.5 4.5c2.2 0 3.6 1.3 4.5 2.7.9-1.4 2.3-2.7 4.5-2.7 3.8 0 5.7 3.9 4.1 7.4C19.5 16.4 12 21 12 21z",
+  petals: "M12 3c3 3 4.5 6.5 3.5 10S12 21 12 21s-3.5-4.5-3.5-8S9 6 12 3z",
+  stars: "M12 2l2.4 6.9H21l-5.4 4.2 2 7L12 16l-5.6 4.1 2-7L3 8.9h6.6z",
+  flames: "M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 1.5 1 2.5 2.5 3 4 .5-3-1-6 0-8z",
+  sparks: "M12 2l1.6 7.4L21 12l-7.4 1.6L12 21l-1.6-7.4L3 12l7.4-1.6z",
+  envelopes: "M3 6h18v12H3z M3 6l9 7 9-7",
+  planes: "M2 13l20-8-6 16-4-6-6 3 2-5z",
+  bubbles: "M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16z",
+  notes: "M9 18a3 3 0 1 1-2-2.8V5l11-2v11a3 3 0 1 1-2-2.8V6.5L9 8z",
+  lanterns: "M8 5h8l1 3v8l-1 3H8l-1-3V8z",
+};
+const SPOTS: [number, number, number, number, number][] = [
+  // x %, y %, size px, delay s, duration s
+  [6, 18, 22, 0, 16],
+  [14, 72, 16, 3, 19],
+  [26, 40, 12, 6, 14],
+  [44, 86, 18, 1, 21],
+  [62, 14, 14, 8, 17],
+  [74, 64, 24, 4, 20],
+  [88, 30, 16, 2, 15],
+  [94, 82, 12, 7, 18],
+  [36, 8, 10, 5, 22],
+  [54, 52, 10, 9, 16],
+];
+export function MotifLayer({ motif }: { motif: Motif }) {
+  const d = SHAPES[motif];
+  const line = motif === "envelopes" || motif === "lanterns";
+  return (
+    <div className={v.motif} aria-hidden="true" data-motif={motif}>
+      {SPOTS.map(([x, y, sz, dl, du], i) => (
+        <svg key={i} viewBox="0 0 24 24" style={{ left: `${x}%`, top: `${y}%`, width: sz, height: sz, animationDelay: `-${dl}s`, animationDuration: `${du}s` }}>
+          <path d={d} fill={line ? "none" : "currentColor"} stroke={line ? "currentColor" : "none"} strokeWidth={line ? 1.6 : 0} strokeLinejoin="round" />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
+/** The game's whole frame: backdrop, light, motif. Fills the lake edge to edge (pass `edge` to GameShell). */
+export function VelvetRoot({ theme, children, screen, className }: { theme: VTheme; children: ReactNode; screen?: string; className?: string }) {
+  return (
+    <div className={`${v.root}${className ? ` ${className}` : ""}`} data-arch={theme.arch} data-screen={screen}>
+      <MotifLayer motif={theme.motif} />
+      {children}
+    </div>
+  );
+}
+
+function AudioSwitches({ locale }: { locale: Locale }) {
+  const t = T[locale];
+  const [muted, setM] = useState(true);
+  const [music, setMu] = useState(false);
+  useEffect(() => {
+    setM(isMuted());
+    setMu(isMusicOn());
+  }, []);
+  useAudioSync(setM, setMu);
+  return (
+    <div className={v.switches}>
+      <button
+        type="button"
+        className={v.switch}
+        aria-pressed={music}
+        onClick={() => {
+          unlock();
+          setMusic(!music);
+          setMu(!music);
+        }}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 18V5l11-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="17" cy="16" r="3" />
+        </svg>
+        {t.music}
+      </button>
+      <button
+        type="button"
+        className={v.switch}
+        aria-pressed={!muted}
+        onClick={() => {
+          unlock();
+          setMuted(!muted);
+          setM(!muted);
+        }}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9v6h4l5 4V5L8 9z" />
+          <path d="M16 9a4 4 0 0 1 0 6" />
+        </svg>
+        {t.sound}
+      </button>
+    </div>
+  );
+}
+
+/**
+ * The pre-game card and menu: the game's name in its own type, a line about it, the three steps, whatever the
+ * game needs to set up (children: packs, rounds, names …) and the big Play button.
+ */
+export function VelvetTitle({
+  locale,
+  title,
+  tagline,
+  steps,
+  children,
+  play,
+  kicker,
+  emblem,
+}: {
+  locale: Locale;
+  title: string;
+  tagline?: string;
+  steps?: readonly string[];
+  children?: ReactNode;
+  play?: { label: string; onClick: () => void; disabled?: boolean };
+  kicker?: string;
+  emblem?: ReactNode;
+}) {
+  const t = T[locale];
+  return (
+    <div className={v.title}>
+      <div className={v.hero}>
+        {emblem && <div className={v.emblem}>{emblem}</div>}
+        <span className={v.kicker}>{kicker ?? t.kicker}</span>
+        <h2 className={v.name}>{title}</h2>
+        {tagline && <p className={v.tagline}>{tagline}</p>}
+        {steps && steps.length > 0 && (
+          <ol className={v.steps} aria-label={t.how}>
+            {steps.map((st, i) => (
+              <li key={i}>
+                <span className={v.num} aria-hidden="true">
+                  {i + 1}
+                </span>
+                {st}
+              </li>
+            ))}
+          </ol>
+        )}
+        <AudioSwitches locale={locale} />
+        {!children && play && (
+          <button type="button" className={`${v.go} ${v.heroGo}`} onClick={play.onClick} disabled={play.disabled}>
+            {play.label}
+          </button>
+        )}
+      </div>
+      {children && (
+        <div className={v.menu}>
+          {children}
+          {play && (
+            <button type="button" className={v.go} onClick={play.onClick} disabled={play.disabled}>
+              {play.label}
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** A labelled group of choices on the title card. */
+export function VGroup({ label, children, cols }: { label: string; children: ReactNode; cols?: number }) {
+  return (
+    <div className={v.group}>
+      <span className={v.groupLabel}>{label}</span>
+      <div className={v.choices} style={cols ? ({ "--cols": cols } as CSSProperties) : undefined}>
+        {children}
+      </div>
+    </div>
+  );
+}
+export function VChoice({ on, onClick, title, sub }: { on: boolean; onClick: () => void; title: ReactNode; sub?: ReactNode }) {
+  return (
+    <button type="button" className={v.choice} aria-pressed={on} onClick={() => { unlock(); onClick(); }}>
+      <b>{title}</b>
+      {sub && <small>{sub}</small>}
+    </button>
+  );
+}
+
+/** The end card in the game's look: pass as `endSkin={velvetEnd(locale)}`. */
+export function velvetEnd(locale: Locale, extra?: (p: EndParts) => ReactNode) {
+  const VelvetEndCard = (p: EndParts) => <VelvetEnd parts={p} locale={locale} extra={extra?.(p)} />;
+  return VelvetEndCard;
+}
+
+function VelvetEnd({ parts, locale, extra }: { parts: EndParts; locale: Locale; extra?: ReactNode }) {
+  const { end } = parts;
+  const t = T[locale];
+  return (
+    <div className={v.endCard} data-result={end.result}>
+      <div className={v.endGlow} aria-hidden="true" />
+      <span className={v.kicker}>{t.together}</span>
+      <h2 className={v.endTitle}>{end.title}</h2>
+      {end.stars !== undefined && (
+        <div className={v.endStars} aria-hidden="true">
+          {[1, 2, 3].map((k) => (
+            <svg key={k} viewBox="0 0 24 24" data-on={k <= (end.stars ?? 0) || undefined} style={{ animationDelay: `${0.15 + k * 0.15}s` }}>
+              <path d={SHAPES.stars} />
+            </svg>
+          ))}
+        </div>
+      )}
+      {end.body && <p className={v.endBody}>{end.body}</p>}
+      {extra}
+      {end.cells.length > 0 && (
+        <dl className={v.endCells}>
+          {end.cells.slice(0, 4).map((c) => (
+            <div key={c.label}>
+              <dt>{c.label}</dt>
+              <dd>{c.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <div className={v.endBadges}>{parts.badges}</div>
+      {parts.rewards}
+      {parts.goal && <p className={v.endGoal}>{parts.goal}</p>}
+      <div className={v.endActions}>
+        <button type="button" className={v.go} onClick={end.primary.onClick} autoFocus>
+          {end.primary.label}
+        </button>
+        <div className={v.endRow}>
+          {end.secondary && (
+            <button type="button" className={v.ghost} onClick={end.secondary.onClick}>
+              {end.secondary.label}
+            </button>
+          )}
+          <span className={v.share}>{parts.share}</span>
+        </div>
+      </div>
+      <div className={v.endFoot}>{parts.foot}</div>
+    </div>
+  );
+}

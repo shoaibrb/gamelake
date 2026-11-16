@@ -20,6 +20,7 @@ import { coupleStrings } from "./strings";
 import { GuessResults } from "../thisorthat/GuessResults";
 import type { DeckMeta, Item } from "./types";
 import s from "./couples.module.css";
+import { useVelvet, VelvetRoot, VelvetTitle, VGroup, VChoice, velvetEnd, velvetCss } from "../shared/velvet/Velvet";
 
 type Mode = "same" | "online";
 type Phase = "pick" | "guess" | "pass" | "reveal";
@@ -97,6 +98,7 @@ function Options({
 }
 
 export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: DeckMeta; items: Item[] }) {
+  const vel = useVelvet(meta.id);
   const t = coupleStrings(locale);
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
@@ -217,7 +219,7 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
     const r = recordGame(profile ?? loadProfile(), { won: true, score: 100 + correct * 25, difficulty: `${meta.id}-same`, daily: null, practice: false });
     setProfile(loadProfile());
     const band = bandOf(correct, 2 * gg.rounds.length);
-    sfx.win();
+    vel.sfx.done();
     haptic([20, 40, 20]);
     particles.current?.fireworks();
     const good = band === "top" || band === "good";
@@ -250,7 +252,7 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
   const lockLocal = () => {
     if (!g || sel === null) return;
     unlock();
-    sfx.flag();
+    vel.sfx.tap();
     haptic(10);
     const ng: Local = { ...g, picks: [g.picks[0].slice(), g.picks[1].slice()], guesses: [g.guesses[0].slice(), g.guesses[1].slice()] };
     if (g.phase === "pick") {
@@ -267,10 +269,10 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
         ng.phase = "reveal";
         const same = ng.picks[0][g.i] === ng.picks[1][g.i];
         if (same) {
-          sfx.win();
+          vel.sfx.match();
           const b = stage.current?.getBoundingClientRect();
-          particles.current?.ripple((b?.width ?? 300) / 2, (b?.height ?? 300) / 2, 90, "#FF7AA2");
-        }
+          particles.current?.ripple((b?.width ?? 300) / 2, (b?.height ?? 300) / 2, 90, vel.theme.accent);
+        } else vel.sfx.miss();
         say("happy", same ? line("same", t.hopsSame) : line("diff", t.hopsDiff));
       }
     }
@@ -348,9 +350,9 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
     lastRev.current = key;
     const same = ov.mine[ov.i] === ov.theirs[ov.i];
     if (same) {
-      sfx.win();
-      particles.current?.ripple((stage.current?.clientWidth ?? 300) / 2, (stage.current?.clientHeight ?? 300) / 2, 90, "#FF7AA2");
-    } else sfx.pop(4);
+      vel.sfx.match();
+      particles.current?.ripple((stage.current?.clientWidth ?? 300) / 2, (stage.current?.clientHeight ?? 300) / 2, 90, vel.theme.accent);
+    } else vel.sfx.miss();
     say("happy", same ? line("same", t.hopsSame) : line("diff", t.hopsDiff));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ov?.phase, ov?.i, view?.round]);
@@ -394,47 +396,25 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
 
   if (!online) {
     if (!g) {
+      const packs = [...meta.packs.map((p) => ({ id: p.id, name: p.name[locale], eg: p.eg[locale] })), { id: "mix", name: t.mixName, eg: t.allName }];
       body = (
-        <div className={s.panel}>
-          <h2>{t.newGame}</h2>
-          <p>{meta.intro[locale]}</p>
+        <VelvetTitle locale={locale} title={meta.name[locale]} tagline={meta.intro[locale]} steps={meta.quickstart[locale]} play={{ label: t.start, onClick: start }}>
           {meta.packs.length > 1 && (
-            <>
-              <span className={s.group}>{t.packTitle}</span>
-              <div className={s.packs}>
-                {[...meta.packs.map((p) => ({ id: p.id, name: p.name[locale], eg: p.eg[locale] })), { id: "mix", name: t.mixName, eg: t.allName }].map((p) => (
-                  <button key={p.id} type="button" className={`${s.pack} ${pack === p.id ? s.on : ""}`} aria-pressed={pack === p.id} onClick={() => setPack(p.id)}>
-                    <b>{p.name}</b>
-                    <small>{p.eg}</small>
-                  </button>
-                ))}
-              </div>
-            </>
+            <VGroup label={t.packTitle}>
+              {packs.map((p) => (
+                <VChoice key={p.id} on={pack === p.id} onClick={() => { setPack(p.id); vel.sfx.pick(); }} title={p.name} sub={p.eg} />
+              ))}
+            </VGroup>
           )}
           {meta.rounds.length > 1 && (
-            <>
-              <span className={s.group}>{t.roundsTitle}</span>
-              <div className={s.rounds}>
-                {meta.rounds.map((n) => (
-                  <button key={n} type="button" className={`${s.pack} ${count === n ? s.on : ""}`} aria-pressed={count === n} onClick={() => setCount(n)}>
-                    {(() => {
-                      const [count, time] = t.rounds(n).split(" · ");
-                      return (
-                        <>
-                          <b>{count}</b>
-                          {time && <small>{time}</small>}
-                        </>
-                      );
-                    })()}
-                  </button>
-                ))}
-              </div>
-            </>
+            <VGroup label={t.roundsTitle} cols={2}>
+              {meta.rounds.map((n) => {
+                const [cnt, time] = t.rounds(n).split(" · ");
+                return <VChoice key={n} on={count === n} onClick={() => { setCount(n); vel.sfx.pick(); }} title={cnt} sub={time} />;
+              })}
+            </VGroup>
           )}
-          <button type="button" className={s.go} onClick={start}>
-            {t.start}
-          </button>
-        </div>
+        </VelvetTitle>
       );
     } else if (g.phase === "pass") {
       body = (
@@ -478,7 +458,7 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
             <h2 className={s.title}>{g.phase === "pick" ? t.answerTitle(name) : t.guessTitle(other)}</h2>
             <p className={s.hint}>{g.phase === "pick" ? meta.hint[locale] : t.guessHint}</p>
             <p className={s.q}>{promptOf(cur)}</p>
-            <Options opts={optsFor(cur)} mine={sel} onPick={(sd) => setSel(sd)} />
+            <Options opts={optsFor(cur)} mine={sel} onPick={(sd) => { unlock(); setSel(sd); vel.sfx.pick(); }} />
             <button type="button" className={s.go} disabled={sel === null} onClick={lockLocal}>
               {t.lockIn}
             </button>
@@ -516,7 +496,7 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
           <h2 className={s.title}>{picking ? t.answerTitle(t.yours) : t.guessTitle(them)}</h2>
           <p className={s.hint}>{picking ? meta.hint[locale] : t.guessHint}</p>
           <p className={s.q}>{promptOf(ocur)}</p>
-          <Options opts={optsFor(ocur)} mine={sent ? (mineNow as number) : sel} onPick={sent ? undefined : (sd) => setSel(sd)} locked={sent} />
+          <Options opts={optsFor(ocur)} mine={sent ? (mineNow as number) : sel} onPick={sent ? undefined : (sd) => { unlock(); setSel(sd); vel.sfx.pick(); }} locked={sent} />
           {sent ? (
             <p className={s.wait}>{picking ? t.waitPick(them) : t.waitGuess(them)}</p>
           ) : (
@@ -527,7 +507,7 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
               onClick={() => {
                 if (sel === null) return;
                 unlock();
-                sfx.flag();
+                vel.sfx.tap();
                 haptic(10);
                 table.send({ t: "move", m: picking ? { pick: sel } : { guess: sel } });
                 setSel(null);
@@ -568,13 +548,20 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
       onProfile={setProfile}
       stageRef={stage}
       end={end}
+      endSkin={velvetEnd(locale)}
+      look={vel.look}
+      lookStyle={vel.style}
+      noCoach
+      edge
       help={meta.intro[locale]}
       teach={null}
       together
-      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game={gameId as TableGame} intro={t.onlineIntro} /> : undefined}
+      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game={gameId as TableGame} intro={t.onlineIntro} look={velvetCss.online} /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} colors={["#FF7AA2", "#2EC4B6"]} /> : undefined}
     >
-      <div className={s.wrap}>{body}</div>
+      <VelvetRoot theme={vel.theme} screen={g || online ? "play" : "title"}>
+        {g || online ? <div className={s.wrap}>{body}</div> : body}
+      </VelvetRoot>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>

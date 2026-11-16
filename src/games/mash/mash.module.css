@@ -18,7 +18,14 @@
     linear-gradient(180deg, #1c2536 0%, #121a28 100%);
 }
 :global(html.gl-full) .root {
-  min-height: calc(100dvh - 120px);
+  min-height: var(--gl-avail-h, calc(100dvh - 120px));
+  /* full screen: exactly the room there is; a long sheet scrolls inside instead of the game shrinking */
+  height: var(--gl-avail-h, calc(100dvh - 120px));
+}
+:global(html.gl-full) .paper {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .stat {
   font-family: "Permanent Marker", var(--font-display, "Bricolage Grotesque"), sans-serif;

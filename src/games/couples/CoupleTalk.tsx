@@ -18,6 +18,7 @@ import { loadSeen, saveSeen } from "./seen";
 import { coupleStrings } from "./strings";
 import type { DeckMeta, Item } from "./types";
 import s from "./couples.module.css";
+import { useVelvet, VelvetRoot, VelvetTitle, VGroup, VChoice, velvetEnd, velvetCss } from "../shared/velvet/Velvet";
 
 type Mode = "same" | "online";
 const rnd = Math.random;
@@ -26,6 +27,7 @@ const rnd = Math.random;
 export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: DeckMeta; items: Item[] }) {
   const t = coupleStrings(locale);
   const x = t.talk;
+  const vel = useVelvet(meta.id);
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
   const [mode, setMode] = useState<Mode>("same");
@@ -106,7 +108,7 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
   const finishLocal = (n: number) => {
     const r = recordGame(profile ?? loadProfile(), { won: true, score: 100 + n * 10, difficulty: `${meta.id}-same`, daily: null, practice: false });
     setProfile(loadProfile());
-    sfx.win();
+    vel.sfx.done();
     haptic([20, 40, 20]);
     particles.current?.fireworks();
     const card = endBase(n);
@@ -135,7 +137,7 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
   const goNext = () => {
     if (!g) return;
     unlock();
-    sfx.flag();
+    vel.sfx.next();
     haptic(8);
     if (g.i + 1 >= g.rounds.length) return finishLocal(g.rounds.length);
     setG({ ...g, i: g.i + 1 });
@@ -202,39 +204,24 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
 
   if (!online) {
     if (!g) {
+      const packs = [...meta.packs.map((p) => ({ id: p.id, name: p.name[locale], eg: p.eg[locale] })), { id: "mix", name: meta.fixed ? t.allName : t.mixName, eg: meta.fixed ? "" : t.allName }];
       body = (
-        <div className={s.panel}>
-          <h2>{t.newGame}</h2>
-          <p>{meta.intro[locale]}</p>
+        <VelvetTitle locale={locale} title={meta.name[locale]} tagline={meta.intro[locale]} steps={meta.quickstart[locale]} play={{ label: x.start, onClick: start }}>
           {meta.packs.length > 1 && (
-            <>
-              <span className={s.group}>{meta.fixed ? t.packTitle : t.packTitle}</span>
-              <div className={s.packs}>
-                {[...meta.packs.map((p) => ({ id: p.id, name: p.name[locale], eg: p.eg[locale] })), { id: "mix", name: meta.fixed ? t.allName : t.mixName, eg: meta.fixed ? "" : t.allName }].map((p) => (
-                  <button key={p.id} type="button" className={`${s.pack} ${pack === p.id ? s.on : ""}`} aria-pressed={pack === p.id} onClick={() => setPack(p.id)}>
-                    <b>{p.name}</b>
-                    {p.eg && <small>{p.eg}</small>}
-                  </button>
-                ))}
-              </div>
-            </>
+            <VGroup label={t.packTitle}>
+              {packs.map((p) => (
+                <VChoice key={p.id} on={pack === p.id} onClick={() => { setPack(p.id); vel.sfx.pick(); }} title={p.name} sub={p.eg || undefined} />
+              ))}
+            </VGroup>
           )}
           {!meta.fixed && meta.rounds.length > 1 && (
-            <>
-              <span className={s.group}>{t.talk.sizeTitle}</span>
-              <div className={s.rounds}>
-                {meta.rounds.map((n) => (
-                  <button key={n} type="button" className={`${s.pack} ${count === n ? s.on : ""}`} aria-pressed={count === n} onClick={() => setCount(n)}>
-                    <b>{t.talk.size(n)}</b>
-                  </button>
-                ))}
-              </div>
-            </>
+            <VGroup label={t.talk.sizeTitle} cols={2}>
+              {meta.rounds.map((n) => (
+                <VChoice key={n} on={count === n} onClick={() => { setCount(n); vel.sfx.pick(); }} title={t.talk.size(n)} />
+              ))}
+            </VGroup>
           )}
-          <button type="button" className={s.go} onClick={start}>
-            {x.start}
-          </button>
-        </div>
+        </VelvetTitle>
       );
     } else {
       counter = x.card(g.i + 1, g.rounds.length);
@@ -266,7 +253,7 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
               disabled={!round.live}
               onClick={() => {
                 unlock();
-                sfx.flag();
+                vel.sfx.next();
                 table.send({ t: "move", m: { next: true } });
               }}
             >
@@ -293,13 +280,20 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
       onProfile={setProfile}
       stageRef={stage}
       end={end}
+      endSkin={velvetEnd(locale)}
+      look={vel.look}
+      lookStyle={vel.style}
+      noCoach
+      edge
       help={x.help}
       teach={null}
       together
-      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game={meta.id as TableGame} intro={t.onlineIntro} /> : undefined}
+      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game={meta.id as TableGame} intro={t.onlineIntro} look={velvetCss.online} /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} colors={["#FF7AA2", "#2EC4B6"]} /> : undefined}
     >
-      <div className={s.wrap}>{body}</div>
+      <VelvetRoot theme={vel.theme} screen={g || online ? "play" : "title"}>
+        {g || online ? <div className={s.wrap}>{body}</div> : body}
+      </VelvetRoot>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>

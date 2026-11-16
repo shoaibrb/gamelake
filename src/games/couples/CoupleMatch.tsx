@@ -18,6 +18,7 @@ import { loadSeen, saveSeen } from "./seen";
 import { coupleStrings } from "./strings";
 import { matchStrings } from "./matchStrings";
 import type { DeckMeta, Item } from "./types";
+import { useVelvet, velvetCss } from "../shared/velvet/Velvet";
 import m from "./match.module.css";
 
 /**
@@ -93,6 +94,7 @@ function Avatar({ name, k }: { name: string; k: 0 | 1 }) {
 }
 
 export function CoupleMatch({ locale, meta, items }: { locale: Locale; meta: DeckMeta; items: Item[] }) {
+  const vel = useVelvet(meta.id);
   const t = coupleStrings(locale);
   const x = matchStrings(locale);
   const o = onlineStrings[locale];
@@ -174,7 +176,7 @@ export function CoupleMatch({ locale, meta, items }: { locale: Locale; meta: Dec
   const lockLocal = () => {
     if (!g || sel === null) return;
     unlock();
-    sfx.flag();
+    vel.sfx.tap();
     haptic(10);
     const picks: [number[], number[]] = [g.picks[0].slice(), g.picks[1].slice()];
     picks[g.who][g.i] = sel;
@@ -202,7 +204,7 @@ export function CoupleMatch({ locale, meta, items }: { locale: Locale; meta: Dec
     const sum = summaryOf(rounds, a, b);
     recordGame(profile ?? loadProfile(), { won: true, score: 100 + sum.same * 10, difficulty: tally, daily: null, practice: false });
     setProfile(loadProfile());
-    sfx.win();
+    vel.sfx.done();
     haptic([20, 40, 20]);
     particles.current?.fireworks();
     say(sum.pct >= 60 ? "win" : "happy", x.hopsResult[matchBand(sum.pct)]);
@@ -256,9 +258,9 @@ export function CoupleMatch({ locale, meta, items }: { locale: Locale; meta: Dec
     lastRev.current = key;
     const same = ov.mine[ov.i] === ov.theirs[ov.i];
     if (same) {
-      sfx.win();
+      vel.sfx.match();
       particles.current?.ripple((stage.current?.clientWidth ?? 300) / 2, (stage.current?.clientHeight ?? 300) / 2, 90, "#FF7AA2");
-    } else sfx.pop(4);
+    } else vel.sfx.miss();
     say("happy", same ? x.sameTitle : x.diffSub);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ov?.phase, ov?.i, view?.round]);
@@ -511,7 +513,7 @@ export function CoupleMatch({ locale, meta, items }: { locale: Locale; meta: Dec
             <span className={m.group}>{x.area}</span>
             <div className={m.packs}>
               {[{ id: "mix", name: t.mixName, eg: t.allName }, ...meta.packs.map((p) => ({ id: p.id, name: p.name[locale], eg: p.eg[locale] }))].map((p) => (
-                <button key={p.id} type="button" className={`${m.pack} ${pack === p.id ? m.on : ""}`} aria-pressed={pack === p.id} onClick={() => setPack(p.id)}>
+                <button key={p.id} type="button" className={`${m.pack} ${pack === p.id ? m.on : ""}`} aria-pressed={pack === p.id} onClick={() => { unlock(); setPack(p.id); vel.sfx.pick(); }}>
                   <b>{p.name}</b>
                   <small>{p.eg}</small>
                 </button>
@@ -520,7 +522,7 @@ export function CoupleMatch({ locale, meta, items }: { locale: Locale; meta: Dec
             <span className={m.group}>{t.roundsTitle}</span>
             <div className={m.counts}>
               {meta.rounds.map((n) => (
-                <button key={n} type="button" className={`${m.pack} ${count === n ? m.on : ""}`} aria-pressed={count === n} onClick={() => setCount(n)}>
+                <button key={n} type="button" className={`${m.pack} ${count === n ? m.on : ""}`} aria-pressed={count === n} onClick={() => { unlock(); setCount(n); vel.sfx.pick(); }}>
                   <b>{x.qCount(n)}</b>
                   <small>{t.rounds(n).split(" · ")[1] ?? ""}</small>
                 </button>
@@ -574,7 +576,7 @@ export function CoupleMatch({ locale, meta, items }: { locale: Locale; meta: Dec
             {card(r)}
           </div>
           <div className={m.right}>
-            {answers(r, sel, (k) => setSel(k))}
+            {answers(r, sel, (k) => { unlock(); setSel(k); vel.sfx.pick(); })}
             <p className={m.note}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="5" y="11" width="14" height="10" rx="2" />
@@ -631,7 +633,7 @@ export function CoupleMatch({ locale, meta, items }: { locale: Locale; meta: Dec
                   ...(ov.mine[i] === side ? [{ name: t.you, k: 0 as const }] : []),
                   ...(ov.theirs[i] === side ? [{ name: them, k: 1 as const }] : []),
                 ])
-              : answers(ocur, sent ? (mp as number) : sel, sent ? undefined : (k) => setSel(k))}
+              : answers(ocur, sent ? (mp as number) : sel, sent ? undefined : (k) => { unlock(); setSel(k); vel.sfx.pick(); })}
             {rev ? (
               ov.ready ? (
                 <p className={m.small}>{t.waitNext(them)}</p>
@@ -658,7 +660,7 @@ export function CoupleMatch({ locale, meta, items }: { locale: Locale; meta: Dec
                   onClick={() => {
                     if (sel === null) return;
                     unlock();
-                    sfx.flag();
+                    vel.sfx.tap();
                     haptic(10);
                     table.send({ t: "move", m: { pick: sel } });
                     setSel(null);
@@ -692,7 +694,10 @@ export function CoupleMatch({ locale, meta, items }: { locale: Locale; meta: Dec
       teach={null}
       together
       edge
-      overlay={online && !(ov?.done && screen !== "play") ? <OnlineOverlay table={table} locale={locale} game={meta.id as TableGame} intro={t.onlineIntro} /> : undefined}
+      noCoach
+      look={vel.look}
+      lookStyle={vel.style}
+      overlay={online && !(ov?.done && screen !== "play") ? <OnlineOverlay table={table} locale={locale} game={meta.id as TableGame} intro={t.onlineIntro} look={velvetCss.online} /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} colors={["#FF7AA2", "#9ED9FF"]} /> : undefined}
     >
       <div className={m.root} data-screen={screen}>
