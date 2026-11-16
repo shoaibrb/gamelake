@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { countLine } from "@/lib/countLine";
 import type { Category } from "@/lib/games";
 import {
   CATEGORIES,
@@ -108,7 +109,7 @@ export function CategoryView({
               <span aria-current="page">{t.footer.cats[category]}</span>
             </nav>
           }
-          kicker={w.kicker}
+          kicker={countLine(locale, c.list)}
           title={c.h1}
           intro={c.intro}
           ranked={byPopularity(c.list)}

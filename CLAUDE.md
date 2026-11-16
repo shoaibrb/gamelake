@@ -431,6 +431,8 @@ Every category page (/board-games/ …) opens with `CategoryHero` (like the park
 left, never behind the card; badge, title, intro; this week's most played game with Play and the next four). Genre sections list their
 most played game first with a "Most played" badge. The ranking is game starts over the last 7 days: `/api/popular` (ids only, cached 1 h),
 fetched before every build by `scripts/popular.mjs` into `src/data/popular.json` (`src/lib/popular.ts`); with no data pages keep their order.
+The badge above every category and hub title is counted, not written (`src/lib/countLine.ts`, Shoaib picked it 16 Nov): "18 GAMES · 14 ONLINE ·
+4 DAILY" (hubs leave out daily; the friends page says "60 GAMES · 2–8 PLAYERS"). No "No download" badges: games can be downloaded for offline play.
 
 ## Look: navy (15 Nov 2026)
 Site surfaces are navy (`--surface #0d1420`, `--surface-raised #152031`; Shoaib picked it from the rewards mockup). Embeds keep the

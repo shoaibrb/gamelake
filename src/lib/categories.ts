@@ -60,7 +60,6 @@ type Words = {
   };
   count: (n: number) => string;
   /** The hero (16 Nov 2026, like the parkour page): badge, the most played list's label, its Play button and the genre badge. */
-  kicker: string;
   mostPlayed: string;
   play: (name: string) => string;
   topBadge: string;
@@ -86,7 +85,6 @@ export const categoryWords: Record<Locale, Words> = {
       account: ["Do I need an account?", "No. You can play every game as a guest; an account only keeps your scores and progress safe across devices."],
     },
     count: (n) => `${n} games`,
-    kicker: "FREE · NO DOWNLOAD",
     mostPlayed: "Most played this week",
     play: (n) => `Play ${n}`,
     topBadge: "MOST PLAYED",
@@ -110,7 +108,6 @@ export const categoryWords: Record<Locale, Words> = {
       account: ["¿Necesito una cuenta?", "No. Puedes jugar a todo como invitado; la cuenta solo sirve para guardar tus puntuaciones y tu progreso en todos tus dispositivos."],
     },
     count: (n) => `${n} juegos`,
-    kicker: "GRATIS · SIN DESCARGAS",
     mostPlayed: "Los más jugados esta semana",
     play: (n) => `Jugar a ${n}`,
     topBadge: "MÁS JUGADO",
@@ -134,7 +131,6 @@ export const categoryWords: Record<Locale, Words> = {
       account: ["Preciso de uma conta?", "Não. Você pode jogar tudo como convidado; a conta só serve para guardar suas pontuações e seu progresso em todos os aparelhos."],
     },
     count: (n) => `${n} jogos`,
-    kicker: "GRÁTIS · SEM DOWNLOAD",
     mostPlayed: "Os mais jogados da semana",
     play: (n) => `Jogar ${n}`,
     topBadge: "MAIS JOGADO",
@@ -158,7 +154,6 @@ export const categoryWords: Record<Locale, Words> = {
       account: ["Hesap açmam gerekiyor mu?", "Hayır. Tüm oyunları misafir olarak oynayabilirsin; hesap sadece puanlarını ve ilerlemeni cihazlar arasında korur."],
     },
     count: (n) => `${n} oyun`,
-    kicker: "ÜCRETSİZ · İNDİRME YOK",
     mostPlayed: "Bu hafta en çok oynananlar",
     play: (n) => `${n} oyna`,
     topBadge: "EN ÇOK OYNANAN",
@@ -182,7 +177,6 @@ export const categoryWords: Record<Locale, Words> = {
       account: ["Faut-il un compte ?", "Non. Tous les jeux se jouent en invité ; un compte sert seulement à garder vos scores et votre progression sur tous vos appareils."],
     },
     count: (n) => `${n} jeux`,
-    kicker: "GRATUIT · SANS TÉLÉCHARGEMENT",
     mostPlayed: "Les plus joués cette semaine",
     play: (n) => `Jouer à ${n}`,
     topBadge: "LE PLUS JOUÉ",
@@ -206,7 +200,6 @@ export const categoryWords: Record<Locale, Words> = {
       account: ["Brauche ich ein Konto?", "Nein. Du kannst alles als Gast spielen; ein Konto sichert nur deine Punkte und deinen Fortschritt auf allen Geräten."],
     },
     count: (n) => `${n} Spiele`,
-    kicker: "KOSTENLOS · OHNE DOWNLOAD",
     mostPlayed: "Diese Woche am meisten gespielt",
     play: (n) => `${n} spielen`,
     topBadge: "MEISTGESPIELT",
@@ -230,7 +223,6 @@ export const categoryWords: Record<Locale, Words> = {
       account: ["Serve un account?", "No. Puoi giocare a tutti i giochi come ospite; l’account serve solo a tenere al sicuro punteggi e progressi su tutti i tuoi dispositivi."],
     },
     count: (n) => `${n} giochi`,
-    kicker: "GRATIS · SENZA DOWNLOAD",
     mostPlayed: "I più giocati della settimana",
     play: (n) => `Gioca a ${n}`,
     topBadge: "PIÙ GIOCATO",
@@ -254,7 +246,6 @@ export const categoryWords: Record<Locale, Words> = {
       account: ["Czy potrzebuję konta?", "Nie. W każdą grę zagrasz jako gość; konto tylko chroni twoje wyniki i postępy na różnych urządzeniach."],
     },
     count: (n) => `Gry: ${n}`,
-    kicker: "ZA DARMO · BEZ POBIERANIA",
     mostPlayed: "Najczęściej grane w tym tygodniu",
     play: (n) => `Zagraj: ${n}`,
     topBadge: "NAJCZĘŚCIEJ GRANE",

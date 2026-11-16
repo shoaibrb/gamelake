@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { playersLine } from "@/lib/countLine";
 import { coverAlt, coverUrl, type Game } from "@/lib/games";
 import { friendsAlternates, friendsGameHref, friendsGroups, friendsPath, friendsWords, type FriendsGame } from "@/lib/friendsGames";
 import { hreflang, localePath, type Locale } from "@/lib/i18n";
@@ -131,7 +132,7 @@ export function FriendsGamesView({ locale }: { locale: Locale }) {
             </nav>
             <div className={x.heroGrid}>
               <div className={x.heroText}>
-                <p className={x.kicker}>{w.kicker}</p>
+                <p className={x.kicker}>{playersLine(locale, listed.map((f) => f.game))}</p>
                 <h1 id="fr-title" className={x.title}>
                   {w.h1}
                 </h1>

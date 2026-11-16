@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { countLine } from "@/lib/countLine";
 import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
 import { coverAlt, coverUrl } from "@/lib/games";
 import { hreflang, localePath, type Locale } from "@/lib/i18n";
@@ -117,7 +118,7 @@ export function NewYearView({ locale }: { locale: Locale }) {
             </nav>
             <div className={x.heroGrid}>
               <div className={x.heroText}>
-                <p className={x.kicker}>{w.kicker}</p>
+                <p className={x.kicker}>{countLine(locale, listed.map((e) => e.game), false)}</p>
                 <h1 id="ny-title" className={x.title}>
                   {w.h1}
                 </h1>

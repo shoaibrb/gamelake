@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { countLine } from "@/lib/countLine";
 import { ORNAMENTS, christmasAlternates, christmasAll, christmasEntries, christmasGroups, christmasPath, christmasWords, countdownTo, entryHref, type XEntry } from "@/lib/christmas";
 import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
 import { coverAlt, coverUrl } from "@/lib/games";
@@ -234,7 +235,7 @@ export function ChristmasView({ locale }: { locale: Locale }) {
             <div className={x.moon} aria-hidden="true" />
             <div className={x.heroText}>
               <p className={x.kicker}>
-                <span>{w.xm.kicker}</span>
+                <span>{countLine(locale, all.map((e) => e.game), false)}</span>
               </p>
               <h1 id="xm-title" className={x.title} style={{ ["--len" as string]: Math.max(...w.h1.split(" ").map((p) => p.length)) }}>
                 {w.h1}
