@@ -150,7 +150,7 @@ const sv: GuideSet = {
     },
     solitaire: {
       intro:
-        "Gratis patiens online, den klassiska kortleken Klondike, gjord för mobil och dator. Varje giv på GameLake har kontrollerats av en lösare, så varje spel du startar går att vinna.",
+        "Gratis patiens online, det klassiska kortspelet Klondike, gjord för mobil och dator. Varje giv på GameLake har kontrollerats av en lösare, så varje spel du startar går att vinna.",
       howTo: [
         "Flytta alla 52 korten till de fyra målhögarna högst upp och bygg varje färg från ess till kung.",
         "På de sju kolumnerna bygger du nedåt i växlande färger: en röd 9 läggs på en svart 10. Du kan flytta en hel följd av uppvända kort tillsammans.",
