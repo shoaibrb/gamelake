@@ -18,8 +18,52 @@
   color: #f4eadb;
 }
 .full {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
   border-radius: 0;
+  border: 0;
+  width: 100vw;
   height: 100dvh;
+}
+/* while our full screen is on, the page underneath doesn't scroll */
+:global(html).lock {
+  overflow: hidden;
+}
+/* power meter by the cue while pulling */
+.meter {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(10, 8, 6, 0.85);
+  border: 1px solid rgba(217, 172, 92, 0.5);
+  pointer-events: none;
+  z-index: 3;
+}
+.meterBar {
+  width: min(46vw, 260px);
+  height: 12px;
+  border-radius: 6px;
+  background: #2a2018;
+  overflow: hidden;
+}
+.meterFill {
+  height: 100%;
+  background: linear-gradient(90deg, #ffe08a, #f29b38 60%, #e0462f);
+  box-shadow: 0 0 10px rgba(242, 155, 56, 0.6);
+}
+.meterVal {
+  min-width: 40px;
+  font-weight: 900;
+  font-size: 15px;
+  color: #ffd27a;
+  text-align: right;
 }
 @media (max-width: 700px) and (orientation: portrait) {
   .wrap {

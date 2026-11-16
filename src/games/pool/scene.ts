@@ -56,50 +56,54 @@ function pbr(name: string, repeat: number, opts: Partial<THREE.MeshPhysicalMater
   });
 }
 
-/** A ball's face: colour, stripe band and the number in a white disc, drawn into an equirectangular canvas. */
+/** A ball's face: colour, stripe band and the number in a white disc, drawn into a sharp equirectangular canvas. */
 function ballTexture(id: number): THREE.CanvasTexture {
-  const w = 512;
-  const h = 256;
+  const w = 1024;
+  const h = 512;
   const c = document.createElement("canvas");
   c.width = w;
   c.height = h;
   const g = c.getContext("2d")!;
   const col = ballColor(id);
   const stripe = id > 8;
-  g.fillStyle = stripe || id === 0 ? "#f7f2e6" : col;
+  const ivory = "#f8f3e7";
+  g.fillStyle = stripe || id === 0 ? ivory : col;
   g.fillRect(0, 0, w, h);
   if (stripe) {
     g.fillStyle = col;
-    g.fillRect(0, h * 0.26, w, h * 0.48);
+    g.fillRect(0, h * 0.27, w, h * 0.46);
+  }
+  // a faint mottling in the resin so a colour isn't one flat fill
+  for (let i = 0; i < 900; i++) {
+    const x = ((i * 7919) % 1000) / 1000;
+    const y = ((i * 104729) % 997) / 997;
+    g.fillStyle = `rgba(255,255,255,${0.012 + (i % 5) * 0.004})`;
+    g.fillRect(x * w, y * h, 3, 3);
   }
   if (id === 0) {
     // the cue ball's red dots show its spin
     g.fillStyle = "#c8202c";
-    for (const [u, v] of [[0.25, 0.5], [0.75, 0.5], [0, 0.5], [0.5, 0.5], [0.5, 0.06], [0.5, 0.94]] as const) {
+    for (const [u, v] of [[0.25, 0.5], [0.75, 0.5], [0, 0.5], [1, 0.5], [0.5, 0.5], [0.5, 0.07], [0.5, 0.93]] as const) {
       g.beginPath();
-      g.ellipse(u * w, v * h, 7 / Math.max(0.25, Math.sin(v * Math.PI)), 7, 0, 0, Math.PI * 2);
+      g.ellipse(u * w, v * h, 13 / Math.max(0.25, Math.sin(v * Math.PI)), 13, 0, 0, Math.PI * 2);
       g.fill();
-      if (u === 0) {
-        g.beginPath();
-        g.ellipse(w, v * h, 7, 7, 0, 0, Math.PI * 2);
-        g.fill();
-      }
     }
   } else {
     for (const u of [0.25, 0.75]) {
-      // the disc is drawn squashed so it looks round on the sphere near the equator
-      g.fillStyle = "#fbf8f0";
+      // the disc is drawn round where it sits, near the equator
+      g.fillStyle = "#fdfaf2";
       g.beginPath();
-      g.ellipse(u * w, h / 2, 34, 34, 0, 0, Math.PI * 2);
+      g.ellipse(u * w, h / 2, 66, 66, 0, 0, Math.PI * 2);
       g.fill();
-      g.fillStyle = "#151515";
-      g.font = `bold ${id > 9 ? 38 : 44}px Arial, Helvetica, sans-serif`;
+      g.strokeStyle = "rgba(0,0,0,0.08)";
+      g.lineWidth = 2;
+      g.stroke();
+      g.fillStyle = "#141414";
+      g.font = `900 ${id > 9 ? 74 : 88}px "Arial Black", "Helvetica Neue", Arial, sans-serif`;
       g.textAlign = "center";
       g.textBaseline = "middle";
-      g.fillText(String(id), u * w, h / 2 + 2);
-      if (id === 6 || id === 9) {
-        g.fillRect(u * w - 12, h / 2 + 22, 24, 3);
-      }
+      g.fillText(String(id), u * w, h / 2 + 4);
+      if (id === 6 || id === 9) g.fillRect(u * w - 22, h / 2 + 44, 44, 6);
     }
   }
   const t = new THREE.CanvasTexture(c);
@@ -464,20 +468,35 @@ export class PoolScene {
     const pocketCuts = pockets.map((p) => circle(p.x, p.y, p.r + 0.006));
     const cut = clip([inner], pocketCuts, ClipperLib.ClipType.ctUnion);
     const railPoly = clip([toP([[-rx, -ry], [rx, -ry], [rx, ry], [-rx, ry]])], cut, ClipperLib.ClipType.ctDifference);
-    const wood = pbr("walnut", 1, { roughness: 0.45, clearcoat: 1, clearcoatRoughness: 0.08, color: 0x7a4a2c });
-    for (const t of [wood.map, wood.normalMap, wood.roughnessMap] as THREE.Texture[]) {
-      // the veneer's grain runs up the picture: turn it to run along the long rails
-      t.center.set(0.5, 0.5);
-      t.rotation = Math.PI / 2;
-      t.repeat.set(2.2, 0.9);
+    // four rails with mitred corners, each with the grain running along it (the veneer's grain runs up the picture)
+    const railWood = (along: "x" | "y") => {
+      const m = pbr("rose", 1, { roughness: 0.42, clearcoat: 1, clearcoatRoughness: 0.06, color: 0xb98a6a });
+      for (const t of [m.map, m.normalMap, m.roughnessMap] as THREE.Texture[]) {
+        t.center.set(0.5, 0.5);
+        t.rotation = along === "x" ? Math.PI / 2 : 0;
+        t.repeat.set(1.1, 1.1);
+      }
+      return m;
+    };
+    const woodX = railWood("x");
+    const woodY = railWood("y");
+    const K = 3;
+    const wedges: [Poly, THREE.Material][] = [
+      [toP([[0, 0], [rx * K, ry * K], [-rx * K, ry * K]]), woodX],
+      [toP([[0, 0], [-rx * K, -ry * K], [rx * K, -ry * K]]), woodX],
+      [toP([[0, 0], [rx * K, -ry * K], [rx * K, ry * K]]), woodY],
+      [toP([[0, 0], [-rx * K, ry * K], [-rx * K, -ry * K]]), woodY],
+    ];
+    for (const [w, mat] of wedges) {
+      const piece = clip(railPoly, [w], ClipperLib.ClipType.ctIntersection);
+      const geo = new THREE.ExtrudeGeometry(shapes(piece), { depth: 0.07, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 4, curveSegments: 24 });
+      geo.rotateX(Math.PI / 2);
+      geo.translate(0, RAIL_H - 0.012, 0);
+      const rail = new THREE.Mesh(geo, mat);
+      rail.castShadow = true;
+      rail.receiveShadow = true;
+      s.add(rail);
     }
-    const railGeo = new THREE.ExtrudeGeometry(shapes(railPoly), { depth: 0.07, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 4, curveSegments: 24 });
-    railGeo.rotateX(Math.PI / 2);
-    railGeo.translate(0, RAIL_H - 0.012, 0);
-    const rail = new THREE.Mesh(railGeo, wood);
-    rail.castShadow = true;
-    rail.receiveShadow = true;
-    s.add(rail);
 
     // pockets: a leather drop lining the hole in the rail, dark down the throat
     const leather = pbr("leather", 2, { roughness: 0.6, color: 0x24160d, clearcoat: 0.3, clearcoatRoughness: 0.4 });
@@ -518,7 +537,8 @@ export class PoolScene {
     for (const k of [1, 2, 3]) for (const sx of [-1, 1]) put(sx * midX, -HALF_W + (k * HALF_W * 2) / 4, 0);
 
     // apron and body
-    const body = pbr("walnut", 1, { roughness: 0.45, clearcoat: 0.9, clearcoatRoughness: 0.12, color: 0x6a3f25 });
+    const body = pbr("dark", 1, { roughness: 0.4, clearcoat: 1, clearcoatRoughness: 0.1, color: 0x9a6a4a });
+    for (const t of [body.map, body.normalMap, body.roughnessMap] as THREE.Texture[]) t.repeat.set(2, 2);
     const apronGeo = new THREE.BoxGeometry(rx * 2 - 0.02, APRON, ry * 2 - 0.02);
     const apron = new THREE.Mesh(apronGeo, body);
     apron.position.y = RAIL_H - 0.07 - APRON / 2 - 0.012;
@@ -593,14 +613,17 @@ export class PoolScene {
 
   private room() {
     const s = this.scene;
-    const floor = pbr("floor", 1, { roughness: 0.8, clearcoat: 0, envMapIntensity: 0.25 });
-    for (const t of [floor.map, floor.normalMap, floor.roughnessMap]) t!.repeat.set(5, 5);
+    const floor = pbr("floor", 1, { roughness: 0.85, clearcoat: 0, envMapIntensity: 0.2 });
+    floor.roughnessMap = null;
+    for (const t of [floor.map, floor.normalMap]) t?.repeat.set(5, 5);
     const fl = new THREE.Mesh(new THREE.PlaneGeometry(12, 12).rotateX(-Math.PI / 2), floor);
     fl.position.y = FLOOR;
     fl.receiveShadow = true;
     s.add(fl);
     // a rug under the table
-    const rug = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 3.0).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x3a1a16, roughness: 1 }));
+    const rugMat = pbr("rug", 1, { roughness: 1, color: 0x8a5a52, sheen: 0.5, sheenRoughness: 0.8, sheenColor: new THREE.Color(0x7a2a30), envMapIntensity: 0.2 });
+    for (const t of [rugMat.map, rugMat.normalMap, rugMat.roughnessMap] as THREE.Texture[]) t.repeat.set(4, 3);
+    const rug = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 3.0).rotateX(-Math.PI / 2), rugMat);
     rug.position.y = FLOOR + 0.004;
     rug.receiveShadow = true;
     s.add(rug);
@@ -687,13 +710,22 @@ export class PoolScene {
     const g = new THREE.Group();
     const L = 1.47;
     const parts: { from: number; to: number; r0: number; r1: number; mat: THREE.Material }[] = [];
-    const maple = new THREE.MeshPhysicalMaterial({ color: 0xe9d3a6, roughness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.12 });
-    const fore = skin === 1 ? pbr("cherry", 1, { roughness: 0.4, clearcoat: 1 }) : skin === 2 ? pbr("walnut", 1, { roughness: 0.4, clearcoat: 1 }) : pbr("ebony", 1, { roughness: 0.4, clearcoat: 1 });
+    // wood grain runs along the cue (the textures' grain runs up the picture = along the cylinder)
+    const along = (m: THREE.MeshPhysicalMaterial, len: number) => {
+      for (const t of [m.map, m.normalMap, m.roughnessMap] as (THREE.Texture | null)[]) if (t) t.repeat.set(1, len);
+      return m;
+    };
+    const maple = along(pbr("maple", 1, { roughness: 0.35, clearcoat: 0.9, clearcoatRoughness: 0.1 }), 2.4);
+    const fore = along(
+      skin === 1 ? pbr("cherry", 1, { roughness: 0.35, clearcoat: 1 }) : skin === 2 ? pbr("dark", 1, { roughness: 0.35, clearcoat: 1 }) : pbr("rose", 1, { roughness: 0.35, clearcoat: 1, color: 0xc89070 }),
+      1.2,
+    );
     const wrap = pbr("wrap", 1, { roughness: 0.75, color: skin === 1 ? 0x2b2b2b : 0x3a2618 });
     const brass = new THREE.MeshPhysicalMaterial({ color: 0xd2a656, metalness: 1, roughness: 0.25 });
     const white = new THREE.MeshPhysicalMaterial({ color: 0xf5f1e6, roughness: 0.3, clearcoat: 1 });
     const tipM = new THREE.MeshStandardMaterial({ color: 0x3f6ea8, roughness: 0.95 });
     const black = new THREE.MeshPhysicalMaterial({ color: 0x0c0c0c, roughness: 0.5, clearcoat: 0.5 });
+    const butt = along(pbr("dark", 1, { roughness: 0.35, clearcoat: 1, color: 0x8a5a3a }), 0.5);
     parts.push({ from: 0, to: 0.012, r0: 0.0062, r1: 0.0064, mat: tipM });
     parts.push({ from: 0.012, to: 0.032, r0: 0.0064, r1: 0.0065, mat: white });
     parts.push({ from: 0.032, to: 0.72, r0: 0.0065, r1: 0.0102, mat: maple });
@@ -702,7 +734,7 @@ export class PoolScene {
     parts.push({ from: 1.08, to: 1.1, r0: 0.0129, r1: 0.0129, mat: brass });
     parts.push({ from: 1.1, to: 1.33, r0: 0.0132, r1: 0.0138, mat: wrap });
     parts.push({ from: 1.33, to: 1.345, r0: 0.0139, r1: 0.0139, mat: brass });
-    parts.push({ from: 1.345, to: 1.455, r0: 0.0139, r1: 0.0145, mat: fore });
+    parts.push({ from: 1.345, to: 1.455, r0: 0.0139, r1: 0.0145, mat: butt });
     parts.push({ from: 1.455, to: L, r0: 0.0145, r1: 0.0142, mat: black });
     for (const p of parts) {
       const geo = new THREE.CylinderGeometry(p.r1, p.r0, p.to - p.from, 28, 1, false);
@@ -740,8 +772,8 @@ export class PoolScene {
     for (const b of balls) {
       let e = this.balls.get(b.id);
       if (!e) {
-        const mat = new THREE.MeshPhysicalMaterial({ map: ballTexture(b.id), roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.1 });
-        const mesh = new THREE.Mesh(new THREE.SphereGeometry(R, 48, 32), mat);
+        const mat = new THREE.MeshPhysicalMaterial({ map: ballTexture(b.id), roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.2, specularIntensity: 0.6 });
+        const mesh = new THREE.Mesh(new THREE.SphereGeometry(R, 64, 40), mat);
         mesh.castShadow = true;
         const q = new THREE.Quaternion();
         // a random turn so numbers don't all face the same way

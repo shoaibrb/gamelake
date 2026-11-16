@@ -29,6 +29,7 @@ type Hud = {
   call: number;
   winner: 0 | 1 | null;
   why: string;
+  pulling?: boolean;
 };
 
 const FRAME_STEPS = 8; // record a frame every 8 ms of simulation
@@ -91,7 +92,11 @@ export default function Pool() {
     after: [] as Ball[],
     outcome: null as Outcome | null,
     call: -1,
-    dragging: null as null | "aim" | "cue" | "fine",
+    dragging: null as null | "aim" | "cue" | "fine" | "pull" | "pending",
+    /** where a pull started: distance behind the ball along the cue (top view) or the screen y (3D) */
+    pullFrom: 0,
+    downX: 0,
+    downY: 0,
     lastX: 0,
     lastY: 0,
     msgTimer: 0,
@@ -480,11 +485,30 @@ export default function Pool() {
         drawAim();
       }
     }
-    st.dragging = "aim";
+    st.downX = e.clientX;
+    st.downY = e.clientY;
     if (st.view === "top" && p) {
+      // grabbing the cue behind the ball pulls it back; anywhere else aims
+      const dx = Math.cos(st.angle);
+      const dy = Math.sin(st.angle);
+      const rx = p.x - cue.x;
+      const ry = p.y - cue.y;
+      const behind = -(rx * dx + ry * dy);
+      const across = Math.abs(rx * dy - ry * dx);
+      if (behind > R * 1.4 && behind < 1.2 && across < 0.06) {
+        st.dragging = "pull";
+        st.pullFrom = behind;
+        st.power = 0;
+        setHud((h) => ({ ...h, power: 0, pulling: true }));
+        return;
+      }
+      st.dragging = "aim";
       st.angle = Math.atan2(p.y - cue.y, p.x - cue.x);
       drawAim();
+      return;
     }
+    // 3D: the first few pixels decide: down = pull the cue back, sideways = turn
+    st.dragging = "pending";
   };
   const onMove = (e: React.PointerEvent) => {
     const st = g.current;
@@ -506,6 +530,31 @@ export default function Pool() {
       }
       return;
     }
+    if (st.dragging === "pending") {
+      const mx = e.clientX - st.downX;
+      const my = e.clientY - st.downY;
+      if (Math.hypot(mx, my) < 8) return;
+      if (my > Math.abs(mx)) {
+        st.dragging = "pull";
+        st.pullFrom = st.downY;
+        setHud((h) => ({ ...h, pulling: true }));
+      } else st.dragging = "aim";
+    }
+    if (st.dragging === "pull") {
+      if (st.view === "top") {
+        const p = sc.pick(n.x, n.y);
+        if (p) {
+          const behind = -((p.x - cue.x) * Math.cos(st.angle) + (p.y - cue.y) * Math.sin(st.angle));
+          st.power = Math.max(0, Math.min(1, (behind - st.pullFrom) / 0.45));
+        }
+      } else {
+        const h = canvasRef.current?.clientHeight || 600;
+        st.power = Math.max(0, Math.min(1, (e.clientY - st.pullFrom) / (h * 0.4)));
+      }
+      drawAim();
+      setHud((hh) => ({ ...hh, power: st.power }));
+      return;
+    }
     if (st.view === "top") {
       const p = sc.pick(n.x, n.y);
       if (p && Math.hypot(p.x - cue.x, p.y - cue.y) > R * 1.5) st.angle = Math.atan2(p.y - cue.y, p.x - cue.x);
@@ -519,10 +568,18 @@ export default function Pool() {
   };
   const onUp = () => {
     const st = g.current;
-    if (st.dragging === "cue" && st.m.inHand) {
-      // the cue ball stays where it was dropped
-    }
+    const was = st.dragging;
     st.dragging = null;
+    if (was !== "pull") return;
+    setHud((h) => ({ ...h, pulling: false }));
+    if (st.phase === "aim" && st.power > 0.03) {
+      if (st.m.inHand) st.m = { ...st.m, inHand: null };
+      shoot(speedOf(st.power), st.side, st.top, st.call);
+    } else {
+      st.power = 0;
+      drawAim();
+      pushHud();
+    }
   };
 
   // fine aim wheel
@@ -653,20 +710,32 @@ export default function Pool() {
     pushHud();
   };
 
+  // full screen: the browser's own where it works, and always our own (the frame fixed over the whole page) so it
+  // also works on phones that refuse it (iPhone Safari)
   const toggleFull = async () => {
-    const el = wrapRef.current;
-    if (!el) return;
+    const next = !full;
+    setFull(next);
+    document.documentElement.classList.toggle(s.lock, next);
     try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else await el.requestFullscreen();
+      if (next && !document.fullscreenElement) await document.documentElement.requestFullscreen?.();
+      else if (!next && document.fullscreenElement) await document.exitFullscreen();
     } catch {
-      /* not allowed */
+      /* not allowed: our own full screen still covers the page */
     }
   };
   useEffect(() => {
-    const f = () => setFull(!!document.fullscreenElement);
+    // leaving the browser's full screen (Esc) leaves ours too
+    const f = () => {
+      if (!document.fullscreenElement) {
+        setFull(false);
+        document.documentElement.classList.remove(s.lock);
+      }
+    };
     document.addEventListener("fullscreenchange", f);
-    return () => document.removeEventListener("fullscreenchange", f);
+    return () => {
+      document.removeEventListener("fullscreenchange", f);
+      document.documentElement.classList.remove(s.lock);
+    };
   }, []);
 
   const myTurn = hud.phase === "aim";
@@ -717,6 +786,14 @@ export default function Pool() {
           />
           {!ready && <div className={s.loading}>Racking the balls…</div>}
           {hud.msg && <div className={s.toast}>{hud.msg}</div>}
+          {(hud.pulling || hud.power > 0) && hud.phase === "aim" && (
+            <div className={s.meter}>
+              <div className={s.meterBar}>
+                <div className={s.meterFill} style={{ width: `${hud.power * 100}%` }} />
+              </div>
+              <span className={s.meterVal}>{Math.round(hud.power * 100)}%</span>
+            </div>
+          )}
           {spinOpen && myTurn && (
             <div className={s.spinPad}>
               <div className={s.spinBall} onPointerDown={setSpin} onPointerMove={(e) => e.buttons && setSpin(e)}>
