@@ -452,6 +452,26 @@ const nl: GuideSet = {
         ["Is het gratis?", "Ja. Het is gratis in je browser, zonder download en zonder account."],
       ],
     },
+    duet: {
+      intro:
+        "Duet Ritme is een gratis ritmespel voor twee in je browser. De één speelt de melodie op de keytar, de ander de drums, en de noten vallen in de maat van de muziek over twee banen naar beneden. Gouden duetnoten komen op beide banen tegelijk: raak ze samen, dan loopt Harmonie vol en gaat de Duetstand met dubbele punten aan. Twaalf eigen nummers van wals tot disco, drie niveaus en een schildpaddenband. Speel op één toetsenbord, op één telefoon met drie knoppen elk, of online op twee telefoons met een uitnodigingslink.",
+      howTo: [
+        "Speler 1 (roze, de melodie) speelt met A, S en D. Speler 2 (blauw, de drums) speelt met J, K en L of de pijltjes. Op een telefoon krijgt ieder onderaan drie knoppen.",
+        "Druk op de toets van de baan precies als de noot de lijn onderaan raakt. Perfect, Super en Goed leveren punten op; een noot die erdoor glipt is Mis.",
+        "Gouden noten vallen op beide banen tegelijk. Raak ze samen en Harmonie schiet omhoog; perfecte tikken vullen hem ook, missers laten hem leeglopen.",
+        "Is Harmonie vol, dan begint de Duetstand: acht tellen lang telt elk punt dubbel. Speel het nummer uit voor een cijfer van S tot D; elk nummer opent het volgende.",
+      ],
+      tips: [
+        "Luister ook, niet alleen kijken: de melodienoten volgen het liedje, de drumnoten de basdrum, snare en hi-hat.",
+        "Tel elkaar in voor de gouden noten, desnoods hardop. Ze samen raken levert veel meer op dan een lange solocombo.",
+        "Begin op Makkelijk: minder noten, geen hi-hats, en ze vallen langzamer.",
+      ],
+      faq: [
+        ["Kunnen we op twee telefoons spelen?", "Ja. Kies Online, maak een tafel en stuur je partner de link: ieder speelt zijn eigen partij op zijn eigen telefoon, en het nummer start op beide tegelijk."],
+        ["Kan ik alleen spelen?", "Nee, Duet Ritme is voor twee gemaakt: de één speelt de melodie, de ander de drums. Online speel je met iemand die niet naast je zit."],
+        ["Hoe halen we een S?", "Raak samen zo'n 94% van de noten. Perfecte tikken tellen het zwaarst, en een volle Harmonie verdubbelt je score."],
+      ],
+    },
     seesaw: {
       intro:
         "Wipwap is een gratis coöp-balansspel voor twee in je browser. Twee vrienden delen een plank op een steunpunt: spring op het ene uiteinde en het andere lanceert je maatje de lucht in. Gebruik die worpen om alle lekkernijen op het scherm te pakken. Speel op één toetsenbord, op één telefoon met knoppen voor ieder, of online op twee telefoons met een uitnodigingslink. 36 levels in drie werelden, met pinguïns, konijntjes of zout en peper.",

@@ -452,6 +452,26 @@ const it: GuideSet = {
         ["È gratis?", "Sì. È gratis nel browser, senza download e senza registrazione."],
       ],
     },
+    duet: {
+      intro:
+        "Ritmo in Duo è un gioco ritmico gratuito per due nel browser. Uno suona la melodia sulla keytar, l'altro la batteria, e le note scendono su due piste a tempo di musica. Le note dorate del duetto scendono su entrambe le piste insieme: prendetele insieme per riempire l'Armonia e attivare la modalità Duetto con punti doppi. Dodici brani originali, dal valzer alla disco, tre difficoltà e una band di tartarughe. Giocate su una tastiera, su un telefono con tre tasti a testa o online su due telefoni con un link d'invito.",
+      howTo: [
+        "Il giocatore 1 (rosa, la melodia) suona con A, S e D. Il giocatore 2 (blu, la batteria) con J, K e L o le frecce. Sul telefono ognuno ha tre tasti in basso.",
+        "Premi il tasto della corsia proprio quando la nota tocca la linea in fondo. Perfetto, Ottimo e Buono danno punti; una nota che scappa è Mancata.",
+        "Le note dorate scendono su entrambe le piste insieme. Prendetele insieme e l'Armonia sale; anche i colpi perfetti la riempiono, gli errori la svuotano.",
+        "Con l'Armonia piena parte la modalità Duetto: per otto battiti ogni punto vale doppio. Finite il brano per un voto da S a D; ogni brano sblocca il successivo.",
+      ],
+      tips: [
+        "Ascoltate oltre a guardare: le note della melodia seguono il motivo, quelle della batteria seguono cassa, rullante e charleston.",
+        "Contate insieme prima delle note dorate, anche ad alta voce. Prenderle insieme vale molto più di una lunga combo da soli.",
+        "Iniziate da Facile: meno note, niente charleston e cadono più lente.",
+      ],
+      faq: [
+        ["Possiamo giocare su due telefoni?", "Sì. Scegli Online, crea un tavolo e manda il link al tuo partner: ognuno suona la sua parte sul proprio telefono e il brano parte insieme su entrambi."],
+        ["Posso giocare da solo?", "No, Ritmo in Duo è fatto per due: uno suona la melodia e l'altro la batteria. Online puoi giocare con qualcuno che non ti è accanto."],
+        ["Come si prende una S?", "Prendete circa il 94% delle note in due. I perfetti contano di più, e tenere piena l'Armonia raddoppia il punteggio."],
+      ],
+    },
     seesaw: {
       intro:
         "Altalena è un gioco cooperativo di equilibrio per due, gratis nel browser. Due amici condividono un'asse su un perno: salta su un'estremità e l'altra lancia in aria il tuo compagno. Usa questi lanci per raccogliere tutte le leccornie sullo schermo. Gioca su una tastiera, su un telefono con i comandi per ciascuno, o online su due telefoni con un link. 36 livelli in tre mondi, con pinguini, coniglietti o sale e pepe.",

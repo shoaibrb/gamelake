@@ -453,6 +453,26 @@ const es: GuideSet = {
         ["¿Es gratis?", "Sí. Es gratis en el navegador, sin descargas ni registro."],
       ],
     },
+    duet: {
+      intro:
+        "Ritmo a Dúo es un juego de ritmo gratis para dos en el navegador. Uno toca la melodía en el keytar, el otro la batería, y las notas bajan por dos pistas al compás de la música. Las notas doradas de dúo bajan por las dos pistas a la vez: tocadlas juntos para llenar la Armonía y activar el modo Dúo con puntos dobles. Doce canciones originales, del vals a la disco, tres dificultades y una banda de tortugas. Jugad en un teclado, en un móvil con tres botones cada uno, o en línea en dos móviles con un enlace de invitación.",
+      howTo: [
+        "El jugador 1 (rosa, la melodía) toca con A, S y D. El jugador 2 (azul, la batería) toca con J, K y L o las flechas. En el móvil, cada uno tiene tres botones abajo.",
+        "Pulsa la tecla del carril justo cuando la nota llega a la línea de abajo. Perfecto, Genial y Bien dan puntos; si una nota pasa de largo, es Fallo.",
+        "Las notas doradas bajan por las dos pistas a la vez. Tocadlas juntos y la Armonía sube; los aciertos perfectos también la llenan y los fallos la vacían.",
+        "Con la Armonía llena empieza el modo Dúo: cada punto vale el doble durante ocho tiempos. Terminad la canción para una nota de S a D; cada canción abre la siguiente.",
+      ],
+      tips: [
+        "Escuchad además de mirar: las notas de melodía siguen la canción y las de batería siguen el bombo, la caja y el charles.",
+        "Contad juntos antes de las notas doradas, en voz alta si hace falta. Acertarlas a la vez vale mucho más que un combo largo en solitario.",
+        "Empezad en Fácil: tiene menos notas, sin charles, y caen más despacio.",
+      ],
+      faq: [
+        ["¿Podemos jugar en dos móviles?", "Sí. Elige En línea, crea una mesa y manda el enlace a tu pareja: cada uno toca su parte en su móvil y la canción empieza a la vez en los dos."],
+        ["¿Puedo jugar solo?", "No, Ritmo a Dúo está hecho para dos: uno toca la melodía y el otro la batería. En línea puedes jugar con alguien que no está a tu lado."],
+        ["¿Cómo se saca una S?", "Acertad cerca del 94 % de las notas entre los dos. Los perfectos cuentan más, y mantener la Armonía llena dobla la puntuación."],
+      ],
+    },
     seesaw: {
       intro:
         "Balancín es un juego cooperativo de equilibrio para dos, gratis en tu navegador. Dos amigos comparten una tabla sobre un apoyo: salta sobre un extremo y el otro lanza a tu pareja por los aires. Usa esos lanzamientos para recoger todos los premios de la pantalla. Juega en un teclado, en un móvil con un mando para cada uno, o en línea en dos móviles con un enlace. 36 niveles en tres mundos, con pingüinos, conejitos o sal y pimienta.",

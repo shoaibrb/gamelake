@@ -337,6 +337,18 @@ const QUICK: Record<string, Quick> = {
     nl: ["Eén van jullie kiest stiekem het eigen antwoord.", "Geef de telefoon door: je partner raadt.", "Goed geraden levert punten op. Ronde 3 telt drie keer!"],
     sv: ["En av er väljer i hemlighet sitt eget svar.", "Ge mobilen vidare: partnern gissar.", "Rätt gissning ger poäng. Omgång 3 räknas tredubbelt!"],
   },
+  duet: {
+    en: ["Pink plays the melody, blue plays the drums.", "Hit a lane's key as its note reaches the line.", "Gold notes: hit them together for Duet mode ×2."],
+    es: ["Rosa toca la melodía, azul la batería.", "Pulsa la tecla del carril cuando la nota llega a la línea.", "Notas doradas: tocadlas juntos para el modo Dúo ×2."],
+    pt: ["Rosa toca a melodia, azul a bateria.", "Aperte a tecla da faixa quando a nota chega à linha.", "Notas douradas: acertem juntos para o modo Dueto ×2."],
+    tr: ["Pembe melodiyi, mavi davulu çalar.", "Nota çizgiye gelince şeridin tuşuna bas.", "Altın notalar: birlikte vurun, Düet modu ×2."],
+    fr: ["Rose joue la mélodie, bleu la batterie.", "Appuie sur la touche quand la note touche la ligne.", "Notes dorées : ensemble pour le mode Duo ×2."],
+    de: ["Pink spielt die Melodie, Blau das Schlagzeug.", "Drück die Taste, wenn die Note die Linie erreicht.", "Goldene Noten: zusammen treffen für Duett-Modus ×2."],
+    it: ["Rosa suona la melodia, blu la batteria.", "Premi il tasto quando la nota tocca la linea.", "Note dorate: insieme per la modalità Duetto ×2."],
+    pl: ["Różowy gra melodię, niebieski perkusję.", "Naciśnij klawisz, gdy nuta dotknie linii.", "Złote nuty: trafcie razem, tryb Duetu ×2."],
+    nl: ["Roze speelt de melodie, blauw de drums.", "Druk de toets als de noot de lijn raakt.", "Gouden noten: samen raken voor Duetstand ×2."],
+    sv: ["Rosa spelar melodin, blå trummorna.", "Tryck tangenten när tonen når linjen.", "Gyllene toner: träffa tillsammans för Duettläge ×2."],
+  },
   seesaw: {
     en: ["Stand on one end; your partner jumps on the other.", "The end you're on flies up and throws you.", "Collect every treat. Press down in the air to slam."],
     es: ["Ponte en un extremo; tu pareja salta en el otro.", "Tu extremo sube y te lanza por los aires.", "Recoge todos los premios. Abajo en el aire: pisotón."],

@@ -452,6 +452,26 @@ const sv: GuideSet = {
         ["Är det gratis?", "Ja. Det är gratis i webbläsaren, utan nedladdning och utan konto."],
       ],
     },
+    duet: {
+      intro:
+        "Duettrytm är ett gratis rytmspel för två i webbläsaren. En spelar melodin på keytaren, den andra trummorna, och tonerna faller ner längs två banor i takt med musiken. Gyllene duettoner kommer på båda banorna samtidigt: träffa dem tillsammans så fylls Harmoni och Duettläget med dubbla poäng slås på. Tolv egna låtar från vals till disco, tre svårighetsgrader och ett sköldpaddsband. Spela på ett tangentbord, på en mobil med tre knappar var, eller online på två mobiler med en inbjudningslänk.",
+      howTo: [
+        "Spelare 1 (rosa, melodin) spelar med A, S och D. Spelare 2 (blå, trummorna) spelar med J, K och L eller piltangenterna. På mobilen får ni tre knappar var längst ner.",
+        "Tryck på banans tangent precis när tonen når linjen längst ner. Perfekt, Toppen och Bra ger poäng; en ton som glider förbi är Miss.",
+        "Gyllene toner faller på båda banorna samtidigt. Träffa dem tillsammans så skjuter Harmoni i höjden; perfekta träffar fyller den också, missar tömmer den.",
+        "När Harmoni är full startar Duettläget: i åtta slag räknas varje poäng dubbelt. Spela klart låten för ett betyg från S till D; varje låt öppnar nästa.",
+      ],
+      tips: [
+        "Lyssna, inte bara titta: meloditonerna följer låten och trumtonerna följer bastrumman, virveln och hi-haten.",
+        "Räkna in varandra före de gyllene tonerna, gärna högt. Att träffa dem tillsammans är värt mycket mer än en lång solokombo.",
+        "Börja på Lätt: färre toner, inga hi-hats och de faller långsammare.",
+      ],
+      faq: [
+        ["Kan vi spela på två mobiler?", "Ja. Välj Online, skapa ett bord och skicka länken till din partner: ni spelar varsin stämma på varsin mobil och låten startar samtidigt på båda."],
+        ["Kan jag spela själv?", "Nej, Duettrytm är gjort för två: en spelar melodin och den andra trummorna. Online kan du spela med någon som inte sitter bredvid dig."],
+        ["Hur får vi ett S?", "Träffa runt 94 % av tonerna tillsammans. Perfekta träffar räknas mest, och en full Harmoni dubblar poängen."],
+      ],
+    },
     seesaw: {
       intro:
         "Gungbräda är ett gratis kooperativt balansspel för två i webbläsaren. Två kompisar delar en planka på ett stöd: hoppa ner på ena änden så slungar den andra änden upp din kompis i luften. Använd kasten för att ta alla godbitar på skärmen. Spela på ett tangentbord, på en mobil med egna knappar för var och en, eller online på två mobiler med en inbjudningslänk. 36 banor i tre världar, med pingviner, kaniner eller salt och peppar.",

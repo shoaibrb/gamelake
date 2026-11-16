@@ -453,6 +453,26 @@ const tr: GuideSet = {
         ["Ücretsiz mi?", "Evet. Tarayıcıda ücretsiz, indirme ya da üyelik yok."],
       ],
     },
+    duet: {
+      intro:
+        "Düet Ritmi, tarayıcıda oynanan ücretsiz, iki kişilik bir ritim oyunu. Biriniz keytarla melodiyi, diğeriniz davulu çalar; notalar müziğin temposunda iki şeritten aşağı iner. Altın düet notaları iki şeritten aynı anda gelir: birlikte vurun, Uyum dolsun ve çift puanlı Düet modu açılsın. Valsten diskoya on iki özgün şarkı, üç zorluk ve bir kaplumbağa grubu. Tek klavyede, her birinize üç tuş düşen tek telefonda ya da davet bağlantısıyla iki telefonda çevrimiçi oynayın.",
+      howTo: [
+        "1. oyuncu (pembe, melodi) A, S ve D ile çalar. 2. oyuncu (mavi, davul) J, K ve L ya da ok tuşlarıyla çalar. Telefonda her birinizin altta üç tuşu olur.",
+        "Nota şeridin altındaki çizgiye geldiği anda o şeridin tuşuna bas. Mükemmel, Harika ve İyi puan verir; kaçan nota Iska sayılır.",
+        "Altın notalar iki şeritten aynı anda iner. Birlikte vurursanız Uyum yükselir; mükemmel vuruşlar da doldurur, ıskalar boşaltır.",
+        "Uyum dolunca Düet modu başlar: sekiz vuruş boyunca her puan iki kat sayılır. Şarkıyı bitirin, S ile D arası not alın; her şarkı bir sonrakini açar.",
+      ],
+      tips: [
+        "Sadece bakmayın, dinleyin de: melodi notaları ezgiyi, davul notaları bas davulu, trampeti ve hi-hat'i izler.",
+        "Altın notalardan önce birlikte sayın, gerekirse yüksek sesle. Onları birlikte vurmak uzun bir tek kişilik kombodan çok daha değerli.",
+        "Kolay ile başlayın: daha az nota var, hi-hat yok ve notalar daha yavaş iner.",
+      ],
+      faq: [
+        ["İki telefonda oynayabilir miyiz?", "Evet. Çevrimiçi'yi seç, bir masa aç ve bağlantıyı arkadaşına gönder: her biriniz kendi telefonunda kendi partisini çalar, şarkı ikisinde aynı anda başlar."],
+        ["Tek başıma oynayabilir miyim?", "Hayır, Düet Ritmi iki kişi için: biri melodiyi, diğeri davulu çalar. Çevrimiçi modda yanınızda olmayan biriyle oynayabilirsiniz."],
+        ["S nasıl alınır?", "Notaların yaklaşık %94'ünü birlikte vurun. Mükemmel vuruşlar daha çok sayılır, Uyum'u dolu tutmak puanı ikiye katlar."],
+      ],
+    },
     seesaw: {
       intro:
         "Tahterevalli, tarayıcıda ücretsiz oynanan iki kişilik ortak bir denge oyunu. İki arkadaş bir destek üstündeki tahtayı paylaşır: bir uca atla, öbür uç arkadaşını havaya fırlatsın. Bu fırlatmalarla ekrandaki bütün ödülleri topla. Tek klavyede, tek telefonda herkes kendi tuşlarıyla ya da davet bağlantısıyla iki telefonda çevrim içi. Üç dünyada 36 bölüm; penguenler, tavşancıklar ya da tuz ve biber.",

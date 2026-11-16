@@ -453,6 +453,26 @@ const en: GuideSet = {
         ["Is it free?", "Yes. It's free in your browser, with no download and no sign-up."],
       ],
     },
+    duet: {
+      intro:
+        "Duet Rhythm is a free rhythm game for two in your browser. One of you plays the melody on the keytar, the other plays the drums, and notes fall down two highways in time with the music. Gold duet notes come down both highways at once: hit them together to fill Harmony and switch on Duet mode for double points. Twelve original songs from waltz to disco, three difficulties and a turtle band. Play on one keyboard, on one phone with three pads each, or online on two phones with an invite link.",
+      howTo: [
+        "Player 1 (pink, the melody) plays with A, S and D. Player 2 (blue, the drums) plays with J, K and L or the arrow keys. On a phone, each of you gets three pads at the bottom.",
+        "Press the lane's key just as a note reaches the line at the bottom of your highway. Perfect, Great and Good score points; a note that slips past is a Miss.",
+        "Gold notes fall on both highways at once. Hit them together and the Harmony meter jumps; perfect hits fill it too, misses drain it.",
+        "When Harmony is full, Duet mode starts: every point counts double for eight beats. Finish the song for a grade from S to D, and play a song to open the next one.",
+      ],
+      tips: [
+        "Listen as well as look: the melody notes follow the tune and the drum notes follow the kick, snare and hi-hat.",
+        "Count each other in on the gold notes, out loud if it helps. Hitting them together is worth far more than a long solo combo.",
+        "Start on Easy: it has fewer notes and no hi-hats, and the notes fall slower.",
+      ],
+      faq: [
+        ["Can we play on two phones?", "Yes. Pick Online, create a table and send your partner the link: each of you plays your own part on your own phone, and the song starts on both at the same moment."],
+        ["Can I play it alone?", "No, Duet Rhythm is made for two: one plays the melody and the other the drums. Online lets you play with someone who isn't next to you."],
+        ["How do we get an S?", "Hit about 94% of the notes between you. Perfect hits count most, and keeping Harmony full doubles your score."],
+      ],
+    },
     seesaw: {
       intro:
         "Seesaw is a free co-op balancing game for two in your browser. Two friends share a plank on a pivot: jump down onto one end and the other end flings your partner into the air. Use those throws to collect every treat on the screen. Play on one keyboard, on one phone with a pad set each, or online on two phones with an invite link. 36 levels in three worlds, with penguins, bunnies or salt and pepper.",

@@ -103,6 +103,7 @@ export type GameArt =
   | "mash"
   | "heartstring"
   | "seesaw"
+  | "duet"
   | "fortune"
   | "coupleshow";
 
@@ -171,6 +172,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "mash",
   "heartstring",
   "seesaw",
+  "duet",
   "fortune",
   "coupleshow",
   ...coupleIds,
@@ -1914,6 +1916,26 @@ export const games: Game[] = [
       pl: "Kooperacyjna gra zręcznościowa dla dwojga: wskocz na koniec huśtawki, a partner poleci do smakołyków. Pingwiny, króliczki albo sól i pieprz, w 36 poziomach.",
       nl: "Een coöp-balansspel voor twee: spring op het ene uiteinde van de wipwap en je maatje vliegt naar de lekkernijen. Pinguïns, konijntjes of zout en peper, in 36 levels.",
       sv: "Ett kooperativt balansspel för två: hoppa på ena änden av gungbrädan så flyger din kompis upp till godbitarna. Pingviner, kaniner eller salt och peppar, på 36 banor.",
+    },
+  },
+  {
+    id: "duet",
+    art: "duet",
+    category: "couples",
+    original: true,
+    name: { en: "Duet Rhythm", es: "Ritmo a Dúo", pt: "Ritmo a Dois", tr: "Düet Ritmi", fr: "Rythme en Duo", de: "Duett-Rhythmus", it: "Ritmo in Duo", pl: "Rytm w Duecie", nl: "Duet Ritme", sv: "Duettrytm" },
+    slug: { en: "duet-rhythm", es: "ritmo-a-duo", pt: "ritmo-a-dois", tr: "duet-ritmi", fr: "rythme-en-duo", de: "duett-rhythmus", it: "ritmo-in-duo", pl: "rytm-w-duecie", nl: "duet-ritme", sv: "duettrytm" },
+    blurb: {
+      en: "A rhythm game for two: one of you plays the melody, the other the drums, and the gold notes need you both at once. Twelve original songs and a turtle band.",
+      es: "Un juego de ritmo para dos: uno toca la melodía, el otro la batería, y las notas doradas os necesitan a la vez. Doce canciones originales y una banda de tortugas.",
+      pt: "Um jogo de ritmo para dois: um toca a melodia, o outro a bateria, e as notas douradas precisam dos dois ao mesmo tempo. Doze músicas originais e uma banda de tartarugas.",
+      tr: "İki kişilik bir ritim oyunu: biriniz melodiyi, diğeriniz davulu çalar; altın notalar ikinizi aynı anda ister. On iki özgün şarkı ve bir kaplumbağa grubu.",
+      fr: "Un jeu de rythme à deux : l'un joue la mélodie, l'autre la batterie, et les notes dorées vous demandent ensemble. Douze morceaux originaux et un groupe de tortues.",
+      de: "Ein Rhythmusspiel für zwei: einer spielt die Melodie, der andere das Schlagzeug, und die goldenen Noten braucht ihr beide gleichzeitig. Zwölf eigene Songs und eine Schildkrötenband.",
+      it: "Un gioco ritmico per due: uno suona la melodia, l'altro la batteria, e le note dorate vi vogliono insieme. Dodici brani originali e una band di tartarughe.",
+      pl: "Gra rytmiczna dla dwojga: jedno gra melodię, drugie na perkusji, a złote nuty wymagają was obojga naraz. Dwanaście autorskich piosenek i żółwi zespół.",
+      nl: "Een ritmespel voor twee: de één speelt de melodie, de ander de drums, en de gouden noten vragen jullie allebei tegelijk. Twaalf eigen nummers en een schildpaddenband.",
+      sv: "Ett rytmspel för två: en spelar melodin, den andra trummorna, och de gyllene tonerna kräver er båda samtidigt. Tolv egna låtar och ett sköldpaddsband.",
     },
   },
   {

@@ -35,6 +35,16 @@ const T: Record<Locale, { kicker: string; how: string; music: string; sound: str
 const tracks = new Map<string, ReturnType<typeof romanceTrack>>();
 
 /** The game's theme, CSS variables, sound effects; plays its own track while the game is open. */
+/** A game's own Velvet track (for games that pause it while their own music plays, like Duet Rhythm's songs). */
+export function velvetTrackOf(id: string) {
+  let tr = tracks.get(id);
+  if (!tr) {
+    tr = romanceTrack(velvetOf(id).music);
+    tracks.set(id, tr);
+  }
+  return tr;
+}
+
 export function useVelvet(id: string) {
   const theme = velvetOf(id);
   const sfx = useMemo(() => velvetSfx(theme.music.key), [theme]);

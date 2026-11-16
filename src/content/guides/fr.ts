@@ -453,6 +453,26 @@ const fr: GuideSet = {
         ["C'est gratuit ?", "Oui. C'est gratuit dans le navigateur, sans téléchargement ni inscription."],
       ],
     },
+    duet: {
+      intro:
+        "Rythme en Duo est un jeu de rythme gratuit à deux, dans ton navigateur. L'un joue la mélodie au keytar, l'autre la batterie, et les notes descendent deux pistes en rythme avec la musique. Les notes dorées de duo descendent les deux pistes en même temps : jouez-les ensemble pour remplir l'Harmonie et lancer le mode Duo, qui double les points. Douze morceaux originaux, de la valse au disco, trois difficultés et un groupe de tortues. Jouez sur un clavier, sur un téléphone avec trois touches chacun, ou en ligne sur deux téléphones avec un lien d'invitation.",
+      howTo: [
+        "Le joueur 1 (rose, la mélodie) joue avec Q, S et D. Le joueur 2 (bleu, la batterie) joue avec J, K et L ou les flèches. Sur téléphone, chacun a trois touches en bas.",
+        "Appuie sur la touche de la piste au moment où la note touche la ligne du bas. Parfait, Super et Bien rapportent des points ; une note qui passe est Raté.",
+        "Les notes dorées tombent sur les deux pistes en même temps. Jouez-les ensemble et l'Harmonie grimpe ; les coups parfaits la remplissent aussi, les ratés la vident.",
+        "Quand l'Harmonie est pleine, le mode Duo démarre : chaque point compte double pendant huit temps. Finissez le morceau pour une note de S à D ; chaque morceau ouvre le suivant.",
+      ],
+      tips: [
+        "Écoutez autant que vous regardez : les notes de mélodie suivent l'air, celles de batterie suivent la grosse caisse, la caisse claire et le charleston.",
+        "Comptez ensemble avant les notes dorées, à voix haute s'il le faut. Les réussir ensemble rapporte bien plus qu'un long combo en solo.",
+        "Commencez en Facile : moins de notes, pas de charleston, et elles tombent plus lentement.",
+      ],
+      faq: [
+        ["Peut-on jouer sur deux téléphones ?", "Oui. Choisis En ligne, crée une table et envoie le lien à ton partenaire : chacun joue sa partie sur son téléphone et le morceau démarre en même temps sur les deux."],
+        ["Peut-on y jouer seul ?", "Non, Rythme en Duo se joue à deux : l'un fait la mélodie, l'autre la batterie. En ligne, tu peux jouer avec quelqu'un qui n'est pas à côté de toi."],
+        ["Comment avoir un S ?", "Réussissez environ 94 % des notes à vous deux. Les coups parfaits comptent le plus, et garder l'Harmonie pleine double le score."],
+      ],
+    },
     seesaw: {
       intro:
         "Bascule est un jeu d'équilibre coopératif à deux, gratuit dans ton navigateur. Deux amis partagent une planche posée sur un appui : saute sur un bout et l'autre bout envoie ton partenaire en l'air. Sers-toi de ces lancers pour ramasser toutes les friandises de l'écran. Joue sur un clavier, sur un téléphone avec des boutons pour chacun, ou en ligne sur deux téléphones avec un lien. 36 niveaux dans trois mondes, avec des pingouins, des lapins ou le sel et le poivre.",

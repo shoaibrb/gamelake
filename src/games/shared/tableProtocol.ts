@@ -252,6 +252,16 @@ export const TABLE_GAMES = {
     friendsOnly: true,
     options: { world: { values: ["1", "2", "3"], default: "1" } },
   },
+  // Duet Rhythm: two people, one part each on their own device, invited by link; the host picks the song and difficulty
+  duet: {
+    kind: "live",
+    seats: { min: 2, max: 2 },
+    friendsOnly: true,
+    options: {
+      song: { values: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"], default: "1" },
+      diff: { values: ["easy", "medium", "hard"], default: "medium" },
+    },
+  },
   // 2–8 friends take turns drawing while the others type guesses; invited by link (typed guesses are shown to everyone)
   hopsketch: {
     kind: "live",

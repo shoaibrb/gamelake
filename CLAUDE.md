@@ -360,6 +360,24 @@ Test: `/home/claude/tools/seesaw/netsim.ts` (two lagged clients, both throw dire
 on `wrangler dev` + `pages dev`, see tables/README.md).
 Couples games have no solo modes (Shoaib, 17 Nov 2026: "online is better"): Heartstring and Seesaw lost Solo, Love Tester lost With Hops.
 
+## Duet Rhythm (rhythm game for two, 17 Nov 2026)
+`src/games/duet/` (id `duet`, /games/duet-rhythm/; Shoaib picked turtles over penguins from the mockups). Player 1 (pink) plays the melody,
+player 2 (blue) the drums, three lanes each; gold duet notes fall on both highways on chorus downbeats: both hitting one fills Harmony +0.16,
+a full Harmony starts Duet mode (×2 for 8 beats). `songs.ts`: 12 original songs (`SONGS`: style, bpm, key, progression, seed) turned into
+events (`songEvents`) and charts (`chartOf(sp, diff)`: melody lanes by pitch, drums kick/snare/hat → lanes 0/1/2, Easy no hats, Medium hats
+on the beat). `audio.ts` synthesizes the band (`playSong`, own master gain at the game's volume through `audioCtx()` from sfx.ts, so a song
+plays even with the site's music switched off: that is the game; `songTime` corrects for output latency). `engine.ts`: windows
+perfect 50 / great 95 / good 140 ms, grades S ≥ 94 %, A ≥ 86, B ≥ 74, C ≥ 60; misses only for the parts this device judges (`mine`).
+`draw.ts`: night stage, band (turtles / bunnies / salt & pepper from Seesaw's `drawCharacter`), perspective highways; upright phones put the
+band on top and the highways side by side. Touch: tap the highways themselves (each finger is a key). Songs 1–3 open, each song opens the
+next; saves `gl-duet` (stars, grade, score per song). No solo mode. Velvet entry `duet` (menu music), cover `scripts/covers/couples/duet.js`.
+Online (`live.ts` + plugin `tables/src/plugins/duet.ts`, options `song` 1–12 and `diff`): the table sets the start time (`t0`, 4.5 s ahead),
+each device plays the whole song, judges its own part and reports its last judged notes (id, judgement) and stats 8×/s; the other device
+applies them (`remote`), so both see the same notes, Harmony and in-sync count. Done when both report the end (or 20 s late);
+`{k:"go", song, diff, gen}` = next song / again. Tests: `/home/claude/tools/duet/netsim.ts <lag>` (two lagged clients, two songs),
+`/home/claude/tools/duet/full.py` (a key bot plays a whole song on desktop and phone), `/home/claude/tests/dunet.py` (two browsers on
+`wrangler dev` + `pages dev`; chart from `/home/claude/tools/duet/chart.ts <song> <diff>`).
+
 ## Couples games: Velvet look and music (16 Nov 2026)
 Every couples game (the 16 decks, This or That, Draw Together, Love Tester, Mind Dial, MASH, Heartstring, Compatibility) has its own
 cards and music instead of GameLake's standard ones (Shoaib: "like Ragdoll Ruckus and Rooftop Scramble"). Kit in `src/games/shared/velvet/`:

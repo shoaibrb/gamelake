@@ -453,6 +453,26 @@ const de: GuideSet = {
         ["Ist es kostenlos?", "Ja. Es ist kostenlos im Browser, ohne Download und ohne Anmeldung."],
       ],
     },
+    duet: {
+      intro:
+        "Duett-Rhythmus ist ein kostenloses Rhythmusspiel für zwei im Browser. Einer spielt die Melodie auf dem Keytar, der andere Schlagzeug, und die Noten fallen im Takt der Musik über zwei Bahnen herab. Goldene Duett-Noten kommen auf beiden Bahnen gleichzeitig: Trefft sie zusammen, dann füllt sich die Harmonie und der Duett-Modus mit doppelten Punkten startet. Zwölf eigene Songs vom Walzer bis Disco, drei Schwierigkeitsstufen und eine Schildkrötenband. Spielt an einer Tastatur, an einem Handy mit drei Tasten für jeden oder online auf zwei Handys mit einem Einladungslink.",
+      howTo: [
+        "Spieler 1 (pink, die Melodie) spielt mit A, S und D. Spieler 2 (blau, das Schlagzeug) mit J, K und L oder den Pfeiltasten. Am Handy hat jeder unten drei Tasten.",
+        "Drück die Taste der Bahn genau dann, wenn die Note die Linie unten erreicht. Perfekt, Super und Gut bringen Punkte; eine durchgerutschte Note ist ein Verpasst.",
+        "Goldene Noten fallen auf beiden Bahnen gleichzeitig. Trefft sie zusammen und die Harmonie springt hoch; perfekte Treffer füllen sie auch, Fehler leeren sie.",
+        "Ist die Harmonie voll, startet der Duett-Modus: Acht Schläge lang zählt jeder Punkt doppelt. Spielt den Song zu Ende für eine Note von S bis D; jeder Song öffnet den nächsten.",
+      ],
+      tips: [
+        "Hört hin, nicht nur hinsehen: Die Melodienoten folgen der Melodie, die Schlagzeugnoten Bassdrum, Snare und Hi-Hat.",
+        "Zählt euch vor den goldenen Noten ein, ruhig laut. Sie gemeinsam zu treffen bringt viel mehr als eine lange Solo-Kombo.",
+        "Fangt mit Leicht an: weniger Noten, keine Hi-Hats, und sie fallen langsamer.",
+      ],
+      faq: [
+        ["Können wir auf zwei Handys spielen?", "Ja. Wähl Online, eröffne einen Tisch und schick deinem Partner den Link: Jeder spielt seinen Part auf dem eigenen Handy, und der Song startet auf beiden gleichzeitig."],
+        ["Kann ich allein spielen?", "Nein, Duett-Rhythmus ist für zwei gemacht: einer spielt die Melodie, der andere Schlagzeug. Online spielst du mit jemandem, der nicht neben dir sitzt."],
+        ["Wie bekommen wir ein S?", "Trefft zusammen etwa 94 % der Noten. Perfekte Treffer zählen am meisten, und eine volle Harmonie verdoppelt die Punkte."],
+      ],
+    },
     seesaw: {
       intro:
         "Wippe ist ein kostenloses Koop-Balancespiel für zwei im Browser. Zwei Freunde teilen sich ein Brett auf einem Drehpunkt: Spring auf ein Ende, und das andere Ende schleudert deinen Partner in die Luft. Mit diesen Würfen sammelt ihr alle Leckereien auf dem Bildschirm. Spielt an einer Tastatur, auf einem Handy mit eigenen Tasten für jeden oder online auf zwei Handys per Einladungslink. 36 Level in drei Welten, mit Pinguinen, Häschen oder Salz und Pfeffer.",

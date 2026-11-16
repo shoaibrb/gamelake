@@ -1,0 +1,455 @@
+/* Duet Rhythm: a little night stage. Deep plum backdrop, neon pink (melody) and blue (drums), gold for duet notes.
+   Song list on the left, the pick on the right; on phones they stack. */
+.root {
+  container-type: inline-size;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: clamp(560px, calc(100svh - 230px), 860px);
+  display: flex;
+  flex-direction: column;
+  border-radius: inherit;
+  overflow: hidden;
+  color: #fbeefe;
+  font-family: var(--font-sans, Figtree, system-ui, sans-serif);
+  background:
+    radial-gradient(50% 40% at 50% 0%, rgba(255, 111, 163, 0.18), transparent 70%),
+    radial-gradient(40% 40% at 90% 100%, rgba(79, 176, 255, 0.16), transparent 70%),
+    linear-gradient(180deg, #170b2a 0%, #241040 55%, #1a0d33 100%);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+:global(html.gl-full) .root {
+  min-height: var(--gl-avail-h, calc(100dvh - 120px));
+  height: var(--gl-avail-h, calc(100dvh - 120px));
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .root {
+    min-height: calc(100svh - 16px);
+  }
+}
+.stat {
+  font-family: var(--font-display, "Bricolage Grotesque", system-ui, sans-serif);
+  font-weight: 800;
+  font-size: 1.02rem;
+  color: #ffd36b;
+}
+.kick {
+  display: block;
+  font: 800 0.72rem/1.2 var(--font-sans, Figtree, system-ui, sans-serif);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(251, 238, 254, 0.62);
+  margin-bottom: 8px;
+}
+
+/* ---------- buttons ---------- */
+.go,
+.ghost,
+.hudBtn {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+.go {
+  min-height: 52px;
+  padding: 0 30px;
+  border-radius: 999px;
+  font: 800 1.06rem/1 var(--font-display, "Bricolage Grotesque", system-ui, sans-serif);
+  color: #2a1030;
+  background: linear-gradient(100deg, #ff8fbb 0%, #ffd36b 50%, #8fcbff 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    0 8px 26px rgba(255, 111, 163, 0.38);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.go:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    0 10px 34px rgba(255, 180, 120, 0.5);
+}
+.go:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.ghost {
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-weight: 800;
+  color: #fbeefe;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.ghost:hover,
+.hudBtn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.go:focus-visible,
+.ghost:focus-visible,
+.hudBtn:focus-visible,
+.song:focus-visible,
+.seg button:focus-visible {
+  outline: 3px solid #ffd36b;
+  outline-offset: 2px;
+}
+
+/* ---------- song list ---------- */
+.songs {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 22px;
+  padding: 22px;
+}
+:global(html.gl-full) .songs {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.song {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 8px;
+  border-radius: 14px;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: background 0.12s, box-shadow 0.12s;
+}
+.song:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+.song.on {
+  background: linear-gradient(90deg, rgba(255, 111, 163, 0.22), rgba(79, 176, 255, 0.16));
+  box-shadow: inset 0 0 0 1.5px rgba(255, 211, 107, 0.75);
+}
+.song:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.art {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+}
+.songTxt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.songTxt b {
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.songTxt i {
+  font-style: normal;
+  font-size: 0.82rem;
+  color: rgba(251, 238, 254, 0.6);
+}
+.stars {
+  color: #ffd36b;
+  letter-spacing: 0.08em;
+  font-size: 0.95rem;
+}
+
+/* ---------- the pick ---------- */
+.pick {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-self: start;
+  position: sticky;
+  top: 0;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.big {
+  margin: -4px 0 0;
+  font: 800 clamp(1.5rem, 4cqi, 2.2rem)/1.05 var(--font-display, "Bricolage Grotesque", system-ui, sans-serif);
+}
+.bandPic canvas {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  aspect-ratio: 104 / 64;
+  margin: 0 auto;
+}
+.seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.seg button {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  flex: 1 1 auto;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font: 700 0.92rem/1 var(--font-sans, Figtree, system-ui, sans-serif);
+  color: #fbeefe;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.seg button[aria-pressed="true"] {
+  color: #2a1030;
+  background: #ffd36b;
+  box-shadow: none;
+}
+.keys {
+  margin: 0;
+  font-size: 0.85rem;
+  text-align: center;
+  color: rgba(251, 238, 254, 0.6);
+}
+@container (max-width: 640px) {
+  .songs {
+    grid-template-columns: 1fr;
+    padding: 14px;
+    gap: 14px;
+  }
+  .pick {
+    order: -1;
+    position: static;
+    padding: 16px;
+  }
+  .keys {
+    display: none;
+  }
+}
+
+/* ---------- play ---------- */
+.play {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  /* scrolled to on start; keep it clear of the phone tab bar */
+  scroll-margin-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+.hud {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  flex-wrap: wrap;
+}
+.gap {
+  flex: 1;
+}
+.chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  background: rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+}
+.score {
+  font-family: var(--font-display, "Bricolage Grotesque", system-ui, sans-serif);
+  font-weight: 800;
+  color: #ffd36b;
+  font-variant-numeric: tabular-nums;
+}
+.hudBtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #fbeefe;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 1rem;
+}
+.stage {
+  position: relative;
+  flex: none;
+  aspect-ratio: 16 / 9;
+  max-height: max(320px, calc(100svh - 150px));
+}
+/* the stage keeps its shape so the hit line is always on screen; full screen takes all the room */
+.root[data-screen="play"] {
+  min-height: 0;
+}
+:global(html.gl-full) .stage {
+  flex: 1;
+  aspect-ratio: auto;
+  max-height: none;
+}
+@container (max-width: 640px) {
+  .stage {
+    aspect-ratio: 3 / 4;
+  }
+  .root[data-coarse] .stage {
+    max-height: calc(100svh - 240px);
+  }
+}
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  touch-action: none;
+}
+.pads {
+  display: flex;
+  gap: 14px;
+  padding: 10px 10px calc(10px + env(safe-area-inset-bottom));
+}
+.padSet {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.pad {
+  appearance: none;
+  border: 0;
+  height: 64px;
+  border-radius: 16px;
+  cursor: pointer;
+  touch-action: none;
+  background: color-mix(in srgb, var(--pc) 22%, transparent);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--pc) 70%, transparent);
+}
+.pad:active {
+  background: color-mix(in srgb, var(--pc) 55%, transparent);
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .stage {
+    max-height: calc(100svh - 130px);
+  }
+  .pad {
+    height: 52px;
+  }
+  .hud {
+    padding-block: 6px;
+  }
+}
+
+/* ---------- results ---------- */
+.res {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 24px 16px;
+}
+.card {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 18px;
+  align-items: center;
+  width: min(760px, 100%);
+}
+.card > .who:nth-child(2) {
+  order: 3;
+}
+.who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 18px 12px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--pc) 14%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--pc) 60%, transparent);
+}
+.who b {
+  color: var(--pc);
+  font-weight: 800;
+}
+.acc {
+  font: 800 2rem/1 var(--font-display, "Bricolage Grotesque", system-ui, sans-serif);
+}
+.row {
+  font-size: 0.85rem;
+  color: rgba(251, 238, 254, 0.7);
+}
+.grade {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  min-width: 190px;
+}
+.g {
+  font: 900 5rem/1 var(--font-display, "Bricolage Grotesque", system-ui, sans-serif);
+  background: linear-gradient(180deg, #fff3c8, #ffd36b 55%, #ff9f5a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 22px rgba(255, 211, 107, 0.4));
+}
+.small {
+  font-size: 0.85rem;
+  color: rgba(251, 238, 254, 0.7);
+}
+.bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ff6fa3, #ffd36b, #4fb0ff);
+}
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+@container (max-width: 560px) {
+  .card {
+    grid-template-columns: 1fr 1fr;
+  }
+  .grade {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+  .card > .who:nth-child(2) {
+    order: 0;
+  }
+  .g {
+    font-size: 3.6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .go {
+    transition: none;
+  }
+}

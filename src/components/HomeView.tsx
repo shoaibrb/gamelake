@@ -19,7 +19,7 @@ import { variantById } from "@/lib/variants";
 import s from "./site.module.css";
 
 /** Games with a same-device mode (two or more people on one screen). */
-const LOCAL_PLAY = new Set(["heartstring", "seesaw", "airhockey", "backgammon", "bingo", "checkers", "chess", "chinesecheckers", "connect4", "coupleshow", "dotsandboxes", "drawtogether", "farkle", "fortune", "hangman", "hopsketch", "lovetester", "ludo", "mash", "minddial", "mancala", "memory", "morris", "pingpong", "reversi", "shutthebox", "thisorthat", "tictactoe", "wordquad", "xmasquiz", "yatzy"]);
+const LOCAL_PLAY = new Set(["heartstring", "seesaw", "duet", "airhockey", "backgammon", "bingo", "checkers", "chess", "chinesecheckers", "connect4", "coupleshow", "dotsandboxes", "drawtogether", "farkle", "fortune", "hangman", "hopsketch", "lovetester", "ludo", "mash", "minddial", "mancala", "memory", "morris", "pingpong", "reversi", "shutthebox", "thisorthat", "tictactoe", "wordquad", "xmasquiz", "yatzy"]);
 /** Games that need at least two people. */
 const TWO_PLUS = new Set(["minddial", "hopsketch", "drawtogether", "thisorthat"]);
 

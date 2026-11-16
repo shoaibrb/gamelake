@@ -122,6 +122,15 @@ function ready(): AudioContext | null {
   return a;
 }
 
+/** The audio context itself, woken up (for games whose sound IS the game, like Duet Rhythm's songs: they play with
+ *  the game's own volume switch, whatever the site's sound switches say). Call from a user gesture the first time. */
+export function audioCtx(): AudioContext | null {
+  const a = ac();
+  if (!a) return null;
+  unlock();
+  return a;
+}
+
 /** For a game's own sound effects: the running context and the output (null when muted or locked). */
 export function sfxOut(): { a: AudioContext; out: AudioNode } | null {
   const a = ready();

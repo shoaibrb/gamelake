@@ -453,6 +453,26 @@ const pt: GuideSet = {
         ["É grátis?", "Sim. É grátis no navegador, sem download e sem cadastro."],
       ],
     },
+    duet: {
+      intro:
+        "Ritmo a Dois é um jogo de ritmo grátis para dois no navegador. Um toca a melodia no keytar, o outro a bateria, e as notas descem por duas pistas no compasso da música. As notas douradas de dueto descem nas duas pistas ao mesmo tempo: acertem juntos para encher a Harmonia e ligar o modo Dueto com pontos em dobro. Doze músicas originais, da valsa à disco, três dificuldades e uma banda de tartarugas. Joguem num teclado, num celular com três botões para cada um, ou online em dois celulares com um link de convite.",
+      howTo: [
+        "O jogador 1 (rosa, a melodia) toca com A, S e D. O jogador 2 (azul, a bateria) toca com J, K e L ou as setas. No celular, cada um tem três botões embaixo.",
+        "Aperte a tecla da faixa bem quando a nota chega à linha de baixo. Perfeito, Ótimo e Bom dão pontos; nota que passa direto é Erro.",
+        "As notas douradas descem nas duas pistas ao mesmo tempo. Acertem juntos e a Harmonia sobe; acertos perfeitos também enchem, erros esvaziam.",
+        "Com a Harmonia cheia começa o modo Dueto: cada ponto vale o dobro por oito tempos. Terminem a música para uma nota de S a D; cada música abre a próxima.",
+      ],
+      tips: [
+        "Escutem além de olhar: as notas da melodia seguem a canção e as da bateria seguem o bumbo, a caixa e o chimbal.",
+        "Contem juntos antes das notas douradas, em voz alta se ajudar. Acertá-las juntos vale muito mais que um combo longo sozinho.",
+        "Comecem no Fácil: tem menos notas, sem chimbal, e elas caem mais devagar.",
+      ],
+      faq: [
+        ["Dá para jogar em dois celulares?", "Sim. Escolha Online, crie uma mesa e mande o link para sua dupla: cada um toca a sua parte no próprio celular e a música começa nos dois ao mesmo tempo."],
+        ["Dá para jogar sozinho?", "Não, Ritmo a Dois é feito para dois: um toca a melodia e o outro a bateria. Online você joga com alguém que não está do seu lado."],
+        ["Como tirar S?", "Acertem cerca de 94% das notas juntos. Os perfeitos contam mais, e manter a Harmonia cheia dobra a pontuação."],
+      ],
+    },
     seesaw: {
       intro:
         "Gangorra é um jogo cooperativo de equilíbrio para dois, grátis no navegador. Dois amigos dividem uma tábua sobre um apoio: pule numa ponta e a outra joga sua dupla para o alto. Use esses lançamentos para pegar todos os petiscos da tela. Jogue num teclado, num celular com controles para cada um, ou online em dois celulares com um link. São 36 fases em três mundos, com pinguins, coelhinhos ou sal e pimenta.",

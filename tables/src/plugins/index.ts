@@ -68,6 +68,7 @@ import { shutthebox } from "./shutthebox";
 import { drawtogether } from "./drawtogether";
 import { heartstring } from "./heartstring";
 import { seesaw } from "./seesaw";
+import { duet } from "./duet";
 import { hopsketch } from "./hopsketch";
 import { xmasquiz } from "./xmasquiz";
 import { bingo } from "./bingo";
@@ -140,6 +141,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   drawtogether,
   heartstring,
   seesaw,
+  duet,
   hopsketch,
   xmasquiz,
   bingo,

@@ -6,6 +6,7 @@ import { ltStrings } from "@/games/lovetester/strings";
 import { mdStrings } from "@/games/minddial/strings";
 import { hsStrings } from "@/games/heartstring/strings";
 import { seesawStrings } from "@/games/seesaw/strings";
+import { duetStrings } from "@/games/duet/strings";
 
 /**
  * The couples question games (src/games/couples/decks) as entries for the site's registries, so adding a
@@ -52,6 +53,14 @@ export function couplePackNames(locale: Locale): Record<string, string> {
   const ss = seesawStrings(locale);
   out.ss_label = ss.startWorld;
   ss.worlds.forEach((nm, k) => (out[`ss_${k + 1}`] = nm));
+  // Duet Rhythm's song and difficulty (options "song" du_<n>, "diff" dd_<id>)
+  const du = duetStrings(locale);
+  out.du_label = du.startSong;
+  du.songNames.forEach((nm, k) => (out[`du_${k + 1}`] = nm));
+  out.dd_label = du.difficulty;
+  out.dd_easy = du.diffs.easy;
+  out.dd_medium = du.diffs.medium;
+  out.dd_hard = du.diffs.hard;
   for (const d of DECKS) for (const p of d.packs) out[p.id] = p.name[locale];
   return out;
 }

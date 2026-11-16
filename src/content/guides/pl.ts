@@ -453,6 +453,26 @@ const pl: GuideSet = {
         ["Czy to jest darmowe?", "Tak. Jest darmowe w przeglądarce, bez pobierania i rejestracji."],
       ],
     },
+    duet: {
+      intro:
+        "Rytm w Duecie to darmowa gra rytmiczna dla dwojga w przeglądarce. Jedno gra melodię na keytarze, drugie na perkusji, a nuty spadają dwiema ścieżkami w rytm muzyki. Złote nuty duetu spadają na obu ścieżkach naraz: trafcie je razem, żeby napełnić Harmonię i włączyć tryb Duetu z podwójnymi punktami. Dwanaście autorskich piosenek, od walca po disco, trzy poziomy trudności i żółwi zespół. Grajcie na jednej klawiaturze, na jednym telefonie z trzema przyciskami dla każdego albo online na dwóch telefonach z linkiem zaproszenia.",
+      howTo: [
+        "Gracz 1 (różowy, melodia) gra klawiszami A, S i D. Gracz 2 (niebieski, perkusja) klawiszami J, K i L albo strzałkami. Na telefonie każde ma na dole trzy przyciski.",
+        "Naciśnij klawisz ścieżki dokładnie wtedy, gdy nuta dotyka linii na dole. Idealnie, Świetnie i Dobrze dają punkty; nuta, która przeleci, to Pudło.",
+        "Złote nuty spadają na obu ścieżkach naraz. Trafcie je razem, a Harmonia skacze w górę; idealne trafienia też ją napełniają, pudła ją opróżniają.",
+        "Gdy Harmonia jest pełna, zaczyna się tryb Duetu: przez osiem uderzeń każdy punkt liczy się podwójnie. Skończcie piosenkę, by dostać ocenę od S do D; każda piosenka otwiera następną.",
+      ],
+      tips: [
+        "Słuchajcie, nie tylko patrzcie: nuty melodii idą za piosenką, a nuty perkusji za stopą, werblem i hi-hatem.",
+        "Odliczajcie razem przed złotymi nutami, choćby na głos. Trafienie ich razem jest warte dużo więcej niż długie solowe combo.",
+        "Zacznijcie od Łatwego: mniej nut, bez hi-hatów i spadają wolniej.",
+      ],
+      faq: [
+        ["Możemy grać na dwóch telefonach?", "Tak. Wybierz Online, załóż stół i wyślij link partnerowi: każde gra swoją partię na swoim telefonie, a piosenka startuje na obu w tej samej chwili."],
+        ["Mogę grać sam?", "Nie, Rytm w Duecie jest dla dwojga: jedno gra melodię, drugie perkusję. Online zagrasz z kimś, kto nie siedzi obok."],
+        ["Jak zdobyć S?", "Trafcie razem około 94% nut. Idealne trafienia liczą się najbardziej, a pełna Harmonia podwaja wynik."],
+      ],
+    },
     seesaw: {
       intro:
         "Huśtawka to darmowa kooperacyjna gra zręcznościowa dla dwojga w przeglądarce. Dwoje przyjaciół dzieli deskę na podporze: wskocz na jeden koniec, a drugi wyrzuci twojego partnera w powietrze. Tymi rzutami zbierzcie wszystkie smakołyki na ekranie. Grajcie na jednej klawiaturze, na jednym telefonie z przyciskami dla każdego albo online na dwóch telefonach z linkiem. 36 poziomów w trzech światach, z pingwinami, króliczkami albo solą i pieprzem.",
