@@ -139,13 +139,16 @@ export function Duet({ locale }: { locale: Locale }) {
   const begin = useCallback(
     (i: number, d: Diff, startAt?: number, seat?: number) => {
       unlock();
+      // a music game plays on the whole screen
+      window.dispatchEvent(new Event("gl-want-full"));
       bandRef.current?.stop();
       setMusicTrack(null);
       const song = SONGS[i];
       const chart = chartOf(song, d);
       playRef.current = newPlay(chart.notes, 60 / song.bpm, seat === undefined ? [true, true] : [seat === 0, seat === 1]);
       lenRef.current = chart.length;
-      const b = playSong(song, 2.6, vol, startAt);
+      // your part plays only when you hit it; online the partner's part plays by itself here
+      const b = playSong(song, 2.6, vol, startAt, undefined, { notes: chart.notes, auto: seat === undefined ? [false, false] : [seat !== 0, seat !== 1] });
       bandRef.current = b;
       fx.current = [];
       setSongIdx(i);
@@ -229,6 +232,7 @@ export function Duet({ locale }: { locale: Locale }) {
       n.seen.add(h[i]);
       const j = J_OF[h[i + 1]] as Judge;
       remote(pl, h[i], j, t);
+      if (j === "miss") b?.miss(other as 0 | 1);
       const note = pl.notes[h[i]];
       if (note) fx.current.push({ p: note.p, j, at: performance.now(), lane: note.lane });
     }
@@ -270,6 +274,7 @@ export function Duet({ locale }: { locale: Locale }) {
     held.current[p][lane] = true;
     const j = press(pl, p, lane, t);
     if (j) {
+      b.hit(pl.events[pl.events.length - 1].id);
       fx.current.push({ p, j, at: performance.now(), lane });
       act.current[p] = 1;
       haptic(8);
@@ -301,6 +306,14 @@ export function Duet({ locale }: { locale: Locale }) {
       window.removeEventListener("keyup", up);
     };
   }, [screen, hit]);
+
+  useEffect(() => {
+    const html = document.documentElement;
+    if (screen === "play") html.setAttribute("data-duet-play", "");
+    else html.removeAttribute("data-duet-play");
+    window.dispatchEvent(new Event("gl-relayout"));
+    return () => html.removeAttribute("data-duet-play");
+  }, [screen]);
 
   /* ---------------- the loop ---------------- */
   useEffect(() => {
@@ -640,6 +653,7 @@ export function Duet({ locale }: { locale: Locale }) {
       together
       edge
       noCoach
+      noAudio
       look={vel.look}
       lookStyle={vel.style}
     >

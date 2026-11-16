@@ -453,3 +453,33 @@
     transition: none;
   }
 }
+
+:global(html.gl-full) .root[data-screen="play"] .hud {
+  padding-block: 6px;
+}
+
+/* phones: the song bar stays on one line (the song name gives way first) */
+@container (max-width: 520px) {
+  .hud {
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .hud > .chip:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .gap {
+    display: none;
+  }
+  .chip {
+    padding: 5px 9px;
+    font-size: 0.8rem;
+  }
+  .hudBtn {
+    width: 32px;
+    height: 32px;
+    flex: none;
+  }
+}

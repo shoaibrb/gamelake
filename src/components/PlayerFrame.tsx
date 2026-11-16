@@ -84,6 +84,18 @@ export function PlayerFrame({
     relayout();
   };
 
+  // a game can ask for full screen itself (Duet Rhythm when a song starts): `window.dispatchEvent(new Event("gl-want-full"))`
+  // from a click, so the browser's own full screen is allowed too
+  const enterRef = useRef(enter);
+  enterRef.current = enter;
+  useEffect(() => {
+    const want = () => {
+      if (!document.documentElement.classList.contains("gl-full")) enterRef.current();
+    };
+    window.addEventListener("gl-want-full", want);
+    return () => window.removeEventListener("gl-want-full", want);
+  }, []);
+
   // the app: straight into full screen (the app window already has no browser bars)
   useEffect(() => {
     if (!app) return;

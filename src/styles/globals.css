@@ -210,6 +210,10 @@ body::before {
 }
 
 /* full screen: Hops' line folded away (src/games/shared/HopFold.tsx) */
+/* Duet Rhythm: while a song plays on the whole screen, Hops' line steps aside so the stage gets the room */
+html.gl-full[data-duet-play] [data-hop-row] {
+  display: none !important;
+}
 html.gl-full [data-hop-off] [data-hop-row] {
   display: none !important;
 }

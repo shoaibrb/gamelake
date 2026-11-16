@@ -489,7 +489,7 @@ export function GameShell(p: Props) {
           {p.stats}
         </div>
         {/* full screen: the bar ends with sound, music (wider screens) and the exit button (PlayerFrame puts it in data-player-tools) */}
-        <div className={s.barAudio}>{audio}</div>
+        {!p.noAudio && <div className={s.barAudio}>{audio}</div>}
         <span data-player-tools />
       </div>
 

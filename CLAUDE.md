@@ -366,7 +366,13 @@ player 2 (blue) the drums, three lanes each; gold duet notes fall on both highwa
 a full Harmony starts Duet mode (×2 for 8 beats). `songs.ts`: 12 original songs (`SONGS`: style, bpm, key, progression, seed) turned into
 events (`songEvents`) and charts (`chartOf(sp, diff)`: melody lanes by pitch, drums kick/snare/hat → lanes 0/1/2, Easy no hats, Medium hats
 on the beat). `audio.ts` synthesizes the band (`playSong`, own master gain at the game's volume through `audioCtx()` from sfx.ts, so a song
-plays even with the site's music switched off: that is the game; `songTime` corrects for output latency). `engine.ts`: windows
+plays even with the site's music switched off: that is the game; `songTime` corrects for output latency). The players MAKE the music
+(Shoaib, 17 Nov: "the music should work on the correct taps"): only bass and chords play by themselves; every melody and drum event
+belongs to that player's last note at or before it (`Note.own`, plus `Note.tone` for a note that falls where its part has none), and
+`band.hit(id)` plays them (on the beat for an early hit, at once for a late one); a miss leaves a hole and a soft dud. Online the
+partner's part plays by itself on your device (`auto`) and dips on their reported misses. No shell sound/music buttons (`noAudio`;
+the game's own volume button), and starting a song asks for full screen (`gl-want-full`, handled by PlayerFrame) with Hops' line
+hidden while a song plays (`html[data-duet-play]` rule in globals.css). `engine.ts`: windows
 perfect 50 / great 95 / good 140 ms, grades S ≥ 94 %, A ≥ 86, B ≥ 74, C ≥ 60; misses only for the parts this device judges (`mine`).
 `draw.ts`: night stage, band (turtles / bunnies / salt & pepper from Seesaw's `drawCharacter`), perspective highways; upright phones put the
 band on top and the highways side by side. Touch: tap the highways themselves (each finger is a key). Songs 1–3 open, each song opens the

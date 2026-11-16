@@ -192,7 +192,14 @@ export function songEvents(sp: SongSpec): { ev: Ev[]; bars: number; sections: { 
 /* ---------------------------------------------------------------- the notes to hit */
 
 export type Diff = "easy" | "medium" | "hard";
-export type Note = { id: number; p: 0 | 1; lane: 0 | 1 | 2; t: number; duet: boolean };
+/** `own`: the song events (indexes into `songEvents(sp).ev`) this note plays when it is hit: its own sound and the rest of
+ *  the player's part up to their next note. A missed note's events stay silent, so the tune is only whole when you play it.
+ *  `tone`: a sound of its own for a note that falls where its part has none (some duet notes), so no hit is ever silent. */
+export type Note = { id: number; p: 0 | 1; lane: 0 | 1 | 2; t: number; duet: boolean; own: number[]; tone?: Ev };
+
+const KITS = new Set<Kind>(["kick", "snare", "clap", "hat"]);
+/** Whose part an event belongs to: 0 melody, 1 drums, null for the backing band (bass, chords). */
+export const partOf = (e: Ev): 0 | 1 | null => (e.k === "lead" ? 0 : KITS.has(e.k) ? 1 : null);
 
 /** Notes for both players: player 0 the melody, player 1 the drums; duet notes on chorus downbeats for both. */
 export function chartOf(sp: SongSpec, diff: Diff): { notes: Note[]; length: number } {
@@ -226,7 +233,7 @@ export function chartOf(sp: SongSpec, diff: Diff): { notes: Note[]; length: numb
     if (!onGrid(e.b)) continue;
     if (e.b - lastAt[p] < gap - 0.01) continue;
     lastAt[p] = e.b;
-    notes.push({ id: 0, p, lane, t: e.b * spb, duet: false });
+    notes.push({ id: 0, p, lane, t: e.b * spb, duet: false, own: [] });
   }
   // duet notes: the first beat of every chorus bar, for both (replacing whatever was there)
   for (const b of chorusBar) {
@@ -234,10 +241,32 @@ export function chartOf(sp: SongSpec, diff: Diff): { notes: Note[]; length: numb
     const t = b * sp.beats * spb;
     for (const p of [0, 1] as const) {
       for (let i = notes.length - 1; i >= 0; i--) if (notes[i].p === p && Math.abs(notes[i].t - t) < gap * spb * 0.99) notes.splice(i, 1);
-      notes.push({ id: 0, p, lane: 1, t, duet: true });
+      notes.push({ id: 0, p, lane: 1, t, duet: true, own: [] });
     }
   }
   notes.sort((a, b) => a.t - b.t || a.p - b.p);
   notes.forEach((n, i) => (n.id = i));
+  // each player event goes to that player's last note at or before it (events before their first note play by themselves)
+  const mine: [Note[], Note[]] = [notes.filter((n) => n.p === 0), notes.filter((n) => n.p === 1)];
+  const k: [number, number] = [-1, -1];
+  ev.forEach((e, i) => {
+    const p = partOf(e);
+    if (p === null) return;
+    const t = e.b * spb;
+    const list = mine[p];
+    while (k[p] + 1 < list.length && list[k[p] + 1].t <= t + 0.02) k[p]++;
+    if (k[p] >= 0) list[k[p]].own.push(i);
+  });
+  for (const n of notes) {
+    if (n.own.length && Math.abs(ev[n.own[0]].b * spb - n.t) < 0.03) continue;
+    const b = n.t / spb;
+    if (n.p === 1) n.tone = { b, k: "kick", m: 0, d: 0.25, v: 1 };
+    else {
+      // the melody note nearest in time, so it sits in the tune
+      let best: Ev | null = null;
+      for (const e of ev) if (e.k === "lead" && (!best || Math.abs(e.b - b) < Math.abs(best.b - b))) best = e;
+      n.tone = { b, k: "lead", m: best?.m ?? 72, d: 1, v: 1 };
+    }
+  }
   return { notes, length: bars * sp.beats * spb };
 }

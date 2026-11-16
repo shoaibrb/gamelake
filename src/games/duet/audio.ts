@@ -1,12 +1,14 @@
 /**
  * Duet Rhythm's band: plays a song's events (songs.ts) with small Web Audio instruments, scheduled a little ahead
  * on the audio clock, so the notes on screen and the sound share one timeline (`songTime`). The song is the game,
- * so it plays with the game's own volume switch, not the site's music switch. A player's part goes quiet for a
- * moment when they miss (melody for player 1, drums for player 2), like a band member losing the beat.
+ * so it plays with the game's own volume switch, not the site's music switch. The bass and chords play by themselves;
+ * the melody and the drums are the players': each note they hit plays its own sound and the rest of their part up to
+ * their next note (`Note.own`), a missed note leaves a hole. Online, the partner's part plays by itself on your device
+ * (their hits arrive too late to trigger it) and dips when their misses come in.
  */
 import { audioCtx } from "../shared/sfx";
 import { noiseBuffer } from "../shared/synth";
-import { songEvents, type Ev, type SongSpec, type Style } from "./songs";
+import { songEvents, type Ev, type Note, type SongSpec, type Style } from "./songs";
 
 const mtof = (m: number) => 440 * Math.pow(2, (m - 69) / 12);
 
@@ -31,8 +33,10 @@ export type Band = {
   /** Audio-clock time when beat 0 sounds. */
   t0: number;
   stop: () => void;
-  /** A player missed: their part dips for a moment. */
+  /** A player missed: a soft dud on their own part, or a dip when that part plays by itself. */
   miss: (p: 0 | 1) => void;
+  /** A note was hit: its events play (on the beat when the hit was early, at once when it was late). */
+  hit: (id: number) => void;
   setVolume: (v: number) => void;
 };
 
@@ -40,7 +44,7 @@ export type Band = {
 export const songTime = (b: Band) => b.ctx.currentTime - b.t0 - ((b.ctx as AudioContext & { outputLatency?: number }).outputLatency ?? b.ctx.baseLatency ?? 0);
 
 /** Starts a song so that beat 0 sounds `lead` seconds from now (a count-in plays before it). */
-export function playSong(sp: SongSpec, lead = 2.4, volume = 1, startAt?: number, given?: AudioContext): Band | null {
+export function playSong(sp: SongSpec, lead = 2.4, volume = 1, startAt?: number, given?: AudioContext, live?: { notes: Note[]; auto: [boolean, boolean] }): Band | null {
   const ctx = given ?? audioCtx();
   if (!ctx) return null;
   const { ev } = songEvents(sp);
@@ -128,8 +132,8 @@ export function playSong(sp: SongSpec, lead = 2.4, volume = 1, startAt?: number,
     s.stop(t + dur + 0.1);
     nodes.push(s);
   };
-  const play = (e: Ev) => {
-    const t = t0 + e.b * spb;
+  const play = (e: Ev, at?: number) => {
+    const t = at ?? t0 + e.b * spb;
     const v = e.v ?? 1;
     if (e.k === "lead") tone(parts.lead, t, mtof(e.m), e.d * spb, voice, voice.vol * v);
     else if (e.k === "bass") tone(parts.band, t, mtof(e.m), e.d * spb, { type: sp.style === "funk" ? "sawtooth" : "triangle", lp: sp.style === "funk" ? 900 : 600, a: 0.005, r: 0.12, vol: 0.32 }, 0.32 * v);
@@ -175,11 +179,20 @@ export function playSong(sp: SongSpec, lead = 2.4, volume = 1, startAt?: number,
     o.start(t);
     o.stop(t + 0.12);
   }
+  // which events wait for a player's hit: every player event owned by a note of a part that doesn't play by itself
+  const held = new Set<number>();
+  if (live) for (const n of live.notes) if (!live.auto[n.p]) for (const k of n.own) held.add(k);
+  /** Released by hits, waiting for their time to come into the scheduling window. */
+  const queue: number[] = [];
   // schedule ~0.6 s ahead in small batches
   let i = 0;
   const pump = () => {
     const horizon = given && given.constructor.name.startsWith("Offline") ? Infinity : ctx.currentTime + 0.6;
-    while (i < ev.length && t0 + ev[i].b * spb < horizon) play(ev[i++]);
+    while (i < ev.length && t0 + ev[i].b * spb < horizon) {
+      if (!held.has(i)) play(ev[i]);
+      i++;
+    }
+    while (queue.length && t0 + ev[queue[0]].b * spb < horizon) play(ev[queue.shift()!]);
     // forget nodes that have finished
     if (nodes.length > 600) nodes.splice(0, nodes.length - 300);
   };
@@ -205,7 +218,40 @@ export function playSong(sp: SongSpec, lead = 2.4, volume = 1, startAt?: number,
         master.disconnect();
       }, 400);
     },
+    hit: (id) => {
+      const n = live?.notes[id];
+      if (!n || live!.auto[n.p] || stopped) return;
+      const now = ctx.currentTime;
+      const horizon = now + 0.6;
+      if (n.tone) play(n.tone, Math.max(now + 0.005, t0 + n.tone.b * spb));
+      n.own.forEach((k, j) => {
+        const at = t0 + ev[k].b * spb;
+        if (at < now) {
+          // a late hit: the note's own sound plays at once; the rest of the bit that already went by stays out
+          if ((j === 0 && !n.tone) || now - at < 0.03) play(ev[k], now + 0.005);
+        } else if (at < horizon) play(ev[k]);
+        else queue.push(k);
+      });
+      queue.sort((a, b) => a - b);
+    },
     miss: (p) => {
+      if (live && !live.auto[p]) {
+        // their own part already has a hole; a soft dud says so
+        const t = ctx.currentTime + 0.005;
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        const fl = ctx.createBiquadFilter();
+        fl.type = "lowpass";
+        fl.frequency.value = 500;
+        o.type = p === 0 ? "sawtooth" : "triangle";
+        o.frequency.setValueAtTime(p === 0 ? 150 : 90, t);
+        o.frequency.exponentialRampToValueAtTime(p === 0 ? 110 : 60, t + 0.12);
+        o.connect(fl).connect(g).connect(master);
+        env(g, t, 0.07, 0.004, 0.01, 0.12);
+        o.start(t);
+        o.stop(t + 0.25);
+        return;
+      }
       const g = p === 0 ? parts.lead.gain : parts.drums.gain;
       const t = ctx.currentTime;
       g.cancelScheduledValues(t);
