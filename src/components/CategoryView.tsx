@@ -9,6 +9,7 @@ import {
   categoryWords,
   gamesOfGenre,
   genresIn,
+  SEASONAL_GAMES,
 } from "@/lib/categories";
 import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
 import { getDictionary, hreflang, localePath, type Locale } from "@/lib/i18n";
@@ -119,7 +120,8 @@ export function CategoryView({
         <div className={g.main}>
           {genresIn(category).map((ge) => {
             // most played first in every genre, with a badge on the top one (src/lib/popular.ts)
-            const list = byPopularity(gamesOfGenre(ge));
+            const list = byPopularity(gamesOfGenre(ge).filter((g) => !SEASONAL_GAMES.has(g.id)));
+            if (!list.length) return null;
             const top = topPlayed(list);
             return (
               <section

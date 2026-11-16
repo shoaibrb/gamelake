@@ -36,6 +36,8 @@ export const categoryAlternates = (cat: Category) =>
 export const categoryFromSlug = (locale: Locale, slug: string): Category | undefined =>
   CATEGORIES.find((c) => categorySlug[c][locale] === slug);
 
+/** Seasonal games (Christmas Quiz): left off category pages; they live on their occasion's hub page. */
+export const SEASONAL_GAMES: ReadonlySet<string> = new Set(["xmasquiz"]);
 export const gamesIn = (cat: Category): Game[] => games.filter((g) => g.category === cat);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const titleCase = (s: string) => s.replace(/\b\w/g, (c) => c.toUpperCase());
@@ -304,7 +306,7 @@ const MORE: Record<Locale, string> = { en: "more", es: "más", pt: "mais", tr: "
 export function categoryCopy(locale: Locale, cat: Category) {
   const w = categoryWords[locale];
   const p = categoryPhrase[cat][locale];
-  const list = gamesIn(cat);
+  const list = gamesIn(cat).filter((g) => !SEASONAL_GAMES.has(g.id));
   const names = list.map((g) => g.name[locale]);
   const online = list.filter((g) => isTableGame(g.id)).map((g) => g.name[locale]);
   const daily = list.filter((g) => g.daily).map((g) => g.name[locale]);
