@@ -15,6 +15,8 @@ import t_how_to_play_backgammon from "./how-to-play-backgammon";
 import t_how_to_play_dominoes from "./how-to-play-dominoes";
 import t_how_to_play_hearts from "./how-to-play-hearts";
 import t_how_to_play_klaverjassen from "./how-to-play-klaverjassen";
+import t_how_to_play_toepen from "./how-to-play-toepen";
+import t_how_to_play_oh_hell from "./how-to-play-oh-hell";
 import t_klaverjassen_scoring from "./klaverjassen-scoring";
 import t_how_to_play_ludo from "./how-to-play-ludo";
 import t_how_to_play_solitaire from "./how-to-play-solitaire";
@@ -42,6 +44,8 @@ export const translations: TranslatedArticle[] = [
   t_how_to_play_dominoes,
   t_how_to_play_hearts,
   t_how_to_play_klaverjassen,
+  t_how_to_play_toepen,
+  t_how_to_play_oh_hell,
   t_klaverjassen_scoring,
   t_how_to_play_ludo,
   t_how_to_play_solitaire,

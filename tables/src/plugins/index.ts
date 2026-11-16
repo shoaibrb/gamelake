@@ -39,6 +39,8 @@ import { crazyeights } from "./crazyeights";
 import { spades } from "./spades";
 import { belote } from "./belote";
 import { klaverjassen } from "./klaverjassen";
+import { toepen } from "./toepen";
+import { plump } from "./plump";
 import { chinesecheckers } from "./chinesecheckers";
 import { batak } from "./batak";
 import { farkle } from "./farkle";
@@ -107,6 +109,8 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   spades,
   belote,
   klaverjassen,
+  toepen,
+  plump,
   chinesecheckers,
   batak,
   farkle,

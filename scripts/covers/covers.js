@@ -2246,6 +2246,286 @@ function klaverjassen() {
   return `<defs>${defs.join("")}</defs>` + o;
 }
 
+/* Toepen (16 Nov 2026, premium look): a dark oak bar table; the 10 of hearts lands on the last trick, TOEP! bursts with impact
+   rings in the wood, the penalty tally on a beer mat. */
+function toepen() {
+
+  let n = 0;
+  const id = (p) => `kj${p}${++n}`;
+  const SUIT = {
+    h: "M10 18.5 C3 13 0 9.5 0 6 A5 5 0 0 1 10 3.6 A5 5 0 0 1 20 6 C20 9.5 17 13 10 18.5Z",
+    d: "M10 0 L18 10 L10 20 L2 10Z",
+    s: "M10 0.5 C17 7 20 10 20 13 A4.6 4.6 0 0 1 11.6 15.6 L13.2 19.6 H6.8 L8.4 15.6 A4.6 4.6 0 0 1 0 13 C0 10 3 7 10 0.5Z",
+    c: "M10 1 A4.7 4.7 0 0 1 13.6 8.8 A4.7 4.7 0 1 1 11.6 15.4 L13.2 19.6 H6.8 L8.4 15.4 A4.7 4.7 0 1 1 6.4 8.8 A4.7 4.7 0 0 1 10 1Z",
+  };
+  const r2 = (x) => +x.toFixed(2);
+  const suit = (s, x, y, size, fill) => `<path d="${SUIT[s]}" fill="${fill}" transform="translate(${r2(x)} ${r2(y)}) scale(${r2(size / 20)})"/>`;
+  const defs = [];
+  const D = (x) => (defs.push(x), "");
+  const blur = (sd) => {
+    const k = id("b");
+    D(`<filter id="${k}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="${sd}"/></filter>`);
+    return `filter="url(#${k})"`;
+  };
+  // paper for the card faces, gold for court frames
+  const paper = id("pp");
+  D(`<linearGradient id="${paper}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".6" stop-color="#F7F0DF"/><stop offset="1" stop-color="#E9DFC6"/></linearGradient>`);
+  const gold = id("gd");
+  D(`<linearGradient id="${gold}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6DC8A"/><stop offset=".5" stop-color="#C99A2E"/><stop offset="1" stop-color="#8E6614"/></linearGradient>`);
+  const navy = id("nv");
+  D(`<linearGradient id="${navy}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22355E"/><stop offset="1" stop-color="#121D38"/></linearGradient>`);
+  const crim = id("cr");
+  D(`<linearGradient id="${crim}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B3283A"/><stop offset="1" stop-color="#6E1220"/></linearGradient>`);
+
+  /** A card face drawn at the origin, w wide. code like "Ac", "Jc", "Qc", "Kc". */
+  const card = (code, w) => {
+    const h = w * 1.4, rank = code.slice(0, -1), s = code.slice(-1);
+    const ink = s === "h" || s === "d" ? "#C21F33" : "#15161C";
+    let o = `<rect width="${w}" height="${r2(h)}" rx="${r2(w * 0.08)}" fill="url(#${paper})" stroke="#CDBF9C" stroke-width="0.8"/>`;
+    o += `<rect x="${r2(w * 0.045)}" y="${r2(w * 0.045)}" width="${r2(w * 0.91)}" height="${r2(h - w * 0.09)}" rx="${r2(w * 0.055)}" fill="none" stroke="#D8C38A" stroke-width="0.7" opacity=".8"/>`;
+    const idx = (flip) => {
+      const g = `<text x="${r2(w * 0.15)}" y="${r2(w * 0.25)}" text-anchor="middle" font-family="Bric" font-weight="800" font-size="${r2(w * 0.22)}" fill="${ink}">${rank}</text>` + suit(s, w * 0.07, w * 0.3, w * 0.16, ink);
+      return flip ? `<g transform="rotate(180 ${r2(w / 2)} ${r2(h / 2)})">${g}</g>` : g;
+    };
+    o += idx(false) + idx(true);
+    if (rank !== "A" && rank !== "J" && rank !== "Q" && rank !== "K") {
+      const k = +rank, pw = w * 0.16;
+      const L = { 7: [[.3,.24],[.7,.24],[.5,.37],[.3,.5],[.7,.5],[.3,.76],[.7,.76]], 8: [[.3,.24],[.7,.24],[.5,.37],[.3,.5],[.7,.5],[.5,.63],[.3,.76],[.7,.76]], 9: [[.3,.24],[.7,.24],[.3,.41],[.7,.41],[.5,.5],[.3,.59],[.7,.59],[.3,.76],[.7,.76]], 10: [[.3,.24],[.7,.24],[.5,.33],[.3,.41],[.7,.41],[.3,.59],[.7,.59],[.5,.67],[.3,.76],[.7,.76]] };
+      const pts = L[k] || [[.5,.3],[.5,.7]];
+      for (const [px, py] of pts) o += suit(s, px * w - pw / 2, py * h - pw / 2, pw, ink);
+    } else if (rank === "A") {
+      o += `<circle cx="${r2(w / 2)}" cy="${r2(h / 2)}" r="${r2(w * 0.3)}" fill="#EFE4C7" opacity=".7"/>`;
+      o += suit(s, w * 0.24, h / 2 - w * 0.26, w * 0.52, ink);
+      o += `<path d="${SUIT[s]}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="0.8" transform="translate(${r2(w * 0.25)} ${r2(h / 2 - w * 0.27)}) scale(${r2((w * 0.52) / 20)})"/>`;
+    } else {
+      // a court panel: gold frame, deep colour field, the rank as a monogram under a crown/emblem
+      const fx = w * 0.2, fy = w * 0.2, fw = w * 0.6, fh = h - w * 0.4;
+      const field = rank === "Q" ? crim : navy;
+      o += `<rect x="${r2(fx)}" y="${r2(fy)}" width="${r2(fw)}" height="${r2(fh)}" rx="${r2(w * 0.04)}" fill="url(#${gold})"/>`;
+      o += `<rect x="${r2(fx + w * 0.03)}" y="${r2(fy + w * 0.03)}" width="${r2(fw - w * 0.06)}" height="${r2(fh - w * 0.06)}" rx="${r2(w * 0.03)}" fill="url(#${field})"/>`;
+      const cx = w / 2, cy = h / 2;
+      // emblem
+      if (rank === "K") o += `<path d="M${r2(cx - w * 0.15)} ${r2(cy - w * 0.12)} L${r2(cx - w * 0.15)} ${r2(cy - w * 0.3)} L${r2(cx - w * 0.07)} ${r2(cy - w * 0.21)} L${r2(cx)} ${r2(cy - w * 0.34)} L${r2(cx + w * 0.07)} ${r2(cy - w * 0.21)} L${r2(cx + w * 0.15)} ${r2(cy - w * 0.3)} L${r2(cx + w * 0.15)} ${r2(cy - w * 0.12)}Z" fill="url(#${gold})"/>`;
+      if (rank === "Q") o += `<circle cx="${r2(cx)}" cy="${r2(cy - w * 0.22)}" r="${r2(w * 0.1)}" fill="none" stroke="url(#${gold})" stroke-width="${r2(w * 0.035)}"/>` + `<circle cx="${r2(cx)}" cy="${r2(cy - w * 0.32)}" r="${r2(w * 0.03)}" fill="#F6DC8A"/>`;
+      if (rank === "J") o += `<path d="M${r2(cx)} ${r2(cy - w * 0.36)} L${r2(cx + w * 0.11)} ${r2(cy - w * 0.2)} L${r2(cx)} ${r2(cy - w * 0.1)} L${r2(cx - w * 0.11)} ${r2(cy - w * 0.2)}Z" fill="url(#${gold})"/>`;
+      o += `<text x="${r2(cx)}" y="${r2(cy + w * 0.22)}" text-anchor="middle" font-family="Bric" font-weight="800" font-size="${r2(w * 0.36)}" fill="url(#${gold})">${rank}</text>`;
+      o += suit(s, cx - w * 0.07, cy + w * 0.3, w * 0.14, "#F6DC8A");
+    }
+    // a soft sheen across the face
+    const sh = id("sn");
+    D(`<linearGradient id="${sh}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>`);
+    o += `<rect width="${w}" height="${r2(h)}" rx="${r2(w * 0.08)}" fill="url(#${sh})"/>`;
+    return o;
+  };
+  /** A card back: deep red with a fine lattice and a gold oval. */
+  const back = (w) => {
+    const h = w * 1.4, p = id("bk");
+    D(`<pattern id="${p}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#7A1626"/><path d="M0 0H6M0 0V6" stroke="#A8303F" stroke-width="1.2"/></pattern>`);
+    return `<rect width="${w}" height="${r2(h)}" rx="${r2(w * 0.08)}" fill="#F7F0DF"/><rect x="${r2(w * 0.06)}" y="${r2(w * 0.06)}" width="${r2(w * 0.88)}" height="${r2(h - w * 0.12)}" rx="${r2(w * 0.05)}" fill="url(#${p})"/>` +
+      `<ellipse cx="${r2(w / 2)}" cy="${r2(h / 2)}" rx="${r2(w * 0.2)}" ry="${r2(w * 0.28)}" fill="none" stroke="#E2B95A" stroke-width="${r2(w * 0.03)}"/>`;
+  };
+  /** Place something lying flat on the table: centre (x, y), turned `rot`, seen at the table's tilt. */
+  const flat = (inner, w, x, y, rot, tilt = 0.56) => `<g transform="translate(${x} ${y}) scale(1 ${tilt}) rotate(${rot}) translate(${r2(-w / 2)} ${r2(-w * 0.7)})">${inner}</g>`;
+
+
+  let o = "";
+  // the bar behind: dark wood, warm lamps out of focus
+  const wall = id("wl");
+  D(`<linearGradient id="${wall}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1608"/><stop offset="1" stop-color="#120804"/></linearGradient>`);
+  o += `<rect width="400" height="400" fill="url(#${wall})"/>`;
+  for (let i = 0; i < 9; i++) o += `<rect x="${i * 46 - 6}" y="0" width="3" height="150" fill="#000" opacity=".25"/>`;
+  [[60, 44, 22, "#FFB347", 0.55], [130, 24, 12, "#FFD27A", 0.5], [330, 52, 26, "#FF9F43", 0.5], [262, 20, 10, "#FFE2A8", 0.45], [380, 110, 14, "#FFB347", 0.35], [18, 112, 12, "#FFC46B", 0.35]].forEach(([x, y, r, c, a]) => {
+    o += `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${a}" ${blur(r * 0.35)}/>`;
+  });
+  // the table: oak planks in perspective
+  const oak = id("ok");
+  D(`<linearGradient id="${oak}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4523"/><stop offset=".5" stop-color="#9a5a2e"/><stop offset="1" stop-color="#5a3016"/></linearGradient>`);
+  o += `<path d="M-60 400 L60 140 H340 L460 400Z" fill="url(#${oak})"/>`;
+  for (let i = 1; i < 8; i++) {
+    const xt = 60 + i * 35, xb = -60 + i * 65;
+    o += `<path d="M${xt} 140 L${xb} 400" stroke="#2e1708" stroke-width="2" opacity=".5"/>`;
+  }
+  for (let i = 0; i < 26; i++) {
+    const x = 70 + ((i * 53) % 270), w = 6 + (i % 4) * 3;
+    o += `<path d="M${x} ${150 + (i % 9) * 26} q${w} 3 ${w * 2} 0" stroke="#3a1d0b" stroke-width="1" fill="none" opacity=".35"/>`;
+  }
+  o += `<path d="M60 140 H340" stroke="#d99a5b" stroke-width="2" opacity=".5"/>`;
+  o += `<ellipse cx="200" cy="262" rx="170" ry="80" fill="#FFD9A0" opacity=".14" ${blur(18)}/>`;
+  // three cards of the last trick down, the 10 of hearts landing on top: the last trick wins
+  o += `<ellipse cx="206" cy="276" rx="120" ry="28" fill="#000" opacity=".35" ${blur(7)}/>`;
+  o += flat(card("9h", 92), 92, 120, 258, -20);
+  o += flat(card("Ah", 92), 92, 200, 240, -4);
+  o += flat(card("Kh", 92), 92, 282, 260, 18);
+  o += `<ellipse cx="226" cy="292" rx="56" ry="13" fill="#000" opacity=".4" ${blur(9)}/>`;
+  o += `<g ${blur(1.2)} opacity=".35"><path d="M262 92 L244 134 M278 98 L260 140 M246 88 L228 126" stroke="#FFF1D0" stroke-width="5" stroke-linecap="round"/></g>`;
+  o += `<g transform="translate(232 196) rotate(12) scale(1 0.9) translate(-52 -73)">${card("10h", 104)}</g>`;
+  // TOEP! knock: impact rings on the table and a burst
+  o += `<g transform="translate(330 330) scale(1 0.5)" fill="none" stroke="#FFE08A">` + [18, 34, 52].map((r, i) => `<circle r="${r}" stroke-width="${4 - i}" opacity="${0.8 - i * 0.22}"/>`).join("") + `</g>`;
+  let rays = "";
+  for (let i = 0; i < 12; i++) {
+    const a = (i * Math.PI * 2) / 12, a2 = a + 0.13;
+    const R = i % 2 ? 58 : 70;
+    rays += `L${r2(Math.cos(a) * R)} ${r2(Math.sin(a) * R)} L${r2(Math.cos(a2 + 0.13) * 40)} ${r2(Math.sin(a2 + 0.13) * 40)} `;
+  }
+  o += `<g transform="translate(316 84) rotate(-10)"><path d="M70 0 ${rays}Z" fill="#FFCF5A" stroke="#a8651a" stroke-width="3" stroke-linejoin="round"/>` +
+    `<text x="0" y="9" text-anchor="middle" font-family="Bric" font-weight="800" font-size="30" fill="#2a1606">TOEP!</text></g>`;
+  // the beer mat with the penalty tally
+  const mat = id("mt");
+  D(`<radialGradient id="${mat}" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#fbf3e1"/><stop offset="1" stop-color="#eadcbd"/></radialGradient>`);
+  o += `<ellipse cx="82" cy="356" rx="72" ry="30" fill="#000" opacity=".4" ${blur(6)}/>`;
+  let marks = "";
+  for (let g = 0; g < 2; g++) {
+    const x0 = 34 + g * 46;
+    for (let i = 0; i < 4; i++) marks += `<path d="M${x0 + i * 8} 54 L${x0 + i * 8 + 2} 86" stroke="#1d1d1d" stroke-width="4" stroke-linecap="round"/>`;
+    marks += `<path d="M${x0 - 6} 82 L${x0 + 30} 58" stroke="#1d1d1d" stroke-width="4" stroke-linecap="round"/>`;
+  }
+  marks += `<path d="M58 98 L60 126 M68 98 L70 126" stroke="#1d1d1d" stroke-width="4" stroke-linecap="round"/>`;
+  o += `<g transform="translate(80 344) scale(1 0.58) rotate(-12) translate(-70 -70)"><circle cx="70" cy="70" r="70" fill="url(#${mat})"/><circle cx="70" cy="70" r="63" fill="none" stroke="#c2272d" stroke-width="5"/>${marks}</g>`;
+  // your last card in hand, out of focus
+  o += `<g ${blur(2.4)}><g transform="translate(372 418) rotate(-14) translate(-40 -112)">${back(80)}</g></g>`;
+  const vg = id("vg");
+  D(`<radialGradient id="${vg}" cx="50%" cy="50%" r="72%"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>`);
+  o += `<rect width="400" height="400" fill="url(#${vg})"/>`;
+  return `<defs>${defs.join("")}</defs>` + o;
+}
+
+/* Plump / Oh Hell / Boerenbridge (16 Nov 2026, premium look): a Swedish summer-house table at dusk, candle, blue linen runner,
+   the protokoll with missed bids struck through, a bid of three in counters, your hand fanned up front. */
+function plump() {
+
+  let n = 0;
+  const id = (p) => `kj${p}${++n}`;
+  const SUIT = {
+    h: "M10 18.5 C3 13 0 9.5 0 6 A5 5 0 0 1 10 3.6 A5 5 0 0 1 20 6 C20 9.5 17 13 10 18.5Z",
+    d: "M10 0 L18 10 L10 20 L2 10Z",
+    s: "M10 0.5 C17 7 20 10 20 13 A4.6 4.6 0 0 1 11.6 15.6 L13.2 19.6 H6.8 L8.4 15.6 A4.6 4.6 0 0 1 0 13 C0 10 3 7 10 0.5Z",
+    c: "M10 1 A4.7 4.7 0 0 1 13.6 8.8 A4.7 4.7 0 1 1 11.6 15.4 L13.2 19.6 H6.8 L8.4 15.4 A4.7 4.7 0 1 1 6.4 8.8 A4.7 4.7 0 0 1 10 1Z",
+  };
+  const r2 = (x) => +x.toFixed(2);
+  const suit = (s, x, y, size, fill) => `<path d="${SUIT[s]}" fill="${fill}" transform="translate(${r2(x)} ${r2(y)}) scale(${r2(size / 20)})"/>`;
+  const defs = [];
+  const D = (x) => (defs.push(x), "");
+  const blur = (sd) => {
+    const k = id("b");
+    D(`<filter id="${k}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="${sd}"/></filter>`);
+    return `filter="url(#${k})"`;
+  };
+  // paper for the card faces, gold for court frames
+  const paper = id("pp");
+  D(`<linearGradient id="${paper}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".6" stop-color="#F7F0DF"/><stop offset="1" stop-color="#E9DFC6"/></linearGradient>`);
+  const gold = id("gd");
+  D(`<linearGradient id="${gold}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6DC8A"/><stop offset=".5" stop-color="#C99A2E"/><stop offset="1" stop-color="#8E6614"/></linearGradient>`);
+  const navy = id("nv");
+  D(`<linearGradient id="${navy}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22355E"/><stop offset="1" stop-color="#121D38"/></linearGradient>`);
+  const crim = id("cr");
+  D(`<linearGradient id="${crim}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B3283A"/><stop offset="1" stop-color="#6E1220"/></linearGradient>`);
+
+  /** A card face drawn at the origin, w wide. code like "Ac", "Jc", "Qc", "Kc". */
+  const card = (code, w) => {
+    const h = w * 1.4, rank = code.slice(0, -1), s = code.slice(-1);
+    const ink = s === "h" || s === "d" ? "#C21F33" : "#15161C";
+    let o = `<rect width="${w}" height="${r2(h)}" rx="${r2(w * 0.08)}" fill="url(#${paper})" stroke="#CDBF9C" stroke-width="0.8"/>`;
+    o += `<rect x="${r2(w * 0.045)}" y="${r2(w * 0.045)}" width="${r2(w * 0.91)}" height="${r2(h - w * 0.09)}" rx="${r2(w * 0.055)}" fill="none" stroke="#D8C38A" stroke-width="0.7" opacity=".8"/>`;
+    const idx = (flip) => {
+      const g = `<text x="${r2(w * 0.15)}" y="${r2(w * 0.25)}" text-anchor="middle" font-family="Bric" font-weight="800" font-size="${r2(w * 0.22)}" fill="${ink}">${rank}</text>` + suit(s, w * 0.07, w * 0.3, w * 0.16, ink);
+      return flip ? `<g transform="rotate(180 ${r2(w / 2)} ${r2(h / 2)})">${g}</g>` : g;
+    };
+    o += idx(false) + idx(true);
+    if (rank !== "A" && rank !== "J" && rank !== "Q" && rank !== "K") {
+      const k = +rank, pw = w * 0.16;
+      const L = { 7: [[.3,.24],[.7,.24],[.5,.37],[.3,.5],[.7,.5],[.3,.76],[.7,.76]], 8: [[.3,.24],[.7,.24],[.5,.37],[.3,.5],[.7,.5],[.5,.63],[.3,.76],[.7,.76]], 9: [[.3,.24],[.7,.24],[.3,.41],[.7,.41],[.5,.5],[.3,.59],[.7,.59],[.3,.76],[.7,.76]], 10: [[.3,.24],[.7,.24],[.5,.33],[.3,.41],[.7,.41],[.3,.59],[.7,.59],[.5,.67],[.3,.76],[.7,.76]] };
+      const pts = L[k] || [[.5,.3],[.5,.7]];
+      for (const [px, py] of pts) o += suit(s, px * w - pw / 2, py * h - pw / 2, pw, ink);
+    } else if (rank === "A") {
+      o += `<circle cx="${r2(w / 2)}" cy="${r2(h / 2)}" r="${r2(w * 0.3)}" fill="#EFE4C7" opacity=".7"/>`;
+      o += suit(s, w * 0.24, h / 2 - w * 0.26, w * 0.52, ink);
+      o += `<path d="${SUIT[s]}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="0.8" transform="translate(${r2(w * 0.25)} ${r2(h / 2 - w * 0.27)}) scale(${r2((w * 0.52) / 20)})"/>`;
+    } else {
+      // a court panel: gold frame, deep colour field, the rank as a monogram under a crown/emblem
+      const fx = w * 0.2, fy = w * 0.2, fw = w * 0.6, fh = h - w * 0.4;
+      const field = rank === "Q" ? crim : navy;
+      o += `<rect x="${r2(fx)}" y="${r2(fy)}" width="${r2(fw)}" height="${r2(fh)}" rx="${r2(w * 0.04)}" fill="url(#${gold})"/>`;
+      o += `<rect x="${r2(fx + w * 0.03)}" y="${r2(fy + w * 0.03)}" width="${r2(fw - w * 0.06)}" height="${r2(fh - w * 0.06)}" rx="${r2(w * 0.03)}" fill="url(#${field})"/>`;
+      const cx = w / 2, cy = h / 2;
+      // emblem
+      if (rank === "K") o += `<path d="M${r2(cx - w * 0.15)} ${r2(cy - w * 0.12)} L${r2(cx - w * 0.15)} ${r2(cy - w * 0.3)} L${r2(cx - w * 0.07)} ${r2(cy - w * 0.21)} L${r2(cx)} ${r2(cy - w * 0.34)} L${r2(cx + w * 0.07)} ${r2(cy - w * 0.21)} L${r2(cx + w * 0.15)} ${r2(cy - w * 0.3)} L${r2(cx + w * 0.15)} ${r2(cy - w * 0.12)}Z" fill="url(#${gold})"/>`;
+      if (rank === "Q") o += `<circle cx="${r2(cx)}" cy="${r2(cy - w * 0.22)}" r="${r2(w * 0.1)}" fill="none" stroke="url(#${gold})" stroke-width="${r2(w * 0.035)}"/>` + `<circle cx="${r2(cx)}" cy="${r2(cy - w * 0.32)}" r="${r2(w * 0.03)}" fill="#F6DC8A"/>`;
+      if (rank === "J") o += `<path d="M${r2(cx)} ${r2(cy - w * 0.36)} L${r2(cx + w * 0.11)} ${r2(cy - w * 0.2)} L${r2(cx)} ${r2(cy - w * 0.1)} L${r2(cx - w * 0.11)} ${r2(cy - w * 0.2)}Z" fill="url(#${gold})"/>`;
+      o += `<text x="${r2(cx)}" y="${r2(cy + w * 0.22)}" text-anchor="middle" font-family="Bric" font-weight="800" font-size="${r2(w * 0.36)}" fill="url(#${gold})">${rank}</text>`;
+      o += suit(s, cx - w * 0.07, cy + w * 0.3, w * 0.14, "#F6DC8A");
+    }
+    // a soft sheen across the face
+    const sh = id("sn");
+    D(`<linearGradient id="${sh}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/></linearGradient>`);
+    o += `<rect width="${w}" height="${r2(h)}" rx="${r2(w * 0.08)}" fill="url(#${sh})"/>`;
+    return o;
+  };
+  /** A card back: deep red with a fine lattice and a gold oval. */
+  const back = (w) => {
+    const h = w * 1.4, p = id("bk");
+    D(`<pattern id="${p}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#7A1626"/><path d="M0 0H6M0 0V6" stroke="#A8303F" stroke-width="1.2"/></pattern>`);
+    return `<rect width="${w}" height="${r2(h)}" rx="${r2(w * 0.08)}" fill="#F7F0DF"/><rect x="${r2(w * 0.06)}" y="${r2(w * 0.06)}" width="${r2(w * 0.88)}" height="${r2(h - w * 0.12)}" rx="${r2(w * 0.05)}" fill="url(#${p})"/>` +
+      `<ellipse cx="${r2(w / 2)}" cy="${r2(h / 2)}" rx="${r2(w * 0.2)}" ry="${r2(w * 0.28)}" fill="none" stroke="#E2B95A" stroke-width="${r2(w * 0.03)}"/>`;
+  };
+  /** Place something lying flat on the table: centre (x, y), turned `rot`, seen at the table's tilt. */
+  const flat = (inner, w, x, y, rot, tilt = 0.56) => `<g transform="translate(${x} ${y}) scale(1 ${tilt}) rotate(${rot}) translate(${r2(-w / 2)} ${r2(-w * 0.7)})">${inner}</g>`;
+
+
+  let o = "";
+  // a Swedish summer-house kitchen at dusk: pale wall, window light, a candle
+  const wall = id("wl");
+  D(`<linearGradient id="${wall}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4d66"/><stop offset="1" stop-color="#1c2738"/></linearGradient>`);
+  o += `<rect width="400" height="400" fill="url(#${wall})"/>`;
+  o += `<g ${blur(4)} opacity=".6"><rect x="250" y="10" width="120" height="110" rx="6" fill="#f2c27a"/><path d="M310 10 V120 M250 65 H370" stroke="#3a4d66" stroke-width="6"/></g>`;
+  // the table: birch planks, a blue linen runner across
+  const birch = id("bh");
+  D(`<linearGradient id="${birch}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcbf8e"/><stop offset=".55" stop-color="#e8cfa2"/><stop offset="1" stop-color="#b8925f"/></linearGradient>`);
+  o += `<path d="M-60 400 L60 150 H340 L460 400Z" fill="url(#${birch})"/>`;
+  for (let i = 1; i < 6; i++) o += `<path d="M${60 + i * 47} 150 L${-60 + i * 87} 400" stroke="#9c7848" stroke-width="1.5" opacity=".45"/>`;
+  o += `<path d="M38 198 H362 L382 248 H18Z" fill="#2f5f99"/><path d="M38 198 H362 L382 248 H18Z" fill="none" stroke="#e7eef8" stroke-width="2" stroke-dasharray="1 0" opacity=".0"/>`;
+  o += `<path d="M30 204 H370 M24 242 H376" stroke="#e7eef8" stroke-width="2" opacity=".55"/>`;
+  // a candle, soft and warm, at the back left
+  o += `<circle cx="78" cy="118" r="36" fill="#FFC46B" opacity=".45" ${blur(14)}/>`;
+  o += `<g ${blur(1.6)}><rect x="68" y="124" width="20" height="54" rx="3" fill="#f4ecdb"/><path d="M78 108 q-7 10 0 18 q7 -8 0 -18Z" fill="#FFD27A"/><ellipse cx="78" cy="178" rx="20" ry="6" fill="#8f6a3e"/></g>`;
+  // the score sheet (protokoll): suit columns, one score struck through in red
+  const sheetPaper = id("pa");
+  D(`<linearGradient id="${paper}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf6ea"/><stop offset="1" stop-color="#eee5d0"/></linearGradient>`);
+  let sh = `<rect width="190" height="150" rx="6" fill="url(#${paper})"/>`;
+  for (let y = 34; y < 150; y += 22) sh += `<path d="M8 ${y} H182" stroke="#cfd8e8" stroke-width="1.5"/>`;
+  sh += `<path d="M30 6 V144" stroke="#27548a" stroke-width="2"/>`;
+  ["s", "h", "d", "c"].forEach((x, i) => (sh += suit(x, 48 + i * 36, 10, 14, x === "h" || x === "d" ? "#c2272d" : "#1d2c45")));
+  sh += `<path d="M8 30 H182" stroke="#27548a" stroke-width="2"/>`;
+  const rows = [[10, ["13", "0", "12", "14"]], [9, ["12", "11", "0", "13"]], [8, ["15", "0", "11", "10"]], [7, ["11", "12", "14", "0"]], [6, ["0", "13", "12", "11"]]];
+  rows.forEach(([n, vals], r) => {
+    const y = 50 + r * 22;
+    sh += `<text x="18" y="${y}" text-anchor="middle" font-family="Bric" font-weight="800" font-size="11" fill="#8a96aa">${n}</text>`;
+    vals.forEach((v, i) => {
+      const x = 55 + i * 36;
+      if (v === "0") sh += `<path d="M${x - 10} ${y - 4} l20 0" stroke="#c2272d" stroke-width="3" stroke-linecap="round"/><path d="M${x - 9} ${y + 2} l18 -12" stroke="#c2272d" stroke-width="2.4" stroke-linecap="round"/>`;
+      else sh += `<text x="${x}" y="${y}" text-anchor="middle" font-family="Bric" font-weight="800" font-size="14" fill="#1d2c45">${v}</text>`;
+    });
+  });
+  o += `<ellipse cx="128" cy="306" rx="100" ry="26" fill="#000" opacity=".3" ${blur(7)}/>`;
+  o += `<g transform="translate(124 278) scale(1 0.62) rotate(-8) translate(-95 -75)">${sh}</g>`;
+  o += `<g transform="translate(232 314) rotate(-58)"><rect x="-4" y="-58" width="8" height="100" rx="2" fill="#27548a"/><rect x="-4" y="34" width="8" height="10" fill="#f2c94c"/><path d="M-4 -58 L0 -72 L4 -58Z" fill="#E9C99C"/><path d="M-1.4 -68 L0 -72 L1.4 -68Z" fill="#333"/></g>`;
+  // a bid of three: three cream bid tokens stacked like counters
+  for (let i = 0; i < 3; i++) o += `<g transform="translate(318 ${296 - i * 9})"><ellipse rx="34" ry="13" fill="#b9a774"/><ellipse cy="-4" rx="34" ry="13" fill="#fbf3e1"/></g>`;
+  o += `<text x="318" y="${282}" text-anchor="middle" font-family="Bric" font-weight="800" font-size="20" fill="#27548a" transform="scale(1 1)">3</text>`;
+  // your hand: five cards fanned up from the bottom, the top three of hearts sharp
+  const fan = [["7s", -24], ["Qd", -12], ["Kh", 0], ["Ah", 12], ["10c", 24]];
+  fan.forEach(([cd, r], i) => {
+    const sharp = i >= 2 && i <= 3;
+    o += `<g ${sharp ? "" : blur(0.8)} transform="translate(252 548) rotate(${r}) translate(-40 -250)">${card(cd, 80)}</g>`;
+  });
+  // the turned trump card glowing at the top right of the table
+  o += `<circle cx="330" cy="176" r="30" fill="#c8f53b" opacity=".35" ${blur(10)}/>`;
+  o += flat(card("Jd", 56), 56, 330, 178, 8, 0.7);
+  const vg = id("vg");
+  D(`<radialGradient id="${vg}" cx="50%" cy="50%" r="72%"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>`);
+  o += `<rect width="400" height="400" fill="url(#${vg})"/>`;
+  return `<defs>${defs.join("")}</defs>` + o;
+}
+
 /* ---------- Pyramid Solitaire: a pyramid of cards on the lake, an 8 and a 5 lifting off together as a 13 ---------- */
 function pyramid() {
   const w = 50, h = 70, gx = 6, step = 34;
@@ -5390,6 +5670,8 @@ const COVERS = {
   pyramid,
   belote,
   klaverjassen,
+  toepen,
+  plump,
   chinesecheckers,
   batak,
   pinochle,

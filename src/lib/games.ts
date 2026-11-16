@@ -50,6 +50,8 @@ export type GameArt =
   | "spades"
   | "belote"
   | "klaverjassen"
+  | "toepen"
+  | "plump"
   | "pyramid"
   | "chinesecheckers"
   | "batak"
@@ -133,6 +135,8 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "pyramid",
   "belote",
   "klaverjassen",
+  "toepen",
+  "plump",
   "chinesecheckers",
   "batak",
   "farkle",
@@ -1377,6 +1381,46 @@ export const games: Game[] = [
       pl: "Klasyk holenderskich kawiarni: wybierz atu z Hops i zbieraj roem.",
       nl: "Het cafékaartspel bij uitstek: kies troef met Hops als maat, pak roem en zet ze nat.",
       sv: "Den holländska kaféklassikern: välj trumf med Hops och samla roem.",
+    },
+  },
+  {
+    id: "toepen",
+    art: "toepen",
+    category: "cards",
+    original: true,
+    name: { en: "Toepen", es: "Toepen", pt: "Toepen", tr: "Toepen", fr: "Toepen", de: "Toepen", it: "Toepen", pl: "Toepen", nl: "Toepen", sv: "Toepen" },
+    slug: { en: "toepen", es: "toepen", pt: "toepen", tr: "toepen", fr: "toepen", de: "toepen", it: "toepen", pl: "toepen", nl: "toepen", sv: "toepen" },
+    blurb: {
+      en: "The Dutch bar game: only the last trick counts. Knock, bluff and stay in!",
+      es: "El juego de bar holandés: solo cuenta la última baza. ¡Di Toep, farolea y sigue en juego!",
+      pt: "O jogo de bar holandês: só a última vaza conta. Dê Toep!, blefe e aguente firme!",
+      tr: "Hollanda'nın bar oyunu: yalnızca son el sayılır. Toep de, blöf yap, devam et!",
+      fr: "Le jeu de bistrot néerlandais : seul le dernier pli compte. Lancez Toep!, bluffez et tenez bon !",
+      de: "Das niederländische Kneipenspiel: Nur der letzte Stich zählt. Klopfen, bluffen, mitgehen!",
+      it: "Il gioco da bar olandese: conta solo l'ultima presa. Bussa, bluffa e resta in gioco!",
+      pl: "Holenderska gra barowa: liczy się tylko ostatnia lewa. Pukaj, blefuj i graj dalej!",
+      nl: "Het kroegspel bij uitstek: alleen de laatste slag telt. Toep, bluf en ga mee!",
+      sv: "Det holländska krogspelet: bara sista sticket räknas. Knacka, bluffa och häng med!",
+    },
+  },
+  {
+    id: "plump",
+    art: "plump",
+    category: "cards",
+    original: true,
+    name: { en: "Oh Hell", es: "Oh Hell", pt: "Oh Hell", tr: "Oh Hell", fr: "Oh Hell", de: "Oh Hell", it: "Oh Hell", pl: "Oh Hell", nl: "Boerenbridge", sv: "Plump" },
+    slug: { en: "oh-hell", es: "oh-hell", pt: "oh-hell", tr: "oh-hell", fr: "oh-hell", de: "oh-hell", it: "oh-hell", pl: "oh-hell", nl: "boerenbridge", sv: "plump" },
+    blurb: {
+      en: "Bid exactly how many tricks you'll take: one too many is as bad as one too few.",
+      es: "Apuesta cuántas bazas vas a ganar: una de más es tan malo como una de menos.",
+      pt: "Aposte exatamente quantas vazas você vai fazer: uma a mais é tão ruim quanto uma a menos.",
+      tr: "Kaç el alacağını tam tahmin et: bir el fazla almak da bir el eksik almak kadar kötü.",
+      fr: "Annoncez exactement vos plis : un pli de trop est aussi mauvais qu'un pli de moins.",
+      de: "Sag genau an, wie viele Stiche du machst: Einer zu viel ist so schlecht wie einer zu wenig.",
+      it: "Dichiara esattamente quante prese farai: una in più è un errore come una in meno.",
+      pl: "Zadeklaruj dokładnie, ile lew weźmiesz: jedna za dużo boli tak samo jak jedna za mało.",
+      nl: "Bied precies hoeveel slagen je haalt: één te veel is net zo erg als één te weinig.",
+      sv: "Bjud exakt hur många stick du tar: ett för mycket är lika illa som ett för lite.",
     },
   },
   {

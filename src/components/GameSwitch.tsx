@@ -58,6 +58,8 @@ const CrazyEights = dynamic(() => import("@/games/crazyeights/CrazyEights").then
 const Spades = dynamic(() => import("@/games/spades/Spades").then((m) => m.Spades));
 const Belote = dynamic(() => import("@/games/belote/Belote").then((m) => m.Belote));
 const Klaverjassen = dynamic(() => import("@/games/klaverjassen/Klaverjassen").then((m) => m.Klaverjassen));
+const Toepen = dynamic(() => import("@/games/toepen/Toepen").then((m) => m.Toepen));
+const Plump = dynamic(() => import("@/games/plump/Plump").then((m) => m.Plump));
 const Batak = dynamic(() => import("@/games/batak/Batak").then((m) => m.Batak));
 const Burraco = dynamic(() => import("@/games/burraco/Burraco").then((m) => m.Burraco));
 const Scala40 = dynamic(() => import("@/games/scala40/Scala40").then((m) => m.Scala40));
@@ -227,6 +229,10 @@ export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; loca
         <Pyramid locale={locale} />
       ) : id === "belote" ? (
         <Belote locale={locale} />
+      ) : id === "toepen" ? (
+        <Toepen locale={locale} />
+      ) : id === "plump" ? (
+        <Plump locale={locale} />
       ) : id === "klaverjassen" ? (
         <Klaverjassen locale={locale} amsterdam={v === "klaverjassen-amsterdam"} />
       ) : id === "chinesecheckers" ? (

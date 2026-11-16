@@ -38,6 +38,20 @@ test with `/home/claude/tools/klaver/plugsim.ts`. Guides: how-to-play-klaverjass
 (nl klaverjassen-punten-telling), both hand-written in en + nl. Cover `klaverjassen` in covers.js is a premium standalone scene
 (own card faces, café light, beer-mat score): new covers should aim for that quality, not the old flat lake style (Shoaib, 16 Nov).
 
+## Toepen and Plump / Oh Hell / Boerenbridge (17 Nov 2026)
+Both reuse Klaverjassen's table layout and cards (`klaverjassen.module.css`, `KlaverCard`, `POS`, `topOff` sizing) with their own look file.
+Toepen (`src/games/toepen/`, NL toepen 1.8K + regels 1.4K): 32 cards ranking 10 9 8 7 A K Q J, 4 cards, only the 4th trick counts,
+knock on your turn (`knock`, stake +1, not twice in a row, never past the limit), others `answer` stay/fold (fold = old stake), vuile was =
+all pictures, swap once before play (`wash`), out at 10/15 penalty points (tally marks), last one left wins; `actor(m)` says who decides.
+Bots sample the unseen cards (`winChance`); knock/stay from the win chance. Look: bare oak bar table, beer-mat stake. Plugin
+`tables/src/plugins/toepen.ts` (option `limit`). Plump (`src/games/plump/`, id `plump`; names: sv Plump 3K, en Oh Hell 3.6K US, nl
+Boerenbridge 1.5K, others Oh Hell): presets `plump` (no trump, highest bidder leads, 10+tricks, 0 bid = 5, miss 0), `ohhell` (turned
+trump, 10+tricks, miss 0), `boeren` (1→10→1, 10+2/trick, −2/trick off); dealer hook (`hookBid`); full 19 or short 10 rounds. Bid bots play
+each possible bid out (`bidScores`), card bots sample (`evalCard`). Look: Swedish birch table with a blue runner, protokoll sheet. Plugin
+`tables/src/plugins/plump.ts` (options `rules` with byLang sv plump / nl boeren, `length` 10/19). New online option labels `length`, `limit`.
+Guides: how-to-play-toepen (nl toepen-regels), how-to-play-oh-hell (sv plump-regler, nl boerenbridge-regels). Sims:
+`/home/claude/tools/klaver/toepsim.ts`, `plumpsim.ts`. Covers `toepen`, `plump` are premium scenes like Klaverjassen's.
+
 ## Geography games (Nov 2026)
 Flag Quiz (`src/games/flags/`): levels of 10 (8 to clear), kinds Flags / Capitals / Europe capitals (`kind`, data
 `data/capitals.json` with aliases; variant pages `flags-capitals`, `flags-capitals-europe`), Daily = outline in 6 tries (`DAILY_ORDER` frozen).

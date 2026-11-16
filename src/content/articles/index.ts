@@ -146,6 +146,8 @@ import wordquadHowToPlay from "./en/how-to-play-word-guess-quad";
 import wordquadStrategy from "./en/word-guess-quad-strategy";
 import wordquadEight from "./en/8-word-guess-tips";
 import klaverjassenHowToPlay from "./en/how-to-play-klaverjassen";
+import toepenHowToPlay from "./en/how-to-play-toepen";
+import ohHellHowToPlay from "./en/how-to-play-oh-hell";
 import klaverjassenScoring from "./en/klaverjassen-scoring";
 import tressetteHowToPlay from "./en/how-to-play-tressette";
 import tressetteRules from "./en/tressette-rules";
@@ -382,6 +384,8 @@ export const articles: Article[] = [
   scopaRules,
   scopaStrategy,
   klaverjassenHowToPlay,
+  toepenHowToPlay,
+  ohHellHowToPlay,
   klaverjassenScoring,
   tressetteHowToPlay,
   tressetteRules,

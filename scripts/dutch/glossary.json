@@ -76,6 +76,16 @@
   "Rewards": "Beloningen"
  },
  "games": {
+  "toepen": {
+   "name": "Toepen",
+   "slug": "toepen",
+   "note": "toepen 1.8K, regels 1.4K (Ahrefs 16 Nov). Terms: toep(en), mee, passen, strafpunten, vuile was, inzet."
+  },
+  "plump": {
+   "name": "Boerenbridge",
+   "slug": "boerenbridge",
+   "note": "boerenbridge 600 (1.5K all terms). Same game as Plump (sv) and Oh Hell (en)."
+  },
   "klaverjassen": {
    "name": "Klaverjassen",
    "slug": "klaverjassen",

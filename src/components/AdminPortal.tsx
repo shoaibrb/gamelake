@@ -1868,6 +1868,8 @@ const LOGO_SPOTS: Record<string, string> = {
   scopa: "faintly in the middle of the felt, under the table cards",
   tressette: "faintly in the middle of the felt, under the trick",
   klaverjassen: "faintly in the middle of the baize, under the trick",
+  toepen: "faintly in the middle of the bar table, under the beer-mat stake",
+  plump: "faintly in the middle of the table, under the trick",
   cribbage: "faintly in the middle of the cribbage board, under the holes and pegs",
 };
 const SPONSOR_ERRORS: Record<string, string> = {

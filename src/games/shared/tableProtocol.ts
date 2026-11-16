@@ -141,6 +141,16 @@ export const TABLE_GAMES = {
   hearts: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
   spades: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30, partners: true },
   belote: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30, partners: true },
+  toepen: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30, options: { limit: { values: ["10", "15"], default: "10", tag: true } } },
+  plump: {
+    kind: "turn",
+    seats: { min: 2, max: 4 },
+    turnS: 30,
+    options: {
+      rules: { values: ["ohhell", "plump", "boeren"], default: "ohhell", tag: true, byLang: { sv: "plump", nl: "boeren" } },
+      length: { values: ["10", "19"], default: "10" },
+    },
+  },
   klaverjassen: {
     kind: "turn",
     seats: { min: 2, max: 4 },

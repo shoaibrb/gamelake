@@ -129,6 +129,9 @@ export type OnlineStrings = {
     circuit: { label: string; names: Record<string, string> };
     /** Klaverjassen: deals in a game */
     deals: { label: string; about: (n: number) => string };
+    /** Plump: rounds in a game; Toepen: out at this many penalty points */
+    length: { label: string; about: (n: number) => string };
+    limit: { label: string; about: (n: number) => string };
     /** Crazy Eights: which rules (Klaverjassen: Rotterdam or Amsterdam) */
     rules: { label: string; names: Record<string, string> };
     /** Ragdoll Ruckus: where to fight, and weapons on or off */
@@ -254,8 +257,10 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       circuit: { label: "Circuit", names: { midnight: "Midnight Circuit", sakura: "Sakura City", dune: "Dune Canyon", frost: "Frost Pass" } },
       stage: { label: "Stage", names: { dusk: "Bamboo Temple", moon: "Blood Moon Gate", street: "Back Alley", garden: "Tea House" } },
       weapons: { label: "Weapons", names: { on: "On", off: "Off" } },
-      rules: { label: "Rules", names: { classic: "Classic", action: "Action", maumau: "Mau Mau", makao: "Makao", rotterdam: "Rotterdam", amsterdam: "Amsterdam" } },
+      rules: { label: "Rules", names: { classic: "Classic", action: "Action", maumau: "Mau Mau", makao: "Makao", rotterdam: "Rotterdam", amsterdam: "Amsterdam", plump: "Plump", ohhell: "Oh Hell", boeren: "Boerenbridge" } },
       deals: { label: "Deals", about: (n) => `${n} deals` },
+      length: { label: "Length", about: (n) => `${n} rounds` },
+      limit: { label: "Out at", about: (n) => `Out at ${n} penalty points` },
       laps: { label: "Turns each", about: (n) => (n === 1 ? "Everyone draws once" : `Everyone draws ${n} times`) },
       secs: { label: "Time to draw", about: (n) => `${n} seconds per drawing` },
       theme: { label: "Word list", names: { all: "Everyday", xmas: "Christmas" } },
@@ -378,8 +383,10 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       circuit: { label: "Circuito", names: { midnight: "Circuito Medianoche", sakura: "Ciudad Sakura", dune: "Cañón de las Dunas", frost: "Paso Helado" } },
       stage: { label: "Escenario", names: { dusk: "Templo de Bambú", moon: "Puerta de la Luna de Sangre", street: "Callejón", garden: "Casa de Té" } },
       weapons: { label: "Armas", names: { on: "Activadas", off: "Desactivadas" } },
-      rules: { label: "Reglas", names: { classic: "Clásico", action: "Acción", maumau: "Mau Mau", makao: "Makao", rotterdam: "Rotterdam", amsterdam: "Amsterdam" } },
+      rules: { label: "Reglas", names: { classic: "Clásico", action: "Acción", maumau: "Mau Mau", makao: "Makao", rotterdam: "Rotterdam", amsterdam: "Amsterdam", plump: "Plump", ohhell: "Oh Hell", boeren: "Boerenbridge" } },
       deals: { label: "Manos", about: (n) => `${n} manos` },
+      length: { label: "Duración", about: (n) => `${n} rondas` },
+      limit: { label: "Límite", about: (n) => `Eliminado con ${n} puntos de castigo` },
       laps: { label: "Turnos", about: (n) => (n === 1 ? "Todos dibujan una vez" : `Todos dibujan ${n} veces`) },
       secs: { label: "Tiempo para dibujar", about: (n) => `${n} segundos por dibujo` },
       theme: { label: "Palabras", names: { all: "Todas", xmas: "Navidad" } },
@@ -502,8 +509,10 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       circuit: { label: "Circuito", names: { midnight: "Circuito da Meia-Noite", sakura: "Cidade Sakura", dune: "Cânion das Dunas", frost: "Passo Gelado" } },
       stage: { label: "Cenário", names: { dusk: "Templo de Bambu", moon: "Portão da Lua de Sangue", street: "Beco", garden: "Casa de Chá" } },
       weapons: { label: "Armas", names: { on: "Ligadas", off: "Desligadas" } },
-      rules: { label: "Regras", names: { classic: "Clássico", action: "Ação", maumau: "Mau Mau", makao: "Makao", rotterdam: "Rotterdam", amsterdam: "Amsterdam" } },
+      rules: { label: "Regras", names: { classic: "Clássico", action: "Ação", maumau: "Mau Mau", makao: "Makao", rotterdam: "Rotterdam", amsterdam: "Amsterdam", plump: "Plump", ohhell: "Oh Hell", boeren: "Boerenbridge" } },
       deals: { label: "Mãos", about: (n) => `${n} mãos` },
+      length: { label: "Duração", about: (n) => `${n} rodadas` },
+      limit: { label: "Limite", about: (n) => `Eliminado com ${n} pontos de penalidade` },
       laps: { label: "Vezes", about: (n) => (n === 1 ? "Todos desenham uma vez" : `Todos desenham ${n} vezes`) },
       secs: { label: "Tempo para desenhar", about: (n) => `${n} segundos por desenho` },
       theme: { label: "Palavras", names: { all: "Todas", xmas: "Natal" } },
@@ -626,8 +635,10 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       circuit: { label: "Pist", names: { midnight: "Gece Yarısı Pisti", sakura: "Sakura Şehri", dune: "Kum Kanyonu", frost: "Buz Geçidi" } },
       stage: { label: "Sahne", names: { dusk: "Bambu Tapınağı", moon: "Kanlı Ay Kapısı", street: "Arka Sokak", garden: "Çay Evi" } },
       weapons: { label: "Silahlar", names: { on: "Açık", off: "Kapalı" } },
-      rules: { label: "Kurallar", names: { classic: "Klasik", action: "Aksiyon", maumau: "Mau Mau", makao: "Makao", rotterdam: "Rotterdam", amsterdam: "Amsterdam" } },
+      rules: { label: "Kurallar", names: { classic: "Klasik", action: "Aksiyon", maumau: "Mau Mau", makao: "Makao", rotterdam: "Rotterdam", amsterdam: "Amsterdam", plump: "Plump", ohhell: "Oh Hell", boeren: "Boerenbridge" } },
       deals: { label: "El", about: (n) => `${n} el` },
+      length: { label: "Uzunluk", about: (n) => `${n} tur` },
+      limit: { label: "Sınır", about: (n) => `${n} ceza puanında elenirsin` },
       laps: { label: "Tur", about: (n) => (n === 1 ? "Herkes bir kez çizer" : `Herkes ${n} kez çizer`) },
       secs: { label: "Çizim süresi", about: (n) => `Çizim başına ${n} saniye` },
       theme: { label: "Kelimeler", names: { all: "Hepsi", xmas: "Yılbaşı" } },
@@ -750,8 +761,10 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       circuit: { label: "Circuit", names: { midnight: "Circuit de Minuit", sakura: "Sakura City", dune: "Canyon des Dunes", frost: "Col du Givre" } },
       stage: { label: "Décor", names: { dusk: "Temple de Bambou", moon: "Porte de la Lune de Sang", street: "Ruelle", garden: "Maison de Thé" } },
       weapons: { label: "Armes", names: { on: "Activées", off: "Désactivées" } },
-      rules: { label: "Règles", names: { classic: "Classique", action: "Action", maumau: "Mau Mau", makao: "Makao", rotterdam: "Rotterdam", amsterdam: "Amsterdam" } },
+      rules: { label: "Règles", names: { classic: "Classique", action: "Action", maumau: "Mau Mau", makao: "Makao", rotterdam: "Rotterdam", amsterdam: "Amsterdam", plump: "Plump", ohhell: "Oh Hell", boeren: "Boerenbridge" } },
       deals: { label: "Donnes", about: (n) => `${n} donnes` },
+      length: { label: "Durée", about: (n) => `${n} manches` },
+      limit: { label: "Limite", about: (n) => `Éliminé à ${n} points de pénalité` },
       laps: { label: "Tours", about: (n) => (n === 1 ? "Chacun dessine une fois" : `Chacun dessine ${n} fois`) },
       secs: { label: "Temps pour dessiner", about: (n) => `${n} secondes par dessin` },
       theme: { label: "Mots", names: { all: "Tous", xmas: "Noël" } },
@@ -874,8 +887,10 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       circuit: { label: "Strecke", names: { midnight: "Mitternachtskurs", sakura: "Sakura City", dune: "Dünen-Canyon", frost: "Frostpass" } },
       stage: { label: "Arena", names: { dusk: "Bambustempel", moon: "Blutmondtor", street: "Hinterhof", garden: "Teehaus" } },
       weapons: { label: "Waffen", names: { on: "An", off: "Aus" } },
-      rules: { label: "Regeln", names: { classic: "Klassisch", action: "Action", maumau: "Mau Mau", makao: "Makao", rotterdam: "Rotterdam", amsterdam: "Amsterdam" } },
+      rules: { label: "Regeln", names: { classic: "Klassisch", action: "Action", maumau: "Mau Mau", makao: "Makao", rotterdam: "Rotterdam", amsterdam: "Amsterdam", plump: "Plump", ohhell: "Oh Hell", boeren: "Boerenbridge" } },
       deals: { label: "Spiele", about: (n) => `${n} Spiele` },
+      length: { label: "Länge", about: (n) => `${n} Runden` },
+      limit: { label: "Grenze", about: (n) => `Raus bei ${n} Strafpunkten` },
       laps: { label: "Runden", about: (n) => (n === 1 ? "Jeder zeichnet einmal" : `Jeder zeichnet ${n}-mal`) },
       secs: { label: "Zeit zum Zeichnen", about: (n) => `${n} Sekunden pro Bild` },
       theme: { label: "Wörter", names: { all: "Alle", xmas: "Weihnachten" } },
@@ -998,8 +1013,10 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       circuit: { label: "Circuito", names: { midnight: "Circuito di Mezzanotte", sakura: "Città Sakura", dune: "Canyon delle Dune", frost: "Passo del Gelo" } },
       stage: { label: "Scenario", names: { dusk: "Tempio di Bambù", moon: "Porta della Luna di Sangue", street: "Vicolo", garden: "Casa del Tè" } },
       weapons: { label: "Armi", names: { on: "Attive", off: "Disattivate" } },
-      rules: { label: "Regole", names: { classic: "Classico", action: "Azione", maumau: "Mau Mau", makao: "Makao", rotterdam: "Rotterdam", amsterdam: "Amsterdam" } },
+      rules: { label: "Regole", names: { classic: "Classico", action: "Azione", maumau: "Mau Mau", makao: "Makao", rotterdam: "Rotterdam", amsterdam: "Amsterdam", plump: "Plump", ohhell: "Oh Hell", boeren: "Boerenbridge" } },
       deals: { label: "Mani", about: (n) => `${n} mani` },
+      length: { label: "Durata", about: (n) => `${n} turni` },
+      limit: { label: "Limite", about: (n) => `Fuori a ${n} punti di penalità` },
       laps: { label: "Turni", about: (n) => (n === 1 ? "Tutti disegnano una volta" : `Tutti disegnano ${n} volte`) },
       secs: { label: "Tempo per disegnare", about: (n) => `${n} secondi per disegno` },
       theme: { label: "Parole", names: { all: "Tutte", xmas: "Natale" } },
@@ -1122,8 +1139,10 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       circuit: { label: "Tor", names: { midnight: "Tor Północ", sakura: "Miasto Sakura", dune: "Kanion Wydm", frost: "Mroźna Przełęcz" } },
       stage: { label: "Arena", names: { dusk: "Bambusowa Świątynia", moon: "Brama Krwawego Księżyca", street: "Zaułek", garden: "Herbaciarnia" } },
       weapons: { label: "Broń", names: { on: "Włączona", off: "Wyłączona" } },
-      rules: { label: "Zasady", names: { classic: "Klasyczne", action: "Akcja", maumau: "Mau Mau", makao: "Makao", rotterdam: "Rotterdam", amsterdam: "Amsterdam" } },
+      rules: { label: "Zasady", names: { classic: "Klasyczne", action: "Akcja", maumau: "Mau Mau", makao: "Makao", rotterdam: "Rotterdam", amsterdam: "Amsterdam", plump: "Plump", ohhell: "Oh Hell", boeren: "Boerenbridge" } },
       deals: { label: "Rozdania", about: (n) => `${n} rozdań` },
+      length: { label: "Długość", about: (n) => `${n} rund` },
+      limit: { label: "Limit", about: (n) => `Odpadasz przy ${n} punktach karnych` },
       laps: { label: "Kolejki", about: (n) => (n === 1 ? "Każdy rysuje raz" : `Każdy rysuje ${n} razy`) },
       secs: { label: "Czas na rysunek", about: (n) => `${n} sekund na rysunek` },
       theme: { label: "Słowa", names: { all: "Wszystkie", xmas: "Święta" } },
@@ -1246,8 +1265,10 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       circuit: { label: "Circuit", names: { midnight: "Middernachtcircuit", sakura: "Sakurastad", dune: "Duincanyon", frost: "Vorstpas" } },
       stage: { label: "Podium", names: { dusk: "Bamboetempel", moon: "Bloedmaanpoort", street: "Steegje", garden: "Theehuis" } },
       weapons: { label: "Wapens", names: { on: "Aan", off: "Uit" } },
-      rules: { label: "Regels", names: { classic: "Klassiek", action: "Actie", maumau: "Mau Mau", makao: "Makao", rotterdam: "Rotterdams", amsterdam: "Amsterdams" } },
+      rules: { label: "Regels", names: { classic: "Klassiek", action: "Actie", maumau: "Mau Mau", makao: "Makao", rotterdam: "Rotterdams", amsterdam: "Amsterdams", plump: "Plump", ohhell: "Oh Hell", boeren: "Boerenbridge" } },
       deals: { label: "Potjes", about: (n) => `${n} potjes` },
+      length: { label: "Lengte", about: (n) => `${n} rondes` },
+      limit: { label: "Grens", about: (n) => `Af bij ${n} strafpunten` },
       laps: { label: "Beurten per speler", about: (n) => (n === 1 ? "Iedereen tekent één keer" : `Iedereen tekent ${n} keer`) },
       secs: { label: "Tekentijd", about: (n) => `${n} seconden per tekening` },
       theme: { label: "Woordenlijst", names: { all: "Alledaags", xmas: "Kerst" } },
@@ -1370,8 +1391,10 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
       circuit: { label: "Racerbana", names: { midnight: "Midnattsbanan", sakura: "Sakurastaden", dune: "Dynkanjonen", frost: "Frostpasset" } },
       stage: { label: "Scen", names: { dusk: "Bambutemplet", moon: "Blodmånsporten", street: "Bakgränden", garden: "Tehuset" } },
       weapons: { label: "Vapen", names: { on: "På", off: "Av" } },
-      rules: { label: "Regler", names: { classic: "Klassisk", action: "Action", maumau: "Mau Mau", makao: "Makao", rotterdam: "Rotterdam", amsterdam: "Amsterdam" } },
+      rules: { label: "Regler", names: { classic: "Klassisk", action: "Action", maumau: "Mau Mau", makao: "Makao", rotterdam: "Rotterdam", amsterdam: "Amsterdam", plump: "Plump", ohhell: "Oh Hell", boeren: "Boerenbridge" } },
       deals: { label: "Givar", about: (n) => `${n} givar` },
+      length: { label: "Längd", about: (n) => `${n} omgångar` },
+      limit: { label: "Gräns", about: (n) => `Ute vid ${n} straffpoäng` },
       laps: { label: "Turer var", about: (n) => (n === 1 ? "Alla ritar en gång" : `Alla ritar ${n} gånger`) },
       secs: { label: "Tid att rita", about: (n) => `${n} sekunder per teckning` },
       theme: { label: "Ordlista", names: { all: "Vardag", xmas: "Jul" } },
@@ -1406,6 +1429,8 @@ export function optionText(t: OnlineStrings, key: string, value: string): { pill
   if (key === "circuit") return { pill: t.opt.circuit.names[value] ?? value, about: "" };
   if (key === "rules") return { pill: t.opt.rules.names[value] ?? value, about: "" };
   if (key === "deals") return { pill: value, about: t.opt.deals.about(Number(value)) };
+  if (key === "length") return { pill: value, about: t.opt.length.about(Number(value)) };
+  if (key === "limit") return { pill: value, about: t.opt.limit.about(Number(value)) };
   if (key === "stage") return { pill: t.opt.stage.names[value] ?? value, about: "" };
   if (key === "weapons") return { pill: t.opt.weapons.names[value] ?? value, about: "" };
   if (key === "laps") return { pill: value, about: t.opt.laps.about(Number(value)) };
@@ -1417,7 +1442,7 @@ export function optionText(t: OnlineStrings, key: string, value: string): { pill
 }
 /** An option's name ("Time", "Words"). */
 export const optionLabel = (t: OnlineStrings, key: string) =>
-  key === "track" ? (t.opt.pack.names.lt_label ?? key) : key === "level" ? (t.opt.pack.names.hs_label ?? key) : key === "cards" ? (t.opt.pack.names.md_label ?? key) : key === "tc" ? t.opt.tc.label : key === "words" ? t.opt.words.label : key === "points" ? t.opt.points.label : key === "pack" ? t.opt.pack.label : key === "rounds" ? t.opt.rounds.label : key === "holes" ? t.opt.holes.label : key === "course" ? t.opt.course.label : key === "circuit" ? t.opt.circuit.label : key === "rules" ? t.opt.rules.label : key === "deals" ? t.opt.deals.label : key === "stage" ? t.opt.stage.label : key === "weapons" ? t.opt.weapons.label : key === "laps" ? t.opt.laps.label : key === "secs" ? t.opt.secs.label : key === "style" ? t.opt.style.label : key === "pace" ? t.opt.pace.label : key === "theme" ? t.opt.theme.label : key;
+  key === "track" ? (t.opt.pack.names.lt_label ?? key) : key === "level" ? (t.opt.pack.names.hs_label ?? key) : key === "cards" ? (t.opt.pack.names.md_label ?? key) : key === "tc" ? t.opt.tc.label : key === "words" ? t.opt.words.label : key === "points" ? t.opt.points.label : key === "pack" ? t.opt.pack.label : key === "rounds" ? t.opt.rounds.label : key === "holes" ? t.opt.holes.label : key === "course" ? t.opt.course.label : key === "circuit" ? t.opt.circuit.label : key === "rules" ? t.opt.rules.label : key === "deals" ? t.opt.deals.label : key === "length" ? t.opt.length.label : key === "limit" ? t.opt.limit.label : key === "stage" ? t.opt.stage.label : key === "weapons" ? t.opt.weapons.label : key === "laps" ? t.opt.laps.label : key === "secs" ? t.opt.secs.label : key === "style" ? t.opt.style.label : key === "pace" ? t.opt.pace.label : key === "theme" ? t.opt.theme.label : key;
 
 export function fmtTime(ms: number): string {
   const s = Math.max(0, Math.round(ms / 1000));

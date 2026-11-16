@@ -75,6 +75,15 @@
   "Rewards": "Belöningar"
  },
  "games": {
+  "toepen": {
+   "name": "Toepen",
+   "slug": "toepen"
+  },
+  "plump": {
+   "name": "Plump",
+   "slug": "plump",
+   "note": "plump 3K, plump regler 1K (Ahrefs 16 Nov). Terms: bud, stick, protokoll, plumpa."
+  },
   "klaverjassen": {
    "name": "Klaverjassen",
    "slug": "klaverjassen"

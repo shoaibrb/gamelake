@@ -30,6 +30,8 @@ PLAN = {
     "how-to-play-hearts": "hartenjagen-regels",           # 700
     "how-to-play-klaverjassen": "klaverjassen-regels",    # klaverjassen regels 1.2K, spelregels 200, hoe werkt 200, uitleg 160 (hand-written)
     "klaverjassen-scoring": "klaverjassen-punten-telling",  # punten 600, puntentelling 400, roem 320 (hand-written)
+    "how-to-play-toepen": "toepen-regels",                # toepen regels 1.4K, spelregels 490, hoe werkt 200 (hand-written)
+    "how-to-play-oh-hell": "boerenbridge-regels",         # boerenbridge spelregels 150, regels 90, uitleg 80 (hand-written)
     "how-to-play-dominoes": "domino-spelregels",          # 600
     "checkers-rules-jumps-kings": "dammen-regels",        # 500
     "how-to-play-yatzy": "yatzy-regels",                  # yahtzee regels 500
@@ -45,6 +47,7 @@ PLAN = {
     "how-to-win-chess-in-4-moves": "herdersmat",          # 200
   },
   "sv": {
+    "how-to-play-oh-hell": "plump-regler",                # plump regler 1K, regler plump 100, hur spelar man plump 100 (hand-written)
     "drawing-prompts": "saker-att-rita",                  # 2.3K + vad ska jag rita 600
     "how-to-play-yatzy": "yatzy-regler",                  # 1.8K + yatzy poäng 700
     "how-chess-pieces-move": "schackpjaser",              # 1.1K + schack regler 1K

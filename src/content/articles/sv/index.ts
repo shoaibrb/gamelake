@@ -22,6 +22,7 @@ import t_how_to_play_shut_the_box from "./how-to-play-shut-the-box";
 import t_how_to_play_solitaire from "./how-to-play-solitaire";
 import t_how_to_play_spider_solitaire from "./how-to-play-spider-solitaire";
 import t_how_to_play_sudoku from "./how-to-play-sudoku";
+import t_how_to_play_oh_hell from "./how-to-play-oh-hell";
 import t_how_to_play_yatzy from "./how-to-play-yatzy";
 import t_how_to_set_up_backgammon from "./how-to-set-up-backgammon";
 import t_how_to_solve_nonograms from "./how-to-solve-nonograms";
@@ -53,6 +54,7 @@ export const translations: TranslatedArticle[] = [
   t_how_to_play_solitaire,
   t_how_to_play_spider_solitaire,
   t_how_to_play_sudoku,
+  t_how_to_play_oh_hell,
   t_how_to_play_yatzy,
   t_how_to_set_up_backgammon,
   t_how_to_solve_nonograms,

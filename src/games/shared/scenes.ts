@@ -385,6 +385,24 @@ export const SCENES: Record<string, Scene> = {
       ["club", 97, 96, 66, 168, 0.05],
     ],
   },
+  toepen: {
+    c: ["#6b3d1f", "#4a2812", "#2f190b"],
+    tex: "weave",
+    rim: ["#1d0f06", 12],
+    marks: [
+      ["diamond", 4, 5, 64, -12, 0.05],
+      ["diamond", 96, 95, 64, 168, 0.05],
+    ],
+  },
+  plump: {
+    c: ["#27548a", "#1c3d66", "#132a47"],
+    tex: "weave",
+    rim: ["#0d1d33", 12],
+    marks: [
+      ["spade", 4, 5, 64, -12, 0.05],
+      ["heart", 96, 95, 64, 168, 0.05],
+    ],
+  },
   klaverjassen: {
     c: ["#2f6a47", "#1f4c33", "#143524"],
     tex: "weave",
